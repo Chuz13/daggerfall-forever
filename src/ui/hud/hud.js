@@ -538,7 +538,7 @@ export function hideHudTextSurfaces(hudText = null) {
 }
 
 export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
-  { font = null, cursorActive = false, reticleHidden = false, windowCoversHud = null, hudHidden = false, detected = null, playerXZ = null, gate = null, quest = null, wayOut = null, party = null, ships = null, nodes = null, boats = null, largeHud = null, hover = null,
+  { font = null, cursorActive = false, reticleHidden = false, windowCoversHud = null, hudHidden = false, detected = null, playerXZ = null, gate = null, quest = null, wayOut = null, party = null, ships = null, nodes = null, extraNodes = null, boats = null, largeHud = null, hover = null,
     arch = null,   // EG-F: my company's Elite arch, scene XZ, while it stands - the compass's mark (scenes/eliteGates/egArch.js compass)
     // STAR6: the compass's event marks the host has long handed and this door never took - the sea serpent's (SERPENT1,
     // scenes/world.js serpentCompassMark) and a found Hollow's (SD2c, sdCompassMark), each drawn by the enhanced HUD and
@@ -747,6 +747,7 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
       party: party ?? null,   // COMPASS-PARTY: the party's points (ui/partyMapMarks.js partyCompassPoints)
       ships: ships ?? null,   // AUDIT NAV1 (the helm): the sea's ships (scenes/naval/navalHost.js compassShips)
       nodes: nodes ?? null,   // NODE-MARKS: the professions' nodes, each in its profession's colour (ui/nodeMarks.js nodeCompassPoints)
+      extraNodes: extraNodes ?? null,
       boats: boats ?? null,   // BOAT-MARK: my boats, scene XZ (ui/boatMarks.js boatCompassPoints)
       // QS3: the quickslot diamond dims its main cell when the weapon
       // is put away. drawHud has carried `weaponSheathed` since AUDIT
@@ -866,7 +867,8 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
   lastCompassBox = { x: bx, y: by - DETECT_MARKER_H * s, w: bw, canvas };   // NOTICE-PANEL: over its Detect row
   drawArrowCount(renderer, canvas, font, vitals, weaponSheathed, { bw, bh }, s);
   // NODE-MARKS: every profession's nodes near (a Prospector's veins, 500 m; a Tracker's animals, 100 m) - FIRST, so the
-  drawNodeCompassMarks(renderer, nodes, playerXZ, heading01, { bx, by, bw, s });   // AUDIT: Detect markers, the party and the ships stand over them
+  drawNodeCompassMarks(renderer, nodes, playerXZ, heading01, { bx, by, bw, s });
+  if (extraNodes?.length) drawNodeCompassMarks(renderer, extraNodes, playerXZ, heading01, { bx, by, bw, s });   // AUDIT: Detect markers, the party and the ships stand over them
   drawBoatCompassMarks(renderer, boats, playerXZ, heading01, { bx, by, bw, s });   // BOAT-MARK: my boats - over the nodes, under the live marks
   // X4: DrawTrackedObjects (HUDCompass.cs:198-217), AFTER the box -
   // HUDCompass.Draw() calls DrawCompass() then DrawTrackedObjects(),

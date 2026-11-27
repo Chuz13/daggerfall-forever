@@ -107,7 +107,7 @@ import { farFlatVisibleAt } from '../world/flatDistance.js';   // MAC1: the far 
 import { updateCityGate } from '../world/city/cityGate.js';   // AUDIT 64 F14: DaggerfallCityGate
 import { targetAimPoint, missileAimDirection, isLocalPlayerTarget, PLAYER_TARGET } from '../characters/enemy/enemyTargets.js';   // AUDIT WORLD6b-iii(a) C3: the ONE aim law for an enemy missile (the peer's transform, mine otherwise); HCC: CollectThreats' `senses.Target == player`
 import { setupExteriorQuestStaticNpcs } from '../characters/exteriorNpcs.js';   // C2 / AUDIT 26: RMBLayout's street StaticNPCs; E3: their quest pass
-import { installConsoleProbe, registerCommand, setDebugSceneContext } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
+import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
 import { registerTravelMapConsoleCommands } from '../ui/travel/travelMapWindow.js';   // E3: TravelMapConsoleCommands
 // E3: ...and the person HOST the quest machine's away arm writes through.
 // It is not interior law - it is the StaticNPC GameObject's one act,
@@ -353,6 +353,7 @@ import { createMerchantYards } from './merchantYardsHost.js';   // MERCHANT-YARD
 import { createWitchesHost } from './witchesHost.js';   // WITCH1: the Witches' Festival in the streets - the Hearth Offerings, the Wyrd Sister's window, the festival's doors
 import { createApotheosisCultHost } from './apotheosisCultHost.js';
 import { createApotheosisRoadShrinesHost } from './apotheosisRoadShrinesHost.js';
+import { createMiniDungeonsHost } from './miniDungeons/miniDungeonHost.js';
 import { tickRoadBlessingFatigue } from '../systems/apotheosis/apotheosisCore.js';
 import { createPortHost, PORT_TEXT, stairRefusal, stairFeetY } from './portHost.js';   // SHIPYARDS: every port town's shipyard and lighthouse, their people, their press and the lamp - and the stair's refusals
 import { createShipyardHost } from './shipyardHost.js';   // SHIPYARDS: the shipmaster's window's host half
@@ -11970,6 +11971,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     (key) => portHost?.hoverName(key) ?? null,   // SHIPYARDS: a port's shipyard, crew hall and lighthouse by their names and keepers', and their rows
     (key) => witches?.hoverName(key) ?? null,   // WITCH1: a Hearth Offering by its owner and its cakes, and its rows
     (key) => roadShrinesHost?.hoverName?.(key) ?? null,
+    (key) => miniDungeonsHost?.hoverName?.(key) ?? null,
     // PEER-PLAQUE1: another player, by the session's own name - the port's
     // own family (DFU has no other players), so it sits with the cart and
     // the camps ABOVE the mod's switch, as the names over heads already do.
@@ -14778,6 +14780,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     quays?.destroyAll();   // QUAYS: and the quays - stood again off the harbours found in the new one
     lefay?.destroyAll();   // LEFAY1: and the monuments - each stood again the next frame that finds its place built
     poiHost?.destroyAll();   // POI-2: and the POIs - stood again the next frame off the new anchor
+    miniDungeonsHost?.standDown?.();
     merchantYards?.destroyAll();   // MERCHANT-YARDS: and the yards - stood again the next frame, in the new frame
     portHost?.destroyAll();   // SHIPYARDS: and the shipyards and lighthouses, the same
     wardenShows?.destroyAll();   // WARDEN1: and a throw in flight - its team set down where it landed
@@ -16333,6 +16336,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     get questBridge() { return questBridge; },
     get rumorMill() { return rumorMill; },
     get topicTree() { return topicTree; },
+    get miniDungeonsHost() { return miniDungeonsHost; },
   });
   /** AUDIT 63r F24, the EXTERIOR half of SerializableEnemy.cs
    *  :206-217 - questFoeHost.reviveQuestBehaviour is the shared law,
@@ -16742,6 +16746,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         // is landing (GameObjectHelper.cs:1073-1076) and overlays the
         // saved pools once the fresh ones are minted.
         if (extras.interior?.caravanRoom) extras.interior = { ...extras.interior, caravanAt: parkedCaravanAt(extras.modData?.[HCC_VENDOR] ?? null) };   // WAGONS2 (AUDIT): the save's caravan where it was parked (the runtime's is restored after)
+        miniDungeonsHost?.restore?.(extras.miniDungeons ?? null);
         const inside = extras.interior
           ? await (modes?.restoreInterior?.(extras.interior, [lx, ly, lz], {
             fromNative: (nx, nz) => state.localFromWorld(nx, nz), yOffset: state.compensation[1],
@@ -17018,6 +17023,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     }
     const extras = restorePlayer(playerEntity, bundle.snap, spellsByIndex);
     if (!extras) return false;
+    miniDungeonsHost?.destroyAll?.();
     autoBuildArms(playerEntity);   // MWA1: the classic save's character too
     // AUDIT 58: StartFromClassicSave.cs:616 -
     // `Banking.DaggerfallBankManager.AssignShipToPlayer(saveVars
@@ -29633,6 +29639,53 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     playerPos: () => (walkMode ? player.pos : cam.pos),
   });
+  const miniDungeonsHost = createMiniDungeonsHost({
+    built: () => built,
+    renderer,
+    pipeline,
+    collider: () => collider,
+    pixelTranslation: (px, py) => state.pixelTranslation(px, py),
+    floatingFrame: () => state,
+    pixelBuilt: (px, py) => built.get(`${px},${py}`) ?? null,
+    getGpuMesh: (id) => getGpuMesh(id),
+    cpuModel: (id) => cpuModels.get(id),
+    archAabb,
+    getTexture,
+    uploadRecord,
+    prepare: (gpu, p, c = getWorldClimateSettings(maps.getClimateIndex(p.px, p.py)).climateType) => remapSubMeshes(gpu.subMeshes, p.texRemap,
+      (a, r) => applyClimate(a, r, c, p.season), pipeline, c),
+    spotOk: (x, z, r) => {
+      const y = collider.heightAt?.(x, z) ?? 0;
+      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_overDeepWater(x, z)
+        && !_inRock(x, y, z) && !(bountyFarms?.occupied?.(x, z, r) ?? false) && !(bountyForts?.occupied?.(x, z, r) ?? false);
+    },
+    worldMinutes,
+    playerLevel: () => playerEntity?.level ?? 1,
+    playerPos: () => (walkMode && playerSpawned ? player.pos : cam.pos),
+    currentPixel: () => playerTravelPixel(),
+    hasLocationAtPixel: (px, py) => locationIndex.has(`${px},${py}`),
+    climateBaseAtPixel: (px, py) => getWorldClimateSettings(maps.getClimateIndex(px, py)).climateType,
+    isOceanPixel: (px, py) => maps.getClimateIndex(px, py) === 223,
+    spawnExteriorFoe: (mob, pos, opts) => exteriorFoes?.spawnFoe?.(mob, pos, opts),
+    openLootList: (items) => {
+      if (townTalk.overlayActive && !townTalk.overlayDone) return false;
+      const w = makeInventoryWindow({ loot: { items: () => items, playerOwned: false, storage: false, pos: [...(walkMode && playerSpawned ? player.pos : cam.pos)] } });
+      if (w) townTalk.showOverlay(w);
+      return !!w;
+    },
+    enterMiniDungeon: (site, opts) => modes?.enterMiniDungeon?.(site, opts),
+    placeFeet: (feet, yaw) => {
+      player.spawn(feet[0], feet[1], feet[2]);
+      playerSpawned = true;
+      if (Number.isFinite(yaw)) cam.yaw = yaw;
+      cam.pitch = 0;
+      cam.pos = player.eyeAt();
+    },
+  });
+  registerMiniDungeonRuntime({
+    host: () => miniDungeonsHost,
+    enter: (site, opts) => modes?.enterMiniDungeon?.(site, opts),
+  });
   let _lastRoadBlessingMin = worldMinutes();
   const _travelIgnoredPositions = new Map();
   let _travelLastProbeAt = 0;
@@ -30574,6 +30627,8 @@ export async function bootWorld(canvas, renderer, params, status) {
     witches,   // WITCH1: a Wyrd Sister's press and the Hearth Offerings', in the street's one ray (scenes/witchesHost.js)
     cultHost,
     roadShrinesHost,
+    miniDungeonsHost,
+    uploadRecord,
     /** AUDIT 64 F11: the StaticBuildings of every built pixel, shifted
      *  through the LIVE floating-origin translation the street NPCs
      *  ride - DFU's hit test consumes a world-space
@@ -33013,6 +33068,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     get portHost() { return portHost; },
     get quays() { return quays; },
     get social() { return social; },
+    get miniDungeonsHost() { return miniDungeonsHost; },
   });
   // OWS3 (2026-09-28, the player's ask: "The pirate quest system should work like how we're changing enemies and nearby
   // dungeons. Like mount and blade, being able to see other players sailing in the overworld and other enemy ships"):
@@ -33754,7 +33810,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     // (0x7d1), not a frame-tail chore.
     if (restoresSoFar() !== _portalRestores) { _portalRestores = restoresSoFar(); portalGates.clear(); livingDivers?.clear(); livingRemains?.clear(); _livingRemainsPlace.clear(); }   // PORTAL1: A LOAD ENDS EVERY PORTAL STANDING - asked at the one door every load passes (save.js restorePlayer: the world's, a classic import, a dungeon's own), so no branch of any load keeps one (AUDIT PORTAL1 U9); the save's pack is the truth. AUDIT LW-II-2 D2: and LETS THE DEEP'S LAYERS GO - a same-dungeon load keeps the pool, so the divers read the bodies its rewind cut as cut down beside the player (a death, a slaying, in the loaded game) and the remains a pile it wiped as taken (spent); met and laid again from the save's world
     if (_bootLoaded) { const gift = takePortalGiftNotice(); if (gift) townTalk.say(PORTAL_TEXT.gift(gift)); }   // PORTAL-GIFT: the stones a load gave, said once the world stands - every load's (the boot's, F9's, a dungeon's own), in every mode
-    if (_mode() !== _torchesMode) { droppedTorches.destroyAll(); weaponRig.silenceTorch();   /* DISC6: the street's rig leaves (or retakes) the frame - its torch loop falls silent, and the rig that ticks starts its own */ if (_torchesMode === 'exterior') { closeBrokerDoor(); sigilBroker?.destroyAll(); }   /* AUDIT SET W2: the street left (the gate's court entered under the veil's 1.2 s, an interior, a travel) - her window shut and her post down, never carried in */ if (_torchesMode === 'exterior') lefay?.destroyAll();   /* LEFAY1: the monument's collider down, never carried in */ if (_torchesMode === 'exterior') { roadShrinesHost?.destroyAll(); _travelIgnoredPositions.clear(); } if (_torchesMode === 'exterior') poiHost?.standDown();   /* POI-2: the POIs' colliders down, never carried in - AUDIT POI R8: their models kept, placed again on the way out */ portalGates.forgetSteps(); _torchesMode = _mode(); }   // HT1; PORTAL1: the step forgotten at every change of place
+    if (_mode() !== _torchesMode) { droppedTorches.destroyAll(); weaponRig.silenceTorch();   /* DISC6: the street's rig leaves (or retakes) the frame - its torch loop falls silent, and the rig that ticks starts its own */ if (_torchesMode === 'exterior') { closeBrokerDoor(); sigilBroker?.destroyAll(); }   /* AUDIT SET W2: the street left (the gate's court entered under the veil's 1.2 s, an interior, a travel) - her window shut and her post down, never carried in */ if (_torchesMode === 'exterior') lefay?.destroyAll();   /* LEFAY1: the monument's collider down, never carried in */ if (_torchesMode === 'exterior') { roadShrinesHost?.destroyAll(); _travelIgnoredPositions.clear(); } if (_torchesMode === 'exterior') miniDungeonsHost?.standDown?.(); if (_torchesMode === 'exterior') poiHost?.standDown();   /* POI-2: the POIs' colliders down, never carried in - AUDIT POI R8: their models kept, placed again on the way out */ portalGates.forgetSteps(); _torchesMode = _mode(); }   // HT1; PORTAL1: the step forgotten at every change of place
     if (modes.frame(dt, now)) {
       if (_wodInside) { _wodInside = false; _wodArrival = wodArrivalOf([]); }   // WOD6: inside - the arrival's markers meet Start on the way out, from the player
       if (!skyInside) { skyInside = true; sky.setInside(true); }   // DS1: InteriorTransitionEvent
@@ -35477,6 +35533,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     witches?.frame();   // WITCH1: the town underfoot's Hearth Offerings stood, before the lights (their lanterns)
     cultHost?.frame();
     roadShrinesHost?.frame();
+    miniDungeonsHost?.frame();
     // Lanterns on 17:00-08:00, flickering verbatim; pixel-local lights
     // placed under the current compensation, nearest 16 to the camera.
     // WOD2: the mod's lights burn at every hour and each carries its own
@@ -35524,7 +35581,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       // DW-D: UnderwaterPresentationEffects.SuppressPlayerTorch - EnablePlayerTorch's light dark under the fog (the fuel burns on, the light is the only thing it takes)
       meterFor(renderer.gl)?.markCpu('lightset');   // PERF-SIM3: the hand lights, the peers' torches, the camps' fires added, the set handed to the renderer
       const lit = withPlayerLights(wodSel ? wodSel.data : _lanterns,   // EL1: the installed set's cap (16 classic, 48 on the lane); PERF-LIGHTS: `n` is how much of the pool is live
-        magic?.candleLight(), _dwFogP?.under ? null : playerTorchLight(playerEntity, player.feetAt(), cam.yaw), thunderlockMuzzleLight(playerEntity, player.feetAt(), cam.yaw), ...(naval?.enabled ? naval.lights() : []), ...peerTorchLights(), ...(gatePool?.lights() ?? []), ...(riteHost?.lights() ?? []), ...(starfall?.lights() ?? []), ...(passSeason?.lights() ?? []), ...camps.lights(), ...((typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.lights() ?? []), ...droppedTorches.lights());   // PEERLIGHT1: the others' torches, right after my own hand lights   // X11 candle; T1 torch; HT1 the dropped lights; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does; NAV-B the broadsides' flashes and the burning decks beside the Thunderlock's own flash - the brightest things for a frame, cut last by the cap
+        magic?.candleLight(), _dwFogP?.under ? null : playerTorchLight(playerEntity, player.feetAt(), cam.yaw), thunderlockMuzzleLight(playerEntity, player.feetAt(), cam.yaw), ...(naval?.enabled ? naval.lights() : []), ...peerTorchLights(), ...(gatePool?.lights() ?? []), ...(riteHost?.lights() ?? []), ...(starfall?.lights() ?? []), ...(passSeason?.lights() ?? []), ...camps.lights(), ...((typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.lights() ?? []), ...droppedTorches.lights(), ...(miniDungeonsHost?.lights?.() ?? []));   // PEERLIGHT1: the others' torches, right after my own hand lights   // X11 candle; T1 torch; HT1 the dropped lights; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does; NAV-B the broadsides' flashes and the burning decks beside the Thunderlock's own flash - the brightest things for a frame, cut last by the cap
       if (wodSel) _wodSetLights(lit, wodSel);
       else renderer.setPointLights(lit, CITY_LIGHT_COLOR_F32, renderer.lightingLane ? capFadeColors(lit, lit.length / 4 - _lanterns.length / 4, cam.pos, renderer.maxPointLights, CITY_LIGHT_COLOR_F32) : null);   // LA-LIGHTS2
     } else {
@@ -35535,7 +35592,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       // WOD2: ...and the mod's lights, which burn at every hour.
       const wodSel = wodLit || csaLit.length ? _wodSelect(0, _csaFill(wodLit ? _wodFill(0) : 0, csaLit)) : null;   // AUDIT PRE-MERGE 0928 R2: the boats' lanterns by day too (DungeonLightHandler lights them near)
       const lit = withPlayerLights(wodSel ? wodSel.data : new Float32Array(0),
-        magic?.candleLight(), _dwFogP?.under ? null : playerTorchLight(playerEntity, player.feetAt(), cam.yaw), thunderlockMuzzleLight(playerEntity, player.feetAt(), cam.yaw), ...(naval?.enabled ? naval.lights() : []), ...peerTorchLights(), ...(gatePool?.lights() ?? []), ...(riteHost?.lights() ?? []), ...(starfall?.lights() ?? []), ...(passSeason?.lights() ?? []), ...camps.lights(), ...((typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.lights() ?? []), ...droppedTorches.lights());   // PEERLIGHT1: the others' torches, right after my own hand lights   // HT1; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does; NAV-B the flashes by day too
+        magic?.candleLight(), _dwFogP?.under ? null : playerTorchLight(playerEntity, player.feetAt(), cam.yaw), thunderlockMuzzleLight(playerEntity, player.feetAt(), cam.yaw), ...(naval?.enabled ? naval.lights() : []), ...peerTorchLights(), ...(gatePool?.lights() ?? []), ...(riteHost?.lights() ?? []), ...(starfall?.lights() ?? []), ...(passSeason?.lights() ?? []), ...camps.lights(), ...((typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.lights() ?? []), ...droppedTorches.lights(), ...(miniDungeonsHost?.lights?.() ?? []));   // PEERLIGHT1: the others' torches, right after my own hand lights   // HT1; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does; NAV-B the flashes by day too
       if (wodSel) _wodSetLights(lit, wodSel);
       else renderer.setPointLights(lit, CITY_LIGHT_COLOR_F32);
     }
@@ -35576,8 +35633,8 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     ketch?.drawSky(renderer);   // KETCH: the Sky-Ketch over Daggerfall, and her anchor-lift let down to the fields
     camps.draw(renderer, null, yardCull);   // SURV3: the tents, the cart's own pass; PERF-WAGON: by the street's view test
     hcc.draw(renderer, null, tvf ? { selfGrow: tvf.grow, grow: peerGrow } : undefined, yardCull);   // PERF-TEAMS: each wagon culled as the town's own models are; HCC: the trailing / parked / following wagon and its cargo, mine and the peers' (the horses ride the flats' pass); WAGON-HITCH x OW-BIG: a cart's wagon grown with its rider under the Overworld
-    if (tvf) drawTvDungeonModels(travelView?.eye ?? null, tvf.fullyUp, tvf.blend);   // OW-DUNGEONS: each dungeon's own model, grown under the Overworld; TV-BURST: loaded once the view is up, one a frame; OW-DUNGEON-SIZE: to its one height as the view rises
-    else if (_tvDngModel.size) dropTvDungeonModels();   // TV-BURST: the view down, its models let go (kept warm on their shelf)
+    if (tvf) { drawTvDungeonModels(travelView?.eye ?? null, tvf.fullyUp, tvf.blend); miniDungeonsHost?.drawOverworldModels?.(travelView?.eye ?? null, tvf.fullyUp, tvf.blend); }   // OW-DUNGEONS: each dungeon's own model, grown under the Overworld; TV-BURST: loaded once the view is up, one a frame; OW-DUNGEON-SIZE: to its one height as the view rises
+    else { if (_tvDngModel.size) dropTvDungeonModels(); miniDungeonsHost?.dropOverworldModels?.(); }   // TV-BURST: the view down, its models let go (kept warm on their shelf)
     if (livingRoads && livingWorldOn() && _mode() === 'exterior') livingRoads.drawTeams(renderer, yardCull);   // LW10: the living world's wagons, in the cart's own pass; PERF-WAGON: by the street's view test
     _livingHideoutsHost?.draw(renderer, null, yardCull);   // LW12: a band's tents; PERF-WAGON: by the street's view test
     _livingSceneHost?.draw(renderer, null, yardCull);   // LIVING-TAMRIEL: draw active 3D tents, pavilions, wagons, crates, and military banners
@@ -35591,6 +35648,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     portHost?.draw(renderer, yardCull);   // SHIPYARDS: the shipyards' timber and the lighthouses' stone, by the street's view test as the yards are
     cultHost?.draw(renderer);
     roadShrinesHost?.draw(renderer);
+    miniDungeonsHost?.draw(renderer);
     if (_mode() === 'exterior') wardenShows?.draw(renderer);   // WARDEN1: a wagon on a guard's shoulders, or in the air
     if (csaOn()) csa.draw(renderer);   // CSA-B: the boats - the hulls, the classic models their helpers stand, the baked sails
     // SERPENT1: the sea serpent's body with the opaque world, before the sea's top (its humps break it, the rest shows
@@ -35616,6 +35674,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     meterFor(renderer.gl)?.markCpu('batches');   // PERF-CPU: the pixel walk that fills allBatches, culling as it goes
     const allBatches = [];
     for (const b of roadShrinesHost?.billboardBatches?.() ?? []) allBatches.push(b);
+    for (const b of miniDungeonsHost?.billboardBatches?.() ?? []) allBatches.push(b);
     // SHADOW-REACH (2026-09-23, Mac: "Can you tackle the 2 limitations"): THE CASTERS THE VIEW CULL REJECTS. Every
     // gate below (the pixel's, a model's, a flat batch's, a townsman's) asks the renderer whether what it just
     // rejected would cast into this frame's shadow maps - a sun cascade's frustum, which reaches 600 units
@@ -36926,6 +36985,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
           party: partyCompass(),   // COMPASS-PARTY: the party's marks - the bodies drawn here, the rest where their poses say
           ships: navalOn() && _mode() === 'exterior' ? naval?.compassShips() ?? null : null, boats: csaRuntime && _mode() === 'exterior' ? boatCompassPoints(csaRuntime.AllBoats, csaBoatUnderMe(), enchantFeet(), state, TERRAIN_SIZE) : null,   // AUDIT NAV1 (the helm): the sea's ships on the compass; BOAT-MARK: my own boats, from anywhere on the street (under the travel view too), the one at my helm left out
           nodes: professionMarks(),   // NODE-MARKS: every profession's nodes near (PROF2: a Prospector's veins within 500 m since MINE-PERKS, PROF0 3.3); PROF7: a Tracker's animals within 100 m
+          extraNodes: _mode() === 'exterior' ? (nodeCompassPoints(miniDungeonsHost?.compassMarks?.(enchantFeet()), null) ?? null) : null,
           largeHud: largeHudOptions({ renderer, fetchBytes, palette }, playerEntity),
           // AUDIT 39: the enhanced HUD's two hand plaques. Both values
           // are already this host's - the rig one argument over, the

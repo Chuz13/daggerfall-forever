@@ -40,6 +40,8 @@ export const FIRE_MARK_CSS = '#ffd000';
  *  every other mark on the strip by more than the 75 the nodes keep (a Fisher's blue, the nearest, by 113) - it was
  *  Mining's copper, beside every vein and boulder in reach. Its own mark word, 'motherlode'. */
 export const MOTHERLODE_MARK_CSS = '#00e5c8';
+export const MINI_DUNGEON_MARK_CSS = '#f0c050';
+export const MINI_DUNGEON_CLEARED_CSS = '#7c8496';
 /** How far a campfire stands on the strip. */
 export const FIRE_MARK_REACH = 120;
 
@@ -49,7 +51,11 @@ export const nodeMarkCss = (profession) =>
     ? FIRE_MARK_CSS
     : profession === 'motherlode'
       ? MOTHERLODE_MARK_CSS
-      : (NODE_MARK_CSS[profession] ?? NODE_MARK_CSS[FALLBACK]);
+      : profession === 'minidungeon'
+        ? MINI_DUNGEON_MARK_CSS
+        : profession === 'minidungeon_cleared'
+          ? MINI_DUNGEON_CLEARED_CSS
+          : (NODE_MARK_CSS[profession] ?? NODE_MARK_CSS[FALLBACK]);
 /** The mark's colour as display-encoded floats [r, g, b], one frozen triple a profession. Pure. */
 const RGB = Object.freeze(
   Object.fromEntries(
@@ -61,8 +67,18 @@ const RGB = Object.freeze(
 );
 const FIRE_RGB = Object.freeze([0xff / 255, 0xd0 / 255, 0]);
 const LODE_RGB = Object.freeze([0, 0xe5 / 255, 0xc8 / 255]);
+const MINI_DUNGEON_RGB = Object.freeze([0xf0 / 255, 0xc0 / 255, 0x50 / 255]);
+const MINI_DUNGEON_CLEARED_RGB = Object.freeze([0x7c / 255, 0x84 / 255, 0x96 / 255]);
 export const nodeMarkRgb = (profession) =>
-  profession === 'fire' ? FIRE_RGB : profession === 'motherlode' ? LODE_RGB : (RGB[profession] ?? RGB[FALLBACK]);
+  profession === 'fire'
+    ? FIRE_RGB
+    : profession === 'motherlode'
+      ? LODE_RGB
+      : profession === 'minidungeon'
+        ? MINI_DUNGEON_RGB
+        : profession === 'minidungeon_cleared'
+          ? MINI_DUNGEON_CLEARED_RGB
+          : (RGB[profession] ?? RGB[FALLBACK]);
 
 /** How dim a mark at the edge of its reach stands beside one at the player's feet: nearer reads brighter. */
 export const NODE_MARK_FAR_DIM = 0.45;

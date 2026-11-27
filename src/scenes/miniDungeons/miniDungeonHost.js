@@ -1,0 +1,749 @@
+// @ts-check
+// Stage 1: Mini-Dungeon Exterior Scene Host (placement, colliders, lights, loot, foes, compass, Overworld).
+
+import { t } from '../../systems/textManager.js';
+import { hudText } from '../../systems/notify.js';
+import { sceneCompassWord } from '../../systems/compassWords.js';
+import { adoptLight } from '../../render/lightId.js';
+import { onFloatingFrame } from '../../player/collider.js';
+import { RAY_DISTANCE, STATIC_NPC_ACTIVATION_DISTANCE, TREASURE_ACTIVATION_DISTANCE, worldAabb } from '../../player/activate.js';
+import { billboardSize } from '../../world/rmbFlats.js';
+import { trs, multiply } from '../../world/mat4.js';
+import { checkCampFootprintSlope, snapPropToGround } from '../../systems/living/campInjector.js';
+import { getMiniLocationBlueprint } from '../../systems/miniDungeons/miniDungeonCatalog.js';
+import { createMiniDungeonDirector } from '../../systems/miniDungeons/miniDungeonDirector.js';
+import {
+  dungeonModelSet,
+  grownModelMatrix,
+  modelFoot,
+  owDungeonDrawn,
+  owDungeonGrow,
+  startDungeonLoads,
+} from '../../systems/travel/travelDungeonModels.js';
+import { transformedAabb } from '../../render/frustum.js';
+
+const DEG2RAD = Math.PI / 180;
+const PIXEL_SIDE = 819.2;
+const SPOT_BAND = [0.22, 0.78];
+const SPOT_TRIES = 16;
+const SPOTTED_HUD_M = 200;
+const DISCOVER_M = 50;
+const FOE_SPAWN_M = 80;
+const COMPASS_REACH_M = 220;
+const OVERWORLD_ICON_M = 15;
+const BUCKET_PREFIX = 'minidungeon:';
+
+const isFoeAlive = (f) => Boolean(f && !f.dead && !(f.entity ? f.entity.health <= 0 : (f.health ?? 1) <= 0));
+
+function pickCandidateSpot(seed, tryIdx) {
+  let h = (seed ^ Math.imul(tryIdx + 1, 0x9e3779b1)) >>> 0;
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
+  const a = (h & 0xffff) / 65536;
+  const b = ((h >>> 16) & 0xffff) / 65536;
+  const span = SPOT_BAND[1] - SPOT_BAND[0];
+  return [
+    PIXEL_SIDE * (SPOT_BAND[0] + span * a),
+    PIXEL_SIDE * (SPOT_BAND[0] + span * b),
+  ];
+}
+
+function localizedBpName(bp) {
+  if (!bp) return 'Unknown';
+  return bp.nameKey ? t(bp.nameKey, bp.name || bp.id) : (bp.name || bp.id);
+}
+
+/**
+ * Creates the streaming exterior Mini-Dungeons host.
+ * @param {Record<string, any>} deps
+ */
+export function createMiniDungeonsHost(deps) {
+  const director = createMiniDungeonDirector();
+  /** @type {Map<string, any>} siteId -> live exterior stand */
+  const stands = new Map();
+  /** @type {Map<string, any>} siteId -> overworld enlarged icon entry */
+  const owModels = new Map();
+  const _owAt = [0, 0, 0];
+  let gen = 0;
+
+  function takeDownStand(stand) {
+    if (!stand) return;
+    const site = director.getSite(stand.siteId);
+    if (site && stand.foes.length > 0) {
+      site._liveExteriorFoes = stand.foes.filter(isFoeAlive);
+    }
+    try {
+      deps.collider?.()?.removeBucket?.(`${BUCKET_PREFIX}${stand.siteId}`);
+    } catch {
+      // Collider already torn down
+    }
+    try {
+      stand.hold?.release?.();
+    } catch {
+      // Hold already released
+    }
+    stands.delete(stand.siteId);
+  }
+
+  function dropOverworldModels() {
+    for (const ow of owModels.values()) {
+      try { ow.hold?.release?.(); } catch { /* ignore */ }
+    }
+    owModels.clear();
+  }
+
+  function standDown() {
+    for (const st of [...stands.values()]) takeDownStand(st);
+    dropOverworldModels();
+  }
+
+  function destroyAll() {
+    for (const s of director.active.values()) delete s._liveExteriorFoes;
+    standDown();
+    director.clearAll();
+  }
+
+  function siteCenterWorld(site) {
+    const tVec = deps.pixelTranslation(site.px, site.py);
+    const lx = Number.isFinite(site.lx) ? site.lx : 409.6;
+    const ly = Number.isFinite(site.ly) ? site.ly : 0;
+    const lz = Number.isFinite(site.lz) ? site.lz : 409.6;
+    return [tVec[0] + lx, tVec[1] + ly, tVec[2] + lz];
+  }
+
+  function chooseSiteSpot(site, { fallbackNearPlayer = false } = {}) {
+    const bp = getMiniLocationBlueprint(site?.typeId);
+    const col = deps.collider?.();
+    if (!site || !bp || !col?.heightAt) return false;
+    if (Number.isFinite(site.lx) && Number.isFinite(site.lz)) return true;
+
+    const tVec = deps.pixelTranslation(site.px, site.py);
+    const radius = Number(bp.placement?.radius) || 10;
+    const maxSlope = Number(bp.placement?.maxSlope) || 1.6;
+    const heightAt = (wx, wz) => col.heightAt(wx, wz);
+
+    let bestSpot = null;
+    let bestDelta = Infinity;
+    for (let k = 0; k < SPOT_TRIES; k++) {
+      const [candX, candZ] = pickCandidateSpot(site.seed, k);
+      const wx = tVec[0] + candX;
+      const wz = tVec[2] + candZ;
+      if (typeof deps.spotOk === 'function' && !deps.spotOk(wx, wz, radius + 3)) continue;
+      const slope = checkCampFootprintSlope(heightAt, wx, wz, radius, maxSlope);
+      if (!slope.suitable) continue;
+      if (slope.maxSlopeDelta < bestDelta) {
+        bestDelta = slope.maxSlopeDelta;
+        bestSpot = [candX, slope.centerHeight - tVec[1], candZ];
+      }
+    }
+
+    if (!bestSpot && fallbackNearPlayer) {
+      const pPos = deps.playerPos?.() ?? [tVec[0] + 409.6, tVec[1], tVec[2] + 409.6];
+      const candX = Math.max(32, Math.min(PIXEL_SIDE - 32, (pPos[0] - tVec[0]) + 12));
+      const candZ = Math.max(32, Math.min(PIXEL_SIDE - 32, (pPos[2] - tVec[2]) + 12));
+      const gy = heightAt(tVec[0] + candX, tVec[2] + candZ);
+      bestSpot = [candX, (Number.isFinite(gy) ? gy : tVec[1]) - tVec[1], candZ];
+    }
+
+    if (!bestSpot) return false;
+    site.lx = bestSpot[0];
+    site.ly = bestSpot[1];
+    site.lz = bestSpot[2];
+    return true;
+  }
+
+  function rebuildStandBatches(stand, tVec) {
+    stand.batches.length = 0;
+    for (const fl of stand.flatSpecs) {
+      const batch = deps.renderer?.createBillboardBatch?.(fl.arch, fl.rec, fl.sz, [[tVec[0] + fl.lx, tVec[1] + fl.ly, tVec[2] + fl.lz]]);
+      if (batch) stand.batches.push(batch);
+    }
+    stand.builtOrigin = [tVec[0], tVec[1], tVec[2]];
+  }
+
+  async function buildStand(site) {
+    const bp = getMiniLocationBlueprint(site.typeId);
+    const pixel = deps.pixelBuilt?.(site.px, site.py);
+    const col = deps.collider?.();
+    if (!bp || !pixel || !col?.heightAt) return;
+
+    if (!chooseSiteSpot(site)) {
+      director.active.delete(site.id);
+      return;
+    }
+
+    const myGen = ++gen;
+    const hold = deps.pipeline.holdPlace('minidungeon', site.id);
+    const tVec = deps.pixelTranslation(site.px, site.py);
+    const stand = {
+      siteId: site.id,
+      px: site.px,
+      py: site.py,
+      gen: myGen,
+      hold,
+      ready: false,
+      failed: false,
+      builtOrigin: [tVec[0], tVec[1], tVec[2]],
+      meshes: [],
+      batches: [],
+      flatSpecs: [],
+      lightSpecs: [],
+      targetSpecs: [],
+      foes: [],
+      foesPending: 0,
+      foesSpawned: false,
+      entranceLocalPos: null,
+    };
+    stands.set(site.id, stand);
+
+    const heightAt = (wx, wz) => col.heightAt(wx, wz);
+
+    const baseLocal = trs(site.lx, 0, site.lz, 0, site.yaw, 0);
+    const colFrame = deps.floatingFrame ? onFloatingFrame(deps.floatingFrame(), tVec) : null;
+    const bucket = `${BUCKET_PREFIX}${site.id}`;
+    const cosY = Math.cos(site.yaw);
+    const sinY = Math.sin(site.yaw);
+    const toWorldXZ = (dx, dz) => [
+      tVec[0] + site.lx + dx * cosY + dz * sinY,
+      tVec[2] + site.lz - dx * sinY + dz * cosY,
+    ];
+    const toLocalXZ = (dx, dz) => [
+      site.lx + dx * cosY + dz * sinY,
+      site.lz - dx * sinY + dz * cosY,
+    ];
+
+    const modelSpecs = [];
+    if (bp.exterior?.entrance) {
+      modelSpecs.push({ ...bp.exterior.entrance, kind: 'entrance' });
+    }
+    for (const m of bp.exterior?.models ?? []) {
+      modelSpecs.push({ ...m, kind: 'prop' });
+    }
+    for (const c of bp.containers ?? []) {
+      if (c.where !== 'exterior') continue;
+      modelSpecs.push({ ...c, kind: 'container' });
+    }
+
+    for (const spec of modelSpecs) {
+      let gpu = null;
+      try {
+        gpu = await hold.getGpuMesh(Number(spec.modelId));
+      } catch {
+        gpu = null;
+      }
+      if (stands.get(site.id) !== stand || stand.gen !== myGen) return;
+      const cpu = deps.cpuModel?.(Number(spec.modelId));
+      if (!gpu || !cpu) continue;
+
+      if (typeof deps.prepare === 'function') {
+        await deps.prepare(gpu, pixel);
+      }
+      if (stands.get(site.id) !== stand || stand.gen !== myGen) return;
+
+      const curT = deps.pixelTranslation(site.px, site.py);
+      const dx = Number(spec.dx) || 0;
+      const dz = Number(spec.dz) || 0;
+      const [wx, wz] = [curT[0] + site.lx + dx * cosY + dz * sinY, curT[2] + site.lz - dx * sinY + dz * cosY];
+      const [lx, lz] = toLocalXZ(dx, dz);
+      const wy = snapPropToGround(heightAt, wx, wz, (Number(spec.dy) || 0) - (Number(spec.sinkM) || 0), curT[1] + site.ly);
+      const ly = wy - curT[1];
+      const localMat = trs(lx, ly, lz, 0, site.yaw + (Number(spec.yawDeg) || 0) * DEG2RAD, 0);
+
+      stand.meshes.push({ gpu, local: localMat, matrix: new Float32Array(16) });
+      if (cpu.positions && cpu.indices) {
+        col.addMesh?.(cpu.positions, cpu.indices, localMat, {
+          bucket,
+          frame: colFrame,
+          staticOrigin: colFrame ? null : curT,
+        });
+      }
+
+      const localBox = worldAabb(cpu.positions, localMat);
+      if (spec.kind === 'entrance') {
+        stand.entranceLocalPos = [lx, ly, lz];
+        stand.targetSpecs.push({
+          key: `md:enter:${site.id}`,
+          localBox,
+          distance: RAY_DISTANCE,
+          reach: STATIC_NPC_ACTIVATION_DISTANCE,
+          kind: 'entrance',
+          siteId: site.id,
+        });
+      } else if (spec.kind === 'container') {
+        stand.targetSpecs.push({
+          key: `md:cont:${site.id}:${spec.id}`,
+          localBox,
+          distance: RAY_DISTANCE,
+          reach: TREASURE_ACTIVATION_DISTANCE,
+          kind: 'container',
+          siteId: site.id,
+          containerId: spec.id,
+        });
+      }
+    }
+
+    // Flats & lights
+    for (const fl of bp.exterior?.flats ?? []) {
+      const arch = Number(fl.archive);
+      const rec = Number(fl.record) || 0;
+      const tex = await deps.getTexture?.(arch);
+      if (stands.get(site.id) !== stand || stand.gen !== myGen) return;
+      if (!tex || rec >= tex.recordCount) continue;
+      deps.uploadRecord?.(arch, rec);
+      const sz = billboardSize(tex, rec);
+      const curT = deps.pixelTranslation(site.px, site.py);
+      const [lx, lz] = toLocalXZ(Number(fl.dx) || 0, Number(fl.dz) || 0);
+      const [wx, wz] = [curT[0] + lx, curT[2] + lz];
+      const wy = snapPropToGround(heightAt, wx, wz, Number(fl.dy) || 0, curT[1] + site.ly);
+      const ly = wy - curT[1];
+      stand.flatSpecs.push({ arch, rec, sz, lx, ly, lz });
+      if (fl.light && Number.isFinite(lx) && Number.isFinite(ly) && Number.isFinite(lz)) {
+        const range = Number(fl.light.range) || 12;
+        const color = Array.isArray(fl.light.color) ? fl.light.color : [1.0, 0.72, 0.38];
+        stand.lightSpecs.push({ lx, ly: ly + 0.75, lz, range, color });
+      }
+    }
+
+    rebuildStandBatches(stand, deps.pixelTranslation(site.px, site.py));
+    if (baseLocal[15] !== 1) return;
+    stand.ready = true;
+  }
+
+  function spawnExteriorFoesForSite(site, stand) {
+    if (stand.foesSpawned || !site.hostile || site.foesAlive <= 0) return;
+    stand.foesSpawned = true;
+    if (Array.isArray(site._liveExteriorFoes) && site._liveExteriorFoes.length > 0) {
+      const alivePrev = site._liveExteriorFoes.filter(isFoeAlive);
+      site._liveExteriorFoes = null;
+      if (alivePrev.length > 0) {
+        stand.foes.push(...alivePrev);
+        return;
+      }
+    }
+    const bp = getMiniLocationBlueprint(site.typeId);
+    if (!bp || bp.kind !== 'overworld') return;
+
+    const tVec = deps.pixelTranslation(site.px, site.py);
+    const col = deps.collider?.();
+    const cosY = Math.cos(site.yaw);
+    const sinY = Math.sin(site.yaw);
+    const sps = bp.encounters?.spawnPoints?.length ? bp.encounters.spawnPoints : [{ dx: 0, dz: 2.5 }];
+    const count = Math.min(site.foesAlive, site.roster.length || site.foesAlive);
+
+    for (let i = 0; i < count; i++) {
+      const sp = sps[i % sps.length];
+      const wx = tVec[0] + site.lx + (Number(sp.dx) || 0) * cosY + (Number(sp.dz) || 0) * sinY;
+      const wz = tVec[2] + site.lz - (Number(sp.dx) || 0) * sinY + (Number(sp.dz) || 0) * cosY;
+      const gy = col?.heightAt?.(wx, wz);
+      const wy = Number.isFinite(gy) ? gy : (tVec[1] + site.ly);
+      const mob = site.roster[i]?.mobileType ?? 136;
+      stand.foesPending += 1;
+      Promise.resolve(
+        deps.spawnExteriorFoe?.(mob, [wx, wy, wz], {
+          yaw: site.yaw + i * 0.7,
+          loose: true,
+          hostile: true,
+          transient: true,
+          feetGiven: true,
+        }),
+      )
+        .then((rec) => {
+          if (rec && rec.ai && rec.entity) {
+            rec._miniDungeonId = site.id;
+            stand.foes.push(rec);
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          stand.foesPending = Math.max(0, stand.foesPending - 1);
+        });
+    }
+  }
+
+  function frame() {
+    const built = deps.built?.();
+    if (!built) return;
+    const nowMin = Math.floor(deps.worldMinutes?.() ?? 0);
+    const playerLevel = deps.playerLevel?.() ?? 1;
+    const pPos = deps.playerPos?.();
+
+    // 1. Consider built wilderness pixels
+    for (const p of built.values()) {
+      if (!p || p.homeTown || p.hasLocation) continue;
+      if (typeof deps.hasLocationAtPixel === 'function' && deps.hasLocationAtPixel(p.px, p.py)) continue;
+      if (typeof deps.isOceanPixel === 'function' && deps.isOceanPixel(p.px, p.py)) continue;
+      const climateBase = deps.climateBaseAtPixel?.(p.px, p.py) ?? 300;
+      director.considerPixel({
+        px: p.px,
+        py: p.py,
+        climateBase,
+        hasLocation: Boolean(p.homeTown || p.hasLocation || deps.hasLocationAtPixel?.(p.px, p.py)),
+        isOcean: false,
+        nowMinutes: nowMin,
+        playerLevel,
+      });
+    }
+
+    // 2. Ensure active sites on built pixels have stands, and check distances
+    for (const site of director.active.values()) {
+      const pixel = built.get(`${site.px},${site.py}`);
+      let stand = stands.get(site.id);
+      if (pixel && !stand) {
+        buildStand(site).catch((err) => console.warn('[miniDungeons] buildStand', err?.message ?? err));
+        stand = stands.get(site.id);
+      } else if (!pixel && stand) {
+        takeDownStand(stand);
+        stand = null;
+      }
+
+      if (!stand?.ready || !pPos) continue;
+      const curT = deps.pixelTranslation(stand.px, stand.py);
+      if (
+        Math.abs(curT[0] - stand.builtOrigin[0]) > 0.01 ||
+        Math.abs(curT[1] - stand.builtOrigin[1]) > 0.01 ||
+        Math.abs(curT[2] - stand.builtOrigin[2]) > 0.01
+      ) {
+        rebuildStandBatches(stand, curT);
+      }
+
+      const bp = getMiniLocationBlueprint(site.typeId);
+      const [cx, , cz] = siteCenterWorld(site);
+      const dx = cx - pPos[0];
+      const dz = cz - pPos[2];
+      const dist = Math.hypot(dx, dz);
+
+      if (dist <= SPOTTED_HUD_M && director.markSpottedHud(site.id)) {
+        const dist10 = Math.max(10, Math.round(dist / 10) * 10);
+        const dir = sceneCompassWord(dx, dz);
+        hudText(t('miniDungeons.spotted', 'You see something interesting about {distance} m to the {direction}.', {
+          distance: String(dist10),
+          direction: dir,
+        }));
+      }
+      if (dist <= DISCOVER_M) {
+        director.markDiscovered(site.id);
+      }
+      if (dist <= FOE_SPAWN_M && bp?.kind === 'overworld' && site.hostile && !stand.foesSpawned) {
+        spawnExteriorFoesForSite(site, stand);
+      }
+      if (stand.foesSpawned && site.foesAlive > 0 && (stand.foes.length > 0 || stand.foesPending > 0)) {
+        const alive = stand.foesPending + stand.foes.filter((f) => isFoeAlive(f)).length;
+        if (alive !== site.foesAlive) {
+          const res = director.setFoesAlive(site.id, alive);
+          if (res.justCleared && bp) {
+            hudText(t('miniDungeons.cleared', '{name} cleared!', { name: localizedBpName(bp) }));
+          }
+        }
+      }
+    }
+
+    // 3. Prune far unloaded sites
+    const removed = director.pruneFar(pPos, built, (px, py) => deps.pixelTranslation(px, py));
+    for (const id of removed) {
+      const st = stands.get(id);
+      if (st) takeDownStand(st);
+    }
+  }
+
+  function draw(renderer) {
+    if (!renderer?.drawMesh) return;
+    for (const st of stands.values()) {
+      if (!st.ready) continue;
+      const pixel = deps.pixelBuilt?.(st.px, st.py);
+      if (!pixel) continue;
+      const tVec = deps.pixelTranslation(st.px, st.py);
+      const trans = trs(tVec[0], tVec[1], tVec[2], 0, 0, 0);
+      for (const m of st.meshes) {
+        multiply(trans, m.local, m.matrix);
+        renderer.drawMesh(m.gpu, m.matrix, pixel.texRemap ?? null);
+      }
+    }
+  }
+
+  function billboardBatches() {
+    const out = [];
+    for (const st of stands.values()) {
+      if (!st.ready) continue;
+      for (const b of st.batches) out.push(b);
+    }
+    return out;
+  }
+
+  function lights() {
+    const out = [];
+    for (const st of stands.values()) {
+      if (!st.ready) continue;
+      const tVec = deps.pixelTranslation(st.px, st.py);
+      for (const l of st.lightSpecs) {
+        const x = tVec[0] + l.lx;
+        const y = tVec[1] + l.ly;
+        const z = tVec[2] + l.lz;
+        if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) continue;
+        out.push(adoptLight({ x, y, z, range: l.range, color: l.color }, l));
+      }
+    }
+    return out;
+  }
+
+  function targets() {
+    const out = [];
+    for (const st of stands.values()) {
+      if (!st.ready) continue;
+      const tVec = deps.pixelTranslation(st.px, st.py);
+      for (const tgt of st.targetSpecs) {
+        const b = tgt.localBox;
+        out.push({
+          ...tgt,
+          aabb: {
+            min: [b.min[0] + tVec[0], b.min[1] + tVec[1], b.min[2] + tVec[2]],
+            max: [b.max[0] + tVec[0], b.max[1] + tVec[1], b.max[2] + tVec[2]],
+          },
+        });
+      }
+    }
+    return out;
+  }
+
+  function hoverName(key) {
+    if (typeof key !== 'string' || !key.startsWith('md:')) return null;
+    const parts = key.split(':');
+    const site = director.getSite(parts[2]);
+    if (!site) return null;
+    const bp = getMiniLocationBlueprint(site.typeId);
+    if (parts[1] === 'enter') {
+      return {
+        title: localizedBpName(bp),
+        subs: [t('miniDungeons.enterSub', 'Enter')],
+      };
+    }
+    if (parts[1] === 'cont') {
+      const cont = site.containers.find((c) => c.id === parts[3]);
+      if (!cont) return null;
+      return {
+        title: cont.role === 'main'
+          ? t('miniDungeons.chestMain', 'Strongbox')
+          : t('miniDungeons.chestSide', 'Supply Crate'),
+        subs: [localizedBpName(bp)],
+      };
+    }
+    return null;
+  }
+
+  function activate(key) {
+    if (typeof key !== 'string' || !key.startsWith('md:')) return false;
+    const parts = key.split(':');
+    const site = director.getSite(parts[2]);
+    if (!site) return false;
+    const bp = getMiniLocationBlueprint(site.typeId);
+    if (parts[1] === 'enter') {
+      const stand = stands.get(site.id);
+      const pos = stand?.entranceLocalPos
+        ? (() => {
+            const tVec = deps.pixelTranslation(stand.px, stand.py);
+            return [tVec[0] + stand.entranceLocalPos[0], tVec[1] + stand.entranceLocalPos[1], tVec[2] + stand.entranceLocalPos[2]];
+          })()
+        : siteCenterWorld(site);
+      deps.enterMiniDungeon?.(site, { worldPos: pos, yaw: site.yaw });
+      return true;
+    }
+    if (parts[1] === 'cont') {
+      const cont = site.containers.find((c) => c.id === parts[3]);
+      if (!cont) return false;
+      const res = director.markContainerOpened(site.id, cont.id);
+      if (res.justCleared && bp) {
+        hudText(t('miniDungeons.cleared', '{name} cleared!', { name: localizedBpName(bp) }));
+      }
+      if (typeof deps.openLootList === 'function') {
+        deps.openLootList(cont.items, {
+          items: cont.items,
+          title: cont.role === 'main' ? t('miniDungeons.chestMain', 'Strongbox') : t('miniDungeons.chestSide', 'Supply Crate'),
+          onChanged: () => {},
+        });
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function compassMarks(feet) {
+    if (!feet) return [];
+    const out = [];
+    for (const site of director.active.values()) {
+      const [cx, , cz] = siteCenterWorld(site);
+      const d = Math.hypot(cx - feet[0], cz - feet[2]);
+      if (d > COMPASS_REACH_M) continue;
+      out.push({
+        profession: site.cleared ? 'minidungeon_cleared' : 'minidungeon',
+        at: [cx, 0, cz],
+        d,
+        reach: COMPASS_REACH_M,
+      });
+    }
+    return out;
+  }
+
+  function overworldMarks() {
+    const out = [];
+    for (const site of director.active.values()) {
+      const bp = getMiniLocationBlueprint(site.typeId);
+      const [cx, cy, cz] = siteCenterWorld(site);
+      const label = site.discovered ? localizedBpName(bp) : '?';
+      out.push({
+        key: `md:${site.id}`,
+        at: [cx, cy + 2, cz],
+        label,
+        ...(site.cleared ? { sub: t('miniDungeons.clearedTag', 'Cleared') } : {}),
+        kind: site.cleared ? 'lair' : 'place dungeon',
+      });
+    }
+    return out;
+  }
+
+  function loadOwModel(site) {
+    const bp = getMiniLocationBlueprint(site.typeId);
+    const modelId = Number(bp?.overworldIcon?.modelId) || 43509;
+    const e = {
+      key: site.id,
+      px: site.px,
+      py: site.py,
+      ready: false,
+      gpu: null,
+      local: null,
+      box: null,
+      h: 0,
+      texRemap: new Map(),
+      matrix: new Float32Array(16),
+      hold: deps.pipeline.holdPlace('owminidungeon', site.id),
+    };
+    owModels.set(site.id, e);
+    (async () => {
+      const gpu = await e.hold.getGpuMesh(modelId);
+      const cpu = deps.cpuModel?.(modelId);
+      if (!gpu || !cpu || owModels.get(site.id) !== e) return;
+      const pixel = deps.pixelBuilt?.(site.px, site.py);
+      if (pixel && typeof deps.prepare === 'function') {
+        await deps.prepare(gpu, pixel);
+      }
+      if (owModels.get(site.id) !== e) return;
+      const local = trs(site.lx ?? 409.6, 0, site.lz ?? 409.6, 0, site.yaw, 0);
+      const box = transformedAabb(deps.archAabb?.(modelId, cpu.positions) ?? [-2, 0, -2, 2, 4, 2], local);
+      const h = Math.max(0.5, box[4] - Math.max(0, box[1]));
+      Object.assign(e, { ready: true, gpu, local, box, h, texRemap: pixel?.texRemap ?? e.texRemap });
+    })().catch(() => {});
+  }
+
+  function drawOverworldModels(eye, up, blend) {
+    if (!eye) return;
+    const pPos = deps.playerPos?.() ?? [0, 0, 0];
+    const candidates = [];
+    for (const s of director.active.values()) {
+      const [cx, , cz] = siteCenterWorld(s);
+      candidates.push({ key: s.id, d: Math.hypot(cx - pPos[0], cz - pPos[2]), site: s });
+    }
+    const list = dungeonModelSet(candidates, 8);
+    const keep = new Set(list.map((g) => g.key));
+    startDungeonLoads(list, owModels, up, (g) => loadOwModel(g.site), 1);
+    for (const [k, e] of owModels) {
+      if (!keep.has(k)) {
+        e.hold?.release?.();
+        owModels.delete(k);
+      }
+    }
+    for (const e of owModels.values()) {
+      if (!e.ready) continue;
+      const site = director.getSite(e.key);
+      if (!site) continue;
+      const tVec = deps.pixelTranslation(site.px, site.py);
+      const foot = (e.foot ??= modelFoot(e.box));
+      _owAt[0] = tVec[0] + foot[0];
+      _owAt[1] = tVec[1] + (site.ly ?? 0);
+      _owAt[2] = tVec[2] + foot[2];
+      const fullGrow = Math.max(1, Math.min(12, OVERWORLD_ICON_M / e.h));
+      const g = 1 + (fullGrow - 1) * (Number.isFinite(blend) ? Math.max(0, Math.min(1, blend)) : 1);
+      if (!owDungeonDrawn(g, true)) continue;
+      deps.renderer?.drawMesh?.(e.gpu, grownModelMatrix(e.local, e.box, _owAt, g, e.matrix), e.texRemap, { noShadow: true });
+    }
+  }
+
+  function forceSpawnHere(typeId, forcedHostile = null) {
+    const pxInfo = deps.currentPixel?.();
+    if (!pxInfo) return null;
+    const old = director.getSiteByPixel(pxInfo.x, pxInfo.y);
+    if (old && stands.has(old.id)) takeDownStand(stands.get(old.id));
+    const climateBase = deps.climateBaseAtPixel?.(pxInfo.x, pxInfo.y) ?? 300;
+    const nowMin = Math.floor(deps.worldMinutes?.() ?? 0);
+    const site = director.forceSpawn({
+      px: pxInfo.x,
+      py: pxInfo.y,
+      typeId,
+      climateBase,
+      nowMinutes: nowMin,
+      playerLevel: deps.playerLevel?.() ?? 1,
+      forcedHostile,
+    });
+    if (site) {
+      chooseSiteSpot(site, { fallbackNearPlayer: true });
+      frame();
+    }
+    return site;
+  }
+
+  function teleportToActive(typeId = null) {
+    let target = null;
+    if (typeId) {
+      for (const s of director.active.values()) {
+        if (s.typeId === typeId) {
+          target = s;
+          break;
+        }
+      }
+      if (!target) target = forceSpawnHere(typeId, null);
+    } else {
+      const pPos = deps.playerPos?.() ?? [0, 0, 0];
+      let bestD = Infinity;
+      for (const s of director.active.values()) {
+        const [cx, , cz] = siteCenterWorld(s);
+        const d = Math.hypot(cx - pPos[0], cz - pPos[2]);
+        if (d < bestD) {
+          bestD = d;
+          target = s;
+        }
+      }
+    }
+    if (!target) return { ok: false, message: 'No active mini-location found.' };
+    const [cx, cy, cz] = siteCenterWorld(target);
+    const col = deps.collider?.();
+    const wx = cx;
+    const wz = cz - 5.5;
+    const gy = col?.heightAt?.(wx, wz);
+    const wy = Number.isFinite(gy) ? gy : cy;
+    deps.placeFeet?.([wx, wy + 0.2, wz], Math.atan2(cx - wx, cz - wz));
+    return { ok: true, message: `Teleported to ${target.typeId} (${target.hostile ? `${target.foesAlive} foes` : 'safe'}).` };
+  }
+
+  return {
+    director,
+    frame,
+    draw,
+    billboardBatches,
+    lights,
+    targets,
+    hoverName,
+    activate,
+    compassMarks,
+    overworldMarks,
+    drawOverworldModels,
+    dropOverworldModels,
+    forceSpawnHere,
+    teleportToActive,
+    siteCenterWorld,
+    getActiveSite: (id) => director.getSite(id),
+    snapshot: () => director.snapshotActive(),
+    restore: (list) => {
+      for (const s of director.active.values()) delete s._liveExteriorFoes;
+      standDown();
+      director.restoreActive(list);
+    },
+    standDown,
+    destroyAll,
+  };
+}

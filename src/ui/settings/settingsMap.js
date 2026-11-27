@@ -515,6 +515,13 @@ export const CATEGORIES = Object.freeze([
       'port:apotheosisTravelInterrupts',
       'port:apotheosisTempleSieges',
     ]),
+    sec('miniDungeons', () => t('settings.sec.miniDungeons', 'Mini-dungeons'), [
+      'feat:mini-dungeons-enabled',
+      'feat:mini-dungeons-frequency',
+      'feat:mini-dungeons-loot-amount',
+      'feat:mini-dungeons-loot-quality',
+      'feat:mini-dungeons-enemy-chance',
+    ]),
   ]),
 ]);
 

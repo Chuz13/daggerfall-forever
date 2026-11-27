@@ -132,6 +132,7 @@ export function createTravelViewMarks(host) {
     // standing about me (scenes/portHost.js overworldMarks), and its docks over the first quay laid (scenes/quayPool.js)
     for (const m of host.portHost?.overworldMarks() ?? []) marks.push(m);
     for (const m of host.quays?.overworldMarks() ?? []) marks.push(m);
+    for (const m of host.miniDungeonsHost?.overworldMarks?.() ?? []) marks.push(m);
     // BOUNTY-OVERWORLD (the player: "can the bounties also be shown on the overworld map"): EVERY BOUNTY I HOLD - its
     // hunt's pixel (the held map's black circle, scenes/bountyHost.js mapMarks), its foes and its distance, held at the
     // edge off the picture as the journey's end is, so the way to it is always shown

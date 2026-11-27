@@ -18,6 +18,7 @@ import { ChoiceWindow } from '../ui/talkWindow.js';
 import { exteriorOpenSpellFor, consumeDoorSpell } from './shared.js';
 import { playerEntity, surfacePlayer } from '../characters/playerEntity.js';
 import { freeLodgedFeet } from '../characters/foeSpacing.js';
+import { sanitizeClimateBase } from '../world/miniDungeons/miniDungeonBlueprint.js';
 import {
   APOTHEOSIS_PORTFOLIOS,
   APOTHEOSIS_PORTFOLIO_ALTAR_SWITCH_COST,
@@ -217,12 +218,13 @@ export function getTempleCultDoorSubtitle(entity, bd, mapId, factionDict = null)
 export function createSanctuaryInteriorEntry(site, {
   mapId = 0,
   regionIndex = 0,
-  climateBase = 230,
+  climateBase = 300,
   season = 0,
   hatchWorldPos = [0, 0, 0],
   hatchYaw = 0,
 } = {}) {
   if (!site) return null;
+  const safeClimateBase = sanitizeClimateBase(climateBase);
   const dfBlock = buildSanctuaryBlock(site);
   const mid = Number(mapId || site.mapId || 0) >>> 0;
   const reg = Number.isInteger(regionIndex) ? regionIndex : (site.regionIndex ?? 0);
@@ -256,13 +258,13 @@ export function createSanctuaryInteriorEntry(site, {
     dfLocation: {
       name: site.locationName || '',
       regionIndex: reg,
-      climate: { worldClimate: climateBase },
+      climate: { worldClimate: safeClimateBase },
       mapTableData: { mapId: mid },
     },
     blockX: 0,
     blockY: 0,
     recordIndex: 0,
-    climateBase,
+    climateBase: safeClimateBase,
     season,
     cultSanctuarySite: site,
     cultSanctuaryYaw: hatchYaw,

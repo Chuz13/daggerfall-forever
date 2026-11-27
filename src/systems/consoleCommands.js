@@ -43,6 +43,7 @@
 import { getBool } from './settings/settings.js';
 import { staffPowers, setStaffPowers, staffNoclip, playerEntity, surfacePlayer, forcePlayerDeath } from '../characters/playerEntity.js';
 import { addGoldPieces, addItem, letterOfCredit } from './inventory.js';
+import { getMiniLocationBlueprint, listMiniLocationBlueprints } from './miniDungeons/miniDungeonCatalog.js';
 import { MOBILE_TYPES } from '../characters/mobile/mobileTypes.js';
 import { worldMinutes, setWorldMinutes, advanceOwnMinutes } from './worldTick.js';
 import { setSyntheticTimeIncrease } from './effectBroker.js';
@@ -5093,6 +5094,81 @@ registerCommand(
 
 registerCommand('racecheck', 'Alias: raceaudit', 'racecheck [all [lvl]]', (args = []) =>
   getConsoleCommand('raceaudit').callback(args),
+);
+
+let _miniDungeonRt = null;
+export function registerMiniDungeonRuntime(rt) {
+  _miniDungeonRt = rt || null;
+}
+
+registerCommand(
+  'md_list',
+  'List mini-location blueprints and active instances: md_list',
+  'md_list',
+  () => {
+    const types = listMiniLocationBlueprints().map((bp) => `${bp.id} (${bp.kind}, "${bp.name}")`);
+    const host = _miniDungeonRt?.host?.();
+    const active = host ? [...host.director.active.values()] : [];
+    const activeLines = active.map((s) => `${s.id} [${s.typeId}] @ (${s.px},${s.py}) ${s.hostile ? `${s.foesAlive} foes` : 'safe'}${s.cleared ? ' CLEARED' : ''}`);
+    return `Types: ${types.join(', ')} | Active (${active.length}): ${activeLines.length ? activeLines.join('; ') : 'none'}`;
+  },
+);
+
+registerCommand(
+  'md_spawn',
+  'Force-spawn a mini-location in current pixel: md_spawn <typeId> [safe|hostile]',
+  'md_spawn <typeId> [safe|hostile]',
+  (args = []) => {
+    const host = _miniDungeonRt?.host?.();
+    if (!host) return 'Mini-dungeons runtime unavailable.';
+    const typeId = String(args[0] || '').trim();
+    if (!typeId) return 'Usage: md_spawn <typeId> [safe|hostile]';
+    if (!getMiniLocationBlueprint(typeId)) return `Unknown mini-location type: ${typeId}`;
+    const modeArg = String(args[1] || '').toLowerCase();
+    const forcedHostile = modeArg === 'safe' ? false : modeArg === 'hostile' ? true : null;
+    const site = host.forceSpawnHere(typeId, forcedHostile);
+    if (!site) return 'Could not spawn mini-location at current pixel.';
+    return `Spawned ${site.typeId} (${site.id}) @ (${site.px},${site.py}) ${site.hostile ? `${site.foesAlive} foes` : 'safe'}.`;
+  },
+);
+
+registerCommand(
+  'md_tp',
+  'Teleport near an active mini-location: md_tp [typeId]',
+  'md_tp [typeId]',
+  (args = []) => {
+    const host = _miniDungeonRt?.host?.();
+    if (!host) return 'Mini-dungeons runtime unavailable.';
+    const typeId = String(args[0] || '').trim() || null;
+    const res = host.teleportToActive(typeId);
+    return res?.message || 'Teleport failed.';
+  },
+);
+
+registerCommand(
+  'md_enter',
+  'Enter an underground mini-location: md_enter <typeId>',
+  'md_enter <typeId>',
+  async (args = []) => {
+    const host = _miniDungeonRt?.host?.();
+    const enter = _miniDungeonRt?.enter;
+    if (!host || !enter) return 'Mini-dungeons runtime unavailable.';
+    const typeId = String(args[0] || 'ruined_cellar').trim();
+    const bp = getMiniLocationBlueprint(typeId);
+    if (!bp) return `Unknown mini-location type: ${typeId}`;
+    if (bp.kind !== 'underground') return `${typeId} is an overworld site; use md_tp ${typeId}.`;
+    let site = null;
+    for (const s of host.director.active.values()) {
+      if (s.typeId === typeId) {
+        site = s;
+        break;
+      }
+    }
+    if (!site) site = host.forceSpawnHere(typeId, null);
+    if (!site) return `Failed to spawn ${typeId}.`;
+    const ok = await enter(site, { yaw: site.yaw });
+    return ok ? `Entered ${typeId} (${site.id}).` : `Failed to enter ${typeId}.`;
+  },
 );
 
 /** THE PORT'S DOOR (the departure above). ConsoleUI.ToggleConsole

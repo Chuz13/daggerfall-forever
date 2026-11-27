@@ -403,6 +403,8 @@ import { HOME_ENTRIES, homePriceOk, homeOnlinePrice, rentCost, rentDaysLeft, HOM
 import { isOfflineHousingActive } from '../systems/uiPrefs.js';
 import { isOfflineHouseOwned } from '../systems/offlineHomes.js';
 import { getTempleCultDoorSubtitle, createSanctuaryInteriorEntry, spawnCultInteriorGuardians, reattachCultInteriorGuardians, isPlayerCultSiteOwned, interiorCultAltarTargets, interiorCultAltarHoverName, activateInteriorCultAltar } from './apotheosisCultHost.js';
+import { createMiniDungeonInteriorEntry, spawnMiniDungeonInteriorFoes, watchMiniDungeonInteriorFoes, mapMiniDungeonContainers } from './miniDungeons/miniDungeonInterior.js';
+import { getMiniLocationBlueprint } from '../systems/miniDungeons/miniDungeonCatalog.js';
 import { getApotheosisTempleServiceBlock, getCultSite } from '../systems/apotheosis/apotheosisCult.js';
 import { homeListedPrice } from '../net/homeListingLaw.js';   // FOUNDATION F3: a row's price
 // HOME-RENT: a home's rooms, rented at its door and offered, priced and collected in its owner's decorator
@@ -2614,6 +2616,7 @@ export function createWorldModes(host) {
   let exteriorDoor = null;
   let interiorCabin = null;   // SAILING-CABINS: this boat's private room, never the bank's scene - WAGONS1: or the caravan's (systems/caravanRoom.js; isCaravanRoom tells them apart)
   let interiorCultSanctuary = null;
+  let interiorMiniDungeon = null;
   /** WAGONS1: the private room's scene-cache name - a ship cabin's by its boat, the caravan's one a character. */
   const privateRoomSceneName = (room) => (isCaravanRoom(room) ? CARAVAN_SCENE_NAME : cabinSceneName(room.uid));
   /** GetNameBankOfCurrentRegion (PlayerGPS.cs:421-427) - F016. An
@@ -3396,6 +3399,7 @@ export function createWorldModes(host) {
     // simply dropped them and said nothing.
     interiorCtx.containers.forEach((c, i) => {
       if (c.hidden) return;   // BASE-HIDE: taken out of the room
+      if (interiorMiniDungeon && !interiorMiniDungeon.containerMap.has(i)) return;
       targets.push({ key: `container:${i}`, aabb: worldAabb(c.cpu.positions, c.matrix), distance: RAY_DISTANCE, reach: TREASURE_ACTIVATION_DISTANCE, surface: true });   // S2b; WHERE-ROBES: struck at its mesh (activate.js), so what stands on it is reached
     });
     if (bedSleepingOn()) interiorCtx.beds?.forEach((bd, i) => {   // RR1: RegisterCustomActivation(41000..41002, BedActivation) - a target only while the module is on
@@ -3532,7 +3536,18 @@ export function createWorldModes(host) {
       // .cs:552-633 - by the container's FULL model id, which is why
       // the groundwork slice stopped storing only `modelIdNum % 100`.
       if (key.startsWith('container:')) {
-        const c = interiorCtx.containers[Number(key.split(':')[1])];
+        const idx = Number(key.split(':')[1]);
+        const c = interiorCtx.containers[idx];
+        if (interiorMiniDungeon) {
+          const cid = interiorMiniDungeon.containerMap.get(idx);
+          if (!cid) return null;
+          const mdCont = interiorMiniDungeon.site?.containers?.find((x) => x.id === cid);
+          return {
+            title: mdCont?.role === 'main'
+              ? t('miniDungeons.chestMain', 'Strongbox')
+              : t('miniDungeons.chestSide', 'Supply Crate'),
+          };
+        }
         const t = c && houseContainerName(c.modelIdNum);   // AUDIT-WH M3: the knob guards the ACTION arm's <Interact> and only that one (.cs:465-466); the container default has no guard
         // UXB1-N/O: somebody else's is private property, in its own colour, and says when this character has searched it
         if (t && hallMemberHere()) return decorTool.flying() && !decorTool.ghost() ? decorBuiltInPlaque(HALL_CHEST_TITLE, c, true) : { title: HALL_CHEST_TITLE };   // AUDIT GUILD1d A6: a hall's cupboard is its members' chest, as the press opens it; decorating takes it out
@@ -4929,8 +4944,22 @@ export function createWorldModes(host) {
           siteKey: interiorCultSanctuary.siteKey,
           mapId: interiorCultSanctuary.mapId,
           regionIndex: interiorCultSanctuary.regionIndex,
+          climateBase: interiorCultSanctuary.climateBase,
           origin: host.toNative(buildingOrigin()),
           yaw: interiorCultSanctuary.yaw,
+        },
+      } : {}),
+      ...(interiorMiniDungeon ? {
+        miniDungeon: {
+          instanceId: interiorMiniDungeon.instanceId,
+          typeId: interiorMiniDungeon.typeId,
+          px: interiorMiniDungeon.px,
+          py: interiorMiniDungeon.py,
+          mapId: interiorMiniDungeon.mapId,
+          regionIndex: interiorMiniDungeon.regionIndex,
+          climateBase: interiorMiniDungeon.climateBase,
+          origin: host.toNative ? host.toNative(buildingOrigin()) : null,
+          yaw: interiorMiniDungeon.yaw,
         },
       } : {}),
       door: {
@@ -7325,6 +7354,7 @@ export function createWorldModes(host) {
     for (const t of host.witches?.targets() ?? []) targets.push(t);
     for (const t of host.cultHost?.targets() ?? []) targets.push(t);
     for (const t of host.roadShrinesHost?.targets() ?? []) targets.push(t);
+    for (const t of host.miniDungeonsHost?.targets?.() ?? []) targets.push(t);
     _extList = { entries, npcs, graves, targets };
     _extMark = mark;
     return _extList;
@@ -7623,6 +7653,7 @@ export function createWorldModes(host) {
     if (key.startsWith('grave:')) return { title: 'Grave' };   // SEARCH1
     if (key.startsWith('cultHatch:') || key.startsWith('cultKeeper:')) return host.cultHost?.hoverName(key) ?? null;
     if (key.startsWith('roadShrine:')) return host.roadShrinesHost?.hoverName(key) ?? null;
+    if (key.startsWith('md:')) return host.miniDungeonsHost?.hoverName?.(key) ?? null;
     if (key.startsWith('person:')) {                                       // .cs:325-393
       const pn = npcs[Number(key.split(':')[1])];
       if (!pn) return null;
@@ -7906,6 +7937,10 @@ export function createWorldModes(host) {
     if (typeof key === 'string' && key.startsWith('roadShrine:')) {
       if (_hitDist > _hitReach) { setMidScreenText(tooFarAwayText()); return true; }
       return host.roadShrinesHost?.activate(key, getInteractionMode()) ?? true;
+    }
+    if (typeof key === 'string' && key.startsWith('md:')) {
+      if (_hitDist > _hitReach) { setMidScreenText(tooFarAwayText()); return true; }
+      return host.miniDungeonsHost?.activate?.(key, getInteractionMode()) ?? true;
     }
     if (_hitDist > _hitReach) { setMidScreenText(tooFarAwayText()); return true; }   // AUDIT 65 MC-2: ActivateStaticDoor's OWN first statement (:501-504), before the bash sound and the lock ladder
     return activateStaticDoor(entries[key], entries, false, { verb: plaqueActionFor(key) });   // HOME2: the verb the door's plaque lit, if it listed any
@@ -8790,7 +8825,23 @@ export function createWorldModes(host) {
             siteKey: hit.cultSanctuarySite.siteKey,
             mapId: hit.cultSanctuarySite.mapId ?? building?.townMapId ?? 0,
             regionIndex: hit.cultSanctuarySite.regionIndex ?? building?.regionIndex ?? 0,
+            climateBase: hit.climateBase ?? 300,
             yaw: Number.isFinite(hit.cultSanctuaryYaw) ? hit.cultSanctuaryYaw : 0,
+          }
+        : null;
+      interiorMiniDungeon = hit.miniDungeonSite
+        ? {
+            instanceId: hit.miniDungeonSite.id,
+            typeId: hit.miniDungeonSite.typeId,
+            px: hit.miniDungeonSite.px,
+            py: hit.miniDungeonSite.py,
+            mapId: hit.miniDungeonSite.mapId ?? building?.townMapId ?? 0,
+            regionIndex: hit.miniDungeonSite.regionIndex ?? building?.regionIndex ?? 0,
+            climateBase: hit.climateBase ?? 300,
+            yaw: Number.isFinite(hit.miniDungeonYaw) ? hit.miniDungeonYaw : 0,
+            site: hit.miniDungeonSite,
+            containerMap: mapMiniDungeonContainers(ctx.containers, hit.miniDungeonContainersMeta, hit.door?.matrix),
+            stopFoeWatch: null,
           }
         : null;
       if (interiorCabin && !privateVisitRoom) addPermanentScene(sceneCache(), privateRoomSceneName(interiorCabin));
@@ -8831,7 +8882,24 @@ export function createWorldModes(host) {
       interiorFoes = makeInteriorFoes(ctx);   // IF: the pool lives exactly as long as the interior does
       interiorGuards = makeInteriorGuards(ctx);   // ROAD-B: ...and so does the watch that can be called into it
       if (!_enemyRestoreInProgress) {
-        spawnCultInteriorGuardians(playerEntity, interiorBuilding, homeTownOf(interiorBuilding), interiorFoes, ctx, { say, nowMinutes: Math.floor(worldMinutes()) });
+        if (interiorMiniDungeon?.site) {
+          const siteId = interiorMiniDungeon.instanceId;
+          const typeId = interiorMiniDungeon.typeId;
+          const spawned = spawnMiniDungeonInteriorFoes(interiorMiniDungeon.site, interiorFoes, ctx, {
+            onFoesUpdated: (aliveCount) => {
+              if (interiorMiniDungeon?.instanceId !== siteId) return;
+              const res = host.miniDungeonsHost?.director?.setFoesAlive?.(siteId, aliveCount);
+              if (res?.justCleared) {
+                const bp = getMiniLocationBlueprint(typeId);
+                const label = bp?.nameKey ? t(bp.nameKey, bp.name || bp.id) : (bp?.name || typeId);
+                say(t('miniDungeons.cleared', '{name} cleared!', { name: label }));
+              }
+            },
+          });
+          interiorMiniDungeon.stopFoeWatch = spawned.stop;
+        } else {
+          spawnCultInteriorGuardians(playerEntity, interiorBuilding, homeTownOf(interiorBuilding), interiorFoes, ctx, { say, nowMinutes: Math.floor(worldMinutes()) });
+        }
       }
       ownerFoes.pools(interiorFoes, interiorGuards);   // HOST-CLOCK (scenes/ownerCatchUp.js): online with anyone else in the building's room, both pools take my clamped frame in FOE-CATCHUP's steps on the page's one plan - my player's pace, never past it
       _intNetOn = false; ensureInteriorNet();   // QUEST-PARTY phase 3b: online, the building's foes ride the room's own lane
@@ -9169,6 +9237,24 @@ export function createWorldModes(host) {
         // guild's chest - to its members the guild Stores, on the Guild tab; to anyone else, the guild's
         if (c && ((interiorHome?.hall && interiorHome.member) || interiorSeatHall?.member)) { openHallChest(); return true; }   // SEAT-HALL: a palace's cupboards are its holder's members' chest
         if (c && interiorHome && !interiorHome.own) { say(homeBelongsLine(interiorHome)); return true; }
+        if (c && interiorMiniDungeon?.site) {
+          const idx = Number(key.split(':')[1]);
+          const cid = interiorMiniDungeon.containerMap.get(idx);
+          const mdCont = cid ? interiorMiniDungeon.site.containers?.find((x) => x.id === cid) : null;
+          if (mdCont) {
+            const w = interiorInventory({ loot: { items: () => mdCont.items, storage: false } });
+            if (w) {
+              interiorOverlay = w;
+              const res = host.miniDungeonsHost?.director?.markContainerOpened?.(interiorMiniDungeon.instanceId, mdCont.id);
+              if (res?.justCleared) {
+                const bp = getMiniLocationBlueprint(interiorMiniDungeon.typeId);
+                const label = bp?.nameKey ? t(bp.nameKey, bp.name || bp.id) : (bp?.name || interiorMiniDungeon.typeId);
+                say(t('miniDungeons.cleared', '{name} cleared!', { name: label }));
+              }
+            }
+          }
+          return true;
+        }
         if (c) {
           const b = interiorBuilding;
           // PT1: `loot.houseOwned` (:919) is set in the STRANGER arm
@@ -9301,8 +9387,10 @@ export function createWorldModes(host) {
     interiorBuilding = null;   // E2: the identity + overlay leave with the interior
     standFromChair();   // SIT1: nor on a chair
     standFromCardTable();   // CARDS2: and nobody stays seated in a room they left - CARDS4: the table cashed out
+    interiorMiniDungeon?.stopFoeWatch?.();
     interiorCabin = null;
     interiorCultSanctuary = null;
+    interiorMiniDungeon = null;
     interiorHome = null;   // HOME1: and the visit's home with it
     interiorSeatHall = null;   // SEAT-HALL
     _seatHallVisit = false;   // AUDIT SEATS-3 C2: and the visit's latch
@@ -13929,7 +14017,8 @@ export function createWorldModes(host) {
         interiorWindows.clear((w) => w.dispose?.());
         standFromChair();   // SIT1: off a chair too
         standFromCardTable({ cashOut: !load });   // CARDS2b (AUDIT CARDS B1): the forced road out - a load, a quest teleport, Recall, a respawn, a sail - empties the seat as the door does; CARDS4: and cashes the table out
-        interiorCtx = null; interiorBuilding = null; interiorCabin = null; interiorCultSanctuary = null; interiorHome = null; interiorSeatHall = null; interiorOverlay = null; exteriorDoor = null; _seatHallVisit = false;   // HOME1: the visit's home with the identity
+        interiorMiniDungeon?.stopFoeWatch?.();
+        interiorCtx = null; interiorBuilding = null; interiorCabin = null; interiorCultSanctuary = null; interiorMiniDungeon = null; interiorHome = null; interiorSeatHall = null; interiorOverlay = null; exteriorDoor = null; _seatHallVisit = false;   // HOME1: the visit's home with the identity
         _insideTavern = false;   // ROAD-B B4: PlayerEnterExit.cs:874, the same latch on the teleport/load arm
         _insidePartyRestExempt = false;   // TAVERN-REST1/GUILD-REST1: cleared on the same teleport/load arm as the tavern latch above
       }
@@ -14490,6 +14579,51 @@ export function createWorldModes(host) {
         try { await enterCaravanRoom(readCaravanRoom(saved.caravanRoom), pos); } catch (e) { console.error('[worldModes] restoreInterior (caravan) failed:', e); return false; }
         return mode === 'interior';
       }
+      if (saved?.miniDungeon) {
+        if (mode !== 'exterior') return false;
+        const md = saved.miniDungeon;
+        const site = host.miniDungeonsHost?.getActiveSite?.(md.instanceId);
+        const bp = site ? getMiniLocationBlueprint(site.typeId) : null;
+        if (!site || !bp) return false;
+        const hatchWorldPos = Array.isArray(md.origin) && md.origin.length === 3 && host.fromNative
+          ? host.fromNative(md.origin)
+          : (host.miniDungeonsHost?.siteCenterWorld?.(site) ?? [0, 0, 0]);
+        const e = createMiniDungeonInteriorEntry(site, bp, {
+          hatchWorldPos,
+          hatchYaw: Number.isFinite(md.yaw) ? md.yaw : 0,
+          uploadRecord: host.uploadRecord,
+        });
+        if (!e) return false;
+        const hasEnemyRecord = saved.foes != null || saved.guards != null;
+        _enemyRestoreInProgress = hasEnemyRecord;
+        try {
+          await enterInteriorCore(e.hit, e.entries, { building: saved.building ?? e.building, pos });
+        } catch (err) {
+          console.error('[worldModes] restoreInterior (miniDungeon) failed:', err);
+          return false;
+        } finally {
+          _enemyRestoreInProgress = false;
+        }
+        if (mode === 'interior' && hasEnemyRecord && fromNative) {
+          restoreInteriorPools(saved, fromNative, yOffset);
+          if (interiorMiniDungeon?.site) {
+            const siteId = interiorMiniDungeon.instanceId;
+            const typeId = interiorMiniDungeon.typeId;
+            interiorMiniDungeon.stopFoeWatch = watchMiniDungeonInteriorFoes(interiorMiniDungeon.site, interiorFoes, {
+              onFoesUpdated: (aliveCount) => {
+                if (interiorMiniDungeon?.instanceId !== siteId) return;
+                const res = host.miniDungeonsHost?.director?.setFoesAlive?.(siteId, aliveCount);
+                if (res?.justCleared) {
+                  const bpCleared = getMiniLocationBlueprint(typeId);
+                  const label = bpCleared?.nameKey ? t(bpCleared.nameKey, bpCleared.name || bpCleared.id) : (bpCleared?.name || typeId);
+                  say(t('miniDungeons.cleared', '{name} cleared!', { name: label }));
+                }
+              },
+            }).stop;
+          }
+        }
+        return mode === 'interior';
+      }
       if (saved?.cultSanctuary) {
         if (mode !== 'exterior') return false;
         const cs = saved.cultSanctuary;
@@ -14499,6 +14633,7 @@ export function createWorldModes(host) {
         const e = createSanctuaryInteriorEntry(site, {
           mapId: cs.mapId ?? site.mapId,
           regionIndex: cs.regionIndex ?? site.regionIndex,
+          climateBase: cs.climateBase ?? 300,
           hatchWorldPos,
           hatchYaw: Number.isFinite(cs.yaw) ? cs.yaw : 0,
         });
@@ -14580,7 +14715,18 @@ export function createWorldModes(host) {
     async enterCultSanctuary(site, opts = {}) {
       if (mode === 'dungeon') this.forceExitToExterior({ cacheScene: false });
       else if (mode === 'interior') exitInteriorNow();
-      const e = createSanctuaryInteriorEntry(site, { mapId: site?.mapId, regionIndex: site?.regionIndex, hatchWorldPos: opts.worldPos ?? [...player.pos], hatchYaw: opts.yaw ?? cam.yaw });
+      const e = createSanctuaryInteriorEntry(site, { mapId: site?.mapId, regionIndex: site?.regionIndex, climateBase: opts.climateBase ?? 300, hatchWorldPos: opts.worldPos ?? [...player.pos], hatchYaw: opts.yaw ?? cam.yaw });
+      return e ? enterInteriorCore(e.hit, e.entries, { building: e.building }) : false;
+    },
+    async enterMiniDungeon(site, opts = {}) {
+      if (mode === 'dungeon') this.forceExitToExterior({ cacheScene: false });
+      else if (mode === 'interior') exitInteriorNow();
+      const bp = opts.bp ?? getMiniLocationBlueprint(site?.typeId);
+      const e = createMiniDungeonInteriorEntry(site, bp, {
+        hatchWorldPos: opts.worldPos ?? host.miniDungeonsHost?.siteCenterWorld?.(site) ?? [...player.pos],
+        hatchYaw: opts.yaw ?? site?.yaw ?? cam.yaw,
+        uploadRecord: host.uploadRecord,
+      });
       return e ? enterInteriorCore(e.hit, e.entries, { building: e.building }) : false;
     },
     tryEnter,

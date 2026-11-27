@@ -1,0 +1,282 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { createSanctuaryInteriorEntry } from '../../src/scenes/apotheosisCultHost.js';
+import {
+  createMiniDungeonInteriorEntry,
+  mapMiniDungeonContainers,
+  miniDungeonRestyle,
+  spawnMiniDungeonInteriorFoes,
+} from '../../src/scenes/miniDungeons/miniDungeonInterior.js';
+import { createMiniDungeonsHost } from '../../src/scenes/miniDungeons/miniDungeonHost.js';
+import { getMiniLocationBlueprint, listMiniLocationBlueprints } from '../../src/systems/miniDungeons/miniDungeonCatalog.js';
+import { rollMiniDungeonEncounter } from '../../src/systems/miniDungeons/miniDungeonEncounters.js';
+import { generateMiniDungeonContainerLoot } from '../../src/systems/miniDungeons/miniDungeonLoot.js';
+import {
+  createMiniDungeonDirector,
+  isMiniDungeonCleared,
+  MINI_DUNGEON_COOLDOWN_MINUTES,
+} from '../../src/systems/miniDungeons/miniDungeonDirector.js';
+import { FEATURES, checkFeatures } from '../../src/systems/features.js';
+import { whereIs } from '../../src/ui/settings/settingsMap.js';
+import { getPref, setPref } from '../../src/systems/uiPrefs.js';
+
+function makeSeededRng(seed = 12345) {
+  let s = seed >>> 0;
+  return () => {
+    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+test('Apo undercroft climateBase=230 is sanitized to a valid interior climate base', () => {
+  const entry = createSanctuaryInteriorEntry({
+    siteKey: 'temple:1:2',
+    mapId: 1,
+    regionIndex: 0,
+    patronGodId: 'azura',
+    tier: 1,
+  }, {
+    climateBase: 230,
+  });
+  assert.ok(entry);
+  assert.ok([0, 100, 300, 400].includes(entry.hit.climateBase));
+  assert.ok([0, 100, 300, 400].includes(entry.hit.dfLocation.climate.worldClimate));
+});
+
+test('Mini-dungeons settings exist in DFF/miniDungeons and update live prefs', () => {
+  const ids = [
+    'mini-dungeons-enabled',
+    'mini-dungeons-frequency',
+    'mini-dungeons-loot-amount',
+    'mini-dungeons-loot-quality',
+    'mini-dungeons-enemy-chance',
+  ];
+  assert.deepEqual(checkFeatures(FEATURES).filter((e) => e.startsWith('mini-dungeons-')), []);
+  for (const id of ids) {
+    const loc = whereIs(`feat:${id}`);
+    assert.ok(loc, `whereIs(feat:${id}) should exist`);
+    assert.equal(loc.tab.id, 'dff');
+    assert.equal(loc.section.id, 'miniDungeons');
+  }
+  const prevEnabled = getPref('miniDungeonsEnabled');
+  const prevFreq = getPref('miniDungeonFrequency');
+  try {
+    setPref('miniDungeonsEnabled', false);
+    assert.equal(getPref('miniDungeonsEnabled'), false);
+    setPref('miniDungeonsEnabled', true);
+    assert.equal(getPref('miniDungeonsEnabled'), true);
+    setPref('miniDungeonFrequency', 2);
+    assert.equal(getPref('miniDungeonFrequency'), 2);
+  } finally {
+    setPref('miniDungeonsEnabled', prevEnabled);
+    setPref('miniDungeonFrequency', prevFreq);
+  }
+});
+
+test('miniDungeonDirector spawns ephemerally, enforces 24h cooldown, prunes far, and snapshots/restores', () => {
+  const dir = createMiniDungeonDirector();
+  const rng = makeSeededRng(42);
+
+  // Blocked on ocean or existing location
+  assert.equal(dir.considerPixel({ px: 10, py: 10, climateBase: 300, isOcean: true, nowMinutes: 100, rng }), null);
+  assert.equal(dir.considerPixel({ px: 11, py: 10, climateBase: 300, hasLocation: true, nowMinutes: 100, rng }), null);
+
+  // Force cooldown with miss (rng returning 0.99 >= chance)
+  assert.equal(dir.considerPixel({ px: 20, py: 20, climateBase: 300, nowMinutes: 100, rng: () => 0.99 }), null);
+  // Same pixel within 24h cooldown does not roll even with rng = 0
+  assert.equal(dir.considerPixel({ px: 20, py: 20, climateBase: 300, nowMinutes: 100 + MINI_DUNGEON_COOLDOWN_MINUTES - 1, rng: () => 0 }), null);
+  // After 24h cooldown it can spawn
+  const spawned = dir.considerPixel({ px: 20, py: 20, climateBase: 300, nowMinutes: 100 + MINI_DUNGEON_COOLDOWN_MINUTES, rng: () => 0.01 });
+  assert.ok(spawned);
+  assert.ok(['ruined_watchtower', 'ruined_cellar'].includes(spawned.typeId));
+
+  // Snapshot / restore active instances only
+  const snap = dir.snapshotActive();
+  assert.equal(snap.length, 1);
+  const dir2 = createMiniDungeonDirector();
+  dir2.restoreActive(snap);
+  assert.equal(dir2.active.size, 1);
+  assert.equal(dir2.getSiteByPixel(20, 20)?.id, spawned.id);
+
+  // Prune far unloaded sites (> 280 m)
+  const removed = dir2.pruneFar([10000, 0, 10000], new Map(), (px, py) => [px * 819.2, 0, py * 819.2]);
+  assert.deepEqual(removed, [spawned.id]);
+  assert.equal(dir2.active.size, 0);
+});
+
+test('2-stage enemy roll and clear condition (foesAlive === 0 && mainChestOpened)', () => {
+  const tower = getMiniLocationBlueprint('ruined_watchtower');
+  const cellar = getMiniLocationBlueprint('ruined_cellar');
+  assert.ok(tower && cellar);
+  assert.equal(listMiniLocationBlueprints().length, 2);
+
+  const safeEnc = rollMiniDungeonEncounter(tower, { enemyChance: 0, rng: makeSeededRng(1) });
+  assert.equal(safeEnc.hostile, false);
+  assert.equal(safeEnc.roster.length, 0);
+
+  const hostileEnc = rollMiniDungeonEncounter(cellar, { enemyChance: 1, playerLevel: 4, rng: makeSeededRng(2) });
+  assert.equal(hostileEnc.hostile, true);
+  assert.ok(hostileEnc.roster.length >= cellar.encounters.count[0]);
+  assert.ok(hostileEnc.roster.length <= cellar.encounters.count[1]);
+
+  const dir = createMiniDungeonDirector();
+  const site = dir.forceSpawn({ px: 50, py: 50, typeId: 'ruined_cellar', forcedHostile: true, rng: makeSeededRng(7) });
+  assert.ok(site);
+  assert.equal(isMiniDungeonCleared(site), false);
+
+  const mainCont = site.containers.find((c) => c.role === 'main');
+  assert.ok(mainCont);
+  const r1 = dir.markContainerOpened(site.id, mainCont.id);
+  assert.equal(r1.justCleared, false);
+  assert.equal(site.cleared, false);
+
+  const r2 = dir.setFoesAlive(site.id, 0);
+  assert.equal(r2.justCleared, true);
+  assert.equal(site.cleared, true);
+});
+
+test('generateMiniDungeonContainerLoot emits canonical items with uid, value, weightInKg, currentCondition', () => {
+  const tower = getMiniLocationBlueprint('ruined_watchtower');
+  const rng = makeSeededRng(99);
+  for (const cont of tower.containers) {
+    const items = generateMiniDungeonContainerLoot(cont, { playerLevel: 5, lootAmountMult: 1.5, lootQualityMult: 1.5, rng });
+    assert.ok(items.length >= 1);
+    for (const it of items) {
+      assert.ok(it.uid, 'item must have uid');
+      assert.ok(Number.isFinite(Number(it.value)), 'item must have numeric value');
+      assert.ok(Number.isFinite(Number(it.weightInKg)), 'item must have numeric weightInKg');
+      assert.ok(Number(it.currentCondition) > 0, 'item must have positive currentCondition');
+    }
+  }
+});
+
+test('createMiniDungeonInteriorEntry builds windowless ruined_cellar with sanitized climate and Enter marker', () => {
+  const dir = createMiniDungeonDirector();
+  const cellarBp = getMiniLocationBlueprint('ruined_cellar');
+  const site = dir.forceSpawn({ px: 30, py: 40, typeId: 'ruined_cellar', climateBase: 230, forcedHostile: false, rng: makeSeededRng(5) });
+  const entry = createMiniDungeonInteriorEntry(site, cellarBp, { hatchWorldPos: [10, 2, 15], hatchYaw: 1.2 });
+  assert.ok(entry);
+  assert.ok([0, 100, 300, 400].includes(entry.hit.climateBase));
+  assert.equal(entry.hit.miniDungeonSite.id, site.id);
+  assert.equal(typeof entry.hit.restyle, 'function');
+  const flats = entry.hit.dfBlock.rmbBlock?.subRecords?.[0]?.interior?.blockFlatObjectRecords ?? [];
+  assert.ok(flats.some((f) => Number(f.textureArchive) === 199 && Number(f.textureRecord) === 8), 'must have Enter marker');
+});
+
+test('mapMiniDungeonContainers maps only main_chest and cellar_crate while ignoring decorative crate props', () => {
+  const cellarBp = getMiniLocationBlueprint('ruined_cellar');
+  const dir = createMiniDungeonDirector();
+  const site = dir.forceSpawn({ px: 12, py: 34, typeId: 'ruined_cellar', forcedHostile: false, rng: makeSeededRng(11) });
+  const entry = createMiniDungeonInteriorEntry(site, cellarBp, { hatchWorldPos: [100, 0, 200], hatchYaw: 0 });
+  const dm = entry.hit.door.matrix;
+
+  // Simulate interiorCtx.containers containing decorative 41834, 41822 + actual 41811, 41818
+  const makeMat = (x, y, z) => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]);
+  const [mMain, mSide] = entry.hit.miniDungeonContainersMeta;
+  const tx = (m) => [
+    dm[0] * m.x + dm[4] * m.y + dm[8] * m.z + dm[12],
+    dm[1] * m.x + dm[5] * m.y + dm[9] * m.z + dm[13],
+    dm[2] * m.x + dm[6] * m.y + dm[10] * m.z + dm[14],
+  ];
+  const pMain = tx(mMain);
+  const pSide = tx(mSide);
+
+  const ctxContainers = [
+    { modelIdNum: 41834, matrix: makeMat(0, 0, 0) }, // decorative prop
+    { modelIdNum: 41822, matrix: makeMat(1, 0, 1) }, // decorative prop
+    { modelIdNum: 41811, matrix: makeMat(pMain[0], pMain[1], pMain[2]) },
+    { modelIdNum: 41818, matrix: makeMat(pSide[0], pSide[1], pSide[2]) },
+  ];
+
+  const map = mapMiniDungeonContainers(ctxContainers, entry.hit.miniDungeonContainersMeta, dm);
+  assert.equal(map.size, 2);
+  assert.equal(map.has(0), false);
+  assert.equal(map.has(1), false);
+  assert.equal(map.get(2), mMain.id);
+  assert.equal(map.get(3), mSide.id);
+});
+
+test('miniDungeonRestyle wraps out-of-range records onto target archive recordCount', async () => {
+  const restyle = miniDungeonRestyle(22, 300);
+  const texRemap = new Map();
+  const uploaded = [];
+  await restyle(
+    texRemap,
+    [[{ textureArchive: 116, textureRecord: 19 }]],
+    {
+      getTexture: async () => ({ recordCount: 8 }),
+      uploadRecord: (a, r) => uploaded.push([a, r]),
+    },
+  );
+  assert.equal(texRemap.get('116_19'), '322_3');
+  assert.deepEqual(uploaded, [[322, 3]]);
+});
+
+test('miniDungeonHost respects hasLocationAtPixel and updates targets/lights across floating-origin recenter', async () => {
+  let originX = 0;
+  let originZ = 0;
+  const built = new Map();
+  built.set('5,5', { px: 5, py: 5, texRemap: new Map() });
+  built.set('6,6', { px: 6, py: 6, texRemap: new Map() });
+
+  const host = createMiniDungeonsHost({
+    built: () => built,
+    renderer: { createBillboardBatch: () => ({ draw: () => {} }) },
+    pipeline: { holdPlace: () => ({ getGpuMesh: async () => ({}), release: () => {} }) },
+    collider: () => ({ heightAt: () => 2, addMesh: () => {}, removeBucket: () => {} }),
+    pixelTranslation: (px, py) => [px * 819.2 - originX, 0, py * 819.2 - originZ],
+    pixelBuilt: (px, py) => built.get(`${px},${py}`) ?? null,
+    getGpuMesh: async () => ({}),
+    cpuModel: () => ({ positions: new Float32Array([-1, 0, -1, 1, 2, 1]), indices: new Uint16Array([0, 1, 1]) }),
+    getTexture: async () => ({ recordCount: 10, getSize: () => ({ width: 32, height: 32 }), getScale: () => [0, 0] }),
+    uploadRecord: () => {},
+    worldMinutes: () => 100,
+    playerLevel: () => 2,
+    playerPos: () => [5 * 819.2 + 409.6 - originX, 2, 5 * 819.2 + 409.6 - originZ],
+    currentPixel: () => ({ x: 5, y: 5 }),
+    hasLocationAtPixel: (px, py) => px === 6 && py === 6,
+    climateBaseAtPixel: () => 300,
+    isOceanPixel: () => false,
+  });
+
+  // Pixel 6,6 has a location, so frame() must never spawn there; forceSpawnHere on 5,5 builds a stand
+  const site = host.forceSpawnHere('ruined_watchtower', false);
+  assert.ok(site);
+  assert.equal(host.director.getSiteByPixel(6, 6), null);
+
+  // Wait a microtask tick for async buildStand to resolve
+  await new Promise((r) => setTimeout(r, 20));
+  const tBefore = host.targets();
+  assert.ok(tBefore.length > 0);
+  const minXBefore = tBefore[0].aabb.min[0];
+
+  // Simulate floating-origin recenter by 819.2 m
+  originX = 819.2;
+  const tAfter = host.targets();
+  assert.ok(Math.abs((tAfter[0].aabb.min[0] - minXBefore) + 819.2) < 0.01);
+  host.destroyAll();
+});
+
+test('spawnMiniDungeonInteriorFoes waits for async spawns and stop() cancels polling', async () => {
+  const dir = createMiniDungeonDirector();
+  const site = dir.forceSpawn({ px: 1, py: 1, typeId: 'ruined_cellar', forcedHostile: true, rng: makeSeededRng(3) });
+  const updates = [];
+  const interiorFoes = {
+    foes: [],
+    spawnFoe: () => new Promise((resolve) => {
+      setTimeout(() => {
+        const rec = { ai: {}, entity: { health: 10 }, dead: false };
+        interiorFoes.foes.push(rec);
+        resolve(rec);
+      }, 15);
+    }),
+  };
+  const handle = spawnMiniDungeonInteriorFoes(site, interiorFoes, { spawnPoints: [[0, 0, 0]] }, {
+    onFoesUpdated: (n) => updates.push(n),
+  });
+  // Cancel immediately before async resolves
+  handle.stop();
+  await new Promise((r) => setTimeout(r, 40));
+  assert.deepEqual(updates, []);
+});
