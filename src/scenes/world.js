@@ -16747,6 +16747,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         // saved pools once the fresh ones are minted.
         if (extras.interior?.caravanRoom) extras.interior = { ...extras.interior, caravanAt: parkedCaravanAt(extras.modData?.[HCC_VENDOR] ?? null) };   // WAGONS2 (AUDIT): the save's caravan where it was parked (the runtime's is restored after)
         miniDungeonsHost?.restore?.(extras.miniDungeons ?? null);
+        _travelIgnoredMiniDungeons.clear();
         const inside = extras.interior
           ? await (modes?.restoreInterior?.(extras.interior, [lx, ly, lz], {
             fromNative: (nx, nz) => state.localFromWorld(nx, nz), yOffset: state.compensation[1],
@@ -17024,6 +17025,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     const extras = restorePlayer(playerEntity, bundle.snap, spellsByIndex);
     if (!extras) return false;
     miniDungeonsHost?.destroyAll?.();
+    _travelIgnoredMiniDungeons.clear();
     autoBuildArms(playerEntity);   // MWA1: the classic save's character too
     // AUDIT 58: StartFromClassicSave.cs:616 -
     // `Banking.DaggerfallBankManager.AssignShipToPlayer(saveVars
@@ -29688,6 +29690,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   });
   let _lastRoadBlessingMin = worldMinutes();
   const _travelIgnoredPositions = new Map();
+  const _travelIgnoredMiniDungeons = new Set();
   let _travelLastProbeAt = 0;
   const _activeHomeDecor = homeDecor || {
     list: (...a) => isOfflineHousingActive() ? _offlineDecor.list(...a) : Promise.resolve({ ok: false }),
@@ -34109,9 +34112,87 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
             && !gamePaused()
           ) {
             const intMode = getPref('apotheosisTravelInterrupts') ?? 'all';
-            if (intMode !== 'off' && (now - _travelLastProbeAt) >= 0.25) {
+            if ((now - _travelLastProbeAt) >= 0.25) {
               _travelLastProbeAt = now;
               const pPos = walkMode ? player.pos : cam.pos;
+              const isOverworldTravel = Boolean(
+                (travelView && (travelView.active || travelView.state !== 'off'))
+                || (tvOwnsJourneys() && travelOptions.state?.walk !== 'forward')
+              );
+              let miniDungeonPrompted = false;
+              if (
+                !isOverworldTravel
+                && !csaRuntime?.isSailing?.()
+                && !tvSea.wasLive
+                && getPref('miniDungeonsEnabled') !== false
+              ) {
+                for (const sid of _travelIgnoredMiniDungeons) {
+                  if (!miniDungeonsHost?.getActiveSite?.(sid)) _travelIgnoredMiniDungeons.delete(sid);
+                }
+                const mdHit = miniDungeonsHost?.nearbyTravelInterrupt?.(pPos, 250, _travelIgnoredMiniDungeons);
+                if (mdHit) {
+                  miniDungeonPrompted = true;
+                  _travelIgnoredMiniDungeons.add(mdHit.siteId);
+                  miniDungeonsHost.director.markSpottedHud(mdHit.siteId);
+                  resetTimeScale();
+                  townTalk.showOverlay(new ChoiceWindow({
+                    lines: [
+                      t('miniDungeons.spotted', 'You see something interesting about {distance} m to the {direction}.', {
+                        distance: String(mdHit.dist10),
+                        direction: mdHit.direction,
+                      }),
+                      t('miniDungeons.travelInterrupt.ask', 'What do you want to do?'),
+                    ],
+                    options: [
+                      {
+                        code: 'Digit1',
+                        label: `1 - ${t('miniDungeons.travelInterrupt.continue', 'Continue on route')}`,
+                        action: () => {
+                          travelOptions.reapplyRate?.();
+                        },
+                      },
+                      {
+                        code: 'Digit2',
+                        label: `2 - ${t('miniDungeons.travelInterrupt.stop', 'Stop here')}`,
+                        action: () => {
+                          travelOptions.interruptTravel();
+                        },
+                      },
+                      {
+                        code: 'Digit3',
+                        label: `3 - ${t('miniDungeons.travelInterrupt.go', 'Head to the interesting spot')}`,
+                        action: () => {
+                          const wc = state.worldCoords(mdHit.approachPos);
+                          const px = worldCoordToMapPixel(wc.x, wc.z);
+                          const cautious = Boolean(travelOptions.state?.destinationCautious);
+                          const ok = travelOptions.beginTravelToPoint(
+                            { pixel: px, x: wc.x, z: wc.z },
+                            cautious,
+                            {
+                              quiet: true,
+                              name: t('miniDungeons.travelInterrupt.destName', 'Something interesting'),
+                            },
+                          );
+                          if (ok) {
+                            partyWalkBegin({ pixel: px, point: { x: wc.x, z: wc.z } });
+                            travelGovernor.reset();
+                            tvTrip.plan = null;
+                            travelOptions.reapplyRate?.();
+                          }
+                        },
+                      },
+                      {
+                        code: 'Escape',
+                        label: '',
+                        action: () => {
+                          travelOptions.reapplyRate?.();
+                        },
+                      },
+                    ],
+                  }));
+                }
+              }
+              if (!miniDungeonPrompted && intMode !== 'off') {
               // Only clear ignore memory once the player has walked >30m away from that node instance
               for (const [ik, ipos] of _travelIgnoredPositions.entries()) {
                 const idx = ipos[0] - pPos[0];
@@ -34230,6 +34311,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
                     },
                   ],
                 }));
+              }
               }
             }
           }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { createSanctuaryInteriorEntry } from '../../src/scenes/apotheosisCultHost.js';
@@ -382,4 +382,85 @@ test('hillside_beast_cave slope placement chooses a sloped site and orients down
   // Downhill is +X, so atan2(downX > 0, 0) ~ Math.PI / 2
   assert.ok(Math.abs(site.yaw - Math.PI / 2) < 0.2, `expected downhill yaw ~PI/2, got ${site.yaw}`);
   host.destroyAll();
+});
+
+test('nearbyTravelInterrupt scans 250m, skips ignored/cleared/unplaced sites, computes 10m approachPos, and compass reaches 260m', () => {
+  const built = new Map();
+  built.set('8,8', { px: 8, py: 8, texRemap: new Map() });
+  const host = createMiniDungeonsHost({
+    built: () => built,
+    renderer: { createBillboardBatch: () => ({ draw: () => {} }) },
+    pipeline: { holdPlace: () => ({ getGpuMesh: async () => ({}), release: () => {} }) },
+    collider: () => ({ heightAt: () => 4, addMesh: () => {}, removeBucket: () => {} }),
+    pixelTranslation: (px, py) => [px * 819.2, 0, py * 819.2],
+    pixelBuilt: (px, py) => built.get(`${px},${py}`) ?? null,
+    getGpuMesh: async () => ({}),
+    cpuModel: () => ({ positions: new Float32Array([-1, 0, -1, 1, 2, 1]), indices: new Uint16Array([0, 1, 1]) }),
+    getTexture: async () => ({ recordCount: 10, getSize: () => ({ width: 32, height: 32 }), getScale: () => [0, 0] }),
+    uploadRecord: () => {},
+    worldMinutes: () => 300,
+    playerLevel: () => 2,
+    playerPos: () => [8 * 819.2 + 409.6, 4, 8 * 819.2 + 409.6],
+    currentPixel: () => ({ x: 8, y: 8 }),
+    climateBaseAtPixel: () => 300,
+    isOceanPixel: () => false,
+  });
+
+  const site = host.forceSpawnHere('ruined_watchtower', false);
+  assert.ok(site);
+  const [cx, , cz] = host.siteCenterWorld(site);
+
+  // > 250m away -> null, and compassMarks reaches 260m
+  assert.equal(host.nearbyTravelInterrupt([cx, 4, cz - 260], 250), null);
+  assert.equal(host.compassMarks([cx, 4, cz - 255]).length, 1);
+
+  // Within 250m -> returns hit with 10m approach point toward player
+  const hit = host.nearbyTravelInterrupt([cx, 4, cz - 200], 250);
+  assert.ok(hit);
+  assert.equal(hit.siteId, site.id);
+  assert.equal(hit.dist10, 200);
+  assert.equal(hit.dirWord, 'north');
+  assert.ok(Math.abs(hit.approachPos[0] - cx) < 0.01);
+  assert.ok(Math.abs(hit.approachPos[2] - (cz - 10)) < 0.01);
+
+  // Ignored set skips it
+  assert.equal(host.nearbyTravelInterrupt([cx, 4, cz - 200], 250, new Set([site.id])), null);
+
+  // Cleared site skips it
+  site.cleared = true;
+  assert.equal(host.nearbyTravelInterrupt([cx, 4, cz - 200], 250), null);
+
+  // Unplaced site (no lx/lz) skips it
+  site.cleared = false;
+  site.lx = undefined;
+  assert.equal(host.nearbyTravelInterrupt([cx, 4, cz - 200], 250), null);
+  host.destroyAll();
+});
+
+test('all 26 locales define miniDungeons.dir.* and miniDungeons.travelInterrupt.* keys', () => {
+  const localesDir = join(process.cwd(), 'locales');
+  const langs = readdirSync(localesDir);
+  assert.equal(langs.length, 26);
+  const requiredKeys = [
+    'miniDungeons.spotted',
+    'miniDungeons.dir.north',
+    'miniDungeons.dir.northEast',
+    'miniDungeons.dir.east',
+    'miniDungeons.dir.southEast',
+    'miniDungeons.dir.south',
+    'miniDungeons.dir.southWest',
+    'miniDungeons.dir.west',
+    'miniDungeons.dir.northWest',
+    'miniDungeons.travelInterrupt.ask',
+    'miniDungeons.travelInterrupt.continue',
+    'miniDungeons.travelInterrupt.stop',
+    'miniDungeons.travelInterrupt.go',
+    'miniDungeons.travelInterrupt.destName',
+  ];
+  for (const lang of langs) {
+    const csv = readFileSync(join(localesDir, lang, 'Port_Strings.csv'), 'utf8');
+    for (const key of requiredKeys) {
+      assert.ok(csv.includes(`${key},`), `${lang} missing ${key}`);
+    }
+  }
 });

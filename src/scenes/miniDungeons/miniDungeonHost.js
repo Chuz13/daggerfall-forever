@@ -29,9 +29,33 @@ const SPOT_TRIES = 16;
 const SPOTTED_HUD_M = 200;
 const DISCOVER_M = 50;
 const FOE_SPAWN_M = 80;
-const COMPASS_REACH_M = 220;
+const COMPASS_REACH_M = 260;
+export const MINI_DUNGEON_TRAVEL_INTERRUPT_M = 250;
 const OVERWORLD_ICON_M = 15;
 const BUCKET_PREFIX = 'minidungeon:';
+
+const DIR_KEY_MAP = Object.freeze({
+  north: 'miniDungeons.dir.north',
+  'north-east': 'miniDungeons.dir.northEast',
+  east: 'miniDungeons.dir.east',
+  'south-east': 'miniDungeons.dir.southEast',
+  south: 'miniDungeons.dir.south',
+  'south-west': 'miniDungeons.dir.southWest',
+  west: 'miniDungeons.dir.west',
+  'north-west': 'miniDungeons.dir.northWest',
+});
+
+/**
+ * Returns a localized compass direction string for a scene XZ delta.
+ * @param {number} dx
+ * @param {number} dz
+ * @returns {string}
+ */
+export function localizedCompassDirection(dx, dz) {
+  const word = sceneCompassWord(dx, dz);
+  const key = DIR_KEY_MAP[word];
+  return key ? t(key, word) : word;
+}
 
 const isFoeAlive = (f) => Boolean(f && !f.dead && !(f.entity ? f.entity.health <= 0 : (f.health ?? 1) <= 0));
 
@@ -496,7 +520,7 @@ export function createMiniDungeonsHost(deps) {
 
       if (dist <= SPOTTED_HUD_M && director.markSpottedHud(site.id)) {
         const dist10 = Math.max(10, Math.round(dist / 10) * 10);
-        const dir = sceneCompassWord(dx, dz);
+        const dir = localizedCompassDirection(dx, dz);
         hudText(t('miniDungeons.spotted', 'You see something interesting about {distance} m to the {direction}.', {
           distance: String(dist10),
           direction: dir,
@@ -813,6 +837,53 @@ export function createMiniDungeonsHost(deps) {
     return { ok: true, message: `Teleported to ${target.typeId} (${target.hostile ? `${target.foesAlive} foes` : 'safe'}).` };
   }
 
+  function nearbyTravelInterrupt(pPos, radiusM = MINI_DUNGEON_TRAVEL_INTERRUPT_M, ignoredIds = null) {
+    if (!pPos) return null;
+    let best = null;
+    let bestDist = Infinity;
+    for (const site of director.active.values()) {
+      if (site.cleared) continue;
+      if (ignoredIds?.has?.(site.id)) continue;
+      if (!Number.isFinite(site.lx) || !Number.isFinite(site.lz)) continue;
+      const [cx, cy, cz] = siteCenterWorld(site);
+      const dx = cx - pPos[0];
+      const dz = cz - pPos[2];
+      const dist = Math.hypot(dx, dz);
+      if (dist > radiusM || dist >= bestDist) continue;
+      bestDist = dist;
+      best = { site, cx, cy, cz, dx, dz, dist };
+    }
+    if (!best) return null;
+    const { site, cx, cy, cz, dx, dz, dist } = best;
+    let ax;
+    let az;
+    if (dist > 12) {
+      const ux = -dx / dist;
+      const uz = -dz / dist;
+      ax = cx + ux * 10;
+      az = cz + uz * 10;
+    } else {
+      ax = cx + Math.sin(site.yaw) * 10;
+      az = cz + Math.cos(site.yaw) * 10;
+    }
+    const gy = deps.collider?.()?.heightAt?.(ax, az);
+    const ay = Number.isFinite(gy) ? gy : cy;
+    return {
+      siteId: site.id,
+      typeId: site.typeId,
+      px: site.px,
+      py: site.py,
+      x: cx,
+      y: cy,
+      z: cz,
+      approachPos: [ax, ay, az],
+      dist,
+      dist10: Math.max(10, Math.round(dist / 10) * 10),
+      dirWord: sceneCompassWord(dx, dz),
+      direction: localizedCompassDirection(dx, dz),
+    };
+  }
+
   return {
     director,
     frame,
@@ -826,6 +897,7 @@ export function createMiniDungeonsHost(deps) {
     overworldMarks,
     drawOverworldModels,
     dropOverworldModels,
+    nearbyTravelInterrupt,
     forceSpawnHere,
     teleportToActive,
     siteCenterWorld,
