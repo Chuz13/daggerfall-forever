@@ -8,7 +8,7 @@ import {
   validateMiniDungeonBlueprint,
 } from '../../world/miniDungeons/miniDungeonBlueprint.js';
 
-const STAGE1_BUILTIN_IDS = new Set(['ruined_watchtower', 'ruined_cellar']);
+const STAGE1_BUILTIN_IDS = new Set(['ruined_watchtower', 'ruined_cellar', 'hillside_beast_cave']);
 
 const CLIMATE_NAME_BY_BASE = Object.freeze({
   [CLIMATE_BASES.Desert]: 'Desert',

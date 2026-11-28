@@ -81,7 +81,7 @@ export function mapMiniDungeonContainers(ctxContainers, containersMeta, doorMatr
       const c = ctxContainers[i];
       if (!c || Number(c.modelIdNum) !== Number(meta.modelIdNum)) continue;
       const cm = c.matrix;
-      const d = cm ? Math.hypot(cm[12] - wx, cm[13] - wy, cm[14] - wz) : Infinity;
+      const d = cm ? Math.hypot(cm[12] - wx, cm[14] - wz) : Infinity;
       if (d < bestD) {
         bestD = d;
         bestIdx = i;

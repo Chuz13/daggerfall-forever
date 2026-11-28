@@ -35,6 +35,15 @@ const BUCKET_PREFIX = 'minidungeon:';
 
 const isFoeAlive = (f) => Boolean(f && !f.dead && !(f.entity ? f.entity.health <= 0 : (f.health ?? 1) <= 0));
 
+function meshBottomY(positions) {
+  if (!positions?.length) return 0;
+  let minY = Infinity;
+  for (let i = 1; i < positions.length; i += 3) {
+    if (positions[i] < minY) minY = positions[i];
+  }
+  return Number.isFinite(minY) ? minY : 0;
+}
+
 function pickCandidateSpot(seed, tryIdx) {
   let h = (seed ^ Math.imul(tryIdx + 1, 0x9e3779b1)) >>> 0;
   h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
@@ -117,22 +126,49 @@ export function createMiniDungeonsHost(deps) {
     if (Number.isFinite(site.lx) && Number.isFinite(site.lz)) return true;
 
     const tVec = deps.pixelTranslation(site.px, site.py);
+    const isSlope = bp.placement?.mode === 'slope';
     const radius = Number(bp.placement?.radius) || 10;
     const maxSlope = Number(bp.placement?.maxSlope) || 1.6;
     const heightAt = (wx, wz) => col.heightAt(wx, wz);
 
     let bestSpot = null;
-    let bestDelta = Infinity;
+    let bestYaw = site.yaw;
+    let bestScore = isSlope ? -Infinity : Infinity;
+
     for (let k = 0; k < SPOT_TRIES; k++) {
       const [candX, candZ] = pickCandidateSpot(site.seed, k);
       const wx = tVec[0] + candX;
       const wz = tVec[2] + candZ;
       if (typeof deps.spotOk === 'function' && !deps.spotOk(wx, wz, radius + 3)) continue;
-      const slope = checkCampFootprintSlope(heightAt, wx, wz, radius, maxSlope);
-      if (!slope.suitable) continue;
-      if (slope.maxSlopeDelta < bestDelta) {
-        bestDelta = slope.maxSlopeDelta;
-        bestSpot = [candX, slope.centerHeight - tVec[1], candZ];
+
+      if (isSlope) {
+        const slope = checkCampFootprintSlope(heightAt, wx, wz, radius, 999);
+        if (!Number.isFinite(slope.centerHeight) || !Number.isFinite(slope.maxSlopeDelta)) continue;
+        // Require a real hillside (1.8m .. 14m rise across footprint)
+        if (slope.maxSlopeDelta < 1.8 || slope.maxSlopeDelta > 14) continue;
+        const hx0 = heightAt(wx - radius, wz);
+        const hx1 = heightAt(wx + radius, wz);
+        const hz0 = heightAt(wx, wz - radius);
+        const hz1 = heightAt(wx, wz + radius);
+        if (![hx0, hx1, hz0, hz1].every(Number.isFinite)) continue;
+        const downX = hx0 - hx1;
+        const downZ = hz0 - hz1;
+        const targetDelta = 4.5;
+        const score = -Math.abs(slope.maxSlopeDelta - targetDelta);
+        if (score > bestScore) {
+          bestScore = score;
+          bestSpot = [candX, slope.centerHeight - tVec[1], candZ];
+          if (Math.hypot(downX, downZ) > 0.05) {
+            bestYaw = Math.atan2(downX, downZ);
+          }
+        }
+      } else {
+        const slope = checkCampFootprintSlope(heightAt, wx, wz, radius, maxSlope);
+        if (!slope.suitable) continue;
+        if (slope.maxSlopeDelta < bestScore) {
+          bestScore = slope.maxSlopeDelta;
+          bestSpot = [candX, slope.centerHeight - tVec[1], candZ];
+        }
       }
     }
 
@@ -148,6 +184,7 @@ export function createMiniDungeonsHost(deps) {
     site.lx = bestSpot[0];
     site.ly = bestSpot[1];
     site.lz = bestSpot[2];
+    site.yaw = bestYaw;
     return true;
   }
 
@@ -198,7 +235,8 @@ export function createMiniDungeonsHost(deps) {
     const heightAt = (wx, wz) => col.heightAt(wx, wz);
 
     const baseLocal = trs(site.lx, 0, site.lz, 0, site.yaw, 0);
-    const colFrame = deps.floatingFrame ? onFloatingFrame(deps.floatingFrame(), tVec) : null;
+    const tr0 = () => deps.pixelTranslation(site.px, site.py);
+    const colTr = deps.floatingFrame ? onFloatingFrame(deps.floatingFrame(), tr0) : tr0;
     const bucket = `${BUCKET_PREFIX}${site.id}`;
     const cosY = Math.cos(site.yaw);
     const sinY = Math.sin(site.yaw);
@@ -239,22 +277,35 @@ export function createMiniDungeonsHost(deps) {
       }
       if (stands.get(site.id) !== stand || stand.gen !== myGen) return;
 
+      // Replace solid-color 0_50 roof cap on ruined tower (43509) with stone texture 7_3
+      if (pixel?.texRemap && !pixel.texRemap.has('0_50') && gpu.subMeshes?.some((sm) => sm.textureArchive === 0 && sm.textureRecord === 50)) {
+        const tex7 = await deps.getTexture?.(7);
+        if (tex7 && tex7.recordCount > 3) {
+          deps.uploadRecord?.(7, 3, { opaque: true });
+          pixel.texRemap.set('0_50', pixel.texRemap.get('7_3') ?? '7_3');
+        }
+      }
+      if (stands.get(site.id) !== stand || stand.gen !== myGen) return;
+
       const curT = deps.pixelTranslation(site.px, site.py);
       const dx = Number(spec.dx) || 0;
       const dz = Number(spec.dz) || 0;
       const [wx, wz] = [curT[0] + site.lx + dx * cosY + dz * sinY, curT[2] + site.lz - dx * sinY + dz * cosY];
       const [lx, lz] = toLocalXZ(dx, dz);
-      const wy = snapPropToGround(heightAt, wx, wz, (Number(spec.dy) || 0) - (Number(spec.sinkM) || 0), curT[1] + site.ly);
+      const bottomY = meshBottomY(cpu.positions);
+      const wy = snapPropToGround(
+        heightAt,
+        wx,
+        wz,
+        (Number(spec.dy) || 0) - bottomY - (Number(spec.sinkM) || 0),
+        curT[1] + site.ly,
+      );
       const ly = wy - curT[1];
       const localMat = trs(lx, ly, lz, 0, site.yaw + (Number(spec.yawDeg) || 0) * DEG2RAD, 0);
 
       stand.meshes.push({ gpu, local: localMat, matrix: new Float32Array(16) });
       if (cpu.positions && cpu.indices) {
-        col.addMesh?.(cpu.positions, cpu.indices, localMat, {
-          bucket,
-          frame: colFrame,
-          staticOrigin: colFrame ? null : curT,
-        });
+        col.addMesh?.(bucket, cpu.positions, cpu.indices, localMat, colTr);
       }
 
       const localBox = worldAabb(cpu.positions, localMat);
@@ -450,11 +501,16 @@ export function createMiniDungeonsHost(deps) {
       if (!st.ready) continue;
       const pixel = deps.pixelBuilt?.(st.px, st.py);
       if (!pixel) continue;
+      if (st.baseRemap !== pixel.texRemap) {
+        st.baseRemap = pixel.texRemap;
+        st.texRemap = new Map(pixel.texRemap ?? []);
+        st.texRemap.set('0_50', st.texRemap.get('112_0') ?? '112_0');
+      }
       const tVec = deps.pixelTranslation(st.px, st.py);
       const trans = trs(tVec[0], tVec[1], tVec[2], 0, 0, 0);
       for (const m of st.meshes) {
         multiply(trans, m.local, m.matrix);
-        renderer.drawMesh(m.gpu, m.matrix, pixel.texRemap ?? null);
+        renderer.drawMesh(m.gpu, m.matrix, st.texRemap);
       }
     }
   }
@@ -712,11 +768,11 @@ export function createMiniDungeonsHost(deps) {
     if (!target) return { ok: false, message: 'No active mini-location found.' };
     const [cx, cy, cz] = siteCenterWorld(target);
     const col = deps.collider?.();
-    const wx = cx;
-    const wz = cz - 5.5;
+    const wx = cx + Math.sin(target.yaw) * 7.0;
+    const wz = cz + Math.cos(target.yaw) * 7.0;
     const gy = col?.heightAt?.(wx, wz);
     const wy = Number.isFinite(gy) ? gy : cy;
-    deps.placeFeet?.([wx, wy + 0.2, wz], Math.atan2(cx - wx, cz - wz));
+    deps.placeFeet?.([wx, wy + 0.25, wz], Math.atan2(cx - wx, cz - wz));
     return { ok: true, message: `Teleported to ${target.typeId} (${target.hostile ? `${target.foesAlive} foes` : 'safe'}).` };
   }
 

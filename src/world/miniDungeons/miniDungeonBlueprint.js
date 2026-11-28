@@ -6,6 +6,7 @@
 import { getWorldClimateSettings } from '../../formats/mapsFile.js';
 import { applyClimate } from '../climateSwaps.js';
 import { GLOBAL_SCALE } from '../meshReader.js';
+import { FLOOR_MODEL_TYPE, PROP_MODEL_TYPE } from '../interior/interiorLayout.js';
 import {
   KIT_CELL,
   KIT_INSET,
@@ -19,8 +20,7 @@ import {
 
 const EDITOR_FLATS_ARCHIVE = 199;
 const ENTER_MARKER_RECORD = 8;
-const FLOOR_MODEL_TYPE = 9;
-const PROP_MODEL_TYPE = 13;
+const SHELL_MODEL_TYPE = 13;
 const FABRIC_SIDES = Object.freeze([
   [0, -1],
   [1, 0],
@@ -232,19 +232,20 @@ export function validateMiniDungeonBlueprint(bp) {
   return { ok: errors.length === 0, errors, warnings };
 }
 
-function toClassicCoords(entry) {
+function toClassicCoords(entry, { propY = false } = {}) {
+  const yVal = Math.round((propY ? (Number(entry.dy) || 0) : -(Number(entry.dy) || 0)) / GLOBAL_SCALE);
   if (Array.isArray(entry.cell) && entry.cell.length >= 2) {
     const [mx, mz] = fabricCellMiddle(entry.cell[0], entry.cell[1]);
     return {
       x: Math.round(mx + (Number(entry.dx) || 0) / GLOBAL_SCALE),
-      y: Math.round(-(Number(entry.dy) || 0) / GLOBAL_SCALE),
+      y: yVal,
       z: Math.round(mz + (Number(entry.dz) || 0) / GLOBAL_SCALE),
     };
   }
   const [ox, oz] = fabricCellMiddle(0, 0);
   return {
     x: Math.round(ox + (Number(entry.dx) || 0) / GLOBAL_SCALE),
-    y: Math.round(-(Number(entry.dy) || 0) / GLOBAL_SCALE),
+    y: yVal,
     z: Math.round(oz + (Number(entry.dz) || 0) / GLOBAL_SCALE),
   };
 }
@@ -273,13 +274,13 @@ export function buildMiniDungeonInteriorRecord(bp, seed = 0) {
       const x = cellX(i);
       const z = cellZ(j);
       if (k === 0) objs.push(kitPiece(KIT_PIECE.floor, set, FLOOR_MODEL_TYPE, x, y0, z, 0));
-      if (k === storeys - 1) objs.push(kitPiece(KIT_PIECE.ceiling, set, PROP_MODEL_TYPE, x, y0 + KIT_CELL, z, 0));
+      if (k === storeys - 1) objs.push(kitPiece(KIT_PIECE.ceiling, set, SHELL_MODEL_TYPE, x, y0 + KIT_CELL, z, 0));
       for (let s = 0; s < 4; s++) {
         const [dx, dz] = FABRIC_SIDES[s];
         if (hasCell(i + dx, j + dz)) continue;
         const isExit = k === 0 && i === 0 && j === 0 && s === 0;
         const piece = isExit ? KIT_PIECE.exit : KIT_PIECE.wall;
-        objs.push(kitPiece(piece, set, PROP_MODEL_TYPE, x + dx * wallHalf, wy, z + dz * wallHalf, FABRIC_SIDE_TURN[s], FABRIC_WALL_SCALE));
+        objs.push(kitPiece(piece, set, SHELL_MODEL_TYPE, x + dx * wallHalf, wy, z + dz * wallHalf, FABRIC_SIDE_TURN[s], FABRIC_WALL_SCALE));
       }
     }
     const corners = new Set();
@@ -304,7 +305,7 @@ export function buildMiniDungeonInteriorRecord(bp, seed = 0) {
         if (!hasCell(a[0], a[1]) || !hasCell(b[0], b[1])) continue;
         const d = FABRIC_SIDES[s];
         const turn = FABRIC_SIDE_TURN[s] - FABRIC_SIDE_TURN[0];
-        objs.push(kitPiece(KIT_PIECE.post, set, PROP_MODEL_TYPE, vx + d[0] * POST_OUT, wy, vz + d[1] * POST_OUT, turn, FABRIC_WALL_SCALE));
+        objs.push(kitPiece(KIT_PIECE.post, set, SHELL_MODEL_TYPE, vx + d[0] * POST_OUT, wy, vz + d[1] * POST_OUT, turn, FABRIC_WALL_SCALE));
       }
     }
   }
@@ -318,7 +319,7 @@ export function buildMiniDungeonInteriorRecord(bp, seed = 0) {
       modelIdNum: Number(prop.modelId),
       objectType: PROP_MODEL_TYPE,
       xPos: c.x,
-      yPos: c.y,
+      yPos: -c.y,
       zPos: c.z,
       xRotation: 0,
       yRotation,
@@ -338,7 +339,7 @@ export function buildMiniDungeonInteriorRecord(bp, seed = 0) {
       modelIdNum: Number(cont.modelId),
       objectType: PROP_MODEL_TYPE,
       xPos: c.x,
-      yPos: c.y,
+      yPos: -c.y,
       zPos: c.z,
       xRotation: 0,
       yRotation,
@@ -440,6 +441,7 @@ export const CURATED_ARCH3D_CATALOG = Object.freeze({
     { id: 43512, label: 'Ruined Foundation Block A' },
     { id: 43513, label: 'Ruined Foundation Block B' },
     { id: 43514, label: 'Ruined Vault / Portal' },
+    { id: 43601, label: 'Hillside Cave Mound (43601)' },
     { id: 62317, label: 'Marble Monument Arch' },
   ]),
   campsAndProps: Object.freeze([
@@ -460,6 +462,8 @@ export const CURATED_ARCH3D_CATALOG = Object.freeze({
     { id: 74229, label: 'Iron Cage' },
   ]),
   rocks: Object.freeze([
+    { id: 41706, label: 'Flat Rock Outcrop A (41706)' },
+    { id: 41707, label: 'Rock Outcrop B (41707)' },
     { id: 41713, label: 'Boulder A (41713)' },
     { id: 41716, label: 'Boulder B (41716)' },
     { id: 41717, label: 'Boulder C (41717)' },
@@ -500,21 +504,20 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     overworldIcon: { modelId: 43509, heightM: 15 },
     exterior: {
       models: [
-        { modelId: 43509, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.3 },
-        { modelId: 43506, dx: 4.8, dy: 0, dz: -2.0, yawDeg: 90, sinkM: 0.25 },
-        { modelId: 43508, dx: -4.2, dy: 0, dz: 2.8, yawDeg: 180, sinkM: 0.25 },
-        { modelId: 41731, dx: 2.8, dy: 0, dz: 3.6, yawDeg: 25, sinkM: 0.15 },
-        { modelId: 42560, dx: -1.6, dy: 0, dz: -3.2, yawDeg: 0, sinkM: 0.1 },
+        { modelId: 43509, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.25 },
+        { modelId: 43506, dx: 7.5, dy: 0, dz: -2.0, yawDeg: 90, sinkM: 0.2 },
+        { modelId: 43508, dx: -8.2, dy: 0, dz: 4.5, yawDeg: 180, sinkM: 0.2 },
+        { modelId: 41731, dx: 4.6, dy: 0, dz: 4.8, yawDeg: 25, sinkM: 0.05 },
       ],
       flats: [
-        { archive: 210, record: 1, dx: -1.4, dy: 0, dz: 1.8, light: { range: 12, color: [1.0, 0.72, 0.38] } },
-        { archive: 205, record: 24, dx: 2.2, dy: 0, dz: -0.9 },
+        { archive: 210, record: 1, dx: -5.4, dy: 0, dz: 1.8, light: { range: 12, color: [1.0, 0.72, 0.38] } },
+        { archive: 205, record: 24, dx: 5.2, dy: 0, dz: -1.4 },
       ],
     },
     interior: null,
     containers: [
-      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, dx: 0.8, dy: 0, dz: 0.6, yawDeg: 35, lootBias: 1.2 },
-      { id: 'crates_1', role: 'side', where: 'exterior', modelId: 41834, dx: -2.6, dy: 0, dz: -1.1, yawDeg: 15, lootBias: 0.75 },
+      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, dx: 4.6, dy: 0, dz: 1.2, yawDeg: 90, lootBias: 1.2 },
+      { id: 'crates_1', role: 'side', where: 'exterior', modelId: 41834, dx: -5.2, dy: 0, dz: -1.8, yawDeg: 15, lootBias: 0.75 },
     ],
     encounters: {
       count: [2, 4],
@@ -541,15 +544,13 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     placement: { mode: 'flat', radius: 8, maxSlope: 1.5 },
     overworldIcon: { modelId: 43513, heightM: 14 },
     exterior: {
-      entrance: { modelId: 43600, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.05 },
+      entrance: { modelId: 43600, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.02 },
       models: [
         { modelId: 43513, dx: -3.2, dy: 0, dz: 2.4, yawDeg: 20, sinkM: 0.25 },
         { modelId: 43506, dx: 3.4, dy: 0, dz: 2.2, yawDeg: -85, sinkM: 0.25 },
-        { modelId: 41832, dx: 2.1, dy: 0, dz: -1.6, yawDeg: 15, sinkM: 0.1 },
+        { modelId: 41832, dx: 2.1, dy: 0, dz: -1.6, yawDeg: 15, sinkM: 0.02 },
       ],
-      flats: [
-        { archive: 210, record: 22, dx: -1.5, dy: 0, dz: -1.2, light: { range: 10, color: [1.0, 0.78, 0.45] } },
-      ],
+      flats: [],
     },
     interior: {
       fabricPool: 'house1',
@@ -603,18 +604,17 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     name: 'Hillside Beast Cave',
     weight: 10,
     climates: ['Temperate', 'Mountain', 'Desert'],
-    placement: { mode: 'slope', radius: 9, minSlope: 18, maxSlope: 45, sinkBackM: 1.8 },
-    overworldIcon: { modelId: 43514, heightM: 15 },
+    placement: { mode: 'slope', radius: 8, minSlope: 8, maxSlope: 50, sinkBackM: 1.4 },
+    overworldIcon: { modelId: 43601, heightM: 15 },
     exterior: {
-      entrance: { modelId: 43514, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.4 },
+      entrance: { modelId: 43601, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.25 },
       models: [
-        { modelId: 41713, dx: -2.8, dy: 0.2, dz: 0.8, yawDeg: 30, sinkM: 0.5 },
-        { modelId: 41716, dx: 2.9, dy: 0.2, dz: 0.6, yawDeg: -45, sinkM: 0.5 },
-        { modelId: 41717, dx: 0.2, dy: 2.2, dz: 1.8, yawDeg: 90, sinkM: 0.6 },
+        { modelId: 41706, dx: -3.6, dy: 0, dz: -1.4, yawDeg: 35, sinkM: 0.2 },
+        { modelId: 41707, dx: 4.2, dy: 0, dz: -1.6, yawDeg: -50, sinkM: 0.3 },
+        { modelId: 60715, dx: -2.4, dy: 0, dz: 3.4, yawDeg: 80, sinkM: 0.05 },
       ],
       flats: [
-        { archive: 100, record: 9, dx: -1.1, dy: 0, dz: -2.2 },
-        { archive: 100, record: 10, dx: 1.3, dy: 0, dz: -2.5 },
+        { archive: 205, record: 24, dx: 1.5, dy: 0, dz: 4.0 },
       ],
     },
     interior: {
@@ -633,14 +633,14 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         [0, 3],
       ],
       props: [
-        { modelId: 41716, cell: [1, 1], dx: 0.9, dz: 0.8, yawDeg: 35 },
-        { modelId: 41717, cell: [-1, 2], dx: -0.8, dz: -0.7, yawDeg: 110 },
-        { modelId: 41713, cell: [1, 2], dx: 0.8, dz: 0.8, yawDeg: 210 },
+        { modelId: 60715, cell: [1, 1], dx: 0.7, dz: 0.6, yawDeg: 35 },
+        { modelId: 60711, cell: [-1, 2], dx: -0.7, dz: -0.6, yawDeg: 110 },
+        { modelId: 60712, cell: [1, 2], dx: 0.7, dz: 0.7, yawDeg: 210 },
+        { modelId: 41712, cell: [0, 3], dx: -0.8, dz: 0.5, yawDeg: 45 },
       ],
       flats: [
         { archive: 210, record: 1, cell: [0, 2], dx: 0.0, dy: 0.0, dz: 0.0 },
-        { archive: 100, record: 9, cell: [0, 3], dx: -0.7, dy: 0.0, dz: 0.5 },
-        { archive: 216, record: 0, cell: [0, 3], dx: 0.8, dy: 0.0, dz: 0.6 },
+        { archive: 205, record: 24, cell: [0, 3], dx: 0.6, dy: 0.0, dz: 0.5 },
       ],
       spawnPoints: [
         { cell: [0, 1], dx: 0.0, dz: 0.5 },
@@ -649,7 +649,8 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
       ],
     },
     containers: [
-      { id: 'main_chest', role: 'main', where: 'interior', cell: [0, 3], modelId: 41812, dx: 0.0, dy: 0, dz: 0.9, yawDeg: 180, lootBias: 1.3 },
+      { id: 'main_chest', role: 'main', where: 'interior', cell: [0, 3], modelId: 41812, dx: 0.2, dy: 0, dz: 0.85, yawDeg: 180, lootBias: 1.3 },
+      { id: 'cave_pack', role: 'side', where: 'interior', cell: [-1, 2], modelId: 41818, dx: -0.5, dy: 0, dz: 0.7, yawDeg: 30, lootBias: 0.75 },
     ],
     encounters: {
       count: [1, 3],

@@ -3531,6 +3531,7 @@ export function createWorldModes(host) {
       // .cs:764-767 - a building's door, from INSIDE, names the place
       // you step back out into.
       if (key.startsWith('exit:')) {
+        if (interiorMiniDungeon) return { title: t('miniDungeons.exitDoor', 'Exit to Wilderness') };
         return staticDoorName('buildingExit', { locationName: currentLocationName() });
       }
       // .cs:552-633 - by the container's FULL model id, which is why

@@ -108,8 +108,9 @@ test('miniDungeonDirector spawns ephemerally, enforces 24h cooldown, prunes far,
 test('2-stage enemy roll and clear condition (foesAlive === 0 && mainChestOpened)', () => {
   const tower = getMiniLocationBlueprint('ruined_watchtower');
   const cellar = getMiniLocationBlueprint('ruined_cellar');
-  assert.ok(tower && cellar);
-  assert.equal(listMiniLocationBlueprints().length, 2);
+  const cave = getMiniLocationBlueprint('hillside_beast_cave');
+  assert.ok(tower && cellar && cave);
+  assert.equal(listMiniLocationBlueprints().length, 3);
 
   const safeEnc = rollMiniDungeonEncounter(tower, { enemyChance: 0, rng: makeSeededRng(1) });
   assert.equal(safeEnc.hostile, false);
@@ -162,6 +163,21 @@ test('createMiniDungeonInteriorEntry builds windowless ruined_cellar with saniti
   assert.equal(typeof entry.hit.restyle, 'function');
   const flats = entry.hit.dfBlock.rmbBlock?.subRecords?.[0]?.interior?.blockFlatObjectRecords ?? [];
   assert.ok(flats.some((f) => Number(f.textureArchive) === 199 && Number(f.textureRecord) === 8), 'must have Enter marker');
+  const objs = entry.hit.dfBlock.rmbBlock?.subRecords?.[0]?.interior?.block3dObjectRecords ?? [];
+  assert.ok(objs.some((o) => o.modelIdNum === 41811 && o.objectType === 3), 'main_chest must use PROP_MODEL_TYPE=3');
+  assert.ok(objs.some((o) => o.modelIdNum === 41818 && o.objectType === 3), 'cellar_crate must use PROP_MODEL_TYPE=3');
+});
+
+test('createMiniDungeonInteriorEntry builds hillside_beast_cave with Caves restyleSet=47 and 2 containers', () => {
+  const dir = createMiniDungeonDirector();
+  const caveBp = getMiniLocationBlueprint('hillside_beast_cave');
+  const site = dir.forceSpawn({ px: 31, py: 41, typeId: 'hillside_beast_cave', climateBase: 100, forcedHostile: true, rng: makeSeededRng(8) });
+  const entry = createMiniDungeonInteriorEntry(site, caveBp, { hatchWorldPos: [10, 2, 15], hatchYaw: 0.5 });
+  assert.ok(entry);
+  assert.equal(entry.hit.miniDungeonContainersMeta.length, 2);
+  const objs = entry.hit.dfBlock.rmbBlock?.subRecords?.[0]?.interior?.block3dObjectRecords ?? [];
+  assert.ok(objs.some((o) => o.modelIdNum === 41812 && o.objectType === 3));
+  assert.ok(objs.some((o) => o.modelIdNum === 41818 && o.objectType === 3));
 });
 
 test('mapMiniDungeonContainers maps only main_chest and cellar_crate while ignoring decorative crate props', () => {
@@ -220,11 +236,16 @@ test('miniDungeonHost respects hasLocationAtPixel and updates targets/lights acr
   built.set('5,5', { px: 5, py: 5, texRemap: new Map() });
   built.set('6,6', { px: 6, py: 6, texRemap: new Map() });
 
+  const addMeshCalls = [];
   const host = createMiniDungeonsHost({
     built: () => built,
     renderer: { createBillboardBatch: () => ({ draw: () => {} }) },
     pipeline: { holdPlace: () => ({ getGpuMesh: async () => ({}), release: () => {} }) },
-    collider: () => ({ heightAt: () => 2, addMesh: () => {}, removeBucket: () => {} }),
+    collider: () => ({
+      heightAt: () => 2,
+      addMesh: (bucket, pos, idx, mat, trFn) => addMeshCalls.push({ bucket, pos, idx, mat, trFn }),
+      removeBucket: () => {},
+    }),
     pixelTranslation: (px, py) => [px * 819.2 - originX, 0, py * 819.2 - originZ],
     pixelBuilt: (px, py) => built.get(`${px},${py}`) ?? null,
     getGpuMesh: async () => ({}),
@@ -249,6 +270,9 @@ test('miniDungeonHost respects hasLocationAtPixel and updates targets/lights acr
   await new Promise((r) => setTimeout(r, 20));
   const tBefore = host.targets();
   assert.ok(tBefore.length > 0);
+  assert.ok(addMeshCalls.length > 0, 'exterior props and containers must register colliders');
+  assert.equal(typeof addMeshCalls[0].bucket, 'string');
+  assert.equal(typeof addMeshCalls[0].trFn, 'function');
   const minXBefore = tBefore[0].aabb.min[0];
 
   // Simulate floating-origin recenter by 819.2 m
@@ -279,4 +303,59 @@ test('spawnMiniDungeonInteriorFoes waits for async spawns and stop() cancels pol
   handle.stop();
   await new Promise((r) => setTimeout(r, 40));
   assert.deepEqual(updates, []);
+});
+
+test('interior blueprints use PROP_MODEL_TYPE=3 for props/containers and hillside_beast_cave builds Caves interior', () => {
+  const cellarBp = getMiniLocationBlueprint('ruined_cellar');
+  const caveBp = getMiniLocationBlueprint('hillside_beast_cave');
+  const dir = createMiniDungeonDirector();
+
+  const cellarSite = dir.forceSpawn({ px: 40, py: 40, typeId: 'ruined_cellar', forcedHostile: false, rng: makeSeededRng(21) });
+  const cellarEntry = createMiniDungeonInteriorEntry(cellarSite, cellarBp, { hatchWorldPos: [0, 0, 0], hatchYaw: 0 });
+  const cellarObjs = cellarEntry.hit.dfBlock.rmbBlock.subRecords[0].interior.block3dObjectRecords;
+  const chestObj = cellarObjs.find((o) => o.modelIdNum === 41811);
+  assert.ok(chestObj, 'main chest 41811 must exist');
+  assert.equal(chestObj.objectType, 3, 'interior chest must use PROP_MODEL_TYPE=3');
+
+  const caveSite = dir.forceSpawn({ px: 41, py: 40, typeId: 'hillside_beast_cave', forcedHostile: true, rng: makeSeededRng(22) });
+  const caveEntry = createMiniDungeonInteriorEntry(caveSite, caveBp, { hatchWorldPos: [0, 0, 0], hatchYaw: 0 });
+  assert.equal(caveBp.placement.mode, 'slope');
+  assert.equal(caveBp.interior.restyleSet, 47);
+  const caveFlats = caveEntry.hit.dfBlock.rmbBlock.subRecords[0].interior.blockFlatObjectRecords;
+  assert.ok(caveFlats.some((f) => Number(f.textureArchive) === 199 && Number(f.textureRecord) === 8));
+  const caveObjs = caveEntry.hit.dfBlock.rmbBlock.subRecords[0].interior.block3dObjectRecords;
+  assert.equal(caveObjs.find((o) => o.modelIdNum === 41812)?.objectType, 3);
+});
+
+test('hillside_beast_cave slope placement chooses a sloped site and orients downhill', async () => {
+  const built = new Map();
+  built.set('7,7', { px: 7, py: 7, texRemap: new Map() });
+  // Terrain slopes down toward +X (west is higher than east)
+  const heightAt = (wx) => 20 - (wx - 7 * 819.2) * 0.35;
+
+  const host = createMiniDungeonsHost({
+    built: () => built,
+    renderer: { createBillboardBatch: () => ({ draw: () => {} }) },
+    pipeline: { holdPlace: () => ({ getGpuMesh: async () => ({}), release: () => {} }) },
+    collider: () => ({ heightAt, addMesh: () => {}, removeBucket: () => {} }),
+    pixelTranslation: (px, py) => [px * 819.2, 0, py * 819.2],
+    pixelBuilt: (px, py) => built.get(`${px},${py}`) ?? null,
+    getGpuMesh: async () => ({}),
+    cpuModel: () => ({ positions: new Float32Array([-1, -1.5, -1, 1, 1.5, 1]), indices: new Uint16Array([0, 1, 1]) }),
+    getTexture: async () => ({ recordCount: 10, getSize: () => ({ width: 32, height: 32 }), getScale: () => [0, 0] }),
+    uploadRecord: () => {},
+    worldMinutes: () => 200,
+    playerLevel: () => 3,
+    playerPos: () => [7 * 819.2 + 409.6, 5, 7 * 819.2 + 409.6],
+    currentPixel: () => ({ x: 7, y: 7 }),
+    climateBaseAtPixel: () => 300,
+    isOceanPixel: () => false,
+  });
+
+  const site = host.forceSpawnHere('hillside_beast_cave', false);
+  assert.ok(site);
+  assert.ok(Number.isFinite(site.lx) && Number.isFinite(site.lz));
+  // Downhill is +X, so atan2(downX > 0, 0) ~ Math.PI / 2
+  assert.ok(Math.abs(site.yaw - Math.PI / 2) < 0.2, `expected downhill yaw ~PI/2, got ${site.yaw}`);
+  host.destroyAll();
 });
