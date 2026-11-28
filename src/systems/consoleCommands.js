@@ -41,6 +41,7 @@
 // :51-53) - the console is refused when the setting is off.
 
 import { getBool } from './settings/settings.js';
+import { lockpicks, LOCKPICK_TEMPLATE } from './lockpick/lockpickItem.js';
 import { staffPowers, setStaffPowers, staffNoclip, playerEntity, surfacePlayer, forcePlayerDeath } from '../characters/playerEntity.js';
 import { addGoldPieces, addItem, letterOfCredit } from './inventory.js';
 import {
@@ -1372,6 +1373,8 @@ function handleAddItemCommand(args = []) {
     item = setItemFields(newDragonMount({ id: `dg${hex}`, look: isBlue ? 1 : 0 }));
   } else if (match.index >= TEMPLATE.CampingEquipment && match.index <= TEMPLATE.Campfire) {
     item = createSurvivalItem(match.index, { stackCount: count });
+  } else if (match.index === LOCKPICK_TEMPLATE) {
+    item = lockpicks(count);
   } else {
     item = setItemFields({
       group: group ?? 'MiscItems',

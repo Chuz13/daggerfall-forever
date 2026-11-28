@@ -68,6 +68,141 @@ function meshBottomY(positions) {
   return Number.isFinite(minY) ? minY : 0;
 }
 
+function hashSeedStr(s) {
+  let h = 2166136261;
+  const str = String(s ?? '');
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/**
+ * Builds a solid procedural rock/sand island CPU mesh with CW front-face winding.
+ * @param {number} seed
+ * @param {{ plateauRadius?: number, skirtRadius?: number, deckY?: number, baseY?: number, segments?: number, archive?: number, record?: number }} [opts]
+ */
+export function buildSeaIslandCpuMesh(seed, opts = {}) {
+  const plateauR = Number(opts.plateauRadius) || 9.0;
+  const skirtR = Number(opts.skirtRadius) || (plateauR + 7.0);
+  const shoreR = plateauR + Math.max(2.5, (skirtR - plateauR) * 0.42);
+  const deckY = Number.isFinite(opts.deckY) ? Number(opts.deckY) : 1.35;
+  const shoreY = 0.15;
+  const baseY = Number.isFinite(opts.baseY) ? Number(opts.baseY) : -4.5;
+  const segs = Math.max(12, Math.floor(Number(opts.segments) || 24));
+  const archive = Number.isInteger(opts.archive) ? opts.archive : 7;
+  const record = Number.isInteger(opts.record) ? opts.record : 3;
+
+  const p1 = ((seed & 0xff) / 255) * Math.PI * 2;
+  const p2 = (((seed >>> 8) & 0xff) / 255) * Math.PI * 2;
+  const profile = (theta) =>
+    1 + 0.14 * Math.sin(3 * theta + p1) + 0.08 * Math.cos(5 * theta + p2);
+
+  // Vertices: 0 = center, 1..segs = plateau ring, segs+1..2*segs = shore ring, 2*segs+1..3*segs = base ring
+  const vertCount = 1 + segs * 3;
+  const positions = new Float32Array(vertCount * 3);
+  const normals = new Float32Array(vertCount * 3);
+  const uvs = new Float32Array(vertCount * 2);
+
+  positions[0] = 0;
+  positions[1] = deckY;
+  positions[2] = 0;
+  normals[0] = 0;
+  normals[1] = 1;
+  normals[2] = 0;
+  uvs[0] = 0.5;
+  uvs[1] = 0.5;
+
+  for (let i = 0; i < segs; i++) {
+    const theta = (i / segs) * Math.PI * 2;
+    const c = Math.cos(theta);
+    const s = Math.sin(theta);
+    const mod = profile(theta);
+
+    const iTop = 1 + i;
+    const rxTop = plateauR * mod * c;
+    const rzTop = plateauR * mod * s;
+    positions[iTop * 3] = rxTop;
+    positions[iTop * 3 + 1] = deckY;
+    positions[iTop * 3 + 2] = rzTop;
+    normals[iTop * 3] = c * 0.18;
+    normals[iTop * 3 + 1] = 0.98;
+    normals[iTop * 3 + 2] = s * 0.18;
+    uvs[iTop * 2] = 0.5 + rxTop * 0.06;
+    uvs[iTop * 2 + 1] = 0.5 + rzTop * 0.06;
+
+    const iShore = 1 + segs + i;
+    const rxShore = shoreR * mod * c;
+    const rzShore = shoreR * mod * s;
+    positions[iShore * 3] = rxShore;
+    positions[iShore * 3 + 1] = shoreY;
+    positions[iShore * 3 + 2] = rzShore;
+    normals[iShore * 3] = c * 0.6;
+    normals[iShore * 3 + 1] = 0.8;
+    normals[iShore * 3 + 2] = s * 0.6;
+    uvs[iShore * 2] = (i / segs) * 4;
+    uvs[iShore * 2 + 1] = 0.5;
+
+    const iBase = 1 + segs * 2 + i;
+    const rxBase = skirtR * mod * c;
+    const rzBase = skirtR * mod * s;
+    positions[iBase * 3] = rxBase;
+    positions[iBase * 3 + 1] = baseY;
+    positions[iBase * 3 + 2] = rzBase;
+    normals[iBase * 3] = c * 0.78;
+    normals[iBase * 3 + 1] = 0.62;
+    normals[iBase * 3 + 2] = s * 0.78;
+    uvs[iBase * 2] = (i / segs) * 4;
+    uvs[iBase * 2 + 1] = 1.5;
+  }
+
+  // CW winding (renderer uses gl.frontFace(gl.CW) + gl.cullFace(gl.BACK)):
+  // Top fan: segs tris, two slope bands: segs * 4 tris -> 5 * segs tris
+  const indices = new Uint32Array(segs * 5 * 3);
+  let ptr = 0;
+  for (let i = 0; i < segs; i++) {
+    const next = (i + 1) % segs;
+    const t0 = 1 + i;
+    const t1 = 1 + next;
+    const s0 = 1 + segs + i;
+    const s1 = 1 + segs + next;
+    const b0 = 1 + segs * 2 + i;
+    const b1 = 1 + segs * 2 + next;
+
+    indices[ptr++] = 0;
+    indices[ptr++] = t0;
+    indices[ptr++] = t1;
+
+    indices[ptr++] = t0;
+    indices[ptr++] = s0;
+    indices[ptr++] = s1;
+    indices[ptr++] = t0;
+    indices[ptr++] = s1;
+    indices[ptr++] = t1;
+
+    indices[ptr++] = s0;
+    indices[ptr++] = b0;
+    indices[ptr++] = b1;
+    indices[ptr++] = s0;
+    indices[ptr++] = b1;
+    indices[ptr++] = s1;
+  }
+
+  return {
+    positions,
+    normals,
+    uvs,
+    indices,
+    subMeshes: [{
+      startIndex: 0,
+      primitiveCount: segs * 5,
+      textureArchive: archive,
+      textureRecord: record,
+    }],
+  };
+}
+
 function pickCandidateSpot(seed, tryIdx) {
   let h = (seed ^ Math.imul(tryIdx + 1, 0x9e3779b1)) >>> 0;
   h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
@@ -108,6 +243,15 @@ export function createMiniDungeonsHost(deps) {
       deps.collider?.()?.removeBucket?.(`${BUCKET_PREFIX}${stand.siteId}`);
     } catch {
       // Collider already torn down
+    }
+    for (const m of stand.meshes ?? []) {
+      if (m?.ownedGpu && m.gpu) {
+        try {
+          deps.renderer?.deleteMesh?.(m.gpu);
+        } catch {
+          // Renderer already torn down
+        }
+      }
     }
     try {
       stand.hold?.release?.();
@@ -290,6 +434,36 @@ export function createMiniDungeonsHost(deps) {
       site.lz - dx * sinY + dz * cosY,
     ];
 
+    const isSea = bp.placement?.mode === 'sea';
+    const seaRaw = isSea ? Number(deps.seaY?.()) : NaN;
+    const seaWaterY = Number.isFinite(seaRaw) ? seaRaw : (tVec[1] + site.ly);
+    const islandOpts = bp.placement?.island ?? {};
+    const seaDeckOffset = Number.isFinite(islandOpts.deckY) ? Number(islandOpts.deckY) : 1.35;
+    const seaBaseY = seaWaterY + seaDeckOffset;
+
+    if (isSea) {
+      const islandCpu = buildSeaIslandCpuMesh(hashSeedStr(site.id), islandOpts);
+      const islArch = islandCpu.subMeshes[0].textureArchive;
+      const islRec = islandCpu.subMeshes[0].textureRecord;
+      const islTex = await deps.getTexture?.(islArch);
+      if (stands.get(site.id) !== stand || stand.gen !== myGen) return;
+      if (islTex && islRec < islTex.recordCount) {
+        deps.uploadRecord?.(islArch, islRec, { opaque: true });
+      }
+      const islandGpu = typeof deps.renderer?.createMesh === 'function'
+        ? deps.renderer.createMesh(islandCpu)
+        : null;
+      if (islandGpu && typeof deps.prepare === 'function') {
+        await deps.prepare(islandGpu, pixel);
+      }
+      if (stands.get(site.id) !== stand || stand.gen !== myGen) return;
+      const islandLocal = trs(site.lx, seaWaterY - tVec[1], site.lz, 0, site.yaw, 0);
+      if (islandGpu) {
+        stand.meshes.push({ gpu: islandGpu, local: islandLocal, matrix: new Float32Array(16), ownedGpu: true });
+      }
+      col.addMesh?.(bucket, islandCpu.positions, islandCpu.indices, islandLocal, colTr);
+    }
+
     const modelSpecs = [];
     const pileContainers = [];
     if (bp.exterior?.entrance) {
@@ -339,11 +513,8 @@ export function createMiniDungeonsHost(deps) {
       const [wx, wz] = [curT[0] + site.lx + dx * cosY + dz * sinY, curT[2] + site.lz - dx * sinY + dz * cosY];
       const [lx, lz] = toLocalXZ(dx, dz);
       const bottomY = meshBottomY(cpu.positions);
-      const isSea = bp.placement?.mode === 'sea';
-      const seaRaw = isSea ? Number(deps.seaY?.()) : NaN;
-      const seaWaterY = Number.isFinite(seaRaw) ? seaRaw : (curT[1] + site.ly);
       const wy = isSea
-        ? seaWaterY + (Number(spec.dy) || 0) - bottomY - (Number(spec.sinkM) || 0)
+        ? seaBaseY + (Number(spec.dy) || 0) - bottomY - (Number(spec.sinkM) || 0)
         : snapPropToGround(
             heightAt,
             wx,
@@ -384,8 +555,6 @@ export function createMiniDungeonsHost(deps) {
     }
 
     // Flats & lights
-    const isSea = bp.placement?.mode === 'sea';
-    const seaRaw = isSea ? Number(deps.seaY?.()) : NaN;
     for (const fl of bp.exterior?.flats ?? []) {
       const arch = Number(fl.archive);
       const rec = Number(fl.record) || 0;
@@ -397,9 +566,8 @@ export function createMiniDungeonsHost(deps) {
       const curT = deps.pixelTranslation(site.px, site.py);
       const [lx, lz] = toLocalXZ(Number(fl.dx) || 0, Number(fl.dz) || 0);
       const [wx, wz] = [curT[0] + lx, curT[2] + lz];
-      const seaWaterY = Number.isFinite(seaRaw) ? seaRaw : (curT[1] + site.ly);
       const wy = isSea
-        ? seaWaterY + (Number(fl.dy) || 0)
+        ? seaBaseY + (Number(fl.dy) || 0)
         : snapPropToGround(heightAt, wx, wz, Number(fl.dy) || 0, curT[1] + site.ly);
       const ly = wy - curT[1];
       stand.flatSpecs.push({ arch, rec, sz, lx, ly, lz });
@@ -421,9 +589,8 @@ export function createMiniDungeonsHost(deps) {
       const curT = deps.pixelTranslation(site.px, site.py);
       const [lx, lz] = toLocalXZ(Number(c.dx) || 0, Number(c.dz) || 0);
       const [wx, wz] = [curT[0] + lx, curT[2] + lz];
-      const seaWaterY = Number.isFinite(seaRaw) ? seaRaw : (curT[1] + site.ly);
       const wy = isSea
-        ? seaWaterY + (Number(c.dy) || 0)
+        ? seaBaseY + (Number(c.dy) || 0)
         : snapPropToGround(heightAt, wx, wz, Number(c.dy) || 0, curT[1] + site.ly);
       const ly = wy - curT[1];
       stand.flatSpecs.push({ arch, rec, sz, lx, ly, lz });
@@ -467,7 +634,10 @@ export function createMiniDungeonsHost(deps) {
     const count = Math.min(site.foesAlive, site.roster.length || site.foesAlive);
     const isSea = bp.kind === 'sea_island';
     const seaRaw = isSea ? Number(deps.seaY?.()) : NaN;
-    const deckY = (Number.isFinite(seaRaw) ? seaRaw : (tVec[1] + site.ly)) + (Number(bp.placement?.deckY) || 0.65);
+    const deckOffset = Number.isFinite(bp.placement?.island?.deckY)
+      ? Number(bp.placement.island.deckY)
+      : (Number(bp.placement?.deckY) || 1.35);
+    const deckY = (Number.isFinite(seaRaw) ? seaRaw : (tVec[1] + site.ly)) + deckOffset;
 
     for (let i = 0; i < count; i++) {
       const sp = sps[i % sps.length];
@@ -881,7 +1051,10 @@ export function createMiniDungeonsHost(deps) {
     const col = deps.collider?.();
     if (bp?.kind === 'sea_island') {
       const seaRaw = Number(deps.seaY?.());
-      const deckY = (Number.isFinite(seaRaw) ? seaRaw : cy) + (Number(bp.placement?.deckY) || 0.65);
+      const deckOffset = Number.isFinite(bp.placement?.island?.deckY)
+        ? Number(bp.placement.island.deckY)
+        : (Number(bp.placement?.deckY) || 1.35);
+      const deckY = (Number.isFinite(seaRaw) ? seaRaw : cy) + deckOffset;
       const wx = cx + Math.sin(target.yaw) * 2.0;
       const wz = cz + Math.cos(target.yaw) * 2.0;
       deps.placeFeet?.([wx, deckY + 0.35, wz], Math.atan2(cx - wx, cz - wz));

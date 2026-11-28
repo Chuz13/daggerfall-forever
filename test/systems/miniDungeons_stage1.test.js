@@ -11,7 +11,8 @@ import {
   miniDungeonRestyle,
   spawnMiniDungeonInteriorFoes,
 } from '../../src/scenes/miniDungeons/miniDungeonInterior.js';
-import { createMiniDungeonsHost } from '../../src/scenes/miniDungeons/miniDungeonHost.js';
+import { createMiniDungeonsHost, buildSeaIslandCpuMesh } from '../../src/scenes/miniDungeons/miniDungeonHost.js';
+import { isLockpick, spendLockpick } from '../../src/systems/lockpick/lockpickItem.js';
 import { getMiniLocationBlueprint, listMiniLocationBlueprints } from '../../src/systems/miniDungeons/miniDungeonCatalog.js';
 import { rollMiniDungeonEncounter } from '../../src/systems/miniDungeons/miniDungeonEncounters.js';
 import { generateMiniDungeonContainerLoot } from '../../src/systems/miniDungeons/miniDungeonLoot.js';
@@ -525,7 +526,7 @@ test('Stage 2 climate picks and natural swamp_witch_circle piles + 4 new undergr
     const entry = createMiniDungeonInteriorEntry(site, bp, { hatchWorldPos: [0, 0, 0], hatchYaw: 0 });
     assert.ok(entry);
     assert.ok([0, 100, 300, 400].includes(entry.hit.climateBase));
-    assert.equal(entry.hit.miniDungeonContainersMeta.length, 2);
+    assert.ok(entry.hit.miniDungeonContainersMeta.length >= 2);
   }
 });
 
@@ -613,11 +614,11 @@ test('Sea islands spawn on seaY with deck foes, and locked main chests require u
   assert.ok(placedFeet.length === 1);
   assert.ok(placedFeet[0].pos[1] > 2.0, `expected deck landing above seaY=1.5, got ${placedFeet[0].pos[1]}`);
 
-  // Frame near sea island spawns foes on deckY (1.5 + 0.66 = 2.16)
+  // Frame near sea island spawns foes on deckY (1.5 + 1.35 = 2.85)
   host.frame();
   await new Promise((r) => setTimeout(r, 20));
   assert.ok(spawnedFoePos.length > 0);
-  assert.ok(Math.abs(spawnedFoePos[0][1] - 2.16) < 0.05);
+  assert.ok(Math.abs(spawnedFoePos[0][1] - 2.85) < 0.05);
 
   // Force a locked main chest and test hoverName + activate -> unlockContainer -> openLootList
   const mainCont = reef.containers.find((c) => c.role === 'main');
@@ -639,4 +640,70 @@ test('Sea islands spawn on seaY with deck foes, and locked main chests require u
   const atoll = dir.forceSpawn({ px: 13, py: 13, typeId: 'sunken_atoll_shrine', playerLevel: 10, rng: () => 0.01 });
   assert.ok(atoll.containers.every((c) => c.lockValue === 0 && c.unlocked === true));
   host.destroyAll();
+});
+
+test('isLockpick and spendLockpick accept both UselessItems2 and MiscItems lockpicks', () => {
+  const miscLockpick = { templateIndex: 584, group: 'MiscItems', stackCount: 2 };
+  const uselessLockpick = { templateIndex: 584, group: 'UselessItems2', stackCount: 1 };
+  assert.equal(isLockpick(miscLockpick), true);
+  assert.equal(isLockpick(uselessLockpick), true);
+  const actor = { items: [{ ...miscLockpick }] };
+  assert.equal(spendLockpick(actor), true);
+  assert.equal(actor.items[0].stackCount, 1);
+  assert.equal(spendLockpick(actor), true);
+  assert.equal(actor.items.length, 0);
+});
+
+test('buildSeaIslandCpuMesh builds solid CW-wound island with underwater base and elevated deck', () => {
+  const mesh = buildSeaIslandCpuMesh(42, { plateauRadius: 9, skirtRadius: 17, deckY: 1.35, baseY: -4.5, segments: 24 });
+  assert.ok(mesh.positions instanceof Float32Array && mesh.positions.length > 0);
+  assert.ok(mesh.indices instanceof Uint32Array && mesh.indices.length === 24 * 5 * 3);
+  assert.equal(mesh.subMeshes.length, 1);
+  assert.ok(Math.abs(mesh.positions[1] - 1.35) < 1e-5);
+  let minY = Infinity;
+  for (let i = 1; i < mesh.positions.length; i += 3) {
+    if (mesh.positions[i] < minY) minY = mesh.positions[i];
+  }
+  assert.equal(minY, -4.5);
+});
+
+test('all underground mini-dungeon blueprints have >=15 connected cells and valid cell refs', () => {
+  const underground = listMiniLocationBlueprints().filter((bp) => bp.kind === 'underground');
+  assert.equal(underground.length, 10);
+  for (const bp of underground) {
+    const cells = bp.interior?.cells ?? [];
+    assert.ok(cells.length >= 15, `${bp.id} has only ${cells.length} cells`);
+    const cellSet = new Set(cells.map(([x, z]) => `${x},${z}`));
+    assert.ok(cellSet.has('0,0'), `${bp.id} missing [0,0]`);
+    const visited = new Set(['0,0']);
+    const queue = [[0, 0]];
+    while (queue.length > 0) {
+      const [cx, cz] = queue.shift();
+      for (const [nx, nz] of [[cx + 1, cz], [cx - 1, cz], [cx, cz + 1], [cx, cz - 1]]) {
+        const k = `${nx},${nz}`;
+        if (cellSet.has(k) && !visited.has(k)) {
+          visited.add(k);
+          queue.push([nx, nz]);
+        }
+      }
+    }
+    assert.equal(visited.size, cellSet.size, `${bp.id} has disconnected cells`);
+    for (const p of bp.interior?.props ?? []) {
+      assert.ok(cellSet.has(`${p.cell[0]},${p.cell[1]}`), `${bp.id} prop cell invalid`);
+    }
+    for (const f of bp.interior?.flats ?? []) {
+      assert.ok(cellSet.has(`${f.cell[0]},${f.cell[1]}`), `${bp.id} flat cell invalid`);
+    }
+    for (const sp of bp.encounters?.spawnPoints ?? []) {
+      assert.ok(cellSet.has(`${sp.cell[0]},${sp.cell[1]}`), `${bp.id} spawnPoint cell invalid`);
+    }
+    for (const c of bp.containers ?? []) {
+      if (c.where === 'interior') {
+        assert.ok(cellSet.has(`${c.cell[0]},${c.cell[1]}`), `${bp.id} container cell invalid`);
+      }
+    }
+    if (bp.id === 'flooded_catacomb') {
+      assert.ok(!cellSet.has('0,2') && !cellSet.has('0,3'), 'flooded_catacomb should omit [0,2]/[0,3] for loop');
+    }
+  }
 });

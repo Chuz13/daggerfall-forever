@@ -76,7 +76,8 @@ export const ROGUE_LOCKPICKS = Object.freeze([
 
 /** Whether a record IS a lockpick - its template and its group, the one spelling every rule reads. */
 export const isLockpick = (/** @type {any} */ item) =>
-  item?.templateIndex === LOCKPICK_TEMPLATE && item?.group === 'UselessItems2';
+  item?.templateIndex === LOCKPICK_TEMPLATE &&
+  (item?.group === 'UselessItems2' || item?.group === 'MiscItems');
 /** `n` lockpicks (at least one), one stack, minted on their own row. */
 export function lockpicks(n = 1) {
   return Object.assign(mintCondition(setItemFields({ group: 'UselessItems2', templateIndex: LOCKPICK_TEMPLATE })), {
@@ -89,8 +90,11 @@ export const lockpickCount = (/** @type {any} */ items) =>
     ? items.reduce((n, it) => n + (isLockpick(it) ? Math.max(1, Math.trunc(Number(it.stackCount) || 1)) : 0), 0)
     : 0;
 /** One lockpick gone from the pack - a pick snapped in a lock. Answers whether there was one to lose. */
-export const spendLockpick = (/** @type {any} */ entity) =>
-  Array.isArray(entity?.items) ? removeOne(entity.items, LOCKPICK_TEMPLATE, { group: 'UselessItems2' }) : false;
+export const spendLockpick = (/** @type {any} */ entity) => {
+  if (!Array.isArray(entity?.items)) return false;
+  return removeOne(entity.items, LOCKPICK_TEMPLATE, { group: 'UselessItems2' }) ||
+    removeOne(entity.items, LOCKPICK_TEMPLATE, { group: 'MiscItems' });
+};
 
 /** ENDLESS-STOCK (systems/shopStock.js): a counter's stack of lockpicks stood whole - made when it has none, filled back
  *  to ENDLESS_LOCKPICK_STACK when it holds fewer. Answers the list. */

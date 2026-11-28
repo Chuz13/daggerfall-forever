@@ -9006,6 +9006,11 @@ export function createWorldModes(host) {
       // a click.
       const spot = restore?.pos ?? floored;
       player.spawn(spot[0], spot[1], spot[2]);
+      if (!restore?.pos && interiorMiniDungeon && hit.door?.matrix) {
+        const dm = hit.door.matrix;
+        cam.yaw = Math.atan2(dm[8], dm[10]);
+        cam.pitch = 0;
+      }
       arrivalSetDown.land(spot);   // AUDIT SHIP-REFIT: what the restore held, set down where the player now stands
       interiorNav.mount(ctx, spot);   // INDOOR-WATCH: the room's mesh, anchored on the arrival, the ways in and the doors' watch spots
       _hccLanded = true; host.horseCart?.()?.handleSuccessfulInteriorTransition({ type: 'ToBuildingInterior', buildingKey: interiorBuilding?.buildingKey ?? 0 });   // HCC: OnTransitionInterior [IL_99ac] - the wagon parks, the horse waits, the access id is this building's
@@ -9464,10 +9469,32 @@ export function createWorldModes(host) {
    *  precomputed one so tryExit above does not pay for a second
    *  `exteriorLanding` call it already made. */
   function exitInteriorNow(landing = null) {
+    const leavingMiniDungeon = interiorMiniDungeon;
+    const leavingMdDoor = exteriorDoor;
     const caravanOut = isCaravanRoom(interiorCabin);   // WAGONS1: out of the caravan's door, onto the ground behind it
     const cabinLanding = interiorCabin ? (caravanOut ? host.caravanRoom?.returnToWagon(interiorCabin) : host.sailingCabin?.returnToDeck(interiorCabin, privateVisitOwner)) : null;
     if (interiorCabin && !cabinLanding) { say(caravanOut ? CARAVAN_TEXT.notHere : 'Your ship is not available at this location.'); return false; }
     if (cabinLanding) landing = cabinLanding.position;
+    let mdOutYaw = null;
+    if (!landing && leavingMiniDungeon?.site) {
+      const s = leavingMiniDungeon.site;
+      const outYaw = Number.isFinite(s.yaw) ? s.yaw : 0;
+      const ent = leavingMiniDungeon.bp?.exterior?.entrance;
+      const dist = ent?.modelId === 43600 ? 2.8 : 4.6;
+      const tVec = leavingMdDoor?.pixelTranslation ?? host.miniDungeonsHost?.pixelTranslation?.(s.px, s.py);
+      if (tVec) {
+        const dx = Number(ent?.dx) || 0;
+        const dz = Number(ent?.dz) || 0;
+        const cosY = Math.cos(outYaw);
+        const sinY = Math.sin(outYaw);
+        const wx = tVec[0] + s.lx + dx * cosY + dz * sinY + Math.sin(outYaw) * dist;
+        const wz = tVec[2] + s.lz - dx * sinY + dz * cosY + Math.cos(outYaw) * dist;
+        const gy = baseCollider().heightAt(wx, wz);
+        const wy = Number.isFinite(gy) ? gy + 1.0 : tVec[1] + (s.ly || 0) + 1.0;
+        landing = [wx, wy, wz];
+        mdOutYaw = outYaw;
+      }
+    }
     if (!landing) {
       landing = exteriorLanding(
         [player.pos[0], player.pos[1] + 1.8 * 0.65, player.pos[2]],
@@ -9525,7 +9552,12 @@ export function createWorldModes(host) {
     // controller's CENTRE; the feet go a body-half lower, never below
     // the terrain's floor (enterExit.repositionFeetY).
     player.spawn(landing[0], cabinLanding ? landing[1] : repositionFeetY(player.collider.heightAt(landing[0], landing[2]), landing[1]), landing[2]);
-    if (cabinLanding) cam.yaw = cabinLanding.yaw;
+    if (cabinLanding) {
+      cam.yaw = cabinLanding.yaw;
+    } else if (mdOutYaw !== null) {
+      cam.yaw = mdOutYaw;
+      cam.pitch = 0;
+    }
     host.horseCart?.()?.handleExteriorTransition();   // HCC: OnTransitionExterior / OnTransitionDungeonExterior [IL_9ae4] - the interior access closes, the following horse resumes
     setMode('exterior');
     host.unlockOn?.();   // AUDIT 62 F16/F28: the lock never outlives a mode change
