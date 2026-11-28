@@ -52,11 +52,11 @@
   - Контейнеры-кучи (`visual: 'pile'`) спаунятся через `interiorDropped.seedPile(..., { unsaved: true, owner: 'minidungeon' })`.
   - **Тултипы (`interiorHoverName`)**: обработчик для `exit:`, `container:` и `droppedLoot:` мини-локаций должен располагаться **выше** ветки `if (!worldTooltipsOn()) return null;`, иначе тултипы скрываются при выключенных мировых тултипах.
 - **Условие зачистки**: `foesAlive <= 0 && mainContainerOpened` (отслеживается как снаружи, так и внутри, включая Save/Load через `watchMiniDungeonInteriorFoes` и `markContainerOpened`).
-- **Связные группы врагов (`encounters.groups`)**: вместо плоского списка рекомендуется задавать тематические фракции `groups: [{ id, weight, minLevel?, maxLevel?, climates?, pool }]`, где каждый моб может иметь `minLevel`, `maxLevel`, `climates` и `preferredClimates`. Роллер выбирает одну группу, затем набирает отряд только из неё (исключая микс крыс с разбойниками).
+- **Связные группы врагов (`encounters.groups`)**: вместо плоского списка рекомендуется задавать тематические фракции `groups: [{ id, weight, minLevel?, maxLevel?, climates?, leader?: { mobile, minLevel?, chance? }, pool }]`, где каждый моб может иметь `minLevel`, `maxLevel`, `climates` и `preferredClimates`. Роллер выбирает одну группу, затем набирает отряд только из неё (при спауне лидера главный сундук получает `+0.35` к `lootBias`).
 
 ---
 
-## 4. Чеклист перед добавлением новой локации (сейчас 11 встроенных)
+## 4. Чеклист перед добавлением новой локации (сейчас 17 встроенных)
 
 1. Проверить габариты всех `modelId` в `ARCH3D.BSA` (нет ли `minY < 0` сюрпризов, помещаются ли в `3.2 м` клетки).
 2. Проставить `natural: true | false`; для натуральных задать `visual: 'pile'` на всех контейнерах.

@@ -126,7 +126,7 @@ function filterPoolEntries(poolRaw, lvl, climateName) {
  * Rolls whether a mini-location is hostile and builds a cohesive, level- and climate-scaled roster.
  * @param {any} bp
  * @param {{ enemyChance?: number, playerLevel?: number, climateBase?: number, forcedHostile?: boolean | null, forcedGroupId?: string | null, rng?: () => number }} [opts]
- * @returns {{ hostile: boolean, groupId: string | null, roster: Array<{ mobileType: number, name: string }> }}
+ * @returns {{ hostile: boolean, groupId: string | null, hasLeader: boolean, leaderName: string | null, roster: Array<{ mobileType: number, name: string, isLeader?: boolean }> }}
  */
 export function rollMiniDungeonEncounter(bp, {
   enemyChance = 0.7,
@@ -140,13 +140,13 @@ export function rollMiniDungeonEncounter(bp, {
   const legacyPool = Array.isArray(bp?.encounters?.pool) ? bp.encounters.pool : [];
   const hasGroups = groupsRaw.some((g) => Array.isArray(g?.pool) && g.pool.length > 0);
   if (!hasGroups && legacyPool.length === 0) {
-    return { hostile: false, groupId: null, roster: [] };
+    return { hostile: false, groupId: null, hasLeader: false, leaderName: null, roster: [] };
   }
 
   const clampedChance = Math.max(0, Math.min(1, Number.isFinite(enemyChance) ? enemyChance : 0.7));
   const hostile = forcedHostile != null ? Boolean(forcedHostile) : (rng() < clampedChance);
   if (!hostile) {
-    return { hostile: false, groupId: null, roster: [] };
+    return { hostile: false, groupId: null, hasLeader: false, leaderName: null, roster: [] };
   }
 
   const lvl = Math.max(1, Math.trunc(Number(playerLevel) || 1));
@@ -156,6 +156,7 @@ export function rollMiniDungeonEncounter(bp, {
   let groupId = null;
   let poolRaw = legacyPool;
   let countRange = bp?.encounters?.count;
+  let leaderSpec = bp?.encounters?.leader ?? null;
 
   if (hasGroups) {
     const chosen = pickGroup(groupsRaw, lvl, climateName, forcedGroupId, rng);
@@ -163,11 +164,12 @@ export function rollMiniDungeonEncounter(bp, {
       groupId = chosen.id != null ? String(chosen.id) : null;
       poolRaw = chosen.pool;
       if (Array.isArray(chosen.count)) countRange = chosen.count;
+      if (chosen.leader) leaderSpec = chosen.leader;
     }
   }
 
   if (!Array.isArray(poolRaw) || poolRaw.length === 0) {
-    return { hostile: false, groupId: null, roster: [] };
+    return { hostile: false, groupId: null, hasLeader: false, leaderName: null, roster: [] };
   }
 
   const pool = filterPoolEntries(poolRaw, lvl, climateName);
@@ -182,6 +184,7 @@ export function rollMiniDungeonEncounter(bp, {
     return pref ? base * 2 : base;
   };
 
+  /** @type {Array<{ mobileType: number, name: string, isLeader?: boolean }>} */
   const roster = [];
   for (let i = 0; i < count; i++) {
     const picked = weightedPick(pool, entryWeight, rng);
@@ -192,5 +195,25 @@ export function rollMiniDungeonEncounter(bp, {
     });
   }
 
-  return { hostile: true, groupId, roster };
+  let leaderSpawned = null;
+  if (leaderSpec && leaderSpec.mobile && lvl >= (Number(leaderSpec.minLevel) || 1)) {
+    const chance = Math.max(0, Math.min(1, Number(leaderSpec.chance ?? 0.45)));
+    if (rng() < chance) {
+      leaderSpawned = {
+        mobileType: resolveMobileType(leaderSpec.mobile),
+        name: String(leaderSpec.mobile),
+        isLeader: true,
+      };
+      if (roster.length > 0) roster[roster.length - 1] = leaderSpawned;
+      else roster.push(leaderSpawned);
+    }
+  }
+
+  return {
+    hostile: true,
+    groupId,
+    hasLeader: Boolean(leaderSpawned),
+    leaderName: leaderSpawned ? leaderSpawned.name : null,
+    roster,
+  };
 }

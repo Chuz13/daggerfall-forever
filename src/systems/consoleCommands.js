@@ -43,7 +43,11 @@
 import { getBool } from './settings/settings.js';
 import { staffPowers, setStaffPowers, staffNoclip, playerEntity, surfacePlayer, forcePlayerDeath } from '../characters/playerEntity.js';
 import { addGoldPieces, addItem, letterOfCredit } from './inventory.js';
-import { getMiniLocationBlueprint, listMiniLocationBlueprints } from './miniDungeons/miniDungeonCatalog.js';
+import {
+  getMiniLocationBlueprint,
+  listMiniLocationBlueprints,
+  registerExternalMiniLocation,
+} from './miniDungeons/miniDungeonCatalog.js';
 import { MOBILE_TYPES } from '../characters/mobile/mobileTypes.js';
 import { worldMinutes, setWorldMinutes, advanceOwnMinutes } from './worldTick.js';
 import { setSyntheticTimeIncrease } from './effectBroker.js';
@@ -5111,7 +5115,8 @@ registerCommand(
     const active = host ? [...host.director.active.values()] : [];
     const activeLines = active.map((s) => {
       const grp = s.encounterGroupId ? `/${s.encounterGroupId}` : '';
-      return `${s.id} [${s.typeId}] @ (${s.px},${s.py}) ${s.hostile ? `${s.foesAlive} foes${grp}` : 'safe'}${s.cleared ? ' CLEARED' : ''}`;
+      const ldr = s.hasLeader && s.leaderName ? ` ★${s.leaderName}` : '';
+      return `${s.id} [${s.typeId}] @ (${s.px},${s.py}) ${s.hostile ? `${s.foesAlive} foes${grp}${ldr}` : 'safe'}${s.cleared ? ' CLEARED' : ''}`;
     });
     return `Types: ${types.join(', ')} | Active (${active.length}): ${activeLines.length ? activeLines.join('; ') : 'none'}`;
   },
@@ -5132,7 +5137,7 @@ registerCommand(
     const forcedGroupId = String(args[2] || '').trim() || null;
     const site = host.forceSpawnHere(typeId, forcedHostile, forcedGroupId);
     if (!site) return 'Could not spawn mini-location at current pixel.';
-    const rosterNames = (site.roster ?? []).map((r) => r.name).join(', ');
+    const rosterNames = (site.roster ?? []).map((r) => (r.isLeader ? `★${r.name}` : r.name)).join(', ');
     const grp = site.encounterGroupId ? ` [${site.encounterGroupId}: ${rosterNames}]` : '';
     return `Spawned ${site.typeId} (${site.id}) @ (${site.px},${site.py}) ${site.hostile ? `${site.foesAlive} foes${grp}` : 'safe'}.`;
   },
@@ -5174,6 +5179,38 @@ registerCommand(
     if (!site) return `Failed to spawn ${typeId}.`;
     const ok = await enter(site, { yaw: site.yaw });
     return ok ? `Entered ${typeId} (${site.id}).` : `Failed to enter ${typeId}.`;
+  },
+);
+
+registerCommand(
+  'md_export',
+  'Export a mini-location blueprint as JSON: md_export <typeId>',
+  'md_export <typeId>',
+  (args = []) => {
+    const typeId = String(args[0] || '').trim();
+    if (!typeId) return 'Usage: md_export <typeId>';
+    const bp = getMiniLocationBlueprint(typeId);
+    if (!bp) return `Unknown mini-location type: ${typeId}`;
+    return JSON.stringify(bp);
+  },
+);
+
+registerCommand(
+  'md_import',
+  'Register an external mini-location JSON blueprint: md_import <json>',
+  'md_import <json>',
+  (args = []) => {
+    const raw = args.join(' ').trim();
+    if (!raw) return 'Usage: md_import <json>';
+    let bp;
+    try {
+      bp = JSON.parse(raw);
+    } catch (err) {
+      return `Invalid JSON: ${err?.message ?? err}`;
+    }
+    const res = registerExternalMiniLocation(bp);
+    if (!res?.ok) return `Invalid blueprint: ${(res?.errors ?? []).join('; ')}`;
+    return `Registered external mini-location: ${bp.id}`;
   },
 );
 

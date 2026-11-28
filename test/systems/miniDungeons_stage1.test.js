@@ -113,7 +113,7 @@ test('2-stage enemy roll and clear condition (foesAlive === 0 && mainChestOpened
   const cellar = getMiniLocationBlueprint('ruined_cellar');
   const cave = getMiniLocationBlueprint('hillside_beast_cave');
   assert.ok(tower && cellar && cave);
-  assert.equal(listMiniLocationBlueprints().length, 11);
+  assert.equal(listMiniLocationBlueprints().length, 17);
 
   const safeEnc = rollMiniDungeonEncounter(tower, { enemyChance: 0, rng: makeSeededRng(1) });
   assert.equal(safeEnc.hostile, false);
@@ -515,7 +515,7 @@ test('Stage 2 climate picks and natural swamp_witch_circle piles + 4 new undergr
   assert.ok(swampCircle.containers.every((c) => c.visual === 'pile'));
 
   const dir = createMiniDungeonDirector();
-  for (const id of ['ancient_crypt', 'abandoned_mine', 'smugglers_stash', 'hidden_sanctum']) {
+  for (const id of ['ancient_crypt', 'abandoned_mine', 'smugglers_stash', 'hidden_sanctum', 'desert_tomb', 'arcane_vault', 'farmstead_cellar']) {
     const bp = getMiniLocationBlueprint(id);
     assert.ok(bp, `${id} should be registered`);
     const site = dir.forceSpawn({ px: 60, py: 60, typeId: id, climateBase: 230, forcedHostile: true, rng: makeSeededRng(33) });
@@ -524,4 +524,43 @@ test('Stage 2 climate picks and natural swamp_witch_circle piles + 4 new undergr
     assert.ok([0, 100, 300, 400].includes(entry.hit.climateBase));
     assert.equal(entry.hit.miniDungeonContainersMeta.length, 2);
   }
+});
+
+test('Leader minibosses spawn at appropriate levels and persist across snapshot/restore', () => {
+  const stronghold = getMiniLocationBlueprint('orc_stronghold');
+  const stones = getMiniLocationBlueprint('standing_stones');
+  assert.equal(stones.natural, true);
+  assert.ok(stones.containers.every((c) => c.visual === 'pile'));
+
+  // Low rng() triggers leader spawn at playerLevel >= leader.minLevel
+  const enc = rollMiniDungeonEncounter(stronghold, {
+    enemyChance: 1,
+    playerLevel: 10,
+    climateBase: 100,
+    forcedHostile: true,
+    forcedGroupId: 'orc_warband',
+    rng: () => 0.01,
+  });
+  assert.equal(enc.hasLeader, true);
+  assert.equal(enc.leaderName, 'OrcWarlord');
+  assert.ok(enc.roster.some((r) => r.isLeader && r.name === 'OrcWarlord'));
+
+  const dir = createMiniDungeonDirector();
+  const site = dir.forceSpawn({
+    px: 70,
+    py: 70,
+    typeId: 'orc_stronghold',
+    climateBase: 100,
+    playerLevel: 10,
+    forcedHostile: true,
+    forcedGroupId: 'orc_warband',
+    rng: () => 0.01,
+  });
+  assert.equal(site.hasLeader, true);
+  assert.equal(site.leaderName, 'OrcWarlord');
+  const dir2 = createMiniDungeonDirector();
+  dir2.restoreActive(dir.snapshotActive());
+  const restored = dir2.getSite(site.id);
+  assert.equal(restored.hasLeader, true);
+  assert.equal(restored.leaderName, 'OrcWarlord');
 });

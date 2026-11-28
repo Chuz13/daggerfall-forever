@@ -51,18 +51,22 @@ export function createMiniDungeonDirector() {
     const lootQualityMult = Number(getPref('miniDungeonLootQuality') ?? 1);
     const enc = rollMiniDungeonEncounter(bp, { enemyChance, playerLevel, climateBase, forcedHostile, forcedGroupId, rng });
 
-    const containers = (bp.containers ?? []).map((c) => ({
-      id: String(c.id),
-      role: c.role || 'side',
-      where: c.where || 'exterior',
-      opened: false,
-      items: generateMiniDungeonContainerLoot(c, {
-        playerLevel,
-        lootAmountMult,
-        lootQualityMult,
-        rng,
-      }),
-    }));
+    const containers = (bp.containers ?? []).map((c) => {
+      const bonus = enc.hasLeader && c.role === 'main' ? 0.35 : 0;
+      const effectiveCont = bonus > 0 ? { ...c, lootBias: (Number(c.lootBias) || 1) + bonus } : c;
+      return {
+        id: String(c.id),
+        role: c.role || 'side',
+        where: c.where || 'exterior',
+        opened: false,
+        items: generateMiniDungeonContainerLoot(effectiveCont, {
+          playerLevel,
+          lootAmountMult,
+          lootQualityMult,
+          rng,
+        }),
+      };
+    });
 
     const seed = (Math.floor(rng() * 0x7fffffff) ^ ((px * 73856093) ^ (py * 19349663))) >>> 0;
     const site = {
@@ -78,6 +82,8 @@ export function createMiniDungeonDirector() {
       climateBase,
       hostile: enc.hostile,
       encounterGroupId: enc.groupId ?? null,
+      hasLeader: Boolean(enc.hasLeader),
+      leaderName: enc.leaderName ?? null,
       roster: enc.roster,
       foesAlive: enc.roster.length,
       discovered: false,
@@ -195,7 +201,9 @@ export function createMiniDungeonDirector() {
         climateBase: s.climateBase,
         hostile: s.hostile,
         encounterGroupId: s.encounterGroupId ?? null,
-        roster: s.roster.map((r) => ({ mobileType: r.mobileType, name: r.name })),
+        hasLeader: Boolean(s.hasLeader),
+        leaderName: s.leaderName ?? null,
+        roster: s.roster.map((r) => ({ mobileType: r.mobileType, name: r.name, ...(r.isLeader ? { isLeader: true } : {}) })),
         foesAlive: s.foesAlive,
         discovered: s.discovered,
         spottedHud: s.spottedHud,
