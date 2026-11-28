@@ -1,7 +1,15 @@
 // @ts-check
-// Stage 1: 2-stage encounter roller (safe vs hostile -> themed roster & count).
+// Stage 2: Cohesive faction-group encounter roller (level & climate scaled).
 
 import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
+import { CLIMATE_BASES, sanitizeClimateBase } from '../../world/miniDungeons/miniDungeonBlueprint.js';
+
+const CLIMATE_NAME_BY_BASE = Object.freeze({
+  [CLIMATE_BASES.Desert]: 'Desert',
+  [CLIMATE_BASES.Mountain]: 'Mountain',
+  [CLIMATE_BASES.Temperate]: 'Temperate',
+  [CLIMATE_BASES.Swamp]: 'Swamp',
+});
 
 const MOBILE_ALIAS = Object.freeze({
   Rat: MOBILE_TYPES.Rat,
@@ -39,6 +47,14 @@ const MOBILE_ALIAS = Object.freeze({
   DaedraLord: MOBILE_TYPES.DaedraLord,
   Lich: MOBILE_TYPES.Lich,
   AncientLich: MOBILE_TYPES.AncientLich,
+  Dragonling: MOBILE_TYPES.Dragonling,
+  Dragonling_Alternate: MOBILE_TYPES.Dragonling_Alternate,
+  FireAtronach: MOBILE_TYPES.FireAtronach,
+  IronAtronach: MOBILE_TYPES.IronAtronach,
+  FleshAtronach: MOBILE_TYPES.FleshAtronach,
+  IceAtronach: MOBILE_TYPES.IceAtronach,
+  Dreugh: MOBILE_TYPES.Dreugh,
+  Lamia: MOBILE_TYPES.Lamia,
   Mage: MOBILE_TYPES.Mage,
   Spellsword: MOBILE_TYPES.Spellsword,
   Battlemage: MOBILE_TYPES.Battlemage,
@@ -67,52 +83,108 @@ export function resolveMobileType(nameOrId) {
   return MOBILE_TYPES.Rogue;
 }
 
+function weightedPick(items, weightFn, rng) {
+  let total = 0;
+  for (const item of items) total += Math.max(0.1, weightFn(item));
+  let r = rng() * total;
+  for (const item of items) {
+    r -= Math.max(0.1, weightFn(item));
+    if (r <= 0) return item;
+  }
+  return items[items.length - 1];
+}
+
+function pickGroup(groups, lvl, climateName, forcedGroupId, rng) {
+  const valid = groups.filter((g) => g && Array.isArray(g.pool) && g.pool.length > 0);
+  if (valid.length === 0) return null;
+  if (forcedGroupId) {
+    const exact = valid.find((g) => String(g.id) === String(forcedGroupId));
+    if (exact) return exact;
+  }
+  const byLevel = (g, useMax) => (Number(g.minLevel) || 1) <= lvl && (!useMax || g.maxLevel == null || lvl <= Number(g.maxLevel));
+  const byClimate = (g) => !Array.isArray(g.climates) || g.climates.length === 0 || g.climates.includes(climateName);
+
+  let eligible = valid.filter((g) => byLevel(g, true) && byClimate(g));
+  if (eligible.length === 0) eligible = valid.filter((g) => byLevel(g, false) && byClimate(g));
+  if (eligible.length === 0) eligible = valid.filter((g) => byLevel(g, false));
+  if (eligible.length === 0) eligible = valid;
+
+  return weightedPick(eligible, (g) => Number(g?.weight) || 1, rng);
+}
+
+function filterPoolEntries(poolRaw, lvl, climateName) {
+  const byLevel = (e, useMax) => (Number(e?.minLevel) || 1) <= lvl && (!useMax || e.maxLevel == null || lvl <= Number(e.maxLevel));
+  const byClimate = (e) => !Array.isArray(e?.climates) || e.climates.length === 0 || e.climates.includes(climateName);
+
+  let pool = poolRaw.filter((e) => byLevel(e, true) && byClimate(e));
+  if (pool.length === 0) pool = poolRaw.filter((e) => byLevel(e, false) && byClimate(e));
+  if (pool.length === 0) pool = poolRaw.filter((e) => byLevel(e, false));
+  return pool.length > 0 ? pool : poolRaw;
+}
+
 /**
- * Rolls whether a mini-location is hostile and builds its themed enemy roster.
+ * Rolls whether a mini-location is hostile and builds a cohesive, level- and climate-scaled roster.
  * @param {any} bp
- * @param {{ enemyChance?: number, playerLevel?: number, forcedHostile?: boolean | null, rng?: () => number }} [opts]
- * @returns {{ hostile: boolean, roster: Array<{ mobileType: number, name: string }> }}
+ * @param {{ enemyChance?: number, playerLevel?: number, climateBase?: number, forcedHostile?: boolean | null, forcedGroupId?: string | null, rng?: () => number }} [opts]
+ * @returns {{ hostile: boolean, groupId: string | null, roster: Array<{ mobileType: number, name: string }> }}
  */
 export function rollMiniDungeonEncounter(bp, {
   enemyChance = 0.7,
   playerLevel = 1,
+  climateBase = 300,
   forcedHostile = null,
+  forcedGroupId = null,
   rng = Math.random,
 } = {}) {
-  const poolRaw = Array.isArray(bp?.encounters?.pool) ? bp.encounters.pool : [];
-  if (poolRaw.length === 0) {
-    return { hostile: false, roster: [] };
+  const groupsRaw = Array.isArray(bp?.encounters?.groups) ? bp.encounters.groups : [];
+  const legacyPool = Array.isArray(bp?.encounters?.pool) ? bp.encounters.pool : [];
+  const hasGroups = groupsRaw.some((g) => Array.isArray(g?.pool) && g.pool.length > 0);
+  if (!hasGroups && legacyPool.length === 0) {
+    return { hostile: false, groupId: null, roster: [] };
   }
 
   const clampedChance = Math.max(0, Math.min(1, Number.isFinite(enemyChance) ? enemyChance : 0.7));
   const hostile = forcedHostile != null ? Boolean(forcedHostile) : (rng() < clampedChance);
   if (!hostile) {
-    return { hostile: false, roster: [] };
+    return { hostile: false, groupId: null, roster: [] };
   }
 
   const lvl = Math.max(1, Math.trunc(Number(playerLevel) || 1));
-  const eligible = poolRaw.filter((e) => (Number(e?.minLevel) || 1) <= lvl);
-  const pool = eligible.length > 0 ? eligible : poolRaw;
+  const safeClimate = sanitizeClimateBase(climateBase);
+  const climateName = CLIMATE_NAME_BY_BASE[safeClimate] ?? 'Temperate';
 
-  const range = Array.isArray(bp?.encounters?.count) ? bp.encounters.count : [1, 3];
+  let groupId = null;
+  let poolRaw = legacyPool;
+  let countRange = bp?.encounters?.count;
+
+  if (hasGroups) {
+    const chosen = pickGroup(groupsRaw, lvl, climateName, forcedGroupId, rng);
+    if (chosen) {
+      groupId = chosen.id != null ? String(chosen.id) : null;
+      poolRaw = chosen.pool;
+      if (Array.isArray(chosen.count)) countRange = chosen.count;
+    }
+  }
+
+  if (!Array.isArray(poolRaw) || poolRaw.length === 0) {
+    return { hostile: false, groupId: null, roster: [] };
+  }
+
+  const pool = filterPoolEntries(poolRaw, lvl, climateName);
+  const range = Array.isArray(countRange) ? countRange : [1, 3];
   const minCount = Math.max(1, Math.trunc(Number(range[0]) || 1));
   const maxCount = Math.max(minCount, Math.trunc(Number(range[1]) || minCount));
   const count = minCount + Math.floor(rng() * (maxCount - minCount + 1));
 
-  let totalWeight = 0;
-  for (const e of pool) totalWeight += Math.max(0.1, Number(e?.weight) || 1);
+  const entryWeight = (e) => {
+    const base = Math.max(0.1, Number(e?.weight) || 1);
+    const pref = Array.isArray(e?.preferredClimates) && e.preferredClimates.includes(climateName);
+    return pref ? base * 2 : base;
+  };
 
   const roster = [];
   for (let i = 0; i < count; i++) {
-    let r = rng() * totalWeight;
-    let picked = pool[pool.length - 1];
-    for (const e of pool) {
-      r -= Math.max(0.1, Number(e?.weight) || 1);
-      if (r <= 0) {
-        picked = e;
-        break;
-      }
-    }
+    const picked = weightedPick(pool, entryWeight, rng);
     const name = String(picked?.mobile ?? 'Rogue');
     roster.push({
       mobileType: resolveMobileType(picked?.mobile),
@@ -120,5 +192,5 @@ export function rollMiniDungeonEncounter(bp, {
     });
   }
 
-  return { hostile: true, roster };
+  return { hostile: true, groupId, roster };
 }

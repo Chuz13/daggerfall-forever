@@ -244,7 +244,19 @@ export function validateMiniDungeonBlueprint(bp) {
   if (!bp.overworldIcon || !Number.isFinite(Number(bp.overworldIcon.modelId))) {
     warnings.push('overworldIcon.modelId is missing; Overworld map will fall back to default marker.');
   }
-  if (!bp.encounters || !Array.isArray(bp.encounters.pool) || bp.encounters.pool.length === 0) {
+  const hasFlatPool = Array.isArray(bp.encounters?.pool) && bp.encounters.pool.length > 0;
+  const groupsArr = Array.isArray(bp.encounters?.groups) ? bp.encounters.groups : [];
+  const hasGroupPool = groupsArr.some((g) => Array.isArray(g?.pool) && g.pool.length > 0);
+  for (let i = 0; i < groupsArr.length; i++) {
+    const g = groupsArr[i];
+    if (!g || typeof g.id !== 'string' || !g.id.trim()) {
+      errors.push(`encounters.groups[${i}].id must be a non-empty string.`);
+    }
+    if (!Array.isArray(g?.pool) || g.pool.length === 0) {
+      errors.push(`encounters.groups[${i}].pool must be a non-empty array.`);
+    }
+  }
+  if (!bp.encounters || (!hasFlatPool && !hasGroupPool)) {
     warnings.push('encounters.pool is empty; this location will always spawn empty of foes.');
   }
 
@@ -564,10 +576,46 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         { where: 'exterior', dx: 3.6, dz: -3.0 },
         { where: 'exterior', dx: 0.5, dz: 4.5 },
       ],
-      pool: [
-        { mobile: 'Rogue', weight: 4 },
-        { mobile: 'Archer', weight: 3 },
-        { mobile: 'Warrior', weight: 2, minLevel: 4 },
+      groups: [
+        {
+          id: 'bandits',
+          weight: 5,
+          pool: [
+            { mobile: 'Thief', weight: 3, maxLevel: 5 },
+            { mobile: 'Burglar', weight: 3, maxLevel: 5 },
+            { mobile: 'Rogue', weight: 4, maxLevel: 8 },
+            { mobile: 'Archer', weight: 3, maxLevel: 12 },
+            { mobile: 'Barbarian', weight: 2, minLevel: 3, maxLevel: 12 },
+            { mobile: 'Warrior', weight: 3, minLevel: 4 },
+            { mobile: 'Nightblade', weight: 2, minLevel: 5 },
+            { mobile: 'Spellsword', weight: 2, minLevel: 6 },
+            { mobile: 'Assassin', weight: 2, minLevel: 7 },
+            { mobile: 'Battlemage', weight: 1, minLevel: 9 },
+            { mobile: 'Knight', weight: 1, minLevel: 9 },
+          ],
+        },
+        {
+          id: 'orc_warband',
+          weight: 3,
+          minLevel: 2,
+          climates: ['Temperate', 'Mountain', 'Swamp'],
+          pool: [
+            { mobile: 'Orc', weight: 5, minLevel: 2, maxLevel: 8 },
+            { mobile: 'OrcSergeant', weight: 3, minLevel: 5 },
+            { mobile: 'OrcShaman', weight: 2, minLevel: 7 },
+            { mobile: 'OrcWarlord', weight: 1, minLevel: 10 },
+          ],
+        },
+        {
+          id: 'undead_garrison',
+          weight: 2,
+          pool: [
+            { mobile: 'SkeletalWarrior', weight: 4, maxLevel: 7 },
+            { mobile: 'Zombie', weight: 3, minLevel: 2, maxLevel: 7 },
+            { mobile: 'Ghost', weight: 2, minLevel: 5 },
+            { mobile: 'Wraith', weight: 1, minLevel: 8 },
+          ],
+        },
       ],
     },
   }),
@@ -628,10 +676,42 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     ],
     encounters: {
       count: [2, 4],
-      pool: [
-        { mobile: 'Rat', weight: 4 },
-        { mobile: 'Spider', weight: 3 },
-        { mobile: 'Rogue', weight: 2 },
+      groups: [
+        {
+          id: 'vermin',
+          weight: 4,
+          pool: [
+            { mobile: 'Rat', weight: 4, maxLevel: 4 },
+            { mobile: 'GiantBat', weight: 3, maxLevel: 5 },
+            { mobile: 'Spider', weight: 3, minLevel: 2, maxLevel: 8 },
+            { mobile: 'Imp', weight: 2, minLevel: 3, maxLevel: 9 },
+            { mobile: 'GiantScorpion', weight: 2, minLevel: 4 },
+          ],
+        },
+        {
+          id: 'smugglers',
+          weight: 4,
+          pool: [
+            { mobile: 'Burglar', weight: 3, maxLevel: 5 },
+            { mobile: 'Thief', weight: 3, maxLevel: 6 },
+            { mobile: 'Rogue', weight: 4, minLevel: 2, maxLevel: 9 },
+            { mobile: 'Nightblade', weight: 2, minLevel: 5 },
+            { mobile: 'Mage', weight: 2, minLevel: 6 },
+            { mobile: 'Sorcerer', weight: 1, minLevel: 7 },
+          ],
+        },
+        {
+          id: 'undead_cellar',
+          weight: 2,
+          minLevel: 2,
+          pool: [
+            { mobile: 'SkeletalWarrior', weight: 4, minLevel: 2, maxLevel: 8 },
+            { mobile: 'Zombie', weight: 3, minLevel: 2, maxLevel: 7 },
+            { mobile: 'Ghost', weight: 2, minLevel: 5 },
+            { mobile: 'Mummy', weight: 2, minLevel: 7 },
+            { mobile: 'Vampire', weight: 1, minLevel: 10 },
+          ],
+        },
       ],
     },
   }),
@@ -694,10 +774,682 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     ],
     encounters: {
       count: [1, 3],
-      pool: [
-        { mobile: 'GrizzlyBear', weight: 4 },
-        { mobile: 'Spider', weight: 3 },
-        { mobile: 'SabertoothTiger', weight: 2 },
+      groups: [
+        {
+          id: 'beasts',
+          weight: 6,
+          pool: [
+            { mobile: 'GiantBat', weight: 4, maxLevel: 3 },
+            { mobile: 'Rat', weight: 3, maxLevel: 3 },
+            { mobile: 'Spider', weight: 4, maxLevel: 6 },
+            { mobile: 'Imp', weight: 2, minLevel: 2, maxLevel: 5 },
+            { mobile: 'GrizzlyBear', weight: 4, minLevel: 3, maxLevel: 9, climates: ['Temperate', 'Mountain'] },
+            { mobile: 'SabertoothTiger', weight: 3, minLevel: 3, maxLevel: 10 },
+            { mobile: 'GiantScorpion', weight: 3, minLevel: 3, preferredClimates: ['Desert', 'Mountain'] },
+            { mobile: 'Harpy', weight: 2, minLevel: 5, climates: ['Mountain', 'Desert'] },
+            { mobile: 'Werewolf', weight: 2, minLevel: 7 },
+            { mobile: 'Wereboar', weight: 2, minLevel: 7 },
+            { mobile: 'Gargoyle', weight: 1, minLevel: 8 },
+          ],
+        },
+        {
+          id: 'wild_spirits',
+          weight: 2,
+          minLevel: 4,
+          climates: ['Temperate', 'Mountain'],
+          pool: [
+            { mobile: 'Spriggan', weight: 4, minLevel: 4, maxLevel: 10 },
+            { mobile: 'GrizzlyBear', weight: 3, minLevel: 4, maxLevel: 9 },
+            { mobile: 'Nymph', weight: 2, minLevel: 6 },
+            { mobile: 'Gargoyle', weight: 2, minLevel: 8 },
+          ],
+        },
+      ],
+    },
+  }),
+  Object.freeze({
+    schemaVersion: 1,
+    id: 'bandit_camp',
+    kind: 'overworld',
+    natural: false,
+    nameKey: 'miniLoc.bandit_camp.name',
+    name: 'Bandit Outpost',
+    weight: 10,
+    climates: ['Temperate', 'Mountain', 'Swamp'],
+    placement: { mode: 'flat', radius: 10, maxSlope: 1.6 },
+    overworldIcon: { modelId: 41607, heightM: 12 },
+    exterior: {
+      models: [
+        { modelId: 41607, dx: -4.5, dy: 0, dz: -2.0, yawDeg: 25, sinkM: 0.15 },
+        { modelId: 41606, dx: 4.5, dy: 0, dz: -2.5, yawDeg: -40, sinkM: 0.1 },
+        { modelId: 41214, dx: 5.0, dy: 0, dz: 4.2, yawDeg: 110, sinkM: 0.05 },
+        { modelId: 41832, dx: -4.0, dy: 0, dz: 3.5, yawDeg: 15, sinkM: 0.02 },
+      ],
+      flats: [
+        { archive: 210, record: 1, dx: 0.0, dy: 0, dz: 0.5, light: { range: 13, color: [1.0, 0.72, 0.38] } },
+        { archive: 205, record: 24, dx: 3.0, dy: 0, dz: 1.5 },
+        { archive: 205, record: 0, dx: -2.6, dy: 0, dz: 2.2 },
+      ],
+    },
+    interior: null,
+    containers: [
+      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, dx: -4.8, dy: 0, dz: 1.6, yawDeg: 90, lootBias: 1.25 },
+      { id: 'camp_crates', role: 'side', where: 'exterior', modelId: 41834, dx: 2.4, dy: 0, dz: -4.2, yawDeg: 20, lootBias: 0.8 },
+    ],
+    encounters: {
+      count: [2, 4],
+      spawnPoints: [
+        { where: 'exterior', dx: -1.6, dz: 1.8 },
+        { where: 'exterior', dx: 2.2, dz: -1.0 },
+        { where: 'exterior', dx: 0.8, dz: 3.8 },
+      ],
+      groups: [
+        {
+          id: 'bandits',
+          weight: 6,
+          pool: [
+            { mobile: 'Thief', weight: 3, maxLevel: 5 },
+            { mobile: 'Burglar', weight: 3, maxLevel: 5 },
+            { mobile: 'Rogue', weight: 4, maxLevel: 8 },
+            { mobile: 'Archer', weight: 3, maxLevel: 12 },
+            { mobile: 'Barbarian', weight: 2, minLevel: 3, maxLevel: 12 },
+            { mobile: 'Warrior', weight: 3, minLevel: 4 },
+            { mobile: 'Nightblade', weight: 2, minLevel: 5 },
+            { mobile: 'Assassin', weight: 2, minLevel: 7 },
+          ],
+        },
+        {
+          id: 'orc_warband',
+          weight: 4,
+          minLevel: 2,
+          pool: [
+            { mobile: 'Orc', weight: 5, minLevel: 2, maxLevel: 8 },
+            { mobile: 'OrcSergeant', weight: 3, minLevel: 5 },
+            { mobile: 'OrcShaman', weight: 2, minLevel: 7 },
+            { mobile: 'OrcWarlord', weight: 1, minLevel: 10 },
+          ],
+        },
+      ],
+    },
+  }),
+  Object.freeze({
+    schemaVersion: 1,
+    id: 'ruined_shrine',
+    kind: 'overworld',
+    natural: false,
+    nameKey: 'miniLoc.ruined_shrine.name',
+    name: 'Ruined Chapel',
+    weight: 9,
+    climates: ['Temperate', 'Mountain', 'Swamp', 'Desert'],
+    placement: { mode: 'flat', radius: 9, maxSlope: 1.6 },
+    overworldIcon: { modelId: 62317, heightM: 14 },
+    exterior: {
+      models: [
+        { modelId: 62317, dx: 0, dy: 0, dz: -4.5, yawDeg: 0, sinkM: 0.15 },
+        { modelId: 74091, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.05 },
+        { modelId: 62323, dx: 0, dy: 0, dz: -2.2, yawDeg: 0, sinkM: 0.05 },
+        { modelId: 41731, dx: -4.2, dy: 0, dz: 2.5, yawDeg: 20, sinkM: 0.05 },
+        { modelId: 41732, dx: 4.2, dy: 0, dz: 2.5, yawDeg: -30, sinkM: 0.05 },
+        { modelId: 43513, dx: -5.4, dy: 0, dz: -1.5, yawDeg: 10, sinkM: 0.2 },
+      ],
+      flats: [
+        { archive: 210, record: 20, dx: -2.4, dy: 0, dz: -1.6, light: { range: 12, color: [1.0, 0.68, 0.32] } },
+        { archive: 210, record: 20, dx: 2.4, dy: 0, dz: -1.6, light: { range: 12, color: [1.0, 0.68, 0.32] } },
+      ],
+    },
+    interior: null,
+    containers: [
+      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41812, dx: 0, dy: 0, dz: 2.2, yawDeg: 180, lootBias: 1.3 },
+      { id: 'offering_chest', role: 'side', where: 'exterior', modelId: 41813, dx: -3.0, dy: 0, dz: 1.2, yawDeg: 45, lootBias: 0.8 },
+    ],
+    encounters: {
+      count: [2, 4],
+      spawnPoints: [
+        { where: 'exterior', dx: -2.2, dz: 2.8 },
+        { where: 'exterior', dx: 2.4, dz: 2.6 },
+        { where: 'exterior', dx: 0.0, dz: 4.4 },
+      ],
+      groups: [
+        {
+          id: 'undead_chapel',
+          weight: 5,
+          pool: [
+            { mobile: 'SkeletalWarrior', weight: 4, maxLevel: 7 },
+            { mobile: 'Zombie', weight: 3, minLevel: 2, maxLevel: 7 },
+            { mobile: 'Ghost', weight: 3, minLevel: 5 },
+            { mobile: 'Wraith', weight: 2, minLevel: 8 },
+            { mobile: 'Lich', weight: 1, minLevel: 12 },
+          ],
+        },
+        {
+          id: 'rogue_cult',
+          weight: 4,
+          minLevel: 2,
+          pool: [
+            { mobile: 'Mage', weight: 4, minLevel: 2, maxLevel: 9 },
+            { mobile: 'Healer', weight: 2, minLevel: 2, maxLevel: 8 },
+            { mobile: 'Spellsword', weight: 3, minLevel: 4 },
+            { mobile: 'Sorcerer', weight: 2, minLevel: 6 },
+            { mobile: 'Battlemage', weight: 2, minLevel: 8 },
+            { mobile: 'Daedroth', weight: 1, minLevel: 9 },
+          ],
+        },
+      ],
+    },
+  }),
+  Object.freeze({
+    schemaVersion: 1,
+    id: 'desert_caravan_ruin',
+    kind: 'overworld',
+    natural: false,
+    nameKey: 'miniLoc.desert_caravan_ruin.name',
+    name: 'Abandoned Oasis Camp',
+    weight: 12,
+    climates: ['Desert'],
+    placement: { mode: 'flat', radius: 10, maxSlope: 1.6 },
+    overworldIcon: { modelId: 41610, heightM: 13 },
+    exterior: {
+      models: [
+        { modelId: 41610, dx: -3.5, dy: 0, dz: -2.0, yawDeg: 15, sinkM: 0.1 },
+        { modelId: 41214, dx: 4.5, dy: 0, dz: 1.0, yawDeg: -75, sinkM: 0.05 },
+        { modelId: 74086, dx: 0.5, dy: 0, dz: 4.5, yawDeg: 0, sinkM: 0.1 },
+        { modelId: 41832, dx: 3.5, dy: 0, dz: -3.5, yawDeg: 35, sinkM: 0.02 },
+      ],
+      flats: [
+        { archive: 210, record: 1, dx: 0.2, dy: 0, dz: 0.2, light: { range: 12, color: [1.0, 0.72, 0.38] } },
+        { archive: 205, record: 17, dx: -1.8, dy: 0, dz: 2.4 },
+        { archive: 205, record: 24, dx: 2.2, dy: 0, dz: -1.8 },
+      ],
+    },
+    interior: null,
+    containers: [
+      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, dx: -3.5, dy: 0, dz: 1.4, yawDeg: 90, lootBias: 1.3 },
+      { id: 'caravan_crate', role: 'side', where: 'exterior', modelId: 41834, dx: 5.2, dy: 0, dz: -2.4, yawDeg: 15, lootBias: 0.85 },
+    ],
+    encounters: {
+      count: [2, 4],
+      spawnPoints: [
+        { where: 'exterior', dx: -1.0, dz: 2.8 },
+        { where: 'exterior', dx: 2.4, dz: -0.5 },
+        { where: 'exterior', dx: 1.2, dz: 3.2 },
+      ],
+      groups: [
+        {
+          id: 'desert_raiders',
+          weight: 5,
+          pool: [
+            { mobile: 'Rogue', weight: 4, maxLevel: 7 },
+            { mobile: 'Archer', weight: 3, maxLevel: 10 },
+            { mobile: 'Ranger', weight: 3, minLevel: 3 },
+            { mobile: 'Barbarian', weight: 3, minLevel: 3 },
+            { mobile: 'Spellsword', weight: 2, minLevel: 6 },
+            { mobile: 'Assassin', weight: 2, minLevel: 7 },
+          ],
+        },
+        {
+          id: 'desert_beasts',
+          weight: 3,
+          pool: [
+            { mobile: 'GiantScorpion', weight: 5, minLevel: 2 },
+            { mobile: 'Imp', weight: 2, minLevel: 2, maxLevel: 6 },
+            { mobile: 'SabertoothTiger', weight: 3, minLevel: 3, maxLevel: 9 },
+            { mobile: 'Harpy', weight: 2, minLevel: 5 },
+            { mobile: 'FireAtronach', weight: 1, minLevel: 8 },
+          ],
+        },
+        {
+          id: 'desert_undead',
+          weight: 2,
+          minLevel: 3,
+          pool: [
+            { mobile: 'SkeletalWarrior', weight: 3, minLevel: 3, maxLevel: 8 },
+            { mobile: 'Mummy', weight: 4, minLevel: 4 },
+            { mobile: 'Ghost', weight: 2, minLevel: 6 },
+            { mobile: 'Wraith', weight: 1, minLevel: 8 },
+          ],
+        },
+      ],
+    },
+  }),
+  Object.freeze({
+    schemaVersion: 1,
+    id: 'swamp_witch_circle',
+    kind: 'overworld',
+    natural: true,
+    nameKey: 'miniLoc.swamp_witch_circle.name',
+    name: 'Swamp Coven Glade',
+    weight: 12,
+    climates: ['Swamp'],
+    placement: { mode: 'flat', radius: 9, maxSlope: 1.6 },
+    overworldIcon: { modelId: 62328, heightM: 15 },
+    exterior: {
+      models: [
+        { modelId: 62328, dx: 0, dy: 0, dz: -2.5, yawDeg: 0, sinkM: 0.15 },
+        { modelId: 74229, dx: -4.2, dy: 0, dz: 1.8, yawDeg: 30, sinkM: 0.05 },
+        { modelId: 41706, dx: 5.0, dy: 0, dz: -2.8, yawDeg: -20, sinkM: 0.2 },
+        { modelId: 41712, dx: -3.8, dy: 0, dz: -3.5, yawDeg: 45, sinkM: 0.05 },
+      ],
+      flats: [
+        { archive: 210, record: 1, dx: 0.0, dy: 0, dz: 1.5, light: { range: 12, color: [0.62, 0.95, 0.45] } },
+        { archive: 218, record: 0, dx: 1.3, dy: 0, dz: 1.2 },
+        { archive: 306, record: 1, dx: -2.2, dy: 0, dz: 2.8 },
+      ],
+    },
+    interior: null,
+    containers: [
+      { id: 'main_pile', role: 'main', where: 'exterior', visual: 'pile', archive: 216, record: 0, dx: 0.0, dy: 0, dz: -0.6, lootBias: 1.3 },
+      { id: 'coven_pile', role: 'side', where: 'exterior', visual: 'pile', archive: 216, record: 26, dx: 3.4, dy: 0, dz: 2.2, lootBias: 0.8 },
+    ],
+    encounters: {
+      count: [2, 4],
+      spawnPoints: [
+        { where: 'exterior', dx: -2.0, dz: 2.5 },
+        { where: 'exterior', dx: 2.5, dz: 2.0 },
+        { where: 'exterior', dx: 0.0, dz: 4.0 },
+      ],
+      groups: [
+        {
+          id: 'swamp_coven',
+          weight: 5,
+          pool: [
+            { mobile: 'Imp', weight: 3, maxLevel: 5 },
+            { mobile: 'Spriggan', weight: 3, minLevel: 3, maxLevel: 9 },
+            { mobile: 'Mage', weight: 4, minLevel: 3, maxLevel: 9 },
+            { mobile: 'Healer', weight: 2, minLevel: 3, maxLevel: 8 },
+            { mobile: 'Sorcerer', weight: 3, minLevel: 6 },
+            { mobile: 'Nightblade', weight: 2, minLevel: 6 },
+            { mobile: 'FleshAtronach', weight: 2, minLevel: 8 },
+          ],
+        },
+        {
+          id: 'swamp_horrors',
+          weight: 4,
+          pool: [
+            { mobile: 'Spider', weight: 4, maxLevel: 6 },
+            { mobile: 'GiantBat', weight: 3, maxLevel: 5 },
+            { mobile: 'Zombie', weight: 3, minLevel: 2, maxLevel: 7 },
+            { mobile: 'Lamia', weight: 3, minLevel: 5 },
+            { mobile: 'Dreugh', weight: 2, minLevel: 6 },
+            { mobile: 'Wereboar', weight: 2, minLevel: 7 },
+          ],
+        },
+      ],
+    },
+  }),
+  Object.freeze({
+    schemaVersion: 1,
+    id: 'ancient_crypt',
+    kind: 'underground',
+    natural: false,
+    nameKey: 'miniLoc.ancient_crypt.name',
+    name: 'Ancient Crypt',
+    weight: 9,
+    climates: ['Temperate', 'Mountain', 'Desert', 'Swamp'],
+    placement: { mode: 'flat', radius: 9, maxSlope: 1.5 },
+    overworldIcon: { modelId: 43603, heightM: 14 },
+    exterior: {
+      entrance: { modelId: 43603, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.15 },
+      models: [
+        { modelId: 41731, dx: -4.8, dy: 0, dz: 3.6, yawDeg: 15, sinkM: 0.05 },
+        { modelId: 41732, dx: 4.8, dy: 0, dz: 3.6, yawDeg: -25, sinkM: 0.05 },
+        { modelId: 43513, dx: -5.2, dy: 0, dz: -2.4, yawDeg: 20, sinkM: 0.2 },
+      ],
+      flats: [],
+    },
+    interior: {
+      fabricPool: 'temple',
+      wallSet: 6,
+      restyleSet: 19,
+      storeys: 1,
+      keepRandomFurniture: false,
+      cells: [
+        [0, 0],
+        [0, 1],
+        [-1, 1],
+        [1, 1],
+        [0, 2],
+        [-1, 2],
+        [1, 2],
+        [0, 3],
+        [-1, 3],
+        [1, 3],
+      ],
+      props: [
+        { modelId: 74069, cell: [-1, 2], dx: 0.0, dz: 1.3, yawDeg: 0 },
+        { modelId: 74071, cell: [1, 2], dx: 0.0, dz: 1.3, yawDeg: 180 },
+        { modelId: 74091, cell: [0, 3], dx: 0.0, dz: 0.4, yawDeg: 180 },
+      ],
+      flats: [
+        { archive: 210, record: 13, cell: [0, 1], dx: 0.0, dy: 1.5, dz: 0.0 },
+        { archive: 210, record: 13, cell: [0, 3], dx: 0.0, dy: 1.5, dz: -0.4 },
+        { archive: 306, record: 1, cell: [-1, 1], dx: -0.6, dy: 0.0, dz: 0.4 },
+      ],
+      spawnPoints: [
+        { cell: [0, 1], dx: 0.0, dz: 0.4 },
+        { cell: [0, 2], dx: 0.0, dz: 0.2 },
+        { cell: [-1, 1], dx: 0.3, dz: 0.0 },
+        { cell: [1, 1], dx: -0.3, dz: 0.0 },
+      ],
+    },
+    containers: [
+      { id: 'main_chest', role: 'main', where: 'interior', cell: [0, 3], modelId: 41811, dx: 0.0, dy: 0, dz: -0.75, yawDeg: 180, lootBias: 1.35 },
+      { id: 'crypt_chest', role: 'side', where: 'interior', cell: [1, 1], modelId: 41813, dx: 0.7, dy: 0, dz: 0.6, yawDeg: -45, lootBias: 0.8 },
+    ],
+    encounters: {
+      count: [2, 4],
+      groups: [
+        {
+          id: 'crypt_undead',
+          weight: 6,
+          pool: [
+            { mobile: 'SkeletalWarrior', weight: 4, maxLevel: 7 },
+            { mobile: 'Zombie', weight: 3, minLevel: 2, maxLevel: 7 },
+            { mobile: 'Ghost', weight: 3, minLevel: 5 },
+            { mobile: 'Mummy', weight: 2, minLevel: 6 },
+            { mobile: 'Wraith', weight: 2, minLevel: 8 },
+            { mobile: 'Lich', weight: 1, minLevel: 11 },
+          ],
+        },
+        {
+          id: 'vampire_lair',
+          weight: 3,
+          minLevel: 7,
+          pool: [
+            { mobile: 'GiantBat', weight: 2, minLevel: 7, maxLevel: 10 },
+            { mobile: 'Nightblade', weight: 2, minLevel: 7, maxLevel: 11 },
+            { mobile: 'Vampire', weight: 4, minLevel: 7 },
+            { mobile: 'VampireAncient', weight: 1, minLevel: 12 },
+          ],
+        },
+      ],
+    },
+  }),
+  Object.freeze({
+    schemaVersion: 1,
+    id: 'abandoned_mine',
+    kind: 'underground',
+    natural: false,
+    nameKey: 'miniLoc.abandoned_mine.name',
+    name: 'Abandoned Mine Shaft',
+    weight: 9,
+    climates: ['Mountain', 'Temperate', 'Desert'],
+    placement: { mode: 'slope', radius: 8, minSlope: 8, maxSlope: 50, sinkBackM: 1.4 },
+    overworldIcon: { modelId: 43601, heightM: 15 },
+    exterior: {
+      entrance: { modelId: 43601, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.25 },
+      models: [
+        { modelId: 41706, dx: -5.4, dy: 0, dz: -1.8, yawDeg: 25, sinkM: 0.2 },
+        { modelId: 41834, dx: 4.8, dy: 0, dz: 3.4, yawDeg: -20, sinkM: 0.02 },
+        { modelId: 41832, dx: -4.4, dy: 0, dz: 4.0, yawDeg: 15, sinkM: 0.02 },
+      ],
+      flats: [],
+    },
+    interior: {
+      fabricPool: 'house1',
+      wallSet: 6,
+      restyleSet: 45,
+      storeys: 1,
+      keepRandomFurniture: false,
+      cells: [
+        [0, 0],
+        [0, 1],
+        [1, 1],
+        [1, 2],
+        [0, 2],
+        [-1, 2],
+        [-1, 3],
+        [0, 3],
+      ],
+      props: [
+        { modelId: 60715, cell: [1, 1], dx: 0.7, dz: -0.5, yawDeg: 35 },
+        { modelId: 60711, cell: [-1, 2], dx: -0.8, dz: -0.5, yawDeg: 110 },
+        { modelId: 41108, cell: [0, 2], dx: 0.5, dz: 0.0, yawDeg: 90 },
+        { modelId: 41822, cell: [-1, 3], dx: -0.8, dz: 0.5, yawDeg: 20 },
+        { modelId: 60712, cell: [0, 3], dx: 0.8, dz: 0.6, yawDeg: 180 },
+      ],
+      flats: [
+        { archive: 210, record: 13, cell: [0, 1], dx: 0.0, dy: 1.5, dz: 0.0 },
+        { archive: 210, record: 13, cell: [0, 2], dx: 0.0, dy: 1.5, dz: 0.0 },
+        { archive: 205, record: 24, cell: [1, 2], dx: 0.8, dy: 0.0, dz: -0.5 },
+      ],
+      spawnPoints: [
+        { cell: [0, 1], dx: 0.0, dz: 0.4 },
+        { cell: [1, 2], dx: -0.2, dz: 0.2 },
+        { cell: [-1, 2], dx: 0.2, dz: 0.2 },
+        { cell: [0, 3], dx: 0.0, dz: -0.3 },
+      ],
+    },
+    containers: [
+      { id: 'main_chest', role: 'main', where: 'interior', cell: [0, 3], modelId: 41811, dx: -0.2, dy: 0, dz: 0.85, yawDeg: 180, lootBias: 1.3 },
+      { id: 'ore_crate', role: 'side', where: 'interior', cell: [1, 2], modelId: 41818, dx: 0.7, dy: 0, dz: 0.7, yawDeg: 30, lootBias: 0.85 },
+    ],
+    encounters: {
+      count: [2, 4],
+      groups: [
+        {
+          id: 'mine_orcs',
+          weight: 4,
+          minLevel: 2,
+          pool: [
+            { mobile: 'Orc', weight: 5, minLevel: 2, maxLevel: 8 },
+            { mobile: 'OrcSergeant', weight: 3, minLevel: 5 },
+            { mobile: 'OrcShaman', weight: 2, minLevel: 7 },
+            { mobile: 'OrcWarlord', weight: 1, minLevel: 10 },
+          ],
+        },
+        {
+          id: 'mine_vermin',
+          weight: 4,
+          pool: [
+            { mobile: 'Rat', weight: 3, maxLevel: 4 },
+            { mobile: 'GiantBat', weight: 3, maxLevel: 5 },
+            { mobile: 'Spider', weight: 4, maxLevel: 7 },
+            { mobile: 'Imp', weight: 2, minLevel: 3, maxLevel: 8 },
+            { mobile: 'GiantScorpion', weight: 3, minLevel: 3, preferredClimates: ['Desert', 'Mountain'] },
+            { mobile: 'Gargoyle', weight: 2, minLevel: 8 },
+          ],
+        },
+        {
+          id: 'mine_constructs',
+          weight: 2,
+          minLevel: 5,
+          pool: [
+            { mobile: 'SkeletalWarrior', weight: 3, minLevel: 5, maxLevel: 9 },
+            { mobile: 'Ghost', weight: 3, minLevel: 5, maxLevel: 10 },
+            { mobile: 'IronAtronach', weight: 3, minLevel: 6 },
+            { mobile: 'FireAtronach', weight: 2, minLevel: 7 },
+            { mobile: 'IceAtronach', weight: 2, minLevel: 7 },
+          ],
+        },
+      ],
+    },
+  }),
+  Object.freeze({
+    schemaVersion: 1,
+    id: 'smugglers_stash',
+    kind: 'underground',
+    natural: false,
+    nameKey: 'miniLoc.smugglers_stash.name',
+    name: "Smugglers' Hideout",
+    weight: 9,
+    climates: ['Temperate', 'Swamp', 'Desert'],
+    placement: { mode: 'flat', radius: 8, maxSlope: 1.5 },
+    overworldIcon: { modelId: 43600, heightM: 12 },
+    exterior: {
+      entrance: { modelId: 43600, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.02 },
+      models: [
+        { modelId: 43512, dx: -2.8, dy: 0, dz: 1.8, yawDeg: 25, sinkM: 0.2 },
+        { modelId: 41834, dx: 3.0, dy: 0, dz: 1.6, yawDeg: -15, sinkM: 0.02 },
+        { modelId: 41712, dx: -2.4, dy: 0, dz: -2.2, yawDeg: 40, sinkM: 0.05 },
+      ],
+      flats: [],
+    },
+    interior: {
+      fabricPool: 'house1',
+      wallSet: 6,
+      restyleSet: 68,
+      storeys: 1,
+      keepRandomFurniture: false,
+      cells: [
+        [0, 0],
+        [0, 1],
+        [-1, 1],
+        [-1, 2],
+        [0, 2],
+        [1, 2],
+      ],
+      props: [
+        { modelId: 41000, cell: [1, 2], dx: 0.3, dz: 0.5, yawDeg: 90 },
+        { modelId: 41108, cell: [0, 1], dx: 0.5, dz: 0.2, yawDeg: 0 },
+        { modelId: 41834, cell: [-1, 1], dx: -0.2, dz: 0.5, yawDeg: 0 },
+        { modelId: 41822, cell: [-1, 2], dx: -0.7, dz: 0.6, yawDeg: 15 },
+      ],
+      flats: [
+        { archive: 210, record: 13, cell: [0, 1], dx: 0.0, dy: 1.5, dz: 0.0 },
+        { archive: 210, record: 13, cell: [0, 2], dx: 0.0, dy: 1.5, dz: 0.0 },
+        { archive: 205, record: 24, cell: [1, 2], dx: -0.7, dy: 0.0, dz: -0.5 },
+        { archive: 205, record: 0, cell: [-1, 2], dx: -0.6, dy: 0.0, dz: -0.5 },
+      ],
+      spawnPoints: [
+        { cell: [0, 1], dx: -0.2, dz: 0.4 },
+        { cell: [0, 2], dx: 0.0, dz: 0.2 },
+        { cell: [1, 2], dx: -0.3, dz: 0.0 },
+      ],
+    },
+    containers: [
+      { id: 'main_chest', role: 'main', where: 'interior', cell: [-1, 2], modelId: 41812, dx: 0.5, dy: 0, dz: 0.85, yawDeg: 180, lootBias: 1.35 },
+      { id: 'contraband_crate', role: 'side', where: 'interior', cell: [0, 2], modelId: 41818, dx: 0.7, dy: 0, dz: 0.8, yawDeg: -25, lootBias: 0.85 },
+    ],
+    encounters: {
+      count: [2, 4],
+      groups: [
+        {
+          id: 'smugglers',
+          weight: 6,
+          pool: [
+            { mobile: 'Burglar', weight: 3, maxLevel: 5 },
+            { mobile: 'Thief', weight: 3, maxLevel: 6 },
+            { mobile: 'Rogue', weight: 4, maxLevel: 9 },
+            { mobile: 'Acrobat', weight: 2, minLevel: 3, maxLevel: 9 },
+            { mobile: 'Nightblade', weight: 3, minLevel: 5 },
+            { mobile: 'Assassin', weight: 2, minLevel: 7 },
+          ],
+        },
+        {
+          id: 'sewer_beasts',
+          weight: 3,
+          pool: [
+            { mobile: 'Rat', weight: 4, maxLevel: 4 },
+            { mobile: 'GiantBat', weight: 3, maxLevel: 5 },
+            { mobile: 'Spider', weight: 3, minLevel: 2, maxLevel: 7 },
+            { mobile: 'Imp', weight: 2, minLevel: 3, maxLevel: 8 },
+            { mobile: 'GiantScorpion', weight: 2, minLevel: 4 },
+            { mobile: 'Lamia', weight: 2, minLevel: 5 },
+            { mobile: 'Dreugh', weight: 2, minLevel: 6 },
+          ],
+        },
+      ],
+    },
+  }),
+  Object.freeze({
+    schemaVersion: 1,
+    id: 'hidden_sanctum',
+    kind: 'underground',
+    natural: false,
+    nameKey: 'miniLoc.hidden_sanctum.name',
+    name: 'Forgotten Shrine',
+    weight: 8,
+    climates: ['Temperate', 'Mountain', 'Desert', 'Swamp'],
+    placement: { mode: 'flat', radius: 9, maxSlope: 1.5 },
+    overworldIcon: { modelId: 43514, heightM: 14 },
+    exterior: {
+      entrance: { modelId: 43600, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.02 },
+      models: [
+        { modelId: 62317, dx: 0.0, dy: 0, dz: -2.6, yawDeg: 0, sinkM: 0.15 },
+        { modelId: 41731, dx: -3.6, dy: 0, dz: 2.2, yawDeg: 15, sinkM: 0.05 },
+        { modelId: 41732, dx: 3.6, dy: 0, dz: 2.2, yawDeg: -15, sinkM: 0.05 },
+      ],
+      flats: [],
+    },
+    interior: {
+      fabricPool: 'temple',
+      wallSet: 6,
+      restyleSet: 63,
+      storeys: 1,
+      keepRandomFurniture: false,
+      cells: [
+        [0, 0],
+        [0, 1],
+        [-1, 1],
+        [1, 1],
+        [0, 2],
+        [-1, 2],
+        [1, 2],
+        [0, 3],
+      ],
+      props: [
+        { modelId: 74091, cell: [0, 3], dx: 0.0, dz: 0.5, yawDeg: 180 },
+        { modelId: 41020, cell: [-1, 2], dx: -0.8, dz: 0.4, yawDeg: 0 },
+        { modelId: 41020, cell: [1, 2], dx: 0.8, dz: 0.4, yawDeg: 0 },
+        { modelId: 41731, cell: [-1, 1], dx: -0.9, dz: 0.2, yawDeg: 20 },
+        { modelId: 41732, cell: [1, 1], dx: 0.9, dz: 0.2, yawDeg: -20 },
+      ],
+      flats: [
+        { archive: 210, record: 20, cell: [0, 1], dx: 0.0, dy: 0.0, dz: 0.5 },
+        { archive: 210, record: 20, cell: [0, 2], dx: 0.0, dy: 0.0, dz: 0.5 },
+        { archive: 210, record: 5, cell: [0, 3], dx: 0.8, dy: 0.0, dz: 0.6 },
+      ],
+      spawnPoints: [
+        { cell: [0, 1], dx: 0.0, dz: 0.4 },
+        { cell: [-1, 2], dx: 0.2, dz: 0.0 },
+        { cell: [1, 2], dx: -0.2, dz: 0.0 },
+        { cell: [0, 2], dx: 0.0, dz: 0.0 },
+      ],
+    },
+    containers: [
+      { id: 'main_chest', role: 'main', where: 'interior', cell: [0, 3], modelId: 41811, dx: 0.0, dy: 0, dz: -0.7, yawDeg: 180, lootBias: 1.4 },
+      { id: 'reliquary_chest', role: 'side', where: 'interior', cell: [-1, 2], modelId: 41813, dx: 0.4, dy: 0, dz: 0.8, yawDeg: 45, lootBias: 0.85 },
+    ],
+    encounters: {
+      count: [2, 4],
+      groups: [
+        {
+          id: 'cultists',
+          weight: 5,
+          pool: [
+            { mobile: 'Mage', weight: 4, maxLevel: 8 },
+            { mobile: 'Healer', weight: 2, maxLevel: 7 },
+            { mobile: 'Monk', weight: 3, minLevel: 2, maxLevel: 8 },
+            { mobile: 'Spellsword', weight: 3, minLevel: 4 },
+            { mobile: 'Sorcerer', weight: 3, minLevel: 6 },
+            { mobile: 'Battlemage', weight: 2, minLevel: 8 },
+          ],
+        },
+        {
+          id: 'daedric_wards',
+          weight: 3,
+          minLevel: 6,
+          pool: [
+            { mobile: 'Imp', weight: 2, minLevel: 6, maxLevel: 8 },
+            { mobile: 'Gargoyle', weight: 3, minLevel: 6, maxLevel: 10 },
+            { mobile: 'FrostDaedra', weight: 3, minLevel: 7 },
+            { mobile: 'FireDaedra', weight: 3, minLevel: 7 },
+            { mobile: 'Daedroth', weight: 3, minLevel: 8 },
+            { mobile: 'DaedraSeducer', weight: 2, minLevel: 10 },
+            { mobile: 'DaedraLord', weight: 1, minLevel: 14 },
+          ],
+        },
+        {
+          id: 'undead_priests',
+          weight: 2,
+          pool: [
+            { mobile: 'SkeletalWarrior', weight: 3, minLevel: 2, maxLevel: 7 },
+            { mobile: 'Ghost', weight: 3, minLevel: 5 },
+            { mobile: 'Mummy', weight: 2, minLevel: 6 },
+            { mobile: 'Wraith', weight: 2, minLevel: 8 },
+            { mobile: 'Lich', weight: 1, minLevel: 11 },
+          ],
+        },
       ],
     },
   }),

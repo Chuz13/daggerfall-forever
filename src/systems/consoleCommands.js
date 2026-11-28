@@ -5109,26 +5109,32 @@ registerCommand(
     const types = listMiniLocationBlueprints().map((bp) => `${bp.id} (${bp.kind}, "${bp.name}")`);
     const host = _miniDungeonRt?.host?.();
     const active = host ? [...host.director.active.values()] : [];
-    const activeLines = active.map((s) => `${s.id} [${s.typeId}] @ (${s.px},${s.py}) ${s.hostile ? `${s.foesAlive} foes` : 'safe'}${s.cleared ? ' CLEARED' : ''}`);
+    const activeLines = active.map((s) => {
+      const grp = s.encounterGroupId ? `/${s.encounterGroupId}` : '';
+      return `${s.id} [${s.typeId}] @ (${s.px},${s.py}) ${s.hostile ? `${s.foesAlive} foes${grp}` : 'safe'}${s.cleared ? ' CLEARED' : ''}`;
+    });
     return `Types: ${types.join(', ')} | Active (${active.length}): ${activeLines.length ? activeLines.join('; ') : 'none'}`;
   },
 );
 
 registerCommand(
   'md_spawn',
-  'Force-spawn a mini-location in current pixel: md_spawn <typeId> [safe|hostile]',
-  'md_spawn <typeId> [safe|hostile]',
+  'Force-spawn a mini-location in current pixel: md_spawn <typeId> [safe|hostile] [groupId]',
+  'md_spawn <typeId> [safe|hostile] [groupId]',
   (args = []) => {
     const host = _miniDungeonRt?.host?.();
     if (!host) return 'Mini-dungeons runtime unavailable.';
     const typeId = String(args[0] || '').trim();
-    if (!typeId) return 'Usage: md_spawn <typeId> [safe|hostile]';
+    if (!typeId) return 'Usage: md_spawn <typeId> [safe|hostile] [groupId]';
     if (!getMiniLocationBlueprint(typeId)) return `Unknown mini-location type: ${typeId}`;
     const modeArg = String(args[1] || '').toLowerCase();
     const forcedHostile = modeArg === 'safe' ? false : modeArg === 'hostile' ? true : null;
-    const site = host.forceSpawnHere(typeId, forcedHostile);
+    const forcedGroupId = String(args[2] || '').trim() || null;
+    const site = host.forceSpawnHere(typeId, forcedHostile, forcedGroupId);
     if (!site) return 'Could not spawn mini-location at current pixel.';
-    return `Spawned ${site.typeId} (${site.id}) @ (${site.px},${site.py}) ${site.hostile ? `${site.foesAlive} foes` : 'safe'}.`;
+    const rosterNames = (site.roster ?? []).map((r) => r.name).join(', ');
+    const grp = site.encounterGroupId ? ` [${site.encounterGroupId}: ${rosterNames}]` : '';
+    return `Spawned ${site.typeId} (${site.id}) @ (${site.px},${site.py}) ${site.hostile ? `${site.foesAlive} foes${grp}` : 'safe'}.`;
   },
 );
 

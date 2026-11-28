@@ -45,11 +45,11 @@ export function createMiniDungeonDirector() {
     return null;
   }
 
-  function createSite({ px, py, bp, climateBase, playerLevel = 1, forcedHostile = null, rng = Math.random }) {
+  function createSite({ px, py, bp, climateBase, playerLevel = 1, forcedHostile = null, forcedGroupId = null, rng = Math.random }) {
     const enemyChance = Number(getPref('miniDungeonEnemyChance') ?? 0.7);
     const lootAmountMult = Number(getPref('miniDungeonLootAmount') ?? 1);
     const lootQualityMult = Number(getPref('miniDungeonLootQuality') ?? 1);
-    const enc = rollMiniDungeonEncounter(bp, { enemyChance, playerLevel, forcedHostile, rng });
+    const enc = rollMiniDungeonEncounter(bp, { enemyChance, playerLevel, climateBase, forcedHostile, forcedGroupId, rng });
 
     const containers = (bp.containers ?? []).map((c) => ({
       id: String(c.id),
@@ -77,6 +77,7 @@ export function createMiniDungeonDirector() {
       yaw: (rng() * Math.PI * 2),
       climateBase,
       hostile: enc.hostile,
+      encounterGroupId: enc.groupId ?? null,
       roster: enc.roster,
       foesAlive: enc.roster.length,
       discovered: false,
@@ -108,13 +109,13 @@ export function createMiniDungeonDirector() {
     return createSite({ px, py, bp, climateBase, playerLevel, rng });
   }
 
-  function forceSpawn({ px, py, typeId, climateBase = 300, nowMinutes = 0, playerLevel = 1, forcedHostile = null, rng = Math.random }) {
+  function forceSpawn({ px, py, typeId, climateBase = 300, nowMinutes = 0, playerLevel = 1, forcedHostile = null, forcedGroupId = null, rng = Math.random }) {
     const prev = getSiteByPixel(px, py);
     if (prev) active.delete(prev.id);
     const bp = typeId ? getMiniLocationBlueprint(typeId) : pickMiniLocationBlueprint(climateBase, rng, ['overworld', 'underground']);
     if (!bp) return null;
     cooldowns.set(pxKey(px, py), nowMinutes + MINI_DUNGEON_COOLDOWN_MINUTES);
-    return createSite({ px, py, bp, climateBase, playerLevel, forcedHostile, rng });
+    return createSite({ px, py, bp, climateBase, playerLevel, forcedHostile, forcedGroupId, rng });
   }
 
   function markDiscovered(id) {
@@ -193,6 +194,7 @@ export function createMiniDungeonDirector() {
         yaw: s.yaw,
         climateBase: s.climateBase,
         hostile: s.hostile,
+        encounterGroupId: s.encounterGroupId ?? null,
         roster: s.roster.map((r) => ({ mobileType: r.mobileType, name: r.name })),
         foesAlive: s.foesAlive,
         discovered: s.discovered,

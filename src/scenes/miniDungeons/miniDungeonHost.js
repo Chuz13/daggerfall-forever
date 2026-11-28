@@ -781,7 +781,7 @@ export function createMiniDungeonsHost(deps) {
     }
   }
 
-  function forceSpawnHere(typeId, forcedHostile = null) {
+  function forceSpawnHere(typeId, forcedHostile = null, forcedGroupId = null) {
     const pxInfo = deps.currentPixel?.();
     if (!pxInfo) return null;
     const old = director.getSiteByPixel(pxInfo.x, pxInfo.y);
@@ -796,6 +796,7 @@ export function createMiniDungeonsHost(deps) {
       nowMinutes: nowMin,
       playerLevel: deps.playerLevel?.() ?? 1,
       forcedHostile,
+      forcedGroupId,
     });
     if (site) {
       chooseSiteSpot(site, { fallbackNearPlayer: true });
@@ -834,7 +835,8 @@ export function createMiniDungeonsHost(deps) {
     const gy = col?.heightAt?.(wx, wz);
     const wy = Number.isFinite(gy) ? gy : cy;
     deps.placeFeet?.([wx, wy + 0.25, wz], Math.atan2(cx - wx, cz - wz));
-    return { ok: true, message: `Teleported to ${target.typeId} (${target.hostile ? `${target.foesAlive} foes` : 'safe'}).` };
+    const groupLabel = target.encounterGroupId ? ` [${target.encounterGroupId}]` : '';
+    return { ok: true, message: `Teleported to ${target.typeId} (${target.hostile ? `${target.foesAlive} foes${groupLabel}` : 'safe'}).` };
   }
 
   function nearbyTravelInterrupt(pPos, radiusM = MINI_DUNGEON_TRAVEL_INTERRUPT_M, ignoredIds = null) {

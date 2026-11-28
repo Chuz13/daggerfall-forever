@@ -92,7 +92,7 @@ test('miniDungeonDirector spawns ephemerally, enforces 24h cooldown, prunes far,
   // After 24h cooldown it can spawn
   const spawned = dir.considerPixel({ px: 20, py: 20, climateBase: 300, nowMinutes: 100 + MINI_DUNGEON_COOLDOWN_MINUTES, rng: () => 0.01 });
   assert.ok(spawned);
-  assert.ok(['ruined_watchtower', 'ruined_cellar'].includes(spawned.typeId));
+  assert.ok(listMiniLocationBlueprints().some((b) => b.id === spawned.typeId));
 
   // Snapshot / restore active instances only
   const snap = dir.snapshotActive();
@@ -113,7 +113,7 @@ test('2-stage enemy roll and clear condition (foesAlive === 0 && mainChestOpened
   const cellar = getMiniLocationBlueprint('ruined_cellar');
   const cave = getMiniLocationBlueprint('hillside_beast_cave');
   assert.ok(tower && cellar && cave);
-  assert.equal(listMiniLocationBlueprints().length, 3);
+  assert.equal(listMiniLocationBlueprints().length, 11);
 
   const safeEnc = rollMiniDungeonEncounter(tower, { enemyChance: 0, rng: makeSeededRng(1) });
   assert.equal(safeEnc.hostile, false);
@@ -462,5 +462,66 @@ test('all 26 locales define miniDungeons.dir.* and miniDungeons.travelInterrupt.
     for (const key of requiredKeys) {
       assert.ok(csv.includes(`${key},`), `${lang} missing ${key}`);
     }
+    for (const bp of listMiniLocationBlueprints()) {
+      if (bp.nameKey) assert.ok(csv.includes(`${bp.nameKey},`), `${lang} missing ${bp.nameKey}`);
+    }
+  }
+});
+
+test('Stage 2 cohesive encounterGroups never mix factions and scale by level and climate', () => {
+  const cellar = getMiniLocationBlueprint('ruined_cellar');
+  for (let seed = 1; seed <= 20; seed++) {
+    const enc = rollMiniDungeonEncounter(cellar, { enemyChance: 1, playerLevel: 3, forcedHostile: true, rng: makeSeededRng(seed) });
+    assert.ok(enc.groupId);
+    const grp = cellar.encounters.groups.find((g) => g.id === enc.groupId);
+    assert.ok(grp);
+    const allowed = new Set(grp.pool.map((e) => e.mobile));
+    for (const r of enc.roster) {
+      assert.ok(allowed.has(r.name), `mob ${r.name} must belong to group ${enc.groupId}`);
+    }
+  }
+
+  // Level 12 vermin in ruined_cellar drops maxLevel:4 Rat in favor of GiantScorpion
+  const highVermin = rollMiniDungeonEncounter(cellar, {
+    enemyChance: 1,
+    playerLevel: 12,
+    forcedHostile: true,
+    forcedGroupId: 'vermin',
+    rng: makeSeededRng(42),
+  });
+  assert.equal(highVermin.groupId, 'vermin');
+  assert.ok(highVermin.roster.every((r) => r.name === 'GiantScorpion'));
+
+  // Level 1 hillside_beast_cave does not roll minLevel:3 GrizzlyBear or minLevel:7 Werewolf
+  const cave = getMiniLocationBlueprint('hillside_beast_cave');
+  for (let seed = 1; seed <= 15; seed++) {
+    const lowCave = rollMiniDungeonEncounter(cave, { enemyChance: 1, playerLevel: 1, climateBase: 300, forcedHostile: true, rng: makeSeededRng(seed) });
+    assert.ok(lowCave.roster.every((r) => r.name !== 'GrizzlyBear' && r.name !== 'Werewolf'));
+  }
+
+  // forcedGroupId persists through director.forceSpawn + snapshot/restore
+  const dir = createMiniDungeonDirector();
+  const site = dir.forceSpawn({ px: 15, py: 25, typeId: 'ruined_watchtower', climateBase: 100, playerLevel: 6, forcedHostile: true, forcedGroupId: 'orc_warband', rng: makeSeededRng(9) });
+  assert.equal(site.encounterGroupId, 'orc_warband');
+  assert.ok(site.roster.every((r) => r.name.startsWith('Orc')));
+  const dir2 = createMiniDungeonDirector();
+  dir2.restoreActive(dir.snapshotActive());
+  assert.equal(dir2.getSite(site.id).encounterGroupId, 'orc_warband');
+});
+
+test('Stage 2 climate picks and natural swamp_witch_circle piles + 4 new underground interiors', () => {
+  const swampCircle = getMiniLocationBlueprint('swamp_witch_circle');
+  assert.equal(swampCircle.natural, true);
+  assert.ok(swampCircle.containers.every((c) => c.visual === 'pile'));
+
+  const dir = createMiniDungeonDirector();
+  for (const id of ['ancient_crypt', 'abandoned_mine', 'smugglers_stash', 'hidden_sanctum']) {
+    const bp = getMiniLocationBlueprint(id);
+    assert.ok(bp, `${id} should be registered`);
+    const site = dir.forceSpawn({ px: 60, py: 60, typeId: id, climateBase: 230, forcedHostile: true, rng: makeSeededRng(33) });
+    const entry = createMiniDungeonInteriorEntry(site, bp, { hatchWorldPos: [0, 0, 0], hatchYaw: 0 });
+    assert.ok(entry);
+    assert.ok([0, 100, 300, 400].includes(entry.hit.climateBase));
+    assert.equal(entry.hit.miniDungeonContainersMeta.length, 2);
   }
 });
