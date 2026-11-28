@@ -56,7 +56,7 @@ export function miniDungeonRestyle(restyleSet, climateBase, uploadRecordFn = nul
  * Maps `interiorCtx.containers` indices to mini-dungeon blueprint container IDs
  * using transformed local-to-world coordinates and matching `modelIdNum`.
  * @param {Array<{ matrix: ArrayLike<number>, modelIdNum: number }>} ctxContainers
- * @param {Array<{ id: string, modelIdNum: number, x: number, y: number, z: number }>} containersMeta
+ * @param {Array<{ id: string, modelIdNum: number, x: number, y: number, z: number, visual?: string, kind?: string }>} containersMeta
  * @param {ArrayLike<number>} doorMatrix
  * @returns {Map<number, string>}
  */
@@ -67,6 +67,7 @@ export function mapMiniDungeonContainers(ctxContainers, containersMeta, doorMatr
   const used = new Set();
 
   for (const meta of containersMeta) {
+    if (meta.visual === 'pile' || meta.kind === 'pile') continue;
     const mx = Number(meta.x) || 0;
     const my = Number(meta.y) || 0;
     const mz = Number(meta.z) || 0;

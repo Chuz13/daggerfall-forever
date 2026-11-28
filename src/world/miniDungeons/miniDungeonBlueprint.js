@@ -105,6 +105,8 @@ export const UNDERGROUND_TEXTURE_SETS = Object.freeze({
 
 const KIT_SET_ARCHIVES_SET = new Set(KIT_SET_ARCHIVES);
 const INTERIOR_REMAP_SKIP_SETS = new Set([74, 75, 76, 77, 79, 80, 82, 83]);
+export const BANNED_EXTERIOR_MODELS = Object.freeze(new Set([42560]));
+export const OVERSIZED_INTERIOR_ROCKS = Object.freeze(new Set([41713, 41714, 41715, 41716, 41717, 41719]));
 
 /**
  * Sanitizes climateBase into {0, 100, 300, 400} via getWorldClimateSettings.
@@ -177,8 +179,15 @@ export function validateMiniDungeonBlueprint(bp) {
         errors.push(`containers[${i}] must be an object.`);
         continue;
       }
-      if (!Number.isFinite(Number(c.modelId))) {
+      const isPile = c.visual === 'pile' || bp.natural === true;
+      if (bp.natural === true && c.visual !== 'pile' && Number.isFinite(Number(c.modelId))) {
+        errors.push(`containers[${i}] in a natural location must use visual: 'pile' instead of a chest/crate model.`);
+      }
+      if (!isPile && !Number.isFinite(Number(c.modelId))) {
         errors.push(`containers[${i}].modelId must be a finite number.`);
+      }
+      if (isPile && c.archive != null && !Number.isFinite(Number(c.archive))) {
+        errors.push(`containers[${i}].archive must be a finite number.`);
       }
       if (!Number.isFinite(Number(c.dx)) || !Number.isFinite(Number(c.dz))) {
         errors.push(`containers[${i}] must have finite dx and dz.`);
@@ -196,6 +205,8 @@ export function validateMiniDungeonBlueprint(bp) {
         const m = bp.exterior.models[i];
         if (!Number.isFinite(Number(m?.modelId)) || !Number.isFinite(Number(m?.dx)) || !Number.isFinite(Number(m?.dz))) {
           errors.push(`exterior.models[${i}] requires finite modelId, dx, dz.`);
+        } else if (BANNED_EXTERIOR_MODELS.has(Number(m.modelId))) {
+          errors.push(`exterior.models[${i}] uses banned wall-tapestry model ${m.modelId}.`);
         }
       }
     }
@@ -204,6 +215,8 @@ export function validateMiniDungeonBlueprint(bp) {
         const f = bp.exterior.flats[i];
         if (!Number.isFinite(Number(f?.archive)) || !Number.isFinite(Number(f?.record)) || !Number.isFinite(Number(f?.dx)) || !Number.isFinite(Number(f?.dz))) {
           errors.push(`exterior.flats[${i}] requires finite archive, record, dx, dz.`);
+        } else if (Number(f.archive) === 210 && Number(f.record) === 22) {
+          warnings.push(`exterior.flats[${i}] uses hanging chandelier 210/22 outdoors.`);
         }
       }
     }
@@ -218,6 +231,12 @@ export function validateMiniDungeonBlueprint(bp) {
         if (!Array.isArray(cell) || cell.length < 2 || !Number.isInteger(cell[0]) || !Number.isInteger(cell[1])) {
           errors.push(`interior.cells[${i}] must be an [int, int] pair.`);
         }
+      }
+    }
+    for (let i = 0; i < (bp.interior?.props?.length ?? 0); i++) {
+      const p = bp.interior.props[i];
+      if (OVERSIZED_INTERIOR_ROCKS.has(Number(p?.modelId))) {
+        errors.push(`interior.props[${i}] uses oversized outdoor rock ${p.modelId} inside a 3.2m cell.`);
       }
     }
   }
@@ -332,6 +351,22 @@ export function buildMiniDungeonInteriorRecord(bp, seed = 0) {
   for (const cont of bp?.containers ?? []) {
     if (cont.where !== 'interior') continue;
     const c = toClassicCoords(cont);
+    const isPile = cont.visual === 'pile' || bp?.natural === true;
+    if (isPile) {
+      containersMeta.push({
+        id: cont.id,
+        role: cont.role || 'side',
+        visual: 'pile',
+        archive: Number(cont.archive) || 216,
+        record: Number.isInteger(cont.record) ? cont.record : (cont.role === 'main' ? 0 : 26),
+        modelIdNum: 0,
+        lootBias: Number(cont.lootBias) || 1,
+        x: c.x * GLOBAL_SCALE,
+        y: 0,
+        z: c.z * GLOBAL_SCALE,
+      });
+      continue;
+    }
     const yawDeg = Number(cont.yawDeg) || 0;
     const yRotation = (((Math.round((yawDeg / 360) * 2048) % 2048) + 2048) % 2048);
     objs.push({
@@ -348,6 +383,7 @@ export function buildMiniDungeonInteriorRecord(bp, seed = 0) {
     containersMeta.push({
       id: cont.id,
       role: cont.role || 'side',
+      visual: 'mesh',
       modelIdNum: Number(cont.modelId),
       lootBias: Number(cont.lootBias) || 1,
       x: c.x * GLOBAL_SCALE,
@@ -442,6 +478,7 @@ export const CURATED_ARCH3D_CATALOG = Object.freeze({
     { id: 43513, label: 'Ruined Foundation Block B' },
     { id: 43514, label: 'Ruined Vault / Portal' },
     { id: 43601, label: 'Hillside Cave Mound (43601)' },
+    { id: 43602, label: 'Natural Cave Mouth (43602)' },
     { id: 62317, label: 'Marble Monument Arch' },
   ]),
   campsAndProps: Object.freeze([
@@ -496,6 +533,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     schemaVersion: 1,
     id: 'ruined_watchtower',
     kind: 'overworld',
+    natural: false,
     nameKey: 'miniLoc.ruined_watchtower.name',
     name: 'Ruined Watchtower',
     weight: 10,
@@ -537,6 +575,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     schemaVersion: 1,
     id: 'ruined_cellar',
     kind: 'underground',
+    natural: false,
     nameKey: 'miniLoc.ruined_cellar.name',
     name: 'Ruined Cellar',
     weight: 10,
@@ -600,21 +639,22 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     schemaVersion: 1,
     id: 'hillside_beast_cave',
     kind: 'underground',
+    natural: true,
     nameKey: 'miniLoc.hillside_beast_cave.name',
     name: 'Hillside Beast Cave',
     weight: 10,
     climates: ['Temperate', 'Mountain', 'Desert'],
     placement: { mode: 'slope', radius: 8, minSlope: 8, maxSlope: 50, sinkBackM: 1.4 },
-    overworldIcon: { modelId: 43601, heightM: 15 },
+    overworldIcon: { modelId: 43602, heightM: 15 },
     exterior: {
-      entrance: { modelId: 43601, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.25 },
+      entrance: { modelId: 43602, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.25 },
       models: [
         { modelId: 41706, dx: -3.6, dy: 0, dz: -1.4, yawDeg: 35, sinkM: 0.2 },
         { modelId: 41707, dx: 4.2, dy: 0, dz: -1.6, yawDeg: -50, sinkM: 0.3 },
-        { modelId: 60715, dx: -2.4, dy: 0, dz: 3.4, yawDeg: 80, sinkM: 0.05 },
       ],
       flats: [
-        { archive: 205, record: 24, dx: 1.5, dy: 0, dz: 4.0 },
+        { archive: 401, record: 1, dx: 1.6, dy: 0, dz: 3.4 },
+        { archive: 306, record: 1, dx: -1.8, dy: 0, dz: 3.6 },
       ],
     },
     interior: {
@@ -639,8 +679,8 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         { modelId: 41712, cell: [0, 3], dx: -0.8, dz: 0.5, yawDeg: 45 },
       ],
       flats: [
-        { archive: 210, record: 1, cell: [0, 2], dx: 0.0, dy: 0.0, dz: 0.0 },
-        { archive: 205, record: 24, cell: [0, 3], dx: 0.6, dy: 0.0, dz: 0.5 },
+        { archive: 401, record: 1, cell: [0, 1], dx: 0.6, dy: 0.0, dz: 0.3 },
+        { archive: 306, record: 1, cell: [0, 3], dx: 0.6, dy: 0.0, dz: 0.5 },
       ],
       spawnPoints: [
         { cell: [0, 1], dx: 0.0, dz: 0.5 },
@@ -649,8 +689,8 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
       ],
     },
     containers: [
-      { id: 'main_chest', role: 'main', where: 'interior', cell: [0, 3], modelId: 41812, dx: 0.2, dy: 0, dz: 0.85, yawDeg: 180, lootBias: 1.3 },
-      { id: 'cave_pack', role: 'side', where: 'interior', cell: [-1, 2], modelId: 41818, dx: -0.5, dy: 0, dz: 0.7, yawDeg: 30, lootBias: 0.75 },
+      { id: 'main_pile', role: 'main', where: 'interior', visual: 'pile', archive: 216, record: 0, cell: [0, 3], dx: 0.1, dy: 0, dz: 0.75, lootBias: 1.3 },
+      { id: 'cave_pile', role: 'side', where: 'interior', visual: 'pile', archive: 216, record: 26, cell: [-1, 2], dx: -0.4, dy: 0, dz: 0.65, lootBias: 0.75 },
     ],
     encounters: {
       count: [1, 3],

@@ -3501,6 +3501,32 @@ export function createWorldModes(host) {
     (key) => host.profHoverName?.(key) ?? null,   // INDOOR-SKIN (PROF-MENU): a profession node's acts first (a body's knife and search), as underground
     (key) => interiorCabin && typeof key === 'string' && key.startsWith('exit:') ? { title: isCaravanRoom(interiorCabin) ? CARAVAN_TEXT.exit : 'Return to deck' } : null,   // WAGONS1: the caravan's door
     (key) => {
+      if (!interiorMiniDungeon || typeof key !== 'string') return null;
+      if (key.startsWith('exit:')) return { title: t('miniDungeons.exitDoor', 'Exit to Wilderness') };
+      if (key.startsWith('container:')) {
+        const idx = Number(key.split(':')[1]);
+        const cid = interiorMiniDungeon.containerMap.get(idx);
+        if (!cid) return null;
+        const mdCont = interiorMiniDungeon.site?.containers?.find((x) => x.id === cid);
+        return {
+          title: mdCont?.role === 'main'
+            ? t('miniDungeons.chestMain', 'Strongbox')
+            : t('miniDungeons.chestSide', 'Supply Crate'),
+        };
+      }
+      if (key.startsWith('droppedLoot:')) {
+        const pile = interiorDropped.pileFor(key);
+        if (pile?.miniDungeonContainerId) {
+          return {
+            title: pile.miniDungeonRole === 'main'
+              ? t('miniDungeons.pileMain', 'Loot Pile')
+              : t('miniDungeons.pileSide', 'Scattered Belongings'),
+          };
+        }
+      }
+      return null;
+    },
+    (key) => {
       // AUDIT-WH2 L2-F5: C1's guard, on this ladder too. The exterior
       // lane got it and the other three did not, and a namer is handed
       // EVERY key the ray can win - `composeNamer` and
@@ -3531,24 +3557,12 @@ export function createWorldModes(host) {
       // .cs:764-767 - a building's door, from INSIDE, names the place
       // you step back out into.
       if (key.startsWith('exit:')) {
-        if (interiorMiniDungeon) return { title: t('miniDungeons.exitDoor', 'Exit to Wilderness') };
         return staticDoorName('buildingExit', { locationName: currentLocationName() });
       }
       // .cs:552-633 - by the container's FULL model id, which is why
       // the groundwork slice stopped storing only `modelIdNum % 100`.
       if (key.startsWith('container:')) {
-        const idx = Number(key.split(':')[1]);
-        const c = interiorCtx.containers[idx];
-        if (interiorMiniDungeon) {
-          const cid = interiorMiniDungeon.containerMap.get(idx);
-          if (!cid) return null;
-          const mdCont = interiorMiniDungeon.site?.containers?.find((x) => x.id === cid);
-          return {
-            title: mdCont?.role === 'main'
-              ? t('miniDungeons.chestMain', 'Strongbox')
-              : t('miniDungeons.chestSide', 'Supply Crate'),
-          };
-        }
+        const c = interiorCtx.containers[Number(key.split(':')[1])];
         const t = c && houseContainerName(c.modelIdNum);   // AUDIT-WH M3: the knob guards the ACTION arm's <Interact> and only that one (.cs:465-466); the container default has no guard
         // UXB1-N/O: somebody else's is private property, in its own colour, and says when this character has searched it
         if (t && hallMemberHere()) return decorTool.flying() && !decorTool.ghost() ? decorBuiltInPlaque(HALL_CHEST_TITLE, c, true) : { title: HALL_CHEST_TITLE };   // AUDIT GUILD1d A6: a hall's cupboard is its members' chest, as the press opens it; decorating takes it out
@@ -8845,6 +8859,34 @@ export function createWorldModes(host) {
             stopFoeWatch: null,
           }
         : null;
+      if (interiorMiniDungeon && Array.isArray(hit.miniDungeonContainersMeta) && hit.door?.matrix) {
+        const dm = hit.door.matrix;
+        for (const meta of hit.miniDungeonContainersMeta) {
+          if (meta.visual !== 'pile') continue;
+          const mdCont = hit.miniDungeonSite.containers?.find((x) => x.id === meta.id);
+          if (!mdCont) continue;
+          const mx = Number(meta.x) || 0;
+          const my = Number(meta.y) || 0;
+          const mz = Number(meta.z) || 0;
+          const wx = dm[0] * mx + dm[4] * my + dm[8] * mz + dm[12];
+          const wy = dm[1] * mx + dm[5] * my + dm[9] * mz + dm[13];
+          const wz = dm[2] * mx + dm[6] * my + dm[10] * mz + dm[14];
+          const pile = interiorDropped.seedPile(
+            mdCont.items,
+            [wx, wy, wz],
+            { archive: meta.archive ?? 216, record: meta.record ?? 0 },
+            `md:${hit.miniDungeonSite.id}:${mdCont.id}`,
+            null,
+            { unsaved: true, owner: 'minidungeon' },
+          );
+          if (pile) {
+            pile.miniDungeonSiteId = hit.miniDungeonSite.id;
+            pile.miniDungeonTypeId = hit.miniDungeonSite.typeId;
+            pile.miniDungeonContainerId = mdCont.id;
+            pile.miniDungeonRole = mdCont.role;
+          }
+        }
+      }
       if (interiorCabin && !privateVisitRoom) addPermanentScene(sceneCache(), privateRoomSceneName(interiorCabin));
       _insideTavern = insideTavern;
       _insideResidence = insideResidence;
@@ -8883,6 +8925,18 @@ export function createWorldModes(host) {
       interiorFoes = makeInteriorFoes(ctx);   // IF: the pool lives exactly as long as the interior does
       interiorGuards = makeInteriorGuards(ctx);   // ROAD-B: ...and so does the watch that can be called into it
       if (!_enemyRestoreInProgress) {
+        if (interiorMiniDungeon?.site) {
+          const dm = hit.door?.matrix;
+          for (const meta of hit.miniDungeonContainersMeta ?? []) {
+            if (meta.kind !== 'pile' || !dm) continue;
+            const mdCont = interiorMiniDungeon.site.containers?.find((x) => x.id === meta.id);
+            if (!mdCont) continue;
+            const wx = dm[0] * meta.x + dm[4] * meta.y + dm[8] * meta.z + dm[12];
+            const wy = dm[1] * meta.x + dm[5] * meta.y + dm[9] * meta.z + dm[13];
+            const wz = dm[2] * meta.x + dm[6] * meta.y + dm[10] * meta.z + dm[14];
+            interiorDropped.seedPile(mdCont.items, [wx, wy, wz], { archive: meta.archive || 216, record: meta.record ?? 0 }, mdCont.id, null, { unsaved: true });
+          }
+        }
         if (interiorMiniDungeon?.site) {
           const siteId = interiorMiniDungeon.instanceId;
           const typeId = interiorMiniDungeon.typeId;
@@ -9204,13 +9258,32 @@ export function createWorldModes(host) {
           const _find = pile.container === true && pile.items.length
             ? (pile.containerKey ? `int:${homeTownOf(interiorBuilding)}:${interiorBuilding?.buildingKey ?? ''}:${pile.containerKey}` : pile) : null;
           // QUICK-LOOT B4: the same door, on the player's own pile.
+          const markMdPile = () => {
+            if (!pile.miniDungeonContainerId) return;
+            const res = host.miniDungeonsHost?.director?.markContainerOpened?.(pile.miniDungeonSiteId, pile.miniDungeonContainerId);
+            if (res?.justCleared) {
+              const bp = getMiniLocationBlueprint(pile.miniDungeonTypeId);
+              const label = bp?.nameKey ? t(bp.nameKey, bp.name || bp.id) : (bp?.name || pile.miniDungeonTypeId);
+              say(t('miniDungeons.cleared', '{name} cleared!', { name: label }));
+            }
+          };
           if (!quickLootTake(key, _hooks, playerEntity, (l) => say(l), { getQuest: (uid) => questBridge?.machine.getQuest(uid) ?? null, took: showPickups })) {   // AUDIT QL-WEIGHT1; PICKUP-FEED: the cards
             const w = interiorInventory({ loot: _hooks });
             mountInterior(w);
+            if (w) markMdPile();
             if (w && _find) silverFindAt('pile', _find);   // a refused pack (null) opened nothing
           } else {
+            markMdPile();
             if (_find) silverFindAt('pile', _find);
             interiorDropped.releaseEmptied();   // AUDIT 68 S20-frame-return-kills-loop: the take is its own window close (the world hosts' law)
+          }
+          if (interiorMiniDungeon?.site && pile.containerKey) {
+            const res = host.miniDungeonsHost?.director?.markContainerOpened?.(interiorMiniDungeon.instanceId, pile.containerKey);
+            if (res?.justCleared) {
+              const bp = getMiniLocationBlueprint(interiorMiniDungeon.typeId);
+              const label = bp?.nameKey ? t(bp.nameKey, bp.name || bp.id) : (bp?.name || interiorMiniDungeon.typeId);
+              say(t('miniDungeons.cleared', '{name} cleared!', { name: label }));
+            }
           }
         }
         return true;

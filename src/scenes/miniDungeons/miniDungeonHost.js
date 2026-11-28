@@ -250,6 +250,7 @@ export function createMiniDungeonsHost(deps) {
     ];
 
     const modelSpecs = [];
+    const pileContainers = [];
     if (bp.exterior?.entrance) {
       modelSpecs.push({ ...bp.exterior.entrance, kind: 'entrance' });
     }
@@ -258,7 +259,11 @@ export function createMiniDungeonsHost(deps) {
     }
     for (const c of bp.containers ?? []) {
       if (c.where !== 'exterior') continue;
-      modelSpecs.push({ ...c, kind: 'container' });
+      if (c.visual === 'pile' || bp.natural === true) {
+        pileContainers.push(c);
+      } else {
+        modelSpecs.push({ ...c, kind: 'container' });
+      }
     }
 
     for (const spec of modelSpecs) {
@@ -352,6 +357,33 @@ export function createMiniDungeonsHost(deps) {
         const color = Array.isArray(fl.light.color) ? fl.light.color : [1.0, 0.72, 0.38];
         stand.lightSpecs.push({ lx, ly: ly + 0.75, lz, range, color });
       }
+    }
+
+    for (const c of pileContainers) {
+      const arch = Number(c.archive) || 216;
+      const rec = Number.isInteger(c.record) ? c.record : (c.role === 'main' ? 0 : 26);
+      const tex = await deps.getTexture?.(arch);
+      if (stands.get(site.id) !== stand || stand.gen !== myGen) return;
+      if (!tex || rec >= tex.recordCount) continue;
+      deps.uploadRecord?.(arch, rec);
+      const sz = billboardSize(tex, rec);
+      const curT = deps.pixelTranslation(site.px, site.py);
+      const [lx, lz] = toLocalXZ(Number(c.dx) || 0, Number(c.dz) || 0);
+      const [wx, wz] = [curT[0] + lx, curT[2] + lz];
+      const wy = snapPropToGround(heightAt, wx, wz, Number(c.dy) || 0, curT[1] + site.ly);
+      const ly = wy - curT[1];
+      stand.flatSpecs.push({ arch, rec, sz, lx, ly, lz });
+      const hw = Math.max(0.35, (Number(sz?.w) || 0.7) * 0.5);
+      const h = Math.max(0.5, Number(sz?.h) || 0.7);
+      stand.targetSpecs.push({
+        key: `md:cont:${site.id}:${c.id}`,
+        localBox: { min: [lx - hw, ly, lz - hw], max: [lx + hw, ly + h, lz + hw] },
+        distance: RAY_DISTANCE,
+        reach: TREASURE_ACTIVATION_DISTANCE,
+        kind: 'container',
+        siteId: site.id,
+        containerId: c.id,
+      });
     }
 
     rebuildStandBatches(stand, deps.pixelTranslation(site.px, site.py));
@@ -574,10 +606,11 @@ export function createMiniDungeonsHost(deps) {
     if (parts[1] === 'cont') {
       const cont = site.containers.find((c) => c.id === parts[3]);
       if (!cont) return null;
+      const isPile = bp?.natural === true || cont.visual === 'pile';
       return {
-        title: cont.role === 'main'
-          ? t('miniDungeons.chestMain', 'Strongbox')
-          : t('miniDungeons.chestSide', 'Supply Crate'),
+        title: isPile
+          ? (cont.role === 'main' ? t('miniDungeons.pileMain', 'Loot Pile') : t('miniDungeons.pileSide', 'Scattered Belongings'))
+          : (cont.role === 'main' ? t('miniDungeons.chestMain', 'Strongbox') : t('miniDungeons.chestSide', 'Supply Crate')),
         subs: [localizedBpName(bp)],
       };
     }
@@ -609,9 +642,13 @@ export function createMiniDungeonsHost(deps) {
         hudText(t('miniDungeons.cleared', '{name} cleared!', { name: localizedBpName(bp) }));
       }
       if (typeof deps.openLootList === 'function') {
+        const isPile = bp?.natural === true || cont.visual === 'pile';
+        const title = isPile
+          ? (cont.role === 'main' ? t('miniDungeons.pileMain', 'Loot Pile') : t('miniDungeons.pileSide', 'Scattered Belongings'))
+          : (cont.role === 'main' ? t('miniDungeons.chestMain', 'Strongbox') : t('miniDungeons.chestSide', 'Supply Crate'));
         deps.openLootList(cont.items, {
           items: cont.items,
-          title: cont.role === 'main' ? t('miniDungeons.chestMain', 'Strongbox') : t('miniDungeons.chestSide', 'Supply Crate'),
+          title,
           onChanged: () => {},
         });
       }

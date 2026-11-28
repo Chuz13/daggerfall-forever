@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { createSanctuaryInteriorEntry } from '../../src/scenes/apotheosisCultHost.js';
 import {
   createMiniDungeonInteriorEntry,
@@ -168,16 +171,16 @@ test('createMiniDungeonInteriorEntry builds windowless ruined_cellar with saniti
   assert.ok(objs.some((o) => o.modelIdNum === 41818 && o.objectType === 3), 'cellar_crate must use PROP_MODEL_TYPE=3');
 });
 
-test('createMiniDungeonInteriorEntry builds hillside_beast_cave with Caves restyleSet=47 and 2 containers', () => {
+test('createMiniDungeonInteriorEntry builds hillside_beast_cave with Caves restyleSet=47 and 2 pile containers', () => {
   const dir = createMiniDungeonDirector();
   const caveBp = getMiniLocationBlueprint('hillside_beast_cave');
   const site = dir.forceSpawn({ px: 31, py: 41, typeId: 'hillside_beast_cave', climateBase: 100, forcedHostile: true, rng: makeSeededRng(8) });
   const entry = createMiniDungeonInteriorEntry(site, caveBp, { hatchWorldPos: [10, 2, 15], hatchYaw: 0.5 });
   assert.ok(entry);
   assert.equal(entry.hit.miniDungeonContainersMeta.length, 2);
+  assert.ok(entry.hit.miniDungeonContainersMeta.every((m) => m.visual === 'pile'));
   const objs = entry.hit.dfBlock.rmbBlock?.subRecords?.[0]?.interior?.block3dObjectRecords ?? [];
-  assert.ok(objs.some((o) => o.modelIdNum === 41812 && o.objectType === 3));
-  assert.ok(objs.some((o) => o.modelIdNum === 41818 && o.objectType === 3));
+  assert.equal(objs.some((o) => o.modelIdNum === 41812 || o.modelIdNum === 41818), false, 'natural cave must not spawn wooden chests/crates');
 });
 
 test('mapMiniDungeonContainers maps only main_chest and cellar_crate while ignoring decorative crate props', () => {
@@ -320,11 +323,32 @@ test('interior blueprints use PROP_MODEL_TYPE=3 for props/containers and hillsid
   const caveSite = dir.forceSpawn({ px: 41, py: 40, typeId: 'hillside_beast_cave', forcedHostile: true, rng: makeSeededRng(22) });
   const caveEntry = createMiniDungeonInteriorEntry(caveSite, caveBp, { hatchWorldPos: [0, 0, 0], hatchYaw: 0 });
   assert.equal(caveBp.placement.mode, 'slope');
+  assert.equal(caveBp.natural, true);
   assert.equal(caveBp.interior.restyleSet, 47);
+  assert.equal(caveBp.exterior.entrance.modelId, 43602);
   const caveFlats = caveEntry.hit.dfBlock.rmbBlock.subRecords[0].interior.blockFlatObjectRecords;
   assert.ok(caveFlats.some((f) => Number(f.textureArchive) === 199 && Number(f.textureRecord) === 8));
-  const caveObjs = caveEntry.hit.dfBlock.rmbBlock.subRecords[0].interior.block3dObjectRecords;
-  assert.equal(caveObjs.find((o) => o.modelIdNum === 41812)?.objectType, 3);
+  assert.equal(caveFlats.some((f) => Number(f.textureArchive) === 210 && Number(f.textureRecord) === 1), false, 'cave must not have campfire');
+  assert.equal(caveEntry.hit.miniDungeonContainersMeta.every((m) => m.visual === 'pile' && m.archive === 216), true);
+});
+
+test('pipeline compliance: all registered blueprints pass schema/natural/locale checks', async () => {
+  const { validateMiniDungeonBlueprint } = await import('../../src/world/miniDungeons/miniDungeonBlueprint.js');
+  const enCsv = readFileSync(join(process.cwd(), 'locales', 'en', 'Port_Strings.csv'), 'utf8');
+  const ruCsv = readFileSync(join(process.cwd(), 'locales', 'ru', 'Port_Strings.csv'), 'utf8');
+  for (const key of ['miniDungeons.exitDoor', 'miniDungeons.pileMain', 'miniDungeons.pileSide']) {
+    assert.ok(enCsv.includes(`${key},`), `en locale missing ${key}`);
+    assert.ok(ruCsv.includes(`${key},`), `ru locale missing ${key}`);
+  }
+  for (const bp of listMiniLocationBlueprints()) {
+    const res = validateMiniDungeonBlueprint(bp);
+    assert.equal(res.ok, true, `${bp.id} failed pipeline validation: ${res.errors.join('; ')}`);
+    assert.equal(res.warnings.length, 0, `${bp.id} has pipeline warnings: ${res.warnings.join('; ')}`);
+    if (bp.nameKey) {
+      assert.ok(enCsv.includes(`${bp.nameKey},`), `en locale missing ${bp.nameKey}`);
+      assert.ok(ruCsv.includes(`${bp.nameKey},`), `ru locale missing ${bp.nameKey}`);
+    }
+  }
 });
 
 test('hillside_beast_cave slope placement chooses a sloped site and orients downhill', async () => {
