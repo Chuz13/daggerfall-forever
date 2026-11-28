@@ -15,7 +15,9 @@ const CLIMATE_NAME_BY_BASE = Object.freeze({
   [CLIMATE_BASES.Swamp]: 'Swamp',
 });
 
-const BUILTINS = MINI_DUNGEON_SAMPLE_BLUEPRINTS.filter((bp) => bp.kind === 'overworld' || bp.kind === 'underground');
+const BUILTINS = MINI_DUNGEON_SAMPLE_BLUEPRINTS.filter(
+  (bp) => bp.kind === 'overworld' || bp.kind === 'underground' || bp.kind === 'sea_island',
+);
 /** @type {Map<string, any>} */
 const _external = new Map();
 

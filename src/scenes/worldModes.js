@@ -66,7 +66,7 @@ import { playerEntity, surfacePlayer, staffFrozen, playerHeld } from '../charact
 import { drawnFlat } from '../characters/nudeFlats.js';   // NUDE-FLATS: Show Nudity off draws a nude figure's clothed stand-in
 import { offHandQuickslot, offHandOffersSwap, tickQuickslotHold } from '../systems/quickslots.js';   // QS4: the off-hand cell's press, on THIS mode's own rig   // QS6: the off hand's swap question, and the hold machine this mode's frame drives
 import { createPlayerTicker , wireInfectionVideos, endRunToTitleMenu, exitToTitleMenu, doorSpellFor, exteriorOpenSpellFor, consumeDoorSpell, wireDoorSpells, createDetectFeed, createRestDeps, foeNearbyRecord, nearbyLootRecords} from './shared.js';   // AUDIT 18: the interior host's world clock; S40: its rest deps
-import { triggerExteriorOpen, DOOR_SPELL_TEXT } from '../systems/mysticism.js';   // X3: the Open spell's EXTERIOR-door arm
+import { triggerExteriorOpen, triggerOpen, DOOR_SPELL_TEXT } from '../systems/mysticism.js';   // X3: the Open spell's EXTERIOR-door arm
 import { buildInteriorContext, seedInteriorTreasure } from './interiorContext.js';
 import { sailingCabinEntry } from './sailingCabin.js';
 import { cabinSceneName, readSailingCabin } from '../systems/sailingCabin.js';
@@ -176,7 +176,7 @@ import { mwViewFrame, mwViewDrawBody, mwViewFootstep, mwViewTransition, mwViewFi
 import { MOBILE_TYPES } from '../characters/mobile/mobileTypes.js';   // IF: the daedric punishment's name->id door
 import { areEnemiesNearby, setEnemyAlert } from '../systems/encounters.js';   // IF: GameManager.AreEnemiesNearby, one method over this host's database; AUDIT 58: the 354 refusal's other term
 import { audio } from '../systems/audio.js';
-import { createLockpickHost } from './lockpickHost.js';   // LOCKPICK: a front door's pick plays the lock's tumblers
+import { createLockpickHost, LOCKPICK_HOST_WORDS } from './lockpickHost.js';   // LOCKPICK: a front door's pick plays the lock's tumblers
 import { lycanthropeMoveSound } from '../systems/lycanthropy.js';   // LM1: the 4-20s transformed move-sound loop
 import { inventoryDoorReady } from '../ui/inventoryDoor.js';   // DISC10-E: the door's own readiness gate - a ready door that built nothing REFUSED
 import { SpellbookWindow, preloadSpellbookArt, spellbookArtLoaded } from '../ui/spellbookWindow.js';   // U42: the classic art window (retires M2's keyed stand-in), and the guilds' BUY mode
@@ -286,7 +286,7 @@ import { BUILDING_TYPES, isResidence, isTavern } from '../world/buildingNames.js
 import { getInteractionMode, setInteractionMode } from '../player/interactionMode.js';   // R1: PlayerActivate.currentMode, the one home
 import { buildingIsUnlocked, buildingLockValue, isBuildingOpen, lockedExteriorDoorText, buildingClosedText } from '../systems/buildingLocks.js';   // R1: opening hours + the unlocked ladder   // P1: the people gate reads the same hours   // WORLD-HOVER: the closed sentence, not the two tables it is built from
 import { peopleAreVisible, updateNpcPresence } from '../characters/interiorPeople.js';   // P1: AddPeople's visibility tail   // ROAD-B B5: OnPop's presence re-roll
-import { lookAtLockText, isActionDoorObject } from '../world/actionSystem.js';   // AUDIT 63 F42: GetComponent<DaggerfallActionDoor>() with a name
+import { lookAtLockText, isActionDoorObject, LOCKPICKING_SUCCESS_TEXT, LOCKPICKING_FAILURE_TEXT } from '../world/actionSystem.js';   // AUDIT 63 F42: GetComponent<DaggerfallActionDoor>() with a name
 import { tallyCrimeGuildRequirements } from '../systems/crimeGuilds.js';   // CG2: the break-in tally
 import { theftBasket, privatePropertyTheft, shopShelfTheft } from '../systems/theft.js';   // PT1: the two stealing laws
 import { buildingGreeting, shopQualityPresentation } from '../systems/buildingGreeting.js';
@@ -3508,10 +3508,12 @@ export function createWorldModes(host) {
         const cid = interiorMiniDungeon.containerMap.get(idx);
         if (!cid) return null;
         const mdCont = interiorMiniDungeon.site?.containers?.find((x) => x.id === cid);
+        const locked = Number(mdCont?.lockValue) > 0 && !mdCont?.unlocked;
         return {
           title: mdCont?.role === 'main'
             ? t('miniDungeons.chestMain', 'Strongbox')
             : t('miniDungeons.chestSide', 'Supply Crate'),
+          ...(locked ? { subs: [t('miniDungeons.lockedTag', 'Locked')] } : {}),
         };
       }
       if (key.startsWith('droppedLoot:')) {
@@ -9316,16 +9318,51 @@ export function createWorldModes(host) {
           const cid = interiorMiniDungeon.containerMap.get(idx);
           const mdCont = cid ? interiorMiniDungeon.site.containers?.find((x) => x.id === cid) : null;
           if (mdCont) {
-            const w = interiorInventory({ loot: { items: () => mdCont.items, storage: false } });
-            if (w) {
-              interiorOverlay = w;
-              const res = host.miniDungeonsHost?.director?.markContainerOpened?.(interiorMiniDungeon.instanceId, mdCont.id);
-              if (res?.justCleared) {
-                const bp = getMiniLocationBlueprint(interiorMiniDungeon.typeId);
-                const label = bp?.nameKey ? t(bp.nameKey, bp.name || bp.id) : (bp?.name || interiorMiniDungeon.typeId);
-                say(t('miniDungeons.cleared', '{name} cleared!', { name: label }));
+            const openMdChest = () => {
+              const w = interiorInventory({ loot: { items: () => mdCont.items, storage: false } });
+              if (w) {
+                interiorOverlay = w;
+                const res = host.miniDungeonsHost?.director?.markContainerOpened?.(interiorMiniDungeon.instanceId, mdCont.id);
+                if (res?.justCleared) {
+                  const bp = getMiniLocationBlueprint(interiorMiniDungeon.typeId);
+                  const label = bp?.nameKey ? t(bp.nameKey, bp.name || bp.id) : (bp?.name || interiorMiniDungeon.typeId);
+                  say(t('miniDungeons.cleared', '{name} cleared!', { name: label }));
+                }
               }
+            };
+            if (Number(mdCont.lockValue) > 0 && !mdCont.unlocked) {
+              const armed = doorSpellFor(playerEntity);
+              if (armed?.kind === 'open') {
+                const r = triggerOpen(
+                  { currentLockValue: mdCont.lockValue, state: 'end' },
+                  armed.holderLevel,
+                  { castBySkeletonKey: armed.skeletonKey === true },
+                );
+                consumeDoorSpell(playerEntity, 'open');
+                if (!r.unlocked) {
+                  setMidScreenText(DOOR_SPELL_TEXT[r.alert] ?? LOCKPICKING_FAILURE_TEXT);
+                  return true;
+                }
+                host.miniDungeonsHost?.director?.markContainerUnlocked?.(interiorMiniDungeon.instanceId, mdCont.id);
+                say(LOCKPICKING_SUCCESS_TEXT);
+                audio?.playOneShot?.(SOUND.ActivateLockUnlock, 1);
+                openMdChest();
+                return true;
+              }
+              lockHost.inside({
+                lock: mdCont.lockValue,
+                key: `mdlock:${interiorMiniDungeon.instanceId}:${mdCont.id}`,
+                what: LOCKPICK_HOST_WORDS.container('chest'),
+                onOpen: () => {
+                  host.miniDungeonsHost?.director?.markContainerUnlocked?.(interiorMiniDungeon.instanceId, mdCont.id);
+                  say(LOCKPICKING_SUCCESS_TEXT);
+                  audio?.playOneShot?.(SOUND.ActivateLockUnlock, 1);
+                  openMdChest();
+                },
+              });
+              return true;
             }
+            openMdChest();
           }
           return true;
         }

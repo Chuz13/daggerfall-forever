@@ -150,6 +150,23 @@ export function createMiniDungeonsHost(deps) {
     if (Number.isFinite(site.lx) && Number.isFinite(site.lz)) return true;
 
     const tVec = deps.pixelTranslation(site.px, site.py);
+    const isSea = bp.placement?.mode === 'sea';
+    if (isSea) {
+      const seaRaw = Number(deps.seaY?.());
+      const waterY = Number.isFinite(seaRaw) ? seaRaw : tVec[1];
+      if (fallbackNearPlayer) {
+        const pPos = deps.playerPos?.() ?? [tVec[0] + 409.6, waterY, tVec[2] + 409.6];
+        site.lx = Math.max(32, Math.min(PIXEL_SIDE - 32, (pPos[0] - tVec[0]) + 20));
+        site.lz = Math.max(32, Math.min(PIXEL_SIDE - 32, (pPos[2] - tVec[2]) + 20));
+      } else {
+        const [candX, candZ] = pickCandidateSpot(site.seed, 0);
+        site.lx = candX;
+        site.lz = candZ;
+      }
+      site.ly = waterY - tVec[1];
+      return true;
+    }
+
     const isSlope = bp.placement?.mode === 'slope';
     const radius = Number(bp.placement?.radius) || 10;
     const maxSlope = Number(bp.placement?.maxSlope) || 1.6;
@@ -322,13 +339,18 @@ export function createMiniDungeonsHost(deps) {
       const [wx, wz] = [curT[0] + site.lx + dx * cosY + dz * sinY, curT[2] + site.lz - dx * sinY + dz * cosY];
       const [lx, lz] = toLocalXZ(dx, dz);
       const bottomY = meshBottomY(cpu.positions);
-      const wy = snapPropToGround(
-        heightAt,
-        wx,
-        wz,
-        (Number(spec.dy) || 0) - bottomY - (Number(spec.sinkM) || 0),
-        curT[1] + site.ly,
-      );
+      const isSea = bp.placement?.mode === 'sea';
+      const seaRaw = isSea ? Number(deps.seaY?.()) : NaN;
+      const seaWaterY = Number.isFinite(seaRaw) ? seaRaw : (curT[1] + site.ly);
+      const wy = isSea
+        ? seaWaterY + (Number(spec.dy) || 0) - bottomY - (Number(spec.sinkM) || 0)
+        : snapPropToGround(
+            heightAt,
+            wx,
+            wz,
+            (Number(spec.dy) || 0) - bottomY - (Number(spec.sinkM) || 0),
+            curT[1] + site.ly,
+          );
       const ly = wy - curT[1];
       const localMat = trs(lx, ly, lz, 0, site.yaw + (Number(spec.yawDeg) || 0) * DEG2RAD, 0);
 
@@ -362,6 +384,8 @@ export function createMiniDungeonsHost(deps) {
     }
 
     // Flats & lights
+    const isSea = bp.placement?.mode === 'sea';
+    const seaRaw = isSea ? Number(deps.seaY?.()) : NaN;
     for (const fl of bp.exterior?.flats ?? []) {
       const arch = Number(fl.archive);
       const rec = Number(fl.record) || 0;
@@ -373,7 +397,10 @@ export function createMiniDungeonsHost(deps) {
       const curT = deps.pixelTranslation(site.px, site.py);
       const [lx, lz] = toLocalXZ(Number(fl.dx) || 0, Number(fl.dz) || 0);
       const [wx, wz] = [curT[0] + lx, curT[2] + lz];
-      const wy = snapPropToGround(heightAt, wx, wz, Number(fl.dy) || 0, curT[1] + site.ly);
+      const seaWaterY = Number.isFinite(seaRaw) ? seaRaw : (curT[1] + site.ly);
+      const wy = isSea
+        ? seaWaterY + (Number(fl.dy) || 0)
+        : snapPropToGround(heightAt, wx, wz, Number(fl.dy) || 0, curT[1] + site.ly);
       const ly = wy - curT[1];
       stand.flatSpecs.push({ arch, rec, sz, lx, ly, lz });
       if (fl.light && Number.isFinite(lx) && Number.isFinite(ly) && Number.isFinite(lz)) {
@@ -394,7 +421,10 @@ export function createMiniDungeonsHost(deps) {
       const curT = deps.pixelTranslation(site.px, site.py);
       const [lx, lz] = toLocalXZ(Number(c.dx) || 0, Number(c.dz) || 0);
       const [wx, wz] = [curT[0] + lx, curT[2] + lz];
-      const wy = snapPropToGround(heightAt, wx, wz, Number(c.dy) || 0, curT[1] + site.ly);
+      const seaWaterY = Number.isFinite(seaRaw) ? seaRaw : (curT[1] + site.ly);
+      const wy = isSea
+        ? seaWaterY + (Number(c.dy) || 0)
+        : snapPropToGround(heightAt, wx, wz, Number(c.dy) || 0, curT[1] + site.ly);
       const ly = wy - curT[1];
       stand.flatSpecs.push({ arch, rec, sz, lx, ly, lz });
       const hw = Math.max(0.35, (Number(sz?.w) || 0.7) * 0.5);
@@ -427,7 +457,7 @@ export function createMiniDungeonsHost(deps) {
       }
     }
     const bp = getMiniLocationBlueprint(site.typeId);
-    if (!bp || bp.kind !== 'overworld') return;
+    if (!bp || (bp.kind !== 'overworld' && bp.kind !== 'sea_island')) return;
 
     const tVec = deps.pixelTranslation(site.px, site.py);
     const col = deps.collider?.();
@@ -435,12 +465,15 @@ export function createMiniDungeonsHost(deps) {
     const sinY = Math.sin(site.yaw);
     const sps = bp.encounters?.spawnPoints?.length ? bp.encounters.spawnPoints : [{ dx: 0, dz: 2.5 }];
     const count = Math.min(site.foesAlive, site.roster.length || site.foesAlive);
+    const isSea = bp.kind === 'sea_island';
+    const seaRaw = isSea ? Number(deps.seaY?.()) : NaN;
+    const deckY = (Number.isFinite(seaRaw) ? seaRaw : (tVec[1] + site.ly)) + (Number(bp.placement?.deckY) || 0.65);
 
     for (let i = 0; i < count; i++) {
       const sp = sps[i % sps.length];
       const wx = tVec[0] + site.lx + (Number(sp.dx) || 0) * cosY + (Number(sp.dz) || 0) * sinY;
       const wz = tVec[2] + site.lz - (Number(sp.dx) || 0) * sinY + (Number(sp.dz) || 0) * cosY;
-      const gy = col?.heightAt?.(wx, wz);
+      const gy = isSea ? deckY : col?.heightAt?.(wx, wz);
       const wy = Number.isFinite(gy) ? gy : (tVec[1] + site.ly);
       const mob = site.roster[i]?.mobileType ?? 136;
       stand.foesPending += 1;
@@ -473,18 +506,18 @@ export function createMiniDungeonsHost(deps) {
     const playerLevel = deps.playerLevel?.() ?? 1;
     const pPos = deps.playerPos?.();
 
-    // 1. Consider built wilderness pixels
+    // 1. Consider built wilderness and ocean pixels
     for (const p of built.values()) {
       if (!p || p.homeTown || p.hasLocation) continue;
       if (typeof deps.hasLocationAtPixel === 'function' && deps.hasLocationAtPixel(p.px, p.py)) continue;
-      if (typeof deps.isOceanPixel === 'function' && deps.isOceanPixel(p.px, p.py)) continue;
+      const isOcean = Boolean(deps.isOceanPixel?.(p.px, p.py));
       const climateBase = deps.climateBaseAtPixel?.(p.px, p.py) ?? 300;
       director.considerPixel({
         px: p.px,
         py: p.py,
         climateBase,
         hasLocation: Boolean(p.homeTown || p.hasLocation || deps.hasLocationAtPixel?.(p.px, p.py)),
-        isOcean: false,
+        isOcean,
         nowMinutes: nowMin,
         playerLevel,
       });
@@ -529,7 +562,7 @@ export function createMiniDungeonsHost(deps) {
       if (dist <= DISCOVER_M) {
         director.markDiscovered(site.id);
       }
-      if (dist <= FOE_SPAWN_M && bp?.kind === 'overworld' && site.hostile && !stand.foesSpawned) {
+      if (dist <= FOE_SPAWN_M && (bp?.kind === 'overworld' || bp?.kind === 'sea_island') && site.hostile && !stand.foesSpawned) {
         spawnExteriorFoesForSite(site, stand);
       }
       if (stand.foesSpawned && site.foesAlive > 0 && (stand.foes.length > 0 || stand.foesPending > 0)) {
@@ -631,11 +664,12 @@ export function createMiniDungeonsHost(deps) {
       const cont = site.containers.find((c) => c.id === parts[3]);
       if (!cont) return null;
       const isPile = bp?.natural === true || cont.visual === 'pile';
+      const locked = Number(cont.lockValue) > 0 && !cont.unlocked;
       return {
         title: isPile
           ? (cont.role === 'main' ? t('miniDungeons.pileMain', 'Loot Pile') : t('miniDungeons.pileSide', 'Scattered Belongings'))
           : (cont.role === 'main' ? t('miniDungeons.chestMain', 'Strongbox') : t('miniDungeons.chestSide', 'Supply Crate')),
-        subs: [localizedBpName(bp)],
+        subs: locked ? [t('miniDungeons.lockedTag', 'Locked'), localizedBpName(bp)] : [localizedBpName(bp)],
       };
     }
     return null;
@@ -661,21 +695,35 @@ export function createMiniDungeonsHost(deps) {
     if (parts[1] === 'cont') {
       const cont = site.containers.find((c) => c.id === parts[3]);
       if (!cont) return false;
-      const res = director.markContainerOpened(site.id, cont.id);
-      if (res.justCleared && bp) {
-        hudText(t('miniDungeons.cleared', '{name} cleared!', { name: localizedBpName(bp) }));
-      }
-      if (typeof deps.openLootList === 'function') {
-        const isPile = bp?.natural === true || cont.visual === 'pile';
-        const title = isPile
-          ? (cont.role === 'main' ? t('miniDungeons.pileMain', 'Loot Pile') : t('miniDungeons.pileSide', 'Scattered Belongings'))
-          : (cont.role === 'main' ? t('miniDungeons.chestMain', 'Strongbox') : t('miniDungeons.chestSide', 'Supply Crate'));
-        deps.openLootList(cont.items, {
-          items: cont.items,
-          title,
-          onChanged: () => {},
+      const openContainerLoot = () => {
+        const res = director.markContainerOpened(site.id, cont.id);
+        if (res.justCleared && bp) {
+          hudText(t('miniDungeons.cleared', '{name} cleared!', { name: localizedBpName(bp) }));
+        }
+        if (typeof deps.openLootList === 'function') {
+          const isPile = bp?.natural === true || cont.visual === 'pile';
+          const title = isPile
+            ? (cont.role === 'main' ? t('miniDungeons.pileMain', 'Loot Pile') : t('miniDungeons.pileSide', 'Scattered Belongings'))
+            : (cont.role === 'main' ? t('miniDungeons.chestMain', 'Strongbox') : t('miniDungeons.chestSide', 'Supply Crate'));
+          deps.openLootList(cont.items, {
+            items: cont.items,
+            title,
+            onChanged: () => {},
+          });
+        }
+      };
+      if (Number(cont.lockValue) > 0 && !cont.unlocked && typeof deps.unlockContainer === 'function') {
+        deps.unlockContainer({
+          site,
+          cont,
+          onUnlocked: () => {
+            director.markContainerUnlocked(site.id, cont.id);
+            openContainerLoot();
+          },
         });
+        return true;
       }
+      openContainerLoot();
       return true;
     }
     return false;
@@ -829,12 +877,21 @@ export function createMiniDungeonsHost(deps) {
     }
     if (!target) return { ok: false, message: 'No active mini-location found.' };
     const [cx, cy, cz] = siteCenterWorld(target);
+    const bp = getMiniLocationBlueprint(target.typeId);
     const col = deps.collider?.();
-    const wx = cx + Math.sin(target.yaw) * 7.0;
-    const wz = cz + Math.cos(target.yaw) * 7.0;
-    const gy = col?.heightAt?.(wx, wz);
-    const wy = Number.isFinite(gy) ? gy : cy;
-    deps.placeFeet?.([wx, wy + 0.25, wz], Math.atan2(cx - wx, cz - wz));
+    if (bp?.kind === 'sea_island') {
+      const seaRaw = Number(deps.seaY?.());
+      const deckY = (Number.isFinite(seaRaw) ? seaRaw : cy) + (Number(bp.placement?.deckY) || 0.65);
+      const wx = cx + Math.sin(target.yaw) * 2.0;
+      const wz = cz + Math.cos(target.yaw) * 2.0;
+      deps.placeFeet?.([wx, deckY + 0.35, wz], Math.atan2(cx - wx, cz - wz));
+    } else {
+      const wx = cx + Math.sin(target.yaw) * 7.0;
+      const wz = cz + Math.cos(target.yaw) * 7.0;
+      const gy = col?.heightAt?.(wx, wz);
+      const wy = Number.isFinite(gy) ? gy : cy;
+      deps.placeFeet?.([wx, wy + 0.25, wz], Math.atan2(cx - wx, cz - wz));
+    }
     const groupLabel = target.encounterGroupId ? ` [${target.encounterGroupId}]` : '';
     return { ok: true, message: `Teleported to ${target.typeId} (${target.hostile ? `${target.foesAlive} foes${groupLabel}` : 'safe'}).` };
   }

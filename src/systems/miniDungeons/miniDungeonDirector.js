@@ -52,13 +52,19 @@ export function createMiniDungeonDirector() {
     const enc = rollMiniDungeonEncounter(bp, { enemyChance, playerLevel, climateBase, forcedHostile, forcedGroupId, rng });
 
     const containers = (bp.containers ?? []).map((c) => {
-      const bonus = enc.hasLeader && c.role === 'main' ? 0.35 : 0;
+      const isNaturalPile = bp.natural === true || c.visual === 'pile';
+      const lockChance = isNaturalPile ? 0 : (c.lockChance != null ? Number(c.lockChance) : (c.role === 'main' ? 0.55 : 0));
+      const isLocked = lockChance > 0 && rng() < lockChance;
+      const lockValue = isLocked ? Math.min(18, Math.max(2, Math.round(2 + playerLevel * 0.8 + rng() * 4))) : 0;
+      const bonus = (enc.hasLeader && c.role === 'main' ? 0.35 : 0) + (lockValue > 0 ? 0.2 : 0);
       const effectiveCont = bonus > 0 ? { ...c, lootBias: (Number(c.lootBias) || 1) + bonus } : c;
       return {
         id: String(c.id),
         role: c.role || 'side',
         where: c.where || 'exterior',
         opened: false,
+        lockValue,
+        unlocked: lockValue <= 0,
         items: generateMiniDungeonContainerLoot(effectiveCont, {
           playerLevel,
           lootAmountMult,
@@ -97,7 +103,7 @@ export function createMiniDungeonDirector() {
 
   function considerPixel({ px, py, climateBase, hasLocation = false, isOcean = false, nowMinutes = 0, playerLevel = 1, rng = Math.random }) {
     if (getPref('miniDungeonsEnabled') === false) return null;
-    if (hasLocation || isOcean) return null;
+    if (hasLocation) return null;
     const existing = getSiteByPixel(px, py);
     if (existing) return existing;
 
@@ -107,10 +113,12 @@ export function createMiniDungeonDirector() {
 
     cooldowns.set(k, nowMinutes + MINI_DUNGEON_COOLDOWN_MINUTES);
     const freq = Math.max(0, Number(getPref('miniDungeonFrequency') ?? 1));
-    const chance = Math.min(0.85, MINI_DUNGEON_BASE_CHANCE * freq);
+    const chance = isOcean
+      ? Math.min(0.65, MINI_DUNGEON_BASE_CHANCE * freq * 0.75)
+      : Math.min(0.85, MINI_DUNGEON_BASE_CHANCE * freq);
     if (rng() >= chance) return null;
 
-    const bp = pickMiniLocationBlueprint(climateBase, rng, ['overworld', 'underground']);
+    const bp = pickMiniLocationBlueprint(climateBase, rng, isOcean ? ['sea_island'] : ['overworld', 'underground']);
     if (!bp) return null;
     return createSite({ px, py, bp, climateBase, playerLevel, rng });
   }
@@ -135,6 +143,15 @@ export function createMiniDungeonDirector() {
     const s = active.get(id);
     if (!s || s.spottedHud) return false;
     s.spottedHud = true;
+    return true;
+  }
+
+  function markContainerUnlocked(id, containerId) {
+    const s = active.get(id);
+    if (!s) return false;
+    const cont = s.containers.find((c) => c.id === containerId);
+    if (!cont) return false;
+    cont.unlocked = true;
     return true;
   }
 
@@ -213,6 +230,8 @@ export function createMiniDungeonDirector() {
           role: c.role,
           where: c.where,
           opened: c.opened,
+          lockValue: Number(c.lockValue) || 0,
+          unlocked: c.unlocked !== false,
           items: Array.isArray(c.items) ? c.items.map((it) => ({ ...it })) : [],
         })),
       });
@@ -229,7 +248,12 @@ export function createMiniDungeonDirector() {
         ...s,
         roster: Array.isArray(s.roster) ? s.roster.map((r) => ({ ...r })) : [],
         containers: Array.isArray(s.containers)
-          ? s.containers.map((c) => ({ ...c, items: Array.isArray(c.items) ? c.items.map((it) => ({ ...it })) : [] }))
+          ? s.containers.map((c) => ({
+              ...c,
+              lockValue: Number(c.lockValue) || 0,
+              unlocked: c.unlocked !== false,
+              items: Array.isArray(c.items) ? c.items.map((it) => ({ ...it })) : [],
+            }))
           : [],
       });
     }
@@ -249,6 +273,7 @@ export function createMiniDungeonDirector() {
     forceSpawn,
     markDiscovered,
     markSpottedHud,
+    markContainerUnlocked,
     markContainerOpened,
     notifyFoeDead,
     setFoesAlive,

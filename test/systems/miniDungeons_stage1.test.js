@@ -81,9 +81,11 @@ test('miniDungeonDirector spawns ephemerally, enforces 24h cooldown, prunes far,
   const dir = createMiniDungeonDirector();
   const rng = makeSeededRng(42);
 
-  // Blocked on ocean or existing location
-  assert.equal(dir.considerPixel({ px: 10, py: 10, climateBase: 300, isOcean: true, nowMinutes: 100, rng }), null);
+  // Blocked on existing location; ocean pixels roll sea_island blueprints
+  const oceanSite = dir.considerPixel({ px: 10, py: 10, climateBase: 300, isOcean: true, nowMinutes: 100, rng: () => 0.01 });
+  assert.ok(oceanSite && ['smuggler_reef', 'sunken_atoll_shrine'].includes(oceanSite.typeId));
   assert.equal(dir.considerPixel({ px: 11, py: 10, climateBase: 300, hasLocation: true, nowMinutes: 100, rng }), null);
+  dir.clearAll();
 
   // Force cooldown with miss (rng returning 0.99 >= chance)
   assert.equal(dir.considerPixel({ px: 20, py: 20, climateBase: 300, nowMinutes: 100, rng: () => 0.99 }), null);
@@ -113,7 +115,7 @@ test('2-stage enemy roll and clear condition (foesAlive === 0 && mainChestOpened
   const cellar = getMiniLocationBlueprint('ruined_cellar');
   const cave = getMiniLocationBlueprint('hillside_beast_cave');
   assert.ok(tower && cellar && cave);
-  assert.equal(listMiniLocationBlueprints().length, 17);
+  assert.equal(listMiniLocationBlueprints().length, 21);
 
   const safeEnc = rollMiniDungeonEncounter(tower, { enemyChance: 0, rng: makeSeededRng(1) });
   assert.equal(safeEnc.hostile, false);
@@ -443,6 +445,7 @@ test('all 26 locales define miniDungeons.dir.* and miniDungeons.travelInterrupt.
   assert.equal(langs.length, 26);
   const requiredKeys = [
     'miniDungeons.spotted',
+    'miniDungeons.lockedTag',
     'miniDungeons.dir.north',
     'miniDungeons.dir.northEast',
     'miniDungeons.dir.east',
@@ -515,7 +518,7 @@ test('Stage 2 climate picks and natural swamp_witch_circle piles + 4 new undergr
   assert.ok(swampCircle.containers.every((c) => c.visual === 'pile'));
 
   const dir = createMiniDungeonDirector();
-  for (const id of ['ancient_crypt', 'abandoned_mine', 'smugglers_stash', 'hidden_sanctum', 'desert_tomb', 'arcane_vault', 'farmstead_cellar']) {
+  for (const id of ['ancient_crypt', 'abandoned_mine', 'smugglers_stash', 'hidden_sanctum', 'desert_tomb', 'arcane_vault', 'farmstead_cellar', 'flooded_catacomb']) {
     const bp = getMiniLocationBlueprint(id);
     assert.ok(bp, `${id} should be registered`);
     const site = dir.forceSpawn({ px: 60, py: 60, typeId: id, climateBase: 230, forcedHostile: true, rng: makeSeededRng(33) });
@@ -563,4 +566,77 @@ test('Leader minibosses spawn at appropriate levels and persist across snapshot/
   const restored = dir2.getSite(site.id);
   assert.equal(restored.hasLeader, true);
   assert.equal(restored.leaderName, 'OrcWarlord');
+});
+
+test('Sea islands spawn on seaY with deck foes, and locked main chests require unlock before loot', async () => {
+  const built = new Map();
+  built.set('12,12', { px: 12, py: 12, texRemap: new Map() });
+  const spawnedFoePos = [];
+  const unlockCalls = [];
+  const openedLootCalls = [];
+  const placedFeet = [];
+
+  const host = createMiniDungeonsHost({
+    built: () => built,
+    renderer: { createBillboardBatch: () => ({ draw: () => {} }) },
+    pipeline: { holdPlace: () => ({ getGpuMesh: async () => ({}), release: () => {} }) },
+    collider: () => ({ heightAt: () => -25, addMesh: () => {}, removeBucket: () => {} }),
+    pixelTranslation: (px, py) => [px * 819.2, 0, py * 819.2],
+    pixelBuilt: (px, py) => built.get(`${px},${py}`) ?? null,
+    getGpuMesh: async () => ({}),
+    cpuModel: () => ({ positions: new Float32Array([-1, 0, -1, 1, 1, 1]), indices: new Uint16Array([0, 1, 1]) }),
+    getTexture: async () => ({ recordCount: 30, getSize: () => ({ width: 32, height: 32 }), getScale: () => [0, 0] }),
+    uploadRecord: () => {},
+    worldMinutes: () => 500,
+    playerLevel: () => 6,
+    playerPos: () => [12 * 819.2 + 409.6, 0, 12 * 819.2 + 409.6],
+    currentPixel: () => ({ x: 12, y: 12 }),
+    climateBaseAtPixel: () => 300,
+    isOceanPixel: () => true,
+    seaY: () => 1.5,
+    spawnExteriorFoe: (_mob, pos) => {
+      spawnedFoePos.push(pos);
+      return Promise.resolve({ ai: {}, entity: { health: 20 }, dead: false });
+    },
+    unlockContainer: (arg) => unlockCalls.push(arg),
+    openLootList: (items, opts) => openedLootCalls.push({ items, opts }),
+    placeFeet: (pos, yaw) => placedFeet.push({ pos, yaw }),
+  });
+
+  const reef = host.forceSpawnHere('smuggler_reef', true);
+  assert.ok(reef);
+  assert.equal(reef.ly, 1.5);
+  await new Promise((r) => setTimeout(r, 25));
+
+  // Teleport places feet on deck (seaY + deckY + 0.35), not seabed (-25)
+  host.teleportToActive('smuggler_reef');
+  assert.ok(placedFeet.length === 1);
+  assert.ok(placedFeet[0].pos[1] > 2.0, `expected deck landing above seaY=1.5, got ${placedFeet[0].pos[1]}`);
+
+  // Frame near sea island spawns foes on deckY (1.5 + 0.66 = 2.16)
+  host.frame();
+  await new Promise((r) => setTimeout(r, 20));
+  assert.ok(spawnedFoePos.length > 0);
+  assert.ok(Math.abs(spawnedFoePos[0][1] - 2.16) < 0.05);
+
+  // Force a locked main chest and test hoverName + activate -> unlockContainer -> openLootList
+  const mainCont = reef.containers.find((c) => c.role === 'main');
+  mainCont.lockValue = 8;
+  mainCont.unlocked = false;
+  const key = `md:cont:${reef.id}:${mainCont.id}`;
+  const hover = host.hoverName(key);
+  assert.ok(hover.subs.includes('Locked'));
+
+  host.activate(key);
+  assert.equal(unlockCalls.length, 1);
+  assert.equal(openedLootCalls.length, 0);
+  unlockCalls[0].onUnlocked();
+  assert.equal(mainCont.unlocked, true);
+  assert.equal(openedLootCalls.length, 1);
+
+  // Natural sea island (sunken_atoll_shrine) never locks piles
+  const dir = createMiniDungeonDirector();
+  const atoll = dir.forceSpawn({ px: 13, py: 13, typeId: 'sunken_atoll_shrine', playerLevel: 10, rng: () => 0.01 });
+  assert.ok(atoll.containers.every((c) => c.lockValue === 0 && c.unlocked === true));
+  host.destroyAll();
 });

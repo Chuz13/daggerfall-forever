@@ -884,7 +884,10 @@ import { createWetness } from '../systems/weather/wetness.js';   // the wet grou
 import { createWeatherFront, blendTerms, soundWeather, fallTerms, phaseTerms } from '../systems/weather/weatherFront.js';   // WX2: the front reaches the ground; RAIN-SPRINKLE: the look of what falls; AUDIT PRECIP FALL-3: the deck's light and the fall's fog
 import { fetchBytes, loadMagicRegistries, seasonOverride, createSkyController, createPlayerTicker, createRestDeps, plainLines, wireInfectionVideos, createMusicDirector, motorStats, climbingDeps, parkourDeps, createDetectFeed, foeNearbyRecord, nearbyLootRecords, claimFrame, frameAlive, frameHeld, holdFrame, applyFallLanding, ensureAudio, applyMotorEffectFlags, adjustFallStart, offsetArrows, populatesWanderingNpcs, endRunToTitleMenu, exitToTitleMenu, subscribeFoePools, sensesContext, routeMouseDrag , raisePlayerSkills, liveEnchantFoes, liveEnchantFoeSinks, enchantFoeHost, liveCastEngine, realmSaveSink, setRealmSaveSink, setBeforeTitleExit } from './shared.js';   // TP1: PlayerEntity.RaiseSkills   // EC1: the live enchant pool + its sinks router; AUDIT 58: the membership question the Wabbajack door asks too
 import { getNearbyObjects } from '../systems/nearbyObjects.js';   // X9: the dispel sweep filters the same scan
-import { dispelNearby, liveBundles, attemptSoulTrap, SOUL_TRAP_TEXT } from '../systems/mysticism.js';   // X9: the destroy law (destroyed, not killed); WBX7: the kill's soul trap roll, for the court's boss
+import { dispelNearby, liveBundles, attemptSoulTrap, SOUL_TRAP_TEXT, triggerOpen, DOOR_SPELL_TEXT } from '../systems/mysticism.js';   // X9: the destroy law (destroyed, not killed); WBX7: the kill's soul trap roll, for the court's boss
+import { createLockpickHost, LOCKPICK_HOST_WORDS } from './lockpickHost.js';
+import { doorSpellFor, consumeDoorSpell } from './shared.js';
+import { LOCKPICKING_SUCCESS_TEXT, LOCKPICKING_FAILURE_TEXT } from '../world/actionSystem.js';
 import { climbRigInput } from '../player/climb/climbPose.js';   // CLIMB6: the body's limbs on the climb
 import { PlayerMotor, BLOW_PUSH_DECAY, startRestGroundedCheck, motionBagOf, climbPoseOf, MAX_FRAME_DT, CAPSULE_HEIGHT, CAPSULE_RADIUS, RIDE_EYE_HEIGHT, afloatMessageStep, CANNOT_FLOAT_HUD_SECONDS } from '../player/motor.js';   // SPELLFX1: a peer's eye when its body has not said its height
 import { travelDriveForward, travelLookaheadFor } from '../systems/travel/travelAutopilot.js';   // TO-FIELD / AUDIT-FIELD F8: the journey's ground gate, pure so the pins can drive it   // StartRestGroundedCheck's ONE home; WW2: the one motion bag
@@ -29641,6 +29644,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     playerPos: () => (walkMode ? player.pos : cam.pos),
   });
+  const mdLockHost = createLockpickHost({ talk: townTalk });
   const miniDungeonsHost = createMiniDungeonsHost({
     built: () => built,
     renderer,
@@ -29668,6 +29672,36 @@ export async function bootWorld(canvas, renderer, params, status) {
     hasLocationAtPixel: (px, py) => locationIndex.has(`${px},${py}`),
     climateBaseAtPixel: (px, py) => getWorldClimateSettings(maps.getClimateIndex(px, py)).climateType,
     isOceanPixel: (px, py) => maps.getClimateIndex(px, py) === 223,
+    seaY: () => tvSeaY(),
+    unlockContainer: ({ site, cont, onUnlocked }) => {
+      const armed = doorSpellFor(playerEntity);
+      if (armed?.kind === 'open') {
+        const r = triggerOpen(
+          { currentLockValue: cont.lockValue, state: 'end' },
+          armed.holderLevel,
+          { castBySkeletonKey: armed.skeletonKey === true },
+        );
+        consumeDoorSpell(playerEntity, 'open');
+        if (!r.unlocked) {
+          setMidScreenText(DOOR_SPELL_TEXT[r.alert] ?? LOCKPICKING_FAILURE_TEXT);
+          return;
+        }
+        townTalk.say(LOCKPICKING_SUCCESS_TEXT);
+        audio?.playOneShot?.(SOUND.ActivateLockUnlock, 1);
+        onUnlocked?.();
+        return;
+      }
+      mdLockHost.inside({
+        lock: cont.lockValue,
+        key: `mdlock:${site.id}:${cont.id}`,
+        what: LOCKPICK_HOST_WORDS.container('chest'),
+        onOpen: () => {
+          townTalk.say(LOCKPICKING_SUCCESS_TEXT);
+          audio?.playOneShot?.(SOUND.ActivateLockUnlock, 1);
+          onUnlocked?.();
+        },
+      });
+    },
     spawnExteriorFoe: (mob, pos, opts) => exteriorFoes?.spawnFoe?.(mob, pos, opts),
     openLootList: (items) => {
       if (townTalk.overlayActive && !townTalk.overlayDone) return false;
