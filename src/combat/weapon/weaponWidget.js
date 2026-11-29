@@ -383,6 +383,7 @@ export function createWeaponWidget({
               width: img.width,
               height: img.height,
               doubled: name.startsWith('w_'),
+              shippedDw: !!img.shippedDw,
               meta,
               src: meta.cutL || meta.cutR || meta.cutB ? img : null,
               ext: undefined,
@@ -425,15 +426,17 @@ export function createWeaponWidget({
         width = custom.width / w.s.textureScaleFactor;
         height = custom.height / w.s.textureScaleFactor;
       } else if (w.s.doubleScale && custom.doubled !== false) {
-        // AUDIT-DW F3: only a `w_` texture is drawn into the doubled box
-        if (w.currentWeaponType === T.Bow) {
-          if (w.currentFrame === 0) {
+        const isIdlePose = w.currentWeaponType === T.Bow ? w.currentFrame === 0 : w.weaponState === S.Idle;
+        if (isIdlePose) {
+          if (custom.shippedDw) {
+            if (isEffectiveDoubleScale(custom, rec) && custom.width <= 420 && custom.height <= 300) {
+              width = custom.width;
+              height = custom.height;
+            }
+          } else {
             width *= 2;
             height *= 2;
           }
-        } else if (w.weaponState === S.Idle) {
-          width *= 2;
-          height *= 2;
         }
       }
     }
@@ -884,13 +887,23 @@ export function createWeaponWidget({
     resume(a);
   }
 
-  /** DW-CLIP / DISC14-C: the frame on screen is a `w_` texture drawn into the doubled box - DoubleScaleTextures without
-   *  TrueTextureSize, and a hit that IS the double-size repaint. The one case UpdateWeapon doubles the box, so the one
-   *  case the half-size shift and the centred bob are for. */
+  function isEffectiveDoubleScale(custom, rec) {
+    if (!custom || custom.doubled === false) return false;
+    if (custom.shippedDw && rec) {
+      return custom.width > rec.width * 1.15 || custom.height > rec.height * 1.15;
+    }
+    return true;
+  }
+
+  /** DW-CLIP / DISC14-C: the frame on screen is a `w_` texture drawn into the doubled box - DoubleScaleTextures
+   *  with a hit that IS a double-size repaint (both with and without TrueTextureSize). */
   function doubledIdleNow() {
-    if (!w.s.doubleScale || w.s.trueSize || !w.art) return false;
+    if (!w.s.doubleScale || !w.art) return false;
     const record = w.currentWeaponType === T.Bow ? 0 : anims()?.[w.weaponState]?.Record;
-    return record != null && !!customTexture(record, Math.max(0, w.currentFrame))?.doubled;
+    if (record == null) return false;
+    const rec = w.art.records?.[record];
+    const custom = customTexture(record, Math.max(0, w.currentFrame));
+    return !!custom?.doubled && isEffectiveDoubleScale(custom, rec);
   }
 
   // ---- LateUpdate (IL 0x189c): the frame ----
@@ -1044,7 +1057,7 @@ export function createWeaponWidget({
           bobSmooth: w.bobSmooth,
           time: w.time,
           screenRect: w.screenRect,
-          doubleScaleIdle: w.weaponState === S.Idle && doubledIdleNow(),
+          doubleScaleIdle: (w.weaponState === S.Idle || (w.currentWeaponType === T.Bow && w.currentFrame === 0)) && doubledIdleNow(),
         },
         w.s,
         { ...m, speedRatio },
@@ -1158,8 +1171,15 @@ export function createWeaponWidget({
         height = custom.height / w.s.textureScaleFactor;
       } else if (w.s.doubleScale && custom.doubled !== false) {
         if ((w.currentWeaponType === T.Bow && frameIdx === 0) || (w.currentWeaponType !== T.Bow && stateIdx === S.Idle)) {
-          width *= 2;
-          height *= 2;
+          if (custom.shippedDw) {
+            if (isEffectiveDoubleScale(custom, rec) && custom.width <= 420 && custom.height <= 300) {
+              width = custom.width;
+              height = custom.height;
+            }
+          } else {
+            width *= 2;
+            height *= 2;
+          }
         }
       }
     }
@@ -1221,19 +1241,38 @@ export function createWeaponWidget({
     const tex = w.curCustomTexture?.tex ?? rec.frames[f];
     if (!tex) return false;
 
-    const placeRect = (base) => {
-      if (!transform && !mirror) return transformRect(base);
-      let r = mirror ? transformRect(base, { position: [w.swayDx.bob - w.swayDx.inertia, w.position[1]] }) : transformRect(base);
+    const placeRect = (base, position = undefined) => {
+      if (!transform && !mirror) return position ? transformRect(base, { position }) : transformRect(base);
+      const pos = position ?? (mirror ? [w.swayDx.bob - w.swayDx.inertia, w.position[1]] : w.position);
+      let r = transformRect(base, { position: pos });
       if (transform) r = transform(r);
       if (mirror) r = mirrorRect(r, w.screenRect.width, w.screenRect.x);
       return r;
     };
 
-    const baseRect = !transform && !mirror ? getWeaponRect() : placeRect(w.weaponPosition);
+    const clampIdleCutX = (rect, baseNoSway, { isMirrored, meta }) => {
+      const isIdlePose = w.weaponState === S.Idle || (w.currentWeaponType === T.Bow && w.currentFrame === 0);
+      if (!isIdlePose || w.animating || Math.abs(w.offsetCurrent[0]) >= 1e-4 || Math.abs(w.offsetCurrent[1]) >= 1e-4) {
+        return rect;
+      }
+      const screenLeft = w.screenRect.x;
+      const screenRight = w.screenRect.x + w.screenRect.width;
+      const hasMeta = !!meta;
+      const cutR = (hasMeta ? (isMirrored ? !!meta.cutL : !!meta.cutR) : true) && baseNoSway.x + baseNoSway.w >= screenRight - 1;
+      const cutL = (hasMeta ? (isMirrored ? !!meta.cutR : !!meta.cutL) : true) && baseNoSway.x <= screenLeft + 1;
+      let out = rect;
+      if (cutR && out.x + out.w < screenRight) out = { ...out, x: screenRight - out.w };
+      if (cutL && out.x > screenLeft) out = { ...out, x: screenLeft };
+      return out;
+    };
+
     const uv = mirror
       ? { u0: w.curAnimRect.u1, v0: w.curAnimRect.v0, u1: w.curAnimRect.u0, v1: w.curAnimRect.v1 }
       : w.curAnimRect;
     const currMeta = w.curCustomTexture?.meta ?? rec.meta?.[f] ?? null;
+    const rawRect = !transform && !mirror ? getWeaponRect() : placeRect(w.weaponPosition);
+    const baseNoSway = placeRect(w.weaponPosition, [0, 0]);
+    const baseRect = clampIdleCutX(rawRect, baseNoSway, { isMirrored: uv.u1 < uv.u0, meta: currMeta });
 
     if (w.weaponState === S.Idle) {
       tracker?.recordIdle?.(baseRect, currMeta);
@@ -1266,6 +1305,11 @@ export function createWeaponWidget({
         }
       }
       const uvMirrored = uv.u1 < uv.u0;
+      const ext = cfg.extendEdges
+        ? w.curCustomTexture
+          ? getExtendedCustom(w.curCustomTexture, record, f)
+          : getExtendedRecordFrame(renderer, rec, f)
+        : null;
       const slid = smoothSlide({
         currRect: baseRect,
         currMeta,
@@ -1278,14 +1322,12 @@ export function createWeaponWidget({
         isFirstFrame: !!anim?.isFirstAttackFrame && f === 0,
         config: cfg,
         weaponType: ctx.weaponType,
+        state: STATE_NAMES[w.weaponState],
+        extPad: ext?.pad ?? null,
+        origSize: ext?.origSize ?? null,
         screenW: canvas.width,
         screenH: canvas.height,
       });
-      const ext = cfg.extendEdges
-        ? w.curCustomTexture
-          ? getExtendedCustom(w.curCustomTexture, record, f)
-          : getExtendedRecordFrame(renderer, rec, f)
-        : null;
       drawSmoothedWeapon(renderer, canvas, {
         tex,
         extendedTex: ext?.tex ?? null,

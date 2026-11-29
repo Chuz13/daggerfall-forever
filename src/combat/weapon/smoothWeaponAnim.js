@@ -23,9 +23,10 @@ export const BLUR_CONFIG = Object.freeze({
   strong: Object.freeze({ taps: 3, alpha: 0.36 }),
 });
 
-const MAX_ROT_RAD = (10 * Math.PI) / 180;
+const MAX_ROT_RAD = (5 * Math.PI) / 180;
 const ELONGATION_MIN = 0.45;
 const TRAIL_SLOTS = 3;
+const TRAIL_MAX_AGE = 0.075;
 const ALPHA_THRESHOLD = 128;
 
 let _rigidRotateTypes = null;
@@ -83,11 +84,11 @@ export function analyzeWeaponFrame(c32) {
   const h = c32?.height | 0;
   const colors = c32?.colors;
   if (!(w > 0) || !(h > 0) || !colors?.length) {
-    return { cx: 0.5, cy: 0.5, minX: 0, maxX: 1, minY: 0, maxY: 1, cutL: false, cutR: false, cutB: false, axisAngle: 0, elongation: 0 };
+    return { cx: 0.5, cy: 0.5, minX: 0, maxX: 1, minY: 0, maxY: 1, cutL: false, cutR: false, cutT: false, cutB: false, axisAngle: 0, elongation: 0 };
   }
   const isBytes = colors instanceof Uint8Array || colors instanceof Uint8ClampedArray || colors.length === w * h * 4;
   if (!isBytes && colors.length < w * h) {
-    return { cx: 0.5, cy: 0.5, minX: 0, maxX: 1, minY: 0, maxY: 1, cutL: false, cutR: false, cutB: false, axisAngle: 0, elongation: 0 };
+    return { cx: 0.5, cy: 0.5, minX: 0, maxX: 1, minY: 0, maxY: 1, cutL: false, cutR: false, cutT: false, cutB: false, axisAngle: 0, elongation: 0 };
   }
   const alphaAt = isBytes ? (idx) => colors[idx * 4 + 3] : (idx) => (colors[idx] >>> 24) & 0xff;
   const stride = Math.max(1, Math.floor(Math.max(w, h) / 160));
@@ -116,6 +117,7 @@ export function analyzeWeaponFrame(c32) {
   // Exact border scan (stride 1) for cut-edge detection
   let bL = 0,
     bR = 0,
+    bT = 0,
     bB = 0;
   for (let y = 0; y < h; y++) {
     if (alphaAt(y * w) >= ALPHA_THRESHOLD) bL++;
@@ -123,14 +125,16 @@ export function analyzeWeaponFrame(c32) {
   }
   const botRow = (h - 1) * w;
   for (let x = 0; x < w; x++) {
+    if (alphaAt(x) >= ALPHA_THRESHOLD) bT++;
     if (alphaAt(botRow + x) >= ALPHA_THRESHOLD) bB++;
   }
   const cutL = bL >= 2;
   const cutR = bR >= 2;
+  const cutT = bT >= 2;
   const cutB = bB >= 2;
 
   if (count === 0) {
-    return { cx: 0.5, cy: 0.5, minX: 0, maxX: 1, minY: 0, maxY: 1, cutL, cutR, cutB, axisAngle: 0, elongation: 0 };
+    return { cx: 0.5, cy: 0.5, minX: 0, maxX: 1, minY: 0, maxY: 1, cutL, cutR, cutT, cutB, axisAngle: 0, elongation: 0 };
   }
 
   const meanX = sumX / count;
@@ -170,6 +174,7 @@ export function analyzeWeaponFrame(c32) {
     maxY: clamp((maxY + 1) / h, 0, 1),
     cutL,
     cutR,
+    cutT,
     cutB,
     axisAngle: Number.isFinite(axisAngle) ? axisAngle : 0,
     elongation: Number.isFinite(elongation) ? elongation : 0,
@@ -228,6 +233,9 @@ export function smoothSlide({
   isFirstFrame = false,
   config,
   weaponType = -1,
+  state = null,
+  extPad = null,
+  origSize = null,
   screenW = 320,
   screenH = 200,
 }) {
@@ -260,7 +268,35 @@ export function smoothSlide({
     dy += softClamp((cy(prevIdleRect, prevIdleMeta) - currCy) * decay * strength, screenH * 0.18);
   }
 
-  // Cut-edge separation guard when ExtendEdges is off
+  // Real screen-boundary cut flags and safe inward pullback budgets
+  const atL = currRect.x <= 1.5;
+  const atR = currRect.x + currRect.w >= screenW - 1.5;
+  const atB = currRect.y + currRect.h >= screenH - 1.5;
+  const atT = currRect.y <= 1.5;
+  const sCutL = atL && (mirror ? !!currMeta.cutR : !!currMeta.cutL);
+  const sCutR = atR && (mirror ? !!currMeta.cutL : !!currMeta.cutR);
+  const sCutB = atB && !!currMeta.cutB;
+  const sCutT = atT && !!currMeta.cutT;
+
+  let safeL = 0,
+    safeR = 0,
+    safeB = 0;
+  const safeT = 0;
+  if (config.extendEdges && extPad && origSize && origSize[0] > 0 && origSize[1] > 0) {
+    const pxW = currRect.w / origSize[0];
+    const pxH = currRect.h / origSize[1];
+    safeL = (mirror ? extPad.r : extPad.l) * pxW;
+    safeR = (mirror ? extPad.l : extPad.r) * pxW;
+    safeB = extPad.b * pxH;
+  }
+
+  // Only clamp pullback away from a screen-cut edge beyond its safe pad
+  if (sCutL && dx > safeL) dx = safeL;
+  if (sCutR && dx < -safeR) dx = -safeR;
+  if (sCutB && dy < -safeB) dy = -safeB;
+  if (sCutT && dy > safeT) dy = safeT;
+
+  // Also preserve legacy non-screen-edge guard when extendEdges is explicitly off
   if (!config.extendEdges) {
     const cL = mirror ? currMeta.cutR : currMeta.cutL;
     const cR = mirror ? currMeta.cutL : currMeta.cutR;
@@ -278,6 +314,10 @@ export function smoothSlide({
 
   let rotate = null;
   if (
+    state !== 'StrikeUp' &&
+    !sCutL &&
+    !sCutR &&
+    !sCutT &&
     isRigidRotateType(weaponType) &&
     nextMeta &&
     currMeta.elongation >= ELONGATION_MIN &&
@@ -286,7 +326,11 @@ export function smoothSlide({
     const a0 = mirror ? -currMeta.axisAngle : currMeta.axisAngle;
     const a1 = mirror ? -nextMeta.axisAngle : nextMeta.axisAngle;
     const dAngle = shortestAxisDelta(a0, a1);
-    const rad = clamp(dAngle * u * strength, -MAX_ROT_RAD, MAX_ROT_RAD);
+    let maxRad = MAX_ROT_RAD;
+    if (sCutB) {
+      maxRad = safeB > 0 && currRect.w > 0 ? Math.min(maxRad, Math.asin(clamp((2 * safeB) / currRect.w, 0, 1))) : 0;
+    }
+    const rad = clamp(dAngle * u * strength, -maxRad, maxRad);
     if (Math.abs(rad) > 1e-4 && Number.isFinite(rad)) {
       const px = outRect.x + (mirror ? 1 - currMeta.cx : currMeta.cx) * outRect.w;
       const py = outRect.y + currMeta.maxY * outRect.h;
@@ -390,7 +434,7 @@ export function createSmoothTracker() {
       const skip = count - n;
       for (let i = skip; i < count; i++) {
         const s = slots[(start + i) % TRAIL_SLOTS];
-        if (!s.valid || s.age > 0.14) continue;
+        if (!s.valid || s.age > TRAIL_MAX_AGE) continue;
         fn(s, i - skip, n);
       }
     },
@@ -426,19 +470,56 @@ export function drawSmoothedWeapon(
 ) {
   if (!renderer || !canvas || !tex || !rect) return;
   const cfg = config ?? smoothWeaponConfig();
-  const useExtended = !!(cfg.enabled && cfg.extendEdges && extendedTex && pad && origSize);
+  const baseUv = uv ?? { u0: 0, v0: 0, u1: 1, v1: 1 };
+  const useExtended = !!(cfg.enabled && cfg.extendEdges && extendedTex && pad && origSize && origSize[0] > 0 && origSize[1] > 0);
   let drawTex = tex;
   let drawRect = rect;
-  let drawUv = uv;
+  let drawUv = baseUv;
   if (useExtended) {
-    drawTex = extendedTex;
-    drawRect = expandedRectForPad(rect, pad, origSize[0], origSize[1], mirror);
-    // Keep bottom padding above docked Large HUD strip when offsetHeight > 0 and crop UV proportionally
-    if (offsetHeight > 0 && drawRect.y + drawRect.h > canvas.height - offsetHeight && drawRect.h > 0) {
-      const clampedH = Math.max(1, canvas.height - offsetHeight - drawRect.y);
-      const frac = Math.max(0, Math.min(1, clampedH / drawRect.h));
-      drawUv = { ...uv, v1: uv.v0 + (uv.v1 - uv.v0) * frac };
-      drawRect = { ...drawRect, h: clampedH };
+    const allowL = baseRect.x <= 1.5;
+    const allowR = baseRect.x + baseRect.w >= canvas.width - 1.5;
+    const allowB = baseRect.y + baseRect.h >= canvas.height - offsetHeight - 1.5;
+    const allowT = baseRect.y <= 1.5;
+    const padScreenL = mirror ? pad.r : pad.l;
+    const padScreenR = mirror ? pad.l : pad.r;
+    const keepL = allowL ? padScreenL : 0;
+    const keepR = allowR ? padScreenR : 0;
+    const keepT = allowT ? pad.t : 0;
+    const keepB = allowB ? pad.b : 0;
+    if (keepL > 0 || keepR > 0 || keepT > 0 || keepB > 0) {
+      const origW = origSize[0];
+      const origH = origSize[1];
+      const totalW = origW + pad.l + pad.r;
+      const totalH = origH + pad.t + pad.b;
+      const pxW = rect.w / origW;
+      const pxH = rect.h / origH;
+      drawTex = extendedTex;
+      drawRect = {
+        x: rect.x - keepL * pxW,
+        y: rect.y - keepT * pxH,
+        w: rect.w + (keepL + keepR) * pxW,
+        h: rect.h + (keepT + keepB) * pxH,
+      };
+      // Map kept screen-space padding back to normalized texture UVs (preserving mirror)
+      const texPadL = mirror ? keepR : keepL;
+      const texPadR = mirror ? keepL : keepR;
+      const fU0 = (pad.l - texPadL) / totalW;
+      const fU1 = (pad.l + origW + texPadR) / totalW;
+      const fV0 = (pad.t - keepT) / totalH;
+      const fV1 = (pad.t + origH + keepB) / totalH;
+      drawUv = {
+        u0: baseUv.u0 + (baseUv.u1 - baseUv.u0) * fU0,
+        v0: baseUv.v0 + (baseUv.v1 - baseUv.v0) * fV0,
+        u1: baseUv.u0 + (baseUv.u1 - baseUv.u0) * fU1,
+        v1: baseUv.v0 + (baseUv.v1 - baseUv.v0) * fV1,
+      };
+      // Keep bottom padding above docked Large HUD strip when offsetHeight > 0 and crop UV proportionally
+      if (offsetHeight > 0 && drawRect.y + drawRect.h > canvas.height - offsetHeight && drawRect.h > 0) {
+        const clampedH = Math.max(1, canvas.height - offsetHeight - drawRect.y);
+        const frac = Math.max(0, Math.min(1, clampedH / drawRect.h));
+        drawUv = { ...drawUv, v1: drawUv.v0 + (drawUv.v1 - drawUv.v0) * frac };
+        drawRect = { ...drawRect, h: clampedH };
+      }
     }
   }
 
@@ -450,7 +531,8 @@ export function drawSmoothedWeapon(
     const baseA = tint && tint[3] != null ? tint[3] : 1;
     tracker.forEachTrail(cfg.blurTaps, (s, idx, total) => {
       const frac = (idx + 1) / (total + 1);
-      const alpha = cfg.blurAlpha * frac * baseA;
+      const texMul = s.tex !== drawTex ? 0.5 : 1;
+      const alpha = cfg.blurAlpha * frac * baseA * texMul;
       if (alpha <= 0.01) return;
       renderer.drawScreenQuad(
         s.tex,

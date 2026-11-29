@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inflateSync } from 'node:zlib';
 
 import { FEATURES, checkFeature } from '../../../src/systems/features.js';
 import { whereIs } from '../../../src/ui/settings/settingsMap.js';
@@ -19,6 +20,56 @@ import { extendFrameEdges, expandedRectForPad } from '../../../src/combat/weapon
 import { WEAPON_TYPES, drawFpsWeapon } from '../../../src/combat/fpsWeapon.js';
 import { LEFT_UNARMED_ANIMS } from '../../../src/characters/weaponStates.js';
 import { createWeaponWidget } from '../../../src/combat/weapon/weaponWidget.js';
+import { resolveShippedAlias, hasDiverseWeaponsSprite } from '../../../src/combat/diverseWeapons/diverseWeaponsAssets.js';
+
+function decodePngNode(buf) {
+  let pos = 8, w = 0, h = 0, colorType = 0;
+  const idats = []; let plte = null, trns = null;
+  while (pos < buf.length) {
+    const len = buf.readUInt32BE(pos);
+    const type = buf.toString('ascii', pos + 4, pos + 8);
+    const data = buf.subarray(pos + 8, pos + 8 + len);
+    if (type === 'IHDR') { w = data.readUInt32BE(0); h = data.readUInt32BE(4); colorType = data[9]; }
+    else if (type === 'IDAT') idats.push(data);
+    else if (type === 'PLTE') plte = data;
+    else if (type === 'tRNS') trns = data;
+    pos += 12 + len;
+  }
+  const raw = inflateSync(Buffer.concat(idats));
+  const bpp = colorType === 6 ? 4 : colorType === 2 ? 3 : colorType === 3 ? 1 : 2;
+  const stride = w * bpp;
+  const out = Buffer.alloc(h * stride);
+  for (let y = 0; y < h; y++) {
+    const filter = raw[y * (stride + 1)];
+    for (let x = 0; x < stride; x++) {
+      const v = raw[y * (stride + 1) + 1 + x];
+      const a = x >= bpp ? out[y * stride + x - bpp] : 0;
+      const b = y > 0 ? out[(y - 1) * stride + x] : 0;
+      const c = x >= bpp && y > 0 ? out[(y - 1) * stride + x - bpp] : 0;
+      let val = v;
+      if (filter === 1) val = (v + a) & 255;
+      else if (filter === 2) val = (v + b) & 255;
+      else if (filter === 3) val = (v + ((a + b) >> 1)) & 255;
+      else if (filter === 4) {
+        const p = a + b - c;
+        const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+        val = (v + (pa <= pb && pa <= pc ? a : pb <= pc ? b : c)) & 255;
+      }
+      out[y * stride + x] = val;
+    }
+  }
+  const rgba = new Uint8Array(w * h * 4);
+  for (let i = 0; i < w * h; i++) {
+    if (colorType === 6) {
+      rgba[i * 4] = out[i * 4]; rgba[i * 4 + 1] = out[i * 4 + 1]; rgba[i * 4 + 2] = out[i * 4 + 2]; rgba[i * 4 + 3] = out[i * 4 + 3];
+    } else if (colorType === 3 && plte) {
+      const idx = out[i];
+      rgba[i * 4] = plte[idx * 3]; rgba[i * 4 + 1] = plte[idx * 3 + 1]; rgba[i * 4 + 2] = plte[idx * 3 + 2];
+      rgba[i * 4 + 3] = trns && idx < trns.length ? trns[idx] : 255;
+    }
+  }
+  return { width: w, height: h, colors: new Uint32Array(rgba.buffer) };
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
@@ -534,4 +585,207 @@ test('Regression: drawSmoothedWeapon crops UV v1 proportionally when offsetHeigh
   assert.equal(calls[0].tex, 'ext');
   assert.equal(calls[0].rect.h, 48);
   assert.ok(Math.abs(calls[0].uv.v1 - 48 / 68) < 1e-6, `Expected cropped v1 ~ ${48 / 68}, got ${calls[0].uv.v1}`);
+});
+
+test('Regression: extendFrameEdges on real LONGSWORD sprites rejects 4-0 grazing tip and avoids corner-block smears', () => {
+  const loadPng = (name) => decodePngNode(readFileSync(join(root, 'public', 'art', 'diverse-weapons', name)));
+
+  // 4-0 has a grazing sword tip touching x=0: must NOT extrude a left antenna
+  const f40 = loadPng('LONGSWORD.CIF_4-0_Steel.png');
+  const m40 = analyzeWeaponFrame(f40);
+  const ext40 = extendFrameEdges(f40, m40, { artWidth: f40.width, artHeight: f40.height });
+  assert.equal(ext40?.pad.l ?? 0, 0, '4-0 grazing tip must not get left padding');
+
+  // 1-0, 3-4, 5-0: no solid corner-block fill when both side & bottom are padded
+  for (const name of ['LONGSWORD.CIF_1-0_Steel.png', 'LONGSWORD.CIF_3-4_Steel.png', 'LONGSWORD.CIF_5-0_Steel.png']) {
+    const c32 = loadPng(name);
+    const meta = analyzeWeaponFrame(c32);
+    const ext = extendFrameEdges(c32, meta, { artWidth: c32.width, artHeight: c32.height });
+    assert.ok(ext, `${name} should produce an extended frame`);
+    // Bottom-most outer corner must stay transparent (no solid rectangle smear)
+    if (ext.pad.l > 0 && ext.pad.b > 0) {
+      const cornerA = (ext.colors[(ext.height - 1) * ext.width] >>> 24) & 0xff;
+      assert.equal(cornerA, 0, `${name}: bottom-left outer corner must stay transparent`);
+    }
+    if (ext.pad.r > 0 && ext.pad.b > 0) {
+      const cornerA = (ext.colors[ext.height * ext.width - 1] >>> 24) & 0xff;
+      assert.equal(cornerA, 0, `${name}: bottom-right outer corner must stay transparent`);
+    }
+  }
+});
+
+test('Regression: drawSmoothedWeapon dynamically strips side padding when AlignCenter is away from screen edges (normal & mirrored)', () => {
+  const calls = [];
+  const renderer = { drawScreenQuad: (tex, rect, uv) => calls.push({ tex, rect, uv }) };
+  const canvas = { width: 320, height: 200 };
+  // Centered baseRect: neither left nor right edge touches screen 0..320; bottom touches 200
+  const baseRect = { x: 110, y: 100, w: 100, h: 100 };
+  const slidRect = { x: 105, y: 95, w: 100, h: 100 };
+  drawSmoothedWeapon(renderer, canvas, {
+    tex: 'orig',
+    extendedTex: 'ext',
+    pad: { l: 14, t: 0, r: 14, b: 14 },
+    origSize: [100, 100],
+    rect: slidRect,
+    baseRect,
+    uv: { u0: 0, v0: 0, u1: 1, v1: 1 },
+    mirror: false,
+    attacking: false,
+    config: { enabled: true, extendEdges: true, blurTaps: 0, blurAlpha: 0 },
+  });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].tex, 'ext');
+  assert.equal(calls[0].rect.x, 105, 'left pad stripped');
+  assert.equal(calls[0].rect.w, 100, 'right pad stripped');
+  assert.equal(calls[0].rect.h, 114, 'bottom pad kept');
+  assert.ok(Math.abs(calls[0].uv.u0 - 14 / 128) < 1e-6);
+  assert.ok(Math.abs(calls[0].uv.u1 - 114 / 128) < 1e-6);
+
+  // Mirrored (u0=1, u1=0) with left edge touching screen x=0 and pad.r=14 (screen-left)
+  calls.length = 0;
+  drawSmoothedWeapon(renderer, canvas, {
+    tex: 'orig',
+    extendedTex: 'ext',
+    pad: { l: 0, t: 0, r: 14, b: 0 },
+    origSize: [100, 100],
+    rect: { x: 4, y: 100, w: 100, h: 100 },
+    baseRect: { x: 0, y: 100, w: 100, h: 100 },
+    uv: { u0: 1, v0: 0, u1: 0, v1: 1 },
+    mirror: true,
+    attacking: false,
+    config: { enabled: true, extendEdges: true, blurTaps: 0, blurAlpha: 0 },
+  });
+  assert.equal(calls[0].rect.x, -10, 'screen-left pad kept on mirrored sprite');
+  assert.equal(calls[0].rect.w, 114);
+  assert.equal(calls[0].uv.u0, 1);
+  assert.equal(calls[0].uv.u1, 0);
+});
+
+test('Regression: smoothSlide suppresses rotation on StrikeUp and bounds pullback on screen-cut edges to safe pad', () => {
+  const currMeta = { cx: 0.5, cy: 0.5, minX: 0.3, maxX: 0.7, minY: 0.1, maxY: 1, cutL: false, cutR: true, cutT: false, cutB: true, axisAngle: 0, elongation: 0.9 };
+  const nextMeta = { ...currMeta, cx: 0.1, cy: 0.1, axisAngle: 0.4 };
+  const currRect = { x: 220, y: 100, w: 100, h: 100 };
+  const nextRect = { x: 100, y: 20, w: 100, h: 100 };
+  const cfg = { enabled: true, strength: 1, smoothStart: false, blur: 'off', blurTaps: 0, blurAlpha: 0, extendEdges: true };
+
+  const thrust = smoothSlide({
+    currRect, currMeta, nextRect, nextMeta, t: 0.8, config: cfg,
+    weaponType: WEAPON_TYPES.LongBlade, state: 'StrikeUp',
+    extPad: { l: 0, t: 0, r: 14, b: 14 }, origSize: [100, 100], screenW: 320, screenH: 200,
+  });
+  assert.equal(thrust.rotate, null, 'StrikeUp thrust must not rotate');
+  assert.ok(thrust.rect.x >= currRect.x - 14 - 1e-6, 'right-cut edge pullback capped by safeR=14');
+  assert.ok(thrust.rect.y >= currRect.y - 14 - 1e-6, 'bottom-cut edge pullback capped by safeB=14');
+});
+
+test('Regression: resolveShippedAlias maps all 5 DW typos and enchanted/artifact bows to shipped sprites', () => {
+  const cases = [
+    ['w_BROADSWORD.CIF_0-0_Silver', 'w_BROADSWORDD.CIF_0-0_Silver'],
+    ['w_CLAYMORE.CIF_0-0_Silver', 'w_DCLAYMORE.CIF_0-0_Silver'],
+    ['w_BROADSWORDMAGIC.CIF_0-0_Orcish', 'w_LBROADSWORDMAGIC.CIF_0-0_Orcish'],
+    ['w_CLAYMOREMAGIC.CIF_0-0_Orcish', 'w_LCLAYMOREMAGIC.CIF_0-0_Orcish'],
+    ['w_DAIKATANAMAGIC.CIF_0-0_Adamantium', 'w_DAIKATANAGIC.CIF_0-0_Adamantium'],
+    ['w_LONGBOWMAGIC.CIF_0-0_Elven', 'w_LONGBOW.CIF_0-0_Elven'],
+    ['w_SHORTBOWMAGIC.CIF_0-0_Steel', 'w_SHORTBOW.CIF_0-0_Steel'],
+    ['w_AURIELSBOW.CIF_0-0_Elven', 'w_LONGBOW.CIF_0-0_Elven'],
+    ['LONGBOWMAGIC.CIF_0-3_Iron', 'LONGBOW.CIF_0-3_Iron'],
+  ];
+  for (const [ask, expected] of cases) {
+    const resolved = resolveShippedAlias(ask);
+    assert.equal(resolved, expected, `${ask} -> ${expected}`);
+    assert.ok(hasDiverseWeaponsSprite(resolved), `${resolved} must exist in shipped index`);
+  }
+});
+
+test('Regression: Weapon Widget DoubleScaleTextures + Inertia keeps cut edges on screen, sizes shipped w_LONGBOW accurately, and skips undoubled w_FLAIL', () => {
+  const baseSettings = (over = {}) => () => ({
+    enabled: true, swing: false, ambidexterity: true, bob: false, offset: true, stepTransforms: false,
+    inertia: true, doubleScale: true, trueSize: false, recoil: false,
+    swingWindup: 1, swingRecovery: 0, swingSpeed: 1, swingAlignmentOverride: true, swingRecoveryOverride: false, swingNoDaggerRight: true,
+    offsetSpeed: 10, bobLength: 1, bobOffset: 0, bobSizeXMod: 1, bobSizeYMod: 1, moveSmoothSpeed: 1, bobSmoothSpeed: 1, bobShape: 0, bobWhileIdle: false,
+    inertiaScale: 500, inertiaSpeed: 500, inertiaForwardScale: 0, inertiaForwardSpeed: 0,
+    stepLength: 1, stepCondition: 0, recoilChance: 0, recoilCondition: 0, recoilEnvironment: false,
+    playMissVFXEntity: false, playMissVFXEnvironment: false, playMissVFXPos: 0,
+    mirrorBows: false, mirrorTwoHandedSwords: false, mirrorTwoHandedAxes: false, mirrorTwoHandedBlunts: false,
+    textureScaleFactor: 1,
+    ...over,
+  });
+
+  const makeCtx = (weaponType, recSize, weaponItem) => {
+    const draws = [];
+    const canvas = { width: 320, height: 200 };
+    const renderer = { uploadTexture: (_a, k) => k, drawScreenQuad: (tex, dst, uv) => draws.push({ tex, dst: { ...dst }, uv: { ...uv } }) };
+    const art = {
+      weaponType,
+      anims: [{ Record: 0, NumFrames: 1, FramePerSecond: 10, Alignment: 2, Offset: 0 }],
+      records: [{ width: recSize[0], height: recSize[1], frames: ['classic'], meta: [{ cx: 0.5, cy: 0.5, minX: 0.1, maxX: 1, minY: 0.1, maxY: 1, cutL: false, cutR: true, cutT: false, cutB: true, axisAngle: 0, elongation: 0.5 }] }],
+    };
+    const ctx = {
+      renderer, canvas, art, weapon: weaponItem, weaponType, material: 1,
+      machine: { state: 'Idle', frame: 0, isBow: weaponType === WEAPON_TYPES.Bow, isUnarmed: false },
+      sheathed: false, usingRightHand: true, shown: true, thirdPerson: false,
+      motion: { grounded: true, standing: true, speedRatio: 0, localVel: [0, 0, 0] },
+      look: [0, 0], swingHeld: false, cursorActive: false,
+    };
+    return { draws, canvas, renderer, ctx };
+  };
+
+  // 1. Shipped w_LONGBOW (400x107 vs classic 204x179) with TrueTextureSize OFF keeps native 400x107 proportions
+  const bow = createWeaponWidget({ settings: baseSettings({ trueSize: false }), handedness: () => false });
+  const bowEnv = makeCtx(WEAPON_TYPES.Bow, [204, 179], { templateIndex: 130, material: 1 });
+  bow.lateUpdate(0.016, bowEnv.ctx);
+  const bowKey = [...bow._w.customCache.keys()].find((k) => k.startsWith('w_'));
+  bow._w.customCache.set(bowKey, {
+    name: bowKey, tex: 'bow_w', width: 400, height: 107, doubled: true, shippedDw: true,
+    meta: { cutL: false, cutR: false, cutT: false, cutB: true },
+  });
+  bow.lateUpdate(0.016, bowEnv.ctx);
+  bow.draw(bowEnv.renderer, bowEnv.canvas);
+  assert.deepEqual([bowEnv.draws.at(-1).dst.w, bowEnv.draws.at(-1).dst.h], [400, 107]);
+  assert.deepEqual(bow._w.offset, [0.5, 0.5]);
+
+  // 2. Undoubled w_FLAIL (87x109 vs classic 87x109) does NOT shift by [0.5, 0.5]
+  const flail = createWeaponWidget({ settings: baseSettings({ trueSize: true }), handedness: () => false });
+  const flailEnv = makeCtx(WEAPON_TYPES.Flail, [87, 109], { templateIndex: 125, material: 1 });
+  flail.lateUpdate(0.016, flailEnv.ctx);
+  const flailKey = [...flail._w.customCache.keys()].find((k) => k.startsWith('w_'));
+  flail._w.customCache.set(flailKey, {
+    name: flailKey, tex: 'flail_w', width: 87, height: 109, doubled: true, shippedDw: true,
+    meta: { cutL: false, cutR: false, cutT: false, cutB: true },
+  });
+  flail.lateUpdate(0.016, flailEnv.ctx);
+  assert.deepEqual(flail._w.offset, [0, 0]);
+
+  // 3. Idle cut-edge X-clamp: extreme Inertia look must NOT pull a cut right edge inside the screen (right-hand or left-hand)
+  //    while Offset sheathe slide and armsTransform remain unaffected
+  for (const leftHand of [false, true]) {
+    const w = createWeaponWidget({ settings: baseSettings({ trueSize: true }), handedness: () => leftHand });
+    const env = makeCtx(WEAPON_TYPES.LongBlade, [60, 86], { templateIndex: 120, material: 1 });
+    w.lateUpdate(0.016, env.ctx);
+    const k = [...w._w.customCache.keys()].find((n) => n.startsWith('w_'));
+    w._w.customCache.set(k, {
+      name: k, tex: 'sword_w', width: 120, height: 172, doubled: true, shippedDw: true,
+      meta: { cutL: false, cutR: true, cutT: false, cutB: true },
+    });
+    // Strong look that tries to pull sprite across screen
+    env.ctx.look = [leftHand ? -5 : 5, 0];
+    w.lateUpdate(0.05, env.ctx);
+    w.draw(env.renderer, env.canvas);
+    const drawn = env.draws.at(-1).dst;
+    if (!leftHand) {
+      assert.ok(drawn.x + drawn.w >= 320 - 1e-6, `right-hand cutR must stay >= 320, got ${drawn.x + drawn.w}`);
+    } else {
+      assert.ok(drawn.x <= 0 + 1e-6, `left-hand mirrored cutL must stay <= 0, got ${drawn.x}`);
+    }
+    // armsTransform must still receive raw inertia position
+    const arms = w.armsTransform({ x: 0, y: 0, w: 320, h: 200 });
+    assert.notEqual(arms.x, 0, 'armsTransform must still follow raw inertia');
+
+    // Sheathing via Offset must still move off-screen unobstructed (clamped at screenHeight=200)
+    env.ctx.shown = false;
+    w.lateUpdate(0.2, env.ctx);
+    w.draw(env.renderer, env.canvas);
+    const sheathedDrawn = env.draws.at(-1).dst;
+    assert.equal(sheathedDrawn.y, 200, 'Offset sheathe slide must reach bottom of screen unobstructed');
+  }
 });

@@ -544,7 +544,7 @@ test('WW1: Offset, Bob and Inertia - the channels the frame publishes: the sheat
   assert.deepEqual(dw.widget.offset, [0, 0.5]);
   const ts = bench({ over: { 'Modules.DoubleScaleTextures': true, 'Modules.TrueTextureSize': true, 'Modules.Offset': false, 'Modules.Bob': false } }); ts.frame();
   seedDoubled(ts); ts.frame();
-  assert.deepEqual(ts.widget.offset, [0, 0], 'TrueTextureSize: the painting\'s own box, unshifted');
+  assert.deepEqual(ts.widget.offset, [0.5, 0.5], 'TrueTextureSize + DoubleScaleTextures: doubled w_ hit still shifts by half-size');
   assert.equal(ds.widget.rect.x, ds.widget.weaponPosition.x + ds.widget.weaponPosition.w * 0.5, 'GetWeaponRect carries it as a fraction of the rect');
 });
 

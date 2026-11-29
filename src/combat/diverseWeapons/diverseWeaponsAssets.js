@@ -225,7 +225,8 @@ export function diverseWeaponsImage(name, { decode = decodePng, fetchFn = global
             console.warn(`[diverse weapons] ${name}.png is in the index and not on the site (${res?.status})`);
             return null;
           }
-          return toScreenOrder(await decode(new Uint8Array(await res.arrayBuffer()))); // a PNG's rows are top-first: no flip (HT3)
+          const img = toScreenOrder(await decode(new Uint8Array(await res.arrayBuffer()))); // a PNG's rows are top-first: no flip (HT3)
+          return img ? { ...img, shippedDw: true } : null;
         } catch (e) {
           console.warn(`[diverse weapons] ${name} would not load:`, e?.message ?? e);
           return null;
@@ -263,6 +264,29 @@ async function attachedImage(name, decode) {
   }
 }
 
+const DW_SHIPPED_ALIASES = Object.freeze({
+  'w_BROADSWORD.CIF_0-0_Silver': 'w_BROADSWORDD.CIF_0-0_Silver',
+  'w_CLAYMORE.CIF_0-0_Silver': 'w_DCLAYMORE.CIF_0-0_Silver',
+  'w_BROADSWORDMAGIC.CIF_0-0_Orcish': 'w_LBROADSWORDMAGIC.CIF_0-0_Orcish',
+  'w_CLAYMOREMAGIC.CIF_0-0_Orcish': 'w_LCLAYMOREMAGIC.CIF_0-0_Orcish',
+  'w_DAIKATANAMAGIC.CIF_0-0_Adamantium': 'w_DAIKATANAGIC.CIF_0-0_Adamantium',
+});
+
+/** Resolve Diverse Weapons' 5 shipped `w_` filename typos and missing enchanted/artifact bow sheets. */
+export function resolveShippedAlias(name) {
+  if (typeof name !== 'string') return null;
+  const direct = DW_SHIPPED_ALIASES[name];
+  if (direct && hasDiverseWeaponsSprite(direct)) return direct;
+  const bowMatch = /^(w_)?(LONGBOWMAGIC|SHORTBOWMAGIC|AURIELSBOW)\.CIF(_.*)$/.exec(name);
+  if (bowMatch) {
+    const prefix = bowMatch[1] ?? '';
+    const mapped = bowMatch[2] === 'SHORTBOWMAGIC' ? 'SHORTBOW' : 'LONGBOW';
+    const candidate = `${prefix}${mapped}.CIF${bowMatch[3]}`;
+    if (hasDiverseWeaponsSprite(candidate)) return candidate;
+  }
+  return null;
+}
+
 /**
  * THE ONE ASK BOTH FIRST-PERSON LANES MAKE - TryImportCifRci's answer
  * for a name (FPSWeapon.cs:647; the widget clone's GetWeaponTextureAtlas
@@ -275,7 +299,10 @@ async function attachedImage(name, decode) {
 export async function customWeaponImage(name) {
   // DWHD1: a player-attached texture mod FIRST - Diverse Weapons HD is a replacer for the sprites the two weapon doors
   // (and the port's shipped Diverse Weapons set) would otherwise answer with
-  return (await dfmodWeaponImage(name)) ?? (await weaponModImage(name));
+  const direct = (await dfmodWeaponImage(name)) ?? (await weaponModImage(name));
+  if (direct) return direct;
+  const alias = resolveShippedAlias(name);
+  return alias ? diverseWeaponsImage(alias) : null;
 }
 /** The two weapon mods' arms, in their order. */
 async function weaponModImage(name) {
