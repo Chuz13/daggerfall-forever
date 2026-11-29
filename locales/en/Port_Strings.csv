@@ -11284,3 +11284,51 @@ miniLoc.smuggler_reef.name,"Smuggler's Reef"
 miniLoc.sunken_atoll_shrine.name,"Drowned Obelisk Atoll"
 miniLoc.abandoned_watch_fort.name,"Crumbling Border Keep"
 miniLoc.flooded_catacomb.name,"Damp Ossuary"
+living.holdup.titleHighway,Highway Captain
+living.holdup.titleAlley,Night Syndicate Boss
+living.holdup.header,"=== AMBUSH: {name} ({title}, {count} brigands) ==="
+living.holdup.greetRoadDay,"""Stand and deliver! Empty your purse and strip down to the skin, or bleed on the cobbles!"""
+living.holdup.greetRoadNight,"""Darkness is our ally, traveler. Drop every coin and every stitch of gear you wear — now!"""
+living.holdup.greetTownNight,"""Wrong alley after curfew, friend. Leave your gold and everything on your back, or we carve you quiet!"""
+living.holdup.greetWildNight,"""Far from any watchtower, wanderer! Strip off your armor and toss your purse in the dirt!"""
+living.holdup.optSurrender,Surrender everything (lose all gold and worn gear; keep quest items)
+living.holdup.optFight,Draw steel and fight the gang!
+living.holdup.optStreetwise,Talk underworld terms (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Intimidate them to back off (Strength + Weapon/Streetwise + Level)
+living.holdup.optBribe,"Buy them off with a cut ({gold}g, Mercantile + Personality)"
+living.holdup.optDuel,Challenge the leader 1-on-1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Unleash an arcane flash ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Dash into the shadows (Stealth / Running + Agility)
+living.holdup.resStripped,"They strip you bare and vanish into the dark (-{gold}g, -{items} worn items)."
+living.holdup.resPauper,"Finding nothing to steal, they beat you in the dirt and leave (-{hp} HP, -{fatigue} Fatigue)."
+living.holdup.resFight,The brigands bare their blades and close in!
+living.holdup.resStreetTriumph,"They recognize your underworld clout, back down, and share a cut (+{gold}g, +Potion, +2 Underworld Rep)!"
+living.holdup.resStreetSuccess,You speak their language. The leader nods and calls the gang off.
+living.holdup.resStreetPartialGold,They let you pass after a token cut for ale (-{gold}g).
+living.holdup.resStreetPartialSlap,"With your pockets empty, they cuff you aside and let you go (-{fatigue} Fatigue)."
+living.holdup.resStreetFail,The leader scoffs at your bluster — the gang attacks!
+living.holdup.resStreetCrit,Your insult enrages the gang! They rush you before you can steady yourself (-{fatigue} Fatigue).
+living.holdup.resIntimTriumph,"Terrified by your presence, the gang flees and drops a stolen purse (+{gold}g, +2 Rep)!"
+living.holdup.resIntimSuccess,"The leader sizes you up, spits, and orders a retreat."
+living.holdup.resIntimPartial,{fled} cowards bolt into the night! Only the leader and core thugs stay to fight.
+living.holdup.resIntimFail,They laugh in your face and draw steel!
+living.holdup.resIntimCrit,They see right through your bluff and strike first (-{fatigue} Fatigue)!
+living.holdup.resBribeTriumph,You haggle the toll in half (-{gold}g) and gain their road mark ({hours}h Road Intel)!
+living.holdup.resBribeSuccess,They pocket your coin (-{gold}g) and melt back into the shadows.
+living.holdup.resBribePartial,"They squeeze a heavier cut (-{gold}g), but leave your gear untouched."
+living.holdup.resBribeFail,"""Not enough coin for our trouble!"" The gang attacks!"
+living.holdup.resDuelTriumph,The gang steps back to watch a 1-on-1 duel — the overconfident leader leaves an opening!
+living.holdup.resDuelSuccess,The leader accepts your challenge and waves the gang back for a 1-on-1 duel!
+living.holdup.resDuelPartial,"Most of the gang holds back, leaving only the leader and {count} bodyguards!"
+living.holdup.resDuelFail,"""Honor? We are cutthroats!"" The whole gang charges!"
+living.holdup.resDuelCrit,They mock your challenge and rush you all at once (-{fatigue} Fatigue)!
+living.holdup.resMagicTriumph,"Your arcane blast scatters the superstitious brigands in panic, leaving loot behind (+{gold}g)!"
+living.holdup.resMagicSuccess,"Blinded by eldritch light, the gang breaks and flees!"
+living.holdup.resMagicPartial,Your spell scatters {fled} brigands and scorches the rest!
+living.holdup.resMagicFail,"Your spell singes a few foes, but the gang charges through the smoke!"
+living.holdup.resMagicCrit,Your spell fizzles! The brigands rush you (-{fatigue} Fatigue).
+living.holdup.resEscapeTriumph,You vanish into the dark and lift a heavy purse on your way out (+{gold}g)!
+living.holdup.resEscapeSuccess,You slip past their encirclement into the shadows (-{fatigue} Fatigue).
+living.holdup.resEscapePartial,"You break free through the brush, taking a grazing blow (-{hp} HP, -{fatigue} Fatigue)."
+living.holdup.resEscapeFail,They cut off your escape route! Stand and fight (-{fatigue} Fatigue).
+living.holdup.cleared,You defeated {name} and their brigand gang! (+2 Regional Rep)

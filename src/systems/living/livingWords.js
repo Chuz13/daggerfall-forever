@@ -672,5 +672,103 @@ export const LIVING_WORDS = Object.freeze({
     t('living.horde.wildCleared', 'The Undead Horde is destroyed! (+{gold}g · +5 Rep)', { gold }),
   hordeReagentReceived: (item) =>
     t('living.horde.reagentReceived', 'Received dark reagent: {item}.', { item }),
+
+  // Bandit Holdup / Nighttime Mugging
+  holdupTitleHighway: () =>
+    t('living.holdup.titleHighway', 'Highway Captain'),
+  holdupTitleAlley: () =>
+    t('living.holdup.titleAlley', 'Night Syndicate Boss'),
+  holdupHeader: (name, title, count) =>
+    t('living.holdup.header', '=== AMBUSH: {name} ({title}, {count} brigands) ===', { name, title, count }),
+  holdupGreetRoadDay: () =>
+    t('living.holdup.greetRoadDay', '"Stand and deliver! Empty your purse and strip down to the skin, or bleed on the cobbles!"'),
+  holdupGreetRoadNight: () =>
+    t('living.holdup.greetRoadNight', '"Darkness is our ally, traveler. Drop every coin and every stitch of gear you wear — now!"'),
+  holdupGreetTownNight: () =>
+    t('living.holdup.greetTownNight', '"Wrong alley after curfew, friend. Leave your gold and everything on your back, or we carve you quiet!"'),
+  holdupGreetWildNight: () =>
+    t('living.holdup.greetWildNight', '"Far from any watchtower, wanderer! Strip off your armor and toss your purse in the dirt!"'),
+  holdupOptSurrender: () =>
+    t('living.holdup.optSurrender', 'Surrender everything (lose all gold and worn gear; keep quest items)'),
+  holdupOptFight: () =>
+    t('living.holdup.optFight', 'Draw steel and fight the gang!'),
+  holdupOptStreetwise: () =>
+    t('living.holdup.optStreetwise', 'Talk underworld terms (Streetwise + Personality + Luck)'),
+  holdupOptIntimidate: () =>
+    t('living.holdup.optIntimidate', 'Intimidate them to back off (Strength + Weapon/Streetwise + Level)'),
+  holdupOptBribe: (gold) =>
+    t('living.holdup.optBribe', 'Buy them off with a cut ({gold}g, Mercantile + Personality)', { gold }),
+  holdupOptDuel: () =>
+    t('living.holdup.optDuel', 'Challenge the leader 1-on-1 (Etiquette / Long Blade + Personality)'),
+  holdupOptMagic: (cost) =>
+    t('living.holdup.optMagic', 'Unleash an arcane flash ({cost} Magicka, Destruction / Illusion)', { cost }),
+  holdupOptEscape: () =>
+    t('living.holdup.optEscape', 'Dash into the shadows (Stealth / Running + Agility)'),
+  holdupResStripped: (gold, items) =>
+    t('living.holdup.resStripped', 'They strip you bare and vanish into the dark (-{gold}g, -{items} worn items).', { gold, items }),
+  holdupResPauper: (hp, fatigue) =>
+    t('living.holdup.resPauper', 'Finding nothing to steal, they beat you in the dirt and leave (-{hp} HP, -{fatigue} Fatigue).', { hp, fatigue }),
+  holdupResFight: () =>
+    t('living.holdup.resFight', 'The brigands bare their blades and close in!'),
+  holdupResStreetTriumph: (gold) =>
+    t('living.holdup.resStreetTriumph', 'They recognize your underworld clout, back down, and share a cut (+{gold}g, +Potion, +2 Underworld Rep)!', { gold }),
+  holdupResStreetSuccess: () =>
+    t('living.holdup.resStreetSuccess', 'You speak their language. The leader nods and calls the gang off.'),
+  holdupResStreetPartialGold: (gold) =>
+    t('living.holdup.resStreetPartialGold', 'They let you pass after a token cut for ale (-{gold}g).', { gold }),
+  holdupResStreetPartialSlap: (fatigue) =>
+    t('living.holdup.resStreetPartialSlap', 'With your pockets empty, they cuff you aside and let you go (-{fatigue} Fatigue).', { fatigue }),
+  holdupResStreetFail: () =>
+    t('living.holdup.resStreetFail', 'The leader scoffs at your bluster — the gang attacks!'),
+  holdupResStreetCrit: (fatigue) =>
+    t('living.holdup.resStreetCrit', 'Your insult enrages the gang! They rush you before you can steady yourself (-{fatigue} Fatigue).', { fatigue }),
+  holdupResIntimTriumph: (gold) =>
+    t('living.holdup.resIntimTriumph', 'Terrified by your presence, the gang flees and drops a stolen purse (+{gold}g, +2 Rep)!', { gold }),
+  holdupResIntimSuccess: () =>
+    t('living.holdup.resIntimSuccess', 'The leader sizes you up, spits, and orders a retreat.'),
+  holdupResIntimPartial: (fled) =>
+    t('living.holdup.resIntimPartial', '{fled} cowards bolt into the night! Only the leader and core thugs stay to fight.', { fled }),
+  holdupResIntimFail: () =>
+    t('living.holdup.resIntimFail', 'They laugh in your face and draw steel!'),
+  holdupResIntimCrit: (fatigue) =>
+    t('living.holdup.resIntimCrit', 'They see right through your bluff and strike first (-{fatigue} Fatigue)!', { fatigue }),
+  holdupResBribeTriumph: (gold, hours) =>
+    t('living.holdup.resBribeTriumph', 'You haggle the toll in half (-{gold}g) and gain their road mark ({hours}h Road Intel)!', { gold, hours }),
+  holdupResBribeSuccess: (gold) =>
+    t('living.holdup.resBribeSuccess', 'They pocket your coin (-{gold}g) and melt back into the shadows.', { gold }),
+  holdupResBribePartial: (gold) =>
+    t('living.holdup.resBribePartial', 'They squeeze a heavier cut (-{gold}g), but leave your gear untouched.', { gold }),
+  holdupResBribeFail: () =>
+    t('living.holdup.resBribeFail', '"Not enough coin for our trouble!" The gang attacks!'),
+  holdupResDuelTriumph: () =>
+    t('living.holdup.resDuelTriumph', 'The gang steps back to watch a 1-on-1 duel — the overconfident leader leaves an opening!'),
+  holdupResDuelSuccess: () =>
+    t('living.holdup.resDuelSuccess', 'The leader accepts your challenge and waves the gang back for a 1-on-1 duel!'),
+  holdupResDuelPartial: (count) =>
+    t('living.holdup.resDuelPartial', 'Most of the gang holds back, leaving only the leader and {count} bodyguards!', { count }),
+  holdupResDuelFail: () =>
+    t('living.holdup.resDuelFail', '"Honor? We are cutthroats!" The whole gang charges!'),
+  holdupResDuelCrit: (fatigue) =>
+    t('living.holdup.resDuelCrit', 'They mock your challenge and rush you all at once (-{fatigue} Fatigue)!', { fatigue }),
+  holdupResMagicTriumph: (gold) =>
+    t('living.holdup.resMagicTriumph', 'Your arcane blast scatters the superstitious brigands in panic, leaving loot behind (+{gold}g)!', { gold }),
+  holdupResMagicSuccess: () =>
+    t('living.holdup.resMagicSuccess', 'Blinded by eldritch light, the gang breaks and flees!'),
+  holdupResMagicPartial: (fled) =>
+    t('living.holdup.resMagicPartial', 'Your spell scatters {fled} brigands and scorches the rest!', { fled }),
+  holdupResMagicFail: () =>
+    t('living.holdup.resMagicFail', 'Your spell singes a few foes, but the gang charges through the smoke!'),
+  holdupResMagicCrit: (fatigue) =>
+    t('living.holdup.resMagicCrit', 'Your spell fizzles! The brigands rush you (-{fatigue} Fatigue).', { fatigue }),
+  holdupResEscapeTriumph: (gold) =>
+    t('living.holdup.resEscapeTriumph', 'You vanish into the dark and lift a heavy purse on your way out (+{gold}g)!', { gold }),
+  holdupResEscapeSuccess: (fatigue) =>
+    t('living.holdup.resEscapeSuccess', 'You slip past their encirclement into the shadows (-{fatigue} Fatigue).', { fatigue }),
+  holdupResEscapePartial: (hp, fatigue) =>
+    t('living.holdup.resEscapePartial', 'You break free through the brush, taking a grazing blow (-{hp} HP, -{fatigue} Fatigue).', { hp, fatigue }),
+  holdupResEscapeFail: (fatigue) =>
+    t('living.holdup.resEscapeFail', 'They cut off your escape route! Stand and fight (-{fatigue} Fatigue).', { fatigue }),
+  holdupCleared: (name) =>
+    t('living.holdup.cleared', 'You defeated {name} and their brigand gang! (+2 Regional Rep)', { name }),
 });
 

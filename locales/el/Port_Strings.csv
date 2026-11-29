@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Ύφαλος λαθρεμπόρων"
 miniLoc.sunken_atoll_shrine.name,"Βυθισμένη ατόλη"
 miniLoc.abandoned_watch_fort.name,"Ερειπωμένο συνοριακό οχυρό"
 miniLoc.flooded_catacomb.name,"Υγρό οστεοφυλάκιο"
+living.holdup.titleHighway,Αρχιληστής των δρόμων
+living.holdup.titleAlley,Αφεντικό της νύχτας
+living.holdup.header,"=== ΕΝΕΔΡΑ: {name} ({title}, {count} ληστές) ==="
+living.holdup.greetRoadDay,"«Τα λεφτά σου ή τη ζωή σου! Άδειασε το πουγκί και γδύσου εντελώς, αλλιώς θα ματώσεις στο καλντερίμι!»"
+living.holdup.greetRoadNight,"«Το σκοτάδι είναι σύμμαχός μας, ταξιδιώτη. Ρίξε κάθε νόμισμα και όλο τον εξοπλισμό σου — τώρα!»"
+living.holdup.greetTownNight,"«Λάθος σοκάκι μετά την απαγόρευση, φίλε. Άφησε το χρυσάφι και ό,τι φοράς, αλλιώς θα σε σφάξουμε ήσυχα!»"
+living.holdup.greetWildNight,"«Μακριά από κάθε σκοπιά, περιπλανώμενε! Βγάλε την πανοπλία και πέτα το πουγκί στη σκόνη!»"
+living.holdup.optSurrender,Παραδώσου και δώσε τα πάντα (χάνεις όλο το χρυσάφι και τον εξοπλισμό που φοράς· κρατάς αντικείμενα αποστολής)
+living.holdup.optFight,Τράβα σπαθί και πολέμησε τη συμμορία!
+living.holdup.optStreetwise,Μίλα τη γλώσσα του υποκόσμου (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Εκφόβισέ τους να υποχωρήσουν (Strength + Όπλο/Streetwise + Επίπεδο)
+living.holdup.optBribe,"Εξαγόρασέ τους με μερίδιο ({gold} χρ., Mercantile + Personality)"
+living.holdup.optDuel,Προκάλεσε τον αρχηγό 1-προς-1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Εξαπόλυσε μαγική λάμψη ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Ξέφυγε στις σκιές (Stealth / Running + Agility)
+living.holdup.resStripped,"Σε γδύνουν εντελώς και χάνονται στο σκοτάδι (-{gold} χρ., -{items} αντικείμενα)."
+living.holdup.resPauper,"Μη βρίσκοντας τίποτα, σε δέρνουν στη σκόνη και φεύγουν (-{hp} Υγεία, -{fatigue} Αντοχή)."
+living.holdup.resFight,Οι ληστές γυμνώνουν τις λεπίδες τους και πλησιάζουν!
+living.holdup.resStreetTriumph,"Αναγνωρίζουν τη φήμη σου στον υπόκοσμο, υποχωρούν και μοιράζονται λεία (+{gold} χρ., +Φίλτρο, +2 Φήμη Υποκόσμου)!"
+living.holdup.resStreetSuccess,Μιλάς τη γλώσσα τους. Ο αρχηγός γνέφει και αποσύρει τη συμμορία.
+living.holdup.resStreetPartialGold,Σε αφήνουν να περάσεις με ένα συμβολικό ποσό για μπύρα (-{gold} χρ.).
+living.holdup.resStreetPartialSlap,Με άδειες τσέπες σε σπρώχνουν και σε αφήνουν να φύγεις (-{fatigue} Αντοχή).
+living.holdup.resStreetFail,Ο αρχηγός χλευάζει τα λόγια σου — η συμμορία επιτίθεται!
+living.holdup.resStreetCrit,Η προσβολή σου εξοργίζει τη συμμορία! Ορμούν πάνω σου (-{fatigue} Αντοχή).
+living.holdup.resIntimTriumph,"Τρομοκρατημένοι από την παρουσία σου, το βάζουν στα πόδια ρίχνοντας ένα πουγκί (+{gold} χρ., +2 Φήμη)!"
+living.holdup.resIntimSuccess,"Ο αρχηγός σε ζυγίζει με το βλέμμα, φτύνει και διατάζει υποχώρηση."
+living.holdup.resIntimPartial,{fled} δειλοί το σκάνε στη νύχτα! Μένουν μόνο ο αρχηγός και οι σκληροί.
+living.holdup.resIntimFail,Σου γελούν κατάμουτρα και τραβούν ατσάλι!
+living.holdup.resIntimCrit,Καταλαβαίνουν την μπλόφα σου και χτυπούν πρώτοι (-{fatigue} Αντοχή)!
+living.holdup.resBribeTriumph,Κόβεις τα λύτρα στο μισό (-{gold} χρ.) και παίρνεις το σημάδι τους ({hours}ώ Γνώση Δρόμων)!
+living.holdup.resBribeSuccess,Τσεπώνουν το χρυσάφι σου (-{gold} χρ.) και χάνονται στις σκιές.
+living.holdup.resBribePartial,"Αποσπούν μεγαλύτερο μερίδιο (-{gold} χρ.), αλλά δεν αγγίζουν τον εξοπλισμό σου."
+living.holdup.resBribeFail,«Λίγο χρυσάφι για τον κόπο μας!» Η συμμορία επιτίθεται!
+living.holdup.resDuelTriumph,Η συμμορία κάνει πίσω για μονομαχία 1-προς-1 — ο υπερόπτης αρχηγός αφήνει κενό!
+living.holdup.resDuelSuccess,Ο αρχηγός δέχεται την πρόκληση και διώχνει τη συμμορία για μονομαχία 1-προς-1!
+living.holdup.resDuelPartial,"Οι περισσότεροι αποσύρονται, αφήνοντας μόνο τον αρχηγό και {count} σωματοφύλακες!"
+living.holdup.resDuelFail,«Τιμή; Είμαστε σφαγείς!» Όλη η συμμορία ορμάει!
+living.holdup.resDuelCrit,Χλευάζουν την πρόκληση και ορμούν όλοι μαζί (-{fatigue} Αντοχή)!
+living.holdup.resMagicTriumph,Η μαγική σου έκρηξη διασκορπίζει τους δεισιδαίμονες ληστές (+{gold} χρ.)!
+living.holdup.resMagicSuccess,"Τυφλωμένη από το απόκοσμο φως, η συμμορία σπάει και φεύγει!"
+living.holdup.resMagicPartial,Το ξόρκι σου σκορπίζει {fled} ληστές και καψαλίζει τους υπόλοιπους!
+living.holdup.resMagicFail,"Το ξόρκι καίει μερικούς, μα η συμμορία ορμάει μέσα από τον καπνό!"
+living.holdup.resMagicCrit,Το ξόρκι αποτυγχάνει! Οι ληστές ορμούν πάνω σου (-{fatigue} Αντοχή).
+living.holdup.resEscapeTriumph,Χάνεσαι στο σκοτάδι αρπάζοντας ένα βαρύ πουγκί φεύγοντας (+{gold} χρ.)!
+living.holdup.resEscapeSuccess,Γλιστράς έξω από τον κλοιό τους στις σκιές (-{fatigue} Αντοχή).
+living.holdup.resEscapePartial,"Ξεφεύγεις μέσα από τους θάμνους με ένα ξώφαλτσο χτύπημα (-{hp} Υγεία, -{fatigue} Αντοχή)."
+living.holdup.resEscapeFail,Έκοψαν τη διαφυγή σου! Πολέμησε (-{fatigue} Αντοχή).
+living.holdup.cleared,Νίκησες τον {name} και τη συμμορία του! (+2 Περιφερειακή Φήμη)

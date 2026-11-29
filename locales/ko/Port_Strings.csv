@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"밀수꾼의 암초"
 miniLoc.sunken_atoll_shrine.name,"가라앉은 환초"
 miniLoc.abandoned_watch_fort.name,"무너진 국경 요새"
 miniLoc.flooded_catacomb.name,"습한 납골당"
+living.holdup.titleHighway,노상강도 두목
+living.holdup.titleAlley,밤의 조직 보스
+living.holdup.header,"=== 매복: {name} ({title}, 산적 {count}명) ==="
+living.holdup.greetRoadDay,"""목숨이 아깝다면 돈과 장비를 몽땅 벗어 놓고 알몸이 되어라! 아니면 돌바닥에 피를 흘리게 될 거다!"""
+living.holdup.greetRoadNight,"""어둠은 우리 편이다, 나그네. 동전 한 푼, 착용한 장비 하나 남기지 말고 내려놔 — 당장!"""
+living.holdup.greetTownNight,"""통금 후에 골목을 잘못 들었군, 친구. 금화와 몸에 걸친 걸 다 내놓고 가라. 안 그러면 조용히 찔러주지!"""
+living.holdup.greetWildNight,"""경비탑에서 한참 떨어진 황야다! 갑옷을 벗고 돈주머니를 흙바닥에 던져라!"""
+living.holdup.optSurrender,모든 것을 바치고 항복한다 (모든 금화와 착용 장비 상실 / 퀘스트 아이템 유지)
+living.holdup.optFight,무기를 뽑아 무리와 맞서 싸운다!
+living.holdup.optStreetwise,뒷세계 언어로 협상한다 (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,위협해서 물러나게 만든다 (Strength + 무기/Streetwise + 레벨)
+living.holdup.optBribe,"금화 일부로 매수한다 ({gold}G, Mercantile + Personality)"
+living.holdup.optDuel,두목에게 1대1 결투를 신청한다 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"마법 섬광을 터뜨린다 ({cost} 매지카, Destruction / Illusion)"
+living.holdup.optEscape,어둠 속으로 도주한다 (Stealth / Running + Agility)
+living.holdup.resStripped,"그들은 당신을 알몸으로 털고 어둠 속으로 사라졌다 (-{gold}G, 착용품 -{items}개)."
+living.holdup.resPauper,"훔칠 게 없자 흙바닥에서 당신을 구타한 뒤 떠났다 (-{hp} HP, -{fatigue} 피로)."
+living.holdup.resFight,산적들이 칼날을 드러내고 포위망을 좁혀온다!
+living.holdup.resStreetTriumph,"뒷세계에서의 명성을 알아보고 물러나며 전리품을 나눈다 (+{gold}G, +포션, +2 뒷세계 평판)!"
+living.holdup.resStreetSuccess,말이 통했다. 두목이 고개를 끄덕이며 부하들을 물린다.
+living.holdup.resStreetPartialGold,술값 정도만 뜯기고 지나갈 수 있게 해준다 (-{gold}G).
+living.holdup.resStreetPartialSlap,빈 주머니를 확인하곤 한 대 쥐어박고 보내준다 (-{fatigue} 피로).
+living.holdup.resStreetFail,두목이 당신의 허세를 비웃는다 — 무리가 공격해 온다!
+living.holdup.resStreetCrit,당신의 모욕에 무리가 격분했다! 미처 대비하기 전에 덮쳐온다 (-{fatigue} 피로).
+living.holdup.resIntimTriumph,"당신의 기세에 겁먹은 산적들이 돈주머니를 떨어뜨리고 도망쳤다 (+{gold}G, +2 평판)!"
+living.holdup.resIntimSuccess,두목이 당신을 훑어보더니 침을 뱉고 철수를 명한다.
+living.holdup.resIntimPartial,겁쟁이 {fled}명이 밤 속으로 도망쳤다! 두목과 핵심 부하들만 남았다.
+living.holdup.resIntimFail,코웃음을 치며 일제히 무기를 뽑는다!
+living.holdup.resIntimCrit,허세를 간파당해 선공을 허용했다 (-{fatigue} 피로)!
+living.holdup.resBribeTriumph,통행세를 절반으로 깎고 (-{gold}G) 그들의 표식을 얻었다 ({hours}시간 도로 정보)!
+living.holdup.resBribeSuccess,금화를 챙기고 (-{gold}G) 그림자 속으로 사라졌다.
+living.holdup.resBribePartial,더 큰 몫을 뜯어갔지만 (-{gold}G) 장비는 건드리지 않았다.
+living.holdup.resBribeFail,"""수고비도 안 되는군!"" 산적들이 공격한다!"
+living.holdup.resDuelTriumph,1대1 결투를 위해 무리가 물러선다 — 방심한 두목이 빈틈을 보인다!
+living.holdup.resDuelSuccess,두목이 도전을 받아들이고 1대1 결투를 위해 부하들을 물렸다!
+living.holdup.resDuelPartial,대부분 물러나고 두목과 호위 {count}명만 남았다!
+living.holdup.resDuelFail,"""명예? 우린 목을 따는 놈들이다!"" 무리 전체가 돌격한다!"
+living.holdup.resDuelCrit,도전을 비웃으며 일제히 달려든다 (-{fatigue} 피로)!
+living.holdup.resMagicTriumph,마법 폭발에 미신적인 산적들이 공황에 빠져 전리품을 버리고 도망쳤다 (+{gold}G)!
+living.holdup.resMagicSuccess,기괴한 빛에 눈이 멀어 산적 무리가 흩어져 도주한다!
+living.holdup.resMagicPartial,주문이 산적 {fled}명을 쫓아내고 나머지를 그을렸다!
+living.holdup.resMagicFail,"주문이 몇몇을 그을렸지만, 산적들이 연기를 뚫고 돌격한다!"
+living.holdup.resMagicCrit,주문이 실패했다! 산적들이 덮쳐온다 (-{fatigue} 피로).
+living.holdup.resEscapeTriumph,어둠 속으로 사라지며 빠져나오는 길에 묵직한 돈주머니를 슬쩍했다 (+{gold}G)!
+living.holdup.resEscapeSuccess,포위망을 빠져나가 그림자 속으로 숨어들었다 (-{fatigue} 피로).
+living.holdup.resEscapePartial,"덤불을 뚫고 탈출했지만 스치는 일격을 맞았다 (-{hp} HP, -{fatigue} 피로)."
+living.holdup.resEscapeFail,도주로가 차단됐다! 맞서 싸워라 (-{fatigue} 피로).
+living.holdup.cleared,{name}와 산적 무리를 물리쳤다! (+2 지역 평판)

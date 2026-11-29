@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Csempész zátony"
 miniLoc.sunken_atoll_shrine.name,"Elsüllyedt atoll"
 miniLoc.abandoned_watch_fort.name,"Omladozó határvár"
 miniLoc.flooded_catacomb.name,"Nyirkos csontház"
+living.holdup.titleHighway,Útonálló kapitány
+living.holdup.titleAlley,Éjszakai szindikátus-főnök
+living.holdup.header,"=== LESBENÁLLÁS: {name} ({title}, {count} bandita) ==="
+living.holdup.greetRoadDay,"""Pénzt vagy életet! Ürítsd ki az erszényed és vetkőzz meztelenre, vagy elvérzel a kövezeten!"""
+living.holdup.greetRoadNight,"""A sötétség a szövetségesünk, utazó. Dobj le minden érmét és minden viselt holmit — azonnal!"""
+living.holdup.greetTownNight,"""Rossz sikátor kijárási tilalom után, barátom. Hagyd itt az aranyad és a ruhád, vagy csendben elvágjuk a torkod!"""
+living.holdup.greetWildNight,"""Messze minden őrtoronytól, vándor! Vedd le a páncélod és dobd az erszényt a porba!"""
+living.holdup.optSurrender,Add meg magad és adj át mindent (minden arany és viselt holmi elvész; küldetéstárgyak maradnak)
+living.holdup.optFight,Ránts acélt és harcolj a bandával!
+living.holdup.optStreetwise,Beszélj alvilági nyelven (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,"Félemlítsd meg őket, hogy visszavonuljanak (Strength + Fegyver/Streetwise + Szint)"
+living.holdup.optBribe,"Váltsd meg magad egy résszel ({gold} arany, Mercantile + Personality)"
+living.holdup.optDuel,Hívd ki a vezért 1 az 1 ellen (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Villants mágikus fényt ({cost} Mana, Destruction / Illusion)"
+living.holdup.optEscape,Vessz el az árnyakban (Stealth / Running + Agility)
+living.holdup.resStripped,"Csupaszra vetkőztetnek és eltűnnek a sötétben (-{gold} arany, -{items} viselt tárgy)."
+living.holdup.resPauper,"Mivel nincs mit elvenni, megvernek a porban és távoznak (-{hp} Élet, -{fatigue} Kitartás)."
+living.holdup.resFight,A banditák kivonják pengéiket és közelednek!
+living.holdup.resStreetTriumph,"Elismerik alvilági tekintélyed, visszavonulnak és osztoznak (+{gold} arany, +Ital, +2 Alvilág Hír)!"
+living.holdup.resStreetSuccess,Beszéled a nyelvüket. A vezér bólint és visszahívja a bandát.
+living.holdup.resStreetPartialGold,Egy jelképes sörpénzért cserébe továbbengednek (-{gold} arany).
+living.holdup.resStreetPartialSlap,Üres zsebbel löknek egyet rajtad és elengednek (-{fatigue} Kitartás).
+living.holdup.resStreetFail,A vezér kineveti a hencegésed — a banda támad!
+living.holdup.resStreetCrit,A sértésed feldühíti a bandát! Rád rontanak (-{fatigue} Kitartás).
+living.holdup.resIntimTriumph,"Jelenlétedtől megrémülve elmenekülnek és elejtenek egy erszényt (+{gold} arany, +2 Hír)!"
+living.holdup.resIntimSuccess,"A vezér végigmér, köp egyet és visszavonulást rendel el."
+living.holdup.resIntimPartial,{fled} gyáva elszalad az éjszakába! Csak a vezér és a kemény mag marad.
+living.holdup.resIntimFail,Az arcodba nevetnek és acélt rántanak!
+living.holdup.resIntimCrit,Átlátnak a blöffödön és ők ütnek először (-{fatigue} Kitartás)!
+living.holdup.resBribeTriumph,Felére alkudod a váltságdíjat (-{gold} arany) és megkapod a jelüket ({hours}ó Útismeret)!
+living.holdup.resBribeSuccess,Zsebre vágják az aranyad (-{gold} arany) és eltűnnek az árnyakban.
+living.holdup.resBribePartial,"Nagyobb részt csikarnak ki (-{gold} arany), de békén hagyják a felszerelésed."
+living.holdup.resBribeFail,"""Kevés arany a fáradságunkért!"" A banda támad!"
+living.holdup.resDuelTriumph,A banda hátrál az 1-1 párbajhoz — az elbizakodott vezér rést hagy!
+living.holdup.resDuelSuccess,A vezér elfogadja a kihívást és hátrainti a bandát az 1-1 párbajhoz!
+living.holdup.resDuelPartial,"A többség hátrál, csak a vezér és {count} testőr marad!"
+living.holdup.resDuelFail,"""Becsület? Gyilkosok vagyunk!"" Az egész banda rohamoz!"
+living.holdup.resDuelCrit,Kigúnyolják a kihívást és egyszerre rontanak rád (-{fatigue} Kitartás)!
+living.holdup.resMagicTriumph,Mágikus robbanásod szétkergeti a babonás banditákat (+{gold} arany)!
+living.holdup.resMagicSuccess,A mágikus fénytől elvakítva a banda megfutamodik!
+living.holdup.resMagicPartial,Varázslatod elűz {fled} banditát és megperzseli a többit!
+living.holdup.resMagicFail,"Varázslatod megéget pár ellenséget, de a banda áttör a füstön!"
+living.holdup.resMagicCrit,Varázslatod besül! A banditák rád rontanak (-{fatigue} Kitartás).
+living.holdup.resEscapeTriumph,Eltűnsz a sötétben és útközben elemelsz egy nehéz erszényt (+{gold} arany)!
+living.holdup.resEscapeSuccess,Kicsúszol a gyűrűjükből az árnyak közé (-{fatigue} Kitartás).
+living.holdup.resEscapePartial,"Kitörsz a bozóton át, egy súroló ütést kapva (-{hp} Élet, -{fatigue} Kitartás)."
+living.holdup.resEscapeFail,Elvágták a menekülési utad! Harcolj (-{fatigue} Kitartás).
+living.holdup.cleared,Legyőzted {name}-t és bandáját! (+2 Tartományi Hír)

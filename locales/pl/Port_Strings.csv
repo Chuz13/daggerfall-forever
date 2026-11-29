@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Rafa przemytników"
 miniLoc.sunken_atoll_shrine.name,"Zatopiony atol"
 miniLoc.abandoned_watch_fort.name,"Rozpadająca się strażnica"
 miniLoc.flooded_catacomb.name,"Wilgotne ossuarium"
+living.holdup.titleHighway,Herszt gościńca
+living.holdup.titleAlley,Szef nocnej szajki
+living.holdup.header,"=== ZASADZKA: {name} ({title}, {count} bandytów) ==="
+living.holdup.greetRoadDay,"„Pieniądze albo życie! Opróżnij sakiewkę i rozbierz się do naga, albo wykrwawisz się na bruku!”"
+living.holdup.greetRoadNight,"„Ciemność jest naszym sprzymierzeńcem, wędrowcze. Rzuć całe złoto i każdy noszony przedmiot — natychmiast!”"
+living.holdup.greetTownNight,"„Zły zaułek po godzinie policyjnej, przyjacielu. Zostaw złoto i wszystko, co masz na sobie, albo poderżniemy ci gardło!”"
+living.holdup.greetWildNight,"„Daleko od strażnic, włóczęgo! Zdejmuj pancerz i rzucaj sakiewkę w pył!”"
+living.holdup.optSurrender,Poddaj się i oddaj wszystko (tracisz całe złoto i noszony sprzęt; rzeczy fabularne zostają)
+living.holdup.optFight,Dobądź stali i walcz z bandą!
+living.holdup.optStreetwise,Rozmawiaj językiem półświatka (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,"Zastrasz ich, by ustąpili (Strength + Broń/Streetwise + Poziom)"
+living.holdup.optBribe,"Przekup ich częścią złota ({gold} zł, Mercantile + Personality)"
+living.holdup.optDuel,Wyzwij herszta 1 na 1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Uwolnij magiczny rozbłysk ({cost} Many, Destruction / Illusion)"
+living.holdup.optEscape,Ucieknij w cienie (Stealth / Running + Agility)
+living.holdup.resStripped,"Ograbiają cię do naga i znikają w mroku (-{gold} zł, -{items} noszonych przedmiotów)."
+living.holdup.resPauper,"Nie znajdując nic do kradzieży, biją cię w pyle i odchodzą (-{hp} PŻ, -{fatigue} Kondycji)."
+living.holdup.resFight,Bandyci obnażają ostrza i nacierają!
+living.holdup.resStreetTriumph,"Uznają twój mir w półświatku, cofają się i dzielą łupem (+{gold} zł, +Mikstura, +2 Rep. Półświatka)!"
+living.holdup.resStreetSuccess,Mówisz ich językiem. Herszt kiwa głową i odwołuje bandę.
+living.holdup.resStreetPartialGold,Puszczają cię po drobnej opłacie na piwo (-{gold} zł).
+living.holdup.resStreetPartialSlap,Z pustymi kieszeniami dostajesz szturchańca i puszczają cię wolno (-{fatigue} Kondycji).
+living.holdup.resStreetFail,Herszt wyśmiewa twoje przechwałki — banda atakuje!
+living.holdup.resStreetCrit,Twoja zniewaga rozwściecza bandę! Rzucają się na ciebie (-{fatigue} Kondycji).
+living.holdup.resIntimTriumph,"Przerażeni twoją postawą bandyci uciekają, gubiąc sakiewkę (+{gold} zł, +2 Rep.)!"
+living.holdup.resIntimSuccess,"Herszt taksuje cię wzrokiem, spluwa i nakazuje odwrót."
+living.holdup.resIntimPartial,{fled} tchórzy pierzcha w noc! Zostaje tylko herszt i wierni zabijacy.
+living.holdup.resIntimFail,Śmieją ci się w twarz i dobywają stali!
+living.holdup.resIntimCrit,Przejrzeli twój blef i zadają pierwszy cios (-{fatigue} Kondycji)!
+living.holdup.resBribeTriumph,Zbijać okup o połowę (-{gold} zł) i zdobywasz ich znak ({hours}h Wiedzy o drogach)!
+living.holdup.resBribeSuccess,Chowają twoje złoto (-{gold} zł) i rozpływają się w cieniu.
+living.holdup.resBribePartial,"Wymuszają większą działkę (-{gold} zł), ale nie ruszają twojego sprzętu."
+living.holdup.resBribeFail,„Za mało złota za nasz trud!” Banda atakuje!
+living.holdup.resDuelTriumph,Banda cofa się na pojedynek 1 na 1 — zbyt pewny siebie herszt odsłania się!
+living.holdup.resDuelSuccess,Herszt przyjmuje wyzwanie i cofa bandę do pojedynku 1 na 1!
+living.holdup.resDuelPartial,"Większość ustępuje, zostaje tylko herszt i {count} ochroniarzy!"
+living.holdup.resDuelFail,„Honor? Jesteśmy rzezimieszkami!” Cała banda szarżuje!
+living.holdup.resDuelCrit,Drwią z wyzwania i rzucają się wszyscy naraz (-{fatigue} Kondycji)!
+living.holdup.resMagicTriumph,Twój magiczny wybuch rozprasza przesądnych bandytów (+{gold} zł)!
+living.holdup.resMagicSuccess,Oślepiona magicznym blaskiem banda pęka i ucieka!
+living.holdup.resMagicPartial,Zaklęcie rozprasza {fled} bandytów i parzy resztę!
+living.holdup.resMagicFail,"Zaklęcie przypala kilku wrogów, ale banda przedziera się przez dym!"
+living.holdup.resMagicCrit,Zaklęcie zawodzi! Bandyci rzucają się na ciebie (-{fatigue} Kondycji).
+living.holdup.resEscapeTriumph,"Znikasz w mroku, kradnąc ciężką sakiewkę po drodze (+{gold} zł)!"
+living.holdup.resEscapeSuccess,Wymykasz się z okrążenia w cienie (-{fatigue} Kondycji).
+living.holdup.resEscapePartial,"Przedzierasz się przez zarośla, obrywając draśnięcie (-{hp} PŻ, -{fatigue} Kondycji)."
+living.holdup.resEscapeFail,Odcieli drogę ucieczki! Walcz (-{fatigue} Kondycji).
+living.holdup.cleared,Pokonałeś {name} i jego bandę! (+2 Rep. regionu)

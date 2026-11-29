@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Schmugglerriff"
 miniLoc.sunken_atoll_shrine.name,"Versunkenes Atoll"
 miniLoc.abandoned_watch_fort.name,"Zerfallene Grenzfeste"
 miniLoc.flooded_catacomb.name,"Feuchtes Beinhaus"
+living.holdup.titleHighway,Straßenhauptmann
+living.holdup.titleAlley,Boss des Nachtsyndikats
+living.holdup.header,"=== HINTERHALT: {name} ({title}, {count} Banditen) ==="
+living.holdup.greetRoadDay,"„Stehen bleiben! Leert Euren Beutel und zieht Euch bis auf die Haut aus, oder blutet auf dem Pflaster!“"
+living.holdup.greetRoadNight,"„Die Dunkelheit ist unser Verbündeter, Reisender. Lasst jede Münze und jedes Stück Ausrüstung fallen — sofort!“"
+living.holdup.greetTownNight,"„Falsche Gasse nach der Sperrstunde, Freund. Lasst Euer Gold und alles am Leib hier, oder wir schlitzen Euch still auf!“"
+living.holdup.greetWildNight,"„Fernab jedes Wachturms, Wanderer! Legt Eure Rüstung ab und werft den Beutel in den Staub!“"
+living.holdup.optSurrender,Alles aufgeben (alles Gold & angelegte Ausrüstung verlieren; Questgegenstände bleiben)
+living.holdup.optFight,Stahl ziehen und gegen die Bande kämpfen!
+living.holdup.optStreetwise,Unterwelt-Jargon sprechen (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,"Einschüchtern, damit sie weichen (Strength + Waffe/Streetwise + Stufe)"
+living.holdup.optBribe,"Mit einem Anteil freikaufen ({gold}G, Mercantile + Personality)"
+living.holdup.optDuel,Den Anführer 1-gegen-1 fordern (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Arkanen Blitz entfesseln ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,In die Schatten sprinten (Stealth / Running + Agility)
+living.holdup.resStripped,"Sie plündern Euch völlig aus und verschwinden im Dunkeln (-{gold}G, -{items} getragene Teile)."
+living.holdup.resPauper,"Da nichts zu holen ist, verprügeln sie Euch im Dreck und ziehen ab (-{hp} TP, -{fatigue} Ausdauer)."
+living.holdup.resFight,Die Banditen ziehen ihre Klingen und rücken vor!
+living.holdup.resStreetTriumph,"Sie erkennen Euren Ruf in der Unterwelt, weichen zurück und teilen Beute (+{gold}G, +Trank, +2 Unterwelt-Ruf)!"
+living.holdup.resStreetSuccess,Ihr sprecht ihre Sprache. Der Anführer nickt und ruft die Bande zurück.
+living.holdup.resStreetPartialGold,Sie lassen Euch nach einem kleinen Biergeld passieren (-{gold}G).
+living.holdup.resStreetPartialSlap,Mit leeren Taschen verpassen sie Euch eine Ohrfeige und lassen Euch ziehen (-{fatigue} Ausdauer).
+living.holdup.resStreetFail,Der Anführer spottet über Eure Prahlerei — die Bande greift an!
+living.holdup.resStreetCrit,Eure Beleidigung macht die Bande rasend! Sie stürmen auf Euch los (-{fatigue} Ausdauer).
+living.holdup.resIntimTriumph,"Von Eurer Präsenz verängstigt, flieht die Bande und lässt einen Beutel fallen (+{gold}G, +2 Ruf)!"
+living.holdup.resIntimSuccess,"Der Anführer mustert Euch, spuckt aus und befiehlt den Rückzug."
+living.holdup.resIntimPartial,{fled} Feiglinge fliehen in die Nacht! Nur der Anführer und harte Schläger bleiben.
+living.holdup.resIntimFail,Sie lachen Euch ins Gesicht und ziehen Stahl!
+living.holdup.resIntimCrit,Sie durchschauen Euren Bluff und schlagen zuerst zu (-{fatigue} Ausdauer)!
+living.holdup.resBribeTriumph,Ihr halbiert das Wegzoll-Gold (-{gold}G) und erhaltet ihr Zeichen ({hours}h Straßenkunde)!
+living.holdup.resBribeSuccess,Sie stecken Euer Gold ein (-{gold}G) und verschwinden in den Schatten.
+living.holdup.resBribePartial,"Sie pressen einen größeren Anteil ab (-{gold}G), lassen aber Eure Ausrüstung unberührt."
+living.holdup.resBribeFail,„Nicht genug Gold für unsere Mühe!“ Die Bande greift an!
+living.holdup.resDuelTriumph,Die Bande weicht für ein 1-gegen-1-Duell zurück — der überhebliche Anführer gibt eine Blöße frei!
+living.holdup.resDuelSuccess,Der Anführer nimmt die Herausforderung an und winkt die Bande für ein 1-gegen-1-Duell zurück!
+living.holdup.resDuelPartial,Der Großteil weicht zurück — nur der Anführer und {count} Leibwächter bleiben!
+living.holdup.resDuelFail,„Ehre? Wir sind Halsabschneider!“ Die ganze Bande stürmt los!
+living.holdup.resDuelCrit,Sie verspotten Eure Forderung und stürmen alle zugleich los (-{fatigue} Ausdauer)!
+living.holdup.resMagicTriumph,Euer arkaner Stoß treibt die abergläubischen Banditen in die Flucht (+{gold}G)!
+living.holdup.resMagicSuccess,"Vom magischen Licht geblendet, bricht die Bande auseinander und flieht!"
+living.holdup.resMagicPartial,Euer Zauber vertreibt {fled} Banditen und versengt den Rest!
+living.holdup.resMagicFail,"Euer Zauber versengt ein paar Gegner, doch die Bande stürmt durch den Rauch!"
+living.holdup.resMagicCrit,Euer Zauber verpufft! Die Banditen stürmen auf Euch los (-{fatigue} Ausdauer).
+living.holdup.resEscapeTriumph,Ihr verschwindet im Dunkel und erleichtert einen Banditen um seinen Beutel (+{gold}G)!
+living.holdup.resEscapeSuccess,Ihr schlüpft durch ihre Umzingelung in die Schatten (-{fatigue} Ausdauer).
+living.holdup.resEscapePartial,"Ihr brecht durch das Dickicht aus, kassiert aber einen Streifschlag (-{hp} TP, -{fatigue} Ausdauer)."
+living.holdup.resEscapeFail,Sie schneiden Euch den Fluchtweg ab! Kämpft (-{fatigue} Ausdauer).
+living.holdup.cleared,Ihr habt {name} und die Banditenbande besiegt! (+2 Regionsruf)

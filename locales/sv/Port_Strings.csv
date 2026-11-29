@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Smugglarrevet"
 miniLoc.sunken_atoll_shrine.name,"Översvämmad atoll"
 miniLoc.abandoned_watch_fort.name,"Vittrande gränsfäste"
 miniLoc.flooded_catacomb.name,"Fuktigt benhus"
+living.holdup.titleHighway,Landsvägskapten
+living.holdup.titleAlley,Nattsyndikatets boss
+living.holdup.header,"=== BAKHÅLL: {name} ({title}, {count} banditer) ==="
+living.holdup.greetRoadDay,"""Pengarna eller livet! Töm pungen och klä av dig naken, annars blöder du på gatstenen!"""
+living.holdup.greetRoadNight,"""Mörkret är vår allierade, resenär. Släpp varje mynt och allt du bär på dig — nu!"""
+living.holdup.greetTownNight,"""Fel gränd efter utegångsförbud, vän. Lämna ditt guld och allt på kroppen, annars skär vi dig tyst!"""
+living.holdup.greetWildNight,"""Långt från varje vakttorn, vandrare! Ta av rustningen och släng pungen i dammet!"""
+living.holdup.optSurrender,Ge upp allt (förlora allt guld och buren utrustning; behåll uppdragsföremål)
+living.holdup.optFight,Dra stål och slåss mot gänget!
+living.holdup.optStreetwise,Prata undre världen-språk (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Skräm dem att backa (Strength + Vapen/Streetwise + Nivå)
+living.holdup.optBribe,"Köp dig fri med en andel ({gold}g, Mercantile + Personality)"
+living.holdup.optDuel,Utmana ledaren 1-mot-1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Släpp lös en arkan blixt ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Smit in i skuggorna (Stealth / Running + Agility)
+living.holdup.resStripped,"De rånar dig naken och försvinner i mörkret (-{gold}g, -{items} burna föremål)."
+living.holdup.resPauper,"Utan något att stjäla slår de ner dig i dammet och går (-{hp} Hälsa, -{fatigue} Uthållighet)."
+living.holdup.resFight,Banditerna drar sina klingor och rycker närmare!
+living.holdup.resStreetTriumph,"De erkänner ditt rykte i undre världen, backar och delar byte (+{gold}g, +Dryck, +2 Undre världen Ry)!"
+living.holdup.resStreetSuccess,Du talar deras språk. Ledaren nickar och kallar tillbaka gänget.
+living.holdup.resStreetPartialGold,De låter dig passera mot en mindre ölslant (-{gold}g).
+living.holdup.resStreetPartialSlap,Med tomma fickor knuffar de dig åt sidan och låter dig gå (-{fatigue} Uthållighet).
+living.holdup.resStreetFail,Ledaren hånar ditt skryt — gänget anfaller!
+living.holdup.resStreetCrit,Din förolämpning gör gänget rasande! De stormar dig (-{fatigue} Uthållighet).
+living.holdup.resIntimTriumph,"Skrämda av din närvaro flyr de och tappar en stulen pung (+{gold}g, +2 Ry)!"
+living.holdup.resIntimSuccess,"Ledaren mäter dig, spottar och beordrar reträtt."
+living.holdup.resIntimPartial,{fled} fegisar flyr ut i natten! Bara ledaren och kärnan stannar.
+living.holdup.resIntimFail,De skrattar dig i ansiktet och drar stål!
+living.holdup.resIntimCrit,De genomskådar din bluff och slår först (-{fatigue} Uthållighet)!
+living.holdup.resBribeTriumph,Du prutar ner tullen till hälften (-{gold}g) och får deras märke ({hours}h Vägkoll)!
+living.holdup.resBribeSuccess,De stoppar guldet i fickan (-{gold}g) och smälter in i skuggorna.
+living.holdup.resBribePartial,"De pressar ur en större andel (-{gold}g), men rör inte din utrustning."
+living.holdup.resBribeFail,"""Inte nog guld för besväret!"" Gänget anfaller!"
+living.holdup.resDuelTriumph,Gänget backar för en 1-mot-1 duell — den övermodige ledaren lämnar en blotta!
+living.holdup.resDuelSuccess,Ledaren antar utmaningen och vinkar tillbaka gänget för 1-mot-1!
+living.holdup.resDuelPartial,De flesta backar undan och lämnar bara ledaren och {count} livvakter!
+living.holdup.resDuelFail,"""Heder? Vi är strupskärare!"" Hela gänget anfaller!"
+living.holdup.resDuelCrit,De hånar din utmaning och stormar alla på en gång (-{fatigue} Uthållighet)!
+living.holdup.resMagicTriumph,Din arkana smäll skingrar de vidskepliga banditerna i panik (+{gold}g)!
+living.holdup.resMagicSuccess,Bländad av trolldomsljus bryter gänget samman och flyr!
+living.holdup.resMagicPartial,Din besvärjelse skingrar {fled} banditer och sveder resten!
+living.holdup.resMagicFail,"Din besvärjelse sveder några, men gänget stormar genom röken!"
+living.holdup.resMagicCrit,Din besvärjelse misslyckas! Banditerna rusar mot dig (-{fatigue} Uthållighet).
+living.holdup.resEscapeTriumph,Du försvinner i mörkret och knycker en tung pung på vägen ut (+{gold}g)!
+living.holdup.resEscapeSuccess,Du smiter förbi deras inringning in i skuggorna (-{fatigue} Uthållighet).
+living.holdup.resEscapePartial,"Du bryter dig ut genom snåren med ett skrapmärke (-{hp} Hälsa, -{fatigue} Uthållighet)."
+living.holdup.resEscapeFail,De skar av din flyktväg! Slåss (-{fatigue} Uthållighet).
+living.holdup.cleared,Du besegrade {name} och banditgänget! (+2 Regionalt Ry)

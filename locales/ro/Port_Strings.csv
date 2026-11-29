@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Reciful contrabandiștilor"
 miniLoc.sunken_atoll_shrine.name,"Atol scufundat"
 miniLoc.abandoned_watch_fort.name,"Fortăreață de graniță ruinată"
 miniLoc.flooded_catacomb.name,"Osuar umed"
+living.holdup.titleHighway,Căpitan de drumul mare
+living.holdup.titleAlley,Șeful sindicatului nopții
+living.holdup.header,"=== AMBUSCADĂ: {name} ({title}, {count} bandiți) ==="
+living.holdup.greetRoadDay,"„Punga sau viața! Golește-ți punga și dezbracă-te la piele, ori sângerezi pe caldarâm!”"
+living.holdup.greetRoadNight,"„Întunericul e aliatul nostru, călătorule. Lasă fiecare monedă și tot ce porți pe tine — acum!”"
+living.holdup.greetTownNight,"„Aleea greșită după stingere, prietene. Lasă aurul și tot ce ai pe tine, sau te tăiem în tăcere!”"
+living.holdup.greetWildNight,"„Departe de orice turn de strajă, rătăcitorule! Scoate armura și aruncă punga în praf!”"
+living.holdup.optSurrender,Predă-te și lasă tot (pierzi tot aurul și echipamentul purtat; păstrezi obiectele de misiune)
+living.holdup.optFight,Scoate arma și luptă cu banda!
+living.holdup.optStreetwise,Vorbește pe limba lumii interlope (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Intimidează-i să se retragă (Strength + Armă/Streetwise + Nivel)
+living.holdup.optBribe,"Cumpără-i cu o parte ({gold} aur, Mercantile + Personality)"
+living.holdup.optDuel,Provoacă liderul 1 la 1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Dezlănțuie o străfulgerare arcană ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Fugi în umbre (Stealth / Running + Agility)
+living.holdup.resStripped,"Te dezbracă complet și dispar în întuneric (-{gold} aur, -{items} obiecte purtate)."
+living.holdup.resPauper,"Negăsind nimic de furat, te bat în praf și pleacă (-{hp} Viață, -{fatigue} Oboseală)."
+living.holdup.resFight,Bandiții își scot lamele și se apropie!
+living.holdup.resStreetTriumph,"Îți recunosc faima interlopă, dau înapoi și împart prada (+{gold} aur, +Poțiune, +2 Rep. Interlopă)!"
+living.holdup.resStreetSuccess,Le vorbești limba. Liderul dă din cap și retrage banda.
+living.holdup.resStreetPartialGold,Te lasă să treci contra unei taxe modice de bere (-{gold} aur).
+living.holdup.resStreetPartialSlap,"Cu buzunarele goale, te îmbrâncesc și te lasă să pleci (-{fatigue} Oboseală)."
+living.holdup.resStreetFail,Liderul râde de lăudăroșenia ta — banda atacă!
+living.holdup.resStreetCrit,Insulta ta înfurie banda! Se năpustesc asupra ta (-{fatigue} Oboseală).
+living.holdup.resIntimTriumph,"Îngroziți de prezența ta, fug scăpând o pungă furată (+{gold} aur, +2 Rep.)!"
+living.holdup.resIntimSuccess,"Liderul te măsoară, scuipă și ordonă retragerea."
+living.holdup.resIntimPartial,{fled} lași o iau la fugă în noapte! Rămân doar liderul și bătăușii de bază.
+living.holdup.resIntimFail,Îți râd în față și scot oțelul!
+living.holdup.resIntimCrit,Îți văd cacealmaua și lovesc primii (-{fatigue} Oboseală)!
+living.holdup.resBribeTriumph,Negociezi taxa la jumătate (-{gold} aur) și primești semnul lor ({hours}h Info Drumuri)!
+living.holdup.resBribeSuccess,Își bagă aurul în buzunar (-{gold} aur) și se topesc în umbre.
+living.holdup.resBribePartial,"Stoarcă o parte mai mare (-{gold} aur), dar nu-ți ating echipamentul."
+living.holdup.resBribeFail,„Prea puțin aur pentru deranj!” Banda atacă!
+living.holdup.resDuelTriumph,Banda se dă înapoi pentru un duel 1 la 1 — liderul prea sigur lasă o breșă!
+living.holdup.resDuelSuccess,Liderul acceptă provocarea și face semn bandei să stea deoparte pentru 1 la 1!
+living.holdup.resDuelPartial,"Majoritatea se retrage, lăsând doar liderul și {count} gărzi!"
+living.holdup.resDuelFail,„Onoare? Suntem tăietori de gâturi!” Toată banda atacă!
+living.holdup.resDuelCrit,Îți batjocoresc provocarea și atacă toți odată (-{fatigue} Oboseală)!
+living.holdup.resMagicTriumph,Explozia ta arcană împrăștie bandiții superstițioși în panică (+{gold} aur)!
+living.holdup.resMagicSuccess,"Orbită de lumina ocultă, banda se rupe și fuge!"
+living.holdup.resMagicPartial,Vraja ta împrăștie {fled} bandiți și îi pârjolește pe ceilalți!
+living.holdup.resMagicFail,"Vraja pârjolește câțiva inamici, dar banda trece prin fum!"
+living.holdup.resMagicCrit,Vraja dă greș! Bandiții se năpustesc (-{fatigue} Oboseală).
+living.holdup.resEscapeTriumph,Dispari în beznă și șterpelești o pungă grea la plecare (+{gold} aur)!
+living.holdup.resEscapeSuccess,Te strecori din încercuirea lor în umbre (-{fatigue} Oboseală).
+living.holdup.resEscapePartial,"Răzbătești prin tufișuri primind o lovitură ușoară (-{hp} Viață, -{fatigue} Oboseală)."
+living.holdup.resEscapeFail,Ți-au tăiat calea de scăpare! Luptă (-{fatigue} Oboseală).
+living.holdup.cleared,Ai învins pe {name} și banda sa de tâlhari! (+2 Rep. regională)

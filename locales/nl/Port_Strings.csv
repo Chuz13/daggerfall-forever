@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Smokkelaarsrif"
 miniLoc.sunken_atoll_shrine.name,"Verdronken atol"
 miniLoc.abandoned_watch_fort.name,"Afbrokkelend grensfort"
 miniLoc.flooded_catacomb.name,"Vochtig knekelhuis"
+living.holdup.titleHighway,Struikrover-kapitein
+living.holdup.titleAlley,Baas van het nachtsyndicaat
+living.holdup.header,"=== HINDERLAAG: {name} ({title}, {count} bandieten) ==="
+living.holdup.greetRoadDay,"""Je geld of je leven! Leeg je buidel en kleed je tot op de huid uit, of bloed op de kasseien!"""
+living.holdup.greetRoadNight,"""Duisternis is onze bondgenoot, reiziger. Laat elke munt en elk stuk uitrusting vallen — nu!"""
+living.holdup.greetTownNight,"""Verkeerde steeg na avondklok, vriend. Laat je goud en alles wat je draagt achter, of we snijden je stil open!"""
+living.holdup.greetWildNight,"""Ver van elke wachttoren, zwerver! Doe je harnas uit en gooi je buidel in het stof!"""
+living.holdup.optSurrender,Geef je over en sta alles af (verlies al het goud en gedragen uitrusting; queeste-items blijven)
+living.holdup.optFight,Trek staal en bevecht de bende!
+living.holdup.optStreetwise,Spreek onderwereldtaal (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Intimideer ze om terug te trekken (Strength + Wapen/Streetwise + Niveau)
+living.holdup.optBribe,"Koop ze af met een deel ({gold}g, Mercantile + Personality)"
+living.holdup.optDuel,Daag de leider 1-tegen-1 uit (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Ontketen een magische flits ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Duik de schaduwen in (Stealth / Running + Agility)
+living.holdup.resStripped,"Ze kleden je naakt uit en verdwijnen in het donker (-{gold}g, -{items} gedragen spullen)."
+living.holdup.resPauper,"Niets te stelen vindend, slaan ze je in het stof en vertrekken (-{hp} Gezondheid, -{fatigue} Uithouding)."
+living.holdup.resFight,De bandieten trekken hun messen en komen dichterbij!
+living.holdup.resStreetTriumph,"Ze erkennen je status, deinzen terug en delen buit (+{gold}g, +Drankje, +2 Onderwereld Rep)!"
+living.holdup.resStreetSuccess,Je spreekt hun taal. De leider knikt en roept de bende terug.
+living.holdup.resStreetPartialGold,Ze laten je door na een kleine bijdrage voor bier (-{gold}g).
+living.holdup.resStreetPartialSlap,Met lege zakken duwen ze je weg en laten je gaan (-{fatigue} Uithouding).
+living.holdup.resStreetFail,De leider lacht om je bluf — de bende valt aan!
+living.holdup.resStreetCrit,Je belediging maakt de bende woedend! Ze bestormen je (-{fatigue} Uithouding).
+living.holdup.resIntimTriumph,"Doodsbang door je uitstraling vluchten ze en laten een buidel vallen (+{gold}g, +2 Rep)!"
+living.holdup.resIntimSuccess,"De leider neemt je op, spuugt en beveelt de terugtocht."
+living.holdup.resIntimPartial,{fled} lafaards vluchten de nacht in! Alleen de leider en harde kern blijven.
+living.holdup.resIntimFail,Ze lachen je uit en trekken staal!
+living.holdup.resIntimCrit,Ze doorzien je bluf en slaan eerst toe (-{fatigue} Uithouding)!
+living.holdup.resBribeTriumph,Je dingt de tol af tot de helft (-{gold}g) en krijgt hun teken ({hours}u Wegkennis)!
+living.holdup.resBribeSuccess,Ze steken je goud in hun zak (-{gold}g) en verdwijnen in de schaduwen.
+living.holdup.resBribePartial,"Ze persen een groter deel af (-{gold}g), maar laten je spullen heel."
+living.holdup.resBribeFail,"""Niet genoeg goud voor onze moeite!"" De bende valt aan!"
+living.holdup.resDuelTriumph,De bende wijkt voor een 1-tegen-1 duel — de overmoedige leider laat een opening!
+living.holdup.resDuelSuccess,De leider aanvaardt je uitdaging en wuift de bende weg voor een 1-tegen-1 duel!
+living.holdup.resDuelPartial,"De meesten wijken, zodat alleen de leider en {count} lijfwachten overblijven!"
+living.holdup.resDuelFail,"""Eer? Wij zijn keelafsnijders!"" De hele bende stormt!"
+living.holdup.resDuelCrit,Ze bespotten je uitdaging en vallen tegelijk aan (-{fatigue} Uithouding)!
+living.holdup.resMagicTriumph,Je magische knal jaagt de bijgelovige bandieten op de vlucht (+{gold}g)!
+living.holdup.resMagicSuccess,Verblind door magisch licht breekt de bende en vlucht!
+living.holdup.resMagicPartial,Je spreuk verjaagt {fled} bandieten en schroeit de rest!
+living.holdup.resMagicFail,"Je spreuk schroeit wat vijanden, maar de bende stormt door de rook!"
+living.holdup.resMagicCrit,Je spreuk mislukt! De bandieten bestormen je (-{fatigue} Uithouding).
+living.holdup.resEscapeTriumph,Je verdwijnt in het donker en grist onderweg een zware buidel mee (+{gold}g)!
+living.holdup.resEscapeSuccess,Je glipt uit hun omsingeling de schaduwen in (-{fatigue} Uithouding).
+living.holdup.resEscapePartial,"Je breekt door het struikgewas met een schampschot (-{hp} Gezondheid, -{fatigue} Uithouding)."
+living.holdup.resEscapeFail,Ze sneden je vluchtroute af! Vecht (-{fatigue} Uithouding).
+living.holdup.cleared,Je hebt {name} en de bandietenbende verslagen! (+2 Regionale Rep)

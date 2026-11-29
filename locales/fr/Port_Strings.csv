@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Récif des contrebandiers"
 miniLoc.sunken_atoll_shrine.name,"Atoll englouti"
 miniLoc.abandoned_watch_fort.name,"Fortin frontalier en ruines"
 miniLoc.flooded_catacomb.name,"Ossuaire humide"
+living.holdup.titleHighway,Capitaine des grands chemins
+living.holdup.titleAlley,Chef du syndicat nocturne
+living.holdup.header,"=== EMBUSCADE : {name} ({title}, {count} brigands) ==="
+living.holdup.greetRoadDay,"« La bourse ou la vie ! Videz vos poches et mettez-vous nu comme un ver, ou vous saignerez sur le pavé ! »"
+living.holdup.greetRoadNight,"« L’ombre est notre alliée, voyageur. Lâchez chaque pièce et chaque morceau d’équipement — tout de suite ! »"
+living.holdup.greetTownNight,"« Mauvaise ruelle après le couvre-feu, l’ami. Laissez votre or et vos hardes, ou on vous égorge en silence ! »"
+living.holdup.greetWildNight,"« Loin de toute tour de garde, rôdeur ! Ôtez votre armure et jetez votre bourse dans la poussière ! »"
+living.holdup.optSurrender,Tout céder (perdre tout l’or et l’équipement porté ; objets de quête conservés)
+living.holdup.optFight,Dégainer et combattre la bande !
+living.holdup.optStreetwise,Parler le jargon du milieu (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Les intimider pour qu’ils reculent (Strength + Arme/Streetwise + Niveau)
+living.holdup.optBribe,"Acheter leur silence avec une part ({gold} po, Mercantile + Personality)"
+living.holdup.optDuel,Défier le chef en 1 contre 1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Déchaîner un éclat arcanique ({cost} Magie, Destruction / Illusion)"
+living.holdup.optEscape,Filer dans les ombres (Stealth / Running + Agility)
+living.holdup.resStripped,"Ils vous dépouillent entièrement et disparaissent dans le noir (-{gold} po, -{items} objets portés)."
+living.holdup.resPauper,"Ne trouvant rien à voler, ils vous rouent de coups et s’en vont (-{hp} PV, -{fatigue} Fatigue)."
+living.holdup.resFight,Les brigands tirent leurs lames et se rapprochent !
+living.holdup.resStreetTriumph,"Ils reconnaissent votre influence, reculent et partagent un butin (+{gold} po, +Potion, +2 Rép. Pègre) !"
+living.holdup.resStreetSuccess,Vous parlez leur langue. Le chef hoche la tête et rappelle sa bande.
+living.holdup.resStreetPartialGold,Ils vous laissent passer contre un modeste péage pour la taverne (-{gold} po).
+living.holdup.resStreetPartialSlap,"Les poches vides, ils vous bousculent et vous laissent partir (-{fatigue} Fatigue)."
+living.holdup.resStreetFail,Le chef se moque de votre bluff — la bande attaque !
+living.holdup.resStreetCrit,Votre insulte rend la bande furieuse ! Ils vous chargent (-{fatigue} Fatigue).
+living.holdup.resIntimTriumph,"Terrifiés par votre aura, les brigands fuient en lâchant une bourse (+{gold} po, +2 Rép.) !"
+living.holdup.resIntimSuccess,"Le chef vous jauge, crache par terre et ordonne la retraite."
+living.holdup.resIntimPartial,{fled} lâches détalent dans la nuit ! Seuls le chef et ses durs restent.
+living.holdup.resIntimFail,Ils vous rient au nez et dégainent !
+living.holdup.resIntimCrit,Ils percent votre bluff et frappent les premiers (-{fatigue} Fatigue) !
+living.holdup.resBribeTriumph,Vous négociez le tribut de moitié (-{gold} po) et obtenez leur marque ({hours}h Renseignements) !
+living.holdup.resBribeSuccess,Ils empochent votre or (-{gold} po) et fondent dans les ombres.
+living.holdup.resBribePartial,"Ils exigent une plus grosse part (-{gold} po), mais épargnent votre équipement."
+living.holdup.resBribeFail,« Pas assez d’or pour notre peine ! » La bande attaque !
+living.holdup.resDuelTriumph,La bande recule pour un duel 1 contre 1 — le chef trop confiant laisse une ouverture !
+living.holdup.resDuelSuccess,Le chef accepte le défi et fait reculer sa troupe pour un duel 1 contre 1 !
+living.holdup.resDuelPartial,"La plupart reculent, ne laissant que le chef et {count} gardes du corps !"
+living.holdup.resDuelFail,« De l’honneur ? On est des coupe-jarrets ! » Toute la bande charge !
+living.holdup.resDuelCrit,Ils se moquent de votre défi et chargent tous ensemble (-{fatigue} Fatigue) !
+living.holdup.resMagicTriumph,Votre explosion arcanique disperse les brigands superstitieux (+{gold} po) !
+living.holdup.resMagicSuccess,"Aveuglée par la lumière occulte, la bande se débande et fuit !"
+living.holdup.resMagicPartial,Votre sort disperse {fled} brigands et brûle les autres !
+living.holdup.resMagicFail,"Votre sort roussit quelques ennemis, mais la bande charge dans la fumée !"
+living.holdup.resMagicCrit,Votre sort échoue ! Les brigands se ruent sur vous (-{fatigue} Fatigue).
+living.holdup.resEscapeTriumph,Vous disparaissez dans le noir en subtilisant une lourde bourse (+{gold} po) !
+living.holdup.resEscapeSuccess,Vous glissez hors de leur cercle dans les ombres (-{fatigue} Fatigue).
+living.holdup.resEscapePartial,"Vous percez à travers les buissons au prix d’une estafilade (-{hp} PV, -{fatigue} Fatigue)."
+living.holdup.resEscapeFail,Ils coupent votre retraite ! Battez-vous (-{fatigue} Fatigue).
+living.holdup.cleared,Vous avez vaincu {name} et sa bande de brigands ! (+2 Rép. régionale)

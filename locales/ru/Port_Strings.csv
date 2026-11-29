@@ -11238,3 +11238,51 @@ miniLoc.smuggler_reef.name,"Риф контрабандистов"
 miniLoc.sunken_atoll_shrine.name,"Затопленный атолл"
 miniLoc.abandoned_watch_fort.name,"Разрушенный пограничный пост"
 miniLoc.flooded_catacomb.name,"Сырой оссуарий"
+living.holdup.titleHighway,Атаман большой дороги
+living.holdup.titleAlley,Главарь ночной шайки
+living.holdup.header,"=== ЗАСАДА: {name} ({title}, {count} бандитов) ==="
+living.holdup.greetRoadDay,"«Кошелёк или жизнь! Выворачивай карманы и снимай всё до нитки, иначе сгниёшь на дороге!»"
+living.holdup.greetRoadNight,"«Ночь — наша союзница, путник. Бросай всё золото и всю броню на землю — живо!»"
+living.holdup.greetTownNight,"«Не в тот переулок забрёл после заката, дружок. Оставляй монеты и шмотки, или прирежем тихо!»"
+living.holdup.greetWildNight,"«Далеко от стражи, бродяга! Снимай доспехи и кидай кошель в пыль!»"
+living.holdup.optSurrender,Сдаться: отдать всё золото и всю надетую экипировку (квестовые вещи останутся)
+living.holdup.optFight,Обнажить клинок и дать бой шайке!
+living.holdup.optStreetwise,Договориться по понятиям (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,"Припугнуть, чтобы разошлись (Strength + Оружие/Streetwise + Уровень)"
+living.holdup.optBribe,"Откупиться частью золота ({gold} зол., Mercantile + Personality)"
+living.holdup.optDuel,Вызвать главаря 1 на 1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Ослепить магической вспышкой ({cost} маны, Destruction / Illusion)"
+living.holdup.optEscape,Рвануть в тень и скрыться (Stealth / Running + Agility)
+living.holdup.resStripped,"Бандиты раздевают вас догола и исчезают во тьме (-{gold} зол., -{items} надето)."
+living.holdup.resPauper,"Не найдя чем поживиться, они избивают вас в пыли и уходят (-{hp} HP, -{fatigue} сил)."
+living.holdup.resFight,Разбойники выхватывают клинки и бросаются в атаку!
+living.holdup.resStreetTriumph,"Они признают ваш авторитет, отступают и делятся долей (+{gold} зол., +зелье, +2 реп. Подполья)!"
+living.holdup.resStreetSuccess,Вы говорите на одном языке. Главарь кивает и уводит шайку.
+living.holdup.resStreetPartialGold,Вас пропускают за символическую плату на выпивку (-{gold} зол.).
+living.holdup.resStreetPartialSlap,Карманы пусты — вас отпускают с подзатыльником (-{fatigue} сил).
+living.holdup.resStreetFail,Главарь усмехается в ответ на вашу браваду — шайка атакует!
+living.holdup.resStreetCrit,Ваша дерзость приводит банду в ярость! Они бросаются на вас (-{fatigue} сил).
+living.holdup.resIntimTriumph,"Напуганные вашим видом, бандиты бегут врассыпную, обронив кошель (+{gold} зол., +2 реп.)!"
+living.holdup.resIntimSuccess,"Главарь оценивающе щурится, сплёвывает и приказывает своим отступить."
+living.holdup.resIntimPartial,{fled} трусов бросаются наутёк! В бою остаются лишь главарь и верные головорезы.
+living.holdup.resIntimFail,Они хохочут вам в лицо и выхватывают оружие!
+living.holdup.resIntimCrit,Блеф раскрыт! Бандиты бьют первыми (-{fatigue} сил)!
+living.holdup.resBribeTriumph,Вы сбиваете откуп вдвое (-{gold} зол.) и получаете метку шайки ({hours}ч Знание дорог)!
+living.holdup.resBribeSuccess,Они прячут ваше золото (-{gold} зол.) и растворяются в темноте.
+living.holdup.resBribePartial,"Приходится отдать больше золота (-{gold} зол.), но экипировка остаётся при вас."
+living.holdup.resBribeFail,«Маловато за наши труды!» Шайка идёт в атаку!
+living.holdup.resDuelTriumph,Бандиты расступаются для дуэли 1 на 1 — самоуверенный главарь открывается для удара!
+living.holdup.resDuelSuccess,Главарь принимает вызов и приказывает шайке не вмешиваться в поединок 1 на 1!
+living.holdup.resDuelPartial,Большинство отходит в сторону — остаются лишь главарь и {count} телохранителей!
+living.holdup.resDuelFail,«Какая честь? Мы головорезы!» Вся шайка наваливается разом!
+living.holdup.resDuelCrit,Они смеются над вызовом и нападают всей толпой (-{fatigue} сил)!
+living.holdup.resMagicTriumph,"Магическая вспышка обращает суеверных бандитов в бегство, они бросают добычу (+{gold} зол.)!"
+living.holdup.resMagicSuccess,Ослеплённая чарами шайка в панике разбегается!
+living.holdup.resMagicPartial,Заклинание разгоняет {fled} бандитов и обжигает остальных!
+living.holdup.resMagicFail,Чары лишь задевают пару врагов — шайка прорывается сквозь дым!
+living.holdup.resMagicCrit,Заклинание срывается! Бандиты бросаются на вас (-{fatigue} сил).
+living.holdup.resEscapeTriumph,"Вы растворяетесь во тьме, на ходу срезав тяжёлый кошель (+{gold} зол.)!"
+living.holdup.resEscapeSuccess,Вы выскальзываете из кольца прямо в тени (-{fatigue} сил).
+living.holdup.resEscapePartial,"Вы прорываетесь сквозь кусты, получив скользящий удар (-{hp} HP, -{fatigue} сил)."
+living.holdup.resEscapeFail,Путь отступления отрезан! Приходится драться (-{fatigue} сил).
+living.holdup.cleared,Вы разгромили {name} и его шайку! (+2 реп. региона)

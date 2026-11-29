@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Scogliera dei contrabbandieri"
 miniLoc.sunken_atoll_shrine.name,"Atollo sommerso"
 miniLoc.abandoned_watch_fort.name,"Forte di confine in rovina"
 miniLoc.flooded_catacomb.name,"Ossario umido"
+living.holdup.titleHighway,Capitano di strada
+living.holdup.titleAlley,Capo del sindacato notturno
+living.holdup.header,"=== IMBOSCATA: {name} ({title}, {count} briganti) ==="
+living.holdup.greetRoadDay,"""Fermo lì! Svuota la borsa e spogliati fino alla pelle, o sanguinerai sul selciato!"""
+living.holdup.greetRoadNight,"""L'oscurità è nostra alleata, viaggiatore. Lascia ogni moneta e ogni pezzo d'equipaggiamento — ora!"""
+living.holdup.greetTownNight,"""Vicolo sbagliato dopo il coprifuoco, amico. Lascia l'oro e tutto ciò che indossi, o ti sgozziamo in silenzio!"""
+living.holdup.greetWildNight,"""Lontano da ogni torre di guardia, viandante! Togliti l'armatura e getta la borsa nella polvere!"""
+living.holdup.optSurrender,Arrenditi e cedi tutto (perdi tutto l'oro e l'equipaggiamento indossato; tieni oggetti missione)
+living.holdup.optFight,Estrai l'acciaio e combatti la banda!
+living.holdup.optStreetwise,Parla in gergo criminale (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Intimidiscili per farli arretrare (Strength + Arma/Streetwise + Livello)
+living.holdup.optBribe,"Comprali con una quota ({gold} oro, Mercantile + Personality)"
+living.holdup.optDuel,Sfida il capo 1 contro 1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Scatena un lampo arcano ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Scatta nell'ombra (Stealth / Running + Agility)
+living.holdup.resStripped,"Ti spogliano completamente e svaniscono nel buio (-{gold} oro, -{items} oggetti indossati)."
+living.holdup.resPauper,"Non trovando nulla da rubare, ti picchiano nella polvere e se ne vanno (-{hp} Salute, -{fatigue} Fatica)."
+living.holdup.resFight,I briganti sguainano le lame e si avvicinano!
+living.holdup.resStreetTriumph,"Riconoscono la tua fama nel sottobosco, arretrano e dividono il bottino (+{gold} oro, +Pozione, +2 Rep. Malavita)!"
+living.holdup.resStreetSuccess,Parli la loro lingua. Il capo annuisce e richiama la banda.
+living.holdup.resStreetPartialGold,Ti lasciano passare dopo una piccola quota per la birra (-{gold} oro).
+living.holdup.resStreetPartialSlap,"Con le tasche vuote, ti spintonano via e ti lasciano andare (-{fatigue} Fatica)."
+living.holdup.resStreetFail,Il capo deride la tua spavalderia — la banda attacca!
+living.holdup.resStreetCrit,Il tuo insulto fa infuriare la banda! Ti caricano (-{fatigue} Fatica).
+living.holdup.resIntimTriumph,"Terrorizzati dalla tua presenza, fuggono lasciando cadere una borsa (+{gold} oro, +2 Rep.)!"
+living.holdup.resIntimSuccess,"Il capo ti squadra, sputa a terra e ordina la ritirata."
+living.holdup.resIntimPartial,{fled} codardi fuggono nella notte! Restano solo il capo e i tagliagole fidati.
+living.holdup.resIntimFail,Ti ridono in faccia ed estraggono l'acciaio!
+living.holdup.resIntimCrit,Smascherano il tuo bluff e colpiscono per primi (-{fatigue} Fatica)!
+living.holdup.resBribeTriumph,Dimezzi il pedaggio (-{gold} oro) e ottieni il loro marchio ({hours}h Info Strade)!
+living.holdup.resBribeSuccess,Intascano il tuo oro (-{gold} oro) e si dileguano nelle ombre.
+living.holdup.resBribePartial,"Ti estorcono una quota maggiore (-{gold} oro), ma non toccano il tuo equipaggiamento."
+living.holdup.resBribeFail,"""Troppo poco oro per il disturbo!"" La banda attacca!"
+living.holdup.resDuelTriumph,La banda arretra per un duello 1 contro 1 — il capo troppo sicuro lascia un varco!
+living.holdup.resDuelSuccess,Il capo accetta la sfida e fa arretrare la banda per un duello 1 contro 1!
+living.holdup.resDuelPartial,"Quasi tutti arretrano, lasciando solo il capo e {count} guardie del corpo!"
+living.holdup.resDuelFail,"""Onore? Siamo tagliagole!"" Tutta la banda carica!"
+living.holdup.resDuelCrit,Deridono la tua sfida e caricano tutti insieme (-{fatigue} Fatica)!
+living.holdup.resMagicTriumph,La tua esplosione arcana disperde i briganti superstiziosi (+{gold} oro)!
+living.holdup.resMagicSuccess,"Accecata dalla luce arcana, la banda si spezza e fugge!"
+living.holdup.resMagicPartial,Il tuo incantesimo disperde {fled} briganti e brucia gli altri!
+living.holdup.resMagicFail,"Il tuo incantesimo bruciacchia qualche nemico, ma la banda carica nel fumo!"
+living.holdup.resMagicCrit,Il tuo incantesimo fallisce! I briganti ti assalgono (-{fatigue} Fatica).
+living.holdup.resEscapeTriumph,Svanisci nel buio sfilando una pesante borsa mentre fuggi (+{gold} oro)!
+living.holdup.resEscapeSuccess,Sgusci oltre il loro accerchiamento nelle ombre (-{fatigue} Fatica).
+living.holdup.resEscapePartial,"Ti apri un varco tra i cespugli subendo un colpo di striscio (-{hp} Salute, -{fatigue} Fatica)."
+living.holdup.resEscapeFail,Tagliano la tua via di fuga! Combatti (-{fatigue} Fatica).
+living.holdup.cleared,Hai sconfitto {name} e la sua banda! (+2 Rep. regionale)

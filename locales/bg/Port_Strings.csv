@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Риф на контрабандисти"
 miniLoc.sunken_atoll_shrine.name,"Потопен атол"
 miniLoc.abandoned_watch_fort.name,"Разрушена гранична стражница"
 miniLoc.flooded_catacomb.name,"Влажна костница"
+living.holdup.titleHighway,Главатарят на друма
+living.holdup.titleAlley,Бос на нощния синдикат
+living.holdup.header,"=== ЗАСАДА: {name} ({title}, {count} разбойници) ==="
+living.holdup.greetRoadDay,"„Парите или живота! Изпразни кесията и се съблечи гол, или кърви на калдъръма!“"
+living.holdup.greetRoadNight,"„Тъмнината е наш съюзник, пътнико. Хвърляй всяка монета и всяка дреха — веднага!“"
+living.holdup.greetTownNight,"„Грешна уличка след залез, приятелю. Остави златото и всичко по себе си, или ще те заколим тихо!“"
+living.holdup.greetWildNight,"„Далеч от всяка стража, скитнико! Сваляй бронята и хвърляй кесията в прахта!“"
+living.holdup.optSurrender,Предай се и дай всичко (губиш цялото злато и носената екипировка; куест предметите остават)
+living.holdup.optFight,Извади оръжие и се бий с бандата!
+living.holdup.optStreetwise,Говори на езика на подземния свят (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Сплаши ги да отстъпят (Strength + Оръжие/Streetwise + Ниво)
+living.holdup.optBribe,"Откупи се с дял ({gold} зл., Mercantile + Personality)"
+living.holdup.optDuel,Предизвикай водача 1 на 1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Освободи магически проблясък ({cost} Мана, Destruction / Illusion)"
+living.holdup.optEscape,Избягай в сенките (Stealth / Running + Agility)
+living.holdup.resStripped,"Обират те до голо и изчезват в мрака (-{gold} зл., -{items} носени предмета)."
+living.holdup.resPauper,"Като не намират нищо, те пребиват в прахта и си тръгват (-{hp} Здраве, -{fatigue} Сили)."
+living.holdup.resFight,Разбойниците вадят остриетата и настъпват!
+living.holdup.resStreetTriumph,"Признават влиянието ти, отстъпват и делят плячка (+{gold} зл., +Отвара, +2 Реп. Подземие)!"
+living.holdup.resStreetSuccess,Говориш техния език. Водачът кима и отзовава бандата.
+living.holdup.resStreetPartialGold,Пускат те след малък дял за бира (-{gold} зл.).
+living.holdup.resStreetPartialSlap,С празни джобове те блъскат настрани и те пускат (-{fatigue} Сили).
+living.holdup.resStreetFail,Водачът се присмива на перченето ти — бандата атакува!
+living.holdup.resStreetCrit,Обидата ти вбесява бандата! Нахвърлят се върху теб (-{fatigue} Сили).
+living.holdup.resIntimTriumph,"Ужасени от присъствието ти, бягат и изпускат кесия (+{gold} зл., +2 Реп.)!"
+living.holdup.resIntimSuccess,"Водачът те преценява, плюе и заповядва отстъпление."
+living.holdup.resIntimPartial,{fled} страхливци побягват в нощта! Остават само водачът и верните главорези.
+living.holdup.resIntimFail,Смеят ти се в лицето и вадят стомана!
+living.holdup.resIntimCrit,Прозират блъфа ти и удрят първи (-{fatigue} Сили)!
+living.holdup.resBribeTriumph,Сваляш откупа наполовина (-{gold} зл.) и получаваш белега им ({hours}ч Пътни вести)!
+living.holdup.resBribeSuccess,Прибират златото ти (-{gold} зл.) и се стопяват в сенките.
+living.holdup.resBribePartial,"Изстискват по-голям дял (-{gold} зл.), но не пипат екипировката ти."
+living.holdup.resBribeFail,„Недостатъчно злато за труда ни!“ Бандата атакува!
+living.holdup.resDuelTriumph,Бандата отстъпва за дуел 1 на 1 — самоувереният водач оставя пролука!
+living.holdup.resDuelSuccess,Водачът приема предизвикателството и отдръпва бандата за дуел 1 на 1!
+living.holdup.resDuelPartial,"Повечето отстъпват, остават само водачът и {count} телохранители!"
+living.holdup.resDuelFail,„Чест? Ние сме главорези!“ Цялата банда напада!
+living.holdup.resDuelCrit,Подиграват се на дуела и нападат всички наведнъж (-{fatigue} Сили)!
+living.holdup.resMagicTriumph,Магическият ти взрив разпръсва суеверните разбойници (+{gold} зл.)!
+living.holdup.resMagicSuccess,"Заслепена от тайнствената светлина, бандата побягва!"
+living.holdup.resMagicPartial,Заклинанието разпръсва {fled} разбойници и опърля останалите!
+living.holdup.resMagicFail,"Заклинанието опърля неколцина, но бандата нахлува през дима!"
+living.holdup.resMagicCrit,Заклинанието се проваля! Разбойниците се нахвърлят (-{fatigue} Сили).
+living.holdup.resEscapeTriumph,Изчезваш в мрака и свиваш тежка кесия по пътя (+{gold} зл.)!
+living.holdup.resEscapeSuccess,Изплъзваш се от обкръжението им в сенките (-{fatigue} Сили).
+living.holdup.resEscapePartial,"Пробиваш през храстите с лека рана (-{hp} Здраве, -{fatigue} Сили)."
+living.holdup.resEscapeFail,Отрезаха пътя ти за бягство! Бий се (-{fatigue} Сили).
+living.holdup.cleared,Победи {name} и разбойническата банда! (+2 Рег. репутация)

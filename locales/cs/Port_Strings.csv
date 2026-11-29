@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Útes pašeráků"
 miniLoc.sunken_atoll_shrine.name,"Potopený atol"
 miniLoc.abandoned_watch_fort.name,"Rozpadlá hraniční tvrz"
 miniLoc.flooded_catacomb.name,"Vlhká kostnice"
+living.holdup.titleHighway,Loupežnický hejtman
+living.holdup.titleAlley,Šéf nočního syndikátu
+living.holdup.header,"=== PŘEPADENÍ: {name} ({title}, {count} banditů) ==="
+living.holdup.greetRoadDay,"„Peníze nebo život! Vysyp měšec a svlékni se donaha, jinak vykrvácíš na dlažbě!“"
+living.holdup.greetRoadNight,"„Tma je náš spojenec, poutníku. Pusť každou minci a každý kus výbavy — hned!“"
+living.holdup.greetTownNight,"„Špatná ulička po večerce, příteli. Nech tu zlato a všechno, co máš na sobě, nebo tě tiše podřízneme!“"
+living.holdup.greetWildNight,"„Daleko od každé hlídky, tuláku! Sundej zbroj a hoď měšec do prachu!“"
+living.holdup.optSurrender,Vzdát se a odevzdat vše (přijdeš o veškeré zlato a nošenou výbavu; úkolové věci zůstanou)
+living.holdup.optFight,Tasit zbraň a bojovat s bandou!
+living.holdup.optStreetwise,Mluvit řečí podsvětí (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,"Zastrašit je, aby ustoupili (Strength + Zbraň/Streetwise + Úroveň)"
+living.holdup.optBribe,"Vyplatit se podílem ({gold} zl., Mercantile + Personality)"
+living.holdup.optDuel,Vyzvat vůdce 1 na 1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Seslat magický záblesk ({cost} Many, Destruction / Illusion)"
+living.holdup.optEscape,Prchnout do stínů (Stealth / Running + Agility)
+living.holdup.resStripped,"Oberou tě donaha a zmizí ve tmě (-{gold} zl., -{items} nošených věcí)."
+living.holdup.resPauper,"Když nic nenajdou, zmlátí tě v prachu a odejdou (-{hp} Zdraví, -{fatigue} Výdrže)."
+living.holdup.resFight,Bandité tasí čepele a svírají kruh!
+living.holdup.resStreetTriumph,"Uznají tvé postavení v podsvětí, ustoupí a podělí se (+{gold} zl., +Lektvar, +2 Rep. Podsvětí)!"
+living.holdup.resStreetSuccess,Mluvíš jejich řečí. Vůdce kývne a odvolá bandu.
+living.holdup.resStreetPartialGold,Pustí tě dál za drobný příspěvek na pivo (-{gold} zl.).
+living.holdup.resStreetPartialSlap,S prázdnými kapsami tě odstrčí a nechají jít (-{fatigue} Výdrže).
+living.holdup.resStreetFail,Vůdce se tvým řečem vysměje — banda útočí!
+living.holdup.resStreetCrit,Tvá urážka bandu rozzuří! Vrhnou se na tebe (-{fatigue} Výdrže).
+living.holdup.resIntimTriumph,"Vyděšení tvou přítomností prchají a upustí měšec (+{gold} zl., +2 Rep.)!"
+living.holdup.resIntimSuccess,"Vůdce si tě změří, odplivne si a zavelí k ústupu."
+living.holdup.resIntimPartial,{fled} zbabělců prchá do noci! Zůstává jen vůdce a věrní hrdlořezové.
+living.holdup.resIntimFail,Vysmějí se ti do tváře a tasí ocel!
+living.holdup.resIntimCrit,Prohlédli tvůj blaf a udeří první (-{fatigue} Výdrže)!
+living.holdup.resBribeTriumph,Usmlouváš výkupné na polovinu (-{gold} zl.) a získáš jejich znamení ({hours}h Znalost cest)!
+living.holdup.resBribeSuccess,Shrábnou tvé zlato (-{gold} zl.) a zmizí ve stínech.
+living.holdup.resBribePartial,"Vymáčknou z tebe větší podíl (-{gold} zl.), ale výbavu nechají být."
+living.holdup.resBribeFail,„Málo zlata za naši námahu!“ Banda útočí!
+living.holdup.resDuelTriumph,Banda ustoupí pro duel 1 na 1 — sebejistý vůdce odkryje kryt!
+living.holdup.resDuelSuccess,Vůdce přijme výzvu a odežene bandu na souboj 1 na 1!
+living.holdup.resDuelPartial,Většina ustoupí a zůstane jen vůdce a {count} strážci!
+living.holdup.resDuelFail,„Čest? Jsme hrdlořezové!“ Celá banda útočí!
+living.holdup.resDuelCrit,Vysmějí se výzvě a vrhnou se na tebe všichni najednou (-{fatigue} Výdrže)!
+living.holdup.resMagicTriumph,Tvůj magický výboj rozežene pověrčivé bandity v panice (+{gold} zl.)!
+living.holdup.resMagicSuccess,Oslepena magickým světlem se banda rozprchne!
+living.holdup.resMagicPartial,Kouzlo rozežene {fled} banditů a popálí zbytek!
+living.holdup.resMagicFail,"Kouzlo popálí pár nepřátel, ale banda se probije kouřem!"
+living.holdup.resMagicCrit,Kouzlo selže! Bandité se na tebe vrhnou (-{fatigue} Výdrže).
+living.holdup.resEscapeTriumph,Zmizíš ve tmě a cestou jim sebereš těžký měšec (+{gold} zl.)!
+living.holdup.resEscapeSuccess,Vyklouzneš z obklíčení do stínů (-{fatigue} Výdrže).
+living.holdup.resEscapePartial,"Proderou se křovím, ale schytáš škrábnutí (-{hp} Zdraví, -{fatigue} Výdrže)."
+living.holdup.resEscapeFail,Odřízli ti únikovou cestu! Bojuj (-{fatigue} Výdrže).
+living.holdup.cleared,Porazil jsi {name} a jeho loupežnickou bandu! (+2 Rep. regionu)

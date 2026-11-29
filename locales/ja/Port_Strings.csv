@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"密輸業者の暗礁"
 miniLoc.sunken_atoll_shrine.name,"水没した環礁"
 miniLoc.abandoned_watch_fort.name,"崩れかけた国境砦"
 miniLoc.flooded_catacomb.name,"湿った納骨堂"
+living.holdup.titleHighway,街道の頭目
+living.holdup.titleAlley,夜盗団の首領
+living.holdup.header,=== 待ち伏せ: {name}（{title}・盗賊{count}人） ===
+living.holdup.greetRoadDay,「命が惜しけりゃ金も装備も全部置いて裸になりな！さもなくば石畳を血で染めるぞ！」
+living.holdup.greetRoadNight,「闇は俺たちの味方だ、旅人よ。金も身に着けた装備も今すぐすべて捨てろ！」
+living.holdup.greetTownNight,「夜間外出禁止の後にまずい路地に入ったな。金と身ぐるみ置いていけ、さもなくば静かに始末するぞ！」
+living.holdup.greetWildNight,「見張り塔から遠く離れた荒野だ！鎧を脱いで財布を土に放り投げろ！」
+living.holdup.optSurrender,すべて差し出して降伏する（全所持金と装備品を失う／クエスト品は残る）
+living.holdup.optFight,武器を抜いて盗賊団と戦う！
+living.holdup.optStreetwise,裏社会の流儀で交渉する（Streetwise + Personality + Luck）
+living.holdup.optIntimidate,威圧して引き下がらせる（Strength + 武器/Streetwise + レベル）
+living.holdup.optBribe,一部の金で買収する（{gold}G・Mercantile + Personality）
+living.holdup.optDuel,頭目に1対1の決闘を挑む（Etiquette / Long Blade + Personality）
+living.holdup.optMagic,魔力の閃光を放つ（{cost} マジカ・Destruction / Illusion）
+living.holdup.optEscape,闇へ駆け抜けて逃走する（Stealth / Running + Agility）
+living.holdup.resStripped,身ぐるみ剥がされ、奴らは闇夜へ消えた（-{gold}G、装備-{items}個）。
+living.holdup.resPauper,奪うものがないと知ると、奴らはあなたを殴り倒して去った（-{hp} HP、-{fatigue} 疲労）。
+living.holdup.resFight,盗賊たちが刃を抜き、包囲を狭める！
+living.holdup.resStreetTriumph,裏社会での名声を認め、頭目は引き下がり分け前をくれた（+{gold}G、+薬、+2 裏社会評判）！
+living.holdup.resStreetSuccess,話が通じたようだ。頭目は頷き、手下を引き揚げさせた。
+living.holdup.resStreetPartialGold,酒代程度のみかじめ料で通してくれた（-{gold}G）。
+living.holdup.resStreetPartialSlap,懐が空だと分かると、小突かれて解放された（-{fatigue} 疲労）。
+living.holdup.resStreetFail,頭目はあなたのはったりを鼻で笑い、一斉に襲いかかってきた！
+living.holdup.resStreetCrit,挑発が盗賊たちを激怒させた！態勢を整える前に襲われる（-{fatigue} 疲労）。
+living.holdup.resIntimTriumph,あなたの迫力に怯えた盗賊たちは、奪った財布を落として逃げ出した（+{gold}G、+2 評判）！
+living.holdup.resIntimSuccess,頭目はあなたを見定め、舌打ちして撤退を命じた。
+living.holdup.resIntimPartial,{fled}人の臆病者が闇へ逃げ出した！残ったのは頭目と精鋭だけだ。
+living.holdup.resIntimFail,奴らは嘲笑いながら武器を抜いた！
+living.holdup.resIntimCrit,はったりを見抜かれ、先手を取られた（-{fatigue} 疲労）！
+living.holdup.resBribeTriumph,通行料を半額に値切り（-{gold}G）、盗賊団の通行印を得た（{hours}時間 街道情報）！
+living.holdup.resBribeSuccess,奴らは金貨を懐にしまい（-{gold}G）、闇へと消えた。
+living.holdup.resBribePartial,より多くの金を絞り取られたが（-{gold}G）、装備には手を出さなかった。
+living.holdup.resBribeFail,「手間賃にもならねえな！」盗賊たちが襲いかかる！
+living.holdup.resDuelTriumph,手下たちが1対1の決闘のため下がった――慢心した頭目に隙が生まれた！
+living.holdup.resDuelSuccess,頭目が挑戦を受け入れ、手下に手出しを禁じた！1対1の決闘だ！
+living.holdup.resDuelPartial,大半が引き下がり、頭目と{count}人の護衛だけが残った！
+living.holdup.resDuelFail,「名誉だと？俺たちは人斬りだ！」全員で襲いかかってきた！
+living.holdup.resDuelCrit,決闘の申し出を嘲笑い、一斉に飛びかかってきた（-{fatigue} 疲労）！
+living.holdup.resMagicTriumph,魔力の閃光が迷信深い盗賊たちをパニックに陥れ、戦利品を残して逃げた（+{gold}G）！
+living.holdup.resMagicSuccess,妖しい光に目を眩まされ、盗賊団は総崩れで逃げ出した！
+living.holdup.resMagicPartial,呪文で{fled}人が逃げ出し、残りの敵にも火傷を負わせた！
+living.holdup.resMagicFail,呪文は数人を焼いたが、盗賊団は煙を突いて突撃してきた！
+living.holdup.resMagicCrit,呪文が失敗した！盗賊たちが襲いかかる（-{fatigue} 疲労）。
+living.holdup.resEscapeTriumph,闇に紛れて姿を消し、すれ違いざまに重い財布を掠め取った（+{gold}G）！
+living.holdup.resEscapeSuccess,包囲網の隙間をすり抜けて闇へ消えた（-{fatigue} 疲労）。
+living.holdup.resEscapePartial,茂みを抜けて脱出したが、かすり傷を負った（-{hp} HP、-{fatigue} 疲労）。
+living.holdup.resEscapeFail,退路を断たれた！戦うしかない（-{fatigue} 疲労）。
+living.holdup.cleared,{name}と盗賊団を撃破した！（+2 地域評判）

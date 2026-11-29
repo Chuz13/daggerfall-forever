@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Smuglerrevet"
 miniLoc.sunken_atoll_shrine.name,"Oversvømt atoll"
 miniLoc.abandoned_watch_fort.name,"Smuldrende grensefort"
 miniLoc.flooded_catacomb.name,"Fuktig benhus"
+living.holdup.titleHighway,Landeveiskaptein
+living.holdup.titleAlley,Nattsyndikatets sjef
+living.holdup.header,"=== BAKHOLD: {name} ({title}, {count} banditter) ==="
+living.holdup.greetRoadDay,"""Pengene eller livet! Tøm pungen og kle av deg til skinnet, ellers blør du på brosteinen!"""
+living.holdup.greetRoadNight,"""Mørket er vår allierte, reisende. Slipp hver mynt og alt utstyr du bærer — nå!"""
+living.holdup.greetTownNight,"""Feil bakgate etter portforbud, venn. Legg igjen gullet og alt på kroppen, ellers skjærer vi deg stille!"""
+living.holdup.greetWildNight,"""Langt fra ethvert vakttårn, vandrer! Ta av rustningen og kast pungen i støvet!"""
+living.holdup.optSurrender,Overgi alt (mist alt gull og båret utstyr; behold oppdragsgjenstander)
+living.holdup.optFight,Trekk stål og kjemp mot gjengen!
+living.holdup.optStreetwise,Snakk underverdens-sjargong (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Skrem dem til å trekke seg (Strength + Våpen/Streetwise + Nivå)
+living.holdup.optBribe,"Kjøp deg fri med en andel ({gold}g, Mercantile + Personality)"
+living.holdup.optDuel,Utfordre lederen 1-mot-1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Slipp løs et arkant lysglimt ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Stikk inn i skyggene (Stealth / Running + Agility)
+living.holdup.resStripped,"De ribber deg til skinnet og forsvinner i mørket (-{gold}g, -{items} bårne gjenstander)."
+living.holdup.resPauper,"Uten noe å stjele banker de deg i støvet og drar (-{hp} Helse, -{fatigue} Utmattelse)."
+living.holdup.resFight,Bandittene blotter klingene og rykker inn!
+living.holdup.resStreetTriumph,"De anerkjenner ditt ry i underverdenen, viker og deler bytte (+{gold}g, +Eliksir, +2 Underverden Ry)!"
+living.holdup.resStreetSuccess,Du snakker deres språk. Lederen nikker og kaller gjengen tilbake.
+living.holdup.resStreetPartialGold,De lar deg passere mot en liten ølskatt (-{gold}g).
+living.holdup.resStreetPartialSlap,Med tomme lommer dytter de deg bort og lar deg gå (-{fatigue} Utmattelse).
+living.holdup.resStreetFail,Lederen håner skrytet ditt — gjengen angriper!
+living.holdup.resStreetCrit,Fornærmelsen gjør gjengen rasende! De stormer deg (-{fatigue} Utmattelse).
+living.holdup.resIntimTriumph,"Skremt av din fremtoning flykter de og mister en stjålet pung (+{gold}g, +2 Ry)!"
+living.holdup.resIntimSuccess,"Lederen måler deg, spytter og beordrer retrett."
+living.holdup.resIntimPartial,{fled} feiginger flykter ut i natten! Bare lederen og kjernen blir igjen.
+living.holdup.resIntimFail,De ler deg opp i ansiktet og trekker stål!
+living.holdup.resIntimCrit,De gjennomskuer bløffen og slår først (-{fatigue} Utmattelse)!
+living.holdup.resBribeTriumph,Du pruter tollen ned til det halve (-{gold}g) og får deres merke ({hours}t Veikunnskap)!
+living.holdup.resBribeSuccess,De putter gullet i lommen (-{gold}g) og smelter inn i skyggene.
+living.holdup.resBribePartial,"De presser en større andel (-{gold}g), men lar utstyret ditt være."
+living.holdup.resBribeFail,"""Ikke nok gull for bryet vårt!"" Gjengen angriper!"
+living.holdup.resDuelTriumph,Gjengen trer tilbake for en 1-mot-1 duell — den overmodige lederen gir en åpning!
+living.holdup.resDuelSuccess,Lederen tar utfordringen og vinker gjengen tilbake til en 1-mot-1 duell!
+living.holdup.resDuelPartial,"De fleste holder seg unna, og etterlater kun lederen og {count} livvakter!"
+living.holdup.resDuelFail,"""Ære? Vi er strupeskjærere!"" Hele gjengen stormer!"
+living.holdup.resDuelCrit,De håner utfordringen og stormer alle på en gang (-{fatigue} Utmattelse)!
+living.holdup.resMagicTriumph,Din arkane eksplosjon sprer de overtroiske bandittene i panikk (+{gold}g)!
+living.holdup.resMagicSuccess,Blindet av magisk lys bryter gjengen sammen og flykter!
+living.holdup.resMagicPartial,Formelen din sprer {fled} banditter og svir resten!
+living.holdup.resMagicFail,"Formelen svir noen fiender, men gjengen stormer gjennom røyken!"
+living.holdup.resMagicCrit,Formelen svikter! Bandittene stormer deg (-{fatigue} Utmattelse).
+living.holdup.resEscapeTriumph,Du forsvinner i mørket og napper med deg en tung pung på vei ut (+{gold}g)!
+living.holdup.resEscapeSuccess,Du smetter forbi omringningen inn i skyggene (-{fatigue} Utmattelse).
+living.holdup.resEscapePartial,"Du bryter gjennom krattet med et streifslag (-{hp} Helse, -{fatigue} Utmattelse)."
+living.holdup.resEscapeFail,De kuttet av fluktruten din! Kjemp (-{fatigue} Utmattelse).
+living.holdup.cleared,Du beseiret {name} og bandittgjengen! (+2 Regionalt Ry)

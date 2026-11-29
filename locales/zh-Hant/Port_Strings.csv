@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"走私者暗礁"
 miniLoc.sunken_atoll_shrine.name,"沉沒環礁"
 miniLoc.abandoned_watch_fort.name,"殘破邊境堡壘"
 miniLoc.flooded_catacomb.name,"潮濕藏骨堂"
+living.holdup.titleHighway,大道匪首
+living.holdup.titleAlley,夜行幫頭目
+living.holdup.header,=== 伏擊：{name}（{title}，{count}名盜匪） ===
+living.holdup.greetRoadDay,「留下買路財！把錢袋掏空、全身扒光，否則血濺石板路！」
+living.holdup.greetRoadNight,「黑夜是我們的盟友，旅人。把每一枚金幣和身上所有裝備都扔下——立刻！」
+living.holdup.greetTownNight,「宵禁後走錯巷子了，朋友。留下金幣和身上的行頭，不然我們悄悄抹了你的脖子！」
+living.holdup.greetWildNight,「這裡離哨塔遠著呢，流浪者！脫下盔甲，把錢袋扔進土裡！」
+living.holdup.optSurrender,交出一切投降（失去全部金幣與穿戴裝備；保留任務物品）
+living.holdup.optFight,拔出武器與匪幫決一死戰！
+living.holdup.optStreetwise,用黑道規矩談判（Streetwise + Personality + Luck）
+living.holdup.optIntimidate,威懾逼退他們（Strength + 武器/Streetwise + 等級）
+living.holdup.optBribe,破財消災買路（{gold}金，Mercantile + Personality）
+living.holdup.optDuel,向頭目發起一對一決鬥（Etiquette / Long Blade + Personality）
+living.holdup.optMagic,釋放奧術閃光（{cost}法力，Destruction / Illusion）
+living.holdup.optEscape,衝入暗影脫身（Stealth / Running + Agility）
+living.holdup.resStripped,他們將你洗劫一空並消失在夜色中（-{gold}金，-{items}件穿戴裝備）。
+living.holdup.resPauper,見你身無長物，他們把你暴打一頓後揚長而去（-{hp}生命，-{fatigue}耐力）。
+living.holdup.resFight,盜匪們亮出刀刃逼近過來！
+living.holdup.resStreetTriumph,他們認出了你在黑道的名號，退下並分了你一份贓物（+{gold}金，+藥水，+2黑道聲望）！
+living.holdup.resStreetSuccess,你們談得投機。頭目點點頭，揮手召回手下。
+living.holdup.resStreetPartialGold,付了點酒錢後，他們放你通行（-{gold}金）。
+living.holdup.resStreetPartialSlap,見你口袋空空，他們推搡了你一把便放你走了（-{fatigue}耐力）。
+living.holdup.resStreetFail,頭目嗤笑你的虛張聲勢——匪幫發動攻擊！
+living.holdup.resStreetCrit,你的冒犯激怒了匪幫！他們一擁而上（-{fatigue}耐力）。
+living.holdup.resIntimTriumph,被你的氣勢嚇破膽，盜匪四散逃竄並掉下錢袋（+{gold}金，+2聲望）！
+living.holdup.resIntimSuccess,頭目打量著你，啐了一口，下令撤退。
+living.holdup.resIntimPartial,{fled}名膽小鬼逃入夜色！只剩頭目和死忠打手留下來戰鬥。
+living.holdup.resIntimFail,他們當面嘲笑並拔出兵刃！
+living.holdup.resIntimCrit,你的虛張聲勢被看穿，對方搶先出手（-{fatigue}耐力）！
+living.holdup.resBribeTriumph,你把買路錢砍掉一半（-{gold}金），還拿到了他們的通行暗記（{hours}小時道路情報）！
+living.holdup.resBribeSuccess,他們收起金幣（-{gold}金），隱入陰影之中。
+living.holdup.resBribePartial,他們榨取了更多金幣（-{gold}金），但沒動你的裝備。
+living.holdup.resBribeFail,「這點錢不夠我們費事的！」匪幫發動攻擊！
+living.holdup.resDuelTriumph,匪幫退開留出單挑場地——自負的頭目露出了破綻！
+living.holdup.resDuelSuccess,頭目接受挑戰，示意手下退後進行一對一決鬥！
+living.holdup.resDuelPartial,大多數匪徒退開，只剩頭目和{count}名護衛！
+living.holdup.resDuelFail,「榮耀？我們是割喉匪！」整個匪幫一擁而上！
+living.holdup.resDuelCrit,他們嘲笑你的決鬥請求，同時撲了上來（-{fatigue}耐力）！
+living.holdup.resMagicTriumph,你的奧術轟擊嚇壞了迷信的盜匪，他們丟下財物逃跑（+{gold}金）！
+living.holdup.resMagicSuccess,被詭秘強光致盲，匪幫潰散逃竄！
+living.holdup.resMagicPartial,法術驅散了{fled}名盜匪，並灼傷了其餘敵人！
+living.holdup.resMagicFail,法術灼傷了幾名敵人，但匪幫衝破煙霧殺來！
+living.holdup.resMagicCrit,法術啞火了！盜匪撲向你（-{fatigue}耐力）。
+living.holdup.resEscapeTriumph,你隱入黑暗，順手摸走一個沉甸甸的錢袋（+{gold}金）！
+living.holdup.resEscapeSuccess,你滑出包圍圈，消失在陰影中（-{fatigue}耐力）。
+living.holdup.resEscapePartial,你衝破灌木叢脫身，挨了一記擦傷（-{hp}生命，-{fatigue}耐力）。
+living.holdup.resEscapeFail,退路被切斷了！迎戰吧（-{fatigue}耐力）。
+living.holdup.cleared,你擊敗了{name}及其盜匪團夥！（+2地區聲望）

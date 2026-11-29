@@ -39,6 +39,7 @@ class LivingDirectorState {
       checkpoints: { passesByRegion: {} },
       crisisQuests: {},
       undeadHorde: { lastHordeMinute: 0 },
+      holdup: { lastHoldupMinute: -999999 },
     };
   }
 
@@ -54,6 +55,7 @@ class LivingDirectorState {
     this.subsystems.checkpoints = { passesByRegion: {} };
     this.subsystems.crisisQuests = {};
     this.subsystems.undeadHorde = { lastHordeMinute: 0 };
+    this.subsystems.holdup = { lastHoldupMinute: -999999 };
     restoreLocationEventCooldownsSnapshot(null);
     restoreSettlementProsperitySnapshot(null);
   }
@@ -111,6 +113,7 @@ export function newLivingSaveData() {
       checkpoints: { passesByRegion: {} },
       crisisQuests: {},
       undeadHorde: { lastHordeMinute: 0 },
+      holdup: { lastHoldupMinute: -999999 },
     },
   };
 }
@@ -173,6 +176,11 @@ export function getLivingSaveData() {
         lastHordeMinute: Number.isFinite(Number(_state.subsystems.undeadHorde?.lastHordeMinute))
           ? Number(_state.subsystems.undeadHorde?.lastHordeMinute)
           : 0,
+      },
+      holdup: {
+        lastHoldupMinute: Number.isFinite(Number(_state.subsystems.holdup?.lastHoldupMinute))
+          ? Number(_state.subsystems.holdup?.lastHoldupMinute)
+          : -999999,
       },
       locationCooldowns: getLocationEventCooldownsSnapshot(),
       settlementProsperity: getSettlementProsperitySnapshot(),
@@ -288,6 +296,13 @@ export function restoreLivingSaveData(data) {
             : 0,
         };
       }
+      if (data.subsystems.holdup && typeof data.subsystems.holdup === 'object') {
+        _state.subsystems.holdup = {
+          lastHoldupMinute: Number.isFinite(Number(data.subsystems.holdup.lastHoldupMinute))
+            ? Number(data.subsystems.holdup.lastHoldupMinute)
+            : -999999,
+        };
+      }
       if (data.subsystems.locationCooldowns && typeof data.subsystems.locationCooldowns === 'object') {
         restoreLocationEventCooldownsSnapshot(data.subsystems.locationCooldowns);
       }
@@ -367,6 +382,25 @@ export function setLastUndeadHordeMinute(minutes) {
     _state.subsystems.undeadHorde = { lastHordeMinute: 0 };
   }
   _state.subsystems.undeadHorde.lastHordeMinute = Number.isFinite(minutes) ? minutes : 0;
+}
+
+/**
+ * Returns the world-minute timestamp of the last Bandit Holdup encounter.
+ * @returns {number}
+ */
+export function getLastBanditHoldupMinute() {
+  return Number(_state.subsystems.holdup?.lastHoldupMinute ?? -999999);
+}
+
+/**
+ * Records the world-minute timestamp of the latest Bandit Holdup encounter.
+ * @param {number} minutes
+ */
+export function setLastBanditHoldupMinute(minutes) {
+  if (!_state.subsystems.holdup) {
+    _state.subsystems.holdup = { lastHoldupMinute: -999999 };
+  }
+  _state.subsystems.holdup.lastHoldupMinute = Number.isFinite(minutes) ? minutes : -999999;
 }
 
 /**

@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Salakuljettajien riutta"
 miniLoc.sunken_atoll_shrine.name,"Uponnut atolli"
 miniLoc.abandoned_watch_fort.name,"Raunioitunut rajalinnake"
 miniLoc.flooded_catacomb.name,"Kostea luukammio"
+living.holdup.titleHighway,Maantierosvojen kapteeni
+living.holdup.titleAlley,Yösyndikaatin pomo
+living.holdup.header,"=== VÄIJYTYS: {name} ({title}, {count} rosvoa) ==="
+living.holdup.greetRoadDay,"""Rahat tai henki! Tyhjennä kukkaro ja riisu kaikki päältäsi, tai vuodat kuiviin kadulle!"""
+living.holdup.greetRoadNight,"""Pimeys on liittolaisemme, kulkija. Pudota jokainen kolikko ja kaikki varusteesi — nyt!"""
+living.holdup.greetTownNight,"""Väärä kuja ulkonaliikkumiskiellon jälkeen, ystävä. Jätä kultasi ja kaikki päälläsi oleva, tai viillämme sinut hiljaa!"""
+living.holdup.greetWildNight,"""Kaukana vartiotorneista, kulkija! Riisu haarniskasi ja heitä kukkarosi pölyyn!"""
+living.holdup.optSurrender,Antaudu ja luovuta kaikki (menetät kaiken kullan ja päällä olevat varusteet; tehtäväesineet säilyvät)
+living.holdup.optFight,Vedä terä esiin ja taistele joukkoa vastaan!
+living.holdup.optStreetwise,Puhu alamaailman kieltä (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Uhkailulla perääntymään (Strength + Ase/Streetwise + Taso)
+living.holdup.optBribe,"Lahjo osuudella ({gold} k, Mercantile + Personality)"
+living.holdup.optDuel,Haasta johtaja 1-vs-1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Vapauta maaginen välähdys ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Syöksy varjoihin (Stealth / Running + Agility)
+living.holdup.resStripped,"He riisuvat sinut alasti ja katoavat pimeyteen (-{gold} k, -{items} varustetta)."
+living.holdup.resPauper,"Koska varastettavaa ei ole, he pieksevät sinut ja lähtevät (-{hp} HP, -{fatigue} Kunto)."
+living.holdup.resFight,Rosvot paljastavat teränsä ja sulkevat kehän!
+living.holdup.resStreetTriumph,"He tunnistavat maineesi alamaailmassa, perääntyvät ja jakavat saaliin (+{gold} k, +Juoma, +2 Alamaailma-maine)!"
+living.holdup.resStreetSuccess,Puhut heidän kieltään. Johtaja nyökkää ja kutsuu joukon pois.
+living.holdup.resStreetPartialGold,He päästävät sinut pientä olutmaksua vastaan (-{gold} k).
+living.holdup.resStreetPartialSlap,Taskut tyhjinä he tönäisevät sinua ja päästävät menemään (-{fatigue} Kunto).
+living.holdup.resStreetFail,Johtaja nauraa uhittelullesi — joukko hyökkää!
+living.holdup.resStreetCrit,Loukkauksesi raivostuttaa joukon! He ryntäävät kimppuusi (-{fatigue} Kunto).
+living.holdup.resIntimTriumph,"Kauhistuneina olemuksestasi rosvot pakenevat pudottaen kukkaron (+{gold} k, +2 Maine)!"
+living.holdup.resIntimSuccess,"Johtaja mittailee sinua, sylkäisee ja käskee perääntymään."
+living.holdup.resIntimPartial,{fled} pelkuria pakenee yöhön! Vain johtaja ja kovimmat roistot jäävät.
+living.holdup.resIntimFail,He nauravat päin naamaa ja vetävät aseet!
+living.holdup.resIntimCrit,He näkevät bluffisi läpi ja iskevät ensin (-{fatigue} Kunto)!
+living.holdup.resBribeTriumph,Tingit lunnaat puoleen (-{gold} k) ja saat heidän merkkinsä ({hours}h Tietieto)!
+living.holdup.resBribeSuccess,He pistävät kultasi taskuun (-{gold} k) ja katoavat varjoihin.
+living.holdup.resBribePartial,"He puristavat suuremman osuuden (-{gold} k), mutta jättävät varusteesi rauhaan."
+living.holdup.resBribeFail,"""Ei tarpeeksi kultaa vaivastamme!"" Joukko hyökkää!"
+living.holdup.resDuelTriumph,Joukko väistyy 1-vs-1-kaksintaistelua varten — ylimielinen johtaja jättää aukon!
+living.holdup.resDuelSuccess,Johtaja hyväksyy haasteen ja viittoo joukon syrjään 1-vs-1-taisteluun!
+living.holdup.resDuelPartial,"Suurin osa väistyy, jättäen vain johtajan ja {count} henkivartijaa!"
+living.holdup.resDuelFail,"""Kunniaa? Olemme kurkunleikkaajia!"" Koko joukko ryntää!"
+living.holdup.resDuelCrit,He pilkkaavat haastettasi ja hyökkäävät yhdessä (-{fatigue} Kunto)!
+living.holdup.resMagicTriumph,Maaginen räjähdyksesi hajottaa taikauskoiset rosvot pakoon (+{gold} k)!
+living.holdup.resMagicSuccess,"Outo valo sokaisee joukon, joka hajoaa ja pakenee!"
+living.holdup.resMagicPartial,Loitsusi hajottaa {fled} rosvoa ja polttaa loput!
+living.holdup.resMagicFail,"Loitsusi kärventää muutamaa, mutta joukko ryntää savun läpi!"
+living.holdup.resMagicCrit,Loitsusi epäonnistuu! Rosvot ryntäävät kimppuusi (-{fatigue} Kunto).
+living.holdup.resEscapeTriumph,Katoat pimeyteen ja nappaat painavan kukkaron mennessäsi (+{gold} k)!
+living.holdup.resEscapeSuccess,Livahdat saartorenkaan läpi varjoihin (-{fatigue} Kunto).
+living.holdup.resEscapePartial,"Murtaudut pensaikon läpi saaden hipaisuiskun (-{hp} HP, -{fatigue} Kunto)."
+living.holdup.resEscapeFail,He katkaisivat pakotiesi! Taistele (-{fatigue} Kunto).
+living.holdup.cleared,Voitit {name}:n ja hänen rosvojoukkonsa! (+2 Aluemaine)

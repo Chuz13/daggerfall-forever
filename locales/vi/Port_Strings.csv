@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Rạn san hô buôn lậu"
 miniLoc.sunken_atoll_shrine.name,"Đảo san hô chìm"
 miniLoc.abandoned_watch_fort.name,"Pháo đài biên giới đổ nát"
 miniLoc.flooded_catacomb.name,"Hầm hài cốt ẩm ướt"
+living.holdup.titleHighway,Thủ lĩnh đường cái
+living.holdup.titleAlley,Trùm băng đêm
+living.holdup.header,"=== PHỤC KÍCH: {name} ({title}, {count} tên cướp) ==="
+living.holdup.greetRoadDay,"""Tiền hay mạng! Dốc sạch túi và lột hết đồ trên người ra, nếu không sẽ đổ máu trên đường!"""
+living.holdup.greetRoadNight,"""Bóng tối là đồng minh của ta, lữ khách. Bỏ lại từng đồng xu và mọi thứ đang mặc — ngay!"""
+living.holdup.greetTownNight,"""Nhầm hẻm sau giờ giới nghiêm rồi bạn. Để lại vàng và đồ trên người, hoặc bọn ta xử gọn!"""
+living.holdup.greetWildNight,"""Cách xa mọi tháp canh rồi, kẻ lang thang! Cởi giáp và ném túi tiền xuống đất!"""
+living.holdup.optSurrender,Đầu hàng và giao nộp hết (mất toàn bộ vàng và đồ đang mặc; giữ vật phẩm nhiệm vụ)
+living.holdup.optFight,Rút vũ khí chiến đấu với cả băng!
+living.holdup.optStreetwise,Nói chuyện kiểu giang hồ (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Đe dọa buộc chúng rút lui (Strength + Vũ khí/Streetwise + Cấp)
+living.holdup.optBribe,"Hối lộ một phần ({gold}v, Mercantile + Personality)"
+living.holdup.optDuel,Thách đấu thủ lĩnh 1 chọi 1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Phóng tia chớp phép thuật ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Lẩn vào bóng tối (Stealth / Running + Agility)
+living.holdup.resStripped,"Chúng lột sạch đồ của bạn rồi biến mất vào bóng đêm (-{gold}v, -{items} món đang mặc)."
+living.holdup.resPauper,"Không có gì để cướp, chúng đánh bạn nhừ tử rồi bỏ đi (-{hp} Máu, -{fatigue} Thể lực)."
+living.holdup.resFight,Lũ cướp rút đao và áp sát!
+living.holdup.resStreetTriumph,"Chúng nể uy danh giang hồ của bạn, rút lui và chia phần (+{gold}v, +Thuốc, +2 Danh tiếng Ngầm)!"
+living.holdup.resStreetSuccess,Bạn nói đúng ngôn ngữ của chúng. Thủ lĩnh gật đầu gọi cả băng rút.
+living.holdup.resStreetPartialGold,Chúng cho bạn qua sau khi lấy ít tiền uống rượu (-{gold}v).
+living.holdup.resStreetPartialSlap,"Túi rỗng tuếch, chúng đẩy bạn ra rồi cho đi (-{fatigue} Thể lực)."
+living.holdup.resStreetFail,Thủ lĩnh cười nhạo lời khoác lác — cả băng tấn công!
+living.holdup.resStreetCrit,Lời xúc phạm khiến cả băng nổi điên! Chúng lao vào (-{fatigue} Thể lực).
+living.holdup.resIntimTriumph,"Khiếp sợ trước uy thế của bạn, chúng bỏ chạy và làm rơi túi tiền (+{gold}v, +2 Danh tiếng)!"
+living.holdup.resIntimSuccess,"Thủ lĩnh đánh giá bạn, nhổ nước bọt rồi ra lệnh rút lui."
+living.holdup.resIntimPartial,{fled} kẻ hèn nhát bỏ chạy vào màn đêm! Chỉ còn thủ lĩnh và đám tay chân cứng.
+living.holdup.resIntimFail,Chúng cười vào mặt bạn và rút kiếm!
+living.holdup.resIntimCrit,Chúng nhìn thấu đòn gió và ra tay trước (-{fatigue} Thể lực)!
+living.holdup.resBribeTriumph,Bạn mặc cả giảm nửa tiền chuộc (-{gold}v) và nhận dấu hiệu bảo kê ({hours}g Tin Đường)!
+living.holdup.resBribeSuccess,Chúng bỏ túi số vàng (-{gold}v) rồi biến vào bóng tối.
+living.holdup.resBribePartial,"Chúng vòi phần lớn hơn (-{gold}v), nhưng không đụng đến trang bị của bạn."
+living.holdup.resBribeFail,"""Không đủ vàng cho công sức của bọn ta!"" Cả băng tấn công!"
+living.holdup.resDuelTriumph,Cả băng lùi lại cho trận đấu 1-1 — tên thủ lĩnh tự phụ để lộ sơ hở!
+living.holdup.resDuelSuccess,Thủ lĩnh nhận lời thách đấu và ra hiệu cho đàn em lùi lại đấu 1-1!
+living.holdup.resDuelPartial,"Phần lớn lùi lại, chỉ còn thủ lĩnh và {count} vệ sĩ!"
+living.holdup.resDuelFail,"""Danh dự? Bọn ta là đồ tể!"" Cả băng lao lên!"
+living.holdup.resDuelCrit,Chúng chế nhạo lời thách đấu và xông lên cùng lúc (-{fatigue} Thể lực)!
+living.holdup.resMagicTriumph,Vụ nổ phép thuật làm lũ cướp mê tín hoảng loạn bỏ chạy (+{gold}v)!
+living.holdup.resMagicSuccess,"Bị ánh sáng ma thuật làm lóa mắt, cả băng tan rã bỏ chạy!"
+living.holdup.resMagicPartial,Phép thuật đánh tan {fled} tên và làm bỏng số còn lại!
+living.holdup.resMagicFail,"Phép thuật chỉ làm sém vài tên, cả băng vẫn xông qua làn khói!"
+living.holdup.resMagicCrit,Phép thuật thất bại! Lũ cướp lao vào (-{fatigue} Thể lực).
+living.holdup.resEscapeTriumph,Bạn biến mất vào bóng tối và cuỗm một túi tiền nặng trên đường thoát (+{gold}v)!
+living.holdup.resEscapeSuccess,Bạn lách khỏi vòng vây vào bóng tối (-{fatigue} Thể lực).
+living.holdup.resEscapePartial,"Bạn phá vây qua bụi rậm, bị sượt một đòn (-{hp} Máu, -{fatigue} Thể lực)."
+living.holdup.resEscapeFail,Chúng chặn đường thoát của bạn rồi! Chiến đấu thôi (-{fatigue} Thể lực).
+living.holdup.cleared,Bạn đã đánh bại {name} và băng cướp! (+2 Danh tiếng vùng)

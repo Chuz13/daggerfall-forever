@@ -162,7 +162,12 @@ import {
   setAdventurerLevel,
   setAdventurerTrait,
 } from './adventurerSim.js';
-import { getLastUndeadHordeMinute, setLastUndeadHordeMinute } from './livingDirector.js';
+import {
+  getLastUndeadHordeMinute,
+  setLastUndeadHordeMinute,
+  getLastBanditHoldupMinute,
+  setLastBanditHoldupMinute,
+} from './livingDirector.js';
 import { hasReadGrimoire } from '../necromancy/necroGrimoire.js';
 import { isAnyLich } from '../necromancy/lichdomStatus.js';
 import { addNecroTaint } from '../necromancy/necroTaint.js';
@@ -187,6 +192,25 @@ import {
   composeNemesisMinions,
   composeWarSquadRoles,
 } from './tacticalPacks.js';
+import {
+  HOLDUP_CONTEXT,
+  HOLDUP_OUTCOME,
+  computeBanditHoldupCounts,
+  shouldTriggerBanditHoldup,
+  buildBanditHoldupLeaderSpec,
+  buildBanditHoldupRoster,
+  buildBanditLeaderLoot,
+  computeHoldupBribeGold,
+  pickHoldupDynamicOption,
+  resolveHoldupSurrender,
+  resolveHoldupFight,
+  resolveHoldupStreetwise,
+  resolveHoldupIntimidate,
+  resolveHoldupBribe,
+  resolveHoldupDuel,
+  resolveHoldupMagic,
+  resolveHoldupEscape,
+} from './banditHoldup.js';
 
 export { LIVING_WORDS };
 
@@ -291,6 +315,7 @@ export const CLASS_TO_MOBILE_TYPE = Object.freeze({
 export const LIVING_SITE_KINDS = Object.freeze({
   CHECKPOINT: 'CHECKPOINT',
   BANDIT_CAMP: 'BANDIT_CAMP',
+  BANDIT_HOLDUP: 'BANDIT_HOLDUP',
   TRAVELER_REST: 'TRAVELER_REST',
   QUARANTINE_TENT: 'QUARANTINE_TENT',
   PLEA_ENCOUNTER: 'PLEA_ENCOUNTER',
@@ -1024,6 +1049,8 @@ export function buildLivingSiteBlueprint({
   plea: passedPlea = null,
   forcedPleaType = null,
   forcedSituation = null,
+  inTown = false,
+  holdupContext = null,
 }) {
   const playerLevel = Math.max(1, Number(playerEntity?.level ?? 1));
   const h0 = typeof heightAt === 'function' ? heightAt(centerX, centerZ) : 0;
@@ -1171,6 +1198,96 @@ export function buildLivingSiteBlueprint({
         eliteChance: 0.1,
       });
     }
+  } else if (kind === LIVING_SITE_KINDS.BANDIT_HOLDUP) {
+    const tod = ((skyMin % 1440) + 1440) % 1440;
+    const isNight = tod < 360 || tod > 1080;
+    const resolvedContext =
+      holdupContext ??
+      (inTown
+        ? HOLDUP_CONTEXT.TOWN_NIGHT
+        : onRoad
+          ? (isNight ? HOLDUP_CONTEXT.ROAD_NIGHT : HOLDUP_CONTEXT.ROAD_DAY)
+          : HOLDUP_CONTEXT.WILD_NIGHT);
+    const scale = getLivingEncounterScale();
+    const counts = computeBanditHoldupCounts({ scale, inTown: Boolean(inTown) });
+    const leader = buildBanditHoldupLeaderSpec({ playerLevel, inTown: Boolean(inTown), rng });
+    const subRoster = buildBanditHoldupRoster({
+      subordinateCount: counts.subordinateCount,
+      playerLevel,
+      inTown: Boolean(inTown),
+    });
+
+    if (!inTown) {
+      meshes.push({
+        modelId: LIVING_MODELS.CRATES,
+        feet: [centerX - 2.6, snapY(centerX - 2.6, centerZ + 1.8), centerZ + 1.8],
+        yawDeg: 25,
+      });
+      if (isNight) {
+        flats.push({
+          ...LIVING_FLATS.LANTERN,
+          feet: [centerX + 2.0, snapY(centerX + 2.0, centerZ + 1.4), centerZ + 1.4],
+        });
+      }
+    }
+
+    actors.push({
+      mobileType: leader.mobileType,
+      className: leader.className,
+      name: leader.name,
+      level: leader.level,
+      hpMult: leader.hpMult,
+      damageMult: leader.damageMult,
+      eliteFoe: true,
+      forcedBossTraits: leader.forcedBossTraits,
+      feet: [centerX, y0, centerZ],
+      yaw: Math.PI,
+      allied: false,
+      hostile: false,
+      role: 'holdup_leader',
+      team: 'Criminals',
+      suppressInfighting: true,
+      skirmishLeader: true,
+      allowThreatScaling: true,
+    });
+
+    for (let i = 0; i < subRoster.length; i++) {
+      const sub = subRoster[i];
+      const rank = Math.floor(i / 6);
+      const inRank = i % 6;
+      const rankTotal = Math.min(6, subRoster.length - rank * 6);
+      const spread = Math.PI * 1.15;
+      const angle =
+        rankTotal > 1 ? -spread * 0.5 + (inRank / (rankTotal - 1)) * spread : 0;
+      const dist = 2.2 + rank * 1.5 + (i % 2 === 0 ? 0.2 : -0.2);
+      const bx = centerX + Math.sin(angle) * dist;
+      const bz = centerZ + Math.cos(angle) * dist;
+      actors.push({
+        mobileType: sub.mobileType,
+        name: sub.name,
+        level: Math.max(1, playerLevel),
+        feet: [bx, snapY(bx, bz, 0), bz],
+        yaw: Math.PI,
+        allied: false,
+        hostile: false,
+        role: 'holdup_minion',
+        team: 'Criminals',
+        suppressInfighting: true,
+        allowThreatScaling: true,
+        allowEliteRoll: true,
+        eliteChance: 0.08,
+      });
+    }
+
+    meta = {
+      ...meta,
+      leader,
+      totalCount: counts.total,
+      subordinateCount: counts.subordinateCount,
+      inTown: Boolean(inTown),
+      context: resolvedContext,
+      isNight,
+    };
   } else if (kind === LIVING_SITE_KINDS.TRAVELER_REST) {
     const pleaCheck = evaluatePleaEncounter({ regionIndex, nowMinutes, playerEntity, rng: () => 0.05 });
     meta = { ...meta, plea: pleaCheck.plea };
@@ -3115,6 +3232,244 @@ export function createLivingSceneHost(deps) {
         lines: promptLines,
         options,
       });
+    } else if (s.kind === LIVING_SITE_KINDS.BANDIT_HOLDUP) {
+      deps.playSound?.(LIVING_SOUNDS.HALT);
+      const leader = s.blueprint.meta?.leader ?? { name: 'Vorn', level: 3, titleKind: 'highwayCaptain' };
+      const ctx = s.blueprint.meta?.context ?? HOLDUP_CONTEXT.ROAD_DAY;
+      const totalCount = Number(s.blueprint.meta?.totalCount ?? 5);
+      const titleText =
+        leader.titleKind === 'alleyBoss'
+          ? LIVING_WORDS.holdupTitleAlley()
+          : LIVING_WORDS.holdupTitleHighway();
+      const greetText =
+        ctx === HOLDUP_CONTEXT.TOWN_NIGHT
+          ? LIVING_WORDS.holdupGreetTownNight()
+          : ctx === HOLDUP_CONTEXT.ROAD_NIGHT
+            ? LIVING_WORDS.holdupGreetRoadNight()
+            : ctx === HOLDUP_CONTEXT.WILD_NIGHT
+              ? LIVING_WORDS.holdupGreetWildNight()
+              : LIVING_WORDS.holdupGreetRoadDay();
+      const bribeGold = computeHoldupBribeGold(player, leader.level);
+      const dynOpt = pickHoldupDynamicOption(player);
+
+      const scaleFoeHp = (f, ratio) => {
+        if (!f?.entity || !(ratio > 0 && ratio < 1)) return;
+        if (Number.isFinite(f.entity.currentHealth)) {
+          f.entity.currentHealth = Math.max(1, Math.floor(f.entity.currentHealth * ratio));
+        }
+        if (Number.isFinite(f.entity.health)) {
+          f.entity.health = Math.max(1, Math.floor(f.entity.health * ratio));
+        }
+      };
+
+      const applyHoldupOutcome = (res, messageLines) => {
+        const minions = s.foes.filter((f) => f?.livingRole === 'holdup_minion');
+        const leaderRec = s.foes.find((f) => f?.livingRole === 'holdup_leader') ?? null;
+
+        let fledCount = 0;
+        if (res.keepSubordinates != null) {
+          const toRemove = minions.slice(Math.max(0, res.keepSubordinates));
+          for (const f of toRemove) {
+            if (deps.inPool(f)) {
+              deps.remove(f);
+              fledCount++;
+            }
+          }
+        } else if (res.removeSubordinateRatio > 0) {
+          const dropN = Math.max(1, Math.floor(minions.length * res.removeSubordinateRatio));
+          for (const f of minions.slice(0, dropN)) {
+            if (deps.inPool(f)) {
+              deps.remove(f);
+              fledCount++;
+            }
+          }
+        }
+
+        if (leaderRec && res.leaderHpRatio < 1) {
+          scaleFoeHp(leaderRec, res.leaderHpRatio);
+        }
+        if (res.foeHpRatio < 1) {
+          const remaining = s.foes.filter((f) => deps.inPool(f));
+          const targets = res.scorchedCount > 0 ? remaining.slice(0, res.scorchedCount) : remaining;
+          for (const f of targets) {
+            scaleFoeHp(f, res.foeHpRatio);
+          }
+        }
+
+        if (res.goldDelta !== 0) {
+          deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
+        }
+
+        for (const line of messageLines(fledCount)) {
+          if (line) deps.say(line, 6);
+        }
+
+        if (res.startHostile) {
+          deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);
+          setSiteHostile(s, true);
+        } else if (res.releaseSite) {
+          releaseSite();
+        }
+      };
+
+      const outcomeText = (res, fledCount) => {
+        const g = Math.abs(res.goldDelta || 0);
+        switch (res.outcome) {
+          case HOLDUP_OUTCOME.SURRENDERED_STRIPPED:
+            return [LIVING_WORDS.holdupResStripped(g, res.itemsStripped ?? 0)];
+          case HOLDUP_OUTCOME.SURRENDERED_PAUPER_BEATEN:
+            return [LIVING_WORDS.holdupResPauper(res.hpLost, res.fatigueLost)];
+          case HOLDUP_OUTCOME.PEACE_REWARDED:
+            return [LIVING_WORDS.holdupResStreetTriumph(g)];
+          case HOLDUP_OUTCOME.PEACE_RELEASED:
+            return [LIVING_WORDS.holdupResStreetSuccess()];
+          case HOLDUP_OUTCOME.PEACE_TOLL_PAID:
+            return [
+              g > 0
+                ? LIVING_WORDS.holdupResStreetPartialGold(g)
+                : LIVING_WORDS.holdupResStreetPartialSlap(res.fatigueLost),
+            ];
+          case HOLDUP_OUTCOME.INTIMIDATED_LOOT:
+            return [LIVING_WORDS.holdupResIntimTriumph(g)];
+          case HOLDUP_OUTCOME.INTIMIDATED_FLED:
+            return [LIVING_WORDS.holdupResIntimSuccess()];
+          case HOLDUP_OUTCOME.FIGHT_REDUCED:
+            return [LIVING_WORDS.holdupResIntimPartial(fledCount)];
+          case HOLDUP_OUTCOME.BRIBE_TRIUMPH:
+            return [LIVING_WORDS.holdupResBribeTriumph(g, res.roadIntelHours || 12)];
+          case HOLDUP_OUTCOME.BRIBE_PAID:
+            return [LIVING_WORDS.holdupResBribeSuccess(g)];
+          case HOLDUP_OUTCOME.BRIBE_HEAVY:
+            return [LIVING_WORDS.holdupResBribePartial(g)];
+          case HOLDUP_OUTCOME.FIGHT_DUEL_1V1:
+            return [
+              res.leaderHpRatio < 1
+                ? LIVING_WORDS.holdupResDuelTriumph()
+                : LIVING_WORDS.holdupResDuelSuccess(),
+            ];
+          case HOLDUP_OUTCOME.FIGHT_DUEL_BODYGUARDS:
+            return [LIVING_WORDS.holdupResDuelPartial(Math.max(0, (res.keepSubordinates ?? 2)))];
+          case HOLDUP_OUTCOME.MAGIC_FLED_LOOT:
+            return [LIVING_WORDS.holdupResMagicTriumph(g)];
+          case HOLDUP_OUTCOME.MAGIC_FLED:
+            return [LIVING_WORDS.holdupResMagicSuccess()];
+          case HOLDUP_OUTCOME.MAGIC_HALF_SCORCHED:
+            return [LIVING_WORDS.holdupResMagicPartial(fledCount)];
+          case HOLDUP_OUTCOME.ESCAPED_PICKPOCKET:
+            return [LIVING_WORDS.holdupResEscapeTriumph(g)];
+          case HOLDUP_OUTCOME.ESCAPED:
+            return [LIVING_WORDS.holdupResEscapeSuccess(res.fatigueLost)];
+          case HOLDUP_OUTCOME.ESCAPED_SCRAPED:
+            return [LIVING_WORDS.holdupResEscapePartial(res.hpLost, res.fatigueLost)];
+          case HOLDUP_OUTCOME.FIGHT_ENRAGED:
+            return [LIVING_WORDS.holdupResStreetCrit(res.fatigueLost)];
+          default:
+            return [LIVING_WORDS.holdupResFight()];
+        }
+      };
+
+      deps.openChoice({
+        lines: [
+          LIVING_WORDS.holdupHeader(leader.name, titleText, totalCount),
+          greetText,
+        ],
+        options: [
+          {
+            code: 'Digit1',
+            label: `1. ${LIVING_WORDS.holdupOptSurrender()}`,
+            action: () => {
+              const res = resolveHoldupSurrender({ playerEntity: player });
+              applyHoldupOutcome(res, (fled) => outcomeText(res, fled));
+            },
+          },
+          {
+            code: 'Digit2',
+            label: `2. ${LIVING_WORDS.holdupOptFight()}`,
+            action: () => {
+              const res = resolveHoldupFight();
+              applyHoldupOutcome(res, () => [LIVING_WORDS.holdupResFight()]);
+            },
+          },
+          {
+            code: 'Digit3',
+            label: `3. ${LIVING_WORDS.holdupOptStreetwise()}`,
+            action: () => {
+              const res = resolveHoldupStreetwise({ playerEntity: player, leader, regionIndex: regIdx, rng });
+              applyHoldupOutcome(res, (fled) =>
+                res.outcome === HOLDUP_OUTCOME.FIGHT_FULL
+                  ? [LIVING_WORDS.holdupResStreetFail()]
+                  : outcomeText(res, fled),
+              );
+            },
+          },
+          {
+            code: 'Digit4',
+            label: `4. ${LIVING_WORDS.holdupOptIntimidate()}`,
+            action: () => {
+              const res = resolveHoldupIntimidate({ playerEntity: player, leader, regionIndex: regIdx, rng });
+              applyHoldupOutcome(res, (fled) => {
+                if (res.outcome === HOLDUP_OUTCOME.FIGHT_FULL) return [LIVING_WORDS.holdupResIntimFail()];
+                if (res.outcome === HOLDUP_OUTCOME.FIGHT_ENRAGED) return [LIVING_WORDS.holdupResIntimCrit(res.fatigueLost)];
+                return outcomeText(res, fled);
+              });
+            },
+          },
+          {
+            code: 'Digit5',
+            label: `5. ${LIVING_WORDS.holdupOptBribe(bribeGold)}`,
+            action: () => {
+              const res = resolveHoldupBribe({
+                playerEntity: player,
+                leader,
+                regionIndex: regIdx,
+                nowMinutes: deps.clock(),
+                rng,
+              });
+              applyHoldupOutcome(res, (fled) =>
+                res.outcome === HOLDUP_OUTCOME.FIGHT_FULL
+                  ? [LIVING_WORDS.holdupResBribeFail()]
+                  : outcomeText(res, fled),
+              );
+            },
+          },
+          {
+            code: 'Digit6',
+            label: `6. ${LIVING_WORDS.holdupOptDuel()}`,
+            action: () => {
+              const res = resolveHoldupDuel({ playerEntity: player, leader, regionIndex: regIdx, rng });
+              applyHoldupOutcome(res, (fled) => {
+                if (res.outcome === HOLDUP_OUTCOME.FIGHT_FULL) return [LIVING_WORDS.holdupResDuelFail()];
+                if (res.outcome === HOLDUP_OUTCOME.FIGHT_ENRAGED) return [LIVING_WORDS.holdupResDuelCrit(res.fatigueLost)];
+                return outcomeText(res, fled);
+              });
+            },
+          },
+          {
+            code: 'Digit7',
+            label:
+              dynOpt.kind === 'magic'
+                ? `7. ${LIVING_WORDS.holdupOptMagic(dynOpt.magickaCost)}`
+                : `7. ${LIVING_WORDS.holdupOptEscape()}`,
+            action: () => {
+              if (dynOpt.kind === 'magic') {
+                const res = resolveHoldupMagic({ playerEntity: player, leader, regionIndex: regIdx, rng });
+                applyHoldupOutcome(res, (fled) => {
+                  if (res.outcome === HOLDUP_OUTCOME.FIGHT_FULL) return [LIVING_WORDS.holdupResMagicFail()];
+                  if (res.outcome === HOLDUP_OUTCOME.FIGHT_ENRAGED) return [LIVING_WORDS.holdupResMagicCrit(res.fatigueLost)];
+                  return outcomeText(res, fled);
+                });
+              } else {
+                const res = resolveHoldupEscape({ playerEntity: player, leader, regionIndex: regIdx, rng });
+                applyHoldupOutcome(res, (fled) =>
+                  res.outcome === HOLDUP_OUTCOME.FIGHT_ENRAGED
+                    ? [LIVING_WORDS.holdupResEscapeFail(res.fatigueLost)]
+                    : outcomeText(res, fled),
+                );
+              }
+            },
+          },
+        ],
+      });
     } else if (s.kind === LIVING_SITE_KINDS.NEMESIS_AMBUSH) {
       deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);
       const nemesis = s.blueprint.meta?.nemesis;
@@ -4469,6 +4824,40 @@ export function createLivingSceneHost(deps) {
               rec._nemesisRecord = nem;
               equipAdventurerEntity(rec.entity, nem, deps.playerEntity()?.level || 1, rng, { replace: true });
             }
+          } else if (a.role === 'holdup_leader') {
+            rec.lootDropped = false;
+            rec._suppressLoot = false;
+            if (rec.entity) {
+              delete rec.entity.lootCap;
+              const pLvl = deps.playerEntity()?.level || 1;
+              equipAdventurerEntity(
+                rec.entity,
+                { name: a.name, className: a.className ?? 'Rogue', level: a.level },
+                pLvl,
+                rng,
+                { replace: true },
+              );
+              const bonusLoot = buildBanditLeaderLoot({
+                playerLevel: pLvl,
+                scale: getLivingEncounterScale(),
+                rng,
+              });
+              if (!Array.isArray(rec.entity.items)) rec.entity.items = [];
+              for (const item of bonusLoot) {
+                addItem(rec.entity.items, item, 'back');
+              }
+            }
+          } else if (a.role === 'holdup_minion' && blueprint.meta?.inTown) {
+            const urbanLoot = LivingTamrielConfig.urbanLootMode;
+            if (urbanLoot === LIVING_URBAN_LOOT.ZERO) {
+              rec.lootDropped = true;
+              rec._suppressLoot = true;
+              if (rec.entity?.items) rec.entity.items = [];
+            } else if (urbanLoot === LIVING_URBAN_LOOT.SUPPLIES && rec.entity) {
+              rec.lootDropped = true;
+              rec._suppressLoot = false;
+              rec.entity.items = [goldStack(8 + Math.floor(rng() * 18))];
+            }
           }
           site.foes.push(rec);
           if (
@@ -4683,6 +5072,45 @@ export function createLivingSceneHost(deps) {
         }
       }
 
+      // 3.5. Nighttime Urban Bandit Holdup (strictly at night)
+      if (isNightNow) {
+        const holdupEval = shouldTriggerBanditHoldup({
+          nowMinutes: nowMin,
+          lastHoldupMinute: getLastBanditHoldupMinute(),
+          inTown: true,
+          onRoad: false,
+          isNight: true,
+          isAfloat: false,
+          presenceTier: Number(LivingTamrielConfig.urban),
+          regionIndex: regIdx,
+          rng,
+        });
+        if (holdupEval.trigger) {
+          const safe = findSafeSiteCenter(deps, feet, 11, angle, 3.0);
+          if (safe.suitable) {
+            locationEventCooldowns.set(locKey, nowMin);
+            setLastBanditHoldupMinute(nowMin);
+            lastSpawnMinute = nowMin;
+            const site = standSite(
+              buildLivingSiteBlueprint({
+                kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+                centerX: safe.x,
+                centerZ: safe.z,
+                heightAt: deps.heightAt,
+                regionIndex: regIdx,
+                playerEntity: player,
+                nowMinutes: nowMin,
+                inTown: true,
+                holdupContext: holdupEval.context,
+                rng,
+              }),
+            );
+            triggerSiteInteraction(site);
+            return;
+          }
+        }
+      }
+
       // 4. Priority 4: Peace-time town roulette (65% Grounded Plea / 35% Mundane Skirmish)
       if (Number(LivingTamrielConfig.urban) > PRESENCE.OFF) {
         if (rng() < 0.65) {
@@ -4873,6 +5301,46 @@ export function createLivingSceneHost(deps) {
         standSite(hordeBp);
         deps.say(LIVING_WORDS.hordeWildAlert(hordeBp.meta?.necromancer?.name ?? 'Necromancer'), 5);
         return;
+      }
+    }
+
+    // 4.7 Highway & Nighttime Wilderness Bandit Holdup (priority on roads, small chance off-road at night)
+    if (!isOceanWild) {
+      const holdupEval = shouldTriggerBanditHoldup({
+        nowMinutes: nowMin,
+        lastHoldupMinute: getLastBanditHoldupMinute(),
+        inTown: false,
+        onRoad,
+        isNight: isWildNight,
+        isAfloat: false,
+        presenceTier: Number(LivingTamrielConfig.wilderness),
+        regionIndex: regIdx,
+        rng,
+      });
+      if (holdupEval.trigger) {
+        const hAngle = deps.facingYaw?.() ?? angle;
+        const hSafe = findSafeSiteCenter(deps, feet, 12, hAngle, 3.5);
+        if (hSafe.suitable) {
+          setLastBanditHoldupMinute(nowMin);
+          lastSpawnMinute = nowMin;
+          const site = standSite(
+            buildLivingSiteBlueprint({
+              kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+              centerX: hSafe.x,
+              centerZ: hSafe.z,
+              heightAt: deps.heightAt,
+              regionIndex: regIdx,
+              playerEntity: player,
+              nowMinutes: nowMin,
+              onRoad,
+              inTown: false,
+              holdupContext: holdupEval.context,
+              rng,
+            }),
+          );
+          triggerSiteInteraction(site);
+          return;
+        }
       }
     }
 
@@ -5202,6 +5670,26 @@ export function createLivingSceneHost(deps) {
           }
         }
         if (
+          stood.kind === LIVING_SITE_KINDS.BANDIT_HOLDUP &&
+          stood.hostile &&
+          !stood.holdupCleared &&
+          stood.foes.length > 0
+        ) {
+          const brigands = stood.foes.filter(
+            (f) => f?.livingRole === 'holdup_leader' || f?.livingRole === 'holdup_minion',
+          );
+          if (brigands.length > 0 && brigands.every((b) => b.dead || !deps.inPool(b))) {
+            stood.holdupCleared = true;
+            const regIdx = deps.regionIndex();
+            adjustPlayerRegionalRep(deps.playerEntity(), regIdx, 2);
+            deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
+            deps.say(
+              LIVING_WORDS.holdupCleared(stood.blueprint.meta?.leader?.name ?? 'Bandit Leader'),
+              6,
+            );
+          }
+        }
+        if (
           stood.kind === LIVING_SITE_KINDS.NEMESIS_AMBUSH &&
           !stood.nemesisDefeated &&
           stood.foes.length > 0
@@ -5245,6 +5733,7 @@ export function createLivingSceneHost(deps) {
             stood.kind === LIVING_SITE_KINDS.URBAN_SKIRMISH ||
             stood.kind === LIVING_SITE_KINDS.WAR_SKIRMISH ||
             stood.kind === LIVING_SITE_KINDS.UNDEAD_HORDE ||
+            stood.kind === LIVING_SITE_KINDS.BANDIT_HOLDUP ||
             stood.kind === LIVING_SITE_KINDS.NEMESIS_AMBUSH ||
             stood.kind === LIVING_SITE_KINDS.ADVENTURER_MEETING ||
             stood.kind === LIVING_SITE_KINDS.WANDERING_ADVENTURER ||
@@ -6689,6 +7178,10 @@ export function executeLivingConsoleCommand(args, ctx) {
       bandit_camp: LIVING_SITE_KINDS.BANDIT_CAMP,
       bandit: LIVING_SITE_KINDS.BANDIT_CAMP,
       camp: LIVING_SITE_KINDS.BANDIT_CAMP,
+      holdup: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+      bandit_holdup: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+      robbery: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+      mugging: LIVING_SITE_KINDS.BANDIT_HOLDUP,
       traveler_rest: LIVING_SITE_KINDS.TRAVELER_REST,
       rest: LIVING_SITE_KINDS.TRAVELER_REST,
       traveler: LIVING_SITE_KINDS.TRAVELER_REST,
@@ -6736,7 +7229,12 @@ export function executeLivingConsoleCommand(args, ctx) {
     }
     const feet = ctx?.playerFeet ?? [0, 0, 0];
     const heightAt = ctx?.heightAt ?? (() => feet[1] || 0);
-    const spawnDist = validKind === LIVING_SITE_KINDS.PLEA_ENCOUNTER ? 8 : 14;
+    const spawnDist =
+      validKind === LIVING_SITE_KINDS.PLEA_ENCOUNTER
+        ? 8
+        : validKind === LIVING_SITE_KINDS.BANDIT_HOLDUP
+          ? 11
+          : 14;
     const safe = findSafeSiteCenter(ctx, feet, spawnDist, Math.PI * 0.25, 4.0);
     const advSitAliasMap = {
       camp: ROAD_ADVENTURER_SITUATION.ROADSIDE_CAMP,
@@ -6765,6 +7263,7 @@ export function executeLivingConsoleCommand(args, ctx) {
       forcedEventId: validKind === LIVING_SITE_KINDS.URBAN_SKIRMISH && rawDetail ? rawDetail.toUpperCase() : null,
       forcedPleaType: validKind === LIVING_SITE_KINDS.PLEA_ENCOUNTER ? resolvedPlea : null,
       forcedSituation: resolvedAdvSituation,
+      inTown: validKind === LIVING_SITE_KINDS.BANDIT_HOLDUP && rawDetail?.toLowerCase() === 'town',
     });
     if (!bp) {
       return `[Living Tamriel] Could not spawn ${validKind} at current spot (terrain steep or not streamed).`;

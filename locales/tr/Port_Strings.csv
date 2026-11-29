@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Kaçakçı Resifi"
 miniLoc.sunken_atoll_shrine.name,"Batık Mercan Adası"
 miniLoc.abandoned_watch_fort.name,"Yıkık Sınır Kalesi"
 miniLoc.flooded_catacomb.name,"Nemli Kemik Mahzeni"
+living.holdup.titleHighway,Yol Kaptanı
+living.holdup.titleAlley,Gece Sendikası Patronu
+living.holdup.header,"=== PUSU: {name} ({title}, {count} haydut) ==="
+living.holdup.greetRoadDay,"""Canın mı paran mı! Keseni boşalt ve çırılçıplak soyun, yoksa taşların üstünde kan kaybedersin!"""
+living.holdup.greetRoadNight,"""Karanlık bizim müttefikimiz, yolcu. Üstündeki her sikkeyi ve her zırhı bırak — hemen!"""
+living.holdup.greetTownNight,"""Sokağa çıkma yasağından sonra yanlış sokak, dostum. Altınını ve üstündekileri bırak, yoksa sessizce deşeriz!"""
+living.holdup.greetWildNight,"""Gözcü kulelerinden çok uzaktasın, gezgin! Zırhını çıkar ve keseni toza at!"""
+living.holdup.optSurrender,Teslim ol ve her şeyi ver (tüm altın ve giyili eşyalar gider; görev eşyaları kalır)
+living.holdup.optFight,Kılıcını çek ve çeteyle savaş!
+living.holdup.optStreetwise,Yeraltı diliyle konuş (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Geri çekilmeleri için gözdağı ver (Strength + Silah/Streetwise + Seviye)
+living.holdup.optBribe,"Pay vererek satın al ({gold}a, Mercantile + Personality)"
+living.holdup.optDuel,Liderei 1-e-1 düelloya çağır (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Büyü parlaması patlat ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Gölgelere sıvış (Stealth / Running + Agility)
+living.holdup.resStripped,"Seni soyup soğana çevirip karanlıkta kayboluyorlar (-{gold}a, -{items} giyili eşya)."
+living.holdup.resPauper,"Çalacak bir şey bulamayınca seni tozda dövüp gidiyorlar (-{hp} Can, -{fatigue} Dayanıklılık)."
+living.holdup.resFight,Haydutlar bıçaklarını çekip yaklaşıyor!
+living.holdup.resStreetTriumph,"Yeraltı nüfuzunu tanıyor, geri çekiliyor ve ganimet paylaşıyorlar (+{gold}a, +İksir, +2 Yeraltı İtibar)!"
+living.holdup.resStreetSuccess,Onların dilinden konuşuyorsun. Lider başını sallayıp çeteyi geri çekiyor.
+living.holdup.resStreetPartialGold,Bira parası kadar ufak bir payla geçmene izin veriyorlar (-{gold}a).
+living.holdup.resStreetPartialSlap,Ceplerin boş olunca seni itekleyip bırakıyorlar (-{fatigue} Dayanıklılık).
+living.holdup.resStreetFail,Lider blöfüne gülüyor — çete saldırıyor!
+living.holdup.resStreetCrit,Hakaretin çeteyi çileden çıkardı! Üzerine atılıyorlar (-{fatigue} Dayanıklılık).
+living.holdup.resIntimTriumph,"Varlığından dehşete düşen çete çalıntı bir kese düşürüp kaçıyor (+{gold}a, +2 İtibar)!"
+living.holdup.resIntimSuccess,"Lider seni süzüyor, tükürüyor ve geri çekilme emri veriyor."
+living.holdup.resIntimPartial,{fled} korkak geceye kaçıyor! Sadece lider ve asıl haydutlar kalıyor.
+living.holdup.resIntimFail,Yüzüne gülüp çeliklerini çekiyorlar!
+living.holdup.resIntimCrit,Blöfünü görüp ilk darbeyi vuruyorlar (-{fatigue} Dayanıklılık)!
+living.holdup.resBribeTriumph,Haracı yarıya indiriyorsun (-{gold}a) ve yol işaretlerini alıyorsun ({hours}sa Yol Bilgisi)!
+living.holdup.resBribeSuccess,Altınını cebe atıp (-{gold}a) gölgelere karışıyorlar.
+living.holdup.resBribePartial,Daha büyük bir pay koparıyorlar (-{gold}a) ama eşyalarına dokunmuyorlar.
+living.holdup.resBribeFail,"""Zahmetimize değecek altın yok!"" Çete saldırıyor!"
+living.holdup.resDuelTriumph,Çete 1-e-1 düello için çekiliyor — kibirli lider açık veriyor!
+living.holdup.resDuelSuccess,Lider meydan okumanı kabul edip 1-e-1 düello için çeteyi geri çekiyor!
+living.holdup.resDuelPartial,"Çoğu geri çekiliyor, sadece lider ve {count} koruma kalıyor!"
+living.holdup.resDuelFail,"""Onur mu? Biz gırtlak keseriz!"" Tüm çete saldırıyor!"
+living.holdup.resDuelCrit,Meydan okumanla alay edip hep birlikte saldırıyorlar (-{fatigue} Dayanıklılık)!
+living.holdup.resMagicTriumph,Büyü patlaman batıl inançlı haydutları panikle dağıtıyor (+{gold}a)!
+living.holdup.resMagicSuccess,Esrarengiz ışıkla kör olan çete dağılıp kaçıyor!
+living.holdup.resMagicPartial,Büyün {fled} haydutu dağıtıp kalanları yakıyor!
+living.holdup.resMagicFail,Büyün birkaç düşmanı yakıyor ama çete dumanın içinden saldırıyor!
+living.holdup.resMagicCrit,Büyün boşa çıkıyor! Haydutlar üzerine atılıyor (-{fatigue} Dayanıklılık).
+living.holdup.resEscapeTriumph,Karanlıkta kaybolup çıkarken ağır bir kese aşırıyorsun (+{gold}a)!
+living.holdup.resEscapeSuccess,Kuşatmalarından sıyrılıp gölgelere karışıyorsun (-{fatigue} Dayanıklılık).
+living.holdup.resEscapePartial,"Çalılıklardan sıyrılıp hafif bir darbeyle kurtuluyorsun (-{hp} Can, -{fatigue} Dayanıklılık)."
+living.holdup.resEscapeFail,Kaçış yolunu kestiler! Savaş (-{fatigue} Dayanıklılık).
+living.holdup.cleared,{name} ve haydut çetesini yendin! (+2 Bölge İtibarı)

@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Smuglerrevet"
 miniLoc.sunken_atoll_shrine.name,"Oversvømmet atol"
 miniLoc.abandoned_watch_fort.name,"Smuldrende grænsefort"
 miniLoc.flooded_catacomb.name,"Fugtigt benhus"
+living.holdup.titleHighway,Landevejskaptajn
+living.holdup.titleAlley,Nat-syndikatets boss
+living.holdup.header,"=== BAGHOLD: {name} ({title}, {count} banditter) ==="
+living.holdup.greetRoadDay,"""Pungen eller livet! Tøm din pung og klæd dig af til skindet, ellers bløder du på brostenene!"""
+living.holdup.greetRoadNight,"""Mørket er vores allierede, rejsende. Smid hver mønt og alt dit udstyr — nu!"""
+living.holdup.greetTownNight,"""Forkert gyde efter spærretid, ven. Efterlad dit guld og alt på kroppen, ellers skærer vi dig stille op!"""
+living.holdup.greetWildNight,"""Langt fra ethvert vagttårn, vandrer! Tag rustningen af og smid pungen i støvet!"""
+living.holdup.optSurrender,Overgiv alt (mist alt guld og båret udstyr; behold quest-genstande)
+living.holdup.optFight,Træk blankt og kæmp mod banden!
+living.holdup.optStreetwise,Tal underverdens-sprog (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Skræm dem væk (Strength + Våben/Streetwise + Niveau)
+living.holdup.optBribe,"Køb dem af med en andel ({gold}g, Mercantile + Personality)"
+living.holdup.optDuel,Udfordr lederen 1-mod-1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Udløs et arkant lysglimt ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Smut ind i skyggerne (Stealth / Running + Agility)
+living.holdup.resStripped,"De plyndrer dig nøgen og forsvinder i mørket (-{gold}g, -{items} bårne genstande)."
+living.holdup.resPauper,"Da intet er at stjæle, banker de dig i støvet og går (-{hp} Liv, -{fatigue} Udholdenhed)."
+living.holdup.resFight,Banditterne blottede klinger og rykker ind!
+living.holdup.resStreetTriumph,"De anerkender din status, trækker sig og deler bytte (+{gold}g, +Eliksir, +2 Underverden Ry)!"
+living.holdup.resStreetSuccess,Du taler deres sprog. Lederen nikker og kalder banden tilbage.
+living.holdup.resStreetPartialGold,De lader dig passere for en mindre ølskat (-{gold}g).
+living.holdup.resStreetPartialSlap,Med tomme lommer skubber de dig væk og lader dig gå (-{fatigue} Udholdenhed).
+living.holdup.resStreetFail,Lederen håner dit praleri — banden angriber!
+living.holdup.resStreetCrit,Din fornærmelse gør banden rasende! De stormer frem (-{fatigue} Udholdenhed).
+living.holdup.resIntimTriumph,"Skræmt af din fremtoning flygter banden og taber en pung (+{gold}g, +2 Ry)!"
+living.holdup.resIntimSuccess,"Lederen måler dig, spytter og beordrer tilbagetog."
+living.holdup.resIntimPartial,{fled} kujoner flygter ud i natten! Kun lederen og hårde bøller bliver.
+living.holdup.resIntimFail,De ler dig op i ansigtet og trækker stål!
+living.holdup.resIntimCrit,De gennemskuer dit bluff og slår først (-{fatigue} Udholdenhed)!
+living.holdup.resBribeTriumph,Du prutter prisen ned til det halve (-{gold}g) og får deres mærke ({hours}t Vejviden)!
+living.holdup.resBribeSuccess,De stikker dit guld i lommen (-{gold}g) og forsvinder i skyggerne.
+living.holdup.resBribePartial,"De presser en større andel ud (-{gold}g), men rører ikke dit udstyr."
+living.holdup.resBribeFail,"""Ikke nok guld for vores ulejlighed!"" Banden angriber!"
+living.holdup.resDuelTriumph,Banden træder tilbage til en 1-mod-1 duel — den overmodige leder giver en åbning!
+living.holdup.resDuelSuccess,Lederen tager udfordringen op og vinker banden tilbage til en 1-mod-1 duel!
+living.holdup.resDuelPartial,De fleste holder sig tilbage og efterlader kun lederen og {count} livvagter!
+living.holdup.resDuelFail,"""Ære? Vi er stratenrøvere!"" Hele banden stormer!"
+living.holdup.resDuelCrit,De håner din udfordring og angriber alle på én gang (-{fatigue} Udholdenhed)!
+living.holdup.resMagicTriumph,Dit arkane brag spreder de overtroiske banditter i panik (+{gold}g)!
+living.holdup.resMagicSuccess,Blændet af magisk lys bryder banden sammen og flygter!
+living.holdup.resMagicPartial,Din besværgelse spreder {fled} banditter og svitser resten!
+living.holdup.resMagicFail,"Din besværgelse svitser nogle få, men banden stormer gennem røgen!"
+living.holdup.resMagicCrit,Din besværgelse fuser ud! Banditterne stormer frem (-{fatigue} Udholdenhed).
+living.holdup.resEscapeTriumph,Du forsvinder i mørket og snupper en tung pung på vejen ud (+{gold}g)!
+living.holdup.resEscapeSuccess,Du smutter forbi deres omringning ind i skyggerne (-{fatigue} Udholdenhed).
+living.holdup.resEscapePartial,"Du bryder fri gennem krattet med et strejfslag (-{hp} Liv, -{fatigue} Udholdenhed)."
+living.holdup.resEscapeFail,De afskar din flugtvej! Kæmp (-{fatigue} Udholdenhed).
+living.holdup.cleared,Du besejrede {name} og deres banditbande! (+2 Regionalt Ry)

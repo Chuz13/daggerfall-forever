@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Karang Penyelundup"
 miniLoc.sunken_atoll_shrine.name,"Atol Tenggelam"
 miniLoc.abandoned_watch_fort.name,"Benteng Perbatasan Runtuh"
 miniLoc.flooded_catacomb.name,"Ruang Tulang Lembap"
+living.holdup.titleHighway,Kapten Jalanan
+living.holdup.titleAlley,Bos Sindikat Malam
+living.holdup.header,"=== PENYERGAPAN: {name} ({title}, {count} bandit) ==="
+living.holdup.greetRoadDay,"""Serahkan semuanya! Kosongkan kantongmu dan lepaskan semua perlengkapanmu, atau berdarah di jalan!"""
+living.holdup.greetRoadNight,"""Kegelapan adalah sekutu kami, pengembara. Jatuhkan setiap koin dan semua yang kau kenakan — sekarang!"""
+living.holdup.greetTownNight,"""Salah gang setelah jam malam, kawan. Tinggalkan emas dan semua pakaianmu, atau kami habisi diam-diam!"""
+living.holdup.greetWildNight,"""Jauh dari menara jaga, pengembara! Lepas zirahmu dan lempar kantongmu ke tanah!"""
+living.holdup.optSurrender,Menyerah dan serahkan semua (kehilangan semua emas & perlengkapan dipakai; barang misi aman)
+living.holdup.optFight,Hunus senjata dan lawan komplotan!
+living.holdup.optStreetwise,Bicara bahasa dunia hitam (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Gertak agar mereka mundur (Strength + Senjata/Streetwise + Level)
+living.holdup.optBribe,"Suap dengan sebagian emas ({gold}g, Mercantile + Personality)"
+living.holdup.optDuel,Tantang pemimpin duel 1 lawan 1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Lepaskan kilatan sihir ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Kabur ke dalam bayangan (Stealth / Running + Agility)
+living.holdup.resStripped,"Mereka melucutimu habis-habisan dan lenyap dalam gelap (-{gold}g, -{items} barang dipakai)."
+living.holdup.resPauper,"Tak menemukan apa pun, mereka memukulimu di tanah lalu pergi (-{hp} HP, -{fatigue} Stamina)."
+living.holdup.resFight,Para bandit menghunus pedang dan mengepungmu!
+living.holdup.resStreetTriumph,"Mereka mengakui namamu di dunia hitam, mundur, dan berbagi jarahan (+{gold}g, +Ramuan, +2 Rep. Bawah Tanah)!"
+living.holdup.resStreetSuccess,Kau bicara bahasa mereka. Pemimpin mengangguk dan menarik pasukannya.
+living.holdup.resStreetPartialGold,Mereka membiarkanmu lewat setelah uang bir sekadarnya (-{gold}g).
+living.holdup.resStreetPartialSlap,"Dengan saku kosong, mereka mendorongmu dan membiarkanmu pergi (-{fatigue} Stamina)."
+living.holdup.resStreetFail,Pemimpin menertawakan gertakanmu — komplotan menyerang!
+living.holdup.resStreetCrit,Hinaanmu membuat mereka murka! Mereka menerjangmu (-{fatigue} Stamina).
+living.holdup.resIntimTriumph,"Ketakutan oleh auramu, komplotan kabur dan menjatuhkan kantong emas (+{gold}g, +2 Rep.)!"
+living.holdup.resIntimSuccess,"Pemimpin menilaimu, meludah, dan memerintahkan mundur."
+living.holdup.resIntimPartial,{fled} pengecut kabur ke malam! Hanya pemimpin dan preman inti yang bertahan.
+living.holdup.resIntimFail,Mereka menertawakanmu dan menghunus baja!
+living.holdup.resIntimCrit,Mereka tahu kau menggertak dan menyerang duluan (-{fatigue} Stamina)!
+living.holdup.resBribeTriumph,Kau menawar tebusan jadi separuh (-{gold}g) dan mendapat tanda aman ({hours}j Info Jalan)!
+living.holdup.resBribeSuccess,Mereka mengantongi emasmu (-{gold}g) dan menghilang dalam bayangan.
+living.holdup.resBribePartial,"Mereka memeras bagian lebih besar (-{gold}g), tapi tidak menyentuh perlengkapanmu."
+living.holdup.resBribeFail,"""Emasmu tidak cukup untuk repot kami!"" Komplotan menyerang!"
+living.holdup.resDuelTriumph,Komplotan mundur untuk duel 1v1 — pemimpin yang sombong membuka celah!
+living.holdup.resDuelSuccess,Pemimpin menerima tantangan dan menahan anak buahnya untuk duel 1v1!
+living.holdup.resDuelPartial,"Sebagian besar mundur, menyisakan pemimpin dan {count} pengawal!"
+living.holdup.resDuelFail,"""Kehormatan? Kami ini pembantai!"" Seluruh komplotan menyerbu!"
+living.holdup.resDuelCrit,Mereka mengejek tantanganmu dan menyerbu bersamaan (-{fatigue} Stamina)!
+living.holdup.resMagicTriumph,Ledakan sihirmu membubarkan para bandit yang takhayul (+{gold}g)!
+living.holdup.resMagicSuccess,"Silau oleh cahaya sihir, komplotan tercerai-berai dan kabur!"
+living.holdup.resMagicPartial,Mantramu membubarkan {fled} bandit dan menghanguskan sisanya!
+living.holdup.resMagicFail,"Mantramu melukai beberapa musuh, tapi mereka menerobos asap!"
+living.holdup.resMagicCrit,Mantramu gagal! Para bandit menyerbu (-{fatigue} Stamina).
+living.holdup.resEscapeTriumph,Kau lenyap dalam gelap sambil mencopet kantong berat (+{gold}g)!
+living.holdup.resEscapeSuccess,Kau menyelinap keluar dari kepungan menuju bayangan (-{fatigue} Stamina).
+living.holdup.resEscapePartial,"Kau menerobos semak dan terkena sabetan tipis (-{hp} HP, -{fatigue} Stamina)."
+living.holdup.resEscapeFail,Jalan kaburmu terpotong! Bertarunglah (-{fatigue} Stamina).
+living.holdup.cleared,Kau mengalahkan {name} dan komplotan banditnya! (+2 Rep. Wilayah)

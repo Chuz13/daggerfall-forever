@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Риф контрабандистів"
 miniLoc.sunken_atoll_shrine.name,"Затоплений атол"
 miniLoc.abandoned_watch_fort.name,"Зруйнований прикордонний пост"
 miniLoc.flooded_catacomb.name,"Вологий осуарій"
+living.holdup.titleHighway,Отаман великого шляху
+living.holdup.titleAlley,Ватажок нічної зграї
+living.holdup.header,"=== ЗАСІДКА: {name} ({title}, {count} бандитів) ==="
+living.holdup.greetRoadDay,"«Гаманець або життя! Вивертай кишені й знімай усе до нитки, інакше спливеш кров’ю!»"
+living.holdup.greetRoadNight,"«Ніч на нашому боці, мандрівнику. Кидай усе золото й усе спорядження — зараз же!»"
+living.holdup.greetTownNight,"«Не в той провулок зайшов після комендантської години, друже. Лишай золото й одяг, або заріжемо тихо!»"
+living.holdup.greetWildNight,"«Далеко від варти, волоцюго! Знімай обладунок і жбурляй гаманець у пил!»"
+living.holdup.optSurrender,Здатися: віддати все золото й усе вдягнене спорядження (квестові речі лишаться)
+living.holdup.optFight,Оголити крицю й битися зі зграєю!
+living.holdup.optStreetwise,Домовитися по поняттях (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,"Залякати, щоб відступили (Strength + Зброя/Streetwise + Рівень)"
+living.holdup.optBribe,"Відкупитися часткою золота ({gold} зол., Mercantile + Personality)"
+living.holdup.optDuel,Викликати ватажка 1 на 1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Осліпити магічним спалахом ({cost} мани, Destruction / Illusion)"
+living.holdup.optEscape,Кинутися в тінь і втекти (Stealth / Running + Agility)
+living.holdup.resStripped,"Вони роздягають вас догола і зникають у темряві (-{gold} зол., -{items} речей)."
+living.holdup.resPauper,"Не знайшовши чим поживитися, вони б’ють вас у пилу й ідуть (-{hp} HP, -{fatigue} сил)."
+living.holdup.resFight,Розбійники оголюють клинки й наступають!
+living.holdup.resStreetTriumph,"Вони визнають ваш авторитет, відступають і діляться часткою (+{gold} зол., +зілля, +2 реп. Підпілля)!"
+living.holdup.resStreetSuccess,Ви говорите їхньою мовою. Ватажок киває й відкликає зграю.
+living.holdup.resStreetPartialGold,Вас пропускають за символічну плату на ель (-{gold} зол.).
+living.holdup.resStreetPartialSlap,Із порожніми кишенями вас відпускають із потиличником (-{fatigue} сил).
+living.holdup.resStreetFail,Ватажок глузує з вашої бравади — зграя атакує!
+living.holdup.resStreetCrit,Ваша образа розлючує зграю! Вони кидаються на вас (-{fatigue} сил).
+living.holdup.resIntimTriumph,"Налякані вами бандити тікають, гублячи вкрадений гаманець (+{gold} зол., +2 реп.)!"
+living.holdup.resIntimSuccess,"Ватажок оцінює вас поглядом, спльовує й наказує відступ."
+living.holdup.resIntimPartial,{fled} боягузів тікають у ніч! Лишаються лише ватажок і віддані головорізи.
+living.holdup.resIntimFail,Вони регочуть вам в обличчя й вихоплюють зброю!
+living.holdup.resIntimCrit,Блеф викрито! Вони б’ють першими (-{fatigue} сил)!
+living.holdup.resBribeTriumph,Ви збиваєте викуп удвічі (-{gold} зол.) і отримуєте мітку зграї ({hours}г Знання доріг)!
+living.holdup.resBribeSuccess,Вони ховають ваше золото (-{gold} зол.) і розчиняються в темряві.
+living.holdup.resBribePartial,"Вони вичавлюють більшу частку (-{gold} зол.), але не чіпають спорядження."
+living.holdup.resBribeFail,«Замало монет за наш клопіт!» Зграя атакує!
+living.holdup.resDuelTriumph,Зграя відступає для дуелі 1 на 1 — самовпевнений ватажок відкривається!
+living.holdup.resDuelSuccess,Ватажок приймає виклик і відганяє зграю для бою 1 на 1!
+living.holdup.resDuelPartial,Більшість відходить убік — лишаються лише ватажок і {count} охоронців!
+living.holdup.resDuelFail,«Яка честь? Ми головорізи!» Уся зграя кидається разом!
+living.holdup.resDuelCrit,Вони висміюють виклик і налітають усі разом (-{fatigue} сил)!
+living.holdup.resMagicTriumph,"Магічний спалах розганяє забобонних бандитів, вони кидають здобич (+{gold} зол.)!"
+living.holdup.resMagicSuccess,Осліплена чарами зграя в паніці тікає!
+living.holdup.resMagicPartial,Закляття розганяє {fled} бандитів і обпікає решту!
+living.holdup.resMagicFail,Чари лише обпалюють кількох ворогів — зграя проривається крізь дим!
+living.holdup.resMagicCrit,Закляття зривається! Бандити кидаються на вас (-{fatigue} сил).
+living.holdup.resEscapeTriumph,"Ви зникаєте в темряві, по дорозі зрізавши важкий гаманець (+{gold} зол.)!"
+living.holdup.resEscapeSuccess,Ви вислизаєте з оточення в тіні (-{fatigue} сил).
+living.holdup.resEscapePartial,"Ви прориваєтеся крізь хащі, отримавши ковзний удар (-{hp} HP, -{fatigue} сил)."
+living.holdup.resEscapeFail,Шлях до втечі відрізано! Доведеться битися (-{fatigue} сил).
+living.holdup.cleared,Ви здолали {name} та його зграю! (+2 реп. регіону)

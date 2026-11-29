@@ -11237,3 +11237,51 @@ miniLoc.smuggler_reef.name,"Recife dos Contrabandistas"
 miniLoc.sunken_atoll_shrine.name,"Atol Submerso"
 miniLoc.abandoned_watch_fort.name,"Forte de Fronteira em Ruínas"
 miniLoc.flooded_catacomb.name,"Ossário Úmido"
+living.holdup.titleHighway,Capitão da estrada
+living.holdup.titleAlley,Chefe do sindicato noturno
+living.holdup.header,"=== EMBOSCADA: {name} ({title}, {count} bandidos) ==="
+living.holdup.greetRoadDay,"""Passe tudo! Esvazie a bolsa e tire tudo até ficar nu, ou sangre no chão!"""
+living.holdup.greetRoadNight,"""A escuridão é nossa aliada, viajante. Largue cada moeda e cada peça equipada — agora!"""
+living.holdup.greetTownNight,"""Beco errado depois do toque de recolher, amigo. Deixe seu ouro e tudo no corpo, ou cortamos você em silêncio!"""
+living.holdup.greetWildNight,"""Longe de qualquer torre de vigia, andarilho! Tire a armadura e jogue a bolsa na poeira!"""
+living.holdup.optSurrender,Render-se e entregar tudo (perde todo o ouro e equipamento vestido; mantém itens de missão)
+living.holdup.optFight,Sacar a arma e enfrentar o bando!
+living.holdup.optStreetwise,Falar na gíria do submundo (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Intimidar para recuarem (Strength + Arma/Streetwise + Nível)
+living.holdup.optBribe,"Subornar com uma parte ({gold}o, Mercantile + Personality)"
+living.holdup.optDuel,Desafiar o líder 1 contra 1 (Etiquette / Long Blade + Personality)
+living.holdup.optMagic,"Soltar um clarão arcano ({cost} Magicka, Destruction / Illusion)"
+living.holdup.optEscape,Correr para as sombras (Stealth / Running + Agility)
+living.holdup.resStripped,"Eles levam tudo e somem na escuridão (-{gold}o, -{items} itens vestidos)."
+living.holdup.resPauper,"Sem nada para roubar, eles espancam você na poeira e vão embora (-{hp} Vida, -{fatigue} Fadiga)."
+living.holdup.resFight,Os bandidos sacam as lâminas e avançam!
+living.holdup.resStreetTriumph,"Eles reconhecem seu nome no submundo, recuam e dividem o saque (+{gold}o, +Poção, +2 Rep. Submundo)!"
+living.holdup.resStreetSuccess,Você fala a língua deles. O líder concorda e recolhe o bando.
+living.holdup.resStreetPartialGold,Deixam você passar após uma pequena taxa para a bebida (-{gold}o).
+living.holdup.resStreetPartialSlap,"Com os bolsos vazios, eles dão um empurrão e deixam você ir (-{fatigue} Fadiga)."
+living.holdup.resStreetFail,O líder zomba da sua bravata — o bando ataca!
+living.holdup.resStreetCrit,Seu insulto enfurece o bando! Eles avançam com tudo (-{fatigue} Fadiga).
+living.holdup.resIntimTriumph,"Apavorados com sua presença, fogem derrubando uma bolsa roubada (+{gold}o, +2 Rep.)!"
+living.holdup.resIntimSuccess,"O líder avalia você, cospe no chão e ordena recuar."
+living.holdup.resIntimPartial,{fled} covardes fogem na noite! Só ficam o líder e os capangas principais.
+living.holdup.resIntimFail,Eles riem na sua cara e sacam o aço!
+living.holdup.resIntimCrit,Percebem seu blefe e atacam primeiro (-{fatigue} Fadiga)!
+living.holdup.resBribeTriumph,Você reduz o pedágio pela metade (-{gold}o) e ganha a marca deles ({hours}h Info Estradas)!
+living.holdup.resBribeSuccess,Eles guardam seu ouro (-{gold}o) e somem nas sombras.
+living.holdup.resBribePartial,"Arrancam uma parte maior (-{gold}o), mas não tocam no seu equipamento."
+living.holdup.resBribeFail,"""Ouro insuficiente pelo nosso trabalho!"" O bando ataca!"
+living.holdup.resDuelTriumph,O bando recua para um duelo 1 contra 1 — o líder confiante deixa uma brecha!
+living.holdup.resDuelSuccess,O líder aceita o desafio e manda o bando recuar para um duelo 1 contra 1!
+living.holdup.resDuelPartial,"A maioria recua, deixando apenas o líder e {count} guarda-costas!"
+living.holdup.resDuelFail,"""Honra? Somos degoladores!"" Todo o bando avança!"
+living.holdup.resDuelCrit,Zombam do desafio e avançam todos de uma vez (-{fatigue} Fadiga)!
+living.holdup.resMagicTriumph,Seu clarão arcano dispersa os bandidos supersticiosos em pânico (+{gold}o)!
+living.holdup.resMagicSuccess,"Cego pela luz arcana, o bando se rompe e foge!"
+living.holdup.resMagicPartial,Seu feitiço dispersa {fled} bandidos e queima os demais!
+living.holdup.resMagicFail,"Seu feitiço chamusca alguns inimigos, mas o bando avança pela fumaça!"
+living.holdup.resMagicCrit,Seu feitiço falha! Os bandidos avançam (-{fatigue} Fadiga).
+living.holdup.resEscapeTriumph,Você some no escuro e surrupia uma bolsa pesada na saída (+{gold}o)!
+living.holdup.resEscapeSuccess,Você escapa do cerco pelas sombras (-{fatigue} Fadiga).
+living.holdup.resEscapePartial,"Você rompe pelo mato levando um golpe de raspão (-{hp} Vida, -{fatigue} Fadiga)."
+living.holdup.resEscapeFail,Cortaram sua rota de fuga! Lute (-{fatigue} Fadiga).
+living.holdup.cleared,Você derrotou {name} e seu bando! (+2 Rep. regional)
