@@ -11,7 +11,12 @@ import {
   miniDungeonRestyle,
   spawnMiniDungeonInteriorFoes,
 } from '../../src/scenes/miniDungeons/miniDungeonInterior.js';
-import { createMiniDungeonsHost, buildSeaIslandCpuMesh } from '../../src/scenes/miniDungeons/miniDungeonHost.js';
+import {
+  createMiniDungeonsHost,
+  buildSeaIslandCpuMesh,
+  findClearSpotXZ,
+  groundModelY,
+} from '../../src/scenes/miniDungeons/miniDungeonHost.js';
 import { isLockpick, spendLockpick } from '../../src/systems/lockpick/lockpickItem.js';
 import { getMiniLocationBlueprint, listMiniLocationBlueprints } from '../../src/systems/miniDungeons/miniDungeonCatalog.js';
 import { rollMiniDungeonEncounter } from '../../src/systems/miniDungeons/miniDungeonEncounters.js';
@@ -614,11 +619,11 @@ test('Sea islands spawn on seaY with deck foes, and locked main chests require u
   assert.ok(placedFeet.length === 1);
   assert.ok(placedFeet[0].pos[1] > 2.0, `expected deck landing above seaY=1.5, got ${placedFeet[0].pos[1]}`);
 
-  // Frame near sea island spawns foes on deckY (1.5 + 1.35 = 2.85)
+  // Frame near sea island spawns foes on deckY (1.5 + 1.5 = 3.0)
   host.frame();
   await new Promise((r) => setTimeout(r, 20));
   assert.ok(spawnedFoePos.length > 0);
-  assert.ok(Math.abs(spawnedFoePos[0][1] - 2.85) < 0.05);
+  assert.ok(Math.abs(spawnedFoePos[0][1] - 3.0) < 0.05);
 
   // Force a locked main chest and test hoverName + activate -> unlockContainer -> openLootList
   const mainCont = reef.containers.find((c) => c.role === 'main');
@@ -658,6 +663,7 @@ test('buildSeaIslandCpuMesh builds solid CW-wound island with underwater base an
   const mesh = buildSeaIslandCpuMesh(42, { plateauRadius: 9, skirtRadius: 17, deckY: 1.35, baseY: -4.5, segments: 24 });
   assert.ok(mesh.positions instanceof Float32Array && mesh.positions.length > 0);
   assert.ok(mesh.indices instanceof Uint32Array && mesh.indices.length === 24 * 5 * 3);
+  assert.deepEqual(Array.from(mesh.indices.slice(0, 3)), [0, 2, 1]);
   assert.equal(mesh.subMeshes.length, 1);
   assert.ok(Math.abs(mesh.positions[1] - 1.35) < 1e-5);
   let minY = Infinity;
@@ -706,4 +712,63 @@ test('all underground mini-dungeon blueprints have >=15 connected cells and vali
       assert.ok(!cellSet.has('0,2') && !cellSet.has('0,3'), 'flooded_catacomb should omit [0,2]/[0,3] for loop');
     }
   }
+});
+
+test('findClearSpotXZ relocates blocked points outside obstacle geometry', () => {
+  const mockCol = {
+    sphereOverlaps: ([x, , z], r) => Math.hypot(x - 10, z - 20) < (1.2 + r),
+  };
+  const res = findClearSpotXZ(mockCol, 10, 20, () => 5, { radius: 0.9 });
+  assert.equal(res.moved, true);
+  assert.ok(Math.hypot(res.wx - 10, res.wz - 20) >= 2.1);
+});
+
+test('groundModelY lowers wide models on slopes but caps sink at 35% of height', () => {
+  const positions = new Float32Array([-3, 0, -2, 3, 4, 2]);
+  const heightAt = (x) => (x < 10 ? 7.0 : 10.0);
+  const wy = groundModelY(heightAt, 10, 10, positions, 0, 0, 0.2, 10);
+  // center=10, minCorner=7 -> raw drop=3, capped at 4*0.35=1.4 -> 10 - 1.4 - 0.2 = 8.4
+  assert.ok(Math.abs(wy - 8.4) < 1e-4, `expected ~8.4, got ${wy}`);
+});
+
+test('computeSafeExitLanding clears entrance collider box and faces outward', () => {
+  const built = new Map();
+  built.set('9,9', { px: 9, py: 9, texRemap: new Map() });
+  const mockCol = {
+    heightAt: () => 5,
+    addMesh: () => {},
+    removeBucket: () => {},
+    insideSolid: ([x, , z]) => Math.hypot(x - (9 * 819.2 + 409.6), z - (9 * 819.2 + 409.6)) < 4.5,
+    sphereOverlaps: ([x, , z], r) => Math.hypot(x - (9 * 819.2 + 409.6), z - (9 * 819.2 + 409.6)) < (4.5 + r),
+  };
+  const host = createMiniDungeonsHost({
+    built: () => built,
+    renderer: { createBillboardBatch: () => ({ draw: () => {} }) },
+    pipeline: { holdPlace: () => ({ getGpuMesh: async () => ({}), release: () => {} }) },
+    collider: () => mockCol,
+    pixelTranslation: (px, py) => [px * 819.2, 0, py * 819.2],
+    pixelBuilt: (px, py) => built.get(`${px},${py}`) ?? null,
+    getGpuMesh: async () => ({}),
+    cpuModel: () => ({ positions: new Float32Array([-1, 0, -1, 1, 2, 1]), indices: new Uint16Array([0, 1, 1]) }),
+    getTexture: async () => ({ recordCount: 10, getSize: () => ({ width: 32, height: 32 }), getScale: () => [0, 0] }),
+    uploadRecord: () => {},
+    worldMinutes: () => 400,
+    playerLevel: () => 5,
+    playerPos: () => [9 * 819.2 + 409.6, 5, 9 * 819.2 + 409.6],
+    currentPixel: () => ({ x: 9, y: 9 }),
+    climateBaseAtPixel: () => 300,
+    isOceanPixel: () => false,
+  });
+  const site = host.forceSpawnHere('flooded_catacomb', false);
+  const safe = host.computeSafeExitLanding(site.id, mockCol);
+  assert.ok(safe);
+  assert.equal(mockCol.sphereOverlaps([safe.pos[0], 5.65, safe.pos[2]], 0.48), false);
+  host.destroyAll();
+});
+
+test('blueprint visual fixes: abandoned_watch_fort avoids flat 62112 and ancient_crypt uses 43603', () => {
+  const fort = getMiniLocationBlueprint('abandoned_watch_fort');
+  assert.ok(fort.exterior.models.every((m) => m.modelId !== 62112));
+  const crypt = getMiniLocationBlueprint('ancient_crypt');
+  assert.equal(crypt.exterior.entrance.modelId, 43603);
 });

@@ -9478,21 +9478,27 @@ export function createWorldModes(host) {
     let mdOutYaw = null;
     if (!landing && leavingMiniDungeon?.site) {
       const s = leavingMiniDungeon.site;
-      const outYaw = Number.isFinite(s.yaw) ? s.yaw : 0;
-      const ent = leavingMiniDungeon.bp?.exterior?.entrance;
-      const dist = ent?.modelId === 43600 ? 2.8 : 4.6;
-      const tVec = leavingMdDoor?.pixelTranslation ?? host.miniDungeonsHost?.pixelTranslation?.(s.px, s.py);
-      if (tVec) {
-        const dx = Number(ent?.dx) || 0;
-        const dz = Number(ent?.dz) || 0;
-        const cosY = Math.cos(outYaw);
-        const sinY = Math.sin(outYaw);
-        const wx = tVec[0] + s.lx + dx * cosY + dz * sinY + Math.sin(outYaw) * dist;
-        const wz = tVec[2] + s.lz - dx * sinY + dz * cosY + Math.cos(outYaw) * dist;
-        const gy = baseCollider().heightAt(wx, wz);
-        const wy = Number.isFinite(gy) ? gy + 1.0 : tVec[1] + (s.ly || 0) + 1.0;
-        landing = [wx, wy, wz];
-        mdOutYaw = outYaw;
+      const safeExit = host.miniDungeonsHost?.computeSafeExitLanding?.(s.id, baseCollider());
+      if (safeExit?.pos) {
+        landing = safeExit.pos;
+        mdOutYaw = safeExit.yaw;
+      } else {
+        const outYaw = Number.isFinite(s.yaw) ? s.yaw : 0;
+        const ent = leavingMiniDungeon.bp?.exterior?.entrance;
+        const dist = ent?.modelId === 43600 ? 2.8 : 4.6;
+        const tVec = leavingMdDoor?.pixelTranslation ?? host.miniDungeonsHost?.pixelTranslation?.(s.px, s.py);
+        if (tVec) {
+          const dx = Number(ent?.dx) || 0;
+          const dz = Number(ent?.dz) || 0;
+          const cosY = Math.cos(outYaw);
+          const sinY = Math.sin(outYaw);
+          const wx = tVec[0] + s.lx + dx * cosY + dz * sinY + Math.sin(outYaw) * dist;
+          const wz = tVec[2] + s.lz - dx * sinY + dz * cosY + Math.cos(outYaw) * dist;
+          const gy = baseCollider().heightAt(wx, wz);
+          const wy = Number.isFinite(gy) ? gy + 1.0 : tVec[1] + (s.ly || 0) + 1.0;
+          landing = [wx, wy, wz];
+          mdOutYaw = outYaw;
+        }
       }
     }
     if (!landing) {

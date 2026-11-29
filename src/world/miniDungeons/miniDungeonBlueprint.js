@@ -1100,11 +1100,11 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     weight: 9,
     climates: ['Temperate', 'Mountain', 'Desert', 'Swamp'],
     placement: { mode: 'flat', radius: 9, maxSlope: 1.5 },
-    overworldIcon: { modelId: 43111, heightM: 15 },
+    overworldIcon: { modelId: 43603, heightM: 14 },
     exterior: {
-      entrance: { modelId: 43111, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.15 },
+      entrance: { modelId: 43603, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.15 },
       models: [
-        { modelId: 62312, dx: 0.0, dy: 0, dz: 4.5, yawDeg: 0, sinkM: 0.1 },
+        { modelId: 62312, dx: 0.0, dy: 0, dz: -5.2, yawDeg: 0, sinkM: 0.1 },
         { modelId: 41731, dx: -4.8, dy: 0, dz: 3.6, yawDeg: 15, sinkM: 0.05 },
         { modelId: 41732, dx: 4.8, dy: 0, dz: 3.6, yawDeg: -25, sinkM: 0.05 },
         { modelId: 43513, dx: -5.2, dy: 0, dz: -2.4, yawDeg: 20, sinkM: 0.2 },
@@ -1383,9 +1383,9 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     weight: 8,
     climates: ['Temperate', 'Mountain', 'Desert', 'Swamp'],
     placement: { mode: 'flat', radius: 9, maxSlope: 1.5 },
-    overworldIcon: { modelId: 43202, heightM: 15 },
+    overworldIcon: { modelId: 43604, heightM: 14 },
     exterior: {
-      entrance: { modelId: 43202, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.15 },
+      entrance: { modelId: 43604, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.15 },
       models: [
         { modelId: 62317, dx: 0.0, dy: 0, dz: -3.2, yawDeg: 0, sinkM: 0.15 },
         { modelId: 41731, dx: -3.6, dy: 0, dz: 2.2, yawDeg: 15, sinkM: 0.05 },
@@ -1644,8 +1644,8 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     overworldIcon: { modelId: 74043, heightM: 15 },
     exterior: {
       models: [
-        { modelId: 74043, dx: 0.0, dy: 0, dz: -4.0, yawDeg: 0, sinkM: 0.25 },
-        { modelId: 43005, dx: 0.0, dy: 0, dz: 2.8, yawDeg: 0, sinkM: 0.1 },
+        { modelId: 74043, dx: 0.0, dy: 0, dz: -4.0, yawDeg: 0, sinkM: 0.55 },
+        { modelId: 43005, dx: 0.0, dy: 0, dz: 2.8, yawDeg: 0, sinkM: 0.35 },
         { modelId: 41708, dx: -5.5, dy: 0, dz: -1.5, yawDeg: 25, sinkM: 0.25 },
         { modelId: 74069, dx: -3.5, dy: 0, dz: 2.0, yawDeg: 20, sinkM: 0.05 },
         { modelId: 41723, dx: 4.2, dy: 0, dz: 1.8, yawDeg: -15, sinkM: 0.05 },
@@ -2013,12 +2013,12 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     placement: {
       mode: 'sea',
       radius: 11,
-      island: { plateauRadius: 9.5, skirtRadius: 17.5, deckY: 1.35, baseY: -4.5, segments: 24, archive: 7, record: 3 },
+      island: { plateauRadius: 10.5, skirtRadius: 18.5, deckY: 1.5, baseY: -4.5, segments: 24, archive: 7, record: 3 },
     },
     overworldIcon: { modelId: 41227, heightM: 16 },
     exterior: {
       models: [
-        { modelId: 41504, dx: 0.0, dy: -0.55, dz: 10.5, yawDeg: 0, sinkM: 0.1 },
+        { modelId: 41504, dx: 0.0, dy: -0.65, dz: 10.2, yawDeg: 15, sinkM: 0.1 },
         { modelId: 41227, dx: -3.2, dy: 0, dz: -3.6, yawDeg: 25, sinkM: 0.1 },
         { modelId: 43510, dx: 3.6, dy: 0, dz: -2.2, yawDeg: -35, sinkM: 0.1 },
         { modelId: 41704, dx: -5.8, dy: 0, dz: 2.2, yawDeg: 40, sinkM: 0.1 },
@@ -2093,7 +2093,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     placement: {
       mode: 'sea',
       radius: 11,
-      island: { plateauRadius: 8.5, skirtRadius: 16.5, deckY: 1.25, baseY: -4.5, segments: 24, archive: 7, record: 3 },
+      island: { plateauRadius: 9.5, skirtRadius: 17.5, deckY: 1.4, baseY: -4.5, segments: 24, archive: 7, record: 3 },
     },
     overworldIcon: { modelId: 62326, heightM: 16 },
     exterior: {
@@ -2165,8 +2165,9 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     exterior: {
       models: [
         { modelId: 853, dx: 0.0, dy: 0, dz: -4.5, yawDeg: 0, sinkM: 0.2 },
-        { modelId: 62112, dx: -6.5, dy: 0, dz: 1.5, yawDeg: 90, sinkM: 0.2 },
-        { modelId: 62112, dx: 6.5, dy: 0, dz: 1.5, yawDeg: 90, sinkM: 0.2 },
+        { modelId: 43506, dx: -6.8, dy: 0, dz: 1.5, yawDeg: 85, sinkM: 0.25 },
+        { modelId: 43508, dx: 6.8, dy: 0, dz: 1.5, yawDeg: -85, sinkM: 0.25 },
+        { modelId: 43503, dx: -5.8, dy: 0, dz: -3.5, yawDeg: 20, sinkM: 0.25 },
         { modelId: 41227, dx: 6.0, dy: 0, dz: -3.5, yawDeg: -20, sinkM: 0.15 },
       ],
       flats: [
