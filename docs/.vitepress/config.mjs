@@ -11,6 +11,7 @@ export default defineConfig({
       { text: 'Balance', link: '/balance/' },
       { text: 'Apotheosis', link: '/apotheosis/' },
       { text: 'Living Tamriel', link: '/living-tamriel/' },
+      { text: 'Mini-Dungeons', link: '/mini-dungeons/' },
       { text: 'Necromancy', link: '/necromancy/' },
       { text: 'Races', link: '/racial-overhaul/' },
       { text: 'Features & Settings', link: '/features/global-changes' },
@@ -37,6 +38,7 @@ export default defineConfig({
         items: [
           { text: 'Combat Balance & Difficulty', link: '/balance/' },
           { text: 'Living Tamriel', link: '/living-tamriel/' },
+          { text: 'Mini-Dungeons', link: '/mini-dungeons/' },
           { text: 'Necromancy & Lichdom', link: '/necromancy/' },
           { text: 'Racial Overhaul', link: '/racial-overhaul/' }
         ]

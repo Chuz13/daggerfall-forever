@@ -37,7 +37,7 @@ test('NecroSettings: sections are present in DFF tab with all 7 options', () => 
   assert.ok(dffTab, 'DFF tab must exist');
   const necroSec = dffTab.sections.find((s) => s.id === 'necromancy');
   assert.ok(necroSec, 'Necromancy section must exist in DFF tab');
-  assert.equal(necroSec.title, 'Dark Arts & Necromancy (Experimental, alpha)');
+  assert.equal(necroSec.title, 'Dark Arts & Necromancy (Beta)');
 
   const allItems = necroSec.items;
   const expectedItems = [

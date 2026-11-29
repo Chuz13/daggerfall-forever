@@ -1,6 +1,6 @@
 # Necromancy & Lichdom
 
-Daggerfall Forever features a complete **Dark Arts & Necromancy** progression path *(Experimental, alpha)* - taking a character from a mortal researcher of forbidden texts to a **Necromancer**, an immortal **Lich**, and finally an **Ancient Lich (Archlich)**.
+Daggerfall Forever features a complete **Dark Arts & Necromancy** progression path *(Beta)* - taking a character from a mortal researcher of forbidden texts to a **Necromancer**, an immortal **Lich**, and finally an **Ancient Lich (Archlich)**.
 
 ---
 
@@ -106,7 +106,7 @@ Once you read the `Grimoire of the Worm` (or are already a Lich/Archlich), a ded
 
 ## Necromancy Settings
 
-Located in **Settings → DFF → Dark Arts & Necromancy (Experimental, alpha)**.
+Located in **Settings → DFF → Dark Arts & Necromancy (Beta)**.
 
 | Setting | Options | Default | Effect |
 | :--- | :--- | :---: | :--- |

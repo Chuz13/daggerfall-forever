@@ -61,7 +61,7 @@ This is the complete reference for all console commands currently implemented in
 | `advance_time` | `advancetime`, `pass_time`, `passtime` | `advance_time <hours>` | Advances world clock by `<hours>`. |
 | `advance_days` | `advancedays`, `pass_days` | `advance_days <days>` | Advances world clock by `<days>`. |
 | `set_weather` | `weather` | `set_weather <0..6\|type>` | Pins a `180`-minute (3h) weather override (`sunny`/`clear`, `cloudy`/`clouds`, `overcast`, `fog`/`foggy`, `rain`/`rainy`, `thunder`/`thunderstorm`/`storm`, `snow`/`snowy`). |
-| `additem` | `item` | `additem <id\|name> [count] [material]` | Adds item(s); material (`0..9`, `iron`..`daedric`, `elf`, `dwarf`, `adamantite`, `orc`, `daedra`, `leather`, `chain`) can also come first or combined (`daedric_claymore`). Supports substring matching + special aliases (`grimoire`/`grimoire_of_the_worm`/`necro_grimoire`/`tome_of_unlife`/`necro_book`/`book_of_unlife`, `elixir_unlife`/`elixir_of_unlife`, `lich_ingredients`/`elixir_reagents`, `skinning_knife`/`flaying_knife`, `dragon`/`dwarven_dragon`/`dwemer_dragon`). |
+| `additem` | `item` | `additem <id\|name> [count] [material]` | Adds item(s); material (`0..9`, `iron`..`daedric`, `elf`, `dwarf`, `adamantite`, `orc`, `daedra`, `leather`, `chain`) can also come first or combined (`daedric_claymore`). Supports substring matching + special aliases (`lockpick` stack, `grimoire`/`grimoire_of_the_worm`/`necro_grimoire`/`tome_of_unlife`/`necro_book`/`book_of_unlife`, `elixir_unlife`/`elixir_of_unlife`, `lich_ingredients`/`elixir_reagents`, `skinning_knife`/`flaying_knife`, `dragon`/`dwarven_dragon`/`dwemer_dragon`). |
 | `set_attr` | `set_stat`, `setstat`, `setattr`, `stat` | `set_attr <attrPrefix> <value>` | Sets an attribute (prefix match). |
 | `mod_attr` | `mod_stat` | `mod_attr <attrPrefix> <delta>` | Modifies an attribute by `<delta>` (prefix match). |
 | `give_stat_gear` | `stat_gear`, `overcap_gear` | `give_stat_gear [kit \| <attribute> [1..15]]` | Grants a 10-piece identified Stat Overcap QA Kit (non-overlapping slots) or a single stat ring (`1..15`) for testing `> 100` attribute overcap. |
@@ -108,9 +108,17 @@ This is the complete reference for all console commands currently implemented in
 * `living loot [full|supplies|gold|zero|none]` - Sets urban/world loot policy.
 * `living traits [dungeon|dungeons] [off|0|light|1|mid|2|high|3]` (alias `mobtraits`) - Sets wilderness or dungeon mob traits tier.
 * `living crisis <TYPE> [PHASE]` - Forces a crisis type/phase.
-* `living [site] spawn <KIND> [DETAIL]` (shorthand `living site <KIND> [DETAIL]`) - Spawns a specific LT encounter (`plea`, `checkpoint`, `camp`/`bandit`, `rest`/`merchant`/`caravan`, `quarantine`, `skirmish`/`urban`, `nemesis`, `meeting`, `adventurer`/`adv`, `naval`):
+* `living [site] spawn <KIND> [DETAIL]` (shorthand `living site <KIND> [DETAIL]`) - Spawns a specific LT encounter (`plea`, `checkpoint`, `camp`/`bandit`, `holdup`/`bandit_holdup`/`robbery`/`mugging`, `rest`/`merchant`/`caravan`, `quarantine`, `skirmish`/`urban`, `nemesis`, `meeting`, `adventurer`/`adv`, `naval`):
   * For `skirmish` / `urban`: optional `[DETAIL]` accepts any of the **41 exact `CRISIS_EVENTS` IDs** (e.g. `EVT_PLAGUE_RAT_SWARM`, `EVT_WAR_INTERPROVINCIAL`).
   * For `plea`: optional `[DETAIL]` spawns at `8m` using a short alias (`drunk`, `cart`, `hound`, `preacher`, `urchin`, `duelist`, `plague`, `famine`, `refugee`, `escort`) or exact `PLEA_TYPE`.
+  * For `holdup` / `robbery` / `mugging`: optional `town` spawns an urban nighttime holdup.
+* `living holdup <status|spawn|trigger|clear|kit|audit>` (aliases `robbery`, `mugging`) - QA suite for Bandit Holdup:
+  * `status` *(default)* - Prints region, time, location gates, cooldown remaining, bribe quote, 7th dynamic option, Underworld/Thieves Guild kin tier, and active site.
+  * `spawn [auto|town|town_night|road_night|road_day|wild_night]` - Spawns a holdup gang in front of the player (ignoring gates/cooldown).
+  * `trigger [force]` - Evaluates normal gates/cooldown and rolls (or forces with `force`) a holdup.
+  * `clear|reset` - Clears active holdup site, holdup cooldown, and settlement event cooldowns.
+  * `kit [gold]` - Seeds QA gear (gold, Longsword, Iron Cuirass, Healing potion) for surrender/stripping tests.
+  * `audit` - Prints context probabilities, gang sizes, and player build metrics.
 * `living encounter [kind]` - Triggers an LT wilderness encounter.
 * `living quest` - Accepts or completes the regional crisis contract.
 * `living formulas` / `living roll [Skill] [DC] [Formula]` (aliases `formula`, `check`) - Lists or tests LT roll formulas.
@@ -210,6 +218,13 @@ This is the complete reference for all console commands currently implemented in
 * **Windfall** *(requires Enhanced + Windfall enabled)*: `windfall <auto|normal|windy|storm|gust|bright|ruffle|leaves|status>`.
 * **Foraging** *(requires Foraging enabled, offline only)*: `Foraging_Tools 0/1 n`.
 * **Come Sail Away** *(requires CSA runtime active)*: `giveboat [hull] [variant]`, `placeboat [hull] [variant]`, `printboats`, `identifyboat`, `purgeboat [index]`.
+* **Procedural Mini-Locations (`md_*`):**
+  * `md_list` - Lists all registered mini-location blueprints and active runtime instances (coordinates, foes alive, encounter group, leader, cleared state).
+  * `md_spawn <typeId> [safe|hostile] [groupId]` - Force-spawns a mini-location at the player's current world pixel.
+  * `md_tp [typeId]` - Teleports near an active mini-location (facing entrance for slope caves).
+  * `md_enter <typeId>` - Spawns (if needed) and enters an underground mini-location directly.
+  * `md_export <typeId>` - Exports a mini-location blueprint as a Blueprint v1 JSON string.
+  * `md_import <json>` - Validates and registers an external Blueprint v1 JSON mini-location at runtime.
 * **Player View, Foe Bodies & Lycanthropy QA Helpers:**
   * `player_view` (`pview`): `player_view [status | fp <2d|3d> | tp <2d|3d> | <2d|3d> <2d|3d> | inv <follow|3d|paperdoll> | look <skins|layered|paperdoll> | toggle]` - Inspects or toggles independent 2D/3D First-Person/Third-Person rendering, inventory figure mode, Profile 2D look, and camera perspective.
   * `foe_bodies` (`fview`, `mwfoes`): `foe_bodies [status | 2d | 3d | off | near | all | toggle]` - Inspects or toggles Morrowind 3D foe bodies (`mwFoeBodies`).
