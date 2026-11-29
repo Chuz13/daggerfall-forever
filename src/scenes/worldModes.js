@@ -8926,37 +8926,36 @@ export function createWorldModes(host) {
       }
       interiorFoes = makeInteriorFoes(ctx);   // IF: the pool lives exactly as long as the interior does
       interiorGuards = makeInteriorGuards(ctx);   // ROAD-B: ...and so does the watch that can be called into it
+      if (interiorMiniDungeon?.site) {
+        const dm = hit.door?.matrix;
+        for (const meta of hit.miniDungeonContainersMeta ?? []) {
+          if (meta.kind !== 'pile' || !dm) continue;
+          const mdCont = interiorMiniDungeon.site.containers?.find((x) => x.id === meta.id);
+          if (!mdCont) continue;
+          const wx = dm[0] * meta.x + dm[4] * meta.y + dm[8] * meta.z + dm[12];
+          const wy = dm[1] * meta.x + dm[5] * meta.y + dm[9] * meta.z + dm[13];
+          const wz = dm[2] * meta.x + dm[6] * meta.y + dm[10] * meta.z + dm[14];
+          interiorDropped.seedPile(mdCont.items, [wx, wy, wz], { archive: meta.archive || 216, record: meta.record ?? 0 }, mdCont.id, null, { unsaved: true });
+        }
+      }
       if (!_enemyRestoreInProgress) {
-        if (interiorMiniDungeon?.site) {
-          const dm = hit.door?.matrix;
-          for (const meta of hit.miniDungeonContainersMeta ?? []) {
-            if (meta.kind !== 'pile' || !dm) continue;
-            const mdCont = interiorMiniDungeon.site.containers?.find((x) => x.id === meta.id);
-            if (!mdCont) continue;
-            const wx = dm[0] * meta.x + dm[4] * meta.y + dm[8] * meta.z + dm[12];
-            const wy = dm[1] * meta.x + dm[5] * meta.y + dm[9] * meta.z + dm[13];
-            const wz = dm[2] * meta.x + dm[6] * meta.y + dm[10] * meta.z + dm[14];
-            interiorDropped.seedPile(mdCont.items, [wx, wy, wz], { archive: meta.archive || 216, record: meta.record ?? 0 }, mdCont.id, null, { unsaved: true });
-          }
-        }
-        if (interiorMiniDungeon?.site) {
-          const siteId = interiorMiniDungeon.instanceId;
-          const typeId = interiorMiniDungeon.typeId;
-          const spawned = spawnMiniDungeonInteriorFoes(interiorMiniDungeon.site, interiorFoes, ctx, {
-            onFoesUpdated: (aliveCount) => {
-              if (interiorMiniDungeon?.instanceId !== siteId) return;
-              const res = host.miniDungeonsHost?.director?.setFoesAlive?.(siteId, aliveCount);
-              if (res?.justCleared) {
-                const bp = getMiniLocationBlueprint(typeId);
-                const label = bp?.nameKey ? t(bp.nameKey, bp.name || bp.id) : (bp?.name || typeId);
-                say(t('miniDungeons.cleared', '{name} cleared!', { name: label }));
-              }
-            },
-          });
-          interiorMiniDungeon.stopFoeWatch = spawned.stop;
-        } else {
-          spawnCultInteriorGuardians(playerEntity, interiorBuilding, homeTownOf(interiorBuilding), interiorFoes, ctx, { say, nowMinutes: Math.floor(worldMinutes()) });
-        }
+        spawnCultInteriorGuardians(playerEntity, interiorBuilding, homeTownOf(interiorBuilding), interiorFoes, ctx, { say, nowMinutes: Math.floor(worldMinutes()) });
+      }
+      if (!_enemyRestoreInProgress && interiorMiniDungeon?.site) {
+        const siteId = interiorMiniDungeon.instanceId;
+        const typeId = interiorMiniDungeon.typeId;
+        const spawned = spawnMiniDungeonInteriorFoes(interiorMiniDungeon.site, interiorFoes, ctx, {
+          onFoesUpdated: (aliveCount) => {
+            if (interiorMiniDungeon?.instanceId !== siteId) return;
+            const res = host.miniDungeonsHost?.director?.setFoesAlive?.(siteId, aliveCount);
+            if (res?.justCleared) {
+              const bp = getMiniLocationBlueprint(typeId);
+              const label = bp?.nameKey ? t(bp.nameKey, bp.name || bp.id) : (bp?.name || typeId);
+              say(t('miniDungeons.cleared', '{name} cleared!', { name: label }));
+            }
+          },
+        });
+        interiorMiniDungeon.stopFoeWatch = spawned.stop;
       }
       ownerFoes.pools(interiorFoes, interiorGuards);   // HOST-CLOCK (scenes/ownerCatchUp.js): online with anyone else in the building's room, both pools take my clamped frame in FOE-CATCHUP's steps on the page's one plan - my player's pace, never past it
       _intNetOn = false; ensureInteriorNet();   // QUEST-PARTY phase 3b: online, the building's foes ride the room's own lane
@@ -14740,6 +14739,7 @@ export function createWorldModes(host) {
         const e = createMiniDungeonInteriorEntry(site, bp, {
           hatchWorldPos,
           hatchYaw: Number.isFinite(md.yaw) ? md.yaw : 0,
+          regionIndex: Number.isInteger(md.regionIndex) ? md.regionIndex : (Number.isInteger(site.regionIndex) ? site.regionIndex : (playerEntity?.currentRegionIndex ?? 0)),
           uploadRecord: host.uploadRecord,
         });
         if (!e) return false;
@@ -14874,6 +14874,7 @@ export function createWorldModes(host) {
       const e = createMiniDungeonInteriorEntry(site, bp, {
         hatchWorldPos: opts.worldPos ?? host.miniDungeonsHost?.siteCenterWorld?.(site) ?? [...player.pos],
         hatchYaw: opts.yaw ?? site?.yaw ?? cam.yaw,
+        regionIndex: Number.isInteger(site?.regionIndex) ? site.regionIndex : (playerEntity?.currentRegionIndex ?? 0),
         uploadRecord: host.uploadRecord,
       });
       return e ? enterInteriorCore(e.hit, e.entries, { building: e.building }) : false;

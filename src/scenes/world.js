@@ -16753,7 +16753,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         // is landing (GameObjectHelper.cs:1073-1076) and overlays the
         // saved pools once the fresh ones are minted.
         if (extras.interior?.caravanRoom) extras.interior = { ...extras.interior, caravanAt: parkedCaravanAt(extras.modData?.[HCC_VENDOR] ?? null) };   // WAGONS2 (AUDIT): the save's caravan where it was parked (the runtime's is restored after)
-        miniDungeonsHost?.restore?.(extras.miniDungeons ?? null);
+        miniDungeonsHost?.restore?.(extras.modData?.miniDungeons ?? snap?.miniDungeons ?? null);
         _travelIgnoredMiniDungeons.clear();
         const inside = extras.interior
           ? await (modes?.restoreInterior?.(extras.interior, [lx, ly, lz], {
@@ -29671,6 +29671,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     worldMinutes,
     playerLevel: () => playerEntity?.level ?? 1,
+    playerGender: () => playerEntity?.gender ?? 'male',
     playerPos: () => (walkMode && playerSpawned ? player.pos : cam.pos),
     currentPixel: () => playerTravelPixel(),
     hasLocationAtPixel: (px, py) => locationIndex.has(`${px},${py}`),

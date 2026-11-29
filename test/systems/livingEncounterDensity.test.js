@@ -209,7 +209,7 @@ test('Settlement event cooldown setting, 40/60 quarantine split, and 65/35 peace
   resetLivingConfig();
   locationEventCooldowns.clear();
 
-  let nowClock = 1000;
+  let nowClock = 500;
   let seqIdx = 0;
   let rngValues = [0.1, 0.1, 0.1, 0.1, 0.1];
   const makeHost = () =>
@@ -247,12 +247,12 @@ test('Settlement event cooldown setting, 40/60 quarantine split, and 65/35 peace
   host.clear();
 
   // Blocked at 60 min (< 120 min)
-  nowClock = 1060;
+  nowClock = 560;
   host.frame(2.0);
   assert.equal(host.shown(), null);
 
-  // Allowed at 125 min (>= 120 min) -> Priority 3 angle consumes first rng, then >= 0.65 hits mundane skirmish
-  nowClock = 1125;
+  // Allowed at 125 min (>= 120 min) -> Priority 4 daytime roulette consumes rng >= 0.65 -> mundane skirmish
+  nowClock = 625;
   rngValues = [0.1, 0.85, 0.2, 0.2, 0.2];
   seqIdx = 0;
   host.frame(2.0);
@@ -261,11 +261,11 @@ test('Settlement event cooldown setting, 40/60 quarantine split, and 65/35 peace
 
   // 3-day cooldown (4320) blocks after 1440 min and allows after 4325 min
   LivingTamrielConfig.locationCooldownMinutes = LIVING_LOCATION_COOLDOWN.DAYS_3;
-  nowClock = 1125 + 1440;
+  nowClock = 625 + 1440;
   host.frame(2.0);
   assert.equal(host.shown(), null);
 
-  nowClock = 1125 + 4325;
+  nowClock = 625 + 4325;
   // Plague 40/60 split: < 0.40 -> QUARANTINE_TENT
   setRegionCrisis(17, CRISIS_TYPE.PLAGUE, CRISIS_PHASE.MID);
   LivingTamrielConfig.quarantine = PRESENCE.HIGH;

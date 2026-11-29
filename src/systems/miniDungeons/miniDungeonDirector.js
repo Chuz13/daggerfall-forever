@@ -45,7 +45,7 @@ export function createMiniDungeonDirector() {
     return null;
   }
 
-  function createSite({ px, py, bp, climateBase, playerLevel = 1, forcedHostile = null, forcedGroupId = null, rng = Math.random }) {
+  function createSite({ px, py, bp, climateBase, playerLevel = 1, playerGender = 'male', forcedHostile = null, forcedGroupId = null, rng = Math.random }) {
     const enemyChance = Number(getPref('miniDungeonEnemyChance') ?? 0.7);
     const lootAmountMult = Number(getPref('miniDungeonLootAmount') ?? 1);
     const lootQualityMult = Number(getPref('miniDungeonLootQuality') ?? 1);
@@ -67,6 +67,7 @@ export function createMiniDungeonDirector() {
         unlocked: lockValue <= 0,
         items: generateMiniDungeonContainerLoot(effectiveCont, {
           playerLevel,
+          gender: playerGender,
           lootAmountMult,
           lootQualityMult,
           rng,
@@ -101,7 +102,7 @@ export function createMiniDungeonDirector() {
     return site;
   }
 
-  function considerPixel({ px, py, climateBase, hasLocation = false, isOcean = false, nowMinutes = 0, playerLevel = 1, rng = Math.random }) {
+  function considerPixel({ px, py, climateBase, hasLocation = false, isOcean = false, nowMinutes = 0, playerLevel = 1, playerGender = 'male', rng = Math.random }) {
     if (getPref('miniDungeonsEnabled') === false) return null;
     if (hasLocation) return null;
     const existing = getSiteByPixel(px, py);
@@ -120,16 +121,16 @@ export function createMiniDungeonDirector() {
 
     const bp = pickMiniLocationBlueprint(climateBase, rng, isOcean ? ['sea_island'] : ['overworld', 'underground']);
     if (!bp) return null;
-    return createSite({ px, py, bp, climateBase, playerLevel, rng });
+    return createSite({ px, py, bp, climateBase, playerLevel, playerGender, rng });
   }
 
-  function forceSpawn({ px, py, typeId, climateBase = 300, nowMinutes = 0, playerLevel = 1, forcedHostile = null, forcedGroupId = null, rng = Math.random }) {
+  function forceSpawn({ px, py, typeId, climateBase = 300, nowMinutes = 0, playerLevel = 1, playerGender = 'male', forcedHostile = null, forcedGroupId = null, rng = Math.random }) {
     const prev = getSiteByPixel(px, py);
     if (prev) active.delete(prev.id);
     const bp = typeId ? getMiniLocationBlueprint(typeId) : pickMiniLocationBlueprint(climateBase, rng, ['overworld', 'underground']);
     if (!bp) return null;
     cooldowns.set(pxKey(px, py), nowMinutes + MINI_DUNGEON_COOLDOWN_MINUTES);
-    return createSite({ px, py, bp, climateBase, playerLevel, forcedHostile, forcedGroupId, rng });
+    return createSite({ px, py, bp, climateBase, playerLevel, playerGender, forcedHostile, forcedGroupId, rng });
   }
 
   function markDiscovered(id) {

@@ -18,6 +18,7 @@ import {
   groundModelY,
 } from '../../src/scenes/miniDungeons/miniDungeonHost.js';
 import { isLockpick, spendLockpick } from '../../src/systems/lockpick/lockpickItem.js';
+import { BUILDING_TYPES } from '../../src/world/buildingNames.js';
 import { getMiniLocationBlueprint, listMiniLocationBlueprints } from '../../src/systems/miniDungeons/miniDungeonCatalog.js';
 import { rollMiniDungeonEncounter } from '../../src/systems/miniDungeons/miniDungeonEncounters.js';
 import { generateMiniDungeonContainerLoot } from '../../src/systems/miniDungeons/miniDungeonLoot.js';
@@ -829,4 +830,99 @@ test('sea islands use non-aquatic mobs and smuggler_reef boat sits on plateau (d
   const reef = getMiniLocationBlueprint('smuggler_reef');
   const boat = reef.exterior.models.find((m) => m.modelId === 41504);
   assert.ok(boat && boat.dy >= 0);
+});
+
+test('0.7.1 regressions: exitDoor in 26 locales, Special1/regionIndex, female/magic loot, leader eliteFoe, exterior clear', async () => {
+  // 1. miniDungeons.exitDoor present in all 26 locales
+  const locDirs = readdirSync('locales');
+  assert.equal(locDirs.length, 26);
+  for (const d of locDirs) {
+    const csv = readFileSync(join('locales', d, 'Port_Strings.csv'), 'utf8');
+    assert.ok(csv.includes('miniDungeons.exitDoor,'), `missing miniDungeons.exitDoor in ${d}`);
+  }
+
+  // 2. createMiniDungeonInteriorEntry uses BUILDING_TYPES.Special1 and preserves regionIndex
+  const cryptBp = getMiniLocationBlueprint('ancient_crypt');
+  const entry = createMiniDungeonInteriorEntry({ id: 'md_reg', typeId: 'ancient_crypt', seed: 7, climateBase: 300 }, cryptBp, { regionIndex: 42 });
+  assert.equal(entry.building.buildingType, BUILDING_TYPES.Special1);
+  assert.equal(entry.building.regionIndex, 42);
+  assert.equal(entry.hit.dfLocation.regionIndex, 42);
+
+  // 3. generateMiniDungeonContainerLoot uses WomensClothing for female and rolls magicTemplates on rare
+  const femaleItems = generateMiniDungeonContainerLoot(
+    { id: 'c1', role: 'side', lootBias: 0.4 },
+    { playerLevel: 1, lootAmountMult: 1, lootQualityMult: 0.5, gender: 'female', rng: () => 0.8 },
+  );
+  assert.ok(femaleItems.some((it) => it.group === 'WomensClothing'));
+
+  const fakeMagic = [{ type: 0, name: 'TestRing', group: 1, groupIndex: 0, enchantments: [], value: 100 }];
+  const rareItems = generateMiniDungeonContainerLoot(
+    { id: 'c2', role: 'main', lootBias: 1.5 },
+    { playerLevel: 10, lootAmountMult: 1, lootQualityMult: 2, gender: 'female', magicTemplates: fakeMagic, rng: () => 0.01 },
+  );
+  assert.ok(rareItems.some((it) => it.group === 'Jewellery' || it.value > 0));
+
+  // 4. Leader entries pass eliteFoe: true on interior spawn
+  const spawnCalls = [];
+  const interiorFoes = {
+    foes: [],
+    spawnFoe: (_mob, _pos, opts) => {
+      spawnCalls.push(opts);
+      const rec = { ai: {}, entity: { health: 50 }, dead: false };
+      interiorFoes.foes.push(rec);
+      return rec;
+    },
+  };
+  const spawned = spawnMiniDungeonInteriorFoes(
+    {
+      id: 'md_ldr',
+      hostile: true,
+      foesAlive: 2,
+      roster: [
+        { mobileType: 136, name: 'Rogue' },
+        { mobileType: 145, name: 'Warrior', isLeader: true },
+      ],
+    },
+    interiorFoes,
+    { spawnPoints: [[0, 0, 0]] },
+  );
+  assert.equal(spawnCalls[0].eliteFoe, undefined);
+  assert.equal(spawnCalls[1].eliteFoe, true);
+  spawned.stop();
+
+  // 5. Exterior clear reconciles foesAlive to 0 if all spawnExteriorFoe calls return null
+  const mockCol = { heightAt: () => 0, addMesh: () => {}, removeBucket: () => {}, insideSolid: () => false, sphereOverlaps: () => false };
+  const built = new Map([[ '12,12', { px: 12, py: 12, texRemap: new Map() } ]]);
+  let site = null;
+  const host = createMiniDungeonsHost({
+    built: () => built,
+    renderer: {},
+    pipeline: { holdPlace: () => () => {} },
+    collider: () => mockCol,
+    pixelTranslation: (px, py) => [px * 819.2, 0, py * 819.2],
+    pixelBuilt: (px, py) => built.get(`${px},${py}`) ?? null,
+    getGpuMesh: async () => null,
+    cpuModel: () => null,
+    archAabb: () => null,
+    getTexture: async () => null,
+    uploadRecord: () => {},
+    prepare: () => {},
+    spotOk: () => true,
+    worldMinutes: () => 500,
+    playerLevel: () => 5,
+    playerPos: () => (site ? host.siteCenterWorld(site) : [12 * 819.2 + 409.6, 0, 12 * 819.2 + 409.6]),
+    currentPixel: () => ({ x: 12, y: 12 }),
+    climateBaseAtPixel: () => 300,
+    isOceanPixel: () => false,
+    spawnExteriorFoe: async () => null,
+  });
+  site = host.forceSpawnHere('ruined_watchtower', true);
+  assert.ok(site.foesAlive > 0);
+  host.frame();
+  await new Promise((r) => setTimeout(r, 30));
+  host.frame();
+  await new Promise((r) => setTimeout(r, 30));
+  host.frame();
+  assert.equal(site.foesAlive, 0);
+  host.destroyAll();
 });

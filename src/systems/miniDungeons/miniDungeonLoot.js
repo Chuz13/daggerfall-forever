@@ -8,6 +8,7 @@ import {
   createRandomOfGroup,
   createRandomWeapon,
   createRegularMagicItem,
+  getMagicItemTemplates,
 } from '../loot/loot.js';
 import { mintCondition, setItemFields } from '../item/itemTemplates.js';
 
@@ -58,6 +59,7 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
   magicTemplates = null,
   rng = Math.random,
 } = {}) {
+  const resolvedMagicTemplates = magicTemplates ?? getMagicItemTemplates();
   const isMain = containerSpec?.role === 'main';
   const bias = Math.max(0.4, Number(containerSpec?.lootBias) || 1);
   const amountMult = Math.max(0.25, Number(lootAmountMult) || 1);
@@ -81,8 +83,8 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
     let item = null;
     if (r < rareChance) {
       // Tier 3: Rare
-      if (magicTemplates && rng() < 0.45) {
-        item = createRegularMagicItem(magicTemplates, lvl, gender, rng);
+      if (resolvedMagicTemplates && rng() < 0.45) {
+        item = createRegularMagicItem(resolvedMagicTemplates, lvl, gender, rng);
       } else if (rng() < 0.5) {
         item = createRandomWeapon(lvl + 2, rng);
       } else {
@@ -114,7 +116,7 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
       } else if (pick < 0.72) {
         item = pickRandomPotion(rng, 'common');
       } else if (pick < 0.88) {
-        item = createRandomOfGroup('MensClothing', rng);
+        item = createRandomOfGroup(gender === 'female' ? 'WomensClothing' : 'MensClothing', rng);
       } else {
         item = createRandomOfGroup(rng() < 0.5 ? 'PlantIngredients1' : 'PlantIngredients2', rng);
       }
