@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Ihr schlüpft durch ihre Umzingelung in die Schat
 living.holdup.resEscapePartial,"Ihr brecht durch das Dickicht aus, kassiert aber einen Streifschlag (-{hp} TP, -{fatigue} Ausdauer)."
 living.holdup.resEscapeFail,Sie schneiden Euch den Fluchtweg ab! Kämpft (-{fatigue} Ausdauer).
 living.holdup.cleared,Ihr habt {name} und die Banditenbande besiegt! (+2 Regionsruf)
+living.holdup.kinGreet,"„Waffen runter! Einer von uns — wir berauben keine Kameraden. Zieht in Frieden, Freund.“"
+living.holdup.kingpinGreet,"„Bei den Schatten — Ihr seid es! Verzeiht den Hinterhalt, Boss. Nehmt diesen Anteil ({gold}G) als Tribut und geht in Frieden!“"
+living.holdup.kinOptPeace,Nicken und in Frieden auseinandergehen
+living.holdup.kingpinOptPeace,Tribut annehmen ({gold}G) und in Frieden ziehen
+living.holdup.kinOptAttack,Sie verraten und trotzdem angreifen! (-20 Unterwelt / Diebesgilde-Ruf)
+living.holdup.kinResPeace,"Die Banditen salutieren, stecken die Klingen weg und verschwinden in den Schatten."
+living.holdup.kingpinResTribute,Der Anführer überreicht einen schweren Tributbeutel (+{gold}G) und zieht sich respektvoll zurück.
+living.holdup.kinResBetray,„Verräter! Ihr greift Eure eigenen Leute an?!“ Die wütende Bande greift an! (-20 Unterwelt / Diebesgilde-Ruf)

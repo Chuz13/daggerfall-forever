@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Kau menyelinap keluar dari kepungan menuju bayang
 living.holdup.resEscapePartial,"Kau menerobos semak dan terkena sabetan tipis (-{hp} HP, -{fatigue} Stamina)."
 living.holdup.resEscapeFail,Jalan kaburmu terpotong! Bertarunglah (-{fatigue} Stamina).
 living.holdup.cleared,Kau mengalahkan {name} dan komplotan banditnya! (+2 Rep. Wilayah)
+living.holdup.kinGreet,"""Turunkan senjata! Dia bagian dari kita — kita tidak merampok saudara sendiri. Jalanlah dengan damai, kawan."""
+living.holdup.kingpinGreet,"""Demi bayangan — ternyata Anda! Maafkan penyergapan ini, bos. Terimalah upeti ini ({gold}g) dan lewatlah dengan damai!"""
+living.holdup.kinOptPeace,Mengangguk dan berpisah dengan damai
+living.holdup.kingpinOptPeace,Terima upeti ({gold}g) dan berpisah dengan damai
+living.holdup.kinOptAttack,Khianati mereka dan tetap serang! (-20 Rep. Bawah Tanah / Serikat Pencuri)
+living.holdup.kinResPeace,"Para bandit memberi hormat, menyarungkan pedang, dan lenyap ke bayangan."
+living.holdup.kingpinResTribute,Pemimpin menyerahkan kantong upeti berat (+{gold}g) lalu menarik pasukannya dengan hormat.
+living.holdup.kinResBetray,"""Pengkhianat! Kau berani menyerang kaummu sendiri?!"" Komplotan murka menyerang! (-20 Rep. Bawah Tanah / Serikat Pencuri)"

@@ -24,6 +24,10 @@ import {
   resolveHoldupDuel,
   resolveHoldupMagic,
   resolveHoldupEscape,
+  evaluateHoldupUnderworldRecognition,
+  resolveHoldupKinPeace,
+  resolveHoldupKinBetray,
+  BANDIT_HOLDUP_BETRAYAL_REP_PENALTY,
 } from '../../../src/systems/living/banditHoldup.js';
 import {
   LIVING_ENCOUNTER_SCALE,
@@ -45,6 +49,8 @@ import {
 } from '../../../src/systems/living/livingWorldSpawner.js';
 import { SKILLS } from '../../../src/systems/skills.js';
 import { equipTableOf, EQUIP_SLOTS } from '../../../src/systems/equip.js';
+import { SOCIAL_GROUPS } from '../../../src/formats/factionFile.js';
+import { THE_THIEVES_GUILD, THE_DARK_BROTHERHOOD } from '../../../src/systems/faction/factionRep.js';
 import { BAG_TEMPLATE } from '../../../src/net/bagLaw.js';
 
 function makePlayer(overrides = {}) {
@@ -433,7 +439,7 @@ describe('Bandit Holdup (Living Tamriel)', () => {
 
     const enMap = parseCsv(path.join(localesDir, 'en', 'Port_Strings.csv'));
     const holdupKeys = [...enMap.keys()].filter((k) => k.startsWith('living.holdup.'));
-    assert.equal(holdupKeys.length, 48);
+    assert.equal(holdupKeys.length, 56);
 
     const phOf = (s) => [...s.matchAll(/\{[a-zA-Z0-9_]+\}/g)].map((m) => m[0]).sort().join(',');
 
@@ -549,5 +555,81 @@ describe('Bandit Holdup (Living Tamriel)', () => {
     assert.match(clearOut, /Cleared active site/);
     assert.equal(sceneHost.getActiveSite(), null);
     assert.equal(getLastBanditHoldupMinute(), -999999);
+  });
+
+  it('recognizes Underworld/Thieves Guild kin (20+) & kingpin (95+), excludes Dark Brotherhood, and applies -20 betrayal penalty', async () => {
+    const dbOnly = makePlayer({
+      factionRep: { dict: new Map([[THE_DARK_BROTHERHOOD, { rep: 100 }], [THE_THIEVES_GUILD, { rep: 0 }]]) },
+    });
+    assert.equal(evaluateHoldupUnderworldRecognition(dbOnly).tier, 'none');
+
+    const kinPlayer = makePlayer({
+      sGroupReputations: Object.assign(new Array(11).fill(0), { [SOCIAL_GROUPS.Underworld]: 25 }),
+      factionRep: { dict: new Map([[THE_THIEVES_GUILD, { rep: 30 }]]) },
+    });
+    const kinRec = evaluateHoldupUnderworldRecognition(kinPlayer, { leaderLevel: 4, scale: 1 });
+    assert.equal(kinRec.tier, 'kin');
+    assert.equal(kinRec.tributeGold, 0);
+
+    const peaceRes = resolveHoldupKinPeace({ playerEntity: kinPlayer, recognition: kinRec });
+    assert.equal(peaceRes.outcome, HOLDUP_OUTCOME.KIN_PARTED);
+    assert.equal(peaceRes.releaseSite, true);
+
+    const kingpinPlayer = makePlayer({
+      goldPieces: 100,
+      sGroupReputations: Object.assign(new Array(11).fill(0), { [SOCIAL_GROUPS.Underworld]: 95 }),
+    });
+    const kingRec = evaluateHoldupUnderworldRecognition(kingpinPlayer, { leaderLevel: 5, scale: 2 });
+    assert.equal(kingRec.tier, 'kingpin');
+    assert.ok(kingRec.tributeGold > 0);
+    const tribRes = resolveHoldupKinPeace({ playerEntity: kingpinPlayer, recognition: kingRec });
+    assert.equal(tribRes.outcome, HOLDUP_OUTCOME.KINGPIN_TRIBUTE);
+    assert.equal(kingpinPlayer.goldPieces, 100 + kingRec.tributeGold);
+
+    // ChoiceWindow integration: 2 options when recognized; option 2 attacks and applies -20 rep
+    const pool = [];
+    const opened = [];
+    const host = createLivingSceneHost({
+      feet: () => [0, 0, 0],
+      ready: () => true,
+      clock: () => 1320,
+      regionIndex: () => 17,
+      inLocationRect: () => false,
+      onRoad: () => true,
+      heightAt: () => 0,
+      playerEntity: () => kinPlayer,
+      spawn: async (_t, feet) => {
+        const rec = { feet: [...feet], entity: { health: 100, maxHealth: 100, items: [] }, ai: { isHostile: false } };
+        pool.push(rec);
+        return rec;
+      },
+      remove: (f) => {
+        const i = pool.indexOf(f);
+        if (i >= 0) pool.splice(i, 1);
+      },
+      inPool: (f) => pool.includes(f),
+      say: () => {},
+      openChoice: (spec) => opened.push(spec),
+    });
+    const bp = buildLivingSiteBlueprint({
+      kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+      centerX: 2,
+      centerZ: 2,
+      heightAt: () => 0,
+      regionIndex: 17,
+      playerEntity: kinPlayer,
+      nowMinutes: 1320,
+      onRoad: true,
+      rng: () => 0.5,
+    });
+    host.standBlueprint(bp);
+    await new Promise((r) => setTimeout(r, 10));
+    host.frame(1.1);
+    assert.equal(opened[0].options.length, 2);
+    opened[0].options[1].action();
+    assert.equal(kinPlayer.sGroupReputations[SOCIAL_GROUPS.Underworld], 25 + BANDIT_HOLDUP_BETRAYAL_REP_PENALTY);
+    assert.equal(kinPlayer.factionRep.dict.get(THE_THIEVES_GUILD).rep, 30 + BANDIT_HOLDUP_BETRAYAL_REP_PENALTY);
+    assert.equal(pool.length, 5);
+    assert.equal(pool[0].ai.isHostile, true);
   });
 });

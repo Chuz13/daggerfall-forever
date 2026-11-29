@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Te escurres de su cerco hacia las sombras (-{fati
 living.holdup.resEscapePartial,"Escapas entre la maleza sufriendo un roce (-{hp} Salud, -{fatigue} Fatiga)."
 living.holdup.resEscapeFail,¡Cortan tu ruta de escape! Defiéndete (-{fatigue} Fatiga).
 living.holdup.cleared,¡Derrotaste a {name} y su banda de ladrones! (+2 Rep. regional)
+living.holdup.kinGreet,"«¡Bajad las hojas! Es uno de los nuestros — no robamos a los hermanos. Sigue en paz, amigo.»"
+living.holdup.kingpinGreet,"«¡Por las sombras — eres tú! Perdona la emboscada, jefe. Toma esta parte ({gold} oro) como tributo y pasa en paz!»"
+living.holdup.kinOptPeace,Asentir y marcharse en paz
+living.holdup.kingpinOptPeace,Aceptar el tributo ({gold} oro) y marcharse en paz
+living.holdup.kinOptAttack,¡Traicionarlos y atacar de todos modos! (-20 Rep. Hampa / Gremio de Ladrones)
+living.holdup.kinResPeace,"Los bandidos saludan, envainan sus armas y se disuelven en las sombras."
+living.holdup.kingpinResTribute,El líder entrega una pesada bolsa de tributo (+{gold} oro) y retira a la banda con respeto.
+living.holdup.kinResBetray,«¡Traidor! ¡¿Te atreves a atacar a los tuyos?!» ¡La banda furiosa ataca! (-20 Rep. Hampa / Gremio de Ladrones)

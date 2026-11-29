@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Ви вислизаєте з оточення в 
 living.holdup.resEscapePartial,"Ви прориваєтеся крізь хащі, отримавши ковзний удар (-{hp} HP, -{fatigue} сил)."
 living.holdup.resEscapeFail,Шлях до втечі відрізано! Доведеться битися (-{fatigue} сил).
 living.holdup.cleared,Ви здолали {name} та його зграю! (+2 реп. регіону)
+living.holdup.kinGreet,"«Опустити клинки! Своя людина — своїх ми не грабуємо. Проходь із миром, друже.»"
+living.holdup.kingpinGreet,"«Іменем тіней — це ж ви! Пробачте засідку, босе. Візьміть частку ({gold} зол.) як данину й ідіть із миром!»"
+living.holdup.kinOptPeace,Кивнути й розійтися з миром
+living.holdup.kingpinOptPeace,Прийняти данину ({gold} зол.) і розійтися з миром
+living.holdup.kinOptAttack,Зрадити своїх і все одно напасти! (-20 реп. Підпілля / Гільдії Злодіїв)
+living.holdup.kinResPeace,"Розбійники салютують, ховають клинки й розчиняються в тінях."
+living.holdup.kingpinResTribute,Ватажок простягає важкий гаманець данини (+{gold} зол.) і шанобливо відводить зграю.
+living.holdup.kinResBetray,«Зрадник! На своїх пішов?!» Розлючена зграя кидається в бій! (-20 реп. Підпілля / Гільдії Злодіїв)

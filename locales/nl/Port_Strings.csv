@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Je glipt uit hun omsingeling de schaduwen in (-{f
 living.holdup.resEscapePartial,"Je breekt door het struikgewas met een schampschot (-{hp} Gezondheid, -{fatigue} Uithouding)."
 living.holdup.resEscapeFail,Ze sneden je vluchtroute af! Vecht (-{fatigue} Uithouding).
 living.holdup.cleared,Je hebt {name} en de bandietenbende verslagen! (+2 Regionale Rep)
+living.holdup.kinGreet,"""Staal omlaag! Een van ons — wij beroven onze eigen lui niet. Ga in vrede, vriend."""
+living.holdup.kingpinGreet,"""Bij de schaduwen — u bent het! Vergeef de hinderlaag, baas. Neem dit deel ({gold}g) als tribuut en trek in vrede verder!"""
+living.holdup.kinOptPeace,Knik en ga in vrede uiteen
+living.holdup.kingpinOptPeace,Aanvaard het tribuut ({gold}g) en ga in vrede uiteen
+living.holdup.kinOptAttack,Verraad ze en val toch aan! (-20 Onderwereld / Dievengilde Rep)
+living.holdup.kinResPeace,"De bandieten groeten, bergen hun wapens op en verdwijnen in de schaduwen."
+living.holdup.kingpinResTribute,De leider overhandigt een zware buidel tribuut (+{gold}g) en trekt de bende eerbiedig terug.
+living.holdup.kinResBetray,"""Verrader! Durf je je eigen mensen aan te vallen?!"" De woedende bende valt aan! (-20 Onderwereld / Dievengilde Rep)"

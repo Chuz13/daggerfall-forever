@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Bạn lách khỏi vòng vây vào bóng tối (-
 living.holdup.resEscapePartial,"Bạn phá vây qua bụi rậm, bị sượt một đòn (-{hp} Máu, -{fatigue} Thể lực)."
 living.holdup.resEscapeFail,Chúng chặn đường thoát của bạn rồi! Chiến đấu thôi (-{fatigue} Thể lực).
 living.holdup.cleared,Bạn đã đánh bại {name} và băng cướp! (+2 Danh tiếng vùng)
+living.holdup.kinGreet,"""Hạ đao xuống! Người nhà cả — ta không cướp anh em mình. Đi bình an nhé, bạn."""
+living.holdup.kingpinGreet,"""Nhờ bóng tối — là ngài! Xin thứ lỗi vì đã phục kích, đại ca. Xin nhận phần này ({gold}v) làm lễ vật và bình an qua đường!"""
+living.holdup.kinOptPeace,Gật đầu và chia tay trong hòa bình
+living.holdup.kingpinOptPeace,Nhận lễ vật ({gold}v) và chia tay trong hòa bình
+living.holdup.kinOptAttack,Phản bội và vẫn tấn công! (-20 Danh tiếng Ngầm / Hội Trộm)
+living.holdup.kinResPeace,"Lũ cướp chào kính, tra kiếm vào vỏ rồi tan vào bóng tối."
+living.holdup.kingpinResTribute,Thủ lĩnh dâng túi lễ vật nặng (+{gold}v) và kính cẩn rút cả băng đi.
+living.holdup.kinResBetray,"""Kẻ phản bội! Ngươi dám đánh người nhà à?!"" Cả băng phẫn nộ lao vào! (-20 Danh tiếng Ngầm / Hội Trộm)"

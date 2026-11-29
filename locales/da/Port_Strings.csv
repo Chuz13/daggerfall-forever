@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Du smutter forbi deres omringning ind i skyggerne
 living.holdup.resEscapePartial,"Du bryder fri gennem krattet med et strejfslag (-{hp} Liv, -{fatigue} Udholdenhed)."
 living.holdup.resEscapeFail,De afskar din flugtvej! Kæmp (-{fatigue} Udholdenhed).
 living.holdup.cleared,Du besejrede {name} og deres banditbande! (+2 Regionalt Ry)
+living.holdup.kinGreet,"""Sænk klingerne! En af vore egne — vi plyndrer ikke vores egne. Gå i fred, ven."""
+living.holdup.kingpinGreet,"""Ved skyggerne — det er jer! Tilgiv bagholdet, chef. Tag denne andel ({gold}g) som tribut og drag i fred!"""
+living.holdup.kinOptPeace,Nik og skilles i fred
+living.holdup.kingpinOptPeace,Modtag tributten ({gold}g) og drag i fred
+living.holdup.kinOptAttack,Forråd dem og angrib alligevel! (-20 Underverden / Tyvelaug Ry)
+living.holdup.kinResPeace,"Banditterne hilser, stikker klingerne i skeden og smelter ind i skyggerne."
+living.holdup.kingpinResTribute,Lederen rækker en tung tributpung (+{gold}g) og trækker banden tilbage med respekt.
+living.holdup.kinResBetray,"""Forræder! Vover du at vende dig mod dine egne?!"" Den rasende bande angriber! (-20 Underverden / Tyvelaug Ry)"

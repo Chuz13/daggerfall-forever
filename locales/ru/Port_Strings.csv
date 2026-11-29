@@ -11286,3 +11286,11 @@ living.holdup.resEscapeSuccess,Вы выскальзываете из кольц
 living.holdup.resEscapePartial,"Вы прорываетесь сквозь кусты, получив скользящий удар (-{hp} HP, -{fatigue} сил)."
 living.holdup.resEscapeFail,Путь отступления отрезан! Приходится драться (-{fatigue} сил).
 living.holdup.cleared,Вы разгромили {name} и его шайку! (+2 реп. региона)
+living.holdup.kinGreet,"«Опустить клинки! Свой человек — своих мы не грабим. Проходи с миром, дружище.»"
+living.holdup.kingpinGreet,"«Во имя теней — это же вы! Простите засаду, босс. Возьмите долю ({gold} зол.) в знак уважения и ступайте с миром!»"
+living.holdup.kinOptPeace,Кивнуть и разойтись с миром
+living.holdup.kingpinOptPeace,Принять дань ({gold} зол.) и разойтись с миром
+living.holdup.kinOptAttack,Предать своих и всё равно напасть! (-20 реп. Подполья / Гильдии Воров)
+living.holdup.kinResPeace,"Разбойники салютуют, убирают клинки и растворяются в тенях."
+living.holdup.kingpinResTribute,Главарь протягивает тяжёлый кошель дани (+{gold} зол.) и с поклоном уводит шайку.
+living.holdup.kinResBetray,«Предатель! На своих пошёл?!» Взбешённая шайка бросается в бой! (-20 реп. Подполья / Гильдии Воров)

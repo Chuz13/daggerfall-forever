@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Vous glissez hors de leur cercle dans les ombres 
 living.holdup.resEscapePartial,"Vous percez à travers les buissons au prix d’une estafilade (-{hp} PV, -{fatigue} Fatigue)."
 living.holdup.resEscapeFail,Ils coupent votre retraite ! Battez-vous (-{fatigue} Fatigue).
 living.holdup.cleared,Vous avez vaincu {name} et sa bande de brigands ! (+2 Rép. régionale)
+living.holdup.kinGreet,"« Baissez vos lames ! Un des nôtres — on ne détrousse pas les siens. Passez en paix, l'ami. »"
+living.holdup.kingpinGreet,"« Par les ombres — c'est vous ! Pardonnez l'embuscade, patron. Prenez cette part ({gold} po) en tribut et passez en paix ! »"
+living.holdup.kinOptPeace,Hocher la tête et se séparer en paix
+living.holdup.kingpinOptPeace,Accepter le tribut ({gold} po) et partir en paix
+living.holdup.kinOptAttack,Les trahir et attaquer quand même ! (-20 Rép. Pègre / Guilde des Voleurs)
+living.holdup.kinResPeace,"Les brigands saluent, rengainent leurs lames et se fondent dans les ombres."
+living.holdup.kingpinResTribute,Le chef remet une lourde bourse de tribut (+{gold} po) et retire sa bande avec respect.
+living.holdup.kinResBetray,« Traître ! Tu oses attaquer les tiens ?! » La bande furieuse attaque ! (-20 Rép. Pègre / Guilde des Voleurs)

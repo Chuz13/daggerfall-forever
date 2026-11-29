@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Você escapa do cerco pelas sombras (-{fatigue} F
 living.holdup.resEscapePartial,"Você rompe pelo mato levando um golpe de raspão (-{hp} Vida, -{fatigue} Fadiga)."
 living.holdup.resEscapeFail,Cortaram sua rota de fuga! Lute (-{fatigue} Fadiga).
 living.holdup.cleared,Você derrotou {name} e seu bando! (+2 Rep. regional)
+living.holdup.kinGreet,"""Abaixem as lâminas! É um dos nossos — não roubamos os irmãos. Siga em paz, amigo."""
+living.holdup.kingpinGreet,"""Pelas sombras — é você! Perdoe a emboscada, chefe. Aceite esta parte ({gold}o) como tributo e passe em paz!"""
+living.holdup.kinOptPeace,Acenar e seguir em paz
+living.holdup.kingpinOptPeace,Aceitar o tributo ({gold}o) e partir em paz
+living.holdup.kinOptAttack,Traí-los e atacar mesmo assim! (-20 Rep. Submundo / Guilda dos Ladrões)
+living.holdup.kinResPeace,"Os bandidos saúdam, embainham as lâminas e somem nas sombras."
+living.holdup.kingpinResTribute,O líder entrega uma bolsa pesada de tributo (+{gold}o) e retira o bando com respeito.
+living.holdup.kinResBetray,"""Traidor! Ousa atacar os seus?!"" O bando enfurecido ataca! (-20 Rep. Submundo / Guilda dos Ladrões)"
