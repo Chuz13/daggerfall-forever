@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Sgusci oltre il loro accerchiamento nelle ombre (
 living.holdup.resEscapePartial,"Ti apri un varco tra i cespugli subendo un colpo di striscio (-{hp} Salute, -{fatigue} Fatica)."
 living.holdup.resEscapeFail,Tagliano la tua via di fuga! Combatti (-{fatigue} Fatica).
 living.holdup.cleared,Hai sconfitto {name} e la sua banda! (+2 Rep. regionale)
+living.holdup.kinGreet,"""Giù le lame! È uno dei nostri — non derubiamo i fratelli. Vai in pace, amico."""
+living.holdup.kingpinGreet,"""Per le ombre — sei tu! Perdona l'imboscata, capo. Prendi questa quota ({gold} oro) come tributo e passa in pace!"""
+living.holdup.kinOptPeace,Annuire e separarsi in pace
+living.holdup.kingpinOptPeace,Accettare il tributo ({gold} oro) e andarsene in pace
+living.holdup.kinOptAttack,Tradirli e attaccare comunque! (-20 Rep. Malavita / Gilda dei Ladri)
+living.holdup.kinResPeace,"I briganti salutano, rinfoderano le lame e svaniscono nell'ombra."
+living.holdup.kingpinResTribute,Il capo porge una pesante borsa di tributo (+{gold} oro) e ritira la banda con rispetto.
+living.holdup.kinResBetray,"""Traditore! Osi colpire i tuoi compagni?!"" La banda furiosa attacca! (-20 Rep. Malavita / Gilda dei Ladri)"

@@ -770,5 +770,21 @@ export const LIVING_WORDS = Object.freeze({
     t('living.holdup.resEscapeFail', 'They cut off your escape route! Stand and fight (-{fatigue} Fatigue).', { fatigue }),
   holdupCleared: (name) =>
     t('living.holdup.cleared', 'You defeated {name} and their brigand gang! (+2 Regional Rep)', { name }),
+  holdupKinGreet: () =>
+    t('living.holdup.kinGreet', '"Hold your blades! One of our own — we don\'t rob our kin. Walk in peace, friend."'),
+  holdupKingpinGreet: (gold) =>
+    t('living.holdup.kingpinGreet', '"By the shadows — it\'s you! Forgive the ambush, boss. Take this cut ({gold}g) as tribute, and pass in peace!"', { gold }),
+  holdupKinOptPeace: () =>
+    t('living.holdup.kinOptPeace', 'Nod and part ways in peace'),
+  holdupKingpinOptPeace: (gold) =>
+    t('living.holdup.kingpinOptPeace', 'Accept the tribute ({gold}g) and part ways in peace', { gold }),
+  holdupKinOptAttack: () =>
+    t('living.holdup.kinOptAttack', 'Betray them and attack anyway! (-20 Underworld / Thieves Guild Rep)'),
+  holdupKinResPeace: () =>
+    t('living.holdup.kinResPeace', 'The brigands salute, sheathe their blades, and melt back into the shadows.'),
+  holdupKingpinResTribute: (gold) =>
+    t('living.holdup.kingpinResTribute', 'The leader hands over a heavy tribute purse (+{gold}g) and withdraws the gang with respect.', { gold }),
+  holdupKinResBetray: () =>
+    t('living.holdup.kinResBetray', '"Traitor! You dare turn on your own?!" The enraged gang attacks! (-20 Underworld / Thieves Guild Rep)'),
 });
 

@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,包囲網の隙間をすり抜けて闇へ消え�
 living.holdup.resEscapePartial,茂みを抜けて脱出したが、かすり傷を負った（-{hp} HP、-{fatigue} 疲労）。
 living.holdup.resEscapeFail,退路を断たれた！戦うしかない（-{fatigue} 疲労）。
 living.holdup.cleared,{name}と盗賊団を撃破した！（+2 地域評判）
+living.holdup.kinGreet,「刃を収めろ！身内だ――仲間から奪うわけにはいかねえ。安らかに通れ、友よ。」
+living.holdup.kingpinGreet,「影にかけて――あんただったのか！待ち伏せを許してくれ、親分。この分け前（{gold}G）を献上品として受け取り、どうかご無事で！」
+living.holdup.kinOptPeace,頷いて平和に別れる
+living.holdup.kingpinOptPeace,献上品（{gold}G）を受け取って平和に別れる
+living.holdup.kinOptAttack,仲間を裏切って襲いかかる！（-20 裏社会・盗賊ギルド評判）
+living.holdup.kinResPeace,盗賊たちは敬礼して剣を収め、闇へと溶けていった。
+living.holdup.kingpinResTribute,頭目は重い献上金の財布（+{gold}G）を差し出し、敬意を払って手下を引いた。
+living.holdup.kinResBetray,「裏切り者め！身内に刃を向ける気か！？」激怒した盗賊団が襲いかかる！（-20 裏社会・盗賊ギルド評判）

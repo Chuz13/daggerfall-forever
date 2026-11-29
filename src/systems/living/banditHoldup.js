@@ -15,7 +15,12 @@
 import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
 import { SKILLS, tallySkill } from '../skills.js';
 import { SOCIAL_GROUPS, GUILD_GROUPS } from '../../formats/factionFile.js';
-import { THE_THIEVES_GUILD, THE_DARK_BROTHERHOOD } from '../faction/factionRep.js';
+import {
+  THE_THIEVES_GUILD,
+  THE_DARK_BROTHERHOOD,
+  MAX_REPUTATION,
+  changeReputation,
+} from '../faction/factionRep.js';
 import { getFactionStanding, getSocialRep } from './reputationConsequences.js';
 import {
   PRESENCE,
@@ -45,6 +50,9 @@ export const BANDIT_HOLDUP_TOWN_CAP = 14;
 export const BANDIT_HOLDUP_COOLDOWN_MINUTES = 360;
 export const BANDIT_HOLDUP_MAGIC_SKILL_MIN = 35;
 export const BANDIT_HOLDUP_MAGIC_COST = 30;
+export const BANDIT_HOLDUP_KIN_REP_MIN = 20;
+export const BANDIT_HOLDUP_KINGPIN_REP_MIN = MAX_REPUTATION - 5;
+export const BANDIT_HOLDUP_BETRAYAL_REP_PENALTY = -20;
 
 export const HOLDUP_CONTEXT = Object.freeze({
   ROAD_DAY: 'ROAD_DAY',
@@ -75,6 +83,9 @@ export const HOLDUP_OUTCOME = Object.freeze({
   MAGIC_FLED_LOOT: 'MAGIC_FLED_LOOT',
   MAGIC_FLED: 'MAGIC_FLED',
   MAGIC_HALF_SCORCHED: 'MAGIC_HALF_SCORCHED',
+  KIN_PARTED: 'KIN_PARTED',
+  KINGPIN_TRIBUTE: 'KINGPIN_TRIBUTE',
+  KIN_BETRAYED_FIGHT: 'KIN_BETRAYED_FIGHT',
 });
 
 const BANDIT_LEADER_NAMES = Object.freeze([
@@ -1016,6 +1027,71 @@ export function resolveHoldupEscape({ playerEntity, leader, regionIndex = 0, rng
     degree: rollRes.degree,
     rollResult: rollRes,
     fatigueLost,
+    startHostile: true,
+  });
+}
+
+/**
+ * Evaluates whether bandits recognize the player as Underworld / Thieves Guild kin (20+)
+ * or an Underworld legend (MAX_REPUTATION - 5 = 95+). Dark Brotherhood is excluded.
+ * @param {any} playerEntity
+ * @param {{ leaderLevel?: number, scale?: number }} [opts]
+ * @returns {{ tier: 'none'|'kin'|'kingpin', effectiveRep: number, underworldRep: number, thievesRep: number, tributeGold: number }}
+ */
+export function evaluateHoldupUnderworldRecognition(
+  playerEntity,
+  { leaderLevel = 3, scale = getLivingEncounterScale() } = {},
+) {
+  const underworldRep = getSocialRep(playerEntity, SOCIAL_GROUPS.Underworld);
+  const thievesRep = getFactionStanding(playerEntity, THE_THIEVES_GUILD);
+  const effectiveRep = Math.max(underworldRep, thievesRep);
+
+  if (effectiveRep >= BANDIT_HOLDUP_KINGPIN_REP_MIN) {
+    const scaleMult =
+      scale >= LIVING_ENCOUNTER_SCALE.HIGH ? 1.5 : scale >= LIVING_ENCOUNTER_SCALE.MID ? 1.25 : 1.0;
+    const tributeGold = Math.round((60 + Math.max(1, Number(leaderLevel) || 3) * 20) * scaleMult);
+    return { tier: 'kingpin', effectiveRep, underworldRep, thievesRep, tributeGold };
+  }
+  if (effectiveRep >= BANDIT_HOLDUP_KIN_REP_MIN) {
+    return { tier: 'kin', effectiveRep, underworldRep, thievesRep, tributeGold: 0 };
+  }
+  return { tier: 'none', effectiveRep, underworldRep, thievesRep, tributeGold: 0 };
+}
+
+/** Peaceful parting when recognized as kin or kingpin (kingpin receives gold tribute). */
+export function resolveHoldupKinPeace({ playerEntity, recognition }) {
+  if (recognition?.tier === 'kingpin' && recognition.tributeGold > 0) {
+    const gained = givePlayerGold(playerEntity, recognition.tributeGold);
+    return makeResolution({
+      outcome: HOLDUP_OUTCOME.KINGPIN_TRIBUTE,
+      goldDelta: gained,
+      releaseSite: true,
+    });
+  }
+  return makeResolution({
+    outcome: HOLDUP_OUTCOME.KIN_PARTED,
+    releaseSite: true,
+  });
+}
+
+/** Betraying kin/kingpin: -20 Underworld & Thieves Guild rep, full hostile fight. */
+export function resolveHoldupKinBetray({ playerEntity }) {
+  adjustUnderworldRep(playerEntity, BANDIT_HOLDUP_BETRAYAL_REP_PENALTY);
+  if (playerEntity?.factionRep) {
+    try {
+      changeReputation(
+        playerEntity.factionRep,
+        THE_THIEVES_GUILD,
+        BANDIT_HOLDUP_BETRAYAL_REP_PENALTY,
+        false,
+      );
+    } catch {
+      // Minimal test stubs without full faction dictionary
+    }
+  }
+  return makeResolution({
+    outcome: HOLDUP_OUTCOME.KIN_BETRAYED_FIGHT,
+    underworldRepDelta: BANDIT_HOLDUP_BETRAYAL_REP_PENALTY,
     startHostile: true,
   });
 }

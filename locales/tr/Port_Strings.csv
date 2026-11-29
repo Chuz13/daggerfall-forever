@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Kuşatmalarından sıyrılıp gölgelere karış�
 living.holdup.resEscapePartial,"Çalılıklardan sıyrılıp hafif bir darbeyle kurtuluyorsun (-{hp} Can, -{fatigue} Dayanıklılık)."
 living.holdup.resEscapeFail,Kaçış yolunu kestiler! Savaş (-{fatigue} Dayanıklılık).
 living.holdup.cleared,{name} ve haydut çetesini yendin! (+2 Bölge İtibarı)
+living.holdup.kinGreet,"""Kılıçları indirin! Bizden biri — kendi adamımızı soymayız. Huzurla geç, dostum."""
+living.holdup.kingpinGreet,"""Gölgeler adına — sizmişsiniz! Pusuyu bağışlayın patron. Bu payı ({gold}a) haraç olarak alın ve huzurla geçin!"""
+living.holdup.kinOptPeace,Başını salla ve barış içinde ayrıl
+living.holdup.kingpinOptPeace,Haracı ({gold}a) kabul et ve barış içinde ayrıl
+living.holdup.kinOptAttack,İhanet et ve yine de saldır! (-20 Yeraltı / Hırsızlar Loncası İtibar)
+living.holdup.kinResPeace,Haydutlar selam verip kılıçlarını kınına sokar ve gölgelerde kaybolur.
+living.holdup.kingpinResTribute,Lider ağır bir haraç kesesi (+{gold}a) uzatır ve çeteyi saygıyla geri çeker.
+living.holdup.kinResBetray,"""Hain! Kendi adamına mı saldırıyorsun?!"" Öfkeli çete saldırıyor! (-20 Yeraltı / Hırsızlar Loncası İtibar)"

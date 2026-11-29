@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Изплъзваш се от обкръжение
 living.holdup.resEscapePartial,"Пробиваш през храстите с лека рана (-{hp} Здраве, -{fatigue} Сили)."
 living.holdup.resEscapeFail,Отрезаха пътя ти за бягство! Бий се (-{fatigue} Сили).
 living.holdup.cleared,Победи {name} и разбойническата банда! (+2 Рег. репутация)
+living.holdup.kinGreet,"„Свалете остриетата! Наш човек е — свои не обираме. Върви с мир, приятелю.“"
+living.holdup.kingpinGreet,"„В името на сенките — това сте вие! Простете засадата, шефе. Вземете този дял ({gold} зл.) като дан и минете с мир!“"
+living.holdup.kinOptPeace,Кимни и се разделете с мир
+living.holdup.kingpinOptPeace,Приеми дана ({gold} зл.) и се разделете с мир
+living.holdup.kinOptAttack,Предай своите и все пак нападни! (-20 Реп. Подземие / Гилдия на крадците)
+living.holdup.kinResPeace,"Разбойниците отдават чест, прибират остриетата и се стопяват в сенките."
+living.holdup.kingpinResTribute,Водачът подава тежка кесия с дан (+{gold} зл.) и с уважение изтегля бандата.
+living.holdup.kinResBetray,„Предател! На свои посегна ли?!“ Разярената банда атакува! (-20 Реп. Подземие / Гилдия на крадците)

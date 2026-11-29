@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Wymykasz się z okrążenia w cienie (-{fatigue} 
 living.holdup.resEscapePartial,"Przedzierasz się przez zarośla, obrywając draśnięcie (-{hp} PŻ, -{fatigue} Kondycji)."
 living.holdup.resEscapeFail,Odcieli drogę ucieczki! Walcz (-{fatigue} Kondycji).
 living.holdup.cleared,Pokonałeś {name} i jego bandę! (+2 Rep. regionu)
+living.holdup.kinGreet,"„Opuścić ostrza! Swój człowiek — swoich nie okradamy. Idź w pokoju, druhu.”"
+living.holdup.kingpinGreet,"„Na cienie — to wy! Wybaczcie zasadzkę, szefie. Weźcie tę działkę ({gold} zł) w hołdzie i przejdźcie w pokoju!”"
+living.holdup.kinOptPeace,Skinąć głową i rozejść się w pokoju
+living.holdup.kingpinOptPeace,Przyjąć trybut ({gold} zł) i rozejść się w pokoju
+living.holdup.kinOptAttack,Zdradzić swoich i mimo to zaatakować! (-20 Rep. Półświatka / Gildii Złodziei)
+living.holdup.kinResPeace,"Bandyci salutują, chowają ostrza i rozpływają się w cieniach."
+living.holdup.kingpinResTribute,Herszt wręcza ciężką sakiewkę trybutu (+{gold} zł) i z szacunkiem wycofuje bandę.
+living.holdup.kinResBetray,„Zdrajca! Na swoich podnosisz rękę?!” Wściekła banda atakuje! (-20 Rep. Półświatka / Gildii Złodziei)

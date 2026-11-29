@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Te strecori din încercuirea lor în umbre (-{fat
 living.holdup.resEscapePartial,"Răzbătești prin tufișuri primind o lovitură ușoară (-{hp} Viață, -{fatigue} Oboseală)."
 living.holdup.resEscapeFail,Ți-au tăiat calea de scăpare! Luptă (-{fatigue} Oboseală).
 living.holdup.cleared,Ai învins pe {name} și banda sa de tâlhari! (+2 Rep. regională)
+living.holdup.kinGreet,"„Lăsați lamele! E de-al nostru — nu ne jefuim frații. Mergi în pace, prietene.”"
+living.holdup.kingpinGreet,"„Pe umbre — dumneavoastră sunteți! Iertați ambuscada, șefu'. Luați partea asta ({gold} aur) ca tribut și treceți în pace!”"
+living.holdup.kinOptPeace,Dă din cap și desparte-te în pace
+living.holdup.kingpinOptPeace,Acceptă tributul ({gold} aur) și pleacă în pace
+living.holdup.kinOptAttack,Trădează-i și atacă oricum! (-20 Rep. Interlopă / Ghilda Hoților)
+living.holdup.kinResPeace,"Bandiții salută, își bagă lamele în teacă și se topesc în umbre."
+living.holdup.kingpinResTribute,Liderul înmânează o pungă grea de tribut (+{gold} aur) și retrage banda cu respect.
+living.holdup.kinResBetray,„Trădătorule! Îndrăznești să-ți lovești propriii oameni?!” Banda furioasă atacă! (-20 Rep. Interlopă / Ghilda Hoților)

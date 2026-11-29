@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Du smiter förbi deras inringning in i skuggorna 
 living.holdup.resEscapePartial,"Du bryter dig ut genom snåren med ett skrapmärke (-{hp} Hälsa, -{fatigue} Uthållighet)."
 living.holdup.resEscapeFail,De skar av din flyktväg! Slåss (-{fatigue} Uthållighet).
 living.holdup.cleared,Du besegrade {name} och banditgänget! (+2 Regionalt Ry)
+living.holdup.kinGreet,"""Sänk klingorna! En av våra egna — vi rånar inte våra egna. Gå i fred, vän."""
+living.holdup.kingpinGreet,"""Vid skuggorna — det är ni! Förlåt bakhållet, boss. Ta den här andelen ({gold}g) som tribut och gå i fred!"""
+living.holdup.kinOptPeace,Nicka och skiljs i fred
+living.holdup.kingpinOptPeace,Ta emot tributen ({gold}g) och skiljs i fred
+living.holdup.kinOptAttack,Förråd dem och anfall ändå! (-20 Undre världen / Tjuvgille Ry)
+living.holdup.kinResPeace,"Banditerna hälsar, sticker klingorna i skidan och smälter in i skuggorna."
+living.holdup.kingpinResTribute,Ledaren överräcker en tung tributpung (+{gold}g) och drar tillbaka gänget med respekt.
+living.holdup.kinResBetray,"""Förrädare! Vågar du vända dig mot dina egna?!"" Det rasande gänget anfaller! (-20 Undre världen / Tjuvgille Ry)"

@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Kicsúszol a gyűrűjükből az árnyak közé (-
 living.holdup.resEscapePartial,"Kitörsz a bozóton át, egy súroló ütést kapva (-{hp} Élet, -{fatigue} Kitartás)."
 living.holdup.resEscapeFail,Elvágták a menekülési utad! Harcolj (-{fatigue} Kitartás).
 living.holdup.cleared,Legyőzted {name}-t és bandáját! (+2 Tartományi Hír)
+living.holdup.kinGreet,"""Le a pengékkel! Közülünk való — a magunkfajtát nem raboljuk ki. Menj békével, barátom."""
+living.holdup.kingpinGreet,"""Az árnyakra — maga az! Bocsássa meg a rajtaütést, főnök. Fogadja el ezt a részt ({gold} arany) hódolatunk jeléül, és járjon békével!"""
+living.holdup.kinOptPeace,Bólints és váljatok el békével
+living.holdup.kingpinOptPeace,Fogadd el a hódolatot ({gold} arany) és távozz békével
+living.holdup.kinOptAttack,Áruld el őket és támadj mégis! (-20 Alvilág / Tolvajcéh Hír)
+living.holdup.kinResPeace,"A banditák tisztelegnek, hüvelybe dugják pengéiket és eltűnnek az árnyakban."
+living.holdup.kingpinResTribute,A vezér átnyújt egy nehéz erszényt (+{gold} arany) és tisztelettel visszavonja a bandát.
+living.holdup.kinResBetray,"""Áruló! A sajátjaidra támadsz?!"" A dühöngő banda támad! (-20 Alvilág / Tolvajcéh Hír)"

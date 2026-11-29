@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,Livahdat saartorenkaan läpi varjoihin (-{fatigue
 living.holdup.resEscapePartial,"Murtaudut pensaikon läpi saaden hipaisuiskun (-{hp} HP, -{fatigue} Kunto)."
 living.holdup.resEscapeFail,He katkaisivat pakotiesi! Taistele (-{fatigue} Kunto).
 living.holdup.cleared,Voitit {name}:n ja hänen rosvojoukkonsa! (+2 Aluemaine)
+living.holdup.kinGreet,"""Terät alas! Yksi meistä — emme ryöstä omiamme. Kulje rauhassa, ystävä."""
+living.holdup.kingpinGreet,"""Varjojen nimeen — se olette te! Antakaa väijytys anteeksi, pomo. Ottakaa tämä osuus ({gold} k) kunnianosoituksena ja kulkekaa rauhassa!"""
+living.holdup.kinOptPeace,Nyökkää ja eroa rauhassa
+living.holdup.kingpinOptPeace,Ota osuus ({gold} k) ja eroa rauhassa
+living.holdup.kinOptAttack,Petä heidät ja hyökkää silti! (-20 Alamaailma / Varkaiden kilta -maine)
+living.holdup.kinResPeace,"Rosvot tervehtivät, pistävät aseet tuppeen ja katoavat varjoihin."
+living.holdup.kingpinResTribute,Johtaja ojentaa raskaan kunniakukkaron (+{gold} k) ja vetää joukon pois kunnioittavasti.
+living.holdup.kinResBetray,"""Petturi! Käytkö omiesi kimppuun?!"" Raivostunut joukko hyökkää! (-20 Alamaailma / Varkaiden kilta -maine)"

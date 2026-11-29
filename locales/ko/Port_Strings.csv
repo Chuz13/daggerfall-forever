@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,포위망을 빠져나가 그림자 속으로 숨
 living.holdup.resEscapePartial,"덤불을 뚫고 탈출했지만 스치는 일격을 맞았다 (-{hp} HP, -{fatigue} 피로)."
 living.holdup.resEscapeFail,도주로가 차단됐다! 맞서 싸워라 (-{fatigue} 피로).
 living.holdup.cleared,{name}와 산적 무리를 물리쳤다! (+2 지역 평판)
+living.holdup.kinGreet,"""칼을 거둬라! 우리 식구다 — 한패끼리 털 수는 없지. 평안히 가라, 친구."""
+living.holdup.kingpinGreet,"""그림자에 맹세코 — 당신이었군요! 매복을 용서하십시오, 두목. 이 몫({gold}G)을 공물로 받으시고 편히 지나가십시오!"""
+living.holdup.kinOptPeace,고개를 끄덕이고 평화롭게 헤어진다
+living.holdup.kingpinOptPeace,공물({gold}G)을 받고 평화롭게 헤어진다
+living.holdup.kinOptAttack,배신하고 끝내 공격한다! (-20 뒷세계 / 도둑 길드 평판)
+living.holdup.kinResPeace,산적들이 경례하며 칼을 집어넣고 그림자 속으로 사라졌다.
+living.holdup.kingpinResTribute,두목이 묵직한 공물 주머니(+{gold}G)를 건네고 정중히 무리를 물렸다.
+living.holdup.kinResBetray,"""배신자! 감히 제 식구를 치느냐?!"" 격노한 산적 무리가 공격한다! (-20 뒷세계 / 도둑 길드 평판)"

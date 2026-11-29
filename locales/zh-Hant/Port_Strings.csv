@@ -11285,3 +11285,11 @@ living.holdup.resEscapeSuccess,你滑出包圍圈，消失在陰影中（-{fatig
 living.holdup.resEscapePartial,你衝破灌木叢脫身，挨了一記擦傷（-{hp}生命，-{fatigue}耐力）。
 living.holdup.resEscapeFail,退路被切斷了！迎戰吧（-{fatigue}耐力）。
 living.holdup.cleared,你擊敗了{name}及其盜匪團夥！（+2地區聲望）
+living.holdup.kinGreet,「收起兵刃！是自己人——我們不搶自家人。請便吧，朋友。」
+living.holdup.kingpinGreet,「看在暗影的份上——原來是您！恕罪冒犯了，老大。請收下這份孝敬（{gold}金），一路平安！」
+living.holdup.kinOptPeace,點頭示意，和平離開
+living.holdup.kingpinOptPeace,收下孝敬（{gold}金），和平離開
+living.holdup.kinOptAttack,背叛同道，照打不誤！（-20 黑道/盜賊公會聲望）
+living.holdup.kinResPeace,盜匪們行禮收刃，隱入暗影之中。
+living.holdup.kingpinResTribute,頭目雙手奉上一袋沉甸甸的孝敬金（+{gold}金），恭敬地撤走了人馬。
+living.holdup.kinResBetray,「叛徒！竟敢對自家人下手？！」暴怒的匪幫撲了上來！（-20 黑道/盜賊公會聲望）

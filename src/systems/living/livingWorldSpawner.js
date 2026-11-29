@@ -219,6 +219,9 @@ import {
   resolveHoldupDuel,
   resolveHoldupMagic,
   resolveHoldupEscape,
+  evaluateHoldupUnderworldRecognition,
+  resolveHoldupKinPeace,
+  resolveHoldupKinBetray,
 } from './banditHoldup.js';
 
 export { LIVING_WORDS };
@@ -3250,6 +3253,55 @@ export function createLivingSceneHost(deps) {
         leader.titleKind === 'alleyBoss'
           ? LIVING_WORDS.holdupTitleAlley()
           : LIVING_WORDS.holdupTitleHighway();
+
+      // Pre-check: Underworld / Thieves Guild high-reputation recognition (20+ kin, 95+ kingpin tribute)
+      const kinRec = evaluateHoldupUnderworldRecognition(player, {
+        leaderLevel: leader.level,
+        scale: getLivingEncounterScale(),
+      });
+      if (kinRec.tier !== 'none') {
+        const isKingpin = kinRec.tier === 'kingpin';
+        deps.openChoice({
+          lines: [
+            LIVING_WORDS.holdupHeader(leader.name, titleText, totalCount),
+            isKingpin
+              ? LIVING_WORDS.holdupKingpinGreet(kinRec.tributeGold)
+              : LIVING_WORDS.holdupKinGreet(),
+          ],
+          options: [
+            {
+              code: 'Digit1',
+              label: `1. ${
+                isKingpin
+                  ? LIVING_WORDS.holdupKingpinOptPeace(kinRec.tributeGold)
+                  : LIVING_WORDS.holdupKinOptPeace()
+              }`,
+              action: () => {
+                const res = resolveHoldupKinPeace({ playerEntity: player, recognition: kinRec });
+                if (res.goldDelta > 0) {
+                  deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
+                  deps.say(LIVING_WORDS.holdupKingpinResTribute(res.goldDelta), 6);
+                } else {
+                  deps.say(LIVING_WORDS.holdupKinResPeace(), 6);
+                }
+                releaseSite();
+              },
+            },
+            {
+              code: 'Digit2',
+              label: `2. ${LIVING_WORDS.holdupKinOptAttack()}`,
+              action: () => {
+                resolveHoldupKinBetray({ playerEntity: player });
+                deps.say(LIVING_WORDS.holdupKinResBetray(), 6);
+                deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);
+                setSiteHostile(s, true);
+              },
+            },
+          ],
+        });
+        return;
+      }
+
       const greetText =
         ctx === HOLDUP_CONTEXT.TOWN_NIGHT
           ? LIVING_WORDS.holdupGreetTownNight()
@@ -7006,12 +7058,16 @@ export function executeLivingConsoleCommand(args, ctx) {
       const dyn = pickHoldupDynamicOption(player);
       const bribe = computeHoldupBribeGold(player, Math.max(3, Number(player?.level ?? 1) + 2));
       const intel = getActiveRoadIntelBuff(nowMin);
+      const kinRec = evaluateHoldupUnderworldRecognition(player, {
+        leaderLevel: Math.max(3, Number(player?.level ?? 1) + 2),
+        scale,
+      });
       return [
         `[Living Holdup Audit] Region ${regIdx} (${regState.regionName}) | Time=${hh}:${mm} (${isNight ? 'NIGHT' : 'DAY'}) | RoadIntel=${intel.active ? 'ON (x0.5)' : 'OFF'}`,
         `  Chances: ROAD_DAY=${(roadDay.chance * 100).toFixed(1)}% | ROAD_NIGHT=${(roadNight.chance * 100).toFixed(1)}% | WILD_NIGHT=${(wildNight.chance * 100).toFixed(1)}% | TOWN_NIGHT=${(townNight.chance * 100).toFixed(1)}%`,
         '  Blocked Gates: TOWN_DAY=BLOCKED | WILD_DAY=BLOCKED | AFLOAT=BLOCKED',
         `  Gang Sizes: Outdoors(LOW/MID/HIGH)=${cLow}/${cMid}/${cHigh} | TownNight(LOW/MID/HIGH)=${cLow}/${cMid}/${tHigh}`,
-        `  Player Build: 7thOpt=${dyn.kind.toUpperCase()} (skill=${dyn.skillId}, mpCost=${dyn.magickaCost}), BribeQuote=${bribe}g`,
+        `  Player Build: 7thOpt=${dyn.kind.toUpperCase()} (skill=${dyn.skillId}, mpCost=${dyn.magickaCost}), BribeQuote=${bribe}g, kin=${kinRec.tier}(rep=${kinRec.effectiveRep}${kinRec.tributeGold ? `, tribute=${kinRec.tributeGold}g` : ''})`,
       ].join('\n');
     }
 
@@ -7113,6 +7169,10 @@ export function executeLivingConsoleCommand(args, ctx) {
     const wornCount = player ? new Set(equipTableOf(player).filter(Boolean)).size : 0;
     const dyn = pickHoldupDynamicOption(player);
     const bribe = computeHoldupBribeGold(player, Math.max(3, Number(player?.level ?? 1) + 2));
+    const kinRec = evaluateHoldupUnderworldRecognition(player, {
+      leaderLevel: Math.max(3, Number(player?.level ?? 1) + 2),
+      scale,
+    });
     const active = ctx?.sceneHost?.getActiveSite?.();
     const activeLine =
       active?.kind === LIVING_SITE_KINDS.BANDIT_HOLDUP
@@ -7123,7 +7183,7 @@ export function executeLivingConsoleCommand(args, ctx) {
       `[Living Holdup Status] Region=${regIdx} (${regState.regionName}) | Time=${hh}:${mm} (${isNight ? 'NIGHT' : 'DAY'})`,
       `  Location: inTown=${inTown}, onRoad=${onRoad}, afloat=${isAfloat} | Tier=${tier} | Scale=${scale}x (${counts.total} brigands)`,
       `  Gate: context=${evalRes.context ?? 'BLOCKED'}, chance=${(evalRes.chance * 100).toFixed(1)}%, cooldownLeft=${cdLeft}m`,
-      `  Player: gold=${player?.goldPieces ?? 0}g, wornItems=${wornCount}, bribe=${bribe}g, 7thOption=${dyn.kind}`,
+      `  Player: gold=${player?.goldPieces ?? 0}g, wornItems=${wornCount}, bribe=${bribe}g, 7thOption=${dyn.kind}, kin=${kinRec.tier}(rep=${kinRec.effectiveRep}${kinRec.tributeGold ? `, tribute=${kinRec.tributeGold}g` : ''})`,
       `  ${activeLine}`,
     ].join('\n');
   }
