@@ -4480,6 +4480,10 @@ export async function bootWorld(canvas, renderer, params, status) {
     freeLodgedFeet: (feet, opts) => (collider ? freeLodgedFeet(collider, feet, opts) : false),
         playerEntity,
         nowMinutes: skyMinutes(),
+        inLocationRect: _musicInLocationRect(),
+        onRoad: _nearRoad(walkMode && playerSpawned ? player.pos : cam.pos, 16) || onTheRoad(),
+        isAfloat: (!!csaRuntime?.isSailing?.() || !!csaAboard?.aboard?.boat || !!naval?.aboard?.()) && !_musicInLocationRect(),
+        facingYaw: cam.yaw,
         climateIndex: (() => {
           const px = playerTravelPixel();
           return px && maps?.getClimateIndex ? maps.getClimateIndex(px.x, px.y) : null;

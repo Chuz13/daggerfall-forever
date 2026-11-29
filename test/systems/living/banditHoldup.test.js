@@ -41,6 +41,7 @@ import {
   LIVING_SITE_KINDS,
   buildLivingSiteBlueprint,
   createLivingSceneHost,
+  executeLivingConsoleCommand,
 } from '../../../src/systems/living/livingWorldSpawner.js';
 import { SKILLS } from '../../../src/systems/skills.js';
 import { equipTableOf, EQUIP_SLOTS } from '../../../src/systems/equip.js';
@@ -444,5 +445,109 @@ describe('Bandit Holdup (Living Tamriel)', () => {
         assert.equal(phOf(val), phOf(enMap.get(k)), `Placeholder mismatch for ${k} in ${lang}`);
       }
     }
+  });
+
+  it('supports /living holdup console subcommands (status, audit, trigger, spawn, kit, clear)', async () => {
+    const player = makePlayer({ goldPieces: 100 });
+    const stoodList = [];
+    const sceneHost = {
+      _active: null,
+      standBlueprint(bp) {
+        this._active = { kind: bp.kind, blueprint: bp, foes: [], hostile: false };
+        stoodList.push(bp);
+        return this._active;
+      },
+      getActiveSite() {
+        return this._active;
+      },
+      clearSite() {
+        this._active = null;
+      },
+    };
+
+    const statusOut = executeLivingConsoleCommand(['holdup', 'status'], {
+      regionIndex: 17,
+      playerFeet: [0, 0, 0],
+      heightAt: () => 0,
+      playerEntity: player,
+      nowMinutes: 1320,
+      inLocationRect: false,
+      onRoad: true,
+      isAfloat: false,
+      sceneHost,
+    });
+    assert.match(statusOut, /\[Living Holdup Status\]/);
+    assert.match(statusOut, /ROAD_NIGHT/);
+
+    const auditOut = executeLivingConsoleCommand(['holdup', 'audit'], {
+      regionIndex: 55,
+      playerEntity: player,
+      nowMinutes: 1320,
+      sceneHost,
+    });
+    assert.match(auditOut, /\[Living Holdup Audit\]/);
+    assert.match(auditOut, /TOWN_DAY=BLOCKED/);
+    assert.match(auditOut, /5\/10\/20/);
+    assert.match(auditOut, /5\/10\/14/);
+
+    // Town daytime trigger must be blocked
+    const blockedDay = executeLivingConsoleCommand(['holdup', 'trigger', 'force'], {
+      regionIndex: 17,
+      playerFeet: [0, 0, 0],
+      heightAt: () => 0,
+      playerEntity: player,
+      nowMinutes: 720,
+      inLocationRect: true,
+      onRoad: false,
+      isAfloat: false,
+      sceneHost,
+    });
+    assert.match(blockedDay, /BLOCKED: Towns only allow holdups at night/);
+
+    // Town nighttime trigger force succeeds
+    const townOk = executeLivingConsoleCommand(['holdup', 'trigger', 'force'], {
+      regionIndex: 17,
+      playerFeet: [0, 0, 0],
+      heightAt: () => 0,
+      playerEntity: player,
+      nowMinutes: 1320,
+      inLocationRect: true,
+      onRoad: false,
+      isAfloat: false,
+      sceneHost,
+    });
+    assert.match(townOk, /Spawned TOWN_NIGHT/);
+    assert.equal(stoodList.length, 1);
+
+    // Kit command equips canonical weapon & armor, boosts gold >= 500, adds potion
+    const kitOut = executeLivingConsoleCommand(['holdup', 'kit'], {
+      regionIndex: 17,
+      playerEntity: player,
+      sceneHost,
+    });
+    assert.match(kitOut, /QA Kit ready: gold=500g, worn=2/);
+    assert.equal(player.goldPieces, 500);
+    assert.ok(player.items.length >= 3);
+
+    // Spawn road_night directly
+    const spawnOut = executeLivingConsoleCommand(['holdup', 'spawn', 'road_night'], {
+      regionIndex: 55,
+      playerFeet: [0, 0, 0],
+      heightAt: () => 0,
+      playerEntity: player,
+      nowMinutes: 1320,
+      sceneHost,
+    });
+    assert.match(spawnOut, /Spawned ROAD_NIGHT \(5 brigands/);
+
+    // Clear resets cooldown and active site
+    const clearOut = executeLivingConsoleCommand(['holdup', 'clear'], {
+      regionIndex: 55,
+      playerEntity: player,
+      sceneHost,
+    });
+    assert.match(clearOut, /Cleared active site/);
+    assert.equal(sceneHost.getActiveSite(), null);
+    assert.equal(getLastBanditHoldupMinute(), -999999);
   });
 });
