@@ -592,6 +592,7 @@ export function drawFpsWeapon(
     const nq = nextF != null ? fpsWeaponQuad(canvas, art, state, nextF, { flipHorizontal, offsetHeight }) : null;
     const nextMeta = nq ? (nq.rec.meta?.[nextF] ?? null) : null;
     const mirror = !!src && src.u1 < src.u0;
+    const ext = cfg.extendEdges ? getExtendedRecordFrame(renderer, rec, f) : null;
     const slid = smoothSlide({
       currRect: q.rect,
       currMeta,
@@ -604,10 +605,12 @@ export function drawFpsWeapon(
       isFirstFrame: f === 0,
       config: cfg,
       weaponType: art.weaponType,
+      state,
+      extPad: ext?.pad ?? null,
+      origSize: ext?.origSize ?? null,
       screenW: canvas.width,
       screenH: canvas.height,
     });
-    const ext = cfg.extendEdges ? getExtendedRecordFrame(renderer, rec, f) : null;
     drawSmoothedWeapon(renderer, canvas, {
       tex,
       extendedTex: ext?.tex ?? null,

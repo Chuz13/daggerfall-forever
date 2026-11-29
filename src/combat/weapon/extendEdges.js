@@ -1,11 +1,12 @@
 // Procedural edge extension for cut 2D first-person weapon frames.
 // Extrapolates opaque pixels along the local silhouette slope at cut screen
-// boundaries (left, right, bottom) so sliding frames off an edge does not
-// expose flat cutoffs.
+// boundaries (left, right, bottom) using per-run connected-strip tracing
+// and linear regression so sliding frames off an edge does not expose flat
+// cutoffs or distort tips/hilts.
 
 const ALPHA_THRESHOLD = 128;
-const MAX_PAD_TEXELS = 96;
-const MAX_SLOPE = 1.5;
+const MAX_PAD_TEXELS = 64;
+const MAX_SLOPE = 6.0;
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const alphaOf = (px) => (px >>> 24) & 0xff;
@@ -24,71 +25,160 @@ function toUint32Colors(colors, w, h) {
 }
 
 /**
- * Estimate median slope (dx per row) of opaque spans across the last few rows
- * near the bottom edge, or (dy per col) near the left/right edges.
+ * Find contiguous opaque runs along a 1D border line of length `len`,
+ * bridging 1px transparent gaps.
  */
-function estimateBottomSlope(colors, w, h) {
-  const rows = Math.min(8, h);
-  if (rows < 2) return 0;
-  const spans = [];
-  for (let r = 0; r < rows; r++) {
-    const y = h - 1 - r;
-    const rowOff = y * w;
-    let minX = w,
-      maxX = -1;
-    for (let x = 0; x < w; x++) {
-      if (alphaOf(colors[rowOff + x]) >= ALPHA_THRESHOLD) {
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
-      }
-    }
-    if (maxX >= minX && maxX - minX < w - 2) {
-      spans.push({ r, mid: (minX + maxX) * 0.5 });
+function findBorderRuns(len, isOpaqueAt) {
+  const runs = [];
+  let start = -1;
+  let lastOpaque = -1;
+  for (let i = 0; i < len; i++) {
+    if (isOpaqueAt(i)) {
+      if (start < 0) start = i;
+      lastOpaque = i;
+    } else if (start >= 0 && i - lastOpaque > 1) {
+      runs.push({ start, end: lastOpaque });
+      start = -1;
     }
   }
-  if (spans.length < 2) return 0;
-  const first = spans[0],
-    last = spans[spans.length - 1];
-  const dr = last.r - first.r;
-  if (dr <= 0) return 0;
-  // Moving downward (dy > 0) is opposite to increasing r (moving upward from bottom)
-  const dxPerDown = (first.mid - last.mid) / dr;
-  return Number.isFinite(dxPerDown) ? clamp(dxPerDown, -MAX_SLOPE, MAX_SLOPE) : 0;
+  if (start >= 0) runs.push({ start, end: lastOpaque });
+  return runs;
 }
 
-function estimateSideSlope(colors, w, h, xEdge, inwardSign) {
-  const cols = Math.min(8, w);
-  if (cols < 2) return 0;
-  const spans = [];
-  for (let c = 0; c < cols; c++) {
-    const x = xEdge + inwardSign * c;
-    let minY = h,
-      maxY = -1;
-    for (let y = 0; y < h; y++) {
-      if (alphaOf(colors[y * w + x]) >= ALPHA_THRESHOLD) {
-        if (y < minY) minY = y;
-        if (y > maxY) maxY = y;
-      }
-    }
-    if (maxY >= minY && maxY - minY < h - 2) {
-      spans.push({ c, mid: (minY + maxY) * 0.5 });
+/**
+ * Trace a single border run inward, validate that it is a genuine cut
+ * cross-section (not a grazing tip or irregular hilt/guard), and compute its
+ * outward slope via least-squares linear regression.
+ */
+function traceRunAndFitSlope(run, axisLen, maxDepth, scale, spanAtDepth) {
+  const w0 = run.end - run.start + 1;
+  const minRun = axisLen <= 16 ? 2 : Math.max(3, Math.round(4 * scale));
+  if (w0 < minRun) return null;
+
+  const depth = Math.min(maxDepth, Math.max(4, Math.round(10 * scale)));
+  const margin = Math.max(2, Math.round(3 * scale));
+  const samples = [{ d: 0, mid: (run.start + run.end) * 0.5, w: w0 }];
+  let prevStart = run.start;
+  let prevEnd = run.end;
+  let prevW = w0;
+  let maxInwardW = w0;
+
+  for (let d = 1; d < depth; d++) {
+    const span = spanAtDepth(d, prevStart - margin, prevEnd + margin, prevStart, prevEnd);
+    if (!span) break;
+    const sw = span.end - span.start + 1;
+    if (sw > prevW * 2.2 || sw < prevW * 0.4) break;
+    if (sw > maxInwardW) maxInwardW = sw;
+    samples.push({ d, mid: (span.start + span.end) * 0.5, w: sw });
+    prevStart = span.start;
+    prevEnd = span.end;
+    prevW = sw;
+  }
+
+  if (samples.length < Math.min(4, maxDepth)) return null;
+  if (w0 < 0.65 * maxInwardW) return null;
+
+  const n = samples.length;
+  let sumD = 0,
+    sumM = 0;
+  for (let i = 0; i < n; i++) {
+    sumD += samples[i].d;
+    sumM += samples[i].mid;
+  }
+  const meanD = sumD / n;
+  const meanM = sumM / n;
+  let num = 0,
+    den = 0;
+  for (let i = 0; i < n; i++) {
+    const dd = samples[i].d - meanD;
+    num += dd * (samples[i].mid - meanM);
+    den += dd * dd;
+  }
+  if (!(den > 0)) return null;
+  const b = num / den;
+  const a = meanM - b * meanD;
+  const slope = -b;
+  if (!Number.isFinite(slope) || Math.abs(slope) > MAX_SLOPE) return null;
+
+  let sse = 0;
+  for (let i = 0; i < n; i++) {
+    const err = samples[i].mid - (a + b * samples[i].d);
+    sse += err * err;
+  }
+  const rmse = Math.sqrt(sse / n);
+  if (rmse > Math.max(1.2, 0.22 * w0)) return null;
+
+  return { start: run.start, end: run.end, slope };
+}
+
+/** Find the connected opaque span on a 1D slice overlapping [prevStart, prevEnd] within [lo, hi]. */
+function findOverlappingSpan(limit, lo, hi, prevStart, prevEnd, isOpaqueAt) {
+  const sLo = Math.max(0, lo);
+  const sHi = Math.min(limit - 1, hi);
+  const runs = [];
+  let start = -1;
+  let last = -1;
+  for (let i = sLo; i <= sHi; i++) {
+    if (isOpaqueAt(i)) {
+      if (start < 0) start = i;
+      last = i;
+    } else if (start >= 0 && i - last > 1) {
+      runs.push({ start, end: last });
+      start = -1;
     }
   }
-  if (spans.length < 2) return 0;
-  const first = spans[0],
-    last = spans[spans.length - 1];
-  const dc = last.c - first.c;
-  if (dc <= 0) return 0;
-  // Moving outward (opposite to inwardSign)
-  const dyPerOut = (first.mid - last.mid) / dc;
-  return Number.isFinite(dyPerOut) ? clamp(dyPerOut, -MAX_SLOPE, MAX_SLOPE) : 0;
+  if (start >= 0) runs.push({ start, end: last });
+  if (!runs.length) return null;
+
+  const prevMid = (prevStart + prevEnd) * 0.5;
+  let best = null;
+  let bestDist = Infinity;
+  for (const r of runs) {
+    if (r.end < prevStart - 1 || r.start > prevEnd + 1) continue;
+    const dist = Math.abs((r.start + r.end) * 0.5 - prevMid);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = r;
+    }
+  }
+  return best;
+}
+
+function analyzeBorderRuns(colors, w, h, side, scale) {
+  if (side === 'B') {
+    const row = (h - 1) * w;
+    const runs = findBorderRuns(w, (x) => alphaOf(colors[row + x]) >= ALPHA_THRESHOLD);
+    const out = [];
+    for (const r of runs) {
+      if (r.end - r.start + 1 >= w - 2 && w > 8) continue;
+      const traced = traceRunAndFitSlope(r, w, h, scale, (d, lo, hi, ps, pe) => {
+        const ry = (h - 1 - d) * w;
+        return findOverlappingSpan(w, lo, hi, ps, pe, (x) => alphaOf(colors[ry + x]) >= ALPHA_THRESHOLD);
+      });
+      if (traced) out.push(traced);
+    }
+    return out;
+  }
+  const xEdge = side === 'L' ? 0 : w - 1;
+  const inward = side === 'L' ? 1 : -1;
+  const runs = findBorderRuns(h, (y) => alphaOf(colors[y * w + xEdge]) >= ALPHA_THRESHOLD);
+  const out = [];
+  for (const r of runs) {
+    if (r.end - r.start + 1 >= h - 2 && h > 8) continue;
+    const traced = traceRunAndFitSlope(r, h, w, scale, (d, lo, hi, ps, pe) => {
+      const col = xEdge + inward * d;
+      return findOverlappingSpan(h, lo, hi, ps, pe, (y) => alphaOf(colors[y * w + col]) >= ALPHA_THRESHOLD);
+    });
+    if (traced) out.push(traced);
+  }
+  return out;
 }
 
 /**
  * Extend opaque edges on cut sides of a top-first RGBA Color32 frame.
- * Returns null if the frame has no cut edges (`cutL`, `cutR`, `cutB`).
+ * Returns null if the frame has no safely extrapolable cut edges.
  */
-export function extendFrameEdges(c32, meta, { padNative = 20, artWidth = c32?.width ?? 1, artHeight = c32?.height ?? 1 } = {}) {
+export function extendFrameEdges(c32, meta, { padNative = 14, artWidth = c32?.width ?? 1, artHeight = c32?.height ?? 1 } = {}) {
   if (!c32?.colors || !meta) return null;
   const { width: w, height: h } = c32;
   if (!(w > 0) || !(h > 0)) return null;
@@ -101,9 +191,20 @@ export function extendFrameEdges(c32, meta, { padNative = 20, artWidth = c32?.wi
 
   const scaleX = w / Math.max(1, artWidth);
   const scaleY = h / Math.max(1, artHeight);
+  const runsB = cutB ? analyzeBorderRuns(colors, w, h, 'B', scaleX) : [];
+  const runsL = cutL ? analyzeBorderRuns(colors, w, h, 'L', scaleY) : [];
+  const runsR = cutR ? analyzeBorderRuns(colors, w, h, 'R', scaleY) : [];
+
+  if (!runsB.length && !runsL.length && !runsR.length) return null;
+
   const padX = clamp(Math.round(padNative * scaleX), 4, MAX_PAD_TEXELS);
   const padY = clamp(Math.round(padNative * scaleY), 4, MAX_PAD_TEXELS);
-  const pad = { l: cutL ? padX : 0, t: 0, r: cutR ? padX : 0, b: cutB ? padY : 0 };
+  const pad = {
+    l: runsL.length ? padX : 0,
+    t: 0,
+    r: runsR.length ? padX : 0,
+    b: runsB.length ? padY : 0,
+  };
 
   const nw = w + pad.l + pad.r;
   const nh = h + pad.t + pad.b;
@@ -114,69 +215,51 @@ export function extendFrameEdges(c32, meta, { padNative = 20, artWidth = c32?.wi
     out.set(colors.subarray(y * w, (y + 1) * w), (y + pad.t) * nw + pad.l);
   }
 
-  // Bottom extension
-  if (cutB && pad.b > 0) {
-    const slope = estimateBottomSlope(colors, w, h);
+  // Bottom extension (per accepted run, no out-of-bounds clamping)
+  if (runsB.length && pad.b > 0) {
     const srcRow = (h - 1) * w;
-    for (let dy = 1; dy <= pad.b; dy++) {
-      const dstRow = (pad.t + h - 1 + dy) * nw;
-      const shift = Math.round(slope * dy);
-      for (let x = 0; x < w; x++) {
-        const sx = clamp(x - shift, 0, w - 1);
-        const px = colors[srcRow + sx];
-        if (alphaOf(px) >= ALPHA_THRESHOLD) out[dstRow + pad.l + x] = px;
-      }
-    }
-  }
-
-  // Left extension
-  if (cutL && pad.l > 0) {
-    const slope = estimateSideSlope(colors, w, h, 0, 1);
-    for (let dx = 1; dx <= pad.l; dx++) {
-      const dstX = pad.l - dx;
-      const shift = Math.round(slope * dx);
-      for (let y = 0; y < h; y++) {
-        const sy = clamp(y - shift, 0, h - 1);
-        const px = colors[sy * w];
-        if (alphaOf(px) >= ALPHA_THRESHOLD) out[(pad.t + y) * nw + dstX] = px;
-      }
-    }
-  }
-
-  // Right extension
-  if (cutR && pad.r > 0) {
-    const slope = estimateSideSlope(colors, w, h, w - 1, -1);
-    for (let dx = 1; dx <= pad.r; dx++) {
-      const dstX = pad.l + w - 1 + dx;
-      const shift = Math.round(slope * dx);
-      for (let y = 0; y < h; y++) {
-        const sy = clamp(y - shift, 0, h - 1);
-        const px = colors[sy * w + (w - 1)];
-        if (alphaOf(px) >= ALPHA_THRESHOLD) out[(pad.t + y) * nw + dstX] = px;
-      }
-    }
-  }
-
-  // Fill bottom-left / bottom-right corners if both sides are cut
-  if (cutB && cutL && pad.b > 0 && pad.l > 0) {
-    const cornerPx = colors[(h - 1) * w];
-    if (alphaOf(cornerPx) >= ALPHA_THRESHOLD) {
+    for (const run of runsB) {
       for (let dy = 1; dy <= pad.b; dy++) {
-        const row = (pad.t + h - 1 + dy) * nw;
-        const leftMost = out[row + pad.l];
-        const fill = alphaOf(leftMost) >= ALPHA_THRESHOLD ? leftMost : cornerPx;
-        for (let x = 0; x < pad.l; x++) out[row + x] = fill;
+        const dstRow = (pad.t + h - 1 + dy) * nw;
+        const shift = Math.round(run.slope * dy);
+        for (let sx = run.start; sx <= run.end; sx++) {
+          const dx = sx + shift;
+          if (dx < 0 || dx >= w) continue;
+          const px = colors[srcRow + sx];
+          if (alphaOf(px) >= ALPHA_THRESHOLD) out[dstRow + pad.l + dx] = px;
+        }
       }
     }
   }
-  if (cutB && cutR && pad.b > 0 && pad.r > 0) {
-    const cornerPx = colors[(h - 1) * w + (w - 1)];
-    if (alphaOf(cornerPx) >= ALPHA_THRESHOLD) {
-      for (let dy = 1; dy <= pad.b; dy++) {
-        const row = (pad.t + h - 1 + dy) * nw;
-        const rightMost = out[row + pad.l + w - 1];
-        const fill = alphaOf(rightMost) >= ALPHA_THRESHOLD ? rightMost : cornerPx;
-        for (let x = pad.l + w; x < nw; x++) out[row + x] = fill;
+
+  // Left extension (per accepted run, no out-of-bounds clamping)
+  if (runsL.length && pad.l > 0) {
+    for (const run of runsL) {
+      for (let dx = 1; dx <= pad.l; dx++) {
+        const dstX = pad.l - dx;
+        const shift = Math.round(run.slope * dx);
+        for (let sy = run.start; sy <= run.end; sy++) {
+          const dy = sy + shift;
+          if (dy < 0 || dy >= h) continue;
+          const px = colors[sy * w];
+          if (alphaOf(px) >= ALPHA_THRESHOLD) out[(pad.t + dy) * nw + dstX] = px;
+        }
+      }
+    }
+  }
+
+  // Right extension (per accepted run, no out-of-bounds clamping)
+  if (runsR.length && pad.r > 0) {
+    for (const run of runsR) {
+      for (let dx = 1; dx <= pad.r; dx++) {
+        const dstX = pad.l + w - 1 + dx;
+        const shift = Math.round(run.slope * dx);
+        for (let sy = run.start; sy <= run.end; sy++) {
+          const dy = sy + shift;
+          if (dy < 0 || dy >= h) continue;
+          const px = colors[sy * w + (w - 1)];
+          if (alphaOf(px) >= ALPHA_THRESHOLD) out[(pad.t + dy) * nw + dstX] = px;
+        }
       }
     }
   }

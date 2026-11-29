@@ -169,7 +169,7 @@ test('AUDIT-DW: checked and standing - the shipped set, the index, the door orde
   assert.match(rd('src/characters/dyes.js'), /if \(!Number\.isFinite\(v\) \|\| v === DYE_COLORS\.Unchanged\) return '';/);
 });
 
-test('DW-CLIP: under the Diverse Weapons preset (DoubleScaleTextures + TrueTextureSize 1) a full-canvas `w_` idle draws WHOLE at its painted size - the war axe\'s 317x200 fills the 320x200 screen, nothing pushed off the bottom-right', () => {
+test('DW-CLIP: under the Diverse Weapons preset (DoubleScaleTextures + TrueTextureSize 1) a `w_` idle shifts by [0.5, 0.5] so its off-screen margin sits past the right/bottom edge', () => {
   const b = bench({ weapon: { templateIndex: WEAPONS.War_Axe, group: 'Weapons', name: 'War Axe' }, weaponType: WEAPON_TYPES.Axe, over: { 'Modules.DoubleScaleTextures': true, 'Modules.TrueTextureSize': true, 'TrueTextureSize.TextureScaleFactor': 1, 'Modules.Offset': false, 'Modules.Bob': false, 'Modules.Inertia': false } });
   b.frame();
   const w = b.widget._w;
@@ -180,8 +180,8 @@ test('DW-CLIP: under the Diverse Weapons preset (DoubleScaleTextures + TrueTextu
   const d = b.draws.at(-1);
   assert.equal(d.tex, 'axe');
   assert.deepEqual([d.rect.w, d.rect.h], [317 * 2, 200 * 2], 'the painting\'s own size (x2 is the 640/320 screen scale)');
-  assert.ok(d.rect.x + d.rect.w <= 640 + 1e-6 && d.rect.y + d.rect.h <= 400 + 1e-6, `on screen: x ${d.rect.x} w ${d.rect.w}, y ${d.rect.y} h ${d.rect.h}`);
-  assert.deepEqual(w.offset, [0, 0], 'no half-size shift under TrueTextureSize');
+  assert.deepEqual(w.offset, [0.5, 0.5], 'half-size shift applies under DoubleScaleTextures + TrueTextureSize');
+  assert.ok(d.rect.x + d.rect.w > 640, 'right half extends off-screen for Inertia/Bob sway');
   // and without TrueTextureSize the same hit takes the doubled box and its shift, as the clone's IL has it
   const c = bench({ over: { 'Modules.DoubleScaleTextures': true, 'Modules.Offset': false, 'Modules.Bob': false, 'Modules.Inertia': false } });
   c.frame();
@@ -190,8 +190,8 @@ test('DW-CLIP: under the Diverse Weapons preset (DoubleScaleTextures + TrueTextu
   c.frame();
   assert.deepEqual(cw.offset, [0.5, 0.5]);
   // DISC14-C: the gate is one helper now, shared with the doubled idle's bob - the shift and the centred bob ride the same doubling
-  assert.match(rd('src/combat/weapon/weaponWidget.js'), /function doubledIdleNow\(\) \{\s*\n\s*if \(!w\.s\.doubleScale \|\| w\.s\.trueSize \|\| !w\.art\) return false;/);
-  assert.match(rd('src/combat/weapon/weaponWidget.js'), /return record != null && !!customTexture\(record, Math\.max\(0, w\.currentFrame\)\)\?\.doubled;/);
+  assert.match(rd('src/combat/weapon/weaponWidget.js'), /function doubledIdleNow\(\) \{\s*\n\s*if \(!w\.s\.doubleScale \|\| !w\.art\) return false;/);
+  assert.match(rd('src/combat/weapon/weaponWidget.js'), /return !!custom\?\.doubled && isEffectiveDoubleScale\(custom, rec\);/);
   assert.match(rd('src/combat/weapon/weaponWidget.js'), /if \(\(w\.weaponState === S\.Idle \|\| \(w\.currentWeaponType === T\.Bow && w\.currentFrame === 0\)\) && doubledIdleNow\(\)\) \{\n\s*w\.offset =/);
   _resetModSettings();
   assert.equal(modSettingsOf('diverse-weapons').WeaponWidgetPreset, false, 'DISC16-B: the preset defaults off, as at DW1 (DW-CLIP had it on)');

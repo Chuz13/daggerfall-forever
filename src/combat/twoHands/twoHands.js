@@ -236,6 +236,7 @@ export function createTwoHands({ audio = null, envHit = null, missEffect = null,
       const nq = nextF != null ? fpsWeaponQuad(canvas, art, v.state, nextF, { flipHorizontal: false, offsetHeight }) : null;
       const nextRect = nq ? moved(mirror ? mirrorRect(nq.rect, canvas.width) : nq.rect, n) : null;
       const nextMeta = nq ? (nq.rec.meta?.[nextF] ?? null) : null;
+      const ext = cfg.extendEdges ? getExtendedRecordFrame(renderer, q.rec, f) : null;
       const slid = smoothSlide({
         currRect: rect,
         currMeta,
@@ -248,10 +249,12 @@ export function createTwoHands({ audio = null, envHit = null, missEffect = null,
         isFirstFrame: f === 0,
         config: cfg,
         weaponType: art.weaponType,
+        state: v.state,
+        extPad: ext?.pad ?? null,
+        origSize: ext?.origSize ?? null,
         screenW: canvas.width,
         screenH: canvas.height,
       });
-      const ext = cfg.extendEdges ? getExtendedRecordFrame(renderer, q.rec, f) : null;
       drawSmoothedWeapon(renderer, canvas, {
         tex: q.tex,
         extendedTex: ext?.tex ?? null,
