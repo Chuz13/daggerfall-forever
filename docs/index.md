@@ -37,7 +37,7 @@ aside: false
 * **Item Quality & Shop Rolls:** Craftsmanship quality tiers and expanded shop item generation.
 * **Dynamic Perks:** Unlockable gameplay perks integrated into character progression.
 * **Native JS/JSON Modding:** Lightweight, zero-compiler Mod API v2 with Mini-MCM settings, live HUD chips, 26-language mod locales, custom items/spells/legendaries, Safe-Save isolation, Hot-Rescan, and 13 bundled mods (auto-updated on client updates).
-* **Texture, Sound & Music Replacement Packs:** Native support for DFU `.dfmod` texture packs (such as *Vanilla Enhanced* or *DREAM 90s*) and loose sound/music replacement packs.
+* **Texture & Music Replacement Packs:** Ships with *Vanilla Enhanced*, *Sands of the Alik'r*, and *Snowfall* enabled by default, and supports attaching loose DFU texture (`.png`) and music (`.ogg`/`.mp3`/`.flac`/`.wav`) packs, texture-only LZ4 `.dfmod` bundles (scripts/audio/meshes not supported), and limited ambient sound overrides (`AmbientCrickets.wav`, `AmbientDistantHowl.wav`).
 
 ---
 

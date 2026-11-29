@@ -41,9 +41,11 @@ Native mods live in `<userData>/Mods/<modId>/` in the packaged desktop app (or `
 **No - native JS/JSON mods (`mods/`) do not replace game texture assets or audio files.**
 
 * A `plugin.js` script can trigger existing built-in engine audio clips (such as `ArenaFanfareLevelUp` or `PotionDrink`) via `api.audio.play`, but it cannot bundle custom `.png` textures or `.wav` sound files.
-* **Texture, Sound, and Music Replacement** in DFF is handled by the separate **Replacement Packs** system:
-  * **Textures (`.dfmod` Bundles):** DFF supports DFU `.dfmod` texture packs (such as *DREAM 90s* or *Vanilla Enhanced*, which ships with the port). They are indexed once at attach time and streamed on demand for world flats, walls, mobs, NPCs, item icons, paperdoll sprites, and billboard XML scales.
-  * **Sounds & Music (Loose Packs):** Players can attach a sound folder containing loose `.wav` replacements named after `SoundClips` entries (e.g., `AmbientCrickets.wav`, `AmbientDistantHowl.wav`) or attach a custom music replacement pack through the Replacement Packs UI.
+* **Texture, Music, and Ambient Sound Replacement** in DFF is handled by the separate **Replacement Packs** UI (`Settings → Mods & files → Your files → Replacement packs`, stored locally — do not drop `.dfmod` files into `<userData>/Mods/`):
+  * **Textures (Loose `.png` & Texture-Only `.dfmod` Bundles):** *Vanilla Enhanced - Base*, *Sands of the Alik'r*, and *Snowfall* ship enabled by default. Players can also attach loose DFU-named `.png` folders (`003_5-0.png`, etc.) or compatible `.dfmod` texture bundles (uncompressed/LZ4 UnityFS only — LZMA bundles are rejected). Only `Albedo`/`Mask` textures, terrain `TexArray`s, billboard/paperdoll XML metadata, paperdoll `.IMG`/`.CIF` art, talk portraits, and weapon `.CIF` frames are read; C# scripts, normal/height/emission maps, 3D meshes, HUD/menu packages, cinematics, and audio inside `.dfmod` bundles are ignored.
+    * *Note on load order & large packs (e.g., DREAM):* `.dfmod` load order is alphabetical by filename (later wins). To use packs like *DREAM 90s* without built-in packs overriding them, manually switch off *Vanilla Enhanced - Base*, *Sands of the Alik'r*, and *Snowfall* in Replacement Packs, attach only the texture/sprite modules (not Music/Sound/Cinematics/HUD/Models), and keep **Texture detail** capped (256–512 px) to avoid browser memory limits.
+  * **Music (Loose Packs):** Full support for loose DFU music packs (`song_*.ogg` or `GDAY___D.ogg`, plus `.mp3`, `.m4a`, `.flac`, `.wav`) replacing built-in `MIDI.BSA` tracks. `.dfmod` music bundles are not supported.
+  * **Sounds (Limited Loose `.wav` Overrides):** Currently supports only two ambient clips from `StreamingAssets/Sound`: `AmbientCrickets.wav` and `AmbientDistantHowl.wav`. General SFX packs and `.dfmod` sound bundles are not supported.
 
 ---
 
