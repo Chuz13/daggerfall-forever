@@ -2018,7 +2018,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     overworldIcon: { modelId: 41227, heightM: 16 },
     exterior: {
       models: [
-        { modelId: 41504, dx: 0.0, dy: -0.65, dz: 10.2, yawDeg: 15, sinkM: 0.1 },
+        { modelId: 41504, dx: -1.2, dy: 0.0, dz: 7.4, yawDeg: 25, sinkM: 0.02 },
         { modelId: 41227, dx: -3.2, dy: 0, dz: -3.6, yawDeg: 25, sinkM: 0.1 },
         { modelId: 43510, dx: 3.6, dy: 0, dz: -2.2, yawDeg: -35, sinkM: 0.1 },
         { modelId: 41704, dx: -5.8, dy: 0, dz: 2.2, yawDeg: 40, sinkM: 0.1 },
@@ -2038,10 +2038,10 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     encounters: {
       count: [2, 4],
       spawnPoints: [
-        { where: 'exterior', dx: -2.5, dz: 2.5 },
-        { where: 'exterior', dx: 2.5, dz: 2.0 },
-        { where: 'exterior', dx: 0.0, dz: 4.5 },
-        { where: 'exterior', dx: -1.5, dz: -1.5 },
+        { where: 'exterior', dx: -2.4, dz: 3.2 },
+        { where: 'exterior', dx: 2.6, dz: 2.4 },
+        { where: 'exterior', dx: 0.0, dz: 5.2 },
+        { where: 'exterior', dx: 0.8, dz: 1.4 },
       ],
       groups: [
         {
@@ -2070,12 +2070,12 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         {
           id: 'sea_monsters',
           weight: 3,
-          leader: { mobile: 'Dreugh', minLevel: 6, chance: 0.5 },
+          leader: { mobile: 'Gargoyle', minLevel: 6, chance: 0.5 },
           pool: [
             { mobile: 'GiantBat', weight: 3, maxLevel: 5 },
-            { mobile: 'Harpy', weight: 3, minLevel: 4 },
-            { mobile: 'Dreugh', weight: 4, minLevel: 4 },
-            { mobile: 'Lamia', weight: 3, minLevel: 5 },
+            { mobile: 'Imp', weight: 3, maxLevel: 7 },
+            { mobile: 'Harpy', weight: 4, minLevel: 4 },
+            { mobile: 'Gargoyle', weight: 3, minLevel: 6 },
           ],
         },
       ],
@@ -2127,12 +2127,12 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         {
           id: 'sea_monsters',
           weight: 5,
-          leader: { mobile: 'Lamia', minLevel: 6, chance: 0.5 },
+          leader: { mobile: 'Gargoyle', minLevel: 6, chance: 0.5 },
           pool: [
-            { mobile: 'Imp', weight: 2, maxLevel: 6 },
-            { mobile: 'Harpy', weight: 3, minLevel: 4 },
-            { mobile: 'Dreugh', weight: 4, minLevel: 4 },
-            { mobile: 'Lamia', weight: 4, minLevel: 5 },
+            { mobile: 'Imp', weight: 3, maxLevel: 6 },
+            { mobile: 'Harpy', weight: 4, minLevel: 4 },
+            { mobile: 'Spriggan', weight: 3, minLevel: 4 },
+            { mobile: 'Gargoyle', weight: 3, minLevel: 6 },
             { mobile: 'IceAtronach', weight: 2, minLevel: 7 },
           ],
         },

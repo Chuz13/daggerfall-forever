@@ -99,8 +99,9 @@ export function buildSeaIslandCpuMesh(seed, opts = {}) {
   const profile = (theta) =>
     1 + 0.14 * Math.sin(3 * theta + p1) + 0.08 * Math.cos(5 * theta + p2);
 
-  // Vertices: 0 = center, 1..segs = plateau ring, segs+1..2*segs = shore ring, 2*segs+1..3*segs = base ring
-  const vertCount = 1 + segs * 3;
+  // Vertices: 0 = top center, 1..segs = plateau, segs+1..2*segs = shore, 2*segs+1..3*segs = base, 1+3*segs = bottom center
+  const botCenter = 1 + segs * 3;
+  const vertCount = 2 + segs * 3;
   const positions = new Float32Array(vertCount * 3);
   const normals = new Float32Array(vertCount * 3);
   const uvs = new Float32Array(vertCount * 2);
@@ -113,6 +114,15 @@ export function buildSeaIslandCpuMesh(seed, opts = {}) {
   normals[2] = 0;
   uvs[0] = 0.5;
   uvs[1] = 0.5;
+
+  positions[botCenter * 3] = 0;
+  positions[botCenter * 3 + 1] = baseY;
+  positions[botCenter * 3 + 2] = 0;
+  normals[botCenter * 3] = 0;
+  normals[botCenter * 3 + 1] = -1;
+  normals[botCenter * 3 + 2] = 0;
+  uvs[botCenter * 2] = 0.5;
+  uvs[botCenter * 2 + 1] = 0.5;
 
   for (let i = 0; i < segs; i++) {
     const theta = (i / segs) * Math.PI * 2;
@@ -158,8 +168,8 @@ export function buildSeaIslandCpuMesh(seed, opts = {}) {
   }
 
   // Left-handed CW winding (+X east, +Y up, +Z north with gl.frontFace(gl.CW)):
-  // Top fan: segs tris, two slope bands: segs * 4 tris -> 5 * segs tris
-  const indices = new Uint32Array(segs * 5 * 3);
+  // Top fan: segs tris, two slope bands: segs * 4 tris, bottom cap fan: segs tris -> 6 * segs tris
+  const indices = new Uint32Array(segs * 6 * 3);
   let ptr = 0;
   for (let i = 0; i < segs; i++) {
     const next = (i + 1) % segs;
@@ -187,6 +197,10 @@ export function buildSeaIslandCpuMesh(seed, opts = {}) {
     indices[ptr++] = s0;
     indices[ptr++] = b1;
     indices[ptr++] = b0;
+
+    indices[ptr++] = botCenter;
+    indices[ptr++] = b0;
+    indices[ptr++] = b1;
   }
 
   return {
@@ -196,7 +210,7 @@ export function buildSeaIslandCpuMesh(seed, opts = {}) {
     indices,
     subMeshes: [{
       startIndex: 0,
-      primitiveCount: segs * 5,
+      primitiveCount: segs * 6,
       textureArchive: archive,
       textureRecord: record,
     }],
@@ -577,6 +591,7 @@ export function createMiniDungeonsHost(deps) {
 
     const modelSpecs = [];
     const pileContainers = [];
+    const footprints = [];
     if (bp.exterior?.entrance) {
       modelSpecs.push({ ...bp.exterior.entrance, kind: 'entrance' });
     }
@@ -677,8 +692,16 @@ export function createMiniDungeonsHost(deps) {
       }
 
       const localBox = worldAabb(cpu.positions, localMat);
+      const fpHx = (localBox.max[0] - localBox.min[0]) * 0.5;
+      const fpHz = (localBox.max[2] - localBox.min[2]) * 0.5;
+      footprints.push({
+        lx: (localBox.min[0] + localBox.max[0]) * 0.5,
+        lz: (localBox.min[2] + localBox.max[2]) * 0.5,
+        r: Math.hypot(fpHx, fpHz),
+      });
       if (spec.kind === 'entrance') {
         stand.entranceLocalPos = [lx, ly, lz];
+        site._entranceBoxHalf = { hx: fpHx, hz: fpHz };
         stand.targetSpecs.push({
           key: `md:enter:${site.id}`,
           localBox,
@@ -769,9 +792,37 @@ export function createMiniDungeonsHost(deps) {
       });
     }
 
+    site._propFootprints = footprints;
     rebuildStandBatches(stand, deps.pixelTranslation(site.px, site.py));
     if (baseLocal[15] !== 1) return;
     stand.ready = true;
+
+    const pPos = deps.playerPos?.();
+    if (pPos) {
+      const curT = deps.pixelTranslation(site.px, site.py);
+      const cx = curT[0] + site.lx;
+      const cz = curT[2] + site.lz;
+      if (Math.hypot(pPos[0] - cx, pPos[2] - cz) < 14) {
+        const stuck = (typeof col?.insideSolid === 'function' && col.insideSolid([pPos[0], pPos[1] + 0.9, pPos[2]])) ||
+          (typeof col?.sphereOverlaps === 'function' &&
+            (col.sphereOverlaps([pPos[0], pPos[1] + 0.65, pPos[2]], 0.45) ||
+              col.sphereOverlaps([pPos[0], pPos[1] + 1.35, pPos[2]], 0.45)));
+        if (stuck) {
+          if (bp.kind === 'underground') {
+            const safe = computeSafeExitLanding(site.id, col);
+            if (safe) {
+              deps.placeFeet?.([safe.pos[0], safe.pos[1] - 0.75, safe.pos[2]], safe.yaw);
+            }
+          } else {
+            const groundYAt = (gx, gz) => (isSea ? seaBaseY : (col?.heightAt?.(gx, gz) ?? (curT[1] + site.ly)));
+            const clear = findClearSpotXZ(col, pPos[0], pPos[2], groundYAt, { radius: 0.65 });
+            if (clear.moved && Number.isFinite(clear.wy)) {
+              deps.placeFeet?.([clear.wx, clear.wy + 0.25, clear.wz], null);
+            }
+          }
+        }
+      }
+    }
   }
 
   function spawnExteriorFoesForSite(site, stand) {
@@ -806,10 +857,18 @@ export function createMiniDungeonsHost(deps) {
       const rawX = tVec[0] + site.lx + (Number(sp.dx) || 0) * cosY + (Number(sp.dz) || 0) * sinY;
       const rawZ = tVec[2] + site.lz - (Number(sp.dx) || 0) * sinY + (Number(sp.dz) || 0) * cosY;
       const foeGroundY = (gx, gz) => (isSea ? deckY : (col?.heightAt?.(gx, gz) ?? (tVec[1] + site.ly)));
-      const clear = findClearSpotXZ(col, rawX, rawZ, foeGroundY, { radius: 0.55 });
+      const foeClearOpts = isSea
+        ? {
+            radius: 0.55,
+            centerX: tVec[0] + site.lx,
+            centerZ: tVec[2] + site.lz,
+            maxCenterDist: Math.max(3, (Number(bp.placement?.island?.plateauRadius) || 9.0) - 2.0),
+          }
+        : { radius: 0.55 };
+      const clear = findClearSpotXZ(col, rawX, rawZ, foeGroundY, foeClearOpts);
       const wx = clear.wx;
       const wz = clear.wz;
-      const wy = Number.isFinite(clear.wy) ? clear.wy : (tVec[1] + site.ly);
+      const wy = isSea ? deckY + 0.35 : (Number.isFinite(clear.wy) ? clear.wy : (tVec[1] + site.ly));
       const mob = site.roster[i]?.mobileType ?? 136;
       stand.foesPending += 1;
       Promise.resolve(
@@ -1224,6 +1283,21 @@ export function createMiniDungeonsHost(deps) {
       const rawZ = cz + Math.cos(target.yaw) * 2.0;
       const clear = findClearSpotXZ(col, rawX, rawZ, () => deckY, { radius: 0.55 });
       deps.placeFeet?.([clear.wx, deckY + 0.35, clear.wz], Math.atan2(cx - clear.wx, cz - clear.wz));
+    } else if (bp?.kind === 'underground') {
+      const stand = stands.get(target.id);
+      if (stand?.ready || target._entranceBoxHalf) {
+        const safe = computeSafeExitLanding(target.id, col);
+        if (safe) {
+          deps.placeFeet?.([safe.pos[0], safe.pos[1] - 0.75, safe.pos[2]], Math.atan2(cx - safe.pos[0], cz - safe.pos[2]));
+        }
+      } else {
+        const dist = bp.exterior?.entrance?.modelId === 43600 ? 4.0 : 9.5;
+        const rawX = cx + Math.sin(target.yaw) * dist;
+        const rawZ = cz + Math.cos(target.yaw) * dist;
+        const clear = findClearSpotXZ(col, rawX, rawZ, (gx, gz) => col?.heightAt?.(gx, gz) ?? cy, { radius: 0.55 });
+        const wy = Number.isFinite(clear.wy) ? clear.wy : cy;
+        deps.placeFeet?.([clear.wx, wy + 0.25, clear.wz], Math.atan2(cx - clear.wx, cz - clear.wz));
+      }
     } else {
       const rawX = cx + Math.sin(target.yaw) * 7.0;
       const rawZ = cz + Math.cos(target.yaw) * 7.0;
@@ -1299,15 +1373,19 @@ export function createMiniDungeonsHost(deps) {
     const ez = tVec[2] + site.lz - dx * sinY + dz * cosY;
 
     const entTarget = stand?.targetSpecs?.find((ts) => ts.kind === 'entrance');
-    let boxReach = ent?.modelId === 43600 ? 1.5 : 5.2;
+    let boxReach = ent?.modelId === 43600 ? 1.8 : 6.5;
     if (entTarget?.localBox) {
       const hx = (entTarget.localBox.max[0] - entTarget.localBox.min[0]) * 0.5;
       const hz = (entTarget.localBox.max[2] - entTarget.localBox.min[2]) * 0.5;
       boxReach = Math.abs(Math.sin(outYaw)) * hx + Math.abs(Math.cos(outYaw)) * hz;
+    } else if (site._entranceBoxHalf) {
+      const { hx, hz } = site._entranceBoxHalf;
+      boxReach = Math.abs(Math.sin(outYaw)) * hx + Math.abs(Math.cos(outYaw)) * hz;
     }
-    const startDist = Math.max(2.6, boxReach + 1.35);
+    const startDist = Math.max(3.0, boxReach + 1.8);
     const dists = [startDist, startDist + 1.2, startDist + 2.4, startDist + 3.8, startDist + 5.2];
     const angleOffsets = [0, 25, -25, 50, -50, 80, -80, 115, -115, 150, -150, 180];
+    const footprints = site._propFootprints ?? [];
 
     for (const d of dists) {
       for (const deg of angleOffsets) {
@@ -1316,6 +1394,9 @@ export function createMiniDungeonsHost(deps) {
         const wz = ez + Math.cos(yaw) * d;
         const gy = col?.heightAt?.(wx, wz);
         const wy = Number.isFinite(gy) ? gy : (tVec[1] + (site.ly || 0));
+        const lx = wx - tVec[0];
+        const lz = wz - tVec[2];
+        if (footprints.some((fp) => Math.hypot(lx - fp.lx, lz - fp.lz) < fp.r + 0.65)) continue;
         if (typeof col?.insideSolid === 'function' && col.insideSolid([wx, wy + 0.9, wz])) continue;
         if (typeof col?.sphereOverlaps === 'function') {
           if (col.sphereOverlaps([wx, wy + 0.65, wz], 0.48)) continue;

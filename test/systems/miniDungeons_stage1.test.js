@@ -619,11 +619,11 @@ test('Sea islands spawn on seaY with deck foes, and locked main chests require u
   assert.ok(placedFeet.length === 1);
   assert.ok(placedFeet[0].pos[1] > 2.0, `expected deck landing above seaY=1.5, got ${placedFeet[0].pos[1]}`);
 
-  // Frame near sea island spawns foes on deckY (1.5 + 1.5 = 3.0)
+  // Frame near sea island spawns foes on deckY + 0.35 (1.5 + 1.5 + 0.35 = 3.35)
   host.frame();
   await new Promise((r) => setTimeout(r, 20));
   assert.ok(spawnedFoePos.length > 0);
-  assert.ok(Math.abs(spawnedFoePos[0][1] - 3.0) < 0.05);
+  assert.ok(Math.abs(spawnedFoePos[0][1] - 3.35) < 0.05);
 
   // Force a locked main chest and test hoverName + activate -> unlockContainer -> openLootList
   const mainCont = reef.containers.find((c) => c.role === 'main');
@@ -662,7 +662,7 @@ test('isLockpick and spendLockpick accept both UselessItems2 and MiscItems lockp
 test('buildSeaIslandCpuMesh builds solid CW-wound island with underwater base and elevated deck', () => {
   const mesh = buildSeaIslandCpuMesh(42, { plateauRadius: 9, skirtRadius: 17, deckY: 1.35, baseY: -4.5, segments: 24 });
   assert.ok(mesh.positions instanceof Float32Array && mesh.positions.length > 0);
-  assert.ok(mesh.indices instanceof Uint32Array && mesh.indices.length === 24 * 5 * 3);
+  assert.ok(mesh.indices instanceof Uint32Array && mesh.indices.length === 24 * 6 * 3);
   assert.deepEqual(Array.from(mesh.indices.slice(0, 3)), [0, 2, 1]);
   assert.equal(mesh.subMeshes.length, 1);
   assert.ok(Math.abs(mesh.positions[1] - 1.35) < 1e-5);
@@ -771,4 +771,62 @@ test('blueprint visual fixes: abandoned_watch_fort avoids flat 62112 and ancient
   assert.ok(fort.exterior.models.every((m) => m.modelId !== 62112));
   const crypt = getMiniLocationBlueprint('ancient_crypt');
   assert.equal(crypt.exterior.entrance.modelId, 43603);
+});
+
+test('computeSafeExitLanding clears persisted entrance and prop footprints after standDown', async () => {
+  const built = new Map();
+  built.set('10,10', { px: 10, py: 10, texRemap: new Map() });
+  const mockCol = {
+    heightAt: () => 5,
+    addMesh: () => {},
+    removeBucket: () => {},
+  };
+  const host = createMiniDungeonsHost({
+    built: () => built,
+    renderer: { createBillboardBatch: () => ({ draw: () => {} }) },
+    pipeline: { holdPlace: () => ({ getGpuMesh: async () => ({}), release: () => {} }) },
+    collider: () => mockCol,
+    pixelTranslation: (px, py) => [px * 819.2, 0, py * 819.2],
+    pixelBuilt: (px, py) => built.get(`${px},${py}`) ?? null,
+    getGpuMesh: async () => ({}),
+    cpuModel: () => ({ positions: new Float32Array([-3.5, 0, -3.5, 3.5, 4, 3.5]), indices: new Uint16Array([0, 1, 1]) }),
+    getTexture: async () => ({ recordCount: 10, getSize: () => ({ width: 32, height: 32 }), getScale: () => [0, 0] }),
+    uploadRecord: () => {},
+    worldMinutes: () => 400,
+    playerLevel: () => 5,
+    playerPos: () => [10 * 819.2 + 409.6, 5, 10 * 819.2 + 409.6],
+    currentPixel: () => ({ x: 10, y: 10 }),
+    climateBaseAtPixel: () => 300,
+    isOceanPixel: () => false,
+  });
+  const site = host.forceSpawnHere('ancient_crypt', false);
+  await new Promise((r) => setTimeout(r, 30));
+  host.standDown();
+  const safe = host.computeSafeExitLanding(site.id, mockCol);
+  assert.ok(safe);
+  assert.ok(site._entranceBoxHalf);
+  assert.ok(Array.isArray(site._propFootprints) && site._propFootprints.length > 0);
+  const tVec = [10 * 819.2, 0, 10 * 819.2];
+  const lx = safe.pos[0] - tVec[0];
+  const lz = safe.pos[2] - tVec[2];
+  for (const fp of site._propFootprints) {
+    assert.ok(Math.hypot(lx - fp.lx, lz - fp.lz) >= fp.r + 0.64);
+  }
+  host.destroyAll();
+});
+
+test('sea islands use non-aquatic mobs and smuggler_reef boat sits on plateau (dy >= 0)', () => {
+  const aquatic = new Set(['Dreugh', 'Lamia', 'Slaughterfish']);
+  for (const id of ['smuggler_reef', 'sunken_atoll_shrine']) {
+    const bp = getMiniLocationBlueprint(id);
+    for (const g of bp.encounters.groups) {
+      if (g.leader) assert.ok(!aquatic.has(g.leader.mobile), `${id} leader ${g.leader.mobile} is aquatic`);
+      for (const p of g.pool) {
+        assert.ok(!aquatic.has(p.mobile), `${id} pool ${p.mobile} is aquatic`);
+      }
+    }
+  }
+  const reef = getMiniLocationBlueprint('smuggler_reef');
+  const boat = reef.exterior.models.find((m) => m.modelId === 41504);
+  assert.ok(boat && boat.dy >= 0);
 });
