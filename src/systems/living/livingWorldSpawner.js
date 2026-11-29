@@ -100,6 +100,14 @@ import {
   completeRegionalCrisisContract,
 } from './crisisPresenter.js';
 import { goldStack, isGoldPieces, addItem } from '../inventory.js';
+import { equipItem, equipTableOf, EQUIP_SLOTS } from '../equip.js';
+import {
+  createWeapon,
+  armorOfMaterial,
+  WEAPONS_ENUM,
+  ARMOR_ENUM,
+  ARMOR_MATERIAL,
+} from '../../combat/enemyEquipment.js';
 import { setItemFields } from '../item/itemTemplates.js';
 import { makePotion, potionRecipeKey, POTION_RECIPES } from '../potions.js';
 import {
@@ -193,6 +201,7 @@ import {
   composeWarSquadRoles,
 } from './tacticalPacks.js';
 import {
+  BANDIT_HOLDUP_COOLDOWN_MINUTES,
   HOLDUP_CONTEXT,
   HOLDUP_OUTCOME,
   computeBanditHoldupCounts,
@@ -5934,6 +5943,7 @@ export function createLivingSceneHost(deps) {
       };
     },
     getActiveSite: () => stood,
+    clearSite: () => releaseSite(),
 
     /**
      * Immediately stands a Wilderness War Skirmish ahead of the player (strictly land-only, never at sea!).
@@ -6885,6 +6895,239 @@ export function executeLivingConsoleCommand(args, ctx) {
     );
   }
 
+  if (sub === 'holdup' || sub === 'robbery' || sub === 'mugging') {
+    const action = String(cleanArgs[1] ?? 'status').toLowerCase();
+    const player = ctx?.playerEntity ?? null;
+    const nowMin = Number.isFinite(ctx?.nowMinutes) ? Number(ctx.nowMinutes) : 0;
+    const tod = ((nowMin % 1440) + 1440) % 1440;
+    const isNight = tod < 360 || tod > 1080;
+    const hh = String(Math.floor(tod / 60)).padStart(2, '0');
+    const mm = String(Math.floor(tod % 60)).padStart(2, '0');
+    const inTown = Boolean(ctx?.inLocationRect);
+    const onRoad = Boolean(ctx?.onRoad);
+    const isAfloat = Boolean(ctx?.isAfloat);
+    const tier = Number(inTown ? LivingTamrielConfig.urban : LivingTamrielConfig.wilderness);
+    const lastMin = getLastBanditHoldupMinute();
+    const cdLeft = Math.max(0, BANDIT_HOLDUP_COOLDOWN_MINUTES - (nowMin - lastMin));
+    const scale = getLivingEncounterScale();
+    const counts = computeBanditHoldupCounts({ scale, inTown });
+
+    if (action === 'clear' || action === 'reset') {
+      setLastBanditHoldupMinute(-999999);
+      locationEventCooldowns.clear();
+      ctx?.sceneHost?.clearSite?.();
+      return '[Living Holdup] Cleared active site, holdup cooldown, and settlement event cooldowns.';
+    }
+
+    if (action === 'kit') {
+      if (!player) return '[Living Holdup] No active playerEntity.';
+      const targetGold = Number.isFinite(Number(cleanArgs[2])) ? Math.max(0, Math.trunc(Number(cleanArgs[2]))) : 500;
+      if (Number(player.goldPieces ?? 0) < targetGold) {
+        player.goldPieces = targetGold;
+      }
+      if (!Array.isArray(player.items)) player.items = [];
+      const slots = equipTableOf(player);
+      const equippedNow = [];
+      if (!slots[EQUIP_SLOTS.RightHand]) {
+        const sword = createWeapon(WEAPONS_ENUM.Longsword, 1);
+        if (sword) {
+          addItem(player.items, sword, 'back');
+          equipItem(player, sword, EQUIP_SLOTS.RightHand);
+          equippedNow.push(sword.name || 'Steel Longsword');
+        }
+      }
+      if (!slots[EQUIP_SLOTS.ChestArmor]) {
+        const cuirass = armorOfMaterial(ARMOR_ENUM.Cuirass, ARMOR_MATERIAL.Iron, player.gender, player.raceTemplate);
+        if (cuirass) {
+          addItem(player.items, cuirass, 'back');
+          equipItem(player, cuirass);
+          equippedNow.push(cuirass.name || 'Iron Cuirass');
+        }
+      }
+      const healRec = POTION_RECIPES.find((r) => r.name === 'healing') ?? POTION_RECIPES[0];
+      if (healRec) {
+        const pot = makePotion(potionRecipeKey(healRec.ingredients));
+        if (pot) addItem(player.items, pot, 'back');
+      }
+      const wornCount = new Set(equipTableOf(player).filter(Boolean)).size;
+      const bagCount = player.items.filter((it) => it && it.equipSlot == null).length;
+      return `[Living Holdup] QA Kit ready: gold=${player.goldPieces}g, worn=${wornCount} (${equippedNow.join(', ') || 'already armed'}), backpackItems=${bagCount}.`;
+    }
+
+    if (action === 'audit') {
+      const roadDay = shouldTriggerBanditHoldup({
+        nowMinutes: nowMin,
+        lastHoldupMinute: -999999,
+        inTown: false,
+        onRoad: true,
+        isNight: false,
+        isAfloat: false,
+        presenceTier: Number(LivingTamrielConfig.wilderness),
+        regionIndex: regIdx,
+        rng: () => 0.999999,
+      });
+      const roadNight = shouldTriggerBanditHoldup({
+        nowMinutes: nowMin,
+        lastHoldupMinute: -999999,
+        inTown: false,
+        onRoad: true,
+        isNight: true,
+        isAfloat: false,
+        presenceTier: Number(LivingTamrielConfig.wilderness),
+        regionIndex: regIdx,
+        rng: () => 0.999999,
+      });
+      const wildNight = shouldTriggerBanditHoldup({
+        nowMinutes: nowMin,
+        lastHoldupMinute: -999999,
+        inTown: false,
+        onRoad: false,
+        isNight: true,
+        isAfloat: false,
+        presenceTier: Number(LivingTamrielConfig.wilderness),
+        regionIndex: regIdx,
+        rng: () => 0.999999,
+      });
+      const townNight = shouldTriggerBanditHoldup({
+        nowMinutes: nowMin,
+        lastHoldupMinute: -999999,
+        inTown: true,
+        onRoad: false,
+        isNight: true,
+        isAfloat: false,
+        presenceTier: Number(LivingTamrielConfig.urban),
+        regionIndex: regIdx,
+        rng: () => 0.999999,
+      });
+      const cLow = computeBanditHoldupCounts({ scale: 1, inTown: false }).total;
+      const cMid = computeBanditHoldupCounts({ scale: 2, inTown: false }).total;
+      const cHigh = computeBanditHoldupCounts({ scale: 4, inTown: false }).total;
+      const tHigh = computeBanditHoldupCounts({ scale: 4, inTown: true }).total;
+      const dyn = pickHoldupDynamicOption(player);
+      const bribe = computeHoldupBribeGold(player, Math.max(3, Number(player?.level ?? 1) + 2));
+      const intel = getActiveRoadIntelBuff(nowMin);
+      return [
+        `[Living Holdup Audit] Region ${regIdx} (${regState.regionName}) | Time=${hh}:${mm} (${isNight ? 'NIGHT' : 'DAY'}) | RoadIntel=${intel.active ? 'ON (x0.5)' : 'OFF'}`,
+        `  Chances: ROAD_DAY=${(roadDay.chance * 100).toFixed(1)}% | ROAD_NIGHT=${(roadNight.chance * 100).toFixed(1)}% | WILD_NIGHT=${(wildNight.chance * 100).toFixed(1)}% | TOWN_NIGHT=${(townNight.chance * 100).toFixed(1)}%`,
+        '  Blocked Gates: TOWN_DAY=BLOCKED | WILD_DAY=BLOCKED | AFLOAT=BLOCKED',
+        `  Gang Sizes: Outdoors(LOW/MID/HIGH)=${cLow}/${cMid}/${cHigh} | TownNight(LOW/MID/HIGH)=${cLow}/${cMid}/${tHigh}`,
+        `  Player Build: 7thOpt=${dyn.kind.toUpperCase()} (skill=${dyn.skillId}, mpCost=${dyn.magickaCost}), BribeQuote=${bribe}g`,
+      ].join('\n');
+    }
+
+    if (action === 'spawn' || action === 'trigger') {
+      const isTrigger = action === 'trigger';
+      const modeArg = String(cleanArgs[2] ?? 'auto').toLowerCase();
+      let spawnInTown = inTown;
+      let spawnOnRoad = onRoad;
+      let forcedCtx = null;
+
+      if (!isTrigger && modeArg !== 'auto') {
+        if (modeArg === 'town' || modeArg === 'town_night') {
+          spawnInTown = true;
+          spawnOnRoad = false;
+          forcedCtx = HOLDUP_CONTEXT.TOWN_NIGHT;
+        } else if (modeArg === 'road_night') {
+          spawnInTown = false;
+          spawnOnRoad = true;
+          forcedCtx = HOLDUP_CONTEXT.ROAD_NIGHT;
+        } else if (modeArg === 'road_day') {
+          spawnInTown = false;
+          spawnOnRoad = true;
+          forcedCtx = HOLDUP_CONTEXT.ROAD_DAY;
+        } else if (modeArg === 'wild_night') {
+          spawnInTown = false;
+          spawnOnRoad = false;
+          forcedCtx = HOLDUP_CONTEXT.WILD_NIGHT;
+        }
+      }
+
+      if (isTrigger) {
+        if (isAfloat) return '[Living Holdup] BLOCKED: Player is afloat (water/ship).';
+        if (tier <= PRESENCE.OFF) return `[Living Holdup] BLOCKED: ${inTown ? 'livingUrban' : 'livingWilderness'} tier is OFF.`;
+        if (inTown && !isNight) return `[Living Holdup] BLOCKED: Towns only allow holdups at night (current ${hh}:${mm}).`;
+        if (!inTown && !onRoad && !isNight) return `[Living Holdup] BLOCKED: Off-road wilderness only allows holdups at night (current ${hh}:${mm}).`;
+        if (cdLeft > 0) return `[Living Holdup] BLOCKED: Cooldown active (${cdLeft}m remaining). Run "living holdup clear" first.`;
+        const forceFlag = modeArg === 'force';
+        const evalRes = shouldTriggerBanditHoldup({
+          nowMinutes: nowMin,
+          lastHoldupMinute: lastMin,
+          inTown,
+          onRoad,
+          isNight,
+          isAfloat,
+          presenceTier: tier,
+          regionIndex: regIdx,
+          rng: forceFlag ? () => 0.0 : Math.random,
+        });
+        if (!evalRes.trigger) {
+          return `[Living Holdup] Gate passed (${evalRes.context}, chance=${(evalRes.chance * 100).toFixed(1)}%), but RNG roll missed. Use "living holdup trigger force" to force.`;
+        }
+        forcedCtx = evalRes.context;
+      }
+
+      const feet = ctx?.playerFeet ?? [0, 0, 0];
+      const heightAt = ctx?.heightAt ?? (() => feet[1] || 0);
+      const yaw = Number.isFinite(ctx?.facingYaw) ? ctx.facingYaw : 0;
+      const safe = findSafeSiteCenter(ctx, feet, 10, yaw, 3.0);
+      const cx = safe.suitable ? safe.x : feet[0] + Math.sin(yaw) * 10;
+      const cz = safe.suitable ? safe.z : feet[2] + Math.cos(yaw) * 10;
+      const bp = buildLivingSiteBlueprint({
+        kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+        centerX: cx,
+        centerZ: cz,
+        heightAt,
+        regionIndex: regIdx,
+        playerEntity: player,
+        nowMinutes: nowMin,
+        onRoad: spawnOnRoad,
+        inTown: spawnInTown,
+        holdupContext: forcedCtx,
+      });
+      if (!bp) {
+        return '[Living Holdup] Failed to build holdup blueprint at current spot.';
+      }
+      if (isTrigger) {
+        setLastBanditHoldupMinute(nowMin);
+      }
+      ctx?.sceneHost?.standBlueprint?.(bp);
+      const ldr = bp.meta?.leader ?? {};
+      const traits = Array.isArray(ldr.forcedBossTraits) && ldr.forcedBossTraits.length
+        ? ldr.forcedBossTraits.join(', ')
+        : 'none';
+      return `[Living Holdup] Spawned ${bp.meta?.context} (${bp.actors.length} brigands: leader ${ldr.name} Lv.${ldr.level} [${traits}]). Close console to trigger dialog.`;
+    }
+
+    // Default: status
+    const evalRes = shouldTriggerBanditHoldup({
+      nowMinutes: nowMin,
+      lastHoldupMinute: lastMin,
+      inTown,
+      onRoad,
+      isNight,
+      isAfloat,
+      presenceTier: tier,
+      regionIndex: regIdx,
+      rng: () => 0.999999,
+    });
+    const wornCount = player ? new Set(equipTableOf(player).filter(Boolean)).size : 0;
+    const dyn = pickHoldupDynamicOption(player);
+    const bribe = computeHoldupBribeGold(player, Math.max(3, Number(player?.level ?? 1) + 2));
+    const active = ctx?.sceneHost?.getActiveSite?.();
+    const activeLine =
+      active?.kind === LIVING_SITE_KINDS.BANDIT_HOLDUP
+        ? `ActiveSite: ${active.blueprint?.meta?.leader?.name ?? 'Leader'} (${active.foes?.length ?? 0} foes, hostile=${Boolean(active.hostile)})`
+        : 'ActiveSite: none';
+
+    return [
+      `[Living Holdup Status] Region=${regIdx} (${regState.regionName}) | Time=${hh}:${mm} (${isNight ? 'NIGHT' : 'DAY'})`,
+      `  Location: inTown=${inTown}, onRoad=${onRoad}, afloat=${isAfloat} | Tier=${tier} | Scale=${scale}x (${counts.total} brigands)`,
+      `  Gate: context=${evalRes.context ?? 'BLOCKED'}, chance=${(evalRes.chance * 100).toFixed(1)}%, cooldownLeft=${cdLeft}m`,
+      `  Player: gold=${player?.goldPieces ?? 0}g, wornItems=${wornCount}, bribe=${bribe}g, 7thOption=${dyn.kind}`,
+      `  ${activeLine}`,
+    ].join('\n');
+  }
+
   if (sub === 'prosperity') {
     const val = cleanArgs[1]?.toLowerCase();
     const mapId = ctx?.mapId ?? null;
@@ -7330,6 +7573,6 @@ export function executeLivingConsoleCommand(args, ctx) {
     return `[Living Roll: ${res.formulaId}] Skill=${res.skill}, Stat=${res.stat}, Luck=${res.luck}, d100=${res.roll} -> Total=${res.totalScore} vs Target=${res.targetScore} (Margin=${res.margin >= 0 ? '+' : ''}${res.margin}) => ${res.degree}`;
   }
 
-  return 'Usage: /living <status | prosperity [<-5..+5>|clear|status] | cooldown [2h|8h|24h|3d|clear] | scale [low|mid|high] | loot [zero|supplies|full] | traits [0..3|off|light|mid|high] | crisis <TYPE> [PHASE] | [site] spawn <KIND> [DETAIL] | encounter [random|wild|camp|merchant|adv|bandit|plea] | adv <list|summon> | roll [Skill] [DC] [Formula] | formulas | quest>';
+  return 'Usage: /living <status | holdup <status|spawn|trigger|clear|kit|audit> | prosperity [<-5..+5>|clear|status] | cooldown [2h|8h|24h|3d|clear] | scale [low|mid|high] | loot [zero|supplies|full] | traits [0..3|off|light|mid|high] | crisis <TYPE> [PHASE] | [site] spawn <KIND> [DETAIL] | encounter [random|wild|camp|merchant|adv|bandit|plea] | adv <list|summon> | roll [Skill] [DC] [Formula] | formulas | quest>';
 }
 
