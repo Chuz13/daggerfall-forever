@@ -161,10 +161,19 @@ export const V = Object.freeze({
   s6: [56, 180],
   s7: [34, 164],
   s8: [30, 146],
-  a1: [65, 118],
-  a2: [75, 118],
-  a3: [95, 149],
-  a4: [88, 150],
+  a1: [67.5, 118.8],
+  a2: [72, 120],
+  a3: [78.5, 125],
+  a4: [81.5, 130.5],
+  a5: [85.5, 136.5],
+  a6: [91.5, 140.5],
+  a7: [94.5, 146.5],
+  a8: [92, 152],
+  a9: [87, 148.5],
+  a10: [83, 142],
+  a11: [78, 135],
+  a12: [71, 129],
+  a13: [65.5, 123.5],
 });
 
 /** The mainland's outer coast, closed (the first vertex is not repeated). */
@@ -252,7 +261,7 @@ export const COAST = Object.freeze([
 export const ISLANDS = Object.freeze({
   vvardenfell: Object.freeze(['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7']),
   sumurset: Object.freeze(['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8']),
-  auridon: Object.freeze(['a1', 'a2', 'a3', 'a4']),
+  auridon: Object.freeze(['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 'a11', 'a12', 'a13']),
 });
 
 /** The borders, each a run of vertices from one end to the other; `between` names the two provinces. A border's
@@ -573,7 +582,7 @@ export const SEAS = Object.freeze([
   Object.freeze({ name: 'Eltheric Ocean', at: [22, 88] }),
   Object.freeze({ name: 'Sea of Ghosts', at: [170, 10] }),
   Object.freeze({ name: 'Padomaic Ocean', at: [298, 126] }),
-  Object.freeze({ name: 'Abecean Sea', at: [84, 124] }),
+  Object.freeze({ name: 'Abecean Sea', at: [87, 126] }),
   Object.freeze({ name: 'Topal Bay', at: [200, 157] }),
   Object.freeze({ name: 'Inner Sea', at: [259, 57] }),
 ]);

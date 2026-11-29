@@ -16,7 +16,7 @@ import {
   INTRO_LANDMARKS, BUILDING_FLOATS, TREE_FLOATS, GROUND_SPAN, GROUND_TEXELS, WOODS_REACH,
 } from '../../src/ui/intro/introCity.js';
 import {
-  buildTamrielField, fillRing, pictureToFilm, INTRO_MAP_LABELS, IMPERIAL_CITY_AT, RIVER_SEGMENTS, BAY_RECT, UNIT_M,
+  buildTamrielField, fillRing, smoothClosedRing, pictureToFilm, INTRO_MAP_LABELS, IMPERIAL_CITY_AT, RIVER_SEGMENTS, BAY_RECT, UNIT_M,
 } from '../../src/ui/intro/introTamriel.js';
 import { startIntroBuild } from '../../src/ui/intro/introBuild.js';
 import { IMPERIAL, IMPERIAL_CELLS, IMPERIAL_CITY_PLAN, imperialTile, imperialTree } from '../../src/ui/intro/set/imperialCity.js';   // PIN MOVED (the merge of main into TESA): the film's own set, the city it was shot on
@@ -211,6 +211,10 @@ test('INTRO4: the continent - the geography’s provinces on their own ground, t
   const out = new Uint8Array(16);
   fillRing(out, 4, 4, [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 3, y: 3 }, { x: 1, y: 3 }], 7, 1);
   assert.deepEqual(Array.from(out), [0, 0, 0, 0, 0, 7, 7, 0, 0, 7, 7, 0, 0, 0, 0, 0]);
+  // Chaikin smoothing: subdivides closed island rings and stays inside their original bounding box
+  const sm = smoothClosedRing([{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 3, y: 3 }, { x: 1, y: 3 }], 2);
+  assert.equal(sm.length, 16);
+  assert.ok(sm.every((p) => p.x >= 1 && p.x <= 3 && p.y >= 1 && p.y <= 3));
 });
 
 test('INTRO4: the map’s words are the geography’s own - the nine provinces at their labels, the seas, and the Imperial City where the film’s city stands', () => {

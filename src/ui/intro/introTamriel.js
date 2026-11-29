@@ -10,6 +10,7 @@
 // deterministic: the same continent every boot, so a probe can pin it. The renderer (introLandscape.js) uploads it.
 import {
   CITIES,
+  ISLANDS,
   MOUNTAIN_RANGES,
   PROVINCES,
   RIVERS,
@@ -160,6 +161,28 @@ const smooth = (a, b, v) => {
   return k * k * (3 - 2 * k);
 };
 
+const ISLAND_RINGS = new Set(Object.values(ISLANDS));
+
+/**
+ * Chaikin corner-cutting over a closed ring, preserving island topology without opening gaps on shared mainland borders.
+ * @param {ReadonlyArray<{ x: number, y: number }>} ring
+ * @param {number} [passes]
+ */
+export function smoothClosedRing(ring, passes = 2) {
+  let pts = ring;
+  for (let p = 0; p < passes; p++) {
+    const next = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i],
+        b = pts[(i + 1) % pts.length];
+      next.push({ x: a.x * 0.75 + b.x * 0.25, y: a.y * 0.75 + b.y * 0.25 });
+      next.push({ x: a.x * 0.25 + b.x * 0.75, y: a.y * 0.25 + b.y * 0.75 });
+    }
+    pts = next;
+  }
+  return pts;
+}
+
 /** Even-odd scanline fill of one ring (picture units) into `out`, `value` where it covers a texel's centre. */
 export function fillRing(out, w, h, ring, value, px = FIELD_PX) {
   const xs = [];
@@ -285,8 +308,12 @@ function blurRgb(rgb, mask, w, h, r) {
 export function buildTamrielField({ w = FIELD_W, h = FIELD_H, seed = INTRO_MAP_SEED } = {}) {
   const px = w / PICTURE_W;
   const rings = provinceRings();
+  const fillRings = rings.map((p, k) => ({
+    ...p,
+    rings: p.rings.map((r, ri) => (ISLAND_RINGS.has(PROVINCES[k].rings[ri]) ? smoothClosedRing(r, 2) : r)),
+  }));
   const id = new Uint8Array(w * h);
-  rings.forEach((p, k) => {
+  fillRings.forEach((p, k) => {
     for (const r of p.rings) fillRing(id, w, h, r, k + 1, px);
   });
 

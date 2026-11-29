@@ -107,7 +107,7 @@ test('TAMRIEL1 geography: nine provinces, Daggerfall\'s own names (SUMURSET, the
   }
   assert.throws(() => pt('nowhere'), /no vertex/);
   assert.throws(() => coastRun('c01', 'j_hr_hf_sk'), /not on the coast/);
-  assert.equal(closedRing(ISLANDS.auridon).length, 5, 'closed: the first point repeated last');
+  assert.equal(closedRing(ISLANDS.auridon).length, ISLANDS.auridon.length + 1, 'closed: the first point repeated last');
 });
 
 test('TAMRIEL1 geography: THE TOPOLOGY - every edge is coast (one ring) or a border (two rings, two provinces), the borders table IS the shared edges and the coast IS the loops, and nothing else', () => {
