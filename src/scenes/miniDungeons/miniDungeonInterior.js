@@ -101,15 +101,17 @@ export function mapMiniDungeonContainers(ctxContainers, containersMeta, doorMatr
  * for a windowless Mini-Dungeon subterranean interior.
  * @param {any} site
  * @param {any} bp
- * @param {{ hatchWorldPos?: number[], hatchYaw?: number, season?: number, uploadRecord?: ((a: number, r: number, o?: any) => void) | null }} [opts]
+ * @param {{ hatchWorldPos?: number[], hatchYaw?: number, season?: number, regionIndex?: number, uploadRecord?: ((a: number, r: number, o?: any) => void) | null }} [opts]
  */
 export function createMiniDungeonInteriorEntry(site, bp, {
   hatchWorldPos = [0, 0, 0],
   hatchYaw = 0,
   season = 0,
+  regionIndex = undefined,
   uploadRecord = null,
 } = {}) {
   if (!site || !bp) return null;
+  const reg = Number.isInteger(regionIndex) ? regionIndex : (Number.isInteger(site.regionIndex) ? site.regionIndex : 0);
   const safeClimateBase = sanitizeClimateBase(site.climateBase);
   const built = buildMiniDungeonInteriorRecord(bp, site.seed);
   const matrix = yRotationMatrix(hatchWorldPos, hatchYaw);
@@ -126,9 +128,9 @@ export function createMiniDungeonInteriorEntry(site, bp, {
     matrix,
   };
   const building = {
-    buildingType: BUILDING_TYPES.Temple,
+    buildingType: BUILDING_TYPES.Special1,
     buildingKey: 0,
-    regionIndex: 0,
+    regionIndex: reg,
     townMapId: 0,
     name: bp.name || bp.id,
     factionId: 0,
@@ -141,7 +143,7 @@ export function createMiniDungeonInteriorEntry(site, bp, {
     dfBlock: built.dfBlock,
     dfLocation: {
       name: bp.name || bp.id,
-      regionIndex: 0,
+      regionIndex: reg,
       climate: { worldClimate: safeClimateBase },
       mapTableData: { mapId: 0 },
     },
@@ -231,7 +233,7 @@ export function spawnMiniDungeonInteriorFoes(site, interiorFoes, ctx, { onFoesUp
     const pos = [sp[0] + jitter, sp[1], sp[2] + jitter];
     const entry = site.roster?.[i];
     const mob = entry?.mobileType ?? 136;
-    const spawned = interiorFoes.spawnFoe(mob, pos, { yaw: 0, loose: true, hostile: true });
+    const spawned = interiorFoes.spawnFoe(mob, pos, { yaw: 0, loose: true, hostile: true, ...(entry?.isLeader ? { eliteFoe: true } : {}) });
     if (spawned && typeof spawned.then === 'function') {
       pendingCount += 1;
       pending.push(

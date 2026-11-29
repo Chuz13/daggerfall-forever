@@ -350,6 +350,7 @@ export function reattachCultInteriorGuardians(entity, building, mapId, interiorF
  */
 export function spawnCultInteriorGuardians(entity, building, mapId, interiorFoes, ctx, { say = () => {}, nowMinutes = 0, forceSpawn = false } = {}) {
   if (!entity || !building || !interiorFoes?.spawnFoe || !ctx) return [];
+  if (building.miniDungeonId) return [];
   const mid = (Number(mapId ?? building.townMapId ?? 0) >>> 0);
   const bk = Math.trunc(Number(building.buildingKey) || 0);
   let site = building.cultSiteKey ? getCultSite(entity, building.cultSiteKey) : getCultSiteByBuilding(entity, mid, bk);

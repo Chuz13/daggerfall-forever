@@ -869,7 +869,8 @@ export function createMiniDungeonsHost(deps) {
       const wx = clear.wx;
       const wz = clear.wz;
       const wy = isSea ? deckY + 0.35 : (Number.isFinite(clear.wy) ? clear.wy : (tVec[1] + site.ly));
-      const mob = site.roster[i]?.mobileType ?? 136;
+      const entry = site.roster?.[i];
+      const mob = entry?.mobileType ?? 136;
       stand.foesPending += 1;
       Promise.resolve(
         deps.spawnExteriorFoe?.(mob, [wx, wy, wz], {
@@ -878,6 +879,7 @@ export function createMiniDungeonsHost(deps) {
           hostile: true,
           transient: true,
           feetGiven: true,
+          ...(entry?.isLeader ? { eliteFoe: true } : {}),
         }),
       )
         .then((rec) => {
@@ -898,6 +900,7 @@ export function createMiniDungeonsHost(deps) {
     if (!built) return;
     const nowMin = Math.floor(deps.worldMinutes?.() ?? 0);
     const playerLevel = deps.playerLevel?.() ?? 1;
+    const playerGender = deps.playerGender?.() ?? 'male';
     const pPos = deps.playerPos?.();
 
     // 1. Consider built wilderness and ocean pixels
@@ -914,6 +917,7 @@ export function createMiniDungeonsHost(deps) {
         isOcean,
         nowMinutes: nowMin,
         playerLevel,
+        playerGender,
       });
     }
 
@@ -959,7 +963,7 @@ export function createMiniDungeonsHost(deps) {
       if (dist <= FOE_SPAWN_M && (bp?.kind === 'overworld' || bp?.kind === 'sea_island') && site.hostile && !stand.foesSpawned) {
         spawnExteriorFoesForSite(site, stand);
       }
-      if (stand.foesSpawned && site.foesAlive > 0 && (stand.foes.length > 0 || stand.foesPending > 0)) {
+      if (stand.foesSpawned && site.foesAlive > 0) {
         const alive = stand.foesPending + stand.foes.filter((f) => isFoeAlive(f)).length;
         if (alive !== site.foesAlive) {
           const res = director.setFoesAlive(site.id, alive);
@@ -1237,6 +1241,7 @@ export function createMiniDungeonsHost(deps) {
       climateBase,
       nowMinutes: nowMin,
       playerLevel: deps.playerLevel?.() ?? 1,
+      playerGender: deps.playerGender?.() ?? 'male',
       forcedHostile,
       forcedGroupId,
     });

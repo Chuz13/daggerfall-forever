@@ -2372,7 +2372,7 @@ export const FEATURES = Object.freeze([
     group: 'world',
     get title() { return t('features.miniDungeonsEnabled.title', 'Procedural mini-locations'); },
     get note() { return t('features.miniDungeonsEnabled.note', 'Spawns ephemeral overworld ruins and underground cellars while exploring.'); },
-    get effect() { return t('features.effect.immediate', 'Takes effect immediately.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({ store: 'prefs', key: 'miniDungeonsEnabled', initial: true, online: 'player' }),
   }),
@@ -2381,7 +2381,7 @@ export const FEATURES = Object.freeze([
     group: 'world',
     get title() { return t('features.miniDungeonFrequency.title', 'Mini-location frequency'); },
     get note() { return t('features.miniDungeonFrequency.note', 'Controls how often procedural mini-locations appear in wilderness pixels.'); },
-    get effect() { return t('features.effect.immediate', 'Takes effect immediately.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({
       store: 'prefs',
@@ -2401,7 +2401,7 @@ export const FEATURES = Object.freeze([
     group: 'world',
     get title() { return t('features.miniDungeonLootAmount.title', 'Mini-location loot amount'); },
     get note() { return t('features.miniDungeonLootAmount.note', 'Scales how many items appear inside mini-location containers.'); },
-    get effect() { return t('features.effect.immediate', 'Takes effect immediately.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({
       store: 'prefs',
@@ -2421,7 +2421,7 @@ export const FEATURES = Object.freeze([
     group: 'world',
     get title() { return t('features.miniDungeonLootQuality.title', 'Mini-location loot quality'); },
     get note() { return t('features.miniDungeonLootQuality.note', 'Shifts container roll odds toward medium and rare treasure.'); },
-    get effect() { return t('features.effect.immediate', 'Takes effect immediately.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({
       store: 'prefs',
@@ -2441,7 +2441,7 @@ export const FEATURES = Object.freeze([
     group: 'world',
     get title() { return t('features.miniDungeonEnemyChance.title', 'Mini-location enemy chance'); },
     get note() { return t('features.miniDungeonEnemyChance.note', 'Probability that a newly spawned mini-location is guarded by enemies.'); },
-    get effect() { return t('features.effect.immediate', 'Takes effect immediately.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({
       store: 'prefs',
