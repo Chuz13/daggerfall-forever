@@ -1,6 +1,6 @@
 # Living Tamriel
 
-**Living Tamriel (LT)** is Daggerfall Forever's emergent-world simulation framework *(Experimental, pre-alpha)*. It turns Tamriel into a reactive world of regional crises, highway checkpoints, urban skirmishes, naval clashes, wandering adventurers, and reputation-driven consequences - while keeping save footprints tiny (`< 2 KB` of scalar state and cooldowns).
+**Living Tamriel (LT)** is Daggerfall Forever's emergent-world simulation framework *(Beta)*. It turns Tamriel into a reactive world of regional crises, highway checkpoints, bandit holdups, urban skirmishes, naval clashes, wandering adventurers, and reputation-driven consequences - while keeping save footprints tiny (`< 2 KB` of scalar state and cooldowns).
 
 ---
 
@@ -44,11 +44,17 @@
 * **Quest Protection:** `allowQuestCompetition` is disabled - active quest dungeons and main story dungeons are immune to adventurer interference.
 * **Wandering Road Adventurers & Multi-Day Companion Contracts:** Meet non-hostile adventurers on highways, at camps, fighting monsters, or returning with spoils. You can share intel, wager on a spar, extort spoils, or hire them on **multi-day contracts** (`1` / `3` / `7` days, extendable up to `14` days max, with replacement confirmation). Hiring uses a grounded `200g / level / day` base rate shaped by the adventurer's trait haggle quality (`16..20`), your Mercantile & Personality, regional wartime demand, Merchants Festival (`-50%`), RCF reputation, and Necromancy Taint/Disguise. Fallen hired companions drop no exploitable gear or gold. Defeated wager-sparring duelists cleanly exit combat (clearing active DoTs, poisons, and ally targets), drop into a 2D/3D surrender kneel pose, and gain a `5s` grace protection window.
 
-### 6. Surrender / Yield & Nemesis System
+### 6. Bandit Holdup & Underworld Kin Recognition (`banditHoldup.js`)
+* **Contexts & Triggers:** Brigands ambush you on roads (`ROAD_DAY` `16%`, `ROAD_NIGHT` `42%`), off-road wilds at night (`WILD_NIGHT` `10%`), and in settlements strictly at night (`18:00–06:00`, `TOWN_NIGHT` `32%`; never afloat), with a `360`-minute (`6`h) cooldown. Base chance is scaled by presence tier (`0.6x` / `1.0x` / `1.5x`), regional crisis/tension, and halved outdoors by active Road Intel.
+* **Gang Composition:** Base `5` brigands (`1` Boss-Trait elite leader + `4` tactical subordinates), scaled `5 / 10 / 20` outdoors and soft-capped `5 / 10 / 14` in towns by `livingEncounterScale`.
+* **7-Branch Resolution:** Choose between **Surrender** (strips all gold and worn non-protected gear while keeping quest items, Materials Bag, and unequipped backpack items; paupers take a beating), **Fight**, **Streetwise** parley, **Intimidate**, **Bribe** (Mercantile + Road Intel), **1v1 Duel** challenge, or a dynamic **7th option** — **Arcane Intimidation Flash** (`Destruction` or `Illusion >= 35` and `>= 30` Magicka) or **Escape / Dash** (`Stealth` / `Running`) — resolved across 5 graded outcomes.
+* **Underworld & Thieves Guild Kin / Kingpin Recognition:** Having `Underworld` or `Thieves Guild` reputation `>= 20` causes bandits to recognize you as kin (part peacefully, or betray them for `-20` Underworld & Thieves Guild rep; Dark Brotherhood is excluded). At `>= 95` (`MAX_REPUTATION - 5`), they treat you as an **Underworld Kingpin** and pay a scale- and level-scaled gold tribute.
+
+### 7. Surrender / Yield & Nemesis System
 * **Surrender / Yield:** In LT encounters and checkpoints, you can yield. Ransom is `25%` of your gold (scaled by bribe multiplier and clamped between `max(25, level * 15)` and `level * 80`). Paying halves fatigue (`ROBBED`); if you cannot pay (`BEATEN_PAUPER`), all gold is taken and Health/Fatigue drop to `10%`.
 * **Nemesis Encounters (3-Tier Overhaul):** 6 persistent archetypes (`BOUNTY_HUNTER`, `SHADOW_ASSASSIN`, `GLORY_CHALLENGER`, `GRUDGE_AVENGER`, `ARCANE_RIVAL`, `CHAOTIC_MARAUDER`) hunt you at `playerLevel + 2` (min Lv `3`) across 3 scaling tiers (`1.8x`–`2.8x` HP, `1.35x`–`1.75x` damage, `1–2` Boss Traits, real adventurer gear, and role-balanced minions with `15%` elite chance — see [Combat Balance & Difficulty](/balance/)), resolvable via duel, bribe, intimidation, or pacification.
 
-### 7. Reputation Consequences Framework (RCF) & Bounty Forts
+### 8. Reputation Consequences Framework (RCF) & Bounty Forts
 * **RCF:** Reputation affects merchant prices/fencing, house purchase refusal (`Nobility <= -20`), shipyard refusal (`Merchants <= -30`), temple refusal (`<= -20`), soul gem locks (`MagesGuild < 0` or `< 25` for `>= 250` soulPts), tavern surcharges/refusal, jury bias (`-25..+25`), and 16 threshold-unlocked town rumors.
 * **Bounty & Fort Assaults:** Notice boards rebalance toward wilderness contracts (`70%`, `3x–5x` payout) and dungeon contracts (`30%`, `5x–10x` payout), displaying each region's live **Regional Risk Zone** threat tier and multipliers. Regions in `WAR`, `CIVIL_STRIFE`, or `PLAGUE` offer **Fort/Outpost Assault** contracts that cut regional tension by `15` and advance crises toward `END`.
 
@@ -62,6 +68,7 @@
 | Travel Interruptions | `360` min (`6` h) default, failsafe cap `720` min (`12` in-game hours); trips `< 180` min exempt |
 | Ambient NPC Pleas | `90` min (`1.5` in-game hours) |
 | Checkpoint Transit Pass | `1440` min (`24` in-game hours) |
+| Bandit Holdup | `360` min (`6` in-game hours) |
 | Recruited Adventurer Companion | `1 / 3 / 7` in-game days per contract (extendable up to `14` days max) |
 | Adventurer-Cleared Dungeon | `3–5` in-game days |
 
@@ -69,7 +76,7 @@
 
 ## Living Tamriel Settings
 
-All UI settings are located in **Settings → DFF → Living Tamriel (Experimental, pre-alpha)**.
+All UI settings are located in **Settings → DFF → Living Tamriel (Beta)**.
 
 ### 4-Tier Presence Controls (`Off` / `Light` / `Mid` / `High`)
 

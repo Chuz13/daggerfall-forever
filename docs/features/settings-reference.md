@@ -1,6 +1,6 @@
 # Settings Added Outside the DFF Tab
 
-While major frameworks (**Races & Character** / [Racial Overhaul](/racial-overhaul/), **Living Tamriel**, **Dark Arts & Necromancy**, and **Apotheosis: Path of CHIM**) live under the bottom **DFF** tab in the Enhanced Settings menu, many DFF features and granular toggles are placed directly in their natural vanilla/DFO categories or the Profile / Look selector.
+While major frameworks (**Races & Character** / [Racial Overhaul](/racial-overhaul/), **Living Tamriel (Beta)**, **Dark Arts & Necromancy (Beta)**, **Apotheosis: Path of CHIM**, and **[Mini-Dungeons](/mini-dungeons/)**) live under the bottom **DFF** tab in the Enhanced Settings menu, many DFF features and granular toggles are placed directly in their natural vanilla/DFO categories or the Profile / Look selector.
 
 ---
 
@@ -29,6 +29,14 @@ See [Combat Balance & Difficulty](/balance/) for full formulas, preset tables, a
 | **Tactical Stagger & Tells** | `feat:tactical-stagger` (`tacticalStagger`) | `Tactical (Lv.5+, Hard)` | 2-tier selector (`Classic (Lv.10+, Soft)` \| `Tactical (Lv.5+, Hard)`) enabling Lv.5+ telegraphed blows, hard player stagger interrupts, and iron knockdowns. |
 | **Tactical Enemy Packs** | `feat:tactical-packs` (`tacticalPacks`) | `On` | Composes camps, forts, checkpoints, Nemesis squads, and skirmishes with mixed tanks, archers, casters, and commanders. |
 | **Reflexes** | `port:reflexes` (`playerEntity.reflexes`) | `Average (2)` | 5-tier selector (`Very High` `0` to `Very Low` `4`). Adjusts enemy attack speed, telegraphed wind-up (`0.88x`–`1.12x`), cooldown (`0.84x`–`1.16x`), and skill advancement rate mid-playthrough. |
+
+---
+
+## Combat › Weapons in hand
+
+| Setting | Key / Pref | Default | Effect |
+| :--- | :--- | :---: | :--- |
+| **Smooth weapon animation** | `feat:smooth-weapon-anim` (`smoothWeaponAnim`, `smoothWeaponStrength`, `smoothWeaponStart`, `smoothWeaponBlur`, `smoothWeaponEdges`) | `On` (`Normal`, `Smooth start: On`, `Motion blur: Subtle`, `Extend edges: On`) | Smoothly slides 2D first-person weapons between swing frames while preserving classic hit timing. Sub-settings control interpolation strength (`Subtle` \| `Normal` \| `Full`), Soft Start, Motion Blur (`Off` \| `Subtle` \| `Strong`), and dynamic screen-edge extension. |
 
 ---
 

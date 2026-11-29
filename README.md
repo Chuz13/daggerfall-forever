@@ -119,7 +119,9 @@ Pull requests are welcome, but tbh I somehow don't have much experience with Git
 * Family without Project Legacy
 * Challengers (own system)  
   Encounters with NPC heroes that have heard about your deeds and want to challenge you. Like Revenants, they have perks and traits. Depending on your skills and stats, outcomes of meetings might differ (peaceful, combat, fleeing, etc.)
-* Living Tamriel - my own analog of Power Struggle and DoomFeud mods. Currently in Pre-Alpha but overall working
+* Living Tamriel - my own analog of Power Struggle and DoomFeud mods (now in Beta, including Bandit Holdups & Underworld kin recognition)
+* Procedural Mini-Locations (Mini-Dungeons) - 21 ephemeral overworld, underground, and sea-island sites across all 71 regions
+* Smooth 2D Weapon Animation & Weapon Widget polish
 * Necromancy and Lichdom
 * Additional spell icons
 * Very basic mod support - not DFU mods, but a custom solution

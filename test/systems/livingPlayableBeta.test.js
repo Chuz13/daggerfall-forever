@@ -218,7 +218,7 @@ describe('Living Tamriel Playable Beta — Steps 1–3 Wiring', () => {
     assert.ok(dffTab);
     const livingSec = dffTab.sections.find((s) => s.id === 'living');
     assert.ok(livingSec);
-    assert.equal(livingSec.title, 'Living Tamriel (Experimental, pre-alpha)');
+    assert.equal(livingSec.title, 'Living Tamriel (Beta)');
   });
 
   it('Step 4: Wilderness & Road Ecological Spawner complements or replaces vanilla spawns across Climate, Biome, Season, Day/Night, Road, and Crisis', () => {

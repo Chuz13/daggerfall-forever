@@ -14,7 +14,7 @@ test('LT-07: Living Tamriel is a section in DFF settings tab at bottom', () => {
   assert.ok(dffTab, 'DFF tab must exist in CATEGORIES');
   const livingSec = dffTab.sections.find((s) => s.id === 'living');
   assert.ok(livingSec, 'Living Tamriel section must exist in DFF tab');
-  assert.equal(livingSec.title, 'Living Tamriel (Experimental, pre-alpha)');
+  assert.equal(livingSec.title, 'Living Tamriel (Beta)');
 
   // Verify tab order: Graphics is first, DFF is at bottom
   assert.equal(CATEGORIES[0].id, 'graphics');

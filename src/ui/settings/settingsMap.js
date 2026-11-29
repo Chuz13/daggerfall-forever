@@ -476,7 +476,7 @@ export const CATEGORIES = Object.freeze([
   ]),
   tab('dff', () => t('settings.tab.dff', 'DFF'), [
     sec('races', () => t('settings.sec.races', 'Races & Character'), ['feat:racial-overhaul']),
-    sec('necromancy', () => t('settings.sec.necromancy', 'Dark Arts & Necromancy (Experimental, alpha)'), [
+    sec('necromancy', () => t('settings.sec.necromancy', 'Dark Arts & Necromancy (Beta)'), [
       'port:necroEnabled',
       'port:necroCorpseReq',
       'port:necroCapMode',
@@ -485,7 +485,7 @@ export const CATEGORIES = Object.freeze([
       'port:necroSocialLaw',
       'port:necroWitchHunters',
     ]),
-    sec('living', () => t('settings.sec.living', 'Living Tamriel (Experimental, pre-alpha)'), [
+    sec('living', () => t('settings.sec.living', 'Living Tamriel (Beta)'), [
       'feat:living-political',
       'feat:living-quarantine',
       'feat:living-urban',
