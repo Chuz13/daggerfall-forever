@@ -194,5 +194,5 @@ test('DW-CLIP: under the Diverse Weapons preset (DoubleScaleTextures + TrueTextu
   assert.match(rd('src/combat/weapon/weaponWidget.js'), /return !!custom\?\.doubled && isEffectiveDoubleScale\(custom, rec\);/);
   assert.match(rd('src/combat/weapon/weaponWidget.js'), /if \(\(w\.weaponState === S\.Idle \|\| \(w\.currentWeaponType === T\.Bow && w\.currentFrame === 0\)\) && doubledIdleNow\(\)\) \{\n\s*w\.offset =/);
   _resetModSettings();
-  assert.equal(modSettingsOf('diverse-weapons').WeaponWidgetPreset, false, 'DISC16-B: the preset defaults off, as at DW1 (DW-CLIP had it on)');
+  assert.equal(modSettingsOf('diverse-weapons').WeaponWidgetPreset, true, 'WeaponWidgetPreset defaults ON for Diverse Weapons');
 });

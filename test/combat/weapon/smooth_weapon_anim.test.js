@@ -789,3 +789,67 @@ test('Regression: Weapon Widget DoubleScaleTextures + Inertia keeps cut edges on
     assert.equal(sheathedDrawn.y, 200, 'Offset sheathe slide must reach bottom of screen unobstructed');
   }
 });
+
+test('Regression: non-doubled cut idle (e.g. BROADSWORD.CIF_0-0) never leans or recovers inward with negative offset[0], while doubled w_ idle does', () => {
+  const mkSettings = (doubleScale) => () => ({
+    enabled: true, swing: true, ambidexterity: false, bob: false, offset: true, stepTransforms: false,
+    inertia: false, doubleScale, trueSize: false, recoil: false,
+    swingWindup: 1, swingRecovery: 0, swingSpeed: 1, swingAlignmentOverride: true, swingRecoveryOverride: false, swingNoDaggerRight: true,
+    offsetSpeed: 10, bobLength: 1, bobOffset: 0, bobSizeXMod: 1, bobSizeYMod: 1, moveSmoothSpeed: 1, bobSmoothSpeed: 1, bobShape: 0, bobWhileIdle: false,
+    inertiaScale: 0, inertiaSpeed: 0, inertiaForwardScale: 0, inertiaForwardSpeed: 0,
+    stepLength: 1, stepCondition: 0, recoilChance: 0, recoilCondition: 0, recoilEnvironment: false,
+    playMissVFXEntity: false, playMissVFXEnvironment: false, playMissVFXPos: 0,
+    mirrorBows: false, mirrorTwoHandedSwords: false, mirrorTwoHandedAxes: false, mirrorTwoHandedBlunts: false,
+    textureScaleFactor: 1,
+  });
+
+  const runCase = (doubleScale, stateName) => {
+    const w = createWeaponWidget({ settings: mkSettings(doubleScale), handedness: () => false });
+    const canvas = { width: 320, height: 200 };
+    const renderer = { uploadTexture: (_a, k) => k, drawScreenQuad: () => {} };
+    const cutMeta = { cx: 0.7, cy: 0.5, minX: 0.2, maxX: 1, minY: 0.2, maxY: 1, cutL: false, cutR: true, cutT: false, cutB: true, axisAngle: 0, elongation: 0.6 };
+    const art = {
+      weaponType: WEAPON_TYPES.LongBlade,
+      anims: Array.from({ length: 7 }, (_, r) => ({ Record: r, NumFrames: r === 0 ? 1 : 5, FramePerSecond: 10, Alignment: 2, Offset: 0 })),
+      records: Array.from({ length: 7 }, (_, r) => ({ width: 60, height: 86, frames: Array.from({ length: r === 0 ? 1 : 5 }, (__, i) => `t${r}-${i}`), meta: Array.from({ length: r === 0 ? 1 : 5 }, () => cutMeta) })),
+    };
+    const machine = { state: 'Idle', frame: 0, isBow: false, isUnarmed: false };
+    const ctx = {
+      renderer, canvas, art, weapon: { templateIndex: 118, material: 1 }, weaponType: WEAPON_TYPES.LongBlade, material: 1,
+      machine, sheathed: false, usingRightHand: true, shown: true, thirdPerson: false,
+      motion: { grounded: true, standing: true, speedRatio: 0, localVel: [0, 0, 0] },
+      look: [0, 0], swingHeld: false, cursorActive: false,
+    };
+    w.lateUpdate(0.016, ctx);
+    if (doubleScale) {
+      const k = [...w._w.customCache.keys()].find((n) => n.startsWith('w_'));
+      w._w.customCache.set(k, { name: k, tex: 'w_broad', width: 120, height: 172, doubled: true, shippedDw: true, meta: { cutL: false, cutR: false, cutT: false, cutB: true } });
+    }
+    // Start swing windup
+    machine.state = stateName;
+    machine.frame = 0;
+    w.lateUpdate(0.016, ctx);
+    const windupTargetX = w._w.offsetTarget[0];
+    // Complete swing through hit frame & recovery
+    machine.frame = 2;
+    for (let i = 0; i < 6; i++) { w.lateUpdate(0.1, ctx); w.endOfFrame(); }
+    machine.state = 'Idle';
+    machine.frame = 0;
+    w.lateUpdate(0.016, ctx);
+    w.endOfFrame();
+    const finishX = w._w.offsetCurrent[0];
+    return { windupTargetX, finishX };
+  };
+
+  // Non-doubled cut idle: must dip straight down (0) instead of pulling cut edge left (-1)
+  const nonDoubledRight = runCase(false, 'StrikeRight');
+  assert.ok(nonDoubledRight.windupTargetX >= 0, `non-doubled StrikeRight windup must not lean left (< 0), got ${nonDoubledRight.windupTargetX}`);
+  const nonDoubledLeft = runCase(false, 'StrikeLeft');
+  assert.ok(nonDoubledLeft.finishX >= 0, `non-doubled StrikeLeft recovery must not start left (< 0), got ${nonDoubledLeft.finishX}`);
+
+  // Doubled w_ idle: preserves full diagonal [-1, 1] lean and recovery
+  const doubledRight = runCase(true, 'StrikeRight');
+  assert.equal(doubledRight.windupTargetX, -1, 'doubled w_ StrikeRight keeps diagonal [-1, 1] windup lean');
+  const doubledLeft = runCase(true, 'StrikeLeft');
+  assert.equal(doubledLeft.finishX, -1, 'doubled w_ StrikeLeft keeps [-1, 1] recovery');
+});

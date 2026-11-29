@@ -667,21 +667,32 @@ export function createWeaponWidget({
     }
     finishSwing(state);
   }
+  /** True when the idle (0, 0) frame is a non-doubled sprite whose outer (right) edge is cut. */
+  function idleOuterEdgeCut() {
+    if (doubledIdleNow()) return false;
+    const rec = w.art?.records?.[0];
+    const custom = rec ? customTexture(0, 0) : null;
+    const meta = custom?.meta ?? rec?.meta?.[0] ?? null;
+    return !!meta?.cutR;
+  }
+
   /** The wind-up lean (IL 0x3a68-0x3bac): which way the idle sprite is
    *  pushed while the original winds up, by strike and by hand. */
   function leanFor(state, flip) {
+    let out;
     if (flip) {
-      if (state === S.StrikeUp) return [-1, 1];
-      if (state === S.StrikeDownLeft || state === S.StrikeLeft) return [-1, 1];
-      if (state === S.StrikeDown || state === S.StrikeDownRight) return [1, -1];
-      if (state === S.StrikeRight) return [1, 0];
-      return [0, 1];
-    }
-    if (state === S.StrikeUp) return [-1, 1];
-    if (state === S.StrikeRight || state === S.StrikeDownRight) return [-1, 1];
-    if (state === S.StrikeDown || state === S.StrikeDownLeft) return [1, -1];
-    if (state === S.StrikeLeft) return [1, 0];
-    return [0, 1];
+      if (state === S.StrikeUp) out = [-1, 1];
+      else if (state === S.StrikeDownLeft || state === S.StrikeLeft) out = [-1, 1];
+      else if (state === S.StrikeDown || state === S.StrikeDownRight) out = [1, -1];
+      else if (state === S.StrikeRight) out = [1, 0];
+      else out = [0, 1];
+    } else if (state === S.StrikeUp) out = [-1, 1];
+    else if (state === S.StrikeRight || state === S.StrikeDownRight) out = [-1, 1];
+    else if (state === S.StrikeDown || state === S.StrikeDownLeft) out = [1, -1];
+    else if (state === S.StrikeLeft) out = [1, 0];
+    else out = [0, 1];
+    if (out[0] < 0 && idleOuterEdgeCut()) return [0, Math.max(out[1], 1)];
+    return out;
   }
   /** The coroutines' exit (IL 0x3fcb-0x40ec, 0x4354-0x43ca): idle, and
    *  the idle sprite re-enters from below - from the side the strike
@@ -692,6 +703,7 @@ export function createWeaponWidget({
     if (!offsetOverride()) x = 0;
     else if (state === S.StrikeDown || state === S.StrikeUp) x = 0;
     else if (state === S.StrikeLeft || state === S.StrikeDownLeft) x = -1;
+    if (x < 0 && idleOuterEdgeCut()) x = 0;
     w.offsetCurrent = [x, 1];
     w.hasCurrentAttackHit = false;
     w.animating = null;

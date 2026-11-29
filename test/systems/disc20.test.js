@@ -73,40 +73,40 @@ test('DISC20-A: the grass\'s fog is the terrain\'s - its fogFactorAt is TERRAIN_
   assert.match(hostText('src/scenes/world.js'), /\{ fog: \{ mode: renderer\._fogMode, density: renderer\._fogDensity, range: renderer\._fogRange, color: renderer\._fogColor, camPos: renderer\._camPos, dw: renderer\._dwFog, haze: renderer\._haze \},/);   // DW-C: the sea's fog rides with the frame's
 });
 
-// ── DISC20-E: "The weapon widget default toggle under diverse weapons should be set to off by default" ──
-test('DISC20-E: Diverse Weapons\' Weapon Widget Preset ships off, and a value saved before this reset is let go once - the shipped off applies - while a choice made after it is kept across reloads (mutants: no reset; the reset every load; the stamp never written)', () => {
+// ── SWITCH_RESETS: Diverse Weapons' WeaponWidgetPreset defaults ON, with one-time reset for legacy saved values ──
+test('DISC20-E: Diverse Weapons\' Weapon Widget Preset ships on, and a value saved before this reset is let go once - the shipped on applies - while a choice made after it is kept across reloads (mutants: no reset; the reset every load; the stamp never written)', () => {
   const prevLs = globalThis.localStorage;
   const K = 'dfjs-mod-settings', V = 'diverse-weapons', P = 'WeaponWidgetPreset';
   try {
     let store = new Map();
     globalThis.localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
-    assert.equal(MOD_SETTINGS[V].keys[P].default, false, 'the shipped default is off');
-    // a file from before the reset: the preset saved on (DW-CLIP shipped it on), the mod's own switch beside it
+    assert.equal(MOD_SETTINGS[V].keys[P].default, true, 'the shipped default is on');
+    // a file from before the reset: the preset saved off (with or without old DISC20 stamp), the mod's own switch beside it
     _resetModSettings();
-    store.set(K, JSON.stringify({ [V]: { [P]: true, Enabled: true }, pcaao: { Enabled: false } }));
-    assert.equal(modSetting(V, P), false, 'the saved on is let go: the shipped off applies');
-    assert.equal(diverseWeaponsPresetOn(), false, 'and the weapon reads it off');
+    store.set(K, JSON.stringify({ [V]: { [P]: false, 'WeaponWidgetPreset@DISC20': true, Enabled: true }, pcaao: { Enabled: false } }));
+    assert.equal(modSetting(V, P), true, 'the saved off is let go: the shipped on applies');
+    assert.equal(diverseWeaponsPresetOn(), true, 'and the weapon reads it on');
     assert.equal(modSetting(V, 'Enabled'), true, 'the mod\'s own switch is the player\'s');
     const written = JSON.parse(store.get(K));
-    assert.deepEqual(written[V], { Enabled: true }, 'written back without it');
+    assert.deepEqual(written[V], { 'WeaponWidgetPreset@DISC20': true, Enabled: true }, 'written back without old preset value');
     assert.deepEqual(written.pcaao, { Enabled: false }, 'every other mod untouched');
-    // the player turns it on AFTER the reset: stamped, and kept through a reload
-    setModSetting(V, P, true);
-    const saved = store.get(K);
-    _resetModSettings(); store.set(K, saved);   // a reload: the memory dropped (the reset clears the fake's key, so the file is laid back)
-    assert.equal(modSetting(V, P), true, 'a choice made after the reset stands');
-    assert.equal(diverseWeaponsPresetOn(), true);
-    const after = JSON.parse(store.get(K));
-    assert.equal(after[V][P], true); assert.equal(after[V][SWITCH_RESETS[0].stamp], true, 'the stamp rides with it');
-    // and off again, still the player's
+    // the player turns it off AFTER the reset: stamped, and kept through a reload
     setModSetting(V, P, false);
+    const saved = store.get(K);
+    _resetModSettings(); store.set(K, saved);   // a reload: the memory dropped
+    assert.equal(modSetting(V, P), false, 'a choice made after the reset stands');
+    assert.equal(diverseWeaponsPresetOn(), false);
+    const after = JSON.parse(store.get(K));
+    assert.equal(after[V][P], false); assert.equal(after[V][SWITCH_RESETS[0].stamp], true, 'the stamp rides with it');
+    // and on again, still the player's
+    setModSetting(V, P, true);
     const saved2 = store.get(K);
     _resetModSettings(); store.set(K, saved2);
-    assert.equal(modSetting(V, P), false);
+    assert.equal(modSetting(V, P), true);
     // a file that never mentioned the mod is not grown one
     _resetModSettings();
     store = new Map([[K, JSON.stringify({ pcaao: { Enabled: false } })]]);
-    assert.equal(modSetting(V, P), false);
+    assert.equal(modSetting(V, P), true);
     assert.deepEqual(Object.keys(JSON.parse(store.get(K))), ['pcaao']);
     // the one entry, beside the value migrations
     assert.deepEqual(SWITCH_RESETS.map((r) => `${r.vendor}/${r.key}`), [`${V}/${P}`, 'pcaao/equipmentDamageEnhanced', 'pcaao/fadingEnchantedItems', 'roleplay-realism/equipDamage'], 'DISC20\'s, then WEAR-VANILLA\'s three (wear_vanilla.test.js)');

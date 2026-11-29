@@ -1405,7 +1405,7 @@ export const MOD_SETTINGS = Object.freeze({
         },
       }),
       WeaponWidgetPreset: Object.freeze({
-        default: false, // DISC16-B (2026-09-24, Mac: "I just want it how it was before diverse weapons"): OFF, as at DW1 - the mod's sprites move with Weapon Widget's own defaults, as every weapon did before the mod; the preset (its step, inertia, true size and 142 bob) is the player's to choose. DW-CLIP ("mod should be defaulted on") had it on, DISC14-B off with two departures of its own
+        default: true, // Default ON: uses Diverse Weapons' recommended Weapon Widget preset (DoubleScaleTextures, TrueTextureSize, Inertia, Bob 142) out of the box
         get description() {
           return t(
             'mods.diverseWeapons.WeaponWidgetPreset.description',
@@ -6610,7 +6610,7 @@ export const KEY_MIGRATIONS = Object.freeze([
  *  key when a player sets it from now on, so a choice made after the reset is kept across reloads - unlike
  *  KEY_MIGRATIONS, which can only match a value. A file that never mentioned the mod is not grown one. */
 export const SWITCH_RESETS = Object.freeze([
-  Object.freeze({ vendor: 'diverse-weapons', key: 'WeaponWidgetPreset', stamp: 'WeaponWidgetPreset@DISC20' }),
+  Object.freeze({ vendor: 'diverse-weapons', key: 'WeaponWidgetPreset', stamp: 'WeaponWidgetPreset@WW_PRESET_ON' }),
   // WEAR-VANILLA (2026-10-01): the three wear switches that moved to off
   Object.freeze({ vendor: 'pcaao', key: 'equipmentDamageEnhanced', stamp: 'equipmentDamageEnhanced@WEAR-VANILLA' }),
   Object.freeze({ vendor: 'pcaao', key: 'fadingEnchantedItems', stamp: 'fadingEnchantedItems@WEAR-VANILLA' }),

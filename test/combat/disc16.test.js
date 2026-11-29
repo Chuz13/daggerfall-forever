@@ -80,17 +80,19 @@ test('DISC16-A: the rest is the floor\'s own - the snap onto it and the clamp un
   assert.equal((src.match(/this\.heightAt\(feet\[0\], feet\[2\]\)/g) || []).length, 0, 'and nothing in move() reads the point floor');
 });
 
-test('DISC16-B: the weapons move as they did before Diverse Weapons - the mod on (MO1) with its preset off (DW1), Weapon Widget at its shipped defaults, and what draws is Weapon Widget\'s own store (mutants: the preset left on; either store value at DISC14-B\'s)', () => {
+test('DISC16-B: Diverse Weapons defaults WeaponWidgetPreset ON, and turning it off restores Weapon Widget\'s own shipped defaults', () => {
   _resetModSettings();
   assert.equal(moddedWeaponHUDAnimsEnabled(), true, 'Diverse Weapons on: its sprites (MO1 - every mod ships on)');
-  assert.equal(diverseWeaponsPresetOn(), false, 'and no preset laid over Weapon Widget');
+  assert.equal(diverseWeaponsPresetOn(), true, 'Diverse Weapons WeaponWidgetPreset defaults ON');
   const shipped = {};
   for (const sec of JSON.parse(rd('vendor/weapon-widget/modsettings.json')).Sections) for (const k of sec.Keys) shipped[`${sec.Name}.${k.Name}`] = k.Value;
   const store = modSettingsOf(WEAPON_WIDGET_VENDOR);
   const on = (v) => v === true || v === 'True';   // the vendored file's booleans
   assert.equal(store['Modules.DoubleScaleTextures'], on(shipped['Modules.DoubleScaleTextures']), 'DoubleScaleTextures: the mod\'s own');
   assert.equal(store['Inertia.Scale'], Number(shipped['Inertia.Scale']), 'Inertia.Scale: the mod\'s own');
-  // what draws is the store, module for module, as the mod ships it
+  // turning WeaponWidgetPreset off restores Weapon Widget's own store, module for module, as the mod ships it
+  setModSetting('diverse-weapons', 'WeaponWidgetPreset', false);
+  assert.equal(diverseWeaponsPresetOn(), false);
   const s = readWidgetSettings();
   const mod = (k) => on(shipped[`Modules.${k}`]);
   assert.deepEqual([s.swing, s.ambidexterity, s.offset, s.bob, s.inertia, s.stepTransforms, s.doubleScale, s.trueSize, s.recoil],
