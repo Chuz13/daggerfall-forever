@@ -1,0 +1,67 @@
+// @ts-check
+// Pure predicates and helpers for fast offline save loading (no network/realm changes).
+
+export const OFFLINE_BOOT_PIXEL_STUB = Object.freeze({
+  centerHeight: 0,
+  avgY: 0,
+  location: null,
+  natureCount: 0,
+});
+
+/**
+ * Whether `bootWorld` can skip building the throwaway start pixel when booting directly into an offline save.
+ * Only true offline when the save has a valid version and a direct world or dungeon pixel target.
+ * @param {{ online?: boolean, bootLoadPick?: any, snap?: any, saveVersion?: number }} [opts]
+ */
+export function shouldSkipBootStartBuild({
+  online = false,
+  bootLoadPick = null,
+  snap = null,
+  saveVersion = 1,
+} = {}) {
+  if (online || !bootLoadPick || !snap || snap.v !== saveVersion) return false;
+  if (snap.locationKey === 'world') {
+    return Number.isFinite(snap.world?.pixel?.x) && Number.isFinite(snap.world?.pixel?.y);
+  }
+  if (String(snap.locationKey ?? '').startsWith('dungeon:')) {
+    return Number.isFinite(snap.dungeon?.pixel?.x) && Number.isFinite(snap.dungeon?.pixel?.y);
+  }
+  return false;
+}
+
+/**
+ * Whether an offline `?load` boot needs to wait on `arenaTraced` before running `worldQuickLoad`.
+ * Saves inside the Iliac Bay (`onBay(px, py) === true`) do not depend on the beyond-Bay trace.
+ * @param {{ online?: boolean, snap?: any, onBay?: (x: number, y: number) => boolean }} [opts]
+ */
+export function needsArenaTraceForSave({ online = false, snap = null, onBay = () => false } = {}) {
+  if (online || !snap) return true;
+  if (snap.locationKey === 'world' && Number.isFinite(snap.world?.pixel?.x) && Number.isFinite(snap.world?.pixel?.y)) {
+    return !onBay(snap.world.pixel.x, snap.world.pixel.y);
+  }
+  if (
+    String(snap.locationKey ?? '').startsWith('dungeon:') &&
+    Number.isFinite(snap.dungeon?.pixel?.x) &&
+    Number.isFinite(snap.dungeon?.pixel?.y)
+  ) {
+    return !onBay(snap.dungeon.pixel.x, snap.dungeon.pixel.y);
+  }
+  return true;
+}
+
+/**
+ * Whether `worldQuickLoad` needs to `await csa.preload()` before restoring mod data.
+ * Offline saves with no placed boats, no temporary ship, no active boat helm, and no sailing cabin
+ * can let `csa.preload()` finish in the background.
+ * @param {{ online?: boolean, extras?: any, vendor?: string }} [opts]
+ */
+export function saveNeedsCsaPreload({ online = false, extras = null, vendor = 'Come Sail Away' } = {}) {
+  if (online) return true;
+  if (extras?.interior?.sailingCabin) return true;
+  const rec = extras?.modData?.[vendor];
+  if (!rec || typeof rec !== 'object') return false;
+  if (Array.isArray(rec.placedBoats) && rec.placedBoats.length > 0) return true;
+  if (rec.TemporaryShip) return true;
+  if (Number.isInteger(rec.currentBoat) && rec.currentBoat >= 0) return true;
+  return false;
+}

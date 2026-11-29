@@ -39,6 +39,8 @@ export const BUILD_STREAM_AGE_MS = 2000;
 export const BUILD_OVERWORLD_FRAME_MS = 1000 / 30;
 /** OW-BUILD: the most an Overworld slice lends - a light frame still draws at 30 a second or better. */
 export const BUILD_SLICE_OVERWORLD_MS = 20;
+/** Slice budget while a loading screen covers the canvas so builds do not stall at 6 ms/frame. */
+export const BUILD_SLICE_LOADING_MS = 40;
 
 /**
  * PERF-EXT24 (2026-09-25, the players: "fps issues in the exterior but
@@ -65,10 +67,11 @@ export const BUILD_SLICE_OVERWORLD_MS = 20;
  * 30 a second leaves past the frame's own script and the margin, up to BUILD_SLICE_OVERWORLD_MS, and never less than
  * the whole ordinary slice: the stream builds up to three times as fast, and a light frame gives up its rate to 30 for
  * it while ground is owed. A frame heavy enough to leave less is sized as an old stream always was.
- * @param {{ intervalMs: number, busyMs: number, streamingMs?: number, awaited?: boolean, overworld?: boolean }} frame
+ * @param {{ intervalMs: number, busyMs: number, streamingMs?: number, awaited?: boolean, overworld?: boolean, loading?: boolean }} frame
  * @returns {number} this slice's milliseconds
  */
-export function frameFitBudget({ intervalMs, busyMs, streamingMs = 0, awaited = false, overworld = false }) {
+export function frameFitBudget({ intervalMs, busyMs, streamingMs = 0, awaited = false, overworld = false, loading = false }) {
+  if (loading) return BUILD_SLICE_LOADING_MS;
   if (overworld) {
     const left = BUILD_OVERWORLD_FRAME_MS - busyMs - BUILD_SLICE_MARGIN_MS;
     return Number.isNaN(left) ? BUILD_SLICE_MS : Math.max(BUILD_SLICE_MS, Math.min(BUILD_SLICE_OVERWORLD_MS, left));

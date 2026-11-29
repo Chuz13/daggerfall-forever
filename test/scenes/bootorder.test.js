@@ -176,7 +176,7 @@ test('BOOT-TDZ2: nothing the boot walk runs reads a binding the boot walk has no
   }
   assert.ok(arrows.has('swap.mark') && arrows.has('swap.publish') && arrows.has('swap.keyFor'), 'the swap\'s mark, its build\'s key and its publish');
 
-  const buildAt = body.findIndex((n) => /const playerPixel = await awaitedBuild\(first\.px, first\.py\);/.test(src.slice(n.start, n.end)));
+  const buildAt = body.findIndex((n) => /const playerPixel = (?:_skipBootPixel \? OFFLINE_BOOT_PIXEL_STUB : )?await awaitedBuild\(first\.px, first\.py\);/.test(src.slice(n.start, n.end)));
   assert.notEqual(buildAt, -1, 'the boot no longer awaits its own first pixel build by that name');
   assert.ok(buildAt > 0 && buildAt < body.length - 1, 'the first build is inside the boot walk');
 

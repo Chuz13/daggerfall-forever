@@ -557,6 +557,7 @@ import { gateLandingFor, courtRing, courtArena, courtArenaAt, courtToDungeon, co
 import { isMainStoryDungeon } from '../world/dungeon/dungeonTextures.js';   // SPAWNED-DUNGEONS1: the main story's own dungeons are never cloned
 import { nearestSafeLocation, nearestSafeLocationAnywhere, respawnFlavorText, reviveForPlay, undergroundWakeSpot, undergroundWakeText, rollOfflineRespawnHours, timePassedText, offlineRespawnOn } from '../systems/deathRespawn.js';   // D-ONLINE1: online, a death respawns instead of ending the run   // X-slice; the rest refusal raises the alert and asks the RESTING variant, the townsfolk idle the STRICT one; the catch-up loop's watch arm
 import { restorePlayer, resolvePendingSpells, restoreSessionState, dungeonPixelFor } from '../systems/save/save.js';   // P-slice: the above-ground quicksave; B4: the ONE quest+talk composer
+import { OFFLINE_BOOT_PIXEL_STUB, shouldSkipBootStartBuild, needsArenaTraceForSave, saveNeedsCsaPreload } from '../systems/save/offlineLoadFast.js';
 import { loadSlot, quickLoadSlot, lastSaveKey, mostRecentRestorable, QUICK_SAVE_NAME, capturePendingScreenshot, exitAutosaveNames, enumerateSaves, onSlotSaved, onSlotLoaded, slotLoaded } from '../systems/save/saveSlots.js';   // SAV4: the quicksave is a SLOT named QuickSave (SaveLoadManager.QuickSave/QuickLoad); SS1: the shot arms at save and lands at frame end   // ONLINE-AUTOSAVE1: saveKeysOfCharacter/saveInfoOf - every slot this character already has, kept in sync on an online exit too
 import { frameBegin, frameEnd, frameAbort } from '../systems/frameClock.js';   // PERF1: the frame's script time; AUDIT-WH2 L1-F4: and the door an early return takes
 import { frameCapSkip } from '../systems/frameCap.js';   // FPS-CAP1: DFU's TargetFrameRate - a held frame re-arms before the clock and the input frame
@@ -1611,6 +1612,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // instead of after it: it was waited on 0.7 s at the first build.
   const homesApi = params.has('online') ? accountHomes({ fetch: (u, i) => globalThis.fetch(u, i), storage: appStorage() }) : null;
   const bootHomeLayoutsAsk = homesApi ? homesApi.layouts().catch(() => null) : null;
+  const _earlyQuestPack = !params.has('online') ? loadQuestPack() : null;
   status('loading data');
   const [palBytes, blocksBytes, archBytes, mapsBytes, climateBytes, politicBytes, woodsBytes] =
     await Promise.all([
@@ -6126,6 +6128,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // one breather has the whole 6 ms, whichever build is breathing - the
   // flat slice PERF7 gave all of them, for the moments nobody is playing.
   let _awaitedBuilds = 0;   // builds in flight that something waits on - this door's, and only its
+  let _offlineLoading = false;
   async function awaitedBuild(px, py) {
     _awaitedBuilds++;
     try { return await buildPixel(px, py); }
@@ -6176,7 +6179,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // neither saw the stream at all.
   let _streamSince = null;   // PERF-EXT24: when the pump's current run of builds began; null while it is idle
   const breather = createBreather({   // PERF7: one slice clock for the stream; each build resets it
-    budget: () => frameFitBudget({ intervalMs: frameInterval(), busyMs: lastBusy(), streamingMs: _streamSince == null ? 0 : performance.now() - _streamSince, awaited: _awaitedBuilds > 0, overworld: !!travelView?.active }),   // OW-BUILD: the Overworld's ground first
+    budget: () => frameFitBudget({ intervalMs: frameInterval(), busyMs: lastBusy(), streamingMs: _streamSince == null ? 0 : performance.now() - _streamSince, awaited: _awaitedBuilds > 0, overworld: !!travelView?.active, loading: !params.has('online') && _awaitedBuilds > 0 && (!_bootLoaded || _offlineLoading) }),   // OW-BUILD: the Overworld's ground first
     onSlice: (ms) => { lendFrame(ms); meterFor(renderer.gl)?.addCpu('build', ms); },
     frames: framesBegun,   // PERF-EXT24 (the review): a slice a frame ran inside held a wait, and is not lent
   });
@@ -6668,9 +6671,10 @@ export async function bootWorld(canvas, renderer, params, status) {
     console.log(`[season] ${season === SEASON.Winter ? 'winter' : 'summer'} - re-skinning ${keys.length} pixels`);
   }
 
-  status(`building player pixel ${startPixel.x},${startPixel.y}`);
+  const _skipBootPixel = shouldSkipBootStartBuild({ online: params.has('online'), bootLoadPick, snap: bootLoadPick ? bootSnap() : null });
+  if (!_skipBootPixel) status(`building player pixel ${startPixel.x},${startPixel.y}`);
   const first = queue.shift();
-  const playerPixel = await awaitedBuild(first.px, first.py);
+  const playerPixel = _skipBootPixel ? OFFLINE_BOOT_PIXEL_STUB : await awaitedBuild(first.px, first.py);
 
   // Camera: at the start location's origin, or the pixel centre.
   const cam = { pos: [TERRAIN_SIZE / 2, playerPixel.centerHeight + 40, TERRAIN_SIZE / 2], yaw: Math.PI, pitch: -0.1 };
@@ -7267,11 +7271,16 @@ export async function bootWorld(canvas, renderer, params, status) {
   let findTab = null;   // SCALE5c: the tab a `/find` was typed in - the hub's answer lands there
   const gamePaused = () => staffTeleportHeld || townTalk.overlayActive || (modes?.overlayHeld ?? false);
   _dwOverlayUp = () => gamePaused();   // DW-E2: the Deep Waters runtime's IsPlayingGame, now that the slot exists - AUDIT DW-F: every stack over the frame (a building's or a dungeon's window too), as IsPlayingGame asks of every window
-  preloadCharSheetArt({ renderer, fetchBytes, palette });   // U8a: INFO00I0 warms at boot
-  warmLevelUpWindow();   // LV1's audit: the level-up window opens because the GAME decided, so its chunk warms at boot rather than inside a pause nobody asked for
-  preloadBookArt({ renderer, fetchBytes, palette });   // B1: BOOK00I0 warms at boot
-  preloadQuestJournalArt({ renderer, fetchBytes, palette });   // AUDIT 27h A4: LGBK00I0 warms at boot too (exterior.js's U43 line) - the classic journal's door answered null until it had, so the first L, N or Chronicle press opened nothing
-  preloadTransportArt({ renderer, fetchBytes, palette });   // TR3: MOVE00I0 + MOVE01I0
+  const _deferredArt = [];
+  const _deferSecondaryArt = !params.has('online') && !!bootLoadPick;
+  const _warmArtA = () => {
+    preloadCharSheetArt({ renderer, fetchBytes, palette });   // U8a: INFO00I0 warms at boot
+    warmLevelUpWindow();   // LV1's audit: the level-up window opens because the GAME decided, so its chunk warms at boot rather than inside a pause nobody asked for
+    preloadBookArt({ renderer, fetchBytes, palette });   // B1: BOOK00I0 warms at boot
+    preloadQuestJournalArt({ renderer, fetchBytes, palette });   // AUDIT 27h A4: LGBK00I0 warms at boot too (exterior.js's U43 line) - the classic journal's door answered null until it had, so the first L, N or Chronicle press opened nothing
+    preloadTransportArt({ renderer, fetchBytes, palette });   // TR3: MOVE00I0 + MOVE01I0
+  };
+  if (_deferSecondaryArt) _deferredArt.push(_warmArtA); else _warmArtA();
   // MAC-K3: the mount rig, built once townTalk exists to hold its
   // picker. `onShip` is THIS host's - the ship is a teleport across a
   // streaming world and a fixed city has nowhere to sail to, so that
@@ -7325,12 +7334,15 @@ export async function bootWorld(canvas, renderer, params, status) {
     fetchBytes, palette, renderer,
     getFactionData: (id) => _questStore()?.dict.get(id) ?? null,
   });
-  preloadInventoryArt({ renderer, fetchBytes, palette });   // U8d: INVE00I0/01I0 warm at boot
-  preloadChargenArt({ renderer, fetchBytes, palette });   // U10: CHAR0*/PICK00/TMAP00 warm at boot
+  const _warmArtB = () => {
+    preloadInventoryArt({ renderer, fetchBytes, palette });   // U8d: INVE00I0/01I0 warm at boot
+    if (!_deferSecondaryArt) preloadChargenArt({ renderer, fetchBytes, palette });   // U10: CHAR0*/PICK00/TMAP00 warm at boot
+    preloadRestArt({ renderer, fetchBytes, palette });   // D3: REST00I0/01I0/02I0 for the rest window's two pages
+    preloadTravelMapArt({ renderer, fetchBytes, palette })   // W1: TRAV0I00/01/03/04 + the FMAP palette warm at boot
+      .catch((e) => console.warn('[travelmap] classic travel map art unavailable:', e?.message ?? e));
+  };
+  if (_deferSecondaryArt) _deferredArt.push(_warmArtB); else _warmArtB();
   preloadMessageBoxArt({ renderer, fetchBytes, palette });   // U11: SPOP/BUTTONS warm at boot
-  preloadRestArt({ renderer, fetchBytes, palette });   // D3: REST00I0/01I0/02I0 for the rest window's two pages
-  preloadTravelMapArt({ renderer, fetchBytes, palette })   // W1: TRAV0I00/01/03/04 + the FMAP palette warm at boot
-    .catch((e) => console.warn('[travelmap] classic travel map art unavailable:', e?.message ?? e));
   // TAMRIEL3 (Mac: "It doesnt look like the map thats in daggerfall"): THE CONTINENT OFF THE PLAYER'S OWN PICTURE.
   // TMAP00I0 and TAMRIEL2 traced to a land and a province mask (ui/tamrielTrace.js), the Bay's place and scale on the
   // picture FIT by laying its own land over the picture's (world/tamriel/tamrielLand.js fitBayToPicture), and both installed in
@@ -7364,15 +7376,18 @@ export async function bootWorld(canvas, renderer, params, status) {
   // TO1: the mod's own control strip, beside it. Its own loader
   // swallows a missing file - the panel then draws its text on the
   // bare screen, which is what the mod's `Debug.LogError` arm leaves.
-  preloadTravelControlArt({ renderer, fetchBytes, palette }).catch(() => {});
-  preloadSpellbookArt({ renderer, fetchBytes, palette })   // U42: SPBK00I0/01I0 + the ICON/MASK sheets warm at boot
-    .catch((e) => console.warn('[spellbook] classic spellbook art unavailable:', e?.message ?? e));
   setPaperDollWhereProvider(() => ({ context: paperDollContext(), where: paperDollWhere() }));
-  preloadPaperDollArt({ renderer, fetchBytes, palette, getTexture }, { context: paperDollContext(), where: paperDollWhere() });   // U8f/U8g + UI3: SCBG/BODY/FACE + the item-record pipeline ( Breton male 0 is the PRE-chargen default, reloaded on the chosen identity)
-  preloadPrisonScreenArt({ renderer, fetchBytes, palette })   // PRIS00I0 - the serving-time screen
-    .catch((e) => console.warn('[court] prison screen art unavailable:', e?.message ?? e));
-  preloadCourtScreenArt({ renderer, fetchBytes, palette })   // ROAD-B B5: CORT01I0 - Setup's courtPanel (:75-84)
-    .catch((e) => console.warn('[court] court screen art unavailable:', e?.message ?? e));
+  const _warmArtC = () => {
+    preloadTravelControlArt({ renderer, fetchBytes, palette }).catch(() => {});
+    preloadSpellbookArt({ renderer, fetchBytes, palette })   // U42: SPBK00I0/01I0 + the ICON/MASK sheets warm at boot
+      .catch((e) => console.warn('[spellbook] classic spellbook art unavailable:', e?.message ?? e));
+    preloadPaperDollArt({ renderer, fetchBytes, palette, getTexture }, { context: paperDollContext(), where: paperDollWhere() });   // U8f/U8g + UI3: SCBG/BODY/FACE + the item-record pipeline ( Breton male 0 is the PRE-chargen default, reloaded on the chosen identity)
+    preloadPrisonScreenArt({ renderer, fetchBytes, palette })   // PRIS00I0 - the serving-time screen
+      .catch((e) => console.warn('[court] prison screen art unavailable:', e?.message ?? e));
+    preloadCourtScreenArt({ renderer, fetchBytes, palette })   // ROAD-B B5: CORT01I0 - Setup's courtPanel (:75-84)
+      .catch((e) => console.warn('[court] court screen art unavailable:', e?.message ?? e));
+  };
+  if (_deferSecondaryArt) _deferredArt.push(_warmArtC); else _warmArtC();
   // S3d: systems/startingGear.js retired the iron-dagger seed -
   // AssignStartingGear verbatim (ItemHelper.cs:1277-1364) dresses a
   // new character, spellbook first, with their class's weapon and 100
@@ -16651,6 +16666,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     // two early returns release the latch on their way out rather than
     // wedging quickload for the session.
     _loading = true;
+    _offlineLoading = !params.has('online');
     try {
       const snap = picked ?? (key != null || mostRecent ? pickedSaveSnap({ key, mostRecent })   // MW-EARLY: the pick the boot's early build read (AUDIT MW-EARLY F3: the boot hands its one parse in)
         : quickLoadSlot(playerEntity.name, undefined, playerEntity.characterId ?? null));   // CHARID1: my own QuickSave, never a namesake's
@@ -16875,7 +16891,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         csaElsewhere = true;
       }
       ohAbyss?.onRespawnerComplete();   // OH-D: RestorePositionHelper's respawn completes (LoadInProgress) before the mod loop restores the save's record
-      if (csaRuntime) await csa.preload();   // CSA-J (the audit): SpawnBoat is synchronous in the C# - the boats' models in before the mod loop, so a load's boats stand at once and no floating-origin shift can land while they are held (the hold stays for models that never come)
+      if (csaRuntime && saveNeedsCsaPreload({ online: params.has('online'), extras, vendor: COME_SAIL_AWAY_VENDOR })) await csa.preload();   // CSA-J (the audit): SpawnBoat is synchronous in the C# - the boats' models in before the mod loop, so a load's boats stand at once and no floating-origin shift can land while they are held (the hold stays for models that never come)
       if (csaElsewhere) extras.modData = csaHelmLeft(extras.modData);   // CSA-J (the audit): landed elsewhere - the helm let go before the mod loop reads it
       // AUDIT HCC H3: RestoreSaveData [IL_93ac] once the save's place stands - a world save, a dungeon save, a wake
       // at a temple alike; a save without the record stays the fresh start OnStartLoad made above. HORSE-WAKE: a load
@@ -16918,6 +16934,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       oceanHoles?.saveLoaded();   // OH-B: OceanHoles.OnSaveLoaded - the queue dropped, every loaded terrain promoted again
       if (csaRuntime) csaCall(() => csaRuntime.OnLoad());   // CSA-C: ComeSailAway.OnLoad - the boats' visibility (a record still waiting on the models runs it when it lands)
     } finally {
+      _offlineLoading = false;
       _loading = false;
     }
   }
@@ -19225,7 +19242,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // ABSENT and the law modules idle loudly - the headless charter.
   // Port-Ledger Q4-v records the pending list (talk seams, videos,
   // faces, the disease seams, dungeon-mode popups, quest foes).
-  const questPack = await loadQuestPack();
+  const questPack = await (_earlyQuestPack ?? loadQuestPack());
   console.log(`[quest] pack loaded: ${questPack.questCount} quests`);
   const _questStore = () => townTalk.factionDict ? ensureFactionRep(playerEntity, townTalk.factionDict) : null;
   // OH-D: ...under There's a Hole in the Bottom of the Ocean's RenameGpsLocation while it holds for this pixel - the GPS's
@@ -30832,7 +30849,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // for it, ARENA_LOAD_WAIT_MS at most (a trace that never lands costs that and no more)
   // AUDIT-TESA A7-1: every place past the Bay moves with the trace - a town, a capital, the countryside's, a lair - so
   // with any of them standing a load waits for it
-  if ((_arenaTemplates || _countryTemplates || _capitalBase) && params.has('load')) await Promise.race([arenaTraced, new Promise((r) => setTimeout(r, ARENA_LOAD_WAIT_MS))]);
+  if ((_arenaTemplates || _countryTemplates || _capitalBase) && params.has('load') && needsArenaTraceForSave({ online: params.has('online'), snap: bootLoadPick ? bootSnap() : null, onBay: onTheBay })) await Promise.race([arenaTraced, new Promise((r) => setTimeout(r, ARENA_LOAD_WAIT_MS))]);
   let _loadedGame = false;   // EOTB-IL: which of StartGameBehaviour's two events this boot is
   if (params.has('classicload') && peekPendingClassicSave()) {
     // SAV3: the classic import takes the load's place in the boot walk
@@ -30850,6 +30867,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     const snap = bootSnap();
     bootSnapRead = null;
     await worldQuickLoad({ ...bootLoadPick, snap });
+    if (_skipBootPixel && !built.size) await buildPixel(startPixel.x, startPixel.y);
   } else if (params.has('classic') && getBool('Startup', 'StartInDungeon') && startLoc.hasDungeon) {
     status('entering the dungeon');
     const entered = await modes.startInDungeon({ holdOpen: true });   // HOLD-ONCE: the new game's start is the one way into Privateer's Hold online
@@ -33609,6 +33627,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
   const _stopPace = onTravelPace(() => { if (!frameAlive(_frameToken)) { _stopPace(); return; } travelOptions?.reapplyRate?.(); });
   const _frameToken = claimFrame();   // P0: this session owns the loop until someone claims after it
   status(null);   // FB0930-TITLE: the boot is done - the window loses its last loading step
+  if (_deferredArt.length) setTimeout(() => { for (const fn of _deferredArt) fn(); }, 0);
   function frame(now) {
     // AUDIT-WH L4: THE PLAQUE DIES WITH THE LOOP THAT RAISED IT. This
     // is the host's only unwind point - a later boot or an unwind has
