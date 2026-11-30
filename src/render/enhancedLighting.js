@@ -247,6 +247,21 @@ export function playerLightShadowsMode(search = globalThis.location?.search ?? '
   return raw === 'off' || raw === 'high' ? raw : 'medium';
 }
 
+/** STAGE3: Procedural surface micro-detail (`?surfacedetail=off` kill-door). */
+export function surfaceDetailOn(search = globalThis.location?.search ?? '') {
+  return isEnhanced(search) && !!getPref('surfaceDetail') && pageParam('surfacedetail', search) !== 'off';
+}
+
+/** STAGE3: AgX filmic tonemapping + subtle split-toning (`?filmic=off` kill-door). */
+export function filmicGradingOn(search = globalThis.location?.search ?? '') {
+  return isEnhanced(search) && !!getPref('filmicGrading') && pageParam('filmic', search) !== 'off';
+}
+
+/** STAGE3: Multi-scale Dual-Kawase bloom (`?kawase=off` kill-door). */
+export function dualKawaseBloomOn(search = globalThis.location?.search ?? '') {
+  return isEnhanced(search) && !!getPref('dualKawaseBloom') && pageParam('kawase', search) !== 'off';
+}
+
 /** The exposure a page asks for: `?exposure=1.2` for tuning; EL_EXPOSURE
  *  otherwise. A non-number or a non-positive number is the default. */
 export function exposureFor(search = globalThis.location?.search ?? '') {
@@ -365,13 +380,44 @@ export function elScatterDensity(mode, density, start, end) {
  *  precedent: a declaration is visible only to its own compilation unit). */
 /** HQ1's curve alone - shared with the air pass's volumetric glow (VOL1), which tonemaps its own light as elFinish does. */
 export const EL_TONEMAP_GLSL = `
+uniform float uTonemap;   // STAGE3: 1 = AgX filmic tonemapping, 0 = Reinhard-Jodie
 vec3 elTonemap(vec3 x) {
   return x * (1.0 + x / ${EL_WHITE}.0 / ${EL_WHITE}.0) / (1.0 + x);
+}
+vec3 agxDefaultContrastApprox(vec3 x) {
+  vec3 x2 = x * x;
+  vec3 x4 = x2 * x2;
+  return 15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232;
+}
+vec3 agxTonemap(vec3 lin) {
+  const mat3 agx_mat = mat3(
+    0.842479062253094, 0.0423282422610123, 0.0423756549057051,
+    0.0784335999999992, 0.878468636469772, 0.0784336,
+    0.0792237451477643, 0.0791661274605434, 0.879142973793104
+  );
+  const mat3 agx_mat_inv = mat3(
+    1.19687900512017, -0.0528968517574562, -0.0529716355144438,
+    -0.0980208811401368, 1.15190312990417, -0.0980434501171241,
+    -0.0990297440797205, -0.0989611768448433, 1.15107367264116
+  );
+  vec3 val = agx_mat * (lin * 0.86);
+  val = (log2(max(val, vec3(1e-6))) + 12.47393) / 16.5;
+  val = clamp(val, 0.0, 1.0);
+  val = agxDefaultContrastApprox(val);
+  val = max(val, vec3(0.0));
+  val = pow(val, vec3(1.16));
+  float l = dot(val, vec3(0.2126, 0.7152, 0.0722));
+  val = max(vec3(l) + 1.12 * (val - vec3(l)), vec3(0.0));
+  val = agx_mat_inv * val;
+  val = pow(clamp(val, 0.0, 1.0), vec3(2.2));
+  float peak = max(lin.r, max(lin.g, lin.b));
+  return mix(lin, val, smoothstep(0.0, 0.035, peak));
 }
 // HQ1: the colour through the curve - the luminance's curve keeps the hue, the per-channel curve desaturates the
 // highlights, mixed by the per-channel result (elTonemapRGB in enhancedLighting.js, term for term)
 vec3 elTonemapRGB(vec3 c) {
   c = max(c, vec3(0.0));
+  if (uTonemap > 0.5) return agxTonemap(c);
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
   float tl = (l * (1.0 + l / ${EL_WHITE}.0 / ${EL_WHITE}.0) / (1.0 + l));
   vec3 tc = elTonemap(c);
@@ -662,6 +708,7 @@ uniform float uClipY;
 uniform float uAutomapMode;
 uniform float uAutomapWaterLevel;
 uniform vec4 uAutomapWaterColor;
+uniform float uSurfaceDetail;   // STAGE3: near-camera procedural micro-bump & roughness
 ${CLOUD_SHADOW_GLSL}
 ${EL_GLSL}
 ${SHADOW_GLSL}
@@ -682,21 +729,36 @@ ${RW_MAIN_DERIVS}
   dissolveCut();   // SHIP-FADE: a ship sailing into the world or out of it, her share of her fragments (orderedDither.js)
   vec4 tex = texture(uTex, vUV);
 ${RW_MAIN_CUTOUT}
-  vec3 n = normalize(vNormal);
-  // PERF-SUN2 (2026-09-19, Mac: "over 1000 calls and looking up in the sky
-  // restores frame rate"): THE SUN'S SHADOW IS NOT READ WHERE THE SUN
-  // CANNOT REACH. This was one flat product, and GLSL evaluates every
-  // operand of one: a surface whose normal faces AWAY from the sun paid
-  // nine hardware-PCF compares and a cloud-deck sample, and then
-  // multiplied them by the zero sitting in front of them. Every
-  // north-facing wall, every back slope, and the whole world whenever the
-  // sun is low. The uSunScale half is a UNIFORM branch, so it is free
-  // and it takes out dusk and dawn as well, where the map is still drawn
-  // but the sun contributes nothing; diff reaches the light exactly
-  // once, as uSunColor * (uSunScale * diff), so gating it on either is
-  // output-identical rather than an approximation.
+  vec3 ng = normalize(vNormal);
+  vec3 n = ng;
+  vec3 sdDpx = dFdx(vWorldPos), sdDpy = dFdy(vWorldPos);
+  vec2 sdDux = dFdx(vUV), sdDuy = dFdy(vUV);
+  float sdDist = distance(uCamPos, vWorldPos);
+  float sdRough = 0.72, sdCav = 1.0;
+  if (uSurfaceDetail > 0.5 && sdDist < 40.0 && amMode == 0) {
+    vec2 ts = 1.0 / vec2(textureSize(uTex, 0));
+    float fp = max(length(sdDux / ts), length(sdDuy / ts));
+    float fade = (1.0 - smoothstep(18.0, 40.0, sdDist)) * (1.0 - smoothstep(1.2, 3.6, fp));
+    vec3 luma = vec3(0.2126, 0.7152, 0.0722);
+    float l0 = dot(tex.rgb, luma);
+    float lR = dot(textureLod(uTex, vUV + vec2(ts.x, 0.0), 0.0).rgb, luma);
+    float lL = dot(textureLod(uTex, vUV - vec2(ts.x, 0.0), 0.0).rgb, luma);
+    float lU = dot(textureLod(uTex, vUV + vec2(0.0, ts.y), 0.0).rgb, luma);
+    float lD = dot(textureLod(uTex, vUV - vec2(0.0, ts.y), 0.0).rgb, luma);
+    vec2 dl = clamp(vec2(lR - lL, lU - lD) * 0.5, vec2(-0.35), vec2(0.35));
+    float uvDet = sdDux.x * sdDuy.y - sdDuy.x * sdDux.y;
+    if (abs(uvDet) > 1e-10 && dot(dl, dl) > 0.0) {
+      vec3 tu = (sdDuy.y * sdDpx - sdDux.y * sdDpy) / uvDet;
+      vec3 tv = (sdDux.x * sdDpy - sdDuy.x * sdDpx) / uvDet;
+      if (dot(tu, tu) > 1e-10 && dot(tv, tv) > 1e-10) {
+        n = normalize(n - (dl.x * normalize(tu) + dl.y * normalize(tv)) * (2.6 * fade));
+      }
+    }
+    sdRough = mix(0.90, 0.28, smoothstep(0.18, 0.65, l0));
+    sdCav = mix(0.76, 1.0, smoothstep(0.08, 0.38, l0));
+  }
   float ndl = max(dot(n, uLightDir), 0.0);
-  float diff = (uSunScale > 0.0 && ndl > 0.0) ? ndl * cloudShadowAt(vWorldPos) * sunShadowAt(vWorldPos, n) : 0.0;   // EL2: the sun map
+  float diff = (uSunScale > 0.0 && ndl > 0.0) ? ndl * cloudShadowAt(vWorldPos) * sunShadowAt(vWorldPos, ng) : 0.0;   // EL2: the sun map
   float mdiff = max(dot(n, uMoonDir), 0.0);
   float l3diff = max(dot(n, uLight3Dir), 0.0);
   // emission cancels other light (DaggerfallDefault.shader:83-85), in linear
@@ -705,12 +767,22 @@ ${RW_MAIN_GLASS}
   vec2 wetW = wetWall(n);   // WET1: render/wetGlsl.js
   float wetG = wetGloss(wetW);
   vec3 wetV = normalize(uCamPos - vWorldPos);
-  vec3 albedo = roofRunoff(wetAlbedo(max(elDecode(tex.rgb) - emission, vec3(0.0)), wetW, ${glslFloat(WET_WALL_DARK)}), n, vWorldPos);   // WET1c: water down the roof
+  vec3 albedo = roofRunoff(wetAlbedo(max(elDecode(tex.rgb) - emission, vec3(0.0)), wetW, ${glslFloat(WET_WALL_DARK)}), n, vWorldPos) * sdCav;   // WET1c: water down the roof
   vec3 ambient = uTrilight > 0.5 ? (n.y >= 0.0 ? mix(uAmbient, uAmbientSky, n.y) : mix(uAmbient, uAmbientGround, -n.y)) : uAmbient;   // EL6: the crevice loses its light at the resolve, off the frame's depth
   vec3 wetGlint;
   vec3 lit = albedo * (ambient + uSunColor * (uSunScale * diff) + uMoonColor * (uMoonScale * mdiff)
     + uLight3Color * (uLight3Scale * l3diff) + elPointLitWet(vWorldPos, n, wetG, wetGlint) + elIndirectLit(vWorldPos, n));
   lit += wetGlint + wetSunGlint(n, wetV, diff / max(ndl, 1e-4), wetG);
+  if (uSurfaceDetail > 0.5 && wetG < 0.35) {
+    float dryK = 1.0 - wetG;
+    if (diff > 0.0) {
+      vec3 H = normalize(uLightDir + wetV);
+      float spec = pow(max(dot(n, H), 0.0), mix(14.0, 34.0, 1.0 - sdRough)) * (0.22 * (1.0 - sdRough) * dryK);
+      lit += uSunColor * (uSunScale * (diff / max(ndl, 1e-4)) * spec);
+    }
+    float fres = pow(1.0 - clamp(dot(n, wetV), 0.0, 1.0), 3.6);
+    lit += albedo * (uTrilight > 0.5 ? uAmbientSky : uAmbient) * (fres * 0.26 * dryK * smoothstep(-0.15, 0.65, n.y));
+  }
   if (uDwFog[0].x > 0.5 && uCausticTime > 0.0 && uSunScale > 0.0 && n.y > 0.05) {
     float subDepth = uDwFog[0].y - vWorldPos.y;
     if (subDepth > 0.05) {
@@ -1109,6 +1181,7 @@ uniform vec2 uFogRange;
 uniform vec3 uCamPos;
 uniform vec4 uFadeTint;   // MID-RING: a just-built pixel's tint (rgb, linear) and its share left (a)
 uniform float uWetProxy;   // WET1e: 1 while Full puddle colour owns the mirror (kills winGlint doubles)
+uniform float uSurfaceDetail;   // STAGE3: terrain micro-bump, dry sheen & snow sparkle
 ${CLOUD_SHADOW_GLSL}
 ${EL_GLSL}
 ${SHADOW_GLSL}
@@ -1177,29 +1250,33 @@ void main() {
   vec2 wetAt = vec2(snowC, max(length(gx), length(gy)));   // WET1: the decode's snow and footprint (render/snowfallGlsl.js declares its own)
   tex = mix(tex, uFadeTint.rgb, uFadeTint.a);   // MID-RING: out of the middle ring's tint, a just-built pixel's
   float road = roadAmt(data, unwrapped);   // WET1d: soil↔stones smeared at the paving's edge (roadEdgeGlsl); snowTerrainFs sets 0
+  vec2 sdBump = vec2(0.0);
+  float sdDist0 = distance(uCamPos, vWorldPos);
+  if (uSurfaceDetail > 0.5 && sdDist0 < 38.0) {
+    vec2 ts = 1.0 / vec2(textureSize(uTileArr, 0).xy);
+    float fade = (1.0 - smoothstep(16.0, 38.0, sdDist0)) * (1.0 - smoothstep(0.035, 0.14, wetAt.y)) * (1.0 - 0.65 * snowC);
+    vec3 luma = vec3(0.2126, 0.7152, 0.0722);
+    float lR = dot(textureLod(uTileArr, vec3(fract(tuv + vec2(ts.x, 0.0)), float(layer)), 0.0).rgb, luma);
+    float lL = dot(textureLod(uTileArr, vec3(fract(tuv - vec2(ts.x, 0.0)), float(layer)), 0.0).rgb, luma);
+    float lU = dot(textureLod(uTileArr, vec3(fract(tuv + vec2(0.0, ts.y)), float(layer)), 0.0).rgb, luma);
+    float lD = dot(textureLod(uTileArr, vec3(fract(tuv - vec2(0.0, ts.y)), float(layer)), 0.0).rgb, luma);
+    vec2 dl = clamp(vec2(lR - lL, lU - lD) * 0.5, vec2(-0.35), vec2(0.35));
+    sdBump = (transpose(ROT[t]) * dl) * (2.4 * fade);
+  }
   vec3 n = normalize(vNormal);
+  vec3 ng = n;
   vec2 wetW = wetGround(vLocalXZ, n, wetAt.x, wetAt.y, road);   // WET1f: puddles only on paving
   float wetG = wetGlossGround(wetW, road);   // WET1f: mirror gloss only in a road puddle
   vec3 wetV = normalize(uCamPos - vWorldPos);
   tex = wetAlbedo(tex, wetW, ${glslFloat(WET_DARK)});
   n = wetNormal(n, wetW, vLocalXZ, distance(uCamPos, vWorldPos));
+  float sdDist = distance(uCamPos, vWorldPos);
+  if (dot(sdBump, sdBump) > 0.0) n = normalize(n - vec3(sdBump.x, 0.0, sdBump.y));
   // the stone's own highlight is one lobe on every tile; in the rain a puddle keeps a tight glint and drops that lobe
   elSpecK = mix(1.0, mix(0.22, 0.5, road) * (1.0 - wetW.y) + 0.06 * wetW.y, step(0.02, wetW.x));
   elWetPow = mix(${EL_WET_GLOSS}.0, ${glslFloat(PUDDLE_GLOSS)}, wetW.y);   // WET1d: a lamp in a puddle is a point, not a pool
-  // PERF-SUN2 (2026-09-19, Mac: "over 1000 calls and looking up in the sky
-  // restores frame rate"): THE SUN'S SHADOW IS NOT READ WHERE THE SUN
-  // CANNOT REACH. This was one flat product, and GLSL evaluates every
-  // operand of one: a surface whose normal faces AWAY from the sun paid
-  // nine hardware-PCF compares and a cloud-deck sample, and then
-  // multiplied them by the zero sitting in front of them. Every
-  // north-facing wall, every back slope, and the whole world whenever the
-  // sun is low. The uSunScale half is a UNIFORM branch, so it is free
-  // and it takes out dusk and dawn as well, where the map is still drawn
-  // but the sun contributes nothing; diff reaches the light exactly
-  // once, as uSunColor * (uSunScale * diff), so gating it on either is
-  // output-identical rather than an approximation.
   float ndl = max(dot(n, uLightDir), 0.0);
-  float diff = (uSunScale > 0.0 && ndl > 0.0) ? ndl * cloudShadowAt(vWorldPos) * sunShadowAt(vWorldPos, n) : 0.0;   // EL2: the sun map
+  float diff = (uSunScale > 0.0 && ndl > 0.0) ? ndl * cloudShadowAt(vWorldPos) * sunShadowAt(vWorldPos, ng) : 0.0;   // EL2: the sun map
   float mdiff = max(dot(n, uMoonDir), 0.0);
   vec3 wetGlint;
   vec3 lit = tex * (uAmbient + uSunColor * (uSunScale * diff) + uMoonColor * (uMoonScale * mdiff)
@@ -1210,6 +1287,28 @@ void main() {
   // WET1f: lamp/window/sky mirrors only in road puddles; Full proxy kills the glint doubles
   float pudGlint = wetW.y * road * (1.0 - uWetProxy);
   lit += wetGlint * mix(soilK, ${glslFloat(PUDDLE_GLINT)} * soilK, pudGlint) + wetSunGlint(n, wetV, diff / max(ndl, 1e-4), wetG);
+  if (uSurfaceDetail > 0.5) {
+    if (wetAt.x > 0.15 && sdDist < 32.0) {
+      vec2 spCell = floor(vWorldPos.xz * 14.0);
+      vec2 spH = fract(sin(vec2(dot(spCell, vec2(127.1, 311.7)), dot(spCell, vec2(269.5, 183.3)))) * 43758.5453) * 2.0 - 1.0;
+      vec3 spN = normalize(n + vec3(spH.x * 0.42, 0.0, spH.y * 0.42));
+      float spFade = smoothstep(0.15, 0.55, wetAt.x) * (1.0 - smoothstep(16.0, 32.0, sdDist));
+      if (uSunScale > 0.0 && diff > 0.0) {
+        vec3 spHVec = normalize(uLightDir + wetV);
+        float spark = pow(max(dot(spN, spHVec), 0.0), 96.0);
+        lit += uSunColor * (uSunScale * (diff / max(ndl, 1e-4)) * spark * spFade * 3.2);
+      } else if (uMoonScale > 0.0) {
+        vec3 spHVec = normalize(uMoonDir + wetV);
+        float spark = pow(max(dot(spN, spHVec), 0.0), 96.0);
+        lit += uMoonColor * (uMoonScale * spark * spFade * 1.4);
+      }
+    }
+    if (uSunScale > 0.0 && diff > 0.0 && road > 0.1 && wetG < 0.35) {
+      vec3 H = normalize(uLightDir + wetV);
+      float drySpec = pow(max(dot(n, H), 0.0), 20.0) * (0.20 * road * (1.0 - wetG));
+      lit += uSunColor * (uSunScale * (diff / max(ndl, 1e-4)) * drySpec);
+    }
+  }
   // puddle gate: without it every ground pixel marched every lit pane (same TDR class as ungated SSR)
   if (pudGlint > 0.0) lit += winGlint(vWorldPos, n, wetV, elWetPow, soilScatter)
     * (${glslFloat(PUDDLE_WIN_GLINT)} * pudGlint * soilK);
@@ -1242,6 +1341,7 @@ uniform vec3 uAmbientSky;     // STAGE1: Trilight ambient on 3D characters
 uniform vec3 uAmbientGround;
 uniform float uTrilight;
 uniform float uCharShade;     // STAGE1: 1 = enhanced character shading (trilight + rim + dry spec)
+uniform float uSurfaceDetail; // STAGE3: near-camera micro-bump on 3D characters
 uniform float uSunScale;
 uniform vec3 uSunColor;
 uniform vec3 uMoonDir;
@@ -1265,24 +1365,35 @@ ${EL_FOG_GLSL}
 ${EL_POINT_LIT_GLSL}
 out vec4 outColor;
 void main() {
-  vec3 n = normalize(vNormal);
+  vec3 ng = normalize(vNormal);
+  vec3 n = ng;
+  vec3 sdDpx = dFdx(vWorldPos), sdDpy = dFdy(vWorldPos);
+  vec2 sdDux = dFdx(vUV), sdDuy = dFdy(vUV);
   vec4 texel = uUseTex > 0.5 ? texture(uTex, vUV) : vec4(1.0);
   if (uAlphaCut > 0.0 && texel.a < uAlphaCut) discard;
+  float sdDist = distance(uCamPos, vWorldPos);
+  if (uSurfaceDetail > 0.5 && uUseTex > 0.5 && sdDist < 22.0) {
+    vec2 ts = 1.0 / vec2(textureSize(uTex, 0));
+    float fp = max(length(sdDux / ts), length(sdDuy / ts));
+    float fade = (1.0 - smoothstep(10.0, 22.0, sdDist)) * (1.0 - smoothstep(1.2, 3.6, fp));
+    vec3 luma = vec3(0.2126, 0.7152, 0.0722);
+    float lR = dot(textureLod(uTex, vUV + vec2(ts.x, 0.0), 0.0).rgb, luma);
+    float lL = dot(textureLod(uTex, vUV - vec2(ts.x, 0.0), 0.0).rgb, luma);
+    float lU = dot(textureLod(uTex, vUV + vec2(0.0, ts.y), 0.0).rgb, luma);
+    float lD = dot(textureLod(uTex, vUV - vec2(0.0, ts.y), 0.0).rgb, luma);
+    vec2 dl = clamp(vec2(lR - lL, lU - lD) * 0.5, vec2(-0.35), vec2(0.35));
+    float uvDet = sdDux.x * sdDuy.y - sdDuy.x * sdDux.y;
+    if (abs(uvDet) > 1e-10 && dot(dl, dl) > 0.0) {
+      vec3 tu = (sdDuy.y * sdDpx - sdDux.y * sdDpy) / uvDet;
+      vec3 tv = (sdDux.x * sdDpy - sdDuy.x * sdDpx) / uvDet;
+      if (dot(tu, tu) > 1e-10 && dot(tv, tv) > 1e-10) {
+        n = normalize(n - (dl.x * normalize(tu) + dl.y * normalize(tv)) * (1.8 * fade));
+      }
+    }
+  }
   vec3 albedo = elDecode(vColor * texel.rgb);
-  // PERF-SUN2 (2026-09-19, Mac: "over 1000 calls and looking up in the sky
-  // restores frame rate"): THE SUN'S SHADOW IS NOT READ WHERE THE SUN
-  // CANNOT REACH. This was one flat product, and GLSL evaluates every
-  // operand of one: a surface whose normal faces AWAY from the sun paid
-  // nine hardware-PCF compares and a cloud-deck sample, and then
-  // multiplied them by the zero sitting in front of them. Every
-  // north-facing wall, every back slope, and the whole world whenever the
-  // sun is low. The uSunScale half is a UNIFORM branch, so it is free
-  // and it takes out dusk and dawn as well, where the map is still drawn
-  // but the sun contributes nothing; diff reaches the light exactly
-  // once, as uSunColor * (uSunScale * diff), so gating it on either is
-  // output-identical rather than an approximation.
   float ndl = max(dot(n, uLightDir), 0.0);
-  float diff = (uSunScale > 0.0 && ndl > 0.0) ? ndl * cloudShadowAt(vWorldPos) * sunShadowAt(vWorldPos, n) : 0.0;   // EL2: the sun map
+  float diff = (uSunScale > 0.0 && ndl > 0.0) ? ndl * cloudShadowAt(vWorldPos) * sunShadowAt(vWorldPos, ng) : 0.0;   // EL2: the sun map
   float mdiff = max(dot(n, uMoonDir), 0.0);
   vec3 trilightLift = (uCharShade > 0.5 && uTrilight > 0.5)
     ? ((n.y >= 0.0 ? mix(uAmbient, uAmbientSky, n.y) : mix(uAmbient, uAmbientGround, -n.y)) - uAmbient)

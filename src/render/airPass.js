@@ -698,6 +698,7 @@ uniform vec4 uGrade;     // bloom gain, shaft gain, vignette, contrast
 uniform sampler2D uAO;   // EL6: the occlusion off the frame's own depth
 uniform float uAOMix;
 uniform float uAOColor;   // STAGE1: multi-bounce colored GTAO
+uniform float uColorGrade; // STAGE3: subtle filmic split-toning & vibrancy
 uniform sampler2D uVol;  // VOL1: the lanterns' glow, tonemapped, through their shadows
 ${CODEC_GLSL}
 ${BAYER_GLSL}
@@ -723,6 +724,14 @@ void main() {
     c += texture(uBloom, wuv).rgb * uGrade.x${shafts ? ' + texture(uShaft, wuv).rgb * uGrade.y' : ''};
 ${glow ? '    c += airDecode(texture(uVol, wuv).rgb);   // VOL1: what elFinish added per fragment, once per pixel and shadowed\n' : ''}    float r = length((wuv - 0.5) * 2.0);
     c *= 1.0 - uGrade.z * smoothstep(0.55, 1.35, r);
+    if (uColorGrade > 0.5) {
+      float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+      float sh = 1.0 - smoothstep(0.02, 0.30, lum);
+      float hi = smoothstep(0.28, 1.1, lum);
+      c *= mix(vec3(1.0), vec3(0.91, 0.96, 1.08), sh * 0.75);
+      c *= mix(vec3(1.0), vec3(1.08, 1.02, 0.91), hi * 0.75);
+      c = max(mix(vec3(lum), c, 1.09), vec3(0.0));
+    }
   }
   // EL5: THE CONTRAST IS IN DISPLAY SPACE. Around 0.18 in linear light it sent
   // everything under 0.007 linear (byte 18) to black - most of a dungeon, all
@@ -1023,11 +1032,29 @@ const GAUSS_FS = `#version 300 es
 precision highp float;
 in vec2 vUV;
 uniform sampler2D uSrc;
-uniform vec2 uDir;   // the texel step along the axis blurred
+uniform sampler2D uAdd;   // STAGE3: base mip for Dual-Kawase upsample mix
+uniform vec2 uDir;   // the texel step along the axis blurred (or texel step for Kawase)
+uniform vec2 uMix;   // STAGE3: (upsampleWeight, baseMipWeight)
+uniform int uMode;   // 0 = 9-tap separable Gaussian, 1 = Kawase downsample, 2 = Kawase upsample + mix
 out vec4 outColor;
 const float W[5] = float[5](0.227027, 0.1945946, 0.1216216, 0.054054, 0.016216);
 vec3 src(vec2 uv) { return min(texture(uSrc, uv).rgb, vec3(1.0)); }
 void main() {
+  if (uMode == 1) {
+    vec3 s = src(vUV) * 4.0
+      + src(vUV - uDir) + src(vUV + uDir)
+      + src(vUV + vec2(uDir.x, -uDir.y)) + src(vUV - vec2(uDir.x, -uDir.y));
+    outColor = vec4(s / 8.0, 1.0);
+    return;
+  }
+  if (uMode == 2) {
+    vec2 d = uDir;
+    vec3 s = src(vUV + vec2(-d.x * 2.0, 0.0)) + src(vUV + vec2(d.x * 2.0, 0.0))
+      + src(vUV + vec2(0.0, -d.y * 2.0)) + src(vUV + vec2(0.0, d.y * 2.0))
+      + 2.0 * (src(vUV - d) + src(vUV + d) + src(vUV + vec2(d.x, -d.y)) + src(vUV - vec2(d.x, -d.y)));
+    outColor = vec4((s / 12.0) * uMix.x + min(texture(uAdd, vUV).rgb, vec3(1.0)) * uMix.y, 1.0);
+    return;
+  }
   vec3 acc = src(vUV) * W[0];
   for (int i = 1; i < 5; i++) {
     acc += src(vUV + uDir * float(i)) * W[i];
@@ -1358,7 +1385,7 @@ export class AirPass {
     this.programs = {
       ao: P(QUAD_VS, AO_FS, ['uDepth', 'uProjInfo', 'uAOParams', 'uRect', 'uCanvas']), // HQ1: no kernel - the horizons march the slices
       box: P(QUAD_VS, BOX_FS, ['uSrc', 'uTexel', 'uBlurRange', 'uStrength', 'uDepth', 'uProjInfo', 'uRect', 'uCanvas']),
-      gauss: P(QUAD_VS, GAUSS_FS, ['uSrc', 'uDir']),
+      gauss: P(QUAD_VS, GAUSS_FS, ['uSrc', 'uAdd', 'uDir', 'uMix', 'uMode']),
       shaft: P(QUAD_VS, SHAFT_FS, [
         'uDepth',
         'uSun',
@@ -1439,6 +1466,7 @@ export class AirPass {
             'uAO',
             'uAOMix',
             'uAOColor',
+            'uColorGrade',
             'uVol',
           ]),
         ),
@@ -1497,10 +1525,11 @@ export class AirPass {
           'uPointCount',
           'uScatter',
           'uExposure',
+          'uTonemap',
           'uAdapt',
         ]);
         if (this.volLinear)
-          this.programs.volTone = P(QUAD_VS, volToneFs(opts.glsl), ['uSrc', 'uScatter', 'uExposure', 'uAdapt']);
+          this.programs.volTone = P(QUAD_VS, volToneFs(opts.glsl), ['uSrc', 'uScatter', 'uExposure', 'uTonemap', 'uAdapt']);
         const p = vol.p;
         // the march's shadow block, the names ShadowPass.upload binds by (the sun's are null here - the shader declares them and reads none)
         this.programs.vol = vol;
@@ -1568,6 +1597,8 @@ export class AirPass {
     this._frames = { canvas: null, retro: null };
     this.resolveTo = null; // RETRO1: { fbo, w, h } - where the resolve writes instead of the canvas (the retro image)
     this.coloredAo = false; // STAGE1: enabled by renderer when coloredAoOn() is true
+    this.filmicGrading = false; // STAGE3: AgX + split-toning
+    this.dualKawaseBloom = false; // STAGE3: multi-scale Dual-Kawase bloom
     this.lum = null;
     this.adapt = null; // [a, b], this.adaptIndex the current
     this.adaptIndex = 0;
@@ -1630,6 +1661,9 @@ export class AirPass {
       aoBlur: color(aw, ah),
       bloom: color(bw, bh, f16),
       bloomB: color(bw, bh, f16),
+      bloomK1: color(Math.max(1, bw >> 1), Math.max(1, bh >> 1), f16),
+      bloomK1Up: color(Math.max(1, bw >> 1), Math.max(1, bh >> 1), f16),
+      bloomK2: color(Math.max(1, bw >> 2), Math.max(1, bh >> 2), f16),
       shaft: color(bw, bh, f16),
       shaftRaw: color(bw, bh, f16), // VC7b: the haze march's jittered image, averaged into `shaft` by VOL1's depth-aware tile
       vol: color(bw, bh, this.volLinear),
@@ -2220,6 +2254,7 @@ export class AirPass {
     gl.uniform1i(P.vol.uPointCount, n);
     gl.uniform1f(P.vol.uScatter, f.scatter);
     gl.uniform1f(P.vol.uExposure, f.exposure ?? 1);
+    if (P.vol.uTonemap) gl.uniform1f(P.vol.uTonemap, this.filmicGrading ? 1 : 0);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, this.adapt[this.adaptIndex].tex);
     gl.uniform1i(P.vol.uAdapt, 1); // the eye, a frame old (as the world shaders read it)
@@ -2247,6 +2282,7 @@ export class AirPass {
     gl.activeTexture(gl.TEXTURE0);
     gl.uniform1f(P.volTone.uScatter, f.scatter);
     gl.uniform1f(P.volTone.uExposure, f.exposure ?? 1);
+    if (P.volTone.uTonemap) gl.uniform1f(P.volTone.uTonemap, this.filmicGrading ? 1 : 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
@@ -2501,6 +2537,7 @@ export class AirPass {
     // 3. the bright pass joins the emitters and the glares, then the blur, twice. LA-POST8: on a world frame - a
     // menu's or a video's frame is resolved at its first screen quad, before anything is drawn over its clear, and
     // its bloom is the black _blank left (five passes of the frame's pixels for nothing)
+    let bloomTex = T.bloom.tex;
     if (prepared) {
       quad(PB, T.bloom);
       gl.enable(gl.BLEND);
@@ -2517,16 +2554,54 @@ export class AirPass {
       gl.uniform2f(PB.uBloomSize, T.bloom.w, T.bloom.h); // LA-AUDIT B3
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.disable(gl.BLEND);
-      for (let pass = 0; pass < 2; pass++) {
-        quad(P.gauss, T.bloomB);
+      if (this.dualKawaseBloom && T.bloomK2) {
+        quad(P.gauss, T.bloomK1);
         gl.bindTexture(gl.TEXTURE_2D, T.bloom.tex);
         gl.uniform1i(P.gauss.uSrc, 0);
-        gl.uniform2f(P.gauss.uDir, 1 / T.bloom.w, 0);
+        if (P.gauss.uMode) gl.uniform1i(P.gauss.uMode, 1);
+        gl.uniform2f(P.gauss.uDir, 1 / T.bloom.w, 1 / T.bloom.h);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        quad(P.gauss, T.bloom);
-        gl.bindTexture(gl.TEXTURE_2D, T.bloomB.tex);
-        gl.uniform2f(P.gauss.uDir, 0, 1 / T.bloom.h);
+
+        quad(P.gauss, T.bloomK2);
+        gl.bindTexture(gl.TEXTURE_2D, T.bloomK1.tex);
+        gl.uniform2f(P.gauss.uDir, 1 / T.bloomK1.w, 1 / T.bloomK1.h);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        if (P.gauss.uMode) gl.uniform1i(P.gauss.uMode, 2);
+        if (P.gauss.uAdd) gl.uniform1i(P.gauss.uAdd, 1);
+
+        quad(P.gauss, T.bloomK1Up);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, T.bloomK2.tex);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, T.bloomK1.tex);
+        gl.uniform2f(P.gauss.uDir, 1 / T.bloomK2.w, 1 / T.bloomK2.h);
+        if (P.gauss.uMix) gl.uniform2f(P.gauss.uMix, 0.70, 0.55);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        quad(P.gauss, T.bloomB);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, T.bloomK1Up.tex);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, T.bloom.tex);
+        gl.uniform2f(P.gauss.uDir, 1 / T.bloomK1.w, 1 / T.bloomK1.h);
+        if (P.gauss.uMix) gl.uniform2f(P.gauss.uMix, 0.65, 0.55);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        gl.activeTexture(gl.TEXTURE0);
+        bloomTex = T.bloomB.tex;
+      } else {
+        for (let pass = 0; pass < 2; pass++) {
+          quad(P.gauss, T.bloomB);
+          gl.bindTexture(gl.TEXTURE_2D, T.bloom.tex);
+          gl.uniform1i(P.gauss.uSrc, 0);
+          if (P.gauss.uMode) gl.uniform1i(P.gauss.uMode, 0);
+          gl.uniform2f(P.gauss.uDir, 1 / T.bloom.w, 0);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          quad(P.gauss, T.bloom);
+          gl.bindTexture(gl.TEXTURE_2D, T.bloomB.tex);
+          gl.uniform2f(P.gauss.uDir, 0, 1 / T.bloom.h);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
       }
     }
     // 4. the frame to the canvas - RETRO1: or into the retro image, the frame's own size, which the renderer presents next
@@ -2538,7 +2613,7 @@ export class AirPass {
     gl.bindTexture(gl.TEXTURE_2D, F.tex);
     gl.uniform1i(PR.uFrame, 0);
     gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, T.bloom.tex);
+    gl.bindTexture(gl.TEXTURE_2D, bloomTex);
     gl.uniform1i(PR.uBloom, 1);
     gl.activeTexture(gl.TEXTURE2);
     gl.bindTexture(gl.TEXTURE_2D, T.shaft.tex);
@@ -2551,6 +2626,7 @@ export class AirPass {
     gl.uniform1i(PR.uVol, 4); // VOL1: the blurred, tonemapped glow
     gl.uniform1f(PR.uAOMix, prepared ? AIR_AO_RESOLVE : 0);
     if (PR.uAOColor) gl.uniform1f(PR.uAOColor, prepared && this.coloredAo ? 1 : 0);
+    if (PR.uColorGrade) gl.uniform1f(PR.uColorGrade, prepared && this.filmicGrading ? 1 : 0);
     gl.activeTexture(gl.TEXTURE0);
     gl.uniform4fv(PR.uRect, rect);
     gl.uniform2fv(PR.uCanvas, this.canvas);

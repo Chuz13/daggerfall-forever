@@ -258,6 +258,7 @@ const snowFragment = (
   vec3 tex = albedo * (1.0 - dd * (1.0 - remain));
   vec2 wetAt = vec2(1.0, 0.0);   // WET1: the mod's snow is never wet ground (EL_TERRAIN_FS reads it past the decode)
   float road = 0.0;   // WET1b: the snow variant has no tile record left to call a road
+  vec2 sdBump = vec2(0.0);   // STAGE3: snowTerrainFs shares EL_TERRAIN_FS tail
 `;
 
 /** The fragment's own declarations: the law (the blanket's path test with it), the far mask and the albedo. */
