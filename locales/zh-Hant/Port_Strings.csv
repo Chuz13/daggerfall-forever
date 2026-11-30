@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,背叛同道，照打不誤！（-20 黑道/盜賊公
 living.holdup.kinResPeace,盜匪們行禮收刃，隱入暗影之中。
 living.holdup.kingpinResTribute,頭目雙手奉上一袋沉甸甸的孝敬金（+{gold}金），恭敬地撤走了人馬。
 living.holdup.kinResBetray,「叛徒！竟敢對自家人下手？！」暴怒的匪幫撲了上來！（-20 黑道/盜賊公會聲望）
+features.coloredAo.title,彩色環境光遮蔽
+features.coloredAo.note,多反彈彩色 AO：讓角落與縫隙保持豐富色彩而非死板灰暗，並柔化陽光照射面上的遮蔽壓暗。
+features.characterShading.title,增強角色光照
+features.characterShading.note,為 3D 角色與第一人稱武器加入天空/地面三向環境光、柔和輪廓光與護甲高光。
+features.atmosphericFog.title,大氣霧效
+features.atmosphericFog.note,為遠景薄霧增添溫暖日暈，並在低窪山谷與水邊形成輕柔薄霧。「僅日暈」會關閉山谷薄霧。
+features.atmosphericFog.full,完整
+features.atmosphericFog.sun,僅日暈
+features.waterCaustics.title,水底焦散
+features.waterCaustics.note,將閃爍的陽光焦散波紋投射到淺河床、池塘與水下地形上。
+features.foliageBacklight.title,植被透光
+features.foliageBacklight.note,朝向太陽觀看時，讓陽光柔和地穿透草葉與樹冠。

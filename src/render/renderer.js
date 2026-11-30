@@ -1595,7 +1595,8 @@ export const PANEL_CLEAR_RGBA = Object.freeze([49 / 255, 77 / 255, 121 / 255, 5 
 // see AUTOMAP_WATER_COLOR below for the seam DFU reads it across.
 import { WATER_MAP_COLOR } from './underwaterFog.js';
 import { WATER_SURFACE_VS, waterSurfaceFs } from './waterSurface.js';   // WATER1: the enhanced water pass over the terrain grid
-import { WATER_LAYER_UNITS, WATER_SCENE_UNIT, WATER_SCENE_DEPTH_UNIT, NO_BED_DEPTH, WATER_RIPPLE_UNIT, AURORA_SKY_UNIT } from './waterSurface.js';   // FIELD BUGS 2026-09-29 (the sea) #4: WATER1's offset is the sea's surface film's
+import { WATER_LAYER_UNITS, WATER_SCENE_UNIT, WATER_SCENE_DEPTH_UNIT, NO_BED_DEPTH, WATER_RIPPLE_UNIT, AURORA_SKY_UNIT, waterCausticsOn } from './waterSurface.js';   // FIELD BUGS 2026-09-29 (the sea) #4: WATER1's offset is the sea's surface film's; STAGE1: waterCausticsOn
+import { isEnhanced } from '../systems/uiSkin.js';   // STAGE1: already in boot reach via roadEdgeGlsl/waterSurface
 import { WATER_BED_GLSL, waterBedMix } from './waterBedGlsl.js';   // WATER-NEXT 2: the ground under the water is a bed
 import { packWaterMask, WATER_DRAW_MASK_TABLE } from '../world/water/waterCorners.js';   // MAC2: the corner table's one home; WATER-DRAW1: the PASS takes the draw's table, not the feet's
 import { pageParam } from '../systems/pageQuery.js';   // PERF-URL: the page's query, parsed once a search
@@ -1946,6 +1947,9 @@ export class Renderer {
     this._fogMode = 0;
     this._fogDensity = 0;
     this._fogRange = new Float32Array([0, 1]);
+    this._heightFog = new Float32Array(4);
+    this._sunFogDir = new Float32Array(4);
+    this._sunFogColor = new Float32Array(3);
     // DW-C: Iliac Puddle No More's distance fog - fogGlsl.js uDwFog, five vec4s
     // (world/deepWater/deepWaterLook.js distanceFogUniforms). A FRAME's, as the cloud
     // deck is: beginFrame clears it and the exterior host sets it after.
@@ -2463,6 +2467,10 @@ export class Renderer {
       focus: gl.getUniformLocation(program, 'uFocus'),   // TV1: the travel view's focus (render/fogGlsl.js FOCUS_GLSL)
       dwFog: gl.getUniformLocation(program, 'uDwFog'),   // DW-C: the sea's distance fog - null where a program never calls it
       haze: gl.getUniformLocation(program, 'uJungleHaze'),   // BANTHA1: the jungle's haze (render/hazeGlsl.js)
+      heightFog: gl.getUniformLocation(program, 'uHeightFog'),
+      sunFogDir: gl.getUniformLocation(program, 'uSunFogDir'),
+      sunFogColor: gl.getUniformLocation(program, 'uSunFogColor'),
+      causticTime: gl.getUniformLocation(program, 'uCausticTime'),
     };
   }
 
@@ -2525,6 +2533,10 @@ export class Renderer {
       model: gl.getUniformLocation(cp, 'uModel'),
       lightDir: gl.getUniformLocation(cp, 'uLightDir'),
       ambient: gl.getUniformLocation(cp, 'uAmbient'),
+      ambientSky: gl.getUniformLocation(cp, 'uAmbientSky'),
+      ambientGround: gl.getUniformLocation(cp, 'uAmbientGround'),
+      trilight: gl.getUniformLocation(cp, 'uTrilight'),
+      charShade: gl.getUniformLocation(cp, 'uCharShade'),
       sunScale: gl.getUniformLocation(cp, 'uSunScale'),
       sunColor: gl.getUniformLocation(cp, 'uSunColor'),
       moonDir: gl.getUniformLocation(cp, 'uMoonDir'),
@@ -2621,6 +2633,8 @@ export class Renderer {
     this.bbUPointColors = gl.getUniformLocation(this.bbProgram, 'uPointColors');
     this.bbUIndirect = gl.getUniformLocation(this.bbProgram, 'uIndirect');
     this.bbUIndirectColor = gl.getUniformLocation(this.bbProgram, 'uIndirectColor');
+    this.bbULightDir = gl.getUniformLocation(this.bbProgram, 'uLightDir');
+    this.bbUFoliageBacklight = gl.getUniformLocation(this.bbProgram, 'uFoliageBacklight');
     this.bbUFlatWind = gl.getUniformLocation(this.bbProgram, 'uFlatWind');   // WIND3
     this.bbUSway = gl.getUniformLocation(this.bbProgram, 'uSway');   // WIND3
     this.bbUWindfallSway = gl.getUniformLocation(this.bbProgram, 'uWindfallSway');   // WINDFALL1
@@ -3077,6 +3091,7 @@ export class Renderer {
     if (world && this._perf) { this._perf.begin(); this._perf.mark('shadow'); this.stats.draws = 0; this._perfOpen = true; }   // EL8: the frame's clock starts with its passes; VC6d: and its first span
     if (this._shadows && world) this._renderPasses(proj, view, lightDir);
     // EL4: THE FRAME IMAGE - the world pass draws into it, the clear included; a panel frame keeps the canvas
+    if (this._air && world && !this._panelSaved) this._air.coloredAo = this._coloredAoOn();
     this._frameFbo = this._air && !this._panelSaved ? this._air.beginFrameTarget(retro ? retro.width : this.canvas.width, retro ? retro.height : this.canvas.height, retro ? 'retro' : 'canvas') : null;
     // RETRO1: THE RETRO IMAGE. Under the lane its frame is the image's size (above) and its resolve writes into the
     // image; on the classic set the world pass draws into the image itself. Either way the frame's first screen
@@ -3967,6 +3982,12 @@ export class Renderer {
       gl.uniformMatrix4fv(c.view, false, this._view);
       gl.uniform3fv(c.lightDir, this._lightDir);
       gl.uniform3fv(c.ambient, this._nvAmb(this._ambient));
+      if (c.trilight) {
+        const tri = this._studioDepth === 0 ? this._ambientTri : null;
+        gl.uniform1f(c.trilight, tri ? 1 : 0);
+        if (tri) { gl.uniform3fv(c.ambientSky, this._nvAmb(tri.sky)); gl.uniform3fv(c.ambientGround, this._nvAmb(tri.ground)); }
+      }
+      if (c.charShade) gl.uniform1f(c.charShade, this._lane && this._studioDepth === 0 && this._characterShadingOn() ? 1 : 0);
       gl.uniform1f(c.sunScale, this._sunScale);
       gl.uniform3fv(c.sunColor, this._c3(this._sunColor));
       gl.uniform3fv(c.moonDir, this._moonDir);
@@ -6048,6 +6069,7 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     this._camPos[0] = -(v[0] * v[12] + v[1] * v[13] + v[2] * v[14]);
     this._camPos[1] = -(v[4] * v[12] + v[5] * v[13] + v[6] * v[14]);
     this._camPos[2] = -(v[8] * v[12] + v[9] * v[13] + v[10] * v[14]);
+    this._updateAtmoFog();
     this._uploadFog(this._solidFog);
     this._activeTexture(gl.TEXTURE0);
     this._proj = proj;
@@ -6898,6 +6920,48 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
    *  depth texture it reads). */
   setWaterColumn(c) { this._dwColumn = c ?? null; this._frameStamp++; }   // LA-COST1: the column rides the billboard block
 
+  /** STAGE1: live feature switches without importing enhancedLighting.js into the boot graph. */
+  _coloredAoOn() { return isEnhanced() && !!getPref('coloredAo') && pageParam('coloredao', globalThis.location?.search ?? '') !== 'off'; }
+  _characterShadingOn() { return isEnhanced() && !!getPref('characterShading') && pageParam('charshade', globalThis.location?.search ?? '') !== 'off'; }
+  _foliageBacklightOn() { return isEnhanced() && !!getPref('foliageBacklight') && pageParam('foliagebacklight', globalThis.location?.search ?? '') !== 'off'; }
+  _atmosphericFogMode() {
+    if (!isEnhanced()) return 'off';
+    const door = pageParam('atmofog', globalThis.location?.search ?? '');
+    const v = door === 'full' || door === 'sun' || door === 'off' ? door : getPref('atmosphericFog');
+    return v === 'sun' || v === 'off' ? v : 'full';
+  }
+  get sunFogDir() { return this._sunFogDir; }
+  get sunFogColor() { return this._sunFogColor; }
+  _updateAtmoFog() {
+    const hf = this._heightFog, sd = this._sunFogDir, sc = this._sunFogColor;
+    hf[2] = 0; sd[3] = 0;
+    const outdoor = !!this._lane && this._clockLit && (this._sunScale > 0 || this._moonScale > 0)
+      && this._fogMode !== 0 && this._dwFog[0] < 0.5 && !this._panelSaved && this._spriteDepth === 0 && this._studioDepth === 0;
+    if (!outdoor) return;
+    const mode = this._atmosphericFogMode();
+    if (mode === 'off') return;
+    const ld = this._lightDir;
+    const sunY = Math.max(0, ld[1] ?? 0);
+    const tLow = Math.min(1, Math.max(0, (sunY - 0.05) / 0.50));
+    const low = 1 - tLow * tLow * (3 - 2 * tLow);
+    if (this._sunScale > 0.02 && (ld[1] ?? 0) > -0.06) {
+      sd[0] = ld[0]; sd[1] = ld[1]; sd[2] = ld[2];
+      sd[3] = Math.min(1, this._sunScale * 1.4) * (0.14 + 0.52 * low);
+      const sunCol = this._sunColor;
+      const warm = low * 0.72;
+      sc[0] = Math.min(1, (sunCol?.[0] ?? 1) * (1 - warm) + 1.0 * warm);
+      sc[1] = Math.min(1, (sunCol?.[1] ?? 0.95) * (1 - warm) + 0.66 * warm);
+      sc[2] = Math.min(1, (sunCol?.[2] ?? 0.9) * (1 - warm) + 0.36 * warm);
+    }
+    if (mode === 'full') {
+      const fy = this._focus[3] > 0.5 ? this._focus[1] : this._camPos[1];
+      hf[0] = fy - 10.0;
+      hf[1] = 0.045;
+      hf[2] = 0.00055 + 0.00085 * low + (this._fogMode >= 2 ? Math.min(0.001, this._fogDensity * 0.25) : 0);
+      hf[3] = 0.42;
+    }
+  }
+
   _uploadFog(prog) {
     const gl = this.gl;
     gl.uniform3fv(prog.fogColor, this._fogColor);
@@ -6907,6 +6971,10 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     gl.uniform3fv(prog.camPos, this._camPos);
     if (prog.focus) gl.uniform4fv(prog.focus, this._focus);   // TV1: w 0 (no travel view) reads as the camera in the shader
     if (prog.dwFog) gl.uniform4fv(prog.dwFog, this._dwFog);   // DW-C: the sea's distance fog (off is [0].x = 0)
+    if (prog.heightFog) gl.uniform4fv(prog.heightFog, this._heightFog);
+    if (prog.sunFogDir) gl.uniform4fv(prog.sunFogDir, this._sunFogDir);
+    if (prog.sunFogColor) gl.uniform3fv(prog.sunFogColor, this._sunFogColor);
+    if (prog.causticTime) gl.uniform1f(prog.causticTime, this._lane && this._dwFog[0] > 0.5 && waterCausticsOn() ? (performance.now() % 1e6) * 0.001 : 0);
     // BANTHA1: the jungle's haze while it is on, and once as it goes off (off is [1].x = 0, as a linked program's uniforms
     // start) - no frame outside the jungle pays a call. AUDIT BANTHA1 HAZE-2: what a program holds is the GL PROGRAM's -
     // keyed by it (the bound one: every caller has just used it), never by a location table, which a set's re-install
@@ -8396,8 +8464,13 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
       sceneOn: u('uSceneOn'), scene: u('uScene'), sceneDepth: u('uSceneDepth'), sceneSize: u('uSceneSize'),
       rippleOn: u('uRippleOn'), ripple: u('uRipple'), rippleRect: u('uRippleRect'),   // WATER-NEXT 4
       auroraSky: u('uAuroraSky'), auroraSkyOn: u('uAuroraSkyOn'), auroraOn: 0,   // SKYRIM-AURORA: the aurora's dome map, its switch as sent (GL's own 0)
-      fog: { fogColor: u('uFogColor'), fogMode: u('uFogMode'), fogDensity: u('uFogDensity'), fogRange: u('uFogRange'), camPos: u('uCamPos'), focus: u('uFocus'), dwFog: u('uDwFog'), haze: u('uJungleHaze') },   // DW-C: and the sea's; TV1: the focus; BANTHA1: the jungle's haze
+      fog: {
+        fogColor: u('uFogColor'), fogMode: u('uFogMode'), fogDensity: u('uFogDensity'), fogRange: u('uFogRange'),
+        camPos: u('uCamPos'), focus: u('uFocus'), dwFog: u('uDwFog'), haze: u('uJungleHaze'),
+        heightFog: u('uHeightFog'), sunFogDir: u('uSunFogDir'), sunFogColor: u('uSunFogColor'), causticTime: u('uCausticTime'),
+      },   // DW-C: and the sea's; TV1: the focus; BANTHA1: the jungle's haze
       seaHaze: u('uSeaHaze'),   // FAR-SEA1: the far ring's haze on the sea
+      caustics: u('uCaustics'),   // STAGE1: shallow water caustics
       // VC4 recorded that the deck's shadow reached neither the grass nor the water; WATER1 closes the water half
       cloud: [u('uCloudShadowMap'), u('uCloudShadowRect'), u('uCloudShadowFar')],   // OW-HORIZON: and the far law past its square
       // AUDIT PRECIP GROUND-5: the ground's snow, for a puddle's mask under it (render/snowCoverGlsl.js snowCoreGlsl)
@@ -8505,6 +8578,7 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     this._uploadCloudShadow('water');
     this._uploadFog(this._waterSurfaceFog);
     gl.uniform2fv(L.seaHaze, this._seaHaze);   // FAR-SEA1: off ([0] 0) unless the host drew the far ring this frame
+    if (L.caustics) gl.uniform1f(L.caustics, waterCausticsOn() ? 1 : 0);
     if (L === this._wsLane && this._shadows) this._shadows.upload(L.shadow);   // EL7: the maps and the receiver's uniforms - the lane's program
     gl.uniform3fv(L.lightDir, this._lightDir);
     gl.uniform3fv(L.ambient, this._ambient);
@@ -8700,6 +8774,8 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     const ld = this._lightDir;   // the sun's direction, toward it (the mesh path's uLightDir); its share by its scale (AUDIT LPT A2)
     const sun = this._clockLit ? Math.min(1, Math.max(0, (this._sunScale ?? 0) / LPT_SUN_FULL)) : 0;
     gl.uniform4f(L.uLptSun, ld?.[0] ?? 0, ld?.[1] ?? 1, ld?.[2] ?? 0, sun);
+    if (this.bbULightDir) gl.uniform3fv(this.bbULightDir, ld);
+    if (this.bbUFoliageBacklight) gl.uniform1f(this.bbUFoliageBacklight, this._lane && this._foliageBacklightOn() ? 1 : 0);
     gl.uniform3f(this.bbUOrigin, 0, 0, 0);
     if (this._bbTipOn) { gl.uniform3f(this.bbUTip, 0, 0, 0); this._bbTipOn = false; }
     this._bindVao(f.gpu.vao);
@@ -8938,6 +9014,8 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
       if (bbCount > 0) gl.uniform3fv(this.bbUPointColors, this._pointColorData(bbCount));
       gl.uniform4fv(this.bbUIndirect, this._indirect);
       gl.uniform3fv(this.bbUIndirectColor, this._c3(this._indirectColor));
+      if (this.bbULightDir) gl.uniform3fv(this.bbULightDir, this._lightDir);
+      if (this.bbUFoliageBacklight) gl.uniform1f(this.bbUFoliageBacklight, 0);
       this._uploadEl('bb');   // EL1
       gl.uniform1i(this.bbUEmissionTex, 1);
       // DW-F: the column's frame rides the block (setWaterColumn moves the stamp); its switch starts the frame off
@@ -8998,6 +9076,8 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     let lastKey = null;
     let lastDark = false;   // CSA-B: the last flat's emissionOff
     let lastSway = null;   // WIND3
+    let lastFoliage = null;   // STAGE1: foliage backlighting per flora batch
+    const foliageOn = !!this._lane && this._foliageBacklightOn();
     let lastFlash = null;   // HITFLASH1
     let lastGlow = null;   // ELITE FOES
     // PERF-EXT11 (2026-09-25, the players' "fps issues in the exterior but
@@ -9038,6 +9118,8 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
       if (o[0] !== lastOx || o[1] !== lastOy || o[2] !== lastOz) { gl.uniform3f(this.bbUOrigin, o[0], o[1], o[2]); lastOx = o[0]; lastOy = o[1]; lastOz = o[2]; }   // PERF-EXT11
       const sw = swayShare(b, wfLaw);   // WIND3: the batch's share of the lean, uploaded when it changes between batches; WINDFALL1: its mask under the mod's law
       if (sw !== lastSway) { gl.uniform1f(this.bbUSway, sw); lastSway = sw; }
+      const fol = foliageOn && sw > 0 ? 1 : 0;
+      if (fol !== lastFoliage) { if (this.bbUFoliageBacklight) gl.uniform1f(this.bbUFoliageBacklight, fol); lastFoliage = fol; }
       const tp = b.tip;   // PROF4: a felled tree's fall ([x, z, angle]); every other batch stands
       if (tp || this._bbTipOn) { gl.uniform3f(this.bbUTip, tp ? tp[0] : 0, tp ? tp[1] : 0, tp ? tp[2] : 0); this._bbTipOn = !!tp; }
       const col = dwc && b.dwColumn ? 1 : 0;   // DW-F: a flat in a carved sea takes the column's share

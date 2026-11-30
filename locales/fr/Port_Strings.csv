@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Les trahir et attaquer quand même ! (-20 Rép. Pègr
 living.holdup.kinResPeace,"Les brigands saluent, rengainent leurs lames et se fondent dans les ombres."
 living.holdup.kingpinResTribute,Le chef remet une lourde bourse de tribut (+{gold} po) et retire sa bande avec respect.
 living.holdup.kinResBetray,« Traître ! Tu oses attaquer les tiens ?! » La bande furieuse attaque ! (-20 Rép. Pègre / Guilde des Voleurs)
+features.coloredAo.title,Occlusion ambiante colorée
+features.coloredAo.note,AO colorée multi-rebonds : garde les coins riches en couleur au lieu d’un gris terne et adoucit l’assombrissement au soleil.
+features.characterShading.title,Éclairage amélioré des personnages
+features.characterShading.note,"Ajoute aux personnages 3D et armes à la 1re personne la lumière ciel/sol, un léger halo de contour et des reflets sur l’armure."
+features.atmosphericFog.title,Brouillard atmosphérique
+features.atmosphericFog.note,Ajoute une lueur solaire chaude à l’horizon et une brume légère dans les vallées et près de l’eau.
+features.atmosphericFog.full,Complet
+features.atmosphericFog.sun,Lueur solaire seule
+features.waterCaustics.title,Caustiques de l’eau
+features.waterCaustics.note,Projette des motifs de lumière solaire chatoyants sur les fonds peu profonds et le relief sous-marin.
+features.foliageBacklight.title,Rétroéclairage du feuillage
+features.foliageBacklight.note,Laisse la lumière du soleil traverser doucement l’herbe et le feuillage face au soleil.

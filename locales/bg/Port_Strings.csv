@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Предай своите и все пак напад
 living.holdup.kinResPeace,"Разбойниците отдават чест, прибират остриетата и се стопяват в сенките."
 living.holdup.kingpinResTribute,Водачът подава тежка кесия с дан (+{gold} зл.) и с уважение изтегля бандата.
 living.holdup.kinResBetray,„Предател! На свои посегна ли?!“ Разярената банда атакува! (-20 Реп. Подземие / Гилдия на крадците)
+features.coloredAo.title,Цветно околно засенчване
+features.coloredAo.note,Многократно отразено цветно AO: запазва наситените цветове в ъглите вместо сиво и омекотява засенчването на слънце.
+features.characterShading.title,Подобрено осветление на героите
+features.characterShading.note,"Добавя светлина от небето/земята, лек контурен блясък и отблясъци по бронята за 3D герои и оръжия."
+features.atmosphericFog.title,Атмосферна мъгла
+features.atmosphericFog.note,Добавя топло слънчево сияние в далечината и лека мъгла в долините и край вода.
+features.atmosphericFog.full,Пълна
+features.atmosphericFog.sun,Само слънчево сияние
+features.waterCaustics.title,Водни каустики
+features.waterCaustics.note,"Прожектира трептящи слънчеви шарки по плитки речни дъна, езера и подводен терен."
+features.foliageBacklight.title,Просветване на листата
+features.foliageBacklight.note,Позволява на слънцето да прозира меко през тревата и листата при поглед към слънцето.

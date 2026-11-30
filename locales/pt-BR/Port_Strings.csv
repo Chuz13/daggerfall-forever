@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Traí-los e atacar mesmo assim! (-20 Rep. Submundo / 
 living.holdup.kinResPeace,"Os bandidos saúdam, embainham as lâminas e somem nas sombras."
 living.holdup.kingpinResTribute,O líder entrega uma bolsa pesada de tributo (+{gold}o) e retira o bando com respeito.
 living.holdup.kinResBetray,"""Traidor! Ousa atacar os seus?!"" O bando enfurecido ataca! (-20 Rep. Submundo / Guilda dos Ladrões)"
+features.coloredAo.title,Oclusão de ambiente colorida
+features.coloredAo.note,AO colorida de múltiplos rebotes: mantém cantos com cor rica em vez de cinza chapado e suaviza o escurecimento ao sol.
+features.characterShading.title,Iluminação aprimorada de personagens
+features.characterShading.note,"Adiciona luz trilight céu/solo, contorno sutil e brilho especular em armaduras para personagens 3D e armas em 1ª pessoa."
+features.atmosphericFog.title,Neblina atmosférica
+features.atmosphericFog.note,Adiciona brilho solar quente na névoa distante e névoa suave em vales baixos e perto da água.
+features.atmosphericFog.full,Completa
+features.atmosphericFog.sun,Apenas brilho solar
+features.waterCaustics.title,Cáusticas da água
+features.waterCaustics.note,"Projeta padrões cintilantes de luz solar em leitos rasos, lagoas e terreno subaquático."
+features.foliageBacklight.title,Contraluz da folhagem
+features.foliageBacklight.note,Permite que a luz do sol atravesse suavemente a grama e as folhas ao olhar em direção ao sol.

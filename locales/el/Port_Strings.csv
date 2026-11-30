@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Πρόδωσέ τους και επιτέσου ού�
 living.holdup.kinResPeace,"Οι ληστές χαιρετούν, θηκώνουν τα σπαθιά και χάνονται στις σκιές."
 living.holdup.kingpinResTribute,Ο αρχηγός παραδίδει ένα βαρύ πουγκί (+{gold} χρ.) και αποσύρει τη συμμορία με σεβασμό.
 living.holdup.kinResBetray,«Προδότη! Χτυπάς τους δικούς σου?!» Η εξαγριωμένη συμμορία επιτίθεται! (-20 Φήμη Υποκόσμου / Συντεχνίας Κλεφτών)
+features.coloredAo.title,Έγχρωμη απόφραξη περιβάλλοντος
+features.coloredAo.note,Έγχρωμο AO πολλαπλών ανακλάσεων: διατηρεί πλούσιο χρώμα στις γωνίες αντί για γκρι και απαλύνει τη σκίαση στον ήλιο.
+features.characterShading.title,Βελτιωμένος φωτισμός χαρακτήρων
+features.characterShading.note,"Προσθέτει φωτισμό ουρανού/εδάφους, διακριτικό περίγραμμα και γυαλάδα πανοπλίας σε 3D χαρακτήρες και όπλα."
+features.atmosphericFog.title,Ατμοσφαιρική ομίχλη
+features.atmosphericFog.note,Προσθέτει ζεστή ηλιακή λάμψη στη μακρινή ομίχλη και ελαφριά καταχνιά σε κοιλάδες και νερό.
+features.atmosphericFog.full,Πλήρης
+features.atmosphericFog.sun,Μόνο ηλιακή λάμψη
+features.waterCaustics.title,Καυστικές νερού
+features.waterCaustics.note,"Προβάλλει λαμπυρίζοντα μοτίβα ηλιακού φωτός σε ρηχούς βυθούς, λίμνες και υποβρύχιο έδαφος."
+features.foliageBacklight.title,Οπίσθιος φωτισμός φυλλώματος
+features.foliageBacklight.note,Αφήνει το ηλιακό φως να περνά απαλά μέσα από το γρασίδι και τα φύλλα όταν κοιτάτε προς τον ήλιο.

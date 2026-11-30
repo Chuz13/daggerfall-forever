@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Petä heidät ja hyökkää silti! (-20 Alamaailma / 
 living.holdup.kinResPeace,"Rosvot tervehtivät, pistävät aseet tuppeen ja katoavat varjoihin."
 living.holdup.kingpinResTribute,Johtaja ojentaa raskaan kunniakukkaron (+{gold} k) ja vetää joukon pois kunnioittavasti.
 living.holdup.kinResBetray,"""Petturi! Käytkö omiesi kimppuun?!"" Raivostunut joukko hyökkää! (-20 Alamaailma / Varkaiden kilta -maine)"
+features.coloredAo.title,Värillinen ympäristön varjostus
+features.coloredAo.note,Moniheijasteinen värillinen AO: säilyttää nurkkien värin harmaan sijaan ja pehmentää varjostusta auringonvalossa.
+features.characterShading.title,Parannettu hahmovalaistus
+features.characterShading.note,"Lisää 3D-hahmoille ja ensimmäisen persoonan aseille taivas/maa-valon, kevyen reunavalon ja haarniskakiillon."
+features.atmosphericFog.title,Ilmakehän sumu
+features.atmosphericFog.note,Lisää lämpimän auringonhehkun horisonttiin ja kevyttä usvaa laaksoihin ja veden lähelle.
+features.atmosphericFog.full,Täysi
+features.atmosphericFog.sun,Vain auringonhehku
+features.waterCaustics.title,Veden kaustikat
+features.waterCaustics.note,"Heijastaa välkkyviä auringonvalokuvioita mataliin jokien pohjiin, lampiin ja vedenalaiseen maastoon."
+features.foliageBacklight.title,Lehdistön vastavalo
+features.foliageBacklight.note,Antaa auringonvalon kuultaa pehmeästi ruohon ja lehtien läpi aurinkoon päin katsottaessa.

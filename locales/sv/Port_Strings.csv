@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Förråd dem och anfall ändå! (-20 Undre världen /
 living.holdup.kinResPeace,"Banditerna hälsar, sticker klingorna i skidan och smälter in i skuggorna."
 living.holdup.kingpinResTribute,Ledaren överräcker en tung tributpung (+{gold}g) och drar tillbaka gänget med respekt.
 living.holdup.kinResBetray,"""Förrädare! Vågar du vända dig mot dina egna?!"" Det rasande gänget anfaller! (-20 Undre världen / Tjuvgille Ry)"
+features.coloredAo.title,Färgad omgivningsocklusion
+features.coloredAo.note,Multi-bounce färgad AO: håller hörn färgrika i stället för grå och dämpar mörkning på solbelysta ytor.
+features.characterShading.title,Förbättrad karaktärsbelysning
+features.characterShading.note,"Ger 3D-karaktärer och förstapersonsvapen himmel/mark-trilight, diskret kantljus och rustningsglans."
+features.atmosphericFog.title,Atmosfärisk dimma
+features.atmosphericFog.note,Lägger till varmt solsken i fjärrdis och lätt dimma i låga dalar och nära vatten.
+features.atmosphericFog.full,Full
+features.atmosphericFog.sun,Endast solsken
+features.waterCaustics.title,Vattenkaustik
+features.waterCaustics.note,"Projicerar glittrande solljusmönster på grunda flodbäddar, dammar och undervattensterräng."
+features.foliageBacklight.title,Motljus i lövverk
+features.foliageBacklight.note,Låter solljus lysa mjukt genom gräs och löv när du tittar mot solen.

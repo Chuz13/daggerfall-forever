@@ -712,6 +712,58 @@ export const FEATURES = Object.freeze([
       parts: Object.freeze([Object.freeze({ key: 'enhancedLighting', label: 'Lighting' }), Object.freeze({ key: 'steadyShadows', label: 'Steady shadows' }), Object.freeze({ key: 'calmEye', label: 'Calmer eye' }), Object.freeze({ key: 'shadowDebug', label: 'Shadow debug log' })]),   // CACHE-COPY (2026-10-07): CACHE-OFF's "Shadow cache (faster, may flicker)" part is gone - the cache is on, and its blink was its copy's, a draw now (render/shadowPass.js _blitSlot)
     }),
   }),
+  Object.freeze({
+    id: 'colored-ao',
+    group: 'sight',
+    get title() { return t('features.coloredAo.title', 'Colored ambient occlusion'); },
+    get note() { return t('features.coloredAo.note', 'Multi-bounce colored ambient occlusion: keeps corners and crevices rich in color instead of flat grey, and softens darkening on sunlit surfaces and glowing windows.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'coloredAo', initial: true, online: 'player' }),
+  }),
+  Object.freeze({
+    id: 'character-shading',
+    group: 'sight',
+    get title() { return t('features.characterShading.title', 'Enhanced character lighting'); },
+    get note() { return t('features.characterShading.note', 'Adds sky/ground trilight ambient, subtle rim lighting, and armor specular highlights to 3D characters and first-person weapons.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'characterShading', initial: true, online: 'player' }),
+  }),
+  Object.freeze({
+    id: 'atmospheric-fog',
+    group: 'sight',
+    get title() { return t('features.atmosphericFog.title', 'Atmospheric fog'); },
+    get note() { return t('features.atmosphericFog.note', 'Adds warm sun glow in distant haze and gentle mist settling in low valleys and near water. Sun glow only keeps the horizon scatter without valley mist.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({
+      store: 'prefs', key: 'atmosphericFog', initial: 'full', online: 'player',
+      tiers: Object.freeze([
+        tier('full', () => t('features.atmosphericFog.full', 'Full')),
+        tier('sun', () => t('features.atmosphericFog.sun', 'Sun glow only')),
+        tier('off', OFF),
+      ]),
+    }),
+  }),
+  Object.freeze({
+    id: 'water-caustics',
+    group: 'sight',
+    get title() { return t('features.waterCaustics.title', 'Water caustics'); },
+    get note() { return t('features.waterCaustics.note', 'Projects shimmering sunlight patterns onto shallow riverbeds, ponds, and underwater terrain.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'waterCaustics', initial: true, online: 'player' }),
+  }),
+  Object.freeze({
+    id: 'foliage-backlight',
+    group: 'sight',
+    get title() { return t('features.foliageBacklight.title', 'Foliage backlighting'); },
+    get note() { return t('features.foliageBacklight.note', 'Lets sunlight shine softly through grass blades and tree foliage when looking toward the sun.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'foliageBacklight', initial: true, online: 'player' }),
+  }),
   // IIL1-T (2026-09-27, Mac: "add an alternative light on off option to test the modded lighting"): Improved Interior
   // Lighting off, on, or on with shadows - it only ever acts with its .dfmod attached (systems/improvedInteriorLighting.js);
   // "With shadows" runs its lights on the Enhanced Lighting lane, whose shadow maps the classic lane does not have.

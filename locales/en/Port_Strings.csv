@@ -11340,3 +11340,15 @@ living.holdup.kinOptAttack,Betray them and attack anyway! (-20 Underworld / Thie
 living.holdup.kinResPeace,"The brigands salute, sheathe their blades, and melt back into the shadows."
 living.holdup.kingpinResTribute,The leader hands over a heavy tribute purse (+{gold}g) and withdraws the gang with respect.
 living.holdup.kinResBetray,"""Traitor! You dare turn on your own?!"" The enraged gang attacks! (-20 Underworld / Thieves Guild Rep)"
+features.coloredAo.title,Colored ambient occlusion
+features.coloredAo.note,"Multi-bounce colored ambient occlusion: keeps corners and crevices rich in color instead of flat grey, and softens darkening on sunlit surfaces and glowing windows."
+features.characterShading.title,Enhanced character lighting
+features.characterShading.note,"Adds sky/ground trilight ambient, subtle rim lighting, and armor specular highlights to 3D characters and first-person weapons."
+features.atmosphericFog.title,Atmospheric fog
+features.atmosphericFog.note,Adds warm sun glow in distant haze and gentle mist settling in low valleys and near water. Sun glow only keeps the horizon scatter without valley mist.
+features.atmosphericFog.full,Full
+features.atmosphericFog.sun,Sun glow only
+features.waterCaustics.title,Water caustics
+features.waterCaustics.note,"Projects shimmering sunlight patterns onto shallow riverbeds, ponds, and underwater terrain."
+features.foliageBacklight.title,Foliage backlighting
+features.foliageBacklight.note,Lets sunlight shine softly through grass blades and tree foliage when looking toward the sun.

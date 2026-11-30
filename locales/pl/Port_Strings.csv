@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Zdradzić swoich i mimo to zaatakować! (-20 Rep. Pó
 living.holdup.kinResPeace,"Bandyci salutują, chowają ostrza i rozpływają się w cieniach."
 living.holdup.kingpinResTribute,Herszt wręcza ciężką sakiewkę trybutu (+{gold} zł) i z szacunkiem wycofuje bandę.
 living.holdup.kinResBetray,„Zdrajca! Na swoich podnosisz rękę?!” Wściekła banda atakuje! (-20 Rep. Półświatka / Gildii Złodziei)
+features.coloredAo.title,Kolorowa okluzja otoczenia
+features.coloredAo.note,Wielokrotne odbicie kolorowej AO: zachowuje barwę w narożnikach zamiast szarości i łagodzi przyciemnienie w słońcu.
+features.characterShading.title,Ulepszone oświetlenie postaci
+features.characterShading.note,"Dodaje postaciom 3D i broni z pierwszej osoby światło niebo/ziemia, subtelny kontur i połysk pancerza."
+features.atmosphericFog.title,Mgła atmosferyczna
+features.atmosphericFog.note,Dodaje ciepłą poświatę słoneczną w oddali oraz delikatną mgłę w dolinach i przy wodzie.
+features.atmosphericFog.full,Pełna
+features.atmosphericFog.sun,Tylko poświata słońca
+features.waterCaustics.title,Kaustyki wody
+features.waterCaustics.note,"Rzutuje migoczące wzory światła słonecznego na płytkie dna rzek, stawy i podwodny teren."
+features.foliageBacklight.title,Podświetlenie roślinności
+features.foliageBacklight.note,"Pozwala światłu słonecznemu delikatnie prześwitywać przez trawę i liście, gdy patrzysz pod słońce."

@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Zradit je a přesto zaútočit! (-20 Rep. Podsvětí 
 living.holdup.kinResPeace,"Bandité zasalutují, zasunou čepele a zmizí ve stínech."
 living.holdup.kingpinResTribute,Vůdce předá těžký měšec holdu (+{gold} zl.) a s úctou odvede bandu.
 living.holdup.kinResBetray,„Zrádce! Útočíš na vlastní?!“ Zuřící banda útočí! (-20 Rep. Podsvětí / Cechu zlodějů)
+features.coloredAo.title,Barevná okluze okolí
+features.coloredAo.note,Víceodrazová barevná AO: udržuje rohy barevné místo šedé a zmírňuje ztmavení na slunci.
+features.characterShading.title,Vylepšené osvětlení postav
+features.characterShading.note,"Přidává 3D postavám a zbraním z pohledu první osoby světlo oblohy/země, jemný obrys a odlesky zbroje."
+features.atmosphericFog.title,Atmosférická mlha
+features.atmosphericFog.note,Přidává teplou sluneční záři v dálce a jemnou mlhu v údolích a u vody.
+features.atmosphericFog.full,Plná
+features.atmosphericFog.sun,Pouze sluneční záře
+features.waterCaustics.title,Vodní kaustiky
+features.waterCaustics.note,"Promítá třpytivé sluneční vzory na mělká dna řek, rybníky a podvodní terén."
+features.foliageBacklight.title,Prosvícení listoví
+features.foliageBacklight.note,Nechává sluneční světlo jemně prosvítat trávou a listím při pohledu ke slunci.

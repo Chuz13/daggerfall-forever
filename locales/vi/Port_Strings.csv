@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Phản bội và vẫn tấn công! (-20 Danh tiếng
 living.holdup.kinResPeace,"Lũ cướp chào kính, tra kiếm vào vỏ rồi tan vào bóng tối."
 living.holdup.kingpinResTribute,Thủ lĩnh dâng túi lễ vật nặng (+{gold}v) và kính cẩn rút cả băng đi.
 living.holdup.kinResBetray,"""Kẻ phản bội! Ngươi dám đánh người nhà à?!"" Cả băng phẫn nộ lao vào! (-20 Danh tiếng Ngầm / Hội Trộm)"
+features.coloredAo.title,Che khuất môi trường có màu
+features.coloredAo.note,AO đa phản xạ có màu: giữ góc cạnh giàu màu sắc thay vì xám xịt và làm dịu độ tối trên bề mặt có nắng.
+features.characterShading.title,Chiếu sáng nhân vật nâng cao
+features.characterShading.note,"Thêm ánh sáng trời/đất trilight, viền sáng nhẹ và độ bóng giáp cho nhân vật 3D và vũ khí góc nhìn thứ nhất."
+features.atmosphericFog.title,Sương mù khí quyển
+features.atmosphericFog.note,"Thêm ánh nắng ấm trong màn sương xa và sương mỏng ở thung lũng thấp, gần mặt nước."
+features.atmosphericFog.full,Đầy đủ
+features.atmosphericFog.sun,Chỉ ánh nắng xa
+features.waterCaustics.title,Tán xạ đáy nước
+features.waterCaustics.note,"Chiếu hoa văn ánh nắng lấp lánh lên lòng sông nông, ao hồ và địa hình dưới nước."
+features.foliageBacklight.title,Ánh sáng xuyên tán lá
+features.foliageBacklight.note,Giúp ánh nắng xuyên nhẹ qua cỏ và tán lá khi bạn nhìn về phía mặt trời.

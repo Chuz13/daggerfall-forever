@@ -69,7 +69,7 @@ import {
 } from '../combat/blood/bloodArt.js'; // BLOOD3: the film's own law, beside the tints it already owns
 import { isEnhanced } from '../systems/uiSkin.js';
 import { SHADOW_GLSL, shadowCacheOn } from './shadowPass.js'; // EL2: the receiver block - the sun map on the sun term, the cube map on its lantern; SC1: the cache's door
-import { FOG_GLSL as EL_FOG_GLSL } from './fogGlsl.js'; // AUDIT 68 S17-fog-glsl-dup: the fog law's one home, the classic lane's too (the lane's five interpolate it by this name)
+import { FOG_GLSL as EL_FOG_GLSL, CAUSTICS_GLSL } from './fogGlsl.js'; // AUDIT 68 S17-fog-glsl-dup: the fog law's one home, the classic lane's too (the lane's five interpolate it by this name)
 import { COLUMN_GLSL } from './columnGlsl.js'; // DW-F: the water column's share, the lane's flats too
 import {
   AIR_ADAPT_GLSL,
@@ -214,6 +214,29 @@ export const EL_FLAME_COLOR = Object.freeze([1.0, 0.72, 0.42]);
  *  the kill door. */
 export function enhancedLightingOn(search = globalThis.location?.search ?? '') {
   return isEnhanced() && !!getPref('enhancedLighting') && pageParam('lighting', search) !== 'classic'; // PERF-URL
+}
+
+/** STAGE1: Multi-bounce colored GTAO (`?coloredao=off` kill-door). */
+export function coloredAoOn(search = globalThis.location?.search ?? '') {
+  return isEnhanced(search) && !!getPref('coloredAo') && pageParam('coloredao', search) !== 'off';
+}
+
+/** STAGE1: Enhanced 3D character shading (`?charshade=off` kill-door). */
+export function characterShadingOn(search = globalThis.location?.search ?? '') {
+  return isEnhanced(search) && !!getPref('characterShading') && pageParam('charshade', search) !== 'off';
+}
+
+/** STAGE1: Atmospheric sun-glow + height fog (`?atmofog=off|sun|full` kill-door). */
+export function atmosphericFogMode(search = globalThis.location?.search ?? '') {
+  if (!isEnhanced(search)) return 'off';
+  const door = pageParam('atmofog', search);
+  const v = door === 'full' || door === 'sun' || door === 'off' ? door : getPref('atmosphericFog');
+  return v === 'sun' || v === 'off' ? v : 'full';
+}
+
+/** STAGE1: Foliage backlighting SSS (`?foliagebacklight=off` kill-door). */
+export function foliageBacklightOn(search = globalThis.location?.search ?? '') {
+  return isEnhanced(search) && !!getPref('foliageBacklight') && pageParam('foliagebacklight', search) !== 'off';
 }
 
 /** The exposure a page asks for: `?exposure=1.2` for tuning; EL_EXPOSURE
@@ -576,6 +599,7 @@ vec3 elFinish(vec3 lit, vec3 wp) {
   // bit for bit the fog colour (the sky's horizon). The fog colour is used as the host sends it, so no fragment
   // decodes it (PERF-FOG's decoded uniform is gone with the need for it).
   vec3 col = mix(uFogColor, elEncode(tm), fogFactorAt(wp));
+  if (uSunFogDir.w > 0.0) col = clamp(col + atmoFogDelta(wp, uFogColor) * (1.0 - fogFactorAt(wp)), 0.0, 1.0);
   // HQ1's lantern glow in the fog is light the medium ADDS, not a surface the fog covers: added in linear on top.
   // No lantern in reach answers exactly black, and then the frame pays nothing for it.
   // LA-COST4: ...and with no glow asked for (uELScatter 0: the fog off, or a WORLD frame the air pass glows for -
@@ -635,6 +659,7 @@ ${EL_GLSL}
 ${SHADOW_GLSL}
 ${AIR_CONTACT_GLSL}
 ${EL_FOG_GLSL}
+${CAUSTICS_GLSL}
 ${realWindowsGlsl('elDecode(c)')}
 ${EL_POINT_LIT_GLSL}
 ${DISSOLVE_GLSL}
@@ -678,6 +703,13 @@ ${RW_MAIN_GLASS}
   vec3 lit = albedo * (ambient + uSunColor * (uSunScale * diff) + uMoonColor * (uMoonScale * mdiff)
     + uLight3Color * (uLight3Scale * l3diff) + elPointLitWet(vWorldPos, n, wetG, wetGlint) + elIndirectLit(vWorldPos, n));
   lit += wetGlint + wetSunGlint(n, wetV, diff / max(ndl, 1e-4), wetG);
+  if (uDwFog[0].x > 0.5 && uCausticTime > 0.0 && uSunScale > 0.0 && n.y > 0.05) {
+    float subDepth = uDwFog[0].y - vWorldPos.y;
+    if (subDepth > 0.05) {
+      float c = waterCausticAt(vWorldPos.xz, uCausticTime, vec2(0.7, 0.7)) * max(n.y, 0.0) * smoothstep(0.05, 0.5, subDepth) * exp(-subDepth * 0.14) * exp(-distance(uCamPos, vWorldPos) * 0.045) * uSunScale * cloudShadowAt(vWorldPos);
+      lit += albedo * uSunColor * (c * 0.75);
+    }
+  }
 ${RW_MAIN_ROOM}
   outColor = vec4(elFinish(lit + emission, vWorldPos), meshAlphaOf(tex.a));   // POI-2: alpha 1 but in a translucent draw (render/meshAlpha.js)
   outColor.rgb = wetSky(outColor.rgb, n, wetV, wetG * max(n.y, 0.0));   // WET1: the sky on a wet roof
@@ -730,6 +762,8 @@ uniform int uFogMode;
 uniform float uFogDensity;
 uniform vec2 uFogRange;
 uniform vec3 uCamPos;
+uniform vec3 uLightDir;         // STAGE1: foliage backlighting sun direction
+uniform float uFoliageBacklight; // STAGE1: 1 on flora batches/3D trees when enabled
 ${CLOUD_SHADOW_GLSL}
 ${EL_GLSL}
 ${SHADOW_GLSL}
@@ -781,6 +815,14 @@ ${LPT_FS_TEXEL}  if (tex.a < ((uSpectral == 1 || uConceal.x > 0.0) ? 0.1 : 0.5))
   // vertex shader (EL_BB_VS_EXT) reads it at that same point, with the same
   // function, at each corner - the four agree - and hands it here flat.
   vec3 sunLit = dot(uBBSun, uBBSun) > 0.0 ? uBBSun * cloudShadowAt(vBBWorld) * vBBSunVis : vec3(0.0);
+  if (uFoliageBacklight > 0.5 && dot(uBBSun, uBBSun) > 0.0) {
+    vec3 ray = vBBWorld - uCamPos;
+    float rl = length(ray);
+    if (rl > 1e-4) {
+      float bk = max(dot(ray / rl, uLightDir), 0.0);
+      sunLit += uBBSun * (vec3(0.92, 1.15, 0.42) * (0.65 * bk * bk * bk * cloudShadowAt(vBBWorld) * vBBSunVis));
+    }
+  }
   vec3 lit = albedo * (uTint + sunLit + elPointFlat(vBBWorld, base, vBBSunVis) + elIndirectFlat(vBBWorld)) + emission;
   float undyed = dot(lit, vec3(0.2126, 0.7152, 0.0722));   // VEIN-HUE: the lit flat's brightness, in the lane's linear light
   lit *= elDecode(uBatchTint);   // ARENA5: the batch's wash after both maps (the classic lane's law, in the lane's linear light - white is white)
@@ -1064,6 +1106,7 @@ ${EL_GLSL}
 ${SHADOW_GLSL}
 ${AIR_CONTACT_GLSL}
 ${EL_FOG_GLSL}
+${CAUSTICS_GLSL}
 ${EL_POINT_LIT_TERRAIN_GLSL}
 ${ecotoneGlsl('elDecode')}
 ${snowCoverGlsl('elDecode')}
@@ -1162,6 +1205,13 @@ void main() {
   // puddle gate: without it every ground pixel marched every lit pane (same TDR class as ungated SSR)
   if (pudGlint > 0.0) lit += winGlint(vWorldPos, n, wetV, elWetPow, soilScatter)
     * (${glslFloat(PUDDLE_WIN_GLINT)} * pudGlint * soilK);
+  if (uDwFog[0].x > 0.5 && uCausticTime > 0.0 && uSunScale > 0.0 && n.y > 0.05) {
+    float subDepth = uDwFog[0].y - vWorldPos.y;
+    if (subDepth > 0.05) {
+      float c = waterCausticAt(vWorldPos.xz, uCausticTime, vec2(0.7, 0.7)) * max(n.y, 0.0) * smoothstep(0.05, 0.5, subDepth) * exp(-subDepth * 0.14) * exp(-distance(uCamPos, vWorldPos) * 0.045) * uSunScale * cloudShadowAt(vWorldPos);
+      lit += tex * uSunColor * (c * 0.75);
+    }
+  }
   outColor = vec4(elFinish(lit, vWorldPos), 1.0);
   outColor.rgb = wetSky(outColor.rgb, n, wetV, wetG * 0.35);   // WET1f: wetG is already puddle×road
 }`;
@@ -1180,6 +1230,10 @@ uniform float uUseTex;
 uniform float uAlphaCut;
 uniform vec3 uLightDir;
 uniform vec3 uAmbient;
+uniform vec3 uAmbientSky;     // STAGE1: Trilight ambient on 3D characters
+uniform vec3 uAmbientGround;
+uniform float uTrilight;
+uniform float uCharShade;     // STAGE1: 1 = enhanced character shading (trilight + rim + dry spec)
 uniform float uSunScale;
 uniform vec3 uSunColor;
 uniform vec3 uMoonDir;
@@ -1222,8 +1276,23 @@ void main() {
   float ndl = max(dot(n, uLightDir), 0.0);
   float diff = (uSunScale > 0.0 && ndl > 0.0) ? ndl * cloudShadowAt(vWorldPos) * sunShadowAt(vWorldPos, n) : 0.0;   // EL2: the sun map
   float mdiff = max(dot(n, uMoonDir), 0.0);
+  vec3 trilightLift = (uCharShade > 0.5 && uTrilight > 0.5)
+    ? ((n.y >= 0.0 ? mix(uAmbient, uAmbientSky, n.y) : mix(uAmbient, uAmbientGround, -n.y)) - uAmbient)
+    : vec3(0.0);
   vec3 lit = albedo * (uAmbient + uSunColor * (uSunScale * diff) + uMoonColor * (uMoonScale * mdiff)
-    + elPointLit(vWorldPos, n) + elIndirectLit(vWorldPos, n));   // EL3
+    + trilightLift + elPointLit(vWorldPos, n) + elIndirectLit(vWorldPos, n));   // EL3
+  if (uCharShade > 0.5) {
+    vec3 V = normalize(uCamPos - vWorldPos);
+    float fres = pow(1.0 - clamp(dot(n, V), 0.0, 1.0), 3.0);
+    vec3 skyTint = uTrilight > 0.5 ? uAmbientSky : uAmbient;
+    lit += albedo * skyTint * (fres * (0.22 + 0.38 * clamp(uSunScale, 0.0, 1.0)) * smoothstep(-0.2, 0.7, n.y));
+    if (diff > 0.0) {
+      vec3 H = normalize(uLightDir + V);
+      float lum = dot(albedo, vec3(0.2126, 0.7152, 0.0722));
+      float spec = pow(max(dot(n, H), 0.0), 28.0) * mix(0.05, 0.24, smoothstep(0.08, 0.45, lum));
+      lit += uSunColor * (uSunScale * (diff / max(ndl, 1e-4)) * spec);
+    }
+  }
   outColor = vec4(elFinish(lit, vWorldPos), 1.0);
 }`;
 
@@ -1252,6 +1321,8 @@ uniform float uFogEnd;
 uniform float uRimStart;
 uniform float uRimEnd;
 uniform float uHazeHold;
+uniform vec4 uSunFogDir;      // STAGE1: xyz unit dir toward sun, w glow strength
+uniform vec3 uSunFogColor;    // STAGE1: display-space warm sun scatter colour
 uniform vec3 uSeaAmbient;     // AUDIT FAR-SEA1 L1: the frame's light as the host gave it - the water surface's own space
 uniform vec3 uSeaSunColor;
 uniform vec3 uSeaMoonColor;
@@ -1277,7 +1348,14 @@ void main() {
   if (sea > 0.0) shown = mix(shown, ringSea(uSeaAmbient, uSeaSunColor, uSeaMoonColor, sun), sea);
   // EL-DISTANCE: the ring fades into the fog in DISPLAY space, as elFinish and the classic ring do - mixed in linear
   // it reached the fog colour long before the streamed ground beside it (FAR-SEA1: the horizon's one law)
-  vec3 col = mix(shown, uFogColor, ringHaze(horizonHazeOf(uFogLaw, vDist, uFogStart, uFogEnd, uRimStart, uRimEnd, summitHold(uHazeHold, vDist))));   // BANTHA1: and the jungle's haze; AUDIT FB1031 L2: a weather's own factor
+  float rh = ringHaze(horizonHazeOf(uFogLaw, vDist, uFogStart, uFogEnd, uRimStart, uRimEnd, summitHold(uHazeHold, vDist)));
+  vec3 col = mix(shown, uFogColor, rh);   // BANTHA1: and the jungle's haze; AUDIT FB1031 L2: a weather's own factor
+  if (uSunFogDir.w > 0.0) {
+    vec3 rdir = normalize(vWorld - uEye);
+    float s = max(dot(rdir, uSunFogDir.xyz), 0.0);
+    float s2 = s * s; float s4 = s2 * s2;
+    col = clamp(col + (uSunFogColor - uFogColor) * (s4 * s4 * uSunFogDir.w * rh), 0.0, 1.0);
+  }
   outColor = vec4(col + (bayer4(gl_FragCoord.xy) - ${BAYER_MEAN}) / 255.0, 1.0);   // EL6: the ring's sky gradient, dithered at the byte
 }`;
 

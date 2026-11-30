@@ -58,6 +58,8 @@ export const CATEGORIES = Object.freeze([
     ]),
     sec('light', 'Lighting & brightness', [
       'feat:enhanced-lighting',
+      'feat:colored-ao',
+      'feat:character-shading',
       'feat:modded-lighting',
       'feat:first-person-lighting',
       'Enhancements/DungeonAmbientLightScale',
@@ -69,8 +71,10 @@ export const CATEGORIES = Object.freeze([
     ]),
     sec('sky', 'Sky, water & weather', [
       'feat:enhanced-environments',
+      'feat:atmospheric-fog',
       'feat:enhanced-water',
       'feat:water-quality',
+      'feat:water-caustics',
       'feat:wet-world',
       'feat:armory-others',
       'feat:killfx-others',
@@ -79,6 +83,7 @@ export const CATEGORIES = Object.freeze([
     ]),
     sec('plants', 'Plants, wind & wildlife', [
       'feat:grass',
+      'feat:foliage-backlight',
       'feat:wind',
       'feat:mod-windfall',
       'feat:wildlife',

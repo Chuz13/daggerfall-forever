@@ -697,15 +697,29 @@ uniform vec2 uCanvas;
 uniform vec4 uGrade;     // bloom gain, shaft gain, vignette, contrast
 uniform sampler2D uAO;   // EL6: the occlusion off the frame's own depth
 uniform float uAOMix;
+uniform float uAOColor;   // STAGE1: multi-bounce colored GTAO
 uniform sampler2D uVol;  // VOL1: the lanterns' glow, tonemapped, through their shadows
 ${CODEC_GLSL}
 ${BAYER_GLSL}
 out vec4 outColor;
+vec3 multiBounceAO(float ao, vec3 albedo) {
+  vec3 a = 2.0404 * albedo - 0.3324;
+  vec3 b = -4.7951 * albedo + 0.6417;
+  vec3 cc = 2.7552 * albedo + 0.6903;
+  return max(vec3(ao), ((ao * a + b) * ao + cc) * ao);
+}
 void main() {
   vec3 c = airDecode(texture(uFrame, vUV).rgb);
   vec2 wuv = (vUV * uCanvas - uRect.xy) / uRect.zw;
   if (wuv.x >= 0.0 && wuv.x <= 1.0 && wuv.y >= 0.0 && wuv.y <= 1.0) {
-    c *= mix(1.0, texture(uAO, wuv).r, uAOMix);   // EL6: the crevice loses its light here, once, whole
+    float aoRaw = texture(uAO, wuv).r;
+    if (uAOColor > 0.5 && uAOMix > 0.0) {
+      float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+      float aoW = uAOMix * mix(1.0, 0.35, smoothstep(0.35, 1.1, lum));
+      c *= mix(vec3(1.0), multiBounceAO(aoRaw, clamp(c, vec3(0.0), vec3(1.0))), aoW);
+    } else {
+      c *= mix(1.0, aoRaw, uAOMix);   // EL6: the crevice loses its light here, once, whole
+    }
     c += texture(uBloom, wuv).rgb * uGrade.x${shafts ? ' + texture(uShaft, wuv).rgb * uGrade.y' : ''};
 ${glow ? '    c += airDecode(texture(uVol, wuv).rgb);   // VOL1: what elFinish added per fragment, once per pixel and shadowed\n' : ''}    float r = length((wuv - 0.5) * 2.0);
     c *= 1.0 - uGrade.z * smoothstep(0.55, 1.35, r);
@@ -1424,6 +1438,7 @@ export class AirPass {
             'uGrade',
             'uAO',
             'uAOMix',
+            'uAOColor',
             'uVol',
           ]),
         ),
@@ -1552,6 +1567,7 @@ export class AirPass {
     // alternate inside one presented frame; each keeps its own image rather than reallocating the other's
     this._frames = { canvas: null, retro: null };
     this.resolveTo = null; // RETRO1: { fbo, w, h } - where the resolve writes instead of the canvas (the retro image)
+    this.coloredAo = false; // STAGE1: enabled by renderer when coloredAoOn() is true
     this.lum = null;
     this.adapt = null; // [a, b], this.adaptIndex the current
     this.adaptIndex = 0;
@@ -2534,6 +2550,7 @@ export class AirPass {
     gl.bindTexture(gl.TEXTURE_2D, T.volOut.tex);
     gl.uniform1i(PR.uVol, 4); // VOL1: the blurred, tonemapped glow
     gl.uniform1f(PR.uAOMix, prepared ? AIR_AO_RESOLVE : 0);
+    if (PR.uAOColor) gl.uniform1f(PR.uAOColor, prepared && this.coloredAo ? 1 : 0);
     gl.activeTexture(gl.TEXTURE0);
     gl.uniform4fv(PR.uRect, rect);
     gl.uniform2fv(PR.uCanvas, this.canvas);

@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Sie verraten und trotzdem angreifen! (-20 Unterwelt /
 living.holdup.kinResPeace,"Die Banditen salutieren, stecken die Klingen weg und verschwinden in den Schatten."
 living.holdup.kingpinResTribute,Der Anführer überreicht einen schweren Tributbeutel (+{gold}G) und zieht sich respektvoll zurück.
 living.holdup.kinResBetray,„Verräter! Ihr greift Eure eigenen Leute an?!“ Die wütende Bande greift an! (-20 Unterwelt / Diebesgilde-Ruf)
+features.coloredAo.title,Farbige Umgebungsverdeckung
+features.coloredAo.note,Mehrfach-reflektierte farbige AO: hält Ecken und Spalten farbig statt grau und mildert Abdunklung auf sonnigen Flächen.
+features.characterShading.title,Verbesserte Charakterbeleuchtung
+features.characterShading.note,"Fügt 3D-Charakteren und Ego-Waffen Himmel/Boden-Trilight, dezentes Randlicht und Rüstungsglanz hinzu."
+features.atmosphericFog.title,Atmosphärischer Nebel
+features.atmosphericFog.note,Fügt warmes Sonnenleuchten im fernen Dunst und leichten Talnebel nahe Wasser hinzu. Nur Sonnenleuchten lässt den Talnebel weg.
+features.atmosphericFog.full,Voll
+features.atmosphericFog.sun,Nur Sonnenleuchten
+features.waterCaustics.title,Wasser-Kaustiken
+features.waterCaustics.note,"Projiziert schimmernde Sonnenlicht-Muster auf seichte Flussbetten, Teiche und Unterwasser-Gelände."
+features.foliageBacklight.title,Blattwerk-Gegenlicht
+features.foliageBacklight.note,"Lässt Sonnenlicht weich durch Grashalme und Laub scheinen, wenn man Richtung Sonne blickt."

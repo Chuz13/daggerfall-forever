@@ -5217,6 +5217,49 @@ registerCommand(
   },
 );
 
+function handleGfxCommand(args = []) {
+  const tok = String(args[0] ?? 'status').toLowerCase();
+  const arg = String(args[1] ?? '').toLowerCase();
+  const statusLine = () =>
+    `Stage1 GFX | coloredAo=${getPref('coloredAo') ? 'on' : 'off'} | characterShading=${getPref('characterShading') ? 'on' : 'off'} | atmosphericFog=${getPref('atmosphericFog')} | waterCaustics=${getPref('waterCaustics') ? 'on' : 'off'} | foliageBacklight=${getPref('foliageBacklight') ? 'on' : 'off'} | (EL=${getPref('enhancedLighting') ? 'on' : 'off'}, Water=${getPref('enhancedWater') ? 'on' : 'off'}, Env=${String(getPref('enhancedEnvironments'))})`;
+  if (!tok || tok === 'status') return statusLine();
+  const boolSet = (key, label) => {
+    const cur = !!getPref(key);
+    const next = arg === 'on' || arg === '1' || arg === 'true' ? true : arg === 'off' || arg === '0' || arg === 'false' ? false : !cur;
+    setPref(key, next);
+    return `${label}: ${next ? 'ON' : 'OFF'}`;
+  };
+  if (tok === 'ao' || tok === 'coloredao') return boolSet('coloredAo', 'coloredAo');
+  if (tok === 'char' || tok === 'charactershading') return boolSet('characterShading', 'characterShading');
+  if (tok === 'caustics' || tok === 'watercaustics') return boolSet('waterCaustics', 'waterCaustics');
+  if (tok === 'foliage' || tok === 'backlight' || tok === 'foliagebacklight') return boolSet('foliageBacklight', 'foliageBacklight');
+  if (tok === 'fog' || tok === 'atmosphericfog') {
+    const cur = String(getPref('atmosphericFog') ?? 'full');
+    const order = ['full', 'sun', 'off'];
+    const next = order.includes(arg) ? arg : order[(order.indexOf(cur) + 1) % order.length];
+    setPref('atmosphericFog', next);
+    return `atmosphericFog: ${next}`;
+  }
+  if (tok === 'all') {
+    const on = arg !== 'off' && arg !== '0' && arg !== 'false';
+    setPref('coloredAo', on);
+    setPref('characterShading', on);
+    setPref('atmosphericFog', on ? 'full' : 'off');
+    setPref('waterCaustics', on);
+    setPref('foliageBacklight', on);
+    return `Stage1 GFX all -> ${on ? 'ON' : 'OFF'}\n${statusLine()}`;
+  }
+  return 'Usage: gfx [status | ao [on|off] | char [on|off] | fog [full|sun|off] | caustics [on|off] | foliage [on|off] | all <on|off>]';
+}
+
+registerCommand(
+  'gfx',
+  'Toggle Stage 1 visual upgrades live: gfx [status|ao|char|fog|caustics|foliage|all]',
+  'gfx [status | ao [on|off] | char [on|off] | fog [full|sun|off] | caustics [on|off] | foliage [on|off] | all <on|off>]',
+  handleGfxCommand,
+);
+registerCommand('visuals', 'Alias for gfx', 'visuals [args...]', handleGfxCommand);
+
 /** THE PORT'S DOOR (the departure above). ConsoleUI.ToggleConsole
  *  refuses to open at all when `LypyL_GameConsole` is off (:51-53), so
  *  the seam answers the same way rather than running the command. */

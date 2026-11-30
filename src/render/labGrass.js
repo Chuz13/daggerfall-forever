@@ -35,7 +35,7 @@ import { FOG_GLSL } from './fogGlsl.js';   // AUDIT 68 S17-fog-glsl-dup: fogFact
 import { CLOUD_SHADOW_GLSL } from './cloudShadow.js';   // GRASS-LIT: the deck's shadow, the reader the terrain takes
 import { SHADOW_GLSL, SHADOW_SUN_UNIT, SHADOW_POINT_UNIT, SHADOW_LO_UNIT, SHADOW_POINT_CASTERS, SHADOW_CASTER_TABLE } from './shadowPass.js';   // GRASS-LIT: the sun map, the receiver the terrain takes
 import { AIR_ADAPT_GLSL } from './airPass.js';   // GRASS-LIT: the eye's adaptation, as every lane program exposes by it
-import { EL_CODEC_GLSL, EL_TONEMAP_GLSL, EL_ATTEN_GLSL, EL_MAX_LIGHTS, elDecode, elEncode, elTonemapRGB, elAttenuation, EL_EXPOSURE } from './enhancedLighting.js';   // GRASS-LIT: the lane's codec and curve, and their JS twins for grassLit; GRASS-LIT2: and its lantern falloff
+import { EL_CODEC_GLSL, EL_TONEMAP_GLSL, EL_ATTEN_GLSL, EL_MAX_LIGHTS, elDecode, elEncode, elTonemapRGB, elAttenuation, EL_EXPOSURE, foliageBacklightOn } from './enhancedLighting.js';   // GRASS-LIT: the lane's codec and curve, and their JS twins for grassLit; GRASS-LIT2: and its lantern falloff; STAGE1: foliageBacklightOn
 
 /**
  * GRASS2: THE DEPARTURES FROM THE LAB, AS DATA.
@@ -913,13 +913,47 @@ export const GRASSMEADOW_FS_EDITS = Object.freeze([
   }),
 ]);
 
+/** STAGE1: Foliage backlighting (SSS) on grass blades, applied after meadow edits so LAB_GRASS_* pins stay intact. */
+export const GRASSBACKLIGHT_VS_EDITS = Object.freeze([
+  Object.freeze({
+    why: 'STAGE1: uBacklight switch and vBacklight varying',
+    from: 'flat out vec3 vPoint;                   // GRASS-LIT2: the lanterns at the root - one value a triangle, as the sun\n',
+    to: 'flat out vec3 vPoint;                   // GRASS-LIT2: the lanterns at the root - one value a triangle, as the sun\n'
+      + 'uniform float uBacklight;             // STAGE1: 1 = foliage backlighting on\n'
+      + 'out float vBacklight;                 // STAGE1: forward-scatter sun transmission\n',
+  }),
+  Object.freeze({
+    why: 'STAGE1: compute forward-scatter SSS factor per vertex',
+    from: `  vFar = smoothstep(uRange * ${GRASS_FAR_BLEND[0]}, uRange * ${GRASS_FAR_BLEND[1]}, d);\n`,
+    to: `  vFar = smoothstep(uRange * ${GRASS_FAR_BLEND[0]}, uRange * ${GRASS_FAR_BLEND[1]}, d);\n`
+      + '  vec3 bSun = normalize(uSunDir);\n'
+      + '  vec3 bRay = rootW - uEye; float bRl = length(bRay);\n'
+      + '  float bDot = bRl > 1e-4 ? max(dot(bRay / bRl, bSun), 0.0) : 0.0;\n'
+      + '  float bElev = smoothstep(-0.02, 0.32, bSun.y) * (1.0 - 0.5 * smoothstep(0.32, 0.85, bSun.y));\n'
+      + '  vBacklight = uBacklight * (bDot * bDot * bDot) * bElev;\n',
+  }),
+]);
+export const GRASSBACKLIGHT_FS_EDITS = Object.freeze([
+  Object.freeze({
+    why: 'STAGE1: declare vBacklight in fragment shader',
+    from: 'flat in vec3 vPoint;   // GRASS-LIT2: the lanterns at the root\n',
+    to: 'flat in vec3 vPoint;   // GRASS-LIT2: the lanterns at the root\n'
+      + 'in float vBacklight;   // STAGE1: forward-scatter SSS\n',
+  }),
+  Object.freeze({
+    why: 'STAGE1: add transmitted sunlight into grass lighting before tonemap',
+    from: `  vec3 light = uAmb * (${GRASS_SWARD} + ${(1 - GRASS_SWARD).toFixed(2)}*t) + uSunCol * (uSunScale * vLam * vSun) + uMoonCol * (uMoonScale * vMoonLam) + vNear + vPoint;`,
+    to: `  vec3 light = uAmb * (${GRASS_SWARD} + ${(1 - GRASS_SWARD).toFixed(2)}*t) + uSunCol * (uSunScale * (vec3(vLam) + vec3(0.95, 1.15, 0.42) * (0.55 * vBacklight * (0.25 + 0.75 * t))) * vSun) + uMoonCol * (uMoonScale * vMoonLam) + vNear + vPoint;`,
+  }),
+]);
+
 /** what the game compiles: the lab's stages under the pixel style's edits, then the fog's (DISC20-A), then the
- *  ground's colour and light (GRASS-LIT), then the meadow's (MEADOW1) */
-export const GAME_GRASS_VS = applyGrassEdits(applyGrassEdits(applyGrassEdits(applyGrassEdits(LAB_GRASS_VS, GRASSPX_VS_EDITS), GRASSFOG_VS_EDITS), GRASSLIT_VS_EDITS), GRASSMEADOW_VS_EDITS);
-export const GAME_GRASS_FS = applyGrassEdits(applyGrassEdits(applyGrassEdits(applyGrassEdits(LAB_GRASS_FS, GRASSPX_FS_EDITS), GRASSFOG_FS_EDITS), GRASSLIT_FS_EDITS), GRASSMEADOW_FS_EDITS);
+ *  ground's colour and light (GRASS-LIT), then the meadow's (MEADOW1), then Stage 1 backlighting */
+export const GAME_GRASS_VS = applyGrassEdits(applyGrassEdits(applyGrassEdits(applyGrassEdits(applyGrassEdits(LAB_GRASS_VS, GRASSPX_VS_EDITS), GRASSFOG_VS_EDITS), GRASSLIT_VS_EDITS), GRASSMEADOW_VS_EDITS), GRASSBACKLIGHT_VS_EDITS);
+export const GAME_GRASS_FS = applyGrassEdits(applyGrassEdits(applyGrassEdits(applyGrassEdits(applyGrassEdits(LAB_GRASS_FS, GRASSPX_FS_EDITS), GRASSFOG_FS_EDITS), GRASSLIT_FS_EDITS), GRASSMEADOW_FS_EDITS), GRASSBACKLIGHT_FS_EDITS);
 /** BANTHA2: the stages a sprite set's renderer compiles - the game's, with the set's vertex edits in the meadow's place */
 export const grassStagesOf = (art) => (art === MEADOW_ART ? { vs: GAME_GRASS_VS, fs: GAME_GRASS_FS }
-  : { vs: applyGrassEdits(applyGrassEdits(applyGrassEdits(applyGrassEdits(LAB_GRASS_VS, GRASSPX_VS_EDITS), GRASSFOG_VS_EDITS), GRASSLIT_VS_EDITS), meadowVsEdits(art)), fs: GAME_GRASS_FS });
+  : { vs: applyGrassEdits(applyGrassEdits(applyGrassEdits(applyGrassEdits(applyGrassEdits(LAB_GRASS_VS, GRASSPX_VS_EDITS), GRASSFOG_VS_EDITS), GRASSLIT_VS_EDITS), meadowVsEdits(art)), GRASSBACKLIGHT_VS_EDITS), fs: GAME_GRASS_FS });
 
 /**
  * GRASS-LIT: THE FRAGMENT'S COLOUR IN JS, term for term (the smooth style, at a blade's height `t`, no patch tint,
@@ -2001,7 +2035,7 @@ export class LabGrassRenderer {
       'uArt', 'uArtGround', 'uArtHue',   // MEADOW1: the meadow's switch and the ground its art was drawn for; BANTHA2: the share of its hue it takes
       'uFogColor', 'uFogMode', 'uFogDensity', 'uFogRange', 'uCamPos', 'uDwFog', 'uJungleHaze',   // DISC20-A: the terrain's fog; DW-C: and the sea's; BANTHA1: and the jungle's haze
       'uLane', 'uELExposure', 'uAdapt', 'uIndirect', 'uIndirectColor', 'uCloudShadowMap', 'uCloudShadowRect', 'uGrassTone',   // GRASS-LIT: the lane, the eye, the player's light, the deck
-      'uPointCount', 'uPointLights', 'uPointColors', 'uPointIdx']) this.u[n] = gl.getUniformLocation(prog, n);   // GRASS-LIT2: the lanterns; AUDIT A1: a cell's
+      'uPointCount', 'uPointLights', 'uPointColors', 'uPointIdx', 'uBacklight']) this.u[n] = gl.getUniformLocation(prog, n);   // GRASS-LIT2: the lanterns; AUDIT A1: a cell's; STAGE1: backlight
     // GRASS-LIT: the sun map's block, by the names ShadowPass.upload binds (the receiver the terrain takes)
     const ul = (n) => gl.getUniformLocation(prog, n);
     this.shadowLoc = {
@@ -2377,6 +2411,7 @@ export class LabGrassRenderer {
     gl.uniform3fv(u.uSunCol, c3(light.sunCol, this._dec.sun));
     gl.uniform1f(u.uDim, light.dim ?? 1);
     gl.uniform1f(u.uLane, lane ? 1 : 0);
+    if (u.uBacklight) gl.uniform1f(u.uBacklight, lane && foliageBacklightOn() ? 1 : 0);
     gl.uniform3fv(u.uGrassTone, lane ? this.tones : this.tonesClassic);   // GRASS-LIT2: each lane its own
     gl.uniform3fv(u.uArtGround, lane ? this.artGround : this.artGroundClassic);   // MEADOW1: and the meadow's art its own ground
     gl.uniform1f(u.uArtHue, this.art.hue);   // BANTHA2: its set's share of the ground's hue

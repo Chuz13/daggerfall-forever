@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Trădează-i și atacă oricum! (-20 Rep. Interlopă 
 living.holdup.kinResPeace,"Bandiții salută, își bagă lamele în teacă și se topesc în umbre."
 living.holdup.kingpinResTribute,Liderul înmânează o pungă grea de tribut (+{gold} aur) și retrage banda cu respect.
 living.holdup.kinResBetray,„Trădătorule! Îndrăznești să-ți lovești propriii oameni?!” Banda furioasă atacă! (-20 Rep. Interlopă / Ghilda Hoților)
+features.coloredAo.title,Ocluzie ambientală colorată
+features.coloredAo.note,AO colorată cu reflexii multiple: păstrează colțurile bogate în culoare în loc de gri și atenuează întunecarea la soare.
+features.characterShading.title,Iluminare îmbunătățită a personajelor
+features.characterShading.note,"Adaugă lumină cer/sol, contur subtil și reflexii pe armură personajelor 3D și armelor la persoana întâi."
+features.atmosphericFog.title,Ceață atmosferică
+features.atmosphericFog.note,Adaugă strălucire caldă a soarelui în depărtare și ceață ușoară în văi și lângă apă.
+features.atmosphericFog.full,Completă
+features.atmosphericFog.sun,Doar strălucire solară
+features.waterCaustics.title,Caustici ale apei
+features.waterCaustics.note,"Proiectează reflexii solare sclipitoare pe albiile puțin adânci, iazuri și terenul subacvatic."
+features.foliageBacklight.title,Lumină prin frunziș
+features.foliageBacklight.note,Lasă lumina soarelui să pătrundă ușor prin iarbă și frunziș când privești spre soare.

@@ -38,7 +38,8 @@ import { PUDDLE_RECORDS } from '../world/puddleMask.js'; // WATER-PUDDLE: the re
 import { WIND_ROW_CALM, WIND_ROW_SPAN } from '../systems/wind/wind.js';
 import { getPref } from '../systems/uiPrefs.js'; // FT6: the switch, read here alone
 import { isEnhanced } from '../systems/uiSkin.js';
-import { FOG_GLSL } from './fogGlsl.js'; // AUDIT 68 S17-fog-glsl-dup: the fog every world pass takes, one home
+import { FOG_GLSL, CAUSTICS_GLSL } from './fogGlsl.js'; // AUDIT 68 S17-fog-glsl-dup: the fog every world pass takes, one home
+export { CAUSTICS_GLSL };
 import { SEA_LOOK_GLSL, SEA_HAZE_BAND } from './horizonHaze.js'; // FAR-SEA1: the sea takes the far ring's haze; AUDIT FAR-SEA1 C12: and the open sea's light is one text with the ring's sea
 import { pageParam } from '../systems/pageQuery.js';
 import { EDGE_NOISE_GLSL } from './roadEdgeGlsl.js'; // COAST-LOOK: the edges' lattice noise, its one text
@@ -55,6 +56,11 @@ import { NO_BED_DEPTH, SHELF_SHEET_DEPTH } from '../world/water/waterCorners.js'
  *  the switch's. */
 export function waterSwitchOn(search = globalThis.location?.search ?? '') {
   return isEnhanced() && !!getPref('enhancedWater') && pageParam('water', search) !== 'off'; // PERF-URL
+}
+
+/** STAGE1: Procedural underwater/bed caustics (`?caustics=off` kill-door). */
+export function waterCausticsOn(search = globalThis.location?.search ?? '') {
+  return isEnhanced(search) && !!getPref('waterCaustics') && pageParam('caustics', search) !== 'off';
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -458,9 +464,11 @@ uniform float uFogDensity;
 uniform vec2 uFogRange;
 uniform vec2 uSeaHaze;         // FAR-SEA1: the far ring's haze hold (0: off - the world's fog alone) and the sea's height (AUDIT FAR-SEA1 P3: the rim never reaches the streamed sea)
 uniform vec3 uCamPos;
+uniform float uCaustics;       // STAGE1: 1 = sunlight caustics on shallow bed
 ${shadowGlsl}
 out vec4 outColor;
 ${FOG_GLSL}
+${CAUSTICS_GLSL}
 ${SEA_LOOK_GLSL}
 ${SWELL_GLSL}
 uint waterCorners(uint data) {
@@ -644,6 +652,12 @@ void main() {
   // a lace, never a rim: the noise cuts the band into threads, thicker the shallower the water and the harder the wind
   float l = lace(vWorldPos.xz, uTime);
   float foam = max(shore * shore * smoothstep(0.62 - 0.25 * shore * uWindStrength, 0.82, l), crest * smoothstep(0.6, 0.85, l)) * 0.75 * exp(-dist * 0.004);
+  if (uSceneOn == 1 && uCaustics > 0.5 && uSunScale > 0.0 && shadow > 0.001) {
+    float cDepth = smoothstep(0.06, 0.45, vdepth) * exp(-vdepth * 0.32);
+    float cDist = exp(-dist * 0.035);
+    float caust = waterCausticAt(vWorldPos.xz, uTime, uWindDir) * cDepth * cDist * shadow * uSunScale * (1.0 - foam);
+    under += uSunColor * (caust * 0.48);
+  }
   vec3 foamLit = vec3(0.92, 0.95, 0.96) * (uAmbient + uSunColor * (uSunScale * shadow * max(n.y, 0.0)) + uMoonColor * (uMoonScale * 0.5));
   float k = foam * 0.9;   // foam is not glass: where it lies it hides what is under it
   own = mix(own, foamLit, k); trans *= 1.0 - k; cover = mix(cover, 1.0, k);
@@ -671,6 +685,7 @@ void main() {
   }
   fw *= hazeAt(vWorldPos, focusOrigin());   // BANTHA1: the jungle's haze closes over the sea's floor too - no sea shows through it
   vec3 fogged = own * fw + uFogColor * (1.0 - fw) * ownShare;
+  if (uSunFogDir.w > 0.0) fogged += atmoFogDelta(vWorldPos, uFogColor) * (1.0 - fw) * ownShare;
   fogged = dwWaterFogAdd(fogged, vWorldPos) + dwWaterFog(vec3(0.0), vWorldPos) * ownShare;
   outColor = uSceneOn == 1 ? vec4(under * trans + fogged, edge) : vec4(fogged / max(cover, 1e-3), edge * cover);
 }`;

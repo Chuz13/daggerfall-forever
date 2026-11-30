@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,배신하고 끝내 공격한다! (-20 뒷세계 / �
 living.holdup.kinResPeace,산적들이 경례하며 칼을 집어넣고 그림자 속으로 사라졌다.
 living.holdup.kingpinResTribute,두목이 묵직한 공물 주머니(+{gold}G)를 건네고 정중히 무리를 물렸다.
 living.holdup.kinResBetray,"""배신자! 감히 제 식구를 치느냐?!"" 격노한 산적 무리가 공격한다! (-20 뒷세계 / 도둑 길드 평판)"
+features.coloredAo.title,컬러 앰비언트 오클루전
+features.coloredAo.note,"다중 반사 컬러 AO: 구석과 틈새가 회색으로 죽지 않고 색감을 유지하며, 밝은 표면의 과도한 어두워짐을 완화합니다."
+features.characterShading.title,향상된 캐릭터 조명
+features.characterShading.note,"3D 캐릭터와 1인칭 무기에 하늘/지면 트라이라이트 환경광, 은은한 림 라이트, 갑옷 반사광을 추가합니다."
+features.atmosphericFog.title,대기 안개
+features.atmosphericFog.note,"원거리 안개에 따뜻한 태양 산란광을 더하고, 낮은 계곡과 물가에 옅은 안개를 깔아줍니다."
+features.atmosphericFog.full,전체
+features.atmosphericFog.sun,태양 빛무리만
+features.waterCaustics.title,물 커스틱
+features.waterCaustics.note,"얕은 강바닥, 연못, 수중 지형에 일렁이는 햇빛 무늬를 투영합니다."
+features.foliageBacklight.title,식생 역광 투과
+features.foliageBacklight.note,태양 쪽을 바라볼 때 풀잎과 나뭇잎 사이로 햇빛이 부드럽게 비쳐 보입니다.

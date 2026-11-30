@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Áruld el őket és támadj mégis! (-20 Alvilág / T
 living.holdup.kinResPeace,"A banditák tisztelegnek, hüvelybe dugják pengéiket és eltűnnek az árnyakban."
 living.holdup.kingpinResTribute,A vezér átnyújt egy nehéz erszényt (+{gold} arany) és tisztelettel visszavonja a bandát.
 living.holdup.kinResBetray,"""Áruló! A sajátjaidra támadsz?!"" A dühöngő banda támad! (-20 Alvilág / Tolvajcéh Hír)"
+features.coloredAo.title,Színes környezeti árnyékolás
+features.coloredAo.note,"Többszörös visszaverődésű színes AO: megőrzi a sarkok színét szürke helyett, és finomítja a napos felületek sötétítését."
+features.characterShading.title,Fejlett karaktervilágítás
+features.characterShading.note,"Ég/talaj háromirányú fényt, finom élfényt és páncélcsillogást ad a 3D karaktereknek és kézifegyvereknek."
+features.atmosphericFog.title,Légköri köd
+features.atmosphericFog.note,"Meleg napfényt ad a távoli párának, és enyhe ködöt a völgyekbe és a víz közelébe."
+features.atmosphericFog.full,Teljes
+features.atmosphericFog.sun,Csak napfény
+features.waterCaustics.title,Vízi kausztikák
+features.waterCaustics.note,"Csillogó napfénymintákat vetít a sekély folyómedrekre, tavakra és a víz alatti terepre."
+features.foliageBacklight.title,Lombozat ellenfény
+features.foliageBacklight.note,"A napfény lágyan átragyog a fűszálakon és a lombkoronán, amikor a nap felé nézel."

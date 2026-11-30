@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Verraad ze en val toch aan! (-20 Onderwereld / Dieven
 living.holdup.kinResPeace,"De bandieten groeten, bergen hun wapens op en verdwijnen in de schaduwen."
 living.holdup.kingpinResTribute,De leider overhandigt een zware buidel tribuut (+{gold}g) en trekt de bende eerbiedig terug.
 living.holdup.kinResBetray,"""Verrader! Durf je je eigen mensen aan te vallen?!"" De woedende bende valt aan! (-20 Onderwereld / Dievengilde Rep)"
+features.coloredAo.title,Gekleurde omgevingsocclusie
+features.coloredAo.note,Multi-bounce gekleurde AO: houdt hoeken rijk van kleur in plaats van grijs en verzacht verdonkering in zonlicht.
+features.characterShading.title,Verbeterde personagebelichting
+features.characterShading.note,"Voegt lucht/grond-trilight, subtiele randverlichting en pantserglans toe aan 3D-personages en eerstepersoonswapens."
+features.atmosphericFog.title,Atmosferische mist
+features.atmosphericFog.note,Voegt warme zonnegloed toe aan verre nevel en zachte mist in lage valleien en bij water.
+features.atmosphericFog.full,Volledig
+features.atmosphericFog.sun,Alleen zonnegloed
+features.waterCaustics.title,Watercaustics
+features.waterCaustics.note,"Projecteert glinsterende zonlichtpatronen op ondiepe rivierbeddingen, vijvers en onderwaterterrein."
+features.foliageBacklight.title,Tegenlicht voor gebladerte
+features.foliageBacklight.note,Laat zonlicht zacht door gras en bladeren schijnen wanneer je richting de zon kijkt.

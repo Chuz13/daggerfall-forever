@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Зрадити своїх і все одно напа
 living.holdup.kinResPeace,"Розбійники салютують, ховають клинки й розчиняються в тінях."
 living.holdup.kingpinResTribute,Ватажок простягає важкий гаманець данини (+{gold} зол.) і шанобливо відводить зграю.
 living.holdup.kinResBetray,«Зрадник! На своїх пішов?!» Розлючена зграя кидається в бій! (-20 реп. Підпілля / Гільдії Злодіїв)
+features.coloredAo.title,Кольорове затінення (AO)
+features.coloredAo.note,Багатовідбите кольорове затінення: зберігає насичений колір у кутах і стиках замість сірого нальоту та пом’якшує затемнення на освітлених поверхнях.
+features.characterShading.title,Покращене освітлення персонажів
+features.characterShading.note,"Додає 3D-персонажам і зброї від 1-ї особи світло неба й землі, легкий контурний відблиск і блиск на броні."
+features.atmosphericFog.title,Атмосферний туман
+features.atmosphericFog.note,Додає тепле світіння сонця в далекій імлі та легкий туман у низинах і біля води. «Лише світіння» залишає горизонт без низинного туману.
+features.atmosphericFog.full,Повний
+features.atmosphericFog.sun,Лише світіння
+features.waterCaustics.title,Каустики води
+features.waterCaustics.note,"Проєктує мерехтливі сонячні візерунки на мілководдя, дно річок, ставків і підводний рельєф."
+features.foliageBacklight.title,Просвіт листя
+features.foliageBacklight.note,"М’яко підсвічує траву та листя дерев на просвіт, коли ви дивитеся в бік сонця."
