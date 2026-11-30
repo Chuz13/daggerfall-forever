@@ -2649,7 +2649,7 @@ export class Renderer {
     // EL1: the lane's own uniforms, per program (null on the classic set, which never declares them)
     // EL2: the shadow receiver's six ride the same table (null on the classic set)
     const elLocs = (p) => {
-      /** @type {any[] & { shadow?: object, ao?: object, contact?: object, cluster?: object, wl?: object, wet?: WebGLUniformLocation | null, wetProxy?: WebGLUniformLocation | null }} */
+      /** @type {any[] & { shadow?: object, ao?: object, contact?: object, cluster?: object, wl?: object, wet?: WebGLUniformLocation | null, wetProxy?: WebGLUniformLocation | null, tonemap?: WebGLUniformLocation | null, surfaceDetail?: WebGLUniformLocation | null }} */
       const a = [gl.getUniformLocation(p, 'uELExposure'), gl.getUniformLocation(p, 'uELScatter')];
       a.shadow = {
         sunShadow: gl.getUniformLocation(p, 'uSunShadow'), sunVP: gl.getUniformLocation(p, 'uSunVP'), sunParams: gl.getUniformLocation(p, 'uSunShadowParams'), sunTexel: gl.getUniformLocation(p, 'uSunTexel'), sunOrigin: gl.getUniformLocation(p, 'uSunOrigin'),
@@ -2663,6 +2663,8 @@ export class Renderer {
       a.wl = { on: gl.getUniformLocation(p, 'uWinOn'), rect: gl.getUniformLocation(p, 'uClusterRect'), z: gl.getUniformLocation(p, 'uClusterZ'), fwd: gl.getUniformLocation(p, 'uCamFwd') };   // WL1: both sets
       a.wet = gl.getUniformLocation(p, 'uWet');   // the ground's and the walls' (null where a program has none)
       a.wetProxy = gl.getUniformLocation(p, 'uWetProxy');   // terrain only - kills winGlint while Full proxy runs
+      a.tonemap = gl.getUniformLocation(p, 'uTonemap');   // STAGE3: AgX filmic tonemapping
+      a.surfaceDetail = gl.getUniformLocation(p, 'uSurfaceDetail');   // STAGE3: procedural micro-bump & roughness
       return a;
     };
     this._el = { mesh: elLocs(set.mesh), char: elLocs(set.char), bb: elLocs(set.bb), terrain: elLocs(this.terrainProgram), decal: elLocs(set.decal) };   // MAC-BUG W6: the decal's lane uniforms ride the same table; FAR-CLIP1: the terrain's are the installed variant's
@@ -3012,6 +3014,8 @@ export class Renderer {
     // ground programs declare uWetProxy (winGlint gate); snow is EL_TERRAIN_FS with its decode swapped
     const wetProxy = (key === 'terrain' || key === 'snow') ? this._el[key]?.wetProxy : null;
     if (wetProxy) gl.uniform1f(wetProxy, world ? (this._wetProxy ?? 0) : 0);
+    if (this._el[key]?.tonemap) gl.uniform1f(this._el[key].tonemap, this._filmicGradingOn() ? 1 : 0);
+    if (this._el[key]?.surfaceDetail) gl.uniform1f(this._el[key].surfaceDetail, world && this._surfaceDetailOn() ? 1 : 0);
   }
   /** the frame's wet ground (systems/weather/wetness.js's uniform), set after beginFrame - which dries it, so an
    *  interior or a dungeon that never sets it draws dry. */
@@ -3094,7 +3098,11 @@ export class Renderer {
     if (world && this._perf) { this._perf.begin(); this._perf.mark('shadow'); this.stats.draws = 0; this._perfOpen = true; }   // EL8: the frame's clock starts with its passes; VC6d: and its first span
     if (this._shadows && world) this._renderPasses(proj, view, lightDir);
     // EL4: THE FRAME IMAGE - the world pass draws into it, the clear included; a panel frame keeps the canvas
-    if (this._air && world && !this._panelSaved) this._air.coloredAo = this._coloredAoOn();
+    if (this._air && world && !this._panelSaved) {
+      this._air.coloredAo = this._coloredAoOn();
+      this._air.filmicGrading = this._filmicGradingOn();
+      this._air.dualKawaseBloom = this._dualKawaseBloomOn();
+    }
     this._frameFbo = this._air && !this._panelSaved ? this._air.beginFrameTarget(retro ? retro.width : this.canvas.width, retro ? retro.height : this.canvas.height, retro ? 'retro' : 'canvas') : null;
     // RETRO1: THE RETRO IMAGE. Under the lane its frame is the image's size (above) and its resolve writes into the
     // image; on the classic set the world pass draws into the image itself. Either way the frame's first screen
@@ -6936,6 +6944,9 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     const raw = door === 'off' || door === 'medium' || door === 'high' ? door : door === 'on' ? 'medium' : getPref('playerLightShadows');
     return raw === 'off' || raw === 'high' ? raw : 'medium';
   }
+  _surfaceDetailOn() { return isEnhanced() && !!getPref('surfaceDetail') && pageParam('surfacedetail', globalThis.location?.search ?? '') !== 'off'; }
+  _filmicGradingOn() { return isEnhanced() && !!getPref('filmicGrading') && pageParam('filmic', globalThis.location?.search ?? '') !== 'off'; }
+  _dualKawaseBloomOn() { return isEnhanced() && !!getPref('dualKawaseBloom') && pageParam('kawase', globalThis.location?.search ?? '') !== 'off'; }
   _atmosphericFogMode() {
     if (!isEnhanced()) return 'off';
     const door = pageParam('atmofog', globalThis.location?.search ?? '');

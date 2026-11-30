@@ -42,7 +42,7 @@ import { buildProgram } from './glProgram.js';
 import { RING_CLOUD_GLSL } from './cloudShadow.js';
 import { HORIZON_HAZE_GLSL, FLORA_LIGHT_GLSL } from './horizonHaze.js';
 import { RING_HAZE_GLSL } from './hazeGlsl.js';
-import { EL_GLSL } from './enhancedLighting.js';
+import { EL_GLSL, filmicGradingOn } from './enhancedLighting.js';
 import { BAYER_MEAN } from './orderedDither.js';
 import { classicLook } from './classicShadowLane.js';
 import { pipelinePictures } from './farFlora.js';
@@ -414,6 +414,7 @@ export class FarTreesBand {
       'uJungleHaze',
       'uHazeEye',
       'uELExposure',
+      'uTonemap',
       'uAdapt',
       'uBuilt',
       'uGround',
@@ -760,6 +761,7 @@ export class FarTreesBand {
     gl.uniform1i(u.uCloudShadowMap, s.cloudUnit);
     if (this.lane) {
       gl.uniform1f(u.uELExposure, s.exposure);
+      if (u.uTonemap) gl.uniform1f(u.uTonemap, filmicGradingOn() ? 1 : 0);
       gl.uniform1i(u.uAdapt, 11);
     }
     gl.activeTexture(gl.TEXTURE0 + TREES_UNIT);

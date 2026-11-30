@@ -95,6 +95,7 @@ import { createFloraArt, floraDisabled, FLORA_MIN_LAND_VIEW } from './farFlora.j
 import { tamrielLandsOn } from '../systems/landsSwitch.js';   // TESA-LANDS: the lands' row - the far woods and ground a zone's own
 import { FarTreesBand, farTreesDisabled } from './farTrees.js';   // FAR-TREES: the near trees carried past the grid
 import { capLineOfPixel, capShare, whiten } from '../world/peaks/snowcap.js';   // PEAKS1: the summits' snow on the horizon   // MID-RING: the probes' read stands behind the shot gate (AUDIT ANTICHEAT A2)
+import { filmicGradingOn } from './enhancedLighting.js';   // STAGE3: AgX tonemapping parity
 /** MID-RING: the band (metres, Chebyshev from the traveller) over which the middle ring's ground eases onto the far
  *  ring's - ending where the traveller's farthest drift from its base still leaves its rim (MID_RADIUS - MID_REBUILD_DRIFT
  *  pixels: the far ring's ground there whatever the base), two pixels wide. */
@@ -652,6 +653,7 @@ export class FarRingRenderer {
       'uSkyZenith', 'uSkyHorizon', 'uSeaF0', 'uSeaLook',   // FAR-SEA1: the sea's sky, its Fresnel, and whether it has one
       'uEye', 'uSeaTiles', 'uSeaTint', 'uSeaAmbient', 'uSeaSunColor', 'uSeaMoonColor',   // AUDIT FAR-SEA1 L1: the water's body, its light (the lane's in the water's own space)
       'uELExposure', 'uAdapt', 'uJungleHaze', 'uHazeEye',   // BANTHA1: the jungle's haze and the eye it is measured from
+      'uTonemap',   // STAGE3: AgX tonemapping parity
       'uHazeFrom', 'uCloudShadowMap', 'uCloudShadowRect', 'uCloudShadowFar', 'uCloudFar',   // OW-HORIZON: the fog's focus, the clouds' map and its far law
       'uMorph', 'uMorphFrom',   // MID-RING: the middle ring's ease onto this one
       'uFlora', 'uCanopyBand', 'uCanopyFrom']) {   // FAR-FLORA: the woods on, and their crowns' and groves' spacing; FAR-TREES: the band's crossfade
@@ -1059,6 +1061,7 @@ export class FarRingRenderer {
     gl.uniform3fv(this.u.uMoonColor, c3(moonColor ?? FLAT_WHITE));
     if (this.lane) {
       gl.uniform1f(this.u.uELExposure, exposure);
+      if (this.u.uTonemap) gl.uniform1f(this.u.uTonemap, filmicGradingOn() ? 1 : 0);
       // EL4: the eye's multiplier, on the lane's reserved unit; a lane without the air pass has none and the shader reads the texture's default 0 -> exp2(-2)... so a bare 1x1 is bound instead
       gl.activeTexture(gl.TEXTURE0 + 11);
       gl.bindTexture(gl.TEXTURE_2D, adaptTex ?? this._adaptOne());
