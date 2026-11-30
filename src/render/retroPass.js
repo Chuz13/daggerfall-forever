@@ -327,6 +327,7 @@ uniform int uKind;          // 0 plain Blit, 1 posterize, 2 palettize
 uniform int uNoSky;         // EXCLUDE_SKY
 uniform int uLutSize;
 uniform int uSmooth;        // PERF-SCALE: the render scale's image - LINEAR, unsnapped, no effect
+uniform float uCas;         // STAGE4: FidelityFX CAS sharpening for smooth (renderScale < 1) upscale
 out vec4 outColor;
 // the display byte to DFU's linear and back: the exact sRGB pair
 vec3 srgbToLinear(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
@@ -335,7 +336,25 @@ vec3 linearToSrgb(vec3 l) { return mix(l * 12.92, 1.055 * pow(l, vec3(1.0 / 2.4)
 vec3 unityLinearToGamma(vec3 l) { return max(1.055 * pow(max(l, vec3(0.0)), vec3(0.416666667)) - 0.055, vec3(0.0)); }
 vec3 unityGammaToLinear(vec3 s) { return s * (s * (s * 0.305306011 + 0.682171111) + 0.012522878); }
 void main() {
-  if (uSmooth == 1) { outColor = texture(uColor, (gl_FragCoord.xy - uRect.xy) / uRect.zw); return; }
+  if (uSmooth == 1) {
+    vec2 suv = (gl_FragCoord.xy - uRect.xy) / uRect.zw;
+    vec4 c0 = texture(uColor, suv);
+    if (uCas > 0.001) {
+      vec2 ts = 1.0 / vec2(textureSize(uColor, 0));
+      vec3 cN = texture(uColor, clamp(suv + vec2(0.0, ts.y), vec2(0.0), vec2(1.0))).rgb;
+      vec3 cS = texture(uColor, clamp(suv - vec2(0.0, ts.y), vec2(0.0), vec2(1.0))).rgb;
+      vec3 cE = texture(uColor, clamp(suv + vec2(ts.x, 0.0), vec2(0.0), vec2(1.0))).rgb;
+      vec3 cW = texture(uColor, clamp(suv - vec2(ts.x, 0.0), vec2(0.0), vec2(1.0))).rgb;
+      vec3 mn = min(min(min(cN, cS), min(cE, cW)), c0.rgb);
+      vec3 mx = max(max(max(cN, cS), max(cE, cW)), c0.rgb);
+      vec3 amp = sqrt(clamp(min(mn, 2.0 - mx) / max(mx, vec3(1e-4)), 0.0, 1.0));
+      float peak = -1.0 / mix(8.0, 5.0, clamp(uCas, 0.0, 1.0));
+      vec3 w = amp * peak;
+      c0.rgb = clamp((c0.rgb + (cN + cS + cE + cW) * w) / (1.0 + 4.0 * w), 0.0, 1.0);
+    }
+    outColor = c0;
+    return;
+  }
   // the screen pixel's presentation texel, and that texel's centre - two
   // Point blits (source -> 640x400 -> screen) in one fetch
   vec2 uv = (floor((gl_FragCoord.xy - uRect.xy) / uRect.zw * uPresent) + 0.5) / uPresent;
@@ -443,7 +462,7 @@ export class RetroPass {
     try {
       const p = this._build(RETRO_VS, RETRO_FS);
       const u = (n) => gl.getUniformLocation(p, n);
-      this.P = { p, uColor: u('uColor'), uDepth: u('uDepth'), uLut: u('uLut'), uRect: u('uRect'), uPresent: u('uPresent'), uKind: u('uKind'), uNoSky: u('uNoSky'), uLutSize: u('uLutSize'), uSmooth: u('uSmooth') };
+      this.P = { p, uColor: u('uColor'), uDepth: u('uDepth'), uLut: u('uLut'), uRect: u('uRect'), uPresent: u('uPresent'), uKind: u('uKind'), uNoSky: u('uNoSky'), uLutSize: u('uLutSize'), uSmooth: u('uSmooth'), uCas: u('uCas') };
       // every sampler on its own unit, set once - a sampler2D and the
       // sampler3D left sharing unit 0 is an INVALID_OPERATION per draw
       gl.useProgram(p);
@@ -566,7 +585,7 @@ export class RetroPass {
    * a smooth image that covers the whole canvas overwrites every pixel
    * and takes none.
    */
-  present({ depth, rect, canvasW, canvasH, post = 0, lutShift = 1, clear = null, scissor = null, smooth = false }) {
+  present({ depth, rect, canvasW, canvasH, post = 0, lutShift = 1, clear = null, scissor = null, smooth = false, cas = 0 }) {
     this.pending = false;
     const gl = this.gl, t = this.target;
     setFrameTarget(null);
@@ -614,6 +633,7 @@ export class RetroPass {
       gl.uniform1i(P.uNoSky, noSky ? 1 : 0);
       gl.uniform1i(P.uLutSize, lut ? lut.size : 1);
       gl.uniform1i(P.uSmooth, smooth ? 1 : 0);
+      if (P.uCas) gl.uniform1f(P.uCas, smooth ? cas : 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.bindVertexArray(null);
       // B1: nothing of the image stays on a unit - the next retro frame draws into it

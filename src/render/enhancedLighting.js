@@ -262,6 +262,21 @@ export function dualKawaseBloomOn(search = globalThis.location?.search ?? '') {
   return isEnhanced(search) && !!getPref('dualKawaseBloom') && pageParam('kawase', search) !== 'off';
 }
 
+/** STAGE4: Screen-space Sun Contact Shadows (`?suncontact=off` kill-door). */
+export function sunContactShadowsOn(search = globalThis.location?.search ?? '') {
+  return isEnhanced(search) && !!getPref('sunContactShadows') && pageParam('suncontact', search) !== 'off';
+}
+
+/** STAGE4: FXAA 3.11 edge smoothing (`?fxaa=off` kill-door). */
+export function fxaaOn(search = globalThis.location?.search ?? '') {
+  return isEnhanced(search) && !!getPref('fxaa') && pageParam('fxaa', search) !== 'off';
+}
+
+/** STAGE4: AMD FidelityFX CAS sharpening (`?cas=off` kill-door). */
+export function casSharpeningOn(search = globalThis.location?.search ?? '') {
+  return isEnhanced(search) && !!getPref('casSharpening') && pageParam('cas', search) !== 'off';
+}
+
 /** The exposure a page asks for: `?exposure=1.2` for tuning; EL_EXPOSURE
  *  otherwise. A non-number or a non-positive number is the default. */
 export function exposureFor(search = globalThis.location?.search ?? '') {
@@ -709,6 +724,7 @@ uniform float uAutomapMode;
 uniform float uAutomapWaterLevel;
 uniform vec4 uAutomapWaterColor;
 uniform float uSurfaceDetail;   // STAGE3: near-camera procedural micro-bump & roughness
+uniform float uSunContact;      // STAGE4: screen-space sun contact shadows
 ${CLOUD_SHADOW_GLSL}
 ${EL_GLSL}
 ${SHADOW_GLSL}
@@ -759,6 +775,9 @@ ${RW_MAIN_CUTOUT}
   }
   float ndl = max(dot(n, uLightDir), 0.0);
   float diff = (uSunScale > 0.0 && ndl > 0.0) ? ndl * cloudShadowAt(vWorldPos) * sunShadowAt(vWorldPos, ng) : 0.0;   // EL2: the sun map
+  if (uSunContact > 0.5 && diff > 0.0 && sdDist < 28.0 && amMode == 0) {
+    diff *= mix(contactShadow(vWorldPos, ng, uLightDir, 1.0), 1.0, smoothstep(16.0, 28.0, sdDist));
+  }
   float mdiff = max(dot(n, uMoonDir), 0.0);
   float l3diff = max(dot(n, uLight3Dir), 0.0);
   // emission cancels other light (DaggerfallDefault.shader:83-85), in linear
@@ -1165,6 +1184,7 @@ uniform float uTileSize;
 uniform vec3 uLightDir;
 uniform vec3 uAmbient;
 uniform float uSunScale;
+uniform float uSunContact;      // STAGE4: screen-space sun contact shadows
 uniform vec3 uSunColor;
 uniform vec3 uMoonDir;
 uniform float uMoonScale;
@@ -1277,6 +1297,9 @@ void main() {
   elWetPow = mix(${EL_WET_GLOSS}.0, ${glslFloat(PUDDLE_GLOSS)}, wetW.y);   // WET1d: a lamp in a puddle is a point, not a pool
   float ndl = max(dot(n, uLightDir), 0.0);
   float diff = (uSunScale > 0.0 && ndl > 0.0) ? ndl * cloudShadowAt(vWorldPos) * sunShadowAt(vWorldPos, ng) : 0.0;   // EL2: the sun map
+  if (uSunContact > 0.5 && diff > 0.0 && sdDist < 28.0) {
+    diff *= mix(contactShadow(vWorldPos, ng, uLightDir, 1.0), 1.0, smoothstep(16.0, 28.0, sdDist));
+  }
   float mdiff = max(dot(n, uMoonDir), 0.0);
   vec3 wetGlint;
   vec3 lit = tex * (uAmbient + uSunColor * (uSunScale * diff) + uMoonColor * (uMoonScale * mdiff)
@@ -1342,6 +1365,7 @@ uniform vec3 uAmbientGround;
 uniform float uTrilight;
 uniform float uCharShade;     // STAGE1: 1 = enhanced character shading (trilight + rim + dry spec)
 uniform float uSurfaceDetail; // STAGE3: near-camera micro-bump on 3D characters
+uniform float uSunContact;    // STAGE4: screen-space sun contact shadows
 uniform float uSunScale;
 uniform vec3 uSunColor;
 uniform vec3 uMoonDir;
@@ -1394,6 +1418,9 @@ void main() {
   vec3 albedo = elDecode(vColor * texel.rgb);
   float ndl = max(dot(n, uLightDir), 0.0);
   float diff = (uSunScale > 0.0 && ndl > 0.0) ? ndl * cloudShadowAt(vWorldPos) * sunShadowAt(vWorldPos, ng) : 0.0;   // EL2: the sun map
+  if (uSunContact > 0.5 && diff > 0.0 && sdDist < 22.0) {
+    diff *= mix(contactShadow(vWorldPos, ng, uLightDir, 1.0), 1.0, smoothstep(12.0, 22.0, sdDist));
+  }
   float mdiff = max(dot(n, uMoonDir), 0.0);
   vec3 trilightLift = (uCharShade > 0.5 && uTrilight > 0.5)
     ? ((n.y >= 0.0 ? mix(uAmbient, uAmbientSky, n.y) : mix(uAmbient, uAmbientGround, -n.y)) - uAmbient)

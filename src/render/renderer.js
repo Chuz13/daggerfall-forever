@@ -2649,7 +2649,7 @@ export class Renderer {
     // EL1: the lane's own uniforms, per program (null on the classic set, which never declares them)
     // EL2: the shadow receiver's six ride the same table (null on the classic set)
     const elLocs = (p) => {
-      /** @type {any[] & { shadow?: object, ao?: object, contact?: object, cluster?: object, wl?: object, wet?: WebGLUniformLocation | null, wetProxy?: WebGLUniformLocation | null, tonemap?: WebGLUniformLocation | null, surfaceDetail?: WebGLUniformLocation | null }} */
+      /** @type {any[] & { shadow?: object, ao?: object, contact?: object, cluster?: object, wl?: object, wet?: WebGLUniformLocation | null, wetProxy?: WebGLUniformLocation | null, tonemap?: WebGLUniformLocation | null, surfaceDetail?: WebGLUniformLocation | null, sunContact?: WebGLUniformLocation | null }} */
       const a = [gl.getUniformLocation(p, 'uELExposure'), gl.getUniformLocation(p, 'uELScatter')];
       a.shadow = {
         sunShadow: gl.getUniformLocation(p, 'uSunShadow'), sunVP: gl.getUniformLocation(p, 'uSunVP'), sunParams: gl.getUniformLocation(p, 'uSunShadowParams'), sunTexel: gl.getUniformLocation(p, 'uSunTexel'), sunOrigin: gl.getUniformLocation(p, 'uSunOrigin'),
@@ -2665,6 +2665,7 @@ export class Renderer {
       a.wetProxy = gl.getUniformLocation(p, 'uWetProxy');   // terrain only - kills winGlint while Full proxy runs
       a.tonemap = gl.getUniformLocation(p, 'uTonemap');   // STAGE3: AgX filmic tonemapping
       a.surfaceDetail = gl.getUniformLocation(p, 'uSurfaceDetail');   // STAGE3: procedural micro-bump & roughness
+      a.sunContact = gl.getUniformLocation(p, 'uSunContact');   // STAGE4: screen-space sun contact shadows
       return a;
     };
     this._el = { mesh: elLocs(set.mesh), char: elLocs(set.char), bb: elLocs(set.bb), terrain: elLocs(this.terrainProgram), decal: elLocs(set.decal) };   // MAC-BUG W6: the decal's lane uniforms ride the same table; FAR-CLIP1: the terrain's are the installed variant's
@@ -3016,6 +3017,7 @@ export class Renderer {
     if (wetProxy) gl.uniform1f(wetProxy, world ? (this._wetProxy ?? 0) : 0);
     if (this._el[key]?.tonemap) gl.uniform1f(this._el[key].tonemap, this._filmicGradingOn() ? 1 : 0);
     if (this._el[key]?.surfaceDetail) gl.uniform1f(this._el[key].surfaceDetail, world && this._surfaceDetailOn() ? 1 : 0);
+    if (this._el[key]?.sunContact) gl.uniform1f(this._el[key].sunContact, world && this._sunContactShadowsOn() ? 1 : 0);
   }
   /** the frame's wet ground (systems/weather/wetness.js's uniform), set after beginFrame - which dries it, so an
    *  interior or a dungeon that never sets it draws dry. */
@@ -3099,9 +3101,13 @@ export class Renderer {
     if (this._shadows && world) this._renderPasses(proj, view, lightDir);
     // EL4: THE FRAME IMAGE - the world pass draws into it, the clear included; a panel frame keeps the canvas
     if (this._air && world && !this._panelSaved) {
+      const isRetro = retro?.kind === 'retro';
+      const isScaled = retro?.kind === 'scale';
       this._air.coloredAo = this._coloredAoOn();
       this._air.filmicGrading = this._filmicGradingOn();
       this._air.dualKawaseBloom = this._dualKawaseBloomOn();
+      this._air.fxaa = !isRetro && this._fxaaOn();
+      this._air.cas = !isRetro && !isScaled && this._casSharpeningOn();
     }
     this._frameFbo = this._air && !this._panelSaved ? this._air.beginFrameTarget(retro ? retro.width : this.canvas.width, retro ? retro.height : this.canvas.height, retro ? 'retro' : 'canvas') : null;
     // RETRO1: THE RETRO IMAGE. Under the lane its frame is the image's size (above) and its resolve writes into the
@@ -3226,6 +3232,7 @@ export class Renderer {
           depth: f.depth, rect: this._viewportPx(f.view) ?? [0, 0, this.canvas.width, this.canvas.height], canvasW: this.canvas.width, canvasH: this.canvas.height,
           post: f.post, lutShift: f.lutShift, clear: this._clearColor, scissor: this._scissor,
           smooth: f.kind === 'scale',   // PERF-SCALE: the render scale's image, LINEAR and effect-free
+          cas: f.kind === 'scale' && this._casSharpeningOn() ? 0.75 : 0,
         });
       } else this._retro?.release();
     } finally {   // AUDIT RETRO1 E3: whatever the present did, the frame is the canvas's and the shadows are forgotten
@@ -6947,6 +6954,9 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
   _surfaceDetailOn() { return isEnhanced() && !!getPref('surfaceDetail') && pageParam('surfacedetail', globalThis.location?.search ?? '') !== 'off'; }
   _filmicGradingOn() { return isEnhanced() && !!getPref('filmicGrading') && pageParam('filmic', globalThis.location?.search ?? '') !== 'off'; }
   _dualKawaseBloomOn() { return isEnhanced() && !!getPref('dualKawaseBloom') && pageParam('kawase', globalThis.location?.search ?? '') !== 'off'; }
+  _sunContactShadowsOn() { return isEnhanced() && !!getPref('sunContactShadows') && pageParam('suncontact', globalThis.location?.search ?? '') !== 'off'; }
+  _fxaaOn() { return isEnhanced() && !!getPref('fxaa') && pageParam('fxaa', globalThis.location?.search ?? '') !== 'off'; }
+  _casSharpeningOn() { return isEnhanced() && !!getPref('casSharpening') && pageParam('cas', globalThis.location?.search ?? '') !== 'off'; }
   _atmosphericFogMode() {
     if (!isEnhanced()) return 'off';
     const door = pageParam('atmofog', globalThis.location?.search ?? '');
