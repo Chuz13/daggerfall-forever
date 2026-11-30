@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,İhanet et ve yine de saldır! (-20 Yeraltı / Hırs�
 living.holdup.kinResPeace,Haydutlar selam verip kılıçlarını kınına sokar ve gölgelerde kaybolur.
 living.holdup.kingpinResTribute,Lider ağır bir haraç kesesi (+{gold}a) uzatır ve çeteyi saygıyla geri çeker.
 living.holdup.kinResBetray,"""Hain! Kendi adamına mı saldırıyorsun?!"" Öfkeli çete saldırıyor! (-20 Yeraltı / Hırsızlar Loncası İtibar)"
+features.coloredAo.title,Renkli ortam oklüzyonu
+features.coloredAo.note,Çok yansımalı renkli AO: köşeleri düz gri yerine renkli tutar ve güneşli yüzeylerdeki kararmayı yumuşatır.
+features.characterShading.title,Gelişmiş karakter aydınlatması
+features.characterShading.note,"3D karakterlere ve birinci şahıs silahlara gökyüzü/zemin üçlü ışığı, hafif kenar ışığı ve zırh parıltısı ekler."
+features.atmosphericFog.title,Atmosferik sis
+features.atmosphericFog.note,Uzak pustaki sıcak güneş parıltısını ve alçak vadiler ile su kenarındaki hafif sisi ekler.
+features.atmosphericFog.full,Tam
+features.atmosphericFog.sun,Yalnızca güneş parıltısı
+features.waterCaustics.title,Su kostikleri
+features.waterCaustics.note,"Sığ nehir yataklarına, göletlere ve su altı arazisine parıldayan güneş ışığı desenleri yansıtır."
+features.foliageBacklight.title,Bitki arkadan aydınlatma
+features.foliageBacklight.note,Güneşe doğru bakarken güneş ışığının çimen ve yapraklardan yumuşakça süzülmesini sağlar.

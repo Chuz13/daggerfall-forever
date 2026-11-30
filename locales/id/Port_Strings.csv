@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Khianati mereka dan tetap serang! (-20 Rep. Bawah Tan
 living.holdup.kinResPeace,"Para bandit memberi hormat, menyarungkan pedang, dan lenyap ke bayangan."
 living.holdup.kingpinResTribute,Pemimpin menyerahkan kantong upeti berat (+{gold}g) lalu menarik pasukannya dengan hormat.
 living.holdup.kinResBetray,"""Pengkhianat! Kau berani menyerang kaummu sendiri?!"" Komplotan murka menyerang! (-20 Rep. Bawah Tanah / Serikat Pencuri)"
+features.coloredAo.title,Oklusi ambien berwarna
+features.coloredAo.note,AO berwarna multi-pantul: menjaga sudut tetap kaya warna alih-alih abu-abu datar dan melembutkan penggelapan di area terang.
+features.characterShading.title,Pencahayaan karakter lanjut
+features.characterShading.note,"Menambahkan cahaya langit/tanah trilight, rim light halus, dan kilau zirah pada karakter 3D dan senjata."
+features.atmosphericFog.title,Kabut atmosfer
+features.atmosphericFog.note,Menambahkan pendar matahari hangat di kabut jauh dan kabut tipis di lembah serta dekat air.
+features.atmosphericFog.full,Penuh
+features.atmosphericFog.sun,Pendar matahari saja
+features.waterCaustics.title,Kaustik air
+features.waterCaustics.note,"Memproyeksikan pola sinar matahari berkilau ke dasar sungai dangkal, kolam, dan medan bawah air."
+features.foliageBacklight.title,Cahaya tembus dedaunan
+features.foliageBacklight.note,Membuat sinar matahari menembus lembut rumput dan dedaunan saat melihat ke arah matahari.

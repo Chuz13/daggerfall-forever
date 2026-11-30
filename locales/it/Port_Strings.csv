@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Tradirli e attaccare comunque! (-20 Rep. Malavita / G
 living.holdup.kinResPeace,"I briganti salutano, rinfoderano le lame e svaniscono nell'ombra."
 living.holdup.kingpinResTribute,Il capo porge una pesante borsa di tributo (+{gold} oro) e ritira la banda con rispetto.
 living.holdup.kinResBetray,"""Traditore! Osi colpire i tuoi compagni?!"" La banda furiosa attacca! (-20 Rep. Malavita / Gilda dei Ladri)"
+features.coloredAo.title,Occlusione ambientale a colori
+features.coloredAo.note,AO a colori multi-rimbalzo: mantiene gli angoli ricchi di colore invece che grigi e attenua lo scurimento al sole.
+features.characterShading.title,Illuminazione migliorata dei personaggi
+features.characterShading.note,"Aggiunge luce trilight cielo/suolo, leggero rim light e riflessi sulle armature a personaggi 3D e armi in prima persona."
+features.atmosphericFog.title,Nebbia atmosferica
+features.atmosphericFog.note,Aggiunge un caldo bagliore solare nella foschia lontana e leggera nebbia nelle valli e vicino all’acqua.
+features.atmosphericFog.full,Completa
+features.atmosphericFog.sun,Solo bagliore solare
+features.waterCaustics.title,Caustiche dell’acqua
+features.waterCaustics.note,"Proietta riflessi solari scintillanti su fondali bassi, stagni e terreno subacqueo."
+features.foliageBacklight.title,Controluce del fogliame
+features.foliageBacklight.note,Lascia filtrare dolcemente la luce del sole attraverso erba e chiome guardando verso il sole.

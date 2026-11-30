@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Forråd dem og angrip likevel! (-20 Underverden / Tyv
 living.holdup.kinResPeace,"Bandittene hilser, stikker klingene i sliren og smelter inn i skyggene."
 living.holdup.kingpinResTribute,Lederen rekker frem en tung tributtpung (+{gold}g) og trekker gjengen tilbake med respekt.
 living.holdup.kinResBetray,"""Forræder! Våger du å vende deg mot dine egne?!"" Den rasende gjengen angriper! (-20 Underverden / Tyvelaug Ry)"
+features.coloredAo.title,Farget omgivelsesokklusjon
+features.coloredAo.note,Multi-sprett farget AO: holder hjørner fargerike i stedet for grå og demper mørklegging på solbelyste flater.
+features.characterShading.title,Forbedret karakterbelysning
+features.characterShading.note,"Legger himmel/bakke-trilight, diskret kantlys og rustningsglans til 3D-figurer og førstepersonsvåpen."
+features.atmosphericFog.title,Atmosfærisk tåke
+features.atmosphericFog.note,Legger varm solglød i fjern dis og lett tåke i lave daler og nær vann.
+features.atmosphericFog.full,Full
+features.atmosphericFog.sun,Kun solglød
+features.waterCaustics.title,Vannkaustikker
+features.waterCaustics.note,"Projiserer flimrende sollysmønstre på grunne elvebunner, dammer og undervannsterreng."
+features.foliageBacklight.title,Motlys i løvverk
+features.foliageBacklight.note,Lar sollys skinne mykt gjennom gress og løv når du ser mot solen.

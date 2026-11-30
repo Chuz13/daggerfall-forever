@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,仲間を裏切って襲いかかる！（-20 裏社�
 living.holdup.kinResPeace,盗賊たちは敬礼して剣を収め、闇へと溶けていった。
 living.holdup.kingpinResTribute,頭目は重い献上金の財布（+{gold}G）を差し出し、敬意を払って手下を引いた。
 living.holdup.kinResBetray,「裏切り者め！身内に刃を向ける気か！？」激怒した盗賊団が襲いかかる！（-20 裏社会・盗賊ギルド評判）
+features.coloredAo.title,カラーアンビエントオクルージョン
+features.coloredAo.note,マルチバウンスのカラーAO：隅や溝が灰色にならず色味を保ち、日光下や発光面の過度な暗さを和らげます。
+features.characterShading.title,キャラクター照明強化
+features.characterShading.note,3Dキャラクターと一人称武器に空・地面のトライライト環境光、控えめなリムライト、防具の光沢を追加します。
+features.atmosphericFog.title,大気フォグ
+features.atmosphericFog.note,遠景の霞に暖かい太陽の散乱光を加え、低い谷や水辺に穏やかな霧を漂わせます。
+features.atmosphericFog.full,フル
+features.atmosphericFog.sun,太陽散乱光のみ
+features.waterCaustics.title,水のコースティクス
+features.waterCaustics.note,浅瀬の川底や池、水中の地形に揺らめく太陽光の模様を投影します。
+features.foliageBacklight.title,草木の透過光
+features.foliageBacklight.note,太陽の方向を見たとき、草や木の葉に太陽光が柔らかく透けて光ります。

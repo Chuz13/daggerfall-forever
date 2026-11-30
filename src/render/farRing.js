@@ -648,6 +648,7 @@ export class FarRingRenderer {
     for (const name of ['uProj', 'uView', 'uOrigin', 'uLightDir', 'uAmbient', 'uSunScale', 'uSunColor',
       'uMoonDir', 'uMoonScale', 'uMoonColor',
       'uFogColor', 'uFogStart', 'uFogEnd', 'uRimStart', 'uRimEnd', 'uHazeHold', 'uSummitFrom', 'uFogLaw',   // RED-MOUNTAIN F6: the summits' thinner air past the grid's edge; AUDIT FB1031 L2: the weather's law
+      'uSunFogDir', 'uSunFogColor',   // STAGE1: directional sun scatter matching streamed ground
       'uSkyZenith', 'uSkyHorizon', 'uSeaF0', 'uSeaLook',   // FAR-SEA1: the sea's sky, its Fresnel, and whether it has one
       'uEye', 'uSeaTiles', 'uSeaTint', 'uSeaAmbient', 'uSeaSunColor', 'uSeaMoonColor',   // AUDIT FAR-SEA1 L1: the water's body, its light (the lane's in the water's own space)
       'uELExposure', 'uAdapt', 'uJungleHaze', 'uHazeEye',   // BANTHA1: the jungle's haze and the eye it is measured from
@@ -1078,6 +1079,11 @@ export class FarRingRenderer {
     gl.uniform1f(this.u.uRimEnd, farField ? FAR_RIM_END : RING_RIM_END);
     gl.uniform1f(this.u.uHazeHold, rf.hold);
     gl.uniform2f(this.u.uFogLaw, rf.law, rf.density);   // AUDIT FB1031 L2: a weather's own factor at the far views' distance
+    if (this.u.uSunFogDir) {
+      const sd = this.renderer?.sunFogDir, sc = this.renderer?.sunFogColor;
+      if (sd && sc) { gl.uniform4fv(this.u.uSunFogDir, sd); gl.uniform3fv(this.u.uSunFogColor, sc); }
+      else { gl.uniform4f(this.u.uSunFogDir, 0, 0, 0, 0); gl.uniform3f(this.u.uSunFogColor, 0, 0, 0); }
+    }
     gl.uniform1f(this.u.uSummitFrom, summitFromOf(this._floraRadius));
     if (rf.weather) gl.uniform1f(this.u.uSummitFrom, NO_SUMMIT);   // RED-MOUNTAIN-SEEN: no summit through the weather
     gl.uniform3f(this.u.uFlora, this._floraOf() ? 1 : 0, FLORA_CROWN_M, FLORA_GROVE_M);   // FAR-FLORA: the crowns' grain while the woods stand

@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,Предать своих и всё равно нап
 living.holdup.kinResPeace,"Разбойники салютуют, убирают клинки и растворяются в тенях."
 living.holdup.kingpinResTribute,Главарь протягивает тяжёлый кошель дани (+{gold} зол.) и с поклоном уводит шайку.
 living.holdup.kinResBetray,«Предатель! На своих пошёл?!» Взбешённая шайка бросается в бой! (-20 реп. Подполья / Гильдии Воров)
+features.coloredAo.title,Цветное затенение (AO)
+features.coloredAo.note,Многоотражённое цветное затенение: сохраняет насыщенный цвет в углах и стыках вместо серого налёта и смягчает затемнение на освещённых поверхностях.
+features.characterShading.title,Улучшенное освещение персонажей
+features.characterShading.note,"Добавляет 3D-персонажам и оружию от 1-го лица свет неба и земли, лёгкий контровой ореол и блики на броне."
+features.atmosphericFog.title,Атмосферный туман
+features.atmosphericFog.note,Добавляет тёплое свечение солнца в дальней дымке и лёгкий туман в низинах и у воды. «Только свечение» оставляет закатный ореол без низинного тумана.
+features.atmosphericFog.full,Полный
+features.atmosphericFog.sun,Только свечение
+features.waterCaustics.title,Каустики воды
+features.waterCaustics.note,"Проецирует живые солнечные блики на мелководье, дно рек, прудов и подводный рельеф."
+features.foliageBacklight.title,Просвет листвы
+features.foliageBacklight.note,"Мягко подсвечивает траву и листву деревьев на просвет, когда вы смотрите в сторону солнца."

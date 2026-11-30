@@ -11294,3 +11294,15 @@ living.holdup.kinOptAttack,¡Traicionarlos y atacar de todos modos! (-20 Rep. Ha
 living.holdup.kinResPeace,"Los bandidos saludan, envainan sus armas y se disuelven en las sombras."
 living.holdup.kingpinResTribute,El líder entrega una pesada bolsa de tributo (+{gold} oro) y retira a la banda con respeto.
 living.holdup.kinResBetray,«¡Traidor! ¡¿Te atreves a atacar a los tuyos?!» ¡La banda furiosa ataca! (-20 Rep. Hampa / Gremio de Ladrones)
+features.coloredAo.title,Oclusión ambiental en color
+features.coloredAo.note,AO en color de múltiples rebotes: mantiene los rincones con color en lugar de gris plano y suaviza el oscurecimiento al sol.
+features.characterShading.title,Iluminación mejorada de personajes
+features.characterShading.note,"Añade luz trilight cielo/suelo, contorno sutil y brillos especulares en armaduras a personajes 3D y armas en primera persona."
+features.atmosphericFog.title,Niebla atmosférica
+features.atmosphericFog.note,Añade un resplandor solar cálido en la bruma lejana y niebla suave en valles bajos y junto al agua.
+features.atmosphericFog.full,Completo
+features.atmosphericFog.sun,Solo resplandor solar
+features.waterCaustics.title,Cáusticas del agua
+features.waterCaustics.note,"Proyecta reflejos solares ondulantes en lechos poco profundos, estanques y terreno submarino."
+features.foliageBacklight.title,Contraluz del follaje
+features.foliageBacklight.note,Permite que la luz del sol brille suavemente a través de la hierba y el follaje al mirar hacia el sol.

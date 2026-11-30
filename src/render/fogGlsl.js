@@ -48,6 +48,19 @@ import { HAZE_LAW_GLSL } from './hazeGlsl.js'; // BANTHA1: the jungle's haze - i
 export const FOCUS_GLSL = `uniform vec4 uFocus;
 vec3 focusOrigin() { return uFocus.w > 0.5 ? uFocus.xyz : uCamPos; }`;
 
+/** STAGE1: Procedural underwater/bed caustics (0-loop interference pattern). */
+export const CAUSTICS_GLSL = `
+float waterCausticAt(vec2 p, float t, vec2 wind) {
+  vec2 drift = wind * (t * 0.35);
+  vec2 a = p * 1.15 + drift;
+  vec2 b = mat2(0.8, -0.6, 0.6, 0.8) * (p * 1.65 - drift * 0.7);
+  float w1 = sin(a.x + sin(a.y * 1.3 + t * 1.7)) * cos(a.y + cos(a.x * 1.1 - t * 1.4));
+  float w2 = sin(b.x + cos(b.y * 1.4 - t * 2.1)) * cos(b.y + sin(b.x * 1.2 + t * 1.8));
+  float r = clamp(1.0 - abs(w1 + w2) * 0.5, 0.0, 1.0);
+  float r2 = r * r;
+  return r2 * r2 * r2;
+}`;
+
 /** fogFactorAt(worldPos): 1 unfogged, 0 all fog. uFogMode 0 off, 1 linear
  *  over uFogRange (start, end), 2 exp, 3 exp2 (DS1: FogMode.ExponentialSquared).
  *  BANTHA1: and the jungle's haze over it (render/hazeGlsl.js hazeAt - a
@@ -59,6 +72,10 @@ vec3 focusOrigin() { return uFocus.w > 0.5 ? uFocus.xyz : uCamPos; }`;
  *  dwWaterFogAdd(colour, worldPos): an ADDED colour's share of it. */
 export const FOG_GLSL = `${FOCUS_GLSL}
 ${HAZE_LAW_GLSL}
+uniform vec4 uHeightFog;     // STAGE1: x baseY, y falloff, z density (0 = off), w maxOpacity
+uniform vec4 uSunFogDir;     // STAGE1: xyz unit dir toward sun, w glow strength (0 = off)
+uniform vec3 uSunFogColor;   // STAGE1: display-space warm sun scatter colour
+uniform float uCausticTime;  // STAGE1: underwater caustics clock (0 = off)
 float weatherFogAt(vec3 worldPos) {
   if (uFogMode == 0) return 1.0;
   float d = length(worldPos - focusOrigin());   // TV1: the traveller's eye under the travel view, the camera otherwise
@@ -68,7 +85,29 @@ float weatherFogAt(vec3 worldPos) {
   if (uFogMode == 3) { float f = uFogDensity * d; return exp(-f * f); }   // DS1: FogMode.ExponentialSquared
   return exp(-uFogDensity * d);
 }
-float fogFactorAt(vec3 worldPos) { return weatherFogAt(worldPos) * hazeAt(worldPos, focusOrigin()); }   // BANTHA1
+float heightFogFactorAt(vec3 worldPos) {
+  if (uHeightFog.z <= 0.0 || uFogMode == 0) return 1.0;
+  vec3 o = focusOrigin();
+  float dist = length(worldPos - o);
+  if (dist <= 1.0) return 1.0;
+  float k = uHeightFog.y;
+  float y0 = clamp(o.y - uHeightFog.x, -10.0, 200.0);
+  float y1 = clamp(worldPos.y - uHeightFog.x, -10.0, 200.0);
+  float dy = y1 - y0;
+  float avg = abs(dy) < 1e-3 ? exp(-k * y0) : (exp(-k * y0) - exp(-k * y1)) / (k * dy);
+  float f = exp(-uHeightFog.z * dist * max(avg, 0.0));
+  return mix(1.0 - uHeightFog.w, 1.0, f);
+}
+vec3 atmoFogDelta(vec3 worldPos, vec3 fogColor) {
+  if (uSunFogDir.w <= 0.0) return vec3(0.0);
+  vec3 r = worldPos - focusOrigin();
+  float rl = length(r);
+  if (rl < 1e-4) return vec3(0.0);
+  float s = max(dot(r / rl, uSunFogDir.xyz), 0.0);
+  float s2 = s * s; float s4 = s2 * s2;
+  return (uSunFogColor - fogColor) * (s4 * s4 * uSunFogDir.w);
+}
+float fogFactorAt(vec3 worldPos) { return weatherFogAt(worldPos) * hazeAt(worldPos, focusOrigin()) * heightFogFactorAt(worldPos); }   // BANTHA1 + STAGE1
 uniform vec4 uDwFog[5];   // DW-C: on, sea Y, vision, strength | absorb rgb, scatter per m | in-scatter rgb, darkening | fog rgb, far factor | far start, far end, sky distance, -
 float dwWaterDistance(vec3 worldPos) {   // the ray's length in the water: capped where it climbs through the surface
   vec3 r = worldPos - uCamPos;
