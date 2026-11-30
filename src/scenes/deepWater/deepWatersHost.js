@@ -201,11 +201,45 @@ export function wallColliderIndices(floor) {
  * @param {() => number} [deps.clock] - milliseconds (performance.now), for the promote timing
  * @param {?object|boolean} [deps.ether] - ETHER-DEEP: the Eltheric Ocean stands - its places' rects (etherWatersBake.js
  *   etherPlaceRects), or true for none known: its box is carved by its own bake
+ * @param {?((isDisposed: () => boolean) => Promise<{ rects: any[], ether?: any }|null>)} [deps.asyncOpen] - optional deferred rects loader
  */
 export function createDeepWatersHost({ woods, woodsBytes = null, locations = [], maps = null, blocks = null, built, climateAt, currentPixel, collider = null, pixelTranslation = null, floatingFrame = null, gpu = null, client = null,
-  canRunHeavy = () => true, onFloorRefreshed = null, onSeafloorBuilt = null, canMutateTerrainData = () => true, clock = () => performance.now(), ether = null }) {
+  canRunHeavy = () => true, onFloorRefreshed = null, onSeafloorBuilt = null, canMutateTerrainData = () => true, clock = () => performance.now(), ether = null, asyncOpen = null }) {
   const continent = !!woods?.isTamrielGround;   // TAMRIEL-DEEP: the land past the Bay streams - its sea is carved by its own bake
+  let resolvedEther = ether;
+  if (!client && typeof asyncOpen === 'function') {
+    let realDw = null;
+    let disposedEarly = false;
+    const ready = (async () => {
+      const loaded = await asyncOpen(() => disposedEarly);
+      if (!loaded || disposedEarly) return null;
+      resolvedEther = loaded.ether ?? null;
+      realDw = openDeepWaters({ woods, woodsBytes, rects: loaded.rects, ether: resolvedEther, continent });
+      return await realDw.ready;
+    })();
+    const deferredDw = {
+      ready,
+      buildPixel: (job, centre) => realDw ? realDw.buildPixel(job, centre) : Promise.resolve(null),
+      setTamriel: (o) => realDw?.setTamriel?.(o),
+      dispose: () => { disposedEarly = true; realDw?.dispose?.(); },
+      get onWorker() { return !!realDw?.onWorker; },
+    };
+    return createDeepWatersHostWithDw({
+      woods, built, climateAt, currentPixel, collider, pixelTranslation, floatingFrame, gpu,
+      canRunHeavy, onFloorRefreshed, onSeafloorBuilt, canMutateTerrainData, clock,
+      continent, dw: deferredDw, ready, getEther: () => resolvedEther,
+    });
+  }
   const dw = client ?? openDeepWaters({ woods, woodsBytes, rects: deepWatersLocationRects(woods, locations, maps, blocks, meetsTown), ether, continent });   // ACROSS-EDGE: and the towns the meets read
+  return createDeepWatersHostWithDw({
+    woods, built, climateAt, currentPixel, collider, pixelTranslation, floatingFrame, gpu,
+    canRunHeavy, onFloorRefreshed, onSeafloorBuilt, canMutateTerrainData, clock,
+    continent, dw, ready: dw.ready, getEther: () => ether,
+  });
+}
+
+function createDeepWatersHostWithDw({ woods, built, climateAt, currentPixel, collider, pixelTranslation, floatingFrame, gpu,
+  canRunHeavy, onFloorRefreshed, onSeafloorBuilt, canMutateTerrainData, clock, continent, dw, ready, getEther }) {
   let bake = null;
   let disposed = false;
   const deferred = new Map();   // key -> entry, promoted when its turn comes
@@ -233,11 +267,11 @@ export function createDeepWatersHost({ woods, woodsBytes = null, locations = [],
     if (key === continentOf) return;
     continentOf = key;
     continentFrame = trace ? tamrielWaterFrame() : null;
-    dw.setTamriel?.({ trace, fit });
+    dw?.setTamriel?.({ trace, fit });
   }
   /** ETHER-DEEP: the climate read clamped to the map the pixel (px, py) is answered in - the Bay's, or the Eltheric's box
    *  (TAMRIEL-DEEP: or the continent's frame). */
-  const climateIn = (px, py) => { const f = waterFrameOf(px, py, ether, continentFrame); return (x, y) => climateAt(clampInt(x, f.x0, f.x0 + f.w - 1), clampInt(y, f.y0, f.y0 + f.h - 1)); };
+  const climateIn = (px, py) => { const f = waterFrameOf(px, py, getEther(), continentFrame); return (x, y) => climateAt(clampInt(x, f.x0, f.x0 + f.w - 1), clampInt(y, f.y0, f.y0 + f.h - 1)); };
 
   function jobFor({ px, py, samples, tilemap, tilemapBytes }) {
     const climates = new Array(9);
@@ -269,7 +303,7 @@ export function createDeepWatersHost({ woods, woodsBytes = null, locations = [],
    *  Eltheric Ocean's box is a bake's own frame (etherWatersBake.js) - carved as the Bay is, by its own coastline. */
   function promote(pixel) {
     syncContinent();
-    if (!inFrame(waterFrameOf(pixel.px, pixel.py, ether, continentFrame), pixel.px, pixel.py) || isDry(pixel)) return Promise.resolve(null);
+    if (!inFrame(waterFrameOf(pixel.px, pixel.py, getEther(), continentFrame), pixel.px, pixel.py) || isDry(pixel)) return Promise.resolve(null);
     return dw.buildPixel(jobFor(pixel), centre());
   }
 
@@ -337,14 +371,14 @@ export function createDeepWatersHost({ woods, woodsBytes = null, locations = [],
     for (const e of built.values()) deferred.set(keyOf(e), e);
   }
 
-  dw.ready.then((b) => {
+  ready.then((b) => {
     if (disposed || !b) return;
     bake = b;
     refreshAll();
   });
 
   return {
-    get ready() { return dw.ready; },
+    get ready() { return ready; },
     get bake() { return bake; },
     get pendingCount() { return deferred.size + (inFlight ? 1 : 0); },
 
@@ -581,7 +615,7 @@ export function createDeepWatersHost({ woods, woodsBytes = null, locations = [],
       disposed = true;
       deferred.clear();
       for (const e of built.values()) release(e);
-      dw.dispose();
+      dw?.dispose?.();
     },
   };
 }

@@ -68,43 +68,36 @@ export async function loadQuestPack() {
   if (_pack) return _pack;
   _pack = (async () => {
     const tables = new Map();
-    await Promise.all(
-      Object.entries(tableFiles).map(async ([path, load]) => {
-        tables.set(baseName(path), stripBom(await load()));
-      }),
-    );
     const quests = new Map();
     const patchable = new Map(); // SHAM-TRAIL: a DFU quest the port patches, kept as shipped and patched as it is read
-    await Promise.all(
-      Object.entries(questFiles).map(async ([path, load]) => {
-        const name = baseName(path);
-        const text = stripBom(await load());
-        if (QUEST_PATCHES[name]) patchable.set(name, text);
-        quests.set(name, text.split(/\r?\n/));
-      }),
-    );
-    await Promise.all(
-      Object.entries(modQuestFiles).map(async ([path, load]) => {
-        const name = baseName(path);
-        const text = stripBom(await load());
-        // FORAGE-FIX (bible/06-Systems/Foraging.md 12): Foraging's quest and list patches (Q7-Q9, Q13) over the author's
-        // own text - never an edit of it. A patch that no longer finds its line is a changed file: it warns and the
-        // author's text loads as shipped, so one mod's patch can never take the whole pack (and the scene) down with it.
-        let patched = text;
-        if (path.includes('/vendor/foraging/')) {
-          try {
-            patched = applyForageFix(name, text);
-          } catch (e) {
-            console.warn(`[questData] ${e.message} - loaded as shipped`);
-          }
+    const [loadedTables, loadedQuests, loadedMods] = await Promise.all([
+      Promise.all(Object.entries(tableFiles).map(async ([path, load]) => [baseName(path), stripBom(await load())])),
+      Promise.all(Object.entries(questFiles).map(async ([path, load]) => [baseName(path), stripBom(await load())])),
+      Promise.all(Object.entries(modQuestFiles).map(async ([path, load]) => [path, baseName(path), stripBom(await load())])),
+    ]);
+    for (const [name, text] of loadedTables) tables.set(name, text);
+    for (const [name, text] of loadedQuests) {
+      if (QUEST_PATCHES[name]) patchable.set(name, text);
+      quests.set(name, text.split(/\r?\n/));
+    }
+    for (const [path, name, text] of loadedMods) {
+      // FORAGE-FIX (bible/06-Systems/Foraging.md 12): Foraging's quest and list patches (Q7-Q9, Q13) over the author's
+      // own text - never an edit of it. A patch that no longer finds its line is a changed file: it warns and the
+      // author's text loads as shipped, so one mod's patch can never take the whole pack (and the scene) down with it.
+      let patched = text;
+      if (path.includes('/vendor/foraging/')) {
+        try {
+          patched = applyForageFix(name, text);
+        } catch (e) {
+          console.warn(`[questData] ${e.message} - loaded as shipped`);
         }
-        if (name.startsWith('QuestList-')) tables.set(name, patched);
-        else {
-          quests.set(name, patched.split(/\r?\n/));
-          patchable.delete(name);
-        } // a mod's quest of the name is the mod's, unpatched
-      }),
-    );
+      }
+      if (name.startsWith('QuestList-')) tables.set(name, patched);
+      else {
+        quests.set(name, patched.split(/\r?\n/));
+        patchable.delete(name);
+      } // a mod's quest of the name is the mod's, unpatched
+    }
     loadQuestTables(Object.fromEntries(tables));
     return {
       /** QuestList-<name>.txt (the QuestListsManager's dep). */

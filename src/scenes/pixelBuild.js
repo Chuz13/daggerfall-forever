@@ -126,6 +126,7 @@ import { lateSolidsOf } from '../player/lateSolid.js';   // ROCK-CLEAR: a pixel'
 import { standBridges } from '../world/road/bridgeModels.js';   // ROAD-LOOK: a road over a river wider than a ford crosses on a bridge
 import { meetsTown } from './townMeetsHost.js';   // ACROSS-EDGE: the towns a pixel's ground meets
 import { sightMarksOf } from '../world/signSolid.js';   // FIELD BUGS 2026-10-25i SIGN-PASS: a shop's sign stops a body where it stands, never where it hangs
+import { getProfileTag, recordPixelBuildProfile } from '../systems/save/bootProfiler.js';
 
 /** WL1: the renderer's word on which pictures may hold glass, for a static batch's merge to measure their windows. */
 const windowKeys = (r) => (r?.wlGlassKey ? (a, rec) => r.wlGlassKey(a, rec) : null);
@@ -271,6 +272,16 @@ export function createPixelBuild(host) {
     }
   }
   async function buildPixelNow(px, py, { roadsRetry = false } = {}) {
+    const _pbTag = getProfileTag();
+    const _pbT0 = _pbTag ? performance.now() : 0;
+    const _pbPhases = _pbTag ? [] : null;
+    let _pbMarkT = _pbT0;
+    const _pbMark = (name) => {
+      if (!_pbPhases) return;
+      const now = performance.now();
+      _pbPhases.push({ name, ms: Math.round(now - _pbMarkT) });
+      _pbMarkT = now;
+    };
     breather.reset();   // PERF7
     // IC-SWAP-BEHIND (scenes/swapBehind.js): `key` the build's own (its buckets, cover, gates, hold and ledger - the behind
     // key while its pixel's view stands), `pkey` the pixel's (what stands in `built`, its carries, its stale sets)
@@ -300,6 +311,7 @@ export function createPixelBuild(host) {
     if (groundLocation) locationRect = setLocationTiles(groundLocation, maps, blocks, seedTilemap);
     if (locationRect) locationRect.gateRoads = townGateRoads(groundLocation, maps, blocks);   // GATE-ROADS: its gates for the kernel to lay their roads (world/townGates.js)
     if (locationRect?.shape) locationRect.shapeWas = shapeBefore(locationRect.shape, (groundLocation.mapTableData?.mapId ?? 0) >>> 0);   // FB1028 YARDS Y2: the outline #1184 drew, its crops none (posted: its basis is not)
+    _pbMark('locationTiles');
     // WOD2: LocationLoader.AddLocation's DECISION (LocationLoader.cs:101-172),
     // taken here because it reads only the map data and the kernel needs
     // its rects. The region under the player is announced first
@@ -335,6 +347,7 @@ export function createPixelBuild(host) {
         wodPicks = null;
       }
     }
+    _pbMark('wodSettle');
     const climate = getWorldClimateSettings(maps.getClimateIndex(px, py));
     const climateBase = climate.climateType;
     // ECOTONE1: the pixel's neighbours' climates, when the blend is on - the kernel lays a border's tiles by the climate
@@ -364,6 +377,7 @@ export function createPixelBuild(host) {
       landform,   // LANDFORM1-3: the shaped ground, cut along the kernel's own network
       about: townMeets?.about(px, py, meetsTown(groundLocation) ? locationRect?.shape : null) ?? null,   // ACROSS-EDGE: the towns of its 3 x 3 its ground meets
     });
+    _pbMark('terrainGenWorker');
     const walkShut = dfLocation ? fabricWalkShut(townWalkShut(dfLocation, townGround, paths), dfLocation) : null;
     const yardShut = dfLocation ? yardWalkShut(fabricWalkShut(townWalkShut(dfLocation, yardGround ?? townGround, yardPaths ?? paths, true), dfLocation), walkShut, dfLocation) : null;   // FB1028 YARDS: the yards' ground as #1184 stood it   // TS6-TS7: its walkers' and its yards' ground the town's own, off its wall; TS10: the paths painted on it its roads; URBANIZER U3: and off its fences and dead ends' walls
     // DW-B: HandlePromote's synchronous arm - a pixel beside the player's is
@@ -402,6 +416,7 @@ export function createPixelBuild(host) {
     const vergeHalf = new Map();   // ECOTONE1: by summer archive - a border's flats are a neighbour climate's
     if (vergeNet) for (const a of new Set([climate.natureArchive, ...nature.map((f) => f.archive).filter((a) => a != null)])) vergeHalf.set(a, await halfWidthsOf(a));
     let vergeOff = 0;
+    _pbMark('snowAndVerge');
 
     // R9 tilemap pass: shared-index height grid + per-pixel tilemap
     // texture + one cached texture array per ground archive (loadGroundSet).
@@ -434,6 +449,7 @@ export function createPixelBuild(host) {
     const waterIndices = waterOn ? buildWaterIndices(tilemapBytes, stride) : null;
     const water = waterIndices ? renderer.createWaterSheet(waterIndices, waterSheetOf(bed, terrain)) : null;
     made.terrain = terrain; made.water = water;   // BUILD-FAIL1
+    _pbMark('groundSetsAndMesh');
     // EV3: the pixel's presentation bounds, pixel-local - seeded by the
     // terrain's own vertices, grown by every model and flat batch below.
     // EV4: dropped by the skirt depth so a future restride to the far
@@ -521,6 +537,7 @@ export function createPixelBuild(host) {
     /** @type {Map<number, {at: number[], box: number[], rects: number[][]}>} HOME-YARD: each building's own place and the box round its models, pixel-local; FB1009 HOME-FOOT: and the ground its models' faces cover */
     const pixelHomeFrames = new Map();
     const pixelDungeonDoors = [];   // CASTLE-GATE: the dungeon-entrance doors the town's blocks stand, each with its model's box and its outward normal
+    _pbMark('preTown');
     if (dfLocation) {
       // AUDIT 39 (#18): the skin reaches the layout, because the mill's
       // subrecord widens the block's building count and must not exist
@@ -538,6 +555,7 @@ export function createPixelBuild(host) {
       const places = yardTown || portTown ? await townPlacesFor(dfLocation, lefaySpot, climate?.people, loc, yardShut, () => breather.breathe()) : null;   // TS7: on the town's own ground; IC-STUTTER: a step at a time through the build's breather
       if (yardTown) yardSites = places.yards;
       if (portTown) portSites = places.ports;
+      _pbMark('townLayoutAndPlaces');
       const tilePos = getLocationTerrainTileOrigin(dfLocation);
       const locLocal = [tilePos.x * tileSide, avg * worldHeight + 2.0 * 0.025, tilePos.y * tileSide];
       witchFloor = locLocal[1] + BLOCK_FLATS_OFFSET_Y * GLOBAL_SCALE;   // WITCH1: as the block's own flats stand
@@ -1213,11 +1231,13 @@ export function createPixelBuild(host) {
     // pixel's bucket is in - inside the build, never raised by the first query of a frame in play
     collider.settle(key);
     await breather.breathe();
+    _pbMark('townModelsAndWalkers');
 
     // SIB1: DaggerfallTerrain.OnInstantiateTerrain - ApplyCurrentSeason
     // (false) before this terrain's batches take their material, so the
     // cache they read holds the season the clock says.
     if (await host.seasonsReady) await seasons.onTerrainInstantiated();
+    _pbMark('seasonsReady');
     const seasonsGen = seasons?.generation ?? 0;   // AUDIT 61: the install the lookups below read - not the one standing at publish
     const flatAnims = new FlatAnimator();   // FA1
     const batches = [];
@@ -1471,6 +1491,7 @@ export function createPixelBuild(host) {
     // sphere's passes and a texture group at a time, and hands createMesh the
     // spheres it measured, so createMesh walks nothing again. Same arrays,
     // same spheres, byte for byte; the pixel publishes a few frames later.
+    _pbMark('flatsAndTrees');
     const staticMerged = await staticBuilder.finishSliced(() => breather.breathe());   // PERF4
     const staticBatch = staticMerged ? renderer.createMesh(staticMerged, { bounds: staticMerged.bounds }) : null;
     made.staticBatch = staticBatch;   // BUILD-FAIL1
@@ -1698,6 +1719,17 @@ export function createPixelBuild(host) {
     // down too and then read its entry, throwing out of every build.
     if (!withRoads && terrainGen.hasRoads) {
       if (!roadsRetry) {
+        if (_pbTag) {
+          _pbMark('preRoadsRetry');
+          recordPixelBuildProfile({
+            tag: `${_pbTag}:preRetry`,
+            px,
+            py,
+            location: dfLocation?.name ?? null,
+            totalMs: Math.round(performance.now() - _pbT0),
+            phases: _pbPhases,
+          });
+        }
         swap.mark(px, py);   // IC-SWAP-BEHIND: built again behind the roadless view
         return buildPixelNow(px, py, { roadsRetry: true });
       }
@@ -1721,7 +1753,19 @@ export function createPixelBuild(host) {
     }
     // E3: RMBLayout's THIRD act on an exterior StaticNPC, and the stand
     // of its billboard, in that order (:372-377).
+    _pbMark('staticMergeAndDw');
     await standPixelNpcs(entry);
+    _pbMark('standPixelNpcs');
+    if (_pbTag) {
+      recordPixelBuildProfile({
+        tag: _pbTag,
+        px,
+        py,
+        location: dfLocation?.name ?? null,
+        totalMs: Math.round(performance.now() - _pbT0),
+        phases: _pbPhases,
+      });
+    }
     return entry;
   }
   /**
