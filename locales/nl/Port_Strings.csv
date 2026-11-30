@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Watercaustics
 features.waterCaustics.note,"Projecteert glinsterende zonlichtpatronen op ondiepe rivierbeddingen, vijvers en onderwaterterrein."
 features.foliageBacklight.title,Tegenlicht voor gebladerte
 features.foliageBacklight.note,Laat zonlicht zacht door gras en bladeren schijnen wanneer je richting de zon kijkt.
+"features.playerLightShadows.title","Schaduwen van spelerlicht"
+"features.playerLightShadows.note","Dynamische schaduwen van fakkel, lantaarn en Licht-spreuk. Gemiddeld (256) is zacht en licht; Hoog (512) is scherper."
+"features.playerLightShadows.medium","Gemiddeld (256)"
+"features.playerLightShadows.high","Hoog (512)"

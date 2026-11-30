@@ -11352,3 +11352,7 @@ features.waterCaustics.title,Water caustics
 features.waterCaustics.note,"Projects shimmering sunlight patterns onto shallow riverbeds, ponds, and underwater terrain."
 features.foliageBacklight.title,Foliage backlighting
 features.foliageBacklight.note,Lets sunlight shine softly through grass blades and tree foliage when looking toward the sun.
+"features.playerLightShadows.title","Player light shadows"
+"features.playerLightShadows.note","Dynamic shadows from your torch, lantern, and Light spell. Medium (256) is soft and lightweight; High (512) is sharper."
+"features.playerLightShadows.medium","Medium (256)"
+"features.playerLightShadows.high","High (512)"

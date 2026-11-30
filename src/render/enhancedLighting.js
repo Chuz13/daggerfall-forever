@@ -239,6 +239,14 @@ export function foliageBacklightOn(search = globalThis.location?.search ?? '') {
   return isEnhanced(search) && !!getPref('foliageBacklight') && pageParam('foliagebacklight', search) !== 'off';
 }
 
+/** STAGE2: Player torch/lantern/Light-spell shadows (`?playerlightshadow=off|medium|high` kill-door). */
+export function playerLightShadowsMode(search = globalThis.location?.search ?? '') {
+  if (!isEnhanced(search)) return 'off';
+  const door = pageParam('playerlightshadow', search);
+  const raw = door === 'off' || door === 'medium' || door === 'high' ? door : door === 'on' ? 'medium' : getPref('playerLightShadows');
+  return raw === 'off' || raw === 'high' ? raw : 'medium';
+}
+
 /** The exposure a page asks for: `?exposure=1.2` for tuning; EL_EXPOSURE
  *  otherwise. A non-number or a non-positive number is the default. */
 export function exposureFor(search = globalThis.location?.search ?? '') {

@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Caustiques de l’eau
 features.waterCaustics.note,Projette des motifs de lumière solaire chatoyants sur les fonds peu profonds et le relief sous-marin.
 features.foliageBacklight.title,Rétroéclairage du feuillage
 features.foliageBacklight.note,Laisse la lumière du soleil traverser doucement l’herbe et le feuillage face au soleil.
+"features.playerLightShadows.title","Ombres de la lumière du joueur"
+"features.playerLightShadows.note","Ombres dynamiques de votre torche, lanterne et sort de Lumière. Moyen (256) est doux et léger ; Élevé (512) est plus net."
+"features.playerLightShadows.medium","Moyen (256)"
+"features.playerLightShadows.high","Élevé (512)"

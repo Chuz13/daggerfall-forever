@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Каустики воды
 features.waterCaustics.note,"Проецирует живые солнечные блики на мелководье, дно рек, прудов и подводный рельеф."
 features.foliageBacklight.title,Просвет листвы
 features.foliageBacklight.note,"Мягко подсвечивает траву и листву деревьев на просвет, когда вы смотрите в сторону солнца."
+"features.playerLightShadows.title","Тени от света игрока"
+"features.playerLightShadows.note","Динамические тени от факела, фонаря и заклинания «Свет». Средние (256) — мягкие и лёгкие; высокие (512) — чётче."
+"features.playerLightShadows.medium","Средние (256)"
+"features.playerLightShadows.high","Высокие (512)"

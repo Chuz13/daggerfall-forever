@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Vízi kausztikák
 features.waterCaustics.note,"Csillogó napfénymintákat vetít a sekély folyómedrekre, tavakra és a víz alatti terepre."
 features.foliageBacklight.title,Lombozat ellenfény
 features.foliageBacklight.note,"A napfény lágyan átragyog a fűszálakon és a lombkoronán, amikor a nap felé nézel."
+"features.playerLightShadows.title","Játékos fényének árnyékai"
+"features.playerLightShadows.note","Dinamikus árnyékok fáklyából, lámpásból és Fény varázslatból. Közepes (256) lágy és könnyű; Magas (512) élesebb."
+"features.playerLightShadows.medium","Közepes (256)"
+"features.playerLightShadows.high","Magas (512)"

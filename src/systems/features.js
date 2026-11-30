@@ -731,6 +731,22 @@ export const FEATURES = Object.freeze([
     control: Object.freeze({ store: 'prefs', key: 'characterShading', initial: true, online: 'player' }),
   }),
   Object.freeze({
+    id: 'player-light-shadows',
+    group: 'sight',
+    get title() { return t('features.playerLightShadows.title', 'Player light shadows'); },
+    get note() { return t('features.playerLightShadows.note', 'Dynamic shadows from your torch, lantern, and Light spell. Medium (256) is soft and lightweight; High (512) is sharper.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({
+      store: 'prefs', key: 'playerLightShadows', initial: 'medium', online: 'player',
+      tiers: Object.freeze([
+        tier('off', OFF),
+        tier('medium', () => t('features.playerLightShadows.medium', 'Medium (256)')),
+        tier('high', () => t('features.playerLightShadows.high', 'High (512)')),
+      ]),
+    }),
+  }),
+  Object.freeze({
     id: 'atmospheric-fog',
     group: 'sight',
     get title() { return t('features.atmosphericFog.title', 'Atmospheric fog'); },

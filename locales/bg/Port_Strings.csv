@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Водни каустики
 features.waterCaustics.note,"Прожектира трептящи слънчеви шарки по плитки речни дъна, езера и подводен терен."
 features.foliageBacklight.title,Просветване на листата
 features.foliageBacklight.note,Позволява на слънцето да прозира меко през тревата и листата при поглед към слънцето.
+"features.playerLightShadows.title","Сенки от светлината на играча"
+"features.playerLightShadows.note","Динамични сенки от факел, фенер и магия Светлина. Средни (256) са меки и леки; Високи (512) са по-остри."
+"features.playerLightShadows.medium","Средни (256)"
+"features.playerLightShadows.high","Високи (512)"

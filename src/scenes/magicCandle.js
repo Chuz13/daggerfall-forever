@@ -46,7 +46,7 @@
 
 import { billboardSize } from '../world/rmbFlats.js';
 import { LIGHTS_ARCHIVE } from '../world/city/cityLights.js';
-import { lightList, packLight, copyLights } from '../render/lightId.js';   // LIGHT-ID: the player's lights into the list through the one seam
+import { lightList, packLight, copyLights, adoptLight } from '../render/lightId.js';   // LIGHT-ID: the player's lights into the list through the one seam
 
 /** MagicCandleBehaviour + the prefab's Light, as numbers. */
 export const CANDLE = Object.freeze({
@@ -152,7 +152,7 @@ export function withPlayerLights(base, ...lights) {
       colors[i * 3] = c[0]; colors[i * 3 + 1] = c[1]; colors[i * 3 + 2] = c[2];
     });
     colors.set(base.colors.subarray(0, keep), live.length * 3);
-    return { data, colors, carried: data.carried };   // MAC-T1: the mask rides the pair too
+    return { data, colors, carried: data.carried, ...(data.playerCast ? { playerCast: data.playerCast } : {}) };   // MAC-T1: the mask rides the pair too
   }
   const live = lights.filter(Boolean);
   if (!live.length) return base;
@@ -170,13 +170,20 @@ export function withPlayerLights(base, ...lights) {
   // dropped and thrown torches and the burning foes (droppedTorches.lights()), which sit over real billboards and
   // keep their glare. It rides the array as a property; the renderer lifts it off before it cuts the array to its cap.
   const carried = new Uint8Array(keep / 4 + live.length);
+  let playerCast = base.playerCast ? new Uint8Array(keep / 4 + live.length) : null;
   live.forEach((l, i) => {
     packLight(out, i, l);
     if (l.carried) carried[i] = 1;
+    if (l.playerCast) {
+      if (!playerCast) playerCast = new Uint8Array(keep / 4 + live.length);
+      playerCast[i] = 1;
+    }
   });
   copyLights(out, live.length, base, 0, keep / 4);
   if (base.carried) carried.set(base.carried.subarray(0, keep / 4), live.length);
+  if (base.playerCast && playerCast) playerCast.set(base.playerCast.subarray(0, keep / 4), live.length);
   out.carried = carried;
+  if (playerCast) out.playerCast = playerCast;
   return out;
 }
 
@@ -216,6 +223,7 @@ export function createMagicCandle({
       const size = billboardSize(t, CANDLE.record);
       basePos = [pos[0], pos[1], pos[2]];
       batch = renderer.createBillboardBatch(CANDLE.archive, CANDLE.record, size, [basePos]);
+      batch.noShadow = true;
       onSpawn?.(batch);
     }).catch(() => { warming = false; });
   }
@@ -240,7 +248,7 @@ export function createMagicCandle({
       else batch.origin = [pos[0] - basePos[0], pos[1] - basePos[1], pos[2] - basePos[2]];
     },
     /** The point light, in nearestLights' own shape, or null. */
-    light: () => (lit ? { x: pos[0], y: pos[1], z: pos[2], range: CANDLE.range, carried: true } : null),   // MAC-T1: the candle is the player's own light too
+    light: () => (lit ? adoptLight({ playerCast: true, x: pos[0], y: pos[1], z: pos[2], range: CANDLE.range, carried: true }, pos) : null),   // MAC-T1: the candle is the player's own light too
     batch: () => batch,
     /** THE FOUR HOSTS RULE: a floating-origin recenter would leave the
      *  candle behind in the old space - its centre is baked into a

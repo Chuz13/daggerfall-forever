@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Kaustyki wody
 features.waterCaustics.note,"Rzutuje migoczące wzory światła słonecznego na płytkie dna rzek, stawy i podwodny teren."
 features.foliageBacklight.title,Podświetlenie roślinności
 features.foliageBacklight.note,"Pozwala światłu słonecznemu delikatnie prześwitywać przez trawę i liście, gdy patrzysz pod słońce."
+"features.playerLightShadows.title","Cienie światła gracza"
+"features.playerLightShadows.note","Dynamiczne cienie z pochodni, latarni i zaklęcia Światła. Średnie (256) są miękkie i lekkie; Wysokie (512) są ostrzejsze."
+"features.playerLightShadows.medium","Średnie (256)"
+"features.playerLightShadows.high","Wysokie (512)"

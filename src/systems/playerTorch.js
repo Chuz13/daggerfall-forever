@@ -64,6 +64,7 @@ import { getBool } from './settings/settings.js'; // T1: EnablePlayerTorch reads
 import { setLightSource } from './lightSource.js'; // DISC7: the light in hand's one door
 import { modSetting } from './modSettings.js'; // HT-WAIST: the lantern-at-the-waist switch, on Handheld Torches' pane
 import { localizedText } from './textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language
+import { adoptLight } from '../render/lightId.js'; // STAGE2: stable lightId for moverDirect / SC1 cache
 
 /** tickTimeInterval (:26) - REAL seconds, not game minutes. */
 export const TORCH_TICK_SECONDS = 20;
@@ -195,10 +196,11 @@ export function playerTorchLight(entity, feet, yaw = 0) {
   // below (Handheld Torches' flip, which puts a HELD lantern low in the hand, and Eye Of The Beholder's
   // TorchOffset) - decided per frame from the item, so a torch lit a moment later never inherits the hip.
   const o = lanternAtWaist(entity?.lightSource) ? (_waistOverride ?? LANTERN_HIP) : (_offsetOverride ?? TORCH_OFFSET);
-  return {
+  const rec = {
     x: feet[0] - r[0] * o.left + f[0] * o.forward,
     y: feet[1] + o.up,
     z: feet[2] - r[2] * o.left + f[2] * o.forward,
+    playerCast: true,
     range: st.range,
     // MAC-T1 (Mac, 2026-09-18: "a ball of light that hovers over the third person character when having a torch
     // equipped"): THE LIGHT IN THE HAND SAYS SO. EL7's "no glare for the torch in the hand" was written as "within
@@ -209,6 +211,7 @@ export function playerTorchLight(entity, feet, yaw = 0) {
     // fact and the three laws read it. The composer (magicCandle.withPlayerLights) turns it into a per-light mask.
     carried: true,
   };
+  return adoptLight(rec, st);
 }
 
 /** HT1: Handheld Torches writes PlayerTorch's localPosition itself

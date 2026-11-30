@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Wasser-Kaustiken
 features.waterCaustics.note,"Projiziert schimmernde Sonnenlicht-Muster auf seichte Flussbetten, Teiche und Unterwasser-Gelände."
 features.foliageBacklight.title,Blattwerk-Gegenlicht
 features.foliageBacklight.note,"Lässt Sonnenlicht weich durch Grashalme und Laub scheinen, wenn man Richtung Sonne blickt."
+"features.playerLightShadows.title","Schatten des Spielerlichts"
+"features.playerLightShadows.note","Dynamische Schatten von Fackel, Laterne und Lichtzauber. Mittel (256) ist weich und leicht; Hoch (512) ist schärfer."
+"features.playerLightShadows.medium","Mittel (256)"
+"features.playerLightShadows.high","Hoch (512)"

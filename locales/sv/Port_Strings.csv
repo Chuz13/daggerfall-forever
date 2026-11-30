@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Vattenkaustik
 features.waterCaustics.note,"Projicerar glittrande solljusmönster på grunda flodbäddar, dammar och undervattensterräng."
 features.foliageBacklight.title,Motljus i lövverk
 features.foliageBacklight.note,Låter solljus lysa mjukt genom gräs och löv när du tittar mot solen.
+"features.playerLightShadows.title","Skuggor från spelarens ljus"
+"features.playerLightShadows.note","Dynamiska skuggor från fackla, lykta och Ljus-besvärjelse. Medel (256) är mjuk och lätt; Hög (512) är skarpare."
+"features.playerLightShadows.medium","Medel (256)"
+"features.playerLightShadows.high","Hög (512)"
