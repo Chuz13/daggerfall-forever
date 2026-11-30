@@ -5221,7 +5221,7 @@ function handleGfxCommand(args = []) {
   const tok = String(args[0] ?? 'status').toLowerCase();
   const arg = String(args[1] ?? '').toLowerCase();
   const statusLine = () =>
-    `GFX | coloredAo=${getPref('coloredAo') ? 'on' : 'off'} | characterShading=${getPref('characterShading') ? 'on' : 'off'} | playerLightShadows=${getPref('playerLightShadows')} | surfaceDetail=${getPref('surfaceDetail') ? 'on' : 'off'} | filmicGrading=${getPref('filmicGrading') ? 'on' : 'off'} | dualKawaseBloom=${getPref('dualKawaseBloom') ? 'on' : 'off'} | atmosphericFog=${getPref('atmosphericFog')} | waterCaustics=${getPref('waterCaustics') ? 'on' : 'off'} | foliageBacklight=${getPref('foliageBacklight') ? 'on' : 'off'} | (EL=${getPref('enhancedLighting') ? 'on' : 'off'}, Water=${getPref('enhancedWater') ? 'on' : 'off'}, Env=${String(getPref('enhancedEnvironments'))})`;
+    `GFX | coloredAo=${getPref('coloredAo') ? 'on' : 'off'} | characterShading=${getPref('characterShading') ? 'on' : 'off'} | playerLightShadows=${getPref('playerLightShadows')} | surfaceDetail=${getPref('surfaceDetail') ? 'on' : 'off'} | filmicGrading=${getPref('filmicGrading') ? 'on' : 'off'} | dualKawaseBloom=${getPref('dualKawaseBloom') ? 'on' : 'off'} | sunContact=${getPref('sunContactShadows') ? 'on' : 'off'} | fxaa=${getPref('fxaa') ? 'on' : 'off'} | cas=${getPref('casSharpening') ? 'on' : 'off'} | atmosphericFog=${getPref('atmosphericFog')} | waterCaustics=${getPref('waterCaustics') ? 'on' : 'off'} | foliageBacklight=${getPref('foliageBacklight') ? 'on' : 'off'} | (EL=${getPref('enhancedLighting') ? 'on' : 'off'}, Water=${getPref('enhancedWater') ? 'on' : 'off'}, Env=${String(getPref('enhancedEnvironments'))})`;
   if (!tok || tok === 'status') return statusLine();
   const boolSet = (key, label) => {
     const cur = !!getPref(key);
@@ -5234,6 +5234,9 @@ function handleGfxCommand(args = []) {
   if (tok === 'surface' || tok === 'bump' || tok === 'detail' || tok === 'surfacedetail') return boolSet('surfaceDetail', 'surfaceDetail');
   if (tok === 'filmic' || tok === 'agx' || tok === 'grade' || tok === 'tonemap' || tok === 'filmicgrading') return boolSet('filmicGrading', 'filmicGrading');
   if (tok === 'bloom' || tok === 'kawase' || tok === 'dualkawase' || tok === 'dualkawasebloom') return boolSet('dualKawaseBloom', 'dualKawaseBloom');
+  if (tok === 'suncontact' || tok === 'contact' || tok === 'suncontactshadows') return boolSet('sunContactShadows', 'sunContactShadows');
+  if (tok === 'fxaa' || tok === 'aa') return boolSet('fxaa', 'fxaa');
+  if (tok === 'cas' || tok === 'sharp' || tok === 'sharpen' || tok === 'cassharpening') return boolSet('casSharpening', 'casSharpening');
   if (tok === 'plshadow' || tok === 'pl' || tok === 'playerlight' || tok === 'torchshadow') {
     const cur = String(getPref('playerLightShadows') ?? 'medium');
     const order = ['off', 'medium', 'high'];
@@ -5262,18 +5265,21 @@ function handleGfxCommand(args = []) {
     setPref('surfaceDetail', on);
     setPref('filmicGrading', on);
     setPref('dualKawaseBloom', on);
+    setPref('sunContactShadows', on);
+    setPref('fxaa', on);
+    setPref('casSharpening', on);
     setPref('atmosphericFog', on ? 'full' : 'off');
     setPref('waterCaustics', on);
     setPref('foliageBacklight', on);
     return `GFX all -> ${on ? 'ON' : 'OFF'}\n${statusLine()}`;
   }
-  return 'Usage: gfx [status | ao [on|off] | char [on|off] | plshadow [off|medium|high] | surface [on|off] | filmic [on|off] | bloom [on|off] | fog [full|sun|off] | caustics [on|off] | foliage [on|off] | all <on|off>]';
+  return 'Usage: gfx [status | ao [on|off] | char [on|off] | plshadow [off|medium|high] | surface [on|off] | filmic [on|off] | bloom [on|off] | suncontact [on|off] | fxaa [on|off] | cas [on|off] | fog [full|sun|off] | caustics [on|off] | foliage [on|off] | all <on|off>]';
 }
 
 registerCommand(
   'gfx',
-  'Toggle Stage 1-3 visual upgrades live: gfx [status|ao|char|plshadow|surface|filmic|bloom|fog|caustics|foliage|all]',
-  'gfx [status | ao [on|off] | char [on|off] | plshadow [off|medium|high] | surface [on|off] | filmic [on|off] | bloom [on|off] | fog [full|sun|off] | caustics [on|off] | foliage [on|off] | all <on|off>]',
+  'Toggle Stage 1-4 visual upgrades live: gfx [status|ao|char|plshadow|surface|filmic|bloom|suncontact|fxaa|cas|fog|caustics|foliage|all]',
+  'gfx [status | ao [on|off] | char [on|off] | plshadow [off|medium|high] | surface [on|off] | filmic [on|off] | bloom [on|off] | suncontact [on|off] | fxaa [on|off] | cas [on|off] | fog [full|sun|off] | caustics [on|off] | foliage [on|off] | all <on|off>]',
   handleGfxCommand,
 );
 registerCommand('visuals', 'Alias for gfx', 'visuals [args...]', handleGfxCommand);

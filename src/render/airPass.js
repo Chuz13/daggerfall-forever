@@ -699,6 +699,7 @@ uniform sampler2D uAO;   // EL6: the occlusion off the frame's own depth
 uniform float uAOMix;
 uniform float uAOColor;   // STAGE1: multi-bounce colored GTAO
 uniform float uColorGrade; // STAGE3: subtle filmic split-toning & vibrancy
+uniform vec2 uPostFx;      // STAGE4: x = FXAA 3.11 on, y = FidelityFX CAS strength
 uniform sampler2D uVol;  // VOL1: the lanterns' glow, tonemapped, through their shadows
 ${CODEC_GLSL}
 ${BAYER_GLSL}
@@ -709,10 +710,93 @@ vec3 multiBounceAO(float ao, vec3 albedo) {
   vec3 cc = 2.7552 * albedo + 0.6903;
   return max(vec3(ao), ((ao * a + b) * ao + cc) * ao);
 }
+float fxaaLuma(vec3 rgb) { return dot(rgb, vec3(0.299, 0.587, 0.114)); }
+const float FXAA_STEP[6] = float[6](1.0, 1.5, 2.0, 2.0, 4.0, 8.0);
 void main() {
-  vec3 c = airDecode(texture(uFrame, vUV).rgb);
   vec2 wuv = (vUV * uCanvas - uRect.xy) / uRect.zw;
-  if (wuv.x >= 0.0 && wuv.x <= 1.0 && wuv.y >= 0.0 && wuv.y <= 1.0) {
+  bool inWorld = wuv.x >= 0.0 && wuv.x <= 1.0 && wuv.y >= 0.0 && wuv.y <= 1.0;
+  vec3 frameSrgb = texture(uFrame, vUV).rgb;
+  if (inWorld && (uPostFx.x > 0.5 || uPostFx.y > 0.001)) {
+    vec2 px = 1.0 / uCanvas;
+    vec2 uvMin = (uRect.xy + 0.5) / uCanvas;
+    vec2 uvMax = (uRect.xy + uRect.zw - 0.5) / uCanvas;
+    vec3 rgbN = texture(uFrame, clamp(vUV + vec2(0.0, px.y), uvMin, uvMax)).rgb;
+    vec3 rgbS = texture(uFrame, clamp(vUV - vec2(0.0, px.y), uvMin, uvMax)).rgb;
+    vec3 rgbE = texture(uFrame, clamp(vUV + vec2(px.x, 0.0), uvMin, uvMax)).rgb;
+    vec3 rgbW = texture(uFrame, clamp(vUV - vec2(px.x, 0.0), uvMin, uvMax)).rgb;
+    if (uPostFx.x > 0.5) {
+      float lumaM = fxaaLuma(frameSrgb);
+      float lumaN = fxaaLuma(rgbN);
+      float lumaS = fxaaLuma(rgbS);
+      float lumaE = fxaaLuma(rgbE);
+      float lumaW = fxaaLuma(rgbW);
+      float lumaMin = min(lumaM, min(min(lumaN, lumaS), min(lumaE, lumaW)));
+      float lumaMax = max(lumaM, max(max(lumaN, lumaS), max(lumaE, lumaW)));
+      float lumaRange = lumaMax - lumaMin;
+      if (lumaRange >= max(0.0312, lumaMax * 0.125)) {
+        float lumaNW = fxaaLuma(texture(uFrame, clamp(vUV + vec2(-px.x, px.y), uvMin, uvMax)).rgb);
+        float lumaNE = fxaaLuma(texture(uFrame, clamp(vUV + vec2(px.x, px.y), uvMin, uvMax)).rgb);
+        float lumaSW = fxaaLuma(texture(uFrame, clamp(vUV + vec2(-px.x, -px.y), uvMin, uvMax)).rgb);
+        float lumaSE = fxaaLuma(texture(uFrame, clamp(vUV + vec2(px.x, -px.y), uvMin, uvMax)).rgb);
+        float lumaNS = lumaN + lumaS;
+        float lumaEW = lumaE + lumaW;
+        float edgeH = abs(-2.0 * lumaW + lumaNW + lumaSW) + abs(-2.0 * lumaM + lumaNS) * 2.0 + abs(-2.0 * lumaE + lumaNE + lumaSE);
+        float edgeV = abs(-2.0 * lumaN + lumaNW + lumaNE) + abs(-2.0 * lumaM + lumaEW) * 2.0 + abs(-2.0 * lumaS + lumaSW + lumaSE);
+        bool isHorz = edgeH >= edgeV;
+        float luma1 = isHorz ? lumaS : lumaW;
+        float luma2 = isHorz ? lumaN : lumaE;
+        float grad1 = luma1 - lumaM;
+        float grad2 = luma2 - lumaM;
+        bool is1Steepest = abs(grad1) >= abs(grad2);
+        float gradScaled = 0.25 * max(abs(grad1), abs(grad2));
+        float stepLen = isHorz ? px.y : px.x;
+        float lumaLocalAvg = is1Steepest ? 0.5 * (luma1 + lumaM) : 0.5 * (luma2 + lumaM);
+        if (is1Steepest) stepLen = -stepLen;
+        vec2 curUv = vUV + (isHorz ? vec2(0.0, stepLen * 0.5) : vec2(stepLen * 0.5, 0.0));
+        vec2 off = isHorz ? vec2(px.x, 0.0) : vec2(0.0, px.y);
+        vec2 uv1 = curUv - off;
+        vec2 uv2 = curUv + off;
+        float lumaEnd1 = 0.0, lumaEnd2 = 0.0;
+        bool reached1 = false, reached2 = false;
+        for (int i = 0; i < 6; i++) {
+          if (!reached1) {
+            lumaEnd1 = fxaaLuma(texture(uFrame, clamp(uv1, uvMin, uvMax)).rgb) - lumaLocalAvg;
+            reached1 = abs(lumaEnd1) >= gradScaled;
+            if (!reached1) uv1 -= off * FXAA_STEP[i];
+          }
+          if (!reached2) {
+            lumaEnd2 = fxaaLuma(texture(uFrame, clamp(uv2, uvMin, uvMax)).rgb) - lumaLocalAvg;
+            reached2 = abs(lumaEnd2) >= gradScaled;
+            if (!reached2) uv2 += off * FXAA_STEP[i];
+          }
+          if (reached1 && reached2) break;
+        }
+        float dist1 = isHorz ? (vUV.x - uv1.x) : (vUV.y - uv1.y);
+        float dist2 = isHorz ? (uv2.x - vUV.x) : (uv2.y - vUV.y);
+        bool isDir1 = dist1 < dist2;
+        bool isLumaCenterSmaller = lumaM < lumaLocalAvg;
+        bool correctVar = ((isDir1 ? lumaEnd1 : lumaEnd2) < 0.0) != isLumaCenterSmaller;
+        float edgeOff = correctVar ? (0.5 - min(dist1, dist2) / max(dist1 + dist2, 1e-5)) : 0.0;
+        float lumaAvg = (1.0 / 12.0) * (2.0 * (lumaNS + lumaEW) + lumaNW + lumaNE + lumaSW + lumaSE);
+        float subpix = clamp(abs(lumaAvg - lumaM) / lumaRange, 0.0, 1.0);
+        float subpixF = smoothstep(0.0, 1.0, subpix);
+        float subpixOff = subpixF * subpixF * 0.75;
+        float finalOff = max(edgeOff, subpixOff);
+        vec2 finalUv = clamp(vUV + (isHorz ? vec2(0.0, stepLen * finalOff) : vec2(stepLen * finalOff, 0.0)), uvMin, uvMax);
+        frameSrgb = texture(uFrame, finalUv).rgb;
+      }
+    }
+    if (uPostFx.y > 0.001) {
+      vec3 casMn = min(min(min(rgbN, rgbS), min(rgbE, rgbW)), frameSrgb);
+      vec3 casMx = max(max(max(rgbN, rgbS), max(rgbE, rgbW)), frameSrgb);
+      vec3 casAmp = sqrt(clamp(min(casMn, 2.0 - casMx) / max(casMx, vec3(1e-4)), 0.0, 1.0));
+      float casPeak = -1.0 / mix(8.0, 5.0, clamp(uPostFx.y, 0.0, 1.0));
+      vec3 casW = casAmp * casPeak;
+      frameSrgb = clamp((frameSrgb + (rgbN + rgbS + rgbE + rgbW) * casW) / (1.0 + 4.0 * casW), 0.0, 1.0);
+    }
+  }
+  vec3 c = airDecode(frameSrgb);
+  if (inWorld) {
     float aoRaw = texture(uAO, wuv).r;
     if (uAOColor > 0.5 && uAOMix > 0.0) {
       float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
@@ -1467,6 +1551,7 @@ export class AirPass {
             'uAOMix',
             'uAOColor',
             'uColorGrade',
+            'uPostFx',
             'uVol',
           ]),
         ),
@@ -1599,6 +1684,8 @@ export class AirPass {
     this.coloredAo = false; // STAGE1: enabled by renderer when coloredAoOn() is true
     this.filmicGrading = false; // STAGE3: AgX + split-toning
     this.dualKawaseBloom = false; // STAGE3: multi-scale Dual-Kawase bloom
+    this.fxaa = false; // STAGE4: FXAA 3.11 edge smoothing
+    this.cas = false; // STAGE4: FidelityFX CAS sharpening
     this.lum = null;
     this.adapt = null; // [a, b], this.adaptIndex the current
     this.adaptIndex = 0;
@@ -2627,6 +2714,7 @@ export class AirPass {
     gl.uniform1f(PR.uAOMix, prepared ? AIR_AO_RESOLVE : 0);
     if (PR.uAOColor) gl.uniform1f(PR.uAOColor, prepared && this.coloredAo ? 1 : 0);
     if (PR.uColorGrade) gl.uniform1f(PR.uColorGrade, prepared && this.filmicGrading ? 1 : 0);
+    if (PR.uPostFx) gl.uniform2f(PR.uPostFx, prepared && this.fxaa ? 1 : 0, prepared && this.cas ? 0.55 : 0);
     gl.activeTexture(gl.TEXTURE0);
     gl.uniform4fv(PR.uRect, rect);
     gl.uniform2fv(PR.uCanvas, this.canvas);

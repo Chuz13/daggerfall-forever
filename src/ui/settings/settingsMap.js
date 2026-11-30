@@ -64,6 +64,7 @@ export const CATEGORIES = Object.freeze([
       'feat:surface-detail',
       'feat:filmic-grading',
       'feat:dual-kawase-bloom',
+      'feat:sun-contact-shadows',
       'feat:modded-lighting',
       'feat:first-person-lighting',
       'Enhancements/DungeonAmbientLightScale',
@@ -124,6 +125,8 @@ export const CATEGORIES = Object.freeze([
       'Video/ShadowResolutionMode',
     ]),
     sec('effects', 'Post effects', [
+      'feat:fxaa',
+      'feat:cas-sharpening',
       'Effects/AntialiasingMethod',
       'Effects/AntialiasingFXAAFastMode',
       'Effects/AntialiasingSMAAQuality',
