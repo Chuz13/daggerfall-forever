@@ -234,6 +234,15 @@ export const FIRST_VISIT_COMPUTATIONS = Object.freeze({
     roots: [['src/world/tamriel/tamrielLand.js', 'fitBayToPicture']],
     skip: ['src/world/tamriel/bayFitKept.js', ...KEPT],
   },
+  dwRects: {
+    roots: [
+      ['src/world/deepWater/deepWatersClient.js', 'deepWatersLocationRects'],
+      ['src/world/etherWatersBake.js', 'etherPlaceRects'],
+      ['src/world/terrain/terrainTiles.js', 'locationRectReader'],
+      ['src/scenes/townMeetsHost.js', 'meetsTown'],
+    ],
+    skip: ['src/world/deepWater/deepWatersRectsCache.js', 'src/world/terrain/groundTilesKept.js', ...KEPT],
+  },
 });
 
 /** Every kept answer's pin, by its cache's name. */

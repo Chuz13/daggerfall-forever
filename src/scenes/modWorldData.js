@@ -59,14 +59,59 @@ const baseName = (path) => path.split('/').pop();
 export const WORLD_DATA_PRIORITY = Object.freeze({ 'beautiful-villages': 10, 'beautiful-cities': 20 });
 
 let _loaded = null;
+let _modWorldDataProfile = null;
+export function lastModWorldDataProfile() {
+  return _modWorldDataProfile;
+}
 const _packs = new Map(); // vendor -> opened pack (loaded for the game, or for a save's pins)
+const _prefetchedPackJson = new Map(); // vendor -> Promise<any|null> (overlapped with arena2Fetch)
+
+/**
+ * Starts fetching, gunzipping and parsing enabled WorldData packs ahead of `loadModWorldData()`
+ * so they overlap with `arena2Fetch` instead of running sequentially after `BLOCKS.BSA`.
+ */
+export function prefetchModWorldDataPacks() {
+  if (_loaded || !worldDataDoorOpen()) return;
+  for (const [path, url] of Object.entries(globPacks())) {
+    const vendor = vendorOf(path);
+    if (!vendor || _packs.has(vendor) || _prefetchedPackJson.has(vendor)) continue;
+    let on = false;
+    try {
+      on = modSetting(vendor, 'Enabled') === true;
+    } catch {
+      on = false;
+    }
+    if (!on) continue;
+    _prefetchedPackJson.set(
+      vendor,
+      (async () => {
+        try {
+          const res = await fetch(
+            url,
+            typeof AbortSignal?.timeout === 'function'
+              ? { signal: AbortSignal.timeout(PACK_FETCH_TIMEOUT_MS) }
+              : undefined,
+          );
+          if (!res.ok) return null;
+          const text = await readPackText(new Uint8Array(await res.arrayBuffer()));
+          return JSON.parse(text);
+        } catch {
+          return null;
+        }
+      })(),
+    );
+  }
+}
 /** Every vendored mod's world-data file onto the door, gated on that mod's
  *  Enabled (a mod that is off is a mod DFU never loaded). Once. */
 export async function loadModWorldData() {
   if (_loaded) return _loaded;
   _loaded = (async () => {
+    const tTotal = performance.now();
     installWorldDataReplacement();
+    const tArena = performance.now();
     await installArena(); // ARENA1: behind no switch and no door - the arena stands in every layout (world/arena/arenaCity.js)
+    const arenaMs = Math.round(performance.now() - tArena);
     installCapitals(); // TESA10: the same - the capitals' blocks and landmarks (world/capitalModels.js)
     installTownOutline(); // TOWN-SHAPES TS3: the same - the open cell of a town past the Bay (world/townOutline.js)
     installUrbanArt(); // URBANIZER: the same - the towns' own pictures (world/urban/urbanArt.js)
@@ -74,6 +119,7 @@ export async function loadModWorldData() {
     installCuratedBlocks(); // DELVE II (DLV5): the same - the curated blocks, each made of its base (world/dungeon/curatedInstall.js)
     const door = latchWorldDataDoor(); // WD3 (AUDIT WD3 P2/P3): Replace Game Artwork (online, the room) read once for the game
     let n = 0;
+    const tFiles = performance.now();
     await Promise.all(
       Object.entries(globFiles()).map(async ([path, load]) => {
         const vendor = vendorOf(path);
@@ -81,8 +127,10 @@ export async function loadModWorldData() {
         if (registerWorldDataAsset(baseName(path), json, () => modSetting(vendor, 'Enabled') === true)) n++;
       }),
     );
+    const filesMs = Math.round(performance.now() - tFiles);
     const itPatches = [],
       itOwn = []; // IT1: Immersive Travel's gate patches and what they rebuilt - its layer's
+    const tPatches = performance.now();
     await Promise.all(
       Object.entries(globPatches()).map(async ([path, load]) => {
         const vendor = vendorOf(path);
@@ -101,6 +149,7 @@ export async function loadModWorldData() {
         if (await registerWorldDataPatch(patch, isOn, { onServed })) n++;
       }),
     );
+    const patchesMs = Math.round(performance.now() - tPatches);
     // IT1: the carriages laid onto whichever gate the door serves - Beautiful Cities' too (world/immersiveTravelGates.js).
     // AUDIT IT1 G2: guarded - a world loads whatever the layer's patches say (this sits in every host's load)
     try {
@@ -118,6 +167,7 @@ export async function loadModWorldData() {
     // the packs fetched side by side (AUDIT WD3 B4); a mod is latched loaded only once its pack is on the door - one
     // that did not load (the network, an old browser with no DecompressionStream) is a mod not loaded, its towns
     // Daggerfall's and stamped so (AUDIT WD3 B1), and said (`worldDataPacksMissing`)
+    const tPacks = performance.now();
     const counts = await Promise.all(
       Object.entries(globPacks()).map(async ([path, url]) => {
         const vendor = vendorOf(path);
@@ -135,13 +185,24 @@ export async function loadModWorldData() {
         return got;
       }),
     );
+    const packsMs = Math.round(performance.now() - tPacks);
     // FIRST-VISIT: answers kept across launches, fetched before the world reads the towns the door serves - the boot
     // walks' ground tiles, for the door as it now serves (world/terrain/groundTilesKept.js), and the port towns' sites
     // (world/portSitesKept.js)
+    const tFirstVisit = performance.now();
     await Promise.all([
       prefetchGroundTiles({ blocksBytes: boundWorldDataBlocks()?.bytes ?? null, serving: worldDataBlocksServing() }),
       prefetchPortSites(),
     ]);
+    const firstVisitMs = Math.round(performance.now() - tFirstVisit);
+    _modWorldDataProfile = {
+      arena: arenaMs,
+      files: filesMs,
+      patches: patchesMs,
+      packs: packsMs,
+      firstVisit: firstVisitMs,
+      total: Math.round(performance.now() - tTotal),
+    };
     return n + counts.reduce((a, b) => a + b, 0);
   })();
   return _loaded;
@@ -188,13 +249,19 @@ async function loadPackFrom(vendor, url, isOn) {
     return 0;
   }
   try {
-    const res = await fetch(
-      url,
-      typeof AbortSignal?.timeout === 'function' ? { signal: AbortSignal.timeout(PACK_FETCH_TIMEOUT_MS) } : undefined,
-    ); // AUDIT WD3 B4: a stalled fetch never holds the boot
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const text = await readPackText(new Uint8Array(await res.arrayBuffer()));
-    const pack = openWorldDataPack(JSON.parse(text), { blocks, onRebuilt: spotCheck(vendor) });
+    const prefetched = _prefetchedPackJson.get(vendor);
+    if (prefetched) _prefetchedPackJson.delete(vendor);
+    let parsed = prefetched ? await prefetched : null;
+    if (!parsed) {
+      const res = await fetch(
+        url,
+        typeof AbortSignal?.timeout === 'function' ? { signal: AbortSignal.timeout(PACK_FETCH_TIMEOUT_MS) } : undefined,
+      ); // AUDIT WD3 B4: a stalled fetch never holds the boot
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await readPackText(new Uint8Array(await res.arrayBuffer()));
+      parsed = JSON.parse(text);
+    }
+    const pack = openWorldDataPack(parsed, { blocks, onRebuilt: spotCheck(vendor) });
     _packs.set(vendor, pack);
     quietLocationOverrides(true); // a pack's 7,000 towns are counted once here, not logged one by one as they are read
     const n = registerWorldDataPack(pack, isOn, { priority: WORLD_DATA_PRIORITY[vendor] ?? 0 });

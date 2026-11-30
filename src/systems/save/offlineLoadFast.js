@@ -1,6 +1,35 @@
 // @ts-check
 // Pure predicates and helpers for fast offline save loading (no network/realm changes).
 
+/** One-line hotfix kill-switch for all offline fast-boot / fast-load optimizations. */
+export const FAST_OFFLINE_BOOT = true;
+
+/**
+ * Whether offline fast-boot optimizations are active.
+ * Disabled when `FAST_OFFLINE_BOOT` is false, online, `?fastboot=off|0|false`,
+ * or `localStorage.df_fast_offline_boot` is `'off'|'0'|'false'`.
+ * @param {{ online?: boolean, params?: URLSearchParams|null, flag?: boolean, storage?: Storage|null }} [opts]
+ * @returns {boolean}
+ */
+export function fastOfflineBootOn({
+  online = false,
+  params = null,
+  flag = FAST_OFFLINE_BOOT,
+  storage = null,
+} = {}) {
+  if (!flag || online) return false;
+  const p = params?.get?.('fastboot');
+  if (p === 'off' || p === '0' || p === 'false') return false;
+  try {
+    const st = storage ?? globalThis.localStorage;
+    const v = st?.getItem?.('df_fast_offline_boot');
+    if (v === 'off' || v === '0' || v === 'false') return false;
+  } catch {
+    /* localStorage unavailable */
+  }
+  return true;
+}
+
 export const OFFLINE_BOOT_PIXEL_STUB = Object.freeze({
   centerHeight: 0,
   avgY: 0,
@@ -11,15 +40,16 @@ export const OFFLINE_BOOT_PIXEL_STUB = Object.freeze({
 /**
  * Whether `bootWorld` can skip building the throwaway start pixel when booting directly into an offline save.
  * Only true offline when the save has a valid version and a direct world or dungeon pixel target.
- * @param {{ online?: boolean, bootLoadPick?: any, snap?: any, saveVersion?: number }} [opts]
+ * @param {{ online?: boolean, bootLoadPick?: any, snap?: any, saveVersion?: number, enabled?: boolean }} [opts]
  */
 export function shouldSkipBootStartBuild({
   online = false,
   bootLoadPick = null,
   snap = null,
   saveVersion = 1,
+  enabled = true,
 } = {}) {
-  if (online || !bootLoadPick || !snap || snap.v !== saveVersion) return false;
+  if (!enabled || online || !bootLoadPick || !snap || snap.v !== saveVersion) return false;
   if (snap.locationKey === 'world') {
     return Number.isFinite(snap.world?.pixel?.x) && Number.isFinite(snap.world?.pixel?.y);
   }
@@ -32,10 +62,10 @@ export function shouldSkipBootStartBuild({
 /**
  * Whether an offline `?load` boot needs to wait on `arenaTraced` before running `worldQuickLoad`.
  * Saves inside the Iliac Bay (`onBay(px, py) === true`) do not depend on the beyond-Bay trace.
- * @param {{ online?: boolean, snap?: any, onBay?: (x: number, y: number) => boolean }} [opts]
+ * @param {{ online?: boolean, snap?: any, onBay?: (x: number, y: number) => boolean, enabled?: boolean }} [opts]
  */
-export function needsArenaTraceForSave({ online = false, snap = null, onBay = () => false } = {}) {
-  if (online || !snap) return true;
+export function needsArenaTraceForSave({ online = false, snap = null, onBay = () => false, enabled = true } = {}) {
+  if (!enabled || online || !snap) return true;
   if (snap.locationKey === 'world' && Number.isFinite(snap.world?.pixel?.x) && Number.isFinite(snap.world?.pixel?.y)) {
     return !onBay(snap.world.pixel.x, snap.world.pixel.y);
   }
@@ -53,10 +83,10 @@ export function needsArenaTraceForSave({ online = false, snap = null, onBay = ()
  * Whether `worldQuickLoad` needs to `await csa.preload()` before restoring mod data.
  * Offline saves with no placed boats, no temporary ship, no active boat helm, and no sailing cabin
  * can let `csa.preload()` finish in the background.
- * @param {{ online?: boolean, extras?: any, vendor?: string }} [opts]
+ * @param {{ online?: boolean, extras?: any, vendor?: string, enabled?: boolean }} [opts]
  */
-export function saveNeedsCsaPreload({ online = false, extras = null, vendor = 'Come Sail Away' } = {}) {
-  if (online) return true;
+export function saveNeedsCsaPreload({ online = false, extras = null, vendor = 'Come Sail Away', enabled = true } = {}) {
+  if (!enabled || online) return true;
   if (extras?.interior?.sailingCabin) return true;
   const rec = extras?.modData?.[vendor];
   if (!rec || typeof rec !== 'object') return false;

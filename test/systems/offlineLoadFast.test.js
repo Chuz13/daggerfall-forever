@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  FAST_OFFLINE_BOOT,
+  fastOfflineBootOn,
   OFFLINE_BOOT_PIXEL_STUB,
   shouldSkipBootStartBuild,
   needsArenaTraceForSave,
@@ -158,4 +160,42 @@ test('frameFitBudget: loading=true uses BUILD_SLICE_LOADING_MS while loading=fal
     frameFitBudget({ intervalMs: 16.7, busyMs: 14, awaited: false, loading: false }),
     BUILD_SLICE_FLOOR_MS,
   );
+});
+
+test('offlineLoadFast: fastOfflineBootOn kill-switch respects flag, online, URL params, and localStorage', () => {
+  assert.equal(FAST_OFFLINE_BOOT, true);
+  assert.equal(fastOfflineBootOn({ online: false, params: new URLSearchParams('') }), true);
+  assert.equal(fastOfflineBootOn({ online: true, params: new URLSearchParams('') }), false);
+  assert.equal(fastOfflineBootOn({ online: false, flag: false }), false);
+  for (const val of ['off', '0', 'false']) {
+    assert.equal(fastOfflineBootOn({ online: false, params: new URLSearchParams(`fastboot=${val}`) }), false);
+    assert.equal(
+      fastOfflineBootOn({
+        online: false,
+        params: new URLSearchParams(''),
+        storage: /** @type {any} */ ({ getItem: (k) => (k === 'df_fast_offline_boot' ? val : null) }),
+      }),
+      false,
+    );
+  }
+  assert.equal(
+    shouldSkipBootStartBuild({
+      online: false,
+      bootLoadPick: { mostRecent: true },
+      snap: { v: 1, locationKey: 'world', world: { pixel: { x: 104, y: 168 } } },
+      saveVersion: 1,
+      enabled: false,
+    }),
+    false,
+  );
+  assert.equal(
+    needsArenaTraceForSave({
+      online: false,
+      snap: { locationKey: 'world', world: { pixel: { x: 104, y: 168 } } },
+      onBay: () => true,
+      enabled: false,
+    }),
+    true,
+  );
+  assert.equal(saveNeedsCsaPreload({ online: false, extras: { modData: {} }, enabled: false }), true);
 });
