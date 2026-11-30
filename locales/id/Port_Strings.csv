@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Kaustik air
 features.waterCaustics.note,"Memproyeksikan pola sinar matahari berkilau ke dasar sungai dangkal, kolam, dan medan bawah air."
 features.foliageBacklight.title,Cahaya tembus dedaunan
 features.foliageBacklight.note,Membuat sinar matahari menembus lembut rumput dan dedaunan saat melihat ke arah matahari.
+"features.playerLightShadows.title","Bayangan cahaya pemain"
+"features.playerLightShadows.note","Bayangan dinamis dari obor, lentera, dan mantra Cahaya. Sedang (256) lembut dan ringan; Tinggi (512) lebih tajam."
+"features.playerLightShadows.medium","Sedang (256)"
+"features.playerLightShadows.high","Tinggi (512)"

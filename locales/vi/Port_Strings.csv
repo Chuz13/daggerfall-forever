@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Tán xạ đáy nước
 features.waterCaustics.note,"Chiếu hoa văn ánh nắng lấp lánh lên lòng sông nông, ao hồ và địa hình dưới nước."
 features.foliageBacklight.title,Ánh sáng xuyên tán lá
 features.foliageBacklight.note,Giúp ánh nắng xuyên nhẹ qua cỏ và tán lá khi bạn nhìn về phía mặt trời.
+"features.playerLightShadows.title","Đổ bóng ánh sáng người chơi"
+"features.playerLightShadows.note","Đổ bóng động từ đuốc, đèn lồng và phép Ánh sáng. Trung bình (256) mềm và nhẹ; Cao (512) sắc nét hơn."
+"features.playerLightShadows.medium","Trung bình (256)"
+"features.playerLightShadows.high","Cao (512)"

@@ -11306,3 +11306,7 @@ features.waterCaustics.title,물 커스틱
 features.waterCaustics.note,"얕은 강바닥, 연못, 수중 지형에 일렁이는 햇빛 무늬를 투영합니다."
 features.foliageBacklight.title,식생 역광 투과
 features.foliageBacklight.note,태양 쪽을 바라볼 때 풀잎과 나뭇잎 사이로 햇빛이 부드럽게 비쳐 보입니다.
+"features.playerLightShadows.title","플레이어 광원 그림자"
+"features.playerLightShadows.note","횃불, 랜턴, 빛 마법의 동적 그림자입니다. 중간(256)은 부드럽고 가볍고, 높음(512)은 더 선명합니다."
+"features.playerLightShadows.medium","중간 (256)"
+"features.playerLightShadows.high","높음 (512)"

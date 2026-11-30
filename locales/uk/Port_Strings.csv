@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Каустики води
 features.waterCaustics.note,"Проєктує мерехтливі сонячні візерунки на мілководдя, дно річок, ставків і підводний рельєф."
 features.foliageBacklight.title,Просвіт листя
 features.foliageBacklight.note,"М’яко підсвічує траву та листя дерев на просвіт, коли ви дивитеся в бік сонця."
+"features.playerLightShadows.title","Тіні від світла гравця"
+"features.playerLightShadows.note","Динамічні тіні від смолоскипа, ліхтаря та закляття «Світло». Середні (256) — м’які й легкі; високі (512) — чіткіші."
+"features.playerLightShadows.medium","Середні (256)"
+"features.playerLightShadows.high","Високі (512)"

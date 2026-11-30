@@ -1930,7 +1930,9 @@ export class Renderer {
     this._flashLightScratch = lightList(CLASSIC_MAX_LIGHTS);   // LIGHT-ID: a light list - the flash enters through the one seam, the identities beside it
     this._flashColorScratch = new Float32Array(CLASSIC_MAX_LIGHTS * 3);
     this._flashCarriedScratch = new Uint8Array(CLASSIC_MAX_LIGHTS);   // MAC-T1: the carried mask under the flash
+    this._flashPlayerCastScratch = new Uint8Array(CLASSIC_MAX_LIGHTS);   // STAGE2: playerCast mask under the flash
     this._pointCarried = null;   // MAC-T1: per-light, 1 for the light in the player's hand (withPlayerLights' mask), else null
+    this._pointPlayerCast = null;   // STAGE2: per-light, 1 for player's torch/lantern/Light-spell
     this._pointIds = null;   // LIGHT-ID: per-light, its producer's identity (render/lightId.js - the list's `ids`), else null (an anonymous list)
     this._everyLightNow = false;    // DISC15: this frame's host asked for the lo tier (everyLightCasts)
     this._everyLightPrev = false;   // DISC15: ...and the frame whose records the passes replay had asked too
@@ -2719,6 +2721,7 @@ export class Renderer {
       this._flashLightScratch = lightList(n);   // LIGHT-ID
       this._flashColorScratch = new Float32Array(n * 3);
       this._flashCarriedScratch = new Uint8Array(n);
+      this._flashPlayerCastScratch = new Uint8Array(n);
       this._pointColorScratch = new Float32Array(n * 3);
       this._pointColorDec = new Float32Array(n * 3);
     }
@@ -3317,6 +3320,7 @@ export class Renderer {
     if (this._everyLightNow !== this._everyLightPrev) { this._air?.invalidatePrev(); } this._everyLightPrev = this._everyLightNow; this._everyLightNow = false;   // LA-POST6: a door crossed either way is a cut - the air's contact march has no previous frame of this room (its prepare is below)
     sp.render({
       eye: this._shadowEye(), lightDir, sunScale: this._sunScale, pointLights: this._pointLights, carried: this._pointCarried,   // MAC-T1; TV1: the cascades about the focus
+      playerCast: this._pointPlayerCast, playerLightShadows: this._playerLightShadowsMode(),   // STAGE2: player torch/lantern/Light-spell shadows
       windowSun: this._wlSun,   // WL1: a building's frame - the sun's cascades drawn for the light its glass lets in, the glass cut
       ids: this._pointIds,   // LIGHT-ID: each light's identity - the pass knows a light that moved by it
       cascadeScale: this._focus[3] > 0.5 && this._focusWide ? SHADOW_VIEW_SCALE : 1,   // AUDIT DEEP R-3: and grown to the travel view's picture - AUDIT DEEP2 D7: once it is half risen (at the head the near cascade went from 1.2 cm texels to 4.7 in one frame, and back at the fall's end)
@@ -6157,6 +6161,7 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
       windowEmission: this._windowEmission,
       pointLights: this._pointLights,
       pointCarried: this._pointCarried,   // AUDIT LIGHT-NEAR1: the hand's mask rides with the lights (a subarray has no `.carried`)
+      pointPlayerCast: this._pointPlayerCast,
       pointIds: this._pointIds,   // LIGHT-ID: and their identities, for the same reason
       pointColor: this._pointColor,
       pointColors: this._pointColors,
@@ -6248,6 +6253,7 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     this.setWindowEmission(s.windowEmission);
     this.setPointLights(s.pointLights, s.pointColor, s.pointColors);
     this._pointCarried = s.pointCarried ?? null;   // AUDIT LIGHT-NEAR1: setPointLights read the mask off the array, and a snapshot's has none
+    this._pointPlayerCast = s.pointPlayerCast ?? null;
     this._pointIds = s.pointIds ?? null;   // LIGHT-ID: nor its identities
     this.setIndirectLight([s.indirect[0], s.indirect[1], s.indirect[2]], s.indirect[3], s.indirectColor);
     this._proj = s.proj; this._view = s.view; this._lightDir = s.lightDir;
@@ -6924,6 +6930,12 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
   _coloredAoOn() { return isEnhanced() && !!getPref('coloredAo') && pageParam('coloredao', globalThis.location?.search ?? '') !== 'off'; }
   _characterShadingOn() { return isEnhanced() && !!getPref('characterShading') && pageParam('charshade', globalThis.location?.search ?? '') !== 'off'; }
   _foliageBacklightOn() { return isEnhanced() && !!getPref('foliageBacklight') && pageParam('foliagebacklight', globalThis.location?.search ?? '') !== 'off'; }
+  _playerLightShadowsMode(search = globalThis.location?.search ?? '') {
+    if (!isEnhanced(search)) return 'off';
+    const door = pageParam('playerlightshadow', search);
+    const raw = door === 'off' || door === 'medium' || door === 'high' ? door : door === 'on' ? 'medium' : getPref('playerLightShadows');
+    return raw === 'off' || raw === 'high' ? raw : 'medium';
+  }
   _atmosphericFogMode() {
     if (!isEnhanced()) return 'off';
     const door = pageParam('atmofog', globalThis.location?.search ?? '');
@@ -7086,6 +7098,8 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     const carried = data.carried ?? null;
     this._pointCarried = carried ? carried.subarray(0, n) : null;
     this._pointLights = data.subarray ? data.subarray(0, n * 4) : data;
+    const playerCast = data.playerCast ?? null;
+    this._pointPlayerCast = playerCast ? playerCast.subarray(0, n) : null;
     if (color) this._pointColor = color;
     this._pointColors = colors ? (colors.subarray ? colors.subarray(0, n * 3) : colors) : null;
     this._pointColorGen++;   // LA-COST1: the colours' decode is due again (the memo in _pointColorData)
@@ -7116,6 +7130,11 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
       const m = this._flashCarriedScratch;
       m[0] = 0; m.set(this._pointCarried.subarray(0, keep), 1);
       this._pointCarried = m.subarray(0, keep + 1);
+    }
+    if (this._pointPlayerCast) {
+      const m = this._flashPlayerCastScratch;
+      m[0] = 0; m.set(this._pointPlayerCast.subarray(0, keep), 1);
+      this._pointPlayerCast = m.subarray(0, keep + 1);
     }
     // LIGHT-ID: the identities shift with them, the flash's own in slot 0 - an anonymous list's stay none
     if (this._pointIds) {

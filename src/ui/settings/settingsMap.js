@@ -60,6 +60,7 @@ export const CATEGORIES = Object.freeze([
       'feat:enhanced-lighting',
       'feat:colored-ao',
       'feat:character-shading',
+      'feat:player-light-shadows',
       'feat:modded-lighting',
       'feat:first-person-lighting',
       'Enhancements/DungeonAmbientLightScale',

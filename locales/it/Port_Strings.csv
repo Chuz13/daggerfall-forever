@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Caustiche dell’acqua
 features.waterCaustics.note,"Proietta riflessi solari scintillanti su fondali bassi, stagni e terreno subacqueo."
 features.foliageBacklight.title,Controluce del fogliame
 features.foliageBacklight.note,Lascia filtrare dolcemente la luce del sole attraverso erba e chiome guardando verso il sole.
+"features.playerLightShadows.title","Ombre della luce del giocatore"
+"features.playerLightShadows.note","Ombre dinamiche da torcia, lanterna e incantesimo Luce. Medio (256) è morbido e leggero; Alto (512) è più nitido."
+"features.playerLightShadows.medium","Medio (256)"
+"features.playerLightShadows.high","Alto (512)"

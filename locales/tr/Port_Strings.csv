@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Su kostikleri
 features.waterCaustics.note,"Sığ nehir yataklarına, göletlere ve su altı arazisine parıldayan güneş ışığı desenleri yansıtır."
 features.foliageBacklight.title,Bitki arkadan aydınlatma
 features.foliageBacklight.note,Güneşe doğru bakarken güneş ışığının çimen ve yapraklardan yumuşakça süzülmesini sağlar.
+"features.playerLightShadows.title","Oyuncu ışığı gölgeleri"
+"features.playerLightShadows.note","Meşale, fener ve Işık büyüsünden dinamik gölgeler. Orta (256) yumuşak ve hafiftir; Yüksek (512) daha keskindir."
+"features.playerLightShadows.medium","Orta (256)"
+"features.playerLightShadows.high","Yüksek (512)"

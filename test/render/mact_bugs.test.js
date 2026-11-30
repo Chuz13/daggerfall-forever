@@ -118,9 +118,10 @@ test('MAC-T2: an H typed into the chat line switches no hand - the field stops t
 // reads) skip a carried light in any camera. DFU's PlayerTorch is a bare point light with no flare.
 import { Renderer, WORLD_FRAME } from '../../src/render/renderer.js';
 import { EL_LANE, EL_MESH_FS, EL_TERRAIN_FS, EL_CHAR_FS } from '../../src/render/enhancedLighting.js';
-import { pickShadowCasters, pickShadowCaster } from '../../src/render/shadowPass.js';
+import { pickShadowCasters, pickShadowCaster, SHADOW_POINT_CASTERS } from '../../src/render/shadowPass.js';
 import { withPlayerLights } from '../../src/scenes/magicCandle.js';
 import { playerTorchLight } from '../../src/systems/playerTorch.js';
+import { setPref, _resetForTests as resetPrefs } from '../../src/systems/uiPrefs.js';
 import { perspective, mirrorProjectionX } from '../../src/world/mat4.js';
 
 const I = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
@@ -174,17 +175,26 @@ const lantern = new Float32Array([5, 2, 1, 14]);
 const torchEntity = { _torch: { range: 14 } };
 const thirdPersonTorch = () => playerTorchLight(torchEntity, [0, -0.9, -3], 0);   // the body 3 units ahead of the camera; the light at hand height
 
-test('MAC-T1 (a): the carried torch draws NO glare sprite in third person - the lantern beside it still does; strip the mask and the ball is back; the torch takes no caster slot and stands -2 in the caster table', () => {
+test('MAC-T1 (a): the carried torch draws NO glare sprite in third person - the lantern beside it still does; strip the mask and the ball is back; playerCast casts in medium/high while off keeps -2', () => {
+  resetPrefs();
   const torch = thirdPersonTorch();
   assert.equal(torch.carried, true, 'the torch record says what it is');
+  assert.equal(torch.playerCast, true, 'the torch record opts in to player light shadows');
   assert.ok(Math.hypot(torch.x, torch.y, torch.z) > 1.5, 'the third-person case: the light is past the 1.5 the old camera-distance proxy read');
   const masked = withPlayerLights(lantern, torch);
   assert.deepEqual([...masked.carried], [1, 0]);
+  assert.deepEqual([...masked.playerCast], [1, 0]);
   const on = glareFrame(masked);
   assert.equal(on.ap.stats.glares, 1, 'MAC-T1: one glare - the lantern\'s');
   assert.deepEqual(on.centres, [[5, 2, 1]], 'and it is the lantern, not the torch');
-  assert.equal(on.r.shadows.casterOf[0], -2, 'the hand\'s light is -2 in the caster table: no slot, no contact march');
-  assert.equal(on.r.shadows.casterOf[1], 0, 'the lantern is caster 0');
+  assert.ok(on.r.shadows.casterOf[0] >= SHADOW_POINT_CASTERS, 'medium default: player torch casts via a 256^2 lo slot');
+  assert.equal(on.r.shadows.casterOf[1], 0, 'the lantern keeps 512 caster 0');
+  setPref('playerLightShadows', 'off');
+  const offMode = glareFrame(masked);
+  assert.equal(offMode.ap.stats.glares, 1, 'off mode still draws NO glare sprite');
+  assert.equal(offMode.r.shadows.casterOf[0], -2, 'off mode: the hand\'s light is -2 in the caster table: no slot, no contact march');
+  assert.equal(offMode.r.shadows.casterOf[1], 0, 'the lantern is caster 0');
+  resetPrefs();
   // the deployed build's shape: the same array with no mask (the old law, distance from the camera alone)
   const bare = Float32Array.from(masked);
   const off = glareFrame(bare);

@@ -11306,3 +11306,7 @@ features.waterCaustics.title,水底焦散
 features.waterCaustics.note,將閃爍的陽光焦散波紋投射到淺河床、池塘與水下地形上。
 features.foliageBacklight.title,植被透光
 features.foliageBacklight.note,朝向太陽觀看時，讓陽光柔和地穿透草葉與樹冠。
+"features.playerLightShadows.title","玩家光源陰影"
+"features.playerLightShadows.note","火把、提燈與照明法術的動態陰影。中 (256) 柔和輕量；高 (512) 更清晰。"
+"features.playerLightShadows.medium","中 (256)"
+"features.playerLightShadows.high","高 (512)"

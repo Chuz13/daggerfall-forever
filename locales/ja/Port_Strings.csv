@@ -11306,3 +11306,7 @@ features.waterCaustics.title,水のコースティクス
 features.waterCaustics.note,浅瀬の川底や池、水中の地形に揺らめく太陽光の模様を投影します。
 features.foliageBacklight.title,草木の透過光
 features.foliageBacklight.note,太陽の方向を見たとき、草や木の葉に太陽光が柔らかく透けて光ります。
+"features.playerLightShadows.title","プレイヤー光源の影"
+"features.playerLightShadows.note","松明・ランタン・光魔法による動的な影。中 (256) は柔らかく軽量、高 (512) はより鮮明です。"
+"features.playerLightShadows.medium","中 (256)"
+"features.playerLightShadows.high","高 (512)"

@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Cáusticas da água
 features.waterCaustics.note,"Projeta padrões cintilantes de luz solar em leitos rasos, lagoas e terreno subaquático."
 features.foliageBacklight.title,Contraluz da folhagem
 features.foliageBacklight.note,Permite que a luz do sol atravesse suavemente a grama e as folhas ao olhar em direção ao sol.
+"features.playerLightShadows.title","Sombras da luz do jogador"
+"features.playerLightShadows.note","Sombras dinâmicas da sua tocha, lanterna e magia de Luz. Médio (256) é suave e leve; Alto (512) é mais nítido."
+"features.playerLightShadows.medium","Médio (256)"
+"features.playerLightShadows.high","Alto (512)"

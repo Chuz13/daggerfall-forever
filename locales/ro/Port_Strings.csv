@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Caustici ale apei
 features.waterCaustics.note,"Proiectează reflexii solare sclipitoare pe albiile puțin adânci, iazuri și terenul subacvatic."
 features.foliageBacklight.title,Lumină prin frunziș
 features.foliageBacklight.note,Lasă lumina soarelui să pătrundă ușor prin iarbă și frunziș când privești spre soare.
+"features.playerLightShadows.title","Umbrele luminii jucătorului"
+"features.playerLightShadows.note","Umbre dinamice de la torță, felinar și vraja Lumină. Mediu (256) este moale și ușor; Înalt (512) este mai clar."
+"features.playerLightShadows.medium","Mediu (256)"
+"features.playerLightShadows.high","Înalt (512)"

@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Vodní kaustiky
 features.waterCaustics.note,"Promítá třpytivé sluneční vzory na mělká dna řek, rybníky a podvodní terén."
 features.foliageBacklight.title,Prosvícení listoví
 features.foliageBacklight.note,Nechává sluneční světlo jemně prosvítat trávou a listím při pohledu ke slunci.
+"features.playerLightShadows.title","Stíny světla hráče"
+"features.playerLightShadows.note","Dynamické stíny z pochodně, lucerny a kouzla Světlo. Střední (256) jsou měkké a lehké; Vysoké (512) jsou ostřejší."
+"features.playerLightShadows.medium","Střední (256)"
+"features.playerLightShadows.high","Vysoké (512)"

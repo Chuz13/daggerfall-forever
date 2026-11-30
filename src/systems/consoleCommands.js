@@ -5221,7 +5221,7 @@ function handleGfxCommand(args = []) {
   const tok = String(args[0] ?? 'status').toLowerCase();
   const arg = String(args[1] ?? '').toLowerCase();
   const statusLine = () =>
-    `Stage1 GFX | coloredAo=${getPref('coloredAo') ? 'on' : 'off'} | characterShading=${getPref('characterShading') ? 'on' : 'off'} | atmosphericFog=${getPref('atmosphericFog')} | waterCaustics=${getPref('waterCaustics') ? 'on' : 'off'} | foliageBacklight=${getPref('foliageBacklight') ? 'on' : 'off'} | (EL=${getPref('enhancedLighting') ? 'on' : 'off'}, Water=${getPref('enhancedWater') ? 'on' : 'off'}, Env=${String(getPref('enhancedEnvironments'))})`;
+    `GFX | coloredAo=${getPref('coloredAo') ? 'on' : 'off'} | characterShading=${getPref('characterShading') ? 'on' : 'off'} | playerLightShadows=${getPref('playerLightShadows')} | atmosphericFog=${getPref('atmosphericFog')} | waterCaustics=${getPref('waterCaustics') ? 'on' : 'off'} | foliageBacklight=${getPref('foliageBacklight') ? 'on' : 'off'} | (EL=${getPref('enhancedLighting') ? 'on' : 'off'}, Water=${getPref('enhancedWater') ? 'on' : 'off'}, Env=${String(getPref('enhancedEnvironments'))})`;
   if (!tok || tok === 'status') return statusLine();
   const boolSet = (key, label) => {
     const cur = !!getPref(key);
@@ -5231,6 +5231,17 @@ function handleGfxCommand(args = []) {
   };
   if (tok === 'ao' || tok === 'coloredao') return boolSet('coloredAo', 'coloredAo');
   if (tok === 'char' || tok === 'charactershading') return boolSet('characterShading', 'characterShading');
+  if (tok === 'plshadow' || tok === 'pl' || tok === 'playerlight' || tok === 'torchshadow') {
+    const cur = String(getPref('playerLightShadows') ?? 'medium');
+    const order = ['off', 'medium', 'high'];
+    let next;
+    if (arg === 'off' || arg === '0') next = 'off';
+    else if (arg === 'medium' || arg === 'med' || arg === '256' || arg === 'on' || arg === '1') next = 'medium';
+    else if (arg === 'high' || arg === '512') next = 'high';
+    else next = order[(order.indexOf(cur) + 1) % order.length];
+    setPref('playerLightShadows', next);
+    return `playerLightShadows: ${next}`;
+  }
   if (tok === 'caustics' || tok === 'watercaustics') return boolSet('waterCaustics', 'waterCaustics');
   if (tok === 'foliage' || tok === 'backlight' || tok === 'foliagebacklight') return boolSet('foliageBacklight', 'foliageBacklight');
   if (tok === 'fog' || tok === 'atmosphericfog') {
@@ -5244,18 +5255,19 @@ function handleGfxCommand(args = []) {
     const on = arg !== 'off' && arg !== '0' && arg !== 'false';
     setPref('coloredAo', on);
     setPref('characterShading', on);
+    setPref('playerLightShadows', on ? 'medium' : 'off');
     setPref('atmosphericFog', on ? 'full' : 'off');
     setPref('waterCaustics', on);
     setPref('foliageBacklight', on);
-    return `Stage1 GFX all -> ${on ? 'ON' : 'OFF'}\n${statusLine()}`;
+    return `GFX all -> ${on ? 'ON' : 'OFF'}\n${statusLine()}`;
   }
-  return 'Usage: gfx [status | ao [on|off] | char [on|off] | fog [full|sun|off] | caustics [on|off] | foliage [on|off] | all <on|off>]';
+  return 'Usage: gfx [status | ao [on|off] | char [on|off] | plshadow [off|medium|high] | fog [full|sun|off] | caustics [on|off] | foliage [on|off] | all <on|off>]';
 }
 
 registerCommand(
   'gfx',
-  'Toggle Stage 1 visual upgrades live: gfx [status|ao|char|fog|caustics|foliage|all]',
-  'gfx [status | ao [on|off] | char [on|off] | fog [full|sun|off] | caustics [on|off] | foliage [on|off] | all <on|off>]',
+  'Toggle Stage 1-2 visual upgrades live: gfx [status|ao|char|plshadow|fog|caustics|foliage|all]',
+  'gfx [status | ao [on|off] | char [on|off] | plshadow [off|medium|high] | fog [full|sun|off] | caustics [on|off] | foliage [on|off] | all <on|off>]',
   handleGfxCommand,
 );
 registerCommand('visuals', 'Alias for gfx', 'visuals [args...]', handleGfxCommand);

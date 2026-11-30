@@ -1134,11 +1134,16 @@ export class ShadowPass {
     this._loFbos = [];
     this._loCap = 0;
     this._loSlotLight = new Float32Array(0);   // per lo slot, the light (x, y, z, far) its map was drawn from
+    this._loSlotId = new Float64Array(0);      // STAGE2: per lo slot, lightId for player-lo sticky matching
     this._loSlotSig = new Int32Array(0);       // ...and the static signature's (hash, count) it was drawn with
     this._loBuilt = new Uint8Array(0);
     this._loUnminded = new Uint8Array(0);      // LIGHT-ID: per lo slot, 1 while its map is kept unminded for a light holding a 512 slot
     this._loSlotOf = new Int32Array(SHADOW_CASTER_TABLE);
     this._loTaken = new Uint8Array(0);
+    this._castMaskScratch = new Uint8Array(SHADOW_CASTER_TABLE);   // STAGE2: carried mask with playerCast unmasked in High mode
+    this._playerLoParams = new Float32Array(4 * 4);   // STAGE2: active player-lo [x, y, z, far] for reaches()
+    this._playerLoCount = 0;
+    this._playerLoIdx = [];
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.bindTexture(gl.TEXTURE_2D_ARRAY, null);
     // the pool: records are minted once and reused by index
@@ -1256,6 +1261,7 @@ export class ShadowPass {
     this._loFbos = this._layerFbos(this.loTex, 6 * want);
     this._loCap = want;
     this._loSlotLight = new Float32Array(4 * want).fill(NaN);
+    this._loSlotId = new Float64Array(want);
     this._loSlotSig = new Int32Array(2 * want);
     this._loBuilt = new Uint8Array(want);
     this._loTaken = new Uint8Array(want);
@@ -1275,13 +1281,13 @@ export class ShadowPass {
    * the frame the light loses its 512 slot it reads its lo map, drawn then - a new one at once, a kept one asked its static
    * signature at once and redrawn if the room changed under it - so no lo map is read stale.
    */
-  _renderLo(f, L) {
+  _renderLo(f, L, reserveTop = 0) {
     const gl = this.gl, n = Math.min(L.length >> 2, SHADOW_CASTER_TABLE);
     let want = 0;
     for (let i = 0; i < n; i++) if (ShadowPass._castsAt(L, f.carried, i)) want++;
     if (want === 0) return;
-    this._ensureLo(want);
-    const cap = this._loCap, sl = this._loSlotLight, slotOf = this._loSlotOf, taken = this._loTaken, unminded = this._loUnminded;
+    this._ensureLo(want + reserveTop);
+    const cap = Math.max(0, this._loCap - reserveTop), sl = this._loSlotLight, slotOf = this._loSlotOf, taken = this._loTaken, unminded = this._loUnminded;
     slotOf.fill(-1); taken.fill(0);
     // LIGHT-ID: whether light i reads a 512 map this frame (its caster slot, set by render before this) - no lo map for it
     const hi = (i) => SHADOW_TUNING.loUnread !== false && this.casterOf[i] >= 0 && this.casterOf[i] < SHADOW_POINT_CASTERS;
@@ -1335,6 +1341,60 @@ export class ShadowPass {
       if (this.casterOf[i] === -1) this.casterOf[i] = casterWord(SHADOW_POINT_CASTERS + j, far);   // LA-SHADOW4: the map's far with it
     }
   }
+  /** STAGE2: Medium-tier (256^2) dynamic shadows for player's torch, lantern, and Light spell in the top `playerLo.length` lo slots. */
+  _renderPlayerLo(f, L, playerLo, anyDyn, idOf) {
+    const gl = this.gl;
+    const count = playerLo.length;
+    if (!count) return;
+    this._ensureLo(Math.max(this._loCap, count));
+    const baseSlot = Math.max(0, this._loCap - count);
+    const sl = this._loSlotLight, sid = this._loSlotId, taken = this._loTaken;
+    taken.fill(0, baseSlot, this._loCap);
+    const assigned = new Int32Array(count).fill(-1);
+    for (let p = 0; p < count; p++) {
+      const id = idOf(playerLo[p]);
+      if (id === NO_LIGHT_ID) continue;
+      for (let j = baseSlot; j < this._loCap; j++) {
+        if (!taken[j] && sid[j] === id) { assigned[p] = j; taken[j] = 1; break; }
+      }
+    }
+    for (let p = 0; p < count; p++) {
+      if (assigned[p] >= 0) continue;
+      for (let j = baseSlot; j < this._loCap; j++) if (!taken[j]) { assigned[p] = j; taken[j] = 1; break; }
+    }
+    for (let p = 0; p < count; p++) {
+      const i = playerLo[p], j = assigned[p];
+      if (j < 0) continue;
+      const o = j * 4;
+      const pos = [L[i * 4], L[i * 4 + 1], L[i * 4 + 2]];
+      const id = idOf(i);
+      const same = this._loBuilt[j] === 1 && (id !== NO_LIGHT_ID ? sid[j] === id : true) && samePlace(sl, o, pos, 0);
+      const far = same ? heldShadowFar(sl[o + 3], L[i * 4 + 3]) : shadowFarFor(L[i * 4 + 3]);
+      const sig = this._staticSignature(pos, far);
+      const staticChanged = !same || sl[o + 3] !== far || this._loSlotSig[j * 2] !== sig[0] || this._loSlotSig[j * 2 + 1] !== sig[1];
+      const dynActive = anyDyn && this._dynamicNear(pos, far, f.isSpectral, false, null) !== DYN_NONE;
+      if (staticChanged || dynActive) {
+        this._loSlotSig[j * 2] = sig[0]; this._loSlotSig[j * 2 + 1] = sig[1];
+        pointFaceMatrices(pos, far, this.faceVP);
+        for (let face = 0; face < 6; face++) {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, this._loFbos[j * 6 + face]);
+          gl.viewport(0, 0, SHADOW_LO_SIZE, SHADOW_LO_SIZE);
+          gl.clear(gl.DEPTH_BUFFER_BIT);
+          this.stats.pointDraws += this.replay(f, this.faceVP[face], pos, false, 0, 0, REPLAY_ALL, false);
+        }
+        this.stats.loFaces += 6;
+        this._loBuilt[j] = 1;
+        sid[j] = id;
+        sl[o] = pos[0]; sl[o + 1] = pos[1]; sl[o + 2] = pos[2]; sl[o + 3] = far;
+      }
+      this.stats.loSlots++;
+      this.casterOf[i] = casterWord(SHADOW_POINT_CASTERS + j, far);
+      if (this._playerLoCount < 4) {
+        const po = this._playerLoCount++ * 4;
+        this._playerLoParams[po] = pos[0]; this._playerLoParams[po + 1] = pos[1]; this._playerLoParams[po + 2] = pos[2]; this._playerLoParams[po + 3] = far;
+      }
+    }
+  }
   /** AUDIT SC1: the static cache's array and framebuffers, once, on the first frame the door is open. */
   _ensureCache() {
     if (this.cacheTex) return;
@@ -1383,6 +1443,10 @@ export class ShadowPass {
       const far = pp[k * 4 + 3];
       if (far > 0 && spheresTouch(cx, cy, cz, r, pp[k * 4], pp[k * 4 + 1], pp[k * 4 + 2], far)) return true;
     }
+    for (let k = 0; k < this._playerLoCount; k++) {
+      const po = k * 4, far = this._playerLoParams[po + 3];
+      if (far > 0 && spheresTouch(cx, cy, cz, r, this._playerLoParams[po], this._playerLoParams[po + 1], this._playerLoParams[po + 2], far)) return true;
+    }
     if (this.sunParams[3] > 0) {
       this._ensureSunPlanes();
       for (let c = 0; c < SHADOW_CASCADES.length; c++) if (!aabbOutside(this._sunPlanes[c], box, ox, oy, oz)) return true;
@@ -1393,6 +1457,10 @@ export class ShadowPass {
   reachesSphere(x, y, z, r) {
     const pp = this.pointParams;
     for (let k = 0; k < SHADOW_POINT_CASTERS; k++) if (pp[k * 4 + 3] > 0 && spheresTouch(x, y, z, r, pp[k * 4], pp[k * 4 + 1], pp[k * 4 + 2], pp[k * 4 + 3])) return true;
+    for (let k = 0; k < this._playerLoCount; k++) {
+      const po = k * 4, far = this._playerLoParams[po + 3];
+      if (far > 0 && spheresTouch(x, y, z, r, this._playerLoParams[po], this._playerLoParams[po + 1], this._playerLoParams[po + 2], far)) return true;
+    }
     if (this.sunParams[3] > 0) {
       this._ensureSunPlanes();
       for (let c = 0; c < SHADOW_CASCADES.length; c++) if (sphereInPlanes(this._sunPlanes[c], x, y, z, r)) return true;
@@ -1422,6 +1490,7 @@ export class ShadowPass {
     move(this._selfHeld, this._selfHeldN);
     move(this._slotLight, this._slotLight.length >> 2);
     move(this._loSlotLight, this._loSlotLight.length >> 2);
+    move(this._playerLoParams, this._playerLoCount);
     // AUDIT REACH: and the records IN HAND follow too - the frame's records are replayed at the next beginFrame
     // against the next frame's lights and eye (EL2), which the host has already moved; left behind, the crossing's
     // frame had no shadow at all and every cache was built twice (once empty). A batch's origin is the host's own
@@ -1781,6 +1850,7 @@ export class ShadowPass {
     this.frameNo++;
     this.stats.cascadesDrawn = 0; this.stats.facesDrawn = 0; this.stats.staticFaces = 0; this.stats.dynFaces = 0; this.stats.moverFaces = 0; this.stats.blits = 0; this.stats.cachedSlots = 0;   // SC1; LIGHT-ID
     this.stats.loSlots = 0; this.stats.loFaces = 0;   // DISC15
+    this._playerLoCount = 0;   // STAGE2
     // EMPTY-HOLD (2026-10-06, the player: "everything blinked at once ... it only happens with enhanced lighting on", on
     // every card): a frame that recorded NO caster (a hitch, a room's memory restored, a chunk swapped mid-frame) cleared
     // every lamp's map and forgot every slot - the whole room's shadows off for a frame and every cube redrawn on the
@@ -1838,13 +1908,20 @@ export class ShadowPass {
     // EL5: THE LANTERNS CAST TOO, sun or no sun - the nearest SHADOW_POINT_CASTERS
     // of them, each into its six layers; the replays are culled to the
     // lantern's range and the face's frustum, so a caster costs what it lights
+    const plMode = f.playerLightShadows ?? 'off';
+    const L = f.pointLights;
+    let pickCarried = f.carried;
+    if (plMode === 'high' && f.carried && f.playerCast && L?.length) {
+      const m = Math.min(L.length >> 2, SHADOW_CASTER_TABLE);
+      for (let i = 0; i < m; i++) this._castMaskScratch[i] = f.carried[i] && !f.playerCast[i] ? 1 : 0;
+      pickCarried = this._castMaskScratch;
+    }
     const selfAt = f.pointLights?.length ? this._selfCardAt(this._selfAt) : null;   // DISC29-E: the player's own card's place, or null (none drawn)
     const selfLamps = Math.max(0, Math.min(SHADOW_POINT_CASTERS, SHADOW_TUNING.selfLamps ?? SHADOW_SELF_LAMPS));   // STEADY-BALANCE
-    const casters = reserveSelfCasters(pickShadowCasters(f.pointLights, f.eye, SHADOW_POINT_CASTERS, f.carried, this._heldCasters, this._heldCasterN),   // MAC-T1; LIGHT-NEAR1; DISC6: last frame's casters keep their maps on a tie
-      f.pointLights, selfAt, selfLamps, SHADOW_POINT_CASTERS, f.carried, this._heldCasters, this._heldCasterN);   // AUDIT PRE-MERGE 0929 E3
+    const casters = reserveSelfCasters(pickShadowCasters(f.pointLights, f.eye, SHADOW_POINT_CASTERS, pickCarried, this._heldCasters, this._heldCasterN),   // MAC-T1; LIGHT-NEAR1; DISC6: last frame's casters keep their maps on a tie
+      f.pointLights, selfAt, selfLamps, SHADOW_POINT_CASTERS, pickCarried, this._heldCasters, this._heldCasterN);   // AUDIT PRE-MERGE 0929 E3
     this._heldCasterN = holdCasters(this._heldCasters, f.pointLights, casters);
     if (this.cacheOn && casters.length) this._ensureCache();   // AUDIT SC1
-    const L = f.pointLights;
     // MAC-T1: the hand's light is -2 in the caster table - no slot, and no contact march either (enhancedLighting reads
     // the same table): F3's "never for the light in the hand", said by name rather than by distance from the camera
     if (f.carried) for (let i = 0, m = Math.min(L.length >> 2, SHADOW_CASTER_TABLE); i < m; i++) if (f.carried[i]) this.casterOf[i] = -2;
@@ -1928,9 +2005,11 @@ export class ShadowPass {
       // shadow from lamp to lamp (a hall of ten lamps: 506 hops over 833 spots in one turn each, two on successive frames)
       // STEADY-BALANCE: the card's own lamps (SHADOW_SELF_LAMPS, two) steady or not - FLICKER-FIX's every lamp stacked a
       // silhouette per lamp behind the player at the crosshair; `due` below still redraws them every frame
+      const isPlayerLight = plMode === 'high' && !!(f.playerCast && f.playerCast[i]);
       const selfNear = selfAt ? (nearestRank(casters, L, selfAt, rank, this._selfHeld, this._selfHeldN) < selfLamps) : near;
-      if (selfAt && selfNear && selfN < SHADOW_POINT_CASTERS) { this._selfNext[selfN * 4] = pos[0]; this._selfNext[selfN * 4 + 1] = pos[1]; this._selfNext[selfN * 4 + 2] = pos[2]; selfN++; }
-      const selfWant = selfNear ? 1 : 0;
+      const selfCast = !isPlayerLight && selfNear;   // STAGE2: never cast player's own card into player's own torch/candle
+      if (selfAt && selfCast && selfN < SHADOW_POINT_CASTERS) { this._selfNext[selfN * 4] = pos[0]; this._selfNext[selfN * 4 + 1] = pos[1]; this._selfNext[selfN * 4 + 2] = pos[2]; selfN++; }
+      const selfWant = selfCast ? 1 : 0;
       const selfMoved = this._slotSelf[k] !== selfWant;
       const due = SHADOW_TUNING.steady || near || selfNear || (this.frameNo + k) % SHADOW_FAR_CASTER_EVERY === 0;
       // LIGHT-ID: A LIGHT THAT MOVED - its own slot by its identity, its place another than the one the slot's maps were
@@ -1950,7 +2029,7 @@ export class ShadowPass {
             gl.bindFramebuffer(gl.FRAMEBUFFER, this.pointFbos[k * 6 + face]);
             gl.viewport(0, 0, SHADOW_POINT_SIZE, SHADOW_POINT_SIZE);
             gl.clear(gl.DEPTH_BUFFER_BIT);
-            this.stats.pointDraws += this.replay(f, this.faceVP[face], pos, false, 0, 0, REPLAY_ALL, selfNear, cand);
+            this.stats.pointDraws += this.replay(f, this.faceVP[face], pos, false, 0, 0, REPLAY_ALL, selfCast, cand);
           }
           this.stats.facesDrawn += 6;
           if (mover) this.stats.moverFaces += 6;   // LIGHT-ID
@@ -1971,13 +2050,13 @@ export class ShadowPass {
             gl.bindFramebuffer(gl.FRAMEBUFFER, this.cacheFbos[k * 6 + face]);
             gl.viewport(0, 0, SHADOW_POINT_SIZE, SHADOW_POINT_SIZE);
             gl.clear(gl.DEPTH_BUFFER_BIT);
-            this.stats.pointDraws += this.replay(f, this.faceVP[face], pos, false, 0, 0, REPLAY_STATIC, true, cand);
+            this.stats.pointDraws += this.replay(f, this.faceVP[face], pos, false, 0, 0, REPLAY_STATIC, !isPlayerLight, cand);
           }
           this.stats.facesDrawn += 6; this.stats.staticFaces += 6;
           this._slotCached[k] = 1; this._slotSig[k * 2] = sigHash; this._slotSig[k * 2 + 1] = sigCount;
         } else this.stats.cachedSlots++;
         // the dynamics on top: the cache copied into the live layers (CACHE-COPY: a draw), then the moving casters alone, at the cadence
-        const dynNear = anyDyn ? this._dynamicNear(pos, far, f.isSpectral, selfNear, this._candFor(rank, L, casters, farOf)) : DYN_NONE;   // 0 none, 1 sway alone, 2 a mover, 3 bodies alone
+        const dynNear = anyDyn ? this._dynamicNear(pos, far, f.isSpectral, selfCast, this._candFor(rank, L, casters, farOf)) : DYN_NONE;   // 0 none, 1 sway alone, 2 a mover, 3 bodies alone
         // AUDIT MWNPC16-18 A2: bodies alone redraw only when one changed - the live layers hold them as they stand
         const bodiesHeld = dynNear === DYN_BODY && this._slotBodySig[k * 2] === this._bodySig[0] && this._slotBodySig[k * 2 + 1] === this._bodySig[1];
         const dueDyn = dynNear === DYN_SWAY ? (SHADOW_TUNING.steady || (this.frameNo + k) % SHADOW_SWAY_EVERY === 0) : dynNear === DYN_BODY ? !bodiesHeld : due;   // AUDIT REACH: a swaying wood redraws on the sway's own cadence
@@ -1989,7 +2068,7 @@ export class ShadowPass {
           for (let face = 0; face < 6; face++) {
             gl.bindFramebuffer(gl.FRAMEBUFFER, this.pointFbos[k * 6 + face]);
             gl.viewport(0, 0, SHADOW_POINT_SIZE, SHADOW_POINT_SIZE);
-            const drew = this.replay(f, this.faceVP[face], pos, false, 0, 0, REPLAY_DYNAMIC, selfNear, cand);
+            const drew = this.replay(f, this.faceVP[face], pos, false, 0, 0, REPLAY_DYNAMIC, selfCast, cand);
             this.stats.pointDraws += drew;
             this._faceDyn[k * 6 + face] = drew > 0 ? 1 : 0;   // PERF-FACE: a face no dynamic drew into is the cache again
           }
@@ -2012,7 +2091,16 @@ export class ShadowPass {
     for (let k = 0; k < SHADOW_POINT_CASTERS; k++) if (!taken[k]) { this._slotLight[k * 4] = NaN; this._slotId[k] = NO_LIGHT_ID; this._slotCached[k] = 0; this._slotLiveDyn[k] = 0; this._slotSelf[k] = 0; this._faceDyn.fill(1, k * 6, k * 6 + 6); }   // an emptied slot is drawn afresh when it is filled
     this._selfHeld.set(this._selfNext); this._selfHeldN = selfN;   // AUDIT FLICKER P2
     this.stats.selfLamps = selfN;   // STEADY-BALANCE: how many lamps the card cast into, for the debug log
-    if (f.everyLight) this._renderLo(f, L);   // DISC15: a room drawn whole - every other light reads its lo map
+    const playerLo = this._playerLoIdx;
+    playerLo.length = 0;
+    if (plMode === 'medium' && f.playerCast && L?.length) {
+      const m = Math.min(L.length >> 2, SHADOW_CASTER_TABLE);
+      for (let i = 0; i < m && playerLo.length < 4; i++) {
+        if (f.playerCast[i] && L[i * 4 + 3] > 0 && L[i * 4 + 3] <= SHADOW_CASTER_MAX_RANGE) playerLo.push(i);
+      }
+    }
+    if (f.everyLight) this._renderLo(f, L, playerLo.length);   // DISC15: a room drawn whole - every other light reads its lo map
+    if (playerLo.length > 0) this._renderPlayerLo(f, L, playerLo, anyDyn, idOf);   // STAGE2: 256^2 player light shadows
     this.casters = casters.length;
     if (SHADOW_TUNING.debug) this._debugLog(f, L, casters);   // FLICKER-FIX: __DF_SHADOW_TUNING.debugForce = true
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);

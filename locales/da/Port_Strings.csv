@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Vandkaustikker
 features.waterCaustics.note,"Projicerer flimrende sollysmønstre på lavvandede flodbunde, damme og undervandsterræn."
 features.foliageBacklight.title,Modlys i løv
 features.foliageBacklight.note,"Lader sollys skinne blødt gennem græs og løv, når du ser mod solen."
+"features.playerLightShadows.title","Skygger fra spillerens lys"
+"features.playerLightShadows.note","Dynamiske skygger fra fakkel, lanterne og Lys-formular. Mellem (256) er blød og let; Høj (512) er skarpere."
+"features.playerLightShadows.medium","Mellem (256)"
+"features.playerLightShadows.high","Høj (512)"

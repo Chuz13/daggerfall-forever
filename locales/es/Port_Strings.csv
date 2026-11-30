@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Cáusticas del agua
 features.waterCaustics.note,"Proyecta reflejos solares ondulantes en lechos poco profundos, estanques y terreno submarino."
 features.foliageBacklight.title,Contraluz del follaje
 features.foliageBacklight.note,Permite que la luz del sol brille suavemente a través de la hierba y el follaje al mirar hacia el sol.
+"features.playerLightShadows.title","Sombras de luz del jugador"
+"features.playerLightShadows.note","Sombras dinámicas de tu antorcha, linterna y hechizo de Luz. Medio (256) es suave y ligero; Alto (512) es más nítido."
+"features.playerLightShadows.medium","Medio (256)"
+"features.playerLightShadows.high","Alto (512)"

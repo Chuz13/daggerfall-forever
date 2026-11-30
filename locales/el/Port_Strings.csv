@@ -11306,3 +11306,7 @@ features.waterCaustics.title,Καυστικές νερού
 features.waterCaustics.note,"Προβάλλει λαμπυρίζοντα μοτίβα ηλιακού φωτός σε ρηχούς βυθούς, λίμνες και υποβρύχιο έδαφος."
 features.foliageBacklight.title,Οπίσθιος φωτισμός φυλλώματος
 features.foliageBacklight.note,Αφήνει το ηλιακό φως να περνά απαλά μέσα από το γρασίδι και τα φύλλα όταν κοιτάτε προς τον ήλιο.
+"features.playerLightShadows.title","Σκιές φωτός παίκτη"
+"features.playerLightShadows.note","Δυναμικές σκιές από πυρσό, φανάρι και ξόρκι Φωτός. Μεσαίο (256) είναι απαλό και ελαφρύ· Υψηλό (512) είναι πιο καθαρό."
+"features.playerLightShadows.medium","Μεσαίο (256)"
+"features.playerLightShadows.high","Υψηλό (512)"
