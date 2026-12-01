@@ -323,6 +323,7 @@ function watchCultInteriorGuardians(entity, site, interiorFoes, foesToWatch, { s
       if (_guardianTimers.get(site.siteKey) === timer) _guardianTimers.delete(site.siteKey);
     }
   }, 600);
+  timer?.unref?.();
   _guardianTimers.set(site.siteKey, timer);
 }
 
@@ -998,6 +999,7 @@ export function openCultAltarModal(entity, site, modalOpts = {}) {
                       }));
                     }
                   }, 500);
+                  timer?.unref?.();
                 });
                 say(t('apotheosis.petition.inqSpawnedHud', '{god}\'s Inquisitors storm the sanctum!', { god: petition.godName }));
               },

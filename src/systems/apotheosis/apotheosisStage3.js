@@ -31,6 +31,7 @@ import {
   getApotheosisWorldHostilityMultiplier,
   setAlliedChampionBonusHook,
   setPantheonTickHook,
+  setMiracleInfluenceHook,
 } from './apotheosisStage2.js';
 
 export const TAMRIEL_REGION_COUNT = REGION_NAMES.length; // 62 Iliac Bay + 9 Provinces = 71
@@ -1711,6 +1712,24 @@ export function getAlliedGodChampionBonus(entity) {
   };
 }
 
-// Register daily Pantheon turn & Allied Champion bonus hooks into Stage 2 without creating an ESM import cycle.
+// Register daily Pantheon turn, Allied Champion bonus, and Miracle regional influence hooks into Stage 2 without creating an ESM import cycle.
 setPantheonTickHook((entity, nowMinutes, opts) => tickPantheonDay(entity, nowMinutes, opts));
 setAlliedChampionBonusHook((entity) => getAlliedGodChampionBonus(entity));
+setMiracleInfluenceHook((entity, regionIndex, deltaShare, meta = {}) => {
+  const res = shiftRegionInfluence(entity, regionIndex, 'player', deltaShare);
+  if (res && Math.abs(deltaShare) >= 1) {
+    const regName = getLocalizedRegionName(res.regionIndex, (i) => REGION_NAMES[i] ?? `Region ${i}`);
+    const day = dayFromMinutes(meta.nowMinutes ?? entity?._lastWorldMinutes ?? 0);
+    const sign = deltaShare > 0 ? '+' : '';
+    appendPantheonChronicle(entity, {
+      day,
+      minutes: meta.nowMinutes ?? entity?._lastWorldMinutes ?? 0,
+      category: 'my_cult',
+      regionIndex: res.regionIndex,
+      text: meta.alignment === 'opposed'
+        ? `Public blasphemy (${meta.cmd || 'miracle'}) in ${regName}: ${sign}${deltaShare}% Influence (Apostasy ${meta.apostasyCount ?? 1}/5).`
+        : `Public miracle (${meta.cmd || 'miracle'}) before ${meta.witnesses || 1} witnesses in ${regName}: ${sign}${deltaShare}% Influence.`,
+    });
+  }
+  return res;
+});

@@ -44,6 +44,7 @@ import {
   executeAurbisCommand,
   forgeDivineAlliance,
   getAllCultSites,
+  getApotheosisApostasyInfo,
   getAurbisRuntime,
   getDeityGraceInfo,
   getFaithMax,
@@ -598,6 +599,14 @@ function renderOverview(detail, entity, trackerShown, repaint) {
       godBox.append(el('div', 'apo-pill ok', t('apotheosis.communion.overviewPill', 'Sanctum Communion Active: +{pct}% Faith Gain & Decay Shield ({hrs}h left)', {
         pct: communionInfo.bonusPct,
         hrs,
+      })));
+    }
+    const apostasyInfo = getApotheosisApostasyInfo(entity);
+    if (apostasyInfo) {
+      godBox.append(el('div', 'apo-pill warn', t('apotheosis.apostasy.overviewPill', 'Apostasy ({stacks}/{max}): -{pct}% Faith Gain · Commune at your Altar to cleanse 1 stack/day.', {
+        stacks: apostasyInfo.stacks,
+        max: apostasyInfo.maxStacks,
+        pct: apostasyInfo.faithPenaltyPct,
       })));
     }
     const acts = el('div', 'apo-acts');

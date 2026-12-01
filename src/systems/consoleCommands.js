@@ -106,6 +106,12 @@ import {
   getActiveApotheosisChampions,
   clearApotheosisChampions,
   tickApotheosisChampions,
+  getChampionAuraInfo,
+  getApotheosisApostasyInfo,
+  clearApotheosisApostasy,
+  getPreachStatus,
+  attemptTownsfolkPreach,
+  resetPreachDailyForDebug,
   PANTHEON_DEITIES,
   ensurePantheonState,
   getPantheonDeity,
@@ -4124,7 +4130,7 @@ async function handleApotheosisCommand(args = []) {
     const witnessVal = state.debugWitnessCount ?? sceneCtx?.getNearbyWitnessCount?.() ?? 0;
     const lines = [
       `[Apotheosis] stage=${state.stage} questStep=${state.questStep} siegeWave=${state.towerSiegeWave ?? state.siegeWave ?? 0}/13 towerSiegeCleared=${state.towerSiegeCleared} storm=${isApotheosisStormActive(playerEntity)} ascended=${state.ascended} source=${state.source ?? 'none'} portfolio=${state.portfolio ?? 'none'}`,
-      `Faith: ${state.faith ?? 0}/${faithMax} (cultBonus=${state.cultFaithBonus || 0}, lastDecayDay=${state.lastFaithDecayDay ?? 'none'}, witnesses=${witnessVal}${state.debugWitnessCount != null ? ' [debug]' : ''})`,
+      `Faith: ${state.faith ?? 0}/${faithMax} (cultBonus=${state.cultFaithBonus || 0}, apostasy=${state.apostasyCount || 0}/5, lastDecayDay=${state.lastFaithDecayDay ?? 'none'}, witnesses=${witnessVal}${state.debugWitnessCount != null ? ' [debug]' : ''})`,
       `Fate Weight: ${fate.count}/${fate.total} (required ${fate.required}, natural ${fate.naturalCount})`,
       `Artifacts: ${art.distinctUnequippedCount}/${REQUIRED_ARTIFACTS_COUNT} distinct unequipped in pack (equipped=${art.equippedCount})`,
     ];
@@ -4190,7 +4196,11 @@ async function handleApotheosisCommand(args = []) {
     const witnessNote = res.witnessDelta
       ? `, witness ${res.witnessDelta > 0 ? '+' : ''}${res.witnessDelta}`
       : '';
-    const head = `[Scroll of Aurbis] (-${res.faithSpent} Faith${witnessNote}; Faith=${res.newFaith}/${res.faithMax})`;
+    const infNote = res.witnessInfluenceDelta
+      ? `, influence ${res.witnessInfluenceDelta > 0 ? '+' : ''}${res.witnessInfluenceDelta}%`
+      : '';
+    const apoNote = res.apostasyCount > 0 ? `, apostasy=${res.apostasyCount}/5` : '';
+    const head = `[Scroll of Aurbis] (-${res.faithSpent} Faith${witnessNote}${infNote}${apoNote}; Faith=${res.newFaith}/${res.faithMax})`;
     return res.output ? `${head}\n${res.output}` : head;
   }
   if (sub === 'artifacts' || sub === 'arts') {
@@ -4338,7 +4348,8 @@ async function handleApotheosisCommand(args = []) {
       if (!active.length) return 'No active Divine Champions.';
       return active.map((c) => {
         const rem = Math.max(0, Math.round((c.expiresAtMinutes ?? now) - now));
-        return `${c.title} (Rank ${c.romanRank}: HP x${c.healthMult}, DMG x${c.damageScale}, ${rem}m left)`;
+        const auraLabel = getChampionAuraInfo(c.portfolio).label();
+        return `${c.title} (Rank ${c.romanRank}: HP x${c.healthMult}, DMG x${c.damageScale}, ${rem}m left) [Aura: ${auraLabel}]`;
       }).join(' | ');
     }
     if (sub === 'champions' || arg === 'party' || arg === '4') {
@@ -4709,6 +4720,61 @@ async function handleApotheosisCommand(args = []) {
     lines.push('Usage: apo war <status|start [gA] [gB]|here [gA] [gB]|skirmish [divine|mundane]|support <godId>|truce [all|<warId>]|clear|stance <sideA|sideB|peace|watch|reset>|pacify [triumph|success|partial|fail|critfail]|cooldown [clear]>');
     return lines.join('\n');
   }
+  if (sub === 'preach') {
+    const nowMin = Math.floor(worldMinutes());
+    const curReg = sceneCtx?.getRegionIndex?.() ?? playerEntity?.currentRegionIndex ?? 17;
+    const arg1 = String(args[1] ?? '').toLowerCase();
+    if (arg1 === 'status') {
+      const st = getPreachStatus(playerEntity, { nowMinutes: nowMin });
+      const inf = getRegionInfluence(playerEntity, curReg);
+      return `Preach: ${st.usedToday}/${st.dailyCap} used today (${st.remainingToday} left), portfolio=${st.portfolio ?? 'none'}, apostasy=${st.apostasyCount}/5, region #${curReg} (${inf.regionName}) Your Cult=${inf.playerShare}%`;
+    }
+    if (arg1 === 'reset') {
+      resetPreachDailyForDebug(playerEntity);
+      return 'Reset daily Townsfolk Preaching quota (0/5 used today).';
+    }
+    const toneMap = { polite: 0, normal: 1, blunt: 2 };
+    const toneIdx = arg1 in toneMap ? toneMap[arg1] : 1;
+    const forcedOutcome = String((arg1 in toneMap ? args[2] : args[1]) ?? '').toLowerCase();
+    const rngFn = forcedOutcome === 'crit'
+      ? () => 0.01
+      : forcedOutcome === 'success'
+        ? () => 0.45
+        : forcedOutcome === 'fail'
+          ? () => 0.99
+          : Math.random;
+    const npcTag = `debug_npc_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+    const res = attemptTownsfolkPreach(playerEntity, {
+      npcId: npcTag,
+      npcName: 'Townsfolk',
+      regionIndex: curReg,
+      tone: toneIdx,
+      personality: playerEntity.stats?.personality ?? 50,
+      etiquette: playerEntity.skills?.[SKILLS.Etiquette] ?? 25,
+      streetwise: playerEntity.skills?.[SKILLS.Streetwise] ?? 25,
+      nowMinutes: nowMin,
+      rng: rngFn,
+    });
+    if (!res.ok) return res.reply;
+    return `[Preach ${res.outcome.toUpperCase()} | chance=${res.chancePct}% | left=${res.remainingToday}/5 | Cult=${res.regionShareAfter}%]\n${res.reply}`;
+  }
+  if (sub === 'apostasy') {
+    const act = String(args[1] ?? 'get').toLowerCase();
+    const st = ensureApotheosisState(playerEntity);
+    if (act === 'clear' || act === 'reset') {
+      clearApotheosisApostasy(playerEntity, Infinity);
+      return 'Cleared all Apostasy stacks (0/5).';
+    }
+    if (act === 'set') {
+      const n = Math.max(0, Math.min(5, parseInt(args[2] ?? '0', 10) || 0));
+      st.apostasyCount = n;
+      return `Set Apostasy stacks to ${st.apostasyCount}/5 (-${st.apostasyCount * 10}% Faith gain).`;
+    }
+    const info = getApotheosisApostasyInfo(playerEntity);
+    return info
+      ? `Apostasy: ${info.stacks}/${info.maxStacks} (-${info.faithPenaltyPct}% Faith gain, -${info.preachPenaltyPct}% Preach chance). Commune at your Altar to cleanse 1/day.`
+      : 'Apostasy: 0/5 (no penalty).';
+  }
   if (sub === 'spellsword' || sub === 'ready') {
     return runApotheosisSpellswordSetup();
   }
@@ -4716,7 +4782,7 @@ async function handleApotheosisCommand(args = []) {
     resetApotheosisForDebug(playerEntity);
     return 'Apotheosis state reset to mortal aspirant (Fate Weight override cleared).';
   }
-  return 'Usage: apotheosis [status | spellsword | ready | artifacts [n] | fate <ready|full> | faith [n|max] | decay [days] | witness [n|clear] | aurbis <cmd...> | champion [party|status|clear] | pantheon [status|tick|log|offer|pact|ally|war|truce|discord|rep] | influence [reg|set] | geopolitics <war|peace> <rA> <rB> | cult <status|list|tp|found|unlock|key|clear|consecrate|upgrade|branch|edict> | siege <status|start|defend|win|lose> | war <status|start|here|skirmish|support|truce> | set <metric> [v] | mantella [usurp] | tp <...> | quest <...> | rebirth | reset]';
+  return 'Usage: apotheosis [status | spellsword | ready | artifacts [n] | fate <ready|full> | faith [n|max] | decay [days] | witness [n|clear] | aurbis <cmd...> | champion [party|status|clear] | preach [status|reset|polite|normal|blunt [crit|success|fail]] | apostasy [get|set <n>|clear] | pantheon [status|tick|log|offer|pact|ally|war|truce|discord|rep] | influence [reg|set] | geopolitics <war|peace> <rA> <rB> | cult <status|list|tp|found|unlock|key|clear|consecrate|upgrade|branch|edict> | siege <status|start|defend|win|lose> | war <status|start|here|skirmish|support|truce> | set <metric> [v] | mantella [usurp] | tp <...> | quest <...> | rebirth | reset]';
 }
 
 registerAurbisRuntime({

@@ -20,6 +20,12 @@ import {
   isAscendedGod,
   APOTHEOSIS_COMMUNION_DURATION_MINUTES,
   APOTHEOSIS_COMMUNION_FAITH_BONUS_PCT,
+  APOTHEOSIS_MAX_APOSTASY,
+  APOTHEOSIS_PREACH_DAILY_CAP,
+  APOTHEOSIS_PREACH_FAITH_SUCCESS,
+  APOTHEOSIS_PREACH_FAITH_CRIT,
+  APOTHEOSIS_PREACH_INFLUENCE_SUCCESS,
+  APOTHEOSIS_PREACH_INFLUENCE_CRIT,
 } from './apotheosisLive.js';
 import { BUILDING_TYPES } from '../../world/buildingNames.js';
 import {
@@ -1742,6 +1748,222 @@ export function communeAtCultAltar(entity, siteKey, { nowMinutes = 0 } = {}) {
     clearedApostasy,
     message,
   };
+}
+
+function syncPreachDay(cult, curDay) {
+  if (cult.preachDay !== curDay) {
+    cult.preachDay = curDay;
+    cult.preachCount = 0;
+    cult.preachedTargets = [];
+  } else {
+    cult.preachCount = Math.max(0, Math.trunc(Number(cult.preachCount) || 0));
+    if (!Array.isArray(cult.preachedTargets)) cult.preachedTargets = [];
+  }
+}
+
+/** Returns daily preaching quota & status for an Ascended God. */
+export function getPreachStatus(entity, { nowMinutes = 0 } = {}) {
+  const portfolio = entity?.apotheosis?.portfolio ?? null;
+  const apostasyCount = Math.max(0, Math.min(APOTHEOSIS_MAX_APOSTASY, Math.trunc(Number(entity?.apotheosis?.apostasyCount) || 0)));
+  if (!entity || !isAscendedGod(entity) || !portfolio) {
+    return {
+      canPreach: false,
+      usedToday: 0,
+      remainingToday: 0,
+      dailyCap: APOTHEOSIS_PREACH_DAILY_CAP,
+      apostasyCount,
+      portfolio,
+    };
+  }
+  const cult = ensureCultState(entity);
+  const curDay = dayFromMinutes(nowMinutes);
+  syncPreachDay(cult, curDay);
+  const remainingToday = Math.max(0, APOTHEOSIS_PREACH_DAILY_CAP - cult.preachCount);
+  return {
+    canPreach: remainingToday > 0,
+    usedToday: cult.preachCount,
+    remainingToday,
+    dailyCap: APOTHEOSIS_PREACH_DAILY_CAP,
+    apostasyCount,
+    portfolio,
+  };
+}
+
+/** Returns the localized preaching line for Polite (0), Normal (1), or Blunt (2) talk tone. */
+export function getPreachQuestionText(entity, tone = 1, regionIndex = null) {
+  const reg = Number.isInteger(regionIndex)
+    ? regionIndex
+    : (Number.isInteger(entity?.currentRegionIndex) ? entity.currentRegionIndex : 17);
+  const regName = getLocalizedRegionName(reg, (i) => REGION_NAMES[i] ?? `Region ${i}`);
+  if (tone === 0) {
+    return t('apotheosis.preach.qPolite', 'Good citizen of {region}, will you hear a quiet blessing of my rising divinity?', { region: regName });
+  }
+  if (tone === 2) {
+    return t('apotheosis.preach.qBlunt', 'Kneel and witness a living god — {region} will remember whose word rules here.', { region: regName });
+  }
+  return t('apotheosis.preach.qNormal', 'Have you heard the word of my new covenant spreading across {region}?', { region: regName });
+}
+
+/**
+ * Attempts to preach to a townsfolk NPC in the current region.
+ * Enforces 1 attempt per NPC/day and `APOTHEOSIS_PREACH_DAILY_CAP` (5/day).
+ */
+export function attemptTownsfolkPreach(entity, {
+  npcId = '',
+  npcName = 'Citizen',
+  regionIndex = 17,
+  tone = 1,
+  taste = 0,
+  personality = 50,
+  etiquette = 25,
+  streetwise = 25,
+  nowMinutes = 0,
+  rng = Math.random,
+} = {}) {
+  if (!entity || !isAscendedGod(entity) || !entity.apotheosis?.portfolio) {
+    return {
+      ok: false,
+      reason: 'not_ascended',
+      reply: t('apotheosis.err.notAscendedFaith', 'Ascend to Godhood before wielding Faith.'),
+      remainingToday: 0,
+    };
+  }
+  const cult = ensureCultState(entity);
+  const now = Math.trunc(Number(nowMinutes) || 0);
+  const curDay = dayFromMinutes(now);
+  syncPreachDay(cult, curDay);
+
+  const npcKey = String(npcId || npcName || 'citizen').trim().toLowerCase();
+  if (cult.preachedTargets.includes(npcKey)) {
+    const remaining = Math.max(0, APOTHEOSIS_PREACH_DAILY_CAP - cult.preachCount);
+    return {
+      ok: false,
+      reason: 'already_preached',
+      reply: t('apotheosis.preach.alreadyDone', '{npc} has already heard your sermon today.', { npc: npcName || 'Citizen' }),
+      remainingToday: remaining,
+    };
+  }
+  if (cult.preachCount >= APOTHEOSIS_PREACH_DAILY_CAP) {
+    return {
+      ok: false,
+      reason: 'daily_cap',
+      reply: t('apotheosis.preach.dailyCap', 'Your voice has carried across the streets enough for one day (5/5 sermons delivered).'),
+      remainingToday: 0,
+    };
+  }
+
+  const portfolio = entity.apotheosis.portfolio;
+  const reg = Math.max(0, Math.min(TAMRIEL_REGION_COUNT - 1, Math.trunc(Number(regionIndex) || 0)));
+  const per = Math.max(0, Math.min(100, Number(personality) || 50));
+  const soc = Math.max(Number(etiquette) || 0, Number(streetwise) || 0);
+  const apostasyStacks = Math.max(0, Math.min(APOTHEOSIS_MAX_APOSTASY, Math.trunc(Number(entity.apotheosis.apostasyCount) || 0)));
+
+  let chance = 0.35 + (per - 50) * 0.004 + (soc - 25) * 0.003 + (Number(taste) || 0) * 0.06;
+  if (portfolio === 'order' && tone === 0) chance += 0.12;
+  else if (portfolio === 'magic' && tone === 1) chance += 0.10;
+  else if ((portfolio === 'war' || portfolio === 'shadows') && tone === 2) chance += 0.12;
+
+  const hasLocalSanctum = getAllCultSites(entity, { ownedOnly: true, regionIndex: reg }).length > 0;
+  if (hasLocalSanctum) chance += 0.08;
+  chance -= apostasyStacks * 0.08;
+  chance = Math.max(0.15, Math.min(0.92, chance));
+
+  cult.preachCount += 1;
+  cult.preachedTargets.push(npcKey);
+  const remainingToday = Math.max(0, APOTHEOSIS_PREACH_DAILY_CAP - cult.preachCount);
+
+  const roll = Number(rng());
+  const regName = getLocalizedRegionName(reg, (i) => REGION_NAMES[i] ?? `Region ${i}`);
+  let outcome = 'fail';
+  let faithGained = 0;
+  let influenceDelta = 0;
+  let reply = '';
+  let hudMessage = '';
+
+  if (roll < chance * 0.35) {
+    outcome = 'crit';
+    const fRes = addApotheosisFaith(entity, APOTHEOSIS_PREACH_FAITH_CRIT, { reason: 'preach_crit', nowMinutes: now });
+    faithGained = fRes.added;
+    influenceDelta = APOTHEOSIS_PREACH_INFLUENCE_CRIT;
+    const infRes = shiftRegionInfluence(entity, reg, 'player', influenceDelta);
+    reply = t('apotheosis.preach.replyCrit', '{npc} falls to one knee in awe! (+{faith} Faith, +{inf}% {region} Influence)', {
+      npc: npcName || 'Citizen',
+      faith: faithGained,
+      inf: influenceDelta.toFixed(1),
+      region: regName,
+    });
+    hudMessage = t('apotheosis.preach.hudCrit', 'Inspired sermon in {region}: +{faith} Faith, +{inf}% Influence ({left}/5 left today).', {
+      region: regName,
+      faith: faithGained,
+      inf: influenceDelta.toFixed(1),
+      left: remainingToday,
+    });
+    appendPantheonChronicle(entity, {
+      day: curDay,
+      minutes: now,
+      category: 'my_cult',
+      regionIndex: reg,
+      text: `Street sermon in ${regName} won fervent converts (+${influenceDelta.toFixed(1)}% Influence -> ${infRes?.playerShare ?? 0}%).`,
+    });
+  } else if (roll < chance) {
+    outcome = 'success';
+    const fRes = addApotheosisFaith(entity, APOTHEOSIS_PREACH_FAITH_SUCCESS, { reason: 'preach_success', nowMinutes: now });
+    faithGained = fRes.added;
+    influenceDelta = APOTHEOSIS_PREACH_INFLUENCE_SUCCESS;
+    shiftRegionInfluence(entity, reg, 'player', influenceDelta);
+    reply = t('apotheosis.preach.replySuccess', '{npc} listens thoughtfully and accepts a charm of your Cult. (+{faith} Faith, +{inf}% Influence)', {
+      npc: npcName || 'Citizen',
+      faith: faithGained,
+      inf: influenceDelta.toFixed(1),
+    });
+    hudMessage = t('apotheosis.preach.hudSuccess', 'Sermon heeded in {region}: +{faith} Faith, +{inf}% Influence ({left}/5 left today).', {
+      region: regName,
+      faith: faithGained,
+      inf: influenceDelta.toFixed(1),
+      left: remainingToday,
+    });
+  } else if (apostasyStacks >= 3) {
+    influenceDelta = -0.5;
+    shiftRegionInfluence(entity, reg, 'player', influenceDelta);
+    reply = t('apotheosis.preach.replyHypocrite', "{npc} scoffs: 'Practice your own creed before preaching to us, apostate!' (-0.5% Influence)", {
+      npc: npcName || 'Citizen',
+    });
+    hudMessage = t('apotheosis.preach.hudFail', 'Sermon dismissed in {region} ({left}/5 left today).', {
+      region: regName,
+      left: remainingToday,
+    });
+  } else {
+    reply = t('apotheosis.preach.replyFail', '{npc} shakes their head and hurries on down the street.', {
+      npc: npcName || 'Citizen',
+    });
+    hudMessage = t('apotheosis.preach.hudFail', 'Sermon dismissed in {region} ({left}/5 left today).', {
+      region: regName,
+      left: remainingToday,
+    });
+  }
+
+  const regInfo = getRegionInfluence(entity, reg);
+  return {
+    ok: true,
+    outcome,
+    faithGained,
+    influenceDelta,
+    regionShareAfter: regInfo?.playerShare ?? 0,
+    remainingToday,
+    chancePct: Math.round(chance * 100),
+    reply,
+    hudMessage,
+  };
+}
+
+/** Resets daily townsfolk preaching cap & NPC list for QA/console testing. */
+export function resetPreachDailyForDebug(entity) {
+  const cult = ensureCultState(entity);
+  if (!cult) return false;
+  cult.preachDay = null;
+  cult.preachCount = 0;
+  cult.preachedTargets = [];
+  return true;
 }
 
 // Register daily cult tick & Stage 2 edict hooks cleanly without circular imports.
