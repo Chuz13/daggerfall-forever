@@ -85,7 +85,7 @@ export function needsArenaTraceForSave({ online = false, snap = null, onBay = ()
  * can let `csa.preload()` finish in the background.
  * @param {{ online?: boolean, extras?: any, vendor?: string, enabled?: boolean }} [opts]
  */
-export function saveNeedsCsaPreload({ online = false, extras = null, vendor = 'Come Sail Away', enabled = true } = {}) {
+export function saveNeedsCsaPreload({ online = false, extras = null, vendor = 'come-sail-away', enabled = true } = {}) {
   if (!enabled || online) return true;
   if (extras?.interior?.sailingCabin) return true;
   const rec = extras?.modData?.[vendor];

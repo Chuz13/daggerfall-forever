@@ -279,5 +279,9 @@ test('dwRectsCache: key embeds computation pin and saveNeedsImmediateDeepWaters 
   assert.equal(saveNeedsImmediateDeepWaters({ locationKey: 'world', world: { pixel: { x: 100, y: 100 } } }, { woods, maps: oceanMaps }), true);
   assert.equal(saveNeedsImmediateDeepWaters({ locationKey: 'world', modData: { 'come-sail-away': { IsSailing: true } }, world: { pixel: { x: 100, y: 100 } } }, { woods, maps: inlandMaps }), true);
   assert.equal(saveNeedsImmediateDeepWaters({ locationKey: 'world', modData: { 'come-sail-away': { PlayerOnBoat: true } }, world: { pixel: { x: 100, y: 100 } } }, { woods, maps: inlandMaps }), true);
+  assert.equal(saveNeedsImmediateDeepWaters({ locationKey: 'world', modData: { 'come-sail-away': { currentBoat: 0 } }, world: { pixel: { x: 100, y: 100 } } }, { woods, maps: inlandMaps }), true);
+  assert.equal(saveNeedsImmediateDeepWaters({ locationKey: 'world', modData: { 'come-sail-away': { TemporaryShip: true } }, world: { pixel: { x: 100, y: 100 } } }, { woods, maps: inlandMaps }), true);
+  assert.equal(saveNeedsImmediateDeepWaters({ locationKey: 'world', interior: { sailingCabin: { uid: 1 } }, world: { pixel: { x: 100, y: 100 } } }, { woods, maps: inlandMaps }), true);
+  assert.equal(saveNeedsImmediateDeepWaters({ locationKey: 'world', modData: { 'come-sail-away': { placedBoats: [{ Hull: 0 }], currentBoat: -1, TemporaryShip: false } }, world: { pixel: { x: 100, y: 100 } } }, { woods, maps: inlandMaps }), false);
   assert.equal(saveNeedsImmediateDeepWaters({ locationKey: 'world', modData: { 'ocean-holes': { Active: true } }, world: { pixel: { x: 100, y: 100 } } }, { woods, maps: inlandMaps }), true);
 });

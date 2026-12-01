@@ -37,8 +37,16 @@ export function dwRectsCacheKey({ woodsBytes, blocksBytes, serving, expectEther,
  */
 export function saveNeedsImmediateDeepWaters(snap, { woods = null, maps = null } = {}) {
   if (!snap || typeof snap !== 'object') return false;
+  if (snap.interior?.sailingCabin) return true;
   const csa = snap.modData?.['come-sail-away'];
-  if (csa?.IsSailing || csa?.PlayerOnBoat) return true;
+  if (
+    (Number.isInteger(csa?.currentBoat) && csa.currentBoat >= 0) ||
+    csa?.TemporaryShip ||
+    csa?.IsSailing ||
+    csa?.PlayerOnBoat
+  ) {
+    return true;
+  }
   if (snap.modData?.['ocean-holes']?.Active) return true;
   if (snap.locationKey === 'world' && snap.world?.pixel && !snap.interior) {
     const px = Number(snap.world.pixel.x);

@@ -112,28 +112,28 @@ test('offlineLoadFast: saveNeedsCsaPreload skips await csa.preload() when offlin
   assert.equal(
     saveNeedsCsaPreload({
       online: false,
-      extras: { modData: { 'Come Sail Away': { placedBoats: [], TemporaryShip: false, currentBoat: -1 } } },
+      extras: { modData: { 'come-sail-away': { placedBoats: [], TemporaryShip: false, currentBoat: -1 } } },
     }),
     false,
   );
   assert.equal(
     saveNeedsCsaPreload({
       online: false,
-      extras: { modData: { 'Come Sail Away': { placedBoats: [{ Hull: 0 }] } } },
+      extras: { modData: { 'come-sail-away': { placedBoats: [{ Hull: 0 }] } } },
     }),
     true,
   );
   assert.equal(
     saveNeedsCsaPreload({
       online: false,
-      extras: { modData: { 'Come Sail Away': { TemporaryShip: true } } },
+      extras: { modData: { 'come-sail-away': { TemporaryShip: true } } },
     }),
     true,
   );
   assert.equal(
     saveNeedsCsaPreload({
       online: false,
-      extras: { modData: { 'Come Sail Away': { currentBoat: 0 } } },
+      extras: { modData: { 'come-sail-away': { currentBoat: 0 } } },
     }),
     true,
   );
