@@ -9,6 +9,7 @@
 - None (`main` synced with `origin/main`).
 
 ## Recent (max 10, FIFO)
+- **2026-12-01** — Release prep `0.7.3`: bumped version (`package.json`, `app/package.json`, diagnostics) for Dynamic Snow shader hotfix.
 - **2026-12-01** — Merged `fix/snowfall-shader-sddist-wetv`: declared `camVec`/`sdDist`/`wetV` in `snowTerrainFs` (`src/render/snowfallGlsl.js`), added static slice-contract test in `snowfall1_runtime.test.js`, and added real WebGL2 `tools/shaderCompileProbe.mjs` (38/38 shaders linked).
 - **2026-12-01** — Updated documentation (`docs/` & `README.md`) for `v0.7.2` (Visual Overhaul Stages 1–4, offline fast-boot & perf pass, Apotheosis 4.1 Living Religion, Bandit Holdup 360°, console commands).
 - **2026-12-01** — Release prep `0.7.2`: bumped version (`package.json`, `app/package.json`, diagnostics), fixed `timer?.unref?.()` TS errors in `apotheosisCultHost.js`, and aligned CSA save boat/cabin checks in `deepWatersRectsCache.js` & `offlineLoadFast.js`.
