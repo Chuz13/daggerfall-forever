@@ -64,8 +64,8 @@ test('PERF1 pins: every host stamps its frame, the grass takes the pref\'s fract
     assert.match(s, /if \(!frameAlive\(_frameToken\)\) \{ destroyWorldPlaque\(\); return; \}[^\n]*\n\s+if \(frameCapSkip\(now\)\) \{ requestAnimationFrame\(frame\); return; \}[^\n]*\n\s+frameBegin\(now\);/, `${h}: begin at the top of the live frame (a held frame returns before frameEnd, so it leaves no sample)`);
     assert.match(s, /frameEnd\(\);\s+\/\/ PERF1\n\s+requestAnimationFrame\(frame\);\n  \}\n  requestAnimationFrame\(frame\);/, `${h}: end before the loop re-arms`);
   }
-  assert.equal(PREF_DEFAULTS.grassDensity, 1, 'PIN MOVED (GRASS-ON, Mac: "Can you please turn grass on by default"): the full field by default again - the enhanced look is the law, the dial is the escape');
-  assert.equal(PREF_DEFAULTS.cloudQuality, 'default');
+  assert.equal(PREF_DEFAULTS.grassDensity, 0.5, 'Half by default');
+  assert.equal(PREF_DEFAULTS.cloudQuality, 'lo');
   assert.ok(Object.hasOwn(QUALITY, PREF_DEFAULTS.cloudQuality));
   const w = read('src/scenes/world.js');
   assert.match(w, /const grassDensity = Math\.max\(0, Math\.min\(1, Number\(getPref\('grassDensity'\)\) \|\| 0\)\) \* LAB_GRASS\.density;/);

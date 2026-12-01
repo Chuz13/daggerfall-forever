@@ -51,17 +51,17 @@ function recordingGl(W = 1280, H = 720) {
   return { gl, calls, canvas };
 }
 
-test('STAGE4: features registered, default ON, mapped in Graphics, and localized in all 26 languages', () => {
+test('STAGE4: features registered, default OFF, mapped in Graphics, and localized in all 26 languages', () => {
   const keys = ['sun-contact-shadows', 'fxaa', 'cas-sharpening'];
   const prefs = ['sunContactShadows', 'fxaa', 'casSharpening'];
   for (const id of keys) {
     const f = FEATURES.find((x) => x.id === id);
     assert.ok(f, `missing feature ${id}`);
     assert.equal(f.control.store, 'prefs');
-    assert.equal(f.control.initial, true);
+    assert.equal(f.control.initial, false);
     assert.deepEqual(f.kinds, ['enhanced']);
   }
-  for (const p of prefs) assert.equal(getPref(p), true, `${p} defaults to true`);
+  for (const p of prefs) assert.equal(getPref(p), false, `${p} defaults to false`);
 
   const gfx = CATEGORIES.find((t) => t.id === 'graphics');
   const light = gfx.sections.find((s) => s.id === 'light');

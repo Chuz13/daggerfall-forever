@@ -161,7 +161,7 @@ test('ORG2: the graphics preset - High is how the game ships, every value is one
     assert.ok(FEATURES.some((f) => resolveControl(f)?.parts?.some((pt) => pt.key === k)), `${k} is a part of a row's drawer`);
     for (const p of GRAPHICS_PRESETS) assert.equal(typeof p.parts[k], typeof PREF_DEFAULTS[k], `${p.id}'s ${k} is the pref's own kind`);
   }
-  assert.deepEqual(GRAPHICS_PRESETS.map((p) => p.parts.steadyShadows), [false, true, true, true], 'steady shadows off on Low alone');
+  assert.deepEqual(GRAPHICS_PRESETS.map((p) => p.parts.steadyShadows), [false, false, false, true], 'steady shadows off up to High, on for Ultra');
   fresh();
   try {
     globalThis.location = { search: '' };
@@ -198,7 +198,7 @@ test('AUDIT MEM-AUDIT G1-G6: the preset - every row and part in cost order; High
     assert.ok(ranks.every((r) => r >= 0), `${id}: every value ranked`);
     assert.deepEqual([...ranks].sort((a, b) => a - b), ranks, `${id} costs no less from Low to Ultra (${ranks})`);
   }
-  assert.deepEqual(GRAPHICS_PRESETS.map((p) => p.parts.steadyShadows), [false, true, true, true]);
+  assert.deepEqual(GRAPHICS_PRESETS.map((p) => p.parts.steadyShadows), [false, false, false, true]);
   fresh();
   try {
     globalThis.location = { search: '' };
@@ -217,8 +217,8 @@ test('AUDIT MEM-AUDIT G1-G6: the preset - every row and part in cost order; High
     // G1: a part off its default is a change the row wears
     const lighting = 'feat:enhanced-lighting';
     assert.equal(itemChanged(lighting, null), false, 'a fresh shelf: nothing changed');
-    setPref('steadyShadows', false);
-    assert.equal(itemChanged(lighting, null), true, 'Steady shadows off: the lighting row wears Changed');
+    setPref('steadyShadows', true);
+    assert.equal(itemChanged(lighting, null), true, 'Steady shadows on: the lighting row wears Changed');
     assert.equal(presetNow(valueOf, getPref), null, 'and the bar reads Custom beside it');
     fresh();
     globalThis.location = { search: '' };

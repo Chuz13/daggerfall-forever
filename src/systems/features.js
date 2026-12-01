@@ -708,7 +708,7 @@ export const FEATURES = Object.freeze([
     // no lo-tier rebuild cap; off = EL8's schedule, cheaper but shadows can pop).
     control: Object.freeze({
       store: 'prefs', key: 'enhancedLighting', initial: true, online: 'player',
-      also: Object.freeze([Object.freeze({ store: 'prefs', key: 'steadyShadows', initial: true, online: 'player' }), Object.freeze({ store: 'prefs', key: 'shadowDebug', initial: false, online: 'player' }), Object.freeze({ store: 'prefs', key: 'calmEye', initial: false, online: 'player' })]),   // FLICKER-FIX: shadowDebug prints the console log (render/shadowPass.js _debugLog); STEADY-BALANCE: calmEye, the slow eye on its own chip
+      also: Object.freeze([Object.freeze({ store: 'prefs', key: 'steadyShadows', initial: false, online: 'player' }), Object.freeze({ store: 'prefs', key: 'shadowDebug', initial: false, online: 'player' }), Object.freeze({ store: 'prefs', key: 'calmEye', initial: false, online: 'player' })]),   // FLICKER-FIX: shadowDebug prints the console log (render/shadowPass.js _debugLog); STEADY-BALANCE: calmEye, the slow eye on its own chip
       parts: Object.freeze([Object.freeze({ key: 'enhancedLighting', label: 'Lighting' }), Object.freeze({ key: 'steadyShadows', label: 'Steady shadows' }), Object.freeze({ key: 'calmEye', label: 'Calmer eye' }), Object.freeze({ key: 'shadowDebug', label: 'Shadow debug log' })]),   // CACHE-COPY (2026-10-07): CACHE-OFF's "Shadow cache (faster, may flicker)" part is gone - the cache is on, and its blink was its copy's, a draw now (render/shadowPass.js _blitSlot)
     }),
   }),
@@ -753,7 +753,7 @@ export const FEATURES = Object.freeze([
     get note() { return t('features.surfaceDetail.note', 'Procedural near-camera micro-bump, roughness/cavity, dry sun Fresnel, and snow crystal sparkle.'); },
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
-    control: Object.freeze({ store: 'prefs', key: 'surfaceDetail', initial: true, online: 'player' }),
+    control: Object.freeze({ store: 'prefs', key: 'surfaceDetail', initial: false, online: 'player' }),
   }),
   Object.freeze({
     id: 'filmic-grading',
@@ -771,7 +771,7 @@ export const FEATURES = Object.freeze([
     get note() { return t('features.dualKawaseBloom.note', 'Multi-scale bloom pyramid with a tight core and wide soft halo around torches, windows, and spells.'); },
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
-    control: Object.freeze({ store: 'prefs', key: 'dualKawaseBloom', initial: true, online: 'player' }),
+    control: Object.freeze({ store: 'prefs', key: 'dualKawaseBloom', initial: false, online: 'player' }),
   }),
   Object.freeze({
     id: 'sun-contact-shadows',
@@ -780,7 +780,7 @@ export const FEATURES = Object.freeze([
     get note() { return t('features.sunContactShadows.note', 'Adds crisp short-range screen-space contact shadows under feet, stairs, trim, and props in sunlight.'); },
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
-    control: Object.freeze({ store: 'prefs', key: 'sunContactShadows', initial: true, online: 'player' }),
+    control: Object.freeze({ store: 'prefs', key: 'sunContactShadows', initial: false, online: 'player' }),
   }),
   Object.freeze({
     id: 'fxaa',
@@ -789,7 +789,7 @@ export const FEATURES = Object.freeze([
     get note() { return t('features.fxaa.note', 'Smooths jagged silhouettes and thin geometry edges on the Enhanced lane. Automatically bypassed in Retro Mode.'); },
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
-    control: Object.freeze({ store: 'prefs', key: 'fxaa', initial: true, online: 'player' }),
+    control: Object.freeze({ store: 'prefs', key: 'fxaa', initial: false, online: 'player' }),
   }),
   Object.freeze({
     id: 'cas-sharpening',
@@ -798,7 +798,7 @@ export const FEATURES = Object.freeze([
     get note() { return t('features.casSharpening.note', 'Contrast-adaptive sharpening that restores fine texture crispness at native resolution and when using Render Scale below 100%. Automatically bypassed in Retro Mode.'); },
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
-    control: Object.freeze({ store: 'prefs', key: 'casSharpening', initial: true, online: 'player' }),
+    control: Object.freeze({ store: 'prefs', key: 'casSharpening', initial: false, online: 'player' }),
   }),
   Object.freeze({
     id: 'atmospheric-fog',
@@ -868,7 +868,7 @@ export const FEATURES = Object.freeze([
     get effect() { return t('features.grass.effect', 'The amount takes effect when the world next loads; the style at once.'); },
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({
-      store: 'prefs', key: 'grassDensity', initial: 1, online: 'player', tiers: Object.freeze([tier(1, () => t('features.grass.full', 'Full')), tier(0.5, () => t('features.grass.half', 'Half')), tier(0.25, () => t('features.grass.quarter', 'Quarter')), tier(0, OFF)]),   // PERF1: a fraction of the lab's 1.2 million blades; a dial, the player's online; GRASS-ON (2026-10-07, Mac: "Can you please turn grass on by default"): Full by default again, where AUDIT MEADOW1 had it Off
+      store: 'prefs', key: 'grassDensity', initial: 0.5, online: 'player', tiers: Object.freeze([tier(1, () => t('features.grass.full', 'Full')), tier(0.5, () => t('features.grass.half', 'Half')), tier(0.25, () => t('features.grass.quarter', 'Quarter')), tier(0, OFF)]),   // PERF1: a fraction of the lab's 1.2 million blades; a dial, the player's online; GRASS-ON (2026-10-07, Mac: "Can you please turn grass on by default"): Full by default again, where AUDIT MEADOW1 had it Off
       also: Object.freeze([Object.freeze({ store: 'prefs', key: 'grassStyle', initial: 'meadow', online: 'player' })]),   // GRASS-PX: a uniform in the one grass program, so it flips live; MEADOW1: the meadow the default
       parts: Object.freeze([Object.freeze({ key: 'grassStyle', get label() { return t('features.grass.style', 'Style'); },
         tiers: Object.freeze([tier('meadow', () => t('features.grass.style.meadow', 'Meadow')), tier('pixel', () => t('features.grass.style.pixel', 'Pixel')), tier('smooth', () => t('features.grass.style.smooth', 'Smooth'))]) })]),
@@ -882,7 +882,7 @@ export const FEATURES = Object.freeze([
       + 'best if you have power to spare.'); },
     get effect() { return t('features.effect.worldLoads', 'Takes effect when the world next loads.'); },
     kinds: Object.freeze(['enhanced']),
-    control: Object.freeze({ store: 'prefs', key: 'cloudQuality', initial: 'default', online: 'player', tiers: Object.freeze([tier('default', () => t('features.cloudQuality.default', 'Default')), tier('lo', () => localizedText('low', 'Low')), tier('hi', () => localizedText('high', 'High'))]) }),   // PERF1: volumetricClouds.js QUALITY; a dial, the player's online
+    control: Object.freeze({ store: 'prefs', key: 'cloudQuality', initial: 'lo', online: 'player', tiers: Object.freeze([tier('default', () => t('features.cloudQuality.default', 'Default')), tier('lo', () => localizedText('low', 'Low')), tier('hi', () => localizedText('high', 'High'))]) }),   // PERF1: volumetricClouds.js QUALITY; a dial, the player's online
   }),
   // GRAIN2 (2026-09-19, Mac: "Why dont we crank it to 16?"): GROUND
   // SHARPNESS. GRAIN1 mipmapped the terrain tiles, which took the grain
@@ -943,7 +943,7 @@ export const FEATURES = Object.freeze([
     // AUDIT BRANCH-0925 PS-A1: `classic` - the row has no Off, and Daggerfall's own frame is the whole window
     // (settings.js leaves DFU's resolution to the browser's canvas), so All off takes it to 100% (FT18's
     // "to Daggerfall's own where a row has no Off"); without it All off left the world drawn at 50%
-    control: Object.freeze({ store: 'prefs', key: 'renderScale', initial: 1, online: 'player', classic: 1, tiers: Object.freeze([[1, '100%'], [0.85, '85%'], [0.75, '75%'], [0.67, '67%'], [0.5, '50%']]) }),
+    control: Object.freeze({ store: 'prefs', key: 'renderScale', initial: 0.85, online: 'player', classic: 1, tiers: Object.freeze([[1, '100%'], [0.85, '85%'], [0.75, '75%'], [0.67, '67%'], [0.5, '50%']]) }),
   }),
   // FT8 (2026-09-14): ENHANCED COMBAT VISUALS (ECV1) - what the enhanced
   // skin DRAWS for a concealed foe; the rules are DFU's either way. The
@@ -2262,7 +2262,7 @@ export const FEATURES = Object.freeze([
     get note() { return t('features.livingQuarantine.note', 'Bars city gates around the clock during severe outbreaks and establishes outside relief tents.'); },
     get effect() { return t('features.effect.worldLoads', 'Takes effect when the world next loads.'); },
     kinds: Object.freeze(['enhanced']),
-    control: Object.freeze({ store: 'prefs', key: 'livingQuarantine', initial: 3, online: 'player', tiers: LIVING_TIERS }),
+    control: Object.freeze({ store: 'prefs', key: 'livingQuarantine', initial: 2, online: 'player', tiers: LIVING_TIERS }),
   }),
   Object.freeze({
     id: 'living-urban',
