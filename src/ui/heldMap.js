@@ -248,6 +248,7 @@ import {
   apotheosisMapKeyTitle,
   apotheosisMapButtonTip,
   apotheosisMapCultSummary,
+  apotheosisMapCultLegend,
   formatRegionInfluenceLine,
 } from './apotheosisMapOverlay.js';
 
@@ -2703,6 +2704,19 @@ export class HeldMapWindow {
             sw.style.background = d.colorCss;
             sw.style.border = '1px solid rgba(40,30,18,0.45)';
             item.append(sw, el('span', 'hmkeyname', `${d.name} (${d.count})`));
+            btns.append(item);
+          }
+        } else if (this._apoMapMode === 'cult') {
+          for (const entry of apotheosisMapCultLegend()) {
+            const item = el('span', 'hmkeykind');
+            const sw = el('span', 'hmkeychip');
+            sw.style.display = 'inline-block';
+            sw.style.width = '10px';
+            sw.style.height = '10px';
+            sw.style.borderRadius = '2px';
+            sw.style.background = entry.colorCss;
+            sw.style.border = '1px solid rgba(40,30,18,0.45)';
+            item.append(sw, el('span', 'hmkeyname', entry.label));
             btns.append(item);
           }
         }

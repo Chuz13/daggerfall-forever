@@ -14,6 +14,7 @@
 // 13 fixed-list casters do not cast up here yet.
 
 import { ENEMY_BASICS, enemyEntityType, isClassEnemyId } from '../characters/enemy/enemyBasics.js';
+import { t } from '../systems/textManager.js';
 import { registerNecroCorpse } from './corpseMarker.js';
 import { setupFoeLook } from '../characters/enemy/foeLook.js';   // DEX2: SetupDemoEnemy.cs:129-151, the mobile's renderer
 import { KNIGHT_CITY_WATCH } from '../characters/mobile/mobileTypes.js';   // HALT-ONE: a peer's watchman, silent in the living watch's lane
@@ -1126,7 +1127,11 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         const nowMsg = Date.now();
         if (!f._avatarWardMsgAt || nowMsg - f._avatarWardMsgAt > 1200) {
           f._avatarWardMsgAt = nowMsg;
-          say?.(`${f.entity.apotheosisAvatar.name}: Divine Aegis deflects your blow!`);
+          say?.(t(
+            'apotheosis.endgame.aegisDeflectHud',
+            '{name}: Divine Aegis deflects your blow ({sec}s remaining)!',
+            { name: f.entity.apotheosisAvatar.name, sec: avRes.remainingSec ?? 1 },
+          ));
         }
         return;
       }
@@ -1134,7 +1139,11 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       if (avRes.phaseTriggered) {
         shake?.(1.8);
         audio?.play3d?.(SOUND.Thunder, [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]], 1, { maxDistance: 28 });
-        say?.(`${f.entity.apotheosisAvatar.name} enters Phase ${avRes.phaseTriggered} — Divine Aegis!`);
+        say?.(t(
+          'apotheosis.endgame.phaseShiftHud',
+          '{name} enters Phase {phase}/3 — 4s Divine Aegis & Reinforcements!',
+          { name: f.entity.apotheosisAvatar.name, phase: avRes.phaseTriggered },
+        ));
         try { f._onAvatarPhaseShift?.(f, avRes.phaseTriggered); } catch { /* ignore */ }
       }
     }
@@ -1668,7 +1677,11 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     if (!res) return false;
     if (f.ai) { f.ai.velX = 0; f.ai.velZ = 0; }
     audio?.play3d?.(SOUND.BodyFall, [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]], 0.8, { maxDistance: 16 });
-    say?.(`${res.meta.name} yields! Activate to pass Judgment: Execute, Spare, or Convert.`);
+    say?.(t(
+      'apotheosis.judge.yieldHud',
+      '{name} yields! Activate to pass Judgment: Execute, Spare, or Convert.',
+      { name: res.meta.name },
+    ));
     return true;
   }
   /** The choice's model for a kneeling one (the host's window), or null. */
@@ -1772,7 +1785,11 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         if (now - f.yielded.at >= CHAMPION_YIELD_MS || distSq > CHAMPION_YIELD_REACH * CHAMPION_YIELD_REACH) {
           f.yielded = null;
           portals.openMine([f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]]);
-          say?.(`${f.entity?.apotheosisEnemyChampion?.name ?? 'Champion'} slips away into a portal!`);
+          say?.(t(
+            'apotheosis.judge.escapedHud',
+            '{name} slips away into a portal!',
+            { name: f.entity?.apotheosisEnemyChampion?.name ?? 'Champion' },
+          ));
           questPoolOps.removeFoe(f);
           return;
         }

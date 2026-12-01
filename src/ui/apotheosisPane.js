@@ -9,6 +9,7 @@ import { REGION_NAMES, isProvinceRegion } from '../formats/mapsTables.js';
 import { REGION_FLAGS, conditionFlag } from '../systems/region/regionConditions.js';
 import { t, getLocalizedRegionName } from '../systems/textManager.js';
 import { getPref } from '../systems/uiPrefs.js';
+import { isOnlinePage } from '../systems/online/onlineLane.js';
 import { worldMinutes } from '../systems/worldTick.js';
 import { repaintKeepingScroll } from './domRepaint.js';
 import {
@@ -69,6 +70,8 @@ import {
   evaluateEndgameCrisisState,
   ENDGAME_COALITION_THRESHOLD,
   ENDGAME_SUPREME_THRESHOLD,
+  AVATAR_COUNT_BY_TIER,
+  AVATAR_HIT_CAP_BY_TIER,
   DIVINE_WAR_SUPPORT_COST,
   DIVINE_WAR_TRUCE_COST,
   WAR_SKIRMISH_PACIFY_GOAL,
@@ -667,7 +670,27 @@ function renderOverview(detail, entity, trackerShown, repaint) {
         'Coalition Active: {aedra} Aedra & {daedra} Daedra oppose you!',
         { aedra: egState.aedraCount, daedra: egState.daedraCount },
       )));
+      if (egState.belowThresholdDays > 0 && egState.daysUntilDeescalate > 0) {
+        egBox.append(el('div', 'apo-pill', t(
+          'apotheosis.endgame.deescalatePill',
+          'Coalition standing down in {days} day(s) (dominion <= 35/71)',
+          { days: egState.daysUntilDeescalate },
+        )));
+      }
+    } else if (egState.coalitionBroken) {
+      egBox.append(el('div', 'apo-pill ok', t(
+        'apotheosis.endgame.coalitionBrokenPill',
+        'Coalition Shattered! Push to 71/71 dominated regions for Pax Amaranth.',
+      )));
     }
+    const effTier = egState.crisisTier === 'off' ? 'standard' : egState.crisisTier;
+    const avCount = AVATAR_COUNT_BY_TIER[effTier] ?? 1;
+    const capPct = Math.round((AVATAR_HIT_CAP_BY_TIER[effTier] ?? 0.10) * 100);
+    egBox.append(el('div', 'apo-meta-row', t(
+      'apotheosis.endgame.trialPreviewLine',
+      'Avatar Trial Rules ({tier}): {count} Avatar(s) · {cap}% max damage/hit · 3 phases with 4s Divine Aegis & guards',
+      { tier: effTier.toUpperCase(), count: avCount, cap: capPct },
+    )));
     const trialRow = el('div', 'apo-acts');
     const scopeSel = el('select', 'apo-select');
     for (const [val, label] of [
@@ -685,11 +708,31 @@ function renderOverview(detail, entity, trackerShown, repaint) {
     trialBtn.onclick = () => {
       Promise.resolve(sceneCtx?.startAvatarTrial?.({ scope: scopeSel.value, nowMinutes: Math.floor(nowMinOverview || 0) })).then((r) => {
         setFeedback(r?.message || 'Trial invoked.', r && !r.ok);
-        repaint();
+        if (r?.ok) {
+          pauseCloser?.();
+        } else {
+          repaint();
+        }
       });
     };
     trialRow.append(scopeSel, trialBtn);
     egBox.append(trialRow);
+    if (!egState.trialReady) {
+      egBox.append(el('div', 'apo-meta-row', t(
+        'apotheosis.endgame.trialLockedHint',
+        'Unlock at 36/71 dominated regions (currently {cur}/36).',
+        { cur: egState.dominatedCount },
+      )));
+    } else if (!sceneCtx?.startAvatarTrial) {
+      egBox.append(el('div', 'apo-meta-row', t(
+        'apotheosis.endgame.trialExteriorHint',
+        'Step outside into the exterior world to summon an Avatar Trial.',
+      )));
+    }
+    egBox.append(el('div', 'apo-meta-row', t(
+      'apotheosis.endgame.mapTip',
+      'Tip: Open Travel Map (M) and press G to inspect Dominion & Your Cult heatmaps across all 71 regions.',
+    )));
     detail.append(egBox);
 
     if (getAllCultSites(entity, { ownedOnly: true }).length === 0) {
@@ -901,14 +944,24 @@ async function runAurbisLine(cmdLine, entity, repaint) {
   const apoNote = res.apostasyCount > 0 && res.witnessAlignment === 'opposed'
     ? ` | Apostasy: ${res.apostasyCount}/5`
     : '';
+  const isFreeSupreme = res.faithSpent === 0 && !!entity?.apotheosis?.endgame?.supremeGod;
+  const costText = isFreeSupreme ? 'Free · Pax Amaranth' : `-${res.faithSpent} Faith`;
   const summary = res.deferred
     ? res.output
-    : `-${res.faithSpent} Faith${witnessNote}${infNote}${apoNote}${orderNote} (Faith ${res.newFaith}/${res.faithMax})${res.output ? `\n${res.output}` : ''}`;
-  setFeedback(res.deferred ? res.output : t('apotheosis.aurbis.invoked', 'Decree enacted: {cmd} (-{cost} Faith{wNote}).', {
-    cmd: clean,
-    cost: res.faithSpent,
-    wNote: `${witnessNote}${infNote}${apoNote}${orderNote}`,
-  }), false);
+    : `${costText}${witnessNote}${infNote}${apoNote}${orderNote} (Faith ${res.newFaith}/${res.faithMax})${res.output ? `\n${res.output}` : ''}`;
+  const feedbackText = res.deferred
+    ? res.output
+    : isFreeSupreme
+      ? t('apotheosis.aurbis.invokedFree', 'Decree enacted: {cmd} (Free · Pax Amaranth{wNote}).', {
+        cmd: clean,
+        wNote: `${witnessNote}${infNote}${apoNote}${orderNote}`,
+      })
+      : t('apotheosis.aurbis.invoked', 'Decree enacted: {cmd} (-{cost} Faith{wNote}).', {
+        cmd: clean,
+        cost: res.faithSpent,
+        wNote: `${witnessNote}${infNote}${apoNote}${orderNote}`,
+      });
+  setFeedback(feedbackText, false);
   aurbisLog = [`> ${clean}\n${summary}`, ...aurbisLog].slice(0, 12);
   repaint();
 }
@@ -930,6 +983,25 @@ function renderAurbisPage(detail, entity, repaint) {
     detail.append(el('div', 'apo-box',
       t('apotheosis.aurbis.locked', 'Ascend to Godhood and claim a Divine Portfolio to unlock the Scroll of Aurbis and weave Reality with Faith.')));
     return;
+  }
+
+  const isSupreme = !!state.endgame?.supremeGod;
+  if (isSupreme) {
+    const paxBanner = el('div', 'apo-banner');
+    paxBanner.append(
+      el('div', 'apo-card-title', t('apotheosis.aurbis.paxBannerTitle', 'Pax Amaranth — Supreme God of Tamriel')),
+      el('div', 'apo-card-desc', t('apotheosis.aurbis.paxBannerDesc', 'All Scroll of Aurbis decrees cost 0 Faith and Mythic Decay is disabled.')),
+    );
+    if (!isOnlinePage()) {
+      const paxActs = el('div', 'apo-acts');
+      const tgmBtn = el('button', 'apo-btn primary', t('apotheosis.aurbis.btnTgm', 'God Mode (tgm)'));
+      tgmBtn.onclick = () => runAurbisLine('tgm', entity, repaint);
+      const tclBtn = el('button', 'apo-btn', t('apotheosis.aurbis.btnTcl', 'No-Clip (tcl)'));
+      tclBtn.onclick = () => runAurbisLine('tcl', entity, repaint);
+      paxActs.append(tgmBtn, tclBtn);
+      paxBanner.append(paxActs);
+    }
+    detail.append(paxBanner);
   }
 
   // UX-1: Witness & Alignment explainer
@@ -1002,7 +1074,7 @@ function renderAurbisPage(detail, entity, repaint) {
   }
   const spawnBtn = el('button', 'apo-btn primary');
   const syncSpawnBtn = () => {
-    const cost = getSpawnCreatureFaithCost(aurbisSelectedMob);
+    const cost = state.endgame?.supremeGod ? 0 : getSpawnCreatureFaithCost(aurbisSelectedMob);
     spawnBtn.textContent = t('apotheosis.aurbis.q.spawnBtn', 'Summon ({cost} Faith)', { cost });
     spawnBtn.disabled = (state.faith || 0) < cost;
   };

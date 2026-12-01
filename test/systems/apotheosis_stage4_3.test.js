@@ -21,6 +21,7 @@ import {
   buildApotheosisMapSnapshot,
   syncBayInfluenceLayer,
   syncContinentInfluenceLayer,
+  apotheosisMapCultLegend,
   formatRegionInfluenceLine,
 } from '../../src/ui/apotheosisMapOverlay.js';
 import { BAY_W, BAY_H, pictureToBay, inBay } from '../../src/world/tamriel/tamrielFrame.js';
@@ -251,4 +252,9 @@ test('Phase 4.3: formatRegionInfluenceLine & KeyG hotkey gating in HeldMapWindow
   win._zoneLaws = () => false;
   win._hoverInZone = () => true;
   assert.equal(win._flamesUp(), false);
+
+  const legend = apotheosisMapCultLegend();
+  assert.equal(legend.length, 2);
+  assert.ok(legend[0].colorCss && legend[0].label);
+  assert.ok(legend[1].colorCss && legend[1].label);
 });

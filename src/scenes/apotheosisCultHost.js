@@ -2338,6 +2338,18 @@ export function createApotheosisCultHost(deps = {}) {
     if (typeof spawnExteriorFoe !== 'function') {
       return { ok: false, message: 'Exterior foe spawner unavailable.' };
     }
+    const ext = typeof exteriorFoes === 'function' ? exteriorFoes() : exteriorFoes;
+    const activeAvatars = (Array.isArray(ext?.foes) ? ext.foes : []).filter((f) => f && !f.dead && f.entity?.apotheosisAvatar);
+    if (activeAvatars.length > 0) {
+      const names = activeAvatars.map((f) => f.entity.apotheosisAvatar.name).join(', ');
+      const msg = t(
+        'apotheosis.endgame.trialAlreadyActive',
+        'An Avatar Trial is already underway ({names})! Defeat the active Avatar first.',
+        { names },
+      );
+      townTalk?.say?.(msg);
+      return { ok: false, active: true, message: msg };
+    }
     const nowMin = nowMinutes != null && Number.isFinite(Number(nowMinutes))
       ? Math.trunc(Number(nowMinutes))
       : Math.floor(worldMinutes?.() ?? 0);

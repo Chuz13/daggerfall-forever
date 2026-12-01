@@ -345,6 +345,13 @@ export function apotheosisMapCultSummary(snapshot) {
   });
 }
 
+export function apotheosisMapCultLegend() {
+  return [
+    { colorCss: 'rgba(214, 152, 54, 0.72)', label: t('apotheosis.map.cultSwatchPresence', '1–49% Presence') },
+    { colorCss: 'rgba(246, 214, 72, 0.88)', label: t('apotheosis.map.cultSwatchDominated', '50%+ Dominated') },
+  ];
+}
+
 /** Formats the 1-line hover tooltip for `regionIndex` (`0..70`), or `null` when off/invalid. */
 export function formatRegionInfluenceLine(snapshot, regionIndex, mode) {
   if (!snapshot || mode === 'off') return null;
