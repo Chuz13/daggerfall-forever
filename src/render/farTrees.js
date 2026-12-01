@@ -536,11 +536,14 @@ export class FarTreesBand {
           this._failed = true;
           return;
         } // no worker, or it failed: the band stands down until the set moves
+        const seenRec = new Set();
         missing.forEach(([x, y], k) => {
-          const t = trees[k] ?? new Float32Array(0),
-            own = new Set();
-          for (let i = 3; i < t.length; i += 4) own.add(bandTreeArt(archives[k], t[i]).join(',')); // TESA-LANDS: each tree's own picture, of whatever archive
-          this.kept.set(`${x},${y}`, { px: x, py: y, archive: archives[k], trees: t, arts: [...own] });
+          const t = trees[k] ?? new Float32Array(0);
+          seenRec.clear();
+          for (let i = 3; i < t.length; i += 4) seenRec.add(t[i]); // TESA-LANDS: each tree's own picture, of whatever archive
+          const arts = [];
+          for (const rec of seenRec) arts.push(bandTreeArt(archives[k], rec).join(','));
+          this.kept.set(`${x},${y}`, { px: x, py: y, archive: archives[k], trees: t, arts });
         });
         this._forget();
       },

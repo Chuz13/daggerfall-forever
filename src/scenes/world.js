@@ -36027,6 +36027,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     for (const p of built.values()) { p._dist2 = (p.px - state.current.x) ** 2 + (p.py - state.current.y) ** 2; _pixelOrder.push(p); }
     _pixelOrder.sort((a, b) => a._dist2 - b._dist2);
     const framePixelWalk = () => {   // PERF-V8
+    renderer.setCloudShadow(sky?.cloudShadow ?? null);
     for (const p of _pixelOrder) {
       // EV2: the pixel's frame matrix caches on the built entry and
       // refreshes only when its translation actually changes (a
@@ -36054,7 +36055,6 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
         // EE5: the ground shadows under the SKY'S OWN deck - one field for the
         // cloud and for the shadow it casts. Null when there is no enhanced
         // sky, which is the classic skin and every interior.
-        renderer.setCloudShadow(sky?.cloudShadow ?? null);
         // GROUND-LAST (2026-09-21): THE GROUND IS DRAWN AFTER THE MESHES,
         // not before them. It was the first thing in every pixel, so every
         // ground fragment under every building, tree and wall was shaded
@@ -36103,8 +36103,11 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       if (millParts && windNow) {
         for (const w of p.windmills) {
           advanceRotor(w.state, dt, windNow);
-          if (pixelVisible) renderer.drawMesh(millParts.rotor, mountRotor(multiply(pixelMatrix, w.local), ROTOR_HUB, w.state.angle), p.texRemap);
-          else if (pixelCasts) renderer.recordShadowMesh(millParts.rotor, mountRotor(multiply(pixelMatrix, w.local), ROTOR_HUB, w.state.angle), p.texRemap);   // SHADOW-REACH: the sail's shadow sweeps in from off screen
+          if (pixelVisible || pixelCasts) {
+            const wm = multiply(pixelMatrix, w.local, w._worldMat || (w._worldMat = new Float32Array(16)));
+            if (pixelVisible) renderer.drawMesh(millParts.rotor, mountRotor(wm, ROTOR_HUB, w.state.angle), p.texRemap);
+            else renderer.recordShadowMesh(millParts.rotor, mountRotor(wm, ROTOR_HUB, w.state.angle), p.texRemap);   // SHADOW-REACH: the sail's shadow sweeps in from off screen
+          }
         }
       }
       // WM4c: THE HUM - see exterior.js. Here the source MOVES every
@@ -36114,7 +36117,8 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       // with would drift away from its mill on every origin shift.
       if (millParts) {
         for (const w of p.windmills) {
-          const at = millSoundPosition(multiply(pixelMatrix, w.local));
+          const wm = multiply(pixelMatrix, w.local, w._worldMat || (w._worldMat = new Float32Array(16)));
+          const at = millSoundPosition(wm);
           if (!w.hum) w.hum = audio.loop3d(MILL_SOUND.clip, at, MILL_SOUND.volume, MILL_SOUND);
           else w.hum.move(at);
         }

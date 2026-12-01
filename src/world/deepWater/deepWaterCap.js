@@ -225,18 +225,62 @@ export function clippedTerrainIndices(bytes, stride = 1, ring = false) {
 /** COAST-LOOK: 1 where a clipped tile and the eight about it (clamped to the pixel) are all clipped - cut whole. */
 function wholeCut(bytes, dim) {
   const out = new Uint8Array(dim * dim);
+  const last = dim - 1;
   for (let z = 0; z < dim; z++) {
-    for (let x = 0; x < dim; x++) {
-      let all = true;
-      for (let dz = -1; dz <= 1 && all; dz++) {
-        const r = Math.min(dim - 1, Math.max(0, z + dz)) * dim;
-        for (let dx = -1; dx <= 1; dx++)
-          if (bytes[r + Math.min(dim - 1, Math.max(0, x + dx))] !== CLIP_SENTINEL) {
-            all = false;
-            break;
-          }
+    const row = z * dim;
+    if (z === 0 || z === last) {
+      const r0 = Math.max(0, z - 1) * dim;
+      const r2 = Math.min(last, z + 1) * dim;
+      for (let x = 0; x < dim; x++) {
+        if (bytes[row + x] !== CLIP_SENTINEL) continue;
+        const x0 = Math.max(0, x - 1);
+        const x2 = Math.min(last, x + 1);
+        if (
+          bytes[r0 + x0] === CLIP_SENTINEL &&
+          bytes[r0 + x] === CLIP_SENTINEL &&
+          bytes[r0 + x2] === CLIP_SENTINEL &&
+          bytes[row + x0] === CLIP_SENTINEL &&
+          bytes[row + x2] === CLIP_SENTINEL &&
+          bytes[r2 + x0] === CLIP_SENTINEL &&
+          bytes[r2 + x] === CLIP_SENTINEL &&
+          bytes[r2 + x2] === CLIP_SENTINEL
+        ) {
+          out[row + x] = 1;
+        }
       }
-      if (all) out[z * dim + x] = 1;
+      continue;
+    }
+    const r0 = row - dim;
+    const r2 = row + dim;
+    for (let x = 0; x < dim; x++) {
+      if (bytes[row + x] !== CLIP_SENTINEL) continue;
+      if (x === 0 || x === last) {
+        const x0 = x === 0 ? 0 : x - 1;
+        const x2 = x === last ? last : x + 1;
+        if (
+          bytes[r0 + x0] === CLIP_SENTINEL &&
+          bytes[r0 + x] === CLIP_SENTINEL &&
+          bytes[r0 + x2] === CLIP_SENTINEL &&
+          bytes[row + x0] === CLIP_SENTINEL &&
+          bytes[row + x2] === CLIP_SENTINEL &&
+          bytes[r2 + x0] === CLIP_SENTINEL &&
+          bytes[r2 + x] === CLIP_SENTINEL &&
+          bytes[r2 + x2] === CLIP_SENTINEL
+        ) {
+          out[row + x] = 1;
+        }
+      } else if (
+        bytes[r0 + x - 1] === CLIP_SENTINEL &&
+        bytes[r0 + x] === CLIP_SENTINEL &&
+        bytes[r0 + x + 1] === CLIP_SENTINEL &&
+        bytes[row + x - 1] === CLIP_SENTINEL &&
+        bytes[row + x + 1] === CLIP_SENTINEL &&
+        bytes[r2 + x - 1] === CLIP_SENTINEL &&
+        bytes[r2 + x] === CLIP_SENTINEL &&
+        bytes[r2 + x + 1] === CLIP_SENTINEL
+      ) {
+        out[row + x] = 1;
+      }
     }
   }
   return out;

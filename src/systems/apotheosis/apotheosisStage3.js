@@ -440,6 +440,13 @@ function pairKey(idA, idB) {
   return idA < idB ? `${idA}|${idB}` : `${idB}|${idA}`;
 }
 
+const PANTHEON_SEED_RELATIONS = [];
+for (const d of PANTHEON_DEITIES) {
+  for (const allyId of d.allies) PANTHEON_SEED_RELATIONS.push([pairKey(d.id, allyId), 60]);
+  for (const enemyId of d.enemies) PANTHEON_SEED_RELATIONS.push([pairKey(d.id, enemyId), -60]);
+}
+const _seededInterGod = new WeakSet();
+
 function buildInitialRegions(entity) {
   const dict = entity?.factionRep?.dict instanceof Map ? entity.factionRep.dict : null;
   const ascReg = Number.isInteger(entity?.currentRegionIndex) && entity.currentRegionIndex >= 0 && entity.currentRegionIndex < TAMRIEL_REGION_COUNT
@@ -633,15 +640,14 @@ export function ensurePantheonState(entity, { nowMinutes = null } = {}) {
       100,
     );
     entry.status = computeStatusFromEntry(entry, entry.relation, refMin);
+  }
 
-    for (const allyId of d.allies) {
-      const k = pairKey(d.id, allyId);
-      if (p.interGodRelations[k] === undefined) p.interGodRelations[k] = 60;
+  if (!_seededInterGod.has(p.interGodRelations)) {
+    for (let i = 0; i < PANTHEON_SEED_RELATIONS.length; i++) {
+      const [k, v] = PANTHEON_SEED_RELATIONS[i];
+      if (p.interGodRelations[k] === undefined) p.interGodRelations[k] = v;
     }
-    for (const enemyId of d.enemies) {
-      const k = pairKey(d.id, enemyId);
-      if (p.interGodRelations[k] === undefined) p.interGodRelations[k] = -60;
-    }
+    _seededInterGod.add(p.interGodRelations);
   }
 
   if (createdNow && p.playerJoinedPantheon) {

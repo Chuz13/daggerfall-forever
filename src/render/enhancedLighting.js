@@ -563,13 +563,16 @@ vec3 elPointLitWet(vec3 wp, vec3 n, float wet, out vec3 glint) {
     if (j >= cellCount) break;
     int i = elClusterLight(cell, j);
     vec3 L = uPointLights[i].xyz - wp;
-    float d = length(L);
-    if (d >= uPointLights[i].w) continue;   // EL5: outside the window the term is exactly zero - no shadow taps, no glint, no pow for it
+    float r = uPointLights[i].w;
+    float d2 = dot(L, L);
+    if (d2 >= r * r) continue;   // EL5: outside the window the term is exactly zero - no shadow taps, no glint, no pow for it
+    float d = sqrt(d2);
     vec3 Ln = L / max(d, 1e-4);
     // LIGHT-REACH: a surface turned from the light takes none of it, and pays for no shadow taps. AUDIT LIGHT-REACH S2:
     // its diffuse was zero, but its glint and wet glint were not - an eye grazing it from the far side of the lamp has
     // N.H near 1 - so a lamp behind a wall glinted on its face. The skip closes that leak; it is not free of pixels.
-    if (dot(n, Ln) <= 0.0) continue;
+    float ndl = dot(n, Ln);
+    if (ndl <= 0.0) continue;
     int k = uCasterOf[i];   // EL8: the light's caster slot in one lookup
     // EL2: the lantern's map; EL8: every other lantern a contact shadow off the previous frame's depth;
     // F3/MAC-T1: never for the light in the hand - by name, -2 in the caster table (LIGHT-NEAR1: and no longer by its distance to the camera, which dropped the lamp overhead too);
@@ -583,8 +586,8 @@ vec3 elPointLitWet(vec3 wp, vec3 n, float wet, out vec3 glint) {
     vec3 H = normalize(Ln + V);
     float spec = elSpecLobe(max(dot(n, H), 0.0)) * ${EL_SPEC_STRENGTH};
     spec *= elSpecK;   // 1 everywhere but wet ground
-    float att = sh * elAttenuation(d, uPointLights[i].w);
-    acc += att * (max(dot(n, Ln), 0.0) + spec) * uPointColors[i];
+    float att = sh * elAttenuation(d, r);
+    acc += att * (ndl + spec) * uPointColors[i];
     if (wet > 0.0) {
       float g = pow(max(dot(n, H), 0.0), elWetPow);
       // Blinn on flat ground stretches a lamp into a column; squeeze along the view on the plane
@@ -749,7 +752,9 @@ ${RW_MAIN_CUTOUT}
   vec3 n = ng;
   vec3 sdDpx = dFdx(vWorldPos), sdDpy = dFdy(vWorldPos);
   vec2 sdDux = dFdx(vUV), sdDuy = dFdy(vUV);
-  float sdDist = distance(uCamPos, vWorldPos);
+  vec3 camVec = uCamPos - vWorldPos;
+  float sdDist = length(camVec);
+  vec3 wetV = camVec / max(sdDist, 1e-4);
   float sdRough = 0.72, sdCav = 1.0;
   if (uSurfaceDetail > 0.5 && sdDist < 40.0 && amMode == 0) {
     vec2 ts = 1.0 / vec2(textureSize(uTex, 0));
@@ -780,14 +785,14 @@ ${RW_MAIN_CUTOUT}
   if (uSunContact > 0.5 && diff > 0.0 && sdDist < 28.0 && amMode == 0) {
     diff *= mix(contactShadow(vWorldPos, ng, uLightDir, 1.0), 1.0, smoothstep(16.0, 28.0, sdDist));
   }
-  float mdiff = max(dot(n, uMoonDir), 0.0);
-  float l3diff = max(dot(n, uLight3Dir), 0.0);
+  float mdiff = uMoonScale > 0.0 ? max(dot(n, uMoonDir), 0.0) : 0.0;
+  float l3diff = uLight3Scale > 0.0 ? max(dot(n, uLight3Dir), 0.0) : 0.0;
   // emission cancels other light (DaggerfallDefault.shader:83-85), in linear
-  vec3 emission = elDecode(texture(uEmissionTex, vUV).rgb) * uEmissionColor;
+  vec3 emRaw = dot(uEmissionColor, uEmissionColor) > 0.0 ? texture(uEmissionTex, vUV).rgb : vec3(0.0);
+  vec3 emission = dot(emRaw, emRaw) > 0.0 ? elDecode(emRaw) * uEmissionColor : vec3(0.0);
 ${RW_MAIN_GLASS}
   vec2 wetW = wetWall(n);   // WET1: render/wetGlsl.js
   float wetG = wetGloss(wetW);
-  vec3 wetV = normalize(uCamPos - vWorldPos);
   vec3 albedo = roofRunoff(wetAlbedo(max(elDecode(tex.rgb) - emission, vec3(0.0)), wetW, ${glslFloat(WET_WALL_DARK)}), n, vWorldPos) * sdCav;   // WET1c: water down the roof
   vec3 ambient = uTrilight > 0.5 ? (n.y >= 0.0 ? mix(uAmbient, uAmbientSky, n.y) : mix(uAmbient, uAmbientGround, -n.y)) : uAmbient;   // EL6: the crevice loses its light at the resolve, off the frame's depth
   vec3 wetGlint;
@@ -798,16 +803,22 @@ ${RW_MAIN_GLASS}
     float dryK = 1.0 - wetG;
     if (diff > 0.0) {
       vec3 H = normalize(uLightDir + wetV);
-      float spec = pow(max(dot(n, H), 0.0), mix(14.0, 34.0, 1.0 - sdRough)) * (0.22 * (1.0 - sdRough) * dryK);
-      lit += uSunColor * (uSunScale * (diff / max(ndl, 1e-4)) * spec);
+      float ndh = max(dot(n, H), 0.0);
+      if (ndh > 0.0) {
+        float spec = pow(ndh, mix(14.0, 34.0, 1.0 - sdRough)) * (0.22 * (1.0 - sdRough) * dryK);
+        lit += uSunColor * (uSunScale * (diff / max(ndl, 1e-4)) * spec);
+      }
     }
-    float fres = pow(1.0 - clamp(dot(n, wetV), 0.0, 1.0), 3.6);
-    lit += albedo * (uTrilight > 0.5 ? uAmbientSky : uAmbient) * (fres * 0.26 * dryK * smoothstep(-0.15, 0.65, n.y));
+    float upK = smoothstep(-0.15, 0.65, n.y);
+    if (upK > 0.0) {
+      float fres = pow(1.0 - clamp(dot(n, wetV), 0.0, 1.0), 3.6);
+      lit += albedo * (uTrilight > 0.5 ? uAmbientSky : uAmbient) * (fres * 0.26 * dryK * upK);
+    }
   }
   if (uDwFog[0].x > 0.5 && uCausticTime > 0.0 && uSunScale > 0.0 && n.y > 0.05) {
     float subDepth = uDwFog[0].y - vWorldPos.y;
     if (subDepth > 0.05) {
-      float c = waterCausticAt(vWorldPos.xz, uCausticTime, vec2(0.7, 0.7)) * max(n.y, 0.0) * smoothstep(0.05, 0.5, subDepth) * exp(-subDepth * 0.14) * exp(-distance(uCamPos, vWorldPos) * 0.045) * uSunScale * cloudShadowAt(vWorldPos);
+      float c = waterCausticAt(vWorldPos.xz, uCausticTime, vec2(0.7, 0.7)) * max(n.y, 0.0) * smoothstep(0.05, 0.5, subDepth) * exp(-subDepth * 0.14) * exp(-sdDist * 0.045) * uSunScale * cloudShadowAt(vWorldPos);
       lit += albedo * uSunColor * (c * 0.75);
     }
   }
@@ -898,7 +909,7 @@ ${LPT_FS_TEXEL}  if (tex.a < ((uSpectral == 1 || uConceal.x > 0.0) ? 0.1 : 0.5))
     discard;
   }
   if (dissolveGone(uv)) discard;   // DISSOLVE: burnt away, or not yet through its portal
-  vec3 emission = elDecode(emissionTexel);   // SPRITE-GRAD: sampled above the cut
+  vec3 emission = dot(emissionTexel, emissionTexel) > 0.0 ? elDecode(emissionTexel) : vec3(0.0);   // SPRITE-GRAD: sampled above the cut
   vec3 albedo = max(elDecode(tex.rgb * veinCrackShade(uv)) - emission, vec3(0.0));   // VEIN-CRACKS: a worked vein's seams, the classic lane's law - AUDIT GATHER-FEEL V4: the shade the texel's display colour takes there, then decoded with it (on the linear albedo a seam stood at half the classic's dark)
   vec3 base = vBBBase + vec3(0.0, 0.5, 0.0);   // EL2: the shadow is read a half unit up the sprite's base, once for the whole flat
   // PERF-SUN2: a flat has no normal, so there is no n.L to gate on - but
@@ -925,15 +936,24 @@ ${LPT_FS_TEXEL}  if (tex.a < ((uSpectral == 1 || uConceal.x > 0.0) ? 0.1 : 0.5))
     }
   }
   vec3 lit = albedo * (uTint + sunLit + elPointFlat(vBBWorld, base, vBBSunVis) + elIndirectFlat(vBBWorld)) + emission;
-  float undyed = dot(lit, vec3(0.2126, 0.7152, 0.0722));   // VEIN-HUE: the lit flat's brightness, in the lane's linear light
-  lit *= elDecode(uBatchTint);   // ARENA5: the batch's wash after both maps (the classic lane's law, in the lane's linear light - white is white)
-  if (uBatchDye > 0.0) lit = mix(lit, undyed * elDecode(uBatchTint), uBatchDye);   // VEIN-HUE: a dyed batch's wash is its colour
+  if (any(notEqual(uBatchTint, vec3(1.0)))) {
+    vec3 bt = elDecode(uBatchTint);
+    if (uBatchDye > 0.0) {
+      float undyed = dot(lit, vec3(0.2126, 0.7152, 0.0722));
+      lit = mix(lit * bt, undyed * bt, uBatchDye);
+    } else {
+      lit *= bt;
+    }
+  } else if (uBatchDye > 0.0) {
+    float undyed = dot(lit, vec3(0.2126, 0.7152, 0.0722));
+    lit = mix(lit, vec3(undyed), uBatchDye);
+  }
   if (uConceal.x == 2.0) lit *= ${SHADE_DARK};   // AUDIT-EL F14: a uniform nothing uploaded read 0 - every shade a black cut-out
   if (uConceal.x == 5.0) lit = mix(lit, vec3(0.95, 0.06, 0.04), uConceal.z);   // PEERFX3's mode, which this lane never drew
-  lit = eliteGlowLit(lit, albedo + emission, max(uEliteGlow, 0.0));   // ELITE FOES (never a corpse)
-  lit = glintLit(lit, albedo + emission, vec4(elDecode(uGlint.rgb), uGlint.a));   // TELL2: the body lifted toward its blow's colour, in the lane's linear light
-  lit = hitFlashLit(lit, albedo + emission, uHitFlash);   // HITFLASH1: a struck body's red - the lane had no flash at all
-  lit = dissolveLit(lit, uv, elDecode(uDissolve.yzw));   // DISSOLVE: the burning edge, its colour decoded into the lane's linear light (the bloom catches it)
+  if (uEliteGlow > 0.0) lit = eliteGlowLit(lit, albedo + emission, uEliteGlow);   // ELITE FOES (never a corpse)
+  if (uGlint.a > 0.0) lit = glintLit(lit, albedo + emission, vec4(elDecode(uGlint.rgb), uGlint.a));   // TELL2: the body lifted toward its blow's colour, in the lane's linear light
+  if (uHitFlash > 0.0) lit = hitFlashLit(lit, albedo + emission, uHitFlash);   // HITFLASH1: a struck body's red - the lane had no flash at all
+  if (uDissolve.x > 0.0) lit = dissolveLit(lit, uv, elDecode(uDissolve.yzw));   // DISSOLVE: the burning edge, its colour decoded into the lane's linear light (the bloom catches it)
   if (uConceal.x == 4.0) lit = vec3(0.0);
   float alpha = uSpectral == 1 ? tex.a : 1.0;
   if (uConceal.x > 0.0) alpha = tex.a * uConceal.y;
@@ -1273,9 +1293,11 @@ void main() {
   tex = mix(tex, uFadeTint.rgb, uFadeTint.a);   // MID-RING: out of the middle ring's tint, a just-built pixel's
   float road = roadAmt(data, unwrapped);   // WET1d: soil↔stones smeared at the paving's edge (roadEdgeGlsl); snowTerrainFs sets 0
   vec2 sdBump = vec2(0.0);
-  float sdDist0 = distance(uCamPos, vWorldPos);
-  if (uSurfaceDetail > 0.5 && sdDist0 < 38.0) {
-    float fade = (1.0 - smoothstep(16.0, 38.0, sdDist0)) * (1.0 - smoothstep(0.035, 0.14, wetAt.y)) * (1.0 - 0.65 * snowC);
+  vec3 camVec = uCamPos - vWorldPos;
+  float sdDist = length(camVec);
+  vec3 wetV = camVec / max(sdDist, 1e-4);
+  if (uSurfaceDetail > 0.5 && sdDist < 38.0) {
+    float fade = (1.0 - smoothstep(16.0, 38.0, sdDist)) * (1.0 - smoothstep(0.035, 0.14, wetAt.y)) * (1.0 - 0.65 * snowC);
     if (fade > 0.001) {
       vec2 ts = 1.0 / vec2(textureSize(uTileArr, 0).xy);
       vec3 luma = vec3(0.2126, 0.7152, 0.0722);
@@ -1291,9 +1313,6 @@ void main() {
   vec3 ng = n;
   vec2 wetW = wetGround(vLocalXZ, n, wetAt.x, wetAt.y, road);   // WET1f: puddles only on paving
   float wetG = wetGlossGround(wetW, road);   // WET1f: mirror gloss only in a road puddle
-  vec3 camVec = uCamPos - vWorldPos;
-  float sdDist = length(camVec);
-  vec3 wetV = camVec / max(sdDist, 1e-4);
   tex = wetAlbedo(tex, wetW, ${glslFloat(WET_DARK)});
   n = wetNormal(n, wetW, vLocalXZ, sdDist);
   if (dot(sdBump, sdBump) > 0.0) n = normalize(n - vec3(sdBump.x, 0.0, sdBump.y));
@@ -1305,7 +1324,7 @@ void main() {
   if (uSunContact > 0.5 && diff > 0.0 && sdDist < 28.0) {
     diff *= mix(contactShadow(vWorldPos, ng, uLightDir, 1.0), 1.0, smoothstep(16.0, 28.0, sdDist));
   }
-  float mdiff = max(dot(n, uMoonDir), 0.0);
+  float mdiff = uMoonScale > 0.0 ? max(dot(n, uMoonDir), 0.0) : 0.0;
   vec3 wetGlint;
   vec3 lit = tex * (uAmbient + uSunColor * (uSunScale * diff) + uMoonColor * (uMoonScale * mdiff)
     + elPointLitWet(vWorldPos, n, wetG, wetGlint) + elIndirectLit(vWorldPos, n));   // EL3: the ambient under the AO image
@@ -1406,7 +1425,8 @@ void main() {
   vec2 sdDux = dFdx(vUV), sdDuy = dFdy(vUV);
   vec4 texel = uUseTex > 0.5 ? texture(uTex, vUV) : vec4(1.0);
   if (uAlphaCut > 0.0 && texel.a < uAlphaCut) discard;
-  float sdDist = distance(uCamPos, vWorldPos);
+  vec3 camVec = uCamPos - vWorldPos;
+  float sdDist = length(camVec);
   if (uSurfaceDetail > 0.5 && uUseTex > 0.5 && sdDist < 22.0) {
     vec2 ts = 1.0 / vec2(textureSize(uTex, 0));
     float fp = max(length(sdDux / ts), length(sdDuy / ts));
@@ -1434,14 +1454,14 @@ void main() {
   if (uSunContact > 0.5 && diff > 0.0 && sdDist < 22.0) {
     diff *= mix(contactShadow(vWorldPos, ng, uLightDir, 1.0), 1.0, smoothstep(12.0, 22.0, sdDist));
   }
-  float mdiff = max(dot(n, uMoonDir), 0.0);
+  float mdiff = uMoonScale > 0.0 ? max(dot(n, uMoonDir), 0.0) : 0.0;
   vec3 trilightLift = (uCharShade > 0.5 && uTrilight > 0.5)
     ? ((n.y >= 0.0 ? mix(uAmbient, uAmbientSky, n.y) : mix(uAmbient, uAmbientGround, -n.y)) - uAmbient)
     : vec3(0.0);
   vec3 lit = albedo * (uAmbient + uSunColor * (uSunScale * diff) + uMoonColor * (uMoonScale * mdiff)
     + trilightLift + elPointLit(vWorldPos, n) + elIndirectLit(vWorldPos, n));   // EL3
   if (uCharShade > 0.5) {
-    vec3 V = normalize(uCamPos - vWorldPos);
+    vec3 V = camVec / max(sdDist, 1e-4);
     float f1 = 1.0 - clamp(dot(n, V), 0.0, 1.0);
     float fres = f1 * f1 * f1;
     vec3 skyTint = uTrilight > 0.5 ? uAmbientSky : uAmbient;
@@ -1499,7 +1519,7 @@ void main() {
   float ex = uELExposure * elAdapt();   // EL4
   vec3 n = normalize(vNormal);
   float diff = max(dot(n, uLightDir), 0.0);
-  float mdiff = max(dot(n, uMoonDir), 0.0);
+  float mdiff = uMoonScale > 0.0 ? max(dot(n, uMoonDir), 0.0) : 0.0;
   float sun = ringSun();   // OW-HORIZON: the clouds' shadow where their map knows the ground, the far law past it
   vec3 lit = mix(elDecode(vColor) * (uAmbient + uSunColor * (sun * diff) + uMoonColor * (uMoonScale * mdiff)), elDecode(vCanopy) * floraLight(uAmbient, uSunColor, sun, uMoonColor, uMoonScale) * floraGrain(vWorld.xz), vFlora);   // FAR-FLORA: the canopy over the ground, lit as the trees are near
   vec3 shown = elEncode(elTonemapRGB(lit * ex));   // HQ1
