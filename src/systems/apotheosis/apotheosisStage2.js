@@ -683,7 +683,8 @@ export const APOTHEOSIS_CHAMPION_AURAS = Object.freeze({
     id: 'shadows',
     label: () => t('apotheosis.aura.shadows', 'Venomous Blades (poisons struck foes)'),
     poisonChance: 0.50,
-    poisonType: POISONS.Nux_Vomica,
+    poisonType: POISONS.Moonseed,
+    bonusDamagePct: 0.20,
   }),
   order: Object.freeze({
     id: 'order',
@@ -721,13 +722,21 @@ export function applyChampionOnHitAura(attacker, target, damage, {
   if (portfolio === 'shadows') {
     if (target?.entity && rolls() < 0.5) {
       if (typeof onInflictPoison === 'function') {
-        onInflictPoison(aEnt, target.entity, POISONS.Nux_Vomica);
+        onInflictPoison(aEnt, target.entity, POISONS.Moonseed);
       } else {
-        inflictPoison(target.entity, POISONS.Nux_Vomica, true, { rolls, currentMinute });
+        inflictPoison(target.entity, POISONS.Moonseed, true, { rolls, currentMinute });
       }
-      return { aura: 'shadows', poisoned: true, poisonType: POISONS.Nux_Vomica };
+      if (Array.isArray(target.entity.activeEffects)) {
+        for (const eff of target.entity.activeEffects) {
+          if (eff && !eff.ended && eff.kind === 'poison' && eff.poison === POISONS.Moonseed) {
+            eff.minutesToStart = 0;
+          }
+        }
+      }
+      const bonusDamage = Math.max(3, Math.round(damage * 0.20));
+      return { aura: 'shadows', poisoned: true, poisonType: POISONS.Moonseed, bonusDamage };
     }
-    return { aura: 'shadows', poisoned: false };
+    return { aura: 'shadows', poisoned: false, bonusDamage: 0 };
   }
   return null;
 }

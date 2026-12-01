@@ -726,7 +726,10 @@ export function applyDamageToNonPlayer(attacker, target, {
   // health write is the pool's own damageFoe, so death runs whole.
   dealDamage?.(target, damage);
   if (damage > 0 && attacker.entity?.divineChampion) {
-    applyChampionOnHitAura(attacker, target, damage, { onInflictPoison, rolls });
+    const auraRes = applyChampionOnHitAura(attacker, target, damage, { onInflictPoison, rolls });
+    if (auraRes?.bonusDamage > 0 && !target.dead && (target.entity?.health ?? 0) > 0) {
+      dealDamage?.(target, auraRes.bonusDamage);
+    }
   }
   // :389-391 - and the struck foe turns on whoever hit it (unless friendly/campmates).
   const sCamp = tEnt?.campId ?? target?.campId;

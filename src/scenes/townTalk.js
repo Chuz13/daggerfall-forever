@@ -1022,14 +1022,14 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
                 });
                 if (res.ok) {
                   tallySkill(playerEntity, tIdx === 2 ? SKILLS.Streetwise : SKILLS.Etiquette, 1);
-                  if (res.hudMessage) hud.say(res.hudMessage);
+                  if (res.hudMessage) hud.add(res.hudMessage);
                 }
                 return res.reply;
               },
             },
           }] : [];
           const tree = treeFlatTopics(engine()?.tree?.listTopicTellMeAbout);
-          return (own.length || preachRow.length) ? [...own, ...preachRow, ...(tree ?? [])] : tree;
+          return (own.length || preachRow.length) ? [...preachRow, ...own, ...(tree ?? [])] : tree;
         },
         peopleTopics: () => treeFlatTopics(engine()?.tree?.listTopicPerson),
         thingsTopics: () => treeFlatTopics(engine()?.tree?.listTopicThing),

@@ -94,6 +94,7 @@ import {
   isApotheosisStormActive,
   resetApotheosisForDebug,
   scanInventoryArtifactsForApotheosis,
+  selectApotheosisPortfolio,
   setDebugFateWeight,
   startApotheosisFromMantella,
   startApotheosisQuestline,
@@ -1146,6 +1147,27 @@ function handleSetHpCommand(args = []) {
 }
 registerCommand('sethp', 'Set player health for testing: sethp <value | N%>', 'sethp <value | N%>', handleSetHpCommand);
 registerCommand('player_hp', 'Alias for sethp <value | N%>', 'player_hp <value | N%>', handleSetHpCommand);
+
+function handleSetMpCommand(args = []) {
+  if (!playerEntity) return 'No player entity found.';
+  if (!args || !args.length) return 'Usage: setmp <value | N%> (e.g. setmp 20, setmp 15%)';
+  const raw = String(args[0]).trim();
+  const maxMp = Math.max(1, Number(playerEntity.maxMagicka) || Number(playerEntity.magicka) || 50);
+  let targetMp = NaN;
+  if (raw.endsWith('%')) {
+    const pct = parseFloat(raw.slice(0, -1));
+    if (Number.isFinite(pct)) targetMp = Math.round((maxMp * pct) / 100);
+  } else {
+    const val = parseFloat(raw);
+    if (Number.isFinite(val)) targetMp = Math.round(val);
+  }
+  if (!Number.isFinite(targetMp)) return 'Usage: setmp <value | N%> (e.g. setmp 20, setmp 15%)';
+  playerEntity.magicka = Math.max(0, Math.min(maxMp, targetMp));
+  surfacePlayer?.();
+  return `Player MP set to ${playerEntity.magicka}/${maxMp}.`;
+}
+registerCommand('setmp', 'Set player magicka for testing: setmp <value | N%>', 'setmp <value | N%>', handleSetMpCommand);
+registerCommand('player_mp', 'Alias for setmp <value | N%>', 'player_mp <value | N%>', handleSetMpCommand);
 
 function handleSetFatigueCommand(args = []) {
   if (!playerEntity) return 'No player entity found.';
@@ -4342,6 +4364,22 @@ async function handleApotheosisCommand(args = []) {
       clearApotheosisChampions();
       return 'Dismissed all active Divine Champions.';
     }
+    if (arg === 'hurt') {
+      const pct = Math.max(1, Math.min(99, parseInt(args[2] ?? '40', 10) || 40));
+      const bodies = sceneCtx?.getChampionBodies?.() ?? [];
+      let n = 0;
+      for (const b of bodies) {
+        if (!b || b.dead || !b.entity || !(b.entity.maxHealth > 0)) continue;
+        b.entity.health = Math.max(1, Math.round((b.entity.maxHealth * pct) / 100));
+        n++;
+      }
+      for (const c of getActiveApotheosisChampions()) {
+        if (c.maxHealth > 0) c.health = Math.max(1, Math.round((c.maxHealth * pct) / 100));
+      }
+      return n > 0
+        ? `Set ${n} live Divine Champion(s) to ${pct}% HP.`
+        : 'No live Divine Champion bodies in scene (summon one with apo champion).';
+    }
     if (arg === 'status' || arg === 'list') {
       const now = Math.floor(worldMinutes());
       const active = getActiveApotheosisChampions();
@@ -4720,6 +4758,17 @@ async function handleApotheosisCommand(args = []) {
     lines.push('Usage: apo war <status|start [gA] [gB]|here [gA] [gB]|skirmish [divine|mundane]|support <godId>|truce [all|<warId>]|clear|stance <sideA|sideB|peace|watch|reset>|pacify [triumph|success|partial|fail|critfail]|cooldown [clear]>');
     return lines.join('\n');
   }
+  if (sub === 'portfolio') {
+    const pId = String(args[1] ?? '').toLowerCase();
+    if (!['war', 'magic', 'shadows', 'order'].includes(pId)) {
+      const st = ensureApotheosisState(playerEntity);
+      return `Current Portfolio: ${st.portfolio ?? 'none'}. Usage: apo portfolio <war|magic|shadows|order>`;
+    }
+    const res = selectApotheosisPortfolio(playerEntity, pId, { free: true, nowMinutes: Math.floor(worldMinutes()) });
+    if (!res.ok) return res.error ?? 'Failed to switch Portfolio.';
+    surfacePlayer?.();
+    return `Switched Portfolio to ${pId.toUpperCase()} (free QA switch). Champion Aura: ${getChampionAuraInfo(pId).label()}`;
+  }
   if (sub === 'preach') {
     const nowMin = Math.floor(worldMinutes());
     const curReg = sceneCtx?.getRegionIndex?.() ?? playerEntity?.currentRegionIndex ?? 17;
@@ -4782,7 +4831,7 @@ async function handleApotheosisCommand(args = []) {
     resetApotheosisForDebug(playerEntity);
     return 'Apotheosis state reset to mortal aspirant (Fate Weight override cleared).';
   }
-  return 'Usage: apotheosis [status | spellsword | ready | artifacts [n] | fate <ready|full> | faith [n|max] | decay [days] | witness [n|clear] | aurbis <cmd...> | champion [party|status|clear] | preach [status|reset|polite|normal|blunt [crit|success|fail]] | apostasy [get|set <n>|clear] | pantheon [status|tick|log|offer|pact|ally|war|truce|discord|rep] | influence [reg|set] | geopolitics <war|peace> <rA> <rB> | cult <status|list|tp|found|unlock|key|clear|consecrate|upgrade|branch|edict> | siege <status|start|defend|win|lose> | war <status|start|here|skirmish|support|truce> | set <metric> [v] | mantella [usurp] | tp <...> | quest <...> | rebirth | reset]';
+  return 'Usage: apotheosis [status | spellsword | ready | artifacts [n] | fate <ready|full> | faith [n|max] | decay [days] | witness [n|clear] | aurbis <cmd...> | portfolio <war|magic|shadows|order> | champion [party|status|hurt [pct]|clear] | preach [status|reset|polite|normal|blunt [crit|success|fail]] | apostasy [get|set <n>|clear] | pantheon [status|tick|log|offer|pact|ally|war|truce|discord|rep] | influence [reg|set] | geopolitics <war|peace> <rA> <rB> | cult <status|list|tp|found|unlock|key|clear|consecrate|upgrade|branch|edict> | siege <status|start|defend|win|lose> | war <status|start|here|skirmish|support|truce> | set <metric> [v] | mantella [usurp] | tp <...> | quest <...> | rebirth | reset]';
 }
 
 registerAurbisRuntime({

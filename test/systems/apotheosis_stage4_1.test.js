@@ -1,4 +1,5 @@
 // @ts-check
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -271,15 +272,16 @@ test('Phase 4.1: Unique Portfolio Champion Auras (War lifesteal, Shadows poison,
   assert.equal(warHit.healed, 10);
   assert.equal(warBody.entity.health, 110);
 
-  // 2) Shadows: inflicts Nux Vomica poison on hit
+  // 2) Shadows: inflicts instant Moonseed poison + 20% bonus venom damage on hit
   const shBody = { entity: { maxHealth: 200, health: 200, stats: {} } };
   applyApotheosisChampionStrength(shBody.entity, { portfolio: 'shadows', healthMult: 1, damageScale: 1, rank: 1, title: 'Shadow Champ' });
   const victim = { entity: { level: 10, activeEffects: [], stats: {} } };
   const shHit = applyChampionOnHitAura(shBody, victim, 25, { rolls: () => 0.1, currentMinute: 1200 });
   assert.equal(shHit.aura, 'shadows');
   assert.equal(shHit.poisoned, true);
-  assert.equal(shHit.poisonType, POISONS.Nux_Vomica);
-  assert.ok(victim.entity.activeEffects.some((e) => e.kind === 'poison'));
+  assert.equal(shHit.poisonType, POISONS.Moonseed);
+  assert.equal(shHit.bonusDamage, 5);
+  assert.ok(victim.entity.activeEffects.some((e) => e.kind === 'poison' && e.minutesToStart === 0));
 
   // 3) Magic & Order: periodic support auras within 14m, skipped beyond 14m
   const player = makeMortal();
@@ -315,4 +317,10 @@ test('Phase 4.1: Unique Portfolio Champion Auras (War lifesteal, Shadows poison,
   const farRes = tickChampionSupportAuras([farMagicChamp], player, { playerPos: [0, 0, 0] });
   assert.equal(farRes.playerMagickaRestored, 0);
   assert.equal(player.magicka, mpBeforeFar);
+});
+
+test('Phase 4.1 Regression: townTalk.js uses hud.add (never hud.say) for Preach Your Faith', () => {
+  const src = readFileSync(new URL('../../src/scenes/townTalk.js', import.meta.url), 'utf8');
+  assert.match(src, /hud\.add\(res\.hudMessage\)/);
+  assert.doesNotMatch(src, /hud\.say\(/);
 });
