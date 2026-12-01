@@ -4460,6 +4460,29 @@ async function handleApotheosisCommand(args = []) {
   }
   if (sub === 'influence') {
     const act = String(args[1] ?? '').toLowerCase();
+    if (act === 'demo' || act === 'seed') {
+      const sample = [
+        [17, 'player', 68],
+        [1, 'player', 56],
+        [16, 'akatosh', 58],
+        [20, 'azura', 62],
+        [23, 'mehrunes_dagon', 65],
+        [26, 'molag_bal', 60],
+        [62, 'player', 54],
+        [63, 'stendarr', 60],
+        [64, 'kynareth', 58],
+        [65, 'mehrunes_dagon', 66],
+        [66, 'azura', 55],
+        [67, 'nocturnal', 59],
+        [68, 'boethiah', 57],
+        [69, 'molag_bal', 61],
+        [70, 'akatosh', 64],
+      ];
+      for (const [regIdx, holder, share] of sample) {
+        setRegionInfluenceShare(playerEntity, regIdx, holder, share);
+      }
+      return `Seeded Phase 4.3 map demo influence across ${sample.length} Iliac Bay & Tamriel regions (press M then G).`;
+    }
     if (act === 'set') {
       const regIdx = parseInt(args[2] ?? '17', 10);
       const holder = String(args[3] ?? 'player').toLowerCase();
