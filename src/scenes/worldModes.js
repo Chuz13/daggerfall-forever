@@ -3400,11 +3400,13 @@ export function createWorldModes(host) {
     interiorCtx.containers.forEach((c, i) => {
       if (c.hidden) return;   // BASE-HIDE: taken out of the room
       if (interiorMiniDungeon && !interiorMiniDungeon.containerMap.has(i)) return;
-      targets.push({ key: `container:${i}`, aabb: worldAabb(c.cpu.positions, c.matrix), distance: RAY_DISTANCE, reach: TREASURE_ACTIVATION_DISTANCE, surface: true });   // S2b; WHERE-ROBES: struck at its mesh (activate.js), so what stands on it is reached
+      if (c._aabbMat !== c.matrix) { c._aabb = worldAabb(c.cpu.positions, c.matrix); c._aabbMat = c.matrix; }
+      targets.push({ key: `container:${i}`, aabb: c._aabb, distance: RAY_DISTANCE, reach: TREASURE_ACTIVATION_DISTANCE, surface: true });   // S2b; WHERE-ROBES: struck at its mesh (activate.js), so what stands on it is reached
     });
     if (bedSleepingOn()) interiorCtx.beds?.forEach((bd, i) => {   // RR1: RegisterCustomActivation(41000..41002, BedActivation) - a target only while the module is on
       if (bd.hidden) return;   // BASE-HIDE
-      targets.push({ key: `bed:${i}`, aabb: worldAabb(bd.cpu.positions, bd.matrix), distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE, surface: true });   // WHERE-ROBES: the mattress, not the air under the headboard
+      if (bd._aabbMat !== bd.matrix) { bd._aabb = worldAabb(bd.cpu.positions, bd.matrix); bd._aabbMat = bd.matrix; }
+      targets.push({ key: `bed:${i}`, aabb: bd._aabb, distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE, surface: true });   // WHERE-ROBES: the mattress, not the air under the headboard
     });
     if (!cardSeat && !chairSeat) interiorCtx.chairs?.forEach((ch, i) => {   // SIT1: a chair, a bench, a throne - none while seated
       if (ch.hidden) return;   // BASE-HIDE: taken out of the room
@@ -3416,7 +3418,8 @@ export function createWorldModes(host) {
     // WHERE-ROBES: a shelf that does nothing is geometry, not a target
     if (shelvesAct(interiorBuilding)) interiorCtx.shelves.forEach((s, i) => {
       if (s.hidden) return;   // BASE-HIDE
-      targets.push({ key: `shelf:${i}`, aabb: worldAabb(s.cpu.positions, s.matrix), distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE, surface: true });   // WHERE-ROBES: its boards, not its open front; E2; :850-853 for the Library/Guild/Temple bookshelf, :868-873 for a shop's ShopShelves - both 128 units
+      if (s._aabbMat !== s.matrix) { s._aabb = worldAabb(s.cpu.positions, s.matrix); s._aabbMat = s.matrix; }
+      targets.push({ key: `shelf:${i}`, aabb: s._aabb, distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE, surface: true });   // WHERE-ROBES: its boards, not its open front; E2; :850-853 for the Library/Guild/Temple bookshelf, :868-873 for a shop's ShopShelves - both 128 units
     });
     // AUDIT 63 F43 (review round): the dungeon arm's ONE helper
     // (activationTargets, below at the dungeon ray) - this loop was a

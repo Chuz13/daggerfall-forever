@@ -1919,6 +1919,7 @@ export class Renderer {
     this._bbFrameStamp = -1;
     this._dFrameStamp = -1;
     this._cFrameStamp = -1;
+    this._charQuadVerts = null;
     // LA-COST1: the decoded point colours' memo - `_pointColorDec` holds the first `_pointColorDecCount` lights'
     // colours decoded under lane `_pointColorDecLane` while `_pointColorDecGen` is `_pointColorGen`, which every writer
     // of the colours bumps (setPointLights, setFlashLight, setLightingLane)
@@ -4404,6 +4405,7 @@ export class Renderer {
     // rigs uploaded is forgotten on the way in, and this one on the way out (the finally). Only the character
     // program draws in here, and the borrows are all put back, so the other three blocks stand.
     this._cFrameStamp = -1;
+    this._charQuadVerts = null;
     // AUDIT 65 RS-2: EVERY borrow above is returned in ONE finally, the
     // GL state first and the JS caches after. drawCharacter dereferences
     // the mesh (`mesh.vao`, `mesh.ranges`), so it can throw, and the
@@ -4434,7 +4436,8 @@ export class Renderer {
       gl.clearColor(cc[0], cc[1], cc[2], cc[3]);
       this._proj = sp; this._view = sv; this._fogMode = sf; this._dwFog[0] = sw; this._haze[4] = sh;
       this._spriteDepth--;   // AUDIT-EL F2
-      this._cFrameStamp = -1;   // LA-COST1: the sprite's block is no world rig's
+      this._cFrameStamp = -1;
+    this._charQuadVerts = null;   // LA-COST1: the sprite's block is no world rig's
       if (sd) { this._cloudShadow = sd; this._csStamp++; }
     }
     return cs.tex;
@@ -4526,8 +4529,11 @@ export class Renderer {
     const sp = this._proj, sv = this._view, sf = this._fogMode;
     const sw = this._dwFog[0], sh = this._haze[4];   // BANTHA1: the haze borrowed off with the fogs
     this._fogMode = 0; this._dwFog[0] = 0; this._haze[4] = 0;
+    this._cFrameStamp = -1;
+    this._charQuadVerts = null;   // LA-COST1: the first tile uploads the frame's character block once for the batch
     this._spriteDepth++;
     try {
+      const c = this._char;
       for (let i = from; i < to; i++) {
         const it = items[i];
         gl.viewport(it.tx, it.ty, it.pw, it.ph);
@@ -4535,7 +4541,11 @@ export class Renderer {
         gl.clearBufferfv(gl.COLOR, 0, SPRITE_CLEAR);   // transparent, by value: the clear colour (AUDIT 26 F034's borrow) is never touched
         gl.clear(gl.DEPTH_BUFFER_BIT);
         this._proj = it.proj; this._view = it.view;
-        this._cFrameStamp = -1;   // LA-COST1: its own camera's block, as the lone pass sends it
+        if (i > from) {
+          this._use(this.charProgram);
+          gl.uniformMatrix4fv(c.proj, false, this._proj);
+          gl.uniformMatrix4fv(c.view, false, this._view);
+        }
         this._glowVpW = it.pw; this._glowVpH = it.ph; this._glowOx = it.tx; this._glowOy = it.ty;   // WEAPON-GLOW1: the tile's pixels and its corner
         this.drawCharacter(it.mesh, it.model);
         if (it.also) for (const o of it.also) this.drawCharacter(o.mesh, o.model);   // COATS3D: a rider's horse, in the rider's picture
@@ -4547,6 +4557,7 @@ export class Renderer {
       this._proj = sp; this._view = sv; this._fogMode = sf; this._dwFog[0] = sw; this._haze[4] = sh;
       this._spriteDepth--;
       this._cFrameStamp = -1;
+    this._charQuadVerts = null;
     }
     return cs.tex;
   }
@@ -4631,12 +4642,11 @@ export class Renderer {
     this._ensureCharQuadProgram();
     const [cx, cy, cz] = center, [rx, ry, rz] = right;   // BODY-CROP: a cropped picture's right is the view's own, which may tilt; every card's is level
     const ux = up ? up[0] * halfH : 0, uy = up ? up[1] * halfH : halfH, uz = up ? up[2] * halfH : 0;
-    const v = new Float32Array([
-      cx - rx*halfW - ux, cy - ry*halfW - uy, cz - rz*halfW - uz, 0, 0,
-      cx - rx*halfW + ux, cy - ry*halfW + uy, cz - rz*halfW + uz, 0, v1,
-      cx + rx*halfW + ux, cy + ry*halfW + uy, cz + rz*halfW + uz, u1, v1,
-      cx + rx*halfW - ux, cy + ry*halfW - uy, cz + rz*halfW - uz, u1, 0,
-    ]);
+    const v = (this._charQuadVerts ??= new Float32Array(20));
+    v[0] = cx - rx * halfW - ux; v[1] = cy - ry * halfW - uy; v[2] = cz - rz * halfW - uz; v[3] = 0; v[4] = 0;
+    v[5] = cx - rx * halfW + ux; v[6] = cy - ry * halfW + uy; v[7] = cz - rz * halfW + uz; v[8] = 0; v[9] = v1;
+    v[10] = cx + rx * halfW + ux; v[11] = cy + ry * halfW + uy; v[12] = cz + rz * halfW + uz; v[13] = u1; v[14] = v1;
+    v[15] = cx + rx * halfW - ux; v[16] = cy + ry * halfW - uy; v[17] = cz + rz * halfW - uz; v[18] = u1; v[19] = 0;
     this._use(this.charQuadProgram);
     const c = this._charQuad;
     gl.uniformMatrix4fv(c.proj, false, this._proj);

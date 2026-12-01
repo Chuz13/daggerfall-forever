@@ -188,7 +188,8 @@ test('EL1: the five lane shaders declare the 48-light arrays and the lane\'s two
     // the fog is blended with the ENCODED surface, in display space as the
     // classic lane blends it - a fogged fragment is still exactly the fog
     // colour, and the ground fades on the classic lane's ramp, not ahead of it.
-    assert.match(fs, /mix\(uFogColor, elEncode\(tm\), fogFactorAt\(wp\)\)/, `${name}: the fog colour is blended in DISPLAY space, so a fogged fragment IS the fog colour and the ramp is the classic one`);
+    assert.match(fs, /float ff = fogFactorAt\(wp\);/, `${name}: fogFactorAt cached in ff`);
+    assert.match(fs, /mix\(uFogColor, elEncode\(tm\), ff\)/, `${name}: the fog colour is blended in DISPLAY space, so a fogged fragment IS the fog colour and the ramp is the classic one`);
     assert.doesNotMatch(fs, /uFogColorLin|mix\(uFogColor(?:Lin)?, tm,/, `${name}: ...never the linear mix that ran distant ground to the fog early`);
     assert.ok(!/\(1\.0 - d \/ uPointLights/.test(fs), `${name}: no classic falloff`);
     assert.match(fs, /uCloudShadowRect/, `${name}: the cloud shadow`);

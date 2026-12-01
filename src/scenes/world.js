@@ -5132,13 +5132,15 @@ export async function bootWorld(canvas, renderer, params, status) {
   // origin under compensation - is the one streaming.test.js:"2000-step fuzz holds" fuzz
   // pins over 2000 crossings.
   const _htT = [0, 0, 0];
+  let _htPx = NaN, _htPy = NaN, _htKey = '';
   /** @param {boolean} [terrainOnly] - DW-D: a carved cell's seafloor is no DaggerfallTerrain (DeepWaterFloorMesh), so
    *  the surface model's down probe asks for the terrain alone and reads the carved sea as nothing (-Infinity) */
   const heightAt = (x, z, terrainOnly = false) => {
     const c = state.compensation;
     const px = state.mapOrigin.x + Math.floor((x - c[0]) / TERRAIN_SIZE);
     const py = state.mapOrigin.y - Math.floor((z - c[2]) / TERRAIN_SIZE);
-    const p = built.get(`${px},${py}`);
+    if (px !== _htPx || py !== _htPy) { _htPx = px; _htPy = py; _htKey = `${px},${py}`; }
+    const p = built.get(_htKey);
     if (p) {
       const t = state.pixelTranslation(p.px, p.py, _htT);
       const lx = x - t[0];
@@ -5157,11 +5159,13 @@ export async function bootWorld(canvas, renderer, params, status) {
   // grid's stride (walkGroundAt) - it was a bilinear patch over them,
   // and the woods stood on that patch, up to 46 cm over the drawn ground.
   const _stT = [0, 0, 0];
+  let _stPx = NaN, _stPy = NaN, _stKey = '';
   const surfaceAt = (x, z) => {
     const c = state.compensation;
     const px = state.mapOrigin.x + Math.floor((x - c[0]) / TERRAIN_SIZE);
     const py = state.mapOrigin.y - Math.floor((z - c[2]) / TERRAIN_SIZE);
-    const p = built.get(`${px},${py}`);
+    if (px !== _stPx || py !== _stPy) { _stPx = px; _stPy = py; _stKey = `${px},${py}`; }
+    const p = built.get(_stKey);
     if (!p) return -Infinity;
     const t = state.pixelTranslation(p.px, p.py, _stT);
     const lx = x - t[0], lz = z - t[2];

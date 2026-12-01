@@ -195,6 +195,20 @@ export function onFloatingFrame(frame, translation) {
 }
 const RAY_NEAR = [];      // raycastHit's candidates
 const SPHERE_NEAR = [];   // the sphere walks' (never nested in a ray's walk, nor a ray in theirs)
+const _RAY_SCRATCH = { dist: Infinity, key: null, normal: [0, 0, 0] };
+const _STEP_PROBE = [0, 0, 0];
+const _STEP_LANDED = [0, 0, 0];
+const _STEP_SETTLE = [0, 0, 0];
+const _STEP_OUT = { grounded: false, hitCeiling: false, pushedDown: false, groundKey: null, groundY: undefined };
+const _STEP_OUT2 = { grounded: false, hitCeiling: false, pushedDown: false, groundKey: null, groundY: undefined };
+function resetStepOut(o) {
+  o.grounded = false;
+  o.hitCeiling = false;
+  o.pushedDown = false;
+  o.groundKey = null;
+  o.groundY = undefined;
+  return o;
+}
 /** Where a bucket is filed (`bucket.lvl`): nothing yet, the fine cells, the coarse cells, `always`, `posed` (SEA-DROPS: a
  *  posed mover's, filed there at its birth and never elsewhere). A bucket's box only grows, so its level only rises - and
  *  at a level, the cells it covers only gain. */
@@ -1060,7 +1074,7 @@ export class Collider {
    * triangle, front and back faces).
    */
   raycast(origin, dir, maxDist, filter = null) {
-    return this.raycastHit(origin, dir, maxDist, filter).dist;
+    return this.raycastHit(origin, dir, maxDist, filter, _RAY_SCRATCH).dist;
   }
 
   /**
@@ -2303,12 +2317,16 @@ export class Collider {
         let landed = null;
         for (let y = retry[1]; ; y -= STEP_OFFSET / 8) {
           const probeY = Math.max(y, entryY);
-          const probe = [retry[0], probeY, retry[2]];
-          const probeOut = { grounded: false, hitCeiling: false, pushedDown: false };
-          this._resolveCapsule(probe, probeOut, height, standCeil);
-          const slidSq = (probe[0] - retry[0]) ** 2 + (probe[2] - retry[2]) ** 2;
-          if (probeOut.grounded && !probeOut.pushedDown && slidSq < 1e-8
-            && probe[1] <= standCeil + 1e-4 && probe[1] >= entryY - 1e-4) { landed = probe; break; }
+          _STEP_PROBE[0] = retry[0]; _STEP_PROBE[1] = probeY; _STEP_PROBE[2] = retry[2];
+          resetStepOut(_STEP_OUT);
+          this._resolveCapsule(_STEP_PROBE, _STEP_OUT, height, standCeil);
+          const slidSq = (_STEP_PROBE[0] - retry[0]) ** 2 + (_STEP_PROBE[2] - retry[2]) ** 2;
+          if (_STEP_OUT.grounded && !_STEP_OUT.pushedDown && slidSq < 1e-8
+            && _STEP_PROBE[1] <= standCeil + 1e-4 && _STEP_PROBE[1] >= entryY - 1e-4) {
+            _STEP_LANDED[0] = _STEP_PROBE[0]; _STEP_LANDED[1] = _STEP_PROBE[1]; _STEP_LANDED[2] = _STEP_PROBE[2];
+            landed = _STEP_LANDED;
+            break;
+          }
           if (probeY <= entryY) break;
         }
         if (!landed) continue;
@@ -2350,18 +2368,18 @@ export class Collider {
       let lo = 0, hi = -dy;   // lo: a descent known clear; hi: one known to penetrate
       for (let i = 0; i < 10; i++) {
         const mid = (lo + hi) / 2;
-        const probe = [vx0, vy0 - mid, vz0];
-        const pOut = { grounded: false, hitCeiling: false, pushedDown: false };
-        this._resolveCapsule(probe, pOut, height);
-        if ((probe[0] - vx0) ** 2 + (probe[1] - (vy0 - mid)) ** 2 + (probe[2] - vz0) ** 2 < 1e-12) lo = mid; else hi = mid;
+        _STEP_PROBE[0] = vx0; _STEP_PROBE[1] = vy0 - mid; _STEP_PROBE[2] = vz0;
+        resetStepOut(_STEP_OUT);
+        this._resolveCapsule(_STEP_PROBE, _STEP_OUT, height);
+        if ((_STEP_PROBE[0] - vx0) ** 2 + (_STEP_PROBE[1] - (vy0 - mid)) ** 2 + (_STEP_PROBE[2] - vz0) ** 2 < 1e-12) lo = mid; else hi = mid;
       }
-      const stop = [vx0, vy0 - lo, vz0];
-      const sOut = { grounded: false, hitCeiling: false, pushedDown: false };
-      this._resolveCapsule(stop, sOut, height);   // at rest in the skin shell: the flags, no push
-      if (sOut.grounded) {
-        feet[0] = stop[0]; feet[1] = stop[1]; feet[2] = stop[2];
-        out.grounded = true; out.hitCeiling = sOut.hitCeiling; out.pushedDown = sOut.pushedDown;
-        out.groundKey = sOut.groundKey; out.groundY = sOut.groundY;
+      _STEP_PROBE[0] = vx0; _STEP_PROBE[1] = vy0 - lo; _STEP_PROBE[2] = vz0;
+      resetStepOut(_STEP_OUT);
+      this._resolveCapsule(_STEP_PROBE, _STEP_OUT, height);   // at rest in the skin shell: the flags, no push
+      if (_STEP_OUT.grounded) {
+        feet[0] = _STEP_PROBE[0]; feet[1] = _STEP_PROBE[1]; feet[2] = _STEP_PROBE[2];
+        out.grounded = true; out.hitCeiling = _STEP_OUT.hitCeiling; out.pushedDown = _STEP_OUT.pushedDown;
+        out.groundKey = _STEP_OUT.groundKey; out.groundY = _STEP_OUT.groundY;
       }
     }
 
@@ -2385,34 +2403,27 @@ export class Collider {
     // the capsule STANDS - grounded, not pushed down, not slid - and
     // stops there. A tread is met from just above it, never from inside.
     if (snap && dy <= 0 && !out.grounded) {
-      for (let y = feet[1] - STEP_OFFSET / 8; y >= feet[1] - STEP_OFFSET - 1e-9; y -= STEP_OFFSET / 8) {
-        const probe = [feet[0], y, feet[2]];
-        const probeOut = { grounded: false, hitCeiling: false, pushedDown: false };
-        this._resolveCapsule(probe, probeOut, height);
-        const slidSq = (probe[0] - feet[0]) ** 2 + (probe[2] - feet[2]) ** 2;
-        // A down-pushed probe tunneled under geometry (a step top's
-        // underside) - snapping to it drags the player through the mesh.
-        // A probe may SLIDE a hair: a sphere leaving a tread's edge rests
-        // on the edge and the resolve eases it down and off it - Unity's
-        // Move sliding along the contact - and that arc is the descent.
-        // More than a quantum sideways is the old eject (backwards, up
-        // the riser) and is refused.
-        if (probeOut.grounded && !probeOut.pushedDown && slidSq <= (STEP_OFFSET / 8) ** 2
-          && probe[1] > feet[1] - STEP_OFFSET + 1e-4 && probe[1] <= feet[1] + 1e-4) {
-          // Grounding reaches into the SKIN shell, so the quantum that
-          // first stands may hover a hair above the tread: settle it a
-          // skin further, where the resolve places the feet ON the
-          // contact (the old whole-drop probe landed exact; so does this).
-          const settle = [probe[0], probe[1] - SKIN, probe[2]];
-          const settleOut = { grounded: false, hitCeiling: false, pushedDown: false };
-          this._resolveCapsule(settle, settleOut, height);
-          const settled = settleOut.grounded && !settleOut.pushedDown && settle[1] <= probe[1] + 1e-6
-            && (settle[0] - probe[0]) ** 2 + (settle[2] - probe[2]) ** 2 <= (STEP_OFFSET / 8) ** 2;
-          const land = settled ? settle : probe;
-          feet[0] = land[0]; feet[1] = land[1]; feet[2] = land[2];
-          out.grounded = true;
-          out.groundKey = (settled ? settleOut : probeOut).groundKey;   // platform riding survives the snap
-          break;
+      const snapG = CAPSULE_RADIUS + SKIN + 2 * BOX_SKIN;
+      const snapNear = this._near(feet[0] - snapG, feet[0] + snapG, feet[2] - snapG, feet[2] + snapG, SPHERE_NEAR);
+      if (snapNear.length > 0 || this.heightAt(feet[0], feet[2]) >= feet[1] - STEP_OFFSET - 0.2) {
+        for (let y = feet[1] - STEP_OFFSET / 8; y >= feet[1] - STEP_OFFSET - 1e-9; y -= STEP_OFFSET / 8) {
+          _STEP_PROBE[0] = feet[0]; _STEP_PROBE[1] = y; _STEP_PROBE[2] = feet[2];
+          resetStepOut(_STEP_OUT);
+          this._resolveCapsule(_STEP_PROBE, _STEP_OUT, height);
+          const slidSq = (_STEP_PROBE[0] - feet[0]) ** 2 + (_STEP_PROBE[2] - feet[2]) ** 2;
+          if (_STEP_OUT.grounded && !_STEP_OUT.pushedDown && slidSq <= (STEP_OFFSET / 8) ** 2
+            && _STEP_PROBE[1] > feet[1] - STEP_OFFSET + 1e-4 && _STEP_PROBE[1] <= feet[1] + 1e-4) {
+            _STEP_SETTLE[0] = _STEP_PROBE[0]; _STEP_SETTLE[1] = _STEP_PROBE[1] - SKIN; _STEP_SETTLE[2] = _STEP_PROBE[2];
+            resetStepOut(_STEP_OUT2);
+            this._resolveCapsule(_STEP_SETTLE, _STEP_OUT2, height);
+            const settled = _STEP_OUT2.grounded && !_STEP_OUT2.pushedDown && _STEP_SETTLE[1] <= _STEP_PROBE[1] + 1e-6
+              && (_STEP_SETTLE[0] - _STEP_PROBE[0]) ** 2 + (_STEP_SETTLE[2] - _STEP_PROBE[2]) ** 2 <= (STEP_OFFSET / 8) ** 2;
+            const land = settled ? _STEP_SETTLE : _STEP_PROBE;
+            feet[0] = land[0]; feet[1] = land[1]; feet[2] = land[2];
+            out.grounded = true;
+            out.groundKey = (settled ? _STEP_OUT2 : _STEP_OUT).groundKey;   // platform riding survives the snap
+            break;
+          }
         }
       }
     }

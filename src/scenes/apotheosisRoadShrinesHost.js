@@ -129,6 +129,7 @@ export function createApotheosisRoadShrinesHost({
   let _lastOriginZ = NaN;
   let _lastWantPetGod = undefined;
   let _lastPlayerReg = NaN;
+  let _lastPantheonSeq = NaN;
   let _lastPedScale = NaN;
   let _lastPedMinY = NaN;
 
@@ -353,6 +354,7 @@ export function createApotheosisRoadShrinesHost({
     const activePet = getActiveCultPetition(playerEntity);
     const wantPetGod = activePet?.type === 'desecrate_shrine' ? activePet.godId : null;
     const playerReg = playerEntity?.currentRegionIndex ?? 0;
+    const pantheonSeq = playerEntity?.apotheosis?.pantheon?._seq ?? 0;
 
     let firstPx = null;
     for (const p of pixels.values()) {
@@ -373,6 +375,7 @@ export function createApotheosisRoadShrinesHost({
     let same = !_shrinesDirty &&
       _lastWantPetGod === wantPetGod &&
       _lastPlayerReg === playerReg &&
+      _lastPantheonSeq === pantheonSeq &&
       _lastPedScale === _pedestalScale &&
       _lastPedMinY === _pedestalMinY &&
       _lastOriginX === _tVec[0] &&
@@ -408,6 +411,7 @@ export function createApotheosisRoadShrinesHost({
     _lastOriginZ = _tVec[2];
     _lastWantPetGod = wantPetGod;
     _lastPlayerReg = playerReg;
+    _lastPantheonSeq = pantheonSeq;
     _lastPedScale = _pedestalScale;
     _lastPedMinY = _pedestalMinY;
     _shrinesDirty = false;
@@ -468,6 +472,13 @@ export function createApotheosisRoadShrinesHost({
           isWild: true,
           isSettlementWithoutTemple: false,
         });
+      }
+    }
+
+    for (const [sid, slot] of _statueBatches) {
+      if (!_shrines.has(sid)) {
+        if (slot?.batch) renderer?.destroyBillboardBatch?.(slot.batch);
+        _statueBatches.delete(sid);
       }
     }
   }

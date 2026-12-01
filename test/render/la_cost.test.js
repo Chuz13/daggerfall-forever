@@ -430,10 +430,11 @@ test('LA-COST1: THE LAW, READ OFF THE SOURCE - every field the four gated frame 
         // PIN MOVED, COATS3D: a rider's horse is drawn in the rider's picture (`also`) - more draws, the one program's
         assert.ok((b.match(/this\.draw[A-Z]\w*\(/g) || []).every((d) => d === 'this.drawCharacter('), 'and it draws the character program alone');
       } else if (n === '_renderCharacterSpriteTiles') {
-        // MWNPC2: each tile forgets the block before its draw (its own camera's block, as the lone pass sends it), and
-        // the finally forgets it on the way out
+        // MWNPC2 + PHASE3: the batch forgets the block once before the loop (so tile 0 sends the frame's block),
+        // subsequent tiles update proj/view alone, and the finally forgets it on the way out
         const loop = b.indexOf('for (let i = from; i < to; i++) {'), f = b.indexOf('finally {');
-        assert.ok(loop > 0 && b.indexOf('this._cFrameStamp = -1;', loop) < b.indexOf('this.drawCharacter(', loop), `${n}: a tile forgets the block before it draws`);
+        assert.ok(loop > 0 && b.indexOf('this._cFrameStamp = -1;') < loop, `${n}: forgets the block once before the loop`);
+        assert.ok(b.indexOf('gl.uniformMatrix4fv(c.proj', loop) > loop && b.indexOf('gl.uniformMatrix4fv(c.view', loop) > loop, `${n}: updates proj/view per tile`);
         assert.ok(b.lastIndexOf('this._cFrameStamp = -1;') > f && f > loop, `${n}: and the finally forgets it on the way out`);
         assert.ok((b.match(/this\.draw[A-Z]\w*\(/g) || []).every((d) => d === 'this.drawCharacter('), `${n}: it draws the character program alone`);   // PIN MOVED, COATS3D: and a rider's horse
       } else {

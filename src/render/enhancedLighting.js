@@ -670,8 +670,9 @@ vec3 elFinish(vec3 lit, vec3 wp) {
   // display space the lane's ground fades exactly as the classic ground does, and a fully fogged fragment is still
   // bit for bit the fog colour (the sky's horizon). The fog colour is used as the host sends it, so no fragment
   // decodes it (PERF-FOG's decoded uniform is gone with the need for it).
-  vec3 col = mix(uFogColor, elEncode(tm), fogFactorAt(wp));
-  if (uSunFogDir.w > 0.0) col = clamp(col + atmoFogDelta(wp, uFogColor) * (1.0 - fogFactorAt(wp)), 0.0, 1.0);
+  float ff = fogFactorAt(wp);
+  vec3 col = mix(uFogColor, elEncode(tm), ff);
+  if (uSunFogDir.w > 0.0 && ff < 0.9999) col = clamp(col + atmoFogDelta(wp, uFogColor) * (1.0 - ff), 0.0, 1.0);
   // HQ1's lantern glow in the fog is light the medium ADDS, not a surface the fog covers: added in linear on top.
   // No lantern in reach answers exactly black, and then the frame pays nothing for it.
   // LA-COST4: ...and with no glow asked for (uELScatter 0: the fog off, or a WORLD frame the air pass glows for -

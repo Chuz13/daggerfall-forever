@@ -35,14 +35,14 @@ export function isMiniDungeonCleared(site) {
 export function createMiniDungeonDirector() {
   /** @type {Map<string, any>} */
   const active = new Map();
+  /** @type {Map<string, any>} */
+  const byPixel = new Map();
   /** @type {Map<string, number>} */
   const cooldowns = new Map();
+  let _gen = 0;
 
   function getSiteByPixel(px, py) {
-    for (const s of active.values()) {
-      if (s.px === px && s.py === py) return s;
-    }
-    return null;
+    return byPixel.get(pxKey(px, py)) ?? null;
   }
 
   function createSite({ px, py, bp, climateBase, playerLevel = 1, playerGender = 'male', forcedHostile = null, forcedGroupId = null, rng = Math.random }) {
@@ -99,6 +99,7 @@ export function createMiniDungeonDirector() {
       containers,
     };
     active.set(site.id, site);
+    byPixel.set(pxKey(px, py), site);
     return site;
   }
 
@@ -126,7 +127,10 @@ export function createMiniDungeonDirector() {
 
   function forceSpawn({ px, py, typeId, climateBase = 300, nowMinutes = 0, playerLevel = 1, playerGender = 'male', forcedHostile = null, forcedGroupId = null, rng = Math.random }) {
     const prev = getSiteByPixel(px, py);
-    if (prev) active.delete(prev.id);
+    if (prev) {
+      active.delete(prev.id);
+      byPixel.delete(pxKey(px, py));
+    }
     const bp = typeId ? getMiniLocationBlueprint(typeId) : pickMiniLocationBlueprint(climateBase, rng, ['overworld', 'underground']);
     if (!bp) return null;
     cooldowns.set(pxKey(px, py), nowMinutes + MINI_DUNGEON_COOLDOWN_MINUTES);
@@ -197,6 +201,8 @@ export function createMiniDungeonDirector() {
         if (d <= MINI_DUNGEON_LINGER_M) continue;
       }
       active.delete(id);
+      const k = pxKey(s.px, s.py);
+      if (byPixel.get(k) === s) byPixel.delete(k);
       removed.push(id);
     }
     return removed;
@@ -242,10 +248,12 @@ export function createMiniDungeonDirector() {
 
   function restoreActive(list) {
     active.clear();
+    byPixel.clear();
+    _gen++;
     if (!Array.isArray(list)) return;
     for (const s of list) {
       if (!s || !s.id || !s.typeId) continue;
-      active.set(s.id, {
+      const copy = {
         ...s,
         roster: Array.isArray(s.roster) ? s.roster.map((r) => ({ ...r })) : [],
         containers: Array.isArray(s.containers)
@@ -256,16 +264,21 @@ export function createMiniDungeonDirector() {
               items: Array.isArray(c.items) ? c.items.map((it) => ({ ...it })) : [],
             }))
           : [],
-      });
+      };
+      active.set(s.id, copy);
+      byPixel.set(pxKey(copy.px, copy.py), copy);
     }
   }
 
   function clearAll() {
     active.clear();
+    byPixel.clear();
     cooldowns.clear();
+    _gen++;
   }
 
   return {
+    get gen() { return _gen; },
     active,
     cooldowns,
     getSiteByPixel,
