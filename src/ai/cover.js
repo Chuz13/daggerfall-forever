@@ -507,30 +507,80 @@ export function createCoverIndex({ enabled = coverSwitchOn } = {}) {
       const gz0 = Math.floor(Math.min(lo[2], ez) / COVER_CELL),
         gz1 = Math.floor(Math.max(lo[2], ez) / COVER_CELL);
       const grid = set.grid;
-      for (let gx = gx0; gx <= gx1; gx++) {
-        const last = cellKey(gx, gz1);
-        for (
-          let cell = firstAt(grid.keys, cellKey(gx, gz0));
-          cell < grid.keys.length && grid.keys[cell] <= last;
-          cell++
-        ) {
-          for (let q = grid.off[cell]; q < grid.off[cell + 1]; q++) {
-            const i = grid.idx[q];
-            if (mark[i] === stamp) continue;
-            mark[i] = stamp;
-            const s = rayUpright(
-              lo,
-              dir,
-              bases[i],
-              rs[i],
-              hs[i],
-              lifts[i],
-              Math.min(maxDist, best),
-              endAt,
-              _holds,
-              nHolds,
-            );
-            if (s < best) best = s;
+      if ((gx1 - gx0) * (gz1 - gz0) > 16 && Math.abs(dir[0]) > 1e-9) {
+        const dx = dir[0],
+          stepX = dx > 0 ? 1 : -1,
+          startGx = dx > 0 ? gx0 : gx1,
+          endGx = dx > 0 ? gx1 : gx0;
+        const grace = sight || nHolds ? COVER_MIDDLE_GRACE : 0;
+        for (let gx = startGx; ; gx += stepX) {
+          const tA = (gx * COVER_CELL - lo[0]) / dx,
+            tB = ((gx + 1) * COVER_CELL - lo[0]) / dx;
+          const tMin = tA < tB ? tA : tB,
+            tMax = tA < tB ? tB : tA;
+          const searchReach = Math.min(maxDist, best + grace);
+          if (tMin > searchReach) break;
+          const t0 = tMin > 0 ? tMin : 0,
+            t1 = tMax < searchReach ? tMax : searchReach;
+          if (t0 <= t1) {
+            const z0 = lo[2] + dir[2] * t0,
+              z1 = lo[2] + dir[2] * t1;
+            const colGz0 = Math.max(gz0, Math.floor((z0 < z1 ? z0 : z1) / COVER_CELL - 1e-9));
+            const colGz1 = Math.min(gz1, Math.floor((z0 > z1 ? z0 : z1) / COVER_CELL + 1e-9));
+            const last = cellKey(gx, colGz1);
+            for (
+              let cell = firstAt(grid.keys, cellKey(gx, colGz0));
+              cell < grid.keys.length && grid.keys[cell] <= last;
+              cell++
+            ) {
+              for (let q = grid.off[cell]; q < grid.off[cell + 1]; q++) {
+                const i = grid.idx[q];
+                if (mark[i] === stamp) continue;
+                mark[i] = stamp;
+                const s = rayUpright(
+                  lo,
+                  dir,
+                  bases[i],
+                  rs[i],
+                  hs[i],
+                  lifts[i],
+                  Math.min(maxDist, best),
+                  endAt,
+                  _holds,
+                  nHolds,
+                );
+                if (s < best) best = s;
+              }
+            }
+          }
+          if (gx === endGx) break;
+        }
+      } else {
+        for (let gx = gx0; gx <= gx1; gx++) {
+          const last = cellKey(gx, gz1);
+          for (
+            let cell = firstAt(grid.keys, cellKey(gx, gz0));
+            cell < grid.keys.length && grid.keys[cell] <= last;
+            cell++
+          ) {
+            for (let q = grid.off[cell]; q < grid.off[cell + 1]; q++) {
+              const i = grid.idx[q];
+              if (mark[i] === stamp) continue;
+              mark[i] = stamp;
+              const s = rayUpright(
+                lo,
+                dir,
+                bases[i],
+                rs[i],
+                hs[i],
+                lifts[i],
+                Math.min(maxDist, best),
+                endAt,
+                _holds,
+                nHolds,
+              );
+              if (s < best) best = s;
+            }
           }
         }
       }

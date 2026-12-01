@@ -152,6 +152,7 @@ export const FILE_M = 1.2;
  *  right; the nearest to where it walks first, the right before the left), and how fast it steps (m a real second). */
 export const DODGE_AHEAD_M = 2.4;
 export const DODGE_SIDES = Object.freeze([0, 0.45, -0.45, 0.9, -0.9, 1.35, -1.35]);
+const DODGE_MAX_SIDE = Math.max(...DODGE_SIDES);
 export const DODGE_SPEED = 1;
 /** LW-SPACE: a body walking up to its stand this near it (m) steps aside for nobody - it is there. */
 export const DODGE_SETTLE_M = 0.6;
@@ -270,7 +271,7 @@ export function townChapters(places, temples = false) {
 /**
  * @typedef {import('./census.js').Resident} Resident
  * @typedef {import('./dayPlan.js').Entry} Entry
- * @typedef {{ person: any, active: boolean, scheduleEnable: boolean, scheduleRecycle: boolean, visible: boolean, res: Resident|null, mine: boolean, arrival: boolean, paused?: boolean, flee?: { at: number[], left: number, from: number[] } | null, side?: number, halt?: boolean }} Row - LW-STAND `paused`: in view on a walk not
+ * @typedef {{ person: any, active: boolean, scheduleEnable: boolean, scheduleRecycle: boolean, visible: boolean, res: Resident|null, mine: boolean, arrival: boolean, paused?: boolean, flee?: { at: number[], left: number, from: number[] } | null, side?: number, halt?: boolean, _gyValid?: boolean }} Row - LW-STAND `paused`: in view on a walk not
  *   yet searched (its minutes owed, as the politeness gate's); WATCH-PROTECTS `flee`: running from a monster (`_fright`);
  *   LW-SPACE `side` how far to its right a walker has stepped aside (`_dodge`), `halt` held where it stands this frame (the
  *   politeness gate, a pause)
@@ -459,6 +460,10 @@ export class LivingTown {
     this._harbourDock = null;
     /** LW-DAWN: the berth's cell no street lies within HARBOUR_RING of - sounded once, not at every census. @type {string|null} */
     this._harbourMiss = null;
+    /** @type {number[]} */
+    this._dodgeInWay = [];
+    this._dodgeOrder = new Float64Array(DODGE_SIDES.length);
+    this._dodgeOut = { x: 0, z: 0 };
   }
 
   /** LW5: the town's dock - a Ship building's, else the street nearest its harbour's berth (once the harbour is
@@ -1106,7 +1111,7 @@ export class LivingTown {
   }
 
   _free(row) {
-    row.active = false; row.scheduleEnable = false; row.scheduleRecycle = false; row.visible = false; row.arrival = false; row.paused = false; row.flee = null; row.side = 0; row.halt = false;
+    row.active = false; row.scheduleEnable = false; row.scheduleRecycle = false; row.visible = false; row.arrival = false; row.paused = false; row.flee = null; row.side = 0; row.halt = false; row._gyValid = false;
     if (row.res) this._lag.delete(row.res.id);
     row.res = null;
     if (row.person) row.person.living = null;
@@ -1482,7 +1487,8 @@ export class LivingTown {
     const stepped = this._lastPlayer ? Math.hypot(playerPos[0] - this._lastPlayer[0], playerPos[2] - this._lastPlayer[2]) : 0;
     this._arriving = this._lastClock === null || Math.abs(this._now - this._lastClock) > ARRIVAL_JUMP_MIN || stepped > ARRIVAL_STEP_M;
     this._lastClock = this._now;
-    this._lastPlayer = [playerPos[0], playerPos[1], playerPos[2]];
+    if (!this._lastPlayer) this._lastPlayer = [playerPos[0], playerPos[1], playerPos[2]];
+    else { this._lastPlayer[0] = playerPos[0]; this._lastPlayer[1] = playerPos[1]; this._lastPlayer[2] = playerPos[2]; }
     if (this._arriving) { this._timer = LIVING_TICK_S; this._arrivalUntil = this._realNow + ARRIVAL_SHOW_S; }   // an arrival reads the census at once
     const standing = this._standing();
     this._paths.cells(standing ? ARRIVAL_PATH_CELLS : PATH_CELLS);   // LW-PERF: the frame's searching, the census's and the street's
@@ -1518,25 +1524,28 @@ export class LivingTown {
       // across, through whatever stood between, to where its clock had got to
       row.paused = !!w.pending && row.visible;
       row.halt = stop || row.paused;   // LW-SPACE: held where it stands - one the others step round
-      if (fear) this._run(p, fear, dt);
-      else if (w.pending) { if (!row.visible) continue; p.moving = false; }
+      if (fear) {
+        this._run(p, fear, dt);
+        row._gyValid = false;
+      } else if (w.pending) { if (!row.visible) continue; p.moving = false; }
       else {
-        const d0 = Math.hypot(w.x - p.pos[0], w.z - p.pos[2]);
+        const prevX = p.pos[0], prevZ = p.pos[2];
+        const d0 = Math.hypot(w.x - prevX, w.z - prevZ);
         const step = (w.run ? FLEE_SPEED : PERSON_MOVE_SPEED * WALK_FAST) * dt * scale;   // LW-ANTICS: a cutpurse's run, and the watch after them
         if (w.run) p.pace = FLEE_SPEED / PERSON_MOVE_SPEED;
         if (!row.visible || d0 > Math.max(SNAP_M, step * 3)) { p.pos[0] = w.x; p.pos[2] = w.z; p.yaw = w.yaw; p.moving = w.moving; row.side = 0; }
         else if (stop) p.moving = false;   // held by the politeness gate: where it stands, still (DFU's walker idles on the spot) - LW-SPREAD's audit: a body trailing its walk's point walked up to it while held
         else {
           const g = this._dodge(row, p, w, dt);   // LW-SPACE: where they walk this frame, stepped aside for whoever is in the way
-          const dx0 = g.x - p.pos[0], dz0 = g.z - p.pos[2];
+          const dx0 = g.x - prevX, dz0 = g.z - prevZ;
           const d = Math.hypot(dx0, dz0);
           if (d > 0.05) {
             // LW-STAND: a stand is walked to over the street - by its spot when the straight way is not (every stand at a
             // spot is seen from it, meetups.js): a new round's place across a corner, or across a fountain, from the last
             let vx = dx0, vz = dz0, vd = d;
             if (!w.moving) {
-              const ox = w.e.at.x - p.pos[0], oz = w.e.at.z - p.pos[2], od = Math.hypot(ox, oz);
-              if (od > 0.05 && !this._street.clear(p.pos[0], p.pos[2], g.x, g.z)) { vx = ox; vz = oz; vd = od; }
+              const ox = w.e.at.x - prevX, oz = w.e.at.z - prevZ, od = Math.hypot(ox, oz);
+              if (od > 0.05 && !this._street.clear(prevX, prevZ, g.x, g.z)) { vx = ox; vz = oz; vd = od; }
             }
             const k = Math.min(1, step / vd);
             p.pos[0] += vx * k; p.pos[2] += vz * k;
@@ -1544,7 +1553,10 @@ export class LivingTown {
             p.moving = true;
           } else { p.pos[0] = g.x; p.pos[2] = g.z; p.yaw = w.yaw; p.moving = w.moving; }
         }
-        p.pos[1] = p.groundY(p.pos[0], p.pos[2]);
+        if (!row._gyValid || this._arriving || p.pos[0] !== prevX || p.pos[2] !== prevZ) {
+          p.pos[1] = p.groundY(p.pos[0], p.pos[2]);
+          row._gyValid = true;
+        }
       }
       const dx = p.pos[0] - playerPos[0], dz = p.pos[2] - playerPos[2];
       const dist = Math.hypot(dx, dz);
@@ -1610,11 +1622,12 @@ export class LivingTown {
     const cur = row.side ?? 0;
     let want = row.halt ? cur : 0;   // held, it stands where it stood - aside or not (the politeness gate's hold is whole)
     if (!row.halt && (w.moving || Math.hypot(toX, toZ) > DODGE_SETTLE_M)) {
-      const far = Math.max(...DODGE_SIDES) + SPACE_M;
+      const far = DODGE_MAX_SIDE + SPACE_M;
       const back = Math.min(0, -toX * fx - toZ * fz) - SPACE_M;   // the body may trail its day's place: whoever stands between counts
-      /** @type {number[]} how far to its right each one in its way stands */
-      const inWay = [];
-      for (const o of this.pool) {
+      const inWay = this._dodgeInWay;
+      inWay.length = 0;
+      for (let pi = 0, pl = this.pool.length; pi < pl; pi++) {
+        const o = this.pool[pi];
         if (o === row || !o.active || !o.visible || !o.res) continue;
         const q = o.person, dx = q.pos[0] - tx, dz = q.pos[2] - tz;
         const a = dx * fx + dz * fz, s = dx * rx + dz * rz;
@@ -1624,15 +1637,35 @@ export class LivingTown {
       }
       if (inWay.length) {
         want = cur;
-        for (const c of [...DODGE_SIDES].sort((a, b) => Math.abs(a - cur) - Math.abs(b - cur) || b - a)) {
-          if (inWay.every((s) => Math.abs(s - c) >= SPACE_M - SPACE_EPS) && this._street.holds(tx + rx * c, tz + rz * c)) { want = c; break; }
+        const ord = this._dodgeOrder;
+        for (let i = 0; i < DODGE_SIDES.length; i++) {
+          const v = DODGE_SIDES[i], dv = Math.abs(v - cur);
+          let j = i;
+          while (j > 0) {
+            const pv = ord[j - 1], dpv = Math.abs(pv - cur);
+            if (dpv < dv || (dpv === dv && pv > v)) break;
+            ord[j] = pv;
+            j--;
+          }
+          ord[j] = v;
+        }
+        for (let oi = 0; oi < ord.length; oi++) {
+          const c = ord[oi];
+          let ok = true;
+          for (let ii = 0; ii < inWay.length; ii++) {
+            if (Math.abs(inWay[ii] - c) < SPACE_M - SPACE_EPS) { ok = false; break; }
+          }
+          if (ok && this._street.holds(tx + rx * c, tz + rz * c)) { want = c; break; }
         }
       }
     }
     let side = cur + Math.max(-DODGE_SPEED * dt, Math.min(DODGE_SPEED * dt, want - cur));
     if (side !== 0 && !this._street.holds(tx + rx * side, tz + rz * side)) side = 0;
     row.side = side;
-    return { x: tx + rx * side, z: tz + rz * side };
+    const out = this._dodgeOut;
+    out.x = tx + rx * side;
+    out.z = tz + rz * side;
+    return out;
   }
 
   /** A word to the player passing close, at most once in GREET_REST_MIN of the clock - LW-TALK: and one who kept quiet

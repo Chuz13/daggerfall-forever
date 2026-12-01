@@ -224,17 +224,25 @@ export function* bandInstanceSteps(pixels, baseX, baseY, layerOf) {
   const data = new ArrayBuffer(total * TREE_STRIDE),
     f = new Float32Array(data),
     u = new Uint8Array(data);
+  const recCache = new Map();
   let k = 0;
   for (const p of pixels) {
     yield;
+    recCache.clear();
     const ox = (p.px - baseX) * TERRAIN_SIZE,
       oz = (baseY - p.py) * TERRAIN_SIZE,
       t = p.trees;
     const [si, sj] = bandSlot(p.px, p.py, baseX, baseY); // FLORA-GROUND: its pixel's slot - stood down once built
     for (let i = 0; i < t.length; i += 4) {
-      const [a, r] = bandTreeArt(p.archive, t[i + 3]); // TESA-LANDS: its own archive's art where it carries one
-      const layer = layerOf(a, r);
-      if (layer === undefined) continue;
+      const code = t[i + 3];
+      let layer = recCache.get(code);
+      if (layer === undefined) {
+        const [a, r] = bandTreeArt(p.archive, code); // TESA-LANDS: its own archive's art where it carries one
+        const l = layerOf(a, r);
+        layer = l === undefined ? -1 : l;
+        recCache.set(code, layer);
+      }
+      if (layer < 0) continue;
       const o = k * (TREE_STRIDE / 4);
       f[o] = ox + t[i];
       f[o + 1] = t[i + 1];
@@ -302,10 +310,12 @@ void main() {
   if ((aMeta.y + 0.5) / 256.0 > keep) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);   // not drawn: outside the clip volume
   int slot = aSlot.x < ${BAND_NO_SLOT - 0.5} ? int(aSlot.y) * ${BAND_SIDE} + int(aSlot.x) : -1;
   if (slot >= 0 && ((uBuilt[slot >> 5] >> (slot & 31)) & 1) != 0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);   // FLORA-GROUND: its pixel the stream's now
+  gl_PointSize = clamp(px, 1.0, 64.0);
+  float pad = min(0.5, 2.0 * gl_PointSize / max(uBand.z, 1.0)) + 0.05;
+  if (gl_Position.w <= 0.0 || gl_Position.z > gl_Position.w * 1.5 || abs(gl_Position.x) > gl_Position.w * (1.0 + pad) || abs(gl_Position.y) > gl_Position.w * (1.0 + pad)) { vCut = 0.0; return; }
   vec3 eye = -(transpose(mat3(uView)) * uView[3].xyz);   // the view's own eye, in the scene
   vCut = (skyline(eye, aPos + uOrigin) - (aPos.y + uOrigin.y)) / max(side, 1.0e-3);
   if (vCut >= 1.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);   // HORIZON-TREES: behind the hill whole
-  gl_PointSize = clamp(px, 1.0, 64.0);
 }`;
 
 const NO_HAZE = new Float32Array(8); // AUDIT BANTHA1 HAZE-3: uJungleHaze off ([1].x 0)
@@ -444,6 +454,10 @@ export class FarTreesBand {
     this._laying = null; // { buffer, vao, ... } being filled
     this._asking = false;
     this._want = [];
+    this._wantKeys = [];
+    this._missing = [];
+    this._keptGen = 0;
+    this._wantedKey = '';
     this._setKey = '';
     this._laidKey = '';
     this.fade = BAND_FADE; // the rim's dither (pixels past the grid's radius)
@@ -469,16 +483,28 @@ export class FarTreesBand {
     if (key !== this._setKey) {
       this._setKey = key;
       this._want = this.pixelsFor(curX, curY, radius, built);
+      this._wantKeys = this._want.map(([x, y]) => `${x},${y}`);
       this._wantAt = [curX, curY];
+      this._wantedKey = '';
       this._failed = false;
       this._unfull();
     }
-    const missing = this._want.filter(([x, y]) => !this.kept.has(`${x},${y}`));
+    const missing = this._missing;
+    missing.length = 0;
+    const want = this._want,
+      wantKeys = this._wantKeys;
+    for (let i = 0; i < want.length; i++) {
+      if (!this.kept.has(wantKeys[i])) missing.push(want[i]);
+    }
     if (missing.length && !this._asking && !this._failed) this._ask(missing, climateOf, forests, landform, lands);
-    this._wanted.clear();
-    for (const [x, y] of this._want) {
-      const k = this.kept.get(`${x},${y}`);
-      if (k) for (const a of k.arts) this._wanted.add(a);
+    const wk = `${this._setKey}|${this._keptGen}|${this.kept.size}`;
+    if (wk !== this._wantedKey) {
+      this._wantedKey = wk;
+      this._wanted.clear();
+      for (let i = 0; i < wantKeys.length; i++) {
+        const k = this.kept.get(wantKeys[i]);
+        if (k) for (const a of k.arts) this._wanted.add(a);
+      }
     }
     for (const a of this._wanted) this._art(a);
     const laidKey = `${key}|${this.version}`;
@@ -507,6 +533,7 @@ export class FarTreesBand {
     if (epoch === this._groundEpoch) return;
     this._groundEpoch = epoch;
     this.kept.clear();
+    this._keptGen++;
     this._gen = (this._gen ?? 0) + 1;
     this._asking = false;
     this._failed = false;
@@ -545,6 +572,7 @@ export class FarTreesBand {
           for (const rec of seenRec) arts.push(bandTreeArt(archives[k], rec).join(','));
           this.kept.set(`${x},${y}`, { px: x, py: y, archive: archives[k], trees: t, arts });
         });
+        this._keptGen++;
         this._forget();
       },
       () => {
@@ -557,7 +585,11 @@ export class FarTreesBand {
   _forget() {
     const [cx, cy] = this._wantAt ?? [0, 0],
       keep = Math.sqrt(this._want.length) + 4;
-    for (const [k, p] of this.kept) if (Math.max(Math.abs(p.px - cx), Math.abs(p.py - cy)) > keep) this.kept.delete(k);
+    for (const [k, p] of this.kept)
+      if (Math.max(Math.abs(p.px - cx), Math.abs(p.py - cy)) > keep) {
+        this.kept.delete(k);
+        this._keptGen++;
+      }
   }
 
   /** A Tree's picture ("archive,record") read into a layer of the atlas, once (`arts`: 'asking', then 'ready', 'none' -
@@ -647,7 +679,10 @@ export class FarTreesBand {
   /** The wanted pixels' instances laid round the traveller's pixel a step at a time, uploaded a slice a step into a buffer
    *  of their own, and swapped in whole when the last slice is up. */
   _lay(work, baseX, baseY) {
-    const pixels = this._want.map(([x, y]) => this.kept.get(`${x},${y}`));
+    const useKeys = this._wantKeys.length === this._want.length;
+    const pixels = useKeys
+      ? this._wantKeys.map((k) => this.kept.get(k))
+      : this._want.map(([x, y]) => this.kept.get(`${x},${y}`));
     const laying = new Set();
     for (const p of pixels) for (const a of p.arts) if (this.layers.has(a)) laying.add(a);
     this._layingArts = laying; // its pictures' layers held until it is swapped in, and then while it is drawn

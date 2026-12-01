@@ -2263,13 +2263,16 @@ export class ShadowPass {
       const r = this.records[i];
       if (r.kind === REC_BB) {
         const wl = Math.hypot(r.flatWind[0], r.flatWind[1]), law = windfallLawOn(r.windfall);
-        for (const b of r.batches) {
+        const batches = r.batches;
+        for (let bi = 0, bl = batches.length; bi < bl; bi++) {
+          const b = batches[bi];
           if (!b?.vao || b._dead || (b._shDyn && !(anim && b._shAnim)) || b.noShadow || b.castOnly || b.conceal || b.archive === SHADOW_LIGHT_FLATS || SHADOW_NO_CAST_ARCHIVES.has(b.archive)) continue;   // DISC29-E: `anim` - the lo tier's walk folds a flat animating in place too, by its id and place (a new frame is no rebuild)
           const c = batchSphere(b, this._bSphere);   // AUDIT 68 S16-batch-sphere-dup: the replays' own sphere
+          const cx = c ? c[0] : 0, cy = c ? c[1] : 0, cz = c ? c[2] : 0, cr = c ? c[3] : 0;
           let id = 0, at = 0, rad = -1;
           for (let k = 0; k < nC; k++) {
             const x = cp[k * 4], y = cp[k * 4 + 1], z = cp[k * 4 + 2], far = cp[k * 4 + 3];
-            if (c && !spheresTouch(c[0], c[1], c[2], c[3], x, y, z, far)) continue;
+            if (c && !spheresTouch(cx, cy, cz, cr, x, y, z, far)) continue;
             // PERF-EXT1: ...and a pixel-wide batch by its QUADS, in the cube its six faces tile. One with none in it puts
             // nothing in this cache, so whatever it does is no reason to rebuild it.
             if (quads && b._place) { if (rad < 0) rad = quadRadius(r, wl, law, b); if (!placementsInCube(b, rad, x, y, z, far)) continue; }
@@ -2283,8 +2286,9 @@ export class ShadowPass {
       const m = r.kind === REC_TERRAIN ? r.surface : r.mesh;
       if (!m?.vao || m._dead) continue;
       let id = 0, at = 0;
+      const sx = r.sphere[0], sy = r.sphere[1], sz = r.sphere[2], sr = r.sphere[3];
       for (let k = 0; k < nC; k++) {
-        if (r.bounded && !spheresTouch(r.sphere[0], r.sphere[1], r.sphere[2], r.sphere[3], cp[k * 4], cp[k * 4 + 1], cp[k * 4 + 2], cp[k * 4 + 3])) continue;
+        if (r.bounded && !spheresTouch(sx, sy, sz, sr, cp[k * 4], cp[k * 4 + 1], cp[k * 4 + 2], cp[k * 4 + 3])) continue;
         if (id === 0) { id = shId(m); at = Math.round(r.matrix[12] * 64) + Math.round(r.matrix[14] * 64) * 7919 + Math.round(r.matrix[13] * 64) * 104729; }
         out[k * 2] = foldSignature(foldSignature(out[k * 2], id), at); out[k * 2 + 1]++;
       }
@@ -2348,30 +2352,41 @@ export class ShadowPass {
     }
     for (let k = nC; k < out.length; k++) out[k] = null;
     if (!live) return out;
-    const add = (k, i) => {
-      const c = out[k];
-      if (c.n === c.rec.length) { const g = new Int32Array(c.rec.length * 2); g.set(c.rec); c.rec = g; }
-      c.rec[c.n] = i;
-      return c.n++;
-    };
     const sp = this._bSphere;
     for (let i = 0; i < this.count; i++) {
       const r = this.records[i];
       if (r.kind !== REC_BB) {
         const sx = r.sphere[0], sy = r.sphere[1], sz = r.sphere[2], sr = r.sphere[3];
-        for (let k = 0; k < nC; k++) if (out[k] && (!r.bounded || cubeKeeps(lim, k, sx, sy, sz, sr))) add(k, i);
+        for (let k = 0; k < nC; k++) {
+          const ck = out[k];
+          if (ck && (!r.bounded || cubeKeeps(lim, k, sx, sy, sz, sr))) {
+            if (ck.n === ck.rec.length) { const g = new Int32Array(ck.rec.length * 2); g.set(ck.rec); ck.rec = g; }
+            ck.rec[ck.n++] = i;
+          }
+        }
         continue;
       }
       for (let k = 0; k < nC; k++) open[k] = -1;
-      for (const b of r.batches) {
-        if (!b) continue;   // the replay's first question drops it too
+      const batches = r.batches;
+      for (let bi = 0, bl = batches.length; bi < bl; bi++) {
+        const b = batches[bi];
+        if (!b || !b.vao || b._dead || b.noShadow || b.conceal || b.archive === SHADOW_LIGHT_FLATS || SHADOW_NO_CAST_ARCHIVES.has(b.archive)) continue;
         const c = batchSphere(b, sp);   // none: every face takes it (and one with a NaN in it cubeKeeps keeps)
+        const cx = c ? c[0] : 0, cy = c ? c[1] : 0, cz = c ? c[2] : 0, cr = c ? c[3] : 0;
         for (let k = 0; k < nC; k++) {
-          if (!out[k] || (c && !cubeKeeps(lim, k, c[0], c[1], c[2], c[3]))) continue;
+          const ck = out[k];
+          if (!ck || (c && !cubeKeeps(lim, k, cx, cy, cz, cr))) continue;
           if (b._place) quads[k] = 1;   // its quads asked if this lantern draws (_candidateQuads)
           let j = open[k];
-          if (j < 0) { j = add(k, i); open[k] = j; const bb = out[k].bb; if (bb[j]) bb[j].length = 0; else bb[j] = []; }
-          out[k].bb[j].push(b);
+          if (j < 0) {
+            if (ck.n === ck.rec.length) { const g = new Int32Array(ck.rec.length * 2); g.set(ck.rec); ck.rec = g; }
+            j = ck.n++;
+            ck.rec[j] = i;
+            open[k] = j;
+            const bb = ck.bb;
+            if (bb[j]) bb[j].length = 0; else bb[j] = [];
+          }
+          ck.bb[j].push(b);
         }
       }
     }
