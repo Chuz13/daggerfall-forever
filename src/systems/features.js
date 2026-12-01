@@ -708,7 +708,7 @@ export const FEATURES = Object.freeze([
     // no lo-tier rebuild cap; off = EL8's schedule, cheaper but shadows can pop).
     control: Object.freeze({
       store: 'prefs', key: 'enhancedLighting', initial: true, online: 'player',
-      also: Object.freeze([Object.freeze({ store: 'prefs', key: 'steadyShadows', initial: false, online: 'player' }), Object.freeze({ store: 'prefs', key: 'shadowDebug', initial: false, online: 'player' }), Object.freeze({ store: 'prefs', key: 'calmEye', initial: false, online: 'player' })]),   // FLICKER-FIX: shadowDebug prints the console log (render/shadowPass.js _debugLog); STEADY-BALANCE: calmEye, the slow eye on its own chip
+      also: Object.freeze([Object.freeze({ store: 'prefs', key: 'steadyShadows', initial: true, online: 'player' }), Object.freeze({ store: 'prefs', key: 'shadowDebug', initial: false, online: 'player' }), Object.freeze({ store: 'prefs', key: 'calmEye', initial: false, online: 'player' })]),   // FLICKER-FIX: shadowDebug prints the console log (render/shadowPass.js _debugLog); STEADY-BALANCE: calmEye, the slow eye on its own chip
       parts: Object.freeze([Object.freeze({ key: 'enhancedLighting', label: 'Lighting' }), Object.freeze({ key: 'steadyShadows', label: 'Steady shadows' }), Object.freeze({ key: 'calmEye', label: 'Calmer eye' }), Object.freeze({ key: 'shadowDebug', label: 'Shadow debug log' })]),   // CACHE-COPY (2026-10-07): CACHE-OFF's "Shadow cache (faster, may flicker)" part is gone - the cache is on, and its blink was its copy's, a draw now (render/shadowPass.js _blitSlot)
     }),
   }),
@@ -753,7 +753,7 @@ export const FEATURES = Object.freeze([
     get note() { return t('features.surfaceDetail.note', 'Procedural near-camera micro-bump, roughness/cavity, dry sun Fresnel, and snow crystal sparkle.'); },
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
-    control: Object.freeze({ store: 'prefs', key: 'surfaceDetail', initial: false, online: 'player' }),
+    control: Object.freeze({ store: 'prefs', key: 'surfaceDetail', initial: true, online: 'player' }),
   }),
   Object.freeze({
     id: 'filmic-grading',
@@ -771,7 +771,7 @@ export const FEATURES = Object.freeze([
     get note() { return t('features.dualKawaseBloom.note', 'Multi-scale bloom pyramid with a tight core and wide soft halo around torches, windows, and spells.'); },
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
-    control: Object.freeze({ store: 'prefs', key: 'dualKawaseBloom', initial: false, online: 'player' }),
+    control: Object.freeze({ store: 'prefs', key: 'dualKawaseBloom', initial: true, online: 'player' }),
   }),
   Object.freeze({
     id: 'sun-contact-shadows',
@@ -943,7 +943,7 @@ export const FEATURES = Object.freeze([
     // AUDIT BRANCH-0925 PS-A1: `classic` - the row has no Off, and Daggerfall's own frame is the whole window
     // (settings.js leaves DFU's resolution to the browser's canvas), so All off takes it to 100% (FT18's
     // "to Daggerfall's own where a row has no Off"); without it All off left the world drawn at 50%
-    control: Object.freeze({ store: 'prefs', key: 'renderScale', initial: 0.85, online: 'player', classic: 1, tiers: Object.freeze([[1, '100%'], [0.85, '85%'], [0.75, '75%'], [0.67, '67%'], [0.5, '50%']]) }),
+    control: Object.freeze({ store: 'prefs', key: 'renderScale', initial: 1, online: 'player', classic: 1, tiers: Object.freeze([[1, '100%'], [0.85, '85%'], [0.75, '75%'], [0.67, '67%'], [0.5, '50%']]) }),
   }),
   // FT8 (2026-09-14): ENHANCED COMBAT VISUALS (ECV1) - what the enhanced
   // skin DRAWS for a concealed foe; the rules are DFU's either way. The

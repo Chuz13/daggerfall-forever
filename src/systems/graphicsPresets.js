@@ -56,7 +56,7 @@ export const GRAPHICS_PRESETS = Object.freeze([
       'wet-world': 'wet',
       'real-windows': 'rooms',
     }),
-    parts: Object.freeze({ steadyShadows: false }),
+    parts: Object.freeze({ steadyShadows: true }),
   }),
   Object.freeze({
     id: 'high',
@@ -70,7 +70,7 @@ export const GRAPHICS_PRESETS = Object.freeze([
       'wet-world': 'full',
       'real-windows': 'full',
     }),
-    parts: Object.freeze({ steadyShadows: false }),
+    parts: Object.freeze({ steadyShadows: true }),
   }),
   Object.freeze({
     id: 'ultra',

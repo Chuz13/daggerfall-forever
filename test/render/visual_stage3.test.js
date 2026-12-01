@@ -61,9 +61,9 @@ function recordingGl() {
 }
 
 const STAGE3_IDS = [
-  ['surface-detail', 'graphics', 'light', 'surfaceDetail', false],
+  ['surface-detail', 'graphics', 'light', 'surfaceDetail', true],
   ['filmic-grading', 'graphics', 'light', 'filmicGrading', true],
-  ['dual-kawase-bloom', 'graphics', 'light', 'dualKawaseBloom', false],
+  ['dual-kawase-bloom', 'graphics', 'light', 'dualKawaseBloom', true],
 ];
 
 test('Stage 3 FEATURES entries are valid, mapped to Graphics -> light, and default true', () => {
@@ -82,8 +82,6 @@ test('Stage 3 FEATURES entries are valid, mapped to Graphics -> light, and defau
 
 test('Stage 3 runtime switches respond to setPref, URL kill-doors, and Classic skin isolation', () => {
   resetPrefs();
-  setPref('surfaceDetail', true);
-  setPref('dualKawaseBloom', true);
   assert.equal(surfaceDetailOn(''), true);
   assert.equal(filmicGradingOn(''), true);
   assert.equal(dualKawaseBloomOn(''), true);
@@ -176,8 +174,6 @@ test('gfx surface, filmic, and bloom console commands toggle prefs live', () => 
   resetPrefs();
   resetSettings();
   setValue('Enhancements', 'LypyL_GameConsole', true);
-  assert.match(executeConsoleLine('gfx status'), /surfaceDetail=off.*filmicGrading=on.*dualKawaseBloom=off/);
-  executeConsoleLine('gfx all on');
   assert.match(executeConsoleLine('gfx status'), /surfaceDetail=on.*filmicGrading=on.*dualKawaseBloom=on/);
   executeConsoleLine('gfx surface off');
   executeConsoleLine('gfx filmic off');
