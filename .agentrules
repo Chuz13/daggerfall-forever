@@ -25,9 +25,9 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
    - Never run the entire `npm test` suite by default (it is massive and includes thousands of server/scene tests).
    - Use scoped test runs (e.g. `node --test test/ui/brand.test.js`) or fast syntax gates (`npm run lint`, `npm run types`, `npm run gates`).
    - Any change touching settings, `src/systems/features.js`, `src/systems/uiPrefs.js`, `src/ui/settings/settingsMap.js`, or settings rows in `src/ui/enhanced/enhancedMenu.js` MUST also run `node --test test/systems/org2_options.test.js`.
-   - Full `npm test` is strictly reserved for explicit user requests.
+   - Full `npm test` is strictly reserved for explicit requests from "13" — never run `npm test` on your own.
    - Always ensure `npm run build` succeeds cleanly before concluding a functional change.
-5. **EXECUTION AUTONOMY**: When the user requests direct execution without prompting, proceed autonomously with high engineering precision, safe atomic edits, and clean verification.
+5. **EXECUTION AUTONOMY**: When the user requests direct execution without prompting, proceed autonomously with high engineering precision, safe atomic edits, and clean verification — EXCEPT when a change triggers the **Performance Impact Gate** (Rule 15: `Medium` or `High` impact), which requires presenting the impact estimate and getting the lead's go-ahead first.
 6. **CODE STYLE & MODULE CONVENTIONS**:
    - Strict ESM (`import`/`export`, `*.js`, `*.mjs`) in `src/`, `server/`, `tools/`, and `scripts/`.
    - CommonJS (`*.cjs`) in `app/` (Electron main and launcher support modules).
@@ -71,14 +71,36 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
     - All new features, world events, encounters, dungeons, travel mechanics, settlement/tavern/harbour hooks, UI integrations, and modifications MUST immediately maintain full parity between regions inside the Iliac Bay and the rest of Tamriel (all 71 regions). Never restrict new gameplay features solely to Iliac Bay regions unless explicitly required by classic lore/quests.
 14. **LOCAL ARENA2 RESOURCE PATH**:
     - The lead's local classic Daggerfall `ARENA2` folder for inspecting binary assets, textures, flats, models, and running live probes (`ARENA2_PATH=...`) is `D:\Games\DFO\DaggerfallGameFiles\arena2`.
-   
-   
-   Also always add any new text in all languages currently present in the game. 
-   Don't tun npm test on your own without expicit request from "13".
-   When adding strings for localization, add the minimal amount. Always add for all currently present languages.
-   Don't add or change unnecessary strings in localization files. 
-   When implementing gameplay systems always make sure new functions actually get called - so the player can interact with new systems.
-   When developing new gameplay mechanics and features, first always use existing code: logic, methods, math. If somethins new is needed - specify this to the user. 
+15. **PERFORMANCE BUDGET, GUARDRAILS & IMPACT GATE (Защита перформанса и оценка импакта)**:
+    - **Philosophy**: Intentional, proportional load for an explicitly approved expensive feature is acceptable; accidental regressions, frame drops, GC stutters, or unbudgeted hot-path bloat are NEVER acceptable.
+    - **Pre-Implementation Impact Gate (Ask Before Coding)**:
+      Before implementing any requested feature or change that can noticeably affect frame time, stutters (1% low / worst frame), memory/VRAM, or boot/save-load time, evaluate its expected impact and act by tier:
+      - `Negligible` (<0.1 ms/frame, zero extra passes/GC/boot cost): proceed without interrupting.
+      - `Low` (~0.1–0.5 ms/frame or minor one-time load cost): note it briefly in one line and proceed unless it risks stutters.
+      - `Medium` (~0.5–2.0 ms/frame, noticeable extra draw calls / shadow casters / shader ALU / CPU sim, or >100 ms load increase): **STOP before editing**, present a concise **Performance Impact Estimate**, and wait for the lead's decision.
+      - `High` (>2 ms/frame, new full-screen or shadow pass, heavy per-frame CPU work, stutter risk, or significant VRAM/boot regression): **HARD STOP before editing**, present the estimate + cheaper/tiered alternatives, and require explicit approval.
+      - *(Skip the pause only if the user already explicitly accepted the cost in the same request.)*
+      - **Impact Estimate Format** (concise, concrete):
+        1. **Tier & Cost**: estimated impact (`Low / Medium / High`, approximate ms/frame or % FPS / load ms).
+        2. **Bottleneck Domain**: CPU main thread / GPU fragment (fillrate) / GPU draw calls & state / GC & stutter spikes / VRAM / Boot or Save load.
+        3. **Worst-Case Scene**: where it hurts most (e.g., dense city at night with rain/lights, wilderness with far trees, crowded dungeon).
+        4. **Options**: (A) Full version as requested, (B) Cheaper / budgeted / amortized alternative (noting the visual/gameplay trade-off), (C) Gated by setting tier (`Off / Medium / High`) or strict distance/count cap.
+    - **Hot-Path Engineering Guardrails (Mandatory Invariants)**:
+      - **GPU / WebGL2**: Never introduce GL sync stalls (`gl.finish`, `gl.readPixels`, `gl.getParameter`, `gl.getError`) in per-frame paths. Guard optional/expensive shader paths with early-outs or distance cutoffs. Batch draws and reuse pooled GPU buffers (`bufferSubData`) instead of per-frame buffer reallocations or unbatched draw-call loops.
+      - **CPU & Zero-GC Frame Loops**: Avoid per-frame heap allocations in render/update loops (`src/render/`, scene `tick`/`frame`, AI/collision) — reuse scratch vectors/arrays, avoid `.map`/`.filter`/closures/`JSON`/`URLSearchParams` per frame. Never run uncached O(N)/O(N²) scans every frame; use dirty flags, spatial/frustum/distance culling, or amortized/throttled updates.
+      - **DOM & UI**: Never mutate DOM or trigger layout reads (`getBoundingClientRect`, `offsetWidth`, `innerHTML`) on every frame; gate HUD updates with dirty checks so unchanged values do zero DOM work.
+      - **Streaming, Boot & Saves**: Preserve dynamic "Doors" boot isolation in `src/main.js` (no static imports of heavy scenes/subsystems on boot). Respect frame-slice budgets (`src/systems/buildBreather.js`) during streaming/generation so work never causes multi-frame hitches. Keep boot and save-load I/O parallelized and cached.
+      - **Caps & Scalability**: Any new visual effect, light source, particle/prop layer, or simulation loop with `Medium`/`High` cost must enforce hard caps (count, distance, update budget) and, where appropriate, expose a quality tier or toggle via the Settings Contract (Rule 12).
+    - **Performance Verification (For Hot-Path / Render / Boot Changes)**:
+      - Always audit the diff for hot-path allocations, GL state/draw count growth, unguarded shader math, and DOM churn before concluding.
+      - For non-trivial render, simulation, streaming, or boot changes, **always recommend** running an A/B check with the repo's probes (`npm run perf` / `tools/perfProbe.mjs` with `HEADED=1 ARENA2_PATH=D:\Games\DFO\DaggerfallGameFiles\arena2` for real GPU numbers, or `tools/frameProbe.mjs` + `tools/frameAb.mjs` for WebGL call census, CPU, and heap allocation diffs) — do not launch headed probes unprompted.
+      - Treat any unapproved regression beyond **>5% avg FPS drop (or >1 ms frame time)**, **>20% worst-frame stutter spike**, **>10% draw-call/bind jump**, or **sustained per-frame heap churn** as a blocking issue to fix or escalate to the lead before finalizing.
+16. **LOCALIZATION HYGIENE (Минималистичная локализация)**:
+    - Always add any new player-facing text across all languages currently present in the game (`locales/<lang>/Port_Strings.csv`), using the minimal number of strings needed.
+    - Never add or modify unnecessary strings in localization files.
+17. **REUSE EXISTING ENGINE CODE & LIVE WIRING (Переиспользование кода и живая интеграция)**:
+    - When developing new gameplay mechanics and features, always use existing engine logic, methods, and math first. If genuinely new logic or systems are required, explicitly specify this to the user.
+    - When implementing gameplay systems, always ensure new functions are actually wired up and called at runtime so the player can interact with the new systems (no dead/unwired code).
    
 # Repository Integrity & Destructive Command Restrictions
 1. FORBIDDEN GIT COMMANDS: Never execute destructive git operations:
