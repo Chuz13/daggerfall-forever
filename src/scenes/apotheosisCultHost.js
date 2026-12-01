@@ -2272,6 +2272,8 @@ export function createApotheosisCultHost(deps = {}) {
           aFoe.entity.team = 'PlayerEnemy';
           aFoe.entity.mobileTeam = 'PlayerEnemy';
           aFoe.entity.apotheosisHuntAcolyte = true;
+          aFoe.entity.apotheosisHuntId = squad.champion.id;
+          aFoe.entity.apotheosisHuntGodId = squad.godId;
           aFoe.entity.apotheosisPortfolio = ac.portfolio;
         }
         if (aFoe.ai) {
