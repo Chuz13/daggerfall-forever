@@ -63,6 +63,10 @@ export function resetMeleeTimer(playerLevel = 10, reflexes = 2, roll = Math.rand
   return t / 980;   // "Approximates classic frame update"
 }
 
+function avatarAdjustedTimer(ai, rawSec) {
+  return ai?.vitals?.()?.apotheosisAvatar ? Math.max(0.45, Math.min(1.45, rawSec * 0.55)) : rawSec;
+}
+
 /** The classic per-update attack roll (EnemyAttack.FixedUpdate). */
 export function attackRollPasses(liveSpeed, randFn = rand) {
   const speed = Math.max(ATTACK_SPEED_FLOOR, liveSpeed);
@@ -193,7 +197,7 @@ export class EnemyAttack {
         if (oneShot) { this.machine.state = 'Idle'; this.machine.acc = 0; }
         const strike = STRIKES[Math.floor(this.rolls() * STRIKES.length)];
         if (machineAttack(this.machine, strike)) { this.firedRanged = false; this.swingSeq++; this._held = true; this._heldStrike = strike; }
-        this.meleeTimer = resetMeleeTimer(this.playerLevel, this.reflexes, this.rolls());
+        this.meleeTimer = avatarAdjustedTimer(ai, resetMeleeTimer(this.playerLevel, this.reflexes, this.rolls()));
         continue;
       }
       if (this._held && ai._blowHold === 'cancel') { this._held = false; this.machine.state = 'Idle'; this.machine.acc = 0; }
@@ -208,13 +212,13 @@ export class EnemyAttack {
           this.machine.state = 'Idle'; this.machine.acc = 0;
           machineAttack(this.machine, this._heldStrike);
           ai._tacSwung = (ai._tacSwung ?? 0) + 1;
-          this.meleeTimer = resetMeleeTimer(this.playerLevel, this.reflexes, this.rolls());
+          this.meleeTimer = avatarAdjustedTimer(ai, resetMeleeTimer(this.playerLevel, this.reflexes, this.rolls()));
           continue;
         } else {
           if (oneShot) { this.machine.state = 'Idle'; this.machine.acc = 0; }
           const strike = STRIKES[Math.floor(this.rolls() * STRIKES.length)];
           if (machineAttack(this.machine, strike)) { this.firedRanged = false; this.swingSeq++; ai._tacSwung = (ai._tacSwung ?? 0) + 1; }
-          this.meleeTimer = resetMeleeTimer(this.playerLevel, this.reflexes, this.rolls());
+          this.meleeTimer = avatarAdjustedTimer(ai, resetMeleeTimer(this.playerLevel, this.reflexes, this.rolls()));
           continue;
         }
       }
@@ -264,7 +268,7 @@ export class EnemyAttack {
         const strike = STRIKES[Math.floor(this.rolls() * STRIKES.length)];
         if (machineAttack(this.machine, strike)) { this.firedRanged = false; this.swingSeq++; this._held = false; ai._tacSwung = (ai._tacSwung ?? 0) + 1; }   // TACT2: the brain sees its blow
       }
-      this.meleeTimer = resetMeleeTimer(this.playerLevel, this.reflexes, this.rolls());
+      this.meleeTimer = avatarAdjustedTimer(ai, resetMeleeTimer(this.playerLevel, this.reflexes, this.rolls()));
     }
     return machineStep(this.machine, dt, this.liveSpeed);
   }

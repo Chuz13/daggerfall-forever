@@ -23,7 +23,7 @@ import { rollOfflinePreApotheosisSpoils } from '../offlineRelicLoot.js';
 import { sigilStone } from '../gate/gateSpoils.js';
 import { starglass } from '../starfall/starglass.js';
 import { createArtifact, getMagicItemTemplates } from '../loot/loot.js';
-import { isAscendedGod } from './apotheosisLive.js';
+import { isAscendedGod, hasPortfolio } from './apotheosisLive.js';
 import {
   addApotheosisFaith,
   spendApotheosisFaith,
@@ -39,6 +39,7 @@ import {
   shiftRegionInfluence,
   appendPantheonChronicle,
   getAlliedGodChampionBonus,
+  emitCombatVictory4xWave,
 } from './apotheosisStage3.js';
 import { ensureCultState } from './apotheosisCult.js';
 
@@ -223,9 +224,13 @@ function getProfileForDeity(godId) {
 }
 
 /** Returns the cooldown in game minutes between Hostile Champion Hunts for the active world hostility setting. */
-export function getChampionHuntCooldownMinutes() {
+export function getChampionHuntCooldownMinutes(entity = null) {
   const mode = String(getPref('apotheosisWorldHostility') ?? 'normal');
-  return CHAMPION_HUNT_COOLDOWN_MINUTES_BY_HOSTILITY[mode] ?? CHAMPION_HUNT_COOLDOWN_MINUTES_BY_HOSTILITY.normal;
+  const base = CHAMPION_HUNT_COOLDOWN_MINUTES_BY_HOSTILITY[mode] ?? CHAMPION_HUNT_COOLDOWN_MINUTES_BY_HOSTILITY.normal;
+  const eg = entity?.apotheosis?.endgame;
+  if (eg?.totalWarActive) return Math.round(base * 0.55);
+  if (eg?.coalitionActive) return Math.round(base * 0.70);
+  return base;
 }
 
 /**
@@ -273,7 +278,7 @@ export function pickHuntingDeity(entity, { rng = Math.random } = {}) {
 export function getChampionHuntStatus(entity, nowMinutes = 0) {
   const cult = ensureCultState(entity);
   const now = Number(nowMinutes) || 0;
-  const cooldownMinutes = getChampionHuntCooldownMinutes();
+  const cooldownMinutes = getChampionHuntCooldownMinutes(entity);
   const last = cult?.lastChampionHuntMinutes;
   const cooldownRemainingMinutes = last != null && Number.isFinite(Number(last))
     ? Math.max(0, cooldownMinutes - Math.max(0, now - Number(last)))
@@ -327,7 +332,7 @@ export function shouldTriggerChampionHunt(
 
   const cult = ensureCultState(entity);
   const now = Number(nowMinutes) || 0;
-  const cooldownMin = getChampionHuntCooldownMinutes();
+  const cooldownMin = getChampionHuntCooldownMinutes(entity);
   if (cult?.lastChampionHuntMinutes != null && Number.isFinite(Number(cult.lastChampionHuntMinutes))) {
     const elapsed = now - Number(cult.lastChampionHuntMinutes);
     if (elapsed < cooldownMin) {
@@ -550,7 +555,7 @@ export function buildChampionJudgmentModel(playerEntity, foe, { choose = null } 
   const spoils = Array.isArray(foe.championSpoils) ? foe.championSpoils : [];
   const spoilsNames = spoils.map((it) => it?.name || it?.shortName).filter(Boolean);
   const faith = Number(playerEntity?.apotheosis?.faith ?? 0) || 0;
-  const isOrder = playerEntity?.apotheosis?.portfolio === 'order';
+  const isOrder = hasPortfolio(playerEntity, 'order');
   const spareFaith = isOrder ? CHAMPION_SPARE_ORDER_FAITH_GAIN : CHAMPION_SPARE_FAITH_GAIN;
 
   const killDetailParts = [];
@@ -702,6 +707,7 @@ export function resolveChampionJudgment(
       force: true,
     });
     shiftRegionInfluence(playerEntity, reg, 'player', CHAMPION_EXECUTE_INFLUENCE_GAIN);
+    emitCombatVictory4xWave(playerEntity, { amount: 5, regionCount: 4 });
     changeDeityRelation(playerEntity, meta.godId, CHAMPION_EXECUTE_REL_DELTA, {
       nowMinutes: now,
       reason: 'champion_execute',
@@ -742,7 +748,7 @@ export function resolveChampionJudgment(
 
   if (act === 'spare') {
     cult.championsJudged.spared = (Number(cult.championsJudged.spared) || 0) + 1;
-    const isOrder = playerEntity?.apotheosis?.portfolio === 'order';
+    const isOrder = hasPortfolio(playerEntity, 'order');
     const faithGain = isOrder ? CHAMPION_SPARE_ORDER_FAITH_GAIN : CHAMPION_SPARE_FAITH_GAIN;
     addApotheosisFaith(playerEntity, faithGain, {
       reason: 'champion_spare',
@@ -754,6 +760,7 @@ export function resolveChampionJudgment(
       nowMinutes: now,
       reason: 'champion_spare',
     });
+    emitCombatVictory4xWave(playerEntity, { amount: 5, regionCount: 4 });
     const msg = apostasyCleared > 0
       ? t(
         'apotheosis.judge.sparedOrderMsg',
@@ -794,6 +801,7 @@ export function resolveChampionJudgment(
     nowMinutes: now,
   });
   shiftRegionInfluence(playerEntity, reg, 'player', CHAMPION_CONVERT_INFLUENCE_GAIN);
+  emitCombatVictory4xWave(playerEntity, { amount: 5, regionCount: 4 });
   changeDeityRelation(playerEntity, meta.godId, CHAMPION_CONVERT_REL_DELTA, {
     nowMinutes: now,
     reason: 'champion_convert',

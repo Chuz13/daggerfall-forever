@@ -159,6 +159,21 @@ export function isAscendedGod(entity) {
   return Boolean(apo && (apo.ascended === true || apo.stage === 'ascended'));
 }
 
+/** Returns true if entity has achieved Pax Amaranth (Supreme God of Tamriel). */
+export function isSupremeGod(entity) {
+  return Boolean(isAscendedGod(entity) && entity?.apotheosis?.endgame?.supremeGod === true);
+}
+
+/**
+ * Returns true if the ascended god holds `portfolioId` — either as their chosen
+ * Portfolio or because they have achieved Pax Amaranth (all 4 Portfolios active).
+ */
+export function hasPortfolio(entity, portfolioId) {
+  if (!isAscendedGod(entity) || !portfolioId) return false;
+  if (entity?.apotheosis?.endgame?.supremeGod === true) return true;
+  return entity?.apotheosis?.portfolio === portfolioId;
+}
+
 /** Base god max-health gift (+500 HP), mirroring Lichdom's live getter seam. */
 export function apotheosisHpOf(entity) {
   return isAscendedGod(entity) ? APOTHEOSIS_BASE_HP_BONUS : 0;
@@ -181,6 +196,49 @@ export function apotheosisFatigueOf(entity) {
 export function computeApotheosisPortfolioMods(entity) {
   if (!isAscendedGod(entity)) return null;
   if (entity?.isPlayer) _activePlayerRef = entity;
+  if (isSupremeGod(entity)) {
+    const skills = {
+      [SKILLS.Lockpicking]: 25,
+      [SKILLS.Pickpocket]: 25,
+      [SKILLS.Stealth]: 25,
+      [SKILLS.Backstabbing]: 25,
+      [SKILLS.Dodging]: 25,
+      [SKILLS.CriticalStrike]: 25,
+      [SKILLS.Etiquette]: 25,
+      [SKILLS.Streetwise]: 25,
+      [SKILLS.Mercantile]: 25,
+    };
+    for (const id of APOTHEOSIS_MAGIC_SKILLS) skills[id] = 25;
+    return {
+      stats: {
+        strength: 15,
+        endurance: 15,
+        intelligence: 20,
+        willpower: 20,
+        agility: 20,
+        speed: 20,
+        personality: 20,
+        luck: 20,
+      },
+      statMax: {
+        strength: 15,
+        endurance: 15,
+        intelligence: 20,
+        willpower: 20,
+        agility: 20,
+        speed: 20,
+        personality: 20,
+        luck: 20,
+      },
+      armorParts: [15, 15, 15, 15, 15, 15, 15],
+      fatigueLess: 0.25,
+      magicka: 250,
+      fallLess: 0.5,
+      skills,
+      resist: { magic: 50, fire: 25, frost: 25, shock: 25, poison: 25 },
+      standing: [25, 25, 25, 25, 25],
+    };
+  }
   const portfolio = entity?.apotheosis?.portfolio;
   if (!portfolio) return null;
 
@@ -244,10 +302,15 @@ export function computeApotheosisPortfolioMods(entity) {
  */
 export function apotheosisWeaponDamageMod(weapon, damage, entityOverride = undefined) {
   const actor = entityOverride !== undefined ? entityOverride : _activePlayerRef;
-  if (!(damage > 0) || !isAscendedGod(actor) || actor?.apotheosis?.portfolio !== PORTFOLIO_WAR) {
-    return damage;
+  if (!(damage > 0)) return damage;
+  let out = damage;
+  if (hasPortfolio(actor, PORTFOLIO_WAR)) {
+    out = Math.max(1, Math.round(out * 1.15));
   }
-  return Math.max(1, Math.round(damage * 1.15));
+  if (weapon?.apotheosisGodWeapon === true) {
+    out = Math.max(1, Math.round(out * 1.75) + 25);
+  }
+  return out;
 }
 
 function topSkillsOver100OrMax(entity, candidates) {

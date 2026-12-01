@@ -5,7 +5,7 @@
 
 import { REGION_NAMES, isProvinceRegion } from '../formats/mapsTables.js';
 import { t, getLocalizedRegionName } from '../systems/textManager.js';
-import { getAurbisRuntime } from '../systems/apotheosis/apotheosisLive.js';
+import { getAurbisRuntime, isSupremeGod } from '../systems/apotheosis/apotheosisLive.js';
 import {
   TAMRIEL_REGION_COUNT,
   getPantheonDeity,
@@ -235,9 +235,12 @@ function renderSpecializationModal(modalRoot, entity, nowMin, repaint, setFeedba
   const cd = site && !isFound ? getCultBranchCooldownInfo(site, nowMin) : { onCooldown: false, remainingDays: 0 };
   const faithCur = Math.trunc(Number(entity?.apotheosis?.faith) || 0);
   const goldCur = Math.max(0, Math.trunc(Number(entity?.goldPieces) || 0));
-  const selectedCost = isFound
-    ? CULT_FOUND_FAITH_COST
-    : (!curBranch ? 0 : CULT_BRANCH_SWITCH_COST);
+  const supFree = isSupremeGod(entity);
+  const selectedCost = supFree
+    ? 0
+    : (isFound
+      ? CULT_FOUND_FAITH_COST
+      : (!curBranch ? 0 : CULT_BRANCH_SWITCH_COST));
   const selectedGoldCost = isFound ? CULT_FOUND_GOLD_COST : 0;
   const fmtNum = (n) => Math.trunc(Number(n) || 0).toLocaleString('en-US');
 
@@ -450,13 +453,16 @@ function renderSiteCard(container, entity, pantheon, site, nowMin, repaint, setF
   card.append(metaRow);
 
   if (!owned) {
+    const supFree = isSupremeGod(entity);
+    const fReqCost = supFree ? 0 : CULT_CONSECRATE_FORCE_FAITH_COST;
+    const pReqCost = supFree ? 0 : CULT_CONSECRATE_PEACEFUL_FAITH_COST;
     const relOkHostile = ownerEntry?.status === 'war' || ownerEntry?.status === 'hostile';
     const relOkAlly = ownerEntry?.status === 'allied' && Number(ownerEntry?.relation ?? 0) === 100;
     const reqText = t('apotheosis.cult.reqsSummary', 'Force ({fCost}F): {r1} Hostile/War, {r2} Guardians Slain · Peaceful ({pCost}F): {r3} Allied 100', {
-      fCost: CULT_CONSECRATE_FORCE_FAITH_COST,
+      fCost: fReqCost,
       r1: relOkHostile ? '✓' : '✗',
       r2: site.guardiansCleared ? '✓' : '✗',
-      pCost: CULT_CONSECRATE_PEACEFUL_FAITH_COST,
+      pCost: pReqCost,
       r3: relOkAlly ? '✓' : '✗',
     });
     card.append(uiEl('div', 'apo-card-desc', reqText));
@@ -658,14 +664,17 @@ function renderSiteCard(container, entity, pantheon, site, nowMin, repaint, setF
   }
 
   if (!owned) {
+    const supFree = isSupremeGod(entity);
+    const cardForceCost = (supFree || site.consecrationPaid) ? 0 : CULT_CONSECRATE_FORCE_FAITH_COST;
+    const cardPeaceCost = supFree ? 0 : CULT_CONSECRATE_PEACEFUL_FAITH_COST;
     let forceBlocked = null;
     if (!site.guardiansCleared) {
       forceBlocked = site.consecrationPending
         ? t('apotheosis.cult.err.finishAssaultGuardians', 'Holy War assault in progress — enter inside and slay the remaining Cult Guardians to claim the sanctum!')
         : t('apotheosis.cult.err.clearGuardiansFirst', 'Enter inside and activate the Altar to declare Holy War and defeat the defending Cult Guardians.');
-    } else if (faithCur < CULT_CONSECRATE_FORCE_FAITH_COST && !site.consecrationPaid) {
+    } else if (faithCur < cardForceCost) {
       forceBlocked = t('apotheosis.cult.err.needFaith', 'Not enough Faith (need {need}, have {have}).', {
-        need: CULT_CONSECRATE_FORCE_FAITH_COST,
+        need: cardForceCost,
         have: faithCur,
       });
     }
@@ -675,14 +684,13 @@ function renderSiteCard(container, entity, pantheon, site, nowMin, repaint, setF
       peaceBlocked = t('apotheosis.cult.err.needMaxAlly', 'Peaceful dedication requires Allied status at exactly 100 relation with {god}.', {
         god: ownerGod?.name ?? site.ownerId,
       });
-    } else if (faithCur < CULT_CONSECRATE_PEACEFUL_FAITH_COST) {
+    } else if (faithCur < cardPeaceCost) {
       peaceBlocked = t('apotheosis.cult.err.needFaith', 'Not enough Faith (need {need}, have {have}).', {
-        need: CULT_CONSECRATE_PEACEFUL_FAITH_COST,
+        need: cardPeaceCost,
         have: faithCur,
       });
     }
 
-    const cardForceCost = site.consecrationPaid ? 0 : CULT_CONSECRATE_FORCE_FAITH_COST;
     acts.append(
       makeActionBtn(t('apotheosis.cult.btnForceConsecrate', 'Consecrate by Force ({cost} Faith)', { cost: cardForceCost }), {
         tone: 'danger',
@@ -694,7 +702,7 @@ function renderSiteCard(container, entity, pantheon, site, nowMin, repaint, setF
           repaint();
         },
       }),
-      makeActionBtn(t('apotheosis.cult.btnPeacefulDedicate', 'Peaceful Dedication ({cost} Faith • Allied 100)', { cost: CULT_CONSECRATE_PEACEFUL_FAITH_COST }), {
+      makeActionBtn(t('apotheosis.cult.btnPeacefulDedicate', 'Peaceful Dedication ({cost} Faith • Allied 100)', { cost: cardPeaceCost }), {
         tone: 'primary',
         blockedReason: peaceBlocked,
         setFeedback,
@@ -709,7 +717,7 @@ function renderSiteCard(container, entity, pantheon, site, nowMin, repaint, setF
     const curTier = Math.max(1, Math.min(3, site.tier || 1));
     if (curTier < 3) {
       const nextSpec = CULT_UPGRADE_TIERS[curTier + 1];
-      const nextCost = nextSpec.upgradeCost;
+      const nextCost = isSupremeGod(entity) ? 0 : nextSpec.upgradeCost;
       const nextGoldCost = nextSpec.upgradeGoldCost ?? 0;
       const upgBlocked = faithCur < nextCost
         ? t('apotheosis.cult.err.needFaith', 'Not enough Faith (need {need}, have {have}).', { need: nextCost, have: faithCur })
@@ -1061,16 +1069,17 @@ function renderEdictsView(detail, entity, nowMin, repaint, setFeedback, onOpenSe
       desc: t(spec.whatKey, spec.fallbackWhat),
     })));
 
+    const edictCost = isSupremeGod(entity) ? 0 : REGIONAL_EDICT_COST;
     let blocked = null;
     if (!elig.ok) blocked = elig.reason;
-    else if (faithCur < REGIONAL_EDICT_COST) {
+    else if (faithCur < edictCost) {
       blocked = t('apotheosis.cult.err.needFaith', 'Not enough Faith (need {need}, have {have}).', {
-        need: REGIONAL_EDICT_COST,
+        need: edictCost,
         have: faithCur,
       });
     }
     const acts = uiEl('div', 'apo-acts');
-    acts.append(makeActionBtn(t('apotheosis.edict.btnProclaim', 'Proclaim Edict ({cost} Faith • 30d)', { cost: REGIONAL_EDICT_COST }), {
+    acts.append(makeActionBtn(t('apotheosis.edict.btnProclaim', 'Proclaim Edict ({cost} Faith • 30d)', { cost: edictCost }), {
       tone: 'primary',
       blockedReason: blocked,
       setFeedback,

@@ -1,24 +1,31 @@
 // @ts-check
 /**
- * Apotheosis Phase 4.4 v1 — Stage 4 Endgame Crisis, Supreme God (71/71 Pax Amaranth)
- * & Player-Ready Anti-Oneshot God Avatar Trial.
+ * Apotheosis Phase 4.4 Final — Stage 4 Endgame 4X (36 -> 56 -> 71),
+ * 3-Trial Escalating Avatar Gauntlet, Complete Pax Amaranth & Sovereign God Weapon.
  *
- * - Coalition triggers at >= 36/71 dominated regions (unless setting `'off'` or already broken),
- *   uniting all non-allied Pantheon deities (Aedra, Daedra, or Both dynamically).
- * - Reversible de-escalation at <= 35/71 with 2-day hysteresis.
- * - Supreme God (71/71): `Pax Amaranth` — 0 daily Mythic Decay, 0 Faith Scroll of Aurbis,
- *   and offline `tgm`/`tcl` unlocked.
- * - God Avatar Trial: launched when the player chooses (`I Am Ready` / `apo crisis trial`),
- *   enforcing hard per-hit caps (6%-10% maxHP), anti-instakill, spell ward, and 3 phases
- *   with 4s invulnerable Divine Aegis shifts at 66% and 33% HP.
+ * - 36..55/71: Coalition of non-allied deities (`war` forced, diplomacy blocked; allies stay loyal).
+ * - 56..71/71: Total Pantheon War (all 16 deities declare war; `preTotalWarAllies` saved for rollback <= 55).
+ * - 71/71: Unlocks Threshold of Amaranth (`gauntletUnlocked`, kept while >= 65/71).
+ *   Completing 3 escalating Avatar Trials (3/5/7, 5/7/9, 7/9/11 by tier; 0 repeats; 0 escorts; 35% hit cap)
+ *   grants Pax Amaranth: 0 Faith everywhere, all 4 Portfolios & Champion Auras, Word of Peace,
+ *   Golden Age, Supreme Radiance (<20 flee + Mortal Mask toggle), and 1-time Unbreakable Godly Weapon forge.
  */
 
 import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
+import { WEAPONS, WEAPON_MATERIALS, buildWeapon } from '../../characters/weapons.js';
 import { REGION_NAMES } from '../../formats/mapsTables.js';
 import { getPref } from '../uiPrefs.js';
 import { t, getLocalizedRegionName } from '../textManager.js';
-import { isAscendedGod } from './apotheosisLive.js';
-import { addApotheosisFaith } from './apotheosisStage2.js';
+import { addItem } from '../inventory.js';
+import {
+  REGION_FLAGS,
+  turnOnConditionFlag,
+  turnOffConditionFlag,
+  createRegionConditions,
+} from '../region/regionConditions.js';
+import { setRegionCrisis, CRISIS_TYPE, CRISIS_PHASE } from '../living/regionState.js';
+import { isAscendedGod, isSupremeGod } from './apotheosisLive.js';
+import { addApotheosisFaith, spendApotheosisFaith } from './apotheosisStage2.js';
 import {
   PANTHEON_DEITIES,
   TAMRIEL_REGION_COUNT,
@@ -28,32 +35,66 @@ import {
   shiftRegionInfluence,
   appendPantheonChronicle,
   setEndgameDailyHook,
+  setEndgameDiplomacyHook,
+  setEndgame4xHook,
+  setCombatVictoryWaveHook,
 } from './apotheosisStage3.js';
+import { getAllCultSites } from './apotheosisCult.js';
 import { DEITY_CHAMPION_PROFILES, rollChampionExecutionLoot } from './apotheosisChampionFate.js';
 
 export const ENDGAME_COALITION_THRESHOLD = 36;
+export const ENDGAME_TOTAL_WAR_THRESHOLD = 56;
 export const ENDGAME_DEESCALATE_MAX = 35;
+export const ENDGAME_TOTAL_WAR_DEESCALATE_MAX = 55;
 export const ENDGAME_DEESCALATE_HYSTERESIS_DAYS = 2;
+export const ENDGAME_GAUNTLET_MIN_KEEP = 65;
 export const ENDGAME_SUPREME_THRESHOLD = TAMRIEL_REGION_COUNT; // 71
 export const ENDGAME_TRIAL_WINS_TO_BREAK = 3;
+export const DIVINE_MISSION_FAITH_COST = 250;
 
 export const AVATAR_PHASE_INVULN_MS = 4000;
 export const AVATAR_SPELL_TAKEN_MULT = 0.35;
 export const AVATAR_HIT_CAP_BY_TIER = Object.freeze({
-  standard: 0.10,
-  fierce: 0.08,
-  total_war: 0.06,
+  standard: 0.35,
+  fierce: 0.35,
+  total_war: 0.35,
 });
 export const AVATAR_BASE_HP_BY_TIER = Object.freeze({
-  standard: 4800,
-  fierce: 6800,
-  total_war: 9200,
+  standard: 3200,
+  fierce: 4400,
+  total_war: 5600,
 });
 export const AVATAR_COUNT_BY_TIER = Object.freeze({
-  standard: 1,
-  fierce: 2,
-  total_war: 3,
+  standard: 3,
+  fierce: 5,
+  total_war: 7,
 });
+export const AVATAR_TRIAL_COUNTS_BY_TIER = Object.freeze({
+  standard: Object.freeze([3, 5, 7]),
+  fierce: Object.freeze([5, 7, 9]),
+  total_war: Object.freeze([7, 9, 11]),
+});
+
+export const SOVEREIGN_WEAPON_TYPES = Object.freeze([
+  Object.freeze({ templateIndex: WEAPONS.Dagger, key: 'dagger', label: 'Dagger' }),
+  Object.freeze({ templateIndex: WEAPONS.Tanto, key: 'tanto', label: 'Tanto' }),
+  Object.freeze({ templateIndex: WEAPONS.Staff, key: 'staff', label: 'Staff' }),
+  Object.freeze({ templateIndex: WEAPONS.Shortsword, key: 'shortsword', label: 'Shortsword' }),
+  Object.freeze({ templateIndex: WEAPONS.Wakazashi, key: 'wakazashi', label: 'Wakazashi' }),
+  Object.freeze({ templateIndex: WEAPONS.Broadsword, key: 'broadsword', label: 'Broadsword' }),
+  Object.freeze({ templateIndex: WEAPONS.Saber, key: 'saber', label: 'Saber' }),
+  Object.freeze({ templateIndex: WEAPONS.Longsword, key: 'longsword', label: 'Longsword' }),
+  Object.freeze({ templateIndex: WEAPONS.Katana, key: 'katana', label: 'Katana' }),
+  Object.freeze({ templateIndex: WEAPONS.Claymore, key: 'claymore', label: 'Claymore' }),
+  Object.freeze({ templateIndex: WEAPONS.Dai_Katana, key: 'dai_katana', label: 'Dai-Katana' }),
+  Object.freeze({ templateIndex: WEAPONS.Mace, key: 'mace', label: 'Mace' }),
+  Object.freeze({ templateIndex: WEAPONS.Flail, key: 'flail', label: 'Flail' }),
+  Object.freeze({ templateIndex: WEAPONS.Warhammer, key: 'warhammer', label: 'Warhammer' }),
+  Object.freeze({ templateIndex: WEAPONS.Battle_Axe, key: 'battle_axe', label: 'Battle Axe' }),
+  Object.freeze({ templateIndex: WEAPONS.War_Axe, key: 'war_axe', label: 'War Axe' }),
+  Object.freeze({ templateIndex: WEAPONS.Short_Bow, key: 'short_bow', label: 'Short Bow' }),
+  Object.freeze({ templateIndex: WEAPONS.Long_Bow, key: 'long_bow', label: 'Long Bow' }),
+]);
 
 export const GOD_AVATAR_TITLES = Object.freeze({
   akatosh: 'Avatar of Akatosh — Auriel’s Time-Dragon',
@@ -75,6 +116,7 @@ export const GOD_AVATAR_TITLES = Object.freeze({
 });
 
 let _avatarSeq = 1;
+let _trialSeq = 1;
 
 function dayFromMinutes(nowMinutes = 0) {
   return Math.max(0, Math.floor((Number(nowMinutes) || 0) / 1440));
@@ -85,7 +127,7 @@ export function getEndgameCrisisTier() {
   return ['off', 'standard', 'fierce', 'total_war'].includes(v) ? v : 'standard';
 }
 
-/** Ensures `entity.apotheosis.endgame` exists and returns it. */
+/** Ensures `entity.apotheosis.endgame` exists with all Phase 4.4 Final fields. */
 export function ensureEndgameState(entity) {
   if (!entity || typeof entity !== 'object') return null;
   if (!entity.apotheosis || typeof entity.apotheosis !== 'object') {
@@ -97,30 +139,62 @@ export function ensureEndgameState(entity) {
       coalitionActive: false,
       coalitionDeities: [],
       belowThresholdDays: 0,
+      totalWarActive: false,
+      totalWarBelowDays: 0,
+      preTotalWarAllies: [],
+      gauntletUnlocked: false,
       coalitionBroken: false,
       supremeGod: false,
       supremeAtMinutes: null,
       avatarsDefeated: [],
       trialWins: 0,
       lastTrialMinutes: null,
+      activeTrial: null,
+      hideRadiance: false,
+      godWeaponForged: false,
+      godWeaponName: null,
     };
   } else {
     cur.coalitionActive = Boolean(cur.coalitionActive);
     if (!Array.isArray(cur.coalitionDeities)) cur.coalitionDeities = [];
     cur.belowThresholdDays = Math.max(0, Math.trunc(Number(cur.belowThresholdDays) || 0));
+    cur.totalWarActive = Boolean(cur.totalWarActive);
+    cur.totalWarBelowDays = Math.max(0, Math.trunc(Number(cur.totalWarBelowDays) || 0));
+    if (!Array.isArray(cur.preTotalWarAllies)) cur.preTotalWarAllies = [];
+    cur.gauntletUnlocked = Boolean(cur.gauntletUnlocked);
     cur.coalitionBroken = Boolean(cur.coalitionBroken);
     cur.supremeGod = Boolean(cur.supremeGod);
     if (cur.supremeAtMinutes !== null && !Number.isFinite(Number(cur.supremeAtMinutes))) cur.supremeAtMinutes = null;
     if (!Array.isArray(cur.avatarsDefeated)) cur.avatarsDefeated = [];
     cur.trialWins = Math.max(0, Math.trunc(Number(cur.trialWins) || 0));
     if (cur.lastTrialMinutes !== null && !Number.isFinite(Number(cur.lastTrialMinutes))) cur.lastTrialMinutes = null;
+    if (cur.activeTrial && typeof cur.activeTrial !== 'object') cur.activeTrial = null;
+    cur.hideRadiance = Boolean(cur.hideRadiance);
+    cur.godWeaponForged = Boolean(cur.godWeaponForged);
+    if (cur.godWeaponName != null && typeof cur.godWeaponName !== 'string') cur.godWeaponName = null;
   }
   return entity.apotheosis.endgame;
 }
 
+function forceDeityWar(entry) {
+  if (!entry) return;
+  entry.allied = false;
+  entry.pact = false;
+  entry.truceUntilMinutes = null;
+  entry.manualWar = true;
+  entry.relation = Math.min(Number(entry.relation) || 0, -70);
+  entry.status = 'war';
+}
+
+function releaseCoalitionWar(entry) {
+  if (!entry) return;
+  if (entry.manualWar) entry.manualWar = false;
+  if (entry.relation < -35) entry.relation = -35;
+  entry.status = entry.relation <= -40 ? 'hostile' : 'wary';
+}
+
 /**
- * Evaluates Stage 4 Endgame Crisis & Supreme God (71/71) state.
- * Pass `dayStep: true` during daily Pantheon ticks to advance the 2-day de-escalation hysteresis.
+ * Evaluates Stage 4 Endgame Crisis (36 Coalition -> 56 Total War -> 71 Gauntlet) & Pax Amaranth state.
  */
 export function evaluateEndgameCrisisState(entity, nowMinutes = 0, { dayStep = false } = {}) {
   const tier = getEndgameCrisisTier();
@@ -132,14 +206,25 @@ export function evaluateEndgameCrisisState(entity, nowMinutes = 0, { dayStep = f
       dominatedCount: 0,
       totalRegions: TAMRIEL_REGION_COUNT,
       coalitionActive: false,
+      totalWarActive: false,
       coalitionDeities: [],
       aedraCount: 0,
       daedraCount: 0,
       coalitionBroken: false,
+      gauntletUnlocked: false,
       supremeGod: false,
+      belowThresholdDays: 0,
+      daysUntilDeescalate: 0,
+      totalWarBelowDays: 0,
+      daysUntilTotalWarDeescalate: 0,
       trialReady: false,
+      nextTrialNumber: 1,
       avatarsDefeated: [],
       trialWins: 0,
+      activeTrial: null,
+      hideRadiance: false,
+      godWeaponForged: false,
+      godWeaponName: null,
     };
   }
 
@@ -149,59 +234,131 @@ export function evaluateEndgameCrisisState(entity, nowMinutes = 0, { dayStep = f
   const summary = getGlobalInfluenceSummary(entity);
   const dominatedCount = Number(summary?.dominatedCounts?.player ?? 0) || 0;
 
-  if (dominatedCount >= ENDGAME_SUPREME_THRESHOLD && !eg.supremeGod) {
-    eg.supremeGod = true;
-    eg.supremeAtMinutes = now;
-    eg.coalitionActive = false;
-    eg.coalitionBroken = true;
+  if (dominatedCount >= ENDGAME_SUPREME_THRESHOLD && !eg.gauntletUnlocked) {
+    eg.gauntletUnlocked = true;
     appendPantheonChronicle(entity, {
       day,
       minutes: now,
       category: 'my_cult',
-      text: t('apotheosis.endgame.supremeAwakened', 'Pax Amaranth! All 71 regions of Tamriel kneel to your divinity — Supreme Godhead achieved.'),
+      text: t(
+        'apotheosis.endgame.gauntletUnlockedLog',
+        'All 71 regions kneel! The Threshold of Amaranth opens — survive 3 Avatar Trials to claim Pax Amaranth.',
+      ),
     });
   }
 
   if (tier === 'off') {
     eg.coalitionActive = false;
+    eg.totalWarActive = false;
     eg.belowThresholdDays = 0;
-  } else if (!eg.coalitionBroken && !eg.supremeGod) {
-    if (dominatedCount >= ENDGAME_COALITION_THRESHOLD) {
-      const wasActive = eg.coalitionActive;
+    eg.totalWarBelowDays = 0;
+  } else if (!eg.supremeGod) {
+    if (dominatedCount >= ENDGAME_TOTAL_WAR_THRESHOLD) {
+      const wasTotal = eg.totalWarActive;
+      if (!wasTotal) {
+        eg.preTotalWarAllies = PANTHEON_DEITIES
+          .filter((d) => p?.deities?.[d.id]?.status === 'allied' || p?.deities?.[d.id]?.allied === true)
+          .map((d) => d.id);
+      }
+      eg.totalWarActive = true;
       eg.coalitionActive = true;
+      eg.totalWarBelowDays = 0;
       eg.belowThresholdDays = 0;
-      const opposing = PANTHEON_DEITIES
-        .filter((d) => p?.deities?.[d.id]?.status !== 'allied')
-        .map((d) => d.id);
-      eg.coalitionDeities = opposing;
-      if (!wasActive) {
+      for (const d of PANTHEON_DEITIES) {
+        forceDeityWar(p?.deities?.[d.id]);
+      }
+      eg.coalitionDeities = PANTHEON_DEITIES.map((d) => d.id);
+      if (!wasTotal) {
         appendPantheonChronicle(entity, {
           day,
           minutes: now,
           category: 'against_me',
           text: t(
-            'apotheosis.endgame.coalitionFormed',
-            'The Pantheon Coalition forms! {n} opposing deities unite to halt your dominion ({cur}/71 regions).',
-            { n: opposing.length, cur: dominatedCount },
-          ),
-        });
-      }
-    } else if (eg.coalitionActive && dominatedCount <= ENDGAME_DEESCALATE_MAX && dayStep) {
-      eg.belowThresholdDays++;
-      if (eg.belowThresholdDays >= ENDGAME_DEESCALATE_HYSTERESIS_DAYS) {
-        eg.coalitionActive = false;
-        eg.belowThresholdDays = 0;
-        eg.coalitionDeities = [];
-        appendPantheonChronicle(entity, {
-          day,
-          minutes: now,
-          category: 'world',
-          text: t(
-            'apotheosis.endgame.coalitionDissolved',
-            'Your dominion ebbed below half Tamriel ({cur}/71); the Pantheon Coalition stands down.',
+            'apotheosis.endgame.totalWarFormed',
+            'Total Pantheon War! All 16 Aedra and Daedra sever every alliance and unite against you ({cur}/71 regions)!',
             { cur: dominatedCount },
           ),
         });
+      }
+    } else {
+      // Check Total War rollback if currently active and <= 55/71
+      if (eg.totalWarActive && dominatedCount <= ENDGAME_TOTAL_WAR_DEESCALATE_MAX && dayStep) {
+        eg.totalWarBelowDays++;
+        if (eg.totalWarBelowDays >= ENDGAME_DEESCALATE_HYSTERESIS_DAYS) {
+          eg.totalWarActive = false;
+          eg.totalWarBelowDays = 0;
+          for (const allyId of eg.preTotalWarAllies) {
+            releaseCoalitionWar(p?.deities?.[allyId]);
+          }
+          appendPantheonChronicle(entity, {
+            day,
+            minutes: now,
+            category: 'world',
+            text: t(
+              'apotheosis.endgame.totalWarRolledBack',
+              'Total Pantheon War eases ({cur}/71): former allies are open to diplomacy once more.',
+              { cur: dominatedCount },
+            ),
+          });
+        }
+      }
+
+      // If still in Total War (waiting hysteresis), keep all 16 warring
+      if (eg.totalWarActive) {
+        eg.coalitionActive = true;
+        eg.belowThresholdDays = 0;
+        for (const d of PANTHEON_DEITIES) forceDeityWar(p?.deities?.[d.id]);
+        eg.coalitionDeities = PANTHEON_DEITIES.map((d) => d.id);
+      } else if (dominatedCount >= ENDGAME_COALITION_THRESHOLD && !eg.coalitionBroken) {
+        const wasActive = eg.coalitionActive;
+        eg.coalitionActive = true;
+        eg.belowThresholdDays = 0;
+        const opposing = [];
+        for (const d of PANTHEON_DEITIES) {
+          const entry = p?.deities?.[d.id];
+          if (!entry) continue;
+          const isAlly = entry.status === 'allied' || entry.allied === true;
+          const isReleasedFormerAlly = eg.preTotalWarAllies.includes(d.id);
+          if (isAlly || isReleasedFormerAlly) continue;
+          forceDeityWar(entry);
+          opposing.push(d.id);
+        }
+        eg.coalitionDeities = opposing;
+        if (!wasActive) {
+          appendPantheonChronicle(entity, {
+            day,
+            minutes: now,
+            category: 'against_me',
+            text: t(
+              'apotheosis.endgame.coalitionFormed',
+              'The Pantheon Coalition forms! {n} opposing deities unite to halt your dominion ({cur}/71 regions).',
+              { n: opposing.length, cur: dominatedCount },
+            ),
+          });
+        }
+      } else if (eg.coalitionActive && dominatedCount <= ENDGAME_DEESCALATE_MAX && dayStep) {
+        eg.belowThresholdDays++;
+        if (eg.belowThresholdDays >= ENDGAME_DEESCALATE_HYSTERESIS_DAYS) {
+          eg.coalitionActive = false;
+          eg.totalWarActive = false;
+          eg.belowThresholdDays = 0;
+          eg.totalWarBelowDays = 0;
+          for (const d of PANTHEON_DEITIES) {
+            releaseCoalitionWar(p?.deities?.[d.id]);
+          }
+          eg.coalitionDeities = [];
+          eg.preTotalWarAllies = [];
+          appendPantheonChronicle(entity, {
+            day,
+            minutes: now,
+            category: 'world',
+            text: t(
+              'apotheosis.endgame.coalitionDissolved',
+              'Your dominion ebbed below half Tamriel ({cur}/71); the Pantheon Coalition stands down.',
+              { cur: dominatedCount },
+            ),
+          });
+        }
       }
     }
   }
@@ -214,79 +371,143 @@ export function evaluateEndgameCrisisState(entity, nowMinutes = 0, { dayStep = f
     else if (def?.kind === 'daedra') daedraCount++;
   }
 
+  const trialReady = eg.supremeGod || (eg.gauntletUnlocked && dominatedCount >= ENDGAME_GAUNTLET_MIN_KEEP);
+
   return {
     ascended: true,
     crisisTier: tier,
     dominatedCount,
     totalRegions: TAMRIEL_REGION_COUNT,
     coalitionActive: eg.coalitionActive,
+    totalWarActive: eg.totalWarActive,
     coalitionDeities: [...eg.coalitionDeities],
     aedraCount,
     daedraCount,
     coalitionBroken: eg.coalitionBroken,
+    gauntletUnlocked: eg.gauntletUnlocked,
     supremeGod: eg.supremeGod,
     belowThresholdDays: eg.belowThresholdDays,
-    daysUntilDeescalate: eg.coalitionActive && eg.belowThresholdDays > 0
+    daysUntilDeescalate: eg.coalitionActive && !eg.totalWarActive && eg.belowThresholdDays > 0
       ? Math.max(0, ENDGAME_DEESCALATE_HYSTERESIS_DAYS - eg.belowThresholdDays)
       : 0,
-    trialReady: eg.coalitionActive || eg.supremeGod || dominatedCount >= ENDGAME_COALITION_THRESHOLD,
+    totalWarBelowDays: eg.totalWarBelowDays,
+    daysUntilTotalWarDeescalate: eg.totalWarActive && eg.totalWarBelowDays > 0
+      ? Math.max(0, ENDGAME_DEESCALATE_HYSTERESIS_DAYS - eg.totalWarBelowDays)
+      : 0,
+    trialReady,
+    nextTrialNumber: Math.min(ENDGAME_TRIAL_WINS_TO_BREAK, eg.trialWins + 1),
     avatarsDefeated: [...eg.avatarsDefeated],
     trialWins: eg.trialWins,
+    activeTrial: eg.activeTrial ? { ...eg.activeTrial } : null,
+    hideRadiance: eg.hideRadiance,
+    godWeaponForged: eg.godWeaponForged,
+    godWeaponName: eg.godWeaponName,
   };
 }
 
 /**
- * Builds an anti-oneshot 3-phase God Avatar Trial encounter when the player is ready.
- * `scope`: `'coalition'` (balanced Aedra + Daedra from opposing gods), `'aedra'`, `'daedra'`, or explicit `godId`.
+ * Returns whether diplomacy (Offering, Pact, Alliance, Truce) with `deityId` is blocked
+ * by an active Coalition (`>=36`) or Total Pantheon War (`>=56`).
+ */
+export function getEndgameDiplomacyBlock(entity, deityId) {
+  const eg = entity?.apotheosis?.endgame;
+  if (!eg || eg.supremeGod || !eg.coalitionActive) return { blocked: false };
+  if (eg.totalWarActive) {
+    return {
+      blocked: true,
+      reason: t(
+        'apotheosis.endgame.diploBlockedTotalWar',
+        'Total Pantheon War! All 16 deities refuse diplomacy until your dominion drops to <= 55/71 or you achieve Pax Amaranth.',
+      ),
+    };
+  }
+  const entry = entity?.apotheosis?.pantheon?.deities?.[deityId];
+  if (entry?.status === 'allied' || entry?.allied === true || eg.preTotalWarAllies?.includes(deityId)) {
+    return { blocked: false };
+  }
+  return {
+    blocked: true,
+    reason: t(
+      'apotheosis.endgame.diploBlockedCoalition',
+      'Pantheon Coalition Active! Opposing deities refuse diplomacy while you dominate >= 36/71 regions.',
+    ),
+  };
+}
+
+function shuffleWithRng(arr, rand) {
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1)) % (i + 1);
+    const tmp = out[i];
+    out[i] = out[j];
+    out[j] = tmp;
+  }
+  return out;
+}
+
+/**
+ * Builds a 3-phase anti-oneshot God Avatar Trial encounter (`3/5/7`, `5/7/9`, or `7/9/11` by tier & trialNumber).
+ * Guarantees zero duplicate deities within a trial and zero phase reinforcement escorts.
  */
 export function buildAvatarTrialEncounter(
   entity,
-  { scope = 'coalition', godId = null, tier = null, rng = Math.random } = {},
+  { scope = 'coalition', godId = null, tier = null, trialNumber = null, rng = Math.random } = {},
 ) {
   const rand = typeof rng === 'function' ? rng : Math.random;
+  const eg = ensureEndgameState(entity);
   const resolvedTier = tier && tier !== 'off' ? tier : (getEndgameCrisisTier() === 'off' ? 'standard' : getEndgameCrisisTier());
+  const rawTrialNum = trialNumber != null
+    ? Math.trunc(Number(trialNumber) || 1)
+    : (eg?.supremeGod ? 3 : Math.min(ENDGAME_TRIAL_WINS_TO_BREAK, (eg?.trialWins ?? 0) + 1));
+  const resolvedTrialNum = Math.max(1, Math.min(ENDGAME_TRIAL_WINS_TO_BREAK, rawTrialNum));
+
+  const counts = AVATAR_TRIAL_COUNTS_BY_TIER[resolvedTier] ?? AVATAR_TRIAL_COUNTS_BY_TIER.standard;
   const baseHp = AVATAR_BASE_HP_BY_TIER[resolvedTier] ?? AVATAR_BASE_HP_BY_TIER.standard;
   const hitCapPct = AVATAR_HIT_CAP_BY_TIER[resolvedTier] ?? AVATAR_HIT_CAP_BY_TIER.standard;
   const lv = Math.max(20, Math.trunc(Number(entity?.level ?? 30) || 30));
-  const scaledHp = Math.round(baseHp * (1 + Math.max(0, lv - 20) * 0.04));
-  const p = entity?.apotheosis?.pantheon;
+  const scaledHp = Math.round(baseHp * (1 + Math.max(0, lv - 20) * 0.025));
+
+  const effectiveScope = eg?.supremeGod ? scope : 'coalition';
 
   let picks = [];
   if (godId) {
     const d = getPantheonDeity(godId);
     if (d) picks.push(d);
   } else {
-    const count = AVATAR_COUNT_BY_TIER[resolvedTier] ?? 1;
-    const isAllowed = (d) => {
-      if (scope === 'aedra') return d.kind === 'aedra';
-      if (scope === 'daedra') return d.kind === 'daedra';
-      return p?.deities?.[d.id]?.status !== 'allied';
-    };
-    const aedraPool = PANTHEON_DEITIES.filter((d) => d.kind === 'aedra' && isAllowed(d));
-    const daedraPool = PANTHEON_DEITIES.filter((d) => d.kind === 'daedra' && isAllowed(d));
-    const allPool = [...aedraPool, ...daedraPool];
-    const fallbackPool = allPool.length > 0 ? allPool : PANTHEON_DEITIES;
+    const desiredCount = counts[resolvedTrialNum - 1] ?? counts[0];
+    const aedraShuf = shuffleWithRng(PANTHEON_DEITIES.filter((d) => d.kind === 'aedra'), rand);
+    const daedraShuf = shuffleWithRng(PANTHEON_DEITIES.filter((d) => d.kind === 'daedra'), rand);
 
-    // For 'coalition' with count >= 2 and both sides opposing, guarantee at least 1 Aedra + 1 Daedra!
-    if (scope === 'coalition' && count >= 2 && aedraPool.length > 0 && daedraPool.length > 0) {
-      picks.push(aedraPool[Math.floor(rand() * aedraPool.length) % aedraPool.length]);
-      picks.push(daedraPool[Math.floor(rand() * daedraPool.length) % daedraPool.length]);
-    }
-    while (picks.length < count) {
-      const cand = fallbackPool[Math.floor(rand() * fallbackPool.length) % fallbackPool.length];
-      if (!picks.some((x) => x.id === cand.id) || fallbackPool.length <= picks.length) {
-        picks.push(cand);
+    if (effectiveScope === 'aedra') {
+      picks = aedraShuf.slice(0, Math.min(desiredCount, aedraShuf.length));
+    } else if (effectiveScope === 'daedra') {
+      picks = daedraShuf.slice(0, Math.min(desiredCount, daedraShuf.length));
+    } else {
+      const targetAedra = Math.ceil(desiredCount / 2);
+      const targetDaedra = desiredCount - targetAedra;
+      picks.push(...aedraShuf.slice(0, targetAedra));
+      picks.push(...daedraShuf.slice(0, targetDaedra));
+      const used = new Set(picks.map((d) => d.id));
+      for (const d of shuffleWithRng(PANTHEON_DEITIES, rand)) {
+        if (picks.length >= desiredCount) break;
+        if (!used.has(d.id)) {
+          used.add(d.id);
+          picks.push(d);
+        }
       }
-      if (picks.length >= 3 && fallbackPool.length === 1) break;
+      picks = shuffleWithRng(picks, rand);
     }
   }
 
   if (picks.length === 0) picks = [PANTHEON_DEITIES[0]];
 
+  const trialId = `apotrial_${resolvedTrialNum}_${_trialSeq++}`;
   const avatars = picks.map((deity) => {
     const prof = DEITY_CHAMPION_PROFILES[deity.id] ?? DEITY_CHAMPION_PROFILES.mehrunes_dagon;
     return {
       id: `apoavatar_${deity.id}_${_avatarSeq++}`,
+      trialId,
+      trialNumber: resolvedTrialNum,
       godId: deity.id,
       deityName: deity.name,
       deityKind: deity.kind,
@@ -306,16 +527,41 @@ export function buildAvatarTrialEncounter(
   });
 
   return {
-    scope,
+    trialId,
+    trialNumber: resolvedTrialNum,
+    scope: effectiveScope,
     tier: resolvedTier,
     avatars,
-    escortsPerPhase: 2,
+    escortsPerPhase: 0,
   };
+}
+
+/** Starts tracking an active multi-Avatar Trial session. */
+export function beginAvatarTrialSession(playerEntity, encounter) {
+  const eg = ensureEndgameState(playerEntity);
+  if (!eg || !encounter || !Array.isArray(encounter.avatars)) return null;
+  eg.activeTrial = {
+    id: encounter.trialId,
+    trialNumber: encounter.trialNumber ?? 1,
+    tier: encounter.tier ?? 'standard',
+    totalAvatars: encounter.avatars.length,
+    remainingIds: encounter.avatars.map((a) => a.id),
+    defeatedCount: 0,
+  };
+  return eg.activeTrial;
+}
+
+/** Aborts an unfinished Avatar Trial without clearing completed `trialWins`. */
+export function abortAvatarTrialSession(playerEntity) {
+  const eg = ensureEndgameState(playerEntity);
+  if (!eg || !eg.activeTrial) return false;
+  eg.activeTrial = null;
+  return true;
 }
 
 /**
  * Pure anti-oneshot & 3-phase boss damage filter.
- * Guarantees an Avatar cannot be 1-shot by high damage, `whole` instakill, or spell nukes,
+ * Guarantees an Avatar cannot be 1-shot (`35%` max per hit), softens spell nukes,
  * and triggers 4s invulnerable Divine Aegis shifts cleanly at 66% and 33% HP.
  */
 export function filterAvatarIncomingDamage(
@@ -337,9 +583,9 @@ export function filterAvatarIncomingDamage(
     };
   }
 
-  const maxHp = Math.max(1, Number(avatarEntity.maxHealth ?? meta.maxHealth) || 4800);
+  const maxHp = Math.max(1, Number(avatarEntity.maxHealth ?? meta.maxHealth) || 3200);
   const curHp = Math.max(0, Number(avatarEntity.health ?? maxHp));
-  const hitCapPct = Math.max(0.03, Math.min(0.25, Number(meta.hitCapPct) || 0.10));
+  const hitCapPct = Math.max(0.05, Math.min(0.45, Number(meta.hitCapPct) || 0.35));
   const cap = Math.max(1, Math.floor(maxHp * hitCapPct));
 
   let dmg = whole ? cap : Math.max(0, Math.round(Number(rawDamage) || 0));
@@ -369,8 +615,8 @@ export function filterAvatarIncomingDamage(
 }
 
 /**
- * Resolves defeating a God Avatar: awards Faith, Influence, identified Legendary Trophy + offline relics,
- * and shatters the active Coalition after 3 Avatar Trial victories.
+ * Resolves defeating a God Avatar: awards Faith, Influence, identified Legendary Trophy + offline relics.
+ * Advances `trialWins` ONLY when all Avatars in `eg.activeTrial` have fallen, unlocking Pax Amaranth at 3/3!
  */
 export function resolveAvatarDefeated(
   playerEntity,
@@ -387,7 +633,6 @@ export function resolveAvatarDefeated(
   if (!eg.avatarsDefeated.includes(avatarMeta.godId)) {
     eg.avatarsDefeated.push(avatarMeta.godId);
   }
-  eg.trialWins++;
   eg.lastTrialMinutes = now;
 
   addApotheosisFaith(playerEntity, 250, { reason: 'avatar_trial_victory', nowMinutes: now, force: true });
@@ -399,31 +644,84 @@ export function resolveAvatarDefeated(
     ...(Array.isArray(loot.spoils) ? loot.spoils : []),
   ];
 
-  let coalitionShattered = false;
-  if (eg.coalitionActive && eg.trialWins >= ENDGAME_TRIAL_WINS_TO_BREAK) {
-    eg.coalitionActive = false;
-    eg.coalitionBroken = true;
-    eg.coalitionDeities = [];
-    coalitionShattered = true;
+  let trialCompleted = false;
+  let remainingCount = 0;
+  let totalAvatars = 1;
+  let trialNumber = Math.min(ENDGAME_TRIAL_WINS_TO_BREAK, eg.trialWins + 1);
+
+  if (eg.activeTrial && Array.isArray(eg.activeTrial.remainingIds)) {
+    totalAvatars = eg.activeTrial.totalAvatars || eg.activeTrial.remainingIds.length || 1;
+    trialNumber = eg.activeTrial.trialNumber || trialNumber;
+    const idx = eg.activeTrial.remainingIds.indexOf(avatarMeta.id);
+    if (idx >= 0) {
+      eg.activeTrial.remainingIds.splice(idx, 1);
+      eg.activeTrial.defeatedCount = (eg.activeTrial.defeatedCount || 0) + 1;
+    }
+    remainingCount = eg.activeTrial.remainingIds.length;
+    if (remainingCount === 0) {
+      eg.activeTrial = null;
+      eg.trialWins++;
+      trialCompleted = true;
+    }
+  } else {
+    eg.trialWins++;
+    trialCompleted = true;
   }
 
-  const msg = coalitionShattered
-    ? t(
-      'apotheosis.endgame.coalitionBrokenHud',
-      'Shattered {name}! The Pantheon Coalition breaks before you (+250 Faith, +10% Influence in {region})!',
-      { name: avatarMeta.name, region: regName },
-    )
-    : (eg.coalitionBroken || eg.supremeGod)
-      ? t(
-        'apotheosis.endgame.avatarDefeatedRepeatableHud',
-        'Vanquished {name}! +250 Faith, +10% Influence in {region} (Total Avatars Defeated: {wins}).',
-        { name: avatarMeta.name, region: regName, wins: eg.trialWins },
-      )
-      : t(
-        'apotheosis.endgame.avatarDefeatedHud',
-        'Vanquished {name}! +250 Faith, +10% Influence in {region} (Trial Victories: {wins}/3).',
-        { name: avatarMeta.name, region: regName, wins: eg.trialWins },
-      );
+  let paxAmaranthUnlocked = false;
+  if (trialCompleted && !eg.supremeGod && eg.trialWins >= ENDGAME_TRIAL_WINS_TO_BREAK) {
+    eg.supremeGod = true;
+    eg.supremeAtMinutes = now;
+    eg.coalitionActive = false;
+    eg.totalWarActive = false;
+    eg.coalitionBroken = true;
+    eg.coalitionDeities = [];
+    eg.preTotalWarAllies = [];
+    paxAmaranthUnlocked = true;
+    const p = ensurePantheonState(playerEntity, { nowMinutes: now });
+    for (const d of PANTHEON_DEITIES) {
+      if (p?.deities?.[d.id]) releaseCoalitionWar(p.deities[d.id]);
+    }
+    appendPantheonChronicle(playerEntity, {
+      day,
+      minutes: now,
+      category: 'my_cult',
+      text: t('apotheosis.endgame.supremeAwakened', 'Pax Amaranth! All 3 Avatar Trials conquered — Supreme Godhead achieved.'),
+    });
+  }
+
+  let msg;
+  if (paxAmaranthUnlocked) {
+    msg = t(
+      'apotheosis.endgame.paxUnlockedHud',
+      'Pax Amaranth Achieved! Vanquished {name} to complete Trial 3/3 — you are Supreme God of Tamriel!',
+      { name: avatarMeta.name },
+    );
+  } else if (!trialCompleted) {
+    msg = t(
+      'apotheosis.endgame.trialProgressHud',
+      'Vanquished {name}! Trial {num}/3 progress: {done}/{total} ({rem} remaining).',
+      {
+        name: avatarMeta.name,
+        num: trialNumber,
+        done: totalAvatars - remainingCount,
+        total: totalAvatars,
+        rem: remainingCount,
+      },
+    );
+  } else if (eg.supremeGod) {
+    msg = t(
+      'apotheosis.endgame.avatarDefeatedRepeatableHud',
+      'Trial Conquered ({name})! +250 Faith, +10% Influence in {region} (Total Trials Won: {wins}).',
+      { name: avatarMeta.name, region: regName, wins: eg.trialWins },
+    );
+  } else {
+    msg = t(
+      'apotheosis.endgame.trialCompletedHud',
+      'Trial {wins}/3 Conquered! Vanquished {name} (+250 Faith, +10% Influence in {region}).',
+      { name: avatarMeta.name, region: regName, wins: eg.trialWins },
+    );
+  }
 
   appendPantheonChronicle(playerEntity, {
     day,
@@ -437,9 +735,189 @@ export function resolveAvatarDefeated(
     ok: true,
     drops,
     trialWins: eg.trialWins,
-    coalitionShattered,
+    trialCompleted,
+    remainingCount,
+    totalAvatars,
+    paxAmaranthUnlocked,
+    coalitionShattered: paxAmaranthUnlocked,
     message: msg,
   };
 }
 
+/**
+ * Supreme God Global Decree: Word of Peace.
+ * Ends all regional wars, plagues, famines, crime waves, and active inter-god wars across all 71 regions.
+ */
+export function enactWordOfPeace(entity, { nowMinutes = 0 } = {}) {
+  if (!isSupremeGod(entity)) {
+    return { ok: false, reason: t('apotheosis.endgame.errNeedSupreme', 'Requires Pax Amaranth (Supreme God).') };
+  }
+  const now = Math.trunc(Number(nowMinutes) || 0);
+  const day = dayFromMinutes(now);
+  const p = ensurePantheonState(entity, { nowMinutes: now });
+  if (!Array.isArray(entity.regionConditions)) {
+    entity.regionConditions = createRegionConditions(TAMRIEL_REGION_COUNT);
+  }
+  for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
+    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.WarBeginning);
+    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.WarOngoing);
+    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.CrimeWave);
+    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PlagueOngoing);
+    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.Famine);
+    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PersecutedTemple);
+    try { setRegionCrisis(r, CRISIS_TYPE.PEACE, CRISIS_PHASE.NONE); } catch { /* ignore */ }
+  }
+  if (p) {
+    p.regionWars = {};
+    p.activeGodWars = [];
+    for (const d of PANTHEON_DEITIES) {
+      if (p.deities?.[d.id]?.manualWar) p.deities[d.id].manualWar = false;
+    }
+  }
+  const msg = t('apotheosis.endgame.wordOfPeaceHud', 'Word of Peace spoken: all wars and crises across 71 Tamriel regions fall silent!');
+  appendPantheonChronicle(entity, { day, minutes: now, category: 'world', text: msg });
+  return { ok: true, message: msg };
+}
+
+/**
+ * Supreme God Global Decree: Golden Age of Tamriel.
+ * Bestows HappyHoliday & PricesLow across all 71 regions while clearing plagues, famines, and crime waves.
+ */
+export function enactGoldenAge(entity, { nowMinutes = 0 } = {}) {
+  if (!isSupremeGod(entity)) {
+    return { ok: false, reason: t('apotheosis.endgame.errNeedSupreme', 'Requires Pax Amaranth (Supreme God).') };
+  }
+  const now = Math.trunc(Number(nowMinutes) || 0);
+  const day = dayFromMinutes(now);
+  if (!Array.isArray(entity.regionConditions)) {
+    entity.regionConditions = createRegionConditions(TAMRIEL_REGION_COUNT);
+  }
+  for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
+    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.CrimeWave);
+    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PlagueOngoing);
+    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.Famine);
+    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PricesHigh);
+    turnOnConditionFlag(entity.regionConditions, r, REGION_FLAGS.HappyHoliday);
+    turnOnConditionFlag(entity.regionConditions, r, REGION_FLAGS.PricesLow);
+  }
+  const msg = t('apotheosis.endgame.goldenAgeHud', 'Golden Age proclaimed: prosperity and festival blessings sweep all 71 Tamriel regions!');
+  appendPantheonChronicle(entity, { day, minutes: now, category: 'world', text: msg });
+  return { ok: true, message: msg };
+}
+
+/**
+ * One-time forging of the Supreme God's Unbreakable Daedric-tier Sovereign Weapon.
+ */
+export function forgeSovereignGodWeapon(entity, templateIndex, { nowMinutes = 0, force = false } = {}) {
+  if (!entity) return { ok: false, reason: 'No active character.' };
+  const eg = ensureEndgameState(entity);
+  if (!force && !isSupremeGod(entity)) {
+    return { ok: false, reason: t('apotheosis.endgame.errNeedSupreme', 'Requires Pax Amaranth (Supreme God).') };
+  }
+  if (!force && eg.godWeaponForged) {
+    return { ok: false, reason: t('apotheosis.endgame.errAlreadyForged', 'Your Sovereign God Weapon has already been forged.') };
+  }
+  const tpl = Number(templateIndex);
+  const spec = SOVEREIGN_WEAPON_TYPES.find((w) => w.templateIndex === tpl) ?? SOVEREIGN_WEAPON_TYPES[7]; // Longsword fallback
+  const item = buildWeapon(spec.templateIndex, WEAPON_MATERIALS.Daedric, { female: entity?.gender === 'female' });
+  if (!item) return { ok: false, reason: 'Could not build weapon template.' };
+
+  const playerName = String(entity?.name || 'Godhead').trim() || 'Godhead';
+  item.name = t('apotheosis.endgame.godWeaponName', "{player}'s Sovereign {weapon}", {
+    player: playerName,
+    weapon: spec.label,
+  });
+  item.isIdentified = true;
+  item.apotheosisUnbreakable = true;
+  item.apotheosisGodWeapon = true;
+  item.maxCondition = Math.max(Number(item.maxCondition) || 1600, 99999);
+  item.currentCondition = item.maxCondition;
+  item.value = Math.max(Number(item.value) || 10000, 250000);
+
+  if (!Array.isArray(entity.items)) entity.items = [];
+  addItem(entity.items, item);
+  eg.godWeaponForged = true;
+  eg.godWeaponName = item.name;
+
+  const now = Math.trunc(Number(nowMinutes) || 0);
+  const msg = t('apotheosis.endgame.forgedHud', 'Forged Unbreakable Sovereign Weapon: {name}!', { name: item.name });
+  appendPantheonChronicle(entity, { day: dayFromMinutes(now), minutes: now, category: 'my_cult', text: msg });
+  return { ok: true, item, message: msg };
+}
+
+/**
+ * Sends a Divine Mission to ANY of the 71 Tamriel regions (including the 9 outer provinces).
+ * Grants +18% Influence (+24% with Tier-3 Sanctuaries or local site). Costs 250 Faith (0 at Pax Amaranth).
+ */
+export function sendDivineMission(entity, regionIndex, { nowMinutes = 0, force = false } = {}) {
+  if (!entity || (!force && !isAscendedGod(entity))) {
+    return { ok: false, reason: t('apotheosis.cult.err.notAscended', 'Ascend to Godhood first.') };
+  }
+  const reg = Math.max(0, Math.min(TAMRIEL_REGION_COUNT - 1, Math.trunc(Number(regionIndex) || 0)));
+  const cost = force ? 0 : DIVINE_MISSION_FAITH_COST;
+  const spend = spendApotheosisFaith(entity, cost, { reason: `divine_mission_${reg}` });
+  if (!spend.ok) return { ok: false, reason: spend.error ?? spend.reason };
+
+  const ownedSites = getAllCultSites(entity, { ownedOnly: true });
+  const hasTier3OrLocal = ownedSites.some((s) => s.regionIndex === reg || (Number(s.tier) || 1) >= 3);
+  const gain = hasTier3OrLocal ? 24 : 18;
+  const res = shiftRegionInfluence(entity, reg, 'player', gain);
+  const regName = getLocalizedRegionName(reg, (i) => REGION_NAMES[i] ?? `Region ${i}`);
+  const now = Math.trunc(Number(nowMinutes) || 0);
+  const msg = t(
+    'apotheosis.endgame.missionHud',
+    'Divine Mission dispatched to {region}: +{gain}% Influence (now {share}%).',
+    { region: regName, gain, share: Math.round(res?.playerShare ?? 0) },
+  );
+  appendPantheonChronicle(entity, {
+    day: dayFromMinutes(now),
+    minutes: now,
+    category: 'my_cult',
+    regionIndex: reg,
+    text: msg,
+  });
+  return { ok: true, regionIndex: reg, gain, faithSpent: spend.spent ?? 0, playerShare: res?.playerShare ?? 0, message: msg };
+}
+
+/**
+ * Grants a global influence wave (+amount% across up to `regionCount` vulnerable regions < 75% share)
+ * whenever the player wins a Hostile Champion Hunt or defends a Temple Siege.
+ */
+export function applyCombatVictoryGlobalInfluenceWave(entity, { amount = 5, regionCount = 4 } = {}) {
+  if (!entity || !isAscendedGod(entity)) return { boosted: [] };
+  const p = ensurePantheonState(entity);
+  if (!p) return { boosted: [] };
+
+  const contested = [];
+  const other = [];
+  for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
+    const sh = Number(p.regionInfluence[r]?.player ?? 0);
+    if (sh >= 75) continue;
+    if (sh >= 5) contested.push({ r, sh });
+    else other.push({ r, sh });
+  }
+  contested.sort((a, b) => a.sh - b.sh);
+  other.sort((a, b) => a.sh - b.sh);
+  const picks = [...contested, ...other].slice(0, Math.max(1, regionCount));
+  const boosted = [];
+  for (const item of picks) {
+    shiftRegionInfluence(entity, item.r, 'player', amount);
+    boosted.push(item.r);
+  }
+  return { boosted };
+}
+
+// Register cycle-free hooks into Stage 3
 setEndgameDailyHook((entity, simMin) => evaluateEndgameCrisisState(entity, simMin, { dayStep: true }));
+setEndgameDiplomacyHook((entity, deityId) => getEndgameDiplomacyBlock(entity, deityId));
+setEndgame4xHook((entity) => {
+  const eg = entity?.apotheosis?.endgame;
+  const sum = getGlobalInfluenceSummary(entity);
+  return {
+    coalitionActive: Boolean(eg?.coalitionActive),
+    totalWarActive: Boolean(eg?.totalWarActive),
+    supremeGod: Boolean(eg?.supremeGod),
+    dominatedCount: Number(sum?.dominatedCounts?.player ?? 0) || 0,
+  };
+});
+setCombatVictoryWaveHook((entity, opts) => applyCombatVictoryGlobalInfluenceWave(entity, opts));

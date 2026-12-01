@@ -18,6 +18,7 @@
 // furniture. It clears at once when the foe dies, because a dead thing
 // has no health to report.
 import { foeTitle } from '../../systems/foeTitle.js'; // FOE-TITLE: what a special foe is called, one home
+import { t } from '../../systems/textManager.js';
 import { bossTraitWords, bossTraitRules, bossWardNow, bossClockS } from '../../systems/bossTraits.js'; // BOSS-TRAITS: the traits a foe carries, their rules, its ward
 
 export const FOE_TARGET_SECONDS = 6;
@@ -144,8 +145,17 @@ export function foeTarget() {
   const share = e.relayHealth ? relayShareOf(e) : null;
   if (e.relayHealth && !(share > 0)) return null;
   const max = e.maxHealth || e.health || 1;
+  let displayName = String(titled(e, e.name ?? e.career?.name ?? _hoverFallback ?? 'Foe'));
+  if (e.apotheosisAvatar) {
+    const invulnUntil = Number(e._avatarInvulnUntilMs) || 0;
+    const now = Date.now();
+    if (now < invulnUntil) {
+      const sec = Math.max(1, Math.ceil((invulnUntil - now) / 1000));
+      displayName += ` ${t('apotheosis.endgame.aegisTag', '[AEGIS {sec}s]', { sec })}`;
+    }
+  }
   return {
-    name: String(titled(e, e.name ?? e.career?.name ?? _hoverFallback ?? 'Foe')), // LOOT7: a champion's trait before its name; ELITE FOES: an elite's word; REVENANT: its own name
+    name: displayName, // LOOT7: a champion's trait before its name; ELITE FOES: an elite's word; REVENANT: its own name
     health: share != null ? share * max : Math.max(0, e.health ?? 0),
     maxHealth: max,
     fade: Math.min(1, _left / 1.5), // the last second and a half
