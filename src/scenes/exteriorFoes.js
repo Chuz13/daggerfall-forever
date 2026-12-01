@@ -1659,9 +1659,30 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         return true;
       }
       if (id === 'spare' || id === 'convert') {
+        const spareNow = Date.now();
         f.yielded = null;
-        f.sparing = { at: Date.now(), apotheosisChampion: true };
+        f.sparing = { at: spareNow, apotheosisChampion: true };
         portals.openMine(at);
+        if (id === 'spare') {
+          const huntId = f.entity.apotheosisEnemyChampion?.id ?? null;
+          for (const m of foes) {
+            if (!m || m === f || m.dead || m.sparing || m.executing) continue;
+            if (!m.entity?.apotheosisHuntAcolyte) continue;
+            if (huntId && m.entity.apotheosisHuntId && m.entity.apotheosisHuntId !== huntId) continue;
+            if (m.ai) {
+              if (isLocalPlayerTarget(m.ai.target) && m.ai.detected) setEnemyAlert(playerEntity, false);
+              m.ai.isHostile = false;
+              m.ai.detected = false;
+              m.ai.target = null;
+              m.ai.velX = 0;
+              m.ai.velZ = 0;
+            }
+            m.swing = null;
+            m.casting = null;
+            m.sparing = { at: spareNow, apotheosisChampion: true };
+            if (m.ai?.feet) portals.openMine([m.ai.feet[0], m.ai.feet[1], m.ai.feet[2]]);
+          }
+        }
         if (res.message) say?.(res.message);
         return true;
       }

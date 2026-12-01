@@ -32,11 +32,14 @@ import {
 } from '../../src/systems/apotheosis/apotheosisCore.js';
 import { setPref } from '../../src/systems/uiPrefs.js';
 import { fateColumn, fateKey } from '../../src/ui/revenant/revenantFateView.js';
+import { createExteriorFoes } from '../../src/scenes/exteriorFoes.js';
+import { SPARING_MS } from '../../src/systems/revenant/revenantFate.js';
 import { snapshotPlayer, restorePlayer } from '../../src/systems/save/save.js';
 import { _resetForTests as resetOfflineHomes } from '../../src/systems/offlineHomes.js';
 
 function makeAscended(portfolio = 'war', { region = 17, faith = 500, nowMinutes = 20000 } = {}) {
   const ent = {
+    isPlayer: true,
     name: 'AurbisAscendant',
     level: 25,
     gender: 'male',
@@ -169,11 +172,14 @@ test('Phase 4.2: Captured Champion Judgment — Execute (trophy + offline relic 
   assert.equal(foeExec.entity.health, 1);
   assert.ok(foeExec.yielded?.apotheosisChampion);
   assert.ok(foeExec.trophy?.name, 'named trophy minted');
+  assert.equal(foeExec.trophy?.isIdentified, true, 'trophy is identified');
   assert.ok(Array.isArray(foeExec.championSpoils) && foeExec.championSpoils.length >= 1, 'offline relic loot rolled');
+  assert.equal(foeExec.championSpoils.every((it) => it.isIdentified === true), true, 'all offline relic spoils drop identified');
 
   // Online mode withholds offline spoils (keeps trophy only)
   const onlineLoot = rollChampionExecutionLoot(god, squad.champion, { isOnline: true, rolls: () => 0.25 });
   assert.ok(onlineLoot.trophy?.name);
+  assert.equal(onlineLoot.trophy?.isIdentified, true);
   assert.equal(onlineLoot.spoils.length, 0);
 
   const infBefore = getRegionInfluence(god, 17).playerShare;
@@ -181,6 +187,7 @@ test('Phase 4.2: Captured Champion Judgment — Execute (trophy + offline relic 
   assert.equal(resExec.ok, true);
   assert.equal(resExec.choice, 'kill');
   assert.ok(resExec.drops.length >= 2, 'drops include trophy + offline relic spoils');
+  assert.equal(resExec.drops.every((it) => it.isIdentified === true), true, 'all dropped execution items are identified');
   assert.equal(god.apotheosis.cult.championsJudged.executed, 1);
   assert.equal(god.apotheosis.pantheon.deities.mehrunes_dagon.championsDefeated, 1);
   assert.ok(getRegionInfluence(god, 17).playerShare > infBefore);
@@ -300,4 +307,94 @@ test('Phase 4.2: Allied God Champion siege spec & Save/Load persistence of Phase
   const st = getChampionHuntStatus(restored, 51234);
   assert.equal(st.lastChampionHuntMinutes, 51234);
   assert.deepEqual(st.judged, { executed: 2, spared: 1, converted: 3 });
+});
+
+test('Phase 4.2: Sparing a Hostile Champion disarms & portal-despawns living Hunt Acolytes', async () => {
+  const god = makeAscended('order', { region: 17, faith: 400, nowMinutes: 60000 });
+  const careers = (() => {
+    const b = new Uint8Array(74);
+    const v = new DataView(b.buffer);
+    b[10] = 0x08;
+    v.setUint16(52, 4, true);
+    for (let i = 0; i < 8; i++) v.setUint16(58 + i * 2, 50, true);
+    const NAME_FIELD = 14;
+    const ENTRY = 18;
+    const out = new Uint8Array(4 + b.length + ENTRY);
+    const dv = new DataView(out.buffer);
+    dv.setInt16(0, 1, true);
+    dv.setUint16(2, 0x0100, true);
+    out.set(b, 4);
+    const name = 'ENEMY002.CFG';
+    for (let i = 0; i < name.length; i++) out[4 + b.length + i] = name.charCodeAt(i);
+    dv.setInt32(4 + b.length + NAME_FIELD, b.length, true);
+    return out;
+  })();
+  const stubTex = {
+    getSize: () => ({ width: 64, height: 100 }),
+    getScale: () => ({ width: 0, height: 0 }),
+    recordCount: 20,
+    getFrameCount: () => 5,
+  };
+  const renderer = {
+    createBillboardBatch: (archive, record, size) => ({ archive, record, size, conceal: undefined, dissolve: undefined, origin: null }),
+    destroyBillboardBatch: () => {},
+    destroyBatch: () => {},
+    textures: new Map(),
+    uploadTexture: () => ({}),
+    uploadEmissionTexture: () => ({}),
+  };
+  const pool = createExteriorFoes({
+    renderer,
+    collider: { raycast: () => Infinity, heightAt: () => 0, raycastHit: () => ({ dist: Infinity, normal: null }), sphereOverlaps: () => false },
+    fetchBytes: async (n) => { if (n === 'MONSTER.BSA') return careers; throw new Error(`no ${n}`); },
+    getTexture: async () => stubTex,
+    uploadRecordFrame: () => {},
+    currentMinute: () => 60000,
+    currentPixelKey: () => '3,12',
+    inLocation: () => false,
+    playerEntity: god,
+    audio: null,
+    onPlayerHurt: () => {},
+    rolls: () => 0.5,
+    rand: () => 0.9,
+    say: () => {},
+    fates: true,
+    dropLoot: () => {},
+    shake: () => {},
+  });
+
+  const squad = buildChampionHuntSquad(god, { godId: 'mehrunes_dagon', encounterScale: 1, rng: () => 0 });
+  const champ = await pool.spawnFoe(2, [0, 0, 0], { feetGiven: true, level: 20 });
+  champ.entity.apotheosisEnemyChampion = { ...squad.champion, regionIndex: 17 };
+
+  const acolyte = await pool.spawnFoe(2, [2, 0, 0], { feetGiven: true, level: 16 });
+  acolyte.entity.apotheosisHuntAcolyte = true;
+  acolyte.entity.apotheosisHuntId = squad.champion.id;
+  acolyte.ai.isHostile = true;
+  acolyte.ai.detected = true;
+  acolyte.ai.target = god;
+
+  const bystander = await pool.spawnFoe(2, [6, 0, 0], { feetGiven: true, level: 10 });
+  bystander.ai.isHostile = true;
+  bystander.ai.target = god;
+
+  assert.equal(pool.forceYieldChampion(champ), true);
+  assert.ok(champ.yielded?.apotheosisChampion);
+  assert.equal(pool.chooseFate(champ, 'spare'), true);
+
+  // Living hunt acolyte is calmed and enters portal sparing state; bystander is untouched
+  assert.ok(champ.sparing?.apotheosisChampion);
+  assert.ok(acolyte.sparing?.apotheosisChampion);
+  assert.equal(acolyte.ai.isHostile, false);
+  assert.equal(acolyte.ai.target, null);
+  assert.equal(bystander.sparing, undefined);
+  assert.equal(bystander.ai.isHostile, true);
+
+  // Advance past SPARING_MS and tick pool.update -> Champion & Acolyte despawn, bystander remains
+  champ.sparing.at = Date.now() - SPARING_MS - 50;
+  acolyte.sparing.at = Date.now() - SPARING_MS - 50;
+  pool.update(0.016, [0, 0, 3], [0, 1.6, 3]);
+  assert.equal(pool.foes.includes(champ), false, 'spared champion despawned');
+  assert.equal(pool.foes.includes(acolyte), false, 'spared hunt acolyte despawned');
+  assert.equal(pool.foes.includes(bystander), true, 'unrelated foe remains');
 });

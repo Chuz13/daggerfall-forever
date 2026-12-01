@@ -503,6 +503,11 @@ export function rollChampionExecutionLoot(
     }
   }
 
+  if (trophy && typeof trophy === 'object') trophy.isIdentified = true;
+  for (const it of spoils) {
+    if (it && typeof it === 'object') it.isIdentified = true;
+  }
+
   return { trophy, spoils };
 }
 
