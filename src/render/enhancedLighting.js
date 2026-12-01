@@ -1369,7 +1369,7 @@ void main() {
   if (uDwFog[0].x > 0.5 && uCausticTime > 0.0 && uSunScale > 0.0 && n.y > 0.05) {
     float subDepth = uDwFog[0].y - vWorldPos.y;
     if (subDepth > 0.05) {
-      float c = waterCausticAt(vWorldPos.xz, uCausticTime, vec2(0.7, 0.7)) * max(n.y, 0.0) * smoothstep(0.05, 0.5, subDepth) * exp(-subDepth * 0.14) * exp(-distance(uCamPos, vWorldPos) * 0.045) * uSunScale * cloudShadowAt(vWorldPos);
+      float c = waterCausticAt(vWorldPos.xz, uCausticTime, vec2(0.7, 0.7)) * max(n.y, 0.0) * smoothstep(0.05, 0.5, subDepth) * exp(-subDepth * 0.14) * exp(-sdDist * 0.045) * uSunScale * cloudShadowAt(vWorldPos);
       lit += tex * uSunColor * (c * 0.75);
     }
   }
