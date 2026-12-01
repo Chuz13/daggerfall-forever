@@ -310,6 +310,90 @@ test('SNOWFALL1 the shader: the snow program is the ground\'s own fragment progr
   for (const u of Object.values(SNOW_UNITS)) assert.ok(u >= 16 && u < 32, `unit ${u}: above the world's 0-15, under WebGL2's 32`);
 });
 
+test('SNOWFALL1 slice contract: every depth-0 local removed from DECODE_FROM..DECODE_TO and read by the tail is declared in snowFragment()', async () => {
+  const { Renderer } = await import('../../src/render/renderer.js');
+  const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+  const depth0Decls = (src) => {
+    const clean = stripComments(src);
+    let brace = 0;
+    let stmt = '';
+    const stmts = [];
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (ch === '{') { brace++; stmt = ''; }
+      else if (ch === '}') { brace = Math.max(0, brace - 1); stmt = ''; }
+      else if (brace === 0) {
+        if (ch === ';') {
+          if (stmt.trim()) stmts.push(stmt.trim());
+          stmt = '';
+        } else {
+          stmt += ch;
+        }
+      }
+    }
+    const declRe = /^(?:(?:highp|mediump|lowp)\s+)?(?:float|int|uint|bool|vec[234]|ivec[234]|uvec[234]|bvec[234]|mat[234])\s+([\s\S]+)$/;
+    const names = new Set();
+    for (const s of stmts) {
+      const m = s.match(declRe);
+      if (!m) continue;
+      let paren = 0;
+      let part = '';
+      for (const ch of m[1]) {
+        if (ch === '(') paren++;
+        else if (ch === ')') paren = Math.max(0, paren - 1);
+        if (ch === ',' && paren === 0) {
+          const id = part.match(/^\s*([A-Za-z_]\w*)/)?.[1];
+          if (id) names.add(id);
+          part = '';
+        } else {
+          part += ch;
+        }
+      }
+      const id = part.match(/^\s*([A-Za-z_]\w*)/)?.[1];
+      if (id) names.add(id);
+    }
+    return names;
+  };
+
+  const sources = [];
+  const gl = new Proxy({}, { get(_, k) {
+    if (k === 'getProgramParameter' || k === 'getShaderParameter') return () => true;
+    if (k === 'getUniformLocation') return (_p, nm) => nm;
+    if (k === 'shaderSource') return (_s, src) => sources.push(src);
+    if (typeof k === 'string' && k.startsWith('create')) return () => ({});
+    if (k === 'getParameter') return () => new Float32Array(4);
+    if (typeof k === 'string' && k.toUpperCase() === k) return 1;
+    return () => {};
+  } });
+  void new Renderer({ getContext: () => gl, clientWidth: 320, clientHeight: 200, width: 320, height: 200 });
+  const classic = sources.find((s) => s.includes('uniform usampler2D uTilemap;') && !s.includes('elDecode('));
+  assert.ok(classic, 'the classic terrain program');
+
+  const DECODE_FROM = '  vec2 unwrapped = vLocalXZ / uTileSize;\n';
+  const DECODE_TO = '  vec3 n = normalize(vNormal);\n';
+  for (const [name, fs] of [['classic', classic], ['enhanced', EL_LANE.terrainFs], ['classic shadows', classicShadowLane().terrainFs]]) {
+    const from = fs.indexOf(DECODE_FROM);
+    const to = fs.indexOf(DECODE_TO);
+    const snow = snowTerrainFs(fs);
+    const removed = fs.slice(from, to);
+    const tail = stripComments(fs.slice(to));
+    const mainOpen = snow.indexOf('void main() {');
+    const snowPrefix = snow.slice(mainOpen + 'void main() {'.length, snow.indexOf(DECODE_TO));
+    const snowDecls = depth0Decls(snowPrefix);
+    for (const v of depth0Decls(removed)) {
+      if (new RegExp(`(?<!\\.)\\b${v}\\b`).test(tail)) {
+        assert.ok(snowDecls.has(v), `${name}: tail reads "${v}" removed from DECODE_FROM..DECODE_TO, so snowFragment() must declare it`);
+      }
+    }
+    if (name === 'enhanced') {
+      const afterLastDiscard = snowPrefix.slice(snowPrefix.lastIndexOf('discard;'));
+      const postDiscardDecls = depth0Decls(afterLastDiscard);
+      assert.ok(postDiscardDecls.has('sdDist'), 'enhanced: sdDist declared after last discard');
+      assert.ok(postDiscardDecls.has('wetV'), 'enhanced: wetV declared after last discard');
+    }
+  }
+});
+
 const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
 test('SNOWFALL1 the hosts: world.js and exterior.js build the one runtime on their lane over the ground they draw, tick it indoors (the surfaces hidden, the snowpack by the event clock) and outdoors (the walkers and the bodies handed), draw it with the opaque world before the ground under it (AUDIT ENVIRONS G7: the ground\'s fragments under the snow rejected before they shade) - a later boot\'s host letting the last one\'s surfaces go; world.js tells it each pixel published, carries it across the floating origin and culls its blanket\'s tiles to the frustum; the interiors and the dungeons build none (THE FOUR HOSTS: their frames are the hosts\' indoor branch) (mutants: a host unwired; the draw after the ground; the promote dropped)', () => {
   for (const host of ['src/scenes/world.js', 'src/scenes/exterior.js']) {
