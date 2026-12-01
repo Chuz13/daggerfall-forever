@@ -72,6 +72,7 @@ import { t } from '../../systems/textManager.js';
 import { getRoadBlessingInfo } from '../../systems/apotheosis/apotheosisStage33.js';
 import { buildRoadIntelHudChip } from '../../systems/living/travelDirector.js';
 import { getSanctumCommunionInfo } from '../../systems/apotheosis/apotheosisCult.js';
+import { getApotheosisApostasyInfo } from '../../systems/apotheosis/apotheosisStage2.js';
 import { hudRenown } from '../hud/hudRenown.js';   // RENOWN4: my own Renown, under the vitals
 import { survivalHudChips } from '../../systems/survival/status.js';   // SURV5: the needs (UI3: tiles in the status widget)
 import { statusTiles, afflictionRows, statusGlyphSrc, statRoom, statSide, statPlace, statOverflow, STAT_TILE, STAT_GAP, STAT_METRICS, STAT_SHORT_QUERY, STAT_MIDDLE_CLEAR } from '../hud/hudStatus.js';   // UI3: the status widget
@@ -1558,6 +1559,25 @@ function drawStatus(vitals, opts, live = null) {
         say: t('apotheosis.communion.hudTip', '+{pct}% Faith gain & Mythic Decay Shield for the next day ({left} left).', {
           pct: cb.bonusPct,
           left: foot,
+        }),
+      },
+    }));
+  }
+  const apInfo = getApotheosisApostasyInfo(vitals);
+  if (apInfo) {
+    all.unshift(...statusTiles({
+      blessing: {
+        key: 'apotheosis_apostasy',
+        kind: 'debuff',
+        glyph: 'rules',
+        active: true,
+        name: t('apotheosis.apostasy.hudName', 'Apostasy'),
+        foot: `${apInfo.stacks}/${apInfo.maxStacks}`,
+        blink: apInfo.stacks >= apInfo.maxStacks,
+        say: t('apotheosis.apostasy.hudTip', 'Apostasy ({stacks}/{max}): -{pct}% Faith gain from betraying your Portfolio in public. Commune at your Altar to cleanse.', {
+          stacks: apInfo.stacks,
+          max: apInfo.maxStacks,
+          pct: apInfo.faithPenaltyPct,
         }),
       },
     }));

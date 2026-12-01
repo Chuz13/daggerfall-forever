@@ -438,6 +438,7 @@ import {
   apotheosisChampionParty,
   applyApotheosisChampionStrength,
   setApotheosisChampionExpiredHook,
+  tickChampionSupportAuras,
   getActiveWarForRegion,
   shouldInterruptFastTravelForWar,
 } from '../systems/apotheosis/apotheosisCore.js';
@@ -7296,6 +7297,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     // declared below this call, so the arrow defers the read to call
     // time, which is what makes it live in the first place.
     regionIndex: () => _questRegionIndex(),
+    nowMinutes: () => Math.floor(playerTicker.ownMinutes),
     nameBank: () => provinceBankHere(),   // TESA3: past the Bay the province's people
     onCrime: () => _crimeResponse(),   // G1: late-bound - the guards mount below
     // QP1: GetBuildingList's questor half lands in the pool. Late-bound
@@ -11913,6 +11915,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       if (f?.ai && !f.dead) f.ai.makeHostileToPlayer?.(undefined, [player.pos[0], player.pos[1], player.pos[2]]);
     }, (e) => console.warn('[companions] a betrayer would not stand', e?.message ?? e));
   }
+  let _champAuraLastMs = 0;
   /** REVENANT-COMPANION: the sworn's layer's frame, in every mode beside the crew's - never the naval arc's to stop. */
   function revenantAshoreTick() {
     if (gamePaused()) return;   // the sworn wait out a window too (AUDIT CC-A10's law: no knock, no stand, no catch-up under one)
@@ -11920,6 +11923,18 @@ export async function bootWorld(canvas, renderer, params, status) {
     try { revenantAshore.frame(); } catch (e) { console.warn('[companions] the sworn', e?.message ?? e); }
     try { undeadAshore.frame(); } catch (e) { console.warn('[undead] minions', e?.message ?? e); }
     try { championAshore.frame(); } catch (e) { console.warn('[champions] divine', e?.message ?? e); }
+    if (playerSpawned && apotheosisChampionParty.party.length > 0) {
+      const nowAuraMs = performance.now();
+      if (nowAuraMs - _champAuraLastMs >= 2000) {
+        _champAuraLastMs = nowAuraMs;
+        try {
+          const auraRes = tickChampionSupportAuras(championAshore.bodies(), playerEntity, {
+            playerPos: walkMode ? player.pos : cam.pos,
+          });
+          if (auraRes.playerHealed > 0 || auraRes.playerMagickaRestored > 0) surfacePlayer();
+        } catch (e) { console.warn('[champions] aura', e?.message ?? e); }
+      }
+    }
     while (_revenantDepartures.length) {   // COMPANION-ROSTER: its parting words, as it goes
       const d = _revenantDepartures.shift();
       const body = d.items ? `It hands you back its pack (${d.items === 1 ? 'one item' : `${d.items} items`}).` : null;
@@ -12261,7 +12276,8 @@ export async function bootWorld(canvas, renderer, params, status) {
     currentMinute: () => Math.floor(playerTicker.ownMinutes),
     currentPixelKey: () => `${playerTravelPixel().x},${playerTravelPixel().y}`,   // TrackLooseObject's stamp
     playerSinks: playerTicker.sinks,   // AUDIT 24 (wave 30): OnMonsterHit's fatigue rider drains through the host's one set of doors
-    regionIndex: () => _questRegionIndex(),   // DISC10-D V3: PlayerGPS.CurrentRegionIndex, for the vampire's bite
+    regionIndex: () => _questRegionIndex(),
+    nowMinutes: () => Math.floor(playerTicker.ownMinutes),   // DISC10-D V3: PlayerGPS.CurrentRegionIndex, for the vampire's bite
     makeAreaHostile: _makeEnemiesHostile,   // ROAD-B: DaggerfallEntityBehaviour.cs:255-258
     waterLevelY: () => dwPlayer?.waterLevelY ?? null,   // DW-E4: blockWaterLevel as the deep's swim driver leaves it - every aquatic foe's WaterMove reads it
     say: (l) => townTalk.say(l),
@@ -12862,6 +12878,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     guardPool: () => _guardPool(),
     playerFeet: () => [...(walkMode && playerSpawned ? player.pos : cam.pos)],
     regionIndex: () => _questRegionIndex(),
+    nowMinutes: () => Math.floor(playerTicker.ownMinutes),
     regionName: (r) => REGION_NAMES[r] ?? 'this region',
     ownNow: () => ownMinutes(), worldNow: () => trustedWorldMinutes(),   // AUDIT REP F2: a banishment's term on the relay's calendar, never a machine clock's
     crimeResponse: () => _crimeResponse(),
@@ -33968,7 +33985,8 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       currentLocation: () => _musicLoc,
       onHUD: () => !gamePaused(),
       gameMinutes: () => Math.floor(skyMinutes()),   // ToClassicDaggerfallTime (:569); TIME1: the sky's date
-      regionIndex: () => _questRegionIndex(),   // PlayerGPS.CurrentRegionIndex (:570)
+      regionIndex: () => _questRegionIndex(),
+    nowMinutes: () => Math.floor(playerTicker.ownMinutes),   // PlayerGPS.CurrentRegionIndex (:570)
       // SetTextTokens(int) with ClickAnywhereToClose (:574-575) - the
       // host's own TEXT.RSC parchment door, the one the quest boxes use.
       // ENH-NOTICE3: the rows are AUDIT 64 F10's own (this host's

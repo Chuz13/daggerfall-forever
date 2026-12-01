@@ -176,11 +176,14 @@ test('Phase 4.0: Personal Altar Communion & 125F (50% off) Portfolio Switch', ()
   assert.equal(comAgain.ok, false);
   assert.equal(comAgain.alreadyUsed, true);
 
-  // +15% Faith gain bonus while Sanctum Communion is active
+  // +15% Faith gain bonus while Sanctum Communion is active (with 1 remaining Apostasy stack: 100 * 1.15 * 0.9 = 103)
   const beforeF = god.apotheosis.faith;
+  const gainedWithApostasy = addApotheosisFaith(god, 100, { nowMinutes: nowMin + 120 });
+  assert.equal(gainedWithApostasy.added, 103);
+  god.apotheosis.apostasyCount = 0;
   const gained = addApotheosisFaith(god, 100, { nowMinutes: nowMin + 120 });
   assert.equal(gained.added, 115);
-  assert.equal(god.apotheosis.faith, beforeF + 115);
+  assert.equal(god.apotheosis.faith, beforeF + 103 + 115);
 
   // Altar Portfolio switch costs 125 Faith (50% off 250) after 30d cooldown
   const swTime = nowMin + 31 * 1440;

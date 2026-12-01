@@ -22,6 +22,7 @@ import { combatVoicesEnabled, ATTACK_VOICE_CHANCE, PAIN_VOICE_CHANCE, combatVoic
 import { RACES } from '../systems/races.js';   // C2-slice: the player grunt's race
 import { assignEnemyStartingEquipment, equipmentVariantFor, equipmentItems } from '../combat/enemyEquipment.js';   // RRI2: EnemyEntity.AssignEnemyEquipment, the delegate
 import { rollEnemyWeaponPoison } from '../systems/poisons.js';
+import { applyChampionOnHitAura } from '../systems/apotheosis/apotheosisStage2.js';
 import { EQUIP_SLOTS, equipTableOf, getEquipSlot } from '../systems/equip.js';
 import { generateItems, addEnemyLootExtras, enemyLootTableKey, createRandomWeapon, createRandomArmor } from '../systems/loot/loot.js';   // RF2: the spawn chain's DFU half, in its one home; RRI2: MobLootKeys; LOOT7: a champion's minted piece
 import { isAmmunition } from '../systems/item/itemTemplates.js';   // LOOT7: a champion's minted piece is never ammunition
@@ -724,6 +725,9 @@ export function applyDamageToNonPlayer(attacker, target, {
   // enchantment door is the caller's (it owns the item seam); the
   // health write is the pool's own damageFoe, so death runs whole.
   dealDamage?.(target, damage);
+  if (damage > 0 && attacker.entity?.divineChampion) {
+    applyChampionOnHitAura(attacker, target, damage, { onInflictPoison, rolls });
+  }
   // :389-391 - and the struck foe turns on whoever hit it (unless friendly/campmates).
   const sCamp = tEnt?.campId ?? target?.campId;
   const aCamp = aEnt?.campId ?? attacker?.campId;

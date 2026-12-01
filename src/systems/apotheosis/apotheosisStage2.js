@@ -14,12 +14,20 @@ import {
 } from '../item/itemTemplates.js';
 import { REGION_FLAGS } from '../region/regionConditions.js';
 import { assignModBundle } from '../effects.js';
+import { inflictPoison, POISONS } from '../poisons.js';
 import { registerSpellLandedListener } from '../spell/spellPower.js';
 import {
   APOTHEOSIS_CHAMPION_DURATION_MINUTES,
   APOTHEOSIS_FAITH_BASE_MAX,
   APOTHEOSIS_INITIAL_FAITH,
   APOTHEOSIS_MYTHIC_DECAY_FLAT,
+  APOTHEOSIS_MAX_APOSTASY,
+  APOTHEOSIS_APOSTASY_FAITH_PENALTY_PCT,
+  APOTHEOSIS_WITNESS_ALIGNED_INFLUENCE,
+  APOTHEOSIS_WITNESS_ALIGNED_CROWD_INFLUENCE,
+  APOTHEOSIS_WITNESS_OPPOSED_INFLUENCE,
+  APOTHEOSIS_WITNESS_OPPOSED_CROWD_INFLUENCE,
+  APOTHEOSIS_CHAMPION_AURA_RANGE,
   APOTHEOSIS_PORTFOLIO_SWITCH_COST,
   APOTHEOSIS_REBIRTH_FAITH_COST,
   CHAMPION_HEALTH,
@@ -522,6 +530,10 @@ export function addApotheosisFaith(entity, amount, {
     if (refMin != null && cb && typeof cb === 'object' && Number(cb.expiresAtMinutes) > refMin) {
       gainMult *= 1 + ((Number(cb.bonusPct) || 15) / 100);
     }
+    const apostasyStacks = Math.max(0, Math.min(APOTHEOSIS_MAX_APOSTASY, Math.trunc(Number(apo.apostasyCount) || 0)));
+    if (apostasyStacks > 0) {
+      gainMult *= Math.max(0.5, 1 - (apostasyStacks * APOTHEOSIS_APOSTASY_FAITH_PENALTY_PCT) / 100);
+    }
   }
   const delta = rawDelta > 0 ? Math.max(1, Math.round(rawDelta * gainMult)) : 0;
   const before = apo.faith;
@@ -618,6 +630,197 @@ let _alliedChampionBonusHook = null;
 /** Registers Pantheon Allied Deity champion reinforcement hook without circular imports. */
 export function setAlliedChampionBonusHook(fn) {
   _alliedChampionBonusHook = typeof fn === 'function' ? fn : null;
+}
+
+let _miracleInfluenceHook = null;
+
+/** Registers Stage 3 regional influence shift hook for public Aurbis miracles without circular imports. */
+export function setMiracleInfluenceHook(fn) {
+  _miracleInfluenceHook = typeof fn === 'function' ? fn : null;
+}
+
+/** Returns active Apostasy penalty details or `null` if the god has 0 stacks. */
+export function getApotheosisApostasyInfo(entity) {
+  const raw = Math.trunc(Number(entity?.apotheosis?.apostasyCount) || 0);
+  const stacks = Math.max(0, Math.min(APOTHEOSIS_MAX_APOSTASY, raw));
+  if (stacks <= 0) return null;
+  return {
+    stacks,
+    maxStacks: APOTHEOSIS_MAX_APOSTASY,
+    faithPenaltyPct: stacks * APOTHEOSIS_APOSTASY_FAITH_PENALTY_PCT,
+    preachPenaltyPct: stacks * 8,
+  };
+}
+
+/** Cleanses `count` (or all if `Infinity`) Apostasy stacks from `entity`. */
+export function clearApotheosisApostasy(entity, count = 1) {
+  if (!entity?.apotheosis) return 0;
+  const cur = Math.max(0, Math.trunc(Number(entity.apotheosis.apostasyCount) || 0));
+  if (count === Infinity || Number(count) >= cur) {
+    entity.apotheosis.apostasyCount = 0;
+    return 0;
+  }
+  const n = Math.max(0, Math.trunc(Number(count) || 0));
+  entity.apotheosis.apostasyCount = Math.max(0, cur - n);
+  return entity.apotheosis.apostasyCount;
+}
+
+/** Unique combat/support auras granted by each Divine Portfolio to its summoned Champions. */
+export const APOTHEOSIS_CHAMPION_AURAS = Object.freeze({
+  war: Object.freeze({
+    id: 'war',
+    label: () => t('apotheosis.aura.war', 'Bloodlust Vampirism (25% lifesteal on hit)'),
+    lifestealPct: 0.25,
+  }),
+  magic: Object.freeze({
+    id: 'magic',
+    label: () => t('apotheosis.aura.magic', 'Aetherial Font (restores Magicka to you & Champion)'),
+    manaRegenPct: 0.03,
+    minMana: 4,
+    capManaPct: 0.10,
+  }),
+  shadows: Object.freeze({
+    id: 'shadows',
+    label: () => t('apotheosis.aura.shadows', 'Venomous Blades (poisons struck foes)'),
+    poisonChance: 0.50,
+    poisonType: POISONS.Nux_Vomica,
+  }),
+  order: Object.freeze({
+    id: 'order',
+    label: () => t('apotheosis.aura.order', 'Sanctuary Mending (heals you & nearby allies)'),
+    healPct: 0.025,
+    allyHealPct: 0.03,
+    minHeal: 5,
+    capHealPct: 0.08,
+  }),
+});
+
+/** Returns the aura descriptor for a given Portfolio (`war` fallback). */
+export function getChampionAuraInfo(portfolio) {
+  return APOTHEOSIS_CHAMPION_AURAS[portfolio] ?? APOTHEOSIS_CHAMPION_AURAS.war;
+}
+
+/** Applies War lifesteal or Shadows poison on a Divine Champion's landed hit. */
+export function applyChampionOnHitAura(attacker, target, damage, {
+  onInflictPoison = null,
+  currentMinute = 0,
+  rolls = Math.random,
+} = {}) {
+  if (!(damage > 0) || !attacker?.entity?.divineChampion) return null;
+  const aEnt = attacker.entity;
+  const portfolio = aEnt.apotheosisPortfolio || aEnt.apotheosisAuraId || null;
+  if (portfolio === 'war') {
+    const maxHp = Math.max(1, Number(aEnt.maxHealth) || Number(aEnt.health) || 1);
+    const curHp = Math.max(0, Number(aEnt.health) || 0);
+    if (curHp <= 0 || curHp >= maxHp) return { aura: 'war', healed: 0 };
+    const heal = Math.max(2, Math.round(damage * 0.25));
+    const nextHp = Math.min(maxHp, curHp + heal);
+    aEnt.health = nextHp;
+    return { aura: 'war', healed: nextHp - curHp };
+  }
+  if (portfolio === 'shadows') {
+    if (target?.entity && rolls() < 0.5) {
+      if (typeof onInflictPoison === 'function') {
+        onInflictPoison(aEnt, target.entity, POISONS.Nux_Vomica);
+      } else {
+        inflictPoison(target.entity, POISONS.Nux_Vomica, true, { rolls, currentMinute });
+      }
+      return { aura: 'shadows', poisoned: true, poisonType: POISONS.Nux_Vomica };
+    }
+    return { aura: 'shadows', poisoned: false };
+  }
+  return null;
+}
+
+/**
+ * Periodic (every ~2s) support aura tick for Magic (Magicka regen) & Order (HP heal)
+ * Divine Champions near the player or injured allied Champions. Zero per-frame allocations.
+ */
+export function tickChampionSupportAuras(championBodies, playerEntity, {
+  playerPos = null,
+  range = APOTHEOSIS_CHAMPION_AURA_RANGE,
+} = {}) {
+  const out = { playerHealed: 0, playerMagickaRestored: 0, alliesHealed: 0, championMagickaRestored: 0 };
+  if (!Array.isArray(championBodies) || championBodies.length === 0) return out;
+  const rangeSq = range * range;
+  let nearMagic = 0;
+  let nearOrder = 0;
+
+  for (let i = 0; i < championBodies.length; i++) {
+    const rec = championBodies[i];
+    const ent = rec?.entity;
+    if (!rec || rec.dead || !ent || !(ent.health > 0) || !ent.divineChampion) continue;
+    const pId = ent.apotheosisPortfolio || ent.apotheosisAuraId;
+    if (pId !== 'magic' && pId !== 'order') continue;
+
+    let inPlayerRange = true;
+    const cPos = rec.ai?.feet ?? rec.pos ?? null;
+    if (playerPos && cPos) {
+      const dx = cPos[0] - playerPos[0];
+      const dz = cPos[2] - playerPos[2];
+      inPlayerRange = (dx * dx + dz * dz) <= rangeSq;
+    }
+
+    if (pId === 'magic') {
+      const cMaxMp = Number(ent.maxMagicka) || 0;
+      const cCurMp = Number(ent.magicka) || 0;
+      if (cMaxMp > 0 && cCurMp < cMaxMp) {
+        const addC = Math.min(6, cMaxMp - cCurMp);
+        ent.magicka = cCurMp + addC;
+        out.championMagickaRestored += addC;
+      }
+      if (inPlayerRange) nearMagic++;
+    } else if (pId === 'order') {
+      if (inPlayerRange) nearOrder++;
+      for (let j = 0; j < championBodies.length; j++) {
+        const ally = championBodies[j];
+        const aEnt = ally?.entity;
+        if (!ally || ally.dead || !aEnt || !(aEnt.health > 0) || !(aEnt.maxHealth > 0)) continue;
+        if (aEnt.health >= aEnt.maxHealth) continue;
+        if (cPos && (ally.ai?.feet || ally.pos)) {
+          const aPos = ally.ai?.feet ?? ally.pos;
+          const dx = aPos[0] - cPos[0];
+          const dz = aPos[2] - cPos[2];
+          if ((dx * dx + dz * dz) > rangeSq) continue;
+        }
+        const healAmt = Math.max(5, Math.round(aEnt.maxHealth * 0.03));
+        const nextHp = Math.min(aEnt.maxHealth, aEnt.health + healAmt);
+        if (nextHp > aEnt.health) {
+          out.alliesHealed += nextHp - aEnt.health;
+          aEnt.health = nextHp;
+        }
+      }
+    }
+  }
+
+  if (nearMagic > 0 && playerEntity) {
+    const pMaxMp = Number(playerEntity.maxMagicka) || 0;
+    const pCurMp = Number(playerEntity.magicka) || 0;
+    if (pMaxMp > 0 && pCurMp < pMaxMp) {
+      const pct = Math.min(0.10, 0.03 * nearMagic);
+      const regen = Math.max(4, Math.round(pMaxMp * pct));
+      const addP = Math.min(regen, pMaxMp - pCurMp);
+      playerEntity.magicka = pCurMp + addP;
+      out.playerMagickaRestored = addP;
+    }
+  }
+
+  if (nearOrder > 0 && playerEntity && (playerEntity.health > 0)) {
+    const pMaxHp = Number(playerEntity.maxHealth) || 0;
+    const pCurHp = Number(playerEntity.health) || 0;
+    if (pMaxHp > 0 && pCurHp < pMaxHp) {
+      const pct = Math.min(0.08, 0.025 * nearOrder);
+      const heal = Math.max(5, Math.round(pMaxHp * pct));
+      const addHp = Math.min(heal, pMaxHp - pCurHp);
+      playerEntity.health = pCurHp + addHp;
+      if (typeof playerEntity.currentHealth === 'number') {
+        playerEntity.currentHealth = playerEntity.health;
+      }
+      out.playerHealed = addHp;
+    }
+  }
+
+  return out;
 }
 
 /** Returns Divine Aegis shield HP (`Level × 50`) scaled from entity level. */
@@ -717,6 +920,9 @@ export function applyApotheosisChampionStrength(entity, champRecord, { fresh = t
   entity.damageScale = dmgMult;
   entity.divineChampion = true;
   entity.noInstakill = true;
+  const auraPortfolio = APOTHEOSIS_CHAMPION_AURAS[champRecord.portfolio] ? champRecord.portfolio : 'war';
+  entity.apotheosisPortfolio = auraPortfolio;
+  entity.apotheosisAuraId = auraPortfolio;
   entity.team = 'PlayerAlly';
   entity.mobileTeam = 'PlayerAlly';
   entity.name = champRecord.title || champRecord.name;
@@ -1494,22 +1700,38 @@ export function classifyMiraclePortfolioAlignment(portfolio, cmd, args = []) {
   return 'neutral';
 }
 
-/** Computes signed Faith delta from nearby NPC witnesses (`> 0` bonus capped daily, `< 0` penalty). */
-export function evaluateMiracleWitnessReaction(entity, cmd, args = [], { witnessCount = 0, nowMinutes = null, apply = false } = {}) {
+/** Computes signed Faith delta, regional Influence shift, and Apostasy from nearby NPC witnesses. */
+export function evaluateMiracleWitnessReaction(entity, cmd, args = [], {
+  witnessCount = 0,
+  nowMinutes = null,
+  apply = false,
+  regionIndex = null,
+} = {}) {
   const apo = normalizeStage2Fields(entity);
-  if (!apo || !apo.portfolio) return { delta: 0, alignment: 'neutral', capped: false };
+  if (!apo || !apo.portfolio) {
+    return { delta: 0, alignment: 'neutral', capped: false, influenceDelta: 0, apostasyAdded: 0, apostasyCount: apo?.apostasyCount || 0 };
+  }
   const witnesses = Math.max(0, Math.trunc(Number(witnessCount) || 0));
-  if (witnesses <= 0) return { delta: 0, alignment: 'neutral', capped: false };
+  if (witnesses <= 0) {
+    return { delta: 0, alignment: 'neutral', capped: false, influenceDelta: 0, apostasyAdded: 0, apostasyCount: apo.apostasyCount || 0 };
+  }
 
   const alignment = classifyMiraclePortfolioAlignment(apo.portfolio, cmd, args);
-  if (alignment === 'neutral') return { delta: 0, alignment: 'neutral', capped: false };
+  if (alignment === 'neutral') {
+    return { delta: 0, alignment: 'neutral', capped: false, influenceDelta: 0, apostasyAdded: 0, apostasyCount: apo.apostasyCount || 0 };
+  }
 
+  const resolvedRegion = Number.isInteger(regionIndex)
+    ? regionIndex
+    : (Number.isInteger(entity?.currentRegionIndex) ? entity.currentRegionIndex : 17);
   const day = dayIndexFromMinutes(nowMinutes ?? entity?._lastWorldMinutes ?? 0);
+
   if (alignment === 'aligned') {
     const usedToday = apo.witnessMiracleDay === day ? apo.witnessMiracleCount : 0;
     if (usedToday >= MAX_WITNESS_BONUS_PER_DAY) {
-      return { delta: 0, alignment: 'aligned', capped: true };
+      return { delta: 0, alignment: 'aligned', capped: true, influenceDelta: 0, apostasyAdded: 0, apostasyCount: apo.apostasyCount || 0 };
     }
+    const infGain = witnesses >= 5 ? APOTHEOSIS_WITNESS_ALIGNED_CROWD_INFLUENCE : APOTHEOSIS_WITNESS_ALIGNED_INFLUENCE;
     if (apply) {
       if (apo.witnessMiracleDay !== day) {
         apo.witnessMiracleDay = day;
@@ -1520,18 +1742,63 @@ export function evaluateMiracleWitnessReaction(entity, cmd, args = [], { witness
         reason: 'witness_aligned',
         nowMinutes,
       });
-      return { delta: res.added, alignment: 'aligned', capped: false };
+      _miracleInfluenceHook?.(entity, resolvedRegion, infGain, {
+        alignment: 'aligned',
+        cmd,
+        witnesses,
+        nowMinutes,
+      });
+      return {
+        delta: res.added,
+        alignment: 'aligned',
+        capped: false,
+        influenceDelta: infGain,
+        apostasyAdded: 0,
+        apostasyCount: apo.apostasyCount || 0,
+      };
     }
-    return { delta: WITNESS_ALIGNED_BONUS, alignment: 'aligned', capped: false };
+    return {
+      delta: WITNESS_ALIGNED_BONUS,
+      alignment: 'aligned',
+      capped: false,
+      influenceDelta: infGain,
+      apostasyAdded: 0,
+      apostasyCount: apo.apostasyCount || 0,
+    };
   }
 
-  // Opposed miracle in public
+  // Opposed miracle in public: Faith loss, regional Influence drop, and +1 Apostasy stack.
+  const infLoss = witnesses >= 5 ? APOTHEOSIS_WITNESS_OPPOSED_CROWD_INFLUENCE : APOTHEOSIS_WITNESS_OPPOSED_INFLUENCE;
   if (apply) {
     const before = apo.faith;
     apo.faith = Math.max(0, before - WITNESS_OPPOSED_PENALTY);
-    return { delta: apo.faith - before, alignment: 'opposed', capped: false };
+    const prevApo = Math.max(0, Math.trunc(Number(apo.apostasyCount) || 0));
+    apo.apostasyCount = Math.min(APOTHEOSIS_MAX_APOSTASY, prevApo + 1);
+    _miracleInfluenceHook?.(entity, resolvedRegion, infLoss, {
+      alignment: 'opposed',
+      cmd,
+      witnesses,
+      nowMinutes,
+      apostasyCount: apo.apostasyCount,
+    });
+    return {
+      delta: apo.faith - before,
+      alignment: 'opposed',
+      capped: false,
+      influenceDelta: infLoss,
+      apostasyAdded: apo.apostasyCount > prevApo ? 1 : 0,
+      apostasyCount: apo.apostasyCount,
+    };
   }
-  return { delta: -WITNESS_OPPOSED_PENALTY, alignment: 'opposed', capped: false };
+  const previewApo = Math.min(APOTHEOSIS_MAX_APOSTASY, Math.max(0, Math.trunc(Number(apo.apostasyCount) || 0)) + 1);
+  return {
+    delta: -WITNESS_OPPOSED_PENALTY,
+    alignment: 'opposed',
+    capped: false,
+    influenceDelta: infLoss,
+    apostasyAdded: 1,
+    apostasyCount: previewApo,
+  };
 }
 
 /**
@@ -1853,7 +2120,7 @@ export function evaluateAurbisCommand(rawLine, entity, { witnessCount = 0 } = {}
 
   const preview = faithCost > 0
     ? evaluateMiracleWitnessReaction(entity, cmd, args, { witnessCount, apply: false })
-    : { delta: 0, alignment: 'neutral', capped: false };
+    : { delta: 0, alignment: 'neutral', capped: false, influenceDelta: 0 };
 
   return {
     allowed: true,
@@ -1863,6 +2130,7 @@ export function evaluateAurbisCommand(rawLine, entity, { witnessCount = 0 } = {}
     faithCost,
     regionCostMult,
     witnessDelta: preview.delta,
+    witnessInfluenceDelta: preview.influenceDelta ?? 0,
     alignment: preview.alignment,
     witnessCapped: preview.capped,
     reason: null,
@@ -1926,6 +2194,8 @@ export async function executeAurbisCommand(rawLine, entity, {
     }
     let committed = false;
     let portalWitnessDelta = 0;
+    let portalInfluenceDelta = 0;
+    const portalReg = sceneCtx?.getRegionIndex?.() ?? entity?.currentRegionIndex ?? 17;
     const opened = portalOpener({
       cost: evaluation.faithCost,
       onPickSpend: () => {
@@ -1937,10 +2207,12 @@ export async function executeAurbisCommand(rawLine, entity, {
             witnessCount: resolvedWitnesses,
             nowMinutes: effectiveNow,
             apply: true,
+            regionIndex: portalReg,
           });
           portalWitnessDelta = wRes.delta;
+          portalInfluenceDelta = wRes.influenceDelta ?? 0;
         }
-        return { ok: true, faithRemaining: apo.faith, witnessDelta: portalWitnessDelta };
+        return { ok: true, faithRemaining: apo.faith, witnessDelta: portalWitnessDelta, witnessInfluenceDelta: portalInfluenceDelta };
       },
     });
     if (opened === false) {
@@ -1957,6 +2229,8 @@ export async function executeAurbisCommand(rawLine, entity, {
       args: evaluation.args,
       faithSpent: committed ? evaluation.faithCost : 0,
       witnessDelta: portalWitnessDelta,
+      witnessInfluenceDelta: portalInfluenceDelta,
+      apostasyCount: apo.apostasyCount || 0,
       newFaith: apo.faith,
       faithMax: getFaithMax(apo),
       output: committed
@@ -2004,14 +2278,17 @@ export async function executeAurbisCommand(rawLine, entity, {
 
   let witnessDelta = 0;
   let witnessAlignment = 'neutral';
+  let witnessInfluenceDelta = 0;
   if (evaluation.faithCost > 0 && resolvedWitnesses > 0) {
     const wRes = evaluateMiracleWitnessReaction(entity, evaluation.cmd, evaluation.args, {
       witnessCount: resolvedWitnesses,
       nowMinutes: effectiveNow,
       apply: true,
+      regionIndex: sceneCtx?.getRegionIndex?.() ?? entity?.currentRegionIndex ?? 17,
     });
     witnessDelta = wRes.delta;
     witnessAlignment = wRes.alignment;
+    witnessInfluenceDelta = wRes.influenceDelta ?? 0;
   }
 
   let orderBonus = 0;
@@ -2038,6 +2315,8 @@ export async function executeAurbisCommand(rawLine, entity, {
     witnessCount: resolvedWitnesses,
     witnessDelta,
     witnessAlignment,
+    witnessInfluenceDelta,
+    apostasyCount: apo.apostasyCount || 0,
     orderBonus,
     newFaith: apo.faith,
     faithMax: getFaithMax(apo),

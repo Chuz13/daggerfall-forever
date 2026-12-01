@@ -61,7 +61,8 @@ import { tooFarAwayText } from '../player/activate.js';
 import { startMobileTalk, expandMacros, expandAnswerRecord, oathTextId, honorificOf, raceDisplayName } from '../systems/talk/talkSession.js';
 import { REGION_RACES } from '../formats/mapsFile.js';
 import { REGION_PEOPLE } from '../formats/mapsTables.js';   // WW-R: each region's people, a province's its own
-import { getLocalizedLocationName, getLocalizedRegionName } from '../systems/textManager.js'; import { shownFactionNames, generateBuildingName } from '../world/buildingNames.js';   // L10N3e: the place names shown, and the faction names a guild hall and a temple show; IC-PROPS: a building of another town named by its own
+import { getLocalizedLocationName, getLocalizedRegionName, t } from '../systems/textManager.js'; import { shownFactionNames, generateBuildingName } from '../world/buildingNames.js';   // L10N3e: the place names shown, and the faction names a guild hall and a temple show; IC-PROPS: a building of another town named by its own
+import { isAscendedGod, getPreachQuestionText, attemptTownsfolkPreach } from '../systems/apotheosis/apotheosisCore.js';
 import { ChoiceWindow } from '../ui/talkWindow.js';
 import { buildBuildingDirectory, questorCandidateBuildings, TOPIC_CATEGORIES, whereIsAnswer, reactionTier012, buildingHint, toneTaste } from '../systems/talk/talkTopics.js';
 import { yardDirectoryRows } from '../systems/merchantYards.js';   // YARDS-FOUND: the town's yards in its directory
@@ -146,7 +147,7 @@ export function rayPersonDistance(camPos, fwd, feet) {
   return t / fl * Math.hypot(fwd[0], fwd[1], fwd[2]);
 }
 
-export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, regionIndex, nameBank = null, onCrime = null, topics = null, palette = null, rolls = Math.random, talkEngine = null, onBuildingList = null, otherOverlayActive = null, otherHudCovered = null, keysLive = null, questBuildingSource = null, livingTalk = null, livingTone = null, legacyTopics = null }) {   // LW2: `livingTalk` the living world's doors - { refuses(person) -> text|null, talked(person), caught(person) } (bible/06-Systems/Living-World.md); LEGACY-HOME: `kin(person, talk)` true when one of the player's line took the activation (`talk` the conversation, should they ask for it); LW7: `livingTone(person, taste)` a question's tone, as they took it (TONE-TASTE)   // AUDIT ENH-NOTICE3 C2: `otherHudCovered` is the mode host's previousWindow-chain answer (modes.hudCovered), for the toasts   // AUDIT 63 F49: PlayerGPS.DiscoverBuilding's quest name-override seam ({ currentMapID, isBuildingQuestResource }), null in a host with no topic tree
+export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, regionIndex, nameBank = null, onCrime = null, topics = null, palette = null, rolls = Math.random, talkEngine = null, onBuildingList = null, otherOverlayActive = null, otherHudCovered = null, keysLive = null, questBuildingSource = null, livingTalk = null, livingTone = null, legacyTopics = null, nowMinutes = null }) {   // LW2: `livingTalk` the living world's doors - { refuses(person) -> text|null, talked(person), caught(person) } (bible/06-Systems/Living-World.md); LEGACY-HOME: `kin(person, talk)` true when one of the player's line took the activation (`talk` the conversation, should they ask for it); LW7: `livingTone(person, taste)` a question's tone, as they took it (TONE-TASTE)   // AUDIT ENH-NOTICE3 C2: `otherHudCovered` is the mode host's previousWindow-chain answer (modes.hudCovered), for the toasts   // AUDIT 63 F49: PlayerGPS.DiscoverBuilding's quest name-override seam ({ currentMapID, isBuildingQuestResource }), null in a host with no topic tree
   // RP1 - THE REGION IS READ LIVE, NOT CAPTURED AT BOOT.
   //
   // This took a plain number, and the world host had no choice but to
@@ -995,8 +996,40 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
         // answered by the host and never through the engine's pipeline (`legacy`)
         tellMeAboutTopics: () => {
           const own = _toneTarget ? (legacyTopics?.(_toneTarget) ?? []) : [];
+          const preachRow = _toneTarget && isAscendedGod(playerEntity) ? [{
+            topic: 'apotheosis:preach',
+            label: t('apotheosis.preach.topicLabel', 'Preach Your Faith'),
+            legacy: {
+              hearsTone: true,
+              question: (tIdx) => getPreachQuestionText(playerEntity, tIdx, regionNow()),
+              answer: (tIdx, taste, heard) => {
+                heard?.();
+                const nowMin = typeof nowMinutes === 'function'
+                  ? nowMinutes()
+                  : (Number(playerEntity?._lastWorldMinutes) || 0);
+                const npcKey = String(_toneTarget?.living?.res?.id ?? _toneTarget?.person ?? npcSeed ?? npcName ?? 'citizen');
+                const res = attemptTownsfolkPreach(playerEntity, {
+                  npcId: npcKey,
+                  npcName: npcName || 'Citizen',
+                  regionIndex: regionNow(),
+                  tone: tIdx,
+                  taste,
+                  personality: liveStat(playerEntity, 'personality'),
+                  etiquette: skillValue(playerEntity, SKILLS.Etiquette),
+                  streetwise: skillValue(playerEntity, SKILLS.Streetwise),
+                  nowMinutes: nowMin,
+                  rng: rolls,
+                });
+                if (res.ok) {
+                  tallySkill(playerEntity, tIdx === 2 ? SKILLS.Streetwise : SKILLS.Etiquette, 1);
+                  if (res.hudMessage) hud.say(res.hudMessage);
+                }
+                return res.reply;
+              },
+            },
+          }] : [];
           const tree = treeFlatTopics(engine()?.tree?.listTopicTellMeAbout);
-          return own.length ? [...own, ...(tree ?? [])] : tree;
+          return (own.length || preachRow.length) ? [...own, ...preachRow, ...(tree ?? [])] : tree;
         },
         peopleTopics: () => treeFlatTopics(engine()?.tree?.listTopicPerson),
         thingsTopics: () => treeFlatTopics(engine()?.tree?.listTopicThing),

@@ -831,9 +831,9 @@ export function statusTiles({
   if (blessing?.active)
     tile({
       key: blessing.key || 'road_blessing',
-      kind: 'buff',
+      kind: blessing.kind || 'buff',
       name: String(blessing.name ?? ''),
-      glyph: 'blessing',
+      glyph: blessing.glyph || 'blessing',
       foot: blessing.foot ?? null,
       blink: !!blessing.blink,
       say: blessing.say ?? null,
