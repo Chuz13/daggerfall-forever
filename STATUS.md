@@ -6,9 +6,10 @@
 - None.
 
 ## Open Threads / Unpushed
-- `main` is 1 local commit ahead of `origin/main` (version `0.7.2` bumped + pre-release fixes, awaiting smoke test & `app-v0.7.2` tag).
+- None (`main` synced with `origin/main`).
 
 ## Recent (max 10, FIFO)
+- **2026-12-01** — Updated documentation (`docs/` & `README.md`) for `v0.7.2` (Visual Overhaul Stages 1–4, offline fast-boot & perf pass, Apotheosis 4.1 Living Religion, Bandit Holdup 360°, console commands).
 - **2026-12-01** — Release prep `0.7.2`: bumped version (`package.json`, `app/package.json`, diagnostics), fixed `timer?.unref?.()` TS errors in `apotheosisCultHost.js`, and aligned CSA save boat/cabin checks in `deepWatersRectsCache.js` & `offlineLoadFast.js`.
 - **2026-12-01** — Merged `chore/gates-engineering-cleanup`: fixed stale `CA1` quote in `playerEntity.js`, marked `BAY-OWN:` key in `deepWatersRectsCache.js`, and moved upstream style checks to `npm run gates:style` (`npm run gates` green).
 - **2026-12-01** (`333b4ebd`) — Merged `chore/workflow-status-ideas-rules`: added workflow/reporting contract (Rules 18–23, Owner Wins) to `.agentrules` and initialized `STATUS.md` & `IDEAS.md`.

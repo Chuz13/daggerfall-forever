@@ -84,6 +84,7 @@ Once ascended with a Portfolio, you enter the **Pantheon 4X** layer across all *
   * **Militant Chapter (`militant`):** `+2` guards, **`5-day`** siege holdout timer (vs `3-day`), **`+30%`** siege victory Faith, `+35%` garrison HP & `+2` garrison levels.
   * **Oracle Reliquary (`oracle`):** `+5 Faith/d` and `+150` Max Faith.
 * **Altar Customization:** Choose from **`33` altar statue styles** (`23` 2D flats + `10` 3D models) with smart pedestal mounting and zero statue collision.
+* **Sanctum Communion:** Communing at your owned Cult Altar grants a Faith-gain buff and **cleanses `1` stack of Apostasy per day**.
 * **Free Temple Services (`ownTemple`):** At your own consecrated sites, all healing, magicka recharge, disease/vampire/lycanthropy cures, item curse lifting, spell buying, spell making, and skill training cost **`0` gold** and bypass rank/chapter locks.
 
 ### The 4 Regional Edicts

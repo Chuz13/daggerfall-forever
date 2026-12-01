@@ -126,7 +126,9 @@ Pull requests are welcome, but tbh I somehow don't have much experience with Git
 * Additional spell icons
 * Very basic mod support - not DFU mods, but a custom solution
 * Tamriel parity (the same functionality as in the Bay)
-* Apotheosis and 4x-lite gameplay
+* Apotheosis and 4x-lite gameplay (including Living Religion: preaching to townsfolk, public miracle influence & Apostasy, and unique Champion auras)
+* Visual overhaul (Stages 1–4 lighting, dynamic player light shadows, surface micro-detail, AgX filmic grading, Dual-Kawase bloom, and optional FXAA/CAS/sun contact shadows — all toggleable in Graphics settings)
+* Faster offline startup/save loading and broad FPS/stutter optimizations
 * Quite a lot of QoL and polish
 
 ## FAQ

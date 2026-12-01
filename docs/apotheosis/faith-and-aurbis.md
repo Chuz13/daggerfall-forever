@@ -22,8 +22,13 @@ Once you claim a **Divine Portfolio**, mortal gold is only half your power. Your
   * **Magic:** Real mana-cost spell casts (`clamp(floor(cost / 15), 2, 25)`, excludes item procs); spell kills (`+10` normal, `+20` elite); potion/spell/enchant crafting (`+10 / +14 / +18`, plus up to `+10` per `500g` spent); Mages Guild quests (`+30`).
   * **Shadows:** Stealth/unaware kills (`+12` normal, `+20` elite); Lockpicking (`+12`); Pickpocketing (`+10`); generic stealth (`+8`); Thieves Guild & Dark Brotherhood quests (`+30`).
   * **Order:** Bounty contracts (`+25 × tier`); Temple donations `>= 100g` (`min(40, floor(gold / 50))`, capped at **`60` Faith/day**); Temple & Knightly Order quests (`+35`); Lawful daily bonus (`+10/day`); `pacifyall` (`+20` if hostiles calmed, `+10` if `0`).
+* **Townsfolk Preaching (Phase 4.1):**
+  * Ascended Gods can preach directly in town conversations (`Tell Me About → Preach Your Faith`) using **Polite** (`Etiquette`), **Normal** (`Etiquette`), or **Blunt** (`Streetwise`) tone — up to **`5` sermons/day** (once per citizen/day).
+  * Success grants **`+15` Faith & `+1.0%` regional Influence** (**`+25` Faith & `+2.0%` Influence** on a critical success).
 * **Witnesses (`25m` Radius):**
   * Casting any non-free **Scroll of Aurbis** decree near non-hostile NPCs or guards awards **`+15` Faith** if the decree aligns with your Portfolio (capped at **`3` times/day = `+45` Faith/day**) or costs **`-20` Faith** if opposed (uncapped).
+  * Public miracles also shift **Regional Influence** (**`+1.5%`** aligned, **`+2.5%`** with `>= 5` witnesses; **`-2.0%`** opposed, **`-3.0%`** with `>= 5` witnesses).
+  * **Apostasy:** Opposed public miracles add **`+1` Apostasy stack** (max **`5`** stacks; each stack reduces Faith gain by **`-10%`**, up to `-50%`, and lowers preaching odds by `-8%`). Cleanse **`1` stack/day** via **Communion** at your owned Cult Altar.
   * Champion summons (`summon_champion` / `summon_champions`) are **always** witness-aligned for all Portfolios.
 * **Cult Sites, Edicts, Shrines & Wars:**
   * Owned Sites: `+4 / +8 / +14` Faith/day (Tiers I/II/III) + `+5/day` (Oracle branch).
@@ -58,6 +63,11 @@ Ascended Gods can summon Portfolio-matched Divine Champions via the Scroll of Au
   * **Damage Scale:** `1.375x` (Rank I) up to **`1.875x`** (Rank V) - multiplied by an additional **`1.25x`** inside a region under the **Sanctified Crusade** edict.
   * **Speed & Protections:** `+(rank × 5)` Speed (cap `100` for Rank II+), `divineChampion`, and `noInstakill` immunity.
 * **Allied Pantheon `+1` Bonus Champion:** Your highest-standing **Allied** deity in the Pantheon automatically dispatches **`+1` bonus thematic Champion** at the exact same Faith-scaled Rank and 24-hour duration (giving `1 + 1 = 2` or `4 + 1 = 5` total companions).
+* **Unique Portfolio Champion Auras:**
+  * **War (`Bloodlust Vampirism`):** Heals the Champion for `25%` of melee damage dealt (min `2` HP).
+  * **Magic (`Aetherial Font`):** Every `~2s` restores `3%` Max Magicka (min `4`, cap `10%`) to you and the Champion within `14m`.
+  * **Shadows (`Venomous Blades`):** `50%` chance on hit to inflict Moonseed poison plus `20%` bonus venom damage (min `3`).
+  * **Order (`Sanctuary Mending`):** Every `~2s` heals you (`2.5%` Max HP, min `5`) and nearby injured allied Champions (`3%` Max HP) within `14m`.
 
 ---
 

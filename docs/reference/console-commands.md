@@ -39,6 +39,7 @@ This is the complete reference for all console commands currently implemented in
 | `kill` | `suicide`, `killme` | `kill` | Disables God Mode and forces player death. |
 | `heal` | `player_heal` | `heal` | Restores Health, Fatigue, and Magicka to max. |
 | `sethp` | `player_hp` | `sethp <value \| N%>` | Sets player health (`>= 1`) for combat/surrender testing (e.g. `sethp 20`, `sethp 18%`). |
+| `setmp` | `player_mp` | `setmp <value \| N%>` | Sets player Magicka for testing (e.g. `setmp 20`, `setmp 15%`). |
 | `set_fatigue` | `setfatigue`, `fatigue` | `set_fatigue <amount\|percent%>` | Sets fatigue (`<n>%`, display points `<= STR+END`, or raw points). |
 | `addgold` | - | `addgold <count>` | Adds `<count>` gold pieces. |
 | `add_credit` | `addcredit`, `give_credit` | `add_credit <amount>` | Adds a Letter of Credit worth `<amount>` gold to inventory. |
@@ -185,7 +186,10 @@ This is the complete reference for all console commands currently implemented in
 | `tp` | - | `apo tp <dest> [holder]` | Teleports to `direnni`/`tower`, `mantella`/`crux` `[underking\|zurin\|gothryd\|worms\|gortwog\|akorithi\|eadwyre\|brisienna\|raw]`, `zerostone`/`zero`, `orrery`/`shadow`, `daedra`/`hatch`, `player`/`undercroft`, `temple`, `altar`, or `shrine`. |
 | `quest` | - | `apo quest <start\|siege\|wave13\|tower\|zerostone\|shadow\|complete>` | Jumps the `_APOTHEO` trial to a specific stage. |
 | `rebirth` | - | `apo rebirth` | Triggers Ascended God death and `+1` day Divine Rebirth on the spot. |
-| `champion` | `champions` | `apo champion [party\|4\|status\|list\|clear\|dismiss]` | Summons 1 or 4 Champions, lists active Champions, or dismisses all. |
+| `champion` | `champions` | `apo champion [party\|4\|status\|list\|hurt [pct]\|clear\|dismiss]` | Summons 1 or 4 Champions, lists active Champions, sets live Champion HP%, or dismisses all. |
+| `portfolio` | - | `apo portfolio <war\|magic\|shadows\|order>` | Switches your Divine Portfolio immediately without Faith cost or cooldown (QA helper). |
+| `preach` | - | `apo preach [status\|reset\|polite\|normal\|blunt [crit\|success\|fail]]` | Inspects/resets daily preaching quota or simulates a preaching roll. |
+| `apostasy` | - | `apo apostasy [get\|set <0..5>\|clear]` | Inspects, sets, or clears Apostasy stacks. |
 | `pantheon` | - | `apo pantheon [status \| <godId> \| tick [1..30] \| log [all\|my_cult\|against_me\|diplomacy\|regions] [search...] \| rep <godId> <delta> \| offer\|pact\|ally\|war\|truce <godId> \| discord <godA> <godB>]` | Inspects or manipulates the 16 Pantheon deities (diplomacy actions free; `log` search is substring match). Valid exact `<godId>` values: `akatosh`, `arkay`, `dibella`, `julianos`, `kynareth`, `mara`, `stendarr`, `zenithar`, `mehrunes_dagon`, `molag_bal`, `boethiah`, `mephala`, `nocturnal`, `hermaeus_mora`, `azura`, `sheogorath`. |
 | `influence` | - | `apo influence [regionIndex]` \| `apo influence set <regionIndex> <player\|godId> <share%>` | Inspects or edits cult share (`0..100`) in any of the 71 regions (`0..70`). |
 | `geopolitics` | - | `apo geopolitics <war\|peace> <regionA> <regionB>` | Ignites Divine War or enforces Divine Peace between two regions (free). |
@@ -229,3 +233,6 @@ This is the complete reference for all console commands currently implemented in
   * `player_view` (`pview`): `player_view [status | fp <2d|3d> | tp <2d|3d> | <2d|3d> <2d|3d> | inv <follow|3d|paperdoll> | look <skins|layered|paperdoll> | toggle]` - Inspects or toggles independent 2D/3D First-Person/Third-Person rendering, inventory figure mode, Profile 2D look, and camera perspective.
   * `foe_bodies` (`fview`, `mwfoes`): `foe_bodies [status | 2d | 3d | off | near | all | toggle]` - Inspects or toggles Morrowind 3D foe bodies (`mwFoeBodies`).
   * `lycan` (`werewolf`, `wereboar`): `lycan [status | werewolf | wereboar | morph | unmorph | cure]` - Applies/switches lycanthropy, transforms/reverts, or cures the curse for rendering and combat checks.
+* **Graphics & Diagnostics:**
+  * `gfx` (`visuals`): `gfx [status | ao [on|off] | char [on|off] | plshadow [off|medium|high] | surface [on|off] | filmic [on|off] | bloom [on|off] | suncontact [on|off] | fxaa [on|off] | cas [on|off] | fog [full|sun|off] | caustics [on|off] | foliage [on|off] | all <on|off>]` - Toggles Stage 1–4 visual upgrades live.
+  * `bootprofile`: `bootprofile [index|init|pixel]` - Prints offline boot and quickload timing breakdown.

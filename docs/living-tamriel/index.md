@@ -46,7 +46,7 @@
 
 ### 6. Bandit Holdup & Underworld Kin Recognition (`banditHoldup.js`)
 * **Contexts & Triggers:** Brigands ambush you on roads (`ROAD_DAY` `16%`, `ROAD_NIGHT` `42%`), off-road wilds at night (`WILD_NIGHT` `10%`), and in settlements strictly at night (`18:00–06:00`, `TOWN_NIGHT` `32%`; never afloat), with a `360`-minute (`6`h) cooldown. Base chance is scaled by presence tier (`0.6x` / `1.0x` / `1.5x`), regional crisis/tension, and halved outdoors by active Road Intel.
-* **Gang Composition:** Base `5` brigands (`1` Boss-Trait elite leader + `4` tactical subordinates), scaled `5 / 10 / 20` outdoors and soft-capped `5 / 10 / 14` in towns by `livingEncounterScale`.
+* **Gang Composition & 360° Ambush Ring:** Base `5` brigands (`1` Boss-Trait elite leader + `4` tactical subordinates), scaled `5 / 10 / 20` outdoors and soft-capped `5 / 10 / 14` in towns by `livingEncounterScale`. Holdups surround the player in a safe **360° ambush ring** outdoors (or alley pincers in towns), avoiding roofs and cliffs.
 * **7-Branch Resolution:** Choose between **Surrender** (strips all gold and worn non-protected gear while keeping quest items, Materials Bag, and unequipped backpack items; paupers take a beating), **Fight**, **Streetwise** parley, **Intimidate**, **Bribe** (Mercantile + Road Intel), **1v1 Duel** challenge, or a dynamic **7th option** — **Arcane Intimidation Flash** (`Destruction` or `Illusion >= 35` and `>= 30` Magicka) or **Escape / Dash** (`Stealth` / `Running`) — resolved across 5 graded outcomes.
 * **Underworld & Thieves Guild Kin / Kingpin Recognition:** Having `Underworld` or `Thieves Guild` reputation `>= 20` causes bandits to recognize you as kin (part peacefully, or betray them for `-20` Underworld & Thieves Guild rep; Dark Brotherhood is excluded). At `>= 95` (`MAX_REPUTATION - 5`), they treat you as an **Underworld Kingpin** and pay a scale- and level-scaled gold tribute.
 
@@ -83,7 +83,7 @@ All UI settings are located in **Settings → DFF → Living Tamriel (Beta)**.
 | Setting | Default | Effect |
 | :--- | :---: | :--- |
 | **Political & Regional Crises** (`livingPolitical`) | `Mid (2)` | Drives regional transitions between peace, war, plague, and civil strife. |
-| **Quarantine Gates** (`livingQuarantine`) | `High (3)` | Bars city gates during `PLAGUE.MID` and spawns outside relief tents. |
+| **Quarantine Gates** (`livingQuarantine`) | `Mid (2)` | Bars city gates during `PLAGUE.MID` and spawns outside relief tents. |
 | **Urban Skirmishes** (`livingUrban`) | `Mid (2)` | Spawns street clashes between watch and insurgents during war/strife/crises. |
 | **Dynamic Bounties** (`livingBounties`) | `Mid (2)` | Rebalances bounty boards toward wilderness (`70%`) and high-payout contracts that reduce regional tension. |
 | **Rival Adventurers** (`livingAdventurers`) | `Mid (2)` | Simulates virtual adventurers delving dungeons, leveling, and leaving remains in boss chests. |

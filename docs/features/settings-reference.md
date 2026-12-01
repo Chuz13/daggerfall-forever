@@ -4,6 +4,42 @@ While major frameworks (**Races & Character** / [Racial Overhaul](/racial-overha
 
 ---
 
+## Graphics
+
+### Graphics › Lighting & brightness
+
+| Setting | Key / Pref | Default | Effect |
+| :--- | :--- | :---: | :--- |
+| **Colored ambient occlusion** | `feat:colored-ao` (`coloredAo`) | `On` | Multi-bounce colored ambient occlusion keeping corners rich in color and softening darkening on sunlit surfaces and glowing windows. |
+| **Enhanced character lighting** | `feat:character-shading` (`characterShading`) | `On` | Adds sky/ground trilight ambient, subtle rim lighting, and armor specular highlights to 3D characters and first-person weapons. |
+| **Player light shadows** | `feat:player-light-shadows` (`playerLightShadows`) | `Medium (256)` | 3-tier selector (`Off` \| `Medium (256)` \| `High (512)`). Dynamic shadows cast from your torch, lantern, and Light spell. |
+| **Surface micro-detail** | `feat:surface-detail` (`surfaceDetail`) | `On` | Procedural near-camera micro-bump, roughness/cavity, dry sun Fresnel, and winter snow sparkle. |
+| **AgX filmic grading** | `feat:filmic-grading` (`filmicGrading`) | `On` | Uses AgX filmic tonemapping for natural fire/magic roll-off and subtle shadow/highlight split-toning. |
+| **Dual-Kawase bloom** | `feat:dual-kawase-bloom` (`dualKawaseBloom`) | `On` | Multi-scale bloom pyramid with a tight core and wide soft halo around torches, windows, and spells. |
+| **Sun contact shadows** | `feat:sun-contact-shadows` (`sunContactShadows`) | `Off` | Adds crisp short-range screen-space contact shadows under feet, stairs, trim, and props in sunlight. |
+
+### Graphics › Sky, water & weather
+
+| Setting | Key / Pref | Default | Effect |
+| :--- | :--- | :---: | :--- |
+| **Atmospheric fog** | `feat:atmospheric-fog` (`atmosphericFog`) | `Full` | 3-tier selector (`Full` \| `Sun glow only` \| `Off`). Warm sun glow in distant haze and gentle mist in low valleys and near water. |
+| **Water caustics** | `feat:water-caustics` (`waterCaustics`) | `On` | Projects shimmering sunlight patterns onto shallow riverbeds, ponds, and underwater terrain. |
+
+### Graphics › Plants, wind & wildlife
+
+| Setting | Key / Pref | Default | Effect |
+| :--- | :--- | :---: | :--- |
+| **Foliage backlighting** | `feat:foliage-backlight` (`foliageBacklight`) | `On` | Lets sunlight shine softly through grass blades and tree foliage when looking toward the sun. |
+
+### Graphics › Post effects
+
+| Setting | Key / Pref | Default | Effect |
+| :--- | :--- | :---: | :--- |
+| **FXAA edge smoothing** | `feat:fxaa` (`fxaa`) | `Off` | Smooths jagged silhouettes and thin geometry edges on the Enhanced lane (automatically bypassed in Retro Mode). |
+| **FidelityFX CAS sharpening** | `feat:cas-sharpening` (`casSharpening`) | `Off` | Contrast-adaptive sharpening at native resolution and when using Render Scale below `100%` (automatically bypassed in Retro Mode). |
+
+---
+
 ## Gameplay › Character & survival
 
 | Setting | Key / Pref | Default | Effect |
@@ -81,6 +117,7 @@ See [Combat Balance & Difficulty](/balance/) for full formulas, preset tables, a
 
 ## Notable Default Changes to Existing Settings
 
+* **Graphics & Performance Defaults:** `grass: 0.5` (`50%`), `cloudQuality: 'lo'` (`Low`), and `livingQuarantine: 2` (`Mid`), while keeping `renderScale: 100%`, `steadyShadows`, `surfaceDetail`, and `dualKawaseBloom` enabled by default.
 * **UI & Intro:** `shopHidden: true` (online shop hidden), `plusTheme: 'iron'`, `textFont: 'sans'`, `skipStartVideo: true`.
 * **Survival:** `survival: 'veteran'` is the default Climates & Calories tier (stern survival with Survival Boons, soft rust, and non-fatal cold/thirst HP harm).
 * **Decorator:** `0.25m` grid snapping starts ON by default in both interiors and exterior yards.
