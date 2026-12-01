@@ -108,6 +108,7 @@ export async function buildDeepWatersLocationRectsSliced(
     /** @type {any} */
     const r = rectOf(loc);
     rows.push([
+      // BAY-OWN: classic WOODS.WLD 1000x500 Bay bake key (matched by rectsLookup in deepWatersBakeCache.js; rest of Tamriel uses TamrielWatersBake)
       py * 1000 + px,
       r.xMin,
       r.xMax,
