@@ -66,6 +66,9 @@ import {
   computeDivineShieldStrength,
   getAlliedGodChampionBonus,
   getChampionHuntStatus,
+  evaluateEndgameCrisisState,
+  ENDGAME_COALITION_THRESHOLD,
+  ENDGAME_SUPREME_THRESHOLD,
   DIVINE_WAR_SUPPORT_COST,
   DIVINE_WAR_TRUCE_COST,
   WAR_SKIRMISH_PACIFY_GOAL,
@@ -639,6 +642,55 @@ function renderOverview(detail, entity, trackerShown, repaint) {
     acts.append(manageBtn, aurbisBtn);
     godBox.append(acts);
     detail.append(godBox);
+
+    const egState = evaluateEndgameCrisisState(entity, Math.floor(nowMinOverview || 0));
+    const egBox = el('div', 'apo-box');
+    egBox.append(
+      el('h4', null, t('apotheosis.endgame.boxTitle', 'Endgame Dominion & Avatar Trial')),
+      el('div', 'apo-meta-row', t(
+        'apotheosis.endgame.dominationLine',
+        'Dominated Regions: {cur}/{total} (Coalition at {coal} · Supreme God at {sup}) · Trial Victories: {wins}/3',
+        {
+          cur: egState.dominatedCount,
+          total: ENDGAME_SUPREME_THRESHOLD,
+          coal: ENDGAME_COALITION_THRESHOLD,
+          sup: ENDGAME_SUPREME_THRESHOLD,
+          wins: egState.trialWins,
+        },
+      )),
+    );
+    if (egState.supremeGod) {
+      egBox.append(el('div', 'apo-pill ok', t('apotheosis.endgame.supremeBadge', 'Pax Amaranth Active — Free Scroll of Aurbis & Zero Mythic Decay')));
+    } else if (egState.coalitionActive) {
+      egBox.append(el('div', 'apo-pill bad', t(
+        'apotheosis.endgame.coalitionBadge',
+        'Coalition Active: {aedra} Aedra & {daedra} Daedra oppose you!',
+        { aedra: egState.aedraCount, daedra: egState.daedraCount },
+      )));
+    }
+    const trialRow = el('div', 'apo-acts');
+    const scopeSel = el('select', 'apo-select');
+    for (const [val, label] of [
+      ['coalition', t('apotheosis.endgame.scopeCoalition', 'Coalition (Aedra & Daedra)')],
+      ['aedra', t('apotheosis.endgame.scopeAedra', 'Aedra Avatars')],
+      ['daedra', t('apotheosis.endgame.scopeDaedra', 'Daedra Avatars')],
+    ]) {
+      const opt = el('option', null, label);
+      opt.value = val;
+      scopeSel.append(opt);
+    }
+    const trialBtn = el('button', 'apo-btn primary', t('apotheosis.endgame.btnTrialReady', 'Summon Avatar Trial (I Am Ready)'));
+    const sceneCtx = getAurbisRuntime().getSceneContext?.() ?? null;
+    trialBtn.disabled = !egState.trialReady || !sceneCtx?.startAvatarTrial;
+    trialBtn.onclick = () => {
+      Promise.resolve(sceneCtx?.startAvatarTrial?.({ scope: scopeSel.value, nowMinutes: Math.floor(nowMinOverview || 0) })).then((r) => {
+        setFeedback(r?.message || 'Trial invoked.', r && !r.ok);
+        repaint();
+      });
+    };
+    trialRow.append(scopeSel, trialBtn);
+    egBox.append(trialRow);
+    detail.append(egBox);
 
     if (getAllCultSites(entity, { ownedOnly: true }).length === 0) {
       const onb = el('div', 'apo-banner');

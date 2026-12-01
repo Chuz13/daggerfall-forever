@@ -526,6 +526,7 @@ export const CATEGORIES = Object.freeze([
       'port:apotheosisPantheonActivity',
       'port:apotheosisTravelInterrupts',
       'port:apotheosisTempleSieges',
+      'port:apotheosisEndgameCrisis',
     ]),
     sec('miniDungeons', () => t('settings.sec.miniDungeons', 'Mini-dungeons'), [
       'feat:mini-dungeons-enabled',

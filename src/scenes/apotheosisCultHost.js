@@ -41,6 +41,9 @@ import {
   getAlliedSiegeChampionSpec,
 } from '../systems/apotheosis/apotheosisChampionFate.js';
 import {
+  buildAvatarTrialEncounter,
+} from '../systems/apotheosis/apotheosisEndgame.js';
+import {
   computeChampionFaithScaling,
   applyApotheosisChampionStrength,
 } from '../systems/apotheosis/apotheosisStage2.js';
@@ -2331,6 +2334,112 @@ export function createApotheosisCultHost(deps = {}) {
     return { ok: true, message: `Opened Judgment for ${best.entity.apotheosisEnemyChampion.name}.` };
   }
 
+  async function startAvatarTrial({ scope = 'coalition', godId = null, tier = null, nowMinutes = null } = {}) {
+    if (typeof spawnExteriorFoe !== 'function') {
+      return { ok: false, message: 'Exterior foe spawner unavailable.' };
+    }
+    const nowMin = nowMinutes != null && Number.isFinite(Number(nowMinutes))
+      ? Math.trunc(Number(nowMinutes))
+      : Math.floor(worldMinutes?.() ?? 0);
+    const enc = buildAvatarTrialEncounter(playerEntity, { scope, godId, tier });
+    const anchor = (typeof playerFeet === 'function' ? playerFeet() : null)
+      ?? (typeof playerPos === 'function' ? playerPos() : null)
+      ?? [0, 0, 0];
+    const yaw = typeof playerYaw === 'function' ? (Number(playerYaw()) || 0) : 0;
+
+    const spawnPhaseEscorts = (avFoe, av) => {
+      const baseFeet = avFoe?.ai?.feet ?? anchor;
+      const mobs = av.acolyteMobiles ?? [av.mobile];
+      for (let k = 0; k < enc.escortsPerPhase; k++) {
+        const ang = yaw + (k === 0 ? -0.65 : 0.65);
+        const ex = baseFeet[0] + Math.sin(ang) * 4.5;
+        const ez = baseFeet[2] + Math.cos(ang) * 4.5;
+        const ey = typeof groundAt === 'function' ? (groundAt(ex, ez) ?? baseFeet[1]) : baseFeet[1];
+        const mob = mobs[k % mobs.length];
+        Promise.resolve(spawnExteriorFoe(mob, [ex, ey, ez], {
+          yaw: Math.atan2(anchor[0] - ex, anchor[2] - ez),
+          level: Math.max(15, av.level - 5),
+          gender: av.gender,
+          allied: false,
+          team: 'PlayerEnemy',
+          loose: true,
+          transient: true,
+          managed: true,
+          feetGiven: true,
+        })).then((gf) => {
+          if (!gf) return;
+          if (gf.entity) {
+            gf.entity.name = `${av.deityName} Avatar Guard`;
+            gf.entity.team = 'PlayerEnemy';
+            gf.entity.mobileTeam = 'PlayerEnemy';
+            gf.entity.apotheosisPortfolio = av.portfolio;
+          }
+          if (gf.ai) {
+            gf.ai.isHostile = true;
+            gf.ai.detected = true;
+            gf.ai.target = playerEntity;
+          }
+        }).catch(() => {});
+      }
+    };
+
+    const spawnedNames = [];
+    for (let i = 0; i < enc.avatars.length; i++) {
+      const av = enc.avatars[i];
+      const spread = (enc.avatars.length === 1 ? 0 : (i / (enc.avatars.length - 1)) - 0.5) * 0.65;
+      const dist = 16.5 + (i % 2) * 2.5;
+      const ax = anchor[0] + Math.sin(yaw + spread) * dist;
+      const az = anchor[2] + Math.cos(yaw + spread) * dist;
+      const ay = typeof groundAt === 'function' ? (groundAt(ax, az) ?? anchor[1]) : anchor[1];
+
+      const f = await Promise.resolve(spawnExteriorFoe(av.mobile, [ax, ay, az], {
+        yaw: Math.atan2(anchor[0] - ax, anchor[2] - az),
+        level: av.level,
+        gender: av.gender,
+        allied: false,
+        team: 'PlayerEnemy',
+        loose: true,
+        transient: true,
+        managed: true,
+        feetGiven: true,
+      })).catch(() => null);
+
+      if (f?.entity) {
+        try { applyChampion(f.entity, av.godId.length % 10, { own: false }); } catch { /* ignore */ }
+        f.livingRole = 'apotheosis_god_avatar';
+        f.entity.noInstakill = true;
+        f.entity.name = av.name;
+        f.entity.team = 'PlayerEnemy';
+        f.entity.mobileTeam = 'PlayerEnemy';
+        f.entity.apotheosisPortfolio = av.portfolio;
+        f.entity.apotheosisAvatar = av;
+        f.entity.maxHealth = av.maxHealth;
+        f.entity.health = av.maxHealth;
+        f.entity.currentHealth = av.maxHealth;
+        f.entity._avatarPhase = 1;
+        f.entity._avatarInvulnUntilMs = 0;
+        f._onAvatarPhaseShift = (foeRef) => spawnPhaseEscorts(foeRef, av);
+        if (f.ai) {
+          f.ai.isHostile = true;
+          f.ai.detected = true;
+          f.ai.target = playerEntity;
+        }
+        spawnedNames.push(av.name);
+      }
+    }
+
+    const msg = t(
+      'apotheosis.endgame.trialStartedHud',
+      'Avatar Trial ({tier})! {names} descends to test your divinity!',
+      { tier: enc.tier.toUpperCase(), names: spawnedNames.join(', ') || 'God Avatar' },
+    );
+    townTalk?.say?.(msg);
+    if (playerEntity?.apotheosis?.endgame) {
+      playerEntity.apotheosis.endgame.lastTrialMinutes = nowMin;
+    }
+    return { ok: true, tier: enc.tier, scope: enc.scope, count: spawnedNames.length, message: msg };
+  }
+
   return {
     frame,
     draw,
@@ -2347,6 +2456,7 @@ export function createApotheosisCultHost(deps = {}) {
     defendCultSiege,
     spawnChampionHunt,
     judgeNearestChampion,
+    startAvatarTrial,
   };
 }
 

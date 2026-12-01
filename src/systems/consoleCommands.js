@@ -112,6 +112,8 @@ import {
   clearApotheosisApostasy,
   getChampionHuntStatus,
   clearChampionHuntCooldown,
+  ensureEndgameState,
+  evaluateEndgameCrisisState,
   getPreachStatus,
   attemptTownsfolkPreach,
   resetPreachDailyForDebug,
@@ -4885,6 +4887,56 @@ async function handleApotheosisCommand(args = []) {
     }
     const res = sceneCtx.judgeNearestChampion();
     return res?.message ?? 'Judgment invoked.';
+  }
+  if (sub === 'crisis') {
+    const nowMin = Math.floor(worldMinutes());
+    const act = String(args[1] ?? 'status').toLowerCase();
+    if (act === 'clear') {
+      const eg = ensureEndgameState(playerEntity);
+      if (eg) {
+        eg.coalitionActive = false;
+        eg.coalitionDeities = [];
+        eg.belowThresholdDays = 0;
+        eg.coalitionBroken = false;
+        eg.supremeGod = false;
+        eg.supremeAtMinutes = null;
+        eg.trialWins = 0;
+        eg.avatarsDefeated = [];
+      }
+      return 'Reset Endgame Crisis, Coalition & Supreme God state.';
+    }
+    if (act === 'seed') {
+      const n = Math.max(0, Math.min(71, parseInt(args[2] ?? '36', 10) || 36));
+      ensurePantheonState(playerEntity, { nowMinutes: nowMin });
+      for (let r = 0; r < 71; r++) {
+        if (r < n) {
+          setRegionInfluenceShare(playerEntity, r, 'player', 75);
+        } else {
+          setRegionInfluenceShare(playerEntity, r, 'akatosh', 65);
+        }
+      }
+      const st = evaluateEndgameCrisisState(playerEntity, nowMin);
+      return `Seeded player domination to ${st.dominatedCount}/71 regions (coalition=${st.coalitionActive}, aedra=${st.aedraCount}, daedra=${st.daedraCount}, supreme=${st.supremeGod}).`;
+    }
+    if (act === 'trial') {
+      if (!sceneCtx?.startAvatarTrial) {
+        return 'Avatar Trial spawner unavailable in this scene.';
+      }
+      const arg2 = String(args[2] ?? 'coalition').toLowerCase();
+      const isScope = ['coalition', 'aedra', 'daedra'].includes(arg2);
+      const opts = isScope ? { scope: arg2, nowMinutes: nowMin } : { scope: 'coalition', godId: arg2, nowMinutes: nowMin };
+      Promise.resolve(sceneCtx.startAvatarTrial(opts)).then((res) => {
+        if (res?.message) sceneCtx.hudSay?.(res.message);
+      });
+      return `Summoning God Avatar Trial (${arg2})...`;
+    }
+    const st = evaluateEndgameCrisisState(playerEntity, nowMin);
+    return [
+      `Endgame Crisis: tier=${st.crisisTier}, dominated=${st.dominatedCount}/${st.totalRegions}`,
+      `Coalition: active=${st.coalitionActive} (Aedra=${st.aedraCount}, Daedra=${st.daedraCount}), broken=${st.coalitionBroken}, trialWins=${st.trialWins}/3`,
+      `Supreme God (Pax Amaranth 71/71): ${st.supremeGod}`,
+      'Usage: apo crisis [status | seed <35|36|71> | trial [coalition|aedra|daedra|<godId>] | clear]',
+    ].join('\n');
   }
   if (sub === 'spellsword' || sub === 'ready') {
     return runApotheosisSpellswordSetup();

@@ -235,4 +235,20 @@ test('Phase 4.3: formatRegionInfluenceLine & KeyG hotkey gating in HeldMapWindow
   win._info = { lines: [] };
   win.input('KeyG', { preventDefault() {} });
   assert.equal(win._apoMapMode, 'off', 'KeyG must not fire while info box is open');
+
+  // Button cycle clears _keySig so every single click immediately updates UI (no 3-click / skipped 2nd click bug)
+  win._info = null;
+  win._keySig = 'stale-sig';
+  win._cycleApotheosisMapMode();
+  assert.equal(win._apoMapMode, 'dominion');
+  assert.equal(win._keySig, '');
+  win._keySig = 'stale-sig-2';
+  win._cycleApotheosisMapMode();
+  assert.equal(win._apoMapMode, 'cult');
+  assert.equal(win._keySig, '');
+
+  // Offline Cyrodiil must not light up wild flames or block province coloring
+  win._zoneLaws = () => false;
+  win._hoverInZone = () => true;
+  assert.equal(win._flamesUp(), false);
 });

@@ -1203,6 +1203,9 @@ export function tickPantheonDay(entity, nowMinutes = 0, { daysOverride = null, r
       _cultDailyTickHook?.(entity, simMin, simDay, rng);
     }
     _stage34DailyTickHook?.(entity, simMin, simDay, rng, null, { preAscension: !playerActive });
+    if (playerActive) {
+      _endgameDailyHook?.(entity, simMin);
+    }
   }
 
   return { daysProcessed: daysToRun, aiMoves };
@@ -1710,6 +1713,13 @@ export function getAlliedGodChampionBonus(entity) {
     mobile: tpl.mobile,
     gender: tpl.gender,
   };
+}
+
+let _endgameDailyHook = null;
+
+/** Registers Stage 4 Endgame Crisis daily evaluation hook (avoids circular import with apotheosisEndgame). */
+export function setEndgameDailyHook(fn) {
+  _endgameDailyHook = typeof fn === 'function' ? fn : null;
 }
 
 // Register daily Pantheon turn, Allied Champion bonus, and Miracle regional influence hooks into Stage 2 without creating an ESM import cycle.
