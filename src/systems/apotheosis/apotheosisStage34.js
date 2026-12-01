@@ -26,6 +26,7 @@ import {
 import { LIVING_ROLL_DEGREE, resolveLivingRoll } from '../living/livingRolls.js';
 import { isAscendedGod } from './apotheosisLive.js';
 import { addApotheosisFaith, spendApotheosisFaith } from './apotheosisStage2.js';
+import { getAlliedSiegeChampionSpec } from './apotheosisChampionFate.js';
 import {
   PANTHEON_DEITIES,
   TAMRIEL_REGION_COUNT,
@@ -279,12 +280,14 @@ export function getCultSiegePreview(entity, site) {
   const baseLoss = tier === 3 ? 10 : tier === 2 ? 6 : 3;
   const lossInfluence = Math.min(12, baseLoss + (site.branch === 'missionary' ? 2 : 0));
   const attackerDef = getPantheonDeity(site.siege.attackerGodId);
+  const alliedChampion = getAlliedSiegeChampionSpec(entity);
   return {
     attackerGodId: site.siege.attackerGodId,
     attackerName: site.siege.attackerGodName ?? attackerDef?.name ?? site.siege.attackerGodId,
     attackerCount: Number(site.siege.attackerCount) || 3,
     remainingAttackers: Math.max(0, Number(site.siege.remainingAttackers ?? site.siege.attackerCount) || 0),
     defenderCount: Number(site.siege.defenderCount) || 2,
+    alliedChampion,
     durationDays: Number(site.siege.durationDays) || 3,
     victoryFaith,
     victoryGold: baseReward.gold,

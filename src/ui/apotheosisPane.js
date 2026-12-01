@@ -65,6 +65,7 @@ import {
   startApotheosisFromArtifacts,
   computeDivineShieldStrength,
   getAlliedGodChampionBonus,
+  getChampionHuntStatus,
   DIVINE_WAR_SUPPORT_COST,
   DIVINE_WAR_TRUCE_COST,
   WAR_SKIRMISH_PACIFY_GOAL,
@@ -608,6 +609,20 @@ function renderOverview(detail, entity, trackerShown, repaint) {
         max: apostasyInfo.maxStacks,
         pct: apostasyInfo.faithPenaltyPct,
       })));
+    }
+    const huntSt = getChampionHuntStatus(entity, Math.floor(nowMinOverview || 0));
+    const totalJudged = huntSt.judged.executed + huntSt.judged.spared + huntSt.judged.converted;
+    if (totalJudged > 0 || huntSt.eligibleDeities.length > 0) {
+      godBox.append(el('div', `apo-pill${huntSt.eligibleDeities.length > 0 ? ' info' : ''}`, t(
+        'apotheosis.hunt.overviewPill',
+        'Champion Hunts: {hunts} War/Hostile · Judged: {exec} Executed / {spare} Spared / {conv} Converted',
+        {
+          hunts: huntSt.eligibleDeities.length,
+          exec: huntSt.judged.executed,
+          spare: huntSt.judged.spared,
+          conv: huntSt.judged.converted,
+        },
+      )));
     }
     const acts = el('div', 'apo-acts');
     const manageBtn = el('button', 'apo-btn primary',

@@ -489,6 +489,13 @@ function renderSiteCard(container, entity, pantheon, site, nowMin, repaint, setF
           loss: prev.lossInfluence,
         },
       )));
+      if (prev.alliedChampion) {
+        card.append(uiEl('div', 'apo-pill ok', t(
+          'apotheosis.siege.alliedChampBadge',
+          'Allied Champion: {title} ({god})',
+          { title: prev.alliedChampion.title, god: prev.alliedChampion.deityName },
+        )));
+      }
     }
     const curCity = sceneCtx?.getCultCity?.() ?? null;
     const inSameCity = curCity && (Number(curCity.mapId) >>> 0) === (Number(site.mapId) >>> 0);
@@ -827,6 +834,13 @@ function renderSanctuariesView(detail, modalRoot, entity, pantheon, nowMin, repa
         },
       ));
       const pRow = getCultSiegePreview(entity, s);
+      if (pRow?.alliedChampion) {
+        row.append(uiEl('span', 'apo-pill ok', t(
+          'apotheosis.siege.alliedChampBadge',
+          'Allied Champion: {title} ({god})',
+          { title: pRow.alliedChampion.title, god: pRow.alliedChampion.deityName },
+        )));
+      }
       row.append(makeActionBtn(
         t('apotheosis.siege.btnSacrifice', 'Sacrifice Sanctum (-{loss}% Inf)', { loss: pRow?.lossInfluence ?? 3 }),
         {
