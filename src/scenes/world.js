@@ -31874,6 +31874,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     apotheosisEnterOrrery: async () => modes?.enterApotheosisOrrery?.() ?? false,
     apotheosisOpenPortal: (opts) => openDivinePortal(opts),
+    getChampionBodies: () => championAshore.bodies(),
     getNearbyWitnessCount: () => {
       const origin = walkMode && playerSpawned ? player.pos : cam.pos;
       if (!origin) return 0;

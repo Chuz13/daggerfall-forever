@@ -828,13 +828,19 @@ async function runAurbisLine(cmdLine, entity, repaint) {
   const orderNote = res.orderBonus
     ? t('apotheosis.aurbis.orderNote', ' | Order: +{bonus} Faith', { bonus: res.orderBonus })
     : '';
+  const infNote = res.witnessInfluenceDelta
+    ? ` | Influence: ${res.witnessInfluenceDelta > 0 ? '+' : ''}${res.witnessInfluenceDelta}%`
+    : '';
+  const apoNote = res.apostasyCount > 0 && res.witnessAlignment === 'opposed'
+    ? ` | Apostasy: ${res.apostasyCount}/5`
+    : '';
   const summary = res.deferred
     ? res.output
-    : `-${res.faithSpent} Faith${witnessNote}${orderNote} (Faith ${res.newFaith}/${res.faithMax})${res.output ? `\n${res.output}` : ''}`;
+    : `-${res.faithSpent} Faith${witnessNote}${infNote}${apoNote}${orderNote} (Faith ${res.newFaith}/${res.faithMax})${res.output ? `\n${res.output}` : ''}`;
   setFeedback(res.deferred ? res.output : t('apotheosis.aurbis.invoked', 'Decree enacted: {cmd} (-{cost} Faith{wNote}).', {
     cmd: clean,
     cost: res.faithSpent,
-    wNote: `${witnessNote}${orderNote}`,
+    wNote: `${witnessNote}${infNote}${apoNote}${orderNote}`,
   }), false);
   aurbisLog = [`> ${clean}\n${summary}`, ...aurbisLog].slice(0, 12);
   repaint();
@@ -977,10 +983,13 @@ function renderAurbisPage(detail, entity, repaint) {
       return;
     }
     const lacks = (state.faith || 0) < ev.faithCost;
+    const infPreview = ev.witnessInfluenceDelta
+      ? ` (${ev.witnessInfluenceDelta > 0 ? '+' : ''}${ev.witnessInfluenceDelta}% Inf)`
+      : '';
     const alignStr = ev.witnessDelta > 0
-      ? t('apotheosis.aurbis.witnessAligned', ' · Witnesses aligned (+{delta} Faith)', { delta: ev.witnessDelta })
+      ? `${t('apotheosis.aurbis.witnessAligned', ' · Witnesses aligned (+{delta} Faith)', { delta: ev.witnessDelta })}${infPreview}`
       : ev.witnessDelta < 0
-        ? t('apotheosis.aurbis.witnessOpposed', ' · Witnesses opposed ({delta} Faith)', { delta: ev.witnessDelta })
+        ? `${t('apotheosis.aurbis.witnessOpposed', ' · Witnesses opposed ({delta} Faith)', { delta: ev.witnessDelta })}${infPreview}`
         : '';
     previewEl.className = lacks
       ? 'apo-aurbis-preview err'
