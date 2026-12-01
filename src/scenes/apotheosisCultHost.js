@@ -35,6 +35,16 @@ import {
   getActiveCultSieges,
   resolveCultSiegeOutcome,
 } from '../systems/apotheosis/apotheosisCore.js';
+import {
+  buildChampionHuntSquad,
+  markChampionHuntTriggered,
+  getAlliedSiegeChampionSpec,
+} from '../systems/apotheosis/apotheosisChampionFate.js';
+import {
+  computeChampionFaithScaling,
+  applyApotheosisChampionStrength,
+} from '../systems/apotheosis/apotheosisStage2.js';
+import { applyChampion } from '../systems/champions.js';
 import { getPantheonDeity, ensurePantheonState } from '../systems/apotheosis/apotheosisStage3.js';
 import { LivingTamrielConfig, LIVING_URBAN_LOOT } from '../systems/living/livingConfig.js';
 import { goldStack } from '../systems/inventory.js';
@@ -1141,6 +1151,8 @@ export function createApotheosisCultHost(deps = {}) {
     teleToSiteCity,
     buildingDoors,
     currentLoc,
+    openRevenantFate = null,
+    playerYaw = null,
   } = deps;
   const _hatches = new Map(); // siteKey -> { site, pixel, localPose, locOrigin, mapTitle, worldPos, yaw, matrix, aabb, keeperPos, keeperAabb, remap }
   const _hatchBuckets = new Map(); // siteKey -> { bucket, sig }
@@ -1599,6 +1611,57 @@ export function createApotheosisCultHost(deps = {}) {
         rec.defenders.push(ally);
       }).catch(() => {});
     }
+
+    const alliedSpec = getAlliedSiegeChampionSpec(playerEntity);
+    if (alliedSpec) {
+      const aPos = spawnSiegePoint([ax, ay, az], [nx, nz], 3.2, 0);
+      Promise.resolve(spawnExteriorFoe(alliedSpec.mobile, aPos, {
+        yaw: Math.atan2(nx, nz),
+        level: pLevel + 3,
+        gender: alliedSpec.gender,
+        allied: true,
+        team: 'PlayerAlly',
+        loose: true,
+        transient: true,
+        managed: true,
+        feetGiven: true,
+      })).then((ally) => {
+        if (!ally) return;
+        const ext = typeof exteriorFoes === 'function' ? exteriorFoes() : exteriorFoes;
+        if (rec.dismissed) {
+          ext?.removeFoe?.(ally);
+          return;
+        }
+        ally.livingRole = 'cult_siege_allied_champion';
+        ally.allied = true;
+        ally.shipmate = true;
+        ally._siegeSiteKey = site.siteKey;
+        if (ally.entity) {
+          const scaling = computeChampionFaithScaling(Number(playerEntity?.apotheosis?.faith ?? 100), playerEntity);
+          applyApotheosisChampionStrength(ally.entity, scaling);
+          ally.entity.name = `${alliedSpec.title} (${alliedSpec.deityName})`;
+          ally.entity.team = 'PlayerAlly';
+          ally.entity.mobileTeam = 'PlayerAlly';
+          ally.entity.apotheosisPortfolio = alliedSpec.portfolio;
+          ally.entity.apotheosisAlliedSiegeChampion = alliedSpec;
+          ally.entity.skirmishNeutralToPlayer = true;
+          ally.entity.skirmishForceInfighting = true;
+        }
+        if (ally.ai) {
+          ally.ai.isHostile = true;
+          ally.ai.detected = true;
+          ally.ai.target = null;
+        }
+        applySiegeLootPolicy(ally);
+        rec.defenders.push(ally);
+        townTalk?.say?.(t(
+          'apotheosis.siege.alliedChampJoined',
+          'Allied reinforcement! {title} of {god} joins your sanctuary defense!',
+          { title: alliedSpec.title, god: alliedSpec.deityName },
+        ));
+      }).catch(() => {});
+    }
+
     return true;
   }
 
@@ -2124,6 +2187,148 @@ export function createApotheosisCultHost(deps = {}) {
     return { ok: true, message: `Teleported to ${chosenHatch.site.name} hatch in ${townLabel}.` };
   }
 
+  async function spawnChampionHunt({ godId = null, regionIndex = null, nowMinutes = null } = {}) {
+    if (typeof spawnExteriorFoe !== 'function') {
+      return { ok: false, message: 'Exterior foe spawner unavailable.' };
+    }
+    const nowMin = nowMinutes != null && Number.isFinite(Number(nowMinutes))
+      ? Math.trunc(Number(nowMinutes))
+      : Math.floor(worldMinutes?.() ?? 0);
+    const squad = buildChampionHuntSquad(playerEntity, {
+      godId,
+      playerLevel: Number(playerEntity?.level ?? 20) || 20,
+    });
+    const anchor = (typeof playerFeet === 'function' ? playerFeet() : null)
+      ?? (typeof playerPos === 'function' ? playerPos() : null)
+      ?? [0, 0, 0];
+    const yaw = typeof playerYaw === 'function' ? (Number(playerYaw()) || 0) : 0;
+    const reg = Number.isInteger(regionIndex)
+      ? regionIndex
+      : (Number.isInteger(playerEntity?.currentRegionIndex) ? playerEntity.currentRegionIndex : 17);
+
+    const cDist = 14.5;
+    const cx = anchor[0] + Math.sin(yaw) * cDist;
+    const cz = anchor[2] + Math.cos(yaw) * cDist;
+    const cy = typeof groundAt === 'function' ? (groundAt(cx, cz) ?? anchor[1]) : anchor[1];
+    const champPos = [cx, cy, cz];
+
+    const champFoe = await Promise.resolve(spawnExteriorFoe(squad.champion.mobile, champPos, {
+      yaw: Math.atan2(anchor[0] - cx, anchor[2] - cz),
+      level: squad.champion.level,
+      gender: squad.champion.gender,
+      allied: false,
+      team: 'PlayerEnemy',
+      loose: true,
+      transient: true,
+      managed: true,
+      feetGiven: true,
+    })).catch(() => null);
+
+    if (champFoe?.entity) {
+      try { applyChampion(champFoe.entity, squad.godId.length % 10, { own: false }); } catch { /* ignore */ }
+      champFoe.livingRole = 'apotheosis_hunt_champion';
+      champFoe.entity.noInstakill = true;
+      champFoe.entity.name = squad.champion.name;
+      champFoe.entity.team = 'PlayerEnemy';
+      champFoe.entity.mobileTeam = 'PlayerEnemy';
+      champFoe.entity.apotheosisPortfolio = squad.champion.portfolio;
+      champFoe.entity.apotheosisEnemyChampion = { ...squad.champion, regionIndex: reg };
+      if (Number.isFinite(champFoe.entity.maxHealth)) {
+        const boosted = Math.max(120, Math.round(champFoe.entity.maxHealth * 2.2));
+        champFoe.entity.maxHealth = boosted;
+        champFoe.entity.health = boosted;
+        champFoe.entity.currentHealth = boosted;
+      }
+      if (champFoe.ai) {
+        champFoe.ai.isHostile = true;
+        champFoe.ai.detected = true;
+        champFoe.ai.target = playerEntity;
+      }
+    }
+
+    const totalAcolytes = squad.acolytes.length;
+    for (let i = 0; i < totalAcolytes; i++) {
+      const ac = squad.acolytes[i];
+      const spread = (totalAcolytes === 1 ? 0 : (i / (totalAcolytes - 1)) - 0.5) * Math.PI * 0.85;
+      const dist = 11.5 + (i % 3) * 2.5;
+      const ax = anchor[0] + Math.sin(yaw + spread) * dist;
+      const az = anchor[2] + Math.cos(yaw + spread) * dist;
+      const ay = typeof groundAt === 'function' ? (groundAt(ax, az) ?? anchor[1]) : anchor[1];
+      Promise.resolve(spawnExteriorFoe(ac.mobile, [ax, ay, az], {
+        yaw: Math.atan2(anchor[0] - ax, anchor[2] - az),
+        level: ac.level,
+        gender: ac.gender,
+        allied: false,
+        team: 'PlayerEnemy',
+        loose: true,
+        transient: true,
+        managed: true,
+        feetGiven: true,
+      })).then((aFoe) => {
+        if (!aFoe) return;
+        aFoe.livingRole = 'apotheosis_hunt_acolyte';
+        if (aFoe.entity) {
+          aFoe.entity.name = `${squad.deityName} Acolyte`;
+          aFoe.entity.team = 'PlayerEnemy';
+          aFoe.entity.mobileTeam = 'PlayerEnemy';
+          aFoe.entity.apotheosisHuntAcolyte = true;
+          aFoe.entity.apotheosisPortfolio = ac.portfolio;
+        }
+        if (aFoe.ai) {
+          aFoe.ai.isHostile = true;
+          aFoe.ai.detected = true;
+          aFoe.ai.target = playerEntity;
+        }
+      }).catch(() => {});
+    }
+
+    markChampionHuntTriggered(playerEntity, nowMin);
+    const msg = t(
+      'apotheosis.hunt.ambushHud',
+      'A Champion of {god} ({title}) and {n} Acolytes ambush you!',
+      { god: squad.deityName, title: squad.champion.title, n: totalAcolytes },
+    );
+    townTalk?.say?.(msg);
+    return {
+      ok: true,
+      godId: squad.godId,
+      deityName: squad.deityName,
+      championName: squad.champion.name,
+      acolyteCount: totalAcolytes,
+      message: msg,
+    };
+  }
+
+  function judgeNearestChampion() {
+    const ext = typeof exteriorFoes === 'function' ? exteriorFoes() : exteriorFoes;
+    const list = Array.isArray(ext?.foes) ? ext.foes : [];
+    const anchor = (typeof playerFeet === 'function' ? playerFeet() : null)
+      ?? (typeof playerPos === 'function' ? playerPos() : null)
+      ?? [0, 0, 0];
+    let best = null;
+    let bestDistSq = Infinity;
+    for (const f of list) {
+      if (!f || f.dead || !f.entity?.apotheosisEnemyChampion) continue;
+      const fx = f.ai?.feet?.[0] ?? 0;
+      const fz = f.ai?.feet?.[2] ?? 0;
+      const dSq = (fx - anchor[0]) ** 2 + (fz - anchor[2]) ** 2;
+      if (dSq < bestDistSq) {
+        bestDistSq = dSq;
+        best = f;
+      }
+    }
+    if (!best) {
+      return { ok: false, message: 'No active hostile Divine Champion nearby. Run `apo hunt spawn` first.' };
+    }
+    if (!best.yielded) {
+      ext?.forceYieldChampion?.(best);
+    }
+    if (typeof openRevenantFate === 'function') {
+      openRevenantFate(best);
+    }
+    return { ok: true, message: `Opened Judgment for ${best.entity.apotheosisEnemyChampion.name}.` };
+  }
+
   return {
     frame,
     draw,
@@ -2138,6 +2343,8 @@ export function createApotheosisCultHost(deps = {}) {
     spawnCultSiegeBattle,
     dismissCultSiegeBattle,
     defendCultSiege,
+    spawnChampionHunt,
+    judgeNearestChampion,
   };
 }
 

@@ -99,6 +99,13 @@ import { peerEffectWorn } from '../net/peer/peerEffects.js';   // STOREFRONT: a 
 import { partyFoeLoses, partyFoeHits, partyFoeHeals, noteFighter, foeFighters, foeFightersUpTo, takeWholeBlow, PARTY_ME } from '../systems/party/partyScale.js';   // PSCALE1: a shared foe weighs whoever fights it
 import { stampWonWeapons, lootRarityOn } from '../systems/loot/lootRarity.js';   // SIGIL1: a body's weapons won online; BAL3: the ladder's switch, the wilds' threat's
 import { rollOfflinePreApotheosisSpoils } from '../systems/offlineRelicLoot.js';
+import {
+  beginApotheosisChampionYield,
+  buildChampionJudgmentModel,
+  resolveChampionJudgment,
+  CHAMPION_YIELD_MS,
+  CHAMPION_YIELD_REACH,
+} from '../systems/apotheosis/apotheosisChampionFate.js';
 import { corpseName, mobileEntityName, liveEntityName } from '../systems/worldTooltips.js'; import { questFoeSubs } from '../systems/quest/questFoeLine.js';   // QUEST-FOE-LINE: a quest's foe says whose it is; WORLD-HOVER: "<who> (dead)", the mod's own word (.cs:526); H2: and a LIVE one's, when it is not hostile (.cs:304-312)
 import { enemyDisplayName } from '../characters/enemy/enemyBasics.js';   // the port's own name, the index law in one place (a LIVE one's fallback)
 import { bloodCentre } from './hitEffects.js';   // AUDIT 24 (wave 39): EnemyBlood.ShowBloodSplash
@@ -1150,6 +1157,8 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       if (f.entity?.revenant?.id && !ownersWholeKill(_whole, { fromPlayer, peer }) && revenantLastStandDue(f)) { lastStand(f); return; }
       // RVN3 (Feud-Arc.md 14.2): one of rank 3 and up whose will this fight has not broken does not kneel - it tears away
       if (fates && revenantMayYield(f)) { if (!ownersWholeKill(_whole, { fromPlayer, peer }) && revenantWillHolds(f)) tearAway(f); else yieldFoe(f); return; }
+      // APOTHEOSIS 4.2: defeated Hostile Champion kneels for 3-choice Judgment (Execute / Spare / Convert)
+      if (f.entity?.apotheosisEnemyChampion && !f.yielded && !f.executing && !f.sparing) { yieldApotheosisChampion(f); return; }
       // X5: the SOUL TRAP intercept, where EnemyEntity.SetHealth's
       // override sits (:157-177) - before the death, every source alike.
       // AUDIT WORLD6b B2 (AUDIT WORLD2 B9's law, the dungeon's): a PEER's killing blow fills no Star of mine, tethers
@@ -1602,15 +1611,62 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     audio?.play3d?.(SOUND.BodyFall, [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]], 0.8, { maxDistance: 16 });   // it drops to its knees
     if (ev) revenantSay(ev, say);
   }
+  /** APOTHEOSIS 4.2: Hostile Champion defeated — freezes at 1 HP in kneeling yield for Judgment. */
+  function yieldApotheosisChampion(f) {
+    if (!f || !f.entity?.apotheosisEnemyChampion || f.dead) return false;
+    if (f.yielded) return true;
+    if (isLocalPlayerTarget(f.ai?.target) && f.ai?.detected) setEnemyAlert(playerEntity, false);
+    const res = beginApotheosisChampionYield(playerEntity, f, {
+      now: Date.now(),
+      isOnline: isOnlinePage() || _net != null,
+      rolls,
+    });
+    if (!res) return false;
+    if (f.ai) { f.ai.velX = 0; f.ai.velZ = 0; }
+    audio?.play3d?.(SOUND.BodyFall, [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]], 0.8, { maxDistance: 16 });
+    say?.(`${res.meta.name} yields! Activate to pass Judgment: Execute, Spare, or Convert.`);
+    return true;
+  }
   /** The choice's model for a kneeling one (the host's window), or null. */
   function fateFor(f) {
     if (!f || f.dead || !f.yielded || !foes.includes(f)) return null;
+    if (f.entity?.apotheosisEnemyChampion) {
+      return buildChampionJudgmentModel(playerEntity, f, { choose: (id) => chooseFate(f, id) });
+    }
     return fateModel(playerEntity, f, { choose: (id) => chooseFate(f, id) });
   }
   /** The player chose: KILL - the execution plays; SPARE - it is sworn and steps into its portal. */
   function chooseFate(f, id) {
     if (!f?.yielded || f.dead) return false;
     const at = [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]];
+    if (f.entity?.apotheosisEnemyChampion) {
+      const nowMin = typeof currentMinute === 'function' ? Number(currentMinute()) || 0 : (Number(currentMinute) || 0);
+      const reg = typeof regionIndex === 'function' ? regionIndex() : -1;
+      const res = resolveChampionJudgment(playerEntity, f, id, {
+        nowMinutes: nowMin,
+        regionIndex: Number.isInteger(reg) && reg >= 0 ? reg : (playerEntity?.currentRegionIndex ?? 17),
+      });
+      if (!res?.ok) {
+        if (res?.message) say?.(res.message);
+        return false;
+      }
+      if (id === 'kill') {
+        f.yielded = null;
+        f.executing = { at: Date.now(), apotheosisChampion: true, drops: res.drops ?? [], message: res.message };
+        audio?.play3d?.(SOUND.SwingLowPitch, at, 1, { maxDistance: 16 });
+        shake?.(1.4);
+        if (res.message) say?.(res.message);
+        return true;
+      }
+      if (id === 'spare' || id === 'convert') {
+        f.yielded = null;
+        f.sparing = { at: Date.now(), apotheosisChampion: true };
+        portals.openMine(at);
+        if (res.message) say?.(res.message);
+        return true;
+      }
+      return false;
+    }
     if (id === 'kill') {
       renownFoeStruck(f);   // AUDIT (2026-10-02): the execution is my blow - a kneel past RENOWN_ASSIST_MS paid nothing
       const ev = beginExecution(playerEntity, f, { now: Date.now(), rolls });
@@ -1643,6 +1699,22 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       if (spareDone(f, now)) questPoolOps.removeFoe(f);   // through: the companion layer stands it at the player's side
       return;
     }
+    if (f.yielded?.apotheosisChampion) {
+      if (f.ai && playerFeet) {
+        const dx = playerFeet[0] - f.ai.feet[0];
+        const dz = playerFeet[2] - f.ai.feet[2];
+        const distSq = dx * dx + dz * dz;
+        if (now - f.yielded.at >= CHAMPION_YIELD_MS || distSq > CHAMPION_YIELD_REACH * CHAMPION_YIELD_REACH) {
+          f.yielded = null;
+          portals.openMine([f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]]);
+          say?.(`${f.entity?.apotheosisEnemyChampion?.name ?? 'Champion'} slips away into a portal!`);
+          questPoolOps.removeFoe(f);
+          return;
+        }
+      }
+      f._mout = kneelPose(f, eye, now);
+      return;
+    }
     if (yieldStep(f, playerFeet, dt * 1000) === 'slip') { escapeFoe(f, { slip: true }); return; }
     f._mout = kneelPose(f, eye, now);
   }
@@ -1659,6 +1731,23 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
   }
   /** Burnt away: gone with no body - its kill counted - and where it knelt, its pile: all it carried, and its trophy. */
   function executionDone(f) {
+    if (f.executing?.apotheosisChampion) {
+      const feet = collider ? floorLanding(collider, [f.ai.feet[0], f.ai.feet[1] + 0.1, f.ai.feet[2]]) : [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]];
+      const items = Array.isArray(f.executing.drops) ? f.executing.drops : [];
+      f.dead = true;
+      f.executed = true;
+      f.executing = null;
+      if (typeof dropLoot === 'function' && items.length) {
+        try { dropLoot(items, feet); playRareDrop?.(audio, feet, items); } catch (e) { console.warn('[apotheosis] champion loot drop failed', e?.message ?? e); }
+      } else if (items.length) {
+        f.entity.items = items;
+        f.corpse = true;
+        f._diedAt = _now();
+        mintCorpse(f);
+      }
+      questPoolOps.removeFoe(f);
+      return;
+    }
     // AUDIT (2026-10-02): its pile lies on the ground (a flyer's knelt there already; a hover's never floats)
     const feet = collider ? floorLanding(collider, [f.ai.feet[0], f.ai.feet[1] + 0.1, f.ai.feet[2]]) : [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]];
     // AUDIT (2026-10-02): ITS SOUL - the kill door's X5 trap and V3 Star, which the yield ran ahead of: an execution is a
@@ -3589,7 +3678,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     // live (scenes/lootLines.js picks the Rare-or-better); a peer's body shows none - its list lives on its owner's side
     lootFinds: () => foes.filter((f) => f.dead && f.corpseMarker && !f.puppet && !f.corpseDisabled && f.entity?.items?.length).map((f) => ({ root: lootCrown(f.corpseMarker.pos, f.corpseMarker.size), items: f.entity.items })),
     // WORLD6b: the cell's stream - the net installed, my foes out, a peer's in, a peer's blow in, the puppets pruned
-    fateFor, chooseFate, companionFx, portals,   // REVENANT-FATE: a kneeling revenant's choice; COMPANION-PORTAL: this pool's portals
+    fateFor, chooseFate, forceYieldChampion: yieldApotheosisChampion, companionFx, portals,   // REVENANT-FATE: a kneeling revenant's choice; COMPANION-PORTAL: this pool's portals
     // SAILING-CABINS: withdraw exterior actors on the same sequence while the boat heartbeat continues.
     emptyFoesFrame: () => ({ n: ++_foesSeq, k: _net?.room?.() ?? null, full: 1, f: [] }),
     setNet, foesFrame, applyFoes, applyHit, spellToOwner, pruneOwners, clearPuppets, handOverFrame, handOver, dropOwnLive,

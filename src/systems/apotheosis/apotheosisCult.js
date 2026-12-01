@@ -381,12 +381,22 @@ export function ensureCultState(entity) {
       edicts: {},
       sanctuaryKeys: {},
       altarStyle: CULT_ALTAR_STYLES[0].id,
+      lastChampionHuntMinutes: null,
+      championsJudged: { executed: 0, spared: 0, converted: 0 },
     };
   } else {
     if (!existing.sites || typeof existing.sites !== 'object') existing.sites = {};
     if (!existing.edicts || typeof existing.edicts !== 'object') existing.edicts = {};
     if (!existing.sanctuaryKeys || typeof existing.sanctuaryKeys !== 'object') existing.sanctuaryKeys = {};
     if (!existing.altarStyle) existing.altarStyle = CULT_ALTAR_STYLES[0].id;
+    if (existing.lastChampionHuntMinutes === undefined) existing.lastChampionHuntMinutes = null;
+    if (!existing.championsJudged || typeof existing.championsJudged !== 'object') {
+      existing.championsJudged = { executed: 0, spared: 0, converted: 0 };
+    } else {
+      if (existing.championsJudged.executed == null) existing.championsJudged.executed = 0;
+      if (existing.championsJudged.spared == null) existing.championsJudged.spared = 0;
+      if (existing.championsJudged.converted == null) existing.championsJudged.converted = 0;
+    }
   }
   const hasOwned = Object.values(entity.apotheosis.cult.sites).some((s) => s?.ownerId === 'player');
   if (hasOwned) {

@@ -110,6 +110,8 @@ import {
   getChampionAuraInfo,
   getApotheosisApostasyInfo,
   clearApotheosisApostasy,
+  getChampionHuntStatus,
+  clearChampionHuntCooldown,
   getPreachStatus,
   attemptTownsfolkPreach,
   resetPreachDailyForDebug,
@@ -4824,6 +4826,43 @@ async function handleApotheosisCommand(args = []) {
       ? `Apostasy: ${info.stacks}/${info.maxStacks} (-${info.faithPenaltyPct}% Faith gain, -${info.preachPenaltyPct}% Preach chance). Commune at your Altar to cleanse 1/day.`
       : 'Apostasy: 0/5 (no penalty).';
   }
+  if (sub === 'hunt') {
+    const nowMin = Math.floor(worldMinutes());
+    const act = String(args[1] ?? 'status').toLowerCase();
+    if (act === 'cooldown' && String(args[2] ?? '').toLowerCase() === 'clear') {
+      clearChampionHuntCooldown(playerEntity);
+      return 'Cleared Hostile Champion Hunt cooldown.';
+    }
+    if (act === 'spawn') {
+      const godId = args[2] ? String(args[2]).toLowerCase() : null;
+      if (!sceneCtx?.spawnChampionHunt) {
+        return 'Champion Hunt spawner unavailable in this scene.';
+      }
+      Promise.resolve(sceneCtx.spawnChampionHunt({ godId, nowMinutes: nowMin })).then((res) => {
+        if (res?.message) sceneCtx.hudSay?.(res.message);
+      });
+      return `Dispatching Hostile Champion Hunt${godId ? ` (${godId})` : ''}...`;
+    }
+    const st = getChampionHuntStatus(playerEntity, nowMin);
+    const remHrs = Math.ceil(st.cooldownRemainingMinutes / 60);
+    const godsList = st.eligibleDeities.length > 0
+      ? st.eligibleDeities.map((d) => `${d.id}(${d.status}:${d.relation})`).join(', ')
+      : 'none';
+    return [
+      `Champion Hunt: ascended=${st.ascended}, hostility=${st.hostilityMode}, cooldown=${st.cooldownRemainingMinutes > 0 ? `${remHrs}h left` : 'ready'} (base ${Math.round(st.cooldownMinutes / 1440 * 10) / 10}d)`,
+      `Living Tamriel encounterScale=${st.encounterScale} -> ${st.acolyteRange[0]}-${st.acolyteRange[1]} Acolytes`,
+      `Eligible War/Hostile Deities (${st.eligibleDeities.length}): ${godsList}`,
+      `Judged Tally: ${st.judged.executed} Executed, ${st.judged.spared} Spared, ${st.judged.converted} Converted`,
+      'Usage: apo hunt [status | spawn [godId] | cooldown clear]',
+    ].join('\n');
+  }
+  if (sub === 'judge') {
+    if (!sceneCtx?.judgeNearestChampion) {
+      return 'Champion Judgment unavailable in this scene.';
+    }
+    const res = sceneCtx.judgeNearestChampion();
+    return res?.message ?? 'Judgment invoked.';
+  }
   if (sub === 'spellsword' || sub === 'ready') {
     return runApotheosisSpellswordSetup();
   }
@@ -4831,7 +4870,7 @@ async function handleApotheosisCommand(args = []) {
     resetApotheosisForDebug(playerEntity);
     return 'Apotheosis state reset to mortal aspirant (Fate Weight override cleared).';
   }
-  return 'Usage: apotheosis [status | spellsword | ready | artifacts [n] | fate <ready|full> | faith [n|max] | decay [days] | witness [n|clear] | aurbis <cmd...> | portfolio <war|magic|shadows|order> | champion [party|status|hurt [pct]|clear] | preach [status|reset|polite|normal|blunt [crit|success|fail]] | apostasy [get|set <n>|clear] | pantheon [status|tick|log|offer|pact|ally|war|truce|discord|rep] | influence [reg|set] | geopolitics <war|peace> <rA> <rB> | cult <status|list|tp|found|unlock|key|clear|consecrate|upgrade|branch|edict> | siege <status|start|defend|win|lose> | war <status|start|here|skirmish|support|truce> | set <metric> [v] | mantella [usurp] | tp <...> | quest <...> | rebirth | reset]';
+  return 'Usage: apotheosis [status | spellsword | ready | artifacts [n] | fate <ready|full> | faith [n|max] | decay [days] | witness [n|clear] | aurbis <cmd...> | portfolio <war|magic|shadows|order> | champion [party|status|hurt [pct]|clear] | hunt [status|spawn [godId]|cooldown clear] | judge | preach [status|reset|polite|normal|blunt [crit|success|fail]] | apostasy [get|set <n>|clear] | pantheon [status|tick|log|offer|pact|ally|war|truce|discord|rep] | influence [reg|set] | geopolitics <war|peace> <rA> <rB> | cult <status|list|tp|found|unlock|key|clear|consecrate|upgrade|branch|edict> | siege <status|start|defend|win|lose> | war <status|start|here|skirmish|support|truce> | set <metric> [v] | mantella [usurp] | tp <...> | quest <...> | rebirth | reset]';
 }
 
 registerAurbisRuntime({

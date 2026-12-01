@@ -441,8 +441,9 @@ import {
   tickChampionSupportAuras,
   getActiveWarForRegion,
   shouldInterruptFastTravelForWar,
+  shouldTriggerChampionHunt,
 } from '../systems/apotheosis/apotheosisCore.js';
-import { setApotheosisRebirthHook, setApotheosisRebirthFailedHook, APOTHEOSIS_REBIRTH_MINUTES } from '../systems/apotheosis/apotheosisLive.js';
+import { isAscendedGod, setApotheosisRebirthHook, setApotheosisRebirthFailedHook, APOTHEOSIS_REBIRTH_MINUTES } from '../systems/apotheosis/apotheosisLive.js';
 import {
   isDirenniTowerLocation,
   isMantellanCruxLocation,
@@ -16099,6 +16100,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       let interruptedEventType = null;
       let interruptedRegionIdx = 0;
       let interruptedWarDesc = null;
+      let interruptedHuntGodId = null;
       if (!partyArrival) {
         const curPixel = playerTravelPixel();
         const regIdx = maps?.getRegionIndexAt ? (maps.getRegionIndexAt(curPixel.x, curPixel.y) ?? 0) : 0;
@@ -16136,6 +16138,35 @@ export async function bootWorld(canvas, renderer, params, status) {
             targetPixelY = landing.y;
             travelMinutes = landing.minutes;
             townTalk.say(t('apotheosis.skirmish.fastTravelInterruptHud', 'Warring banners block the road ahead!'));
+          }
+        }
+
+        // APOTHEOSIS PHASE 4.2: Hostile Champion Hunt Fast-Travel Interrupt (LAND-ONLY, NEVER AT SEA!)
+        if (!interruptedEventType && !sailingTrip && landSpot) {
+          const huntCheck = shouldTriggerChampionHunt(playerEntity, evalRegIdx, worldMinutes(), {
+            isOcean: false,
+            isAfloat: false,
+            inCity: false,
+            isFastTravel: true,
+          });
+          if (huntCheck.trigger) {
+            const landing = resolveInterruptLanding({
+              eventType: 'apotheosis_champion_hunt',
+              spot: spotInfo,
+              destPixel: pick.pixel,
+              computedMinutes: computed.minutes,
+              sailingNow,
+              travelShip: !!opts?.travelShip,
+            });
+            if (landing) {
+              interruptedEventType = 'apotheosis_champion_hunt';
+              interruptedHuntGodId = huntCheck.godId;
+              interruptedRegionIdx = huntCheck.regionIndex ?? evalRegIdx;
+              targetPixelX = landing.x;
+              targetPixelY = landing.y;
+              travelMinutes = landing.minutes;
+              townTalk.say(t('apotheosis.hunt.fastTravelInterruptHud', 'A hostile god’s Champion bars your road!'));
+            }
           }
         }
 
@@ -16327,6 +16358,12 @@ export async function bootWorld(canvas, renderer, params, status) {
               },
             ],
           }));
+        } else if (interruptedEventType === 'apotheosis_champion_hunt') {
+          cultHost?.spawnChampionHunt?.({
+            godId: interruptedHuntGodId,
+            regionIndex: interruptedRegionIdx,
+            nowMinutes: worldMinutes(),
+          });
         } else if (interruptedEventType !== 'war_skirmish') {
           const pf = walkMode && playerSpawned ? player.feetAt() : cam.pos;
           const interruptKind = interruptedEventType === TRAVEL_EVENT_TYPE.AMBUSH
@@ -29759,6 +29796,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // underfoot's Hearth Offerings stood at their doors, taken from and filled; the Wyrd Sisters' window; the finds' doors.
   // The dressing and the Sisters themselves are the build's (scenes/pixelBuild.js, world/witchesDecor.js)
   witches = FORK_FLAGS.ENABLE_SEASONAL_EVENTS ? createWitchesHost({ built, renderer, pipeline, onlineHomes, townTalk, state, player, saveSoon, chatNotice, mode: _mode, get online() { return online; } }) : null;
+  let _nextWildHuntPollAt = 0;
   const cultHost = createApotheosisCultHost({
     built: () => built,
     renderer,
@@ -29803,6 +29841,8 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     buildingDoors: () => buildingDoors,
     currentLoc: () => _questLoc(),
+    openRevenantFate: (rec) => openRevenantFate(rec),
+    playerYaw: () => cam.yaw,
   });
   const roadShrinesHost = createApotheosisRoadShrinesHost({
     built: () => built,
@@ -31537,6 +31577,8 @@ export async function bootWorld(canvas, renderer, params, status) {
       : (cultHost?.teleportNearCultTarget?.(kind) ?? { ok: false, message: 'Cult runtime unavailable.' })),
     defendCultSiege: (siteKey, opts) => cultHost?.defendCultSiege?.(siteKey, opts) ?? Promise.resolve({ ok: false, reason: 'Cult runtime unavailable.' }),
     dismissCultSiegeBattle: (siteKey) => cultHost?.dismissCultSiegeBattle?.(siteKey) ?? 0,
+    spawnChampionHunt: (opts) => cultHost?.spawnChampionHunt?.(opts) ?? Promise.resolve({ ok: false, message: 'Cult runtime unavailable.' }),
+    judgeNearestChampion: () => cultHost?.judgeNearestChampion?.() ?? { ok: false, message: 'Cult runtime unavailable.' },
     spawnWarSkirmish: (opts) => livingSceneHostOf()?.spawnWarSkirmishNow?.(opts) ?? { ok: false, reason: 'Living scene unavailable.' },
     getCultCity: () => ({ mapId: _questLoc()?.mapTableData?.mapId ?? 0, regionIndex: _questRegionIndex(), locationName: _questLoc()?.name ?? '' }),
     hudSay: (msg) => townTalk?.say?.(msg),
@@ -35841,6 +35883,31 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     portFrame();   // SHIPYARDS: each port town's shipyard and lighthouse stood where it is built, before the lights (its lamp)
     witches?.frame();   // WITCH1: the town underfoot's Hearth Offerings stood, before the lights (their lanterns)
     cultHost?.frame();
+    if (now >= _nextWildHuntPollAt) {
+      _nextWildHuntPollAt = now + 30000;
+      if (
+        _mode() === 'exterior'
+        && playerSpawned
+        && walkMode
+        && !_questLoc()
+        && !csaAboard?.aboard?.boat
+        && isAscendedGod(playerEntity)
+      ) {
+        const hunt = shouldTriggerChampionHunt(playerEntity, _questRegionIndex(), worldMinutes(), {
+          isOcean: false,
+          isAfloat: false,
+          inCity: false,
+          isFastTravel: false,
+        });
+        if (hunt.trigger) {
+          cultHost?.spawnChampionHunt?.({
+            godId: hunt.godId,
+            regionIndex: hunt.regionIndex,
+            nowMinutes: worldMinutes(),
+          });
+        }
+      }
+    }
     roadShrinesHost?.frame();
     miniDungeonsHost?.frame();
     // Lanterns on 17:00-08:00, flickering verbatim; pixel-local lights

@@ -1065,6 +1065,59 @@ export function summonApotheosisChampions(playerEntity, count = 1, { faithAtCast
   };
 }
 
+/**
+ * Recruits a converted enemy Champion into `apotheosisChampionParty` for 24 hours
+ * without dismissing existing summoned Champions, wearing the player's Portfolio aura.
+ */
+export function recruitConvertedApotheosisChampion(
+  playerEntity,
+  { godId, deityName = '', title = 'Converted Champion', mobile, gender = 'male', nowMinutes = null } = {},
+) {
+  const apo = normalizeStage2Fields(playerEntity);
+  const portfolio = APOTHEOSIS_CHAMPION_TEMPLATES[apo?.portfolio] ? apo.portfolio : 'war';
+  const resolvedNow = nowMinutes != null && Number.isFinite(Number(nowMinutes))
+    ? Math.trunc(Number(nowMinutes))
+    : (playerEntity?._lastWorldMinutes != null && Number.isFinite(Number(playerEntity._lastWorldMinutes))
+      ? Math.trunc(Number(playerEntity._lastWorldMinutes))
+      : Math.trunc(Number(getAurbisRuntime()?.getWorldMinutes?.() ?? 0) || 0));
+  const scaling = computeChampionFaithScaling(Number(apo?.faith ?? APOTHEOSIS_INITIAL_FAITH), playerEntity);
+  const expiresAtMinutes = resolvedNow + APOTHEOSIS_CHAMPION_DURATION_MINUTES;
+
+  if (_activeChampions.length >= 6) {
+    const idx = _activeChampions.findIndex((c) => !c.isConvertedChampion);
+    _activeChampions.splice(idx >= 0 ? idx : 0, 1);
+  }
+
+  const id = `apochamp_conv_${Date.now().toString(36)}_${_championIdCounter++}`;
+  const rec = {
+    id,
+    key: `apochamp:${id}`,
+    boat: 'apochamp',
+    name: id,
+    roleId: `converted_${godId ?? 'unknown'}`,
+    title: `${title}${deityName ? ` (${deityName})` : ''} (Rank ${scaling.romanRank})`,
+    portfolio,
+    isConvertedChampion: true,
+    convertedFromDeityId: godId ?? null,
+    mobile: mobile ?? MOBILE_TYPES.Knight,
+    gender: gender || 'male',
+    health: null,
+    maxHealth: null,
+    faithAtCast: scaling.faithAtCast,
+    rank: scaling.rank,
+    romanRank: scaling.romanRank,
+    healthMult: scaling.healthMult,
+    damageScale: scaling.damageScale,
+    summonedAtMinutes: resolvedNow,
+    expiresAtMinutes,
+    stance: 'follow',
+    dead: false,
+    expired: false,
+  };
+  _activeChampions.push(rec);
+  return rec;
+}
+
 /** Checks 24h expiry on active Divine Champions and fires localized notification on departure. */
 export function tickApotheosisChampions(nowMinutes = 0, { onExpired = null } = {}) {
   if (!Number.isFinite(Number(nowMinutes)) || _activeChampions.length === 0) {

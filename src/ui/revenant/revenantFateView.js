@@ -33,6 +33,8 @@ export const FATE_CSS = `
 .pack-shell .fate-opt[data-rarity="legendary"] .fate-trophy { color: #e07a2e; }
 .pack-shell .fate-opt.is-kill .fate-verb { color: #e07060; }
 .pack-shell .fate-opt.is-spare .fate-verb { color: #8fc7a0; }
+.pack-shell .fate-opt.is-convert .fate-verb { color: #d8b4fe; }
+.pack-shell .fate-opt.is-convert .fate-glyph { color: #c084fc; }
 .pack-shell .fate-opt .fate-verb { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; display: block; }
 .pack-shell .fate-opt small { display: block; font-size: 11px; color: #b8b0a0; white-space: normal; }
 .pack-shell .fate-opt[disabled] { opacity: 0.55; cursor: not-allowed; }
@@ -88,7 +90,7 @@ export function fateColumn(fate, picked, { el, trophyTile = null, portrait = nul
     else {
       const face = el('span', 'fate-face');
       if (!(portrait && portrait(face, fate.portrait)))
-        face.append(el('span', 'fate-glyph', o.id === 'kill' ? '☠' : '✦'));
+        face.append(el('span', 'fate-glyph', o.id === 'kill' ? '☠' : o.id === 'convert' ? '✧' : '✦'));
       row.append(face);
     }
     const mid = el('span', 'itemname');
