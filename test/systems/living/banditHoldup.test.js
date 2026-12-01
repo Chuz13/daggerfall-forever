@@ -28,6 +28,9 @@ import {
   resolveHoldupKinPeace,
   resolveHoldupKinBetray,
   BANDIT_HOLDUP_BETRAYAL_REP_PENALTY,
+  planBanditAmbushRing,
+  HOLDUP_MIN_PLAYER_DIST_M,
+  HOLDUP_MIN_ACTOR_SPACING_M,
 } from '../../../src/systems/living/banditHoldup.js';
 import {
   LIVING_ENCOUNTER_SCALE,
@@ -631,5 +634,94 @@ describe('Bandit Holdup (Living Tamriel)', () => {
     assert.equal(kinPlayer.factionRep.dict.get(THE_THIEVES_GUILD).rep, 30 + BANDIT_HOLDUP_BETRAYAL_REP_PENALTY);
     assert.equal(pool.length, 5);
     assert.equal(pool[0].ai.isHostile, true);
+  });
+
+  it('places 360-degree ambush ring around player, forms alley pincers, and avoids roofs/cliffs', () => {
+    // 1. Open road 360° surround (HIGH scale: 1 leader + 19 subordinates)
+    const roster = buildBanditHoldupRoster({ subordinateCount: 19, playerLevel: 8, inTown: false });
+    const ring = planBanditAmbushRing({
+      playerFeet: [10, 2, 20],
+      facingYaw: 0, // looking +Z
+      subordinates: roster,
+      inTown: false,
+      heightAt: () => 2,
+      rng: () => 0.5,
+    });
+
+    assert.equal(ring.subordinates.length, 19);
+    // Leader in front of facingYaw (+Z)
+    assert.ok(ring.leader.feet[2] > 20 + HOLDUP_MIN_PLAYER_DIST_M);
+    assert.ok(ring.leader.dist >= HOLDUP_MIN_PLAYER_DIST_M && ring.leader.dist <= 9.0);
+
+    const allSpots = [ring.leader, ...ring.subordinates];
+    for (let i = 0; i < allSpots.length; i++) {
+      const a = allSpots[i];
+      assert.ok(a.feet.every(Number.isFinite) && Number.isFinite(a.yaw));
+      const dPlayer = Math.hypot(a.feet[0] - 10, a.feet[2] - 20);
+      assert.ok(dPlayer >= HOLDUP_MIN_PLAYER_DIST_M - 1e-6, `Actor ${i} too close: ${dPlayer}`);
+      const expectedYaw = Math.atan2(10 - a.feet[0], 20 - a.feet[2]);
+      assert.ok(Math.abs(a.yaw - expectedYaw) < 1e-4, `Actor ${i} not facing player`);
+      for (let j = i + 1; j < allSpots.length; j++) {
+        const dPair = Math.hypot(a.feet[0] - allSpots[j].feet[0], a.feet[2] - allSpots[j].feet[2]);
+        assert.ok(dPair >= HOLDUP_MIN_ACTOR_SPACING_M - 1e-6, `Actors ${i},${j} overlap: ${dPair}`);
+      }
+    }
+
+    // Verify 360° coverage: left (-X), right (+X), and behind (-Z) all occupied
+    assert.ok(ring.subordinates.some((s) => s.feet[0] < 10 - 2));
+    assert.ok(ring.subordinates.some((s) => s.feet[0] > 10 + 2));
+    assert.ok(ring.subordinates.some((s) => s.feet[2] < 20 - 2));
+
+    // Archers/casters stand farther on average than melee
+    const ranged = ring.subordinates.filter((s) => s.tacticalRole === 'archer' || s.tacticalRole === 'caster');
+    const melee = ring.subordinates.filter((s) => s.tacticalRole !== 'archer' && s.tacticalRole !== 'caster');
+    const avg = (arr) => arr.reduce((sum, s) => sum + s.dist, 0) / arr.length;
+    assert.ok(avg(ranged) > avg(melee));
+
+    // 2. Narrow city alley (walls at x = ±2.0 around player at [0,0,0]) -> pincers along +Z and -Z
+    const alleyRaycast = (origin, dir, maxDist) => {
+      // Horizontal LOS rays from eye level
+      if (dir[1] === 0 && Math.abs(dir[0]) > 1e-4) {
+        const tPos = (2.0 - origin[0]) / dir[0];
+        const tNeg = (-2.0 - origin[0]) / dir[0];
+        const hitT = [tPos, tNeg].filter((t) => t > 0 && t <= maxDist).sort((a, b) => a - b)[0];
+        if (hitT != null) return { dist: hitT, back: false };
+      }
+      return null;
+    };
+    const alleyRing = planBanditAmbushRing({
+      playerFeet: [0, 0, 0],
+      facingYaw: 0,
+      subordinates: buildBanditHoldupRoster({ subordinateCount: 4, playerLevel: 4, inTown: true }),
+      inTown: true,
+      heightAt: () => 0,
+      raycastHit: alleyRaycast,
+      rng: () => 0.5,
+    });
+    assert.ok(alleyRing.subordinates.length >= 3);
+    for (const s of [alleyRing.leader, ...alleyRing.subordinates]) {
+      assert.ok(Math.abs(s.feet[0]) < 2.0, `Spawned behind alley wall: x=${s.feet[0]}`);
+      assert.ok(Math.hypot(s.feet[0], s.feet[2]) >= HOLDUP_MIN_PLAYER_DIST_M - 1e-6);
+    }
+    assert.ok(alleyRing.subordinates.some((s) => s.feet[2] < -HOLDUP_MIN_PLAYER_DIST_M + 0.1));
+
+    // 3. Cliff (+10m for x > 3) & roof (for z < -3) -> zero actors on cliff/roof or on player
+    const hazardRing = planBanditAmbushRing({
+      playerFeet: [0, 0, 0],
+      facingYaw: 0,
+      subordinates: buildBanditHoldupRoster({ subordinateCount: 4, playerLevel: 4, inTown: false }),
+      inTown: false,
+      heightAt: (x) => (x > 3 ? 10 : 0),
+      raycastHit: (origin, dir) => {
+        if (dir[1] === -1 && origin[2] < -3) return { dist: 12 }; // surfaceY = 3m above ground -> roof
+        return null;
+      },
+      rng: () => 0.5,
+    });
+    for (const s of [hazardRing.leader, ...hazardRing.subordinates]) {
+      assert.ok(s.feet[0] <= 3, `Spawned on cliff: x=${s.feet[0]}`);
+      assert.ok(s.feet[2] >= -3, `Spawned on roof: z=${s.feet[2]}`);
+      assert.ok(Math.hypot(s.feet[0], s.feet[2]) >= HOLDUP_MIN_PLAYER_DIST_M - 1e-6);
+    }
   });
 });

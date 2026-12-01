@@ -44,6 +44,13 @@ import { setLightSource } from '../lightSource.js';
 import { isBagItem } from '../../net/bagLaw.js';
 import { isAnyLich } from '../necromancy/lichdomStatus.js';
 import { isAscendedGod } from '../apotheosis/apotheosisLive.js';
+import { checkCampFootprintSlope, snapPropToGround } from './campInjector.js';
+import {
+  bodyFits,
+  lodgedIn as defaultLodgedIn,
+  freeLodgedFeet as defaultFreeLodgedFeet,
+  FOE_SPACING_GAP,
+} from '../../characters/foeSpacing.js';
 
 export const BANDIT_HOLDUP_BASE_COUNT = 5;
 export const BANDIT_HOLDUP_TOWN_CAP = 14;
@@ -53,6 +60,10 @@ export const BANDIT_HOLDUP_MAGIC_COST = 30;
 export const BANDIT_HOLDUP_KIN_REP_MIN = 20;
 export const BANDIT_HOLDUP_KINGPIN_REP_MIN = MAX_REPUTATION - 5;
 export const BANDIT_HOLDUP_BETRAYAL_REP_PENALTY = -20;
+
+export const HOLDUP_MIN_PLAYER_DIST_M = 3.5;
+export const HOLDUP_MIN_ACTOR_SPACING_M = Math.max(1.4, FOE_SPACING_GAP);
+export const HOLDUP_MAX_HEIGHT_DELTA_M = 3.5;
 
 export const HOLDUP_CONTEXT = Object.freeze({
   ROAD_DAY: 'ROAD_DAY',
@@ -1094,4 +1105,227 @@ export function resolveHoldupKinBetray({ playerEntity }) {
     underworldRepDelta: BANDIT_HOLDUP_BETRAYAL_REP_PENALTY,
     startHostile: true,
   });
+}
+
+function isSpotBlocked(spot, { lodgedIn, collider, freeLodgedFeet, heightAt, px, py, pz }) {
+  const checkBlocked = (pt) =>
+    Boolean(
+      (lodgedIn && lodgedIn(pt)) ||
+        (collider && (defaultLodgedIn(collider, pt) || !bodyFits(collider, pt))),
+    );
+  if (!checkBlocked(spot)) return false;
+
+  const nudged = [...spot];
+  const freed =
+    (typeof freeLodgedFeet === 'function' && freeLodgedFeet(nudged)) ||
+    (collider && defaultFreeLodgedFeet(collider, nudged));
+  if (!freed) return true;
+
+  nudged[1] = snapPropToGround(heightAt, nudged[0], nudged[2], 0, nudged[1]);
+  if (!Number.isFinite(nudged[1])) return true;
+  if (Math.hypot(nudged[0] - px, nudged[2] - pz) < HOLDUP_MIN_PLAYER_DIST_M) return true;
+  if (Math.abs(nudged[1] - py) > HOLDUP_MAX_HEIGHT_DELTA_M) return true;
+  if (checkBlocked(nudged)) return true;
+
+  spot[0] = nudged[0];
+  spot[1] = nudged[1];
+  spot[2] = nudged[2];
+  return false;
+}
+
+/**
+ * Plans a safe 360-degree ambush encirclement around the player:
+ *  - Leader stands in front of `facingYaw` (6-8m) so the player faces them on dialog open.
+ *  - Subordinates surround 360° (melee 5.5-8.5m, archers/casters 9.5-13.5m), pulling inside
+ *    walls/alleys ("pincer ambush") and rejecting roofs, cliffs, and overlapping capsules.
+ *
+ * @param {Object} params
+ * @param {number[]} params.playerFeet
+ * @param {number} [params.facingYaw=0]
+ * @param {Array<{ mobileType: number, name: string, tacticalRole?: string }>} [params.subordinates=[]]
+ * @param {boolean} [params.inTown=false]
+ * @param {((x: number, z: number) => number)|null} [params.heightAt=null]
+ * @param {((origin: number[], dir: number[], maxDist: number) => ({ dist: number, back?: boolean }|null))|null} [params.raycastHit=null]
+ * @param {any} [params.collider=null]
+ * @param {((feet: number[]) => boolean)|null} [params.lodgedIn=null]
+ * @param {((feet: number[]) => boolean)|null} [params.freeLodgedFeet=null]
+ * @param {() => number} [params.rng=Math.random]
+ */
+export function planBanditAmbushRing({
+  playerFeet,
+  facingYaw = 0,
+  subordinates = [],
+  inTown = false,
+  heightAt = null,
+  raycastHit = null,
+  collider = null,
+  lodgedIn = null,
+  freeLodgedFeet = null,
+  rng = Math.random,
+}) {
+  const px = Number.isFinite(playerFeet?.[0]) ? Number(playerFeet[0]) : 0;
+  const pz = Number.isFinite(playerFeet?.[2]) ? Number(playerFeet[2]) : 0;
+  const baseH = typeof heightAt === 'function' ? heightAt(px, pz) : Number(playerFeet?.[1] ?? 0);
+  const py = Number.isFinite(playerFeet?.[1])
+    ? Number(playerFeet[1])
+    : (Number.isFinite(baseH) ? baseH : 0);
+  const yaw0 = Number.isFinite(facingYaw) ? facingYaw : 0;
+
+  /** @type {number[][]} */
+  const placedFeet = [];
+
+  const validateRingSpot = (angle, targetDist) => {
+    if (!Number.isFinite(angle) || !Number.isFinite(targetDist)) return null;
+    const dx = Math.sin(angle);
+    const dz = Math.cos(angle);
+    let dist = targetDist;
+
+    if (typeof raycastHit === 'function') {
+      const hit = raycastHit([px, py + 1.2, pz], [dx, 0, dz], targetDist + 1.0);
+      if (hit && Number.isFinite(hit.dist) && hit.back !== true && hit.dist < targetDist + 1.0) {
+        dist = hit.dist - 1.2;
+        if (dist < HOLDUP_MIN_PLAYER_DIST_M) return null;
+      }
+    }
+
+    const bx = px + dx * dist;
+    const bz = pz + dz * dist;
+    const rawY = typeof heightAt === 'function' ? heightAt(bx, bz) : py;
+    if (!Number.isFinite(rawY) || Math.abs(rawY - py) > HOLDUP_MAX_HEIGHT_DELTA_M) {
+      return null;
+    }
+
+    const slope = checkCampFootprintSlope(heightAt, bx, bz, 1.0, 1.35);
+    if (!slope.suitable) return null;
+
+    const spot = [bx, snapPropToGround(heightAt, bx, bz, 0, rawY), bz];
+    if (!Number.isFinite(spot[1])) return null;
+
+    if (typeof raycastHit === 'function') {
+      const topHit = raycastHit([bx, spot[1] + 15, bz], [0, -1, 0], 25);
+      if (topHit && Number.isFinite(topHit.dist)) {
+        const surfaceY = spot[1] + 15 - topHit.dist;
+        if (surfaceY - spot[1] > 0.85) return null;
+      }
+      const skyHit = raycastHit([bx, spot[1] + 1.8, bz], [0, 1, 0], 2.5);
+      if (skyHit && Number.isFinite(skyHit.dist) && skyHit.back !== true) {
+        return null;
+      }
+    }
+
+    if (isSpotBlocked(spot, { lodgedIn, collider, freeLodgedFeet, heightAt, px, py, pz })) {
+      return null;
+    }
+
+    for (const other of placedFeet) {
+      if (Math.hypot(spot[0] - other[0], spot[2] - other[2]) < HOLDUP_MIN_ACTOR_SPACING_M) {
+        return null;
+      }
+    }
+
+    const rawYaw = Math.atan2(px - spot[0], pz - spot[2]);
+    return {
+      feet: spot,
+      yaw: Number.isFinite(rawYaw) ? rawYaw : 0,
+      dist: Math.hypot(spot[0] - px, spot[2] - pz),
+    };
+  };
+
+  // 1. Place leader in front of player's gaze
+  const leaderFansDeg = [0, 25, -25, 45, -45, 75, -75, 110, -110, 150, -150, 180];
+  const leaderDists = inTown ? [6.5, 5.0, 4.0] : [7.0, 5.5, 4.2];
+  const leaderJitter = (rng() - 0.5) * 0.45;
+  let leaderSpot = null;
+
+  for (const deg of leaderFansDeg) {
+    const ang = yaw0 + (deg * Math.PI) / 180 + (deg === 0 ? leaderJitter : 0);
+    for (const d of leaderDists) {
+      leaderSpot = validateRingSpot(ang, d);
+      if (leaderSpot) break;
+    }
+    if (leaderSpot) break;
+  }
+
+  if (!leaderSpot) {
+    const fx = px + Math.sin(yaw0) * 5.0;
+    const fz = pz + Math.cos(yaw0) * 5.0;
+    const fy = snapPropToGround(heightAt, fx, fz, 0, py);
+    const fYaw = Math.atan2(px - fx, pz - fz);
+    leaderSpot = {
+      feet: [fx, Number.isFinite(fy) ? fy : py, fz],
+      yaw: Number.isFinite(fYaw) ? fYaw : 0,
+      dist: 5.0,
+    };
+  }
+  placedFeet.push(leaderSpot.feet);
+
+  // 2. Place subordinates across 360° around the player
+  const sectorCount = 24;
+  const allSectors = Array.from({ length: sectorCount }, (_, k) => {
+    const step = (k / sectorCount) * Math.PI * 2;
+    return yaw0 + Math.PI / 6 + step;
+  });
+
+  const subPlacements = [];
+  const totalSubs = subordinates.length;
+  for (let i = 0; i < totalSubs; i++) {
+    const sub = subordinates[i];
+    const isRanged = sub?.tacticalRole === 'archer' || sub?.tacticalRole === 'caster';
+    const echelonExtra = i >= 8 ? 2.5 : 0;
+    const minR = (isRanged ? (inTown ? 8.5 : 9.5) : (inTown ? 5.0 : 5.5)) + echelonExtra;
+    const maxR = (isRanged ? (inTown ? 11.5 : 13.5) : (inTown ? 8.0 : 8.5)) + echelonExtra;
+    const baseDist = minR + rng() * (maxR - minR);
+
+    // Spread evenly across [35° .. 325°] around facingYaw so even 4 subs surround left/right/rear
+    const arcSpan = (290 * Math.PI) / 180;
+    const frac = totalSubs > 1 ? i / (totalSubs - 1) : 0.5;
+    const baseRel = (35 * Math.PI) / 180 + frac * arcSpan;
+    const jitterAng = (rng() - 0.5) * 0.4;
+    const primaryAng = yaw0 + baseRel + jitterAng;
+
+    const tryDists = [baseDist, baseDist * 0.8, baseDist * 1.15, 4.5, 3.8];
+    let spot = null;
+    for (const d of tryDists) {
+      spot = validateRingSpot(primaryAng, d);
+      if (spot) break;
+    }
+
+    if (!spot) {
+      const startIdx = i % sectorCount;
+      for (let s = 0; s < sectorCount && !spot; s++) {
+        const ang = allSectors[(startIdx + s) % sectorCount];
+        for (const d of tryDists) {
+          spot = validateRingSpot(ang, d);
+          if (spot) break;
+        }
+      }
+    }
+
+    if (spot) {
+      placedFeet.push(spot.feet);
+      subPlacements.push({ ...sub, ...spot });
+    }
+  }
+
+  // 3. Optional prop spots near leader (never on player)
+  const sideDx = Math.cos(yaw0);
+  const sideDz = -Math.sin(yaw0);
+  const makePropSpot = (sign, offsetM) => {
+    const x = leaderSpot.feet[0] + sideDx * sign * offsetM;
+    const z = leaderSpot.feet[2] + sideDz * sign * offsetM;
+    if (Math.hypot(x - px, z - pz) < 4.0) return null;
+    const y = snapPropToGround(heightAt, x, z, 0, leaderSpot.feet[1]);
+    if (!Number.isFinite(y) || Math.abs(y - py) > HOLDUP_MAX_HEIGHT_DELTA_M) return null;
+    const pt = [x, y, z];
+    if (lodgedIn?.(pt) || (collider && defaultLodgedIn(collider, pt))) return null;
+    return pt;
+  };
+
+  return {
+    center: [px, py, pz],
+    leader: leaderSpot,
+    subordinates: subPlacements,
+    cratesSpot: makePropSpot(-1, 2.2),
+    lanternSpot: makePropSpot(1, 1.8),
+  };
 }
