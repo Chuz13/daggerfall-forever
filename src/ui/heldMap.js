@@ -235,6 +235,21 @@ import { readFissureMarksIn, fissureMarksKey, FISSURE_BRASS_CSS, fissureLegendTe
 import { capturePointer } from './pointerCapture.js';   // RPT1026-CLIENT: a pad's synthetic pointer is refused a capture, never thrown
 import { t } from '../systems/textManager.js';
 import { isAscendedGod, getActiveApotheosisPlayer, getRegionInfluence, getPantheonDeity } from '../systems/apotheosis/apotheosisCore.js';
+import { tamrielTrace } from '../world/tamriel/tamrielLand.js';
+import {
+  nextApotheosisMapMode,
+  buildApotheosisMapSnapshot,
+  syncBayInfluenceLayer,
+  blitBayInfluenceLayer,
+  syncContinentInfluenceLayer,
+  blitContinentInfluenceLayer,
+  paintContinentPolygonsFallback,
+  apotheosisMapModeLabel,
+  apotheosisMapKeyTitle,
+  apotheosisMapButtonTip,
+  apotheosisMapCultSummary,
+  formatRegionInfluenceLine,
+} from './apotheosisMapOverlay.js';
 
 export const HELD_MAP_URL = new URL('art/held-map.png', APP_ROOT ?? globalThis.document?.baseURI ?? 'https://invalid.invalid/').href;
 /** Its own pixels, and the stage's aspect. */
@@ -749,6 +764,12 @@ export class HeldMapWindow {
     this._witnessRead = null;   // AUDIT FB1031 W2: the read whole (its tiles' box), and the kept bitmap the sheet blits it from
     this._washLayer = null;
     this._washCanvas = null;
+    this._apoMapMode = 'off';
+    this._apoSnap = null;
+    this._apoBayCanvas = null;
+    this._apoBayLayer = null;
+    this._apoContCanvas = null;
+    this._apoContLayer = null;
     this._pois = [];   // POI-2: the approved POIs' marks - the host's `pois`, read on the same poll
     this._poisKey = '';
     // EVENT-TIP: the raided towns (the host's `raids`, on the same poll), and the card under the pointer
@@ -933,6 +954,20 @@ export class HeldMapWindow {
     // two keys, on the popup and off it alike; P is this sheet's own
     // spelling of the ports button (recorded).
     if (code === 'KeyO' && this._travelViewShown()) { this._openTravelView(); return; }   // TV1: the sheet's own key for its Overworld door
+    if (
+      code === 'KeyG'
+      && !this._panel
+      && !this._panelState?.confirm
+      && !this._top
+      && !this._info
+      && !this._zoneMap
+      && (!this._sheets || this._sheet === this._sheets.get('world'))
+    ) {
+      if (this._cycleApotheosisMapMode()) {
+        e?.preventDefault?.();
+        return;
+      }
+    }
     if (this._to) {
       if (code === 'KeyI' && this._selected && (!this._selected.coords || this._selected.place || this._selected.pastBay)) { this._displayLocationInfo(); return; }
       if (code === 'KeyH') { this._displayHelp(); return; }
@@ -1334,7 +1369,10 @@ export class HeldMapWindow {
       frame: () => (this._tamriel ? tamrielFrameInBay() : null),
       ensure: () => this._ensureWorldModel(),
       // AUDIT FB1031 W2: the kept layer's key is the marks' and the witnessed ground's read - the marks' bake reads its own
-      staticKey: () => `${sheet.marksKey()}|${this._witnessKey}`,
+      staticKey: () => {
+        const apoSig = this._apoMapMode !== 'off' ? (this._readApotheosisSnap()?.sig ?? '') : '';
+        return `${sheet.marksKey()}|${this._witnessKey}|${this._apoMapMode}|${apoSig}`;
+      },
       marksKey: () => [
         this._marksVersion, this._portsShown() ? 1 : 0, this.markedMapId,
         this.filters.roads ? 1 : 0, this.filters.tracks ? 1 : 0,
@@ -1420,6 +1458,7 @@ export class HeldMapWindow {
           // the outside of its rectangle; one rectangle test and nothing more while the view is within the Bay. WW-C2: and
           // on the zone map whatever the switch - the zone is Cyrodiil's, on the continent
           if (continentOn) paintTamrielInk(ctx, env.view, ink, { ...tamOpts, part: 'under' });
+          this._paintApotheosisWash(ctx, env, continentOn);
         };
         const paintOver = (ctx) => {
           // WILD1 (the owner: "the high risk area is marked with a highquality fog of war on the world map and red lines
@@ -2632,6 +2671,43 @@ export class HeldMapWindow {
       row.append(btns);
       box.append(row);
     }
+    // APOTHEOSIS 4.3: Cached Divine Influence (Dominion / Your Cult) toggle & top-deity swatches
+    const apoSnap = this._readApotheosisSnap();
+    if (apoSnap) {
+      const row = el('div', 'hmkeyrow');
+      row.append(el('span', 'hmkeywho', apotheosisMapKeyTitle()));
+      const btns = el('div', 'hmkeykinds');
+      const on = this._apoMapMode !== 'off';
+      const b = el('button', `act hmkeyflt${on ? ' on' : ''}`, `${apotheosisMapModeLabel(this._apoMapMode)} (G)`);
+      b.type = 'button'; b.tabIndex = -1;
+      b.onpointerdown = (ev) => ev.preventDefault?.();
+      b.dataset.filter = 'apotheosis';
+      b.title = apotheosisMapButtonTip(this._apoMapMode);
+      b.setAttribute?.('aria-pressed', on ? 'true' : 'false');
+      b.onclick = () => { if (this._top || this._info || this._phase !== 'map') return; this._cycleApotheosisMapMode(); };
+      btns.append(b);
+      if (on) {
+        if (apoSnap.ascended || apoSnap.playerDominatedCount > 0) {
+          btns.append(el('span', 'hmkeyname', apotheosisMapCultSummary(apoSnap)));
+        }
+        if (this._apoMapMode === 'dominion') {
+          for (const d of apoSnap.topDeities) {
+            const item = el('span', 'hmkeykind');
+            const sw = el('span', 'hmkeychip');
+            sw.style.display = 'inline-block';
+            sw.style.width = '10px';
+            sw.style.height = '10px';
+            sw.style.borderRadius = '2px';
+            sw.style.background = d.colorCss;
+            sw.style.border = '1px solid rgba(40,30,18,0.45)';
+            item.append(sw, el('span', 'hmkeyname', `${d.name} (${d.count})`));
+            btns.append(item);
+          }
+        }
+      }
+      row.append(btns);
+      box.append(row);
+    }
     // WILD1: THE OPEN ZONE'S ROW - its own swatch (the fog and the red line, as the sheet inks them) and its name, while
     // the zone is inked (online); nothing to switch: a danger is never hidden
     if (this._wildInk()) {
@@ -2680,11 +2756,69 @@ export class HeldMapWindow {
     this._renderKey();
   }
 
+  _readApotheosisSnap() {
+    const snap = this.deps.apotheosisInfluence?.()
+      ?? buildApotheosisMapSnapshot(this.deps.playerEntity?.() ?? getActiveApotheosisPlayer?.());
+    this._apoSnap = snap ?? null;
+    return this._apoSnap;
+  }
+
+  _cycleApotheosisMapMode() {
+    if (!this._readApotheosisSnap()) return false;
+    this._apoMapMode = nextApotheosisMapMode(this._apoMapMode);
+    this._staticKey = '';
+    this._sheetLayersKey = '';
+    this._dirty = true;
+    this._renderKey();
+    return true;
+  }
+
+  _paintApotheosisWash(ctx, env, continentOn) {
+    if (this._apoMapMode === 'off') return;
+    const snap = this._readApotheosisSnap();
+    if (!snap || typeof document === 'undefined') return;
+    this._apoBayCanvas ??= document.createElement('canvas');
+    this._apoBayLayer = syncBayInfluenceLayer(
+      this._apoBayLayer,
+      snap,
+      this._apoMapMode,
+      this.deps.maps,
+      this._apoBayCanvas,
+    );
+    ctx.save();
+    ctx.setTransform(env.dpr, 0, 0, env.dpr, 0, 0);
+    if (this._apoBayLayer) {
+      blitBayInfluenceLayer(ctx, this._apoBayLayer, env.view);
+    }
+    if (continentOn && viewLeavesBay(env.view, env.paperW, env.paperH)) {
+      const trace = tamrielTrace?.() ?? null;
+      if (trace) {
+        this._apoContCanvas ??= document.createElement('canvas');
+        this._apoContLayer = syncContinentInfluenceLayer(
+          this._apoContLayer,
+          snap,
+          this._apoMapMode,
+          trace,
+          this._apoContCanvas,
+        );
+        if (this._apoContLayer) blitContinentInfluenceLayer(ctx, this._apoContLayer, env.view);
+      } else {
+        paintContinentPolygonsFallback(ctx, env.view, snap, this._apoMapMode);
+      }
+    }
+    ctx.restore();
+  }
+
   /** AUDIT FB1031 II T1: the wash's bitmap (up to 9 MB at 4K) and its kept image go with the sheet and the window; the
    *  read is forgotten too, so a sheet mounted again builds its wash afresh. */
   _dropWash() {
     if (this._washCanvas) { this._washCanvas.width = 0; this._washCanvas.height = 0; }
     this._washCanvas = null; this._washLayer = null; this._witnessRead = null; this._witnessKey = '';
+    if (this._apoBayCanvas) { this._apoBayCanvas.width = 0; this._apoBayCanvas.height = 0; }
+    if (this._apoContCanvas) { this._apoContCanvas.width = 0; this._apoContCanvas.height = 0; }
+    this._apoBayCanvas = null; this._apoBayLayer = null;
+    this._apoContCanvas = null; this._apoContLayer = null;
+    this._apoSnap = null;
   }
 
   /** AUDIT FB1031 W2: THE WITNESSED GROUND ON THE KEPT LAYER, over the sheet's ink and under every ring the overlay
@@ -4227,7 +4361,10 @@ export class HeldMapWindow {
     const riskLine = regionValid ? getRegionRiskLine(region, { online: this._zoneLaws() }) : null;
     if (riskLine) crisisLines.unshift(riskLine);
     const apoPlayer = this.deps.playerEntity?.() ?? getActiveApotheosisPlayer?.() ?? null;
-    if (regionValid && isAscendedGod(apoPlayer)) {
+    if (regionValid && this._apoMapMode !== 'off') {
+      const line = formatRegionInfluenceLine(this._readApotheosisSnap(), region, this._apoMapMode);
+      if (line) crisisLines.unshift(line);
+    } else if (regionValid && isAscendedGod(apoPlayer)) {
       const inf = getRegionInfluence(apoPlayer, region);
       const leadName = inf.leaderId === 'player'
         ? t('apotheosis.map.you', 'Your Cult')
