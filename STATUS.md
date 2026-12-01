@@ -9,6 +9,7 @@
 - None (`main` synced with `origin/main`).
 
 ## Recent (max 10, FIFO)
+- **2026-12-01** — Merged `fix/ci-gate-apotheosis-types`: fixed all 8 `tsc` errors blocking CI `gate` (`apotheosisStage2.js`, `apotheosisChampionFate.js`, and `apotheosisMapOverlay.js` `provinceRings()` fallback).
 - **2026-12-01** — Release prep `0.7.3`: bumped version (`package.json`, `app/package.json`, diagnostics) for Dynamic Snow shader hotfix.
 - **2026-12-01** — Merged `fix/snowfall-shader-sddist-wetv`: declared `camVec`/`sdDist`/`wetV` in `snowTerrainFs` (`src/render/snowfallGlsl.js`), added static slice-contract test in `snowfall1_runtime.test.js`, and added real WebGL2 `tools/shaderCompileProbe.mjs` (38/38 shaders linked).
 - **2026-12-01** — Updated documentation (`docs/` & `README.md`) for `v0.7.2` (Visual Overhaul Stages 1–4, offline fast-boot & perf pass, Apotheosis 4.1 Living Religion, Bandit Holdup 360°, console commands).
@@ -18,4 +19,3 @@
 - **2026-12-01** (`3fc1d09c`) — Merged `feat/apotheosis-4-1-living-religion`: fixed `townTalk` preach crash, instant Moonseed Shadows aura + venom damage, Aurbis UI feedback & QA console helpers.
 - **2026-12-01** (`a44d56b7`) — Merged `feat/apotheosis-4-1-living-religion`: Phase 4.1 Living Religion (townsfolk preaching, miracle influence & apostasy, unique champion auras, 26 locales).
 - **2026-12-01** (`0ef07515`) — Merged `feat/living-holdup-360-ambush-ring`: safe 360-degree ambush ring for bandit holdups.
-- **2026-12-01** (`0d830401`) — Merged `chore/agentrules-perf-gate`: Performance Impact Gate, hot-path guardrails, and localization/reuse rules in `.agentrules`.

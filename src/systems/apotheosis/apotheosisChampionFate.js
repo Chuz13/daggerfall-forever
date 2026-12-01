@@ -538,8 +538,11 @@ export function beginApotheosisChampionYield(
 
 /**
  * Builds the 3-choice Judgment UI model compatible with `src/ui/revenant/revenantFateView.js`.
+ * @param {any} playerEntity
+ * @param {any} foe
+ * @param {{ choose?: ((id: string) => void) | null }} [opts]
  */
-export function buildChampionJudgmentModel(playerEntity, foe, { choose } = {}) {
+export function buildChampionJudgmentModel(playerEntity, foe, { choose = null } = {}) {
   const meta = foe?.entity?.apotheosisEnemyChampion;
   if (!meta) return null;
 
