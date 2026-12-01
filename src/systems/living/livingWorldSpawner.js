@@ -222,6 +222,7 @@ import {
   evaluateHoldupUnderworldRecognition,
   resolveHoldupKinPeace,
   resolveHoldupKinBetray,
+  planBanditAmbushRing,
 } from './banditHoldup.js';
 
 export { LIVING_WORDS };
@@ -1063,6 +1064,11 @@ export function buildLivingSiteBlueprint({
   forcedSituation = null,
   inTown = false,
   holdupContext = null,
+  facingYaw = 0,
+  raycastHit = null,
+  collider = null,
+  lodgedIn: lodgedInFn = null,
+  freeLodgedFeet: freeLodgedFeetFn = null,
 }) {
   const playerLevel = Math.max(1, Number(playerEntity?.level ?? 1));
   const h0 = typeof heightAt === 'function' ? heightAt(centerX, centerZ) : 0;
@@ -1229,18 +1235,31 @@ export function buildLivingSiteBlueprint({
       inTown: Boolean(inTown),
     });
 
-    if (!inTown) {
+    const ring = planBanditAmbushRing({
+      playerFeet: [centerX, y0, centerZ],
+      facingYaw,
+      subordinates: subRoster,
+      inTown: Boolean(inTown),
+      heightAt,
+      raycastHit,
+      collider,
+      lodgedIn: lodgedInFn,
+      freeLodgedFeet: freeLodgedFeetFn,
+      rng,
+    });
+
+    if (!inTown && ring.cratesSpot) {
       meshes.push({
         modelId: LIVING_MODELS.CRATES,
-        feet: [centerX - 2.6, snapY(centerX - 2.6, centerZ + 1.8), centerZ + 1.8],
+        feet: ring.cratesSpot,
         yawDeg: 25,
       });
-      if (isNight) {
-        flats.push({
-          ...LIVING_FLATS.LANTERN,
-          feet: [centerX + 2.0, snapY(centerX + 2.0, centerZ + 1.4), centerZ + 1.4],
-        });
-      }
+    }
+    if (!inTown && isNight && ring.lanternSpot) {
+      flats.push({
+        ...LIVING_FLATS.LANTERN,
+        feet: ring.lanternSpot,
+      });
     }
 
     actors.push({
@@ -1252,8 +1271,8 @@ export function buildLivingSiteBlueprint({
       damageMult: leader.damageMult,
       eliteFoe: true,
       forcedBossTraits: leader.forcedBossTraits,
-      feet: [centerX, y0, centerZ],
-      yaw: Math.PI,
+      feet: ring.leader.feet,
+      yaw: ring.leader.yaw,
       allied: false,
       hostile: false,
       role: 'holdup_leader',
@@ -1263,23 +1282,13 @@ export function buildLivingSiteBlueprint({
       allowThreatScaling: true,
     });
 
-    for (let i = 0; i < subRoster.length; i++) {
-      const sub = subRoster[i];
-      const rank = Math.floor(i / 6);
-      const inRank = i % 6;
-      const rankTotal = Math.min(6, subRoster.length - rank * 6);
-      const spread = Math.PI * 1.15;
-      const angle =
-        rankTotal > 1 ? -spread * 0.5 + (inRank / (rankTotal - 1)) * spread : 0;
-      const dist = 2.2 + rank * 1.5 + (i % 2 === 0 ? 0.2 : -0.2);
-      const bx = centerX + Math.sin(angle) * dist;
-      const bz = centerZ + Math.cos(angle) * dist;
+    for (const sub of ring.subordinates) {
       actors.push({
         mobileType: sub.mobileType,
         name: sub.name,
         level: Math.max(1, playerLevel),
-        feet: [bx, snapY(bx, bz, 0), bz],
-        yaw: Math.PI,
+        feet: sub.feet,
+        yaw: sub.yaw,
         allied: false,
         hostile: false,
         role: 'holdup_minion',
@@ -1294,8 +1303,9 @@ export function buildLivingSiteBlueprint({
     meta = {
       ...meta,
       leader,
-      totalCount: counts.total,
-      subordinateCount: counts.subordinateCount,
+      leaderCenter: ring.leader.feet,
+      totalCount: 1 + ring.subordinates.length,
+      subordinateCount: ring.subordinates.length,
       inTown: Boolean(inTown),
       context: resolvedContext,
       isNight,
@@ -4724,12 +4734,23 @@ export function createLivingSceneHost(deps) {
       if (isRoofOrBlocked || allowCenterFallback) {
         const isLodged = deps.lodgedIn?.(actorFeet) || (deps.collider && lodgedIn(deps.collider, actorFeet));
         if (isRoofOrBlocked || isLodged) {
+          const anchor =
+            blueprint.kind === LIVING_SITE_KINDS.BANDIT_HOLDUP && blueprint.meta?.leaderCenter
+              ? blueprint.meta.leaderCenter
+              : blueprint.center;
           const fallbackDist = 1.2 + (Math.random() - 0.5) * 1.8;
           const fallbackAngle = Math.random() * Math.PI * 2;
-          actorFeet[0] = blueprint.center[0] + Math.cos(fallbackAngle) * fallbackDist;
-          actorFeet[2] = blueprint.center[2] + Math.sin(fallbackAngle) * fallbackDist;
+          actorFeet[0] = anchor[0] + Math.cos(fallbackAngle) * fallbackDist;
+          actorFeet[2] = anchor[2] + Math.sin(fallbackAngle) * fallbackDist;
           actorFeet[1] = snapPropToGround(deps.heightAt, actorFeet[0], actorFeet[2]);
         }
+      }
+
+      if (
+        blueprint.kind === LIVING_SITE_KINDS.BANDIT_HOLDUP &&
+        Math.hypot(actorFeet[0] - blueprint.center[0], actorFeet[2] - blueprint.center[2]) < 3.2
+      ) {
+        return;
       }
 
       if (deps.lodgedIn?.(actorFeet) || (deps.collider && lodgedIn(deps.collider, actorFeet))) {
@@ -5147,28 +5168,30 @@ export function createLivingSceneHost(deps) {
           rng,
         });
         if (holdupEval.trigger) {
-          const safe = findSafeSiteCenter(deps, feet, 11, angle, 3.0);
-          if (safe.suitable) {
-            locationEventCooldowns.set(locKey, nowMin);
-            setLastBanditHoldupMinute(nowMin);
-            lastSpawnMinute = nowMin;
-            const site = standSite(
-              buildLivingSiteBlueprint({
-                kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
-                centerX: safe.x,
-                centerZ: safe.z,
-                heightAt: deps.heightAt,
-                regionIndex: regIdx,
-                playerEntity: player,
-                nowMinutes: nowMin,
-                inTown: true,
-                holdupContext: holdupEval.context,
-                rng,
-              }),
-            );
-            triggerSiteInteraction(site);
-            return;
-          }
+          locationEventCooldowns.set(locKey, nowMin);
+          setLastBanditHoldupMinute(nowMin);
+          lastSpawnMinute = nowMin;
+          const site = standSite(
+            buildLivingSiteBlueprint({
+              kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+              centerX: feet[0],
+              centerZ: feet[2],
+              heightAt: deps.heightAt,
+              regionIndex: regIdx,
+              playerEntity: player,
+              nowMinutes: nowMin,
+              inTown: true,
+              holdupContext: holdupEval.context,
+              facingYaw: deps.facingYaw?.() ?? angle,
+              raycastHit: deps.raycastHit,
+              collider: deps.collider,
+              lodgedIn: deps.lodgedIn,
+              freeLodgedFeet: deps.freeLodgedFeet,
+              rng,
+            }),
+          );
+          triggerSiteInteraction(site);
+          return;
         }
       }
 
@@ -5380,28 +5403,30 @@ export function createLivingSceneHost(deps) {
       });
       if (holdupEval.trigger) {
         const hAngle = deps.facingYaw?.() ?? angle;
-        const hSafe = findSafeSiteCenter(deps, feet, 12, hAngle, 3.5);
-        if (hSafe.suitable) {
-          setLastBanditHoldupMinute(nowMin);
-          lastSpawnMinute = nowMin;
-          const site = standSite(
-            buildLivingSiteBlueprint({
-              kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
-              centerX: hSafe.x,
-              centerZ: hSafe.z,
-              heightAt: deps.heightAt,
-              regionIndex: regIdx,
-              playerEntity: player,
-              nowMinutes: nowMin,
-              onRoad,
-              inTown: false,
-              holdupContext: holdupEval.context,
-              rng,
-            }),
-          );
-          triggerSiteInteraction(site);
-          return;
-        }
+        setLastBanditHoldupMinute(nowMin);
+        lastSpawnMinute = nowMin;
+        const site = standSite(
+          buildLivingSiteBlueprint({
+            kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+            centerX: feet[0],
+            centerZ: feet[2],
+            heightAt: deps.heightAt,
+            regionIndex: regIdx,
+            playerEntity: player,
+            nowMinutes: nowMin,
+            onRoad,
+            inTown: false,
+            holdupContext: holdupEval.context,
+            facingYaw: hAngle,
+            raycastHit: deps.raycastHit,
+            collider: deps.collider,
+            lodgedIn: deps.lodgedIn,
+            freeLodgedFeet: deps.freeLodgedFeet,
+            rng,
+          }),
+        );
+        triggerSiteInteraction(site);
+        return;
       }
     }
 
@@ -7125,13 +7150,10 @@ export function executeLivingConsoleCommand(args, ctx) {
       const feet = ctx?.playerFeet ?? [0, 0, 0];
       const heightAt = ctx?.heightAt ?? (() => feet[1] || 0);
       const yaw = Number.isFinite(ctx?.facingYaw) ? ctx.facingYaw : 0;
-      const safe = findSafeSiteCenter(ctx, feet, 10, yaw, 3.0);
-      const cx = safe.suitable ? safe.x : feet[0] + Math.sin(yaw) * 10;
-      const cz = safe.suitable ? safe.z : feet[2] + Math.cos(yaw) * 10;
       const bp = buildLivingSiteBlueprint({
         kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
-        centerX: cx,
-        centerZ: cz,
+        centerX: feet[0],
+        centerZ: feet[2],
         heightAt,
         regionIndex: regIdx,
         playerEntity: player,
@@ -7139,6 +7161,11 @@ export function executeLivingConsoleCommand(args, ctx) {
         onRoad: spawnOnRoad,
         inTown: spawnInTown,
         holdupContext: forcedCtx,
+        facingYaw: yaw,
+        raycastHit: ctx?.raycastHit ?? null,
+        collider: ctx?.collider ?? null,
+        lodgedIn: ctx?.lodgedIn ?? null,
+        freeLodgedFeet: ctx?.freeLodgedFeet ?? null,
       });
       if (!bp) {
         return '[Living Holdup] Failed to build holdup blueprint at current spot.';
@@ -7532,13 +7559,9 @@ export function executeLivingConsoleCommand(args, ctx) {
     }
     const feet = ctx?.playerFeet ?? [0, 0, 0];
     const heightAt = ctx?.heightAt ?? (() => feet[1] || 0);
-    const spawnDist =
-      validKind === LIVING_SITE_KINDS.PLEA_ENCOUNTER
-        ? 8
-        : validKind === LIVING_SITE_KINDS.BANDIT_HOLDUP
-          ? 11
-          : 14;
-    const safe = findSafeSiteCenter(ctx, feet, spawnDist, Math.PI * 0.25, 4.0);
+    const isHoldup = validKind === LIVING_SITE_KINDS.BANDIT_HOLDUP;
+    const spawnDist = validKind === LIVING_SITE_KINDS.PLEA_ENCOUNTER ? 8 : 14;
+    const safe = isHoldup ? { x: feet[0], z: feet[2] } : findSafeSiteCenter(ctx, feet, spawnDist, Math.PI * 0.25, 4.0);
     const advSitAliasMap = {
       camp: ROAD_ADVENTURER_SITUATION.ROADSIDE_CAMP,
       road: ROAD_ADVENTURER_SITUATION.TRAVELING_ON_ROAD,
@@ -7566,7 +7589,12 @@ export function executeLivingConsoleCommand(args, ctx) {
       forcedEventId: validKind === LIVING_SITE_KINDS.URBAN_SKIRMISH && rawDetail ? rawDetail.toUpperCase() : null,
       forcedPleaType: validKind === LIVING_SITE_KINDS.PLEA_ENCOUNTER ? resolvedPlea : null,
       forcedSituation: resolvedAdvSituation,
-      inTown: validKind === LIVING_SITE_KINDS.BANDIT_HOLDUP && rawDetail?.toLowerCase() === 'town',
+      inTown: isHoldup && rawDetail?.toLowerCase() === 'town',
+      facingYaw: Number.isFinite(ctx?.facingYaw) ? ctx.facingYaw : 0,
+      raycastHit: ctx?.raycastHit ?? null,
+      collider: ctx?.collider ?? null,
+      lodgedIn: ctx?.lodgedIn ?? null,
+      freeLodgedFeet: ctx?.freeLodgedFeet ?? null,
     });
     if (!bp) {
       return `[Living Tamriel] Could not spawn ${validKind} at current spot (terrain steep or not streamed).`;
