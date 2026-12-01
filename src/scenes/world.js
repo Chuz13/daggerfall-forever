@@ -36984,8 +36984,8 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       // at another foe (MT-ii's infighting selection) LANDS now, on
       // BowDamage's non-player arm. Both pools are candidates; the
       // shooter is excluded inside the flight module.
-      foeTargets: [...[...exteriorFoes.foes, ...cityGuards.guards]
-        .filter((t) => !t.dead && t.ai).map((t) => ({ feet: t.ai.feet, ref: t })), ...duelArrowTargets()],   // DUEL1: and my duel opponent's body, while we fight
+      foeTargets: arrows.arrows.length > 0 ? [...[...exteriorFoes.foes, ...cityGuards.guards]
+        .filter((t) => !t.dead && t.ai).map((t) => ({ feet: t.ai.feet, ref: t })), ...duelArrowTargets()] : [],   // DUEL1: and my duel opponent's body, while we fight
       onFoeHit: (m, t) => (t?.duel ? undefined : exteriorFoes.arrowHitFoe(m, t)),   // DUEL1: a foe's shaft stops on a duellist and deals them nothing
       boxTargets: dragonBoxesWith(dragonSky, serpentHost?.handBoxes?.() ?? null),   // SERPENT4: the sea serpent's hide - a hand's shaft stops in it; DRAGON3: and the dragon's body
       onPlayerArrowHitBox: (m, t) => dragonSky?.arrow(m, t) || serpentArrowOn(m, t),
@@ -37225,26 +37225,31 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
           // working; it does not keep the panel readable.
           cursorActive: gamePaused() || pointerSurfaces.size > 0 || !!tvf,   // TV1: the travel view frees the cursor - no crosshair, nothing named under it
           // PROF-MENU: the profession node the press would take, over the race's own winner (gatherHost.hoverHit)
-          pick: () => profHoverOver(modes.exteriorHoverPick(cam.pos, _hd, {
-            corpse: pickActivatableHit(cam.pos, _hd, [...cityGuards.lootTargets(), ...exteriorFoes.lootTargets()], collider),
-            pile: pickActivatableHit(cam.pos, _hd, dwLootTargets(), collider),
-            torch: pickActivatableHit(cam.pos, _hd, droppedTorches.targets(), collider),
-            wagon: pickActivatableHit(cam.pos, _hd, mwViewWagonTargets(RAY_DISTANCE), collider),
-            horseCart: pickActivatableHit(cam.pos, _hd, hcc.targets(), collider),   // HCC
-            dragon: dragonSky ? pickActivatableHit(cam.pos, _hd, dragonSky.keepTargets(), collider) : null,   // DRAGON5b
-            camp: pickActivatableHit(cam.pos, _hd, [...camps.targets(), ...(yards?.targets() ?? [])], collider),
-            water: pickActivatableHit(cam.pos, _hd, springTargets(), collider),
-            gate: gatePool ? pickActivatableHit(cam.pos, _hd, [...gatePool.targets(), ...(riteHost?.targets() ?? [])], collider) : null,   // WB2; WB12d: the casket
-            broker: sigilBroker ? pickActivatableHit(cam.pos, _hd, sigilBroker.targets(), collider) : null,   // SET7
-            boat: csaActivationPick(cam.pos, _hd),   // CSA-D
-            // WORLD-HOVER H2: the two the PRESS races in its own arms
-            // above raceActivation - a live foe and a walking
-            // townsperson. Without them the plaque named the shopfront
-            // behind whoever was standing in front of it.
-            foe: ((ft) => peacefulFoePass(pickActivatableHit(cam.pos, _hd, ft, collider), ft, modes.exteriorActivationDistance(cam.pos, _hd), getInteractionMode()))([...exteriorFoes.liveTargets(), ...cityGuards.liveTargets()]),   // TACT3d: a peaceful guard in front of a door is no hit
-            person: _hoverPersonPick(cam.pos, _hd),
-            peer: _hoverPeerPick(cam.pos, _hd),   // PEER-PLAQUE1: another player, raced as the F key picks them
-          })),
+          pick: () => {
+            const _groundHover = modes.exteriorActivationHit(cam.pos, _hd);
+            const _groundDist = _groundHover?.distance ?? Infinity;
+            return profHoverOver(modes.exteriorHoverPick(cam.pos, _hd, {
+              groundHit: _groundHover,
+              corpse: pickActivatableHit(cam.pos, _hd, [...cityGuards.lootTargets(), ...exteriorFoes.lootTargets()], collider),
+              pile: pickActivatableHit(cam.pos, _hd, dwLootTargets(), collider),
+              torch: pickActivatableHit(cam.pos, _hd, droppedTorches.targets(), collider),
+              wagon: pickActivatableHit(cam.pos, _hd, mwViewWagonTargets(RAY_DISTANCE), collider),
+              horseCart: pickActivatableHit(cam.pos, _hd, hcc.targets(), collider),   // HCC
+              dragon: dragonSky ? pickActivatableHit(cam.pos, _hd, dragonSky.keepTargets(), collider) : null,   // DRAGON5b
+              camp: pickActivatableHit(cam.pos, _hd, [...camps.targets(), ...(yards?.targets() ?? [])], collider),
+              water: pickActivatableHit(cam.pos, _hd, springTargets(), collider),
+              gate: gatePool ? pickActivatableHit(cam.pos, _hd, [...gatePool.targets(), ...(riteHost?.targets() ?? [])], collider) : null,   // WB2; WB12d: the casket
+              broker: sigilBroker ? pickActivatableHit(cam.pos, _hd, sigilBroker.targets(), collider) : null,   // SET7
+              boat: csaActivationPick(cam.pos, _hd),   // CSA-D
+              // WORLD-HOVER H2: the two the PRESS races in its own arms
+              // above raceActivation - a live foe and a walking
+              // townsperson. Without them the plaque named the shopfront
+              // behind whoever was standing in front of it.
+              foe: ((ft) => peacefulFoePass(pickActivatableHit(cam.pos, _hd, ft, collider), ft, _groundDist, getInteractionMode()))([...exteriorFoes.liveTargets(), ...cityGuards.liveTargets()]),   // TACT3d: a peaceful guard in front of a door is no hit
+              person: _hoverPersonPick(cam.pos, _hd),
+              peer: _hoverPeerPick(cam.pos, _hd),   // PEER-PLAQUE1: another player, raced as the F key picks them
+            }));
+          },
           name: (key) => modes.exteriorHoverName(key, { eye: cam.pos, dir: _hd, names: _hoverNamers, modNames: _hoverModNamers }),
           contents: _hoverContents,
         });

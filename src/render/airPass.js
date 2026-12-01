@@ -1085,7 +1085,9 @@ ${DEPTH_GLSL}
 ${AO_AXIS_GLSL}
 out vec4 outColor;
 void main() {
-  float here = viewDist(depthAt(vUV));
+  float d0 = depthAt(vUV);
+  if (d0 >= 0.99999) { outColor = vec4(1.0); return; }
+  float here = viewDist(d0);
   vec2 tx = vec2(uTexel.x, 0.0), ty = vec2(0.0, uTexel.y);
   vec2 ax = aoAxis(viewDist(depthAt(vUV - tx)), here, viewDist(depthAt(vUV + tx)));   // LA-AUDIT B6: the surface's run
   vec2 ay = aoAxis(viewDist(depthAt(vUV - ty)), here, viewDist(depthAt(vUV + ty)));

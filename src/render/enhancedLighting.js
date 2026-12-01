@@ -757,17 +757,19 @@ ${RW_MAIN_CUTOUT}
     float fade = (1.0 - smoothstep(18.0, 40.0, sdDist)) * (1.0 - smoothstep(1.2, 3.6, fp));
     vec3 luma = vec3(0.2126, 0.7152, 0.0722);
     float l0 = dot(tex.rgb, luma);
-    float lR = dot(textureLod(uTex, vUV + vec2(ts.x, 0.0), 0.0).rgb, luma);
-    float lL = dot(textureLod(uTex, vUV - vec2(ts.x, 0.0), 0.0).rgb, luma);
-    float lU = dot(textureLod(uTex, vUV + vec2(0.0, ts.y), 0.0).rgb, luma);
-    float lD = dot(textureLod(uTex, vUV - vec2(0.0, ts.y), 0.0).rgb, luma);
-    vec2 dl = clamp(vec2(lR - lL, lU - lD) * 0.5, vec2(-0.35), vec2(0.35));
-    float uvDet = sdDux.x * sdDuy.y - sdDuy.x * sdDux.y;
-    if (abs(uvDet) > 1e-10 && dot(dl, dl) > 0.0) {
-      vec3 tu = (sdDuy.y * sdDpx - sdDux.y * sdDpy) / uvDet;
-      vec3 tv = (sdDux.x * sdDpy - sdDuy.x * sdDpx) / uvDet;
-      if (dot(tu, tu) > 1e-10 && dot(tv, tv) > 1e-10) {
-        n = normalize(n - (dl.x * normalize(tu) + dl.y * normalize(tv)) * (2.6 * fade));
+    if (fade > 0.001) {
+      float lR = dot(textureLod(uTex, vUV + vec2(ts.x, 0.0), 0.0).rgb, luma);
+      float lL = dot(textureLod(uTex, vUV - vec2(ts.x, 0.0), 0.0).rgb, luma);
+      float lU = dot(textureLod(uTex, vUV + vec2(0.0, ts.y), 0.0).rgb, luma);
+      float lD = dot(textureLod(uTex, vUV - vec2(0.0, ts.y), 0.0).rgb, luma);
+      vec2 dl = clamp(vec2(lR - lL, lU - lD) * 0.5, vec2(-0.35), vec2(0.35));
+      float uvDet = sdDux.x * sdDuy.y - sdDuy.x * sdDux.y;
+      if (abs(uvDet) > 1e-10 && dot(dl, dl) > 0.0) {
+        vec3 tu = (sdDuy.y * sdDpx - sdDux.y * sdDpy) / uvDet;
+        vec3 tv = (sdDux.x * sdDpy - sdDuy.x * sdDpx) / uvDet;
+        if (dot(tu, tu) > 1e-10 && dot(tv, tv) > 1e-10) {
+          n = normalize(n - (dl.x * normalize(tu) + dl.y * normalize(tv)) * (2.6 * fade));
+        }
       }
     }
     sdRough = mix(0.90, 0.28, smoothstep(0.18, 0.65, l0));
@@ -919,7 +921,7 @@ ${LPT_FS_TEXEL}  if (tex.a < ((uSpectral == 1 || uConceal.x > 0.0) ? 0.1 : 0.5))
     float rl = length(ray);
     if (rl > 1e-4) {
       float bk = max(dot(ray / rl, uLightDir), 0.0);
-      sunLit += uBBSun * (vec3(0.92, 1.15, 0.42) * (0.65 * bk * bk * bk * cloudShadowAt(vBBWorld) * vBBSunVis));
+      sunLit += sunLit * (vec3(0.92, 1.15, 0.42) * (0.65 * bk * bk * bk));
     }
   }
   vec3 lit = albedo * (uTint + sunLit + elPointFlat(vBBWorld, base, vBBSunVis) + elIndirectFlat(vBBWorld)) + emission;
@@ -1273,24 +1275,27 @@ void main() {
   vec2 sdBump = vec2(0.0);
   float sdDist0 = distance(uCamPos, vWorldPos);
   if (uSurfaceDetail > 0.5 && sdDist0 < 38.0) {
-    vec2 ts = 1.0 / vec2(textureSize(uTileArr, 0).xy);
     float fade = (1.0 - smoothstep(16.0, 38.0, sdDist0)) * (1.0 - smoothstep(0.035, 0.14, wetAt.y)) * (1.0 - 0.65 * snowC);
-    vec3 luma = vec3(0.2126, 0.7152, 0.0722);
-    float lR = dot(textureLod(uTileArr, vec3(fract(tuv + vec2(ts.x, 0.0)), float(layer)), 0.0).rgb, luma);
-    float lL = dot(textureLod(uTileArr, vec3(fract(tuv - vec2(ts.x, 0.0)), float(layer)), 0.0).rgb, luma);
-    float lU = dot(textureLod(uTileArr, vec3(fract(tuv + vec2(0.0, ts.y)), float(layer)), 0.0).rgb, luma);
-    float lD = dot(textureLod(uTileArr, vec3(fract(tuv - vec2(0.0, ts.y)), float(layer)), 0.0).rgb, luma);
-    vec2 dl = clamp(vec2(lR - lL, lU - lD) * 0.5, vec2(-0.35), vec2(0.35));
-    sdBump = (transpose(ROT[t]) * dl) * (2.4 * fade);
+    if (fade > 0.001) {
+      vec2 ts = 1.0 / vec2(textureSize(uTileArr, 0).xy);
+      vec3 luma = vec3(0.2126, 0.7152, 0.0722);
+      float lR = dot(textureLod(uTileArr, vec3(fract(tuv + vec2(ts.x, 0.0)), float(layer)), 0.0).rgb, luma);
+      float lL = dot(textureLod(uTileArr, vec3(fract(tuv - vec2(ts.x, 0.0)), float(layer)), 0.0).rgb, luma);
+      float lU = dot(textureLod(uTileArr, vec3(fract(tuv + vec2(0.0, ts.y)), float(layer)), 0.0).rgb, luma);
+      float lD = dot(textureLod(uTileArr, vec3(fract(tuv - vec2(0.0, ts.y)), float(layer)), 0.0).rgb, luma);
+      vec2 dl = clamp(vec2(lR - lL, lU - lD) * 0.5, vec2(-0.35), vec2(0.35));
+      sdBump = (transpose(ROT[t]) * dl) * (2.4 * fade);
+    }
   }
   vec3 n = normalize(vNormal);
   vec3 ng = n;
   vec2 wetW = wetGround(vLocalXZ, n, wetAt.x, wetAt.y, road);   // WET1f: puddles only on paving
   float wetG = wetGlossGround(wetW, road);   // WET1f: mirror gloss only in a road puddle
-  vec3 wetV = normalize(uCamPos - vWorldPos);
+  vec3 camVec = uCamPos - vWorldPos;
+  float sdDist = length(camVec);
+  vec3 wetV = camVec / max(sdDist, 1e-4);
   tex = wetAlbedo(tex, wetW, ${glslFloat(WET_DARK)});
-  n = wetNormal(n, wetW, vLocalXZ, distance(uCamPos, vWorldPos));
-  float sdDist = distance(uCamPos, vWorldPos);
+  n = wetNormal(n, wetW, vLocalXZ, sdDist);
   if (dot(sdBump, sdBump) > 0.0) n = normalize(n - vec3(sdBump.x, 0.0, sdBump.y));
   // the stone's own highlight is one lobe on every tile; in the rain a puddle keeps a tight glint and drops that lobe
   elSpecK = mix(1.0, mix(0.22, 0.5, road) * (1.0 - wetW.y) + 0.06 * wetW.y, step(0.02, wetW.x));
@@ -1318,17 +1323,23 @@ void main() {
       float spFade = smoothstep(0.15, 0.55, wetAt.x) * (1.0 - smoothstep(16.0, 32.0, sdDist));
       if (uSunScale > 0.0 && diff > 0.0) {
         vec3 spHVec = normalize(uLightDir + wetV);
-        float spark = pow(max(dot(spN, spHVec), 0.0), 96.0);
+        float spD = max(dot(spN, spHVec), 0.0);
+        float sp2 = spD * spD; float sp4 = sp2 * sp2; float sp8 = sp4 * sp4; float sp16 = sp8 * sp8; float sp32 = sp16 * sp16;
+        float spark = sp32 * sp32 * sp32;
         lit += uSunColor * (uSunScale * (diff / max(ndl, 1e-4)) * spark * spFade * 3.2);
       } else if (uMoonScale > 0.0) {
         vec3 spHVec = normalize(uMoonDir + wetV);
-        float spark = pow(max(dot(spN, spHVec), 0.0), 96.0);
+        float spD = max(dot(spN, spHVec), 0.0);
+        float sp2 = spD * spD; float sp4 = sp2 * sp2; float sp8 = sp4 * sp4; float sp16 = sp8 * sp8; float sp32 = sp16 * sp16;
+        float spark = sp32 * sp32 * sp32;
         lit += uMoonColor * (uMoonScale * spark * spFade * 1.4);
       }
     }
     if (uSunScale > 0.0 && diff > 0.0 && road > 0.1 && wetG < 0.35) {
       vec3 H = normalize(uLightDir + wetV);
-      float drySpec = pow(max(dot(n, H), 0.0), 20.0) * (0.20 * road * (1.0 - wetG));
+      float dh = max(dot(n, H), 0.0);
+      float dh2 = dh * dh; float dh4 = dh2 * dh2; float dh8 = dh4 * dh4; float dh16 = dh8 * dh8;
+      float drySpec = (dh16 * dh4) * (0.20 * road * (1.0 - wetG));
       lit += uSunColor * (uSunScale * (diff / max(ndl, 1e-4)) * drySpec);
     }
   }
@@ -1400,18 +1411,20 @@ void main() {
     vec2 ts = 1.0 / vec2(textureSize(uTex, 0));
     float fp = max(length(sdDux / ts), length(sdDuy / ts));
     float fade = (1.0 - smoothstep(10.0, 22.0, sdDist)) * (1.0 - smoothstep(1.2, 3.6, fp));
-    vec3 luma = vec3(0.2126, 0.7152, 0.0722);
-    float lR = dot(textureLod(uTex, vUV + vec2(ts.x, 0.0), 0.0).rgb, luma);
-    float lL = dot(textureLod(uTex, vUV - vec2(ts.x, 0.0), 0.0).rgb, luma);
-    float lU = dot(textureLod(uTex, vUV + vec2(0.0, ts.y), 0.0).rgb, luma);
-    float lD = dot(textureLod(uTex, vUV - vec2(0.0, ts.y), 0.0).rgb, luma);
-    vec2 dl = clamp(vec2(lR - lL, lU - lD) * 0.5, vec2(-0.35), vec2(0.35));
-    float uvDet = sdDux.x * sdDuy.y - sdDuy.x * sdDux.y;
-    if (abs(uvDet) > 1e-10 && dot(dl, dl) > 0.0) {
-      vec3 tu = (sdDuy.y * sdDpx - sdDux.y * sdDpy) / uvDet;
-      vec3 tv = (sdDux.x * sdDpy - sdDuy.x * sdDpx) / uvDet;
-      if (dot(tu, tu) > 1e-10 && dot(tv, tv) > 1e-10) {
-        n = normalize(n - (dl.x * normalize(tu) + dl.y * normalize(tv)) * (1.8 * fade));
+    if (fade > 0.001) {
+      vec3 luma = vec3(0.2126, 0.7152, 0.0722);
+      float lR = dot(textureLod(uTex, vUV + vec2(ts.x, 0.0), 0.0).rgb, luma);
+      float lL = dot(textureLod(uTex, vUV - vec2(ts.x, 0.0), 0.0).rgb, luma);
+      float lU = dot(textureLod(uTex, vUV + vec2(0.0, ts.y), 0.0).rgb, luma);
+      float lD = dot(textureLod(uTex, vUV - vec2(0.0, ts.y), 0.0).rgb, luma);
+      vec2 dl = clamp(vec2(lR - lL, lU - lD) * 0.5, vec2(-0.35), vec2(0.35));
+      float uvDet = sdDux.x * sdDuy.y - sdDuy.x * sdDux.y;
+      if (abs(uvDet) > 1e-10 && dot(dl, dl) > 0.0) {
+        vec3 tu = (sdDuy.y * sdDpx - sdDux.y * sdDpy) / uvDet;
+        vec3 tv = (sdDux.x * sdDpy - sdDuy.x * sdDpx) / uvDet;
+        if (dot(tu, tu) > 1e-10 && dot(tv, tv) > 1e-10) {
+          n = normalize(n - (dl.x * normalize(tu) + dl.y * normalize(tv)) * (1.8 * fade));
+        }
       }
     }
   }
@@ -1429,13 +1442,16 @@ void main() {
     + trilightLift + elPointLit(vWorldPos, n) + elIndirectLit(vWorldPos, n));   // EL3
   if (uCharShade > 0.5) {
     vec3 V = normalize(uCamPos - vWorldPos);
-    float fres = pow(1.0 - clamp(dot(n, V), 0.0, 1.0), 3.0);
+    float f1 = 1.0 - clamp(dot(n, V), 0.0, 1.0);
+    float fres = f1 * f1 * f1;
     vec3 skyTint = uTrilight > 0.5 ? uAmbientSky : uAmbient;
     lit += albedo * skyTint * (fres * (0.22 + 0.38 * clamp(uSunScale, 0.0, 1.0)) * smoothstep(-0.2, 0.7, n.y));
     if (diff > 0.0) {
       vec3 H = normalize(uLightDir + V);
       float lum = dot(albedo, vec3(0.2126, 0.7152, 0.0722));
-      float spec = pow(max(dot(n, H), 0.0), 28.0) * mix(0.05, 0.24, smoothstep(0.08, 0.45, lum));
+      float nh = max(dot(n, H), 0.0);
+      float nh2 = nh * nh; float nh4 = nh2 * nh2; float nh8 = nh4 * nh4; float nh16 = nh8 * nh8;
+      float spec = (nh16 * nh8 * nh4) * mix(0.05, 0.24, smoothstep(0.08, 0.45, lum));
       lit += uSunColor * (uSunScale * (diff / max(ndl, 1e-4)) * spec);
     }
   }

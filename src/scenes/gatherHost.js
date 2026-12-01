@@ -591,7 +591,7 @@ export function createGatherHost(deps) {
     const rec = { entry, info, nodes: /** @type {any[]} */ ([]), batches: /** @type {any[]} */ ([]), pictures: /** @type {Map<string, any[]>} */ (new Map()) };   // NODE-OUTLINE: each node's flats, by its key
     // AUDIT 30 A7: a pixel that stands no nodes - the switch shut, no ground to read, the witnesses' other word - stands
     // its forest whole: the day's turn under a shut switch left yesterday's felled tree sunk, and its herbs standing
-    const bare = () => { unstand(entry); stood.set(key, rec); for (const k of kinds) k.stood?.(entry, []); };
+    const bare = () => { unstand(entry); stood.set(key, rec); pixelsAt = 0; for (const k of kinds) k.stood?.(entry, []); };
     if (!info) { bare(); return; }
     const fact = book.pixel(entry.px, entry.py);
     const confirmed = fact?.state === 'confirmed' || fact?.state === 'disputed';
@@ -631,6 +631,7 @@ export function createGatherHost(deps) {
     if (deps.built().get(key) !== entry || standGen.get(key) !== gen) return;   // torn down, or stood again, during the await
     unstand(entry);
     stood.set(key, rec);
+    pixelsAt = 0;
     for (const k of kinds) k.stood?.(entry, rec.nodes.filter((n) => n.kind === k.id), landingOn);   // PROF4: the felled trees sunk - AUDIT GATHER-FEEL F1: never one whose felling chop is still in the air
     for (const [archive, byRecord] of groups) {
       const t = textures.get(archive);
@@ -1265,13 +1266,22 @@ export function createGatherHost(deps) {
         hud.setPrompt(null); hud.setMeter(null); hud.setChip(null); hud.frame(dt); return;
       }
       // the streamed pixels' witnessed states - a pixel that changed stands again
-      const want = now >= pixelsAt ? [...stood.values()].map((s) => [s.entry.px, s.entry.py]).filter(([x, y]) => (book.pixelWanted ? book.pixelWanted(x, y) : !book.pixel(x, y))) : [];   // GROUND-STALE: and one a harvest answered on
-      if (want.length) pixelsAt = now + 5_000;
-      if (want.length) book.askPixels(want).then((changed) => { for (const c of changed ?? []) restandAt(c.x, c.y); }, () => {});
-      else if (dungeon && dungeon.id !== null && now >= pixelsAt && (book.dungeonWanted ? book.dungeonWanted(dungeon.id) : !book.dungeon(dungeon.id))) {   // PROF2: the dungeon's witnessed state; GROUND-STALE: and again after a harvest answered in it
-        pixelsAt = now + 5_000;
-        const d = dungeon;
-        book.askDungeon(d.id).then((changed) => { if (changed && dungeon === d) standDungeon(); }, () => {});
+      if (now >= pixelsAt) {
+        const want = [];
+        for (const s of stood.values()) {
+          const px = s.entry.px, py = s.entry.py;
+          if (book.pixelWanted ? book.pixelWanted(px, py) : !book.pixel(px, py)) want.push([px, py]);
+        }
+        if (want.length) {
+          pixelsAt = now + 5_000;
+          book.askPixels(want).then((changed) => { for (const c of changed ?? []) restandAt(c.x, c.y); }, () => {});
+        } else if (dungeon && dungeon.id !== null && (book.dungeonWanted ? book.dungeonWanted(dungeon.id) : !book.dungeon(dungeon.id))) {   // PROF2: the dungeon's witnessed state; GROUND-STALE: and again after a harvest answered in it
+          pixelsAt = now + 5_000;
+          const d = dungeon;
+          book.askDungeon(d.id).then((changed) => { if (changed && dungeon === d) standDungeon(); }, () => {});
+        } else {
+          pixelsAt = now + 1_000;
+        }
       }
       // AUDIT 29 C4: a kept harvest's answer said with the rank it rose from (the book hands it - the track moved before
       // this call), and its node stood again by its key

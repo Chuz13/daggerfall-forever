@@ -7453,8 +7453,7 @@ export function createWorldModes(host) {
    */
   function exteriorHoverPick(eye, dir, picks = {}) {
     if (mode !== 'exterior') return null;
-    const { targets } = exteriorActivationTargets();
-    const ground = pickActivatableHit(eye, dir, targets, baseCollider());
+    const ground = 'groundHit' in picks ? picks.groundHit : pickActivatableHit(eye, dir, exteriorActivationTargets().targets, baseCollider());
     const winner = raceWinner({ ...picks, ground });
     // AUDIT-WH2 L1-F1: AND THE DOOR'S WORD IS DROPPED THE MOMENT THE
     // RAY LEAVES THAT DOOR - `prevHit = null`, which the mod says on
@@ -11919,11 +11918,16 @@ export function createWorldModes(host) {
       // (the list) wins a tie exactly as the strict `<` above gives it.
         pick: () => {
           const d = [-view[2], -view[6], -view[10]];
-          const ground = pickActivatableHit(mwv.eye, d, interiorActivationTargets(), interiorCtx.collider);
+          const itTargets = interiorActivationTargets();
+          const ground = pickActivatableHit(mwv.eye, d, itTargets, interiorCtx.collider);
           const liveFoes = liveFoeTargets(interiorFoePool(), 'mobileFoe');
+          const foeHit = pickActivatableHit(mwv.eye, d, liveFoes, interiorCtx.collider);
+          const iMode = getInteractionMode();
+          const hitMeta = foeHit && iMode !== 'steal' ? liveFoes.find((t) => t.key === foeHit.key) : null;
+          const doorDist = hitMeta && hitMeta.peaceful && !hitMeta.ally ? doorDistanceOf(mwv.eye, d, itTargets, interiorCtx.collider) : Infinity;
           const ray = raceWinner({
             ground,
-            foe: peacefulFoePass(pickActivatableHit(mwv.eye, d, liveFoes, interiorCtx.collider), liveFoes, doorDistanceOf(mwv.eye, d, interiorActivationTargets(), interiorCtx.collider), getInteractionMode()),   // TACT3d: a peaceful watchman in front of a door is no hit
+            foe: peacefulFoePass(foeHit, liveFoes, doorDist, iMode),   // TACT3d: a peaceful watchman in front of a door is no hit
             peer: host.peerHoverPick?.() ?? null,   // PEER-PLAQUE1: another player in the room, raced as the F key picks them - off the key's own ray (AUDIT DROPS E3)
           });
           return host.profHoverPick?.(ray) ?? ray;   // INDOOR-SKIN (PROF-MENU): a body the press would take, over the race's winner - the dungeon's own line

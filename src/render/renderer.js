@@ -300,12 +300,14 @@ void skinRows(out vec4 c0, out vec4 c1, out vec4 c2) {
   vec4 r0; vec4 r1; vec4 r2;
   for (int k = 0; k < 4; k++) {
     float w = aSkinW0[k];
+    if (w == 0.0) continue;
     skinEntry(aSkinI0[k], r0, r1, r2);
     a0 += r0 * w; a1 += r1 * w; a2 += r2 * w;
   }
   if (uSkin > 1.5) {
     for (int k = 0; k < 4; k++) {
       float w = aSkinW1[k];
+      if (w == 0.0) continue;
       skinEntry(aSkinI1[k], r0, r1, r2);
       a0 += r0 * w; a1 += r1 * w; a2 += r2 * w;
     }
@@ -6046,6 +6048,7 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     this._wlKind = this._wlKindOf(opts);
     this._wlNow = performance.now();
     this._wlSun = this._wlKind === 'inside' && this._shadows ? this._wl.sunFor([-(view[0] * view[12] + view[1] * view[13] + view[2] * view[14]), -(view[4] * view[12] + view[5] * view[13] + view[6] * view[14]), -(view[8] * view[12] + view[9] * view[13] + view[10] * view[14])], this._wlNow, this._wlGlass) : null;
+    this._refreshStageFlags();
     this._beginLane(proj, view, lightDir, opts?.world === true);   // EL2/EL3/EL4: the maps, the images and the frame, before the clear
     // LC1: the lantern grid for this frame's lights, on a WORLD frame of the lane alone (a panel bracket's frame is another view and another viewport: every light)
     this._clustersLive = !!this._lane && opts?.world === true && !this._panelSaved && this._spriteDepth === 0 && this._studioDepth === 0 && this._buildClusters(proj, view);
@@ -6942,21 +6945,34 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
   setWaterColumn(c) { this._dwColumn = c ?? null; this._frameStamp++; }   // LA-COST1: the column rides the billboard block
 
   /** STAGE1: live feature switches without importing enhancedLighting.js into the boot graph. */
-  _coloredAoOn() { return isEnhanced() && !!getPref('coloredAo') && pageParam('coloredao', globalThis.location?.search ?? '') !== 'off'; }
-  _characterShadingOn() { return isEnhanced() && !!getPref('characterShading') && pageParam('charshade', globalThis.location?.search ?? '') !== 'off'; }
-  _foliageBacklightOn() { return isEnhanced() && !!getPref('foliageBacklight') && pageParam('foliagebacklight', globalThis.location?.search ?? '') !== 'off'; }
+  _refreshStageFlags() {
+    const search = globalThis.location?.search ?? '';
+    const enh = isEnhanced(search);
+    this._stColoredAo = enh && !!getPref('coloredAo') && pageParam('coloredao', search) !== 'off';
+    this._stCharShade = enh && !!getPref('characterShading') && pageParam('charshade', search) !== 'off';
+    this._stFoliageBacklight = enh && !!getPref('foliageBacklight') && pageParam('foliagebacklight', search) !== 'off';
+    this._stFilmic = enh && !!getPref('filmicGrading') && pageParam('filmic', search) !== 'off';
+    this._stSurfaceDetail = enh && !!getPref('surfaceDetail') && pageParam('surfacedetail', search) !== 'off';
+    this._stDualKawase = enh && !!getPref('dualKawaseBloom') && pageParam('kawase', search) !== 'off';
+    this._stSunContact = enh && !!getPref('sunContactShadows') && pageParam('suncontact', search) !== 'off';
+    this._stFxaa = enh && !!getPref('fxaa') && pageParam('fxaa', search) !== 'off';
+    this._stCas = enh && !!getPref('casSharpening') && pageParam('cas', search) !== 'off';
+  }
+  _coloredAoOn() { return this._stColoredAo ?? (isEnhanced() && !!getPref('coloredAo') && pageParam('coloredao', globalThis.location?.search ?? '') !== 'off'); }
+  _characterShadingOn() { return this._stCharShade ?? (isEnhanced() && !!getPref('characterShading') && pageParam('charshade', globalThis.location?.search ?? '') !== 'off'); }
+  _foliageBacklightOn() { return this._stFoliageBacklight ?? (isEnhanced() && !!getPref('foliageBacklight') && pageParam('foliagebacklight', globalThis.location?.search ?? '') !== 'off'); }
   _playerLightShadowsMode(search = globalThis.location?.search ?? '') {
     if (!isEnhanced(search)) return 'off';
     const door = pageParam('playerlightshadow', search);
     const raw = door === 'off' || door === 'medium' || door === 'high' ? door : door === 'on' ? 'medium' : getPref('playerLightShadows');
     return raw === 'off' || raw === 'high' ? raw : 'medium';
   }
-  _surfaceDetailOn() { return isEnhanced() && !!getPref('surfaceDetail') && pageParam('surfacedetail', globalThis.location?.search ?? '') !== 'off'; }
-  _filmicGradingOn() { return isEnhanced() && !!getPref('filmicGrading') && pageParam('filmic', globalThis.location?.search ?? '') !== 'off'; }
-  _dualKawaseBloomOn() { return isEnhanced() && !!getPref('dualKawaseBloom') && pageParam('kawase', globalThis.location?.search ?? '') !== 'off'; }
-  _sunContactShadowsOn() { return isEnhanced() && !!getPref('sunContactShadows') && pageParam('suncontact', globalThis.location?.search ?? '') !== 'off'; }
-  _fxaaOn() { return isEnhanced() && !!getPref('fxaa') && pageParam('fxaa', globalThis.location?.search ?? '') !== 'off'; }
-  _casSharpeningOn() { return isEnhanced() && !!getPref('casSharpening') && pageParam('cas', globalThis.location?.search ?? '') !== 'off'; }
+  _surfaceDetailOn() { return this._stSurfaceDetail ?? (isEnhanced() && !!getPref('surfaceDetail') && pageParam('surfacedetail', globalThis.location?.search ?? '') !== 'off'); }
+  _filmicGradingOn() { return this._stFilmic ?? (isEnhanced() && !!getPref('filmicGrading') && pageParam('filmic', globalThis.location?.search ?? '') !== 'off'); }
+  _dualKawaseBloomOn() { return this._stDualKawase ?? (isEnhanced() && !!getPref('dualKawaseBloom') && pageParam('kawase', globalThis.location?.search ?? '') !== 'off'); }
+  _sunContactShadowsOn() { return this._stSunContact ?? (isEnhanced() && !!getPref('sunContactShadows') && pageParam('suncontact', globalThis.location?.search ?? '') !== 'off'); }
+  _fxaaOn() { return this._stFxaa ?? (isEnhanced() && !!getPref('fxaa') && pageParam('fxaa', globalThis.location?.search ?? '') !== 'off'); }
+  _casSharpeningOn() { return this._stCas ?? (isEnhanced() && !!getPref('casSharpening') && pageParam('cas', globalThis.location?.search ?? '') !== 'off'); }
   _atmosphericFogMode() {
     if (!isEnhanced()) return 'off';
     const door = pageParam('atmofog', globalThis.location?.search ?? '');
