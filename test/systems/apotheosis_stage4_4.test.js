@@ -168,3 +168,41 @@ test('Phase 4.4 v1: Avatar victory awards identified loot, shatters Coalition af
   assert.equal(restored.apotheosis.endgame.trialWins, 3);
   assert.equal(restored.apotheosis.endgame.coalitionBroken, true);
 });
+
+test('Phase 4.4 UX polish: de-escalation countdown, aegis remainingSec, repeatable victory wording, and duplicate trial guard', async () => {
+  const { readFileSync } = await import('node:fs');
+  resetOfflineHomes();
+  const god = makeAscended('order', { region: 17, faith: 300, nowMinutes: 90000 });
+  for (let r = 0; r < 36; r++) setRegionInfluenceShare(god, r, 'player', 70);
+  evaluateEndgameCrisisState(god, 90000);
+  setRegionInfluenceShare(god, 35, 'player', 20);
+
+  const sDay1 = evaluateEndgameCrisisState(god, 90000 + 1440, { dayStep: true });
+  assert.equal(sDay1.belowThresholdDays, 1);
+  assert.equal(sDay1.daysUntilDeescalate, 1);
+
+  const sDay2 = evaluateEndgameCrisisState(god, 90000 + 1440 * 2, { dayStep: true });
+  assert.equal(sDay2.coalitionActive, false);
+  assert.equal(sDay2.belowThresholdDays, 0);
+  assert.equal(sDay2.daysUntilDeescalate, 0);
+
+  const enc = buildAvatarTrialEncounter(god, { godId: 'azura', tier: 'standard' });
+  const av = enc.avatars[0];
+  const avEnt = { health: Math.ceil(av.maxHealth * 0.66) + 5, maxHealth: av.maxHealth, apotheosisAvatar: av, _avatarPhase: 1, _avatarInvulnUntilMs: 0 };
+  const p2 = filterAvatarIncomingDamage(avEnt, 500, { nowMs: 1000 });
+  assert.equal(p2.phaseTriggered, 2);
+  const blocked = filterAvatarIncomingDamage(avEnt, 50, { nowMs: 2500 });
+  assert.equal(blocked.blocked, true);
+  assert.ok(blocked.remainingSec >= 2);
+
+  god.apotheosis.endgame.coalitionBroken = true;
+  god.apotheosis.endgame.trialWins = 3;
+  const v4 = resolveAvatarDefeated(god, av, { nowMinutes: 90050, regionIndex: 17, isOnline: false });
+  assert.equal(v4.trialWins, 4);
+  assert.equal(v4.message.includes('/3'), false, 'repeatable post-shatter victory should not show 4/3');
+  assert.ok(v4.message.includes('4'));
+
+  const cultHostSrc = readFileSync(new URL('../../src/scenes/apotheosisCultHost.js', import.meta.url), 'utf8');
+  assert.ok(cultHostSrc.includes('trialAlreadyActive'), 'startAvatarTrial must guard against duplicate active Avatar Trials');
+  assert.ok(cultHostSrc.includes('f.entity.noInstakill = true'), 'Avatar spawn must preserve noInstakill');
+});

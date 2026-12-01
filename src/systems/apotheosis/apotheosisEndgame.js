@@ -225,6 +225,10 @@ export function evaluateEndgameCrisisState(entity, nowMinutes = 0, { dayStep = f
     daedraCount,
     coalitionBroken: eg.coalitionBroken,
     supremeGod: eg.supremeGod,
+    belowThresholdDays: eg.belowThresholdDays,
+    daysUntilDeescalate: eg.coalitionActive && eg.belowThresholdDays > 0
+      ? Math.max(0, ENDGAME_DEESCALATE_HYSTERESIS_DAYS - eg.belowThresholdDays)
+      : 0,
     trialReady: eg.coalitionActive || eg.supremeGod || dominatedCount >= ENDGAME_COALITION_THRESHOLD,
     avatarsDefeated: [...eg.avatarsDefeated],
     trialWins: eg.trialWins,
@@ -324,7 +328,13 @@ export function filterAvatarIncomingDamage(
 
   const invulnUntil = Number(avatarEntity._avatarInvulnUntilMs) || 0;
   if (nowMs < invulnUntil) {
-    return { damage: 0, blocked: true, reason: 'phase_aegis', phaseTriggered: null };
+    return {
+      damage: 0,
+      blocked: true,
+      reason: 'phase_aegis',
+      remainingSec: Math.max(1, Math.ceil((invulnUntil - nowMs) / 1000)),
+      phaseTriggered: null,
+    };
   }
 
   const maxHp = Math.max(1, Number(avatarEntity.maxHealth ?? meta.maxHealth) || 4800);
@@ -403,11 +413,17 @@ export function resolveAvatarDefeated(
       'Shattered {name}! The Pantheon Coalition breaks before you (+250 Faith, +10% Influence in {region})!',
       { name: avatarMeta.name, region: regName },
     )
-    : t(
-      'apotheosis.endgame.avatarDefeatedHud',
-      'Vanquished {name}! +250 Faith, +10% Influence in {region} (Trial Victories: {wins}/3).',
-      { name: avatarMeta.name, region: regName, wins: eg.trialWins },
-    );
+    : (eg.coalitionBroken || eg.supremeGod)
+      ? t(
+        'apotheosis.endgame.avatarDefeatedRepeatableHud',
+        'Vanquished {name}! +250 Faith, +10% Influence in {region} (Total Avatars Defeated: {wins}).',
+        { name: avatarMeta.name, region: regName, wins: eg.trialWins },
+      )
+      : t(
+        'apotheosis.endgame.avatarDefeatedHud',
+        'Vanquished {name}! +250 Faith, +10% Influence in {region} (Trial Victories: {wins}/3).',
+        { name: avatarMeta.name, region: regName, wins: eg.trialWins },
+      );
 
   appendPantheonChronicle(playerEntity, {
     day,
