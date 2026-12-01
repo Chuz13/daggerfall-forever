@@ -11,7 +11,7 @@
 
 import { BAY_W, BAY_H, pictureToBay, inBay } from '../world/tamriel/tamrielFrame.js';
 import { PROVINCE_OF_ID, tamrielLandVersion } from '../world/tamriel/tamrielLand.js';
-import { PROVINCES } from '../world/tamriel/tamrielGeography.js';
+import { provinceRings } from '../world/tamriel/tamrielGeography.js';
 import { THEATRE_KEYS } from '../world/worldWide/worldGrid.js';
 import { regionOfTheatre } from '../formats/mapsTables.js';
 import { t } from '../systems/textManager.js';
@@ -297,22 +297,25 @@ export function paintContinentPolygonsFallback(ctx, view, snapshot, mode) {
   ctx.rect((0 - view.ox) * s, (0 - view.oy) * s, BAY_W * s, BAY_H * s);
   ctx.clip('evenodd');
 
-  for (const prov of PROVINCES) {
+  for (const prov of provinceRings()) {
     const tIdx = THEATRE_KEYS.indexOf(prov.key);
     const regIdx = regionOfTheatre(tIdx);
     if (regIdx < 62 || regIdx >= snapshot.regions.length) continue;
     const [r, g, b, a] = rgbaForRegionMode(snapshot.regions[regIdx], mode);
-    if (a <= 0 || !prov.coast?.length) continue;
+    if (a <= 0 || !prov.rings?.length) continue;
     ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(a / 255).toFixed(3)})`;
     ctx.beginPath();
-    for (let i = 0; i < prov.coast.length; i++) {
-      const [bx, by] = pictureToBay(prov.coast[i][0], prov.coast[i][1]);
-      const sx = (bx - view.ox) * s;
-      const sy = (by - view.oy) * s;
-      if (i === 0) ctx.moveTo(sx, sy);
-      else ctx.lineTo(sx, sy);
+    for (const ring of prov.rings) {
+      if (!ring?.length) continue;
+      for (let i = 0; i < ring.length; i++) {
+        const [bx, by] = pictureToBay(ring[i].x, ring[i].y);
+        const sx = (bx - view.ox) * s;
+        const sy = (by - view.oy) * s;
+        if (i === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.closePath();
     }
-    ctx.closePath();
     ctx.fill();
   }
   ctx.restore();

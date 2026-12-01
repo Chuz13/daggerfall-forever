@@ -1068,10 +1068,12 @@ export function summonApotheosisChampions(playerEntity, count = 1, { faithAtCast
 /**
  * Recruits a converted enemy Champion into `apotheosisChampionParty` for 24 hours
  * without dismissing existing summoned Champions, wearing the player's Portfolio aura.
+ * @param {any} playerEntity
+ * @param {{ godId?: string | null, deityName?: string, title?: string, mobile?: number | null, gender?: string, nowMinutes?: number | null }} [opts]
  */
 export function recruitConvertedApotheosisChampion(
   playerEntity,
-  { godId, deityName = '', title = 'Converted Champion', mobile, gender = 'male', nowMinutes = null } = {},
+  { godId = null, deityName = '', title = 'Converted Champion', mobile = null, gender = 'male', nowMinutes = null } = {},
 ) {
   const apo = normalizeStage2Fields(playerEntity);
   const portfolio = APOTHEOSIS_CHAMPION_TEMPLATES[apo?.portfolio] ? apo.portfolio : 'war';
