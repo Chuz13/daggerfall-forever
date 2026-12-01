@@ -23,7 +23,7 @@ import { startFactionEnemies, endFactionEnemies } from '../faction/factionRelati
 import { provinceFactionId } from '../faction/provinceFactions.js';
 import { DIVINES } from '../guild/guildFactions.js';
 import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
-import { APOTHEOSIS_INITIAL_FAITH, isAscendedGod } from './apotheosisLive.js';
+import { APOTHEOSIS_INITIAL_FAITH, isAscendedGod, hasPortfolio } from './apotheosisLive.js';
 import {
   addApotheosisFaith,
   spendApotheosisFaith,
@@ -1022,7 +1022,7 @@ export function applyRegionConditionInfluenceShifts(entity, regionIndex) {
 
 // ── DAILY PANTHEON AI TURN (1 MOVE / GOD / TICK) ──────────────────────────────
 
-function pickDeityTargetRegion(entity, god, rng, playerActive = true) {
+function pickDeityTargetRegion(entity, god, rng, playerActive = true, targetPlayerBias = 0.7) {
   const p = entity.apotheosis.pantheon;
   if (god.kind === 'daedra' && Array.isArray(entity.regionConditions)) {
     const crisisRegs = [];
@@ -1044,7 +1044,7 @@ function pickDeityTargetRegion(entity, god, rng, playerActive = true) {
     for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
       if ((p.regionInfluence[r]?.player ?? 0) >= 5) playerRegs.push(r);
     }
-    if (playerRegs.length > 0 && rng() < 0.7) {
+    if (playerRegs.length > 0 && rng() < targetPlayerBias) {
       return playerRegs[Math.floor(rng() * playerRegs.length) % playerRegs.length];
     }
   }
@@ -1107,6 +1107,12 @@ export function tickPantheonDay(entity, nowMinutes = 0, { daysOverride = null, r
   for (let step = 0; step < daysToRun; step++) {
     const simDay = daysOverride != null ? currentDay + step + 1 : currentDay - daysToRun + step + 1;
     const simMin = simDay * 1440;
+    const eg4x = playerActive ? (_endgame4xHook?.(entity) ?? null) : null;
+    const targetPlayerBias = eg4x?.totalWarActive ? 0.85 : eg4x?.coalitionActive ? 0.80 : 0.70;
+    const coalitionPushMult = eg4x?.totalWarActive ? 1.6 : eg4x?.coalitionActive ? 1.35 : 1.0;
+    const maxDayCap = eg4x?.totalWarActive ? 5.0 : eg4x?.coalitionActive ? 4.0 : 99;
+    const allowHostileErosionToday = step < 5 && !eg4x?.supremeGod;
+    let erodedRegionsToday = 0;
 
     if (Array.isArray(entity.regionConditions)) {
       for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
@@ -1122,14 +1128,25 @@ export function tickPantheonDay(entity, nowMinutes = 0, { daysOverride = null, r
       if (rng() >= chance) continue;
 
       aiMoves++;
-      const regIdx = pickDeityTargetRegion(entity, d, rng, playerActive);
+      const regIdx = pickDeityTargetRegion(entity, d, rng, playerActive, targetPlayerBias);
       const regName = getLocalizedRegionName(regIdx, (i) => REGION_NAMES[i] ?? `Region ${i}`);
       const graceActive = entry.graceUntilMinutes != null && simMin < entry.graceUntilMinutes;
       const playerShare = p.regionInfluence[regIdx]?.player ?? 0;
 
       // 1 global strategic move per deity per tick:
-      if (playerActive && !graceActive && (entry.status === 'war' || entry.status === 'hostile') && playerShare >= 2) {
-        const pressure = round1(Math.min(playerShare, (1.5 + rng() * 1.5) * hostMult));
+      if (
+        playerActive &&
+        allowHostileErosionToday &&
+        erodedRegionsToday < 5 &&
+        !graceActive &&
+        (entry.status === 'war' || entry.status === 'hostile') &&
+        playerShare >= 2
+      ) {
+        const bastionDef = clamp(Number(_playerBastionHook?.(entity, regIdx) ?? 0) || 0, 0, 0.75);
+        const strongholdMult = playerShare >= 75 ? 0.5 : 1.0;
+        const rawPressure = (1.5 + rng() * 1.5) * hostMult * coalitionPushMult * (1 - bastionDef) * strongholdMult;
+        const pressure = round1(Math.min(playerShare, maxDayCap, Math.max(0.5, rawPressure)));
+        erodedRegionsToday++;
         shiftRegionInfluence(entity, regIdx, 'player', -pressure);
         shiftRegionInfluence(entity, regIdx, d.id, pressure);
         pushChronicle(p, {
@@ -1200,6 +1217,22 @@ export function tickPantheonDay(entity, nowMinutes = 0, { daysOverride = null, r
     }
 
     if (playerActive) {
+      if (!eg4x?.supremeGod && (eg4x?.dominatedCount ?? 0) >= 10) {
+        const weakRegs = [];
+        for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
+          if ((p.regionInfluence[r]?.player ?? 0) < 60) weakRegs.push(r);
+        }
+        if (weakRegs.length > 0) {
+          const dom = eg4x.dominatedCount;
+          const waveCount = dom >= 56 ? 4 : dom >= 36 ? 3 : 2;
+          const waveGain = dom >= 56 ? 3.5 : dom >= 36 ? 2.8 : 2.0;
+          for (let w = 0; w < waveCount && weakRegs.length > 0; w++) {
+            const pickIdx = Math.floor(rng() * weakRegs.length) % weakRegs.length;
+            const rPick = weakRegs.splice(pickIdx, 1)[0];
+            shiftRegionInfluence(entity, rPick, 'player', waveGain);
+          }
+        }
+      }
       _cultDailyTickHook?.(entity, simMin, simDay, rng);
     }
     _stage34DailyTickHook?.(entity, simMin, simDay, rng, null, { preAscension: !playerActive });
@@ -1239,6 +1272,8 @@ export function sendDivineOffering(entity, godId, { nowMinutes = null, force = f
   const p = ensurePantheonState(entity, { nowMinutes });
   const entry = p?.deities?.[deity.id];
   if (!entry) return { ok: false, error: 'Pantheon unavailable.' };
+  const diploBlock = !force ? _endgameDiplomacyHook?.(entity, deity.id) : null;
+  if (diploBlock?.blocked) return { ok: false, error: diploBlock.reason };
   const refMin = nowMinutes ?? entity.apotheosis?.ascendedAtMinutes ?? 0;
   const curDay = dayFromMinutes(refMin);
   if (!force && entry.lastOfferingDay != null && curDay - entry.lastOfferingDay < 7) {
@@ -1276,6 +1311,8 @@ export function proposeDivinePact(entity, godId, { nowMinutes = null, force = fa
   const p = ensurePantheonState(entity, { nowMinutes });
   const entry = p?.deities?.[deity.id];
   if (!entry) return { ok: false, error: 'Pantheon unavailable.' };
+  const diploBlock = !force ? _endgameDiplomacyHook?.(entity, deity.id) : null;
+  if (diploBlock?.blocked) return { ok: false, error: diploBlock.reason };
   if (!force && entry.relation < 10) {
     return {
       ok: false,
@@ -1318,6 +1355,8 @@ export function forgeDivineAlliance(entity, godId, { nowMinutes = null, force = 
   const p = ensurePantheonState(entity, { nowMinutes });
   const entry = p?.deities?.[deity.id];
   if (!entry) return { ok: false, error: 'Pantheon unavailable.' };
+  const diploBlock = !force ? _endgameDiplomacyHook?.(entity, deity.id) : null;
+  if (diploBlock?.blocked) return { ok: false, error: diploBlock.reason };
   if (!force && entry.relation < 50) {
     return {
       ok: false,
@@ -1432,6 +1471,8 @@ export function offerDivineTruce(entity, godId, { nowMinutes = null, byForce = f
   const p = ensurePantheonState(entity, { nowMinutes });
   const entry = p?.deities?.[deity.id];
   if (!entry) return { ok: false, error: 'Pantheon unavailable.' };
+  const diploBlock = !force ? _endgameDiplomacyHook?.(entity, deity.id) : null;
+  if (diploBlock?.blocked) return { ok: false, error: diploBlock.reason };
 
   const freeByVictory = byForce || force || (entry.championsDefeated ?? 0) >= 3;
   const cost = freeByVictory ? 0 : computeDivineTruceCost(entity, deity.id);
@@ -1554,7 +1595,7 @@ export function igniteRegionWar(entity, regionA, regionB, { nowMinutes = null, f
   for (const reg of [rA, rB]) {
     shiftRegionInfluence(entity, reg, 'mehrunes_dagon', 3);
     shiftRegionInfluence(entity, reg, 'boethiah', 2);
-    if (entity.apotheosis?.portfolio === 'war' || entity.apotheosis?.portfolio === 'shadows') {
+    if (hasPortfolio(entity, 'war') || hasPortfolio(entity, 'shadows')) {
       shiftRegionInfluence(entity, reg, 'player', 4);
     }
   }
@@ -1618,7 +1659,7 @@ export function enforceRegionPeace(entity, regionA, regionB, { nowMinutes = null
   for (const reg of [rA, rB]) {
     shiftRegionInfluence(entity, reg, 'akatosh', 2.5);
     shiftRegionInfluence(entity, reg, 'mara', 2.5);
-    if (entity.apotheosis?.portfolio === 'order' || entity.apotheosis?.portfolio === 'magic') {
+    if (hasPortfolio(entity, 'order') || hasPortfolio(entity, 'magic')) {
       shiftRegionInfluence(entity, reg, 'player', 4);
     }
   }
@@ -1716,10 +1757,29 @@ export function getAlliedGodChampionBonus(entity) {
 }
 
 let _endgameDailyHook = null;
+let _endgameDiplomacyHook = null;
+let _endgame4xHook = null;
+let _playerBastionHook = null;
+let _combatVictoryWaveHook = null;
 
 /** Registers Stage 4 Endgame Crisis daily evaluation hook (avoids circular import with apotheosisEndgame). */
 export function setEndgameDailyHook(fn) {
   _endgameDailyHook = typeof fn === 'function' ? fn : null;
+}
+export function setEndgameDiplomacyHook(fn) {
+  _endgameDiplomacyHook = typeof fn === 'function' ? fn : null;
+}
+export function setEndgame4xHook(fn) {
+  _endgame4xHook = typeof fn === 'function' ? fn : null;
+}
+export function setPlayerBastionHook(fn) {
+  _playerBastionHook = typeof fn === 'function' ? fn : null;
+}
+export function setCombatVictoryWaveHook(fn) {
+  _combatVictoryWaveHook = typeof fn === 'function' ? fn : null;
+}
+export function emitCombatVictory4xWave(entity, opts = {}) {
+  return _combatVictoryWaveHook ? _combatVictoryWaveHook(entity, opts) : null;
 }
 
 // Register daily Pantheon turn, Allied Champion bonus, and Miracle regional influence hooks into Stage 2 without creating an ESM import cycle.

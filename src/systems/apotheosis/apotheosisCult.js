@@ -18,6 +18,8 @@ import { SKILLS, skillValue } from '../skills.js';
 import { liveStat, maxFatigue } from '../statMods.js';
 import {
   isAscendedGod,
+  isSupremeGod,
+  hasPortfolio,
   APOTHEOSIS_COMMUNION_DURATION_MINUTES,
   APOTHEOSIS_COMMUNION_FAITH_BONUS_PCT,
   APOTHEOSIS_MAX_APOSTASY,
@@ -42,6 +44,7 @@ import {
   shiftRegionInfluence,
   changeDeityRelation,
   setCultDailyTickHook,
+  setPlayerBastionHook,
   appendPantheonChronicle,
 } from './apotheosisStage3.js';
 import {
@@ -818,7 +821,7 @@ export function attemptUnlockSanctuaryHatch(entity, siteKey, method = 'lockpick'
 
   if (m === 'magic') {
     const hasOpen = !!opts.hasOpenSpell;
-    const isMagicGod = isAscendedGod(entity) && entity?.apotheosis?.portfolio === 'magic';
+    const isMagicGod = hasPortfolio(entity, 'magic');
     const hasArcaneEdict = getActiveRegionalEdict(entity, site.regionIndex)?.edictId === 'arcane';
     if (!force && !hasOpen && !isMagicGod && !hasArcaneEdict) {
       return {
@@ -1597,7 +1600,7 @@ export function getApotheosisTempleServiceBlock(entity, {
   service = null,
   ownTemple = false,
 } = {}) {
-  if (!entity || !isAscendedGod(entity) || ownTemple || entity.apotheosis?.supremeGod === true) {
+  if (!entity || !isAscendedGod(entity) || ownTemple || isSupremeGod(entity)) {
     return { blocked: false };
   }
 
@@ -1976,8 +1979,29 @@ export function resetPreachDailyForDebug(entity) {
   return true;
 }
 
+/**
+ * Returns the player's defensive bastion reduction (`0..0.75`) against hostile deity
+ * influence erosion in `regionIndex`, based on owned Temple/Sanctuary tiers and active Edict.
+ */
+export function getPlayerRegionBastionDefense(entity, regionIndex) {
+  if (!entity || !isAscendedGod(entity)) return 0;
+  const reg = clampReg(regionIndex);
+  const owned = getAllCultSites(entity, { regionIndex: reg, ownedOnly: true });
+  let def = 0;
+  for (const s of owned) {
+    const tier = Math.max(1, Math.min(3, Number(s?.tier) || 1));
+    def += tier >= 3 ? 0.50 : tier === 2 ? 0.35 : 0.20;
+  }
+  def = Math.min(0.65, def);
+  if (getActiveRegionalEdict(entity, reg)) {
+    def = Math.min(0.75, def + 0.10);
+  }
+  return def;
+}
+
 // Register daily cult tick & Stage 2 edict hooks cleanly without circular imports.
 setCultDailyTickHook((entity, simMin, simDay) => tickCultAndEdictsDay(entity, simMin, simDay));
+setPlayerBastionHook((entity, regionIndex) => getPlayerRegionBastionDefense(entity, regionIndex));
 setCultStage2Hooks({
   getAurbisCostMult: getRegionalEdictAurbisCostMultiplier,
   getChampionDamageMult: getRegionalEdictChampionDamageMultiplier,

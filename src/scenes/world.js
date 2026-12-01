@@ -421,7 +421,7 @@ import { accountKetch } from '../net/accountClient.js';   // KETCH: the Ketchmas
 import { createKetchClient } from './ketch/ketchClient.js';   // KETCH (HOST-SPLIT): the sky-ketch on this screen - the sky over Daggerfall, the anchor-lift, the ship aboard, the hold
 import { registerPlayerDeathSave, staffFrozen } from '../characters/playerEntity.js';   // EG-FULL: the fall's death save (the witness's damage mod rides main's import of registerPlayerDamageMod, below) (EG-H2: the Spire's Levitate ward is the one ward's, by the made level's law)
 import { registerMadeLevelHere, madeRuleHere, madeSaysHere } from '../systems/madeLevel.js';   // EG-H2 (Elite-Gates.md section 24): THE MADE LEVEL'S RULES - every per-level door below asks the one law
-import { registerJumpForgiveness } from '../player/motor.js';   // EG-H2 (section 10.8): THE FORGIVENESS - the Spire's jump buffer and late press, the made level's law's
+import { registerJumpForgiveness, registerFlySink } from '../player/motor.js';   // EG-H2 (section 10.8): THE FORGIVENESS - the Spire's jump buffer and late press, the made level's law's
 import { isSdRealm, realmArena, SD_REALM_TEXT, SD_REALM_FOG, SD_REALM_FLOORS, SD_ARENA_FLOORS, arenaHolds } from '../world/superDungeon/sdRealm.js';   // SD5a: the Shattered Hour - its edge, its refusals
 import {
   isApotheosisStormActive,
@@ -11092,6 +11092,9 @@ export async function bootWorld(canvas, renderer, params, status) {
       rec.shipmate = true;
       rec.apotheosisChampion = c.id;
       applyApotheosisChampionStrength(rec.entity, c, { fresh: !(c.maxHealth > 0) });
+      if (playerEntity?.apotheosis?.endgame?.supremeGod && rec.entity) {
+        rec.entity.apotheosisAllAuras = true;
+      }
       if (rec.ai) {
         rec.ai.isHostile = false;
         rec.ai.target = null;
@@ -22909,7 +22912,22 @@ export async function bootWorld(canvas, renderer, params, status) {
   const inSiegeRoom = () => !!online?.room && online.room === siegeSession?.room();
   /** AUDIT-SEATS G5: the cast engine's word on a spell here (hostMagic.js spellRefusal) - a siege's wards. */
   const battleSpellRefusal = (sp) => (inSiegeRoom() && siegeSpellBarred(sp) ? SIEGE_SPELL_BARRED_TEXT : null) ?? pvpKit.refusal(sp);   // PVP-KIT: under the flag, the bar's spells alone
-  registerLevitateWard(() => inSiegeRoom() || madeRuleHere('levitate') === 'banned');   // AUDIT-SEATS G5: a Levitate already running lifts nothing in a siege's room; SD7b: nor in the Shattered Hour - its Steps are walked, not flown; EG-PLAY: nor in an Elite Breach - its spans are walked, its void is real (EG-H2: the made level's law, OR'd into the ONE ward - Elite-Gates.md section 10.7)
+  const avatarGravityNear = () => {
+    if ((modes?.mode ?? 'exterior') !== 'exterior' || !playerSpawned) return false;
+    const list = exteriorFoes?.foes;
+    if (!Array.isArray(list) || !list.length) return false;
+    for (const f of list) {
+      if (!f || f.dead || !f.entity?.apotheosisAvatar || !f.ai?.feet) continue;
+      const dx = player.pos[0] - f.ai.feet[0];
+      const dz = player.pos[2] - f.ai.feet[2];
+      if (dx * dx + dz * dz <= 10000) return true;
+    }
+    return false;
+  };
+  let _avatarSoftLandUntilMs = 0;
+  let _avatarGravityWarnAt = 0;
+  registerLevitateWard(() => inSiegeRoom() || madeRuleHere('levitate') === 'banned' || avatarGravityNear());   // AUDIT-SEATS G5: a Levitate already running lifts nothing in a siege's room; SD7b: nor in the Shattered Hour - its Steps are walked, not flown; EG-PLAY: nor in an Elite Breach - its spans are walked, its void is real (EG-H2: the made level's law, OR'd into the ONE ward - Elite-Gates.md section 10.7)
+  registerFlySink('apotheosisAvatarGravity', () => (avatarGravityNear() ? 6.0 : 0));
   /** AUDIT-SEATS G4 (Seats-Arc 6.6, 19: "a free camera (WASD, the mouse, the pad's sticks); nothing they do reaches the
    *  fight"): whether I watch a battle - a siege or a Royal Tourney, on a spectator's pass - from its own room. */
   const spectatingHere = () => {
@@ -34654,7 +34672,21 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
         // Peer water boarding: Deep Waters may restore dry flags before the motor runs. Keep that result;
         // a latch captured before its restore resurrected swimming over tile 0 and dropped the passenger after grace.
         const _wasSwimming = !!player.isPlayerSwimming;   // OT1: still before applyMotorEffectFlags' per-frame clear
+        const _wasLevitating = !!player.levitating;
         applyMotorEffectFlags(player, playerEntity, _dwForge ?? undefined);
+        if (avatarGravityNear()) {
+          const gravNow = Date.now();
+          if (_wasLevitating && !player.levitating && !player.grounded) {
+            _avatarSoftLandUntilMs = gravNow + 3500;
+            if (gravNow - _avatarGravityWarnAt > 5000) {
+              _avatarGravityWarnAt = gravNow;
+              townTalk?.say?.(t('apotheosis.endgame.gravityHud', 'Pantheon Gravity binds you to the earth!'));
+            }
+          }
+          if (gravNow < _avatarSoftLandUntilMs && !player.grounded) {
+            player.slowFalling = true;
+          }
+        }
         // DW-D: the forge holds PlayerEnterExit's dungeon arm open for the frame, and the arm's afloat line with it
         if (_dwForge) { const afloat = afloatMessageStep(player, player.waterWalking); if (afloat) townTalk.say(afloat, CANNOT_FLOAT_HUD_SECONDS); }
         const mv = moveHeld(keys);

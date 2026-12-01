@@ -110,6 +110,7 @@ import {
 import {
   filterAvatarIncomingDamage,
   resolveAvatarDefeated,
+  abortAvatarTrialSession,
 } from '../systems/apotheosis/apotheosisEndgame.js';
 import { corpseName, mobileEntityName, liveEntityName } from '../systems/worldTooltips.js'; import { questFoeSubs } from '../systems/quest/questFoeLine.js';   // QUEST-FOE-LINE: a quest's foe says whose it is; WORLD-HOVER: "<who> (dead)", the mod's own word (.cs:526); H2: and a LIVE one's, when it is not hostile (.cs:304-312)
 import { enemyDisplayName } from '../characters/enemy/enemyBasics.js';   // the port's own name, the index law in one place (a LIVE one's fallback)
@@ -1140,8 +1141,8 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         shake?.(1.8);
         audio?.play3d?.(SOUND.Thunder, [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]], 1, { maxDistance: 28 });
         say?.(t(
-          'apotheosis.endgame.phaseShiftHud',
-          '{name} enters Phase {phase}/3 — 4s Divine Aegis & Reinforcements!',
+          'apotheosis.endgame.phaseShiftAegisHud',
+          '{name} enters Phase {phase}/3 — 4s Divine Aegis!',
           { name: f.entity.apotheosisAvatar.name, phase: avRes.phaseTriggered },
         ));
         try { f._onAvatarPhaseShift?.(f, avRes.phaseTriggered); } catch { /* ignore */ }
@@ -1311,7 +1312,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       weight: () => enemyWeightClassicUnits(isClass, f.gender, mobileWeight, f.entity?.items),
     }, { audio, hitEffects, shake: fromPlayer && !peer && !striker ? shake : null, rolls });   // AUDIT TELL H6: my own blow's kick alone
     if (_tell === 'hold') return;
-    if (knockDir && !f.entity?.staffBoss && weaponKnockbackApplies(f.ai.knockbackSpeed, isClass, mobileWeight)) {   // BOSS-UNSHAKEN: a staff event's mini boss takes no shove and no Hurt
+    if (knockDir && !f.entity?.staffBoss && !f.entity?.apotheosisAvatar && weaponKnockbackApplies(f.ai.knockbackSpeed, isClass, mobileWeight)) {   // BOSS-UNSHAKEN: a staff event's mini boss / God Avatar takes no shove and no Hurt
       // EW1: the foe's own kit is half of DFU's weight
       const w = enemyWeightClassicUnits(isClass, f.gender, mobileWeight, f.entity?.items);
       f.ai.knockbackSpeed = weaponKnockbackSpeed(damage, w) * (_tell === 'stagger' ? TELL.STAGGER_KNOCK : 1);
@@ -2020,7 +2021,11 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       // paralysis never expired either. EnemyMotor.HandleParalysis
       // (:247-260) drops CanAct, and EnemyAttack returns at the top of both
       // its Update (:91-94) and its FixedUpdate (:55-57).
-      const _fParalyzed = entityIsParalyzed(f.entity);   // S22: the FreeAction read-time fold
+      const _fParalyzed = !f.entity?.apotheosisAvatar && entityIsParalyzed(f.entity);   // S22: the FreeAction read-time fold
+      if (f.entity?.apotheosisAvatar && f.ai) {
+        f.ai.isHostile = true;
+        f.ai.giveUpTimer = Math.max(Number(f.ai.giveUpTimer) || 0, 99999);
+      }
       applyEnemyMotorEffectFlags(f.ai, f.entity);   // A5: Levitate.SetEnemyMotor's IsLevitating, folded from the effect's presence
       // ROAD-U: MobileUnit.OneShotPauseActionsWhilePlaying, read where
       // DFU's components read it - the transforming Seducer takes no
@@ -2028,6 +2033,72 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       // EnemyAttack.cs:59-61), not merely no anim intent.
       const _fPaused = !!(f.mobile?.isPlayingOneShot() && f.mobile.oneShotPauseActionsWhilePlaying());
       if (groundStands && !groundStands(f.ai.feet[0], f.ai.feet[2])) f.ai.holdFrame(); else f.ai.update(foeFrameDt(dt), playerFeet, _armed(f, senses), _fParalyzed, _fPaused);   // FALL-HOLD: no ground built under it - held, not stepped; FOE-CATCHUP: three steps a frame at most
+      if (f.entity?.apotheosisAvatar && !f.dead && f.ai) {
+        const avNowMs = Date.now();
+        const aegisOn = avNowMs < (Number(f.entity._avatarInvulnUntilMs) || 0);
+        if (f.batch) {
+          setBatchEliteGlow(f.batch, aegisOn);
+          setBatchGlint(f.batch, aegisOn ? 1.0 : 0);
+        }
+        if (playerFeet) {
+          const avDx = playerFeet[0] - f.ai.feet[0];
+          const avDz = playerFeet[2] - f.ai.feet[2];
+          const avHoriz = Math.hypot(avDx, avDz);
+          const avVert = Math.abs(playerFeet[1] - f.ai.feet[1]);
+          if (avHoriz < 100 && (avVert > 4.5 || avHoriz > 28)) {
+            f._avatarUnreachableS = (f._avatarUnreachableS || 0) + dt;
+            if (f._avatarUnreachableS >= 6.0 && (!f._avatarBlinkCdAt || avNowMs - f._avatarBlinkCdAt > 8000)) {
+              f._avatarUnreachableS = 0;
+              f._avatarBlinkCdAt = avNowMs;
+              const oldFeet = [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]];
+              const ang = Math.atan2(f.ai.feet[0] - playerFeet[0], f.ai.feet[2] - playerFeet[2]);
+              const bx = playerFeet[0] + Math.sin(ang) * 4.5;
+              const bz = playerFeet[2] + Math.cos(ang) * 4.5;
+              const landed = collider ? floorLanding(collider, [bx, playerFeet[1] + 0.6, bz]) : null;
+              const dest = landed ?? [bx, playerFeet[1], bz];
+              portals.openMine(oldFeet);
+              portals.openMine(dest);
+              f.ai.feet = [dest[0], dest[1], dest[2]];
+              f.ai.velY = 0;
+              audio?.play3d?.(SOUND.Thunder, dest, 1, { maxDistance: 28 });
+              shake?.(1.0);
+              say?.(t('apotheosis.endgame.avatarBlinkHud', '{name} tears through space to confront you!', { name: f.entity.apotheosisAvatar.name }));
+            }
+          } else {
+            f._avatarUnreachableS = 0;
+          }
+        }
+      }
+      if (
+        playerEntity?.apotheosis?.endgame?.supremeGod &&
+        !playerEntity.apotheosis.endgame.hideRadiance &&
+        !f.dead &&
+        f.ai &&
+        (f.entity?.level ?? 1) < 20 &&
+        !f.questBehaviour &&
+        !f.entity?.revenant &&
+        !f.entity?.staffBoss &&
+        !f.entity?.raidLeader &&
+        !f.entity?.apotheosisAvatar &&
+        !f.entity?.apotheosisEnemyChampion &&
+        !f.entity?.fearless &&
+        !f.entity?.shadowBoss &&
+        !f._isSparring &&
+        !f.allied &&
+        !(typeof f.livingRole === 'string' && f.livingRole.startsWith('cult_siege_')) &&
+        !f.scattering &&
+        f.ai.isHostile &&
+        f.ai.inSight &&
+        f.ai.fleeLeft <= 0 &&
+        playerFeet
+      ) {
+        const aweDist = Math.hypot(playerFeet[0] - f.ai.feet[0], playerFeet[2] - f.ai.feet[2]);
+        const aweNow = Date.now();
+        if (aweDist < 16 && (!f._aweFleeAt || aweNow - f._aweFleeAt > 6000)) {
+          f._aweFleeAt = aweNow;
+          f.ai.flee(playerFeet, 6, 1.15);
+        }
+      }
       f.ai._pilot = pilotFoe(f) ? pilotSteer(f, playerFeet, peerCandidates(), performance.now()) : null;   // STAFF-PILOT: my boss stands where I stand and faces where I look; its swings and casts wait for my clicks (characters/enemy/enemyAttack.js, enemyCasting.js read `_pilot`)
       // REVENANT (systems/revenant/revenant.js revenantFleeStep - one law for every pool): a special foe of mine on me, under a fifth
       // of its health for the first time, may RUN - and running it strikes and casts nothing, its walk still drawn (and no
@@ -2615,6 +2686,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
   function drawVeiledBodies() { _npcLane?.drawVeiled(); }
 
   function destroy() {
+    abortAvatarTrialSession(playerEntity);
     // AUDIT-39r: the epoch turns FIRST, so anything already in flight
     // (a spawn between its two awaits, a corpse marker waiting on its
     // texture) resolves into a world it can see it does not belong to.

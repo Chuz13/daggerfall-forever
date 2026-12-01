@@ -80,6 +80,8 @@ import {
   notifyApotheosisEvent,
   registerAurbisRuntime,
   getAurbisRuntime,
+  isSupremeGod,
+  hasPortfolio,
 } from './apotheosisLive.js';
 import {
   AURBIS_PORTAL_FAITH_COST,
@@ -341,8 +343,11 @@ export {
 
 export {
   ENDGAME_COALITION_THRESHOLD,
+  ENDGAME_TOTAL_WAR_THRESHOLD,
   ENDGAME_DEESCALATE_MAX,
+  ENDGAME_TOTAL_WAR_DEESCALATE_MAX,
   ENDGAME_DEESCALATE_HYSTERESIS_DAYS,
+  ENDGAME_GAUNTLET_MIN_KEEP,
   ENDGAME_SUPREME_THRESHOLD,
   ENDGAME_TRIAL_WINS_TO_BREAK,
   AVATAR_PHASE_INVULN_MS,
@@ -350,17 +355,30 @@ export {
   AVATAR_HIT_CAP_BY_TIER,
   AVATAR_BASE_HP_BY_TIER,
   AVATAR_COUNT_BY_TIER,
+  AVATAR_TRIAL_COUNTS_BY_TIER,
+  DIVINE_MISSION_FAITH_COST,
+  SOVEREIGN_WEAPON_TYPES,
   GOD_AVATAR_TITLES,
   getEndgameCrisisTier,
   ensureEndgameState,
   evaluateEndgameCrisisState,
+  getEndgameDiplomacyBlock,
   buildAvatarTrialEncounter,
+  beginAvatarTrialSession,
+  abortAvatarTrialSession,
   filterAvatarIncomingDamage,
   resolveAvatarDefeated,
+  enactWordOfPeace,
+  enactGoldenAge,
+  forgeSovereignGodWeapon,
+  sendDivineMission,
+  applyCombatVictoryGlobalInfluenceWave,
 } from './apotheosisEndgame.js';
 
 export {
   isAscendedGod,
+  isSupremeGod,
+  hasPortfolio,
   apotheosisHpOf,
   apotheosisMpOf,
   apotheosisFatigueOf,
@@ -1864,6 +1882,15 @@ function resolveApotheosisNowMinutes(entity, nowMinutes = null) {
 
 /** Returns remaining 1-month (30-day) cooldown info for switching Divine Portfolio. */
 export function getPortfolioSwitchCooldownInfo(entity, nowMinutes = null) {
+  if (isSupremeGod(entity)) {
+    return {
+      onCooldown: false,
+      remainingMinutes: 0,
+      remainingDays: 0,
+      remainingHours: 0,
+      lastSwitchMinutes: null,
+    };
+  }
   const rawLast = entity?.apotheosis?.lastPortfolioSwitchMinutes;
   const lastSwitchMinutes = rawLast != null && Number.isFinite(Number(rawLast))
     ? Math.trunc(Number(rawLast))
@@ -1919,8 +1946,9 @@ export function selectApotheosisPortfolio(entity, portfolioId, { nowMinutes = nu
   const resolvedMinutes = resolveApotheosisNowMinutes(entity, nowMinutes);
   const wasAscended = isAscendedGod(entity);
   const switching = Boolean(state.ascended && state.portfolio && state.portfolio !== portfolioId);
-  const switchCost = atAltar ? APOTHEOSIS_PORTFOLIO_ALTAR_SWITCH_COST : APOTHEOSIS_PORTFOLIO_SWITCH_COST;
-  if (switching && !free) {
+  const supremeFree = isSupremeGod(entity);
+  const switchCost = supremeFree ? 0 : (atAltar ? APOTHEOSIS_PORTFOLIO_ALTAR_SWITCH_COST : APOTHEOSIS_PORTFOLIO_SWITCH_COST);
+  if (switching && !free && !supremeFree) {
     const cd = getPortfolioSwitchCooldownInfo(entity, resolvedMinutes);
     if (cd.onCooldown) {
       return {

@@ -304,7 +304,7 @@ export function windupHolds(ai) {
  * Answers null (no wind-up here: DFU's knockback, as ever), 'hold', 'break' or 'stagger'.
  */
 export function windupStruck(ai, ent, weight, v) {
-  if (ent?.staffBoss) return overreachOpen(ai) || windupHolds(ai) ? 'hold' : null; // "lets stop him from getting stunned"): a staff event's mini boss is never staggered
+  if (ent?.staffBoss || ent?.apotheosisAvatar) return overreachOpen(ai) || windupHolds(ai) ? 'hold' : null; // "lets stop him from getting stunned"): a staff event's mini boss / God Avatar is never staggered
   if (overreachOpen(ai)) return punishStruck(ai, ent, weight); // An overreached foe - the first blow staggers it
   if (!windupHolds(ai)) return null;
   const s = ai._tac,
@@ -785,7 +785,8 @@ export function tacticsStep(ai, dx, dz) {
   // FEEDBACK: a target inside the ring's near edge has walked up to a foe that keeps off it - pressed, it fights back
   // rather than backpedalling ahead of it; the tokens ration who comes IN, never who answers
   const open = (backTurned && dist <= ring + TACT.RING_SLACK) || dist < ring - TACT.RING_SLACK;
-  if (s.state === 'wait' && (take(b, 'melee', ai, now, TACT.MELEE_TOKENS) || open)) {
+  const maxMelee = v?.apotheosisAvatar ? 8 : TACT.MELEE_TOKENS;
+  if (s.state === 'wait' && (take(b, 'melee', ai, now, maxMelee) || open)) {
     s.state = 'engage';
   }
   if (s.state === 'engage' && !b.melee.has(ai) && !open) s.state = 'wait';

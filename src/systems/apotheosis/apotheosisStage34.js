@@ -38,6 +38,7 @@ import {
   changeDeityRelation,
   setStage34DailyTickHook,
   appendPantheonChronicle,
+  emitCombatVictory4xWave,
 } from './apotheosisStage3.js';
 import {
   CULT_TELEPORT_SANCTUARY_FAITH_COST,
@@ -329,6 +330,7 @@ export function resolveCultSiegeOutcome(
     const infReward = preview.victoryInfluence;
     entity.goldPieces = Math.max(0, Math.trunc(Number(entity.goldPieces) || 0) + goldReward);
     shiftRegionInfluence(entity, site.regionIndex, 'player', infReward);
+    emitCombatVictory4xWave(entity, { amount: 5, regionCount: 4 });
 
     if (p?.deities?.[attackerId]) {
       p.deities[attackerId].warscore = (Number(p.deities[attackerId].warscore) || 0) + 1;
@@ -657,13 +659,14 @@ export function tickStage34Daily(entity, simMin = 0, simDay = 0, rng = Math.rand
 
   if (playerActive) {
     // 2) Warring deities try to lay siege to player Temples / Sanctuaries
+    const siegeMult = entity.apotheosis?.endgame?.totalWarActive ? 1.6 : entity.apotheosis?.endgame?.coalitionActive ? 1.35 : 1.0;
     let activeCount = getActiveCultSieges(entity).length;
     for (const d of PANTHEON_DEITIES) {
       if (activeCount >= cfg.maxActiveSieges) break;
       if (p.deities?.[d.id]?.status !== 'war') continue;
       const lastDay = cult.lastSiegeStartedDay ?? -999;
       if ((simDay - lastDay) < cfg.siegeCooldownDays) continue;
-      if (rng() >= cfg.dailySiegeChance) continue;
+      if (rng() >= Math.min(0.95, cfg.dailySiegeChance * siegeMult)) continue;
 
       const candidates = getAllCultSites(entity, { ownedOnly: true }).filter((s) => !s.siege);
       if (!candidates.length) break;

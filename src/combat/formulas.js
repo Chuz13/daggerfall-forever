@@ -739,6 +739,7 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   // (concealment, the Strikes payload, the struck hook, the HUD report)
   // is DFU's CALLERS' work and runs after either core. The override gets
   // the whole option bag plus the notes.
+  if (weapon?.apotheosisGodWeapon) toHitMod += 25;
   const core = _overrides.get('calculateAttackDamage');
   // WIDGET-RECOIL (FIELD BUGS 2026-10-03, SlipperyPeasant: "I think the recoil module isnt working either"): a core
   // that rolls its own part hands it back (`onStruck`) - PCAAO's, on by default, rolled one the tail never saw, so the
@@ -754,7 +755,7 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   if (overridden !== undefined) {
     damage = notes.shared ? overridden : shared(overridden);
   } else {
-  if (weapon && (target.minMetalToHit ?? -1) > weapon.material) {
+  if (weapon && !weapon.apotheosisGodWeapon && (target.minMetalToHit ?? -1) > weapon.material) {
     // L-slice (AUDIT 23 combat-16): FormulaHelper.cs:576-583 - a
     // too-low weapon material returns 0, and when the attacker is
     // the PLAYER the HUD says so (`materialIneffective`,

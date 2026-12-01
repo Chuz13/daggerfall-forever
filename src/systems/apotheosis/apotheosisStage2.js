@@ -37,7 +37,9 @@ import {
   SWORN_DAMAGE_PER_RANK,
   getAurbisRuntime,
   getFaithMax,
+  hasPortfolio,
   isAscendedGod,
+  isSupremeGod,
   registerApotheosisEventHandler,
 } from './apotheosisLive.js';
 
@@ -559,7 +561,7 @@ export function spendApotheosisFaith(entity, amount, { reason = '' } = {}) {
   if (!apo || !isAscendedGod(entity)) {
     return { ok: false, error: t('apotheosis.err.notAscendedFaith', 'Ascend to Godhood before wielding Faith.'), faith: apo?.faith ?? 0 };
   }
-  const cost = Math.max(0, Math.trunc(Number(amount) || 0));
+  const cost = isSupremeGod(entity) ? 0 : Math.max(0, Math.trunc(Number(amount) || 0));
   if (apo.faith < cost) {
     return {
       ok: false,
@@ -710,17 +712,22 @@ export function applyChampionOnHitAura(attacker, target, damage, {
 } = {}) {
   if (!(damage > 0) || !attacker?.entity?.divineChampion) return null;
   const aEnt = attacker.entity;
+  const allAuras = aEnt.apotheosisAllAuras === true;
   const portfolio = aEnt.apotheosisPortfolio || aEnt.apotheosisAuraId || null;
-  if (portfolio === 'war') {
+  let warResult = null;
+  if (allAuras || portfolio === 'war') {
     const maxHp = Math.max(1, Number(aEnt.maxHealth) || Number(aEnt.health) || 1);
     const curHp = Math.max(0, Number(aEnt.health) || 0);
-    if (curHp <= 0 || curHp >= maxHp) return { aura: 'war', healed: 0 };
-    const heal = Math.max(2, Math.round(damage * 0.25));
-    const nextHp = Math.min(maxHp, curHp + heal);
-    aEnt.health = nextHp;
-    return { aura: 'war', healed: nextHp - curHp };
+    if (curHp <= 0 || curHp >= maxHp) warResult = { aura: 'war', healed: 0 };
+    else {
+      const heal = Math.max(2, Math.round(damage * 0.25));
+      const nextHp = Math.min(maxHp, curHp + heal);
+      aEnt.health = nextHp;
+      warResult = { aura: 'war', healed: nextHp - curHp };
+    }
+    if (!allAuras) return warResult;
   }
-  if (portfolio === 'shadows') {
+  if (allAuras || portfolio === 'shadows') {
     if (target?.entity && rolls() < 0.5) {
       if (typeof onInflictPoison === 'function') {
         onInflictPoison(aEnt, target.entity, POISONS.Moonseed);
@@ -735,11 +742,11 @@ export function applyChampionOnHitAura(attacker, target, damage, {
         }
       }
       const bonusDamage = Math.max(3, Math.round(damage * 0.20));
-      return { aura: 'shadows', poisoned: true, poisonType: POISONS.Moonseed, bonusDamage };
+      return { aura: allAuras ? 'all' : 'shadows', poisoned: true, poisonType: POISONS.Moonseed, bonusDamage, healed: warResult?.healed ?? 0 };
     }
-    return { aura: 'shadows', poisoned: false, bonusDamage: 0 };
+    return { aura: allAuras ? 'all' : 'shadows', poisoned: false, bonusDamage: 0, healed: warResult?.healed ?? 0 };
   }
-  return null;
+  return warResult;
 }
 
 /**
@@ -760,8 +767,9 @@ export function tickChampionSupportAuras(championBodies, playerEntity, {
     const rec = championBodies[i];
     const ent = rec?.entity;
     if (!rec || rec.dead || !ent || !(ent.health > 0) || !ent.divineChampion) continue;
+    const allAuras = ent.apotheosisAllAuras === true;
     const pId = ent.apotheosisPortfolio || ent.apotheosisAuraId;
-    if (pId !== 'magic' && pId !== 'order') continue;
+    if (!allAuras && pId !== 'magic' && pId !== 'order') continue;
 
     let inPlayerRange = true;
     const cPos = rec.ai?.feet ?? rec.pos ?? null;
@@ -771,7 +779,7 @@ export function tickChampionSupportAuras(championBodies, playerEntity, {
       inPlayerRange = (dx * dx + dz * dz) <= rangeSq;
     }
 
-    if (pId === 'magic') {
+    if (allAuras || pId === 'magic') {
       const cMaxMp = Number(ent.maxMagicka) || 0;
       const cCurMp = Number(ent.magicka) || 0;
       if (cMaxMp > 0 && cCurMp < cMaxMp) {
@@ -780,7 +788,8 @@ export function tickChampionSupportAuras(championBodies, playerEntity, {
         out.championMagickaRestored += addC;
       }
       if (inPlayerRange) nearMagic++;
-    } else if (pId === 'order') {
+    }
+    if (allAuras || pId === 'order') {
       if (inPlayerRange) nearOrder++;
       for (let j = 0; j < championBodies.length; j++) {
         const ally = championBodies[j];
@@ -1344,24 +1353,25 @@ export function handleApotheosisKillFaith(player, foe = null, info = {}) {
     HIGH_TIER_MOBS.has(foe?.mobileType)
   );
 
-  if (apo.portfolio === 'war') {
-    if (kind === 'spell') return 0;
+  let totalAdded = 0;
+  if (hasPortfolio(player, 'war') && kind !== 'spell') {
     const gain = isEliteOrBoss ? 15 : 5;
-    return addApotheosisFaith(player, gain, { reason: 'war_kill', nowMinutes }).added;
+    totalAdded += addApotheosisFaith(player, gain, { reason: 'war_kill', nowMinutes }).added;
   }
 
-  if (apo.portfolio === 'magic') {
+  if (hasPortfolio(player, 'magic')) {
     const killedByRealSpell = kind === 'spell' && (
       info?.realSpell === true ||
       (foe && _foesHitByRealSpell.has(foe)) ||
       (targetObj && _foesHitByRealSpell.has(targetObj))
     );
-    if (!killedByRealSpell) return 0;
-    const gain = isEliteOrBoss ? 20 : 10;
-    return addApotheosisFaith(player, gain, { reason: 'magic_spell_kill', nowMinutes }).added;
+    if (killedByRealSpell) {
+      const gain = isEliteOrBoss ? 20 : 10;
+      totalAdded += addApotheosisFaith(player, gain, { reason: 'magic_spell_kill', nowMinutes }).added;
+    }
   }
 
-  if (apo.portfolio === 'shadows') {
+  if (hasPortfolio(player, 'shadows')) {
     const isStealth = !!(
       info?.stealth ||
       player.isStealth ||
@@ -1369,19 +1379,19 @@ export function handleApotheosisKillFaith(player, foe = null, info = {}) {
       foe?.unaware ||
       targetObj?.unaware
     );
-    if (!isStealth) return 0;
-    const gain = isEliteOrBoss ? 20 : 12;
-    return addApotheosisFaith(player, gain, { reason: 'shadows_stealth_kill', nowMinutes }).added;
+    if (isStealth) {
+      const gain = isEliteOrBoss ? 20 : 12;
+      totalAdded += addApotheosisFaith(player, gain, { reason: 'shadows_stealth_kill', nowMinutes }).added;
+    }
   }
 
-  return 0;
+  return totalAdded;
 }
 
 /** Awards Magic Portfolio Faith for non-combat arcane crafts (spell making, alchemy, enchanting). */
 export function recordApotheosisMagicCraft(entity, craftKind = 'spellcraft', { goldSpent = 0, nowMinutes = null } = {}) {
   if (!entity || !isAscendedGod(entity)) return 0;
-  const apo = normalizeStage2Fields(entity);
-  if (apo.portfolio !== 'magic') return 0;
+  if (!hasPortfolio(entity, 'magic')) return 0;
   const base = craftKind === 'enchant' ? 18 : craftKind === 'spellcraft' ? 14 : 10;
   const bonus = goldSpent > 0 ? Math.min(10, Math.floor(goldSpent / 500)) : 0;
   return addApotheosisFaith(entity, base + bonus, { reason: `magic_${craftKind}`, nowMinutes }).added;
@@ -1390,8 +1400,7 @@ export function recordApotheosisMagicCraft(entity, craftKind = 'spellcraft', { g
 /** Awards Shadows Portfolio Faith for covert acts (pickpocketing, lockpicking, larceny). */
 export function recordApotheosisShadowAct(entity, actKind = 'stealth', { nowMinutes = null } = {}) {
   if (!entity || !isAscendedGod(entity)) return 0;
-  const apo = normalizeStage2Fields(entity);
-  if (apo.portfolio !== 'shadows') return 0;
+  if (!hasPortfolio(entity, 'shadows')) return 0;
   const gain = actKind === 'lockpick' ? 12 : actKind === 'pickpocket' ? 10 : 8;
   return addApotheosisFaith(entity, gain, { reason: `shadows_${actKind}`, nowMinutes }).added;
 }
@@ -1399,12 +1408,11 @@ export function recordApotheosisShadowAct(entity, actKind = 'stealth', { nowMinu
 /** Awards Order (and minor War) Faith when turning in a completed Bounty Board contract. */
 export function handleApotheosisBountyPaid(entity, bountyRow = null, { nowMinutes = null } = {}) {
   if (!entity || !isAscendedGod(entity)) return 0;
-  const apo = normalizeStage2Fields(entity);
   const tier = Math.max(1, Math.trunc(Number(bountyRow?.tier ?? 1) || 1));
-  if (apo.portfolio === 'order') {
+  if (hasPortfolio(entity, 'order')) {
     return addApotheosisFaith(entity, 25 * tier, { reason: 'order_bounty_paid', nowMinutes }).added;
   }
-  if (apo.portfolio === 'war') {
+  if (hasPortfolio(entity, 'war')) {
     return addApotheosisFaith(entity, 15 * tier, { reason: 'war_bounty_paid', nowMinutes }).added;
   }
   return 0;
@@ -1417,7 +1425,7 @@ export function handleApotheosisBountyPaid(entity, bountyRow = null, { nowMinute
 export function handleApotheosisTempleDonation(entity, divineFactionId, amount, { nowMinutes = null } = {}) {
   if (!entity || !isAscendedGod(entity)) return 0;
   const apo = normalizeStage2Fields(entity);
-  if (apo.portfolio !== 'order') return 0;
+  if (!hasPortfolio(entity, 'order')) return 0;
   const gold = Math.trunc(Number(amount) || 0);
   if (gold < DONATION_MIN_GOLD_FOR_FAITH) return 0;
 
@@ -1459,16 +1467,16 @@ export function handleApotheosisQuestFaith(entity, quest = null) {
   const isFighters = membership.includes('fighter') || fId === 41;
   const isCrimeGuild = membership.includes('thiev') || membership.includes('brotherhood') || membership.includes('assassin') || fId === 42 || fId === 108;
 
-  if (apo.portfolio === 'order' && isTempleOrOrder) {
+  if (hasPortfolio(entity, 'order') && isTempleOrOrder) {
     return addApotheosisFaith(entity, 35, { reason: 'order_quest', nowMinutes: entity._lastWorldMinutes ?? null }).added;
   }
-  if (apo.portfolio === 'magic' && isMages) {
+  if (hasPortfolio(entity, 'magic') && isMages) {
     return addApotheosisFaith(entity, 30, { reason: 'magic_quest', nowMinutes: entity._lastWorldMinutes ?? null }).added;
   }
-  if (apo.portfolio === 'war' && isFighters) {
+  if (hasPortfolio(entity, 'war') && isFighters) {
     return addApotheosisFaith(entity, 30, { reason: 'war_quest', nowMinutes: entity._lastWorldMinutes ?? null }).added;
   }
-  if (apo.portfolio === 'shadows' && isCrimeGuild) {
+  if (hasPortfolio(entity, 'shadows') && isCrimeGuild) {
     return addApotheosisFaith(entity, 30, { reason: 'shadows_quest', nowMinutes: entity._lastWorldMinutes ?? null }).added;
   }
   return 0;
@@ -1782,7 +1790,9 @@ export function evaluateMiracleWitnessReaction(entity, cmd, args = [], {
     return { delta: 0, alignment: 'neutral', capped: false, influenceDelta: 0, apostasyAdded: 0, apostasyCount: apo.apostasyCount || 0 };
   }
 
-  const alignment = classifyMiraclePortfolioAlignment(apo.portfolio, cmd, args);
+  const alignment = isSupremeGod(entity)
+    ? 'aligned'
+    : classifyMiraclePortfolioAlignment(apo.portfolio, cmd, args);
   if (alignment === 'neutral') {
     return { delta: 0, alignment: 'neutral', capped: false, influenceDelta: 0, apostasyAdded: 0, apostasyCount: apo.apostasyCount || 0 };
   }
@@ -2367,7 +2377,7 @@ export async function executeAurbisCommand(rawLine, entity, {
   let orderBonus = 0;
   if (
     (evaluation.cmd === 'pacifyall' || evaluation.cmd === 'pacify_all' || evaluation.cmd === 'pacify') &&
-    apo.portfolio === 'order'
+    hasPortfolio(entity, 'order')
   ) {
     const match = output.match(/(\d+)/);
     const pacifiedCount = match ? parseInt(match[1], 10) : 0;
