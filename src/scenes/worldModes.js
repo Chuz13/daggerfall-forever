@@ -3400,11 +3400,13 @@ export function createWorldModes(host) {
     interiorCtx.containers.forEach((c, i) => {
       if (c.hidden) return;   // BASE-HIDE: taken out of the room
       if (interiorMiniDungeon && !interiorMiniDungeon.containerMap.has(i)) return;
-      targets.push({ key: `container:${i}`, aabb: worldAabb(c.cpu.positions, c.matrix), distance: RAY_DISTANCE, reach: TREASURE_ACTIVATION_DISTANCE, surface: true });   // S2b; WHERE-ROBES: struck at its mesh (activate.js), so what stands on it is reached
+      if (c._aabbMat !== c.matrix) { c._aabb = worldAabb(c.cpu.positions, c.matrix); c._aabbMat = c.matrix; }
+      targets.push({ key: `container:${i}`, aabb: c._aabb, distance: RAY_DISTANCE, reach: TREASURE_ACTIVATION_DISTANCE, surface: true });   // S2b; WHERE-ROBES: struck at its mesh (activate.js), so what stands on it is reached
     });
     if (bedSleepingOn()) interiorCtx.beds?.forEach((bd, i) => {   // RR1: RegisterCustomActivation(41000..41002, BedActivation) - a target only while the module is on
       if (bd.hidden) return;   // BASE-HIDE
-      targets.push({ key: `bed:${i}`, aabb: worldAabb(bd.cpu.positions, bd.matrix), distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE, surface: true });   // WHERE-ROBES: the mattress, not the air under the headboard
+      if (bd._aabbMat !== bd.matrix) { bd._aabb = worldAabb(bd.cpu.positions, bd.matrix); bd._aabbMat = bd.matrix; }
+      targets.push({ key: `bed:${i}`, aabb: bd._aabb, distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE, surface: true });   // WHERE-ROBES: the mattress, not the air under the headboard
     });
     if (!cardSeat && !chairSeat) interiorCtx.chairs?.forEach((ch, i) => {   // SIT1: a chair, a bench, a throne - none while seated
       if (ch.hidden) return;   // BASE-HIDE: taken out of the room
@@ -3416,7 +3418,8 @@ export function createWorldModes(host) {
     // WHERE-ROBES: a shelf that does nothing is geometry, not a target
     if (shelvesAct(interiorBuilding)) interiorCtx.shelves.forEach((s, i) => {
       if (s.hidden) return;   // BASE-HIDE
-      targets.push({ key: `shelf:${i}`, aabb: worldAabb(s.cpu.positions, s.matrix), distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE, surface: true });   // WHERE-ROBES: its boards, not its open front; E2; :850-853 for the Library/Guild/Temple bookshelf, :868-873 for a shop's ShopShelves - both 128 units
+      if (s._aabbMat !== s.matrix) { s._aabb = worldAabb(s.cpu.positions, s.matrix); s._aabbMat = s.matrix; }
+      targets.push({ key: `shelf:${i}`, aabb: s._aabb, distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE, surface: true });   // WHERE-ROBES: its boards, not its open front; E2; :850-853 for the Library/Guild/Temple bookshelf, :868-873 for a shop's ShopShelves - both 128 units
     });
     // AUDIT 63 F43 (review round): the dungeon arm's ONE helper
     // (activationTargets, below at the dungeon ray) - this loop was a
@@ -7453,8 +7456,7 @@ export function createWorldModes(host) {
    */
   function exteriorHoverPick(eye, dir, picks = {}) {
     if (mode !== 'exterior') return null;
-    const { targets } = exteriorActivationTargets();
-    const ground = pickActivatableHit(eye, dir, targets, baseCollider());
+    const ground = 'groundHit' in picks ? picks.groundHit : pickActivatableHit(eye, dir, exteriorActivationTargets().targets, baseCollider());
     const winner = raceWinner({ ...picks, ground });
     // AUDIT-WH2 L1-F1: AND THE DOOR'S WORD IS DROPPED THE MOMENT THE
     // RAY LEAVES THAT DOOR - `prevHit = null`, which the mod says on
@@ -11919,11 +11921,16 @@ export function createWorldModes(host) {
       // (the list) wins a tie exactly as the strict `<` above gives it.
         pick: () => {
           const d = [-view[2], -view[6], -view[10]];
-          const ground = pickActivatableHit(mwv.eye, d, interiorActivationTargets(), interiorCtx.collider);
+          const itTargets = interiorActivationTargets();
+          const ground = pickActivatableHit(mwv.eye, d, itTargets, interiorCtx.collider);
           const liveFoes = liveFoeTargets(interiorFoePool(), 'mobileFoe');
+          const foeHit = pickActivatableHit(mwv.eye, d, liveFoes, interiorCtx.collider);
+          const iMode = getInteractionMode();
+          const hitMeta = foeHit && iMode !== 'steal' ? liveFoes.find((t) => t.key === foeHit.key) : null;
+          const doorDist = hitMeta && hitMeta.peaceful && !hitMeta.ally ? doorDistanceOf(mwv.eye, d, itTargets, interiorCtx.collider) : Infinity;
           const ray = raceWinner({
             ground,
-            foe: peacefulFoePass(pickActivatableHit(mwv.eye, d, liveFoes, interiorCtx.collider), liveFoes, doorDistanceOf(mwv.eye, d, interiorActivationTargets(), interiorCtx.collider), getInteractionMode()),   // TACT3d: a peaceful watchman in front of a door is no hit
+            foe: peacefulFoePass(foeHit, liveFoes, doorDist, iMode),   // TACT3d: a peaceful watchman in front of a door is no hit
             peer: host.peerHoverPick?.() ?? null,   // PEER-PLAQUE1: another player in the room, raced as the F key picks them - off the key's own ray (AUDIT DROPS E3)
           });
           return host.profHoverPick?.(ray) ?? ray;   // INDOOR-SKIN (PROF-MENU): a body the press would take, over the race's winner - the dungeon's own line

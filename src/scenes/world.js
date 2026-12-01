@@ -5132,13 +5132,15 @@ export async function bootWorld(canvas, renderer, params, status) {
   // origin under compensation - is the one streaming.test.js:"2000-step fuzz holds" fuzz
   // pins over 2000 crossings.
   const _htT = [0, 0, 0];
+  let _htPx = NaN, _htPy = NaN, _htKey = '';
   /** @param {boolean} [terrainOnly] - DW-D: a carved cell's seafloor is no DaggerfallTerrain (DeepWaterFloorMesh), so
    *  the surface model's down probe asks for the terrain alone and reads the carved sea as nothing (-Infinity) */
   const heightAt = (x, z, terrainOnly = false) => {
     const c = state.compensation;
     const px = state.mapOrigin.x + Math.floor((x - c[0]) / TERRAIN_SIZE);
     const py = state.mapOrigin.y - Math.floor((z - c[2]) / TERRAIN_SIZE);
-    const p = built.get(`${px},${py}`);
+    if (px !== _htPx || py !== _htPy) { _htPx = px; _htPy = py; _htKey = `${px},${py}`; }
+    const p = built.get(_htKey);
     if (p) {
       const t = state.pixelTranslation(p.px, p.py, _htT);
       const lx = x - t[0];
@@ -5157,11 +5159,13 @@ export async function bootWorld(canvas, renderer, params, status) {
   // grid's stride (walkGroundAt) - it was a bilinear patch over them,
   // and the woods stood on that patch, up to 46 cm over the drawn ground.
   const _stT = [0, 0, 0];
+  let _stPx = NaN, _stPy = NaN, _stKey = '';
   const surfaceAt = (x, z) => {
     const c = state.compensation;
     const px = state.mapOrigin.x + Math.floor((x - c[0]) / TERRAIN_SIZE);
     const py = state.mapOrigin.y - Math.floor((z - c[2]) / TERRAIN_SIZE);
-    const p = built.get(`${px},${py}`);
+    if (px !== _stPx || py !== _stPy) { _stPx = px; _stPy = py; _stKey = `${px},${py}`; }
+    const p = built.get(_stKey);
     if (!p) return -Infinity;
     const t = state.pixelTranslation(p.px, p.py, _stT);
     const lx = x - t[0], lz = z - t[2];
@@ -36027,6 +36031,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     for (const p of built.values()) { p._dist2 = (p.px - state.current.x) ** 2 + (p.py - state.current.y) ** 2; _pixelOrder.push(p); }
     _pixelOrder.sort((a, b) => a._dist2 - b._dist2);
     const framePixelWalk = () => {   // PERF-V8
+    renderer.setCloudShadow(sky?.cloudShadow ?? null);
     for (const p of _pixelOrder) {
       // EV2: the pixel's frame matrix caches on the built entry and
       // refreshes only when its translation actually changes (a
@@ -36054,7 +36059,6 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
         // EE5: the ground shadows under the SKY'S OWN deck - one field for the
         // cloud and for the shadow it casts. Null when there is no enhanced
         // sky, which is the classic skin and every interior.
-        renderer.setCloudShadow(sky?.cloudShadow ?? null);
         // GROUND-LAST (2026-09-21): THE GROUND IS DRAWN AFTER THE MESHES,
         // not before them. It was the first thing in every pixel, so every
         // ground fragment under every building, tree and wall was shaded
@@ -36103,8 +36107,11 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       if (millParts && windNow) {
         for (const w of p.windmills) {
           advanceRotor(w.state, dt, windNow);
-          if (pixelVisible) renderer.drawMesh(millParts.rotor, mountRotor(multiply(pixelMatrix, w.local), ROTOR_HUB, w.state.angle), p.texRemap);
-          else if (pixelCasts) renderer.recordShadowMesh(millParts.rotor, mountRotor(multiply(pixelMatrix, w.local), ROTOR_HUB, w.state.angle), p.texRemap);   // SHADOW-REACH: the sail's shadow sweeps in from off screen
+          if (pixelVisible || pixelCasts) {
+            const wm = multiply(pixelMatrix, w.local, w._worldMat || (w._worldMat = new Float32Array(16)));
+            if (pixelVisible) renderer.drawMesh(millParts.rotor, mountRotor(wm, ROTOR_HUB, w.state.angle), p.texRemap);
+            else renderer.recordShadowMesh(millParts.rotor, mountRotor(wm, ROTOR_HUB, w.state.angle), p.texRemap);   // SHADOW-REACH: the sail's shadow sweeps in from off screen
+          }
         }
       }
       // WM4c: THE HUM - see exterior.js. Here the source MOVES every
@@ -36114,7 +36121,8 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       // with would drift away from its mill on every origin shift.
       if (millParts) {
         for (const w of p.windmills) {
-          const at = millSoundPosition(multiply(pixelMatrix, w.local));
+          const wm = multiply(pixelMatrix, w.local, w._worldMat || (w._worldMat = new Float32Array(16)));
+          const at = millSoundPosition(wm);
           if (!w.hum) w.hum = audio.loop3d(MILL_SOUND.clip, at, MILL_SOUND.volume, MILL_SOUND);
           else w.hum.move(at);
         }
@@ -36984,8 +36992,8 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       // at another foe (MT-ii's infighting selection) LANDS now, on
       // BowDamage's non-player arm. Both pools are candidates; the
       // shooter is excluded inside the flight module.
-      foeTargets: [...[...exteriorFoes.foes, ...cityGuards.guards]
-        .filter((t) => !t.dead && t.ai).map((t) => ({ feet: t.ai.feet, ref: t })), ...duelArrowTargets()],   // DUEL1: and my duel opponent's body, while we fight
+      foeTargets: arrows.arrows.length > 0 ? [...[...exteriorFoes.foes, ...cityGuards.guards]
+        .filter((t) => !t.dead && t.ai).map((t) => ({ feet: t.ai.feet, ref: t })), ...duelArrowTargets()] : [],   // DUEL1: and my duel opponent's body, while we fight
       onFoeHit: (m, t) => (t?.duel ? undefined : exteriorFoes.arrowHitFoe(m, t)),   // DUEL1: a foe's shaft stops on a duellist and deals them nothing
       boxTargets: dragonBoxesWith(dragonSky, serpentHost?.handBoxes?.() ?? null),   // SERPENT4: the sea serpent's hide - a hand's shaft stops in it; DRAGON3: and the dragon's body
       onPlayerArrowHitBox: (m, t) => dragonSky?.arrow(m, t) || serpentArrowOn(m, t),
@@ -37225,26 +37233,31 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
           // working; it does not keep the panel readable.
           cursorActive: gamePaused() || pointerSurfaces.size > 0 || !!tvf,   // TV1: the travel view frees the cursor - no crosshair, nothing named under it
           // PROF-MENU: the profession node the press would take, over the race's own winner (gatherHost.hoverHit)
-          pick: () => profHoverOver(modes.exteriorHoverPick(cam.pos, _hd, {
-            corpse: pickActivatableHit(cam.pos, _hd, [...cityGuards.lootTargets(), ...exteriorFoes.lootTargets()], collider),
-            pile: pickActivatableHit(cam.pos, _hd, dwLootTargets(), collider),
-            torch: pickActivatableHit(cam.pos, _hd, droppedTorches.targets(), collider),
-            wagon: pickActivatableHit(cam.pos, _hd, mwViewWagonTargets(RAY_DISTANCE), collider),
-            horseCart: pickActivatableHit(cam.pos, _hd, hcc.targets(), collider),   // HCC
-            dragon: dragonSky ? pickActivatableHit(cam.pos, _hd, dragonSky.keepTargets(), collider) : null,   // DRAGON5b
-            camp: pickActivatableHit(cam.pos, _hd, [...camps.targets(), ...(yards?.targets() ?? [])], collider),
-            water: pickActivatableHit(cam.pos, _hd, springTargets(), collider),
-            gate: gatePool ? pickActivatableHit(cam.pos, _hd, [...gatePool.targets(), ...(riteHost?.targets() ?? [])], collider) : null,   // WB2; WB12d: the casket
-            broker: sigilBroker ? pickActivatableHit(cam.pos, _hd, sigilBroker.targets(), collider) : null,   // SET7
-            boat: csaActivationPick(cam.pos, _hd),   // CSA-D
-            // WORLD-HOVER H2: the two the PRESS races in its own arms
-            // above raceActivation - a live foe and a walking
-            // townsperson. Without them the plaque named the shopfront
-            // behind whoever was standing in front of it.
-            foe: ((ft) => peacefulFoePass(pickActivatableHit(cam.pos, _hd, ft, collider), ft, modes.exteriorActivationDistance(cam.pos, _hd), getInteractionMode()))([...exteriorFoes.liveTargets(), ...cityGuards.liveTargets()]),   // TACT3d: a peaceful guard in front of a door is no hit
-            person: _hoverPersonPick(cam.pos, _hd),
-            peer: _hoverPeerPick(cam.pos, _hd),   // PEER-PLAQUE1: another player, raced as the F key picks them
-          })),
+          pick: () => {
+            const _groundHover = modes.exteriorActivationHit(cam.pos, _hd);
+            const _groundDist = _groundHover?.distance ?? Infinity;
+            return profHoverOver(modes.exteriorHoverPick(cam.pos, _hd, {
+              groundHit: _groundHover,
+              corpse: pickActivatableHit(cam.pos, _hd, [...cityGuards.lootTargets(), ...exteriorFoes.lootTargets()], collider),
+              pile: pickActivatableHit(cam.pos, _hd, dwLootTargets(), collider),
+              torch: pickActivatableHit(cam.pos, _hd, droppedTorches.targets(), collider),
+              wagon: pickActivatableHit(cam.pos, _hd, mwViewWagonTargets(RAY_DISTANCE), collider),
+              horseCart: pickActivatableHit(cam.pos, _hd, hcc.targets(), collider),   // HCC
+              dragon: dragonSky ? pickActivatableHit(cam.pos, _hd, dragonSky.keepTargets(), collider) : null,   // DRAGON5b
+              camp: pickActivatableHit(cam.pos, _hd, [...camps.targets(), ...(yards?.targets() ?? [])], collider),
+              water: pickActivatableHit(cam.pos, _hd, springTargets(), collider),
+              gate: gatePool ? pickActivatableHit(cam.pos, _hd, [...gatePool.targets(), ...(riteHost?.targets() ?? [])], collider) : null,   // WB2; WB12d: the casket
+              broker: sigilBroker ? pickActivatableHit(cam.pos, _hd, sigilBroker.targets(), collider) : null,   // SET7
+              boat: csaActivationPick(cam.pos, _hd),   // CSA-D
+              // WORLD-HOVER H2: the two the PRESS races in its own arms
+              // above raceActivation - a live foe and a walking
+              // townsperson. Without them the plaque named the shopfront
+              // behind whoever was standing in front of it.
+              foe: ((ft) => peacefulFoePass(pickActivatableHit(cam.pos, _hd, ft, collider), ft, _groundDist, getInteractionMode()))([...exteriorFoes.liveTargets(), ...cityGuards.liveTargets()]),   // TACT3d: a peaceful guard in front of a door is no hit
+              person: _hoverPersonPick(cam.pos, _hd),
+              peer: _hoverPeerPick(cam.pos, _hd),   // PEER-PLAQUE1: another player, raced as the F key picks them
+            }));
+          },
           name: (key) => modes.exteriorHoverName(key, { eye: cam.pos, dir: _hd, names: _hoverNamers, modNames: _hoverModNamers }),
           contents: _hoverContents,
         });

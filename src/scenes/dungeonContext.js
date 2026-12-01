@@ -7876,9 +7876,15 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       pick: () => {
         const d = eye ? [-aimed[2], -aimed[6], -aimed[10]] : null;
         if (!d) return null;
+        const dtTargets = api.dungeonActivationTargets();
+        const ft = liveFoeTargets(foes, 'mobileFoe');
+        const foeHit = pickActivatableHit(eye, d, ft, collider);
+        const mode = getInteractionMode();
+        const hitMeta = foeHit && mode !== 'steal' ? ft.find((t) => t.key === foeHit.key) : null;
+        const doorDist = hitMeta && hitMeta.peaceful && !hitMeta.ally ? doorDistanceOf(eye, d, dtTargets, collider) : Infinity;
         const ray = raceWinner({
-          ground: pickActivatableHit(eye, d, api.dungeonActivationTargets(), collider),
-          foe: ((ft) => peacefulFoePass(pickActivatableHit(eye, d, ft, collider), ft, doorDistanceOf(eye, d, api.dungeonActivationTargets(), collider), getInteractionMode()))(liveFoeTargets(foes, 'mobileFoe')),   // AUDIT TACT C7: the plaque names the door the press opens
+          ground: pickActivatableHit(eye, d, dtTargets, collider),
+          foe: peacefulFoePass(foeHit, ft, doorDist, mode),   // AUDIT TACT C7: the plaque names the door the press opens
           peer: opts.peerHoverPick?.() ?? null,   // PEER-PLAQUE1: another player underground, raced as the F key picks them - off the key's own ray (AUDIT DROPS E3)
         });
         return opts.profHoverPick?.(ray) ?? ray;   // PROF-MENU: a vein or a body the press would take, over the race's winner
@@ -8046,15 +8052,17 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // arithmetic, so it had neither the broker's catch-up nor its 2880 cap:
     // any minute added by someone else (the rest window, a court sentence)
     // was simply lost for the foes, and diseases never ran on them at all.
-    for (const f of foes) {
-      if (f.dead) { f.corpsePrefab?.rounds?.(_tick.magicRoundWindow.from, _tick.magicRoundWindow.to); continue; }   // DEX5: as the rest window's
-      runMagicRoundsFor(f.entity, _tick.magicRoundWindow.from, _tick.magicRoundWindow.to, { sinks: foeSinks(f, false) });   // AUDIT 68 S19-round-ticks-player-provenance: as the rest window's
+    if (_tick.magicRoundWindow.from !== _tick.magicRoundWindow.to) {
+      for (const f of foes) {
+        if (f.dead) { f.corpsePrefab?.rounds?.(_tick.magicRoundWindow.from, _tick.magicRoundWindow.to); continue; }   // DEX5: as the rest window's
+        runMagicRoundsFor(f.entity, _tick.magicRoundWindow.from, _tick.magicRoundWindow.to, { sinks: (f._sinksNoSrc ??= foeSinks(f, false)) });   // AUDIT 68 S19-round-ticks-player-provenance: as the rest window's
+      }
     }
     standInRound();   // FIELD BUGS 2026-10-19f BOSS-DOT: and the relay's bodies' rounds, on the shared world's (scenes/gate/standInSpell.js)
     // AUDIT 24 (wave 31): every entity has an EntityEffectManager, so the
     // stat-zero kill is a FOE law too - a drained-to-zero Strength kills
     // the thing you drained. Off the frame's dt, not the minute loop.
-    for (const f of foes) if (!f.dead) killIfAnyLiveStatZero(f.entity, foeSinks(f, false), dt);   // AUDIT 68 S19-round-ticks-player-provenance: SetHealth(0), no source
+    for (const f of foes) if (!f.dead) killIfAnyLiveStatZero(f.entity, (f._sinksNoSrc ??= foeSinks(f, false)), dt);   // AUDIT 68 S19-round-ticks-player-provenance: SetHealth(0), no source
     collisionTriggers(dt, playerFeet, moveHeld, playerHeight, playerMove);
     updateMissiles(dt, playerFeet, playerHeight);
     // X11: the look direction and the capsule height ride along now -
@@ -8162,7 +8170,9 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // does not own (its owner's stream poses it, as the loop's puppet arm below reads it)
     spaceFoes(foes, collider, foeFrameDt(dt), (f, i) => spacingSkips(f) || f._ownFrom != null || (!_authority && isRoomFoe(f, i)));   // AUDIT (pre-merge) D4: a party member's own foe (QUEST-PARTY 3c, SUMMON-SYNC) is a puppet too - its runner's frame places it
     // AUDIT TACT C7: and no foe holds a dungeon's (or a castle's) doorway - TACT3's rule, always on, on the level's action doors
-    clearDoorways(foes, actionDoorSpots(actions.objects, playerFeet, 30), collider, foeFrameDt(dt), (f) => spacingSkips(f) || f._ownFrom != null || (!_authority && isRoomFoe(f, foes.indexOf(f))));
+    for (let i = 0; i < foes.length; i++) foes[i]._foeIdx = i;
+    clearDoorways(foes, actionDoorSpots(actions.objects, playerFeet, 30), collider, foeFrameDt(dt), (f) => spacingSkips(f) || f._ownFrom != null || (!_authority && isRoomFoe(f, f._foeIdx)));
+    const _nowSec = performance.now() / 1000;
     for (const f of foes) {
       _fi++;
       if (f.dead) continue;
@@ -8512,9 +8522,9 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         const ecv = foeDraw(f, ecvOn, _ecvT);
         if (ecv.kind === 'hidden') continue;
         f.batch.conceal = ecv.kind === 'conceal' ? ecv.visual : null;
-        setBatchHitFlash(f.batch, foeHitFlash(f, performance.now() / 1000));   // HITFLASH1: a foe struck flashes red - any blow, mine, a peer's, or its owner's stream
+        setBatchHitFlash(f.batch, foeHitFlash(f, _nowSec));   // HITFLASH1: a foe struck flashes red - any blow, mine, a peer's, or its owner's stream
         setBatchGlint(f.batch, foeGlint(f.ai, undefined, prefersReducedMotion()) ?? lastStandGlint(f.entity));   // TELL2: a wind-up's glint on the body; RVN4: else phase two's ember rim
-        setBatchEliteGlow(f.batch, eliteGlow(f.entity, performance.now() / 1000, (f.mobileType * 1.7) % 6.28), performance.now() / 1000);   // ELITE FOES: the pulse
+        setBatchEliteGlow(f.batch, eliteGlow(f.entity, _nowSec, (f.mobileType * 1.7) % 6.28), _nowSec);   // ELITE FOES: the pulse
         const _dv = f.executing || f.sparing || f.portalFx ? fateDissolve(f, Date.now()) : null;   // REVENANT-FATE / COMPANION-PORTAL: burning away, or through a portal
         if (!_dv && f.portalFx && f.portalFx.dir === 'in') f.portalFx = null;
         setBatchDissolve(f.batch, _dv ? _dv[0] : 0, _dv ? _dv.slice(1) : undefined);
@@ -8532,7 +8542,9 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         const szK = f.mobileArchive === 475 && out.record >= 20 && out.record <= 24 ? 1.35 : 1;
         const szE = eliteSize(f.entity) * lastStandSize(f.entity);   // ELITE FOES: a quarter larger; RVN4: phase two a tenth
         const szW = sz.w * szK * szE, szH = sz.h * szK * szE;
-        f.batch.size = { w: out.flip ? -szW : szW, h: szH };   // negative width = FlipLeftRight (UVs ride the corners)
+        const bsz = (f._batchSize ??= { w: 0, h: 0 });
+        bsz.w = out.flip ? -szW : szW; bsz.h = szH;
+        f.batch.size = bsz;   // negative width = FlipLeftRight (UVs ride the corners)
         // INCIDENT 2026-09-04: the billboard shader bottom-anchors. A
         // walker's origin is its feet (DaggerfallMobileUnit.cs:402-406
         // keeps them aligned across records); a flyer or swimmer keeps
@@ -8589,7 +8601,9 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       try { npcLane.draw(canvas, { proj, view, eye }); } finally { renderer.flushCharacterSpriteBatch?.(); }
     }
     for (const b of _corpseWasCast) if (!b.castOnly) _corpseLate.push(b);   // AUDIT MW-NPC II H3: its body gone this frame (the cut, the switch) - its flat on this frame after all
-    if (_corpseLate.length) renderer.drawBillboards(_corpseLate, new Float32Array([-view[0], -view[4], -view[8]]), UP_Y);   // (the level's pass drew it cast-only, ahead of the sync)
+    const _bbRight = (drawFoes._bbRight ??= new Float32Array(3));
+    _bbRight[0] = -view[0]; _bbRight[1] = -view[4]; _bbRight[2] = -view[8];
+    if (_corpseLate.length) renderer.drawBillboards(_corpseLate, _bbRight, UP_Y);   // (the level's pass drew it cast-only, ahead of the sync)
     // C11: the sprite mobiles draw as one billboard pass. The right
     // axis is the NEGATED view row - the same (cos yaw, 0, -sin yaw)
     // axis every host passes for its static flats. That axis carries
@@ -8618,7 +8632,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // floor went clean. The host owns the pass, as the other three do.
     if (_mobileBatches.length || _dropBatches.length || _spellBatches.length) {
       renderer.drawBillboards([..._mobileBatches, ..._dropBatches, ..._spellBatches],
-        new Float32Array([-view[0], -view[4], -view[8]]), UP_Y);
+        _bbRight, UP_Y);
     }
     magic.drawFx?.();   // IMPACTFX: the spells' landings in light, over their flashes
     // INVIS-LOOK (2026-09-27): the host's concealed peers' bodies, translucent - after the last opaque flat (the foes),

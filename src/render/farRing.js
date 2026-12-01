@@ -621,6 +621,7 @@ export class FarRingRenderer {
     /** @type {FarLandmark[]} */ this._landmarks = [];   // FAR-LANDMARK: the silhouettes handed in (addLandmark)
     /** @type {?Float32Array} */ this._lmOrigin = null;
     /** @type {?Float32Array} */ this._ringDist = null;   // each written cell's distance from the traveller's pixel
+    /** @type {?Uint32Array} */ this._punchBuf = null;
     /** @type {any} */ this._builtNow = null;
     /** @type {?Float32Array} */ this._farOrigin = null;
     this._now = opts.now ?? (() => performance.now());
@@ -728,7 +729,7 @@ export class FarRingRenderer {
     // none); the sea's fill stays the streamed grid's, the built pixels the middle ring leaves to the stream
     const hole = mid ? { baseX: this.baseX, baseY: this.baseY, holeX: mid.baseX, holeY: mid.baseY, holeRadius: mid.radius, built: null, from, dist } : grid;
     const side = RING_RADIUS * 2 + 1;
-    const out = new Uint32Array((side - 1) * (side - 1) * 6);   // AUDIT FAR-SEA1 P4: one buffer - the hole's cells are the fill's room
+    const out = (this._punchBuf ??= new Uint32Array((side - 1) * (side - 1) * 6));   // AUDIT FAR-SEA1 P4: one buffer - the hole's cells are the fill's room
     const ringN = writeRingCells(out, hole);
     const cells = seaFillCells({ ...grid, sea: this._sea });   // FAR-SEA1: the sea inside the streamed grid's hole, after the ring, farthest first
     const fillN = writeSeaFill(out, ringN, cells, side);

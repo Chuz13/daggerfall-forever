@@ -114,10 +114,29 @@ export function createApotheosisRoadShrinesHost({
   let _pedestalScale = 0.42;
   let _pedestalMinY = 0;
   let _pedestalLoading = false;
+  let _pedestalRetryAt = 0;
   const _statueBatches = new Map(); // shrineId -> { key, batch }
+  const _pixelScanCache = new WeakMap();
+  const _tVec = [0, 0, 0];
+  const _bbOut = [];
+  let _cachedTargets = null;
+  let _shrinesDirty = true;
+  let _lastPixelRefs = [];
+  let _lastPixelTowns = [];
+  let _lastPixelRoads = [];
+  let _lastOriginX = NaN;
+  let _lastOriginY = NaN;
+  let _lastOriginZ = NaN;
+  let _lastWantPetGod = undefined;
+  let _lastPlayerReg = NaN;
+  let _lastPantheonSeq = NaN;
+  let _lastPedScale = NaN;
+  let _lastPedMinY = NaN;
 
   function ensurePedestalMesh() {
     if (_pedestalGpu || _pedestalLoading || !pipeline?.getGpuMesh) return;
+    const now = performance.now();
+    if (now < _pedestalRetryAt) return;
     _pedestalLoading = true;
     Promise.resolve(pipeline.getGpuMesh(SHRINE_PEDESTAL_MODEL_ID)).then((gpu) => {
       if (gpu) {
@@ -131,9 +150,15 @@ export function createApotheosisRoadShrinesHost({
           _pedestalMinY = box.min[1];
           _statueBatches.clear();
         }
+        _shrinesDirty = true;
+      } else {
+        _pedestalRetryAt = performance.now() + 2000;
       }
       _pedestalLoading = false;
-    }).catch(() => { _pedestalLoading = false; });
+    }).catch(() => {
+      _pedestalRetryAt = performance.now() + 2000;
+      _pedestalLoading = false;
+    });
   }
 
   function ensureStatueBatch(shrine) {
@@ -185,7 +210,7 @@ export function createApotheosisRoadShrinesHost({
       isWild,
       title,
       worldPos,
-      matrix: yRotationMatrix(worldPos, 0, _pedestalScale),
+      matrix: yRotationMatrix([worldPos[0], worldPos[1] - _pedestalMinY * _pedestalScale, worldPos[2]], 0, _pedestalScale),
       aabb: {
         min: [worldPos[0] - 0.85, worldPos[1] - 0.1, worldPos[2] - 0.85],
         max: [worldPos[0] + 0.85, worldPos[1] + 2.4, worldPos[2] + 0.85],
@@ -193,73 +218,221 @@ export function createApotheosisRoadShrinesHost({
     });
   }
 
+  function scanPixelShrineSites(p) {
+    const hasRoadData = Boolean(p.tilemapBytes || p.paths);
+    const cached = _pixelScanCache.get(p);
+    if (
+      cached &&
+      cached.tilemapBytes === p.tilemapBytes &&
+      cached.paths === p.paths &&
+      cached.locationRect === p.locationRect &&
+      cached.homeTown === p.homeTown &&
+      cached.homeFrames === p.homeFrames
+    ) {
+      return cached;
+    }
+
+    let hasTemple = false;
+    let exits = null;
+    let wildTile = null;
+    let wildOffset = null;
+
+    if (p.homeTown) {
+      if (p.homeFrames?.values) {
+        for (const fr of p.homeFrames.values()) {
+          if (fr?.type === BUILDING_TYPES.Temple) {
+            hasTemple = true;
+            break;
+          }
+        }
+      }
+      const r = p.locationRect;
+      exits = [];
+      if (hasRoadData && r) {
+        const xMin = Math.max(1, Math.trunc(r.xMin ?? 0));
+        const xMax = Math.min(TERRAIN_TILE_DIM - 2, Math.trunc(r.xMax ?? TERRAIN_TILE_DIM - 1));
+        const zMin = Math.max(1, Math.trunc(r.yMin ?? 0));
+        const zMax = Math.min(TERRAIN_TILE_DIM - 2, Math.trunc(r.yMax ?? TERRAIN_TILE_DIM - 1));
+        const zNorth = Math.max(1, zMin - 1);
+        const zSouth = Math.min(TERRAIN_TILE_DIM - 2, zMax + 1);
+        const xWest = Math.max(1, xMin - 1);
+        const xEast = Math.min(TERRAIN_TILE_DIM - 2, xMax + 1);
+
+        for (let tx = xMin; tx <= xMax; tx++) {
+          if (isRoadTileAt(p, tx, zNorth)) {
+            const [ox, oz] = pickRoadShoulderOffset(p, tx, zNorth, tx * 31 + zNorth * 17, 1, 0);
+            exits.push({ tx, tz: zNorth, ox, oz });
+            break;
+          }
+        }
+        for (let tx = xMin; tx <= xMax; tx++) {
+          if (isRoadTileAt(p, tx, zSouth)) {
+            const [ox, oz] = pickRoadShoulderOffset(p, tx, zSouth, tx * 31 + zSouth * 17, -1, 0);
+            exits.push({ tx, tz: zSouth, ox, oz });
+            break;
+          }
+        }
+        for (let tz = zMin; tz <= zMax; tz++) {
+          if (isRoadTileAt(p, xWest, tz)) {
+            const [ox, oz] = pickRoadShoulderOffset(p, xWest, tz, xWest * 31 + tz * 17, 0, 1);
+            exits.push({ tx: xWest, tz, ox, oz });
+            break;
+          }
+        }
+        for (let tz = zMin; tz <= zMax; tz++) {
+          if (isRoadTileAt(p, xEast, tz)) {
+            const [ox, oz] = pickRoadShoulderOffset(p, xEast, tz, xEast * 31 + tz * 17, 0, -1);
+            exits.push({ tx: xEast, tz, ox, oz });
+            break;
+          }
+        }
+      }
+      if (exits.length === 0 && hasRoadData) {
+        outer: for (let d = 2; d < 16; d++) {
+          for (let tx = 4; tx < TERRAIN_TILE_DIM - 4; tx += 3) {
+            if (isRoadTileAt(p, tx, d)) {
+              const [ox, oz] = pickRoadShoulderOffset(p, tx, d, tx + d, 1, 0);
+              exits.push({ tx, tz: d, ox, oz });
+              break outer;
+            }
+            if (isRoadTileAt(p, tx, TERRAIN_TILE_DIM - 1 - d)) {
+              const tz = TERRAIN_TILE_DIM - 1 - d;
+              const [ox, oz] = pickRoadShoulderOffset(p, tx, tz, tx + tz, -1, 0);
+              exits.push({ tx, tz, ox, oz });
+              break outer;
+            }
+          }
+        }
+      }
+      if (exits.length === 0) {
+        const cx = r ? Math.trunc(((r.xMin ?? 20) + (r.xMax ?? 44)) * 0.5) : 32;
+        const zN = r ? Math.max(2, Math.trunc(r.yMin ?? 18) - 2) : 10;
+        const zS = r ? Math.min(TERRAIN_TILE_DIM - 3, Math.trunc(r.yMax ?? 46) + 2) : 54;
+        exits.push({ tx: cx, tz: zN, ox: 2.2, oz: -1.5 });
+        exits.push({ tx: cx, tz: zS, ox: -2.2, oz: 1.5 });
+      }
+    } else if (hasRoadData) {
+      const wildHash = ((Math.imul(p.px, 73856093) ^ Math.imul(p.py, 19349663)) >>> 0);
+      if (wildHash % 5 === 0) {
+        let bestDist = Infinity;
+        const mid = Math.floor(TERRAIN_TILE_DIM / 2);
+        for (let tz = 6; tz < TERRAIN_TILE_DIM - 6; tz += 2) {
+          for (let tx = 6; tx < TERRAIN_TILE_DIM - 6; tx += 2) {
+            if (!isRoadTileAt(p, tx, tz)) continue;
+            const d2 = (tx - mid) * (tx - mid) + (tz - mid) * (tz - mid);
+            if (d2 < bestDist) {
+              bestDist = d2;
+              wildTile = [tx, tz];
+            }
+          }
+        }
+        if (wildTile) {
+          wildOffset = pickRoadShoulderOffset(p, wildTile[0], wildTile[1], wildHash, 1, 0);
+        }
+      }
+    }
+
+    const entry = {
+      tilemapBytes: p.tilemapBytes,
+      paths: p.paths,
+      locationRect: p.locationRect,
+      homeTown: p.homeTown,
+      homeFrames: p.homeFrames,
+      hasTemple,
+      exits,
+      wildTile,
+      wildOffset,
+    };
+    _pixelScanCache.set(p, entry);
+    return entry;
+  }
+
   function frame() {
-    _shrines.clear();
     const pixels = built?.();
     if (!pixels || !state) return;
     ensurePedestalMesh();
-    const tVec = [0, 0, 0];
     const activePet = getActiveCultPetition(playerEntity);
     const wantPetGod = activePet?.type === 'desecrate_shrine' ? activePet.godId : null;
+    const playerReg = playerEntity?.currentRegionIndex ?? 0;
+    const pantheonSeq = playerEntity?.apotheosis?.pantheon?._seq ?? 0;
+
+    let firstPx = null;
+    for (const p of pixels.values()) {
+      if (p) { firstPx = p; break; }
+    }
+    const orig = firstPx
+      ? (state.pixelTranslation?.(firstPx.px, firstPx.py, _tVec) ?? _tVec)
+      : _tVec;
+    if (firstPx) {
+      // normalize to origin delta by subtracting firstPx grid offset
+      _tVec[0] = orig[0] - firstPx.px * TERRAIN_TILE_DIM * RMB_TILE_SIDE;
+      _tVec[1] = orig[1];
+      _tVec[2] = orig[2] - firstPx.py * TERRAIN_TILE_DIM * RMB_TILE_SIDE;
+    } else {
+      _tVec[0] = 0; _tVec[1] = 0; _tVec[2] = 0;
+    }
+
+    let same = !_shrinesDirty &&
+      _lastWantPetGod === wantPetGod &&
+      _lastPlayerReg === playerReg &&
+      _lastPantheonSeq === pantheonSeq &&
+      _lastPedScale === _pedestalScale &&
+      _lastPedMinY === _pedestalMinY &&
+      _lastOriginX === _tVec[0] &&
+      _lastOriginY === _tVec[1] &&
+      _lastOriginZ === _tVec[2];
+
+    if (same) {
+      let idx = 0;
+      for (const p of pixels.values()) {
+        if (!p) continue;
+        const hasRoad = Boolean(p.tilemapBytes || p.paths);
+        if (
+          idx >= _lastPixelRefs.length ||
+          _lastPixelRefs[idx] !== p ||
+          _lastPixelTowns[idx] !== p.homeTown ||
+          _lastPixelRoads[idx] !== hasRoad
+        ) {
+          same = false;
+          break;
+        }
+        idx++;
+      }
+      if (same && idx === _lastPixelRefs.length) return;
+    }
+
+    _shrines.clear();
+    _cachedTargets = null;
+    _lastPixelRefs.length = 0;
+    _lastPixelTowns.length = 0;
+    _lastPixelRoads.length = 0;
+    _lastOriginX = _tVec[0];
+    _lastOriginY = _tVec[1];
+    _lastOriginZ = _tVec[2];
+    _lastWantPetGod = wantPetGod;
+    _lastPlayerReg = playerReg;
+    _lastPantheonSeq = pantheonSeq;
+    _lastPedScale = _pedestalScale;
+    _lastPedMinY = _pedestalMinY;
+    _shrinesDirty = false;
 
     for (const p of pixels.values()) {
       if (!p) continue;
       const hasRoadData = Boolean(p.tilemapBytes || p.paths);
+      _lastPixelRefs.push(p);
+      _lastPixelTowns.push(p.homeTown);
+      _lastPixelRoads.push(hasRoadData);
       if (!p.homeTown && !hasRoadData) continue;
-      const pxT = state.pixelTranslation?.(p.px, p.py, tVec) ?? [0, 0, 0];
-      const reg = Number.isInteger(p.homeRegion) ? p.homeRegion : (Number.isInteger(p.regionIndex) ? p.regionIndex : (playerEntity?.currentRegionIndex ?? 0));
+      const pxT = state.pixelTranslation?.(p.px, p.py, _tVec) ?? [0, 0, 0];
+      const reg = Number.isInteger(p.homeRegion) ? p.homeRegion : (Number.isInteger(p.regionIndex) ? p.regionIndex : playerReg);
+      const scan = scanPixelShrineSites(p);
 
       if (p.homeTown) {
-        const hasTemple = Array.from(p.homeFrames?.values?.() ?? []).some((fr) => fr?.type === BUILDING_TYPES.Temple);
-        const r = p.locationRect;
-        const exits = [];
-        if (hasRoadData && r) {
-          const xMin = Math.max(1, Math.trunc(r.xMin ?? 0));
-          const xMax = Math.min(TERRAIN_TILE_DIM - 2, Math.trunc(r.xMax ?? TERRAIN_TILE_DIM - 1));
-          const zMin = Math.max(1, Math.trunc(r.yMin ?? 0));
-          const zMax = Math.min(TERRAIN_TILE_DIM - 2, Math.trunc(r.yMax ?? TERRAIN_TILE_DIM - 1));
-
-          const probes = [
-            { fb: [1, 0], list: Array.from({ length: xMax - xMin + 1 }, (_, i) => [xMin + i, Math.max(1, zMin - 1)]) },
-            { fb: [-1, 0], list: Array.from({ length: xMax - xMin + 1 }, (_, i) => [xMin + i, Math.min(TERRAIN_TILE_DIM - 2, zMax + 1)]) },
-            { fb: [0, 1], list: Array.from({ length: zMax - zMin + 1 }, (_, i) => [Math.max(1, xMin - 1), zMin + i]) },
-            { fb: [0, -1], list: Array.from({ length: zMax - zMin + 1 }, (_, i) => [Math.min(TERRAIN_TILE_DIM - 2, xMax + 1), zMin + i]) },
-          ];
-          for (const pr of probes) {
-            const hit = pr.list.find(([tx, tz]) => isRoadTileAt(p, tx, tz));
-            if (hit) {
-              const [ox, oz] = pickRoadShoulderOffset(p, hit[0], hit[1], hit[0] * 31 + hit[1] * 17, pr.fb[0], pr.fb[1]);
-              exits.push({ tx: hit[0], tz: hit[1], ox, oz });
-            }
-          }
-        }
-        if (exits.length === 0 && hasRoadData) {
-          outer: for (let d = 2; d < 16; d++) {
-            for (let tx = 4; tx < TERRAIN_TILE_DIM - 4; tx += 3) {
-              if (isRoadTileAt(p, tx, d)) {
-                const [ox, oz] = pickRoadShoulderOffset(p, tx, d, tx + d, 1, 0);
-                exits.push({ tx, tz: d, ox, oz });
-                break outer;
-              }
-              if (isRoadTileAt(p, tx, TERRAIN_TILE_DIM - 1 - d)) {
-                const tz = TERRAIN_TILE_DIM - 1 - d;
-                const [ox, oz] = pickRoadShoulderOffset(p, tx, tz, tx + tz, -1, 0);
-                exits.push({ tx, tz, ox, oz });
-                break outer;
-              }
-            }
-          }
-        }
-        if (exits.length === 0) {
-          // Guarantee suburban shrines outside N/S perimeter for settlements lacking a road grid tag
-          const cx = r ? Math.trunc(((r.xMin ?? 20) + (r.xMax ?? 44)) * 0.5) : 32;
-          const zN = r ? Math.max(2, Math.trunc(r.yMin ?? 18) - 2) : 10;
-          const zS = r ? Math.min(TERRAIN_TILE_DIM - 3, Math.trunc(r.yMax ?? 46) + 2) : 54;
-          exits.push({ tx: cx, tz: zN, ox: 2.2, oz: -1.5 });
-          exits.push({ tx: cx, tz: zS, ox: -2.2, oz: 1.5 });
-        }
+        const hasTemple = scan.hasTemple;
+        const exits = scan.exits;
         let petGodPlacedInTown = false;
-        exits.forEach((ex, idx) => {
+        for (let idx = 0; idx < exits.length; idx++) {
+          const ex = exits[idx];
           const shrineId = `${SHRINE_KEY_PREFIX}town:${p.homeTown}:${idx}`;
           const pickedGod = pickRoadsideShrineGod(playerEntity, {
             shrineId,
@@ -286,38 +459,26 @@ export function createApotheosisRoadShrinesHost({
             isSettlementWithoutTemple: !hasTemple,
             overrideGodId,
           });
+        }
+      } else if (scan.wildTile) {
+        addShrineFromTile(p, pxT, {
+          shrineId: `${SHRINE_KEY_PREFIX}wild:${p.px}:${p.py}`,
+          tx: scan.wildTile[0],
+          tz: scan.wildTile[1],
+          offsetX: scan.wildOffset[0],
+          offsetZ: scan.wildOffset[1],
+          regionIndex: reg,
+          exitIndex: 0,
+          isWild: true,
+          isSettlementWithoutTemple: false,
         });
-      } else {
-        // Ephemeral wilderness road shrines (~1 every ~4 km along road pixels)
-        const wildHash = ((Math.imul(p.px, 73856093) ^ Math.imul(p.py, 19349663)) >>> 0);
-        if (wildHash % 5 !== 0) continue;
-        let bestTile = null;
-        let bestDist = Infinity;
-        const mid = Math.floor(TERRAIN_TILE_DIM / 2);
-        for (let tz = 6; tz < TERRAIN_TILE_DIM - 6; tz += 2) {
-          for (let tx = 6; tx < TERRAIN_TILE_DIM - 6; tx += 2) {
-            if (!isRoadTileAt(p, tx, tz)) continue;
-            const d2 = (tx - mid) * (tx - mid) + (tz - mid) * (tz - mid);
-            if (d2 < bestDist) {
-              bestDist = d2;
-              bestTile = [tx, tz];
-            }
-          }
-        }
-        if (bestTile) {
-          const [ox, oz] = pickRoadShoulderOffset(p, bestTile[0], bestTile[1], wildHash, 1, 0);
-          addShrineFromTile(p, pxT, {
-            shrineId: `${SHRINE_KEY_PREFIX}wild:${p.px}:${p.py}`,
-            tx: bestTile[0],
-            tz: bestTile[1],
-            offsetX: ox,
-            offsetZ: oz,
-            regionIndex: reg,
-            exitIndex: 0,
-            isWild: true,
-            isSettlementWithoutTemple: false,
-          });
-        }
+      }
+    }
+
+    for (const [sid, slot] of _statueBatches) {
+      if (!_shrines.has(sid)) {
+        if (slot?.batch) renderer?.destroyBillboardBatch?.(slot.batch);
+        _statueBatches.delete(sid);
       }
     }
   }
@@ -325,21 +486,21 @@ export function createApotheosisRoadShrinesHost({
   function draw(r = renderer) {
     if (!r?.drawMesh || !_pedestalGpu) return;
     for (const s of _shrines.values()) {
-      s.matrix = yRotationMatrix([s.worldPos[0], s.worldPos[1] - _pedestalMinY * _pedestalScale, s.worldPos[2]], 0, _pedestalScale);
       r.drawMesh(_pedestalGpu, s.matrix, null);
     }
   }
 
   function billboardBatches() {
-    const out = [];
+    _bbOut.length = 0;
     for (const s of _shrines.values()) {
       const b = ensureStatueBatch(s);
-      if (b) out.push(b);
+      if (b) _bbOut.push(b);
     }
-    return out;
+    return _bbOut;
   }
 
   function targets() {
+    if (_cachedTargets) return _cachedTargets;
     const out = [];
     for (const s of _shrines.values()) {
       out.push({
@@ -349,6 +510,7 @@ export function createApotheosisRoadShrinesHost({
         reach: STATIC_NPC_ACTIVATION_DISTANCE,
       });
     }
+    _cachedTargets = out;
     return out;
   }
 
@@ -539,6 +701,10 @@ export function createApotheosisRoadShrinesHost({
   function destroyAll() {
     _shrines.clear();
     _statueBatches.clear();
+    _cachedTargets = null;
+    _shrinesDirty = true;
+    _lastPixelRefs.length = 0;
+    _bbOut.length = 0;
   }
 
   return {

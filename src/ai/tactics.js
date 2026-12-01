@@ -446,9 +446,13 @@ export const LOCAL_TARGET = LOCAL;
 /** Is this foe a shooter (a bow, or a ranged spell it can cast)? */
 const shooter = (ai) => !!ai.hasBowAttack || !!ai.canCastRangedSpell?.();
 
+function pruneMap(m, now) {
+  for (const [a] of m) if (now - (a._tac?.seen ?? -Infinity) > TACT.STALE || a._tac?.seen == null) m.delete(a);
+}
 function prune(b, now) {
-  for (const m of [b.melee, b.ranged, b.waiting])
-    for (const [a] of m) if (now - (a._tac?.seen ?? -Infinity) > TACT.STALE || a._tac?.seen == null) m.delete(a);
+  pruneMap(b.melee, now);
+  pruneMap(b.ranged, now);
+  pruneMap(b.waiting, now);
 }
 
 /** Take a token of `kind` for `ai` if one is free - or, past its patience, whatever the count. */
@@ -810,15 +814,16 @@ export function tacticsStep(ai, dx, dz) {
       beginWindup(ai, s, ent, sig.kind, tdx, tdz, now, 0, sig);
       return windupTurn(ai, s, now, skipped);
     }
-    const shapes = blowPool(ai, ent, dist, near, tdx, tdz);
-    // An Arrow-wise revenant out of reach closes with its charge or its leap whenever its lane is free (no roll)
-    if (
-      shapes.length &&
-      !windupNear(tf, now, ai) &&
-      ((!near && ent?.revenant?.edge?.closes === true) ||
-        Math.random() < Math.min(1, BLOW_CHANCE * (ent?.shadowBoss ? 3 : 1)))
-    ) {
-      beginWindup(ai, s, ent, shapes[Math.floor(Math.random() * shapes.length)], tdx, tdz, now);
+    if (!windupNear(tf, now, ai)) {
+      const shapes = blowPool(ai, ent, dist, near, tdx, tdz);
+      // An Arrow-wise revenant out of reach closes with its charge or its leap whenever its lane is free (no roll)
+      if (
+        shapes.length &&
+        ((!near && ent?.revenant?.edge?.closes === true) ||
+          Math.random() < Math.min(1, BLOW_CHANCE * (ent?.shadowBoss ? 3 : 1)))
+      ) {
+        beginWindup(ai, s, ent, shapes[Math.floor(Math.random() * shapes.length)], tdx, tdz, now);
+      }
     }
   }
   if (s.state === 'windup') return windupTurn(ai, s, now, skipped);

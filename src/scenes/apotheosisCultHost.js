@@ -1197,25 +1197,116 @@ export function createApotheosisCultHost(deps = {}) {
     }
   }
 
-  function frame() {
-    _hatches.clear();
-    const pixels = built?.();
-    if (!pixels || !state) return;
-    const tVec = [0, 0, 0];
+  const _cultPixelCache = new WeakMap();
+  const _cultTVec = [0, 0, 0];
+  let _hatchesDirty = true;
+  let _lastCultOriginX = NaN;
+  let _lastCultOriginY = NaN;
+  let _lastCultOriginZ = NaN;
+  let _lastCultSeq = NaN;
+  let _lastCultSiteSig = '';
+  let _lastCultPixelRefs = [];
+  let _lastCultTowns = [];
 
-    for (const p of pixels.values()) {
-      if (!p?.homeTown || !p.homeFrames?.size) continue;
+  function getCachedCultPixel(p) {
+    let cached = _cultPixelCache.get(p);
+    if (
+      !cached ||
+      cached.homeFrames !== p.homeFrames ||
+      cached.locationRect !== p.locationRect ||
+      cached.tilemapBytes !== p.tilemapBytes ||
+      cached.paths !== p.paths ||
+      cached.homeTown !== p.homeTown
+    ) {
       const temples = [];
       for (const [bk, fr] of p.homeFrames) {
         if (fr?.type === BUILDING_TYPES.Temple) {
           temples.push({ buildingKey: bk, factionId: fr.faction ?? 0 });
         }
       }
+      cached = {
+        homeFrames: p.homeFrames,
+        locationRect: p.locationRect,
+        tilemapBytes: p.tilemapBytes,
+        paths: p.paths,
+        homeTown: p.homeTown,
+        temples,
+        poses: new Map(),
+      };
+      _cultPixelCache.set(p, cached);
+    }
+    return cached;
+  }
+
+  function frame() {
+    const pixels = built?.();
+    if (!pixels || !state) return;
+
+    let firstPx = null;
+    for (const p of pixels.values()) {
+      if (p) { firstPx = p; break; }
+    }
+    const orig = firstPx
+      ? (state.pixelTranslation?.(firstPx.px, firstPx.py, _cultTVec) ?? _cultTVec)
+      : _cultTVec;
+    if (firstPx) {
+      _cultTVec[0] = orig[0] - firstPx.px * TERRAIN_TILE_DIM * RMB_TILE_SIDE;
+      _cultTVec[1] = orig[1];
+      _cultTVec[2] = orig[2] - firstPx.py * TERRAIN_TILE_DIM * RMB_TILE_SIDE;
+    } else {
+      _cultTVec[0] = 0; _cultTVec[1] = 0; _cultTVec[2] = 0;
+    }
+
+    const pantheonSeq = playerEntity?.apotheosis?.pantheon?._seq ?? 0;
+    let siteSig = '';
+    let idx = 0;
+    let same = !_hatchesDirty &&
+      _lastCultOriginX === _cultTVec[0] &&
+      _lastCultOriginY === _cultTVec[1] &&
+      _lastCultOriginZ === _cultTVec[2] &&
+      _lastCultSeq === pantheonSeq;
+
+    if (same) {
+      for (const p of pixels.values()) {
+        if (!p?.homeTown || !p.homeFrames?.size) continue;
+        if (idx >= _lastCultPixelRefs.length || _lastCultPixelRefs[idx] !== p || _lastCultTowns[idx] !== p.homeTown) {
+          same = false;
+          break;
+        }
+        const sites = getCityCultSites(playerEntity, p.homeTown);
+        for (let si = 0; si < sites.length; si++) {
+          const site = sites[si];
+          if (site.kind !== 'sanctuary') continue;
+          siteSig += `${site.siteKey}:${site.ownerId}:${site.tier ?? 1}:${site.isPlayerFounded ? 1 : 0};`;
+        }
+        idx++;
+      }
+      if (same && idx === _lastCultPixelRefs.length && siteSig === _lastCultSiteSig) {
+        tickActiveSiegeBattles();
+        return;
+      }
+    }
+
+    _hatches.clear();
+    _lastCultPixelRefs.length = 0;
+    _lastCultTowns.length = 0;
+    _lastCultOriginX = _cultTVec[0];
+    _lastCultOriginY = _cultTVec[1];
+    _lastCultOriginZ = _cultTVec[2];
+    _lastCultSeq = pantheonSeq;
+    _hatchesDirty = false;
+    let newSiteSig = '';
+
+    for (const p of pixels.values()) {
+      if (!p?.homeTown || !p.homeFrames?.size) continue;
+      _lastCultPixelRefs.push(p);
+      _lastCultTowns.push(p.homeTown);
+      const cached = getCachedCultPixel(p);
       ensureCityCultSites(playerEntity, {
         mapId: p.homeTown,
         regionIndex: p.homeRegion ?? 0,
         locationName: p.homeName ?? '',
-        temples,
+        temples: cached.temples,
         buildingCount: p.homeFrames.size,
         factionDict: townTalk?.factionDict ?? null,
       });
@@ -1229,17 +1320,23 @@ export function createApotheosisCultHost(deps = {}) {
         return (p.tilemapBytes ? onPathTile(p.tilemapBytes[idx] >> 2) : false) || !!p.paths?.[idx];
       };
 
-      const pxT = state.pixelTranslation?.(p.px, p.py, tVec) ?? [0, 0, 0];
+      const pxT = state.pixelTranslation?.(p.px, p.py, _cultTVec) ?? [0, 0, 0];
       for (const site of getCityCultSites(playerEntity, p.homeTown)) {
         if (site.kind !== 'sanctuary') continue;
-        const localPose = pickSanctuaryHatchPosition(
-          p.homeFrames,
-          p.locationRect,
-          null,
-          site.siteKey,
-          site.isPlayerFounded ? 1 : 0,
-          isRoadLocal,
-        );
+        newSiteSig += `${site.siteKey}:${site.ownerId}:${site.tier ?? 1}:${site.isPlayerFounded ? 1 : 0};`;
+        const poseKey = `${site.siteKey}:${site.isPlayerFounded ? 1 : 0}`;
+        let localPose = cached.poses.get(poseKey);
+        if (!localPose) {
+          localPose = pickSanctuaryHatchPosition(
+            p.homeFrames,
+            p.locationRect,
+            null,
+            site.siteKey,
+            site.isPlayerFounded ? 1 : 0,
+            isRoadLocal,
+          );
+          cached.poses.set(poseKey, localPose);
+        }
         const wx = pxT[0] + localPose[0];
         const wz = pxT[2] + localPose[2];
         const wy = typeof groundAt === 'function' ? groundAt(wx, wz) : localPose[1];
@@ -1262,6 +1359,7 @@ export function createApotheosisCultHost(deps = {}) {
         });
       }
     }
+    _lastCultSiteSig = newSiteSig;
     syncHatchColliders();
     tickActiveSiegeBattles();
   }

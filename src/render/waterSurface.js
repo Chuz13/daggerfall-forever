@@ -597,8 +597,10 @@ void main() {
   for (int i = 0; i < 16; i++) {
     if (i >= uPointCount) break;
     vec3 L = uPointLights[i].xyz - vWorldPos;
+    float r = uPointLights[i].w;
+    if (r <= 0.0 || dot(L, L) >= r * r) continue;
     float d = length(L);
-    float att = clamp(1.0 - d / uPointLights[i].w, 0.0, 1.0);
+    float att = clamp(1.0 - d / r, 0.0, 1.0);
     vec3 Ld = L / max(d, 1e-4);
     pointAcc += att * att * max(dot(n, Ld), 0.0) * uPointColors[i];
     // WATER-LIT1: water sends back little light diffusely and a lot as a glint - a lamp is a highlight on the waves
@@ -652,7 +654,7 @@ void main() {
   // a lace, never a rim: the noise cuts the band into threads, thicker the shallower the water and the harder the wind
   float l = lace(vWorldPos.xz, uTime);
   float foam = max(shore * shore * smoothstep(0.62 - 0.25 * shore * uWindStrength, 0.82, l), crest * smoothstep(0.6, 0.85, l)) * 0.75 * exp(-dist * 0.004);
-  if (uSceneOn == 1 && uCaustics > 0.5 && uSunScale > 0.0 && shadow > 0.001) {
+  if (uSceneOn == 1 && uCaustics > 0.5 && uSunScale > 0.0 && shadow > 0.001 && vdepth > 0.06 && vdepth < 18.0 && dist < 140.0) {
     float cDepth = smoothstep(0.06, 0.45, vdepth) * exp(-vdepth * 0.32);
     float cDist = exp(-dist * 0.035);
     float caust = waterCausticAt(vWorldPos.xz, uTime, uWindDir) * cDepth * cDist * shadow * uSunScale * (1.0 - foam);

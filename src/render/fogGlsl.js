@@ -107,7 +107,24 @@ vec3 atmoFogDelta(vec3 worldPos, vec3 fogColor) {
   float s2 = s * s; float s4 = s2 * s2;
   return (uSunFogColor - fogColor) * (s4 * s4 * uSunFogDir.w);
 }
-float fogFactorAt(vec3 worldPos) { return weatherFogAt(worldPos) * hazeAt(worldPos, focusOrigin()) * heightFogFactorAt(worldPos); }   // BANTHA1 + STAGE1
+float fogFactorAt(vec3 worldPos) {
+  vec3 o = focusOrigin();
+  float d = length(worldPos - o);
+  float wf = 1.0;
+  if (uFogMode == 1) wf = clamp((uFogRange.y - d) / max(uFogRange.y - uFogRange.x, 1e-4), 0.0, 1.0);
+  else if (uFogMode == 3) { float f = uFogDensity * d; wf = exp(-f * f); }
+  else if (uFogMode != 0) wf = exp(-uFogDensity * d);
+  float hf = 1.0;
+  if (uHeightFog.z > 0.0 && uFogMode != 0 && d > 1.0) {
+    float k = uHeightFog.y;
+    float y0 = clamp(o.y - uHeightFog.x, -10.0, 200.0);
+    float y1 = clamp(worldPos.y - uHeightFog.x, -10.0, 200.0);
+    float dy = y1 - y0;
+    float avg = abs(dy) < 1e-3 ? exp(-k * y0) : (exp(-k * y0) - exp(-k * y1)) / (k * dy);
+    hf = mix(1.0 - uHeightFog.w, 1.0, exp(-uHeightFog.z * d * max(avg, 0.0)));
+  }
+  return wf * hazeAt(worldPos, o) * hf;
+}   // BANTHA1 + STAGE1
 uniform vec4 uDwFog[5];   // DW-C: on, sea Y, vision, strength | absorb rgb, scatter per m | in-scatter rgb, darkening | fog rgb, far factor | far start, far end, sky distance, -
 float dwWaterDistance(vec3 worldPos) {   // the ray's length in the water: capped where it climbs through the surface
   vec3 r = worldPos - uCamPos;

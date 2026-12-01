@@ -54,7 +54,7 @@ test('FT18: ten rows are four, and nothing they offered is lost - every key, def
     assert.equal(row(gone), undefined, `${gone} is condensed`);
   }
   assert.equal(FEATURES.length, 133);
-  const want = { grassDensity: 1, grassStyle: 'meadow', floraSway: true, windWisps: true, quickbarStyle: 'hotbar', quickslots: true,   // HB-LYCFREE: the hotbar by default (PIN MOVED); MEADOW1: the meadow by default (PIN MOVED); GRASS-ON: the grass Full by default again, where AUDIT MEADOW1 had it Off (PIN MOVED)
+  const want = { grassDensity: 0.5, grassStyle: 'meadow', floraSway: true, windWisps: true, quickbarStyle: 'hotbar', quickslots: true,   // HB-LYCFREE: the hotbar by default (PIN MOVED); MEADOW1: the meadow by default (PIN MOVED); grassDensity 0.5 default
     'blood-gore': GORE_DEFAULT, 'blood-marks': true, 'blood-overkill': true, 'blood-screen': true };
   for (const [k, v] of Object.entries(want)) assert.equal(FEATURE_PREF_DEFAULTS[k], v, `${k} keeps its default`);
   assert.deepEqual(row('grass').control.parts.map((p) => p.key), ['grassStyle']);
@@ -332,7 +332,7 @@ test('FT18: a condensed tile opens its parts - switches as chips, a choice as a 
     const smooth = find(bars[1], 'ft-segb').find((b) => b.textContent === 'Smooth');
     smooth.onclick({ stopPropagation() {} });
     assert.equal(getPref('grassStyle'), 'smooth');
-    assert.equal(getPref('grassDensity'), 1);   // PIN MOVED (GRASS-ON): the density's own default, Full again
+    assert.equal(getPref('grassDensity'), 0.5);   // the density's own default, Half
     assert.equal(t.dataset.fid, 'blood', 'the search hides a tile by its id');
   } finally { delete globalThis.document; fresh(); }
 });

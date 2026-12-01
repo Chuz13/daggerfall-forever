@@ -153,7 +153,9 @@ export function limiterCurve(n = 4097) {
  *  the full-range gain the curve's answer at full scale - with no knee, threshold + (0 - threshold) / ratio dB. */
 export const limiterTrim = ({ threshold, ratio } = LIMITER) => 10 ** ((0.6 * threshold * (1 - 1 / ratio)) / 20);
 
-export class AudioEngine {
+export const _presetImpulses = new WeakMap();
+
+class AudioEngine {
   constructor() {
     this.ctx = null;
     this.snd = null;
@@ -265,7 +267,16 @@ export class AudioEngine {
     if (!p) return false;
     const conv = this.ctx.createConvolver();
     conv.normalize = false;
-    conv.buffer = reverbImpulse(this.ctx, p);
+    let buf;
+    if (typeof preset === 'string') {
+      let map = _presetImpulses.get(this.ctx);
+      if (!map) { map = new Map(); _presetImpulses.set(this.ctx, map); }
+      buf = map.get(preset);
+      if (!buf) { buf = reverbImpulse(this.ctx, p); map.set(preset, buf); }
+    } else {
+      buf = reverbImpulse(this.ctx, p);
+    }
+    conv.buffer = buf;
     const wet = this.ctx.createGain();
     wet.gain.value = 1;
     send.connect(conv).connect(wet).connect(this._listenerIn);   // DW-D: through the listener, as every bus

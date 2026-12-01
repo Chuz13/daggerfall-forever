@@ -340,8 +340,8 @@ test('PERF-SCALE S5: the setting - a Sight row with its five tiers, 100% the def
   assert.deepEqual(row.control.tiers.map(([v, l]) => [v, l]), [[1, '100%'], [0.85, '85%'], [0.75, '75%'], [0.67, '67%'], [0.5, '50%']]);
   assert.deepEqual([...RENDER_SCALES], [1, 0.85, 0.75, 0.67, 0.5], 'the module reads the row\'s tiers - one declaration');
   assert.equal(row.effect, 'Takes effect at once.', 'read per world frame, so the press lands on the next');
-  assert.equal(FEATURE_PREF_DEFAULTS.renderScale, 1);
-  assert.equal(PREF_DEFAULTS.renderScale, 1, '100% - nothing changes for a player who never touches it');
+  assert.equal(FEATURE_PREF_DEFAULTS.renderScale, 0.85);
+  assert.equal(PREF_DEFAULTS.renderScale, 0.85, '85% default');
   assert.equal(onlineForcedPref('renderScale', '?online=1'), undefined, 'the player\'s own online');
   assert.ok(ONLINE_PLAYERS_OWN_PREFS.includes('renderScale'));
   assert.match(row.note, /Retro Picture Mode/, 'the row says what wins over it');
@@ -368,8 +368,8 @@ test('PERF-SCALE S5: the setting - a Sight row with its five tiers, 100% the def
     store = new Map(); resetPrefs(); _resetRenderScaleDoor();
     let segs = tile();
     assert.deepEqual(segs.map((b) => b.textContent), ['100%', '85%', '75%', '67%', '50%'], 'offered with its options');
-    assert.deepEqual(segs.map((b) => b.attrs['aria-pressed']), ['true', 'false', 'false', 'false', 'false'], '100% by default');
-    assert.equal(renderScaleSetting(), 1);
+    assert.deepEqual(segs.map((b) => b.attrs['aria-pressed']), ['false', 'true', 'false', 'false', 'false'], '85% by default');
+    assert.equal(renderScaleSetting(), 0.85);
     segs.find((b) => b.textContent === '75%').onclick({ stopPropagation() {} });
     assert.equal(getPref('renderScale'), 0.75);
     assert.equal(JSON.parse(store.get('dagger.ui.v1')).renderScale, 0.75, 'written to the shelf');

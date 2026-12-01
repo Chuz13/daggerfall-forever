@@ -1524,6 +1524,7 @@ export class VolumetricClouds {
     this.shadowFull = true;   // the first march of the shadow map is whole (a quarter of a sky sweep)
     this.shadowMarched = false;
     this.pendingShift = null; // a pixel crossing's texel shift, applied on the next update (a draw path)
+    this._fieldPre = null;
   }
 
   /** The host's recenter: every world position moved by `offset`; the
@@ -1623,24 +1624,28 @@ export class VolumetricClouds {
     return { map: this.shadowMap.tex, rect: [this.mapOrigin[0], this.mapOrigin[1], 1 / SHADOW_EXTENT, SHADOW_AMOUNT], sky: this.sweeps > 0 ? this.map.tex : null };
   }
 
-  _fieldUniforms(u) {
+  _fieldUniforms(u, pre = null) {
     const gl = this.gl, r = this.row, p = this.profile;
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_3D, this.noise.shape.tex); gl.uniform1i(u.uShape, 0);
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_3D, this.noise.detail.tex); gl.uniform1i(u.uDetail, 1);
+    if (!pre) {
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_3D, this.noise.shape.tex);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_3D, this.noise.detail.tex);
+    }
+    gl.uniform1i(u.uShape, 0);
+    gl.uniform1i(u.uDetail, 1);
     // VC7a: the zone convects as a fair cell does, by how fair it is by now (AUDIT-VC7 R3)
-    const zone = convectZone(p, this.conv, this.fair ?? 0);
+    const zone = pre ? pre.zone : convectZone(p, this.conv, this.fair ?? 0);
     gl.uniform1f(u.uCover, r.cover); gl.uniform1f(u.uSoft, r.soft);
     gl.uniform1f(u.uBase, p.base); gl.uniform1f(u.uTop, zone.top); gl.uniform1f(u.uDensity, p.density);
     gl.uniform1f(u.uFlat, p.flat); gl.uniform1f(u.uShear, p.shear);
     gl.uniform1f(u.uDark, p.dark); gl.uniform1f(u.uVary, p.vary ?? 0);   // VC6a
     // WEATHER2c: the cells (SLAB-SPAN: each ray finds its own slab among them)
-    const k = packCells(this.cells, this.q.cells ?? MAX_CELLS, this._packed);
+    const k = pre ? pre.k : packCells(this.cells, this.q.cells ?? MAX_CELLS, this._packed);
     gl.uniform1i(u.uCellCount, k.count);
     if (k.count > 0) { gl.uniform4fv(u.uCell, k.c); gl.uniform4fv(u.uCellA, k.a); gl.uniform4fv(u.uCellB, k.b); gl.uniform4fv(u.uCellC, k.t); gl.uniform4fv(u.uCellK, k.k); gl.uniform4fv(u.uCellS, k.s); gl.uniform4fv(u.uCellU, k.u); gl.uniform4fv(u.uCellKS, k.ks); gl.uniform4fv(u.uCellKU, k.ku); }
     gl.uniform2f(u.uDrift, this.drift[0], this.drift[1]);
-    gl.uniform2f(u.uShift, wrapField(this.shift[0]), wrapField(this.shift[1]));   // CLK1: wrapped to the field's period
+    gl.uniform2f(u.uShift, pre ? pre.sx : wrapField(this.shift[0]), pre ? pre.sy : wrapField(this.shift[1]));   // CLK1: wrapped to the field's period
     gl.uniform2f(u.uCamXZ, this.cam[0], this.cam[1]);
-    const ck = this.clocks ?? cloudClocks(0, [0, 0]);
+    const ck = pre ? pre.ck : (this.clocks ?? cloudClocks(0, [0, 0]));
     gl.uniform3f(u.uEvolve, ck.evolve[0], ck.evolve[1], ck.evolve[2]);
     gl.uniform2f(u.uCoverDrift, ck.coverDrift[0], ck.coverDrift[1]);
   }
@@ -1655,6 +1660,14 @@ export class VolumetricClouds {
     gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
     gl.bindVertexArray(this.vao);
     if (this.pendingShift) this._shiftShadowMap(this.pendingShift[0], this.pendingShift[1], viewport);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_3D, this.noise.shape.tex);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_3D, this.noise.detail.tex);
+    const pre = this._fieldPre ??= { zone: null, k: null, sx: 0, sy: 0, ck: null };
+    pre.zone = convectZone(p, this.conv, this.fair ?? 0);
+    pre.k = packCells(this.cells, q.cells ?? MAX_CELLS, this._packed);
+    pre.sx = wrapField(this.shift[0]);
+    pre.sy = wrapField(this.shift[1]);
+    pre.ck = this.clocks ?? cloudClocks(0, [0, 0]);
     // the sky map, a stripe at a time from the first frame on
     {
       const u = this.mu;
@@ -1663,7 +1676,7 @@ export class VolumetricClouds {
       const rows = this.wholeFirstSweep && this.sweeps === 0 ? q.height : Math.ceil(q.height / this.pace);
       const y0 = this.stripe * rows;
       gl.useProgram(this.marchProgram);
-      this._fieldUniforms(u);
+      this._fieldUniforms(u, pre);
       gl.uniform2f(u.uMapSize, q.width, q.height);
       gl.uniform3fv(u.uLightDir, light.dir); gl.uniform3fv(u.uLightColor, light.color);
       gl.uniform3fv(u.uCloudLit, s.cloudLit); gl.uniform3fv(u.uCloudShade, s.cloudShade);
@@ -1689,7 +1702,7 @@ export class VolumetricClouds {
       const rows = this.shadowFull ? q.shadow : Math.ceil(q.shadow / this.shadowPace);
       const y0 = this.shadowFull ? 0 : this.shadowStripe * rows;
       gl.useProgram(this.shadowProgram);
-      this._fieldUniforms(u);
+      this._fieldUniforms(u, pre);
       gl.uniform2f(u.uMapSize, q.shadow, q.shadow);
       gl.uniform2f(u.uOrigin, this.origin[0], this.origin[1]);
       gl.uniform1f(u.uExtent, SHADOW_EXTENT);

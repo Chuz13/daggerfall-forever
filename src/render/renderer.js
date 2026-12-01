@@ -300,12 +300,14 @@ void skinRows(out vec4 c0, out vec4 c1, out vec4 c2) {
   vec4 r0; vec4 r1; vec4 r2;
   for (int k = 0; k < 4; k++) {
     float w = aSkinW0[k];
+    if (w == 0.0) continue;
     skinEntry(aSkinI0[k], r0, r1, r2);
     a0 += r0 * w; a1 += r1 * w; a2 += r2 * w;
   }
   if (uSkin > 1.5) {
     for (int k = 0; k < 4; k++) {
       float w = aSkinW1[k];
+      if (w == 0.0) continue;
       skinEntry(aSkinI1[k], r0, r1, r2);
       a0 += r0 * w; a1 += r1 * w; a2 += r2 * w;
     }
@@ -1917,6 +1919,7 @@ export class Renderer {
     this._bbFrameStamp = -1;
     this._dFrameStamp = -1;
     this._cFrameStamp = -1;
+    this._charQuadVerts = null;
     // LA-COST1: the decoded point colours' memo - `_pointColorDec` holds the first `_pointColorDecCount` lights'
     // colours decoded under lane `_pointColorDecLane` while `_pointColorDecGen` is `_pointColorGen`, which every writer
     // of the colours bumps (setPointLights, setFlashLight, setLightingLane)
@@ -4402,6 +4405,7 @@ export class Renderer {
     // rigs uploaded is forgotten on the way in, and this one on the way out (the finally). Only the character
     // program draws in here, and the borrows are all put back, so the other three blocks stand.
     this._cFrameStamp = -1;
+    this._charQuadVerts = null;
     // AUDIT 65 RS-2: EVERY borrow above is returned in ONE finally, the
     // GL state first and the JS caches after. drawCharacter dereferences
     // the mesh (`mesh.vao`, `mesh.ranges`), so it can throw, and the
@@ -4432,7 +4436,8 @@ export class Renderer {
       gl.clearColor(cc[0], cc[1], cc[2], cc[3]);
       this._proj = sp; this._view = sv; this._fogMode = sf; this._dwFog[0] = sw; this._haze[4] = sh;
       this._spriteDepth--;   // AUDIT-EL F2
-      this._cFrameStamp = -1;   // LA-COST1: the sprite's block is no world rig's
+      this._cFrameStamp = -1;
+    this._charQuadVerts = null;   // LA-COST1: the sprite's block is no world rig's
       if (sd) { this._cloudShadow = sd; this._csStamp++; }
     }
     return cs.tex;
@@ -4524,8 +4529,11 @@ export class Renderer {
     const sp = this._proj, sv = this._view, sf = this._fogMode;
     const sw = this._dwFog[0], sh = this._haze[4];   // BANTHA1: the haze borrowed off with the fogs
     this._fogMode = 0; this._dwFog[0] = 0; this._haze[4] = 0;
+    this._cFrameStamp = -1;
+    this._charQuadVerts = null;   // LA-COST1: the first tile uploads the frame's character block once for the batch
     this._spriteDepth++;
     try {
+      const c = this._char;
       for (let i = from; i < to; i++) {
         const it = items[i];
         gl.viewport(it.tx, it.ty, it.pw, it.ph);
@@ -4533,7 +4541,11 @@ export class Renderer {
         gl.clearBufferfv(gl.COLOR, 0, SPRITE_CLEAR);   // transparent, by value: the clear colour (AUDIT 26 F034's borrow) is never touched
         gl.clear(gl.DEPTH_BUFFER_BIT);
         this._proj = it.proj; this._view = it.view;
-        this._cFrameStamp = -1;   // LA-COST1: its own camera's block, as the lone pass sends it
+        if (i > from) {
+          this._use(this.charProgram);
+          gl.uniformMatrix4fv(c.proj, false, this._proj);
+          gl.uniformMatrix4fv(c.view, false, this._view);
+        }
         this._glowVpW = it.pw; this._glowVpH = it.ph; this._glowOx = it.tx; this._glowOy = it.ty;   // WEAPON-GLOW1: the tile's pixels and its corner
         this.drawCharacter(it.mesh, it.model);
         if (it.also) for (const o of it.also) this.drawCharacter(o.mesh, o.model);   // COATS3D: a rider's horse, in the rider's picture
@@ -4545,6 +4557,7 @@ export class Renderer {
       this._proj = sp; this._view = sv; this._fogMode = sf; this._dwFog[0] = sw; this._haze[4] = sh;
       this._spriteDepth--;
       this._cFrameStamp = -1;
+    this._charQuadVerts = null;
     }
     return cs.tex;
   }
@@ -4629,12 +4642,11 @@ export class Renderer {
     this._ensureCharQuadProgram();
     const [cx, cy, cz] = center, [rx, ry, rz] = right;   // BODY-CROP: a cropped picture's right is the view's own, which may tilt; every card's is level
     const ux = up ? up[0] * halfH : 0, uy = up ? up[1] * halfH : halfH, uz = up ? up[2] * halfH : 0;
-    const v = new Float32Array([
-      cx - rx*halfW - ux, cy - ry*halfW - uy, cz - rz*halfW - uz, 0, 0,
-      cx - rx*halfW + ux, cy - ry*halfW + uy, cz - rz*halfW + uz, 0, v1,
-      cx + rx*halfW + ux, cy + ry*halfW + uy, cz + rz*halfW + uz, u1, v1,
-      cx + rx*halfW - ux, cy + ry*halfW - uy, cz + rz*halfW - uz, u1, 0,
-    ]);
+    const v = (this._charQuadVerts ??= new Float32Array(20));
+    v[0] = cx - rx * halfW - ux; v[1] = cy - ry * halfW - uy; v[2] = cz - rz * halfW - uz; v[3] = 0; v[4] = 0;
+    v[5] = cx - rx * halfW + ux; v[6] = cy - ry * halfW + uy; v[7] = cz - rz * halfW + uz; v[8] = 0; v[9] = v1;
+    v[10] = cx + rx * halfW + ux; v[11] = cy + ry * halfW + uy; v[12] = cz + rz * halfW + uz; v[13] = u1; v[14] = v1;
+    v[15] = cx + rx * halfW - ux; v[16] = cy + ry * halfW - uy; v[17] = cz + rz * halfW - uz; v[18] = u1; v[19] = 0;
     this._use(this.charQuadProgram);
     const c = this._charQuad;
     gl.uniformMatrix4fv(c.proj, false, this._proj);
@@ -6046,6 +6058,7 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     this._wlKind = this._wlKindOf(opts);
     this._wlNow = performance.now();
     this._wlSun = this._wlKind === 'inside' && this._shadows ? this._wl.sunFor([-(view[0] * view[12] + view[1] * view[13] + view[2] * view[14]), -(view[4] * view[12] + view[5] * view[13] + view[6] * view[14]), -(view[8] * view[12] + view[9] * view[13] + view[10] * view[14])], this._wlNow, this._wlGlass) : null;
+    this._refreshStageFlags();
     this._beginLane(proj, view, lightDir, opts?.world === true);   // EL2/EL3/EL4: the maps, the images and the frame, before the clear
     // LC1: the lantern grid for this frame's lights, on a WORLD frame of the lane alone (a panel bracket's frame is another view and another viewport: every light)
     this._clustersLive = !!this._lane && opts?.world === true && !this._panelSaved && this._spriteDepth === 0 && this._studioDepth === 0 && this._buildClusters(proj, view);
@@ -6942,21 +6955,34 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
   setWaterColumn(c) { this._dwColumn = c ?? null; this._frameStamp++; }   // LA-COST1: the column rides the billboard block
 
   /** STAGE1: live feature switches without importing enhancedLighting.js into the boot graph. */
-  _coloredAoOn() { return isEnhanced() && !!getPref('coloredAo') && pageParam('coloredao', globalThis.location?.search ?? '') !== 'off'; }
-  _characterShadingOn() { return isEnhanced() && !!getPref('characterShading') && pageParam('charshade', globalThis.location?.search ?? '') !== 'off'; }
-  _foliageBacklightOn() { return isEnhanced() && !!getPref('foliageBacklight') && pageParam('foliagebacklight', globalThis.location?.search ?? '') !== 'off'; }
+  _refreshStageFlags() {
+    const search = globalThis.location?.search ?? '';
+    const enh = isEnhanced(search);
+    this._stColoredAo = enh && !!getPref('coloredAo') && pageParam('coloredao', search) !== 'off';
+    this._stCharShade = enh && !!getPref('characterShading') && pageParam('charshade', search) !== 'off';
+    this._stFoliageBacklight = enh && !!getPref('foliageBacklight') && pageParam('foliagebacklight', search) !== 'off';
+    this._stFilmic = enh && !!getPref('filmicGrading') && pageParam('filmic', search) !== 'off';
+    this._stSurfaceDetail = enh && !!getPref('surfaceDetail') && pageParam('surfacedetail', search) !== 'off';
+    this._stDualKawase = enh && !!getPref('dualKawaseBloom') && pageParam('kawase', search) !== 'off';
+    this._stSunContact = enh && !!getPref('sunContactShadows') && pageParam('suncontact', search) !== 'off';
+    this._stFxaa = enh && !!getPref('fxaa') && pageParam('fxaa', search) !== 'off';
+    this._stCas = enh && !!getPref('casSharpening') && pageParam('cas', search) !== 'off';
+  }
+  _coloredAoOn() { return this._stColoredAo ?? (isEnhanced() && !!getPref('coloredAo') && pageParam('coloredao', globalThis.location?.search ?? '') !== 'off'); }
+  _characterShadingOn() { return this._stCharShade ?? (isEnhanced() && !!getPref('characterShading') && pageParam('charshade', globalThis.location?.search ?? '') !== 'off'); }
+  _foliageBacklightOn() { return this._stFoliageBacklight ?? (isEnhanced() && !!getPref('foliageBacklight') && pageParam('foliagebacklight', globalThis.location?.search ?? '') !== 'off'); }
   _playerLightShadowsMode(search = globalThis.location?.search ?? '') {
     if (!isEnhanced(search)) return 'off';
     const door = pageParam('playerlightshadow', search);
     const raw = door === 'off' || door === 'medium' || door === 'high' ? door : door === 'on' ? 'medium' : getPref('playerLightShadows');
     return raw === 'off' || raw === 'high' ? raw : 'medium';
   }
-  _surfaceDetailOn() { return isEnhanced() && !!getPref('surfaceDetail') && pageParam('surfacedetail', globalThis.location?.search ?? '') !== 'off'; }
-  _filmicGradingOn() { return isEnhanced() && !!getPref('filmicGrading') && pageParam('filmic', globalThis.location?.search ?? '') !== 'off'; }
-  _dualKawaseBloomOn() { return isEnhanced() && !!getPref('dualKawaseBloom') && pageParam('kawase', globalThis.location?.search ?? '') !== 'off'; }
-  _sunContactShadowsOn() { return isEnhanced() && !!getPref('sunContactShadows') && pageParam('suncontact', globalThis.location?.search ?? '') !== 'off'; }
-  _fxaaOn() { return isEnhanced() && !!getPref('fxaa') && pageParam('fxaa', globalThis.location?.search ?? '') !== 'off'; }
-  _casSharpeningOn() { return isEnhanced() && !!getPref('casSharpening') && pageParam('cas', globalThis.location?.search ?? '') !== 'off'; }
+  _surfaceDetailOn() { return this._stSurfaceDetail ?? (isEnhanced() && !!getPref('surfaceDetail') && pageParam('surfacedetail', globalThis.location?.search ?? '') !== 'off'); }
+  _filmicGradingOn() { return this._stFilmic ?? (isEnhanced() && !!getPref('filmicGrading') && pageParam('filmic', globalThis.location?.search ?? '') !== 'off'); }
+  _dualKawaseBloomOn() { return this._stDualKawase ?? (isEnhanced() && !!getPref('dualKawaseBloom') && pageParam('kawase', globalThis.location?.search ?? '') !== 'off'); }
+  _sunContactShadowsOn() { return this._stSunContact ?? (isEnhanced() && !!getPref('sunContactShadows') && pageParam('suncontact', globalThis.location?.search ?? '') !== 'off'); }
+  _fxaaOn() { return this._stFxaa ?? (isEnhanced() && !!getPref('fxaa') && pageParam('fxaa', globalThis.location?.search ?? '') !== 'off'); }
+  _casSharpeningOn() { return this._stCas ?? (isEnhanced() && !!getPref('casSharpening') && pageParam('cas', globalThis.location?.search ?? '') !== 'off'); }
   _atmosphericFogMode() {
     if (!isEnhanced()) return 'off';
     const door = pageParam('atmofog', globalThis.location?.search ?? '');

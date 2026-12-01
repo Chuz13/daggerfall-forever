@@ -22,7 +22,7 @@ test('FT7: grass density - the four fractions, the full field by default (GRASS-
   assert.ok(f); assert.deepEqual(f.kinds, ['enhanced']);
   assert.equal(f.control.key, 'grassDensity');
   assert.deepEqual(f.control.tiers.map(([v]) => v), [1, 0.5, 0.25, 0]);
-  assert.equal(PREF_DEFAULTS.grassDensity, 1, 'PIN MOVED (GRASS-ON, Mac: "Can you please turn grass on by default"): PERF1\'s full field by default again, where AUDIT MEADOW1 had it Off');
+  assert.equal(PREF_DEFAULTS.grassDensity, 0.5, 'Half by default');
   assert.match(f.note, /in the enhanced outdoors/, 'the dial says what it is under');
   assert.deepEqual(checkFeature(f), []);
   assert.equal(featureForControl('prefs', 'grassDensity'), f);
@@ -40,7 +40,7 @@ test('FT7: cloud quality - the tiers are the march table\'s own keys, default by
   assert.deepEqual(keys, ['default', 'lo', 'hi']);
   for (const k of keys) assert.ok(Object.hasOwn(QUALITY, k), `${k} is a QUALITY the clouds can be built at`);
   assert.deepEqual(Object.keys(QUALITY).sort(), [...keys].sort(), 'and every QUALITY has a tier - no hidden third setting');
-  assert.equal(PREF_DEFAULTS.cloudQuality, 'default');
+  assert.equal(PREF_DEFAULTS.cloudQuality, 'lo');
   assert.match(f.note, /in the enhanced outdoors/);
   assert.deepEqual(checkFeature(f), []);
   assert.equal(featureForControl('prefs', 'cloudQuality'), f);

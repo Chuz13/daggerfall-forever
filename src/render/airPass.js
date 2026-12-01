@@ -798,12 +798,14 @@ void main() {
   vec3 c = airDecode(frameSrgb);
   if (inWorld) {
     float aoRaw = texture(uAO, wuv).r;
-    if (uAOColor > 0.5 && uAOMix > 0.0) {
-      float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
-      float aoW = uAOMix * mix(1.0, 0.35, smoothstep(0.35, 1.1, lum));
-      c *= mix(vec3(1.0), multiBounceAO(aoRaw, clamp(c, vec3(0.0), vec3(1.0))), aoW);
-    } else {
-      c *= mix(1.0, aoRaw, uAOMix);   // EL6: the crevice loses its light here, once, whole
+    if (aoRaw < 0.999 && uAOMix > 0.0) {
+      if (uAOColor > 0.5) {
+        float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+        float aoW = uAOMix * mix(1.0, 0.35, smoothstep(0.35, 1.1, lum));
+        c *= mix(vec3(1.0), multiBounceAO(aoRaw, clamp(c, vec3(0.0), vec3(1.0))), aoW);
+      } else {
+        c *= mix(1.0, aoRaw, uAOMix);   // EL6: the crevice loses its light here, once, whole
+      }
     }
     c += texture(uBloom, wuv).rgb * uGrade.x${shafts ? ' + texture(uShaft, wuv).rgb * uGrade.y' : ''};
 ${glow ? '    c += airDecode(texture(uVol, wuv).rgb);   // VOL1: what elFinish added per fragment, once per pixel and shadowed\n' : ''}    float r = length((wuv - 0.5) * 2.0);
@@ -890,6 +892,7 @@ void main() {
   // the radius on screen, in the AO image's uv: the world radius over the view distance, through the focal term
   // (AUDIT HQ1: its magnitude - the hosts' projection is x-mirrored, so proj[0] is negative)
   float radiusPx = uAOParams.x * abs(uProjInfo.x) / max(-p.z, 1e-3) * 0.5;
+  if (radiusPx * max(uRect.z, uRect.w) < 0.75) { outColor = vec4(vec3(${AIR_AO_STORE}), 1.0); return; }
   // EL6: the slices' rotation is a 4x4 ORDERED pattern, not a hash - the 4x4
   // box blur after it averages exactly one tile, so the pattern cancels; a
   // hash was grain that never cancelled, and in the dark the grain was all
@@ -1085,7 +1088,9 @@ ${DEPTH_GLSL}
 ${AO_AXIS_GLSL}
 out vec4 outColor;
 void main() {
-  float here = viewDist(depthAt(vUV));
+  float d0 = depthAt(vUV);
+  if (d0 >= 0.99999) { outColor = vec4(1.0); return; }
+  float here = viewDist(d0);
   vec2 tx = vec2(uTexel.x, 0.0), ty = vec2(0.0, uTexel.y);
   vec2 ax = aoAxis(viewDist(depthAt(vUV - tx)), here, viewDist(depthAt(vUV + tx)));   // LA-AUDIT B6: the surface's run
   vec2 ay = aoAxis(viewDist(depthAt(vUV - ty)), here, viewDist(depthAt(vUV + ty)));

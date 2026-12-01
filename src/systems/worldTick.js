@@ -760,10 +760,12 @@ function tickPlayerMinutesOnce({
   // NECROMANCY: minion upkeep magicka drain (1 mana per 5-second combat round per minion tier), exhaustion rebellion, and taint decay
   // Blocked while resting so necromancers can recover magicka peacefully; unblocked on any rest exit.
   if (FORK_FLAGS.ENABLE_NECROMANCY && NecroConfig.enabled) {
-    const minions = activeUndead().filter((m) => !m.controlled);
     const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
-    if (minions.length > 0 && NecroConfig.minionUpkeep && !isNecroRestManaLocked(entity)) {
-      if (!entity._lastMinionUpkeepMs || nowMs - entity._lastMinionUpkeepMs >= 5000) {
+    if (isNecroRestManaLocked(entity)) {
+      entity._lastMinionUpkeepMs = nowMs;
+    } else if (NecroConfig.minionUpkeep && (!entity._lastMinionUpkeepMs || nowMs - entity._lastMinionUpkeepMs >= 5000)) {
+      const minions = activeUndead().filter((m) => !m.controlled);
+      if (minions.length > 0) {
         entity._lastMinionUpkeepMs = nowMs;
         const upkeepCost = activeUndeadUpkeep();
         if (typeof entity.magicka === 'number' && upkeepCost > 0) {
@@ -777,8 +779,6 @@ function tickPlayerMinutesOnce({
           }
         }
       }
-    } else if (isNecroRestManaLocked(entity)) {
-      entity._lastMinionUpkeepMs = nowMs;
     }
     tickTaintDaily(Math.floor(nowMinutes / 1440), entity);
   }

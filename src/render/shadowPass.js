@@ -1200,6 +1200,13 @@ export class ShadowPass {
     this._cands = Array.from({ length: SHADOW_POINT_CASTERS }, () => ({ n: 0, hw: 0, rec: new Int32Array(64), bb: [] }));   // AUDIT 637 B4: `hw` the most slots filled since discard
     this._candOf = new Array(SHADOW_POINT_CASTERS).fill(null);
     this._candLim = new Float64Array(5 * SHADOW_POINT_CASTERS);
+    this._playerCands = null;
+    this._playerCandOf = null;
+    this._playerCandLim = null;
+    this._playerCandOpen = null;
+    this._playerLoAssigned = null;
+    this._playerLoFar = null;
+    this._playerLoPos = null;
     this._candOpen = new Int32Array(SHADOW_POINT_CASTERS);
     this._candQuads = new Uint8Array(SHADOW_POINT_CASTERS);
     this._candWalked = false;   // AUDIT 637 B3: this frame's walk made (render clears it; _candFor makes it on the first ask)
@@ -1342,6 +1349,57 @@ export class ShadowPass {
     }
   }
   /** STAGE2: Medium-tier (256^2) dynamic shadows for player's torch, lantern, and Light spell in the top `playerLo.length` lo slots. */
+  _playerLoCandidates(L, playerLo, farOf) {
+    if (SHADOW_TUNING.facePrepass === false) return null;
+    if (!this._playerCands) {
+      this._playerCands = Array.from({ length: 4 }, () => ({ n: 0, hw: 0, rec: new Int32Array(64), bb: [] }));
+      this._playerCandOf = new Array(4).fill(null);
+      this._playerCandLim = new Float64Array(5 * 4);
+      this._playerCandOpen = new Int32Array(4);
+    }
+    const out = this._playerCandOf, lim = this._playerCandLim, open = this._playerCandOpen;
+    const nC = Math.min(playerLo.length, 4);
+    let live = 0;
+    for (let k = 0; k < nC; k++) {
+      const i = playerLo[k], x = L[i * 4], y = L[i * 4 + 1], z = L[i * 4 + 2], far = farOf[k];
+      const o = k * 5;
+      lim[o] = x; lim[o + 1] = y; lim[o + 2] = z; lim[o + 3] = far; lim[o + 4] = cubeSlack(x, y, z, far);
+      const ok = Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z) && Number.isFinite(far);
+      out[k] = ok ? this._playerCands[k] : null;
+      if (ok) { this._playerCands[k].n = 0; live++; }
+    }
+    for (let k = nC; k < out.length; k++) out[k] = null;
+    if (!live) return out;
+    const add = (k, i) => {
+      const c = out[k];
+      if (c.n === c.rec.length) { const g = new Int32Array(c.rec.length * 2); g.set(c.rec); c.rec = g; }
+      c.rec[c.n] = i;
+      return c.n++;
+    };
+    const sp = this._bSphere;
+    for (let i = 0; i < this.count; i++) {
+      const r = this.records[i];
+      if (r.kind !== REC_BB) {
+        const sx = r.sphere[0], sy = r.sphere[1], sz = r.sphere[2], sr = r.sphere[3];
+        for (let k = 0; k < nC; k++) if (out[k] && (!r.bounded || cubeKeeps(lim, k, sx, sy, sz, sr))) add(k, i);
+        continue;
+      }
+      for (let k = 0; k < nC; k++) open[k] = -1;
+      for (const b of r.batches) {
+        if (!b) continue;
+        const c = batchSphere(b, sp);
+        for (let k = 0; k < nC; k++) {
+          if (!out[k] || (c && !cubeKeeps(lim, k, c[0], c[1], c[2], c[3]))) continue;
+          let j = open[k];
+          if (j < 0) { j = add(k, i); open[k] = j; const bb = out[k].bb; if (bb[j]) bb[j].length = 0; else bb[j] = []; }
+          out[k].bb[j].push(b);
+        }
+      }
+    }
+    for (let k = 0; k < nC; k++) { const c = out[k]; if (c && c.n > c.hw) c.hw = c.n; }
+    return out;
+  }
+
   _renderPlayerLo(f, L, playerLo, anyDyn, idOf) {
     const gl = this.gl;
     const count = playerLo.length;
@@ -1350,7 +1408,9 @@ export class ShadowPass {
     const baseSlot = Math.max(0, this._loCap - count);
     const sl = this._loSlotLight, sid = this._loSlotId, taken = this._loTaken;
     taken.fill(0, baseSlot, this._loCap);
-    const assigned = new Int32Array(count).fill(-1);
+    const assigned = (this._playerLoAssigned && this._playerLoAssigned.length >= count)
+      ? this._playerLoAssigned : (this._playerLoAssigned = new Int32Array(Math.max(4, count)));
+    assigned.fill(-1, 0, count);
     for (let p = 0; p < count; p++) {
       const id = idOf(playerLo[p]);
       if (id === NO_LIGHT_ID) continue;
@@ -1362,17 +1422,31 @@ export class ShadowPass {
       if (assigned[p] >= 0) continue;
       for (let j = baseSlot; j < this._loCap; j++) if (!taken[j]) { assigned[p] = j; taken[j] = 1; break; }
     }
+    const farOf = (this._playerLoFar && this._playerLoFar.length >= count)
+      ? this._playerLoFar : (this._playerLoFar = new Float32Array(Math.max(4, count)));
+    const pos = this._playerLoPos ??= new Float32Array(3);
+    for (let p = 0; p < count; p++) {
+      const i = playerLo[p], j = assigned[p];
+      if (j < 0) { farOf[p] = NaN; continue; }
+      const o = j * 4;
+      pos[0] = L[i * 4]; pos[1] = L[i * 4 + 1]; pos[2] = L[i * 4 + 2];
+      const id = idOf(i);
+      const same = this._loBuilt[j] === 1 && (id !== NO_LIGHT_ID ? sid[j] === id : true) && samePlace(sl, o, pos, 0);
+      farOf[p] = same ? heldShadowFar(sl[o + 3], L[i * 4 + 3]) : shadowFarFor(L[i * 4 + 3]);
+    }
+    const cands = count <= 4 ? this._playerLoCandidates(L, playerLo, farOf) : null;
     for (let p = 0; p < count; p++) {
       const i = playerLo[p], j = assigned[p];
       if (j < 0) continue;
       const o = j * 4;
-      const pos = [L[i * 4], L[i * 4 + 1], L[i * 4 + 2]];
+      pos[0] = L[i * 4]; pos[1] = L[i * 4 + 1]; pos[2] = L[i * 4 + 2];
       const id = idOf(i);
       const same = this._loBuilt[j] === 1 && (id !== NO_LIGHT_ID ? sid[j] === id : true) && samePlace(sl, o, pos, 0);
-      const far = same ? heldShadowFar(sl[o + 3], L[i * 4 + 3]) : shadowFarFor(L[i * 4 + 3]);
+      const far = farOf[p];
+      const cand = cands ? cands[p] : null;
       const sig = this._staticSignature(pos, far);
       const staticChanged = !same || sl[o + 3] !== far || this._loSlotSig[j * 2] !== sig[0] || this._loSlotSig[j * 2 + 1] !== sig[1];
-      const dynActive = anyDyn && this._dynamicNear(pos, far, f.isSpectral, false, null) !== DYN_NONE;
+      const dynActive = anyDyn && this._dynamicNear(pos, far, f.isSpectral, false, cand) !== DYN_NONE;
       if (staticChanged || dynActive) {
         this._loSlotSig[j * 2] = sig[0]; this._loSlotSig[j * 2 + 1] = sig[1];
         pointFaceMatrices(pos, far, this.faceVP);
@@ -1380,7 +1454,7 @@ export class ShadowPass {
           gl.bindFramebuffer(gl.FRAMEBUFFER, this._loFbos[j * 6 + face]);
           gl.viewport(0, 0, SHADOW_LO_SIZE, SHADOW_LO_SIZE);
           gl.clear(gl.DEPTH_BUFFER_BIT);
-          this.stats.pointDraws += this.replay(f, this.faceVP[face], pos, false, 0, 0, REPLAY_ALL, false);
+          this.stats.pointDraws += this.replay(f, this.faceVP[face], pos, false, 0, 0, REPLAY_ALL, false, cand);
         }
         this.stats.loFaces += 6;
         this._loBuilt[j] = 1;
@@ -1833,6 +1907,7 @@ export class ShadowPass {
     // kept past the frame kept a destroyed batch's placement grid (or a dungeon's, into the daylight) with it
     for (const c of this._cands) { for (let j = 0; j < c.hw; j++) { const l = c.bb[j]; if (l) l.length = 0; } c.n = 0; c.hw = 0; }
     for (const c of this._sunCands) { for (let j = 0; j < c.hw; j++) { const l = c.bb[j]; if (l) l.length = 0; } c.n = 0; c.hw = 0; }   // PERF-SUN3: the cascades' too
+    if (this._playerCands) for (const c of this._playerCands) { for (let j = 0; j < c.hw; j++) { const l = c.bb[j]; if (l) l.length = 0; } c.n = 0; c.hw = 0; }
   }
 
 
@@ -2188,13 +2263,16 @@ export class ShadowPass {
       const r = this.records[i];
       if (r.kind === REC_BB) {
         const wl = Math.hypot(r.flatWind[0], r.flatWind[1]), law = windfallLawOn(r.windfall);
-        for (const b of r.batches) {
+        const batches = r.batches;
+        for (let bi = 0, bl = batches.length; bi < bl; bi++) {
+          const b = batches[bi];
           if (!b?.vao || b._dead || (b._shDyn && !(anim && b._shAnim)) || b.noShadow || b.castOnly || b.conceal || b.archive === SHADOW_LIGHT_FLATS || SHADOW_NO_CAST_ARCHIVES.has(b.archive)) continue;   // DISC29-E: `anim` - the lo tier's walk folds a flat animating in place too, by its id and place (a new frame is no rebuild)
           const c = batchSphere(b, this._bSphere);   // AUDIT 68 S16-batch-sphere-dup: the replays' own sphere
+          const cx = c ? c[0] : 0, cy = c ? c[1] : 0, cz = c ? c[2] : 0, cr = c ? c[3] : 0;
           let id = 0, at = 0, rad = -1;
           for (let k = 0; k < nC; k++) {
             const x = cp[k * 4], y = cp[k * 4 + 1], z = cp[k * 4 + 2], far = cp[k * 4 + 3];
-            if (c && !spheresTouch(c[0], c[1], c[2], c[3], x, y, z, far)) continue;
+            if (c && !spheresTouch(cx, cy, cz, cr, x, y, z, far)) continue;
             // PERF-EXT1: ...and a pixel-wide batch by its QUADS, in the cube its six faces tile. One with none in it puts
             // nothing in this cache, so whatever it does is no reason to rebuild it.
             if (quads && b._place) { if (rad < 0) rad = quadRadius(r, wl, law, b); if (!placementsInCube(b, rad, x, y, z, far)) continue; }
@@ -2208,8 +2286,9 @@ export class ShadowPass {
       const m = r.kind === REC_TERRAIN ? r.surface : r.mesh;
       if (!m?.vao || m._dead) continue;
       let id = 0, at = 0;
+      const sx = r.sphere[0], sy = r.sphere[1], sz = r.sphere[2], sr = r.sphere[3];
       for (let k = 0; k < nC; k++) {
-        if (r.bounded && !spheresTouch(r.sphere[0], r.sphere[1], r.sphere[2], r.sphere[3], cp[k * 4], cp[k * 4 + 1], cp[k * 4 + 2], cp[k * 4 + 3])) continue;
+        if (r.bounded && !spheresTouch(sx, sy, sz, sr, cp[k * 4], cp[k * 4 + 1], cp[k * 4 + 2], cp[k * 4 + 3])) continue;
         if (id === 0) { id = shId(m); at = Math.round(r.matrix[12] * 64) + Math.round(r.matrix[14] * 64) * 7919 + Math.round(r.matrix[13] * 64) * 104729; }
         out[k * 2] = foldSignature(foldSignature(out[k * 2], id), at); out[k * 2 + 1]++;
       }
@@ -2273,30 +2352,41 @@ export class ShadowPass {
     }
     for (let k = nC; k < out.length; k++) out[k] = null;
     if (!live) return out;
-    const add = (k, i) => {
-      const c = out[k];
-      if (c.n === c.rec.length) { const g = new Int32Array(c.rec.length * 2); g.set(c.rec); c.rec = g; }
-      c.rec[c.n] = i;
-      return c.n++;
-    };
     const sp = this._bSphere;
     for (let i = 0; i < this.count; i++) {
       const r = this.records[i];
       if (r.kind !== REC_BB) {
         const sx = r.sphere[0], sy = r.sphere[1], sz = r.sphere[2], sr = r.sphere[3];
-        for (let k = 0; k < nC; k++) if (out[k] && (!r.bounded || cubeKeeps(lim, k, sx, sy, sz, sr))) add(k, i);
+        for (let k = 0; k < nC; k++) {
+          const ck = out[k];
+          if (ck && (!r.bounded || cubeKeeps(lim, k, sx, sy, sz, sr))) {
+            if (ck.n === ck.rec.length) { const g = new Int32Array(ck.rec.length * 2); g.set(ck.rec); ck.rec = g; }
+            ck.rec[ck.n++] = i;
+          }
+        }
         continue;
       }
       for (let k = 0; k < nC; k++) open[k] = -1;
-      for (const b of r.batches) {
-        if (!b) continue;   // the replay's first question drops it too
+      const batches = r.batches;
+      for (let bi = 0, bl = batches.length; bi < bl; bi++) {
+        const b = batches[bi];
+        if (!b || !b.vao || b._dead || b.noShadow || b.conceal || b.archive === SHADOW_LIGHT_FLATS || SHADOW_NO_CAST_ARCHIVES.has(b.archive)) continue;
         const c = batchSphere(b, sp);   // none: every face takes it (and one with a NaN in it cubeKeeps keeps)
+        const cx = c ? c[0] : 0, cy = c ? c[1] : 0, cz = c ? c[2] : 0, cr = c ? c[3] : 0;
         for (let k = 0; k < nC; k++) {
-          if (!out[k] || (c && !cubeKeeps(lim, k, c[0], c[1], c[2], c[3]))) continue;
+          const ck = out[k];
+          if (!ck || (c && !cubeKeeps(lim, k, cx, cy, cz, cr))) continue;
           if (b._place) quads[k] = 1;   // its quads asked if this lantern draws (_candidateQuads)
           let j = open[k];
-          if (j < 0) { j = add(k, i); open[k] = j; const bb = out[k].bb; if (bb[j]) bb[j].length = 0; else bb[j] = []; }
-          out[k].bb[j].push(b);
+          if (j < 0) {
+            if (ck.n === ck.rec.length) { const g = new Int32Array(ck.rec.length * 2); g.set(ck.rec); ck.rec = g; }
+            j = ck.n++;
+            ck.rec[j] = i;
+            open[k] = j;
+            const bb = ck.bb;
+            if (bb[j]) bb[j].length = 0; else bb[j] = [];
+          }
+          ck.bb[j].push(b);
         }
       }
     }

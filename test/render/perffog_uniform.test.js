@@ -32,7 +32,7 @@ test('PERF-FOG + EL-DISTANCE: no lane fragment decodes the fog colour - the fini
   for (const [n, src] of LANE) {
     assert.ok(src.includes(EL_GLSL), `${n}: pastes the block`);
     assert.match(src, /elFinish\(/, `${n}: and calls the finish`);
-    assert.match(src, /vec3 col = mix\(uFogColor, elEncode\(tm\), fogFactorAt\(wp\)\);/, `${n}: the fog blended with the encoded surface`);
+    assert.match(src, /float ff = fogFactorAt\(wp\);\s*\n\s*vec3 col = mix\(uFogColor, elEncode\(tm\), ff\);/, `${n}: the fog blended with the encoded surface`);
     assert.doesNotMatch(src, /elDecode\(uFogColor\)/, `${n}: never decoded a fragment`);
     assert.doesNotMatch(src, /uFogColorLin/, `${n}: and no decoded twin is asked for`);
     assert.match(src, /if \(glow\.r \+ glow\.g \+ glow\.b > 0\.0\) col = elEncode\(elDecode\(col\) \+ glow\);/, `${n}: a lantern's glow in the fog is still ADDED in linear, over the fogged surface`);

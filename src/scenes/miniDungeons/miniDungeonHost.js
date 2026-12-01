@@ -895,6 +895,9 @@ export function createMiniDungeonsHost(deps) {
     }
   }
 
+  const _pixelCheckCache = new WeakMap();
+  const _drawTrans = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+
   function frame() {
     const built = deps.built?.();
     if (!built) return;
@@ -902,23 +905,44 @@ export function createMiniDungeonsHost(deps) {
     const playerLevel = deps.playerLevel?.() ?? 1;
     const playerGender = deps.playerGender?.() ?? 'male';
     const pPos = deps.playerPos?.();
+    const mdGen = director.gen ?? 0;
 
     // 1. Consider built wilderness and ocean pixels
     for (const p of built.values()) {
       if (!p || p.homeTown || p.hasLocation) continue;
       if (typeof deps.hasLocationAtPixel === 'function' && deps.hasLocationAtPixel(p.px, p.py)) continue;
+      const cached = _pixelCheckCache.get(p);
+      if (
+        cached &&
+        cached.gen === mdGen &&
+        !cached.wasDisabled &&
+        nowMin < cached.untilMin &&
+        !director.getSiteByPixel(p.px, p.py)
+      ) {
+        continue;
+      }
       const isOcean = Boolean(deps.isOceanPixel?.(p.px, p.py));
       const climateBase = deps.climateBaseAtPixel?.(p.px, p.py) ?? 300;
-      director.considerPixel({
+      const site = director.considerPixel({
         px: p.px,
         py: p.py,
         climateBase,
-        hasLocation: Boolean(p.homeTown || p.hasLocation || deps.hasLocationAtPixel?.(p.px, p.py)),
+        hasLocation: false,
         isOcean,
         nowMinutes: nowMin,
         playerLevel,
         playerGender,
       });
+      if (!site) {
+        const until = director.cooldowns.get(`${p.px},${p.py}`);
+        _pixelCheckCache.set(p, {
+          untilMin: until ?? (nowMin + 1440),
+          gen: mdGen,
+          wasDisabled: until == null,
+        });
+      } else {
+        _pixelCheckCache.delete(p);
+      }
     }
 
     // 2. Ensure active sites on built pixels have stands, and check distances
@@ -994,9 +1018,9 @@ export function createMiniDungeonsHost(deps) {
         st.texRemap.set('0_50', st.texRemap.get('112_0') ?? '112_0');
       }
       const tVec = deps.pixelTranslation(st.px, st.py);
-      const trans = trs(tVec[0], tVec[1], tVec[2], 0, 0, 0);
+      _drawTrans[12] = tVec[0]; _drawTrans[13] = tVec[1]; _drawTrans[14] = tVec[2];
       for (const m of st.meshes) {
-        multiply(trans, m.local, m.matrix);
+        multiply(_drawTrans, m.local, m.matrix);
         renderer.drawMesh(m.gpu, m.matrix, st.texRemap);
       }
     }

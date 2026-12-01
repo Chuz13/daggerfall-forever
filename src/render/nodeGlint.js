@@ -804,6 +804,8 @@ export class NodeGlintRenderer {
     gl.bufferData(gl.ARRAY_BUFFER, LPT_INSTANCE_FLOATS * 4, gl.DYNAMIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, null);
     this._row = new Float32Array(LPT_INSTANCE_FLOATS);
+    /** @type {number[]|null} */
+    this._viewScratch = null;
     /** @type {WeakMap<any, WebGLVertexArrayObject>} a tree door's buffers under this pass's instance (its gpu -> a VAO) */
     this._vaos = new WeakMap();
     /** @type {WebGLVertexArrayObject[]} every VAO made, freed with the pass */
@@ -908,8 +910,21 @@ export class NodeGlintRenderer {
     const gl = this.gl;
     if (!list.length || !r._proj || !r._view || !isVec3(r._camPos) || !(look.glint || look.ring)) return 0;
     const vpm = mul4(r._proj, r._view, this._vp);
-    const view = gl.getParameter(gl.VIEWPORT),
-      target = gl.getParameter(gl.FRAMEBUFFER_BINDING);
+    const hasRendererState = '_frameFbo' in r;
+    const target = hasRendererState ? (r._frameFbo ?? null) : gl.getParameter(gl.FRAMEBUFFER_BINDING);
+    let view;
+    if (hasRendererState) {
+      if (r._worldViewportPx) view = r._worldViewportPx;
+      else {
+        view = (this._viewScratch ??= [0, 0, 0, 0]);
+        view[0] = 0;
+        view[1] = 0;
+        view[2] = gl.drawingBufferWidth;
+        view[3] = gl.drawingBufferHeight;
+      }
+    } else {
+      view = gl.getParameter(gl.VIEWPORT);
+    }
     const vw = Math.max(1, view[2]),
       vh = Math.max(1, view[3]);
     const roomPx = glintPxMax(vh) + 2,
@@ -1033,7 +1048,7 @@ export class NodeGlintRenderer {
     if (!n) return 0;
     // 1. THE MASKS, a tile each
     const U = this.um;
-    const scissor = gl.isEnabled(gl.SCISSOR_TEST); // a world frame keeps none; a UI scissor would cut the atlas
+    const scissor = hasRendererState ? !!r._scissor : gl.isEnabled(gl.SCISSOR_TEST); // a world frame keeps none; a UI scissor would cut the atlas
     if (scissor) gl.disable(gl.SCISSOR_TEST);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
     gl.viewport(0, 0, GLINT_TILE * GLINT_GRID, GLINT_TILE * GLINT_GRID);

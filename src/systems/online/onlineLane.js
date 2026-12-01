@@ -243,8 +243,9 @@ export const ONLINE_FORCED_SETTINGS = Object.freeze({
  *  G2): every settings read comes through here - retro mode's, a dozen a frame - and the page test builds a
  *  URLSearchParams each time, for the one key in the table. */
 export function onlineForcedSetting(section, key, search) {
-  return Object.hasOwn(ONLINE_FORCED_SETTINGS[section] ?? {}, key) && isOnlinePage(search)
-    ? ONLINE_FORCED_SETTINGS[section][key]
+  const sec = ONLINE_FORCED_SETTINGS[section];
+  return sec != null && Object.hasOwn(sec, key) && isOnlinePage(search)
+    ? sec[key]
     : undefined;
 }
 

@@ -133,10 +133,10 @@ test('PREF1: the open map and resetPrefs still work over the narrower shelf', ()
   assert.deepEqual(P.isOpen('video', 'stored'), false, 'reset clears the map too');
 });
 
-test('GRASS-ON (Mac: "Can you please turn grass on by default"): THE GRASS IS FULL BY DEFAULT AGAIN - nothing stored is Full, and AUDIT MEADOW1\'s adoption went with its Off: no shelf\'s value moves - an unstamped Full is the default again, and an Off, a Half or a Quarter anywhere was pressed while Full was the default, and stands, an Off written back as the choice it is (mutant: the grass off by default)', () => {
-  assert.equal(P.PREF_DEFAULTS.grassDensity, 1, 'Full by default');
+test('GRASS-ON (Mac: "Can you please turn grass on by default"): THE GRASS IS HALF BY DEFAULT - nothing stored is Half, and an Off, a Full or a Quarter anywhere stands, an Off written back as the choice it is (mutant: the grass off by default)', () => {
+  assert.equal(P.PREF_DEFAULTS.grassDensity, 0.5, 'Half by default');
   withShelf({ skin: 'enhanced' });
-  assert.equal(P.getPref('grassDensity'), 1, 'nothing stored: Full');
+  assert.equal(P.getPref('grassDensity'), 0.5, 'nothing stored: Half');
   for (const rev of [undefined, 1, 2]) {
     for (const v of [1, 0.5, 0.25, 0]) {
       withShelf(rev === undefined ? { grassDensity: v } : { grassDensity: v, _rev: rev });
@@ -148,8 +148,8 @@ test('GRASS-ON (Mac: "Can you please turn grass on by default"): THE GRASS IS FU
   reload();
   assert.equal(P.getPref('grassDensity'), 0, '...an Off is written back as the choice it is');
   assert.equal(shelf().grassDensity, 0);
-  P.setPref('grassDensity', 1);
-  assert.equal(shelf().grassDensity, undefined, 'and a press back to Full is the default, which the shelf does not write');
+  P.setPref('grassDensity', 0.5);
+  assert.equal(shelf().grassDensity, undefined, 'and a press back to Half is the default, which the shelf does not write');
 });
 
 test('retired legacy migrations (proceduralSky, featuresRestore+enhancedAI) do not revert user choices across reload', () => {

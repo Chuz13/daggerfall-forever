@@ -65,11 +65,11 @@ const EYE = [0, 12, 0];
 const PROJ = mirrorProjectionX(perspective(Math.PI / 3, 16 / 9, 0.2, 6000));
 const VIEW = lookAt(EYE, [0, 12, 1], [0, 1, 0]);
 
-test('GRASS-ON (Mac: "Can you please turn grass on by default"): the grass row is Full by default again, its tiers and its style unchanged (mutant: the grass off by default)', () => {
+test('GRASS-ON (Mac: "Can you please turn grass on by default"): the grass row is Half by default, its tiers and its style unchanged (mutant: the grass off by default)', () => {
   const grass = FEATURES.find((f) => f.id === 'grass');
-  assert.deepEqual([grass.control.key, grass.control.initial, grass.control.tiers.map(([v]) => v)], ['grassDensity', 1, [1, 0.5, 0.25, 0]]);
-  assert.equal(FEATURE_PREF_DEFAULTS.grassDensity, 1);
-  assert.equal(PREF_DEFAULTS.grassDensity, 1, 'the shelf takes its default off the row (RF4)');
+  assert.deepEqual([grass.control.key, grass.control.initial, grass.control.tiers.map(([v]) => v)], ['grassDensity', 0.5, [1, 0.5, 0.25, 0]]);
+  assert.equal(FEATURE_PREF_DEFAULTS.grassDensity, 0.5);
+  assert.equal(PREF_DEFAULTS.grassDensity, 0.5, 'the shelf takes its default off the row (RF4)');
   assert.equal(FEATURE_PREF_DEFAULTS.grassStyle, 'meadow', 'the meadow is still the style a player gets');
   assert.match(grass.note, /try Half first if the game runs slow/, 'the row still says where the escape is');
 });
