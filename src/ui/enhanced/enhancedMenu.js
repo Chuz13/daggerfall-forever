@@ -3586,6 +3586,14 @@ function portRowsGame({ pause = false } = {}) {
       ['mid', t('menu.apotheosis.templeSieges.mid', 'Mid')],
       ['high', t('menu.apotheosis.templeSieges.high', 'High')],
     ]));
+  rows.push(necroChoice('apotheosisEndgameCrisis', t('menu.apotheosis.endgameCrisis.name', 'Endgame Coalition & Avatar Trial'),
+    t('menu.apotheosis.endgameCrisis.note', 'Controls the >50% Tamriel Dominion Coalition and the difficulty of God Avatar Trial encounters.'),
+    [
+      ['off', t('menu.apotheosis.endgameCrisis.off', 'Off')],
+      ['standard', t('menu.apotheosis.endgameCrisis.standard', 'Standard')],
+      ['fierce', t('menu.apotheosis.endgameCrisis.fierce', 'Fierce')],
+      ['total_war', t('menu.apotheosis.endgameCrisis.totalWar', 'Total War')],
+    ]));
   return rows;
 }
 /** REFLEXES: in-game reflex re-selection for the active character. Reads and writes playerEntity.reflexes directly. */

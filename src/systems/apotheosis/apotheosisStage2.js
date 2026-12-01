@@ -4,6 +4,7 @@
 
 import { t } from '../textManager.js';
 import { getPref } from '../uiPrefs.js';
+import { isOnlinePage } from '../online/onlineLane.js';
 import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
 import {
   GROUP_TEMPLATE_INDICES,
@@ -1240,7 +1241,8 @@ export function tickApotheosisMythicDecay(entity, nowMinutes = 0, { daysOverride
   let orderBonus = 0;
   const maxFaith = getFaithMax(apo);
   const decayMult = getApotheosisFaithDecayMultiplier();
-  const flatDecay = Math.max(0, Math.round(APOTHEOSIS_MYTHIC_DECAY_FLAT * decayMult));
+  const supremeGod = Boolean(apo.endgame?.supremeGod);
+  const flatDecay = supremeGod ? 0 : Math.max(0, Math.round(APOTHEOSIS_MYTHIC_DECAY_FLAT * decayMult));
   const cb = apo.communionBuff;
   const communionEndMin = cb && typeof cb === 'object' ? Number(cb.expiresAtMinutes) : Number.NaN;
   const communionStartMin = cb && typeof cb === 'object' ? Number(cb.startedAtMinutes) : Number.NaN;
@@ -1869,7 +1871,7 @@ export function evaluateMiracleWitnessReaction(entity, cmd, args = [], {
  * Evaluates a Scroll of Aurbis command string without executing it:
  * returns allow/forbid status, parsed command+args, exact Faith cost, and witness delta preview.
  */
-export function evaluateAurbisCommand(rawLine, entity, { witnessCount = 0 } = {}) {
+export function evaluateAurbisCommand(rawLine, entity, { witnessCount = 0, online = isOnlinePage() } = {}) {
   const parsed = parseAurbisCommandLine(rawLine);
   if (parsed.empty) {
     return { allowed: false, empty: true, cmd: '', args: [], faithCost: 0, witnessDelta: 0, alignment: 'neutral', reason: '' };
@@ -1913,7 +1915,9 @@ export function evaluateAurbisCommand(rawLine, entity, { witnessCount = 0 } = {}
       reason: t('apotheosis.aurbis.err.forbidden', '"{cmd}" alters mortal vessel laws or engine cheats and is forbidden in the Scroll of Aurbis.', { cmd: `${cmd}${sub ? ` ${sub}` : ''}` }),
     };
   }
-  if (FORBIDDEN_AURBIS_COMMANDS.has(cmd)) {
+  const isSupreme = Boolean(entity?.apotheosis?.endgame?.supremeGod);
+  const allowSupremeCheat = isSupreme && !online && (cmd === 'tgm' || cmd === 'tcl');
+  if (FORBIDDEN_AURBIS_COMMANDS.has(cmd) && !allowSupremeCheat) {
     return {
       allowed: false,
       forbidden: true,
@@ -1941,7 +1945,9 @@ export function evaluateAurbisCommand(rawLine, entity, { witnessCount = 0 } = {}
   let faithCost = null;
   let errorReason = '';
 
-  if (cmd === 'heal' || cmd === 'player_heal') {
+  if (allowSupremeCheat) {
+    faithCost = 0;
+  } else if (cmd === 'heal' || cmd === 'player_heal') {
     faithCost = 40;
   } else if (cmd === 'divine_shield' || cmd === 'aegis' || cmd === 'divine_aegis' || cmd === 'apotheosis_shield') {
     faithCost = AURBIS_DIVINE_SHIELD_COST;
@@ -2180,6 +2186,9 @@ export function evaluateAurbisCommand(rawLine, entity, { witnessCount = 0 } = {}
   const regionCostMult = Number(_cultStage2Hooks.getAurbisCostMult?.(entity, curReg) ?? 1) || 1;
   if (faithCost > 0 && regionCostMult !== 1) {
     faithCost = Math.max(1, Math.round(faithCost * regionCostMult));
+  }
+  if (isSupreme) {
+    faithCost = 0;
   }
 
   const preview = faithCost > 0

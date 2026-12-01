@@ -1469,9 +1469,10 @@ export class HeldMapWindow {
           const paintZone = () => {
             zoneDone = true;
             const wink = this._wildInk(), zone = wink ? this._zoneInk() : null;
+            const showWildOverlay = this._zoneMap || (this._zoneLaws() && this._apoMapMode === 'off');
             if (wink && this._zoneMap && zone) paintZoneMapStatic(ctx, env.view, zone, { paperW: env.paperW, paperH: env.paperH, part: 'under' });
-            if (wink) paintWildZone(ctx, env.view, wink, { paperW: env.paperW, paperH: env.paperH, far: env.band === 'far' && !this._zoneMap, fog: this._zoneMap ? 0.35 : 1 });   // the zone map's fog a breath, so the rings' tones read
-            if (zone && !this._zoneMap) paintWildRings(ctx, env.view, zone, { paperW: env.paperW, paperH: env.paperH, far: env.band === 'far' });
+            if (wink && showWildOverlay) paintWildZone(ctx, env.view, wink, { paperW: env.paperW, paperH: env.paperH, far: env.band === 'far' && !this._zoneMap, fog: this._zoneMap ? 0.35 : 1 });   // the zone map's fog a breath, so the rings' tones read
+            if (zone && !this._zoneMap && showWildOverlay) paintWildRings(ctx, env.view, zone, { paperW: env.paperW, paperH: env.paperH, far: env.band === 'far' });
             if (split.halls.length) paintInkMarks(ctx, { marks: split.halls }, env.view, { ...markOpts, paperW: env.paperW, paperH: env.paperH, cullPad: 2 + 16 / env.view.scale });   // AUDIT TESA II M4: the halls over the fog
           };
           // AUDIT TESA II M6: on the zone map a city inside the zone is named by the zone map's own names (their zoom law, its
@@ -1956,7 +1957,7 @@ export class HeldMapWindow {
   /** PVPDUNGEONS: is the pointer over the zone (the flames at its border burn while it is) */
   /** PVPDUNGEONS (the owner: "the border only burns when you hover over it on the world map not when youre already zoomed
    *  in on the zone"): the world map, the pointer on the zone. */
-  _flamesUp() { return !this._zoneMap && !this._phase?.startsWith?.('clos') && this._hoverInZone(); }
+  _flamesUp() { return !this._zoneMap && this._zoneLaws() && this._apoMapMode === 'off' && !this._phase?.startsWith?.('clos') && this._hoverInZone(); }
   _hoverInZone() {
     const h = this._hoverAt, mask = this.deps.wildMask?.() ?? null;
     if (!h || !mask || !this._view) return false;
@@ -2568,7 +2569,8 @@ export class HeldMapWindow {
     const sig = [band, inks ? 1 : 0, dpr, ...groups.map((g) => (this.filters[g.filter] ? 1 : 0)),
       this._trav.length ? 1 : 0, playersOnMaps() ? 1 : 0, ...TV_WHO_GROUPS.map((g) => (who[g] ? 1 : 0)), who.renown,
       ...WAYPOINT_KINDS.map((k) => `${wpShown[k] ? 1 : 0}:${wpAll.filter((w) => w.kind === k).length}`), this.deps.wildMask?.() ? 1 : 0, this._zoneLaws() ? 1 : 0,
-      (this._zoneLaws() && this.deps.witnessed?.open?.()) ? 1 : 0, this.filters.witnessed ? 1 : 0].join('|');   // OW-WHO: and the players' row; WAYPOINTS: and theirs; WILD1: and the open zone's; AUDIT TESA II M5: and whether its laws hold; WITNESS-MAP: and the witnessed ground's switch
+      (this._zoneLaws() && this.deps.witnessed?.open?.()) ? 1 : 0, this.filters.witnessed ? 1 : 0,
+      this._apoMapMode, this._apoMapMode !== 'off' ? (this._readApotheosisSnap()?.sig ?? '') : ''].join('|');   // OW-WHO: and the players' row; WAYPOINTS: and theirs; WILD1: and the open zone's; AUDIT TESA II M5: and whether its laws hold; WITNESS-MAP: and the witnessed ground's switch; APOTHEOSIS 4.3: Faith overlay mode & snap
     if (sig === this._keySig) return;
     this._keySig = sig;
     if (typeof box.replaceChildren === 'function') box.replaceChildren(); else box.innerHTML = '';
@@ -2768,6 +2770,7 @@ export class HeldMapWindow {
     this._apoMapMode = nextApotheosisMapMode(this._apoMapMode);
     this._staticKey = '';
     this._sheetLayersKey = '';
+    this._keySig = '';
     this._dirty = true;
     this._renderKey();
     return true;

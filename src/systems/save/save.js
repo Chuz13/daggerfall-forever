@@ -550,6 +550,9 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
       ...(entity.apotheosis.roadBlessing !== undefined
         ? { roadBlessing: entity.apotheosis.roadBlessing && typeof entity.apotheosis.roadBlessing === 'object' ? structuredClone(entity.apotheosis.roadBlessing) : null }
         : {}),
+      ...(entity.apotheosis.endgame !== undefined
+        ? { endgame: entity.apotheosis.endgame && typeof entity.apotheosis.endgame === 'object' ? structuredClone(entity.apotheosis.endgame) : null }
+        : {}),
     }
     : null;
   // S1: a STOCK spell travels as its SPELLS.STD index (the compact

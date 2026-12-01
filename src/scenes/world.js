@@ -31581,6 +31581,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     dismissCultSiegeBattle: (siteKey) => cultHost?.dismissCultSiegeBattle?.(siteKey) ?? 0,
     spawnChampionHunt: (opts) => cultHost?.spawnChampionHunt?.(opts) ?? Promise.resolve({ ok: false, message: 'Cult runtime unavailable.' }),
     judgeNearestChampion: () => cultHost?.judgeNearestChampion?.() ?? { ok: false, message: 'Cult runtime unavailable.' },
+    startAvatarTrial: (opts) => cultHost?.startAvatarTrial?.(opts) ?? Promise.resolve({ ok: false, message: 'Cult runtime unavailable.' }),
     spawnWarSkirmish: (opts) => livingSceneHostOf()?.spawnWarSkirmishNow?.(opts) ?? { ok: false, reason: 'Living scene unavailable.' },
     getCultCity: () => ({ mapId: _questLoc()?.mapTableData?.mapId ?? 0, regionIndex: _questRegionIndex(), locationName: _questLoc()?.name ?? '' }),
     hudSay: (msg) => townTalk?.say?.(msg),

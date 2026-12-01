@@ -340,6 +340,26 @@ export {
 } from './apotheosisChampionFate.js';
 
 export {
+  ENDGAME_COALITION_THRESHOLD,
+  ENDGAME_DEESCALATE_MAX,
+  ENDGAME_DEESCALATE_HYSTERESIS_DAYS,
+  ENDGAME_SUPREME_THRESHOLD,
+  ENDGAME_TRIAL_WINS_TO_BREAK,
+  AVATAR_PHASE_INVULN_MS,
+  AVATAR_SPELL_TAKEN_MULT,
+  AVATAR_HIT_CAP_BY_TIER,
+  AVATAR_BASE_HP_BY_TIER,
+  AVATAR_COUNT_BY_TIER,
+  GOD_AVATAR_TITLES,
+  getEndgameCrisisTier,
+  ensureEndgameState,
+  evaluateEndgameCrisisState,
+  buildAvatarTrialEncounter,
+  filterAvatarIncomingDamage,
+  resolveAvatarDefeated,
+} from './apotheosisEndgame.js';
+
+export {
   isAscendedGod,
   apotheosisHpOf,
   apotheosisMpOf,

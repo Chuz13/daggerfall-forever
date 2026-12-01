@@ -106,6 +106,10 @@ import {
   CHAMPION_YIELD_MS,
   CHAMPION_YIELD_REACH,
 } from '../systems/apotheosis/apotheosisChampionFate.js';
+import {
+  filterAvatarIncomingDamage,
+  resolveAvatarDefeated,
+} from '../systems/apotheosis/apotheosisEndgame.js';
 import { corpseName, mobileEntityName, liveEntityName } from '../systems/worldTooltips.js'; import { questFoeSubs } from '../systems/quest/questFoeLine.js';   // QUEST-FOE-LINE: a quest's foe says whose it is; WORLD-HOVER: "<who> (dead)", the mod's own word (.cs:526); H2: and a LIVE one's, when it is not hostile (.cs:304-312)
 import { enemyDisplayName } from '../characters/enemy/enemyBasics.js';   // the port's own name, the index law in one place (a LIVE one's fallback)
 import { bloodCentre } from './hitEffects.js';   // AUDIT 24 (wave 39): EnemyBlood.ShowBloodSplash
@@ -1115,7 +1119,26 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     // through it alike; a kill is no blow (PSCALE1 DOORS-1)
     // BOSS-TRAITS: and every blow on a foe of mine with traits - its curb, its ward, its wrath's clock - here, where its health is
     damage = bossTakeAt(f.entity, damage, _whole || bypassShield, bossClockS(), say, () => foeTitle(f.entity, enemyDisplayName(f.mobileType)) ?? '', { blow: fromPlayer || striker != null || kind !== 'melee', mine: fromPlayer });   // AUDIT WORLD-EVENTS L2-5: a blow alone (a fall is none), on the traits' clock, a player's starting the wrath's; L2-10: a SetHealth(0) a kill
-    const warded = !_whole && damage > 0 && f.circleWard?.() ? Math.max(1, Math.round(damage * STAR_CIRCLE_SHARE)) : damage;
+    // APOTHEOSIS 4.4: Anti-oneshot cap, spell ward & 3-phase invulnerability for God Avatars
+    if (f.entity?.apotheosisAvatar && !bypassShield) {
+      const avRes = filterAvatarIncomingDamage(f.entity, damage, { kind, whole: _whole, nowMs: Date.now() });
+      if (avRes.blocked) {
+        const nowMsg = Date.now();
+        if (!f._avatarWardMsgAt || nowMsg - f._avatarWardMsgAt > 1200) {
+          f._avatarWardMsgAt = nowMsg;
+          say?.(`${f.entity.apotheosisAvatar.name}: Divine Aegis deflects your blow!`);
+        }
+        return;
+      }
+      damage = avRes.damage;
+      if (avRes.phaseTriggered) {
+        shake?.(1.8);
+        audio?.play3d?.(SOUND.Thunder, [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]], 1, { maxDistance: 28 });
+        say?.(`${f.entity.apotheosisAvatar.name} enters Phase ${avRes.phaseTriggered} — Divine Aegis!`);
+        try { f._onAvatarPhaseShift?.(f, avRes.phaseTriggered); } catch { /* ignore */ }
+      }
+    }
+    const warded = (!_whole || f.entity?.apotheosisAvatar) && damage > 0 && f.circleWard?.() ? Math.max(1, Math.round(damage * STAR_CIRCLE_SHARE)) : damage;
     const healthDamage = bypassShield ? warded : damageShieldPool(f.entity, warded);
     // AUDIT PSCALE1 (Mac: "Whoever fights it"): every player's blow names a fighter - mine, and a peer's through
     // applyHit - here where the owner hears them all
@@ -1159,6 +1182,27 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       if (fates && revenantMayYield(f)) { if (!ownersWholeKill(_whole, { fromPlayer, peer }) && revenantWillHolds(f)) tearAway(f); else yieldFoe(f); return; }
       // APOTHEOSIS 4.2: defeated Hostile Champion kneels for 3-choice Judgment (Execute / Spare / Convert)
       if (f.entity?.apotheosisEnemyChampion && !f.yielded && !f.executing && !f.sparing) { yieldApotheosisChampion(f); return; }
+      // APOTHEOSIS 4.4: God Avatar defeated -> award Faith/Influence & drop identified Legendary Trophy + offline relics
+      if (f.entity?.apotheosisAvatar && !f._avatarResolved) {
+        f._avatarResolved = true;
+        const nowMin = typeof currentMinute === 'function' ? Number(currentMinute()) || 0 : (Number(currentMinute) || 0);
+        const reg = typeof regionIndex === 'function' ? regionIndex() : -1;
+        const avRes = resolveAvatarDefeated(playerEntity, f.entity.apotheosisAvatar, {
+          nowMinutes: nowMin,
+          regionIndex: Number.isInteger(reg) && reg >= 0 ? reg : (playerEntity?.currentRegionIndex ?? 17),
+          isOnline: isOnlinePage() || _net != null,
+          rolls,
+        });
+        if (avRes?.drops?.length) {
+          const feet = collider ? floorLanding(collider, [f.ai.feet[0], f.ai.feet[1] + 0.1, f.ai.feet[2]]) : [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]];
+          if (typeof dropLoot === 'function') {
+            try { dropLoot(avRes.drops, feet); playRareDrop?.(audio, feet, avRes.drops); } catch { /* ignore */ }
+          } else {
+            f.entity.items = [...(Array.isArray(f.entity.items) ? f.entity.items : []), ...avRes.drops];
+          }
+        }
+        if (avRes?.message) say?.(avRes.message);
+      }
       // X5: the SOUL TRAP intercept, where EnemyEntity.SetHealth's
       // override sits (:157-177) - before the death, every source alike.
       // AUDIT WORLD6b B2 (AUDIT WORLD2 B9's law, the dungeon's): a PEER's killing blow fills no Star of mine, tethers
