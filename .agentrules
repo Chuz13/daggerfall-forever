@@ -101,6 +101,19 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
 17. **REUSE EXISTING ENGINE CODE & LIVE WIRING (Переиспользование кода и живая интеграция)**:
     - When developing new gameplay mechanics and features, always use existing engine logic, methods, and math first. If genuinely new logic or systems are required, explicitly specify this to the user.
     - When implementing gameplay systems, always ensure new functions are actually wired up and called at runtime so the player can interact with the new systems (no dead/unwired code).
+18. **HYPOTHESIS ≠ FACT (Сначала подтверди причину по коду)**:
+    - When a bug or performance cause is stated as a hypothesis or suspicion (even by "13"), verify it against the actual code before editing. If the real root cause differs, report the finding and propose fixing the real cause instead of blindly patching the assumed symptom.
+19. **STOP ON UNRELATED TEST FAILURE (Стоп при падении чужого теста)**:
+    - If any test outside the scope of the current task fails, **STOP immediately** and report it to "13" (in plan/execute mode, the executor hands back to the planner). Never modify an unrelated test or silently "fix" unrelated code in passing — it may guard an intentional decision or expose a real regression.
+20. **VERDICT LINE FOR EVERY CHECK (Строка вердикта для каждой проверки)**:
+    - Whenever reporting verification results (`lint`, `types`, `node --test`, `gates`, `build`, probes), always quote the verbatim final verdict line (e.g., `pass / fail / skipped` counts and build status) instead of paraphrasing as "passed".
+21. **PLAYER-FIRST REPORTING (Отчёт простым языком для 13)**:
+    - Lead every completion report with 2–4 concise plain-language bullets stating **what changed in the game for the player** and the **verification verdict**. Keep file paths and code-level details brief below or on request.
+22. **VISUAL BEFORE/AFTER VERIFICATION (Скриншоты «до/после» для визуальных правок)**:
+    - For changes affecting rendering, shaders, 3D meshes, lighting, or noticeable UI layout, capture fixed-view `before` and `after` screenshots (via `tools/screenshot.mjs`, `tools/lib/liveE2e.mjs`, or the relevant probe with `ARENA2_PATH`), inspect both images via `read_file` (with final visual review by the planning model), and present them to "13" on significant visual changes. Skip only for purely textual/trivial tweaks or non-visual logic, and note if skipped.
+23. **SESSION STATUS & IDEAS DISCIPLINE (`STATUS.md` и `IDEAS.md`)**:
+    - Read root `STATUS.md` at the start of a new session to restore current context. Update `STATUS.md` only when finishing a task or commit, removing stale items and strictly keeping at most the **10 most recent entries (FIFO — drop the oldest when adding a new one)** so the file stays compact.
+    - Record useful new ideas, optimizations, or follow-up improvements noticed during work into root `IDEAS.md` instead of building them unasked. Never implement items from `IDEAS.md` without explicit approval from "13"; remove items once implemented or declined.
    
 # Repository Integrity & Destructive Command Restrictions
 1. FORBIDDEN GIT COMMANDS: Never execute destructive git operations:
@@ -141,6 +154,12 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
 24. **Daggerfall Character & Combat Math**: Authentic skill progression, attribute calculations, armor penetration, hit checks, and fatigue depletion are centralized in `src/characters/` and `src/combat/`.
 25. **Automated Probe Harness (Playwright)**: Standalone test pages (`cards.html`, `chargen.html`, `enhanced.html`, `delve.html`) pair with headless probes in `tools/*Probe.mjs` for visual regression and gameplay subsystem auditing. Live-world E2E probes reuse `tools/lib/liveE2e.mjs` (requiring `ARENA2_PATH=D:\Games\DFO\DaggerfallGameFiles\arena2` in the shell environment; e.g. `tools/saveVitalsProbe.mjs` / `npm run savevitals`) to drive real browser clicks against `/play/?world`.
 26. **Fork Auto-Updater**: `app/lib/autoUpdate.cjs` and `app/lib/updateCheck.cjs` connect directly to GitHub releases for `Chuz13/daggerfall-forever`, supporting background downloads and safe self-swapping on restart.
+
+---
+
+# Rule Precedence & Maintenance (Приоритет правил и актуальность)
+- **Owner Wins**: If anything in this file contradicts what the owner ("13") instructs right now, the owner's instruction wins.
+- **Keep Rules Current**: Whenever a project rule or workflow convention changes, update `.agentrules` cleanly (handled by the planning model) instead of letting rules go stale or accumulate duplicates.
 
 ---
 
