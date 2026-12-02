@@ -346,6 +346,30 @@ function stagger(ai, s, ent, weight, now) {
   if (ent) ent.staggerUntil = s.until; // ...and what every blow at it reads (the fold below)
   return 'stagger';
 }
+/**
+ * ACTIVE-BLOCK (Stage 3): force a direct stagger on `ai`/`ent` from a timed Parry or Shove.
+ * Works both with Enhanced AI on and off (`enemyMotor.js` reads `staggerUntil` directly, and `registerBlowTakenMod('tell-stagger')` applies +25% damage).
+ */
+export function forceStaggerFoe(ai, ent = null, durationS = 1.15) {
+  if (!ai || ent?.staffBoss || ent?.apotheosisAvatar) return false;
+  const now = clock();
+  const dur = Math.max(0.25, Number(durationS) || 1.15);
+  const until = now + dur;
+  breakWindup(ai);
+  ai._tacStrike = false;
+  ai._tacShoot = false;
+  ai.moving = false;
+  const s = ai._tac;
+  if (s) {
+    s.state = 'staggered';
+    s.until = until;
+    s.staggerReady = until + TELL.STAGGER_IMMUNE;
+    handOn(ai, s, now);
+  }
+  ai.staggerUntil = Math.max(Number(ai.staggerUntil) || 0, until);
+  if (ent) ent.staggerUntil = Math.max(Number(ent.staggerUntil) || 0, until);
+  return true;
+}
 /** The glint on a foe's body this frame - `[r, g, b, strength]` in its blow's colour, or null: no wind-up, or a
  *  feint (a feint never glints - the glint is the honest tell). `reduced` the viewer's reduced motion. */
 export function foeGlint(ai, now = clock(), reduced = false) {

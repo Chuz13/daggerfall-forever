@@ -11540,3 +11540,9 @@ living.nemesis.yieldBroke,"{name} se burla de tu bolsa vacía: ""¡No puedes pag
 "features.combatHitstop.off","No"
 "features.combatHitstop.hitstop","Solo hitstop"
 "features.combatHitstop.full","Completo"
+features.activeBlock.title,Bloqueo y parada activos
+features.activeBlock.note,"Mantén para bloquear con Fatiga, pulsa justo antes del impacto para parar y aturdir, o ataca mientras bloqueas para empujar."
+features.modernMouseCombat.title,Combate moderno con ratón
+features.modernMouseCombat.note,"Clic izquierdo ataca (y lanza hechizos preparados), clic derecho bloquea y para, E interactúa. No mantiene los controles clásicos."
+input.action.blockParry,"Bloquear / Parar (mantener para bloquear, pulsar para parar)"
+combat.guardBroken,¡Guardia rota!

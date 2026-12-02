@@ -223,6 +223,8 @@ export const ACTIONS = Object.freeze([
   'HoldFreeMouse',
   // UNDEAD-COMMANDS: Necromancy minion tactical orders and nexus dialog
   'UndeadNexus', 'UndeadFollow', 'UndeadGuard', 'UndeadAttack', 'UndeadFeignDeath', 'UndeadRecall', 'UndeadDismiss', 'UndeadDetonate',
+  // ACTIVE-BLOCK: hold to block, tap to parry; unbound in DEFAULT_BINDINGS (MMB/RMB fallback in ui/input.js)
+  'BlockParry',
 ]);
 
 /** AUDIT SOC D3: THE PORT'S OWN ROWS, NAMED SO THE CLASSIC WINDOWS CAN YIELD THEM.
@@ -241,7 +243,7 @@ export const PORT_ACTIONS = Object.freeze(['SocialInteract', 'QuickUse1', 'Quick
   'BoatDisembark', 'BoatToggleLight', 'BoatToggleSail', 'BoatTrimRight', 'BoatTrimLeft', 'BoatTrimModifier',
   'BoatTimeScaleUp', 'BoatTimeScaleDown', 'BoatTimeScaleReset', 'TravelView', 'WalkMode', 'TogglePerspective', 'ActChoice', 'BoatSailUp', 'BoatSailDown', 'Professions',
   'LegacyFamily', 'ModeWheel', 'WeaponTechnique', 'Spyglass', 'SaddlePanel', 'ShipHold', 'ShotCycle', 'PartyPing', 'Decorate', 'SignatureTechnique', 'PvpFlag', 'HoldFreeMouse',
-  'UndeadNexus', 'UndeadFollow', 'UndeadGuard', 'UndeadAttack', 'UndeadFeignDeath', 'UndeadRecall', 'UndeadDismiss', 'UndeadDetonate']);   // HOLD-FREE-MOUSE   // PARTY-PING: the party's ping   // the decorator, unbound   // SHOT-KINDS: the guns' load   // CARGO-ANYWHERE: the ship's hold   // SPYGLASS: the captain's glass   // TECH1: the weapon's technique   // LEGACY1: Project Legacy's family tree; MODE-WHEEL: the mode wheel   // KB1; TV1; PADWALK; VIEW-TOGGLE; PROF1   // QUICK-LOOT B4: the plaque's two, drawn in the enhanced pane under their own heading - the classic windows cannot draw them at all
+  'UndeadNexus', 'UndeadFollow', 'UndeadGuard', 'UndeadAttack', 'UndeadFeignDeath', 'UndeadRecall', 'UndeadDismiss', 'UndeadDetonate', 'BlockParry']);   // HOLD-FREE-MOUSE   // PARTY-PING: the party's ping   // the decorator, unbound   // SHOT-KINDS: the guns' load   // CARGO-ANYWHERE: the ship's hold   // SPYGLASS: the captain's glass   // TECH1: the weapon's technique   // LEGACY1: Project Legacy's family tree; MODE-WHEEL: the mode wheel   // KB1; TV1; PADWALK; VIEW-TOGGLE; PROF1   // QUICK-LOOT B4: the plaque's two, drawn in the enhanced pane under their own heading - the classic windows cannot draw them at all
 
 const ACTION_SET = new Set(ACTIONS);
 
@@ -571,7 +573,7 @@ export const ACTION_GROUPS = Object.freeze([
     ['Sneak', 'Sneak (held, no crouch)'], ['WalkMode', 'Walk mode on / off'], ['FloatUp', 'Float up (levitate, swim)'], ['FloatDown', 'Float down (levitate, swim)'],
   ]),
   g('Combat', [
-    ['ReadyWeapon', 'Ready or sheathe weapon'], ['SwingWeapon', 'Swing weapon'], ['SwitchHand', 'Switch hand'],
+    ['ReadyWeapon', 'Ready or sheathe weapon'], ['SwingWeapon', 'Swing weapon'], ['BlockParry', t('input.action.blockParry', 'Block / Parry (hold to block, tap to parry)')], ['SwitchHand', 'Switch hand'],
     ['WeaponTechnique', 'Weapon technique (hold to aim)'],   // TECH1
     ['SignatureTechnique', 'Martial technique (hold to aim)'],   // TECH-KEY2: the held path's signature
     ['ShotCycle', 'Shot (aboard)'],   // SHOT-KINDS: the guns' load at a helm, stepped on

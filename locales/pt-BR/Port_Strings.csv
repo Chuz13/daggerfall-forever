@@ -11540,3 +11540,9 @@ living.nemesis.yieldBroke,"{name} zomba da sua bolsa vazia: ""Não pode pagar ne
 "features.combatHitstop.off","Desligado"
 "features.combatHitstop.hitstop","Só hitstop"
 "features.combatHitstop.full","Completo"
+features.activeBlock.title,Bloqueio e aparo ativos
+features.activeBlock.note,"Segure para bloquear com Fadiga, toque antes do golpe para aparar e atordoar, ou ataque bloqueando para empurrar."
+features.modernMouseCombat.title,Combate moderno com mouse
+features.modernMouseCombat.note,"Botão esquerdo ataca (e lança magias prontas), direito bloqueia e apara, E interage. Desligado mantém o controle clássico."
+input.action.blockParry,"Bloquear / Aparar (segurar: bloqueio, tocar: aparo)"
+combat.guardBroken,Guarda quebrada!

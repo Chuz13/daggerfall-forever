@@ -11540,3 +11540,9 @@ living.nemesis.yieldBroke,"{name} глузує з вашого порожньо�
 "features.combatHitstop.off","Вимк"
 "features.combatHitstop.hitstop","Лише хітстоп"
 "features.combatHitstop.full","Повний"
+features.activeBlock.title,Активний блок і парирування
+features.activeBlock.note,"Утримуйте для блоку коштом витривалості, натисніть перед ударом для парирування з приголомшенням, або атакуйте в блоці для поштовху."
+features.modernMouseCombat.title,Сучасне керування мишею в бою
+features.modernMouseCombat.note,"ЛКМ — удар (і каст готового закляття), ПКМ — блок і парирування, E — взаємодія. Вимк. залишає класичне керування Daggerfall."
+input.action.blockParry,"Блок / парирування (утрим. — блок, натиск — парирування)"
+combat.guardBroken,Блок пробито!

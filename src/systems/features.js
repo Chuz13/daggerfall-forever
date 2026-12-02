@@ -1001,6 +1001,34 @@ export const FEATURES = Object.freeze([
       ]),
     }),
   }),
+  Object.freeze({
+    id: 'active-block',
+    group: 'combat',
+    get title() { return t('features.activeBlock.title', 'Active block & parry'); },
+    get note() { return t('features.activeBlock.note', 'Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced', 'classic']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'activeBlock',
+      initial: true,
+      online: 'player',
+    }),
+  }),
+  Object.freeze({
+    id: 'modern-mouse-combat',
+    group: 'combat',
+    get title() { return t('features.modernMouseCombat.title', 'Modern mouse combat'); },
+    get note() { return t('features.modernMouseCombat.note', 'Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic Daggerfall mouse controls.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced', 'classic']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'modernMouseCombat',
+      initial: false,
+      online: 'player',
+    }),
+  }),
   // WEAPON-GLOW1 (2026-10-16, Mac: "designed our own sort of animated outline for each element ... the same, more
   // detailed design for the morrowind weapons"): WHAT A WEAPON'S ELEMENT LOOKS LIKE IN THE HAND - systems/weaponGlow.js
   // the law, render/weaponGlowGlsl.js the drawing, bible/05-Combat/Weapon-Glow.md the page. A look, read every frame

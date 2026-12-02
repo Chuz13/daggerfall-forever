@@ -111,6 +111,8 @@ import { bloodCentre } from './hitEffects.js';   // AUDIT 24 (wave 39): EnemyBlo
 import { bloodHit, LETHAL_HIT } from '../combat/blood/bloodDecals.js';   // BLOOD1b: the blow, in the shape the mark's ladder reads
 import { bloodAtlas } from '../combat/blood/bloodArt.js';
 import { onPlayerMeleeSwing, onPlayerDamagedFrom, onFoeBackstabSwing, takePlayerHitMeta } from '../combat/combatFeel.js';
+import { resolveIncomingBlock, performShove } from '../combat/activeBlock.js';
+import { EQUIP_SLOTS } from '../systems/equip.js';
 import { mwViewThirdPerson } from '../player/mwView.js';
 import { EnemySoundSource, acuteHearingMultiplier, WatchVoice, ATTRACT_RADIUS, OCCLUDED_VOLUME_SCALE } from '../characters/enemy/enemySounds.js';   // AUDIT 24 (wave 41): EnemySounds.cs, one home; HALT-ONE: the watch's one voice
 import { placeFoeEnv, entityOccupancy } from './quest/questFoeHost.js';   // D9: FoeSpawner.PlaceFoeFreely's env, over THIS pool's collider
@@ -1440,15 +1442,42 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
           // is ShowPlayerDamage.Flash's trigger. An enemy's BLOW
           // flashes the screen; the poison it carries does not.
           const hp0 = playerEntity.health;   // AUDIT TELL L8: what the blow did is what reached health
-          if (dmg > 0) {
-            onPlayerHurt?.(dmg, wpn, { guardLevel: g.entity.level });
-            flashPlayerDamage(dmg);
-            onPlayerDamagedFrom({ attackerPos: g.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: dmg, maxHealth: playerEntity.maxHealth });
+          const blk = resolveIncomingBlock({
+            damage: dmg,
+            attackerPos: g.ai.feet,
+            playerPos: playerFeet,
+            playerYaw: viewYaw(),
+            foeAi: g.ai,
+            foeEntity: g.entity,
+            playerEntity,
+            weapon: playerEntity.equip?.slots?.[EQUIP_SLOTS.RightHand] ?? null,
+            shield: playerEntity.equip?.slots?.[EQUIP_SLOTS.LeftHand] ?? null,
+            audio,
+            spawnMeleeFx: fx ? (r, at, o) => fx(r, at, o) : null,
+            hitPos: gmid,
+            say,
+            shake,
+          });
+          const finalDmg = blk.damage;
+          if (blk.outcome === 'parry') {
+            // Timed parry: 0 damage, watchman staggered
+          } else if (blk.outcome === 'block') {
+            if (finalDmg > 0) {
+              onPlayerHurt?.(finalDmg, wpn, { guardLevel: g.entity.level });
+              flashPlayerDamage(finalDmg);
+              onPlayerDamagedFrom({ attackerPos: g.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: finalDmg, maxHealth: playerEntity.maxHealth });
+            }
+          } else {
+            if (finalDmg > 0) {
+              onPlayerHurt?.(finalDmg, wpn, { guardLevel: g.entity.level });
+              flashPlayerDamage(finalDmg);
+              onPlayerDamagedFrom({ attackerPos: g.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: finalDmg, maxHealth: playerEntity.maxHealth });
+            }
+            // C2-slice (combat-9): a connected attack that LOST the
+            // roll rings the miss sound (ApplyDamageToPlayer's else)
+            else audio?.play3d?.(enemyMissSound(wpn), gmid, 1, { maxDistance: 16 });
+            landBlowEffect(g, hp0 - playerEntity.health, playerFeet);   // TELL6e: what a telegraphed blow's landing does (its word spent, landed or not); AUDIT TELL L8: after the court's word - a blow it took, or a shield, does nothing more
           }
-          // C2-slice (combat-9): a connected attack that LOST the
-          // roll rings the miss sound (ApplyDamageToPlayer's else)
-          else audio?.play3d?.(enemyMissSound(wpn), gmid, 1, { maxDistance: 16 });
-          landBlowEffect(g, hp0 - playerEntity.health, playerFeet);   // TELL6e: what a telegraphed blow's landing does (its word spent, landed or not); AUDIT TELL L8: after the court's word - a blow it took, or a shield, does nothing more
         } else {
           // C2-slice (combat-9): the out-of-reach whiff rings too
           audio?.play3d?.(enemyMissSound(wpn), gmid, 1, { maxDistance: 16 });
@@ -2022,7 +2051,15 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
     g.corpseDisabled = true;
     g.corpseDestroyed = true;
   }
-  return { guards, spawnCityGuards, makeNpcGuardsIntoEnemies, anyWatchStanding, frighten, guardSeesPlayer, guardSpotsPlayerNear, anyoneSeesPlayer, update, offsetAll, groundMoved, collectPixel, clearLive, resolvePlayerHit, resolveCivilianHit, drawBodies, drawVeiledBodies, playerSpares, playerSparesPerson, activeCount, summonDefenders, standDefender, dismissDefenders, defenderCount, lootTargets, hoverName, hoverContents, liveTargets, liveHoverName, takeLoot, pileBody: (key) => pileBody(corpseEntryFor(guards, key, 'guardCorpse', corpseLens)), physicalCorpses: () => physicalCorpseSources(guards, 'guardCorpse', corpseLens), snapshotWorld, restoreWorld, removeGuard, removeCorpse, handleAttackFromPlayer,   // LOOT-STACK: a body as the loot window's tab; PI1: physicalCorpses, the bodies whose items stand round them (scenes/physicalItemsLayer.js)
+  const shoveFoes = (playerPos, playerYaw) => performShove({
+    playerPos,
+    playerYaw,
+    foes: guards,
+    audio,
+    spawnMeleeFx: fx ? (r, at, o) => fx(r, at, o) : null,
+  });
+
+  return { guards, spawnCityGuards, makeNpcGuardsIntoEnemies, anyWatchStanding, frighten, guardSeesPlayer, guardSpotsPlayerNear, anyoneSeesPlayer, shoveFoes, update, offsetAll, groundMoved, collectPixel, clearLive, resolvePlayerHit, resolveCivilianHit, drawBodies, drawVeiledBodies, playerSpares, playerSparesPerson, activeCount, summonDefenders, standDefender, dismissDefenders, defenderCount, lootTargets, hoverName, hoverContents, liveTargets, liveHoverName, takeLoot, pileBody: (key) => pileBody(corpseEntryFor(guards, key, 'guardCorpse', corpseLens)), physicalCorpses: () => physicalCorpseSources(guards, 'guardCorpse', corpseLens), snapshotWorld, restoreWorld, removeGuard, removeCorpse, handleAttackFromPlayer,   // LOOT-STACK: a body as the loot window's tab; PI1: physicalCorpses, the bodies whose items stand round them (scenes/physicalItemsLayer.js)
     /** RR2: PlayerEntity.SpawnCityGuard(position, direction) (PlayerEntity.cs:678-694) for a caller
      *  outside the watch's own call - the ONE watchman minted where a walker stood, facing their
      *  way, hostile to the player. Resolves to the guard record (or null when the world moved on). */

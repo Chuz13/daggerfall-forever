@@ -11540,3 +11540,9 @@ living.nemesis.yieldBroke,"{name} deride la tua borsa vuota: ""Non puoi permette
 "features.combatHitstop.off","No"
 "features.combatHitstop.hitstop","Solo hitstop"
 "features.combatHitstop.full","Completo"
+features.activeBlock.title,Blocco e parata attivi
+features.activeBlock.note,"Tieni premuto per parare con la Fatica, premi poco prima del colpo per deviare e stordire, o attacca in guardia per spingere."
+features.modernMouseCombat.title,Combattimento moderno col mouse
+features.modernMouseCombat.note,"Clic sinistro attacca (e lancia incantesimi pronti), clic destro blocca e para, E interagisce. Off mantiene i controlli classici."
+input.action.blockParry,"Blocca / Para (tieni per bloccare, tocca per parare)"
+combat.guardBroken,Guardia spezzata!

@@ -233,6 +233,8 @@ export const CATEGORIES = Object.freeze([
       'Enhancements/EnemyInfighting',
     ]),
     sec('rules', 'Rules & armour', [
+      'feat:active-block',
+      'feat:modern-mouse-combat',
       'feat:mod-pcaao',
       'MeleeAttacks/MeleeAttackFriendlyProtection',
       'feat:aoe-self-friendly-fire',

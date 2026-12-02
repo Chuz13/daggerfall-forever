@@ -122,6 +122,8 @@ import { EnemySoundSource, acuteHearingMultiplier } from '../characters/enemy/en
 import { flashPlayerDamage } from '../ui/damageFlash.js';   // AUDIT 24 (wave 39): ShowPlayerDamage   // AUDIT 24 (wave 38): EnemyDeath's one home
 import { bloodAtlas } from '../combat/blood/bloodArt.js';
 import { onPlayerMeleeSwing, onPlayerDamagedFrom, onFoeBackstabSwing, takePlayerHitMeta } from '../combat/combatFeel.js';
+import { resolveIncomingBlock, performShove } from '../combat/activeBlock.js';
+import { EQUIP_SLOTS } from '../systems/equip.js';
 import { mwViewThirdPerson } from '../player/mwView.js';
 import { puppetLead } from './puppetLead.js';   // DESYNC-ZERO: a moving puppet leads its last word
 import { appliedOwnerTm } from '../net/ownerClock.js';   // OWNER-CLOCK: and by its owner's clock, where the frame says it
@@ -1479,16 +1481,43 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       // flashes the screen; the poison it carries does not.
       // PSCALE1: `dmg` is the blow already weighed for the party beside me (partyHit, where it is declared above).
       const hp0 = playerEntity.health;   // AUDIT TELL L8: what the blow did is what reached health
-      if (dmg > 0) {
-        onPlayerHurt?.(dmg, wpn);
-        flashPlayerDamage(dmg);
-        onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: dmg, maxHealth: playerEntity.maxHealth });
+      const blk = resolveIncomingBlock({
+        damage: dmg,
+        attackerPos: f.ai.feet,
+        playerPos: playerFeet,
+        playerYaw: viewYaw(),
+        foeAi: f.ai,
+        foeEntity: f.entity,
+        playerEntity,
+        weapon: playerEntity.equip?.slots?.[EQUIP_SLOTS.RightHand] ?? null,
+        shield: playerEntity.equip?.slots?.[EQUIP_SLOTS.LeftHand] ?? null,
+        audio,
+        spawnMeleeFx: fx ? (r, at, o) => fx(r, at, o) : null,
+        hitPos: mid,
+        say,
+        shake,
+      });
+      const finalDmg = blk.damage;
+      if (blk.outcome === 'parry') {
+        // Timed parry: 0 damage, foe staggered
+      } else if (blk.outcome === 'block') {
+        if (finalDmg > 0) {
+          onPlayerHurt?.(finalDmg, wpn);
+          flashPlayerDamage(finalDmg);
+          onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: finalDmg, maxHealth: playerEntity.maxHealth });
+        }
+      } else {
+        if (finalDmg > 0) {
+          onPlayerHurt?.(finalDmg, wpn);
+          flashPlayerDamage(finalDmg);
+          onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: finalDmg, maxHealth: playerEntity.maxHealth });
+        }
+        // C2-slice (combat-9): a connected attack that LOST the
+        // roll rings the miss sound (ApplyDamageToPlayer's else)
+        // AUDIT FINAL F10: and a blow the party's weighing took to nothing is the door's word on it all the same
+        else { playerBlowCameToNothing(playerEntity); audio?.play3d?.(enemyMissSound(wpn), mid, 1, { maxDistance: 16 }); }
+        landBlowEffect(f, hp0 - playerEntity.health, playerFeet);   // TELL6e: what a telegraphed blow's landing does (its word spent, landed or not); AUDIT TELL L8: one withheld or absorbed does nothing more
       }
-      // C2-slice (combat-9): a connected attack that LOST the
-      // roll rings the miss sound (ApplyDamageToPlayer's else)
-      // AUDIT FINAL F10: and a blow the party's weighing took to nothing is the door's word on it all the same
-      else { playerBlowCameToNothing(playerEntity); audio?.play3d?.(enemyMissSound(wpn), mid, 1, { maxDistance: 16 }); }
-      landBlowEffect(f, hp0 - playerEntity.health, playerFeet);   // TELL6e: what a telegraphed blow's landing does (its word spent, landed or not); AUDIT TELL L8: one withheld or absorbed does nothing more
       if (f._isSparring) {
         const pThreshold = Math.max(1, Math.floor((playerEntity.maxHealth || 100) * 0.15));
         if (playerEntity.health <= pThreshold) {
@@ -3858,7 +3887,15 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
   /** DROPS-AUDIT CAMP-CAP: the encounter slots still free, the spawns in flight counted. */
   const encounterRoom = () => encounterCap() - activeCount() - spawning.filter((s) => s.capped).length;
 
-  return { foes, spawnFoe, damageFoe, encounterRoom, newCampId, noticedPlayer, partyHit, healFoe, pendingFeet: () => spawning.map((p) => p.feet), handleAttackFromPlayer, attackFromPlayer, update, resolvePlayerHit, poisonFoe, batches, drawBodies, drawVeiledBodies, offsetAll, activeCount, lootTargets, hoverName, hoverContents, liveTargets, liveHoverName, takeLoot, groundMoved, pileBody: (key) => { const e = corpseEntryFor(foes, key, 'foeCorpse', corpseLens); return e?.puppet ? body.pileBody(e) : pileBody(e); }, physicalCorpses: () => physicalCorpseSources(foes, 'foeCorpse', corpseLens), corpseAt: corpseLens.feetOf, corpseKeyOf: (f) => (corpseLens.isCorpse(f) && !f.corpseDisabled ? `foeCorpse:${idOf(f)}` : null), snapshotWorld, restoreWorld, destroy,   // LOOT-STACK: a body as the loot window's tab; PI1: physicalCorpses, the bodies whose items stand round them (scenes/physicalItemsLayer.js); PROF7: where a body lies, the lens's one home (Hunting's bodies); AUDIT 32 H8: its loot's key while it may be searched
+  const shoveFoes = (playerPos, playerYaw) => performShove({
+    playerPos,
+    playerYaw,
+    foes,
+    audio,
+    spawnMeleeFx: fx ? (r, at, o) => fx(r, at, o) : null,
+  });
+
+  return { foes, spawnFoe, damageFoe, encounterRoom, newCampId, noticedPlayer, partyHit, healFoe, shoveFoes, pendingFeet: () => spawning.map((p) => p.feet), handleAttackFromPlayer, attackFromPlayer, update, resolvePlayerHit, poisonFoe, batches, drawBodies, drawVeiledBodies, offsetAll, activeCount, lootTargets, hoverName, hoverContents, liveTargets, liveHoverName, takeLoot, groundMoved, pileBody: (key) => { const e = corpseEntryFor(foes, key, 'foeCorpse', corpseLens); return e?.puppet ? body.pileBody(e) : pileBody(e); }, physicalCorpses: () => physicalCorpseSources(foes, 'foeCorpse', corpseLens), corpseAt: corpseLens.feetOf, corpseKeyOf: (f) => (corpseLens.isCorpse(f) && !f.corpseDisabled ? `foeCorpse:${idOf(f)}` : null), snapshotWorld, restoreWorld, destroy,   // LOOT-STACK: a body as the loot window's tab; PI1: physicalCorpses, the bodies whose items stand round them (scenes/physicalItemsLayer.js); PROF7: where a body lies, the lens's one home (Hunting's bodies); AUDIT 32 H8: its loot's key while it may be searched
     /** AUDIT 39: CleanupUntrackedObjects' enemy half (StreamingWorld.cs
      *  :1624-1635), which a teleport reaches too through
      *  ClearStreamingWorld -> CollectLooseObjects(true) (:993-998) -

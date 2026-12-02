@@ -11540,3 +11540,9 @@ living.nemesis.yieldBroke,"{name} grinst über Euren leeren Beutel: ""Ihr könnt
 "features.combatHitstop.off","Aus"
 "features.combatHitstop.hitstop","Nur Hitstop"
 "features.combatHitstop.full","Voll"
+features.activeBlock.title,Aktives Blocken & Parieren
+features.activeBlock.note,"Halten zum Blocken mit Ausdauer, kurz vor dem Treffer tippen zum Parieren und Taumeln, oder beim Blocken angreifen zum Stoßen."
+features.modernMouseCombat.title,Moderne Maus-Kampfsteuerung
+features.modernMouseCombat.note,"Linksklick schlägt (und wirkt bereite Zauber), Rechtsklick blockt & pariert, E interagiert. Aus behält klassische Daggerfall-Steuerung."
+input.action.blockParry,"Blocken / Parieren (halten zum Blocken, tippen zum Parieren)"
+combat.guardBroken,Deckung durchbrochen!

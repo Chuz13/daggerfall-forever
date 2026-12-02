@@ -158,7 +158,7 @@ export const TECH_FX_RECIPES = Object.freeze([
   'shaft',
   'close',
 ]);
-export const MELEE_FX_RECIPES = Object.freeze(['meleeSpark', 'armorClang', 'critFlash', 'wallSpark']);
+export const MELEE_FX_RECIPES = Object.freeze(['meleeSpark', 'armorClang', 'critFlash', 'wallSpark', 'parryBurst']);
 
 /**
  * ART-COLOUR (the player: "magic spells are also greenish ... i dont know if the violet effects fit"): A LOOK OUT OF THE
@@ -1357,6 +1357,29 @@ export class SpellImpactFx {
           });
         }
         this._light(ST, at, 0.45, { life: 0.12 });
+        return true;
+      }
+      case 'parryBurst': {
+        if (this.parts.length >= FX_MAX_PARTS - 24) return false;
+        const CR = MELEE_FX_LOOK.crit;
+        this._part(CR, at, [0, 0, 0], { shape: FX_SHAPE.star, life: 0.16, w: 0.42, w1: 1.85, I: 2.4, gy: -1e9 });
+        for (let i = 0; i < 16; i++) {
+          const a = R(0, TAU),
+            sp = R(3.0, 6.6);
+          this._part(CR, at, [Math.cos(a) * sp, R(0.6, 3.2), Math.sin(a) * sp], {
+            life: R(0.18, 0.36),
+            w: R(0.014, 0.025),
+            g: 10.5,
+            drag: 0.55,
+            streak: 0.065,
+            maxLen: 0.46,
+            gy: gy + 0.02,
+            bounce: 0.45,
+            bounces: 1,
+            I: R(1.7, 2.3),
+          });
+        }
+        this._light(CR, at, 0.65, { life: 0.14 });
         return true;
       }
       case 'critFlash': {

@@ -11540,3 +11540,9 @@ living.nemesis.yieldBroke,"{name} raille votre bourse vide : ""Vous n'avez même
 "features.combatHitstop.off","Désactivé"
 "features.combatHitstop.hitstop","Hitstop seul"
 "features.combatHitstop.full","Complet"
+features.activeBlock.title,Blocage et parade actifs
+features.activeBlock.note,"Maintenez pour bloquer avec la Fatigue, appuyez juste avant impact pour parer et étourdir, ou attaquez en bloquant pour pousser."
+features.modernMouseCombat.title,Combat moderne à la souris
+features.modernMouseCombat.note,"Clic gauche attaque (et lance les sorts prêts), clic droit bloque et pare, E interagit. Désactivé garde les contrôles classiques."
+input.action.blockParry,"Bloquer / Parer (maintenir pour bloquer, taper pour parer)"
+combat.guardBroken,Garde brisée !

@@ -334,6 +334,8 @@ export function createShieldWidget({
     attacked: false,
     sheathed: false,
     spelled: false,
+    manualBlock: false,
+    manualBlockWas: false,
     lastTemplate: -1,
     flipped: false,
     conditionPrevious: 0,
@@ -790,6 +792,16 @@ export function createShieldWidget({
       refreshShield();
     }
 
+    if (w.manualBlock && !w.sheathed && !casting) {
+      if (!w.manualBlockWas) {
+        w.manualBlockWas = true;
+        setBlock();
+      }
+    } else if (w.manualBlockWas) {
+      w.manualBlockWas = false;
+      refreshShield();
+    }
+
     // ---- the ease (IL 0x35f) ----
     const eased = moveTowards2(
       [w.shieldPositionCurrent.x, w.shieldPositionCurrent.y],
@@ -951,6 +963,16 @@ export function createShieldWidget({
     endOfFrame,
     onAttackDamageCalculated,
     offFrame,
+    setManualBlock(active, recoilMag = 0) {
+      w.manualBlock = !!active;
+      if (recoilMag > 0 && w.recoilCurrent[0] < recoilMag * 0.4) {
+        w.recoilCurrent = add2(w.recoilCurrent, [recoilMag * 0.35, recoilMag * 0.35]);
+      }
+    },
+    triggerBlockRecoil(magnitude = 0.8) {
+      const m = Math.max(0, Number(magnitude) || 0);
+      if (m > 0) w.recoilCurrent = add2(w.recoilCurrent, [m, m]);
+    },
     /** Eye of the Beholder's `onToggleOffset` (ModCompatibilityChecking IL 0x00). */
     setThirdPerson(v) {
       w.isInThirdPerson = !!v;

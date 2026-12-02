@@ -205,7 +205,7 @@ import { silenceBlocksCast, attemptSoulTrap, peerSoulTrapOf, SOUL_TRAP_TEXT, dis
 import { preloadTradeArt } from '../ui/native/nativeTrade.js';   // DR1: X7's Identify window - the SPELL's, castable underground
 import { createTradeWindow, tradeDoorReady } from '../ui/tradeDoor.js';   // the enhanced/native fork, same law as ui/inventoryDoor.js
 import { identifySpellPass, identifiedTallyText, notEnoughSpellPointsText } from '../systems/tradeModes.js';   // DR1: DoModeAction's spell arm (:954-995)
-import { isEquipped } from '../systems/equip.js';   // DR1: FilterLocalItems' `!item.IsEquipped` (:693); PARTY-LOOT: a claimed piece taken back off
+import { isEquipped, EQUIP_SLOTS } from '../systems/equip.js';   // DR1: FilterLocalItems' `!item.IsEquipped` (:693); PARTY-LOOT: a claimed piece taken back off
 import { totalGoldAmount } from '../systems/court.js';   // DR1: the trade screen's gold strip - AUDIT 58: PlayerEntity.GetGoldAmount (:1313-1316), coins PLUS letters
 import { isAzurasStarEquipped, registerFoeDoor } from '../systems/artifactEffects.js';   // V3: the Star's kill capture; AUDIT PSCALE1 DOORS-2: Namira's reflection through this pool's door
 import { recordEntityPlacement } from '../systems/diagnostics/encounterLogger.js';
@@ -320,6 +320,7 @@ import { orbArchiveFor, ORB_RECORD, noteOrbColour, ORB_SCALE } from '../characte
 import { bloodHit } from '../combat/blood/bloodDecals.js';   // BLOOD1b: the blow, in the shape the mark's ladder reads
 import { bloodAtlas } from '../combat/blood/bloodArt.js';
 import { onPlayerMeleeSwing, onPlayerDamagedFrom, onFoeBackstabSwing, takePlayerHitMeta, combatSimScale } from '../combat/combatFeel.js';
+import { resolveIncomingBlock, performShove } from '../combat/activeBlock.js';
 import { mwViewThirdPerson } from '../player/mwView.js';
 import { createDroppedTorches } from './droppedTorches.js';
 import { createDelveHost } from './delve/delveHost.js';   // DELVE II (DLV2, bible/03-World/Delve-II.md): the dungeon's encounters, in a module of their own
@@ -4629,7 +4630,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     sheetWindowUp: () => activeOverlay?.holdsScreen === true,
     renderer, canvas: () => _weaponCanvas, fetchBytes, palette, audio, entity: playerEntity,
     collider: () => collider, missEffect: (k, p, o) => hitEffects.showMissEffect(k, p, o),   // WW1: the weapon widget's recoil doors
-    actionDown: (action) => !!opts.actionDown?.(action), torches: () => droppedTorches,   // HT1; KB1: registry actions
+    actionDown: (action) => !!opts.actionDown?.(action), blockHeld: () => !!opts.blockHeld?.(), torches: () => droppedTorches,   // HT1; KB1: registry actions
     activateHeld: () => !!opts.activateHeld?.(),   // AUDIT 28 W12: the host's ActivateCenterObject, for the drawn bow's un-draw
     // MW-D10: rule 54's neck pitch; MW-D15: rule 32(a)'s sneak sink.
     camera: () => (_fpEye ? { pos: _fpEye, yaw: _fpYaw, pitch: _fpPitch, feet: _fpFeet, climbing: !!_fpMove?.climbing, sneaking: _fpSneaking, move: _fpMove, bob: [0, _fpBobY], climb: _fpClimb } : null),   // HT1: feet and the climb   // MW-D26; IG1: the bob rides too   // CLIMB6: the climb's snapshot, the host's
@@ -7548,16 +7549,43 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       onInflictPoison: (att, tgt, pt) => inflictPoison(foeDeps.playerEntity, pt, false, { currentMinute: Math.floor(classicMinutesRef.value) }),
       say: (l) => hudText.add(l),   // C-slice: equipment breaks speak
     })));   // PSCALE1: harder for the players fighting it - weighed once, so the flash and the cry below read what I took (AUDIT PSCALE1 DOORS-3)
-    if (dmg > 0) {
-      audio.playOneShot(hitSoundFor(wpn), PLAYER_HIT_VOLUME);   // AUDIT 58: PlayerFootsteps.cs:330-344 - the blow that lands ON the player is volumeScale 1, not EnemySounds' 1.1
-      onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: _fpYaw, damage: dmg, maxHealth: playerEntity.maxHealth });
+    const blk = resolveIncomingBlock({
+      damage: dmg,
+      attackerPos: f.ai.feet,
+      playerPos: playerFeet,
+      playerYaw: _fpYaw,
+      foeAi: f.ai,
+      foeEntity: f.entity,
+      playerEntity: foeDeps.playerEntity,
+      playerMotor: opts.technique?.motor?.() ?? null,
+      weapon: playerWeapon.weapon,
+      shield: foeDeps.playerEntity.equip?.slots?.[EQUIP_SLOTS.LeftHand],
+      audio,
+      spawnMeleeFx: (r, at, o) => magic.techniqueFx?.(r, at, o),
+      hitPos: [f.ai.feet[0], f.ai.feet[1] + 1.0, f.ai.feet[2]],
+      say: (l) => hudText.add(l),
+      shake: (k) => { shakePlayerDamage(k); opts.shakeCamera?.(k); },
+    });
+    const blockedDmg = blk.damage;
+    if (blk.outcome === 'parry') {
+      // Timed parry: 0 damage, foe staggered, no bleed/knockdown
+    } else if (blk.outcome === 'block') {
+      if (blockedDmg > 0) {
+        onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: _fpYaw, damage: blockedDmg, maxHealth: playerEntity.maxHealth });
+        hurtPlayer(blockedDmg);
+      }
+    } else {
+      if (blockedDmg > 0) {
+        audio.playOneShot(hitSoundFor(wpn), PLAYER_HIT_VOLUME);   // AUDIT 58: PlayerFootsteps.cs:330-344 - the blow that lands ON the player is volumeScale 1, not EnemySounds' 1.1
+        onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: _fpYaw, damage: blockedDmg, maxHealth: playerEntity.maxHealth });
+      }
+      // C2-slice (combat-9): a connected attack that LOST the roll
+      // rings the miss sound too (ApplyDamageToPlayer's else arm).
+      else audio.play3d(enemyMissSound(wpn), [f.ai.feet[0], f.ai.feet[1] + 0.9, f.ai.feet[2]], 1, { maxDistance: 16 });
+      const hp0 = playerEntity.health;   // AUDIT TELL L8: what the blow did is what reached health
+      hurtPlayer(blockedDmg);
+      landBlowEffect(f, hp0 - playerEntity.health, playerFeet);   // TELL6e: what a telegraphed blow's landing does (its word spent, landed or not); AUDIT TELL L8: one withheld or absorbed does nothing more
     }
-    // C2-slice (combat-9): a connected attack that LOST the roll
-    // rings the miss sound too (ApplyDamageToPlayer's else arm).
-    else audio.play3d(enemyMissSound(wpn), [f.ai.feet[0], f.ai.feet[1] + 0.9, f.ai.feet[2]], 1, { maxDistance: 16 });
-    const hp0 = playerEntity.health;   // AUDIT TELL L8: what the blow did is what reached health
-    hurtPlayer(dmg);
-    landBlowEffect(f, hp0 - playerEntity.health, playerFeet);   // TELL6e: what a telegraphed blow's landing does (its word spent, landed or not); AUDIT TELL L8: one withheld or absorbed does nothing more
     if (f._isSparring) {
       const pThreshold = Math.max(1, Math.floor((playerEntity.maxHealth || 100) * 0.15));
       if (playerEntity.health <= pThreshold) {
@@ -8143,6 +8171,10 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         // AUDIT 23 (combat-2) - WeaponManager.cs:376-380: the bow's
         // swing sound is ArrowShoot at frame 4 of the release.
         if (ev === 'bowSound') { audio.playOneShot(SOUND.ArrowShoot, 1.1); continue; }
+        if (ev === 'shove') {
+          if (playerFeet) performShove({ playerPos: playerFeet, playerYaw: _fpYaw, foes, audio, spawnMeleeFx: (r, at, o) => magic.techniqueFx?.(r, at, o) });
+          continue;
+        }
         if (ev !== 'hit' || !playerFeet) continue;
         // AUDIT 17k / Mac's report: null weapon = fists, never a bow
         // (the ?. is load-bearing - this raw deref threw on EVERY

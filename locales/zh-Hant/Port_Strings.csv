@@ -11540,3 +11540,9 @@ living.nemesis.yieldBroke,"{name}嘲笑著你乾癟的錢袋：「連自己的�
 "features.combatHitstop.off","關閉"
 "features.combatHitstop.hitstop","僅頓幀"
 "features.combatHitstop.full","完整"
+features.activeBlock.title,Active block & parry
+features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
+features.modernMouseCombat.title,Modern mouse combat
+features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic Daggerfall mouse controls."
+input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
+combat.guardBroken,Guard broken!

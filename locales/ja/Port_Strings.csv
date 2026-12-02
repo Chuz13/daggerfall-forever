@@ -11540,3 +11540,9 @@ living.nemesis.yieldBroke,"{name}は空の財布を嘲笑った：「自分の�
 "features.combatHitstop.off","オフ"
 "features.combatHitstop.hitstop","ヒットストップのみ"
 "features.combatHitstop.full","フル"
+features.activeBlock.title,Active block & parry
+features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
+features.modernMouseCombat.title,Modern mouse combat
+features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic Daggerfall mouse controls."
+input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
+combat.guardBroken,Guard broken!

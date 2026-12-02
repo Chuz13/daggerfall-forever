@@ -111,7 +111,7 @@ import { playerTorchLight } from '../systems/playerTorch.js';   // T1
 import { thunderlockMuzzleLight } from '../systems/thunderlock.js';   // FIELD-GUN13: the muzzle flash is a light the player carries, the torch's own shape
 import { lookAt, perspective, mirrorProjectionX, trs, multiply, identity, UP_Y } from '../world/mat4.js';   // HANDEDNESS: the one mirror (mat4's law); H4: the preview's model matrix
 const BATCH_IDENTITY = identity();   // PERF5: the merged level is in world space already
-import { pressed, released, routeKey, routeKeyUp, actionOf, held, moveHeld, anyMove, swallowBrowserKey, isSwingButton, swingHeld, installContextMenuGuard, swingKeyHeld } from '../ui/input.js';
+import { pressed, released, routeKey, routeKeyUp, actionOf, held, moveHeld, anyMove, swallowBrowserKey, isSwingButton, swingHeld, installContextMenuGuard, swingKeyHeld, blockActionHeld } from '../ui/input.js';
 import { setMidScreenText } from '../ui/midScreenText.js';   // AUDIT 64 F34: DaggerfallHUD's centred label
 import { validYardKind, yardCounter, yardStock, YARD_TEXT } from '../systems/merchantYards.js';   // MERCHANT-YARDS: a town's Stable and Wagon Yard - their counters
 import { makeWindowStack, pauseWhileOpen, hidesHud } from '../ui/windowStack.js';   // ROAD-B B1: UserInterfaceManager's stack, under this host's one slot; ROAD-tail: and its PAUSE; AUDIT PRE-MERGE 0928 U8: and the HUD's outright hide
@@ -2027,7 +2027,7 @@ export function createWorldModes(host) {
     spellArmed: () => magic?.spellArmed() ?? false, readiedSpell: () => magic?.readied?.() ?? null,   /* RSH1: the readied hands */ abortSpell: () => magic?.abortReadySpell(),   // M2; MAC-O1: WeaponManager.Update:251 - the ReadyWeapon key puts a readied spell away and draws
     renderer, canvas, fetchBytes, palette, audio, entity: playerEntity,
     collider: () => player.collider ?? null, missEffect: (k, p, o) => interiorHitEffects.showMissEffect(k, p, o),   // WW1: the weapon widget's environment recoil, and DoClang/DoThud on the interior pool
-    actionDown: (action) => held(keys, action), torches: () => interiorTorches,   // HT1; KB1: registry actions
+    actionDown: (action) => held(keys, action), blockHeld: () => blockActionHeld(keys), torches: () => interiorTorches,   // HT1; KB1: registry actions
     dropRefusal: () => visitorDropRefusal(),   // HOUSE-DROP: and a light dropped or thrown on a visitor's floor
     actTool: () => host.profActTool?.() ?? null,   // INDOOR-SKIN: the Skinning Knife (DFU's Dagger) in the building rig's hand at a body, as the street's and the dungeon's rigs draw it
     // MW-D8: see world.js's twin note - the arm rides the eye, and the
@@ -10069,6 +10069,7 @@ export function createWorldModes(host) {
           // checkCanceledByFollower) - see worldModes.js's own interiorRestDeps for the twin of this same forward.
           canceledByFollower: () => host.canceledByFollower?.() ?? false,
           actionDown: (action) => held(keys, action),   // HT1: the torch keys; KB1: registry actions
+          blockHeld: () => blockActionHeld(keys),
           actTool: () => host.profActTool?.() ?? null,   // PROF2: the Pick-Axe in the dungeon rig's hand at a vein
           profActing: () => host.profActing?.() ?? false,   // PROF2: an act's strike is never a swing
           horseCart: () => host.horseCart?.() ?? null,   // HCC: the wagon's storage access at a dungeon exit is the runtime's word
@@ -11832,6 +11833,11 @@ export function createWorldModes(host) {
     for (const ev of (overlayHeld ? [] : interiorWeapon.frame(dt, { paralyzed: paralyzed || knockedDown() || playerStaggerLocked() }))) {   // TELL6e: knocked down, no swing
       // AUDIT 23 (combat-2): the bow machine's frame-4 loose sound.
       if (ev === 'bowSound') { audio.playOneShot(SOUND.ArrowShoot, 1.1); continue; }
+      if (ev === 'shove') {
+        interiorFoes?.shoveFoes?.(player.pos, cam.yaw);
+        interiorGuards?.shoveFoes?.(player.pos, cam.yaw);
+        continue;
+      }
       if (ev !== 'hit') continue;
       // EVERY RANGED WEAPON, not only the bow: `isBowWeapon` is
       // "scored on Archery", which is what the Thunderlock is too.

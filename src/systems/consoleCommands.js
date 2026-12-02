@@ -200,6 +200,8 @@ import {
   combatFeelTier,
   combatHitstopTier,
 } from '../combat/combatFeel.js';
+import { activeBlockOn, blockProfileFor, triggerActiveBlockDemo } from '../combat/activeBlock.js';
+import { modernMouseCombatOn } from '../ui/input.js';
 import { bloodAtlas } from '../combat/blood/bloodArt.js';
 import {
   COMBAT_LETHALITY_ORDER,
@@ -5642,9 +5644,56 @@ function handleCombatHitstopCommand(args) {
   return 'Usage: combat_hitstop [off|hitstop|full|status]';
 }
 
+function handleCombatBlockCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'on' || sub === 'true' || sub === '1') {
+    setPref('activeBlock', true);
+    return 'activeBlock -> on';
+  }
+  if (sub === 'off' || sub === 'false' || sub === '0') {
+    setPref('activeBlock', false);
+    return 'activeBlock -> off';
+  }
+  if (sub === 'status' || !args?.length) {
+    const p = blockProfileFor();
+    return `activeBlock=${activeBlockOn()} modernMouse=${modernMouseCombatOn()} profile=${p?.kind ?? 'none'} parryWindow=${p?.parryWindow ?? 0}s`;
+  }
+  return 'Usage: combat_block [on|off|status]';
+}
+
+function handleCombatMouseCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'modern' || sub === 'on' || sub === 'true' || sub === '1') {
+    setPref('modernMouseCombat', true);
+    return 'modernMouseCombat -> on (LMB=Swing, RMB=Block/Parry, E=Interact)';
+  }
+  if (sub === 'classic' || sub === 'off' || sub === 'false' || sub === '0') {
+    setPref('modernMouseCombat', false);
+    return 'modernMouseCombat -> off (Classic DFU mouse)';
+  }
+  if (sub === 'status' || !args?.length) {
+    return `modernMouseCombat=${modernMouseCombatOn()} (${modernMouseCombatOn() ? 'LMB=Swing, RMB=Block' : 'Classic DFU'})`;
+  }
+  return 'Usage: combat_mouse [modern|classic|status]';
+}
+
 function handleCombatTestCommand(args) {
   const kind = String(args?.[0] ?? 'hit').toLowerCase();
   const sc = getDebugSceneContext();
+  if (kind === 'parry' || kind === 'block' || kind === 'guardbreak' || kind === 'shove') {
+    const yaw = sc?.getPlayerYaw?.() ?? 0;
+    const pos = sc?.getPlayerPos?.() ?? [0, 1.7, 0];
+    const hitPos = [pos[0] + Math.sin(yaw) * 1.4, pos[1] - 0.1, pos[2] + Math.cos(yaw) * 1.4];
+    const out = triggerActiveBlockDemo(kind, {
+      audio: sc?.audio ?? null,
+      playerEntity: sc?.playerEntity ?? null,
+      spawnMeleeFx: sc?.combatFx ? (r, at, o) => sc.combatFx(r, at, o) : null,
+      hitPos,
+      playerPos: pos,
+      playerYaw: yaw,
+    });
+    return `combat_test -> ${out}`;
+  }
   const res = triggerCombatFeelDemo(kind, {
     playerPos: sc?.getPlayerPos?.() ?? [0, 1.7, 0],
     playerYaw: sc?.getPlayerYaw?.() ?? 0,
@@ -5654,7 +5703,7 @@ function handleCombatTestCommand(args) {
   });
   return (
     res ??
-    'Usage: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|damage_left|damage_right|damage_back|whoosh|reset>'
+    'Usage: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|damage_left|damage_right|damage_back|whoosh|parry|block|guardbreak|shove|reset>'
   );
 }
 
@@ -5671,9 +5720,21 @@ registerCommand(
   handleCombatHitstopCommand,
 );
 registerCommand(
+  'combat_block',
+  'Toggle or inspect Active Block & Parry: combat_block [on|off|status]',
+  'combat_block [on|off|status]',
+  handleCombatBlockCommand,
+);
+registerCommand(
+  'combat_mouse',
+  'Toggle or inspect Modern Mouse Combat (LMB=Swing, RMB=Block): combat_mouse [modern|classic|status]',
+  'combat_mouse [modern|classic|status]',
+  handleCombatMouseCommand,
+);
+registerCommand(
   'combat_test',
-  'Trigger a live Combat Feel demo: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|damage_left|damage_right|damage_back|whoosh|reset>',
-  'combat_test <hit|crit|kill|armor|cleave|slowmo|blood|damage_left|damage_right|damage_back|whoosh|reset>',
+  'Trigger a live Combat Feel demo: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|damage_left|damage_right|damage_back|whoosh|parry|block|guardbreak|shove|reset>',
+  'combat_test <hit|crit|kill|armor|cleave|slowmo|blood|damage_left|damage_right|damage_back|whoosh|parry|block|guardbreak|shove|reset>',
   handleCombatTestCommand,
 );
 
