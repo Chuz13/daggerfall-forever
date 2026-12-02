@@ -1660,6 +1660,7 @@ export class HeldMapWindow {
     this._setView(kept ?? this._sheet?.homeView?.(this._limits()) ?? { ox: 0, oy: 0, scale: scaleMinOf(this._limits()) });
     this._chrome.label.textContent = '';
     this._hoverAt = null; this._showTip(null);   // EVENT-TIP: the card was the old sheet's
+    this._renderApotheosisLegend();
     this._dirty = true;
     return true;
   }
@@ -2674,7 +2675,7 @@ export class HeldMapWindow {
       row.append(btns);
       box.append(row);
     }
-    // APOTHEOSIS 4.3: Cached Divine Influence (Dominion / Your Cult) toggle & top-deity swatches
+    // APOTHEOSIS 4.3: Cached Divine Influence (Dominion / Your Cult) toggle; full legend lives in .hmapoleg
     const apoSnap = this._readApotheosisSnap();
     if (apoSnap) {
       const row = el('div', 'hmkeyrow');
@@ -2689,41 +2690,13 @@ export class HeldMapWindow {
       b.setAttribute?.('aria-pressed', on ? 'true' : 'false');
       b.onclick = () => { if (this._top || this._info || this._phase !== 'map') return; this._cycleApotheosisMapMode(); };
       btns.append(b);
-      if (on) {
-        if (apoSnap.ascended || apoSnap.playerDominatedCount > 0) {
-          btns.append(el('span', 'hmkeyname', apotheosisMapCultSummary(apoSnap)));
-        }
-        if (this._apoMapMode === 'dominion') {
-          for (const d of apoSnap.topDeities) {
-            const item = el('span', 'hmkeykind');
-            const sw = el('span', 'hmkeychip');
-            sw.style.display = 'inline-block';
-            sw.style.width = '10px';
-            sw.style.height = '10px';
-            sw.style.borderRadius = '2px';
-            sw.style.background = d.colorCss;
-            sw.style.border = '1px solid rgba(40,30,18,0.45)';
-            item.append(sw, el('span', 'hmkeyname', `${d.name} (${d.count})`));
-            btns.append(item);
-          }
-        } else if (this._apoMapMode === 'cult') {
-          for (const entry of apotheosisMapCultLegend()) {
-            const item = el('span', 'hmkeykind');
-            const sw = el('span', 'hmkeychip');
-            sw.style.display = 'inline-block';
-            sw.style.width = '10px';
-            sw.style.height = '10px';
-            sw.style.borderRadius = '2px';
-            sw.style.background = entry.colorCss;
-            sw.style.border = '1px solid rgba(40,30,18,0.45)';
-            item.append(sw, el('span', 'hmkeyname', entry.label));
-            btns.append(item);
-          }
-        }
+      if (on && (apoSnap.ascended || apoSnap.playerDominatedCount > 0)) {
+        btns.append(el('span', 'hmkeyname', apotheosisMapCultSummary(apoSnap)));
       }
       row.append(btns);
       box.append(row);
     }
+    this._renderApotheosisLegend(apoSnap);
     // WILD1: THE OPEN ZONE'S ROW - its own swatch (the fog and the red line, as the sheet inks them) and its name, while
     // the zone is inked (online); nothing to switch: a danger is never hidden
     if (this._wildInk()) {
@@ -2787,7 +2760,51 @@ export class HeldMapWindow {
     this._keySig = '';
     this._dirty = true;
     this._renderKey();
+    this._renderApotheosisLegend();
     return true;
+  }
+
+  _renderApotheosisLegend(snapOverride = undefined) {
+    const leg = this._chrome?.apoLegend;
+    if (!leg) return;
+    const snap = snapOverride !== undefined ? snapOverride : this._readApotheosisSnap();
+    const onWorld = !this._slot?.live || this._slot.live === 'world';
+    if (!snap || this._apoMapMode === 'off' || !onWorld || this._zoneMap) {
+      leg.classList.toggle('open', false);
+      leg.style.display = 'none';
+      return;
+    }
+    if (typeof leg.replaceChildren === 'function') leg.replaceChildren(); else leg.innerHTML = '';
+
+    const head = el('div', 'hmapoleg-head');
+    head.append(el('span', 'hmapoleg-title', `${apotheosisMapKeyTitle()}: ${apotheosisMapModeLabel(this._apoMapMode)}`));
+    if (snap.ascended || snap.playerDominatedCount > 0) {
+      head.append(el('span', 'hmapoleg-sum', apotheosisMapCultSummary(snap)));
+    }
+    leg.append(head);
+
+    const grid = el('div', `hmapoleg-grid${this._apoMapMode === 'cult' ? ' cult' : ''}`);
+    if (this._apoMapMode === 'dominion') {
+      const list = Array.isArray(snap.allDeities) ? snap.allDeities : snap.topDeities;
+      for (const d of list) {
+        const item = el('div', `hmapoleg-item${d.count === 0 ? ' zero' : ''}`);
+        const sw = el('span', 'hmapoleg-sw');
+        sw.style.background = d.colorCss;
+        item.append(sw, el('span', 'hmapoleg-name', `${d.name} (${d.count})`));
+        grid.append(item);
+      }
+    } else if (this._apoMapMode === 'cult') {
+      for (const entry of apotheosisMapCultLegend()) {
+        const item = el('div', 'hmapoleg-item');
+        const sw = el('span', 'hmapoleg-sw');
+        sw.style.background = entry.colorCss;
+        item.append(sw, el('span', 'hmapoleg-name', entry.label));
+        grid.append(item);
+      }
+    }
+    leg.append(grid);
+    leg.classList.toggle('open', true);
+    leg.style.display = 'block';
   }
 
   _paintApotheosisWash(ctx, env, continentOn) {
@@ -3985,9 +4002,13 @@ export class HeldMapWindow {
     const tip = el('div', 'hmtip');
     tip.style.display = 'none';
 
-    root.append(stage, top, card, foot, tools, box, tip);
+    const apoLegend = el('div', 'hmapoleg');
+    apoLegend.style.display = 'none';
+    apoLegend.addEventListener('pointerdown', (e) => e.stopPropagation());
+
+    root.append(stage, top, card, foot, tools, box, tip, apoLegend);
     document.body.append(root);
-    this._chrome = { root, stage, sprite, sheet, ink, hands, label, search, searchInput, note, noteInput, results, close, card, hint, band, legend, ports, over, box, tools, tip, key };
+    this._chrome = { root, stage, sprite, sheet, ink, hands, label, search, searchInput, note, noteInput, results, close, card, hint, band, legend, ports, over, box, tools, tip, key, apoLegend };
     // MAP-FIELD7: down and clear before the first tick, or the sheet
     // shows for one frame in its held place and then jumps to the floor
     // to start travelling.

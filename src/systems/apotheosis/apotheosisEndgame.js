@@ -12,11 +12,13 @@
  */
 
 import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
-import { WEAPONS, WEAPON_MATERIALS, buildWeapon } from '../../characters/weapons.js';
+import { WEAPONS, WEAPON_MATERIALS, weaponMinDamage, weaponMaxDamage } from '../../characters/weapons.js';
 import { REGION_NAMES } from '../../formats/mapsTables.js';
 import { getPref } from '../uiPrefs.js';
 import { t, getLocalizedRegionName } from '../textManager.js';
 import { addItem } from '../inventory.js';
+import { setItemFields, mintCondition } from '../item/itemTemplates.js';
+import { unequipItem, equipItem, rebuildEquipState } from '../equip.js';
 import {
   REGION_FLAGS,
   turnOnConditionFlag,
@@ -24,7 +26,7 @@ import {
   createRegionConditions,
 } from '../region/regionConditions.js';
 import { setRegionCrisis, CRISIS_TYPE, CRISIS_PHASE } from '../living/regionState.js';
-import { isAscendedGod, isSupremeGod } from './apotheosisLive.js';
+import { isAscendedGod, isSupremeGod, triggerApotheosisCelebration } from './apotheosisLive.js';
 import { addApotheosisFaith, spendApotheosisFaith } from './apotheosisStage2.js';
 import {
   PANTHEON_DEITIES,
@@ -191,6 +193,14 @@ function releaseCoalitionWar(entry) {
   if (entry.manualWar) entry.manualWar = false;
   if (entry.relation < -35) entry.relation = -35;
   entry.status = entry.relation <= -40 ? 'hostile' : 'wary';
+}
+
+/** Releases forced coalition/Total-War `war` status across all 16 Pantheon deities. */
+export function releaseAllPantheonWars(entity, nowMinutes = 0) {
+  const p = ensurePantheonState(entity, { nowMinutes });
+  for (const d of PANTHEON_DEITIES) {
+    if (p?.deities?.[d.id]) releaseCoalitionWar(p.deities[d.id]);
+  }
 }
 
 /**
@@ -678,10 +688,8 @@ export function resolveAvatarDefeated(
     eg.coalitionDeities = [];
     eg.preTotalWarAllies = [];
     paxAmaranthUnlocked = true;
-    const p = ensurePantheonState(playerEntity, { nowMinutes: now });
-    for (const d of PANTHEON_DEITIES) {
-      if (p?.deities?.[d.id]) releaseCoalitionWar(p.deities[d.id]);
-    }
+    releaseAllPantheonWars(playerEntity, now);
+    triggerApotheosisCelebration();
     appendPantheonChronicle(playerEntity, {
       day,
       minutes: now,
@@ -745,10 +753,9 @@ export function resolveAvatarDefeated(
 }
 
 /**
- * Supreme God Global Decree: Word of Peace.
- * Ends all regional wars, plagues, famines, crime waves, and active inter-god wars across all 71 regions.
+ * Shared executor for Supreme God global Words across all 71 regions.
  */
-export function enactWordOfPeace(entity, { nowMinutes = 0 } = {}) {
+function runSupremeGlobalWord(entity, nowMinutes, applyFn, msg) {
   if (!isSupremeGod(entity)) {
     return { ok: false, reason: t('apotheosis.endgame.errNeedSupreme', 'Requires Pax Amaranth (Supreme God).') };
   }
@@ -758,25 +765,37 @@ export function enactWordOfPeace(entity, { nowMinutes = 0 } = {}) {
   if (!Array.isArray(entity.regionConditions)) {
     entity.regionConditions = createRegionConditions(TAMRIEL_REGION_COUNT);
   }
-  for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
-    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.WarBeginning);
-    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.WarOngoing);
-    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.CrimeWave);
-    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PlagueOngoing);
-    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.Famine);
-    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PersecutedTemple);
-    try { setRegionCrisis(r, CRISIS_TYPE.PEACE, CRISIS_PHASE.NONE); } catch { /* ignore */ }
-  }
-  if (p) {
-    p.regionWars = {};
-    p.activeGodWars = [];
-    for (const d of PANTHEON_DEITIES) {
-      if (p.deities?.[d.id]?.manualWar) p.deities[d.id].manualWar = false;
-    }
-  }
-  const msg = t('apotheosis.endgame.wordOfPeaceHud', 'Word of Peace spoken: all wars and crises across 71 Tamriel regions fall silent!');
+  applyFn(p);
   appendPantheonChronicle(entity, { day, minutes: now, category: 'world', text: msg });
   return { ok: true, message: msg };
+}
+
+/**
+ * Supreme God Global Decree: Word of Peace.
+ * Ends all regional wars, plagues, famines, crime waves, and active inter-god wars across all 71 regions.
+ */
+export function enactWordOfPeace(entity, { nowMinutes = 0 } = {}) {
+  const msg = t('apotheosis.endgame.wordOfPeaceHud', 'Word of Peace spoken: all wars and crises across 71 Tamriel regions fall silent!');
+  return runSupremeGlobalWord(entity, nowMinutes, (p) => {
+    for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.WarBeginning);
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.WarOngoing);
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.CrimeWave);
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PlagueBeginning);
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PlagueOngoing);
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.FamineBeginning);
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.FamineOngoing);
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PersecutedTemple);
+      try { setRegionCrisis(r, CRISIS_TYPE.PEACE, CRISIS_PHASE.NONE); } catch { /* ignore */ }
+    }
+    if (p) {
+      p.regionWars = {};
+      p.activeGodWars = [];
+      for (const d of PANTHEON_DEITIES) {
+        if (p.deities?.[d.id]?.manualWar) p.deities[d.id].manualWar = false;
+      }
+    }
+  }, msg);
 }
 
 /**
@@ -784,29 +803,95 @@ export function enactWordOfPeace(entity, { nowMinutes = 0 } = {}) {
  * Bestows HappyHoliday & PricesLow across all 71 regions while clearing plagues, famines, and crime waves.
  */
 export function enactGoldenAge(entity, { nowMinutes = 0 } = {}) {
-  if (!isSupremeGod(entity)) {
-    return { ok: false, reason: t('apotheosis.endgame.errNeedSupreme', 'Requires Pax Amaranth (Supreme God).') };
-  }
-  const now = Math.trunc(Number(nowMinutes) || 0);
-  const day = dayFromMinutes(now);
-  if (!Array.isArray(entity.regionConditions)) {
-    entity.regionConditions = createRegionConditions(TAMRIEL_REGION_COUNT);
-  }
-  for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
-    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.CrimeWave);
-    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PlagueOngoing);
-    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.Famine);
-    turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PricesHigh);
-    turnOnConditionFlag(entity.regionConditions, r, REGION_FLAGS.HappyHoliday);
-    turnOnConditionFlag(entity.regionConditions, r, REGION_FLAGS.PricesLow);
-  }
   const msg = t('apotheosis.endgame.goldenAgeHud', 'Golden Age proclaimed: prosperity and festival blessings sweep all 71 Tamriel regions!');
-  appendPantheonChronicle(entity, { day, minutes: now, category: 'world', text: msg });
-  return { ok: true, message: msg };
+  return runSupremeGlobalWord(entity, nowMinutes, () => {
+    for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.CrimeWave);
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PlagueBeginning);
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PlagueOngoing);
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.FamineBeginning);
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.FamineOngoing);
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.PricesHigh);
+      turnOnConditionFlag(entity.regionConditions, r, REGION_FLAGS.HappyHoliday);
+      turnOnConditionFlag(entity.regionConditions, r, REGION_FLAGS.PricesLow);
+    }
+  }, msg);
 }
 
 /**
- * One-time forging of the Supreme God's Unbreakable Daedric-tier Sovereign Weapon.
+ * Supreme God Global Decree: Word of War — ignites regional war across all 71 regions.
+ */
+export function enactWordOfWar(entity, { nowMinutes = 0 } = {}) {
+  const msg = t('apotheosis.endgame.wordOfWarHud', 'Word of War spoken: banners of battle rise across all 71 Tamriel regions!');
+  return runSupremeGlobalWord(entity, nowMinutes, () => {
+    for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.HappyHoliday);
+      turnOnConditionFlag(entity.regionConditions, r, REGION_FLAGS.WarOngoing);
+      try { setRegionCrisis(r, CRISIS_TYPE.WAR, CRISIS_PHASE.MID, 14); } catch { /* ignore */ }
+    }
+  }, msg);
+}
+
+/**
+ * Supreme God Global Decree: Word of Plague — unleashes pestilence across all 71 regions.
+ */
+export function enactWordOfPlague(entity, { nowMinutes = 0 } = {}) {
+  const msg = t('apotheosis.endgame.wordOfPlagueHud', 'Word of Plague spoken: a creeping blight settles over all 71 Tamriel regions!');
+  return runSupremeGlobalWord(entity, nowMinutes, () => {
+    for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
+      turnOffConditionFlag(entity.regionConditions, r, REGION_FLAGS.HappyHoliday);
+      turnOnConditionFlag(entity.regionConditions, r, REGION_FLAGS.PlagueOngoing);
+      try { setRegionCrisis(r, CRISIS_TYPE.PLAGUE, CRISIS_PHASE.MID, 14); } catch { /* ignore */ }
+    }
+  }, msg);
+}
+
+/**
+ * Supreme God Global Decree: Word of Crime — triggers crime waves and civil strife across all 71 regions.
+ */
+export function enactWordOfCrime(entity, { nowMinutes = 0 } = {}) {
+  const msg = t('apotheosis.endgame.wordOfCrimeHud', 'Word of Crime spoken: shadow syndicates and lawlessness grip all 71 Tamriel regions!');
+  return runSupremeGlobalWord(entity, nowMinutes, () => {
+    for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
+      turnOnConditionFlag(entity.regionConditions, r, REGION_FLAGS.CrimeWave);
+      try { setRegionCrisis(r, CRISIS_TYPE.CIVIL_STRIFE, CRISIS_PHASE.MID, 14); } catch { /* ignore */ }
+    }
+  }, msg);
+}
+
+/**
+ * Supreme God Global Decree: Word of Calm — halts all active crises and negative conditions across all 71 regions.
+ */
+export function enactWordOfCalm(entity, { nowMinutes = 0 } = {}) {
+  const msg = t('apotheosis.endgame.wordOfCalmHud', 'Word of Calm spoken: all plagues, famines, wars, and unrest cease across all 71 Tamriel regions!');
+  return runSupremeGlobalWord(entity, nowMinutes, (p) => {
+    const clearFlags = [
+      REGION_FLAGS.WarBeginning,
+      REGION_FLAGS.WarOngoing,
+      REGION_FLAGS.PlagueBeginning,
+      REGION_FLAGS.PlagueOngoing,
+      REGION_FLAGS.FamineBeginning,
+      REGION_FLAGS.FamineOngoing,
+      REGION_FLAGS.WitchBurnings,
+      REGION_FLAGS.CrimeWave,
+      REGION_FLAGS.BadHarvest,
+      REGION_FLAGS.PersecutedTemple,
+      REGION_FLAGS.PricesHigh,
+      REGION_FLAGS.MadWizardNearby,
+    ];
+    for (let r = 0; r < TAMRIEL_REGION_COUNT; r++) {
+      for (const fl of clearFlags) turnOffConditionFlag(entity.regionConditions, r, fl);
+      try { setRegionCrisis(r, CRISIS_TYPE.PEACE, CRISIS_PHASE.NONE); } catch { /* ignore */ }
+    }
+    if (p) {
+      p.regionWars = {};
+      p.activeGodWars = [];
+    }
+  }, msg);
+}
+
+/**
+ * Forging & free reforging of the Supreme God's Unbreakable, Weightless, Bound Daedric-tier Sovereign Weapon.
  */
 export function forgeSovereignGodWeapon(entity, templateIndex, { nowMinutes = 0, force = false } = {}) {
   if (!entity) return { ok: false, reason: 'No active character.' };
@@ -814,20 +899,51 @@ export function forgeSovereignGodWeapon(entity, templateIndex, { nowMinutes = 0,
   if (!force && !isSupremeGod(entity)) {
     return { ok: false, reason: t('apotheosis.endgame.errNeedSupreme', 'Requires Pax Amaranth (Supreme God).') };
   }
-  if (!force && eg.godWeaponForged) {
-    return { ok: false, reason: t('apotheosis.endgame.errAlreadyForged', 'Your Sovereign God Weapon has already been forged.') };
-  }
+  const isFirstForge = !eg.godWeaponForged;
   const tpl = Number(templateIndex);
   const spec = SOVEREIGN_WEAPON_TYPES.find((w) => w.templateIndex === tpl) ?? SOVEREIGN_WEAPON_TYPES[7]; // Longsword fallback
-  const item = buildWeapon(spec.templateIndex, WEAPON_MATERIALS.Daedric, { female: entity?.gender === 'female' });
-  if (!item) return { ok: false, reason: 'Could not build weapon template.' };
+
+  let wasEquipped = false;
+  if (Array.isArray(entity.items)) {
+    for (let i = entity.items.length - 1; i >= 0; i--) {
+      const old = entity.items[i];
+      if (old?.apotheosisGodWeapon) {
+        if (Array.isArray(entity.equipTable) && entity.equipTable.includes(old)) {
+          wasEquipped = true;
+          try { unequipItem(entity, old); } catch { /* ignore */ }
+        }
+        entity.items.splice(i, 1);
+      }
+    }
+  }
+  if (Array.isArray(entity.wagonItems)) {
+    for (let i = entity.wagonItems.length - 1; i >= 0; i--) {
+      if (entity.wagonItems[i]?.apotheosisGodWeapon) entity.wagonItems.splice(i, 1);
+    }
+  }
 
   const playerName = String(entity?.name || 'Godhead').trim() || 'Godhead';
-  item.name = t('apotheosis.endgame.godWeaponName', "{player}'s Sovereign {weapon}", {
+  const baseName = t('apotheosis.endgame.godWeaponName', "{player}'s Sovereign {weapon}", {
     player: playerName,
     weapon: spec.label,
   });
+  const item = mintCondition(setItemFields({
+    name: baseName,
+    templateIndex: spec.templateIndex,
+    group: 'Weapons',
+    material: WEAPON_MATERIALS.Daedric,
+    flags: 0,
+    minDamage: weaponMinDamage(spec.templateIndex),
+    maxDamage: weaponMaxDamage(spec.templateIndex),
+    quality: 4,
+  }));
+  if (!item) return { ok: false, reason: 'Could not build weapon template.' };
+
+  item.name = baseName;
   item.isIdentified = true;
+  item.qlNamed = true;
+  item.bound = true;
+  item.weightInKg = 0;
   item.apotheosisUnbreakable = true;
   item.apotheosisGodWeapon = true;
   item.maxCondition = Math.max(Number(item.maxCondition) || 1600, 99999);
@@ -836,13 +952,21 @@ export function forgeSovereignGodWeapon(entity, templateIndex, { nowMinutes = 0,
 
   if (!Array.isArray(entity.items)) entity.items = [];
   addItem(entity.items, item);
+  if (wasEquipped) {
+    try { equipItem(entity, item); } catch { /* ignore */ }
+  }
+  try { rebuildEquipState(entity); } catch { /* ignore */ }
+
   eg.godWeaponForged = true;
   eg.godWeaponName = item.name;
+  if (isFirstForge) triggerApotheosisCelebration();
 
   const now = Math.trunc(Number(nowMinutes) || 0);
-  const msg = t('apotheosis.endgame.forgedHud', 'Forged Unbreakable Sovereign Weapon: {name}!', { name: item.name });
+  const msg = isFirstForge
+    ? t('apotheosis.endgame.forgedHud', 'Forged Unbreakable Sovereign Weapon: {name}!', { name: item.name })
+    : t('apotheosis.endgame.reforgedHud', 'Reforged Sovereign Weapon into {name}!', { name: item.name });
   appendPantheonChronicle(entity, { day: dayFromMinutes(now), minutes: now, category: 'my_cult', text: msg });
-  return { ok: true, item, message: msg };
+  return { ok: true, item, isFirstForge, reforged: !isFirstForge, message: msg };
 }
 
 /**

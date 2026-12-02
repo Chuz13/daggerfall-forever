@@ -80,6 +80,10 @@ import {
   getEndgameDiplomacyBlock,
   enactWordOfPeace,
   enactGoldenAge,
+  enactWordOfWar,
+  enactWordOfPlague,
+  enactWordOfCrime,
+  enactWordOfCalm,
   forgeSovereignGodWeapon,
   sendDivineMission,
   isSupremeGod,
@@ -302,6 +306,9 @@ function currentSections(trackerShown, entity = null) {
 }
 
 function stageBadgeText(state) {
+  if (state?.endgame?.supremeGod) {
+    return t('apotheosis.stage.supreme', 'Supreme God · Pax Amaranth');
+  }
   if (state.ascended || state.stage === APOTHEOSIS_STAGES.ASCENDED) {
     return t('apotheosis.stage.ascended', 'Ascended Divinity');
   }
@@ -315,6 +322,7 @@ function stageBadgeText(state) {
 }
 
 function stageBadgeClass(state) {
+  if (state?.endgame?.supremeGod) return 'apo-badge ascended';
   if (state.ascended || state.stage === APOTHEOSIS_STAGES.ASCENDED) return 'apo-badge ascended';
   if (state.stage === APOTHEOSIS_STAGES.QUESTLINE_ACTIVE) return 'apo-badge awaiting';
   if (state.stage === APOTHEOSIS_STAGES.AWAITING_PORTFOLIO) return 'apo-badge awaiting';
@@ -462,14 +470,21 @@ function renderFaithBox(container, state, entity) {
   const cultNote = (state.cultFaithBonus || 0) > 0
     ? t('apotheosis.faith.cultBonus', ' (Base 1000 + {bonus} Cult)', { bonus: state.cultFaithBonus })
     : '';
+  const supFree = isSupremeGod(entity);
   box.append(
     el('div', 'apo-meta-row',
-      t('apotheosis.faith.meter', 'Faith: {cur} / {max}{cultNote} · Mythic Decay: -{decay}/idle day · Rebirth Cost: 150', {
-        cur: faith,
-        max: faithMax,
-        cultNote,
-        decay: APOTHEOSIS_MYTHIC_DECAY_FLAT,
-      })),
+      supFree
+        ? t('apotheosis.faith.meterSupreme', 'Faith: {cur} / {max}{cultNote} · Pax Amaranth: 0 Faith · No Decay · Rebirth: 0', {
+          cur: faith,
+          max: faithMax,
+          cultNote,
+        })
+        : t('apotheosis.faith.meter', 'Faith: {cur} / {max}{cultNote} · Mythic Decay: -{decay}/idle day · Rebirth Cost: 150', {
+          cur: faith,
+          max: faithMax,
+          cultNote,
+          decay: APOTHEOSIS_MYTHIC_DECAY_FLAT,
+        })),
   );
   container.append(box);
 }
@@ -481,12 +496,14 @@ function renderPortfolioCards(container, state, entity, repaint) {
   try { nowMin = worldMinutes(); } catch { nowMin = null; }
   const switchCd = getPortfolioSwitchCooldownInfo(entity, nowMin);
 
+  const supFree = isSupremeGod(entity);
   for (const p of APOTHEOSIS_PORTFOLIOS) {
     const isCurrent = state.portfolio === p.id;
-    const card = el('div', `apo-card${isCurrent ? ' active' : ''}`);
+    const isActiveCard = isCurrent || supFree;
+    const card = el('div', `apo-card${isActiveCard ? ' active' : ''}`);
     const head = el('div', 'apo-card-head');
     head.append(el('div', 'apo-card-title', p.name()));
-    if (isCurrent) {
+    if (isActiveCard) {
       head.append(el('span', 'apo-pill ok', t('apotheosis.portfolio.activeBadge', 'Active')));
     }
     card.append(
@@ -512,18 +529,19 @@ function renderPortfolioCards(container, state, entity, repaint) {
       card.append(fBox);
     }
     const acts = el('div', 'apo-acts');
-    const needsSwitchFee = Boolean(state.ascended && state.portfolio && !isCurrent);
+    const needsSwitchFee = Boolean(state.ascended && state.portfolio && !isActiveCard);
     const onCooldown = needsSwitchFee && switchCd.onCooldown;
-    const lacksSwitchFaith = needsSwitchFee && (state.faith || 0) < APOTHEOSIS_PORTFOLIO_SWITCH_COST;
-    const label = isCurrent
+    const switchCost = supFree ? 0 : APOTHEOSIS_PORTFOLIO_SWITCH_COST;
+    const lacksSwitchFaith = needsSwitchFee && !supFree && (state.faith || 0) < switchCost;
+    const label = isActiveCard
       ? t('apotheosis.portfolio.btnCurrent', 'Active Portfolio')
       : onCooldown
         ? t('apotheosis.portfolio.btnCooldown', 'Cooldown ({days}d left)', { days: switchCd.remainingDays })
         : state.ascended
-          ? t('apotheosis.portfolio.btnSwitchCost', 'Switch Portfolio ({cost} Faith)', { cost: APOTHEOSIS_PORTFOLIO_SWITCH_COST })
+          ? t('apotheosis.portfolio.btnSwitchCost', 'Switch Portfolio ({cost} Faith)', { cost: switchCost })
           : t('apotheosis.portfolio.btnChoose', 'Claim Portfolio');
-    const btn = el('button', `apo-btn${isCurrent || onCooldown ? '' : ' primary'}`, label);
-    btn.disabled = !canChoose || isCurrent || onCooldown || lacksSwitchFaith;
+    const btn = el('button', `apo-btn${isActiveCard || onCooldown ? '' : ' primary'}`, label);
+    btn.disabled = !canChoose || isActiveCard || onCooldown || lacksSwitchFaith;
     btn.onclick = () => {
       let clickNowMin = null;
       try { clickNowMin = worldMinutes(); } catch { clickNowMin = null; }
@@ -643,7 +661,9 @@ function renderOverview(detail, entity, trackerShown, repaint) {
     }
     const acts = el('div', 'apo-acts');
     const manageBtn = el('button', 'apo-btn primary',
-      t('apotheosis.overview.changePortfolioCostBtn', 'Change Portfolio ({cost} Faith)', { cost: APOTHEOSIS_PORTFOLIO_SWITCH_COST }));
+      t('apotheosis.overview.changePortfolioCostBtn', 'Change Portfolio ({cost} Faith)', {
+        cost: isSupremeGod(entity) ? 0 : APOTHEOSIS_PORTFOLIO_SWITCH_COST,
+      }));
     manageBtn.onclick = () => {
       activeSec = 'portfolio';
       repaint();
@@ -732,7 +752,7 @@ function renderOverview(detail, entity, trackerShown, repaint) {
     }
     scopeSel.hidden = !egState.supremeGod;
     const trialBtn = el('button', 'apo-btn primary', egState.supremeGod
-      ? t('apotheosis.endgame.btnTrialReplay', 'Summon Avatar Trial (Replay)')
+      ? t('apotheosis.endgame.btnTrialReplay', 'Challenge the Pantheon (Avatar Trial)')
       : t('apotheosis.endgame.btnTrialReadyNum', 'Summon Avatar Trial {num}/3 (I Am Ready)', { num: egState.nextTrialNumber || 1 }));
     const sceneCtx = getAurbisRuntime().getSceneContext?.() ?? null;
     trialBtn.disabled = !egState.trialReady || !sceneCtx?.startAvatarTrial;
@@ -773,6 +793,9 @@ function renderOverview(detail, entity, trackerShown, repaint) {
         supRow.append(forgeBtn);
       } else {
         supRow.append(el('span', 'apo-pill ok', t('apotheosis.endgame.forgedBadge', 'Forged: {name}', { name: egState.godWeaponName || 'Sovereign Weapon' })));
+        const reforgeBtn = el('button', 'apo-btn', t('apotheosis.endgame.btnReforgeOpen', 'Reforge Weapon Type (Free)'));
+        reforgeBtn.onclick = () => openSovereignForgePicker(detail, entity, nowMinOverview, repaint);
+        supRow.append(reforgeBtn);
       }
       egBox.append(supRow);
     }
@@ -940,6 +963,7 @@ function renderCategory(detail, category) {
 function openSovereignForgePicker(detail, entity, nowMin, repaint) {
   const host = detail.closest?.('.apo-pane') ?? globalThis.document?.body;
   if (!host) return;
+  const alreadyForged = Boolean(entity?.apotheosis?.endgame?.godWeaponForged);
   let selectedTpl = SOVEREIGN_WEAPON_TYPES[7].templateIndex;
   const backdrop = el('div', 'apo-picker-backdrop');
   const modal = el('div', 'apo-picker-modal');
@@ -952,8 +976,8 @@ function openSovereignForgePicker(detail, entity, nowMin, repaint) {
   modal.append(
     head,
     el('div', 'apo-picker-sub', t(
-      'apotheosis.endgame.forgeModalSub',
-      'Choose any base weapon type for your one-time Sovereign artifact. It can never break and bears your divine name.',
+      'apotheosis.endgame.forgeModalSubReforge',
+      'Choose any base weapon type for your Sovereign artifact. It is Weight 0, Bound, Unbreakable, and can be freely reforged into any weapon type anytime.',
     )),
   );
 
@@ -977,7 +1001,9 @@ function openSovereignForgePicker(detail, entity, nowMin, repaint) {
   const foot = el('div', 'apo-picker-foot');
   const cancelBtn = el('button', 'apo-btn', t('apotheosis.picker.cancel', 'Cancel'));
   cancelBtn.onclick = () => backdrop.remove();
-  const confirmBtn = el('button', 'apo-btn primary', t('apotheosis.endgame.forgeConfirmBtn', 'Forge Sovereign Weapon'));
+  const confirmBtn = el('button', 'apo-btn primary', alreadyForged
+    ? t('apotheosis.endgame.reforgeConfirmBtn', 'Reforge Sovereign Weapon')
+    : t('apotheosis.endgame.forgeConfirmBtn', 'Forge Sovereign Weapon'));
   confirmBtn.onclick = () => {
     const res = forgeSovereignGodWeapon(entity, selectedTpl, { nowMinutes: Math.floor(nowMin || 0) });
     backdrop.remove();
@@ -1116,19 +1142,23 @@ function renderAurbisPage(detail, entity, repaint) {
       el('div', 'apo-card-desc', t('apotheosis.aurbis.paxBannerDescFull', 'All Faith costs are 0 across Tamriel, Mythic Decay is disabled, and all 4 Portfolios are active.')),
     );
     const paxActs = el('div', 'apo-acts');
-    const peaceBtn = el('button', 'apo-btn primary', t('apotheosis.endgame.btnWordOfPeace', 'Word of Peace (All 71 Regions)'));
-    peaceBtn.onclick = () => {
-      const r = enactWordOfPeace(entity, { nowMinutes: Math.floor(worldMinutes?.() ?? 0) });
-      setFeedback(r.ok ? r.message : r.reason, !r.ok);
-      repaint();
-    };
-    const goldBtn = el('button', 'apo-btn primary', t('apotheosis.endgame.btnGoldenAge', 'Golden Age (All 71 Regions)'));
-    goldBtn.onclick = () => {
-      const r = enactGoldenAge(entity, { nowMinutes: Math.floor(worldMinutes?.() ?? 0) });
-      setFeedback(r.ok ? r.message : r.reason, !r.ok);
-      repaint();
-    };
-    paxActs.append(peaceBtn, goldBtn);
+    const globalWords = [
+      { label: t('apotheosis.endgame.btnWordOfPeace', 'Word of Peace (All 71 Regions)'), fn: enactWordOfPeace },
+      { label: t('apotheosis.endgame.btnGoldenAge', 'Golden Age (All 71 Regions)'), fn: enactGoldenAge },
+      { label: t('apotheosis.endgame.btnWordOfCalm', 'Word of Calm (Stop All Crises)'), fn: enactWordOfCalm },
+      { label: t('apotheosis.endgame.btnWordOfWar', 'Word of War (All 71 Regions)'), fn: enactWordOfWar },
+      { label: t('apotheosis.endgame.btnWordOfPlague', 'Word of Plague (All 71 Regions)'), fn: enactWordOfPlague },
+      { label: t('apotheosis.endgame.btnWordOfCrime', 'Word of Crime (All 71 Regions)'), fn: enactWordOfCrime },
+    ];
+    for (const { label, fn } of globalWords) {
+      const btn = el('button', 'apo-btn primary', label);
+      btn.onclick = () => {
+        const r = fn(entity, { nowMinutes: Math.floor(worldMinutes?.() ?? 0) });
+        setFeedback(r.ok ? r.message : r.reason, !r.ok);
+        repaint();
+      };
+      paxActs.append(btn);
+    }
     if (!isOnlinePage()) {
       const tgmBtn = el('button', 'apo-btn', t('apotheosis.aurbis.btnTgm', 'God Mode (tgm)'));
       tgmBtn.onclick = () => runAurbisLine('tgm', entity, repaint);
@@ -1481,22 +1511,25 @@ function renderActiveReligiousWarsBox(detail, entity, nowMin, repaint) {
     renderWarSkirmishControls(card, entity, warDesc, nowMin, repaint, { includeRegions: false });
 
     const acts = el('div', 'apo-acts');
-    const supABtn = el('button', 'apo-btn primary', t('apotheosis.war.btnSupport', 'Support {god} ({cost} Faith)', { god: nameA, cost: DIVINE_WAR_SUPPORT_COST }));
-    supABtn.disabled = faith < DIVINE_WAR_SUPPORT_COST || war.playerStance === 'sideA';
+    const supFree = isSupremeGod(entity);
+    const supCost = supFree ? 0 : DIVINE_WAR_SUPPORT_COST;
+    const truceCostWar = supFree ? 0 : DIVINE_WAR_TRUCE_COST;
+    const supABtn = el('button', 'apo-btn primary', t('apotheosis.war.btnSupport', 'Support {god} ({cost} Faith)', { god: nameA, cost: supCost }));
+    supABtn.disabled = (!supFree && faith < supCost) || war.playerStance === 'sideA';
     supABtn.onclick = () => {
       const res = supportGodWarSide(entity, war.id, war.godA, { nowMinutes: nowMin });
       setFeedback(res.ok ? res.message : res.reason, !res.ok);
       repaint();
     };
-    const supBBtn = el('button', 'apo-btn primary', t('apotheosis.war.btnSupport', 'Support {god} ({cost} Faith)', { god: nameB, cost: DIVINE_WAR_SUPPORT_COST }));
-    supBBtn.disabled = faith < DIVINE_WAR_SUPPORT_COST || war.playerStance === 'sideB';
+    const supBBtn = el('button', 'apo-btn primary', t('apotheosis.war.btnSupport', 'Support {god} ({cost} Faith)', { god: nameB, cost: supCost }));
+    supBBtn.disabled = (!supFree && faith < supCost) || war.playerStance === 'sideB';
     supBBtn.onclick = () => {
       const res = supportGodWarSide(entity, war.id, war.godB, { nowMinutes: nowMin });
       setFeedback(res.ok ? res.message : res.reason, !res.ok);
       repaint();
     };
-    const truceBtn = el('button', 'apo-btn', t('apotheosis.war.btnTruce', 'Enforce Divine Truce ({cost} Faith)', { cost: DIVINE_WAR_TRUCE_COST }));
-    truceBtn.disabled = faith < DIVINE_WAR_TRUCE_COST;
+    const truceBtn = el('button', 'apo-btn', t('apotheosis.war.btnTruce', 'Enforce Divine Truce ({cost} Faith)', { cost: truceCostWar }));
+    truceBtn.disabled = !supFree && faith < truceCostWar;
     truceBtn.onclick = () => {
       const res = enforceGodWarTruce(entity, war.id, { nowMinutes: nowMin });
       setFeedback(res.ok ? res.message : res.reason, !res.ok);
@@ -1553,9 +1586,11 @@ function renderPantheonDeitiesView(detail, entity, pantheon, nowMin, repaint) {
     selA.append(optA);
     selB.append(optB);
   }
-  const discBtn = el('button', 'apo-btn', t('apotheosis.pantheon.btnDiscord', 'Sow Discord ({cost} Faith)', { cost: PANTHEON_DISCORD_COST }));
+  const supFreePantheon = isSupremeGod(entity);
+  const discCost = supFreePantheon ? 0 : PANTHEON_DISCORD_COST;
+  const discBtn = el('button', 'apo-btn', t('apotheosis.pantheon.btnDiscord', 'Sow Discord ({cost} Faith)', { cost: discCost }));
   const syncDisc = () => {
-    discBtn.disabled = pantheonDiscordA === pantheonDiscordB || (state.faith || 0) < PANTHEON_DISCORD_COST;
+    discBtn.disabled = pantheonDiscordA === pantheonDiscordB || (!supFreePantheon && (state.faith || 0) < discCost);
   };
   syncDisc();
   selA.onchange = () => { pantheonDiscordA = selA.value; syncDisc(); };
@@ -1702,9 +1737,10 @@ function renderPantheonDeitiesView(detail, entity, pantheon, nowMin, repaint) {
           diploBlock.blocked ? diploBlock.reason : '',
         );
       } else {
+        const warCost = supFree ? 0 : PANTHEON_WAR_COST;
         addAction(
-          t('apotheosis.pantheon.actWar', 'War ({cost})', { cost: PANTHEON_WAR_COST }),
-          (state.faith || 0) < PANTHEON_WAR_COST,
+          t('apotheosis.pantheon.actWar', 'War ({cost})', { cost: warCost }),
+          !supFree && (state.faith || 0) < warCost,
           () => {
             const r = declareHolyWar(entity, d.id, { nowMinutes: nowMin });
             setFeedback(r.ok ? t('apotheosis.pantheon.fbWar', 'Holy War declared on {name}!', { name: d.name }) : r.error, !r.ok);
@@ -1749,8 +1785,11 @@ function renderPantheonRegionsView(detail, entity, nowMin, repaint) {
     selA.append(oA);
     selB.append(oB);
   }
-  const warBtn = el('button', 'apo-btn', t('apotheosis.geo.btnWar', 'Ignite War ({cost})', { cost: GEOPOLITICS_WAR_COST }));
-  const peaceBtn = el('button', 'apo-btn', t('apotheosis.geo.btnPeace', 'Enforce Peace ({cost})', { cost: GEOPOLITICS_PEACE_COST }));
+  const supFreeGeo = isSupremeGod(entity);
+  const geoWarCost = supFreeGeo ? 0 : GEOPOLITICS_WAR_COST;
+  const geoPeaceCost = supFreeGeo ? 0 : GEOPOLITICS_PEACE_COST;
+  const warBtn = el('button', 'apo-btn', t('apotheosis.geo.btnWar', 'Ignite War ({cost})', { cost: geoWarCost }));
+  const peaceBtn = el('button', 'apo-btn', t('apotheosis.geo.btnPeace', 'Enforce Peace ({cost})', { cost: geoPeaceCost }));
   const geoStatusRow = el('div', 'apo-row-inline');
   geoStatusRow.style.marginTop = '8px';
   const statusBadge = el('span', 'apo-pill');
@@ -1761,8 +1800,8 @@ function renderPantheonRegionsView(detail, entity, nowMin, repaint) {
     for (const opt of selB.options) opt.disabled = Number(opt.value) === pantheonGeoA;
     const same = pantheonGeoA === pantheonGeoB;
     const atWar = !same && areRegionsAtWar(entity, pantheonGeoA, pantheonGeoB);
-    warBtn.disabled = same || atWar || (state.faith || 0) < GEOPOLITICS_WAR_COST;
-    peaceBtn.disabled = same || !atWar || (state.faith || 0) < GEOPOLITICS_PEACE_COST;
+    warBtn.disabled = same || atWar || (!supFreeGeo && (state.faith || 0) < geoWarCost);
+    peaceBtn.disabled = same || !atWar || (!supFreeGeo && (state.faith || 0) < geoPeaceCost);
     if (same) {
       statusBadge.className = 'apo-pill warn';
       statusBadge.textContent = t('apotheosis.geo.errRegions', 'Select two distinct Tamriel regions.');

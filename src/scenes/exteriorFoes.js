@@ -76,6 +76,7 @@ import { enemyControllerHeight, idleSpriteHeight, spriteOriginY } from '../chara
 import { alignControllerToGround } from '../world/groundAlign.js';   // WOD3: CreateFoeGameObjects' drop
 import { rand } from '../formats/dfRandom.js';
 import { setEnemyAlert } from '../systems/encounters.js';
+import { AMBIENT_SOUNDS } from '../systems/ambientEffects.js';
 import { inflictPoison } from '../systems/poisons.js';
 import { onMonsterHit } from '../systems/diseases.js';   // AUDIT 24 (wave 30): the monster special-attack rider, above ground
 import { MINUTES_PER_DAY, playerWeaponHitEntity, playerWeaponKillReported, worldMinutes } from '../systems/worldTick.js';   // DISC10-D H1: OnWeaponHitEntity's one dispatcher
@@ -1139,7 +1140,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       damage = avRes.damage;
       if (avRes.phaseTriggered) {
         shake?.(1.8);
-        audio?.play3d?.(SOUND.Thunder, [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]], 1, { maxDistance: 28 });
+        audio?.play3d?.(AMBIENT_SOUNDS.storm[1], [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]], 1, { maxDistance: 28 });
         say?.(t(
           'apotheosis.endgame.phaseShiftAegisHud',
           '{name} enters Phase {phase}/3 — 4s Divine Aegis!',
@@ -1204,12 +1205,8 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
           rolls,
         });
         if (avRes?.drops?.length) {
-          const feet = collider ? floorLanding(collider, [f.ai.feet[0], f.ai.feet[1] + 0.1, f.ai.feet[2]]) : [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]];
-          if (typeof dropLoot === 'function') {
-            try { dropLoot(avRes.drops, feet); playRareDrop?.(audio, feet, avRes.drops); } catch { /* ignore */ }
-          } else {
-            f.entity.items = [...(Array.isArray(f.entity.items) ? f.entity.items : []), ...avRes.drops];
-          }
+          f.entity.items ??= [];
+          for (const drop of avRes.drops) addItem(f.entity.items, drop);
         }
         if (avRes?.message) say?.(avRes.message);
       }
@@ -2060,7 +2057,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
               portals.openMine(dest);
               f.ai.feet = [dest[0], dest[1], dest[2]];
               f.ai.velY = 0;
-              audio?.play3d?.(SOUND.Thunder, dest, 1, { maxDistance: 28 });
+              audio?.play3d?.(AMBIENT_SOUNDS.storm[1], dest, 1, { maxDistance: 28 });
               shake?.(1.0);
               say?.(t('apotheosis.endgame.avatarBlinkHud', '{name} tears through space to confront you!', { name: f.entity.apotheosisAvatar.name }));
             }

@@ -114,6 +114,9 @@ import {
   clearChampionHuntCooldown,
   ensureEndgameState,
   evaluateEndgameCrisisState,
+  abortAvatarTrialSession,
+  releaseAllPantheonWars,
+  triggerApotheosisCelebration,
   forgeSovereignGodWeapon,
   SOVEREIGN_WEAPON_TYPES,
   getPreachStatus,
@@ -4943,6 +4946,8 @@ async function handleApotheosisCommand(args = []) {
         eg.coalitionBroken = true;
         eg.coalitionDeities = [];
         eg.preTotalWarAllies = [];
+        releaseAllPantheonWars(playerEntity, nowMin);
+        triggerApotheosisCelebration();
       }
       const st = evaluateEndgameCrisisState(playerEntity, nowMin);
       return `Trial win recorded (${st.trialWins}/3). Pax Amaranth (supremeGod)=${st.supremeGod}.`;
@@ -4952,6 +4957,7 @@ async function handleApotheosisCommand(args = []) {
       for (let r = 0; r < 71; r++) setRegionInfluenceShare(playerEntity, r, 'player', 75);
       const eg = ensureEndgameState(playerEntity);
       if (eg) {
+        const wasSupreme = Boolean(eg.supremeGod);
         eg.gauntletUnlocked = true;
         eg.trialWins = 3;
         eg.supremeGod = true;
@@ -4962,6 +4968,8 @@ async function handleApotheosisCommand(args = []) {
         eg.coalitionDeities = [];
         eg.preTotalWarAllies = [];
         eg.activeTrial = null;
+        releaseAllPantheonWars(playerEntity, nowMin);
+        if (!wasSupreme) triggerApotheosisCelebration();
       }
       const st = evaluateEndgameCrisisState(playerEntity, nowMin);
       return `Pax Amaranth granted! dominated=${st.dominatedCount}/71, trialWins=${st.trialWins}/3, supremeGod=${st.supremeGod}.`;
@@ -4988,12 +4996,37 @@ async function handleApotheosisCommand(args = []) {
       });
       return `Summoning God Avatar Trial (${arg2})...`;
     }
+    if (act === 'slay' || act === 'slayall') {
+      if (!sceneCtx?.slayAvatars) {
+        return 'Avatar Trial spawner unavailable in this scene.';
+      }
+      const all = act === 'slayall';
+      const res = sceneCtx.slayAvatars(all);
+      if (!res?.count) return 'No active God Avatars found in exterior scene.';
+      const st = evaluateEndgameCrisisState(playerEntity, nowMin);
+      return `Slain ${res.count} Avatar(s): ${res.names.join(', ')}. trialWins=${st.trialWins}/3, supremeGod=${st.supremeGod}.`;
+    }
+    if (act === 'abort') {
+      const rem = sceneCtx?.abortAvatarTrial?.()?.removed ?? 0;
+      const cleared = abortAvatarTrialSession(playerEntity);
+      return `Aborted active Avatar Trial (despawned=${rem}, sessionCleared=${cleared}).`;
+    }
+    if (act === 'day') {
+      const nDays = Math.max(1, Math.min(30, parseInt(args[2] ?? '1', 10) || 1));
+      let simMin = nowMin;
+      for (let d = 0; d < nDays; d++) {
+        simMin += 1440;
+        tickPantheonDay(playerEntity, simMin);
+      }
+      const st = evaluateEndgameCrisisState(playerEntity, simMin);
+      return `Simulated ${nDays} Pantheon day(s): dominated=${st.dominatedCount}/71, coalition=${st.coalitionActive} (belowDays=${st.belowThresholdDays}), totalWar=${st.totalWarActive} (twBelowDays=${st.totalWarBelowDays}).`;
+    }
     const st = evaluateEndgameCrisisState(playerEntity, nowMin);
     return [
       `Endgame Crisis: tier=${st.crisisTier}, dominated=${st.dominatedCount}/${st.totalRegions}`,
       `Coalition=${st.coalitionActive} (Aedra=${st.aedraCount}, Daedra=${st.daedraCount}), TotalWar=${st.totalWarActive}, GauntletUnlocked=${st.gauntletUnlocked}, trialWins=${st.trialWins}/3`,
       `Pax Amaranth (Supreme God): ${st.supremeGod}, hideRadiance=${st.hideRadiance}, godWeaponForged=${st.godWeaponForged}`,
-      'Usage: apo crisis [status | seed <35|36|55|56|71> | trial [1|2|3|coalition|aedra|daedra|<godId>] | win | supreme | forge [weapon] | clear]',
+      'Usage: apo crisis [status | seed <35|36|55|56|71> | day [N] | trial [1|2|3|coalition|aedra|daedra|<godId>] | slay | slayall | abort | win | supreme | forge [weapon] | clear]',
     ].join('\n');
   }
   if (sub === 'spellsword' || sub === 'ready') {

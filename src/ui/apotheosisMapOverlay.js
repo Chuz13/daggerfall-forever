@@ -16,6 +16,7 @@ import { THEATRE_KEYS } from '../world/worldWide/worldGrid.js';
 import { regionOfTheatre } from '../formats/mapsTables.js';
 import { t } from '../systems/textManager.js';
 import {
+  PANTHEON_DEITIES,
   TAMRIEL_REGION_COUNT,
   getPantheonDeity,
   getRegionInfluence,
@@ -124,22 +125,41 @@ export function buildApotheosisMapSnapshot(entity) {
   }
 
   const summary = getGlobalInfluenceSummary(entity);
-  const topDeities = [...domCounts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 4)
+  const sortEntries = (entries) => entries
     .map(([id, count]) => ({
       id,
-      name: domNames.get(id) ?? id,
+      name: domNames.get(id) ?? (id === 'player' ? t('apotheosis.map.you', 'Your Cult') : (getPantheonDeity(id)?.name ?? id)),
       count,
       colorCss: deityMapColorCss(id),
-    }));
+    }))
+    .sort((a, b) => (b.count - a.count) || a.name.localeCompare(b.name));
+
+  const topDeities = sortEntries([...domCounts.entries()]).slice(0, 4);
+
+  const ascended = Boolean(entity?.apotheosis?.ascended);
+  const allEntries = [];
+  if (ascended || playerDominatedCount > 0) {
+    allEntries.push(['player', domCounts.get('player') || 0]);
+  }
+  for (const d of PANTHEON_DEITIES) {
+    allEntries.push([d.id, domCounts.get(d.id) || 0]);
+  }
+  const allDeities = sortEntries(allEntries);
+  if (ascended || playerDominatedCount > 0) {
+    const pIdx = allDeities.findIndex((d) => d.id === 'player');
+    if (pIdx > 0) {
+      const [pEntry] = allDeities.splice(pIdx, 1);
+      allDeities.unshift(pEntry);
+    }
+  }
 
   return {
-    ascended: Boolean(entity?.apotheosis?.ascended),
+    ascended,
     regions,
     playerDominatedCount,
     avgPlayerShare: Number(summary?.avgShares?.player ?? 0) || 0,
     topDeities,
+    allDeities,
     sig: sigParts,
   };
 }

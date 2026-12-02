@@ -1095,6 +1095,9 @@ export function restorePlayer(entity, snap, spellsByIndex = null, { dryRun = fal
       ...(snap.apotheosis.roadBlessing !== undefined
         ? { roadBlessing: snap.apotheosis.roadBlessing && typeof snap.apotheosis.roadBlessing === 'object' ? structuredClone(snap.apotheosis.roadBlessing) : null }
         : {}),
+      ...(snap.apotheosis.endgame !== undefined
+        ? { endgame: snap.apotheosis.endgame && typeof snap.apotheosis.endgame === 'object' ? structuredClone(snap.apotheosis.endgame) : null }
+        : {}),
     }
     : null;
   // E4: `entity.GoldPieces = data.playerEntity.goldPieces`

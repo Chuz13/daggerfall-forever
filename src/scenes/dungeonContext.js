@@ -8230,6 +8230,36 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       // FLYERS fall out of the air, swimmers freeze.
       applyEnemyMotorEffectFlags(f.ai, f.entity);   // A5: Levitate.SetEnemyMotor's IsLevitating, folded from the effect's presence
       f.ai.update(foeFrameDt(dt), _pf, _armed(f, _senses, _roomFoe), _fParalyzed, _fPaused);   // E2 senses + pursuit; P13: the stealth context; MT-iv: the target machine; AUDIT WORLD3 D1: the peers only for a foe the stream carries
+      if (
+        playerEntity?.apotheosis?.endgame?.supremeGod &&
+        !playerEntity.apotheosis.endgame.hideRadiance &&
+        (!onlineRoom() || !_roomFoe) &&
+        !f.dead &&
+        f.ai &&
+        (f.entity?.level ?? 1) < 20 &&
+        !f.questBehaviour &&
+        !f.entity?.revenant &&
+        !f.entity?.staffBoss &&
+        !f.entity?.raidLeader &&
+        !f.entity?.apotheosisAvatar &&
+        !f.entity?.apotheosisEnemyChampion &&
+        !f.entity?.fearless &&
+        !f.entity?.shadowBoss &&
+        !f._isSparring &&
+        !f.allied &&
+        !f.scattering &&
+        f.ai.isHostile &&
+        f.ai.inSight &&
+        f.ai.fleeLeft <= 0 &&
+        _pf
+      ) {
+        const aweDist = Math.hypot(_pf[0] - f.ai.feet[0], _pf[2] - f.ai.feet[2]);
+        const aweNow = Date.now();
+        if (aweDist < 16 && (!f._aweFleeAt || aweNow - f._aweFleeAt > 6000)) {
+          f._aweFleeAt = aweNow;
+          f.ai.flee(_pf, 6, 1.15);
+        }
+      }
       _tgt = _targetFeet(f);   // MT-iv: whatever it SELECTED
       // REVENANT-DUNGEON (systems/revenant/revenant.js revenantFleeStep - the open world's own law): a special foe MINE ALONE (offline,
       // or past the room's shared run - a room's layout foe vanishing on one client would leave it standing on the rest)

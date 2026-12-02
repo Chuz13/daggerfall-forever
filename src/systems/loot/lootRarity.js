@@ -2573,6 +2573,7 @@ export function rarityTint(item) {
 /** The data attribute the enhanced skin's rows wear, or null. */
 export function rarityAttr(item) {
   if (!lootRarityOn()) return null;
+  if (item?.apotheosisGodWeapon) return 'legendary';
   const tier = rarityOf(item);
   return tier === 'common' ? null : tier;
 }
