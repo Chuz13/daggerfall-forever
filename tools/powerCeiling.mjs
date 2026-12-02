@@ -187,6 +187,7 @@ export function measureBlowTops() {
     firmament: firmamentBlowTop(),
     mastery: masteryBlowTop(),
     martial: MARTIAL_BLOW_MOST,
+    racial: 25, // Nord <35% HP & Wood Elf unaware sneak blow (+25% in racialOverhaul.js)
   };
 }
 /** THE GUARDS' KEEPS, the least share of a hurt each registry leaves (playerEntity.js playerDamageMods). */

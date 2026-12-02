@@ -15,6 +15,7 @@ import { RACES } from './races.js';
 import { SKILLS } from './skills.js';
 import { WEAPONS, weaponSkillUsed } from '../characters/weapons.js';
 import { isHandWraps } from '../characters/handWrapsIds.js';
+import { blowRoom } from './powerCeiling.js';
 
 const WEAPON_TYPE_BOW = 14; // WEAPON_TYPES.Bow (kept inline to avoid fpsWeapon -> weaponWidget cycle)
 const TORCH_TEMPLATE = 247; // UselessItems2.Torch (kept inline to avoid handheldTorches -> weaponWidget -> fpsWeapon cycle)
@@ -115,11 +116,13 @@ function racialBlowMod(weapon, damage, attacker, _target, info) {
     const maxHp = attacker.maxHealth ?? 0;
     const hp = attacker.health ?? 0;
     if (!isBow && maxHp > 0 && hp / maxHp < 0.35) {
-      return Math.round(damage * 1.25);
+      const pct = blowRoom(25, 'racial');
+      return pct > 0 ? Math.round(damage * (1 + pct / 100)) : damage;
     }
   } else if (attacker.raceId === RACES.WoodElf) {
     if (info?.unaware === true) {
-      return Math.round(damage * 1.25);
+      const pct = blowRoom(25, 'racial');
+      return pct > 0 ? Math.round(damage * (1 + pct / 100)) : damage;
     }
   }
   return damage;
