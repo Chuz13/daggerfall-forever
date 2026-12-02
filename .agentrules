@@ -111,9 +111,19 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
     - Lead every completion report with 2–4 concise plain-language bullets stating **what changed in the game for the player** and the **verification verdict**. Keep file paths and code-level details brief below or on request.
 22. **VISUAL BEFORE/AFTER VERIFICATION (Скриншоты «до/после» для визуальных правок)**:
     - For changes affecting rendering, shaders, 3D meshes, lighting, or noticeable UI layout, capture fixed-view `before` and `after` screenshots (via `tools/screenshot.mjs`, `tools/lib/liveE2e.mjs`, or the relevant probe with `ARENA2_PATH`), inspect both images via `read_file` (with final visual review by the planning model), and present them to "13" on significant visual changes. Skip only for purely textual/trivial tweaks or non-visual logic, and note if skipped.
-23. **SESSION STATUS & IDEAS DISCIPLINE (`STATUS.md` и `IDEAS.md`)**:
-    - Read root `STATUS.md` at the start of a new session to restore current context. Update `STATUS.md` only when finishing a task or commit, removing stale items and strictly keeping at most the **10 most recent entries (FIFO — drop the oldest when adding a new one)** so the file stays compact.
+23. **FEATURE REGISTRY & IDEAS DISCIPLINE (`DFF_Changes.md` и `IDEAS.md`)**:
+    - Read root `DFF_Changes.md` at the start of every session and before modifying any DFF subsystem or triaging failing tests so all intentional DFF mechanics and design decisions stay in context (`STATUS.md` is retired).
+    - Update `DFF_Changes.md` whenever a completed, cohesive feature, gameplay mechanic, or systemic improvement is finished/merged (high-level only: essence, design intent, key modules — no intermediate bugfixes or drafts).
     - Record useful new ideas, optimizations, or follow-up improvements noticed during work into root `IDEAS.md` instead of building them unasked. Never implement items from `IDEAS.md` without explicit approval from "13"; remove items once implemented or declined.
+24. **TEST TRIAGE & DESIGN-INTENT GATE (Тест ≠ истина, сначала докажи намерение)**:
+    - A failing test is NEVER automatic proof that `src/` is wrong — especially in a fork with thousands of inherited upstream DFO tests.
+    - Before editing `src/` to satisfy ANY failing test, you MUST:
+      1. Check `DFF_Changes.md`, `docs/`, and `git log` / `git blame` on the failing code path in `src/` to verify why it exists.
+      2. Classify every failure explicitly as one of:
+         - **`[BUG]`** — proven accidental regression, runtime crash, TDZ, or contract break in `src/` → fix `src/`.
+         - **`[DFF-INTENT]`** — `src/` reflects an intentional DFF feature or design decision while the test expects old DFO/prior behavior → **FORBIDDEN to modify `src/`**; update only the test (or isolate it from the DFF suite).
+         - **`[CONFLICT]`** — a real tension between an intentional DFF feature and a valuable engine invariant → **HARD STOP before editing `src/`**, explain both sides clearly, and get explicit direction from "13".
+    - **No Feature Rollback For Green Tests**: Never remove, weaken, or revert any player-facing DFF mechanic, visual upgrade, balance rule, or QoL default solely to make a test pass without explicit approval from "13".
    
 # Repository Integrity & Destructive Command Restrictions
 1. FORBIDDEN GIT COMMANDS: Never execute destructive git operations:
