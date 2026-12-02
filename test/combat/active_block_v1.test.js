@@ -11,6 +11,8 @@ import {
   createBindings,
   resetDefaults,
   setBinding,
+  getBinding,
+  adoptBlockParryKey,
 } from '../../src/systems/inputActions.js';
 import {
   setBindings,
@@ -62,6 +64,16 @@ test('Stage 3 settings & keybind registry parity', () => {
 
   const codes = DEFAULT_BINDINGS.map(([c]) => c);
   assert.equal(new Set(codes).size, codes.length, 'no duplicate default bindings');
+  assert.ok(DEFAULT_BINDINGS.some(([c, a]) => c === 'Mouse2' && a === 'BlockParry'), 'BlockParry bound to Mouse2 by default');
+  assert.ok(!DEFAULT_BINDINGS.some(([, a]) => a === 'PartyPing'), 'PartyPing unbound by default');
+});
+
+test('adoptBlockParryKey migrates stock Mouse2 PartyPing onto BlockParry', () => {
+  const s = createBindings();
+  setBinding(s, 'Mouse2', 'PartyPing');
+  assert.equal(adoptBlockParryKey(s), true);
+  assert.equal(getBinding(s, 'BlockParry'), 'Mouse2');
+  assert.equal(getBinding(s, 'PartyPing'), null);
 });
 
 test('Modern Mouse Combat toggle swaps swing/block without breaking classic defaults', () => {
@@ -74,7 +86,7 @@ test('Modern Mouse Combat toggle swaps swing/block without breaking classic defa
     assert.equal(modernMouseCombatOn(), false);
     assert.equal(swingButton(), 2, 'classic: RMB (DOM 2 / Mouse1) swings');
     assert.equal(held(new Set(['Mouse0']), 'ActivateCenterObject'), true, 'classic: LMB activates');
-    assert.equal(blockActionHeld(new Set(['Mouse2'])), true, 'classic: MMB fallback blocks');
+    assert.equal(blockActionHeld(new Set(['Mouse2'])), true, 'classic: Mouse2 (BlockParry default) blocks');
     assert.equal(blockActionHeld(new Set(['Mouse1'])), false, 'classic: RMB does not block');
 
     setPref('modernMouseCombat', true);
@@ -228,22 +240,27 @@ test('performShove pushes & staggers frontal foes only and drawBlockHud renders 
     const frontFoe = { dead: false, entity: { health: 40 }, ai: { feet: [0, 0, 1.5], knockbackSpeed: 0 } };
     const rearFoe = { dead: false, entity: { health: 40 }, ai: { feet: [0, 0, -1.5], knockbackSpeed: 0 } };
     const farFoe = { dead: false, entity: { health: 40 }, ai: { feet: [0, 0, 8.0], knockbackSpeed: 0 } };
+    const shoveClips = [];
+    const shoveAudio = { playOneShot: (clip) => shoveClips.push(clip) };
 
     const res = performShove({
       playerPos: [0, 0, 0],
       playerYaw: 0,
       foes: [frontFoe, rearFoe, farFoe],
       profile: BLOCK_PROFILES.heavyShield,
+      audio: shoveAudio,
     });
     assert.equal(res.hitCount, 1);
     assert.ok(frontFoe.ai.knockbackSpeed > 0 && frontFoe.ai.staggerUntil > 0, 'frontal foe pushed & staggered');
     assert.equal(rearFoe.ai.knockbackSpeed, 0, 'rear foe untouched');
     assert.equal(farFoe.ai.knockbackSpeed, 0, 'out-of-range foe untouched');
+    assert.ok(shoveClips.includes(105) && shoveClips.includes(7), 'shove plays SwingLowPitch(105) and PlayerDoorBash(7)');
+    assert.ok(!shoveClips.includes(421), 'shove never plays chime 421');
 
     const quads = [];
-    const mockRenderer = { drawColoredQuad: (x, y, w, h, c) => quads.push({ x, y, w, h, c: [...c] }) };
+    const mockRenderer = { drawScreenQuad: (_tex, rect, _uv, col) => quads.push({ ...rect, c: [...col] }) };
     drawBlockHud(mockRenderer, { width: 1280, height: 720 }, { entity, cursorActive: false });
-    assert.ok(quads.length >= 10, 'drawBlockHud draws stamina shield quads');
+    assert.ok(quads.length >= 10, 'drawBlockHud draws stamina shield quads via drawScreenQuad');
   } finally {
     resetActiveBlock();
     setPref('activeBlock', prevBlock);

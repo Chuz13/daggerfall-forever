@@ -2001,14 +2001,26 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         paused: !!technique?.blocked?.(),
       });
       const bv = blockVisualState();
-      if (shieldOn()) shield.setManualBlock?.(blk.blocking, bv.recoil);
+      if (shieldOn()) shield.setManualBlock?.(blk.blocking, bv.recoil, bv.shove);
       if (fpArm.ready()) {
+        fpArm.setBlockState?.(
+          bv.guard > 0.005 || bv.shove > 0.005
+            ? {
+                guard: bv.guard,
+                shove: bv.shove,
+                recoil: bv.recoil,
+                hasShield: !!shieldItem()?.isShield,
+                dualWield: pairUp(),
+                twoHanded: blk.profile?.kind === 'twoHanded',
+              }
+            : null,
+        );
         fpArm.setBlockPose?.(
           bv.guard > 0.005 || bv.shove > 0.005
             ? {
-                pitch: -0.22 * bv.guard + 0.14 * bv.shove - 0.10 * bv.recoil,
-                back: -0.06 * bv.guard + 0.09 * bv.shove - 0.05 * bv.recoil,
-                down: -0.05 * bv.guard + 0.04 * bv.recoil,
+                pitch: -0.14 * bv.guard + 0.16 * bv.shove - 0.10 * bv.recoil,
+                back: -0.05 * bv.guard + 0.10 * bv.shove - 0.05 * bv.recoil,
+                down: -0.04 * bv.guard + 0.04 * bv.recoil,
               }
             : null,
         );
@@ -2608,7 +2620,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         const m = playerWeapon.machine;
         const tick = m.tick ?? (m.isBow ? CLASSIC_UPDATE_INTERVAL : getMeleeWeaponAnimTime(playerWeapon.liveSpeed, playerWeapon.animCtx?.()));
         const classicT = m.state !== 'Idle' && tick > 0 ? Math.max(0, Math.min(1, m.acc / tick)) : 0;
-        const o = { widget, widgetOn: widgetOn(), shown: spriteShown(), tint: fpTint, offsetHeight: weaponOffsetHeight() - climbDrop(_climbLower, c.height), running: false, t: classicT, dt: _lastDt };
+        const o = { widget, widgetOn: widgetOn(), shown: spriteShown(), tint: fpTint, offsetHeight: weaponOffsetHeight() - climbDrop(_climbLower, c.height), running: false, t: classicT, dt: _lastDt, block: blockVisualState() };
         for (const h of twoHands.drawOrder()) {
           if (h !== gh) { twoHands.drawPair(renderer, c, { ...o, only: h, artFor: (hand) => artFor(playerWeapon.handItem(hand)), glowFor: handGlowOf }); continue; }
           const art = artFor(playerWeapon.handItem(gh));
@@ -2622,7 +2634,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         const m = playerWeapon.machine;
         const tick = m.tick ?? (m.isBow ? CLASSIC_UPDATE_INTERVAL : getMeleeWeaponAnimTime(playerWeapon.liveSpeed, playerWeapon.animCtx?.()));
         const classicT = m.state !== 'Idle' && tick > 0 ? Math.max(0, Math.min(1, m.acc / tick)) : 0;
-        const o = { widget, widgetOn: widgetOn(), shown: spriteShown(), tint: fpTint, offsetHeight: weaponOffsetHeight() - climbDrop(_climbLower, c.height), t: classicT, dt: _lastDt };   // CLIMB4: lowered for the climb, as the one sprite is
+        const o = { widget, widgetOn: widgetOn(), shown: spriteShown(), tint: fpTint, offsetHeight: weaponOffsetHeight() - climbDrop(_climbLower, c.height), t: classicT, dt: _lastDt, block: blockVisualState() };   // CLIMB4: lowered for the climb, as the one sprite is
         // TWO-HANDS (AUDIT): the running fists first, then the pair over them - a punch thrown on the run is drawn from its
         // first frame, over the other fist easing from the pump to its guard (drawRun leaves the striking hand to drawPair)
         if (runDrawn) twoHands.drawRun(renderer, c, artFor(null), { ...(pairUp() && shown() ? o : { ...o, shown: false }), glowFor: handGlowOf });   // HAND-WRAPS: the running fists in their wraps' glow

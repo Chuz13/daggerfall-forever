@@ -194,7 +194,7 @@ import { stockTravelingMerchantTrunk, executeRoadsideFenceSale } from '../system
 import { MOBILE_TYPES } from '../characters/mobile/mobileTypes.js';
 import { setSyntheticTimeIncrease } from '../systems/effectBroker.js';   // AUDIT 63 F13: DaggerfallTravelPopUp_OnPostFastTravel (EntityEffectBroker.cs:846-847)
 import { tallySwingSkills, SWING_FATIGUE_COST, swingFatigueCost, playerPainVoice, playPlayerVoice, makeEnemiesHostile, isBowWeapon, enemyHeavyPainVoice, playerClimbStrain, aimedBlowInfo, playerBlowFrame, setWindupAtMeListener } from './hostCombat.js';   // ROAD-B: GameManager.MakeEnemiesHostile
-import { flashPlayerDamage } from '../ui/damageFlash.js';
+import { flashPlayerDamage, shakePlayerDamage } from '../ui/damageFlash.js';
 import { knockedDown, playerStaggerLocked, applyPlayerStagger, clearPlayerStagger } from '../systems/blowEffects.js';   // TELL6e: knocked down, no swing
 import { resetVitalsDetector } from '../ui/hud/hudVitals.js';   // BLOOD AUDIT 5: the load's detector reset   // AUDIT 24 (wave 46): the arrow owes the flash too   // AUDIT 23 (C14)
 import { hudFade } from '../ui/fadeLayer.js';   // D4: performFastTravel's and TeleportAway's fade from black
@@ -31477,6 +31477,18 @@ export async function bootWorld(canvas, renderer, params, status) {
       else if (player?.pos) { player.pos[0] = x; player.pos[1] = y; player.pos[2] = z; }
     },
     getPlayerPos: () => (player?.pos ? [...player.pos] : (cam?.pos ? [...cam.pos] : null)),
+    getPlayerYaw: () => cam?.yaw ?? 0,
+    audio,
+    combatFx: (r, at, o) => (modes?.mode === 'exterior' ? magic?.techniqueFx?.(r, at, o) : modes?.combatFx?.(r, at, o)),
+    shake: (k) => shakePlayerDamage?.(k),
+    shoveNearby: () => {
+      const p = player?.pos ?? cam?.pos;
+      if (!p) return null;
+      if (modes?.mode !== 'exterior') return modes?.shoveNearby?.(p, cam?.yaw ?? 0) ?? { hitCount: 0 };
+      const a = exteriorFoes?.shoveFoes?.(p, cam?.yaw ?? 0)?.hitCount ?? 0;
+      const b = cityGuards?.shoveFoes?.(p, cam?.yaw ?? 0)?.hitCount ?? 0;
+      return { hitCount: a + b };
+    },
     getRegionIndex: () => _musicLoc?.regionIndex ?? _questRegionIndex() ?? 17,
     killAllFoes: () => {
       const isProtected = (f) => !!(

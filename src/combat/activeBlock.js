@@ -13,10 +13,12 @@ import { showWord } from '../ui/hitNumbers.js';
 import { t } from '../systems/textManager.js';
 import { triggerHitstop, triggerSlowMo } from './combatFeel.js';
 import { maxFatigue } from '../systems/statMods.js';
+import { crosshairCentreY } from '../ui/hud/hudCrosshair.js';
 
 registerModernMouseReader(() => getPref('modernMouseCombat') === true);
 
 export const activeBlockOn = () => getPref('activeBlock') !== false;
+export const combatParryGlintOn = () => getPref('combatParryGlint') !== false;
 
 const PARRY_CLIP_FIRST = 428; // SOUND.Parry1 .. SOUND.Parry9 (428..436)
 const SHOVE_COOLDOWN_S = 0.65;
@@ -277,7 +279,7 @@ const _classicGlint = [1.0, 0.80, 0.34, 0];
 
 /** Subtle warm parry-timing flash on classic 2D foes mid-swing when Enhanced AI windup glints aren't active. */
 export function classicAttackGlint(foe, reduced = false) {
-  if (!activeBlockOn() || !foe || foe.dead) return null;
+  if (!activeBlockOn() || !combatParryGlintOn() || !foe || foe.dead) return null;
   if (foe.mobile?.state !== 'attack' || foe.mobile?._struck !== false) return null;
   _classicGlint[3] = reduced ? 0.32 : 0.58;
   return _classicGlint;
@@ -360,7 +362,7 @@ export function resolveIncomingBlock({
     playerEntity.fatigue = Math.min(maxF, (Number(playerEntity.fatigue) || 0) + Math.round(maxF * 0.06));
 
     if (fxAt) spawnMeleeFx?.('parryBurst', fxAt);
-    audio?.playOneShot?.(SOUND.Parry6, 0.95, 1.18);
+    audio?.playOneShot?.(SOUND.Parry6, 1.0, 1.22);
     showWord('Parry', 'perfect');
     triggerHitstop(0.055);
     triggerSlowMo({ durationS: 0.18, scale: 0.45 });
@@ -391,8 +393,9 @@ export function resolveIncomingBlock({
     _state.hudFade = HUD_FADE_S;
 
     const brokenDamage = Math.max(remainingDamage, Math.round(damage * 0.65));
-    applyPlayerStagger({ motor: playerMotor, entity: playerEntity, shake, bypassGuard: true });
-    audio?.playOneShot?.(PARRY_CLIP_FIRST + 2, 0.95, 0.68);
+    applyPlayerStagger({ motor: playerMotor, entity: playerEntity, shake, bypassGuard: true, lockSeconds: 1.25 });
+    audio?.playOneShot?.(SOUND.FallHard, 0.98, 0.65);
+    audio?.playOneShot?.(PARRY_CLIP_FIRST + 2, 0.88, 0.62);
     say?.(t('combat.guardBroken', 'Guard broken!'));
     showWord('Guard Break', 'word');
     shake?.(0.42);
@@ -407,7 +410,8 @@ export function resolveIncomingBlock({
   _state.hudFade = HUD_FADE_S;
 
   const clip = PARRY_CLIP_FIRST + (Math.random() < 0.5 ? 0 : 4);
-  audio?.playOneShot?.(clip, 0.85, 0.92 + Math.random() * 0.14);
+  audio?.playOneShot?.(SOUND.PlayerDoorBash, 0.68, 1.15);
+  audio?.playOneShot?.(clip, 0.78, 0.94 + Math.random() * 0.14);
   if (fxAt) spawnMeleeFx?.('armorClang', fxAt);
   showWord('Blocked', 'word');
   kickFx({ pitch: -0.6, roll: 0.45 }, { y: 0.012 }, 1);
@@ -425,7 +429,7 @@ export function performShove({
   spawnMeleeFx = null,
 } = {}) {
   const p = profile ?? _state.profile ?? BLOCK_PROFILES.oneHanded;
-  audio?.playOneShot?.(SOUND.SwingMedium ?? 421, 0.8, 0.78);
+  audio?.playOneShot?.(SOUND.SwingLowPitch, 0.92, 0.85);
 
   if (!playerPos || !foes) return { hitCount: 0 };
 
@@ -455,7 +459,7 @@ export function performShove({
   }
 
   if (hitCount > 0) {
-    audio?.playOneShot?.(PARRY_CLIP_FIRST, 0.65, 1.05);
+    audio?.playOneShot?.(SOUND.PlayerDoorBash, 0.82, 1.05);
     triggerHitstop(0.03);
     showWord('Shove', 'word');
   }
@@ -463,14 +467,16 @@ export function performShove({
   return { hitCount };
 }
 
-// Preallocated scratch colors for drawBlockHud (zero per-frame GC)
-const _cBg = [0.06, 0.06, 0.08, 0.72];
-const _cBorder = [0.68, 0.70, 0.76, 0.88];
-const _cParry = [1.0, 0.86, 0.34, 0.96];
-const _cBroken = [0.95, 0.22, 0.18, 0.96];
-const _cFillFull = [0.36, 0.76, 0.98, 0.95];
-const _cFillLow = [0.94, 0.45, 0.24, 0.95];
-const _cFillEmpty = [0.16, 0.18, 0.22, 0.55];
+// Preallocated scratch colors & rect for drawBlockHud (zero per-frame GC)
+const _cBg = [0.06, 0.06, 0.08, 0.78];
+const _cBorder = [0.76, 0.78, 0.84, 0.92];
+const _cParry = [1.0, 0.86, 0.34, 0.98];
+const _cBroken = [0.95, 0.22, 0.18, 0.98];
+const _cFillFull = [0.36, 0.78, 0.98, 0.96];
+const _cFillLow = [0.94, 0.45, 0.24, 0.96];
+const _cFillEmpty = [0.16, 0.18, 0.22, 0.58];
+const _pipRect = { x: 0, y: 0, w: 0, h: 0 };
+const _pipBlend = { blend: true };
 
 /** Draws Vermintide-style stamina shield pips below the crosshair while blocking or fading out. */
 export function drawBlockHud(renderer, canvas, {
@@ -481,7 +487,7 @@ export function drawBlockHud(renderer, canvas, {
 } = {}) {
   if (!activeBlockOn() || cursorActive) return;
   if (!_state.active && _state.hudFade <= 0 && !isRiposteReady()) return;
-  if (!renderer?.drawColoredQuad || !canvas) return;
+  if (!renderer?.drawScreenQuad || !canvas) return;
 
   const w = Number(canvas.width) || 320;
   const h = Number(canvas.height) || 200;
@@ -491,12 +497,12 @@ export function drawBlockHud(renderer, canvas, {
   const fatRatio = entity ? Math.max(0, Math.min(1, (Number(entity.fatigue) || 0) / maxF)) : 1;
 
   const alpha = _state.active ? 1 : Math.max(0, Math.min(1, _state.hudFade / HUD_FADE_S));
-  const pipW = Math.round(12 * s);
-  const pipH = Math.round(13 * s);
-  const gap = Math.round(4 * s);
+  const pipW = Math.round(13 * s);
+  const pipH = Math.round(14 * s);
+  const gap = Math.round(5 * s);
   const totalW = pips * pipW + (pips - 1) * gap;
   const cx = Math.round(w * 0.5);
-  const cy = Math.round((h - (Number(largeHudHeight) || 0)) * 0.5 + 24 * s);
+  const cy = Math.round(crosshairCentreY(h, largeHudHeight) + 26 * s);
   const startX = Math.round(cx - totalW * 0.5);
 
   const parryHot = (_state.active && _state.parryRemaining > 0) || _state.flashTimer > 0 || isRiposteReady();
@@ -504,29 +510,34 @@ export function drawBlockHud(renderer, canvas, {
   const borderCol = brokenHot ? _cBroken : parryHot ? _cParry : _cBorder;
   const fillCol = fatRatio < 0.28 ? _cFillLow : _cFillFull;
 
-  _cBg[3] = 0.72 * alpha;
-  borderCol[3] = (parryHot || brokenHot ? 0.98 : 0.85) * alpha;
-  fillCol[3] = 0.95 * alpha;
-  _cFillEmpty[3] = 0.55 * alpha;
+  _cBg[3] = 0.78 * alpha;
+  borderCol[3] = (parryHot || brokenHot ? 0.98 : 0.90) * alpha;
+  fillCol[3] = 0.96 * alpha;
+  _cFillEmpty[3] = 0.58 * alpha;
 
   const filledExact = fatRatio * pips;
   for (let i = 0; i < pips; i++) {
     const px = startX + i * (pipW + gap);
     const py = cy;
     // Outer border shield quad
-    renderer.drawColoredQuad(px - 1, py - 1, pipW + 2, pipH + 2, borderCol);
+    _pipRect.x = px - 1; _pipRect.y = py - 1; _pipRect.w = pipW + 2; _pipRect.h = pipH + 2;
+    renderer.drawScreenQuad(null, _pipRect, undefined, borderCol, _pipBlend);
     // Dark inner plate
-    renderer.drawColoredQuad(px, py, pipW, pipH, _cBg);
+    _pipRect.x = px; _pipRect.y = py; _pipRect.w = pipW; _pipRect.h = pipH;
+    renderer.drawScreenQuad(null, _pipRect, undefined, _cBg, _pipBlend);
     // Stamina fill (full, partial, or empty)
     const share = Math.max(0, Math.min(1, filledExact - i));
     if (share > 0.05) {
       const fh = Math.max(2, Math.round((pipH - 2) * share));
-      renderer.drawColoredQuad(px + 1, py + pipH - 1 - fh, pipW - 2, fh, fillCol);
+      _pipRect.x = px + 1; _pipRect.y = py + pipH - 1 - fh; _pipRect.w = pipW - 2; _pipRect.h = fh;
+      renderer.drawScreenQuad(null, _pipRect, undefined, fillCol, _pipBlend);
     } else {
-      renderer.drawColoredQuad(px + 1, py + 1, pipW - 2, pipH - 2, _cFillEmpty);
+      _pipRect.x = px + 1; _pipRect.y = py + 1; _pipRect.w = pipW - 2; _pipRect.h = pipH - 2;
+      renderer.drawScreenQuad(null, _pipRect, undefined, _cFillEmpty, _pipBlend);
     }
     // Small bottom shield tip accent
-    renderer.drawColoredQuad(px + 2, py + pipH + 1, Math.max(2, pipW - 4), 2, borderCol);
+    _pipRect.x = px + 2; _pipRect.y = py + pipH + 1; _pipRect.w = Math.max(2, pipW - 4); _pipRect.h = 2;
+    renderer.drawScreenQuad(null, _pipRect, undefined, borderCol, _pipBlend);
   }
 }
 
@@ -543,13 +554,13 @@ export function triggerActiveBlockDemo(kind = 'parry', {
   playerYaw = 0,
 } = {}) {
   const k = String(kind || 'parry').toLowerCase();
-  _state.hudFade = HUD_FADE_S;
+  _state.hudFade = 2.4;
   if (k === 'parry') {
     _state.riposteRemaining = RIPOSTE_WINDOW_S;
     _state.recoil = 0.85;
-    _state.flashTimer = 0.35;
+    _state.flashTimer = 1.6;
     if (hitPos) spawnMeleeFx?.('parryBurst', hitPos);
-    audio?.playOneShot?.(SOUND.Parry6, 0.95, 1.18);
+    audio?.playOneShot?.(SOUND.Parry6, 1.0, 1.22);
     showWord('Parry', 'perfect');
     triggerHitstop(0.055);
     triggerSlowMo({ durationS: 0.18, scale: 0.45, force: true });
@@ -558,6 +569,7 @@ export function triggerActiveBlockDemo(kind = 'parry', {
   }
   if (k === 'block') {
     _state.recoil = 0.65;
+    audio?.playOneShot?.(SOUND.PlayerDoorBash, 0.72, 1.12);
     audio?.playOneShot?.(PARRY_CLIP_FIRST, 0.85, 0.96);
     if (hitPos) spawnMeleeFx?.('armorClang', hitPos);
     showWord('Blocked', 'word');
@@ -568,10 +580,11 @@ export function triggerActiveBlockDemo(kind = 'parry', {
     _state.active = false;
     _state.guardBlend = 0;
     _state.recoil = 1.0;
-    _state.flashTimer = -0.55;
+    _state.flashTimer = -1.8;
     if (playerEntity) playerEntity.fatigue = 0;
-    applyPlayerStagger({ entity: playerEntity, shake, bypassGuard: true });
-    audio?.playOneShot?.(PARRY_CLIP_FIRST + 2, 0.95, 0.68);
+    applyPlayerStagger({ entity: playerEntity, shake, bypassGuard: true, lockSeconds: 2.2 });
+    audio?.playOneShot?.(SOUND.FallHard, 0.98, 0.65);
+    audio?.playOneShot?.(PARRY_CLIP_FIRST + 2, 0.88, 0.62);
     say?.(t('combat.guardBroken', 'Guard broken!'));
     showWord('Guard Break', 'word');
     shake?.(0.42);

@@ -336,6 +336,7 @@ export function createShieldWidget({
     spelled: false,
     manualBlock: false,
     manualBlockWas: false,
+    manualShove: 0,
     lastTemplate: -1,
     flipped: false,
     conditionPrevious: 0,
@@ -895,7 +896,13 @@ export function createShieldWidget({
       }
     }
 
-    // ---- RECOIL (IL 0x876-0x955) ----
+    // ---- RECOIL & MANUAL SHOVE (IL 0x876-0x955) ----
+    if (w.manualShove > 0.005) {
+      const sh = w.manualShove;
+      const sxSign = w.flipped ? 1 : -1;
+      w.position = add2(w.position, [sxSign * w.screenRect.width * 0.06 * sh, -w.screenRect.height * 0.05 * sh]);
+      w.scale = add2(w.scale, [0.28 * sh, 0.28 * sh]);
+    }
     if (w.s.recoil) {
       if (!settled || w.frameCurrent !== 0) {
         w.recoilCurrent = [0, 0];
@@ -963,8 +970,9 @@ export function createShieldWidget({
     endOfFrame,
     onAttackDamageCalculated,
     offFrame,
-    setManualBlock(active, recoilMag = 0) {
+    setManualBlock(active, recoilMag = 0, shoveMag = 0) {
       w.manualBlock = !!active;
+      w.manualShove = Math.max(0, Number(shoveMag) || 0);
       if (recoilMag > 0 && w.recoilCurrent[0] < recoilMag * 0.4) {
         w.recoilCurrent = add2(w.recoilCurrent, [recoilMag * 0.35, recoilMag * 0.35]);
       }

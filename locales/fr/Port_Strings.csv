@@ -11551,3 +11551,5 @@ features.combatBloodLens.note,"Gouttes de sang ennemi directionnelles sur les bo
 features.combatBloodLens.off,Désactivé
 features.combatBloodLens.subtle,Discret
 features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Reflet d’attaque ennemie (parade)
+features.combatParryGlint.note,Légère lueur dorée sur les ennemis 2D classiques pendant l’élan avant l’impact pour faciliter la parade sans Enhanced AI.

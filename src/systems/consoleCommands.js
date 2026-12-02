@@ -201,7 +201,7 @@ import {
   combatHitstopTier,
   combatBloodLensTier,
 } from '../combat/combatFeel.js';
-import { activeBlockOn, blockProfileFor, triggerActiveBlockDemo } from '../combat/activeBlock.js';
+import { activeBlockOn, combatParryGlintOn, blockProfileFor, triggerActiveBlockDemo } from '../combat/activeBlock.js';
 import { modernMouseCombatOn } from '../ui/input.js';
 import { bloodAtlas } from '../combat/blood/bloodArt.js';
 import {
@@ -5690,6 +5690,22 @@ function handleCombatBloodLensCommand(args) {
   return 'Usage: combat_blood_lens [off|subtle|vermintide|status]';
 }
 
+function handleCombatParryGlintCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'on' || sub === 'true' || sub === '1') {
+    setPref('combatParryGlint', true);
+    return 'combatParryGlint -> on';
+  }
+  if (sub === 'off' || sub === 'false' || sub === '0') {
+    setPref('combatParryGlint', false);
+    return 'combatParryGlint -> off';
+  }
+  if (sub === 'status' || !args?.length) {
+    return `combatParryGlint=${combatParryGlintOn()} activeBlock=${activeBlockOn()}`;
+  }
+  return 'Usage: combat_parry_glint [on|off|status]';
+}
+
 function handleCombatPresetCommand(args) {
   const sub = String(args?.[0] ?? 'status').toLowerCase();
   if (sub === 'vermintide') {
@@ -5697,24 +5713,27 @@ function handleCombatPresetCommand(args) {
     setPref('combatHitstop', 'full');
     setPref('activeBlock', true);
     setPref('combatBloodLens', 'vermintide');
-    return 'combat_preset -> vermintide (feel=modern hitstop=full block=true bloodLens=vermintide)';
+    setPref('combatParryGlint', true);
+    return 'combat_preset -> vermintide (feel=modern hitstop=full block=true bloodLens=vermintide parryGlint=true)';
   }
   if (sub === 'subtle') {
     setPref('combatFeel', 'subtle');
     setPref('combatHitstop', 'hitstop');
     setPref('activeBlock', true);
     setPref('combatBloodLens', 'subtle');
-    return 'combat_preset -> subtle (feel=subtle hitstop=hitstop block=true bloodLens=subtle)';
+    setPref('combatParryGlint', true);
+    return 'combat_preset -> subtle (feel=subtle hitstop=hitstop block=true bloodLens=subtle parryGlint=true)';
   }
   if (sub === 'classic') {
     setPref('combatFeel', 'off');
     setPref('combatHitstop', 'off');
     setPref('activeBlock', false);
     setPref('combatBloodLens', 'off');
-    return 'combat_preset -> classic (feel=off hitstop=off block=false bloodLens=off)';
+    setPref('combatParryGlint', false);
+    return 'combat_preset -> classic (feel=off hitstop=off block=false bloodLens=off parryGlint=false)';
   }
   if (sub === 'status' || !args?.length) {
-    return `preset status: feel=${combatFeelTier()} hitstop=${combatHitstopTier()} block=${activeBlockOn()} bloodLens=${combatBloodLensTier()} modernMouse=${modernMouseCombatOn()}`;
+    return `preset status: feel=${combatFeelTier()} hitstop=${combatHitstopTier()} block=${activeBlockOn()} bloodLens=${combatBloodLensTier()} parryGlint=${combatParryGlintOn()} modernMouse=${modernMouseCombatOn()}`;
   }
   return 'Usage: combat_preset [vermintide|subtle|classic|status]';
 }
@@ -5725,15 +5744,22 @@ function handleCombatTestCommand(args) {
   if (kind === 'parry' || kind === 'block' || kind === 'guardbreak' || kind === 'shove') {
     const yaw = sc?.getPlayerYaw?.() ?? 0;
     const pos = sc?.getPlayerPos?.() ?? [0, 1.7, 0];
-    const hitPos = [pos[0] + Math.sin(yaw) * 1.4, pos[1] - 0.1, pos[2] + Math.cos(yaw) * 1.4];
+    const hitPos = [pos[0] + Math.sin(yaw) * 1.4, pos[1] + 0.9, pos[2] + Math.cos(yaw) * 1.4];
+    if (kind === 'shove' && sc?.shoveNearby) {
+      const sRes = sc.shoveNearby();
+      triggerActiveBlockDemo('shove', { audio: sc?.audio ?? null, playerPos: pos, playerYaw: yaw });
+      return `combat_test -> shove:${sRes?.hitCount ?? 0}`;
+    }
     const out = triggerActiveBlockDemo(kind, {
       audio: sc?.audio ?? null,
-      playerEntity: sc?.playerEntity ?? null,
+      playerEntity,
+      shake: sc?.shake ?? null,
       spawnMeleeFx: sc?.combatFx ? (r, at, o) => sc.combatFx(r, at, o) : null,
       hitPos,
       playerPos: pos,
       playerYaw: yaw,
     });
+    if (kind === 'guardbreak') surfacePlayer?.();
     return `combat_test -> ${out}`;
   }
   const res = triggerCombatFeelDemo(kind, {
@@ -5778,6 +5804,12 @@ registerCommand(
   'Set or inspect Camera blood & low-HP pulse tier: combat_blood_lens [off|subtle|vermintide|status]',
   'combat_blood_lens [off|subtle|vermintide|status]',
   handleCombatBloodLensCommand,
+);
+registerCommand(
+  'combat_parry_glint',
+  'Toggle or inspect Enemy attack parry glint: combat_parry_glint [on|off|status]',
+  'combat_parry_glint [on|off|status]',
+  handleCombatParryGlintCommand,
 );
 registerCommand(
   'combat_preset',

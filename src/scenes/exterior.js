@@ -55,7 +55,7 @@ import { isOnlinePage } from '../systems/online/onlineLane.js';   // QUEST-POPUP
 import { addItem, spendAmmoFor, carriedWeight, isEnchanted } from '../systems/inventory.js';   // E4: PlayerEntity.CarriedWeight carries the gold counter's own term; ROAD-G G2: BowDamage's recoverable shaft
 import { calculateAttackDamage } from '../combat/formulas.js';   // ROAD-G G2: enemy-arrow impacts
 import { bowDamageArrow } from '../combat/enemyEquipment.js';   // MAC-N1: the recovered shaft is CreateWeapon's arrow, value and all
-import { flashPlayerDamage } from '../ui/damageFlash.js';   // ROAD-G G2: an arrow owes the flash too (AUDIT 24 wave 46)
+import { flashPlayerDamage, shakePlayerDamage } from '../ui/damageFlash.js';   // ROAD-G G2: an arrow owes the flash too (AUDIT 24 wave 46)
 import { knockedDown, playerStaggerLocked } from '../systems/blowEffects.js';   // TELL6e: knocked down, no swing
 import { weaponTypeForItem, WEAPON_TYPES } from '../combat/fpsWeapon.js';
 import { targetAimPoint, missileAimDirection } from '../characters/enemy/enemyTargets.js';   // AUDIT WORLD6b-iii(a) C3: the ONE aim law for an enemy missile (the peer's transform, mine otherwise)
@@ -4862,6 +4862,16 @@ export async function bootExterior(canvas, renderer, params, status) {
       else if (player?.pos) { player.pos[0] = x; player.pos[1] = y; player.pos[2] = z; }
     },
     getPlayerPos: () => (player?.pos ? [...player.pos] : null),
+    getPlayerYaw: () => cam?.yaw ?? 0,
+    audio,
+    combatFx: (r, at, o) => magic?.techniqueFx?.(r, at, o),
+    shake: (k) => shakePlayerDamage?.(k),
+    shoveNearby: () => {
+      if (!player?.pos) return null;
+      const a = exteriorFoes?.shoveFoes?.(player.pos, cam?.yaw ?? 0)?.hitCount ?? 0;
+      const b = cityGuards?.shoveFoes?.(player.pos, cam?.yaw ?? 0)?.hitCount ?? 0;
+      return { hitCount: a + b };
+    },
     killAllFoes: () => {
       let count = 0;
       if (exteriorFoes?.foes) {

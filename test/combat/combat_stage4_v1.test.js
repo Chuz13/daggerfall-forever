@@ -19,6 +19,7 @@ import {
   resolveIncomingBlock,
   isRiposteReady,
   classicAttackGlint,
+  combatParryGlintOn,
   resetActiveBlock,
 } from '../../src/combat/activeBlock.js';
 import { executeConsoleLine } from '../../src/systems/consoleCommands.js';
@@ -125,6 +126,10 @@ test('Killstreak momentum, classicAttackGlint, and low-HP crimson vignette', () 
     const struckFoe = { dead: false, mobile: { state: 'attack', _struck: true } };
     assert.ok(classicAttackGlint(attackingFoe), 'glints mid-swing before strike frame');
     assert.equal(classicAttackGlint(struckFoe), null, 'no glint after strike frame');
+    setPref('combatParryGlint', false);
+    assert.equal(combatParryGlintOn(), false);
+    assert.equal(classicAttackGlint(attackingFoe), null, 'no glint when combatParryGlint off');
+    setPref('combatParryGlint', true);
     setPref('activeBlock', false);
     assert.equal(classicAttackGlint(attackingFoe), null, 'no glint when activeBlock off');
 
@@ -149,6 +154,11 @@ test('Stage 4 console commands: combat_blood_lens, combat_preset, combat_test de
   try {
     assert.match(executeConsoleLine('combat_blood_lens subtle'), /combatBloodLens -> subtle/);
     assert.equal(combatBloodLensTier(), 'subtle');
+
+    assert.match(executeConsoleLine('combat_parry_glint off'), /combatParryGlint -> off/);
+    assert.equal(getPref('combatParryGlint'), false);
+    assert.match(executeConsoleLine('combat_parry_glint on'), /combatParryGlint -> on/);
+    assert.equal(getPref('combatParryGlint'), true);
 
     assert.match(executeConsoleLine('combat_preset classic'), /classic/);
     assert.equal(getPref('combatFeel'), 'off');

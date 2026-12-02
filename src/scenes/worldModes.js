@@ -14636,6 +14636,19 @@ export function createWorldModes(host) {
       if (!rig) return null;
       return { rig, armed: !!(mode === 'dungeon' ? dungeonCtx?.spellArmed?.() : magic?.spellArmed()) };
     },
+    combatFx(r, at, o) {
+      if (mode === 'dungeon') return dungeonCtx?.techniqueFx?.(r, at, o);
+      return magic?.techniqueFx?.(r, at, o);
+    },
+    shoveNearby(pos, yaw) {
+      if (mode === 'dungeon') return dungeonCtx?.shoveFoes?.(pos, yaw) ?? { hitCount: 0 };
+      if (mode === 'interior') {
+        const a = interiorFoes?.shoveFoes?.(pos, yaw)?.hitCount ?? 0;
+        const b = interiorGuards?.shoveFoes?.(pos, yaw)?.hitCount ?? 0;
+        return { hitCount: a + b };
+      }
+      return { hitCount: 0 };
+    },
     /** AUDIT WORLD B6: is the death screen up in the mode's own slot - the dungeon context's (it borrows the
      *  presenter for the whole visit) or the interior's? world.js's gate read townTalk's slot alone. */
     deathUp() { return mode === 'dungeon' ? !!dungeonCtx?.deathUp?.() : interiorOverlay instanceof DeathScreen; },

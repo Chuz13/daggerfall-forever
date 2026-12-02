@@ -606,7 +606,6 @@ export function hasExplicitBlockBinding() {
 export function blockActionHeld(keys, buttons = 0) {
   if (keys && held(keys, 'BlockParry')) return true;
   if (modernMouseCombatOn()) return !!keys?.has('Mouse1') || (buttons & 2) !== 0;
-  if (!hasExplicitBlockBinding()) return !!keys?.has('Mouse2') || (buttons & 4) !== 0;
   return false;
 }
 

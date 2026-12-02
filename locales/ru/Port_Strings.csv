@@ -11551,3 +11551,5 @@ features.combatBloodLens.note,"Направленные брызги крови 
 features.combatBloodLens.off,Выкл.
 features.combatBloodLens.subtle,Сдержанно
 features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Блик замаха врага для парирования
+features.combatParryGlint.note,Тёплая золотистая подсветка классических 2D-врагов во время замаха до кадра удара — помогает ловить тайминг парирования без Enhanced AI.

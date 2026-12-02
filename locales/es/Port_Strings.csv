@@ -11551,3 +11551,5 @@ features.combatBloodLens.note,"Gotas direccionales de sangre enemiga en los bord
 features.combatBloodLens.off,No
 features.combatBloodLens.subtle,Sutil
 features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Destello de ataque enemigo para parar
+features.combatParryGlint.note,Suave brillo dorado en enemigos 2D clásicos durante su preparación antes del golpe para facilitar el parry sin Enhanced AI.

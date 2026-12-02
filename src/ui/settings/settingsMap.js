@@ -268,7 +268,7 @@ export const CATEGORIES = Object.freeze([
       'feat:mw-model-detail',
       'feat:npc-marks',
     ]),
-    sec('aftermath', 'Seeing & bleeding', ['feat:enhanced-combat-visuals', 'feat:blood', 'feat:combat-feel', 'feat:combat-hitstop', 'feat:combat-blood-lens']),
+    sec('aftermath', 'Seeing & bleeding', ['feat:enhanced-combat-visuals', 'feat:blood', 'feat:combat-feel', 'feat:combat-hitstop', 'feat:combat-blood-lens', 'feat:combat-parry-glint']),
     sec('sea', 'At sea', ['feat:naval-combat']),
   ]),
   tab('world', 'World', [

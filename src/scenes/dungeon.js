@@ -30,7 +30,7 @@ import { applyFog, DUNGEON_FOG } from '../render/underwaterFog.js';   // ROAD-B 
 import { audio } from '../systems/audio.js';   // FS-slice: the stride plays flat 2D, as PlayerFootsteps' customAudioSource does
 import { requestLook, makeLookGate, bindCursorToggle } from '../player/pointerLock.js';   // U45: PlayerMouseLook.cursorActive
 import { playerEntity, surfacePlayer, hurtPlayer } from '../characters/playerEntity.js';   // shot-mode __hp probe; TELL6e: a bleed's tick
-import { flashPlayerDamage } from '../ui/damageFlash.js';   // TELL6e: a bleed's tick flashes as a blow does
+import { flashPlayerDamage, shakePlayerDamage } from '../ui/damageFlash.js';   // TELL6e: a bleed's tick flashes as a blow does
 import { attachTouch } from '../ui/touch/touch.js';
 import { attachGamepad } from '../ui/gamepadInput.js';   // GP1: the pad speaks the same hooks
 import { isEnhanced } from '../systems/uiSkin.js';   // AUDIT 62 F10: the dial button's own skin gate
@@ -644,6 +644,11 @@ export async function bootDungeon(canvas, renderer, params, status) {
       else if (player?.pos) { player.pos[0] = x; player.pos[1] = y; player.pos[2] = z; }
     },
     getPlayerPos: () => (player?.pos ? [...player.pos] : null),
+    getPlayerYaw: () => cam?.yaw ?? 0,
+    audio,
+    combatFx: (r, at, o) => ctx?.techniqueFx?.(r, at, o),
+    shake: (k) => shakePlayerDamage?.(k),
+    shoveNearby: () => (player?.pos ? ctx?.shoveFoes?.(player.pos, cam?.yaw ?? 0) : null),
     killAllFoes: () => {
       let count = 0;
       if (ctx?.foes) {

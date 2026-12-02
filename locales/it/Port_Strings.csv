@@ -11551,3 +11551,5 @@ features.combatBloodLens.note,"Gocce di sangue nemico direzionali ai bordi dello
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Leggero
 features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Bagliore d’attacco nemico (parata)
+features.combatParryGlint.note,Leggero bagliore dorato sui nemici 2D classici durante il caricamento prima del colpo per leggere la parata senza Enhanced AI.

@@ -11551,3 +11551,5 @@ features.combatBloodLens.note,"Gerichtete Blutspritzer an den Bildschirmrändern
 features.combatBloodLens.off,Aus
 features.combatBloodLens.subtle,Dezent
 features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Gegner-Angriffsglanz zum Parieren
+features.combatParryGlint.note,Dezenter goldener Schimmer auf klassischen 2D-Gegnern während des Ausholens vor dem Trefferframe für leichteres Parieren ohne Enhanced AI.

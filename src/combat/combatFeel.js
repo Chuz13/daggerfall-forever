@@ -430,14 +430,17 @@ export function onPlayerMeleeSwing({
     // Audio layers (0 new WAVs)
     if (anyClang) {
       const clip = PARRY_CLIP_FIRST + Math.floor(Math.random() * PARRY_CLIP_COUNT);
-      playLayer(audio, clip, (anyDamage ? 0.24 : 0.36) * feelScale, 0.95 + Math.random() * 0.22, 'clang');
+      playLayer(audio, clip, (anyDamage ? 0.65 : 0.82) * feelScale, 0.95 + Math.random() * 0.22, 'clang');
     }
     if (anyCrit || anyBackstab || anyKill || hits.length >= 2) {
-      playLayer(audio, SOUND.FallHard, (anyKill ? 0.38 : 0.26) * feelScale, 0.58 + Math.random() * 0.12, 'thump');
+      playLayer(audio, SOUND.FallHard, (anyKill ? 0.78 : 0.68) * feelScale, 0.68 + Math.random() * 0.1, 'thump');
+      if (anyCrit || anyBackstab) {
+        playLayer(audio, SOUND.Parry6, 0.58 * feelScale, 1.32, 'clang');
+      }
     }
     if (anyKill) {
       const streakPitch = Math.min(1.75, 1.45 + Math.max(0, _killStreak - 1) * 0.1);
-      playLayer(audio, SOUND.Parry6, 0.2 * feelScale, streakPitch, 'kill');
+      playLayer(audio, SOUND.Parry6, 0.55 * feelScale, streakPitch, 'kill');
       if (_killStreak >= 2) {
         const label = _killStreak === 2 ? 'Double Kill' : _killStreak === 3 ? 'Triple Kill' : 'Rampage!';
         showWord(label, 'perfect');
@@ -798,6 +801,7 @@ export function triggerCombatFeelDemo(kind, ctx = {}) {
       _whooshCooldown = 0;
       const rear = [playerPos[0] - fwd[0] * 2, playerPos[1], playerPos[2] - fwd[2] * 2];
       onFoeBackstabSwing({ attackerPos: rear, playerPos, playerYaw, audio, dist: 2.0 });
+      audio?.playOneShot?.(SOUND.SwingHighPitch, 1.0, 1.38);
       return 'Triggered demo: rear backstab whoosh.';
     }
     default:
