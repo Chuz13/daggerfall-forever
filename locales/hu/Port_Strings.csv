@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Directional enemy blood droplets on the screen ed
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Ellenfél támadásjelző
-features.combatParryGlint.note,"Jelzi az ellenséges közelharci csapás előkészítését (ki, arany körvonal vagy szürke kör a fej felett) ugyanazzal az időzítéssel, az Enhanced AI-tól függetlenül."
+features.combatParryGlint.title,Klasszikus ellenséges támadásjelző
+features.combatParryGlint.note,"Jelez minden rád irányuló normál közelharci csapás-előkészítést (ki, arany körvonal vagy kis szürke pötty az ellenség felett). Az Enhanced AI különleges támadásai megtartják saját kiemelésüket."
 features.combatParryGlint.off,Ki
 features.combatParryGlint.outline,Körvonal
-features.combatParryGlint.icon,Ikon a fej felett
+features.combatParryGlint.icon,Pötty a fej felett

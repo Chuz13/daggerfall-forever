@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Спрямовані бризки крові во
 features.combatBloodLens.off,Вимк.
 features.combatBloodLens.subtle,Стримано
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Індикатор замаху ворога
-features.combatParryGlint.note,"Показує замах ворога перед ударом: вимк., золотаве обведення або сіре коло над головою за тими самими таймінгами (не залежить від Enhanced AI)."
+features.combatParryGlint.title,Індикатор звичайних атак ворогів
+features.combatParryGlint.note,"Показує замах звичайних мілі-атак ворогів, націлених на вас: вимк., жовте обведення або дрібна сіра крапка над головою. Особливі атаки Enhanced AI підсвічуються як раніше."
 features.combatParryGlint.off,Вимк.
-features.combatParryGlint.outline,Обведення
-features.combatParryGlint.icon,Іконка над головою
+features.combatParryGlint.outline,Жовте обведення
+features.combatParryGlint.icon,Крапка над головою

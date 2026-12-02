@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Directional enemy blood droplets on the screen ed
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Indikátor útoku nepřítele
-features.combatParryGlint.note,"Zobrazuje nápřah nepřítele před úderem (vypnuto, zlatý obrys nebo šedý kroužek nad hlavou) se stejným časováním, nezávisle na Enhanced AI."
+features.combatParryGlint.title,Indikátor běžných útoků nepřátel
+features.combatParryGlint.note,"Označuje běžné nápřahy na blízko mířené na vás (vypnuto, zlatý obrys nebo malá šedá tečka nad nepřítelem). Speciální útoky Enhanced AI si ponechávají vlastní zvýraznění."
 features.combatParryGlint.off,Vypnuto
 features.combatParryGlint.outline,Obrys
-features.combatParryGlint.icon,Ikona nad hlavou
+features.combatParryGlint.icon,Tečka nad hlavou

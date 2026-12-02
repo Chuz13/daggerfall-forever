@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Gotas direccionales de sangre enemiga en los bord
 features.combatBloodLens.off,No
 features.combatBloodLens.subtle,Sutil
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Indicador de ataque enemigo
-features.combatParryGlint.note,"Muestra la preparación del ataque cuerpo a cuerpo enemigo (no, contorno dorado o círculo gris sobre la cabeza) con el mismo timing, independiente de Enhanced AI."
+features.combatParryGlint.title,Indicador de ataques enemigos clásicos
+features.combatParryGlint.note,"Marca los ataques cuerpo a cuerpo ordinarios dirigidos hacia ti (no, contorno dorado o un pequeño punto gris sobre el enemigo). Los ataques especiales de Enhanced AI conservan su propio resaltado."
 features.combatParryGlint.off,No
 features.combatParryGlint.outline,Contorno
-features.combatParryGlint.icon,Icono superior
+features.combatParryGlint.icon,Punto superior

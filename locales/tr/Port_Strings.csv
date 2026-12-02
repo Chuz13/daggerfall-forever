@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Directional enemy blood droplets on the screen ed
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Düşman saldırı göstergesi
-features.combatParryGlint.note,"Enhanced AI olmadan da aynı zamanlamayla düşman yakın dövüş saldırı hazırlığını gösterir (kapalı, altın dış hat veya baş üstünde gri daire)."
+features.combatParryGlint.title,Klasik düşman saldırı göstergesi
+features.combatParryGlint.note,"Size yönelen sıradan yakın dövüş saldırı hazırlıklarını işaretler (kapalı, altın dış hat veya düşmanın üzerinde küçük gri nokta). Enhanced AI özel saldırıları kendi vurgusunu korur."
 features.combatParryGlint.off,Kapalı
 features.combatParryGlint.outline,Dış hat
-features.combatParryGlint.icon,Baş üstü simge
+features.combatParryGlint.icon,Üstte nokta

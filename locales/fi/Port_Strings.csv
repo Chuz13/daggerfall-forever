@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Directional enemy blood droplets on the screen ed
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Vihollisen hyökkäysilmaisin
-features.combatParryGlint.note,"Näyttää vihollisen lähitaisteluhyökkäyksen latauksen (pois, kultainen ääriviiva tai harmaa ympyrä pään päällä) samalla ajoituksella ilman Enhanced AI -riippuvuutta."
+features.combatParryGlint.title,Klassisten vihollishyökkäysten ilmaisin
+features.combatParryGlint.note,"Merkitsee sinuun kohdistuvat tavalliset lähitaistelulaukaukset (pois, kultainen ääriviiva tai pieni harmaa piste vihollisen yläpuolella). Enhanced AI:n erikoishyökkäykset säilyttävät oman korostuksensa."
 features.combatParryGlint.off,Pois
 features.combatParryGlint.outline,Ääriviiva
-features.combatParryGlint.icon,Kuvake pään päällä
+features.combatParryGlint.icon,Piste pään päällä

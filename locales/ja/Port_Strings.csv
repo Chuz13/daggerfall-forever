@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Directional enemy blood droplets on the screen ed
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,敵の攻撃予兆インジケーター
-features.combatParryGlint.note,Enhanced AIに依存せず、同じ攻撃タイミングで敵の近接予備動作を表示します（オフ／金色の輪郭／頭上の灰色の丸）。
+features.combatParryGlint.title,通常敵攻撃の予兆インジケーター
+features.combatParryGlint.note,プレイヤーを狙う通常の近接予備動作を表示します（オフ／金色の輪郭／頭上の小さな灰色の点）。Enhanced AIの特殊攻撃は従来どおり表示されます。
 features.combatParryGlint.off,オフ
 features.combatParryGlint.outline,輪郭
-features.combatParryGlint.icon,頭上アイコン
+features.combatParryGlint.icon,頭上の点

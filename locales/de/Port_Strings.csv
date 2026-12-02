@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Gerichtete Blutspritzer an den Bildschirmrändern
 features.combatBloodLens.off,Aus
 features.combatBloodLens.subtle,Dezent
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Gegner-Angriffsindikator
-features.combatParryGlint.note,"Zeigt gegnerische Nahkampfausholbewegungen (Aus, goldene Kontur oder dezenter grauer Kreis über dem Kopf) mit demselben Timing, unabhängig von Enhanced AI."
+features.combatParryGlint.title,Indikator für klassische Gegnerangriffe
+features.combatParryGlint.note,"Markiert normale Nahkampfausholbewegungen gegen dich (Aus, goldener Umriss oder kleiner grauer Punkt über dem Gegner). Spezielle Enhanced-AI-Angriffe behalten ihre eigene Hervorhebung."
 features.combatParryGlint.off,Aus
-features.combatParryGlint.outline,Kontur
-features.combatParryGlint.icon,Symbol über Kopf
+features.combatParryGlint.outline,Umriss
+features.combatParryGlint.icon,Punkt über Kopf

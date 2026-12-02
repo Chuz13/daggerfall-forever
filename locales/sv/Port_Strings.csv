@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Directional enemy blood droplets on the screen ed
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Fiendens anfallsindikator
-features.combatParryGlint.note,"Visar fiendens svingförberedelse (av, guldig kontur eller grå cirkel ovanför huvudet) med samma tajming, oberoende av Enhanced AI."
+features.combatParryGlint.title,Indikator för klassiska fiendeattacker
+features.combatParryGlint.note,"Markerar vanliga närstridssvingar riktade mot dig (av, guldig kontur eller liten grå prick ovanför fienden). Enhanced AIs specialattacker behåller sin egen markering."
 features.combatParryGlint.off,Av
 features.combatParryGlint.outline,Kontur
-features.combatParryGlint.icon,Ikon ovanför
+features.combatParryGlint.icon,Prick ovanför

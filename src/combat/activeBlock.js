@@ -16,15 +16,16 @@ import { maxFatigue } from '../systems/statMods.js';
 import { crosshairCentreY } from '../ui/hud/hudCrosshair.js';
 import { multiply } from '../world/mat4.js';
 import { projectToScreen } from '../player/tapRay.js';
+import { isLocalPlayerTarget } from '../characters/enemy/enemyTargets.js';
 
 registerModernMouseReader(() => getPref('modernMouseCombat') === true);
 
 export const activeBlockOn = () => getPref('activeBlock') !== false;
 export function combatParryGlintMode() {
   const v = getPref('combatParryGlint');
-  if (v === false || v === 'off') return 'off';
   if (v === 'icon') return 'icon';
-  return 'outline';
+  if (v === 'outline' || v === true) return 'outline';
+  return 'off';
 }
 export const combatParryGlintOn = () => combatParryGlintMode() !== 'off';
 
@@ -285,10 +286,19 @@ export function consumeRiposteWindow() {
 
 const _classicGlint = [1.0, 0.80, 0.34, 0];
 
-/** Subtle warm parry-timing flash on classic 2D foes mid-swing when Enhanced AI windup glints aren't active. */
+function isTargetingLocalPlayer(foe) {
+  const ai = foe?.ai;
+  if (!ai) return true;
+  if (ai._armedTargeting) return isLocalPlayerTarget(ai.target);
+  if (ai.target != null) return isLocalPlayerTarget(ai.target);
+  return ai.isHostile !== false;
+}
+
+/** Subtle warm parry-timing flash on classic 2D foes mid-swing when targeting the local player. */
 export function classicAttackGlint(foe, reduced = false) {
   if (combatParryGlintMode() === 'off' || !foe || foe.dead) return null;
   if (foe.mobile?.state !== 'attack' || foe.mobile?._struck !== false) return null;
+  if (!isTargetingLocalPlayer(foe)) return null;
   _classicGlint[3] = reduced ? 0.32 : 0.58;
   return _classicGlint;
 }
@@ -353,16 +363,18 @@ export function queueParryIcon(x, y, z) {
 
 /**
  * Uniform enemy attack telegraph resolver across Enhanced AI & classic 2D enemies.
- * Respects `combatParryGlintMode()` ('off' | 'outline' | 'icon') independently of Enhanced AI.
- * Preserves Revenant Phase 2 `lastStand` rim glint even when attack telegraphs are off/icon.
+ * Enhanced AI special telegraphed attacks (`aiGlint`) are left untouched as before.
+ * `combatParryGlintMode()` ('off' | 'outline' | 'icon') controls only classic/ordinary melee
+ * wind-ups of enemies targeting the local player.
  */
 export function resolveFoeTelegraphGlint(foe, aiGlint, lastStand, reduced, worldOrigin, spriteHeight) {
+  if (aiGlint) return aiGlint;
   const mode = combatParryGlintMode();
   if (mode === 'off') return lastStand ?? null;
-  const atk = aiGlint ?? classicAttackGlint(foe, reduced);
-  if (mode === 'outline') return aiGlint ?? lastStand ?? atk;
-  // mode === 'icon': show overhead grey circle on the exact same attack timing, suppress attack outline
-  if (atk && worldOrigin && worldOrigin.length >= 3) {
+  const classic = classicAttackGlint(foe, reduced);
+  if (mode === 'outline') return lastStand ?? classic;
+  // mode === 'icon': show overhead grey dot on classic wind-up aimed at local player
+  if (classic && worldOrigin && worldOrigin.length >= 3) {
     const h = Number.isFinite(spriteHeight) && spriteHeight > 0.15 ? spriteHeight : 1.7;
     queueParryIcon(worldOrigin[0], worldOrigin[1] + h + 0.22, worldOrigin[2]);
   }

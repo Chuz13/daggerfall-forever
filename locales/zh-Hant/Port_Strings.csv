@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Directional enemy blood droplets on the screen ed
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,敵人攻擊前搖指示器
-features.combatParryGlint.note,獨立於 Enhanced AI，依相同攻擊時機顯示敵人近戰蓄力前搖（關閉 / 金色輪廓 / 頭頂灰色圓圈）。
+features.combatParryGlint.title,普通敵人攻擊前搖指示器
+features.combatParryGlint.note,標記瞄準你的普通近戰攻擊前搖（關閉 / 金色輪廓 / 頭頂小灰點）。Enhanced AI 的特殊蓄力攻擊保持原有高亮不變。
 features.combatParryGlint.off,關閉
 features.combatParryGlint.outline,輪廓
-features.combatParryGlint.icon,頭頂圖示
+features.combatParryGlint.icon,頭頂圓點

@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Gocce di sangue nemico direzionali ai bordi dello
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Leggero
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Indicatore attacco nemico
-features.combatParryGlint.note,"Mostra il caricamento dell'attacco in mischia nemico (disattivato, contorno dorato o cerchio grigio sopra la testa) con lo stesso timing, indipendente da Enhanced AI."
+features.combatParryGlint.title,Indicatore attacchi nemici classici
+features.combatParryGlint.note,"Segnala i normali caricamenti in mischia diretti verso di te (disattivato, contorno dorato o piccolo punto grigio sopra il nemico). Gli attacchi speciali di Enhanced AI mantengono il proprio bagliore."
 features.combatParryGlint.off,Disattivato
 features.combatParryGlint.outline,Contorno
-features.combatParryGlint.icon,Icona sopra la testa
+features.combatParryGlint.icon,Punto sopra

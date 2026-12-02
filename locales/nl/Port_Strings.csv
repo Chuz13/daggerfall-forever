@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Directional enemy blood droplets on the screen ed
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Aanvalsindicator vijand
-features.combatParryGlint.note,"Toont de aanvalsaanzet van vijanden (uit, goudkleurige omtrek of grijze cirkel boven het hoofd) met dezelfde timing, onafhankelijk van Enhanced AI."
+features.combatParryGlint.title,Indicator klassieke vijandaanvallen
+features.combatParryGlint.note,"Markeert gewone melee-aanvalsaanzetten die op jou gericht zijn (uit, gouden omtrek of kleine grijze stip boven de vijand). Speciale Enhanced AI-aanvallen behouden hun eigen markering."
 features.combatParryGlint.off,Uit
 features.combatParryGlint.outline,Omtrek
-features.combatParryGlint.icon,Icoon boven hoofd
+features.combatParryGlint.icon,Stip boven hoofd

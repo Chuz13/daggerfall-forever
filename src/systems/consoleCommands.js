@@ -5717,8 +5717,8 @@ function handleCombatPresetCommand(args) {
     setPref('combatHitstop', 'full');
     setPref('activeBlock', true);
     setPref('combatBloodLens', 'vermintide');
-    setPref('combatParryGlint', 'outline');
-    return 'combat_preset -> vermintide (feel=modern hitstop=full block=true bloodLens=vermintide parryGlint=outline)';
+    setPref('combatParryGlint', 'icon');
+    return 'combat_preset -> vermintide (feel=modern hitstop=full block=true bloodLens=vermintide parryGlint=icon)';
   }
   if (sub === 'subtle') {
     setPref('combatFeel', 'subtle');

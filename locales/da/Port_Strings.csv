@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Directional enemy blood droplets on the screen ed
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Fjendens angrebsindikator
-features.combatParryGlint.note,"Viser fjendens angrebsoptræk (fra, gylden kontur eller grå cirkel over hovedet) med samme timing, uafhængigt af Enhanced AI."
+features.combatParryGlint.title,Indikator for klassiske fjendeangreb
+features.combatParryGlint.note,"Markerer almindelige nærkampssving rettet mod dig (fra, gylden kontur eller lille grå prik over fjenden). Enhanced AIs specialangreb beholder deres egen fremhævning."
 features.combatParryGlint.off,Fra
 features.combatParryGlint.outline,Kontur
-features.combatParryGlint.icon,Ikon over hovedet
+features.combatParryGlint.icon,Prik over hovedet

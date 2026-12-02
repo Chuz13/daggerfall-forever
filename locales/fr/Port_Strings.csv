@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Gouttes de sang ennemi directionnelles sur les bo
 features.combatBloodLens.off,Désactivé
 features.combatBloodLens.subtle,Discret
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Indicateur d'attaque ennemie
-features.combatParryGlint.note,"Indique l'élan d'attaque en mêlée des ennemis (désactivé, contour doré ou cercle gris discret au-dessus de la tête) selon le même timing, indépendamment d'Enhanced AI."
+features.combatParryGlint.title,Indicateur d'attaques ennemies classiques
+features.combatParryGlint.note,"Signale l'élan des attaques de mêlée ordinaires visant le joueur (désactivé, contour doré ou petit point gris au-dessus de l'ennemi). Les attaques spéciales d'Enhanced AI gardent leur propre surbrillance."
 features.combatParryGlint.off,Désactivé
 features.combatParryGlint.outline,Contour
-features.combatParryGlint.icon,Icône au-dessus
+features.combatParryGlint.icon,Point au-dessus

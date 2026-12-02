@@ -11551,8 +11551,8 @@ features.combatBloodLens.note,"Directional enemy blood droplets on the screen ed
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Ένδειξη επίθεσης εχθρού
-features.combatParryGlint.note,"Εμφανίζει την προετοιμασία χτυπήματος εχθρού (ανενεργό, χρυσό περίγραμμα ή γκρι κύκλος πάνω από το κεφάλι) στον ίδιο χρονισμό, ανεξάρτητα από το Enhanced AI."
+features.combatParryGlint.title,Ένδειξη κλασικών επιθέσεων εχθρών
+features.combatParryGlint.note,"Επισημαίνει τις συνηθισμένες προετοιμασίες χτυπήματος που στοχεύουν εσάς (ανενεργό, χρυσό περίγραμμα ή μικρή γκρι κουκκίδα πάνω από τον εχθρό). Οι ειδικές επιθέσεις του Enhanced AI διατηρούν τη δική τους επισήμανση."
 features.combatParryGlint.off,Ανενεργό
 features.combatParryGlint.outline,Περίγραμμα
-features.combatParryGlint.icon,Εικονίδιο από πάνω
+features.combatParryGlint.icon,Κουκκίδα από πάνω

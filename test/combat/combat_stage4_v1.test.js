@@ -26,9 +26,10 @@ import {
   resetActiveBlock,
 } from '../../src/combat/activeBlock.js';
 import { lookAt, perspective, mirrorProjectionX } from '../../src/world/mat4.js';
+import { PLAYER_TARGET } from '../../src/characters/enemy/enemyTargets.js';
 import { executeConsoleLine } from '../../src/systems/consoleCommands.js';
 
-test('Stage 4 setting feat:combat-blood-lens contract', () => {
+test('Stage 4 setting feat:combat-blood-lens & feat:combat-parry-glint contracts', () => {
   const row = FEATURES.find((f) => f.id === 'combat-blood-lens');
   assert.ok(row, 'feat:combat-blood-lens in FEATURES');
   assert.equal(row.control.key, 'combatBloodLens');
@@ -36,6 +37,12 @@ test('Stage 4 setting feat:combat-blood-lens contract', () => {
   assert.equal(row.control.classic, 'off');
   const loc = whereIs('feat:combat-blood-lens');
   assert.equal(loc.tab.id, 'combat');
+
+  const glintRow = FEATURES.find((f) => f.id === 'combat-parry-glint');
+  assert.ok(glintRow, 'feat:combat-parry-glint in FEATURES');
+  assert.equal(glintRow.control.key, 'combatParryGlint');
+  assert.equal(glintRow.control.initial, 'off');
+  assert.equal(glintRow.control.classic, 'off');
 });
 
 test('Directional blood lens keeps center reticle clear & skips bloodless foes', () => {
@@ -129,32 +136,41 @@ test('Killstreak momentum, 3-tier enemy attack indicator, and low-HP crimson vig
     for (let i = 0; i < 50; i++) stepCombatTime(0.1);
     assert.equal(_combatFeelDebugState().killStreak, 0, 'killStreak expires after 4.5s');
 
-    const attackingFoe = { dead: false, mobile: { state: 'attack', _struck: false } };
-    const struckFoe = { dead: false, mobile: { state: 'attack', _struck: true } };
+    const attackingPlayerFoe = { dead: false, mobile: { state: 'attack', _struck: false }, ai: { _armedTargeting: true, target: PLAYER_TARGET } };
+    const attackingCompanionFoe = { dead: false, mobile: { state: 'attack', _struck: false }, ai: { _armedTargeting: true, target: { isPlayer: false } } };
+    const attackingPeerFoe = { dead: false, mobile: { state: 'attack', _struck: false }, ai: { _armedTargeting: true, target: { isPlayer: true, isPeer: true } } };
+    const idleTargetFoe = { dead: false, mobile: { state: 'attack', _struck: false }, ai: { _armedTargeting: true, target: null } };
+    const struckFoe = { dead: false, mobile: { state: 'attack', _struck: true }, ai: { _armedTargeting: true, target: PLAYER_TARGET } };
     const aiGlint = [1, 0.8, 0.3, 0.7];
     const lastStand = [1, 0.25, 0.1, 0.6];
 
-    assert.ok(classicAttackGlint(attackingFoe), 'glints mid-swing before strike frame');
+    assert.ok(classicAttackGlint(attackingPlayerFoe), 'glints mid-swing before strike frame when targeting local player');
+    assert.equal(classicAttackGlint(attackingCompanionFoe), null, 'ignores foe targeting non-player');
+    assert.equal(classicAttackGlint(attackingPeerFoe), null, 'ignores foe targeting peer');
+    assert.equal(classicAttackGlint(idleTargetFoe), null, 'ignores foe with no target');
     assert.equal(classicAttackGlint(struckFoe), null, 'no glint after strike frame');
 
-    // Legacy boolean compatibility & independence from activeBlock
-    setPref('combatParryGlint', false);
+    // Off mode: Enhanced AI aiGlint still passes through untouched; classic telegraph is off
+    setPref('combatParryGlint', 'off');
     assert.equal(combatParryGlintMode(), 'off');
     assert.equal(combatParryGlintOn(), false);
-    assert.equal(classicAttackGlint(attackingFoe), null, 'no glint when combatParryGlint off');
-    assert.equal(resolveFoeTelegraphGlint(attackingFoe, aiGlint, null, false, [0, 0, 4], 1.8), null, 'off suppresses Enhanced AI attack outline');
-    assert.deepEqual(resolveFoeTelegraphGlint(attackingFoe, aiGlint, lastStand, false, [0, 0, 4], 1.8), lastStand, 'off preserves lastStand rim');
+    assert.equal(classicAttackGlint(attackingPlayerFoe), null, 'no classic glint when off');
+    assert.deepEqual(resolveFoeTelegraphGlint(attackingPlayerFoe, aiGlint, null, false, [0, 0, 4], 1.8), aiGlint, 'Enhanced AI aiGlint stays intact when off');
+    assert.deepEqual(resolveFoeTelegraphGlint(attackingPlayerFoe, null, lastStand, false, [0, 0, 4], 1.8), lastStand, 'off preserves lastStand rim');
 
+    // Outline mode: works independently of activeBlock
     setPref('combatParryGlint', true);
     assert.equal(combatParryGlintMode(), 'outline');
     setPref('activeBlock', false);
-    assert.ok(classicAttackGlint(attackingFoe), 'telegraph works independently of activeBlock');
+    assert.ok(classicAttackGlint(attackingPlayerFoe), 'telegraph works independently of activeBlock');
+    assert.deepEqual(resolveFoeTelegraphGlint(attackingPlayerFoe, aiGlint, null, false, [0, 0, 4], 1.8), aiGlint, 'Enhanced AI aiGlint stays intact in outline mode');
 
-    // Icon mode: suppresses yellow body outline & draws overhead grey circle on same timing
+    // Icon mode: Enhanced AI aiGlint stays intact; classic wind-ups aimed at local player queue overhead dot
     setPref('combatParryGlint', 'icon');
     assert.equal(combatParryGlintMode(), 'icon');
-    assert.equal(resolveFoeTelegraphGlint(attackingFoe, aiGlint, null, false, [0, 0, 4], 1.8), null, 'icon suppresses Enhanced AI attack outline');
-    assert.equal(resolveFoeTelegraphGlint(attackingFoe, null, null, false, [0, 0, 4], 1.8), null, 'icon suppresses classic attack outline');
+    assert.deepEqual(resolveFoeTelegraphGlint(attackingPlayerFoe, aiGlint, null, false, [0, 0, 4], 1.8), aiGlint, 'Enhanced AI aiGlint stays intact in icon mode');
+    assert.equal(resolveFoeTelegraphGlint(attackingCompanionFoe, null, null, false, [0, 0, 4], 1.8), null, 'non-player target does not queue dot');
+    assert.equal(resolveFoeTelegraphGlint(attackingPlayerFoe, null, null, false, [0, 0, 4], 1.8), null, 'icon suppresses classic body outline and queues overhead dot');
 
     const iconQuads = [];
     const mockIconRenderer = {
@@ -164,7 +180,7 @@ test('Killstreak momentum, 3-tier enemy attack indicator, and low-HP crimson vig
       drawScreenQuad: (tex, r, _uv, c) => iconQuads.push({ tex, r: { ...r }, c: [...c] }),
     };
     drawParryIcons(mockIconRenderer, { width: 1280, height: 720 }, { cursorActive: false });
-    assert.equal(iconQuads.length, 2, 'icon mode draws overhead circle for both Enhanced AI and classic windups');
+    assert.equal(iconQuads.length, 1, 'icon mode draws overhead dot only for classic wind-up aimed at local player');
     // Queue is cleared every frame
     iconQuads.length = 0;
     drawParryIcons(mockIconRenderer, { width: 1280, height: 720 }, { cursorActive: false });
@@ -212,7 +228,7 @@ test('Stage 4 console commands: combat_blood_lens, combat_preset, combat_test de
     assert.equal(getPref('combatHitstop'), 'full');
     assert.equal(getPref('activeBlock'), true);
     assert.equal(getPref('combatBloodLens'), 'vermintide');
-    assert.equal(getPref('combatParryGlint'), 'outline');
+    assert.equal(getPref('combatParryGlint'), 'icon');
 
     assert.match(executeConsoleLine('combat_test parry_icon'), /parry_icon/);
 
