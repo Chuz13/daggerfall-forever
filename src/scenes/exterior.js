@@ -55,7 +55,7 @@ import { isOnlinePage } from '../systems/online/onlineLane.js';   // QUEST-POPUP
 import { addItem, spendAmmoFor, carriedWeight, isEnchanted } from '../systems/inventory.js';   // E4: PlayerEntity.CarriedWeight carries the gold counter's own term; ROAD-G G2: BowDamage's recoverable shaft
 import { calculateAttackDamage } from '../combat/formulas.js';   // ROAD-G G2: enemy-arrow impacts
 import { bowDamageArrow } from '../combat/enemyEquipment.js';   // MAC-N1: the recovered shaft is CreateWeapon's arrow, value and all
-import { flashPlayerDamage } from '../ui/damageFlash.js';   // ROAD-G G2: an arrow owes the flash too (AUDIT 24 wave 46)
+import { flashPlayerDamage, shakePlayerDamage } from '../ui/damageFlash.js';   // ROAD-G G2: an arrow owes the flash too (AUDIT 24 wave 46)
 import { knockedDown, playerStaggerLocked } from '../systems/blowEffects.js';   // TELL6e: knocked down, no swing
 import { weaponTypeForItem, WEAPON_TYPES } from '../combat/fpsWeapon.js';
 import { targetAimPoint, missileAimDirection } from '../characters/enemy/enemyTargets.js';   // AUDIT WORLD6b-iii(a) C3: the ONE aim law for an enemy missile (the peer's transform, mine otherwise)
@@ -264,6 +264,7 @@ import { LPT_SCALE_MAX, buildTreeSet } from '../world/lowPolyTrees.js'; import {
 import { spherePlanes } from '../render/bounds.js';   // LPT1 (AUDIT LPT B4): the near trees' sphere test reads normalised planes
 import { isTreeRecord } from '../world/terrain/terrainNature.js';   // AUDIT TACT B2: a tree is a trunk and a crown
 import { noteLocalPlayer, tacticsNow, tickTactics } from '../ai/tactics.js';   // TACT2/TACT4; AUDIT TACT: the clock's tick
+import { combatSimScale, stepCombatTime } from '../combat/combatFeel.js';
 import { foeFrameDt } from '../characters/enemy/enemyMotor.js';   // AUDIT TACT: the foes' own step, for the brain's clock
 import { drawableBlows, registerBlowDodgedListener } from '../ai/foeBlows.js';   // TACT4; AUDIT ARENA-LADDER: a dodge told
 import { techniqueMarksNow } from '../combat/techniques.js';   // TECH1: the player's own marks on the ground, after the foes'
@@ -298,7 +299,7 @@ import { HeadBobber } from '../player/headBobber.js';   // AUDIT 28 W10: HeadBob
 import { createClimbFeelHost } from '../player/climb/climbFeel.js';   // CLIMB4: the climb's camera
 import { lastHealthLost, lastHealthLostPercent } from '../ui/hud/hudVitals.js';   // AUDIT 28 W9: the detector's loss
 import { fieldOfView } from '../ui/viewSettings.js';   // MENU: Video/FieldOfView, one home for five hosts
-import { keyEdges, noteKeyDown, noteKeyUp, letGoOnBlur, beginInputFrame, pressed, released, actionsOf, held, moveHeld, anyMove, swallowBrowserKey, isTextEntryTarget, mouseCode, isSwingButton, keyboardLook, routeAction, installContextMenuGuard, POLLED_ACTIONS, QUICKSLOT_ACTIONS, swingKeyHeld, bindings } from '../ui/input.js';
+import { keyEdges, noteKeyDown, noteKeyUp, letGoOnBlur, beginInputFrame, pressed, released, actionsOf, held, moveHeld, anyMove, swallowBrowserKey, isTextEntryTarget, mouseCode, isSwingButton, keyboardLook, routeAction, installContextMenuGuard, POLLED_ACTIONS, QUICKSLOT_ACTIONS, swingKeyHeld, bindings, blockActionHeld } from '../ui/input.js';
 import { useQuickslot, swapQuickslot, offHandQuickslot, spellQuickslotPress, offHandOffersSwap, tickQuickslotHold } from '../systems/quickslots.js';   // QS2/QS4: the diamond's performers   // QS6: the spell slot, the off hand's swap question, and the hold machine
 import { armUnloadGuard, releaseUnloadGuard } from '../systems/unloadGuard.js';   // MAC-L3: one door in front of every way out of a running game; AUDIT-MACL F3: ...and down for a door the game opened itself   // I2: the rebindable registry; AUDIT 39r: the mouse half of the held set
 import { hudShortcutKey, retroToggleKey, hudRenderEnabled } from '../ui/hud/hudShortcuts.js';   // AUDIT 64 F36/F37: DaggerfallHUD.Update's LargeHUDToggle / HUDToggle arms; AUDIT PRE-MERGE 1003 U8: the arena's HUD hides with the toggle
@@ -2008,6 +2009,8 @@ export async function bootExterior(canvas, renderer, params, status) {
   });
   const cityGuards = createCityGuards({
     renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, audio, hitEffects,
+    fx: (r, at, o) => magic.techniqueFx?.(r, at, o),
+    viewYaw: () => cam.yaw,
     playerWeaponSheathed: () => !!weaponRig.playerWeapon.sheathed,   // AUDIT 24 (wave 42): pacification's drawn-weapon penalty
     shake: (k) => betterAmbience.weaponKick(k),   // AUDIT TELL H6: my blow that staggers a watchman kicks the camera
     fightHere: () => fightNear([...cityGuards.guards, ...exteriorFoes.foes], player.pos),   // PROTECT-FIGHT: world.js's twin (AUDIT FB1025i D3: encounters.js fightNear)
@@ -2078,6 +2081,8 @@ export async function bootExterior(canvas, renderer, params, status) {
    *  wait on it. */
   const exteriorFoes = createExteriorFoes({
     renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, audio, hitEffects,
+    fx: (r, at, o) => magic.techniqueFx?.(r, at, o),
+    viewYaw: () => cam.yaw,
     shake: (k) => betterAmbience.weaponKick(k),   // AUDIT TELL H6: the stagger's kick, as world.js's street pool has it
     playerWeaponSheathed: () => !!weaponRig.playerWeapon.sheathed,   // AUDIT 24 (wave 42): pacification's drawn-weapon penalty
     currentMinute: () => Math.floor(playerTicker.ownMinutes),
@@ -2651,7 +2656,7 @@ export async function bootExterior(canvas, renderer, params, status) {
     activateHeld: () => held(keys, 'ActivateCenterObject') || _tapArmed > 0,   // AUDIT 62 F8: the finger's press too (it was 'Mouse0' in the held set until the tap stopped speaking a literal code)   // AUDIT 28 W12: the drawn bow's un-draw key
     renderer, canvas, fetchBytes, palette, audio, entity: playerEntity,
     collider: () => collider, missEffect: (k, p, o) => hitEffects.showMissEffect(k, p, o),   // WW1: the weapon widget's recoil doors
-    actionDown: (action) => held(keys, action), torches: () => droppedTorches,   // HT1; KB1: registry actions
+    actionDown: (action) => held(keys, action), blockHeld: () => blockActionHeld(keys), torches: () => droppedTorches,   // HT1; KB1: registry actions
     say: (l) => townTalk.say(l),
     // MW-D8: the Morrowind arm rides the player's eye. Required, not
     // optional - a host that forgets it gets the classic sprite and a
@@ -4857,6 +4862,16 @@ export async function bootExterior(canvas, renderer, params, status) {
       else if (player?.pos) { player.pos[0] = x; player.pos[1] = y; player.pos[2] = z; }
     },
     getPlayerPos: () => (player?.pos ? [...player.pos] : null),
+    getPlayerYaw: () => cam?.yaw ?? 0,
+    audio,
+    combatFx: (r, at, o) => magic?.techniqueFx?.(r, at, o),
+    shake: (k) => shakePlayerDamage?.(k),
+    shoveNearby: () => {
+      if (!player?.pos) return null;
+      const a = exteriorFoes?.shoveFoes?.(player.pos, cam?.yaw ?? 0)?.hitCount ?? 0;
+      const b = cityGuards?.shoveFoes?.(player.pos, cam?.yaw ?? 0)?.hitCount ?? 0;
+      return { hitCount: a + b };
+    },
     killAllFoes: () => {
       let count = 0;
       if (exteriorFoes?.foes) {
@@ -5341,7 +5356,7 @@ export async function bootExterior(canvas, renderer, params, status) {
     // outside. DestroyLightSources_OnTransition is an EVENT in the mod
     // (0x7d1), not a frame-tail chore.
     noteLocalPlayer(walkMode ? player.pos : cam.pos, [Math.sin(cam.yaw), 0, Math.cos(cam.yaw)], playerEntity?.reflexes);   // TACT2: where I stand and face - AUDIT TACT D2: before the building's and the dungeon's frames too
-    tickTactics(foeFrameDt(_questBoxHoldsFoes() || (_mode() === 'dungeon' && !!modes?.dungeonCtx?.uiOverlayActive) ? 0 : dt));   // AUDIT TACT D10/A3: the brain's clock is the foes' own step; AUDIT TELL H1: a dungeon's window holds its foes, and their wind-ups with them
+    tickTactics(foeFrameDt(_questBoxHoldsFoes() || (_mode() === 'dungeon' && !!modes?.dungeonCtx?.uiOverlayActive) ? 0 : dt * combatSimScale()));   // AUDIT TACT D10/A3: the brain's clock is the foes' own step; AUDIT TELL H1: a dungeon's window holds its foes, and their wind-ups with them
     if (_mode() !== _torchesMode) { droppedTorches.destroyAll(); weaponRig.silenceTorch();   /* DISC6: the street's rig leaves (or retakes) the frame - its torch loop falls silent, and the rig that ticks starts its own */ if (_torchesMode === 'exterior') lefay.destroyAll();   /* LEFAY1: its collider down, never carried in */ _torchesMode = _mode(); }   // HT1
     if (modes.frame(dt, now)) {
       if (!skyInside) { skyInside = true; sky.setInside(true); }   // DS1: InteriorTransitionEvent
@@ -5608,6 +5623,7 @@ export async function bootExterior(canvas, renderer, params, status) {
       // DC1: PlayerDeath.Update's camera sink (per-frame off the fresh eye array).
       if (townTalk.overlay instanceof DeathScreen) cam.pos[1] -= townTalk.overlay.drop;
       if (townTalk.overlay instanceof DeathScreen) townTalk.overlay.tiltView(cam);   // DEATH3
+      stepCombatTime(dt, { paused: _overlayHeld });
       climbFeel.frame(dt, _overlayHeld);   // CLIMB4: the climb's camera, off the frame's motor - AUDIT CLIMB-ARC F2/F4: held while the motor is
       // A8 - POINTER PARITY, THE FLAG AT THIS LINE RETIRED. Mouse0 is
       // DFU's ActivateCenterObject: the readied spell fires on its
@@ -6123,7 +6139,7 @@ export async function bootExterior(canvas, renderer, params, status) {
     // host mounts no bow-armed pool", which stopped being true with the
     // encounter mount above, and an archer's shaft would have flown
     // through the player for ever. world.js:"DW-D: UnderwaterPresentationEffects.SuppressPlayerIndirectLight" is the shape.
-    arrows.update(dt, {
+    arrows.update(dt * combatSimScale(), {
       // enemy arrows hunt only a WALKING player - the fly camera has no
       // capsule to hit
       playerFeet: walkMode ? player.pos : null,
@@ -6303,7 +6319,7 @@ export async function bootExterior(canvas, renderer, params, status) {
       // inventory, a status box - only the civilians above do; the
       // player's own motor is what a window holds. world.js's lines.
       const _senses = _foeSenses();   // ROAD-G G2: ONE context per frame for BOTH pools
-      const foeDt = _questBoxHoldsFoes() ? 0 : dt;   // QUEST-POPUP-PAUSE: offline, a quest box on top holds them
+      const foeDt = (_questBoxHoldsFoes() ? 0 : dt) * combatSimScale();   // QUEST-POPUP-PAUSE: offline, a quest box on top holds them
       const guardBatches = cityGuards.update(foeDt,
         walkMode ? player.pos : cam.pos, eye, _senses);
       personBatches.push(...guardBatches);
@@ -6319,7 +6335,7 @@ export async function bootExterior(canvas, renderer, params, status) {
       droppedLoot.tickFlats(dt);   // FA1 slice 3
       personBatches.push(...droppedLoot.batches());   // U8e: the ground piles
       // AUDIT 24 (wave 39): blood splashes ride the person axis too.
-      hitEffects.tick(dt);
+      hitEffects.tick(dt * combatSimScale());
       hitEffects.bleedPlayer(popDt, walkMode ? player.pos : cam.pos, playerEntity);   // BLOOD2e: the player's own blood, at the feet, on the same clock; BLOOD AUDIT 5: not under a window, and the host's own feet
       personBatches.push(...hitEffects.batches());
       droppedTorches.tick(dt); personBatches.push(...droppedTorches.batches());   // HT1
@@ -6397,7 +6413,7 @@ export async function bootExterior(canvas, renderer, params, status) {
       if ((modes?.mode ?? 'exterior') === 'exterior') {
         const _mfwd = [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)];
         magic.firePending([...cam.pos], _mfwd, gamePaused());   // AUDIT SPELL-HAND L4-6: a kept press never leaves under a window
-        magic.update(dt, player.pos, _mfwd, player.height, player.feetAt());   // X11: the candle hangs off the look direction; DISC13-A off the render feet
+        magic.update(dt * combatSimScale(), player.pos, _mfwd, player.height, player.feetAt());   // X11: the candle hangs off the look direction; DISC13-A off the render feet
         { const mv = lycanthropeMoveSound(playerEntity, dt); if (mv != null) audio.playOneShot(mv, 1); }   // LM1: the beast's own noise while transformed (real time)
       }
       // U8h/AUDIT 17e F17: the worn-weapon bind moved INTO createWeaponRig
@@ -6405,6 +6421,11 @@ export async function bootExterior(canvas, renderer, params, status) {
       for (const ev of weaponRig.frame(dt, { paralyzed: paralyzed || knockedDown() || playerStaggerLocked() })) {   // TELL6e: knocked down, no swing
         // AUDIT 23 (combat-2): the bow machine's frame-4 loose sound.
         if (ev === 'bowSound') { audio.playOneShot(SOUND.ArrowShoot, 1.1); continue; }
+        if (ev === 'shove') {
+          exteriorFoes?.shoveFoes?.(player.pos, cam.yaw);
+          cityGuards?.shoveFoes?.(player.pos, cam.yaw);
+          continue;
+        }
         if (ev !== 'hit') continue;
         // EVERY RANGED WEAPON, not only the bow: `isBowWeapon` is
         // "scored on Archery", which is what the Thunderlock is too.

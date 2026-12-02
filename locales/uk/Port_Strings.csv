@@ -11530,3 +11530,29 @@ apotheosis.endgame.wpnUnbreakableLine,"Незламна · Без ваги · П
 living.nemesis.optYield,"[Здатися] Повністю викупити контракт ({gold} зол.)"
 living.nemesis.yieldPaid,"{name} приймає ваше золото: «Ваш борг сплачено. Моліться, щоб наші шляхи більше не перетнулися»."
 living.nemesis.yieldBroke,"{name} глузує з вашого порожнього гаманця: «Ви не можете заплатити навіть за власне життя! Помри, псе!»"
+"features.combatFeel.title","Імпульс і відчуття бою"
+"features.combatFeel.note","Додає спрямовані пружини камери та зброї, тремтіння від ударів, іскри сталі й критів, хіт-маркер у стилі Vermintide, звукові шари ударів і бризки крові ворогів по краях екрана. Вимк повертає класику."
+"features.combatFeel.off","Вимк"
+"features.combatFeel.subtle","Помірно"
+"features.combatFeel.modern","Сучасно"
+"features.combatHitstop.title","Хітстоп і мікро-сломо"
+"features.combatHitstop.note","Коротка пауза імпакту на важких ударах, критах, розсіченнях і вбивствах, рідкісне сломо при добиванні останнього чи елітного ворога та бекстабах, дуги напрямку шкоди і свист атаки зі спини. Огляд мишею не сповільнюється."
+"features.combatHitstop.off","Вимк"
+"features.combatHitstop.hitstop","Лише хітстоп"
+"features.combatHitstop.full","Повний"
+features.activeBlock.title,Активний блок і парирування
+features.activeBlock.note,"Утримуйте для блоку коштом витривалості, натисніть перед ударом для парирування з приголомшенням, або атакуйте в блоці для поштовху."
+features.modernMouseCombat.title,Сучасне керування мишею в бою
+features.modernMouseCombat.note,"ЛКМ — удар (і каст готового закляття), ПКМ — блок і парирування, E — взаємодія. Вимк. залишає класичне керування Daggerfall."
+input.action.blockParry,"Блок / парирування (утрим. — блок, натиск — парирування)"
+combat.guardBroken,Блок пробито!
+features.combatBloodLens.title,Кров на камері та пульс при низькому HP
+features.combatBloodLens.note,"Спрямовані бризки крові ворогів по краях екрана при ударах і добиваннях зблизька (не перекривають приціл і не для безкровних ворогів), плюс легка пульсація країв екрана при низькому здоров’ї."
+features.combatBloodLens.off,Вимк.
+features.combatBloodLens.subtle,Стримано
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Індикатор звичайних атак ворогів
+features.combatParryGlint.note,"Показує замах звичайних мілі-атак ворогів, націлених на вас: вимк., жовте обведення або дрібна сіра крапка над головою. Особливі атаки Enhanced AI підсвічуються як раніше."
+features.combatParryGlint.off,Вимк.
+features.combatParryGlint.outline,Жовте обведення
+features.combatParryGlint.icon,Крапка над головою

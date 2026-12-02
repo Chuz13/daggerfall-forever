@@ -560,6 +560,8 @@ export function drawFpsWeapon(
     glow = null,
     // Optional sub-frame smoothing context ({ t, dir, animIndex, hold, tracker, dt })
     smooth = null,
+    // Optional rect transform (e.g. active block guard pose)
+    transform = null,
   } = {},
 ) {
   const q = fpsWeaponQuad(canvas, art, state, frame, { flipHorizontal, offsetHeight });
@@ -632,9 +634,10 @@ export function drawFpsWeapon(
     });
     return;
   }
-  renderer.drawScreenQuad(tex, { x, y, w, h }, src, tint ?? undefined); // MAC-I: Tint
+  const dr = typeof transform === 'function' ? transform(q.rect) : q.rect;
+  renderer.drawScreenQuad(tex, { x: dr.x, y: dr.y, w: dr.w, h: dr.h }, src, tint ?? undefined); // MAC-I: Tint
   if (glow)
-    renderer.drawScreenQuadGlow?.(tex, { x, y, w, h }, src, glow, {
+    renderer.drawScreenQuadGlow?.(tex, { x: dr.x, y: dr.y, w: dr.w, h: dr.h }, src, glow, {
       art: [rec.width, rec.height],
       view: [canvas.width, canvas.height],
     }); // WEAPON-GLOW1: emissive - the room's light never dims it; measured in the record's own pixels (an HD frame's texels are finer)

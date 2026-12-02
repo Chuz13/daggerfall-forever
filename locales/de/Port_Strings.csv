@@ -11530,3 +11530,29 @@ apotheosis.endgame.wpnUnbreakableLine,"Unzerbrechlich · Gewichtslos · Gebunden
 living.nemesis.optYield,"[Aufgeben] Vertrag vollständig freikaufen ({gold} Gold)"
 living.nemesis.yieldPaid,"{name} nimmt Euer Gold an: ""Eure Schuld ist beglichen. Betet, dass sich unsere Wege nicht wieder kreuzen."""
 living.nemesis.yieldBroke,"{name} grinst über Euren leeren Beutel: ""Ihr könnt Euch nicht einmal Euer eigenes Leben leisten! Sterbt, Hund!"""
+"features.combatFeel.title","Kampf-Treffergefühl"
+"features.combatFeel.note","Fügt gerichtete Kamera- und Waffenfedern, Trefferwackeln, Stahl- und Krit-Funken, Vermintide-Treffermarker, Klangschichten und Gegnerblut an den Bildschirmrändern hinzu."
+"features.combatFeel.off","Aus"
+"features.combatFeel.subtle","Dezent"
+"features.combatFeel.modern","Modern"
+"features.combatHitstop.title","Hitstop & Mikro-Zeitlupe"
+"features.combatHitstop.note","Kurzer Trefferstopp bei schweren Schlägen, Krits, Spalthieben und Tötungen, seltene Zeitlupe beim letzten oder Elite-Gegner und Hinterhalten, Richtungs-Schadensbögen und Rückenangriff-Warngeräusch."
+"features.combatHitstop.off","Aus"
+"features.combatHitstop.hitstop","Nur Hitstop"
+"features.combatHitstop.full","Voll"
+features.activeBlock.title,Aktives Blocken & Parieren
+features.activeBlock.note,"Halten zum Blocken mit Ausdauer, kurz vor dem Treffer tippen zum Parieren und Taumeln, oder beim Blocken angreifen zum Stoßen."
+features.modernMouseCombat.title,Moderne Maus-Kampfsteuerung
+features.modernMouseCombat.note,"Linksklick schlägt (und wirkt bereite Zauber), Rechtsklick blockt & pariert, E interagiert. Aus behält klassische Daggerfall-Steuerung."
+input.action.blockParry,"Blocken / Parieren (halten zum Blocken, tippen zum Parieren)"
+combat.guardBroken,Deckung durchbrochen!
+features.combatBloodLens.title,Kamerablut & Niedrig-HP-Puls
+features.combatBloodLens.note,"Gerichtete Blutspritzer an den Bildschirmrändern bei Nahkampftreffern und Kills (verdecken nie das Fadenkreuz, nie bei blutlosen Gegnern) sowie ein dezenter roter Randpuls bei wenig HP."
+features.combatBloodLens.off,Aus
+features.combatBloodLens.subtle,Dezent
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Indikator für klassische Gegnerangriffe
+features.combatParryGlint.note,"Markiert normale Nahkampfausholbewegungen gegen dich (Aus, goldener Umriss oder kleiner grauer Punkt über dem Gegner). Spezielle Enhanced-AI-Angriffe behalten ihre eigene Hervorhebung."
+features.combatParryGlint.off,Aus
+features.combatParryGlint.outline,Umriss
+features.combatParryGlint.icon,Punkt über Kopf

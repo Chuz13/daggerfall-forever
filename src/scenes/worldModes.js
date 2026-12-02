@@ -111,7 +111,7 @@ import { playerTorchLight } from '../systems/playerTorch.js';   // T1
 import { thunderlockMuzzleLight } from '../systems/thunderlock.js';   // FIELD-GUN13: the muzzle flash is a light the player carries, the torch's own shape
 import { lookAt, perspective, mirrorProjectionX, trs, multiply, identity, UP_Y } from '../world/mat4.js';   // HANDEDNESS: the one mirror (mat4's law); H4: the preview's model matrix
 const BATCH_IDENTITY = identity();   // PERF5: the merged level is in world space already
-import { pressed, released, routeKey, routeKeyUp, actionOf, held, moveHeld, anyMove, swallowBrowserKey, isSwingButton, swingHeld, installContextMenuGuard, swingKeyHeld } from '../ui/input.js';
+import { pressed, released, routeKey, routeKeyUp, actionOf, held, moveHeld, anyMove, swallowBrowserKey, isSwingButton, swingHeld, installContextMenuGuard, swingKeyHeld, blockActionHeld } from '../ui/input.js';
 import { setMidScreenText } from '../ui/midScreenText.js';   // AUDIT 64 F34: DaggerfallHUD's centred label
 import { validYardKind, yardCounter, yardStock, YARD_TEXT } from '../systems/merchantYards.js';   // MERCHANT-YARDS: a town's Stable and Wagon Yard - their counters
 import { makeWindowStack, pauseWhileOpen, hidesHud } from '../ui/windowStack.js';   // ROAD-B B1: UserInterfaceManager's stack, under this host's one slot; ROAD-tail: and its PAUSE; AUDIT PRE-MERGE 0928 U8: and the HUD's outright hide
@@ -161,6 +161,7 @@ import { tallySwingSkills, SWING_FATIGUE_COST, swingFatigueCost, playPlayerVoice
 import { createPopulationLane } from '../characters/npcBodies.js'; import { personLook, personActor, standingPersonLook } from '../characters/peopleBodies.js';   // MWNPC8a: the building's standing people in Morrowind bodies
 import { createNpcMarks, staticNpcRouteIn } from './npcMarksHost.js';   // NPC-MARKS: the marks over the people who do something, and the click's route built in one place
 import { createExteriorFoes } from './exteriorFoes.js'; import { INTERIOR_CLEAR } from '../render/renderer.js';   // IF: the ONE foe-pool factory - see interiorFoes below; REVIEW 2026-09-05: the mode frames clear BLACK (CameraClearManager.cs:23-25)
+import { combatSimScale, stepCombatTime } from '../combat/combatFeel.js';
 import { createCityGuards } from './cityGuards.js';   // ROAD-B: SpawnCityGuards' INDOOR arm needs a watch pool in the building
 import { createDroppedLoot, droppedLootHooks, containerDropPos } from './droppedLoot.js';
 import { createDroppedTorches } from './droppedTorches.js';   // HT1: the interior's dropped torches   // ID1: the interior's own ground pile; G5: its DaggerfallLoot identity
@@ -2026,7 +2027,7 @@ export function createWorldModes(host) {
     spellArmed: () => magic?.spellArmed() ?? false, readiedSpell: () => magic?.readied?.() ?? null,   /* RSH1: the readied hands */ abortSpell: () => magic?.abortReadySpell(),   // M2; MAC-O1: WeaponManager.Update:251 - the ReadyWeapon key puts a readied spell away and draws
     renderer, canvas, fetchBytes, palette, audio, entity: playerEntity,
     collider: () => player.collider ?? null, missEffect: (k, p, o) => interiorHitEffects.showMissEffect(k, p, o),   // WW1: the weapon widget's environment recoil, and DoClang/DoThud on the interior pool
-    actionDown: (action) => held(keys, action), torches: () => interiorTorches,   // HT1; KB1: registry actions
+    actionDown: (action) => held(keys, action), blockHeld: () => blockActionHeld(keys), torches: () => interiorTorches,   // HT1; KB1: registry actions
     dropRefusal: () => visitorDropRefusal(),   // HOUSE-DROP: and a light dropped or thrown on a visitor's floor
     actTool: () => host.profActTool?.() ?? null,   // INDOOR-SKIN: the Skinning Knife (DFU's Dagger) in the building rig's hand at a body, as the street's and the dungeon's rigs draw it
     // MW-D8: see world.js's twin note - the arm rides the eye, and the
@@ -2339,6 +2340,8 @@ export function createWorldModes(host) {
       // sound, knockback, death, corpse, loot AND the splash - runs
       // indoors exactly as it does in the other three hosts.
       hitEffects: interiorHitEffects,
+      fx: (r, at, o) => magic?.techniqueFx?.(r, at, o),
+      viewYaw: () => cam.yaw,
       // REVENANT-FATE: the host opens a beaten revenant's choice; an executed one's pile is the building's dropped loot
       fates: !!host.openRevenantFate, dropLoot: (items, feet) => interiorDropped.dropPile(items, feet), shake: (k) => host.shakeCamera?.(k),
       playerWeaponSheathed: () => !!interiorWeapon.playerWeapon.sheathed,
@@ -2531,6 +2534,8 @@ export function createWorldModes(host) {
       // Internal/DaggerfallInterior.cs:1277's component).
       isActionDoor: (key) => key != null && isActionDoorObject(ctx.actions?.objects.get(key)),
       hitEffects: interiorHitEffects,
+      fx: (r, at, o) => magic?.techniqueFx?.(r, at, o),
+      viewYaw: () => cam.yaw,
       playerWeaponSheathed: () => !!interiorWeapon.playerWeapon.sheathed,
       currentMinute: () => Math.floor(interiorTicker.ownMinutes),
       // interiorFoes' arm, for the same reason: a host whose corpses
@@ -10064,6 +10069,7 @@ export function createWorldModes(host) {
           // checkCanceledByFollower) - see worldModes.js's own interiorRestDeps for the twin of this same forward.
           canceledByFollower: () => host.canceledByFollower?.() ?? false,
           actionDown: (action) => held(keys, action),   // HT1: the torch keys; KB1: registry actions
+          blockHeld: () => blockActionHeld(keys),
           actTool: () => host.profActTool?.() ?? null,   // PROF2: the Pick-Axe in the dungeon rig's hand at a vein
           profActing: () => host.profActing?.() ?? false,   // PROF2: an act's strike is never a swing
           horseCart: () => host.horseCart?.() ?? null,   // HCC: the wagon's storage access at a dungeon exit is the runtime's word
@@ -10935,7 +10941,7 @@ export function createWorldModes(host) {
       (mode === 'dungeon' && !!dungeonCtx?.uiOverlayActive);
     // QUEST-POPUP-PAUSE (2026-09-26, Mac: "Pause them offline"): the interior pools keep WINFOE1's clock under a
     // window - except, offline, under a quest box on top (the host's own read, world.js _questBoxHoldsFoes).
-    const foeDt = host.questBoxHoldsFoes?.() ? 0 : dt;
+    const foeDt = (host.questBoxHoldsFoes?.() ? 0 : dt) * combatSimScale();
     if (mode === 'interior') interiorLootFrame(interiorCtx, _intShared, { now: performance.now(), open: (w) => interiorWindows.containsWindow(w) });   // WORLD6a: a container's window gone (the stack reconciled above) is the close's word; OUTDOOR-LOOT: and the cupboards' claims, lapse and re-ask
     seatHallsFrame(performance.now());   // AUDIT SEATS-2 C1: the seat halls, known late
     decorTool.frame({ dt, cam, overlayUp: overlayHeld, interior: mode === 'interior' });   // DECOR1d: the button, the panel's scan, the free camera
@@ -11224,6 +11230,7 @@ export function createWorldModes(host) {
       : null;
     if (gambitLeanNow) cam.pos = gambitLeanNow.eye;
     const lookFwd = gambitLeanNow?.fwd ?? fwd;
+    stepCombatTime(dt, { paused: overlayHeld });
     host.climbFeel?.frame(dt, overlayHeld);   // CLIMB4: the climb's camera, off this frame's motor (the world host's handle - one body) - AUDIT CLIMB-ARC F2/F4: held while the motor is
     // A8 - POINTER PARITY, THE FLAG AT THIS LINE RETIRED. Mouse0 is
     // DFU's ActivateCenterObject: the readied spell fires on its
@@ -11615,7 +11622,7 @@ export function createWorldModes(host) {
     // world.js's, sourced from this host's own motor and pool.
     // (#64): and the fifth is the PLAYER's shaft, which no non-dungeon
     // host resolved at all.
-    interiorArrows.update(dt, {
+    interiorArrows.update(dt * combatSimScale(), {
       playerFeet: player.pos,
       playerHeight: player.height,   // ROAD-H tail (review): the contact is the LIVE capsule (crouch 0.9, ride 2.6) - the THIRD ArrowFlight host, which the lane's outdoor pair got and this one did not
       onPlayerHit: (m) => {
@@ -11722,7 +11729,7 @@ export function createWorldModes(host) {
     if (regularsInside.length) renderer.drawBillboards(regularsInside, camRight, UP_Y);
     // HE1: the blood, on the same axis and the same call the exterior
     // host makes for its own pool.
-    interiorHitEffects.tick(dt);
+    interiorHitEffects.tick(dt * combatSimScale());
     interiorHitEffects.bleedPlayer(overlayHeld ? 0 : dt, player.pos, playerEntity);   // BLOOD2e: the player's own blood, at the feet, on the same clock; BLOOD AUDIT 5: not under a window
     {
       const _blood = interiorHitEffects.batches();
@@ -11780,7 +11787,7 @@ export function createWorldModes(host) {
       // M2: the armed click's cast + missile flight, on the interior's
       // own collider (the engine's mode-aware raycast reads it).
       magic.firePending([...cam.pos], eyeDir(), overlayHeld);   // AUDIT SPELL-HAND L4-6: a kept press never leaves under a window
-      magic.update(dt, player.pos, eyeDir(), player.height, player.feetAt());   // X11: the candle hangs off the look direction; DISC13-A off the render feet
+      magic.update(dt * combatSimScale(), player.pos, eyeDir(), player.height, player.feetAt());   // X11: the candle hangs off the look direction; DISC13-A off the render feet
       if (magic.batches().length) renderer.drawBillboards(magic.batches(), camRight, UP_Y);
     }
     // LM1: the transformed move-sound loop, in this host's INTERIOR
@@ -11826,6 +11833,11 @@ export function createWorldModes(host) {
     for (const ev of (overlayHeld ? [] : interiorWeapon.frame(dt, { paralyzed: paralyzed || knockedDown() || playerStaggerLocked() }))) {   // TELL6e: knocked down, no swing
       // AUDIT 23 (combat-2): the bow machine's frame-4 loose sound.
       if (ev === 'bowSound') { audio.playOneShot(SOUND.ArrowShoot, 1.1); continue; }
+      if (ev === 'shove') {
+        interiorFoes?.shoveFoes?.(player.pos, cam.yaw);
+        interiorGuards?.shoveFoes?.(player.pos, cam.yaw);
+        continue;
+      }
       if (ev !== 'hit') continue;
       // EVERY RANGED WEAPON, not only the bow: `isBowWeapon` is
       // "scored on Archery", which is what the Thunderlock is too.
@@ -14623,6 +14635,19 @@ export function createWorldModes(host) {
       const rig = mode === 'interior' ? interiorWeapon : mode === 'dungeon' ? (dungeonCtx?.weaponRig?.() ?? null) : null;
       if (!rig) return null;
       return { rig, armed: !!(mode === 'dungeon' ? dungeonCtx?.spellArmed?.() : magic?.spellArmed()) };
+    },
+    combatFx(r, at, o) {
+      if (mode === 'dungeon') return dungeonCtx?.techniqueFx?.(r, at, o);
+      return magic?.techniqueFx?.(r, at, o);
+    },
+    shoveNearby(pos, yaw) {
+      if (mode === 'dungeon') return dungeonCtx?.shoveFoes?.(pos, yaw) ?? { hitCount: 0 };
+      if (mode === 'interior') {
+        const a = interiorFoes?.shoveFoes?.(pos, yaw)?.hitCount ?? 0;
+        const b = interiorGuards?.shoveFoes?.(pos, yaw)?.hitCount ?? 0;
+        return { hitCount: a + b };
+      }
+      return { hitCount: 0 };
     },
     /** AUDIT WORLD B6: is the death screen up in the mode's own slot - the dungeon context's (it borrows the
      *  presenter for the whole visit) or the interior's? world.js's gate read townTalk's slot alone. */

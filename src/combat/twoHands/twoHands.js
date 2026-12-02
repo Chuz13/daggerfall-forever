@@ -205,13 +205,14 @@ export function createTwoHands({ audio = null, envHit = null, missEffect = null,
    * One hand of a pair through the CLASSIC sprite - FPSWeapon's own placement of its picture's frame, unflipped, the
    * mirror over it when the picture asks one and the guard on the screen. Returns the rect it drew, or null.
    */
-  function drawClassicHand(renderer, canvas, hand, art, { tint = null, offsetHeight = 0, glow = null, t = 0, dt = 0 } = {}) {
+  function drawClassicHand(renderer, canvas, hand, art, { tint = null, offsetHeight = 0, glow = null, t = 0, dt = 0, transform = null } = {}) {
     const v = views[hand];
     const q = fpsWeaponQuad(canvas, art, v.state, v.frame, { flipHorizontal: false, offsetHeight });
     if (!q) return null;
     const mirror = mirrorOf(hand, painted(v.state));
     const n = nudge(hand, canvas, q.rect.h, v.state !== 'Idle');
-    const rect = moved(mirror ? mirrorRect(q.rect, canvas.width) : q.rect, n);
+    const baseRect = moved(mirror ? mirrorRect(q.rect, canvas.width) : q.rect, n);
+    const rect = typeof transform === 'function' ? transform(baseRect, hand, mirror) : baseRect;
     const uv = mirror ? MIRROR_UV : q.uv;
     const f = Math.min(v.frame, q.rec.frames.length - 1);
     const currMeta = q.rec.meta?.[f] ?? null;
@@ -311,9 +312,27 @@ export function createTwoHands({ audio = null, envHit = null, missEffect = null,
       only = null,
       t = 0,
       dt = 0,
+      block = null,
     } = {},
   ) {
     if (!renderer || !canvas || !twoHanded(st.mode)) return false;
+    const hasBlock = !!(block && (block.guard > 0.001 || block.shove > 0.001));
+    const pairBlockXform = (r, hand, mirror) => {
+      if (!hasBlock) return r;
+      const g = block.guard || 0;
+      const sh = block.shove || 0;
+      const rec = block.recoil || 0;
+      const bottom = r.y + r.h;
+      const sc = 1 + 0.10 * g + 0.16 * sh - 0.04 * rec;
+      const rw = r.w * sc;
+      const rh = r.h * sc;
+      const onLeft = handOnLeft(hand, st.leftHanded);
+      const dirToCenter = onLeft ? 1 : -1;
+      const dx = dirToCenter * canvas.width * (0.12 * g - 0.03 * sh);
+      const rx = (mirror ? r.x - dx : r.x + dx);
+      const ry = bottom - rh + canvas.height * 0.03 * rec;
+      return { ...r, x: rx, y: ry, w: rw, h: rh };
+    };
     // the running hands own the fists (drawRun, before this) - all but a punch on the run, drawn here over them
     for (const hand of drawOrder()) {
       if ((running && hand !== st.strikeHand) || (only && hand !== only)) continue;
@@ -323,13 +342,13 @@ export function createTwoHands({ audio = null, envHit = null, missEffect = null,
       if (
         widgetOn &&
         clone?.draw(renderer, canvas, tint, {
-          transform: (r) => moved(r, nudgeBefore(hand, canvas, mirror, r.h, shows !== 0)),
+          transform: (r) => pairBlockXform(moved(r, nudgeBefore(hand, canvas, mirror, r.h, shows !== 0)), hand, mirror),
           mirror,
           tracker: smoothTrackers[hand],
         })
       )
         continue;
-      if (shown) drawClassicHand(renderer, canvas, hand, artFor(hand), { tint, offsetHeight, glow: glowFor(hand), t, dt });
+      if (shown) drawClassicHand(renderer, canvas, hand, artFor(hand), { tint, offsetHeight, glow: glowFor(hand), t, dt, transform: hasBlock ? (r) => pairBlockXform(r, hand, false) : null });
     }
     return true;
   }

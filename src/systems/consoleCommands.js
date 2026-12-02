@@ -195,6 +195,16 @@ import { BAG_TEMPLATE } from '../net/bagLaw.js';
 import { depositGold, withdrawGold, forgiveLoans, isUnifiedBankActive, SHIP_TYPES } from './banking.js';
 import { getPref, setPref } from './uiPrefs.js';
 import {
+  triggerCombatFeelDemo,
+  _combatFeelDebugState,
+  combatFeelTier,
+  combatHitstopTier,
+  combatBloodLensTier,
+} from '../combat/combatFeel.js';
+import { activeBlockOn, combatParryGlintMode, blockProfileFor, triggerActiveBlockDemo } from '../combat/activeBlock.js';
+import { modernMouseCombatOn } from '../ui/input.js';
+import { bloodAtlas } from '../combat/blood/bloodArt.js';
+import {
   COMBAT_LETHALITY_ORDER,
   COMBAT_LETHALITY_PREF,
   COMBAT_LETHALITY_PRESETS,
@@ -5609,6 +5619,214 @@ registerCommand(
   handleGfxCommand,
 );
 registerCommand('visuals', 'Alias for gfx', 'visuals [args...]', handleGfxCommand);
+
+function handleCombatFeelCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'off' || sub === 'subtle' || sub === 'modern') {
+    setPref('combatFeel', sub);
+    return `combatFeel -> ${sub}`;
+  }
+  const st = _combatFeelDebugState();
+  if (sub === 'status' || !args?.length) {
+    return `combatFeel=${st.feelTier} combatHitstop=${st.hitstopTier} simScale=${st.simScale.toFixed(2)} wwRecoil=${st.weaponWidget.recoilOn} envMissAudio=${st.weaponWidget.envMissAudioOn} online=${st.online}`;
+  }
+  return 'Usage: combat_feel [off|subtle|modern|status]';
+}
+
+function handleCombatHitstopCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'off' || sub === 'hitstop' || sub === 'full') {
+    setPref('combatHitstop', sub);
+    return `combatHitstop -> ${sub}`;
+  }
+  if (sub === 'status' || !args?.length) {
+    return `combatHitstop=${combatHitstopTier()} combatFeel=${combatFeelTier()}`;
+  }
+  return 'Usage: combat_hitstop [off|hitstop|full|status]';
+}
+
+function handleCombatBlockCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'on' || sub === 'true' || sub === '1') {
+    setPref('activeBlock', true);
+    return 'activeBlock -> on';
+  }
+  if (sub === 'off' || sub === 'false' || sub === '0') {
+    setPref('activeBlock', false);
+    return 'activeBlock -> off';
+  }
+  if (sub === 'status' || !args?.length) {
+    const p = blockProfileFor();
+    return `activeBlock=${activeBlockOn()} modernMouse=${modernMouseCombatOn()} profile=${p?.kind ?? 'none'} parryWindow=${p?.parryWindow ?? 0}s`;
+  }
+  return 'Usage: combat_block [on|off|status]';
+}
+
+function handleCombatMouseCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'modern' || sub === 'on' || sub === 'true' || sub === '1') {
+    setPref('modernMouseCombat', true);
+    return 'modernMouseCombat -> on (LMB=Swing, RMB=Block/Parry, E=Interact)';
+  }
+  if (sub === 'classic' || sub === 'off' || sub === 'false' || sub === '0') {
+    setPref('modernMouseCombat', false);
+    return 'modernMouseCombat -> off (Classic DFU mouse)';
+  }
+  if (sub === 'status' || !args?.length) {
+    return `modernMouseCombat=${modernMouseCombatOn()} (${modernMouseCombatOn() ? 'LMB=Swing, RMB=Block' : 'Classic DFU'})`;
+  }
+  return 'Usage: combat_mouse [modern|classic|status]';
+}
+
+function handleCombatBloodLensCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'off' || sub === 'subtle' || sub === 'vermintide') {
+    setPref('combatBloodLens', sub);
+    return `combatBloodLens -> ${sub}`;
+  }
+  if (sub === 'status' || !args?.length) {
+    return `combatBloodLens=${combatBloodLensTier()} combatFeel=${combatFeelTier()}`;
+  }
+  return 'Usage: combat_blood_lens [off|subtle|vermintide|status]';
+}
+
+function handleCombatParryGlintCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'off' || sub === 'false' || sub === '0') {
+    setPref('combatParryGlint', 'off');
+    return 'combatParryGlint -> off';
+  }
+  if (sub === 'outline' || sub === 'on' || sub === 'true' || sub === '1') {
+    setPref('combatParryGlint', 'outline');
+    return 'combatParryGlint -> outline';
+  }
+  if (sub === 'icon') {
+    setPref('combatParryGlint', 'icon');
+    return 'combatParryGlint -> icon';
+  }
+  if (sub === 'status' || !args?.length) {
+    return `combatParryGlint=${combatParryGlintMode()} activeBlock=${activeBlockOn()}`;
+  }
+  return 'Usage: combat_parry_glint [off|outline|icon|status]';
+}
+
+function handleCombatPresetCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'vermintide') {
+    setPref('combatFeel', 'modern');
+    setPref('combatHitstop', 'full');
+    setPref('activeBlock', true);
+    setPref('combatBloodLens', 'vermintide');
+    setPref('combatParryGlint', 'icon');
+    return 'combat_preset -> vermintide (feel=modern hitstop=full block=true bloodLens=vermintide parryGlint=icon)';
+  }
+  if (sub === 'subtle') {
+    setPref('combatFeel', 'subtle');
+    setPref('combatHitstop', 'hitstop');
+    setPref('activeBlock', true);
+    setPref('combatBloodLens', 'subtle');
+    setPref('combatParryGlint', 'icon');
+    return 'combat_preset -> subtle (feel=subtle hitstop=hitstop block=true bloodLens=subtle parryGlint=icon)';
+  }
+  if (sub === 'classic') {
+    setPref('combatFeel', 'off');
+    setPref('combatHitstop', 'off');
+    setPref('activeBlock', false);
+    setPref('combatBloodLens', 'off');
+    setPref('combatParryGlint', 'off');
+    return 'combat_preset -> classic (feel=off hitstop=off block=false bloodLens=off parryGlint=off)';
+  }
+  if (sub === 'status' || !args?.length) {
+    return `preset status: feel=${combatFeelTier()} hitstop=${combatHitstopTier()} block=${activeBlockOn()} bloodLens=${combatBloodLensTier()} parryGlint=${combatParryGlintMode()} modernMouse=${modernMouseCombatOn()}`;
+  }
+  return 'Usage: combat_preset [vermintide|subtle|classic|status]';
+}
+
+function handleCombatTestCommand(args) {
+  const kind = String(args?.[0] ?? 'hit').toLowerCase();
+  const sc = getDebugSceneContext();
+  if (kind === 'parry' || kind === 'block' || kind === 'guardbreak' || kind === 'shove' || kind === 'parry_icon') {
+    const yaw = sc?.getPlayerYaw?.() ?? 0;
+    const pos = sc?.getPlayerPos?.() ?? [0, 1.7, 0];
+    const hitPos = [pos[0] + Math.sin(yaw) * 1.4, pos[1] + 0.9, pos[2] + Math.cos(yaw) * 1.4];
+    if (kind === 'shove' && sc?.shoveNearby) {
+      const sRes = sc.shoveNearby();
+      triggerActiveBlockDemo('shove', { audio: sc?.audio ?? null, playerPos: pos, playerYaw: yaw });
+      return `combat_test -> shove:${sRes?.hitCount ?? 0}`;
+    }
+    const out = triggerActiveBlockDemo(kind, {
+      audio: sc?.audio ?? null,
+      playerEntity,
+      shake: sc?.shake ?? null,
+      spawnMeleeFx: sc?.combatFx ? (r, at, o) => sc.combatFx(r, at, o) : null,
+      hitPos,
+      playerPos: pos,
+      playerYaw: yaw,
+    });
+    if (kind === 'guardbreak') surfacePlayer?.();
+    return `combat_test -> ${out}`;
+  }
+  const res = triggerCombatFeelDemo(kind, {
+    playerPos: sc?.getPlayerPos?.() ?? [0, 1.7, 0],
+    playerYaw: sc?.getPlayerYaw?.() ?? 0,
+    door: sc?.combatFx ? { fx: sc.combatFx } : null,
+    audio: sc?.audio ?? null,
+    bloodAtlas: bloodAtlas(),
+  });
+  return (
+    res ??
+    'Usage: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|parry_icon|block|guardbreak|shove|reset>'
+  );
+}
+
+registerCommand(
+  'combat_feel',
+  'Set or inspect Combat impact feel tier: combat_feel [off|subtle|modern|status]',
+  'combat_feel [off|subtle|modern|status]',
+  handleCombatFeelCommand,
+);
+registerCommand(
+  'combat_hitstop',
+  'Set or inspect Hitstop & micro slow-mo tier: combat_hitstop [off|hitstop|full|status]',
+  'combat_hitstop [off|hitstop|full|status]',
+  handleCombatHitstopCommand,
+);
+registerCommand(
+  'combat_block',
+  'Toggle or inspect Active Block & Parry: combat_block [on|off|status]',
+  'combat_block [on|off|status]',
+  handleCombatBlockCommand,
+);
+registerCommand(
+  'combat_mouse',
+  'Toggle or inspect Modern Mouse Combat (LMB=Swing, RMB=Block): combat_mouse [modern|classic|status]',
+  'combat_mouse [modern|classic|status]',
+  handleCombatMouseCommand,
+);
+registerCommand(
+  'combat_blood_lens',
+  'Set or inspect Camera blood & low-HP pulse tier: combat_blood_lens [off|subtle|vermintide|status]',
+  'combat_blood_lens [off|subtle|vermintide|status]',
+  handleCombatBloodLensCommand,
+);
+registerCommand(
+  'combat_parry_glint',
+  'Set or inspect Enemy attack indicator: combat_parry_glint [off|outline|icon|status]',
+  'combat_parry_glint [off|outline|icon|status]',
+  handleCombatParryGlintCommand,
+);
+registerCommand(
+  'combat_preset',
+  'Apply a full combat feel preset: combat_preset [vermintide|subtle|classic|status]',
+  'combat_preset [vermintide|subtle|classic|status]',
+  handleCombatPresetCommand,
+);
+registerCommand(
+  'combat_test',
+  'Trigger a live Combat Feel demo: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|parry_icon|block|guardbreak|shove|reset>',
+  'combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|parry_icon|block|guardbreak|shove|reset>',
+  handleCombatTestCommand,
+);
 
 /** THE PORT'S DOOR (the departure above). ConsoleUI.ToggleConsole
  *  refuses to open at all when `LypyL_GameConsole` is off (:51-53), so

@@ -92,12 +92,13 @@ export function playerStaggerState(now = tacticsNow()) {
   };
 }
 
-/** Apply hard player stagger (0.45s swing/cast lock, 0.55s slow unless riding, +15% taken for 1.0s, 4.5s anti-stunlock). */
-export function applyPlayerStagger({ motor = null, entity = null, shake = null, now = tacticsNow(), bypassGuard = false, skipShake = false } = {}) {
+/** Apply hard player stagger (0.45s+ swing/cast lock, 0.55s slow unless riding, +15% taken for 1.0s, 4.5s anti-stunlock). */
+export function applyPlayerStagger({ motor = null, entity = null, shake = null, now = tacticsNow(), bypassGuard = false, skipShake = false, lockSeconds = /** @type {number} */ (BLOW_EFFECT.STAGGER_LOCK_S) } = {}) {
   if (entity && !(entity.health > 0)) return false;
   if (!bypassGuard && now < _staggerGuardUntil) return false;
-  _staggerLockUntil = now + BLOW_EFFECT.STAGGER_LOCK_S;
-  _staggerUntil = now + BLOW_EFFECT.STAGGER_VULN_S;
+  const lockS = Math.max(BLOW_EFFECT.STAGGER_LOCK_S, Number(lockSeconds) || BLOW_EFFECT.STAGGER_LOCK_S);
+  _staggerLockUntil = now + lockS;
+  _staggerUntil = now + Math.max(BLOW_EFFECT.STAGGER_VULN_S, lockS);
   _staggerGuardUntil = _staggerUntil + BLOW_EFFECT.STAGGER_GUARD;
   if (entity) entity.playerStaggerUntil = _staggerUntil;
   if (!motor?.riding) motor?.blowRattle?.(BLOW_EFFECT.STAGGER_SLOW_S, BLOW_EFFECT.STAGGER_SLOW_WALK);

@@ -223,6 +223,8 @@ export const ACTIONS = Object.freeze([
   'HoldFreeMouse',
   // UNDEAD-COMMANDS: Necromancy minion tactical orders and nexus dialog
   'UndeadNexus', 'UndeadFollow', 'UndeadGuard', 'UndeadAttack', 'UndeadFeignDeath', 'UndeadRecall', 'UndeadDismiss', 'UndeadDetonate',
+  // ACTIVE-BLOCK: hold to block, tap to parry; unbound in DEFAULT_BINDINGS (MMB/RMB fallback in ui/input.js)
+  'BlockParry',
 ]);
 
 /** AUDIT SOC D3: THE PORT'S OWN ROWS, NAMED SO THE CLASSIC WINDOWS CAN YIELD THEM.
@@ -241,7 +243,7 @@ export const PORT_ACTIONS = Object.freeze(['SocialInteract', 'QuickUse1', 'Quick
   'BoatDisembark', 'BoatToggleLight', 'BoatToggleSail', 'BoatTrimRight', 'BoatTrimLeft', 'BoatTrimModifier',
   'BoatTimeScaleUp', 'BoatTimeScaleDown', 'BoatTimeScaleReset', 'TravelView', 'WalkMode', 'TogglePerspective', 'ActChoice', 'BoatSailUp', 'BoatSailDown', 'Professions',
   'LegacyFamily', 'ModeWheel', 'WeaponTechnique', 'Spyglass', 'SaddlePanel', 'ShipHold', 'ShotCycle', 'PartyPing', 'Decorate', 'SignatureTechnique', 'PvpFlag', 'HoldFreeMouse',
-  'UndeadNexus', 'UndeadFollow', 'UndeadGuard', 'UndeadAttack', 'UndeadFeignDeath', 'UndeadRecall', 'UndeadDismiss', 'UndeadDetonate']);   // HOLD-FREE-MOUSE   // PARTY-PING: the party's ping   // the decorator, unbound   // SHOT-KINDS: the guns' load   // CARGO-ANYWHERE: the ship's hold   // SPYGLASS: the captain's glass   // TECH1: the weapon's technique   // LEGACY1: Project Legacy's family tree; MODE-WHEEL: the mode wheel   // KB1; TV1; PADWALK; VIEW-TOGGLE; PROF1   // QUICK-LOOT B4: the plaque's two, drawn in the enhanced pane under their own heading - the classic windows cannot draw them at all
+  'UndeadNexus', 'UndeadFollow', 'UndeadGuard', 'UndeadAttack', 'UndeadFeignDeath', 'UndeadRecall', 'UndeadDismiss', 'UndeadDetonate', 'BlockParry']);   // HOLD-FREE-MOUSE   // PARTY-PING: the party's ping   // the decorator, unbound   // SHOT-KINDS: the guns' load   // CARGO-ANYWHERE: the ship's hold   // SPYGLASS: the captain's glass   // TECH1: the weapon's technique   // LEGACY1: Project Legacy's family tree; MODE-WHEEL: the mode wheel   // KB1; TV1; PADWALK; VIEW-TOGGLE; PROF1   // QUICK-LOOT B4: the plaque's two, drawn in the enhanced pane under their own heading - the classic windows cannot draw them at all
 
 const ACTION_SET = new Set(ACTIONS);
 
@@ -425,10 +427,9 @@ export const DEFAULT_BINDINGS = Object.freeze([
   // browser's close-tab. Mouse4 is TogglePerspective's, and the world host already stops the browser's Back on this
   // one. A keyboard player moves it in the Controls pane (F1 and F4 ship unbound; F3 is auto-run's, below).
   ['Mouse3', 'WeaponTechnique'],
-  // PARTY-PING: the middle button. DFU binds AutoRun there (InputManager.cs:995). A file that still has that
-  // stock bind is moved once (adoptPartyPingKey); a player who already moved the button is left alone. Auto-run
-  // ships on F3, which every host already swallows (the browser's find).
-  ['Mouse2', 'PartyPing'],
+  // ACTIVE-BLOCK: the middle button by default (replacing PartyPing offline; PartyPing stays rebindable).
+  // DFU binds AutoRun to Mouse2 (InputManager.cs:995); AutoRun stays on F3.
+  ['Mouse2', 'BlockParry'],
   ['F3', 'AutoRun'],
   // PVP-KEY: the key the flag always had. A file that already spends Caps Lock keeps it, and the flag waits for a key.
   ['CapsLock', 'PvpFlag'],
@@ -571,7 +572,7 @@ export const ACTION_GROUPS = Object.freeze([
     ['Sneak', 'Sneak (held, no crouch)'], ['WalkMode', 'Walk mode on / off'], ['FloatUp', 'Float up (levitate, swim)'], ['FloatDown', 'Float down (levitate, swim)'],
   ]),
   g('Combat', [
-    ['ReadyWeapon', 'Ready or sheathe weapon'], ['SwingWeapon', 'Swing weapon'], ['SwitchHand', 'Switch hand'],
+    ['ReadyWeapon', 'Ready or sheathe weapon'], ['SwingWeapon', 'Swing weapon'], ['BlockParry', t('input.action.blockParry', 'Block / Parry (hold to block, tap to parry)')], ['SwitchHand', 'Switch hand'],
     ['WeaponTechnique', 'Weapon technique (hold to aim)'],   // TECH1
     ['SignatureTechnique', 'Martial technique (hold to aim)'],   // TECH-KEY2: the held path's signature
     ['ShotCycle', 'Shot (aboard)'],   // SHOT-KINDS: the guns' load at a helm, stepped on
@@ -1195,11 +1196,19 @@ export function resetDefaults(store, autofill = false) {
  *  Auto-run moves to F3 when that key is free and the player has not removed it. A custom middle button, a ping
  *  already bound, and a ping the player removed are all left alone. False when nothing moved. */
 export function adoptPartyPingKey(store) {
-  if (getBinding(store, 'PartyPing', true) != null || store.removedPrimary.has('PartyPing')) return false;
-  if (store.primary.get('Mouse2') !== 'AutoRun') return false;
-  clearBinding(store, 'AutoRun', true);
-  setBinding(store, 'Mouse2', 'PartyPing', true);
-  if (!store.removedPrimary.has('AutoRun') && getBinding(store, 'AutoRun', true) == null) testSetBinding(store, 'F3', 'AutoRun', true);
+  return adoptBlockParryKey(store);
+}
+
+/** Migrate stock Mouse2 (PartyPing / AutoRun) onto BlockParry once unless the player unbound BlockParry or rebound Mouse2 elsewhere. */
+export function adoptBlockParryKey(store) {
+  if (getBinding(store, 'BlockParry', true) != null || store.removedPrimary.has('BlockParry')) return false;
+  const cur = store.primary.get('Mouse2');
+  if (cur !== 'PartyPing' && cur !== 'AutoRun') return false;
+  clearBinding(store, cur, true);
+  setBinding(store, 'Mouse2', 'BlockParry', true);
+  if (cur === 'AutoRun' && !store.removedPrimary.has('AutoRun') && getBinding(store, 'AutoRun', true) == null) {
+    testSetBinding(store, 'F3', 'AutoRun', true);
+  }
   return true;
 }
 
@@ -1565,7 +1574,7 @@ export function loadOrCreateBindings() {
       const from = Number(data?.version) || 1;
       const report = migrateKeyBinds(store, from);   // KB1: runs the autofill inside it, between its steps
       resetDefaults(store, true);
-      if (adoptPartyPingKey(store)) saveKeyBinds(store);   // PARTY-PING: Mouse2 was AutoRun - the ping takes it, once
+      if (adoptBlockParryKey(store)) saveKeyBinds(store);   // ACTIVE-BLOCK: Mouse2 was PartyPing/AutoRun - BlockParry takes it, once
       if (from < KEYBINDS_VERSION) {
         const said = [...report.moved, ...report.kept.map((k) => `${k.action} kept its key (${k.code} is ${k.holder}'s)`),
           ...report.lost.map((l) => `${l.action} has no key (${l.code} is ${l.holder}'s)`)];

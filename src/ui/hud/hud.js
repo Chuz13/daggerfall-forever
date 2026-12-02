@@ -28,6 +28,8 @@ import { noteHeldLooks } from '../../systems/appearances.js';   // APPEARANCES: 
 import { drawEventBoard } from '../eventBoard.js';   // EVENTS1: the shared events a player can still reach, and their news, on the same one call
 import { drawCrosshairAndModeIcon, crosshairCentreY } from './hudCrosshair.js';   // U38; AUDIT RETRO1 G5: the reticle's row, for the loot panel beside it
 import { playerDamageFlash } from '../damageFlash.js';   // AUDIT 24 (wave 39): ShowPlayerDamage rides the one HUD call
+import { drawCombatHitmarker, drawDirectionalDamage, drawLowHealthVignette } from '../../combat/combatFeel.js';
+import { drawBlockHud, drawParryIcons } from '../../combat/activeBlock.js';
 import { tickApotheosisScreenFlash, getApotheosisFlashState } from '../../systems/apotheosis/apotheosisLive.js';
 import { playerBloodScreen, SCREEN_SPATTER_MIN } from '../bloodScreen.js';   // BLOOD2e: blood on the lens rides the same call
 import { bloodScreenOn } from '../../combat/blood/bloodSwitch.js';   // BLOOD2e: its row
@@ -560,6 +562,8 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
   // host that never loaded the HUD art still takes damage.
   playerDamageFlash.tick(dt);
   playerDamageFlash.draw(renderer, canvas);
+  drawDirectionalDamage(renderer, canvas);
+  drawLowHealthVignette(renderer, canvas, { vitals, cursorActive });
   tickApotheosisScreenFlash(dt);
   {
     const apoFlash = getApotheosisFlashState();
@@ -670,6 +674,7 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
   if (blow && bloodScreenOn() && lastHealthLostPercent() >= SCREEN_SPATTER_MIN) playerBloodScreen.spatter(lastHealthLostPercent(), bloodAtlas());
   playerBloodScreen.tick(dt);
   if (playerBloodScreen.count && renderer.uploadTexture) playerBloodScreen.draw(renderer, canvas, renderer.uploadTexture(BLOOD_ATLAS_ARCHIVE, BLOOD_ATLAS_RECORD, bloodAtlas(), { smooth: true }));
+  drawParryIcons(renderer, canvas, { cursorActive: !hudDrawn || cursorActive, scale: hudScale(canvas.width, canvas.height) });
   // AUDIT 64 F34: the mid-screen label. What SetMidScreenText reads
   // off the live screen (:357-359) is fed every frame; the guard is
   // the LargeHUD SETTING, not whether a bar happens to be drawn.
@@ -775,7 +780,11 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
     // AUDIT 64 F35: escortingFaces is a ParentPanel component of the
     // HUD window all the same (DaggerfallHUD.cs:183-185), so it dies
     // with the window that covers it and with renderHUD.
-    if (hudDrawn) drawEscortFaces(renderer, canvas);
+    if (hudDrawn) {
+      drawEscortFaces(renderer, canvas);
+      drawCombatHitmarker(renderer, canvas, { cursorActive });
+      drawBlockHud(renderer, canvas, { entity: vitals, cursorActive });
+    }
     return;
   }
   if (!art) return;
@@ -817,6 +826,8 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
     drawCrosshairAndModeIcon(renderer, canvas, font,
       { cursorActive, scale: s2, border: HUD_BORDER, barWidth: HUD_NATIVE_BAR_WIDTH, showModeIcon: false,
         largeHudHeight: dockedLargeHudHeight(lastLargeHudBar) });
+    drawCombatHitmarker(renderer, canvas, { cursorActive, largeHudHeight: dockedLargeHudHeight(lastLargeHudBar), scale: s2 });
+    drawBlockHud(renderer, canvas, { entity: vitals, cursorActive, largeHudHeight: dockedLargeHudHeight(lastLargeHudBar), scale: s2 });
     drawClassicLoot(renderer, canvas, font);   // DISC22-C: quick loot's classic face
     // DaggerfallHUD.cs:203 sets breathBar.Enabled from ShowBreathBar
     // every frame and the force-off block (:214-220) does NOT include
@@ -914,6 +925,8 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
   drawEscortFaces(renderer, canvas);
   drawCrosshairAndModeIcon(renderer, canvas, font,
     { cursorActive, scale: s, border: HUD_BORDER, barWidth: HUD_NATIVE_BAR_WIDTH });
+  drawCombatHitmarker(renderer, canvas, { cursorActive, scale: s });
+  drawBlockHud(renderer, canvas, { entity: vitals, cursorActive, scale: s });
   drawClassicLoot(renderer, canvas, font);   // DISC22-C: quick loot's classic face, beside the crosshair
   drawSpellIconRows(renderer, canvas, vitals, dt, { font, cursorActive, largeHudRect: null, hover });
 }

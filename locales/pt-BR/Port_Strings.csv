@@ -11530,3 +11530,29 @@ apotheosis.endgame.wpnUnbreakableLine,"Inquebrável · Sem peso · Vinculada"
 living.nemesis.optYield,"[Render-se] Quitar o contrato por completo ({gold} ouro)"
 living.nemesis.yieldPaid,"{name} aceita seu ouro: ""Sua dívida está paga. Reze para que nossos caminhos não se cruzem de novo."""
 living.nemesis.yieldBroke,"{name} zomba da sua bolsa vazia: ""Não pode pagar nem pela própria vida! Morra, cão!"""
+"features.combatFeel.title","Impacto de combate"
+"features.combatFeel.note","Adiciona molas direcionais de câmera e arma, tremor de impacto, faíscas de aço e crítico, marcador estilo Vermintide, camadas de áudio e sangue inimigo nas bordas da tela."
+"features.combatFeel.off","Desligado"
+"features.combatFeel.subtle","Sutil"
+"features.combatFeel.modern","Moderno"
+"features.combatHitstop.title","Hitstop e micro câmera lenta"
+"features.combatHitstop.note","Breve pausa de impacto em golpes pesados, críticos e abates, rara câmera lenta ao finalizar o último ou elite e ataques pelas costas, arcos direcionais de dano e aviso sonoro traseiro."
+"features.combatHitstop.off","Desligado"
+"features.combatHitstop.hitstop","Só hitstop"
+"features.combatHitstop.full","Completo"
+features.activeBlock.title,Bloqueio e aparo ativos
+features.activeBlock.note,"Segure para bloquear com Fadiga, toque antes do golpe para aparar e atordoar, ou ataque bloqueando para empurrar."
+features.modernMouseCombat.title,Combate moderno com mouse
+features.modernMouseCombat.note,"Botão esquerdo ataca (e lança magias prontas), direito bloqueia e apara, E interage. Desligado mantém o controle clássico."
+input.action.blockParry,"Bloquear / Aparar (segurar: bloqueio, tocar: aparo)"
+combat.guardBroken,Guarda quebrada!
+features.combatBloodLens.title,Sangue na câmera e pulso de vida baixa
+features.combatBloodLens.note,"Gotas direcionais de sangue inimigo nas bordas da tela em golpes e abates de perto (sem cobrir a mira nem em inimigos sem sangue), mais pulso carmesim sutil com pouca vida."
+features.combatBloodLens.off,Desligado
+features.combatBloodLens.subtle,Sutil
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Indicador de ataques inimigos clássicos
+features.combatParryGlint.note,"Marca ataques corpo a corpo comuns direcionados a você (desligado, contorno dourado ou um pequeno ponto cinza acima do inimigo). Ataques especiais da Enhanced AI mantêm seu próprio destaque."
+features.combatParryGlint.off,Desligado
+features.combatParryGlint.outline,Contorno
+features.combatParryGlint.icon,Ponto acima

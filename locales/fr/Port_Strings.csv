@@ -11530,3 +11530,29 @@ apotheosis.endgame.wpnUnbreakableLine,"Incassable · Sans poids · Liée"
 living.nemesis.optYield,"[Capituler] Racheter le contrat en entier ({gold} or)"
 living.nemesis.yieldPaid,"{name} accepte votre or : ""Votre dette est réglée. Priez pour que nos chemins ne se croisent plus."""
 living.nemesis.yieldBroke,"{name} raille votre bourse vide : ""Vous n'avez même pas de quoi payer votre vie ! Meurs, chien !"""
+"features.combatFeel.title","Impact de combat"
+"features.combatFeel.note","Ajoute des ressorts de caméra et d’arme, secousses d’impact, étincelles d’acier et de critique, marqueur de touche style Vermintide, couches audio et sang ennemi sur les bords de l’écran."
+"features.combatFeel.off","Désactivé"
+"features.combatFeel.subtle","Subtil"
+"features.combatFeel.modern","Moderne"
+"features.combatHitstop.title","Hitstop & micro-ralenti"
+"features.combatHitstop.note","Bref gel d’impact sur coups lourds, critiques, fentes et éliminations, rare ralenti sur le dernier ennemi ou élite et attaques sournoises, arcs de dégâts directionnels et alerte sonore arrière."
+"features.combatHitstop.off","Désactivé"
+"features.combatHitstop.hitstop","Hitstop seul"
+"features.combatHitstop.full","Complet"
+features.activeBlock.title,Blocage et parade actifs
+features.activeBlock.note,"Maintenez pour bloquer avec la Fatigue, appuyez juste avant impact pour parer et étourdir, ou attaquez en bloquant pour pousser."
+features.modernMouseCombat.title,Combat moderne à la souris
+features.modernMouseCombat.note,"Clic gauche attaque (et lance les sorts prêts), clic droit bloque et pare, E interagit. Désactivé garde les contrôles classiques."
+input.action.blockParry,"Bloquer / Parer (maintenir pour bloquer, taper pour parer)"
+combat.guardBroken,Garde brisée !
+features.combatBloodLens.title,Sang sur caméra et pouls PV bas
+features.combatBloodLens.note,"Gouttes de sang ennemi directionnelles sur les bords de l’écran lors des coups et éliminations au corps à corps (sans masquer le viseur ni sur les ennemis sans sang), plus un pouls rouge discret à PV bas."
+features.combatBloodLens.off,Désactivé
+features.combatBloodLens.subtle,Discret
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Indicateur d'attaques ennemies classiques
+features.combatParryGlint.note,"Signale l'élan des attaques de mêlée ordinaires visant le joueur (désactivé, contour doré ou petit point gris au-dessus de l'ennemi). Les attaques spéciales d'Enhanced AI gardent leur propre surbrillance."
+features.combatParryGlint.off,Désactivé
+features.combatParryGlint.outline,Contour
+features.combatParryGlint.icon,Point au-dessus

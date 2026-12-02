@@ -205,7 +205,7 @@ import { silenceBlocksCast, attemptSoulTrap, peerSoulTrapOf, SOUL_TRAP_TEXT, dis
 import { preloadTradeArt } from '../ui/native/nativeTrade.js';   // DR1: X7's Identify window - the SPELL's, castable underground
 import { createTradeWindow, tradeDoorReady } from '../ui/tradeDoor.js';   // the enhanced/native fork, same law as ui/inventoryDoor.js
 import { identifySpellPass, identifiedTallyText, notEnoughSpellPointsText } from '../systems/tradeModes.js';   // DR1: DoModeAction's spell arm (:954-995)
-import { isEquipped } from '../systems/equip.js';   // DR1: FilterLocalItems' `!item.IsEquipped` (:693); PARTY-LOOT: a claimed piece taken back off
+import { isEquipped, EQUIP_SLOTS } from '../systems/equip.js';   // DR1: FilterLocalItems' `!item.IsEquipped` (:693); PARTY-LOOT: a claimed piece taken back off
 import { totalGoldAmount } from '../systems/court.js';   // DR1: the trade screen's gold strip - AUDIT 58: PlayerEntity.GetGoldAmount (:1313-1316), coins PLUS letters
 import { isAzurasStarEquipped, registerFoeDoor } from '../systems/artifactEffects.js';   // V3: the Star's kill capture; AUDIT PSCALE1 DOORS-2: Namira's reflection through this pool's door
 import { recordEntityPlacement } from '../systems/diagnostics/encounterLogger.js';
@@ -318,6 +318,10 @@ import { createBloodMarks } from '../combat/blood/bloodMarks.js';   // BLOOD1a: 
 import { createHitEffects, bloodCentre } from './hitEffects.js';
 import { orbArchiveFor, ORB_RECORD, noteOrbColour, ORB_SCALE } from '../characters/thunderlockIds.js';   // FIELD-GUN14: what this weapon's shot LOOKS like - the leaf, so no cycle   // FIELD-GUN17: ...and its colour   // FIELD-GUN18: ...and how big it is drawn
 import { bloodHit } from '../combat/blood/bloodDecals.js';   // BLOOD1b: the blow, in the shape the mark's ladder reads
+import { bloodAtlas } from '../combat/blood/bloodArt.js';
+import { onPlayerMeleeSwing, onPlayerDamagedFrom, onFoeBackstabSwing, takePlayerHitMeta, combatSimScale } from '../combat/combatFeel.js';
+import { resolveIncomingBlock, performShove, resolveFoeTelegraphGlint } from '../combat/activeBlock.js';
+import { mwViewThirdPerson } from '../player/mwView.js';
 import { createDroppedTorches } from './droppedTorches.js';
 import { createDelveHost } from './delve/delveHost.js';   // DELVE II (DLV2, bible/03-World/Delve-II.md): the dungeon's encounters, in a module of their own
 import { isDelveCrystal, dungeonCrystals } from './delve/delveBodies.js';   // DELVE II (DLV4): the encounters' pieces on the crystal seam, and a blow on one to its host
@@ -4626,7 +4630,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     sheetWindowUp: () => activeOverlay?.holdsScreen === true,
     renderer, canvas: () => _weaponCanvas, fetchBytes, palette, audio, entity: playerEntity,
     collider: () => collider, missEffect: (k, p, o) => hitEffects.showMissEffect(k, p, o),   // WW1: the weapon widget's recoil doors
-    actionDown: (action) => !!opts.actionDown?.(action), torches: () => droppedTorches,   // HT1; KB1: registry actions
+    actionDown: (action) => !!opts.actionDown?.(action), blockHeld: () => !!opts.blockHeld?.(), torches: () => droppedTorches,   // HT1; KB1: registry actions
     activateHeld: () => !!opts.activateHeld?.(),   // AUDIT 28 W12: the host's ActivateCenterObject, for the drawn bow's un-draw
     // MW-D10: rule 54's neck pitch; MW-D15: rule 32(a)'s sneak sink.
     camera: () => (_fpEye ? { pos: _fpEye, yaw: _fpYaw, pitch: _fpPitch, feet: _fpFeet, climbing: !!_fpMove?.climbing, sneaking: _fpSneaking, move: _fpMove, bob: [0, _fpBobY], climb: _fpClimb } : null),   // HT1: feet and the climb   // MW-D26; IG1: the bob rides too   // CLIMB6: the climb's snapshot, the host's
@@ -4937,6 +4941,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // (the module-level playerEntity import IS foeDeps.playerEntity -
     // the old shadowing destructure was the null read that crashed)
     let hitEnemy = false;
+    const feelHits = [];
     // C2-slice (combat-17): the player's 20% attack grunt fires once
     // per hit frame, never for a bow (this path is melee-only).
     const grunt = playerAttackGrunt(playerEntity, false, Math.random);   // explicit: this path's resolveHit rides Math.random too (no injected seam here)
@@ -4954,6 +4959,10 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       // hitEnemy - and with it the skill tallies at :423-435 - is set
       // before the damage branch.
       hitEnemy = true;
+      const hitMeta = takePlayerHitMeta(foe.entity);
+      const hitPos = bloodCentre(foe.ai.feet, foe.ai.height);
+      const bi = ENEMY_BASICS[foe.mobileType]?.bloodIndex ?? 0;
+      const hDist = Math.hypot(foe.ai.feet[0] - playerFeet[0], foe.ai.feet[2] - playerFeet[2]);
       if (damage <= 0) {
         // WeaponManager.cs:609-615, the zero-damage arm. The old code
         // played :483's WALL pair (Hit2/Parry6), a branch DFU's own
@@ -4973,6 +4982,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         // carries lives INSIDE WeaponManager's `damage > 0` arm.
         attackFromPlayer(foe, playerFeet);   // AUDIT WORLD6b-iii(e) C2: through the one door - a puppet's zero blow goes to the host (WORLD2 B13), and no layout of mine wakes for it
         playerWeaponHitEntity(playerEntity, foe.entity, { mobileType: foe.mobileType });   // DISC10-D H1: OnWeaponHitEntity, after DecreaseHealth and HandleAttackFromSource (WeaponManager.cs:627-635) - every connect, the zero-damage one too
+        feelHits.push({ foe, damage: 0, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, ineffective: !!hitMeta?.ineffective, kill: false, staggered: false, hitPos, bloodIndex: bi, dist: hDist });
         continue;
       }
       // EnemySounds.PlayHitSound at the struck foe, weapon-aware
@@ -4982,14 +4992,39 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       // raycast impactPosition here; the port resolves melee by yaw
       // cone and distance, so the body centre (DFU's own no-raycast
       // formula, EnemyAttack.cs:326-328) stands in.
-      hitEffects?.showBloodSplash(ENEMY_BASICS[foe.mobileType]?.bloodIndex ?? 0,
-        bloodCentre(foe.ai.feet, foe.ai.height), null, bloodHit(damage, foe.entity, { fromPlayer: true, weapon: playerWeapon.strikingWeapon, swing: playerWeapon.machine?.state, forward: lookDir }));   // BLOOD1b: the blow drives the ladder, and only a PLAYER'S warhammer takes the heavy branch
+      hitEffects?.showBloodSplash(bi,
+        hitPos, null, bloodHit(damage, foe.entity, { fromPlayer: true, weapon: playerWeapon.strikingWeapon, swing: playerWeapon.machine?.state, forward: lookDir }));   // BLOOD1b: the blow drives the ladder, and only a PLAYER'S warhammer takes the heavy branch
       // C2-slice (combat-17): a damaged CLASS foe cries out 40% of
       // the time (heavyDamage = a quarter of max health in one hit).
       const pain = enemyPainVoice(foe, damage);
       if (pain && pain.clip >= 0) audio.play3d(pain.clip, [foe.ai.feet[0], foe.ai.feet[1] + 0.9, foe.ai.feet[2]], monsterVolume(), { maxDistance: 16, pitch: 1 + pain.pitchLift });   // AUDIT 58: EnemySounds.cs:172-175
       damageFoe(foe, damage, playerFeet, lookDir, { weapon: playerWeapon.strikingWeapon });   // C15: the attack ray knocks back; rigs also stagger (HurtFront/Back); TELL1: the blow's weapon weighs it on a wind-up's poise
       playerWeaponHitEntity(playerEntity, foe.entity, { mobileType: foe.mobileType });   // DISC10-D H1: OnWeaponHitEntity, after DecreaseHealth and HandleAttackFromSource (WeaponManager.cs:627-635) - every connect, the zero-damage one too
+      feelHits.push({ foe, damage, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, ineffective: !!hitMeta?.ineffective, kill: !!(foe.dead || (foe.entity?.health ?? 0) <= 0), staggered: !!foe.ai?.staggered, hitPos, bloodIndex: bi, dist: hDist });
+    }
+    if (feelHits.length) {
+      let anyKill = false;
+      for (let i = 0; i < feelHits.length; i++) if (feelHits[i].kill) { anyKill = true; break; }
+      let lastNearbyFoeKilled = false;
+      if (anyKill) {
+        lastNearbyFoeKilled = true;
+        for (const lf of foes) {
+          if (!lf || lf.dead || !lf.entity || (lf.entity.health ?? 0) <= 0) continue;
+          if (!lf.ai?.isHostile && !lf.ai?.target) continue;
+          const dx = lf.ai.feet[0] - playerFeet[0], dz = lf.ai.feet[2] - playerFeet[2];
+          if (dx * dx + dz * dz <= 196) { lastNearbyFoeKilled = false; break; }
+        }
+      }
+      onPlayerMeleeSwing({
+        hits: feelHits,
+        weapon: playerWeapon.strikingWeapon,
+        swingState: playerWeapon.machine?.state,
+        isThirdPerson: mwViewThirdPerson(),
+        lastNearbyFoeKilled,
+        door: { fx: (r, at, o) => magic.techniqueFx?.(r, at, o) },
+        audio,
+        bloodAtlas: bloodAtlas(),
+      });
     }
     // combat-14: the no-entity fallback - only a swing that connected
     // with NO foe may bash the environment.
@@ -7514,13 +7549,43 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       onInflictPoison: (att, tgt, pt) => inflictPoison(foeDeps.playerEntity, pt, false, { currentMinute: Math.floor(classicMinutesRef.value) }),
       say: (l) => hudText.add(l),   // C-slice: equipment breaks speak
     })));   // PSCALE1: harder for the players fighting it - weighed once, so the flash and the cry below read what I took (AUDIT PSCALE1 DOORS-3)
-    if (dmg > 0) audio.playOneShot(hitSoundFor(wpn), PLAYER_HIT_VOLUME);   // AUDIT 58: PlayerFootsteps.cs:330-344 - the blow that lands ON the player is volumeScale 1, not EnemySounds' 1.1
-    // C2-slice (combat-9): a connected attack that LOST the roll
-    // rings the miss sound too (ApplyDamageToPlayer's else arm).
-    else audio.play3d(enemyMissSound(wpn), [f.ai.feet[0], f.ai.feet[1] + 0.9, f.ai.feet[2]], 1, { maxDistance: 16 });
-    const hp0 = playerEntity.health;   // AUDIT TELL L8: what the blow did is what reached health
-    hurtPlayer(dmg);
-    landBlowEffect(f, hp0 - playerEntity.health, playerFeet);   // TELL6e: what a telegraphed blow's landing does (its word spent, landed or not); AUDIT TELL L8: one withheld or absorbed does nothing more
+    const blk = resolveIncomingBlock({
+      damage: dmg,
+      attackerPos: f.ai.feet,
+      playerPos: playerFeet,
+      playerYaw: _fpYaw,
+      foeAi: f.ai,
+      foeEntity: f.entity,
+      playerEntity: foeDeps.playerEntity,
+      playerMotor: opts.technique?.motor?.() ?? null,
+      weapon: playerWeapon.weapon,
+      shield: foeDeps.playerEntity.equip?.slots?.[EQUIP_SLOTS.LeftHand],
+      audio,
+      spawnMeleeFx: (r, at, o) => magic.techniqueFx?.(r, at, o),
+      hitPos: [f.ai.feet[0], f.ai.feet[1] + 1.0, f.ai.feet[2]],
+      say: (l) => hudText.add(l),
+      shake: (k) => { shakePlayerDamage(k); opts.shakeCamera?.(k); },
+    });
+    const blockedDmg = blk.damage;
+    if (blk.outcome === 'parry') {
+      // Timed parry: 0 damage, foe staggered, no bleed/knockdown
+    } else if (blk.outcome === 'block') {
+      if (blockedDmg > 0) {
+        onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: _fpYaw, damage: blockedDmg, maxHealth: playerEntity.maxHealth });
+        hurtPlayer(blockedDmg);
+      }
+    } else {
+      if (blockedDmg > 0) {
+        audio.playOneShot(hitSoundFor(wpn), PLAYER_HIT_VOLUME);   // AUDIT 58: PlayerFootsteps.cs:330-344 - the blow that lands ON the player is volumeScale 1, not EnemySounds' 1.1
+        onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: _fpYaw, damage: blockedDmg, maxHealth: playerEntity.maxHealth });
+      }
+      // C2-slice (combat-9): a connected attack that LOST the roll
+      // rings the miss sound too (ApplyDamageToPlayer's else arm).
+      else audio.play3d(enemyMissSound(wpn), [f.ai.feet[0], f.ai.feet[1] + 0.9, f.ai.feet[2]], 1, { maxDistance: 16 });
+      const hp0 = playerEntity.health;   // AUDIT TELL L8: what the blow did is what reached health
+      hurtPlayer(blockedDmg);
+      landBlowEffect(f, hp0 - playerEntity.health, playerFeet);   // TELL6e: what a telegraphed blow's landing does (its word spent, landed or not); AUDIT TELL L8: one withheld or absorbed does nothing more
+    }
     if (f._isSparring) {
       const pThreshold = Math.max(1, Math.floor((playerEntity.maxHealth || 100) * 0.15));
       if (playerEntity.health <= pThreshold) {
@@ -7804,7 +7869,8 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // hosts share and this is the one frame function both call, so the
     // clock lives here and no host can forget it. Real dt, and it ENDS
     // (a finished splash frees its batch inside tick).
-    hitEffects.tick(dt);
+    const simDt = dt * combatSimScale();
+    hitEffects.tick(simDt);
     hitEffects.bleed(dt, foes, foeBleedView);   // BLOOD2c: the wounded drip, the dead bleed out
     hitEffects.bleedPlayer(dt, playerFeet, playerEntity);   // BLOOD2e: and the player's own blood, at the feet
     droppedTorches.tick(dt);   // HT1: the burn, the flight, the flames
@@ -8105,6 +8171,10 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         // AUDIT 23 (combat-2) - WeaponManager.cs:376-380: the bow's
         // swing sound is ArrowShoot at frame 4 of the release.
         if (ev === 'bowSound') { audio.playOneShot(SOUND.ArrowShoot, 1.1); continue; }
+        if (ev === 'shove') {
+          if (playerFeet) performShove({ playerPos: playerFeet, playerYaw: _fpYaw, foes, audio, spawnMeleeFx: (r, at, o) => magic.techniqueFx?.(r, at, o) });
+          continue;
+        }
         if (ev !== 'hit' || !playerFeet) continue;
         // AUDIT 17k / Mac's report: null weapon = fists, never a bow
         // (the ?. is load-bearing - this raw deref threw on EVERY
@@ -8168,10 +8238,10 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     let _fi = -1;
     // FOE-SPACING: two bodies in one spot are pushed apart (characters/foeSpacing.js) - never a room's foe this page
     // does not own (its owner's stream poses it, as the loop's puppet arm below reads it)
-    spaceFoes(foes, collider, foeFrameDt(dt), (f, i) => spacingSkips(f) || f._ownFrom != null || (!_authority && isRoomFoe(f, i)));   // AUDIT (pre-merge) D4: a party member's own foe (QUEST-PARTY 3c, SUMMON-SYNC) is a puppet too - its runner's frame places it
+    spaceFoes(foes, collider, foeFrameDt(simDt), (f, i) => spacingSkips(f) || f._ownFrom != null || (!_authority && isRoomFoe(f, i)));   // AUDIT (pre-merge) D4: a party member's own foe (QUEST-PARTY 3c, SUMMON-SYNC) is a puppet too - its runner's frame places it
     // AUDIT TACT C7: and no foe holds a dungeon's (or a castle's) doorway - TACT3's rule, always on, on the level's action doors
     for (let i = 0; i < foes.length; i++) foes[i]._foeIdx = i;
-    clearDoorways(foes, actionDoorSpots(actions.objects, playerFeet, 30), collider, foeFrameDt(dt), (f) => spacingSkips(f) || f._ownFrom != null || (!_authority && isRoomFoe(f, f._foeIdx)));
+    clearDoorways(foes, actionDoorSpots(actions.objects, playerFeet, 30), collider, foeFrameDt(simDt), (f) => spacingSkips(f) || f._ownFrom != null || (!_authority && isRoomFoe(f, f._foeIdx)));
     const _nowSec = performance.now() / 1000;
     for (const f of foes) {
       _fi++;
@@ -8229,7 +8299,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       // flyerFalls) - senses keep running, decisions stop, paralyzed
       // FLYERS fall out of the air, swimmers freeze.
       applyEnemyMotorEffectFlags(f.ai, f.entity);   // A5: Levitate.SetEnemyMotor's IsLevitating, folded from the effect's presence
-      f.ai.update(foeFrameDt(dt), _pf, _armed(f, _senses, _roomFoe), _fParalyzed, _fPaused);   // E2 senses + pursuit; P13: the stealth context; MT-iv: the target machine; AUDIT WORLD3 D1: the peers only for a foe the stream carries
+      f.ai.update(foeFrameDt(simDt), _pf, _armed(f, _senses, _roomFoe), _fParalyzed, _fPaused);   // E2 senses + pursuit; P13: the stealth context; MT-iv: the target machine; AUDIT WORLD3 D1: the peers only for a foe the stream carries
       if (
         playerEntity?.apotheosis?.endgame?.supremeGod &&
         !playerEntity.apotheosis.endgame.hideRadiance &&
@@ -8378,7 +8448,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       // it swinging is the senses' target drop, which now reads blind
       // in the motor. Skipping the component was a law left with the
       // host, and it desynced the shared stream.
-      f.events = (_fParalyzed || !_tgt) ? [] : f.attack.update(foeFrameDt(dt), f.ai, _tgt, _fPaused);   // MT-iv: at the SELECTED target (:199-209)   // AUDIT (pre-merge) P5: FOE-CATCHUP's step - the motor's clock, not the frame's (a 1 s hitch no longer swings at once)
+      f.events = (_fParalyzed || !_tgt) ? [] : f.attack.update(foeFrameDt(simDt), f.ai, _tgt, _fPaused);   // MT-iv: at the SELECTED target (:199-209)   // AUDIT (pre-merge) P5: FOE-CATCHUP's step - the motor's clock, not the frame's (a 1 s hitch no longer swings at once)
       // C11 audit 08-17: the attack START edge (machine Idle -> swing
       // this frame) - MeleeAnimation fires ChangeEnemyState + the
       // attack sound ONCE at the start, not at the hit frame, and not
@@ -8387,6 +8457,9 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       const _seq = f.attack.swingSeq;   // AUDIT 68 S04-strike-edge-cut: EnemyAttack's own start count - a mid-release cut restarts the machine inside one update(), which an Idle->strike state edge never saw
       _strikeEdge = _seq !== (f._swingSeq ?? 0);
       f._swingSeq = _seq;
+      if (_strikeEdge && !f.attack.firedRanged && (!foeDeps || !f.ai._armedTargeting || foeDeps.isLocalPlayerTarget(f.ai.target))) {
+        onFoeBackstabSwing({ attackerPos: f.ai.feet, playerPos: _pf, playerYaw: _fpYaw, audio, dist: f.ai._dist });
+      }
       if (_strikeEdge) f._atkA = foeDeps.bumpAtkCount(f._atkA, f.attack.firedRanged);   // WORLD2: the attack count out, the ranged bit in its low bit (AUDIT WATCH1: one home, enemyTargets.bumpAtkCount)
       // PlayAttackSound (:100-113) - half the time, humans silent
       // except the watch, at whatever volumeScale the last attract
@@ -8483,7 +8556,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
           // at SetSpecialTransformationCompleted, so the read is folded
           // here, on the one mobile whose behaviour is not a constant.
           if (f.seducer) f.ai.flies = f.mobile.basics.behaviour === 'Flying' || f.mobile.basics.behaviour === 'Spectral';
-          f._mout = f.mobile.update(dt, {
+          f._mout = f.mobile.update(simDt, {
             moving: f.ai.moving,
             striking: _strikeEdge && !f.attack.firedRanged,   // the START edge (paralysis eats it - the attack machine above is gated, so ChangeEnemyState never fires: EnemyAttack.Update's early return, NOT FreezeAnims - wave 33)
             rangedStriking: _strikeEdge && !!f.attack.firedRanged,   // C17: archers draw records 20-24 - keyed per SWING (the in-band bow shot), not per foe
@@ -8553,7 +8626,6 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         if (ecv.kind === 'hidden') continue;
         f.batch.conceal = ecv.kind === 'conceal' ? ecv.visual : null;
         setBatchHitFlash(f.batch, foeHitFlash(f, _nowSec));   // HITFLASH1: a foe struck flashes red - any blow, mine, a peer's, or its owner's stream
-        setBatchGlint(f.batch, foeGlint(f.ai, undefined, prefersReducedMotion()) ?? lastStandGlint(f.entity));   // TELL2: a wind-up's glint on the body; RVN4: else phase two's ember rim
         setBatchEliteGlow(f.batch, eliteGlow(f.entity, _nowSec, (f.mobileType * 1.7) % 6.28), _nowSec);   // ELITE FOES: the pulse
         const _dv = f.executing || f.sparing || f.portalFx ? fateDissolve(f, Date.now()) : null;   // REVENANT-FATE / COMPANION-PORTAL: burning away, or through a portal
         if (!_dv && f.portalFx && f.portalFx.dir === 'in') f.portalFx = null;
@@ -8585,6 +8657,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
           o[0] = f.ai.feet[0]; o[1] = spriteOriginY(f.ai.feet[1], f.idleH, szH, _bh); o[2] = f.ai.feet[2];
           f.batch.origin = o;
         } else f.batch.origin = f.ai.feet;
+        setBatchGlint(f.batch, resolveFoeTelegraphGlint(f, foeGlint(f.ai, undefined, prefersReducedMotion()), lastStandGlint(f.entity), prefersReducedMotion(), f.batch.origin, szH));
         // MWNPC5b: a class foe is offered to its body, dressed as its billboard is - concealed, flashing, its tells; the
         // billboard draws until the lane says the body stands (below), and casts its shadow either way
         f.batch.castOnly = false;
@@ -9916,6 +9989,8 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // never calls quickLoad at all.
     clearDeathOverlay: () => { if (activeOverlay instanceof DeathScreen) { activeOverlay.restoreView(); activeOverlay = null; } },   // AUDIT CONTRIB A4: a rise in place hands the fall's pitch back, as the interior's own clear does
     castEngine: magic,   // CAST-USE: the engine whose click fires a ready here - the hosted enchant ctx readies an item's spell on it
+    techniqueFx: (r, at, o) => magic.techniqueFx?.(r, at, o),
+    shoveFoes: (pos, yaw) => performShove({ playerPos: pos, playerYaw: yaw, foes, audio, spawnMeleeFx: (r, at, o) => magic.techniqueFx?.(r, at, o) }),
     readiedSpell: () => magic.readied(),   // ROAD-Ar: PlayerEffectManager.ReadySpell - the gate needs its TargetType for the ByTouch exception (PlayerActivate.cs:250-258)
     allyInReach: (eye, dir, reach) => magic.allyInReach(eye, dir, reach),   // AUDIT ALLY-CAST A5: the plaque asks THIS engine, with its own collider
     toggleSheath: weaponRig.toggleSheath,

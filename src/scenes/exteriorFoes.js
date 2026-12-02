@@ -120,6 +120,11 @@ import { bloodHit } from '../combat/blood/bloodDecals.js';   // BLOOD1b: the blo
 import { addItem } from '../systems/inventory.js';   // AR1: BowDamage's recoverable arrow, in the TARGET's items
 import { EnemySoundSource, acuteHearingMultiplier } from '../characters/enemy/enemySounds.js';   // AUDIT 24 (wave 41): EnemySounds.cs, one home
 import { flashPlayerDamage } from '../ui/damageFlash.js';   // AUDIT 24 (wave 39): ShowPlayerDamage   // AUDIT 24 (wave 38): EnemyDeath's one home
+import { bloodAtlas } from '../combat/blood/bloodArt.js';
+import { onPlayerMeleeSwing, onPlayerDamagedFrom, onFoeBackstabSwing, takePlayerHitMeta } from '../combat/combatFeel.js';
+import { resolveIncomingBlock, performShove, resolveFoeTelegraphGlint } from '../combat/activeBlock.js';
+import { EQUIP_SLOTS } from '../systems/equip.js';
+import { mwViewThirdPerson } from '../player/mwView.js';
 import { puppetLead } from './puppetLead.js';   // DESYNC-ZERO: a moving puppet leads its last word
 import { appliedOwnerTm } from '../net/ownerClock.js';   // OWNER-CLOCK: and by its owner's clock, where the frame says it
 import { bindQuestFoeHost, isPrivateQuestFoe, placeFoeEnv, entityOccupancy } from './quest/questFoeHost.js';   // B1: quest foes ride this pool; CURSE-SYNC: a world quest's ride as the world's; RVN6: a band placed about its master
@@ -299,6 +304,8 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
   // range) passes nothing and its corpses are never collected, which
   // is what DFU does with a pixel that stays in range.
   currentPixelKey = () => null,
+  fx = null,
+  viewYaw = () => null,
   // ROAD-B: GameManager.MakeEnemiesHostile over the HOST's whole
   // area, not this pool alone - DaggerfallEntityBehaviour.cs:255-258
   // fires it when a NON-hostile foe is struck, and DFU's
@@ -1474,12 +1481,43 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       // flashes the screen; the poison it carries does not.
       // PSCALE1: `dmg` is the blow already weighed for the party beside me (partyHit, where it is declared above).
       const hp0 = playerEntity.health;   // AUDIT TELL L8: what the blow did is what reached health
-      if (dmg > 0) { onPlayerHurt?.(dmg, wpn); flashPlayerDamage(dmg); }
-      // C2-slice (combat-9): a connected attack that LOST the
-      // roll rings the miss sound (ApplyDamageToPlayer's else)
-      // AUDIT FINAL F10: and a blow the party's weighing took to nothing is the door's word on it all the same
-      else { playerBlowCameToNothing(playerEntity); audio?.play3d?.(enemyMissSound(wpn), mid, 1, { maxDistance: 16 }); }
-      landBlowEffect(f, hp0 - playerEntity.health, playerFeet);   // TELL6e: what a telegraphed blow's landing does (its word spent, landed or not); AUDIT TELL L8: one withheld or absorbed does nothing more
+      const blk = resolveIncomingBlock({
+        damage: dmg,
+        attackerPos: f.ai.feet,
+        playerPos: playerFeet,
+        playerYaw: viewYaw(),
+        foeAi: f.ai,
+        foeEntity: f.entity,
+        playerEntity,
+        weapon: playerEntity.equip?.slots?.[EQUIP_SLOTS.RightHand] ?? null,
+        shield: playerEntity.equip?.slots?.[EQUIP_SLOTS.LeftHand] ?? null,
+        audio,
+        spawnMeleeFx: fx ? (r, at, o) => fx(r, at, o) : null,
+        hitPos: mid,
+        say,
+        shake,
+      });
+      const finalDmg = blk.damage;
+      if (blk.outcome === 'parry') {
+        // Timed parry: 0 damage, foe staggered
+      } else if (blk.outcome === 'block') {
+        if (finalDmg > 0) {
+          onPlayerHurt?.(finalDmg, wpn);
+          flashPlayerDamage(finalDmg);
+          onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: finalDmg, maxHealth: playerEntity.maxHealth });
+        }
+      } else {
+        if (finalDmg > 0) {
+          onPlayerHurt?.(finalDmg, wpn);
+          flashPlayerDamage(finalDmg);
+          onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: finalDmg, maxHealth: playerEntity.maxHealth });
+        }
+        // C2-slice (combat-9): a connected attack that LOST the
+        // roll rings the miss sound (ApplyDamageToPlayer's else)
+        // AUDIT FINAL F10: and a blow the party's weighing took to nothing is the door's word on it all the same
+        else { playerBlowCameToNothing(playerEntity); audio?.play3d?.(enemyMissSound(wpn), mid, 1, { maxDistance: 16 }); }
+        landBlowEffect(f, hp0 - playerEntity.health, playerFeet);   // TELL6e: what a telegraphed blow's landing does (its word spent, landed or not); AUDIT TELL L8: one withheld or absorbed does nothing more
+      }
       if (f._isSparring) {
         const pThreshold = Math.max(1, Math.floor((playerEntity.maxHealth || 100) * 0.15));
         if (playerEntity.health <= pThreshold) {
@@ -2229,7 +2267,12 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       const seq = f.attack.swingSeq;   // AUDIT 68 S04-strike-edge-cut: EnemyAttack's own start count, not an Idle->strike state edge
       const strikeEdge = seq !== f._swingSeq;
       f._swingSeq = seq;
-      if (strikeEdge) { f._atkA = bumpAtkCount(f._atkA, f.attack.firedRanged); f._atkB = wireRecipient(f.ai.target); }   // WORLD6b: the attack count on the wire, the ranged bit low (WORLD2's spelling); AUDIT WORLD6b-iii(a) A3: and whom the swing is at, latched with it
+      if (strikeEdge) {
+        f._atkA = bumpAtkCount(f._atkA, f.attack.firedRanged); f._atkB = wireRecipient(f.ai.target);
+        if (!f.attack.firedRanged && (isLocalPlayerTarget(f.ai.target) || !f.ai._armedTargeting)) {
+          onFoeBackstabSwing({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), audio, dist: f.ai._dist });
+        }
+      }   // WORLD6b: the attack count on the wire, the ranged bit low (WORLD2's spelling); AUDIT WORLD6b-iii(a) A3: and whom the swing is at, latched with it
       // PlayAttackSound at the START of the swing, as the dungeon does
       // (MeleeAnimation fires it once on the edge, not at the hit).
       if (strikeEdge && f.ai._blowHold !== true) playEnemyClip(audio, f.sounds.attack(), f.ai.feet, acuteHearingMultiplier(playerEntity));   // CF1: acute hearing; TELL2: a telegraphed swing's start is its WIND cue (tellCues)
@@ -2358,6 +2401,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       return { dist, inView: inViewFn ? inViewFn(c) : false, losClear: !Number.isFinite(hit) || hit >= dist - 1e-3 };
     };
     let any = false;
+    const feelHits = [];
     // C2-slice (combat-17): the player's 20% attack grunt, once per
     // hit frame (this path is melee-only, never a bow). AUDIT DISC19:
     // once per SWING - `swing` is the host's token when it offers one
@@ -2372,6 +2416,10 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       (f) => backstabChanceOf(playerEntity, isBackFacing(f.ai.yaw, f.ai.feet, eye), f), say,
       (f, pt) => poisonFoe(f, pt))) {   // C2-slice (combat-11); WORLD6b-iii(e): through the one poison door (a puppet's rides the hit)
       any = true;
+      const hitMeta = takePlayerHitMeta(foe.entity);
+      const hitPos = bloodCentre(foe.ai.feet, foe.ai.height);
+      const bi = ENEMY_BASICS[foe.mobileType]?.bloodIndex ?? 0;
+      const hDist = Math.hypot(foe.ai.feet[0] - playerFeet[0], foe.ai.feet[2] - playerFeet[2]);
       if (damage > 0) {
         onHitSound?.(foe);
         // WeaponManager.cs:569-573 - the splash sits right beside the
@@ -2380,12 +2428,13 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         // raycast impactPosition here; this pool resolves melee by yaw
         // cone and distance, so the body centre (DFU's own formula at
         // its no-raycast site, EnemyAttack.cs:326-328) stands in.
-        hitEffects?.showBloodSplash(ENEMY_BASICS[foe.mobileType]?.bloodIndex ?? 0,
-          bloodCentre(foe.ai.feet, foe.ai.height), null, bloodHit(damage, foe.entity, { fromPlayer: true, weapon: playerWeapon.strikingWeapon, swing: playerWeapon.machine?.state, forward: lookDir }));   // BLOOD1b: the blow drives the ladder, and only a PLAYER'S warhammer takes the heavy branch
+        hitEffects?.showBloodSplash(bi,
+          hitPos, null, bloodHit(damage, foe.entity, { fromPlayer: true, weapon: playerWeapon.strikingWeapon, swing: playerWeapon.machine?.state, forward: lookDir }));   // BLOOD1b: the blow drives the ladder, and only a PLAYER'S warhammer takes the heavy branch
         // C2-slice (combat-17): the struck class foe cries out 40%
         const pain = enemyPainVoice(foe, damage);
         if (pain && pain.clip >= 0) audio?.play3d?.(pain.clip, [foe.ai.feet[0], foe.ai.feet[1] + 0.9, foe.ai.feet[2]], 1, { maxDistance: 16, pitch: 1 + pain.pitchLift });   // AUDIT 58: EnemySounds.cs:172-175
         damageFoe(foe, damage, playerFeet, lookDir, { weapon: playerWeapon.strikingWeapon });   // TELL1: the blow's weapon weighs it on a wind-up's poise
+        feelHits.push({ foe, damage, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, ineffective: !!hitMeta?.ineffective, kill: !!(foe.dead || (foe.entity?.health ?? 0) <= 0), staggered: !!foe.ai?.staggered, hitPos, bloodIndex: bi, dist: hDist });
       } else {
         const snd = zeroDamageHitSound({
           weapon: playerWeapon.strikingWeapon, arrowHit: false,   // DISC10-E: :611's strikingWeapon - the hand's item, null for the beast's claws
@@ -2401,8 +2450,33 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         // AUDIT WORLD6b B10: a PUPPET's zero-damage connect goes through the one door (AUDIT WORLD2 B13: a zero blow
         // is a blow, the owner's foe turns) - the local wake is a stream-driven body's
         attackFromPlayer(foe, playerFeet);
+        feelHits.push({ foe, damage: 0, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, ineffective: !!hitMeta?.ineffective, kill: false, staggered: false, hitPos, bloodIndex: bi, dist: hDist });
       }
       playerWeaponHitEntity(playerEntity, foe.entity, { mobileType: foe.mobileType });   // DISC10-D H1: OnWeaponHitEntity, after DecreaseHealth and HandleAttackFromSource (WeaponManager.cs:627-635) - every connect, the zero-damage one too
+    }
+    if (feelHits.length) {
+      let anyKill = false;
+      for (let i = 0; i < feelHits.length; i++) if (feelHits[i].kill) { anyKill = true; break; }
+      let lastNearbyFoeKilled = false;
+      if (anyKill) {
+        lastNearbyFoeKilled = true;
+        for (const lf of foes) {
+          if (!lf || lf.dead || !lf.entity || (lf.entity.health ?? 0) <= 0) continue;
+          if (!lf.ai?.isHostile && !lf.ai?.target) continue;
+          const dx = lf.ai.feet[0] - playerFeet[0], dz = lf.ai.feet[2] - playerFeet[2];
+          if (dx * dx + dz * dz <= 196) { lastNearbyFoeKilled = false; break; }
+        }
+      }
+      onPlayerMeleeSwing({
+        hits: feelHits,
+        weapon: playerWeapon.strikingWeapon,
+        swingState: playerWeapon.machine?.state,
+        isThirdPerson: mwViewThirdPerson(),
+        lastNearbyFoeKilled,
+        door: fx ? { fx } : null,
+        audio,
+        bloodAtlas: bloodAtlas(),
+      });
     }
     return any;
   }
@@ -2554,7 +2628,6 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       if (ecv.kind === 'hidden') continue;
       f.batch.conceal = ecv.kind === 'conceal' ? ecv.visual : null;
       setBatchHitFlash(f.batch, foeHitFlash(f, performance.now() / 1000));   // HITFLASH1: a foe struck flashes red - any blow, mine, a peer's, or its owner's stream
-      setBatchGlint(f.batch, foeGlint(f.ai, undefined, prefersReducedMotion()) ?? lastStandGlint(f.entity));   // TELL2: a wind-up's glint on the body; RVN4: else phase two's ember rim
       setBatchEliteGlow(f.batch, eliteGlow(f.entity, performance.now() / 1000, (f.seq * 1.7) % 6.28), performance.now() / 1000);   // ELITE FOES: the pulse
       const _dv = f.executing || f.sparing || f.portalFx ? fateDissolve(f, Date.now()) : f._pupExec ? fateDissolve({ executing: { at: f._pupExec } }, Date.now()) : f._pupSpare ? fateDissolve({ sparing: { at: f._pupSpare } }, Date.now()) : null;   // REVENANT-FATE / COMPANION-PORTAL: burning away (its owner's too), or through a portal
       if (!_dv && f.portalFx && f.portalFx.dir === 'in') f.portalFx = null;   // through: whole
@@ -2583,6 +2656,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         org[0] = f.ai.feet[0]; org[1] = spriteOriginY(f.ai.feet[1], f.idleH, sz.h, _bh); org[2] = f.ai.feet[2];
         f.batch.origin = org;
       } else f.batch.origin = _sg > 1 ? _sd.feet : f.ai.feet;
+      setBatchGlint(f.batch, resolveFoeTelegraphGlint(f, foeGlint(f.ai, undefined, prefersReducedMotion()), lastStandGlint(f.entity), prefersReducedMotion(), f.batch.origin, f.batch.size.h));
       // MWNPC5c: a class foe offered to its body, dressed as its billboard is; the billboard draws until drawBodies says
       // the body stands, and casts its shadow either way. One drawn grown on a wagon under the Overworld (WAGONS2) keeps
       // its sprite - the far view's, as the roads' bands are (MWNPC10c)
@@ -3813,7 +3887,15 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
   /** DROPS-AUDIT CAMP-CAP: the encounter slots still free, the spawns in flight counted. */
   const encounterRoom = () => encounterCap() - activeCount() - spawning.filter((s) => s.capped).length;
 
-  return { foes, spawnFoe, damageFoe, encounterRoom, newCampId, noticedPlayer, partyHit, healFoe, pendingFeet: () => spawning.map((p) => p.feet), handleAttackFromPlayer, attackFromPlayer, update, resolvePlayerHit, poisonFoe, batches, drawBodies, drawVeiledBodies, offsetAll, activeCount, lootTargets, hoverName, hoverContents, liveTargets, liveHoverName, takeLoot, groundMoved, pileBody: (key) => { const e = corpseEntryFor(foes, key, 'foeCorpse', corpseLens); return e?.puppet ? body.pileBody(e) : pileBody(e); }, physicalCorpses: () => physicalCorpseSources(foes, 'foeCorpse', corpseLens), corpseAt: corpseLens.feetOf, corpseKeyOf: (f) => (corpseLens.isCorpse(f) && !f.corpseDisabled ? `foeCorpse:${idOf(f)}` : null), snapshotWorld, restoreWorld, destroy,   // LOOT-STACK: a body as the loot window's tab; PI1: physicalCorpses, the bodies whose items stand round them (scenes/physicalItemsLayer.js); PROF7: where a body lies, the lens's one home (Hunting's bodies); AUDIT 32 H8: its loot's key while it may be searched
+  const shoveFoes = (playerPos, playerYaw) => performShove({
+    playerPos,
+    playerYaw,
+    foes,
+    audio,
+    spawnMeleeFx: fx ? (r, at, o) => fx(r, at, o) : null,
+  });
+
+  return { foes, spawnFoe, damageFoe, encounterRoom, newCampId, noticedPlayer, partyHit, healFoe, shoveFoes, pendingFeet: () => spawning.map((p) => p.feet), handleAttackFromPlayer, attackFromPlayer, update, resolvePlayerHit, poisonFoe, batches, drawBodies, drawVeiledBodies, offsetAll, activeCount, lootTargets, hoverName, hoverContents, liveTargets, liveHoverName, takeLoot, groundMoved, pileBody: (key) => { const e = corpseEntryFor(foes, key, 'foeCorpse', corpseLens); return e?.puppet ? body.pileBody(e) : pileBody(e); }, physicalCorpses: () => physicalCorpseSources(foes, 'foeCorpse', corpseLens), corpseAt: corpseLens.feetOf, corpseKeyOf: (f) => (corpseLens.isCorpse(f) && !f.corpseDisabled ? `foeCorpse:${idOf(f)}` : null), snapshotWorld, restoreWorld, destroy,   // LOOT-STACK: a body as the loot window's tab; PI1: physicalCorpses, the bodies whose items stand round them (scenes/physicalItemsLayer.js); PROF7: where a body lies, the lens's one home (Hunting's bodies); AUDIT 32 H8: its loot's key while it may be searched
     /** AUDIT 39: CleanupUntrackedObjects' enemy half (StreamingWorld.cs
      *  :1624-1635), which a teleport reaches too through
      *  ClearStreamingWorld -> CollectLooseObjects(true) (:993-998) -

@@ -11530,3 +11530,29 @@ apotheosis.endgame.wpnUnbreakableLine,"Irrompible · Sin peso · Vinculada"
 living.nemesis.optYield,"[Rendirse] Pagar el contrato completo ({gold} de oro)"
 living.nemesis.yieldPaid,"{name} acepta tu oro: ""Tu deuda está saldada. Reza para que nuestros caminos no vuelvan a cruzarse."""
 living.nemesis.yieldBroke,"{name} se burla de tu bolsa vacía: ""¡No puedes pagar ni por tu propia vida! ¡Muere, perro!"""
+"features.combatFeel.title","Sensación de impacto"
+"features.combatFeel.note","Añade resortes direccionales de cámara y arma, sacudida de golpe, chispas de acero y crítico, marcador estilo Vermintide, capas de audio y sangre enemiga en los bordes de pantalla."
+"features.combatFeel.off","No"
+"features.combatFeel.subtle","Sutil"
+"features.combatFeel.modern","Moderno"
+"features.combatHitstop.title","Hitstop y micro cámara lenta"
+"features.combatHitstop.note","Breve pausa de impacto en golpes fuertes, críticos, tajos y bajas, rara cámara lenta al rematar al último o élite y puñaladas traperas, arcos direccionales de daño y aviso sonoro por la espalda."
+"features.combatHitstop.off","No"
+"features.combatHitstop.hitstop","Solo hitstop"
+"features.combatHitstop.full","Completo"
+features.activeBlock.title,Bloqueo y parada activos
+features.activeBlock.note,"Mantén para bloquear con Fatiga, pulsa justo antes del impacto para parar y aturdir, o ataca mientras bloqueas para empujar."
+features.modernMouseCombat.title,Combate moderno con ratón
+features.modernMouseCombat.note,"Clic izquierdo ataca (y lanza hechizos preparados), clic derecho bloquea y para, E interactúa. No mantiene los controles clásicos."
+input.action.blockParry,"Bloquear / Parar (mantener para bloquear, pulsar para parar)"
+combat.guardBroken,¡Guardia rota!
+features.combatBloodLens.title,Sangre en cámara y pulso de vida baja
+features.combatBloodLens.note,"Gotas direccionales de sangre enemiga en los bordes de la pantalla por golpes cercanos y bajas (sin tapar la mira ni en enemigos sin sangre), más un pulso carmesí suave con poca salud."
+features.combatBloodLens.off,No
+features.combatBloodLens.subtle,Sutil
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Indicador de ataques enemigos clásicos
+features.combatParryGlint.note,"Marca los ataques cuerpo a cuerpo ordinarios dirigidos hacia ti (no, contorno dorado o un pequeño punto gris sobre el enemigo). Los ataques especiales de Enhanced AI conservan su propio resaltado."
+features.combatParryGlint.off,No
+features.combatParryGlint.outline,Contorno
+features.combatParryGlint.icon,Punto superior

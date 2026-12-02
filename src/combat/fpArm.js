@@ -108,6 +108,7 @@ import { farthestVertexIndex, posedVertex, viewOffsetOf, worldPointOf } from './
 import { armKickMatrix } from './gun/gunFeel.js';   // MW-GUN-FEEL: the gun's recoil and reload, as one pose over the viewmodel
 import { rifleStanceStep } from './gun/rifleStance.js';   // RIFLE-STANCE: a long gun held in the hands - the low ready, the aim
 import { applyGunStance } from './gun/gunHold.js';   // PISTOL-STANCE: the hold by the gun's kind - the rifle's or the pistol's
+import { applyBlockStance } from './blockStance.js';
 import { createHipLantern, HIP_LANTERN_HEIGHT } from '../systems/lanternSwing.js';   // HT-WAIST: the one swing law both bodies feed (BODY-MOTION: its rider moved there); HT-WAIST-SIZE: the one height they hang
 import { createBodyMotion, motionWord } from '../characters/bodyMotion/bodyMotion.js';   // BODY-MOTION: the third-person body's gait, carry and blows
 import { spinePitchFactor, spineAimSlot } from './spineAim.js';   // BOW-AIM: the third-person body's ranged aim follows the look
@@ -3778,6 +3779,8 @@ export function createFpArm() {
   /** MW-GUN-FEEL: the gun's kick and reload this frame - `{ pitch, back, down }` (combat/gun/gunFeel.js armGunPose), set by
    *  the rig (weaponRig.js thunderlockFeel) - or null. */
   let gunFeel = null;
+  let blockPose = null;
+  let blockState = null;
   /** RIFLE-STANCE (combat/gun/rifleStance.js): the long gun's hold - its weight, the aim's share, the seconds since a shot -
    *  stepped once a frame (stepRifle); and the fight's own signal the rig hands it (setCombatReady: a foe's harm). */
   let rifle = { w: 0, ready: 0, since: Infinity };
@@ -4489,6 +4492,20 @@ export function createFpArm() {
     // PISTOL-STANCE: a pair's left hand on its second pistol; MIXED-PAIR: a blade-and-gun pair's gun hand alone, on its own
     // row; SPELL-HAND: one gun's free hand left to the spell (mixedArm.js gunHoldOf)
     return g ? (sk, pose, root, sm) => applyGunStance(g.row.holdAs, sk, pose, root, sm, { w: rifle.w, ready: rifle.ready, view, eyeRef: view === 'first' ? r.cameraRef : null, attitude: g.row.attitude, pair: g.pair, only: g.lone ? 'R' : g.only, free: g.lone ? (rifle.free ?? 1) : 0 }) : null;
+  };
+  const blockHold = (view, r) => {
+    const b = blockState;
+    if (!b || !(b.guard > 0.005 || b.shove > 0.005)) return null;
+    return (sk, pose, root, sm) => applyBlockStance(sk, pose, root, sm, {
+      view,
+      eyeRef: view === 'first' ? r.cameraRef : null,
+      guard: b.guard,
+      shove: b.shove,
+      recoil: b.recoil,
+      hasShield: b.hasShield,
+      dualWield: b.dualWield,
+      twoHanded: b.twoHanded,
+    });
   };
   /** The left hand's weapon shows on rig `r`: a pair is held, a weapon is in hand (drawn, no spell), and the rig bound
    *  one on its Weapon Bone Left. The blade's alone - the arm's composition is pairHeld's. */
@@ -6573,7 +6590,7 @@ export function createFpArm() {
             accumRoot: t.accumRoot,
             climb: thirdClimb(climbWorld, cam),   // CLIMB6
             mirror: mirrorFor('third', t, dt),   // TWO-HANDS: the second hand - the pair's left arm, a left-hand blow
-            hold: rifleHold('third', t),   // RIFLE-STANCE: the long gun in the hands
+            hold: rifleHold('third', t) || blockHold('third', t),   // RIFLE-STANCE / ACTIVE-BLOCK
             motion: motion.slot,   // BODY-MOTION: the gait, the carry and a blow's body over the clip's
             // BOW-AIM (combat/spineAim.js): a ranged weapon drawn, the spine pitched by the look - rot[0] is + down, cam.pitch + up.
             // Asked only while the look pitches and the upper body is past WeaponEquipped (the factor's own first test): every
@@ -6642,7 +6659,7 @@ export function createFpArm() {
         // hands were dropped whole - a wrist 1.0 units in a frame where the stroke moves it 0.08 - and came back whole
         run: firstRun(cam),
         mirror: mirrorFor('first', built, dt),   // TWO-HANDS: the second hand - the pair's left arm, a left-hand blow
-        hold: rifleHold('first', built),   // RIFLE-STANCE: the long gun in the hands, the low ready or the aim
+        hold: rifleHold('first', built) || blockHold('first', built),   // RIFLE-STANCE / ACTIVE-BLOCK
         // Rule 56's accum root is STICKY and rig-wide, so it does not
         // follow the source the way the tracks do.
         accumRoot: built.accumRoot,
@@ -6783,7 +6800,8 @@ export function createFpArm() {
       // and nothing else in the pass does. Not through the neck (poseAssembly's neckPitch/neckOffset): glued arms take
       // no look there by IG4's construction, and a kick is not a look. The frame record below carries it, so the muzzle
       // (weaponMuzzle) and a held sheet's corners stand where the eye sees them.
-      const view = gunFeel ? multiply(armKickMatrix(gunFeel, MW_UNITS_PER_METER), lens, new Float32Array(16)) : lens;
+      const activePose = gunFeel || blockPose;
+      const view = activePose ? multiply(armKickMatrix(activePose, MW_UNITS_PER_METER), lens, new Float32Array(16)) : lens;
 
       // MW-D23: NO MIRROR. THIS PASS IS ALREADY CHIRALITY-TRUE, and the
       // mirror MW-D9 borrowed from the world pass is what put Mac's
@@ -6908,6 +6926,19 @@ export function createFpArm() {
     /** MW-GUN-FEEL: the gun's kick and reload for the next first-person draw (combat/gun/gunFeel.js armGunPose) - a pose
      *  that moves nothing is none. */
     setGunFeel(pose) { gunFeel = pose && (pose.pitch || pose.back || pose.down) ? { pitch: +pose.pitch || 0, back: +pose.back || 0, down: +pose.down || 0 } : null; },
+    setBlockPose(pose) { blockPose = pose && (pose.pitch || pose.back || pose.down) ? { pitch: +pose.pitch || 0, back: +pose.back || 0, down: +pose.down || 0 } : null; },
+    setBlockState(st) {
+      blockState = st && (st.guard > 0.005 || st.shove > 0.005)
+        ? {
+            guard: +st.guard || 0,
+            shove: +st.shove || 0,
+            recoil: +st.recoil || 0,
+            hasShield: !!st.hasShield,
+            dualWield: !!st.dualWield,
+            twoHanded: !!st.twoHanded,
+          }
+        : null;
+    },
     /** RIFLE-STANCE: the fight's own signal for a long gun's aim (weaponRig.js: a foe's harm on the player stands), every
      *  frame; a peer's body is never handed one - its own shots raise its aim. */
     setCombatReady(on) { rifleCombat = !!on; },

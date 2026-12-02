@@ -11530,3 +11530,29 @@ apotheosis.endgame.wpnUnbreakableLine,"永不損壞 · 零重量 · 已綁定"
 living.nemesis.optYield,"[投降] 全額買斷契約 ({gold} 金幣)"
 living.nemesis.yieldPaid,"{name}收下了你的金幣：「你的債清了。祈禱我們別再狹路相逢。」"
 living.nemesis.yieldBroke,"{name}嘲笑著你乾癟的錢袋：「連自己的命都買不起！去死吧，蠢狗！」"
+"features.combatFeel.title","戰鬥打擊感"
+"features.combatFeel.note","增加方向性鏡頭與武器彈簧、命中震動、鋼鐵與暴擊火花、Vermintide風格命中標記、打擊音效層以及螢幕邊緣的敵人血跡。"
+"features.combatFeel.off","關閉"
+"features.combatFeel.subtle","輕微"
+"features.combatFeel.modern","現代"
+"features.combatHitstop.title","頓幀與微慢動作"
+"features.combatHitstop.note","重擊、暴擊、橫掃與擊殺時的短暫頓幀，擊殺最後一名或菁英敵人及背刺時的稀有短時慢動作，受擊方向弧與背後攻擊音效提示。"
+"features.combatHitstop.off","關閉"
+"features.combatHitstop.hitstop","僅頓幀"
+"features.combatHitstop.full","完整"
+features.activeBlock.title,Active block & parry
+features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
+features.modernMouseCombat.title,Modern mouse combat
+features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic Daggerfall mouse controls."
+input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
+combat.guardBroken,Guard broken!
+features.combatBloodLens.title,Camera blood & low-HP pulse
+features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes), plus a subtle crimson edge pulse at low health."
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Subtle
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,普通敵人攻擊前搖指示器
+features.combatParryGlint.note,標記瞄準你的普通近戰攻擊前搖（關閉 / 金色輪廓 / 頭頂小灰點）。Enhanced AI 的特殊蓄力攻擊保持原有高亮不變。
+features.combatParryGlint.off,關閉
+features.combatParryGlint.outline,輪廓
+features.combatParryGlint.icon,頭頂圓點

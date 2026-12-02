@@ -50,7 +50,7 @@ export function screenDropAlpha(age, life = SCREEN_DROP_LIFE) {
 }
 
 export function createBloodScreen({ rng = Math.random } = {}) {
-  /** @type {Array<{ x: number, y: number, size: number, turn: number, age: number, cell: any }>} x, y, size in shares of the canvas */
+  /** @type {Array<{ x: number, y: number, size: number, turn: number, age: number, slideMult?: number, cell: any }>} x, y, size in shares of the canvas */
   let drops = [];
   return {
     /** A blow for `share` of max health: the drops it throws, each its
@@ -71,11 +71,62 @@ export function createBloodScreen({ rng = Math.random } = {}) {
       if (drops.length > SCREEN_DROPS_CAP) drops = drops.slice(drops.length - SCREEN_DROPS_CAP);
       return n;
     },
+    /** Enemy blood spatter on the outer screen perimeter (never obscuring the center reticle). */
+    spatterEdge(intensity = 0.5, atlas = null) {
+      return this.spatterFromArc('edge', intensity, atlas);
+    },
+    /** Directional enemy blood spatter along outer edges ('left' | 'right' | 'bottom' | 'edge'), never blocking center. */
+    spatterFromArc(side = 'edge', intensity = 0.5, atlas = null) {
+      const k = Math.max(0, Math.min(1, Number(intensity) || 0));
+      const n = Math.max(1, Math.min(4, Math.round(1 + k * 3)));
+      const slideMult = k > 0.7 ? 1.4 : 1.0;
+      for (let i = 0; i < n; i++) {
+        let x, y;
+        if (side === 'left') {
+          x = 0.02 + rng() * 0.14;
+          y = 0.08 + rng() * 0.84;
+        } else if (side === 'right') {
+          x = 0.84 + rng() * 0.14;
+          y = 0.08 + rng() * 0.84;
+        } else if (side === 'bottom') {
+          x = 0.12 + rng() * 0.76;
+          y = 0.83 + rng() * 0.13;
+        } else {
+          const edge = Math.floor(rng() * 4);
+          if (edge === 0) {
+            x = 0.03 + rng() * 0.14;
+            y = 0.08 + rng() * 0.84;
+          } else if (edge === 1) {
+            x = 0.83 + rng() * 0.14;
+            y = 0.08 + rng() * 0.84;
+          } else if (edge === 2) {
+            x = 0.12 + rng() * 0.76;
+            y = 0.03 + rng() * 0.12;
+          } else {
+            x = 0.12 + rng() * 0.76;
+            y = 0.84 + rng() * 0.12;
+          }
+        }
+        drops.push({
+          x,
+          y,
+          size: SCREEN_DROP_SIZE.min + rng() * (SCREEN_DROP_SIZE.max - SCREEN_DROP_SIZE.min) * (0.8 + 0.35 * k),
+          turn: rng() * Math.PI * 2,
+          age: 0,
+          slideMult,
+          cell: atlas ? pickCell(atlas, 'spatter', rng) : null,
+        });
+      }
+      if (drops.length > SCREEN_DROPS_CAP) drops.splice(0, drops.length - SCREEN_DROPS_CAP);
+      return n;
+    },
     /** The host's REAL dt, like the flash: a drop does not slow because the game does. */
     tick(dt) {
       if (!(dt > 0) || !drops.length) return 0;
-      for (const d of drops) d.age += dt;
-      drops = drops.filter((d) => d.age < SCREEN_DROP_LIFE);
+      for (let i = drops.length - 1; i >= 0; i--) {
+        drops[i].age += dt;
+        if (drops[i].age >= SCREEN_DROP_LIFE) drops.splice(i, 1);
+      }
       return drops.length;
     },
     /** One screen quad a drop, BLENDED (the atlas's alpha is the shape)
@@ -91,7 +142,7 @@ export function createBloodScreen({ rng = Math.random } = {}) {
         const a = screenDropAlpha(d.age);
         if (!(a > 0)) continue;
         const px = d.size * H;
-        const slide = SCREEN_DROP_SLIDE * H * (d.age / SCREEN_DROP_LIFE);
+        const slide = SCREEN_DROP_SLIDE * H * (d.age / SCREEN_DROP_LIFE) * (d.slideMult ?? 1);
         const x = d.x * W - px / 2,
           y = d.y * H - px / 2 + slide;
         renderer.drawScreenQuad(tex, { x, y, w: px, h: px }, d.cell, [BLOOD_BASE[0], BLOOD_BASE[1], BLOOD_BASE[2], a], {

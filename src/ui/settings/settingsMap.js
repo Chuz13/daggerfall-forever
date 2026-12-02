@@ -233,6 +233,8 @@ export const CATEGORIES = Object.freeze([
       'Enhancements/EnemyInfighting',
     ]),
     sec('rules', 'Rules & armour', [
+      'feat:active-block',
+      'feat:modern-mouse-combat',
       'feat:mod-pcaao',
       'MeleeAttacks/MeleeAttackFriendlyProtection',
       'feat:aoe-self-friendly-fire',
@@ -266,7 +268,7 @@ export const CATEGORIES = Object.freeze([
       'feat:mw-model-detail',
       'feat:npc-marks',
     ]),
-    sec('aftermath', 'Seeing & bleeding', ['feat:enhanced-combat-visuals', 'feat:blood']),
+    sec('aftermath', 'Seeing & bleeding', ['feat:enhanced-combat-visuals', 'feat:blood', 'feat:combat-feel', 'feat:combat-hitstop', 'feat:combat-blood-lens', 'feat:combat-parry-glint']),
     sec('sea', 'At sea', ['feat:naval-combat']),
   ]),
   tab('world', 'World', [

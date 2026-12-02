@@ -11530,3 +11530,29 @@ apotheosis.endgame.wpnUnbreakableLine,"Неразрушимое · Вес 0 · �
 living.nemesis.optYield,"[Сдаться] Полностью выкупить контракт ({gold} зол.)"
 living.nemesis.yieldPaid,"{name} принимает ваше золото: «Ваш долг уплачен. Молитесь, чтобы наши пути больше не пересеклись»."
 living.nemesis.yieldBroke,"{name} усмехается при виде пустого кошелька: «Вы не можете заплатить даже за свою жизнь! Умрите, пёс!»"
+"features.combatFeel.title","Импульс и сочность боя"
+"features.combatFeel.note","Добавляет направленные пружины камеры и оружия, тряску от ударов, искры стали и критов, хит-маркер в стиле Vermintide, слои звука ударов и брызги крови врагов по краям экрана. Выкл возвращает классику."
+"features.combatFeel.off","Выкл"
+"features.combatFeel.subtle","Умеренно"
+"features.combatFeel.modern","Современно"
+"features.combatHitstop.title","Хитстоп и микро-сломо"
+"features.combatHitstop.note","Краткая пауза импакта на тяжёлых ударах, критах, рассечениях и убийствах, редкое сломо при добивании последнего или элитного врага и бэкстабах, дуги направления урона и свист атаки со спины. Обзор мышью не замедляется."
+"features.combatHitstop.off","Выкл"
+"features.combatHitstop.hitstop","Только хитстоп"
+"features.combatHitstop.full","Полный"
+features.activeBlock.title,Активный блок и парирование
+features.activeBlock.note,"Удерживайте для блока за счёт выносливости, нажмите прямо перед ударом для парирования с оглушением, или нажмите атаку в блоке для толчка."
+features.modernMouseCombat.title,Современное управление мышью в бою
+features.modernMouseCombat.note,"ЛКМ — удар (и применение готового заклинания), ПКМ — блок и парирование, E — взаимодействие. Выкл. оставляет классическое управление Daggerfall."
+input.action.blockParry,"Блок / парирование (удерж. — блок, нажатие — парирование)"
+combat.guardBroken,Блок пробит!
+features.combatBloodLens.title,Кровь на камере и пульс при низком HP
+features.combatBloodLens.note,"Направленные брызги крови врагов по краям экрана при ударах и добиваниях вблизи (не перекрывают прицел, не для бескровных врагов), плюс лёгкая пульсация краёв экрана при низком здоровье."
+features.combatBloodLens.off,Выкл.
+features.combatBloodLens.subtle,Сдержанно
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Индикатор обычных атак врагов
+features.combatParryGlint.note,"Показывает замах обычных мили-атак врагов, нацеленных на вас: выкл., жёлтая обводка или мелкая серая точка над головой. Особые атаки Enhanced AI подсвечиваются как раньше."
+features.combatParryGlint.off,Выкл.
+features.combatParryGlint.outline,Жёлтая обводка
+features.combatParryGlint.icon,Точка над головой

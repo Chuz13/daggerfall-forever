@@ -68,6 +68,7 @@ import { morrowindDataCount, morrowindDataFingerprint, registerMorrowindData, mo
 import { mwRaceId } from '../../formats/morrowind/mwNpc.js';   // TR2: the one race-id spelling
 import { TEMPLATES } from '../../systems/useItem.js';   // MW-D51: the Torch template - the lit light the Morrowind hand holds
 import { morrowindDataGeneration } from '../../scenes/dataSource.js';
+import { stepActiveBlock, blockVisualState } from '../activeBlock.js';
 import { objectAabb, rayAabb, hasMeshCollider, RAY_DISTANCE } from '../../player/activate.js';   // AUDIT 63 F37: one live box for both rays
 import { SOUND } from '../../systems/soundClips.js';
 import { equipSoundFor } from '../../characters/weapons.js';   // F023: GetEquipSound
@@ -110,6 +111,7 @@ import { stepTechnique, claimShot, techniqueFlying, TECHNIQUE_ACTION, SIGNATURE_
 import { touchHeld } from '../../ui/touch/touchHeld.js';   // AUDIT TECH-FEEDBACK II F6: the Martial technique's touch button   // TECH1: the technique key - every host's rig steps the one runner
 import '../../systems/martialPowers.js';   // MARTIAL3/4 (bible/05-Combat/Martial-Specialisations.md): what the martial paths and the weapons past 100 DO - registered at import, so every host's rig (exterior.js, world.js, worldModes.js' interiors, dungeonContext.js' dungeons) has them
 import { techniqueHands } from '../technique/techniqueFx.js';   // TECH-FX: a technique's push of the first-person layer
+import { combatSimScale, onPlayerEnvHit } from '../combatFeel.js';
 import { playerHarmedWithin } from '../../systems/harmMark.js';   // RIFLE-STANCE: a foe's harm on the player - the fight a long gun's aim reads
 import { RIFLE_EASE } from '../gun/rifleStance.js';
 import { drawnPiece } from '../../net/appearanceLaw.js';   // APPEARANCES: a held weapon's look
@@ -471,7 +473,7 @@ export function techniqueDipRect(rect, dip, screenH) {
   return { ...rect, y: rect.y + dip * screenH };
 }
 
-export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, entity, camera = null, say = () => {}, spellArmed = () => false, readiedSpell = () => null, abortSpell = () => {}, bindWorn = true, activateHeld = () => false, envHit = null, missEffect = null, collider = null, actionDown = null, torches = () => null, sheetWindowUp = () => false, dropRefusal = () => null, actTool = () => null, technique = null }) {   // TECH1: `technique` the host's door for a weapon's technique (combat/techniques.js: motor, fireArrow, drainFatigue, face)   // HT1 (KB1): whether a registry action is held, and the hosts' dropped-torch pool   // MAP-WEAPON: whether the travel map window holds the screen   // AUDIT 28 W12: HasAction(ActivateCenterObject) - the drawn bow's un-draw; WW1: the widget's recoil doors
+export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, entity, camera = null, say = () => {}, spellArmed = () => false, readiedSpell = () => null, abortSpell = () => {}, bindWorn = true, activateHeld = () => false, envHit = null, missEffect = null, collider = null, actionDown = null, blockHeld = null, torches = () => null, sheetWindowUp = () => false, dropRefusal = () => null, actTool = () => null, technique = null }) {   // TECH1: `technique` the host's door for a weapon's technique (combat/techniques.js: motor, fireArrow, drainFatigue, face)   // HT1 (KB1): whether a registry action is held, and the hosts' dropped-torch pool   // MAP-WEAPON: whether the travel map window holds the screen   // AUDIT 28 W12: HasAction(ActivateCenterObject) - the drawn bow's un-draw; WW1: the widget's recoil doors
   const playerWeapon = new PlayerWeapon({ liveSpeed: () => (entity ? liveStat(entity, 'speed') : 50) });   // DISC28-D: the swing clock reads the live Speed (FPSWeapon.cs:431/549-556), as the body and the widget already did
   playerWeapon.gunReady = () => !pelletsOwed();   // MIXED-PAIR: a blade-and-gun pair's gun fires only with a Pellet for it - else its pull is the blade's
   playerWeapon.shotHeld = () => _heldHit;   // MIXED-PAIR: and its shot is in flight until the arm lets its held hit go (MW-D42) - the blade's turn waits for it
@@ -494,7 +496,9 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
     const fwd = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
     const d = col.raycast(cam.pos, fwd, reach);
     if (!Number.isFinite(d)) return null;
-    return [cam.pos[0] + fwd[0] * d, cam.pos[1] + fwd[1] * d, cam.pos[2] + fwd[2] * d];
+    const hitPos = [cam.pos[0] + fwd[0] * d, cam.pos[1] + fwd[1] * d, cam.pos[2] + fwd[2] * d];
+    onPlayerEnvHit({ hitPos, dir: fwd, weapon: playerWeapon.strikingWeapon, door: technique, audio });
+    return hitPos;
   });
   /** FIELD-GUN8: declared ABOVE the widget, not beside `widgetOn`
    *  below it. `createWeaponWidget` calls `settings()` inside its own
@@ -1982,8 +1986,47 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
       tc.blocked = !!technique?.blocked?.();   // AUDIT TECH1: a window holds the world (the host's gamePaused) - and the key
       tc.holding = !!_heldHit;   // MW-D42: a shot's hit held for the Morrowind arm's release - the loose is still to come
       stepTechnique(dt, _techCtx);
+      // STAGE 3: Active Block, Parry, and Shove
+      const blk = stepActiveBlock(dt, {
+        inputHeld: blockHeld ? !!blockHeld() : !!actionDown?.('BlockParry'),
+        attackHeld: _held,
+        entity,
+        weapon: playerWeapon.weapon,
+        shield: shieldItem(),
+        sheathed: playerWeapon.sheathed,
+        casting: (spellArmed() && !_spellHand) || fpsSpellCasting.isPlayingAnim || armCasting(),
+        climbing,
+        paralyzed,
+        attacking: playerWeapon.machine.state !== 'Idle',
+        paused: !!technique?.blocked?.(),
+      });
+      const bv = blockVisualState();
+      if (shieldOn()) shield.setManualBlock?.(blk.blocking, bv.recoil, bv.shove);
+      if (fpArm.ready()) {
+        fpArm.setBlockState?.(
+          bv.guard > 0.005 || bv.shove > 0.005
+            ? {
+                guard: bv.guard,
+                shove: bv.shove,
+                recoil: bv.recoil,
+                hasShield: !!shieldItem()?.isShield,
+                dualWield: pairUp(),
+                twoHanded: blk.profile?.kind === 'twoHanded',
+              }
+            : null,
+        );
+        fpArm.setBlockPose?.(
+          bv.shove > 0.005 || bv.recoil > 0.005
+            ? {
+                pitch: -0.06 * bv.shove + 0.09 * bv.recoil,
+                back: -0.07 * bv.shove + 0.06 * bv.recoil,
+                down: 0.03 * bv.recoil,
+              }
+            : null,
+        );
+      }
       // AUDIT TECH1: no gesture while a technique's leap or dash is in the air - its strike is the landing's
-      const strike = !paralyzed && c && canAttack && !armLoosing && !techniqueFlying()
+      const strike = !paralyzed && !blk.blocking && c && canAttack && !armLoosing && !techniqueFlying()
         ? playerWeapon.gesture(_dx, _dy, _held, dt, Math.max(c.clientWidth, c.clientHeight), { cancelHeld: activateHeld() })   // AUDIT 28 W12
         : null;
       if (strike) fpAttack(strike, dt);
@@ -2081,7 +2124,8 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         fpArm.update(dt);
       }
       if (paralyzed) return [];
-      _lastDt = dt;
+      const simDt = dt * combatSimScale();
+      _lastDt = simDt;
       // MW-D42 (Mac: the bow "damages on click instead of following the
       // bow animation"): THE LOOSE WAITS FOR THE ARM. The machine's
       // 'hit' for a bow is frame 5 of the classic 7-frame release, and
@@ -2099,7 +2143,8 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
       // arrow should leave before the string does.
       // AUDIT CLIMB-ARC F7: WeaponManager.Update's climbing return (:236-240) skips the hit frame too - a swing begun before
       // the hands took the wall steps on (the picture is lowered with it) but lands nothing and sounds nothing
-      const evs = _climbing ? (playerWeapon.update(dt), []) : playerWeapon.update(dt);
+      const evs = _climbing ? (playerWeapon.update(simDt), []) : playerWeapon.update(simDt);
+      if (blk.shoveTriggered) evs.push('shove');
       if (playerWeapon.machine.isBow && evs.includes('done')) _bowReleaseHidden = true;   // ARROW2: FPSWeapon.cs:529-531
       // AUDIT-THUNDERLOCK F8: THE WEAPON'S OWN VOICE, in the one place
       // all four hosts share. The machine emits `bowSound` for a bow
@@ -2118,8 +2163,8 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
       // instant its hit does. `armShoots` is the condition both share: the arm is the thing on screen (either view)
       // and the machine is a shooter - `ranged`, not `isBow`.
       const armShoots = (fpArm.active() || fpArm.thirdActive()) && !!playerWeapon.machine.ranged;
-      const held = holdShotForArm(evs, dt, armShoots);
-      thunderlockVoice(dt, { armShoots, fired: held.fired });
+      const held = holdShotForArm(evs, simDt, armShoots);
+      thunderlockVoice(simDt, { armShoots, fired: held.fired });
       // WW1: the clone's LateUpdate, after the original's frame advance -
       // the same order DFU's LateUpdate has against FPSWeapon's Update.
       const _torchesOn = handheldOn();
@@ -2187,7 +2232,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         // weapon's clone takes - Unity handed the MonoBehaviour the
         // motor, the look and the weapon manager, and so does this.
         if (shieldOn()) shield.lateUpdate({
-          dt, time: _shieldTime += dt,
+          dt: simDt, time: _shieldTime += simDt,
           // SW1-RECT (audit, 2026-09-19): `c` IS THE CANVAS, not a 2D
           // context - every host passes the element (`drawFpsWeapon`
           // beside this reads `canvas.width` off the same object). So
@@ -2221,7 +2266,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         // MIXED-PAIR: a blade-and-gun pair's gun hand is drawn on the gun's own frame, never its clone - that clone rests
         // out of sight on a still machine (no swing, no whoosh, no thud for a shot) and keeps only its clock
         const gunClone = (hand) => (pair && playerWeapon.gunHand === hand ? { machine: STILL_MACHINE, shown: false } : {});
-        if (widgetOn()) widget.lateUpdate(dt, {
+        if (widgetOn()) widget.lateUpdate(simDt, {
           ...cloneFrame(pair ? playerWeapon.handItem('R') : playerWeapon.weapon, pair ? 'R' : null, cf),
           ...(pair ? {} : { machine: playerWeapon.machine, usingRightHand: playerWeapon.usingRightHand }),
           sheathed: playerWeapon.sheathed, shown: spriteShown(), ...gunClone('R'),
@@ -2230,7 +2275,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         // sight (AUDIT: single-hand play never pays for it) - it slides in from below when the hands become a pair again
         // (the Offset module) and never wakes on a stale swing; and never the sheathe's voice (the right's clone has it:
         // one sheathe, one clip)
-        if (widgetOn() && (pair || !twoHands.offWidget.settledHidden)) twoHands.offWidget.lateUpdate(dt, { ...cloneFrame(playerWeapon.handItem('L'), 'L', cf), sheathed: false, shown: pair && spriteShown(), clockOf: widget, ...gunClone('L') });   // AUDIT: never while it rests hidden; AUDIT 2: on the right clone's clock
+        if (widgetOn() && (pair || !twoHands.offWidget.settledHidden)) twoHands.offWidget.lateUpdate(simDt, { ...cloneFrame(playerWeapon.handItem('L'), 'L', cf), sheathed: false, shown: pair && spriteShown(), clockOf: widget, ...gunClone('L') });   // AUDIT: never while it rests hidden; AUDIT 2: on the right clone's clock
       }
       // MW-D42c (Mac: "in third person, clicking instantly triggers the
       // attack, unlike the changes we made to first person. Ensure
@@ -2575,7 +2620,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         const m = playerWeapon.machine;
         const tick = m.tick ?? (m.isBow ? CLASSIC_UPDATE_INTERVAL : getMeleeWeaponAnimTime(playerWeapon.liveSpeed, playerWeapon.animCtx?.()));
         const classicT = m.state !== 'Idle' && tick > 0 ? Math.max(0, Math.min(1, m.acc / tick)) : 0;
-        const o = { widget, widgetOn: widgetOn(), shown: spriteShown(), tint: fpTint, offsetHeight: weaponOffsetHeight() - climbDrop(_climbLower, c.height), running: false, t: classicT, dt: _lastDt };
+        const o = { widget, widgetOn: widgetOn(), shown: spriteShown(), tint: fpTint, offsetHeight: weaponOffsetHeight() - climbDrop(_climbLower, c.height), running: false, t: classicT, dt: _lastDt, block: blockVisualState() };
         for (const h of twoHands.drawOrder()) {
           if (h !== gh) { twoHands.drawPair(renderer, c, { ...o, only: h, artFor: (hand) => artFor(playerWeapon.handItem(hand)), glowFor: handGlowOf }); continue; }
           const art = artFor(playerWeapon.handItem(gh));
@@ -2589,7 +2634,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         const m = playerWeapon.machine;
         const tick = m.tick ?? (m.isBow ? CLASSIC_UPDATE_INTERVAL : getMeleeWeaponAnimTime(playerWeapon.liveSpeed, playerWeapon.animCtx?.()));
         const classicT = m.state !== 'Idle' && tick > 0 ? Math.max(0, Math.min(1, m.acc / tick)) : 0;
-        const o = { widget, widgetOn: widgetOn(), shown: spriteShown(), tint: fpTint, offsetHeight: weaponOffsetHeight() - climbDrop(_climbLower, c.height), t: classicT, dt: _lastDt };   // CLIMB4: lowered for the climb, as the one sprite is
+        const o = { widget, widgetOn: widgetOn(), shown: spriteShown(), tint: fpTint, offsetHeight: weaponOffsetHeight() - climbDrop(_climbLower, c.height), t: classicT, dt: _lastDt, block: blockVisualState() };   // CLIMB4: lowered for the climb, as the one sprite is
         // TWO-HANDS (AUDIT): the running fists first, then the pair over them - a punch thrown on the run is drawn from its
         // first frame, over the other fist easing from the pump to its guard (drawRun leaves the striking hand to drawPair)
         if (runDrawn) twoHands.drawRun(renderer, c, artFor(null), { ...(pairUp() && shown() ? o : { ...o, shown: false }), glowFor: handGlowOf });   // HAND-WRAPS: the running fists in their wraps' glow
@@ -2658,8 +2703,36 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
       // the clone and the classic sprite are concerned, exactly as it
       // was before.
       if (gunSliding && !shown()) return;
-      // SPELL-HAND: under the free hand's cast the weapon lowers by its guard (a share of its own drawn height)
-      if (widgetOn() && c && widget.draw(renderer, c, fpTint, _spellGuard.weapon > 0 ? { transform: (r) => ({ ...r, y: r.y + guardDrop(_spellGuard.weapon, r.h) }) } : undefined)) return;
+      // SPELL-HAND + ACTIVE-BLOCK: bottom-anchored guard pose & recoil/shove for 2D weapon & Weapon Widget
+      const bvDraw = blockVisualState();
+      const hasBlockVisual = bvDraw.guard > 0.001 || bvDraw.shove > 0.001;
+      const blockXform = (r) => {
+        let rx = r.x;
+        let ry = r.y;
+        let rw = r.w;
+        let rh = r.h;
+        if (_spellGuard.weapon > 0) ry += guardDrop(_spellGuard.weapon, rh);
+        if (hasBlockVisual && c) {
+          const bottom = ry + rh;
+          const handSign = playerWeapon.usingRightHand === false ? -1 : 1;
+          if (bvDraw.hasShield) {
+            const sc = 1 + 0.04 * bvDraw.guard + 0.10 * bvDraw.shove - 0.03 * bvDraw.recoil;
+            rw *= sc;
+            rh *= sc;
+            rx += c.width * (0.04 * bvDraw.guard - 0.03 * bvDraw.shove) * handSign;
+            ry = bottom - rh + c.height * 0.025 * bvDraw.recoil;
+          } else {
+            const sc = 1 + 0.10 * bvDraw.guard + 0.14 * bvDraw.shove - 0.04 * bvDraw.recoil;
+            rw *= sc;
+            rh *= sc;
+            rx -= handSign * c.width * (0.14 * bvDraw.guard - 0.04 * bvDraw.shove);
+            ry = bottom - rh + c.height * 0.03 * bvDraw.recoil;
+          }
+        }
+        return { ...r, x: rx, y: ry, w: rw, h: rh };
+      };
+      const needTransform = _spellGuard.weapon > 0 || hasBlockVisual;
+      if (widgetOn() && c && widget.draw(renderer, c, fpTint, needTransform ? { transform: blockXform } : undefined)) return;
       const art = c && artFor(playerWeapon.weapon);
       const m = playerWeapon.machine, offsetHeight = c ? weaponOffsetHeight() - climbDrop(_climbLower, c.height) : 0;
       const spellDrop = art && _spellGuard.weapon > 0 ? guardDrop(_spellGuard.weapon, fpsWeaponQuad(c, art, m.state, m.frame, { offsetHeight })?.rect.h ?? 0) : 0;
@@ -2675,6 +2748,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
           offsetHeight: offsetHeight - spellDrop,
           glow: heldGlowNow(),
           smooth: { t: classicT, dir: 1, animIndex: m.animIndex, hold: m.hold, tracker: smoothTracker, dt: _lastDt },
+          transform: hasBlockVisual ? blockXform : null,
         });   // CLIMB4: lowered for the climb (0: OnGUI's own offset); WEAPON-GLOW1: the element's outline, the held weapon's own
       } else {
         smoothTracker.clearTrail();

@@ -436,7 +436,18 @@ export function held(keys, action) {
   if (!actionLive(action)) return false;   // KB1: a switched-off mod's action is never down
   const b = bindings();
   pollLatch(b, keys);           // the frame's raise/lower, before any read (:1826-1832)
+  if (action === 'ActivateCenterObject' && modernMouseCombatOn()) {
+    return actionDownNonMouse0(b, keys, action);
+  }
   return actionDown(b, keys, action);   // UXB1-S: a shared key holds every action on it
+}
+
+function actionDownNonMouse0(b, keys, action, ring) {
+  const codes = actionCodes(b, action);
+  for (let i = 0; i < codes.length; i++) {
+    if (codes[i] !== 'Mouse0' && codeDown(b, keys, codes[i], ring)) return true;
+  }
+  return false;
 }
 
 /** UXB1-S: is a key `action` holds down - as the key's owner or beside it, the primary dict and then the secondary
@@ -542,6 +553,9 @@ function edgeAction(ring, keys, action) {
   if (!ring || !ring.size || !actionLive(action)) return false;
   const b = bindings();
   pollLatch(b, keys);           // the same frame sweep every read takes (:1826-1832)
+  if (action === 'ActivateCenterObject' && modernMouseCombatOn()) {
+    return actionDownNonMouse0(b, keys, action, ring);
+  }
   return actionDown(b, keys, action, ring);   // UXB1-S
 }
 /** InputManager.GetKeyDown's dual-dict fallthrough over the frame's down ring. */
@@ -575,7 +589,28 @@ export function mouseCode(button) { return MOUSE_CODES[button] ?? null; }
  *  holds it. A swing bound to a KEY answers false to both - the drag
  *  gesture is the mouse's (WeaponManager reads the button through the
  *  same HasAction, but the swing's DIRECTION is the mouse delta). */
+let _modernMouseReader = null;
+let _modernMouseOverride = null;
+export const registerModernMouseReader = (fn) => { _modernMouseReader = typeof fn === 'function' ? fn : null; };
+export const setModernMouseCombat = (v) => { _modernMouseOverride = v == null ? null : !!v; };
+export const modernMouseCombatOn = () => (_modernMouseOverride !== null ? _modernMouseOverride : !!_modernMouseReader?.());
+
+export function hasExplicitBlockBinding() {
+  const b = bindings();
+  for (const dict of [b.primary, b.secondary]) {
+    for (const [, a] of dict) if (a === 'BlockParry') return true;
+  }
+  return false;
+}
+
+export function blockActionHeld(keys, buttons = 0) {
+  if (keys && held(keys, 'BlockParry')) return true;
+  if (modernMouseCombatOn()) return !!keys?.has('Mouse1') || (buttons & 2) !== 0;
+  return false;
+}
+
 export function swingButton() {
+  if (modernMouseCombatOn()) return 0;
   const b = bindings();
   for (const dict of [b.primary, b.secondary]) {
     for (const [code, a] of dict) if (a === 'SwingWeapon' && MOUSE_CODES.includes(code)) return MOUSE_CODES.indexOf(code);

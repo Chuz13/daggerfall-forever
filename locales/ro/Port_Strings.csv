@@ -11530,3 +11530,29 @@ apotheosis.endgame.wpnUnbreakableLine,"Indestructibilă · Fără greutate · Le
 living.nemesis.optYield,"[Predare] Răscumpără contractul integral ({gold} aur)"
 living.nemesis.yieldPaid,"{name} îți acceptă aurul: ""Datoria ta este stinsă. Roagă-te să nu ne mai încrucișăm drumurile."""
 living.nemesis.yieldBroke,"{name} râde de punga ta goală: ""Nu-ți permiți nici măcar propria viață! Mori, câine!"""
+"features.combatFeel.title","Combat impact feel"
+"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
+"features.combatFeel.off","Off"
+"features.combatFeel.subtle","Subtle"
+"features.combatFeel.modern","Modern"
+"features.combatHitstop.title","Hitstop & micro slow-mo"
+"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
+"features.combatHitstop.off","Off"
+"features.combatHitstop.hitstop","Hitstop only"
+"features.combatHitstop.full","Full"
+features.activeBlock.title,Active block & parry
+features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
+features.modernMouseCombat.title,Modern mouse combat
+features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic Daggerfall mouse controls."
+input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
+combat.guardBroken,Guard broken!
+features.combatBloodLens.title,Camera blood & low-HP pulse
+features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes), plus a subtle crimson edge pulse at low health."
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Subtle
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Classic enemy attack indicator
+features.combatParryGlint.note,"Marks ordinary melee attack wind-ups aimed at you (off, warm-gold outline, or a small grey dot above the enemy). Enhanced AI special telegraphed attacks keep their own highlights."
+features.combatParryGlint.off,Off
+features.combatParryGlint.outline,Outline
+features.combatParryGlint.icon,Overhead dot
