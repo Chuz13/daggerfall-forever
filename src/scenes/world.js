@@ -31600,9 +31600,31 @@ export async function bootWorld(canvas, renderer, params, status) {
     spawnChampionHunt: (opts) => cultHost?.spawnChampionHunt?.(opts) ?? Promise.resolve({ ok: false, message: 'Cult runtime unavailable.' }),
     judgeNearestChampion: () => cultHost?.judgeNearestChampion?.() ?? { ok: false, message: 'Cult runtime unavailable.' },
     startAvatarTrial: (opts) => cultHost?.startAvatarTrial?.(opts) ?? Promise.resolve({ ok: false, message: 'Cult runtime unavailable.' }),
+    slayAvatars: (all = false) => {
+      const list = Array.isArray(exteriorFoes?.foes) ? exteriorFoes.foes : [];
+      const names = [];
+      for (const f of [...list]) {
+        if (!f || f.dead || !f.entity?.apotheosisAvatar) continue;
+        names.push(f.entity.apotheosisAvatar.name || f.entity.name || 'Avatar');
+        exteriorFoes.damageFoe?.(f, 999999, null, null, { fromPlayer: true, bypassShield: true });
+        if (!all) break;
+      }
+      return { ok: names.length > 0, count: names.length, names };
+    },
+    abortAvatarTrial: () => {
+      const list = Array.isArray(exteriorFoes?.foes) ? exteriorFoes.foes : [];
+      let removed = 0;
+      for (const f of [...list]) {
+        if (!f || !f.entity?.apotheosisAvatar) continue;
+        exteriorFoes.removeFoe?.(f);
+        removed++;
+      }
+      return { ok: true, removed };
+    },
     spawnWarSkirmish: (opts) => livingSceneHostOf()?.spawnWarSkirmishNow?.(opts) ?? { ok: false, reason: 'Living scene unavailable.' },
     getCultCity: () => ({ mapId: _questLoc()?.mapTableData?.mapId ?? 0, regionIndex: _questRegionIndex(), locationName: _questLoc()?.name ?? '' }),
     hudSay: (msg) => townTalk?.say?.(msg),
+    playFanfare: () => { try { audio?.playOneShot?.(SOUND.ArenaFanfareLevelUp, 1); } catch { /* ignore */ } },
     tele2pixel: async (px, py) => {
       const x = Number(px);
       const y = Number(py);

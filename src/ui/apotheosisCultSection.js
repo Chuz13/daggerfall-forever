@@ -255,13 +255,13 @@ function renderSpecializationModal(modalRoot, entity, nowMin, repaint, setFeedba
     uiEl('div', 'apo-picker-title', titleText),
     uiEl('span', 'apo-pill info', isFound
       ? t('apotheosis.cult.modalFoundBadgeGold', 'Cost: {faith} Faith · {gold}g', {
-          faith: CULT_FOUND_FAITH_COST,
+          faith: supFree ? 0 : CULT_FOUND_FAITH_COST,
           gold: fmtNum(CULT_FOUND_GOLD_COST),
         })
       : (!curBranch
         ? t('apotheosis.cult.modalFirstPickFree', 'Initial Specialization: Free')
         : t('apotheosis.cult.modalSwitchMeta', 'Switch Cost: {cost} Faith · Cooldown: {days}d', {
-            cost: CULT_BRANCH_SWITCH_COST,
+            cost: supFree ? 0 : CULT_BRANCH_SWITCH_COST,
             days: CULT_BRANCH_COOLDOWN_DAYS,
           }))),
   );
@@ -271,13 +271,13 @@ function renderSpecializationModal(modalRoot, entity, nowMin, repaint, setFeedba
     ? t('apotheosis.cult.modalFoundSub', 'A concealed subterranean hatch will appear in this settlement (+15% Regional Influence & +100 Max Faith). Choose your Sanctum order:')
     : (!curBranch
       ? t('apotheosis.cult.modalBranchFirstSub', 'Select the permanent focus for pilgrims and guardians stationed at this Sanctum (switching later costs {cost} Faith and has a {days}-day cooldown).', {
-          cost: CULT_BRANCH_SWITCH_COST,
+          cost: supFree ? 0 : CULT_BRANCH_SWITCH_COST,
           days: CULT_BRANCH_COOLDOWN_DAYS,
         })
       : (cd.onCooldown
         ? t('apotheosis.cult.err.branchCooldown', 'Specialization switch is on cooldown ({days}d remaining).', { days: cd.remainingDays })
         : t('apotheosis.cult.modalBranchSwitchSub', 'Reassigning this Sanctum costs {cost} Faith and places a {days}-day cooldown before another switch.', {
-            cost: CULT_BRANCH_SWITCH_COST,
+            cost: supFree ? 0 : CULT_BRANCH_SWITCH_COST,
             days: CULT_BRANCH_COOLDOWN_DAYS,
           })));
   modal.append(uiEl('div', 'apo-picker-sub', subText));

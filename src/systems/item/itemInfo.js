@@ -33,6 +33,7 @@ import { isPotion, isPotionRecipe, isParchment, TEMPLATES } from '../useItem.js'
 import { expandLetterSignoff } from '../quest/questMacros.js';   // ResolveItemLongName's quest-letter arm (ItemHelper.cs:335-348)
 import { itemArmorValue, isShieldTemplate } from '../armorMaterials.js';
 import { weaponMaterialModifier, weaponMinDamage, weaponMaxDamage, WEAPON_MATERIALS } from '../../characters/weapons.js';
+import { sovereignWeaponCardLines } from '../apotheosis/apotheosisLive.js';
 import { getItemHands, ITEM_HANDS } from '../../characters/equipTable.js';   // MAC-M2: GetItemHands, the one home
 import { ARMOR_MATERIAL, familyOfNative } from '../armorMaterials.js';
 import { rriNativeMaterialValue } from '../roleplayRealismItems/rriItems.js';   // ARMOR-TYPE: the class's NativeMaterialValue, the family the equip gate reads
@@ -926,6 +927,7 @@ export function itemInfoRows(item, rows, macros = {}) {
   if (item?.group === 'Weapons') {
     const trait = weaponMaterialTraitText(item);
     if (trait) out.push({ text: `Special: ${trait}`, center: true });
+    for (const ln of sovereignWeaponCardLines(item)) out.push({ text: ln, center: true });
   }
   return out;
 }

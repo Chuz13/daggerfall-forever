@@ -6133,9 +6133,12 @@ export function createWorldModes(host) {
     // CHAP6d (Chapters-Arc 7): online, a hall whose chapter's halls a Crackdown shut serves nothing this Season. AUDIT CHAP5
     // D2: what it sells alone (its services, its quests, the Reforge's and the temple's rows) - DFU's popup stands, and
     // with it OnPush's rank review, a temple's free healing, the Mages' free recharge, Talk and the join
+    const isTempleBuilding = !!(interiorBuilding && interiorBuilding.buildingType === BUILDING_TYPES.Temple);
     const ownTemple = !!(
-      playerEntity?.apotheosis?.endgame?.supremeGod === true ||
-      (interiorBuilding && interiorBuilding.buildingType === BUILDING_TYPES.Temple && isPlayerCultSiteOwned(playerEntity, homeTownOf(interiorBuilding), interiorBuilding.buildingKey))
+      isTempleBuilding && (
+        playerEntity?.apotheosis?.endgame?.supremeGod === true ||
+        isPlayerCultSiteOwned(playerEntity, homeTownOf(interiorBuilding), interiorBuilding.buildingKey)
+      )
     );
     const isTempleHall = !!(guild?.divine || route?.guildGroup === GUILD_GROUPS.HolyOrder);
     const apoTempleBlockFor = (svc) => (isTempleHall

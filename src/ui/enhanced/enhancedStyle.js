@@ -6087,6 +6087,31 @@ ${tierMarkCss({ wash: (k) => TIER_MARKS[k], washAlpha: 0.2, edge: '#0b0805', sel
      picked the key steps aside, or it would lie over the card's own Travel button */
   .hmroot.hmcardup .hmkey { display: none; }
 }
+.hmapoleg {
+  position: absolute; z-index: 1; top: 76px; right: 18px;
+  width: min(330px, calc(100vw / var(--hm-ui, 1) - 36px));
+  max-height: calc(100% - 250px); overflow-y: auto;
+  padding: 10px 12px; pointer-events: auto;
+  background: rgba(10, 12, 17, 0.90); border: 1px solid var(--iron);
+  border-radius: 4px; color: #d8cfae; font-family: inherit;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.85);
+}
+.hmapoleg-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid rgba(125, 116, 96, 0.45);
+}
+.hmapoleg-title { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); }
+.hmapoleg-sum { font-size: 11px; color: #c5bda2; font-variant-numeric: tabular-nums; }
+.hmapoleg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; }
+.hmapoleg-grid.cult { grid-template-columns: 1fr; }
+.hmapoleg-item { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 11px; color: #e2dac0; }
+.hmapoleg-item.zero { opacity: 0.48; }
+.hmapoleg-sw { flex: none; width: 10px; height: 10px; border-radius: 2px; border: 1px solid rgba(40, 30, 18, 0.55); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.65); }
+.hmapoleg-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 860px) {
+  .hmapoleg { top: 118px; right: 12px; max-height: calc(38vh / var(--hm-ui, 1)); }
+  .hmroot.hmcardup .hmapoleg { display: none !important; }
+}
 
 /* ── FT14: ONE ROOF (2026-09-15) ───────────────────────────────
    The features home stops being a list. Twenty-eight tiles in a

@@ -35,14 +35,27 @@ import {
   resolveAvatarDefeated,
   enactWordOfPeace,
   enactGoldenAge,
+  enactWordOfWar,
+  enactWordOfPlague,
+  enactWordOfCrime,
+  enactWordOfCalm,
   forgeSovereignGodWeapon,
   sendDivineMission,
   applyCombatVictoryGlobalInfluenceWave,
+  recordApotheosisKill,
+  releaseAllPantheonWars,
+  sovereignWeaponCardLines,
+  PANTHEON_DEITIES,
 } from '../../src/systems/apotheosis/apotheosisCore.js';
+import { rarityAttr, LOOT_RARITY_KEY } from '../../src/systems/loot/lootRarity.js';
 import { REGION_FLAGS, conditionFlag } from '../../src/systems/region/regionConditions.js';
 import { lowerCondition } from '../../src/systems/equip.js';
 import { calculateAttackDamage, setPlayerAttackHook } from '../../src/combat/formulas.js';
 import { buildWeapon, WEAPON_MATERIALS } from '../../src/characters/weapons.js';
+import { equipItem } from '../../src/systems/equip.js';
+import { unitWeightInKg } from '../../src/systems/inventory.js';
+import { isBound, boundRefusesPut } from '../../src/systems/item/itemBound.js';
+import { buildApotheosisMapSnapshot } from '../../src/ui/apotheosisMapOverlay.js';
 import { setPref } from '../../src/systems/uiPrefs.js';
 import { snapshotPlayer, restorePlayer } from '../../src/systems/save/save.js';
 import { _resetForTests as resetOfflineHomes } from '../../src/systems/offlineHomes.js';
@@ -257,26 +270,63 @@ test('Phase 4.4 Final: Complete Pax Amaranth (0 Faith, 4 Portfolios, 4 Auras, Wo
   const supAura = tickChampionSupportAuras([champ], { ...god, health: 100, maxHealth: 200, magicka: 10, maxMagicka: 200 }, { playerPos: [0, 0, 0] });
   assert.ok(supAura.playerHealed > 0 && supAura.playerMagickaRestored > 0);
 
-  // Word of Peace & Golden Age
+  // Word of Peace, Golden Age, War, Plague, Crime & Calm
   enactWordOfPeace(god, { nowMinutes: 80010 });
   assert.equal(conditionFlag(god.regionConditions, 70, REGION_FLAGS.WarOngoing), false);
   enactGoldenAge(god, { nowMinutes: 80020 });
   assert.equal(conditionFlag(god.regionConditions, 70, REGION_FLAGS.HappyHoliday), true);
   assert.equal(conditionFlag(god.regionConditions, 70, REGION_FLAGS.PricesLow), true);
+  assert.equal(enactWordOfWar(god, { nowMinutes: 80021 }).ok, true);
+  assert.equal(conditionFlag(god.regionConditions, 70, REGION_FLAGS.WarOngoing), true);
+  assert.equal(enactWordOfPlague(god, { nowMinutes: 80022 }).ok, true);
+  assert.equal(conditionFlag(god.regionConditions, 70, REGION_FLAGS.PlagueOngoing), true);
+  assert.equal(enactWordOfCrime(god, { nowMinutes: 80023 }).ok, true);
+  assert.equal(conditionFlag(god.regionConditions, 70, REGION_FLAGS.CrimeWave), true);
+  assert.equal(enactWordOfCalm(god, { nowMinutes: 80024 }).ok, true);
+  assert.equal(conditionFlag(god.regionConditions, 70, REGION_FLAGS.WarOngoing), false);
+  assert.equal(conditionFlag(god.regionConditions, 70, REGION_FLAGS.PlagueOngoing), false);
+  assert.equal(conditionFlag(god.regionConditions, 70, REGION_FLAGS.CrimeWave), false);
 
-  // One-time Unbreakable Sovereign Godly Weapon (+25 to-hit, x1.75 + 25 dmg, 0 wear, persists in save/load)
+  // Travel Map snapshot includes all 16 deities + player when ascended
+  const mapSnap = buildApotheosisMapSnapshot(god);
+  assert.ok(mapSnap && Array.isArray(mapSnap.allDeities) && mapSnap.allDeities.length >= 17);
+
+  // Unbreakable, Weight-0, Bound, Equippable, Freely-Reforgeable Sovereign Godly Weapon
   const forgeRes = forgeSovereignGodWeapon(god, SOVEREIGN_WEAPON_TYPES[0].templateIndex, { nowMinutes: 80030 });
   assert.equal(forgeRes.ok, true);
+  assert.equal(forgeRes.isFirstForge, true);
   const wpn = forgeRes.item;
+  assert.equal(wpn.group, 'Weapons');
+  assert.equal(wpn.material, WEAPON_MATERIALS.Daedric);
+  assert.equal(wpn.weightInKg, 0);
+  assert.equal(unitWeightInKg(wpn), 0);
+  assert.equal(wpn.bound, true);
+  assert.equal(isBound(wpn), true);
+  assert.equal(boundRefusesPut(wpn, 'ground'), true);
+  assert.equal(wpn.qlNamed, true);
   assert.equal(wpn.apotheosisUnbreakable, true);
   assert.equal(wpn.apotheosisGodWeapon, true);
   assert.equal(wpn.isIdentified, true);
+  assert.equal(wpn.quality, 4);
+  assert.equal(sovereignWeaponCardLines(wpn).length, 4);
+  setPref(LOOT_RARITY_KEY, true);
+  assert.equal(rarityAttr(wpn), 'legendary');
+  assert.ok(equipItem(god, wpn) !== null, 'Sovereign Weapon must be equippable');
   assert.equal(lowerCondition(wpn, 5000, god), false);
   assert.equal(wpn.currentCondition, wpn.maxCondition);
-  assert.equal(forgeSovereignGodWeapon(god, SOVEREIGN_WEAPON_TYPES[1].templateIndex).ok, false, 'one-time forge');
+
+  // Free reforging into another base type replaces old Sovereign Weapon cleanly
+  const reforgeRes = forgeSovereignGodWeapon(god, SOVEREIGN_WEAPON_TYPES[1].templateIndex, { nowMinutes: 80031 });
+  assert.equal(reforgeRes.ok, true);
+  assert.equal(reforgeRes.isFirstForge, false);
+  assert.equal(reforgeRes.reforged, true);
+  assert.equal(god.items.filter((i) => i.apotheosisGodWeapon).length, 1);
+  assert.equal(reforgeRes.item.group, 'Weapons');
+  assert.equal(reforgeRes.item.weightInKg, 0);
+  assert.equal(reforgeRes.item.bound, true);
   assert.ok(apotheosisWeaponDamageMod(wpn, 100, god) > 150);
 
-  const plainWpn = buildWeapon(SOVEREIGN_WEAPON_TYPES[0].templateIndex, WEAPON_MATERIALS.Daedric);
+  const plainWpn = { ...wpn, apotheosisGodWeapon: false };
   const tgt = { level: 10, stats: { agility: 50, luck: 50 }, maxHealth: 100, health: 100 };
   let captured = null;
   setPlayerAttackHook((n) => { captured = n; });
@@ -315,7 +365,62 @@ test('Phase 4.4 Final: 4X reachability (Divine Mission on Cyrodiil #70, combat w
   const extSrc = readFileSync(new URL('../../src/scenes/exteriorFoes.js', import.meta.url), 'utf8');
   assert.ok(extSrc.includes('avatarBlinkHud'), 'Avatar Divine Blink must be wired in exteriorFoes.js');
   assert.ok(extSrc.includes('!f.entity?.apotheosisAvatar'), 'Avatar knockback/paralyze immunity must be wired');
+  assert.equal(extSrc.includes('SOUND.Thunder'), false, 'exteriorFoes.js must use AMBIENT_SOUNDS.storm[1], not nonexistent SOUND.Thunder');
+  assert.ok(extSrc.includes('AMBIENT_SOUNDS.storm[1]'), 'Avatar Thunder sound must use AMBIENT_SOUNDS.storm[1]');
+  assert.equal(extSrc.includes('dropLoot(avRes.drops'), false, 'Avatar drops must go into the Avatar corpse instead of an overlapping loot bag');
 
   const wmSrc = readFileSync(new URL('../../src/scenes/worldModes.js', import.meta.url), 'utf8');
   assert.ok(wmSrc.includes('supremeGod === true'), 'Supreme God free temple services must be wired in worldModes.js');
+  assert.ok(wmSrc.includes('isTempleBuilding'), 'Supreme God ownTemple must be gated to Temple buildings');
+
+  const dcSrc = readFileSync(new URL('../../src/scenes/dungeonContext.js', import.meta.url), 'utf8');
+  assert.ok(dcSrc.includes('hideRadiance'), 'Supreme Radiance weak-foe flee must be wired in dungeonContext.js too');
+});
+
+test('Phase 4.4 Regression: ensureApotheosisState, save restore deep-clone, and releaseAllPantheonWars preserve endgame', () => {
+  setPref('apotheosisEndgameCrisis', 'standard');
+  const god = makeAscended('order', { faith: 100, nowMinutes: 100000 });
+  for (let r = 0; r < 71; r++) setRegionInfluenceShare(god, r, 'player', 75);
+
+  const warSt = evaluateEndgameCrisisState(god, 100000);
+  assert.equal(warSt.totalWarActive, true);
+  assert.equal(PANTHEON_DEITIES.every((d) => god.apotheosis.pantheon.deities[d.id].status === 'war'), true);
+
+  // Mid-gauntlet: 2/3 trials won must survive ensureApotheosisState & recordApotheosisKill
+  god.apotheosis.endgame.trialWins = 2;
+  god.apotheosis.endgame.gauntletUnlocked = true;
+  god.apotheosis.endgame.avatarsDefeated = ['akatosh', 'mehrunes_dagon'];
+  ensureApotheosisState(god);
+  recordApotheosisKill(god, 1);
+  assert.equal(god.apotheosis.endgame?.trialWins, 2);
+  assert.equal(god.apotheosis.endgame?.gauntletUnlocked, true);
+
+  // Grant Pax Amaranth & release wars (mirrors console apo crisis supreme)
+  god.apotheosis.endgame.trialWins = 3;
+  god.apotheosis.endgame.supremeGod = true;
+  god.apotheosis.endgame.coalitionActive = false;
+  god.apotheosis.endgame.totalWarActive = false;
+  god.apotheosis.endgame.coalitionBroken = true;
+  god.apotheosis.endgame.coalitionDeities = [];
+  god.apotheosis.endgame.preTotalWarAllies = [];
+  releaseAllPantheonWars(god, 100010);
+  assert.equal(PANTHEON_DEITIES.some((d) => god.apotheosis.pantheon.deities[d.id].status === 'war'), false);
+
+  ensureApotheosisState(god);
+  const stAfter = evaluateEndgameCrisisState(god, 100020);
+  assert.equal(isSupremeGod(god), true);
+  assert.equal(stAfter.trialWins, 3);
+  assert.equal(stAfter.supremeGod, true);
+  assert.equal(stAfter.totalWarActive, false);
+  assert.equal(PANTHEON_DEITIES.every((d) => !god.apotheosis.pantheon.deities[d.id].manualWar), true);
+
+  // Save snapshot -> restore -> ensureApotheosisState must preserve endgame without aliasing snap arrays
+  const snap = snapshotPlayer(god, { position: [0, 0, 0], yaw: 0 }, 0, { offline: true });
+  const restored = makeAscended('war', { faith: 0, nowMinutes: 100030 });
+  restorePlayer(restored, snap, []);
+  ensureApotheosisState(restored);
+  assert.equal(restored.apotheosis.endgame.supremeGod, true);
+  assert.equal(restored.apotheosis.endgame.trialWins, 3);
+  restored.apotheosis.endgame.avatarsDefeated.push('molag_bal');
+  assert.equal(snap.apotheosis.endgame.avatarsDefeated.includes('molag_bal'), false, 'restorePlayer must deep-clone endgame');
 });

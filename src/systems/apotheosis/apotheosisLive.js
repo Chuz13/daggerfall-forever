@@ -5,6 +5,7 @@
 
 import { SKILLS, realSkillValue } from '../skills.js';
 import { FATIGUE_MULTIPLIER, maxFatigue } from '../statMods.js';
+import { t } from '../textManager.js';
 
 export const APOTHEOSIS_BASE_HP_BONUS = 500;
 export const APOTHEOSIS_BASE_MP_BONUS = 500;
@@ -313,6 +314,17 @@ export function apotheosisWeaponDamageMod(weapon, damage, entityOverride = undef
   return out;
 }
 
+/** Localized special-bonus lines shown on the Sovereign Godly Weapon's inventory/info card. */
+export function sovereignWeaponCardLines(item) {
+  if (!item?.apotheosisGodWeapon) return [];
+  return [
+    t('apotheosis.endgame.wpnTierLine', 'Sovereign Relic (Pax Amaranth)'),
+    t('apotheosis.endgame.wpnDmgLine', '×1.75 + 25 Weapon Damage'),
+    t('apotheosis.endgame.wpnHitLine', '+25 Chance to Hit'),
+    t('apotheosis.endgame.wpnUnbreakableLine', 'Unbreakable · Weightless · Bound'),
+  ];
+}
+
 function topSkillsOver100OrMax(entity, candidates) {
   const over100 = [];
   let bestId = candidates[0] ?? null;
@@ -389,6 +401,24 @@ export function triggerApotheosisScreenFlash(_intensity = 1) {
   _screenFlash.active = true;
   _screenFlash.elapsed = 0;
   _screenFlash.alpha = 1;
+}
+
+/** Triggers golden-white flash (canvas + DOM overlay so Pause menus see it) and Arena fanfare sound. */
+export function triggerApotheosisCelebration() {
+  triggerApotheosisScreenFlash(1);
+  try {
+    getAurbisRuntime().getSceneContext?.()?.playFanfare?.();
+  } catch { /* ignore */ }
+  const doc = globalThis.document;
+  if (doc?.body) {
+    try {
+      const ov = doc.createElement('div');
+      ov.style.cssText = 'pointer-events:none;position:fixed;inset:0;z-index:99999;background:rgb(255,240,184);opacity:1;transition:opacity 1.2s ease-out;';
+      doc.body.appendChild(ov);
+      setTimeout(() => { ov.style.opacity = '0'; }, 500);
+      setTimeout(() => { ov.remove(); }, 1800);
+    } catch { /* ignore */ }
+  }
 }
 
 /** Advances and returns the current golden-white flash overlay alpha in [0, 1]. */

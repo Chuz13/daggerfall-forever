@@ -148,6 +148,9 @@ export const ITEM_FIELDS = Object.freeze({
   junk: bool(),
   // SS4: a piece bound to its owner by how it was won (systems/item/itemBound.js - the Sigil Broker's wares) - true, or absent
   bound: bool(),
+  // APOTHEOSIS 4.4: Supreme God's unbreakable Sovereign Weapon
+  apotheosisUnbreakable: bool(),
+  apotheosisGodWeapon: bool(),
   // SS5: the Sigil Stones the Broker took for a ware (systems/sigil/sigilBroker.js brokerStock) - its dismantle's measure
   stonesPaid: int({ min: 1 }),
   // PROF3: a crafted piece (systems/smithItems.js) - its quality (0 Crude .. 4 Masterwork), its provenance id (the
