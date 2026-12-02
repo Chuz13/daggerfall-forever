@@ -126,7 +126,7 @@ Pull requests are welcome, but tbh I somehow don't have much experience with Git
 * Additional spell icons
 * Very basic mod support - not DFU mods, but a custom solution
 * Tamriel parity (the same functionality as in the Bay)
-* Apotheosis and 4x-lite gameplay (including Living Religion: preaching to townsfolk, public miracle influence & Apostasy, and unique Champion auras)
+* Complete **Apotheosis: Path of CHIM** and 4X-lite gameplay (Living Religion: preaching, public miracle influence & Apostasy, and unique Champion auras; Hostile Champion Hunts & 3-choice Judgment; Travel Map Divine Influence overlay (`G`); 3-tier Endgame 4X Coalition/Total War; 3-Trial Avatar Gauntlet; **Pax Amaranth** Supreme Godhead & Sovereign Godly Weapon; full 26-language localization)
 * Visual overhaul (Stages 1–4 lighting, dynamic player light shadows, surface micro-detail, AgX filmic grading, Dual-Kawase bloom, and optional FXAA/CAS/sun contact shadows — all toggleable in Graphics settings)
 * Faster offline startup/save loading and broad FPS/stutter optimizations
 * Quite a lot of QoL and polish

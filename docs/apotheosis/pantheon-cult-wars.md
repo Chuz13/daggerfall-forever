@@ -1,6 +1,6 @@
 # Stage 3: Pantheon 4X, Cults, Shrines & Wars
 
-Once ascended with a Portfolio, you enter the **Pantheon 4X** layer across all **71 regions of Tamriel** - competing diplomatically and militarily with the **16 major Aedra and Daedra**, founding **Underground Sanctuaries**, proclaiming **Regional Edicts**, interacting with **Roadside Shrines**, defending **Temple Sieges**, and fighting **Religious Wars**.
+Once ascended with a Portfolio, you enter the **Pantheon 4X** layer across all **71 regions of Tamriel** - competing diplomatically and militarily with the **16 major Aedra and Daedra**, founding **Underground Sanctuaries**, proclaiming **Regional Edicts**, interacting with **Roadside Shrines**, defending **Temple Sieges**, fighting **Religious Wars**, surviving **Hostile Champion Hunts**, inspecting the **Travel Map `G` Divine Influence overlay**, and conquering the **Endgame 4X Crisis & Avatar Trials**.
 
 ---
 
@@ -52,7 +52,7 @@ Once ascended with a Portfolio, you enter the **Pantheon 4X** layer across all *
 | **Enforce Region Peace** | `300` | Ends regional war flags/hostility and marks `WarWon`. |
 
 ### Pause Menu Apotheosis UI (`9` Navigation Views)
-1. **Overview** (Ascension stage, Fate Weight, Artifact Sacrifice picker) · 2–4. **3 Fate Weight Category Tabs** (toggled by `apotheosisShowTracker`) · 5. **Divine Portfolio** · 6. **Scroll of Aurbis** (console + 14 Quick Miracles) · 7. **Deities & Diplomacy** (`[! N]` active wars badge) · 8. **Divine Lens & Geopolitics** (`71`-region grid with `All / Bay / Provinces / Wars` filters & war stance controls) · 9. **Pantheon Chronicle** (80-entry filterable & searchable log) · 10. **Temples & Underground Sanctuaries** (`[! N]` active sieges badge) · 11. **Regional Edicts**.
+1. **Overview** (Ascension stage, Fate Weight, Artifact Sacrifice picker, Endgame Dominion & Avatar Trial panel) · 2–4. **3 Fate Weight Category Tabs** (toggled by `apotheosisShowTracker`) · 5. **Divine Portfolio** · 6. **Scroll of Aurbis** (console + 14 Quick Miracles + 6 Global Supreme Words) · 7. **Deities & Diplomacy** (`[! N]` active wars badge) · 8. **Divine Lens & Geopolitics** (`71`-region grid with `All / Bay / Provinces / Wars` filters, war stance controls, and `Send Divine Mission`) · 9. **Pantheon Chronicle** (80-entry filterable & searchable log) · 10. **Temples & Underground Sanctuaries** (`[! N]` active sieges badge) · 11. **Regional Edicts**.
 
 ---
 
@@ -139,6 +139,46 @@ Proclaiming an edict costs **`200 Faith`**, lasts **`30 days` (`43,200m`)**, and
 
 ---
 
+## Stage 4.2 - Hostile Champion Hunts, Judgment & Allied Siege Defenders
+
+* **Hostile Champion Hunts:** Rival deities in `War` or `Hostile` status (`relation <= -60`) hunt Ascended Gods outdoors during roaming or fast travel (strictly blocked for mortals, inside cities, and on ocean/afloat tiles).
+  * **Cooldown:** Scales with **World & Pantheon Hostility** — `6` days (`Calm`), `4` days (`Normal`), `2.5` days (`Aggressive`), `1.5` days (`Relentless`).
+  * **Escorts:** Acolyte escort size scales with Living Tamriel `encounterScale` (`1–2` / `3–4` / `6–8` Acolytes).
+* **Captured Champion Judgment (`60s` Yield Window):** Defeating a Hostile Champion drops them to `1` HP kneeling and opens a 3-choice Judgment prompt:
+  * **Execute (`[K]`):** Grants **`+40` Faith**, **`+2.0%` regional Influence**, and `-15` deity relation; drops an identified named Legendary Trophy weapon plus offline pre-Apotheosis relic spoils.
+  * **Spare (`[S]`):** Grants **`+25` Faith** (**`+40`** with the **Order** Portfolio) and **`+20` deity relation**, cleanses Apostasy, and portal-despawns surviving Acolytes.
+  * **Convert (`[C]`):** Costs **`150` Faith** (`0` at Pax Amaranth), shifts **`+3.5%` regional Influence**, inflicts `-25` deity relation, and recruits the Champion into your 24-hour Divine Champion party.
+* **Allied Siege Defenders:** Your highest-standing **Allied** deity automatically dispatches its Champion to defend your Sanctuaries during Temple Sieges (also shown on Siege Preview cards).
+
+---
+
+## Stage 4.3 - Travel Map Divine Influence Overlay (`G`)
+
+* Press **`G`** (or click the **`Faith`** button) on the Travel Map (`M`) to cycle **`Off` → `Dominion` → `Your Cult`** heatmaps across all **71 regions** (all 62 Iliac Bay regions + 9 outer Tamriel provinces, including Cyrodiil).
+* Displays a dedicated top-right floating legend block listing **Your Cult** and all **16 Pantheon deities** with color swatches and dominated region counts, alongside live hover tooltips per region.
+
+---
+
+## Stage 4.4 - Endgame 4X Crisis, Avatar Trials & Pax Amaranth
+
+### 3-Tier 4X Escalation (`36` / `56` / `71` Dominated Regions)
+* **`36 / 71` — Pantheon Coalition:** All non-allied deities declare war and lock diplomacy; existing Allies stay loyal. Dissolves after **`2` days** at `<= 35 / 71`.
+* **`56 / 71` — Total Pantheon War:** All **16** Aedra and Daedra unite in war against you. Rolls back after **`2` days** at `<= 55 / 71`, restoring pre-Total-War allies.
+* **`71 / 71` — Threshold of Amaranth:** Unlocks the 3-Trial Avatar Gauntlet (remains open while you maintain `>= 65 / 71` regions).
+
+### 4X Reachability Tools
+* **Send Divine Mission:** Spend **`250` Faith** (`0` at Pax Amaranth) from **Divine Lens & Geopolitics** on **any of the 71 regions** for **`+18%` Influence** (**`+24%`** if you hold a local site or any Tier III Grand Sanctum).
+* **Combat Victory Influence Waves:** Winning a Hostile Champion Hunt or defending a Temple Siege sends a **`+5%` Influence** wave across up to **`4`** contested regions (`< 75%` share).
+* Symmetrical **Player Bastion Defense** protects your dominated regions against rival erosion, and fast-travel erosion is capped.
+
+### 3 Escalating Avatar Trials
+* **Scaling & Roster:** Avatar counts scale by **Endgame Coalition & Avatar Trial** tier — **`Standard` (`3 / 5 / 7`)**, **`Fierce` (`5 / 7 / 9`)**, **`Total War` (`7 / 9 / 11`)** — drawing random Aedra and Daedra with `0` repeats and `0` escorts.
+* **Boss Mechanics:** Base HP **`3,200` / `4,400` / `5,600`** by tier, **`35%` max damage per hit cap**, **`0.35x` spell damage taken**, **`4s` invulnerable Divine Aegis** phase shifts at `66%` and `33%` HP (`[AEGIS Xs]` HUD tag & glow), immunity to stagger, knockback, paralyze, pacify, and instakill, **`100m` Pantheon Gravity** (suppresses levitation & dragon flight with soft landing), and **Avatar Divine Blink** with thunder & portal FX.
+* **Rewards:** Each defeated Avatar grants **`+250` Faith**, **`+10%` regional Influence**, and identified Legendary trophy + offline relic loot placed directly inside its corpse.
+* **Pax Amaranth & Repeatable Trials:** Completing all **`3 / 3`** Trials unlocks **Pax Amaranth** (see [Faith, Portfolios & Scroll of Aurbis](/apotheosis/faith-and-aurbis)) and turns the Overview button into **`Challenge the Pantheon (Avatar Trial)`**, allowing repeatable trials with **`Coalition` / `Aedra` / `Daedra`** scope selection.
+
+---
+
 ## Apotheosis Settings
 
 Located in **Settings → DFF → Apotheosis: Path of CHIM**.
@@ -152,3 +192,4 @@ Located in **Settings → DFF → Apotheosis: Path of CHIM**.
 | **Pantheon AI Activity** | `apotheosisPantheonActivity` | `Passive (25%)` \| `Normal (100%)` \| `Dynamic (150%)` \| `Chaotic (250%)` | `Normal (100%)` | Scales the `0.35` base daily strategic turn chance for each Pantheon deity. |
 | **Fast Travel Interrupts (10m)** | `apotheosisTravelInterrupts` | `All Interactive` \| `Roadside Shrines Only` \| `Off` | `All Interactive` | Controls whether accelerated travel pauses within `10m` of interactive shrines, camps, and war skirmishes. |
 | **Temple Sieges & Religious Wars** | `apotheosisTempleSieges` | `Off` \| `Low` \| `Mid` \| `High` | `Mid` | Controls siege frequency against your sanctuaries, inter-deity wars, and wilderness war skirmishes. |
+| **Endgame Coalition & Avatar Trial** | `apotheosisEndgameCrisis` | `Off` \| `Standard` \| `Fierce` \| `Total War` | `Standard` | Controls the `36/56/71` Tamriel Dominion Coalition/Total War escalation and the size/difficulty of God Avatar Trial encounters (`3/5/7`, `5/7/9`, or `7/9/11` Avatars). |
