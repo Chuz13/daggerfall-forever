@@ -121,6 +121,24 @@ export const TECH_FX_LOOK = Object.freeze({
     lightS: 0.3,
   }),
 });
+export const MELEE_FX_LOOK = Object.freeze({
+  steel: Object.freeze({
+    hot: [1.0, 0.96, 0.82],
+    main: [1.0, 0.72, 0.26],
+    end: [0.85, 0.25, 0.04],
+    light: [1.5, 1.05, 0.45],
+    range: 5,
+    lightS: 0.14,
+  }),
+  crit: Object.freeze({
+    hot: [1.0, 1.0, 0.92],
+    main: [1.0, 0.86, 0.36],
+    end: [0.95, 0.35, 0.08],
+    light: [1.8, 1.4, 0.7],
+    range: 6.5,
+    lightS: 0.18,
+  }),
+});
 /** TECH-FX: a point - an Array or a typed array - of three finite numbers. */
 const vec3 = (v) =>
   v != null && v.length >= 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
@@ -140,6 +158,7 @@ export const TECH_FX_RECIPES = Object.freeze([
   'shaft',
   'close',
 ]);
+export const MELEE_FX_RECIPES = Object.freeze(['meleeSpark', 'armorClang', 'critFlash', 'wallSpark']);
 
 /**
  * ART-COLOUR (the player: "magic spells are also greenish ... i dont know if the violet effects fit"): A LOOK OUT OF THE
@@ -1299,6 +1318,93 @@ export class SpellImpactFx {
         this._decal(E, floor, { shape: FX_SHAPE.pool, r0: 0.3, r1: reach * 0.6, life: 0.5, I: 0.45 });
         this._light(E, floor, 0.6, { life: 0.35 });
         return true;
+      case 'meleeSpark': {
+        if (this.parts.length >= FX_MAX_PARTS - 24) return false;
+        const ST = MELEE_FX_LOOK.steel;
+        for (let i = 0; i < 5; i++) {
+          const a = R(0, TAU),
+            sp = R(2.2, 4.8);
+          this._part(ST, at, [Math.cos(a) * sp, R(0.4, 2.2), Math.sin(a) * sp], {
+            life: R(0.14, 0.24),
+            w: R(0.011, 0.02),
+            g: 10,
+            drag: 0.9,
+            streak: 0.045,
+            maxLen: 0.32,
+            I: R(1.3, 1.9),
+          });
+        }
+        return true;
+      }
+      case 'armorClang': {
+        if (this.parts.length >= FX_MAX_PARTS - 24) return false;
+        const ST = MELEE_FX_LOOK.steel;
+        this._part(ST, at, [0, 0, 0], { shape: FX_SHAPE.star, life: 0.12, w: 0.22, w1: 1.5, I: 1.9, gy: -1e9 });
+        for (let i = 0; i < 12; i++) {
+          const a = R(0, TAU),
+            sp = R(2.8, 6.2);
+          this._part(ST, at, [Math.cos(a) * sp, R(0.6, 3.0), Math.sin(a) * sp], {
+            life: R(0.22, 0.42),
+            w: R(0.012, 0.022),
+            g: 13,
+            drag: 0.6,
+            streak: 0.055,
+            maxLen: 0.42,
+            gy: gy + 0.02,
+            bounce: 0.4,
+            bounces: 1,
+            I: R(1.4, 2.0),
+          });
+        }
+        this._light(ST, at, 0.45, { life: 0.12 });
+        return true;
+      }
+      case 'critFlash': {
+        if (this.parts.length >= FX_MAX_PARTS - 24) return false;
+        const CR = MELEE_FX_LOOK.crit;
+        this._part(CR, at, [0, 0, 0], { shape: FX_SHAPE.star, life: 0.16, w: 0.38, w1: 1.7, I: 2.2, gy: -1e9 });
+        for (let i = 0; i < 14; i++) {
+          const a = R(0, TAU),
+            sp = R(3.0, 6.8);
+          this._part(CR, at, [Math.cos(a) * sp, R(0.5, 3.2), Math.sin(a) * sp], {
+            life: R(0.18, 0.34),
+            w: R(0.014, 0.024),
+            g: 11,
+            drag: 0.8,
+            streak: 0.06,
+            maxLen: 0.48,
+            I: R(1.5, 2.2),
+          });
+        }
+        this._light(CR, at, 0.65, { life: 0.16 });
+        return true;
+      }
+      case 'wallSpark': {
+        if (this.parts.length >= FX_MAX_PARTS - 24) return false;
+        const ST = MELEE_FX_LOOK.steel;
+        this._part(ST, at, [0, 0, 0], { shape: FX_SHAPE.star, life: 0.11, w: 0.16, w1: 1.4, I: 1.6, gy: -1e9 });
+        for (let i = 0; i < 7; i++) {
+          const sp = R(2.2, 5.2);
+          this._part(
+            ST,
+            at,
+            [-D[0] * sp + R(-1.8, 1.8), R(0.4, 2.6), -D[2] * sp + R(-1.8, 1.8)],
+            {
+              life: R(0.18, 0.34),
+              w: R(0.011, 0.02),
+              g: 12,
+              drag: 0.65,
+              streak: 0.05,
+              maxLen: 0.35,
+              gy: gy + 0.02,
+              bounce: 0.35,
+              bounces: 1,
+              I: R(1.3, 1.85),
+            },
+          );
+        }
+        return true;
+      }
       default:
         return false;
     }

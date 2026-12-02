@@ -19,6 +19,7 @@
 /** How long the flash lasts, seconds - held at full for HOLD, then fading to nothing. */
 export const HIT_FLASH_S = 0.3;
 export const HIT_FLASH_HOLD_S = 0.08;
+export const HIT_CRIT_FLASH_S = 0.075;
 /** The strength at the peak (1 = the sprite drawn solid red). Short of 1 so the sprite keeps its shape. */
 export const HIT_FLASH_PEAK = 0.85;
 /** A foe unseen this long is resynced without a flash. */
@@ -31,7 +32,12 @@ export function hitFlashStrength(age) {
   return HIT_FLASH_PEAK * (1 - (age - HIT_FLASH_HOLD_S) / (HIT_FLASH_S - HIT_FLASH_HOLD_S));
 }
 
-/** A foe's flash this frame (0..1), off its health - call once per drawn frame, `now` in seconds. */
+/** Mark a foe for a brief white-gold crit flash on top of the normal red hit flash. */
+export function markFoeCritFlash(f, now) {
+  if (f && Number.isFinite(now)) f._hfCritAt = now;
+}
+
+/** A foe's flash this frame (0..1, or >1..1.85 during brief crit flash), off its health - call once per drawn frame, `now` in seconds. */
 export function foeHitFlash(f, now) {
   if (!f) return 0;
   const hp = f.entity?.health;
@@ -40,6 +46,10 @@ export function foeHitFlash(f, now) {
     if (fresh && f._hfHp != null && hp < f._hfHp) f._hfAt = now;
     f._hfHp = hp;
     f._hfSeen = now;
+  }
+  if (f._hfCritAt != null) {
+    const cage = now - f._hfCritAt;
+    if (cage >= 0 && cage < HIT_CRIT_FLASH_S) return 1.0 + 0.85 * (1 - cage / HIT_CRIT_FLASH_S);
   }
   return f._hfAt == null ? 0 : hitFlashStrength(now - f._hfAt);
 }
@@ -58,6 +68,11 @@ vec3 hitFlashLit(vec3 lit, vec3 albedo, float k) {
   if (k <= 0.0) return lit;
   const vec3 LUM = vec3(0.299, 0.587, 0.114);
   float l = dot(albedo, LUM);
+  if (k > 1.0) {
+    float ck = clamp(k - 1.0, 0.0, 1.0);
+    vec3 gold = vec3(1.0, 0.94, 0.72) * max(dot(lit, LUM) * 1.65, 0.65 + 0.8 * l);
+    return mix(lit, gold, ck);
+  }
   // as bright as the sprite already is in strong light, never darker than a glow in the dark (a dungeon's foe)
   vec3 red = vec3(1.0, 0.09, 0.06) * max(dot(lit, LUM) * 1.5, 0.45 + 0.8 * l);
   return mix(lit, red, clamp(k, 0.0, 1.0));

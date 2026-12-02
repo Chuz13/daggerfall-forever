@@ -961,6 +961,46 @@ export const FEATURES = Object.freeze([
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({ store: 'prefs', key: 'enhancedCombatVisuals', initial: true, online: true }),   // ECV1: on by default like the other enhanced visuals; the rules are untouched either way
   }),
+  Object.freeze({
+    id: 'combat-feel',
+    group: 'combat',
+    get title() { return t('features.combatFeel.title', 'Combat impact feel'); },
+    get note() { return t('features.combatFeel.note', 'Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced', 'classic']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'combatFeel',
+      initial: 'modern',
+      classic: 'off',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('off', () => t('features.combatFeel.off', 'Off')),
+        tier('subtle', () => t('features.combatFeel.subtle', 'Subtle')),
+        tier('modern', () => t('features.combatFeel.modern', 'Modern')),
+      ]),
+    }),
+  }),
+  Object.freeze({
+    id: 'combat-hitstop',
+    group: 'combat',
+    get title() { return t('features.combatHitstop.title', 'Hitstop & micro slow-mo'); },
+    get note() { return t('features.combatHitstop.note', 'Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced', 'classic']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'combatHitstop',
+      initial: 'full',
+      classic: 'off',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('off', () => t('features.combatHitstop.off', 'Off')),
+        tier('hitstop', () => t('features.combatHitstop.hitstop', 'Hitstop only')),
+        tier('full', () => t('features.combatHitstop.full', 'Full')),
+      ]),
+    }),
+  }),
   // WEAPON-GLOW1 (2026-10-16, Mac: "designed our own sort of animated outline for each element ... the same, more
   // detailed design for the morrowind weapons"): WHAT A WEAPON'S ELEMENT LOOKS LIKE IN THE HAND - systems/weaponGlow.js
   // the law, render/weaponGlowGlsl.js the drawing, bible/05-Combat/Weapon-Glow.md the page. A look, read every frame

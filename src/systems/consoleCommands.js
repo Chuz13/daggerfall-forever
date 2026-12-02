@@ -195,6 +195,13 @@ import { BAG_TEMPLATE } from '../net/bagLaw.js';
 import { depositGold, withdrawGold, forgiveLoans, isUnifiedBankActive, SHIP_TYPES } from './banking.js';
 import { getPref, setPref } from './uiPrefs.js';
 import {
+  triggerCombatFeelDemo,
+  _combatFeelDebugState,
+  combatFeelTier,
+  combatHitstopTier,
+} from '../combat/combatFeel.js';
+import { bloodAtlas } from '../combat/blood/bloodArt.js';
+import {
   COMBAT_LETHALITY_ORDER,
   COMBAT_LETHALITY_PREF,
   COMBAT_LETHALITY_PRESETS,
@@ -5609,6 +5616,66 @@ registerCommand(
   handleGfxCommand,
 );
 registerCommand('visuals', 'Alias for gfx', 'visuals [args...]', handleGfxCommand);
+
+function handleCombatFeelCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'off' || sub === 'subtle' || sub === 'modern') {
+    setPref('combatFeel', sub);
+    return `combatFeel -> ${sub}`;
+  }
+  const st = _combatFeelDebugState();
+  if (sub === 'status' || !args?.length) {
+    return `combatFeel=${st.feelTier} combatHitstop=${st.hitstopTier} simScale=${st.simScale.toFixed(2)} wwRecoil=${st.weaponWidget.recoilOn} envMissAudio=${st.weaponWidget.envMissAudioOn} online=${st.online}`;
+  }
+  return 'Usage: combat_feel [off|subtle|modern|status]';
+}
+
+function handleCombatHitstopCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'off' || sub === 'hitstop' || sub === 'full') {
+    setPref('combatHitstop', sub);
+    return `combatHitstop -> ${sub}`;
+  }
+  if (sub === 'status' || !args?.length) {
+    return `combatHitstop=${combatHitstopTier()} combatFeel=${combatFeelTier()}`;
+  }
+  return 'Usage: combat_hitstop [off|hitstop|full|status]';
+}
+
+function handleCombatTestCommand(args) {
+  const kind = String(args?.[0] ?? 'hit').toLowerCase();
+  const sc = getDebugSceneContext();
+  const res = triggerCombatFeelDemo(kind, {
+    playerPos: sc?.getPlayerPos?.() ?? [0, 1.7, 0],
+    playerYaw: sc?.getPlayerYaw?.() ?? 0,
+    door: sc?.combatFx ? { fx: sc.combatFx } : null,
+    audio: sc?.audio ?? null,
+    bloodAtlas: bloodAtlas(),
+  });
+  return (
+    res ??
+    'Usage: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|damage_left|damage_right|damage_back|whoosh|reset>'
+  );
+}
+
+registerCommand(
+  'combat_feel',
+  'Set or inspect Combat impact feel tier: combat_feel [off|subtle|modern|status]',
+  'combat_feel [off|subtle|modern|status]',
+  handleCombatFeelCommand,
+);
+registerCommand(
+  'combat_hitstop',
+  'Set or inspect Hitstop & micro slow-mo tier: combat_hitstop [off|hitstop|full|status]',
+  'combat_hitstop [off|hitstop|full|status]',
+  handleCombatHitstopCommand,
+);
+registerCommand(
+  'combat_test',
+  'Trigger a live Combat Feel demo: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|damage_left|damage_right|damage_back|whoosh|reset>',
+  'combat_test <hit|crit|kill|armor|cleave|slowmo|blood|damage_left|damage_right|damage_back|whoosh|reset>',
+  handleCombatTestCommand,
+);
 
 /** THE PORT'S DOOR (the departure above). ConsoleUI.ToggleConsole
  *  refuses to open at all when `LypyL_GameConsole` is off (:51-53), so

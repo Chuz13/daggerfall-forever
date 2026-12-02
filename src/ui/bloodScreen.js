@@ -71,11 +71,45 @@ export function createBloodScreen({ rng = Math.random } = {}) {
       if (drops.length > SCREEN_DROPS_CAP) drops = drops.slice(drops.length - SCREEN_DROPS_CAP);
       return n;
     },
+    /** Enemy blood spatter on the outer screen perimeter (never obscuring the center reticle). */
+    spatterEdge(intensity = 0.5, atlas = null) {
+      const k = Math.max(0, Math.min(1, Number(intensity) || 0));
+      const n = Math.max(1, Math.min(4, Math.round(1 + k * 3)));
+      for (let i = 0; i < n; i++) {
+        const edge = Math.floor(rng() * 4);
+        let x, y;
+        if (edge === 0) {
+          x = 0.03 + rng() * 0.14;
+          y = 0.08 + rng() * 0.84;
+        } else if (edge === 1) {
+          x = 0.83 + rng() * 0.14;
+          y = 0.08 + rng() * 0.84;
+        } else if (edge === 2) {
+          x = 0.12 + rng() * 0.76;
+          y = 0.03 + rng() * 0.12;
+        } else {
+          x = 0.12 + rng() * 0.76;
+          y = 0.84 + rng() * 0.12;
+        }
+        drops.push({
+          x,
+          y,
+          size: SCREEN_DROP_SIZE.min + rng() * (SCREEN_DROP_SIZE.max - SCREEN_DROP_SIZE.min) * (0.8 + 0.35 * k),
+          turn: rng() * Math.PI * 2,
+          age: 0,
+          cell: atlas ? pickCell(atlas, 'spatter', rng) : null,
+        });
+      }
+      if (drops.length > SCREEN_DROPS_CAP) drops.splice(0, drops.length - SCREEN_DROPS_CAP);
+      return n;
+    },
     /** The host's REAL dt, like the flash: a drop does not slow because the game does. */
     tick(dt) {
       if (!(dt > 0) || !drops.length) return 0;
-      for (const d of drops) d.age += dt;
-      drops = drops.filter((d) => d.age < SCREEN_DROP_LIFE);
+      for (let i = drops.length - 1; i >= 0; i--) {
+        drops[i].age += dt;
+        if (drops[i].age >= SCREEN_DROP_LIFE) drops.splice(i, 1);
+      }
       return drops.length;
     },
     /** One screen quad a drop, BLENDED (the atlas's alpha is the shape)

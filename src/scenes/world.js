@@ -878,6 +878,7 @@ import { techniqueMarksNow, techniqueHudChips, offsetTechniques } from '../comba
 import { setHudTechniqueChips } from '../ui/enhanced/enhancedHud.js';   // TECH1: the technique's chip, beside the set powers'
 import { techniqueKeyWord } from '../ui/techniqueKeyWord.js';   // TECH-KEY2: either technique key's word, kept a binding change
 import { noteLocalPlayer, tacticsNow, tickTactics, offsetTactics } from '../ai/tactics.js';   // TACT2; TACT4: the brain's clock; AUDIT TACT: its tick, the recentre's shift
+import { combatSimScale, setCombatFeelOnline, stepCombatTime } from '../combat/combatFeel.js';
 import { drawableBlows, registerBlowDodgedListener } from '../ai/foeBlows.js';   // TACT4; AUDIT ARENA-LADDER: a dodge told
 import { landViewRead } from '../world/landView.js';   // LV1: the enhanced lane's own streamed radius; FT2: the read is the module's
 import { SUN_RIG_COLOR, INDIRECT_LIGHT_COLOR, INDIRECT_LIGHT_RANGE, exteriorAmbient, indirectLightScale, isCityLightsOn, isNight, hourOf, daylightScale, parseTimeOfDay, sunDirection, sunScale, windowStyleForTime, viewOutLight } from '../world/worldClock.js';
@@ -11656,6 +11657,9 @@ export async function bootWorld(canvas, renderer, params, status) {
       const p = walkMode && playerSpawned ? player.pos : cam.pos;
       return p ? [p[0], p[1], p[2]] : null;
     },
+    getPlayerYaw: () => cam?.yaw ?? 0,
+    audio,
+    combatFx: (r, at, o) => (modes?.liveMagic?.() ?? magic).techniqueFx?.(r, at, o),
     openUndeadCommandMenu,
     applyUndeadCommand,
     reportHarvestCrime: (entity = playerEntity) => {
@@ -12220,8 +12224,10 @@ export async function bootWorld(canvas, renderer, params, status) {
     ...exteriorFoes.foes, ...cityGuards.guards, ...(modes?.insideFoes?.() ?? []),
   ];
   const _makeEnemiesHostile = () => makeEnemiesHostile(_liveEnemyDatabase());
+  setCombatFeelOnline(params.has('online'));
   const cityGuards = createCityGuards({
     renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, audio, hitEffects, groundStands: (x, z) => Number.isFinite(heightAt(x, z)),   // FALL-HOLD: a watchman over a pixel not built is held, not stepped
+    fx: (r, at, o) => magic.techniqueFx?.(r, at, o),
     playerWeaponSheathed: () => !!weaponRig.playerWeapon.sheathed,   // AUDIT 24 (wave 42): pacification's drawn-weapon penalty
     shake: (k) => betterAmbience.weaponKick(k),   // AUDIT TELL H6: my blow that staggers a watchman kicks the camera
     raidHere: () => raidDefendingHere(),   // RAID-GUARDS: a raid on in this town spares its defenders every blow of the player's
@@ -12273,6 +12279,8 @@ export async function bootWorld(canvas, renderer, params, status) {
     currentRegionIndex: () => _musicLoc?.regionIndex ?? _questRegionIndex() ?? playerEntity?.currentRegionIndex ?? null,
     skyMinute: () => Math.floor(skyMinutes()),   // TIME1: the wilds' night is the sky's
     renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, audio, hitEffects, groundStands: (x, z) => Number.isFinite(heightAt(x, z)),   // FALL-HOLD: a foe over a pixel not built is held, not stepped
+    fx: (r, at, o) => magic.techniqueFx?.(r, at, o),
+    viewYaw: () => cam.yaw,
     // REVENANT-FATE: this host opens a beaten revenant's choice; an executed one's pile is the street's dropped loot
     fates: true,
     dropLoot: (items, feet) => droppedLoot.dropPile(items, feet, `${playerTravelPixel().x},${playerTravelPixel().y}`),
@@ -12323,6 +12331,9 @@ export async function bootWorld(canvas, renderer, params, status) {
       const p = walkMode && playerSpawned ? player.pos : cam.pos;
       return p ? [p[0], p[1], p[2]] : null;
     },
+    getPlayerYaw: () => cam?.yaw ?? 0,
+    audio,
+    combatFx: (r, at, o) => (modes?.liveMagic?.() ?? magic).techniqueFx?.(r, at, o),
     getPlayerMode: () => modes?.mode ?? 'exterior',
     groundAt: (x, z) => collider?.heightAt?.(x, z) ?? heightAt(x, z),
     raycastHit: (o, d, m) => collider?.raycastHit?.(o, d, m),
@@ -34029,7 +34040,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     partyPing?.frame({ eye: (travelView?.active && travelView.eye) || cam.pos, dir: (travelView?.active && travelView.fwd) || fwd });   // PARTY-PING: one look, every mode, before the modal return
     const right = [Math.cos(cam.yaw), 0, -Math.sin(cam.yaw)];   // HANDEDNESS (mat4's law): screen-right = (cos, 0, -sin) under the mirrored projection - Unity's own right
     noteLocalPlayer(walkMode && playerSpawned ? player.pos : cam.pos, fwd, playerEntity?.reflexes);   // TACT2: where I stand and face - a foe behind me sees my back (ai/tactics.js)
-    tickTactics(foeFrameDt((!onlineOn && (gamePaused() || townTalk.overlayActive)) || _questBoxHoldsFoes() || (_mode() === 'dungeon' && windowHoldsDungeon(modes?.dungeonCtx?.uiOverlayActive, playerEntity.health > 0 && !modes?.deathUp?.())) ? 0 : dt));   // AUDIT TACT D10/A3: the brain's clock is the foes' own step - held when they are; AUDIT TELL H1: a dungeon's window holds its foes, and their wind-ups with them
+    tickTactics(foeFrameDt((!onlineOn && (gamePaused() || townTalk.overlayActive)) || _questBoxHoldsFoes() || (_mode() === 'dungeon' && windowHoldsDungeon(modes?.dungeonCtx?.uiOverlayActive, playerEntity.health > 0 && !modes?.deathUp?.())) ? 0 : dt * combatSimScale()));   // AUDIT TACT D10/A3: the brain's clock is the foes' own step - held when they are; AUDIT TELL H1: a dungeon's window holds its foes, and their wind-ups with them
 
     // Modal frame (worldModes.js): interior/dungeon consume the frame
     // entirely - the early return also freezes streaming (the
@@ -35022,6 +35033,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
         if (townTalk.overlay instanceof DeathScreen) townTalk.overlay.tiltView(cam);   // DEATH3: the enhanced fall looks up at the sky
         if (_driverSeat && player.transportMode === TRANSPORT_MODES.Cart && !(townTalk.overlay instanceof DeathScreen)) cam.pos = [_driverSeat.feet[0], _driverSeat.feet[1] + SEATED_EYE_HEIGHT, _driverSeat.feet[2]];   // WAGONS3: on my bench (last frame's seat until the wagon steps) - the picks below aim from the eye on the screen
         staffFollow.eye(player, cam);   // STAFF-PANEL5-FOLLOW: a follow's camera - the target's eyes and their facing
+        stepCombatTime(dt, { paused: _overlayHeld || _seasonHeld });
         climbFeel.frame(dt, _overlayHeld || _seasonHeld);   // CLIMB4: the climb's camera, off the frame's motor - AUDIT CLIMB-ARC F2/F4: held while the motor is
         // A8 - POINTER PARITY, THE FLAG AT THIS LINE RETIRED. Mouse0 is
         // DFU's ActivateCenterObject: the readied spell fires on its
@@ -36647,7 +36659,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     // window holds. A rest can now be broken by a foe that walks up.
     // QUEST-POPUP-PAUSE: offline, any modal choice window, talk overlay, or quest box on top pauses enemies
     const _modalPaused = !onlineOn && (gamePaused() || townTalk.overlayActive || _questBoxHoldsFoes());
-    const foeDt = _modalPaused ? 0 : (_questBoxHoldsFoes() ? 0 : dt);
+    const foeDt = (_modalPaused ? 0 : (_questBoxHoldsFoes() ? 0 : dt)) * combatSimScale();
     livePersonBatches.push(...cityGuards.update(foeDt,
       walkMode && playerSpawned ? player.pos : cam.pos, cam.pos, _foeSenses()));
     if (!_modalPaused) standingWatch.frame();   // REP1: a guard who sees a known criminal stops them
@@ -36688,7 +36700,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     // AUDIT 24 (wave 39): the blood splashes, on the same axis. Their
     // clock is REAL dt like every other one-shot, and it ENDS - a
     // finished splash frees its batch inside tick().
-    hitEffects.tick(dt);
+    hitEffects.tick(dt * combatSimScale());
     hitEffects.bleedPlayer(townTalk.overlayActive ? 0 : dt, walkMode && playerSpawned ? player.pos : cam.pos, playerEntity);   // BLOOD2e: the player's own blood, at the feet, on the same clock; BLOOD AUDIT 5: not under a window, and the host's own feet
     livePersonBatches.push(...hitEffects.batches());
     // HT1: the dropped torches burn, the thrown one flies, a burning foe's flame follows it (the transition sweep is at the mode branch above, AUDIT 66 F11)
@@ -37204,7 +37216,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       if ((modes?.mode ?? 'exterior') === 'exterior') {
         const _mfwd = [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)];
         magic.firePending([...cam.pos], _mfwd, gamePaused());   // AUDIT SPELL-HAND L4-6: a kept press never leaves under a window
-        magic.update(dt, player.pos, _mfwd, player.height, player.feetAt());   // X11: the candle hangs off the look direction; DISC13-A off the render feet
+        magic.update(dt * combatSimScale(), player.pos, _mfwd, player.height, player.feetAt());   // X11: the candle hangs off the look direction; DISC13-A off the render feet
         { const mv = lycanthropeMoveSound(playerEntity, dt); if (mv != null) audio.playOneShot(mv, 1); }   // LM1: the beast's own noise while transformed (real time)
       }
       // U8h/AUDIT 17e F17: the worn-weapon bind moved INTO createWeaponRig

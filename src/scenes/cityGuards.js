@@ -109,6 +109,9 @@ import { enemyDisplayName } from '../characters/enemy/enemyBasics.js';   // the 
 import { markFoeHovered } from '../ui/hud/hudFoeTarget.js';
 import { bloodCentre } from './hitEffects.js';   // AUDIT 24 (wave 39): EnemyBlood.ShowBloodSplash
 import { bloodHit, LETHAL_HIT } from '../combat/blood/bloodDecals.js';   // BLOOD1b: the blow, in the shape the mark's ladder reads
+import { bloodAtlas } from '../combat/blood/bloodArt.js';
+import { onPlayerMeleeSwing, onPlayerDamagedFrom, onFoeBackstabSwing, takePlayerHitMeta } from '../combat/combatFeel.js';
+import { mwViewThirdPerson } from '../player/mwView.js';
 import { EnemySoundSource, acuteHearingMultiplier, WatchVoice, ATTRACT_RADIUS, OCCLUDED_VOLUME_SCALE } from '../characters/enemy/enemySounds.js';   // AUDIT 24 (wave 41): EnemySounds.cs, one home; HALT-ONE: the watch's one voice
 import { placeFoeEnv, entityOccupancy } from './quest/questFoeHost.js';   // D9: FoeSpawner.PlaceFoeFreely's env, over THIS pool's collider
 import { placeFoeFreely } from '../systems/quest/sceneMount.js';   // D9: PlayerEntity.cs:687 spawns through FoeSpawner like everything else
@@ -223,6 +226,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
   // WATCH-LEAVES: () => the camera's yaw, for the walk-off's one law (popAllowChange: behind the player's view). A host
   // that hands none (null) has its defenders go by the distance term alone - never in a view it cannot read.
   viewYaw = () => null,
+  fx = null,
   // FIELD BUGS 2026-10-16b INDOOR-WATCH (ENHANCED AI 5's interior half, scenes/interiorNav.js): the room's mesh -
   // `{ chf, world, goal }`, the bake's thunk, the routes' world and the off-mesh goal - where the host has one (the mode machine's building);
   // with the Enhanced AI switch on a watchman walks the routes (EnhancedEnemyAI), as a dungeon's foe does. The street's
@@ -1360,7 +1364,12 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
       // of him lands nothing at its reader (exteriorFoes' update, the puppet arm: `recipientIsMe(f, f._pupBlowAt)`)
       // and only draws the swing. AUDIT WATCH1 A2: read off the TARGET (`g.ai.target`), through the one home - the
       // first cut handed `_tgt`, which is the target's FEET, to isPlayerTarget, so the '.' arm was dead code.
-      if (strikeEdge) { g._atkA = bumpAtkCount(g._atkA, false); g._atkB = wireRecipient(g.ai.target); }
+      if (strikeEdge) {
+        g._atkA = bumpAtkCount(g._atkA, false); g._atkB = wireRecipient(g.ai.target);
+        if (isPlayerTarget(g.ai.target)) {
+          onFoeBackstabSwing({ attackerPos: g.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), audio, dist: g.ai._dist });
+        }
+      }
       g._mout = g.mobile.update(dt, {
         moving: g.ai.moving,
         striking: strikeEdge,
@@ -1431,7 +1440,11 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
           // is ShowPlayerDamage.Flash's trigger. An enemy's BLOW
           // flashes the screen; the poison it carries does not.
           const hp0 = playerEntity.health;   // AUDIT TELL L8: what the blow did is what reached health
-          if (dmg > 0) { onPlayerHurt?.(dmg, wpn, { guardLevel: g.entity.level }); flashPlayerDamage(dmg); }   // G2: the host's arrest interception rides this; WERE-FRIGHT: with the striker's level, for a beast's roar
+          if (dmg > 0) {
+            onPlayerHurt?.(dmg, wpn, { guardLevel: g.entity.level });
+            flashPlayerDamage(dmg);
+            onPlayerDamagedFrom({ attackerPos: g.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: dmg, maxHealth: playerEntity.maxHealth });
+          }
           // C2-slice (combat-9): a connected attack that LOST the
           // roll rings the miss sound (ApplyDamageToPlayer's else)
           else audio?.play3d?.(enemyMissSound(wpn), gmid, 1, { maxDistance: 16 });
@@ -1607,6 +1620,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
       return { dist, inView: view ? view(c) : false, losClear: !Number.isFinite(hit) || hit >= dist - 1e-3 };
     };
     let any = false;
+    const feelHits = [];
     // C2-slice (combat-17): the player's 20% attack grunt, once per
     // hit frame (melee-only path). AUDIT DISC19: once per SWING - the
     // host offers one swing to up to three pools, and each rolled its
@@ -1625,17 +1639,22 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
       (g) => backstabChanceOf(playerEntity, isBackFacing(g.ai.yaw, g.ai.feet, eye), g), say,
       (g, pt) => inflictPoison(g.entity, pt, false, { currentMinute: Math.floor(currentMinute()) }))) {   // C2-slice (combat-11)
       any = true;
+      const hitMeta = takePlayerHitMeta(foe.entity);
+      const hitPos = bloodCentre(foe.ai.feet, foe.ai.height);
+      const bi = ENEMY_BASICS[GUARD_MOBILE_TYPE]?.bloodIndex ?? 0;
+      const hDist = Math.hypot(foe.ai.feet[0] - playerFeet[0], foe.ai.feet[2] - playerFeet[2]);
       if (damage > 0) {
         onHitSound?.(foe);
         // WeaponManager.cs:569-573, beside the hit sound (see the note
         // in exteriorFoes: no raycast impact point here, so the body
         // centre stands in - DFU's own no-raycast formula).
-        hitEffects?.showBloodSplash(ENEMY_BASICS[GUARD_MOBILE_TYPE]?.bloodIndex ?? 0,
-          bloodCentre(foe.ai.feet, foe.ai.height), null, bloodHit(damage, foe.entity, { fromPlayer: true, weapon: playerWeapon.strikingWeapon, swing: playerWeapon.machine?.state, forward: lookDir }));   // BLOOD1b: the blow drives the ladder, and only a PLAYER'S warhammer takes the heavy branch
+        hitEffects?.showBloodSplash(bi,
+          hitPos, null, bloodHit(damage, foe.entity, { fromPlayer: true, weapon: playerWeapon.strikingWeapon, swing: playerWeapon.machine?.state, forward: lookDir }));   // BLOOD1b: the blow drives the ladder, and only a PLAYER'S warhammer takes the heavy branch
         // C2-slice (combat-17): the struck watchman cries out 40%
         const pain = enemyPainVoice(foe, damage);
         if (pain && pain.clip >= 0) audio?.play3d?.(pain.clip, [foe.ai.feet[0], foe.ai.feet[1] + 0.9, foe.ai.feet[2]], 1, { maxDistance: 16, pitch: 1 + pain.pitchLift });   // AUDIT 58: EnemySounds.cs:172-175
         damageGuard(foe, damage, playerFeet, lookDir, { weapon: playerWeapon.strikingWeapon });   // TELL1: the blow's weapon weighs it on a wind-up's poise
+        feelHits.push({ foe, damage, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, ineffective: !!hitMeta?.ineffective, kill: !!(foe.dead || (foe.entity?.health ?? 0) <= 0), staggered: !!foe.ai?.staggered, hitPos, bloodIndex: bi, dist: hDist });
       } else {
         // WeaponManager.cs:609-615: a connecting swing that dealt
         // nothing still makes a noise. The exterior hosts played
@@ -1660,8 +1679,33 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
         // does, which is exactly why DFU's :630 sits outside the
         // `damage > 0` fork.
         damageGuard(foe, 0, playerFeet, null);
+        feelHits.push({ foe, damage: 0, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, ineffective: !!hitMeta?.ineffective, kill: false, staggered: false, hitPos, bloodIndex: bi, dist: hDist });
       }
       playerWeaponHitEntity(playerEntity, foe.entity, { mobileType: GUARD_MOBILE_TYPE });   // DISC10-D H1: OnWeaponHitEntity, after DecreaseHealth and HandleAttackFromSource (WeaponManager.cs:627-635) - every connect, the zero-damage one too
+    }
+    if (feelHits.length) {
+      let anyKill = false;
+      for (let i = 0; i < feelHits.length; i++) if (feelHits[i].kill) { anyKill = true; break; }
+      let lastNearbyFoeKilled = false;
+      if (anyKill) {
+        lastNearbyFoeKilled = true;
+        for (const lg of guards) {
+          if (!lg || lg.dead || !lg.entity || (lg.entity.health ?? 0) <= 0) continue;
+          if (!lg.ai?.isHostile && !lg.ai?.target) continue;
+          const dx = lg.ai.feet[0] - playerFeet[0], dz = lg.ai.feet[2] - playerFeet[2];
+          if (dx * dx + dz * dz <= 196) { lastNearbyFoeKilled = false; break; }
+        }
+      }
+      onPlayerMeleeSwing({
+        hits: feelHits,
+        weapon: playerWeapon.strikingWeapon,
+        swingState: playerWeapon.machine?.state,
+        isThirdPerson: mwViewThirdPerson(),
+        lastNearbyFoeKilled,
+        door: fx ? { fx } : null,
+        audio,
+        bloodAtlas: bloodAtlas(),
+      });
     }
     // WeaponManager.cs:419-436: a connecting swing tallies the weapon
     // skill AND CriticalStrike.

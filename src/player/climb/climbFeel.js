@@ -28,6 +28,7 @@
 import { PARKOUR_GRIP_LOW, PARKOUR_HAND_SPAN } from '../parkour.js';
 import { ClimbSounds } from './climbSounds.js'; // the ear's half, framed with the eye's
 import { stepTechniqueFx, techniqueView, resetTechniqueFx } from '../../combat/technique/techniqueFx.js'; // TECH-FX: a technique's camera rides the climb's view step
+import { combatSlowFovDeg, resetCombatFeel } from '../../combat/combatFeel.js';
 
 /** The constants of the feel. Angles in degrees where named _DEG, distances in metres, rates per second. */
 export const FEEL = Object.freeze({
@@ -391,7 +392,7 @@ export function createClimbFeelHost(player, cam, lookFilter, { audio = null, str
       return view;
     },
     fovRad() {
-      return (((this.fx?.fov ?? 0) + techniqueView().fov) * Math.PI) / 180;
+      return (((this.fx?.fov ?? 0) + techniqueView().fov + combatSlowFovDeg()) * Math.PI) / 180;
     }, // TECH-FX: and a technique's kick, every lens, as the climb's
     pitch() {
       return (this.applied?.pitch ?? 0) + (this.tech?.pitch ?? 0);
@@ -400,6 +401,7 @@ export function createClimbFeelHost(player, cam, lookFilter, { audio = null, str
       law.reset();
       sounds?.reset();
       resetTechniqueFx();
+      resetCombatFeel();
       this.fx = null;
       this.applied = null;
       this.tech = null;

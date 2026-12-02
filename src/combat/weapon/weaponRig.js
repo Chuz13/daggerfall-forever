@@ -110,6 +110,7 @@ import { stepTechnique, claimShot, techniqueFlying, TECHNIQUE_ACTION, SIGNATURE_
 import { touchHeld } from '../../ui/touch/touchHeld.js';   // AUDIT TECH-FEEDBACK II F6: the Martial technique's touch button   // TECH1: the technique key - every host's rig steps the one runner
 import '../../systems/martialPowers.js';   // MARTIAL3/4 (bible/05-Combat/Martial-Specialisations.md): what the martial paths and the weapons past 100 DO - registered at import, so every host's rig (exterior.js, world.js, worldModes.js' interiors, dungeonContext.js' dungeons) has them
 import { techniqueHands } from '../technique/techniqueFx.js';   // TECH-FX: a technique's push of the first-person layer
+import { combatSimScale, onPlayerEnvHit } from '../combatFeel.js';
 import { playerHarmedWithin } from '../../systems/harmMark.js';   // RIFLE-STANCE: a foe's harm on the player - the fight a long gun's aim reads
 import { RIFLE_EASE } from '../gun/rifleStance.js';
 import { drawnPiece } from '../../net/appearanceLaw.js';   // APPEARANCES: a held weapon's look
@@ -494,7 +495,9 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
     const fwd = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
     const d = col.raycast(cam.pos, fwd, reach);
     if (!Number.isFinite(d)) return null;
-    return [cam.pos[0] + fwd[0] * d, cam.pos[1] + fwd[1] * d, cam.pos[2] + fwd[2] * d];
+    const hitPos = [cam.pos[0] + fwd[0] * d, cam.pos[1] + fwd[1] * d, cam.pos[2] + fwd[2] * d];
+    onPlayerEnvHit({ hitPos, dir: fwd, weapon: playerWeapon.strikingWeapon, door: technique, audio });
+    return hitPos;
   });
   /** FIELD-GUN8: declared ABOVE the widget, not beside `widgetOn`
    *  below it. `createWeaponWidget` calls `settings()` inside its own
@@ -2081,7 +2084,8 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         fpArm.update(dt);
       }
       if (paralyzed) return [];
-      _lastDt = dt;
+      const simDt = dt * combatSimScale();
+      _lastDt = simDt;
       // MW-D42 (Mac: the bow "damages on click instead of following the
       // bow animation"): THE LOOSE WAITS FOR THE ARM. The machine's
       // 'hit' for a bow is frame 5 of the classic 7-frame release, and
@@ -2099,7 +2103,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
       // arrow should leave before the string does.
       // AUDIT CLIMB-ARC F7: WeaponManager.Update's climbing return (:236-240) skips the hit frame too - a swing begun before
       // the hands took the wall steps on (the picture is lowered with it) but lands nothing and sounds nothing
-      const evs = _climbing ? (playerWeapon.update(dt), []) : playerWeapon.update(dt);
+      const evs = _climbing ? (playerWeapon.update(simDt), []) : playerWeapon.update(simDt);
       if (playerWeapon.machine.isBow && evs.includes('done')) _bowReleaseHidden = true;   // ARROW2: FPSWeapon.cs:529-531
       // AUDIT-THUNDERLOCK F8: THE WEAPON'S OWN VOICE, in the one place
       // all four hosts share. The machine emits `bowSound` for a bow
@@ -2118,8 +2122,8 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
       // instant its hit does. `armShoots` is the condition both share: the arm is the thing on screen (either view)
       // and the machine is a shooter - `ranged`, not `isBow`.
       const armShoots = (fpArm.active() || fpArm.thirdActive()) && !!playerWeapon.machine.ranged;
-      const held = holdShotForArm(evs, dt, armShoots);
-      thunderlockVoice(dt, { armShoots, fired: held.fired });
+      const held = holdShotForArm(evs, simDt, armShoots);
+      thunderlockVoice(simDt, { armShoots, fired: held.fired });
       // WW1: the clone's LateUpdate, after the original's frame advance -
       // the same order DFU's LateUpdate has against FPSWeapon's Update.
       const _torchesOn = handheldOn();
@@ -2187,7 +2191,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         // weapon's clone takes - Unity handed the MonoBehaviour the
         // motor, the look and the weapon manager, and so does this.
         if (shieldOn()) shield.lateUpdate({
-          dt, time: _shieldTime += dt,
+          dt: simDt, time: _shieldTime += simDt,
           // SW1-RECT (audit, 2026-09-19): `c` IS THE CANVAS, not a 2D
           // context - every host passes the element (`drawFpsWeapon`
           // beside this reads `canvas.width` off the same object). So
@@ -2221,7 +2225,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         // MIXED-PAIR: a blade-and-gun pair's gun hand is drawn on the gun's own frame, never its clone - that clone rests
         // out of sight on a still machine (no swing, no whoosh, no thud for a shot) and keeps only its clock
         const gunClone = (hand) => (pair && playerWeapon.gunHand === hand ? { machine: STILL_MACHINE, shown: false } : {});
-        if (widgetOn()) widget.lateUpdate(dt, {
+        if (widgetOn()) widget.lateUpdate(simDt, {
           ...cloneFrame(pair ? playerWeapon.handItem('R') : playerWeapon.weapon, pair ? 'R' : null, cf),
           ...(pair ? {} : { machine: playerWeapon.machine, usingRightHand: playerWeapon.usingRightHand }),
           sheathed: playerWeapon.sheathed, shown: spriteShown(), ...gunClone('R'),
@@ -2230,7 +2234,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         // sight (AUDIT: single-hand play never pays for it) - it slides in from below when the hands become a pair again
         // (the Offset module) and never wakes on a stale swing; and never the sheathe's voice (the right's clone has it:
         // one sheathe, one clip)
-        if (widgetOn() && (pair || !twoHands.offWidget.settledHidden)) twoHands.offWidget.lateUpdate(dt, { ...cloneFrame(playerWeapon.handItem('L'), 'L', cf), sheathed: false, shown: pair && spriteShown(), clockOf: widget, ...gunClone('L') });   // AUDIT: never while it rests hidden; AUDIT 2: on the right clone's clock
+        if (widgetOn() && (pair || !twoHands.offWidget.settledHidden)) twoHands.offWidget.lateUpdate(simDt, { ...cloneFrame(playerWeapon.handItem('L'), 'L', cf), sheathed: false, shown: pair && spriteShown(), clockOf: widget, ...gunClone('L') });   // AUDIT: never while it rests hidden; AUDIT 2: on the right clone's clock
       }
       // MW-D42c (Mac: "in third person, clicking instantly triggers the
       // attack, unlike the changes we made to first person. Ensure
