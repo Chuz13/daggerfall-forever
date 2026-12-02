@@ -11551,5 +11551,8 @@ features.combatBloodLens.note,"Gotas direcionais de sangue inimigo nas bordas da
 features.combatBloodLens.off,Desligado
 features.combatBloodLens.subtle,Sutil
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Brilho de ataque inimigo para aparar
-features.combatParryGlint.note,Realce dourado sutil em inimigos 2D clássicos durante o preparo antes do golpe para facilitar o aparo sem Enhanced AI.
+features.combatParryGlint.title,Indicador de ataque inimigo
+features.combatParryGlint.note,"Mostra a preparação de ataque corpo a corpo inimigo (desligado, contorno dourado ou círculo cinza acima da cabeça) com o mesmo tempo, independente de Enhanced AI."
+features.combatParryGlint.off,Desligado
+features.combatParryGlint.outline,Contorno
+features.combatParryGlint.icon,Ícone acima

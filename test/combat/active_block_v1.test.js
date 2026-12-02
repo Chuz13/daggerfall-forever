@@ -1,4 +1,5 @@
 import '../modsOff.js';
+import fs from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { FEATURES } from '../../src/systems/features.js';
@@ -34,6 +35,10 @@ import {
 import { WEAPONS } from '../../src/characters/weapons.js';
 import { playerStaggerLocked, clearPlayerStagger } from '../../src/systems/blowEffects.js';
 import { executeConsoleLine } from '../../src/systems/consoleCommands.js';
+import { parseNif } from '../../src/formats/morrowind/mwNifFile.js';
+import { buildSkeleton, skeletonSpaceMatrices, injectSkeletonNodes, GRAPH_ROOT } from '../../src/formats/morrowind/mwSkin.js';
+import { offWeaponBoneAddon } from '../../src/combat/twoHands/mirrorRig.js';
+import { applyBlockStance, blockStanceRequest } from '../../src/combat/blockStance.js';
 
 function makeEntity(fatigue = 6400) {
   return {
@@ -289,5 +294,66 @@ test('console commands combat_block, combat_mouse, combat_test parry/shove', () 
     resetActiveBlock();
     setPref('activeBlock', prevBlock);
     setPref('modernMouseCombat', prevMouse);
+  }
+});
+
+test('blockStance IK aligns shield upright & keeps 1P dual-wield / 1H / shield out of center reticle', () => {
+  const nif = parseNif(fs.readFileSync('vendor/weapon-sheathing/Data Files/Animations/xbase_anim/xbase_anim_sh.nif'));
+  const sk = buildSkeleton(nif);
+  const addon = offWeaponBoneAddon(sk, GRAPH_ROOT, skeletonSpaceMatrices, nif);
+  if (addon) injectSkeletonNodes(sk, addon);
+  const eye = sk.byName.get('bip01 head');
+  const m0 = skeletonSpaceMatrices(sk, new Map(), GRAPH_ROOT);
+  const eyePos = m0.get(eye).t;
+  const sR = m0.get(sk.byName.get('bip01 r upperarm')).t;
+  const eR = m0.get(sk.byName.get('bip01 r forearm')).t;
+  const wR = m0.get(sk.byName.get('bip01 r hand')).t;
+  const arm = Math.hypot(eR[0] - sR[0], eR[1] - sR[1], eR[2] - sR[2]) + Math.hypot(wR[0] - eR[0], wR[1] - eR[1], wR[2] - eR[2]);
+
+  // 1. 3P Shield: outer face +Z points forward (+Y), not sky (+Z)
+  {
+    const pose = new Map();
+    applyBlockStance(sk, pose, GRAPH_ROOT, skeletonSpaceMatrices, { view: 'third', guard: 1, hasShield: true });
+    const mats = skeletonSpaceMatrices(sk, pose, GRAPH_ROOT);
+    const sb = mats.get(sk.byName.get('shield bone'));
+    const face = [sb.a[2], sb.a[5], sb.a[8]];
+    assert.ok(face[1] > 0.85, `3P shield face.y (${face[1].toFixed(3)}) must face forward`);
+    assert.ok(Math.abs(face[2]) < 0.25, `3P shield face.z (${face[2].toFixed(3)}) must stand upright`);
+  }
+
+  // 2. 1P Shield: upright forward face & lower-left wrist placement away from crosshair
+  {
+    const pose = new Map();
+    const req = blockStanceRequest(sk, m0, { view: 'first', eyeRef: eye, guard: 1, hasShield: true });
+    applyBlockStance(sk, pose, GRAPH_ROOT, skeletonSpaceMatrices, { view: 'first', eyeRef: eye, guard: 1, hasShield: true });
+    const mats = skeletonSpaceMatrices(sk, pose, GRAPH_ROOT);
+    const sb = mats.get(sk.byName.get('shield bone'));
+    const face = [sb.a[2], sb.a[5], sb.a[8]];
+    assert.ok(face[1] > 0.85, `1P shield face.y (${face[1].toFixed(3)}) must face forward`);
+    assert.ok(Math.abs(face[2]) < 0.25, `1P shield face.z (${face[2].toFixed(3)}) must stand upright`);
+    assert.ok(req.hands.L.at[0] - eyePos[0] < -0.3 * arm, '1P shield wrist sits in lower-left');
+    assert.ok(req.hands.L.at[2] - eyePos[2] < -0.25 * arm, '1P shield wrist sits below eye level');
+  }
+
+  // 3. 1P Dual-Wield: wide wrists, curl=0, crossed diagonal blades
+  {
+    const pose = new Map();
+    const req = blockStanceRequest(sk, m0, { view: 'first', eyeRef: eye, guard: 1, dualWield: true });
+    applyBlockStance(sk, pose, GRAPH_ROOT, skeletonSpaceMatrices, { view: 'first', eyeRef: eye, guard: 1, dualWield: true });
+    const mats = skeletonSpaceMatrices(sk, pose, GRAPH_ROOT);
+    const wbR = mats.get(sk.byName.get('weapon bone'));
+    const wbL = mats.get(sk.byName.get('weapon bone left'));
+    assert.ok(req.hands.R.at[0] - eyePos[0] > 0.25 * arm, '1P dual R wrist wide right');
+    assert.ok(req.hands.L.at[0] - eyePos[0] < -0.25 * arm, '1P dual L wrist wide left');
+    assert.equal(req.hands.R.curl, 0);
+    assert.equal(req.hands.L.curl, 0);
+    assert.ok(wbR.a[1] < -0.5 && wbR.a[7] > 0.5, '1P dual R blade angles up-left');
+    assert.ok(wbL.a[1] > 0.5 && wbL.a[7] > 0.5, '1P dual L blade angles up-right');
+  }
+
+  // 4. 1P 1H: empty left hand tucked low out of camera view
+  {
+    const req = blockStanceRequest(sk, m0, { view: 'first', eyeRef: eye, guard: 1 });
+    assert.ok(req.hands.L.at[2] - eyePos[2] < -0.6 * arm, '1P 1H empty left hand stays tucked low');
   }
 });

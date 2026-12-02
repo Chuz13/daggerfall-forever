@@ -29,7 +29,7 @@ import { drawEventBoard } from '../eventBoard.js';   // EVENTS1: the shared even
 import { drawCrosshairAndModeIcon, crosshairCentreY } from './hudCrosshair.js';   // U38; AUDIT RETRO1 G5: the reticle's row, for the loot panel beside it
 import { playerDamageFlash } from '../damageFlash.js';   // AUDIT 24 (wave 39): ShowPlayerDamage rides the one HUD call
 import { drawCombatHitmarker, drawDirectionalDamage, drawLowHealthVignette } from '../../combat/combatFeel.js';
-import { drawBlockHud } from '../../combat/activeBlock.js';
+import { drawBlockHud, drawParryIcons } from '../../combat/activeBlock.js';
 import { tickApotheosisScreenFlash, getApotheosisFlashState } from '../../systems/apotheosis/apotheosisLive.js';
 import { playerBloodScreen, SCREEN_SPATTER_MIN } from '../bloodScreen.js';   // BLOOD2e: blood on the lens rides the same call
 import { bloodScreenOn } from '../../combat/blood/bloodSwitch.js';   // BLOOD2e: its row
@@ -674,6 +674,7 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
   if (blow && bloodScreenOn() && lastHealthLostPercent() >= SCREEN_SPATTER_MIN) playerBloodScreen.spatter(lastHealthLostPercent(), bloodAtlas());
   playerBloodScreen.tick(dt);
   if (playerBloodScreen.count && renderer.uploadTexture) playerBloodScreen.draw(renderer, canvas, renderer.uploadTexture(BLOOD_ATLAS_ARCHIVE, BLOOD_ATLAS_RECORD, bloodAtlas(), { smooth: true }));
+  drawParryIcons(renderer, canvas, { cursorActive: !hudDrawn || cursorActive, scale: hudScale(canvas.width, canvas.height) });
   // AUDIT 64 F34: the mid-screen label. What SetMidScreenText reads
   // off the live screen (:357-359) is fed every frame; the guard is
   // the LargeHUD SETTING, not whether a bar happens to be drawn.

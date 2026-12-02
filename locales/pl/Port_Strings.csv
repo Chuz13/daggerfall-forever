@@ -11551,5 +11551,8 @@ features.combatBloodLens.note,"Kierunkowe krople krwi wrogów na krawędziach ek
 features.combatBloodLens.off,Wył.
 features.combatBloodLens.subtle,Subtelny
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Błysk zamachu wroga do parowania
-features.combatParryGlint.note,"Subtelna złota poświata na klasycznych wrogach 2D podczas zamachu przed ciosem, ułatwiająca parowanie bez Enhanced AI."
+features.combatParryGlint.title,Wskaźnik ataku wroga
+features.combatParryGlint.note,"Pokazuje zamach wroga przed ciosem (wył., złoty kontur lub szare kółko nad głową) w tym samym oknie czasowym, niezależnie od Enhanced AI."
+features.combatParryGlint.off,Wył.
+features.combatParryGlint.outline,Kontur
+features.combatParryGlint.icon,Ikona nad głową

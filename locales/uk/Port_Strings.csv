@@ -11551,5 +11551,8 @@ features.combatBloodLens.note,"Спрямовані бризки крові во
 features.combatBloodLens.off,Вимк.
 features.combatBloodLens.subtle,Стримано
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Блік замаху ворога для парирування
-features.combatParryGlint.note,Тепле золотисте підсвічування класичних 2D-ворогів під час замаху до кадру удару — допомагає ловити таймінг парирування без Enhanced AI.
+features.combatParryGlint.title,Індикатор замаху ворога
+features.combatParryGlint.note,"Показує замах ворога перед ударом: вимк., золотаве обведення або сіре коло над головою за тими самими таймінгами (не залежить від Enhanced AI)."
+features.combatParryGlint.off,Вимк.
+features.combatParryGlint.outline,Обведення
+features.combatParryGlint.icon,Іконка над головою

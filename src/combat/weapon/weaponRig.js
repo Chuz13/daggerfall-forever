@@ -2016,11 +2016,11 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
             : null,
         );
         fpArm.setBlockPose?.(
-          bv.guard > 0.005 || bv.shove > 0.005
+          bv.shove > 0.005 || bv.recoil > 0.005
             ? {
-                pitch: -0.14 * bv.guard + 0.16 * bv.shove - 0.10 * bv.recoil,
-                back: -0.05 * bv.guard + 0.10 * bv.shove - 0.05 * bv.recoil,
-                down: -0.04 * bv.guard + 0.04 * bv.recoil,
+                pitch: -0.06 * bv.shove + 0.09 * bv.recoil,
+                back: -0.07 * bv.shove + 0.06 * bv.recoil,
+                down: 0.03 * bv.recoil,
               }
             : null,
         );

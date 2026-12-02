@@ -201,7 +201,7 @@ import {
   combatHitstopTier,
   combatBloodLensTier,
 } from '../combat/combatFeel.js';
-import { activeBlockOn, combatParryGlintOn, blockProfileFor, triggerActiveBlockDemo } from '../combat/activeBlock.js';
+import { activeBlockOn, combatParryGlintMode, blockProfileFor, triggerActiveBlockDemo } from '../combat/activeBlock.js';
 import { modernMouseCombatOn } from '../ui/input.js';
 import { bloodAtlas } from '../combat/blood/bloodArt.js';
 import {
@@ -5692,18 +5692,22 @@ function handleCombatBloodLensCommand(args) {
 
 function handleCombatParryGlintCommand(args) {
   const sub = String(args?.[0] ?? 'status').toLowerCase();
-  if (sub === 'on' || sub === 'true' || sub === '1') {
-    setPref('combatParryGlint', true);
-    return 'combatParryGlint -> on';
-  }
   if (sub === 'off' || sub === 'false' || sub === '0') {
-    setPref('combatParryGlint', false);
+    setPref('combatParryGlint', 'off');
     return 'combatParryGlint -> off';
   }
-  if (sub === 'status' || !args?.length) {
-    return `combatParryGlint=${combatParryGlintOn()} activeBlock=${activeBlockOn()}`;
+  if (sub === 'outline' || sub === 'on' || sub === 'true' || sub === '1') {
+    setPref('combatParryGlint', 'outline');
+    return 'combatParryGlint -> outline';
   }
-  return 'Usage: combat_parry_glint [on|off|status]';
+  if (sub === 'icon') {
+    setPref('combatParryGlint', 'icon');
+    return 'combatParryGlint -> icon';
+  }
+  if (sub === 'status' || !args?.length) {
+    return `combatParryGlint=${combatParryGlintMode()} activeBlock=${activeBlockOn()}`;
+  }
+  return 'Usage: combat_parry_glint [off|outline|icon|status]';
 }
 
 function handleCombatPresetCommand(args) {
@@ -5713,27 +5717,27 @@ function handleCombatPresetCommand(args) {
     setPref('combatHitstop', 'full');
     setPref('activeBlock', true);
     setPref('combatBloodLens', 'vermintide');
-    setPref('combatParryGlint', true);
-    return 'combat_preset -> vermintide (feel=modern hitstop=full block=true bloodLens=vermintide parryGlint=true)';
+    setPref('combatParryGlint', 'outline');
+    return 'combat_preset -> vermintide (feel=modern hitstop=full block=true bloodLens=vermintide parryGlint=outline)';
   }
   if (sub === 'subtle') {
     setPref('combatFeel', 'subtle');
     setPref('combatHitstop', 'hitstop');
     setPref('activeBlock', true);
     setPref('combatBloodLens', 'subtle');
-    setPref('combatParryGlint', true);
-    return 'combat_preset -> subtle (feel=subtle hitstop=hitstop block=true bloodLens=subtle parryGlint=true)';
+    setPref('combatParryGlint', 'icon');
+    return 'combat_preset -> subtle (feel=subtle hitstop=hitstop block=true bloodLens=subtle parryGlint=icon)';
   }
   if (sub === 'classic') {
     setPref('combatFeel', 'off');
     setPref('combatHitstop', 'off');
     setPref('activeBlock', false);
     setPref('combatBloodLens', 'off');
-    setPref('combatParryGlint', false);
-    return 'combat_preset -> classic (feel=off hitstop=off block=false bloodLens=off parryGlint=false)';
+    setPref('combatParryGlint', 'off');
+    return 'combat_preset -> classic (feel=off hitstop=off block=false bloodLens=off parryGlint=off)';
   }
   if (sub === 'status' || !args?.length) {
-    return `preset status: feel=${combatFeelTier()} hitstop=${combatHitstopTier()} block=${activeBlockOn()} bloodLens=${combatBloodLensTier()} parryGlint=${combatParryGlintOn()} modernMouse=${modernMouseCombatOn()}`;
+    return `preset status: feel=${combatFeelTier()} hitstop=${combatHitstopTier()} block=${activeBlockOn()} bloodLens=${combatBloodLensTier()} parryGlint=${combatParryGlintMode()} modernMouse=${modernMouseCombatOn()}`;
   }
   return 'Usage: combat_preset [vermintide|subtle|classic|status]';
 }
@@ -5741,7 +5745,7 @@ function handleCombatPresetCommand(args) {
 function handleCombatTestCommand(args) {
   const kind = String(args?.[0] ?? 'hit').toLowerCase();
   const sc = getDebugSceneContext();
-  if (kind === 'parry' || kind === 'block' || kind === 'guardbreak' || kind === 'shove') {
+  if (kind === 'parry' || kind === 'block' || kind === 'guardbreak' || kind === 'shove' || kind === 'parry_icon') {
     const yaw = sc?.getPlayerYaw?.() ?? 0;
     const pos = sc?.getPlayerPos?.() ?? [0, 1.7, 0];
     const hitPos = [pos[0] + Math.sin(yaw) * 1.4, pos[1] + 0.9, pos[2] + Math.cos(yaw) * 1.4];
@@ -5771,7 +5775,7 @@ function handleCombatTestCommand(args) {
   });
   return (
     res ??
-    'Usage: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|block|guardbreak|shove|reset>'
+    'Usage: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|parry_icon|block|guardbreak|shove|reset>'
   );
 }
 
@@ -5807,8 +5811,8 @@ registerCommand(
 );
 registerCommand(
   'combat_parry_glint',
-  'Toggle or inspect Enemy attack parry glint: combat_parry_glint [on|off|status]',
-  'combat_parry_glint [on|off|status]',
+  'Set or inspect Enemy attack indicator: combat_parry_glint [off|outline|icon|status]',
+  'combat_parry_glint [off|outline|icon|status]',
   handleCombatParryGlintCommand,
 );
 registerCommand(
@@ -5819,8 +5823,8 @@ registerCommand(
 );
 registerCommand(
   'combat_test',
-  'Trigger a live Combat Feel demo: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|block|guardbreak|shove|reset>',
-  'combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|block|guardbreak|shove|reset>',
+  'Trigger a live Combat Feel demo: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|parry_icon|block|guardbreak|shove|reset>',
+  'combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|parry_icon|block|guardbreak|shove|reset>',
   handleCombatTestCommand,
 );
 

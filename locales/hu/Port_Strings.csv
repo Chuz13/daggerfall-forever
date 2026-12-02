@@ -11551,5 +11551,8 @@ features.combatBloodLens.note,"Directional enemy blood droplets on the screen ed
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Enemy attack parry glint
-features.combatParryGlint.note,Subtle warm-gold highlight on classic 2D enemies during their melee wind-up before the hit frame so timed parries are readable without Enhanced AI.
+features.combatParryGlint.title,Ellenfél támadásjelző
+features.combatParryGlint.note,"Jelzi az ellenséges közelharci csapás előkészítését (ki, arany körvonal vagy szürke kör a fej felett) ugyanazzal az időzítéssel, az Enhanced AI-tól függetlenül."
+features.combatParryGlint.off,Ki
+features.combatParryGlint.outline,Körvonal
+features.combatParryGlint.icon,Ikon a fej felett

@@ -19,9 +19,13 @@ import {
   resolveIncomingBlock,
   isRiposteReady,
   classicAttackGlint,
+  combatParryGlintMode,
   combatParryGlintOn,
+  resolveFoeTelegraphGlint,
+  drawParryIcons,
   resetActiveBlock,
 } from '../../src/combat/activeBlock.js';
+import { lookAt, perspective, mirrorProjectionX } from '../../src/world/mat4.js';
 import { executeConsoleLine } from '../../src/systems/consoleCommands.js';
 
 test('Stage 4 setting feat:combat-blood-lens contract', () => {
@@ -106,14 +110,17 @@ test('Parry arms Riposte window -> next hit consumes it & triggers parryBurst', 
   }
 });
 
-test('Killstreak momentum, classicAttackGlint, and low-HP crimson vignette', () => {
+test('Killstreak momentum, 3-tier enemy attack indicator, and low-HP crimson vignette', () => {
   const prevBlock = getPref('activeBlock');
   const prevFeel = getPref('combatFeel');
   const prevLens = getPref('combatBloodLens');
+  const prevGlint = getPref('combatParryGlint');
   setPref('activeBlock', true);
   setPref('combatFeel', 'modern');
   setPref('combatBloodLens', 'vermintide');
+  setPref('combatParryGlint', 'outline');
   resetCombatFeel();
+  resetActiveBlock();
   try {
     onPlayerMeleeSwing({ hits: [{ damage: 25, kill: true, dist: 1.5, hitPos: [0, 1, 1] }] });
     onPlayerMeleeSwing({ hits: [{ damage: 25, kill: true, dist: 1.5, hitPos: [0, 1, 1] }] });
@@ -124,14 +131,44 @@ test('Killstreak momentum, classicAttackGlint, and low-HP crimson vignette', () 
 
     const attackingFoe = { dead: false, mobile: { state: 'attack', _struck: false } };
     const struckFoe = { dead: false, mobile: { state: 'attack', _struck: true } };
+    const aiGlint = [1, 0.8, 0.3, 0.7];
+    const lastStand = [1, 0.25, 0.1, 0.6];
+
     assert.ok(classicAttackGlint(attackingFoe), 'glints mid-swing before strike frame');
     assert.equal(classicAttackGlint(struckFoe), null, 'no glint after strike frame');
+
+    // Legacy boolean compatibility & independence from activeBlock
     setPref('combatParryGlint', false);
+    assert.equal(combatParryGlintMode(), 'off');
     assert.equal(combatParryGlintOn(), false);
     assert.equal(classicAttackGlint(attackingFoe), null, 'no glint when combatParryGlint off');
+    assert.equal(resolveFoeTelegraphGlint(attackingFoe, aiGlint, null, false, [0, 0, 4], 1.8), null, 'off suppresses Enhanced AI attack outline');
+    assert.deepEqual(resolveFoeTelegraphGlint(attackingFoe, aiGlint, lastStand, false, [0, 0, 4], 1.8), lastStand, 'off preserves lastStand rim');
+
     setPref('combatParryGlint', true);
+    assert.equal(combatParryGlintMode(), 'outline');
     setPref('activeBlock', false);
-    assert.equal(classicAttackGlint(attackingFoe), null, 'no glint when activeBlock off');
+    assert.ok(classicAttackGlint(attackingFoe), 'telegraph works independently of activeBlock');
+
+    // Icon mode: suppresses yellow body outline & draws overhead grey circle on same timing
+    setPref('combatParryGlint', 'icon');
+    assert.equal(combatParryGlintMode(), 'icon');
+    assert.equal(resolveFoeTelegraphGlint(attackingFoe, aiGlint, null, false, [0, 0, 4], 1.8), null, 'icon suppresses Enhanced AI attack outline');
+    assert.equal(resolveFoeTelegraphGlint(attackingFoe, null, null, false, [0, 0, 4], 1.8), null, 'icon suppresses classic attack outline');
+
+    const iconQuads = [];
+    const mockIconRenderer = {
+      _proj: mirrorProjectionX(perspective(Math.PI / 3, 16 / 9, 0.1, 100)),
+      _view: lookAt([0, 1.7, 0], [0, 1.7, 1], [0, 1, 0]),
+      uploadTexture: (_a, _b, data) => ({ data }),
+      drawScreenQuad: (tex, r, _uv, c) => iconQuads.push({ tex, r: { ...r }, c: [...c] }),
+    };
+    drawParryIcons(mockIconRenderer, { width: 1280, height: 720 }, { cursorActive: false });
+    assert.equal(iconQuads.length, 2, 'icon mode draws overhead circle for both Enhanced AI and classic windups');
+    // Queue is cleared every frame
+    iconQuads.length = 0;
+    drawParryIcons(mockIconRenderer, { width: 1280, height: 720 }, { cursorActive: false });
+    assert.equal(iconQuads.length, 0, 'icon queue clears after draw');
 
     const quads = [];
     const mockRenderer = { drawScreenQuad: (_t, r, _uv, c) => quads.push({ r: { ...r }, c: [...c] }) };
@@ -139,10 +176,12 @@ test('Killstreak momentum, classicAttackGlint, and low-HP crimson vignette', () 
     assert.equal(drawLowHealthVignette(mockRenderer, { width: 1280, height: 720 }, { vitals: { health: 15, maxHealth: 100 } }), 4);
     assert.equal(quads.length, 4, 'low HP draws 4 outer-edge strips');
   } finally {
+    resetActiveBlock();
     resetCombatFeel();
     setPref('activeBlock', prevBlock);
     setPref('combatFeel', prevFeel);
     setPref('combatBloodLens', prevLens);
+    setPref('combatParryGlint', prevGlint);
   }
 });
 
@@ -156,20 +195,26 @@ test('Stage 4 console commands: combat_blood_lens, combat_preset, combat_test de
     assert.equal(combatBloodLensTier(), 'subtle');
 
     assert.match(executeConsoleLine('combat_parry_glint off'), /combatParryGlint -> off/);
-    assert.equal(getPref('combatParryGlint'), false);
-    assert.match(executeConsoleLine('combat_parry_glint on'), /combatParryGlint -> on/);
-    assert.equal(getPref('combatParryGlint'), true);
+    assert.equal(getPref('combatParryGlint'), 'off');
+    assert.match(executeConsoleLine('combat_parry_glint icon'), /combatParryGlint -> icon/);
+    assert.equal(getPref('combatParryGlint'), 'icon');
+    assert.match(executeConsoleLine('combat_parry_glint on'), /combatParryGlint -> outline/);
+    assert.equal(getPref('combatParryGlint'), 'outline');
 
     assert.match(executeConsoleLine('combat_preset classic'), /classic/);
     assert.equal(getPref('combatFeel'), 'off');
     assert.equal(getPref('activeBlock'), false);
     assert.equal(getPref('combatBloodLens'), 'off');
+    assert.equal(getPref('combatParryGlint'), 'off');
 
     assert.match(executeConsoleLine('combat_preset vermintide'), /vermintide/);
     assert.equal(getPref('combatFeel'), 'modern');
     assert.equal(getPref('combatHitstop'), 'full');
     assert.equal(getPref('activeBlock'), true);
     assert.equal(getPref('combatBloodLens'), 'vermintide');
+    assert.equal(getPref('combatParryGlint'), 'outline');
+
+    assert.match(executeConsoleLine('combat_test parry_icon'), /parry_icon/);
 
     assert.match(executeConsoleLine('combat_test riposte'), /Riposte/);
     assert.match(executeConsoleLine('combat_test killstreak'), /killstreak/);

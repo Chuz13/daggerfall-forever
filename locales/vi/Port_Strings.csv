@@ -11551,5 +11551,8 @@ features.combatBloodLens.note,"Directional enemy blood droplets on the screen ed
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Enemy attack parry glint
-features.combatParryGlint.note,Subtle warm-gold highlight on classic 2D enemies during their melee wind-up before the hit frame so timed parries are readable without Enhanced AI.
+features.combatParryGlint.title,Enemy attack indicator
+features.combatParryGlint.note,"Shows enemy melee attack wind-ups (off, warm-gold outline, or a subtle grey circle above the enemy's head) using the same attack timing, independent of Enhanced AI."
+features.combatParryGlint.off,Off
+features.combatParryGlint.outline,Outline
+features.combatParryGlint.icon,Overhead icon

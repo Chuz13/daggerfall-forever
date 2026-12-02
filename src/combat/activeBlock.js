@@ -14,11 +14,19 @@ import { t } from '../systems/textManager.js';
 import { triggerHitstop, triggerSlowMo } from './combatFeel.js';
 import { maxFatigue } from '../systems/statMods.js';
 import { crosshairCentreY } from '../ui/hud/hudCrosshair.js';
+import { multiply } from '../world/mat4.js';
+import { projectToScreen } from '../player/tapRay.js';
 
 registerModernMouseReader(() => getPref('modernMouseCombat') === true);
 
 export const activeBlockOn = () => getPref('activeBlock') !== false;
-export const combatParryGlintOn = () => getPref('combatParryGlint') !== false;
+export function combatParryGlintMode() {
+  const v = getPref('combatParryGlint');
+  if (v === false || v === 'off') return 'off';
+  if (v === 'icon') return 'icon';
+  return 'outline';
+}
+export const combatParryGlintOn = () => combatParryGlintMode() !== 'off';
 
 const PARRY_CLIP_FIRST = 428; // SOUND.Parry1 .. SOUND.Parry9 (428..436)
 const SHOVE_COOLDOWN_S = 0.65;
@@ -279,10 +287,137 @@ const _classicGlint = [1.0, 0.80, 0.34, 0];
 
 /** Subtle warm parry-timing flash on classic 2D foes mid-swing when Enhanced AI windup glints aren't active. */
 export function classicAttackGlint(foe, reduced = false) {
-  if (!activeBlockOn() || !combatParryGlintOn() || !foe || foe.dead) return null;
+  if (combatParryGlintMode() === 'off' || !foe || foe.dead) return null;
   if (foe.mobile?.state !== 'attack' || foe.mobile?._struck !== false) return null;
   _classicGlint[3] = reduced ? 0.32 : 0.58;
   return _classicGlint;
+}
+
+const MAX_PARRY_ICONS = 32;
+const _parryIcons = Array.from({ length: MAX_PARRY_ICONS }, () => ({ x: 0, y: 0, z: 0, at: 0 }));
+let _parryIconCount = 0;
+const _demoParryIcon = { x: 0, y: 0, z: 0, until: 0 };
+const _iconPv = new Float32Array(16);
+const _iconPt = [0, 0, 0];
+const _iconRect = { x: 0, y: 0, w: 0, h: 0 };
+const _iconTint = [1, 1, 1, 0.94];
+const _iconFallbackCol = [0.75, 0.77, 0.80, 0.92];
+let _parryCircleTexData = /** @type {{ width: number, height: number, colors: Uint32Array } | null} */ (null);
+
+function nowMs() {
+  return typeof performance !== 'undefined' && performance?.now ? performance.now() : Date.now();
+}
+
+function parryCircleData() {
+  if (_parryCircleTexData) return _parryCircleTexData;
+  const size = 32;
+  const colors = new Uint32Array(size * size);
+  const u8 = new Uint8Array(colors.buffer);
+  const c = (size - 1) * 0.5;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const d = Math.hypot(x - c, y - c);
+      let r = 192;
+      let g = 196;
+      let b = 202;
+      let a = 0;
+      if (d <= 10.2) {
+        a = 232;
+      } else if (d <= 13.4) {
+        // Subtle dark charcoal outer rim for crisp contrast against sky or stone
+        r = 34; g = 36; b = 40;
+        const edge = d <= 12.2 ? 1 : Math.max(0, 1 - (d - 12.2) / 1.2);
+        a = Math.round(224 * edge);
+      }
+      const idx = (y * size + x) * 4;
+      u8[idx] = r;
+      u8[idx + 1] = g;
+      u8[idx + 2] = b;
+      u8[idx + 3] = a;
+    }
+  }
+  _parryCircleTexData = { width: size, height: size, colors };
+  return _parryCircleTexData;
+}
+
+/** Queue a world-space point for the overhead grey circle telegraph icon (drawn on HUD pass). */
+export function queueParryIcon(x, y, z) {
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) return;
+  if (_parryIconCount >= MAX_PARRY_ICONS) return;
+  const slot = _parryIcons[_parryIconCount++];
+  slot.x = x;
+  slot.y = y;
+  slot.z = z;
+  slot.at = nowMs();
+}
+
+/**
+ * Uniform enemy attack telegraph resolver across Enhanced AI & classic 2D enemies.
+ * Respects `combatParryGlintMode()` ('off' | 'outline' | 'icon') independently of Enhanced AI.
+ * Preserves Revenant Phase 2 `lastStand` rim glint even when attack telegraphs are off/icon.
+ */
+export function resolveFoeTelegraphGlint(foe, aiGlint, lastStand, reduced, worldOrigin, spriteHeight) {
+  const mode = combatParryGlintMode();
+  if (mode === 'off') return lastStand ?? null;
+  const atk = aiGlint ?? classicAttackGlint(foe, reduced);
+  if (mode === 'outline') return aiGlint ?? lastStand ?? atk;
+  // mode === 'icon': show overhead grey circle on the exact same attack timing, suppress attack outline
+  if (atk && worldOrigin && worldOrigin.length >= 3) {
+    const h = Number.isFinite(spriteHeight) && spriteHeight > 0.15 ? spriteHeight : 1.7;
+    queueParryIcon(worldOrigin[0], worldOrigin[1] + h + 0.22, worldOrigin[2]);
+  }
+  return lastStand ?? null;
+}
+
+/** Draw queued overhead grey circle telegraph icons in screen space. */
+export function drawParryIcons(renderer, canvas, { cursorActive = false, scale = 1 } = {}) {
+  const count = _parryIconCount;
+  _parryIconCount = 0;
+  const tNow = nowMs();
+  const demoActive = _demoParryIcon.until > tNow;
+  if (cursorActive || !renderer?.drawScreenQuad || !canvas) return;
+  if (count === 0 && !demoActive) return;
+  const proj = renderer._proj;
+  const view = renderer._view;
+  if (!proj || !view) return;
+
+  const w = Number(canvas.width) || 320;
+  const h = Number(canvas.height) || 200;
+  const rect = renderer.worldViewportRect ?? null;
+  const s = Math.max(0.75, Number(scale) || 1);
+  multiply(proj, view, _iconPv);
+
+  const tex = renderer.uploadTexture
+    ? renderer.uploadTexture('combat', 'parry-circle', parryCircleData(), { smooth: true })
+    : null;
+  const col = tex ? _iconTint : _iconFallbackCol;
+
+  for (let i = 0; i < count; i++) {
+    const p = _parryIcons[i];
+    if (tNow - p.at > 200) continue;
+    _iconPt[0] = p.x; _iconPt[1] = p.y; _iconPt[2] = p.z;
+    const at = projectToScreen(_iconPt, w, h, proj, view, rect, false, _iconPv);
+    if (!at.front || at.depth > 28 || at.x < -32 || at.x > w + 32 || at.y < -32 || at.y > h + 32) continue;
+    const diam = Math.round(Math.max(10, Math.min(26, (72 / Math.max(1.5, at.depth)) * s)));
+    _iconRect.x = Math.round(at.x - diam * 0.5);
+    _iconRect.y = Math.round(at.y - diam * 0.5);
+    _iconRect.w = diam;
+    _iconRect.h = diam;
+    renderer.drawScreenQuad(tex, _iconRect, undefined, col, _pipBlend);
+  }
+
+  if (demoActive) {
+    _iconPt[0] = _demoParryIcon.x; _iconPt[1] = _demoParryIcon.y; _iconPt[2] = _demoParryIcon.z;
+    const at = projectToScreen(_iconPt, w, h, proj, view, rect, false, _iconPv);
+    if (at.front && at.depth <= 28) {
+      const diam = Math.round(Math.max(12, Math.min(28, (72 / Math.max(1.5, at.depth)) * s)));
+      _iconRect.x = Math.round(at.x - diam * 0.5);
+      _iconRect.y = Math.round(at.y - diam * 0.5);
+      _iconRect.w = diam;
+      _iconRect.h = diam;
+      renderer.drawScreenQuad(tex, _iconRect, undefined, col, _pipBlend);
+    }
+  }
 }
 
 export function blockVisualState() {
@@ -596,6 +731,17 @@ export function triggerActiveBlockDemo(kind = 'parry', {
     kickFx({ pitch: -0.45, roll: 0.35 }, { y: -0.01 }, 1);
     return `shove:${res.hitCount}`;
   }
+  if (k === 'parry_icon') {
+    const px = playerPos?.[0] ?? 0;
+    const py = playerPos?.[1] ?? 1.7;
+    const pz = playerPos?.[2] ?? 0;
+    const dist = 3.0;
+    _demoParryIcon.x = px + Math.sin(playerYaw) * dist;
+    _demoParryIcon.y = py + 0.35;
+    _demoParryIcon.z = pz + Math.cos(playerYaw) * dist;
+    _demoParryIcon.until = nowMs() + 2500;
+    return 'parry_icon';
+  }
   return 'unknown';
 }
 
@@ -614,4 +760,6 @@ export function resetActiveBlock() {
   _state.prevAttackHeld = false;
   _state.shieldEquipped = false;
   _state.profile = BLOCK_PROFILES.oneHanded;
+  _parryIconCount = 0;
+  _demoParryIcon.until = 0;
 }

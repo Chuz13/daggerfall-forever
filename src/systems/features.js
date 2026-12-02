@@ -1024,15 +1024,21 @@ export const FEATURES = Object.freeze([
   Object.freeze({
     id: 'combat-parry-glint',
     group: 'combat',
-    get title() { return t('features.combatParryGlint.title', 'Enemy attack parry glint'); },
-    get note() { return t('features.combatParryGlint.note', 'Subtle warm-gold highlight on classic 2D enemies during their melee wind-up before the hit frame so timed parries are readable without Enhanced AI.'); },
+    get title() { return t('features.combatParryGlint.title', 'Enemy attack indicator'); },
+    get note() { return t('features.combatParryGlint.note', "Shows enemy melee attack wind-ups (off, warm-gold outline, or a subtle grey circle above the enemy's head) using the same attack timing, independent of Enhanced AI."); },
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced', 'classic']),
     control: Object.freeze({
       store: 'prefs',
       key: 'combatParryGlint',
-      initial: true,
+      initial: 'outline',
+      classic: 'off',
       online: 'player',
+      tiers: Object.freeze([
+        tier('off', () => t('features.combatParryGlint.off', 'Off')),
+        tier('outline', () => t('features.combatParryGlint.outline', 'Outline')),
+        tier('icon', () => t('features.combatParryGlint.icon', 'Overhead icon')),
+      ]),
     }),
   }),
   Object.freeze({
