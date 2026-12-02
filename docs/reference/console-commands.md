@@ -25,7 +25,7 @@ This is the complete reference for all console commands currently implemented in
 | `finish_errand` | Exact `id` or case-insensitive **substring match** on revenant name. |
 | `apo cult <key\|unlock\|clear\|consecrate\|upgrade\|branch> [site]` | Exact `siteKey`, keywords (`daedra`/`hatch`/`sanctuary`/`temple`), or case-insensitive **substring match** on `siteKey` (current city first, then all sites). |
 | `apo pantheon log [filter] [search...]` | Case-insensitive **substring match** across chronicle text, deity name, and region name. |
-| **Exact-only (no partial matching)** | `spawnfoe`/`spawn` (exact ID/name or short aliases `skeleton`, `bear`, `bat`, `tiger`, `scorpion`, `guard`), `testtrait <trait>`, `difficulty`/`lethality`/`risk`, `apo pantheon`/`apo war` `<godId>` (16 exact `snake_case` IDs), `living spawn skirmish <EVT_ID>`, `living spawn plea <TYPE\|alias>`, `perk unlock <id>`, `addspell <key>`, `crisis start\|stop`, `living roll <Skill>`. |
+| **Exact-only (no partial matching)** | `spawnfoe`/`spawn` (exact ID/name or short aliases `skeleton`, `bear`, `bat`, `tiger`, `scorpion`, `guard`), `testtrait <trait>`, `difficulty`/`lethality`/`risk`, `apo pantheon`/`apo war`/`apo hunt`/`apo crisis` `<godId>` (16 exact `snake_case` IDs), `living spawn skirmish <EVT_ID>`, `living spawn plea <TYPE\|alias>`, `perk unlock <id>`, `addspell <key>`, `crisis start\|stop`, `living roll <Skill>`. |
 
 ---
 
@@ -196,6 +196,9 @@ This is the complete reference for all console commands currently implemented in
 | `cult` | - | `apo cult <status \| list [reg] \| tp <dest> \| found [mapId] \| key\|unlock\|clear\|consecrate\|upgrade\|branch [site] [opt] \| edict [reg] [prosperity\|crusade\|arcane\|shadow\|clear\|none]>` | Manages Cult Sanctuaries and Regional Edicts (free; `[site]` supports `daedra`/`hatch`/`sanctuary`/`temple` or substring match on `siteKey`). |
 | `siege` | - | `apo siege <status \| start [siteKey\|-] [godId] \| defend\|win\|lose\|fail [siteKey]>` | Starts, deploys, or resolves Temple/Sanctuary sieges. |
 | `war` | - | `apo war <status \| start\|here [godA] [godB] \| skirmish [divine\|mundane] [ask\|reset] \| support [godId] [warId] \| truce [all\|warId] \| clear \| stance <sideA\|sideB\|peace\|watch\|reset> \| pacify [triumph\|success\|partial\|fail\|critfail] \| cooldown [clear]>` | Manages Inter-Deity Wars and Wilderness War Skirmishes. |
+| `hunt` | - | `apo hunt [status \| spawn [godId] \| cooldown clear]` | Inspects Hostile Champion Hunt eligibility/cooldown/tallies, spawns a Hostile Champion Hunt (`[godId]` optional), or clears hunt cooldown. |
+| `judge` | - | `apo judge` | Opens the 3-choice Captured Champion Judgment prompt for the nearest defeated/yielding Hostile Champion. |
+| `crisis` | - | `apo crisis [status \| seed <35\|36\|55\|56\|71> \| day [N] \| trial [1\|2\|3\|coalition\|aedra\|daedra\|<godId>] \| slay \| slayall \| abort \| win \| supreme \| forge [weapon] \| clear]` | Inspects or drives Phase 4.4 Endgame Crisis: seeds dominated region counts, simulates Pantheon days (`1..30`), launches Avatar Trials (`1..3`, scope, or specific deity), slays one/all active Avatars, aborts a trial, records a trial win, grants Pax Amaranth, forges/reforges the Sovereign Weapon, or resets endgame state. |
 | `reset` | - | `apo reset` | Resets Apotheosis back to mortal aspirant. |
 
 ---

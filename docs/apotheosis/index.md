@@ -1,6 +1,6 @@
 # Apotheosis: Path of CHIM
 
-**Apotheosis: Path of CHIM** is Daggerfall Forever's end-game ascension and divine geopolitics expansion. It guides a character from a legendary mortal aspirant through a mythic trial at **Direnni Tower** into true **Ascended Godhood** - complete with a Faith economy, **Scroll of Aurbis** reality-bending decrees, **4 Divine Portfolios**, a **16-deity Pantheon 4X** across all **71 regions of Tamriel**, subterranean **Cult Sanctuaries**, **Roadside Shrines**, **Temple Sieges**, and **Religious Wars**.
+**Apotheosis: Path of CHIM** is Daggerfall Forever's end-game ascension and divine geopolitics expansion. It guides a character from a legendary mortal aspirant through a mythic trial at **Direnni Tower** into true **Ascended Godhood** - complete with a Faith economy, **Scroll of Aurbis** reality-bending decrees, **4 Divine Portfolios**, a **16-deity Pantheon 4X** across all **71 regions of Tamriel**, subterranean **Cult Sanctuaries**, **Roadside Shrines**, **Temple Sieges**, **Religious Wars**, **Hostile Champion Hunts & Judgment**, a **Travel Map Divine Influence overlay (`G`)**, a **3-tier Endgame 4X Crisis & Avatar Trials**, and **Pax Amaranth** (Supreme Godhead).
 
 ---
 
@@ -127,5 +127,5 @@ Upon ascending to Godhood:
 
 ## Next Guides in This Section
 
-* **[Faith, Portfolios & Scroll of Aurbis](/apotheosis/faith-and-aurbis)** - Faith economy, Mythic Decay, all 4 Portfolios, Divine Champions, and every Scroll of Aurbis decree.
-* **[Pantheon 4X, Cults, Shrines & Wars](/apotheosis/pantheon-cult-wars)** - 16 Pantheon deities, 71-region geopolitics, Underground Sanctuaries, Regional Edicts, Roadside Shrines, Sieges, Religious Wars, and Apotheosis settings.
+* **[Faith, Portfolios & Scroll of Aurbis](/apotheosis/faith-and-aurbis)** - Faith economy, Mythic Decay, all 4 Portfolios, Divine Champions, every Scroll of Aurbis decree, **Pax Amaranth**, the 6 Global Supreme Words, and the **Sovereign Godly Weapon**.
+* **[Pantheon 4X, Cults, Shrines & Wars](/apotheosis/pantheon-cult-wars)** - 16 Pantheon deities, 71-region geopolitics, Underground Sanctuaries, Regional Edicts, Roadside Shrines, Sieges, Religious Wars, **Champion Hunts & Judgment**, the **Travel Map `G` overlay**, **Endgame 4X Crisis**, **Avatar Trials**, and Apotheosis settings.

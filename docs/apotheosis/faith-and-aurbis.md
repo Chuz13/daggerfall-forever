@@ -105,3 +105,24 @@ The **Scroll of Aurbis** lets Ascended Gods invoke game systems through Faith in
 | **Lich Decrees** | `necro_*` & `give_elixir` / `give_reagents` | `0` .. `250` | `necro_spells` (`250`), `give_elixir`/`reagents` (`250`), `necro_disguise` (`80`), `necro_spawn` (`150` or `250` Lich), `necro_corpse` (`60`), `status`/`menu`/`lose_control` (`0`). |
 | **Law & Info** | `bounty` / `legalrep` | `0` / `30+` / `50–60` | `get` (`0`), `bounty clear` (`max(30, ceil(bounty/20))`, halved min `15` under Shadow Tithe), `bounty set` (`60`), `legalrep set/clear` (`50`). |
 | **Free Info** | `apo status`, `help`, `date`, `spawnlist`, `retinue` | `0` | Free inspection & divination decrees. |
+
+---
+
+## Pax Amaranth (Supreme Godhead)
+
+Conquering all **`3 / 3` Avatar Trials** at the Threshold of Amaranth (`71 / 71` dominated regions) triggers a golden-white ascension flash and Arena fanfare, releases all forced Pantheon wars, and crowns you **Supreme God of Tamriel**:
+
+* **Infinite Faith & No Decay:** All Faith costs drop to **`0`** across the Scroll of Aurbis, Champion summons, Diplomatic actions, Regional Edicts, and Divine Missions, and **Mythic Decay** is permanently disabled.
+* **Omnipotent Mantle:** All **4 Divine Portfolios** (`War`, `Magic`, `Shadows`, `Order`) and all **4 Champion Auras** are active simultaneously (all Portfolio cards display `Active`, with Portfolio switching disabled).
+* **Universal Free Temple Services:** All Temple healing, cures, curse lifting, spell buying, spell making, and skill training across Tamriel cost **`0` gold** (applies strictly inside actual Temples).
+* **Supreme Radiance & Mortal Mask:** Weak enemies (`< Level 20`) flee from your divine presence both outdoors and inside dungeons. You can toggle this aura anytime via **Mortal Mask** (`hideRadiance`) in **Pause → Apotheosis**.
+* **6 Global Supreme Words (Scroll of Aurbis, all `71` regions, `0` Faith):**
+  * **Word of Peace:** Ends all regional wars, plagues, famines, crime waves, persecuted temples, and active inter-deity wars across all 71 regions.
+  * **Golden Age:** Bestows `HappyHoliday` and `PricesLow` across all 71 regions while clearing plagues, famines, crime waves, and high prices.
+  * **Word of Calm:** Halts all active Living Tamriel crises and negative vanilla regional conditions across all 71 regions.
+  * **Word of War:** Ignites regional war across all 71 regions.
+  * **Word of Plague:** Unleashes regional plague across all 71 regions.
+  * **Word of Crime:** Triggers crime waves and civil strife across all 71 regions.
+* **Sovereign Godly Weapon (`18` Base Types, Free Reforging):** Forged from **Pause → Apotheosis** (your first forge plays the golden-white flash & fanfare; you can freely reforge it into any of the **18 base weapon types** anytime, automatically swapping and re-equipping if worn):
+  * **Base & Flags:** **Daedric Masterwork** (`quality: 4`), **Weight `0`**, **Bound** (cannot be dropped), and **Unbreakable**.
+  * **Combat Bonuses:** **`+25` To-Hit** and **`×1.75 + 25` Weapon Damage**, displaying all 4 localized bonus lines on both Enhanced and Classic item cards (with golden Legendary styling when Gear Rarity is enabled).
