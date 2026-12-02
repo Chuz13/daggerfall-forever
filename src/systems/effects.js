@@ -297,7 +297,7 @@ export const BUFF_START_TEXT = localizedTable({
   shadeNormal: ['youAreAShade', 'You are a shade.'], shadeTrue: ['youAreAShade', 'You are a shade.'],
   silenced: ['youAreSilenced', 'You are silenced.'],   // Silence.cs:91-95
   sharedCartography: () => 'Your map is shared with your party.',   // PARTY-MAP: the port's own line
-  disguise: ['disguiseActive', 'An illusion of living flesh masks your unlife.'],
+  disguise: () => 'An illusion of living flesh masks your unlife.',
 });
 /** The name this table shipped under, kept live for its importers. */
 export const CONCEALMENT_START_TEXT = BUFF_START_TEXT;
