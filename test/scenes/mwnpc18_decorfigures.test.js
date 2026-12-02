@@ -9,13 +9,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { figureLook, figureRole, DAEDRA_PRINCES_ARCHIVE, FIGURE_ROLE_WORDS } from '../../src/characters/peopleBodies.js';
 import { offerDecorFigures } from '../../src/scenes/decor/decorRoom.js';
 import { wornByRole, WARDROBE_ROLES } from '../../src/characters/wardrobe.js';
 import { decorIsFigure } from '../../src/net/decorLaw.js';
 import { hostText, hostOf } from '../hostText.mjs';   // HOST-SPLIT 2: the world host whole
 
-const ROOT = new URL('../../', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const rd = (p) => readFileSync(join(ROOT, p), 'utf8');
 const walk = (dir) => readdirSync(join(ROOT, dir)).flatMap((n) => {
   const p = `${dir}/${n}`;
