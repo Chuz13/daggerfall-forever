@@ -199,6 +199,7 @@ import {
   _combatFeelDebugState,
   combatFeelTier,
   combatHitstopTier,
+  combatBloodLensTier,
 } from '../combat/combatFeel.js';
 import { activeBlockOn, blockProfileFor, triggerActiveBlockDemo } from '../combat/activeBlock.js';
 import { modernMouseCombatOn } from '../ui/input.js';
@@ -5677,6 +5678,47 @@ function handleCombatMouseCommand(args) {
   return 'Usage: combat_mouse [modern|classic|status]';
 }
 
+function handleCombatBloodLensCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'off' || sub === 'subtle' || sub === 'vermintide') {
+    setPref('combatBloodLens', sub);
+    return `combatBloodLens -> ${sub}`;
+  }
+  if (sub === 'status' || !args?.length) {
+    return `combatBloodLens=${combatBloodLensTier()} combatFeel=${combatFeelTier()}`;
+  }
+  return 'Usage: combat_blood_lens [off|subtle|vermintide|status]';
+}
+
+function handleCombatPresetCommand(args) {
+  const sub = String(args?.[0] ?? 'status').toLowerCase();
+  if (sub === 'vermintide') {
+    setPref('combatFeel', 'modern');
+    setPref('combatHitstop', 'full');
+    setPref('activeBlock', true);
+    setPref('combatBloodLens', 'vermintide');
+    return 'combat_preset -> vermintide (feel=modern hitstop=full block=true bloodLens=vermintide)';
+  }
+  if (sub === 'subtle') {
+    setPref('combatFeel', 'subtle');
+    setPref('combatHitstop', 'hitstop');
+    setPref('activeBlock', true);
+    setPref('combatBloodLens', 'subtle');
+    return 'combat_preset -> subtle (feel=subtle hitstop=hitstop block=true bloodLens=subtle)';
+  }
+  if (sub === 'classic') {
+    setPref('combatFeel', 'off');
+    setPref('combatHitstop', 'off');
+    setPref('activeBlock', false);
+    setPref('combatBloodLens', 'off');
+    return 'combat_preset -> classic (feel=off hitstop=off block=false bloodLens=off)';
+  }
+  if (sub === 'status' || !args?.length) {
+    return `preset status: feel=${combatFeelTier()} hitstop=${combatHitstopTier()} block=${activeBlockOn()} bloodLens=${combatBloodLensTier()} modernMouse=${modernMouseCombatOn()}`;
+  }
+  return 'Usage: combat_preset [vermintide|subtle|classic|status]';
+}
+
 function handleCombatTestCommand(args) {
   const kind = String(args?.[0] ?? 'hit').toLowerCase();
   const sc = getDebugSceneContext();
@@ -5703,7 +5745,7 @@ function handleCombatTestCommand(args) {
   });
   return (
     res ??
-    'Usage: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|damage_left|damage_right|damage_back|whoosh|parry|block|guardbreak|shove|reset>'
+    'Usage: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|block|guardbreak|shove|reset>'
   );
 }
 
@@ -5732,9 +5774,21 @@ registerCommand(
   handleCombatMouseCommand,
 );
 registerCommand(
+  'combat_blood_lens',
+  'Set or inspect Camera blood & low-HP pulse tier: combat_blood_lens [off|subtle|vermintide|status]',
+  'combat_blood_lens [off|subtle|vermintide|status]',
+  handleCombatBloodLensCommand,
+);
+registerCommand(
+  'combat_preset',
+  'Apply a full combat feel preset: combat_preset [vermintide|subtle|classic|status]',
+  'combat_preset [vermintide|subtle|classic|status]',
+  handleCombatPresetCommand,
+);
+registerCommand(
   'combat_test',
-  'Trigger a live Combat Feel demo: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|damage_left|damage_right|damage_back|whoosh|parry|block|guardbreak|shove|reset>',
-  'combat_test <hit|crit|kill|armor|cleave|slowmo|blood|damage_left|damage_right|damage_back|whoosh|parry|block|guardbreak|shove|reset>',
+  'Trigger a live Combat Feel demo: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|block|guardbreak|shove|reset>',
+  'combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|block|guardbreak|shove|reset>',
   handleCombatTestCommand,
 );
 

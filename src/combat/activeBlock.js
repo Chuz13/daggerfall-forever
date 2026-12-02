@@ -23,6 +23,7 @@ const SHOVE_COOLDOWN_S = 0.65;
 const GUARD_RISE_RATE = 8.5;
 const GUARD_DROP_RATE = 10.0;
 const HUD_FADE_S = 0.85;
+const RIPOSTE_WINDOW_S = 1.35;
 
 /** Equipment-driven block & parry profiles (parryWindow in seconds, reduction 0..1, fatigueCostShare per hit). */
 export const BLOCK_PROFILES = Object.freeze({
@@ -133,6 +134,7 @@ const _state = {
   guardBlend: 0,
   blockElapsed: 0,
   parryRemaining: 0,
+  riposteRemaining: 0,
   recoil: 0,
   shovePulse: 0,
   shoveCooldown: 0,
@@ -191,6 +193,7 @@ export function stepActiveBlock(dt, {
   if (_state.recoil > 0) _state.recoil = Math.max(0, _state.recoil - stepDt * 4.8);
   if (_state.shovePulse > 0) _state.shovePulse = Math.max(0, _state.shovePulse - stepDt * 4.5);
   if (_state.shoveCooldown > 0) _state.shoveCooldown = Math.max(0, _state.shoveCooldown - stepDt);
+  if (_state.riposteRemaining > 0) _state.riposteRemaining = Math.max(0, _state.riposteRemaining - stepDt);
   if (_state.flashTimer > 0) _state.flashTimer = Math.max(0, _state.flashTimer - stepDt);
   else if (_state.flashTimer < 0) _state.flashTimer = Math.min(0, _state.flashTimer + stepDt);
 
@@ -262,6 +265,23 @@ export function stepActiveBlock(dt, {
 }
 
 export const isPlayerBlocking = () => activeBlockOn() && _state.active;
+export const isRiposteReady = () => activeBlockOn() && _state.riposteRemaining > 0;
+
+export function consumeRiposteWindow() {
+  if (!activeBlockOn() || !(_state.riposteRemaining > 0)) return false;
+  _state.riposteRemaining = 0;
+  return true;
+}
+
+const _classicGlint = [1.0, 0.80, 0.34, 0];
+
+/** Subtle warm parry-timing flash on classic 2D foes mid-swing when Enhanced AI windup glints aren't active. */
+export function classicAttackGlint(foe, reduced = false) {
+  if (!activeBlockOn() || !foe || foe.dead) return null;
+  if (foe.mobile?.state !== 'attack' || foe.mobile?._struck !== false) return null;
+  _classicGlint[3] = reduced ? 0.32 : 0.58;
+  return _classicGlint;
+}
 
 export function blockVisualState() {
   _visOut.guard = _state.guardBlend;
@@ -320,6 +340,7 @@ export function resolveIncomingBlock({
   // Timed Parry (frontal arc only, inside parry window)
   if (!rear && _state.parryRemaining > 0) {
     _state.parryRemaining = 0;
+    _state.riposteRemaining = RIPOSTE_WINDOW_S;
     _state.recoil = 0.85;
     _state.flashTimer = 0.35;
     _state.hudFade = HUD_FADE_S;
@@ -459,7 +480,7 @@ export function drawBlockHud(renderer, canvas, {
   scale = 1,
 } = {}) {
   if (!activeBlockOn() || cursorActive) return;
-  if (!_state.active && _state.hudFade <= 0) return;
+  if (!_state.active && _state.hudFade <= 0 && !isRiposteReady()) return;
   if (!renderer?.drawColoredQuad || !canvas) return;
 
   const w = Number(canvas.width) || 320;
@@ -478,7 +499,7 @@ export function drawBlockHud(renderer, canvas, {
   const cy = Math.round((h - (Number(largeHudHeight) || 0)) * 0.5 + 24 * s);
   const startX = Math.round(cx - totalW * 0.5);
 
-  const parryHot = (_state.active && _state.parryRemaining > 0) || _state.flashTimer > 0;
+  const parryHot = (_state.active && _state.parryRemaining > 0) || _state.flashTimer > 0 || isRiposteReady();
   const brokenHot = _state.flashTimer < 0;
   const borderCol = brokenHot ? _cBroken : parryHot ? _cParry : _cBorder;
   const fillCol = fatRatio < 0.28 ? _cFillLow : _cFillFull;
@@ -524,6 +545,7 @@ export function triggerActiveBlockDemo(kind = 'parry', {
   const k = String(kind || 'parry').toLowerCase();
   _state.hudFade = HUD_FADE_S;
   if (k === 'parry') {
+    _state.riposteRemaining = RIPOSTE_WINDOW_S;
     _state.recoil = 0.85;
     _state.flashTimer = 0.35;
     if (hitPos) spawnMeleeFx?.('parryBurst', hitPos);
@@ -569,6 +591,7 @@ export function resetActiveBlock() {
   _state.guardBlend = 0;
   _state.blockElapsed = 0;
   _state.parryRemaining = 0;
+  _state.riposteRemaining = 0;
   _state.recoil = 0;
   _state.shovePulse = 0;
   _state.shoveCooldown = 0;

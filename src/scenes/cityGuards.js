@@ -111,7 +111,7 @@ import { bloodCentre } from './hitEffects.js';   // AUDIT 24 (wave 39): EnemyBlo
 import { bloodHit, LETHAL_HIT } from '../combat/blood/bloodDecals.js';   // BLOOD1b: the blow, in the shape the mark's ladder reads
 import { bloodAtlas } from '../combat/blood/bloodArt.js';
 import { onPlayerMeleeSwing, onPlayerDamagedFrom, onFoeBackstabSwing, takePlayerHitMeta } from '../combat/combatFeel.js';
-import { resolveIncomingBlock, performShove } from '../combat/activeBlock.js';
+import { resolveIncomingBlock, performShove, classicAttackGlint } from '../combat/activeBlock.js';
 import { EQUIP_SLOTS } from '../systems/equip.js';
 import { mwViewThirdPerson } from '../player/mwView.js';
 import { EnemySoundSource, acuteHearingMultiplier, WatchVoice, ATTRACT_RADIUS, OCCLUDED_VOLUME_SCALE } from '../characters/enemy/enemySounds.js';   // AUDIT 24 (wave 41): EnemySounds.cs, one home; HALT-ONE: the watch's one voice
@@ -1525,7 +1525,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
       if (ecv.kind === 'hidden') continue;
       g.batch.conceal = ecv.kind === 'conceal' ? ecv.visual : null;
       setBatchHitFlash(g.batch, foeHitFlash(g, performance.now() / 1000));   // HITFLASH1: a foe struck flashes red - any blow, mine, a peer's, or its owner's stream
-      setBatchGlint(g.batch, foeGlint(g.ai, undefined, prefersReducedMotion()));   // TELL2: a wind-up's glint on the body
+      setBatchGlint(g.batch, foeGlint(g.ai, undefined, prefersReducedMotion()) ?? classicAttackGlint(g, prefersReducedMotion()));   // TELL2: a wind-up's glint on the body
 
       const o = g._mout;
       const rkey = `${o.record}#${o.frame}`;

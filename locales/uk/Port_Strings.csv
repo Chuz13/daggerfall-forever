@@ -11546,3 +11546,8 @@ features.modernMouseCombat.title,Сучасне керування мишею в
 features.modernMouseCombat.note,"ЛКМ — удар (і каст готового закляття), ПКМ — блок і парирування, E — взаємодія. Вимк. залишає класичне керування Daggerfall."
 input.action.blockParry,"Блок / парирування (утрим. — блок, натиск — парирування)"
 combat.guardBroken,Блок пробито!
+features.combatBloodLens.title,Кров на камері та пульс при низькому HP
+features.combatBloodLens.note,"Спрямовані бризки крові ворогів по краях екрана при ударах і добиваннях зблизька (не перекривають приціл і не для безкровних ворогів), плюс легка пульсація країв екрана при низькому здоров’ї."
+features.combatBloodLens.off,Вимк.
+features.combatBloodLens.subtle,Стримано
+features.combatBloodLens.vermintide,Vermintide

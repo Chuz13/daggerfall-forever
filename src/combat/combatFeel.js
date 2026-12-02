@@ -23,6 +23,8 @@ import { timeScale } from '../systems/timeScale.js';
 import { restoresSoFar } from '../systems/save/save.js';
 import { crosshairCentreY } from '../ui/hud/hudCrosshair.js';
 import { wrapAngle } from '../world/mat4.js';
+import { showWord } from '../ui/hitNumbers.js';
+import { consumeRiposteWindow, triggerActiveBlockDemo } from './activeBlock.js';
 
 const DEG = Math.PI / 180;
 
@@ -64,6 +66,11 @@ export function combatFeelScale() {
 export function combatHitstopTier() {
   const v = getPref('combatHitstop');
   return v === 'off' || v === 'hitstop' || v === 'full' ? v : 'full';
+}
+
+export function combatBloodLensTier() {
+  const v = getPref('combatBloodLens');
+  return v === 'off' || v === 'subtle' || v === 'vermintide' ? v : 'vermintide';
 }
 
 /** Detect Weapon Widget Recoil & Diverse Weapons preset env-miss audio so we avoid double bounce / double clang. */
@@ -119,6 +126,10 @@ let _lastAudioClangAt = -1;
 let _lastAudioThumpAt = -1;
 let _lastAudioKillAt = -1;
 let _lastEnvSparkAt = -1;
+let _killStreak = 0;
+let _killStreakLeft = 0;
+let _lowHpPulseT = 0;
+let _demoLowHpLeft = 0;
 
 // Preallocated hitmarker state
 const _hm = { kind: 'hit', age: 0, life: 0.16, active: false };
@@ -144,6 +155,10 @@ export function resetCombatFeel() {
   _slowCooldown = 0;
   _slowFovDeg = 0;
   _whooshCooldown = 0;
+  _killStreak = 0;
+  _killStreakLeft = 0;
+  _lowHpPulseT = 0;
+  _demoLowHpLeft = 0;
   _hm.active = false;
   _hm.age = 0;
   for (let i = 0; i < _arcs.length; i++) _arcs[i].active = false;
@@ -183,6 +198,12 @@ export function stepCombatTime(rawDt, { paused = false } = {}) {
     else if (_slowLeft > 0) _slowLeft = Math.max(0, _slowLeft - dt);
     if (_slowCooldown > 0) _slowCooldown = Math.max(0, _slowCooldown - dt);
     if (_whooshCooldown > 0) _whooshCooldown = Math.max(0, _whooshCooldown - dt);
+    if (_killStreakLeft > 0) {
+      _killStreakLeft = Math.max(0, _killStreakLeft - dt);
+      if (_killStreakLeft <= 0) _killStreak = 0;
+    }
+    if (_demoLowHpLeft > 0) _demoLowHpLeft = Math.max(0, _demoLowHpLeft - dt);
+    _lowHpPulseT = (_lowHpPulseT + dt) % 62.83185;
     const targetFov = _slowLeft > 0 && !prefersReducedMotion() ? -2.4 : 0;
     const k = Math.min(1, dt * 14);
     _slowFovDeg += (targetFov - _slowFovDeg) * k;
@@ -354,11 +375,41 @@ export function onPlayerMeleeSwing({
   }
 
   if (feelScale > 0) {
-    // Hitmarker priority: kill > crit/backstab > hit > armor/ineffective
+    const riposte = anyDamage && consumeRiposteWindow();
+    if (riposte) {
+      anyCrit = true;
+      const first = hits[0];
+      if (first?.foe) markFoeCritFlash(first.foe);
+      if (door?.fx && first?.hitPos) door.fx('parryBurst', first.hitPos);
+      playLayer(audio, SOUND.Parry6, 0.85 * feelScale, 1.28, 'clang');
+      showWord('Riposte', 'perfect');
+      if (hitstopTier !== 'off') triggerHitstop(0.048);
+    }
+
+    // Hitmarker priority: kill > crit/backstab/riposte > hit > armor/ineffective
     triggerHitmarker(anyKill ? 'kill' : anyCrit || anyBackstab ? 'crit' : anyDamage ? 'hit' : 'armor');
 
-    if (bloodIntensity > 0) {
-      playerBloodScreen.spatterEdge(bloodIntensity * feelScale, bloodAtlas);
+    const bloodTier = combatBloodLensTier();
+    if (bloodIntensity > 0 && bloodTier !== 'off') {
+      const allowSubtle = bloodTier === 'vermintide' || anyCrit || anyBackstab || anyKill;
+      if (allowSubtle) {
+        const tierMult = bloodTier === 'subtle' ? 0.55 : 1.0;
+        const side = hits.length >= 2 || anyKill
+          ? 'edge'
+          : swingState === 'StrikeLeft' || swingState === 'StrikeDownLeft'
+            ? 'left'
+            : swingState === 'StrikeRight' || swingState === 'StrikeDownRight'
+              ? 'right'
+              : 'bottom';
+        playerBloodScreen.spatterFromArc(side, bloodIntensity * feelScale * tierMult, bloodAtlas);
+      }
+    }
+
+    let killsInSwing = 0;
+    for (let i = 0; i < hits.length; i++) if (hits[i]?.kill) killsInSwing++;
+    if (killsInSwing > 0) {
+      _killStreak += killsInSwing;
+      _killStreakLeft = 4.5;
     }
 
     if (!isFirearm) {
@@ -385,7 +436,15 @@ export function onPlayerMeleeSwing({
       playLayer(audio, SOUND.FallHard, (anyKill ? 0.38 : 0.26) * feelScale, 0.58 + Math.random() * 0.12, 'thump');
     }
     if (anyKill) {
-      playLayer(audio, SOUND.Parry6, 0.2 * feelScale, 1.45, 'kill');
+      const streakPitch = Math.min(1.75, 1.45 + Math.max(0, _killStreak - 1) * 0.1);
+      playLayer(audio, SOUND.Parry6, 0.2 * feelScale, streakPitch, 'kill');
+      if (_killStreak >= 2) {
+        const label = _killStreak === 2 ? 'Double Kill' : _killStreak === 3 ? 'Triple Kill' : 'Rampage!';
+        showWord(label, 'perfect');
+        if (bloodTier === 'vermintide' && bloodIntensity > 0) {
+          playerBloodScreen.spatterFromArc('edge', 0.45 * feelScale, bloodAtlas);
+        }
+      }
     }
   }
 
@@ -483,6 +542,41 @@ const _hmOpts = { blend: true, rotate: _hmRot };
 const _arcCol = [0.92, 0.08, 0.06, 0];
 const _arcRect = { x: 0, y: 0, w: 0, h: 0 };
 const _blendOpts = { blend: true };
+const _vhCol = [0.68, 0.04, 0.04, 0];
+const _vhRect = { x: 0, y: 0, w: 0, h: 0 };
+
+/** Subtle pulsing crimson outer-edge vignette when health is below 28% (or during lowhp demo). Zero-GC. */
+export function drawLowHealthVignette(renderer, canvas, { vitals = null, cursorActive = false } = {}) {
+  const tier = combatBloodLensTier();
+  if (tier === 'off' || cursorActive || !renderer?.drawScreenQuad || !canvas) return 0;
+  const maxHp = Number(vitals?.maxHealth) || 0;
+  const curHp = Number(vitals?.health ?? vitals?.currentHealth) || 0;
+  const ratio = maxHp > 0 ? curHp / maxHp : 1;
+  const demo = _demoLowHpLeft > 0;
+  if (!demo && !(ratio > 0 && ratio < 0.28)) return 0;
+
+  const severity = demo ? 0.85 : Math.max(0.15, Math.min(1, (0.28 - ratio) / 0.22));
+  const reduced = prefersReducedMotion();
+  const pulse = reduced ? 0.5 : 0.5 + 0.5 * Math.sin(_lowHpPulseT * 5.2);
+  const tierMult = tier === 'subtle' ? 0.5 : 1.0;
+  const alpha = Math.min(0.3, severity * (0.14 + 0.12 * pulse) * tierMult);
+  if (!(alpha > 0.01)) return 0;
+
+  const W = canvas.width;
+  const H = canvas.height;
+  const thick = Math.max(12, Math.round(Math.min(W, H) * 0.038));
+  _vhCol[3] = alpha;
+
+  _vhRect.x = 0; _vhRect.y = 0; _vhRect.w = W; _vhRect.h = thick;
+  renderer.drawScreenQuad(null, _vhRect, undefined, _vhCol, _blendOpts);
+  _vhRect.x = 0; _vhRect.y = H - thick; _vhRect.w = W; _vhRect.h = thick;
+  renderer.drawScreenQuad(null, _vhRect, undefined, _vhCol, _blendOpts);
+  _vhRect.x = 0; _vhRect.y = thick; _vhRect.w = thick; _vhRect.h = Math.max(0, H - thick * 2);
+  renderer.drawScreenQuad(null, _vhRect, undefined, _vhCol, _blendOpts);
+  _vhRect.x = W - thick; _vhRect.y = thick; _vhRect.w = thick; _vhRect.h = Math.max(0, H - thick * 2);
+  renderer.drawScreenQuad(null, _vhRect, undefined, _vhCol, _blendOpts);
+  return 4;
+}
 
 export function drawCombatHitmarker(renderer, canvas, { cursorActive = false, largeHudHeight = 0, scale = 1 } = {}) {
   if (!_hm.active || cursorActive || combatFeelScale() <= 0 || !renderer?.drawScreenQuad || !canvas) return false;
@@ -628,6 +722,51 @@ export function triggerCombatFeelDemo(kind, ctx = {}) {
     case 'blood':
       playerBloodScreen.spatterEdge(0.9, bloodAtlas);
       return 'Triggered demo: peripheral enemy blood.';
+    case 'blood_left':
+      playerBloodScreen.spatterFromArc('left', 0.85, bloodAtlas);
+      return 'Triggered demo: directional enemy blood left.';
+    case 'blood_right':
+      playerBloodScreen.spatterFromArc('right', 0.85, bloodAtlas);
+      return 'Triggered demo: directional enemy blood right.';
+    case 'gore_kill':
+      onPlayerMeleeSwing({
+        hits: [{ damage: 34, kill: true, hitPos, dist: 1.4 }],
+        swingState: 'StrikeRight',
+        lastNearbyFoeKilled: true,
+        door,
+        audio,
+        bloodAtlas,
+      });
+      return 'Triggered demo: close-range gore kill.';
+    case 'lowhp':
+      _demoLowHpLeft = 3.5;
+      return 'Triggered demo: low-HP crimson edge pulse (3.5s).';
+    case 'killstreak':
+      onPlayerMeleeSwing({
+        hits: [{ damage: 30, kill: true, hitPos, dist: 1.5 }],
+        swingState: 'StrikeLeft',
+        door,
+        audio,
+        bloodAtlas,
+      });
+      onPlayerMeleeSwing({
+        hits: [{ damage: 34, kill: true, hitPos, dist: 1.5 }],
+        swingState: 'StrikeRight',
+        door,
+        audio,
+        bloodAtlas,
+      });
+      return `Triggered demo: killstreak (${_killStreak}).`;
+    case 'riposte':
+      triggerActiveBlockDemo('parry', { audio, spawnMeleeFx: door?.fx, hitPos });
+      onPlayerMeleeSwing({
+        hits: [{ damage: 28, hitPos, dist: 1.5 }],
+        swingState: 'StrikeDown',
+        door,
+        audio,
+        bloodAtlas,
+      });
+      return 'Triggered demo: Parry -> Riposte counter.';
     case 'damage_left':
       onPlayerDamagedFrom({
         attackerPos: [playerPos[0] - Math.cos(playerYaw) * 2, playerPos[1], playerPos[2] + Math.sin(playerYaw) * 2],
@@ -670,11 +809,14 @@ export function _combatFeelDebugState() {
   return {
     feelTier: combatFeelTier(),
     hitstopTier: combatHitstopTier(),
+    bloodLensTier: combatBloodLensTier(),
     simScale: combatSimScale(),
     hitstopLeft: _hitstopLeft,
     slowLeft: _slowLeft,
     slowCooldown: _slowCooldown,
     slowFovDeg: _slowFovDeg,
+    killStreak: _killStreak,
+    lowHpDemo: _demoLowHpLeft > 0,
     hitmarker: { ..._hm },
     activeArcs: _arcs.filter((a) => a.active).length,
     weaponWidget: weaponWidgetRecoilState(),

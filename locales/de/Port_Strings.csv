@@ -11546,3 +11546,8 @@ features.modernMouseCombat.title,Moderne Maus-Kampfsteuerung
 features.modernMouseCombat.note,"Linksklick schlägt (und wirkt bereite Zauber), Rechtsklick blockt & pariert, E interagiert. Aus behält klassische Daggerfall-Steuerung."
 input.action.blockParry,"Blocken / Parieren (halten zum Blocken, tippen zum Parieren)"
 combat.guardBroken,Deckung durchbrochen!
+features.combatBloodLens.title,Kamerablut & Niedrig-HP-Puls
+features.combatBloodLens.note,"Gerichtete Blutspritzer an den Bildschirmrändern bei Nahkampftreffern und Kills (verdecken nie das Fadenkreuz, nie bei blutlosen Gegnern) sowie ein dezenter roter Randpuls bei wenig HP."
+features.combatBloodLens.off,Aus
+features.combatBloodLens.subtle,Dezent
+features.combatBloodLens.vermintide,Vermintide

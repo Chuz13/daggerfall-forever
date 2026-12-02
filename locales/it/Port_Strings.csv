@@ -11546,3 +11546,8 @@ features.modernMouseCombat.title,Combattimento moderno col mouse
 features.modernMouseCombat.note,"Clic sinistro attacca (e lancia incantesimi pronti), clic destro blocca e para, E interagisce. Off mantiene i controlli classici."
 input.action.blockParry,"Blocca / Para (tieni per bloccare, tocca per parare)"
 combat.guardBroken,Guardia spezzata!
+features.combatBloodLens.title,Sangue su camera e impulso HP bassi
+features.combatBloodLens.note,"Gocce di sangue nemico direzionali ai bordi dello schermo da colpi e uccisioni ravvicinate (senza coprire il mirino né per nemici esangui), più un leggero impulso rosso a vita bassa."
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Leggero
+features.combatBloodLens.vermintide,Vermintide

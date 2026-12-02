@@ -11546,3 +11546,8 @@ features.modernMouseCombat.title,Современное управление м�
 features.modernMouseCombat.note,"ЛКМ — удар (и применение готового заклинания), ПКМ — блок и парирование, E — взаимодействие. Выкл. оставляет классическое управление Daggerfall."
 input.action.blockParry,"Блок / парирование (удерж. — блок, нажатие — парирование)"
 combat.guardBroken,Блок пробит!
+features.combatBloodLens.title,Кровь на камере и пульс при низком HP
+features.combatBloodLens.note,"Направленные брызги крови врагов по краям экрана при ударах и добиваниях вблизи (не перекрывают прицел, не для бескровных врагов), плюс лёгкая пульсация краёв экрана при низком здоровье."
+features.combatBloodLens.off,Выкл.
+features.combatBloodLens.subtle,Сдержанно
+features.combatBloodLens.vermintide,Vermintide

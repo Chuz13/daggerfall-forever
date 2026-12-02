@@ -28,7 +28,7 @@ import { noteHeldLooks } from '../../systems/appearances.js';   // APPEARANCES: 
 import { drawEventBoard } from '../eventBoard.js';   // EVENTS1: the shared events a player can still reach, and their news, on the same one call
 import { drawCrosshairAndModeIcon, crosshairCentreY } from './hudCrosshair.js';   // U38; AUDIT RETRO1 G5: the reticle's row, for the loot panel beside it
 import { playerDamageFlash } from '../damageFlash.js';   // AUDIT 24 (wave 39): ShowPlayerDamage rides the one HUD call
-import { drawCombatHitmarker, drawDirectionalDamage } from '../../combat/combatFeel.js';
+import { drawCombatHitmarker, drawDirectionalDamage, drawLowHealthVignette } from '../../combat/combatFeel.js';
 import { drawBlockHud } from '../../combat/activeBlock.js';
 import { tickApotheosisScreenFlash, getApotheosisFlashState } from '../../systems/apotheosis/apotheosisLive.js';
 import { playerBloodScreen, SCREEN_SPATTER_MIN } from '../bloodScreen.js';   // BLOOD2e: blood on the lens rides the same call
@@ -563,6 +563,7 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
   playerDamageFlash.tick(dt);
   playerDamageFlash.draw(renderer, canvas);
   drawDirectionalDamage(renderer, canvas);
+  drawLowHealthVignette(renderer, canvas, { vitals, cursorActive });
   tickApotheosisScreenFlash(dt);
   {
     const apoFlash = getApotheosisFlashState();

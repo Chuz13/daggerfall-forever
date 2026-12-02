@@ -11546,3 +11546,8 @@ features.modernMouseCombat.title,Combate moderno com mouse
 features.modernMouseCombat.note,"Botão esquerdo ataca (e lança magias prontas), direito bloqueia e apara, E interage. Desligado mantém o controle clássico."
 input.action.blockParry,"Bloquear / Aparar (segurar: bloqueio, tocar: aparo)"
 combat.guardBroken,Guarda quebrada!
+features.combatBloodLens.title,Sangue na câmera e pulso de vida baixa
+features.combatBloodLens.note,"Gotas direcionais de sangue inimigo nas bordas da tela em golpes e abates de perto (sem cobrir a mira nem em inimigos sem sangue), mais pulso carmesim sutil com pouca vida."
+features.combatBloodLens.off,Desligado
+features.combatBloodLens.subtle,Sutil
+features.combatBloodLens.vermintide,Vermintide

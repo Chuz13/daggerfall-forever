@@ -11546,3 +11546,8 @@ features.modernMouseCombat.title,Combate moderno con ratón
 features.modernMouseCombat.note,"Clic izquierdo ataca (y lanza hechizos preparados), clic derecho bloquea y para, E interactúa. No mantiene los controles clásicos."
 input.action.blockParry,"Bloquear / Parar (mantener para bloquear, pulsar para parar)"
 combat.guardBroken,¡Guardia rota!
+features.combatBloodLens.title,Sangre en cámara y pulso de vida baja
+features.combatBloodLens.note,"Gotas direccionales de sangre enemiga en los bordes de la pantalla por golpes cercanos y bajas (sin tapar la mira ni en enemigos sin sangre), más un pulso carmesí suave con poca salud."
+features.combatBloodLens.off,No
+features.combatBloodLens.subtle,Sutil
+features.combatBloodLens.vermintide,Vermintide

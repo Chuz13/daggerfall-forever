@@ -1002,6 +1002,26 @@ export const FEATURES = Object.freeze([
     }),
   }),
   Object.freeze({
+    id: 'combat-blood-lens',
+    group: 'combat',
+    get title() { return t('features.combatBloodLens.title', 'Camera blood & low-HP pulse'); },
+    get note() { return t('features.combatBloodLens.note', 'Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes), plus a subtle crimson edge pulse at low health.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced', 'classic']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'combatBloodLens',
+      initial: 'vermintide',
+      classic: 'off',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('off', () => t('features.combatBloodLens.off', 'Off')),
+        tier('subtle', () => t('features.combatBloodLens.subtle', 'Subtle')),
+        tier('vermintide', () => t('features.combatBloodLens.vermintide', 'Vermintide')),
+      ]),
+    }),
+  }),
+  Object.freeze({
     id: 'active-block',
     group: 'combat',
     get title() { return t('features.activeBlock.title', 'Active block & parry'); },

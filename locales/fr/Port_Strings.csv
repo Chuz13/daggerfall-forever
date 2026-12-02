@@ -11546,3 +11546,8 @@ features.modernMouseCombat.title,Combat moderne à la souris
 features.modernMouseCombat.note,"Clic gauche attaque (et lance les sorts prêts), clic droit bloque et pare, E interagit. Désactivé garde les contrôles classiques."
 input.action.blockParry,"Bloquer / Parer (maintenir pour bloquer, taper pour parer)"
 combat.guardBroken,Garde brisée !
+features.combatBloodLens.title,Sang sur caméra et pouls PV bas
+features.combatBloodLens.note,"Gouttes de sang ennemi directionnelles sur les bords de l’écran lors des coups et éliminations au corps à corps (sans masquer le viseur ni sur les ennemis sans sang), plus un pouls rouge discret à PV bas."
+features.combatBloodLens.off,Désactivé
+features.combatBloodLens.subtle,Discret
+features.combatBloodLens.vermintide,Vermintide
