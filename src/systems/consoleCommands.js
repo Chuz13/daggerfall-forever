@@ -55,7 +55,8 @@ import { setSyntheticTimeIncrease } from './effectBroker.js';
 import { dateFromClassicMinutes, dateTimeString, dayOfMonth, monthName, seasonName } from './gameDate.js';
 import { HOLIDAYS, getHolidayId, holidayDayOfYear, MINUTES_PER_YEAR } from './holidays.js';
 import { setWeather, setDivineWeatherOverride, currentWeather } from './weather/weatherSim.js';
-import { templateByIndex, setItemFields, mintCondition, GROUP_TEMPLATE_INDICES, customTemplateRows } from './item/itemTemplates.js';
+import { templateByIndex, setItemFields, mintCondition, GROUP_TEMPLATE_INDICES, customTemplateRows, customItemGroupOf } from './item/itemTemplates.js';
+import { HAND_WRAPS_TEMPLATE, createHandWraps } from './handWraps.js';
 import { ELIXIR_OF_UNLIFE_KEY, ELIXIR_OF_UNLIFE_RECIPE, makePotion } from './potions.js';
 import { defineLiveMaxMagicka, defineLiveMaxHealth } from './chargen.js';
 import { evenHpFloor } from './levelEven.js';
@@ -1375,7 +1376,7 @@ function handleAddItemCommand(args = []) {
   }
 
   const t = match.template;
-  const group = TEMPLATE_TO_GROUP.get(match.index);
+  const group = TEMPLATE_TO_GROUP.get(match.index) ?? customItemGroupOf(match.index);
   let item;
   let matIndex = typeof material === 'number' ? material : null;
   if (typeof material === 'string' && MATERIAL_ALIASES.has(material.toLowerCase())) {
@@ -1383,7 +1384,10 @@ function handleAddItemCommand(args = []) {
   }
 
   let matName = '';
-  if (group === 'Weapons') {
+  if (match.index === HAND_WRAPS_TEMPLATE) {
+    item = createHandWraps();
+    item.stackCount = count;
+  } else if (group === 'Weapons') {
     const weaponMat = (typeof matIndex === 'number' && matIndex >= 0 && matIndex <= 9) ? matIndex : 0;
     item = weaponOfMaterial(match.index, weaponMat);
     item.stackCount = count;
@@ -3113,9 +3117,11 @@ registerCommand(
       const match = findItemTemplate(query);
       if (!match) return `[RCF] Item template "${query}" not found.`;
       const t = match.template;
-      const group = TEMPLATE_TO_GROUP.get(match.index);
+      const group = TEMPLATE_TO_GROUP.get(match.index) ?? customItemGroupOf(match.index);
       let item;
-      if (group === 'Weapons') {
+      if (match.index === HAND_WRAPS_TEMPLATE) {
+        item = createHandWraps();
+      } else if (group === 'Weapons') {
         item = weaponOfMaterial(match.index, 0);
       } else if (group === 'Armor') {
         item = armorOfMaterial(match.index, ARMOR_MATERIAL.Iron);

@@ -11527,3 +11527,6 @@ apotheosis.endgame.wpnUnbreakableLine,"Неразрушимое · Вес 0 · �
 "features.tacticalPacks.title","Тактические отряды врагов"
 "features.tacticalPacks.note","Собирает лагеря, форты, блокпосты и стычки со смешанными ролями: танки, лучники, маги и командиры."
 "features.tacticalPacks.effect","Действует для новых энкаунтеров и фортов."
+living.nemesis.optYield,"[Сдаться] Полностью выкупить контракт ({gold} зол.)"
+living.nemesis.yieldPaid,"{name} принимает ваше золото: «Ваш долг уплачен. Молитесь, чтобы наши пути больше не пересеклись»."
+living.nemesis.yieldBroke,"{name} усмехается при виде пустого кошелька: «Вы не можете заплатить даже за свою жизнь! Умрите, пёс!»"

@@ -329,6 +329,14 @@ export function registerCustomItemGroup(templateIndex, group, isOn = () => true)
   _otherModItems.push({ templateIndex, group, isOn });
   registerCustomItemsForGroup(otherModItemsForGroup);
 }
+export function customItemGroupOf(templateIndex) {
+  const row = _otherModItems.find((r) => r.templateIndex === templateIndex && r.isOn());
+  if (row) return row.group;
+  for (const g of ['Weapons', 'Armor', 'MiscItems', 'Ingredients', 'MensClothing', 'WomensClothing', 'Gems', 'Jewellery', 'Transportation', 'Furniture']) {
+    if (customItemsForGroup(g).includes(templateIndex)) return g;
+  }
+  return null;
+}
 
 // ---- ItemHelper.RegisterItemUseHandler (ItemHelper.cs:113-116) --------
 /** `Dictionary<int, ItemUseHandler> itemUseHandlers` - a mod's handler for

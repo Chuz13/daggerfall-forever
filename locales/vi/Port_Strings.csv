@@ -11527,3 +11527,6 @@ apotheosis.endgame.wpnUnbreakableLine,"Bất hoại · Không trọng lượng �
 "features.tacticalPacks.title","Đội hình địch chiến thuật"
 "features.tacticalPacks.note","Tạo trại và pháo đài gồm đỡ đòn, cung thủ, pháp sư và chỉ huy."
 "features.tacticalPacks.effect","Có hiệu lực cho chạm trán và pháo đài mới."
+living.nemesis.optYield,"[Đầu hàng] Chuộc toàn bộ hợp đồng ({gold} vàng)"
+living.nemesis.yieldPaid,"{name} nhận vàng của ngươi: ""Món nợ đã xong. Cầu nguyện đừng bao giờ gặp lại ta nữa."""
+living.nemesis.yieldBroke,"{name} cười khẩy vào túi rỗng của ngươi: ""Ngay cả mạng sống của mình cũng không mua nổi! Chết đi, đồ chó!"""

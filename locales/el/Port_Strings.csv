@@ -11527,3 +11527,6 @@ apotheosis.endgame.wpnUnbreakableLine,"Άθραυστο · Χωρίς βάρος
 "features.tacticalPacks.title","Τακτικές ομάδες εχθρών"
 "features.tacticalPacks.note","Συνθέτει στρατόπεδα και οχυρά με τανκ, τοξότες, μάγους και διοικητές."
 "features.tacticalPacks.effect","Ισχύει για νέες συναντήσεις και οχυρά."
+living.nemesis.optYield,"[Παράδοση] Εξαγορά συμβολαίου εξ ολοκλήρου ({gold} χρ.)"
+living.nemesis.yieldPaid,"{name} δέχεται τον χρυσό σου: ""Το χρέος σου ξεπληρώθηκε. Προσευχήσου να μη ξαναδιασταυρωθούν οι δρόμοι μας."""
+living.nemesis.yieldBroke,"{name} ειρωνεύεται το άδειο σου πουγκί: ""Δεν αντέχεις να πληρώσεις ούτε τη ζωή σου! Ψόφα, σκύλε!"""

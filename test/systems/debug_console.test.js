@@ -13,6 +13,7 @@ import { staffPowers, setStaffPowers, playerEntity, playerDamageWithheld } from 
 import { goldPiecesOf } from '../../src/systems/inventory.js';
 import { liveStat } from '../../src/systems/statMods.js';
 import { displaySkillValue } from '../../src/systems/skills.js';
+import { itemFindings } from '../../src/systems/item/itemLaw.js';
 
 test('Debug Console: tgm toggles god mode and invulnerability', () => {
   setStaffPowers({ god: false });
@@ -570,5 +571,25 @@ test('Debug Console: revenant companion commands add_revenant, list_revenants, a
 
   const listAfterRes = await executeConsoleLine('list_revenants');
   assert.ok(!listAfterRes.includes('Abroad'));
+});
+
+test('Debug Console: additem 563 and additem hand_wraps mint Hand Wraps as Weapons (material 0, no itemLaw findings)', async () => {
+  const savedItems = playerEntity.items;
+  try {
+    playerEntity.items = [];
+    const res1 = await executeConsoleLine('additem 563 1');
+    assert.ok(res1.includes('Hand Wraps'), res1);
+    const res2 = await executeConsoleLine('additem hand_wraps');
+    assert.ok(res2.includes('Hand Wraps'), res2);
+    assert.equal(playerEntity.items.length, 2);
+    for (const it of playerEntity.items) {
+      assert.equal(it.templateIndex, 563);
+      assert.equal(it.group, 'Weapons');
+      assert.equal(it.material, 0);
+      assert.deepEqual(itemFindings(it), []);
+    }
+  } finally {
+    playerEntity.items = savedItems;
+  }
 });
 

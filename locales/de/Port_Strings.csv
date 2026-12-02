@@ -11527,3 +11527,6 @@ apotheosis.endgame.wpnUnbreakableLine,"Unzerbrechlich · Gewichtslos · Gebunden
 "features.tacticalPacks.title","Taktische Gegnertrupps"
 "features.tacticalPacks.note","Stellt Lager, Festungen und Scharmützel gemischt aus Tanks, Schützen, Magiern und Anführern zusammen."
 "features.tacticalPacks.effect","Gilt für neue Begegnungen und Festungen."
+living.nemesis.optYield,"[Aufgeben] Vertrag vollständig freikaufen ({gold} Gold)"
+living.nemesis.yieldPaid,"{name} nimmt Euer Gold an: ""Eure Schuld ist beglichen. Betet, dass sich unsere Wege nicht wieder kreuzen."""
+living.nemesis.yieldBroke,"{name} grinst über Euren leeren Beutel: ""Ihr könnt Euch nicht einmal Euer eigenes Leben leisten! Sterbt, Hund!"""

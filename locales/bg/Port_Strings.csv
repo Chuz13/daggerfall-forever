@@ -11527,3 +11527,6 @@ apotheosis.endgame.wpnUnbreakableLine,"Нечупливо · Без тегло �
 "features.tacticalPacks.title","Тактически вражески отряди"
 "features.tacticalPacks.note","Съставя лагери, фортове и схватки със смесени танкове, стрелци, магове и командири."
 "features.tacticalPacks.effect","Важи за нови срещи и фортове."
+living.nemesis.optYield,"[Предаване] Откупете договора изцяло ({gold} зл.)"
+living.nemesis.yieldPaid,"{name} приема златото ви: «Дългът ви е уреден. Молете се пътищата ни да не се пресичат отново.»"
+living.nemesis.yieldBroke,"{name} се присмива на празната ви кесия: «Не можете да си позволите дори собствения си живот! Умри, псе!»"

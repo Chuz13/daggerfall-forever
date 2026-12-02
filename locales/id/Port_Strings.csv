@@ -11527,3 +11527,6 @@ apotheosis.endgame.wpnUnbreakableLine,"Tak Terhancurkan · Tanpa Beban · Terika
 "features.tacticalPacks.title","Pasukan Musuh Taktis"
 "features.tacticalPacks.note","Menyusun kamp dan benteng dengan tank, pemanah, penyihir, dan komandan."
 "features.tacticalPacks.effect","Berlaku untuk pertemuan dan benteng baru."
+living.nemesis.optYield,"[Menyerah] Tebus kontrak sepenuhnya ({gold} emas)"
+living.nemesis.yieldPaid,"{name} menerima emasmu: ""Utangmu lunas. Berdoalah agar jalan kita tak bertemu lagi."""
+living.nemesis.yieldBroke,"{name} mencibir kantong kosongmu: ""Nyawamu sendiri saja tak mampu kaubayar! Matilah, anjing!"""

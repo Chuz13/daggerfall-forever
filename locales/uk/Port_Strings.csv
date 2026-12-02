@@ -11527,3 +11527,6 @@ apotheosis.endgame.wpnUnbreakableLine,"Незламна · Без ваги · П
 "features.tacticalPacks.title","Тактичні загони ворогів"
 "features.tacticalPacks.note","Формує табори, форти, блокпости та сутички зі змішаними ролями: танки, лучники, маги й командири."
 "features.tacticalPacks.effect","Діє для нових зустрічей і фортів."
+living.nemesis.optYield,"[Здатися] Повністю викупити контракт ({gold} зол.)"
+living.nemesis.yieldPaid,"{name} приймає ваше золото: «Ваш борг сплачено. Моліться, щоб наші шляхи більше не перетнулися»."
+living.nemesis.yieldBroke,"{name} глузує з вашого порожнього гаманця: «Ви не можете заплатити навіть за власне життя! Помри, псе!»"

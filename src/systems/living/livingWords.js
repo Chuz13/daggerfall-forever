@@ -396,6 +396,12 @@ export const LIVING_WORDS = Object.freeze({
     t('living.nemesis.optStreetwise', 'Bargain or intimidate (Streetwise + Personality roll, discount or stand-down)'),
   nemesisOptionFight: () =>
     t('living.nemesis.optFight', 'Draw steel and attack! (+Immediate battle)'),
+  nemesisOptionYield: (gold = 250) =>
+    t('living.nemesis.optYield', '[Yield] Buy out contract in full ({gold}g)', { gold }),
+  nemesisYieldPaid: (name = 'Rival') =>
+    t('living.nemesis.yieldPaid', '{name} accepts your gold: "Your debt is settled. Pray our paths do not cross again."', { name }),
+  nemesisYieldBroke: (name = 'Rival') =>
+    t('living.nemesis.yieldBroke', '{name} sneers at your empty purse: "You cannot afford your own life! Die, cur!"', { name }),
   adventurerGreeting: (trait, gold = 50) => {
     if (trait === 'ENVIOUS' || trait === 'CUTTHROAT') return LIVING_WORDS.adventurerEnviousTaunt();
     if (trait === 'ARROGANT' || trait === 'MERCENARY') return LIVING_WORDS.adventurerDareChallenge(gold);

@@ -3620,7 +3620,7 @@ export function createLivingSceneHost(deps) {
           },
           {
             code: 'Digit5',
-            label: `5. [Yield] Buy out contract in full (${Math.max(150, Number(nemesis.contractBounty || 250))}g)`,
+            label: `5. ${LIVING_WORDS.nemesisOptionYield(Math.max(150, Number(nemesis.contractBounty || 250)))}`,
             action: () => {
               const bounty = Math.max(150, Number(nemesis.contractBounty || 250));
               const haveGold = Number(player?.goldPieces ?? 0);
@@ -3628,11 +3628,11 @@ export function createLivingSceneHost(deps) {
                 player.goldPieces = Math.max(0, haveGold - bounty);
                 clearNemesisGrudge();
                 deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
-                deps.say(`${nemesis.name} accepts your gold: "Your debt is settled. Pray our paths do not cross again."`, 6);
+                deps.say(LIVING_WORDS.nemesisYieldPaid(nemesis.name), 6);
                 releaseSite();
               } else {
                 setSiteHostile(s, true);
-                deps.say(`${nemesis.name} sneers at your empty purse: "You cannot afford your own life! Die, cur!"`, 5);
+                deps.say(LIVING_WORDS.nemesisYieldBroke(nemesis.name), 5);
               }
             },
           },

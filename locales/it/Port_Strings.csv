@@ -11527,3 +11527,6 @@ apotheosis.endgame.wpnUnbreakableLine,"Indistruttibile · Senza peso · Vincolat
 "features.tacticalPacks.title","Squadre nemiche tattiche"
 "features.tacticalPacks.note","Compone accampamenti e forti con tank, arcieri, maghi e comandanti."
 "features.tacticalPacks.effect","Ha effetto su nuovi incontri e forti."
+living.nemesis.optYield,"[Arresa] Riscatta il contratto per intero ({gold} oro)"
+living.nemesis.yieldPaid,"{name} accetta il tuo oro: ""Il tuo debito è saldato. Prega che le nostre strade non si incrocino più."""
+living.nemesis.yieldBroke,"{name} deride la tua borsa vuota: ""Non puoi permetterti nemmeno la tua vita! Muori, cane!"""

@@ -11527,3 +11527,6 @@ apotheosis.endgame.wpnUnbreakableLine,"Indestructibilă · Fără greutate · Le
 "features.tacticalPacks.title","Grupuri tactice de inamici"
 "features.tacticalPacks.note","Compune tabere și forturi cu tancuri, arcași, magi și comandanți."
 "features.tacticalPacks.effect","Se aplică pentru întâlniri și forturi noi."
+living.nemesis.optYield,"[Predare] Răscumpără contractul integral ({gold} aur)"
+living.nemesis.yieldPaid,"{name} îți acceptă aurul: ""Datoria ta este stinsă. Roagă-te să nu ne mai încrucișăm drumurile."""
+living.nemesis.yieldBroke,"{name} râde de punga ta goală: ""Nu-ți permiți nici măcar propria viață! Mori, câine!"""
