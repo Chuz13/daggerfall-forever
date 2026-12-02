@@ -210,7 +210,7 @@ test('LA-COST1: THE SECOND CALL IN A FRAME SENDS ONLY ITS OWN - a billboard call
   const pairs = [
     // merged beside main's HITFLASH1 and WEAPON-MOUNT: a batch's hit flash is its own (uHitFlash), and a decal call
     // says whether it hangs a picture or lays a film (uPicture) - both the call's, beside the atlas
-    ['billboards', () => r.drawBillboards(bbs, R, UP), ['uRight', 'uUp', 'uFlatWind', 'uWindfallSway', 'uWindfallAxis', 'uSpectral', 'uConceal', 'uHitFlash', 'uEliteGlow', 'uSize', 'uOrigin', 'uSway']],   // ELITE FOES: a batch's glow is its own too, as the flash is; WINDFALL1: Windfall's law is the call's, as the wind is
+    ['billboards', () => r.drawBillboards(bbs, R, UP), ['uRight', 'uUp', 'uFlatWind', 'uWindfallSway', 'uWindfallAxis', 'uSpectral', 'uConceal', 'uFoliageBacklight', 'uHitFlash', 'uEliteGlow', 'uSize', 'uOrigin', 'uSway']],   // ELITE FOES: a batch's glow is its own too, as the flash is; WINDFALL1: Windfall's law is the call's, as the wind is; STAGE1: uFoliageBacklight is per-batch (1 on flora, 0 on NPCs/rocks)
     ['decals', () => r.drawDecals(decal, { id: 'atlas' }), ['uPicture']],
     ['a character', () => r.drawCharacter(rig, I), ['uModel', 'uTex', 'uUseTex', 'uAlphaCut']],
   ];
@@ -367,7 +367,8 @@ test('LA-COST1: THE LAW, READ OFF THE SOURCE - every field the four gated frame 
     '_haze',   // BANTHA1: the jungle's haze (setJungleHaze stamps; beginFrame clears it unarmed)
     '_dwColumn',   // merged beside DW-F: the water column's frame (setWaterColumn stamps; beginFrame clears it)
     '_snowFrame', '_snowTex',
-    '_wet', '_wetProxy'];   // WET1 / WET1e: wet ground + Full-proxy gate (setWet stamps both; beginFrame dries them)   // AUDIT PRECIP GROUND-7: the frame's snowlines and their texture (setSnowFrame stamps)
+    '_wet', '_wetProxy',   // WET1 / WET1e: wet ground + Full-proxy gate (setWet stamps both; beginFrame dries them)   // AUDIT PRECIP GROUND-7: the frame's snowlines and their texture (setSnowFrame stamps)
+    '_heightFog', '_sunFogDir', '_sunFogColor'];   // STAGE1: atmospheric & height fog updated in beginFrame()
   // NOT INPUTS: the programs' location tables (re-looked-up by _installWorldSet, which forgets the blocks), scratch the
   // block writes before it reads, the memo's own keys (the first test), the gates' stamps, the GL-state shadows - and
   // the automap's four, which _uploadFog sends only to a program that declares them: the mesh's, never these four

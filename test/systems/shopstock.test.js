@@ -47,7 +47,8 @@ test('shopStock: the stock law - rarity gate, chance, gender swap, horse+cart', 
   const all = stockShopShelf({ buildingType: BUILDING_TYPES.WeaponSmith, quality: 21 }, { level: 1 }, { rolls: () => 0 });
   const weaponCount = all.filter((it) => it.group === 'Weapons').length;   // PIN MOVED (PELLETS-SCARCE, 2026-10-24): DFU's own weapons alone again - no counter carries the Dwemer Pellet (test/systems/pelletsscarce.test.js)
   const armorCount = all.filter((it) => it.group === 'Armor').length;
-  assert.equal(weaponCount, GROUP_TEMPLATE_INDICES.Weapons.length);
+  assert.equal(weaponCount, GROUP_TEMPLATE_INDICES.Weapons.length + 1); // HAND-WRAPS: +1 custom weapon (563, Hand Wraps)
+  assert.ok(all.some((it) => it.templateIndex === 563), 'Hand Wraps (563) stocked on WeaponSmith shelf');
   assert.equal(armorCount, GROUP_TEMPLATE_INDICES.Armor.length);
   for (const it of all) assert.ok(it.value >= 1, `every shelf item carries a value: ${JSON.stringify(it)}`);
   // rolls always ~1 -> nothing stocks (chance*5*(21-rarity)/100 < 100)

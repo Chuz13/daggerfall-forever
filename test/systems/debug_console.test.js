@@ -533,7 +533,7 @@ test('Debug Console: crisis commands control regional crises', async () => {
   assert.ok(resStatus.toUpperCase().includes('PLAGUE'));
 
   const resStop = await executeConsoleLine('crisis stop plague 17');
-  assert.ok(resStop.toUpperCase().includes('STOPPED PLAGUE CRISIS IN REGION 17.'));
+  assert.ok(resStop.toUpperCase().includes('STOPPED PLAGUE CRISIS IN REGION 17'));
 });
 
 test('Debug Console: revenant companion commands add_revenant, list_revenants, and finish_errand', async () => {

@@ -93,6 +93,7 @@ test('LT-11: Travel interruption splits journey route and selects valid event ty
     regionIndex: 5,
     playerLuck: 50,
     nowMinutes: 10000,
+    tripMinutes: 720,
     rng: () => 0.01, // Force trigger
   });
 
