@@ -27,6 +27,7 @@ import { TOLL_SHARES } from '../../src/systems/legacy/settings.js';
 import { APOTHEOSIS_QUEST_NAME, isApotheosisQuestName } from '../../src/systems/apotheosis/apotheosisQuestIds.js';
 import { playerEntity } from '../../src/characters/playerEntity.js';
 import { getReputation, setReputation } from '../../src/systems/faction/factionRep.js';
+import { itemFindings } from '../../src/systems/item/itemLaw.js';
 
 const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
 
@@ -34,6 +35,7 @@ test('DFF-INV 1: Grimoire of the Worm (#585) mints as MiscItems, grants 9 spells
   const g = mintNecroGrimoire();
   assert.equal(g.templateIndex, 585);
   assert.equal(g.group, 'MiscItems');
+  assert.deepEqual(itemFindings(g), []);
   const dummy = { spells: [], recipes: [], booksRead: [] };
   const res = readNecroGrimoire(dummy);
   assert.equal(res.grimoireRead, true);
@@ -49,6 +51,7 @@ test('DFF-INV 2: Mortar and Pestle (#586) mints as MiscItems', () => {
   assert.equal(m.templateIndex, MORTAR_AND_PESTLE_TEMPLATE);
   assert.equal(m.templateIndex, 586);
   assert.equal(m.group, 'MiscItems');
+  assert.deepEqual(itemFindings(m), []);
 });
 
 test('DFF-INV 3: Hand Wraps (#563) is stocked on WeaponSmith shelves', () => {

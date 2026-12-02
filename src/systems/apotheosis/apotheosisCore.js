@@ -175,8 +175,7 @@ import {
   queryPantheonChronicle,
   getAlliedGodChampionBonus,
 } from './apotheosisStage3.js';
-import { isApotheosisQuestName } from './apotheosisQuestIds.js';
-import { notifyApotheosisQuestSync } from './apotheosisQuest.js';
+import { isApotheosisQuestName, notifyApotheosisQuestSync } from './apotheosisQuestIds.js';
 
 export {
   CULT_FOUND_FAITH_COST,

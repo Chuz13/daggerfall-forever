@@ -183,7 +183,9 @@ export function syncBayInfluenceLayer(prev, snapshot, mode, maps, canvas) {
     : lctx.createImageData?.(w, h);
   if (!img?.data) return null;
 
+  // BAY-OWN: Iliac Bay POLITIC.PAK LUT (0..61); Outer Tamriel (62..70) is rendered in syncContinentInfluenceLayer below
   const lut = new Array(62);
+  // BAY-OWN: Iliac Bay region indices 0..61
   for (let r = 0; r < 62; r++) {
     lut[r] = rgbaForRegionMode(snapshot.regions[r], mode);
   }
@@ -197,6 +199,7 @@ export function syncBayInfluenceLayer(prev, snapshot, mode, maps, canvas) {
       const px = gx * 2;
       const politic = maps.getPoliticIndex(px, py) | 0;
       const reg = politic === 64 ? 31 : (politic >= 128 ? politic - 128 : -1);
+      // BAY-OWN: clamp POLITIC.PAK lookup to Iliac Bay 0..61
       if (reg < 0 || reg >= 62) continue;
       const rgba = lut[reg];
       if (rgba[3] === 0) continue;

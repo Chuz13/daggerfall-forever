@@ -1,6 +1,8 @@
 // @ts-check
 // Pure predicates and helpers for fast offline save loading (no network/realm changes).
 
+import { appStorage } from '../appStorage.js';
+
 /** One-line hotfix kill-switch for all offline fast-boot / fast-load optimizations. */
 export const FAST_OFFLINE_BOOT = true;
 
@@ -21,11 +23,11 @@ export function fastOfflineBootOn({
   const p = params?.get?.('fastboot');
   if (p === 'off' || p === '0' || p === 'false') return false;
   try {
-    const st = storage ?? globalThis.localStorage;
+    const st = storage ?? appStorage();
     const v = st?.getItem?.('df_fast_offline_boot');
     if (v === 'off' || v === '0' || v === 'false') return false;
   } catch {
-    /* localStorage unavailable */
+    /* appStorage unavailable */
   }
   return true;
 }

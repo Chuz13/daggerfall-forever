@@ -4399,7 +4399,7 @@ export class HeldMapWindow {
     const riskLine = regionValid ? getRegionRiskLine(region, { online: this._zoneLaws() }) : null;
     if (riskLine) crisisLines.unshift(riskLine);
     const apoPlayer = this.deps.playerEntity?.() ?? getActiveApotheosisPlayer?.() ?? null;
-    if (regionValid && this._apoMapMode !== 'off') {
+    if (regionValid && this._apoMapMode && this._apoMapMode !== 'off') {
       const line = formatRegionInfluenceLine(this._readApotheosisSnap(), region, this._apoMapMode);
       if (line) crisisLines.unshift(line);
     } else if (regionValid && isAscendedGod(apoPlayer)) {
