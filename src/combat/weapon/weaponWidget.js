@@ -1120,7 +1120,8 @@ export function createWeaponWidget({
       w.inertiaForwardCurrent = i.inertiaForwardCurrent;
       w.scale = [w.scale[0] + i.scale[0], w.scale[1] + i.scale[1]];
       w.position = [w.position[0] + i.delta[0], w.position[1] + i.delta[1]];
-      w.swayDx.inertia += i.delta[0];
+      w.swayDx.inertia += i.inertiaCurrent[0];
+      w.swayDx.bob += i.delta[0] - i.inertiaCurrent[0];
       w.armsPosition = [w.armsPosition[0] + i.delta[0], w.armsPosition[1] + i.delta[1]]; // DISC14-C: the arms lag the look as the sprite does
     }
     // DoubleScaleTextures (0x2248-0x22b1): the doubled idle sits half its size in, so its corner stays where the classic one was.
@@ -1355,7 +1356,8 @@ export function createWeaponWidget({
         rotate: slid.rotate,
         tracker,
         config: cfg,
-        attacking: true,
+        // Bow release must not draw stale nocked-arrow motion-blur ghost trails while the 3D arrow flies.
+        attacking: ctx.weaponType !== T.Bow,
         dt: w.dt ?? 0,
         offsetHeight: w.weaponOffsetHeight,
       });
