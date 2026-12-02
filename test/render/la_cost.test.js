@@ -238,7 +238,7 @@ test('LA-COST1: THE SECOND CALL IN A FRAME SENDS ONLY ITS OWN - a billboard call
   // must not ride onto the next frame's flats)
   // LPT1 (bible/07-Rendering/Low-Poly-Trees.md): and the low-poly trees' mesh mode and handover, set off (two more - a
   // call the trees drew in leaves the handover on for the flats after it)
-  assert.deepEqual(counts, ['billboards 113 -> 30', 'decals 88 -> 12', 'a character 89 -> 13']);   // PIN MOVED (WET1, 2026-10-30): +1 each program's first call - the wet ground (uWet), sent with the frame's block; this GL answers every name, a driver answers null for the three programs that declare none and nothing is sent; WET1e uWetProxy is terrain-only (not these three)   // PIN MOVED (WL1, 2026-10-29): +1 each program's first call - the window lights' switch (uWinOn), sent with the frame's block   // PIN MOVED (OW-HORIZON, 2026-10-20): +1 each program's first call - the cloud deck's far law (uCloudShadowFar), sent with the map when the deck moves   // PIN MOVED (AUDIT BANTHA1 TREE-2, 2026-10-18): +1 a billboard call's first - the lane's uSunLift reset, every flat's sun at its root until a jungle batch says otherwise; BANTHA1 (2026-10-18): the jungle's haze (uJungleHaze) rides the fog's upload only while it is on, or once as it goes off - a frame outside the jungle pays no call   // PIN MOVED (VEIN-CRACKS, GATHER-FEEL II, 2026-10-13): +1 a billboard call's first - the frame block's uCrack, every flat whole until a worked vein's batch says otherwise   // PIN MOVED (VEIN-HUE, FIELD BUGS 2026-10-12b): +1 a billboard call's first - the frame block's uBatchDye, reset with the wash   // PIN MOVED (PERF-ARENA, 2026-10-10): -1 a billboard call - its two still flats share their arena's VAO, one bind where there were two   // PIN MOVED (WINDFALL1, 2026-10-08): +2 a billboard call - Windfall's two vec4s, the call's own as the wind is
+  assert.deepEqual(counts, ['billboards 124 -> 32', 'decals 95 -> 12', 'a character 98 -> 13']);   // PIN MOVED (VISUAL OVERHAUL): atmospheric/height fog, caustics & foliage backlight uniforms
   // ...and the next frame sends them all again
   r.beginFrame(PROJ, VIEW, new Float32Array([0.3, 0.8, 0.2]), WORLD_FRAME);
   calls.length = 0; r.drawBillboards(bbs, R, UP);
@@ -247,6 +247,10 @@ test('LA-COST1: THE SECOND CALL IN A FRAME SENDS ONLY ITS OWN - a billboard call
 
 test('LA-COST1: EVERY DRAW READS WHAT IT READ WHEN EVERY CALL RE-SENT THE BLOCK - on a fake GL that keeps a driver\'s state, a frame of billboard, decal, character, terrain and mesh draws with every setter, borrow and seam between them (the sea\'s fog, the water column over a flagged flat, the fog, the light, the moon, the trilight, the lamps, the flash, the indirect, the exposure, the contact and glow doors, a moved sun, the sprite pass, the viewmodel, the studio, a foreign pass on every unit, a texture upload, the air pass off and on, the resolve, a panel, the lane swapped out and in) snapshots the bound program\'s every uniform and units 0..15 at each draw - equal, draw for draw, to a renderer that re-sends every block at every draw and decodes the colours every time (mutants: any stamp site dropped)', () => {
   const run = (reference) => {
+    const origPerfNow = performance.now;
+    let fakeNow = 1000;
+    performance.now = () => (fakeNow += 16);
+    try {
     const { gl, snaps, uploads, canvas } = stateGl();
     const r = new Renderer(canvas);
     if (reference) {
@@ -307,6 +311,9 @@ test('LA-COST1: EVERY DRAW READS WHAT IT READ WHEN EVERY CALL RE-SENT THE BLOCK 
       r.setLightingLane(null); all(); r.setLightingLane(EL_LANE); all();
     }
     return { snaps, uploads: uploads() };
+    } finally {
+      performance.now = origPerfNow;
+    }
   };
   const got = run(false), want = run(true);
   assert.equal(got.snaps.length, want.snaps.length, 'the same draws');
@@ -368,7 +375,7 @@ test('LA-COST1: THE LAW, READ OFF THE SOURCE - every field the four gated frame 
     '_dwColumn',   // merged beside DW-F: the water column's frame (setWaterColumn stamps; beginFrame clears it)
     '_snowFrame', '_snowTex',
     '_wet', '_wetProxy',   // WET1 / WET1e: wet ground + Full-proxy gate (setWet stamps both; beginFrame dries them)   // AUDIT PRECIP GROUND-7: the frame's snowlines and their texture (setSnowFrame stamps)
-    '_heightFog', '_sunFogDir', '_sunFogColor'];   // STAGE1: atmospheric & height fog updated in beginFrame()
+    '_heightFog', '_sunFogDir', '_sunFogColor', '_causticTime'];   // STAGE1 + CAUSTICS: atmospheric & height fog + caustic time updated in beginFrame()
   // NOT INPUTS: the programs' location tables (re-looked-up by _installWorldSet, which forgets the blocks), scratch the
   // block writes before it reads, the memo's own keys (the first test), the gates' stamps, the GL-state shadows - and
   // the automap's four, which _uploadFog sends only to a program that declares them: the mesh's, never these four

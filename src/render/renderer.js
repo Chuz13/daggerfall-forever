@@ -1959,6 +1959,7 @@ export class Renderer {
     // (world/deepWater/deepWaterLook.js distanceFogUniforms). A FRAME's, as the cloud
     // deck is: beginFrame clears it and the exterior host sets it after.
     this._dwFog = new Float32Array(20);
+    this._causticTime = 0;
     this._wet = new Float32Array(4);   // the frame's wet ground (setWet), dried by beginFrame
     this._wetProxy = 0;   // Full colour proxy owns winGlint (setWet)
     this._wetRoadTex = null;   // eye-chunk tilemap for the puddle colour proxy
@@ -6014,7 +6015,8 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     // never inherits the last exterior frame's map onto its walls.
     // VC6c: `_deckOwed` keeps it one moment longer, for an image the air pass still owes this frame (airPass.setCloudShadow); `_beginLane` drops it the instant that resolve is done.
     if (this._cloudShadow) { this._deckOwed = this._cloudShadow; this._cloudShadow = null; this._csStamp++; }
-    this._dwFog[0] = 0;   // DW-C: the sea's distance fog is a frame's too - no interior, dungeon or panel inherits it
+    this._dwFog[0] = 0;
+    this._causticTime = (performance.now() % 1e6) * 0.001;   // DW-C: the sea's distance fog is a frame's too - no interior, dungeon or panel inherits it
     this._wet?.fill(0);   // and the wet ground
     this._wetProxy = 0;
     this._wetRoadTex = null; this._wetRoadTileSize = 0; this._wetRoadEco[0] = 0; this._wetRoadEco[1] = 0;   // restashed on drawTerrain
@@ -7033,7 +7035,7 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     if (prog.heightFog) gl.uniform4fv(prog.heightFog, this._heightFog);
     if (prog.sunFogDir) gl.uniform4fv(prog.sunFogDir, this._sunFogDir);
     if (prog.sunFogColor) gl.uniform3fv(prog.sunFogColor, this._sunFogColor);
-    if (prog.causticTime) gl.uniform1f(prog.causticTime, this._lane && this._dwFog[0] > 0.5 && waterCausticsOn() ? (performance.now() % 1e6) * 0.001 : 0);
+    if (prog.causticTime) gl.uniform1f(prog.causticTime, this._lane && this._dwFog[0] > 0.5 && waterCausticsOn() ? this._causticTime : 0);
     // BANTHA1: the jungle's haze while it is on, and once as it goes off (off is [1].x = 0, as a linked program's uniforms
     // start) - no frame outside the jungle pays a call. AUDIT BANTHA1 HAZE-2: what a program holds is the GL PROGRAM's -
     // keyed by it (the bound one: every caller has just used it), never by a location table, which a set's re-install
