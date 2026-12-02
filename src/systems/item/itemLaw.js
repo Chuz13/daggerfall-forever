@@ -138,8 +138,10 @@ export const ITEM_LAW_VERSION = 16;   // 15, DRAGON5: the Dwarven Dragon (1820) 
 
 const T = ENCHANTMENT_TYPES;
 const TYPE_KEY = Object.freeze(Object.fromEntries(Object.entries(T).map(([k, v]) => [v, k])));
+const NECRO_GRIMOIRE_LAW_ROW = Object.freeze({ index: 585, name: 'Grimoire of the Worm', baseWeight: 2.0, hitPoints: 100, basePrice: 5000, rarity: 10 });
+const MORTAR_PESTLE_LAW_ROW = Object.freeze({ index: 586, name: 'Mortar and Pestle', baseWeight: 1.5, hitPoints: 100, basePrice: 120, rarity: 5 });
 /** The templates whose homes cannot load headless, by index - their rows, as the homes register them. */
-const LAW_ONLY = new Map(/** @type {any[]} */ ([...RRI_TEMPLATES, ...FORAGING_TEMPLATES, ...REST_ITEM_ROWS, ...DEEP_WATERS_FISH_TEMPLATES, WEIR_KEY_LAW_ROW, SOUL_CAKE_LAW_ROW, HEARTH_OFFERING_LAW_ROW, STARGLASS_LAW_ROW, LOCKPICK_LAW_ROW]).map((t) => [t.index, t]));
+const LAW_ONLY = new Map(/** @type {any[]} */ ([...RRI_TEMPLATES, ...FORAGING_TEMPLATES, ...REST_ITEM_ROWS, ...DEEP_WATERS_FISH_TEMPLATES, WEIR_KEY_LAW_ROW, SOUL_CAKE_LAW_ROW, HEARTH_OFFERING_LAW_ROW, STARGLASS_LAW_ROW, LOCKPICK_LAW_ROW, NECRO_GRIMOIRE_LAW_ROW, MORTAR_PESTLE_LAW_ROW]).map((t) => [t.index, t]));
 /** A template the port knows: the live registry's row, or a law-only row. */
 export const lawTemplate = (/** @type {unknown} */ i) => (Number.isInteger(i) ? templateByIndex(i) ?? LAW_ONLY.get(/** @type {number} */ (i)) ?? null : null);
 
@@ -160,6 +162,7 @@ export const CUSTOM_TEMPLATE_GROUPS = Object.freeze({
   Gems: Object.freeze([570, 571, ...GEM_GRADE_TEMPLATES]),   // GEM2: the graded gems (systems/gems.js)
   Jewellery: Object.freeze([]),
   Furniture: Object.freeze([696, 697, 698, 699]),
+  MiscItems: Object.freeze([585, 586]),   // Grimoire of the Worm (585), Mortar and Pestle (586)
   Transportation: Object.freeze([DRAGON_MOUNT_TEMPLATE]),   // DRAGON5: the tamed dragon (systems/dragon/dragonMount.js)
 });
 const CUSTOM_GROUP_OF = new Map(Object.entries(CUSTOM_TEMPLATE_GROUPS).flatMap(([g, list]) => list.map((i) => /** @type {[number, string]} */ ([i, g]))));

@@ -180,7 +180,7 @@ test('INT1: the templates the law knows - every custom index a producer mints in
   assert.deepEqual(keyRow, { ...WEIR_KEY_LAW_ROW });
   assert.equal(name, EG_TEXT.keyName);
   assert.ok(Number.isInteger(worldTextureArchive) && Number.isInteger(worldTextureRecord));
-  assert.deepEqual(Object.keys(CUSTOM_TEMPLATE_GROUPS), ['Weapons', 'Armor', 'Gems', 'Jewellery', 'Furniture', 'Transportation']);   // PIN MOVED (DRAGON5): the tamed dragon's Transportation row
+  assert.deepEqual(Object.keys(CUSTOM_TEMPLATE_GROUPS), ['Weapons', 'Armor', 'Gems', 'Jewellery', 'Furniture', 'MiscItems', 'Transportation']);   // PIN MOVED (DRAGON5 & NECRO): tamed dragon Transportation + Necro MiscItems (#585/#586)
   const dagger = honest((it) => it.group === 'Weapons' && it.templateIndex === 113 && !it.rarity && !it.magic, 'a dagger');
   assert.equal(itemWorth(dagger), dagger.value, 'an honest price counts whole');
   assert.equal(itemWorth({ ...dagger, value: 1e12 }), worthCeiling(dagger), 'a forged price counts no further than the ceiling');

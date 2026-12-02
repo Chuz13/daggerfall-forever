@@ -336,7 +336,13 @@ test('AoE Ally FF: DoT rounds and direct AreaAtRange missile flight respect sett
   // 2) AoE DoT round 2+ via runMagicRoundsFor keeps fromPlayer=false
   ally.entity.stats.willpower = 0;
   foeHurts.length = 0;
-  magic.explodeAt([0, 0.5, 3], fireballDotSpell(), 5, [0, 0, -5], { entity: player });
+  const origRandom = Math.random;
+  Math.random = () => 0.01; // deterministic roll so initial DoT is not resisted
+  try {
+    magic.explodeAt([0, 0.5, 3], fireballDotSpell(), 5, [0, 0, -5], { entity: player });
+  } finally {
+    Math.random = origRandom;
+  }
   assert.ok(foeHurts.some((h) => h.id === 'allyDot' && h.fromPlayer === false && h.round === true), 'initial DoT round is noAggro');
 
   foeHurts.length = 0;

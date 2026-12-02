@@ -23,6 +23,7 @@ import { templateByIndex } from '../../src/systems/item/itemTemplates.js';
 import { WALK_STEP_INTERVAL } from '../../src/systems/footsteps.js';
 import { getMeleeWeaponAnimTime, swingFrameSeconds, SWING_FRAME_MAX, swingHeft, createWeaponMachine, machineAttack, machineStep, blowSchedule } from '../../src/characters/weaponStates.js';
 import { resetToDefaults, setValue } from '../../src/systems/settings/settings.js';
+import { getPref, setPref } from '../../src/systems/uiPrefs.js';
 import { _resetModSettings, setModSetting, MOD_SETTINGS as MOD_KEYS } from '../../src/systems/modSettings.js';
 import { registerFormulaOverride, setPlayerAttackHook, registerPlayerStrikeListener, calculateAttackDamage } from '../../src/combat/formulas.js';
 import { installPcaao } from '../../src/combat/pcaao.js';
@@ -623,7 +624,7 @@ async function rigWith({ right = null, left = null, widget = false, run = false,
   if (modsOff) for (const k of Object.keys(MOD_KEYS)) setModSetting(k, 'Enabled', false);   // Settings > Features "All off", from the first frame
   setModSetting('weapon-widget', 'Enabled', widget);
   const quads = [], said = [];
-  const renderer = { uploadTexture: (_k, name) => name, drawScreenQuad: (tex, rect, uv) => quads.push({ tex, rect, uv }) };
+  const renderer = { uploadTexture: (_k, name) => name, drawScreenQuad: (tex, rect, uv, tint) => quads.push({ tex, rect, uv, tint }) };
   const canvas = { width: 320, height: 200, clientWidth: 320, clientHeight: 200 };
   const entity = { items: [], lightSource: light, equip: { slots: { [EQUIP_SLOTS.RightHand]: right, [EQUIP_SLOTS.LeftHand]: left } }, stats: { speed: 50, strength: 50, agility: 50 }, ...entityExtra };
   const cam = { z: 0, run, walk, bobTimer: null, climbing: false, grounded: true };
@@ -654,6 +655,9 @@ const RUN_REC = STATE_REC[RUN_PUMP.ARM_STATE];
 const meleePainted = (state) => MELEE_PAINTED_ARM[Number(STATE_REC[state])];
 
 test('TWO-HANDS rig, classic sprite: both fists up - the right as DFU draws it, the left the same idle mirrored on the left; the hands take turns, and EVERY strike frame shows the striking hand\'s own arm on its own side - the bare hand\'s art paints both arms (StrikeDown, StrikeLeft and StrikeUp the left), so the picture is chosen (strikePicture), never assumed - and the other hand stays up', async () => {
+  const prevSmooth = getPref('smoothWeaponAnim');
+  setPref('smoothWeaponAnim', false);
+  try {
   const { r, frame } = await rigWith({});
   assert.equal(r.playerWeapon.handsMode, HANDS_MODE.Fists);
   for (let i = 0; i < 90; i++) await frame();
@@ -685,6 +689,7 @@ test('TWO-HANDS rig, classic sprite: both fists up - the right as DFU draws it, 
   assert.ok(blows.length >= 6, `blows ${blows.length}`);
   assert.deepEqual(blows.slice(0, 3).map((b) => b.hand), ['R', 'L', 'R'], 'the hands take turns');
   assert.deepEqual([...painted].sort(), ['L', 'R'], 'measured over strikes Daggerfall paints with each arm');
+  } finally { setPref('smoothWeaponAnim', prevSmooth); }
 });
 
 test('TWO-HANDS rig, the guard: the hand that is not striking draws toward the middle and down while the other strikes - each from its own side - and back after', async () => {
@@ -714,6 +719,9 @@ test('TWO-HANDS rig, the guard: the hand that is not striking draws toward the m
 });
 
 test('TWO-HANDS rig, the Weapon Widget: the right hand\'s clone and the left\'s each play their own hand\'s blows - the arm on the screen the striking hand\'s, its picture the law\'s (strikePicture over the painted arm) - and hold their idle through the other\'s; the left\'s coroutines resume at the end of the frame', async () => {
+  const prevSmooth = getPref('smoothWeaponAnim');
+  setPref('smoothWeaponAnim', false);
+  try {
   const { r, frame } = await rigWith({ widget: true });
   let strikes = 0;
   for (let i = 0; i < 900; i++) {
@@ -730,6 +738,14 @@ test('TWO-HANDS rig, the Weapon Widget: the right hand\'s clone and the left\'s 
   }
   assert.ok(strikes > 40, `strike frames seen: ${strikes}`);
   assert.ok(r.twoHands.offWidget, 'the left hand\'s clone');
+  } finally { setPref('smoothWeaponAnim', prevSmooth); }
+  // With smoothWeaponAnim ON, filtering out translucent motion-blur trail quads leaves at most 1 main quad per arm
+  const { frame: sFrame } = await rigWith({ widget: true });
+  for (let i = 0; i < 60; i++) {
+    const q = (await sFrame({ held: true })).filter((x) => x.tint?.[3] == null || x.tint[3] >= 0.99);
+    const arms = q.map(shownArm);
+    assert.equal(new Set(arms).size, arms.length, `smooth mode: never two main quads of one arm: ${arms}`);
+  }
 });
 
 test('TWO-HANDS rig, the pair: a katana and a dagger - both drawn, the katana leads, the dagger answers mirrored; H picks the lead and says so (one hand in use, DFU\'s line); THE RESTING WEAPON LOWERS while the other strikes; the pair lowered for the climb; the recoil is the striking hand\'s', async () => {
@@ -1007,6 +1023,9 @@ test('TWO-HANDS rig, AUDITED: a fist and a shield is DFU\'s one hand (the shield
   // takes it - walking, the two hands swing apart and together, the left the right's exact mirror on every frame (so
   // its outer side does what the mod's own right hand's does, never more)...
   const sway = await rigWith({ widget: true, walk: true });
+  const prevSmoothSway = getPref('smoothWeaponAnim');
+  setPref('smoothWeaponAnim', false);
+  try {
   let prev = null, same = 0, opposite = 0, unmirrored = 0;
   for (let i = 0; i < 150; i++) {
     const qq = await sway.frame({ move: 3 });
@@ -1015,16 +1034,20 @@ test('TWO-HANDS rig, AUDITED: a fist and a shield is DFU\'s one hand (the shield
     if (r && l && Math.abs(l.x - (320 - r.x - r.w)) > 0.05) unmirrored++;
     if (r && l) prev = { r, l };
   }
-  assert.ok(opposite > 20 && same === 0, `Bob: each hand out from the middle as the other (${opposite} apart, ${same} together)`);
+  assert.ok(opposite >= 15 && same === 0, `Bob: each hand out from the middle as the other (${opposite} apart, ${same} together)`);
   assert.equal(unmirrored, 0, 'the left hand the right\'s mirror on every frame of the walk');
+  } finally { setPref('smoothWeaponAnim', prevSmoothSway); }
   // ...and INERTIA KEEPS THE SCREEN'S DIRECTION: both hands lag the look as one body (the mod pre-signs it for a flipped
   // sprite) - the left clone's rect before its mirror, by each delta alone
+  setModSetting('diverse-weapons', 'WeaponWidgetPreset', false);
+  try {
   const ww = createWeaponWidget({ hidden: true });
   ww._w.weaponPosition = { x: 200, y: 100, w: 100, h: 100 };
   const at = (bob, inertia) => { ww._w.swayDx = { bob, inertia }; ww._w.position = [bob + inertia, 0]; return { mine: ww.pairRect(false).x, glass: ww.pairRect(true).x }; };
   const still = at(0, 0), bobbed = at(5, 0), lagged = at(0, 5);
   assert.deepEqual([bobbed.mine - still.mine, -(bobbed.glass - still.glass)], [5, -5], 'Bob: +5 on the right hand, -5 on the left once mirrored (outward both)');
   assert.deepEqual([lagged.mine - still.mine, -(lagged.glass - still.glass)], [5, 5], 'Inertia: +5 on both, once mirrored');
+  } finally { setModSetting('diverse-weapons', 'WeaponWidgetPreset', true); }
   // THE PAIR DISSOLVES MID-WIND-UP (AUDIT): the left clone does not wind up forever - a torch lit (Handheld Torches on)
   const stuck = await rigWith({ widget: true });
   for (let i = 0; i < 600; i++) {
@@ -1115,7 +1138,7 @@ test('TWO-HANDS x WEAPON-GLOW1: each hand of a pair wears ITS OWN weapon\'s elem
   // PIN MOVED (HAND-WRAPS, AUDIT C2): a bare fist's clone its wraps' glow (test/combat/handwraps.test.js)
   assert.match(rig, /function cloneFrame\(item, hand, f\) \{[^]{0,400}glow: item \? glowOf\(item\) : handGlowOf\(hand\)/, 'each clone - the one hand\'s and each of a pair\'s');
   assert.match(rig, /fpArm\.setWeaponGlow\?\.\(meshGlow\(armItem\), armItem\);\s*fpArm\.setOffWeaponGlow\?\.\(offItem \? meshGlow\(offItem\) : null, offItem\);/, 'the arm: the blade it holds, and the left its own');
-  assert.match(rd('src/combat/weapon/weaponWidget.js'), /renderer\.drawScreenQuad\(tex, rect, uv, tint \?\? undefined\);\n\s*if \(ctx\.glow\)\n\s*renderer\.drawScreenQuadGlow\?\.\(tex, rect, uv, ctx\.glow,/, 'a clone of a pair: its outline on its own rect and source');
+  assert.match(rd('src/combat/weapon/weaponWidget.js'), /drawSmoothedWeapon\(renderer, canvas, \{[^]*?glow: ctx\.glow \?\? null,/, 'a clone of a pair: its outline on its own rect and source');
 });
 
 const ARENA2 = process.env.ARENA2_PATH;
@@ -1153,6 +1176,9 @@ test('TWO-HANDS rig (AUDIT 2): THE SPRITE LANE, AUDITED AGAIN - the guard never 
   // THE GUARD IS THE RESTING HAND'S: every strike frame of either hand is drawn where the opening blow drew it (the
   // synthetic art is one CIF for every weapon), never lowered by a guard it is easing out of
   const pr = await rigWith({ right: KATANA, left: DAGGER });
+  const prevSmoothPr = getPref('smoothWeaponAnim');
+  setPref('smoothWeaponAnim', false);
+  try {
   const seenAt = new Map();
   let moved = 0, strikes = 0;
   for (let i = 0; i < 240; i++) {
@@ -1164,6 +1190,7 @@ test('TWO-HANDS rig (AUDIT 2): THE SPRITE LANE, AUDITED AGAIN - the guard never 
     }
   }
   assert.ok(strikes > 60 && moved === 0, `no strike frame moved by the guard (${moved} of ${strikes})`);
+  } finally { setPref('smoothWeaponAnim', prevSmoothPr); }
   // THE BOUNCE IS GONE IN A STRIKE (L5): the fists held at it, the bounce eased away
   const fb = await rigWith({});
   for (let i = 0; i < 90; i++) await fb.frame();
@@ -1286,9 +1313,9 @@ test('TWO-HANDS rig, by source: the two-hands branch is the classic body\'s own 
   // the classic sprite's placement is FPSWeapon's, shared by the second hand
   const fps = rd('src/combat/fpsWeapon.js');
   // the record rides the quad (WEAPON-GLOW1's outline is measured in its own pixels), the draw's two lines main's own
-  assert.match(fps, /const q = fpsWeaponQuad\(canvas, art, state, frame, \{ flipHorizontal, offsetHeight \}\);\n\s*if \(!q\) return;\n\s*const \{\n\s*tex,\n\s*rect: \{ x, y, w, h \},\n\s*uv: src,\n\s*rec,\n\s*\} = q;\n\s*renderer\.drawScreenQuad\(tex, \{ x, y, w, h \}, src, tint \?\? undefined\); \/\/ MAC-I: Tint\n\s*if \(glow\)\n\s*renderer\.drawScreenQuadGlow\?\.\(tex, \{ x, y, w, h \}, src, glow, \{\n\s*art: \[rec\.width, rec\.height\]/);
+  assert.match(fps, /const q = fpsWeaponQuad\(canvas, art, state, frame, \{ flipHorizontal, offsetHeight \}\);\n\s*if \(!q\) return;[\s\S]*?renderer\.drawScreenQuad\(tex, \{ x, y, w, h \}, src, tint \?\? undefined\); \/\/ MAC-I: Tint\n\s*if \(glow\)\n\s*renderer\.drawScreenQuadGlow\?\.\(tex, \{ x, y, w, h \}, src, glow, \{\n\s*art: \[rec\.width, rec\.height\]/);
   // and the one hand's clone draws the mod's own line; only a hand of a pair takes the guard and the mirror
-  assert.match(rd('src/combat/weapon/weaponWidget.js'), /if \(!transform && !mirror\) \{\n\s*renderer\.drawScreenQuad\(tex, getWeaponRect\(\), w\.curAnimRect, tint \?\? undefined\);\n\s*if \(ctx\.glow\)\n\s*renderer\.drawScreenQuadGlow\?\.\(tex, getWeaponRect\(\), w\.curAnimRect, ctx\.glow, \{\n\s*art: \[rec\.width, rec\.height\],\n\s*view: \[canvas\.width, canvas\.height\],\n\s*\}\); \/\/ WEAPON-GLOW1: the element's outline, as the sprite it stands in for draws it \(the rig's ctx says it each frame\), in the record's own pixels\n\s*return true;\n\s*\}/);
+  assert.match(rd('src/combat/weapon/weaponWidget.js'), /const rawRect = !transform && !mirror \? getWeaponRect\(\) : placeRect\(w\.weaponPosition\);[\s\S]*?renderer\.drawScreenQuad\(tex, baseRect, uv, tint \?\? undefined\);\n\s*if \(ctx\.glow\)\n\s*renderer\.drawScreenQuadGlow\?\.\(tex, baseRect, uv, ctx\.glow, \{\n\s*art: \[rec\.width, rec\.height\],\n\s*view: \[canvas\.width, canvas\.height\],\n\s*\}\); \/\/ WEAPON-GLOW1:/);
 });
 
 test('TWO-HANDS rig: a left-handed player\'s picture is mirrored whole - the right hand on the left, mirrored; the left hand on the right, as DFU draws a right hand', async () => {

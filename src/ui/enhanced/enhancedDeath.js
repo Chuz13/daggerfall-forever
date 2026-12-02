@@ -39,6 +39,7 @@ import { bindings, swallowBrowserKey } from '../input.js';
 import { codeForAction } from '../../systems/inputActions.js';
 import { buttonText } from '../../systems/controlsConfig.js';
 import { drawGameLogPane, releaseGameLogPane } from '../gameLogPane.js';
+import { listenWindowKeys } from '../windowStack.js';
 
 export const ENHANCED_DEATH_ID = 'enhanced-death';
 const STALE_MS = 350;
@@ -130,7 +131,7 @@ function build(screen) {
 
 function closeDeathLogModal() {
   if (logKeyHandler) {
-    document.removeEventListener?.('keydown', logKeyHandler, false);
+    logKeyHandler();
     logKeyHandler = null;
   }
   if (logModal) {
@@ -160,7 +161,7 @@ function toggleDeathLogModal(root) {
   root.append(modal);
   logModal = modal;
   drawGameLogPane(body, { selectLatestEncounter: true });
-  logKeyHandler = (e) => {
+  logKeyHandler = listenWindowKeys(modal, (e) => {
     if (!logModal) return;
     swallowBrowserKey(e);
     if (e.key === 'Escape') {
@@ -170,8 +171,7 @@ function toggleDeathLogModal(root) {
       return;
     }
     e.stopPropagation();
-  };
-  document.addEventListener?.('keydown', logKeyHandler, false);
+  });
 }
 
 /** One frame of the enhanced death screen - called from DeathScreen.draw

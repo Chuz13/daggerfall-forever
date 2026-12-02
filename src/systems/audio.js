@@ -155,7 +155,7 @@ export const limiterTrim = ({ threshold, ratio } = LIMITER) => 10 ** ((0.6 * thr
 
 export const _presetImpulses = new WeakMap();
 
-class AudioEngine {
+export class AudioEngine {
   constructor() {
     this.ctx = null;
     this.snd = null;

@@ -13,7 +13,8 @@
 // them out for good (legacyHost.js found). Its own words on the Plus face (the popup), the three side by side.
 // Offline the mod's own switch in Features does that for every character, and the question keeps its two.
 import { LevelingChoiceScreen } from '../levelingChoice.js';
-import { MODELS, NO_LINEAGE } from '../../systems/legacy/family.js';
+import { MODELS } from '../../systems/legacy/family.js';
+import { NO_LINEAGE } from '../../systems/legacy/casual.js';
 import { legacySettings } from '../../systems/legacy/settings.js';
 import { isOnlinePage } from '../../systems/online/onlineLane.js';
 import { t } from '../../systems/textManager.js'; // CASUAL-LIFE: the new words through the text core
@@ -45,9 +46,9 @@ export const LEGACY_CHOICE_TEXT = Object.freeze({
 /** Each answer's short tag on the Plus face. LEGACY-CHOICE: no lineage is the game's own death, tagged with the word the
  *  leveling question gives the game as it always was (LEVELING_FACE_TAGS) - not its title said twice. */
 export const LEGACY_MODEL_TAGS = Object.freeze({
-  [MODELS.dynasty]: 'No death cost',
-  [MODELS.enduring]: 'Not permadeath',
-  [MODELS.bloodline]: 'Permadeath',
+  dynasty: 'No death cost',
+  enduring: 'Not permadeath',
+  bloodline: 'Permadeath',
   [NO_LINEAGE]: 'No death cost',
 }); // CASUAL-LIFE
 

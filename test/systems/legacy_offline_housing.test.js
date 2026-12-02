@@ -253,7 +253,7 @@ test('LEGACY + OFFLINE HOUSING: localization strings format correctly in English
     );
     assert.match(
       t('features.offlineHousing.note', ''),
-      /families of Project Legacy live in them too/
+      /Buy and sell homes at the front door across all towns and hamlets/
     );
 
     // Russian

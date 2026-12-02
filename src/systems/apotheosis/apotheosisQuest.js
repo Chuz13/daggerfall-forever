@@ -7,7 +7,7 @@
 import { ActionTemplate } from '../quest/actions.js';
 import { t } from '../textManager.js';
 import { registerPortQuestLocalization } from '../quest/localizedQuest.js';
-import { APOTHEOSIS_QUEST_NAME, isApotheosisQuestName } from './apotheosisQuestIds.js';
+import { APOTHEOSIS_QUEST_NAME, isApotheosisQuestName, registerApotheosisQuestSync } from './apotheosisQuestIds.js';
 
 const TARGET_RANK = Object.freeze({
   siege: 1,
@@ -346,3 +346,4 @@ export function notifyApotheosisQuestSync(entity = null) {
   if (!machine || !target) return null;
   return syncApotheosisQuests(machine, target);
 }
+registerApotheosisQuestSync(notifyApotheosisQuestSync);

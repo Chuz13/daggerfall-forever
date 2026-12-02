@@ -17,6 +17,7 @@
     "preview": "vite preview",
     "test": "node tools/testShards.mjs 1/1",
     "test:offline": "node tools/testOffline.mjs",
+    "test:dff": "node tools/testDff.mjs",
     "stress:offline": "node tools/offlineStressProbe.mjs",
     "boot:test": "node tools/worldBootProbe.mjs",
     "audit:dfu": "node tools/dfuPlayerAudit.mjs",

@@ -11,6 +11,9 @@ import {
 import { SOUL_TRAP_TEMPLATE, fillEmptyTrap } from '../../src/systems/mysticism.js';
 import { serviceDestination } from '../../src/systems/guild/guildServiceFlow.js';
 import { ENEMY_BASICS } from '../../src/characters/enemy/enemyBasics.js';
+import { playerEntity } from '../../src/characters/playerEntity.js';
+import { getReputation, setReputation } from '../../src/systems/faction/factionRep.js';
+import { MAGES_GUILD_FACTION_ID } from '../../src/systems/living/reputationConsequences.js';
 
 const soulPointsOf = (t) => ENEMY_BASICS[t]?.soulPts ?? 0;
 
@@ -39,14 +42,33 @@ test('X6: the stock is mostly EMPTY gems - FailedRoll(25) is true three times in
   // Dice100.FailedRoll(25) is `Random.Range(0,100) >= 25`, and the
   // TRUE branch is the empty trap. It reads backwards until you notice
   // an empty gem is the one a Soul Trap caster actually needs.
-  let empty = 0, filled = 0;
-  for (let day = 0; day < 400; day++) {
-    for (const g of stockSoulGems({ quality: 20, gameMinutes: day * 1440 }, { soulPointsOf })) {
-      if (g.trappedSoulType === null) empty++; else filled++;
+  const hadStore = playerEntity.factionRep;
+  playerEntity.factionRep = { dict: new Map([[MAGES_GUILD_FACTION_ID, { rep: 50 }]]) }; // RCF: trusted Mages Guild standing allows filled soul gems
+  try {
+    let empty = 0, filled = 0;
+    for (let day = 0; day < 400; day++) {
+      for (const g of stockSoulGems({ quality: 20, gameMinutes: day * 1440 }, { soulPointsOf })) {
+        if (g.trappedSoulType === null) empty++; else filled++;
+      }
     }
+    const share = empty / (empty + filled);
+    assert.ok(share > 0.68 && share < 0.82, `about three quarters empty, got ${share.toFixed(3)}`);
+  } finally {
+    if (hadStore === undefined) delete playerEntity.factionRep;
+    else playerEntity.factionRep = hadStore;
   }
-  const share = empty / (empty + filled);
-  assert.ok(share > 0.68 && share < 0.82, `about three quarters empty, got ${share.toFixed(3)}`);
+});
+
+test('X6 + RCF: low Mages Guild standing downgrades high-soul filled gems to empty', () => {
+  const hadStore = playerEntity.factionRep;
+  playerEntity.factionRep = { dict: new Map([[MAGES_GUILD_FACTION_ID, { rep: 0 }]]) }; // < 25 restricts rare/daedric souls (>= 250 pts)
+  try {
+    const restricted = stockSoulGems({ quality: 20, gameMinutes: 0 }, { soulPointsOf: () => 500 });
+    assert.ok(restricted.length > 0 && restricted.every((g) => g.trappedSoulType === null), 'low standing downgrades high-soul gems to empty');
+  } finally {
+    if (hadStore === undefined) delete playerEntity.factionRep;
+    else playerEntity.factionRep = hadStore;
+  }
 });
 
 test('X6: an empty trap is a flat 5000, written over the template basePrice of 500', () => {

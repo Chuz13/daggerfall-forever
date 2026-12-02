@@ -70,6 +70,9 @@ test('LIVING_WORDS: all 26 catalog locales have localized non-English strings fo
     'living.naval.choiceLaw',
     'living.naval.choicePirates',
     'living.plea.optHelp',
+    'living.nemesis.optYield',
+    'living.nemesis.yieldPaid',
+    'living.nemesis.yieldBroke',
   ];
 
   const enCsv = rd('locales/en/Port_Strings.csv');

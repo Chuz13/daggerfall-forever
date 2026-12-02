@@ -685,6 +685,7 @@ function buildGroundGeometry(groundMode, slopeDeg, climateBase, tris, lines) {
 // ---------------------------------------------------------------------------
 // Application Controller
 // ---------------------------------------------------------------------------
+function bootMiniDungeonViewer() {
 const store = new Arena2Store();
 const canvas = /** @type {any} */ (document.getElementById('viewport'));
 const minimapCanvas = /** @type {any} */ (document.getElementById('minimap'));
@@ -1693,3 +1694,8 @@ renderCatalogList();
 loadBlueprintIntoEditor(MINI_DUNGEON_SAMPLE_BLUEPRINTS[0], true);
 dom.arenaStatus.textContent = 'Viewer ready (WebGL2). Select or drop ARENA2 folder, or click Load /arena2 (dev).';
 requestAnimationFrame(frame);
+}
+
+if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+  bootMiniDungeonViewer();
+}

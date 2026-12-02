@@ -303,9 +303,9 @@ test('LA-POST3: the bloom\'s and the shafts\' images are half floats where the G
     const { ap, calls } = pass({ float });
     ap.resize(320, 200);
     const T = ap.targets;
-    for (const k of ['bloom', 'bloomB', 'shaft', 'shaftRaw', 'vol', 'volB']) assert.equal(T[k].float, float, `${k}: ${float ? 'a half float' : 'bytes'}`);
+    for (const k of ['bloom', 'bloomB', 'bloomK1', 'bloomK1Up', 'bloomK2', 'shaft', 'shaftRaw', 'vol', 'volB']) assert.equal(T[k].float, float, `${k}: ${float ? 'a half float' : 'bytes'}`);
     for (const k of ['ao', 'aoBlur', 'volOut']) assert.equal(T[k].float, false, `${k}: bytes - a share, or the tonemapped glow`);
-    assert.equal(calls.filter((c) => c[0] === 'texImage2D' && c[3] === 34842 && c[8] === 5131).length, float ? 6 : 0, 'RGBA16F / HALF_FLOAT: the bloom\'s two, the shafts\' two, the glow\'s two');
+    assert.equal(calls.filter((c) => c[0] === 'texImage2D' && c[3] === 34842 && c[8] === 5131).length, float ? 9 : 0, 'RGBA16F / HALF_FLOAT: the bloom\'s two + Dual Kawase pyramid three, the shafts\' two, the glow\'s two');
     // the probes' read: a float image as FLOAT, a byte image as bytes
     calls.length = 0;
     const b = ap.readTarget('bloom'), a = ap.readTarget('ao');
@@ -327,7 +327,7 @@ test('LA-POST3: the bloom\'s and the shafts\' images are half floats where the G
   assert.equal(Math.round(tail * 255) / 255, 0, 'the byte image held nothing of it');
   assert.ok(shown(tail * gain) >= 3, `the half float holds it: ${shown(tail * gain)} display levels where the byte image showed 0`);
   // by source: the four targets on the one test the glow already takes
-  assert.match(read('src/render/airPass.js'), /bloom: color\(bw, bh, f16\),\n\s*bloomB: color\(bw, bh, f16\),\n\s*shaft: color\(bw, bh, f16\),\n\s*shaftRaw: color\(bw, bh, f16\),/);
+  assert.match(read('src/render/airPass.js'), /bloom: color\(bw, bh, f16\),\n\s*bloomB: color\(bw, bh, f16\),\n\s*bloomK1: color\([^\n]+, f16\),\n\s*bloomK1Up: color\([^\n]+, f16\),\n\s*bloomK2: color\([^\n]+, f16\),\n\s*shaft: color\(bw, bh, f16\),\n\s*shaftRaw: color\(bw, bh, f16\),/);
 });
 
 // ═══ 4. THE EYE IN SIXTEEN BITS ══════════════════════════════════════════════════════════════════════════════════

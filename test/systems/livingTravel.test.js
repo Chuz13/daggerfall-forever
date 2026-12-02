@@ -43,6 +43,7 @@ test('LT-03: Travel interruption formula respects Luck, cooldown, and presence t
     regionIndex: region,
     playerLuck: 50,
     nowMinutes: now,
+    tripMinutes: 720,
     rng: () => 0.01,
   });
 
@@ -54,6 +55,7 @@ test('LT-03: Travel interruption formula respects Luck, cooldown, and presence t
     regionIndex: region,
     playerLuck: 50,
     nowMinutes: now + 60,
+    tripMinutes: 720,
     rng: () => 0.01,
   });
 
@@ -65,10 +67,22 @@ test('LT-03: Travel interruption formula respects Luck, cooldown, and presence t
     regionIndex: region,
     playerLuck: 50,
     nowMinutes: now + 2881,
+    tripMinutes: 720,
     rng: () => 0.01,
   });
 
   assert.equal(second.shouldInterrupt, true);
+
+  // Short journeys (< 180 minutes) are exempt from travel interruptions
+  const shortTrip = evaluateTravelInterruption({
+    regionIndex: region,
+    playerLuck: 50,
+    nowMinutes: now + 6000,
+    tripMinutes: 60,
+    rng: () => 0.01,
+  });
+  assert.equal(shortTrip.shouldInterrupt, false);
+  assert.equal(shortTrip.reason, 'Short journey');
 });
 
 test('LT-03: Event distribution matches 40% peaceful / 30% dilemma / 30% ambush', () => {
@@ -83,32 +97,35 @@ test('LT-03: Event distribution matches 40% peaceful / 30% dilemma / 30% ambush'
   const peaceful = evaluateTravelInterruption({
     regionIndex: region,
     nowMinutes: 10000,
+    tripMinutes: 720,
     rng: peacefulRng,
   });
   assert.equal(peaceful.shouldInterrupt, true);
   assert.equal(peaceful.eventType, TRAVEL_EVENT_TYPE.PEACEFUL_CARAVAN);
 
-  // subRoll in [0.40, 0.70) -> Road Dilemma
+  // subRoll in [0.26, 0.48) -> Road Dilemma
   restoreLivingSaveData(null);
   callCount = 0;
-  const dilemmaRng = () => (callCount++ === 0 ? 0.01 : 0.50);
+  const dilemmaRng = () => (callCount++ === 0 ? 0.01 : 0.35);
 
   const dilemma = evaluateTravelInterruption({
     regionIndex: region,
     nowMinutes: 10000,
+    tripMinutes: 720,
     rng: dilemmaRng,
   });
   assert.equal(dilemma.shouldInterrupt, true);
   assert.equal(dilemma.eventType, TRAVEL_EVENT_TYPE.ROAD_DILEMMA);
 
-  // subRoll >= 0.70 -> Ambush
+  // subRoll in [0.48, 0.68) -> Ambush
   restoreLivingSaveData(null);
   callCount = 0;
-  const ambushRng = () => (callCount++ === 0 ? 0.01 : 0.85);
+  const ambushRng = () => (callCount++ === 0 ? 0.01 : 0.55);
 
   const ambush = evaluateTravelInterruption({
     regionIndex: region,
     nowMinutes: 10000,
+    tripMinutes: 720,
     rng: ambushRng,
   });
   assert.equal(ambush.shouldInterrupt, true);
