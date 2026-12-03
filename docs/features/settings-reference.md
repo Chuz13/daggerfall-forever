@@ -68,6 +68,15 @@ See [Combat Balance & Difficulty](/balance/) for full formulas, preset tables, a
 
 ---
 
+## Combat › Rules & armour
+
+| Setting | Key / Pref | Default | Effect |
+| :--- | :--- | :---: | :--- |
+| **Active block & parry** | `feat:active-block` (`activeBlock`) | `On` | Hold `BlockParry` (`Mouse2`) to block melee blows with Fatigue across equipment-tiered shield pips, tap right before impact to **Parry** (stagger + **Riposte** counter window), or press Attack while blocking to **Shove**. |
+| **Modern mouse combat** | `feat:modern-mouse-combat` (`modernMouseCombat`) | `Off` | Optional control scheme: `LMB` swings (and casts readied spells), `RMB` blocks & parries, `E` interacts. Independent of Combat feel presets. |
+
+---
+
 ## Combat › Weapons in hand
 
 | Setting | Key / Pref | Default | Effect |
@@ -85,6 +94,25 @@ See [Combat Balance & Difficulty](/balance/) for full formulas, preset tables, a
 | **Inventory Player Figure** | `feat:mw-inventory-body` (`mwInventoryBody`) | `Follow Third Person` | 3-tier selector (`Follow Third Person` \| `Always 3D` \| `Always Paperdoll`). Independently controls the inventory paperdoll vs. 3D model. |
 | **Morrowind Item Icons** | `feat:mw-item-icons` (`mwItemIcons`) | `Off` | Renders inventory and quickslot items as 3D Morrowind ground meshes instead of 2D sprites. |
 | **Morrowind Foes** | `feat:mw-foe-bodies` (`mwFoeBodies`) | `Off` | 3-tier selector (`Off` \| `Near` [up to 24] \| `All` [up to 48]). Enables Morrowind 3D bodies for monsters/hostiles independently of peaceful townsfolk (`mw-npc-bodies`). |
+
+---
+
+## Combat › Seeing & bleeding
+
+| Setting | Key / Pref | Default | Effect |
+| :--- | :--- | :---: | :--- |
+| **Combat feel preset** | `preset:combat-feel` | `Vermintide` | One-click selector (`Classic DFU` \| `Subtle` \| `Vermintide` \| `Custom`) coordinating all 12 combat feel, audio, blood, hitstop, indicator, and active-block rows (leaves `Modern mouse combat` untouched). |
+| **Impact recoil & camera shake** | `feat:combat-feel` (`combatFeel`) | `Modern` | 3-tier selector (`Off` \| `Subtle` \| `Modern`). Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. |
+| **Melee sparks & crit flash** | `feat:combat-sparks` (`combatSparks`) | `On` | Steel, armor-clang, parry-burst, and wall sparks plus white-gold enemy flash on criticals, backstabs, and kills. |
+| **Combat hitmarker** | `feat:combat-hitmarker` (`combatHitmarker`) | `On` | Crosshair hit ticks colored by outcome (`white` hit, `gold` crit, `red` kill, `grey` armor). |
+| **Impact audio layers** | `feat:combat-audio` (`combatAudio`) | `On` | Layered metallic clangs, heavy thumps, critical chimes, and kill audio cues on melee strikes. |
+| **Hitstop & micro slow-mo** | `feat:combat-hitstop` (`combatHitstop`) | `Full` | 3-tier selector (`Off` \| `Hitstop only` \| `Full`). Brief impact freeze on heavy/crit/cleave/kill blows plus rare short slow-motion on finishing/elite kills & backstabs (camera look stays at full speed). |
+| **Directional damage arcs** | `feat:combat-damage-arcs` (`combatDamageArcs`) | `On` | Brief crimson edge arcs indicating which direction an enemy struck you from. |
+| **Rear attack audio warning** | `feat:combat-backstab-whoosh` (`combatBackstabWhoosh`) | `On` | Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view. |
+| **Directional camera blood** | `feat:combat-blood-lens` (`combatBloodLens`) | `Vermintide` | 3-tier selector (`Off` \| `Subtle` \| `Vermintide`). Directional enemy blood droplets on outer screen edges from close-range melee hits and kills (never blocks crosshair, skips bloodless foes). |
+| **Low-HP crimson edge pulse** | `feat:combat-lowhp-pulse` (`combatLowHpPulse`) | `On` | Subtle pulsing crimson vignette around outer screen edges when Health drops below `28%`. |
+| **Killstreak callouts** | `feat:combat-killstreak` (`combatKillstreak`) | `On` | Escalating kill chime pitch and `Double Kill` / `Triple Kill` / `Rampage!` callouts for rapid melee kills. |
+| **Classic enemy attack indicator** | `feat:combat-parry-glint` (`combatParryGlint`) | `Off` | 3-tier selector (`Off` \| `Outline` \| `Overhead dot`). Marks ordinary melee wind-ups aimed at you while leaving Enhanced AI special telegraphs untouched. |
 
 ---
 
