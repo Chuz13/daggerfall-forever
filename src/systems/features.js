@@ -1122,7 +1122,7 @@ export const FEATURES = Object.freeze([
     id: 'modern-mouse-combat',
     group: 'combat',
     get title() { return t('features.modernMouseCombat.title', 'Modern mouse combat'); },
-    get note() { return t('features.modernMouseCombat.note', 'Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic Daggerfall mouse controls.'); },
+    get note() { return t('features.modernMouseCombat.note', 'Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls.'); },
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced', 'classic']),
     control: Object.freeze({
