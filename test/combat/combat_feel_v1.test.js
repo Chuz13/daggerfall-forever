@@ -3,14 +3,26 @@ import assert from 'node:assert/strict';
 import '../../src/world/landView.js';
 import '../../src/world/outdoors.js';
 import '../../src/systems/featureLanes.js';
-import { FEATURES, checkFeature } from '../../src/systems/features.js';
+import { FEATURES, checkFeature, resolveControl } from '../../src/systems/features.js';
 import { whereIs } from '../../src/ui/settings/settingsMap.js';
 import { getPref, setPref } from '../../src/systems/uiPrefs.js';
+import {
+  COMBAT_FEEL_PRESETS,
+  COMBAT_FEEL_PRESET_ROWS,
+  combatFeelPresetNow,
+} from '../../src/systems/combatFeelPresets.js';
 import { WEAPONS } from '../../src/characters/weapons.js';
 import { BLOODLESS_INDEX } from '../../src/combat/blood/bloodDecals.js';
 import {
   combatFeelTier,
   combatHitstopTier,
+  combatSparksOn,
+  combatHitmarkerOn,
+  combatAudioOn,
+  combatDamageArcsOn,
+  combatBackstabWhooshOn,
+  combatLowHpPulseOn,
+  combatKillstreakOn,
   combatSimScale,
   combatSlowFovDeg,
   stepCombatTime,
@@ -61,9 +73,18 @@ afterEach(() => {
 });
 
 test('COMBAT-FEEL settings contract: registered in Combat -> Seeing & bleeding and valid FEATURES', () => {
+  assert.equal(whereIs('preset:combat-feel')?.section?.id, 'aftermath');
   for (const [fid, prefKey, defVal] of [
     ['combat-feel', 'combatFeel', 'modern'],
+    ['combat-sparks', 'combatSparks', true],
+    ['combat-hitmarker', 'combatHitmarker', true],
+    ['combat-audio', 'combatAudio', true],
     ['combat-hitstop', 'combatHitstop', 'full'],
+    ['combat-damage-arcs', 'combatDamageArcs', true],
+    ['combat-backstab-whoosh', 'combatBackstabWhoosh', true],
+    ['combat-blood-lens', 'combatBloodLens', 'vermintide'],
+    ['combat-lowhp-pulse', 'combatLowHpPulse', true],
+    ['combat-killstreak', 'combatKillstreak', true],
   ]) {
     const loc = whereIs(`feat:${fid}`);
     assert.ok(loc, `feat:${fid} must exist in settingsMap`);
@@ -78,6 +99,92 @@ test('COMBAT-FEEL settings contract: registered in Combat -> Seeing & bleeding a
   assert.equal(combatFeelTier(), 'off');
   setPref('combatHitstop', 'hitstop');
   assert.equal(combatHitstopTier(), 'hitstop');
+});
+
+test('COMBAT-FEEL preset contract: Classic DFU / Subtle / Vermintide / Custom & runtime decoupling', () => {
+  const saved = {};
+  for (const id of COMBAT_FEEL_PRESET_ROWS) {
+    const f = FEATURES.find((x) => x.id === id);
+    const k = resolveControl(f)?.key;
+    if (k) saved[k] = getPref(k);
+  }
+  const prevMouse = getPref('modernMouseCombat');
+  try {
+    const readRow = (id) => {
+      const f = FEATURES.find((x) => x.id === id);
+      const k = resolveControl(f)?.key;
+      return k ? getPref(k) : undefined;
+    };
+    const applyPreset = (id) => {
+      const p = COMBAT_FEEL_PRESETS.find((x) => x.id === id);
+      assert.ok(p, `preset ${id} exists`);
+      for (const rowId of COMBAT_FEEL_PRESET_ROWS) {
+        const f = FEATURES.find((x) => x.id === rowId);
+        const k = resolveControl(f)?.key;
+        if (k) setPref(k, p.values[rowId]);
+      }
+      return p;
+    };
+
+    // Apply vermintide -> matches vermintide, leaves modernMouseCombat untouched
+    setPref('modernMouseCombat', true);
+    applyPreset('vermintide');
+    assert.equal(combatFeelPresetNow(readRow)?.id, 'vermintide');
+    assert.equal(getPref('modernMouseCombat'), true, 'preset never remaps mouse controls');
+
+    // Tweak any single granular switch -> Custom (null)
+    setPref('combatKillstreak', false);
+    assert.equal(combatFeelPresetNow(readRow), null, 'modifying one toggle switches preset to Custom');
+
+    // Apply subtle & classic
+    applyPreset('subtle');
+    assert.equal(combatFeelPresetNow(readRow)?.id, 'subtle');
+    assert.equal(combatLowHpPulseOn(), false);
+    assert.equal(combatKillstreakOn(), false);
+
+    applyPreset('classic');
+    assert.equal(combatFeelPresetNow(readRow)?.id, 'classic');
+    assert.equal(combatSparksOn(), false);
+    assert.equal(combatHitmarkerOn(), false);
+    assert.equal(combatAudioOn(), false);
+    assert.equal(combatDamageArcsOn(), false);
+    assert.equal(combatBackstabWhooshOn(), false);
+    assert.equal(combatLowHpPulseOn(), false);
+    assert.equal(combatKillstreakOn(), false);
+
+    // Runtime decoupling: sparks/hitmarker/audio work even when combatFeel='off' & combatHitstop='off'
+    setPref('combatFeel', 'off');
+    setPref('combatHitstop', 'off');
+    setPref('combatSparks', true);
+    setPref('combatHitmarker', true);
+    setPref('combatAudio', true);
+    setPref('combatDamageArcs', true);
+    setPref('combatBackstabWhoosh', true);
+
+    const fxCalls = [];
+    const sounds = [];
+    onPlayerMeleeSwing({
+      hits: [{ damage: 22, critical: true, hitPos: [1, 1, 1], dist: 1.5 }],
+      door: { fx: (r, at) => { fxCalls.push({ r, at }); return true; } },
+      audio: { playOneShot: (c, v, p) => sounds.push({ c, v, p }) },
+    });
+    assert.equal(fxCalls.length, 1, 'sparks still fire with combatFeel=off');
+    assert.equal(_combatFeelDebugState().hitmarker.active, true, 'hitmarker still fires with combatFeel=off');
+    assert.ok(sounds.length >= 1, 'impact audio still plays with combatFeel=off');
+    assert.equal(
+      onPlayerDamagedFrom({ attackerPos: [-2, 0, 0], playerPos: [0, 0, 0], playerYaw: 0, damage: 20, maxHealth: 100 }),
+      true,
+      'damage arcs still work with combatHitstop=off',
+    );
+    assert.equal(
+      onFoeBackstabSwing({ attackerPos: [0, 0, -2], playerPos: [0, 0, 0], playerYaw: 0, audio: { play3d: () => {} }, dist: 2 }),
+      true,
+      'backstab whoosh still works with combatHitstop=off',
+    );
+  } finally {
+    for (const [k, v] of Object.entries(saved)) setPref(k, v);
+    setPref('modernMouseCombat', prevMouse);
+  }
 });
 
 test('Stage 1: weapon weight classes and directional swing roll clamping (<= 2.2 deg)', () => {

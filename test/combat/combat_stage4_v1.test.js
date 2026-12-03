@@ -228,7 +228,14 @@ test('Stage 4 console commands: combat_blood_lens, combat_preset, combat_test de
     assert.equal(getPref('combatHitstop'), 'full');
     assert.equal(getPref('activeBlock'), true);
     assert.equal(getPref('combatBloodLens'), 'vermintide');
-    assert.equal(getPref('combatParryGlint'), 'icon');
+    assert.equal(getPref('combatParryGlint'), 'off');
+    assert.equal(getPref('combatSparks'), true);
+    assert.equal(getPref('combatHitmarker'), true);
+    assert.equal(getPref('combatAudio'), true);
+    assert.equal(getPref('combatDamageArcs'), true);
+    assert.equal(getPref('combatBackstabWhoosh'), true);
+    assert.equal(getPref('combatLowHpPulse'), true);
+    assert.equal(getPref('combatKillstreak'), true);
 
     assert.match(executeConsoleLine('combat_test parry_icon'), /parry_icon/);
 
