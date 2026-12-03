@@ -54,6 +54,14 @@ This is the complete reference for all console commands currently implemented in
 | `risk` | - | `risk [status\|off\|standard\|harsh\|<regionIndex>]` | Inspects or sets Regional Risk Zones mode, or prints the threat tier and multipliers for any region (`0..70`). |
 | `reflexes` | - | `reflexes [status\|0..4\|veryhigh\|high\|average\|low\|verylow]` | Inspects or sets player Reflexes live (`0..4` or aliases `vh`/`h`/`avg`/`normal`/`l`/`vl`), showing wind-up and cooldown multipliers. |
 | `stagger` | - | `stagger [status\|me\|clear]` | Inspects, triggers, or clears hard player stagger state. |
+| `combat_preset` | - | `combat_preset [vermintide\|subtle\|classic\|status]` | Applies or inspects the Combat feel preset across all 12 granular combat-update settings. |
+| `combat_feel` | - | `combat_feel [off\|subtle\|modern\|status]` | Inspects or sets Impact recoil & camera shake tier. |
+| `combat_hitstop` | - | `combat_hitstop [off\|hitstop\|full\|status]` | Inspects or sets Hitstop & micro slow-mo tier. |
+| `combat_blood_lens` | - | `combat_blood_lens [off\|subtle\|vermintide\|status]` | Inspects or sets Directional camera blood tier. |
+| `combat_parry_glint` | - | `combat_parry_glint [off\|outline\|icon\|status]` | Inspects or sets Classic enemy attack indicator mode. |
+| `combat_block` | - | `combat_block [on\|off\|status]` | Toggles or inspects Active block & parry and active shield/weapon profile. |
+| `combat_mouse` | - | `combat_mouse [modern\|classic\|status]` | Toggles or inspects Modern mouse combat (`LMB=Swing, RMB=Block/Parry, E=Interact`). |
+| `combat_test` | - | `combat_test <hit\|crit\|kill\|armor\|cleave\|slowmo\|blood\|blood_left\|blood_right\|gore_kill\|lowhp\|killstreak\|riposte\|damage_left\|damage_right\|damage_back\|whoosh\|parry\|parry_icon\|block\|guardbreak\|shove\|reset>` | Triggers any live Combat Feel / Active Block / Camera Blood QA demo in-game. |
 | `encounter` | - | `encounter [random\|wild\|camp\|merchant\|adv\|bandit\|plea\|nemesis\|checkpoint\|skirmish [EVT_ID]\|war\|naval]` | Triggers a Living Tamriel encounter in exterior world mode (`skirmish` accepts an optional `EVT_ID`). |
 | `tcl` | `noclip` | `tcl` | Toggles collision (`noclip` + `fly`). |
 | `set_time` | `time` | `time <h> [m]` \| `time set <h> [m]` \| `time add <n>[m\|h\|d]` | Sets time of day or advances time (unitless `<100` = hours, `>=100` = minutes; also supports unit-first `time add days 3` and space-separated `time add 3 days`). |
