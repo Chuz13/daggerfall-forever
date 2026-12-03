@@ -11546,8 +11546,8 @@ features.modernMouseCombat.title,Сучасне керування мишею в
 features.modernMouseCombat.note,"ЛКМ — удар (і каст готового закляття), ПКМ — блок і парирування, E — взаємодія. Вимк. залишає класичне керування Daggerfall."
 input.action.blockParry,"Блок / парирування (утрим. — блок, натиск — парирування)"
 combat.guardBroken,Блок пробито!
-features.combatBloodLens.title,Кров на камері та пульс при низькому HP
-features.combatBloodLens.note,"Спрямовані бризки крові ворогів по краях екрана при ударах і добиваннях зблизька (не перекривають приціл і не для безкровних ворогів), плюс легка пульсація країв екрана при низькому здоров’ї."
+features.combatBloodLens.title,Направлена кров на камері
+features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
 features.combatBloodLens.off,Вимк.
 features.combatBloodLens.subtle,Стримано
 features.combatBloodLens.vermintide,Vermintide
@@ -11556,3 +11556,26 @@ features.combatParryGlint.note,"Показує замах звичайних м�
 features.combatParryGlint.off,Вимк.
 features.combatParryGlint.outline,Жовте обведення
 features.combatParryGlint.icon,Крапка над головою
+menu.settings.combatPreset.name,Пресет відчуттів бою
+menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
+menu.settings.combatPreset.effect,Діє одразу.
+menu.settings.combatPreset.classic,Класика DFU
+menu.settings.combatPreset.subtle,Помірно
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Віддача та тряска камери
+features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
+features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
+features.combatSparks.title,Іскри ударів і спалах криту
+features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
+features.combatHitmarker.title,Бойовий хітмаркер
+features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
+features.combatAudio.title,Звукові шари ударів
+features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
+features.combatDamageArcs.title,Направлені дуги шкоди
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Звук атаки зі спини
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Пульсація при низькому HP
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Серії вбивств
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.

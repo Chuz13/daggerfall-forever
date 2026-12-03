@@ -221,6 +221,11 @@ import {
   DIFFICULTY_PRESET_ROWS,
   difficultyPresetNow,
 } from './difficultyPresets.js';
+import {
+  COMBAT_FEEL_PRESETS,
+  COMBAT_FEEL_PRESET_ROWS,
+  combatFeelPresetNow,
+} from './combatFeelPresets.js';
 import { FEATURES, resolveControl } from './features.js';
 import { heroThreat } from './heroThreat.js';
 import { legalRepOf, changeLegalRep, CRIMES, setCrimeCommitted } from './court.js';
@@ -5712,32 +5717,23 @@ function handleCombatParryGlintCommand(args) {
 
 function handleCombatPresetCommand(args) {
   const sub = String(args?.[0] ?? 'status').toLowerCase();
-  if (sub === 'vermintide') {
-    setPref('combatFeel', 'modern');
-    setPref('combatHitstop', 'full');
-    setPref('activeBlock', true);
-    setPref('combatBloodLens', 'vermintide');
-    setPref('combatParryGlint', 'icon');
-    return 'combat_preset -> vermintide (feel=modern hitstop=full block=true bloodLens=vermintide parryGlint=icon)';
-  }
-  if (sub === 'subtle') {
-    setPref('combatFeel', 'subtle');
-    setPref('combatHitstop', 'hitstop');
-    setPref('activeBlock', true);
-    setPref('combatBloodLens', 'subtle');
-    setPref('combatParryGlint', 'icon');
-    return 'combat_preset -> subtle (feel=subtle hitstop=hitstop block=true bloodLens=subtle parryGlint=icon)';
-  }
-  if (sub === 'classic') {
-    setPref('combatFeel', 'off');
-    setPref('combatHitstop', 'off');
-    setPref('activeBlock', false);
-    setPref('combatBloodLens', 'off');
-    setPref('combatParryGlint', 'off');
-    return 'combat_preset -> classic (feel=off hitstop=off block=false bloodLens=off parryGlint=off)';
+  const preset = COMBAT_FEEL_PRESETS.find((p) => p.id === sub);
+  if (preset) {
+    for (const id of COMBAT_FEEL_PRESET_ROWS) {
+      const f = FEATURES.find((x) => x.id === id);
+      const c = resolveControl(f);
+      if (c?.key) setPref(c.key, preset.values[id]);
+    }
+    return `combat_preset -> ${preset.id} (feel=${combatFeelTier()} hitstop=${combatHitstopTier()} block=${activeBlockOn()} bloodLens=${combatBloodLensTier()} parryGlint=${combatParryGlintMode()})`;
   }
   if (sub === 'status' || !args?.length) {
-    return `preset status: feel=${combatFeelTier()} hitstop=${combatHitstopTier()} block=${activeBlockOn()} bloodLens=${combatBloodLensTier()} parryGlint=${combatParryGlintMode()} modernMouse=${modernMouseCombatOn()}`;
+    const readRow = (id) => {
+      const f = FEATURES.find((x) => x.id === id);
+      const c = resolveControl(f);
+      return c?.key ? getPref(c.key) : undefined;
+    };
+    const active = combatFeelPresetNow(readRow)?.id ?? 'custom';
+    return `preset=${active} feel=${combatFeelTier()} hitstop=${combatHitstopTier()} block=${activeBlockOn()} bloodLens=${combatBloodLensTier()} parryGlint=${combatParryGlintMode()} modernMouse=${modernMouseCombatOn()}`;
   }
   return 'Usage: combat_preset [vermintide|subtle|classic|status]';
 }

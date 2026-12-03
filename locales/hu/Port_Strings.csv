@@ -11546,8 +11546,8 @@ features.modernMouseCombat.title,Modern mouse combat
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic Daggerfall mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
 combat.guardBroken,Guard broken!
-features.combatBloodLens.title,Camera blood & low-HP pulse
-features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes), plus a subtle crimson edge pulse at low health."
+features.combatBloodLens.title,Directional camera blood
+features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
 features.combatBloodLens.off,Off
 features.combatBloodLens.subtle,Subtle
 features.combatBloodLens.vermintide,Vermintide
@@ -11556,3 +11556,26 @@ features.combatParryGlint.note,"Jelez minden rád irányuló normál közelharci
 features.combatParryGlint.off,Ki
 features.combatParryGlint.outline,Körvonal
 features.combatParryGlint.icon,Pötty a fej felett
+menu.settings.combatPreset.name,Combat feel preset
+menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
+menu.settings.combatPreset.effect,Takes effect at once.
+menu.settings.combatPreset.classic,Classic DFU
+menu.settings.combatPreset.subtle,Subtle
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Impact recoil & camera shake
+features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
+features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
+features.combatSparks.title,Melee sparks & crit flash
+features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
+features.combatHitmarker.title,Combat hitmarker
+features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
+features.combatAudio.title,Impact audio layers
+features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
+features.combatDamageArcs.title,Directional damage arcs
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Rear attack audio warning
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Low-HP crimson edge pulse
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Killstreak callouts
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.

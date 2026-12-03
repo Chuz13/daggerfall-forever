@@ -11546,8 +11546,8 @@ features.modernMouseCombat.title,Современное управление м�
 features.modernMouseCombat.note,"ЛКМ — удар (и применение готового заклинания), ПКМ — блок и парирование, E — взаимодействие. Выкл. оставляет классическое управление Daggerfall."
 input.action.blockParry,"Блок / парирование (удерж. — блок, нажатие — парирование)"
 combat.guardBroken,Блок пробит!
-features.combatBloodLens.title,Кровь на камере и пульс при низком HP
-features.combatBloodLens.note,"Направленные брызги крови врагов по краям экрана при ударах и добиваниях вблизи (не перекрывают прицел, не для бескровных врагов), плюс лёгкая пульсация краёв экрана при низком здоровье."
+features.combatBloodLens.title,Направленная кровь на камере
+features.combatBloodLens.note,"Капли крови врагов по краям экрана при ближних ударах и убийствах (не перекрывают прицел, не появляются от бескровных врагов)."
 features.combatBloodLens.off,Выкл.
 features.combatBloodLens.subtle,Сдержанно
 features.combatBloodLens.vermintide,Vermintide
@@ -11556,3 +11556,26 @@ features.combatParryGlint.note,"Показывает замах обычных �
 features.combatParryGlint.off,Выкл.
 features.combatParryGlint.outline,Жёлтая обводка
 features.combatParryGlint.icon,Точка над головой
+menu.settings.combatPreset.name,Пресет ощущений боя
+menu.settings.combatPreset.note,"Единый пресет для отдачи и тряски камеры, искр, хитмаркера, звуков удара, хитстопа и слоу-мо, дуг урона, звука атаки со спины, крови на экране, пульса при низком HP, серий убийств, индикатора замаха и активного блока."
+menu.settings.combatPreset.effect,Применяется сразу.
+menu.settings.combatPreset.classic,Классика DFU
+menu.settings.combatPreset.subtle,Умеренно
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Отдача и тряска камеры от ударов
+features.combatFeel.note,"Направленные пружины камеры и оружия, лёгкий наклон при взмахе, импульс FOV и тряска при ударах. Выкл. возвращает классическую статичность."
+features.combatHitstop.note,"Короткая микропауза при тяжёлых ударах, критах, кливах и убийствах, а также редкое короткое замедление при добивании последнего или элитного врага и ударе в спину. Обзор камеры остаётся на полной скорости."
+features.combatSparks.title,Искры ударов и вспышка крита
+features.combatSparks.note,"Искры от стали и стен, искры брони и парирования, а также бело-золотая вспышка врага при критах, ударах в спину и убийствах."
+features.combatHitmarker.title,Боевой хитмаркер
+features.combatHitmarker.note,"Чёткие риски попадания у прицела с цветом по результату: белый — удар, золотой — крит, красный — убийство, серый — броня."
+features.combatAudio.title,Звуковые слои ударов
+features.combatAudio.note,"Дополнительный звон металла, глухие тяжёлые удары, акценты критов и нарастающий тон при убийствах."
+features.combatDamageArcs.title,Направленные дуги урона
+features.combatDamageArcs.note,"Краткие алые дуги по краям экрана, показывающие, с какой стороны по вам ударил враг."
+features.combatBackstabWhoosh.title,Звук атаки со спины
+features.combatBackstabWhoosh.note,"Резкий 3D-свист предупреждения, когда враг замахивается на вас вне поля зрения."
+features.combatLowHpPulse.title,Пульсация при низком здоровье
+features.combatLowHpPulse.note,"Деликатная алая пульсация по внешним краям экрана, когда здоровье падает ниже 28%."
+features.combatKillstreak.title,Серии убийств
+features.combatKillstreak.note,Нарастающий тон сигнала убийства и надписи Double Kill / Triple Kill / Rampage! при быстрой серии ближних убийств.

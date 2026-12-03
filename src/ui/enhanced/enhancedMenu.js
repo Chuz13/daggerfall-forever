@@ -120,6 +120,7 @@ import { morrowindDataCount, morrowindDataCounted, countMorrowindArchives, asset
 import { CATEGORIES, keysOf, isSettingItem, optionPath, whereIs } from '../settings/settingsMap.js';   // ORG2: the one map of every option
 import { GRAPHICS_PRESETS, PRESET_ROWS, PRESET_PARTS, presetNow } from '../../systems/graphicsPresets.js';   // ORG2; MEM-AUDIT: and its parts
 import { DIFFICULTY_PRESETS, DIFFICULTY_PRESET_ROWS, difficultyPresetNow } from '../../systems/difficultyPresets.js';
+import { COMBAT_FEEL_PRESETS, COMBAT_FEEL_PRESET_ROWS, combatFeelPresetNow } from '../../systems/combatFeelPresets.js';
 import { widgetFor, blockedReason, formatValue, stepValue, COLOUR_KEYS, ENUM_LAW, enumWords } from '../settings/settingsLaw.js';   // FT14: the enum's own values are the bar's segments
 import { labelOf, helpOf, INSTEAD, TIER_TEXT } from '../settings/settingsCopy.js';
 import {
@@ -2026,6 +2027,7 @@ function itemText(item, pool) {
   if (item.startsWith('port:')) return pool.get(item.slice(5))?.textContent ?? '';
   if (item === 'preset:graphics') return presetSearchText();
   if (item === 'preset:difficulty') return difficultyPresetSearchText();
+  if (item === 'preset:combat-feel') return combatFeelPresetSearchText();
   if (item === 'link:overhauls') return 'overhauls looks textures vanilla enhanced sounds interface';
   if (item === 'bindings') return 'key bindings keys keyboard rebind controls';
   if (item.startsWith('card:')) return { morrowind: 'morrowind files data body 3d attach', packs: 'packs textures music replacement folder',
@@ -2071,6 +2073,7 @@ function itemNodes(item, ctx) {
   if (item.startsWith('port:')) { const r = pool.get(item.slice(5)); return r ? [mark(r)] : []; }
   if (item === 'preset:graphics') return [graphicsPresetRow()];
   if (item === 'preset:difficulty') return [difficultyPresetRow()];
+  if (item === 'preset:combat-feel') return [combatFeelPresetRow()];
   if (item === 'link:overhauls') return pause ? [] : [overhaulsLinkRow()];
   if (item === 'mods-index') return modsIndexRows();
   if (item === 'bindings') { const box = el('div', 'opt-bindings'); paneControls(box, { render }); return [box]; }
@@ -2117,7 +2120,7 @@ function tabCount(tab, ctx) {
       else if (item.startsWith('feat:')) { if (FORK_FLAGS.ENABLE_ARMORY || item !== 'feat:armory-others') n++; }
       else if (item.startsWith('port:')) { const r = ctx.pool.get(item.slice(5)); if (r && r.dataset.live !== '0') n++; }   // QREPAIR: a row greyed here is not one that works here
       else if (item === 'mods-index') n += FEATURES.filter((f) => f.kinds.includes('mod')).length;   // every mod has a row in the list
-      else if (item === 'preset:graphics' || item === 'preset:difficulty') n++;   // the preset is a choice of its own; the Overhauls door is not
+      else if (item === 'preset:graphics' || item === 'preset:difficulty' || item === 'preset:combat-feel') n++;   // the preset is a choice of its own; the Overhauls door is not
     }
   }
   return n;
@@ -2452,6 +2455,65 @@ export function difficultyPresetRow() {
 
 export function applyDifficultyPreset(p) {
   for (const id of DIFFICULTY_PRESET_ROWS) {
+    const f = FEATURES.find((x) => x.id === id);
+    const c = resolveControl(f);
+    const st = f && tileStates(f);
+    if (!st || st.locked || !c) continue;
+    const targetVal = p.values[id];
+    if (c.tiers) {
+      const i = c.tiers.findIndex(([v]) => String(v) === String(targetVal));
+      if (i >= 0 && (i !== st.at || c.write)) st.set(i);
+    } else {
+      const i = targetVal ? 1 : 0;
+      if (i !== st.at) st.set(i);
+    }
+  }
+}
+
+const COMBAT_PRESET_WORDS = {
+  name: () => t('menu.settings.combatPreset.name', 'Combat feel preset'),
+  note: () => t('menu.settings.combatPreset.note', 'Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together.'),
+  effect: () => t('menu.settings.combatPreset.effect', 'Takes effect at once.'),
+  custom: () => t('menu.settings.preset.custom', 'Custom'),
+};
+const COMBAT_PRESET_LABELS = {
+  classic: () => t('menu.settings.combatPreset.classic', 'Classic DFU'),
+  subtle: () => t('menu.settings.combatPreset.subtle', 'Subtle'),
+  vermintide: () => t('menu.settings.combatPreset.vermintide', 'Vermintide'),
+};
+export const combatFeelPresetSearchText = () => ['combat feel preset vermintide subtle classic sparks hitmarker audio hitstop slowmo blood lens pulse killstreak block parry',
+  COMBAT_PRESET_WORDS.name(), COMBAT_PRESET_WORDS.note(), COMBAT_PRESET_WORDS.effect(),
+  ...COMBAT_FEEL_PRESETS.map((p) => COMBAT_PRESET_LABELS[p.id]?.() ?? p.label),
+  ...COMBAT_FEEL_PRESET_ROWS.map((id) => FEATURES.find((f) => f.id === id)?.title ?? '')].join(' ');
+
+export function combatFeelPresetRow() {
+  const now = combatFeelPresetNow(featureValue);
+  const row = el('div', 'row opt-preset');
+  row.dataset.opt = 'combatFeelPreset';
+  const main = el('div', 'row-main');
+  main.append(el('div', 'row-name', COMBAT_PRESET_WORDS.name()));
+  main.append(el('div', 'row-note', COMBAT_PRESET_WORDS.note()));
+  main.append(el('div', 'row-sub', COMBAT_PRESET_WORDS.effect()));
+  row.append(main);
+  const ctl = el('div', 'ctl');
+  const seg = el('div', 'ft-seg');
+  seg.setAttribute('role', 'group');
+  seg.setAttribute('aria-label', COMBAT_PRESET_WORDS.name());
+  for (const p of COMBAT_FEEL_PRESETS) {
+    const b = el('button', 'ft-segb', COMBAT_PRESET_LABELS[p.id]?.() ?? p.label);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(now?.id === p.id));
+    b.onclick = (e) => { e.stopPropagation(); applyCombatFeelPreset(p); render(); };
+    seg.append(b);
+  }
+  if (!now) { const c = el('span', 'ft-segb custom', COMBAT_PRESET_WORDS.custom()); c.setAttribute('aria-current', 'true'); seg.append(c); }
+  ctl.append(seg);
+  row.append(ctl);
+  return row;
+}
+
+export function applyCombatFeelPreset(p) {
+  for (const id of COMBAT_FEEL_PRESET_ROWS) {
     const f = FEATURES.find((x) => x.id === id);
     const c = resolveControl(f);
     const st = f && tileStates(f);

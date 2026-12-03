@@ -18,7 +18,7 @@
 //   "feat:<id>"     a row of the Features registry (systems/features.js)
 //   "port:<id>"     one of the port's own rows (ui/enhanced/enhancedMenu.js: the HUD's, the touch knobs, the quest repair...)
 //   "card:<id>"     a card (the Morrowind files, the packs, other players, the night's sounds)
-//   "preset:graphics", "bindings", "link:overhauls", "mods-index" - the screen's own pieces
+//   "preset:graphics", "preset:difficulty", "preset:combat-feel", "bindings", "link:overhauls", "mods-index" - the screen's own pieces
 //
 // THE MAP IS TOTAL AND DISJOINT: every one of DFU's keys, every Features row and every port row stands in exactly one
 // section, and test/systems/org2_options.test.js pins all three both ways. A DFU re-bake that adds a key, a registry row added
@@ -268,7 +268,22 @@ export const CATEGORIES = Object.freeze([
       'feat:mw-model-detail',
       'feat:npc-marks',
     ]),
-    sec('aftermath', 'Seeing & bleeding', ['feat:enhanced-combat-visuals', 'feat:blood', 'feat:combat-feel', 'feat:combat-hitstop', 'feat:combat-blood-lens', 'feat:combat-parry-glint']),
+    sec('aftermath', 'Seeing & bleeding', [
+      'preset:combat-feel',
+      'feat:combat-feel',
+      'feat:combat-sparks',
+      'feat:combat-hitmarker',
+      'feat:combat-audio',
+      'feat:combat-hitstop',
+      'feat:combat-damage-arcs',
+      'feat:combat-backstab-whoosh',
+      'feat:combat-blood-lens',
+      'feat:combat-lowhp-pulse',
+      'feat:combat-killstreak',
+      'feat:combat-parry-glint',
+      'feat:enhanced-combat-visuals',
+      'feat:blood',
+    ]),
     sec('sea', 'At sea', ['feat:naval-combat']),
   ]),
   tab('world', 'World', [

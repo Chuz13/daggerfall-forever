@@ -73,6 +73,14 @@ export function combatBloodLensTier() {
   return v === 'off' || v === 'subtle' || v === 'vermintide' ? v : 'vermintide';
 }
 
+export const combatSparksOn = () => getPref('combatSparks') !== false;
+export const combatHitmarkerOn = () => getPref('combatHitmarker') !== false;
+export const combatAudioOn = () => getPref('combatAudio') !== false;
+export const combatDamageArcsOn = () => getPref('combatDamageArcs') !== false;
+export const combatBackstabWhooshOn = () => getPref('combatBackstabWhoosh') !== false;
+export const combatLowHpPulseOn = () => getPref('combatLowHpPulse') !== false;
+export const combatKillstreakOn = () => getPref('combatKillstreak') !== false;
+
 /** Detect Weapon Widget Recoil & Diverse Weapons preset env-miss audio so we avoid double bounce / double clang. */
 export function weaponWidgetRecoilState() {
   try {
@@ -189,6 +197,15 @@ export function stepCombatTime(rawDt, { paused = false } = {}) {
   _lastRestores = rest;
 
   const dt = Math.min(Math.max(Number(rawDt) || 0, 0), 0.1);
+  if (!paused) {
+    if (_whooshCooldown > 0) _whooshCooldown = Math.max(0, _whooshCooldown - dt);
+    if (_killStreakLeft > 0) {
+      _killStreakLeft = Math.max(0, _killStreakLeft - dt);
+      if (_killStreakLeft <= 0) _killStreak = 0;
+    }
+    if (_demoLowHpLeft > 0) _demoLowHpLeft = Math.max(0, _demoLowHpLeft - dt);
+    _lowHpPulseT = (_lowHpPulseT + dt) % 62.83185;
+  }
   if (paused || _online || combatHitstopTier() === 'off' || timeScale() !== 1) {
     _hitstopLeft = 0;
     _slowLeft = 0;
@@ -197,13 +214,6 @@ export function stepCombatTime(rawDt, { paused = false } = {}) {
     if (_hitstopLeft > 0) _hitstopLeft = Math.max(0, _hitstopLeft - dt);
     else if (_slowLeft > 0) _slowLeft = Math.max(0, _slowLeft - dt);
     if (_slowCooldown > 0) _slowCooldown = Math.max(0, _slowCooldown - dt);
-    if (_whooshCooldown > 0) _whooshCooldown = Math.max(0, _whooshCooldown - dt);
-    if (_killStreakLeft > 0) {
-      _killStreakLeft = Math.max(0, _killStreakLeft - dt);
-      if (_killStreakLeft <= 0) _killStreak = 0;
-    }
-    if (_demoLowHpLeft > 0) _demoLowHpLeft = Math.max(0, _demoLowHpLeft - dt);
-    _lowHpPulseT = (_lowHpPulseT + dt) % 62.83185;
     const targetFov = _slowLeft > 0 && !prefersReducedMotion() ? -2.4 : 0;
     const k = Math.min(1, dt * 14);
     _slowFovDeg += (targetFov - _slowFovDeg) * k;
@@ -318,7 +328,15 @@ export function onPlayerMeleeSwing({
   if (!Array.isArray(hits) || !hits.length) return false;
   const feelScale = combatFeelScale();
   const hitstopTier = combatHitstopTier();
-  if (feelScale <= 0 && hitstopTier === 'off') return false;
+  const sparksOn = combatSparksOn();
+  const hitmarkerOn = combatHitmarkerOn();
+  const audioOn = combatAudioOn();
+  const bloodTier = combatBloodLensTier();
+  const killstreakOn = combatKillstreakOn();
+  if (feelScale <= 0 && hitstopTier === 'off' && !sparksOn && !hitmarkerOn && !audioOn && bloodTier === 'off' && !killstreakOn) {
+    return false;
+  }
+  const fxScale = feelScale > 0 ? feelScale : 1;
 
   const wType = weapon ? weaponTypeForItem(weapon) : 0;
   const isFirearm = isGunType(wType) || isPistoletType(wType);
@@ -359,95 +377,100 @@ export function onPlayerMeleeSwing({
     if (staggered) anyStagger = true;
     if (clang) anyClang = true;
 
-    if (feelScale > 0) {
+    if (sparksOn) {
       if ((crit || backstab || kill) && h.foe) markFoeCritFlash(h.foe, tSec);
 
       if (door?.fx && h.hitPos && sparkCount < 4) {
         const recipe = crit || backstab || staggered ? 'critFlash' : clang ? 'armorClang' : 'meleeSpark';
         if (door.fx(recipe, h.hitPos)) sparkCount++;
       }
+    }
 
-      if (dmg > 0 && !bloodless && bloodScreenOn() && (h.dist ?? 99) <= 2.6 && (kill || crit || backstab || weight >= 1.25)) {
-        const b = kill ? 0.85 : crit || backstab ? 0.65 : 0.35;
-        if (b > bloodIntensity) bloodIntensity = b;
-      }
+    if (bloodTier !== 'off' && dmg > 0 && !bloodless && bloodScreenOn() && (h.dist ?? 99) <= 2.6 && (kill || crit || backstab || weight >= 1.25)) {
+      const b = kill ? 0.85 : crit || backstab ? 0.65 : 0.35;
+      if (b > bloodIntensity) bloodIntensity = b;
     }
   }
 
-  if (feelScale > 0) {
-    const riposte = anyDamage && consumeRiposteWindow();
-    if (riposte) {
-      anyCrit = true;
-      const first = hits[0];
+  const riposte = anyDamage && consumeRiposteWindow();
+  if (riposte) {
+    anyCrit = true;
+    const first = hits[0];
+    if (sparksOn) {
       if (first?.foe) markFoeCritFlash(first.foe);
       if (door?.fx && first?.hitPos) door.fx('parryBurst', first.hitPos);
-      playLayer(audio, SOUND.Parry6, 0.85 * feelScale, 1.28, 'clang');
-      showWord('Riposte', 'perfect');
-      if (hitstopTier !== 'off') triggerHitstop(0.048);
     }
+    if (audioOn) playLayer(audio, SOUND.Parry6, 0.85 * fxScale, 1.28, 'clang');
+    showWord('Riposte', 'perfect');
+    if (hitstopTier !== 'off') triggerHitstop(0.048);
+  }
 
-    // Hitmarker priority: kill > crit/backstab/riposte > hit > armor/ineffective
+  // Hitmarker priority: kill > crit/backstab/riposte > hit > armor/ineffective
+  if (hitmarkerOn) {
     triggerHitmarker(anyKill ? 'kill' : anyCrit || anyBackstab ? 'crit' : anyDamage ? 'hit' : 'armor');
+  }
 
-    const bloodTier = combatBloodLensTier();
-    if (bloodIntensity > 0 && bloodTier !== 'off') {
-      const allowSubtle = bloodTier === 'vermintide' || anyCrit || anyBackstab || anyKill;
-      if (allowSubtle) {
-        const tierMult = bloodTier === 'subtle' ? 0.55 : 1.0;
-        const side = hits.length >= 2 || anyKill
-          ? 'edge'
-          : swingState === 'StrikeLeft' || swingState === 'StrikeDownLeft'
-            ? 'left'
-            : swingState === 'StrikeRight' || swingState === 'StrikeDownRight'
-              ? 'right'
-              : 'bottom';
-        playerBloodScreen.spatterFromArc(side, bloodIntensity * feelScale * tierMult, bloodAtlas);
-      }
+  if (bloodIntensity > 0 && bloodTier !== 'off') {
+    const allowSubtle = bloodTier === 'vermintide' || anyCrit || anyBackstab || anyKill;
+    if (allowSubtle) {
+      const tierMult = bloodTier === 'subtle' ? 0.55 : 1.0;
+      const side = hits.length >= 2 || anyKill
+        ? 'edge'
+        : swingState === 'StrikeLeft' || swingState === 'StrikeDownLeft'
+          ? 'left'
+          : swingState === 'StrikeRight' || swingState === 'StrikeDownRight'
+            ? 'right'
+            : 'bottom';
+      playerBloodScreen.spatterFromArc(side, bloodIntensity * fxScale * tierMult, bloodAtlas);
     }
+  }
 
+  if (killstreakOn) {
     let killsInSwing = 0;
     for (let i = 0; i < hits.length; i++) if (hits[i]?.kill) killsInSwing++;
     if (killsInSwing > 0) {
       _killStreak += killsInSwing;
       _killStreakLeft = 4.5;
     }
+  }
 
-    if (!isFirearm) {
-      const cleaveMult = hits.length >= 2 ? Math.min(1.35, 1 + 0.16 * (hits.length - 1)) : 1;
-      const punch = (anyCrit || anyBackstab || anyKill ? 1.35 : anyDamage ? 1.0 : 0.65) * weight * cleaveMult * feelScale;
-      const roll = reduced ? 0 : swingRollDeg(swingState, weight) * feelScale * (anyDamage ? 1 : 0.6);
-      const pitch = reduced ? 0 : -0.75 * punch;
-      const eye = reduced ? 0 : -0.016 * punch;
-      const fov = !reduced && (anyCrit || anyBackstab || anyKill || hits.length >= 2) ? 1.9 * feelScale : 0;
-      const dipMult = isThirdPerson ? 0 : ww.recoilOn ? 0.55 : 1.0;
-      const handsY = reduced ? 0 : 0.026 * punch * dipMult;
-      kickFx({ pitch, roll, eye, fov }, { y: handsY }, 1);
+  if (feelScale > 0 && !isFirearm) {
+    const cleaveMult = hits.length >= 2 ? Math.min(1.35, 1 + 0.16 * (hits.length - 1)) : 1;
+    const punch = (anyCrit || anyBackstab || anyKill ? 1.35 : anyDamage ? 1.0 : 0.65) * weight * cleaveMult * feelScale;
+    const roll = reduced ? 0 : swingRollDeg(swingState, weight) * feelScale * (anyDamage ? 1 : 0.6);
+    const pitch = reduced ? 0 : -0.75 * punch;
+    const eye = reduced ? 0 : -0.016 * punch;
+    const fov = !reduced && (anyCrit || anyBackstab || anyKill || hits.length >= 2) ? 1.9 * feelScale : 0;
+    const dipMult = isThirdPerson ? 0 : ww.recoilOn ? 0.55 : 1.0;
+    const handsY = reduced ? 0 : 0.026 * punch * dipMult;
+    kickFx({ pitch, roll, eye, fov }, { y: handsY }, 1);
 
-      const shakeBase = anyKill || anyBackstab ? 1.15 : anyCrit ? 0.95 : anyDamage ? 0.48 : 0.35;
-      betterAmbience.weaponKick?.(shakeBase * weight * cleaveMult * feelScale * (isThirdPerson ? 0.6 : 1));
-    }
+    const shakeBase = anyKill || anyBackstab ? 1.15 : anyCrit ? 0.95 : anyDamage ? 0.48 : 0.35;
+    betterAmbience.weaponKick?.(shakeBase * weight * cleaveMult * feelScale * (isThirdPerson ? 0.6 : 1));
+  }
 
-    // Audio layers (0 new WAVs)
+  // Audio layers (0 new WAVs)
+  if (audioOn) {
     if (anyClang) {
       const clip = PARRY_CLIP_FIRST + Math.floor(Math.random() * PARRY_CLIP_COUNT);
-      playLayer(audio, clip, (anyDamage ? 0.65 : 0.82) * feelScale, 0.95 + Math.random() * 0.22, 'clang');
+      playLayer(audio, clip, (anyDamage ? 0.65 : 0.82) * fxScale, 0.95 + Math.random() * 0.22, 'clang');
     }
     if (anyCrit || anyBackstab || anyKill || hits.length >= 2) {
-      playLayer(audio, SOUND.FallHard, (anyKill ? 0.78 : 0.68) * feelScale, 0.68 + Math.random() * 0.1, 'thump');
+      playLayer(audio, SOUND.FallHard, (anyKill ? 0.78 : 0.68) * fxScale, 0.68 + Math.random() * 0.1, 'thump');
       if (anyCrit || anyBackstab) {
-        playLayer(audio, SOUND.Parry6, 0.58 * feelScale, 1.32, 'clang');
+        playLayer(audio, SOUND.Parry6, 0.58 * fxScale, 1.32, 'clang');
       }
     }
     if (anyKill) {
-      const streakPitch = Math.min(1.75, 1.45 + Math.max(0, _killStreak - 1) * 0.1);
-      playLayer(audio, SOUND.Parry6, 0.55 * feelScale, streakPitch, 'kill');
-      if (_killStreak >= 2) {
-        const label = _killStreak === 2 ? 'Double Kill' : _killStreak === 3 ? 'Triple Kill' : 'Rampage!';
-        showWord(label, 'perfect');
-        if (bloodTier === 'vermintide' && bloodIntensity > 0) {
-          playerBloodScreen.spatterFromArc('edge', 0.45 * feelScale, bloodAtlas);
-        }
-      }
+      const streakPitch = killstreakOn ? Math.min(1.75, 1.45 + Math.max(0, _killStreak - 1) * 0.1) : 1.45;
+      playLayer(audio, SOUND.Parry6, 0.55 * fxScale, streakPitch, 'kill');
+    }
+  }
+  if (anyKill && killstreakOn && _killStreak >= 2) {
+    const label = _killStreak === 2 ? 'Double Kill' : _killStreak === 3 ? 'Triple Kill' : 'Rampage!';
+    showWord(label, 'perfect');
+    if (bloodTier === 'vermintide' && bloodIntensity > 0) {
+      playerBloodScreen.spatterFromArc('edge', 0.45 * fxScale, bloodAtlas);
     }
   }
 
@@ -469,23 +492,27 @@ export function onPlayerMeleeSwing({
 
 export function onPlayerEnvHit({ hitPos = null, dir = null, weapon = null, door = null, audio = null } = {}) {
   const scale = combatFeelScale();
-  if (scale <= 0) return false;
+  const sparksOn = combatSparksOn();
+  const audioOn = combatAudioOn();
+  if (scale <= 0 && !sparksOn && !audioOn) return false;
   const t = nowMs();
   if (t - _lastEnvSparkAt < 50) return false;
   _lastEnvSparkAt = t;
 
-  if (door?.fx && hitPos) door.fx('wallSpark', hitPos, dir ? { dir } : null);
+  if (sparksOn && door?.fx && hitPos) door.fx('wallSpark', hitPos, dir ? { dir } : null);
 
   const ww = weaponWidgetRecoilState();
   const weight = weaponFeelWeight(weapon);
-  if (!prefersReducedMotion()) {
-    kickFx({ pitch: -0.35 * scale }, { y: (ww.recoilOn ? 0.008 : 0.015) * scale }, 1);
+  if (scale > 0) {
+    if (!prefersReducedMotion()) {
+      kickFx({ pitch: -0.35 * scale }, { y: (ww.recoilOn ? 0.008 : 0.015) * scale }, 1);
+    }
+    betterAmbience.weaponKick?.(0.22 * weight * scale);
   }
-  betterAmbience.weaponKick?.(0.22 * weight * scale);
 
-  if (!ww.envMissAudioOn) {
+  if (audioOn && !ww.envMissAudioOn) {
     const clip = PARRY_CLIP_FIRST + Math.floor(Math.random() * PARRY_CLIP_COUNT);
-    playLayer(audio, clip, 0.26 * scale, 1.05 + Math.random() * 0.22, 'clang');
+    playLayer(audio, clip, 0.26 * (scale > 0 ? scale : 1), 1.05 + Math.random() * 0.22, 'clang');
   }
   return true;
 }
@@ -493,7 +520,7 @@ export function onPlayerEnvHit({ hitPos = null, dir = null, weapon = null, door 
 // ── Stage 2: Directional damage arcs & Vermintide Backstab Whoosh ───────────────────────
 
 export function onPlayerDamagedFrom({ attackerPos = null, playerPos = null, playerYaw = 0, damage = 0, maxHealth = 100 } = {}) {
-  if (combatHitstopTier() === 'off' || !(damage > 0) || !attackerPos || !playerPos) return false;
+  if (!combatDamageArcsOn() || !(damage > 0) || !attackerPos || !playerPos) return false;
   const dx = attackerPos[0] - playerPos[0];
   const dz = attackerPos[2] - playerPos[2];
   if (!(dx * dx + dz * dz > 1e-4)) return false;
@@ -511,7 +538,7 @@ export function onPlayerDamagedFrom({ attackerPos = null, playerPos = null, play
 }
 
 export function onFoeBackstabSwing({ attackerPos = null, playerPos = null, playerYaw = 0, audio = null, dist = null } = {}) {
-  if (combatHitstopTier() === 'off' || !attackerPos || !playerPos || _whooshCooldown > 0) return false;
+  if (!combatBackstabWhooshOn() || !attackerPos || !playerPos || _whooshCooldown > 0) return false;
   const dx = attackerPos[0] - playerPos[0];
   const dz = attackerPos[2] - playerPos[2];
   const d = Number.isFinite(dist) ? dist : Math.hypot(dx, dz);
@@ -550,8 +577,8 @@ const _vhRect = { x: 0, y: 0, w: 0, h: 0 };
 
 /** Subtle pulsing crimson outer-edge vignette when health is below 28% (or during lowhp demo). Zero-GC. */
 export function drawLowHealthVignette(renderer, canvas, { vitals = null, cursorActive = false } = {}) {
+  if (!combatLowHpPulseOn() || cursorActive || !renderer?.drawScreenQuad || !canvas) return 0;
   const tier = combatBloodLensTier();
-  if (tier === 'off' || cursorActive || !renderer?.drawScreenQuad || !canvas) return 0;
   const maxHp = Number(vitals?.maxHealth) || 0;
   const curHp = Number(vitals?.health ?? vitals?.currentHealth) || 0;
   const ratio = maxHp > 0 ? curHp / maxHp : 1;
@@ -582,7 +609,7 @@ export function drawLowHealthVignette(renderer, canvas, { vitals = null, cursorA
 }
 
 export function drawCombatHitmarker(renderer, canvas, { cursorActive = false, largeHudHeight = 0, scale = 1 } = {}) {
-  if (!_hm.active || cursorActive || combatFeelScale() <= 0 || !renderer?.drawScreenQuad || !canvas) return false;
+  if (!_hm.active || cursorActive || !combatHitmarkerOn() || !renderer?.drawScreenQuad || !canvas) return false;
   const u = Math.max(0, Math.min(1, _hm.age / _hm.life));
   const alpha = (1 - u) * (1 - u * 0.35);
   if (!(alpha > 0.01)) return false;
@@ -616,7 +643,7 @@ export function drawCombatHitmarker(renderer, canvas, { cursorActive = false, la
 }
 
 export function drawDirectionalDamage(renderer, canvas) {
-  if (combatHitstopTier() === 'off' || !renderer?.drawScreenQuad || !canvas) return 0;
+  if (!combatDamageArcsOn() || !renderer?.drawScreenQuad || !canvas) return 0;
   const W = canvas.width;
   const H = canvas.height;
   const edgeThick = Math.max(10, Math.round(Math.min(W, H) * 0.025));
@@ -814,6 +841,13 @@ export function _combatFeelDebugState() {
     feelTier: combatFeelTier(),
     hitstopTier: combatHitstopTier(),
     bloodLensTier: combatBloodLensTier(),
+    sparksOn: combatSparksOn(),
+    hitmarkerOn: combatHitmarkerOn(),
+    audioOn: combatAudioOn(),
+    damageArcsOn: combatDamageArcsOn(),
+    backstabWhooshOn: combatBackstabWhooshOn(),
+    lowHpPulseOn: combatLowHpPulseOn(),
+    killstreakOn: combatKillstreakOn(),
     simScale: combatSimScale(),
     hitstopLeft: _hitstopLeft,
     slowLeft: _slowLeft,
