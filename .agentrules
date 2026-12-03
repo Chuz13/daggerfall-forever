@@ -23,8 +23,9 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
 3. **PRESERVE CORE ENGINE MECHANICS**: Core Daggerfall math, classic binary format parsers, quest logic, collision/physics, and hand-rolled WebGL2 rendering pipeline must not be altered unless explicitly tasked.
 4. **QUALITY GATES & FAST VERIFICATION**:
    - Never run the entire `npm test` suite by default (it is massive and includes thousands of server/scene tests).
-   - Use scoped test runs (e.g. `node --test test/ui/brand.test.js`) or fast syntax gates (`npm run lint`, `npm run types`, `npm run gates`).
-   - Any change touching settings, `src/systems/features.js`, `src/systems/uiPrefs.js`, `src/ui/settings/settingsMap.js`, or settings rows in `src/ui/enhanced/enhancedMenu.js` MUST also run `node --test test/systems/org2_options.test.js`.
+   - Use scoped test runs (e.g. `node --test test/ui/brand.test.js`) or fast gates (`npm run lint`, `npm run types`, `npm run gates` — which includes `test/ui/brand.test.js` — and `npm run gates:release`).
+   - Any change touching settings, `src/systems/features.js`, `src/systems/uiPrefs.js`, `src/ui/settings/settingsMap.js`, `locales/`, or settings rows in `src/ui/enhanced/enhancedMenu.js` MUST run `npm run gates` (covers `org2_options.test.js` + `brand.test.js` BR5).
+   - Before any merge to `main` or release bump/tag, MUST run `npm run gates:release` (mirrors the exact 9-file `DFF Core & System tests` suite in `.github/workflows/release-desktop.yml`).
    - Full `npm test` is strictly reserved for explicit requests from "13" — never run `npm test` on your own.
    - Always ensure `npm run build` succeeds cleanly before concluding a functional change.
 5. **EXECUTION AUTONOMY**: When the user requests direct execution without prompting, proceed autonomously with high engineering precision, safe atomic edits, and clean verification — EXCEPT when a change triggers the **Performance Impact Gate** (Rule 15: `Medium` or `High` impact), which requires presenting the impact estimate and getting the lead's go-ahead first.
@@ -35,6 +36,7 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
 7. **RELEASE & VERSIONING DISCIPLINE**:
    - Version bumps must synchronize across `app/package.json`, root `package.json`, and `scripts/updateLine.mjs`.
    - Git release tag format strictly follows `app-v<major>.<minor>.<patch>` (demanded by updater logic).
+   - Before tagging or pushing a release, `npm run lint`, `npm run types`, `npm run build`, `npm run gates`, and `npm run gates:release` MUST all pass locally with 0 failures.
    - Version bumps only occur at milestone finalizations or upon direct command.
 8. **VANILLA AUDIT FIRST (Сначала покажи ванильный стор)**:
    - Before adding any new state, timer, or simulation, always audit and present to the user how that entity or mechanic is stored in vanilla DFF/DFU (`entity.regionConditions`, `entity.factionRep`, `rumorMill`, `regionPrices`, `questMachine`, `itemTemplates`).
