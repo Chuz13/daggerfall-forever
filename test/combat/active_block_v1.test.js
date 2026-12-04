@@ -18,9 +18,12 @@ import {
 import {
   setBindings,
   swingButton,
+  isSwingButton,
+  swingPressed,
   held,
   blockActionHeld,
   modernMouseCombatOn,
+  setWeaponSheathedOverride,
 } from '../../src/ui/input.js';
 import {
   BLOCK_PROFILES,
@@ -355,5 +358,31 @@ test('blockStance IK aligns shield upright & keeps 1P dual-wield / 1H / shield o
   {
     const req = blockStanceRequest(sk, m0, { view: 'first', eyeRef: eye, guard: 1 });
     assert.ok(req.hands.L.at[2] - eyePos[2] < -0.6 * arm, '1P 1H empty left hand stays tucked low');
+  }
+});
+
+test('Modern Mouse Combat: LMB interacts when weapon is sheathed without falling back to RMB swing, while swingPressed still fires for gathering', () => {
+  const prevMouse = getPref('modernMouseCombat');
+  const store = createBindings();
+  resetDefaults(store);
+  setBindings(store);
+  try {
+    setPref('modernMouseCombat', true);
+
+    setWeaponSheathedOverride(false);
+    assert.equal(swingButton(), 0);
+    assert.equal(isSwingButton(0), true);
+    assert.equal(held(new Set(['Mouse0']), 'ActivateCenterObject'), false);
+
+    setWeaponSheathedOverride(true);
+    assert.equal(swingButton(), -1);
+    assert.equal(isSwingButton(0), false);
+    assert.equal(isSwingButton(2), false);
+    assert.equal(held(new Set(['Mouse0']), 'ActivateCenterObject'), true);
+    assert.equal(swingPressed({ downFrame: new Set(['Mouse0']), upFrame: new Set() }, new Set()), true);
+  } finally {
+    setWeaponSheathedOverride(null);
+    setPref('modernMouseCombat', prevMouse);
+    setBindings(null);
   }
 });

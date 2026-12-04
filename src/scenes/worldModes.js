@@ -12622,10 +12622,12 @@ export function createWorldModes(host) {
       sink(e.movementX, e.movementY, true);
     }
   });
+  let modalSwingDownBtn = -1;
   addEventListener('mouseup', (e) => {
     // AUDIT-MACK F2: the release is the LENDER's too - see the note in
     // the mousedown below.
-    if (isSwingButton(e.button)) modalAttackSink()?.(0, 0, false);   // the RELEASE is never gated - a window opened mid-swing must still let go
+    const wasSwing = (modalSwingDownBtn >= 0 && e.button === modalSwingDownBtn) || isSwingButton(e.button);
+    if (wasSwing) { modalSwingDownBtn = -1; modalAttackSink()?.(0, 0, false); }   // the RELEASE is never gated - a window opened mid-swing must still let go
   });
   addEventListener('mousedown', (e) => {
     // AUDIT-MACK F2: THIS HOST DOES NOT FEED THE HELD SET, and MAC-K1
@@ -12652,7 +12654,7 @@ export function createWorldModes(host) {
     // readied spell was CAST by a right-click meant to remove an item.
     if (chairSeat && isSwingButton(e.button) && !modalWindowUp()) { standFromChair(); return; }   // SIT1: the swing stands you up, and swings nothing
     if (cardSeat && isSwingButton(e.button) && !modalWindowUp()) { standFromCardTable(); return; }   // CARDS2b (AUDIT CARDS B5): seated, the swing stands you up - a blow from the capsule's eye, not the seat's, is no blow
-    if (isSwingButton(e.button) && !modalWindowUp()) modalAttackSink()?.(0, 0, true);
+    if (isSwingButton(e.button) && !modalWindowUp()) { modalSwingDownBtn = e.button; modalAttackSink()?.(0, 0, true); }
   });
 
   /** U43: the interior host's routeKey context - the same shape the
