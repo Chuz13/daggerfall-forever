@@ -25,7 +25,7 @@ import { itemIconsOn } from '../../characters/npcBodies.js';
 const _iconUrls = new WeakMap();
 
 export function modelIconUrl(item, size, armMod) {
-  if (!itemIconsOn() || !armMod || typeof armMod.itemIcon !== 'function' || !item) return null;
+  if (!itemIconsOn() || !armMod || typeof armMod.itemIcon !== 'function' || !item || item.esArtifact) return null;
   let img = null;
   try {
     img = armMod.itemIcon(item, { size });

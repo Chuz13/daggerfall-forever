@@ -11238,90 +11238,74 @@ miniLoc.smuggler_reef.name,"Schmugglerriff"
 miniLoc.sunken_atoll_shrine.name,"Versunkenes Atoll"
 miniLoc.abandoned_watch_fort.name,"Zerfallene Grenzfeste"
 miniLoc.flooded_catacomb.name,"Feuchtes Beinhaus"
-living.holdup.titleHighway,Straßenhauptmann
-living.holdup.titleAlley,Boss des Nachtsyndikats
+living.holdup.titleHighway,"Straßenhauptmann"
+living.holdup.titleAlley,"Boss des Nachtsyndikats"
 living.holdup.header,"=== HINTERHALT: {name} ({title}, {count} Banditen) ==="
 living.holdup.greetRoadDay,"„Stehen bleiben! Leert Euren Beutel und zieht Euch bis auf die Haut aus, oder blutet auf dem Pflaster!“"
 living.holdup.greetRoadNight,"„Die Dunkelheit ist unser Verbündeter, Reisender. Lasst jede Münze und jedes Stück Ausrüstung fallen — sofort!“"
 living.holdup.greetTownNight,"„Falsche Gasse nach der Sperrstunde, Freund. Lasst Euer Gold und alles am Leib hier, oder wir schlitzen Euch still auf!“"
 living.holdup.greetWildNight,"„Fernab jedes Wachturms, Wanderer! Legt Eure Rüstung ab und werft den Beutel in den Staub!“"
-living.holdup.optSurrender,Alles aufgeben (alles Gold & angelegte Ausrüstung verlieren; Questgegenstände bleiben)
-living.holdup.optFight,Stahl ziehen und gegen die Bande kämpfen!
-living.holdup.optStreetwise,Unterwelt-Jargon sprechen (Streetwise + Personality + Luck)
+living.holdup.optSurrender,"Alles aufgeben (alles Gold & angelegte Ausrüstung verlieren; Questgegenstände bleiben)"
+living.holdup.optFight,"Stahl ziehen und gegen die Bande kämpfen!"
+living.holdup.optStreetwise,"Unterwelt-Jargon sprechen (Streetwise + Personality + Luck)"
 living.holdup.optIntimidate,"Einschüchtern, damit sie weichen (Strength + Waffe/Streetwise + Stufe)"
 living.holdup.optBribe,"Mit einem Anteil freikaufen ({gold}G, Mercantile + Personality)"
-living.holdup.optDuel,Den Anführer 1-gegen-1 fordern (Etiquette / Long Blade + Personality)
+living.holdup.optDuel,"Den Anführer 1-gegen-1 fordern (Etiquette / Long Blade + Personality)"
 living.holdup.optMagic,"Arkanen Blitz entfesseln ({cost} Magicka, Destruction / Illusion)"
-living.holdup.optEscape,In die Schatten sprinten (Stealth / Running + Agility)
+living.holdup.optEscape,"In die Schatten sprinten (Stealth / Running + Agility)"
 living.holdup.resStripped,"Sie plündern Euch völlig aus und verschwinden im Dunkeln (-{gold}G, -{items} getragene Teile)."
 living.holdup.resPauper,"Da nichts zu holen ist, verprügeln sie Euch im Dreck und ziehen ab (-{hp} TP, -{fatigue} Ausdauer)."
-living.holdup.resFight,Die Banditen ziehen ihre Klingen und rücken vor!
+living.holdup.resFight,"Die Banditen ziehen ihre Klingen und rücken vor!"
 living.holdup.resStreetTriumph,"Sie erkennen Euren Ruf in der Unterwelt, weichen zurück und teilen Beute (+{gold}G, +Trank, +2 Unterwelt-Ruf)!"
-living.holdup.resStreetSuccess,Ihr sprecht ihre Sprache. Der Anführer nickt und ruft die Bande zurück.
-living.holdup.resStreetPartialGold,Sie lassen Euch nach einem kleinen Biergeld passieren (-{gold}G).
-living.holdup.resStreetPartialSlap,Mit leeren Taschen verpassen sie Euch eine Ohrfeige und lassen Euch ziehen (-{fatigue} Ausdauer).
-living.holdup.resStreetFail,Der Anführer spottet über Eure Prahlerei — die Bande greift an!
-living.holdup.resStreetCrit,Eure Beleidigung macht die Bande rasend! Sie stürmen auf Euch los (-{fatigue} Ausdauer).
+living.holdup.resStreetSuccess,"Ihr sprecht ihre Sprache. Der Anführer nickt und ruft die Bande zurück."
+living.holdup.resStreetPartialGold,"Sie lassen Euch nach einem kleinen Biergeld passieren (-{gold}G)."
+living.holdup.resStreetPartialSlap,"Mit leeren Taschen verpassen sie Euch eine Ohrfeige und lassen Euch ziehen (-{fatigue} Ausdauer)."
+living.holdup.resStreetFail,"Der Anführer spottet über Eure Prahlerei — die Bande greift an!"
+living.holdup.resStreetCrit,"Eure Beleidigung macht die Bande rasend! Sie stürmen auf Euch los (-{fatigue} Ausdauer)."
 living.holdup.resIntimTriumph,"Von Eurer Präsenz verängstigt, flieht die Bande und lässt einen Beutel fallen (+{gold}G, +2 Ruf)!"
 living.holdup.resIntimSuccess,"Der Anführer mustert Euch, spuckt aus und befiehlt den Rückzug."
-living.holdup.resIntimPartial,{fled} Feiglinge fliehen in die Nacht! Nur der Anführer und harte Schläger bleiben.
-living.holdup.resIntimFail,Sie lachen Euch ins Gesicht und ziehen Stahl!
-living.holdup.resIntimCrit,Sie durchschauen Euren Bluff und schlagen zuerst zu (-{fatigue} Ausdauer)!
-living.holdup.resBribeTriumph,Ihr halbiert das Wegzoll-Gold (-{gold}G) und erhaltet ihr Zeichen ({hours}h Straßenkunde)!
-living.holdup.resBribeSuccess,Sie stecken Euer Gold ein (-{gold}G) und verschwinden in den Schatten.
+living.holdup.resIntimPartial,"{fled} Feiglinge fliehen in die Nacht! Nur der Anführer und harte Schläger bleiben."
+living.holdup.resIntimFail,"Sie lachen Euch ins Gesicht und ziehen Stahl!"
+living.holdup.resIntimCrit,"Sie durchschauen Euren Bluff und schlagen zuerst zu (-{fatigue} Ausdauer)!"
+living.holdup.resBribeTriumph,"Ihr halbiert das Wegzoll-Gold (-{gold}G) und erhaltet ihr Zeichen ({hours}h Straßenkunde)!"
+living.holdup.resBribeSuccess,"Sie stecken Euer Gold ein (-{gold}G) und verschwinden in den Schatten."
 living.holdup.resBribePartial,"Sie pressen einen größeren Anteil ab (-{gold}G), lassen aber Eure Ausrüstung unberührt."
-living.holdup.resBribeFail,„Nicht genug Gold für unsere Mühe!“ Die Bande greift an!
-living.holdup.resDuelTriumph,Die Bande weicht für ein 1-gegen-1-Duell zurück — der überhebliche Anführer gibt eine Blöße frei!
-living.holdup.resDuelSuccess,Der Anführer nimmt die Herausforderung an und winkt die Bande für ein 1-gegen-1-Duell zurück!
-living.holdup.resDuelPartial,Der Großteil weicht zurück — nur der Anführer und {count} Leibwächter bleiben!
-living.holdup.resDuelFail,„Ehre? Wir sind Halsabschneider!“ Die ganze Bande stürmt los!
-living.holdup.resDuelCrit,Sie verspotten Eure Forderung und stürmen alle zugleich los (-{fatigue} Ausdauer)!
-living.holdup.resMagicTriumph,Euer arkaner Stoß treibt die abergläubischen Banditen in die Flucht (+{gold}G)!
+living.holdup.resBribeFail,"„Nicht genug Gold für unsere Mühe!“ Die Bande greift an!"
+living.holdup.resDuelTriumph,"Die Bande weicht für ein 1-gegen-1-Duell zurück — der überhebliche Anführer gibt eine Blöße frei!"
+living.holdup.resDuelSuccess,"Der Anführer nimmt die Herausforderung an und winkt die Bande für ein 1-gegen-1-Duell zurück!"
+living.holdup.resDuelPartial,"Der Großteil weicht zurück — nur der Anführer und {count} Leibwächter bleiben!"
+living.holdup.resDuelFail,"„Ehre? Wir sind Halsabschneider!“ Die ganze Bande stürmt los!"
+living.holdup.resDuelCrit,"Sie verspotten Eure Forderung und stürmen alle zugleich los (-{fatigue} Ausdauer)!"
+living.holdup.resMagicTriumph,"Euer arkaner Stoß treibt die abergläubischen Banditen in die Flucht (+{gold}G)!"
 living.holdup.resMagicSuccess,"Vom magischen Licht geblendet, bricht die Bande auseinander und flieht!"
-living.holdup.resMagicPartial,Euer Zauber vertreibt {fled} Banditen und versengt den Rest!
+living.holdup.resMagicPartial,"Euer Zauber vertreibt {fled} Banditen und versengt den Rest!"
 living.holdup.resMagicFail,"Euer Zauber versengt ein paar Gegner, doch die Bande stürmt durch den Rauch!"
-living.holdup.resMagicCrit,Euer Zauber verpufft! Die Banditen stürmen auf Euch los (-{fatigue} Ausdauer).
-living.holdup.resEscapeTriumph,Ihr verschwindet im Dunkel und erleichtert einen Banditen um seinen Beutel (+{gold}G)!
-living.holdup.resEscapeSuccess,Ihr schlüpft durch ihre Umzingelung in die Schatten (-{fatigue} Ausdauer).
+living.holdup.resMagicCrit,"Euer Zauber verpufft! Die Banditen stürmen auf Euch los (-{fatigue} Ausdauer)."
+living.holdup.resEscapeTriumph,"Ihr verschwindet im Dunkel und erleichtert einen Banditen um seinen Beutel (+{gold}G)!"
+living.holdup.resEscapeSuccess,"Ihr schlüpft durch ihre Umzingelung in die Schatten (-{fatigue} Ausdauer)."
 living.holdup.resEscapePartial,"Ihr brecht durch das Dickicht aus, kassiert aber einen Streifschlag (-{hp} TP, -{fatigue} Ausdauer)."
-living.holdup.resEscapeFail,Sie schneiden Euch den Fluchtweg ab! Kämpft (-{fatigue} Ausdauer).
-living.holdup.cleared,Ihr habt {name} und die Banditenbande besiegt! (+2 Regionsruf)
+living.holdup.resEscapeFail,"Sie schneiden Euch den Fluchtweg ab! Kämpft (-{fatigue} Ausdauer)."
+living.holdup.cleared,"Ihr habt {name} und die Banditenbande besiegt! (+2 Regionsruf)"
 living.holdup.kinGreet,"„Waffen runter! Einer von uns — wir berauben keine Kameraden. Zieht in Frieden, Freund.“"
 living.holdup.kingpinGreet,"„Bei den Schatten — Ihr seid es! Verzeiht den Hinterhalt, Boss. Nehmt diesen Anteil ({gold}G) als Tribut und geht in Frieden!“"
-living.holdup.kinOptPeace,Nicken und in Frieden auseinandergehen
-living.holdup.kingpinOptPeace,Tribut annehmen ({gold}G) und in Frieden ziehen
-living.holdup.kinOptAttack,Sie verraten und trotzdem angreifen! (-20 Unterwelt / Diebesgilde-Ruf)
+living.holdup.kinOptPeace,"Nicken und in Frieden auseinandergehen"
+living.holdup.kingpinOptPeace,"Tribut annehmen ({gold}G) und in Frieden ziehen"
+living.holdup.kinOptAttack,"Sie verraten und trotzdem angreifen! (-20 Unterwelt / Diebesgilde-Ruf)"
 living.holdup.kinResPeace,"Die Banditen salutieren, stecken die Klingen weg und verschwinden in den Schatten."
-living.holdup.kingpinResTribute,Der Anführer überreicht einen schweren Tributbeutel (+{gold}G) und zieht sich respektvoll zurück.
-living.holdup.kinResBetray,„Verräter! Ihr greift Eure eigenen Leute an?!“ Die wütende Bande greift an! (-20 Unterwelt / Diebesgilde-Ruf)
-features.coloredAo.title,Farbige Umgebungsverdeckung
-features.coloredAo.note,Mehrfach-reflektierte farbige AO: hält Ecken und Spalten farbig statt grau und mildert Abdunklung auf sonnigen Flächen.
-features.characterShading.title,Verbesserte Charakterbeleuchtung
+living.holdup.kingpinResTribute,"Der Anführer überreicht einen schweren Tributbeutel (+{gold}G) und zieht sich respektvoll zurück."
+living.holdup.kinResBetray,"„Verräter! Ihr greift Eure eigenen Leute an?!“ Die wütende Bande greift an! (-20 Unterwelt / Diebesgilde-Ruf)"
+features.coloredAo.title,"Farbige Umgebungsverdeckung"
+features.coloredAo.note,"Mehrfach-reflektierte farbige AO: hält Ecken und Spalten farbig statt grau und mildert Abdunklung auf sonnigen Flächen."
+features.characterShading.title,"Verbesserte Charakterbeleuchtung"
 features.characterShading.note,"Fügt 3D-Charakteren und Ego-Waffen Himmel/Boden-Trilight, dezentes Randlicht und Rüstungsglanz hinzu."
-features.atmosphericFog.title,Atmosphärischer Nebel
-features.atmosphericFog.note,Fügt warmes Sonnenleuchten im fernen Dunst und leichten Talnebel nahe Wasser hinzu. Nur Sonnenleuchten lässt den Talnebel weg.
-features.atmosphericFog.full,Voll
-features.atmosphericFog.sun,Nur Sonnenleuchten
-features.waterCaustics.title,Wasser-Kaustiken
+features.atmosphericFog.title,"Atmosphärischer Nebel"
+features.atmosphericFog.note,"Fügt warmes Sonnenleuchten im fernen Dunst und leichten Talnebel nahe Wasser hinzu. Nur Sonnenleuchten lässt den Talnebel weg."
+features.atmosphericFog.full,"Voll"
+features.atmosphericFog.sun,"Nur Sonnenleuchten"
+features.waterCaustics.title,"Wasser-Kaustiken"
 features.waterCaustics.note,"Projiziert schimmernde Sonnenlicht-Muster auf seichte Flussbetten, Teiche und Unterwasser-Gelände."
-features.foliageBacklight.title,Blattwerk-Gegenlicht
+features.foliageBacklight.title,"Blattwerk-Gegenlicht"
 features.foliageBacklight.note,"Lässt Sonnenlicht weich durch Grashalme und Laub scheinen, wenn man Richtung Sonne blickt."
-"features.playerLightShadows.title","Schatten des Spielerlichts"
-"features.playerLightShadows.note","Dynamische Schatten von Fackel, Laterne und Lichtzauber. Mittel (256) ist weich und leicht; Hoch (512) ist schärfer."
-"features.playerLightShadows.medium","Mittel (256)"
-"features.playerLightShadows.high","Hoch (512)"
-"features.surfaceDetail.title","Oberflächen-Mikrodetail"
-"features.surfaceDetail.note","Prozedurales Nahbereichs-Bump-Mapping, Rauheit/Cavity, trockenes Sonnen-Fresnel und Schneefunkeln."
-"features.filmicGrading.title","AgX Filmic Grading"
-"features.filmicGrading.note","AgX-Filmic-Tonemapping für natürlichen Feuer-/Magie-Übergang und dezentes Split-Toning."
-"features.dualKawaseBloom.title","Dual-Kawase-Bloom"
-"features.dualKawaseBloom.note","Mehrskalige Bloom-Pyramide mit dichtem Kern und weitem, weichem Halo um Fackeln, Fenster und Zauber."
-"features.sunContactShadows.title","Sonnen-Kontaktschatten"
-"features.sunContactShadows.note","Fügt präzise Screen-Space-Kontaktschatten unter Füßen, Stufen, Leisten und Objekten im Sonnenlicht hinzu."
-"features.fxaa.title","FXAA-Kantenglättung"
-"features.fxaa.note","Glättet Treppchen an Silhouetten und feinen Geometrie-Kanten im Enhanced-Renderer. Im Retro-Modus automatisch deaktiviert."
-"features.casSharpening.title","FidelityFX-CAS-Schärfung"
-"features.casSharpening.note","Kontrastadaptive Schärfung für knackige Texturdetails bei nativer Auflösung und Render Scale unter 100 %. Im Retro-Modus deaktiviert."
 apotheosis.preach.topicLabel,"Deinen Glauben predigen"
 apotheosis.preach.qPolite,"Guter Bürger von {region}, willst du einen stillen Segen meiner Göttlichkeit hören?"
 apotheosis.preach.qNormal,"Hast du vom neuen Bund gehört, der sich in {region} ausbreitet?"
@@ -11481,101 +11465,132 @@ apotheosis.endgame.wpnTierLine,"Relikt des Herrschers (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 Waffenschaden"
 apotheosis.endgame.wpnHitLine,"+25 Trefferchance"
 apotheosis.endgame.wpnUnbreakableLine,"Unzerbrechlich · Gewichtslos · Gebunden"
-"hud.status.staggered","Taumelnd"
-"hud.status.staggeredTip","Taumelnd: kurze Waffen-/Zauberunterbrechung und +15 % erlittener Schaden."
-"living.repTarget.regionLaw","Gesetz von {region}"
-"living.repTarget.commoners","Gemeines Volk"
-"living.repTarget.merchants","Händler"
-"living.repTarget.scholars","Gelehrte"
-"living.repTarget.nobility","Adel"
-"living.repTarget.underworld","Unterwelt"
-"living.repTarget.supernatural","Übernatürliche"
-"living.repTarget.guildMembers","Gildenmitglieder"
-"living.repTarget.magesGuild","Magiergilde"
-"living.repTarget.thievesGuild","Diebesgilde"
-"living.repTarget.fightersGuild","Kriegergilde"
-"living.repTarget.darkBrotherhood","Dunkle Bruderschaft"
-"living.repTarget.temples","Tempel"
-"living.repTarget.knightlyOrders","Ritterorden"
-"features.regionalRiskZones.title","Regionale Risikozonen"
-"features.regionalRiskZones.note","Skaliert Gegnerstärke und Elite-Chance nach Regionsstufe vom sicheren Kernland bis in gefährliche Provinzen."
-"features.regionalRiskZones.off","Aus (Einheitlich)"
-"features.regionalRiskZones.standard","Standard"
-"features.regionalRiskZones.harsh","Hart"
-"regionRisk.tier.heartland","Kernland"
-"regionRisk.tier.frontier","Grenzland"
-"regionRisk.tier.wilds","Wildnis"
-"regionRisk.tier.perilous","Tödlich"
-"regionRisk.map.lineBase","Gefahr: {tier} (Stufe {roman})"
-"regionRisk.map.lineScaled","Gefahr: {tier} (Stufe {roman} · +{dmgPct}% Sch., +{hpPct}% LP)"
-"menu.settings.diffPreset.name","Schwierigkeits-Voreinstellung"
-"menu.settings.diffPreset.note","Setzt Kampftödlichkeit, Risikozonen, Heldenskalierung, taktisches Taumeln, Trupps und Eigenschaften gemeinsam."
-"menu.settings.diffPreset.effect","Gilt sofort für neu erzeugte Gegner und Begegnungen."
-"menu.settings.diffPreset.classic","Klassisch DFU"
-"menu.settings.diffPreset.balanced","Ausgewogen DFF"
-"menu.settings.diffPreset.veteran","Veteran"
-"menu.settings.diffPreset.hardcore","Hardcore"
-"features.heroThreatScaling.title","Heldenbedrohungs-Skalierung"
-"features.heroThreatScaling.note","Skaliert Gegner gegen hochstufige Helden ab Stufe 5 (Früh), Stufe 10 (Klassisch) oder aus."
-"features.heroThreatScaling.off","Aus (Vanilla)"
-"features.heroThreatScaling.classic","Klassisch (St. 10+)"
-"features.heroThreatScaling.early","Früh (St. 5+)"
-"features.tacticalStagger.title","Taktisches Taumeln & Signale"
-"features.tacticalStagger.note","Aktiviert telegrafierte Schläge ab Stufe 5, hartes Spieler-Taumeln und Niederschläge."
-"features.tacticalStagger.classic","Klassisch (St. 10+, weich)"
-"features.tacticalStagger.tactical","Taktisch (St. 5+, hart)"
-"features.tacticalPacks.title","Taktische Gegnertrupps"
-"features.tacticalPacks.note","Stellt Lager, Festungen und Scharmützel gemischt aus Tanks, Schützen, Magiern und Anführern zusammen."
-"features.tacticalPacks.effect","Gilt für neue Begegnungen und Festungen."
 living.nemesis.optYield,"[Aufgeben] Vertrag vollständig freikaufen ({gold} Gold)"
 living.nemesis.yieldPaid,"{name} nimmt Euer Gold an: ""Eure Schuld ist beglichen. Betet, dass sich unsere Wege nicht wieder kreuzen."""
 living.nemesis.yieldBroke,"{name} grinst über Euren leeren Beutel: ""Ihr könnt Euch nicht einmal Euer eigenes Leben leisten! Sterbt, Hund!"""
-"features.combatFeel.title","Kampf-Treffergefühl"
-"features.combatFeel.note","Fügt gerichtete Kamera- und Waffenfedern, Trefferwackeln, Stahl- und Krit-Funken, Vermintide-Treffermarker, Klangschichten und Gegnerblut an den Bildschirmrändern hinzu."
-"features.combatFeel.off","Aus"
-"features.combatFeel.subtle","Dezent"
-"features.combatFeel.modern","Modern"
-"features.combatHitstop.title","Hitstop & Mikro-Zeitlupe"
-"features.combatHitstop.note","Kurzer Trefferstopp bei schweren Schlägen, Krits, Spalthieben und Tötungen, seltene Zeitlupe beim letzten oder Elite-Gegner und Hinterhalten, Richtungs-Schadensbögen und Rückenangriff-Warngeräusch."
-"features.combatHitstop.off","Aus"
-"features.combatHitstop.hitstop","Nur Hitstop"
-"features.combatHitstop.full","Voll"
-features.activeBlock.title,Aktives Blocken & Parieren
+features.activeBlock.title,"Aktives Blocken & Parieren"
 features.activeBlock.note,"Halten zum Blocken mit Ausdauer, kurz vor dem Treffer tippen zum Parieren und Taumeln, oder beim Blocken angreifen zum Stoßen."
-features.modernMouseCombat.title,Moderne Maus-Kampfsteuerung
+features.modernMouseCombat.title,"Moderne Maus-Kampfsteuerung"
 features.modernMouseCombat.note,"Linksklick schlägt (und wirkt bereite Zauber), Rechtsklick blockt & pariert, E interagiert. Aus behält die klassische Steuerung."
 input.action.blockParry,"Blocken / Parieren (halten zum Blocken, tippen zum Parieren)"
-combat.guardBroken,Deckung durchbrochen!
-features.combatBloodLens.title,Gerichtetes Kamerablut
+combat.guardBroken,"Deckung durchbrochen!"
+features.combatBloodLens.title,"Gerichtetes Kamerablut"
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,Aus
-features.combatBloodLens.subtle,Dezent
-features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Indikator für klassische Gegnerangriffe
+features.combatBloodLens.off,"Aus"
+features.combatBloodLens.subtle,"Dezent"
+features.combatBloodLens.vermintide,"Vermintide"
+features.combatParryGlint.title,"Indikator für klassische Gegnerangriffe"
 features.combatParryGlint.note,"Markiert normale Nahkampfausholbewegungen gegen dich (Aus, goldener Umriss oder kleiner grauer Punkt über dem Gegner). Spezielle Enhanced-AI-Angriffe behalten ihre eigene Hervorhebung."
-features.combatParryGlint.off,Aus
-features.combatParryGlint.outline,Umriss
-features.combatParryGlint.icon,Punkt über Kopf
-menu.settings.combatPreset.name,Kampfgefühl-Voreinstellung
+features.combatParryGlint.off,"Aus"
+features.combatParryGlint.outline,"Umriss"
+features.combatParryGlint.icon,"Punkt über Kopf"
+menu.settings.combatPreset.name,"Kampfgefühl-Voreinstellung"
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,Wirkt sofort.
-menu.settings.combatPreset.classic,Klassik DFU
-menu.settings.combatPreset.subtle,Dezent
-menu.settings.combatPreset.vermintide,Vermintide
-features.combatFeel.title,Trefferrückstoß & Kamerawackeln
+menu.settings.combatPreset.effect,"Wirkt sofort."
+menu.settings.combatPreset.classic,"Klassik DFU"
+menu.settings.combatPreset.subtle,"Dezent"
+menu.settings.combatPreset.vermintide,"Vermintide"
+features.combatFeel.title,"Trefferrückstoß & Kamerawackeln"
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,Nahkampffunken & Krit-Blitz
+features.combatSparks.title,"Nahkampffunken & Krit-Blitz"
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,Kampf-Hitmarker
+features.combatHitmarker.title,"Kampf-Hitmarker"
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,Treffer-Audioebenen
+features.combatAudio.title,"Treffer-Audioebenen"
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,Richtungs-Schadensbögen
-features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
-features.combatBackstabWhoosh.title,Audiowarnung für Rückenangriffe
-features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
-features.combatLowHpPulse.title,Blutrotes Pulsieren bei wenig TP
-features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
-features.combatKillstreak.title,Killstreak-Ansagen
-features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
+features.combatDamageArcs.title,"Richtungs-Schadensbögen"
+features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
+features.combatBackstabWhoosh.title,"Audiowarnung für Rückenangriffe"
+features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
+features.combatLowHpPulse.title,"Blutrotes Pulsieren bei wenig TP"
+features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
+features.combatKillstreak.title,"Killstreak-Ansagen"
+features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+broker.coven.daedricReliquary,"Daedrisches Reliquiar"
+broker.coven.daedricReliquarySub,"12 Glut + 3 Sternenglas -> Unentdecktes Daedrisches ES-Relikt"
+broker.coven.reliquaryPrice,"{e} Glut + {g} Glas"
+broker.coven.gotReliquary,"Der Zirkel entsiegelt ein daedrisches Reliquiar: {name}."
+esrelic.cooldown,"Dieses Relikt muss sich aufladen (noch {t})."
+esrelic.orgnum.exhausted,"König Orgnums Truhe hat all ihr versprochenes Gold hergegeben."
+esrelic.orgnum.used,"König Orgnums Truhe bringt {n} Goldmünzen hervor."
+esrelic.bittercup.used,"Ihr trinkt aus dem Bitterpokal. {hi} steigt um 20, während {lo} um 20 sinkt."
+esrelic.phial.title,"Trank des Weißen Fläschchens wählen"
+esrelic.phial.heal,"Trank der Heilung (Volle Gesundheit)"
+esrelic.phial.magicka,"Trank der Zauberei (Volles Magicka)"
+esrelic.phial.fury,"Trank des Zorns (+25% Waffenschaden, 10 Min.)"
+esrelic.phial.ward,"Trank des Schutzes (+25% Magieresistenz, 10 Min.)"
+esrelic.phial.mode.heal,"Heilung"
+esrelic.phial.mode.magicka,"Zauberei"
+esrelic.phial.mode.fury,"Zorn"
+esrelic.phial.mode.ward,"Schutz"
+esrelic.phial.used,"Ihr trinkt aus dem Weißen Fläschchen ({mode})."
+esrelic.ewer.used,"Der Immerfluss-Krug stillt Euren Durst und kühlt die Hitze."
+esrelic.lamp.used,"Die Lampe von Satakalaam heilt Leiden und schärft Euren mystischen Blick."
+esrelic.lillandril.used,"Die Phiole von Lillandril umgibt Euch mit einem zaubertrinkenden Schutz."
+esrelic.repair.none,"Keiner Eurer Gegenstände muss repariert werden."
+esrelic.awl.title,"Gegenstand mit Zenithars Gesegneter Ahle reparieren"
+esrelic.awl.used,"Zenithars Gesegnete Ahle stellt {name} wieder her."
+esrelic.coffer.title,"Gegenstand auf 100% wiederherstellen (verbraucht Schatulle)"
+esrelic.coffer.pickInBag,"Öffnet Euer Inventar, um einen Gegenstand für die Schatulle der Wiederherstellung zu wählen."
+esrelic.coffer.used,"Die Schatulle der Wiederherstellung repariert {name} vollständig und verschwindet."
+esrelic.king-orgnums-coffer.name,"König Orgnums Truhe"
+esrelic.bittercup.name,"Bitterpokal"
+esrelic.white-phial.name,"Das Weiße Fläschchen"
+esrelic.everflow-ewer.name,"Immerfluss-Krug"
+esrelic.lamp-of-satakalaam.name,"Lampe von Satakalaam"
+esrelic.flask-of-lillandril.name,"Phiole von Lillandril"
+esrelic.zenithars-blessed-awl.name,"Zenithars Gesegnete Ahle"
+esrelic.coffer-of-restoration.name,"Schatulle der Wiederherstellung"
+esrelic.goldbrand.name,"Goldbrand"
+esrelic.dawnbreaker.name,"Dämmerbrecher"
+esrelic.umbra.name,"Umbra"
+esrelic.dragonsword-of-lainlyn.name,"Drachenschwert von Lainlyn"
+esrelic.ice-blade-of-the-monarch.name,"Eisklinge des Monarchen"
+esrelic.bow-of-shadows.name,"Bogen der Schatten"
+esrelic.staff-of-hasedoki.name,"Stab von Hasedoki"
+esrelic.eleidons-ward.name,"Eleidons Schutz"
+esrelic.dragonbone-cuirass.name,"Drachenknochen-Kürass"
+esrelic.saviors-hide.name,"Haut des Erretters"
+esrelic.boots-of-blinding-speed.name,"Stiefel der blendenden Schnelligkeit"
+esrelic.ring-of-phynaster.name,"Ring des Phynaster"
+esrelic.king-orgnums-coffer.lore,"Eine gewichtslose Truhe aus Pyandonea, die täglich Gold hervorbringt (bis zu 25.000 G)."
+esrelic.bittercup.lore,"Clavicus Viles Kelch. Erhöht Euer höchstes Attribut um 20 und senkt Euer niedrigstes um 20."
+esrelic.white-phial.lore,"Ein uraltes schneegeschmiedetes Fläschchen, das sich alle 24 Stunden mit dem gewählten Trank füllt."
+esrelic.everflow-ewer.lore,"Ein endloser Kristallkrug, der jeden Durst und jede Wüstenhitze löscht."
+esrelic.lamp-of-satakalaam.lore,"Eine heilige Rothwardonen-Laterne, deren Licht Leiden heilt und mystische Sicht schärft."
+esrelic.flask-of-lillandril.lore,"Eine Elfenphiole, die feindliche Zauber aus der Luft trinkt."
+esrelic.zenithars-blessed-awl.lore,"Ein goldenes Handwerkswerkzeug, das selbst verzauberte Relikte flickt und ehrlichen Handel fördert."
+esrelic.coffer-of-restoration.lore,"Eine Reliquienbox der Schlachtenspitze, die einen beschädigten Gegenstand makellos wiederherstellt."
+esrelic.goldbrand.lore,"Ein goldenes drachengeschmiedetes Katana, von Boethiah geschätzt."
+esrelic.dawnbreaker.lore,"Meridias strahlende Klinge, Fluch der Untoten."
+esrelic.umbra.lore,"Eine empfindungsfähige Ebenerzklinge, die nach Seelen und Kampf hungert."
+esrelic.dragonsword-of-lainlyn.lore,"Erbstück von Baron Lainlyn aus Hammerfell, das Drachenfeuer speit."
+esrelic.ice-blade-of-the-monarch.lore,"Ein eisiges Großschwert mit dem gefrorenen Zorn von Erzmagier Almion Celmo."
+esrelic.bow-of-shadows.lore,"Von Nocturnal gesegnet für lautlosen Hinterhalt und Schnelligkeit."
+esrelic.staff-of-hasedoki.lore,"Trägt die Seele eines wandernden Zauberers, der einen würdigen Rivalen sucht."
+esrelic.eleidons-ward.lore,"Heiliger Hochfels-Schild des Sankt Eleidon, der im Kampf Wunden heilt."
+esrelic.dragonbone-cuirass.lore,"Von Zurin Arctus aus Drachenknochen geschmiedet; verleiht volle Feuerimmunität."
+esrelic.saviors-hide.lore,"Aus der Haut von Hircines Beute gewoben; wehrt Magie und Gift ab."
+esrelic.boots-of-blinding-speed.lore,"Verleiht blendende Schnelligkeit; nur 100% Magieresistenz bannt die Kampfblendung."
+esrelic.ring-of-phynaster.lore,"Ring des elfischen Heldengottes, schützt vor Magie, Gift und Schock."
+esrelic.king-orgnums-coffer.power,"Benutzen (24h): Erzeugt 100–400 Goldmünzen."
+esrelic.bittercup.power,"Benutzen (1x): +20 höchstes Attribut, -20 niedrigstes Attribut."
+esrelic.white-phial.power,"Benutzen (24h): Wählt Volle Heilung, Volles Magicka, +25% Schaden oder +25% Magieresistenz."
+esrelic.everflow-ewer.power,"Benutzen: Beseitigt Durst & Hitzebelastung, stellt 20 Ausdauer wieder her."
+esrelic.lamp-of-satakalaam.power,"Benutzen (6h): Heilt Gift & Krankheit, +15 Mystik für 3h."
+esrelic.flask-of-lillandril.power,"Gepäck: +10% Zauberabsorption. Benutzen (12h): +40% Absorption & +30% Magieresistenz (20m)."
+esrelic.zenithars-blessed-awl.power,"Gepäck: +10 Feilschen. Benutzen (24h): Repariert jeden Gegenstand (inkl. Artefakte) um 50%."
+esrelic.coffer-of-restoration.power,"Benutzen (1x): Repariert einen gewählten Gegenstand vollständig auf 100%."
+esrelic.goldbrand.power,"Treffer: Magierfeuer + 15% Bonus-Waffenschaden."
+esrelic.dawnbreaker.power,"Stark gegen Untote, Magierfeuer; Untoten-Tötungen heilen 12 LP & 15 Ausdauer."
+esrelic.umbra.power,"+15% Schaden, Vampirberührung; Nahkampf-Tötungen fangen Seelen & heilen 15 LP."
+esrelic.dragonsword-of-lainlyn.power,"Treffer: Magierfeuer & Energieentzug. Benutzen: Feuerball."
+esrelic.ice-blade-of-the-monarch.power,"Treffer: Eisblitz. Geführt: +35% Frostresistenz."
+esrelic.bow-of-shadows.power,"Benutzen: Unsichtbarkeit. Geführt: Füße des Notorgo. +25% Hinterhalt-Schaden."
+esrelic.staff-of-hasedoki.power,"Geführt: +35% Magieresistenz & Zauberresistenz. Benutzen: Schild."
+esrelic.eleidons-ward.power,"Geführt: +3 Rüstung auf alle Plätze & Rüstungsstärkung. Benutzen: Heilung."
+esrelic.dragonbone-cuirass.power,"Getragen: +100% Feuerresistenz & Rüstungsstärkung."
+esrelic.saviors-hide.power,"Getragen: +40% Magieresistenz, +50% Giftresistenz, +15 Wärme."
+esrelic.boots-of-blinding-speed.power,"Getragen: +60 Schnelligkeit (über Limit), -20% Waffenschlag unter 100% Magieresistenz."
+esrelic.ring-of-phynaster.power,"Getragen: +25% Magieresistenz, +25% Giftresistenz, +25% Schockresistenz."

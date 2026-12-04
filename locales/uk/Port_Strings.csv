@@ -11238,90 +11238,74 @@ miniLoc.smuggler_reef.name,"Риф контрабандистів"
 miniLoc.sunken_atoll_shrine.name,"Затоплений атол"
 miniLoc.abandoned_watch_fort.name,"Зруйнований прикордонний пост"
 miniLoc.flooded_catacomb.name,"Вологий осуарій"
-living.holdup.titleHighway,Отаман великого шляху
-living.holdup.titleAlley,Ватажок нічної зграї
+living.holdup.titleHighway,"Отаман великого шляху"
+living.holdup.titleAlley,"Ватажок нічної зграї"
 living.holdup.header,"=== ЗАСІДКА: {name} ({title}, {count} бандитів) ==="
 living.holdup.greetRoadDay,"«Гаманець або життя! Вивертай кишені й знімай усе до нитки, інакше спливеш кров’ю!»"
 living.holdup.greetRoadNight,"«Ніч на нашому боці, мандрівнику. Кидай усе золото й усе спорядження — зараз же!»"
 living.holdup.greetTownNight,"«Не в той провулок зайшов після комендантської години, друже. Лишай золото й одяг, або заріжемо тихо!»"
 living.holdup.greetWildNight,"«Далеко від варти, волоцюго! Знімай обладунок і жбурляй гаманець у пил!»"
-living.holdup.optSurrender,Здатися: віддати все золото й усе вдягнене спорядження (квестові речі лишаться)
-living.holdup.optFight,Оголити крицю й битися зі зграєю!
-living.holdup.optStreetwise,Домовитися по поняттях (Streetwise + Personality + Luck)
+living.holdup.optSurrender,"Здатися: віддати все золото й усе вдягнене спорядження (квестові речі лишаться)"
+living.holdup.optFight,"Оголити крицю й битися зі зграєю!"
+living.holdup.optStreetwise,"Домовитися по поняттях (Streetwise + Personality + Luck)"
 living.holdup.optIntimidate,"Залякати, щоб відступили (Strength + Зброя/Streetwise + Рівень)"
 living.holdup.optBribe,"Відкупитися часткою золота ({gold} зол., Mercantile + Personality)"
-living.holdup.optDuel,Викликати ватажка 1 на 1 (Etiquette / Long Blade + Personality)
+living.holdup.optDuel,"Викликати ватажка 1 на 1 (Etiquette / Long Blade + Personality)"
 living.holdup.optMagic,"Осліпити магічним спалахом ({cost} мани, Destruction / Illusion)"
-living.holdup.optEscape,Кинутися в тінь і втекти (Stealth / Running + Agility)
+living.holdup.optEscape,"Кинутися в тінь і втекти (Stealth / Running + Agility)"
 living.holdup.resStripped,"Вони роздягають вас догола і зникають у темряві (-{gold} зол., -{items} речей)."
 living.holdup.resPauper,"Не знайшовши чим поживитися, вони б’ють вас у пилу й ідуть (-{hp} HP, -{fatigue} сил)."
-living.holdup.resFight,Розбійники оголюють клинки й наступають!
+living.holdup.resFight,"Розбійники оголюють клинки й наступають!"
 living.holdup.resStreetTriumph,"Вони визнають ваш авторитет, відступають і діляться часткою (+{gold} зол., +зілля, +2 реп. Підпілля)!"
-living.holdup.resStreetSuccess,Ви говорите їхньою мовою. Ватажок киває й відкликає зграю.
-living.holdup.resStreetPartialGold,Вас пропускають за символічну плату на ель (-{gold} зол.).
-living.holdup.resStreetPartialSlap,Із порожніми кишенями вас відпускають із потиличником (-{fatigue} сил).
-living.holdup.resStreetFail,Ватажок глузує з вашої бравади — зграя атакує!
-living.holdup.resStreetCrit,Ваша образа розлючує зграю! Вони кидаються на вас (-{fatigue} сил).
+living.holdup.resStreetSuccess,"Ви говорите їхньою мовою. Ватажок киває й відкликає зграю."
+living.holdup.resStreetPartialGold,"Вас пропускають за символічну плату на ель (-{gold} зол.)."
+living.holdup.resStreetPartialSlap,"Із порожніми кишенями вас відпускають із потиличником (-{fatigue} сил)."
+living.holdup.resStreetFail,"Ватажок глузує з вашої бравади — зграя атакує!"
+living.holdup.resStreetCrit,"Ваша образа розлючує зграю! Вони кидаються на вас (-{fatigue} сил)."
 living.holdup.resIntimTriumph,"Налякані вами бандити тікають, гублячи вкрадений гаманець (+{gold} зол., +2 реп.)!"
 living.holdup.resIntimSuccess,"Ватажок оцінює вас поглядом, спльовує й наказує відступ."
-living.holdup.resIntimPartial,{fled} боягузів тікають у ніч! Лишаються лише ватажок і віддані головорізи.
-living.holdup.resIntimFail,Вони регочуть вам в обличчя й вихоплюють зброю!
-living.holdup.resIntimCrit,Блеф викрито! Вони б’ють першими (-{fatigue} сил)!
-living.holdup.resBribeTriumph,Ви збиваєте викуп удвічі (-{gold} зол.) і отримуєте мітку зграї ({hours}г Знання доріг)!
-living.holdup.resBribeSuccess,Вони ховають ваше золото (-{gold} зол.) і розчиняються в темряві.
+living.holdup.resIntimPartial,"{fled} боягузів тікають у ніч! Лишаються лише ватажок і віддані головорізи."
+living.holdup.resIntimFail,"Вони регочуть вам в обличчя й вихоплюють зброю!"
+living.holdup.resIntimCrit,"Блеф викрито! Вони б’ють першими (-{fatigue} сил)!"
+living.holdup.resBribeTriumph,"Ви збиваєте викуп удвічі (-{gold} зол.) і отримуєте мітку зграї ({hours}г Знання доріг)!"
+living.holdup.resBribeSuccess,"Вони ховають ваше золото (-{gold} зол.) і розчиняються в темряві."
 living.holdup.resBribePartial,"Вони вичавлюють більшу частку (-{gold} зол.), але не чіпають спорядження."
-living.holdup.resBribeFail,«Замало монет за наш клопіт!» Зграя атакує!
-living.holdup.resDuelTriumph,Зграя відступає для дуелі 1 на 1 — самовпевнений ватажок відкривається!
-living.holdup.resDuelSuccess,Ватажок приймає виклик і відганяє зграю для бою 1 на 1!
-living.holdup.resDuelPartial,Більшість відходить убік — лишаються лише ватажок і {count} охоронців!
-living.holdup.resDuelFail,«Яка честь? Ми головорізи!» Уся зграя кидається разом!
-living.holdup.resDuelCrit,Вони висміюють виклик і налітають усі разом (-{fatigue} сил)!
+living.holdup.resBribeFail,"«Замало монет за наш клопіт!» Зграя атакує!"
+living.holdup.resDuelTriumph,"Зграя відступає для дуелі 1 на 1 — самовпевнений ватажок відкривається!"
+living.holdup.resDuelSuccess,"Ватажок приймає виклик і відганяє зграю для бою 1 на 1!"
+living.holdup.resDuelPartial,"Більшість відходить убік — лишаються лише ватажок і {count} охоронців!"
+living.holdup.resDuelFail,"«Яка честь? Ми головорізи!» Уся зграя кидається разом!"
+living.holdup.resDuelCrit,"Вони висміюють виклик і налітають усі разом (-{fatigue} сил)!"
 living.holdup.resMagicTriumph,"Магічний спалах розганяє забобонних бандитів, вони кидають здобич (+{gold} зол.)!"
-living.holdup.resMagicSuccess,Осліплена чарами зграя в паніці тікає!
-living.holdup.resMagicPartial,Закляття розганяє {fled} бандитів і обпікає решту!
-living.holdup.resMagicFail,Чари лише обпалюють кількох ворогів — зграя проривається крізь дим!
-living.holdup.resMagicCrit,Закляття зривається! Бандити кидаються на вас (-{fatigue} сил).
+living.holdup.resMagicSuccess,"Осліплена чарами зграя в паніці тікає!"
+living.holdup.resMagicPartial,"Закляття розганяє {fled} бандитів і обпікає решту!"
+living.holdup.resMagicFail,"Чари лише обпалюють кількох ворогів — зграя проривається крізь дим!"
+living.holdup.resMagicCrit,"Закляття зривається! Бандити кидаються на вас (-{fatigue} сил)."
 living.holdup.resEscapeTriumph,"Ви зникаєте в темряві, по дорозі зрізавши важкий гаманець (+{gold} зол.)!"
-living.holdup.resEscapeSuccess,Ви вислизаєте з оточення в тіні (-{fatigue} сил).
+living.holdup.resEscapeSuccess,"Ви вислизаєте з оточення в тіні (-{fatigue} сил)."
 living.holdup.resEscapePartial,"Ви прориваєтеся крізь хащі, отримавши ковзний удар (-{hp} HP, -{fatigue} сил)."
-living.holdup.resEscapeFail,Шлях до втечі відрізано! Доведеться битися (-{fatigue} сил).
-living.holdup.cleared,Ви здолали {name} та його зграю! (+2 реп. регіону)
+living.holdup.resEscapeFail,"Шлях до втечі відрізано! Доведеться битися (-{fatigue} сил)."
+living.holdup.cleared,"Ви здолали {name} та його зграю! (+2 реп. регіону)"
 living.holdup.kinGreet,"«Опустити клинки! Своя людина — своїх ми не грабуємо. Проходь із миром, друже.»"
 living.holdup.kingpinGreet,"«Іменем тіней — це ж ви! Пробачте засідку, босе. Візьміть частку ({gold} зол.) як данину й ідіть із миром!»"
-living.holdup.kinOptPeace,Кивнути й розійтися з миром
-living.holdup.kingpinOptPeace,Прийняти данину ({gold} зол.) і розійтися з миром
-living.holdup.kinOptAttack,Зрадити своїх і все одно напасти! (-20 реп. Підпілля / Гільдії Злодіїв)
+living.holdup.kinOptPeace,"Кивнути й розійтися з миром"
+living.holdup.kingpinOptPeace,"Прийняти данину ({gold} зол.) і розійтися з миром"
+living.holdup.kinOptAttack,"Зрадити своїх і все одно напасти! (-20 реп. Підпілля / Гільдії Злодіїв)"
 living.holdup.kinResPeace,"Розбійники салютують, ховають клинки й розчиняються в тінях."
-living.holdup.kingpinResTribute,Ватажок простягає важкий гаманець данини (+{gold} зол.) і шанобливо відводить зграю.
-living.holdup.kinResBetray,«Зрадник! На своїх пішов?!» Розлючена зграя кидається в бій! (-20 реп. Підпілля / Гільдії Злодіїв)
-features.coloredAo.title,Кольорове затінення (AO)
-features.coloredAo.note,Багатовідбите кольорове затінення: зберігає насичений колір у кутах і стиках замість сірого нальоту та пом’якшує затемнення на освітлених поверхнях.
-features.characterShading.title,Покращене освітлення персонажів
+living.holdup.kingpinResTribute,"Ватажок простягає важкий гаманець данини (+{gold} зол.) і шанобливо відводить зграю."
+living.holdup.kinResBetray,"«Зрадник! На своїх пішов?!» Розлючена зграя кидається в бій! (-20 реп. Підпілля / Гільдії Злодіїв)"
+features.coloredAo.title,"Кольорове затінення (AO)"
+features.coloredAo.note,"Багатовідбите кольорове затінення: зберігає насичений колір у кутах і стиках замість сірого нальоту та пом’якшує затемнення на освітлених поверхнях."
+features.characterShading.title,"Покращене освітлення персонажів"
 features.characterShading.note,"Додає 3D-персонажам і зброї від 1-ї особи світло неба й землі, легкий контурний відблиск і блиск на броні."
-features.atmosphericFog.title,Атмосферний туман
-features.atmosphericFog.note,Додає тепле світіння сонця в далекій імлі та легкий туман у низинах і біля води. «Лише світіння» залишає горизонт без низинного туману.
-features.atmosphericFog.full,Повний
-features.atmosphericFog.sun,Лише світіння
-features.waterCaustics.title,Каустики води
+features.atmosphericFog.title,"Атмосферний туман"
+features.atmosphericFog.note,"Додає тепле світіння сонця в далекій імлі та легкий туман у низинах і біля води. «Лише світіння» залишає горизонт без низинного туману."
+features.atmosphericFog.full,"Повний"
+features.atmosphericFog.sun,"Лише світіння"
+features.waterCaustics.title,"Каустики води"
 features.waterCaustics.note,"Проєктує мерехтливі сонячні візерунки на мілководдя, дно річок, ставків і підводний рельєф."
-features.foliageBacklight.title,Просвіт листя
+features.foliageBacklight.title,"Просвіт листя"
 features.foliageBacklight.note,"М’яко підсвічує траву та листя дерев на просвіт, коли ви дивитеся в бік сонця."
-"features.playerLightShadows.title","Тіні від світла гравця"
-"features.playerLightShadows.note","Динамічні тіні від смолоскипа, ліхтаря та закляття «Світло». Середні (256) — м’які й легкі; високі (512) — чіткіші."
-"features.playerLightShadows.medium","Середні (256)"
-"features.playerLightShadows.high","Високі (512)"
-"features.surfaceDetail.title","Мікрорельєф поверхонь"
-"features.surfaceDetail.note","Процедурний ближній bump, шорсткість/cavity, сухий сонячний Fresnel та іскріння снігу."
-"features.filmicGrading.title","Кіношний тонмапінг AgX"
-"features.filmicGrading.note","Тонмапінг AgX для природного згасання вогню та магії й легкий split-toning тіней і світла."
-"features.dualKawaseBloom.title","Багатошаровий Bloom (Dual-Kawase)"
-"features.dualKawaseBloom.note","Багатомасштабна піраміда світіння зі щільним ядром і широким м’яким ореолом."
-"features.sunContactShadows.title","Контактні тіні від сонця"
-"features.sunContactShadows.note","Додає чіткі екранні тіні в точках дотику під ногами, сходами, карнизами та предметами на сонці."
-"features.fxaa.title","Згладжування країв FXAA"
-"features.fxaa.note","Згладжує драбинки на силуетах і тонких гранях у покращеному рендері. Автоматично вимикається в ретро-режимі."
-"features.casSharpening.title","Різкість FidelityFX CAS"
-"features.casSharpening.note","Контрастно-адаптивна різкість повертає чіткість текстур у рідній роздільності та за Render Scale нижче 100%. Вимикається в ретро-режимі."
 apotheosis.preach.topicLabel,"Проповідувати Віру"
 apotheosis.preach.qPolite,"Добрий мешканцю краю {region}, чи вислухаєш ти благословення нового божества?"
 apotheosis.preach.qNormal,"Чи чув ти про новий заповіт, що шириться регіоном {region}?"
@@ -11481,101 +11465,132 @@ apotheosis.endgame.wpnTierLine,"Реліквія Владики (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 до шкоди зброї"
 apotheosis.endgame.wpnHitLine,"+25 до шансу влучання"
 apotheosis.endgame.wpnUnbreakableLine,"Незламна · Без ваги · Прив’язана"
-"hud.status.staggered","Приголомшений"
-"hud.status.staggeredTip","Приголомшення: короткочасне переривання зброї/заклять і +15% вхідної шкоди."
-"living.repTarget.regionLaw","Закон регіону {region}"
-"living.repTarget.commoners","Простолюдини"
-"living.repTarget.merchants","Торговці"
-"living.repTarget.scholars","Вчені"
-"living.repTarget.nobility","Шляхта"
-"living.repTarget.underworld","Злочинний світ"
-"living.repTarget.supernatural","Надприродні сили"
-"living.repTarget.guildMembers","Члени гільдій"
-"living.repTarget.magesGuild","Гільдія магів"
-"living.repTarget.thievesGuild","Гільдія злодіїв"
-"living.repTarget.fightersGuild","Гільдія бійців"
-"living.repTarget.darkBrotherhood","Темне Братство"
-"living.repTarget.temples","Храми"
-"living.repTarget.knightlyOrders","Лицарські ордени"
-"features.regionalRiskZones.title","Зони ризику регіонів"
-"features.regionalRiskZones.note","Посилює ворогів і шанс еліти за рівнем загрози регіону — від спокійного ядра до диких і згубних земель."
-"features.regionalRiskZones.off","Вимк (єдиний світ)"
-"features.regionalRiskZones.standard","Стандарт"
-"features.regionalRiskZones.harsh","Суворий"
-"regionRisk.tier.heartland","Ядро королівств"
-"regionRisk.tier.frontier","Прикордоння"
-"regionRisk.tier.wilds","Дикі землі"
-"regionRisk.tier.perilous","Згубні землі"
-"regionRisk.map.lineBase","Загроза: {tier} (Рів. {roman})"
-"regionRisk.map.lineScaled","Загроза: {tier} (Рів. {roman} · +{dmgPct}% шкода, +{hpPct}% ОЗ)"
-"menu.settings.diffPreset.name","Пресет складності"
-"menu.settings.diffPreset.note","Налаштовує летальність бою, зони ризику, скейлінг від рівня героя, тактичний стагер, загони ворогів і риси мобів разом."
-"menu.settings.diffPreset.effect","Застосовується одразу для нових ворогів та зустрічей."
-"menu.settings.diffPreset.classic","Класика DFU"
-"menu.settings.diffPreset.balanced","Баланс DFF"
-"menu.settings.diffPreset.veteran","Ветеран"
-"menu.settings.diffPreset.hardcore","Хардкор"
-"features.heroThreatScaling.title","Скейлінг загрози героя"
-"features.heroThreatScaling.note","Посилює ворогів проти високорівневих героїв з 5-го рівня (Ранній), з 10-го (Класика) або вимикає."
-"features.heroThreatScaling.off","Вимк (ваніла)"
-"features.heroThreatScaling.classic","Класика (Рів. 10+)"
-"features.heroThreatScaling.early","Ранній (Рів. 5+)"
-"features.tacticalStagger.title","Тактичний стагер і тели"
-"features.tacticalStagger.note","Вмикає телеграфовані удари з 5-го рівня, жорсткий стагер гравця та збивання з ніг."
-"features.tacticalStagger.classic","Класика (Рів. 10+, м’який)"
-"features.tacticalStagger.tactical","Тактика (Рів. 5+, жорсткий)"
-"features.tacticalPacks.title","Тактичні загони ворогів"
-"features.tacticalPacks.note","Формує табори, форти, блокпости та сутички зі змішаними ролями: танки, лучники, маги й командири."
-"features.tacticalPacks.effect","Діє для нових зустрічей і фортів."
 living.nemesis.optYield,"[Здатися] Повністю викупити контракт ({gold} зол.)"
 living.nemesis.yieldPaid,"{name} приймає ваше золото: «Ваш борг сплачено. Моліться, щоб наші шляхи більше не перетнулися»."
 living.nemesis.yieldBroke,"{name} глузує з вашого порожнього гаманця: «Ви не можете заплатити навіть за власне життя! Помри, псе!»"
-"features.combatFeel.title","Імпульс і відчуття бою"
-"features.combatFeel.note","Додає спрямовані пружини камери та зброї, тремтіння від ударів, іскри сталі й критів, хіт-маркер у стилі Vermintide, звукові шари ударів і бризки крові ворогів по краях екрана. Вимк повертає класику."
-"features.combatFeel.off","Вимк"
-"features.combatFeel.subtle","Помірно"
-"features.combatFeel.modern","Сучасно"
-"features.combatHitstop.title","Хітстоп і мікро-сломо"
-"features.combatHitstop.note","Коротка пауза імпакту на важких ударах, критах, розсіченнях і вбивствах, рідкісне сломо при добиванні останнього чи елітного ворога та бекстабах, дуги напрямку шкоди і свист атаки зі спини. Огляд мишею не сповільнюється."
-"features.combatHitstop.off","Вимк"
-"features.combatHitstop.hitstop","Лише хітстоп"
-"features.combatHitstop.full","Повний"
-features.activeBlock.title,Активний блок і парирування
+features.activeBlock.title,"Активний блок і парирування"
 features.activeBlock.note,"Утримуйте для блоку коштом витривалості, натисніть перед ударом для парирування з приголомшенням, або атакуйте в блоці для поштовху."
-features.modernMouseCombat.title,Сучасне керування мишею в бою
+features.modernMouseCombat.title,"Сучасне керування мишею в бою"
 features.modernMouseCombat.note,"ЛКМ — удар (і каст готового закляття), ПКМ — блок і парирування, E — взаємодія. Вимк. залишає класичне керування."
 input.action.blockParry,"Блок / парирування (утрим. — блок, натиск — парирування)"
-combat.guardBroken,Блок пробито!
-features.combatBloodLens.title,Направлена кров на камері
+combat.guardBroken,"Блок пробито!"
+features.combatBloodLens.title,"Направлена кров на камері"
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,Вимк.
-features.combatBloodLens.subtle,Стримано
-features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Індикатор звичайних атак ворогів
+features.combatBloodLens.off,"Вимк."
+features.combatBloodLens.subtle,"Стримано"
+features.combatBloodLens.vermintide,"Vermintide"
+features.combatParryGlint.title,"Індикатор звичайних атак ворогів"
 features.combatParryGlint.note,"Показує замах звичайних мілі-атак ворогів, націлених на вас: вимк., жовте обведення або дрібна сіра крапка над головою. Особливі атаки Enhanced AI підсвічуються як раніше."
-features.combatParryGlint.off,Вимк.
-features.combatParryGlint.outline,Жовте обведення
-features.combatParryGlint.icon,Крапка над головою
-menu.settings.combatPreset.name,Пресет відчуттів бою
+features.combatParryGlint.off,"Вимк."
+features.combatParryGlint.outline,"Жовте обведення"
+features.combatParryGlint.icon,"Крапка над головою"
+menu.settings.combatPreset.name,"Пресет відчуттів бою"
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,Діє одразу.
-menu.settings.combatPreset.classic,Класика DFU
-menu.settings.combatPreset.subtle,Помірно
-menu.settings.combatPreset.vermintide,Vermintide
-features.combatFeel.title,Віддача та тряска камери
+menu.settings.combatPreset.effect,"Діє одразу."
+menu.settings.combatPreset.classic,"Класика DFU"
+menu.settings.combatPreset.subtle,"Помірно"
+menu.settings.combatPreset.vermintide,"Vermintide"
+features.combatFeel.title,"Віддача та тряска камери"
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,Іскри ударів і спалах криту
+features.combatSparks.title,"Іскри ударів і спалах криту"
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,Бойовий хітмаркер
+features.combatHitmarker.title,"Бойовий хітмаркер"
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,Звукові шари ударів
+features.combatAudio.title,"Звукові шари ударів"
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,Направлені дуги шкоди
-features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
-features.combatBackstabWhoosh.title,Звук атаки зі спини
-features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
-features.combatLowHpPulse.title,Пульсація при низькому HP
-features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
-features.combatKillstreak.title,Серії вбивств
-features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
+features.combatDamageArcs.title,"Направлені дуги шкоди"
+features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
+features.combatBackstabWhoosh.title,"Звук атаки зі спини"
+features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
+features.combatLowHpPulse.title,"Пульсація при низькому HP"
+features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
+features.combatKillstreak.title,"Серії вбивств"
+features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+broker.coven.daedricReliquary,"Даедричний релікварій"
+broker.coven.daedricReliquarySub,"12 вугликів + 3 зоряного скла -> Незнайдена даедрична реліквія"
+broker.coven.reliquaryPrice,"{e} вугликів + {g} скла"
+broker.coven.gotReliquary,"Ковен розпечатує даедричний релікварій: {name}."
+esrelic.cooldown,"Реліквія має перезарядитися (залишилося {t})."
+esrelic.orgnum.exhausted,"Скриня короля Оргнума вже видала все обіцяне золото."
+esrelic.orgnum.used,"Скриня короля Оргнума дарує {n} золотих монет."
+esrelic.bittercup.used,"Ви п’єте з Гіркої Чаші. {hi} зростає на 20, а {lo} знижується на 20."
+esrelic.phial.title,"Оберіть настій Білого Флакона"
+esrelic.phial.heal,"Настій Зцілення (повне здоров’я)"
+esrelic.phial.magicka,"Настій Чаклунства (повна магія)"
+esrelic.phial.fury,"Настій Люті (+25% шкоди зброєю, 10 хв)"
+esrelic.phial.ward,"Настій Оберега (+25% опір магії, 10 хв)"
+esrelic.phial.mode.heal,"Зцілення"
+esrelic.phial.mode.magicka,"Чаклунство"
+esrelic.phial.mode.fury,"Лють"
+esrelic.phial.mode.ward,"Оберіг"
+esrelic.phial.used,"Ви п’єте з Білого Флакона ({mode})."
+esrelic.ewer.used,"Глек Вічного Потоку втамовує спрагу й проганяє спеку."
+esrelic.lamp.used,"Лампа Сатакалаама зцілює недуги й загострює містичний зір."
+esrelic.lillandril.used,"Фляга Лілландріла огортає вас щитом, що поглинає закляття."
+esrelic.repair.none,"Жоден із ваших предметів не потребує ремонту."
+esrelic.awl.title,"Полагодити предмет Благословенним шилом Зенітара"
+esrelic.awl.used,"Благословенне шило Зенітара лагодить: {name}."
+esrelic.coffer.title,"Відновити предмет на 100% (витрачається)"
+esrelic.coffer.pickInBag,"Відкрийте інвентар, щоб обрати предмет для Скриньки Відновлення."
+esrelic.coffer.used,"Скринька Відновлення повністю лагодить {name} і зникає."
+esrelic.king-orgnums-coffer.name,"Скриня короля Оргнума"
+esrelic.bittercup.name,"Гірка Чаша"
+esrelic.white-phial.name,"Білий Флакон"
+esrelic.everflow-ewer.name,"Глек Вічного Потоку"
+esrelic.lamp-of-satakalaam.name,"Лампа Сатакалаама"
+esrelic.flask-of-lillandril.name,"Фляга Лілландріла"
+esrelic.zenithars-blessed-awl.name,"Благословенне шило Зенітара"
+esrelic.coffer-of-restoration.name,"Скринька Відновлення"
+esrelic.goldbrand.name,"Золота Марка"
+esrelic.dawnbreaker.name,"Світанок"
+esrelic.umbra.name,"Умбра"
+esrelic.dragonsword-of-lainlyn.name,"Драконячий меч Лейнліна"
+esrelic.ice-blade-of-the-monarch.name,"Крижаний клинок Монарха"
+esrelic.bow-of-shadows.name,"Лук Тіней"
+esrelic.staff-of-hasedoki.name,"Посох Хаседокі"
+esrelic.eleidons-ward.name,"Щит Елейдона"
+esrelic.dragonbone-cuirass.name,"Кіраса з драконячої кістки"
+esrelic.saviors-hide.name,"Шкура Спасителя"
+esrelic.boots-of-blinding-speed.name,"Чоботи сліпучої швидкості"
+esrelic.ring-of-phynaster.name,"Перстень Фінастера"
+esrelic.king-orgnums-coffer.lore,"Невагома скриня Піандонеї, що приносить золото раз на день (до 25 000 з.)."
+esrelic.bittercup.lore,"Келих Клавікуса Вайла. Підвищує найвищий атрибут на 20 і знижує найнижчий на 20."
+esrelic.white-phial.lore,"Стародавній сніжний флакон, що кожні 24 години наповнюється обраним зіллям."
+esrelic.everflow-ewer.lore,"Бездонний кришталевий глек, що втамовує будь-яку спрагу й спеку пустелі."
+esrelic.lamp-of-satakalaam.lore,"Священний редгардський ліхтар, чиє сяйво знімає недуги й загострює містицизм."
+esrelic.flask-of-lillandril.lore,"Ельфійська фляга, що поглинає ворожі закляття просто з повітря."
+esrelic.zenithars-blessed-awl.lore,"Золотий інструмент майстра, що лагодить навіть реліквії й сприяє торгівлі."
+esrelic.coffer-of-restoration.lore,"Релікварій Бетлспайра, що повертає пошкодженому предмету первісний вигляд."
+esrelic.goldbrand.lore,"Золота катана драконячого кування, улюблений клинок Боетії."
+esrelic.dawnbreaker.lore,"Сяючий клинок Мерідії, згуба нежиті."
+esrelic.umbra.lore,"Розумний ебонітовий меч, що прагне душ і битв."
+esrelic.dragonsword-of-lainlyn.lore,"Родинний клинок барона Лейнліна з Гаммерфелла, що дихає драконячим вогнем."
+esrelic.ice-blade-of-the-monarch.lore,"Крижаний дворучний меч, що зберігає стужу архімага Альміона Селмо."
+esrelic.bow-of-shadows.lore,"Благословенний Ноктюрнал для потайних засідок і стрімкості."
+esrelic.staff-of-hasedoki.lore,"Зберігає душу мандрівного мага, що шукає гідного суперника."
+esrelic.eleidons-ward.lore,"Священний щит святого Елейдона з Гай-Року, що зцілює рани в бою."
+esrelic.dragonbone-cuirass.lore,"Викувана Зуріном Арктусом із драконячої кістки; дарує повний захист від вогню."
+esrelic.saviors-hide.lore,"Зшита зі шкури здобичі Гірсіна; відбиває магію та отруту."
+esrelic.boots-of-blinding-speed.lore,"Дарують сліпучу швидкість; лише 100% опір магії знімає бойову сліпоту."
+esrelic.ring-of-phynaster.lore,"Перстень ельфійського бога-героя, що захищає від магії, отрути та блискавок."
+esrelic.king-orgnums-coffer.power,"Викор. (24г): дає 100–400 золотих монет."
+esrelic.bittercup.power,"Викор. (1 раз): +20 до найвищого параметра, -20 до найнижчого."
+esrelic.white-phial.power,"Викор. (24г): вибір — Повне HP, Повна магія, +25% шкоди або +25% опір магії."
+esrelic.everflow-ewer.power,"Викор.: знімає спрагу й перегрів, відновлює 20 запасу сил."
+esrelic.lamp-of-satakalaam.power,"Викор. (6г): лікує отруту й хвороби, +15 до Містицизму на 3г."
+esrelic.flask-of-lillandril.power,"У сумці: +10% поглинання. Викор. (12г): +40% поглинання і +30% опір магії (20хв)."
+esrelic.zenithars-blessed-awl.power,"У сумці: +10 до Торгівлі. Викор. (24г): лагодить будь-який предмет (вкл. артефакти) на 50%."
+esrelic.coffer-of-restoration.power,"Викор. (1 раз): повністю лагодить обраний предмет до 100%."
+esrelic.goldbrand.power,"Удари: Вогонь мага + 15% до шкоди зброєю."
+esrelic.dawnbreaker.power,"Сильний проти нежиті, Вогонь мага; убивство нежиті лікує 12 HP і 15 запасу сил."
+esrelic.umbra.power,"+15% шкоди, Дотик вампіра; убивства в ближньому бою ловлять душі й лікують 15 HP."
+esrelic.dragonsword-of-lainlyn.power,"Удари: Вогонь мага та Витягування сил. Викор.: Вогняна куля."
+esrelic.ice-blade-of-the-monarch.power,"Удари: Крижаний болт. У руках: +35% опір холоду."
+esrelic.bow-of-shadows.power,"Викор.: Невидимість. У руках: Ноги Ноторго. +25% шкоди із засідки."
+esrelic.staff-of-hasedoki.power,"У руках: +35% опір магії та Опір закляттям. Викор.: Щит."
+esrelic.eleidons-ward.power,"У руках: +3 броні по всіх слотах і Зміцнення броні. Викор.: Лікування."
+esrelic.dragonbone-cuirass.power,"Надягнуто: +100% опір вогню та Зміцнення броні."
+esrelic.saviors-hide.power,"Надягнуто: +40% опір магії, +50% опір отруті, +15 до тепла."
+esrelic.boots-of-blinding-speed.power,"Надягнуто: +60 до Швидкості (понад ліміт), -20% шкоди при опорі магії < 100%."
+esrelic.ring-of-phynaster.power,"Надягнуто: +25% опір магії, +25% опір отруті, +25% опір електриці."

@@ -11238,90 +11238,74 @@ miniLoc.smuggler_reef.name,"Karang Penyelundup"
 miniLoc.sunken_atoll_shrine.name,"Atol Tenggelam"
 miniLoc.abandoned_watch_fort.name,"Benteng Perbatasan Runtuh"
 miniLoc.flooded_catacomb.name,"Ruang Tulang Lembap"
-living.holdup.titleHighway,Kapten Jalanan
-living.holdup.titleAlley,Bos Sindikat Malam
+living.holdup.titleHighway,"Kapten Jalanan"
+living.holdup.titleAlley,"Bos Sindikat Malam"
 living.holdup.header,"=== PENYERGAPAN: {name} ({title}, {count} bandit) ==="
 living.holdup.greetRoadDay,"""Serahkan semuanya! Kosongkan kantongmu dan lepaskan semua perlengkapanmu, atau berdarah di jalan!"""
 living.holdup.greetRoadNight,"""Kegelapan adalah sekutu kami, pengembara. Jatuhkan setiap koin dan semua yang kau kenakan — sekarang!"""
 living.holdup.greetTownNight,"""Salah gang setelah jam malam, kawan. Tinggalkan emas dan semua pakaianmu, atau kami habisi diam-diam!"""
 living.holdup.greetWildNight,"""Jauh dari menara jaga, pengembara! Lepas zirahmu dan lempar kantongmu ke tanah!"""
-living.holdup.optSurrender,Menyerah dan serahkan semua (kehilangan semua emas & perlengkapan dipakai; barang misi aman)
-living.holdup.optFight,Hunus senjata dan lawan komplotan!
-living.holdup.optStreetwise,Bicara bahasa dunia hitam (Streetwise + Personality + Luck)
-living.holdup.optIntimidate,Gertak agar mereka mundur (Strength + Senjata/Streetwise + Level)
+living.holdup.optSurrender,"Menyerah dan serahkan semua (kehilangan semua emas & perlengkapan dipakai; barang misi aman)"
+living.holdup.optFight,"Hunus senjata dan lawan komplotan!"
+living.holdup.optStreetwise,"Bicara bahasa dunia hitam (Streetwise + Personality + Luck)"
+living.holdup.optIntimidate,"Gertak agar mereka mundur (Strength + Senjata/Streetwise + Level)"
 living.holdup.optBribe,"Suap dengan sebagian emas ({gold}g, Mercantile + Personality)"
-living.holdup.optDuel,Tantang pemimpin duel 1 lawan 1 (Etiquette / Long Blade + Personality)
+living.holdup.optDuel,"Tantang pemimpin duel 1 lawan 1 (Etiquette / Long Blade + Personality)"
 living.holdup.optMagic,"Lepaskan kilatan sihir ({cost} Magicka, Destruction / Illusion)"
-living.holdup.optEscape,Kabur ke dalam bayangan (Stealth / Running + Agility)
+living.holdup.optEscape,"Kabur ke dalam bayangan (Stealth / Running + Agility)"
 living.holdup.resStripped,"Mereka melucutimu habis-habisan dan lenyap dalam gelap (-{gold}g, -{items} barang dipakai)."
 living.holdup.resPauper,"Tak menemukan apa pun, mereka memukulimu di tanah lalu pergi (-{hp} HP, -{fatigue} Stamina)."
-living.holdup.resFight,Para bandit menghunus pedang dan mengepungmu!
+living.holdup.resFight,"Para bandit menghunus pedang dan mengepungmu!"
 living.holdup.resStreetTriumph,"Mereka mengakui namamu di dunia hitam, mundur, dan berbagi jarahan (+{gold}g, +Ramuan, +2 Rep. Bawah Tanah)!"
-living.holdup.resStreetSuccess,Kau bicara bahasa mereka. Pemimpin mengangguk dan menarik pasukannya.
-living.holdup.resStreetPartialGold,Mereka membiarkanmu lewat setelah uang bir sekadarnya (-{gold}g).
+living.holdup.resStreetSuccess,"Kau bicara bahasa mereka. Pemimpin mengangguk dan menarik pasukannya."
+living.holdup.resStreetPartialGold,"Mereka membiarkanmu lewat setelah uang bir sekadarnya (-{gold}g)."
 living.holdup.resStreetPartialSlap,"Dengan saku kosong, mereka mendorongmu dan membiarkanmu pergi (-{fatigue} Stamina)."
-living.holdup.resStreetFail,Pemimpin menertawakan gertakanmu — komplotan menyerang!
-living.holdup.resStreetCrit,Hinaanmu membuat mereka murka! Mereka menerjangmu (-{fatigue} Stamina).
+living.holdup.resStreetFail,"Pemimpin menertawakan gertakanmu — komplotan menyerang!"
+living.holdup.resStreetCrit,"Hinaanmu membuat mereka murka! Mereka menerjangmu (-{fatigue} Stamina)."
 living.holdup.resIntimTriumph,"Ketakutan oleh auramu, komplotan kabur dan menjatuhkan kantong emas (+{gold}g, +2 Rep.)!"
 living.holdup.resIntimSuccess,"Pemimpin menilaimu, meludah, dan memerintahkan mundur."
-living.holdup.resIntimPartial,{fled} pengecut kabur ke malam! Hanya pemimpin dan preman inti yang bertahan.
-living.holdup.resIntimFail,Mereka menertawakanmu dan menghunus baja!
-living.holdup.resIntimCrit,Mereka tahu kau menggertak dan menyerang duluan (-{fatigue} Stamina)!
-living.holdup.resBribeTriumph,Kau menawar tebusan jadi separuh (-{gold}g) dan mendapat tanda aman ({hours}j Info Jalan)!
-living.holdup.resBribeSuccess,Mereka mengantongi emasmu (-{gold}g) dan menghilang dalam bayangan.
+living.holdup.resIntimPartial,"{fled} pengecut kabur ke malam! Hanya pemimpin dan preman inti yang bertahan."
+living.holdup.resIntimFail,"Mereka menertawakanmu dan menghunus baja!"
+living.holdup.resIntimCrit,"Mereka tahu kau menggertak dan menyerang duluan (-{fatigue} Stamina)!"
+living.holdup.resBribeTriumph,"Kau menawar tebusan jadi separuh (-{gold}g) dan mendapat tanda aman ({hours}j Info Jalan)!"
+living.holdup.resBribeSuccess,"Mereka mengantongi emasmu (-{gold}g) dan menghilang dalam bayangan."
 living.holdup.resBribePartial,"Mereka memeras bagian lebih besar (-{gold}g), tapi tidak menyentuh perlengkapanmu."
 living.holdup.resBribeFail,"""Emasmu tidak cukup untuk repot kami!"" Komplotan menyerang!"
-living.holdup.resDuelTriumph,Komplotan mundur untuk duel 1v1 — pemimpin yang sombong membuka celah!
-living.holdup.resDuelSuccess,Pemimpin menerima tantangan dan menahan anak buahnya untuk duel 1v1!
+living.holdup.resDuelTriumph,"Komplotan mundur untuk duel 1v1 — pemimpin yang sombong membuka celah!"
+living.holdup.resDuelSuccess,"Pemimpin menerima tantangan dan menahan anak buahnya untuk duel 1v1!"
 living.holdup.resDuelPartial,"Sebagian besar mundur, menyisakan pemimpin dan {count} pengawal!"
 living.holdup.resDuelFail,"""Kehormatan? Kami ini pembantai!"" Seluruh komplotan menyerbu!"
-living.holdup.resDuelCrit,Mereka mengejek tantanganmu dan menyerbu bersamaan (-{fatigue} Stamina)!
-living.holdup.resMagicTriumph,Ledakan sihirmu membubarkan para bandit yang takhayul (+{gold}g)!
+living.holdup.resDuelCrit,"Mereka mengejek tantanganmu dan menyerbu bersamaan (-{fatigue} Stamina)!"
+living.holdup.resMagicTriumph,"Ledakan sihirmu membubarkan para bandit yang takhayul (+{gold}g)!"
 living.holdup.resMagicSuccess,"Silau oleh cahaya sihir, komplotan tercerai-berai dan kabur!"
-living.holdup.resMagicPartial,Mantramu membubarkan {fled} bandit dan menghanguskan sisanya!
+living.holdup.resMagicPartial,"Mantramu membubarkan {fled} bandit dan menghanguskan sisanya!"
 living.holdup.resMagicFail,"Mantramu melukai beberapa musuh, tapi mereka menerobos asap!"
-living.holdup.resMagicCrit,Mantramu gagal! Para bandit menyerbu (-{fatigue} Stamina).
-living.holdup.resEscapeTriumph,Kau lenyap dalam gelap sambil mencopet kantong berat (+{gold}g)!
-living.holdup.resEscapeSuccess,Kau menyelinap keluar dari kepungan menuju bayangan (-{fatigue} Stamina).
+living.holdup.resMagicCrit,"Mantramu gagal! Para bandit menyerbu (-{fatigue} Stamina)."
+living.holdup.resEscapeTriumph,"Kau lenyap dalam gelap sambil mencopet kantong berat (+{gold}g)!"
+living.holdup.resEscapeSuccess,"Kau menyelinap keluar dari kepungan menuju bayangan (-{fatigue} Stamina)."
 living.holdup.resEscapePartial,"Kau menerobos semak dan terkena sabetan tipis (-{hp} HP, -{fatigue} Stamina)."
-living.holdup.resEscapeFail,Jalan kaburmu terpotong! Bertarunglah (-{fatigue} Stamina).
-living.holdup.cleared,Kau mengalahkan {name} dan komplotan banditnya! (+2 Rep. Wilayah)
+living.holdup.resEscapeFail,"Jalan kaburmu terpotong! Bertarunglah (-{fatigue} Stamina)."
+living.holdup.cleared,"Kau mengalahkan {name} dan komplotan banditnya! (+2 Rep. Wilayah)"
 living.holdup.kinGreet,"""Turunkan senjata! Dia bagian dari kita — kita tidak merampok saudara sendiri. Jalanlah dengan damai, kawan."""
 living.holdup.kingpinGreet,"""Demi bayangan — ternyata Anda! Maafkan penyergapan ini, bos. Terimalah upeti ini ({gold}g) dan lewatlah dengan damai!"""
-living.holdup.kinOptPeace,Mengangguk dan berpisah dengan damai
-living.holdup.kingpinOptPeace,Terima upeti ({gold}g) dan berpisah dengan damai
-living.holdup.kinOptAttack,Khianati mereka dan tetap serang! (-20 Rep. Bawah Tanah / Serikat Pencuri)
+living.holdup.kinOptPeace,"Mengangguk dan berpisah dengan damai"
+living.holdup.kingpinOptPeace,"Terima upeti ({gold}g) dan berpisah dengan damai"
+living.holdup.kinOptAttack,"Khianati mereka dan tetap serang! (-20 Rep. Bawah Tanah / Serikat Pencuri)"
 living.holdup.kinResPeace,"Para bandit memberi hormat, menyarungkan pedang, dan lenyap ke bayangan."
-living.holdup.kingpinResTribute,Pemimpin menyerahkan kantong upeti berat (+{gold}g) lalu menarik pasukannya dengan hormat.
+living.holdup.kingpinResTribute,"Pemimpin menyerahkan kantong upeti berat (+{gold}g) lalu menarik pasukannya dengan hormat."
 living.holdup.kinResBetray,"""Pengkhianat! Kau berani menyerang kaummu sendiri?!"" Komplotan murka menyerang! (-20 Rep. Bawah Tanah / Serikat Pencuri)"
-features.coloredAo.title,Oklusi ambien berwarna
-features.coloredAo.note,AO berwarna multi-pantul: menjaga sudut tetap kaya warna alih-alih abu-abu datar dan melembutkan penggelapan di area terang.
-features.characterShading.title,Pencahayaan karakter lanjut
+features.coloredAo.title,"Oklusi ambien berwarna"
+features.coloredAo.note,"AO berwarna multi-pantul: menjaga sudut tetap kaya warna alih-alih abu-abu datar dan melembutkan penggelapan di area terang."
+features.characterShading.title,"Pencahayaan karakter lanjut"
 features.characterShading.note,"Menambahkan cahaya langit/tanah trilight, rim light halus, dan kilau zirah pada karakter 3D dan senjata."
-features.atmosphericFog.title,Kabut atmosfer
-features.atmosphericFog.note,Menambahkan pendar matahari hangat di kabut jauh dan kabut tipis di lembah serta dekat air.
-features.atmosphericFog.full,Penuh
-features.atmosphericFog.sun,Pendar matahari saja
-features.waterCaustics.title,Kaustik air
+features.atmosphericFog.title,"Kabut atmosfer"
+features.atmosphericFog.note,"Menambahkan pendar matahari hangat di kabut jauh dan kabut tipis di lembah serta dekat air."
+features.atmosphericFog.full,"Penuh"
+features.atmosphericFog.sun,"Pendar matahari saja"
+features.waterCaustics.title,"Kaustik air"
 features.waterCaustics.note,"Memproyeksikan pola sinar matahari berkilau ke dasar sungai dangkal, kolam, dan medan bawah air."
-features.foliageBacklight.title,Cahaya tembus dedaunan
-features.foliageBacklight.note,Membuat sinar matahari menembus lembut rumput dan dedaunan saat melihat ke arah matahari.
-"features.playerLightShadows.title","Bayangan cahaya pemain"
-"features.playerLightShadows.note","Bayangan dinamis dari obor, lentera, dan mantra Cahaya. Sedang (256) lembut dan ringan; Tinggi (512) lebih tajam."
-"features.playerLightShadows.medium","Sedang (256)"
-"features.playerLightShadows.high","Tinggi (512)"
-"features.surfaceDetail.title","Detail mikro permukaan"
-"features.surfaceDetail.note","Micro-bump prosedural dekat kamera, kekasaran/rongga, Fresnel matahari kering, dan kilau salju."
-"features.filmicGrading.title","Grading filmik AgX"
-"features.filmicGrading.note","Tonemapping filmik AgX untuk api/sihir alami dan split-toning halus."
-"features.dualKawaseBloom.title","Bloom Dual-Kawase"
-"features.dualKawaseBloom.note","Piramida bloom multi-skala dengan inti padat dan halo lembut di sekitar obor, jendela, dan mantra."
-"features.sunContactShadows.title","Bayangan kontak matahari"
-"features.sunContactShadows.note","Menambahkan bayangan kontak jarak dekat yang tajam di bawah kaki, tangga, lis, dan objek di bawah sinar matahari."
-"features.fxaa.title","Penghalusan tepi FXAA"
-"features.fxaa.note","Menghaluskan siluet bergerigi dan tepi geometri tipis di renderer Enhanced. Dilewati otomatis di Mode Retro."
-"features.casSharpening.title","Ketajaman FidelityFX CAS"
-"features.casSharpening.note","Penajaman adaptif kontras yang memulihkan ketajaman tekstur pada resolusi asli dan saat Render Scale di bawah 100%. Dilewati di Mode Retro."
+features.foliageBacklight.title,"Cahaya tembus dedaunan"
+features.foliageBacklight.note,"Membuat sinar matahari menembus lembut rumput dan dedaunan saat melihat ke arah matahari."
 apotheosis.preach.topicLabel,"Khotbahkan Imanmu"
 apotheosis.preach.qPolite,"Warga {region} yang baik, maukah kau mendengar berkah tenang keilahianku?"
 apotheosis.preach.qNormal,"Sudahkah kau mendengar kabar perjanjian baru yang menyebar di {region}?"
@@ -11481,101 +11465,132 @@ apotheosis.endgame.wpnTierLine,"Relik Penguasa (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 Kerusakan Senjata"
 apotheosis.endgame.wpnHitLine,"+25 Peluang Mengenai"
 apotheosis.endgame.wpnUnbreakableLine,"Tak Terhancurkan · Tanpa Beban · Terikat"
-"hud.status.staggered","Terguncang"
-"hud.status.staggeredTip","Terguncang: jeda singkat senjata/mantra dan +15% kerusakan diterima."
-"living.repTarget.regionLaw","Hukum {region}"
-"living.repTarget.commoners","Rakyat Jelata"
-"living.repTarget.merchants","Pedagang"
-"living.repTarget.scholars","Cendekiawan"
-"living.repTarget.nobility","Bangsawan"
-"living.repTarget.underworld","Dunia Bawah"
-"living.repTarget.supernatural","Makhluk Gaib"
-"living.repTarget.guildMembers","Anggota Serikat"
-"living.repTarget.magesGuild","Serikat Penyihir"
-"living.repTarget.thievesGuild","Serikat Pencuri"
-"living.repTarget.fightersGuild","Serikat Petarung"
-"living.repTarget.darkBrotherhood","Persaudaraan Gelap"
-"living.repTarget.temples","Kuil"
-"living.repTarget.knightlyOrders","Ordo Kesatria"
-"features.regionalRiskZones.title","Zona Risiko Regional"
-"features.regionalRiskZones.note","Menyesuaikan kekuatan musuh dan peluang elit berdasarkan tingkat ancaman wilayah."
-"features.regionalRiskZones.off","Nonaktif (seragam)"
-"features.regionalRiskZones.standard","Standar"
-"features.regionalRiskZones.harsh","Keras"
-"regionRisk.tier.heartland","Jantung Kerajaan"
-"regionRisk.tier.frontier","Perbatasan"
-"regionRisk.tier.wilds","Alam Liar"
-"regionRisk.tier.perilous","Berbahaya"
-"regionRisk.map.lineBase","Ancaman: {tier} (Tingkat {roman})"
-"regionRisk.map.lineScaled","Ancaman: {tier} (Tingkat {roman} · +{dmgPct}% Dmg, +{hpPct}% HP)"
-"menu.settings.diffPreset.name","Prasetel Kesulitan"
-"menu.settings.diffPreset.note","Mengatur tingkat mematikan, risiko wilayah, skala pahlawan, stagger taktis, pasukan, dan sifat musuh sekaligus."
-"menu.settings.diffPreset.effect","Berlaku langsung untuk musuh dan pertemuan baru."
-"menu.settings.diffPreset.classic","Klasik DFU"
-"menu.settings.diffPreset.balanced","Seimbang DFF"
-"menu.settings.diffPreset.veteran","Veteran"
-"menu.settings.diffPreset.hardcore","Hardcore"
-"features.heroThreatScaling.title","Skala Ancaman Pahlawan"
-"features.heroThreatScaling.note","Menyesuaikan musuh terhadap pahlawan mulai level 5 (Awal), level 10 (Klasik), atau nonaktif."
-"features.heroThreatScaling.off","Nonaktif (Vanilla)"
-"features.heroThreatScaling.classic","Klasik (Lv.10+)"
-"features.heroThreatScaling.early","Awal (Lv.5+)"
-"features.tacticalStagger.title","Stagger Taktis & Tanda"
-"features.tacticalStagger.note","Mengaktifkan serangan bertanda mulai level 5, stagger keras pemain, dan jatuhan."
-"features.tacticalStagger.classic","Klasik (Lv.10+, Lembut)"
-"features.tacticalStagger.tactical","Taktis (Lv.5+, Keras)"
-"features.tacticalPacks.title","Pasukan Musuh Taktis"
-"features.tacticalPacks.note","Menyusun kamp dan benteng dengan tank, pemanah, penyihir, dan komandan."
-"features.tacticalPacks.effect","Berlaku untuk pertemuan dan benteng baru."
 living.nemesis.optYield,"[Menyerah] Tebus kontrak sepenuhnya ({gold} emas)"
 living.nemesis.yieldPaid,"{name} menerima emasmu: ""Utangmu lunas. Berdoalah agar jalan kita tak bertemu lagi."""
 living.nemesis.yieldBroke,"{name} mencibir kantong kosongmu: ""Nyawamu sendiri saja tak mampu kaubayar! Matilah, anjing!"""
-"features.combatFeel.title","Combat impact feel"
-"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
-"features.combatFeel.off","Off"
-"features.combatFeel.subtle","Subtle"
-"features.combatFeel.modern","Modern"
-"features.combatHitstop.title","Hitstop & micro slow-mo"
-"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
-"features.combatHitstop.off","Off"
-"features.combatHitstop.hitstop","Hitstop only"
-"features.combatHitstop.full","Full"
-features.activeBlock.title,Active block & parry
+features.activeBlock.title,"Active block & parry"
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,Modern mouse combat
+features.modernMouseCombat.title,"Modern mouse combat"
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,Guard broken!
-features.combatBloodLens.title,Directional camera blood
+combat.guardBroken,"Guard broken!"
+features.combatBloodLens.title,"Directional camera blood"
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,Off
-features.combatBloodLens.subtle,Subtle
-features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Classic enemy attack indicator
+features.combatBloodLens.off,"Off"
+features.combatBloodLens.subtle,"Subtle"
+features.combatBloodLens.vermintide,"Vermintide"
+features.combatParryGlint.title,"Classic enemy attack indicator"
 features.combatParryGlint.note,"Marks ordinary melee attack wind-ups aimed at you (off, warm-gold outline, or a small grey dot above the enemy). Enhanced AI special telegraphed attacks keep their own highlights."
-features.combatParryGlint.off,Off
-features.combatParryGlint.outline,Outline
-features.combatParryGlint.icon,Overhead dot
-menu.settings.combatPreset.name,Combat feel preset
+features.combatParryGlint.off,"Off"
+features.combatParryGlint.outline,"Outline"
+features.combatParryGlint.icon,"Overhead dot"
+menu.settings.combatPreset.name,"Combat feel preset"
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,Takes effect at once.
-menu.settings.combatPreset.classic,Classic DFU
-menu.settings.combatPreset.subtle,Subtle
-menu.settings.combatPreset.vermintide,Vermintide
-features.combatFeel.title,Impact recoil & camera shake
+menu.settings.combatPreset.effect,"Takes effect at once."
+menu.settings.combatPreset.classic,"Classic DFU"
+menu.settings.combatPreset.subtle,"Subtle"
+menu.settings.combatPreset.vermintide,"Vermintide"
+features.combatFeel.title,"Impact recoil & camera shake"
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,Melee sparks & crit flash
+features.combatSparks.title,"Melee sparks & crit flash"
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,Combat hitmarker
+features.combatHitmarker.title,"Combat hitmarker"
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,Impact audio layers
+features.combatAudio.title,"Impact audio layers"
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,Directional damage arcs
-features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
-features.combatBackstabWhoosh.title,Rear attack audio warning
-features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
-features.combatLowHpPulse.title,Low-HP crimson edge pulse
-features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
-features.combatKillstreak.title,Killstreak callouts
-features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
+features.combatDamageArcs.title,"Directional damage arcs"
+features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
+features.combatBackstabWhoosh.title,"Rear attack audio warning"
+features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
+features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
+features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
+features.combatKillstreak.title,"Killstreak callouts"
+features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+broker.coven.daedricReliquary,"Relikuari Daedric"
+broker.coven.daedricReliquarySub,"12 Bara + 3 Kaca Bintang -> Relik Daedric ES belum ditemukan"
+broker.coven.reliquaryPrice,"{e} Bara + {g} Kaca"
+broker.coven.gotReliquary,"Perkumpulan penyihir membuka segel relikuari Daedric: {name}."
+esrelic.cooldown,"Relik ini harus diisi ulang ({t} tersisa)."
+esrelic.orgnum.exhausted,"Peti Raja Orgnum telah menghasilkan semua emas yang dijanjikannya."
+esrelic.orgnum.used,"Peti Raja Orgnum menghasilkan {n} keping emas."
+esrelic.bittercup.used,"Anda minum dari Cawan Pahit. {hi} naik 20, sedangkan {lo} turun 20."
+esrelic.phial.title,"Pilih Ramuan Botol Putih"
+esrelic.phial.heal,"Ramuan Penyembuh (Darah Penuh)"
+esrelic.phial.magicka,"Ramuan Sihir (Magicka Penuh)"
+esrelic.phial.fury,"Ramuan Murka (+25% Damage Senjata, 10m)"
+esrelic.phial.ward,"Ramuan Pelindung (+25% Tahan Sihir, 10m)"
+esrelic.phial.mode.heal,"Penyembuhan"
+esrelic.phial.mode.magicka,"Sihir"
+esrelic.phial.mode.fury,"Murka"
+esrelic.phial.mode.ward,"Pelindung"
+esrelic.phial.used,"Anda minum dari Botol Putih ({mode})."
+esrelic.ewer.used,"Kendi Aliran Abadi melepas dahaga dan menyejukkan panas."
+esrelic.lamp.used,"Lentera Satakalaam membersihkan penyakit dan menajamkan penglihatan mistis."
+esrelic.lillandril.used,"Labu Lillandril menyelimuti Anda dengan perisai penyerap mantra."
+esrelic.repair.none,"Tidak ada barang Anda yang perlu diperbaiki."
+esrelic.awl.title,"Perbaiki Barang dengan Penusuk Terberkati Zenithar"
+esrelic.awl.used,"Penusuk Terberkati Zenithar memperbaiki {name}."
+esrelic.coffer.title,"Pulihkan Barang ke 100% (Menghabiskan Peti)"
+esrelic.coffer.pickInBag,"Buka inventaris untuk memilih barang bagi Peti Pemulihan."
+esrelic.coffer.used,"Peti Pemulihan memperbaiki {name} sepenuhnya lalu menghilang."
+esrelic.king-orgnums-coffer.name,"Peti Raja Orgnum"
+esrelic.bittercup.name,"Cawan Pahit"
+esrelic.white-phial.name,"Botol Putih"
+esrelic.everflow-ewer.name,"Kendi Aliran Abadi"
+esrelic.lamp-of-satakalaam.name,"Lentera Satakalaam"
+esrelic.flask-of-lillandril.name,"Labu Lillandril"
+esrelic.zenithars-blessed-awl.name,"Penusuk Terberkati Zenithar"
+esrelic.coffer-of-restoration.name,"Peti Pemulihan"
+esrelic.goldbrand.name,"Goldbrand"
+esrelic.dawnbreaker.name,"Dawnbreaker"
+esrelic.umbra.name,"Umbra"
+esrelic.dragonsword-of-lainlyn.name,"Pedang Naga Lainlyn"
+esrelic.ice-blade-of-the-monarch.name,"Pedang Es Sang Penguasa"
+esrelic.bow-of-shadows.name,"Busur Bayangan"
+esrelic.staff-of-hasedoki.name,"Tongkat Hasedoki"
+esrelic.eleidons-ward.name,"Pelindung Eleidon"
+esrelic.dragonbone-cuirass.name,"Zirah Tulang Naga"
+esrelic.saviors-hide.name,"Kulit Penyelamat"
+esrelic.boots-of-blinding-speed.name,"Sepatu Kecepatan Membutakan"
+esrelic.ring-of-phynaster.name,"Cincin Phynaster"
+esrelic.king-orgnums-coffer.lore,"Peti tanpa bobot dari Pyandonea yang menghasilkan emas setiap hari (hingga 25.000 em)."
+esrelic.bittercup.lore,"Piala Clavicus Vile. Menaikkan atribut tertinggi sebesar 20 dan menurunkan terendah sebesar 20."
+esrelic.white-phial.lore,"Botol kuno tempaan salju yang terisi kembali setiap 24 jam dengan ramuan pilihan."
+esrelic.everflow-ewer.lore,"Kendi kristal tak berujung yang memuaskan segala dahaga dan panas gurun."
+esrelic.lamp-of-satakalaam.lore,"Lentera suci Redguard yang cahayanya membersihkan penyakit dan menajamkan mistisisme."
+esrelic.flask-of-lillandril.lore,"Labu peri yang meminum mantra musuh langsung dari udara."
+esrelic.zenithars-blessed-awl.lore,"Alat pengrajin emas yang memperbaiki relik tersihir sekalipun dan mendukung perdagangan."
+esrelic.coffer-of-restoration.lore,"Kotak relikuari Battlespire yang memulihkan satu barang rusak ke kondisi sempurna."
+esrelic.goldbrand.lore,"Katana emas tempaan naga kesayangan Boethiah."
+esrelic.dawnbreaker.lore,"Bilah bercahaya milik Meridia, petaka bagi mayat hidup."
+esrelic.umbra.lore,"Pedang eboni berkesadaran yang haus akan jiwa dan pertempuran."
+esrelic.dragonsword-of-lainlyn.lore,"Pedang pusaka Baron Lainlyn dari Hammerfell yang menghembuskan api naga."
+esrelic.ice-blade-of-the-monarch.lore,"Pedang besar glasial berisi amarah beku Penyihir Agung Almion Celmo."
+esrelic.bow-of-shadows.lore,"Diberkati Nocturnal untuk penyergapan tak terlihat dan kecepatan."
+esrelic.staff-of-hasedoki.lore,"Membawa jiwa penyihir pengembara yang mencari lawan sepadan."
+esrelic.eleidons-ward.lore,"Perisai suci High Rock milik Santo Eleidon, menyembuhkan luka dalam pertempuran."
+esrelic.dragonbone-cuirass.lore,"Ditempa Zurin Arctus dari tulang naga; memberi kekebalan penuh terhadap api."
+esrelic.saviors-hide.lore,"Ditenun dari kulit buruan Hircine, menangkis sihir dan racun."
+esrelic.boots-of-blinding-speed.lore,"Memberi kecepatan membutakan; hanya 100% Tahan Sihir yang menangkal silaunya."
+esrelic.ring-of-phynaster.lore,"Cincin dewa-pahlawan peri yang melindungi dari sihir, racun, dan listrik."
+esrelic.king-orgnums-coffer.power,"Pakai (24j): Menghasilkan 100–400 keping emas."
+esrelic.bittercup.power,"Pakai (1x): +20 stat tertinggi, -20 stat terendah."
+esrelic.white-phial.power,"Pakai (24j): Sembuh Penuh, Magicka Penuh, +25% Damage, atau +25% Tahan Sihir."
+esrelic.everflow-ewer.power,"Pakai: Menghilangkan haus & panas, memulihkan 20 Stamina."
+esrelic.lamp-of-satakalaam.power,"Pakai (6j): Menyembuhkan racun & penyakit, +15 Mistisisme selama 3j."
+esrelic.flask-of-lillandril.power,"Tas: +10% Penyerapan Mantra. Pakai (12j): +40% Penyerapan & +30% Tahan Sihir (20m)."
+esrelic.zenithars-blessed-awl.power,"Tas: +10 Dagang. Pakai (24j): Memperbaiki barang apa pun (termasuk artefak) 50%."
+esrelic.coffer-of-restoration.power,"Pakai (1x): Memperbaiki barang pilihan hingga 100%."
+esrelic.goldbrand.power,"Serangan: Api Penyihir + 15% bonus damage senjata."
+esrelic.dawnbreaker.power,"Ampuh vs Mayat Hidup, Api Penyihir; membunuh mayat hidup memulihkan 12 HP & 15 Stamina."
+esrelic.umbra.power,"+15% Damage, Sentuhan Vampir; bunuh jarak dekat menangkap jiwa & menyembuhkan 15 HP."
+esrelic.dragonsword-of-lainlyn.power,"Serangan: Api Penyihir & Serap Energi. Pakai: Bola Api."
+esrelic.ice-blade-of-the-monarch.power,"Serangan: Panah Es. Dipegang: +35% Tahan Beku."
+esrelic.bow-of-shadows.power,"Pakai: Tak Terlihat. Dipegang: Kaki Notorgo. +25% damage sergapan."
+esrelic.staff-of-hasedoki.power,"Dipegang: +35% Tahan Sihir & Ketahanan Mantra. Pakai: Perisai."
+esrelic.eleidons-ward.power,"Dipegang: +3 Zirah di semua slot & Memperkuat Zirah. Pakai: Sembuh."
+esrelic.dragonbone-cuirass.power,"Dipakai: +100% Tahan Api & Memperkuat Zirah."
+esrelic.saviors-hide.power,"Dipakai: +40% Tahan Sihir, +50% Tahan Racun, +15 Kehangatan."
+esrelic.boots-of-blinding-speed.power,"Dipakai: +60 Kecepatan (lewat batas), -20% pukulan senjata tanpa 100% Tahan Sihir."
+esrelic.ring-of-phynaster.power,"Dipakai: +25% Tahan Sihir, +25% Tahan Racun, +25% Tahan Listrik."

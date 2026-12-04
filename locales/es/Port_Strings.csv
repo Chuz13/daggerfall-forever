@@ -11238,90 +11238,74 @@ miniLoc.smuggler_reef.name,"Arrecife de contrabandistas"
 miniLoc.sunken_atoll_shrine.name,"Atolón sumergido"
 miniLoc.abandoned_watch_fort.name,"Fuerte fronterizo en ruinas"
 miniLoc.flooded_catacomb.name,"Osario húmedo"
-living.holdup.titleHighway,Capitán de caminos
-living.holdup.titleAlley,Jefe del sindicato nocturno
+living.holdup.titleHighway,"Capitán de caminos"
+living.holdup.titleAlley,"Jefe del sindicato nocturno"
 living.holdup.header,"=== EMBOSCADA: {name} ({title}, {count} bandidos) ==="
 living.holdup.greetRoadDay,"«¡La bolsa o la vida! Vacía tu monedero y desnúdate por completo, ¡o sangra en el empedrado!»"
 living.holdup.greetRoadNight,"«La oscuridad es nuestra aliada, viajero. Suelta cada moneda y cada prenda que llevas — ¡ahora!»"
 living.holdup.greetTownNight,"«Callejón equivocado tras el toque de queda, amigo. Deja tu oro y todo lo que llevas encima, ¡o te rajamos en silencio!»"
 living.holdup.greetWildNight,"«¡Lejos de cualquier torre de vigilancia, vagabundo! Quítate la armadura y arroja la bolsa al polvo!»"
-living.holdup.optSurrender,Rendirse y entregar todo (pierdes todo el oro y equipo puesto; conservas objetos de misión)
-living.holdup.optFight,¡Desenvainar y luchar contra la banda!
-living.holdup.optStreetwise,Hablar en jerga del hampa (Streetwise + Personality + Luck)
-living.holdup.optIntimidate,Intimidarlos para que retrocedan (Strength + Arma/Streetwise + Nivel)
+living.holdup.optSurrender,"Rendirse y entregar todo (pierdes todo el oro y equipo puesto; conservas objetos de misión)"
+living.holdup.optFight,"¡Desenvainar y luchar contra la banda!"
+living.holdup.optStreetwise,"Hablar en jerga del hampa (Streetwise + Personality + Luck)"
+living.holdup.optIntimidate,"Intimidarlos para que retrocedan (Strength + Arma/Streetwise + Nivel)"
 living.holdup.optBribe,"Sobornarlos con una parte ({gold} oro, Mercantile + Personality)"
-living.holdup.optDuel,Retar al líder 1 contra 1 (Etiquette / Long Blade + Personality)
+living.holdup.optDuel,"Retar al líder 1 contra 1 (Etiquette / Long Blade + Personality)"
 living.holdup.optMagic,"Desatar un destello arcano ({cost} Magia, Destruction / Illusion)"
-living.holdup.optEscape,Escabullirse entre las sombras (Stealth / Running + Agility)
+living.holdup.optEscape,"Escabullirse entre las sombras (Stealth / Running + Agility)"
 living.holdup.resStripped,"Te despojan por completo y desaparecen en la oscuridad (-{gold} oro, -{items} objetos puestos)."
 living.holdup.resPauper,"Al no encontrar nada que robar, te apalean en el suelo y se marchan (-{hp} Salud, -{fatigue} Fatiga)."
-living.holdup.resFight,¡Los bandidos desenfundan sus hojas y se abalanzan!
+living.holdup.resFight,"¡Los bandidos desenfundan sus hojas y se abalanzan!"
 living.holdup.resStreetTriumph,"¡Reconocen tu peso en el hampa, retroceden y comparten botín (+{gold} oro, +Poción, +2 Rep. Hampa)!"
-living.holdup.resStreetSuccess,Hablas su mismo idioma. El líder asiente y retira a la banda.
-living.holdup.resStreetPartialGold,Te dejan pasar tras un pequeño pago para cerveza (-{gold} oro).
+living.holdup.resStreetSuccess,"Hablas su mismo idioma. El líder asiente y retira a la banda."
+living.holdup.resStreetPartialGold,"Te dejan pasar tras un pequeño pago para cerveza (-{gold} oro)."
 living.holdup.resStreetPartialSlap,"Con los bolsillos vacíos, te dan un empujón y te dejan ir (-{fatigue} Fatiga)."
-living.holdup.resStreetFail,El líder se burla de tu bravuconería — ¡la banda ataca!
-living.holdup.resStreetCrit,¡Tu insulto enfurece a la banda! Se lanzan sobre ti (-{fatigue} Fatiga).
+living.holdup.resStreetFail,"El líder se burla de tu bravuconería — ¡la banda ataca!"
+living.holdup.resStreetCrit,"¡Tu insulto enfurece a la banda! Se lanzan sobre ti (-{fatigue} Fatiga)."
 living.holdup.resIntimTriumph,"¡Aterrorizados por tu presencia, huyen soltando una bolsa robada (+{gold} oro, +2 Rep.)!"
 living.holdup.resIntimSuccess,"El líder te mide de arriba abajo, escupe y ordena la retirada."
-living.holdup.resIntimPartial,¡{fled} cobardes huyen en la noche! Solo quedan el líder y sus matones.
-living.holdup.resIntimFail,¡Se ríen en tu cara y sacan el acero!
-living.holdup.resIntimCrit,¡Calan tu farol y golpean primero (-{fatigue} Fatiga)!
-living.holdup.resBribeTriumph,¡Regateas el peaje a la mitad (-{gold} oro) y obtienes su marca ({hours}h Info de rutas)!
-living.holdup.resBribeSuccess,Se embolsan tu oro (-{gold} oro) y se funden en las sombras.
+living.holdup.resIntimPartial,"¡{fled} cobardes huyen en la noche! Solo quedan el líder y sus matones."
+living.holdup.resIntimFail,"¡Se ríen en tu cara y sacan el acero!"
+living.holdup.resIntimCrit,"¡Calan tu farol y golpean primero (-{fatigue} Fatiga)!"
+living.holdup.resBribeTriumph,"¡Regateas el peaje a la mitad (-{gold} oro) y obtienes su marca ({hours}h Info de rutas)!"
+living.holdup.resBribeSuccess,"Se embolsan tu oro (-{gold} oro) y se funden en las sombras."
 living.holdup.resBribePartial,"Te sacan una tajada mayor (-{gold} oro), pero no tocan tu equipo."
-living.holdup.resBribeFail,«¡No es suficiente oro para nuestra molestia!» ¡La banda ataca!
-living.holdup.resDuelTriumph,La banda se aparta para un duelo 1 contra 1 — ¡el líder confiado deja un hueco!
-living.holdup.resDuelSuccess,¡El líder acepta tu reto y aparta a la banda para un duelo 1 contra 1!
+living.holdup.resBribeFail,"«¡No es suficiente oro para nuestra molestia!» ¡La banda ataca!"
+living.holdup.resDuelTriumph,"La banda se aparta para un duelo 1 contra 1 — ¡el líder confiado deja un hueco!"
+living.holdup.resDuelSuccess,"¡El líder acepta tu reto y aparta a la banda para un duelo 1 contra 1!"
 living.holdup.resDuelPartial,"¡La mayoría se aparta, dejando solo al líder y {count} guardaespaldas!"
-living.holdup.resDuelFail,«¿Honor? ¡Somos degolladores!» ¡Toda la banda carga!
-living.holdup.resDuelCrit,¡Se burlan de tu reto y cargan todos a la vez (-{fatigue} Fatiga)!
-living.holdup.resMagicTriumph,¡Tu estallido arcano dispersa a los bandidos supersticiosos (+{gold} oro)!
+living.holdup.resDuelFail,"«¿Honor? ¡Somos degolladores!» ¡Toda la banda carga!"
+living.holdup.resDuelCrit,"¡Se burlan de tu reto y cargan todos a la vez (-{fatigue} Fatiga)!"
+living.holdup.resMagicTriumph,"¡Tu estallido arcano dispersa a los bandidos supersticiosos (+{gold} oro)!"
 living.holdup.resMagicSuccess,"¡Cegada por la luz arcana, la banda se rompe y huye!"
-living.holdup.resMagicPartial,¡Tu hechizo dispersa a {fled} bandidos y abrasa al resto!
+living.holdup.resMagicPartial,"¡Tu hechizo dispersa a {fled} bandidos y abrasa al resto!"
 living.holdup.resMagicFail,"Tu hechizo alcanza a unos pocos, ¡pero la banda carga entre el humo!"
-living.holdup.resMagicCrit,¡Tu hechizo falla! Los bandidos se lanzan sobre ti (-{fatigue} Fatiga).
-living.holdup.resEscapeTriumph,¡Desapareces en la oscuridad y les birlas una pesada bolsa al salir (+{gold} oro)!
-living.holdup.resEscapeSuccess,Te escurres de su cerco hacia las sombras (-{fatigue} Fatiga).
+living.holdup.resMagicCrit,"¡Tu hechizo falla! Los bandidos se lanzan sobre ti (-{fatigue} Fatiga)."
+living.holdup.resEscapeTriumph,"¡Desapareces en la oscuridad y les birlas una pesada bolsa al salir (+{gold} oro)!"
+living.holdup.resEscapeSuccess,"Te escurres de su cerco hacia las sombras (-{fatigue} Fatiga)."
 living.holdup.resEscapePartial,"Escapas entre la maleza sufriendo un roce (-{hp} Salud, -{fatigue} Fatiga)."
-living.holdup.resEscapeFail,¡Cortan tu ruta de escape! Defiéndete (-{fatigue} Fatiga).
-living.holdup.cleared,¡Derrotaste a {name} y su banda de ladrones! (+2 Rep. regional)
+living.holdup.resEscapeFail,"¡Cortan tu ruta de escape! Defiéndete (-{fatigue} Fatiga)."
+living.holdup.cleared,"¡Derrotaste a {name} y su banda de ladrones! (+2 Rep. regional)"
 living.holdup.kinGreet,"«¡Bajad las hojas! Es uno de los nuestros — no robamos a los hermanos. Sigue en paz, amigo.»"
 living.holdup.kingpinGreet,"«¡Por las sombras — eres tú! Perdona la emboscada, jefe. Toma esta parte ({gold} oro) como tributo y pasa en paz!»"
-living.holdup.kinOptPeace,Asentir y marcharse en paz
-living.holdup.kingpinOptPeace,Aceptar el tributo ({gold} oro) y marcharse en paz
-living.holdup.kinOptAttack,¡Traicionarlos y atacar de todos modos! (-20 Rep. Hampa / Gremio de Ladrones)
+living.holdup.kinOptPeace,"Asentir y marcharse en paz"
+living.holdup.kingpinOptPeace,"Aceptar el tributo ({gold} oro) y marcharse en paz"
+living.holdup.kinOptAttack,"¡Traicionarlos y atacar de todos modos! (-20 Rep. Hampa / Gremio de Ladrones)"
 living.holdup.kinResPeace,"Los bandidos saludan, envainan sus armas y se disuelven en las sombras."
-living.holdup.kingpinResTribute,El líder entrega una pesada bolsa de tributo (+{gold} oro) y retira a la banda con respeto.
-living.holdup.kinResBetray,«¡Traidor! ¡¿Te atreves a atacar a los tuyos?!» ¡La banda furiosa ataca! (-20 Rep. Hampa / Gremio de Ladrones)
-features.coloredAo.title,Oclusión ambiental en color
-features.coloredAo.note,AO en color de múltiples rebotes: mantiene los rincones con color en lugar de gris plano y suaviza el oscurecimiento al sol.
-features.characterShading.title,Iluminación mejorada de personajes
+living.holdup.kingpinResTribute,"El líder entrega una pesada bolsa de tributo (+{gold} oro) y retira a la banda con respeto."
+living.holdup.kinResBetray,"«¡Traidor! ¡¿Te atreves a atacar a los tuyos?!» ¡La banda furiosa ataca! (-20 Rep. Hampa / Gremio de Ladrones)"
+features.coloredAo.title,"Oclusión ambiental en color"
+features.coloredAo.note,"AO en color de múltiples rebotes: mantiene los rincones con color en lugar de gris plano y suaviza el oscurecimiento al sol."
+features.characterShading.title,"Iluminación mejorada de personajes"
 features.characterShading.note,"Añade luz trilight cielo/suelo, contorno sutil y brillos especulares en armaduras a personajes 3D y armas en primera persona."
-features.atmosphericFog.title,Niebla atmosférica
-features.atmosphericFog.note,Añade un resplandor solar cálido en la bruma lejana y niebla suave en valles bajos y junto al agua.
-features.atmosphericFog.full,Completo
-features.atmosphericFog.sun,Solo resplandor solar
-features.waterCaustics.title,Cáusticas del agua
+features.atmosphericFog.title,"Niebla atmosférica"
+features.atmosphericFog.note,"Añade un resplandor solar cálido en la bruma lejana y niebla suave en valles bajos y junto al agua."
+features.atmosphericFog.full,"Completo"
+features.atmosphericFog.sun,"Solo resplandor solar"
+features.waterCaustics.title,"Cáusticas del agua"
 features.waterCaustics.note,"Proyecta reflejos solares ondulantes en lechos poco profundos, estanques y terreno submarino."
-features.foliageBacklight.title,Contraluz del follaje
-features.foliageBacklight.note,Permite que la luz del sol brille suavemente a través de la hierba y el follaje al mirar hacia el sol.
-"features.playerLightShadows.title","Sombras de luz del jugador"
-"features.playerLightShadows.note","Sombras dinámicas de tu antorcha, linterna y hechizo de Luz. Medio (256) es suave y ligero; Alto (512) es más nítido."
-"features.playerLightShadows.medium","Medio (256)"
-"features.playerLightShadows.high","Alto (512)"
-"features.surfaceDetail.title","Microdetalle de superficies"
-"features.surfaceDetail.note","Micro-relieve procedural cercano, rugosidad/cavidad, Fresnel solar seco y brillo cristalino en la nieve."
-"features.filmicGrading.title","Etalonaje fílmico AgX"
-"features.filmicGrading.note","Tonemapping fílmico AgX para fuego y magia naturales con sutil split-toning."
-"features.dualKawaseBloom.title","Bloom Dual-Kawase"
-"features.dualKawaseBloom.note","Pirámide de bloom multiescala con núcleo denso y halo suave amplio alrededor de antorchas, ventanas y hechizos."
-"features.sunContactShadows.title","Sombras de contacto solares"
-"features.sunContactShadows.note","Añade sombras de contacto nítidas de corto alcance bajo pies, escalones, molduras y objetos al sol."
-"features.fxaa.title","Suavizado de bordes FXAA"
-"features.fxaa.note","Suaviza dientes de sierra en siluetas y aristas finas del renderizado mejorado. Se omite automáticamente en modo Retro."
-"features.casSharpening.title","Nitidez FidelityFX CAS"
-"features.casSharpening.note","Nitidez adaptativa al contraste que recupera el detalle de las texturas en resolución nativa y con Render Scale inferior al 100 %. Se omite en modo Retro."
+features.foliageBacklight.title,"Contraluz del follaje"
+features.foliageBacklight.note,"Permite que la luz del sol brille suavemente a través de la hierba y el follaje al mirar hacia el sol."
 apotheosis.preach.topicLabel,"Predicar tu Fe"
 apotheosis.preach.qPolite,"Buen ciudadano de {region}, ¿escucharás una bendición de mi naciente divinidad?"
 apotheosis.preach.qNormal,"¿Has oído hablar del nuevo pacto que se extiende por {region}?"
@@ -11481,101 +11465,132 @@ apotheosis.endgame.wpnTierLine,"Reliquia Soberana (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 daño de arma"
 apotheosis.endgame.wpnHitLine,"+25 probabilidad de impacto"
 apotheosis.endgame.wpnUnbreakableLine,"Irrompible · Sin peso · Vinculada"
-"hud.status.staggered","Aturdido"
-"hud.status.staggeredTip","Aturdido: breve interrupción de armas/hechizos y +15 % de daño recibido."
-"living.repTarget.regionLaw","Ley de {region}"
-"living.repTarget.commoners","Pueblo llano"
-"living.repTarget.merchants","Mercaderes"
-"living.repTarget.scholars","Eruditos"
-"living.repTarget.nobility","Nobleza"
-"living.repTarget.underworld","Bajos fondos"
-"living.repTarget.supernatural","Seres sobrenaturales"
-"living.repTarget.guildMembers","Miembros de gremios"
-"living.repTarget.magesGuild","Gremio de Magos"
-"living.repTarget.thievesGuild","Gremio de Ladrones"
-"living.repTarget.fightersGuild","Gremio de Luchadores"
-"living.repTarget.darkBrotherhood","Hermandad Oscura"
-"living.repTarget.temples","Templos"
-"living.repTarget.knightlyOrders","Órdenes de caballería"
-"features.regionalRiskZones.title","Zonas de riesgo regional"
-"features.regionalRiskZones.note","Escala el poder enemigo y la probabilidad de élite según el nivel de la región."
-"features.regionalRiskZones.off","Desactivado (uniforme)"
-"features.regionalRiskZones.standard","Estándar"
-"features.regionalRiskZones.harsh","Duro"
-"regionRisk.tier.heartland","Tierras centrales"
-"regionRisk.tier.frontier","Frontera"
-"regionRisk.tier.wilds","Tierras salvajes"
-"regionRisk.tier.perilous","Peligroso"
-"regionRisk.map.lineBase","Amenaza: {tier} (Nivel {roman})"
-"regionRisk.map.lineScaled","Amenaza: {tier} (Nivel {roman} · +{dmgPct}% daño, +{hpPct}% PV)"
-"menu.settings.diffPreset.name","Preajuste de dificultad"
-"menu.settings.diffPreset.note","Ajusta letalidad, riesgo regional, escalado del héroe, aturdimiento táctico, escuadrones y rasgos juntos."
-"menu.settings.diffPreset.effect","Se aplica de inmediato a nuevos enemigos y encuentros."
-"menu.settings.diffPreset.classic","DFU Clásico"
-"menu.settings.diffPreset.balanced","DFF Equilibrado"
-"menu.settings.diffPreset.veteran","Veterano"
-"menu.settings.diffPreset.hardcore","Hardcore"
-"features.heroThreatScaling.title","Escalado de amenaza del héroe"
-"features.heroThreatScaling.note","Escala enemigos frente a héroes desde nivel 5 (Temprano), nivel 10 (Clásico) o lo desactiva."
-"features.heroThreatScaling.off","Desactivado (Vanilla)"
-"features.heroThreatScaling.classic","Clásico (Nv. 10+)"
-"features.heroThreatScaling.early","Temprano (Nv. 5+)"
-"features.tacticalStagger.title","Aturdimiento táctico y avisos"
-"features.tacticalStagger.note","Activa golpes telegrafiados desde nivel 5, interrupción dura al jugador y derribos."
-"features.tacticalStagger.classic","Clásico (Nv. 10+, suave)"
-"features.tacticalStagger.tactical","Táctico (Nv. 5+, duro)"
-"features.tacticalPacks.title","Grupos enemigos tácticos"
-"features.tacticalPacks.note","Compone campamentos y fuertes con tanques, arqueros, magos y comandantes."
-"features.tacticalPacks.effect","Surte efecto en nuevos encuentros y fuertes."
 living.nemesis.optYield,"[Rendirse] Pagar el contrato completo ({gold} de oro)"
 living.nemesis.yieldPaid,"{name} acepta tu oro: ""Tu deuda está saldada. Reza para que nuestros caminos no vuelvan a cruzarse."""
 living.nemesis.yieldBroke,"{name} se burla de tu bolsa vacía: ""¡No puedes pagar ni por tu propia vida! ¡Muere, perro!"""
-"features.combatFeel.title","Sensación de impacto"
-"features.combatFeel.note","Añade resortes direccionales de cámara y arma, sacudida de golpe, chispas de acero y crítico, marcador estilo Vermintide, capas de audio y sangre enemiga en los bordes de pantalla."
-"features.combatFeel.off","No"
-"features.combatFeel.subtle","Sutil"
-"features.combatFeel.modern","Moderno"
-"features.combatHitstop.title","Hitstop y micro cámara lenta"
-"features.combatHitstop.note","Breve pausa de impacto en golpes fuertes, críticos, tajos y bajas, rara cámara lenta al rematar al último o élite y puñaladas traperas, arcos direccionales de daño y aviso sonoro por la espalda."
-"features.combatHitstop.off","No"
-"features.combatHitstop.hitstop","Solo hitstop"
-"features.combatHitstop.full","Completo"
-features.activeBlock.title,Bloqueo y parada activos
+features.activeBlock.title,"Bloqueo y parada activos"
 features.activeBlock.note,"Mantén para bloquear con Fatiga, pulsa justo antes del impacto para parar y aturdir, o ataca mientras bloqueas para empujar."
-features.modernMouseCombat.title,Combate moderno con ratón
+features.modernMouseCombat.title,"Combate moderno con ratón"
 features.modernMouseCombat.note,"Clic izquierdo ataca (y lanza hechizos preparados), clic derecho bloquea y para, E interactúa. No mantiene los controles clásicos."
 input.action.blockParry,"Bloquear / Parar (mantener para bloquear, pulsar para parar)"
-combat.guardBroken,¡Guardia rota!
-features.combatBloodLens.title,Sangre direccional en cámara
+combat.guardBroken,"¡Guardia rota!"
+features.combatBloodLens.title,"Sangre direccional en cámara"
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,No
-features.combatBloodLens.subtle,Sutil
-features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Indicador de ataques enemigos clásicos
+features.combatBloodLens.off,"No"
+features.combatBloodLens.subtle,"Sutil"
+features.combatBloodLens.vermintide,"Vermintide"
+features.combatParryGlint.title,"Indicador de ataques enemigos clásicos"
 features.combatParryGlint.note,"Marca los ataques cuerpo a cuerpo ordinarios dirigidos hacia ti (no, contorno dorado o un pequeño punto gris sobre el enemigo). Los ataques especiales de Enhanced AI conservan su propio resaltado."
-features.combatParryGlint.off,No
-features.combatParryGlint.outline,Contorno
-features.combatParryGlint.icon,Punto superior
-menu.settings.combatPreset.name,Preajuste de sensaciones de combate
+features.combatParryGlint.off,"No"
+features.combatParryGlint.outline,"Contorno"
+features.combatParryGlint.icon,"Punto superior"
+menu.settings.combatPreset.name,"Preajuste de sensaciones de combate"
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,Efecto inmediato.
-menu.settings.combatPreset.classic,DFU clásico
-menu.settings.combatPreset.subtle,Sutil
-menu.settings.combatPreset.vermintide,Vermintide
-features.combatFeel.title,Retroceso y sacudida de cámara
+menu.settings.combatPreset.effect,"Efecto inmediato."
+menu.settings.combatPreset.classic,"DFU clásico"
+menu.settings.combatPreset.subtle,"Sutil"
+menu.settings.combatPreset.vermintide,"Vermintide"
+features.combatFeel.title,"Retroceso y sacudida de cámara"
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,Chispas y destello crítico
+features.combatSparks.title,"Chispas y destello crítico"
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,Indicador de impacto
+features.combatHitmarker.title,"Indicador de impacto"
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,Capas de audio de impacto
+features.combatAudio.title,"Capas de audio de impacto"
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,Arcos direccionales de daño
-features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
-features.combatBackstabWhoosh.title,Aviso sonoro de ataque por la espalda
-features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
-features.combatLowHpPulse.title,Pulso carmesí con poca vida
-features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
-features.combatKillstreak.title,Rachas de bajas
-features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
+features.combatDamageArcs.title,"Arcos direccionales de daño"
+features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
+features.combatBackstabWhoosh.title,"Aviso sonoro de ataque por la espalda"
+features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
+features.combatLowHpPulse.title,"Pulso carmesí con poca vida"
+features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
+features.combatKillstreak.title,"Rachas de bajas"
+features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+broker.coven.daedricReliquary,"Relicario daédrico"
+broker.coven.daedricReliquarySub,"12 Brasas + 3 Cristal estelar -> Reliquia daédrica ES sin hallar"
+broker.coven.reliquaryPrice,"{e} Brasas + {g} Cristal"
+broker.coven.gotReliquary,"El aquelarre desella un relicario daédrico: {name}."
+esrelic.cooldown,"Esta reliquia debe recargarse (quedan {t})."
+esrelic.orgnum.exhausted,"El Cofre del Rey Orgnum ya ha entregado todo su oro prometido."
+esrelic.orgnum.used,"El Cofre del Rey Orgnum produce {n} monedas de oro."
+esrelic.bittercup.used,"Bebes de la Copa Amarga. {hi} sube en 20, mientras {lo} baja en 20."
+esrelic.phial.title,"Elige el brebaje del Vial Blanco"
+esrelic.phial.heal,"Brebaje de Sanación (Salud completa)"
+esrelic.phial.magicka,"Brebaje de Hechicería (Magia completa)"
+esrelic.phial.fury,"Brebaje de Furia (+25% Daño de arma, 10m)"
+esrelic.phial.ward,"Brebaje de Amparo (+25% Resist. magia, 10m)"
+esrelic.phial.mode.heal,"Sanación"
+esrelic.phial.mode.magicka,"Hechicería"
+esrelic.phial.mode.fury,"Furia"
+esrelic.phial.mode.ward,"Amparo"
+esrelic.phial.used,"Bebes del Vial Blanco ({mode})."
+esrelic.ewer.used,"La Jarra del Flujo Eterno apaga tu sed y disipa el calor."
+esrelic.lamp.used,"La Lámpara de Satakalaam limpia aflicciones y agudiza tu vista mística."
+esrelic.lillandril.used,"El Frasco de Lillandril te envuelve en una guarda que bebe conjuros."
+esrelic.repair.none,"Ninguno de tus objetos necesita reparación."
+esrelic.awl.title,"Reparar objeto con el Punzón Bendito de Zenithar"
+esrelic.awl.used,"El Punzón Bendito de Zenithar restaura {name}."
+esrelic.coffer.title,"Restaurar objeto al 100% (consume el cofre)"
+esrelic.coffer.pickInBag,"Abre tu inventario para elegir un objeto para el Cofre de Restauración."
+esrelic.coffer.used,"El Cofre de Restauración repara por completo {name} y desaparece."
+esrelic.king-orgnums-coffer.name,"Cofre del Rey Orgnum"
+esrelic.bittercup.name,"Copa Amarga"
+esrelic.white-phial.name,"El Vial Blanco"
+esrelic.everflow-ewer.name,"Jarra del Flujo Eterno"
+esrelic.lamp-of-satakalaam.name,"Lámpara de Satakalaam"
+esrelic.flask-of-lillandril.name,"Frasco de Lillandril"
+esrelic.zenithars-blessed-awl.name,"Punzón Bendito de Zenithar"
+esrelic.coffer-of-restoration.name,"Cofre de Restauración"
+esrelic.goldbrand.name,"Marca de Oro"
+esrelic.dawnbreaker.name,"Quebrantador del Alba"
+esrelic.umbra.name,"Umbra"
+esrelic.dragonsword-of-lainlyn.name,"Espada Dragón de Lainlyn"
+esrelic.ice-blade-of-the-monarch.name,"Hoja Helada del Monarca"
+esrelic.bow-of-shadows.name,"Arco de las Sombras"
+esrelic.staff-of-hasedoki.name,"Bastón de Hasedoki"
+esrelic.eleidons-ward.name,"Amparo de Eleidon"
+esrelic.dragonbone-cuirass.name,"Coraza de Hueso de Dragón"
+esrelic.saviors-hide.name,"Piel del Salvador"
+esrelic.boots-of-blinding-speed.name,"Botas de Velocidad Cegadora"
+esrelic.ring-of-phynaster.name,"Anillo de Phynaster"
+esrelic.king-orgnums-coffer.lore,"Un cofre ingrávido de Pyandonea que produce oro cada día (hasta 25.000 mo)."
+esrelic.bittercup.lore,"Cáliz de Clavicus Vile. Sube tu atributo mayor en 20 y baja el menor en 20."
+esrelic.white-phial.lore,"Antiguo vial forjado en nieve que se rellena cada 24 horas con el brebaje elegido."
+esrelic.everflow-ewer.lore,"Una jarra de cristal inagotable que sacia toda sed y el calor del desierto."
+esrelic.lamp-of-satakalaam.lore,"Linterna sagrada guardia roja cuyo fulgor limpia males y agudiza el misticismo."
+esrelic.flask-of-lillandril.lore,"Un frasco élfico que absorbe conjuros hostiles del aire."
+esrelic.zenithars-blessed-awl.lore,"Herramienta dorada de artesano que repara reliquias y favorece el comercio."
+esrelic.coffer-of-restoration.lore,"Relicario de Battlespire que devuelve un objeto dañado a su estado prístino."
+esrelic.goldbrand.lore,"Katana dorada forjada por dragones, predilecta de Boethiah."
+esrelic.dawnbreaker.lore,"Hoja radiante de Meridia, azote de los no-muertos."
+esrelic.umbra.lore,"Espada de ébano consciente que ansía almas y batalla."
+esrelic.dragonsword-of-lainlyn.lore,"Espada ancestral del barón Lainlyn de Páramo del Martillo, que exhala fuego dracónico."
+esrelic.ice-blade-of-the-monarch.lore,"Mandoble glacial que encierra la furia helada del archimago Almion Celmo."
+esrelic.bow-of-shadows.lore,"Bendecido por Nocturnal para otorgar emboscada invisible y presteza."
+esrelic.staff-of-hasedoki.lore,"Porta el alma de un mago errante que busca un rival digno."
+esrelic.eleidons-ward.lore,"Escudo sagrado de Roca Alta de San Eleidon, que sana heridas en combate."
+esrelic.dragonbone-cuirass.lore,"Forjada por Zurin Arctus con hueso de dragón; otorga inmunidad total al fuego."
+esrelic.saviors-hide.lore,"Tejida con la piel de la presa de Hircine, repeliendo magia y veneno."
+esrelic.boots-of-blinding-speed.lore,"Otorga velocidad cegadora; solo 100% de Resistencia mágica disipa el deslumbramiento."
+esrelic.ring-of-phynaster.lore,"Anillo del dios-héroe élfico que protege de magia, veneno y descarga."
+esrelic.king-orgnums-coffer.power,"Usar (24h): Genera 100–400 monedas de oro."
+esrelic.bittercup.power,"Usar (1 vez): +20 atributo mayor, -20 atributo menor."
+esrelic.white-phial.power,"Usar (24h): Elige Curación total, Magia total, +25% Daño o +25% Resist. magia."
+esrelic.everflow-ewer.power,"Usar: Quita sed y calor, restaura 20 de Fatiga."
+esrelic.lamp-of-satakalaam.power,"Usar (6h): Cura veneno y enfermedad, +15 Misticismo por 3h."
+esrelic.flask-of-lillandril.power,"Mochila: +10% Absorción. Usar (12h): +40% Absorción y +30% Resist. magia (20m)."
+esrelic.zenithars-blessed-awl.power,"Mochila: +10 Mercantil. Usar (24h): Repara cualquier objeto (incl. artefactos) un 50%."
+esrelic.coffer-of-restoration.power,"Usar (1 vez): Repara por completo un objeto elegido al 100%."
+esrelic.goldbrand.power,"Golpes: Fuego de mago + 15% daño de arma adicional."
+esrelic.dawnbreaker.power,"Potente vs No-muertos, Fuego de mago; matar no-muertos restaura 12 PS y 15 Fatiga."
+esrelic.umbra.power,"+15% Daño, Toque vampírico; bajas cuerpo a cuerpo atrapan almas y curan 15 PS."
+esrelic.dragonsword-of-lainlyn.power,"Golpes: Fuego de mago y Drenaje de energía. Usar: Bola de fuego."
+esrelic.ice-blade-of-the-monarch.power,"Golpes: Rayo de hielo. Equipado: +35% Resist. escarcha."
+esrelic.bow-of-shadows.power,"Usar: Invisibilidad. Equipado: Pies de Notorgo. +25% daño de emboscada."
+esrelic.staff-of-hasedoki.power,"Equipado: +35% Resist. magia y Resistencia a conjuros. Usar: Escudo."
+esrelic.eleidons-ward.power,"Equipado: +3 Armadura en todo y Refuerza armadura. Usar: Curar."
+esrelic.dragonbone-cuirass.power,"Puesto: +100% Resistencia al fuego y Refuerza armadura."
+esrelic.saviors-hide.power,"Puesto: +40% Resist. magia, +50% Resist. veneno, +15 Calidez."
+esrelic.boots-of-blinding-speed.power,"Puesto: +60 Velocidad (sobre límite), -20% daño de arma salvo 100% Resist. magia."
+esrelic.ring-of-phynaster.power,"Puesto: +25% Resist. magia, +25% Resist. veneno, +25% Resist. descarga."

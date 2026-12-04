@@ -11238,90 +11238,74 @@ miniLoc.smuggler_reef.name,"Reciful contrabandiștilor"
 miniLoc.sunken_atoll_shrine.name,"Atol scufundat"
 miniLoc.abandoned_watch_fort.name,"Fortăreață de graniță ruinată"
 miniLoc.flooded_catacomb.name,"Osuar umed"
-living.holdup.titleHighway,Căpitan de drumul mare
-living.holdup.titleAlley,Șeful sindicatului nopții
+living.holdup.titleHighway,"Căpitan de drumul mare"
+living.holdup.titleAlley,"Șeful sindicatului nopții"
 living.holdup.header,"=== AMBUSCADĂ: {name} ({title}, {count} bandiți) ==="
 living.holdup.greetRoadDay,"„Punga sau viața! Golește-ți punga și dezbracă-te la piele, ori sângerezi pe caldarâm!”"
 living.holdup.greetRoadNight,"„Întunericul e aliatul nostru, călătorule. Lasă fiecare monedă și tot ce porți pe tine — acum!”"
 living.holdup.greetTownNight,"„Aleea greșită după stingere, prietene. Lasă aurul și tot ce ai pe tine, sau te tăiem în tăcere!”"
 living.holdup.greetWildNight,"„Departe de orice turn de strajă, rătăcitorule! Scoate armura și aruncă punga în praf!”"
-living.holdup.optSurrender,Predă-te și lasă tot (pierzi tot aurul și echipamentul purtat; păstrezi obiectele de misiune)
-living.holdup.optFight,Scoate arma și luptă cu banda!
-living.holdup.optStreetwise,Vorbește pe limba lumii interlope (Streetwise + Personality + Luck)
-living.holdup.optIntimidate,Intimidează-i să se retragă (Strength + Armă/Streetwise + Nivel)
+living.holdup.optSurrender,"Predă-te și lasă tot (pierzi tot aurul și echipamentul purtat; păstrezi obiectele de misiune)"
+living.holdup.optFight,"Scoate arma și luptă cu banda!"
+living.holdup.optStreetwise,"Vorbește pe limba lumii interlope (Streetwise + Personality + Luck)"
+living.holdup.optIntimidate,"Intimidează-i să se retragă (Strength + Armă/Streetwise + Nivel)"
 living.holdup.optBribe,"Cumpără-i cu o parte ({gold} aur, Mercantile + Personality)"
-living.holdup.optDuel,Provoacă liderul 1 la 1 (Etiquette / Long Blade + Personality)
+living.holdup.optDuel,"Provoacă liderul 1 la 1 (Etiquette / Long Blade + Personality)"
 living.holdup.optMagic,"Dezlănțuie o străfulgerare arcană ({cost} Magicka, Destruction / Illusion)"
-living.holdup.optEscape,Fugi în umbre (Stealth / Running + Agility)
+living.holdup.optEscape,"Fugi în umbre (Stealth / Running + Agility)"
 living.holdup.resStripped,"Te dezbracă complet și dispar în întuneric (-{gold} aur, -{items} obiecte purtate)."
 living.holdup.resPauper,"Negăsind nimic de furat, te bat în praf și pleacă (-{hp} Viață, -{fatigue} Oboseală)."
-living.holdup.resFight,Bandiții își scot lamele și se apropie!
+living.holdup.resFight,"Bandiții își scot lamele și se apropie!"
 living.holdup.resStreetTriumph,"Îți recunosc faima interlopă, dau înapoi și împart prada (+{gold} aur, +Poțiune, +2 Rep. Interlopă)!"
-living.holdup.resStreetSuccess,Le vorbești limba. Liderul dă din cap și retrage banda.
-living.holdup.resStreetPartialGold,Te lasă să treci contra unei taxe modice de bere (-{gold} aur).
+living.holdup.resStreetSuccess,"Le vorbești limba. Liderul dă din cap și retrage banda."
+living.holdup.resStreetPartialGold,"Te lasă să treci contra unei taxe modice de bere (-{gold} aur)."
 living.holdup.resStreetPartialSlap,"Cu buzunarele goale, te îmbrâncesc și te lasă să pleci (-{fatigue} Oboseală)."
-living.holdup.resStreetFail,Liderul râde de lăudăroșenia ta — banda atacă!
-living.holdup.resStreetCrit,Insulta ta înfurie banda! Se năpustesc asupra ta (-{fatigue} Oboseală).
+living.holdup.resStreetFail,"Liderul râde de lăudăroșenia ta — banda atacă!"
+living.holdup.resStreetCrit,"Insulta ta înfurie banda! Se năpustesc asupra ta (-{fatigue} Oboseală)."
 living.holdup.resIntimTriumph,"Îngroziți de prezența ta, fug scăpând o pungă furată (+{gold} aur, +2 Rep.)!"
 living.holdup.resIntimSuccess,"Liderul te măsoară, scuipă și ordonă retragerea."
-living.holdup.resIntimPartial,{fled} lași o iau la fugă în noapte! Rămân doar liderul și bătăușii de bază.
-living.holdup.resIntimFail,Îți râd în față și scot oțelul!
-living.holdup.resIntimCrit,Îți văd cacealmaua și lovesc primii (-{fatigue} Oboseală)!
-living.holdup.resBribeTriumph,Negociezi taxa la jumătate (-{gold} aur) și primești semnul lor ({hours}h Info Drumuri)!
-living.holdup.resBribeSuccess,Își bagă aurul în buzunar (-{gold} aur) și se topesc în umbre.
+living.holdup.resIntimPartial,"{fled} lași o iau la fugă în noapte! Rămân doar liderul și bătăușii de bază."
+living.holdup.resIntimFail,"Îți râd în față și scot oțelul!"
+living.holdup.resIntimCrit,"Îți văd cacealmaua și lovesc primii (-{fatigue} Oboseală)!"
+living.holdup.resBribeTriumph,"Negociezi taxa la jumătate (-{gold} aur) și primești semnul lor ({hours}h Info Drumuri)!"
+living.holdup.resBribeSuccess,"Își bagă aurul în buzunar (-{gold} aur) și se topesc în umbre."
 living.holdup.resBribePartial,"Stoarcă o parte mai mare (-{gold} aur), dar nu-ți ating echipamentul."
-living.holdup.resBribeFail,„Prea puțin aur pentru deranj!” Banda atacă!
-living.holdup.resDuelTriumph,Banda se dă înapoi pentru un duel 1 la 1 — liderul prea sigur lasă o breșă!
-living.holdup.resDuelSuccess,Liderul acceptă provocarea și face semn bandei să stea deoparte pentru 1 la 1!
+living.holdup.resBribeFail,"„Prea puțin aur pentru deranj!” Banda atacă!"
+living.holdup.resDuelTriumph,"Banda se dă înapoi pentru un duel 1 la 1 — liderul prea sigur lasă o breșă!"
+living.holdup.resDuelSuccess,"Liderul acceptă provocarea și face semn bandei să stea deoparte pentru 1 la 1!"
 living.holdup.resDuelPartial,"Majoritatea se retrage, lăsând doar liderul și {count} gărzi!"
-living.holdup.resDuelFail,„Onoare? Suntem tăietori de gâturi!” Toată banda atacă!
-living.holdup.resDuelCrit,Îți batjocoresc provocarea și atacă toți odată (-{fatigue} Oboseală)!
-living.holdup.resMagicTriumph,Explozia ta arcană împrăștie bandiții superstițioși în panică (+{gold} aur)!
+living.holdup.resDuelFail,"„Onoare? Suntem tăietori de gâturi!” Toată banda atacă!"
+living.holdup.resDuelCrit,"Îți batjocoresc provocarea și atacă toți odată (-{fatigue} Oboseală)!"
+living.holdup.resMagicTriumph,"Explozia ta arcană împrăștie bandiții superstițioși în panică (+{gold} aur)!"
 living.holdup.resMagicSuccess,"Orbită de lumina ocultă, banda se rupe și fuge!"
-living.holdup.resMagicPartial,Vraja ta împrăștie {fled} bandiți și îi pârjolește pe ceilalți!
+living.holdup.resMagicPartial,"Vraja ta împrăștie {fled} bandiți și îi pârjolește pe ceilalți!"
 living.holdup.resMagicFail,"Vraja pârjolește câțiva inamici, dar banda trece prin fum!"
-living.holdup.resMagicCrit,Vraja dă greș! Bandiții se năpustesc (-{fatigue} Oboseală).
-living.holdup.resEscapeTriumph,Dispari în beznă și șterpelești o pungă grea la plecare (+{gold} aur)!
-living.holdup.resEscapeSuccess,Te strecori din încercuirea lor în umbre (-{fatigue} Oboseală).
+living.holdup.resMagicCrit,"Vraja dă greș! Bandiții se năpustesc (-{fatigue} Oboseală)."
+living.holdup.resEscapeTriumph,"Dispari în beznă și șterpelești o pungă grea la plecare (+{gold} aur)!"
+living.holdup.resEscapeSuccess,"Te strecori din încercuirea lor în umbre (-{fatigue} Oboseală)."
 living.holdup.resEscapePartial,"Răzbătești prin tufișuri primind o lovitură ușoară (-{hp} Viață, -{fatigue} Oboseală)."
-living.holdup.resEscapeFail,Ți-au tăiat calea de scăpare! Luptă (-{fatigue} Oboseală).
-living.holdup.cleared,Ai învins pe {name} și banda sa de tâlhari! (+2 Rep. regională)
+living.holdup.resEscapeFail,"Ți-au tăiat calea de scăpare! Luptă (-{fatigue} Oboseală)."
+living.holdup.cleared,"Ai învins pe {name} și banda sa de tâlhari! (+2 Rep. regională)"
 living.holdup.kinGreet,"„Lăsați lamele! E de-al nostru — nu ne jefuim frații. Mergi în pace, prietene.”"
 living.holdup.kingpinGreet,"„Pe umbre — dumneavoastră sunteți! Iertați ambuscada, șefu'. Luați partea asta ({gold} aur) ca tribut și treceți în pace!”"
-living.holdup.kinOptPeace,Dă din cap și desparte-te în pace
-living.holdup.kingpinOptPeace,Acceptă tributul ({gold} aur) și pleacă în pace
-living.holdup.kinOptAttack,Trădează-i și atacă oricum! (-20 Rep. Interlopă / Ghilda Hoților)
+living.holdup.kinOptPeace,"Dă din cap și desparte-te în pace"
+living.holdup.kingpinOptPeace,"Acceptă tributul ({gold} aur) și pleacă în pace"
+living.holdup.kinOptAttack,"Trădează-i și atacă oricum! (-20 Rep. Interlopă / Ghilda Hoților)"
 living.holdup.kinResPeace,"Bandiții salută, își bagă lamele în teacă și se topesc în umbre."
-living.holdup.kingpinResTribute,Liderul înmânează o pungă grea de tribut (+{gold} aur) și retrage banda cu respect.
-living.holdup.kinResBetray,„Trădătorule! Îndrăznești să-ți lovești propriii oameni?!” Banda furioasă atacă! (-20 Rep. Interlopă / Ghilda Hoților)
-features.coloredAo.title,Ocluzie ambientală colorată
-features.coloredAo.note,AO colorată cu reflexii multiple: păstrează colțurile bogate în culoare în loc de gri și atenuează întunecarea la soare.
-features.characterShading.title,Iluminare îmbunătățită a personajelor
+living.holdup.kingpinResTribute,"Liderul înmânează o pungă grea de tribut (+{gold} aur) și retrage banda cu respect."
+living.holdup.kinResBetray,"„Trădătorule! Îndrăznești să-ți lovești propriii oameni?!” Banda furioasă atacă! (-20 Rep. Interlopă / Ghilda Hoților)"
+features.coloredAo.title,"Ocluzie ambientală colorată"
+features.coloredAo.note,"AO colorată cu reflexii multiple: păstrează colțurile bogate în culoare în loc de gri și atenuează întunecarea la soare."
+features.characterShading.title,"Iluminare îmbunătățită a personajelor"
 features.characterShading.note,"Adaugă lumină cer/sol, contur subtil și reflexii pe armură personajelor 3D și armelor la persoana întâi."
-features.atmosphericFog.title,Ceață atmosferică
-features.atmosphericFog.note,Adaugă strălucire caldă a soarelui în depărtare și ceață ușoară în văi și lângă apă.
-features.atmosphericFog.full,Completă
-features.atmosphericFog.sun,Doar strălucire solară
-features.waterCaustics.title,Caustici ale apei
+features.atmosphericFog.title,"Ceață atmosferică"
+features.atmosphericFog.note,"Adaugă strălucire caldă a soarelui în depărtare și ceață ușoară în văi și lângă apă."
+features.atmosphericFog.full,"Completă"
+features.atmosphericFog.sun,"Doar strălucire solară"
+features.waterCaustics.title,"Caustici ale apei"
 features.waterCaustics.note,"Proiectează reflexii solare sclipitoare pe albiile puțin adânci, iazuri și terenul subacvatic."
-features.foliageBacklight.title,Lumină prin frunziș
-features.foliageBacklight.note,Lasă lumina soarelui să pătrundă ușor prin iarbă și frunziș când privești spre soare.
-"features.playerLightShadows.title","Umbrele luminii jucătorului"
-"features.playerLightShadows.note","Umbre dinamice de la torță, felinar și vraja Lumină. Mediu (256) este moale și ușor; Înalt (512) este mai clar."
-"features.playerLightShadows.medium","Mediu (256)"
-"features.playerLightShadows.high","Înalt (512)"
-"features.surfaceDetail.title","Microdetalii suprafețe"
-"features.surfaceDetail.note","Micro-relief procedural aproape de cameră, rugozitate/cavitate, Fresnel solar uscat și sclipire de zăpadă."
-"features.filmicGrading.title","Gradare filmică AgX"
-"features.filmicGrading.note","Tonemapping filmic AgX pentru foc și magie naturale cu split-toning subtil."
-"features.dualKawaseBloom.title","Bloom Dual-Kawase"
-"features.dualKawaseBloom.note","Piramidă bloom multi-scală cu nucleu dens și halou moale în jurul torțelor, ferestrelor și vrăjilor."
-"features.sunContactShadows.title","Umbre de contact solare"
-"features.sunContactShadows.note","Adaugă umbre de contact clare pe distanță scurtă sub picioare, trepte, cornișe și obiecte în lumina soarelui."
-"features.fxaa.title","Netezire margini FXAA"
-"features.fxaa.note","Netezește contururile zimțate și muchiile subțiri în randarea îmbunătățită. Dezactivat automat în modul Retro."
-"features.casSharpening.title","Claritate FidelityFX CAS"
-"features.casSharpening.note","Claritate adaptivă la contrast care redă detaliul texturilor la rezoluție nativă și la Render Scale sub 100%. Dezactivat în modul Retro."
+features.foliageBacklight.title,"Lumină prin frunziș"
+features.foliageBacklight.note,"Lasă lumina soarelui să pătrundă ușor prin iarbă și frunziș când privești spre soare."
 apotheosis.preach.topicLabel,"Predică-ți Credința"
 apotheosis.preach.qPolite,"Bun cetățean din {region}, vei asculta o binecuvântare a divinității mele?"
 apotheosis.preach.qNormal,"Ai auzit despre noul legământ care se răspândește prin {region}?"
@@ -11481,101 +11465,132 @@ apotheosis.endgame.wpnTierLine,"Relicvă Suverană (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 daune armă"
 apotheosis.endgame.wpnHitLine,"+25 șansă de lovire"
 apotheosis.endgame.wpnUnbreakableLine,"Indestructibilă · Fără greutate · Legată"
-"hud.status.staggered","Clătinat"
-"hud.status.staggeredTip","Clătinat: întrerupere scurtă a armei/vrăjilor și +15% daune primite."
-"living.repTarget.regionLaw","Legea din {region}"
-"living.repTarget.commoners","Oameni de rând"
-"living.repTarget.merchants","Negustori"
-"living.repTarget.scholars","Cărturari"
-"living.repTarget.nobility","Nobilime"
-"living.repTarget.underworld","Lumea interlopă"
-"living.repTarget.supernatural","Ființe supranaturale"
-"living.repTarget.guildMembers","Membri ai breslelor"
-"living.repTarget.magesGuild","Breasla Magilor"
-"living.repTarget.thievesGuild","Breasla Hoților"
-"living.repTarget.fightersGuild","Breasla Luptătorilor"
-"living.repTarget.darkBrotherhood","Frăția Întunecată"
-"living.repTarget.temples","Temple"
-"living.repTarget.knightlyOrders","Ordine cavalerești"
-"features.regionalRiskZones.title","Zone de risc regional"
-"features.regionalRiskZones.note","Scalează puterea inamicilor și șansa de elită în funcție de nivelul de pericol al regiunii."
-"features.regionalRiskZones.off","Oprit (uniform)"
-"features.regionalRiskZones.standard","Standard"
-"features.regionalRiskZones.harsh","Dur"
-"regionRisk.tier.heartland","Inima regatelor"
-"regionRisk.tier.frontier","Frontieră"
-"regionRisk.tier.wilds","Sălbăticie"
-"regionRisk.tier.perilous","Periculos"
-"regionRisk.map.lineBase","Amenințare: {tier} (Niv. {roman})"
-"regionRisk.map.lineScaled","Amenințare: {tier} (Niv. {roman} · +{dmgPct}% daune, +{hpPct}% PV)"
-"menu.settings.diffPreset.name","Preset de dificultate"
-"menu.settings.diffPreset.note","Setează împreună letalitatea, riscul regional, scalarea eroului, clătinarea tactică, grupurile și trăsăturile."
-"menu.settings.diffPreset.effect","Se aplică imediat noilor inamici și întâlniri."
-"menu.settings.diffPreset.classic","Clasic DFU"
-"menu.settings.diffPreset.balanced","Echilibrat DFF"
-"menu.settings.diffPreset.veteran","Veteran"
-"menu.settings.diffPreset.hardcore","Hardcore"
-"features.heroThreatScaling.title","Scalare amenințare erou"
-"features.heroThreatScaling.note","Scalează inamicii față de eroi de la nivelul 5 (Timpuriu), 10 (Clasic) sau dezactivează."
-"features.heroThreatScaling.off","Oprit (Vanilla)"
-"features.heroThreatScaling.classic","Clasic (Niv. 10+)"
-"features.heroThreatScaling.early","Timpuriu (Niv. 5+)"
-"features.tacticalStagger.title","Clătinare tactică și semnale"
-"features.tacticalStagger.note","Activează loviturile telegrafiate de la niv. 5+, întreruperea dură a jucătorului și doborârile."
-"features.tacticalStagger.classic","Clasic (Niv. 10+, ușor)"
-"features.tacticalStagger.tactical","Tactic (Niv. 5+, dur)"
-"features.tacticalPacks.title","Grupuri tactice de inamici"
-"features.tacticalPacks.note","Compune tabere și forturi cu tancuri, arcași, magi și comandanți."
-"features.tacticalPacks.effect","Se aplică pentru întâlniri și forturi noi."
 living.nemesis.optYield,"[Predare] Răscumpără contractul integral ({gold} aur)"
 living.nemesis.yieldPaid,"{name} îți acceptă aurul: ""Datoria ta este stinsă. Roagă-te să nu ne mai încrucișăm drumurile."""
 living.nemesis.yieldBroke,"{name} râde de punga ta goală: ""Nu-ți permiți nici măcar propria viață! Mori, câine!"""
-"features.combatFeel.title","Combat impact feel"
-"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
-"features.combatFeel.off","Off"
-"features.combatFeel.subtle","Subtle"
-"features.combatFeel.modern","Modern"
-"features.combatHitstop.title","Hitstop & micro slow-mo"
-"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
-"features.combatHitstop.off","Off"
-"features.combatHitstop.hitstop","Hitstop only"
-"features.combatHitstop.full","Full"
-features.activeBlock.title,Active block & parry
+features.activeBlock.title,"Active block & parry"
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,Modern mouse combat
+features.modernMouseCombat.title,"Modern mouse combat"
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,Guard broken!
-features.combatBloodLens.title,Directional camera blood
+combat.guardBroken,"Guard broken!"
+features.combatBloodLens.title,"Directional camera blood"
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,Off
-features.combatBloodLens.subtle,Subtle
-features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Classic enemy attack indicator
+features.combatBloodLens.off,"Off"
+features.combatBloodLens.subtle,"Subtle"
+features.combatBloodLens.vermintide,"Vermintide"
+features.combatParryGlint.title,"Classic enemy attack indicator"
 features.combatParryGlint.note,"Marks ordinary melee attack wind-ups aimed at you (off, warm-gold outline, or a small grey dot above the enemy). Enhanced AI special telegraphed attacks keep their own highlights."
-features.combatParryGlint.off,Off
-features.combatParryGlint.outline,Outline
-features.combatParryGlint.icon,Overhead dot
-menu.settings.combatPreset.name,Combat feel preset
+features.combatParryGlint.off,"Off"
+features.combatParryGlint.outline,"Outline"
+features.combatParryGlint.icon,"Overhead dot"
+menu.settings.combatPreset.name,"Combat feel preset"
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,Takes effect at once.
-menu.settings.combatPreset.classic,Classic DFU
-menu.settings.combatPreset.subtle,Subtle
-menu.settings.combatPreset.vermintide,Vermintide
-features.combatFeel.title,Impact recoil & camera shake
+menu.settings.combatPreset.effect,"Takes effect at once."
+menu.settings.combatPreset.classic,"Classic DFU"
+menu.settings.combatPreset.subtle,"Subtle"
+menu.settings.combatPreset.vermintide,"Vermintide"
+features.combatFeel.title,"Impact recoil & camera shake"
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,Melee sparks & crit flash
+features.combatSparks.title,"Melee sparks & crit flash"
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,Combat hitmarker
+features.combatHitmarker.title,"Combat hitmarker"
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,Impact audio layers
+features.combatAudio.title,"Impact audio layers"
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,Directional damage arcs
-features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
-features.combatBackstabWhoosh.title,Rear attack audio warning
-features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
-features.combatLowHpPulse.title,Low-HP crimson edge pulse
-features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
-features.combatKillstreak.title,Killstreak callouts
-features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
+features.combatDamageArcs.title,"Directional damage arcs"
+features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
+features.combatBackstabWhoosh.title,"Rear attack audio warning"
+features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
+features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
+features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
+features.combatKillstreak.title,"Killstreak callouts"
+features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+broker.coven.daedricReliquary,"Relicvar daedric"
+broker.coven.daedricReliquarySub,"12 Jăratec + 3 Sticlă stelară -> Relicvă daedrică ES negăsită"
+broker.coven.reliquaryPrice,"{e} Jăratec + {g} Sticlă"
+broker.coven.gotReliquary,"Sabatul desigilează un relicvar daedric: {name}."
+esrelic.cooldown,"Această relicvă trebuie să se reîncarce ({t} rămas)."
+esrelic.orgnum.exhausted,"Cufărul Regelui Orgnum a oferit deja tot aurul promis."
+esrelic.orgnum.used,"Cufărul Regelui Orgnum produce {n} monede de aur."
+esrelic.bittercup.used,"Bei din Pocalul Amar. {hi} crește cu 20, iar {lo} scade cu 20."
+esrelic.phial.title,"Alege poțiunea Fiole Albe"
+esrelic.phial.heal,"Poțiune de Vindecare (Viață plină)"
+esrelic.phial.magicka,"Poțiune de Vrăjitorie (Magicka plină)"
+esrelic.phial.fury,"Poțiune de Furie (+25% Daune armă, 10m)"
+esrelic.phial.ward,"Poțiune de Pavăză (+25% Rezistență magie, 10m)"
+esrelic.phial.mode.heal,"Vindecare"
+esrelic.phial.mode.magicka,"Vrăjitorie"
+esrelic.phial.mode.fury,"Furie"
+esrelic.phial.mode.ward,"Pavăză"
+esrelic.phial.used,"Bei din Fiola Albă ({mode})."
+esrelic.ewer.used,"Urciorul Fluxului Veșnic îți potolește setea și răcorește arșița."
+esrelic.lamp.used,"Lampa din Satakalaam curăță bolile și ascute vederea mistică."
+esrelic.lillandril.used,"Plosca din Lillandril te înconjoară cu o pavăză ce absoarbe vrăjile."
+esrelic.repair.none,"Niciunul dintre obiectele tale nu necesită reparație."
+esrelic.awl.title,"Repară obiectul cu Sula Binecuvântată a lui Zenithar"
+esrelic.awl.used,"Sula Binecuvântată a lui Zenithar repară {name}."
+esrelic.coffer.title,"Restaurează obiectul la 100% (consumă caseta)"
+esrelic.coffer.pickInBag,"Deschide inventarul pentru a alege un obiect pentru Caseta Restaurării."
+esrelic.coffer.used,"Caseta Restaurării repară complet {name} și dispare."
+esrelic.king-orgnums-coffer.name,"Cufărul Regelui Orgnum"
+esrelic.bittercup.name,"Pocalul Amar"
+esrelic.white-phial.name,"Fiola Albă"
+esrelic.everflow-ewer.name,"Urciorul Fluxului Veșnic"
+esrelic.lamp-of-satakalaam.name,"Lampa din Satakalaam"
+esrelic.flask-of-lillandril.name,"Plosca din Lillandril"
+esrelic.zenithars-blessed-awl.name,"Sula Binecuvântată a lui Zenithar"
+esrelic.coffer-of-restoration.name,"Caseta Restaurării"
+esrelic.goldbrand.name,"Marcă de Aur"
+esrelic.dawnbreaker.name,"Zorilor"
+esrelic.umbra.name,"Umbra"
+esrelic.dragonsword-of-lainlyn.name,"Sabia Dragonului din Lainlyn"
+esrelic.ice-blade-of-the-monarch.name,"Lama de Gheață a Monarhului"
+esrelic.bow-of-shadows.name,"Arcul Umbrelor"
+esrelic.staff-of-hasedoki.name,"Toiagul lui Hasedoki"
+esrelic.eleidons-ward.name,"Pavăza lui Eleidon"
+esrelic.dragonbone-cuirass.name,"Cuirasă din Os de Dragon"
+esrelic.saviors-hide.name,"Pielea Salvatorului"
+esrelic.boots-of-blinding-speed.name,"Cizmele Vitezei Orbitoare"
+esrelic.ring-of-phynaster.name,"Inelul lui Phynaster"
+esrelic.king-orgnums-coffer.lore,"Un cufăr fără greutate din Pyandonea ce produce aur zilnic (până la 25.000 aur)."
+esrelic.bittercup.lore,"Pocalul lui Clavicus Vile. Ridică cel mai mare atribut cu 20 și scade cel mai mic cu 20."
+esrelic.white-phial.lore,"O fiolă străveche făurită în zăpadă, ce se reumple la fiecare 24 de ore."
+esrelic.everflow-ewer.lore,"Un urcior de cristal nesecat ce potolește orice sete și arșița deșertului."
+esrelic.lamp-of-satakalaam.lore,"Felinar sacru redguard a cărui lumină curăță suferințele și ascute misticismul."
+esrelic.flask-of-lillandril.lore,"O ploscă elfică ce absoarbe vrăjile ostile din aer."
+esrelic.zenithars-blessed-awl.lore,"Unealtă aurită ce repară chiar și relicve vrăjite și sprijină comerțul."
+esrelic.coffer-of-restoration.lore,"Relicvar din Battlespire ce readuce un obiect avariat la starea perfectă."
+esrelic.goldbrand.lore,"O katana aurită făurită de dragoni, preferata lui Boethiah."
+esrelic.dawnbreaker.lore,"Lama radiantă a Meridiei, spaima strigoilor."
+esrelic.umbra.lore,"O lamă conștientă din abanos, însetată de suflete și luptă."
+esrelic.dragonsword-of-lainlyn.lore,"Sabia moștenită a baronului Lainlyn din Hammerfell, ce suflă foc de dragon."
+esrelic.ice-blade-of-the-monarch.lore,"O sabie mare glacială ce poartă furia înghețată a arhimagului Almion Celmo."
+esrelic.bow-of-shadows.lore,"Binecuvântat de Nocturnal pentru ambuscade nevăzute și iuțeală."
+esrelic.staff-of-hasedoki.lore,"Poartă sufletul unui vrăjitor rătăcitor în căutarea unui rival vrednic."
+esrelic.eleidons-ward.lore,"Scutul sacru din High Rock al Sfântului Eleidon, ce vindecă rănile în luptă."
+esrelic.dragonbone-cuirass.lore,"Făurită de Zurin Arctus din os de dragon; oferă imunitate totală la foc."
+esrelic.saviors-hide.lore,"Țesută din pielea prăzii lui Hircine, respingând magia și veninul."
+esrelic.boots-of-blinding-speed.lore,"Oferă viteză orbitoare; doar 100% Rezistență la magie alungă orbirea în luptă."
+esrelic.ring-of-phynaster.lore,"Inelul zeului-erou elfic, ce apără de magie, otravă și fulger."
+esrelic.king-orgnums-coffer.power,"Folosește (24h): Generează 100–400 monede de aur."
+esrelic.bittercup.power,"Folosește (1x): +20 atribut maxim, -20 minim."
+esrelic.white-phial.power,"Folosește (24h): Vindecare totală, Magicka plină, +25% Daune sau +25% Rez. magie."
+esrelic.everflow-ewer.power,"Folosește: Elimină setea și arșița, reface 20 Oboseală."
+esrelic.lamp-of-satakalaam.power,"Folosește (6h): Vindecă otrava și boala, +15 Misticism timp de 3h."
+esrelic.flask-of-lillandril.power,"Rucsac: +10% Absorbție. Folosește (12h): +40% Absorbție și +30% Rez. magie (20m)."
+esrelic.zenithars-blessed-awl.power,"Rucsac: +10 Comerț. Folosește (24h): Repară orice obiect (incl. artefacte) cu 50%."
+esrelic.coffer-of-restoration.power,"Folosește (1x): Repară complet un obiect ales la 100%."
+esrelic.goldbrand.power,"Lovituri: Focul vrăjitorului + 15% daune bonus cu arma."
+esrelic.dawnbreaker.power,"Puternic vs Strigoi, Focul vrăjitorului; uciderea strigoilor reface 12 PV și 15 Oboseală."
+esrelic.umbra.power,"+15% Daune, Atingere vampirică; uciderile corp la corp prind suflete și vindecă 15 PV."
+esrelic.dragonsword-of-lainlyn.power,"Lovituri: Focul vrăjitorului și Secătuire energie. Folosește: Minge de foc."
+esrelic.ice-blade-of-the-monarch.power,"Lovituri: Săgeată de gheață. Ținută: +35% Rez. ger."
+esrelic.bow-of-shadows.power,"Folosește: Invizibilitate. Ținut: Picioarele lui Notorgo. +25% daune din ambuscadă."
+esrelic.staff-of-hasedoki.power,"Ținut: +35% Rez. magie și Rezistență la vrăji. Folosește: Scut."
+esrelic.eleidons-ward.power,"Ținut: +3 Armură peste tot și Întărește armura. Folosește: Vindecare."
+esrelic.dragonbone-cuirass.power,"Purtată: +100% Rezistență la foc și Întărește armura."
+esrelic.saviors-hide.power,"Purtată: +40% Rez. magie, +50% Rez. otravă, +15 Căldură."
+esrelic.boots-of-blinding-speed.power,"Purtate: +60 Viteză (peste limită), -20% lovitură armă fără 100% Rez. magie."
+esrelic.ring-of-phynaster.power,"Purtat: +25% Rez. magie, +25% Rez. otravă, +25% Rez. fulger."

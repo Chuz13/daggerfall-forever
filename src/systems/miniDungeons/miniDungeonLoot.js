@@ -11,11 +11,12 @@ import {
   getMagicItemTemplates,
 } from '../loot/loot.js';
 import { mintCondition, setItemFields } from '../item/itemTemplates.js';
+import { isEsRelic, rollEsRelicForContext } from '../esRelics/esRelicsStore.js';
 
 let _nextUid = 900000;
 function ensureValidItem(item, rng) {
   if (!item || typeof item !== 'object') return null;
-  if (!item.uid) item.uid = `md_${Date.now().toString(36)}_${(_nextUid++).toString(36)}`;
+  if (!item.uid && !isEsRelic(item)) item.uid = `md_${Date.now().toString(36)}_${(_nextUid++).toString(36)}`;
   try {
     setItemFields(item);
   } catch {
@@ -124,6 +125,11 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
 
     const valid = ensureValidItem(item, rng);
     if (valid) items.push(valid);
+  }
+
+  if (isMain && lvl >= 10) {
+    const relic = rollEsRelicForContext({ source: 'pile', level: lvl, dungeonType: -1, boss: true, chanceOverride: 0.03 }, rng)[0];
+    if (relic) items.push(relic);
   }
 
   return items;

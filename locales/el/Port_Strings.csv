@@ -11238,90 +11238,74 @@ miniLoc.smuggler_reef.name,"Ύφαλος λαθρεμπόρων"
 miniLoc.sunken_atoll_shrine.name,"Βυθισμένη ατόλη"
 miniLoc.abandoned_watch_fort.name,"Ερειπωμένο συνοριακό οχυρό"
 miniLoc.flooded_catacomb.name,"Υγρό οστεοφυλάκιο"
-living.holdup.titleHighway,Αρχιληστής των δρόμων
-living.holdup.titleAlley,Αφεντικό της νύχτας
+living.holdup.titleHighway,"Αρχιληστής των δρόμων"
+living.holdup.titleAlley,"Αφεντικό της νύχτας"
 living.holdup.header,"=== ΕΝΕΔΡΑ: {name} ({title}, {count} ληστές) ==="
 living.holdup.greetRoadDay,"«Τα λεφτά σου ή τη ζωή σου! Άδειασε το πουγκί και γδύσου εντελώς, αλλιώς θα ματώσεις στο καλντερίμι!»"
 living.holdup.greetRoadNight,"«Το σκοτάδι είναι σύμμαχός μας, ταξιδιώτη. Ρίξε κάθε νόμισμα και όλο τον εξοπλισμό σου — τώρα!»"
 living.holdup.greetTownNight,"«Λάθος σοκάκι μετά την απαγόρευση, φίλε. Άφησε το χρυσάφι και ό,τι φοράς, αλλιώς θα σε σφάξουμε ήσυχα!»"
 living.holdup.greetWildNight,"«Μακριά από κάθε σκοπιά, περιπλανώμενε! Βγάλε την πανοπλία και πέτα το πουγκί στη σκόνη!»"
-living.holdup.optSurrender,Παραδώσου και δώσε τα πάντα (χάνεις όλο το χρυσάφι και τον εξοπλισμό που φοράς· κρατάς αντικείμενα αποστολής)
-living.holdup.optFight,Τράβα σπαθί και πολέμησε τη συμμορία!
-living.holdup.optStreetwise,Μίλα τη γλώσσα του υποκόσμου (Streetwise + Personality + Luck)
-living.holdup.optIntimidate,Εκφόβισέ τους να υποχωρήσουν (Strength + Όπλο/Streetwise + Επίπεδο)
+living.holdup.optSurrender,"Παραδώσου και δώσε τα πάντα (χάνεις όλο το χρυσάφι και τον εξοπλισμό που φοράς· κρατάς αντικείμενα αποστολής)"
+living.holdup.optFight,"Τράβα σπαθί και πολέμησε τη συμμορία!"
+living.holdup.optStreetwise,"Μίλα τη γλώσσα του υποκόσμου (Streetwise + Personality + Luck)"
+living.holdup.optIntimidate,"Εκφόβισέ τους να υποχωρήσουν (Strength + Όπλο/Streetwise + Επίπεδο)"
 living.holdup.optBribe,"Εξαγόρασέ τους με μερίδιο ({gold} χρ., Mercantile + Personality)"
-living.holdup.optDuel,Προκάλεσε τον αρχηγό 1-προς-1 (Etiquette / Long Blade + Personality)
+living.holdup.optDuel,"Προκάλεσε τον αρχηγό 1-προς-1 (Etiquette / Long Blade + Personality)"
 living.holdup.optMagic,"Εξαπόλυσε μαγική λάμψη ({cost} Magicka, Destruction / Illusion)"
-living.holdup.optEscape,Ξέφυγε στις σκιές (Stealth / Running + Agility)
+living.holdup.optEscape,"Ξέφυγε στις σκιές (Stealth / Running + Agility)"
 living.holdup.resStripped,"Σε γδύνουν εντελώς και χάνονται στο σκοτάδι (-{gold} χρ., -{items} αντικείμενα)."
 living.holdup.resPauper,"Μη βρίσκοντας τίποτα, σε δέρνουν στη σκόνη και φεύγουν (-{hp} Υγεία, -{fatigue} Αντοχή)."
-living.holdup.resFight,Οι ληστές γυμνώνουν τις λεπίδες τους και πλησιάζουν!
+living.holdup.resFight,"Οι ληστές γυμνώνουν τις λεπίδες τους και πλησιάζουν!"
 living.holdup.resStreetTriumph,"Αναγνωρίζουν τη φήμη σου στον υπόκοσμο, υποχωρούν και μοιράζονται λεία (+{gold} χρ., +Φίλτρο, +2 Φήμη Υποκόσμου)!"
-living.holdup.resStreetSuccess,Μιλάς τη γλώσσα τους. Ο αρχηγός γνέφει και αποσύρει τη συμμορία.
-living.holdup.resStreetPartialGold,Σε αφήνουν να περάσεις με ένα συμβολικό ποσό για μπύρα (-{gold} χρ.).
-living.holdup.resStreetPartialSlap,Με άδειες τσέπες σε σπρώχνουν και σε αφήνουν να φύγεις (-{fatigue} Αντοχή).
-living.holdup.resStreetFail,Ο αρχηγός χλευάζει τα λόγια σου — η συμμορία επιτίθεται!
-living.holdup.resStreetCrit,Η προσβολή σου εξοργίζει τη συμμορία! Ορμούν πάνω σου (-{fatigue} Αντοχή).
+living.holdup.resStreetSuccess,"Μιλάς τη γλώσσα τους. Ο αρχηγός γνέφει και αποσύρει τη συμμορία."
+living.holdup.resStreetPartialGold,"Σε αφήνουν να περάσεις με ένα συμβολικό ποσό για μπύρα (-{gold} χρ.)."
+living.holdup.resStreetPartialSlap,"Με άδειες τσέπες σε σπρώχνουν και σε αφήνουν να φύγεις (-{fatigue} Αντοχή)."
+living.holdup.resStreetFail,"Ο αρχηγός χλευάζει τα λόγια σου — η συμμορία επιτίθεται!"
+living.holdup.resStreetCrit,"Η προσβολή σου εξοργίζει τη συμμορία! Ορμούν πάνω σου (-{fatigue} Αντοχή)."
 living.holdup.resIntimTriumph,"Τρομοκρατημένοι από την παρουσία σου, το βάζουν στα πόδια ρίχνοντας ένα πουγκί (+{gold} χρ., +2 Φήμη)!"
 living.holdup.resIntimSuccess,"Ο αρχηγός σε ζυγίζει με το βλέμμα, φτύνει και διατάζει υποχώρηση."
-living.holdup.resIntimPartial,{fled} δειλοί το σκάνε στη νύχτα! Μένουν μόνο ο αρχηγός και οι σκληροί.
-living.holdup.resIntimFail,Σου γελούν κατάμουτρα και τραβούν ατσάλι!
-living.holdup.resIntimCrit,Καταλαβαίνουν την μπλόφα σου και χτυπούν πρώτοι (-{fatigue} Αντοχή)!
-living.holdup.resBribeTriumph,Κόβεις τα λύτρα στο μισό (-{gold} χρ.) και παίρνεις το σημάδι τους ({hours}ώ Γνώση Δρόμων)!
-living.holdup.resBribeSuccess,Τσεπώνουν το χρυσάφι σου (-{gold} χρ.) και χάνονται στις σκιές.
+living.holdup.resIntimPartial,"{fled} δειλοί το σκάνε στη νύχτα! Μένουν μόνο ο αρχηγός και οι σκληροί."
+living.holdup.resIntimFail,"Σου γελούν κατάμουτρα και τραβούν ατσάλι!"
+living.holdup.resIntimCrit,"Καταλαβαίνουν την μπλόφα σου και χτυπούν πρώτοι (-{fatigue} Αντοχή)!"
+living.holdup.resBribeTriumph,"Κόβεις τα λύτρα στο μισό (-{gold} χρ.) και παίρνεις το σημάδι τους ({hours}ώ Γνώση Δρόμων)!"
+living.holdup.resBribeSuccess,"Τσεπώνουν το χρυσάφι σου (-{gold} χρ.) και χάνονται στις σκιές."
 living.holdup.resBribePartial,"Αποσπούν μεγαλύτερο μερίδιο (-{gold} χρ.), αλλά δεν αγγίζουν τον εξοπλισμό σου."
-living.holdup.resBribeFail,«Λίγο χρυσάφι για τον κόπο μας!» Η συμμορία επιτίθεται!
-living.holdup.resDuelTriumph,Η συμμορία κάνει πίσω για μονομαχία 1-προς-1 — ο υπερόπτης αρχηγός αφήνει κενό!
-living.holdup.resDuelSuccess,Ο αρχηγός δέχεται την πρόκληση και διώχνει τη συμμορία για μονομαχία 1-προς-1!
+living.holdup.resBribeFail,"«Λίγο χρυσάφι για τον κόπο μας!» Η συμμορία επιτίθεται!"
+living.holdup.resDuelTriumph,"Η συμμορία κάνει πίσω για μονομαχία 1-προς-1 — ο υπερόπτης αρχηγός αφήνει κενό!"
+living.holdup.resDuelSuccess,"Ο αρχηγός δέχεται την πρόκληση και διώχνει τη συμμορία για μονομαχία 1-προς-1!"
 living.holdup.resDuelPartial,"Οι περισσότεροι αποσύρονται, αφήνοντας μόνο τον αρχηγό και {count} σωματοφύλακες!"
-living.holdup.resDuelFail,«Τιμή; Είμαστε σφαγείς!» Όλη η συμμορία ορμάει!
-living.holdup.resDuelCrit,Χλευάζουν την πρόκληση και ορμούν όλοι μαζί (-{fatigue} Αντοχή)!
-living.holdup.resMagicTriumph,Η μαγική σου έκρηξη διασκορπίζει τους δεισιδαίμονες ληστές (+{gold} χρ.)!
+living.holdup.resDuelFail,"«Τιμή; Είμαστε σφαγείς!» Όλη η συμμορία ορμάει!"
+living.holdup.resDuelCrit,"Χλευάζουν την πρόκληση και ορμούν όλοι μαζί (-{fatigue} Αντοχή)!"
+living.holdup.resMagicTriumph,"Η μαγική σου έκρηξη διασκορπίζει τους δεισιδαίμονες ληστές (+{gold} χρ.)!"
 living.holdup.resMagicSuccess,"Τυφλωμένη από το απόκοσμο φως, η συμμορία σπάει και φεύγει!"
-living.holdup.resMagicPartial,Το ξόρκι σου σκορπίζει {fled} ληστές και καψαλίζει τους υπόλοιπους!
+living.holdup.resMagicPartial,"Το ξόρκι σου σκορπίζει {fled} ληστές και καψαλίζει τους υπόλοιπους!"
 living.holdup.resMagicFail,"Το ξόρκι καίει μερικούς, μα η συμμορία ορμάει μέσα από τον καπνό!"
-living.holdup.resMagicCrit,Το ξόρκι αποτυγχάνει! Οι ληστές ορμούν πάνω σου (-{fatigue} Αντοχή).
-living.holdup.resEscapeTriumph,Χάνεσαι στο σκοτάδι αρπάζοντας ένα βαρύ πουγκί φεύγοντας (+{gold} χρ.)!
-living.holdup.resEscapeSuccess,Γλιστράς έξω από τον κλοιό τους στις σκιές (-{fatigue} Αντοχή).
+living.holdup.resMagicCrit,"Το ξόρκι αποτυγχάνει! Οι ληστές ορμούν πάνω σου (-{fatigue} Αντοχή)."
+living.holdup.resEscapeTriumph,"Χάνεσαι στο σκοτάδι αρπάζοντας ένα βαρύ πουγκί φεύγοντας (+{gold} χρ.)!"
+living.holdup.resEscapeSuccess,"Γλιστράς έξω από τον κλοιό τους στις σκιές (-{fatigue} Αντοχή)."
 living.holdup.resEscapePartial,"Ξεφεύγεις μέσα από τους θάμνους με ένα ξώφαλτσο χτύπημα (-{hp} Υγεία, -{fatigue} Αντοχή)."
-living.holdup.resEscapeFail,Έκοψαν τη διαφυγή σου! Πολέμησε (-{fatigue} Αντοχή).
-living.holdup.cleared,Νίκησες τον {name} και τη συμμορία του! (+2 Περιφερειακή Φήμη)
+living.holdup.resEscapeFail,"Έκοψαν τη διαφυγή σου! Πολέμησε (-{fatigue} Αντοχή)."
+living.holdup.cleared,"Νίκησες τον {name} και τη συμμορία του! (+2 Περιφερειακή Φήμη)"
 living.holdup.kinGreet,"«Κάτω οι λεπίδες! Δικός μας άνθρωπος — δεν ληστεύουμε τους δικούς μας. Πέρνα ειρηνικά, φίλε.»"
 living.holdup.kingpinGreet,"«Στις σκιές — εσύ είσαι! Συγχώρα την ενέδρα, αφεντικό. Πάρε αυτό το μερίδιο ({gold} χρ.) ως φόρο τιμής και διάβαινε ειρηνικά!»"
-living.holdup.kinOptPeace,Γνέψε και φύγε ειρηνικά
-living.holdup.kingpinOptPeace,Δέξου τον φόρο ({gold} χρ.) και φύγε ειρηνικά
-living.holdup.kinOptAttack,Πρόδωσέ τους και επιτέσου ούτως ή άλλως! (-20 Φήμη Υποκόσμου / Συντεχνίας Κλεφτών)
+living.holdup.kinOptPeace,"Γνέψε και φύγε ειρηνικά"
+living.holdup.kingpinOptPeace,"Δέξου τον φόρο ({gold} χρ.) και φύγε ειρηνικά"
+living.holdup.kinOptAttack,"Πρόδωσέ τους και επιτέσου ούτως ή άλλως! (-20 Φήμη Υποκόσμου / Συντεχνίας Κλεφτών)"
 living.holdup.kinResPeace,"Οι ληστές χαιρετούν, θηκώνουν τα σπαθιά και χάνονται στις σκιές."
-living.holdup.kingpinResTribute,Ο αρχηγός παραδίδει ένα βαρύ πουγκί (+{gold} χρ.) και αποσύρει τη συμμορία με σεβασμό.
-living.holdup.kinResBetray,«Προδότη! Χτυπάς τους δικούς σου?!» Η εξαγριωμένη συμμορία επιτίθεται! (-20 Φήμη Υποκόσμου / Συντεχνίας Κλεφτών)
-features.coloredAo.title,Έγχρωμη απόφραξη περιβάλλοντος
-features.coloredAo.note,Έγχρωμο AO πολλαπλών ανακλάσεων: διατηρεί πλούσιο χρώμα στις γωνίες αντί για γκρι και απαλύνει τη σκίαση στον ήλιο.
-features.characterShading.title,Βελτιωμένος φωτισμός χαρακτήρων
+living.holdup.kingpinResTribute,"Ο αρχηγός παραδίδει ένα βαρύ πουγκί (+{gold} χρ.) και αποσύρει τη συμμορία με σεβασμό."
+living.holdup.kinResBetray,"«Προδότη! Χτυπάς τους δικούς σου?!» Η εξαγριωμένη συμμορία επιτίθεται! (-20 Φήμη Υποκόσμου / Συντεχνίας Κλεφτών)"
+features.coloredAo.title,"Έγχρωμη απόφραξη περιβάλλοντος"
+features.coloredAo.note,"Έγχρωμο AO πολλαπλών ανακλάσεων: διατηρεί πλούσιο χρώμα στις γωνίες αντί για γκρι και απαλύνει τη σκίαση στον ήλιο."
+features.characterShading.title,"Βελτιωμένος φωτισμός χαρακτήρων"
 features.characterShading.note,"Προσθέτει φωτισμό ουρανού/εδάφους, διακριτικό περίγραμμα και γυαλάδα πανοπλίας σε 3D χαρακτήρες και όπλα."
-features.atmosphericFog.title,Ατμοσφαιρική ομίχλη
-features.atmosphericFog.note,Προσθέτει ζεστή ηλιακή λάμψη στη μακρινή ομίχλη και ελαφριά καταχνιά σε κοιλάδες και νερό.
-features.atmosphericFog.full,Πλήρης
-features.atmosphericFog.sun,Μόνο ηλιακή λάμψη
-features.waterCaustics.title,Καυστικές νερού
+features.atmosphericFog.title,"Ατμοσφαιρική ομίχλη"
+features.atmosphericFog.note,"Προσθέτει ζεστή ηλιακή λάμψη στη μακρινή ομίχλη και ελαφριά καταχνιά σε κοιλάδες και νερό."
+features.atmosphericFog.full,"Πλήρης"
+features.atmosphericFog.sun,"Μόνο ηλιακή λάμψη"
+features.waterCaustics.title,"Καυστικές νερού"
 features.waterCaustics.note,"Προβάλλει λαμπυρίζοντα μοτίβα ηλιακού φωτός σε ρηχούς βυθούς, λίμνες και υποβρύχιο έδαφος."
-features.foliageBacklight.title,Οπίσθιος φωτισμός φυλλώματος
-features.foliageBacklight.note,Αφήνει το ηλιακό φως να περνά απαλά μέσα από το γρασίδι και τα φύλλα όταν κοιτάτε προς τον ήλιο.
-"features.playerLightShadows.title","Σκιές φωτός παίκτη"
-"features.playerLightShadows.note","Δυναμικές σκιές από πυρσό, φανάρι και ξόρκι Φωτός. Μεσαίο (256) είναι απαλό και ελαφρύ· Υψηλό (512) είναι πιο καθαρό."
-"features.playerLightShadows.medium","Μεσαίο (256)"
-"features.playerLightShadows.high","Υψηλό (512)"
-"features.surfaceDetail.title","Μικρο-λεπτομέρεια επιφανειών"
-"features.surfaceDetail.note","Διαδικαστικό μικρο-ανάγλυφο κοντά στην κάμερα, τραχύτητα/κοιλότητες, ξηρό ηλιακό Fresnel και λαμπύρισμα χιονιού."
-"features.filmicGrading.title","Κινηματογραφικό AgX grading"
-"features.filmicGrading.note","AgX tonemapping για φυσική φωτιά/μαγεία και διακριτικό split-toning."
-"features.dualKawaseBloom.title","Bloom Dual-Kawase"
-"features.dualKawaseBloom.note","Πολυεπίπεδη πυραμίδα λάμψης με πυκνό πυρήνα και απαλή άλω γύρω από πυρσούς, παράθυρα και ξόρκια."
-"features.sunContactShadows.title","Σκιές επαφής ηλίου"
-"features.sunContactShadows.note","Προσθέτει καθαρές σκιές επαφής μικρής εμβέλειας κάτω από πόδια, σκαλοπάτια, γείσα και αντικείμενα στο φως του ήλιου."
-"features.fxaa.title","Εξομάλυνση ακμών FXAA"
-"features.fxaa.note","Εξομαλύνει τις οδοντωτές σιλουέτες και τις λεπτές ακμές στη βελτιωμένη απόδοση. Παρακάμπτεται αυτόματα στη λειτουργία Retro."
-"features.casSharpening.title","Όξυνση FidelityFX CAS"
-"features.casSharpening.note","Προσαρμοστική όξυνση αντίθεσης που επαναφέρει τη λεπτομέρεια υφών σε εγγενή ανάλυση και με Render Scale κάτω από 100%. Παρακάμπτεται στο Retro."
+features.foliageBacklight.title,"Οπίσθιος φωτισμός φυλλώματος"
+features.foliageBacklight.note,"Αφήνει το ηλιακό φως να περνά απαλά μέσα από το γρασίδι και τα φύλλα όταν κοιτάτε προς τον ήλιο."
 apotheosis.preach.topicLabel,"Κήρυξε την Πίστη σου"
 apotheosis.preach.qPolite,"Καλέ πολίτη της {region}, θα ακούσεις μια ήσυχη ευλογία της θεότητάς μου;"
 apotheosis.preach.qNormal,"Έχεις ακούσει για τη νέα διαθήκη που απλώνεται στην {region};"
@@ -11481,101 +11465,132 @@ apotheosis.endgame.wpnTierLine,"Κειμήλιο του Κυρίαρχου (Pax 
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 ζημιά όπλου"
 apotheosis.endgame.wpnHitLine,"+25 πιθανότητα ευστοχίας"
 apotheosis.endgame.wpnUnbreakableLine,"Άθραυστο · Χωρίς βάρος · Δεσμευμένο"
-"hud.status.staggered","Ζαλισμένος"
-"hud.status.staggeredTip","Ζάλη: σύντομη διακοπή όπλων/ξορκιών και +15% εισερχόμενη ζημιά."
-"living.repTarget.regionLaw","Νόμος της περιοχής {region}"
-"living.repTarget.commoners","Κοινός λαός"
-"living.repTarget.merchants","Έμποροι"
-"living.repTarget.scholars","Λόγιοι"
-"living.repTarget.nobility","Ευγενείς"
-"living.repTarget.underworld","Υπόκοσμος"
-"living.repTarget.supernatural","Υπερφυσικές δυνάμεις"
-"living.repTarget.guildMembers","Μέλη συντεχνιών"
-"living.repTarget.magesGuild","Συντεχνία Μάγων"
-"living.repTarget.thievesGuild","Συντεχνία Κλεφτών"
-"living.repTarget.fightersGuild","Συντεχνία Πολεμιστών"
-"living.repTarget.darkBrotherhood","Σκοτεινή Αδελφότητα"
-"living.repTarget.temples","Ναοί"
-"living.repTarget.knightlyOrders","Ιπποτικά Τάγματα"
-"features.regionalRiskZones.title","Περιφερειακές ζώνες κινδύνου"
-"features.regionalRiskZones.note","Κλιμακώνει τη δύναμη των εχθρών και την πιθανότητα ελίτ ανά επίπεδο περιοχής."
-"features.regionalRiskZones.off","Ανενεργό (ομοιόμορφο)"
-"features.regionalRiskZones.standard","Κανονικό"
-"features.regionalRiskZones.harsh","Σκληρό"
-"regionRisk.tier.heartland","Καρδιά βασιλείων"
-"regionRisk.tier.frontier","Σύνορα"
-"regionRisk.tier.wilds","Άγρια εδάφη"
-"regionRisk.tier.perilous","Θανατηφόρο"
-"regionRisk.map.lineBase","Απειλή: {tier} (Επ. {roman})"
-"regionRisk.map.lineScaled","Απειλή: {tier} (Επ. {roman} · +{dmgPct}% ζημιά, +{hpPct}% ΖΩ)"
-"menu.settings.diffPreset.name","Προεπιλογή δυσκολίας"
-"menu.settings.diffPreset.note","Ρυθμίζει μαζί τη θνησιμότητα, τον περιφερειακό κίνδυνο, την κλιμάκωση ήρωα, τον τακτικό κλονισμό και τις ομάδες."
-"menu.settings.diffPreset.effect","Εφαρμόζεται αμέσως για νέους εχθρούς και συναντήσεις."
-"menu.settings.diffPreset.classic","Κλασικό DFU"
-"menu.settings.diffPreset.balanced","Ισορροπημένο DFF"
-"menu.settings.diffPreset.veteran","Βετεράνος"
-"menu.settings.diffPreset.hardcore","Σκληροπυρηνικό"
-"features.heroThreatScaling.title","Κλιμάκωση απειλής ήρωα"
-"features.heroThreatScaling.note","Κλιμακώνει τους εχθρούς από το επίπεδο 5 (Πρώιμη), το 10 (Κλασική) ή το απενεργοποιεί."
-"features.heroThreatScaling.off","Ανενεργό (Vanilla)"
-"features.heroThreatScaling.classic","Κλασική (Επ. 10+)"
-"features.heroThreatScaling.early","Πρώιμη (Επ. 5+)"
-"features.tacticalStagger.title","Τακτικός κλονισμός & σήματα"
-"features.tacticalStagger.note","Ενεργοποιεί τηλεγραφημένα χτυπήματα από το επ. 5, σκληρό κλονισμό παίκτη και ανατροπή."
-"features.tacticalStagger.classic","Κλασικό (Επ. 10+, ήπιο)"
-"features.tacticalStagger.tactical","Τακτικό (Επ. 5+, σκληρό)"
-"features.tacticalPacks.title","Τακτικές ομάδες εχθρών"
-"features.tacticalPacks.note","Συνθέτει στρατόπεδα και οχυρά με τανκ, τοξότες, μάγους και διοικητές."
-"features.tacticalPacks.effect","Ισχύει για νέες συναντήσεις και οχυρά."
 living.nemesis.optYield,"[Παράδοση] Εξαγορά συμβολαίου εξ ολοκλήρου ({gold} χρ.)"
 living.nemesis.yieldPaid,"{name} δέχεται τον χρυσό σου: ""Το χρέος σου ξεπληρώθηκε. Προσευχήσου να μη ξαναδιασταυρωθούν οι δρόμοι μας."""
 living.nemesis.yieldBroke,"{name} ειρωνεύεται το άδειο σου πουγκί: ""Δεν αντέχεις να πληρώσεις ούτε τη ζωή σου! Ψόφα, σκύλε!"""
-"features.combatFeel.title","Combat impact feel"
-"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
-"features.combatFeel.off","Off"
-"features.combatFeel.subtle","Subtle"
-"features.combatFeel.modern","Modern"
-"features.combatHitstop.title","Hitstop & micro slow-mo"
-"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
-"features.combatHitstop.off","Off"
-"features.combatHitstop.hitstop","Hitstop only"
-"features.combatHitstop.full","Full"
-features.activeBlock.title,Active block & parry
+features.activeBlock.title,"Active block & parry"
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,Modern mouse combat
+features.modernMouseCombat.title,"Modern mouse combat"
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,Guard broken!
-features.combatBloodLens.title,Directional camera blood
+combat.guardBroken,"Guard broken!"
+features.combatBloodLens.title,"Directional camera blood"
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,Off
-features.combatBloodLens.subtle,Subtle
-features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Ένδειξη κλασικών επιθέσεων εχθρών
+features.combatBloodLens.off,"Off"
+features.combatBloodLens.subtle,"Subtle"
+features.combatBloodLens.vermintide,"Vermintide"
+features.combatParryGlint.title,"Ένδειξη κλασικών επιθέσεων εχθρών"
 features.combatParryGlint.note,"Επισημαίνει τις συνηθισμένες προετοιμασίες χτυπήματος που στοχεύουν εσάς (ανενεργό, χρυσό περίγραμμα ή μικρή γκρι κουκκίδα πάνω από τον εχθρό). Οι ειδικές επιθέσεις του Enhanced AI διατηρούν τη δική τους επισήμανση."
-features.combatParryGlint.off,Ανενεργό
-features.combatParryGlint.outline,Περίγραμμα
-features.combatParryGlint.icon,Κουκκίδα από πάνω
-menu.settings.combatPreset.name,Combat feel preset
+features.combatParryGlint.off,"Ανενεργό"
+features.combatParryGlint.outline,"Περίγραμμα"
+features.combatParryGlint.icon,"Κουκκίδα από πάνω"
+menu.settings.combatPreset.name,"Combat feel preset"
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,Takes effect at once.
-menu.settings.combatPreset.classic,Classic DFU
-menu.settings.combatPreset.subtle,Subtle
-menu.settings.combatPreset.vermintide,Vermintide
-features.combatFeel.title,Impact recoil & camera shake
+menu.settings.combatPreset.effect,"Takes effect at once."
+menu.settings.combatPreset.classic,"Classic DFU"
+menu.settings.combatPreset.subtle,"Subtle"
+menu.settings.combatPreset.vermintide,"Vermintide"
+features.combatFeel.title,"Impact recoil & camera shake"
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,Melee sparks & crit flash
+features.combatSparks.title,"Melee sparks & crit flash"
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,Combat hitmarker
+features.combatHitmarker.title,"Combat hitmarker"
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,Impact audio layers
+features.combatAudio.title,"Impact audio layers"
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,Directional damage arcs
-features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
-features.combatBackstabWhoosh.title,Rear attack audio warning
-features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
-features.combatLowHpPulse.title,Low-HP crimson edge pulse
-features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
-features.combatKillstreak.title,Killstreak callouts
-features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
+features.combatDamageArcs.title,"Directional damage arcs"
+features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
+features.combatBackstabWhoosh.title,"Rear attack audio warning"
+features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
+features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
+features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
+features.combatKillstreak.title,"Killstreak callouts"
+features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+broker.coven.daedricReliquary,"Νταεδρικό λειψανοφυλάκιο"
+broker.coven.daedricReliquarySub,"12 Θράκες + 3 Αστρογυαλί -> Ανεύρετο νταεδρικό κειμήλιο ES"
+broker.coven.reliquaryPrice,"{e} Θράκες + {g} Γυαλί"
+broker.coven.gotReliquary,"Η σύναξη αποσφραγίζει ένα νταεδρικό λειψανοφυλάκιο: {name}."
+esrelic.cooldown,"Αυτό το κειμήλιο πρέπει να επαναφορτιστεί (απομένουν {t})."
+esrelic.orgnum.exhausted,"Το Σεντούκι του Βασιλιά Όργκνουμ έδωσε όλο τον υποσχεμένο χρυσό."
+esrelic.orgnum.used,"Το Σεντούκι του Βασιλιά Όργκνουμ παράγει {n} χρυσά νομίσματα."
+esrelic.bittercup.used,"Πίνεις από το Πικρό Κύπελλο. Το {hi} αυξάνεται κατά 20, ενώ το {lo} μειώνεται κατά 20."
+esrelic.phial.title,"Επίλεξε φίλτρο του Λευκού Φιαλιδίου"
+esrelic.phial.heal,"Φίλτρο Ίασης (Πλήρης υγεία)"
+esrelic.phial.magicka,"Φίλτρο Μαγείας (Πλήρες Magicka)"
+esrelic.phial.fury,"Φίλτρο Οργής (+25% ζημιά όπλου, 10λ)"
+esrelic.phial.ward,"Φίλτρο Προστασίας (+25% αντίσταση στη μαγεία, 10λ)"
+esrelic.phial.mode.heal,"Ίαση"
+esrelic.phial.mode.magicka,"Μαγεία"
+esrelic.phial.mode.fury,"Οργή"
+esrelic.phial.mode.ward,"Προστασία"
+esrelic.phial.used,"Πίνεις από το Λευκό Φιαλίδιο ({mode})."
+esrelic.ewer.used,"Η Κανάτα Αέναης Ροής σβήνει τη δίψα σου και δροσίζει τη ζέστη."
+esrelic.lamp.used,"Το Φανάρι του Σατακαλάαμ καθαρίζει παθήσεις και οξύνει τη μυστικιστική όραση."
+esrelic.lillandril.used,"Η Φιάλη του Λιλάντριλ σε περιβάλλει με ασπίδα που απορροφά ξόρκια."
+esrelic.repair.none,"Κανένα αντικείμενό σου δεν χρειάζεται επισκευή."
+esrelic.awl.title,"Επισκευή αντικειμένου με το Ευλογημένο Σουβλί του Ζένιθαρ"
+esrelic.awl.used,"Το Ευλογημένο Σουβλί του Ζένιθαρ επισκευάζει το {name}."
+esrelic.coffer.title,"Αποκατάσταση αντικειμένου στο 100% (καταναλώνεται)"
+esrelic.coffer.pickInBag,"Άνοιξε το απόθεμα για να επιλέξεις αντικείμενο για το Κιβώτιο Αποκατάστασης."
+esrelic.coffer.used,"Το Κιβώτιο Αποκατάστασης επισκευάζει πλήρως το {name} και εξαφανίζεται."
+esrelic.king-orgnums-coffer.name,"Σεντούκι του Βασιλιά Όργκνουμ"
+esrelic.bittercup.name,"Πικρό Κύπελλο"
+esrelic.white-phial.name,"Το Λευκό Φιαλίδιο"
+esrelic.everflow-ewer.name,"Κανάτα Αέναης Ροής"
+esrelic.lamp-of-satakalaam.name,"Φανάρι του Σατακαλάαμ"
+esrelic.flask-of-lillandril.name,"Φιάλη του Λιλάντριλ"
+esrelic.zenithars-blessed-awl.name,"Ευλογημένο Σουβλί του Ζένιθαρ"
+esrelic.coffer-of-restoration.name,"Κιβώτιο Αποκατάστασης"
+esrelic.goldbrand.name,"Χρυσόσημο"
+esrelic.dawnbreaker.name,"Αυγοθραύστης"
+esrelic.umbra.name,"Ούμπρα"
+esrelic.dragonsword-of-lainlyn.name,"Δρακόξιφος του Λέινλιν"
+esrelic.ice-blade-of-the-monarch.name,"Παγωμένη Λεπίδα του Μονάρχη"
+esrelic.bow-of-shadows.name,"Τόξο των Σκιών"
+esrelic.staff-of-hasedoki.name,"Ράβδος του Χαζεντόκι"
+esrelic.eleidons-ward.name,"Αιγίδα του Έλεϊντον"
+esrelic.dragonbone-cuirass.name,"Θώρακας από Δρακοκόκαλο"
+esrelic.saviors-hide.name,"Δορά του Σωτήρα"
+esrelic.boots-of-blinding-speed.name,"Μπότες Τυφλωτικής Ταχύτητας"
+esrelic.ring-of-phynaster.name,"Δαχτυλίδι του Φινάστερ"
+esrelic.king-orgnums-coffer.lore,"Αβαρές σεντούκι της Πιαντονέα που δίνει χρυσό κάθε μέρα (έως 25.000 χρ.)."
+esrelic.bittercup.lore,"Κύπελλο του Κλάβικους Βάιλ. Ανεβάζει το ανώτερο χαρακτηριστικό κατά 20 και ρίχνει το κατώτερο κατά 20."
+esrelic.white-phial.lore,"Αρχαίο χιονοσφυρήλατο φιαλίδιο που ξαναγεμίζει κάθε 24 ώρες με το επιλεγμένο φίλτρο."
+esrelic.everflow-ewer.lore,"Ανεξάντλητη κρυστάλλινη κανάτα που σβήνει κάθε δίψα και τη ζέστη της ερήμου."
+esrelic.lamp-of-satakalaam.lore,"Ιερό φανάρι των Ρέντγκαρντ που καθαρίζει παθήσεις και οξύνει τον μυστικισμό."
+esrelic.flask-of-lillandril.lore,"Ξωτική φιάλη που πίνει εχθρικά ξόρκια από τον αέρα."
+esrelic.zenithars-blessed-awl.lore,"Χρυσό εργαλείο τεχνίτη που επισκευάζει ακόμα και μαγεμένα κειμήλια και ευνοεί το εμπόριο."
+esrelic.coffer-of-restoration.lore,"Λειψανοθήκη του Μπάτλσπαϊρ που επαναφέρει ένα φθαρμένο αντικείμενο στην αρχική κατάσταση."
+esrelic.goldbrand.lore,"Χρυσή κατάνα σφυρηλατημένη από δράκους, αγαπημένη της Μποέθια."
+esrelic.dawnbreaker.lore,"Ακτινοβόλα λεπίδα της Μεριντία, μάστιγα των απέθαντων."
+esrelic.umbra.lore,"Έλλογο εβένινο ξίφος που διψά για ψυχές και μάχη."
+esrelic.dragonsword-of-lainlyn.lore,"Κληρονομικό ξίφος του βαρόνου Λέινλιν του Χάμερφελ, που ανασαίνει δρακοφωτιά."
+esrelic.ice-blade-of-the-monarch.lore,"Παγερό δίχειρο ξίφος με την παγωμένη οργή του αρχιμάγου Άλμιον Σέλμο."
+esrelic.bow-of-shadows.lore,"Ευλογημένο από τη Νοκτούρναλ για αόρατη ενέδρα και ταχύτητα."
+esrelic.staff-of-hasedoki.lore,"Φέρει την ψυχή ενός περιπλανώμενου μάγου που αναζητά άξιο αντίπαλο."
+esrelic.eleidons-ward.lore,"Ιερή ασπίδα του Χάι Ροκ του Αγίου Έλεϊντον, που γιατρεύει πληγές στη μάχη."
+esrelic.dragonbone-cuirass.lore,"Σφυρηλατημένη από τον Ζούριν Άρκτους από δρακοκόκαλο· παρέχει πλήρη ανοσία στη φωτιά."
+esrelic.saviors-hide.lore,"Υφασμένη από τη δορά του θηράματος του Χίρσιν, αποκρούοντας μαγεία και δηλητήριο."
+esrelic.boots-of-blinding-speed.lore,"Δίνει τυφλωτική ταχύτητα· μόνο 100% Αντίσταση στη μαγεία διώχνει την τύφλωση μάχης."
+esrelic.ring-of-phynaster.lore,"Δαχτυλίδι του ξωτικού ήρωα-θεού που προστατεύει από μαγεία, δηλητήριο και κεραυνό."
+esrelic.king-orgnums-coffer.power,"Χρήση (24ω): Παράγει 100–400 χρυσά νομίσματα."
+esrelic.bittercup.power,"Χρήση (1x): +20 ανώτερο στατιστικό, -20 κατώτερο."
+esrelic.white-phial.power,"Χρήση (24ω): Πλήρης Ίαση, Πλήρες Magicka, +25% Ζημιά ή +25% Αντίσταση μαγείας."
+esrelic.everflow-ewer.power,"Χρήση: Μηδενίζει δίψα & θερμοπληξία, αναπληρώνει 20 Αντοχή."
+esrelic.lamp-of-satakalaam.power,"Χρήση (6ω): Θεραπεύει δηλητήριο & ασθένεια, +15 Μυστικισμός για 3ω."
+esrelic.flask-of-lillandril.power,"Σάκος: +10% Απορρόφηση. Χρήση (12ω): +40% Απορρόφηση & +30% Αντίσταση μαγείας (20λ)."
+esrelic.zenithars-blessed-awl.power,"Σάκος: +10 Εμπόριο. Χρήση (24ω): Επισκευάζει κάθε αντικείμενο (και τεχνουργήματα) κατά 50%."
+esrelic.coffer-of-restoration.power,"Χρήση (1x): Επισκευάζει πλήρως επιλεγμένο αντικείμενο στο 100%."
+esrelic.goldbrand.power,"Χτυπήματα: Φωτιά Μάγου + 15% μπόνους ζημιά όπλου."
+esrelic.dawnbreaker.power,"Ισχυρό κατά Απέθαντων, Φωτιά Μάγου· φόνος απέθαντων δίνει 12 HP & 15 Αντοχή."
+esrelic.umbra.power,"+15% Ζημιά, Βαμπιρικό Άγγιγμα· φόνοι σώμα με σώμα παγιδεύουν ψυχές & γιατρεύουν 15 HP."
+esrelic.dragonsword-of-lainlyn.power,"Χτυπήματα: Φωτιά Μάγου & Αφαίμαξη ενέργειας. Χρήση: Πύρινη σφαίρα."
+esrelic.ice-blade-of-the-monarch.power,"Χτυπήματα: Παγωμένη βολή. Στο χέρι: +35% Αντίσταση πάγου."
+esrelic.bow-of-shadows.power,"Χρήση: Αορατότητα. Στο χέρι: Πόδια του Νοτόργκο. +25% ζημιά ενέδρας."
+esrelic.staff-of-hasedoki.power,"Στο χέρι: +35% Αντίσταση μαγείας & Αντίσταση ξορκιών. Χρήση: Ασπίδα."
+esrelic.eleidons-ward.power,"Στο χέρι: +3 Πανοπλία παντού & Ενίσχυση πανοπλίας. Χρήση: Ίαση."
+esrelic.dragonbone-cuirass.power,"Φορεμένη: +100% Αντίσταση φωτιάς & Ενίσχυση πανοπλίας."
+esrelic.saviors-hide.power,"Φορεμένη: +40% Αντίσταση μαγείας, +50% Αντίσταση δηλητηρίου, +15 Θερμότητα."
+esrelic.boots-of-blinding-speed.power,"Φορεμένες: +60 Ταχύτητα (άνω ορίου), -20% χτύπημα όπλου χωρίς 100% Αντίσταση μαγείας."
+esrelic.ring-of-phynaster.power,"Φορεμένο: +25% Αντίσταση μαγείας, +25% Αντίσταση δηλητηρίου, +25% Αντίσταση κεραυνού."

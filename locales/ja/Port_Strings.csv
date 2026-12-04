@@ -11238,90 +11238,74 @@ miniLoc.smuggler_reef.name,"密輸業者の暗礁"
 miniLoc.sunken_atoll_shrine.name,"水没した環礁"
 miniLoc.abandoned_watch_fort.name,"崩れかけた国境砦"
 miniLoc.flooded_catacomb.name,"湿った納骨堂"
-living.holdup.titleHighway,街道の頭目
-living.holdup.titleAlley,夜盗団の首領
-living.holdup.header,=== 待ち伏せ: {name}（{title}・盗賊{count}人） ===
-living.holdup.greetRoadDay,「命が惜しけりゃ金も装備も全部置いて裸になりな！さもなくば石畳を血で染めるぞ！」
-living.holdup.greetRoadNight,「闇は俺たちの味方だ、旅人よ。金も身に着けた装備も今すぐすべて捨てろ！」
-living.holdup.greetTownNight,「夜間外出禁止の後にまずい路地に入ったな。金と身ぐるみ置いていけ、さもなくば静かに始末するぞ！」
-living.holdup.greetWildNight,「見張り塔から遠く離れた荒野だ！鎧を脱いで財布を土に放り投げろ！」
-living.holdup.optSurrender,すべて差し出して降伏する（全所持金と装備品を失う／クエスト品は残る）
-living.holdup.optFight,武器を抜いて盗賊団と戦う！
-living.holdup.optStreetwise,裏社会の流儀で交渉する（Streetwise + Personality + Luck）
-living.holdup.optIntimidate,威圧して引き下がらせる（Strength + 武器/Streetwise + レベル）
-living.holdup.optBribe,一部の金で買収する（{gold}G・Mercantile + Personality）
-living.holdup.optDuel,頭目に1対1の決闘を挑む（Etiquette / Long Blade + Personality）
-living.holdup.optMagic,魔力の閃光を放つ（{cost} マジカ・Destruction / Illusion）
-living.holdup.optEscape,闇へ駆け抜けて逃走する（Stealth / Running + Agility）
-living.holdup.resStripped,身ぐるみ剥がされ、奴らは闇夜へ消えた（-{gold}G、装備-{items}個）。
-living.holdup.resPauper,奪うものがないと知ると、奴らはあなたを殴り倒して去った（-{hp} HP、-{fatigue} 疲労）。
-living.holdup.resFight,盗賊たちが刃を抜き、包囲を狭める！
-living.holdup.resStreetTriumph,裏社会での名声を認め、頭目は引き下がり分け前をくれた（+{gold}G、+薬、+2 裏社会評判）！
-living.holdup.resStreetSuccess,話が通じたようだ。頭目は頷き、手下を引き揚げさせた。
-living.holdup.resStreetPartialGold,酒代程度のみかじめ料で通してくれた（-{gold}G）。
-living.holdup.resStreetPartialSlap,懐が空だと分かると、小突かれて解放された（-{fatigue} 疲労）。
-living.holdup.resStreetFail,頭目はあなたのはったりを鼻で笑い、一斉に襲いかかってきた！
-living.holdup.resStreetCrit,挑発が盗賊たちを激怒させた！態勢を整える前に襲われる（-{fatigue} 疲労）。
-living.holdup.resIntimTriumph,あなたの迫力に怯えた盗賊たちは、奪った財布を落として逃げ出した（+{gold}G、+2 評判）！
-living.holdup.resIntimSuccess,頭目はあなたを見定め、舌打ちして撤退を命じた。
-living.holdup.resIntimPartial,{fled}人の臆病者が闇へ逃げ出した！残ったのは頭目と精鋭だけだ。
-living.holdup.resIntimFail,奴らは嘲笑いながら武器を抜いた！
-living.holdup.resIntimCrit,はったりを見抜かれ、先手を取られた（-{fatigue} 疲労）！
-living.holdup.resBribeTriumph,通行料を半額に値切り（-{gold}G）、盗賊団の通行印を得た（{hours}時間 街道情報）！
-living.holdup.resBribeSuccess,奴らは金貨を懐にしまい（-{gold}G）、闇へと消えた。
-living.holdup.resBribePartial,より多くの金を絞り取られたが（-{gold}G）、装備には手を出さなかった。
-living.holdup.resBribeFail,「手間賃にもならねえな！」盗賊たちが襲いかかる！
-living.holdup.resDuelTriumph,手下たちが1対1の決闘のため下がった――慢心した頭目に隙が生まれた！
-living.holdup.resDuelSuccess,頭目が挑戦を受け入れ、手下に手出しを禁じた！1対1の決闘だ！
-living.holdup.resDuelPartial,大半が引き下がり、頭目と{count}人の護衛だけが残った！
-living.holdup.resDuelFail,「名誉だと？俺たちは人斬りだ！」全員で襲いかかってきた！
-living.holdup.resDuelCrit,決闘の申し出を嘲笑い、一斉に飛びかかってきた（-{fatigue} 疲労）！
-living.holdup.resMagicTriumph,魔力の閃光が迷信深い盗賊たちをパニックに陥れ、戦利品を残して逃げた（+{gold}G）！
-living.holdup.resMagicSuccess,妖しい光に目を眩まされ、盗賊団は総崩れで逃げ出した！
-living.holdup.resMagicPartial,呪文で{fled}人が逃げ出し、残りの敵にも火傷を負わせた！
-living.holdup.resMagicFail,呪文は数人を焼いたが、盗賊団は煙を突いて突撃してきた！
-living.holdup.resMagicCrit,呪文が失敗した！盗賊たちが襲いかかる（-{fatigue} 疲労）。
-living.holdup.resEscapeTriumph,闇に紛れて姿を消し、すれ違いざまに重い財布を掠め取った（+{gold}G）！
-living.holdup.resEscapeSuccess,包囲網の隙間をすり抜けて闇へ消えた（-{fatigue} 疲労）。
-living.holdup.resEscapePartial,茂みを抜けて脱出したが、かすり傷を負った（-{hp} HP、-{fatigue} 疲労）。
-living.holdup.resEscapeFail,退路を断たれた！戦うしかない（-{fatigue} 疲労）。
-living.holdup.cleared,{name}と盗賊団を撃破した！（+2 地域評判）
-living.holdup.kinGreet,「刃を収めろ！身内だ――仲間から奪うわけにはいかねえ。安らかに通れ、友よ。」
-living.holdup.kingpinGreet,「影にかけて――あんただったのか！待ち伏せを許してくれ、親分。この分け前（{gold}G）を献上品として受け取り、どうかご無事で！」
-living.holdup.kinOptPeace,頷いて平和に別れる
-living.holdup.kingpinOptPeace,献上品（{gold}G）を受け取って平和に別れる
-living.holdup.kinOptAttack,仲間を裏切って襲いかかる！（-20 裏社会・盗賊ギルド評判）
-living.holdup.kinResPeace,盗賊たちは敬礼して剣を収め、闇へと溶けていった。
-living.holdup.kingpinResTribute,頭目は重い献上金の財布（+{gold}G）を差し出し、敬意を払って手下を引いた。
-living.holdup.kinResBetray,「裏切り者め！身内に刃を向ける気か！？」激怒した盗賊団が襲いかかる！（-20 裏社会・盗賊ギルド評判）
-features.coloredAo.title,カラーアンビエントオクルージョン
-features.coloredAo.note,マルチバウンスのカラーAO：隅や溝が灰色にならず色味を保ち、日光下や発光面の過度な暗さを和らげます。
-features.characterShading.title,キャラクター照明強化
-features.characterShading.note,3Dキャラクターと一人称武器に空・地面のトライライト環境光、控えめなリムライト、防具の光沢を追加します。
-features.atmosphericFog.title,大気フォグ
-features.atmosphericFog.note,遠景の霞に暖かい太陽の散乱光を加え、低い谷や水辺に穏やかな霧を漂わせます。
-features.atmosphericFog.full,フル
-features.atmosphericFog.sun,太陽散乱光のみ
-features.waterCaustics.title,水のコースティクス
-features.waterCaustics.note,浅瀬の川底や池、水中の地形に揺らめく太陽光の模様を投影します。
-features.foliageBacklight.title,草木の透過光
-features.foliageBacklight.note,太陽の方向を見たとき、草や木の葉に太陽光が柔らかく透けて光ります。
-"features.playerLightShadows.title","プレイヤー光源の影"
-"features.playerLightShadows.note","松明・ランタン・光魔法による動的な影。中 (256) は柔らかく軽量、高 (512) はより鮮明です。"
-"features.playerLightShadows.medium","中 (256)"
-"features.playerLightShadows.high","高 (512)"
-"features.surfaceDetail.title","サーフェス微細ディテール"
-"features.surfaceDetail.note","近距離プロシージャル微細バンプ、粗さ・陰影、乾燥時の太陽光フレネル、雪のきらめき。"
-"features.filmicGrading.title","AgX フィルミックグレーディング"
-"features.filmicGrading.note","炎や魔法の自然な階調を生み出すAgXトーンマッピングと控えめなスプリットトーニング。"
-"features.dualKawaseBloom.title","Dual-Kawase ブルーム"
-"features.dualKawaseBloom.note","松明・窓・魔法の周囲に締まった芯と柔らかな光輪を作るマルチスケールブルーム。"
-"features.sunContactShadows.title","太陽光コンタクトシャドウ"
-"features.sunContactShadows.note","日向の足元や階段、縁飾り、小物の接地面にシャープな近距離スクリーンスペース接地影を追加します。"
-"features.fxaa.title","FXAA エッジスムージング"
-"features.fxaa.note","拡張レンダリングの輪郭や細いエッジのジャギーを滑らかにします。レトロモードでは自動的に無効化されます。"
-"features.casSharpening.title","FidelityFX CAS シャープ化"
-"features.casSharpening.note","ネイティブ解像度および Render Scale 100% 未満時にテクスチャの精細さを取り戻すコントラスト適応型シャープ化。レトロモードでは無効。"
+living.holdup.titleHighway,"街道の頭目"
+living.holdup.titleAlley,"夜盗団の首領"
+living.holdup.header,"=== 待ち伏せ: {name}（{title}・盗賊{count}人） ==="
+living.holdup.greetRoadDay,"「命が惜しけりゃ金も装備も全部置いて裸になりな！さもなくば石畳を血で染めるぞ！」"
+living.holdup.greetRoadNight,"「闇は俺たちの味方だ、旅人よ。金も身に着けた装備も今すぐすべて捨てろ！」"
+living.holdup.greetTownNight,"「夜間外出禁止の後にまずい路地に入ったな。金と身ぐるみ置いていけ、さもなくば静かに始末するぞ！」"
+living.holdup.greetWildNight,"「見張り塔から遠く離れた荒野だ！鎧を脱いで財布を土に放り投げろ！」"
+living.holdup.optSurrender,"すべて差し出して降伏する（全所持金と装備品を失う／クエスト品は残る）"
+living.holdup.optFight,"武器を抜いて盗賊団と戦う！"
+living.holdup.optStreetwise,"裏社会の流儀で交渉する（Streetwise + Personality + Luck）"
+living.holdup.optIntimidate,"威圧して引き下がらせる（Strength + 武器/Streetwise + レベル）"
+living.holdup.optBribe,"一部の金で買収する（{gold}G・Mercantile + Personality）"
+living.holdup.optDuel,"頭目に1対1の決闘を挑む（Etiquette / Long Blade + Personality）"
+living.holdup.optMagic,"魔力の閃光を放つ（{cost} マジカ・Destruction / Illusion）"
+living.holdup.optEscape,"闇へ駆け抜けて逃走する（Stealth / Running + Agility）"
+living.holdup.resStripped,"身ぐるみ剥がされ、奴らは闇夜へ消えた（-{gold}G、装備-{items}個）。"
+living.holdup.resPauper,"奪うものがないと知ると、奴らはあなたを殴り倒して去った（-{hp} HP、-{fatigue} 疲労）。"
+living.holdup.resFight,"盗賊たちが刃を抜き、包囲を狭める！"
+living.holdup.resStreetTriumph,"裏社会での名声を認め、頭目は引き下がり分け前をくれた（+{gold}G、+薬、+2 裏社会評判）！"
+living.holdup.resStreetSuccess,"話が通じたようだ。頭目は頷き、手下を引き揚げさせた。"
+living.holdup.resStreetPartialGold,"酒代程度のみかじめ料で通してくれた（-{gold}G）。"
+living.holdup.resStreetPartialSlap,"懐が空だと分かると、小突かれて解放された（-{fatigue} 疲労）。"
+living.holdup.resStreetFail,"頭目はあなたのはったりを鼻で笑い、一斉に襲いかかってきた！"
+living.holdup.resStreetCrit,"挑発が盗賊たちを激怒させた！態勢を整える前に襲われる（-{fatigue} 疲労）。"
+living.holdup.resIntimTriumph,"あなたの迫力に怯えた盗賊たちは、奪った財布を落として逃げ出した（+{gold}G、+2 評判）！"
+living.holdup.resIntimSuccess,"頭目はあなたを見定め、舌打ちして撤退を命じた。"
+living.holdup.resIntimPartial,"{fled}人の臆病者が闇へ逃げ出した！残ったのは頭目と精鋭だけだ。"
+living.holdup.resIntimFail,"奴らは嘲笑いながら武器を抜いた！"
+living.holdup.resIntimCrit,"はったりを見抜かれ、先手を取られた（-{fatigue} 疲労）！"
+living.holdup.resBribeTriumph,"通行料を半額に値切り（-{gold}G）、盗賊団の通行印を得た（{hours}時間 街道情報）！"
+living.holdup.resBribeSuccess,"奴らは金貨を懐にしまい（-{gold}G）、闇へと消えた。"
+living.holdup.resBribePartial,"より多くの金を絞り取られたが（-{gold}G）、装備には手を出さなかった。"
+living.holdup.resBribeFail,"「手間賃にもならねえな！」盗賊たちが襲いかかる！"
+living.holdup.resDuelTriumph,"手下たちが1対1の決闘のため下がった――慢心した頭目に隙が生まれた！"
+living.holdup.resDuelSuccess,"頭目が挑戦を受け入れ、手下に手出しを禁じた！1対1の決闘だ！"
+living.holdup.resDuelPartial,"大半が引き下がり、頭目と{count}人の護衛だけが残った！"
+living.holdup.resDuelFail,"「名誉だと？俺たちは人斬りだ！」全員で襲いかかってきた！"
+living.holdup.resDuelCrit,"決闘の申し出を嘲笑い、一斉に飛びかかってきた（-{fatigue} 疲労）！"
+living.holdup.resMagicTriumph,"魔力の閃光が迷信深い盗賊たちをパニックに陥れ、戦利品を残して逃げた（+{gold}G）！"
+living.holdup.resMagicSuccess,"妖しい光に目を眩まされ、盗賊団は総崩れで逃げ出した！"
+living.holdup.resMagicPartial,"呪文で{fled}人が逃げ出し、残りの敵にも火傷を負わせた！"
+living.holdup.resMagicFail,"呪文は数人を焼いたが、盗賊団は煙を突いて突撃してきた！"
+living.holdup.resMagicCrit,"呪文が失敗した！盗賊たちが襲いかかる（-{fatigue} 疲労）。"
+living.holdup.resEscapeTriumph,"闇に紛れて姿を消し、すれ違いざまに重い財布を掠め取った（+{gold}G）！"
+living.holdup.resEscapeSuccess,"包囲網の隙間をすり抜けて闇へ消えた（-{fatigue} 疲労）。"
+living.holdup.resEscapePartial,"茂みを抜けて脱出したが、かすり傷を負った（-{hp} HP、-{fatigue} 疲労）。"
+living.holdup.resEscapeFail,"退路を断たれた！戦うしかない（-{fatigue} 疲労）。"
+living.holdup.cleared,"{name}と盗賊団を撃破した！（+2 地域評判）"
+living.holdup.kinGreet,"「刃を収めろ！身内だ――仲間から奪うわけにはいかねえ。安らかに通れ、友よ。」"
+living.holdup.kingpinGreet,"「影にかけて――あんただったのか！待ち伏せを許してくれ、親分。この分け前（{gold}G）を献上品として受け取り、どうかご無事で！」"
+living.holdup.kinOptPeace,"頷いて平和に別れる"
+living.holdup.kingpinOptPeace,"献上品（{gold}G）を受け取って平和に別れる"
+living.holdup.kinOptAttack,"仲間を裏切って襲いかかる！（-20 裏社会・盗賊ギルド評判）"
+living.holdup.kinResPeace,"盗賊たちは敬礼して剣を収め、闇へと溶けていった。"
+living.holdup.kingpinResTribute,"頭目は重い献上金の財布（+{gold}G）を差し出し、敬意を払って手下を引いた。"
+living.holdup.kinResBetray,"「裏切り者め！身内に刃を向ける気か！？」激怒した盗賊団が襲いかかる！（-20 裏社会・盗賊ギルド評判）"
+features.coloredAo.title,"カラーアンビエントオクルージョン"
+features.coloredAo.note,"マルチバウンスのカラーAO：隅や溝が灰色にならず色味を保ち、日光下や発光面の過度な暗さを和らげます。"
+features.characterShading.title,"キャラクター照明強化"
+features.characterShading.note,"3Dキャラクターと一人称武器に空・地面のトライライト環境光、控えめなリムライト、防具の光沢を追加します。"
+features.atmosphericFog.title,"大気フォグ"
+features.atmosphericFog.note,"遠景の霞に暖かい太陽の散乱光を加え、低い谷や水辺に穏やかな霧を漂わせます。"
+features.atmosphericFog.full,"フル"
+features.atmosphericFog.sun,"太陽散乱光のみ"
+features.waterCaustics.title,"水のコースティクス"
+features.waterCaustics.note,"浅瀬の川底や池、水中の地形に揺らめく太陽光の模様を投影します。"
+features.foliageBacklight.title,"草木の透過光"
+features.foliageBacklight.note,"太陽の方向を見たとき、草や木の葉に太陽光が柔らかく透けて光ります。"
 apotheosis.preach.topicLabel,"信仰を説く"
 apotheosis.preach.qPolite,"{region}の良き民よ、我が神性の静かなる祝福に耳を傾けますか？"
 apotheosis.preach.qNormal,"{region}に広まる新たな聖約の言葉を聞いたことはありますか？"
@@ -11481,101 +11465,132 @@ apotheosis.endgame.wpnTierLine,"覇者の聖遺物 (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"武器ダメージ ×1.75 + 25"
 apotheosis.endgame.wpnHitLine,"命中率 +25"
 apotheosis.endgame.wpnUnbreakableLine,"不壊・重量0・帰属"
-"hud.status.staggered","よろめき"
-"hud.status.staggeredTip","よろめき：武器・呪文が一瞬中断され、受けるダメージが+15%増加。"
-"living.repTarget.regionLaw","{region}の法"
-"living.repTarget.commoners","庶民"
-"living.repTarget.merchants","商人"
-"living.repTarget.scholars","学者"
-"living.repTarget.nobility","貴族"
-"living.repTarget.underworld","裏社会"
-"living.repTarget.supernatural","超常の存在"
-"living.repTarget.guildMembers","ギルド員"
-"living.repTarget.magesGuild","魔術師ギルド"
-"living.repTarget.thievesGuild","盗賊ギルド"
-"living.repTarget.fightersGuild","戦士ギルド"
-"living.repTarget.darkBrotherhood","闇の一党"
-"living.repTarget.temples","寺院"
-"living.repTarget.knightlyOrders","騎士団"
-"features.regionalRiskZones.title","地域別危険度ゾーン"
-"features.regionalRiskZones.note","地域の危険度に応じて敵の強さとエリート出現率をスケーリングします。"
-"features.regionalRiskZones.off","オフ（均一）"
-"features.regionalRiskZones.standard","標準"
-"features.regionalRiskZones.harsh","過酷"
-"regionRisk.tier.heartland","中心地"
-"regionRisk.tier.frontier","辺境"
-"regionRisk.tier.wilds","荒野"
-"regionRisk.tier.perilous","極危険"
-"regionRisk.map.lineBase","脅威: {tier} (段階 {roman})"
-"regionRisk.map.lineScaled","脅威: {tier} (段階 {roman} · 攻撃+{dmgPct}%, HP+{hpPct}%)"
-"menu.settings.diffPreset.name","難易度プリセット"
-"menu.settings.diffPreset.note","戦闘致死率・地域危険度・英雄スケーリング・戦術よろめき・部隊編成・敵特性を一括設定します。"
-"menu.settings.diffPreset.effect","新しく出現する敵と遭遇に即時適用されます。"
-"menu.settings.diffPreset.classic","クラシック DFU"
-"menu.settings.diffPreset.balanced","バランス DFF"
-"menu.settings.diffPreset.veteran","ベテラン"
-"menu.settings.diffPreset.hardcore","ハードコア"
-"features.heroThreatScaling.title","英雄脅威スケーリング"
-"features.heroThreatScaling.note","高レベル英雄に対する敵強化をLv5（早期）、Lv10（クラシック）、または無効に設定します。"
-"features.heroThreatScaling.off","オフ（バニラ）"
-"features.heroThreatScaling.classic","クラシック（Lv.10+）"
-"features.heroThreatScaling.early","早期（Lv.5+）"
-"features.tacticalStagger.title","戦術よろめき＆予兆"
-"features.tacticalStagger.note","Lv5以上の予兆攻撃、プレイヤーの硬直中断、鉄撃ダウンを有効にします。"
-"features.tacticalStagger.classic","クラシック（Lv.10+・弱）"
-"features.tacticalStagger.tactical","戦術（Lv.5+・強）"
-"features.tacticalPacks.title","戦術的な敵部隊"
-"features.tacticalPacks.note","野営地や砦をタンク・弓兵・術師・指揮官の混成で編成します。"
-"features.tacticalPacks.effect","新しい遭遇と砦に適用されます。"
 living.nemesis.optYield,"[降伏] 契約金を全額支払って買い取る ({gold}G)"
 living.nemesis.yieldPaid,"{name}は金貨を受け取った：「借りは返してもらった。二度と鉢合わせしないよう祈るがいい。」"
 living.nemesis.yieldBroke,"{name}は空の財布を嘲笑った：「自分の命すら買えないのか！死ね、犬め！」"
-"features.combatFeel.title","戦闘ヒット感"
-"features.combatFeel.note","方向付きカメラ・武器スプリング、ヒット揺れ、鋼鉄・クリティカル火花、Vermintide風ヒットマーカー、打撃音レイヤー、画面端の敵の血飛沫を追加します。"
-"features.combatFeel.off","オフ"
-"features.combatFeel.subtle","控えめ"
-"features.combatFeel.modern","モダン"
-"features.combatHitstop.title","ヒットストップ＆微スロー"
-"features.combatHitstop.note","強打・クリティカル・なぎ払い・撃破時の短いヒットストップ、最後または精鋭撃破やバックスタブ時の稀なスロー、方向別被弾アーク、背後攻撃の警告音を有効にします。"
-"features.combatHitstop.off","オフ"
-"features.combatHitstop.hitstop","ヒットストップのみ"
-"features.combatHitstop.full","フル"
-features.activeBlock.title,Active block & parry
+features.activeBlock.title,"Active block & parry"
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,Modern mouse combat
+features.modernMouseCombat.title,"Modern mouse combat"
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,Guard broken!
-features.combatBloodLens.title,Directional camera blood
+combat.guardBroken,"Guard broken!"
+features.combatBloodLens.title,"Directional camera blood"
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,Off
-features.combatBloodLens.subtle,Subtle
-features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,通常敵攻撃の予兆インジケーター
-features.combatParryGlint.note,プレイヤーを狙う通常の近接予備動作を表示します（オフ／金色の輪郭／頭上の小さな灰色の点）。Enhanced AIの特殊攻撃は従来どおり表示されます。
-features.combatParryGlint.off,オフ
-features.combatParryGlint.outline,輪郭
-features.combatParryGlint.icon,頭上の点
-menu.settings.combatPreset.name,Combat feel preset
+features.combatBloodLens.off,"Off"
+features.combatBloodLens.subtle,"Subtle"
+features.combatBloodLens.vermintide,"Vermintide"
+features.combatParryGlint.title,"通常敵攻撃の予兆インジケーター"
+features.combatParryGlint.note,"プレイヤーを狙う通常の近接予備動作を表示します（オフ／金色の輪郭／頭上の小さな灰色の点）。Enhanced AIの特殊攻撃は従来どおり表示されます。"
+features.combatParryGlint.off,"オフ"
+features.combatParryGlint.outline,"輪郭"
+features.combatParryGlint.icon,"頭上の点"
+menu.settings.combatPreset.name,"Combat feel preset"
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,Takes effect at once.
-menu.settings.combatPreset.classic,Classic DFU
-menu.settings.combatPreset.subtle,Subtle
-menu.settings.combatPreset.vermintide,Vermintide
-features.combatFeel.title,Impact recoil & camera shake
+menu.settings.combatPreset.effect,"Takes effect at once."
+menu.settings.combatPreset.classic,"Classic DFU"
+menu.settings.combatPreset.subtle,"Subtle"
+menu.settings.combatPreset.vermintide,"Vermintide"
+features.combatFeel.title,"Impact recoil & camera shake"
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,Melee sparks & crit flash
+features.combatSparks.title,"Melee sparks & crit flash"
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,Combat hitmarker
+features.combatHitmarker.title,"Combat hitmarker"
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,Impact audio layers
+features.combatAudio.title,"Impact audio layers"
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,Directional damage arcs
-features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
-features.combatBackstabWhoosh.title,Rear attack audio warning
-features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
-features.combatLowHpPulse.title,Low-HP crimson edge pulse
-features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
-features.combatKillstreak.title,Killstreak callouts
-features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
+features.combatDamageArcs.title,"Directional damage arcs"
+features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
+features.combatBackstabWhoosh.title,"Rear attack audio warning"
+features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
+features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
+features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
+features.combatKillstreak.title,"Killstreak callouts"
+features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+broker.coven.daedricReliquary,"デイドラの聖遺物箱"
+broker.coven.daedricReliquarySub,"残り火12 + 星屑ガラス3 -> 未発見のデイドラES遺物"
+broker.coven.reliquaryPrice,"残り火{e} + ガラス{g}"
+broker.coven.gotReliquary,"魔女団がデイドラの聖遺物箱を解封した：{name}。"
+esrelic.cooldown,"この遺物は再充填が必要です（残り{t}）。"
+esrelic.orgnum.exhausted,"オルグナム王の小箱は約束の黄金をすべて生み出しました。"
+esrelic.orgnum.used,"オルグナム王の小箱が{n}ゴールドを生み出した。"
+esrelic.bittercup.used,"苦杯を飲み干した。{hi}が20上昇し、{lo}が20低下した。"
+esrelic.phial.title,"白い小瓶の霊薬を選択"
+esrelic.phial.heal,"治癒の霊薬（体力全回復）"
+esrelic.phial.magicka,"魔術の霊薬（マジカ全回復）"
+esrelic.phial.fury,"激怒の霊薬（武器ダメージ+25%、10分）"
+esrelic.phial.ward,"加護の霊薬（魔法耐性+25%、10分）"
+esrelic.phial.mode.heal,"治癒"
+esrelic.phial.mode.magicka,"魔術"
+esrelic.phial.mode.fury,"激怒"
+esrelic.phial.mode.ward,"加護"
+esrelic.phial.used,"白い小瓶を飲んだ（{mode}）。"
+esrelic.ewer.used,"永流の水差しが渇きを癒やし、暑気を鎮めた。"
+esrelic.lamp.used,"サタカラームのランプが病苦を祓い、神秘の視界を研ぎ澄ます。"
+esrelic.lillandril.used,"リランドリルのフラスコが呪文を吸収する障壁で身を包む。"
+esrelic.repair.none,"修理が必要なアイテムはありません。"
+esrelic.awl.title,"ゼニタールの祝福された錐で修理"
+esrelic.awl.used,"ゼニタールの祝福された錐が{name}を修復した。"
+esrelic.coffer.title,"アイテムを100%修復（小箱を消費）"
+esrelic.coffer.pickInBag,"回復の小箱を使うアイテムを所持品から選んでください。"
+esrelic.coffer.used,"回復の小箱が{name}を完全に修復し、消え去った。"
+esrelic.king-orgnums-coffer.name,"オルグナム王の小箱"
+esrelic.bittercup.name,"苦杯"
+esrelic.white-phial.name,"白い小瓶"
+esrelic.everflow-ewer.name,"永流の水差し"
+esrelic.lamp-of-satakalaam.name,"サタカラームのランプ"
+esrelic.flask-of-lillandril.name,"リランドリルのフラスコ"
+esrelic.zenithars-blessed-awl.name,"ゼニタールの祝福された錐"
+esrelic.coffer-of-restoration.name,"回復の小箱"
+esrelic.goldbrand.name,"ゴールドブランド"
+esrelic.dawnbreaker.name,"ドーンブレイカー"
+esrelic.umbra.name,"ウンブラ"
+esrelic.dragonsword-of-lainlyn.name,"レインリンの竜剣"
+esrelic.ice-blade-of-the-monarch.name,"モナークの氷刃"
+esrelic.bow-of-shadows.name,"影の弓"
+esrelic.staff-of-hasedoki.name,"ハセドキの杖"
+esrelic.eleidons-ward.name,"エレイドンの盾"
+esrelic.dragonbone-cuirass.name,"ドラゴンボーンの胸当て"
+esrelic.saviors-hide.name,"救世主の皮鎧"
+esrelic.boots-of-blinding-speed.name,"盲目の韋駄天のブーツ"
+esrelic.ring-of-phynaster.name,"フィナスターの指輪"
+esrelic.king-orgnums-coffer.lore,"ピャンドネアの無重力の小箱。毎日黄金を生み出す（最大25,000G）。"
+esrelic.bittercup.lore,"クラヴィカス・ヴァイルの杯。最高能力を20上げ、最低能力を20下げる。"
+esrelic.white-phial.lore,"24時間ごとに選んだ霊薬で満たされる古代の雪鍛造の小瓶。"
+esrelic.everflow-ewer.lore,"あらゆる渇きと砂漠の熱を癒やす無限の水晶水差し。"
+esrelic.lamp-of-satakalaam.lore,"その輝きが病苦を祓い神秘学を高める聖なるレッドガードの灯火。"
+esrelic.flask-of-lillandril.lore,"敵の呪文を空中から吸い取るエルフのフラスコ。"
+esrelic.zenithars-blessed-awl.lore,"付呪された遺物さえ修復し、商才を高める黄金の職人道具。"
+esrelic.coffer-of-restoration.lore,"破損した装備を新品同様に修復するバトルスパイアの聖遺物箱。"
+esrelic.goldbrand.lore,"ボエシアが愛した竜鍛造の黄金カタナ。"
+esrelic.dawnbreaker.lore,"メリディアの輝く刃、アンデッドの天敵。"
+esrelic.umbra.lore,"魂と戦いを渇望する意思持つ黒檀の剣。"
+esrelic.dragonsword-of-lainlyn.lore,"竜の炎を吹くハンマーフェルのレインリン男爵家の家宝剣。"
+esrelic.ice-blade-of-the-monarch.lore,"大魔導士アルミオン・セルモの凍てつく怒りを宿す氷の大剣。"
+esrelic.bow-of-shadows.lore,"ノクターナルの祝福を受け、不可視の奇襲と俊敏さをもたらす。"
+esrelic.staff-of-hasedoki.lore,"好敵手を求める放浪の魔術師の魂を宿す杖。"
+esrelic.eleidons-ward.lore,"戦場で傷を癒やすハイロックの聖エレイドンの聖盾。"
+esrelic.dragonbone-cuirass.lore,"ズリン・アークタスが竜骨から鍛えた鎧。炎への完全耐性を与える。"
+esrelic.saviors-hide.lore,"ハーシーンの獲物の皮から織られ、魔法と毒を退ける。"
+esrelic.boots-of-blinding-speed.lore,"目が眩むほどの速さを与えるが、魔法耐性100%でなければ閃光に妨げられる。"
+esrelic.ring-of-phynaster.lore,"魔法・毒・電撃から守るエルフの英雄神の指輪。"
+esrelic.king-orgnums-coffer.power,"使用(24時間): 100〜400ゴールド生成。"
+esrelic.bittercup.power,"使用(1回): 最高能力+20、最低能力-20。"
+esrelic.white-phial.power,"使用(24時間): 完全回復、マジカ全快、ダメージ+25%、または魔法耐性+25%。"
+esrelic.everflow-ewer.power,"使用: 渇きと暑熱を解消し、疲労を20回復。"
+esrelic.lamp-of-satakalaam.power,"使用(6時間): 毒と病気を治療、3時間神秘学+15。"
+esrelic.flask-of-lillandril.power,"所持: 呪文吸収+10%。使用(12時間): 吸収+40%・魔法耐性+30%（20分）。"
+esrelic.zenithars-blessed-awl.power,"所持: 商才+10。使用(24時間): あらゆる品（遺物含む）を50%修理。"
+esrelic.coffer-of-restoration.power,"使用(1回): 選択した品を100%完全修理。"
+esrelic.goldbrand.power,"命中: 魔術師の炎 + 武器ダメージ15%増加。"
+esrelic.dawnbreaker.power,"対アンデッド特効、魔術師の炎。アンデッド撃破でHP12・疲労15回復。"
+esrelic.umbra.power,"ダメージ+15%、吸血の接触。近接撃破で魂縛＆HP15回復。"
+esrelic.dragonsword-of-lainlyn.power,"命中: 魔術師の炎＆気力吸収。使用: ファイアボール。"
+esrelic.ice-blade-of-the-monarch.power,"命中: アイスボルト。装備: 冷気耐性+35%。"
+esrelic.bow-of-shadows.power,"使用: 透明化。装備: ノトルゴの足。奇襲ダメージ+25%。"
+esrelic.staff-of-hasedoki.power,"装備: 魔法耐性+35%＆呪文抵抗。使用: シールド。"
+esrelic.eleidons-ward.power,"装備: 全部位防御+3＆防具強化。使用: 回復。"
+esrelic.dragonbone-cuirass.power,"着用: 炎耐性+100%＆防具強化。"
+esrelic.saviors-hide.power,"着用: 魔法耐性+40%、毒耐性+50%、暖かさ+15。"
+esrelic.boots-of-blinding-speed.power,"着用: 速度+60（上限突破）、魔法耐性100%未満で武器攻撃-20%。"
+esrelic.ring-of-phynaster.power,"着用: 魔法耐性+25%、毒耐性+25%、電撃耐性+25%。"

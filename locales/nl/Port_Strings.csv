@@ -11238,90 +11238,74 @@ miniLoc.smuggler_reef.name,"Smokkelaarsrif"
 miniLoc.sunken_atoll_shrine.name,"Verdronken atol"
 miniLoc.abandoned_watch_fort.name,"Afbrokkelend grensfort"
 miniLoc.flooded_catacomb.name,"Vochtig knekelhuis"
-living.holdup.titleHighway,Struikrover-kapitein
-living.holdup.titleAlley,Baas van het nachtsyndicaat
+living.holdup.titleHighway,"Struikrover-kapitein"
+living.holdup.titleAlley,"Baas van het nachtsyndicaat"
 living.holdup.header,"=== HINDERLAAG: {name} ({title}, {count} bandieten) ==="
 living.holdup.greetRoadDay,"""Je geld of je leven! Leeg je buidel en kleed je tot op de huid uit, of bloed op de kasseien!"""
 living.holdup.greetRoadNight,"""Duisternis is onze bondgenoot, reiziger. Laat elke munt en elk stuk uitrusting vallen — nu!"""
 living.holdup.greetTownNight,"""Verkeerde steeg na avondklok, vriend. Laat je goud en alles wat je draagt achter, of we snijden je stil open!"""
 living.holdup.greetWildNight,"""Ver van elke wachttoren, zwerver! Doe je harnas uit en gooi je buidel in het stof!"""
-living.holdup.optSurrender,Geef je over en sta alles af (verlies al het goud en gedragen uitrusting; queeste-items blijven)
-living.holdup.optFight,Trek staal en bevecht de bende!
-living.holdup.optStreetwise,Spreek onderwereldtaal (Streetwise + Personality + Luck)
-living.holdup.optIntimidate,Intimideer ze om terug te trekken (Strength + Wapen/Streetwise + Niveau)
+living.holdup.optSurrender,"Geef je over en sta alles af (verlies al het goud en gedragen uitrusting; queeste-items blijven)"
+living.holdup.optFight,"Trek staal en bevecht de bende!"
+living.holdup.optStreetwise,"Spreek onderwereldtaal (Streetwise + Personality + Luck)"
+living.holdup.optIntimidate,"Intimideer ze om terug te trekken (Strength + Wapen/Streetwise + Niveau)"
 living.holdup.optBribe,"Koop ze af met een deel ({gold}g, Mercantile + Personality)"
-living.holdup.optDuel,Daag de leider 1-tegen-1 uit (Etiquette / Long Blade + Personality)
+living.holdup.optDuel,"Daag de leider 1-tegen-1 uit (Etiquette / Long Blade + Personality)"
 living.holdup.optMagic,"Ontketen een magische flits ({cost} Magicka, Destruction / Illusion)"
-living.holdup.optEscape,Duik de schaduwen in (Stealth / Running + Agility)
+living.holdup.optEscape,"Duik de schaduwen in (Stealth / Running + Agility)"
 living.holdup.resStripped,"Ze kleden je naakt uit en verdwijnen in het donker (-{gold}g, -{items} gedragen spullen)."
 living.holdup.resPauper,"Niets te stelen vindend, slaan ze je in het stof en vertrekken (-{hp} Gezondheid, -{fatigue} Uithouding)."
-living.holdup.resFight,De bandieten trekken hun messen en komen dichterbij!
+living.holdup.resFight,"De bandieten trekken hun messen en komen dichterbij!"
 living.holdup.resStreetTriumph,"Ze erkennen je status, deinzen terug en delen buit (+{gold}g, +Drankje, +2 Onderwereld Rep)!"
-living.holdup.resStreetSuccess,Je spreekt hun taal. De leider knikt en roept de bende terug.
-living.holdup.resStreetPartialGold,Ze laten je door na een kleine bijdrage voor bier (-{gold}g).
-living.holdup.resStreetPartialSlap,Met lege zakken duwen ze je weg en laten je gaan (-{fatigue} Uithouding).
-living.holdup.resStreetFail,De leider lacht om je bluf — de bende valt aan!
-living.holdup.resStreetCrit,Je belediging maakt de bende woedend! Ze bestormen je (-{fatigue} Uithouding).
+living.holdup.resStreetSuccess,"Je spreekt hun taal. De leider knikt en roept de bende terug."
+living.holdup.resStreetPartialGold,"Ze laten je door na een kleine bijdrage voor bier (-{gold}g)."
+living.holdup.resStreetPartialSlap,"Met lege zakken duwen ze je weg en laten je gaan (-{fatigue} Uithouding)."
+living.holdup.resStreetFail,"De leider lacht om je bluf — de bende valt aan!"
+living.holdup.resStreetCrit,"Je belediging maakt de bende woedend! Ze bestormen je (-{fatigue} Uithouding)."
 living.holdup.resIntimTriumph,"Doodsbang door je uitstraling vluchten ze en laten een buidel vallen (+{gold}g, +2 Rep)!"
 living.holdup.resIntimSuccess,"De leider neemt je op, spuugt en beveelt de terugtocht."
-living.holdup.resIntimPartial,{fled} lafaards vluchten de nacht in! Alleen de leider en harde kern blijven.
-living.holdup.resIntimFail,Ze lachen je uit en trekken staal!
-living.holdup.resIntimCrit,Ze doorzien je bluf en slaan eerst toe (-{fatigue} Uithouding)!
-living.holdup.resBribeTriumph,Je dingt de tol af tot de helft (-{gold}g) en krijgt hun teken ({hours}u Wegkennis)!
-living.holdup.resBribeSuccess,Ze steken je goud in hun zak (-{gold}g) en verdwijnen in de schaduwen.
+living.holdup.resIntimPartial,"{fled} lafaards vluchten de nacht in! Alleen de leider en harde kern blijven."
+living.holdup.resIntimFail,"Ze lachen je uit en trekken staal!"
+living.holdup.resIntimCrit,"Ze doorzien je bluf en slaan eerst toe (-{fatigue} Uithouding)!"
+living.holdup.resBribeTriumph,"Je dingt de tol af tot de helft (-{gold}g) en krijgt hun teken ({hours}u Wegkennis)!"
+living.holdup.resBribeSuccess,"Ze steken je goud in hun zak (-{gold}g) en verdwijnen in de schaduwen."
 living.holdup.resBribePartial,"Ze persen een groter deel af (-{gold}g), maar laten je spullen heel."
 living.holdup.resBribeFail,"""Niet genoeg goud voor onze moeite!"" De bende valt aan!"
-living.holdup.resDuelTriumph,De bende wijkt voor een 1-tegen-1 duel — de overmoedige leider laat een opening!
-living.holdup.resDuelSuccess,De leider aanvaardt je uitdaging en wuift de bende weg voor een 1-tegen-1 duel!
+living.holdup.resDuelTriumph,"De bende wijkt voor een 1-tegen-1 duel — de overmoedige leider laat een opening!"
+living.holdup.resDuelSuccess,"De leider aanvaardt je uitdaging en wuift de bende weg voor een 1-tegen-1 duel!"
 living.holdup.resDuelPartial,"De meesten wijken, zodat alleen de leider en {count} lijfwachten overblijven!"
 living.holdup.resDuelFail,"""Eer? Wij zijn keelafsnijders!"" De hele bende stormt!"
-living.holdup.resDuelCrit,Ze bespotten je uitdaging en vallen tegelijk aan (-{fatigue} Uithouding)!
-living.holdup.resMagicTriumph,Je magische knal jaagt de bijgelovige bandieten op de vlucht (+{gold}g)!
-living.holdup.resMagicSuccess,Verblind door magisch licht breekt de bende en vlucht!
-living.holdup.resMagicPartial,Je spreuk verjaagt {fled} bandieten en schroeit de rest!
+living.holdup.resDuelCrit,"Ze bespotten je uitdaging en vallen tegelijk aan (-{fatigue} Uithouding)!"
+living.holdup.resMagicTriumph,"Je magische knal jaagt de bijgelovige bandieten op de vlucht (+{gold}g)!"
+living.holdup.resMagicSuccess,"Verblind door magisch licht breekt de bende en vlucht!"
+living.holdup.resMagicPartial,"Je spreuk verjaagt {fled} bandieten en schroeit de rest!"
 living.holdup.resMagicFail,"Je spreuk schroeit wat vijanden, maar de bende stormt door de rook!"
-living.holdup.resMagicCrit,Je spreuk mislukt! De bandieten bestormen je (-{fatigue} Uithouding).
-living.holdup.resEscapeTriumph,Je verdwijnt in het donker en grist onderweg een zware buidel mee (+{gold}g)!
-living.holdup.resEscapeSuccess,Je glipt uit hun omsingeling de schaduwen in (-{fatigue} Uithouding).
+living.holdup.resMagicCrit,"Je spreuk mislukt! De bandieten bestormen je (-{fatigue} Uithouding)."
+living.holdup.resEscapeTriumph,"Je verdwijnt in het donker en grist onderweg een zware buidel mee (+{gold}g)!"
+living.holdup.resEscapeSuccess,"Je glipt uit hun omsingeling de schaduwen in (-{fatigue} Uithouding)."
 living.holdup.resEscapePartial,"Je breekt door het struikgewas met een schampschot (-{hp} Gezondheid, -{fatigue} Uithouding)."
-living.holdup.resEscapeFail,Ze sneden je vluchtroute af! Vecht (-{fatigue} Uithouding).
-living.holdup.cleared,Je hebt {name} en de bandietenbende verslagen! (+2 Regionale Rep)
+living.holdup.resEscapeFail,"Ze sneden je vluchtroute af! Vecht (-{fatigue} Uithouding)."
+living.holdup.cleared,"Je hebt {name} en de bandietenbende verslagen! (+2 Regionale Rep)"
 living.holdup.kinGreet,"""Staal omlaag! Een van ons — wij beroven onze eigen lui niet. Ga in vrede, vriend."""
 living.holdup.kingpinGreet,"""Bij de schaduwen — u bent het! Vergeef de hinderlaag, baas. Neem dit deel ({gold}g) als tribuut en trek in vrede verder!"""
-living.holdup.kinOptPeace,Knik en ga in vrede uiteen
-living.holdup.kingpinOptPeace,Aanvaard het tribuut ({gold}g) en ga in vrede uiteen
-living.holdup.kinOptAttack,Verraad ze en val toch aan! (-20 Onderwereld / Dievengilde Rep)
+living.holdup.kinOptPeace,"Knik en ga in vrede uiteen"
+living.holdup.kingpinOptPeace,"Aanvaard het tribuut ({gold}g) en ga in vrede uiteen"
+living.holdup.kinOptAttack,"Verraad ze en val toch aan! (-20 Onderwereld / Dievengilde Rep)"
 living.holdup.kinResPeace,"De bandieten groeten, bergen hun wapens op en verdwijnen in de schaduwen."
-living.holdup.kingpinResTribute,De leider overhandigt een zware buidel tribuut (+{gold}g) en trekt de bende eerbiedig terug.
+living.holdup.kingpinResTribute,"De leider overhandigt een zware buidel tribuut (+{gold}g) en trekt de bende eerbiedig terug."
 living.holdup.kinResBetray,"""Verrader! Durf je je eigen mensen aan te vallen?!"" De woedende bende valt aan! (-20 Onderwereld / Dievengilde Rep)"
-features.coloredAo.title,Gekleurde omgevingsocclusie
-features.coloredAo.note,Multi-bounce gekleurde AO: houdt hoeken rijk van kleur in plaats van grijs en verzacht verdonkering in zonlicht.
-features.characterShading.title,Verbeterde personagebelichting
+features.coloredAo.title,"Gekleurde omgevingsocclusie"
+features.coloredAo.note,"Multi-bounce gekleurde AO: houdt hoeken rijk van kleur in plaats van grijs en verzacht verdonkering in zonlicht."
+features.characterShading.title,"Verbeterde personagebelichting"
 features.characterShading.note,"Voegt lucht/grond-trilight, subtiele randverlichting en pantserglans toe aan 3D-personages en eerstepersoonswapens."
-features.atmosphericFog.title,Atmosferische mist
-features.atmosphericFog.note,Voegt warme zonnegloed toe aan verre nevel en zachte mist in lage valleien en bij water.
-features.atmosphericFog.full,Volledig
-features.atmosphericFog.sun,Alleen zonnegloed
-features.waterCaustics.title,Watercaustics
+features.atmosphericFog.title,"Atmosferische mist"
+features.atmosphericFog.note,"Voegt warme zonnegloed toe aan verre nevel en zachte mist in lage valleien en bij water."
+features.atmosphericFog.full,"Volledig"
+features.atmosphericFog.sun,"Alleen zonnegloed"
+features.waterCaustics.title,"Watercaustics"
 features.waterCaustics.note,"Projecteert glinsterende zonlichtpatronen op ondiepe rivierbeddingen, vijvers en onderwaterterrein."
-features.foliageBacklight.title,Tegenlicht voor gebladerte
-features.foliageBacklight.note,Laat zonlicht zacht door gras en bladeren schijnen wanneer je richting de zon kijkt.
-"features.playerLightShadows.title","Schaduwen van spelerlicht"
-"features.playerLightShadows.note","Dynamische schaduwen van fakkel, lantaarn en Licht-spreuk. Gemiddeld (256) is zacht en licht; Hoog (512) is scherper."
-"features.playerLightShadows.medium","Gemiddeld (256)"
-"features.playerLightShadows.high","Hoog (512)"
-"features.surfaceDetail.title","Oppervlakte-microdetail"
-"features.surfaceDetail.note","Procedurele micro-bump dichtbij, ruwheid/cavity, droge zon-Fresnel en sneeuwschittering."
-"features.filmicGrading.title","AgX filmische grading"
-"features.filmicGrading.note","AgX filmische tonemapping voor natuurlijk vuur en magie met subtiele split-toning."
-"features.dualKawaseBloom.title","Dual-Kawase bloom"
-"features.dualKawaseBloom.note","Meerschalige bloom-piramide met strakke kern en zachte gloed rond fakkels, ramen en spreuken."
-"features.sunContactShadows.title","Zon-contactschaduwen"
-"features.sunContactShadows.note","Voegt scherpe korte-afstand contactschaduwen toe onder voeten, treden, randen en objecten in zonlicht."
-"features.fxaa.title","FXAA-randverzachting"
-"features.fxaa.note","Verzacht gekartelde silhouetten en dunne randen in de Enhanced-renderer. Wordt automatisch overgeslagen in Retromodus."
-"features.casSharpening.title","FidelityFX CAS-verscherping"
-"features.casSharpening.note","Contrastadaptieve verscherping die fijne textuurdetails herstelt op native resolutie en bij Render Scale onder 100%. Uitgeschakeld in Retromodus."
+features.foliageBacklight.title,"Tegenlicht voor gebladerte"
+features.foliageBacklight.note,"Laat zonlicht zacht door gras en bladeren schijnen wanneer je richting de zon kijkt."
 apotheosis.preach.topicLabel,"Predik je Geloof"
 apotheosis.preach.qPolite,"Goede burger van {region}, wilt u een stille zegen van mijn goddelijkheid horen?"
 apotheosis.preach.qNormal,"Hebt u gehoord van het nieuwe verbond dat zich door {region} verspreidt?"
@@ -11481,101 +11465,132 @@ apotheosis.endgame.wpnTierLine,"Reliek van de Soeverein (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 wapenschade"
 apotheosis.endgame.wpnHitLine,"+25 kans om te raken"
 apotheosis.endgame.wpnUnbreakableLine,"Onbreekbaar · Gewichtloos · Gebonden"
-"hud.status.staggered","Wankelend"
-"hud.status.staggeredTip","Wankelend: korte wapen-/spreukonderbreking en +15% ontvangen schade."
-"living.repTarget.regionLaw","Wet van {region}"
-"living.repTarget.commoners","Gewone volk"
-"living.repTarget.merchants","Handelaren"
-"living.repTarget.scholars","Geleerden"
-"living.repTarget.nobility","Adel"
-"living.repTarget.underworld","Onderwereld"
-"living.repTarget.supernatural","Bovennatuurlijke wezens"
-"living.repTarget.guildMembers","Gildeleden"
-"living.repTarget.magesGuild","Magiërsgilde"
-"living.repTarget.thievesGuild","Dievengilde"
-"living.repTarget.fightersGuild","Strijdersgilde"
-"living.repTarget.darkBrotherhood","Duistere Broederschap"
-"living.repTarget.temples","Tempels"
-"living.repTarget.knightlyOrders","Ridderorden"
-"features.regionalRiskZones.title","Regionale risicozones"
-"features.regionalRiskZones.note","Schaalt vijandkracht en elitekans op basis van het gevarenniveau van de regio."
-"features.regionalRiskZones.off","Uit (uniform)"
-"features.regionalRiskZones.standard","Standaard"
-"features.regionalRiskZones.harsh","Hard"
-"regionRisk.tier.heartland","Kernland"
-"regionRisk.tier.frontier","Grensland"
-"regionRisk.tier.wilds","Wildernis"
-"regionRisk.tier.perilous","Levensgevaarlijk"
-"regionRisk.map.lineBase","Dreiging: {tier} (Niveau {roman})"
-"regionRisk.map.lineScaled","Dreiging: {tier} (Niveau {roman} · +{dmgPct}% sch., +{hpPct}% LP)"
-"menu.settings.diffPreset.name","Moeilijkheids-voorinstelling"
-"menu.settings.diffPreset.note","Stelt dodelijkheid, regionaal risico, heldenschaling, tactische wankeling, groepen en eigenschappen samen in."
-"menu.settings.diffPreset.effect","Geldt direct voor nieuw verschenen vijanden en ontmoetingen."
-"menu.settings.diffPreset.classic","Klassiek DFU"
-"menu.settings.diffPreset.balanced","Gebalanceerd DFF"
-"menu.settings.diffPreset.veteran","Veteraan"
-"menu.settings.diffPreset.hardcore","Hardcore"
-"features.heroThreatScaling.title","Helddreiging-schaling"
-"features.heroThreatScaling.note","Schaalt vijanden tegen helden vanaf niveau 5 (Vroeg), niveau 10 (Klassiek) of schakelt uit."
-"features.heroThreatScaling.off","Uit (Vanilla)"
-"features.heroThreatScaling.classic","Klassiek (Niv. 10+)"
-"features.heroThreatScaling.early","Vroeg (Niv. 5+)"
-"features.tacticalStagger.title","Tactische wankeling & seinen"
-"features.tacticalStagger.note","Schakelt getelegrafeerde slagen vanaf niv. 5, harde spelerwankeling en neerslaan in."
-"features.tacticalStagger.classic","Klassiek (Niv. 10+, zacht)"
-"features.tacticalStagger.tactical","Tactisch (Niv. 5+, hard)"
-"features.tacticalPacks.title","Tactische vijandgroepen"
-"features.tacticalPacks.note","Stelt kampen en forten samen met tanks, boogschutters, magiërs en commandanten."
-"features.tacticalPacks.effect","Geldt voor nieuwe ontmoetingen en forten."
 living.nemesis.optYield,"[Overgave] Koop het contract volledig af ({gold} goud)"
 living.nemesis.yieldPaid,"{name} neemt je goud aan: ""Je schuld is vereffend. Bid dat onze paden elkaar niet weer kruisen."""
 living.nemesis.yieldBroke,"{name} lacht om je lege buidel: ""Je kunt niet eens je eigen leven betalen! Sterf, hond!"""
-"features.combatFeel.title","Combat impact feel"
-"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
-"features.combatFeel.off","Off"
-"features.combatFeel.subtle","Subtle"
-"features.combatFeel.modern","Modern"
-"features.combatHitstop.title","Hitstop & micro slow-mo"
-"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
-"features.combatHitstop.off","Off"
-"features.combatHitstop.hitstop","Hitstop only"
-"features.combatHitstop.full","Full"
-features.activeBlock.title,Active block & parry
+features.activeBlock.title,"Active block & parry"
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,Modern mouse combat
+features.modernMouseCombat.title,"Modern mouse combat"
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,Guard broken!
-features.combatBloodLens.title,Directional camera blood
+combat.guardBroken,"Guard broken!"
+features.combatBloodLens.title,"Directional camera blood"
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,Off
-features.combatBloodLens.subtle,Subtle
-features.combatBloodLens.vermintide,Vermintide
-features.combatParryGlint.title,Indicator klassieke vijandaanvallen
+features.combatBloodLens.off,"Off"
+features.combatBloodLens.subtle,"Subtle"
+features.combatBloodLens.vermintide,"Vermintide"
+features.combatParryGlint.title,"Indicator klassieke vijandaanvallen"
 features.combatParryGlint.note,"Markeert gewone melee-aanvalsaanzetten die op jou gericht zijn (uit, gouden omtrek of kleine grijze stip boven de vijand). Speciale Enhanced AI-aanvallen behouden hun eigen markering."
-features.combatParryGlint.off,Uit
-features.combatParryGlint.outline,Omtrek
-features.combatParryGlint.icon,Stip boven hoofd
-menu.settings.combatPreset.name,Combat feel preset
+features.combatParryGlint.off,"Uit"
+features.combatParryGlint.outline,"Omtrek"
+features.combatParryGlint.icon,"Stip boven hoofd"
+menu.settings.combatPreset.name,"Combat feel preset"
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,Takes effect at once.
-menu.settings.combatPreset.classic,Classic DFU
-menu.settings.combatPreset.subtle,Subtle
-menu.settings.combatPreset.vermintide,Vermintide
-features.combatFeel.title,Impact recoil & camera shake
+menu.settings.combatPreset.effect,"Takes effect at once."
+menu.settings.combatPreset.classic,"Classic DFU"
+menu.settings.combatPreset.subtle,"Subtle"
+menu.settings.combatPreset.vermintide,"Vermintide"
+features.combatFeel.title,"Impact recoil & camera shake"
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,Melee sparks & crit flash
+features.combatSparks.title,"Melee sparks & crit flash"
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,Combat hitmarker
+features.combatHitmarker.title,"Combat hitmarker"
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,Impact audio layers
+features.combatAudio.title,"Impact audio layers"
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,Directional damage arcs
-features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
-features.combatBackstabWhoosh.title,Rear attack audio warning
-features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
-features.combatLowHpPulse.title,Low-HP crimson edge pulse
-features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
-features.combatKillstreak.title,Killstreak callouts
-features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
+features.combatDamageArcs.title,"Directional damage arcs"
+features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
+features.combatBackstabWhoosh.title,"Rear attack audio warning"
+features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
+features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
+features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
+features.combatKillstreak.title,"Killstreak callouts"
+features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+broker.coven.daedricReliquary,"Daedrisch reliekschrijn"
+broker.coven.daedricReliquarySub,"12 Gloed + 3 Sterrenglas -> Ongevonden Daedrisch ES-reliek"
+broker.coven.reliquaryPrice,"{e} Gloed + {g} Glas"
+broker.coven.gotReliquary,"De heksenkring opent een daedrisch reliekschrijn: {name}."
+esrelic.cooldown,"Dit reliek moet opladen ({t} resterend)."
+esrelic.orgnum.exhausted,"Koning Orgnums Kist heeft al zijn beloofde goud geschonken."
+esrelic.orgnum.used,"Koning Orgnums Kist brengt {n} goudstukken voort."
+esrelic.bittercup.used,"Je drinkt uit de Bitterbeker. {hi} stijgt met 20, terwijl {lo} daalt met 20."
+esrelic.phial.title,"Kies de drank van de Witte Fles"
+esrelic.phial.heal,"Drank van Genezing (Volle Gezondheid)"
+esrelic.phial.magicka,"Drank van Toverkunst (Volle Magicka)"
+esrelic.phial.fury,"Drank van Furie (+25% Wapenschade, 10m)"
+esrelic.phial.ward,"Drank van Bescherming (+25% Magieweerstand, 10m)"
+esrelic.phial.mode.heal,"Genezing"
+esrelic.phial.mode.magicka,"Toverkunst"
+esrelic.phial.mode.fury,"Furie"
+esrelic.phial.mode.ward,"Bescherming"
+esrelic.phial.used,"Je drinkt uit de Witte Fles ({mode})."
+esrelic.ewer.used,"De Eeuwigvloeiende Kruik lest je dorst en koelt de hitte."
+esrelic.lamp.used,"De Lamp van Satakalaam zuivert kwalen en scherpt je mystieke blik."
+esrelic.lillandril.used,"De Flacon van Lillandril omringt je met een spreukdrinkende bescherming."
+esrelic.repair.none,"Geen van je voorwerpen heeft reparatie nodig."
+esrelic.awl.title,"Repareer voorwerp met Zenithars Gezegende Els"
+esrelic.awl.used,"Zenithars Gezegende Els herstelt {name}."
+esrelic.coffer.title,"Herstel voorwerp naar 100% (verbruikt kistje)"
+esrelic.coffer.pickInBag,"Open je inventaris om een voorwerp te kiezen voor het Kistje van Herstel."
+esrelic.coffer.used,"Het Kistje van Herstel herstelt {name} volledig en verdwijnt."
+esrelic.king-orgnums-coffer.name,"Koning Orgnums Kist"
+esrelic.bittercup.name,"Bitterbeker"
+esrelic.white-phial.name,"De Witte Fles"
+esrelic.everflow-ewer.name,"Eeuwigvloeiende Kruik"
+esrelic.lamp-of-satakalaam.name,"Lamp van Satakalaam"
+esrelic.flask-of-lillandril.name,"Flacon van Lillandril"
+esrelic.zenithars-blessed-awl.name,"Zenithars Gezegende Els"
+esrelic.coffer-of-restoration.name,"Kistje van Herstel"
+esrelic.goldbrand.name,"Goudmerk"
+esrelic.dawnbreaker.name,"Dageraadbreker"
+esrelic.umbra.name,"Umbra"
+esrelic.dragonsword-of-lainlyn.name,"Drakenzwaard van Lainlyn"
+esrelic.ice-blade-of-the-monarch.name,"IJszwaard van de Monarch"
+esrelic.bow-of-shadows.name,"Boog der Schaduwen"
+esrelic.staff-of-hasedoki.name,"Staf van Hasedoki"
+esrelic.eleidons-ward.name,"Eleidons Bescherming"
+esrelic.dragonbone-cuirass.name,"Drakenbeen-kuras"
+esrelic.saviors-hide.name,"Huid van de Redder"
+esrelic.boots-of-blinding-speed.name,"Laarzen van Verblindende Snelheid"
+esrelic.ring-of-phynaster.name,"Ring van Phynaster"
+esrelic.king-orgnums-coffer.lore,"Een gewichtloze kist uit Pyandonea die elke dag goud geeft (tot 25.000 g)."
+esrelic.bittercup.lore,"Kelk van Clavicus Vile. Verhoogt je hoogste attribuut met 20 en verlaagt het laagste met 20."
+esrelic.white-phial.lore,"Een eeuwenoude sneeuwgesmede fles die zich elke 24 uur vult met de gekozen drank."
+esrelic.everflow-ewer.lore,"Een eindeloze kristallen kruik die alle dorst en woestijnhitte lest."
+esrelic.lamp-of-satakalaam.lore,"Een heilige Redguard-lantaarn waarvan het licht kwalen verdrijft en mysticisme scherpt."
+esrelic.flask-of-lillandril.lore,"Een elfische flacon die vijandelijke spreuken uit de lucht drinkt."
+esrelic.zenithars-blessed-awl.lore,"Een gouden ambachtsgereedschap dat zelfs relieken herstelt en eerlijke handel bevordert."
+esrelic.coffer-of-restoration.lore,"Een Battlespire-reliekkistje dat één beschadigd voorwerp in nieuwstaat herstelt."
+esrelic.goldbrand.lore,"Een gouden drakengesmede katana, geliefd bij Boethiah."
+esrelic.dawnbreaker.lore,"Meridia’s stralende kling, vloek der ondoden."
+esrelic.umbra.lore,"Een bewuste ebbehouten kling die hongert naar zielen en strijd."
+esrelic.dragonsword-of-lainlyn.lore,"Erfstuk van baron Lainlyn van Hammerfell, dat drakenvuur spuwt."
+esrelic.ice-blade-of-the-monarch.lore,"Een ijzig slagzwaard met de bevroren woede van aartsmagiër Almion Celmo."
+esrelic.bow-of-shadows.lore,"Gezegend door Nocturnal voor onzichtbare hinderlagen en snelheid."
+esrelic.staff-of-hasedoki.lore,"Draagt de ziel van een zwervende magiër op zoek naar een waardige rivaal."
+esrelic.eleidons-ward.lore,"Heilig schild van Sint Eleidon uit High Rock, dat wonden in de strijd geneest."
+esrelic.dragonbone-cuirass.lore,"Gesmeed door Zurin Arctus uit drakenbeen; biedt totale immuniteit voor vuur."
+esrelic.saviors-hide.lore,"Geweven uit de huid van Hircines prooi; weert magie en gif af."
+esrelic.boots-of-blinding-speed.lore,"Geeft verblindende snelheid; alleen 100% Magieweerstand weert de gevechtsverblinding."
+esrelic.ring-of-phynaster.lore,"Ring van de elfische heldengod die beschermt tegen magie, gif en schok."
+esrelic.king-orgnums-coffer.power,"Gebruik (24u): Geeft 100–400 goudstukken."
+esrelic.bittercup.power,"Gebruik (1x): +20 hoogste attribuut, -20 laagste."
+esrelic.white-phial.power,"Gebruik (24u): Kies Volle Genezing, Volle Magicka, +25% Schade of +25% Magieweerstand."
+esrelic.everflow-ewer.power,"Gebruik: Wist dorst & hitte, herstelt 20 Uithouding."
+esrelic.lamp-of-satakalaam.power,"Gebruik (6u): Geneest gif & ziekte, +15 Mysticisme voor 3u."
+esrelic.flask-of-lillandril.power,"Tas: +10% Absorptie. Gebruik (12u): +40% Absorptie & +30% Magieweerstand (20m)."
+esrelic.zenithars-blessed-awl.power,"Tas: +10 Handel. Gebruik (24u): Repareert elk voorwerp (incl. artefacten) met 50%."
+esrelic.coffer-of-restoration.power,"Gebruik (1x): Repareert een gekozen voorwerp volledig naar 100%."
+esrelic.goldbrand.power,"Treffers: Tovenaarsvuur + 15% bonus wapenschade."
+esrelic.dawnbreaker.power,"Sterk vs Ondoden, Tovenaarsvuur; ondoden-doden herstelt 12 LP & 15 Uithouding."
+esrelic.umbra.power,"+15% Schade, Vampirische aanraking; melee-doden vangen zielen & genezen 15 LP."
+esrelic.dragonsword-of-lainlyn.power,"Treffers: Tovenaarsvuur & Energiezuiging. Gebruik: Vuurbal."
+esrelic.ice-blade-of-the-monarch.power,"Treffers: IJsflits. Vastgehouden: +35% Vorstweerstand."
+esrelic.bow-of-shadows.power,"Gebruik: Onzichtbaarheid. Vastgehouden: Voeten van Notorgo. +25% hinderlaagschade."
+esrelic.staff-of-hasedoki.power,"Vastgehouden: +35% Magieweerstand & Spreukweerstand. Gebruik: Schild."
+esrelic.eleidons-ward.power,"Vastgehouden: +3 Pantser op alle vakken & Versterkt pantser. Gebruik: Genezing."
+esrelic.dragonbone-cuirass.power,"Gedragen: +100% Vuurweerstand & Versterkt pantser."
+esrelic.saviors-hide.power,"Gedragen: +40% Magieweerstand, +50% Gifweerstand, +15 Warmte."
+esrelic.boots-of-blinding-speed.power,"Gedragen: +60 Snelheid (boven limiet), -20% wapenslag onder 100% Magieweerstand."
+esrelic.ring-of-phynaster.power,"Gedragen: +25% Magieweerstand, +25% Gifweerstand, +25% Schokweerstand."

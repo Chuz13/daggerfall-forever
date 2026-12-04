@@ -1,0 +1,314 @@
+// @ts-check
+// ═══════════════════════════════════════════════════════════════════
+// ELDER SCROLLS RELICS — WAVE 1 STORE & LOOT LEAF (Daggerfall Forever)
+//
+// Lightweight, cycle-free module holding template/art/lootSupply/save
+// registrations, canonical item minting, card lines, and thematic drops.
+// Runtime combat/use/absorption hooks live in esRelics.js so lightweight
+// readers (itemInfo, offlineRelicLoot, offlineBroker, undeadHorde,
+// miniDungeonLoot) never pull survival/combat/mysticism into ESM init.
+// ═══════════════════════════════════════════════════════════════════
+
+import {
+  registerCustomTemplates,
+  registerCustomItemGroup,
+  registerEsRelicImage,
+  setItemFields,
+  mintCondition,
+} from '../item/itemTemplates.js';
+import { DYE_COLORS } from '../../characters/dyes.js';
+import { registerLootSupply } from '../foeLootCap.js';
+import { registerModSaveData } from '../modSaveData.js';
+import { DUNGEON_TYPES } from '../../formats/mapsFile.js';
+import { t } from '../textManager.js';
+import {
+  ES_RELIC_TEMPLATES,
+  ES_RELIC_RECORDS,
+  ES_RELIC_BY_ID,
+  DAEDRIC_RELIQUARY_IDS,
+  isEsRelic,
+  esRelicRecordOf,
+} from './esRelicsData.js';
+import { esRelicArtAddress, registerEsRelicsArt } from './esRelicsArt.js';
+
+export { ES_RELIC_RECORDS, ES_RELIC_BY_ID, DAEDRIC_RELIQUARY_IDS, isEsRelic, esRelicRecordOf };
+
+export const DAY_MINUTES = 1440;
+export const ORGNUM_TOTAL_CAP = 25000;
+export const PHIAL_MODES = Object.freeze(['heal', 'magicka', 'fury', 'ward']);
+export const DAEDRIC_RELIQUARY_EMBERS = 12;
+export const DAEDRIC_RELIQUARY_STARGLASS = 3;
+
+let _reliquaryExchanger = null;
+export function registerDaedricReliquaryExchanger(fn) {
+  _reliquaryExchanger = typeof fn === 'function' ? fn : null;
+}
+export function runDaedricReliquaryExchange(ctx) {
+  return _reliquaryExchanger ? _reliquaryExchanger(ctx) : { ok: false, reason: 'unavailable' };
+}
+
+let _clock = null;
+let _lastKnownMinute = 0;
+
+/** Wire live world clock (`() => Math.floor(worldMinutes())`) from scene boot. */
+export function setEsRelicClock(fn) {
+  _clock = typeof fn === 'function' ? fn : null;
+}
+
+/** Resolve current game minute (live clock when wired & explicitMinute is omitted/0 -> explicit arg -> last known). */
+export function currentEsRelicMinute(explicitMinute) {
+  if (_clock && (explicitMinute == null || explicitMinute === 0)) {
+    return Math.max(0, Math.trunc(Number(_clock()) || 0));
+  }
+  if (Number.isFinite(explicitMinute)) {
+    _lastKnownMinute = Math.max(0, Math.trunc(explicitMinute));
+    return _lastKnownMinute;
+  }
+  if (_clock) return Math.max(0, Math.trunc(Number(_clock()) || 0));
+  return _lastKnownMinute;
+}
+
+// ── Registration (Templates, Art, Image Resolver, Loot Supply) ──────
+registerCustomTemplates(ES_RELIC_TEMPLATES);
+for (const tpl of ES_RELIC_TEMPLATES) {
+  registerCustomItemGroup(tpl.index, 'MiscItems');
+}
+registerEsRelicsArt();
+registerEsRelicImage((item) => {
+  const addr = esRelicArtAddress(item?.esArtifact);
+  if (!addr) return null;
+  return { archive: addr.archive, record: addr.record, dye: DYE_COLORS.Unchanged, dyeTarget: null };
+});
+registerLootSupply('esRelicsWave1', isEsRelic);
+
+const BITTERCUP_STAT_KEYS = new Set([
+  'strength',
+  'intelligence',
+  'willpower',
+  'agility',
+  'endurance',
+  'personality',
+  'speed',
+  'luck',
+]);
+
+// ── Save-Safe State (playerEntity-independent modSaveData) ──────────
+const FRESH_STATE = () => ({
+  found: {},
+  cooldowns: {},
+  orgnumTotal: 0,
+  phialMode: 'heal',
+  buffs: {},
+  bittercupBonus: null,
+});
+
+let _state = FRESH_STATE();
+
+/** Internal accessor for esRelics.js runtime hooks (always returns live state). */
+export const _esRelicsState = () => _state;
+
+function sanitizeState(raw) {
+  const out = FRESH_STATE();
+  if (!raw || typeof raw !== 'object') return out;
+  if (raw.found && typeof raw.found === 'object') {
+    for (const [k, v] of Object.entries(raw.found)) {
+      if (ES_RELIC_BY_ID.has(k) && Number.isFinite(v)) out.found[k] = Math.trunc(v);
+    }
+  }
+  if (raw.cooldowns && typeof raw.cooldowns === 'object') {
+    for (const [k, v] of Object.entries(raw.cooldowns)) {
+      if (Number.isFinite(v) && v >= 0) out.cooldowns[k] = Math.trunc(v);
+    }
+  }
+  if (Number.isFinite(raw.orgnumTotal) && raw.orgnumTotal >= 0) {
+    out.orgnumTotal = Math.min(ORGNUM_TOTAL_CAP, Math.trunc(raw.orgnumTotal));
+  }
+  if (typeof raw.phialMode === 'string' && PHIAL_MODES.includes(raw.phialMode)) {
+    out.phialMode = raw.phialMode;
+  }
+  if (raw.buffs && typeof raw.buffs === 'object') {
+    for (const [k, v] of Object.entries(raw.buffs)) {
+      if (Number.isFinite(v) && v >= 0) out.buffs[k] = Math.trunc(v);
+    }
+  }
+  if (raw.bittercupBonus && typeof raw.bittercupBonus === 'object') {
+    const { stat, overflow } = raw.bittercupBonus;
+    if (typeof stat === 'string' && BITTERCUP_STAT_KEYS.has(stat) && Number.isInteger(overflow) && overflow >= 1 && overflow <= 20) {
+      out.bittercupBonus = { stat, overflow };
+    }
+  }
+  return out;
+}
+
+registerModSaveData('EsRelicsWave1', {
+  newSaveData: FRESH_STATE,
+  getSaveData: () => ({
+    found: { ..._state.found },
+    cooldowns: { ..._state.cooldowns },
+    orgnumTotal: _state.orgnumTotal,
+    phialMode: _state.phialMode,
+    buffs: { ..._state.buffs },
+    bittercupBonus: _state.bittercupBonus ? { ..._state.bittercupBonus } : null,
+  }),
+  restoreSaveData: (raw) => {
+    _state = sanitizeState(raw);
+    _lastKnownMinute = 0;
+  },
+  newGame: () => {
+    _state = FRESH_STATE();
+    _lastKnownMinute = 0;
+  },
+});
+
+export function noteEsRelicFind(item, { day = 0 } = {}) {
+  if (!isEsRelic(item)) return false;
+  const id = item.esArtifact;
+  if (_state.found[id] != null) return false;
+  _state.found[id] = Math.max(0, Math.trunc(Number(day) || 0));
+  return true;
+}
+
+export const esRelicFoundIds = () => Object.keys(_state.found);
+
+export function esRelicStatus(nowMinutes = 0) {
+  const now = Math.max(0, Math.trunc(Number(nowMinutes) || 0));
+  return {
+    foundCount: Object.keys(_state.found).length,
+    totalCount: ES_RELIC_RECORDS.length,
+    foundIds: Object.keys(_state.found),
+    orgnumTotal: _state.orgnumTotal,
+    orgnumCap: ORGNUM_TOTAL_CAP,
+    phialMode: _state.phialMode,
+    cooldowns: Object.fromEntries(
+      Object.entries(_state.cooldowns).map(([k, until]) => [k, Math.max(0, until - now)]),
+    ),
+    activeBuffs: Object.fromEntries(
+      Object.entries(_state.buffs)
+        .filter(([, until]) => until > now)
+        .map(([k, until]) => [k, until - now]),
+    ),
+  };
+}
+
+export function resetEsRelicCooldowns() {
+  _state.cooldowns = {};
+}
+
+// ── Canonical Factory & Card Info ───────────────────────────────────
+/**
+ * Mint a lawful Wave-1 Elder Scrolls Relic.
+ * @param {string} id
+ * @param {{ identified?: boolean }} [opts]
+ */
+export function mintEsRelic(id, { identified = true } = {}) {
+  const rec = ES_RELIC_BY_ID.get(id);
+  if (!rec) return null;
+  const item = mintCondition(
+    setItemFields({
+      group: rec.group,
+      templateIndex: rec.templateIndex,
+      material: rec.material,
+      variant: rec.variant ?? 0,
+      name: rec.name,
+      value: rec.value,
+      enchantments: rec.enchantments.map((e) => ({ type: e.type, param: e.param })),
+    }),
+  );
+  item.esArtifact = rec.id;
+  item.name = rec.name;
+  item.isIdentified = !!identified;
+  if (rec.maxCondition > 0) {
+    item.maxCondition = rec.maxCondition;
+    item.currentCondition = rec.maxCondition;
+  }
+  if (rec.glowSet) item.glowSet = rec.glowSet;
+  return item;
+}
+
+export function esRelicDisplayName(itemOrRec) {
+  const rec =
+    typeof itemOrRec === 'string'
+      ? ES_RELIC_BY_ID.get(itemOrRec)
+      : itemOrRec?.esArtifact
+        ? esRelicRecordOf(itemOrRec)
+        : itemOrRec;
+  if (!rec) return '';
+  return t(`esrelic.${rec.id}.name`, rec.name);
+}
+
+export function esRelicCardLines(item) {
+  const rec = esRelicRecordOf(item);
+  if (!rec) return [];
+  return [
+    t(rec.loreKey, rec.loreFallback),
+    t(rec.powerBriefKey, rec.powerBriefFallback),
+  ];
+}
+
+// ── Thematic Drop Roller (Lv 10+ / Lv 14+) ──────────────────────────
+const HIGH_TIER_IDS = new Set([
+  'goldbrand',
+  'dawnbreaker',
+  'umbra',
+  'dragonbone-cuirass',
+  'ice-blade-of-the-monarch',
+]);
+
+function poolForContext({ source = 'foe', dungeonType = -1 } = {}) {
+  if (source === 'sea') return ['king-orgnums-coffer', 'flask-of-lillandril', 'everflow-ewer'];
+  switch (dungeonType) {
+    case DUNGEON_TYPES.DragonsDen:
+    case DUNGEON_TYPES.VolcanicCaves:
+      return ['dragonbone-cuirass', 'goldbrand', 'ice-blade-of-the-monarch'];
+    case DUNGEON_TYPES.DesecratedTemple:
+    case DUNGEON_TYPES.Crypt:
+    case DUNGEON_TYPES.VampireHaunt:
+      return ['dawnbreaker', 'umbra', 'lamp-of-satakalaam', 'coffer-of-restoration'];
+    case DUNGEON_TYPES.Laboratory:
+    case DUNGEON_TYPES.Mine:
+      return ['white-phial', 'staff-of-hasedoki', 'flask-of-lillandril', 'zenithars-blessed-awl'];
+    case DUNGEON_TYPES.HumanStronghold:
+    case DUNGEON_TYPES.RuinedCastle:
+      return ['dragonsword-of-lainlyn', 'eleidons-ward', 'ice-blade-of-the-monarch'];
+    case DUNGEON_TYPES.Coven:
+    case DUNGEON_TYPES.NaturalCave:
+    case DUNGEON_TYPES.Prison:
+      return ['saviors-hide', 'bow-of-shadows', 'ring-of-phynaster', 'bittercup', 'boots-of-blinding-speed'];
+    default:
+      return ['white-phial', 'zenithars-blessed-awl', 'boots-of-blinding-speed', 'ring-of-phynaster', 'saviors-hide'];
+  }
+}
+
+/**
+ * Roll a Wave-1 Elder Scrolls Relic for offlineRelicLoot / miniDungeons.
+ * Conservative chance (1.5%–3.5%) with 70% unfound bias.
+ * @param {{ source?: string, level?: number, dungeonType?: number, titled?: boolean, boss?: boolean, eliteDungeon?: boolean, chanceOverride?: number }} ctx
+ * @param {() => number} [rolls]
+ */
+export function rollEsRelicForContext(ctx = {}, rolls = Math.random) {
+  const level = Math.max(1, Math.trunc(Number(ctx.level) || 1));
+  if (level < 10) return [];
+  const source = ctx.source ?? 'foe';
+  const eligible =
+    source === 'sea' ||
+    (source === 'foe' && (ctx.titled || ctx.boss)) ||
+    (source === 'pile' && (ctx.eliteDungeon || ctx.boss));
+  if (!eligible) return [];
+
+  const baseChance = ctx.titled ? 0.035 : source === 'sea' ? 0.025 : 0.015;
+  const computedChance = ctx.eliteDungeon ? Math.min(0.06, baseChance * 1.35) : baseChance;
+  const chance = Number.isFinite(ctx.chanceOverride) && ctx.chanceOverride >= 0 && ctx.chanceOverride <= 1
+    ? ctx.chanceOverride
+    : computedChance;
+  if (rolls() >= chance) return [];
+
+  const candidates = poolForContext(ctx).filter((id) => level >= 14 || !HIGH_TIER_IDS.has(id));
+  if (!candidates.length) return [];
+
+  const found = new Set(esRelicFoundIds());
+  const unfound = candidates.filter((id) => !found.has(id));
+  const pickFrom = unfound.length && rolls() < 0.7 ? unfound : candidates;
+  const chosenId = pickFrom[Math.min(pickFrom.length - 1, Math.floor(rolls() * pickFrom.length))];
+  const item = mintEsRelic(chosenId, { identified: false });
+  return item ? [item] : [];
+}

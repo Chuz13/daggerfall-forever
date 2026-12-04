@@ -11,6 +11,7 @@ import { setItemFields, templateByIndex } from '../item/itemTemplates.js';
 import { makePotion, potionRecipeKey, POTION_RECIPES } from '../potions.js';
 import { NECRO_REAGENT_IDX, groupForTemplateIndex } from '../necromancy/necroDropTable.js';
 import { hasReadGrimoire, mintNecroGrimoire } from '../necromancy/necroGrimoire.js';
+import { esRelicFoundIds, mintEsRelic } from '../esRelics/esRelicsStore.js';
 import { PRESENCE, LIVING_ENCOUNTER_SCALE, getLivingEncounterScale } from './livingConfig.js';
 
 export const UNDEAD_HORDE_EVENT_ID = 'EVT_UNDEAD_HORDE_INVASION';
@@ -216,6 +217,10 @@ export function buildNecromancerBossLoot({
   if (lvl >= 10 && !hasReadGrimoire(playerEntity) && rng() < 0.15) {
     const grimoire = mintNecroGrimoire();
     if (grimoire) items.push(grimoire);
+  }
+  if (lvl >= 12 && !esRelicFoundIds().includes('dawnbreaker') && rng() < 0.08) {
+    const dawn = mintEsRelic('dawnbreaker', { identified: false });
+    if (dawn) items.push(dawn);
   }
 
   return items;

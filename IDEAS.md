@@ -5,4 +5,4 @@
 > Format: `- [Area] Short idea — why it matters (where noticed)`
 
 ## Open Ideas
-- _(Empty — new ideas noticed during work will be logged here.)_
+- [Artifacts] Elder Scrolls Artifacts Waves 2 & 3 (remaining 47 safe candidates from `tes_artifacts_analysis_v02.md`, plus 3 small hooks: `registerBlockParryListener` in `activeBlock.js`, `registerEnchantSpell` for `-47` Staff of Worms, and `Everflame Torch` in `itemKinds.js` / `playerTorch.js`) — expands regional Tamriel & Daedric reliquary pools after Wave 1 QA.

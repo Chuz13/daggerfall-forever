@@ -243,6 +243,13 @@ export const PSEUDO_ARCHIVES = Object.freeze([
     "Skyrim's plant flats - ferns, flowers, juniper, snowberry and the rest under src/assets/skyrim/flora/ (SKYRIM-FLORA)",
   ),
   N(
+    38390,
+    'systems/esRelics/esRelicsArt.js',
+    'ES_RELICS_ARCHIVE',
+    'port',
+    'Elder Scrolls Relics Wave 1 icons (derived tinted from ARENA2)',
+  ),
+  N(
     38400,
     'world/capitalShapes.js',
     'CAPITAL_ARCHIVE',

@@ -128,7 +128,7 @@ const enchanted = (item) => !!(item?.enchantments?.length || item?.customEnchant
  *  caller that draws a tier gates on lootRarityOn() itself. */
 export function rarityOf(item) {
   if (!item) return 'common';
-  if (item.artifact) return 'artifact';
+  if (item.artifact || item.esArtifact) return 'artifact';
   if (typeof item.rarity === 'string' && RARITIES[item.rarity] && item.rarity !== 'artifact') return item.rarity;
   return item.magic || enchanted(item) ? 'magic' : 'common';   // LR4: a MAGIC.DEF row whose effects all filtered out is still DFU's magic item
 }
@@ -148,7 +148,7 @@ export const rarityRank = (item) => RARITIES[rarityOf(item)].rank;
  *  AUDIT-THUNDERLOCK F4: the Pellet was eligible. A found stack could
  *  roll Magic and shatter itself. */
 export function rarityEligible(item) {
-  if (!item || item.questItem || item.artifact || item.magic || item.rarity || enchanted(item) || item.equipSlot != null) return false;
+  if (!item || item.questItem || item.artifact || item.esArtifact || item.magic || item.rarity || enchanted(item) || item.equipSlot != null) return false;
   if (!wearableItem(item)) return false;   // RARITY-WEAR: no slot, no tier - every affix and a Held enchantment read worn pieces alone
   if (item.group === 'Weapons') return !isAmmunition(item);
   if (isGarment(item)) return lootRarityOn();   // LOOT14: a garment, on the wardrobe's own pool - with the ladder on (AUDIT LOOT II A9: off, a garment is DFU's, a Masterwork's too - law 6)

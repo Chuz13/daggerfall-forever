@@ -308,6 +308,19 @@ import { createSurvivalItem, TEMPLATE } from './survival/items.js';
 import { rollOfflinePreApotheosisSpoils, mintOfflineGun, noteRelicFind } from './offlineRelicLoot.js';
 import { createInfiniteArrow, INFINITE_ARROW_TEMPLATE } from './infiniteArrow.js';
 import {
+  ES_RELIC_RECORDS,
+  ES_RELIC_BY_ID,
+  DAEDRIC_RELIQUARY_EMBERS,
+  DAEDRIC_RELIQUARY_STARGLASS,
+  mintEsRelic,
+  noteEsRelicFind,
+  esRelicStatus,
+  resetEsRelicCooldowns,
+  rollEsRelicForContext,
+  runDaedricReliquaryExchange,
+} from './esRelics/esRelics.js';
+import { itemLawFindings, validLootItem } from './loot/loot.js';
+import {
   AOE_SELF_FF_PREF,
   AOE_ALLY_FF_PREF,
   aoeSelfFriendlyFireEnabled,
@@ -2336,6 +2349,100 @@ registerCommand(
   handleRelicCommand,
 );
 registerCommand('relics', 'Alias for relic command', 'relics <subcommand>', handleRelicCommand);
+
+function handleEsRelicCommand(args = []) {
+  const sub = String(args[0] || 'status').toLowerCase();
+  if (sub === 'list') {
+    const st = esRelicStatus(worldMinutes());
+    const foundSet = new Set(st.foundIds);
+    return ES_RELIC_RECORDS.map(
+      (r) => `${foundSet.has(r.id) ? '[FOUND]' : '[     ]'} ${r.id} (${r.category}) — ${r.name}${r.daedric ? ' [Daedric]' : ''}`,
+    ).join('\n');
+  }
+  if (sub === 'audit') {
+    const bad = [];
+    for (const r of ES_RELIC_RECORDS) {
+      const it = mintEsRelic(r.id, { identified: true });
+      const fSave = it ? itemLawFindings(it) : ['mint'];
+      const wire = it ? validLootItem(it) : null;
+      if (fSave.length || !wire || it?.artifact === true) {
+        bad.push(`${r.id}: save=[${fSave.join(',')}] wire=${String(!!wire)} artifact=${String(it?.artifact)}`);
+      }
+    }
+    return bad.length
+      ? `ES Relic Audit FAILED (${bad.length}/${ES_RELIC_RECORDS.length}):\n${bad.join('\n')}`
+      : `ES Relic Audit PASSED: ${ES_RELIC_RECORDS.length}/${ES_RELIC_RECORDS.length} lawful (save & wire, artifact!=true).`;
+  }
+  if (sub === 'resetcd') {
+    resetEsRelicCooldowns();
+    return 'Cleared all ES Relic cooldowns.';
+  }
+  if (sub === 'status') {
+    const st = esRelicStatus(worldMinutes());
+    const cds = Object.entries(st.cooldowns).filter(([, m]) => m > 0).map(([k, m]) => `${k}:${m}m`).join(', ') || 'none';
+    const buffs = Object.entries(st.activeBuffs).map(([k, m]) => `${k}:${m}m`).join(', ') || 'none';
+    return `ES Relics Wave 1: ${st.foundCount}/${st.totalCount} found | Orgnum gold: ${st.orgnumTotal}/${st.orgnumCap} | Phial mode: ${st.phialMode} | CDs: ${cds} | Buffs: ${buffs}`;
+  }
+  if (!playerEntity) return 'No active playerEntity.';
+  playerEntity.items = playerEntity.items || [];
+  if (sub === 'give') {
+    const target = String(args[1] || '').toLowerCase();
+    if (!target) return 'Usage: esrelic give <id|all|utility|gear>';
+    let list = [];
+    if (target === 'all') list = ES_RELIC_RECORDS;
+    else if (target === 'utility') list = ES_RELIC_RECORDS.filter((r) => r.category === 'utility');
+    else if (target === 'gear') list = ES_RELIC_RECORDS.filter((r) => r.category !== 'utility');
+    else {
+      const rec = ES_RELIC_BY_ID.get(target);
+      if (!rec) return `Unknown ES Relic id "${target}". Run "esrelic list" to see valid IDs.`;
+      list = [rec];
+    }
+    for (const rec of list) {
+      const it = mintEsRelic(rec.id, { identified: true });
+      if (it) {
+        addItem(playerEntity.items, it);
+        noteEsRelicFind(it);
+      }
+    }
+    surfacePlayer?.();
+    return `Added ${list.length} ES Relic(s) to inventory.`;
+  }
+  if (sub === 'broker') {
+    const arg2 = String(args[1] || '').toLowerCase();
+    if (arg2 === 'mats') {
+      addItem(playerEntity.items, Object.assign(sigilStone(), { stackCount: DAEDRIC_RELIQUARY_EMBERS }));
+      addItem(playerEntity.items, starglass(DAEDRIC_RELIQUARY_STARGLASS));
+      surfacePlayer?.();
+      return `Added ${DAEDRIC_RELIQUARY_EMBERS} Deadlands Embers and ${DAEDRIC_RELIQUARY_STARGLASS} Starfall Glass.`;
+    }
+    const res = runDaedricReliquaryExchange({ items: playerEntity.items });
+    if (res.ok) surfacePlayer?.();
+    return res.ok ? res.text : `Broker exchange failed (${res.reason}). Run "esrelic broker mats" first if needed.`;
+  }
+  if (sub === 'roll') {
+    const zoneKey = String(args[1] || 'coven').toLowerCase();
+    const level = Math.max(1, parseInt(args[2], 10) || playerEntity.level || 16);
+    const count = Math.min(500, Math.max(1, parseInt(args[3], 10) || 100));
+    const source = zoneKey === 'sea' ? 'sea' : 'foe';
+    const dungeonType = RELIC_ZONE_MAP[zoneKey] ?? DUNGEON_TYPES.Coven;
+    const counts = {};
+    for (let i = 0; i < count; i++) {
+      const hits = rollEsRelicForContext({ source, level, dungeonType, titled: true, eliteDungeon: true });
+      for (const it of hits) counts[it.esArtifact] = (counts[it.esArtifact] ?? 0) + 1;
+    }
+    const summary = Object.entries(counts).map(([k, n]) => `${k}x${n}`).join(', ') || 'none';
+    return `Simulated ${count} rolls (${zoneKey}, Lv ${level}): ${summary}`;
+  }
+  return 'Usage: esrelic <list|status|give <id|all|utility|gear>|resetcd|broker [mats]|roll [zone|sea] [lv] [n]|audit>';
+}
+registerCommand(
+  'esrelic',
+  'QA Wave-1 Elder Scrolls Relics: esrelic <list|status|give|resetcd|broker|roll|audit>',
+  'esrelic <subcommand>',
+  handleEsRelicCommand,
+);
+registerCommand('esart', 'Alias for esrelic command', 'esart <subcommand>', handleEsRelicCommand);
+registerCommand('esrelics', 'Alias for esrelic command', 'esrelics <subcommand>', handleEsRelicCommand);
 
 function handleHousingCommand(args = []) {
   const sub = String(args[0] || 'list').toLowerCase();
