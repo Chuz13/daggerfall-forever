@@ -126,7 +126,11 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
          - **`[DFF-INTENT]`** — `src/` reflects an intentional DFF feature or design decision while the test expects old DFO/prior behavior → **FORBIDDEN to modify `src/`**; update only the test (or isolate it from the DFF suite).
          - **`[CONFLICT]`** — a real tension between an intentional DFF feature and a valuable engine invariant → **HARD STOP before editing `src/`**, explain both sides clearly, and get explicit direction from "13".
     - **No Feature Rollback For Green Tests**: Never remove, weaken, or revert any player-facing DFF mechanic, visual upgrade, balance rule, or QoL default solely to make a test pass without explicit approval from "13".
-   
+25. **DEEP ROOT-CAUSE & REGRESSION-MINIMIZING FIXES (Не фикси первую видимую причину — минимизируй риск регрессий)**:
+    - **Never Patch the First Visible Symptom**: Before proposing or applying any fix, trace the full execution chain and identify all interacting root causes and callers rather than stopping at the first plausible surface symptom.
+    - **Mandatory Regression Impact Analysis**: For every candidate fix, explicitly analyze what other systems, scenes, game modes, controls, settings, or tests share the touched code path and could regress.
+    - **Minimum-Risk Fix Selection**: Choose and implement ONLY the fix option where you can explicitly argue why the risk of breaking anything else in the game is minimal. Prefer isolated, scoped fixes over broad mutations of shared utilities/formulas; if every available fix carries non-trivial regression risk, stop and present the trade-offs to "13" before editing.
+
 # Repository Integrity & Destructive Command Restrictions
 1. FORBIDDEN GIT COMMANDS: Never execute destructive git operations:
    - NO `git push --force` or `git push -f`
