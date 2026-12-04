@@ -1559,10 +1559,9 @@ function use(item, collection = deps.items?.() ?? [], target = null) {
   // That is not hypothetical: the first draft closed first and threw
   // `deps.openBook is not a function` on the first real press.
   if (act.kind === 'openBook') {
-    const open = deps.openBook, fail = act.failText;
-    // HAND OVER, THEN CLOSE - the reader's failure callback reports on
-    // this window while it is still the live overlay.
-    open(act.item, () => { notice = fail; render(); });
+    const open = deps.openBook, say = deps.say, fail = act.failText;
+    // HAND OVER, THEN CLOSE - the reader's failure callback reports via HUD say if unmounted.
+    open(act.item, () => { say?.(fail); notice = fail; render(); });
     onExit();
     return;
   }

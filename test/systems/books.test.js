@@ -83,7 +83,10 @@ test('books: the filename and id laws - low byte, the 10000 alias, unknown null'
   assert.equal(bookTitle(10000), bookTitle(5));
   const keys = [...BOOK_ID_TITLES.keys()];
   assert.equal(getRandomBookID(() => 0), keys[0]);
-  assert.equal(getRandomBookID(() => 0.999999), keys[keys.length - 1]);
+  assert.equal(getRandomBookID(() => (keys.indexOf(111) + 0.5) / keys.length), 111);
+  // IDs 112 & 113 ("Bourn in Wood, Part I & II") have no classic BOK files and are skipped when no -LOC exists
+  assert.equal(getRandomBookID(() => 0.999999), keys[0]);
+  assert.equal(getRandomBookID(() => (keys.indexOf(112) + 0.5) / keys.length), keys[0]);
 });
 
 test('books: BookFile reads the header and the CLASSIC PRICE LAW seeds DFRandom with the title bytes', () => {
