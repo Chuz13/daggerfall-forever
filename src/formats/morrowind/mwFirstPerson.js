@@ -1509,6 +1509,33 @@ export const MOD_WEAPON_TO_MW = Object.freeze({
   514: MW_WEAPON_TYPE.BluntOneHand,   // Light Flail
 });
 
+const MW_SHAPE_ALIASES = Object.freeze({
+  saber: ['saber', 'scimitar'],
+  flail: ['flail', 'mace'],
+});
+// Distinct weapon silhouettes that should prefer the right weapon model (e.g. steel dai-katana)
+// over an unrelated silhouette of the exact material (e.g. dwarven claymore), while leaving
+// generic swords/daggers material-first (preserving Daedric longsword/broadsword fallback pins).
+const DISTINCT_WEAPON_SHAPES = new Set([
+  'daikatana', 'katana', 'wakizashi', 'tanto', 'saber', 'shortbow', 'longbow', 'warhammer',
+]);
+const NEUTRAL_MAT_ORDER = Object.freeze(['steel', 'iron', 'silver', 'wooden', 'chitin']);
+
+const matchesWeaponShape = (rec, s) => rec.id.replace(/[^a-z]/g, '').endsWith(s);
+
+function pickBestByMaterialPref(list, prefTokens, allowDarkSpecial = false) {
+  if (!list.length) return null;
+  const pool = allowDarkSpecial
+    ? list
+    : list.filter((r) => !r.id.includes('daedric') && !r.id.includes('6th'));
+  const candidates = pool.length ? pool : list;
+  for (const tok of prefTokens) {
+    const hit = candidates.find((r) => r.id.includes(tok));
+    if (hit) return hit;
+  }
+  return candidates[0];
+}
+
 export function pickWeaponRecord(records, type, material = null, { has = null, shape = null } = {}) {
   // AUDIT MW-A F3: id-sorted, for the face's own reason (D27) - file
   // order is a property of the LOAD, and `ofType[0]` handed a player
@@ -1537,12 +1564,56 @@ export function pickWeaponRecord(records, type, material = null, { has = null, s
   // pass the same `has`, so the preload and the read agree.
   const present = has ? sorted.filter((r) => has(`meshes/${r.model}`)) : sorted;
   const ofType = present.length ? present : sorted;
-  const chain = material ? DF_TO_MW_MATERIAL[material] : null;
-  for (const want of (Array.isArray(chain) ? chain : chain ? [chain] : [])) {
-    const matches = ofType.filter((r) => r.id.includes(want));
-    if (matches.length) return (shape && matches.find((r) => r.id.replace(/[^a-z]/g, '').endsWith(shape))) || matches[0];
+  if (!material && !shape) return ofType[0];
+
+  const rawChain = material ? DF_TO_MW_MATERIAL[material] : null;
+  const chain = Array.isArray(rawChain) ? rawChain : rawChain ? [rawChain] : [];
+  const shapes = shape ? (MW_SHAPE_ALIASES[shape] ?? [shape]) : [];
+  const prefTokens = material === 'Daedric'
+    ? ['daedric', ...NEUTRAL_MAT_ORDER]
+    : (material === 'Ebony' || material === 'Mithril' || material === 'Adamantium')
+      ? ['ebony', 'adamantium', ...NEUTRAL_MAT_ORDER]
+      : NEUTRAL_MAT_ORDER;
+  const allowDarkSpecial = material === 'Daedric';
+
+  // Pass 1: exact material + exact shape across entire chain
+  if (shape) {
+    for (const want of chain) {
+      const hit = ofType.find((r) => r.id.includes(want) && matchesWeaponShape(r, shape));
+      if (hit) return hit;
+    }
   }
-  return ofType[0];
+  // Pass 2: exact material + shape alias across entire chain (e.g. Ebony Saber -> ebony scimitar, Flail -> mace)
+  if (shapes.length > 1) {
+    for (const want of chain) {
+      for (const s of shapes) {
+        const hit = ofType.find((r) => r.id.includes(want) && matchesWeaponShape(r, s));
+        if (hit) return hit;
+      }
+    }
+  }
+  // Pass 3: distinct silhouette shape priority over unrelated material silhouette (e.g. Dai-Katana != Claymore)
+  if (shape && DISTINCT_WEAPON_SHAPES.has(shape)) {
+    for (const s of shapes) {
+      const shapeHits = ofType.filter((r) => matchesWeaponShape(r, s));
+      if (shapeHits.length) return pickBestByMaterialPref(shapeHits, prefTokens, allowDarkSpecial);
+    }
+  }
+  // Pass 4: material match across chain (generic weapons & fallback)
+  for (const want of chain) {
+    const matches = ofType.filter((r) => r.id.includes(want));
+    if (matches.length) {
+      if (shape === 'flail') return matches.find((r) => !r.id.includes('club')) ?? matches[0];
+      if (shape === 'warhammer') return matches.find((r) => !r.id.includes('6th')) ?? matches[0];
+      return matches[0];
+    }
+  }
+  // Pass 5: material-miss fallback — still preserve shape with neutral material before falling back to ofType[0]
+  for (const s of shapes) {
+    const shapeHits = ofType.filter((r) => matchesWeaponShape(r, s));
+    if (shapeHits.length) return pickBestByMaterialPref(shapeHits, prefTokens, allowDarkSpecial);
+  }
+  return pickBestByMaterialPref(ofType, prefTokens, allowDarkSpecial);
 }
 
 /** The report the reverted arc never printed: for one race, which
@@ -3504,9 +3575,10 @@ export function clipUnionBounds(assembly, poseAt, times) {
  * in record IDs, while Daggerfall's template enum spells it Wakazashi. MW-AXES: and the two
  * axes cross - a Daggerfall Battle Axe is Morrowind's war axe shape, its War Axe the battle axe. */
 const DF_TO_MW_SHAPE = Object.freeze({ wakazashi: 'wakizashi', battleaxe: 'waraxe', waraxe: 'battleaxe' });
+const MOD_WEAPON_SHAPE = Object.freeze({ 513: 'waraxe', 514: 'mace' });
 export function dfWeaponShape(item, weaponsTable) {
   if (!item || item.werecreatureClaws) return null;
   const name = Object.keys(weaponsTable ?? {}).find((key) => weaponsTable[key] === item.templateIndex);
   const shape = name ? name.toLowerCase().replace(/[^a-z]/g, '') : null;
-  return shape ? (DF_TO_MW_SHAPE[shape] ?? shape) : null;
+  return shape ? (DF_TO_MW_SHAPE[shape] ?? shape) : (MOD_WEAPON_SHAPE[item.templateIndex] ?? null);
 }

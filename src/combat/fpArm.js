@@ -4119,7 +4119,7 @@ export function createFpArm() {
           return pickWeaponRecord(cat.weapons, MW_WEAPON_TYPE.Arrow, 'Daedric', { has: archiveHas(cat.archives) });
         }
         const mwType = dfWeaponToMw(item, WEAPONS);
-        return mwType !== MW_WEAPON_TYPE.None ? pickWeaponRecord(cat.weapons, mwType, materialName(item), { shape: dfWeaponShape(item, WEAPONS) }) : null;
+        return mwType !== MW_WEAPON_TYPE.None ? pickWeaponRecord(cat.weapons, mwType, materialName(item), { has: archiveHas(cat.archives), shape: dfWeaponShape(item, WEAPONS) }) : null;
       }
       if (item.group === 'Armor') {
         return mwArmorRecords(cat.armors, item.templateIndex, item.material ?? 0).records[0] ?? null;

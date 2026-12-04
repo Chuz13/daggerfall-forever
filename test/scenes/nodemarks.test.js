@@ -26,7 +26,7 @@ import { huntKind, BODY_MARK } from '../../src/scenes/huntHost.js';
 import { treeKind, TREE_MARK } from '../../src/scenes/treeHost.js';
 import { fishKind, SCHOOL_MARK } from '../../src/scenes/fishHost.js';
 import { createGatherHost, NODE_MARK_M, NODE_MARK_MAX, NODE_MARK_SIZE } from '../../src/scenes/gatherHost.js';
-import { NODE_MARK_CSS, nodeMarkCss, nodeMarkRgb, nodeMarkAlpha, nodeCompassPoints, NODE_MARK_FAR_DIM } from '../../src/ui/nodeMarks.js';
+import { NODE_MARK_CSS, nodeMarkCss, nodeMarkRgb, nodeMarkAlpha, nodeCompassPoints, extraNodeCompassPoints, NODE_MARK_FAR_DIM } from '../../src/ui/nodeMarks.js';
 import { drawNodeCompassMarks, compassMarkerLerp, DETECT_MARKER_W, DETECT_MARKER_H } from '../../src/ui/hud/hud.js';
 import { PARTY_GREEN_CSS } from '../../src/net/social.js';
 import { SHIP_MARK_CSS } from '../../src/ui/enhanced/enhancedHud.js';
@@ -621,4 +621,20 @@ test('NODE-MARKS the hosts by source: the street\'s compass and the dungeon\'s t
   assert.match(src('src/scenes/worldModes.js'), /party: \(\) => host\.partyNear\?\.\(\) \?\? \[\], nodeMarks: \(feet\) => host\.professionMarks\?\.\(feet\) \?\? null,/);
   assert.match(src('src/scenes/dungeonContext.js'), /party: partyCompassPoints\(\{ bodies: opts\.party \?\? null \}\), nodes: playerFeet \? withFireMarks\(opts\.nodeMarks\?\.\(playerFeet\) \?\? null, dungeonFires, playerFeet\) : null,/, 'REST3: the dungeon\'s campfires ride the same field');
   assert.match(src('src/ui/hud/hud.js'), /nodes: nodes \?\? null,/, 'handed to the enhanced skin');
+});
+
+test('NODE-MARKS extraNodeCompassPoints keeps nodeCompassPoints intact when called in the same frame', () => {
+  const miningMarks = [{ profession: 'mining', at: [10, 0, 20], d: 15, reach: 150 }];
+  const nodes = nodeCompassPoints(miningMarks, null);
+  assert.equal(nodes?.length, 1);
+  assert.equal(nodes?.[0].mark, 'mining');
+  assert.equal(extraNodeCompassPoints([]), null);
+  assert.equal(nodes?.length, 1);
+  assert.equal(nodes?.[0].mark, 'mining');
+  const mini = extraNodeCompassPoints([{ profession: 'minidungeon', at: [50, 0, 60], d: 80, reach: 260 }]);
+  assert.equal(mini?.length, 1);
+  assert.equal(mini?.[0].mark, 'minidungeon');
+  assert.notEqual(nodes, mini);
+  assert.equal(nodes?.length, 1);
+  assert.equal(nodes?.[0].mark, 'mining');
 });

@@ -373,6 +373,52 @@ const DEFAULT_FORMULAS = {
       };
     },
   },
+
+  /**
+   * 7. BANDIT_HOLDUP_DYNAMIC:
+   * Dedicated curve for Bandit Holdup Option 7 (Arcane Flash / Escape).
+   * Grows slower than CRISIS_SPECIALIST (~65% around 100/100) and enforces a hard 95% cap at 200/200.
+   */
+  BANDIT_HOLDUP_DYNAMIC: {
+    id: 'BANDIT_HOLDUP_DYNAMIC',
+    label: 'Bandit Holdup Dynamic Escape/Magic',
+    defaultStat: 'agility',
+    skillWeight: 0.5,
+    statWeight: 0.1,
+    luckWeight: 0.1,
+    repWeight: 0,
+    rollWeight: 1.0,
+    targetOffset: 0,
+    triumphMargin: 25,
+    partialMargin: -8,
+    catastropheMargin: -25,
+    hardFailureFloor: 5,
+    evaluate(input, spec) {
+      const lvPenalty = Math.min(8, Math.max(0, (Math.max(1, input.targetLevel) - 3) * 0.5));
+      const chance = clamp(
+        Math.round(
+          input.skill * spec.skillWeight +
+            input.stat * spec.statWeight +
+            (input.luck - 50) * spec.luckWeight +
+            9 -
+            lvPenalty +
+            input.contextBonus,
+        ),
+        5,
+        95,
+      );
+      const rollScore = input.roll;
+      const totalScore = chance + rollScore;
+      const targetScore = 100;
+      return {
+        playerScore: chance,
+        rollScore,
+        totalScore,
+        targetScore,
+        margin: totalScore - targetScore,
+      };
+    },
+  },
 };
 
 /**
@@ -386,6 +432,7 @@ export const LIVING_FORMULAS = {
   CRISIS_SPECIALIST: { ...DEFAULT_FORMULAS.CRISIS_SPECIALIST },
   TACTICAL_DUEL_WAGER: { ...DEFAULT_FORMULAS.TACTICAL_DUEL_WAGER },
   STEALTH_INFILTRATION: { ...DEFAULT_FORMULAS.STEALTH_INFILTRATION },
+  BANDIT_HOLDUP_DYNAMIC: { ...DEFAULT_FORMULAS.BANDIT_HOLDUP_DYNAMIC },
 };
 
 /**
@@ -586,7 +633,9 @@ export function resolveLivingRoll({
   }
 
   let degree = LIVING_ROLL_DEGREE.FAILURE;
-  if (margin >= spec.triumphMargin || (roll >= 96 && margin >= -5)) {
+  if (spec.hardFailureFloor > 0 && roll < spec.hardFailureFloor) {
+    degree = LIVING_ROLL_DEGREE.CRITICAL_FAILURE;
+  } else if (margin >= spec.triumphMargin || (roll >= 96 && margin >= -5)) {
     degree = LIVING_ROLL_DEGREE.TRIUMPH;
   } else if (margin >= 0) {
     degree = LIVING_ROLL_DEGREE.SUCCESS;

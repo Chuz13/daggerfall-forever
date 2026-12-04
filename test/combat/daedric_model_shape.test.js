@@ -59,3 +59,47 @@ test('model shape: retail records select existing Daedric meshes', { skip: !proc
     assert.deepEqual(weaponPartPaths({ weapon, allWeapons: retail, has }), [`meshes/${got.model}`]);
   }
 });
+
+test('model shape: distinct silhouettes (dai-katana, katana, wakizashi, tanto, saber, shortbow, flail, staff, warhammer) avoid claymore/club/6th/daedric fallbacks', () => {
+  const mwPool = [
+    { id: 'steel dai-katana', type: 2, model: 'w/w_daikatana.nif', enchanted: false },
+    { id: 'daedric dai-katana', type: 2, model: 'w/w_dai-katana_daedric.nif', enchanted: false },
+    { id: 'iron claymore', type: 2, model: 'w/w_claymore_iron.nif', enchanted: false },
+    { id: 'dwarven claymore', type: 2, model: 'w/w_claymore_dwarven.nif', enchanted: false },
+    { id: 'silver claymore', type: 2, model: 'w/w_claymore_silver.nif', enchanted: false },
+    { id: 'steel katana', type: 1, model: 'w/w_n_katana.nif', enchanted: false },
+    { id: 'daedric katana', type: 1, model: 'w/w_katana_daedric.nif', enchanted: false },
+    { id: 'iron saber', type: 1, model: 'w/w_saber_iron.nif', enchanted: false },
+    { id: 'ebony scimitar', type: 1, model: 'w/w_ebony_scimitar.nif', enchanted: false },
+    { id: 'iron broadsword', type: 1, model: 'w/w_broadsword_iron.nif', enchanted: false },
+    { id: 'ebony broadsword', type: 1, model: 'w/w_broadsword_ebony.nif', enchanted: false },
+    { id: 'iron wakizashi', type: 0, model: 'w/w_wakizashi_iron.nif', enchanted: false },
+    { id: 'steel tanto', type: 0, model: 'w/w_tanto.nif', enchanted: false },
+    { id: 'daedric tanto', type: 0, model: 'w/w_tanto_daedric.nif', enchanted: false },
+    { id: 'iron dagger', type: 0, model: 'w/w_dagger_iron.nif', enchanted: false },
+    { id: 'bonemold long bow', type: 9, model: 'w/w_longbow_bonemold.nif', enchanted: false },
+    { id: 'short bow', type: 9, model: 'w/w_shortbow_steel.nif', enchanted: false },
+    { id: 'steel longbow', type: 9, model: 'w/w_longbow_steel.nif', enchanted: false },
+    { id: 'iron club', type: 3, model: 'w/w_club_iron.nif', enchanted: false },
+    { id: 'iron mace', type: 3, model: 'w/w_mace_iron.nif', enchanted: false },
+    { id: '6th bell hammer', type: 4, model: 'w/w_6th_hammer.nif', enchanted: false },
+    { id: 'iron warhammer', type: 4, model: 'w/w_warhammer_iron.nif', enchanted: false },
+    { id: 'daedric staff', type: 5, model: 'w/w_staff_daedric.nif', enchanted: false },
+    { id: 'wooden staff', type: 5, model: 'w/w_staff_wood.nif', enchanted: false },
+  ];
+  // Dai-Katana across non-Daedric materials picks steel dai-katana instead of claymores or daedric dai-katana
+  for (const mat of ['Iron', 'Elven', 'Dwarven', 'Ebony', 'Orcish']) {
+    assert.equal(pickWeaponRecord(mwPool, 2, mat, { shape: 'daikatana' }).id, 'steel dai-katana', `${mat} Dai-Katana`);
+  }
+  assert.equal(pickWeaponRecord(mwPool, 2, 'Daedric', { shape: 'daikatana' }).id, 'daedric dai-katana');
+  assert.equal(pickWeaponRecord(mwPool, 1, 'Ebony', { shape: 'katana' }).id, 'steel katana');
+  assert.equal(pickWeaponRecord(mwPool, 0, 'Silver', { shape: 'tanto' }).id, 'steel tanto');
+  assert.equal(pickWeaponRecord(mwPool, 0, 'Elven', { shape: 'wakizashi' }).id, 'iron wakizashi');
+  assert.equal(pickWeaponRecord(mwPool, 1, 'Ebony', { shape: 'saber' }).id, 'ebony scimitar');
+  assert.equal(pickWeaponRecord(mwPool, 9, 'Steel', { shape: 'shortbow' }).id, 'short bow');
+  assert.equal(pickWeaponRecord(mwPool, 9, 'Iron', { shape: 'shortbow' }).id, 'short bow');
+  assert.equal(pickWeaponRecord(mwPool, 3, 'Iron', { shape: 'flail' }).id, 'iron mace');
+  assert.equal(pickWeaponRecord(mwPool, 4, 'Ebony', { shape: 'warhammer' }).id, 'iron warhammer');
+  assert.equal(pickWeaponRecord(mwPool, 5, 'Iron', { shape: 'staff' }).id, 'wooden staff');
+  assert.equal(dfWeaponShape({ templateIndex: 514 }, WEAPONS), 'mace');
+});

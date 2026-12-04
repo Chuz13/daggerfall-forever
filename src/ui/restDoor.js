@@ -22,6 +22,7 @@
 // (ENHANCED-REST-DISPOSE1, its own doc comment).
 import { isEnhanced } from '../systems/uiSkin.js';
 import { registerOverlay } from './enhanced/enhancedOverlays.js';
+import { relockAfterOverlayClose } from '../player/pointerLock.js';
 import { RestWindow, preloadRestArt } from './restWindow.js';
 import { openEnhancedRest } from './enhanced/enhancedRest.js';
 import { noteFirstUse } from '../systems/tutorials.js';   // TUT1: the first touch of a system pops its tutorial page
@@ -69,6 +70,7 @@ function enhancedRestOverlay(deps, ignoreAllocatedBed = false) {
     const unrested = !overlay.session;
     unregister(); unregister = () => {}; bare?.();
     if (unrested && !closedOnce) { closedOnce = true; try { deps.onClosedUnrested?.(); } catch (err) { console.warn(`[rest] onClosedUnrested threw: ${err?.message ?? err}`); } }
+    relockAfterOverlayClose();
   };
   // AUDIT PARTY-REST: the stack's close (Tab) is the window's own Stop/OK/close, never a bare dispose - a running
   // rest ends into its wake box, a mirror's Stop asks the rester to stop too; only a page with no such arm disposes

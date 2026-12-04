@@ -90,6 +90,7 @@
 // ═══════════════════════════════════════════════════════════════════
 
 import { statsHunt } from '../bounty/huntRank.js';   // HUNTERS-MARK (Bounty-Boards.md 12.3)
+import { releaseLook } from '../../player/pointerLock.js';
 import { FORK_FLAGS } from '../../config/forkFlags.js';
 import { statsVillainy } from '../pvpVillainBar.js';   // PVP-VILLAIN
 import { fpArm, hasDaggerfallArrows } from '../../combat/fpArm.js';
@@ -6984,9 +6985,7 @@ function onKey(e) {
  * it cannot receive.
  */
 function releaseLock() {
-  try {
-    if (typeof document !== 'undefined' && document.pointerLockElement) document.exitPointerLock();
-  } catch { /* a browser that refuses is a browser with no lock to drop */ }
+  releaseLook();
 }
 
 /**

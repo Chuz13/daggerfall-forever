@@ -176,6 +176,12 @@ export function restClockLine(worldMinutes, { loiter = false, ownClock = true } 
   return `World time ${two(d.hour)}:${two(d.minute)} - you ${loiter ? 'wait' : 'rest'} on your own clock`;   // AUDIT LIVED1 S (U8): a loiter waits
 }
 
+export function restVitalsLine(v) {
+  const fat = v.maxFatigue != null ? `${v.fatigue}/${v.maxFatigue}` : `${v.fatigue}`;
+  const mag = v.maxMagicka != null ? `${v.magicka}/${v.maxMagicka}` : `${v.magicka}`;
+  return `Health ${v.health}/${v.maxHealth}  Fatigue ${fat}  Magicka ${mag}`;
+}
+
 export class RestWindow {
   /** deps: the RestSession deps + endLines(textId) -> string[] (the
    *  scene's TEXT.RSC lookup for the finish message).
@@ -903,6 +909,12 @@ export class RestWindow {
     return ['How would you like to rest?', ...(clock ? [clock] : []), '', '1. Rest for a while', '2. Rest until healed', '3. Loiter', '', 'Esc - never mind'];
   }
 
+  hoursLines() {
+    const clock = this._selectionClockLine();
+    const prompt = `${this.mode === 'loiter' ? loiterPrompt() : restPrompt()}${this.value}_`;
+    return clock ? [clock, '', prompt] : [prompt];
+  }
+
   /** OL2: the RESTING page's lines - the text chain's, and the pin's. */
   restingLines() {
     const v = this.deps.vitals?.() ?? null;
@@ -913,7 +925,7 @@ export class RestWindow {
     ];
     if (Number.isFinite(st.worldMinutes)) lines.push(restClockLine(st.worldMinutes, { loiter: this.mode === 'loiter', ownClock: true }));
     else if (Number.isFinite(st.currentMinutes)) lines.push(restClockLine(st.currentMinutes, { loiter: this.mode === 'loiter', ownClock: false }));
-    if (v) lines.push(`Health ${v.health}/${v.maxHealth}  Fatigue ${v.fatigue}  Magicka ${v.magicka}`);
+    if (v) lines.push(restVitalsLine(v));
     lines.push('', 'Esc - stop');
     return lines;
   }
@@ -967,7 +979,7 @@ export class RestWindow {
     // the running page gives.
     const v = this.deps.vitals?.();
     if (v) {
-      shadowText(renderer, font, `Health ${v.health}/${v.maxHealth}  Fatigue ${v.fatigue}  Magicka ${v.magicka}`,
+      shadowText(renderer, font, restVitalsLine(v),
         m, 0, REST_PANEL_Y + REST_COUNTER_RECT[3] + 8, { align: 'center', w: NATIVE_W });
     }
     // OL2: the world's clock, under the vitals, while the shared clock stands (RESTX2: the pace half is gone)
@@ -1004,6 +1016,11 @@ export class RestWindow {
         const prompt = this.mode === 'loiter' ? loiterPrompt() : restPrompt();
         rows = [{ text: `${prompt}${this.value}_`, center: false }];
         opts = { sizingRows: [{ text: `${prompt}${'M'.repeat(PROMPT_MAX_CHARS)}_`, center: false }] };
+        const clock = this._selectionClockLine();
+        if (clock) {
+          rows.unshift({ text: clock, center: true });
+          opts.sizingRows.unshift({ text: clock, center: true });
+        }
       } else if (this.state === 'hoursRefused') {
         rows = [...(this.notice ?? [''])];
       } else if (this.state === 'refused') {
@@ -1026,7 +1043,7 @@ export class RestWindow {
     } else if (this.state === 'confirm') {
       lines = [illegalRestWarningText(), '', 'Y - yes', 'N - no'];
     } else if (this.state === 'hours') {
-      lines = [(this.mode === 'loiter' ? loiterPrompt() : restPrompt()) + this.value + '_'];
+      lines = this.hoursLines();
     } else if (this.state === 'hoursRefused') {
       // F144: the refusal alone - no field, no cursor; the original
       // prompt self-closed before the handler ever saw the number.

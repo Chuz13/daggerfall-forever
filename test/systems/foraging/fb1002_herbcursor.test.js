@@ -217,6 +217,6 @@ test('HERB-CURSOR the world\'s seam, by source: the Basket\'s hold, and the look
   const seam = w.match(/ pointer: \(want\) => \{[^\n]*?\}; \},/)?.[0] ?? '';
   assert.ok(seam, 'createGatherHost is handed the pointer');
   assert.match(seam, /const relock = \(\) => \{ if \(!cursorActive\(\) && !gamePaused\(\) && !host\.pointerSurfaces\.size && !\(host\.modes\?\.modalWindowUp\?\.\(\) \?\? false\) && !overlayOpen\(\) && !host\.travelView\?\.active\) requestLook\(canvas\); \};/);
-  assert.match(seam, /if \(want === 'look'\) \{ if \(cursorActive\(\)\) \{ setCursorActive\(false\); relock\(\); \} return null; \}/);
+  assert.match(seam, /if \(want === 'look'\) \{ const wasFree = cursorActive\(\); if \(wasFree\) setCursorActive\(false\); if \(wasFree \|\| \(typeof document !== 'undefined' && document\.pointerLockElement !== canvas\)\) relock\(\); return null; \}/);
   assert.match(seam, /const off = holdCursor\(\); return \(\) => \{ if \(!off\(\)\) return;/);
 });

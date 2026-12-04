@@ -910,11 +910,12 @@ export function resolveHoldupMagic({ playerEntity, leader, regionIndex = 0, rng 
 
   const skillId = opt.kind === 'magic' ? opt.skillId : SKILLS.Destruction;
   const rollRes = resolveLivingRoll({
-    formulaId: 'CRISIS_SPECIALIST',
+    formulaId: 'BANDIT_HOLDUP_DYNAMIC',
     playerEntity,
     skillId,
     statName: 'willpower',
-    difficulty: 50 + Math.min(16, Math.max(0, Number(leader?.level ?? 3) - 2)),
+    targetLevel: Math.max(1, Number(leader?.level ?? 3)),
+    allowLuckReroll: false,
     regionIndex,
     rng,
   });
@@ -985,11 +986,13 @@ export function resolveHoldupEscape({ playerEntity, leader, regionIndex = 0, rng
   const skillId = opt.kind === 'escape' ? opt.skillId : SKILLS.Stealth;
 
   const rollRes = resolveLivingRoll({
-    formulaId: 'STEALTH_INFILTRATION',
+    formulaId: 'BANDIT_HOLDUP_DYNAMIC',
     playerEntity,
     skillId,
     statName: 'agility',
-    difficulty: Math.min(18, Math.max(0, Number(leader?.level ?? 3) - 2)),
+    targetLevel: Math.max(1, Number(leader?.level ?? 3)),
+    contextBonus: -8,
+    allowLuckReroll: false,
     regionIndex,
     rng,
   });

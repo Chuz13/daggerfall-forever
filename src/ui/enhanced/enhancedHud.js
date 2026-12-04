@@ -1219,7 +1219,8 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
   drawPartyMarks(opts.party ?? null, opts.playerXZ ?? null, heading01);   // COMPASS-PARTY
   drawShipMarks(opts.ships ?? null, opts.playerXZ ?? null, heading01);   // AUDIT NAV1: the sea's ships
   drawBoatMarks(opts.boats ?? null, opts.playerXZ ?? null, heading01);   // BOAT-MARK: my boats
-  drawNodeMarks(opts.extraNodes?.length ? [...(opts.nodes ?? []), ...opts.extraNodes] : (opts.nodes ?? null), opts.playerXZ ?? null, heading01);   // NODE-MARKS: the professions' nodes (PROF2: a Prospector's veins; PROF7: a Tracker's animals)
+  drawNodeMarks(opts.nodes ?? null, opts.playerXZ ?? null, heading01);   // NODE-MARKS: the professions' nodes (PROF2: a Prospector's veins; PROF7: a Tracker's animals)
+  drawExtraNodeMarks(opts.extraNodes ?? null, opts.playerXZ ?? null, heading01);
 
   // THE TARGET, when there is one.
   const t = foeTarget();
@@ -2062,23 +2063,23 @@ function nodeLayer() {
   parts.nodeLayer = layer;
   return layer;
 }
-function drawNodeMarks(points, playerXZ, heading01) {
-  const list = (points && playerXZ) ? points : [];
-  while (parts.nodeMarks.length < list.length) {
+function drawNodePool(pool, points, playerXZ, heading01) {
+  const n = (points && playerXZ) ? points.length : 0;
+  while (pool.length < n) {
     const node = el('i', 'hud-node');
     node.style.cssText = partyMarkCss();
     node._nm = { left: '', colour: '', a: '' };
     nodeLayer().append(node);
-    parts.nodeMarks.push(node);
+    pool.push(node);
   }
-  for (let i = 0; i < parts.nodeMarks.length; i++) {
-    const node = parts.nodeMarks[i];
-    if (i >= list.length) {
+  for (let i = 0; i < pool.length; i++) {
+    const node = pool[i];
+    if (i >= n) {
       if (node.style.display !== 'none') node.style.display = 'none';
       continue;
     }
     if (node.style.display === 'none') node.style.display = '';
-    const p = list[i], kept = node._nm;
+    const p = points[i], kept = node._nm;
     const at = Math.min(1, Math.max(0, compassMarkerLerp(p.xz, playerXZ, heading01)));
     const l = `${(at * 100).toFixed(1)}%`;
     if (kept.left !== l) { kept.left = l; node.style.left = l; }
@@ -2087,4 +2088,10 @@ function drawNodeMarks(points, playerXZ, heading01) {
     const o = (Number.isFinite(p.a) ? p.a : 1).toFixed(2);
     if (kept.a !== o) { kept.a = o; node.style.opacity = o; }
   }
+}
+function drawNodeMarks(points, playerXZ, heading01) {
+  drawNodePool(parts.nodeMarks, points, playerXZ, heading01);
+}
+function drawExtraNodeMarks(points, playerXZ, heading01) {
+  drawNodePool((parts.extraNodeMarks ??= []), points, playerXZ, heading01);
 }

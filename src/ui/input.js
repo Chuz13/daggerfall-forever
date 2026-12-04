@@ -436,7 +436,7 @@ export function held(keys, action) {
   if (!actionLive(action)) return false;   // KB1: a switched-off mod's action is never down
   const b = bindings();
   pollLatch(b, keys);           // the frame's raise/lower, before any read (:1826-1832)
-  if (action === 'ActivateCenterObject' && modernMouseCombatOn()) {
+  if (action === 'ActivateCenterObject' && modernMouseCombatActive()) {
     return actionDownNonMouse0(b, keys, action);
   }
   return actionDown(b, keys, action);   // UXB1-S: a shared key holds every action on it
@@ -553,7 +553,7 @@ function edgeAction(ring, keys, action) {
   if (!ring || !ring.size || !actionLive(action)) return false;
   const b = bindings();
   pollLatch(b, keys);           // the same frame sweep every read takes (:1826-1832)
-  if (action === 'ActivateCenterObject' && modernMouseCombatOn()) {
+  if (action === 'ActivateCenterObject' && modernMouseCombatActive()) {
     return actionDownNonMouse0(b, keys, action, ring);
   }
   return actionDown(b, keys, action, ring);   // UXB1-S
@@ -562,6 +562,11 @@ function edgeAction(ring, keys, action) {
 export function pressed(edges, keys, action) { return edgeAction(edges?.downFrame, keys, action); }
 /** ...and GetKeyUp's, over the up ring - SwitchHand's ActionComplete edge. */
 export function released(edges, keys, action) { return edgeAction(edges?.upFrame, keys, action); }
+/** Gathering / minigame strike edge: honors Mouse0 under Modern Mouse Combat (whether sheathed or drawn). */
+export function swingPressed(edges, keys) {
+  if (modernMouseCombatOn() && edges?.downFrame?.has('Mouse0')) return true;
+  return pressed(edges, keys, 'SwingWeapon');
+}
 // KB1: `pressedCode` - the raw E beside Mouse0 - is gone. E is the Interact action now (systems/inputActions.js), read
 // with `pressed` like every other key, so a rebind moves it and nothing else is ever read off a bare code.
 
@@ -595,6 +600,13 @@ export const registerModernMouseReader = (fn) => { _modernMouseReader = typeof f
 export const setModernMouseCombat = (v) => { _modernMouseOverride = v == null ? null : !!v; };
 export const modernMouseCombatOn = () => (_modernMouseOverride !== null ? _modernMouseOverride : !!_modernMouseReader?.());
 
+let _weaponSheathedReader = null;
+let _weaponSheathedOverride = null;
+export const registerWeaponSheathedReader = (fn) => { _weaponSheathedReader = typeof fn === 'function' ? fn : null; };
+export const setWeaponSheathedOverride = (v) => { _weaponSheathedOverride = v == null ? null : !!v; };
+export const weaponSheathedNow = () => (_weaponSheathedOverride !== null ? _weaponSheathedOverride : !!_weaponSheathedReader?.());
+export const modernMouseCombatActive = () => modernMouseCombatOn() && !weaponSheathedNow();
+
 export function hasExplicitBlockBinding() {
   const b = bindings();
   for (const dict of [b.primary, b.secondary]) {
@@ -610,14 +622,14 @@ export function blockActionHeld(keys, buttons = 0) {
 }
 
 export function swingButton() {
-  if (modernMouseCombatOn()) return 0;
+  if (modernMouseCombatOn()) return weaponSheathedNow() ? -1 : 0;
   const b = bindings();
   for (const dict of [b.primary, b.secondary]) {
     for (const [code, a] of dict) if (a === 'SwingWeapon' && MOUSE_CODES.includes(code)) return MOUSE_CODES.indexOf(code);
   }
   return -1;
 }
-export const isSwingButton = (button) => button === swingButton();
+export const isSwingButton = (button) => { const sb = swingButton(); return sb >= 0 && button === sb; };
 /** MouseEvent.buttons' bit for a MouseEvent.button: left 1, MIDDLE 4, right 2. */
 const BUTTONS_BIT = Object.freeze([1, 4, 2]);
 export function swingHeld(buttons, keys = null) {

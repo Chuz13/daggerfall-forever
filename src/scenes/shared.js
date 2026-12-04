@@ -2775,7 +2775,8 @@ export function createRestDeps(entity, opts = {}) {
     dead: () => entity.health <= 0,
     vitals: () => ({
       health: entity.health, maxHealth: entity.maxHealth,
-      fatigue: Math.round((entity.fatigue ?? 0) / 64), magicka: entity.magicka ?? 0,
+      fatigue: Math.round((entity.fatigue ?? 0) / 64), maxFatigue: Math.round((maxFatigue(entity) || entity.maxFatigue || 0) / 64),
+      magicka: entity.magicka ?? 0, maxMagicka: entity.maxMagicka ?? 0,
     }),
     // V5b, and this lane had the same bug unshipped: TEXT.RSC answers
     // `{ text, center }` ROWS - the record's own bytes carry

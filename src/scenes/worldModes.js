@@ -12622,10 +12622,12 @@ export function createWorldModes(host) {
       sink(e.movementX, e.movementY, true);
     }
   });
+  let modalSwingDownBtn = -1;
   addEventListener('mouseup', (e) => {
     // AUDIT-MACK F2: the release is the LENDER's too - see the note in
     // the mousedown below.
-    if (isSwingButton(e.button)) modalAttackSink()?.(0, 0, false);   // the RELEASE is never gated - a window opened mid-swing must still let go
+    const wasSwing = (modalSwingDownBtn >= 0 && e.button === modalSwingDownBtn) || isSwingButton(e.button);
+    if (wasSwing) { modalSwingDownBtn = -1; modalAttackSink()?.(0, 0, false); }   // the RELEASE is never gated - a window opened mid-swing must still let go
   });
   addEventListener('mousedown', (e) => {
     // AUDIT-MACK F2: THIS HOST DOES NOT FEED THE HELD SET, and MAC-K1
@@ -12652,7 +12654,7 @@ export function createWorldModes(host) {
     // readied spell was CAST by a right-click meant to remove an item.
     if (chairSeat && isSwingButton(e.button) && !modalWindowUp()) { standFromChair(); return; }   // SIT1: the swing stands you up, and swings nothing
     if (cardSeat && isSwingButton(e.button) && !modalWindowUp()) { standFromCardTable(); return; }   // CARDS2b (AUDIT CARDS B5): seated, the swing stands you up - a blow from the capsule's eye, not the seat's, is no blow
-    if (isSwingButton(e.button) && !modalWindowUp()) modalAttackSink()?.(0, 0, true);
+    if (isSwingButton(e.button) && !modalWindowUp()) { modalSwingDownBtn = e.button; modalAttackSink()?.(0, 0, true); }
   });
 
   /** U43: the interior host's routeKey context - the same shape the
@@ -13272,8 +13274,10 @@ export function createWorldModes(host) {
       // c2/S8: the DOWN route carries the modifiers with it - DFU's
       // double-click and debug-teleport handlers poll Input.GetKey at
       // the click, and this seam is the port's only reader of that.
+      const hadDungeonOverlay = !!dungeonCtx.uiOverlayActive;
       if (vd) dungeonCtx.overlayPointer?.('down', vd[0], vd[1], e.button, { ctrl: !!e.ctrlKey, shift: !!e.shiftKey });
       if (vd) dungeonCtx.overlayClick?.(vd[0], vd[1], e.button === 2, e.button === 1);   // G5: the middle button too
+      if (hadDungeonOverlay && !dungeonCtx.uiOverlayActive) host.relock?.();
       return true;   // an open window withholds the pointer lock, as in dungeon.js
     }
     // The guard is on the WINDOW, not on its click method: an open
@@ -13313,8 +13317,10 @@ export function createWorldModes(host) {
     // c2/S4 rule, and the reason its pin counts routes per host).
     if (v) interiorOverlay?.pointer?.('down', v[0], v[1], e.button, { ctrl: !!e.ctrlKey, shift: !!e.shiftKey });   // STATUS-LIVE: the gate above is the PAUSE, so the slot read is optional - the latch can be up for a window the stack holds beneath a hand-written slot write
     if (v) interiorOverlay?.click?.(v[0], v[1], e.button === 2, e.button === 1);   // I4: the remove gesture rides the button; G5: the middle one cycles the drop archive
+    const hadInteriorOverlay = !!interiorOverlay;
     if (interiorOverlay?.done) interiorOverlay = null;
     interiorWindows.reconcile(interiorOverlay);   // ROAD-B B1: the click's drain is PopWindow too
+    if (hadInteriorOverlay && !interiorOverlay) host.relock?.();
     return true;
   }
 
@@ -13359,7 +13365,9 @@ export function createWorldModes(host) {
     }
     if (mode !== 'dungeon' || !dungeonCtx?.uiOverlayActive) return false;
     const v = pointerNative(e);
+    const hadDungeonOverlay = !!dungeonCtx.uiOverlayActive;
     dungeonCtx.overlayPointer?.('up', v ? v[0] : -1, v ? v[1] : -1, e.button);
+    if (hadDungeonOverlay && !dungeonCtx.uiOverlayActive) host.relock?.();
     return true;
   }
 

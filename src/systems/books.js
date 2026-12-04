@@ -17,6 +17,9 @@ import { globalVarsTable } from './quest/tables.js'; // L10N3f: LocalizedBookMee
 import { PORT_BOOK_IDS, isPortBook, portBookTitle, portBookPrice } from './portBooks.js'; // WB12c: the port's own books
 
 const BOOK_IDS = Object.freeze([...BOOK_ID_TITLES.keys()]);
+/** Classic ARENA2/BOOKS stops at BOK00111.TXT; IDs 112/113 ("Bourn in Wood, Part I/II") are DFU-only -LOC books.
+ *  Keep them in BOOK_ID_TITLES for old saves & count pins, but skip drawing them unless a -LOC translation exists. */
+const MISSING_CLASSIC_BOOK_IDS = new Set([112, 113]);
 /** WB12c: the books a bookseller's shelf and a library's draw from - the classic ones and the port's own, each at the
  *  odds of any other. Dungeon loot, houses, biographies and quests keep the classic draw. */
 export const SHELF_BOOK_IDS = Object.freeze([...BOOK_IDS, ...PORT_BOOK_IDS]);
@@ -56,6 +59,7 @@ export function getRandomBookID(roll = Math.random) {
       if (localizedBookMeetsConditions(id)) return id;
       continue;
     }
+    if (MISSING_CLASSIC_BOOK_IDS.has(id)) continue;
     return id;
   }
   return BOOK_IDS[0];
@@ -97,7 +101,17 @@ export function localizedBookMeetsConditions(id) {
 
 /** WB12c: the shelf's draw - GetRandomBookID's, over the classic books and the port's own. */
 export function getShelfBookID(roll = Math.random) {
-  return SHELF_BOOK_IDS[Math.floor(roll() * SHELF_BOOK_IDS.length)];
+  for (let i = 0; i < 6; i++) {
+    const id = SHELF_BOOK_IDS[Math.floor(roll() * SHELF_BOOK_IDS.length)];
+    if (isPortBook(id)) return id;
+    if (localizedBookExists(bookFileNameQuiet(id))) {
+      if (localizedBookMeetsConditions(id)) return id;
+      continue;
+    }
+    if (MISSING_CLASSIC_BOOK_IDS.has(id)) continue;
+    return id;
+  }
+  return SHELF_BOOK_IDS[0];
 }
 
 /** GetBookTitle (ItemHelper.cs:567-586): the current language's -LOC
@@ -237,6 +251,7 @@ export async function loadBookPrices(fetchBytes) {
   if (typeof fetchBytes !== 'function') return _bookPrices.size;
   await Promise.all(
     BOOK_IDS.map(async (id) => {
+      if (MISSING_CLASSIC_BOOK_IDS.has(id)) return;
       const name = bookFileNameQuiet(id);
       if (!name) return;
       try {

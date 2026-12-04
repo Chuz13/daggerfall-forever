@@ -341,8 +341,7 @@ export function huntKind({ book, bodies, openLoot = null, trophy = null }) {
 
       return rows;
     },
-    start(b, plan, { entity, rank, keyLabel, tool = null, byPress = false }) {
-      const used = tool ?? (byPress || null);   // PROF-MENU: a click's or a list's press holds the knife as its Use does
+    start(b, plan, { entity, rank }) {
       const refusal = actChecksRefusal(KNIFE_CHECKS, KNIFE_REFUSALS);
       if (refusal) return { refused: refusal };
       return {
@@ -353,8 +352,8 @@ export function huntKind({ book, bodies, openLoot = null, trophy = null }) {
         }),
         // the key the meter says to hold - TOUCH-HOLD: none when the knife's Use holds it, as the Sickle's holds the steady
         // hand (the crosshair drawn by the mouse, the right stick or a finger's swipe, no key held)
-        harvest: plan.harvest, tool: foragingToolIn(entity, SKINNING_KNIFE.templateIndex), profession: 'hunting', label: used ? '' : keyLabel('Interact'),
-        heldByUse: !!used,
+        harvest: plan.harvest, tool: foragingToolIn(entity, SKINNING_KNIFE.templateIndex), profession: 'hunting', label: '',
+        heldByUse: true,
         ask: (skinned.set(b.key, b.foe), { foe: b.foe }),   // the harvest names the foe the body is (PROF0 6: the tier is the client's claim)
         material: b.hide,   // AUDIT BAG1 B4: the hide the foe gives, for the held count
         hand: (a) => (a.tool ? KNIFE_HAND : null),
