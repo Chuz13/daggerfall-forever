@@ -341,13 +341,53 @@ describe('Bandit Holdup (Living Tamriel)', () => {
     const pRogue = makePlayer({ magicka: 0 });
     pRogue.skills[SKILLS.Stealth] = 80;
     assert.equal(pickHoldupDynamicOption(pRogue).kind, 'escape');
-    // STEALTH_INFILTRATION uses (100 - roll), so low rng() = high rollScore
-    const escWin = resolveHoldupEscape({ playerEntity: pRogue, leader, regionIndex: 17, rng: () => 0.05 });
+    const escWin = resolveHoldupEscape({ playerEntity: pRogue, leader, regionIndex: 17, rng: () => 0.95 });
     assert.equal(escWin.outcome, HOLDUP_OUTCOME.ESCAPED_PICKPOCKET);
     assert.ok(escWin.goldDelta > 0);
 
     // Direct Fight
     assert.equal(resolveHoldupFight().startHostile, true);
+  });
+
+  it('caps dynamic Magic and Escape avoidance at 95% for 200/200 builds and ~65% at 100/100', () => {
+    const leaderLv10 = { level: 10 };
+    const p100Mage = makePlayer({ magicka: 100 });
+    p100Mage.skills[SKILLS.Destruction] = 100;
+    p100Mage.stats.Willpower = 100;
+    let magAvoid100 = 0;
+    for (let i = 0; i < 100; i++) {
+      p100Mage.magicka = 100;
+      if (resolveHoldupMagic({ playerEntity: p100Mage, leader: leaderLv10, rng: () => (i + 0.5) / 100 }).releaseSite) magAvoid100++;
+    }
+    assert.ok(magAvoid100 >= 60 && magAvoid100 <= 70, `100/100 magic avoid should be ~65%, got ${magAvoid100}%`);
+
+    const p100Rogue = makePlayer({ magicka: 0 });
+    p100Rogue.skills[SKILLS.Stealth] = 100;
+    p100Rogue.stats.Agility = 100;
+    let escAvoid100 = 0;
+    for (let i = 0; i < 100; i++) {
+      if (resolveHoldupEscape({ playerEntity: p100Rogue, leader: leaderLv10, rng: () => (i + 0.5) / 100 }).releaseSite) escAvoid100++;
+    }
+    assert.ok(escAvoid100 >= 60 && escAvoid100 <= 70, `100/100 escape avoid should be ~65%, got ${escAvoid100}%`);
+
+    const leaderLv3 = { level: 3 };
+    const p200 = makePlayer({ magicka: 200 });
+    p200.skills[SKILLS.Destruction] = 200;
+    p200.skills[SKILLS.Stealth] = 200;
+    p200.stats.Willpower = 200;
+    p200.stats.Agility = 200;
+    p200.stats.Luck = 100;
+    let magAvoid200 = 0;
+    let escAvoid200 = 0;
+    for (let i = 0; i < 100; i++) {
+      p200.magicka = 200;
+      if (resolveHoldupMagic({ playerEntity: p200, leader: leaderLv3, rng: () => (i + 0.5) / 100 }).releaseSite) magAvoid200++;
+      if (resolveHoldupEscape({ playerEntity: p200, leader: leaderLv3, rng: () => (i + 0.5) / 100 }).releaseSite) escAvoid200++;
+    }
+    assert.equal(magAvoid200, 95);
+    assert.equal(escAvoid200, 95);
+    assert.equal(resolveHoldupMagic({ playerEntity: p200, leader: leaderLv3, rng: () => 0.02 }).startHostile, true);
+    assert.equal(resolveHoldupEscape({ playerEntity: p200, leader: leaderLv3, rng: () => 0.02 }).startHostile, true);
   });
 
   it('integrates cleanly with createLivingSceneHost ChoiceWindow and minion removal', async () => {
