@@ -627,9 +627,11 @@ export function mwItemReport(
   }
   if (weapons && pickWeapon) {
     for (const [wName, wType] of Object.entries(DF_TO_MW_WEAPON)) {
+      const shapeKey = wName.toLowerCase().replace(/[^a-z]/g, '');
+      const shape = shapeKey === 'wakazashi' ? 'wakizashi' : shapeKey === 'battleaxe' ? 'waraxe' : shapeKey === 'waraxe' ? 'battleaxe' : shapeKey;
       for (const mName of Object.keys(DF_MATERIAL_RGB)) {
         if (mName === 'Leather' || mName === 'Chain' || mName === 'Chain2') continue;
-        const rec = pickWeapon(weapons, wType, mName);
+        const rec = pickWeapon(weapons, wType, mName, { shape });
         rows.push({
           family: 'weapon',
           item: `${mName} ${wName.replaceAll('_', ' ')}`,
