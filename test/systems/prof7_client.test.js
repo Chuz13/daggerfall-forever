@@ -548,8 +548,8 @@ test('PROF7 wiring: the street and the dungeon stamp and list their bodies for H
   assert.match(src('src/scenes/huntHost.js'), /return bodiesOf\(pool\.foes, stamps, \(f\) => pool\.corpseAt\?\.\(f\), \(f\) => pool\.corpseKeyOf\?\.\(f\)\);/);
   assert.match(src('src/scenes/exteriorFoes.js'), /corpseAt: corpseLens\.feetOf,/, 'where a body lies has one home (DT1)');
   assert.doesNotMatch(w, /held\(keys, 'SwingWeapon'\)/, 'the knife is drawn with E held - attack is the weapon\'s, and its swing modes hold the look');
-  // PIN MOVED (2026-10-01 part four, TOUCH-HOLD): the key named unless the knife's Use holds it
-  assert.match(src('src/scenes/huntHost.js'), /profession: 'hunting', label: used \? '' : keyLabel\('Interact'\),/);
+  // PIN MOVED (2026-10-01 part four, TOUCH-HOLD): skinning no longer requires holding Interact after starting
+  assert.match(src('src/scenes/huntHost.js'), /profession: 'hunting', label: '',\s*heldByUse: true,/);
   assert.match(w, /loom: \(\) => host\.modes\?\.loomHere\?\.\(\) \?\? null,/);
   assert.match(w, /stitchBand: \(\) => stitchBand\(\{ agility: liveStat\(playerEntity, 'agility'\), speed: liveStat\(playerEntity, 'speed'\) \}\),/);
   assert.match(w, /clothing: \(\) => \(playerEntity\?\.gender === 'female' \? 'WomensClothing' : 'MensClothing'\),/);
@@ -585,4 +585,47 @@ test('PROF7 wiring: the street and the dungeon stamp and list their bodies for H
   assert.equal(recipeById('knife:iron').templateIndex, SKINNING_KNIFE.templateIndex);
   assert.equal(TRACE_ACT.startDeg < TRACE_ACT.spanYawDeg, true);
   void bodyKey;
+});
+
+test('PROF7 regression: starting skinning via Interact (E / host.press()) on a felled rat lets the player trace the line with mouse look alone (held: false) and accepts Float32Array corpse positions', async () => {
+  const asked = [];
+  const door = {
+    account: () => 'acct-1',
+    state: async () => ({ ok: true, data: { day: utcDayOfMs(NOON * 1000), character: 'c1', tracks: [{ profession: 'hunting', xp: xpForRank(10), rank: 10, specs: { 50: null, 100: null } }], today: {}, taken: [], stores: [], caps: { stores: 5000, withdraw: 200, highHides: 3 }, hunt: { hides: 0, high: 0 } } }),
+    pixels: async () => ({ ok: true, data: { pixels: [], dungeons: [] } }),
+    harvest: async (b) => {
+      asked.push(b);
+      return { ok: true, data: { node: b.node, kind: b.kind, material: 'hide:rat', qty: 1, xp: 10, track: { profession: 'hunting', xp: xpForRank(10) + 10, rank: 10 }, today: 1, hunt: { hides: 1, high: 0 } } };
+    },
+  };
+  const book = createProfBook({ door, storage: memStorage(), character: () => 'c1', now: () => NOON * 1000, sleep: noWait });
+  await book.refresh();
+  setForagingHost({ world: () => WILDS });
+  const h = huntStand(book, { entity: { items: [knifeOf()] } });
+  try {
+    const rat = h.kill(MOBILE_TYPES.Rat, [0, 0, 2.0]);
+    rat.corpseMarker.pos = new Float32Array([0, 0, 2.0]);
+    h.lookAt(rat);
+    h.host.tick(0.016);
+    assert.equal(h.host.target?.node.kind, 'body');
+    assert.equal(h.host.press(), true);   // E press (click = false)
+    h.host.tick(0.001);
+    assert.equal(h.said.meter?.state?.kind, 'trace');
+    assert.equal(h.said.label, '');
+    const at0 = h.lookAt(rat);
+    const pts = h.said.meter.state.points;
+    for (let i = 0; i <= 40 && h.host.acting(); i++) {
+      const u = (i / 40) * (pts.length - 1);
+      const k = Math.min(pts.length - 2, Math.floor(u)), t = u - k;
+      h.view.yaw = -at0.yaw + pts[k][0] + (pts[k + 1][0] - pts[k][0]) * t;
+      h.view.pitch = -at0.pitch + pts[k][1] + (pts[k + 1][1] - pts[k][1]) * t;
+      h.input = { held: false, attack: false, choice: false };
+      h.host.tick(0.05);
+    }
+    assert.equal(h.host.acting(), false, 'trace completes without holding E');
+    await answered(book);
+    assert.equal(asked.length, 1);
+    assert.equal(asked[0].act.clean, true);
+    assert.equal(h.entity.items[0].currentCondition, 49);
+  } finally { h.done(); setForagingHost(null); }
 });

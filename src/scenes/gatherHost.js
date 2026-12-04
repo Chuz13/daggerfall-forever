@@ -790,7 +790,7 @@ export function createGatherHost(deps) {
   /** PROF7: a loose node's place now, lifted for the look - null once it is gone. */
   function looseAt(n) {
     const w = n.at?.();
-    return Array.isArray(w) ? [w[0], w[1] + (n.lift ?? 0.3), w[2]] : null;
+    return isVec3(w) ? [w[0], w[1] + (n.lift ?? 0.3), w[2]] : null;
   }
   /** TOOL-USE: `tool` - the template whose Use asks, null for E. */
   /** PROF-MENU: `byPress` - a row pressed by the click or picked from the list: no key is held for the act, so the press
