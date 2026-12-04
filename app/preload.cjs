@@ -74,6 +74,12 @@ contextBridge.exposeInMainWorld('daggerShell', {
   // ESC-LOCK (2026-09-27): a pointer-lock request the page lost for want of a gesture (an Escape close after the
   // player ended the lock) is re-run by the main process AS a gesture (src/player/pointerLock.js shellRelock)
   relockPointer: () => ipcRenderer.send('dagger:relock'),
+  setPointerLockState: (locked) => ipcRenderer.send('dagger:lock-state', !!locked),
+  onEscapeUnlock: (cb) => {
+    const fn = () => cb();
+    ipcRenderer.on('dagger:escape-unlock', fn);
+    return () => ipcRenderer.removeListener('dagger:escape-unlock', fn);
+  },
   // DA8: { version, manual } - `manual` when this copy updates by hand (the notice transport)
   onUpdateReady: (cb) => {
     updateListeners.push(cb);

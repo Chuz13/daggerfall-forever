@@ -28,6 +28,7 @@
 // reads no ARENA2 at all, so the readiness gate differs by skin.
 import { isEnhanced } from '../systems/uiSkin.js';
 import { mountEnhancedChunk } from './enhanced/enhancedChunk.js';   // MENU1: the one lazy-chunk door
+import { relockAfterOverlayClose } from '../player/pointerLock.js';
 import { registerOverlay } from './enhanced/enhancedOverlays.js';   // PX28: Tab puts it away
 import { SpellbookWindow, spellbookArtLoaded } from './spellbookWindow.js';
 import { setSpellQuickslot } from '../systems/quickslots.js';   // QS8 (the drop's QS7, renamed - QS7 is one mode, one dispatch): a spell readied from the book becomes the spell slot's
@@ -108,6 +109,7 @@ function enhancedSpellbookOverlay(shared, onClose) {
     try { host?.remove(); } catch { /* ditto */ }
     host = null; view = null;
     onClose?.();
+    relockAfterOverlayClose();
   };
   const mount = () => {
     if (host || done) return;

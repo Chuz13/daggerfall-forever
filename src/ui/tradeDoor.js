@@ -11,6 +11,7 @@
 import { isEnhanced } from '../systems/uiSkin.js';
 import { mountEnhancedChunk } from './enhanced/enhancedChunk.js'; // MENU1: the one lazy-chunk door
 import { registerOverlay } from './enhanced/enhancedOverlays.js';
+import { relockAfterOverlayClose } from '../player/pointerLock.js';
 import { NativeTradeWindow, preloadTradeArt, tradeArtLoaded } from './native/nativeTrade.js';
 import { racialSuppressInventory } from '../systems/lycanthropy.js'; // DISC10-E L3: the trade window's inherited refusal
 import { messageBox } from '../systems/notify.js'; // DISC10-E L3: DaggerfallUI.MessageBox
@@ -77,6 +78,7 @@ function enhancedTradeOverlay(hooks) {
     view = null;
     host.remove();
     fired = true; // last: `done` must not read true while the DOM is up
+    relockAfterOverlayClose();
   };
   unregister = registerOverlay(close);
 

@@ -153,4 +153,8 @@ test('ESC-LOCK (2): the desktop app\'s bridge - the preload asks, the main proce
   assert.match(rd('app/preload.cjs'), /relockPointer: \(\) => ipcRenderer\.send\('dagger:relock'\),/);
   assert.match(rd('app/main.cjs'), /ipcMain\.on\('dagger:relock', \(e\) => \{ e\.sender\.executeJavaScript\('globalThis\.__daggerRelock\?\.\(\)', true\)\.catch\(\(\) => \{\}\); \}\);/,
     'a FIXED script, and `true` is executeJavaScript\'s userGesture');
+  assert.match(rd('app/preload.cjs'), /setPointerLockState: \(locked\) => ipcRenderer\.send\('dagger:lock-state', !!locked\),/);
+  assert.match(rd('app/preload.cjs'), /onEscapeUnlock:/);
+  assert.match(rd('app/main.cjs'), /before-input-event/);
+  assert.match(rd('app/main.cjs'), /dagger:escape-unlock/);
 });

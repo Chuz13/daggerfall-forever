@@ -42,6 +42,21 @@ import { isTouchDevice } from '../ui/touch/touchDevice.js'; // RPT1026-MISC TOUC
 
 let _errBound = false;
 const nowMs = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+let _boundCanvas = null;
+let _boundWindowUp = null;
+let _cooldownRetryTimer = null;
+let _escapeUpCleanup = null;
+
+function _cancelPendingRelocks() {
+  if (_cooldownRetryTimer != null) {
+    clearTimeout(_cooldownRetryTimer);
+    _cooldownRetryTimer = null;
+  }
+  if (_escapeUpCleanup) {
+    _escapeUpCleanup();
+    _escapeUpCleanup = null;
+  }
+}
 
 // ESC-LOCK: the page's own releases, stamped, so a lock loss the page
 // asked for is never read as the player's Escape.
@@ -98,6 +113,7 @@ let _cursorActive = false;
 export const cursorActive = () => _cursorActive;
 export const setCursorActive = (b) => {
   _cursorActive = !!b;
+  if (_cursorActive) _cancelPendingRelocks();
 };
 export function toggleCursorActive(canvas) {
   _cursorActive = !_cursorActive;
@@ -122,6 +138,7 @@ export const cursorHeld = () => _cursorHolds.size > 0;
 export function holdCursor() {
   const hold = {};
   _cursorHolds.add(hold);
+  _cancelPendingRelocks();
   releaseLook();
   return () => _cursorHolds.delete(hold) && _cursorHolds.size === 0;
 }
@@ -282,7 +299,16 @@ export function bindCursorToggle(canvas, isWindowUp = () => false, actionsOf = n
   // keyup), so the hosts' ladders open the pause on the ONE press. It
   // waits ESCAPE_DELIVERY_MS for the browser that hands the page its
   // own Escape - that one is not delivered twice.
+  _boundCanvas = canvas;
+  _boundWindowUp = isWindowUp;
   let held = typeof document !== 'undefined' && document.pointerLockElement === canvas;
+  globalThis.daggerShell?.setPointerLockState?.(held);
+  const offEscUnlock = globalThis.daggerShell?.onEscapeUnlock?.(() => {
+    if (typeof document !== 'undefined' && document.pointerLockElement === canvas) {
+      releaseLook();
+      deliverEscape();
+    }
+  });
   let pending = null;
   let lastTouch = -Infinity; // TOUCH-UNLOCK: the last touch event, on the capture phase - before Gecko's unlock posts
   const onTouch = () => {
@@ -294,6 +320,8 @@ export function bindCursorToggle(canvas, isWindowUp = () => false, actionsOf = n
     const now = typeof document !== 'undefined' && document.pointerLockElement === canvas;
     const lost = held && !now;
     held = now;
+    globalThis.daggerShell?.setPointerLockState?.(now);
+    if (now) _cancelPendingRelocks();
     if (!lost) return;
     const at = nowMs();
     if (at - _pageReleaseAt < PAGE_RELEASE_MS || quiet()) return;
@@ -326,6 +354,13 @@ export function bindCursorToggle(canvas, isWindowUp = () => false, actionsOf = n
   };
   if (typeof document !== 'undefined') document.addEventListener?.('pointerdown', onDown, true);
   return () => {
+    if (_boundCanvas === canvas) {
+      _boundCanvas = null;
+      _boundWindowUp = null;
+    }
+    _cancelPendingRelocks();
+    offEscUnlock?.();
+    globalThis.daggerShell?.setPointerLockState?.(false);
     if (keyHoldActive) {
       keyHoldActive = false;
       if (!wasCursorActiveBeforeHold) {
@@ -454,6 +489,14 @@ export function requestLook(canvas) {
       p.catch((err) => {
         if (err?.name !== 'NotSupportedError') {
           shellRelock(canvas);
+          if (err?.name === 'SecurityError' && typeof setTimeout === 'function' && !_cooldownRetryTimer) {
+            _cooldownRetryTimer = setTimeout(() => {
+              _cooldownRetryTimer = null;
+              if (_cursorActive || _cursorHolds.size || overlayOpen() || _boundWindowUp?.() || !pageHasFocus()) return;
+              if (typeof document !== 'undefined' && document.pointerLockElement === canvas) return;
+              requestLook(canvas);
+            }, 1350);
+          }
           return;
         } // ESC-LOCK (2)
         try {
@@ -471,6 +514,8 @@ export function requestLook(canvas) {
 
 /** Exit pointer lock (no-op when not held). */
 export function releaseLook() {
+  _cancelPendingRelocks();
+  _lastRequestAt = -Infinity;
   if (typeof document !== 'undefined' && document.pointerLockElement) {
     _pageReleaseAt = nowMs(); // ESC-LOCK: the page's own release is never the player's Escape
     try {
@@ -479,6 +524,26 @@ export function releaseLook() {
       /* non-fatal */
     }
   }
+}
+
+/** Re-acquire pointer lock right after an enhanced overlay closes without a successor.
+ *  When closed via Escape, defers until Escape keyup (Firefox Escape-keyup unlock guard). */
+export function relockAfterOverlayClose({ viaEscape = false } = {}) {
+  const canvas = _boundCanvas;
+  if (!canvas || _cursorActive || _cursorHolds.size || overlayOpen()) return;
+  if (!viaEscape) {
+    requestLook(canvas);
+    return;
+  }
+  _cancelPendingRelocks();
+  if (typeof addEventListener !== 'function') return;
+  const onKeyUp = (e) => {
+    if (e.code !== 'Escape') return;
+    _cancelPendingRelocks();
+    if (!_cursorActive && !_cursorHolds.size && !overlayOpen()) requestLook(canvas);
+  };
+  addEventListener('keyup', onKeyUp, true);
+  _escapeUpCleanup = () => removeEventListener('keyup', onKeyUp, true);
 }
 
 /** One per host, called every frame with "is a window up". Releases

@@ -38,6 +38,7 @@
 import { isEnhanced } from '../systems/uiSkin.js';
 import { mountEnhancedChunk } from './enhanced/enhancedChunk.js';   // MENU1: the one lazy-chunk door
 import { registerOverlay } from './enhanced/enhancedOverlays.js';   // PX28: Tab puts it away
+import { relockAfterOverlayClose } from '../player/pointerLock.js';
 import { NativeInventoryWindow, inventoryArtLoaded } from './native/nativeInventory.js';
 import { closeSession, holdChestSave } from '../systems/inventorySession.js';
 import { immersiveFootsteps } from '../systems/immersiveFootsteps.js';   // AUDIT-IF F5: the enhanced skin's close refreshes the mod's armour slots too
@@ -139,8 +140,8 @@ function enhancedInventoryOverlay(deps) {
   let unregister = () => {};   // PX28: Tab must be able to put the pack away
   const gate = { saving: false, saved: false };
 
-  const close = () => {
-    if (fired || holdChestSave(gate, deps.loot, close)) return;
+  const close = (opts = null) => {
+    if (fired || holdChestSave(gate, deps.loot, () => close(opts))) return;
     unregister();
     // THE PILE IS READ BEFORE THE UNMOUNT, which clears the view's
     // state. A drop that mints nothing is not a visible bug - it looks
@@ -160,6 +161,7 @@ function enhancedInventoryOverlay(deps) {
     // player in enhanced mode changed boots and walked five seconds in the old pair. (Not in closeSession itself:
     // systems/inventorySession.js is upstream of transport.js, which the component imports - a cycle.)
     immersiveFootsteps.onInventoryClose(deps.entity ?? null);
+    if (!opts?.handoff) relockAfterOverlayClose({ viaEscape: !!opts?.viaEscape });
   };
   unregister = registerOverlay(close);
 

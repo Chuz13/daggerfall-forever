@@ -45,9 +45,9 @@
 // ═══════════════════════════════════════════════════════════════════
 
 import { injectEnhancedStyle, injectEnhancedFonts } from './enhanced/enhancedStyle.js';
-import { closeTopOverlay, registerOverlay } from './enhanced/enhancedOverlays.js';   // PX28; AUDIT CHAT C1: the dial is on the stack like every other enhanced overlay
+import { closeTopOverlay, registerOverlay, overlayOpen } from './enhanced/enhancedOverlays.js';   // PX28; AUDIT CHAT C1: the dial is on the stack like every other enhanced overlay
 import { isEnhanced } from '../systems/uiSkin.js';
-import { requestLook } from '../player/pointerLock.js';   // PL3: the dial gives the pointer back when it goes
+import { requestLook, releaseLook } from '../player/pointerLock.js';   // PL3: the dial gives the pointer back when it goes
 import { eventMeans } from './input.js';   // KB1: the key that opened it is the registry's QuickDial
 
 const el = (t, cls, txt) => {
@@ -132,11 +132,11 @@ export function mountPixelDial(hostEl, { entries = [], onClose = () => {} } = {}
     // singleton is cleared by onClose, and a commit that tore the root
     // down behind its back left _open holding a dead handle, which the
     // player's next Tab spent raising nothing.
-    close();              // the dial leaves FIRST — the window it opens
+    close(true);          // the dial leaves FIRST — the window it opens
     entry.open();         // must not find the dial still eating keys
   }
 
-  function close() { unmount(); onClose(); }
+  function close(handoff = false) { unmount(); onClose(handoff); }
 
   function unmount() {
     if (keyHandler) globalThis.removeEventListener('keydown', keyHandler, { capture: true });
@@ -203,10 +203,10 @@ export function openPixelDial(entries) {
   // canvas click found nothing in the way. The element that held the
   // lock is remembered and asked for again as the dial goes.
   const lockEl = document.pointerLockElement;
-  document.exitPointerLock?.();
+  releaseLook();
   const handle = mountPixelDial(document.body, {
     entries,
-    onClose: () => { _open = null; if (lockEl) requestLook(lockEl); },
+    onClose: (handoff = false) => { _open = null; if (!handoff && lockEl && !overlayOpen()) requestLook(lockEl); },
   });
   const inner = handle.unmount;
   handle.unmount = () => { inner(); _open = null; };

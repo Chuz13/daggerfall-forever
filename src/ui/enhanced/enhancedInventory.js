@@ -57,6 +57,7 @@
 // ═══════════════════════════════════════════════════════════════════
 
 import { isRestItem } from '../../systems/rest/restItems.js';   // REST6: the seven's card lines
+import { releaseLook } from '../../player/pointerLock.js';
 import { getPref, setPref } from '../../systems/uiPrefs.js';   // PLUS7: getPref, the hover card's switch; PACK-PHONE: setPref, the phone's Body
 import { USE_PENDING, powersRows, INFO_TEXT_POWERS } from '../native/nativeInventory.js';   // PLUS10: the Info box's powers record
 import { itemInfoRows, questLetterName } from '../../systems/item/itemInfo.js';   // PLUS10: the classic Info popup's own text
@@ -1562,18 +1563,18 @@ function use(item, collection = deps.items?.() ?? [], target = null) {
     const open = deps.openBook, say = deps.say, fail = act.failText;
     // HAND OVER, THEN CLOSE - the reader's failure callback reports via HUD say if unmounted.
     open(act.item, () => { say?.(fail); notice = fail; render(); });
-    onExit();
+    onExit({ handoff: true });
     return;
   }
   if (act.kind === 'openSpellbook') {
     const open = deps.openSpellbook;
-    onExit();   // CLOSE, THEN HAND OVER - no callback, so free the slot
+    onExit({ handoff: true });   // CLOSE, THEN HAND OVER - no callback, so free the slot
     open();
     return;
   }
   if (act.kind === 'openPotionMaker') {
     const open = deps.openPotionMaker;
-    onExit();
+    onExit({ handoff: true });
     open();
     return;
   }
@@ -1585,7 +1586,7 @@ function use(item, collection = deps.items?.() ?? [], target = null) {
   }
   if (act.kind === 'openPortal') {
     const openPortal = deps.openPortal;
-    onExit();   // PORTAL1: the camp's law - the map takes the slot the pack leaves
+    onExit({ handoff: true });   // PORTAL1: the camp's law - the map takes the slot the pack leaves
     openPortal(act.item, collection);
     return;
   }
@@ -4760,20 +4761,18 @@ function onKey(e) {
     // function`): THE HOOK IS READ BEFORE ANYTHING CLOSES - the file's own law at the close arm above - because
     // `onExit` unmounts, and the unmount clears `deps` to `{}` before this line ran on it.
     const openCharSheet = deps.openCharSheet;
-    onExit();                 // the pack's own close law runs FIRST...
+    onExit({ handoff: true });                 // the pack's own close law runs FIRST...
     openCharSheet();          // ...and this replaces the slot it just freed
     return;
   }
   if (overlayAction(e) !== 'back' && !acts.includes('Inventory')) return;
   e.preventDefault();
   e.stopPropagation();
-  if (!e.repeat) onExit();
+  if (!e.repeat) onExit({ viaEscape: e.code === 'Escape' });
 }
 
 function releaseLock() {
-  try {
-    if (typeof document !== 'undefined' && document.pointerLockElement) document.exitPointerLock();
-  } catch { /* a browser that refuses is a browser with no lock to drop */ }
+  releaseLook();
 }
 
 export function mountEnhancedInventory(hostEl, d = {}) {

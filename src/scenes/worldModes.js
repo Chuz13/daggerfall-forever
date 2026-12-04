@@ -13274,8 +13274,10 @@ export function createWorldModes(host) {
       // c2/S8: the DOWN route carries the modifiers with it - DFU's
       // double-click and debug-teleport handlers poll Input.GetKey at
       // the click, and this seam is the port's only reader of that.
+      const hadDungeonOverlay = !!dungeonCtx.uiOverlayActive;
       if (vd) dungeonCtx.overlayPointer?.('down', vd[0], vd[1], e.button, { ctrl: !!e.ctrlKey, shift: !!e.shiftKey });
       if (vd) dungeonCtx.overlayClick?.(vd[0], vd[1], e.button === 2, e.button === 1);   // G5: the middle button too
+      if (hadDungeonOverlay && !dungeonCtx.uiOverlayActive) host.relock?.();
       return true;   // an open window withholds the pointer lock, as in dungeon.js
     }
     // The guard is on the WINDOW, not on its click method: an open
@@ -13315,8 +13317,10 @@ export function createWorldModes(host) {
     // c2/S4 rule, and the reason its pin counts routes per host).
     if (v) interiorOverlay?.pointer?.('down', v[0], v[1], e.button, { ctrl: !!e.ctrlKey, shift: !!e.shiftKey });   // STATUS-LIVE: the gate above is the PAUSE, so the slot read is optional - the latch can be up for a window the stack holds beneath a hand-written slot write
     if (v) interiorOverlay?.click?.(v[0], v[1], e.button === 2, e.button === 1);   // I4: the remove gesture rides the button; G5: the middle one cycles the drop archive
+    const hadInteriorOverlay = !!interiorOverlay;
     if (interiorOverlay?.done) interiorOverlay = null;
     interiorWindows.reconcile(interiorOverlay);   // ROAD-B B1: the click's drain is PopWindow too
+    if (hadInteriorOverlay && !interiorOverlay) host.relock?.();
     return true;
   }
 
@@ -13361,7 +13365,9 @@ export function createWorldModes(host) {
     }
     if (mode !== 'dungeon' || !dungeonCtx?.uiOverlayActive) return false;
     const v = pointerNative(e);
+    const hadDungeonOverlay = !!dungeonCtx.uiOverlayActive;
     dungeonCtx.overlayPointer?.('up', v ? v[0] : -1, v ? v[1] : -1, e.button);
+    if (hadDungeonOverlay && !dungeonCtx.uiOverlayActive) host.relock?.();
     return true;
   }
 
