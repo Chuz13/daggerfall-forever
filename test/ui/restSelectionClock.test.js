@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { RestWindow } from '../../src/ui/restWindow.js';
+import { RestWindow, restVitalsLine } from '../../src/ui/restWindow.js';
 import { CLASSIC_GAME_START_TIME, MINUTES_PER_DAY } from '../../src/systems/gameDate.js';
 
 function mkEl(tag) {
@@ -166,4 +166,29 @@ test('classic RestWindow selection screen shows current time without changing st
     '',
     'Esc - never mind',
   ]);
+});
+
+test('enhanced and classic hours prompts show current time and restVitalsLine formats max fatigue/magicka', async () => {
+  await withEnhancedRest({ nowMinutes: () => CLASSIC_GAME_START_TIME }, async ({ host }) => {
+    button(host, 'Rest for a While').onclick();
+    assert.equal(byClass(host, 'hours-clock')[0].textContent, 'Current time 13:30');
+    button(host, 'Back').onclick();
+    button(host, 'Loiter').onclick();
+    assert.equal(byClass(host, 'hours-clock')[0].textContent, 'Current time 13:30');
+  });
+
+  const timedWin = new RestWindow(classicDeps({ nowMinutes: () => CLASSIC_GAME_START_TIME }));
+  timedWin.state = 'hours';
+  timedWin.mode = 'timed';
+  timedWin.value = '4';
+  assert.deepEqual(timedWin.hoursLines(), ['Current time 13:30', '', 'Rest how many hours : 4_']);
+
+  assert.equal(
+    restVitalsLine({ health: 10, maxHealth: 20, fatigue: 50, maxFatigue: 100, magicka: 30, maxMagicka: 80 }),
+    'Health 10/20  Fatigue 50/100  Magicka 30/80',
+  );
+  assert.equal(
+    restVitalsLine({ health: 10, maxHealth: 20, fatigue: 50, magicka: 30 }),
+    'Health 10/20  Fatigue 50  Magicka 30',
+  );
 });

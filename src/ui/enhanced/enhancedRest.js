@@ -19,7 +19,7 @@ import { normalizeCode } from '../../systems/dialogShortcuts.js';   // AUDIT PAR
 import { getBinding } from '../../systems/inputActions.js';
 import { bindings } from '../input.js';   // B5: the live InputManager registry, as restWindow.js reads it
 import { localizedText } from '../../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
-import { restClockLine } from '../restWindow.js';   // AUDIT LIVED1 O (U3): the classic window's clock line, one home for its words
+import { restClockLine, restVitalsLine } from '../restWindow.js';   // AUDIT LIVED1 O (U3): the classic window's clock line, one home for its words
 import { REST_ACT_TEXT, ambushNight, actAtChannelEnd, channelBroken, channelHealTick, campNightStep } from '../../systems/rest/restAct.js';   // REST1: the act's words   // AUDIT REST-PARTY A2: and the night it runs
 import { setNecroRestManaLock } from '../../systems/worldTick.js';
 
@@ -287,13 +287,18 @@ export function mountEnhancedRest(hostEl, deps, ignoreAllocatedBed = false) {
     _actRefs.fill.style.width = `${Math.round(frac * 100)}%`;
   }
 
-  function selectionCard() {
-    const c = el('div', 'card');
-    c.append(el('h2', null, 'Rest'));
+  function currentClockLine() {
     const wm = deps.sharedMinutes?.();
     const nm = deps.nowMinutes?.();
     const mins = Number.isFinite(wm) ? wm : Number.isFinite(nm) ? nm : null;
-    if (mins != null) c.append(el('p', 'clock-line selection-clock', restClockLine(mins, { ownClock: false })));
+    return mins != null ? restClockLine(mins, { ownClock: false }) : null;
+  }
+
+  function selectionCard() {
+    const c = el('div', 'card');
+    c.append(el('h2', null, 'Rest'));
+    const clock = currentClockLine();
+    if (clock) c.append(el('p', 'clock-line selection-clock', clock));
     const acts = el('div', 'acts selection-acts');
     const btn = (label, onClick) => { const b = el('button', 'act', label); b.onclick = onClick; acts.append(b); };
     btn('Rest for a While', () => continueRest('while', false));
@@ -359,6 +364,8 @@ export function mountEnhancedRest(hostEl, deps, ignoreAllocatedBed = false) {
     const c = el('div', 'card');
     // L10N3d: DFU's field labels (DaggerfallRestWindow.cs:616, :697), asked here as the card's question
     c.append(el('h2', null, overlay.mode === 'loiter' ? localizedText('loiterHowManyHours', 'Loiter how many hours?') : localizedText('restHowManyHours', 'Rest how many hours?')));
+    const clock = currentClockLine();
+    if (clock) c.append(el('p', 'clock-line hours-clock', clock));
     const input = el('input', 'hours-field');
     input.type = 'number'; input.min = '1'; input.max = String(MAX_REST_HOURS);
     input.value = overlay._hoursValue;
@@ -450,7 +457,7 @@ export function mountEnhancedRest(hostEl, deps, ignoreAllocatedBed = false) {
     // AUDIT PARTY-REST: until-healed's meter is the health itself (the session never counts its hours down)
     const frac = overlay.mode === 'full' ? ((vit?.maxHealth ?? 0) > 0 ? (vit.health ?? 0) / vit.maxHealth : 0) : done / total;
     _restingRefs.fill.style.width = `${Math.max(0, Math.min(100, frac * 100))}%`;
-    _restingRefs.vitalsLine.textContent = vit ? `Health ${vit.health}/${vit.maxHealth}  Fatigue ${vit.fatigue}  Magicka ${vit.magicka}` : '';
+    _restingRefs.vitalsLine.textContent = vit ? restVitalsLine(vit) : '';
     if (vit && isEnhancedPlus()) _restingRefs.vitalsLine.replaceChildren(...plusVitals(vit));   // PLUS6: the same three numbers as three readouts under Plus
     const wm = deps.sharedMinutes?.();
     const nm = deps.nowMinutes?.();
@@ -463,7 +470,9 @@ export function mountEnhancedRest(hostEl, deps, ignoreAllocatedBed = false) {
 
   /** PLUS6: the resting line's three numbers, one readout each. */
   function plusVitals(vit) {
-    return [['Health', `${vit.health}/${vit.maxHealth}`], ['Fatigue', vit.fatigue], ['Magicka', vit.magicka]].map(([k, v]) => {
+    const fat = vit.maxFatigue != null ? `${vit.fatigue}/${vit.maxFatigue}` : vit.fatigue;
+    const mag = vit.maxMagicka != null ? `${vit.magicka}/${vit.maxMagicka}` : vit.magicka;
+    return [['Health', `${vit.health}/${vit.maxHealth}`], ['Fatigue', fat], ['Magicka', mag]].map(([k, v]) => {
       const b = el('span', 'rv');
       b.append(el('span', 'rv-k', k), el('span', 'rv-v', String(v)));
       return b;
