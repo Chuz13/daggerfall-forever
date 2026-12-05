@@ -12,7 +12,8 @@ import { registerItemUseHandler } from '../item/itemTemplates.js';
 import { addItem, addGoldPieces, goldStack, registerTakeListener } from '../inventory.js';
 import { equipTableOf, EQUIP_SLOTS } from '../equip.js';
 import { registerEntityFold, registerWeaponDamageMod, registerWeaponBlowMod, computeEntityMods, newMods } from '../entityMods.js';
-import { registerPlayerStrikeListener } from '../../combat/formulas.js';
+import { registerPlayerStrikeListener, enemyEntityGroup, ENEMY_GROUPS } from '../../combat/formulas.js';
+import { registerPlayerDamageMod } from '../../characters/playerEntity.js';
 import { registerAbsorptionChance, spellAbsorptionChance } from '../absorption.js';
 import { cureAllPoisons, cureDiseasesInfectionsLast } from '../effects.js';
 import { savingChance, elementalResistanceChance, careerTolerance, EFFECT_FLAGS } from '../spellcast.js';
@@ -400,7 +401,89 @@ registerItemUseHandler(597, (item, collection, /** @type {any} */ opts = {}) => 
   };
 });
 
-// ── 12 Gear & Pack Powers on Existing Registries ───────────────────
+// ── 4 Wave-2 Utility Handlers (598, 599, 600, 700) ──────────────────
+function addPermanentStatWithOverflow(entity, stat, delta) {
+  if (!entity?.stats) return;
+  const cur = Number(entity.stats[stat] ?? 50);
+  const next = cur + delta;
+  const overflow = Math.max(0, next - 100);
+  entity.stats[stat] = Math.min(100, next);
+  if (overflow > 0) {
+    const state = _esRelicsState();
+    state.statOverflows[stat] = Math.min(40, (state.statOverflows[stat] ?? 0) + overflow);
+  }
+}
+
+// 598: Folium Discognitum
+registerItemUseHandler(598, (item, collection, /** @type {any} */ opts = {}) => {
+  const { entity } = opts;
+  if (!entity?.stats) return null;
+  for (const stat of ['intelligence', 'willpower', 'personality']) {
+    addPermanentStatWithOverflow(entity, stat, 3);
+  }
+  removeFromCollection(collection, item);
+  if (entity.items && entity.items !== collection) removeFromCollection(entity.items, item);
+  computeEntityMods(entity);
+  return {
+    kind: 'text',
+    text: t('esrelic.folium.used', 'You study the Folium Discognitum. Intelligence, Willpower, and Personality each rise by 3.'),
+  };
+});
+
+// 599: Mysterium Xarxes
+registerItemUseHandler(599, (item, collection, /** @type {any} */ opts = {}) => {
+  const { entity, rolls = Math.random } = opts;
+  if (!entity) return null;
+  let burned = 0;
+  if (rolls() < 0.3) {
+    const fireRes = Math.min(100, Math.max(0, entity._mods?.resist?.fire ?? 0));
+    const dmg = Math.max(1, Math.round(80 * (1 - fireRes / 100)));
+    if (Number.isFinite(entity.health)) {
+      entity.health = Math.max(1, entity.health - dmg);
+    }
+    burned = dmg;
+  }
+  if (Array.isArray(entity.skills)) {
+    const cur = Number(entity.skills[SKILLS.Destruction] ?? 0);
+    const cap = cur > 100 ? 200 : 100;
+    entity.skills[SKILLS.Destruction] = Math.min(cap, cur + 8);
+  }
+  removeFromCollection(collection, item);
+  if (entity.items && entity.items !== collection) removeFromCollection(entity.items, item);
+  computeEntityMods(entity);
+  return {
+    kind: 'text',
+    text: burned > 0
+      ? t('esrelic.xarxes.burned', 'The Mysterium Xarxes scorches you for {dmg} fire damage, but grants +8 Destruction.', { dmg: burned })
+      : t('esrelic.xarxes.used', 'You decipher the Mysterium Xarxes and permanently gain +8 Destruction.'),
+  };
+});
+
+// 600: Totem of Claw and Fang (passive in pack)
+registerItemUseHandler(600, () => ({
+  kind: 'text',
+  text: t('esrelic.totem.used', 'The Totem of Claw and Fang pulses in your pack (+10 Critical Strike; +25% melee & +15 Speed in beast form).'),
+}));
+
+// 700: Eye of Baan Dar
+registerItemUseHandler(700, (_item, _collection, /** @type {any} */ opts = {}) => {
+  const { entity, nowMinute } = opts;
+  const state = _esRelicsState();
+  const now = nowOf(entity, nowMinute);
+  const rem = cdLeft('eyeBaanDar', now);
+  if (rem > 0) {
+    return { kind: 'text', refused: true, text: t('esrelic.cooldown', 'This relic must recharge ({t} remaining).', { t: formatCdText(rem) }) };
+  }
+  state.cooldowns.eyeBaanDar = now + 360;
+  state.buffs.eyeBaanDarUntil = now + 20;
+  computeEntityMods(entity);
+  return {
+    kind: 'text',
+    text: t('esrelic.eyebaandar.used', 'The Eye of Baan Dar shrouds you in trickster shadow (+30 Stealth & +25% ambush damage for 20m).'),
+  };
+});
+
+// ── Gear & Pack Powers on Existing Registries (Waves 1 & 2) ────────
 registerEntityFold('esRelicsWave1', (entity) => {
   /** @type {any} */
   const mods = newMods();
@@ -433,8 +516,8 @@ registerEntityFold('esRelicsWave1', (entity) => {
     for (let i = 0; i < mods.armorParts.length; i++) mods.armorParts[i] += 3;
   }
   if (worn.has('boots-of-blinding-speed')) {
-    mods.stats.speed = (mods.stats.speed ?? 0) + 60;
-    mods.statMax.speed = (mods.statMax.speed ?? 0) + 60;
+    mods.stats.speed = (mods.stats.speed ?? 0) + 100;
+    mods.statMax.speed = (mods.statMax.speed ?? 0) + 100;
   }
   if (itemByEsId(entity, 'zenithars-blessed-awl')) {
     mods.skills[SKILLS.Mercantile] = (mods.skills[SKILLS.Mercantile] ?? 0) + 10;
@@ -453,27 +536,131 @@ registerEntityFold('esRelicsWave1', (entity) => {
     mods.stats[stat] = (mods.stats[stat] ?? 0) + overflow;
     mods.statMax[stat] = (mods.statMax[stat] ?? 0) + overflow;
   }
+  if (state.statOverflows) {
+    for (const [stat, overflow] of Object.entries(state.statOverflows)) {
+      if (overflow > 0) {
+        mods.stats[stat] = (mods.stats[stat] ?? 0) + overflow;
+        mods.statMax[stat] = (mods.statMax[stat] ?? 0) + overflow;
+      }
+    }
+  }
+
+  // Wave 2 pack & active powers
+  if (itemByEsId(entity, 'totem-of-claw-and-fang')) {
+    if (entity.isInBeastForm) {
+      mods.stats.speed = (mods.stats.speed ?? 0) + 15;
+      mods.statMax.speed = (mods.statMax.speed ?? 0) + 15;
+    } else {
+      mods.skills[SKILLS.CriticalStrike] = (mods.skills[SKILLS.CriticalStrike] ?? 0) + 10;
+    }
+  }
+  if (itemByEsId(entity, 'eye-of-baan-dar')) {
+    mods.skills[SKILLS.Pickpocket] = (mods.skills[SKILLS.Pickpocket] ?? 0) + 15;
+    mods.skills[SKILLS.Stealth] = (mods.skills[SKILLS.Stealth] ?? 0) + 15;
+  }
+  if ((state.buffs.eyeBaanDarUntil ?? 0) > now) {
+    mods.skills[SKILLS.Stealth] = (mods.skills[SKILLS.Stealth] ?? 0) + 30;
+  }
+
+  // Wave 2 worn gear
+  if (worn.has('magebane')) {
+    mods.resist.magic = (mods.resist.magic ?? 0) + 15;
+  }
+  if (worn.has('escutcheon-of-chorrol')) {
+    mods.stats.endurance = (mods.stats.endurance ?? 0) + 10;
+    mods.statMax.endurance = (mods.statMax.endurance ?? 0) + 10;
+    for (let i = 0; i < mods.armorParts.length; i++) mods.armorParts[i] += 2;
+  }
+  if (worn.has('shield-of-the-crusader')) {
+    mods.skills[SKILLS.Restoration] = (mods.skills[SKILLS.Restoration] ?? 0) + 10;
+    mods.resist.magic = (mods.resist.magic ?? 0) + 15;
+    for (let i = 0; i < mods.armorParts.length; i++) mods.armorParts[i] += 2;
+  }
+  if (worn.has('helm-of-oreyn-bearclaw')) {
+    mods.stats.agility = (mods.stats.agility ?? 0) + 20;
+    mods.statMax.agility = (mods.statMax.agility ?? 0) + 20;
+    mods.stats.endurance = (mods.stats.endurance ?? 0) + 20;
+    mods.statMax.endurance = (mods.statMax.endurance ?? 0) + 20;
+  }
+  if (worn.has('fists-of-randagulf')) {
+    mods.stats.strength = (mods.stats.strength ?? 0) + 20;
+    mods.statMax.strength = (mods.statMax.strength ?? 0) + 20;
+    mods.stats.agility = (mods.stats.agility ?? 0) + 20;
+    mods.statMax.agility = (mods.statMax.agility ?? 0) + 20;
+    mods.skills[SKILLS.HandToHand] = (mods.skills[SKILLS.HandToHand] ?? 0) + 15;
+  }
+  if (worn.has('boots-of-the-apostle')) {
+    mods.fallLess += 0.5;
+    mods.stats.agility = (mods.stats.agility ?? 0) + 10;
+    mods.statMax.agility = (mods.statMax.agility ?? 0) + 10;
+  }
+  if (worn.has('mentors-ring')) {
+    mods.stats.intelligence = (mods.stats.intelligence ?? 0) + 10;
+    mods.statMax.intelligence = (mods.statMax.intelligence ?? 0) + 10;
+    mods.stats.willpower = (mods.stats.willpower ?? 0) + 10;
+    mods.statMax.willpower = (mods.statMax.willpower ?? 0) + 10;
+  }
+  if (worn.has('denstagmers-ring')) {
+    mods.resist.fire = (mods.resist.fire ?? 0) + 30;
+    mods.resist.frost = (mods.resist.frost ?? 0) + 30;
+    mods.resist.shock = (mods.resist.shock ?? 0) + 30;
+  }
+  if (worn.has('barilzars-mazed-band')) {
+    mods.skills[SKILLS.Mysticism] = (mods.skills[SKILLS.Mysticism] ?? 0) + 15;
+  }
+  if (worn.has('armlet-of-torug')) {
+    mods.stats.strength = (mods.stats.strength ?? 0) + 15;
+    mods.statMax.strength = (mods.statMax.strength ?? 0) + 15;
+    mods.stats.willpower = (mods.stats.willpower ?? 0) + 15;
+    mods.statMax.willpower = (mods.statMax.willpower ?? 0) + 15;
+    for (let i = 0; i < mods.armorParts.length; i++) mods.armorParts[i] += 2;
+  }
   return mods;
 });
 
 registerWeaponDamageMod('esRelicsWave1', (weapon, damage) => {
   if (weapon?.esArtifact === 'umbra') return Math.round(damage * 1.15);
+  if (weapon?.esArtifact === 'skull-crusher') return Math.round(damage * 1.2);
+  if (weapon?.esArtifact === 'daedric-crescent') return Math.round(damage * 1.15);
   return damage;
 });
 
-registerWeaponBlowMod('esRelicsWave1', (weapon, damage, attacker, _target, info) => {
+function targetIsTeamOrGroup(target, teamName, groupVal) {
+  if (!target) return false;
+  if (target.careerIndex != null && enemyEntityGroup(target.careerIndex) === groupVal) return true;
+  if (target.mobileType != null && ENEMY_BASICS[target.mobileType]?.team === teamName) return true;
+  return target.team === teamName;
+}
+
+registerWeaponBlowMod('esRelicsWave1', (weapon, damage, attacker, target, info) => {
   let dmg = damage;
   if (weapon?.esArtifact === 'goldbrand') dmg = Math.round(dmg * 1.15);
   if (weapon?.esArtifact === 'bow-of-shadows' && info?.unaware) dmg = Math.round(dmg * 1.25);
+  if (weapon?.esArtifact === 'scourge' && targetIsTeamOrGroup(target, 'Daedra', ENEMY_GROUPS.Daedra)) dmg = Math.round(dmg * 1.25);
+  if (weapon?.esArtifact === 'fang-of-haynekhtnamet') dmg = Math.round(dmg * 1.2);
+  if (weapon?.esArtifact === 'soul-sword') {
+    dmg = Math.round(dmg * (targetIsTeamOrGroup(target, 'Undead', ENEMY_GROUPS.Undead) ? 1.3 : 1.2));
+  }
+  if (weapon?.esArtifact === 'blade-of-woe' && (info?.unaware || info?.backstab)) dmg = Math.round(dmg * 1.35);
 
   if (attacker?.isPlayer && !attacker.peer) {
     const state = _esRelicsState();
     const now = nowOf(attacker);
     if ((state.buffs.phialFuryUntil ?? 0) > now) dmg = Math.round(dmg * 1.25);
+    if ((state.buffs.eyeBaanDarUntil ?? 0) > now && (info?.unaware || info?.backstab)) dmg = Math.round(dmg * 1.25);
+    if (attacker.isInBeastForm && itemByEsId(attacker, 'totem-of-claw-and-fang')) dmg = Math.round(dmg * 1.25);
     const blind = bootsBlindingState(attacker);
     if (blind.worn && blind.blindFraction > 0) {
       dmg = Math.max(1, Math.round(dmg * (1 - 0.2 * blind.blindFraction)));
     }
+  }
+  return dmg;
+});
+
+registerPlayerDamageMod('esRelicsWave2', (entity, dmg) => {
+  if (!entity?.isPlayer || entity.peer || !(dmg > 0)) return dmg;
+  if (wornEsRelicIds(entity).has('escutcheon-of-chorrol')) {
+    return Math.max(1, Math.round(dmg * 0.85));
   }
   return dmg;
 });
@@ -602,7 +789,7 @@ export function esRelicHudChips(entity, nowMinute) {
         lines: [
           t(
             'esrelic.buff.bootsBlind.desc',
-            '+60 Speed, but blinding glare dims vision ({blind}% blind, -{dmg}% blow damage). Raise Magic Resistance to 100% to clear it (current MR: {mr}%).',
+            '+100 Speed, but blinding glare dims vision ({blind}% blind, -{dmg}% blow damage). Raise Magic Resistance to 100% to clear it (current MR: {mr}%).',
             { blind: blindPct, dmg: blind.dmgPenaltyPct, mr: Math.round(blind.effectiveMr) },
           ),
         ],
@@ -614,17 +801,46 @@ export function esRelicHudChips(entity, nowMinute) {
         kind: 'buff',
         glyph: 'thriving',
         name: t('esrelic.buff.bootsBlind.name', 'Blinding Speed'),
-        foot: '+60',
+        foot: '+100',
         meta,
         lines: [
           t(
             'esrelic.buff.bootsClear.desc',
-            '+60 Speed with 100% Magic Resistance — blinding glare completely resisted.',
+            '+100 Speed with 100% Magic Resistance — blinding glare completely resisted.',
           ),
         ],
         tipFoot: null,
       });
     }
+  }
+
+  const eyeRem = Math.max(0, (state.buffs.eyeBaanDarUntil ?? 0) - now);
+  if (eyeRem > 0) {
+    const foot = formatCdText(eyeRem);
+    chips.push({
+      key: 'mod:esrelic:eye-baan-dar',
+      kind: 'buff',
+      glyph: 'stealth',
+      name: t('esrelic.buff.eyeBaanDar.name', "Trickster's Veil"),
+      foot,
+      blink: eyeRem <= 2,
+      meta,
+      lines: [t('esrelic.buff.eyeBaanDar.desc', '+30 Stealth and +25% ambush weapon damage from the Eye of Baan Dar.')],
+      tipFoot: t('esrelic.buff.remaining', '{t} remaining', { t: foot }),
+    });
+  }
+
+  if (entity.isInBeastForm && itemByEsId(entity, 'totem-of-claw-and-fang')) {
+    chips.push({
+      key: 'mod:esrelic:totem-beast',
+      kind: 'buff',
+      glyph: 'thriving',
+      name: t('esrelic.buff.totemBeast.name', 'Totem of Claw and Fang'),
+      foot: '+25%',
+      meta,
+      lines: [t('esrelic.buff.totemBeast.desc', '+25% beast-form melee damage and +15 Speed while transformed.')],
+      tipFoot: null,
+    });
   }
 
   return chips;

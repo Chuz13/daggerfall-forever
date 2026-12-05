@@ -19,6 +19,8 @@ import { equipItem } from '../../src/systems/equip.js';
 import { computeEntityMods, weaponDamageMods, weaponBlowMods } from '../../src/systems/entityMods.js';
 import { tryAbsorption } from '../../src/systems/absorption.js';
 import { calculateAttackDamage } from '../../src/combat/formulas.js';
+import { hurtPlayer } from '../../src/characters/playerEntity.js';
+import { DUNGEON_TYPES } from '../../src/formats/mapsFile.js';
 import { modSaveRecords, restoreModSaveRecords, newGameModSaveRecords } from '../../src/systems/modSaveData.js';
 import { survivalOf } from '../../src/systems/survival/needs.js';
 import { sigilStone } from '../../src/systems/gate/gateSpoils.js';
@@ -80,8 +82,8 @@ beforeEach(() => {
   newGameModSaveRecords();
 });
 
-test('ES Relics Wave 1: all 20 items mint lawfully (save & wire), withhold material prefix, and bypass MW 3D icon', () => {
-  assert.equal(ES_RELIC_RECORDS.length, 20);
+test('ES Relics Wave 1: all 40 items mint lawfully (save & wire), withhold material prefix, and bypass MW 3D icon', () => {
+  assert.equal(ES_RELIC_RECORDS.length, 40);
   for (const rec of ES_RELIC_RECORDS) {
     const it = mintEsRelic(rec.id, { identified: true });
     assert.ok(it, `minted ${rec.id}`);
@@ -196,7 +198,7 @@ test('ES Relics Wave 1: gear folds, Boots of Blinding Speed penalty scaling, Umb
   computeEntityMods(player);
 
   assert.equal(player._mods.resist.fire, 100);
-  assert.equal(player._mods.stats.speed, 60);
+  assert.equal(player._mods.stats.speed, 100);
   // Without 100% magic resist, Boots apply glare penalty on blow; with 100% MR, 0% penalty
   const dmgNoMr = weaponBlowMods(goldbrand, 100, player, {}, {});
   assert.ok(dmgNoMr < 115, `expected glare penalty when MR < 100 (got ${dmgNoMr})`);
@@ -285,9 +287,18 @@ test('ES Relics Wave 1: all 26 locales have all 87 keys with matching placeholde
     'esrelic.buff.bootsBlind.name',
     'esrelic.buff.bootsBlind.desc',
     'esrelic.buff.bootsClear.desc',
+    'esrelic.folium.used',
+    'esrelic.xarxes.used',
+    'esrelic.xarxes.burned',
+    'esrelic.totem.used',
+    'esrelic.eyebaandar.used',
+    'esrelic.buff.eyeBaanDar.name',
+    'esrelic.buff.eyeBaanDar.desc',
+    'esrelic.buff.totemBeast.name',
+    'esrelic.buff.totemBeast.desc',
     ...ES_RELIC_RECORDS.flatMap((r) => [`esrelic.${r.id}.name`, `esrelic.${r.id}.lore`, `esrelic.${r.id}.power`]),
   ];
-  assert.equal(requiredKeys.length, 100);
+  assert.equal(requiredKeys.length, 169);
 
   const phOf = (s) => [...s.matchAll(/\{[a-z]+\}/g)].map((m) => m[0]).sort().join(',');
   const enMap = new Map(parseStringTableCsv(readFileSync('locales/en/Port_Strings.csv', 'utf8')));
@@ -498,7 +509,7 @@ test('ES Relics Wave 1 playtest fixes: HUD buff cards, Boots screen blind scalin
     assert.equal(clearBlind.effectiveMr, 100);
     assert.equal(clearBlind.overlayAlpha, 0);
     assert.equal(clearBlind.dmgPenaltyPct, 0);
-    assert.ok(esRelicHudChips(player, simMin).some((c) => c.key === 'mod:esrelic:boots-blind' && c.kind === 'buff' && c.foot === '+60'));
+    assert.ok(esRelicHudChips(player, simMin).some((c) => c.key === 'mod:esrelic:boots-blind' && c.kind === 'buff' && c.foot === '+100'));
 
     // 3. applyTransfer immediately updates displaySkillValue(Mercantile)
     player.career = null;
@@ -516,10 +527,155 @@ test('ES Relics Wave 1 playtest fixes: HUD buff cards, Boots screen blind scalin
 
     // 5. Debug snapshot contains live values
     const snap = esRelicDebugSnapshot(player, simMin);
-    assert.equal(snap.speed.foldMod, 60);
+    assert.equal(snap.speed.foldMod, 100);
     assert.equal(snap.mysticism.foldMod, 15);
     assert.equal(snap.absorption.esRelicPassivePct, 10);
     assert.equal(snap.absorption.esRelicActivePct, 40);
+  } finally {
+    setEsRelicClock(null);
+  }
+});
+
+test('ES Relics Wave 2: all 20 new relics (Folium, Xarxes, Totem, Eye of Baan Dar, 7 weapons, 2 shields, 3 armor, 4 jewellery) & thematic rolls', () => {
+  let simMin = 3000;
+  setEsRelicClock(() => simMin);
+  try {
+    const player = makePlayer();
+    player.stats.intelligence = 99;
+    player.stats.willpower = 98;
+    player.stats.personality = 97;
+
+    // 1. Folium Discognitum (+3 Int/Wil/Per with >100 overflow + save roundtrip)
+    const folium = mintEsRelic('folium-discognitum');
+    player.items.push(folium);
+    useItem(folium, player.items, { entity: player });
+    assert.ok(!player.items.includes(folium));
+    assert.equal(liveStat(player, 'intelligence'), 102);
+    assert.equal(liveStat(player, 'willpower'), 101);
+    assert.equal(liveStat(player, 'personality'), 100);
+
+    const saved = modSaveRecords();
+    newGameModSaveRecords();
+    computeEntityMods(player);
+    assert.equal(liveStat(player, 'intelligence'), 100);
+    restoreModSaveRecords(saved);
+    computeEntityMods(player);
+    assert.equal(liveStat(player, 'intelligence'), 102);
+
+    // 2. Mysterium Xarxes (+8 Destruction & 30% fire backlash)
+    const xarxes = mintEsRelic('mysterium-xarxes');
+    player.items.push(xarxes);
+    player.health = 100;
+    const xRes = useItem(xarxes, player.items, { entity: player, rolls: () => 0.1 });
+    assert.ok(!player.items.includes(xarxes));
+    assert.equal(player.skills[SKILLS.Destruction], 88);
+    assert.equal(player.health, 20);
+    assert.ok(xRes.text.includes('80'));
+
+    // 3. Totem of Claw and Fang (mortal +10 Crit vs beast +15 Speed, +25% blow, HUD card)
+    const totem = mintEsRelic('totem-of-claw-and-fang');
+    player.items.push(totem);
+    computeEntityMods(player);
+    assert.equal(player._mods.skills[SKILLS.CriticalStrike], 10);
+    assert.equal(esRelicHudChips(player, simMin).some((c) => c.key === 'mod:esrelic:totem-beast'), false);
+
+    player.isInBeastForm = true;
+    computeEntityMods(player);
+    assert.equal(player._mods.stats.speed, 15);
+    assert.equal(weaponBlowMods(null, 100, player, {}, {}), 125);
+    assert.ok(esRelicHudChips(player, simMin).some((c) => c.key === 'mod:esrelic:totem-beast'));
+    player.isInBeastForm = false;
+
+    // 4. Eye of Baan Dar (+15 Pickpocket/Stealth pack + 6h CD active +30 Stealth / +25% ambush + HUD card)
+    const eye = mintEsRelic('eye-of-baan-dar');
+    player.items.push(eye);
+    computeEntityMods(player);
+    assert.equal(player._mods.skills[SKILLS.Pickpocket], 15);
+    assert.equal(player._mods.skills[SKILLS.Stealth], 15);
+    useItem(eye, player.items, { entity: player });
+    assert.equal(player._mods.skills[SKILLS.Stealth], 45);
+    assert.ok(esRelicHudChips(player, simMin).some((c) => c.key === 'mod:esrelic:eye-baan-dar' && c.foot === '20m'));
+    const eyeCd = useItem(eye, player.items, { entity: player });
+    assert.equal(eyeCd.refused, true);
+    simMin = 3025;
+    computeEntityMods(player);
+    assert.equal(player._mods.skills[SKILLS.Stealth], 15);
+    assert.equal(esRelicHudChips(player, simMin).some((c) => c.key === 'mod:esrelic:eye-baan-dar'), false);
+
+    // 5. Wave-2 Weapons
+    const scourge = mintEsRelic('scourge');
+    const fang = mintEsRelic('fang-of-haynekhtnamet');
+    const soulSword = mintEsRelic('soul-sword');
+    const skullCrusher = mintEsRelic('skull-crusher');
+    const bladeWoe = mintEsRelic('blade-of-woe');
+    const crescent = mintEsRelic('daedric-crescent');
+    const magebane = mintEsRelic('magebane');
+
+    assert.equal(weaponBlowMods(scourge, 100, player, { mobileType: 27, team: 'Daedra' }, {}), 125); // Fire Daedra
+    assert.equal(weaponBlowMods(scourge, 100, player, { mobileType: 0, team: 'Vermin' }, {}), 100);
+    assert.equal(weaponBlowMods(fang, 100, player, {}, {}), 120);
+    assert.equal(weaponBlowMods(soulSword, 100, player, { mobileType: 15, team: 'Undead' }, {}), 130);
+    assert.equal(weaponBlowMods(soulSword, 100, player, { mobileType: 0, team: 'Vermin' }, {}), 120);
+    assert.equal(weaponDamageMods(skullCrusher, 100), 120);
+    assert.equal(weaponDamageMods(crescent, 100), 115);
+    assert.equal(weaponBlowMods(bladeWoe, 100, player, {}, { unaware: true }), 135);
+    assert.equal(weaponBlowMods(bladeWoe, 100, player, {}, { unaware: false }), 100);
+
+    player.items.push(magebane);
+    equipItem(player, magebane);
+    computeEntityMods(player);
+    assert.equal(player._mods.resist.magic, 15);
+
+    // 6. Wave-2 Shields, Armor & Jewellery
+    const chorrol = mintEsRelic('escutcheon-of-chorrol');
+    const crusader = mintEsRelic('shield-of-the-crusader');
+    const bearclaw = mintEsRelic('helm-of-oreyn-bearclaw');
+    const randagulf = mintEsRelic('fists-of-randagulf');
+    const apostle = mintEsRelic('boots-of-the-apostle');
+    const mentors = mintEsRelic('mentors-ring');
+    const denstagmer = mintEsRelic('denstagmers-ring');
+    const barilzar = mintEsRelic('barilzars-mazed-band');
+    const torug = mintEsRelic('armlet-of-torug');
+
+    player.items.push(chorrol, bearclaw, randagulf, apostle, mentors, torug);
+    equipItem(player, chorrol);
+    equipItem(player, bearclaw);
+    equipItem(player, randagulf);
+    equipItem(player, apostle);
+    equipItem(player, mentors);
+    equipItem(player, torug);
+    computeEntityMods(player);
+
+    assert.equal(player._mods.stats.endurance, 30); // +10 chorrol +20 bearclaw
+    assert.equal(player._mods.stats.agility, 50); // +20 bearclaw +20 randagulf +10 apostle
+    assert.equal(player._mods.stats.strength, 35); // +20 randagulf +15 torug
+    assert.equal(player._mods.stats.intelligence, 12); // +2 Folium overflow +10 mentors
+    assert.equal(player._mods.stats.willpower, 26); // +1 Folium overflow +10 mentors +15 torug
+    assert.equal(player._mods.skills[SKILLS.HandToHand], 15);
+    assert.equal(player._mods.fallLess, 0.5);
+    assert.equal(player._mods.armorParts[0], 4); // +2 chorrol +2 torug
+
+    // Escutcheon of Chorrol -15% incoming damage
+    player.health = 100;
+    hurtPlayer(player, 100);
+    assert.equal(player.health, 15); // took 85 damage
+
+    // Crusader, Denstagmer, Barilzar
+    player.items.push(crusader, denstagmer, barilzar);
+    equipItem(player, crusader);
+    equipItem(player, denstagmer);
+    equipItem(player, barilzar);
+    computeEntityMods(player);
+    assert.equal(player._mods.skills[SKILLS.Restoration], 10);
+    assert.equal(player._mods.skills[SKILLS.Mysticism], 15);
+    assert.equal(player._mods.resist.fire, 30);
+    assert.equal(player._mods.resist.frost, 30);
+    assert.equal(player._mods.resist.shock, 30);
+
+    // 7. Thematic Wave-2 pool roll (OrcStronghold)
+    const orcRoll = rollEsRelicForContext({ source: 'foe', level: 16, dungeonType: DUNGEON_TYPES.OrcStronghold, titled: true, chanceOverride: 1 }, () => 0);
+    assert.equal(orcRoll.length, 1);
+    assert.ok(['helm-of-oreyn-bearclaw', 'armlet-of-torug', 'fists-of-randagulf', 'scourge', 'skull-crusher'].includes(orcRoll[0].esArtifact));
   } finally {
     setEsRelicClock(null);
   }

@@ -100,6 +100,7 @@ const FRESH_STATE = () => ({
   phialMode: 'heal',
   buffs: {},
   bittercupBonus: null,
+  statOverflows: {},
 });
 
 let _state = FRESH_STATE();
@@ -137,6 +138,13 @@ function sanitizeState(raw) {
       out.bittercupBonus = { stat, overflow };
     }
   }
+  if (raw.statOverflows && typeof raw.statOverflows === 'object') {
+    for (const [stat, val] of Object.entries(raw.statOverflows)) {
+      if (BITTERCUP_STAT_KEYS.has(stat) && Number.isInteger(val) && val >= 1 && val <= 40) {
+        out.statOverflows[stat] = val;
+      }
+    }
+  }
   return out;
 }
 
@@ -149,6 +157,7 @@ registerModSaveData('EsRelicsWave1', {
     phialMode: _state.phialMode,
     buffs: { ..._state.buffs },
     bittercupBonus: _state.bittercupBonus ? { ..._state.bittercupBonus } : null,
+    statOverflows: { ..._state.statOverflows },
   }),
   restoreSaveData: (raw) => {
     _state = sanitizeState(raw);
@@ -252,30 +261,41 @@ const HIGH_TIER_IDS = new Set([
   'umbra',
   'dragonbone-cuirass',
   'ice-blade-of-the-monarch',
+  'scourge',
+  'daedric-crescent',
+  'magebane',
+  'helm-of-oreyn-bearclaw',
+  'fists-of-randagulf',
+  'escutcheon-of-chorrol',
+  'barilzars-mazed-band',
 ]);
 
 function poolForContext({ source = 'foe', dungeonType = -1 } = {}) {
-  if (source === 'sea') return ['king-orgnums-coffer', 'flask-of-lillandril', 'everflow-ewer'];
+  if (source === 'sea') return ['king-orgnums-coffer', 'flask-of-lillandril', 'everflow-ewer', 'soul-sword'];
   switch (dungeonType) {
     case DUNGEON_TYPES.DragonsDen:
     case DUNGEON_TYPES.VolcanicCaves:
-      return ['dragonbone-cuirass', 'goldbrand', 'ice-blade-of-the-monarch'];
+      return ['dragonbone-cuirass', 'goldbrand', 'ice-blade-of-the-monarch', 'scourge', 'daedric-crescent', 'skull-crusher'];
     case DUNGEON_TYPES.DesecratedTemple:
     case DUNGEON_TYPES.Crypt:
     case DUNGEON_TYPES.VampireHaunt:
-      return ['dawnbreaker', 'umbra', 'lamp-of-satakalaam', 'coffer-of-restoration'];
+      return ['dawnbreaker', 'umbra', 'lamp-of-satakalaam', 'coffer-of-restoration', 'shield-of-the-crusader', 'boots-of-the-apostle', 'denstagmers-ring'];
     case DUNGEON_TYPES.Laboratory:
     case DUNGEON_TYPES.Mine:
-      return ['white-phial', 'staff-of-hasedoki', 'flask-of-lillandril', 'zenithars-blessed-awl'];
+      return ['white-phial', 'staff-of-hasedoki', 'flask-of-lillandril', 'zenithars-blessed-awl', 'folium-discognitum', 'mysterium-xarxes', 'magebane', 'mentors-ring', 'barilzars-mazed-band', 'skull-crusher'];
     case DUNGEON_TYPES.HumanStronghold:
     case DUNGEON_TYPES.RuinedCastle:
-      return ['dragonsword-of-lainlyn', 'eleidons-ward', 'ice-blade-of-the-monarch'];
+      return ['dragonsword-of-lainlyn', 'eleidons-ward', 'ice-blade-of-the-monarch', 'escutcheon-of-chorrol', 'fists-of-randagulf', 'soul-sword'];
     case DUNGEON_TYPES.Coven:
     case DUNGEON_TYPES.NaturalCave:
     case DUNGEON_TYPES.Prison:
-      return ['saviors-hide', 'bow-of-shadows', 'ring-of-phynaster', 'bittercup', 'boots-of-blinding-speed'];
+      return ['saviors-hide', 'bow-of-shadows', 'ring-of-phynaster', 'bittercup', 'boots-of-blinding-speed', 'totem-of-claw-and-fang', 'eye-of-baan-dar', 'fang-of-haynekhtnamet', 'blade-of-woe'];
+    case DUNGEON_TYPES.OrcStronghold:
+    case DUNGEON_TYPES.GiantStronghold:
+    case DUNGEON_TYPES.BarbarianStronghold:
+      return ['helm-of-oreyn-bearclaw', 'armlet-of-torug', 'fists-of-randagulf', 'scourge', 'skull-crusher'];
     default:
-      return ['white-phial', 'zenithars-blessed-awl', 'boots-of-blinding-speed', 'ring-of-phynaster', 'saviors-hide'];
+      return ['white-phial', 'zenithars-blessed-awl', 'boots-of-blinding-speed', 'ring-of-phynaster', 'saviors-hide', 'mentors-ring', 'denstagmers-ring', 'boots-of-the-apostle', 'armlet-of-torug', 'totem-of-claw-and-fang'];
   }
 }
 

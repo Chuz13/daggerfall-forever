@@ -2383,15 +2383,17 @@ function handleEsRelicCommand(args = []) {
     const st = esRelicStatus(worldMinutes());
     const cds = Object.entries(st.cooldowns).filter(([, m]) => m > 0).map(([k, m]) => `${k}:${m}m`).join(', ') || 'none';
     const buffs = Object.entries(st.activeBuffs).map(([k, m]) => `${k}:${m}m`).join(', ') || 'none';
-    return `ES Relics Wave 1: ${st.foundCount}/${st.totalCount} found | Orgnum gold: ${st.orgnumTotal}/${st.orgnumCap} | Phial mode: ${st.phialMode} | CDs: ${cds} | Buffs: ${buffs}`;
+    return `ES Relics: ${st.foundCount}/${st.totalCount} found | Orgnum gold: ${st.orgnumTotal}/${st.orgnumCap} | Phial mode: ${st.phialMode} | CDs: ${cds} | Buffs: ${buffs}`;
   }
   if (!playerEntity) return 'No active playerEntity.';
   playerEntity.items = playerEntity.items || [];
   if (sub === 'give') {
     const target = String(args[1] || '').toLowerCase();
-    if (!target) return 'Usage: esrelic give <id|all|utility|gear>';
+    if (!target) return 'Usage: esrelic give <id|all|wave1|wave2|utility|gear>';
     let list = [];
     if (target === 'all') list = ES_RELIC_RECORDS;
+    else if (target === 'wave1') list = ES_RELIC_RECORDS.filter((r) => (r.wave ?? 1) === 1);
+    else if (target === 'wave2') list = ES_RELIC_RECORDS.filter((r) => r.wave === 2);
     else if (target === 'utility') list = ES_RELIC_RECORDS.filter((r) => r.category === 'utility');
     else if (target === 'gear') list = ES_RELIC_RECORDS.filter((r) => r.category !== 'utility');
     else {
@@ -2454,11 +2456,11 @@ function handleEsRelicCommand(args = []) {
     const summary = Object.entries(counts).map(([k, n]) => `${k}x${n}`).join(', ') || 'none';
     return `Simulated ${count} rolls (${zoneKey}, Lv ${level}): ${summary}`;
   }
-  return 'Usage: esrelic <list|status|stats|give <id|all|utility|gear>|resetcd|broker [mats]|roll [zone|sea] [lv] [n]|audit>';
+  return 'Usage: esrelic <list|status|stats|give <id|all|wave1|wave2|utility|gear>|resetcd|broker [mats]|roll [zone|sea] [lv] [n]|audit>';
 }
 registerCommand(
   'esrelic',
-  'QA Wave-1 Elder Scrolls Relics: esrelic <list|status|stats|give|resetcd|broker|roll|audit>',
+  'QA Elder Scrolls Relics: esrelic <list|status|stats|give|resetcd|broker|roll|audit>',
   'esrelic <subcommand>',
   handleEsRelicCommand,
 );
