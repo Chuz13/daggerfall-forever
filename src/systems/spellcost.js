@@ -45,7 +45,7 @@ export const SPELL_COST_SKILL_REFERENCE = 100;
 /** DFU's skill term, `trunc(value * (110 - skill) / divisor)` - CalculateEffectCosts' /400 and CalculateCastingCost's
  *  /100. SPELL-COST-PAST: online, a skill past SPELL_COST_SKILL_REFERENCE prices as that reference, scaled by
  *  reference / skill (one division, so an exact quotient stays exact). */
-export function skillScaledCost(value, skill, divisor, { online = isOnlinePage() } = {}) {
+export function skillScaledCost(value, skill, divisor, { online = true } = {}) {
   const R = SPELL_COST_SKILL_REFERENCE;
   if (online && skill > R) return Math.trunc((value * (110 - R) * R) / (skill * divisor));
   return Math.trunc((value * (110 - skill)) / divisor);
@@ -165,7 +165,7 @@ export function effectSchool(e) {
  *  tallyCastSkills) and the school past 100 (systems/effects.js) all read it, so the three never disagree. */
 export const castSchool = (entity, spell, e) => pathCastSchool(entity, spell, effectSchool(e));
 
-export function effectCost(e, casterSkillOf, { online = isOnlinePage() } = {}) {
+export function effectCost(e, casterSkillOf, { online = true } = {}) {
   // subType normalized to BYTE (DFU MakeClassicKey casts the sbyte;
   // real records read 0xFF as -1 - parity fix 2026-08-16d)
   const entry = EFFECT_COST_TABLE[`${e.type},${e.subType & 0xff}`];
@@ -216,7 +216,7 @@ export function registerSpellFreeCast(name, fn) {
 
 /** The full casting cost of a classic spell record for a caster:
  *  per-effect sums, target multiplier, the floor. SET2: and the port's cost modifiers, for a player's own cast. */
-export function calculateCastCost(spell, casterEntity, { portMods = true, online = isOnlinePage() } = {}) {
+export function calculateCastCost(spell, casterEntity, { portMods = true, online = true } = {}) {
   // Dedicated ritual spell: Lichdom (effect 50,255)
   // At Mysticism 100, costs exactly 250 magicka:
   if (spell?.effects?.some((e) => e.type === 50 && (e.subType & 0xff) === 255)) {
@@ -500,7 +500,7 @@ function classicCostFromSettings(settingsType, e, c) {
  * Only the record's FIRST THREE effects price (the classic layout has
  * no more); `cost * rangeModifier >> 1` and the floor of 5 close it.
  */
-export function classicCastingCost(spell, skillOf = null, { online = isOnlinePage() } = {}) {
+export function classicCastingCost(spell, skillOf = null, { online = true } = {}) {
   let cost = 0;
   for (let i = 0; i < 3; i++) {
     const e = spell.effects?.[i];

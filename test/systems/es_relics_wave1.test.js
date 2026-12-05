@@ -23,7 +23,16 @@ import { stepActiveBlock, resolveIncomingBlock, resetActiveBlock } from '../../s
 import { setPref } from '../../src/systems/uiPrefs.js';
 import { isLightSource } from '../../src/systems/item/itemKinds.js';
 import { tickPlayerTorch } from '../../src/systems/playerTorch.js';
-import { enchantmentParamName } from '../../src/systems/enchantmentCatalogue.js';
+import { isHeldLight } from '../../src/systems/handheldTorches.js';
+import { isLitTorch } from '../../src/combat/weapon/weaponRig.js';
+import { dfWeaponShape, dfWeaponToMw, pickWeaponRecord } from '../../src/formats/morrowind/mwFirstPerson.js';
+import { fpWeaponKey } from '../../src/combat/fpArm.js';
+import { WEAPONS } from '../../src/characters/weapons.js';
+import { enchantmentCost, enchantmentParamName } from '../../src/systems/enchantmentCatalogue.js';
+import { doItemEnchantmentPayloads, PAYLOAD } from '../../src/systems/enchantments.js';
+import { setPassiveSpecialsHost } from '../../src/systems/passiveSpecials.js';
+import { massAnimateDeadSpell } from '../../src/systems/necromancy/necromanticSpells.js';
+import { validLootItem } from '../../src/systems/loot/loot.js';
 import { calculateCastCost } from '../../src/systems/spellcost.js';
 import { spellPowerMult, spellPierce } from '../../src/systems/spell/spellPower.js';
 import { runMagicRoundsFor } from '../../src/systems/worldTick.js';
@@ -984,4 +993,158 @@ test('ES Relics Wave 2 & 3 audit fixes: magicka leech on strike, fatigue/magicka
   rebuildEquipState(player);
   assert.equal(player.fatigue, maxFatigue(player) + 500);
   assert.equal(player.magicka, player.maxMagicka + 50);
+});
+
+test('ES Relics Wave 3 playtest bugfix round: torch visibility, Moon Reiver & Dawnfang models, Worms/Sheogorath spells, Bloodworm cost, Ruin procs, Sunburn & Spellturn HUD', () => {
+  let clock = 720; // Noon
+  setEsRelicClock(() => clock);
+  const prevPassive = setPassiveSpecialsHost({
+    now: () => clock,
+    isInside: () => false,
+    inPrison: () => false,
+    isHolyPlace: () => false,
+  });
+  try {
+    const player = makePlayer({
+      health: 120,
+      maxHealth: 200,
+      magicka: 100,
+      maxMagicka: 250,
+      fatigue: 8000,
+      maxFatigue: 9000,
+    });
+    player.skills[SKILLS.Mysticism] = 100;
+    computeEntityMods(player);
+
+    // 1. Everflame Torch: recognized by both 2D (isHeldLight) and 3D (isLitTorch)
+    const torch = mintEsRelic('everflame-torch');
+    assert.equal(isHeldLight(torch), true);
+    assert.equal(isLitTorch(torch), true);
+    assert.equal(isLitTorch(null), false);
+
+    // 2. Moon Reiver resolves to daedric longsword (not daedric katana)
+    const moonReiver = mintEsRelic('moon-reiver');
+    assert.equal(dfWeaponShape(moonReiver, WEAPONS), 'longsword');
+    const swordPool = [
+      { id: 'daedric katana', type: 1, model: 'w/katana.nif', enchanted: false },
+      { id: 'daedric longsword', type: 1, model: 'w/longsword.nif', enchanted: false },
+      { id: 'dwarven longsword', type: 1, model: 'w/dw_longsword.nif', enchanted: false },
+      { id: 'ebony saber', type: 1, model: 'w/eb_saber.nif', enchanted: false },
+    ];
+    assert.equal(
+      pickWeaponRecord(swordPool, dfWeaponToMw(moonReiver, WEAPONS), 'Daedric', { shape: dfWeaponShape(moonReiver, WEAPONS) }).id,
+      'daedric longsword',
+    );
+
+    // 3. Dawnfang & Duskfang flips glowSet, mwShapeOverride, mwMaterialOverride & fpWeaponKey day <-> night
+    const dawnfang = mintEsRelic('dawnfang-duskfang');
+    player.items.push(dawnfang);
+    equipItem(player, dawnfang);
+    computeEntityMods(player);
+    assert.equal(dawnfang.glowSet, 'fire3');
+    assert.equal(dawnfang.mwShapeOverride, 'longsword');
+    assert.equal(dawnfang.mwMaterialOverride, 'Dwarven');
+    const dayKey = fpWeaponKey(dawnfang, false);
+    clock = 60; // 01:00 AM (night)
+    computeEntityMods(player);
+    assert.equal(dawnfang.glowSet, 'frost3');
+    assert.equal(dawnfang.mwShapeOverride, 'saber');
+    assert.equal(dawnfang.mwMaterialOverride, 'Ebony');
+    const nightKey = fpWeaponKey(dawnfang, false);
+    assert.notEqual(dayKey, nightKey);
+    assert.deepEqual(itemFindings(dawnfang), []);
+    assert.ok(validLootItem(dawnfang));
+    clock = 720; // Back to noon
+
+    // 4. Staff of Worms (-47) has 100% base cast chance & non-zero scaling
+    const worms = mintEsRelic('staff-of-worms');
+    let readiedWorms = null;
+    doItemEnchantmentPayloads(PAYLOAD.Used, worms, {
+      entity: player,
+      ctx: { setReadySpell: (rec) => { readiedWorms = rec; } },
+    });
+    assert.equal(readiedWorms?.index, -47);
+    assert.equal(readiedWorms?.effects?.[0]?.chanceBase, 100);
+    assert.ok((readiedWorms?.effects?.[0]?.magnitudeLevelBase ?? 0) > 0);
+
+    // 5. Staff of Sheogorath (-50) uses Ranged Paralyze (NOT Disintegrate 35)
+    const sheo = mintEsRelic('staff-of-sheogorath');
+    assert.equal(sheo.enchantments[0].param, -50);
+    assert.equal(enchantmentCost('CastWhenUsed', -50), 1620);
+    let readiedSheo = null;
+    doItemEnchantmentPayloads(PAYLOAD.Used, sheo, {
+      entity: player,
+      ctx: { setReadySpell: (rec) => { readiedSheo = rec; } },
+    });
+    assert.equal(readiedSheo?.index, -50);
+    assert.equal(readiedSheo?.rangeType, 2);
+    assert.equal(readiedSheo?.effects?.[0]?.type, 0);
+    assert.equal(readiedSheo?.effects?.[0]?.subType, 255);
+
+    // 6. Ruin's Edge triggers all 5 chaos procs cleanly
+    const ruinsEdge = mintEsRelic('ruins-edge');
+    player.items.push(ruinsEdge);
+    equipItem(player, ruinsEdge);
+    const origRandom = Math.random;
+    try {
+      for (const [idx, rVal] of [0.05, 0.25, 0.45, 0.65, 0.85].entries()) {
+        Math.random = () => rVal;
+        const target = { health: 100, maxHealth: 100, magicka: 50, mobileType: 0 };
+        player.health = 100;
+        player.magicka = 50;
+        player.fatigue = 3000;
+        calculateAttackDamage(player, target, { weapon: ruinsEdge, arrow: true, rolls: () => 0.01 });
+        if (idx === 1) assert.equal(player.magicka, 65);
+        if (idx === 2) assert.equal(player.fatigue, 3000 + 15 * FATIGUE_MULTIPLIER);
+        if (idx === 3) assert.equal(player.health, 112);
+      }
+    } finally {
+      Math.random = origRandom;
+    }
+
+    // 7. Bloodworm Helm with Mysticism=100 (display=115) prices Mass Animate Dead safely (not 4 MP!)
+    const bwHelm = mintEsRelic('bloodworm-helm');
+    player.items.push(bwHelm);
+    equipItem(player, bwHelm);
+    computeEntityMods(player);
+    assert.equal(displaySkillValue(player, SKILLS.Mysticism), 115);
+    const madCost = calculateCastCost(massAnimateDeadSpell(), player).sp;
+    assert.ok(madCost > 50, `Expected Mass Animate Dead cost > 50, got ${madCost}`);
+
+    // 8. Darksun Shield & Mantle of Woe sunlight HUD card + 4-round burn
+    const darksun = mintEsRelic('darksun-shield');
+    const mantle = mintEsRelic('mantle-of-woe');
+    player.items.push(darksun, mantle);
+    equipItem(player, darksun);
+    equipItem(player, mantle);
+    computeEntityMods(player);
+    const sunChips = esRelicHudChips(player, clock);
+    assert.ok(sunChips.some((c) => c.key === 'mod:esrelic:sunburn' && c.foot === '-12 HP'));
+    let sunHurt = 0;
+    runMagicRoundsFor(player, clock + 3, clock + 4, {
+      sinks: { hurt: (n) => { sunHurt += n; } },
+    });
+    assert.equal(sunHurt, 10); // 5 * 2 worn sunlight relics (plus 1 each from DFU UserTakesDamage when hosted)
+
+    // 9. Spellturn Cloak emits +15% Spell Absorption HUD chip & snapshot field
+    const cloak = mintEsRelic('spellturn-cloak');
+    player.items.push(cloak);
+    equipItem(player, cloak);
+    computeEntityMods(player);
+    assert.ok(esRelicHudChips(player, clock).some((c) => c.key === 'mod:esrelic:spellturn' && c.foot === '+15%'));
+    assert.equal(esRelicDebugSnapshot(player, clock).absorption.spellturnCloakPct, 15);
+
+    // 10. Esoteric Environment Greaves: -30% dmg & -10 Fatigue when > 50% Fatigue
+    const greaves = mintEsRelic('esoteric-greaves');
+    player.items.push(greaves);
+    equipItem(player, greaves);
+    player.fatigue = maxFatigue(player);
+    player.health = 100;
+    hurtPlayer(player, 100);
+    assert.equal(player.health, 30);
+    assert.equal(player.fatigue, maxFatigue(player) - 10 * FATIGUE_MULTIPLIER);
+  } finally {
+    setPassiveSpecialsHost(prevPassive);
+    setEsRelicClock(null);
+  }
 });

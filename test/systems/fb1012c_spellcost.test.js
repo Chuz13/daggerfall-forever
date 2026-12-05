@@ -105,8 +105,9 @@ test('SPELL-COST-PAST: online the skill term never prices under nothing, never r
     }
   }
   assert.ok(checked > 30000);
-  // the page's own switch is the default
-  assert.equal(skillScaledCost(1740, 140, 400), -130);
+  // DFF-OFFLINE-PAST-100: non-negative 100/skill curve is now default everywhere; { online: false } retains raw DFU parity
+  assert.equal(skillScaledCost(1740, 140, 400), 31);
+  assert.equal(skillScaledCost(1740, 140, 400, { online: false }), -130);
   onlinePage(() => assert.equal(skillScaledCost(1740, 140, 400), 31));
 });
 

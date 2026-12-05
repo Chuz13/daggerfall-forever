@@ -18,6 +18,7 @@ import { registerAbsorptionChance, spellAbsorptionChance } from '../absorption.j
 import { registerSpellPowerMod, registerSpellPierceMod } from '../spell/spellPower.js';
 import { registerSpellCostMod, castSchool } from '../spellcost.js';
 import { registerMagicRoundHook } from '../worldTick.js';
+import { playerInSunlight } from '../passiveSpecials.js';
 import { addLightSourceListener } from '../lightSource.js';
 import { registerBlockParryListener, activeBlockOn } from '../../combat/activeBlock.js';
 import { playerDoor } from '../playerDoor.js';
@@ -499,6 +500,7 @@ registerEntityFold('esRelicsWave1', (entity) => {
   const worn = wornEsRelicIds(entity);
   const state = _esRelicsState();
   const now = nowOf(entity);
+  syncDawnfangVisuals(entity, now);
 
   if (worn.has('dragonbone-cuirass')) {
     mods.resist.fire = (mods.resist.fire ?? 0) + 100;
@@ -721,6 +723,33 @@ function syncDawnfangPeriod(nowMinutes) {
   return state.dawnfangKills;
 }
 
+function applyDawnfangVisuals(item, isDay) {
+  if (!item || item.esArtifact !== 'dawnfang-duskfang') return;
+  const wantGlow = isDay ? 'fire3' : 'frost3';
+  const wantShape = isDay ? 'longsword' : 'saber';
+  const wantMat = isDay ? 'Dwarven' : 'Ebony';
+  if (item.glowSet !== wantGlow) item.glowSet = wantGlow;
+  if (item.mwShapeOverride !== wantShape) {
+    Object.defineProperty(item, 'mwShapeOverride', { value: wantShape, writable: true, configurable: true, enumerable: false });
+  }
+  if (item.mwMaterialOverride !== wantMat) {
+    Object.defineProperty(item, 'mwMaterialOverride', { value: wantMat, writable: true, configurable: true, enumerable: false });
+  }
+}
+
+function syncDawnfangVisuals(entity, nowMinutes) {
+  const isDay = syncDawnfangPeriod(nowMinutes).period === 'day';
+  if (Array.isArray(entity?.items)) {
+    for (const it of entity.items) {
+      if (it?.esArtifact === 'dawnfang-duskfang') applyDawnfangVisuals(it, isDay);
+    }
+  }
+  for (const w of heldWeapons(entity)) {
+    if (w?.esArtifact === 'dawnfang-duskfang') applyDawnfangVisuals(w, isDay);
+  }
+  return isDay;
+}
+
 addLightSourceListener((entity, nowLight, wasLight) => {
   if (nowLight?.esArtifact === 'everflame-torch' || wasLight?.esArtifact === 'everflame-torch') {
     computeEntityMods(entity);
@@ -792,8 +821,36 @@ registerWeaponBlowMod('esRelicsWave1', (weapon, damage, attacker, target, info) 
 });
 
 let _lastSteamVentMs = -Infinity;
+let _lastEsotericToastMs = -Infinity;
+let _lastSunburnToastMs = -Infinity;
 export function resetSteamVentCooldownForTest() {
   _lastSteamVentMs = -Infinity;
+}
+
+function applyRelicBonusDamage(target, bonus) {
+  if (!target || !(bonus > 0) || !Number.isFinite(target.health) || target.health <= 1) return 0;
+  const back = Math.min(bonus, Math.max(0, target.health - 1));
+  if (!(back > 0)) return 0;
+  const door = playerDoor();
+  const f = door?.foes?.()?.find?.((x) => x.entity === target);
+  if (f && !f.dead && door?.hurtFoe) door.hurtFoe(f, back);
+  else target.health = Math.max(1, target.health - back);
+  return back;
+}
+
+export function triggerSteamguardsParry(playerEntity, foeEntity = undefined) {
+  if (!playerEntity?.isPlayer || playerEntity.peer || !wornEsRelicIds(playerEntity).has('rourken-steamguards')) {
+    return { ok: false, hitFoe: false };
+  }
+  let targetFoe = foeEntity;
+  if (targetFoe === undefined) {
+    const live = playerDoor()?.foes?.()?.find?.((x) => x && !x.dead && x.entity);
+    targetFoe = live?.entity ?? null;
+  }
+  restoreFatiguePoints(playerEntity, 20, false);
+  const dealt = targetFoe ? applyRelicBonusDamage(targetFoe, 25) : 0;
+  hudText(t('esrelic.rourken.parry', 'Rourken Steamguards: Steam Burst! (25 dmg, +20 Fatigue)'));
+  return { ok: true, hitFoe: dealt > 0 || Boolean(targetFoe) };
 }
 
 registerPlayerDamageMod('esRelicsWave2', (entity, dmg) => {
@@ -808,6 +865,11 @@ registerPlayerDamageMod('esRelicsWave2', (entity, dmg) => {
     if (mf > 0 && (entity.fatigue ?? 0) > mf * 0.5) {
       entity.fatigue = Math.max(0, (entity.fatigue ?? 0) - 10 * FATIGUE_MULTIPLIER);
       out = Math.max(1, Math.round(out * 0.7));
+      const nowMs = Date.now();
+      if (nowMs - _lastEsotericToastMs >= 1500) {
+        _lastEsotericToastMs = nowMs;
+        hudText(t('esrelic.esoteric.proc', 'Esoteric Barrier: -30% dmg (-10 Fatigue)'));
+      }
     }
   }
   if (worn.has('rourken-steamguards') && !activeBlockOn()) {
@@ -816,23 +878,14 @@ registerPlayerDamageMod('esRelicsWave2', (entity, dmg) => {
     if (nowMs - _lastSteamVentMs >= 10000) {
       _lastSteamVentMs = nowMs;
       restoreFatiguePoints(entity, 10, false);
+      hudText(t('esrelic.rourken.vent', 'Rourken Steamguards: Steam Vent (-12% dmg, +10 Fatigue)'));
     }
   }
   return out;
 });
 
 registerBlockParryListener('esRelicsWave3', ({ playerEntity, foeEntity }) => {
-  if (!playerEntity?.isPlayer || playerEntity.peer || !wornEsRelicIds(playerEntity).has('rourken-steamguards')) return;
-  restoreFatiguePoints(playerEntity, 20, false);
-  if (foeEntity && Number.isFinite(foeEntity.health) && foeEntity.health > 1) {
-    const back = Math.min(25, Math.max(0, foeEntity.health - 1));
-    if (back > 0) {
-      const door = playerDoor();
-      const f = door?.foes?.()?.find?.((x) => x.entity === foeEntity);
-      if (f && !f.dead && door?.hurtFoe) door.hurtFoe(f, back);
-      else foeEntity.health = Math.max(1, foeEntity.health - back);
-    }
-  }
+  triggerSteamguardsParry(playerEntity, foeEntity);
 });
 
 registerPlayerStrikeListener('esRelicsWave1', (attacker, target, damage, weapon, info) => {
@@ -863,7 +916,9 @@ registerPlayerStrikeListener('esRelicsWave1', (attacker, target, damage, weapon,
     }
   }
   if (esId === 'dawnfang-duskfang') {
-    const dk = syncDawnfangPeriod(nowOf(attacker));
+    const nowMin = nowOf(attacker);
+    const dk = syncDawnfangPeriod(nowMin);
+    syncDawnfangVisuals(attacker, nowMin);
     if (dk.count >= 12 && Number.isFinite(attacker.maxHealth)) {
       attacker.health = Math.min(attacker.maxHealth, (attacker.health ?? 0) + 8);
     }
@@ -882,18 +937,23 @@ registerPlayerStrikeListener('esRelicsWave1', (attacker, target, damage, weapon,
   }
   if (esId === 'ruins-edge' && damage > 0) {
     const roll = Math.floor(Math.random() * 5);
-    if (roll === 0 && Number.isFinite(target.health) && target.health > 1) {
-      target.health = Math.max(1, target.health - 25);
+    if (roll === 0) {
+      applyRelicBonusDamage(target, 25);
+      hudText(t('esrelic.ruinsEdge.proc0', "Ruin's Edge: Frost Blast (-25 HP)"));
     } else if (roll === 1) {
       if (Number.isFinite(target.magicka)) target.magicka = Math.max(0, target.magicka - 25);
       if (Number.isFinite(attacker.maxMagicka)) attacker.magicka = Math.min(attacker.maxMagicka, (attacker.magicka ?? 0) + 15);
+      hudText(t('esrelic.ruinsEdge.proc1', "Ruin's Edge: Magicka Siphon (+15 MP)"));
     } else if (roll === 2) {
       restoreFatiguePoints(attacker, 15, false);
+      hudText(t('esrelic.ruinsEdge.proc2', "Ruin's Edge: Fatigue Surge (+15 Fatigue)"));
     } else if (roll === 3) {
-      if (Number.isFinite(target.health) && target.health > 1) target.health = Math.max(1, target.health - 15);
+      applyRelicBonusDamage(target, 15);
       if (Number.isFinite(attacker.maxHealth)) attacker.health = Math.min(attacker.maxHealth, (attacker.health ?? 0) + 12);
-    } else if (roll === 4 && Number.isFinite(target.health) && target.health > 1) {
-      target.health = Math.max(1, target.health - 30);
+      hudText(t('esrelic.ruinsEdge.proc3', "Ruin's Edge: Soul Leech (+12 HP)"));
+    } else if (roll === 4) {
+      applyRelicBonusDamage(target, 30);
+      hudText(t('esrelic.ruinsEdge.proc4', "Ruin's Edge: Arcane Rupture (-30 HP)"));
     }
   }
   if (worn.has('vampiric-ring') && damage > 0) {
@@ -928,7 +988,15 @@ registerPlayerStrikeListener('esRelicsWave1', (attacker, target, damage, weapon,
         const prevTier = Math.floor(state.stagBeastKills / 10);
         state.stagBeastKills += 1;
         if (Math.floor(state.stagBeastKills / 10) > prevTier) {
+          const tier = Math.floor(state.stagBeastKills / 10);
           computeEntityMods(attacker);
+          hudText(
+            t('esrelic.stagPrince.tier', 'Stag Prince Blessing: +{n} Str/End, +{pct}% bow damage ({k}/60)', {
+              n: tier * 5,
+              pct: tier * 5,
+              k: state.stagBeastKills,
+            }),
+          );
         }
       }
     }
@@ -988,11 +1056,23 @@ function ensureMagicRoundHook() {
   if (_roundHookRegistered) return;
   _roundHookRegistered = true;
   registerMagicRoundHook('esRelicsWave3', (entity, /** @type {any} */ opts = {}) => {
-    const { nowMinutes } = opts;
+    const { nowMinutes, sinks } = opts;
     if (!entity?.isPlayer || entity.peer) return;
     const worn = wornEsRelicIds(entity);
     const state = _esRelicsState();
     const now = nowOf(entity, nowMinutes);
+    syncDawnfangVisuals(entity, now);
+    if (now % 4 === 0 && playerInSunlight(now)) {
+      const sunRelics = (worn.has('darksun-shield') ? 1 : 0) + (worn.has('mantle-of-woe') ? 1 : 0);
+      if (sunRelics > 0) {
+        sinks?.hurt?.(5 * sunRelics);
+        const nowMs = Date.now();
+        if (nowMs - _lastSunburnToastMs >= 5000) {
+          _lastSunburnToastMs = nowMs;
+          hudText(t('esrelic.sunburn.tick', 'The sun scorches you through your cursed relic! (-{dmg} HP)', { dmg: 6 * sunRelics }));
+        }
+      }
+    }
     if (worn.has('gambolpuddy')) {
       const gp = state.gambolpuddy;
       if (!gp.plusStat || !gp.minusStat || now >= (gp.nextRollMin ?? 0)) {
@@ -1184,6 +1264,7 @@ export function esRelicHudChips(entity, nowMinute) {
   }
 
   if (held.some((w) => w?.esArtifact === 'dawnfang-duskfang')) {
+    syncDawnfangVisuals(entity, now);
     const dk = syncDawnfangPeriod(now);
     const isDay = dk.period === 'day';
     const isSup = dk.count >= 12;
@@ -1324,6 +1405,37 @@ export function esRelicHudChips(entity, nowMinute) {
     });
   }
 
+  if (worn.has('spellturn-cloak')) {
+    chips.push({
+      key: 'mod:esrelic:spellturn',
+      kind: 'buff',
+      glyph: 'arcane',
+      name: t('esrelic.buff.spellturn.name', 'Spellturn Cloak'),
+      foot: '+15%',
+      meta,
+      lines: [
+        t('esrelic.buff.spellturn.desc', '+15% Spell Absorption (in addition to Spell Reflection).'),
+      ],
+      tipFoot: null,
+    });
+  }
+
+  if ((worn.has('darksun-shield') || worn.has('mantle-of-woe')) && playerInSunlight(now)) {
+    const sunRelics = (worn.has('darksun-shield') ? 1 : 0) + (worn.has('mantle-of-woe') ? 1 : 0);
+    chips.push({
+      key: 'mod:esrelic:sunburn',
+      kind: 'warn',
+      glyph: 'rules',
+      name: t('esrelic.buff.sunburn.name', 'Sunlight Burn'),
+      foot: `-${6 * sunRelics} HP`,
+      meta,
+      lines: [
+        t('esrelic.buff.sunburn.desc', 'Your shadow-forged relic burns you in direct sunlight.'),
+      ],
+      tipFoot: null,
+    });
+  }
+
   return chips;
 }
 
@@ -1377,6 +1489,7 @@ export function esRelicDebugSnapshot(entity, nowMinute) {
     absorption: {
       esRelicPassivePct: itemByEsId(entity, 'flask-of-lillandril') ? 10 : 0,
       esRelicActivePct: (state.buffs.lillandrilUntil ?? 0) > now ? 40 : 0,
+      spellturnCloakPct: wornEsRelicIds(entity).has('spellturn-cloak') ? 15 : 0,
       spellEffectPct: spellAbsorptionChance(entity),
       freeMagickaRoom: Math.max(0, maxMp - curMp),
       magicka: curMp,
@@ -1385,7 +1498,21 @@ export function esRelicDebugSnapshot(entity, nowMinute) {
     boots: bootsBlindingState(entity),
     activeBlockOn: activeBlockOn(),
     dawnfang: state.dawnfangKills,
+    dawnfangGlow: itemByEsId(entity, 'dawnfang-duskfang')?.glowSet ?? null,
     stagBeastKills: state.stagBeastKills,
+    stagPrince: {
+      kills: state.stagBeastKills || 0,
+      tiers: Math.min(6, Math.floor((state.stagBeastKills || 0) / 10)),
+      statBonus: Math.min(6, Math.floor((state.stagBeastKills || 0) / 10)) * 5,
+      dmgPct: Math.min(6, Math.floor((state.stagBeastKills || 0) / 10)) * 5,
+    },
+    esotericBarrier: {
+      worn: wornEsRelicIds(entity).has('esoteric-greaves'),
+      active: wornEsRelicIds(entity).has('esoteric-greaves') && entity.stats && maxFatigue(entity) > 0 && (entity.fatigue ?? 0) > maxFatigue(entity) * 0.5,
+      curFatigue: entity.stats ? Math.trunc((entity.fatigue ?? 0) / FATIGUE_MULTIPLIER) : (entity.fatigue ?? 0),
+      halfThreshold: entity.stats ? Math.trunc((maxFatigue(entity) * 0.5) / FATIGUE_MULTIPLIER) : 0,
+    },
+    inSunlight: playerInSunlight(now),
     gambolpuddy: state.gambolpuddy,
     status: esRelicStatus(now),
   };

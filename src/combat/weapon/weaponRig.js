@@ -170,7 +170,8 @@ export function armBuildOptsOf(entity) {
  *  item (TEMPLATES.Torch, 247). A lantern or a candle is a light too,
  *  but Morrowind's held-light art is the torch, and the classic lane's
  *  hand sprite covers the rest as it always has. */
-export const isLitTorch = (item) => !!item && item.templateIndex === TEMPLATES.Torch;
+export const isLitTorch = (item) =>
+  !!item && (item.templateIndex === TEMPLATES.Torch || item.esArtifact === 'everflame-torch' || item.templateIndex === 701);
 
 /** The build itself, from the live entity - seconds long and
  *  synchronous (the BSA index, the ESM walk, every mesh parse), so

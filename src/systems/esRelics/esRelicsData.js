@@ -1365,12 +1365,12 @@ export const ES_RELIC_RECORDS = Object.freeze([
     maxCondition: 1800,
     glowSet: 'edge2',
     daedric: true,
-    enchantments: Object.freeze([{ type: T.CastWhenUsed, param: 35 }]), // Medusa's Gaze
+    enchantments: Object.freeze([{ type: T.CastWhenUsed, param: -50 }]), // Ranged Paralyze
     art: Object.freeze({ srcArchive: 234, srcRecord: 21, dye: M.Daedric, dyeTarget: WA, tint: [195, 85, 235], strength: 0.65, bright: 1.15 }),
     loreKey: 'esrelic.staff-of-sheogorath.lore',
     loreFallback: 'The symbol of the Madgod\'s rule, freezing foes in place with a thought.',
     powerBriefKey: 'esrelic.staff-of-sheogorath.power',
-    powerBriefFallback: "Use: Medusa's Gaze (Paralyze). Held: +15 Willpower and +10 Personality (overcap).",
+    powerBriefFallback: 'Use: Ranged Paralyze. Held: +15 Willpower and +10 Personality (overcap).',
     sourceHint: 'Sheogorath Reliquary (Lv 14+)',
   }),
   Object.freeze({
