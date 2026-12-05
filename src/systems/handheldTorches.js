@@ -130,7 +130,8 @@ export const TORCH_LIGHT_AT = Object.freeze({
 export const SECONDS_PER_CONDITION = 20;
 
 const T = TEMPLATES;
-const isTorch = (it) => it?.templateIndex === T.Torch;
+const isEverflame = (it) => it?.esArtifact === 'everflame-torch' || it?.templateIndex === 701;
+const isTorch = (it) => it?.templateIndex === T.Torch || isEverflame(it);
 const isLantern = (it) => it?.templateIndex === T.Lantern;
 /** TORCH-VIS: the mod's own "is this a light you HOLD" - the two templates its hand law and its sprite both ask
  *  about. Exported because the weapon rig's draw ladder must ask the SAME question to know a lit hand from an
@@ -588,6 +589,12 @@ export function createHandheldTorches({
    *  centre, then 145 down from there; the light lands there with its
    *  condition's seconds; the pack loses it; the drop clip at the spot. */
   function dropLightSource(item) {
+    if (isEverflame(item)) {
+      if (item === light()) setLight(null);
+      say(MESSAGES.douse + torchItemWords(item));
+      oneShot(CLIPS.douse, 1, 1);
+      return;
+    }
     const no = dropRefusal?.() ?? null; // HOUSE-DROP: a floor that refuses a light - said, and the light stays in hand
     if (no) {
       say(no);
@@ -617,6 +624,12 @@ export function createHandheldTorches({
   }
   /** ThrowLightSource (0x3150): the projectile from the body's centre along the camera's look. */
   function throwLightSource(item, strength) {
+    if (isEverflame(item)) {
+      if (item === light()) setLight(null);
+      say(MESSAGES.douse + torchItemWords(item));
+      oneShot(CLIPS.douse, 1, 1);
+      return;
+    }
     const no = dropRefusal?.() ?? null; // HOUSE-DROP: and a thrown one lands on the same floor
     if (no) {
       say(no);
@@ -718,14 +731,19 @@ export function createHandheldTorches({
     if (w.s.lastLight && w.lastLightTemplateIndex) {
       if (w.lastLightTemplateIndex === T.Lantern && contains('UselessItems2', T.Lantern))
         setLight(lanternFirst()); // BELT-WAIST
-      else if (contains('UselessItems2', w.lastLightTemplateIndex))
+      else if (w.lastLightTemplateIndex === 701) {
+        const ef = items().find(isEverflame);
+        if (ef) setLight(ef);
+      } else if (contains('UselessItems2', w.lastLightTemplateIndex))
         setLight(firstOf('UselessItems2', w.lastLightTemplateIndex));
       else if (contains('ReligiousItems', w.lastLightTemplateIndex))
         setLight(firstOf('ReligiousItems', w.lastLightTemplateIndex));
     }
     if (!light()) {
+      const everflame = items().find(isEverflame);
       if (contains('UselessItems2', T.Lantern))
         setLight(lanternFirst()); // BELT-WAIST: the slot's lantern first
+      else if (everflame) setLight(everflame);
       else if (contains('UselessItems2', T.Torch)) setLight(firstOf('UselessItems2', T.Torch));
       else if (contains('UselessItems2', T.Candle)) setLight(firstOf('UselessItems2', T.Candle));
       else if (contains('ReligiousItems', T.Holy_candle)) setLight(firstOf('ReligiousItems', T.Holy_candle));
@@ -802,7 +820,7 @@ export function createHandheldTorches({
     if (!hasFreeHand() && l && !isLantern(l)) {
       // AUDIT (the pre-merge audit, I-C): a floor that refuses a drop (HOUSE-DROP, a visitor's) stows it instead - the
       // drop arm refused and returned, so this ran every frame: the light held in a full hand, the refusal said forever
-      if (w.s.onStow > ON_STOW.Unequip && !(dropRefusal?.() ?? null)) dropLightSource(l);
+      if (w.s.onStow > ON_STOW.Unequip && !isEverflame(l) && !(dropRefusal?.() ?? null)) dropLightSource(l);
       else {
         w.lastLightSource = l;
         setLight(null);

@@ -53,6 +53,7 @@ import {
 } from '../systems/loot/lootCodex.js'; // LOOT10: the codex's page and the imprint's - GILDED1: and the Gilded rung's rows
 import { gildedById } from '../systems/gilded.js';
 import { setById } from '../systems/sigil/sigilSets.js';
+import { esRelicCodexRows } from '../systems/esRelics/esRelicsStore.js';
 import { itemIsIdentified } from '../systems/tradeModes.js';
 import {
   reforgePrice,
@@ -722,7 +723,10 @@ export function mountReforgeWindow(host, deps) {
   };
   function renderCodex() {
     const n = codexCount();
-    purse.textContent = `${n.gilded} of ${n.gildeds} Gilded · ${n.legendary} of ${n.legendaries} Legendaries · ${n.aetheric} of ${n.aetherics} Aetheric`;
+    const esRows = esRelicCodexRows();
+    const esFound = esRows.filter((x) => x.found).length;
+    const esSummary = t('esrelic.codex.relicsSummary', '{got} of {total} Relics', { got: esFound, total: esRows.length });
+    purse.textContent = `${n.gilded} of ${n.gildeds} Gilded · ${n.legendary} of ${n.legendaries} Legendaries · ${n.aetheric} of ${n.aetherics} Aetheric · ${esSummary}`;
     const gold = codexGilded();
     list.append(head2(`Gilded - ${n.gilded} of ${n.gildeds} found`));
     for (const g of gold) {
@@ -769,6 +773,53 @@ export function mountReforgeWindow(host, deps) {
       if (s.hint) text.append(el('span', 'broker-set', s.hint));
       row.append(text);
       list.append(row);
+    }
+    list.append(head2(t('esrelic.codex.head', 'Elder Scrolls Relics - {got} of {total} found', { got: esFound, total: esRows.length })));
+    for (const es of esRows) {
+      const row = el('li', `broker-offer codex-row${es.found ? ' found' : ''}${pickedRec === es.id ? ' on' : ''}`);
+      row.dataset.record = es.id;
+      if (es.found) row.dataset.rarity = 'artifact';
+      const text = el('div', 'broker-offer-body');
+      text.append(
+        el('span', 'broker-name', es.found ? es.name : t('esrelic.codex.unfound', 'Unfound')),
+        el(
+          'span',
+          'broker-set',
+          es.found
+            ? t('esrelic.codex.foundDay', '{cat} · found on day {day}', {
+              cat: es.category ? es.category[0].toUpperCase() + es.category.slice(1) : '',
+              day: es.day,
+            })
+            : es.hint,
+        ),
+      );
+      row.append(text);
+      pressable(row, () => {
+        pickedRec = es.id;
+        render();
+      });
+      list.append(row);
+    }
+    const esPicked = esRows.find((x) => x.id === pickedRec);
+    if (esPicked) {
+      card = el('div', 'card broker-card codex-card');
+      if (esPicked.found) card.dataset.rarity = 'artifact';
+      card.append(el('h3', null, esPicked.found ? esPicked.name : t('esrelic.codex.unfound', 'Unfound')));
+      const ul = el('ul', 'rarity');
+      ul.append(el('li', null, esPicked.daedric ? t('esrelic.codex.daedricNote', 'Elder Scrolls Relic · Daedric Reliquary') : 'Elder Scrolls Relic'));
+      if (esPicked.found) {
+        if (esPicked.power) ul.append(el('li', null, esPicked.power));
+        if (esPicked.lore) ul.append(el('li', null, esPicked.lore));
+        ul.append(el('li', null, t('esrelic.codex.foundDay', '{cat} · found on day {day}', {
+          cat: esPicked.category ? esPicked.category[0].toUpperCase() + esPicked.category.slice(1) : '',
+          day: esPicked.day,
+        })));
+      } else {
+        ul.append(el('li', null, t('esrelic.codex.notFound', 'Not yet found')));
+      }
+      card.append(ul, el('p', 'boundline', esPicked.hint));
+      body.append(card);
+      return;
     }
     const r = rows.find((x) => x.id === pickedRec) ?? gold.find((x) => x.id === pickedRec);
     if (!r) return;

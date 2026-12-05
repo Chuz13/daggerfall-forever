@@ -11238,74 +11238,90 @@ miniLoc.smuggler_reef.name,"Rafa przemytników"
 miniLoc.sunken_atoll_shrine.name,"Zatopiony atol"
 miniLoc.abandoned_watch_fort.name,"Rozpadająca się strażnica"
 miniLoc.flooded_catacomb.name,"Wilgotne ossuarium"
-living.holdup.titleHighway,"Herszt gościńca"
-living.holdup.titleAlley,"Szef nocnej szajki"
+living.holdup.titleHighway,Herszt gościńca
+living.holdup.titleAlley,Szef nocnej szajki
 living.holdup.header,"=== ZASADZKA: {name} ({title}, {count} bandytów) ==="
 living.holdup.greetRoadDay,"„Pieniądze albo życie! Opróżnij sakiewkę i rozbierz się do naga, albo wykrwawisz się na bruku!”"
 living.holdup.greetRoadNight,"„Ciemność jest naszym sprzymierzeńcem, wędrowcze. Rzuć całe złoto i każdy noszony przedmiot — natychmiast!”"
 living.holdup.greetTownNight,"„Zły zaułek po godzinie policyjnej, przyjacielu. Zostaw złoto i wszystko, co masz na sobie, albo poderżniemy ci gardło!”"
 living.holdup.greetWildNight,"„Daleko od strażnic, włóczęgo! Zdejmuj pancerz i rzucaj sakiewkę w pył!”"
-living.holdup.optSurrender,"Poddaj się i oddaj wszystko (tracisz całe złoto i noszony sprzęt; rzeczy fabularne zostają)"
-living.holdup.optFight,"Dobądź stali i walcz z bandą!"
-living.holdup.optStreetwise,"Rozmawiaj językiem półświatka (Streetwise + Personality + Luck)"
+living.holdup.optSurrender,Poddaj się i oddaj wszystko (tracisz całe złoto i noszony sprzęt; rzeczy fabularne zostają)
+living.holdup.optFight,Dobądź stali i walcz z bandą!
+living.holdup.optStreetwise,Rozmawiaj językiem półświatka (Streetwise + Personality + Luck)
 living.holdup.optIntimidate,"Zastrasz ich, by ustąpili (Strength + Broń/Streetwise + Poziom)"
 living.holdup.optBribe,"Przekup ich częścią złota ({gold} zł, Mercantile + Personality)"
-living.holdup.optDuel,"Wyzwij herszta 1 na 1 (Etiquette / Long Blade + Personality)"
+living.holdup.optDuel,Wyzwij herszta 1 na 1 (Etiquette / Long Blade + Personality)
 living.holdup.optMagic,"Uwolnij magiczny rozbłysk ({cost} Many, Destruction / Illusion)"
-living.holdup.optEscape,"Ucieknij w cienie (Stealth / Running + Agility)"
+living.holdup.optEscape,Ucieknij w cienie (Stealth / Running + Agility)
 living.holdup.resStripped,"Ograbiają cię do naga i znikają w mroku (-{gold} zł, -{items} noszonych przedmiotów)."
 living.holdup.resPauper,"Nie znajdując nic do kradzieży, biją cię w pyle i odchodzą (-{hp} PŻ, -{fatigue} Kondycji)."
-living.holdup.resFight,"Bandyci obnażają ostrza i nacierają!"
+living.holdup.resFight,Bandyci obnażają ostrza i nacierają!
 living.holdup.resStreetTriumph,"Uznają twój mir w półświatku, cofają się i dzielą łupem (+{gold} zł, +Mikstura, +2 Rep. Półświatka)!"
-living.holdup.resStreetSuccess,"Mówisz ich językiem. Herszt kiwa głową i odwołuje bandę."
-living.holdup.resStreetPartialGold,"Puszczają cię po drobnej opłacie na piwo (-{gold} zł)."
-living.holdup.resStreetPartialSlap,"Z pustymi kieszeniami dostajesz szturchańca i puszczają cię wolno (-{fatigue} Kondycji)."
-living.holdup.resStreetFail,"Herszt wyśmiewa twoje przechwałki — banda atakuje!"
-living.holdup.resStreetCrit,"Twoja zniewaga rozwściecza bandę! Rzucają się na ciebie (-{fatigue} Kondycji)."
+living.holdup.resStreetSuccess,Mówisz ich językiem. Herszt kiwa głową i odwołuje bandę.
+living.holdup.resStreetPartialGold,Puszczają cię po drobnej opłacie na piwo (-{gold} zł).
+living.holdup.resStreetPartialSlap,Z pustymi kieszeniami dostajesz szturchańca i puszczają cię wolno (-{fatigue} Kondycji).
+living.holdup.resStreetFail,Herszt wyśmiewa twoje przechwałki — banda atakuje!
+living.holdup.resStreetCrit,Twoja zniewaga rozwściecza bandę! Rzucają się na ciebie (-{fatigue} Kondycji).
 living.holdup.resIntimTriumph,"Przerażeni twoją postawą bandyci uciekają, gubiąc sakiewkę (+{gold} zł, +2 Rep.)!"
 living.holdup.resIntimSuccess,"Herszt taksuje cię wzrokiem, spluwa i nakazuje odwrót."
-living.holdup.resIntimPartial,"{fled} tchórzy pierzcha w noc! Zostaje tylko herszt i wierni zabijacy."
-living.holdup.resIntimFail,"Śmieją ci się w twarz i dobywają stali!"
-living.holdup.resIntimCrit,"Przejrzeli twój blef i zadają pierwszy cios (-{fatigue} Kondycji)!"
-living.holdup.resBribeTriumph,"Zbijać okup o połowę (-{gold} zł) i zdobywasz ich znak ({hours}h Wiedzy o drogach)!"
-living.holdup.resBribeSuccess,"Chowają twoje złoto (-{gold} zł) i rozpływają się w cieniu."
+living.holdup.resIntimPartial,{fled} tchórzy pierzcha w noc! Zostaje tylko herszt i wierni zabijacy.
+living.holdup.resIntimFail,Śmieją ci się w twarz i dobywają stali!
+living.holdup.resIntimCrit,Przejrzeli twój blef i zadają pierwszy cios (-{fatigue} Kondycji)!
+living.holdup.resBribeTriumph,Zbijać okup o połowę (-{gold} zł) i zdobywasz ich znak ({hours}h Wiedzy o drogach)!
+living.holdup.resBribeSuccess,Chowają twoje złoto (-{gold} zł) i rozpływają się w cieniu.
 living.holdup.resBribePartial,"Wymuszają większą działkę (-{gold} zł), ale nie ruszają twojego sprzętu."
-living.holdup.resBribeFail,"„Za mało złota za nasz trud!” Banda atakuje!"
-living.holdup.resDuelTriumph,"Banda cofa się na pojedynek 1 na 1 — zbyt pewny siebie herszt odsłania się!"
-living.holdup.resDuelSuccess,"Herszt przyjmuje wyzwanie i cofa bandę do pojedynku 1 na 1!"
+living.holdup.resBribeFail,„Za mało złota za nasz trud!” Banda atakuje!
+living.holdup.resDuelTriumph,Banda cofa się na pojedynek 1 na 1 — zbyt pewny siebie herszt odsłania się!
+living.holdup.resDuelSuccess,Herszt przyjmuje wyzwanie i cofa bandę do pojedynku 1 na 1!
 living.holdup.resDuelPartial,"Większość ustępuje, zostaje tylko herszt i {count} ochroniarzy!"
-living.holdup.resDuelFail,"„Honor? Jesteśmy rzezimieszkami!” Cała banda szarżuje!"
-living.holdup.resDuelCrit,"Drwią z wyzwania i rzucają się wszyscy naraz (-{fatigue} Kondycji)!"
-living.holdup.resMagicTriumph,"Twój magiczny wybuch rozprasza przesądnych bandytów (+{gold} zł)!"
-living.holdup.resMagicSuccess,"Oślepiona magicznym blaskiem banda pęka i ucieka!"
-living.holdup.resMagicPartial,"Zaklęcie rozprasza {fled} bandytów i parzy resztę!"
+living.holdup.resDuelFail,„Honor? Jesteśmy rzezimieszkami!” Cała banda szarżuje!
+living.holdup.resDuelCrit,Drwią z wyzwania i rzucają się wszyscy naraz (-{fatigue} Kondycji)!
+living.holdup.resMagicTriumph,Twój magiczny wybuch rozprasza przesądnych bandytów (+{gold} zł)!
+living.holdup.resMagicSuccess,Oślepiona magicznym blaskiem banda pęka i ucieka!
+living.holdup.resMagicPartial,Zaklęcie rozprasza {fled} bandytów i parzy resztę!
 living.holdup.resMagicFail,"Zaklęcie przypala kilku wrogów, ale banda przedziera się przez dym!"
-living.holdup.resMagicCrit,"Zaklęcie zawodzi! Bandyci rzucają się na ciebie (-{fatigue} Kondycji)."
+living.holdup.resMagicCrit,Zaklęcie zawodzi! Bandyci rzucają się na ciebie (-{fatigue} Kondycji).
 living.holdup.resEscapeTriumph,"Znikasz w mroku, kradnąc ciężką sakiewkę po drodze (+{gold} zł)!"
-living.holdup.resEscapeSuccess,"Wymykasz się z okrążenia w cienie (-{fatigue} Kondycji)."
+living.holdup.resEscapeSuccess,Wymykasz się z okrążenia w cienie (-{fatigue} Kondycji).
 living.holdup.resEscapePartial,"Przedzierasz się przez zarośla, obrywając draśnięcie (-{hp} PŻ, -{fatigue} Kondycji)."
-living.holdup.resEscapeFail,"Odcieli drogę ucieczki! Walcz (-{fatigue} Kondycji)."
-living.holdup.cleared,"Pokonałeś {name} i jego bandę! (+2 Rep. regionu)"
+living.holdup.resEscapeFail,Odcieli drogę ucieczki! Walcz (-{fatigue} Kondycji).
+living.holdup.cleared,Pokonałeś {name} i jego bandę! (+2 Rep. regionu)
 living.holdup.kinGreet,"„Opuścić ostrza! Swój człowiek — swoich nie okradamy. Idź w pokoju, druhu.”"
 living.holdup.kingpinGreet,"„Na cienie — to wy! Wybaczcie zasadzkę, szefie. Weźcie tę działkę ({gold} zł) w hołdzie i przejdźcie w pokoju!”"
-living.holdup.kinOptPeace,"Skinąć głową i rozejść się w pokoju"
-living.holdup.kingpinOptPeace,"Przyjąć trybut ({gold} zł) i rozejść się w pokoju"
-living.holdup.kinOptAttack,"Zdradzić swoich i mimo to zaatakować! (-20 Rep. Półświatka / Gildii Złodziei)"
+living.holdup.kinOptPeace,Skinąć głową i rozejść się w pokoju
+living.holdup.kingpinOptPeace,Przyjąć trybut ({gold} zł) i rozejść się w pokoju
+living.holdup.kinOptAttack,Zdradzić swoich i mimo to zaatakować! (-20 Rep. Półświatka / Gildii Złodziei)
 living.holdup.kinResPeace,"Bandyci salutują, chowają ostrza i rozpływają się w cieniach."
-living.holdup.kingpinResTribute,"Herszt wręcza ciężką sakiewkę trybutu (+{gold} zł) i z szacunkiem wycofuje bandę."
-living.holdup.kinResBetray,"„Zdrajca! Na swoich podnosisz rękę?!” Wściekła banda atakuje! (-20 Rep. Półświatka / Gildii Złodziei)"
-features.coloredAo.title,"Kolorowa okluzja otoczenia"
-features.coloredAo.note,"Wielokrotne odbicie kolorowej AO: zachowuje barwę w narożnikach zamiast szarości i łagodzi przyciemnienie w słońcu."
-features.characterShading.title,"Ulepszone oświetlenie postaci"
+living.holdup.kingpinResTribute,Herszt wręcza ciężką sakiewkę trybutu (+{gold} zł) i z szacunkiem wycofuje bandę.
+living.holdup.kinResBetray,„Zdrajca! Na swoich podnosisz rękę?!” Wściekła banda atakuje! (-20 Rep. Półświatka / Gildii Złodziei)
+features.coloredAo.title,Kolorowa okluzja otoczenia
+features.coloredAo.note,Wielokrotne odbicie kolorowej AO: zachowuje barwę w narożnikach zamiast szarości i łagodzi przyciemnienie w słońcu.
+features.characterShading.title,Ulepszone oświetlenie postaci
 features.characterShading.note,"Dodaje postaciom 3D i broni z pierwszej osoby światło niebo/ziemia, subtelny kontur i połysk pancerza."
-features.atmosphericFog.title,"Mgła atmosferyczna"
-features.atmosphericFog.note,"Dodaje ciepłą poświatę słoneczną w oddali oraz delikatną mgłę w dolinach i przy wodzie."
-features.atmosphericFog.full,"Pełna"
-features.atmosphericFog.sun,"Tylko poświata słońca"
-features.waterCaustics.title,"Kaustyki wody"
+features.atmosphericFog.title,Mgła atmosferyczna
+features.atmosphericFog.note,Dodaje ciepłą poświatę słoneczną w oddali oraz delikatną mgłę w dolinach i przy wodzie.
+features.atmosphericFog.full,Pełna
+features.atmosphericFog.sun,Tylko poświata słońca
+features.waterCaustics.title,Kaustyki wody
 features.waterCaustics.note,"Rzutuje migoczące wzory światła słonecznego na płytkie dna rzek, stawy i podwodny teren."
-features.foliageBacklight.title,"Podświetlenie roślinności"
+features.foliageBacklight.title,Podświetlenie roślinności
 features.foliageBacklight.note,"Pozwala światłu słonecznemu delikatnie prześwitywać przez trawę i liście, gdy patrzysz pod słońce."
+"features.playerLightShadows.title","Cienie światła gracza"
+"features.playerLightShadows.note","Dynamiczne cienie z pochodni, latarni i zaklęcia Światła. Średnie (256) są miękkie i lekkie; Wysokie (512) są ostrzejsze."
+"features.playerLightShadows.medium","Średnie (256)"
+"features.playerLightShadows.high","Wysokie (512)"
+"features.surfaceDetail.title","Mikrodetal powierzchni"
+"features.surfaceDetail.note","Proceduralny mikro-relief blisko kamery, chropowatość/cavity, suchy Fresnel słońca i skrzenie śniegu."
+"features.filmicGrading.title","Tonowanie filmowe AgX"
+"features.filmicGrading.note","Tonemapping AgX dla naturalnego ognia i magii oraz subtelny split-toning."
+"features.dualKawaseBloom.title","Bloom Dual-Kawase"
+"features.dualKawaseBloom.note","Wieloskalowa piramida poświaty z gęstym jądrem i miękką aureolą wokół pochodni, okien i zaklęć."
+"features.sunContactShadows.title","Słoneczne cienie kontaktowe"
+"features.sunContactShadows.note","Dodaje wyraźne krótkodystansowe cienie kontaktowe pod stopami, schodami, gzymsami i obiektami w świetle słońca."
+"features.fxaa.title","Wygładzanie krawędzi FXAA"
+"features.fxaa.note","Wygładza postrzępione sylwetki i cienkie krawędzie geometrii w trybie Enhanced. Automatycznie wyłączane w trybie Retro."
+"features.casSharpening.title","Wyostrzanie FidelityFX CAS"
+"features.casSharpening.note","Adaptacyjne wyostrzanie kontrastu przywracające ostrość tekstur w natywnej rozdzielczości i przy Render Scale poniżej 100%. Wyłączane w trybie Retro."
 apotheosis.preach.topicLabel,"Głoś swoją Wiarę"
 apotheosis.preach.qPolite,"Dobry obywatelu krainy {region}, czy wysłuchasz cichego błogosławieństwa mej boskości?"
 apotheosis.preach.qNormal,"Czy słyszałeś o nowym przymierzu szerzącym się w {region}?"
@@ -11465,48 +11481,104 @@ apotheosis.endgame.wpnTierLine,"Relikt Władcy (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 obrażeń broni"
 apotheosis.endgame.wpnHitLine,"+25 do szansy trafienia"
 apotheosis.endgame.wpnUnbreakableLine,"Niezniszczalna · Bez wagi · Przypisana"
+"hud.status.staggered","Oszołomiony"
+"hud.status.staggeredTip","Oszołomienie: krótkie przerwanie broni/zaklęć i +15% otrzymywanych obrażeń."
+"living.repTarget.regionLaw","Prawo {region}"
+"living.repTarget.commoners","Pospólstwo"
+"living.repTarget.merchants","Kupcy"
+"living.repTarget.scholars","Uczeni"
+"living.repTarget.nobility","Szlachta"
+"living.repTarget.underworld","Półświatek"
+"living.repTarget.supernatural","Istoty nadprzyrodzone"
+"living.repTarget.guildMembers","Członkowie gildii"
+"living.repTarget.magesGuild","Gildia Magów"
+"living.repTarget.thievesGuild","Gildia Złodziei"
+"living.repTarget.fightersGuild","Gildia Wojowników"
+"living.repTarget.darkBrotherhood","Mroczne Bractwo"
+"living.repTarget.temples","Świątynie"
+"living.repTarget.knightlyOrders","Zakony rycerskie"
+"features.regionalRiskZones.title","Strefy ryzyka regionów"
+"features.regionalRiskZones.note","Skaluje siłę wrogów i szansę na elitę zależnie od poziomu zagrożenia regionu."
+"features.regionalRiskZones.off","Wył. (jednolity świat)"
+"features.regionalRiskZones.standard","Standardowy"
+"features.regionalRiskZones.harsh","Surowy"
+"regionRisk.tier.heartland","Serce królestw"
+"regionRisk.tier.frontier","Pogranicze"
+"regionRisk.tier.wilds","Dzicz"
+"regionRisk.tier.perilous","Śmiertelne ziemie"
+"regionRisk.map.lineBase","Zagrożenie: {tier} (Poz. {roman})"
+"regionRisk.map.lineScaled","Zagrożenie: {tier} (Poz. {roman} · +{dmgPct}% obr., +{hpPct}% PŻ)"
+"menu.settings.diffPreset.name","Preset trudności"
+"menu.settings.diffPreset.note","Ustawia razem śmiertelność walki, strefy ryzyka, skalowanie bohatera, taktyczne ogłuszenie, oddziały i cechy."
+"menu.settings.diffPreset.effect","Działa natychmiast dla nowych wrogów i starć."
+"menu.settings.diffPreset.classic","Klasyczny DFU"
+"menu.settings.diffPreset.balanced","Zbalansowany DFF"
+"menu.settings.diffPreset.veteran","Weteran"
+"menu.settings.diffPreset.hardcore","Hardcore"
+"features.heroThreatScaling.title","Skalowanie zagrożenia bohatera"
+"features.heroThreatScaling.note","Skaluje wrogów wobec bohaterów od 5. poz. (Wczesne), 10. poz. (Klasyczne) lub wyłącza."
+"features.heroThreatScaling.off","Wył. (Vanilla)"
+"features.heroThreatScaling.classic","Klasyczne (Poz. 10+)"
+"features.heroThreatScaling.early","Wczesne (Poz. 5+)"
+"features.tacticalStagger.title","Taktyczne zachwianie i sygnały"
+"features.tacticalStagger.note","Włącza sygnalizowane ciosy od 5. poz., twarde zachwianie gracza i powalenia."
+"features.tacticalStagger.classic","Klasyczne (Poz. 10+, lekkie)"
+"features.tacticalStagger.tactical","Taktyczne (Poz. 5+, twarde)"
+"features.tacticalPacks.title","Taktyczne oddziały wrogów"
+"features.tacticalPacks.note","Tworzy obozy i forty z mieszanką tanków, łuczników, magów i dowódców."
+"features.tacticalPacks.effect","Działa dla nowych starć i fortów."
 living.nemesis.optYield,"[Poddaj się] Wykup kontrakt w całości ({gold} zł.)"
 living.nemesis.yieldPaid,"{name} przyjmuje twoje złoto: ""Twój dług został spłacony. Módl się, by nasze ścieżki już się nie skrzyżowały."""
 living.nemesis.yieldBroke,"{name} szydzi z twojej pustej sakiewki: ""Nie stać cię nawet na własne życie! Giń, psie!"""
-features.activeBlock.title,"Aktywny blok i parowanie"
+"features.combatFeel.title","Odczucie ciosów"
+"features.combatFeel.note","Dodaje kierunkowe sprężyny kamery i broni, wstrząs trafienia, iskry stali i krytyków, znacznik trafienia w stylu Vermintide, warstwy dźwięku i krew wrogów na krawędziach ekranu."
+"features.combatFeel.off","Wył."
+"features.combatFeel.subtle","Subtelne"
+"features.combatFeel.modern","Nowoczesne"
+"features.combatHitstop.title","Hitstop i mikro-spowolnienie"
+"features.combatHitstop.note","Krótkie zatrzymanie przy ciężkich ciosach, krytykach i zabójstwach, rzadkie spowolnienie przy ostatnim lub elitarnym wrogu i ciosach w plecy, łuki kierunku obrażeń i ostrzeżenie dźwiękowe zza pleców."
+"features.combatHitstop.off","Wył."
+"features.combatHitstop.hitstop","Tylko hitstop"
+"features.combatHitstop.full","Pełny"
+features.activeBlock.title,Aktywny blok i parowanie
 features.activeBlock.note,"Przytrzymaj, by blokować kosztem kondycji, kliknij tuż przed ciosem, by sparować i ogłuszyć, lub zaatakuj w bloku, by odepchnąć."
-features.modernMouseCombat.title,"Nowoczesne sterowanie myszą w walce"
+features.modernMouseCombat.title,Nowoczesne sterowanie myszą w walce
 features.modernMouseCombat.note,"LPM atakuje (i rzuca przygotowane zaklęcia), PPM blokuje i paruje, E wchodzi w interakcję. Wył. zachowuje klasyczne sterowanie."
 input.action.blockParry,"Blok / Parowanie (przytrzymaj: blok, kliknij: parowanie)"
-combat.guardBroken,"Garda przełamana!"
-features.combatBloodLens.title,"Kierunkowa krew na kamerze"
+combat.guardBroken,Garda przełamana!
+features.combatBloodLens.title,Kierunkowa krew na kamerze
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,"Wył."
-features.combatBloodLens.subtle,"Subtelny"
-features.combatBloodLens.vermintide,"Vermintide"
-features.combatParryGlint.title,"Wskaźnik zwykłych ataków wrogów"
+features.combatBloodLens.off,Wył.
+features.combatBloodLens.subtle,Subtelny
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Wskaźnik zwykłych ataków wrogów
 features.combatParryGlint.note,"Oznacza zwykłe zamachy wręcz wymierzone w gracza (wył., żółty kontur lub mała szara kropka nad głową). Specjalne ataki Enhanced AI zachowują własne podświetlenie."
-features.combatParryGlint.off,"Wył."
-features.combatParryGlint.outline,"Kontur"
-features.combatParryGlint.icon,"Kropka nad głową"
-menu.settings.combatPreset.name,"Preset odczuć walki"
+features.combatParryGlint.off,Wył.
+features.combatParryGlint.outline,Kontur
+features.combatParryGlint.icon,Kropka nad głową
+menu.settings.combatPreset.name,Preset odczuć walki
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,"Działa od razu."
-menu.settings.combatPreset.classic,"Klasyczny DFU"
-menu.settings.combatPreset.subtle,"Subtelny"
-menu.settings.combatPreset.vermintide,"Vermintide"
-features.combatFeel.title,"Odrzut i wstrząs kamery"
+menu.settings.combatPreset.effect,Działa od razu.
+menu.settings.combatPreset.classic,Klasyczny DFU
+menu.settings.combatPreset.subtle,Subtelny
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Odrzut i wstrząs kamery
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,"Iskry ciosów i błysk krytu"
+features.combatSparks.title,Iskry ciosów i błysk krytu
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,"Znacznik trafienia"
+features.combatHitmarker.title,Znacznik trafienia
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,"Warstwy dźwięku uderzeń"
+features.combatAudio.title,Warstwy dźwięku uderzeń
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,"Kierunkowe łuki obrażeń"
-features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
-features.combatBackstabWhoosh.title,"Ostrzeżenie dźwiękowe ataku z tyłu"
-features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
-features.combatLowHpPulse.title,"Pulsowanie przy niskim HP"
-features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
-features.combatKillstreak.title,"Serie zabójstw"
-features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+features.combatDamageArcs.title,Kierunkowe łuki obrażeń
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Ostrzeżenie dźwiękowe ataku z tyłu
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Pulsowanie przy niskim HP
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Serie zabójstw
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
 broker.coven.daedricReliquary,"Daedryczny relikwiarz"
 broker.coven.daedricReliquarySub,"12 Żarów + 3 Gwiezdne szkło -> Nieodnaleziony daedryczny relikt ES"
 broker.coven.reliquaryPrice,"{e} Żarów + {g} Szkła"
@@ -11521,7 +11593,7 @@ esrelic.phial.magicka,"Wywar Czarów (Pełna magicka)"
 esrelic.phial.fury,"Wywar Furii (+25% obrażeń broni, 10m)"
 esrelic.phial.ward,"Wywar Osłony (+25% odp. na magię, 10m)"
 esrelic.phial.mode.heal,"Uzdrowienie"
-esrelic.phial.mode.magicka,"Czary"
+esrelic.phial.mode.magicka,"Czarnoksięstwo"
 esrelic.phial.mode.fury,"Furia"
 esrelic.phial.mode.ward,"Osłona"
 esrelic.phial.used,"Pijesz z Białej Fiolki ({mode})."
@@ -11711,7 +11783,7 @@ esrelic.stag-prince-bow.lore,"Łuk Księcia Jeleni — starożytny artefakt Tamr
 esrelic.stag-prince-bow.power,"Moc reliktu: Łuk Księcia Jeleni."
 esrelic.staff-of-sheogorath.name,"Kostur Sheogoratha"
 esrelic.staff-of-sheogorath.lore,"Kostur Sheogoratha — starożytny artefakt Tamriel przepełniony mocą."
-esrelic.staff-of-sheogorath.power,"Moc reliktu: Kostur Sheogoratha."
+esrelic.staff-of-sheogorath.power,"Użycie: Dystansowy Paraliż. W ręku: +15 Siły woli i +10 Osobowości (ponad limit)."
 esrelic.hrormirs-icestaff.name,"Lodowy Kostur Hrormira"
 esrelic.hrormirs-icestaff.lore,"Lodowy Kostur Hrormira — starożytny artefakt Tamriel przepełniony mocą."
 esrelic.hrormirs-icestaff.power,"Moc reliktu: Lodowy Kostur Hrormira."
@@ -11786,3 +11858,48 @@ esrelic.buff.torcTonal.name,"Tonalna Stałość"
 esrelic.buff.torcTonal.desc,"Kondycja < 50%: +3 PM; Mana < 50%: +5 Kondycji."
 esrelic.buff.velothi.name,"Arcymag Velothi"
 esrelic.buff.velothi.desc,"+25% zaklęć, +15 przebicia, -75% broni."
+esrelic.buff.spellturn.name,"Płaszcz Odbicia Zaklęć"
+esrelic.buff.spellturn.desc,"+15% Pochłaniania zaklęć (oprócz Odbicia zaklęć)."
+esrelic.buff.sunburn.name,"Oparzenie słoneczne"
+esrelic.buff.sunburn.desc,"Przeklęty relikt parzy cię w bezpośrednim świetle słońca."
+esrelic.sunburn.tick,"Słońce parzy cię przez przeklęty relikt! (-{dmg} HP)"
+esrelic.ruinsEdge.proc0,"Krawędź Ruiny: Mroźny wybuch (-25 HP)"
+esrelic.ruinsEdge.proc1,"Krawędź Ruiny: Wyssanie magii (+15 MP)"
+esrelic.ruinsEdge.proc2,"Krawędź Ruiny: Przypływ sił (+15 Kondycji)"
+esrelic.ruinsEdge.proc3,"Krawędź Ruiny: Kradzież duszy (+12 HP)"
+esrelic.ruinsEdge.proc4,"Krawędź Ruiny: Tajemne rozdarcie (-30 HP)"
+esrelic.stagPrince.tier,"Błogosławieństwo Księcia Jeleni: +{n} Siła/Wytrzymałość, +{pct}% obrażeń łuku ({k}/60)"
+esrelic.rourken.parry,"Parowe Rękawice Rourkenów: Wybuch pary! (25 obr., +20 Kondycji)"
+esrelic.rourken.vent,"Parowe Rękawice Rourkenów: Upust pary (-12% obr., +10 Kondycji)"
+esrelic.esoteric.proc,"Ezoteryczna bariera: -30% obr. (-10 Kondycji)"
+broker.coven.daedricReliquaryDone,"Wszystkie {n}/{n} daedryczne relikty znalezione — wymiana da losowy duplikat"
+esrelic.codex.head,"Relikty Elder Scrolls - znaleziono {got} z {total}"
+esrelic.codex.unfound,"Nieznaleziony"
+esrelic.codex.notFound,"Jeszcze nie znaleziono"
+esrelic.codex.foundDay,"{cat} · znaleziono dnia {day}"
+esrelic.codex.daedricNote,"Relikt Elder Scrolls · Daedryczny Relikwiarz"
+esrelic.codex.relicsSummary,"{got} z {total} reliktów"
+esrelic.src.seaAndLand,"Ładownie statków, zrujnowane zamki i mini-lochy"
+esrelic.src.coven,"Sabaty wiedźm i więzienia (Poz. 10+)"
+esrelic.src.crypt,"Krypty, zbezczeszczone świątynie i leża wampirów (Poz. 10+)"
+esrelic.src.lab,"Laboratoria magów i krasnoludzkie kopalnie (Poz. 10+)"
+esrelic.src.stronghold,"Ludzkie twierdze i zrujnowane zamki (Poz. 10+)"
+esrelic.src.dragon,"Smocze leża i wulkaniczne jaskinie (Poz. 14+)"
+esrelic.src.orc,"Twierdze orków, gigantów i barbarzyńców (Poz. 10+)"
+esrelic.src.wild,"Naturalne jaskinie i dzikie lochy (Poz. 10+)"
+esrelic.src.daedricCoven,"Daedryczny Relikwiarz Sabatu, sabaty i jaskinie (Poz. 10+)"
+esrelic.src.daedricCrypt,"Daedryczny Relikwiarz Sabatu, krypty i świątynie (Poz. 10+)"
+esrelic.src.daedricLab,"Daedryczny Relikwiarz Sabatu, laboratoria i kopalnie (Poz. 10+)"
+esrelic.src.daedricDragon,"Daedryczny Relikwiarz Sabatu, smocze leża i jaskinie (Poz. 14+)"
+esrelic.src.daedricCastle,"Daedryczny Relikwiarz Sabatu, zamki i twierdze (Poz. 10+)"
+esrelic.buff.moonReiverPen.name,"Brzemię Księżycowego Łupieżcy"
+esrelic.buff.moonReiverPen.desc,"Noszenie pancerza płytowego z Księżycowym Łupieżcą nakłada -10 Pancerza na wszystkie sloty."
+esrelic.buff.paleOrder.name,"Blady Zakon"
+esrelic.buff.paleOrder.desc,"Trafienia bronią leczą 15% zadanych obrażeń; -20 Przywrócenie."
+esrelic.buff.shadowrend.name,"Rozcinacz Cieni"
+esrelic.buff.shadowrend.desc,"+25 obrażeń magicznych przy trafieniu i +15 Przebicie zaklęć."
+esrelic.buff.chorrol.name,"Tarcza Chorrol"
+esrelic.buff.chorrol.desc,"-15% otrzymywanych obrażeń, +10 Wytrzymałość i +2 Pancerz."
+esrelic.dwarvenBow.proc,"Dwemerski czarny łuk: {effects}"
+esrelic.orgnum.progress,"Zdobyte złoto: {cur} / {cap}"
+esrelic.phial.modeLine,"Obecny wywar: {mode}"

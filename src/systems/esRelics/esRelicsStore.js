@@ -277,13 +277,82 @@ export function esRelicDisplayName(itemOrRec) {
   return t(`esrelic.${rec.id}.name`, rec.name);
 }
 
+const PHIAL_MODE_FALLBACKS = Object.freeze({
+  heal: 'Mending',
+  magicka: 'Sorcery',
+  fury: 'Fury',
+  ward: 'Warding',
+});
+
 export function esRelicCardLines(item) {
   const rec = esRelicRecordOf(item);
   if (!rec) return [];
-  return [
+  const lines = [
     t(rec.loreKey, rec.loreFallback),
     t(rec.powerBriefKey, rec.powerBriefFallback),
   ];
+  if (rec.id === 'king-orgnums-coffer') {
+    lines.push(
+      t('esrelic.orgnum.progress', 'Gold yielded: {cur} / {cap}', {
+        cur: _state.orgnumTotal,
+        cap: ORGNUM_TOTAL_CAP,
+      }),
+    );
+  } else if (rec.id === 'white-phial') {
+    lines.push(
+      t('esrelic.phial.modeLine', 'Current draught: {mode}', {
+        mode: t(`esrelic.phial.mode.${_state.phialMode}`, PHIAL_MODE_FALLBACKS[_state.phialMode] ?? _state.phialMode),
+      }),
+    );
+  }
+  return lines;
+}
+
+const SOURCE_FALLBACKS = Object.freeze({
+  seaAndLand: 'Sea holds, ruined castles & mini-dungeons',
+  coven: 'Witches Covens & prisons (Lv 10+)',
+  crypt: 'Crypts, Desecrated Temples & Vampire Haunts (Lv 10+)',
+  lab: 'Mage Laboratories & Dwarven Mines (Lv 10+)',
+  stronghold: 'Human Strongholds & Ruined Castles (Lv 10+)',
+  dragon: 'Dragons Dens & Volcanic Caves (Lv 14+)',
+  orc: 'Orc, Giant & Barbarian Strongholds (Lv 10+)',
+  wild: 'Natural Caves & wilderness dungeons (Lv 10+)',
+  daedricCoven: 'Coven Daedric Reliquary, Covens & Caves (Lv 10+)',
+  daedricCrypt: 'Coven Daedric Reliquary, Crypts & Desecrated Temples (Lv 10+)',
+  daedricLab: 'Coven Daedric Reliquary, Laboratories & Mines (Lv 10+)',
+  daedricDragon: 'Coven Daedric Reliquary, Dragons Dens & Volcanic Caves (Lv 14+)',
+  daedricCastle: 'Coven Daedric Reliquary, Castles & Strongholds (Lv 10+)',
+});
+
+function sourceKeyForRecord(rec) {
+  if (rec.id === 'king-orgnums-coffer' || rec.id === 'everflow-ewer') return 'seaAndLand';
+  const h = String(rec.sourceHint || '');
+  if (/Dragon|Volcanic/i.test(h)) return rec.daedric ? 'daedricDragon' : 'dragon';
+  if (/Orc|Giant|Barbarian/i.test(h)) return 'orc';
+  if (/Temple|Crypt|Vampire|Undead/i.test(h)) return rec.daedric ? 'daedricCrypt' : 'crypt';
+  if (/Laborator|Mine|Dwarven/i.test(h)) return rec.daedric ? 'daedricLab' : 'lab';
+  if (/Castle|Stronghold/i.test(h)) return rec.daedric ? 'daedricCastle' : 'stronghold';
+  if (/Coven|Sheogorath|Vaermina|Hircine|Reliquary/i.test(h)) return rec.daedric ? 'daedricCoven' : 'coven';
+  return 'wild';
+}
+
+export function esRelicCodexRows() {
+  return ES_RELIC_RECORDS.map((rec) => {
+    const day = _state.found[rec.id] ?? null;
+    const found = day != null;
+    const srcKey = sourceKeyForRecord(rec);
+    return {
+      id: rec.id,
+      name: esRelicDisplayName(rec),
+      category: rec.category,
+      daedric: !!rec.daedric,
+      found,
+      day,
+      lore: found ? t(rec.loreKey, rec.loreFallback) : '',
+      power: found ? t(rec.powerBriefKey, rec.powerBriefFallback) : '',
+      hint: t(`esrelic.src.${srcKey}`, SOURCE_FALLBACKS[srcKey]),
+    };
+  });
 }
 
 // ── Thematic Drop Roller (Lv 10+ / Lv 14+) ──────────────────────────
@@ -327,13 +396,13 @@ function poolForContext({ source = 'foe', dungeonType = -1 } = {}) {
     case DUNGEON_TYPES.DesecratedTemple:
     case DUNGEON_TYPES.Crypt:
     case DUNGEON_TYPES.VampireHaunt:
-      return ['dawnbreaker', 'umbra', 'lamp-of-satakalaam', 'coffer-of-restoration', 'shield-of-the-crusader', 'boots-of-the-apostle', 'denstagmers-ring', 'everflame-torch', 'cleaver-of-st-felms', 'staff-of-worms', 'shield-of-ysgramor', 'bloodworm-helm', 'vampiric-ring', 'ring-of-pale-order', 'velothi-ur-mage-amulet'];
+      return ['dawnbreaker', 'umbra', 'lamp-of-satakalaam', 'coffer-of-restoration', 'everflow-ewer', 'shield-of-the-crusader', 'boots-of-the-apostle', 'denstagmers-ring', 'everflame-torch', 'cleaver-of-st-felms', 'staff-of-worms', 'shield-of-ysgramor', 'bloodworm-helm', 'vampiric-ring', 'ring-of-pale-order', 'velothi-ur-mage-amulet'];
     case DUNGEON_TYPES.Laboratory:
     case DUNGEON_TYPES.Mine:
       return ['white-phial', 'staff-of-hasedoki', 'flask-of-lillandril', 'zenithars-blessed-awl', 'folium-discognitum', 'mysterium-xarxes', 'magebane', 'mentors-ring', 'barilzars-mazed-band', 'skull-crusher', 'dwarven-black-bow', 'rourken-steamguards', 'esoteric-greaves', 'torc-of-tonal-constancy'];
     case DUNGEON_TYPES.HumanStronghold:
     case DUNGEON_TYPES.RuinedCastle:
-      return ['dragonsword-of-lainlyn', 'eleidons-ward', 'ice-blade-of-the-monarch', 'escutcheon-of-chorrol', 'fists-of-randagulf', 'soul-sword', 'dawnfang-duskfang', 'dagger-of-symmachus', 'stendarrs-hammer'];
+      return ['king-orgnums-coffer', 'dragonsword-of-lainlyn', 'eleidons-ward', 'ice-blade-of-the-monarch', 'escutcheon-of-chorrol', 'fists-of-randagulf', 'soul-sword', 'dawnfang-duskfang', 'dagger-of-symmachus', 'stendarrs-hammer'];
     case DUNGEON_TYPES.Coven:
     case DUNGEON_TYPES.NaturalCave:
     case DUNGEON_TYPES.Prison:
@@ -343,7 +412,7 @@ function poolForContext({ source = 'foe', dungeonType = -1 } = {}) {
     case DUNGEON_TYPES.BarbarianStronghold:
       return ['helm-of-oreyn-bearclaw', 'armlet-of-torug', 'fists-of-randagulf', 'scourge', 'skull-crusher', 'stendarrs-hammer', 'hrormirs-icestaff', 'shield-of-ysgramor'];
     default:
-      return ['white-phial', 'zenithars-blessed-awl', 'boots-of-blinding-speed', 'ring-of-phynaster', 'saviors-hide', 'mentors-ring', 'denstagmers-ring', 'boots-of-the-apostle', 'armlet-of-torug', 'totem-of-claw-and-fang', 'everflame-torch', 'dagger-of-symmachus', 'stag-prince-bow', 'spellturn-cloak', 'torc-of-tonal-constancy'];
+      return ['king-orgnums-coffer', 'everflow-ewer', 'white-phial', 'zenithars-blessed-awl', 'boots-of-blinding-speed', 'ring-of-phynaster', 'saviors-hide', 'mentors-ring', 'denstagmers-ring', 'boots-of-the-apostle', 'armlet-of-torug', 'totem-of-claw-and-fang', 'everflame-torch', 'dagger-of-symmachus', 'stag-prince-bow', 'spellturn-cloak', 'torc-of-tonal-constancy'];
   }
 }
 

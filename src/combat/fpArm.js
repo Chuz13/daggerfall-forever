@@ -1473,6 +1473,7 @@ export function wornEquipKeyOf(pieces) {
 }
 
 /** APPEARANCES: a build's hands as they are drawn - its opts themselves where neither hand wears a look. */
+const mwWeaponMaterial = (item) => (item ? (item.mwMaterialOverride || materialName(item)) : null);
 const drawnOpts = (o) => (o && (drawnPiece(o.weapon) !== o.weapon || drawnPiece(o.offWeapon) !== o.offWeapon) ? { ...o, weapon: drawnPiece(o.weapon), offWeapon: drawnPiece(o.offWeapon) } : o);
 export function fpWeaponKey(item, hasAmmo) {
   // MW-D38: the MATERIAL IS READ, at last. `item.materialName` was a
@@ -1486,7 +1487,7 @@ export function fpWeaponKey(item, hasAmmo) {
   // (lycanthropy.js WERECLAWS_ITEM, material 0) - to a Morrowind arm that is hand-to-hand, the bare fist - and keyed
   // as "Iron" they were a weapon swap on every transformation (the equip replayed on a body about to be replaced).
   const hand = item && (item.werecreatureClaws || isHandWraps(item)) ? null : item;   // HAND-WRAPS: the empty hand too - only a glow on the fists
-  return `${dfWeaponToMw(hand, WEAPONS)}:${hand ? materialName(hand) : ''}:${hasAmmo ? 1 : 0}:${dfWeaponShape(hand, WEAPONS) ?? ''}`;
+  return `${dfWeaponToMw(hand, WEAPONS)}:${hand ? mwWeaponMaterial(hand) : ''}:${hasAmmo ? 1 : 0}:${dfWeaponShape(hand, WEAPONS) ?? ''}`;
 }
 /** HAND-WRAPS: the key of the empty hand - what the arm holds with the Hand Wraps on, or nothing. */
 const EMPTY_HAND_KEY = fpWeaponKey(null, false);
@@ -1566,7 +1567,7 @@ export function weaponPartPaths({ weapon, hasAmmo = false, allWeapons, has = nul
   if (own) return [`meshes/${own.model}`];
   const mwType = dfWeaponToMw(weapon, WEAPONS);
   if (mwType === MW_WEAPON_TYPE.None) return paths;
-  const rec = pickWeaponRecord(allWeapons, mwType, weapon ? materialName(weapon) : null, { has, shape: dfWeaponShape(weapon, WEAPONS) });   // MW-D50: a record the archives carry
+  const rec = pickWeaponRecord(allWeapons, mwType, mwWeaponMaterial(weapon), { has, shape: dfWeaponShape(weapon, WEAPONS) });   // MW-D50: a record the archives carry
   if (rec) paths.push(`meshes/${rec.model}`);
   const ammoType = ammoTypeFor(mwType);
   if (ammoType !== MW_WEAPON_TYPE.None && hasAmmo) {
@@ -2002,7 +2003,7 @@ export function resolveWeaponParts({ weapon, hasAmmo = false, allWeapons, find, 
     return { mwType: own.animateAs, parts, weaponInfo, arrowInfo, notes };
   }
   if (mwType !== MW_WEAPON_TYPE.None) {
-    const rec = pickWeaponRecord(allWeapons, mwType, weapon ? materialName(weapon) : null, { has, shape: dfWeaponShape(weapon, WEAPONS) });   // MW-D38; MW-D50: a record the archives carry
+    const rec = pickWeaponRecord(allWeapons, mwType, mwWeaponMaterial(weapon), { has, shape: dfWeaponShape(weapon, WEAPONS) });   // MW-D38; MW-D50: a record the archives carry
     if (!rec) {
       notes.push(`weapon: your archives carry no unenchanted Morrowind weapon of type ${mwType}`);
     } else {
@@ -4119,7 +4120,7 @@ export function createFpArm() {
           return pickWeaponRecord(cat.weapons, MW_WEAPON_TYPE.Arrow, 'Daedric', { has: archiveHas(cat.archives) });
         }
         const mwType = dfWeaponToMw(item, WEAPONS);
-        return mwType !== MW_WEAPON_TYPE.None ? pickWeaponRecord(cat.weapons, mwType, materialName(item), { has: archiveHas(cat.archives), shape: dfWeaponShape(item, WEAPONS) }) : null;
+        return mwType !== MW_WEAPON_TYPE.None ? pickWeaponRecord(cat.weapons, mwType, mwWeaponMaterial(item), { has: archiveHas(cat.archives), shape: dfWeaponShape(item, WEAPONS) }) : null;
       }
       if (item.group === 'Armor') {
         return mwArmorRecords(cat.armors, item.templateIndex, item.material ?? 0).records[0] ?? null;

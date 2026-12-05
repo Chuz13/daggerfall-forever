@@ -3578,6 +3578,8 @@ const DF_TO_MW_SHAPE = Object.freeze({ wakazashi: 'wakizashi', battleaxe: 'warax
 const MOD_WEAPON_SHAPE = Object.freeze({ 513: 'waraxe', 514: 'mace' });
 export function dfWeaponShape(item, weaponsTable) {
   if (!item || item.werecreatureClaws) return null;
+  if (typeof item.mwShapeOverride === 'string' && item.mwShapeOverride) return item.mwShapeOverride;
+  if (item.esArtifact === 'moon-reiver') return 'longsword';
   const name = Object.keys(weaponsTable ?? {}).find((key) => weaponsTable[key] === item.templateIndex);
   const shape = name ? name.toLowerCase().replace(/[^a-z]/g, '') : null;
   return shape ? (DF_TO_MW_SHAPE[shape] ?? shape) : (MOD_WEAPON_SHAPE[item.templateIndex] ?? null);

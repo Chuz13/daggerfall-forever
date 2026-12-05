@@ -228,8 +228,8 @@ export const ES_RELIC_RECORDS = Object.freeze([
     loreKey: 'esrelic.king-orgnums-coffer.lore',
     loreFallback: 'A weightless chest of Pyandonea that yields gold once each day (up to 25,000g).',
     powerBriefKey: 'esrelic.king-orgnums-coffer.power',
-    powerBriefFallback: 'Use (24h): Generates 100вЂ“400 gold coins.',
-    sourceHint: 'Sea holds & sunken shipwrecks',
+    powerBriefFallback: 'Use (24h): Generates 100-400 gold coins.',
+    sourceHint: 'Sea holds, ruined castles & mini-dungeons',
   }),
   Object.freeze({
     id: 'bittercup',
@@ -292,7 +292,7 @@ export const ES_RELIC_RECORDS = Object.freeze([
     loreFallback: 'An endless crystal pitcher that quenches all thirst and desert heat.',
     powerBriefKey: 'esrelic.everflow-ewer.power',
     powerBriefFallback: 'Use: Clears thirst & heat exposure, restores 20 Fatigue.',
-    sourceHint: 'Coven Reliquary & sea holds',
+    sourceHint: 'Coven Reliquary, sea holds & desecrated temples',
   }),
   Object.freeze({
     id: 'lamp-of-satakalaam',
@@ -803,7 +803,7 @@ export const ES_RELIC_RECORDS = Object.freeze([
     enchantments: Object.freeze([{ type: T.PotentVs, param: 0 }]), // Undead
     art: Object.freeze({ srcArchive: 234, srcRecord: 17, dye: M.Mithril, dyeTarget: WA, tint: [120, 235, 255], strength: 0.65 }),
     loreKey: 'esrelic.soul-sword.lore',
-    loreFallback: 'The spirit-forged Redguard blade of Prince AвЂ™Tor, cutting cleanly through armor.',
+    loreFallback: "The spirit-forged Redguard blade of Prince A'Tor, cutting cleanly through armor.",
     powerBriefKey: 'esrelic.soul-sword.power',
     powerBriefFallback: 'Potent vs Undead; +20% strike damage (+30% vs Undead).',
     sourceHint: 'Sea holds & Human Strongholds (Lv 12+)',
@@ -849,7 +849,7 @@ export const ES_RELIC_RECORDS = Object.freeze([
     enchantments: Object.freeze([{ type: T.VampiricEffect, param: 1 }]), // when strikes
     art: Object.freeze({ srcArchive: 207, srcRecord: 5, tint: [185, 35, 65], strength: 0.7, bright: 1.15 }),
     loreKey: 'esrelic.blade-of-woe.lore',
-    loreFallback: 'An ebony assassin dagger whispered of in the Night MotherвЂ™s oldest tenets.',
+    loreFallback: "An ebony assassin dagger whispered of in the Night Mother's oldest tenets.",
     powerBriefKey: 'esrelic.blade-of-woe.power',
     powerBriefFallback: 'Vampiric strikes and +35% ambush / backstab damage.',
     sourceHint: 'Coven Reliquary & Prisons (Lv 12+)',
@@ -943,7 +943,7 @@ export const ES_RELIC_RECORDS = Object.freeze([
     enchantments: Object.freeze([{ type: T.CastWhenHeld, param: 46 }]), // Spell Reflection
     art: Object.freeze({ srcArchive: 245, srcRecord: 35, dye: M.Silver, dyeTarget: WA, tint: [245, 220, 145], strength: 0.55 }),
     loreKey: 'esrelic.shield-of-the-crusader.lore',
-    loreFallback: 'Pelinal WhitestrakeвЂ™s sacred silver kite shield, turning hostile sorcery aside.',
+    loreFallback: "Pelinal Whitestrake's sacred silver kite shield, turning hostile sorcery aside.",
     powerBriefKey: 'esrelic.shield-of-the-crusader.power',
     powerBriefFallback: 'Held: +10 Restoration, +15% Magic Resist, +2 Armor, and Spell Reflection.',
     sourceHint: 'Desecrated Temples & Crypts (Lv 12+)',
@@ -987,7 +987,7 @@ export const ES_RELIC_RECORDS = Object.freeze([
     enchantments: Object.freeze([{ type: T.StrengthensArmor, param: -1 }]),
     art: Object.freeze({ srcArchive: 245, srcRecord: 9, dye: M.Ebony, dyeTarget: WA, tint: [130, 175, 235], strength: 0.55 }),
     loreKey: 'esrelic.fists-of-randagulf.lore',
-    loreFallback: 'Ebony gauntlets of SkyrimвЂ™s greatest champion, lending crushing might.',
+    loreFallback: "Ebony gauntlets of Skyrim's greatest champion, lending crushing might.",
     powerBriefKey: 'esrelic.fists-of-randagulf.power',
     powerBriefFallback: 'Held: +20 Strength, +20 Agility (overcap), and +15 Hand-to-Hand.',
     sourceHint: 'Barbarian & Orc Strongholds, Ruined Castles (Lv 14+)',
@@ -1202,7 +1202,7 @@ export const ES_RELIC_RECORDS = Object.freeze([
     name: 'Cleaver of St. Felms',
     category: 'weapon-1h',
     group: 'Weapons',
-    templateIndex: 128, // War Axe
+    templateIndex: 127, // Battle Axe (1H in DFU)
     material: 9, // Daedric
     variant: 0,
     value: 52000,
@@ -1365,12 +1365,12 @@ export const ES_RELIC_RECORDS = Object.freeze([
     maxCondition: 1800,
     glowSet: 'edge2',
     daedric: true,
-    enchantments: Object.freeze([{ type: T.CastWhenUsed, param: 35 }]), // Medusa's Gaze
+    enchantments: Object.freeze([{ type: T.CastWhenUsed, param: -50 }]), // Ranged Paralyze
     art: Object.freeze({ srcArchive: 234, srcRecord: 21, dye: M.Daedric, dyeTarget: WA, tint: [195, 85, 235], strength: 0.65, bright: 1.15 }),
     loreKey: 'esrelic.staff-of-sheogorath.lore',
     loreFallback: 'The symbol of the Madgod\'s rule, freezing foes in place with a thought.',
     powerBriefKey: 'esrelic.staff-of-sheogorath.power',
-    powerBriefFallback: "Use: Medusa's Gaze (Paralyze). Held: +15 Willpower and +10 Personality (overcap).",
+    powerBriefFallback: 'Use: Ranged Paralyze. Held: +15 Willpower and +10 Personality (overcap).',
     sourceHint: 'Sheogorath Reliquary (Lv 14+)',
   }),
   Object.freeze({

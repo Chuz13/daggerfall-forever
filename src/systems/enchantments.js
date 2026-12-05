@@ -426,8 +426,34 @@ const ANIMATE_DEAD_ENCHANT_SPELL = Object.freeze({
       durationBase: 0,
       durationMod: 0,
       durationPerLevel: 1,
-      chanceBase: 0,
-      chanceMod: 0,
+      chanceBase: 50,
+      chanceMod: 2,
+      chancePerLevel: 1,
+      magnitudeBaseLow: 0,
+      magnitudeBaseHigh: 0,
+      magnitudeLevelBase: 5,
+      magnitudeLevelHigh: 5,
+      magnitudePerLevel: 1,
+    },
+  ],
+});
+
+const SHEOGORATH_PARALYZE_ENCHANT_SPELL = Object.freeze({
+  index: -50,
+  name: 'Paralyze',
+  icon: 0,
+  rangeType: 2, // SingleTargetAtRange
+  element: 4, // Magic
+  custom: true,
+  effects: [
+    {
+      type: 0,
+      subType: 255, // Paralyze
+      durationBase: 4,
+      durationMod: 1,
+      durationPerLevel: 2,
+      chanceBase: 90,
+      chanceMod: 1,
       chancePerLevel: 1,
       magnitudeBaseLow: 0,
       magnitudeBaseHigh: 0,
@@ -581,7 +607,13 @@ const REGISTRY = new Map([
         if (ctx?.castBarred?.()) return null;
         const record =
           ctx?.spellsByIndex?.()?.get?.(param) ??
-          (param === -54 ? DISGUISE_ENCHANT_SPELL : param === -47 ? ANIMATE_DEAD_ENCHANT_SPELL : null);
+          (param === -54
+            ? DISGUISE_ENCHANT_SPELL
+            : param === -47
+              ? ANIMATE_DEAD_ENCHANT_SPELL
+              : param === -50
+                ? SHEOGORATH_PARALYZE_ENCHANT_SPELL
+                : null);
         if (record) {
           if (record.rangeType === 0) ctx?.applySpellToSelf?.(record, entity, item);
           else ctx?.setReadySpell?.(record, item);

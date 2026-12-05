@@ -11238,74 +11238,90 @@ miniLoc.smuggler_reef.name,"走私者暗礁"
 miniLoc.sunken_atoll_shrine.name,"沉沒環礁"
 miniLoc.abandoned_watch_fort.name,"殘破邊境堡壘"
 miniLoc.flooded_catacomb.name,"潮濕藏骨堂"
-living.holdup.titleHighway,"大道匪首"
-living.holdup.titleAlley,"夜行幫頭目"
-living.holdup.header,"=== 伏擊：{name}（{title}，{count}名盜匪） ==="
-living.holdup.greetRoadDay,"「留下買路財！把錢袋掏空、全身扒光，否則血濺石板路！」"
-living.holdup.greetRoadNight,"「黑夜是我們的盟友，旅人。把每一枚金幣和身上所有裝備都扔下——立刻！」"
-living.holdup.greetTownNight,"「宵禁後走錯巷子了，朋友。留下金幣和身上的行頭，不然我們悄悄抹了你的脖子！」"
-living.holdup.greetWildNight,"「這裡離哨塔遠著呢，流浪者！脫下盔甲，把錢袋扔進土裡！」"
-living.holdup.optSurrender,"交出一切投降（失去全部金幣與穿戴裝備；保留任務物品）"
-living.holdup.optFight,"拔出武器與匪幫決一死戰！"
-living.holdup.optStreetwise,"用黑道規矩談判（Streetwise + Personality + Luck）"
-living.holdup.optIntimidate,"威懾逼退他們（Strength + 武器/Streetwise + 等級）"
-living.holdup.optBribe,"破財消災買路（{gold}金，Mercantile + Personality）"
-living.holdup.optDuel,"向頭目發起一對一決鬥（Etiquette / Long Blade + Personality）"
-living.holdup.optMagic,"釋放奧術閃光（{cost}法力，Destruction / Illusion）"
-living.holdup.optEscape,"衝入暗影脫身（Stealth / Running + Agility）"
-living.holdup.resStripped,"他們將你洗劫一空並消失在夜色中（-{gold}金，-{items}件穿戴裝備）。"
-living.holdup.resPauper,"見你身無長物，他們把你暴打一頓後揚長而去（-{hp}生命，-{fatigue}耐力）。"
-living.holdup.resFight,"盜匪們亮出刀刃逼近過來！"
-living.holdup.resStreetTriumph,"他們認出了你在黑道的名號，退下並分了你一份贓物（+{gold}金，+藥水，+2黑道聲望）！"
-living.holdup.resStreetSuccess,"你們談得投機。頭目點點頭，揮手召回手下。"
-living.holdup.resStreetPartialGold,"付了點酒錢後，他們放你通行（-{gold}金）。"
-living.holdup.resStreetPartialSlap,"見你口袋空空，他們推搡了你一把便放你走了（-{fatigue}耐力）。"
-living.holdup.resStreetFail,"頭目嗤笑你的虛張聲勢——匪幫發動攻擊！"
-living.holdup.resStreetCrit,"你的冒犯激怒了匪幫！他們一擁而上（-{fatigue}耐力）。"
-living.holdup.resIntimTriumph,"被你的氣勢嚇破膽，盜匪四散逃竄並掉下錢袋（+{gold}金，+2聲望）！"
-living.holdup.resIntimSuccess,"頭目打量著你，啐了一口，下令撤退。"
-living.holdup.resIntimPartial,"{fled}名膽小鬼逃入夜色！只剩頭目和死忠打手留下來戰鬥。"
-living.holdup.resIntimFail,"他們當面嘲笑並拔出兵刃！"
-living.holdup.resIntimCrit,"你的虛張聲勢被看穿，對方搶先出手（-{fatigue}耐力）！"
-living.holdup.resBribeTriumph,"你把買路錢砍掉一半（-{gold}金），還拿到了他們的通行暗記（{hours}小時道路情報）！"
-living.holdup.resBribeSuccess,"他們收起金幣（-{gold}金），隱入陰影之中。"
-living.holdup.resBribePartial,"他們榨取了更多金幣（-{gold}金），但沒動你的裝備。"
-living.holdup.resBribeFail,"「這點錢不夠我們費事的！」匪幫發動攻擊！"
-living.holdup.resDuelTriumph,"匪幫退開留出單挑場地——自負的頭目露出了破綻！"
-living.holdup.resDuelSuccess,"頭目接受挑戰，示意手下退後進行一對一決鬥！"
-living.holdup.resDuelPartial,"大多數匪徒退開，只剩頭目和{count}名護衛！"
-living.holdup.resDuelFail,"「榮耀？我們是割喉匪！」整個匪幫一擁而上！"
-living.holdup.resDuelCrit,"他們嘲笑你的決鬥請求，同時撲了上來（-{fatigue}耐力）！"
-living.holdup.resMagicTriumph,"你的奧術轟擊嚇壞了迷信的盜匪，他們丟下財物逃跑（+{gold}金）！"
-living.holdup.resMagicSuccess,"被詭秘強光致盲，匪幫潰散逃竄！"
-living.holdup.resMagicPartial,"法術驅散了{fled}名盜匪，並灼傷了其餘敵人！"
-living.holdup.resMagicFail,"法術灼傷了幾名敵人，但匪幫衝破煙霧殺來！"
-living.holdup.resMagicCrit,"法術啞火了！盜匪撲向你（-{fatigue}耐力）。"
-living.holdup.resEscapeTriumph,"你隱入黑暗，順手摸走一個沉甸甸的錢袋（+{gold}金）！"
-living.holdup.resEscapeSuccess,"你滑出包圍圈，消失在陰影中（-{fatigue}耐力）。"
-living.holdup.resEscapePartial,"你衝破灌木叢脫身，挨了一記擦傷（-{hp}生命，-{fatigue}耐力）。"
-living.holdup.resEscapeFail,"退路被切斷了！迎戰吧（-{fatigue}耐力）。"
-living.holdup.cleared,"你擊敗了{name}及其盜匪團夥！（+2地區聲望）"
-living.holdup.kinGreet,"「收起兵刃！是自己人——我們不搶自家人。請便吧，朋友。」"
-living.holdup.kingpinGreet,"「看在暗影的份上——原來是您！恕罪冒犯了，老大。請收下這份孝敬（{gold}金），一路平安！」"
-living.holdup.kinOptPeace,"點頭示意，和平離開"
-living.holdup.kingpinOptPeace,"收下孝敬（{gold}金），和平離開"
-living.holdup.kinOptAttack,"背叛同道，照打不誤！（-20 黑道/盜賊公會聲望）"
-living.holdup.kinResPeace,"盜匪們行禮收刃，隱入暗影之中。"
-living.holdup.kingpinResTribute,"頭目雙手奉上一袋沉甸甸的孝敬金（+{gold}金），恭敬地撤走了人馬。"
-living.holdup.kinResBetray,"「叛徒！竟敢對自家人下手？！」暴怒的匪幫撲了上來！（-20 黑道/盜賊公會聲望）"
-features.coloredAo.title,"彩色環境光遮蔽"
-features.coloredAo.note,"多反彈彩色 AO：讓角落與縫隙保持豐富色彩而非死板灰暗，並柔化陽光照射面上的遮蔽壓暗。"
-features.characterShading.title,"增強角色光照"
-features.characterShading.note,"為 3D 角色與第一人稱武器加入天空/地面三向環境光、柔和輪廓光與護甲高光。"
-features.atmosphericFog.title,"大氣霧效"
-features.atmosphericFog.note,"為遠景薄霧增添溫暖日暈，並在低窪山谷與水邊形成輕柔薄霧。「僅日暈」會關閉山谷薄霧。"
-features.atmosphericFog.full,"完整"
-features.atmosphericFog.sun,"僅日暈"
-features.waterCaustics.title,"水底焦散"
-features.waterCaustics.note,"將閃爍的陽光焦散波紋投射到淺河床、池塘與水下地形上。"
-features.foliageBacklight.title,"植被透光"
-features.foliageBacklight.note,"朝向太陽觀看時，讓陽光柔和地穿透草葉與樹冠。"
+living.holdup.titleHighway,大道匪首
+living.holdup.titleAlley,夜行幫頭目
+living.holdup.header,=== 伏擊：{name}（{title}，{count}名盜匪） ===
+living.holdup.greetRoadDay,「留下買路財！把錢袋掏空、全身扒光，否則血濺石板路！」
+living.holdup.greetRoadNight,「黑夜是我們的盟友，旅人。把每一枚金幣和身上所有裝備都扔下——立刻！」
+living.holdup.greetTownNight,「宵禁後走錯巷子了，朋友。留下金幣和身上的行頭，不然我們悄悄抹了你的脖子！」
+living.holdup.greetWildNight,「這裡離哨塔遠著呢，流浪者！脫下盔甲，把錢袋扔進土裡！」
+living.holdup.optSurrender,交出一切投降（失去全部金幣與穿戴裝備；保留任務物品）
+living.holdup.optFight,拔出武器與匪幫決一死戰！
+living.holdup.optStreetwise,用黑道規矩談判（Streetwise + Personality + Luck）
+living.holdup.optIntimidate,威懾逼退他們（Strength + 武器/Streetwise + 等級）
+living.holdup.optBribe,破財消災買路（{gold}金，Mercantile + Personality）
+living.holdup.optDuel,向頭目發起一對一決鬥（Etiquette / Long Blade + Personality）
+living.holdup.optMagic,釋放奧術閃光（{cost}法力，Destruction / Illusion）
+living.holdup.optEscape,衝入暗影脫身（Stealth / Running + Agility）
+living.holdup.resStripped,他們將你洗劫一空並消失在夜色中（-{gold}金，-{items}件穿戴裝備）。
+living.holdup.resPauper,見你身無長物，他們把你暴打一頓後揚長而去（-{hp}生命，-{fatigue}耐力）。
+living.holdup.resFight,盜匪們亮出刀刃逼近過來！
+living.holdup.resStreetTriumph,他們認出了你在黑道的名號，退下並分了你一份贓物（+{gold}金，+藥水，+2黑道聲望）！
+living.holdup.resStreetSuccess,你們談得投機。頭目點點頭，揮手召回手下。
+living.holdup.resStreetPartialGold,付了點酒錢後，他們放你通行（-{gold}金）。
+living.holdup.resStreetPartialSlap,見你口袋空空，他們推搡了你一把便放你走了（-{fatigue}耐力）。
+living.holdup.resStreetFail,頭目嗤笑你的虛張聲勢——匪幫發動攻擊！
+living.holdup.resStreetCrit,你的冒犯激怒了匪幫！他們一擁而上（-{fatigue}耐力）。
+living.holdup.resIntimTriumph,被你的氣勢嚇破膽，盜匪四散逃竄並掉下錢袋（+{gold}金，+2聲望）！
+living.holdup.resIntimSuccess,頭目打量著你，啐了一口，下令撤退。
+living.holdup.resIntimPartial,{fled}名膽小鬼逃入夜色！只剩頭目和死忠打手留下來戰鬥。
+living.holdup.resIntimFail,他們當面嘲笑並拔出兵刃！
+living.holdup.resIntimCrit,你的虛張聲勢被看穿，對方搶先出手（-{fatigue}耐力）！
+living.holdup.resBribeTriumph,你把買路錢砍掉一半（-{gold}金），還拿到了他們的通行暗記（{hours}小時道路情報）！
+living.holdup.resBribeSuccess,他們收起金幣（-{gold}金），隱入陰影之中。
+living.holdup.resBribePartial,他們榨取了更多金幣（-{gold}金），但沒動你的裝備。
+living.holdup.resBribeFail,「這點錢不夠我們費事的！」匪幫發動攻擊！
+living.holdup.resDuelTriumph,匪幫退開留出單挑場地——自負的頭目露出了破綻！
+living.holdup.resDuelSuccess,頭目接受挑戰，示意手下退後進行一對一決鬥！
+living.holdup.resDuelPartial,大多數匪徒退開，只剩頭目和{count}名護衛！
+living.holdup.resDuelFail,「榮耀？我們是割喉匪！」整個匪幫一擁而上！
+living.holdup.resDuelCrit,他們嘲笑你的決鬥請求，同時撲了上來（-{fatigue}耐力）！
+living.holdup.resMagicTriumph,你的奧術轟擊嚇壞了迷信的盜匪，他們丟下財物逃跑（+{gold}金）！
+living.holdup.resMagicSuccess,被詭秘強光致盲，匪幫潰散逃竄！
+living.holdup.resMagicPartial,法術驅散了{fled}名盜匪，並灼傷了其餘敵人！
+living.holdup.resMagicFail,法術灼傷了幾名敵人，但匪幫衝破煙霧殺來！
+living.holdup.resMagicCrit,法術啞火了！盜匪撲向你（-{fatigue}耐力）。
+living.holdup.resEscapeTriumph,你隱入黑暗，順手摸走一個沉甸甸的錢袋（+{gold}金）！
+living.holdup.resEscapeSuccess,你滑出包圍圈，消失在陰影中（-{fatigue}耐力）。
+living.holdup.resEscapePartial,你衝破灌木叢脫身，挨了一記擦傷（-{hp}生命，-{fatigue}耐力）。
+living.holdup.resEscapeFail,退路被切斷了！迎戰吧（-{fatigue}耐力）。
+living.holdup.cleared,你擊敗了{name}及其盜匪團夥！（+2地區聲望）
+living.holdup.kinGreet,「收起兵刃！是自己人——我們不搶自家人。請便吧，朋友。」
+living.holdup.kingpinGreet,「看在暗影的份上——原來是您！恕罪冒犯了，老大。請收下這份孝敬（{gold}金），一路平安！」
+living.holdup.kinOptPeace,點頭示意，和平離開
+living.holdup.kingpinOptPeace,收下孝敬（{gold}金），和平離開
+living.holdup.kinOptAttack,背叛同道，照打不誤！（-20 黑道/盜賊公會聲望）
+living.holdup.kinResPeace,盜匪們行禮收刃，隱入暗影之中。
+living.holdup.kingpinResTribute,頭目雙手奉上一袋沉甸甸的孝敬金（+{gold}金），恭敬地撤走了人馬。
+living.holdup.kinResBetray,「叛徒！竟敢對自家人下手？！」暴怒的匪幫撲了上來！（-20 黑道/盜賊公會聲望）
+features.coloredAo.title,彩色環境光遮蔽
+features.coloredAo.note,多反彈彩色 AO：讓角落與縫隙保持豐富色彩而非死板灰暗，並柔化陽光照射面上的遮蔽壓暗。
+features.characterShading.title,增強角色光照
+features.characterShading.note,為 3D 角色與第一人稱武器加入天空/地面三向環境光、柔和輪廓光與護甲高光。
+features.atmosphericFog.title,大氣霧效
+features.atmosphericFog.note,為遠景薄霧增添溫暖日暈，並在低窪山谷與水邊形成輕柔薄霧。「僅日暈」會關閉山谷薄霧。
+features.atmosphericFog.full,完整
+features.atmosphericFog.sun,僅日暈
+features.waterCaustics.title,水底焦散
+features.waterCaustics.note,將閃爍的陽光焦散波紋投射到淺河床、池塘與水下地形上。
+features.foliageBacklight.title,植被透光
+features.foliageBacklight.note,朝向太陽觀看時，讓陽光柔和地穿透草葉與樹冠。
+"features.playerLightShadows.title","玩家光源陰影"
+"features.playerLightShadows.note","火把、提燈與照明法術的動態陰影。中 (256) 柔和輕量；高 (512) 更清晰。"
+"features.playerLightShadows.medium","中 (256)"
+"features.playerLightShadows.high","高 (512)"
+"features.surfaceDetail.title","表面微細節"
+"features.surfaceDetail.note","近景程序化微凹凸、粗糙度/縫隙暗化、乾燥陽光菲涅爾及雪花晶粒閃爍。"
+"features.filmicGrading.title","AgX 電影級調色"
+"features.filmicGrading.note","使用 AgX 電影級色調映射呈現自然火焰與魔法高光，並帶輕微冷暖分離調色。"
+"features.dualKawaseBloom.title","Dual-Kawase 泛光"
+"features.dualKawaseBloom.note","多尺度泛光金字塔，為火把、窗戶與法術帶來緊湊核心與柔和光暈。"
+"features.sunContactShadows.title","陽光接觸陰影"
+"features.sunContactShadows.note","在陽光下為腳底、台階、簷口與物體接地處增添清晰的近距螢幕空間接觸陰影。"
+"features.fxaa.title","FXAA 邊緣平滑"
+"features.fxaa.note","平滑增強渲染器中的輪廓與細微幾何鋸齒。復古模式下自動跳過。"
+"features.casSharpening.title","FidelityFX CAS 銳化"
+"features.casSharpening.note","對比度自適應銳化，在原生解析度及 Render Scale 低於 100% 時恢復紋理清晰度。復古模式下自動跳過。"
 apotheosis.preach.topicLabel,"宣講你的信仰"
 apotheosis.preach.qPolite,"{region}的善良市民，你願意聆聽我初升神性的靜謐祝福嗎？"
 apotheosis.preach.qNormal,"你聽說過正傳遍{region}的新神聖盟約嗎？"
@@ -11465,48 +11481,104 @@ apotheosis.endgame.wpnTierLine,"主宰聖物 (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 武器傷害"
 apotheosis.endgame.wpnHitLine,"+25 命中率"
 apotheosis.endgame.wpnUnbreakableLine,"永不損壞 · 零重量 · 已綁定"
+"hud.status.staggered","踉蹌"
+"hud.status.staggeredTip","踉蹌：短暫打斷武器/施法，並使受到的傷害+15%。"
+"living.repTarget.regionLaw","{region}律法"
+"living.repTarget.commoners","平民"
+"living.repTarget.merchants","商人"
+"living.repTarget.scholars","學者"
+"living.repTarget.nobility","貴族"
+"living.repTarget.underworld","地下世界"
+"living.repTarget.supernatural","超自然存在"
+"living.repTarget.guildMembers","公會成員"
+"living.repTarget.magesGuild","法師公會"
+"living.repTarget.thievesGuild","盜賊公會"
+"living.repTarget.fightersGuild","戰士公會"
+"living.repTarget.darkBrotherhood","黑暗兄弟會"
+"living.repTarget.temples","神殿"
+"living.repTarget.knightlyOrders","騎士團"
+"features.regionalRiskZones.title","區域風險等級"
+"features.regionalRiskZones.note","依地區危險等級調整敵人強度與菁英出現率，從安全腹地過渡到險惡行省。"
+"features.regionalRiskZones.off","關閉（全圖統一）"
+"features.regionalRiskZones.standard","標準"
+"features.regionalRiskZones.harsh","嚴酷"
+"regionRisk.tier.heartland","腹地"
+"regionRisk.tier.frontier","邊境"
+"regionRisk.tier.wilds","荒野"
+"regionRisk.tier.perilous","絕境"
+"regionRisk.map.lineBase","威脅：{tier}（{roman}級）"
+"regionRisk.map.lineScaled","威脅：{tier}（{roman}級 · 傷害+{dmgPct}%，生命+{hpPct}%）"
+"menu.settings.diffPreset.name","難度預設"
+"menu.settings.diffPreset.note","一鍵設定戰鬥致命度、區域風險、英雄威脅縮放、戰術硬直、戰術小隊與怪物詞綴。"
+"menu.settings.diffPreset.effect","對新生成的敵人與遭遇立即生效。"
+"menu.settings.diffPreset.classic","經典 DFU"
+"menu.settings.diffPreset.balanced","平衡 DFF"
+"menu.settings.diffPreset.veteran","老兵"
+"menu.settings.diffPreset.hardcore","硬核"
+"features.heroThreatScaling.title","英雄威脅縮放"
+"features.heroThreatScaling.note","針對高等級英雄，從5級（提前）、10級（經典）開始強化敵人，或關閉縮放。"
+"features.heroThreatScaling.off","關閉（原版）"
+"features.heroThreatScaling.classic","經典（10級+）"
+"features.heroThreatScaling.early","提前（5級+）"
+"features.tacticalStagger.title","戰術硬直與蓄力提示"
+"features.tacticalStagger.note","啟用5級+敵人蓄力預警、玩家強硬直打斷以及重擊擊倒。"
+"features.tacticalStagger.classic","經典（10級+，柔和）"
+"features.tacticalStagger.tactical","戰術（5級+，強硬）"
+"features.tacticalPacks.title","戰術敵人小隊"
+"features.tacticalPacks.note","為營地、要塞、哨卡與衝突配置坦克、弓手、法師與指揮官混合編制。"
+"features.tacticalPacks.effect","對新生成的遭遇與要塞生效。"
 living.nemesis.optYield,"[投降] 全額買斷契約 ({gold} 金幣)"
 living.nemesis.yieldPaid,"{name}收下了你的金幣：「你的債清了。祈禱我們別再狹路相逢。」"
 living.nemesis.yieldBroke,"{name}嘲笑著你乾癟的錢袋：「連自己的命都買不起！去死吧，蠢狗！」"
-features.activeBlock.title,"Active block & parry"
+"features.combatFeel.title","戰鬥打擊感"
+"features.combatFeel.note","增加方向性鏡頭與武器彈簧、命中震動、鋼鐵與暴擊火花、Vermintide風格命中標記、打擊音效層以及螢幕邊緣的敵人血跡。"
+"features.combatFeel.off","關閉"
+"features.combatFeel.subtle","輕微"
+"features.combatFeel.modern","現代"
+"features.combatHitstop.title","頓幀與微慢動作"
+"features.combatHitstop.note","重擊、暴擊、橫掃與擊殺時的短暫頓幀，擊殺最後一名或菁英敵人及背刺時的稀有短時慢動作，受擊方向弧與背後攻擊音效提示。"
+"features.combatHitstop.off","關閉"
+"features.combatHitstop.hitstop","僅頓幀"
+"features.combatHitstop.full","完整"
+features.activeBlock.title,Active block & parry
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,"Modern mouse combat"
+features.modernMouseCombat.title,Modern mouse combat
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,"Guard broken!"
-features.combatBloodLens.title,"Directional camera blood"
+combat.guardBroken,Guard broken!
+features.combatBloodLens.title,Directional camera blood
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,"Off"
-features.combatBloodLens.subtle,"Subtle"
-features.combatBloodLens.vermintide,"Vermintide"
-features.combatParryGlint.title,"普通敵人攻擊前搖指示器"
-features.combatParryGlint.note,"標記瞄準你的普通近戰攻擊前搖（關閉 / 金色輪廓 / 頭頂小灰點）。Enhanced AI 的特殊蓄力攻擊保持原有高亮不變。"
-features.combatParryGlint.off,"關閉"
-features.combatParryGlint.outline,"輪廓"
-features.combatParryGlint.icon,"頭頂圓點"
-menu.settings.combatPreset.name,"Combat feel preset"
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Subtle
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,普通敵人攻擊前搖指示器
+features.combatParryGlint.note,標記瞄準你的普通近戰攻擊前搖（關閉 / 金色輪廓 / 頭頂小灰點）。Enhanced AI 的特殊蓄力攻擊保持原有高亮不變。
+features.combatParryGlint.off,關閉
+features.combatParryGlint.outline,輪廓
+features.combatParryGlint.icon,頭頂圓點
+menu.settings.combatPreset.name,Combat feel preset
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,"Takes effect at once."
-menu.settings.combatPreset.classic,"Classic DFU"
-menu.settings.combatPreset.subtle,"Subtle"
-menu.settings.combatPreset.vermintide,"Vermintide"
-features.combatFeel.title,"Impact recoil & camera shake"
+menu.settings.combatPreset.effect,Takes effect at once.
+menu.settings.combatPreset.classic,Classic DFU
+menu.settings.combatPreset.subtle,Subtle
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Impact recoil & camera shake
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,"Melee sparks & crit flash"
+features.combatSparks.title,Melee sparks & crit flash
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,"Combat hitmarker"
+features.combatHitmarker.title,Combat hitmarker
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,"Impact audio layers"
+features.combatAudio.title,Impact audio layers
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,"Directional damage arcs"
-features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
-features.combatBackstabWhoosh.title,"Rear attack audio warning"
-features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
-features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
-features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
-features.combatKillstreak.title,"Killstreak callouts"
-features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+features.combatDamageArcs.title,Directional damage arcs
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Rear attack audio warning
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Low-HP crimson edge pulse
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Killstreak callouts
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
 broker.coven.daedricReliquary,"魔族聖物匣"
 broker.coven.daedricReliquarySub,"12餘燼 + 3星隕玻璃 -> 未發現的魔族ES聖物"
 broker.coven.reliquaryPrice,"{e}餘燼 + {g}玻璃"
@@ -11711,7 +11783,7 @@ esrelic.stag-prince-bow.lore,"牡鹿王子玻璃弓——蘊含強大力量的�
 esrelic.stag-prince-bow.power,"聖物效果：牡鹿王子玻璃弓。"
 esrelic.staff-of-sheogorath.name,"謝爾格拉之杖"
 esrelic.staff-of-sheogorath.lore,"謝爾格拉之杖——蘊含強大力量的古老泰姆瑞爾聖物。"
-esrelic.staff-of-sheogorath.power,"聖物效果：謝爾格拉之杖。"
+esrelic.staff-of-sheogorath.power,"使用：遠程麻痺。持有：+15 意志力與 +10 魅力（突破上限）。"
 esrelic.hrormirs-icestaff.name,"赫羅米爾冰杖"
 esrelic.hrormirs-icestaff.lore,"赫羅米爾冰杖——蘊含強大力量的古老泰姆瑞爾聖物。"
 esrelic.hrormirs-icestaff.power,"聖物效果：赫羅米爾冰杖。"
@@ -11786,3 +11858,48 @@ esrelic.buff.torcTonal.name,"音調恆定"
 esrelic.buff.torcTonal.desc,"體力 < 50%：+3 法力；法力 < 50%：+5 體力。"
 esrelic.buff.velothi.name,"維洛斯大法師"
 esrelic.buff.velothi.desc,"+25% 法術威力，+15 法術穿透，-75% 武器傷害。"
+esrelic.buff.spellturn.name,"法術偏轉斗篷"
+esrelic.buff.spellturn.desc,"+15% 法術吸收（於法術反射之外額外生效）。"
+esrelic.buff.sunburn.name,"日光灼傷"
+esrelic.buff.sunburn.desc,"你身上的詛咒聖物會在直射陽光下灼傷你。"
+esrelic.sunburn.tick,"烈日透過詛咒聖物灼傷了你！（-{dmg} HP）"
+esrelic.ruinsEdge.proc0,"毀滅之鋒：寒霜爆裂（-25 HP）"
+esrelic.ruinsEdge.proc1,"毀滅之鋒：法力虹吸（+15 MP）"
+esrelic.ruinsEdge.proc2,"毀滅之鋒：精力湧動（+15 體力）"
+esrelic.ruinsEdge.proc3,"毀滅之鋒：靈魂汲取（+12 HP）"
+esrelic.ruinsEdge.proc4,"毀滅之鋒：奧術裂解（-30 HP）"
+esrelic.stagPrince.tier,"雄鹿王子的祝福：+{n} 力量/耐力，+{pct}% 弓箭傷害（{k}/60）"
+esrelic.rourken.parry,"魯爾肯蒸汽護手：蒸汽爆裂！（25 傷害，+20 體力）"
+esrelic.rourken.vent,"魯爾肯蒸汽護手：蒸汽洩壓（-12% 傷害，+10 體力）"
+esrelic.esoteric.proc,"秘法屏障：-30% 傷害（-10 體力）"
+broker.coven.daedricReliquaryDone,"已集齊全部 {n}/{n} 件魔族聖物 — 兌換將隨機獲得重複聖物"
+esrelic.codex.head,"上古卷軸聖物 - 已發現 {got} / {total}"
+esrelic.codex.unfound,"未發現"
+esrelic.codex.notFound,"尚未發現"
+esrelic.codex.foundDay,"{cat} · 第 {day} 天發現"
+esrelic.codex.daedricNote,"上古卷軸聖物 · 魔族聖物匣"
+esrelic.codex.relicsSummary,"{got} / {total} 聖物"
+esrelic.src.seaAndLand,"船艙、廢墟城堡與小型地下城"
+esrelic.src.coven,"女巫集會與監獄（10級+）"
+esrelic.src.crypt,"墓穴、褻瀆神廟與吸血鬼巢穴（10級+）"
+esrelic.src.lab,"法師實驗室與矮人礦坑（10級+）"
+esrelic.src.stronghold,"人類要塞與廢墟城堡（10級+）"
+esrelic.src.dragon,"巨龍巢穴與火山洞窟（14級+）"
+esrelic.src.orc,"獸人、巨人與野蠻人要塞（10級+）"
+esrelic.src.wild,"天然洞窟與荒野地下城（10級+）"
+esrelic.src.daedricCoven,"集會魔族聖物匣、女巫集會與洞窟（10級+）"
+esrelic.src.daedricCrypt,"集會魔族聖物匣、墓穴與神廟（10級+）"
+esrelic.src.daedricLab,"集會魔族聖物匣、實驗室與礦坑（10級+）"
+esrelic.src.daedricDragon,"集會魔族聖物匣、龍穴與火山洞窟（14級+）"
+esrelic.src.daedricCastle,"集會魔族聖物匣、城堡與要塞（10級+）"
+esrelic.buff.moonReiverPen.name,"月劫之重負"
+esrelic.buff.moonReiverPen.desc,"穿戴板甲胸甲同時持握月劫劍會使全欄位護甲 -10。"
+esrelic.buff.paleOrder.name,"蒼白騎士團"
+esrelic.buff.paleOrder.desc,"武器命中治療造成傷害的 15%；恢復系 -20。"
+esrelic.buff.shadowrend.name,"裂影"
+esrelic.buff.shadowrend.desc,"命中附加 +25 魔法傷害，法術穿透 +15。"
+esrelic.buff.chorrol.name,"科羅爾紋章盾"
+esrelic.buff.chorrol.desc,"受到傷害 -15%，耐力 +10，護甲 +2。"
+esrelic.dwarvenBow.proc,"矮人黑弓：{effects}"
+esrelic.orgnum.progress,"已產出金幣：{cur} / {cap}"
+esrelic.phial.modeLine,"目前藥劑：{mode}"

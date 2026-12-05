@@ -49,7 +49,8 @@ import { isEnhancedPlus } from '../systems/uiSkin.js';
 import { isBound, BOUND_LINE } from '../systems/item/itemBound.js'; // SS4: the wares are bound, and the card says so
 import { paintTitle, titleBadge } from './playerBadge.js'; // WB9g: the Gatebreaker's word, in its own fire
 import { EG_SINK_EMBERS, EG_PANOPLY_IDS } from '../net/eliteGates/egPay.js'; // EG-E1: the Panoply sink's price and its nine pieces
-import { t } from '../systems/textManager.js'; // ARMORY: the Dagonfire pieces' words, in the player's language
+import { t } from '../systems/textManager.js';
+import { DAEDRIC_RELIQUARY_IDS, esRelicFoundIds } from '../systems/esRelics/esRelicsStore.js'; // ARMORY: the Dagonfire pieces' words, in the player's language
 import { ARMORY_LOOK, armorySlotName } from './armoryText.js';
 import { armoryKitOf } from '../net/armoryLaw.js';
 import { loadAuraPreview } from './enhanced/enhancedShop.js'; // ARMORY: a piece shown on its stage, as the shop shows one
@@ -692,10 +693,16 @@ export function mountBrokerWindow(host, deps) {
       }
       if (cx.daedricReliquary) {
         const haveMats = embersHave >= 12 && glassHave >= 3 ? 1 : 0;
+        const foundSet = new Set(esRelicFoundIds());
+        const relFound = DAEDRIC_RELIQUARY_IDS.filter((id) => foundSet.has(id)).length;
+        const relTotal = DAEDRIC_RELIQUARY_IDS.length;
         addExchangeRow({
           code: 'DR',
-          titleText: t('broker.coven.daedricReliquary', 'Daedric Reliquary'),
-          subText: t('broker.coven.daedricReliquarySub', '12 Embers + 3 Starfall Glass → Unfound Daedric ES Relic'),
+          titleText: `${t('broker.coven.daedricReliquary', 'Daedric Reliquary')} (${relFound}/${relTotal})`,
+          subText:
+            relFound >= relTotal
+              ? t('broker.coven.daedricReliquaryDone', 'All {n}/{n} Daedric Relics found — trades yield a random duplicate', { n: relTotal })
+              : t('broker.coven.daedricReliquarySub', '12 Embers + 3 Starfall Glass → Unfound Daedric ES Relic'),
           priceText: t('broker.coven.reliquaryPrice', '{e} Embers + {g} Glass', { e: 12, g: 3 }),
           needCount: 1,
           haveCount: haveMats,

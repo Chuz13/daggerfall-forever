@@ -38,6 +38,8 @@ import { allOfflineHomes } from '../offlineHomes.js';
 import { deedsOfHouses } from '../../net/homeLaw.js';
 import { SHIP_TYPES } from '../banking.js';
 import { getNemesisMemory } from '../living/nemesisHost.js';
+import { ES_RELIC_BY_ID } from '../esRelics/esRelicsData.js';
+import { esRelicDisplayName } from '../esRelics/esRelicsStore.js';
 
 import { registerEntityFold, registerWeaponDamageMod, computeEntityMods } from '../entityMods.js';
 import {
@@ -684,6 +686,7 @@ export function defaultApotheosisState() {
     shadowDefeated: false,
     rebirthCount: 0,
     sacrificedArtifacts: [],
+    sacrificedEsRelics: [],
     debugFateCount: 0,
     mantellaCompleted: false,
     stormStartMinutes: null,
@@ -751,6 +754,9 @@ export function ensureApotheosisState(entity) {
   const sacrificedArtifacts = Array.isArray(prev.sacrificedArtifacts)
     ? [...new Set(prev.sacrificedArtifacts.map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n < TOTAL_CANONICAL_ARTIFACTS))]
     : [];
+  const sacrificedEsRelics = Array.isArray(prev.sacrificedEsRelics)
+    ? [...new Set(prev.sacrificedEsRelics.filter((id) => typeof id === 'string' && ES_RELIC_BY_ID.has(id)))]
+    : [];
   const debugFateCount = Number.isFinite(Number(prev.debugFateCount))
     ? Math.max(0, Math.min(TOTAL_FATE_TRIGGERS, Math.trunc(Number(prev.debugFateCount))))
     : 0;
@@ -795,6 +801,7 @@ export function ensureApotheosisState(entity) {
     shadowDefeated,
     rebirthCount,
     sacrificedArtifacts,
+    sacrificedEsRelics,
     debugFateCount,
     mantellaCompleted: !!prev.mantellaCompleted,
     stormStartMinutes: prev.stormStartMinutes != null && Number.isFinite(Number(prev.stormStartMinutes))
@@ -928,6 +935,21 @@ export function artifactSubTypeOf(item) {
   return -1;
 }
 
+/**
+ * Resolves either a canonical artifact subType (`number` 0..22) or an Elder Scrolls Relic key (`"es:<id>"`),
+ * or `null` if the item is not eligible for Ascension shattering.
+ * @param {any} item
+ * @returns {number | string | null}
+ */
+export function ascensionArtifactKeyOf(item) {
+  const subType = artifactSubTypeOf(item);
+  if (subType >= 0) return subType;
+  if (item && typeof item === 'object' && typeof item.esArtifact === 'string' && ES_RELIC_BY_ID.has(item.esArtifact)) {
+    return `es:${item.esArtifact}`;
+  }
+  return null;
+}
+
 /** Returns true if the exact item object reference is currently equipped in any slot of entity. */
 export function isEquippedOnEntity(entity, item) {
   if (!entity || !item) return false;
@@ -945,6 +967,9 @@ export function isEquippedOnEntity(entity, item) {
 /** Returns localized display name for an artifact item in pack/picker. */
 export function artifactDisplayName(item) {
   if (!item) return t('apotheosis.artifact.unknown', 'Unknown Artifact');
+  if (typeof item.esArtifact === 'string' && ES_RELIC_BY_ID.has(item.esArtifact)) {
+    return esRelicDisplayName(item);
+  }
   const subType = artifactSubTypeOf(item);
   if (typeof item.shortName === 'string' && item.shortName.trim()) return item.shortName;
   if (typeof item.name === 'string' && item.name.trim() && subType < 0) return item.name;
@@ -953,9 +978,9 @@ export function artifactDisplayName(item) {
 }
 
 /**
- * Scans `entity.items` for canonical Daedric / unique artifacts.
+ * Scans `entity.items` for canonical Daedric / unique artifacts and Elder Scrolls Relics.
  * Only unequipped artifacts (`!isEquippedOnEntity(entity, item)`) are eligible for sacrifice.
- * Returns both total and distinct-by-subType lists so UI cards and validation stay synchronized.
+ * Returns both total and distinct lists so UI cards and validation stay synchronized.
  */
 export function scanInventoryArtifactsForApotheosis(entity) {
   const items = Array.isArray(entity?.items) ? entity.items : [];
@@ -966,24 +991,28 @@ export function scanInventoryArtifactsForApotheosis(entity) {
 
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
-    const subType = artifactSubTypeOf(item);
-    if (subType < 0) continue;
-    distinctOwnedSet.add(subType);
+    const key = ascensionArtifactKeyOf(item);
+    if (key == null) continue;
+    distinctOwnedSet.add(key);
     const equipped = isEquippedOnEntity(entity, item);
+    const isEs = typeof key === 'string';
     const entry = {
       item,
       index: i,
-      subType,
+      subType: key,
+      esArtifact: isEs ? item.esArtifact : null,
       name: artifactDisplayName(item),
-      canonicalName: canonicalArtifactName(subType),
+      canonicalName: isEs
+        ? (ES_RELIC_BY_ID.get(item.esArtifact)?.name ?? String(item.name || ''))
+        : canonicalArtifactName(key),
       equipped,
     };
     if (equipped) {
       equippedEntries.push(entry);
     } else {
       unequippedEntries.push(entry);
-      if (!distinctUnequippedMap.has(subType)) {
-        distinctUnequippedMap.set(subType, entry);
+      if (!distinctUnequippedMap.has(key)) {
+        distinctUnequippedMap.set(key, entry);
       }
     }
   }
@@ -1707,9 +1736,9 @@ export function evaluateMantellaFork(entity) {
  * Shared entry point for the Apotheosis Ascension questline (`artifacts` or `mantella` route).
  * Stage 1 opens the Dragon Break storm worldwide and directs the player to Direnni Tower.
  * @param {any} entity
- * @param {{ source?: string | null, sacrificedSubTypes?: number[] }} [opts]
+ * @param {{ source?: string | null, sacrificedSubTypes?: number[], sacrificedEsRelics?: string[] }} [opts]
  */
-export function startApotheosisQuestline(entity, { source, sacrificedSubTypes = [] } = {}) {
+export function startApotheosisQuestline(entity, { source, sacrificedSubTypes = [], sacrificedEsRelics = [] } = {}) {
   const state = ensureApotheosisState(entity);
   if (state.source && state.source !== source && (state.ascended || state.questlineStarted)) {
     return {
@@ -1721,6 +1750,9 @@ export function startApotheosisQuestline(entity, { source, sacrificedSubTypes = 
   state.source = source ?? APOTHEOSIS_SOURCES.ARTIFACTS;
   if (Array.isArray(sacrificedSubTypes) && sacrificedSubTypes.length) {
     state.sacrificedArtifacts = [...sacrificedSubTypes];
+  }
+  if (Array.isArray(sacrificedEsRelics) && sacrificedEsRelics.length) {
+    state.sacrificedEsRelics = [...sacrificedEsRelics];
   }
   state.questlineStarted = true;
   state.questlineCompletedNotice = false;
@@ -1832,8 +1864,11 @@ export function startApotheosisFromArtifacts(entity, selectedItems) {
 
   const inv = Array.isArray(entity.items) ? entity.items : [];
   const seenRefs = new Set();
-  const seenSubTypes = new Set();
+  const seenKeys = new Set();
+  /** @type {number[]} */
   const sacrificedSubTypes = [];
+  /** @type {string[]} */
+  const sacrificedEsRelics = [];
 
   for (const item of selectedItems) {
     if (!item || seenRefs.has(item)) {
@@ -1845,16 +1880,20 @@ export function startApotheosisFromArtifacts(entity, selectedItems) {
     if (isEquippedOnEntity(entity, item)) {
       return { ok: false, error: t('apotheosis.err.mustUnequip', 'Equipped artifacts cannot be shattered; unequip them first.'), state: check.state };
     }
-    const subType = artifactSubTypeOf(item);
-    if (subType < 0) {
+    const key = ascensionArtifactKeyOf(item);
+    if (key == null) {
       return { ok: false, error: t('apotheosis.err.notArtifact', 'Only canonical Daedric artifacts can fuel the Ascension.'), state: check.state };
     }
-    if (seenSubTypes.has(subType)) {
+    if (seenKeys.has(key)) {
       return { ok: false, error: t('apotheosis.err.duplicateSubtype', 'Each of the 13 sacrificed artifacts must be unique.'), state: check.state };
     }
     seenRefs.add(item);
-    seenSubTypes.add(subType);
-    sacrificedSubTypes.push(subType);
+    seenKeys.add(key);
+    if (typeof key === 'number') {
+      sacrificedSubTypes.push(key);
+    } else {
+      sacrificedEsRelics.push(item.esArtifact);
+    }
   }
 
   // Remove the exact 13 selected items from pack in reverse index order.
@@ -1865,10 +1904,12 @@ export function startApotheosisFromArtifacts(entity, selectedItems) {
   const qRes = startApotheosisQuestline(entity, {
     source: APOTHEOSIS_SOURCES.ARTIFACTS,
     sacrificedSubTypes,
+    sacrificedEsRelics,
   });
   return {
     ...qRes,
     sacrificedSubTypes,
+    sacrificedEsRelics,
   };
 }
 

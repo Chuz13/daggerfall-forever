@@ -11238,74 +11238,90 @@ miniLoc.smuggler_reef.name,"Smuglerrevet"
 miniLoc.sunken_atoll_shrine.name,"Oversvømt atoll"
 miniLoc.abandoned_watch_fort.name,"Smuldrende grensefort"
 miniLoc.flooded_catacomb.name,"Fuktig benhus"
-living.holdup.titleHighway,"Landeveiskaptein"
-living.holdup.titleAlley,"Nattsyndikatets sjef"
+living.holdup.titleHighway,Landeveiskaptein
+living.holdup.titleAlley,Nattsyndikatets sjef
 living.holdup.header,"=== BAKHOLD: {name} ({title}, {count} banditter) ==="
 living.holdup.greetRoadDay,"""Pengene eller livet! Tøm pungen og kle av deg til skinnet, ellers blør du på brosteinen!"""
 living.holdup.greetRoadNight,"""Mørket er vår allierte, reisende. Slipp hver mynt og alt utstyr du bærer — nå!"""
 living.holdup.greetTownNight,"""Feil bakgate etter portforbud, venn. Legg igjen gullet og alt på kroppen, ellers skjærer vi deg stille!"""
 living.holdup.greetWildNight,"""Langt fra ethvert vakttårn, vandrer! Ta av rustningen og kast pungen i støvet!"""
-living.holdup.optSurrender,"Overgi alt (mist alt gull og båret utstyr; behold oppdragsgjenstander)"
-living.holdup.optFight,"Trekk stål og kjemp mot gjengen!"
-living.holdup.optStreetwise,"Snakk underverdens-sjargong (Streetwise + Personality + Luck)"
-living.holdup.optIntimidate,"Skrem dem til å trekke seg (Strength + Våpen/Streetwise + Nivå)"
+living.holdup.optSurrender,Overgi alt (mist alt gull og båret utstyr; behold oppdragsgjenstander)
+living.holdup.optFight,Trekk stål og kjemp mot gjengen!
+living.holdup.optStreetwise,Snakk underverdens-sjargong (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Skrem dem til å trekke seg (Strength + Våpen/Streetwise + Nivå)
 living.holdup.optBribe,"Kjøp deg fri med en andel ({gold}g, Mercantile + Personality)"
-living.holdup.optDuel,"Utfordre lederen 1-mot-1 (Etiquette / Long Blade + Personality)"
+living.holdup.optDuel,Utfordre lederen 1-mot-1 (Etiquette / Long Blade + Personality)
 living.holdup.optMagic,"Slipp løs et arkant lysglimt ({cost} Magicka, Destruction / Illusion)"
-living.holdup.optEscape,"Stikk inn i skyggene (Stealth / Running + Agility)"
+living.holdup.optEscape,Stikk inn i skyggene (Stealth / Running + Agility)
 living.holdup.resStripped,"De ribber deg til skinnet og forsvinner i mørket (-{gold}g, -{items} bårne gjenstander)."
 living.holdup.resPauper,"Uten noe å stjele banker de deg i støvet og drar (-{hp} Helse, -{fatigue} Utmattelse)."
-living.holdup.resFight,"Bandittene blotter klingene og rykker inn!"
+living.holdup.resFight,Bandittene blotter klingene og rykker inn!
 living.holdup.resStreetTriumph,"De anerkjenner ditt ry i underverdenen, viker og deler bytte (+{gold}g, +Eliksir, +2 Underverden Ry)!"
-living.holdup.resStreetSuccess,"Du snakker deres språk. Lederen nikker og kaller gjengen tilbake."
-living.holdup.resStreetPartialGold,"De lar deg passere mot en liten ølskatt (-{gold}g)."
-living.holdup.resStreetPartialSlap,"Med tomme lommer dytter de deg bort og lar deg gå (-{fatigue} Utmattelse)."
-living.holdup.resStreetFail,"Lederen håner skrytet ditt — gjengen angriper!"
-living.holdup.resStreetCrit,"Fornærmelsen gjør gjengen rasende! De stormer deg (-{fatigue} Utmattelse)."
+living.holdup.resStreetSuccess,Du snakker deres språk. Lederen nikker og kaller gjengen tilbake.
+living.holdup.resStreetPartialGold,De lar deg passere mot en liten ølskatt (-{gold}g).
+living.holdup.resStreetPartialSlap,Med tomme lommer dytter de deg bort og lar deg gå (-{fatigue} Utmattelse).
+living.holdup.resStreetFail,Lederen håner skrytet ditt — gjengen angriper!
+living.holdup.resStreetCrit,Fornærmelsen gjør gjengen rasende! De stormer deg (-{fatigue} Utmattelse).
 living.holdup.resIntimTriumph,"Skremt av din fremtoning flykter de og mister en stjålet pung (+{gold}g, +2 Ry)!"
 living.holdup.resIntimSuccess,"Lederen måler deg, spytter og beordrer retrett."
-living.holdup.resIntimPartial,"{fled} feiginger flykter ut i natten! Bare lederen og kjernen blir igjen."
-living.holdup.resIntimFail,"De ler deg opp i ansiktet og trekker stål!"
-living.holdup.resIntimCrit,"De gjennomskuer bløffen og slår først (-{fatigue} Utmattelse)!"
-living.holdup.resBribeTriumph,"Du pruter tollen ned til det halve (-{gold}g) og får deres merke ({hours}t Veikunnskap)!"
-living.holdup.resBribeSuccess,"De putter gullet i lommen (-{gold}g) og smelter inn i skyggene."
+living.holdup.resIntimPartial,{fled} feiginger flykter ut i natten! Bare lederen og kjernen blir igjen.
+living.holdup.resIntimFail,De ler deg opp i ansiktet og trekker stål!
+living.holdup.resIntimCrit,De gjennomskuer bløffen og slår først (-{fatigue} Utmattelse)!
+living.holdup.resBribeTriumph,Du pruter tollen ned til det halve (-{gold}g) og får deres merke ({hours}t Veikunnskap)!
+living.holdup.resBribeSuccess,De putter gullet i lommen (-{gold}g) og smelter inn i skyggene.
 living.holdup.resBribePartial,"De presser en større andel (-{gold}g), men lar utstyret ditt være."
 living.holdup.resBribeFail,"""Ikke nok gull for bryet vårt!"" Gjengen angriper!"
-living.holdup.resDuelTriumph,"Gjengen trer tilbake for en 1-mot-1 duell — den overmodige lederen gir en åpning!"
-living.holdup.resDuelSuccess,"Lederen tar utfordringen og vinker gjengen tilbake til en 1-mot-1 duell!"
+living.holdup.resDuelTriumph,Gjengen trer tilbake for en 1-mot-1 duell — den overmodige lederen gir en åpning!
+living.holdup.resDuelSuccess,Lederen tar utfordringen og vinker gjengen tilbake til en 1-mot-1 duell!
 living.holdup.resDuelPartial,"De fleste holder seg unna, og etterlater kun lederen og {count} livvakter!"
 living.holdup.resDuelFail,"""Ære? Vi er strupeskjærere!"" Hele gjengen stormer!"
-living.holdup.resDuelCrit,"De håner utfordringen og stormer alle på en gang (-{fatigue} Utmattelse)!"
-living.holdup.resMagicTriumph,"Din arkane eksplosjon sprer de overtroiske bandittene i panikk (+{gold}g)!"
-living.holdup.resMagicSuccess,"Blindet av magisk lys bryter gjengen sammen og flykter!"
-living.holdup.resMagicPartial,"Formelen din sprer {fled} banditter og svir resten!"
+living.holdup.resDuelCrit,De håner utfordringen og stormer alle på en gang (-{fatigue} Utmattelse)!
+living.holdup.resMagicTriumph,Din arkane eksplosjon sprer de overtroiske bandittene i panikk (+{gold}g)!
+living.holdup.resMagicSuccess,Blindet av magisk lys bryter gjengen sammen og flykter!
+living.holdup.resMagicPartial,Formelen din sprer {fled} banditter og svir resten!
 living.holdup.resMagicFail,"Formelen svir noen fiender, men gjengen stormer gjennom røyken!"
-living.holdup.resMagicCrit,"Formelen svikter! Bandittene stormer deg (-{fatigue} Utmattelse)."
-living.holdup.resEscapeTriumph,"Du forsvinner i mørket og napper med deg en tung pung på vei ut (+{gold}g)!"
-living.holdup.resEscapeSuccess,"Du smetter forbi omringningen inn i skyggene (-{fatigue} Utmattelse)."
+living.holdup.resMagicCrit,Formelen svikter! Bandittene stormer deg (-{fatigue} Utmattelse).
+living.holdup.resEscapeTriumph,Du forsvinner i mørket og napper med deg en tung pung på vei ut (+{gold}g)!
+living.holdup.resEscapeSuccess,Du smetter forbi omringningen inn i skyggene (-{fatigue} Utmattelse).
 living.holdup.resEscapePartial,"Du bryter gjennom krattet med et streifslag (-{hp} Helse, -{fatigue} Utmattelse)."
-living.holdup.resEscapeFail,"De kuttet av fluktruten din! Kjemp (-{fatigue} Utmattelse)."
-living.holdup.cleared,"Du beseiret {name} og bandittgjengen! (+2 Regionalt Ry)"
+living.holdup.resEscapeFail,De kuttet av fluktruten din! Kjemp (-{fatigue} Utmattelse).
+living.holdup.cleared,Du beseiret {name} og bandittgjengen! (+2 Regionalt Ry)
 living.holdup.kinGreet,"""Senk klingene! En av våre egne — vi raner ikke våre egne. Gå i fred, venn."""
 living.holdup.kingpinGreet,"""Ved skyggene — det er deg! Tilgi bakholdet, sjef. Ta denne andelen ({gold}g) som tributt og dra i fred!"""
-living.holdup.kinOptPeace,"Nikk og skilles i fred"
-living.holdup.kingpinOptPeace,"Ta imot tributten ({gold}g) og dra i fred"
-living.holdup.kinOptAttack,"Forråd dem og angrip likevel! (-20 Underverden / Tyvelaug Ry)"
+living.holdup.kinOptPeace,Nikk og skilles i fred
+living.holdup.kingpinOptPeace,Ta imot tributten ({gold}g) og dra i fred
+living.holdup.kinOptAttack,Forråd dem og angrip likevel! (-20 Underverden / Tyvelaug Ry)
 living.holdup.kinResPeace,"Bandittene hilser, stikker klingene i sliren og smelter inn i skyggene."
-living.holdup.kingpinResTribute,"Lederen rekker frem en tung tributtpung (+{gold}g) og trekker gjengen tilbake med respekt."
+living.holdup.kingpinResTribute,Lederen rekker frem en tung tributtpung (+{gold}g) og trekker gjengen tilbake med respekt.
 living.holdup.kinResBetray,"""Forræder! Våger du å vende deg mot dine egne?!"" Den rasende gjengen angriper! (-20 Underverden / Tyvelaug Ry)"
-features.coloredAo.title,"Farget omgivelsesokklusjon"
-features.coloredAo.note,"Multi-sprett farget AO: holder hjørner fargerike i stedet for grå og demper mørklegging på solbelyste flater."
-features.characterShading.title,"Forbedret karakterbelysning"
+features.coloredAo.title,Farget omgivelsesokklusjon
+features.coloredAo.note,Multi-sprett farget AO: holder hjørner fargerike i stedet for grå og demper mørklegging på solbelyste flater.
+features.characterShading.title,Forbedret karakterbelysning
 features.characterShading.note,"Legger himmel/bakke-trilight, diskret kantlys og rustningsglans til 3D-figurer og førstepersonsvåpen."
-features.atmosphericFog.title,"Atmosfærisk tåke"
-features.atmosphericFog.note,"Legger varm solglød i fjern dis og lett tåke i lave daler og nær vann."
-features.atmosphericFog.full,"Full"
-features.atmosphericFog.sun,"Kun solglød"
-features.waterCaustics.title,"Vannkaustikker"
+features.atmosphericFog.title,Atmosfærisk tåke
+features.atmosphericFog.note,Legger varm solglød i fjern dis og lett tåke i lave daler og nær vann.
+features.atmosphericFog.full,Full
+features.atmosphericFog.sun,Kun solglød
+features.waterCaustics.title,Vannkaustikker
 features.waterCaustics.note,"Projiserer flimrende sollysmønstre på grunne elvebunner, dammer og undervannsterreng."
-features.foliageBacklight.title,"Motlys i løvverk"
-features.foliageBacklight.note,"Lar sollys skinne mykt gjennom gress og løv når du ser mot solen."
+features.foliageBacklight.title,Motlys i løvverk
+features.foliageBacklight.note,Lar sollys skinne mykt gjennom gress og løv når du ser mot solen.
+"features.playerLightShadows.title","Skygger fra spillerens lys"
+"features.playerLightShadows.note","Dynamiske skygger fra fakkel, lykt og Lys-formel. Middels (256) er myk og lett; Høy (512) er skarpere."
+"features.playerLightShadows.medium","Middels (256)"
+"features.playerLightShadows.high","Høy (512)"
+"features.surfaceDetail.title","Overflate-mikrodetaljer"
+"features.surfaceDetail.note","Prosedural nær-kamera mikro-bump, ruhet/cavity, tørr sol-Fresnel og snøglitter."
+"features.filmicGrading.title","AgX filmisk gradering"
+"features.filmicGrading.note","AgX tonemapping for naturlig ild/magi og subtil split-toning."
+"features.dualKawaseBloom.title","Dual-Kawase bloom"
+"features.dualKawaseBloom.note","Flerskala bloom-pyramide med tett kjerne og myk glorie rundt fakler, vinduer og formularer."
+"features.sunContactShadows.title","Solkontaktskygger"
+"features.sunContactShadows.note","Legger til skarpe kontaktskygger på kort hold under føtter, trinn, lister og gjenstander i sollys."
+"features.fxaa.title","FXAA-kantutjevning"
+"features.fxaa.note","Glatter ut hakkete silhuetter og tynne kanter i den forbedrede gjengiveren. Omgås automatisk i retromodus."
+"features.casSharpening.title","FidelityFX CAS-skarphet"
+"features.casSharpening.note","Kontrastadaptiv skarphet som gjenoppretter teksturdetaljer i opprinnelig oppløsning og ved Render Scale under 100 %. Omgås i retromodus."
 apotheosis.preach.topicLabel,"Forkynn din tro"
 apotheosis.preach.qPolite,"Gode borger av {region}, vil du høre en stille velsignelse fra min guddommelighet?"
 apotheosis.preach.qNormal,"Har du hørt ordet om den nye pakten som sprer seg i {region}?"
@@ -11465,48 +11481,104 @@ apotheosis.endgame.wpnTierLine,"Herskerrelikvie (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 våpenskade"
 apotheosis.endgame.wpnHitLine,"+25 treffsjanse"
 apotheosis.endgame.wpnUnbreakableLine,"Uknuselig · Vektløs · Bundet"
+"hud.status.staggered","Svimmel"
+"hud.status.staggeredTip","Svimmel: kort avbrudd av våpen/formler og +15 % tatt skade."
+"living.repTarget.regionLaw","Lov i {region}"
+"living.repTarget.commoners","Allmuen"
+"living.repTarget.merchants","Kjøpmenn"
+"living.repTarget.scholars","Lærde"
+"living.repTarget.nobility","Adel"
+"living.repTarget.underworld","Underverdenen"
+"living.repTarget.supernatural","Overnaturlige"
+"living.repTarget.guildMembers","Laugmedlemmer"
+"living.repTarget.magesGuild","Magikerlauget"
+"living.repTarget.thievesGuild","Tyvelauget"
+"living.repTarget.fightersGuild","Krigerlauget"
+"living.repTarget.darkBrotherhood","Det Mørke Brorskap"
+"living.repTarget.temples","Templer"
+"living.repTarget.knightlyOrders","Ridderordener"
+"features.regionalRiskZones.title","Regionale risikosoner"
+"features.regionalRiskZones.note","Skalerer fiendens styrke og elitesjanse etter regionens farenivå."
+"features.regionalRiskZones.off","Av (ensartet)"
+"features.regionalRiskZones.standard","Standard"
+"features.regionalRiskZones.harsh","Hard"
+"regionRisk.tier.heartland","Kjerneland"
+"regionRisk.tier.frontier","Grenseland"
+"regionRisk.tier.wilds","Villmark"
+"regionRisk.tier.perilous","Livsfarlig"
+"regionRisk.map.lineBase","Trussel: {tier} (Nivå {roman})"
+"regionRisk.map.lineScaled","Trussel: {tier} (Nivå {roman} · +{dmgPct}% skade, +{hpPct}% LP)"
+"menu.settings.diffPreset.name","Vanskelighetsgrad-forhåndsvalg"
+"menu.settings.diffPreset.note","Setter dødelighet, regional risiko, helteskalering, taktisk svimmelhet, grupper og trekk samlet."
+"menu.settings.diffPreset.effect","Gjelder umiddelbart for nye fiender og møter."
+"menu.settings.diffPreset.classic","Klassisk DFU"
+"menu.settings.diffPreset.balanced","Balansert DFF"
+"menu.settings.diffPreset.veteran","Veteran"
+"menu.settings.diffPreset.hardcore","Hardcore"
+"features.heroThreatScaling.title","Heltetrussel-skalering"
+"features.heroThreatScaling.note","Skalerer fiender mot helter fra nivå 5 (Tidlig), nivå 10 (Klassisk) eller slår av."
+"features.heroThreatScaling.off","Av (Vanilla)"
+"features.heroThreatScaling.classic","Klassisk (Niv. 10+)"
+"features.heroThreatScaling.early","Tidlig (Niv. 5+)"
+"features.tacticalStagger.title","Taktisk svimmelhet og signaler"
+"features.tacticalStagger.note","Aktiverer telegraferte slag fra nivå 5, hard spiller-svimmelhet og nedslag."
+"features.tacticalStagger.classic","Klassisk (Niv. 10+, myk)"
+"features.tacticalStagger.tactical","Taktisk (Niv. 5+, hard)"
+"features.tacticalPacks.title","Taktiske fiendegrupper"
+"features.tacticalPacks.note","Setter sammen leirer og fort med tanks, bueskyttere, magikere og kommandanter."
+"features.tacticalPacks.effect","Gjelder for nye møter og fort."
 living.nemesis.optYield,"[Overgi] Kjøp ut kontrakten i sin helhet ({gold} gull)"
 living.nemesis.yieldPaid,"{name} tar imot gullet ditt: ""Gjelden din er oppgjort. Be om at våre veier ikke krysses igjen."""
 living.nemesis.yieldBroke,"{name} håner den tomme pungen din: ""Du har ikke engang råd til ditt eget liv! Dø, kjøter!"""
-features.activeBlock.title,"Active block & parry"
+"features.combatFeel.title","Combat impact feel"
+"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
+"features.combatFeel.off","Off"
+"features.combatFeel.subtle","Subtle"
+"features.combatFeel.modern","Modern"
+"features.combatHitstop.title","Hitstop & micro slow-mo"
+"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
+"features.combatHitstop.off","Off"
+"features.combatHitstop.hitstop","Hitstop only"
+"features.combatHitstop.full","Full"
+features.activeBlock.title,Active block & parry
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,"Modern mouse combat"
+features.modernMouseCombat.title,Modern mouse combat
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,"Guard broken!"
-features.combatBloodLens.title,"Directional camera blood"
+combat.guardBroken,Guard broken!
+features.combatBloodLens.title,Directional camera blood
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,"Off"
-features.combatBloodLens.subtle,"Subtle"
-features.combatBloodLens.vermintide,"Vermintide"
-features.combatParryGlint.title,"Indikator for klassiske fiendeangrep"
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Subtle
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Indikator for klassiske fiendeangrep
 features.combatParryGlint.note,"Markerer vanlige nærkampforberedelser rettet mot deg (av, gyllen kontur eller liten grå prikk over fienden). Enhanced AIs spesialangrep beholder sin egen utheving."
-features.combatParryGlint.off,"Av"
-features.combatParryGlint.outline,"Kontur"
-features.combatParryGlint.icon,"Prikk over hodet"
-menu.settings.combatPreset.name,"Combat feel preset"
+features.combatParryGlint.off,Av
+features.combatParryGlint.outline,Kontur
+features.combatParryGlint.icon,Prikk over hodet
+menu.settings.combatPreset.name,Combat feel preset
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,"Takes effect at once."
-menu.settings.combatPreset.classic,"Classic DFU"
-menu.settings.combatPreset.subtle,"Subtle"
-menu.settings.combatPreset.vermintide,"Vermintide"
-features.combatFeel.title,"Impact recoil & camera shake"
+menu.settings.combatPreset.effect,Takes effect at once.
+menu.settings.combatPreset.classic,Classic DFU
+menu.settings.combatPreset.subtle,Subtle
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Impact recoil & camera shake
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,"Melee sparks & crit flash"
+features.combatSparks.title,Melee sparks & crit flash
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,"Combat hitmarker"
+features.combatHitmarker.title,Combat hitmarker
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,"Impact audio layers"
+features.combatAudio.title,Impact audio layers
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,"Directional damage arcs"
-features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
-features.combatBackstabWhoosh.title,"Rear attack audio warning"
-features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
-features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
-features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
-features.combatKillstreak.title,"Killstreak callouts"
-features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+features.combatDamageArcs.title,Directional damage arcs
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Rear attack audio warning
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Low-HP crimson edge pulse
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Killstreak callouts
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
 broker.coven.daedricReliquary,"Daedrisk relikvieskrin"
 broker.coven.daedricReliquarySub,"12 Glør + 3 Stjerneglass -> Ufunnet daedrisk ES-relikvie"
 broker.coven.reliquaryPrice,"{e} Glør + {g} Glass"
@@ -11711,7 +11783,7 @@ esrelic.stag-prince-bow.lore,"Hjorteprinsens bue — en eldgammel tamrielsk reli
 esrelic.stag-prince-bow.power,"Relikviekraft: Hjorteprinsens bue."
 esrelic.staff-of-sheogorath.name,"Sheogoraths stav"
 esrelic.staff-of-sheogorath.lore,"Sheogoraths stav — en eldgammel tamrielsk relikvie full av kraft."
-esrelic.staff-of-sheogorath.power,"Relikviekraft: Sheogoraths stav."
+esrelic.staff-of-sheogorath.power,"Bruk: Avstandslammelse. Holdt: +15 Viljestyrke og +10 Personlighet (over tak)."
 esrelic.hrormirs-icestaff.name,"Hrormirs isstav"
 esrelic.hrormirs-icestaff.lore,"Hrormirs isstav — en eldgammel tamrielsk relikvie full av kraft."
 esrelic.hrormirs-icestaff.power,"Relikviekraft: Hrormirs isstav."
@@ -11786,3 +11858,48 @@ esrelic.buff.torcTonal.name,"Tonal Bestandighet"
 esrelic.buff.torcTonal.desc,"Utholdenhet < 50%: +3 MP; Magi < 50%: +5 Utholdenhet."
 esrelic.buff.velothi.name,"Velothi Ur-Magiker"
 esrelic.buff.velothi.desc,"+25% magi, +15 gjennomslag, -75% våpen."
+esrelic.buff.spellturn.name,"Formelvendende Kappe"
+esrelic.buff.spellturn.desc,"+15% Formelabsorpsjon (i tillegg til Formelrefleksjon)."
+esrelic.buff.sunburn.name,"Solforbrenning"
+esrelic.buff.sunburn.desc,"Den forbannede relikvien brenner deg i direkte sollys."
+esrelic.sunburn.tick,"Solen svir deg gjennom den forbannede relikvien! (-{dmg} HP)"
+esrelic.ruinsEdge.proc0,"Ruinens Egg: Frosteksplosjon (-25 HP)"
+esrelic.ruinsEdge.proc1,"Ruinens Egg: Magisug (+15 MP)"
+esrelic.ruinsEdge.proc2,"Ruinens Egg: Kraftbølge (+15 Utholdenhet)"
+esrelic.ruinsEdge.proc3,"Ruinens Egg: Sjelesug (+12 HP)"
+esrelic.ruinsEdge.proc4,"Ruinens Egg: Arkan brist (-30 HP)"
+esrelic.stagPrince.tier,"Hjorteprinsens Velsignelse: +{n} Styrke/Utholdenhet, +{pct}% bueskade ({k}/60)"
+esrelic.rourken.parry,"Rourken Damphansker: Damputbrudd! (25 skade, +20 Utholdenhet)"
+esrelic.rourken.vent,"Rourken Damphansker: Dampventil (-12% skade, +10 Utholdenhet)"
+esrelic.esoteric.proc,"Esoterisk barriere: -30% skade (-10 Utholdenhet)"
+broker.coven.daedricReliquaryDone,"Alle {n}/{n} daedriske relikvier funnet — bytte gir en tilfeldig duplikat"
+esrelic.codex.head,"Elder Scrolls Relikvier - {got} av {total} funnet"
+esrelic.codex.unfound,"Ikke funnet"
+esrelic.codex.notFound,"Ennå ikke funnet"
+esrelic.codex.foundDay,"{cat} · funnet på dag {day}"
+esrelic.codex.daedricNote,"Elder Scrolls Relikvie · Daedrisk Relikvieskrin"
+esrelic.codex.relicsSummary,"{got} av {total} relikvier"
+esrelic.src.seaAndLand,"Skipsrom, ruinborger og mini-fangehull"
+esrelic.src.coven,"Heksekretser og fengsler (Niv. 10+)"
+esrelic.src.crypt,"Krypter, vanhelligede templer og vampyrhuler (Niv. 10+)"
+esrelic.src.lab,"Magikerlaboratorier og dwemergruver (Niv. 10+)"
+esrelic.src.stronghold,"Menneskeborger og ruinborger (Niv. 10+)"
+esrelic.src.dragon,"Dragehuler og vulkanske grotter (Niv. 14+)"
+esrelic.src.orc,"Orke-, kjempe- og barbarborger (Niv. 10+)"
+esrelic.src.wild,"Naturlige grotter og villmarksfangehull (Niv. 10+)"
+esrelic.src.daedricCoven,"Heksekretsens Relikvieskrin, kretser og grotter (Niv. 10+)"
+esrelic.src.daedricCrypt,"Heksekretsens Relikvieskrin, krypter og templer (Niv. 10+)"
+esrelic.src.daedricLab,"Heksekretsens Relikvieskrin, laboratorier og gruver (Niv. 10+)"
+esrelic.src.daedricDragon,"Heksekretsens Relikvieskrin, dragehuler og grotter (Niv. 14+)"
+esrelic.src.daedricCastle,"Heksekretsens Relikvieskrin, borger og festninger (Niv. 10+)"
+esrelic.buff.moonReiverPen.name,"Månerøverens Byrde"
+esrelic.buff.moonReiverPen.desc,"Platebrystning med Månerøveren gir -10 Rustning på alle plasser."
+esrelic.buff.paleOrder.name,"Bleke Orden"
+esrelic.buff.paleOrder.desc,"Våpentreff helbreder 15% av skaden; -20 Helbredelse."
+esrelic.buff.shadowrend.name,"Skyggeflenger"
+esrelic.buff.shadowrend.desc,"+25 magisk treffskade og +15 Magigjennomslag."
+esrelic.buff.chorrol.name,"Chorrols Våpenskjold"
+esrelic.buff.chorrol.desc,"-15% innkommende skade, +10 Utholdenhet og +2 Rustning."
+esrelic.dwarvenBow.proc,"Dwemer Svart Bue: {effects}"
+esrelic.orgnum.progress,"Gull produsert: {cur} / {cap}"
+esrelic.phial.modeLine,"Gjeldende eliksir: {mode}"

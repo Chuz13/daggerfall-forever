@@ -15,7 +15,7 @@ import { inventoryItemImage } from '../../src/systems/item/itemTemplates.js';
 import { itemLongName, itemInfoRows, survivalInfoTokens } from '../../src/systems/item/itemInfo.js';
 import { modelIconUrl } from '../../src/ui/item/itemIconUrl.js';
 import { useItem } from '../../src/systems/useItem.js';
-import { equipItem, unequipItem, rebuildEquipState } from '../../src/systems/equip.js';
+import { equipItem, unequipItem, rebuildEquipState, getItemHands, ITEM_HANDS } from '../../src/systems/equip.js';
 import { computeEntityMods, weaponDamageMods, weaponBlowMods } from '../../src/systems/entityMods.js';
 import { tryAbsorption } from '../../src/systems/absorption.js';
 import { calculateAttackDamage } from '../../src/combat/formulas.js';
@@ -23,7 +23,24 @@ import { stepActiveBlock, resolveIncomingBlock, resetActiveBlock } from '../../s
 import { setPref } from '../../src/systems/uiPrefs.js';
 import { isLightSource } from '../../src/systems/item/itemKinds.js';
 import { tickPlayerTorch } from '../../src/systems/playerTorch.js';
-import { enchantmentParamName } from '../../src/systems/enchantmentCatalogue.js';
+import { isHeldLight } from '../../src/systems/handheldTorches.js';
+import { isLitTorch } from '../../src/combat/weapon/weaponRig.js';
+import { dfWeaponShape, dfWeaponToMw, pickWeaponRecord } from '../../src/formats/morrowind/mwFirstPerson.js';
+import { fpWeaponKey } from '../../src/combat/fpArm.js';
+import { WEAPONS } from '../../src/characters/weapons.js';
+import {
+  scanInventoryArtifactsForApotheosis,
+  startApotheosisFromArtifacts,
+  setDebugFateWeight,
+  REQUIRED_FATE_WEIGHT,
+  mintCanonicalArtifact,
+} from '../../src/systems/apotheosis/apotheosisCore.js';
+import { snapshotPlayer, restorePlayer } from '../../src/systems/save/save.js';
+import { enchantmentCost, enchantmentParamName } from '../../src/systems/enchantmentCatalogue.js';
+import { doItemEnchantmentPayloads, PAYLOAD } from '../../src/systems/enchantments.js';
+import { setPassiveSpecialsHost } from '../../src/systems/passiveSpecials.js';
+import { massAnimateDeadSpell } from '../../src/systems/necromancy/necromanticSpells.js';
+import { validLootItem } from '../../src/systems/loot/loot.js';
 import { calculateCastCost } from '../../src/systems/spellcost.js';
 import { spellPowerMult, spellPierce } from '../../src/systems/spell/spellPower.js';
 import { runMagicRoundsFor } from '../../src/systems/worldTick.js';
@@ -47,7 +64,7 @@ import { ES_RELICS_ARCHIVE } from '../../src/systems/esRelics/esRelicsArt.js';
 import {
   ES_RELIC_RECORDS,
   DAEDRIC_RELIQUARY_IDS,
-    setEsRelicClock,
+  setEsRelicClock,
   mintEsRelic,
   noteEsRelicFind,
   esRelicFoundIds,
@@ -60,6 +77,7 @@ import {
   bootsBlindingState,
   esRelicDebugSnapshot,
 } from '../../src/systems/esRelics/esRelics.js';
+import { esRelicCodexRows } from '../../src/systems/esRelics/esRelicsStore.js';
 
 function makePlayer(overrides = {}) {
   return {
@@ -984,4 +1002,346 @@ test('ES Relics Wave 2 & 3 audit fixes: magicka leech on strike, fatigue/magicka
   rebuildEquipState(player);
   assert.equal(player.fatigue, maxFatigue(player) + 500);
   assert.equal(player.magicka, player.maxMagicka + 50);
+});
+
+test('ES Relics Wave 3 playtest bugfix round: torch visibility, Moon Reiver & Dawnfang models, Worms/Sheogorath spells, Bloodworm cost, Ruin procs, Sunburn & Spellturn HUD', () => {
+  let clock = 720; // Noon
+  setEsRelicClock(() => clock);
+  const prevPassive = setPassiveSpecialsHost({
+    now: () => clock,
+    isInside: () => false,
+    inPrison: () => false,
+    isHolyPlace: () => false,
+  });
+  try {
+    const player = makePlayer({
+      health: 120,
+      maxHealth: 200,
+      magicka: 100,
+      maxMagicka: 250,
+      fatigue: 8000,
+      maxFatigue: 9000,
+    });
+    player.skills[SKILLS.Mysticism] = 100;
+    computeEntityMods(player);
+
+    // 1. Everflame Torch: recognized by both 2D (isHeldLight) and 3D (isLitTorch)
+    const torch = mintEsRelic('everflame-torch');
+    assert.equal(isHeldLight(torch), true);
+    assert.equal(isLitTorch(torch), true);
+    assert.equal(isLitTorch(null), false);
+
+    // 2. Moon Reiver resolves to daedric longsword (not daedric katana)
+    const moonReiver = mintEsRelic('moon-reiver');
+    assert.equal(dfWeaponShape(moonReiver, WEAPONS), 'longsword');
+    const swordPool = [
+      { id: 'daedric katana', type: 1, model: 'w/katana.nif', enchanted: false },
+      { id: 'daedric longsword', type: 1, model: 'w/longsword.nif', enchanted: false },
+      { id: 'dwarven longsword', type: 1, model: 'w/dw_longsword.nif', enchanted: false },
+      { id: 'ebony saber', type: 1, model: 'w/eb_saber.nif', enchanted: false },
+    ];
+    assert.equal(
+      pickWeaponRecord(swordPool, dfWeaponToMw(moonReiver, WEAPONS), 'Daedric', { shape: dfWeaponShape(moonReiver, WEAPONS) }).id,
+      'daedric longsword',
+    );
+
+    // 3. Dawnfang & Duskfang flips glowSet, mwShapeOverride, mwMaterialOverride & fpWeaponKey day <-> night
+    const dawnfang = mintEsRelic('dawnfang-duskfang');
+    player.items.push(dawnfang);
+    equipItem(player, dawnfang);
+    computeEntityMods(player);
+    assert.equal(dawnfang.glowSet, 'fire3');
+    assert.equal(dawnfang.mwShapeOverride, 'longsword');
+    assert.equal(dawnfang.mwMaterialOverride, 'Dwarven');
+    const dayKey = fpWeaponKey(dawnfang, false);
+    clock = 60; // 01:00 AM (night)
+    computeEntityMods(player);
+    assert.equal(dawnfang.glowSet, 'frost3');
+    assert.equal(dawnfang.mwShapeOverride, 'saber');
+    assert.equal(dawnfang.mwMaterialOverride, 'Ebony');
+    const nightKey = fpWeaponKey(dawnfang, false);
+    assert.notEqual(dayKey, nightKey);
+    assert.deepEqual(itemFindings(dawnfang), []);
+    assert.ok(validLootItem(dawnfang));
+    clock = 720; // Back to noon
+
+    // 4. Staff of Worms (-47) has 50% base cast chance + 2%/level scaling
+    const worms = mintEsRelic('staff-of-worms');
+    let readiedWorms = null;
+    doItemEnchantmentPayloads(PAYLOAD.Used, worms, {
+      entity: player,
+      ctx: { setReadySpell: (rec) => { readiedWorms = rec; } },
+    });
+    assert.equal(readiedWorms?.index, -47);
+    assert.equal(readiedWorms?.effects?.[0]?.chanceBase, 50);
+    assert.equal(readiedWorms?.effects?.[0]?.chanceMod, 2);
+    assert.equal(readiedWorms?.effects?.[0]?.chancePerLevel, 1);
+    assert.ok((readiedWorms?.effects?.[0]?.magnitudeLevelBase ?? 0) > 0);
+
+    // 5. Staff of Sheogorath (-50) uses Ranged Paralyze (NOT Disintegrate 35)
+    const sheo = mintEsRelic('staff-of-sheogorath');
+    assert.equal(sheo.enchantments[0].param, -50);
+    assert.equal(enchantmentCost('CastWhenUsed', -50), 1620);
+    let readiedSheo = null;
+    doItemEnchantmentPayloads(PAYLOAD.Used, sheo, {
+      entity: player,
+      ctx: { setReadySpell: (rec) => { readiedSheo = rec; } },
+    });
+    assert.equal(readiedSheo?.index, -50);
+    assert.equal(readiedSheo?.rangeType, 2);
+    assert.equal(readiedSheo?.effects?.[0]?.type, 0);
+    assert.equal(readiedSheo?.effects?.[0]?.subType, 255);
+
+    // 6. Ruin's Edge triggers all 5 chaos procs cleanly
+    const ruinsEdge = mintEsRelic('ruins-edge');
+    player.items.push(ruinsEdge);
+    equipItem(player, ruinsEdge);
+    const origRandom = Math.random;
+    try {
+      for (const [idx, rVal] of [0.05, 0.25, 0.45, 0.65, 0.85].entries()) {
+        Math.random = () => rVal;
+        const target = { health: 100, maxHealth: 100, magicka: 50, mobileType: 0 };
+        player.health = 100;
+        player.magicka = 50;
+        player.fatigue = 3000;
+        calculateAttackDamage(player, target, { weapon: ruinsEdge, arrow: true, rolls: () => 0.01 });
+        if (idx === 1) assert.equal(player.magicka, 65);
+        if (idx === 2) assert.equal(player.fatigue, 3000 + 15 * FATIGUE_MULTIPLIER);
+        if (idx === 3) assert.equal(player.health, 112);
+      }
+    } finally {
+      Math.random = origRandom;
+    }
+
+    // 7. Bloodworm Helm with Mysticism=100 (display=115) prices Mass Animate Dead safely (not 4 MP!)
+    const bwHelm = mintEsRelic('bloodworm-helm');
+    player.items.push(bwHelm);
+    equipItem(player, bwHelm);
+    computeEntityMods(player);
+    assert.equal(displaySkillValue(player, SKILLS.Mysticism), 115);
+    const madCost = calculateCastCost(massAnimateDeadSpell(), player).sp;
+    assert.ok(madCost > 50, `Expected Mass Animate Dead cost > 50, got ${madCost}`);
+
+    // 8. Darksun Shield & Mantle of Woe sunlight HUD card + 4-round burn
+    const darksun = mintEsRelic('darksun-shield');
+    const mantle = mintEsRelic('mantle-of-woe');
+    player.items.push(darksun, mantle);
+    equipItem(player, darksun);
+    equipItem(player, mantle);
+    computeEntityMods(player);
+    const sunChips = esRelicHudChips(player, clock);
+    assert.ok(sunChips.some((c) => c.key === 'mod:esrelic:sunburn' && c.foot === '-12 HP'));
+    let sunHurt = 0;
+    runMagicRoundsFor(player, clock + 3, clock + 4, {
+      sinks: { hurt: (n) => { sunHurt += n; } },
+    });
+    assert.equal(sunHurt, 10); // 5 * 2 worn sunlight relics (plus 1 each from DFU UserTakesDamage when hosted)
+
+    // 9. Spellturn Cloak emits +15% Spell Absorption HUD chip & snapshot field
+    const cloak = mintEsRelic('spellturn-cloak');
+    player.items.push(cloak);
+    equipItem(player, cloak);
+    computeEntityMods(player);
+    assert.ok(esRelicHudChips(player, clock).some((c) => c.key === 'mod:esrelic:spellturn' && c.foot === '+15%'));
+    assert.equal(esRelicDebugSnapshot(player, clock).absorption.spellturnCloakPct, 15);
+
+    // 10. Esoteric Environment Greaves: -30% dmg & -10 Fatigue when > 50% Fatigue
+    const greaves = mintEsRelic('esoteric-greaves');
+    player.items.push(greaves);
+    equipItem(player, greaves);
+    player.fatigue = maxFatigue(player);
+    player.health = 100;
+    hurtPlayer(player, 100);
+    assert.equal(player.health, 30);
+    assert.equal(player.fatigue, maxFatigue(player) - 10 * FATIGUE_MULTIPLIER);
+  } finally {
+    setPassiveSpecialsHost(prevPassive);
+    setEsRelicClock(null);
+  }
+});
+
+test('ES Relics Dev+GD polish pass: Cleaver 1H, Gambolpuddy instant roll, land pools, Codex 67 rows, HUD cards, card progress & save/load computeEntityMods', () => {
+  setEsRelicClock(() => 1000);
+  try {
+    const player = makePlayer({ level: 20 });
+
+    // 1. Cleaver of St. Felms is 1H Battle Axe (templateIndex 127, ITEM_HANDS.Either)
+    const cleaver = mintEsRelic('cleaver-of-st-felms');
+    assert.equal(cleaver.templateIndex, 127);
+    assert.equal(getItemHands(cleaver), ITEM_HANDS.Either);
+
+    // 2. Gambolpuddy rolls its +25/-15 stats immediately on equip (before magicRound)
+    const gambol = mintEsRelic('gambolpuddy');
+    player.items.push(gambol);
+    equipItem(player, gambol);
+    const gambolStats = Object.values(player._mods?.stats ?? {});
+    assert.ok(gambolStats.includes(25), 'gambolPlus (+25) applied on equip');
+    assert.ok(gambolStats.includes(-15), 'gambolMinus (-15) applied on equip');
+
+    // 3. King Orgnum's Coffer & Everflow Ewer can drop from land dungeon pools too (not sea-locked)
+    const castleSeen = new Set();
+    const templeSeen = new Set();
+    let seed = 1337;
+    const prng = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < 400; i += 1) {
+      newGameModSaveRecords();
+      const r1 = rollEsRelicForContext(
+        { source: 'foe', level: 16, dungeonType: DUNGEON_TYPES.RuinedCastle, titled: true, chanceOverride: 1 },
+        prng,
+      );
+      if (r1[0]) castleSeen.add(r1[0].esArtifact);
+
+      newGameModSaveRecords();
+      const r2 = rollEsRelicForContext(
+        { source: 'foe', level: 16, dungeonType: DUNGEON_TYPES.DesecratedTemple, titled: true, chanceOverride: 1 },
+        prng,
+      );
+      if (r2[0]) templeSeen.add(r2[0].esArtifact);
+    }
+    assert.ok(castleSeen.has('king-orgnums-coffer'), 'RuinedCastle pool includes king-orgnums-coffer');
+    assert.ok(templeSeen.has('everflow-ewer'), 'DesecratedTemple pool includes everflow-ewer');
+
+    // 4. Codex rows: 67 entries with localized hints and found status tracking
+    newGameModSaveRecords();
+    const rowsBefore = esRelicCodexRows();
+    assert.equal(rowsBefore.length, 67);
+    assert.ok(rowsBefore.every((r) => typeof r.hint === 'string' && r.hint.length > 0 && r.found === false));
+    noteEsRelicFind(cleaver);
+    const rowsAfter = esRelicCodexRows();
+    assert.equal(rowsAfter.find((r) => r.id === 'cleaver-of-st-felms')?.found, true);
+
+    // 5. Card progress lines for Orgnum's Coffer & White Phial
+    const coffer = mintEsRelic('king-orgnums-coffer');
+    const cofferLines = esRelicCardLines(coffer);
+    assert.ok(cofferLines.some((l) => /25.*000|0\s*\//.test(l)), 'Orgnum card shows gold progress');
+    const phial = mintEsRelic('white-phial');
+    const phialLines = esRelicCardLines(phial);
+    assert.ok(phialLines.length >= 2, 'White Phial card shows current draught line');
+
+    // 6. New HUD chips: Moon Reiver burden, Pale Order, Shadowrend pierce, Chorrol reflect
+    const plateChest = {
+      group: 'Armor',
+      templateIndex: 102,
+      material: 0x0200,
+      hits: 100,
+      maxHits: 100,
+    };
+    const moonReiver = mintEsRelic('moon-reiver');
+    const paleOrder = mintEsRelic('ring-of-pale-order');
+    const shadowrend = mintEsRelic('shadowrend');
+    const chorrol = mintEsRelic('escutcheon-of-chorrol');
+    player.items.push(plateChest, moonReiver, paleOrder, shadowrend, chorrol);
+    equipItem(player, plateChest);
+    equipItem(player, moonReiver);
+    equipItem(player, paleOrder);
+    equipItem(player, chorrol);
+    const chipKeys1H = new Set(esRelicHudChips(player, 1000).map((c) => c.key));
+    assert.ok(chipKeys1H.has('mod:esrelic:moon-reiver-pen'));
+    assert.ok(chipKeys1H.has('mod:esrelic:pale-order'));
+    assert.ok(chipKeys1H.has('mod:esrelic:chorrol'));
+    equipItem(player, shadowrend);
+    const chipKeys2H = new Set(esRelicHudChips(player, 1000).map((c) => c.key));
+    assert.ok(chipKeys2H.has('mod:esrelic:shadowrend'));
+
+    // 7. Save/Load simulation: restoreModSaveRecords + computeEntityMods immediately restores Stag Prince & Dawnfang
+    const bow = mintEsRelic('stag-prince-bow');
+    const saver = makePlayer({ items: [bow] });
+    equipItem(saver, bow);
+    const saved = modSaveRecords();
+    if (saved?.EsRelicsWave1) saved.EsRelicsWave1.stagBeastKills = 10;
+
+    newGameModSaveRecords();
+    const loader = makePlayer({ items: [structuredClone(bow)] });
+    rebuildEquipState(loader);
+    computeEntityMods(loader);
+    assert.equal(loader._mods?.stats?.strength ?? 0, 0, 'Stag Prince strength is 0 before modSaveRecords restore');
+    restoreModSaveRecords(saved);
+    computeEntityMods(loader);
+    assert.equal(loader._mods?.stats?.strength, 5, 'Stag Prince strength restored immediately after save/load');
+
+    const dawn = mintEsRelic('dawnfang-duskfang');
+    const dawnSaver = makePlayer({ items: [dawn] });
+    equipItem(dawnSaver, dawn);
+    const dawnLoader = makePlayer({ items: [structuredClone(dawn)] });
+    setEsRelicClock(() => 0); // midnight -> Duskfang
+    rebuildEquipState(dawnLoader);
+    computeEntityMods(dawnLoader);
+    assert.equal(dawnLoader.items[0]?.mwShapeOverride, 'saber');
+    assert.equal(dawnLoader.items[0]?.glowSet, 'frost3');
+  } finally {
+    setEsRelicClock(null);
+  }
+});
+
+test('ES Relics 0.7.7 release: zero mojibake, White Phial capitalized draught, and Ascension 13-artifact shattering', () => {
+  // 1. Zero mojibake in ES_RELIC_RECORDS fallbacks & all 26 locales esrelic.* strings
+  for (const rec of ES_RELIC_RECORDS) {
+    const joined = `${rec.name} ${rec.loreFallback} ${rec.powerBriefFallback} ${rec.sourceHint}`;
+    assert.equal(/вЂ|Р[^\p{L}]|Ð|Ã|â€|\uFFFD/u.test(joined), false, `No mojibake in ${rec.id}`);
+  }
+  for (const loc of readdirSync('locales')) {
+    const csv = readFileSync(`locales/${loc}/Port_Strings.csv`, 'utf8');
+    for (const line of csv.split(/\r?\n/)) {
+      if (line.startsWith('esrelic.')) {
+        assert.equal(/вЂ|Р[^\p{L}]|Ð|Ã|â€|\uFFFD/u.test(line), false, `No mojibake in ${loc}: ${line}`);
+      }
+    }
+  }
+
+  // 2. White Phial current draught fallback is capitalized (never raw lowercase "fury")
+  _resetTextManagerForTests();
+  const phial = mintEsRelic('white-phial');
+  const hero = makePlayer({ items: [phial] });
+  useItem(phial, hero.items, { entity: hero, target: 'fury', nowMinute: 500 });
+  const lines = esRelicCardLines(phial);
+  assert.ok(lines.some((l) => l.includes('Fury') && !l.includes(': fury')), 'White Phial card shows capitalized Fury');
+
+  // 3. Ascension Shattering accepts ES Relics (deduplicated, equipped-protected, mixed with canonical artifacts)
+  const asc = makePlayer({ items: [] });
+  setDebugFateWeight(asc, REQUIRED_FATE_WEIGHT);
+  const eqSword = mintEsRelic('umbra');
+  const dupSword = mintEsRelic('umbra');
+  asc.items.push(eqSword, dupSword);
+  equipItem(asc, eqSword);
+
+  // Add 10 more distinct unequipped ES Relics + 2 canonical artifacts = 13 total unequipped distinct
+  const extraIds = [
+    'king-orgnums-coffer',
+    'white-phial',
+    'everflow-ewer',
+    'lamp-of-satakalaam',
+    'flask-of-lillandril',
+    'zenithars-blessed-awl',
+    'goldbrand',
+    'dawnbreaker',
+    'dragonsword-of-lainlyn',
+    'ice-blade-of-the-monarch',
+  ];
+  for (const id of extraIds) asc.items.push(mintEsRelic(id));
+  asc.items.push(mintCanonicalArtifact(0), mintCanonicalArtifact(1));
+
+  const scan = scanInventoryArtifactsForApotheosis(asc);
+  assert.equal(scan.equippedCount, 1, 'equipped ES Relic is protected');
+  assert.equal(scan.distinctUnequippedCount, 13, '11 distinct ES Relics + 2 canonical = 13 distinct unequipped');
+
+  const picked = scan.distinctUnequippedSubTypes
+    .slice(0, 13)
+    .map((key) => scan.unequippedEntries.find((e) => e.subType === key).item);
+  const res = startApotheosisFromArtifacts(asc, picked);
+  assert.equal(res.ok, true, 'Ascension shattering succeeds with mixed ES Relics + canonical artifacts');
+  assert.equal(asc.apotheosis.sacrificedArtifacts.length, 2);
+  assert.equal(asc.apotheosis.sacrificedEsRelics.length, 11);
+  for (const item of picked) {
+    assert.equal(asc.items.includes(item), false, 'shattered relic removed from inventory');
+  }
+  assert.equal(asc.items.includes(eqSword), true, 'equipped ES Relic remains in inventory');
+
+  // 4. sacrificedEsRelics round-trips through snapshotPlayer / restorePlayer
+  const snap = snapshotPlayer(asc);
+  const restored = makePlayer();
+  restorePlayer(restored, snap);
+  assert.deepEqual(restored.apotheosis.sacrificedEsRelics, asc.apotheosis.sacrificedEsRelics);
 });

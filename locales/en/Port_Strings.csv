@@ -11129,6 +11129,56 @@ features.combatLethality.classic,"Classic (1.0x)"
 features.combatLethality.sharp,"Sharp (1.25x dmg)"
 features.combatLethality.lethal,"Lethal (1.45x dmg)"
 features.combatLethality.brutal,"Brutal (1.75x dmg)"
+"hud.status.staggered","Staggered"
+"hud.status.staggeredTip","Staggered: brief weapon/spell interruption and +15% damage taken."
+"living.repTarget.regionLaw","{region} Law"
+"living.repTarget.commoners","Commoners"
+"living.repTarget.merchants","Merchants"
+"living.repTarget.scholars","Scholars"
+"living.repTarget.nobility","Nobility"
+"living.repTarget.underworld","Underworld"
+"living.repTarget.supernatural","Supernatural"
+"living.repTarget.guildMembers","Guild Members"
+"living.repTarget.magesGuild","Mages Guild"
+"living.repTarget.thievesGuild","Thieves Guild"
+"living.repTarget.fightersGuild","Fighters Guild"
+"living.repTarget.darkBrotherhood","Dark Brotherhood"
+"living.repTarget.temples","Temples"
+"living.repTarget.knightlyOrders","Knightly Orders"
+"features.regionalRiskZones.title","Regional Risk Zones"
+"features.regionalRiskZones.note","Scales enemy power and elite odds by region tier from safe heartlands to wild frontiers and perilous provinces."
+"features.regionalRiskZones.off","Off (Uniform)"
+"features.regionalRiskZones.standard","Standard"
+"features.regionalRiskZones.harsh","Harsh"
+"regionRisk.tier.heartland","Heartland"
+"regionRisk.tier.frontier","Frontier"
+"regionRisk.tier.wilds","Wilds"
+"regionRisk.tier.perilous","Perilous"
+"regionRisk.map.lineBase","Threat: {tier} (Tier {roman})"
+"regionRisk.map.lineScaled","Threat: {tier} (Tier {roman} · +{dmgPct}% Dmg, +{hpPct}% HP)"
+"menu.settings.diffPreset.name","Difficulty preset"
+"menu.settings.diffPreset.note","Sets combat lethality, regional risk, hero threat scaling, tactical stagger, enemy packs and mob traits together."
+"menu.settings.diffPreset.effect","Applies immediately to newly spawned enemies and encounters."
+"menu.settings.diffPreset.classic","Classic DFU"
+"menu.settings.diffPreset.balanced","Balanced DFF"
+"menu.settings.diffPreset.veteran","Veteran"
+"menu.settings.diffPreset.hardcore","Hardcore"
+"features.heroThreatScaling.title","Hero Threat Scaling"
+"features.heroThreatScaling.note","Scales enemies against high-level heroes from level 5 (Early), level 10 (Classic), or disables hero scaling."
+"features.heroThreatScaling.off","Off (Vanilla)"
+"features.heroThreatScaling.classic","Classic (Lv.10+)"
+"features.heroThreatScaling.early","Early (Lv.5+)"
+"features.tacticalStagger.title","Tactical Stagger & Tells"
+"features.tacticalStagger.note","Enables level 5+ enemy telegraphed blows, hard player stagger interrupts, and iron knockdowns."
+"features.tacticalStagger.classic","Classic (Lv.10+, Soft)"
+"features.tacticalStagger.tactical","Tactical (Lv.5+, Hard)"
+"features.tacticalPacks.title","Tactical Enemy Packs"
+"features.tacticalPacks.note","Composes camps, forts, checkpoints and skirmishes with mixed tanks, archers, casters and commanders."
+"features.tacticalPacks.effect","Takes effect for newly spawned encounters and forts."
+"features.aoeSelfFriendlyFire.title","AoE self friendly fire"
+"features.aoeSelfFriendlyFire.note","Allows your own Area at Range spells (such as Fireball) to damage you if you stand inside the blast radius."
+"features.aoeAllyFriendlyFire.title","AoE ally friendly fire"
+"features.aoeAllyFriendlyFire.note","Allows your harmful area spells to damage allies in the blast without provoking aggro or crimes."
 item.starflight.name,"Starflight"
 item.starflight.powerName,"Endless Quiver"
 item.starflight.powerBrief,"Bows spend no arrows (in pack)"
@@ -11234,74 +11284,90 @@ miniLoc.smuggler_reef.name,"Smuggler's Reef"
 miniLoc.sunken_atoll_shrine.name,"Drowned Obelisk Atoll"
 miniLoc.abandoned_watch_fort.name,"Crumbling Border Keep"
 miniLoc.flooded_catacomb.name,"Damp Ossuary"
-living.holdup.titleHighway,"Highway Captain"
-living.holdup.titleAlley,"Night Syndicate Boss"
+living.holdup.titleHighway,Highway Captain
+living.holdup.titleAlley,Night Syndicate Boss
 living.holdup.header,"=== AMBUSH: {name} ({title}, {count} brigands) ==="
 living.holdup.greetRoadDay,"""Stand and deliver! Empty your purse and strip down to the skin, or bleed on the cobbles!"""
 living.holdup.greetRoadNight,"""Darkness is our ally, traveler. Drop every coin and every stitch of gear you wear — now!"""
 living.holdup.greetTownNight,"""Wrong alley after curfew, friend. Leave your gold and everything on your back, or we carve you quiet!"""
 living.holdup.greetWildNight,"""Far from any watchtower, wanderer! Strip off your armor and toss your purse in the dirt!"""
-living.holdup.optSurrender,"Surrender everything (lose all gold and worn gear; keep quest items)"
-living.holdup.optFight,"Draw steel and fight the gang!"
-living.holdup.optStreetwise,"Talk underworld terms (Streetwise + Personality + Luck)"
-living.holdup.optIntimidate,"Intimidate them to back off (Strength + Weapon/Streetwise + Level)"
+living.holdup.optSurrender,Surrender everything (lose all gold and worn gear; keep quest items)
+living.holdup.optFight,Draw steel and fight the gang!
+living.holdup.optStreetwise,Talk underworld terms (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Intimidate them to back off (Strength + Weapon/Streetwise + Level)
 living.holdup.optBribe,"Buy them off with a cut ({gold}g, Mercantile + Personality)"
-living.holdup.optDuel,"Challenge the leader 1-on-1 (Etiquette / Long Blade + Personality)"
+living.holdup.optDuel,Challenge the leader 1-on-1 (Etiquette / Long Blade + Personality)
 living.holdup.optMagic,"Unleash an arcane flash ({cost} Magicka, Destruction / Illusion)"
-living.holdup.optEscape,"Dash into the shadows (Stealth / Running + Agility)"
+living.holdup.optEscape,Dash into the shadows (Stealth / Running + Agility)
 living.holdup.resStripped,"They strip you bare and vanish into the dark (-{gold}g, -{items} worn items)."
 living.holdup.resPauper,"Finding nothing to steal, they beat you in the dirt and leave (-{hp} HP, -{fatigue} Fatigue)."
-living.holdup.resFight,"The brigands bare their blades and close in!"
+living.holdup.resFight,The brigands bare their blades and close in!
 living.holdup.resStreetTriumph,"They recognize your underworld clout, back down, and share a cut (+{gold}g, +Potion, +2 Underworld Rep)!"
-living.holdup.resStreetSuccess,"You speak their language. The leader nods and calls the gang off."
-living.holdup.resStreetPartialGold,"They let you pass after a token cut for ale (-{gold}g)."
+living.holdup.resStreetSuccess,You speak their language. The leader nods and calls the gang off.
+living.holdup.resStreetPartialGold,They let you pass after a token cut for ale (-{gold}g).
 living.holdup.resStreetPartialSlap,"With your pockets empty, they cuff you aside and let you go (-{fatigue} Fatigue)."
-living.holdup.resStreetFail,"The leader scoffs at your bluster — the gang attacks!"
-living.holdup.resStreetCrit,"Your insult enrages the gang! They rush you before you can steady yourself (-{fatigue} Fatigue)."
+living.holdup.resStreetFail,The leader scoffs at your bluster — the gang attacks!
+living.holdup.resStreetCrit,Your insult enrages the gang! They rush you before you can steady yourself (-{fatigue} Fatigue).
 living.holdup.resIntimTriumph,"Terrified by your presence, the gang flees and drops a stolen purse (+{gold}g, +2 Rep)!"
 living.holdup.resIntimSuccess,"The leader sizes you up, spits, and orders a retreat."
-living.holdup.resIntimPartial,"{fled} cowards bolt into the night! Only the leader and core thugs stay to fight."
-living.holdup.resIntimFail,"They laugh in your face and draw steel!"
-living.holdup.resIntimCrit,"They see right through your bluff and strike first (-{fatigue} Fatigue)!"
-living.holdup.resBribeTriumph,"You haggle the toll in half (-{gold}g) and gain their road mark ({hours}h Road Intel)!"
-living.holdup.resBribeSuccess,"They pocket your coin (-{gold}g) and melt back into the shadows."
+living.holdup.resIntimPartial,{fled} cowards bolt into the night! Only the leader and core thugs stay to fight.
+living.holdup.resIntimFail,They laugh in your face and draw steel!
+living.holdup.resIntimCrit,They see right through your bluff and strike first (-{fatigue} Fatigue)!
+living.holdup.resBribeTriumph,You haggle the toll in half (-{gold}g) and gain their road mark ({hours}h Road Intel)!
+living.holdup.resBribeSuccess,They pocket your coin (-{gold}g) and melt back into the shadows.
 living.holdup.resBribePartial,"They squeeze a heavier cut (-{gold}g), but leave your gear untouched."
 living.holdup.resBribeFail,"""Not enough coin for our trouble!"" The gang attacks!"
-living.holdup.resDuelTriumph,"The gang steps back to watch a 1-on-1 duel — the overconfident leader leaves an opening!"
-living.holdup.resDuelSuccess,"The leader accepts your challenge and waves the gang back for a 1-on-1 duel!"
+living.holdup.resDuelTriumph,The gang steps back to watch a 1-on-1 duel — the overconfident leader leaves an opening!
+living.holdup.resDuelSuccess,The leader accepts your challenge and waves the gang back for a 1-on-1 duel!
 living.holdup.resDuelPartial,"Most of the gang holds back, leaving only the leader and {count} bodyguards!"
 living.holdup.resDuelFail,"""Honor? We are cutthroats!"" The whole gang charges!"
-living.holdup.resDuelCrit,"They mock your challenge and rush you all at once (-{fatigue} Fatigue)!"
+living.holdup.resDuelCrit,They mock your challenge and rush you all at once (-{fatigue} Fatigue)!
 living.holdup.resMagicTriumph,"Your arcane blast scatters the superstitious brigands in panic, leaving loot behind (+{gold}g)!"
 living.holdup.resMagicSuccess,"Blinded by eldritch light, the gang breaks and flees!"
-living.holdup.resMagicPartial,"Your spell scatters {fled} brigands and scorches the rest!"
+living.holdup.resMagicPartial,Your spell scatters {fled} brigands and scorches the rest!
 living.holdup.resMagicFail,"Your spell singes a few foes, but the gang charges through the smoke!"
-living.holdup.resMagicCrit,"Your spell fizzles! The brigands rush you (-{fatigue} Fatigue)."
-living.holdup.resEscapeTriumph,"You vanish into the dark and lift a heavy purse on your way out (+{gold}g)!"
-living.holdup.resEscapeSuccess,"You slip past their encirclement into the shadows (-{fatigue} Fatigue)."
+living.holdup.resMagicCrit,Your spell fizzles! The brigands rush you (-{fatigue} Fatigue).
+living.holdup.resEscapeTriumph,You vanish into the dark and lift a heavy purse on your way out (+{gold}g)!
+living.holdup.resEscapeSuccess,You slip past their encirclement into the shadows (-{fatigue} Fatigue).
 living.holdup.resEscapePartial,"You break free through the brush, taking a grazing blow (-{hp} HP, -{fatigue} Fatigue)."
-living.holdup.resEscapeFail,"They cut off your escape route! Stand and fight (-{fatigue} Fatigue)."
-living.holdup.cleared,"You defeated {name} and their brigand gang! (+2 Regional Rep)"
+living.holdup.resEscapeFail,They cut off your escape route! Stand and fight (-{fatigue} Fatigue).
+living.holdup.cleared,You defeated {name} and their brigand gang! (+2 Regional Rep)
 living.holdup.kinGreet,"""Hold your blades! One of our own — we don't rob our kin. Walk in peace, friend."""
 living.holdup.kingpinGreet,"""By the shadows — it's you! Forgive the ambush, boss. Take this cut ({gold}g) as tribute, and pass in peace!"""
-living.holdup.kinOptPeace,"Nod and part ways in peace"
-living.holdup.kingpinOptPeace,"Accept the tribute ({gold}g) and part ways in peace"
-living.holdup.kinOptAttack,"Betray them and attack anyway! (-20 Underworld / Thieves Guild Rep)"
+living.holdup.kinOptPeace,Nod and part ways in peace
+living.holdup.kingpinOptPeace,Accept the tribute ({gold}g) and part ways in peace
+living.holdup.kinOptAttack,Betray them and attack anyway! (-20 Underworld / Thieves Guild Rep)
 living.holdup.kinResPeace,"The brigands salute, sheathe their blades, and melt back into the shadows."
-living.holdup.kingpinResTribute,"The leader hands over a heavy tribute purse (+{gold}g) and withdraws the gang with respect."
+living.holdup.kingpinResTribute,The leader hands over a heavy tribute purse (+{gold}g) and withdraws the gang with respect.
 living.holdup.kinResBetray,"""Traitor! You dare turn on your own?!"" The enraged gang attacks! (-20 Underworld / Thieves Guild Rep)"
-features.coloredAo.title,"Colored ambient occlusion"
+features.coloredAo.title,Colored ambient occlusion
 features.coloredAo.note,"Multi-bounce colored ambient occlusion: keeps corners and crevices rich in color instead of flat grey, and softens darkening on sunlit surfaces and glowing windows."
-features.characterShading.title,"Enhanced character lighting"
+features.characterShading.title,Enhanced character lighting
 features.characterShading.note,"Adds sky/ground trilight ambient, subtle rim lighting, and armor specular highlights to 3D characters and first-person weapons."
-features.atmosphericFog.title,"Atmospheric fog"
-features.atmosphericFog.note,"Adds warm sun glow in distant haze and gentle mist settling in low valleys and near water. Sun glow only keeps the horizon scatter without valley mist."
-features.atmosphericFog.full,"Full"
-features.atmosphericFog.sun,"Sun glow only"
-features.waterCaustics.title,"Water caustics"
+features.atmosphericFog.title,Atmospheric fog
+features.atmosphericFog.note,Adds warm sun glow in distant haze and gentle mist settling in low valleys and near water. Sun glow only keeps the horizon scatter without valley mist.
+features.atmosphericFog.full,Full
+features.atmosphericFog.sun,Sun glow only
+features.waterCaustics.title,Water caustics
 features.waterCaustics.note,"Projects shimmering sunlight patterns onto shallow riverbeds, ponds, and underwater terrain."
-features.foliageBacklight.title,"Foliage backlighting"
-features.foliageBacklight.note,"Lets sunlight shine softly through grass blades and tree foliage when looking toward the sun."
+features.foliageBacklight.title,Foliage backlighting
+features.foliageBacklight.note,Lets sunlight shine softly through grass blades and tree foliage when looking toward the sun.
+"features.playerLightShadows.title","Player light shadows"
+"features.playerLightShadows.note","Dynamic shadows from your torch, lantern, and Light spell. Medium (256) is soft and lightweight; High (512) is sharper."
+"features.playerLightShadows.medium","Medium (256)"
+"features.playerLightShadows.high","High (512)"
+"features.surfaceDetail.title","Surface micro-detail"
+"features.surfaceDetail.note","Procedural near-camera micro-bump, roughness/cavity, dry sun Fresnel, and snow crystal sparkle."
+"features.filmicGrading.title","AgX filmic grading"
+"features.filmicGrading.note","Uses AgX filmic tonemapping for natural fire/magic roll-off and subtle shadow/highlight split-toning."
+"features.dualKawaseBloom.title","Dual-Kawase bloom"
+"features.dualKawaseBloom.note","Multi-scale bloom pyramid with a tight core and wide soft halo around torches, windows, and spells."
+"features.sunContactShadows.title","Sun contact shadows"
+"features.sunContactShadows.note","Adds crisp short-range screen-space contact shadows under feet, stairs, trim, and props in sunlight."
+"features.fxaa.title","FXAA edge smoothing"
+"features.fxaa.note","Smooths jagged silhouettes and thin geometry edges on the Enhanced lane. Automatically bypassed in Retro Mode."
+"features.casSharpening.title","FidelityFX CAS sharpening"
+"features.casSharpening.note","Contrast-adaptive sharpening that restores fine texture crispness at native resolution and when using Render Scale below 100%. Automatically bypassed in Retro Mode."
 apotheosis.preach.topicLabel,"Preach Your Faith"
 apotheosis.preach.qPolite,"Good citizen of {region}, will you hear a quiet blessing of my rising divinity?"
 apotheosis.preach.qNormal,"Have you heard the word of my new covenant spreading across {region}?"
@@ -11464,45 +11530,55 @@ apotheosis.endgame.wpnUnbreakableLine,"Unbreakable · Weightless · Bound"
 living.nemesis.optYield,"[Yield] Buy out contract in full ({gold}g)"
 living.nemesis.yieldPaid,"{name} accepts your gold: ""Your debt is settled. Pray our paths do not cross again."""
 living.nemesis.yieldBroke,"{name} sneers at your empty purse: ""You cannot afford your own life! Die, cur!"""
-features.activeBlock.title,"Active block & parry"
+"features.combatFeel.title","Combat impact feel"
+"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
+"features.combatFeel.off","Off"
+"features.combatFeel.subtle","Subtle"
+"features.combatFeel.modern","Modern"
+"features.combatHitstop.title","Hitstop & micro slow-mo"
+"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
+"features.combatHitstop.off","Off"
+"features.combatHitstop.hitstop","Hitstop only"
+"features.combatHitstop.full","Full"
+features.activeBlock.title,Active block & parry
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,"Modern mouse combat"
+features.modernMouseCombat.title,Modern mouse combat
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,"Guard broken!"
-features.combatBloodLens.title,"Directional camera blood"
+combat.guardBroken,Guard broken!
+features.combatBloodLens.title,Directional camera blood
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,"Off"
-features.combatBloodLens.subtle,"Subtle"
-features.combatBloodLens.vermintide,"Vermintide"
-features.combatParryGlint.title,"Classic enemy attack indicator"
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Subtle
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Classic enemy attack indicator
 features.combatParryGlint.note,"Marks ordinary melee attack wind-ups aimed at you (off, warm-gold outline, or a small grey dot above the enemy). Enhanced AI special telegraphed attacks keep their own highlights."
-features.combatParryGlint.off,"Off"
-features.combatParryGlint.outline,"Outline"
-features.combatParryGlint.icon,"Overhead dot"
-menu.settings.combatPreset.name,"Combat feel preset"
+features.combatParryGlint.off,Off
+features.combatParryGlint.outline,Outline
+features.combatParryGlint.icon,Overhead dot
+menu.settings.combatPreset.name,Combat feel preset
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,"Takes effect at once."
-menu.settings.combatPreset.classic,"Classic DFU"
-menu.settings.combatPreset.subtle,"Subtle"
-menu.settings.combatPreset.vermintide,"Vermintide"
-features.combatFeel.title,"Impact recoil & camera shake"
+menu.settings.combatPreset.effect,Takes effect at once.
+menu.settings.combatPreset.classic,Classic DFU
+menu.settings.combatPreset.subtle,Subtle
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Impact recoil & camera shake
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,"Melee sparks & crit flash"
+features.combatSparks.title,Melee sparks & crit flash
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,"Combat hitmarker"
+features.combatHitmarker.title,Combat hitmarker
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,"Impact audio layers"
+features.combatAudio.title,Impact audio layers
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,"Directional damage arcs"
-features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
-features.combatBackstabWhoosh.title,"Rear attack audio warning"
-features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
-features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
-features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
-features.combatKillstreak.title,"Killstreak callouts"
-features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+features.combatDamageArcs.title,Directional damage arcs
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Rear attack audio warning
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Low-HP crimson edge pulse
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Killstreak callouts
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
 broker.coven.daedricReliquary,"Daedric Reliquary"
 broker.coven.daedricReliquarySub,"12 Embers + 3 Starfall Glass -> Unfound Daedric ES Relic"
 broker.coven.reliquaryPrice,"{e} Embers + {g} Glass"
@@ -11570,7 +11646,7 @@ esrelic.dragonbone-cuirass.lore,"Forged by Zurin Arctus from dragon bone, granti
 esrelic.saviors-hide.lore,"Woven from the hide of Hircine's quarry, turning aside magic and venom."
 esrelic.boots-of-blinding-speed.lore,"Grants blinding swiftness; only 100% Magic Resistance wards off the combat glare."
 esrelic.ring-of-phynaster.lore,"Elven hero-god ring shielding the bearer from magic, poison, and shock."
-esrelic.king-orgnums-coffer.power,"Use (24h): Generates 100–400 gold coins."
+esrelic.king-orgnums-coffer.power,"Use (24h): Generates 100-400 gold coins."
 esrelic.bittercup.power,"Use (Once): +20 highest stat, -20 lowest stat."
 esrelic.white-phial.power,"Use (24h): Choose Full Heal, Full Magicka, +25% Damage, or +25% Magic Resist."
 esrelic.everflow-ewer.power,"Use: Clears thirst & heat exposure, restores 20 Fatigue."
@@ -11707,7 +11783,7 @@ esrelic.stag-prince-bow.lore,"A verdant huntsman's bow that grows mightier with 
 esrelic.stag-prince-bow.power,"Beast Kills: +5 Strength/Endurance (overcap) and +5% bow damage per 10 beast kills (up to 60)."
 esrelic.staff-of-sheogorath.name,"Staff of Sheogorath"
 esrelic.staff-of-sheogorath.lore,"The symbol of the Madgod's rule, freezing foes in place with a thought."
-esrelic.staff-of-sheogorath.power,"Use: Medusa's Gaze (Paralyze). Held: +15 Willpower and +10 Personality (overcap)."
+esrelic.staff-of-sheogorath.power,"Use: Ranged Paralyze. Held: +15 Willpower and +10 Personality (overcap)."
 esrelic.hrormirs-icestaff.name,"Hrormir's Icestaff"
 esrelic.hrormirs-icestaff.lore,"A silver frost-staff carried across northern wastes, shining with cold light."
 esrelic.hrormirs-icestaff.power,"Use: Ice Storm & Light. Held: +25% Frost Resistance."
@@ -11782,3 +11858,48 @@ esrelic.buff.torcTonal.name,"Tonal Constancy"
 esrelic.buff.torcTonal.desc,"Fatigue < 50%: +3 MP/round; Magicka < 50%: +5 Fatigue/round."
 esrelic.buff.velothi.name,"Velothi Ur-Mage"
 esrelic.buff.velothi.desc,"+25% Spell Power, +15 Spell Pierce, -75% weapon blow damage."
+esrelic.buff.spellturn.name,"Spellturn Cloak"
+esrelic.buff.spellturn.desc,"+15% Spell Absorption (in addition to Spell Reflection)."
+esrelic.buff.sunburn.name,"Sunlight Burn"
+esrelic.buff.sunburn.desc,"Your shadow-forged relic burns you in direct sunlight."
+esrelic.sunburn.tick,"The sun scorches you through your cursed relic! (-{dmg} HP)"
+esrelic.ruinsEdge.proc0,"Ruin's Edge: Frost Blast (-25 HP)"
+esrelic.ruinsEdge.proc1,"Ruin's Edge: Magicka Siphon (+15 MP)"
+esrelic.ruinsEdge.proc2,"Ruin's Edge: Fatigue Surge (+15 Fatigue)"
+esrelic.ruinsEdge.proc3,"Ruin's Edge: Soul Leech (+12 HP)"
+esrelic.ruinsEdge.proc4,"Ruin's Edge: Arcane Rupture (-30 HP)"
+esrelic.stagPrince.tier,"Stag Prince Blessing: +{n} Str/End, +{pct}% bow damage ({k}/60)"
+esrelic.rourken.parry,"Rourken Steamguards: Steam Burst! (25 dmg, +20 Fatigue)"
+esrelic.rourken.vent,"Rourken Steamguards: Steam Vent (-12% dmg, +10 Fatigue)"
+esrelic.esoteric.proc,"Esoteric Barrier: -30% dmg (-10 Fatigue)"
+broker.coven.daedricReliquaryDone,"All {n}/{n} Daedric Relics found — trades yield a random duplicate"
+esrelic.codex.head,"Elder Scrolls Relics - {got} of {total} found"
+esrelic.codex.unfound,"Unfound"
+esrelic.codex.notFound,"Not yet found"
+esrelic.codex.foundDay,"{cat} · found on day {day}"
+esrelic.codex.daedricNote,"Elder Scrolls Relic · Daedric Reliquary"
+esrelic.codex.relicsSummary,"{got} of {total} Relics"
+esrelic.src.seaAndLand,"Sea holds, ruined castles & mini-dungeons"
+esrelic.src.coven,"Witches Covens & prisons (Lv 10+)"
+esrelic.src.crypt,"Crypts, Desecrated Temples & Vampire Haunts (Lv 10+)"
+esrelic.src.lab,"Mage Laboratories & Dwarven Mines (Lv 10+)"
+esrelic.src.stronghold,"Human Strongholds & Ruined Castles (Lv 10+)"
+esrelic.src.dragon,"Dragons Dens & Volcanic Caves (Lv 14+)"
+esrelic.src.orc,"Orc, Giant & Barbarian Strongholds (Lv 10+)"
+esrelic.src.wild,"Natural Caves & wilderness dungeons (Lv 10+)"
+esrelic.src.daedricCoven,"Coven Daedric Reliquary, Covens & Caves (Lv 10+)"
+esrelic.src.daedricCrypt,"Coven Daedric Reliquary, Crypts & Desecrated Temples (Lv 10+)"
+esrelic.src.daedricLab,"Coven Daedric Reliquary, Laboratories & Mines (Lv 10+)"
+esrelic.src.daedricDragon,"Coven Daedric Reliquary, Dragons Dens & Volcanic Caves (Lv 14+)"
+esrelic.src.daedricCastle,"Coven Daedric Reliquary, Castles & Strongholds (Lv 10+)"
+esrelic.buff.moonReiverPen.name,"Moon Reiver Burden"
+esrelic.buff.moonReiverPen.desc,"Wearing a plate cuirass with Moon Reiver imposes -10 Armor across all slots."
+esrelic.buff.paleOrder.name,"Pale Order"
+esrelic.buff.paleOrder.desc,"Weapon hits heal 15% of damage dealt; -20 Restoration."
+esrelic.buff.shadowrend.name,"Shadowrend"
+esrelic.buff.shadowrend.desc,"+25 magic strike damage and +15 Spell Pierce."
+esrelic.buff.chorrol.name,"Escutcheon of Chorrol"
+esrelic.buff.chorrol.desc,"-15% incoming damage, +10 Endurance, and +2 Armor."
+esrelic.dwarvenBow.proc,"Dwarven Black Bow: {effects}"
+esrelic.orgnum.progress,"Gold yielded: {cur} / {cap}"
+esrelic.phial.modeLine,"Current draught: {mode}"
