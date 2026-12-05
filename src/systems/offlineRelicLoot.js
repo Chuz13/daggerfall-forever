@@ -36,6 +36,7 @@ import { applyRarity, legendaryById, lootRarityOn, stampWonWeapons, corpseSource
 import { ENEMY_BASICS } from '../characters/enemy/enemyBasics.js';
 import { registerLootSupply, titledFoe } from './foeLootCap.js';
 import { createInfiniteArrow, INFINITE_ARROW_ID, isInfiniteArrow } from './infiniteArrow.js';
+import { rollEsRelicForContext, noteEsRelicFind, isEsRelic } from './esRelics/esRelicsStore.js';
 
 /** @type {(kind: string, id: string) => number | null} */
 let _foundDay = () => null;
@@ -56,7 +57,10 @@ export function setRelicCodexBridge({ foundDay, noteFind } = {}) {
  * @param {any} item
  * @param {any} [opts]
  */
-export const noteRelicFind = (item, opts) => _noteFind(item, opts);
+export const noteRelicFind = (item, opts) => {
+  if (isEsRelic(item)) noteEsRelicFind(item, opts);
+  return _noteFind(item, opts);
+};
 
 // Ensure rare offline currencies / ammo are never pruned by capFoeLoot's 3-item plain-foe limit.
 registerLootSupply(
@@ -456,6 +460,9 @@ export function rollOfflinePreApotheosisSpoils(ctx = { source: 'foe' }, rolls = 
       out.push(createInfiniteArrow({ identified: false, rolls }));
     }
   }
+
+  // ── 6. Lv 10+: Elder Scrolls Relics (Wave 1) ────────────────────────
+  out.push(...rollEsRelicForContext({ source, level, dungeonType, titled, boss: isBoss, eliteDungeon: ctx.eliteDungeon }, rolls));
 
   return out;
 }

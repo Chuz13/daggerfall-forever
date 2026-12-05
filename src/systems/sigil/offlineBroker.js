@@ -32,6 +32,18 @@ import { isRealmLocked } from '../item/itemBound.js';
 import { isEquipped } from '../equip.js';
 import { foundDay, noteFind } from '../loot/lootCodex.js';
 import { t } from '../textManager.js';
+import {
+  DAEDRIC_RELIQUARY_IDS,
+  DAEDRIC_RELIQUARY_EMBERS,
+  DAEDRIC_RELIQUARY_STARGLASS,
+  esRelicFoundIds,
+  esRelicDisplayName,
+  mintEsRelic,
+  noteEsRelicFind,
+  registerDaedricReliquaryExchanger,
+} from '../esRelics/esRelicsStore.js';
+
+export { DAEDRIC_RELIQUARY_EMBERS, DAEDRIC_RELIQUARY_STARGLASS };
 
 export const OFFLINE_PANOPLY_SAVE_VENDOR = 'OfflinePanoplyBroker';
 
@@ -284,6 +296,46 @@ export function exchangeEmberForPellets({ items, canCarry = () => true }) {
     }),
   };
 }
+
+/**
+ * Exchange 12 Deadlands Embers + 3 Starfall Glass for 1 unfound Daedric Wave-1 ES Relic.
+ * @param {{ items: any[], canCarry?: (item: any, rest: any[]) => boolean, rolls?: () => number }} ctx
+ */
+export function exchangeDaedricReliquary({ items, canCarry = () => true, rolls = Math.random }) {
+  if (!Array.isArray(items)) return { ok: false, reason: 'missing' };
+  const emberPlan = restAfterStackSpend(
+    items,
+    (it) => isLocked(it) === false && spendableStonesIn([it]).length > 0,
+    DAEDRIC_RELIQUARY_EMBERS,
+  );
+  if (!emberPlan) return { ok: false, reason: 'stones' };
+  const glassPlan = restAfterStackSpend(
+    emberPlan.rest,
+    (it) => isStarglass(it) && !isLocked(it),
+    DAEDRIC_RELIQUARY_STARGLASS,
+  );
+  if (!glassPlan) return { ok: false, reason: 'starglass' };
+
+  const found = new Set(esRelicFoundIds());
+  const unfound = DAEDRIC_RELIQUARY_IDS.filter((id) => !found.has(id));
+  const pool = unfound.length ? unfound : DAEDRIC_RELIQUARY_IDS;
+  const chosenId = pool[Math.min(pool.length - 1, Math.floor(rolls() * pool.length))];
+  const item = mintEsRelic(chosenId, { identified: true });
+  if (!item) return { ok: false, reason: 'piece' };
+  if (!canCarry(item, glassPlan.rest)) return { ok: false, reason: 'heavy' };
+
+  if (!spendStones(items, DAEDRIC_RELIQUARY_EMBERS)) return { ok: false, reason: 'stones' };
+  const liveGlass = restAfterStackSpend(items, (it) => isStarglass(it) && !isLocked(it), DAEDRIC_RELIQUARY_STARGLASS);
+  if (liveGlass) applyStackTake(items, liveGlass.take);
+  addItem(items, item);
+  noteEsRelicFind(item);
+  return {
+    ok: true,
+    item,
+    text: t('broker.coven.gotReliquary', 'The coven unseals a Daedric reliquary: {name}.', { name: esRelicDisplayName(item) }),
+  };
+}
+registerDaedricReliquaryExchanger(exchangeDaedricReliquary);
 
 export function _resetOfflineBrokerForTests() {
   _offlinePanoply = NO_PANOPLY_RECORD();

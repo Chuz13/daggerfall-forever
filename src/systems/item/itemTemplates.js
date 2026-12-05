@@ -419,9 +419,18 @@ export function registerTemplateLore(templateIndex, text) {
 /** The words an item's template says of itself, or null. */
 export const templateLore = (item) => _templateLore.get(item?.templateIndex) ?? null;
 
+let _esRelicImage = null;
+export function registerEsRelicImage(fn) {
+  _esRelicImage = typeof fn === 'function' ? fn : null;
+}
+
 export function inventoryItemImage(item, identity = undefined) {
   const t = templateByIndex(item.templateIndex);
   if (!t) return null;
+  if (typeof item?.esArtifact === 'string' && _esRelicImage) {
+    const relicImg = _esRelicImage(item);
+    if (relicImg) return relicImg;
+  }
   // THUNDERLOCK-ART: a weapon of the port's own draws its own picture in a list, never its doll layer
   {
     const own = ownItemImage(item);

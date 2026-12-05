@@ -5,4 +5,4 @@
 > Format: `- [Area] Short idea — why it matters (where noticed)`
 
 ## Open Ideas
-- _(Empty — new ideas noticed during work will be logged here.)_
+- *(none)*

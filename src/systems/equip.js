@@ -349,7 +349,7 @@ export function rebuildEquipState(entity) {
   // enchantment hook is NOT fired here - its restore, the held bundles
   // and the constant fold both, is restartHeldEnchantments' (ENCHANT-LOAD),
   // which the restore runs once the effects are the save's own.
-  for (const fn of _equipListeners) fn(entity);
+  for (const fn of _equipListeners) fn(entity, { restore: true });
   return slots;
 }
 

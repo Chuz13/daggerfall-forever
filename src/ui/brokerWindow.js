@@ -280,7 +280,7 @@ const armoryKept = () =>
  *   wearInsignia?: ((row: any) => Promise<{ ok: boolean, text?: string|null }>) | null, insigniaBusy?: (() => boolean) | null, preview?: ((canvas: HTMLCanvasElement, aura: string|null, kit?: string|null) => Promise<{ stop: () => void }|null>) | null,
  *   panoply?: { offline?: boolean, sub?: string | null, rows: () => Array<{ id: string, name: string, kind?: string, bought: boolean, spent: boolean }>,
  *     buy: (id: string) => Promise<{ ok: boolean, text?: string|null }>, load?: (() => Promise<void>) | null, busy?: (() => boolean) | null } | null,
- *   covenExchange?: { starglassCount?: () => number, aetherics?: () => any[], glassToEmbers?: () => any, glassToWitch?: () => any, emberToPellets?: () => any, tradeAetheric?: (item: any) => any } | null,
+ *   covenExchange?: { starglassCount?: () => number, aetherics?: () => any[], glassToEmbers?: () => any, glassToWitch?: () => any, daedricReliquary?: () => any, emberToPellets?: () => any, tradeAetheric?: (item: any) => any } | null,
  * }} deps
  *   WB9g: `insignia` the Broker's insignia as the account holds them (net/insignia.js - the host's rows, the service's word),
  *   `insigniaLoad` asked once as the window opens (the account's wardrobe), `buyInsignia` and `wearInsignia` the account's
@@ -688,6 +688,19 @@ export function mountBrokerWindow(host, deps) {
           haveCount: embersHave,
           btnText: t('broker.coven.buyBtn', 'Buy'),
           act: () => cx.emberToPellets(),
+        });
+      }
+      if (cx.daedricReliquary) {
+        const haveMats = embersHave >= 12 && glassHave >= 3 ? 1 : 0;
+        addExchangeRow({
+          code: 'DR',
+          titleText: t('broker.coven.daedricReliquary', 'Daedric Reliquary'),
+          subText: t('broker.coven.daedricReliquarySub', '12 Embers + 3 Starfall Glass → Unfound Daedric ES Relic'),
+          priceText: t('broker.coven.reliquaryPrice', '{e} Embers + {g} Glass', { e: 12, g: 3 }),
+          needCount: 1,
+          haveCount: haveMats,
+          btnText: t('broker.coven.tradeBtn', 'Trade'),
+          act: () => cx.daedricReliquary(),
         });
       }
       const tradeables = cx.aetherics?.() ?? [];

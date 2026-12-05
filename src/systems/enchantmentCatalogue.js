@@ -234,6 +234,7 @@ export function enchantmentCost(type, param) {
   if (!row) return null;
   const p = param === undefined ? defaultParam(type) : param;
   if (p === -54 && (type === 'CastWhenHeld' || type === 'CastWhenUsed')) return 200;
+  if (p === -47 && type === 'CastWhenUsed') return 400;
   if (row.costs) {
     const cost = row.costs[p];
     return Number.isInteger(p) && p >= 0 && cost !== undefined ? cost : null;
@@ -349,6 +350,9 @@ export const enchantmentTypes = () => Object.keys(ENCHANTMENT_COSTS);
 export function enchantmentParamName(type, param) {
   if (param === -54 && (type === 'CastWhenHeld' || type === 'CastWhenUsed')) {
     return getLocalizedSpellName(-54, 'Mortal Disguise');
+  }
+  if (param === -47 && type === 'CastWhenUsed') {
+    return getLocalizedSpellName(-47, 'Animate Dead');
   }
   const at = enchantmentParamValues(type).indexOf(param);
   return at >= 0 ? (enchantmentParams(type)[at] ?? '') : '';

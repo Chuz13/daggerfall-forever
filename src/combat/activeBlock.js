@@ -21,6 +21,12 @@ import { isLocalPlayerTarget } from '../characters/enemy/enemyTargets.js';
 registerModernMouseReader(() => getPref('modernMouseCombat') === true);
 
 export const activeBlockOn = () => getPref('activeBlock') !== false;
+
+const _parryListeners = new Map();
+export function registerBlockParryListener(name, fn) {
+  if (typeof fn === 'function') _parryListeners.set(name, fn);
+  else _parryListeners.delete(name);
+}
 export function combatParryGlintMode() {
   const v = getPref('combatParryGlint');
   if (v === 'icon') return 'icon';
@@ -514,6 +520,14 @@ export function resolveIncomingBlock({
     triggerHitstop(0.055);
     triggerSlowMo({ durationS: 0.18, scale: 0.45 });
     kickFx({ pitch: -1.1, roll: 0.85 }, { y: 0.014 }, 1);
+
+    for (const fn of _parryListeners.values()) {
+      try {
+        fn({ playerEntity, foeEntity, foeAi, damage, hitPos: fxAt });
+      } catch {
+        /* a parry listener must not break combat */
+      }
+    }
 
     return { handled: true, damage: 0, outcome: 'parry', staggered: true, guardBroken: false };
   }

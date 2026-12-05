@@ -489,7 +489,7 @@ import { brokerStock, brokerDay, brokerBought, makeBrokerSale, spendableStonesIn
 import {
   offlinePanoplyRows, buyOfflinePanoply, starglassCount, spendableStarglassIn,
   tradeableAethericsIn, exchangeStarglassForEmbers, exchangeStarglassForWitchPiece,
-  exchangeAethericForEmbers, exchangeEmberForPellets,
+  exchangeAethericForEmbers, exchangeEmberForPellets, exchangeDaedricReliquary,
 } from '../systems/sigil/offlineBroker.js';
 import { rollOfflinePreApotheosisSpoils } from '../systems/offlineRelicLoot.js';
 import { drawGateBanner } from '../ui/gate/gateBanner.js';
@@ -979,7 +979,7 @@ import { setVendorPage } from '../ui/vendor/vendorPage.js';   // HOME-VENDOR: th
 import { setSigilOnline, setSigilRenown } from '../systems/sigil/sigil.js';   // SIGIL1: a weapon won online carries a sigil, woken by my Renown
 import { setSetsDueling, setsDueling, drinkWorn, setSetsWearer } from '../systems/sigil/sigilSets.js';   // SET2: the duel's word - sets sleep in one; SET4: the drink, whole; SET5: the wearer a tooltip reads
 import { martialHudChips } from '../systems/martialPowers.js';   // RPT1026-PROGRESS: a martial path's passive on the HUD
-import { lootHudChips } from '../systems/loot/lootPowers.js'; import { setSetPowersVoice, setHudChips, heldPlayerBlow, remarkPlayerBlow } from '../systems/sigil/sigilSetPowers.js'; import '../systems/loot/lootDrought.js'; import '../systems/loot/lootCodex.js'; import { createLootLines } from './lootLines.js'; import { createNpcMarks } from './npcMarksHost.js';   // NPC-MARKS: the marks over the street's people who do something; SET3: what the sets DO - every power registered at import; its voice is this host's; SET5: its chips; LOOT4: and lootPowers.js beside it, what a loot piece DOES (the Loot arc), every kind registered at import; LOOT8: lootDrought.js, the drought's finder and take listener, registered at import; LOOT10: lootCodex.js, the codex's take listener, round sweep and record; LOOT11: the lines of light over a find
+import { lootHudChips } from '../systems/loot/lootPowers.js'; import { setSetPowersVoice, setHudChips, heldPlayerBlow, remarkPlayerBlow } from '../systems/sigil/sigilSetPowers.js'; import '../systems/loot/lootDrought.js'; import '../systems/loot/lootCodex.js'; import { setEsRelicClock } from '../systems/esRelics/esRelics.js'; import { createLootLines } from './lootLines.js'; import { createNpcMarks } from './npcMarksHost.js';   // NPC-MARKS: the marks over the street's people who do something; SET3: what the sets DO - every power registered at import; its voice is this host's; SET5: its chips; LOOT4: and lootPowers.js beside it, what a loot piece DOES (the Loot arc), every kind registered at import; LOOT8: lootDrought.js, the drought's finder and take listener, registered at import; LOOT10: lootCodex.js, the codex's take listener, round sweep and record; LOOT11: the lines of light over a find
 import { computeEntityMods, registerEntityFold, EMPTY_MODS } from '../systems/entityMods.js';   // SET3: the sets' stat fold, recomputed the moment they wake or sleep; SEAT1d: the Festive buff's
 import { createSeatEdicts, FESTIVE_FOLD, festiveMods, lairDenOf } from '../systems/seatEdicts.js';   // SEAT1d: a held seat as this client lives it; BAY-LEFT-SEA: a lair's den
 import { createTownEconHost } from './townEconHost.js';   // TOWN-ECON TE1: every town's economy - its counters' factor, its card; TE2: the players' share
@@ -2289,6 +2289,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     }
     return false;
   });
+  setEsRelicClock(() => Math.floor(worldMinutes()));
   // SEAT1d (Seats-Arc 7.2, 7.6): a held seat as this client lives it - its shops' prices for its holder's members and on
   // Market Day, its arrival's news, a Festival's buff, a Curfew's watch and crimes, a Bounty's camps (systems/seatEdicts.js)
   const seatEdicts = createSeatEdicts({
@@ -26005,6 +26006,17 @@ export async function bootWorld(canvas, renderer, params, status) {
     glassToWitch: () => {
       playerEntity.items = playerEntity.items || [];
       const r = exchangeStarglassForWitchPiece({
+        items: playerEntity.items,
+        canCarry: (item, rest) => planTake(item, { bag: rest, entity: playerEntity, dryRun: true }).ok,
+      });
+      if (!r.ok) return r.reason === 'heavy' ? { ...r, text: cannotCarryText() } : r;
+      audio.playOneShot(SOUND.GoldPieces, 1);
+      surfacePlayer();
+      return r;
+    },
+    daedricReliquary: () => {
+      playerEntity.items = playerEntity.items || [];
+      const r = exchangeDaedricReliquary({
         items: playerEntity.items,
         canCarry: (item, rest) => planTake(item, { bag: rest, entity: playerEntity, dryRun: true }).ok,
       });

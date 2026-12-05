@@ -103,6 +103,7 @@ import '../naval/navalStores.js';
 import '../naval/tradeGoods.js';   // CAPT-TRADE: the exchange's goods
 import '../naval/treasureCharts.js';   // CAPT-CHARTS: the treasure chart
 import { DRAGON_MOUNT_TEMPLATE, isDragonMount, dragonMountWellFormed } from '../dragon/dragonMount.js';   // DRAGON5: the tamed dragon
+import { ES_RELIC_LAW_ROWS, ES_RELIC_TEMPLATE_IDS, validEsRelicItem } from '../esRelics/esRelicsData.js';
 
 /** The law's version - a finding names the law that found it, so a law loosened later can be asked again. TECH1 moved it
  *  to 2: a weapon's technique line (systems/loot/lootRarity.js AFFIX_KINDS.technique) is lawful from it on, so a finding a law
@@ -141,7 +142,7 @@ const TYPE_KEY = Object.freeze(Object.fromEntries(Object.entries(T).map(([k, v])
 const NECRO_GRIMOIRE_LAW_ROW = Object.freeze({ index: 585, name: 'Grimoire of the Worm', baseWeight: 2.0, hitPoints: 100, basePrice: 5000, rarity: 10 });
 const MORTAR_PESTLE_LAW_ROW = Object.freeze({ index: 586, name: 'Mortar and Pestle', baseWeight: 1.5, hitPoints: 100, basePrice: 120, rarity: 5 });
 /** The templates whose homes cannot load headless, by index - their rows, as the homes register them. */
-const LAW_ONLY = new Map(/** @type {any[]} */ ([...RRI_TEMPLATES, ...FORAGING_TEMPLATES, ...REST_ITEM_ROWS, ...DEEP_WATERS_FISH_TEMPLATES, WEIR_KEY_LAW_ROW, SOUL_CAKE_LAW_ROW, HEARTH_OFFERING_LAW_ROW, STARGLASS_LAW_ROW, LOCKPICK_LAW_ROW, NECRO_GRIMOIRE_LAW_ROW, MORTAR_PESTLE_LAW_ROW]).map((t) => [t.index, t]));
+const LAW_ONLY = new Map(/** @type {any[]} */ ([...RRI_TEMPLATES, ...FORAGING_TEMPLATES, ...REST_ITEM_ROWS, ...DEEP_WATERS_FISH_TEMPLATES, WEIR_KEY_LAW_ROW, SOUL_CAKE_LAW_ROW, HEARTH_OFFERING_LAW_ROW, STARGLASS_LAW_ROW, LOCKPICK_LAW_ROW, NECRO_GRIMOIRE_LAW_ROW, MORTAR_PESTLE_LAW_ROW, ...ES_RELIC_LAW_ROWS]).map((t) => [t.index, t]));
 /** A template the port knows: the live registry's row, or a law-only row. */
 export const lawTemplate = (/** @type {unknown} */ i) => (Number.isInteger(i) ? templateByIndex(i) ?? LAW_ONLY.get(/** @type {number} */ (i)) ?? null : null);
 
@@ -162,7 +163,7 @@ export const CUSTOM_TEMPLATE_GROUPS = Object.freeze({
   Gems: Object.freeze([570, 571, ...GEM_GRADE_TEMPLATES]),   // GEM2: the graded gems (systems/gems.js)
   Jewellery: Object.freeze([]),
   Furniture: Object.freeze([696, 697, 698, 699]),
-  MiscItems: Object.freeze([585, 586]),   // Grimoire of the Worm (585), Mortar and Pestle (586)
+  MiscItems: Object.freeze([585, 586, ...ES_RELIC_TEMPLATE_IDS]),   // Grimoire of the Worm (585), Mortar and Pestle (586), ES Relics (590..597)
   Transportation: Object.freeze([DRAGON_MOUNT_TEMPLATE]),   // DRAGON5: the tamed dragon (systems/dragon/dragonMount.js)
 });
 const CUSTOM_GROUP_OF = new Map(Object.entries(CUSTOM_TEMPLATE_GROUPS).flatMap(([g, list]) => list.map((i) => /** @type {[number, string]} */ ([i, g]))));
@@ -283,6 +284,7 @@ export function itemFindings(v, opts = {}) {
     const b = item.artifactIndexBitfield;
     if (item.artifact !== true || !isInt(b) || b < 1 || b > ARTIFACT_BITFIELD_MAX || (b & 1) !== 1) out.add('artifact');
   }
+  if (has(item, 'esArtifact') && !validEsRelicItem(item)) out.add('esArtifact');
   if (item.worldTextureArchive === SKELETON_KEY_TEXTURE.archive && item.worldTextureRecord === SKELETON_KEY_TEXTURE.record && item.artifact !== true) out.add('artifact');
   // ── the craft's marks ───────────────────────────────────────────────
   if (has(item, 'provenance') && !PROVENANCE_RE.test(item.provenance)) out.add('provenance');
@@ -577,7 +579,9 @@ function enchantmentFindings(/** @type {any} */ item) {
   // DFU'S OWN MAGIC (AUDIT INT: `magic: true` carried any ten rows; `artifact: true` any power) - proven by DFU's table
   if (item.artifact === true) out.push(...artifactFindings(item, found));
   else if (item.magic === true) out.push(...regularMagicFindings(found));
-  else if (!classicSlots(rows)) {
+  else if (has(item, 'esArtifact')) {
+    if (!validEsRelicItem(item)) out.push('enchantments');
+  } else if (!classicSlots(rows)) {
     // found rows: a rolled tier's flavour or record (tierFindings held it), a curse's drawback (validCurse), a crafted
     // jewel's roll - never anything else on an item no MAGIC.DEF made
     const tier = item.rarity;

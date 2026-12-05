@@ -53,7 +53,7 @@ const TIERED_GROUPS = new Set(['Weapons', 'Armor', 'Jewellery', 'MensClothing', 
 /** Whether a piece could ever announce, and so carries the mark: a card, an artifact, a piece of a tiered group. */
 export function markable(item) {
   if (!item || typeof item !== 'object') return false;
-  if (isIliacCard(item) || item.artifact === true) return true;
+  if (isIliacCard(item) || item.artifact === true || typeof item.esArtifact === 'string') return true;
   return TIERED_GROUPS.has(item.group) && !(item.group === 'Weapons' && isAmmunition(item));
 }
 

@@ -121,6 +121,7 @@ import { tickHudLayout, hudArranging } from '../hud/hudLayout.js';
 import { bindHudTips, showHudTip, hideHudTip, hudTipShowing } from '../hud/hudTip.js';   // HUD-TIP: the status tiles' hover cards, the pack's own card
 import { statusTip, madeRulesTile } from '../hud/statusTips.js';
 import { getModStatusChips, getModStatusChipsVersion } from '../../systems/mods/modPluginApi.js';
+import { esRelicHudChips } from '../../systems/esRelics/esRelics.js';
 import { mentorHudTile } from '../../systems/mentorText.js';   // MENTOR2: mentoring's tile, read off the entity
 import { madeLevelHere } from '../../systems/madeLevel.js';   // EVENT-RULES: the made level under the player - its rules' tile
 import { regenPausedMs } from '../../systems/courtRules.js';
@@ -1587,7 +1588,8 @@ function drawStatus(vitals, opts, live = null) {
   if (roadIntelChip) {
     all.unshift(...statusTiles({ roadIntel: roadIntelChip }));
   }
-  const modChips = getModStatusChips();
+  const relicChips = esRelicHudChips(vitals, Math.floor(ownMinutes()));
+  const modChips = [...relicChips, ...getModStatusChips()];
   if (modChips.length) {
     all.unshift(...statusTiles({ modChips }));
   }

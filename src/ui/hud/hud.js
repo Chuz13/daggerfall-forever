@@ -31,6 +31,7 @@ import { playerDamageFlash } from '../damageFlash.js';   // AUDIT 24 (wave 39): 
 import { drawCombatHitmarker, drawDirectionalDamage, drawLowHealthVignette } from '../../combat/combatFeel.js';
 import { drawBlockHud, drawParryIcons } from '../../combat/activeBlock.js';
 import { tickApotheosisScreenFlash, getApotheosisFlashState } from '../../systems/apotheosis/apotheosisLive.js';
+import { bootsBlindingState } from '../../systems/esRelics/esRelics.js';
 import { playerBloodScreen, SCREEN_SPATTER_MIN } from '../bloodScreen.js';   // BLOOD2e: blood on the lens rides the same call
 import { bloodScreenOn } from '../../combat/blood/bloodSwitch.js';   // BLOOD2e: its row
 import { bloodAtlas, prewarmBloodAtlas, BLOOD_ATLAS_ARCHIVE, BLOOD_ATLAS_RECORD } from '../../combat/blood/bloodArt.js';   // BLOOD2e: the lens wears the marks' own atlas
@@ -564,6 +565,12 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
   playerDamageFlash.draw(renderer, canvas);
   drawDirectionalDamage(renderer, canvas);
   drawLowHealthVignette(renderer, canvas, { vitals, cursorActive });
+  if (!cursorActive && !windowCoversHud && !hudHidden && renderer?.drawScreenQuad) {
+    const blind = bootsBlindingState(vitals);
+    if (blind.overlayAlpha > 0.005) {
+      renderer.drawScreenQuad(null, { x: 0, y: 0, w: canvas.width, h: canvas.height }, undefined, [0.02, 0.015, 0.03, blind.overlayAlpha]);
+    }
+  }
   tickApotheosisScreenFlash(dt);
   {
     const apoFlash = getApotheosisFlashState();

@@ -63,6 +63,8 @@ import { getMagicItemTemplates } from '../loot/loot.js';   // L10N3e: the MAGIC.
 import { makerMark, PROVENANCE_RE } from '../../net/recipeLaw.js';   // AUDIT 30 C7: a maker's mark as the law writes it
 import { isHandWraps } from '../../characters/handWrapsIds.js';   // HAND-WRAPS: its name says no metal
 import { isInfiniteArrow } from '../../characters/infiniteArrowIds.js';
+import { isEsRelic, esRelicRecordOf } from '../esRelics/esRelicsData.js';
+import { esRelicCardLines } from '../esRelics/esRelicsStore.js';
 /** RPT1026-CLIENT (private reports: Weir Keys that seemed to vanish, and one back again at the next sign-in): the Weir Keys are the
  *  account's balance (Elite-Gates.md section 5), shared by every character on it, and nothing the player saw said so. The
  *  card's second line - EG_TEXT's own lines ride the relay's bundle, so this one is the card's. */
@@ -607,6 +609,8 @@ export function shownItemName(item) {
   if (raw == null) return raw;
   const name = maskedItemName(String(raw));
   if (isInfiniteArrow(item) && name === 'Starflight') return t('item.starflight.name', 'Starflight');
+  const esRec = esRelicRecordOf(item);
+  if (esRec && name === esRec.name) return t(`esrelic.${esRec.id}.name`, esRec.name);
   const t_ = templateByIndex(item.templateIndex);
   if (t_ && name === t_.name) return getLocalizedItemName(t_.index, name);
   const artifact = !!item.artifact;
@@ -685,7 +689,7 @@ const namesItsMetal = (item, material) => String(templateText(templateByIndex(it
  *  own, as a record's is ("Steel Corvane's Spire-Blade" was the pack's). */
 function withholdsMaterialPrefix(item) {
   if (item?.qlNamed === true) return true;
-  return !itemIsIdentified(item) || !!item?.artifact || !!item?.legendary || !!item?.aetheric || !!item?.gilded;
+  return !itemIsIdentified(item) || !!item?.artifact || !!item?.legendary || !!item?.aetheric || !!item?.gilded || isEsRelic(item);
 }
 
 /** RF6: THE LONG NAME IN ITS TWO PARTS - the material prefix and the
@@ -728,7 +732,7 @@ const RARE_OR_BETTER = new Set(['rare', 'legendary', 'aetheric', 'gilded']);
 const rareOrBetter = (item) => RARE_OR_BETTER.has(item?.rarity) || !!item?.legendary || !!item?.aetheric || !!item?.gilded;
 /** MAT-SHOW: whether a bare name still says its metal on the sub-line - never an artifact (DFU's withhold), and never
  *  an unidentified piece below Rare. */
-const saysWithheldMaterial = (item) => !item?.artifact && (itemIsIdentified(item) || rareOrBetter(item));
+const saysWithheldMaterial = (item) => !item?.artifact && !isEsRelic(item) && (itemIsIdentified(item) || rareOrBetter(item));
 /** MAT-FILTER: whether the pack says this piece's metal anywhere - in front of its name, inside a maker's mark or a
  *  house's name, or on the sub-line - so a filter by metal never finds a piece by a metal its card withholds. */
 export const itemSaysMaterial = (item) => !!gearMaterialText(item) && (!withholdsMaterialPrefix(item) || saysWithheldMaterial(item));
@@ -890,6 +894,9 @@ export function survivalInfoTokens(item) {
   else if (isSoulCake(item)) for (const text of SOUL_CAKE_TEXT.cake()) out.push({ text, center: true });   // WITCH1
   else if (isHearthOffering(item)) for (const text of SOUL_CAKE_TEXT.offering()) out.push({ text, center: true });   // WITCH1
   else if (isStarglass(item)) for (const text of STARGLASS_TEXT.glass()) out.push({ text, center: true });   // AUDIT STAR I2
+  else if (isEsRelic(item)) {
+    if (itemIsIdentified(item)) for (const text of esRelicCardLines(item)) out.push({ text, center: true });
+  }
   else if (isLockpick(item)) for (const text of LOCKPICK_TEXT.card()) out.push({ text, center: true });   // LOCKPICK
   else if (isWalletItem(item)) for (const text of WALLET_CARD_LINES) out.push({ text, center: true });   // WALLET1
   else if (isIliacCard(item)) for (const text of iliacCardLines(item)) out.push({ text, center: true });   // CARDS8
@@ -908,7 +915,7 @@ export function itemInfoRows(item, rows, macros = {}) {
   // BUILT tokens rather than a record id, so both bypass `rows(id)`.
   if (isPotionRecipe(item)) record = potionRecipeTokens();
   if (isSurvivalItem(item) || isRestItem(item)) record = survivalInfoTokens(item);
-  if (isPortalStone(item) || isPortalBook(item) || isWalletItem(item) || isIliacCard(item) || isCardBinder(item) || isCardPack(item) || isWeirKey(item) || isSoulCake(item) || isHearthOffering(item) || isStarglass(item) || isLockpick(item)) record = survivalInfoTokens(item);   // AUDIT EG V (c, L8-6): and the Weir Key's   // AUDIT CARDS-6 A5: and the sealed pack's (CARD_PACK_LINES had no gate to show them); CARDS8: and a card's and the binder's   // PORTAL1: the stone's card, built the same way; WALLET1: and the wallet's   // SURV5: built tokens, like the recipe's - the custom rows have no TEXT.RSC record
+  if (isPortalStone(item) || isPortalBook(item) || isWalletItem(item) || isIliacCard(item) || isCardBinder(item) || isCardPack(item) || isWeirKey(item) || isSoulCake(item) || isHearthOffering(item) || isStarglass(item) || isLockpick(item) || (isEsRelic(item) && item?.group === 'MiscItems')) record = survivalInfoTokens(item);   // AUDIT EG V (c, L8-6): and the Weir Key's   // AUDIT CARDS-6 A5: and the sealed pack's (CARD_PACK_LINES had no gate to show them); CARDS8: and a card's and the binder's   // PORTAL1: the stone's card, built the same way; WALLET1: and the wallet's   // SURV5: built tokens, like the recipe's - the custom rows have no TEXT.RSC record
   if (!painting && item?.group === 'Paintings' && _paintFile) {
     // ROAD-A7: every one of the painting reads is GetRandomTokens with
     // dfRand TRUE (InitPaintingInfo :65 and the four macro readers
@@ -928,6 +935,9 @@ export function itemInfoRows(item, rows, macros = {}) {
     const trait = weaponMaterialTraitText(item);
     if (trait) out.push({ text: `Special: ${trait}`, center: true });
     for (const ln of sovereignWeaponCardLines(item)) out.push({ text: ln, center: true });
+  }
+  if (isEsRelic(item) && item?.group !== 'MiscItems' && itemIsIdentified(item)) {
+    for (const ln of esRelicCardLines(item)) out.push({ text: ln, center: true });
   }
   return out;
 }

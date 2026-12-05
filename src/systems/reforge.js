@@ -103,7 +103,7 @@ export function salvageRefusal(item) {
   if (!item) return 'not';
   if (item.rarity === 'aetheric') return 'aetheric';
   if (item.rarity === 'gilded') return 'gilded'; // GILDED1: a static roll is never broken down
-  if (item.artifact || item.rarity === 'artifact') return 'artifact';
+  if (item.artifact || item.esArtifact || item.rarity === 'artifact') return 'artifact';
   if (item.questItem) return 'quest';
   if (socketGems(item).length) return 'gems'; // AUDIT GEM: a set gem is never broken with its piece - extracted or unset first (a Magic weapon holds one since GEM1, and the bulk salvage swept it)
   if (!salvageShards(item))
@@ -285,7 +285,7 @@ const payFor = (player, p) => {
 /** The tier an Imbue raises a piece to, or null: a plain piece the ladder could grade becomes Magic, a found Magic one
  *  Rare. Never a made piece (its record is its maker's), DFU's own magic, a quest's item or an artifact. */
 export function imbueTarget(item) {
-  if (!item || typeof item.provenance === 'string' || item.questItem || item.artifact || isSummoned(item)) return null; // AUDIT UPDATE II A5: nor a conjured piece - it vanishes at its hour, the price with it
+  if (!item || typeof item.provenance === 'string' || item.questItem || item.artifact || item.esArtifact || isSummoned(item)) return null; // AUDIT UPDATE II A5: nor a conjured piece - it vanishes at its hour, the price with it
   if (item.rarity == null) return rarityEligible({ ...item, equipSlot: null }) ? 'magic' : null; // worn is the refusal's word, not the target's
   if (item.magic) return null;
   if (makerRows(item)) return null; // AUDIT UPDATE L3: the Item Maker's rows on a found Magic piece - the Rare's flavour would write over them
