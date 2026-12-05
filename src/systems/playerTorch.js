@@ -135,7 +135,7 @@ export function tickPlayerTorch(
   st.tickTimeBuffer += dtSeconds;
   if (st.tickTimeBuffer > TORCH_TICK_SECONDS) {
     st.tickTimeBuffer = 0;
-    if ((source.currentCondition ?? 0) > 0) source.currentCondition--;
+    if (source.esArtifact !== 'everflame-torch' && (source.currentCondition ?? 0) > 0) source.currentCondition--;
     // DFU re-tests `CompareItems(playerEntity.LightSource, lightSource)`
     // before killing it - the source could have been swapped mid-tick.
     // Here the reference IS the identity, so `entity.lightSource ===

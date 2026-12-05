@@ -32,7 +32,8 @@ export const isLightSource = (it) =>
     (it.templateIndex === TEMPLATES.Torch ||
       it.templateIndex === TEMPLATES.Lantern ||
       it.templateIndex === TEMPLATES.Candle)) ||
-  (it?.group === 'ReligiousItems' && it.templateIndex === TEMPLATES.Holy_candle);
+  (it?.group === 'ReligiousItems' && it.templateIndex === TEMPLATES.Holy_candle) ||
+  it?.esArtifact === 'everflame-torch';
 
 /** IsPotion (:352-355). A potion IS a glass bottle - classic decides
  *  by whether the record has a PotionMix sublist, and DFU's comment

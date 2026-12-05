@@ -2389,11 +2389,12 @@ function handleEsRelicCommand(args = []) {
   playerEntity.items = playerEntity.items || [];
   if (sub === 'give') {
     const target = String(args[1] || '').toLowerCase();
-    if (!target) return 'Usage: esrelic give <id|all|wave1|wave2|utility|gear>';
+    if (!target) return 'Usage: esrelic give <id|all|wave1|wave2|wave3|utility|gear>';
     let list = [];
     if (target === 'all') list = ES_RELIC_RECORDS;
     else if (target === 'wave1') list = ES_RELIC_RECORDS.filter((r) => (r.wave ?? 1) === 1);
     else if (target === 'wave2') list = ES_RELIC_RECORDS.filter((r) => r.wave === 2);
+    else if (target === 'wave3') list = ES_RELIC_RECORDS.filter((r) => r.wave === 3);
     else if (target === 'utility') list = ES_RELIC_RECORDS.filter((r) => r.category === 'utility');
     else if (target === 'gear') list = ES_RELIC_RECORDS.filter((r) => r.category !== 'utility');
     else {
@@ -2419,11 +2420,12 @@ function handleEsRelicCommand(args = []) {
     const cds = Object.entries(snap.status.cooldowns).filter(([, m]) => m > 0).map(([k, m]) => `${k}:${m}m`).join(', ') || 'none';
     return [
       `ES Relics Live Stats | Worn: [${snap.wornIds.join(', ') || 'none'}] | Pack: [${snap.packIds.join(', ') || 'none'}]`,
-      `Speed: live=${snap.speed.live} (base=${snap.speed.base}, fold=${snap.speed.foldMod >= 0 ? '+' : ''}${snap.speed.foldMod}, maxMod=+${snap.speed.statMaxMod})`,
-      `Mercantile: display=${snap.mercantile.display} (base=${snap.mercantile.base}, fold=${snap.mercantile.foldMod >= 0 ? '+' : ''}${snap.mercantile.foldMod}) | Mysticism: display=${snap.mysticism.display} (base=${snap.mysticism.base}, fold=${snap.mysticism.foldMod >= 0 ? '+' : ''}${snap.mysticism.foldMod})`,
+      `Speed: live=${snap.speed.live} (base=${snap.speed.base}, fold=${snap.speed.foldMod >= 0 ? '+' : ''}${snap.speed.foldMod}, maxMod=+${snap.speed.statMaxMod}) | Fatigue=${snap.fatigue.cur}/${snap.fatigue.max} | Magicka=${snap.absorption.magicka}/${snap.absorption.maxMagicka}`,
+      `Mercantile: display=${snap.mercantile.display} (base=${snap.mercantile.base}, fold=${snap.mercantile.foldMod >= 0 ? '+' : ''}${snap.mercantile.foldMod}) | Mysticism: display=${snap.mysticism.display} (base=${snap.mysticism.base}, fold=${snap.mysticism.foldMod >= 0 ? '+' : ''}${snap.mysticism.foldMod}) | Short=${snap.skills.shortBlade} Long=${snap.skills.longBlade} Blunt=${snap.skills.blunt}`,
       `Resistances: Effective MR=${snap.resist.magicEffective}% (fold=+${snap.resist.magicFold}%) | Fire=+${snap.resist.fire}% | Frost=+${snap.resist.frost}% | Poison=+${snap.resist.poison}% | Shock=+${snap.resist.shock}%`,
       `Absorption (Flask): passive=${snap.absorption.esRelicPassivePct}% + active=${snap.absorption.esRelicActivePct}% | SpellEffect=${snap.absorption.spellEffectPct}% | Free MP room=${snap.absorption.freeMagickaRoom} (${snap.absorption.magicka}/${snap.absorption.maxMagicka})`,
       `Boots of Blinding Speed: worn=${snap.boots.worn} | blind=${Math.round(snap.boots.blindFraction * 100)}% (overlayAlpha=${snap.boots.overlayAlpha}) | blowPenalty=-${snap.boots.dmgPenaltyPct}%`,
+      `Wave 3: activeBlock=${snap.activeBlockOn} | Dawnfang=${snap.dawnfang.period}(${snap.dawnfang.count}/12) | StagKills=${snap.stagBeastKills}/60 | Gambolpuddy=${snap.gambolpuddy?.plusStat ? `+25 ${snap.gambolpuddy.plusStat}/-15 ${snap.gambolpuddy.minusStat}` : 'none'}`,
       `Buffs: ${buffs} | CDs: ${cds}`,
     ].join('\n');
   }
@@ -2456,7 +2458,7 @@ function handleEsRelicCommand(args = []) {
     const summary = Object.entries(counts).map(([k, n]) => `${k}x${n}`).join(', ') || 'none';
     return `Simulated ${count} rolls (${zoneKey}, Lv ${level}): ${summary}`;
   }
-  return 'Usage: esrelic <list|status|stats|give <id|all|wave1|wave2|utility|gear>|resetcd|broker [mats]|roll [zone|sea] [lv] [n]|audit>';
+  return 'Usage: esrelic <list|status|stats|give <id|all|wave1|wave2|wave3|utility|gear>|resetcd|broker [mats]|roll [zone|sea] [lv] [n]|audit>';
 }
 registerCommand(
   'esrelic',

@@ -101,6 +101,9 @@ const FRESH_STATE = () => ({
   buffs: {},
   bittercupBonus: null,
   statOverflows: {},
+  dawnfangKills: { dayIndex: 0, period: 'day', count: 0 },
+  stagBeastKills: 0,
+  gambolpuddy: { nextRollMin: 0, plusStat: null, minusStat: null },
 });
 
 let _state = FRESH_STATE();
@@ -145,6 +148,30 @@ function sanitizeState(raw) {
       }
     }
   }
+  if (raw.dawnfangKills && typeof raw.dawnfangKills === 'object') {
+    const dk = raw.dawnfangKills;
+    out.dawnfangKills = {
+      dayIndex: Number.isFinite(dk.dayIndex) && dk.dayIndex >= 0 ? Math.trunc(dk.dayIndex) : 0,
+      period: dk.period === 'night' ? 'night' : 'day',
+      count: Number.isFinite(dk.count) && dk.count >= 0 ? Math.min(500, Math.trunc(dk.count)) : 0,
+    };
+  }
+  if (Number.isFinite(raw.stagBeastKills) && raw.stagBeastKills >= 0) {
+    out.stagBeastKills = Math.min(60, Math.trunc(raw.stagBeastKills));
+  }
+  if (raw.gambolpuddy && typeof raw.gambolpuddy === 'object') {
+    const gp = raw.gambolpuddy;
+    const plusStat = typeof gp.plusStat === 'string' && BITTERCUP_STAT_KEYS.has(gp.plusStat) ? gp.plusStat : null;
+    const minusStat =
+      typeof gp.minusStat === 'string' && BITTERCUP_STAT_KEYS.has(gp.minusStat) && gp.minusStat !== plusStat
+        ? gp.minusStat
+        : null;
+    out.gambolpuddy = {
+      nextRollMin: Number.isFinite(gp.nextRollMin) && gp.nextRollMin >= 0 ? Math.trunc(gp.nextRollMin) : 0,
+      plusStat: plusStat && minusStat ? plusStat : null,
+      minusStat: plusStat && minusStat ? minusStat : null,
+    };
+  }
   return out;
 }
 
@@ -158,6 +185,9 @@ registerModSaveData('EsRelicsWave1', {
     buffs: { ..._state.buffs },
     bittercupBonus: _state.bittercupBonus ? { ..._state.bittercupBonus } : null,
     statOverflows: { ..._state.statOverflows },
+    dawnfangKills: { ..._state.dawnfangKills },
+    stagBeastKills: _state.stagBeastKills,
+    gambolpuddy: { ..._state.gambolpuddy },
   }),
   restoreSaveData: (raw) => {
     _state = sanitizeState(raw);
@@ -230,6 +260,8 @@ export function mintEsRelic(id, { identified = true } = {}) {
     item.maxCondition = rec.maxCondition;
     item.currentCondition = rec.maxCondition;
   }
+  if (Number.isFinite(rec.weightInKg)) item.weightInKg = rec.weightInKg;
+  if (rec.dye != null) item.dye = rec.dye;
   if (rec.glowSet) item.glowSet = rec.glowSet;
   return item;
 }
@@ -268,34 +300,50 @@ const HIGH_TIER_IDS = new Set([
   'fists-of-randagulf',
   'escutcheon-of-chorrol',
   'barilzars-mazed-band',
+  'moon-reiver',
+  'dawnfang-duskfang',
+  'spear-of-bitter-mercy',
+  'stendarrs-hammer',
+  'shadowrend',
+  'dwarven-black-bow',
+  'ruins-edge',
+  'staff-of-sheogorath',
+  'staff-of-worms',
+  'darksun-shield',
+  'shield-of-ysgramor',
+  'mantle-of-woe',
+  'rourken-steamguards',
+  'esoteric-greaves',
+  'ring-of-pale-order',
+  'velothi-ur-mage-amulet',
 ]);
 
 function poolForContext({ source = 'foe', dungeonType = -1 } = {}) {
-  if (source === 'sea') return ['king-orgnums-coffer', 'flask-of-lillandril', 'everflow-ewer', 'soul-sword'];
+  if (source === 'sea') return ['king-orgnums-coffer', 'flask-of-lillandril', 'everflow-ewer', 'soul-sword', 'hrormirs-icestaff'];
   switch (dungeonType) {
     case DUNGEON_TYPES.DragonsDen:
     case DUNGEON_TYPES.VolcanicCaves:
-      return ['dragonbone-cuirass', 'goldbrand', 'ice-blade-of-the-monarch', 'scourge', 'daedric-crescent', 'skull-crusher'];
+      return ['dragonbone-cuirass', 'goldbrand', 'ice-blade-of-the-monarch', 'scourge', 'daedric-crescent', 'skull-crusher', 'moon-reiver', 'darksun-shield'];
     case DUNGEON_TYPES.DesecratedTemple:
     case DUNGEON_TYPES.Crypt:
     case DUNGEON_TYPES.VampireHaunt:
-      return ['dawnbreaker', 'umbra', 'lamp-of-satakalaam', 'coffer-of-restoration', 'shield-of-the-crusader', 'boots-of-the-apostle', 'denstagmers-ring'];
+      return ['dawnbreaker', 'umbra', 'lamp-of-satakalaam', 'coffer-of-restoration', 'shield-of-the-crusader', 'boots-of-the-apostle', 'denstagmers-ring', 'everflame-torch', 'cleaver-of-st-felms', 'staff-of-worms', 'shield-of-ysgramor', 'bloodworm-helm', 'vampiric-ring', 'ring-of-pale-order', 'velothi-ur-mage-amulet'];
     case DUNGEON_TYPES.Laboratory:
     case DUNGEON_TYPES.Mine:
-      return ['white-phial', 'staff-of-hasedoki', 'flask-of-lillandril', 'zenithars-blessed-awl', 'folium-discognitum', 'mysterium-xarxes', 'magebane', 'mentors-ring', 'barilzars-mazed-band', 'skull-crusher'];
+      return ['white-phial', 'staff-of-hasedoki', 'flask-of-lillandril', 'zenithars-blessed-awl', 'folium-discognitum', 'mysterium-xarxes', 'magebane', 'mentors-ring', 'barilzars-mazed-band', 'skull-crusher', 'dwarven-black-bow', 'rourken-steamguards', 'esoteric-greaves', 'torc-of-tonal-constancy'];
     case DUNGEON_TYPES.HumanStronghold:
     case DUNGEON_TYPES.RuinedCastle:
-      return ['dragonsword-of-lainlyn', 'eleidons-ward', 'ice-blade-of-the-monarch', 'escutcheon-of-chorrol', 'fists-of-randagulf', 'soul-sword'];
+      return ['dragonsword-of-lainlyn', 'eleidons-ward', 'ice-blade-of-the-monarch', 'escutcheon-of-chorrol', 'fists-of-randagulf', 'soul-sword', 'dawnfang-duskfang', 'dagger-of-symmachus', 'stendarrs-hammer'];
     case DUNGEON_TYPES.Coven:
     case DUNGEON_TYPES.NaturalCave:
     case DUNGEON_TYPES.Prison:
-      return ['saviors-hide', 'bow-of-shadows', 'ring-of-phynaster', 'bittercup', 'boots-of-blinding-speed', 'totem-of-claw-and-fang', 'eye-of-baan-dar', 'fang-of-haynekhtnamet', 'blade-of-woe'];
+      return ['saviors-hide', 'bow-of-shadows', 'ring-of-phynaster', 'bittercup', 'boots-of-blinding-speed', 'totem-of-claw-and-fang', 'eye-of-baan-dar', 'fang-of-haynekhtnamet', 'blade-of-woe', 'spear-of-bitter-mercy', 'shadowrend', 'ruins-edge', 'stag-prince-bow', 'staff-of-sheogorath', 'mantle-of-woe', 'gambolpuddy', 'spellturn-cloak', 'amulet-of-shadows'];
     case DUNGEON_TYPES.OrcStronghold:
     case DUNGEON_TYPES.GiantStronghold:
     case DUNGEON_TYPES.BarbarianStronghold:
-      return ['helm-of-oreyn-bearclaw', 'armlet-of-torug', 'fists-of-randagulf', 'scourge', 'skull-crusher'];
+      return ['helm-of-oreyn-bearclaw', 'armlet-of-torug', 'fists-of-randagulf', 'scourge', 'skull-crusher', 'stendarrs-hammer', 'hrormirs-icestaff', 'shield-of-ysgramor'];
     default:
-      return ['white-phial', 'zenithars-blessed-awl', 'boots-of-blinding-speed', 'ring-of-phynaster', 'saviors-hide', 'mentors-ring', 'denstagmers-ring', 'boots-of-the-apostle', 'armlet-of-torug', 'totem-of-claw-and-fang'];
+      return ['white-phial', 'zenithars-blessed-awl', 'boots-of-blinding-speed', 'ring-of-phynaster', 'saviors-hide', 'mentors-ring', 'denstagmers-ring', 'boots-of-the-apostle', 'armlet-of-torug', 'totem-of-claw-and-fang', 'everflame-torch', 'dagger-of-symmachus', 'stag-prince-bow', 'spellturn-cloak', 'torc-of-tonal-constancy'];
   }
 }
 

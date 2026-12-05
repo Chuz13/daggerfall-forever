@@ -15,10 +15,18 @@ import { inventoryItemImage } from '../../src/systems/item/itemTemplates.js';
 import { itemLongName, itemInfoRows, survivalInfoTokens } from '../../src/systems/item/itemInfo.js';
 import { modelIconUrl } from '../../src/ui/item/itemIconUrl.js';
 import { useItem } from '../../src/systems/useItem.js';
-import { equipItem } from '../../src/systems/equip.js';
+import { equipItem, unequipItem, rebuildEquipState } from '../../src/systems/equip.js';
 import { computeEntityMods, weaponDamageMods, weaponBlowMods } from '../../src/systems/entityMods.js';
 import { tryAbsorption } from '../../src/systems/absorption.js';
 import { calculateAttackDamage } from '../../src/combat/formulas.js';
+import { stepActiveBlock, resolveIncomingBlock, resetActiveBlock } from '../../src/combat/activeBlock.js';
+import { setPref } from '../../src/systems/uiPrefs.js';
+import { isLightSource } from '../../src/systems/item/itemKinds.js';
+import { tickPlayerTorch } from '../../src/systems/playerTorch.js';
+import { enchantmentParamName } from '../../src/systems/enchantmentCatalogue.js';
+import { calculateCastCost } from '../../src/systems/spellcost.js';
+import { spellPowerMult, spellPierce } from '../../src/systems/spell/spellPower.js';
+import { runMagicRoundsFor } from '../../src/systems/worldTick.js';
 import { hurtPlayer } from '../../src/characters/playerEntity.js';
 import { DUNGEON_TYPES } from '../../src/formats/mapsFile.js';
 import { modSaveRecords, restoreModSaveRecords, newGameModSaveRecords } from '../../src/systems/modSaveData.js';
@@ -31,19 +39,21 @@ import { salvageRefusal, imbueTarget } from '../../src/systems/reforge.js';
 import { markable } from '../../src/systems/acquireWatch.js';
 import { addItem, tellTaken, effectiveUnitWeightInKg } from '../../src/systems/inventory.js';
 import { applyTransfer } from '../../src/systems/item/itemTransfer.js';
-import { liveStat, FATIGUE_MULTIPLIER } from '../../src/systems/statMods.js';
+import { liveStat, maxFatigue, FATIGUE_MULTIPLIER } from '../../src/systems/statMods.js';
+import { defineLiveMaxMagicka } from '../../src/systems/chargen.js';
 import { SKILLS, displaySkillValue } from '../../src/systems/skills.js';
 import { EFFECT_FLAGS } from '../../src/systems/spellcast.js';
 import { ES_RELICS_ARCHIVE } from '../../src/systems/esRelics/esRelicsArt.js';
 import {
   ES_RELIC_RECORDS,
   DAEDRIC_RELIQUARY_IDS,
-  setEsRelicClock,
+    setEsRelicClock,
   mintEsRelic,
   noteEsRelicFind,
   esRelicFoundIds,
   esRelicStatus,
   resetEsRelicCooldowns,
+  resetSteamVentCooldownForTest,
   esRelicCardLines,
   rollEsRelicForContext,
   esRelicHudChips,
@@ -82,8 +92,8 @@ beforeEach(() => {
   newGameModSaveRecords();
 });
 
-test('ES Relics Wave 1: all 40 items mint lawfully (save & wire), withhold material prefix, and bypass MW 3D icon', () => {
-  assert.equal(ES_RELIC_RECORDS.length, 40);
+test('ES Relics Waves 1-3: all 67 items mint lawfully (save & wire), withhold material prefix, and bypass MW 3D icon', () => {
+  assert.equal(ES_RELIC_RECORDS.length, 67);
   for (const rec of ES_RELIC_RECORDS) {
     const it = mintEsRelic(rec.id, { identified: true });
     assert.ok(it, `minted ${rec.id}`);
@@ -296,9 +306,38 @@ test('ES Relics Wave 1: all 26 locales have all 87 keys with matching placeholde
     'esrelic.buff.eyeBaanDar.desc',
     'esrelic.buff.totemBeast.name',
     'esrelic.buff.totemBeast.desc',
+    'esrelic.stat.strength',
+    'esrelic.stat.intelligence',
+    'esrelic.stat.willpower',
+    'esrelic.stat.agility',
+    'esrelic.stat.endurance',
+    'esrelic.stat.personality',
+    'esrelic.stat.speed',
+    'esrelic.stat.luck',
+    'esrelic.buff.everflame.name',
+    'esrelic.buff.everflame.desc',
+    'esrelic.buff.dawnfang.name',
+    'esrelic.buff.duskfang.name',
+    'esrelic.buff.dawnfang.desc',
+    'esrelic.buff.dawnfangSup.desc',
+    'esrelic.buff.stagPrince.name',
+    'esrelic.buff.stagPrince.desc',
+    'esrelic.buff.gambolpuddy.name',
+    'esrelic.buff.gambolpuddy.desc',
+    'esrelic.buff.rourkenParry.name',
+    'esrelic.buff.rourkenParry.desc',
+    'esrelic.buff.rourkenClassic.name',
+    'esrelic.buff.rourkenClassic.desc',
+    'esrelic.buff.esoteric.name',
+    'esrelic.buff.esotericActive.desc',
+    'esrelic.buff.esotericLow.desc',
+    'esrelic.buff.torcTonal.name',
+    'esrelic.buff.torcTonal.desc',
+    'esrelic.buff.velothi.name',
+    'esrelic.buff.velothi.desc',
     ...ES_RELIC_RECORDS.flatMap((r) => [`esrelic.${r.id}.name`, `esrelic.${r.id}.lore`, `esrelic.${r.id}.power`]),
   ];
-  assert.equal(requiredKeys.length, 169);
+  assert.equal(requiredKeys.length, 279);
 
   const phOf = (s) => [...s.matchAll(/\{[a-z]+\}/g)].map((m) => m[0]).sort().join(',');
   const enMap = new Map(parseStringTableCsv(readFileSync('locales/en/Port_Strings.csv', 'utf8')));
@@ -679,4 +718,270 @@ test('ES Relics Wave 2: all 20 new relics (Folium, Xarxes, Totem, Eye of Baan Da
   } finally {
     setEsRelicClock(null);
   }
+});
+
+test('ES Relics Wave 3: 67/67 catalog, 3 surgical hooks, Rourken Steamguards Active Block ON/OFF safety, HUD cards & save roundtrip', () => {
+  assert.equal(ES_RELIC_RECORDS.length, 67);
+  assert.equal(ES_RELIC_RECORDS.filter((r) => r.wave === 3).length, 27);
+
+  let clock = 720; // Noon (day)
+  setEsRelicClock(() => clock);
+  try {
+    const player = makePlayer({
+      health: 100,
+      maxHealth: 200,
+      magicka: 100,
+      maxMagicka: 200,
+      fatigue: 8000,
+      maxFatigue: 9000,
+    });
+    computeEntityMods(player);
+
+    // 1. Everflame Torch: light source, eternal burn, +15 warmth, HUD card
+    const torch = mintEsRelic('everflame-torch');
+    assert.equal(isLightSource(torch), true);
+    player.items.push(torch);
+    const litRes = useItem(torch, player.items, { entity: player });
+    assert.equal(litRes.kind, 'lit');
+    assert.equal(player.lightSource, torch);
+    assert.equal(player._mods.warmth, 15);
+    const startCond = torch.currentCondition;
+    tickPlayerTorch(player, 25, { fromItems: true });
+    assert.equal(torch.currentCondition, startCond);
+    assert.ok(esRelicHudChips(player, clock).some((c) => c.key === 'mod:esrelic:everflame'));
+    useItem(torch, player.items, { entity: player });
+    assert.equal(player.lightSource, null);
+
+    // 2. Staff of Worms & Bloodworm Helm: custom -47 Animate Dead & -25% Necro cost
+    const worms = mintEsRelic('staff-of-worms');
+    const bwHelm = mintEsRelic('bloodworm-helm');
+    assert.equal(enchantmentParamName('CastWhenUsed', -47), 'Animate Dead');
+    const dummyNecroSpell = {
+      index: -47,
+      name: 'Animate Dead',
+      rangeType: 1,
+      necro: true,
+      effects: [{ type: 20, subType: 0, durationBase: 5, durationMod: 1, durationPerLevel: 1, chanceBase: 0, chanceMod: 0, chancePerLevel: 1, magnitudeBaseLow: 10, magnitudeBaseHigh: 20, magnitudeLevelBase: 0, magnitudeLevelHigh: 0, magnitudePerLevel: 1 }],
+    };
+    const baseCost = calculateCastCost(dummyNecroSpell, player).sp;
+    player.items.push(worms, bwHelm);
+    equipItem(player, bwHelm);
+    computeEntityMods(player);
+    assert.equal(player._mods.skills[SKILLS.Mysticism], 15);
+    const reducedCost = calculateCastCost(dummyNecroSpell, player).sp;
+    assert.equal(reducedCost, Math.max(1, Math.round(baseCost * 0.75)));
+
+    // 3. Rourken Steamguards: Active Block ON (Timed Parry) vs Active Block OFF (Classic Vent fallback)
+    const steamguards = mintEsRelic('rourken-steamguards');
+    player.items.push(steamguards);
+    equipItem(player, steamguards);
+    computeEntityMods(player);
+    assert.equal(player._mods.stats.endurance, 10);
+    assert.equal(player._mods.armorParts[0], 2);
+
+    // 3a. Active Block ON -> Timed Parry listener fires via resolveIncomingBlock
+    setPref('activeBlock', true);
+    resetActiveBlock();
+    const foe = { health: 60, maxHealth: 60, isPlayer: false };
+    const sword = mintEsRelic('dawnfang-duskfang');
+    player.items.push(sword);
+    equipItem(player, sword);
+    player.fatigue = 2000;
+    stepActiveBlock(0.016, { inputHeld: true, entity: player, weapon: sword, shield: null });
+    const parryRes = resolveIncomingBlock({
+      damage: 30,
+      attackerPos: [0, 0, 2],
+      playerPos: [0, 0, 0],
+      playerYaw: 0,
+      playerEntity: player,
+      foeEntity: foe,
+      weapon: sword,
+      shield: null,
+    });
+    assert.equal(parryRes.outcome, 'parry');
+    assert.equal(foe.health, 35); // 60 - 25 steam burst
+    assert.ok(player.fatigue >= 2000 + 20 * FATIGUE_MULTIPLIER);
+    assert.ok(esRelicHudChips(player, clock).some((c) => c.key === 'mod:esrelic:rourken' && c.foot === '25'));
+
+    // 3b. Active Block OFF -> safe classic fallback (-12% incoming dmg & +10 Fatigue on hit, 10s CD)
+    setPref('activeBlock', false);
+    resetSteamVentCooldownForTest();
+    player.health = 100;
+    player.fatigue = 2000;
+    hurtPlayer(player, 100);
+    assert.equal(player.health, 12); // took 88 damage (-12%)
+    assert.equal(player.fatigue, 2000 + 10 * FATIGUE_MULTIPLIER);
+    assert.ok(esRelicHudChips(player, clock).some((c) => c.key === 'mod:esrelic:rourken' && c.foot === '-12%'));
+    setPref('activeBlock', true);
+
+    // 4. Stendarr's Hammer: 85kg weight, +65% dmg, -15 Fatigue per hit
+    const hammer = mintEsRelic('stendarrs-hammer');
+    assert.equal(effectiveUnitWeightInKg(hammer), 85);
+    assert.equal(weaponDamageMods(hammer, 100), 165);
+    player.items.push(hammer);
+    equipItem(player, hammer);
+    player.fatigue = 5000;
+    calculateAttackDamage(player, foe, { weapon: hammer, rolls: () => 0.01 });
+    assert.equal(player.fatigue, 5000 - 15 * FATIGUE_MULTIPLIER);
+
+    // 5. Dawnfang & Duskfang: +20 elemental dmg + 12-kill Superior +8 HP heal
+    equipItem(player, sword);
+    assert.equal(weaponBlowMods(sword, 50, player, foe, {}), 70);
+    const killFoe = { health: 1, maxHealth: 60, mobileType: 0 };
+    for (let i = 0; i < 12; i++) {
+      killFoe.health = 1;
+      calculateAttackDamage(player, killFoe, { weapon: sword, rolls: () => 0.01 });
+    }
+    player.health = 100;
+    calculateAttackDamage(player, foe, { weapon: sword, rolls: () => 0.01 });
+    assert.equal(player.health, 108);
+    assert.ok(esRelicHudChips(player, clock).some((c) => c.key === 'mod:esrelic:dawnfang' && c.foot === '★'));
+
+    // 6. Esoteric Environment Greaves: -30% dmg when Fatigue > 50%
+    const greaves = mintEsRelic('esoteric-greaves');
+    player.items.push(greaves);
+    equipItem(player, greaves);
+    player.fatigue = 9000;
+    player.health = 100;
+    hurtPlayer(player, 100);
+    assert.equal(player.health, 30); // took 70 damage (-30%)
+    assert.ok(esRelicHudChips(player, clock).some((c) => c.key === 'mod:esrelic:esoteric' && c.kind === 'buff'));
+
+    // 7. Torc of Tonal Constancy & Gambolpuddy magic round + HUD cards
+    const torc = mintEsRelic('torc-of-tonal-constancy');
+    const gambol = mintEsRelic('gambolpuddy');
+    player.items.push(torc, gambol);
+    equipItem(player, torc);
+    equipItem(player, gambol);
+    player.fatigue = 1000; // < 50%
+    player.magicka = 50; // < 50%
+    runMagicRoundsFor(player, clock, clock + 1, { sinks: {} });
+    assert.equal(player.magicka, 53);
+    assert.equal(player.fatigue, 1000 + 5 * FATIGUE_MULTIPLIER);
+    const chips = esRelicHudChips(player, clock + 1);
+    assert.ok(chips.some((c) => c.key === 'mod:esrelic:torc-tonal'));
+    assert.ok(chips.some((c) => c.key === 'mod:esrelic:gambolpuddy'));
+
+    // 8. Stag Prince Bow + Velothi Ur-Mage's Amulet + Spellturn Cloak + Mantle of Woe
+    const stagBow = mintEsRelic('stag-prince-bow');
+    const velothi = mintEsRelic('velothi-ur-mage-amulet');
+    const cloak = mintEsRelic('spellturn-cloak');
+    const mantle = mintEsRelic('mantle-of-woe');
+    player.items.push(stagBow, velothi, cloak, mantle);
+    equipItem(player, stagBow);
+    const beast = { health: 1, maxHealth: 20, mobileType: 0 };
+    for (let i = 0; i < 10; i++) {
+      beast.health = 1;
+      calculateAttackDamage(player, beast, { weapon: stagBow, arrow: true, rolls: () => 0.01 });
+    }
+    equipItem(player, velothi);
+    equipItem(player, cloak);
+    equipItem(player, mantle);
+    computeEntityMods(player);
+    assert.equal(player._mods.magicka, 100);
+    assert.equal(player._mods.skills[SKILLS.Destruction], 15);
+    assert.equal(spellPowerMult(player, foe), 1.25);
+    assert.equal(spellPierce(player, foe), 15); // +15 velothi
+    assert.equal(weaponBlowMods(stagBow, 100, player, foe, {}), 26); // 100 * 1.05 * 0.25 = 26
+
+    // 9. ModSaveData roundtrip for Wave 3 fields
+    const saved = modSaveRecords();
+    newGameModSaveRecords();
+    assert.equal(esRelicDebugSnapshot(player, clock).stagBeastKills, 0);
+    restoreModSaveRecords(saved);
+    const restoredSnap = esRelicDebugSnapshot(player, clock);
+    assert.equal(restoredSnap.stagBeastKills, 10);
+    assert.equal(restoredSnap.dawnfang.count, 12);
+    assert.ok(restoredSnap.gambolpuddy?.plusStat);
+  } finally {
+    resetActiveBlock();
+    setPref('activeBlock', true);
+    setEsRelicClock(null);
+  }
+});
+
+test('ES Relics Wave 2 & 3 audit fixes: magicka leech on strike, fatigue/magicka clamp on equip swap, FeatherWeight 0.25kg & no double-counted skills', () => {
+  const player = makePlayer({
+    health: 150,
+    maxHealth: 200,
+    magicka: 20,
+    maxMagicka: 200,
+    fatigue: 4000,
+  });
+  defineLiveMaxMagicka(player);
+  computeEntityMods(player);
+
+  // 1. Magicka Leech on Fang, Magebane, Scourge, Cleaver (even vs 0-MP Fire Daedra) & Fatigue Leech on Dragonsword
+  const fireDaedra = { health: 200, maxHealth: 200, magicka: 0, mobileType: 29 };
+  const fang = mintEsRelic('fang-of-haynekhtnamet');
+  const magebane = mintEsRelic('magebane');
+  const scourge = mintEsRelic('scourge');
+  const cleaver = mintEsRelic('cleaver-of-st-felms');
+  const dragonsword = mintEsRelic('dragonsword-of-lainlyn');
+
+  player.items.push(fang, magebane, scourge, cleaver, dragonsword);
+
+  equipItem(player, fang);
+  player.magicka = 20;
+  calculateAttackDamage(player, fireDaedra, { weapon: fang, rolls: () => 0.01 });
+  assert.equal(player.magicka, 32); // +12 MP
+
+  equipItem(player, magebane);
+  calculateAttackDamage(player, fireDaedra, { weapon: magebane, rolls: () => 0.01 });
+  assert.equal(player.magicka, 47); // +15 MP
+
+  equipItem(player, scourge);
+  calculateAttackDamage(player, fireDaedra, { weapon: scourge, rolls: () => 0.01 });
+  assert.equal(player.magicka, 57); // +10 MP
+
+  equipItem(player, cleaver);
+  calculateAttackDamage(player, fireDaedra, { weapon: cleaver, rolls: () => 0.01 });
+  assert.equal(player.magicka, 69); // +12 MP
+
+  equipItem(player, dragonsword);
+  player.fatigue = 3000;
+  calculateAttackDamage(player, fireDaedra, { weapon: dragonsword, rolls: () => 0.01 });
+  assert.equal(player.fatigue, 3000 + 10 * FATIGUE_MULTIPLIER);
+
+  // 2. FeatherWeight 0.25kg on Skull Crusher & Cleaver of St. Felms
+  const skull = mintEsRelic('skull-crusher');
+  assert.equal(effectiveUnitWeightInKg(skull), 0.25);
+  assert.equal(effectiveUnitWeightInKg(cleaver), 0.25);
+
+  // 3. Shield (+10 End) -> 2H Magebane swap immediately clamps fatigue down to new maxFatigue(player)
+  const chorrol = mintEsRelic('escutcheon-of-chorrol');
+  player.items.push(chorrol);
+  equipItem(player, chorrol);
+  const boostedMaxFat = maxFatigue(player);
+  player.fatigue = boostedMaxFat;
+  equipItem(player, magebane); // 2H unequips shield
+  const droppedMaxFat = maxFatigue(player);
+  assert.ok(droppedMaxFat < boostedMaxFat);
+  assert.equal(player.fatigue, droppedMaxFat);
+
+  // 4. Mantle of Woe (+100 Max Magicka) unequip immediately clamps magicka
+  const mantle = mintEsRelic('mantle-of-woe');
+  player.items.push(mantle);
+  equipItem(player, mantle);
+  player.magicka = player.maxMagicka;
+  assert.ok(player.maxMagicka >= 100);
+  unequipItem(player, mantle);
+  assert.equal(player.magicka, player.maxMagicka);
+
+  // 5. Moon Reiver & Dagger of Symmachus do NOT double-count +15 in esRelicsWave1 fold
+  const moonReiver = mintEsRelic('moon-reiver');
+  const symmachus = mintEsRelic('dagger-of-symmachus');
+  player.items.push(moonReiver, symmachus);
+  equipItem(player, moonReiver);
+  assert.equal(player._mods.skills[SKILLS.LongBlade] ?? 0, 0);
+  equipItem(player, symmachus);
+  assert.equal(player._mods.skills[SKILLS.ShortBlade] ?? 0, 0);
+  assert.equal(player._mods.skills[SKILLS.CriticalStrike], 15);
+
+  // 6. Save-restore rebuildEquipState must NOT clip saved fatigue/magicka before activeEffects/ExtraSpellPts restore
+  player.fatigue = maxFatigue(player) + 500;
+  player.magicka = player.maxMagicka + 50;
+  rebuildEquipState(player);
+  assert.equal(player.fatigue, maxFatigue(player) + 500);
+  assert.equal(player.magicka, player.maxMagicka + 50);
 });

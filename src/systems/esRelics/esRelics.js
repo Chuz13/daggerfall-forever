@@ -10,11 +10,18 @@
 
 import { registerItemUseHandler } from '../item/itemTemplates.js';
 import { addItem, addGoldPieces, goldStack, registerTakeListener } from '../inventory.js';
-import { equipTableOf, EQUIP_SLOTS } from '../equip.js';
+import { equipTableOf, EQUIP_SLOTS, addEquipChangeListener } from '../equip.js';
 import { registerEntityFold, registerWeaponDamageMod, registerWeaponBlowMod, computeEntityMods, newMods } from '../entityMods.js';
 import { registerPlayerStrikeListener, enemyEntityGroup, ENEMY_GROUPS } from '../../combat/formulas.js';
 import { registerPlayerDamageMod } from '../../characters/playerEntity.js';
 import { registerAbsorptionChance, spellAbsorptionChance } from '../absorption.js';
+import { registerSpellPowerMod, registerSpellPierceMod } from '../spell/spellPower.js';
+import { registerSpellCostMod, castSchool } from '../spellcost.js';
+import { registerMagicRoundHook } from '../worldTick.js';
+import { addLightSourceListener } from '../lightSource.js';
+import { registerBlockParryListener, activeBlockOn } from '../../combat/activeBlock.js';
+import { playerDoor } from '../playerDoor.js';
+import { isNonDisguiseNecroSpell } from '../necromancy/necromanticSpells.js';
 import { cureAllPoisons, cureDiseasesInfectionsLast } from '../effects.js';
 import { savingChance, elementalResistanceChance, careerTolerance, EFFECT_FLAGS } from '../spellcast.js';
 import { raceById, raceByKey } from '../races.js';
@@ -485,6 +492,7 @@ registerItemUseHandler(700, (_item, _collection, /** @type {any} */ opts = {}) =
 
 // ── Gear & Pack Powers on Existing Registries (Waves 1 & 2) ────────
 registerEntityFold('esRelicsWave1', (entity) => {
+  ensureMagicRoundHook();
   /** @type {any} */
   const mods = newMods();
   if (!entity?.isPlayer || entity.peer) return mods;
@@ -615,13 +623,126 @@ registerEntityFold('esRelicsWave1', (entity) => {
     mods.statMax.willpower = (mods.statMax.willpower ?? 0) + 15;
     for (let i = 0; i < mods.armorParts.length; i++) mods.armorParts[i] += 2;
   }
+
+  // ── Wave 3 Folds ──────────────────────────────────────────────────
+  if (entity.lightSource?.esArtifact === 'everflame-torch') {
+    mods.warmth += 15;
+  }
+  const held = heldWeapons(entity);
+  if (held.some((w) => w?.esArtifact === 'moon-reiver')) {
+    const chest = equipTableOf(entity)?.[EQUIP_SLOTS.ChestArmor];
+    if (chest && Number.isFinite(chest.material) && chest.material >= 0x0200) {
+      for (let i = 0; i < mods.armorParts.length; i++) mods.armorParts[i] -= 10;
+    }
+  }
+  if (held.some((w) => w?.esArtifact === 'dagger-of-symmachus')) {
+    mods.skills[SKILLS.CriticalStrike] = (mods.skills[SKILLS.CriticalStrike] ?? 0) + 15;
+  }
+  if (held.some((w) => w?.esArtifact === 'spear-of-bitter-mercy')) {
+    mods.resist.magic = (mods.resist.magic ?? 0) + 15;
+  }
+  if (held.some((w) => w?.esArtifact === 'stag-prince-bow')) {
+    const tiers = Math.min(6, Math.floor((_esRelicsState().stagBeastKills || 0) / 10));
+    if (tiers > 0) {
+      const bonus = tiers * 5;
+      mods.stats.strength = (mods.stats.strength ?? 0) + bonus;
+      mods.statMax.strength = (mods.statMax.strength ?? 0) + bonus;
+      mods.stats.endurance = (mods.stats.endurance ?? 0) + bonus;
+      mods.statMax.endurance = (mods.statMax.endurance ?? 0) + bonus;
+    }
+  }
+  if (held.some((w) => w?.esArtifact === 'staff-of-sheogorath')) {
+    mods.stats.willpower = (mods.stats.willpower ?? 0) + 15;
+    mods.statMax.willpower = (mods.statMax.willpower ?? 0) + 15;
+    mods.stats.personality = (mods.stats.personality ?? 0) + 10;
+    mods.statMax.personality = (mods.statMax.personality ?? 0) + 10;
+  }
+  if (held.some((w) => w?.esArtifact === 'hrormirs-icestaff')) {
+    mods.resist.frost = (mods.resist.frost ?? 0) + 25;
+  }
+  if (held.some((w) => w?.esArtifact === 'staff-of-worms')) {
+    mods.skills[SKILLS.Mysticism] = (mods.skills[SKILLS.Mysticism] ?? 0) + 15;
+  }
+  if (worn.has('shield-of-ysgramor')) {
+    mods.stats.endurance = (mods.stats.endurance ?? 0) + 20;
+    mods.statMax.endurance = (mods.statMax.endurance ?? 0) + 20;
+    mods.resist.magic = (mods.resist.magic ?? 0) + 20;
+    for (let i = 0; i < mods.armorParts.length; i++) mods.armorParts[i] += 2;
+  }
+  if (worn.has('bloodworm-helm')) {
+    mods.skills[SKILLS.Mysticism] = (mods.skills[SKILLS.Mysticism] ?? 0) + 15;
+  }
+  if (worn.has('mantle-of-woe')) {
+    mods.magicka = (mods.magicka ?? 0) + 100;
+    mods.skills[SKILLS.Destruction] = (mods.skills[SKILLS.Destruction] ?? 0) + 15;
+    mods.skills[SKILLS.Mysticism] = (mods.skills[SKILLS.Mysticism] ?? 0) + 15;
+  }
+  if (worn.has('gambolpuddy')) {
+    const gp = _esRelicsState().gambolpuddy;
+    if (gp?.plusStat && gp?.minusStat && STAT_KEYS.includes(gp.plusStat) && STAT_KEYS.includes(gp.minusStat)) {
+      mods.stats[gp.plusStat] = (mods.stats[gp.plusStat] ?? 0) + 25;
+      mods.statMax[gp.plusStat] = (mods.statMax[gp.plusStat] ?? 0) + 25;
+      mods.stats[gp.minusStat] = (mods.stats[gp.minusStat] ?? 0) - 15;
+    }
+  }
+  if (worn.has('rourken-steamguards')) {
+    mods.stats.endurance = (mods.stats.endurance ?? 0) + 10;
+    mods.statMax.endurance = (mods.statMax.endurance ?? 0) + 10;
+    for (let i = 0; i < mods.armorParts.length; i++) mods.armorParts[i] += 2;
+  }
+  if (worn.has('ring-of-pale-order')) {
+    mods.skills[SKILLS.Restoration] = (mods.skills[SKILLS.Restoration] ?? 0) - 20;
+  }
+  if (worn.has('amulet-of-shadows')) {
+    mods.skills[SKILLS.Stealth] = (mods.skills[SKILLS.Stealth] ?? 0) + 25;
+  }
   return mods;
+});
+
+function heldWeapons(entity) {
+  const slots = equipTableOf(entity);
+  return [slots?.[EQUIP_SLOTS.RightHand], slots?.[EQUIP_SLOTS.LeftHand]].filter(Boolean);
+}
+
+export function dawnfangPeriodInfo(nowMinutes) {
+  const m = Math.max(0, Math.trunc(Number(nowMinutes) || 0));
+  const dayIndex = Math.floor(m / DAY_MINUTES);
+  const tod = m % DAY_MINUTES;
+  const period = tod >= 360 && tod < 1080 ? 'day' : 'night';
+  return { dayIndex, period };
+}
+
+function syncDawnfangPeriod(nowMinutes) {
+  const state = _esRelicsState();
+  const { dayIndex, period } = dawnfangPeriodInfo(nowMinutes);
+  if (state.dawnfangKills.dayIndex !== dayIndex || state.dawnfangKills.period !== period) {
+    state.dawnfangKills = { dayIndex, period, count: 0 };
+  }
+  return state.dawnfangKills;
+}
+
+addLightSourceListener((entity, nowLight, wasLight) => {
+  if (nowLight?.esArtifact === 'everflame-torch' || wasLight?.esArtifact === 'everflame-torch') {
+    computeEntityMods(entity);
+  }
+});
+
+addEquipChangeListener((entity, opts) => {
+  if (opts?.restore || !entity?.isPlayer || entity.peer) return;
+  if (entity.stats && Number.isFinite(entity.fatigue)) {
+    const mf = maxFatigue(entity);
+    if (entity.fatigue > mf) entity.fatigue = mf;
+  }
+  if (Number.isFinite(entity.magicka) && Number.isFinite(entity.maxMagicka) && entity.magicka > entity.maxMagicka) {
+    entity.magicka = entity.maxMagicka;
+  }
 });
 
 registerWeaponDamageMod('esRelicsWave1', (weapon, damage) => {
   if (weapon?.esArtifact === 'umbra') return Math.round(damage * 1.15);
   if (weapon?.esArtifact === 'skull-crusher') return Math.round(damage * 1.2);
   if (weapon?.esArtifact === 'daedric-crescent') return Math.round(damage * 1.15);
+  if (weapon?.esArtifact === 'stendarrs-hammer') return Math.round(damage * 1.65);
   return damage;
 });
 
@@ -642,6 +763,18 @@ registerWeaponBlowMod('esRelicsWave1', (weapon, damage, attacker, target, info) 
     dmg = Math.round(dmg * (targetIsTeamOrGroup(target, 'Undead', ENEMY_GROUPS.Undead) ? 1.3 : 1.2));
   }
   if (weapon?.esArtifact === 'blade-of-woe' && (info?.unaware || info?.backstab)) dmg = Math.round(dmg * 1.35);
+  if (weapon?.esArtifact === 'dawnfang-duskfang') dmg += 20;
+  if (weapon?.esArtifact === 'shadowrend') dmg += 25;
+  if (
+    weapon?.esArtifact === 'spear-of-bitter-mercy' &&
+    (targetIsTeamOrGroup(target, 'Daedra', ENEMY_GROUPS.Daedra) || targetIsTeamOrGroup(target, 'Animals', ENEMY_GROUPS.Animals))
+  ) {
+    dmg = Math.round(dmg * 1.2);
+  }
+  if (weapon?.esArtifact === 'stag-prince-bow') {
+    const tiers = Math.min(6, Math.floor((_esRelicsState().stagBeastKills || 0) / 10));
+    if (tiers > 0) dmg = Math.round(dmg * (1 + tiers * 0.05));
+  }
 
   if (attacker?.isPlayer && !attacker.peer) {
     const state = _esRelicsState();
@@ -649,6 +782,7 @@ registerWeaponBlowMod('esRelicsWave1', (weapon, damage, attacker, target, info) 
     if ((state.buffs.phialFuryUntil ?? 0) > now) dmg = Math.round(dmg * 1.25);
     if ((state.buffs.eyeBaanDarUntil ?? 0) > now && (info?.unaware || info?.backstab)) dmg = Math.round(dmg * 1.25);
     if (attacker.isInBeastForm && itemByEsId(attacker, 'totem-of-claw-and-fang')) dmg = Math.round(dmg * 1.25);
+    if (wornEsRelicIds(attacker).has('velothi-ur-mage-amulet')) dmg = Math.max(1, Math.round(dmg * 0.25));
     const blind = bootsBlindingState(attacker);
     if (blind.worn && blind.blindFraction > 0) {
       dmg = Math.max(1, Math.round(dmg * (1 - 0.2 * blind.blindFraction)));
@@ -657,19 +791,148 @@ registerWeaponBlowMod('esRelicsWave1', (weapon, damage, attacker, target, info) 
   return dmg;
 });
 
+let _lastSteamVentMs = -Infinity;
+export function resetSteamVentCooldownForTest() {
+  _lastSteamVentMs = -Infinity;
+}
+
 registerPlayerDamageMod('esRelicsWave2', (entity, dmg) => {
   if (!entity?.isPlayer || entity.peer || !(dmg > 0)) return dmg;
-  if (wornEsRelicIds(entity).has('escutcheon-of-chorrol')) {
-    return Math.max(1, Math.round(dmg * 0.85));
+  const worn = wornEsRelicIds(entity);
+  let out = dmg;
+  if (worn.has('escutcheon-of-chorrol')) {
+    out = Math.max(1, Math.round(out * 0.85));
   }
-  return dmg;
+  if (worn.has('esoteric-greaves')) {
+    const mf = maxFatigue(entity);
+    if (mf > 0 && (entity.fatigue ?? 0) > mf * 0.5) {
+      entity.fatigue = Math.max(0, (entity.fatigue ?? 0) - 10 * FATIGUE_MULTIPLIER);
+      out = Math.max(1, Math.round(out * 0.7));
+    }
+  }
+  if (worn.has('rourken-steamguards') && !activeBlockOn()) {
+    out = Math.max(1, Math.round(out * 0.88));
+    const nowMs = Date.now();
+    if (nowMs - _lastSteamVentMs >= 10000) {
+      _lastSteamVentMs = nowMs;
+      restoreFatiguePoints(entity, 10, false);
+    }
+  }
+  return out;
+});
+
+registerBlockParryListener('esRelicsWave3', ({ playerEntity, foeEntity }) => {
+  if (!playerEntity?.isPlayer || playerEntity.peer || !wornEsRelicIds(playerEntity).has('rourken-steamguards')) return;
+  restoreFatiguePoints(playerEntity, 20, false);
+  if (foeEntity && Number.isFinite(foeEntity.health) && foeEntity.health > 1) {
+    const back = Math.min(25, Math.max(0, foeEntity.health - 1));
+    if (back > 0) {
+      const door = playerDoor();
+      const f = door?.foes?.()?.find?.((x) => x.entity === foeEntity);
+      if (f && !f.dead && door?.hurtFoe) door.hurtFoe(f, back);
+      else foeEntity.health = Math.max(1, foeEntity.health - back);
+    }
+  }
 });
 
 registerPlayerStrikeListener('esRelicsWave1', (attacker, target, damage, weapon, info) => {
   if (!attacker?.isPlayer || attacker.peer || !target) return;
+  const esId = weapon?.esArtifact ?? heldWeaponEsId(attacker);
+  const worn = wornEsRelicIds(attacker);
+
+  if (esId === 'stendarrs-hammer') {
+    attacker.fatigue = Math.max(0, (attacker.fatigue ?? 0) - 15 * FATIGUE_MULTIPLIER);
+  }
+  if (damage > 0) {
+    const mpLeech =
+      esId === 'magebane'
+        ? 15
+        : esId === 'fang-of-haynekhtnamet' || esId === 'cleaver-of-st-felms'
+          ? 12
+          : esId === 'scourge'
+            ? 10
+            : 0;
+    if (mpLeech > 0) {
+      if (Number.isFinite(target.magicka)) target.magicka = Math.max(0, target.magicka - mpLeech);
+      if (Number.isFinite(attacker.maxMagicka)) {
+        attacker.magicka = Math.min(attacker.maxMagicka, (attacker.magicka ?? 0) + mpLeech);
+      }
+    }
+    if (esId === 'dragonsword-of-lainlyn') {
+      restoreFatiguePoints(attacker, 10, false);
+    }
+  }
+  if (esId === 'dawnfang-duskfang') {
+    const dk = syncDawnfangPeriod(nowOf(attacker));
+    if (dk.count >= 12 && Number.isFinite(attacker.maxHealth)) {
+      attacker.health = Math.min(attacker.maxHealth, (attacker.health ?? 0) + 8);
+    }
+  }
+  if (esId === 'dwarven-black-bow' && damage > 0) {
+    if (Math.random() < 0.5) {
+      if (Number.isFinite(target.health) && target.health > 1) {
+        target.health = Math.max(1, target.health - 20);
+      }
+      if (Number.isFinite(attacker.maxHealth)) attacker.health = Math.min(attacker.maxHealth, (attacker.health ?? 0) + 20);
+    }
+    if (Math.random() < 0.5 && Number.isFinite(attacker.maxMagicka)) {
+      attacker.magicka = Math.min(attacker.maxMagicka, (attacker.magicka ?? 0) + 20);
+    }
+    if (Math.random() < 0.5) restoreFatiguePoints(attacker, 20, false);
+  }
+  if (esId === 'ruins-edge' && damage > 0) {
+    const roll = Math.floor(Math.random() * 5);
+    if (roll === 0 && Number.isFinite(target.health) && target.health > 1) {
+      target.health = Math.max(1, target.health - 25);
+    } else if (roll === 1) {
+      if (Number.isFinite(target.magicka)) target.magicka = Math.max(0, target.magicka - 25);
+      if (Number.isFinite(attacker.maxMagicka)) attacker.magicka = Math.min(attacker.maxMagicka, (attacker.magicka ?? 0) + 15);
+    } else if (roll === 2) {
+      restoreFatiguePoints(attacker, 15, false);
+    } else if (roll === 3) {
+      if (Number.isFinite(target.health) && target.health > 1) target.health = Math.max(1, target.health - 15);
+      if (Number.isFinite(attacker.maxHealth)) attacker.health = Math.min(attacker.maxHealth, (attacker.health ?? 0) + 12);
+    } else if (roll === 4 && Number.isFinite(target.health) && target.health > 1) {
+      target.health = Math.max(1, target.health - 30);
+    }
+  }
+  if (worn.has('vampiric-ring') && damage > 0) {
+    if (Number.isFinite(attacker.maxHealth)) attacker.health = Math.min(attacker.maxHealth, (attacker.health ?? 0) + 6);
+    restoreFatiguePoints(attacker, 6, false);
+  }
+  if (worn.has('ring-of-pale-order') && damage > 0 && Number.isFinite(attacker.maxHealth)) {
+    const heal = Math.max(1, Math.round(damage * 0.15));
+    attacker.health = Math.min(attacker.maxHealth, (attacker.health ?? 0) + heal);
+  }
+
   const lethal = (target.health ?? 0) - damage <= 0;
   if (!lethal) return;
-  const esId = weapon?.esArtifact ?? heldWeaponEsId(attacker);
+  if (esId === 'dawnfang-duskfang') {
+    const dk = syncDawnfangPeriod(nowOf(attacker));
+    dk.count = Math.min(500, dk.count + 1);
+  }
+  if (esId === 'stag-prince-bow') {
+    const mt = target.mobileType;
+    const team = mt != null ? ENEMY_BASICS[mt]?.team : null;
+    const grp = target.careerIndex != null ? enemyEntityGroup(target.careerIndex) : null;
+    if (
+      grp === ENEMY_GROUPS.Animals ||
+      team === 'Vermin' ||
+      team === 'Animals' ||
+      team === 'Bears' ||
+      team === 'Tigers' ||
+      team === 'Spiders'
+    ) {
+      const state = _esRelicsState();
+      if (state.stagBeastKills < 60) {
+        const prevTier = Math.floor(state.stagBeastKills / 10);
+        state.stagBeastKills += 1;
+        if (Math.floor(state.stagBeastKills / 10) > prevTier) {
+          computeEntityMods(attacker);
+        }
+      }
+    }
+  }
   if (esId === 'umbra' && !info?.arrow) {
     if (Number.isFinite(attacker.maxHealth)) {
       attacker.health = Math.min(attacker.maxHealth, (attacker.health ?? 0) + 15);
@@ -692,10 +955,70 @@ registerPlayerStrikeListener('esRelicsWave1', (attacker, target, damage, weapon,
 registerAbsorptionChance('esRelicsWave1', (target) => {
   if (!target?.isPlayer || target.peer) return 0;
   let pct = itemByEsId(target, 'flask-of-lillandril') ? 10 : 0;
+  if (wornEsRelicIds(target).has('spellturn-cloak')) pct += 15;
   const now = nowOf(target);
   if ((_esRelicsState().buffs.lillandrilUntil ?? 0) > now) pct += 40;
   return pct;
 });
+
+registerSpellPowerMod('esRelicsWave3', (caster) => {
+  if (!caster?.isPlayer || caster.peer) return 0;
+  return wornEsRelicIds(caster).has('velothi-ur-mage-amulet') ? 25 : 0;
+});
+
+registerSpellPierceMod('esRelicsWave3', (caster) => {
+  if (!caster?.isPlayer || caster.peer) return 0;
+  let pierce = 0;
+  if (wornEsRelicIds(caster).has('velothi-ur-mage-amulet')) pierce += 15;
+  if (heldWeapons(caster).some((w) => w?.esArtifact === 'shadowrend')) pierce += 15;
+  return pierce;
+});
+
+registerSpellCostMod('esRelicsWave3', (entity, sp, spell) => {
+  if (!entity?.isPlayer || entity.peer || !spell) return sp;
+  if (!wornEsRelicIds(entity).has('bloodworm-helm')) return sp;
+  const isNecroOrMystic =
+    isNonDisguiseNecroSpell(spell) ||
+    (Array.isArray(spell.effects) && spell.effects.some((e) => castSchool(entity, spell, e) === SKILLS.Mysticism));
+  return isNecroOrMystic ? Math.max(1, Math.round(sp * 0.75)) : sp;
+});
+
+let _roundHookRegistered = false;
+function ensureMagicRoundHook() {
+  if (_roundHookRegistered) return;
+  _roundHookRegistered = true;
+  registerMagicRoundHook('esRelicsWave3', (entity, /** @type {any} */ opts = {}) => {
+    const { nowMinutes } = opts;
+    if (!entity?.isPlayer || entity.peer) return;
+    const worn = wornEsRelicIds(entity);
+    const state = _esRelicsState();
+    const now = nowOf(entity, nowMinutes);
+    if (worn.has('gambolpuddy')) {
+      const gp = state.gambolpuddy;
+      if (!gp.plusStat || !gp.minusStat || now >= (gp.nextRollMin ?? 0)) {
+        const iPlus = Math.floor(Math.random() * STAT_KEYS.length);
+        let iMinus = Math.floor(Math.random() * (STAT_KEYS.length - 1));
+        if (iMinus >= iPlus) iMinus += 1;
+        state.gambolpuddy = {
+          nextRollMin: now + 15,
+          plusStat: STAT_KEYS[iPlus],
+          minusStat: STAT_KEYS[iMinus],
+        };
+        computeEntityMods(entity);
+      }
+    }
+    if (worn.has('torc-of-tonal-constancy')) {
+      const mf = maxFatigue(entity);
+      if (mf > 0 && (entity.fatigue ?? 0) < mf * 0.5 && Number.isFinite(entity.maxMagicka)) {
+        entity.magicka = Math.min(entity.maxMagicka, (entity.magicka ?? 0) + 3);
+      }
+      if ((entity.maxMagicka ?? 0) > 0 && (entity.magicka ?? 0) < entity.maxMagicka * 0.5) {
+        restoreFatiguePoints(entity, 5, false);
+      }
+    }
+  });
+}
+Promise.resolve().then(ensureMagicRoundHook);
 
 registerTakeListener('esRelicsWave1', (item) => {
   if (isEsRelic(item)) {
@@ -843,6 +1166,164 @@ export function esRelicHudChips(entity, nowMinute) {
     });
   }
 
+  // ── Wave 3 HUD Cards (Standing Rule #9) ───────────────────────────
+  const worn = wornEsRelicIds(entity);
+  const held = heldWeapons(entity);
+
+  if (entity.lightSource?.esArtifact === 'everflame-torch') {
+    chips.push({
+      key: 'mod:esrelic:everflame',
+      kind: 'buff',
+      glyph: 'hearth',
+      name: t('esrelic.buff.everflame.name', 'Everflame Torch'),
+      foot: '+15°',
+      meta,
+      lines: [t('esrelic.buff.everflame.desc', 'Eternal flame that never burns out; grants +15 Warmth.')],
+      tipFoot: null,
+    });
+  }
+
+  if (held.some((w) => w?.esArtifact === 'dawnfang-duskfang')) {
+    const dk = syncDawnfangPeriod(now);
+    const isDay = dk.period === 'day';
+    const isSup = dk.count >= 12;
+    chips.push({
+      key: 'mod:esrelic:dawnfang',
+      kind: 'buff',
+      glyph: isDay ? 'hearth' : 'arcane',
+      name: isDay
+        ? t('esrelic.buff.dawnfang.name', 'Dawnfang')
+        : t('esrelic.buff.duskfang.name', 'Duskfang'),
+      foot: isSup ? '★' : `${dk.count}/12`,
+      meta,
+      lines: [
+        isSup
+          ? t('esrelic.buff.dawnfangSup.desc', '+20 elemental damage and +8 HP per strike (Superior form unlocked).')
+          : t('esrelic.buff.dawnfang.desc', '+20 elemental damage ({k}/12 kills toward Superior +8 HP/strike).', { k: dk.count }),
+      ],
+      tipFoot: null,
+    });
+  }
+
+  if (held.some((w) => w?.esArtifact === 'stag-prince-bow')) {
+    const k = state.stagBeastKills || 0;
+    const tiers = Math.min(6, Math.floor(k / 10));
+    const n = tiers * 5;
+    const pct = tiers * 5;
+    chips.push({
+      key: 'mod:esrelic:stag-prince',
+      kind: 'buff',
+      glyph: 'thriving',
+      name: t('esrelic.buff.stagPrince.name', 'Stag Prince Blessing'),
+      foot: `${k}/60`,
+      meta,
+      lines: [
+        t('esrelic.buff.stagPrince.desc', '+{n} Strength/Endurance and +{pct}% bow damage ({k}/60 beasts felled).', {
+          n,
+          pct,
+          k,
+        }),
+      ],
+      tipFoot: null,
+    });
+  }
+
+  if (worn.has('gambolpuddy') && state.gambolpuddy?.plusStat && state.gambolpuddy?.minusStat) {
+    const gp = state.gambolpuddy;
+    const rem = Math.max(0, (gp.nextRollMin ?? 0) - now);
+    const foot = formatCdText(rem || 15);
+    const plusLabel = t(`esrelic.stat.${gp.plusStat}`, gp.plusStat);
+    const minusLabel = t(`esrelic.stat.${gp.minusStat}`, gp.minusStat);
+    chips.push({
+      key: 'mod:esrelic:gambolpuddy',
+      kind: 'buff',
+      glyph: 'rules',
+      name: t('esrelic.buff.gambolpuddy.name', 'Gambolpuddy'),
+      foot,
+      blink: rem > 0 && rem <= 2,
+      meta,
+      lines: [
+        t('esrelic.buff.gambolpuddy.desc', '+25 {plus} / -15 {minus} (rerolls every 15m).', {
+          plus: plusLabel,
+          minus: minusLabel,
+        }),
+      ],
+      tipFoot: rem > 0 ? t('esrelic.buff.remaining', '{t} remaining', { t: foot }) : null,
+    });
+  }
+
+  if (worn.has('rourken-steamguards')) {
+    const parryMode = activeBlockOn();
+    chips.push({
+      key: 'mod:esrelic:rourken',
+      kind: 'buff',
+      glyph: 'thriving',
+      name: parryMode
+        ? t('esrelic.buff.rourkenParry.name', 'Steamguards (Parry)')
+        : t('esrelic.buff.rourkenClassic.name', 'Steamguards (Vent)'),
+      foot: parryMode ? '25' : '-12%',
+      meta,
+      lines: [
+        parryMode
+          ? t('esrelic.buff.rourkenParry.desc', 'Timed Parry blasts attacker for 25 dmg & restores 20 Fatigue.')
+          : t('esrelic.buff.rourkenClassic.desc', 'Active Block off: -12% incoming damage & +10 Fatigue on hit (10s CD).'),
+      ],
+      tipFoot: null,
+    });
+  }
+
+  if (worn.has('esoteric-greaves')) {
+    const mf = maxFatigue(entity);
+    const active = mf > 0 && (entity.fatigue ?? 0) > mf * 0.5;
+    chips.push({
+      key: 'mod:esrelic:esoteric',
+      kind: active ? 'buff' : 'warn',
+      glyph: 'arcane',
+      name: t('esrelic.buff.esoteric.name', 'Esoteric Barrier'),
+      foot: active ? '-30%' : '<50%',
+      meta,
+      lines: [
+        active
+          ? t('esrelic.buff.esotericActive.desc', '-30% incoming damage while Fatigue > 50% (-10 Fatigue per hit).')
+          : t('esrelic.buff.esotericLow.desc', 'Fatigue below 50% — kinetic barrier inactive.'),
+      ],
+      tipFoot: null,
+    });
+  }
+
+  if (worn.has('torc-of-tonal-constancy')) {
+    const mf = maxFatigue(entity);
+    const lowFat = mf > 0 && (entity.fatigue ?? 0) < mf * 0.5;
+    const lowMp = (entity.maxMagicka ?? 0) > 0 && (entity.magicka ?? 0) < entity.maxMagicka * 0.5;
+    chips.push({
+      key: 'mod:esrelic:torc-tonal',
+      kind: 'buff',
+      glyph: 'arcane',
+      name: t('esrelic.buff.torcTonal.name', 'Tonal Constancy'),
+      foot: lowFat && lowMp ? '+MP/+F' : lowFat ? '+3 MP' : lowMp ? '+5 F' : 'OK',
+      meta,
+      lines: [
+        t('esrelic.buff.torcTonal.desc', 'Fatigue < 50%: +3 MP/round; Magicka < 50%: +5 Fatigue/round.'),
+      ],
+      tipFoot: null,
+    });
+  }
+
+  if (worn.has('velothi-ur-mage-amulet')) {
+    chips.push({
+      key: 'mod:esrelic:velothi',
+      kind: 'buff',
+      glyph: 'arcane',
+      name: t('esrelic.buff.velothi.name', 'Velothi Ur-Mage'),
+      foot: '+25%',
+      meta,
+      lines: [
+        t('esrelic.buff.velothi.desc', '+25% Spell Power, +15 Spell Pierce, -75% weapon blow damage.'),
+      ],
+      tipFoot: null,
+    });
+  }
+
   return chips;
 }
 
@@ -874,6 +1355,17 @@ export function esRelicDebugSnapshot(entity, nowMinute) {
       display: displaySkillValue(entity, SKILLS.Mysticism),
       foldMod: entity._mods?.skills?.[SKILLS.Mysticism] ?? 0,
     },
+    skills: {
+      shortBlade: displaySkillValue(entity, SKILLS.ShortBlade),
+      longBlade: displaySkillValue(entity, SKILLS.LongBlade),
+      blunt: displaySkillValue(entity, SKILLS.BluntWeapon),
+    },
+    fatigue: {
+      cur: entity.stats ? Math.trunc((entity.fatigue ?? 0) / FATIGUE_MULTIPLIER) : (entity.fatigue ?? 0),
+      max: entity.stats ? Math.trunc(maxFatigue(entity) / FATIGUE_MULTIPLIER) : (entity.maxFatigue ?? 0),
+      raw: entity.fatigue ?? 0,
+      rawMax: entity.stats ? maxFatigue(entity) : (entity.maxFatigue ?? 0),
+    },
     resist: {
       magicFold: entity._mods?.resist?.magic ?? 0,
       magicEffective: effectiveMagicResist(entity),
@@ -891,6 +1383,10 @@ export function esRelicDebugSnapshot(entity, nowMinute) {
       maxMagicka: maxMp,
     },
     boots: bootsBlindingState(entity),
+    activeBlockOn: activeBlockOn(),
+    dawnfang: state.dawnfangKills,
+    stagBeastKills: state.stagBeastKills,
+    gambolpuddy: state.gambolpuddy,
     status: esRelicStatus(now),
   };
 }

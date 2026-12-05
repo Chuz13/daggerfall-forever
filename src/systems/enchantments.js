@@ -409,6 +409,35 @@ const DISGUISE_ENCHANT_SPELL = Object.freeze({
   ],
 });
 
+const ANIMATE_DEAD_ENCHANT_SPELL = Object.freeze({
+  index: -47,
+  name: 'Animate Dead',
+  icon: 25,
+  rangeType: 1,
+  element: 4,
+  tag: 'некро',
+  tags: ['некро', 'necro'],
+  necro: true,
+  custom: true,
+  effects: [
+    {
+      type: 47,
+      subType: 255,
+      durationBase: 0,
+      durationMod: 0,
+      durationPerLevel: 1,
+      chanceBase: 0,
+      chanceMod: 0,
+      chancePerLevel: 1,
+      magnitudeBaseLow: 0,
+      magnitudeBaseHigh: 0,
+      magnitudeLevelBase: 0,
+      magnitudeLevelHigh: 0,
+      magnitudePerLevel: 1,
+    },
+  ],
+});
+
 function instantiateHeldSpell({ param, entity, item, ctx, nowMinutes }, recast) {
   const record = ctx?.spellsByIndex?.()?.get?.(param) ?? (param === -54 ? DISGUISE_ENCHANT_SPELL : null);
   if (!record) return;
@@ -550,7 +579,9 @@ const REGISTRY = new Map([
         // HOME-MAGIC (not DFU's: a departure, Port-Ledger A): where the host bars casting (a visitor in another's online
         // home), the item's spell does not go - the host says why - and the item spends no durability on it
         if (ctx?.castBarred?.()) return null;
-        const record = ctx?.spellsByIndex?.()?.get?.(param) ?? (param === -54 ? DISGUISE_ENCHANT_SPELL : null);
+        const record =
+          ctx?.spellsByIndex?.()?.get?.(param) ??
+          (param === -54 ? DISGUISE_ENCHANT_SPELL : param === -47 ? ANIMATE_DEAD_ENCHANT_SPELL : null);
         if (record) {
           if (record.rangeType === 0) ctx?.applySpellToSelf?.(record, entity, item);
           else ctx?.setReadySpell?.(record, item);
