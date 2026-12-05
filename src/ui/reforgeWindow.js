@@ -786,7 +786,10 @@ export function mountReforgeWindow(host, deps) {
           'span',
           'broker-set',
           es.found
-            ? t('esrelic.codex.foundDay', '{cat} · found on day {day}', { cat: es.category, day: es.day })
+            ? t('esrelic.codex.foundDay', '{cat} · found on day {day}', {
+              cat: es.category ? es.category[0].toUpperCase() + es.category.slice(1) : '',
+              day: es.day,
+            })
             : es.hint,
         ),
       );
@@ -807,7 +810,10 @@ export function mountReforgeWindow(host, deps) {
       if (esPicked.found) {
         if (esPicked.power) ul.append(el('li', null, esPicked.power));
         if (esPicked.lore) ul.append(el('li', null, esPicked.lore));
-        ul.append(el('li', null, t('esrelic.codex.foundDay', '{cat} · found on day {day}', { cat: esPicked.category, day: esPicked.day })));
+        ul.append(el('li', null, t('esrelic.codex.foundDay', '{cat} · found on day {day}', {
+          cat: esPicked.category ? esPicked.category[0].toUpperCase() + esPicked.category.slice(1) : '',
+          day: esPicked.day,
+        })));
       } else {
         ul.append(el('li', null, t('esrelic.codex.notFound', 'Not yet found')));
       }

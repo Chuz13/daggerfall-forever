@@ -11238,74 +11238,90 @@ miniLoc.smuggler_reef.name,"Smugglarrevet"
 miniLoc.sunken_atoll_shrine.name,"Översvämmad atoll"
 miniLoc.abandoned_watch_fort.name,"Vittrande gränsfäste"
 miniLoc.flooded_catacomb.name,"Fuktigt benhus"
-living.holdup.titleHighway,"Landsvägskapten"
-living.holdup.titleAlley,"Nattsyndikatets boss"
+living.holdup.titleHighway,Landsvägskapten
+living.holdup.titleAlley,Nattsyndikatets boss
 living.holdup.header,"=== BAKHÅLL: {name} ({title}, {count} banditer) ==="
 living.holdup.greetRoadDay,"""Pengarna eller livet! Töm pungen och klä av dig naken, annars blöder du på gatstenen!"""
 living.holdup.greetRoadNight,"""Mörkret är vår allierade, resenär. Släpp varje mynt och allt du bär på dig — nu!"""
 living.holdup.greetTownNight,"""Fel gränd efter utegångsförbud, vän. Lämna ditt guld och allt på kroppen, annars skär vi dig tyst!"""
 living.holdup.greetWildNight,"""Långt från varje vakttorn, vandrare! Ta av rustningen och släng pungen i dammet!"""
-living.holdup.optSurrender,"Ge upp allt (förlora allt guld och buren utrustning; behåll uppdragsföremål)"
-living.holdup.optFight,"Dra stål och slåss mot gänget!"
-living.holdup.optStreetwise,"Prata undre världen-språk (Streetwise + Personality + Luck)"
-living.holdup.optIntimidate,"Skräm dem att backa (Strength + Vapen/Streetwise + Nivå)"
+living.holdup.optSurrender,Ge upp allt (förlora allt guld och buren utrustning; behåll uppdragsföremål)
+living.holdup.optFight,Dra stål och slåss mot gänget!
+living.holdup.optStreetwise,Prata undre världen-språk (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Skräm dem att backa (Strength + Vapen/Streetwise + Nivå)
 living.holdup.optBribe,"Köp dig fri med en andel ({gold}g, Mercantile + Personality)"
-living.holdup.optDuel,"Utmana ledaren 1-mot-1 (Etiquette / Long Blade + Personality)"
+living.holdup.optDuel,Utmana ledaren 1-mot-1 (Etiquette / Long Blade + Personality)
 living.holdup.optMagic,"Släpp lös en arkan blixt ({cost} Magicka, Destruction / Illusion)"
-living.holdup.optEscape,"Smit in i skuggorna (Stealth / Running + Agility)"
+living.holdup.optEscape,Smit in i skuggorna (Stealth / Running + Agility)
 living.holdup.resStripped,"De rånar dig naken och försvinner i mörkret (-{gold}g, -{items} burna föremål)."
 living.holdup.resPauper,"Utan något att stjäla slår de ner dig i dammet och går (-{hp} Hälsa, -{fatigue} Uthållighet)."
-living.holdup.resFight,"Banditerna drar sina klingor och rycker närmare!"
+living.holdup.resFight,Banditerna drar sina klingor och rycker närmare!
 living.holdup.resStreetTriumph,"De erkänner ditt rykte i undre världen, backar och delar byte (+{gold}g, +Dryck, +2 Undre världen Ry)!"
-living.holdup.resStreetSuccess,"Du talar deras språk. Ledaren nickar och kallar tillbaka gänget."
-living.holdup.resStreetPartialGold,"De låter dig passera mot en mindre ölslant (-{gold}g)."
-living.holdup.resStreetPartialSlap,"Med tomma fickor knuffar de dig åt sidan och låter dig gå (-{fatigue} Uthållighet)."
-living.holdup.resStreetFail,"Ledaren hånar ditt skryt — gänget anfaller!"
-living.holdup.resStreetCrit,"Din förolämpning gör gänget rasande! De stormar dig (-{fatigue} Uthållighet)."
+living.holdup.resStreetSuccess,Du talar deras språk. Ledaren nickar och kallar tillbaka gänget.
+living.holdup.resStreetPartialGold,De låter dig passera mot en mindre ölslant (-{gold}g).
+living.holdup.resStreetPartialSlap,Med tomma fickor knuffar de dig åt sidan och låter dig gå (-{fatigue} Uthållighet).
+living.holdup.resStreetFail,Ledaren hånar ditt skryt — gänget anfaller!
+living.holdup.resStreetCrit,Din förolämpning gör gänget rasande! De stormar dig (-{fatigue} Uthållighet).
 living.holdup.resIntimTriumph,"Skrämda av din närvaro flyr de och tappar en stulen pung (+{gold}g, +2 Ry)!"
 living.holdup.resIntimSuccess,"Ledaren mäter dig, spottar och beordrar reträtt."
-living.holdup.resIntimPartial,"{fled} fegisar flyr ut i natten! Bara ledaren och kärnan stannar."
-living.holdup.resIntimFail,"De skrattar dig i ansiktet och drar stål!"
-living.holdup.resIntimCrit,"De genomskådar din bluff och slår först (-{fatigue} Uthållighet)!"
-living.holdup.resBribeTriumph,"Du prutar ner tullen till hälften (-{gold}g) och får deras märke ({hours}h Vägkoll)!"
-living.holdup.resBribeSuccess,"De stoppar guldet i fickan (-{gold}g) och smälter in i skuggorna."
+living.holdup.resIntimPartial,{fled} fegisar flyr ut i natten! Bara ledaren och kärnan stannar.
+living.holdup.resIntimFail,De skrattar dig i ansiktet och drar stål!
+living.holdup.resIntimCrit,De genomskådar din bluff och slår först (-{fatigue} Uthållighet)!
+living.holdup.resBribeTriumph,Du prutar ner tullen till hälften (-{gold}g) och får deras märke ({hours}h Vägkoll)!
+living.holdup.resBribeSuccess,De stoppar guldet i fickan (-{gold}g) och smälter in i skuggorna.
 living.holdup.resBribePartial,"De pressar ur en större andel (-{gold}g), men rör inte din utrustning."
 living.holdup.resBribeFail,"""Inte nog guld för besväret!"" Gänget anfaller!"
-living.holdup.resDuelTriumph,"Gänget backar för en 1-mot-1 duell — den övermodige ledaren lämnar en blotta!"
-living.holdup.resDuelSuccess,"Ledaren antar utmaningen och vinkar tillbaka gänget för 1-mot-1!"
-living.holdup.resDuelPartial,"De flesta backar undan och lämnar bara ledaren och {count} livvakter!"
+living.holdup.resDuelTriumph,Gänget backar för en 1-mot-1 duell — den övermodige ledaren lämnar en blotta!
+living.holdup.resDuelSuccess,Ledaren antar utmaningen och vinkar tillbaka gänget för 1-mot-1!
+living.holdup.resDuelPartial,De flesta backar undan och lämnar bara ledaren och {count} livvakter!
 living.holdup.resDuelFail,"""Heder? Vi är strupskärare!"" Hela gänget anfaller!"
-living.holdup.resDuelCrit,"De hånar din utmaning och stormar alla på en gång (-{fatigue} Uthållighet)!"
-living.holdup.resMagicTriumph,"Din arkana smäll skingrar de vidskepliga banditerna i panik (+{gold}g)!"
-living.holdup.resMagicSuccess,"Bländad av trolldomsljus bryter gänget samman och flyr!"
-living.holdup.resMagicPartial,"Din besvärjelse skingrar {fled} banditer och sveder resten!"
+living.holdup.resDuelCrit,De hånar din utmaning och stormar alla på en gång (-{fatigue} Uthållighet)!
+living.holdup.resMagicTriumph,Din arkana smäll skingrar de vidskepliga banditerna i panik (+{gold}g)!
+living.holdup.resMagicSuccess,Bländad av trolldomsljus bryter gänget samman och flyr!
+living.holdup.resMagicPartial,Din besvärjelse skingrar {fled} banditer och sveder resten!
 living.holdup.resMagicFail,"Din besvärjelse sveder några, men gänget stormar genom röken!"
-living.holdup.resMagicCrit,"Din besvärjelse misslyckas! Banditerna rusar mot dig (-{fatigue} Uthållighet)."
-living.holdup.resEscapeTriumph,"Du försvinner i mörkret och knycker en tung pung på vägen ut (+{gold}g)!"
-living.holdup.resEscapeSuccess,"Du smiter förbi deras inringning in i skuggorna (-{fatigue} Uthållighet)."
+living.holdup.resMagicCrit,Din besvärjelse misslyckas! Banditerna rusar mot dig (-{fatigue} Uthållighet).
+living.holdup.resEscapeTriumph,Du försvinner i mörkret och knycker en tung pung på vägen ut (+{gold}g)!
+living.holdup.resEscapeSuccess,Du smiter förbi deras inringning in i skuggorna (-{fatigue} Uthållighet).
 living.holdup.resEscapePartial,"Du bryter dig ut genom snåren med ett skrapmärke (-{hp} Hälsa, -{fatigue} Uthållighet)."
-living.holdup.resEscapeFail,"De skar av din flyktväg! Slåss (-{fatigue} Uthållighet)."
-living.holdup.cleared,"Du besegrade {name} och banditgänget! (+2 Regionalt Ry)"
+living.holdup.resEscapeFail,De skar av din flyktväg! Slåss (-{fatigue} Uthållighet).
+living.holdup.cleared,Du besegrade {name} och banditgänget! (+2 Regionalt Ry)
 living.holdup.kinGreet,"""Sänk klingorna! En av våra egna — vi rånar inte våra egna. Gå i fred, vän."""
 living.holdup.kingpinGreet,"""Vid skuggorna — det är ni! Förlåt bakhållet, boss. Ta den här andelen ({gold}g) som tribut och gå i fred!"""
-living.holdup.kinOptPeace,"Nicka och skiljs i fred"
-living.holdup.kingpinOptPeace,"Ta emot tributen ({gold}g) och skiljs i fred"
-living.holdup.kinOptAttack,"Förråd dem och anfall ändå! (-20 Undre världen / Tjuvgille Ry)"
+living.holdup.kinOptPeace,Nicka och skiljs i fred
+living.holdup.kingpinOptPeace,Ta emot tributen ({gold}g) och skiljs i fred
+living.holdup.kinOptAttack,Förråd dem och anfall ändå! (-20 Undre världen / Tjuvgille Ry)
 living.holdup.kinResPeace,"Banditerna hälsar, sticker klingorna i skidan och smälter in i skuggorna."
-living.holdup.kingpinResTribute,"Ledaren överräcker en tung tributpung (+{gold}g) och drar tillbaka gänget med respekt."
+living.holdup.kingpinResTribute,Ledaren överräcker en tung tributpung (+{gold}g) och drar tillbaka gänget med respekt.
 living.holdup.kinResBetray,"""Förrädare! Vågar du vända dig mot dina egna?!"" Det rasande gänget anfaller! (-20 Undre världen / Tjuvgille Ry)"
-features.coloredAo.title,"Färgad omgivningsocklusion"
-features.coloredAo.note,"Multi-bounce färgad AO: håller hörn färgrika i stället för grå och dämpar mörkning på solbelysta ytor."
-features.characterShading.title,"Förbättrad karaktärsbelysning"
+features.coloredAo.title,Färgad omgivningsocklusion
+features.coloredAo.note,Multi-bounce färgad AO: håller hörn färgrika i stället för grå och dämpar mörkning på solbelysta ytor.
+features.characterShading.title,Förbättrad karaktärsbelysning
 features.characterShading.note,"Ger 3D-karaktärer och förstapersonsvapen himmel/mark-trilight, diskret kantljus och rustningsglans."
-features.atmosphericFog.title,"Atmosfärisk dimma"
-features.atmosphericFog.note,"Lägger till varmt solsken i fjärrdis och lätt dimma i låga dalar och nära vatten."
-features.atmosphericFog.full,"Full"
-features.atmosphericFog.sun,"Endast solsken"
-features.waterCaustics.title,"Vattenkaustik"
+features.atmosphericFog.title,Atmosfärisk dimma
+features.atmosphericFog.note,Lägger till varmt solsken i fjärrdis och lätt dimma i låga dalar och nära vatten.
+features.atmosphericFog.full,Full
+features.atmosphericFog.sun,Endast solsken
+features.waterCaustics.title,Vattenkaustik
 features.waterCaustics.note,"Projicerar glittrande solljusmönster på grunda flodbäddar, dammar och undervattensterräng."
-features.foliageBacklight.title,"Motljus i lövverk"
-features.foliageBacklight.note,"Låter solljus lysa mjukt genom gräs och löv när du tittar mot solen."
+features.foliageBacklight.title,Motljus i lövverk
+features.foliageBacklight.note,Låter solljus lysa mjukt genom gräs och löv när du tittar mot solen.
+"features.playerLightShadows.title","Skuggor från spelarens ljus"
+"features.playerLightShadows.note","Dynamiska skuggor från fackla, lykta och Ljus-besvärjelse. Medel (256) är mjuk och lätt; Hög (512) är skarpare."
+"features.playerLightShadows.medium","Medel (256)"
+"features.playerLightShadows.high","Hög (512)"
+"features.surfaceDetail.title","Ytans mikrodetaljer"
+"features.surfaceDetail.note","Procedurell mikro-bump nära kameran, grovhet/cavity, torr sol-Fresnel och snöglitter."
+"features.filmicGrading.title","AgX filmisk gradering"
+"features.filmicGrading.note","AgX tonemapping för naturlig eld och magi samt subtil split-toning."
+"features.dualKawaseBloom.title","Dual-Kawase bloom"
+"features.dualKawaseBloom.note","Flerskalig bloom-pyramid med tät kärna och mjuk gloria runt facklor, fönster och besvärjelser."
+"features.sunContactShadows.title","Solkontaktskuggor"
+"features.sunContactShadows.note","Lägger till skarpa kontaktskuggor på kort avstånd under fötter, trappsteg, lister och föremål i solljus."
+"features.fxaa.title","FXAA-kantutjämning"
+"features.fxaa.note","Jämnar ut taggiga silhuetter och tunna kanter i den förbättrade renderaren. Hoppas automatiskt över i retroläge."
+"features.casSharpening.title","FidelityFX CAS-skärpa"
+"features.casSharpening.note","Kontrastadaptiv skärpa som återställer texturdetaljer i nativ upplösning och vid Render Scale under 100 %. Avstängd i retroläge."
 apotheosis.preach.topicLabel,"Predika din tro"
 apotheosis.preach.qPolite,"Gode medborgare av {region}, vill du höra en stilla välsignelse av min gudomlighet?"
 apotheosis.preach.qNormal,"Har du hört om det nya förbundet som sprider sig i {region}?"
@@ -11465,48 +11481,104 @@ apotheosis.endgame.wpnTierLine,"Härskarrelik (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 vapenskada"
 apotheosis.endgame.wpnHitLine,"+25 träffchans"
 apotheosis.endgame.wpnUnbreakableLine,"Oförstörbar · Viktlös · Bunden"
+"hud.status.staggered","Vacklande"
+"hud.status.staggeredTip","Vacklande: kort avbrott av vapen/besvärjelser och +15 % tagen skada."
+"living.repTarget.regionLaw","Lag i {region}"
+"living.repTarget.commoners","Allmoge"
+"living.repTarget.merchants","Köpmän"
+"living.repTarget.scholars","Lärda"
+"living.repTarget.nobility","Adel"
+"living.repTarget.underworld","Undre världen"
+"living.repTarget.supernatural","Övernaturliga"
+"living.repTarget.guildMembers","Skråmedlemmar"
+"living.repTarget.magesGuild","Magikerskrået"
+"living.repTarget.thievesGuild","Tjuvskrået"
+"living.repTarget.fightersGuild","Krigarskrået"
+"living.repTarget.darkBrotherhood","Mörka Brödraskapet"
+"living.repTarget.temples","Tempel"
+"living.repTarget.knightlyOrders","Riddarordnar"
+"features.regionalRiskZones.title","Regionala riskzoner"
+"features.regionalRiskZones.note","Skalar fiendens styrka och elitchans efter regionens hotnivå."
+"features.regionalRiskZones.off","Av (enhetlig)"
+"features.regionalRiskZones.standard","Standard"
+"features.regionalRiskZones.harsh","Hård"
+"regionRisk.tier.heartland","Kärnland"
+"regionRisk.tier.frontier","Gränsland"
+"regionRisk.tier.wilds","Vildmark"
+"regionRisk.tier.perilous","Livsfarlig"
+"regionRisk.map.lineBase","Hot: {tier} (Nivå {roman})"
+"regionRisk.map.lineScaled","Hot: {tier} (Nivå {roman} · +{dmgPct}% skada, +{hpPct}% HP)"
+"menu.settings.diffPreset.name","Svårighetsförval"
+"menu.settings.diffPreset.note","Ställer in dödlighet, regional risk, hjältskalning, taktisk vackling, trupper och drag tillsammans."
+"menu.settings.diffPreset.effect","Gäller direkt för nyuppkomna fiender och möten."
+"menu.settings.diffPreset.classic","Klassisk DFU"
+"menu.settings.diffPreset.balanced","Balanserad DFF"
+"menu.settings.diffPreset.veteran","Veteran"
+"menu.settings.diffPreset.hardcore","Hardcore"
+"features.heroThreatScaling.title","Hjältehotsskalning"
+"features.heroThreatScaling.note","Skalar fiender mot hjältar från nivå 5 (Tidig), nivå 10 (Klassisk) eller stänger av."
+"features.heroThreatScaling.off","Av (Vanilla)"
+"features.heroThreatScaling.classic","Klassisk (Niv. 10+)"
+"features.heroThreatScaling.early","Tidig (Niv. 5+)"
+"features.tacticalStagger.title","Taktisk vackling & signaler"
+"features.tacticalStagger.note","Aktiverar telegraferade slag från nivå 5, hård spelarvackling och nedslagningar."
+"features.tacticalStagger.classic","Klassisk (Niv. 10+, mjuk)"
+"features.tacticalStagger.tactical","Taktisk (Niv. 5+, hård)"
+"features.tacticalPacks.title","Taktiska fiendegrupper"
+"features.tacticalPacks.note","Sätter samman läger och fort med tanks, bågskyttar, magiker och befälhavare."
+"features.tacticalPacks.effect","Gäller för nya möten och fort."
 living.nemesis.optYield,"[Ge upp] Köp ut kontraktet helt ({gold} guld)"
 living.nemesis.yieldPaid,"{name} tar emot ditt guld: ""Din skuld är betald. Be att våra vägar inte korsas igen."""
 living.nemesis.yieldBroke,"{name} hånar din tomma börs: ""Du har inte ens råd med ditt eget liv! Dö, hund!"""
-features.activeBlock.title,"Active block & parry"
+"features.combatFeel.title","Combat impact feel"
+"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
+"features.combatFeel.off","Off"
+"features.combatFeel.subtle","Subtle"
+"features.combatFeel.modern","Modern"
+"features.combatHitstop.title","Hitstop & micro slow-mo"
+"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
+"features.combatHitstop.off","Off"
+"features.combatHitstop.hitstop","Hitstop only"
+"features.combatHitstop.full","Full"
+features.activeBlock.title,Active block & parry
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,"Modern mouse combat"
+features.modernMouseCombat.title,Modern mouse combat
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,"Guard broken!"
-features.combatBloodLens.title,"Directional camera blood"
+combat.guardBroken,Guard broken!
+features.combatBloodLens.title,Directional camera blood
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,"Off"
-features.combatBloodLens.subtle,"Subtle"
-features.combatBloodLens.vermintide,"Vermintide"
-features.combatParryGlint.title,"Indikator för klassiska fiendeattacker"
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Subtle
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Indikator för klassiska fiendeattacker
 features.combatParryGlint.note,"Markerar vanliga närstridssvingar riktade mot dig (av, guldig kontur eller liten grå prick ovanför fienden). Enhanced AIs specialattacker behåller sin egen markering."
-features.combatParryGlint.off,"Av"
-features.combatParryGlint.outline,"Kontur"
-features.combatParryGlint.icon,"Prick ovanför"
-menu.settings.combatPreset.name,"Combat feel preset"
+features.combatParryGlint.off,Av
+features.combatParryGlint.outline,Kontur
+features.combatParryGlint.icon,Prick ovanför
+menu.settings.combatPreset.name,Combat feel preset
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,"Takes effect at once."
-menu.settings.combatPreset.classic,"Classic DFU"
-menu.settings.combatPreset.subtle,"Subtle"
-menu.settings.combatPreset.vermintide,"Vermintide"
-features.combatFeel.title,"Impact recoil & camera shake"
+menu.settings.combatPreset.effect,Takes effect at once.
+menu.settings.combatPreset.classic,Classic DFU
+menu.settings.combatPreset.subtle,Subtle
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Impact recoil & camera shake
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,"Melee sparks & crit flash"
+features.combatSparks.title,Melee sparks & crit flash
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,"Combat hitmarker"
+features.combatHitmarker.title,Combat hitmarker
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,"Impact audio layers"
+features.combatAudio.title,Impact audio layers
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,"Directional damage arcs"
-features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
-features.combatBackstabWhoosh.title,"Rear attack audio warning"
-features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
-features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
-features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
-features.combatKillstreak.title,"Killstreak callouts"
-features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+features.combatDamageArcs.title,Directional damage arcs
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Rear attack audio warning
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Low-HP crimson edge pulse
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Killstreak callouts
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
 broker.coven.daedricReliquary,"Daedriskt relikvarium"
 broker.coven.daedricReliquarySub,"12 Glöd + 3 Stjärnglas -> Oupphittad daedrisk ES-relik"
 broker.coven.reliquaryPrice,"{e} Glöd + {g} Glas"

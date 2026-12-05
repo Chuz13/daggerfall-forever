@@ -11238,74 +11238,90 @@ miniLoc.smuggler_reef.name,"Scogliera dei contrabbandieri"
 miniLoc.sunken_atoll_shrine.name,"Atollo sommerso"
 miniLoc.abandoned_watch_fort.name,"Forte di confine in rovina"
 miniLoc.flooded_catacomb.name,"Ossario umido"
-living.holdup.titleHighway,"Capitano di strada"
-living.holdup.titleAlley,"Capo del sindacato notturno"
+living.holdup.titleHighway,Capitano di strada
+living.holdup.titleAlley,Capo del sindacato notturno
 living.holdup.header,"=== IMBOSCATA: {name} ({title}, {count} briganti) ==="
 living.holdup.greetRoadDay,"""Fermo lì! Svuota la borsa e spogliati fino alla pelle, o sanguinerai sul selciato!"""
 living.holdup.greetRoadNight,"""L'oscurità è nostra alleata, viaggiatore. Lascia ogni moneta e ogni pezzo d'equipaggiamento — ora!"""
 living.holdup.greetTownNight,"""Vicolo sbagliato dopo il coprifuoco, amico. Lascia l'oro e tutto ciò che indossi, o ti sgozziamo in silenzio!"""
 living.holdup.greetWildNight,"""Lontano da ogni torre di guardia, viandante! Togliti l'armatura e getta la borsa nella polvere!"""
-living.holdup.optSurrender,"Arrenditi e cedi tutto (perdi tutto l'oro e l'equipaggiamento indossato; tieni oggetti missione)"
-living.holdup.optFight,"Estrai l'acciaio e combatti la banda!"
-living.holdup.optStreetwise,"Parla in gergo criminale (Streetwise + Personality + Luck)"
-living.holdup.optIntimidate,"Intimidiscili per farli arretrare (Strength + Arma/Streetwise + Livello)"
+living.holdup.optSurrender,Arrenditi e cedi tutto (perdi tutto l'oro e l'equipaggiamento indossato; tieni oggetti missione)
+living.holdup.optFight,Estrai l'acciaio e combatti la banda!
+living.holdup.optStreetwise,Parla in gergo criminale (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Intimidiscili per farli arretrare (Strength + Arma/Streetwise + Livello)
 living.holdup.optBribe,"Comprali con una quota ({gold} oro, Mercantile + Personality)"
-living.holdup.optDuel,"Sfida il capo 1 contro 1 (Etiquette / Long Blade + Personality)"
+living.holdup.optDuel,Sfida il capo 1 contro 1 (Etiquette / Long Blade + Personality)
 living.holdup.optMagic,"Scatena un lampo arcano ({cost} Magicka, Destruction / Illusion)"
-living.holdup.optEscape,"Scatta nell'ombra (Stealth / Running + Agility)"
+living.holdup.optEscape,Scatta nell'ombra (Stealth / Running + Agility)
 living.holdup.resStripped,"Ti spogliano completamente e svaniscono nel buio (-{gold} oro, -{items} oggetti indossati)."
 living.holdup.resPauper,"Non trovando nulla da rubare, ti picchiano nella polvere e se ne vanno (-{hp} Salute, -{fatigue} Fatica)."
-living.holdup.resFight,"I briganti sguainano le lame e si avvicinano!"
+living.holdup.resFight,I briganti sguainano le lame e si avvicinano!
 living.holdup.resStreetTriumph,"Riconoscono la tua fama nel sottobosco, arretrano e dividono il bottino (+{gold} oro, +Pozione, +2 Rep. Malavita)!"
-living.holdup.resStreetSuccess,"Parli la loro lingua. Il capo annuisce e richiama la banda."
-living.holdup.resStreetPartialGold,"Ti lasciano passare dopo una piccola quota per la birra (-{gold} oro)."
+living.holdup.resStreetSuccess,Parli la loro lingua. Il capo annuisce e richiama la banda.
+living.holdup.resStreetPartialGold,Ti lasciano passare dopo una piccola quota per la birra (-{gold} oro).
 living.holdup.resStreetPartialSlap,"Con le tasche vuote, ti spintonano via e ti lasciano andare (-{fatigue} Fatica)."
-living.holdup.resStreetFail,"Il capo deride la tua spavalderia — la banda attacca!"
-living.holdup.resStreetCrit,"Il tuo insulto fa infuriare la banda! Ti caricano (-{fatigue} Fatica)."
+living.holdup.resStreetFail,Il capo deride la tua spavalderia — la banda attacca!
+living.holdup.resStreetCrit,Il tuo insulto fa infuriare la banda! Ti caricano (-{fatigue} Fatica).
 living.holdup.resIntimTriumph,"Terrorizzati dalla tua presenza, fuggono lasciando cadere una borsa (+{gold} oro, +2 Rep.)!"
 living.holdup.resIntimSuccess,"Il capo ti squadra, sputa a terra e ordina la ritirata."
-living.holdup.resIntimPartial,"{fled} codardi fuggono nella notte! Restano solo il capo e i tagliagole fidati."
-living.holdup.resIntimFail,"Ti ridono in faccia ed estraggono l'acciaio!"
-living.holdup.resIntimCrit,"Smascherano il tuo bluff e colpiscono per primi (-{fatigue} Fatica)!"
-living.holdup.resBribeTriumph,"Dimezzi il pedaggio (-{gold} oro) e ottieni il loro marchio ({hours}h Info Strade)!"
-living.holdup.resBribeSuccess,"Intascano il tuo oro (-{gold} oro) e si dileguano nelle ombre."
+living.holdup.resIntimPartial,{fled} codardi fuggono nella notte! Restano solo il capo e i tagliagole fidati.
+living.holdup.resIntimFail,Ti ridono in faccia ed estraggono l'acciaio!
+living.holdup.resIntimCrit,Smascherano il tuo bluff e colpiscono per primi (-{fatigue} Fatica)!
+living.holdup.resBribeTriumph,Dimezzi il pedaggio (-{gold} oro) e ottieni il loro marchio ({hours}h Info Strade)!
+living.holdup.resBribeSuccess,Intascano il tuo oro (-{gold} oro) e si dileguano nelle ombre.
 living.holdup.resBribePartial,"Ti estorcono una quota maggiore (-{gold} oro), ma non toccano il tuo equipaggiamento."
 living.holdup.resBribeFail,"""Troppo poco oro per il disturbo!"" La banda attacca!"
-living.holdup.resDuelTriumph,"La banda arretra per un duello 1 contro 1 — il capo troppo sicuro lascia un varco!"
-living.holdup.resDuelSuccess,"Il capo accetta la sfida e fa arretrare la banda per un duello 1 contro 1!"
+living.holdup.resDuelTriumph,La banda arretra per un duello 1 contro 1 — il capo troppo sicuro lascia un varco!
+living.holdup.resDuelSuccess,Il capo accetta la sfida e fa arretrare la banda per un duello 1 contro 1!
 living.holdup.resDuelPartial,"Quasi tutti arretrano, lasciando solo il capo e {count} guardie del corpo!"
 living.holdup.resDuelFail,"""Onore? Siamo tagliagole!"" Tutta la banda carica!"
-living.holdup.resDuelCrit,"Deridono la tua sfida e caricano tutti insieme (-{fatigue} Fatica)!"
-living.holdup.resMagicTriumph,"La tua esplosione arcana disperde i briganti superstiziosi (+{gold} oro)!"
+living.holdup.resDuelCrit,Deridono la tua sfida e caricano tutti insieme (-{fatigue} Fatica)!
+living.holdup.resMagicTriumph,La tua esplosione arcana disperde i briganti superstiziosi (+{gold} oro)!
 living.holdup.resMagicSuccess,"Accecata dalla luce arcana, la banda si spezza e fugge!"
-living.holdup.resMagicPartial,"Il tuo incantesimo disperde {fled} briganti e brucia gli altri!"
+living.holdup.resMagicPartial,Il tuo incantesimo disperde {fled} briganti e brucia gli altri!
 living.holdup.resMagicFail,"Il tuo incantesimo bruciacchia qualche nemico, ma la banda carica nel fumo!"
-living.holdup.resMagicCrit,"Il tuo incantesimo fallisce! I briganti ti assalgono (-{fatigue} Fatica)."
-living.holdup.resEscapeTriumph,"Svanisci nel buio sfilando una pesante borsa mentre fuggi (+{gold} oro)!"
-living.holdup.resEscapeSuccess,"Sgusci oltre il loro accerchiamento nelle ombre (-{fatigue} Fatica)."
+living.holdup.resMagicCrit,Il tuo incantesimo fallisce! I briganti ti assalgono (-{fatigue} Fatica).
+living.holdup.resEscapeTriumph,Svanisci nel buio sfilando una pesante borsa mentre fuggi (+{gold} oro)!
+living.holdup.resEscapeSuccess,Sgusci oltre il loro accerchiamento nelle ombre (-{fatigue} Fatica).
 living.holdup.resEscapePartial,"Ti apri un varco tra i cespugli subendo un colpo di striscio (-{hp} Salute, -{fatigue} Fatica)."
-living.holdup.resEscapeFail,"Tagliano la tua via di fuga! Combatti (-{fatigue} Fatica)."
-living.holdup.cleared,"Hai sconfitto {name} e la sua banda! (+2 Rep. regionale)"
+living.holdup.resEscapeFail,Tagliano la tua via di fuga! Combatti (-{fatigue} Fatica).
+living.holdup.cleared,Hai sconfitto {name} e la sua banda! (+2 Rep. regionale)
 living.holdup.kinGreet,"""Giù le lame! È uno dei nostri — non derubiamo i fratelli. Vai in pace, amico."""
 living.holdup.kingpinGreet,"""Per le ombre — sei tu! Perdona l'imboscata, capo. Prendi questa quota ({gold} oro) come tributo e passa in pace!"""
-living.holdup.kinOptPeace,"Annuire e separarsi in pace"
-living.holdup.kingpinOptPeace,"Accettare il tributo ({gold} oro) e andarsene in pace"
-living.holdup.kinOptAttack,"Tradirli e attaccare comunque! (-20 Rep. Malavita / Gilda dei Ladri)"
+living.holdup.kinOptPeace,Annuire e separarsi in pace
+living.holdup.kingpinOptPeace,Accettare il tributo ({gold} oro) e andarsene in pace
+living.holdup.kinOptAttack,Tradirli e attaccare comunque! (-20 Rep. Malavita / Gilda dei Ladri)
 living.holdup.kinResPeace,"I briganti salutano, rinfoderano le lame e svaniscono nell'ombra."
-living.holdup.kingpinResTribute,"Il capo porge una pesante borsa di tributo (+{gold} oro) e ritira la banda con rispetto."
+living.holdup.kingpinResTribute,Il capo porge una pesante borsa di tributo (+{gold} oro) e ritira la banda con rispetto.
 living.holdup.kinResBetray,"""Traditore! Osi colpire i tuoi compagni?!"" La banda furiosa attacca! (-20 Rep. Malavita / Gilda dei Ladri)"
-features.coloredAo.title,"Occlusione ambientale a colori"
-features.coloredAo.note,"AO a colori multi-rimbalzo: mantiene gli angoli ricchi di colore invece che grigi e attenua lo scurimento al sole."
-features.characterShading.title,"Illuminazione migliorata dei personaggi"
+features.coloredAo.title,Occlusione ambientale a colori
+features.coloredAo.note,AO a colori multi-rimbalzo: mantiene gli angoli ricchi di colore invece che grigi e attenua lo scurimento al sole.
+features.characterShading.title,Illuminazione migliorata dei personaggi
 features.characterShading.note,"Aggiunge luce trilight cielo/suolo, leggero rim light e riflessi sulle armature a personaggi 3D e armi in prima persona."
-features.atmosphericFog.title,"Nebbia atmosferica"
-features.atmosphericFog.note,"Aggiunge un caldo bagliore solare nella foschia lontana e leggera nebbia nelle valli e vicino all’acqua."
-features.atmosphericFog.full,"Completa"
-features.atmosphericFog.sun,"Solo bagliore solare"
-features.waterCaustics.title,"Caustiche dell’acqua"
+features.atmosphericFog.title,Nebbia atmosferica
+features.atmosphericFog.note,Aggiunge un caldo bagliore solare nella foschia lontana e leggera nebbia nelle valli e vicino all’acqua.
+features.atmosphericFog.full,Completa
+features.atmosphericFog.sun,Solo bagliore solare
+features.waterCaustics.title,Caustiche dell’acqua
 features.waterCaustics.note,"Proietta riflessi solari scintillanti su fondali bassi, stagni e terreno subacqueo."
-features.foliageBacklight.title,"Controluce del fogliame"
-features.foliageBacklight.note,"Lascia filtrare dolcemente la luce del sole attraverso erba e chiome guardando verso il sole."
+features.foliageBacklight.title,Controluce del fogliame
+features.foliageBacklight.note,Lascia filtrare dolcemente la luce del sole attraverso erba e chiome guardando verso il sole.
+"features.playerLightShadows.title","Ombre della luce del giocatore"
+"features.playerLightShadows.note","Ombre dinamiche da torcia, lanterna e incantesimo Luce. Medio (256) è morbido e leggero; Alto (512) è più nitido."
+"features.playerLightShadows.medium","Medio (256)"
+"features.playerLightShadows.high","Alto (512)"
+"features.surfaceDetail.title","Microdettaglio superfici"
+"features.surfaceDetail.note","Micro-rilievo procedurale vicino, ruvidità/cavità, Fresnel solare secco e scintillio della neve."
+"features.filmicGrading.title","Color grading filmico AgX"
+"features.filmicGrading.note","Tonemapping filmico AgX per fuoco e magia naturali con leggero split-toning."
+"features.dualKawaseBloom.title","Bloom Dual-Kawase"
+"features.dualKawaseBloom.note","Piramide bloom multiscala con nucleo compatto e alone morbido attorno a torce, finestre e incantesimi."
+"features.sunContactShadows.title","Ombre di contatto solari"
+"features.sunContactShadows.note","Aggiunge ombre di contatto nitide a corto raggio sotto piedi, gradini, cornici e oggetti alla luce del sole."
+"features.fxaa.title","Smussatura bordi FXAA"
+"features.fxaa.note","Ammorbidisce le scalettature su sagome e spigoli sottili nel renderer migliorato. Disattivato automaticamente in modalità Retro."
+"features.casSharpening.title","Nitidezza FidelityFX CAS"
+"features.casSharpening.note","Nitidezza adattiva al contrasto che ripristina i dettagli delle texture a risoluzione nativa e con Render Scale sotto il 100%. Disattivato in modalità Retro."
 apotheosis.preach.topicLabel,"Predica la tua Fede"
 apotheosis.preach.qPolite,"Buon cittadino di {region}, ascolterai la quiete benedizione della mia divinità?"
 apotheosis.preach.qNormal,"Hai sentito parlare del nuovo patto che si diffonde in {region}?"
@@ -11465,48 +11481,104 @@ apotheosis.endgame.wpnTierLine,"Reliquia Sovrana (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 danni arma"
 apotheosis.endgame.wpnHitLine,"+25 probabilità di colpire"
 apotheosis.endgame.wpnUnbreakableLine,"Indistruttibile · Senza peso · Vincolata"
+"hud.status.staggered","Barcollante"
+"hud.status.staggeredTip","Barcollante: breve interruzione arma/incantesimo e +15% danni subiti."
+"living.repTarget.regionLaw","Legge di {region}"
+"living.repTarget.commoners","Popolani"
+"living.repTarget.merchants","Mercanti"
+"living.repTarget.scholars","Studiosi"
+"living.repTarget.nobility","Nobiltà"
+"living.repTarget.underworld","Malavita"
+"living.repTarget.supernatural","Esseri soprannaturali"
+"living.repTarget.guildMembers","Membri delle gilde"
+"living.repTarget.magesGuild","Gilda dei Maghi"
+"living.repTarget.thievesGuild","Gilda dei Ladri"
+"living.repTarget.fightersGuild","Gilda dei Guerrieri"
+"living.repTarget.darkBrotherhood","Confraternita Oscura"
+"living.repTarget.temples","Templi"
+"living.repTarget.knightlyOrders","Ordini cavallereschi"
+"features.regionalRiskZones.title","Zone di rischio regionale"
+"features.regionalRiskZones.note","Scala la forza dei nemici e la probabilità di élite in base al livello della regione."
+"features.regionalRiskZones.off","Disattivato (uniforme)"
+"features.regionalRiskZones.standard","Standard"
+"features.regionalRiskZones.harsh","Duro"
+"regionRisk.tier.heartland","Cuore del regno"
+"regionRisk.tier.frontier","Frontiera"
+"regionRisk.tier.wilds","Terre selvagge"
+"regionRisk.tier.perilous","Pericoloso"
+"regionRisk.map.lineBase","Minaccia: {tier} (Liv. {roman})"
+"regionRisk.map.lineScaled","Minaccia: {tier} (Liv. {roman} · +{dmgPct}% danni, +{hpPct}% PV)"
+"menu.settings.diffPreset.name","Preimpostazione difficoltà"
+"menu.settings.diffPreset.note","Imposta insieme letalità, rischio regionale, scala eroe, stordimento tattico, squadre e tratti."
+"menu.settings.diffPreset.effect","Si applica subito ai nuovi nemici e incontri."
+"menu.settings.diffPreset.classic","DFU Classico"
+"menu.settings.diffPreset.balanced","DFF Bilanciato"
+"menu.settings.diffPreset.veteran","Veterano"
+"menu.settings.diffPreset.hardcore","Hardcore"
+"features.heroThreatScaling.title","Scala minaccia eroe"
+"features.heroThreatScaling.note","Scala i nemici rispetto agli eroi dal livello 5 (Presto), 10 (Classico) o disattiva."
+"features.heroThreatScaling.off","Disattivato (Vanilla)"
+"features.heroThreatScaling.classic","Classico (Liv. 10+)"
+"features.heroThreatScaling.early","Presto (Liv. 5+)"
+"features.tacticalStagger.title","Stordimento tattico e segnali"
+"features.tacticalStagger.note","Attiva colpi telegrafati dal liv. 5, blocco duro del giocatore e atterramenti."
+"features.tacticalStagger.classic","Classico (Liv. 10+, lieve)"
+"features.tacticalStagger.tactical","Tattico (Liv. 5+, duro)"
+"features.tacticalPacks.title","Squadre nemiche tattiche"
+"features.tacticalPacks.note","Compone accampamenti e forti con tank, arcieri, maghi e comandanti."
+"features.tacticalPacks.effect","Ha effetto su nuovi incontri e forti."
 living.nemesis.optYield,"[Arresa] Riscatta il contratto per intero ({gold} oro)"
 living.nemesis.yieldPaid,"{name} accetta il tuo oro: ""Il tuo debito è saldato. Prega che le nostre strade non si incrocino più."""
 living.nemesis.yieldBroke,"{name} deride la tua borsa vuota: ""Non puoi permetterti nemmeno la tua vita! Muori, cane!"""
-features.activeBlock.title,"Blocco e parata attivi"
+"features.combatFeel.title","Impatto di combattimento"
+"features.combatFeel.note","Aggiunge molle direzionali di camera e arma, scossa d’impatto, scintille d’acciaio e critici, hitmarker stile Vermintide, strati audio e sangue nemico ai bordi dello schermo."
+"features.combatFeel.off","No"
+"features.combatFeel.subtle","Leggero"
+"features.combatFeel.modern","Moderno"
+"features.combatHitstop.title","Hitstop e micro rallentatore"
+"features.combatHitstop.note","Breve fermo d’impatto su colpi pesanti, critici e uccisioni, raro rallentatore sull’ultimo nemico o élite e colpi alle spalle, archi direzionali di danno e avviso audio posteriore."
+"features.combatHitstop.off","No"
+"features.combatHitstop.hitstop","Solo hitstop"
+"features.combatHitstop.full","Completo"
+features.activeBlock.title,Blocco e parata attivi
 features.activeBlock.note,"Tieni premuto per parare con la Fatica, premi poco prima del colpo per deviare e stordire, o attacca in guardia per spingere."
-features.modernMouseCombat.title,"Combattimento moderno col mouse"
+features.modernMouseCombat.title,Combattimento moderno col mouse
 features.modernMouseCombat.note,"Clic sinistro attacca (e lancia incantesimi pronti), clic destro blocca e para, E interagisce. Off mantiene i controlli classici."
 input.action.blockParry,"Blocca / Para (tieni per bloccare, tocca per parare)"
-combat.guardBroken,"Guardia spezzata!"
-features.combatBloodLens.title,"Directional camera blood"
+combat.guardBroken,Guardia spezzata!
+features.combatBloodLens.title,Directional camera blood
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,"Off"
-features.combatBloodLens.subtle,"Leggero"
-features.combatBloodLens.vermintide,"Vermintide"
-features.combatParryGlint.title,"Indicatore attacchi nemici classici"
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Leggero
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Indicatore attacchi nemici classici
 features.combatParryGlint.note,"Segnala i normali caricamenti in mischia diretti verso di te (disattivato, contorno dorato o piccolo punto grigio sopra il nemico). Gli attacchi speciali di Enhanced AI mantengono il proprio bagliore."
-features.combatParryGlint.off,"Disattivato"
-features.combatParryGlint.outline,"Contorno"
-features.combatParryGlint.icon,"Punto sopra"
-menu.settings.combatPreset.name,"Combat feel preset"
+features.combatParryGlint.off,Disattivato
+features.combatParryGlint.outline,Contorno
+features.combatParryGlint.icon,Punto sopra
+menu.settings.combatPreset.name,Combat feel preset
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,"Takes effect at once."
-menu.settings.combatPreset.classic,"Classic DFU"
-menu.settings.combatPreset.subtle,"Subtle"
-menu.settings.combatPreset.vermintide,"Vermintide"
-features.combatFeel.title,"Impact recoil & camera shake"
+menu.settings.combatPreset.effect,Takes effect at once.
+menu.settings.combatPreset.classic,Classic DFU
+menu.settings.combatPreset.subtle,Subtle
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Impact recoil & camera shake
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,"Melee sparks & crit flash"
+features.combatSparks.title,Melee sparks & crit flash
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,"Combat hitmarker"
+features.combatHitmarker.title,Combat hitmarker
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,"Impact audio layers"
+features.combatAudio.title,Impact audio layers
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,"Directional damage arcs"
-features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
-features.combatBackstabWhoosh.title,"Rear attack audio warning"
-features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
-features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
-features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
-features.combatKillstreak.title,"Killstreak callouts"
-features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+features.combatDamageArcs.title,Directional damage arcs
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Rear attack audio warning
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Low-HP crimson edge pulse
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Killstreak callouts
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
 broker.coven.daedricReliquary,"Reliquiario daedrico"
 broker.coven.daedricReliquarySub,"12 Braci + 3 Vetro stellare -> Reliquia daedrica ES non trovata"
 broker.coven.reliquaryPrice,"{e} Braci + {g} Vetro"

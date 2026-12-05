@@ -11238,74 +11238,90 @@ miniLoc.smuggler_reef.name,"Rạn san hô buôn lậu"
 miniLoc.sunken_atoll_shrine.name,"Đảo san hô chìm"
 miniLoc.abandoned_watch_fort.name,"Pháo đài biên giới đổ nát"
 miniLoc.flooded_catacomb.name,"Hầm hài cốt ẩm ướt"
-living.holdup.titleHighway,"Thủ lĩnh đường cái"
-living.holdup.titleAlley,"Trùm băng đêm"
+living.holdup.titleHighway,Thủ lĩnh đường cái
+living.holdup.titleAlley,Trùm băng đêm
 living.holdup.header,"=== PHỤC KÍCH: {name} ({title}, {count} tên cướp) ==="
 living.holdup.greetRoadDay,"""Tiền hay mạng! Dốc sạch túi và lột hết đồ trên người ra, nếu không sẽ đổ máu trên đường!"""
 living.holdup.greetRoadNight,"""Bóng tối là đồng minh của ta, lữ khách. Bỏ lại từng đồng xu và mọi thứ đang mặc — ngay!"""
 living.holdup.greetTownNight,"""Nhầm hẻm sau giờ giới nghiêm rồi bạn. Để lại vàng và đồ trên người, hoặc bọn ta xử gọn!"""
 living.holdup.greetWildNight,"""Cách xa mọi tháp canh rồi, kẻ lang thang! Cởi giáp và ném túi tiền xuống đất!"""
-living.holdup.optSurrender,"Đầu hàng và giao nộp hết (mất toàn bộ vàng và đồ đang mặc; giữ vật phẩm nhiệm vụ)"
-living.holdup.optFight,"Rút vũ khí chiến đấu với cả băng!"
-living.holdup.optStreetwise,"Nói chuyện kiểu giang hồ (Streetwise + Personality + Luck)"
-living.holdup.optIntimidate,"Đe dọa buộc chúng rút lui (Strength + Vũ khí/Streetwise + Cấp)"
+living.holdup.optSurrender,Đầu hàng và giao nộp hết (mất toàn bộ vàng và đồ đang mặc; giữ vật phẩm nhiệm vụ)
+living.holdup.optFight,Rút vũ khí chiến đấu với cả băng!
+living.holdup.optStreetwise,Nói chuyện kiểu giang hồ (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Đe dọa buộc chúng rút lui (Strength + Vũ khí/Streetwise + Cấp)
 living.holdup.optBribe,"Hối lộ một phần ({gold}v, Mercantile + Personality)"
-living.holdup.optDuel,"Thách đấu thủ lĩnh 1 chọi 1 (Etiquette / Long Blade + Personality)"
+living.holdup.optDuel,Thách đấu thủ lĩnh 1 chọi 1 (Etiquette / Long Blade + Personality)
 living.holdup.optMagic,"Phóng tia chớp phép thuật ({cost} Magicka, Destruction / Illusion)"
-living.holdup.optEscape,"Lẩn vào bóng tối (Stealth / Running + Agility)"
+living.holdup.optEscape,Lẩn vào bóng tối (Stealth / Running + Agility)
 living.holdup.resStripped,"Chúng lột sạch đồ của bạn rồi biến mất vào bóng đêm (-{gold}v, -{items} món đang mặc)."
 living.holdup.resPauper,"Không có gì để cướp, chúng đánh bạn nhừ tử rồi bỏ đi (-{hp} Máu, -{fatigue} Thể lực)."
-living.holdup.resFight,"Lũ cướp rút đao và áp sát!"
+living.holdup.resFight,Lũ cướp rút đao và áp sát!
 living.holdup.resStreetTriumph,"Chúng nể uy danh giang hồ của bạn, rút lui và chia phần (+{gold}v, +Thuốc, +2 Danh tiếng Ngầm)!"
-living.holdup.resStreetSuccess,"Bạn nói đúng ngôn ngữ của chúng. Thủ lĩnh gật đầu gọi cả băng rút."
-living.holdup.resStreetPartialGold,"Chúng cho bạn qua sau khi lấy ít tiền uống rượu (-{gold}v)."
+living.holdup.resStreetSuccess,Bạn nói đúng ngôn ngữ của chúng. Thủ lĩnh gật đầu gọi cả băng rút.
+living.holdup.resStreetPartialGold,Chúng cho bạn qua sau khi lấy ít tiền uống rượu (-{gold}v).
 living.holdup.resStreetPartialSlap,"Túi rỗng tuếch, chúng đẩy bạn ra rồi cho đi (-{fatigue} Thể lực)."
-living.holdup.resStreetFail,"Thủ lĩnh cười nhạo lời khoác lác — cả băng tấn công!"
-living.holdup.resStreetCrit,"Lời xúc phạm khiến cả băng nổi điên! Chúng lao vào (-{fatigue} Thể lực)."
+living.holdup.resStreetFail,Thủ lĩnh cười nhạo lời khoác lác — cả băng tấn công!
+living.holdup.resStreetCrit,Lời xúc phạm khiến cả băng nổi điên! Chúng lao vào (-{fatigue} Thể lực).
 living.holdup.resIntimTriumph,"Khiếp sợ trước uy thế của bạn, chúng bỏ chạy và làm rơi túi tiền (+{gold}v, +2 Danh tiếng)!"
 living.holdup.resIntimSuccess,"Thủ lĩnh đánh giá bạn, nhổ nước bọt rồi ra lệnh rút lui."
-living.holdup.resIntimPartial,"{fled} kẻ hèn nhát bỏ chạy vào màn đêm! Chỉ còn thủ lĩnh và đám tay chân cứng."
-living.holdup.resIntimFail,"Chúng cười vào mặt bạn và rút kiếm!"
-living.holdup.resIntimCrit,"Chúng nhìn thấu đòn gió và ra tay trước (-{fatigue} Thể lực)!"
-living.holdup.resBribeTriumph,"Bạn mặc cả giảm nửa tiền chuộc (-{gold}v) và nhận dấu hiệu bảo kê ({hours}g Tin Đường)!"
-living.holdup.resBribeSuccess,"Chúng bỏ túi số vàng (-{gold}v) rồi biến vào bóng tối."
+living.holdup.resIntimPartial,{fled} kẻ hèn nhát bỏ chạy vào màn đêm! Chỉ còn thủ lĩnh và đám tay chân cứng.
+living.holdup.resIntimFail,Chúng cười vào mặt bạn và rút kiếm!
+living.holdup.resIntimCrit,Chúng nhìn thấu đòn gió và ra tay trước (-{fatigue} Thể lực)!
+living.holdup.resBribeTriumph,Bạn mặc cả giảm nửa tiền chuộc (-{gold}v) và nhận dấu hiệu bảo kê ({hours}g Tin Đường)!
+living.holdup.resBribeSuccess,Chúng bỏ túi số vàng (-{gold}v) rồi biến vào bóng tối.
 living.holdup.resBribePartial,"Chúng vòi phần lớn hơn (-{gold}v), nhưng không đụng đến trang bị của bạn."
 living.holdup.resBribeFail,"""Không đủ vàng cho công sức của bọn ta!"" Cả băng tấn công!"
-living.holdup.resDuelTriumph,"Cả băng lùi lại cho trận đấu 1-1 — tên thủ lĩnh tự phụ để lộ sơ hở!"
-living.holdup.resDuelSuccess,"Thủ lĩnh nhận lời thách đấu và ra hiệu cho đàn em lùi lại đấu 1-1!"
+living.holdup.resDuelTriumph,Cả băng lùi lại cho trận đấu 1-1 — tên thủ lĩnh tự phụ để lộ sơ hở!
+living.holdup.resDuelSuccess,Thủ lĩnh nhận lời thách đấu và ra hiệu cho đàn em lùi lại đấu 1-1!
 living.holdup.resDuelPartial,"Phần lớn lùi lại, chỉ còn thủ lĩnh và {count} vệ sĩ!"
 living.holdup.resDuelFail,"""Danh dự? Bọn ta là đồ tể!"" Cả băng lao lên!"
-living.holdup.resDuelCrit,"Chúng chế nhạo lời thách đấu và xông lên cùng lúc (-{fatigue} Thể lực)!"
-living.holdup.resMagicTriumph,"Vụ nổ phép thuật làm lũ cướp mê tín hoảng loạn bỏ chạy (+{gold}v)!"
+living.holdup.resDuelCrit,Chúng chế nhạo lời thách đấu và xông lên cùng lúc (-{fatigue} Thể lực)!
+living.holdup.resMagicTriumph,Vụ nổ phép thuật làm lũ cướp mê tín hoảng loạn bỏ chạy (+{gold}v)!
 living.holdup.resMagicSuccess,"Bị ánh sáng ma thuật làm lóa mắt, cả băng tan rã bỏ chạy!"
-living.holdup.resMagicPartial,"Phép thuật đánh tan {fled} tên và làm bỏng số còn lại!"
+living.holdup.resMagicPartial,Phép thuật đánh tan {fled} tên và làm bỏng số còn lại!
 living.holdup.resMagicFail,"Phép thuật chỉ làm sém vài tên, cả băng vẫn xông qua làn khói!"
-living.holdup.resMagicCrit,"Phép thuật thất bại! Lũ cướp lao vào (-{fatigue} Thể lực)."
-living.holdup.resEscapeTriumph,"Bạn biến mất vào bóng tối và cuỗm một túi tiền nặng trên đường thoát (+{gold}v)!"
-living.holdup.resEscapeSuccess,"Bạn lách khỏi vòng vây vào bóng tối (-{fatigue} Thể lực)."
+living.holdup.resMagicCrit,Phép thuật thất bại! Lũ cướp lao vào (-{fatigue} Thể lực).
+living.holdup.resEscapeTriumph,Bạn biến mất vào bóng tối và cuỗm một túi tiền nặng trên đường thoát (+{gold}v)!
+living.holdup.resEscapeSuccess,Bạn lách khỏi vòng vây vào bóng tối (-{fatigue} Thể lực).
 living.holdup.resEscapePartial,"Bạn phá vây qua bụi rậm, bị sượt một đòn (-{hp} Máu, -{fatigue} Thể lực)."
-living.holdup.resEscapeFail,"Chúng chặn đường thoát của bạn rồi! Chiến đấu thôi (-{fatigue} Thể lực)."
-living.holdup.cleared,"Bạn đã đánh bại {name} và băng cướp! (+2 Danh tiếng vùng)"
+living.holdup.resEscapeFail,Chúng chặn đường thoát của bạn rồi! Chiến đấu thôi (-{fatigue} Thể lực).
+living.holdup.cleared,Bạn đã đánh bại {name} và băng cướp! (+2 Danh tiếng vùng)
 living.holdup.kinGreet,"""Hạ đao xuống! Người nhà cả — ta không cướp anh em mình. Đi bình an nhé, bạn."""
 living.holdup.kingpinGreet,"""Nhờ bóng tối — là ngài! Xin thứ lỗi vì đã phục kích, đại ca. Xin nhận phần này ({gold}v) làm lễ vật và bình an qua đường!"""
-living.holdup.kinOptPeace,"Gật đầu và chia tay trong hòa bình"
-living.holdup.kingpinOptPeace,"Nhận lễ vật ({gold}v) và chia tay trong hòa bình"
-living.holdup.kinOptAttack,"Phản bội và vẫn tấn công! (-20 Danh tiếng Ngầm / Hội Trộm)"
+living.holdup.kinOptPeace,Gật đầu và chia tay trong hòa bình
+living.holdup.kingpinOptPeace,Nhận lễ vật ({gold}v) và chia tay trong hòa bình
+living.holdup.kinOptAttack,Phản bội và vẫn tấn công! (-20 Danh tiếng Ngầm / Hội Trộm)
 living.holdup.kinResPeace,"Lũ cướp chào kính, tra kiếm vào vỏ rồi tan vào bóng tối."
-living.holdup.kingpinResTribute,"Thủ lĩnh dâng túi lễ vật nặng (+{gold}v) và kính cẩn rút cả băng đi."
+living.holdup.kingpinResTribute,Thủ lĩnh dâng túi lễ vật nặng (+{gold}v) và kính cẩn rút cả băng đi.
 living.holdup.kinResBetray,"""Kẻ phản bội! Ngươi dám đánh người nhà à?!"" Cả băng phẫn nộ lao vào! (-20 Danh tiếng Ngầm / Hội Trộm)"
-features.coloredAo.title,"Che khuất môi trường có màu"
-features.coloredAo.note,"AO đa phản xạ có màu: giữ góc cạnh giàu màu sắc thay vì xám xịt và làm dịu độ tối trên bề mặt có nắng."
-features.characterShading.title,"Chiếu sáng nhân vật nâng cao"
+features.coloredAo.title,Che khuất môi trường có màu
+features.coloredAo.note,AO đa phản xạ có màu: giữ góc cạnh giàu màu sắc thay vì xám xịt và làm dịu độ tối trên bề mặt có nắng.
+features.characterShading.title,Chiếu sáng nhân vật nâng cao
 features.characterShading.note,"Thêm ánh sáng trời/đất trilight, viền sáng nhẹ và độ bóng giáp cho nhân vật 3D và vũ khí góc nhìn thứ nhất."
-features.atmosphericFog.title,"Sương mù khí quyển"
+features.atmosphericFog.title,Sương mù khí quyển
 features.atmosphericFog.note,"Thêm ánh nắng ấm trong màn sương xa và sương mỏng ở thung lũng thấp, gần mặt nước."
-features.atmosphericFog.full,"Đầy đủ"
-features.atmosphericFog.sun,"Chỉ ánh nắng xa"
-features.waterCaustics.title,"Tán xạ đáy nước"
+features.atmosphericFog.full,Đầy đủ
+features.atmosphericFog.sun,Chỉ ánh nắng xa
+features.waterCaustics.title,Tán xạ đáy nước
 features.waterCaustics.note,"Chiếu hoa văn ánh nắng lấp lánh lên lòng sông nông, ao hồ và địa hình dưới nước."
-features.foliageBacklight.title,"Ánh sáng xuyên tán lá"
-features.foliageBacklight.note,"Giúp ánh nắng xuyên nhẹ qua cỏ và tán lá khi bạn nhìn về phía mặt trời."
+features.foliageBacklight.title,Ánh sáng xuyên tán lá
+features.foliageBacklight.note,Giúp ánh nắng xuyên nhẹ qua cỏ và tán lá khi bạn nhìn về phía mặt trời.
+"features.playerLightShadows.title","Đổ bóng ánh sáng người chơi"
+"features.playerLightShadows.note","Đổ bóng động từ đuốc, đèn lồng và phép Ánh sáng. Trung bình (256) mềm và nhẹ; Cao (512) sắc nét hơn."
+"features.playerLightShadows.medium","Trung bình (256)"
+"features.playerLightShadows.high","Cao (512)"
+"features.surfaceDetail.title","Vi chi tiết bề mặt"
+"features.surfaceDetail.note","Tạo độ nổi vi mô gần camera, độ nhám, Fresnel nắng khô và ánh lấp lánh trên tuyết."
+"features.filmicGrading.title","Chỉnh màu điện ảnh AgX"
+"features.filmicGrading.note","Ánh xạ tông AgX cho lửa và phép thuật tự nhiên cùng split-toning tinh tế."
+"features.dualKawaseBloom.title","Bloom Dual-Kawase"
+"features.dualKawaseBloom.note","Kim tự tháp bloom đa tầng với lõi sắc nét và quầng sáng mềm quanh đuốc, cửa sổ và phép thuật."
+"features.sunContactShadows.title","Bóng tiếp xúc dưới nắng"
+"features.sunContactShadows.note","Thêm bóng tiếp xúc cự ly gần sắc nét dưới chân, bậc thang, gờ tường và vật thể dưới ánh nắng."
+"features.fxaa.title","Khử răng cưa FXAA"
+"features.fxaa.note","Làm mượt đường viền răng cưa và cạnh mảnh trong trình kết xuất nâng cao. Tự động bỏ qua ở Chế độ Retro."
+"features.casSharpening.title","Làm nét FidelityFX CAS"
+"features.casSharpening.note","Làm nét thích ứng tương phản giúp khôi phục độ chi tiết vân bề mặt ở độ phân giải gốc và khi Render Scale dưới 100%. Bỏ qua ở Chế độ Retro."
 apotheosis.preach.topicLabel,"Giảng Đạo Đức Tin"
 apotheosis.preach.qPolite,"Công dân lương thiện của {region}, ngươi có muốn nghe lời chúc phúc của thần linh mới trỗi dậy không?"
 apotheosis.preach.qNormal,"Ngươi đã nghe lời giao ước mới đang lan khắp {region} chưa?"
@@ -11465,48 +11481,104 @@ apotheosis.endgame.wpnTierLine,"Thánh Tích Tối Thượng (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 Sát thương vũ khí"
 apotheosis.endgame.wpnHitLine,"+25 Tỷ lệ đánh trúng"
 apotheosis.endgame.wpnUnbreakableLine,"Bất hoại · Không trọng lượng · Gắn kết"
+"hud.status.staggered","Choáng váng"
+"hud.status.staggeredTip","Choáng váng: gián đoạn ngắn vũ khí/phép thuật và +15% sát thương nhận vào."
+"living.repTarget.regionLaw","Luật pháp {region}"
+"living.repTarget.commoners","Thường dân"
+"living.repTarget.merchants","Thương nhân"
+"living.repTarget.scholars","Học giả"
+"living.repTarget.nobility","Quý tộc"
+"living.repTarget.underworld","Thế giới ngầm"
+"living.repTarget.supernatural","Siêu nhiên"
+"living.repTarget.guildMembers","Thành viên hội"
+"living.repTarget.magesGuild","Hội Pháp sư"
+"living.repTarget.thievesGuild","Hội Đạo chích"
+"living.repTarget.fightersGuild","Hội Chiến binh"
+"living.repTarget.darkBrotherhood","Huynh đệ Bóng tối"
+"living.repTarget.temples","Đền thờ"
+"living.repTarget.knightlyOrders","Hội Hiệp sĩ"
+"features.regionalRiskZones.title","Khu vực rủi ro theo vùng"
+"features.regionalRiskZones.note","Điều chỉnh sức mạnh kẻ địch và tỉ lệ tinh anh theo cấp độ nguy hiểm của từng vùng."
+"features.regionalRiskZones.off","Tắt (đồng nhất)"
+"features.regionalRiskZones.standard","Tiêu chuẩn"
+"features.regionalRiskZones.harsh","Khắc nghiệt"
+"regionRisk.tier.heartland","Vùng trung tâm"
+"regionRisk.tier.frontier","Biên thùy"
+"regionRisk.tier.wilds","Vùng hoang dã"
+"regionRisk.tier.perilous","Hiểm họa"
+"regionRisk.map.lineBase","Mối đe dọa: {tier} (Cấp {roman})"
+"regionRisk.map.lineScaled","Mối đe dọa: {tier} (Cấp {roman} · +{dmgPct}% ST, +{hpPct}% HP)"
+"menu.settings.diffPreset.name","Thiết lập độ khó"
+"menu.settings.diffPreset.note","Chỉnh đồng bộ độ sát thương, rủi ro vùng, tăng tiến anh hùng, choáng chiến thuật và đội hình địch."
+"menu.settings.diffPreset.effect","Áp dụng ngay cho kẻ địch và chạm trán mới."
+"menu.settings.diffPreset.classic","DFU Cổ điển"
+"menu.settings.diffPreset.balanced","DFF Cân bằng"
+"menu.settings.diffPreset.veteran","Cựu binh"
+"menu.settings.diffPreset.hardcore","Khắc nghiệt"
+"features.heroThreatScaling.title","Tăng tiến theo Anh hùng"
+"features.heroThreatScaling.note","Tăng sức mạnh kẻ địch từ cấp 5 (Sớm), cấp 10 (Cổ điển), hoặc tắt."
+"features.heroThreatScaling.off","Tắt (Vanilla)"
+"features.heroThreatScaling.classic","Cổ điển (Cấp 10+)"
+"features.heroThreatScaling.early","Sớm (Cấp 5+)"
+"features.tacticalStagger.title","Choáng chiến thuật & Báo hiệu"
+"features.tacticalStagger.note","Bật đòn báo trước từ cấp 5+, choáng cứng người chơi và đánh ngã."
+"features.tacticalStagger.classic","Cổ điển (Cấp 10+, Nhẹ)"
+"features.tacticalStagger.tactical","Chiến thuật (Cấp 5+, Cứng)"
+"features.tacticalPacks.title","Đội hình địch chiến thuật"
+"features.tacticalPacks.note","Tạo trại và pháo đài gồm đỡ đòn, cung thủ, pháp sư và chỉ huy."
+"features.tacticalPacks.effect","Có hiệu lực cho chạm trán và pháo đài mới."
 living.nemesis.optYield,"[Đầu hàng] Chuộc toàn bộ hợp đồng ({gold} vàng)"
 living.nemesis.yieldPaid,"{name} nhận vàng của ngươi: ""Món nợ đã xong. Cầu nguyện đừng bao giờ gặp lại ta nữa."""
 living.nemesis.yieldBroke,"{name} cười khẩy vào túi rỗng của ngươi: ""Ngay cả mạng sống của mình cũng không mua nổi! Chết đi, đồ chó!"""
-features.activeBlock.title,"Active block & parry"
+"features.combatFeel.title","Combat impact feel"
+"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
+"features.combatFeel.off","Off"
+"features.combatFeel.subtle","Subtle"
+"features.combatFeel.modern","Modern"
+"features.combatHitstop.title","Hitstop & micro slow-mo"
+"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
+"features.combatHitstop.off","Off"
+"features.combatHitstop.hitstop","Hitstop only"
+"features.combatHitstop.full","Full"
+features.activeBlock.title,Active block & parry
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,"Modern mouse combat"
+features.modernMouseCombat.title,Modern mouse combat
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,"Guard broken!"
-features.combatBloodLens.title,"Directional camera blood"
+combat.guardBroken,Guard broken!
+features.combatBloodLens.title,Directional camera blood
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,"Off"
-features.combatBloodLens.subtle,"Subtle"
-features.combatBloodLens.vermintide,"Vermintide"
-features.combatParryGlint.title,"Classic enemy attack indicator"
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Subtle
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Classic enemy attack indicator
 features.combatParryGlint.note,"Marks ordinary melee attack wind-ups aimed at you (off, warm-gold outline, or a small grey dot above the enemy). Enhanced AI special telegraphed attacks keep their own highlights."
-features.combatParryGlint.off,"Off"
-features.combatParryGlint.outline,"Outline"
-features.combatParryGlint.icon,"Overhead dot"
-menu.settings.combatPreset.name,"Combat feel preset"
+features.combatParryGlint.off,Off
+features.combatParryGlint.outline,Outline
+features.combatParryGlint.icon,Overhead dot
+menu.settings.combatPreset.name,Combat feel preset
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,"Takes effect at once."
-menu.settings.combatPreset.classic,"Classic DFU"
-menu.settings.combatPreset.subtle,"Subtle"
-menu.settings.combatPreset.vermintide,"Vermintide"
-features.combatFeel.title,"Impact recoil & camera shake"
+menu.settings.combatPreset.effect,Takes effect at once.
+menu.settings.combatPreset.classic,Classic DFU
+menu.settings.combatPreset.subtle,Subtle
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Impact recoil & camera shake
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,"Melee sparks & crit flash"
+features.combatSparks.title,Melee sparks & crit flash
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,"Combat hitmarker"
+features.combatHitmarker.title,Combat hitmarker
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,"Impact audio layers"
+features.combatAudio.title,Impact audio layers
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,"Directional damage arcs"
-features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
-features.combatBackstabWhoosh.title,"Rear attack audio warning"
-features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
-features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
-features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
-features.combatKillstreak.title,"Killstreak callouts"
-features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+features.combatDamageArcs.title,Directional damage arcs
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Rear attack audio warning
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Low-HP crimson edge pulse
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Killstreak callouts
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
 broker.coven.daedricReliquary,"Thánh tích Daedric"
 broker.coven.daedricReliquarySub,"12 Than Hồng + 3 Thủy Tinh Sao -> Thánh vật Daedric ES chưa tìm thấy"
 broker.coven.reliquaryPrice,"{e} Than Hồng + {g} Thủy Tinh"

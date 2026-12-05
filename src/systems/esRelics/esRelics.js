@@ -244,8 +244,8 @@ registerItemUseHandler(591, (item, collection, /** @type {any} */ opts = {}) => 
   return {
     kind: 'text',
     text: t('esrelic.bittercup.used', 'You drink from the Bittercup. {hi} rises by 20, while {lo} falls by 20.', {
-      hi: t(`levelup.attr.${highKey}`, highKey),
-      lo: t(`levelup.attr.${lowKey}`, lowKey),
+      hi: t(`levelup.attr.${highKey}`, highKey[0].toUpperCase() + highKey.slice(1)),
+      lo: t(`levelup.attr.${lowKey}`, lowKey[0].toUpperCase() + lowKey.slice(1)),
     }),
   };
 });
@@ -1327,8 +1327,8 @@ export function esRelicHudChips(entity, nowMinute) {
     const gp = state.gambolpuddy;
     const rem = Math.max(0, (gp.nextRollMin ?? 0) - now);
     const foot = formatCdText(rem || 15);
-    const plusLabel = t(`esrelic.stat.${gp.plusStat}`, gp.plusStat);
-    const minusLabel = t(`esrelic.stat.${gp.minusStat}`, gp.minusStat);
+    const plusLabel = t(`esrelic.stat.${gp.plusStat}`, gp.plusStat[0].toUpperCase() + gp.plusStat.slice(1));
+    const minusLabel = t(`esrelic.stat.${gp.minusStat}`, gp.minusStat[0].toUpperCase() + gp.minusStat.slice(1));
     chips.push({
       key: 'mod:esrelic:gambolpuddy',
       kind: 'buff',

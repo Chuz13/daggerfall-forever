@@ -11238,74 +11238,90 @@ miniLoc.smuggler_reef.name,"밀수꾼의 암초"
 miniLoc.sunken_atoll_shrine.name,"가라앉은 환초"
 miniLoc.abandoned_watch_fort.name,"무너진 국경 요새"
 miniLoc.flooded_catacomb.name,"습한 납골당"
-living.holdup.titleHighway,"노상강도 두목"
-living.holdup.titleAlley,"밤의 조직 보스"
+living.holdup.titleHighway,노상강도 두목
+living.holdup.titleAlley,밤의 조직 보스
 living.holdup.header,"=== 매복: {name} ({title}, 산적 {count}명) ==="
 living.holdup.greetRoadDay,"""목숨이 아깝다면 돈과 장비를 몽땅 벗어 놓고 알몸이 되어라! 아니면 돌바닥에 피를 흘리게 될 거다!"""
 living.holdup.greetRoadNight,"""어둠은 우리 편이다, 나그네. 동전 한 푼, 착용한 장비 하나 남기지 말고 내려놔 — 당장!"""
 living.holdup.greetTownNight,"""통금 후에 골목을 잘못 들었군, 친구. 금화와 몸에 걸친 걸 다 내놓고 가라. 안 그러면 조용히 찔러주지!"""
 living.holdup.greetWildNight,"""경비탑에서 한참 떨어진 황야다! 갑옷을 벗고 돈주머니를 흙바닥에 던져라!"""
-living.holdup.optSurrender,"모든 것을 바치고 항복한다 (모든 금화와 착용 장비 상실 / 퀘스트 아이템 유지)"
-living.holdup.optFight,"무기를 뽑아 무리와 맞서 싸운다!"
-living.holdup.optStreetwise,"뒷세계 언어로 협상한다 (Streetwise + Personality + Luck)"
-living.holdup.optIntimidate,"위협해서 물러나게 만든다 (Strength + 무기/Streetwise + 레벨)"
+living.holdup.optSurrender,모든 것을 바치고 항복한다 (모든 금화와 착용 장비 상실 / 퀘스트 아이템 유지)
+living.holdup.optFight,무기를 뽑아 무리와 맞서 싸운다!
+living.holdup.optStreetwise,뒷세계 언어로 협상한다 (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,위협해서 물러나게 만든다 (Strength + 무기/Streetwise + 레벨)
 living.holdup.optBribe,"금화 일부로 매수한다 ({gold}G, Mercantile + Personality)"
-living.holdup.optDuel,"두목에게 1대1 결투를 신청한다 (Etiquette / Long Blade + Personality)"
+living.holdup.optDuel,두목에게 1대1 결투를 신청한다 (Etiquette / Long Blade + Personality)
 living.holdup.optMagic,"마법 섬광을 터뜨린다 ({cost} 매지카, Destruction / Illusion)"
-living.holdup.optEscape,"어둠 속으로 도주한다 (Stealth / Running + Agility)"
+living.holdup.optEscape,어둠 속으로 도주한다 (Stealth / Running + Agility)
 living.holdup.resStripped,"그들은 당신을 알몸으로 털고 어둠 속으로 사라졌다 (-{gold}G, 착용품 -{items}개)."
 living.holdup.resPauper,"훔칠 게 없자 흙바닥에서 당신을 구타한 뒤 떠났다 (-{hp} HP, -{fatigue} 피로)."
-living.holdup.resFight,"산적들이 칼날을 드러내고 포위망을 좁혀온다!"
+living.holdup.resFight,산적들이 칼날을 드러내고 포위망을 좁혀온다!
 living.holdup.resStreetTriumph,"뒷세계에서의 명성을 알아보고 물러나며 전리품을 나눈다 (+{gold}G, +포션, +2 뒷세계 평판)!"
-living.holdup.resStreetSuccess,"말이 통했다. 두목이 고개를 끄덕이며 부하들을 물린다."
-living.holdup.resStreetPartialGold,"술값 정도만 뜯기고 지나갈 수 있게 해준다 (-{gold}G)."
-living.holdup.resStreetPartialSlap,"빈 주머니를 확인하곤 한 대 쥐어박고 보내준다 (-{fatigue} 피로)."
-living.holdup.resStreetFail,"두목이 당신의 허세를 비웃는다 — 무리가 공격해 온다!"
-living.holdup.resStreetCrit,"당신의 모욕에 무리가 격분했다! 미처 대비하기 전에 덮쳐온다 (-{fatigue} 피로)."
+living.holdup.resStreetSuccess,말이 통했다. 두목이 고개를 끄덕이며 부하들을 물린다.
+living.holdup.resStreetPartialGold,술값 정도만 뜯기고 지나갈 수 있게 해준다 (-{gold}G).
+living.holdup.resStreetPartialSlap,빈 주머니를 확인하곤 한 대 쥐어박고 보내준다 (-{fatigue} 피로).
+living.holdup.resStreetFail,두목이 당신의 허세를 비웃는다 — 무리가 공격해 온다!
+living.holdup.resStreetCrit,당신의 모욕에 무리가 격분했다! 미처 대비하기 전에 덮쳐온다 (-{fatigue} 피로).
 living.holdup.resIntimTriumph,"당신의 기세에 겁먹은 산적들이 돈주머니를 떨어뜨리고 도망쳤다 (+{gold}G, +2 평판)!"
-living.holdup.resIntimSuccess,"두목이 당신을 훑어보더니 침을 뱉고 철수를 명한다."
-living.holdup.resIntimPartial,"겁쟁이 {fled}명이 밤 속으로 도망쳤다! 두목과 핵심 부하들만 남았다."
-living.holdup.resIntimFail,"코웃음을 치며 일제히 무기를 뽑는다!"
-living.holdup.resIntimCrit,"허세를 간파당해 선공을 허용했다 (-{fatigue} 피로)!"
-living.holdup.resBribeTriumph,"통행세를 절반으로 깎고 (-{gold}G) 그들의 표식을 얻었다 ({hours}시간 도로 정보)!"
-living.holdup.resBribeSuccess,"금화를 챙기고 (-{gold}G) 그림자 속으로 사라졌다."
-living.holdup.resBribePartial,"더 큰 몫을 뜯어갔지만 (-{gold}G) 장비는 건드리지 않았다."
+living.holdup.resIntimSuccess,두목이 당신을 훑어보더니 침을 뱉고 철수를 명한다.
+living.holdup.resIntimPartial,겁쟁이 {fled}명이 밤 속으로 도망쳤다! 두목과 핵심 부하들만 남았다.
+living.holdup.resIntimFail,코웃음을 치며 일제히 무기를 뽑는다!
+living.holdup.resIntimCrit,허세를 간파당해 선공을 허용했다 (-{fatigue} 피로)!
+living.holdup.resBribeTriumph,통행세를 절반으로 깎고 (-{gold}G) 그들의 표식을 얻었다 ({hours}시간 도로 정보)!
+living.holdup.resBribeSuccess,금화를 챙기고 (-{gold}G) 그림자 속으로 사라졌다.
+living.holdup.resBribePartial,더 큰 몫을 뜯어갔지만 (-{gold}G) 장비는 건드리지 않았다.
 living.holdup.resBribeFail,"""수고비도 안 되는군!"" 산적들이 공격한다!"
-living.holdup.resDuelTriumph,"1대1 결투를 위해 무리가 물러선다 — 방심한 두목이 빈틈을 보인다!"
-living.holdup.resDuelSuccess,"두목이 도전을 받아들이고 1대1 결투를 위해 부하들을 물렸다!"
-living.holdup.resDuelPartial,"대부분 물러나고 두목과 호위 {count}명만 남았다!"
+living.holdup.resDuelTriumph,1대1 결투를 위해 무리가 물러선다 — 방심한 두목이 빈틈을 보인다!
+living.holdup.resDuelSuccess,두목이 도전을 받아들이고 1대1 결투를 위해 부하들을 물렸다!
+living.holdup.resDuelPartial,대부분 물러나고 두목과 호위 {count}명만 남았다!
 living.holdup.resDuelFail,"""명예? 우린 목을 따는 놈들이다!"" 무리 전체가 돌격한다!"
-living.holdup.resDuelCrit,"도전을 비웃으며 일제히 달려든다 (-{fatigue} 피로)!"
-living.holdup.resMagicTriumph,"마법 폭발에 미신적인 산적들이 공황에 빠져 전리품을 버리고 도망쳤다 (+{gold}G)!"
-living.holdup.resMagicSuccess,"기괴한 빛에 눈이 멀어 산적 무리가 흩어져 도주한다!"
-living.holdup.resMagicPartial,"주문이 산적 {fled}명을 쫓아내고 나머지를 그을렸다!"
+living.holdup.resDuelCrit,도전을 비웃으며 일제히 달려든다 (-{fatigue} 피로)!
+living.holdup.resMagicTriumph,마법 폭발에 미신적인 산적들이 공황에 빠져 전리품을 버리고 도망쳤다 (+{gold}G)!
+living.holdup.resMagicSuccess,기괴한 빛에 눈이 멀어 산적 무리가 흩어져 도주한다!
+living.holdup.resMagicPartial,주문이 산적 {fled}명을 쫓아내고 나머지를 그을렸다!
 living.holdup.resMagicFail,"주문이 몇몇을 그을렸지만, 산적들이 연기를 뚫고 돌격한다!"
-living.holdup.resMagicCrit,"주문이 실패했다! 산적들이 덮쳐온다 (-{fatigue} 피로)."
-living.holdup.resEscapeTriumph,"어둠 속으로 사라지며 빠져나오는 길에 묵직한 돈주머니를 슬쩍했다 (+{gold}G)!"
-living.holdup.resEscapeSuccess,"포위망을 빠져나가 그림자 속으로 숨어들었다 (-{fatigue} 피로)."
+living.holdup.resMagicCrit,주문이 실패했다! 산적들이 덮쳐온다 (-{fatigue} 피로).
+living.holdup.resEscapeTriumph,어둠 속으로 사라지며 빠져나오는 길에 묵직한 돈주머니를 슬쩍했다 (+{gold}G)!
+living.holdup.resEscapeSuccess,포위망을 빠져나가 그림자 속으로 숨어들었다 (-{fatigue} 피로).
 living.holdup.resEscapePartial,"덤불을 뚫고 탈출했지만 스치는 일격을 맞았다 (-{hp} HP, -{fatigue} 피로)."
-living.holdup.resEscapeFail,"도주로가 차단됐다! 맞서 싸워라 (-{fatigue} 피로)."
-living.holdup.cleared,"{name}와 산적 무리를 물리쳤다! (+2 지역 평판)"
+living.holdup.resEscapeFail,도주로가 차단됐다! 맞서 싸워라 (-{fatigue} 피로).
+living.holdup.cleared,{name}와 산적 무리를 물리쳤다! (+2 지역 평판)
 living.holdup.kinGreet,"""칼을 거둬라! 우리 식구다 — 한패끼리 털 수는 없지. 평안히 가라, 친구."""
 living.holdup.kingpinGreet,"""그림자에 맹세코 — 당신이었군요! 매복을 용서하십시오, 두목. 이 몫({gold}G)을 공물로 받으시고 편히 지나가십시오!"""
-living.holdup.kinOptPeace,"고개를 끄덕이고 평화롭게 헤어진다"
-living.holdup.kingpinOptPeace,"공물({gold}G)을 받고 평화롭게 헤어진다"
-living.holdup.kinOptAttack,"배신하고 끝내 공격한다! (-20 뒷세계 / 도둑 길드 평판)"
-living.holdup.kinResPeace,"산적들이 경례하며 칼을 집어넣고 그림자 속으로 사라졌다."
-living.holdup.kingpinResTribute,"두목이 묵직한 공물 주머니(+{gold}G)를 건네고 정중히 무리를 물렸다."
+living.holdup.kinOptPeace,고개를 끄덕이고 평화롭게 헤어진다
+living.holdup.kingpinOptPeace,공물({gold}G)을 받고 평화롭게 헤어진다
+living.holdup.kinOptAttack,배신하고 끝내 공격한다! (-20 뒷세계 / 도둑 길드 평판)
+living.holdup.kinResPeace,산적들이 경례하며 칼을 집어넣고 그림자 속으로 사라졌다.
+living.holdup.kingpinResTribute,두목이 묵직한 공물 주머니(+{gold}G)를 건네고 정중히 무리를 물렸다.
 living.holdup.kinResBetray,"""배신자! 감히 제 식구를 치느냐?!"" 격노한 산적 무리가 공격한다! (-20 뒷세계 / 도둑 길드 평판)"
-features.coloredAo.title,"컬러 앰비언트 오클루전"
+features.coloredAo.title,컬러 앰비언트 오클루전
 features.coloredAo.note,"다중 반사 컬러 AO: 구석과 틈새가 회색으로 죽지 않고 색감을 유지하며, 밝은 표면의 과도한 어두워짐을 완화합니다."
-features.characterShading.title,"향상된 캐릭터 조명"
+features.characterShading.title,향상된 캐릭터 조명
 features.characterShading.note,"3D 캐릭터와 1인칭 무기에 하늘/지면 트라이라이트 환경광, 은은한 림 라이트, 갑옷 반사광을 추가합니다."
-features.atmosphericFog.title,"대기 안개"
+features.atmosphericFog.title,대기 안개
 features.atmosphericFog.note,"원거리 안개에 따뜻한 태양 산란광을 더하고, 낮은 계곡과 물가에 옅은 안개를 깔아줍니다."
-features.atmosphericFog.full,"전체"
-features.atmosphericFog.sun,"태양 빛무리만"
-features.waterCaustics.title,"물 커스틱"
+features.atmosphericFog.full,전체
+features.atmosphericFog.sun,태양 빛무리만
+features.waterCaustics.title,물 커스틱
 features.waterCaustics.note,"얕은 강바닥, 연못, 수중 지형에 일렁이는 햇빛 무늬를 투영합니다."
-features.foliageBacklight.title,"식생 역광 투과"
-features.foliageBacklight.note,"태양 쪽을 바라볼 때 풀잎과 나뭇잎 사이로 햇빛이 부드럽게 비쳐 보입니다."
+features.foliageBacklight.title,식생 역광 투과
+features.foliageBacklight.note,태양 쪽을 바라볼 때 풀잎과 나뭇잎 사이로 햇빛이 부드럽게 비쳐 보입니다.
+"features.playerLightShadows.title","플레이어 광원 그림자"
+"features.playerLightShadows.note","횃불, 랜턴, 빛 마법의 동적 그림자입니다. 중간(256)은 부드럽고 가볍고, 높음(512)은 더 선명합니다."
+"features.playerLightShadows.medium","중간 (256)"
+"features.playerLightShadows.high","높음 (512)"
+"features.surfaceDetail.title","표면 미세 디테일"
+"features.surfaceDetail.note","근거리 절차적 미세 범프, 거칠기/음영, 건조 태양 프레넬 및 눈 결정 반짝임."
+"features.filmicGrading.title","AgX 필름 그레이딩"
+"features.filmicGrading.note","자연스러운 불꽃과 마법 톤을 위한 AgX 톤매핑 및 은은한 스플릿 토닝."
+"features.dualKawaseBloom.title","Dual-Kawase 블룸"
+"features.dualKawaseBloom.note","횃불, 창문, 마법 주변에 선명한 중심과 부드러운 후광을 만드는 다중 스케일 블룸."
+"features.sunContactShadows.title","태양광 접촉 그림자"
+"features.sunContactShadows.note","햇빛 아래 발밑, 계단, 몰딩 및 소품 주변에 선명한 단거리 화면 공간 접촉 그림자를 추가합니다."
+"features.fxaa.title","FXAA 윤곽선 안티앨리어싱"
+"features.fxaa.note","향상된 렌더러에서 실루엣과 얇은 모서리의 계단 현상을 부드럽게 합니다. 레트로 모드에서는 자동으로 비활성화됩니다."
+"features.casSharpening.title","FidelityFX CAS 선명화"
+"features.casSharpening.note","기본 해상도와 100% 미만 Render Scale에서 텍스처 선명도를 복원하는 대비 적응형 선명화. 레트로 모드에서는 비활성화."
 apotheosis.preach.topicLabel,"신앙 설교하기"
 apotheosis.preach.qPolite,"{region}의 선량한 시민이여, 내 신성의 고요한 축복을 들어보겠는가?"
 apotheosis.preach.qNormal,"{region} 전역에 퍼지는 새로운 성약의 말씀을 들어보았는가?"
@@ -11465,48 +11481,104 @@ apotheosis.endgame.wpnTierLine,"지배자의 성유물 (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"무기 피해 ×1.75 + 25"
 apotheosis.endgame.wpnHitLine,"명중 확률 +25"
 apotheosis.endgame.wpnUnbreakableLine,"파괴 불가 · 무게 없음 · 귀속"
+"hud.status.staggered","비틀거림"
+"hud.status.staggeredTip","비틀거림: 잠시 무기/주문 시전이 중단되고 받는 피해가 +15% 증가합니다."
+"living.repTarget.regionLaw","{region} 치안"
+"living.repTarget.commoners","평민"
+"living.repTarget.merchants","상인"
+"living.repTarget.scholars","학자"
+"living.repTarget.nobility","귀족"
+"living.repTarget.underworld","암흑가"
+"living.repTarget.supernatural","초자연적 존재"
+"living.repTarget.guildMembers","길드원"
+"living.repTarget.magesGuild","마법사 길드"
+"living.repTarget.thievesGuild","도둑 길드"
+"living.repTarget.fightersGuild","전사 길드"
+"living.repTarget.darkBrotherhood","어둠의 형제단"
+"living.repTarget.temples","신전"
+"living.repTarget.knightlyOrders","기사단"
+"features.regionalRiskZones.title","지역별 위험 구역"
+"features.regionalRiskZones.note","안전한 중심지부터 험준한 변경과 위험한 지역까지 지역 등급에 따라 적의 위력을 조정합니다."
+"features.regionalRiskZones.off","끄기 (균일)"
+"features.regionalRiskZones.standard","표준"
+"features.regionalRiskZones.harsh","가혹"
+"regionRisk.tier.heartland","중심지"
+"regionRisk.tier.frontier","변경"
+"regionRisk.tier.wilds","황무지"
+"regionRisk.tier.perilous","위험 지대"
+"regionRisk.map.lineBase","위협: {tier} ({roman}단계)"
+"regionRisk.map.lineScaled","위협: {tier} ({roman}단계 · 피해 +{dmgPct}%, 체력 +{hpPct}%)"
+"menu.settings.diffPreset.name","난이도 프리셋"
+"menu.settings.diffPreset.note","전투 치명도, 지역 위험도, 영웅 위협 스케일링, 전술 경직, 전술 부대 및 몹 특성을 한 번에 설정합니다."
+"menu.settings.diffPreset.effect","새로 생성되는 적과 조우에 즉시 적용됩니다."
+"menu.settings.diffPreset.classic","클래식 DFU"
+"menu.settings.diffPreset.balanced","밸런스 DFF"
+"menu.settings.diffPreset.veteran","베테랑"
+"menu.settings.diffPreset.hardcore","하드코어"
+"features.heroThreatScaling.title","영웅 위협 스케일링"
+"features.heroThreatScaling.note","고레벨 영웅에 맞춰 적을 레벨 5(조기), 레벨 10(클래식)부터 강화하거나 끕니다."
+"features.heroThreatScaling.off","끄기 (바닐라)"
+"features.heroThreatScaling.classic","클래식 (Lv.10+)"
+"features.heroThreatScaling.early","조기 (Lv.5+)"
+"features.tacticalStagger.title","전술 경직 및 예고"
+"features.tacticalStagger.note","레벨 5+ 적의 예고 공격, 플레이어 강경직 중단, 철제 넘어뜨리기를 활성화합니다."
+"features.tacticalStagger.classic","클래식 (Lv.10+, 약함)"
+"features.tacticalStagger.tactical","전술 (Lv.5+, 강함)"
+"features.tacticalPacks.title","전술적 적 부대"
+"features.tacticalPacks.note","야영지와 요새를 탱커, 궁수, 마법사, 지휘관 조합으로 구성합니다."
+"features.tacticalPacks.effect","새로 생성되는 조우와 요새에 적용됩니다."
 living.nemesis.optYield,"[항복] 계약금 전액 지불 ({gold} 골드)"
 living.nemesis.yieldPaid,"{name}이(가) 금화를 받습니다: ""빚은 청산됐다. 다시는 마주치지 않기를 빌어라."""
 living.nemesis.yieldBroke,"{name}이(가) 빈 주머니를 비웃습니다: ""네 목숨값도 못 내는구나! 죽어라, 개야!"""
-features.activeBlock.title,"Active block & parry"
+"features.combatFeel.title","전투 타격감"
+"features.combatFeel.note","방향성 카메라 및 무기 스프링, 타격 흔들림, 강철 및 치명타 불꽃, Vermintide 스타일 히트마커, 타격음 레이어, 화면 가장자리 적 혈흔을 추가합니다."
+"features.combatFeel.off","끄기"
+"features.combatFeel.subtle","약하게"
+"features.combatFeel.modern","모던"
+"features.combatHitstop.title","히트스톱 및 미세 슬로우"
+"features.combatHitstop.note","강타, 치명타, 베기 및 처치 시 짧은 히트스톱, 마지막 또는 정예 처치와 백스탭 시 드문 슬로우 모션, 방향성 피해 호, 후방 공격 경고음을 추가합니다."
+"features.combatHitstop.off","끄기"
+"features.combatHitstop.hitstop","히트스톱만"
+"features.combatHitstop.full","전체"
+features.activeBlock.title,Active block & parry
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,"Modern mouse combat"
+features.modernMouseCombat.title,Modern mouse combat
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,"Guard broken!"
-features.combatBloodLens.title,"Directional camera blood"
+combat.guardBroken,Guard broken!
+features.combatBloodLens.title,Directional camera blood
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,"Off"
-features.combatBloodLens.subtle,"Subtle"
-features.combatBloodLens.vermintide,"Vermintide"
-features.combatParryGlint.title,"일반 적 공격 예고 표시기"
-features.combatParryGlint.note,"플레이어를 겨냥한 일반 근접 공격 준비 동작을 표시합니다(끄기 / 금색 외곽선 / 머리 위 작은 회색 점). Enhanced AI 특수 공격은 기존처럼 자체 강조가 유지됩니다."
-features.combatParryGlint.off,"끄기"
-features.combatParryGlint.outline,"외곽선"
-features.combatParryGlint.icon,"머리 위 점"
-menu.settings.combatPreset.name,"Combat feel preset"
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Subtle
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,일반 적 공격 예고 표시기
+features.combatParryGlint.note,플레이어를 겨냥한 일반 근접 공격 준비 동작을 표시합니다(끄기 / 금색 외곽선 / 머리 위 작은 회색 점). Enhanced AI 특수 공격은 기존처럼 자체 강조가 유지됩니다.
+features.combatParryGlint.off,끄기
+features.combatParryGlint.outline,외곽선
+features.combatParryGlint.icon,머리 위 점
+menu.settings.combatPreset.name,Combat feel preset
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,"Takes effect at once."
-menu.settings.combatPreset.classic,"Classic DFU"
-menu.settings.combatPreset.subtle,"Subtle"
-menu.settings.combatPreset.vermintide,"Vermintide"
-features.combatFeel.title,"Impact recoil & camera shake"
+menu.settings.combatPreset.effect,Takes effect at once.
+menu.settings.combatPreset.classic,Classic DFU
+menu.settings.combatPreset.subtle,Subtle
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Impact recoil & camera shake
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,"Melee sparks & crit flash"
+features.combatSparks.title,Melee sparks & crit flash
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,"Combat hitmarker"
+features.combatHitmarker.title,Combat hitmarker
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,"Impact audio layers"
+features.combatAudio.title,Impact audio layers
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,"Directional damage arcs"
-features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
-features.combatBackstabWhoosh.title,"Rear attack audio warning"
-features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
-features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
-features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
-features.combatKillstreak.title,"Killstreak callouts"
-features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+features.combatDamageArcs.title,Directional damage arcs
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Rear attack audio warning
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Low-HP crimson edge pulse
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Killstreak callouts
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
 broker.coven.daedricReliquary,"데이드릭 성물함"
 broker.coven.daedricReliquarySub,"잔불 12 + 별유리 3 -> 미발견 데이드릭 ES 유물"
 broker.coven.reliquaryPrice,"잔불 {e} + 유리 {g}"

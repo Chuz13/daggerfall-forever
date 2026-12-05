@@ -28,6 +28,14 @@ import { isLitTorch } from '../../src/combat/weapon/weaponRig.js';
 import { dfWeaponShape, dfWeaponToMw, pickWeaponRecord } from '../../src/formats/morrowind/mwFirstPerson.js';
 import { fpWeaponKey } from '../../src/combat/fpArm.js';
 import { WEAPONS } from '../../src/characters/weapons.js';
+import {
+  scanInventoryArtifactsForApotheosis,
+  startApotheosisFromArtifacts,
+  setDebugFateWeight,
+  REQUIRED_FATE_WEIGHT,
+  mintCanonicalArtifact,
+} from '../../src/systems/apotheosis/apotheosisCore.js';
+import { snapshotPlayer, restorePlayer } from '../../src/systems/save/save.js';
 import { enchantmentCost, enchantmentParamName } from '../../src/systems/enchantmentCatalogue.js';
 import { doItemEnchantmentPayloads, PAYLOAD } from '../../src/systems/enchantments.js';
 import { setPassiveSpecialsHost } from '../../src/systems/passiveSpecials.js';
@@ -1266,4 +1274,74 @@ test('ES Relics Dev+GD polish pass: Cleaver 1H, Gambolpuddy instant roll, land p
   } finally {
     setEsRelicClock(null);
   }
+});
+
+test('ES Relics 0.7.7 release: zero mojibake, White Phial capitalized draught, and Ascension 13-artifact shattering', () => {
+  // 1. Zero mojibake in ES_RELIC_RECORDS fallbacks & all 26 locales esrelic.* strings
+  for (const rec of ES_RELIC_RECORDS) {
+    const joined = `${rec.name} ${rec.loreFallback} ${rec.powerBriefFallback} ${rec.sourceHint}`;
+    assert.equal(/вЂ|Р[^\p{L}]|Ð|Ã|â€|\uFFFD/u.test(joined), false, `No mojibake in ${rec.id}`);
+  }
+  for (const loc of readdirSync('locales')) {
+    const csv = readFileSync(`locales/${loc}/Port_Strings.csv`, 'utf8');
+    for (const line of csv.split(/\r?\n/)) {
+      if (line.startsWith('esrelic.')) {
+        assert.equal(/вЂ|Р[^\p{L}]|Ð|Ã|â€|\uFFFD/u.test(line), false, `No mojibake in ${loc}: ${line}`);
+      }
+    }
+  }
+
+  // 2. White Phial current draught fallback is capitalized (never raw lowercase "fury")
+  _resetTextManagerForTests();
+  const phial = mintEsRelic('white-phial');
+  const hero = makePlayer({ items: [phial] });
+  useItem(phial, hero.items, { entity: hero, target: 'fury', nowMinute: 500 });
+  const lines = esRelicCardLines(phial);
+  assert.ok(lines.some((l) => l.includes('Fury') && !l.includes(': fury')), 'White Phial card shows capitalized Fury');
+
+  // 3. Ascension Shattering accepts ES Relics (deduplicated, equipped-protected, mixed with canonical artifacts)
+  const asc = makePlayer({ items: [] });
+  setDebugFateWeight(asc, REQUIRED_FATE_WEIGHT);
+  const eqSword = mintEsRelic('umbra');
+  const dupSword = mintEsRelic('umbra');
+  asc.items.push(eqSword, dupSword);
+  equipItem(asc, eqSword);
+
+  // Add 10 more distinct unequipped ES Relics + 2 canonical artifacts = 13 total unequipped distinct
+  const extraIds = [
+    'king-orgnums-coffer',
+    'white-phial',
+    'everflow-ewer',
+    'lamp-of-satakalaam',
+    'flask-of-lillandril',
+    'zenithars-blessed-awl',
+    'goldbrand',
+    'dawnbreaker',
+    'dragonsword-of-lainlyn',
+    'ice-blade-of-the-monarch',
+  ];
+  for (const id of extraIds) asc.items.push(mintEsRelic(id));
+  asc.items.push(mintCanonicalArtifact(0), mintCanonicalArtifact(1));
+
+  const scan = scanInventoryArtifactsForApotheosis(asc);
+  assert.equal(scan.equippedCount, 1, 'equipped ES Relic is protected');
+  assert.equal(scan.distinctUnequippedCount, 13, '11 distinct ES Relics + 2 canonical = 13 distinct unequipped');
+
+  const picked = scan.distinctUnequippedSubTypes
+    .slice(0, 13)
+    .map((key) => scan.unequippedEntries.find((e) => e.subType === key).item);
+  const res = startApotheosisFromArtifacts(asc, picked);
+  assert.equal(res.ok, true, 'Ascension shattering succeeds with mixed ES Relics + canonical artifacts');
+  assert.equal(asc.apotheosis.sacrificedArtifacts.length, 2);
+  assert.equal(asc.apotheosis.sacrificedEsRelics.length, 11);
+  for (const item of picked) {
+    assert.equal(asc.items.includes(item), false, 'shattered relic removed from inventory');
+  }
+  assert.equal(asc.items.includes(eqSword), true, 'equipped ES Relic remains in inventory');
+
+  // 4. sacrificedEsRelics round-trips through snapshotPlayer / restorePlayer
+  const snap = snapshotPlayer(asc);
+  const restored = makePlayer();
+  restorePlayer(restored, snap);
+  assert.deepEqual(restored.apotheosis.sacrificedEsRelics, asc.apotheosis.sacrificedEsRelics);
 });

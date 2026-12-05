@@ -11238,74 +11238,90 @@ miniLoc.smuggler_reef.name,"Salakuljettajien riutta"
 miniLoc.sunken_atoll_shrine.name,"Uponnut atolli"
 miniLoc.abandoned_watch_fort.name,"Raunioitunut rajalinnake"
 miniLoc.flooded_catacomb.name,"Kostea luukammio"
-living.holdup.titleHighway,"Maantierosvojen kapteeni"
-living.holdup.titleAlley,"Yösyndikaatin pomo"
+living.holdup.titleHighway,Maantierosvojen kapteeni
+living.holdup.titleAlley,Yösyndikaatin pomo
 living.holdup.header,"=== VÄIJYTYS: {name} ({title}, {count} rosvoa) ==="
 living.holdup.greetRoadDay,"""Rahat tai henki! Tyhjennä kukkaro ja riisu kaikki päältäsi, tai vuodat kuiviin kadulle!"""
 living.holdup.greetRoadNight,"""Pimeys on liittolaisemme, kulkija. Pudota jokainen kolikko ja kaikki varusteesi — nyt!"""
 living.holdup.greetTownNight,"""Väärä kuja ulkonaliikkumiskiellon jälkeen, ystävä. Jätä kultasi ja kaikki päälläsi oleva, tai viillämme sinut hiljaa!"""
 living.holdup.greetWildNight,"""Kaukana vartiotorneista, kulkija! Riisu haarniskasi ja heitä kukkarosi pölyyn!"""
-living.holdup.optSurrender,"Antaudu ja luovuta kaikki (menetät kaiken kullan ja päällä olevat varusteet; tehtäväesineet säilyvät)"
-living.holdup.optFight,"Vedä terä esiin ja taistele joukkoa vastaan!"
-living.holdup.optStreetwise,"Puhu alamaailman kieltä (Streetwise + Personality + Luck)"
-living.holdup.optIntimidate,"Uhkailulla perääntymään (Strength + Ase/Streetwise + Taso)"
+living.holdup.optSurrender,Antaudu ja luovuta kaikki (menetät kaiken kullan ja päällä olevat varusteet; tehtäväesineet säilyvät)
+living.holdup.optFight,Vedä terä esiin ja taistele joukkoa vastaan!
+living.holdup.optStreetwise,Puhu alamaailman kieltä (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Uhkailulla perääntymään (Strength + Ase/Streetwise + Taso)
 living.holdup.optBribe,"Lahjo osuudella ({gold} k, Mercantile + Personality)"
-living.holdup.optDuel,"Haasta johtaja 1-vs-1 (Etiquette / Long Blade + Personality)"
+living.holdup.optDuel,Haasta johtaja 1-vs-1 (Etiquette / Long Blade + Personality)
 living.holdup.optMagic,"Vapauta maaginen välähdys ({cost} Magicka, Destruction / Illusion)"
-living.holdup.optEscape,"Syöksy varjoihin (Stealth / Running + Agility)"
+living.holdup.optEscape,Syöksy varjoihin (Stealth / Running + Agility)
 living.holdup.resStripped,"He riisuvat sinut alasti ja katoavat pimeyteen (-{gold} k, -{items} varustetta)."
 living.holdup.resPauper,"Koska varastettavaa ei ole, he pieksevät sinut ja lähtevät (-{hp} HP, -{fatigue} Kunto)."
-living.holdup.resFight,"Rosvot paljastavat teränsä ja sulkevat kehän!"
+living.holdup.resFight,Rosvot paljastavat teränsä ja sulkevat kehän!
 living.holdup.resStreetTriumph,"He tunnistavat maineesi alamaailmassa, perääntyvät ja jakavat saaliin (+{gold} k, +Juoma, +2 Alamaailma-maine)!"
-living.holdup.resStreetSuccess,"Puhut heidän kieltään. Johtaja nyökkää ja kutsuu joukon pois."
-living.holdup.resStreetPartialGold,"He päästävät sinut pientä olutmaksua vastaan (-{gold} k)."
-living.holdup.resStreetPartialSlap,"Taskut tyhjinä he tönäisevät sinua ja päästävät menemään (-{fatigue} Kunto)."
-living.holdup.resStreetFail,"Johtaja nauraa uhittelullesi — joukko hyökkää!"
-living.holdup.resStreetCrit,"Loukkauksesi raivostuttaa joukon! He ryntäävät kimppuusi (-{fatigue} Kunto)."
+living.holdup.resStreetSuccess,Puhut heidän kieltään. Johtaja nyökkää ja kutsuu joukon pois.
+living.holdup.resStreetPartialGold,He päästävät sinut pientä olutmaksua vastaan (-{gold} k).
+living.holdup.resStreetPartialSlap,Taskut tyhjinä he tönäisevät sinua ja päästävät menemään (-{fatigue} Kunto).
+living.holdup.resStreetFail,Johtaja nauraa uhittelullesi — joukko hyökkää!
+living.holdup.resStreetCrit,Loukkauksesi raivostuttaa joukon! He ryntäävät kimppuusi (-{fatigue} Kunto).
 living.holdup.resIntimTriumph,"Kauhistuneina olemuksestasi rosvot pakenevat pudottaen kukkaron (+{gold} k, +2 Maine)!"
 living.holdup.resIntimSuccess,"Johtaja mittailee sinua, sylkäisee ja käskee perääntymään."
-living.holdup.resIntimPartial,"{fled} pelkuria pakenee yöhön! Vain johtaja ja kovimmat roistot jäävät."
-living.holdup.resIntimFail,"He nauravat päin naamaa ja vetävät aseet!"
-living.holdup.resIntimCrit,"He näkevät bluffisi läpi ja iskevät ensin (-{fatigue} Kunto)!"
-living.holdup.resBribeTriumph,"Tingit lunnaat puoleen (-{gold} k) ja saat heidän merkkinsä ({hours}h Tietieto)!"
-living.holdup.resBribeSuccess,"He pistävät kultasi taskuun (-{gold} k) ja katoavat varjoihin."
+living.holdup.resIntimPartial,{fled} pelkuria pakenee yöhön! Vain johtaja ja kovimmat roistot jäävät.
+living.holdup.resIntimFail,He nauravat päin naamaa ja vetävät aseet!
+living.holdup.resIntimCrit,He näkevät bluffisi läpi ja iskevät ensin (-{fatigue} Kunto)!
+living.holdup.resBribeTriumph,Tingit lunnaat puoleen (-{gold} k) ja saat heidän merkkinsä ({hours}h Tietieto)!
+living.holdup.resBribeSuccess,He pistävät kultasi taskuun (-{gold} k) ja katoavat varjoihin.
 living.holdup.resBribePartial,"He puristavat suuremman osuuden (-{gold} k), mutta jättävät varusteesi rauhaan."
 living.holdup.resBribeFail,"""Ei tarpeeksi kultaa vaivastamme!"" Joukko hyökkää!"
-living.holdup.resDuelTriumph,"Joukko väistyy 1-vs-1-kaksintaistelua varten — ylimielinen johtaja jättää aukon!"
-living.holdup.resDuelSuccess,"Johtaja hyväksyy haasteen ja viittoo joukon syrjään 1-vs-1-taisteluun!"
+living.holdup.resDuelTriumph,Joukko väistyy 1-vs-1-kaksintaistelua varten — ylimielinen johtaja jättää aukon!
+living.holdup.resDuelSuccess,Johtaja hyväksyy haasteen ja viittoo joukon syrjään 1-vs-1-taisteluun!
 living.holdup.resDuelPartial,"Suurin osa väistyy, jättäen vain johtajan ja {count} henkivartijaa!"
 living.holdup.resDuelFail,"""Kunniaa? Olemme kurkunleikkaajia!"" Koko joukko ryntää!"
-living.holdup.resDuelCrit,"He pilkkaavat haastettasi ja hyökkäävät yhdessä (-{fatigue} Kunto)!"
-living.holdup.resMagicTriumph,"Maaginen räjähdyksesi hajottaa taikauskoiset rosvot pakoon (+{gold} k)!"
+living.holdup.resDuelCrit,He pilkkaavat haastettasi ja hyökkäävät yhdessä (-{fatigue} Kunto)!
+living.holdup.resMagicTriumph,Maaginen räjähdyksesi hajottaa taikauskoiset rosvot pakoon (+{gold} k)!
 living.holdup.resMagicSuccess,"Outo valo sokaisee joukon, joka hajoaa ja pakenee!"
-living.holdup.resMagicPartial,"Loitsusi hajottaa {fled} rosvoa ja polttaa loput!"
+living.holdup.resMagicPartial,Loitsusi hajottaa {fled} rosvoa ja polttaa loput!
 living.holdup.resMagicFail,"Loitsusi kärventää muutamaa, mutta joukko ryntää savun läpi!"
-living.holdup.resMagicCrit,"Loitsusi epäonnistuu! Rosvot ryntäävät kimppuusi (-{fatigue} Kunto)."
-living.holdup.resEscapeTriumph,"Katoat pimeyteen ja nappaat painavan kukkaron mennessäsi (+{gold} k)!"
-living.holdup.resEscapeSuccess,"Livahdat saartorenkaan läpi varjoihin (-{fatigue} Kunto)."
+living.holdup.resMagicCrit,Loitsusi epäonnistuu! Rosvot ryntäävät kimppuusi (-{fatigue} Kunto).
+living.holdup.resEscapeTriumph,Katoat pimeyteen ja nappaat painavan kukkaron mennessäsi (+{gold} k)!
+living.holdup.resEscapeSuccess,Livahdat saartorenkaan läpi varjoihin (-{fatigue} Kunto).
 living.holdup.resEscapePartial,"Murtaudut pensaikon läpi saaden hipaisuiskun (-{hp} HP, -{fatigue} Kunto)."
-living.holdup.resEscapeFail,"He katkaisivat pakotiesi! Taistele (-{fatigue} Kunto)."
-living.holdup.cleared,"Voitit {name}:n ja hänen rosvojoukkonsa! (+2 Aluemaine)"
+living.holdup.resEscapeFail,He katkaisivat pakotiesi! Taistele (-{fatigue} Kunto).
+living.holdup.cleared,Voitit {name}:n ja hänen rosvojoukkonsa! (+2 Aluemaine)
 living.holdup.kinGreet,"""Terät alas! Yksi meistä — emme ryöstä omiamme. Kulje rauhassa, ystävä."""
 living.holdup.kingpinGreet,"""Varjojen nimeen — se olette te! Antakaa väijytys anteeksi, pomo. Ottakaa tämä osuus ({gold} k) kunnianosoituksena ja kulkekaa rauhassa!"""
-living.holdup.kinOptPeace,"Nyökkää ja eroa rauhassa"
-living.holdup.kingpinOptPeace,"Ota osuus ({gold} k) ja eroa rauhassa"
-living.holdup.kinOptAttack,"Petä heidät ja hyökkää silti! (-20 Alamaailma / Varkaiden kilta -maine)"
+living.holdup.kinOptPeace,Nyökkää ja eroa rauhassa
+living.holdup.kingpinOptPeace,Ota osuus ({gold} k) ja eroa rauhassa
+living.holdup.kinOptAttack,Petä heidät ja hyökkää silti! (-20 Alamaailma / Varkaiden kilta -maine)
 living.holdup.kinResPeace,"Rosvot tervehtivät, pistävät aseet tuppeen ja katoavat varjoihin."
-living.holdup.kingpinResTribute,"Johtaja ojentaa raskaan kunniakukkaron (+{gold} k) ja vetää joukon pois kunnioittavasti."
+living.holdup.kingpinResTribute,Johtaja ojentaa raskaan kunniakukkaron (+{gold} k) ja vetää joukon pois kunnioittavasti.
 living.holdup.kinResBetray,"""Petturi! Käytkö omiesi kimppuun?!"" Raivostunut joukko hyökkää! (-20 Alamaailma / Varkaiden kilta -maine)"
-features.coloredAo.title,"Värillinen ympäristön varjostus"
-features.coloredAo.note,"Moniheijasteinen värillinen AO: säilyttää nurkkien värin harmaan sijaan ja pehmentää varjostusta auringonvalossa."
-features.characterShading.title,"Parannettu hahmovalaistus"
+features.coloredAo.title,Värillinen ympäristön varjostus
+features.coloredAo.note,Moniheijasteinen värillinen AO: säilyttää nurkkien värin harmaan sijaan ja pehmentää varjostusta auringonvalossa.
+features.characterShading.title,Parannettu hahmovalaistus
 features.characterShading.note,"Lisää 3D-hahmoille ja ensimmäisen persoonan aseille taivas/maa-valon, kevyen reunavalon ja haarniskakiillon."
-features.atmosphericFog.title,"Ilmakehän sumu"
-features.atmosphericFog.note,"Lisää lämpimän auringonhehkun horisonttiin ja kevyttä usvaa laaksoihin ja veden lähelle."
-features.atmosphericFog.full,"Täysi"
-features.atmosphericFog.sun,"Vain auringonhehku"
-features.waterCaustics.title,"Veden kaustikat"
+features.atmosphericFog.title,Ilmakehän sumu
+features.atmosphericFog.note,Lisää lämpimän auringonhehkun horisonttiin ja kevyttä usvaa laaksoihin ja veden lähelle.
+features.atmosphericFog.full,Täysi
+features.atmosphericFog.sun,Vain auringonhehku
+features.waterCaustics.title,Veden kaustikat
 features.waterCaustics.note,"Heijastaa välkkyviä auringonvalokuvioita mataliin jokien pohjiin, lampiin ja vedenalaiseen maastoon."
-features.foliageBacklight.title,"Lehdistön vastavalo"
-features.foliageBacklight.note,"Antaa auringonvalon kuultaa pehmeästi ruohon ja lehtien läpi aurinkoon päin katsottaessa."
+features.foliageBacklight.title,Lehdistön vastavalo
+features.foliageBacklight.note,Antaa auringonvalon kuultaa pehmeästi ruohon ja lehtien läpi aurinkoon päin katsottaessa.
+"features.playerLightShadows.title","Pelaajan valon varjot"
+"features.playerLightShadows.note","Dynaamiset varjot soihdusta, lyhdystä ja Valo-loitsusta. Keskitaso (256) on pehmeä ja kevyt; Korkea (512) on terävämpi."
+"features.playerLightShadows.medium","Keskitaso (256)"
+"features.playerLightShadows.high","Korkea (512)"
+"features.surfaceDetail.title","Pintojen mikroyksityiskohdat"
+"features.surfaceDetail.note","Proseduraalinen lähikameran mikro-kohokuvio, karheus, kuiva aurinko-Fresnel ja lumen kimallus."
+"features.filmicGrading.title","AgX-elokuvavärimäärittely"
+"features.filmicGrading.note","AgX-sävykartoitus luonnolliseen tuleen ja magiaan sekä hienovarainen split-toning."
+"features.dualKawaseBloom.title","Dual-Kawase-hehku"
+"features.dualKawaseBloom.note","Monitasoinen hehkupyramidi tiiviillä ytimellä ja pehmeällä kehällä soihtujen, ikkunoiden ja loitsujen ympärillä."
+"features.sunContactShadows.title","Auringon kontaktivarjot"
+"features.sunContactShadows.note","Lisää tarkat lyhyen kantaman kontaktivarjot jalkojen, portaiden, listojen ja esineiden alle auringonvalossa."
+"features.fxaa.title","FXAA-reunanpehmennys"
+"features.fxaa.note","Pehmentää sahalaitaisia siluetteja ja ohuita reunoja parannetussa renderöinnissä. Ohitetaan automaattisesti retrotilassa."
+"features.casSharpening.title","FidelityFX CAS -terävöitys"
+"features.casSharpening.note","Kontrastiin mukautuva terävöitys palauttaa tekstuurien tarkkuuden natiiviresoluutiolla ja alle 100 % Render Scale -asetuksella. Pois retrotilassa."
 apotheosis.preach.topicLabel,"Saarnaa Uskoasi"
 apotheosis.preach.qPolite,"Hyvä alueen {region} kansalainen, kuuletko hiljaisen siunauksen jumaluudeltani?"
 apotheosis.preach.qNormal,"Oletko kuullut uudesta liitosta, joka leviää alueella {region}?"
@@ -11465,48 +11481,104 @@ apotheosis.endgame.wpnTierLine,"Hallitsijan pyhäinjäännös (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 aseen vahinkoa"
 apotheosis.endgame.wpnHitLine,"+25 osumatarkkuus"
 apotheosis.endgame.wpnUnbreakableLine,"Särkymätön · Painoton · Sidottu"
+"hud.status.staggered","Horjahtanut"
+"hud.status.staggeredTip","Horjahtanut: lyhyt aseen/loitsun keskeytys ja +15 % vastaanotettu vahinko."
+"living.repTarget.regionLaw","Alueen {region} laki"
+"living.repTarget.commoners","Rahvas"
+"living.repTarget.merchants","Kauppiaat"
+"living.repTarget.scholars","Oppineet"
+"living.repTarget.nobility","Aatelisto"
+"living.repTarget.underworld","Alamaailma"
+"living.repTarget.supernatural","Yliluonnolliset"
+"living.repTarget.guildMembers","Kiltalaiset"
+"living.repTarget.magesGuild","Maagien kilta"
+"living.repTarget.thievesGuild","Varkaiden kilta"
+"living.repTarget.fightersGuild","Sotureiden kilta"
+"living.repTarget.darkBrotherhood","Pimeä Veljeskunta"
+"living.repTarget.temples","Temppelit"
+"living.repTarget.knightlyOrders","Ritarikunnat"
+"features.regionalRiskZones.title","Alueelliset riskivyöhykkeet"
+"features.regionalRiskZones.note","Skaalaa vihollisten voimaa ja eliittien todennäköisyyttä alueen vaaratason mukaan."
+"features.regionalRiskZones.off","Pois (yhtenäinen)"
+"features.regionalRiskZones.standard","Normaali"
+"features.regionalRiskZones.harsh","Ankara"
+"regionRisk.tier.heartland","Ydinalue"
+"regionRisk.tier.frontier","Rajamaa"
+"regionRisk.tier.wilds","Erämaa"
+"regionRisk.tier.perilous","Hengenvaarallinen"
+"regionRisk.map.lineBase","Uhka: {tier} (Taso {roman})"
+"regionRisk.map.lineScaled","Uhka: {tier} (Taso {roman} · +{dmgPct}% vah., +{hpPct}% EP)"
+"menu.settings.diffPreset.name","Vaikeustason esiasetus"
+"menu.settings.diffPreset.note","Asettaa taistelun tappavuuden, riskivyöhykkeet, sankariskaalauksen, taktisen horjutuksen ja ryhmät yhdessä."
+"menu.settings.diffPreset.effect","Koskee heti uusia vihollisia ja kohtaamisia."
+"menu.settings.diffPreset.classic","Klassinen DFU"
+"menu.settings.diffPreset.balanced","Tasapainotettu DFF"
+"menu.settings.diffPreset.veteran","Veteraani"
+"menu.settings.diffPreset.hardcore","Hardcore"
+"features.heroThreatScaling.title","Sankariuhkan skaalaus"
+"features.heroThreatScaling.note","Skaalaa vihollisia tasolta 5 (Varhainen), tasolta 10 (Klassinen) tai poistaa käytöstä."
+"features.heroThreatScaling.off","Pois (Vanilla)"
+"features.heroThreatScaling.classic","Klassinen (Tas. 10+)"
+"features.heroThreatScaling.early","Varhainen (Tas. 5+)"
+"features.tacticalStagger.title","Taktinen horjutus ja merkit"
+"features.tacticalStagger.note","Ottaa käyttöön tason 5+ ennakoidut iskut, kovan pelaajahorjutuksen ja kaadot."
+"features.tacticalStagger.classic","Klassinen (Tas. 10+, pehmeä)"
+"features.tacticalStagger.tactical","Taktinen (Tas. 5+, kova)"
+"features.tacticalPacks.title","Taktiset vihollisryhmät"
+"features.tacticalPacks.note","Kokoaa leirit ja linnakkeet tankeista, jousimiehistä, maageista ja komentajista."
+"features.tacticalPacks.effect","Koskee uusia kohtaamisia ja linnakkeita."
 living.nemesis.optYield,"[Antaudu] Lunasta sopimus kokonaan ({gold} kultaa)"
 living.nemesis.yieldPaid,"{name} ottaa kultasi: ""Velkasi on maksettu. Rukoile, etteivät tiemme kohtaa enää."""
 living.nemesis.yieldBroke,"{name} virnistää tyhjälle kukkarollesi: ""Et pysty maksamaan edes omasta hengestäsi! Kuole, rakki!"""
-features.activeBlock.title,"Active block & parry"
+"features.combatFeel.title","Combat impact feel"
+"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
+"features.combatFeel.off","Off"
+"features.combatFeel.subtle","Subtle"
+"features.combatFeel.modern","Modern"
+"features.combatHitstop.title","Hitstop & micro slow-mo"
+"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
+"features.combatHitstop.off","Off"
+"features.combatHitstop.hitstop","Hitstop only"
+"features.combatHitstop.full","Full"
+features.activeBlock.title,Active block & parry
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,"Modern mouse combat"
+features.modernMouseCombat.title,Modern mouse combat
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,"Guard broken!"
-features.combatBloodLens.title,"Directional camera blood"
+combat.guardBroken,Guard broken!
+features.combatBloodLens.title,Directional camera blood
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,"Off"
-features.combatBloodLens.subtle,"Subtle"
-features.combatBloodLens.vermintide,"Vermintide"
-features.combatParryGlint.title,"Klassisten vihollishyökkäysten ilmaisin"
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Subtle
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Klassisten vihollishyökkäysten ilmaisin
 features.combatParryGlint.note,"Merkitsee sinuun kohdistuvat tavalliset lähitaistelulaukaukset (pois, kultainen ääriviiva tai pieni harmaa piste vihollisen yläpuolella). Enhanced AI:n erikoishyökkäykset säilyttävät oman korostuksensa."
-features.combatParryGlint.off,"Pois"
-features.combatParryGlint.outline,"Ääriviiva"
-features.combatParryGlint.icon,"Piste pään päällä"
-menu.settings.combatPreset.name,"Combat feel preset"
+features.combatParryGlint.off,Pois
+features.combatParryGlint.outline,Ääriviiva
+features.combatParryGlint.icon,Piste pään päällä
+menu.settings.combatPreset.name,Combat feel preset
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,"Takes effect at once."
-menu.settings.combatPreset.classic,"Classic DFU"
-menu.settings.combatPreset.subtle,"Subtle"
-menu.settings.combatPreset.vermintide,"Vermintide"
-features.combatFeel.title,"Impact recoil & camera shake"
+menu.settings.combatPreset.effect,Takes effect at once.
+menu.settings.combatPreset.classic,Classic DFU
+menu.settings.combatPreset.subtle,Subtle
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Impact recoil & camera shake
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,"Melee sparks & crit flash"
+features.combatSparks.title,Melee sparks & crit flash
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,"Combat hitmarker"
+features.combatHitmarker.title,Combat hitmarker
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,"Impact audio layers"
+features.combatAudio.title,Impact audio layers
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,"Directional damage arcs"
-features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
-features.combatBackstabWhoosh.title,"Rear attack audio warning"
-features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
-features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
-features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
-features.combatKillstreak.title,"Killstreak callouts"
-features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+features.combatDamageArcs.title,Directional damage arcs
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Rear attack audio warning
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Low-HP crimson edge pulse
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Killstreak callouts
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
 broker.coven.daedricReliquary,"Daedrinen pyhäinjäännöslipas"
 broker.coven.daedricReliquarySub,"12 Hehkua + 3 Tähtilasia -> Löytämätön daedrinen ES-muinaisjäänne"
 broker.coven.reliquaryPrice,"{e} Hehkua + {g} Lasia"

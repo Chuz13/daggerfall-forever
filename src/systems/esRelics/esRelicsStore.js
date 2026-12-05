@@ -277,6 +277,13 @@ export function esRelicDisplayName(itemOrRec) {
   return t(`esrelic.${rec.id}.name`, rec.name);
 }
 
+const PHIAL_MODE_FALLBACKS = Object.freeze({
+  heal: 'Mending',
+  magicka: 'Sorcery',
+  fury: 'Fury',
+  ward: 'Warding',
+});
+
 export function esRelicCardLines(item) {
   const rec = esRelicRecordOf(item);
   if (!rec) return [];
@@ -294,7 +301,7 @@ export function esRelicCardLines(item) {
   } else if (rec.id === 'white-phial') {
     lines.push(
       t('esrelic.phial.modeLine', 'Current draught: {mode}', {
-        mode: t(`esrelic.phial.mode.${_state.phialMode}`, _state.phialMode),
+        mode: t(`esrelic.phial.mode.${_state.phialMode}`, PHIAL_MODE_FALLBACKS[_state.phialMode] ?? _state.phialMode),
       }),
     );
   }

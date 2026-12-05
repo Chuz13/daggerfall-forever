@@ -11238,74 +11238,90 @@ miniLoc.smuggler_reef.name,"Риф на контрабандисти"
 miniLoc.sunken_atoll_shrine.name,"Потопен атол"
 miniLoc.abandoned_watch_fort.name,"Разрушена гранична стражница"
 miniLoc.flooded_catacomb.name,"Влажна костница"
-living.holdup.titleHighway,"Главатарят на друма"
-living.holdup.titleAlley,"Бос на нощния синдикат"
+living.holdup.titleHighway,Главатарят на друма
+living.holdup.titleAlley,Бос на нощния синдикат
 living.holdup.header,"=== ЗАСАДА: {name} ({title}, {count} разбойници) ==="
 living.holdup.greetRoadDay,"„Парите или живота! Изпразни кесията и се съблечи гол, или кърви на калдъръма!“"
 living.holdup.greetRoadNight,"„Тъмнината е наш съюзник, пътнико. Хвърляй всяка монета и всяка дреха — веднага!“"
 living.holdup.greetTownNight,"„Грешна уличка след залез, приятелю. Остави златото и всичко по себе си, или ще те заколим тихо!“"
 living.holdup.greetWildNight,"„Далеч от всяка стража, скитнико! Сваляй бронята и хвърляй кесията в прахта!“"
-living.holdup.optSurrender,"Предай се и дай всичко (губиш цялото злато и носената екипировка; куест предметите остават)"
-living.holdup.optFight,"Извади оръжие и се бий с бандата!"
-living.holdup.optStreetwise,"Говори на езика на подземния свят (Streetwise + Personality + Luck)"
-living.holdup.optIntimidate,"Сплаши ги да отстъпят (Strength + Оръжие/Streetwise + Ниво)"
+living.holdup.optSurrender,Предай се и дай всичко (губиш цялото злато и носената екипировка; куест предметите остават)
+living.holdup.optFight,Извади оръжие и се бий с бандата!
+living.holdup.optStreetwise,Говори на езика на подземния свят (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Сплаши ги да отстъпят (Strength + Оръжие/Streetwise + Ниво)
 living.holdup.optBribe,"Откупи се с дял ({gold} зл., Mercantile + Personality)"
-living.holdup.optDuel,"Предизвикай водача 1 на 1 (Etiquette / Long Blade + Personality)"
+living.holdup.optDuel,Предизвикай водача 1 на 1 (Etiquette / Long Blade + Personality)
 living.holdup.optMagic,"Освободи магически проблясък ({cost} Мана, Destruction / Illusion)"
-living.holdup.optEscape,"Избягай в сенките (Stealth / Running + Agility)"
+living.holdup.optEscape,Избягай в сенките (Stealth / Running + Agility)
 living.holdup.resStripped,"Обират те до голо и изчезват в мрака (-{gold} зл., -{items} носени предмета)."
 living.holdup.resPauper,"Като не намират нищо, те пребиват в прахта и си тръгват (-{hp} Здраве, -{fatigue} Сили)."
-living.holdup.resFight,"Разбойниците вадят остриетата и настъпват!"
+living.holdup.resFight,Разбойниците вадят остриетата и настъпват!
 living.holdup.resStreetTriumph,"Признават влиянието ти, отстъпват и делят плячка (+{gold} зл., +Отвара, +2 Реп. Подземие)!"
-living.holdup.resStreetSuccess,"Говориш техния език. Водачът кима и отзовава бандата."
-living.holdup.resStreetPartialGold,"Пускат те след малък дял за бира (-{gold} зл.)."
-living.holdup.resStreetPartialSlap,"С празни джобове те блъскат настрани и те пускат (-{fatigue} Сили)."
-living.holdup.resStreetFail,"Водачът се присмива на перченето ти — бандата атакува!"
-living.holdup.resStreetCrit,"Обидата ти вбесява бандата! Нахвърлят се върху теб (-{fatigue} Сили)."
+living.holdup.resStreetSuccess,Говориш техния език. Водачът кима и отзовава бандата.
+living.holdup.resStreetPartialGold,Пускат те след малък дял за бира (-{gold} зл.).
+living.holdup.resStreetPartialSlap,С празни джобове те блъскат настрани и те пускат (-{fatigue} Сили).
+living.holdup.resStreetFail,Водачът се присмива на перченето ти — бандата атакува!
+living.holdup.resStreetCrit,Обидата ти вбесява бандата! Нахвърлят се върху теб (-{fatigue} Сили).
 living.holdup.resIntimTriumph,"Ужасени от присъствието ти, бягат и изпускат кесия (+{gold} зл., +2 Реп.)!"
 living.holdup.resIntimSuccess,"Водачът те преценява, плюе и заповядва отстъпление."
-living.holdup.resIntimPartial,"{fled} страхливци побягват в нощта! Остават само водачът и верните главорези."
-living.holdup.resIntimFail,"Смеят ти се в лицето и вадят стомана!"
-living.holdup.resIntimCrit,"Прозират блъфа ти и удрят първи (-{fatigue} Сили)!"
-living.holdup.resBribeTriumph,"Сваляш откупа наполовина (-{gold} зл.) и получаваш белега им ({hours}ч Пътни вести)!"
-living.holdup.resBribeSuccess,"Прибират златото ти (-{gold} зл.) и се стопяват в сенките."
+living.holdup.resIntimPartial,{fled} страхливци побягват в нощта! Остават само водачът и верните главорези.
+living.holdup.resIntimFail,Смеят ти се в лицето и вадят стомана!
+living.holdup.resIntimCrit,Прозират блъфа ти и удрят първи (-{fatigue} Сили)!
+living.holdup.resBribeTriumph,Сваляш откупа наполовина (-{gold} зл.) и получаваш белега им ({hours}ч Пътни вести)!
+living.holdup.resBribeSuccess,Прибират златото ти (-{gold} зл.) и се стопяват в сенките.
 living.holdup.resBribePartial,"Изстискват по-голям дял (-{gold} зл.), но не пипат екипировката ти."
-living.holdup.resBribeFail,"„Недостатъчно злато за труда ни!“ Бандата атакува!"
-living.holdup.resDuelTriumph,"Бандата отстъпва за дуел 1 на 1 — самоувереният водач оставя пролука!"
-living.holdup.resDuelSuccess,"Водачът приема предизвикателството и отдръпва бандата за дуел 1 на 1!"
+living.holdup.resBribeFail,„Недостатъчно злато за труда ни!“ Бандата атакува!
+living.holdup.resDuelTriumph,Бандата отстъпва за дуел 1 на 1 — самоувереният водач оставя пролука!
+living.holdup.resDuelSuccess,Водачът приема предизвикателството и отдръпва бандата за дуел 1 на 1!
 living.holdup.resDuelPartial,"Повечето отстъпват, остават само водачът и {count} телохранители!"
-living.holdup.resDuelFail,"„Чест? Ние сме главорези!“ Цялата банда напада!"
-living.holdup.resDuelCrit,"Подиграват се на дуела и нападат всички наведнъж (-{fatigue} Сили)!"
-living.holdup.resMagicTriumph,"Магическият ти взрив разпръсва суеверните разбойници (+{gold} зл.)!"
+living.holdup.resDuelFail,„Чест? Ние сме главорези!“ Цялата банда напада!
+living.holdup.resDuelCrit,Подиграват се на дуела и нападат всички наведнъж (-{fatigue} Сили)!
+living.holdup.resMagicTriumph,Магическият ти взрив разпръсва суеверните разбойници (+{gold} зл.)!
 living.holdup.resMagicSuccess,"Заслепена от тайнствената светлина, бандата побягва!"
-living.holdup.resMagicPartial,"Заклинанието разпръсва {fled} разбойници и опърля останалите!"
+living.holdup.resMagicPartial,Заклинанието разпръсва {fled} разбойници и опърля останалите!
 living.holdup.resMagicFail,"Заклинанието опърля неколцина, но бандата нахлува през дима!"
-living.holdup.resMagicCrit,"Заклинанието се проваля! Разбойниците се нахвърлят (-{fatigue} Сили)."
-living.holdup.resEscapeTriumph,"Изчезваш в мрака и свиваш тежка кесия по пътя (+{gold} зл.)!"
-living.holdup.resEscapeSuccess,"Изплъзваш се от обкръжението им в сенките (-{fatigue} Сили)."
+living.holdup.resMagicCrit,Заклинанието се проваля! Разбойниците се нахвърлят (-{fatigue} Сили).
+living.holdup.resEscapeTriumph,Изчезваш в мрака и свиваш тежка кесия по пътя (+{gold} зл.)!
+living.holdup.resEscapeSuccess,Изплъзваш се от обкръжението им в сенките (-{fatigue} Сили).
 living.holdup.resEscapePartial,"Пробиваш през храстите с лека рана (-{hp} Здраве, -{fatigue} Сили)."
-living.holdup.resEscapeFail,"Отрезаха пътя ти за бягство! Бий се (-{fatigue} Сили)."
-living.holdup.cleared,"Победи {name} и разбойническата банда! (+2 Рег. репутация)"
+living.holdup.resEscapeFail,Отрезаха пътя ти за бягство! Бий се (-{fatigue} Сили).
+living.holdup.cleared,Победи {name} и разбойническата банда! (+2 Рег. репутация)
 living.holdup.kinGreet,"„Свалете остриетата! Наш човек е — свои не обираме. Върви с мир, приятелю.“"
 living.holdup.kingpinGreet,"„В името на сенките — това сте вие! Простете засадата, шефе. Вземете този дял ({gold} зл.) като дан и минете с мир!“"
-living.holdup.kinOptPeace,"Кимни и се разделете с мир"
-living.holdup.kingpinOptPeace,"Приеми дана ({gold} зл.) и се разделете с мир"
-living.holdup.kinOptAttack,"Предай своите и все пак нападни! (-20 Реп. Подземие / Гилдия на крадците)"
+living.holdup.kinOptPeace,Кимни и се разделете с мир
+living.holdup.kingpinOptPeace,Приеми дана ({gold} зл.) и се разделете с мир
+living.holdup.kinOptAttack,Предай своите и все пак нападни! (-20 Реп. Подземие / Гилдия на крадците)
 living.holdup.kinResPeace,"Разбойниците отдават чест, прибират остриетата и се стопяват в сенките."
-living.holdup.kingpinResTribute,"Водачът подава тежка кесия с дан (+{gold} зл.) и с уважение изтегля бандата."
-living.holdup.kinResBetray,"„Предател! На свои посегна ли?!“ Разярената банда атакува! (-20 Реп. Подземие / Гилдия на крадците)"
-features.coloredAo.title,"Цветно околно засенчване"
-features.coloredAo.note,"Многократно отразено цветно AO: запазва наситените цветове в ъглите вместо сиво и омекотява засенчването на слънце."
-features.characterShading.title,"Подобрено осветление на героите"
+living.holdup.kingpinResTribute,Водачът подава тежка кесия с дан (+{gold} зл.) и с уважение изтегля бандата.
+living.holdup.kinResBetray,„Предател! На свои посегна ли?!“ Разярената банда атакува! (-20 Реп. Подземие / Гилдия на крадците)
+features.coloredAo.title,Цветно околно засенчване
+features.coloredAo.note,Многократно отразено цветно AO: запазва наситените цветове в ъглите вместо сиво и омекотява засенчването на слънце.
+features.characterShading.title,Подобрено осветление на героите
 features.characterShading.note,"Добавя светлина от небето/земята, лек контурен блясък и отблясъци по бронята за 3D герои и оръжия."
-features.atmosphericFog.title,"Атмосферна мъгла"
-features.atmosphericFog.note,"Добавя топло слънчево сияние в далечината и лека мъгла в долините и край вода."
-features.atmosphericFog.full,"Пълна"
-features.atmosphericFog.sun,"Само слънчево сияние"
-features.waterCaustics.title,"Водни каустики"
+features.atmosphericFog.title,Атмосферна мъгла
+features.atmosphericFog.note,Добавя топло слънчево сияние в далечината и лека мъгла в долините и край вода.
+features.atmosphericFog.full,Пълна
+features.atmosphericFog.sun,Само слънчево сияние
+features.waterCaustics.title,Водни каустики
 features.waterCaustics.note,"Прожектира трептящи слънчеви шарки по плитки речни дъна, езера и подводен терен."
-features.foliageBacklight.title,"Просветване на листата"
-features.foliageBacklight.note,"Позволява на слънцето да прозира меко през тревата и листата при поглед към слънцето."
+features.foliageBacklight.title,Просветване на листата
+features.foliageBacklight.note,Позволява на слънцето да прозира меко през тревата и листата при поглед към слънцето.
+"features.playerLightShadows.title","Сенки от светлината на играча"
+"features.playerLightShadows.note","Динамични сенки от факел, фенер и магия Светлина. Средни (256) са меки и леки; Високи (512) са по-остри."
+"features.playerLightShadows.medium","Средни (256)"
+"features.playerLightShadows.high","Високи (512)"
+"features.surfaceDetail.title","Микро-детайл на повърхности"
+"features.surfaceDetail.note","Процедурен близък релеф, грапавост/cavity, сух слънчев Fresnel и искрене на снега."
+"features.filmicGrading.title","Филмов тонмапинг AgX"
+"features.filmicGrading.note","AgX тонмапинг за естествен огън и магия с фин split-toning."
+"features.dualKawaseBloom.title","Dual-Kawase bloom"
+"features.dualKawaseBloom.note","Многомащабна пирамида на сияние с плътно ядро и мек ореол около факли, прозорци и магии."
+"features.sunContactShadows.title","Слънчеви контактни сенки"
+"features.sunContactShadows.note","Добавя ясни близки екранни сенки в точките на допир под крака, стъпала, корнизи и предмети на слънце."
+"features.fxaa.title","Заглаждане на ръбове FXAA"
+"features.fxaa.note","Заглажда назъбените силуети и тънките ръбове в подобрения рендер. Автоматично се изключва в ретро режим."
+"features.casSharpening.title","Изостряне FidelityFX CAS"
+"features.casSharpening.note","Контрастно-адаптивно изостряне, което възвръща детайла на текстурите при пълна резолюция и Render Scale под 100%. Изключва се в ретро режим."
 apotheosis.preach.topicLabel,"Проповядвай Вярата си"
 apotheosis.preach.qPolite,"Добри гражданино на {region}, ще чуеш ли тихата благословия на моята божественост?"
 apotheosis.preach.qNormal,"Чу ли за новия завет, който се разпространява из {region}?"
@@ -11465,48 +11481,104 @@ apotheosis.endgame.wpnTierLine,"Реликва на Владетеля (Pax Amar
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 щети на оръжието"
 apotheosis.endgame.wpnHitLine,"+25 шанс за попадение"
 apotheosis.endgame.wpnUnbreakableLine,"Нечупливо · Без тегло · Обвързано"
+"hud.status.staggered","Зашеметен"
+"hud.status.staggeredTip","Зашеметяване: кратко прекъсване на оръжия/магии и +15% получавани щети."
+"living.repTarget.regionLaw","Закон на {region}"
+"living.repTarget.commoners","Простолюдие"
+"living.repTarget.merchants","Търговци"
+"living.repTarget.scholars","Учени"
+"living.repTarget.nobility","Благородство"
+"living.repTarget.underworld","Престъпен свят"
+"living.repTarget.supernatural","Свръхестествени сили"
+"living.repTarget.guildMembers","Членове на гилдии"
+"living.repTarget.magesGuild","Гилдия на маговете"
+"living.repTarget.thievesGuild","Гилдия на крадците"
+"living.repTarget.fightersGuild","Гилдия на бойците"
+"living.repTarget.darkBrotherhood","Тъмно братство"
+"living.repTarget.temples","Храмове"
+"living.repTarget.knightlyOrders","Рицарски ордени"
+"features.regionalRiskZones.title","Зони на регионален риск"
+"features.regionalRiskZones.note","Мащабира силата на враговете и шанса за елит по ниво на региона — от спокойното ядро до опасни провинции."
+"features.regionalRiskZones.off","Изкл (единен свят)"
+"features.regionalRiskZones.standard","Стандарт"
+"features.regionalRiskZones.harsh","Суров"
+"regionRisk.tier.heartland","Сърцевина"
+"regionRisk.tier.frontier","Граница"
+"regionRisk.tier.wilds","Диви земи"
+"regionRisk.tier.perilous","Гибелни земи"
+"regionRisk.map.lineBase","Заплаха: {tier} (Ниво {roman})"
+"regionRisk.map.lineScaled","Заплаха: {tier} (Ниво {roman} · +{dmgPct}% щети, +{hpPct}% ЖТ)"
+"menu.settings.diffPreset.name","Профил на трудност"
+"menu.settings.diffPreset.note","Задава заедно леталност, регионален риск, скалиране по героя, тактически стагър, отряди и черти на враговете."
+"menu.settings.diffPreset.effect","Важи веднага за новопоявили се врагове и срещи."
+"menu.settings.diffPreset.classic","Класика DFU"
+"menu.settings.diffPreset.balanced","Баланс DFF"
+"menu.settings.diffPreset.veteran","Ветеран"
+"menu.settings.diffPreset.hardcore","Хардкор"
+"features.heroThreatScaling.title","Скалиране по заплахата на героя"
+"features.heroThreatScaling.note","Подсилва враговете спрямо герои от ниво 5 (Ранно), ниво 10 (Класика) или изключва."
+"features.heroThreatScaling.off","Изкл (ванила)"
+"features.heroThreatScaling.classic","Класика (Нв. 10+)"
+"features.heroThreatScaling.early","Ранно (Нв. 5+)"
+"features.tacticalStagger.title","Тактически стагър и знаци"
+"features.tacticalStagger.note","Включва телеграфирани удари от 5-о ниво, твърд стагър за играча и поваляне."
+"features.tacticalStagger.classic","Класика (Нв. 10+, мек)"
+"features.tacticalStagger.tactical","Тактика (Нв. 5+, твърд)"
+"features.tacticalPacks.title","Тактически вражески отряди"
+"features.tacticalPacks.note","Съставя лагери, фортове и схватки със смесени танкове, стрелци, магове и командири."
+"features.tacticalPacks.effect","Важи за нови срещи и фортове."
 living.nemesis.optYield,"[Предаване] Откупете договора изцяло ({gold} зл.)"
 living.nemesis.yieldPaid,"{name} приема златото ви: «Дългът ви е уреден. Молете се пътищата ни да не се пресичат отново.»"
 living.nemesis.yieldBroke,"{name} се присмива на празната ви кесия: «Не можете да си позволите дори собствения си живот! Умри, псе!»"
-features.activeBlock.title,"Active block & parry"
+"features.combatFeel.title","Combat impact feel"
+"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
+"features.combatFeel.off","Off"
+"features.combatFeel.subtle","Subtle"
+"features.combatFeel.modern","Modern"
+"features.combatHitstop.title","Hitstop & micro slow-mo"
+"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
+"features.combatHitstop.off","Off"
+"features.combatHitstop.hitstop","Hitstop only"
+"features.combatHitstop.full","Full"
+features.activeBlock.title,Active block & parry
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,"Modern mouse combat"
+features.modernMouseCombat.title,Modern mouse combat
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,"Guard broken!"
-features.combatBloodLens.title,"Directional camera blood"
+combat.guardBroken,Guard broken!
+features.combatBloodLens.title,Directional camera blood
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,"Off"
-features.combatBloodLens.subtle,"Subtle"
-features.combatBloodLens.vermintide,"Vermintide"
-features.combatParryGlint.title,"Classic enemy attack indicator"
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Subtle
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Classic enemy attack indicator
 features.combatParryGlint.note,"Marks ordinary melee attack wind-ups aimed at you (off, warm-gold outline, or a small grey dot above the enemy). Enhanced AI special telegraphed attacks keep their own highlights."
-features.combatParryGlint.off,"Off"
-features.combatParryGlint.outline,"Outline"
-features.combatParryGlint.icon,"Overhead dot"
-menu.settings.combatPreset.name,"Combat feel preset"
+features.combatParryGlint.off,Off
+features.combatParryGlint.outline,Outline
+features.combatParryGlint.icon,Overhead dot
+menu.settings.combatPreset.name,Combat feel preset
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,"Takes effect at once."
-menu.settings.combatPreset.classic,"Classic DFU"
-menu.settings.combatPreset.subtle,"Subtle"
-menu.settings.combatPreset.vermintide,"Vermintide"
-features.combatFeel.title,"Impact recoil & camera shake"
+menu.settings.combatPreset.effect,Takes effect at once.
+menu.settings.combatPreset.classic,Classic DFU
+menu.settings.combatPreset.subtle,Subtle
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Impact recoil & camera shake
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,"Melee sparks & crit flash"
+features.combatSparks.title,Melee sparks & crit flash
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,"Combat hitmarker"
+features.combatHitmarker.title,Combat hitmarker
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,"Impact audio layers"
+features.combatAudio.title,Impact audio layers
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,"Directional damage arcs"
-features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
-features.combatBackstabWhoosh.title,"Rear attack audio warning"
-features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
-features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
-features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
-features.combatKillstreak.title,"Killstreak callouts"
-features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+features.combatDamageArcs.title,Directional damage arcs
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Rear attack audio warning
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Low-HP crimson edge pulse
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Killstreak callouts
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
 broker.coven.daedricReliquary,"Даедрически реликварий"
 broker.coven.daedricReliquarySub,"12 въглена + 3 звездно стъкло -> Неоткрита даедрична реликва"
 broker.coven.reliquaryPrice,"{e} въглена + {g} стъкло"

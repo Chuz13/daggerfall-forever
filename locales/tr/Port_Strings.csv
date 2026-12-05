@@ -11238,74 +11238,90 @@ miniLoc.smuggler_reef.name,"Kaçakçı Resifi"
 miniLoc.sunken_atoll_shrine.name,"Batık Mercan Adası"
 miniLoc.abandoned_watch_fort.name,"Yıkık Sınır Kalesi"
 miniLoc.flooded_catacomb.name,"Nemli Kemik Mahzeni"
-living.holdup.titleHighway,"Yol Kaptanı"
-living.holdup.titleAlley,"Gece Sendikası Patronu"
+living.holdup.titleHighway,Yol Kaptanı
+living.holdup.titleAlley,Gece Sendikası Patronu
 living.holdup.header,"=== PUSU: {name} ({title}, {count} haydut) ==="
 living.holdup.greetRoadDay,"""Canın mı paran mı! Keseni boşalt ve çırılçıplak soyun, yoksa taşların üstünde kan kaybedersin!"""
 living.holdup.greetRoadNight,"""Karanlık bizim müttefikimiz, yolcu. Üstündeki her sikkeyi ve her zırhı bırak — hemen!"""
 living.holdup.greetTownNight,"""Sokağa çıkma yasağından sonra yanlış sokak, dostum. Altınını ve üstündekileri bırak, yoksa sessizce deşeriz!"""
 living.holdup.greetWildNight,"""Gözcü kulelerinden çok uzaktasın, gezgin! Zırhını çıkar ve keseni toza at!"""
-living.holdup.optSurrender,"Teslim ol ve her şeyi ver (tüm altın ve giyili eşyalar gider; görev eşyaları kalır)"
-living.holdup.optFight,"Kılıcını çek ve çeteyle savaş!"
-living.holdup.optStreetwise,"Yeraltı diliyle konuş (Streetwise + Personality + Luck)"
-living.holdup.optIntimidate,"Geri çekilmeleri için gözdağı ver (Strength + Silah/Streetwise + Seviye)"
+living.holdup.optSurrender,Teslim ol ve her şeyi ver (tüm altın ve giyili eşyalar gider; görev eşyaları kalır)
+living.holdup.optFight,Kılıcını çek ve çeteyle savaş!
+living.holdup.optStreetwise,Yeraltı diliyle konuş (Streetwise + Personality + Luck)
+living.holdup.optIntimidate,Geri çekilmeleri için gözdağı ver (Strength + Silah/Streetwise + Seviye)
 living.holdup.optBribe,"Pay vererek satın al ({gold}a, Mercantile + Personality)"
-living.holdup.optDuel,"Liderei 1-e-1 düelloya çağır (Etiquette / Long Blade + Personality)"
+living.holdup.optDuel,Liderei 1-e-1 düelloya çağır (Etiquette / Long Blade + Personality)
 living.holdup.optMagic,"Büyü parlaması patlat ({cost} Magicka, Destruction / Illusion)"
-living.holdup.optEscape,"Gölgelere sıvış (Stealth / Running + Agility)"
+living.holdup.optEscape,Gölgelere sıvış (Stealth / Running + Agility)
 living.holdup.resStripped,"Seni soyup soğana çevirip karanlıkta kayboluyorlar (-{gold}a, -{items} giyili eşya)."
 living.holdup.resPauper,"Çalacak bir şey bulamayınca seni tozda dövüp gidiyorlar (-{hp} Can, -{fatigue} Dayanıklılık)."
-living.holdup.resFight,"Haydutlar bıçaklarını çekip yaklaşıyor!"
+living.holdup.resFight,Haydutlar bıçaklarını çekip yaklaşıyor!
 living.holdup.resStreetTriumph,"Yeraltı nüfuzunu tanıyor, geri çekiliyor ve ganimet paylaşıyorlar (+{gold}a, +İksir, +2 Yeraltı İtibar)!"
-living.holdup.resStreetSuccess,"Onların dilinden konuşuyorsun. Lider başını sallayıp çeteyi geri çekiyor."
-living.holdup.resStreetPartialGold,"Bira parası kadar ufak bir payla geçmene izin veriyorlar (-{gold}a)."
-living.holdup.resStreetPartialSlap,"Ceplerin boş olunca seni itekleyip bırakıyorlar (-{fatigue} Dayanıklılık)."
-living.holdup.resStreetFail,"Lider blöfüne gülüyor — çete saldırıyor!"
-living.holdup.resStreetCrit,"Hakaretin çeteyi çileden çıkardı! Üzerine atılıyorlar (-{fatigue} Dayanıklılık)."
+living.holdup.resStreetSuccess,Onların dilinden konuşuyorsun. Lider başını sallayıp çeteyi geri çekiyor.
+living.holdup.resStreetPartialGold,Bira parası kadar ufak bir payla geçmene izin veriyorlar (-{gold}a).
+living.holdup.resStreetPartialSlap,Ceplerin boş olunca seni itekleyip bırakıyorlar (-{fatigue} Dayanıklılık).
+living.holdup.resStreetFail,Lider blöfüne gülüyor — çete saldırıyor!
+living.holdup.resStreetCrit,Hakaretin çeteyi çileden çıkardı! Üzerine atılıyorlar (-{fatigue} Dayanıklılık).
 living.holdup.resIntimTriumph,"Varlığından dehşete düşen çete çalıntı bir kese düşürüp kaçıyor (+{gold}a, +2 İtibar)!"
 living.holdup.resIntimSuccess,"Lider seni süzüyor, tükürüyor ve geri çekilme emri veriyor."
-living.holdup.resIntimPartial,"{fled} korkak geceye kaçıyor! Sadece lider ve asıl haydutlar kalıyor."
-living.holdup.resIntimFail,"Yüzüne gülüp çeliklerini çekiyorlar!"
-living.holdup.resIntimCrit,"Blöfünü görüp ilk darbeyi vuruyorlar (-{fatigue} Dayanıklılık)!"
-living.holdup.resBribeTriumph,"Haracı yarıya indiriyorsun (-{gold}a) ve yol işaretlerini alıyorsun ({hours}sa Yol Bilgisi)!"
-living.holdup.resBribeSuccess,"Altınını cebe atıp (-{gold}a) gölgelere karışıyorlar."
-living.holdup.resBribePartial,"Daha büyük bir pay koparıyorlar (-{gold}a) ama eşyalarına dokunmuyorlar."
+living.holdup.resIntimPartial,{fled} korkak geceye kaçıyor! Sadece lider ve asıl haydutlar kalıyor.
+living.holdup.resIntimFail,Yüzüne gülüp çeliklerini çekiyorlar!
+living.holdup.resIntimCrit,Blöfünü görüp ilk darbeyi vuruyorlar (-{fatigue} Dayanıklılık)!
+living.holdup.resBribeTriumph,Haracı yarıya indiriyorsun (-{gold}a) ve yol işaretlerini alıyorsun ({hours}sa Yol Bilgisi)!
+living.holdup.resBribeSuccess,Altınını cebe atıp (-{gold}a) gölgelere karışıyorlar.
+living.holdup.resBribePartial,Daha büyük bir pay koparıyorlar (-{gold}a) ama eşyalarına dokunmuyorlar.
 living.holdup.resBribeFail,"""Zahmetimize değecek altın yok!"" Çete saldırıyor!"
-living.holdup.resDuelTriumph,"Çete 1-e-1 düello için çekiliyor — kibirli lider açık veriyor!"
-living.holdup.resDuelSuccess,"Lider meydan okumanı kabul edip 1-e-1 düello için çeteyi geri çekiyor!"
+living.holdup.resDuelTriumph,Çete 1-e-1 düello için çekiliyor — kibirli lider açık veriyor!
+living.holdup.resDuelSuccess,Lider meydan okumanı kabul edip 1-e-1 düello için çeteyi geri çekiyor!
 living.holdup.resDuelPartial,"Çoğu geri çekiliyor, sadece lider ve {count} koruma kalıyor!"
 living.holdup.resDuelFail,"""Onur mu? Biz gırtlak keseriz!"" Tüm çete saldırıyor!"
-living.holdup.resDuelCrit,"Meydan okumanla alay edip hep birlikte saldırıyorlar (-{fatigue} Dayanıklılık)!"
-living.holdup.resMagicTriumph,"Büyü patlaman batıl inançlı haydutları panikle dağıtıyor (+{gold}a)!"
-living.holdup.resMagicSuccess,"Esrarengiz ışıkla kör olan çete dağılıp kaçıyor!"
-living.holdup.resMagicPartial,"Büyün {fled} haydutu dağıtıp kalanları yakıyor!"
-living.holdup.resMagicFail,"Büyün birkaç düşmanı yakıyor ama çete dumanın içinden saldırıyor!"
-living.holdup.resMagicCrit,"Büyün boşa çıkıyor! Haydutlar üzerine atılıyor (-{fatigue} Dayanıklılık)."
-living.holdup.resEscapeTriumph,"Karanlıkta kaybolup çıkarken ağır bir kese aşırıyorsun (+{gold}a)!"
-living.holdup.resEscapeSuccess,"Kuşatmalarından sıyrılıp gölgelere karışıyorsun (-{fatigue} Dayanıklılık)."
+living.holdup.resDuelCrit,Meydan okumanla alay edip hep birlikte saldırıyorlar (-{fatigue} Dayanıklılık)!
+living.holdup.resMagicTriumph,Büyü patlaman batıl inançlı haydutları panikle dağıtıyor (+{gold}a)!
+living.holdup.resMagicSuccess,Esrarengiz ışıkla kör olan çete dağılıp kaçıyor!
+living.holdup.resMagicPartial,Büyün {fled} haydutu dağıtıp kalanları yakıyor!
+living.holdup.resMagicFail,Büyün birkaç düşmanı yakıyor ama çete dumanın içinden saldırıyor!
+living.holdup.resMagicCrit,Büyün boşa çıkıyor! Haydutlar üzerine atılıyor (-{fatigue} Dayanıklılık).
+living.holdup.resEscapeTriumph,Karanlıkta kaybolup çıkarken ağır bir kese aşırıyorsun (+{gold}a)!
+living.holdup.resEscapeSuccess,Kuşatmalarından sıyrılıp gölgelere karışıyorsun (-{fatigue} Dayanıklılık).
 living.holdup.resEscapePartial,"Çalılıklardan sıyrılıp hafif bir darbeyle kurtuluyorsun (-{hp} Can, -{fatigue} Dayanıklılık)."
-living.holdup.resEscapeFail,"Kaçış yolunu kestiler! Savaş (-{fatigue} Dayanıklılık)."
-living.holdup.cleared,"{name} ve haydut çetesini yendin! (+2 Bölge İtibarı)"
+living.holdup.resEscapeFail,Kaçış yolunu kestiler! Savaş (-{fatigue} Dayanıklılık).
+living.holdup.cleared,{name} ve haydut çetesini yendin! (+2 Bölge İtibarı)
 living.holdup.kinGreet,"""Kılıçları indirin! Bizden biri — kendi adamımızı soymayız. Huzurla geç, dostum."""
 living.holdup.kingpinGreet,"""Gölgeler adına — sizmişsiniz! Pusuyu bağışlayın patron. Bu payı ({gold}a) haraç olarak alın ve huzurla geçin!"""
-living.holdup.kinOptPeace,"Başını salla ve barış içinde ayrıl"
-living.holdup.kingpinOptPeace,"Haracı ({gold}a) kabul et ve barış içinde ayrıl"
-living.holdup.kinOptAttack,"İhanet et ve yine de saldır! (-20 Yeraltı / Hırsızlar Loncası İtibar)"
-living.holdup.kinResPeace,"Haydutlar selam verip kılıçlarını kınına sokar ve gölgelerde kaybolur."
-living.holdup.kingpinResTribute,"Lider ağır bir haraç kesesi (+{gold}a) uzatır ve çeteyi saygıyla geri çeker."
+living.holdup.kinOptPeace,Başını salla ve barış içinde ayrıl
+living.holdup.kingpinOptPeace,Haracı ({gold}a) kabul et ve barış içinde ayrıl
+living.holdup.kinOptAttack,İhanet et ve yine de saldır! (-20 Yeraltı / Hırsızlar Loncası İtibar)
+living.holdup.kinResPeace,Haydutlar selam verip kılıçlarını kınına sokar ve gölgelerde kaybolur.
+living.holdup.kingpinResTribute,Lider ağır bir haraç kesesi (+{gold}a) uzatır ve çeteyi saygıyla geri çeker.
 living.holdup.kinResBetray,"""Hain! Kendi adamına mı saldırıyorsun?!"" Öfkeli çete saldırıyor! (-20 Yeraltı / Hırsızlar Loncası İtibar)"
-features.coloredAo.title,"Renkli ortam oklüzyonu"
-features.coloredAo.note,"Çok yansımalı renkli AO: köşeleri düz gri yerine renkli tutar ve güneşli yüzeylerdeki kararmayı yumuşatır."
-features.characterShading.title,"Gelişmiş karakter aydınlatması"
+features.coloredAo.title,Renkli ortam oklüzyonu
+features.coloredAo.note,Çok yansımalı renkli AO: köşeleri düz gri yerine renkli tutar ve güneşli yüzeylerdeki kararmayı yumuşatır.
+features.characterShading.title,Gelişmiş karakter aydınlatması
 features.characterShading.note,"3D karakterlere ve birinci şahıs silahlara gökyüzü/zemin üçlü ışığı, hafif kenar ışığı ve zırh parıltısı ekler."
-features.atmosphericFog.title,"Atmosferik sis"
-features.atmosphericFog.note,"Uzak pustaki sıcak güneş parıltısını ve alçak vadiler ile su kenarındaki hafif sisi ekler."
-features.atmosphericFog.full,"Tam"
-features.atmosphericFog.sun,"Yalnızca güneş parıltısı"
-features.waterCaustics.title,"Su kostikleri"
+features.atmosphericFog.title,Atmosferik sis
+features.atmosphericFog.note,Uzak pustaki sıcak güneş parıltısını ve alçak vadiler ile su kenarındaki hafif sisi ekler.
+features.atmosphericFog.full,Tam
+features.atmosphericFog.sun,Yalnızca güneş parıltısı
+features.waterCaustics.title,Su kostikleri
 features.waterCaustics.note,"Sığ nehir yataklarına, göletlere ve su altı arazisine parıldayan güneş ışığı desenleri yansıtır."
-features.foliageBacklight.title,"Bitki arkadan aydınlatma"
-features.foliageBacklight.note,"Güneşe doğru bakarken güneş ışığının çimen ve yapraklardan yumuşakça süzülmesini sağlar."
+features.foliageBacklight.title,Bitki arkadan aydınlatma
+features.foliageBacklight.note,Güneşe doğru bakarken güneş ışığının çimen ve yapraklardan yumuşakça süzülmesini sağlar.
+"features.playerLightShadows.title","Oyuncu ışığı gölgeleri"
+"features.playerLightShadows.note","Meşale, fener ve Işık büyüsünden dinamik gölgeler. Orta (256) yumuşak ve hafiftir; Yüksek (512) daha keskindir."
+"features.playerLightShadows.medium","Orta (256)"
+"features.playerLightShadows.high","Yüksek (512)"
+"features.surfaceDetail.title","Yüzey mikro detayı"
+"features.surfaceDetail.note","Kamera yakınında prosedürel mikro kabartma, pürüzlülük/oyuk, kuru güneş Fresnel ve kar parıltısı."
+"features.filmicGrading.title","AgX filmik tonlama"
+"features.filmicGrading.note","Doğal ateş ve büyü geçişi için AgX ton eşleme ve ince split-toning."
+"features.dualKawaseBloom.title","Dual-Kawase bloom"
+"features.dualKawaseBloom.note","Meşaleler, pencereler ve büyüler etrafında sıkı çekirdek ve yumuşak hale sunan çok ölçekli bloom."
+"features.sunContactShadows.title","Güneş temas gölgeleri"
+"features.sunContactShadows.note","Güneş ışığında ayakların, basamakların, pervazların ve nesnelerin altında keskin kısa menzilli ekran alanı temas gölgeleri ekler."
+"features.fxaa.title","FXAA kenar yumuşatma"
+"features.fxaa.note","Gelişmiş işleyicide tırtıklı silüetleri ve ince geometri kenarlarını yumuşatır. Retro Modunda otomatik olarak devre dışı bırakılır."
+"features.casSharpening.title","FidelityFX CAS keskinleştirme"
+"features.casSharpening.note","Doğal çözünürlükte ve %100 altı Render Scale ayarında doku netliğini geri kazandıran kontrast uyumlu keskinleştirme. Retro Modunda devre dışı."
 apotheosis.preach.topicLabel,"İnancını Vaaz Et"
 apotheosis.preach.qPolite,"{region} diyarının iyi vatandaşı, yükselen tanrısallığımın sessiz kutsamasını dinler misin?"
 apotheosis.preach.qNormal,"{region} boyunca yayılan yeni ahdin sözünü duydun mu?"
@@ -11465,48 +11481,104 @@ apotheosis.endgame.wpnTierLine,"Hükümdar Yadigarı (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 Silah Hasarı"
 apotheosis.endgame.wpnHitLine,"+25 İsabet Şansı"
 apotheosis.endgame.wpnUnbreakableLine,"Kırılmaz · Ağırlıksız · Bağlı"
+"hud.status.staggered","Sendelemiş"
+"hud.status.staggeredTip","Sendeleme: kısa silah/büyü kesintisi ve +15% alınan hasar."
+"living.repTarget.regionLaw","{region} Yasası"
+"living.repTarget.commoners","Halk"
+"living.repTarget.merchants","Tüccarlar"
+"living.repTarget.scholars","Bilginler"
+"living.repTarget.nobility","Soylu Sınıf"
+"living.repTarget.underworld","Yeraltı Dünyası"
+"living.repTarget.supernatural","Doğaüstü Varlıklar"
+"living.repTarget.guildMembers","Lonca Üyeleri"
+"living.repTarget.magesGuild","Büyücüler Loncası"
+"living.repTarget.thievesGuild","Hırsızlar Loncası"
+"living.repTarget.fightersGuild","Savaşçılar Loncası"
+"living.repTarget.darkBrotherhood","Karanlık Kardeşlik"
+"living.repTarget.temples","Tapınaklar"
+"living.repTarget.knightlyOrders","Şövalye Tarikatları"
+"features.regionalRiskZones.title","Bölgesel Risk Bölgeleri"
+"features.regionalRiskZones.note","Düşman gücünü ve elit çıkma şansını bölgenin tehlike seviyesine göre ölçekler."
+"features.regionalRiskZones.off","Kapalı (Tekdüze)"
+"features.regionalRiskZones.standard","Standart"
+"features.regionalRiskZones.harsh","Sert"
+"regionRisk.tier.heartland","Merkez Topraklar"
+"regionRisk.tier.frontier","Sınır"
+"regionRisk.tier.wilds","Yaban"
+"regionRisk.tier.perilous","Ölümcül"
+"regionRisk.map.lineBase","Tehdit: {tier} (Sev. {roman})"
+"regionRisk.map.lineScaled","Tehdit: {tier} (Sev. {roman} · +{dmgPct}% Hasar, +{hpPct}% Can)"
+"menu.settings.diffPreset.name","Zorluk Ön Ayarı"
+"menu.settings.diffPreset.note","Ölümcüllük, bölgesel risk, kahraman ölçekleme, taktik sendeleme, düşman mangaları ve özellikleri birlikte ayarlar."
+"menu.settings.diffPreset.effect","Yeni doğan düşmanlara ve karşılaşmalara hemen uygulanır."
+"menu.settings.diffPreset.classic","Klasik DFU"
+"menu.settings.diffPreset.balanced","Dengeli DFF"
+"menu.settings.diffPreset.veteran","Kıdemli"
+"menu.settings.diffPreset.hardcore","Zorlu"
+"features.heroThreatScaling.title","Kahraman Tehdit Ölçeklemesi"
+"features.heroThreatScaling.note","Düşmanları 5. seviyeden (Erken), 10. seviyeden (Klasik) ölçekler veya kapatır."
+"features.heroThreatScaling.off","Kapalı (Vanilla)"
+"features.heroThreatScaling.classic","Klasik (Sv. 10+)"
+"features.heroThreatScaling.early","Erken (Sv. 5+)"
+"features.tacticalStagger.title","Taktik Sendeleme ve İşaretler"
+"features.tacticalStagger.note","5. seviye+ telgraflı vuruşları, sert oyuncu sendelemesini ve yere sermeleri açar."
+"features.tacticalStagger.classic","Klasik (Sv. 10+, Yumuşak)"
+"features.tacticalStagger.tactical","Taktik (Sv. 5+, Sert)"
+"features.tacticalPacks.title","Taktik Düşman Mangaları"
+"features.tacticalPacks.note","Kamplar ve kaleleri tank, okçu, büyücü ve komutan rolleriyle oluşturur."
+"features.tacticalPacks.effect","Yeni karşılaşmalar ve kaleler için geçerlidir."
 living.nemesis.optYield,"[Teslim Ol] Sözleşmeyi tamamen öde ({gold} altın)"
 living.nemesis.yieldPaid,"{name} altınını kabul eder: ""Borcun kapandı. Yollarımızın bir daha kesişmemesi için dua et."""
 living.nemesis.yieldBroke,"{name} boş kesene alayla bakar: ""Kendi canını bile ödeyemiyorsun! Öl, köpek!"""
-features.activeBlock.title,"Active block & parry"
+"features.combatFeel.title","Combat impact feel"
+"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
+"features.combatFeel.off","Off"
+"features.combatFeel.subtle","Subtle"
+"features.combatFeel.modern","Modern"
+"features.combatHitstop.title","Hitstop & micro slow-mo"
+"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
+"features.combatHitstop.off","Off"
+"features.combatHitstop.hitstop","Hitstop only"
+"features.combatHitstop.full","Full"
+features.activeBlock.title,Active block & parry
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,"Modern mouse combat"
+features.modernMouseCombat.title,Modern mouse combat
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,"Guard broken!"
-features.combatBloodLens.title,"Directional camera blood"
+combat.guardBroken,Guard broken!
+features.combatBloodLens.title,Directional camera blood
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,"Off"
-features.combatBloodLens.subtle,"Subtle"
-features.combatBloodLens.vermintide,"Vermintide"
-features.combatParryGlint.title,"Klasik düşman saldırı göstergesi"
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Subtle
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Klasik düşman saldırı göstergesi
 features.combatParryGlint.note,"Size yönelen sıradan yakın dövüş saldırı hazırlıklarını işaretler (kapalı, altın dış hat veya düşmanın üzerinde küçük gri nokta). Enhanced AI özel saldırıları kendi vurgusunu korur."
-features.combatParryGlint.off,"Kapalı"
-features.combatParryGlint.outline,"Dış hat"
-features.combatParryGlint.icon,"Üstte nokta"
-menu.settings.combatPreset.name,"Combat feel preset"
+features.combatParryGlint.off,Kapalı
+features.combatParryGlint.outline,Dış hat
+features.combatParryGlint.icon,Üstte nokta
+menu.settings.combatPreset.name,Combat feel preset
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,"Takes effect at once."
-menu.settings.combatPreset.classic,"Classic DFU"
-menu.settings.combatPreset.subtle,"Subtle"
-menu.settings.combatPreset.vermintide,"Vermintide"
-features.combatFeel.title,"Impact recoil & camera shake"
+menu.settings.combatPreset.effect,Takes effect at once.
+menu.settings.combatPreset.classic,Classic DFU
+menu.settings.combatPreset.subtle,Subtle
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Impact recoil & camera shake
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,"Melee sparks & crit flash"
+features.combatSparks.title,Melee sparks & crit flash
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,"Combat hitmarker"
+features.combatHitmarker.title,Combat hitmarker
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,"Impact audio layers"
+features.combatAudio.title,Impact audio layers
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,"Directional damage arcs"
-features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
-features.combatBackstabWhoosh.title,"Rear attack audio warning"
-features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
-features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
-features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
-features.combatKillstreak.title,"Killstreak callouts"
-features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+features.combatDamageArcs.title,Directional damage arcs
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Rear attack audio warning
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Low-HP crimson edge pulse
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Killstreak callouts
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
 broker.coven.daedricReliquary,"Daedrik Kutsal Emanet Sandığı"
 broker.coven.daedricReliquarySub,"12 Köz + 3 Yıldız Camı -> Bulunmamış Daedrik ES Yadigarı"
 broker.coven.reliquaryPrice,"{e} Köz + {g} Cam"

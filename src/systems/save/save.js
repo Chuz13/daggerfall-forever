@@ -538,6 +538,9 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
     ? {
       ...entity.apotheosis,
       sacrificedArtifacts: Array.isArray(entity.apotheosis.sacrificedArtifacts) ? [...entity.apotheosis.sacrificedArtifacts] : [],
+      ...(Array.isArray(entity.apotheosis.sacrificedEsRelics)
+        ? { sacrificedEsRelics: [...entity.apotheosis.sacrificedEsRelics] }
+        : {}),
       ...(entity.apotheosis.pantheon !== undefined
         ? { pantheon: entity.apotheosis.pantheon && typeof entity.apotheosis.pantheon === 'object' ? structuredClone(entity.apotheosis.pantheon) : null }
         : {}),
@@ -1083,6 +1086,9 @@ export function restorePlayer(entity, snap, spellsByIndex = null, { dryRun = fal
     ? {
       ...snap.apotheosis,
       sacrificedArtifacts: Array.isArray(snap.apotheosis.sacrificedArtifacts) ? [...snap.apotheosis.sacrificedArtifacts] : [],
+      ...(Array.isArray(snap.apotheosis.sacrificedEsRelics)
+        ? { sacrificedEsRelics: [...snap.apotheosis.sacrificedEsRelics] }
+        : {}),
       ...(snap.apotheosis.pantheon !== undefined
         ? { pantheon: snap.apotheosis.pantheon && typeof snap.apotheosis.pantheon === 'object' ? structuredClone(snap.apotheosis.pantheon) : null }
         : {}),

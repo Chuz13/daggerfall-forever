@@ -11238,74 +11238,90 @@ miniLoc.smuggler_reef.name,"Útes pašeráků"
 miniLoc.sunken_atoll_shrine.name,"Potopený atol"
 miniLoc.abandoned_watch_fort.name,"Rozpadlá hraniční tvrz"
 miniLoc.flooded_catacomb.name,"Vlhká kostnice"
-living.holdup.titleHighway,"Loupežnický hejtman"
-living.holdup.titleAlley,"Šéf nočního syndikátu"
+living.holdup.titleHighway,Loupežnický hejtman
+living.holdup.titleAlley,Šéf nočního syndikátu
 living.holdup.header,"=== PŘEPADENÍ: {name} ({title}, {count} banditů) ==="
 living.holdup.greetRoadDay,"„Peníze nebo život! Vysyp měšec a svlékni se donaha, jinak vykrvácíš na dlažbě!“"
 living.holdup.greetRoadNight,"„Tma je náš spojenec, poutníku. Pusť každou minci a každý kus výbavy — hned!“"
 living.holdup.greetTownNight,"„Špatná ulička po večerce, příteli. Nech tu zlato a všechno, co máš na sobě, nebo tě tiše podřízneme!“"
 living.holdup.greetWildNight,"„Daleko od každé hlídky, tuláku! Sundej zbroj a hoď měšec do prachu!“"
-living.holdup.optSurrender,"Vzdát se a odevzdat vše (přijdeš o veškeré zlato a nošenou výbavu; úkolové věci zůstanou)"
-living.holdup.optFight,"Tasit zbraň a bojovat s bandou!"
-living.holdup.optStreetwise,"Mluvit řečí podsvětí (Streetwise + Personality + Luck)"
+living.holdup.optSurrender,Vzdát se a odevzdat vše (přijdeš o veškeré zlato a nošenou výbavu; úkolové věci zůstanou)
+living.holdup.optFight,Tasit zbraň a bojovat s bandou!
+living.holdup.optStreetwise,Mluvit řečí podsvětí (Streetwise + Personality + Luck)
 living.holdup.optIntimidate,"Zastrašit je, aby ustoupili (Strength + Zbraň/Streetwise + Úroveň)"
 living.holdup.optBribe,"Vyplatit se podílem ({gold} zl., Mercantile + Personality)"
-living.holdup.optDuel,"Vyzvat vůdce 1 na 1 (Etiquette / Long Blade + Personality)"
+living.holdup.optDuel,Vyzvat vůdce 1 na 1 (Etiquette / Long Blade + Personality)
 living.holdup.optMagic,"Seslat magický záblesk ({cost} Many, Destruction / Illusion)"
-living.holdup.optEscape,"Prchnout do stínů (Stealth / Running + Agility)"
+living.holdup.optEscape,Prchnout do stínů (Stealth / Running + Agility)
 living.holdup.resStripped,"Oberou tě donaha a zmizí ve tmě (-{gold} zl., -{items} nošených věcí)."
 living.holdup.resPauper,"Když nic nenajdou, zmlátí tě v prachu a odejdou (-{hp} Zdraví, -{fatigue} Výdrže)."
-living.holdup.resFight,"Bandité tasí čepele a svírají kruh!"
+living.holdup.resFight,Bandité tasí čepele a svírají kruh!
 living.holdup.resStreetTriumph,"Uznají tvé postavení v podsvětí, ustoupí a podělí se (+{gold} zl., +Lektvar, +2 Rep. Podsvětí)!"
-living.holdup.resStreetSuccess,"Mluvíš jejich řečí. Vůdce kývne a odvolá bandu."
-living.holdup.resStreetPartialGold,"Pustí tě dál za drobný příspěvek na pivo (-{gold} zl.)."
-living.holdup.resStreetPartialSlap,"S prázdnými kapsami tě odstrčí a nechají jít (-{fatigue} Výdrže)."
-living.holdup.resStreetFail,"Vůdce se tvým řečem vysměje — banda útočí!"
-living.holdup.resStreetCrit,"Tvá urážka bandu rozzuří! Vrhnou se na tebe (-{fatigue} Výdrže)."
+living.holdup.resStreetSuccess,Mluvíš jejich řečí. Vůdce kývne a odvolá bandu.
+living.holdup.resStreetPartialGold,Pustí tě dál za drobný příspěvek na pivo (-{gold} zl.).
+living.holdup.resStreetPartialSlap,S prázdnými kapsami tě odstrčí a nechají jít (-{fatigue} Výdrže).
+living.holdup.resStreetFail,Vůdce se tvým řečem vysměje — banda útočí!
+living.holdup.resStreetCrit,Tvá urážka bandu rozzuří! Vrhnou se na tebe (-{fatigue} Výdrže).
 living.holdup.resIntimTriumph,"Vyděšení tvou přítomností prchají a upustí měšec (+{gold} zl., +2 Rep.)!"
 living.holdup.resIntimSuccess,"Vůdce si tě změří, odplivne si a zavelí k ústupu."
-living.holdup.resIntimPartial,"{fled} zbabělců prchá do noci! Zůstává jen vůdce a věrní hrdlořezové."
-living.holdup.resIntimFail,"Vysmějí se ti do tváře a tasí ocel!"
-living.holdup.resIntimCrit,"Prohlédli tvůj blaf a udeří první (-{fatigue} Výdrže)!"
-living.holdup.resBribeTriumph,"Usmlouváš výkupné na polovinu (-{gold} zl.) a získáš jejich znamení ({hours}h Znalost cest)!"
-living.holdup.resBribeSuccess,"Shrábnou tvé zlato (-{gold} zl.) a zmizí ve stínech."
+living.holdup.resIntimPartial,{fled} zbabělců prchá do noci! Zůstává jen vůdce a věrní hrdlořezové.
+living.holdup.resIntimFail,Vysmějí se ti do tváře a tasí ocel!
+living.holdup.resIntimCrit,Prohlédli tvůj blaf a udeří první (-{fatigue} Výdrže)!
+living.holdup.resBribeTriumph,Usmlouváš výkupné na polovinu (-{gold} zl.) a získáš jejich znamení ({hours}h Znalost cest)!
+living.holdup.resBribeSuccess,Shrábnou tvé zlato (-{gold} zl.) a zmizí ve stínech.
 living.holdup.resBribePartial,"Vymáčknou z tebe větší podíl (-{gold} zl.), ale výbavu nechají být."
-living.holdup.resBribeFail,"„Málo zlata za naši námahu!“ Banda útočí!"
-living.holdup.resDuelTriumph,"Banda ustoupí pro duel 1 na 1 — sebejistý vůdce odkryje kryt!"
-living.holdup.resDuelSuccess,"Vůdce přijme výzvu a odežene bandu na souboj 1 na 1!"
-living.holdup.resDuelPartial,"Většina ustoupí a zůstane jen vůdce a {count} strážci!"
-living.holdup.resDuelFail,"„Čest? Jsme hrdlořezové!“ Celá banda útočí!"
-living.holdup.resDuelCrit,"Vysmějí se výzvě a vrhnou se na tebe všichni najednou (-{fatigue} Výdrže)!"
-living.holdup.resMagicTriumph,"Tvůj magický výboj rozežene pověrčivé bandity v panice (+{gold} zl.)!"
-living.holdup.resMagicSuccess,"Oslepena magickým světlem se banda rozprchne!"
-living.holdup.resMagicPartial,"Kouzlo rozežene {fled} banditů a popálí zbytek!"
+living.holdup.resBribeFail,„Málo zlata za naši námahu!“ Banda útočí!
+living.holdup.resDuelTriumph,Banda ustoupí pro duel 1 na 1 — sebejistý vůdce odkryje kryt!
+living.holdup.resDuelSuccess,Vůdce přijme výzvu a odežene bandu na souboj 1 na 1!
+living.holdup.resDuelPartial,Většina ustoupí a zůstane jen vůdce a {count} strážci!
+living.holdup.resDuelFail,„Čest? Jsme hrdlořezové!“ Celá banda útočí!
+living.holdup.resDuelCrit,Vysmějí se výzvě a vrhnou se na tebe všichni najednou (-{fatigue} Výdrže)!
+living.holdup.resMagicTriumph,Tvůj magický výboj rozežene pověrčivé bandity v panice (+{gold} zl.)!
+living.holdup.resMagicSuccess,Oslepena magickým světlem se banda rozprchne!
+living.holdup.resMagicPartial,Kouzlo rozežene {fled} banditů a popálí zbytek!
 living.holdup.resMagicFail,"Kouzlo popálí pár nepřátel, ale banda se probije kouřem!"
-living.holdup.resMagicCrit,"Kouzlo selže! Bandité se na tebe vrhnou (-{fatigue} Výdrže)."
-living.holdup.resEscapeTriumph,"Zmizíš ve tmě a cestou jim sebereš těžký měšec (+{gold} zl.)!"
-living.holdup.resEscapeSuccess,"Vyklouzneš z obklíčení do stínů (-{fatigue} Výdrže)."
+living.holdup.resMagicCrit,Kouzlo selže! Bandité se na tebe vrhnou (-{fatigue} Výdrže).
+living.holdup.resEscapeTriumph,Zmizíš ve tmě a cestou jim sebereš těžký měšec (+{gold} zl.)!
+living.holdup.resEscapeSuccess,Vyklouzneš z obklíčení do stínů (-{fatigue} Výdrže).
 living.holdup.resEscapePartial,"Proderou se křovím, ale schytáš škrábnutí (-{hp} Zdraví, -{fatigue} Výdrže)."
-living.holdup.resEscapeFail,"Odřízli ti únikovou cestu! Bojuj (-{fatigue} Výdrže)."
-living.holdup.cleared,"Porazil jsi {name} a jeho loupežnickou bandu! (+2 Rep. regionu)"
+living.holdup.resEscapeFail,Odřízli ti únikovou cestu! Bojuj (-{fatigue} Výdrže).
+living.holdup.cleared,Porazil jsi {name} a jeho loupežnickou bandu! (+2 Rep. regionu)
 living.holdup.kinGreet,"„Skloňte čepele! Jeden z našich — své neokrádáme. Jdi v pokoji, příteli.“"
 living.holdup.kingpinGreet,"„Pro stíny — to jste vy! Promiňte přepadení, šéfe. Vezměte si tento podíl ({gold} zl.) jako hold a projděte v pokoji!“"
-living.holdup.kinOptPeace,"Kývnout a rozejít se v pokoji"
-living.holdup.kingpinOptPeace,"Přijmout hold ({gold} zl.) a rozejít se v pokoji"
-living.holdup.kinOptAttack,"Zradit je a přesto zaútočit! (-20 Rep. Podsvětí / Cechu zlodějů)"
+living.holdup.kinOptPeace,Kývnout a rozejít se v pokoji
+living.holdup.kingpinOptPeace,Přijmout hold ({gold} zl.) a rozejít se v pokoji
+living.holdup.kinOptAttack,Zradit je a přesto zaútočit! (-20 Rep. Podsvětí / Cechu zlodějů)
 living.holdup.kinResPeace,"Bandité zasalutují, zasunou čepele a zmizí ve stínech."
-living.holdup.kingpinResTribute,"Vůdce předá těžký měšec holdu (+{gold} zl.) a s úctou odvede bandu."
-living.holdup.kinResBetray,"„Zrádce! Útočíš na vlastní?!“ Zuřící banda útočí! (-20 Rep. Podsvětí / Cechu zlodějů)"
-features.coloredAo.title,"Barevná okluze okolí"
-features.coloredAo.note,"Víceodrazová barevná AO: udržuje rohy barevné místo šedé a zmírňuje ztmavení na slunci."
-features.characterShading.title,"Vylepšené osvětlení postav"
+living.holdup.kingpinResTribute,Vůdce předá těžký měšec holdu (+{gold} zl.) a s úctou odvede bandu.
+living.holdup.kinResBetray,„Zrádce! Útočíš na vlastní?!“ Zuřící banda útočí! (-20 Rep. Podsvětí / Cechu zlodějů)
+features.coloredAo.title,Barevná okluze okolí
+features.coloredAo.note,Víceodrazová barevná AO: udržuje rohy barevné místo šedé a zmírňuje ztmavení na slunci.
+features.characterShading.title,Vylepšené osvětlení postav
 features.characterShading.note,"Přidává 3D postavám a zbraním z pohledu první osoby světlo oblohy/země, jemný obrys a odlesky zbroje."
-features.atmosphericFog.title,"Atmosférická mlha"
-features.atmosphericFog.note,"Přidává teplou sluneční záři v dálce a jemnou mlhu v údolích a u vody."
-features.atmosphericFog.full,"Plná"
-features.atmosphericFog.sun,"Pouze sluneční záře"
-features.waterCaustics.title,"Vodní kaustiky"
+features.atmosphericFog.title,Atmosférická mlha
+features.atmosphericFog.note,Přidává teplou sluneční záři v dálce a jemnou mlhu v údolích a u vody.
+features.atmosphericFog.full,Plná
+features.atmosphericFog.sun,Pouze sluneční záře
+features.waterCaustics.title,Vodní kaustiky
 features.waterCaustics.note,"Promítá třpytivé sluneční vzory na mělká dna řek, rybníky a podvodní terén."
-features.foliageBacklight.title,"Prosvícení listoví"
-features.foliageBacklight.note,"Nechává sluneční světlo jemně prosvítat trávou a listím při pohledu ke slunci."
+features.foliageBacklight.title,Prosvícení listoví
+features.foliageBacklight.note,Nechává sluneční světlo jemně prosvítat trávou a listím při pohledu ke slunci.
+"features.playerLightShadows.title","Stíny světla hráče"
+"features.playerLightShadows.note","Dynamické stíny z pochodně, lucerny a kouzla Světlo. Střední (256) jsou měkké a lehké; Vysoké (512) jsou ostřejší."
+"features.playerLightShadows.medium","Střední (256)"
+"features.playerLightShadows.high","Vysoké (512)"
+"features.surfaceDetail.title","Mikrodetail povrchů"
+"features.surfaceDetail.note","Procedurální mikro-reliéf u kamery, drsnost/cavity, suchý sluneční Fresnel a třpyt sněhu."
+"features.filmicGrading.title","Filmové ladění AgX"
+"features.filmicGrading.note","AgX tonemapping pro přirozený oheň a magii a jemný split-toning."
+"features.dualKawaseBloom.title","Dual-Kawase bloom"
+"features.dualKawaseBloom.note","Víceúrovňová pyramida záře s pevným jádrem a měkkou aurou kolem pochodní, oken a kouzel."
+"features.sunContactShadows.title","Sluneční kontaktní stíny"
+"features.sunContactShadows.note","Přidává ostré krátkodosahové kontaktní stíny pod nohama, schody, římsami a předměty na slunci."
+"features.fxaa.title","Vyhlazování hran FXAA"
+"features.fxaa.note","Vyhlazuje zubaté siluety a tenké hrany geometrie v režimu Enhanced. V retro režimu se automaticky obchází."
+"features.casSharpening.title","Doostření FidelityFX CAS"
+"features.casSharpening.note","Kontrastně adaptivní doostření obnovující detail textur v nativním rozlišení i při Render Scale pod 100 %. V retro režimu vypnuto."
 apotheosis.preach.topicLabel,"Kázat svou Víru"
 apotheosis.preach.qPolite,"Dobrý občane kraje {region}, vyslechneš tiché požehnání mého božství?"
 apotheosis.preach.qNormal,"Slyšel jsi o nové smlouvě, která se šíří po kraji {region}?"
@@ -11465,48 +11481,104 @@ apotheosis.endgame.wpnTierLine,"Relikvie Vladaře (Pax Amaranth)"
 apotheosis.endgame.wpnDmgLine,"×1.75 + 25 poškození zbraně"
 apotheosis.endgame.wpnHitLine,"+25 šance na zásah"
 apotheosis.endgame.wpnUnbreakableLine,"Nezničitelná · Bez váhy · Svázaná"
+"hud.status.staggered","Otřesen"
+"hud.status.staggeredTip","Otřesení: krátké přerušení zbraní/kouzel a +15 % obdrženého poškození."
+"living.repTarget.regionLaw","Právo regionu {region}"
+"living.repTarget.commoners","Prostý lid"
+"living.repTarget.merchants","Obchodníci"
+"living.repTarget.scholars","Učenci"
+"living.repTarget.nobility","Šlechta"
+"living.repTarget.underworld","Podsvětí"
+"living.repTarget.supernatural","Nadpřirozené bytosti"
+"living.repTarget.guildMembers","Členové cechů"
+"living.repTarget.magesGuild","Cech mágů"
+"living.repTarget.thievesGuild","Cech zlodějů"
+"living.repTarget.fightersGuild","Cech bojovníků"
+"living.repTarget.darkBrotherhood","Temné bratrstvo"
+"living.repTarget.temples","Chrámy"
+"living.repTarget.knightlyOrders","Rytířské řády"
+"features.regionalRiskZones.title","Regionální zóny rizika"
+"features.regionalRiskZones.note","Škáluje sílu nepřátel a šanci na elitu podle úrovně regionu od bezpečného jádra po nebezpečné provincie."
+"features.regionalRiskZones.off","Vyp (jednotný svět)"
+"features.regionalRiskZones.standard","Standardní"
+"features.regionalRiskZones.harsh","Drsný"
+"regionRisk.tier.heartland","Jádro říše"
+"regionRisk.tier.frontier","Pohraničí"
+"regionRisk.tier.wilds","Divočina"
+"regionRisk.tier.perilous","Smrtící země"
+"regionRisk.map.lineBase","Hrozba: {tier} (Úr. {roman})"
+"regionRisk.map.lineScaled","Hrozba: {tier} (Úr. {roman} · +{dmgPct}% poškození, +{hpPct}% ŽB)"
+"menu.settings.diffPreset.name","Předvolba obtížnosti"
+"menu.settings.diffPreset.note","Nastaví najednou letalitu boje, zóny rizika, škálování hrdiny, taktický stagger, oddíly a rysy nepřátel."
+"menu.settings.diffPreset.effect","Platí ihned pro nově vytvořené nepřátele a střety."
+"menu.settings.diffPreset.classic","Klasika DFU"
+"menu.settings.diffPreset.balanced","Vyvážené DFF"
+"menu.settings.diffPreset.veteran","Veterán"
+"menu.settings.diffPreset.hardcore","Hardcore"
+"features.heroThreatScaling.title","Škálování hrozby hrdiny"
+"features.heroThreatScaling.note","Škáluje nepřátele proti hrdinům od 5. úrovně (Brzké), 10. úrovně (Klasika), nebo vypne."
+"features.heroThreatScaling.off","Vyp (vanilka)"
+"features.heroThreatScaling.classic","Klasika (Úr. 10+)"
+"features.heroThreatScaling.early","Brzké (Úr. 5+)"
+"features.tacticalStagger.title","Taktický stagger a signály"
+"features.tacticalStagger.note","Zapíná telegrafované údery od 5. úrovně, tvrdý stagger hráče a sražení k zemi."
+"features.tacticalStagger.classic","Klasika (Úr. 10+, měkký)"
+"features.tacticalStagger.tactical","Taktika (Úr. 5+, tvrdý)"
+"features.tacticalPacks.title","Taktické oddíly nepřátel"
+"features.tacticalPacks.note","Sestavuje tábory, pevnosti a šarvátky se směsí tanků, lučištníků, mágů a velitelů."
+"features.tacticalPacks.effect","Platí pro nové střety a pevnosti."
 living.nemesis.optYield,"[Vzdát se] Vykoupit smlouvu v plné výši ({gold} zl.)"
 living.nemesis.yieldPaid,"{name} přijímá vaše zlato: ""Váš dluh je vyrovnán. Modlete se, aby se naše cesty už nezkřížily."""
 living.nemesis.yieldBroke,"{name} se ušklíbne nad prázdným měšcem: ""Nemůžete si dovolit ani vlastní život! Zemři, pse!"""
-features.activeBlock.title,"Active block & parry"
+"features.combatFeel.title","Combat impact feel"
+"features.combatFeel.note","Adds directional camera and weapon impact springs, hit shake, steel and critical sparks, a Vermintide-style hitmarker, impact audio layers, and enemy blood on screen edges. Off restores classic feedback."
+"features.combatFeel.off","Off"
+"features.combatFeel.subtle","Subtle"
+"features.combatFeel.modern","Modern"
+"features.combatHitstop.title","Hitstop & micro slow-mo"
+"features.combatHitstop.note","Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs, directional damage arcs, and rear-attack audio warnings. Camera look stays at full speed."
+"features.combatHitstop.off","Off"
+"features.combatHitstop.hitstop","Hitstop only"
+"features.combatHitstop.full","Full"
+features.activeBlock.title,Active block & parry
 features.activeBlock.note,"Hold to block melee blows with Fatigue, tap right before impact to parry and stagger foes, or press attack while blocking to shove."
-features.modernMouseCombat.title,"Modern mouse combat"
+features.modernMouseCombat.title,Modern mouse combat
 features.modernMouseCombat.note,"Left-click swings (and casts readied spells), right-click blocks & parries, E interacts. Off keeps classic mouse controls."
 input.action.blockParry,"Block / Parry (hold to block, tap to parry)"
-combat.guardBroken,"Guard broken!"
-features.combatBloodLens.title,"Directional camera blood"
+combat.guardBroken,Guard broken!
+features.combatBloodLens.title,Directional camera blood
 features.combatBloodLens.note,"Directional enemy blood droplets on the screen edges from close-range melee hits and kills (never blocking the crosshair, never for bloodless foes)."
-features.combatBloodLens.off,"Off"
-features.combatBloodLens.subtle,"Subtle"
-features.combatBloodLens.vermintide,"Vermintide"
-features.combatParryGlint.title,"Indikátor běžných útoků nepřátel"
+features.combatBloodLens.off,Off
+features.combatBloodLens.subtle,Subtle
+features.combatBloodLens.vermintide,Vermintide
+features.combatParryGlint.title,Indikátor běžných útoků nepřátel
 features.combatParryGlint.note,"Označuje běžné nápřahy na blízko mířené na vás (vypnuto, zlatý obrys nebo malá šedá tečka nad nepřítelem). Speciální útoky Enhanced AI si ponechávají vlastní zvýraznění."
-features.combatParryGlint.off,"Vypnuto"
-features.combatParryGlint.outline,"Obrys"
-features.combatParryGlint.icon,"Tečka nad hlavou"
-menu.settings.combatPreset.name,"Combat feel preset"
+features.combatParryGlint.off,Vypnuto
+features.combatParryGlint.outline,Obrys
+features.combatParryGlint.icon,Tečka nad hlavou
+menu.settings.combatPreset.name,Combat feel preset
 menu.settings.combatPreset.note,"Sets impact recoil, sparks, hitmarker, impact audio, hitstop & slow-mo, damage arcs, rear audio warnings, camera blood, low-HP pulse, killstreaks, attack indicator, and active block together."
-menu.settings.combatPreset.effect,"Takes effect at once."
-menu.settings.combatPreset.classic,"Classic DFU"
-menu.settings.combatPreset.subtle,"Subtle"
-menu.settings.combatPreset.vermintide,"Vermintide"
-features.combatFeel.title,"Impact recoil & camera shake"
+menu.settings.combatPreset.effect,Takes effect at once.
+menu.settings.combatPreset.classic,Classic DFU
+menu.settings.combatPreset.subtle,Subtle
+menu.settings.combatPreset.vermintide,Vermintide
+features.combatFeel.title,Impact recoil & camera shake
 features.combatFeel.note,"Directional camera and weapon impact springs, swing roll, FOV punch, and hit shake on melee blows. Off restores classic stillness."
 features.combatHitstop.note,"Brief impact freeze on heavy blows, crits, cleaves and kills, plus rare short slow-motion on finishing the last or elite foe and backstabs. Camera look stays at full speed."
-features.combatSparks.title,"Melee sparks & crit flash"
+features.combatSparks.title,Melee sparks & crit flash
 features.combatSparks.note,"Steel and wall sparks, armored clang sparks, parry bursts, and white-gold enemy flash on criticals, backstabs, and kills."
-features.combatHitmarker.title,"Combat hitmarker"
+features.combatHitmarker.title,Combat hitmarker
 features.combatHitmarker.note,"Crisp crosshair hit ticks colored by outcome: white hit, gold crit, red kill, or grey armor clang."
-features.combatAudio.title,"Impact audio layers"
+features.combatAudio.title,Impact audio layers
 features.combatAudio.note,"Layered metallic clangs, heavy thumps, critical chimes, and escalating kill pitch cues on melee strikes."
-features.combatDamageArcs.title,"Directional damage arcs"
-features.combatDamageArcs.note,"Brief crimson edge arcs indicating which direction an enemy struck you from."
-features.combatBackstabWhoosh.title,"Rear attack audio warning"
-features.combatBackstabWhoosh.note,"Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view."
-features.combatLowHpPulse.title,"Low-HP crimson edge pulse"
-features.combatLowHpPulse.note,"Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%."
-features.combatKillstreak.title,"Killstreak callouts"
-features.combatKillstreak.note,"Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills."
+features.combatDamageArcs.title,Directional damage arcs
+features.combatDamageArcs.note,Brief crimson edge arcs indicating which direction an enemy struck you from.
+features.combatBackstabWhoosh.title,Rear attack audio warning
+features.combatBackstabWhoosh.note,Sharp 3D whoosh sound warning when an enemy swings at you from outside your field of view.
+features.combatLowHpPulse.title,Low-HP crimson edge pulse
+features.combatLowHpPulse.note,Subtle pulsing crimson vignette around the outer screen edges when Health drops below 28%.
+features.combatKillstreak.title,Killstreak callouts
+features.combatKillstreak.note,Escalating kill chime pitch and Double Kill / Triple Kill / Rampage! callouts for rapid melee kills.
 broker.coven.daedricReliquary,"Daedrický relikviář"
 broker.coven.daedricReliquarySub,"12 Uhlíků + 3 Hvězdné sklo -> Nenalezená daedrická ES relikvie"
 broker.coven.reliquaryPrice,"{e} Uhlíků + {g} Skla"
