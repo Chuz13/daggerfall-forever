@@ -43,6 +43,7 @@ import {
   splitStack, GOLD_PIECE_WEIGHT_KG, goldPiecesOf, addGoldPieces, isGoldPieces, tellTaken,
   findExistingStack, goldStack, claimedCarryKg,
 } from '../inventory.js';
+import { computeEntityMods } from '../entityMods.js';
 import { LOOT_STACK_MAX } from '../loot/loot.js';   // GOLD-WIRE: the most one stack rides the room's word in
 import { isRoomCarried } from '../loot/roomCarriedList.js';   // GOLD-WIRE: whether the room's word carries the list a drop lands in
 import { isMap, isLightSource, isSpellbook } from '../useItem.js';   // AUDIT 26 F156/F157: the map interception + the lit-torch clear; KEEP-SPELLBOOK
@@ -593,6 +594,7 @@ export function applyTransfer(item, plan, from, to, { entity = null, fromLocal =
   const landed = _applyTransfer(item, plan, from, to, rolls, (moved) => { takenFromKeeping(stolenFrom, item, moved); returnedToKeeping(returnTo, item, moved); },
     (moved, held) => landedInKeeping(returnTo, item, moved, held));
   if (toPlayer && landed) tellTaken(landed);   // LOOT8: a piece taken into the pack - the loot window's, quick loot's
+  if (entity && (fromLocal || toPlayer)) computeEntityMods(entity);
   return landed;
 }
 /**

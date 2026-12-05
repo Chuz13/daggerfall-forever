@@ -9,17 +9,21 @@
 // ═══════════════════════════════════════════════════════════════════
 
 import { registerItemUseHandler } from '../item/itemTemplates.js';
-import { addItem, goldStack, registerTakeListener } from '../inventory.js';
+import { addItem, addGoldPieces, goldStack, registerTakeListener } from '../inventory.js';
 import { equipTableOf, EQUIP_SLOTS } from '../equip.js';
 import { registerEntityFold, registerWeaponDamageMod, registerWeaponBlowMod, computeEntityMods, newMods } from '../entityMods.js';
 import { registerPlayerStrikeListener } from '../../combat/formulas.js';
-import { registerAbsorptionChance } from '../absorption.js';
+import { registerAbsorptionChance, spellAbsorptionChance } from '../absorption.js';
 import { cureAllPoisons, cureDiseasesInfectionsLast } from '../effects.js';
-import { savingChance, elementalResistanceChance, EFFECT_FLAGS } from '../spellcast.js';
+import { savingChance, elementalResistanceChance, careerTolerance, EFFECT_FLAGS } from '../spellcast.js';
+import { raceById, raceByKey } from '../races.js';
+import { effectiveRaceTemplate } from '../racialOverhaulData.js';
 import { survivalOf } from '../survival/needs.js';
-import { fillEmptyTrap } from '../mysticism.js';
+import { fillEmptyTrap, SOUL_TRAP_TEXT } from '../mysticism.js';
 import { ENEMY_BASICS } from '../../characters/enemy/enemyBasics.js';
-import { SKILLS } from '../skills.js';
+import { SKILLS, displaySkillValue, permanentSkillValue } from '../skills.js';
+import { liveStat, maxFatigue, FATIGUE_MULTIPLIER } from '../statMods.js';
+import { hudText } from '../notify.js';
 import { t } from '../textManager.js';
 import {
   ES_RELIC_RECORDS,
@@ -149,6 +153,38 @@ function repairableItems(entity) {
   );
 }
 
+function restoreFatiguePoints(entity, points, full = false) {
+  if (!entity) return;
+  if (entity.stats) {
+    const cap = maxFatigue(entity);
+    entity.fatigue = full ? cap : Math.min(cap, (entity.fatigue ?? 0) + points * FATIGUE_MULTIPLIER);
+  } else if (Number.isFinite(entity.maxFatigue)) {
+    entity.fatigue = full ? entity.maxFatigue : Math.min(entity.maxFatigue, (entity.fatigue ?? 0) + points);
+  }
+}
+
+export function effectiveMagicResist(entity) {
+  if (!entity) return 0;
+  if (savingChance(4, EFFECT_FLAGS.Magic, entity).immune) return 100;
+  let mr = (entity._mods?.resist?.magic ?? 0) + elementalResistanceChance(entity, 4);
+  const rt = entity.raceTemplate ?? effectiveRaceTemplate(entity) ?? raceById(entity.raceId) ?? raceByKey(entity.race) ?? null;
+  if (rt && ((rt.resistanceFlags ?? 0) & EFFECT_FLAGS.Magic)) mr += 30;
+  if (entity.career && careerTolerance(entity.career, EFFECT_FLAGS.Magic) === 'Resistant') mr += 25;
+  mr += entity.biographyResistMagicMod ?? 0;
+  return Math.max(0, Math.min(100, mr));
+}
+
+export function bootsBlindingState(entity) {
+  if (!entity?.isPlayer || entity.peer || !wornEsRelicIds(entity).has('boots-of-blinding-speed')) {
+    return { worn: false, effectiveMr: 0, blindFraction: 0, overlayAlpha: 0, dmgPenaltyPct: 0 };
+  }
+  const effectiveMr = effectiveMagicResist(entity);
+  const blindFraction = Math.max(0, Math.min(1, 1 - effectiveMr / 100));
+  const overlayAlpha = Number((blindFraction * 0.86).toFixed(4));
+  const dmgPenaltyPct = Math.round(20 * blindFraction);
+  return { worn: true, effectiveMr, blindFraction, overlayAlpha, dmgPenaltyPct };
+}
+
 // ── 8 Utility Handlers (590..597) ───────────────────────────────────
 // 590: King Orgnum's Coffer
 registerItemUseHandler(590, (_item, collection, /** @type {any} */ opts = {}) => {
@@ -166,8 +202,8 @@ registerItemUseHandler(590, (_item, collection, /** @type {any} */ opts = {}) =>
   const amount = Math.min(raw, ORGNUM_TOTAL_CAP - state.orgnumTotal);
   state.orgnumTotal += amount;
   state.cooldowns.orgnum = now + DAY_MINUTES;
-  const targetBag = Array.isArray(entity?.items) ? entity.items : collection;
-  if (Array.isArray(targetBag)) addItem(targetBag, goldStack(amount));
+  if (entity) addGoldPieces(entity, amount);
+  else if (Array.isArray(collection)) addItem(collection, goldStack(amount));
   return {
     kind: 'text',
     text: t('esrelic.orgnum.used', "King Orgnum's Coffer produces {n} gold pieces.", { n: amount }),
@@ -236,8 +272,9 @@ registerItemUseHandler(592, (item, _collection, /** @type {any} */ opts = {}) =>
   } else if (mode === 'magicka') {
     entity.magicka = entity.maxMagicka ?? entity.magicka;
   } else if (mode === 'fury') {
-    entity.fatigue = entity.maxFatigue ?? entity.fatigue;
+    restoreFatiguePoints(entity, 0, true);
     state.buffs.phialFuryUntil = now + 10;
+    computeEntityMods(entity);
   } else if (mode === 'ward') {
     state.buffs.phialWardUntil = now + 10;
     computeEntityMods(entity);
@@ -257,9 +294,7 @@ registerItemUseHandler(593, (_item, _collection, /** @type {any} */ opts = {}) =
   const s = survivalOf(entity, now);
   s.thirst = 0;
   s.exposure = 0;
-  if (Number.isFinite(entity.maxFatigue)) {
-    entity.fatigue = Math.min(entity.maxFatigue, (entity.fatigue ?? 0) + 20);
-  }
+  restoreFatiguePoints(entity, 20, false);
   return {
     kind: 'text',
     text: t('esrelic.ewer.used', 'The Everflow Ewer quenches your thirst and cools the heat.'),
@@ -435,14 +470,9 @@ registerWeaponBlowMod('esRelicsWave1', (weapon, damage, attacker, _target, info)
     const state = _esRelicsState();
     const now = nowOf(attacker);
     if ((state.buffs.phialFuryUntil ?? 0) > now) dmg = Math.round(dmg * 1.25);
-    const worn = wornEsRelicIds(attacker);
-    if (worn.has('boots-of-blinding-speed')) {
-      const foldMr = attacker._mods?.resist?.magic ?? 0;
-      const elemMr = elementalResistanceChance(attacker, 4);
-      const sc = savingChance(4, EFFECT_FLAGS.Magic, attacker);
-      const effectiveMr = sc.immune ? 100 : Math.min(100, Math.max(foldMr, sc.chance) + elemMr);
-      const mr = Math.max(0, Math.min(1, effectiveMr / 100));
-      if (mr < 1) dmg = Math.max(1, Math.round(dmg * (1 - 0.2 * (1 - mr))));
+    const blind = bootsBlindingState(attacker);
+    if (blind.worn && blind.blindFraction > 0) {
+      dmg = Math.max(1, Math.round(dmg * (1 - 0.2 * blind.blindFraction)));
     }
   }
   return dmg;
@@ -458,7 +488,8 @@ registerPlayerStrikeListener('esRelicsWave1', (attacker, target, damage, weapon,
       attacker.health = Math.min(attacker.maxHealth, (attacker.health ?? 0) + 15);
     }
     if (target.mobileType != null && target.mobileType < 128 && Array.isArray(attacker.items)) {
-      fillEmptyTrap(attacker.items, target.mobileType);
+      const filled = fillEmptyTrap(attacker.items, target.mobileType);
+      if (filled) hudText(SOUL_TRAP_TEXT.trapSuccess);
     }
   } else if (esId === 'dawnbreaker') {
     const team = ENEMY_BASICS[target.mobileType]?.team;
@@ -466,9 +497,7 @@ registerPlayerStrikeListener('esRelicsWave1', (attacker, target, damage, weapon,
       if (Number.isFinite(attacker.maxHealth)) {
         attacker.health = Math.min(attacker.maxHealth, (attacker.health ?? 0) + 12);
       }
-      if (Number.isFinite(attacker.maxFatigue)) {
-        attacker.fatigue = Math.min(attacker.maxFatigue, (attacker.fatigue ?? 0) + 15);
-      }
+      restoreFatiguePoints(attacker, 15, false);
     }
   }
 });
@@ -486,3 +515,166 @@ registerTakeListener('esRelicsWave1', (item) => {
     noteEsRelicFind(item, { day: Math.floor(currentEsRelicMinute() / DAY_MINUTES) });
   }
 });
+
+// ── HUD Buff Cards & Live Diagnostic Snapshot ───────────────────────
+export function esRelicHudChips(entity, nowMinute) {
+  if (!entity?.isPlayer || entity.peer) return [];
+  const state = _esRelicsState();
+  const now = nowOf(entity, nowMinute);
+  const meta = t('esrelic.buff.meta', 'Artifact Effect');
+  const chips = [];
+
+  const phialFuryRem = Math.max(0, (state.buffs.phialFuryUntil ?? 0) - now);
+  if (phialFuryRem > 0) {
+    const foot = formatCdText(phialFuryRem);
+    chips.push({
+      key: 'mod:esrelic:phial-fury',
+      kind: 'buff',
+      glyph: 'thriving',
+      name: t('esrelic.buff.phialFury.name', 'White Phial: Fury'),
+      foot,
+      blink: phialFuryRem <= 2,
+      meta,
+      lines: [t('esrelic.buff.phialFury.desc', '+25% weapon damage from The White Phial.')],
+      tipFoot: t('esrelic.buff.remaining', '{t} remaining', { t: foot }),
+    });
+  }
+
+  const phialWardRem = Math.max(0, (state.buffs.phialWardUntil ?? 0) - now);
+  if (phialWardRem > 0) {
+    const foot = formatCdText(phialWardRem);
+    chips.push({
+      key: 'mod:esrelic:phial-ward',
+      kind: 'buff',
+      glyph: 'arcane',
+      name: t('esrelic.buff.phialWard.name', 'White Phial: Warding'),
+      foot,
+      blink: phialWardRem <= 2,
+      meta,
+      lines: [t('esrelic.buff.phialWard.desc', '+25% Magic Resistance from The White Phial.')],
+      tipFoot: t('esrelic.buff.remaining', '{t} remaining', { t: foot }),
+    });
+  }
+
+  const lampRem = Math.max(0, (state.buffs.lampUntil ?? 0) - now);
+  if (lampRem > 0) {
+    const foot = formatCdText(lampRem);
+    chips.push({
+      key: 'mod:esrelic:lamp',
+      kind: 'buff',
+      glyph: 'hearth',
+      name: t('esrelic.buff.lamp.name', 'Satakalaam Radiance'),
+      foot,
+      blink: lampRem <= 15,
+      meta,
+      lines: [t('esrelic.buff.lamp.desc', '+15 Mysticism from the Lamp of the Satakalaam.')],
+      tipFoot: t('esrelic.buff.remaining', '{t} remaining', { t: foot }),
+    });
+  }
+
+  const lillandrilRem = Math.max(0, (state.buffs.lillandrilUntil ?? 0) - now);
+  if (lillandrilRem > 0) {
+    const foot = formatCdText(lillandrilRem);
+    chips.push({
+      key: 'mod:esrelic:lillandril',
+      kind: 'buff',
+      glyph: 'arcane',
+      name: t('esrelic.buff.lillandril.name', 'Ward of Lillandril'),
+      foot,
+      blink: lillandrilRem <= 2,
+      meta,
+      lines: [t('esrelic.buff.lillandril.desc', '+40% Spell Absorption and +30% Magic Resistance (+10% passive in pack).')],
+      tipFoot: t('esrelic.buff.remaining', '{t} remaining', { t: foot }),
+    });
+  }
+
+  const blind = bootsBlindingState(entity);
+  if (blind.worn) {
+    if (blind.blindFraction > 0) {
+      const blindPct = Math.round(blind.blindFraction * 100);
+      chips.push({
+        key: 'mod:esrelic:boots-blind',
+        kind: 'warn',
+        glyph: 'rules',
+        name: t('esrelic.buff.bootsBlind.name', 'Blinding Speed'),
+        foot: `${blindPct}%`,
+        meta,
+        lines: [
+          t(
+            'esrelic.buff.bootsBlind.desc',
+            '+60 Speed, but blinding glare dims vision ({blind}% blind, -{dmg}% blow damage). Raise Magic Resistance to 100% to clear it (current MR: {mr}%).',
+            { blind: blindPct, dmg: blind.dmgPenaltyPct, mr: Math.round(blind.effectiveMr) },
+          ),
+        ],
+        tipFoot: null,
+      });
+    } else {
+      chips.push({
+        key: 'mod:esrelic:boots-blind',
+        kind: 'buff',
+        glyph: 'thriving',
+        name: t('esrelic.buff.bootsBlind.name', 'Blinding Speed'),
+        foot: '+60',
+        meta,
+        lines: [
+          t(
+            'esrelic.buff.bootsClear.desc',
+            '+60 Speed with 100% Magic Resistance — blinding glare completely resisted.',
+          ),
+        ],
+        tipFoot: null,
+      });
+    }
+  }
+
+  return chips;
+}
+
+export function esRelicDebugSnapshot(entity, nowMinute) {
+  if (!entity) return null;
+  const state = _esRelicsState();
+  const now = nowOf(entity, nowMinute);
+  const packIds = Array.isArray(entity.items)
+    ? entity.items.filter((it) => typeof it?.esArtifact === 'string' && ES_RELIC_BY_ID.has(it.esArtifact)).map((it) => it.esArtifact)
+    : [];
+  const maxMp = Number(entity.maxMagicka ?? 0);
+  const curMp = Number(entity.magicka ?? 0);
+  return {
+    wornIds: [...wornEsRelicIds(entity)],
+    packIds,
+    speed: {
+      base: entity.stats?.speed ?? 0,
+      live: entity.stats ? liveStat(entity, 'speed') : 0,
+      foldMod: entity._mods?.stats?.speed ?? 0,
+      statMaxMod: entity._mods?.statMax?.speed ?? 0,
+    },
+    mercantile: {
+      base: permanentSkillValue(entity, SKILLS.Mercantile),
+      display: displaySkillValue(entity, SKILLS.Mercantile),
+      foldMod: entity._mods?.skills?.[SKILLS.Mercantile] ?? 0,
+    },
+    mysticism: {
+      base: permanentSkillValue(entity, SKILLS.Mysticism),
+      display: displaySkillValue(entity, SKILLS.Mysticism),
+      foldMod: entity._mods?.skills?.[SKILLS.Mysticism] ?? 0,
+    },
+    resist: {
+      magicFold: entity._mods?.resist?.magic ?? 0,
+      magicEffective: effectiveMagicResist(entity),
+      fire: entity._mods?.resist?.fire ?? 0,
+      frost: entity._mods?.resist?.frost ?? 0,
+      poison: entity._mods?.resist?.poison ?? 0,
+      shock: entity._mods?.resist?.shock ?? 0,
+    },
+    absorption: {
+      esRelicPassivePct: itemByEsId(entity, 'flask-of-lillandril') ? 10 : 0,
+      esRelicActivePct: (state.buffs.lillandrilUntil ?? 0) > now ? 40 : 0,
+      spellEffectPct: spellAbsorptionChance(entity),
+      freeMagickaRoom: Math.max(0, maxMp - curMp),
+      magicka: curMp,
+      maxMagicka: maxMp,
+    },
+    boots: bootsBlindingState(entity),
+    status: esRelicStatus(now),
+  };
+}

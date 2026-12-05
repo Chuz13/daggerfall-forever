@@ -318,6 +318,7 @@ import {
   resetEsRelicCooldowns,
   rollEsRelicForContext,
   runDaedricReliquaryExchange,
+  esRelicDebugSnapshot,
 } from './esRelics/esRelics.js';
 import { itemLawFindings, validLootItem } from './loot/loot.js';
 import {
@@ -1456,6 +1457,7 @@ function handleAddItemCommand(args = []) {
 
   if (!playerEntity.items) playerEntity.items = [];
   addItem(playerEntity.items, item);
+  computeEntityMods(playerEntity);
   surfacePlayer?.();
 
   const itemDisplay = (matName && material !== null) ? `${matName} ${t.name}` : t.name;
@@ -2404,8 +2406,24 @@ function handleEsRelicCommand(args = []) {
         noteEsRelicFind(it);
       }
     }
+    computeEntityMods(playerEntity);
     surfacePlayer?.();
     return `Added ${list.length} ES Relic(s) to inventory.`;
+  }
+  if (sub === 'stats' || sub === 'debug') {
+    computeEntityMods(playerEntity);
+    const snap = esRelicDebugSnapshot(playerEntity, worldMinutes());
+    const buffs = Object.entries(snap.status.activeBuffs).map(([k, m]) => `${k}:${m}m`).join(', ') || 'none';
+    const cds = Object.entries(snap.status.cooldowns).filter(([, m]) => m > 0).map(([k, m]) => `${k}:${m}m`).join(', ') || 'none';
+    return [
+      `ES Relics Live Stats | Worn: [${snap.wornIds.join(', ') || 'none'}] | Pack: [${snap.packIds.join(', ') || 'none'}]`,
+      `Speed: live=${snap.speed.live} (base=${snap.speed.base}, fold=${snap.speed.foldMod >= 0 ? '+' : ''}${snap.speed.foldMod}, maxMod=+${snap.speed.statMaxMod})`,
+      `Mercantile: display=${snap.mercantile.display} (base=${snap.mercantile.base}, fold=${snap.mercantile.foldMod >= 0 ? '+' : ''}${snap.mercantile.foldMod}) | Mysticism: display=${snap.mysticism.display} (base=${snap.mysticism.base}, fold=${snap.mysticism.foldMod >= 0 ? '+' : ''}${snap.mysticism.foldMod})`,
+      `Resistances: Effective MR=${snap.resist.magicEffective}% (fold=+${snap.resist.magicFold}%) | Fire=+${snap.resist.fire}% | Frost=+${snap.resist.frost}% | Poison=+${snap.resist.poison}% | Shock=+${snap.resist.shock}%`,
+      `Absorption (Flask): passive=${snap.absorption.esRelicPassivePct}% + active=${snap.absorption.esRelicActivePct}% | SpellEffect=${snap.absorption.spellEffectPct}% | Free MP room=${snap.absorption.freeMagickaRoom} (${snap.absorption.magicka}/${snap.absorption.maxMagicka})`,
+      `Boots of Blinding Speed: worn=${snap.boots.worn} | blind=${Math.round(snap.boots.blindFraction * 100)}% (overlayAlpha=${snap.boots.overlayAlpha}) | blowPenalty=-${snap.boots.dmgPenaltyPct}%`,
+      `Buffs: ${buffs} | CDs: ${cds}`,
+    ].join('\n');
   }
   if (sub === 'broker') {
     const arg2 = String(args[1] || '').toLowerCase();
@@ -2416,7 +2434,10 @@ function handleEsRelicCommand(args = []) {
       return `Added ${DAEDRIC_RELIQUARY_EMBERS} Deadlands Embers and ${DAEDRIC_RELIQUARY_STARGLASS} Starfall Glass.`;
     }
     const res = runDaedricReliquaryExchange({ items: playerEntity.items });
-    if (res.ok) surfacePlayer?.();
+    if (res.ok) {
+      computeEntityMods(playerEntity);
+      surfacePlayer?.();
+    }
     return res.ok ? res.text : `Broker exchange failed (${res.reason}). Run "esrelic broker mats" first if needed.`;
   }
   if (sub === 'roll') {
@@ -2433,11 +2454,11 @@ function handleEsRelicCommand(args = []) {
     const summary = Object.entries(counts).map(([k, n]) => `${k}x${n}`).join(', ') || 'none';
     return `Simulated ${count} rolls (${zoneKey}, Lv ${level}): ${summary}`;
   }
-  return 'Usage: esrelic <list|status|give <id|all|utility|gear>|resetcd|broker [mats]|roll [zone|sea] [lv] [n]|audit>';
+  return 'Usage: esrelic <list|status|stats|give <id|all|utility|gear>|resetcd|broker [mats]|roll [zone|sea] [lv] [n]|audit>';
 }
 registerCommand(
   'esrelic',
-  'QA Wave-1 Elder Scrolls Relics: esrelic <list|status|give|resetcd|broker|roll|audit>',
+  'QA Wave-1 Elder Scrolls Relics: esrelic <list|status|stats|give|resetcd|broker|roll|audit>',
   'esrelic <subcommand>',
   handleEsRelicCommand,
 );

@@ -27,9 +27,10 @@ import { exchangeDaedricReliquary, DAEDRIC_RELIQUARY_EMBERS, DAEDRIC_RELIQUARY_S
 import { rarityOf, rarityEligible } from '../../src/systems/loot/lootRarity.js';
 import { salvageRefusal, imbueTarget } from '../../src/systems/reforge.js';
 import { markable } from '../../src/systems/acquireWatch.js';
-import { addItem, tellTaken } from '../../src/systems/inventory.js';
-import { liveStat } from '../../src/systems/statMods.js';
-import { SKILLS } from '../../src/systems/skills.js';
+import { addItem, tellTaken, effectiveUnitWeightInKg } from '../../src/systems/inventory.js';
+import { applyTransfer } from '../../src/systems/item/itemTransfer.js';
+import { liveStat, FATIGUE_MULTIPLIER } from '../../src/systems/statMods.js';
+import { SKILLS, displaySkillValue } from '../../src/systems/skills.js';
 import { EFFECT_FLAGS } from '../../src/systems/spellcast.js';
 import { ES_RELICS_ARCHIVE } from '../../src/systems/esRelics/esRelicsArt.js';
 import {
@@ -43,6 +44,9 @@ import {
   resetEsRelicCooldowns,
   esRelicCardLines,
   rollEsRelicForContext,
+  esRelicHudChips,
+  bootsBlindingState,
+  esRelicDebugSnapshot,
 } from '../../src/systems/esRelics/esRelics.js';
 
 function makePlayer(overrides = {}) {
@@ -98,12 +102,15 @@ test('ES Relics Wave 1: King Orgnum Coffer, Bittercup, White Phial, Everflow Ewe
   const player = makePlayer();
   const bag = player.items;
 
-  // 1. King Orgnum's Coffer (590)
+  // 1. King Orgnum's Coffer (590): weightless & credits entity.goldPieces purse
   const coffer = mintEsRelic('king-orgnums-coffer');
+  assert.equal(effectiveUnitWeightInKg(coffer), 0);
   bag.push(coffer);
+  const goldBefore = player.goldPieces ?? 0;
   const r1 = useItem(coffer, bag, { entity: player, rolls: () => 0.5, nowMinute: 100 });
   assert.equal(r1.kind, 'text');
-  assert.ok(bag.some((it) => it.group === 'Currency' && it.stackCount >= 100));
+  assert.ok((player.goldPieces ?? 0) - goldBefore >= 100);
+  assert.ok(!bag.some((it) => it.group === 'Currency'));
   const r1Cd = useItem(coffer, bag, { entity: player, nowMinute: 200 });
   assert.equal(r1Cd.refused, true);
 
@@ -265,9 +272,22 @@ test('ES Relics Wave 1: all 26 locales have all 87 keys with matching placeholde
     'esrelic.coffer.title',
     'esrelic.coffer.pickInBag',
     'esrelic.coffer.used',
+    'esrelic.buff.meta',
+    'esrelic.buff.remaining',
+    'esrelic.buff.phialFury.name',
+    'esrelic.buff.phialFury.desc',
+    'esrelic.buff.phialWard.name',
+    'esrelic.buff.phialWard.desc',
+    'esrelic.buff.lamp.name',
+    'esrelic.buff.lamp.desc',
+    'esrelic.buff.lillandril.name',
+    'esrelic.buff.lillandril.desc',
+    'esrelic.buff.bootsBlind.name',
+    'esrelic.buff.bootsBlind.desc',
+    'esrelic.buff.bootsClear.desc',
     ...ES_RELIC_RECORDS.flatMap((r) => [`esrelic.${r.id}.name`, `esrelic.${r.id}.lore`, `esrelic.${r.id}.power`]),
   ];
-  assert.equal(requiredKeys.length, 87);
+  assert.equal(requiredKeys.length, 100);
 
   const phOf = (s) => [...s.matchAll(/\{[a-z]+\}/g)].map((m) => m[0]).sort().join(',');
   const enMap = new Map(parseStringTableCsv(readFileSync('locales/en/Port_Strings.csv', 'utf8')));
@@ -386,7 +406,7 @@ test('ES Relics Wave 1 bugfixes: clock expiry, Lamp infection safety, Bittercup 
     const skel = { health: 5, mobileType: 15, stats: { agility: 20, luck: 20 }, skills: new Array(35).fill(10), armorValues: [0, 0, 0, 0, 0, 0, 0] };
     calculateAttackDamage(player, skel, { weapon: dawn, rolls: () => 0.01, dfRand: () => 10 });
     assert.equal(player.health, 52);
-    assert.equal(player.fatigue, 55);
+    assert.equal(player.fatigue, 40 + 15 * FATIGUE_MULTIPLIER);
 
     // 5. Boots of Blinding Speed honor Breton racial / resistMagic tolerance
     const boots = mintEsRelic('boots-of-blinding-speed');
@@ -428,6 +448,78 @@ test('ES Relics Wave 1 bugfixes: clock expiry, Lamp infection safety, Bittercup 
     addItem(takenBag, ring);
     tellTaken(ring);
     assert.deepEqual(esRelicFoundIds(), ['ring-of-phynaster']);
+  } finally {
+    setEsRelicClock(null);
+  }
+});
+
+test('ES Relics Wave 1 playtest fixes: HUD buff cards, Boots screen blind scaling, applyTransfer Mercantile refresh, fatigue x64, and debug snapshot', () => {
+  let simMin = 2000;
+  setEsRelicClock(() => simMin);
+  try {
+    const player = makePlayer();
+    const phial = mintEsRelic('white-phial');
+    const lamp = mintEsRelic('lamp-of-satakalaam');
+    const flask = mintEsRelic('flask-of-lillandril');
+    const boots = mintEsRelic('boots-of-blinding-speed');
+    const awl = mintEsRelic('zenithars-blessed-awl');
+    const ewer = mintEsRelic('everflow-ewer');
+    player.items.push(phial, lamp, flask, boots, ewer);
+
+    // 1. HUD buff cards for Fury, Lamp, Lillandril + expiry
+    useItem(phial, player.items, { entity: player, target: 'fury', chooseTarget: true });
+    useItem(lamp, player.items, { entity: player });
+    useItem(flask, player.items, { entity: player });
+    let chips = esRelicHudChips(player, simMin);
+    assert.ok(chips.some((c) => c.key === 'mod:esrelic:phial-fury' && c.foot === '10m' && c.lines.length > 0));
+    assert.ok(chips.some((c) => c.key === 'mod:esrelic:lamp' && c.foot === '3h 0m' && c.lines.length > 0));
+    assert.ok(chips.some((c) => c.key === 'mod:esrelic:lillandril' && c.foot === '20m' && c.lines.length > 0));
+
+    // Phial Ward card after cooldown reset
+    resetEsRelicCooldowns();
+    useItem(phial, player.items, { entity: player, target: 'ward', chooseTarget: true });
+    chips = esRelicHudChips(player, simMin);
+    assert.ok(chips.some((c) => c.key === 'mod:esrelic:phial-ward' && c.foot === '10m'));
+
+    // 2. Boots of Blinding Speed screen overlay scales smoothly with MR -> 0 at 100% MR
+    assert.equal(bootsBlindingState(player).worn, false);
+    assert.equal(bootsBlindingState(player).overlayAlpha, 0);
+
+    equipItem(player, boots);
+    computeEntityMods(player); // 25% (phialWard) + 30% (lillandril) = 55% MR
+    const midBlind = bootsBlindingState(player);
+    assert.equal(midBlind.worn, true);
+    assert.equal(midBlind.effectiveMr, 55);
+    assert.ok(midBlind.overlayAlpha > 0.35 && midBlind.overlayAlpha < 0.45);
+    assert.ok(esRelicHudChips(player, simMin).some((c) => c.key === 'mod:esrelic:boots-blind' && c.kind === 'warn'));
+
+    player.career = { immunityFlags: EFFECT_FLAGS.Magic }; // 100% MR
+    const clearBlind = bootsBlindingState(player);
+    assert.equal(clearBlind.effectiveMr, 100);
+    assert.equal(clearBlind.overlayAlpha, 0);
+    assert.equal(clearBlind.dmgPenaltyPct, 0);
+    assert.ok(esRelicHudChips(player, simMin).some((c) => c.key === 'mod:esrelic:boots-blind' && c.kind === 'buff' && c.foot === '+60'));
+
+    // 3. applyTransfer immediately updates displaySkillValue(Mercantile)
+    player.career = null;
+    const baseMerc = displaySkillValue(player, SKILLS.Mercantile);
+    const groundPile = [awl];
+    applyTransfer(awl, { amount: 1 }, groundPile, player.items, { entity: player, toPlayer: true });
+    assert.equal(displaySkillValue(player, SKILLS.Mercantile), baseMerc + 10);
+    applyTransfer(awl, { amount: 1 }, player.items, groundPile, { entity: player, fromLocal: true });
+    assert.equal(displaySkillValue(player, SKILLS.Mercantile), baseMerc);
+
+    // 4. Everflow Ewer restores 20 * FATIGUE_MULTIPLIER fatigue points
+    player.fatigue = 100;
+    useItem(ewer, player.items, { entity: player });
+    assert.equal(player.fatigue, 100 + 20 * FATIGUE_MULTIPLIER);
+
+    // 5. Debug snapshot contains live values
+    const snap = esRelicDebugSnapshot(player, simMin);
+    assert.equal(snap.speed.foldMod, 60);
+    assert.equal(snap.mysticism.foldMod, 15);
+    assert.equal(snap.absorption.esRelicPassivePct, 10);
+    assert.equal(snap.absorption.esRelicActivePct, 40);
   } finally {
     setEsRelicClock(null);
   }

@@ -14,7 +14,7 @@ export const ES_RELIC_TEMPLATES = Object.freeze([
   Object.freeze({
     index: 590,
     name: "King Orgnum's Coffer",
-    baseWeight: 0.25,
+    baseWeight: 0,
     hitPoints: 1500,
     basePrice: 12000,
     rarity: 20,

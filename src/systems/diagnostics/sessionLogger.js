@@ -22,6 +22,7 @@ import { NecroConfig } from '../necromancy/necroConfig.js';
 import { getRecentTimelineEvents, getTimelineAnomalies } from './eventTimeline.js';
 import { auditRacialOverhaulState } from './racialAudit.js';
 import { maxFatigue } from '../statMods.js';
+import { esRelicDebugSnapshot } from '../esRelics/esRelics.js';
 
 const MAX_ERROR_ENTRIES = 50;
 const sessionStartTime = Date.now();
@@ -141,6 +142,13 @@ export function buildDiagnosticSnapshot(triggerReason = 'manual') {
     /* fallback if family not founded */
   }
 
+  let esRelics = null;
+  try {
+    esRelics = p?.isPlayer ? esRelicDebugSnapshot(p) : null;
+  } catch {
+    /* fallback if esRelics not ready */
+  }
+
   // 7. Bounty / Crime
   const legalRep = p.legalRep || {};
 
@@ -215,6 +223,7 @@ export function buildDiagnosticSnapshot(triggerReason = 'manual') {
         usedSlots: usedUndeadPoints(),
         capacity: calculateUndeadCapacity(p),
       },
+      esRelics,
     },
     runtimeIssues: {
       errorCount: runtimeLogs.filter((l) => l.type === 'error' || l.type === 'unhandledrejection').length,
