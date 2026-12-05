@@ -15,7 +15,7 @@ import { inventoryItemImage } from '../../src/systems/item/itemTemplates.js';
 import { itemLongName, itemInfoRows, survivalInfoTokens } from '../../src/systems/item/itemInfo.js';
 import { modelIconUrl } from '../../src/ui/item/itemIconUrl.js';
 import { useItem } from '../../src/systems/useItem.js';
-import { equipItem, unequipItem, rebuildEquipState } from '../../src/systems/equip.js';
+import { equipItem, unequipItem, rebuildEquipState, getItemHands, ITEM_HANDS } from '../../src/systems/equip.js';
 import { computeEntityMods, weaponDamageMods, weaponBlowMods } from '../../src/systems/entityMods.js';
 import { tryAbsorption } from '../../src/systems/absorption.js';
 import { calculateAttackDamage } from '../../src/combat/formulas.js';
@@ -56,7 +56,7 @@ import { ES_RELICS_ARCHIVE } from '../../src/systems/esRelics/esRelicsArt.js';
 import {
   ES_RELIC_RECORDS,
   DAEDRIC_RELIQUARY_IDS,
-    setEsRelicClock,
+  setEsRelicClock,
   mintEsRelic,
   noteEsRelicFind,
   esRelicFoundIds,
@@ -69,6 +69,7 @@ import {
   bootsBlindingState,
   esRelicDebugSnapshot,
 } from '../../src/systems/esRelics/esRelics.js';
+import { esRelicCodexRows } from '../../src/systems/esRelics/esRelicsStore.js';
 
 function makePlayer(overrides = {}) {
   return {
@@ -1056,7 +1057,7 @@ test('ES Relics Wave 3 playtest bugfix round: torch visibility, Moon Reiver & Da
     assert.ok(validLootItem(dawnfang));
     clock = 720; // Back to noon
 
-    // 4. Staff of Worms (-47) has 100% base cast chance & non-zero scaling
+    // 4. Staff of Worms (-47) has 50% base cast chance + 2%/level scaling
     const worms = mintEsRelic('staff-of-worms');
     let readiedWorms = null;
     doItemEnchantmentPayloads(PAYLOAD.Used, worms, {
@@ -1064,7 +1065,9 @@ test('ES Relics Wave 3 playtest bugfix round: torch visibility, Moon Reiver & Da
       ctx: { setReadySpell: (rec) => { readiedWorms = rec; } },
     });
     assert.equal(readiedWorms?.index, -47);
-    assert.equal(readiedWorms?.effects?.[0]?.chanceBase, 100);
+    assert.equal(readiedWorms?.effects?.[0]?.chanceBase, 50);
+    assert.equal(readiedWorms?.effects?.[0]?.chanceMod, 2);
+    assert.equal(readiedWorms?.effects?.[0]?.chancePerLevel, 1);
     assert.ok((readiedWorms?.effects?.[0]?.magnitudeLevelBase ?? 0) > 0);
 
     // 5. Staff of Sheogorath (-50) uses Ranged Paralyze (NOT Disintegrate 35)
@@ -1145,6 +1148,122 @@ test('ES Relics Wave 3 playtest bugfix round: torch visibility, Moon Reiver & Da
     assert.equal(player.fatigue, maxFatigue(player) - 10 * FATIGUE_MULTIPLIER);
   } finally {
     setPassiveSpecialsHost(prevPassive);
+    setEsRelicClock(null);
+  }
+});
+
+test('ES Relics Dev+GD polish pass: Cleaver 1H, Gambolpuddy instant roll, land pools, Codex 67 rows, HUD cards, card progress & save/load computeEntityMods', () => {
+  setEsRelicClock(() => 1000);
+  try {
+    const player = makePlayer({ level: 20 });
+
+    // 1. Cleaver of St. Felms is 1H Battle Axe (templateIndex 127, ITEM_HANDS.Either)
+    const cleaver = mintEsRelic('cleaver-of-st-felms');
+    assert.equal(cleaver.templateIndex, 127);
+    assert.equal(getItemHands(cleaver), ITEM_HANDS.Either);
+
+    // 2. Gambolpuddy rolls its +25/-15 stats immediately on equip (before magicRound)
+    const gambol = mintEsRelic('gambolpuddy');
+    player.items.push(gambol);
+    equipItem(player, gambol);
+    const gambolStats = Object.values(player._mods?.stats ?? {});
+    assert.ok(gambolStats.includes(25), 'gambolPlus (+25) applied on equip');
+    assert.ok(gambolStats.includes(-15), 'gambolMinus (-15) applied on equip');
+
+    // 3. King Orgnum's Coffer & Everflow Ewer can drop from land dungeon pools too (not sea-locked)
+    const castleSeen = new Set();
+    const templeSeen = new Set();
+    let seed = 1337;
+    const prng = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < 400; i += 1) {
+      newGameModSaveRecords();
+      const r1 = rollEsRelicForContext(
+        { source: 'foe', level: 16, dungeonType: DUNGEON_TYPES.RuinedCastle, titled: true, chanceOverride: 1 },
+        prng,
+      );
+      if (r1[0]) castleSeen.add(r1[0].esArtifact);
+
+      newGameModSaveRecords();
+      const r2 = rollEsRelicForContext(
+        { source: 'foe', level: 16, dungeonType: DUNGEON_TYPES.DesecratedTemple, titled: true, chanceOverride: 1 },
+        prng,
+      );
+      if (r2[0]) templeSeen.add(r2[0].esArtifact);
+    }
+    assert.ok(castleSeen.has('king-orgnums-coffer'), 'RuinedCastle pool includes king-orgnums-coffer');
+    assert.ok(templeSeen.has('everflow-ewer'), 'DesecratedTemple pool includes everflow-ewer');
+
+    // 4. Codex rows: 67 entries with localized hints and found status tracking
+    newGameModSaveRecords();
+    const rowsBefore = esRelicCodexRows();
+    assert.equal(rowsBefore.length, 67);
+    assert.ok(rowsBefore.every((r) => typeof r.hint === 'string' && r.hint.length > 0 && r.found === false));
+    noteEsRelicFind(cleaver);
+    const rowsAfter = esRelicCodexRows();
+    assert.equal(rowsAfter.find((r) => r.id === 'cleaver-of-st-felms')?.found, true);
+
+    // 5. Card progress lines for Orgnum's Coffer & White Phial
+    const coffer = mintEsRelic('king-orgnums-coffer');
+    const cofferLines = esRelicCardLines(coffer);
+    assert.ok(cofferLines.some((l) => /25.*000|0\s*\//.test(l)), 'Orgnum card shows gold progress');
+    const phial = mintEsRelic('white-phial');
+    const phialLines = esRelicCardLines(phial);
+    assert.ok(phialLines.length >= 2, 'White Phial card shows current draught line');
+
+    // 6. New HUD chips: Moon Reiver burden, Pale Order, Shadowrend pierce, Chorrol reflect
+    const plateChest = {
+      group: 'Armor',
+      templateIndex: 102,
+      material: 0x0200,
+      hits: 100,
+      maxHits: 100,
+    };
+    const moonReiver = mintEsRelic('moon-reiver');
+    const paleOrder = mintEsRelic('ring-of-pale-order');
+    const shadowrend = mintEsRelic('shadowrend');
+    const chorrol = mintEsRelic('escutcheon-of-chorrol');
+    player.items.push(plateChest, moonReiver, paleOrder, shadowrend, chorrol);
+    equipItem(player, plateChest);
+    equipItem(player, moonReiver);
+    equipItem(player, paleOrder);
+    equipItem(player, chorrol);
+    const chipKeys1H = new Set(esRelicHudChips(player, 1000).map((c) => c.key));
+    assert.ok(chipKeys1H.has('mod:esrelic:moon-reiver-pen'));
+    assert.ok(chipKeys1H.has('mod:esrelic:pale-order'));
+    assert.ok(chipKeys1H.has('mod:esrelic:chorrol'));
+    equipItem(player, shadowrend);
+    const chipKeys2H = new Set(esRelicHudChips(player, 1000).map((c) => c.key));
+    assert.ok(chipKeys2H.has('mod:esrelic:shadowrend'));
+
+    // 7. Save/Load simulation: restoreModSaveRecords + computeEntityMods immediately restores Stag Prince & Dawnfang
+    const bow = mintEsRelic('stag-prince-bow');
+    const saver = makePlayer({ items: [bow] });
+    equipItem(saver, bow);
+    const saved = modSaveRecords();
+    if (saved?.EsRelicsWave1) saved.EsRelicsWave1.stagBeastKills = 10;
+
+    newGameModSaveRecords();
+    const loader = makePlayer({ items: [structuredClone(bow)] });
+    rebuildEquipState(loader);
+    computeEntityMods(loader);
+    assert.equal(loader._mods?.stats?.strength ?? 0, 0, 'Stag Prince strength is 0 before modSaveRecords restore');
+    restoreModSaveRecords(saved);
+    computeEntityMods(loader);
+    assert.equal(loader._mods?.stats?.strength, 5, 'Stag Prince strength restored immediately after save/load');
+
+    const dawn = mintEsRelic('dawnfang-duskfang');
+    const dawnSaver = makePlayer({ items: [dawn] });
+    equipItem(dawnSaver, dawn);
+    const dawnLoader = makePlayer({ items: [structuredClone(dawn)] });
+    setEsRelicClock(() => 0); // midnight -> Duskfang
+    rebuildEquipState(dawnLoader);
+    computeEntityMods(dawnLoader);
+    assert.equal(dawnLoader.items[0]?.mwShapeOverride, 'saber');
+    assert.equal(dawnLoader.items[0]?.glowSet, 'frost3');
+  } finally {
     setEsRelicClock(null);
   }
 });

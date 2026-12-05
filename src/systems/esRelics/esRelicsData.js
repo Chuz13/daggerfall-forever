@@ -229,7 +229,7 @@ export const ES_RELIC_RECORDS = Object.freeze([
     loreFallback: 'A weightless chest of Pyandonea that yields gold once each day (up to 25,000g).',
     powerBriefKey: 'esrelic.king-orgnums-coffer.power',
     powerBriefFallback: 'Use (24h): Generates 100вЂ“400 gold coins.',
-    sourceHint: 'Sea holds & sunken shipwrecks',
+    sourceHint: 'Sea holds, ruined castles & mini-dungeons',
   }),
   Object.freeze({
     id: 'bittercup',
@@ -292,7 +292,7 @@ export const ES_RELIC_RECORDS = Object.freeze([
     loreFallback: 'An endless crystal pitcher that quenches all thirst and desert heat.',
     powerBriefKey: 'esrelic.everflow-ewer.power',
     powerBriefFallback: 'Use: Clears thirst & heat exposure, restores 20 Fatigue.',
-    sourceHint: 'Coven Reliquary & sea holds',
+    sourceHint: 'Coven Reliquary, sea holds & desecrated temples',
   }),
   Object.freeze({
     id: 'lamp-of-satakalaam',
@@ -1202,7 +1202,7 @@ export const ES_RELIC_RECORDS = Object.freeze([
     name: 'Cleaver of St. Felms',
     category: 'weapon-1h',
     group: 'Weapons',
-    templateIndex: 128, // War Axe
+    templateIndex: 127, // Battle Axe (1H in DFU)
     material: 9, // Daedric
     variant: 0,
     value: 52000,

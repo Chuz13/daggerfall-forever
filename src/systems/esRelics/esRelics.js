@@ -756,8 +756,27 @@ addLightSourceListener((entity, nowLight, wasLight) => {
   }
 });
 
+function rollGambolpuddyIfNeeded(entity, now) {
+  if (!wornEsRelicIds(entity).has('gambolpuddy')) return false;
+  const state = _esRelicsState();
+  const gp = state.gambolpuddy;
+  if (gp?.plusStat && gp?.minusStat && now < (gp.nextRollMin ?? 0)) return false;
+  const iPlus = Math.floor(Math.random() * STAT_KEYS.length);
+  let iMinus = Math.floor(Math.random() * (STAT_KEYS.length - 1));
+  if (iMinus >= iPlus) iMinus += 1;
+  state.gambolpuddy = {
+    nextRollMin: now + 15,
+    plusStat: STAT_KEYS[iPlus],
+    minusStat: STAT_KEYS[iMinus],
+  };
+  return true;
+}
+
 addEquipChangeListener((entity, opts) => {
   if (opts?.restore || !entity?.isPlayer || entity.peer) return;
+  if (rollGambolpuddyIfNeeded(entity, nowOf(entity))) {
+    computeEntityMods(entity);
+  }
   if (entity.stats && Number.isFinite(entity.fatigue)) {
     const mf = maxFatigue(entity);
     if (entity.fatigue > mf) entity.fatigue = mf;
@@ -924,16 +943,23 @@ registerPlayerStrikeListener('esRelicsWave1', (attacker, target, damage, weapon,
     }
   }
   if (esId === 'dwarven-black-bow' && damage > 0) {
+    const procs = [];
     if (Math.random() < 0.5) {
-      if (Number.isFinite(target.health) && target.health > 1) {
-        target.health = Math.max(1, target.health - 20);
-      }
+      applyRelicBonusDamage(target, 20);
       if (Number.isFinite(attacker.maxHealth)) attacker.health = Math.min(attacker.maxHealth, (attacker.health ?? 0) + 20);
+      procs.push('+20 HP');
     }
-    if (Math.random() < 0.5 && Number.isFinite(attacker.maxMagicka)) {
-      attacker.magicka = Math.min(attacker.maxMagicka, (attacker.magicka ?? 0) + 20);
+    if (Math.random() < 0.5) {
+      if (Number.isFinite(attacker.maxMagicka)) attacker.magicka = Math.min(attacker.maxMagicka, (attacker.magicka ?? 0) + 20);
+      procs.push('+20 MP');
     }
-    if (Math.random() < 0.5) restoreFatiguePoints(attacker, 20, false);
+    if (Math.random() < 0.5) {
+      restoreFatiguePoints(attacker, 20, false);
+      procs.push('+20 Fatigue');
+    }
+    if (procs.length) {
+      hudText(t('esrelic.dwarvenBow.proc', 'Dwarven Black Bow: {effects}', { effects: procs.join(', ') }));
+    }
   }
   if (esId === 'ruins-edge' && damage > 0) {
     const roll = Math.floor(Math.random() * 5);
@@ -1059,7 +1085,6 @@ function ensureMagicRoundHook() {
     const { nowMinutes, sinks } = opts;
     if (!entity?.isPlayer || entity.peer) return;
     const worn = wornEsRelicIds(entity);
-    const state = _esRelicsState();
     const now = nowOf(entity, nowMinutes);
     syncDawnfangVisuals(entity, now);
     if (now % 4 === 0 && playerInSunlight(now)) {
@@ -1073,19 +1098,8 @@ function ensureMagicRoundHook() {
         }
       }
     }
-    if (worn.has('gambolpuddy')) {
-      const gp = state.gambolpuddy;
-      if (!gp.plusStat || !gp.minusStat || now >= (gp.nextRollMin ?? 0)) {
-        const iPlus = Math.floor(Math.random() * STAT_KEYS.length);
-        let iMinus = Math.floor(Math.random() * (STAT_KEYS.length - 1));
-        if (iMinus >= iPlus) iMinus += 1;
-        state.gambolpuddy = {
-          nextRollMin: now + 15,
-          plusStat: STAT_KEYS[iPlus],
-          minusStat: STAT_KEYS[iMinus],
-        };
-        computeEntityMods(entity);
-      }
+    if (rollGambolpuddyIfNeeded(entity, now)) {
+      computeEntityMods(entity);
     }
     if (worn.has('torc-of-tonal-constancy')) {
       const mf = maxFatigue(entity);
@@ -1431,6 +1445,69 @@ export function esRelicHudChips(entity, nowMinute) {
       meta,
       lines: [
         t('esrelic.buff.sunburn.desc', 'Your shadow-forged relic burns you in direct sunlight.'),
+      ],
+      tipFoot: null,
+    });
+  }
+
+  if (held.some((w) => w?.esArtifact === 'moon-reiver')) {
+    const chest = equipTableOf(entity)?.[EQUIP_SLOTS.ChestArmor];
+    if (chest && Number.isFinite(chest.material) && chest.material >= 0x0200) {
+      chips.push({
+        key: 'mod:esrelic:moon-reiver-pen',
+        kind: 'warn',
+        glyph: 'rules',
+        name: t('esrelic.buff.moonReiverPen.name', 'Moon Reiver Burden'),
+        foot: '-10 AC',
+        meta,
+        lines: [
+          t('esrelic.buff.moonReiverPen.desc', 'Wearing a plate cuirass with Moon Reiver imposes -10 Armor across all slots.'),
+        ],
+        tipFoot: null,
+      });
+    }
+  }
+
+  if (worn.has('ring-of-pale-order')) {
+    chips.push({
+      key: 'mod:esrelic:pale-order',
+      kind: 'buff',
+      glyph: 'thriving',
+      name: t('esrelic.buff.paleOrder.name', 'Pale Order'),
+      foot: '15%',
+      meta,
+      lines: [
+        t('esrelic.buff.paleOrder.desc', 'Weapon hits heal 15% of damage dealt; -20 Restoration.'),
+      ],
+      tipFoot: null,
+    });
+  }
+
+  if (held.some((w) => w?.esArtifact === 'shadowrend')) {
+    chips.push({
+      key: 'mod:esrelic:shadowrend',
+      kind: 'buff',
+      glyph: 'arcane',
+      name: t('esrelic.buff.shadowrend.name', 'Shadowrend'),
+      foot: '+15',
+      meta,
+      lines: [
+        t('esrelic.buff.shadowrend.desc', '+25 magic strike damage and +15 Spell Pierce.'),
+      ],
+      tipFoot: null,
+    });
+  }
+
+  if (worn.has('escutcheon-of-chorrol')) {
+    chips.push({
+      key: 'mod:esrelic:chorrol',
+      kind: 'buff',
+      glyph: 'thriving',
+      name: t('esrelic.buff.chorrol.name', 'Escutcheon of Chorrol'),
+      foot: '-15%',
+      meta,
+      lines: [
+        t('esrelic.buff.chorrol.desc', '-15% incoming damage, +10 Endurance, and +2 Armor.'),
       ],
       tipFoot: null,
     });
