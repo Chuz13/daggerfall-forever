@@ -23,6 +23,7 @@ import { CharSheet, CLASSIC_MISC_PER_PAGE } from '../../src/ui/charsheet.js';
 import { kitMightParts } from '../../src/net/kitMight.js';
 import { setPref, _resetForTests as resetPrefs } from '../../src/systems/uiPrefs.js';
 import { ARMOR_MATERIAL } from '../../src/systems/armorMaterials.js';
+import { armorOfMaterial } from '../../src/combat/enemyEquipment.js';
 import { EQUIP_SLOTS, equipTableOf } from '../../src/systems/equip.js';
 import { availableSkills } from '../../src/systems/customClass.js';
 import { trainingSkills } from '../../src/systems/guild/guildServices.js';
@@ -233,14 +234,19 @@ test('5. Built-in Armor Skills: opt-in pref OFF/ON, equip mods, combat tally, an
 
   const entity = makeEntity();
   const slots = equipTableOf(entity);
-  slots[EQUIP_SLOTS.ChestArmor] = { group: 'Armor', templateIndex: 102, nativeMaterialValue: ARMOR_MATERIAL.Iron };
-  slots[EQUIP_SLOTS.LegsArmor] = { group: 'Armor', templateIndex: 103, nativeMaterialValue: ARMOR_MATERIAL.Leather };
-  slots[EQUIP_SLOTS.LeftArm] = { group: 'Armor', templateIndex: 110, nativeMaterialValue: ARMOR_MATERIAL.Daedric }; // shield -> ignored
+  const chainHelm = armorOfMaterial(101, ARMOR_MATERIAL.Chain);
+  const ironCuirass = armorOfMaterial(102, ARMOR_MATERIAL.Iron);
+  const leatherGreaves = armorOfMaterial(104, ARMOR_MATERIAL.Leather);
+  const daedricShield = armorOfMaterial(110, ARMOR_MATERIAL.Daedric);
+  slots[EQUIP_SLOTS.Head] = chainHelm;
+  slots[EQUIP_SLOTS.ChestArmor] = ironCuirass;
+  slots[EQUIP_SLOTS.LeftArm] = daedricShield; // shield -> ignored; Legs left bare
+  entity.customSkills[ARMOR_SKILLS.MediumArmor] = { value: 40, uses: 0, recentlyRaised: false };
   entity.customSkills[ARMOR_SKILLS.HeavyArmor] = { value: 50, uses: 0, recentlyRaised: false };
   entity.customSkills[ARMOR_SKILLS.LightArmor] = { value: 30, uses: 0, recentlyRaised: false };
 
   assert.equal(computeArmorSkillMods(entity), EMPTY_MODS);
-  onArmorSkillStruck(null, entity, 10);
+  onArmorSkillStruck(null, entity, 10, { struckPart: 3 });
   assert.equal(entity.customSkills[ARMOR_SKILLS.HeavyArmor].uses, 0);
 
   // Turn ON via Options -> DFF -> Custom Skills (`dffArmorSkills`)
@@ -252,16 +258,30 @@ test('5. Built-in Armor Skills: opt-in pref OFF/ON, equip mods, combat tally, an
   assert.ok(enchantmentParams('EnhancesSkill').includes('Heavy Armor'));
   assert.ok(kindParams('skill', { group: 'Armor' }).includes(ARMOR_SKILLS.HeavyArmor));
 
-  assert.equal(armorWeightOfItem(slots[EQUIP_SLOTS.ChestArmor]), 'heavy');
-  assert.equal(armorWeightOfItem(slots[EQUIP_SLOTS.LeftArm]), null);
+  assert.equal(armorWeightOfItem(chainHelm), 'medium');
+  assert.equal(armorWeightOfItem(ironCuirass), 'heavy');
+  assert.equal(armorWeightOfItem(leatherGreaves), 'light');
+  assert.equal(armorWeightOfItem(daedricShield), null);
   assert.equal(armorSkillBonus(50), 5);
 
   const mods = computeArmorSkillMods(entity);
-  assert.equal(mods.armorParts[3], 5); // Chest = Heavy Armor 50 -> +5
-  assert.equal(mods.armorParts[5], 3); // Legs = Light Armor 30 -> +3
+  assert.equal(mods.armorParts[0], 4); // Head = Chain Helm -> Medium Armor 40 -> +4
+  assert.equal(mods.armorParts[3], 5); // Chest = Iron Cuirass -> Heavy Armor 50 -> +5
+  assert.equal(mods.armorParts[5], 0); // Legs bare -> 0
 
+  // Struck on Head (part 0): ONLY Medium Armor tallies
+  onArmorSkillStruck(null, entity, 10, { struckPart: 0 });
+  assert.equal(entity.customSkills[ARMOR_SKILLS.MediumArmor].uses, 1);
+  assert.equal(entity.customSkills[ARMOR_SKILLS.HeavyArmor].uses, 0);
+  assert.equal(entity.customSkills[ARMOR_SKILLS.LightArmor].uses, 0);
+
+  // Struck on Chest (part 3): ONLY Heavy Armor tallies
   onArmorSkillStruck(null, entity, 10, { struckPart: 3 });
   assert.equal(entity.customSkills[ARMOR_SKILLS.HeavyArmor].uses, 1);
+  assert.equal(entity.customSkills[ARMOR_SKILLS.LightArmor].uses, 0);
+
+  // Struck on bare Legs (part 5): nothing tallies
+  onArmorSkillStruck(null, entity, 10, { struckPart: 5 });
   assert.equal(entity.customSkills[ARMOR_SKILLS.LightArmor].uses, 0);
 
   // Toggle OFF -> armor mods vanish, stored skill value stays dormant

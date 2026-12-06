@@ -5,7 +5,8 @@
 
 import { t } from '../textManager.js';
 import { getPref, addPrefListener } from '../uiPrefs.js';
-import { isLeather, isChain, isPlate, isShieldTemplate, NUMBER_BODY_PARTS } from '../armorMaterials.js';
+import { familyOfNative, MATERIAL_FAMILY, isShieldTemplate, NUMBER_BODY_PARTS } from '../armorMaterials.js';
+import { rriNativeMaterialValue } from '../roleplayRealismItems/rriItems.js';
 import { equipTableOf, slotForBodyPart } from '../equip.js';
 import { registerEntityFold, computeEntityMods, EMPTY_MODS } from '../entityMods.js';
 import { registerPlayerStruckListener } from '../../combat/formulas.js';
@@ -34,10 +35,11 @@ export const armorSkillsEnabled = () => getPref('dffArmorSkills') === true;
  */
 export function armorWeightOfItem(item) {
   if (!item || item.group !== 'Armor' || isShieldTemplate(item.templateIndex)) return null;
-  const mat = item.nativeMaterialValue ?? 0;
-  if (isLeather(mat)) return 'light';
-  if (isChain(mat)) return 'medium';
-  if (isPlate(mat)) return 'heavy';
+  const mat = item.material !== undefined ? rriNativeMaterialValue(item) : (item.nativeMaterialValue ?? rriNativeMaterialValue(item));
+  const fam = familyOfNative(mat);
+  if (fam === MATERIAL_FAMILY.Leather) return 'light';
+  if (fam === MATERIAL_FAMILY.Chain) return 'medium';
+  if (fam === MATERIAL_FAMILY.Plate) return 'heavy';
   return null;
 }
 

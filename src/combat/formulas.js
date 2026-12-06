@@ -1058,7 +1058,7 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
     _playerStruckHook?.(attacker, target, damage);
     // SET2: and every named struck listener (Malacath's Spite of the Spurned) - the same moment, the same three words;
     // the Ring's one slot above stays its own
-    for (const fn of _playerStruckListeners.values()) { try { fn(attacker, target, damage); } catch { /* a set is not the blow's problem */ } }
+    for (const fn of _playerStruckListeners.values()) { try { fn(attacker, target, damage, { struckPart }); } catch { /* a set is not the blow's problem */ } }
   }
   // SW1: PCAAO's `onAttackDamageCalculated`, at the same tail and in the
   // same registered-hook shape. Unlike V3's above it is NOT gated on
