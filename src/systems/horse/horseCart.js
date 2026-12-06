@@ -1082,9 +1082,9 @@ export function createHorseCartRuntime(deps) {
     if (deps.fadeInProgress?.()) return null;
     const sw = deps.streaming;
     if (!sw.isReady() || sw.isInit()) return null;
-    const pixel = deps.worldCoordToMapPixel(wx, wz),
-      cur = gps().currentMapPixel();
-    if (pixel.x !== cur.x || pixel.y !== cur.y || pixel.x !== sw.mapPixelX() || pixel.y !== sw.mapPixelY()) return null;
+    const pixel = deps.worldCoordToMapPixel(wx, wz);
+    const swX = sw.mapPixelX(), swY = sw.mapPixelY();
+    if (Math.abs(pixel.x - swX) > 1 || Math.abs(pixel.y - swY) > 1) return null;
     return toScene(wx, wz);
   }
   function tryGetRelevantDeployedScene() {

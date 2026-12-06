@@ -142,7 +142,7 @@ export const ES_RELIC_TEMPLATES = Object.freeze([
     stackable: false,
   }),
   Object.freeze({
-    index: 600,
+    index: 702,
     name: 'Totem of Claw and Fang',
     baseWeight: 0.5,
     hitPoints: 1500,
@@ -701,7 +701,7 @@ export const ES_RELIC_RECORDS = Object.freeze([
     name: 'Totem of Claw and Fang',
     category: 'utility',
     group: 'MiscItems',
-    templateIndex: 600,
+    templateIndex: 702,
     material: 0,
     variant: 0,
     value: 16000,

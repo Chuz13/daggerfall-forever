@@ -228,7 +228,7 @@ export function zeroAllReputations(store, factionDict, player) {
  *  Draining is idempotent - the pending list is cleared - so a second
  *  call cannot double-apply a backstory. */
 export function attachFactionRep(entity, factionDict) {
-  if (!entity || !factionDict) return null;
+  if (!entity || !factionDict || factionDict.size === 0) return null;
   const store = createFactionRep(factionDict);
   entity.factionRep = store;
   // AUDIT 23 C1: a save restored BEFORE the store existed (the menu

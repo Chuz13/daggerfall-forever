@@ -576,6 +576,7 @@ export function takeOneInto(entity, fromList, item) {
   fromList.splice(at, 1);
   if (isGoldPieces(item)) addGoldPieces(entity, item.stackCount ?? 1);
   else {
+    if (item.equipSlot != null) delete item.equipSlot;
     entity.items = entity.items || [];
     addItem(entity.items, item); tellTaken(item);   // LOOT8: a piece taken into the pack - a body's bulk take, a peer's grant
   }

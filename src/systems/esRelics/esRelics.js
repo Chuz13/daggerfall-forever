@@ -409,7 +409,7 @@ registerItemUseHandler(597, (item, collection, /** @type {any} */ opts = {}) => 
   };
 });
 
-// ── 4 Wave-2 Utility Handlers (598, 599, 600, 700) ──────────────────
+// ── 4 Wave-2 Utility Handlers (598, 599, 702, 700) ──────────────────
 function addPermanentStatWithOverflow(entity, stat, delta) {
   if (!entity?.stats) return;
   const cur = Number(entity.stats[stat] ?? 50);
@@ -467,11 +467,14 @@ registerItemUseHandler(599, (item, collection, /** @type {any} */ opts = {}) => 
   };
 });
 
-// 600: Totem of Claw and Fang (passive in pack)
-registerItemUseHandler(600, () => ({
-  kind: 'text',
-  text: t('esrelic.totem.used', 'The Totem of Claw and Fang pulses in your pack (+10 Critical Strike; +25% melee & +15 Speed in beast form).'),
-}));
+// 702: Totem of Claw and Fang (passive in pack; 600 is reserved by BAG_TEMPLATE)
+registerItemUseHandler(702, (item) => {
+  if (item && typeof item.esArtifact === 'string' && item.esArtifact !== 'totem-of-claw-and-fang') return null;
+  return {
+    kind: 'text',
+    text: t('esrelic.totem.used', 'The Totem of Claw and Fang pulses in your pack (+10 Critical Strike; +25% melee & +15 Speed in beast form).'),
+  };
+});
 
 // 700: Eye of Baan Dar
 registerItemUseHandler(700, (_item, _collection, /** @type {any} */ opts = {}) => {
