@@ -268,6 +268,8 @@ import { spherePlanes } from '../render/bounds.js';   // LPT1 (AUDIT LPT B4): th
 import { isTreeRecord } from '../world/terrain/terrainNature.js';   // AUDIT TACT B2: a tree is a trunk and a crown
 import { noteLocalPlayer, tacticsNow, tickTactics } from '../ai/tactics.js';   // TACT2/TACT4; AUDIT TACT: the clock's tick
 import { combatSimScale, stepCombatTime } from '../combat/combatFeel.js';
+import { isTacticalConsuming, stepTacticalConsume, TACTICAL_CONSUME_HARM_TAIL_MS } from '../combat/tacticalConsume.js';
+import { playerHarmedWithin } from '../systems/harmMark.js';
 import { foeFrameDt } from '../characters/enemy/enemyMotor.js';   // AUDIT TACT: the foes' own step, for the brain's clock
 import { drawableBlows, registerBlowDodgedListener } from '../ai/foeBlows.js';   // TACT4; AUDIT ARENA-LADDER: a dodge told
 import { techniqueMarksNow } from '../combat/techniques.js';   // TECH1: the player's own marks on the ground, after the foes'
@@ -5664,6 +5666,15 @@ export async function bootExterior(canvas, renderer, params, status) {
       if (townTalk.overlay instanceof DeathScreen) cam.pos[1] -= townTalk.overlay.drop;
       if (townTalk.overlay instanceof DeathScreen) townTalk.overlay.tiltView(cam);   // DEATH3
       stepCombatTime(dt, { paused: _overlayHeld });
+      stepTacticalConsume(dt, {
+        paused: _overlayHeld,
+        entity: playerEntity,
+        paralyzed: !!paralyzed,
+        inCombat: () => areEnemiesNearby(exteriorFoePool()) || playerHarmedWithin(TACTICAL_CONSUME_HARM_TAIL_MS),
+        isClimbing: () => !!player?.climb?.isClimbing,
+        audio,
+        say: (l) => townTalk.say(l),
+      });
       climbFeel.frame(dt, _overlayHeld);   // CLIMB4: the climb's camera, off the frame's motor - AUDIT CLIMB-ARC F2/F4: held while the motor is
       // A8 - POINTER PARITY, THE FLAG AT THIS LINE RETIRED. Mouse0 is
       // DFU's ActivateCenterObject: the readied spell fires on its
@@ -6458,7 +6469,7 @@ export async function bootExterior(canvas, renderer, params, status) {
       }
       // U8h/AUDIT 17e F17: the worn-weapon bind moved INTO createWeaponRig
       // so all four hosts inherit it (the interior host was missing it).
-      for (const ev of weaponRig.frame(dt, { paralyzed: paralyzed || knockedDown() || playerStaggerLocked() })) {   // TELL6e: knocked down, no swing
+      for (const ev of weaponRig.frame(dt, { paralyzed: paralyzed || knockedDown() || playerStaggerLocked() || isTacticalConsuming() })) {   // TELL6e: knocked down, no swing
         // AUDIT 23 (combat-2): the bow machine's frame-4 loose sound.
         if (ev === 'bowSound') { audio.playOneShot(SOUND.ArrowShoot, 1.1); continue; }
         if (ev === 'shove') {

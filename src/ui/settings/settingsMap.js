@@ -235,6 +235,7 @@ export const CATEGORIES = Object.freeze([
     sec('rules', 'Rules & armour', [
       'feat:active-block',
       'feat:modern-mouse-combat',
+      'feat:tactical-consumables',
       'feat:mod-pcaao',
       'MeleeAttacks/MeleeAttackFriendlyProtection',
       'feat:aoe-self-friendly-fire',

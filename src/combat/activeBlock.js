@@ -13,6 +13,7 @@ import { showWord } from '../ui/hitNumbers.js';
 import { t } from '../systems/textManager.js';
 import { triggerHitstop, triggerSlowMo } from './combatFeel.js';
 import { maxFatigue } from '../systems/statMods.js';
+import { isTacticalConsuming } from './tacticalConsume.js';
 import { crosshairCentreY } from '../ui/hud/hudCrosshair.js';
 import { multiply } from '../world/mat4.js';
 import { projectToScreen } from '../player/tapRay.js';
@@ -131,7 +132,7 @@ export function blockProfileFor(entity = null, weapon = null, shield = null, {
   paralyzed = false,
   staggerLocked = false,
 } = {}) {
-  if (sheathed || casting || climbing || paralyzed || staggerLocked || playerStaggerLocked()) return null;
+  if (sheathed || casting || climbing || paralyzed || staggerLocked || playerStaggerLocked() || isTacticalConsuming()) return null;
   if (weapon) {
     const wt = weaponTypeForItem(weapon);
     if (wt === WEAPON_TYPES.Bow || isGunType(wt)) return null;

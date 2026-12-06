@@ -46,6 +46,7 @@ import { racialSuppressInventory } from '../systems/lycanthropy.js';   // DISC10
 import { messageBox } from '../systems/notify.js';   // DISC10-E L3: DaggerfallUI.MessageBox, the refusal's voice
 import { ChoiceWindow } from './talkWindow.js';   // REVENANT-FATE: the classic skin's keyed box
 import { noteFirstUse } from '../systems/tutorials.js';   // TUT1: the first touch of a system pops its tutorial page
+import { cancelTacticalConsume, isTacticalConsuming } from '../combat/tacticalConsume.js';
 
 export { inventoryArtLoaded };
 
@@ -80,6 +81,7 @@ export function createInventoryWindow(deps = {}) {
   if (deps.fate) return isEnhanced() && typeof document !== 'undefined' ? enhancedInventoryOverlay(deps) : classicFateWindow(deps.fate);
   const sup = racialSuppressInventory(deps.entity);
   if (sup) { messageBox(sup.text); return null; }
+  if (isTacticalConsuming()) cancelTacticalConsume();
   noteFirstUse(deps.loot && !deps.loot.playerOwned ? 'loot' : 'inventory');   // TUT1: a pile or a body is the loot page; the pack (and a store of the player's own) the inventory's
   // `document` for the reason every fork before this one gives: node
   // drives these hosts headless and keeps the canvas window rather

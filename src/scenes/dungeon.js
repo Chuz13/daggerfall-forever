@@ -11,6 +11,9 @@
 import { walkModeOn, bindWalkMode } from '../player/walkMode.js';   // PADWALK: walk mode, one button on and off
 import { noteLocalPlayer, tacticsNow, tickTactics } from '../ai/tactics.js';   // TACT2/TACT4; AUDIT TACT: the clock's tick
 import { combatSimScale, stepCombatTime } from '../combat/combatFeel.js';
+import { stepTacticalConsume, TACTICAL_CONSUME_HARM_TAIL_MS } from '../combat/tacticalConsume.js';
+import { areEnemiesNearby } from '../systems/encounters.js';
+import { playerHarmedWithin } from '../systems/harmMark.js';
 import { foeFrameDt } from '../characters/enemy/enemyMotor.js';   // AUDIT TACT: the foes' own step, for the brain's clock
 import { drawableBlows } from '../ai/foeBlows.js';   // TACT4
 import { techniqueMarksNow } from '../combat/techniques.js';   // TECH1: the player's own marks on the ground, after the foes'
@@ -1169,6 +1172,15 @@ export async function bootDungeon(canvas, renderer, params, status) {
       }
       cam.pos = player.eyeAt();   // EV1: the interpolated render eye
       stepCombatTime(dt, { paused: overlayHeld });
+      stepTacticalConsume(dt, {
+        paused: overlayHeld,
+        entity: playerEntity,
+        paralyzed: !!(ctx.playerParalyzed?.()),
+        inCombat: () => areEnemiesNearby(ctx.foes) || playerHarmedWithin(TACTICAL_CONSUME_HARM_TAIL_MS),
+        isClimbing: () => !!player?.climb?.isClimbing,
+        audio,
+        say: (l) => ctx.hudSay?.(l),
+      });
       climbFeel.frame(dt);   // CLIMB4: the climb's camera, off the frame's motor
       // AUDIT 64 F7: the two dungeon hosts fed the RAW Run key
       // (`held(keys,'Run') && moving`) where their three siblings feed

@@ -112,6 +112,7 @@ import { stepTechnique, claimShot, techniqueFlying, TECHNIQUE_ACTION, SIGNATURE_
 import { touchHeld } from '../../ui/touch/touchHeld.js';   // AUDIT TECH-FEEDBACK II F6: the Martial technique's touch button   // TECH1: the technique key - every host's rig steps the one runner
 import '../../systems/martialPowers.js';   // MARTIAL3/4 (bible/05-Combat/Martial-Specialisations.md): what the martial paths and the weapons past 100 DO - registered at import, so every host's rig (exterior.js, world.js, worldModes.js' interiors, dungeonContext.js' dungeons) has them
 import { techniqueHands } from '../technique/techniqueFx.js';   // TECH-FX: a technique's push of the first-person layer
+import { tacticalConsumeHandsDip } from '../tacticalConsume.js';
 import { combatSimScale, onPlayerEnvHit } from '../combatFeel.js';
 import { playerHarmedWithin } from '../../systems/harmMark.js';   // RIFLE-STANCE: a foe's harm on the player - the fight a long gun's aim reads
 import { RIFLE_EASE } from '../gun/rifleStance.js';
@@ -2339,7 +2340,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
    *  bare band across the screen, and with the Weapon Widget off its overlay never read the offset at all). At rest the
    *  layer draws as it always has; the classic draws themselves are untouched (FIELD-GUN12). */
   function drawInner(o) {
-    const dy = techniqueHands().y;
+    const dy = techniqueHands().y + tacticalConsumeHandsDip();
     if (!(dy > 0)) return drawLayer(o);
     if (fpArm.active()) { _armDip = dy; try { return drawLayer(o); } finally { _armDip = 0; } }
     if (typeof renderer?.setScreenOffset !== 'function') return drawLayer(o);

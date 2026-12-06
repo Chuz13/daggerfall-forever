@@ -331,6 +331,7 @@ import { campWire, validCampRecord, FIRE_LIGHT_RANGE } from '../systems/survival
 import { EnemySoundSource, acuteHearingMultiplier } from '../characters/enemy/enemySounds.js';   // AUDIT 24 (wave 41): EnemySounds.cs, one home
 import { flashPlayerDamage, shakePlayerDamage } from '../ui/damageFlash.js';   // WB13d: the gate boss's elemental blows shake, unflashed
 import { knockedDown, playerStaggerLocked } from '../systems/blowEffects.js';   // TELL6e: knocked down, no swing
+import { isTacticalConsuming } from '../combat/tacticalConsume.js';
 import { resetVitalsDetector } from '../ui/hud/hudVitals.js';   // BLOOD AUDIT 5: the load's detector reset   // AUDIT 24 (wave 39): ShowPlayerDamage
 import { activeMemberships } from '../systems/guild/guilds.js';   // F117
 import { avoidDeath, avoidDeathText } from '../systems/guild/guildServices.js';   // F117: Stendarr
@@ -6458,7 +6459,6 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
   const _lootSeen = new Set();   // the containers this client knows the room has opened
   /** AUDIT SETS M2: the containers whose room word THIS build cannot read (a newer game's item in the list). An older
    *  build refused the record and carried on as if the room had never spoken - its open CLAIMED the container with its
-   *  own roll and its close said that roll, so every piece a newer player had stored there was gone for the room and
    *  its memory. Such a container is the room's, unread: never opened, claimed or closed over here. */
   const _lootUnreadable = new Set();
   const searchRoom = createSearchRoom({ respawnDue, wallNow: () => _wallNow() });   // GRAVE-PARTY (scenes/searchRoom.js): a `srch:` word lands only from my party - a stranger's is kept, unlanded
@@ -8180,7 +8180,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       animalAmbience.update(dt, eye);   // A4 fold: the shared PlayRandomlyIfPlayerNear pass (was inline A2)
       // C10: the rig owns the gesture consume, the swing-sound edge,
       // and the machine step (paralysis holds all three, S19).
-      for (const ev of weaponRig.frame(dt, { paralyzed: _pParalyzed || knockedDown() || playerStaggerLocked() })) {   // TELL6e: knocked down, no swing
+      for (const ev of weaponRig.frame(dt, { paralyzed: _pParalyzed || knockedDown() || playerStaggerLocked() || isTacticalConsuming() })) {   // TELL6e: knocked down, no swing
         // AUDIT 23 (combat-2) - WeaponManager.cs:376-380: the bow's
         // swing sound is ArrowShoot at frame 4 of the release.
         if (ev === 'bowSound') { audio.playOneShot(SOUND.ArrowShoot, 1.1); continue; }
@@ -9459,6 +9459,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // window stack any other way). Null while not resting and null for
     // a mirrored session, same law.
     restEnemiesNearby: () => _restDeps.enemiesNearby(),   // AUDIT PARTY-REST: the mirror's own foe question, this host's scan
+    enemiesNearby: () => areEnemiesNearby(foes),
     restDeps: () => _restDeps,   // REST5: the bag a party member's night is carried through, underground
     survivalEnvNow,   // AUDIT SURV-TIERS (the second pass): and the mirror's needs - world.js's ticker runs a mirrored night here with this host's reader
     get restState() {

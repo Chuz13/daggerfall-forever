@@ -83,6 +83,7 @@ import { createHitEffects } from './hitEffects.js';   // AUDIT 26 F033: Daggerfa
 import { duelSpellOf } from '../combat/duelCombat.js';   // DUEL1: the harmful half of a spell, which alone may reach a duel opponent
 import { markPlayerHarm } from '../systems/harmMark.js';   // REVENANT-HARM: a foe's spell on the player leaves its mark (a death no blow names is its)
 import { knockedDown, playerStaggerLocked } from '../systems/blowEffects.js';   // TELL6e: knocked down, no cast
+import { isTacticalConsuming } from '../combat/tacticalConsume.js';
 import { sparedByPlayer, isShipmate, boutTeammates, isAoeAlly, aoeSelfFriendlyFireEnabled, aoeAllyFriendlyFireEnabled } from '../combat/friendlyFire.js';   // SHIPMATES: who the player's spells pass by, and whose blasts pass the player by
 import { isSparProtected } from '../systems/living/sparSurrender.js';
 import { coverDistance, coverStep } from '../ai/cover.js';   // TACT1: billboards are cover; AUDIT TACT B5: met by touch
@@ -1383,7 +1384,7 @@ export function createPlayerMagic({
   function castInput(eye, dir) {
     const sp = readiedSpell;
     if (!sp) return false;
-    if (knockedDown() || playerStaggerLocked()) return false;   // TELL6e: knocked down - the spell stays readied, no cast
+    if (knockedDown() || playerStaggerLocked() || isTacticalConsuming()) return false;   // TELL6e: knocked down - the spell stays readied, no cast
     if (barredHere()) return false;   // HOME-MAGIC: a spell readied outside is not fired inside another's home
     if (wardedHere(sp)) return false;   // AUDIT-SEATS G5: a spell readied before a battle is not fired in its wards
     // S27 / SilenceCheck (EntityEffectManager :1932-1946). DFU tests
@@ -1926,6 +1927,7 @@ export function createPlayerMagic({
      *  (EntityEffectManager's), the hotbar's - and not the swing button's. With a spell in the free hand beside a drawn
      *  weapon the swing button is the WEAPON's: only a cast's own press fires the spell. */
     interceptAttack(held, { cast = false } = {}) {
+      if (isTacticalConsuming()) return false;
       if (held && (ridingDragon() || dragonCannonsActive())) { fireDragon(); return true; }   // DRAGON-RIDE: in the saddle every press is the cannons'
       if (!cast && spellHandUp()) return false;
       if (held && readiedSpell != null && !pendingClickCast) { setPending(true); return true; }

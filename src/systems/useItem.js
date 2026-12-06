@@ -48,6 +48,7 @@ import { hoodCapable, hoodUp } from './survival/temperature.js';   // HOOD-SAID:
 import { sandPotionRefusal } from './arena/arenaKit.js';   // AUDIT ARENA-LADDER: no potion on the sand
 import { flightBottleRefusal } from './eliteGates/spireKit.js';   // POTION-CLOCK: the Spire's made-level law runs the potion clock below (its registration); AUDIT POTION-MIGHT C7: and keeps a bottle its flight ban would waste
 import { pvpPotionRefusal, pvpPotionDrunk } from '../combat/pvpPotions.js';   // PVP-POTIONS: 15 s a kind in a fight with a player; POTION-CLOCK: and in an Elite Breach
+import { tryStartTacticalConsume } from '../combat/tacticalConsume.js';
 
 /** THE ARMS WHOSE DESTINATION WINDOW THE PORT HAS NOT BUILT, named so a use
  *  SAYS something rather than eating itself. Keyed by this module's own result
@@ -267,6 +268,7 @@ export function useItem(item, collection, {
   // a handler that wants an aim answers `chooseTarget` with the choices, and the host uses the item again with the
   // one chosen. The quick keys cannot ask, and take the handler's own first choice.
   target = null, chooseTarget = false,
+  skipTacticalConsume = false, tacticalHost = null,
 } = {}) {
   if (!item) return { kind: 'none' };
   const named = (t) => expandItemMacro(USE_TEXT[t], item, nameOf?.(item));   // L10N3e: the light lines' %it, as the item MCP names it (DaggerfallInventoryWindow.cs:1777-1800)
@@ -326,6 +328,21 @@ export function useItem(item, collection, {
   // "Try to handle use with a registered delegate" (:1703-1709): a mod's
   // handler for the template runs ahead of the ladder, and a true answer
   // RETURNS - past the ladder and past the Used-payload tail alike.
+  if (!skipTacticalConsume) {
+    const potionRefused = isPotion(item) && !!(sandPotionRefusal() || pvpPotionRefusal(item) || flightBottleRefusal(item));
+    const staged = tryStartTacticalConsume(item, collection, {
+      hostOverride: tacticalHost,
+      name: nameOf?.(item) ?? item.shortName ?? item.name ?? '',
+      potionRefused,
+      commit: () => useItem(item, collection, {
+        entity, rolls, nowMinute, localItems: bag, spellCount, isEnchanted,
+        drinkPotion, revealMap, getQuest, nameOf, target, chooseTarget,
+        skipTacticalConsume: true,
+      }),
+    });
+    if (staged) return staged;
+  }
+
   const handler = itemUseHandler(item.templateIndex);
   if (handler) {
     const handled = handler(item, collection, { entity, rolls, nowMinute, localItems: bag, target, chooseTarget });   // MEND-AIM: the pack, the aim, and whether it may be asked

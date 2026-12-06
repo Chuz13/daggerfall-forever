@@ -162,6 +162,7 @@ import { createPopulationLane } from '../characters/npcBodies.js'; import { pers
 import { createNpcMarks, staticNpcRouteIn } from './npcMarksHost.js';   // NPC-MARKS: the marks over the people who do something, and the click's route built in one place
 import { createExteriorFoes } from './exteriorFoes.js'; import { INTERIOR_CLEAR } from '../render/renderer.js';   // IF: the ONE foe-pool factory - see interiorFoes below; REVIEW 2026-09-05: the mode frames clear BLACK (CameraClearManager.cs:23-25)
 import { combatSimScale, stepCombatTime } from '../combat/combatFeel.js';
+import { isTacticalConsuming, stepTacticalConsume, cancelTacticalConsume, TACTICAL_CONSUME_HARM_TAIL_MS } from '../combat/tacticalConsume.js';
 import { createCityGuards } from './cityGuards.js';   // ROAD-B: SpawnCityGuards' INDOOR arm needs a watch pool in the building
 import { createDroppedLoot, droppedLootHooks, containerDropPos } from './droppedLoot.js';
 import { createDroppedTorches } from './droppedTorches.js';   // HT1: the interior's dropped torches   // ID1: the interior's own ground pile; G5: its DaggerfallLoot identity
@@ -238,7 +239,7 @@ import { STATIC_NPC_ACTIVATION_DISTANCE, DEFAULT_ACTIVATION_DISTANCE, RAY_DISTAN
 // PlayerActivate.ActivateBulletinBoard (:706-739) - the town sign's arm
 import { applyDeathPenalty, deathPenaltyText } from '../systems/deathPenalty.js';   // DEATH-PENALTY: the in-place respawn is an online death too
 import { revenantTakes } from '../systems/revenant/revenant.js';   // AUDIT FEUD (RVN8): the in-place respawn's theft, as the world host's
-import { endPlayerFights } from '../systems/harmMark.js';   // AUDIT FEUD (RVN10): ...and its fights ended
+import { endPlayerFights, playerHarmedWithin } from '../systems/harmMark.js';   // AUDIT FEUD (RVN10): ...and its fights ended
 import { showsJoinButton, serviceAccess, onPushEffects, rankNeedsLines, wayBackLines, NO_POTION_INGREDIENTS, isServiceBox, SERVICE_LABEL, SERVICE_DESTINATION } from '../systems/guild/guildServiceFlow.js';
 import { USE_TEXT, expandItemMacro } from '../systems/useItem.js';   // AUDIT 63 F42: IsPotionRecipe (DaggerfallUnityItem.cs:344-347); RR1: the light's own "You douse the %it."
 import { canAccessService , getCustomMerchantService, getCustomMerchantServiceLabel } from '../systems/guild/guildServices.js';   // G4: does THIS guild also sell soul gems?
@@ -8606,6 +8607,7 @@ export function createWorldModes(host) {
     ctx.destroy();
   }
   async function enterInteriorCore(hit, entries, restore = null, entry = null) {   // INSTANCES: `entry` - the door's answer (enterBuildingDoor)
+    cancelTacticalConsume();
     const link = host.linkedBankCabin?.();
     if (!hit.sailingCabin && !restore && link && SHIP_INTERIOR_MAP_IDS[link.type] === questSceneCtx?.()?.mapId) return host.enterLinkedBankCabin?.() ?? false;
     // INSTANCES (bible/11-Multiplayer/Instances.md): THE ENTRY IS DECIDED, NEVER ASKED HERE - a player's door hands its
@@ -10762,6 +10764,7 @@ export function createWorldModes(host) {
     host.onDungeonLeave?.();   // WORLD1: the room's memory goes out while the dungeon still stands
     teardownDungeonQuestFlats();   // B2: OnDestroy for the quest stands, before the batch teardown
     dungeonCtx.destroy();
+    cancelTacticalConsume();
     dungeonCtx = null;
     dungeonLoc = null;
     pendingDungeonWagonOpen = false;   // DISC21-B: a Yes pending was this dungeon's, never the next one's
@@ -11231,6 +11234,15 @@ export function createWorldModes(host) {
     if (gambitLeanNow) cam.pos = gambitLeanNow.eye;
     const lookFwd = gambitLeanNow?.fwd ?? fwd;
     stepCombatTime(dt, { paused: overlayHeld });
+    stepTacticalConsume(dt, {
+      paused: overlayHeld,
+      entity: playerEntity,
+      paralyzed: !!(mode === 'dungeon' ? dungeonCtx?.playerParalyzed?.() : entityIsParalyzed(playerEntity)),
+      inCombat: () => (mode === 'dungeon' ? !!dungeonCtx?.enemiesNearby?.() : interiorEnemiesNearby()) || playerHarmedWithin(TACTICAL_CONSUME_HARM_TAIL_MS),
+      isClimbing: () => !!player?.climb?.isClimbing,
+      audio,
+      say,
+    });
     host.climbFeel?.frame(dt, overlayHeld);   // CLIMB4: the climb's camera, off this frame's motor (the world host's handle - one body) - AUDIT CLIMB-ARC F2/F4: held while the motor is
     // A8 - POINTER PARITY, THE FLAG AT THIS LINE RETIRED. Mouse0 is
     // DFU's ActivateCenterObject: the readied spell fires on its
@@ -11830,7 +11842,7 @@ export function createWorldModes(host) {
     // above-ground hosts pass (WeaponManager.cs:235-239 - ShowWeapons
     // (false) and no swing). This host's interior rig was handed
     // nothing, so a paralysed player indoors kept swinging.
-    for (const ev of (overlayHeld ? [] : interiorWeapon.frame(dt, { paralyzed: paralyzed || knockedDown() || playerStaggerLocked() }))) {   // TELL6e: knocked down, no swing
+    for (const ev of (overlayHeld ? [] : interiorWeapon.frame(dt, { paralyzed: paralyzed || knockedDown() || playerStaggerLocked() || isTacticalConsuming() }))) {   // TELL6e: knocked down, no swing
       // AUDIT 23 (combat-2): the bow machine's frame-4 loose sound.
       if (ev === 'bowSound') { audio.playOneShot(SOUND.ArrowShoot, 1.1); continue; }
       if (ev === 'shove') {
@@ -14215,7 +14227,10 @@ export function createWorldModes(host) {
         teardownDungeonQuestFlats();
         dungeonCtx.overlayWindow?.()?.dispose?.();   // the same OnPop, for the dungeon context's own slot
         crownHall = null;   // CROWN-HALL: nor its throne room's pieces
-        dungeonCtx.destroy(); dungeonCtx = null; dungeonLoc = null;
+        dungeonCtx.destroy();
+        cancelTacticalConsume();
+        dungeonCtx = null;
+        dungeonLoc = null;
         pendingDungeonWagonOpen = false;   // DISC21-B: nor a loaded or teleported player's next dungeon's
       }
       pendingDungeonExit = false;   // WB6c: nor its exit - a way home asked through the fire (or a wagon prompt's No) that a death, a collapse or a load overtook would have walked the player out of the NEXT dungeon on its first frame

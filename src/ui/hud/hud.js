@@ -30,6 +30,7 @@ import { drawCrosshairAndModeIcon, crosshairCentreY } from './hudCrosshair.js'; 
 import { playerDamageFlash } from '../damageFlash.js';   // AUDIT 24 (wave 39): ShowPlayerDamage rides the one HUD call
 import { drawCombatHitmarker, drawDirectionalDamage, drawLowHealthVignette } from '../../combat/combatFeel.js';
 import { drawBlockHud, drawParryIcons } from '../../combat/activeBlock.js';
+import { drawTacticalConsumeHud } from '../../combat/tacticalConsume.js';
 import { tickApotheosisScreenFlash, getApotheosisFlashState } from '../../systems/apotheosis/apotheosisLive.js';
 import { bootsBlindingState } from '../../systems/esRelics/esRelics.js';
 import { playerBloodScreen, SCREEN_SPATTER_MIN } from '../bloodScreen.js';   // BLOOD2e: blood on the lens rides the same call
@@ -791,6 +792,7 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
       drawEscortFaces(renderer, canvas);
       drawCombatHitmarker(renderer, canvas, { cursorActive });
       drawBlockHud(renderer, canvas, { entity: vitals, cursorActive });
+      drawTacticalConsumeHud(renderer, canvas, { cursorActive });
     }
     return;
   }
@@ -835,6 +837,7 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
         largeHudHeight: dockedLargeHudHeight(lastLargeHudBar) });
     drawCombatHitmarker(renderer, canvas, { cursorActive, largeHudHeight: dockedLargeHudHeight(lastLargeHudBar), scale: s2 });
     drawBlockHud(renderer, canvas, { entity: vitals, cursorActive, largeHudHeight: dockedLargeHudHeight(lastLargeHudBar), scale: s2 });
+    drawTacticalConsumeHud(renderer, canvas, { cursorActive, largeHudHeight: dockedLargeHudHeight(lastLargeHudBar), scale: s2 });
     drawClassicLoot(renderer, canvas, font);   // DISC22-C: quick loot's classic face
     // DaggerfallHUD.cs:203 sets breathBar.Enabled from ShowBreathBar
     // every frame and the force-off block (:214-220) does NOT include
@@ -934,6 +937,7 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
     { cursorActive, scale: s, border: HUD_BORDER, barWidth: HUD_NATIVE_BAR_WIDTH });
   drawCombatHitmarker(renderer, canvas, { cursorActive, scale: s });
   drawBlockHud(renderer, canvas, { entity: vitals, cursorActive, scale: s });
+  drawTacticalConsumeHud(renderer, canvas, { cursorActive, scale: s });
   drawClassicLoot(renderer, canvas, font);   // DISC22-C: quick loot's classic face, beside the crosshair
   drawSpellIconRows(renderer, canvas, vitals, dt, { font, cursorActive, largeHudRect: null, hover });
 }

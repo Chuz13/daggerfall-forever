@@ -57,7 +57,10 @@ import { HOLIDAYS, getHolidayId, holidayDayOfYear, MINUTES_PER_YEAR } from './ho
 import { setWeather, setDivineWeatherOverride, currentWeather } from './weather/weatherSim.js';
 import { templateByIndex, setItemFields, mintCondition, GROUP_TEMPLATE_INDICES, customTemplateRows, customItemGroupOf } from './item/itemTemplates.js';
 import { HAND_WRAPS_TEMPLATE, createHandWraps } from './handWraps.js';
-import { ELIXIR_OF_UNLIFE_KEY, ELIXIR_OF_UNLIFE_RECIPE, makePotion } from './potions.js';
+import { ELIXIR_OF_UNLIFE_KEY, ELIXIR_OF_UNLIFE_RECIPE, POTION_RECIPES, potionRecipeKey, makePotion } from './potions.js';
+import { BANDAGE_TEMPLATE } from './roleplayRealismItems/rriRealism.js';
+import { rriModule } from './roleplayRealismItems/rriItems.js';
+import { tacticalConsumeDebugState } from '../combat/tacticalConsume.js';
 import { defineLiveMaxMagicka, defineLiveMaxHealth } from './chargen.js';
 import { evenHpFloor } from './levelEven.js';
 import { refreshOnlineLayer, keepFraction } from './renownLayer.js';
@@ -5963,6 +5966,111 @@ registerCommand(
   'Trigger a live Combat Feel demo: combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|parry_icon|block|guardbreak|shove|reset>',
   'combat_test <hit|crit|kill|armor|cleave|slowmo|blood|blood_left|blood_right|gore_kill|lowhp|killstreak|riposte|damage_left|damage_right|damage_back|whoosh|parry|parry_icon|block|guardbreak|shove|reset>',
   handleCombatTestCommand,
+);
+
+function findPotionRecipe(query) {
+  const clean = String(query ?? '').toLowerCase().replace(/[\s_-]/g, '');
+  if (!clean) return null;
+  return (
+    POTION_RECIPES.find((r) => r.name.toLowerCase() === clean) ??
+    POTION_RECIPES.find((r) => String(r.displayName ?? '').toLowerCase().replace(/[\s_-]/g, '') === clean) ??
+    POTION_RECIPES.find(
+      (r) =>
+        r.name.toLowerCase().includes(clean) ||
+        String(r.displayName ?? '').toLowerCase().replace(/[\s_-]/g, '').includes(clean),
+    ) ??
+    null
+  );
+}
+
+function handleAddPotionCommand(args = []) {
+  const raw = String(args[0] ?? '').trim();
+  if (!raw || raw.toLowerCase() === 'list') {
+    const names = POTION_RECIPES.map((r) => r.name).join(', ');
+    return `Potions (${POTION_RECIPES.length}): ${names}. Usage: addpotion <name> [count]`;
+  }
+  const recipe = findPotionRecipe(raw);
+  if (!recipe) return `Unknown potion "${raw}". Use "addpotion list" to see available names.`;
+  const count = Math.max(1, parseInt(args[1] || '1', 10) || 1);
+  if (!playerEntity.items) playerEntity.items = [];
+  const key = potionRecipeKey(recipe.ingredients);
+  for (let i = 0; i < count; i++) {
+    const item = setItemFields(makePotion(key));
+    item.stackCount = 1;
+    addItem(playerEntity.items, item);
+  }
+  surfacePlayer?.();
+  return `Added ${count}x Potion of ${recipe.displayName} to inventory.`;
+}
+registerCommand(
+  'addpotion',
+  'Add alchemy potion to inventory: addpotion <name|list> [count]',
+  'addpotion <name|list> [count]',
+  handleAddPotionCommand,
+);
+registerCommand(
+  'give_potion',
+  'Alias for addpotion <name|list> [count]',
+  'give_potion <name|list> [count]',
+  handleAddPotionCommand,
+);
+
+function handleTacticalDrinkCommand(args = []) {
+  const sub = String(args[0] ?? 'status').toLowerCase();
+  if (sub === 'on' || sub === 'off') {
+    const on = sub === 'on';
+    setPref('tacticalConsumables', on);
+    return `Real-time combat consumables set to ${on ? 'ON' : 'OFF'}.`;
+  }
+  if (sub === 'kit') {
+    if (!playerEntity.items) playerEntity.items = [];
+    const givePotion = (name, count) => {
+      const r = findPotionRecipe(name);
+      if (!r) return;
+      const key = potionRecipeKey(r.ingredients);
+      for (let i = 0; i < count; i++) {
+        const it = setItemFields(makePotion(key));
+        it.stackCount = 1;
+        addItem(playerEntity.items, it);
+      }
+    };
+    givePotion('healing', 3);
+    givePotion('restorePower', 2);
+    givePotion('stamina', 2);
+    addItem(playerEntity.items, createSurvivalItem(TEMPLATE.Bread, { stackCount: 3 }));
+    addItem(playerEntity.items, createSurvivalItem(TEMPLATE.Waterskin));
+    const bandTpl = templateByIndex(BANDAGE_TEMPLATE);
+    const bandages = setItemFields({
+      group: 'UselessItems2',
+      templateIndex: BANDAGE_TEMPLATE,
+      currentCondition: bandTpl?.hitPoints ?? 100,
+      maxCondition: bandTpl?.hitPoints ?? 100,
+      stackCount: 3,
+    });
+    addItem(playerEntity.items, bandages);
+    const elixir = setItemFields(makePotion(ELIXIR_OF_UNLIFE_KEY));
+    elixir.shortName = 'Potion of Elixir of Unlife';
+    elixir.longName = 'Potion of Elixir of Unlife';
+    addItem(playerEntity.items, elixir);
+    const phial = mintEsRelic('white-phial');
+    if (phial) addItem(playerEntity.items, phial);
+    surfacePlayer?.();
+    return `Added Tactical Drink QA kit: 3x Healing, 2x Restore Power, 2x Stamina, 3x Bread, 1x Waterskin, 3x Bandage (RRI bandaging=${rriModule('bandaging') ? 'ON' : 'OFF'}), 1x Elixir of Unlife, 1x The White Phial.`;
+  }
+  const st = tacticalConsumeDebugState();
+  return `Tactical Consumables: ${st.enabled ? 'ON' : 'OFF'} | inCombat=${st.inCombat} | active=${st.active}${st.active ? ` (${st.kind}/${st.sub} ${st.elapsed}s/${st.duration}s)` : ''} | speedMult=${st.speedMult} | handsDip=${st.handsDip}`;
+}
+registerCommand(
+  'tactical_drink',
+  'Control or inspect Real-time combat consumables: tactical_drink [on|off|status|kit]',
+  'tactical_drink [on|off|status|kit]',
+  handleTacticalDrinkCommand,
+);
+registerCommand(
+  'tactical_consume',
+  'Alias for tactical_drink [on|off|status|kit]',
+  'tactical_consume [on|off|status|kit]',
+  handleTacticalDrinkCommand,
 );
 
 /** THE PORT'S DOOR (the departure above). ConsoleUI.ToggleConsole

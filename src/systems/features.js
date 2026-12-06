@@ -1132,6 +1132,20 @@ export const FEATURES = Object.freeze([
       online: 'player',
     }),
   }),
+  Object.freeze({
+    id: 'tactical-consumables',
+    group: 'combat',
+    get title() { return t('features.tacticalConsumables.title', 'Real-time combat consumables'); },
+    get note() { return t('features.tacticalConsumables.note', 'In combat, potions, food, water, and bandages close the inventory and take 1.3 seconds to use in real time with lowered hands and slower movement. Special bottles and relics remain instant.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced', 'classic']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'tacticalConsumables',
+      initial: false,
+      online: 'player',
+    }),
+  }),
   // WEAPON-GLOW1 (2026-10-16, Mac: "designed our own sort of animated outline for each element ... the same, more
   // detailed design for the morrowind weapons"): WHAT A WEAPON'S ELEMENT LOOKS LIKE IN THE HAND - systems/weaponGlow.js
   // the law, render/weaponGlowGlsl.js the drawing, bible/05-Combat/Weapon-Glow.md the page. A look, read every frame

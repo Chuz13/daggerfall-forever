@@ -448,6 +448,7 @@ import {
 // runtime-only cycle shape as climbing.js above - moveScanner.js reads
 // CAPSULE_RADIUS inside its constructor, never at module level.
 import { PlayerMoveScanner } from './moveScanner.js';
+import { tacticalConsumeSpeedMult } from '../combat/tacticalConsume.js';
 import { getBool } from '../systems/settings/settings.js';   // AUDIT 28 W5: Controls/ToggleSneak (StartGameBehaviour :277)
 import { localizedText } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
 import { TRANSPORT_MODES, isRiding, rideBaseFor, canRunUnlessRiding, rideWalks } from '../systems/transport.js';   // TR1: the mount's speed, run and climb laws; HORSE-WALK: horse care's walk
@@ -3360,7 +3361,7 @@ export class PlayerMotor {
     // (_rideBaseNow), the run on the ride base as ever (GetRunSpeed's riding arm). DFU's ride, which every picture
     // already drew as a gallop (eotbBillboard.js GALLOP_SPEED, horseModel.js HORSE_GAIT_FROM), is the gallop's base now.
     this.rideWalking = rideBase != null && !this.isRunning && rideWalks(this.transportMode, this._runMode);   // HORSE-TIERS: a gallop asked and refused - Boons' DFU pace, Hard's walk
-    if (this.isRunning) {
+    if (this.isRunning && (rideBase != null || !(tacticalConsumeSpeedMult() < 1))) {
       speed = runSpeed(this.stats.speed, this.stats.running, this.crouching, rideBase);
       if (rideBase != null) speed *= this._rideScale();   // STEED1: a gallop at the horse's own pace
       else if (_runMods.size) speed *= runSpeedMult();   // EG-ZR: the run's modifiers - Fleetfoot's, in an Elite Breach
@@ -3415,6 +3416,10 @@ export class PlayerMotor {
       speed = swimSpeed(speed, this.stats.swimming ?? 0) * (Number.isFinite(mult) && mult > 0 ? mult : 1);
     }
     if (this._rattleLeft > 0) speed *= this._rattleShare;   // TELL6e: a slam, a ring or a leap that landed rattles the walk
+    if (!this.riding && rideBase == null) {
+      const drinkMult = tacticalConsumeSpeedMult();
+      if (drinkMult < 1) speed *= drinkMult;
+    }
     this.speed = speed;   // UpdateSpeed writes the field the getter reads
     this._trackHalfSpeed(input, speed);
     // MW-D26: the frame's movement INPUT and applied speed, reported
