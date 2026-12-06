@@ -455,3 +455,114 @@ test('3.3b: weaponWidget clamps cutR even when backward inertia shrinks w.scale[
   assert.ok(drawn, 'widget drew quad');
   assert.ok(drawn.dst.x + drawn.dst.w >= canvas.width - 1e-4, `right cut edge ${drawn.dst.x + drawn.dst.w} must stay flush at ${canvas.width}`);
 });
+
+test('3.2d: _guardPool fresh wrappers and disabled victim never self-witness murder or horse trample', async () => {
+  const playerEntity = { crimeCommitted: 0, crimeGuildSteps: {} };
+  const g = createCityGuards({
+    renderer: {},
+    collider: { heightAt: () => 0, raycast: () => Infinity },
+    fetchBytes: async () => new Uint8Array(),
+    getTexture: () => null,
+    uploadRecordFrame: () => {},
+    playerEntity,
+    currentMinute: () => 0,
+    audio: { play3d: () => {} },
+    hitEffects: { showBloodSplash: () => {} },
+    onPlayerHurt: () => {},
+  });
+  const fakeWeapon = { resolveHit: () => [] };
+  const eye = [0, 1.7, 0];
+  const fwd = [0, 0, 1];
+  const feet = [0, 0, 0];
+
+  // Simulate world.js/exterior.js _guardPool(): _livePersons stays populated until end-of-frame,
+  // and each _guardPool() call allocates fresh wrapper objects around the underlying `person`.
+  const victimPerson = { guard: false, facingYaw: 0, active: true };
+  const livePersons = [{ person: victimPerson, pos: [0, 0, 1.5] }];
+  const freshGuardPool = () =>
+    livePersons.map(({ person, pos }) => ({
+      pos,
+      fwdYaw: person.facingYaw,
+      guard: person.guard,
+      person,
+      live: () => person.active,
+      disable: () => {
+        person.active = false;
+      },
+    }));
+
+  // 1) Sole civilian in _livePersons: best.disable() sets active=false, fresh wrapper must NOT self-witness
+  let murders = [];
+  const resSolo = await g.resolveCivilianHit(fakeWeapon, eye, fwd, feet, freshGuardPool(), {
+    onMurder: (byGuard) => murders.push(byGuard),
+    checkWitness: (victim, pFeet) =>
+      hasCrimeWitness({ mode: 'exterior', playerFeet: pFeet, victim, pool: freshGuardPool() }),
+  });
+  assert.deepEqual(resSolo, { crime: null, struck: true, unwitnessed: true });
+  assert.equal(playerEntity.crimeCommitted, 0);
+  assert.deepEqual(murders, []);
+
+  // 2) Horse trample passes raw `person` as victim against fresh wrappers carrying `person`
+  const trampleVictim = { guard: false, facingYaw: 0, active: true };
+  livePersons.push({ person: trampleVictim, pos: [0, 0, 1.5] });
+  const trampleW = hasCrimeWitness({
+    mode: 'exterior',
+    playerFeet: feet,
+    victim: trampleVictim,
+    pool: freshGuardPool(),
+  });
+  assert.equal(trampleW.witnessed, false, 'raw trampled person excluded even via fresh wrappers');
+
+  // 3) Second live civilian bystander with clear LOS witnesses the murder
+  const bystanderPerson = { guard: false, facingYaw: Math.PI, active: true };
+  livePersons.push({ person: bystanderPerson, pos: [0, 0, 4] });
+  trampleVictim.active = true;
+  const resWitnessed = await g.resolveCivilianHit(fakeWeapon, eye, fwd, feet, freshGuardPool(), {
+    onMurder: (byGuard) => murders.push(byGuard),
+    checkWitness: (victim, pFeet) =>
+      hasCrimeWitness({ mode: 'exterior', playerFeet: pFeet, victim, pool: freshGuardPool() }),
+  });
+  assert.deepEqual(resWitnessed, { crime: 'murder' });
+  assert.equal(playerEntity.crimeCommitted, CRIMES.Murder);
+  assert.deepEqual(murders, [false]);
+});
+
+test('3.1d: tickActiveEffects iterates snapshot so in-place pushed effects wait until next round', () => {
+  const entity = { health: 50, maxHealth: 100, activeEffects: [] };
+  const makeDot = (rounds) => ({
+    kind: 'continuousDamage',
+    effect: {
+      type: 1, subType: 0,
+      durationBase: rounds, durationMod: 0, durationPerLevel: 1,
+      chanceBase: 100, chanceMod: 0, chancePerLevel: 1,
+      magnitudeBaseLow: 5, magnitudeBaseHigh: 5, magnitudeLevelBase: 0, magnitudeLevelHigh: 0, magnitudePerLevel: 1,
+    },
+    casterLevel: 1,
+    element: 0,
+    flag: 0,
+    saveScaled: false,
+    roundsRemaining: rounds,
+  });
+
+  const first = makeDot(3);
+  const pushedInPlace = makeDot(4);
+  entity.activeEffects.push(first);
+
+  let hurtCalls = 0;
+  const sinks = {
+    hurt: () => {
+      hurtCalls++;
+      if (hurtCalls === 1) entity.activeEffects.push(pushedInPlace);
+    },
+  };
+
+  tickActiveEffects(entity, sinks, () => 0.99);
+  assert.equal(hurtCalls, 1, 'in-place pushed effect must not tick in the same pass');
+  assert.equal(first.roundsRemaining, 2);
+  assert.equal(pushedInPlace.roundsRemaining, 4);
+  assert.equal(entity.activeEffects.length, 2, 'in-place pushed effect must be retained');
+
+  tickActiveEffects(entity, sinks, () => 0.99);
+  assert.equal(hurtCalls, 3, 'both effects tick on the next round');
+  assert.equal(pushedInPlace.roundsRemaining, 3);
+});
