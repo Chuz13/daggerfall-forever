@@ -3,7 +3,15 @@
 // window itself draws in ui/chargenArt.js; everything a test can pin
 // without art lives here.
 
-import { SKILL_NAMES, SKILL_COUNT, MAGIC_SKILLS } from './skills.js'; // DFCareer.MagicSkills lives there
+import {
+  SKILL_NAMES,
+  SKILL_COUNT,
+  skillName,
+  isMagicSkill,
+  getChargenCustomSkillIds,
+  isSkillActive,
+} from './skills.js'; // DFCareer.MagicSkills lives there
+import { isValidCustomSkillId } from './skills/skillRegistry.js';
 import {
   ADVANTAGE_KEYS,
   DISADVANTAGE_KEYS,
@@ -96,7 +104,8 @@ export function availableSkills(assigned) {
   const taken = new Set(assigned.filter((s) => s != null));
   const out = [];
   for (let id = 0; id < SKILL_COUNT; id++) if (!taken.has(id)) out.push(id);
-  out.sort((a, b) => SKILL_NAMES[a].localeCompare(SKILL_NAMES[b]));
+  for (const cid of getChargenCustomSkillIds()) if (!taken.has(cid)) out.push(cid);
+  out.sort((a, b) => skillName(a).localeCompare(skillName(b)));
   return out;
 }
 
@@ -168,7 +177,7 @@ export function classAffinityIndex(customSkills, careers) {
  *  majors uses the SPELLSWORD starting set (index 1); none otherwise. */
 export function customSpellSetIndex(career) {
   const six = [...career.primarySkills, ...career.majorSkills];
-  return six.some((s) => MAGIC_SKILLS.includes(s)) ? 1 : null;
+  return six.some((s) => isMagicSkill(s)) ? 1 : null;
 }
 
 /** The help picker's topics -> TEXT.RSC ids (:176-185, the
@@ -283,11 +292,11 @@ const SKILL_GROUP_SIZES = Object.freeze([
 
 /** The builder's state as a document (plain JSON). `c` is ChargenFlow.custom. */
 export function customClassDoc(c) {
-  const skillName = (id) => (id == null ? null : (SKILL_NAMES[id] ?? null));
+  const nameOf = (id) => (id == null ? null : (skillName(id) || null));
   let at = 0;
   const skills = {};
   for (const [group, n] of SKILL_GROUP_SIZES) {
-    skills[group] = c.skills.slice(at, at + n).map(skillName);
+    skills[group] = c.skills.slice(at, at + n).map(nameOf);
     at += n;
   }
   const picks = (list) => list.map(({ primary, secondary }) => (secondary ? { primary, secondary } : { primary }));
@@ -343,12 +352,18 @@ export function parseCustomClassDoc(input) {
     return fail(`Hit points per level must be a whole number from ${HP_MIN} to ${HP_MAX}.`);
   // the twelve skills: by name (any case) or by id, all distinct - the picker never offers a skill twice
   const byName = new Map(SKILL_NAMES.map((n, i) => [String(n).toLowerCase(), i]));
+  for (const cid of getChargenCustomSkillIds()) {
+    const label = skillName(cid).toLowerCase();
+    if (label && !byName.has(label)) byName.set(label, cid);
+  }
   const skillId = (v) =>
     Number.isInteger(v) && v >= 0 && v < SKILL_COUNT
       ? v
-      : typeof v === 'string' && byName.has(v.trim().toLowerCase())
-        ? byName.get(v.trim().toLowerCase())
-        : undefined;
+      : typeof v === 'string' && isValidCustomSkillId(v.trim()) && isSkillActive(v.trim())
+        ? v.trim()
+        : typeof v === 'string' && byName.has(v.trim().toLowerCase())
+          ? byName.get(v.trim().toLowerCase())
+          : undefined;
   const skills = [];
   for (const [group, n] of SKILL_GROUP_SIZES) {
     const row = doc.skills?.[group];

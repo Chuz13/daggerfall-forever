@@ -82,7 +82,8 @@ import { rriVariantWord, rriNativeMaterialValue } from '../roleplayRealismItems/
 import { familyOfNative, MATERIAL_FAMILY } from '../armorMaterials.js';   // ARMOR-LEAN: leather, chain or plate
 import { recipeById, MASTERWORK } from '../../net/recipeLaw.js';   // NAME-KEPT: a crafted piece's base - a jewel's recipe name, a Masterwork's mark (the Worker's law too; it imports no loot)
 import { STAT_KEYS_ORDER } from '../statMods.js';
-import { SKILL_NAMES, SKILL_COUNT, SKILLS, MAGIC_SKILLS } from '../skills.js';
+import { SKILL_NAMES, SKILL_COUNT, SKILLS, MAGIC_SKILLS, skillName, getLootPoolCustomSkillIds } from '../skills.js';
+import { isValidCustomSkillId } from '../skills/skillRegistry.js';
 import { weaponSkillUsed } from '../../characters/weapons.js';   // LOOT1: a weapon's skill affix leans to the skill that swings it
 import { ENCHANTMENT_TYPES } from '../../formats/magicDef.js';
 import { enchantmentName, enchantmentParamName } from '../enchantmentCatalogue.js';
@@ -587,7 +588,7 @@ export const AFFIX_KINDS = Object.freeze({
   resist: Object.freeze({ slot: 'suffix', groups: Object.freeze(['Armor', 'Jewellery']), params: ELEMENTS,
     word: (band, p) => RESIST_SUFFIX[p][band], label: (a) => `+${a.value}% ${cap(a.param)} resistance` }),
   skill:  Object.freeze({ slot: 'suffix', groups: Object.freeze(['Weapons', 'Armor', 'Jewellery', ...CLOTHING_GROUPS]), params: Object.freeze([...Array(SKILL_COUNT).keys()]),
-    word: (band) => SKILL_SUFFIX[band], label: (a) => `+${a.value} ${SKILL_NAMES[a.param] ?? 'Skill'}` }),
+    word: (band) => SKILL_SUFFIX[band], label: (a) => `+${a.value} ${skillName(a.param) || 'Skill'}` }),
   // LOOT4: the five that DO something (`proc`) - never in the roll's own draw (rollAffixes), a door's last pass adds
   // one (rollProcLine), and they never name a piece (nameAround)
   elemental: Object.freeze({ slot: 'prefix', groups: Object.freeze(['Weapons']), params: PROC_ELEMENTS, proc: true,
@@ -663,6 +664,10 @@ export function kindParams(id, item) {
   const k = AFFIX_KINDS[id];
   if (!k?.params) return null;
   if (id === 'technique') return techniquesFor(item);   // TECH1: the piece's own family's - a bow's Volley, a sword's Leap Strike
+  if (id === 'skill') {
+    const extra = getLootPoolCustomSkillIds();
+    return extra.length ? [...k.params, ...extra] : k.params;
+  }
   return id === 'stat' && isGarment(item) ? GARMENT_STATS : k.params;
 }
 
@@ -855,7 +860,7 @@ export function validAffix(a) {
   // below threw on its range (the item law, the judge's worth and the patrons' reckoning with it)
   const k = Object.hasOwn(AFFIX_KINDS, a.id) ? AFFIX_KINDS[a.id] : null;
   if (!k) return false;
-  if (k.params ? !k.params.includes(a.param) : a.param !== undefined) return false;
+  if (k.params ? !(k.params.includes(a.param) || (a.id === 'skill' && isValidCustomSkillId(a.param))) : a.param !== undefined) return false;
   const max = AFFIX_RANGES[a.id].legendary[1];
   return Number.isInteger(a.value) && a.value >= 1 && a.value <= max;
 }

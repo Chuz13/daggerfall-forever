@@ -61,7 +61,7 @@
 import { isEnhanced } from '../../systems/uiSkin.js';
 import { audio } from '../../systems/audio.js';
 import { SOUND } from '../../systems/soundClips.js';
-import { SKILL_NAMES } from '../../systems/skills.js';
+import { skillName } from '../../systems/skills.js';
 import { localizedText, t } from '../../systems/textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language; QUEST-NOTE: the port's own words
 import { bindings } from '../input.js';
 import { codeForAction } from '../../systems/inputActions.js'; // LV2: the inverse read, one home
@@ -190,12 +190,12 @@ export class LevelNotices {
 
   /** A skill rose (PlayerEntity.RaiseSkills' skillImprove moment). */
   announceSkill(id, value, now) {
-    return this._push(NOTICE_SKILL, `skill:${id}`, SKILL_NAMES[id] ?? '', String(value ?? ''), now);
+    return this._push(NOTICE_SKILL, `skill:${id}`, skillName(id), String(value ?? ''), now);
   }
 
   /** A PRIMARY skill landed on exactly 100 (RaiseSkills :1390-1407). */
   announceMastery(id, now) {
-    return this._push(NOTICE_MASTERY, `mastery:${id}`, MASTERED_TITLE, SKILL_NAMES[id] ?? '', now);
+    return this._push(NOTICE_MASTERY, `mastery:${id}`, MASTERED_TITLE, skillName(id), now);
   }
 
   /**
@@ -393,7 +393,7 @@ export function announceQuestFoeSlain(
  *  another thing the world said. */
 export function announceSkillRaise(id, value, { say = null, now = nowMs(), doc = DOC } = {}) {
   if (!isEnhanced() || !doc) {
-    say?.(localizedText('skillImprove', 'Your %s skill has improved.').replaceAll('%s', SKILL_NAMES[id])); // PlayerEntity.cs:1389
+    say?.(localizedText('skillImprove', 'Your %s skill has improved.').replaceAll('%s', skillName(id))); // PlayerEntity.cs:1389
     return false;
   }
   levelNotices.announceSkill(id, value, now);
@@ -404,7 +404,8 @@ export function announceSkillRaise(id, value, { say = null, now = nowMs(), doc =
  *  line in both lanes, and on the enhanced strip the skill's row with its
  *  new value and title. */
 export function announceSkillMilestone(id, milestone, { say = null, now = nowMs(), doc = DOC } = {}) {
-  const text = `${milestone.title} of ${SKILL_NAMES[id]}: your ${SKILL_NAMES[id]} has reached ${milestone.at}.`;
+  const label = skillName(id);
+  const text = `${milestone.title} of ${label}: your ${label} has reached ${milestone.at}.`;
   say?.(text);
   if (!isEnhanced() || !doc) return false;
   levelNotices.announceSkill(id, `${milestone.at} - ${milestone.title}`, now);

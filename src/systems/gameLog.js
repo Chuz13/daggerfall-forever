@@ -616,7 +616,7 @@ export function recordPlayerDeath(info = {}) {
 }
 
 /**
- * @param {number} skillId
+ * @param {number | string} skillId
  * @param {number} newValue
  */
 export function recordSkillAdvance(skillId, newValue) {

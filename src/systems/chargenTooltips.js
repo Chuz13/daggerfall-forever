@@ -19,7 +19,7 @@ import {
   handToHandMinDamage,
   handToHandMaxDamage,
 } from '../combat/formulas.js';
-import { SKILLS, SKILL_NAMES } from './skills.js';
+import { SKILLS, SKILL_NAMES, isMagicSkill } from './skills.js';
 import { advDisAdjustment, secondaryListFor, labelFor } from './specialAdvantages.js';
 import { advancementMultiplier } from './customClass.js';
 import { t } from './textManager.js';
@@ -201,7 +201,7 @@ const SKILL_DESCRIPTIONS = Object.freeze({
 
 /**
  * Returns localized skill description.
- * @param {number} skillId
+ * @param {number | string} skillId
  */
 export function skillDescription(skillId) {
   const key = Object.keys(SKILLS).find((k) => SKILLS[k] === skillId);
@@ -213,7 +213,7 @@ export function skillDescription(skillId) {
 
 /**
  * Full tooltip for a skill.
- * @param {number} skillId
+ * @param {number | string} skillId
  * @param {number} [skillValue]
  * @param {{ group?: string, career?: any }} [options]
  */
@@ -256,7 +256,7 @@ export function skillTooltip(skillId, skillValue = 0, { group = null, career = n
     lines.push(t('tooltip.skill.crit.bonus', 'Critical chance: {skill}% (+{bonus}% to hit)', { skill: skillValue, bonus: hitBonus }));
   } else if (skillId === SKILLS.Backstabbing) {
     lines.push(t('tooltip.skill.backstab.bonus', 'Backstab multiplier: 3x damage on successful stealth hit'));
-  } else if (skillId >= SKILLS.Destruction && skillId <= SKILLS.Mysticism) {
+  } else if (isMagicSkill(skillId)) {
     const costMult = Math.max(0.1, 1.1 - skillValue / 100);
     const discount = Math.round((1 - costMult) * 100);
     if (discount > 0) {

@@ -33,7 +33,7 @@ import { totalGoldAmount } from '../systems/court.js';   // PlayerEntity.GetGold
 import { entityMaxEncumbrance, handToHandMinDamage, handToHandMaxDamage } from '../combat/formulas.js';   // U10; AUDIT 63 F34: CalculateHandToHandMin/MaxDamage
 import { STAT_KEYS_ORDER } from '../systems/chargen.js';
 import { statDescriptionRows } from '../systems/talk/talkMacros.js';   // ATTRMACRO1: SetTextTokens' macro pass over TEXT.RSC records 0..7
-import { SKILLS, SKILL_NAMES, skillValue, skillValueText, getSkillRecentlyIncreased, resetSkillsRecentlyRaised } from '../systems/skills.js';
+import { SKILLS, SKILL_NAMES, skillValue, skillValueText, getSkillRecentlyIncreased, resetSkillsRecentlyRaised, skillName, allActiveSkillIds } from '../systems/skills.js';
 import { applyLevelUp, bonusPoolFor, LEVELUP_SKILL_SUM_PER_LEVEL } from '../systems/advancement.js';
 import { onlineLevelFraction } from '../systems/levelClimb.js';   // LEVEL-45
 import { refreshOnlineLayer } from '../systems/renownLayer.js';   // AUDIT LEVEL-EVEN L2-2: the rollout's points reach the online floor
@@ -846,7 +846,7 @@ export class CharSheet {
     const career = [e.career?.primarySkills ?? [], e.career?.majorSkills ?? [], e.career?.minorSkills ?? []];
     const inCareer = new Set(career.flat());
     const ids = this.page <= 3 ? career[this.page - 1]
-      : Object.keys(SKILL_NAMES).map(Number).filter((id) => !inCareer.has(id));
+      : allActiveSkillIds().filter((id) => !inCareer.has(id));
     const twoColumn = this.page === 4;   // :835 is the only caller that passes true
     const showHth = ids.includes(SKILLS.HandToHand);
     const lines = (twoColumn ? Math.ceil(ids.length / 2) : ids.length) + (showHth ? 1 : 0);
@@ -879,7 +879,7 @@ export class CharSheet {
     // recently-raised row is pale BLUE here rather than the orange
     // DaggerfallHighlightTextColor (:54) this used to draw.
     ids.forEach((id, i) =>
-      shadowText(renderer, font, `${SKILL_NAMES[id]} ${skillValueText(e, id)}%`,   // AUDIT 65 CV-1: GetSkillSummary's value token is GetLiveSkillValue (TextProvider.cs:503), not the permanent array
+      shadowText(renderer, font, `${skillName(id)} ${skillValueText(e, id)}%`,   // AUDIT 65 CV-1: GetSkillSummary's value token is GetLiveSkillValue (TextProvider.cs:503), not the permanent array
         m, x + 4 + (twoColumn && i % 2 ? 136 : 0), y + 13 + (twoColumn ? Math.floor(i / 2) : i) * 9,
         { color: getSkillRecentlyIncreased(e, id) ? SKILL_DIALOG_HIGHLIGHT_COLOR : isMasteredSkill(e, id) ? [0.95, 0.84, 0.48, 1] : [0.9, 0.9, 0.85, 1] }));   // SOFTCAP4: a mastered skill in gold
     if (showHth) {
@@ -988,8 +988,8 @@ export class CharSheet {
       const id = pool[(this._masteryPick = ((this._masteryPick ?? -1) + 1)) % pool.length];
       const more = pool.length > 1 ? ['', `${pool.length} skills are ready. Choose No, then press M to see the next.`] : [];   // SOFTCAP6
       this.child = new YesNoBoxWindow({
-        rows: [...masteryChoiceRows(e, id, SKILL_NAMES), ...more],
-        onYes: () => { const r = masterSkill(e, id, SKILL_NAMES); this.notice = r.text; this.noticeOk = r.ok; },
+        rows: [...masteryChoiceRows(e, id, skillName), ...more],
+        onYes: () => { const r = masterSkill(e, id, skillName); this.notice = r.text; this.noticeOk = r.ok; },
       });
       return;
     }

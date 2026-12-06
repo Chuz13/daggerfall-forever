@@ -62,7 +62,7 @@
 // and U23 had only found two of the four swaps; the strings were
 // there to be read all along - "Matriarch", "Sister", "Knight
 // Sister", "Dark Sister". Both ship, and the flag is retired.
-import { SKILLS, permanentSkillValue } from '../skills.js';
+import { SKILLS, permanentSkillValue, getGuildRankSkillsFor } from '../skills.js';
 import { getReputation, setReputation } from '../faction/factionRep.js';   // RR1: the underworld guilds' join floor
 import { GUILD_GROUPS, FACTION_TYPES } from '../../formats/factionFile.js';
 import { dayOfYear } from '../gameDate.js';   // S28: DaggerfallDateTime.DayOfYear
@@ -233,9 +233,25 @@ export const daySinceZero = (date) =>
  *  on a guild skill could carry a join or a promotion the permanent
  *  values did not earn (and take it back on unequip). In DFU a worn
  *  enchantment never moves guild rank. */
+function guildSkillsOf(guild) {
+  const base = guild?.skills ?? [];
+  const key = guild?.name ?? guild?.divine ?? '';
+  const extra = key ? getGuildRankSkillsFor(key) : [];
+  if (!extra.length) return base;
+  const seen = new Set(base);
+  const merged = [...base];
+  for (const d of extra) {
+    if (!seen.has(d.id)) {
+      seen.add(d.id);
+      merged.push(d.id);
+    }
+  }
+  return merged;
+}
+
 export function numHighLowSkills(entity, guild, rank) {
   let high = 0, low = 0;
-  for (const skill of guild?.skills ?? []) {   // GuildSkills (FGH2H-R: no mod overrides it now)
+  for (const skill of guildSkillsOf(guild)) {   // GuildSkills (FGH2H-R: no mod overrides it now)
     const v = permanentSkillValue(entity, skill);
     if (v >= RANK_REQ_SKILL_HIGH[rank]) high++;
     else if (v >= RANK_REQ_SKILL_LOW[rank]) low++;
@@ -384,7 +400,7 @@ export function rankNeeds(memberships, guild, entity, store, ctx = null) {
       : null;
   }
   let best = null;
-  for (const skill of guild?.skills ?? []) {
+  for (const skill of guildSkillsOf(guild)) {
     const value = permanentSkillValue(entity, skill);
     if (!best || value > best.value) best = { skill, value };
   }

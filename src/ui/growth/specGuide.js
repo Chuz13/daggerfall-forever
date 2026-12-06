@@ -15,11 +15,11 @@
 
 import { PATHS, pathOf, pathChoices, pathPossible, pathSchoolsText, choosePath, pathChoiceRows, isSignatureSpell, SPEC_RESET_GOLD } from '../../systems/arcanePaths.js';
 import { MARTIAL_PATHS, MARTIAL_SKILLS, MARTIAL_FAMILY, martialPathOf, martialChoices, martialPossible, martialSkillsText, chooseMartialPath, martialChoiceRows, signatureById } from '../../systems/martialPaths.js';
-import { MAGIC_SKILLS, SKILL_NAMES } from '../../systems/skills.js';
+import { MAGIC_SKILLS, skillName, permanentSkillValue } from '../../systems/skills.js';
 import { masterSkillsActive, masterSkillsSwitchable, isMasteredSkill, careerGroupOf, masterySlots, masterableCount, masterCappedSkill } from '../../systems/masterSkills.js';
 import { signatureSpell } from '../../systems/signatureSpells.js';
 import { specResetRefusal, resetSpec, resetField } from '../../systems/specReset.js';   // SPEC-RESET: a held path given up, for gold
-import { SKILL_SWAP_GOLD, swapOutChoices, swapInChoices, swapTradeChoices, skillSwapRefusal, swapGroupOf, swapSkill, swappedCareer, swapOpens, swapShortfall } from '../../systems/skillSwap.js';   // SKILL-SWAP: a class skill given up for another, for gold
+import { SKILL_SWAP_GOLD, swapCostFor, swapOutChoices, swapInChoices, swapTradeChoices, skillSwapRefusal, swapGroupOf, swapSkill, swappedCareer, swapOpens, swapShortfall } from '../../systems/skillSwap.js';   // SKILL-SWAP: a class skill given up for another, for gold
 import { alreadyMasteredASkill } from '../../systems/advancement.js';   // AUDIT SUGGESTIONS-1019 L5-2: the 95 lock a swap moves
 import { usesVirtueLeveling } from '../../systems/oblivionLeveling.js';   // SWAP-CYCLE: the skill sum levels nothing on Oblivion's bar
 import { computeEntityMods } from '../../systems/entityMods.js';   // AUDIT SPEC-RESET L1-3: a chosen path's stats now
@@ -41,11 +41,11 @@ export const SPEC_STATES = Object.freeze(['chosen', 'open', 'ready', 'reach', 'c
  *  'full' (its career group's masteries all chosen) | 'misc' (no career group: never mastered). `value` the one the game
  *  reads (AUDIT GROWTH LANE1-2: past 100 reads 100 while Master Skills is off - masterCappedSkill). */
 export function skillStand(entity, id) {
-  const value = Math.max(0, Math.round(masterCappedSkill(entity, entity?.skills?.[id] ?? 0, id)));
+  const value = Math.max(0, Math.round(masterCappedSkill(entity, permanentSkillValue(entity, id), id)));
   const group = careerGroupOf(entity, id);
   const mastered = isMasteredSkill(entity, id);
   const state = mastered ? 'mastered' : !group ? 'misc' : masterySlots(entity, group).left <= 0 ? 'full' : value >= 100 ? 'ready' : 'climb';
-  return { id, name: SKILL_NAMES[id], value, group, mastered, state };
+  return { id, name: skillName(id), value, group, mastered, state };
 }
 
 /** The skill's state in words, as the guide's checklist says it. */
@@ -87,7 +87,7 @@ const weaponWord = (family, skill) => (({
   longBlade: () => t('growth.spec.weapon.longBlade', 'Long blade'), shortBlade: () => t('growth.spec.weapon.shortBlade', 'Short blade'),
   axe: () => t('growth.spec.weapon.axe', 'Axe'), blunt: () => t('growth.spec.weapon.blunt', 'Blunt weapon'),
   archery: () => t('growth.spec.weapon.archery', 'Bow'), handToHand: () => t('growth.spec.weapon.handToHand', 'Bare hands'),
-})[family]?.() ?? SKILL_NAMES[skill]);
+})[family]?.() ?? skillName(skill));
 
 /** A martial signature's forms: which of the path's weapons wield it, its cooldown and its fatigue. Pure. */
 export function techniqueLines(path) {
@@ -412,26 +412,27 @@ function drawSkillSwap(detail, rerender, { el, divider, askCard }, sw) {
   detail.append(el('p', 'gr-lead', t('growth.swap.lead', 'Give up a class skill you have not mastered, and take a skill from outside your class in its place, in the same group. It costs {gold, number} gold. Your level and your skills\' values do not change.', { gold: SKILL_SWAP_GOLD })));
   detail.append(el('p', 'gr-lead', t('growth.swap.leadTrade', 'You can also take an unmastered class skill from another group. The two skills change groups.')));
   const box = el('section', 'px-mgroup gr-swap');
+  const parseSkillOption = (v) => (/^\d+$/.test(v) ? Number(v) : v);
   const pick = (label, ids, value, onPick) => {
     const s = el('select', 'act');
     s.setAttribute('aria-label', label);
     for (const id of ids) {
-      const name = SKILL_NAMES[id] ?? String(id), g = sw.group(id);
+      const name = skillName(id) || String(id), g = sw.group(id);
       const o = el('option', null, g && ids === ins ? t('growth.swap.inGroup', '{skill} ({group})', { skill: name, group: groupLabel(g) }) : name);
       o.value = String(id); if (id === value) o.selected = true; s.append(o);
     }
-    s.onchange = () => { onPick(Number(s.value)); rerender(); };
+    s.onchange = () => { onPick(parseSkillOption(s.value)); rerender(); };
     return s;
   };
   box.append(el('div', 'gr-skilltop', t('growth.swap.out', 'Give up')), pick(t('growth.swap.out', 'Give up'), sw.out, _swapOut, (v) => { _swapOut = v; }));
   box.append(el('div', 'gr-skilltop', t('growth.swap.in', 'Take instead')), pick(t('growth.swap.in', 'Take instead'), ins, _swapIn, (v) => { _swapIn = v; }));
-  const out = _swapOut, inn = _swapIn, refusal = sw.refusal(out, inn), other = sw.group(inn);
-  const words = { out: SKILL_NAMES[out], inn: SKILL_NAMES[inn], gold: SKILL_SWAP_GOLD, group: groupWord(sw.group(out)), other: other ? groupWord(other) : '' };
+  const out = _swapOut, inn = _swapIn, refusal = sw.refusal(out, inn), other = sw.group(inn), cost = swapCostFor(out);
+  const words = { out: skillName(out), inn: skillName(inn), gold: cost, group: groupWord(sw.group(out)), other: other ? groupWord(other) : '' };
   // AUDIT SUGGESTIONS-1019 L5-1/L5-2 and SWAP-CYCLE: what the swap costs beyond the gold, said beside the picks and again in the ask
   const lock = sw.lockTurn(out, inn), short = Math.ceil(sw.shortfall(out, inn));
   // AUDIT SKILL-TRADE A1: the lock's words name the skill entering the primaries and the one leaving - on a trade from
   // the primaries those are `out` and `inn`, not `inn` and `out`
-  const fromPrimary = other === 'primary', lockWords = { inn: SKILL_NAMES[fromPrimary ? out : inn], out: SKILL_NAMES[fromPrimary ? inn : out] };
+  const fromPrimary = other === 'primary', lockWords = { inn: skillName(fromPrimary ? out : inn), out: skillName(fromPrimary ? inn : out) };
   const warns = [
     ...(short > 0 ? [t('growth.swap.ground', 'Your level stays, but your class skills then earn nothing toward your next level until they make up {n, plural, one {# point} other {# points}}.', { n: short })] : []),
     ...(sw.slotsLeft(out) === 0 ? [t('growth.swap.noSlots', 'Your {group} mastery slots are spent, so {inn} could never be mastered.', words)] : []),

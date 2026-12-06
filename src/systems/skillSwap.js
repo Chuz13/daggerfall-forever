@@ -31,7 +31,7 @@
 //
 // Not a DFU member: Daggerfall's classes are fixed once made. Ledger A (SKILL-SWAP).
 
-import { SKILLS, SKILL_NAMES, levelUpSkillSum } from './skills.js';
+import { levelUpSkillSum, skillName, allActiveSkillIds, isSkillActive } from './skills.js';
 import { careerGroupOf, isMasteredSkill } from './masterSkills.js';
 import { resetGold } from './specReset.js'; // SPEC-RESET's purse: coins, letters and online the Empire's account
 import { payUndoable } from './court.js';
@@ -42,21 +42,23 @@ import { t } from './textManager.js';
 /** SKILL-SWAP: what one swap costs. */
 export const SKILL_SWAP_GOLD = 100_000;
 const LIST = Object.freeze({ primary: 'primarySkills', major: 'majorSkills', minor: 'minorSkills' });
-const ALL = Object.freeze(
-  [...new Set(Object.values(SKILLS))]
-    .filter((id) => Number.isInteger(id) && id >= 0 && id < SKILL_NAMES.length)
-    .sort((a, b) => a - b),
-);
 
-/** The class skills this character may give up: in a career group and not mastered, primary first. */
+const isOrphanedCareerSkill = (id) => typeof id === 'string' && !isSkillActive(id);
+
+/** Cost to swap out `out`: 0 gold when recovering from an uninstalled/inactive custom skill, otherwise SKILL_SWAP_GOLD. */
+export function swapCostFor(out) {
+  return isOrphanedCareerSkill(out) ? 0 : SKILL_SWAP_GOLD;
+}
+
+/** The class skills this character may give up: in a career group and not mastered (or orphaned custom skill), primary first. */
 export function swapOutChoices(entity) {
   const c = entity?.career;
   return [...(c?.primarySkills ?? []), ...(c?.majorSkills ?? []), ...(c?.minorSkills ?? [])].filter(
-    (id) => !isMasteredSkill(entity, id),
+    (id) => !isMasteredSkill(entity, id) || isOrphanedCareerSkill(id),
   );
 }
 /** The skills that may take a place in the class: every one outside it. */
-export const swapInChoices = (entity) => (entity?.career ? ALL.filter((id) => careerGroupOf(entity, id) == null) : []);
+export const swapInChoices = (entity) => (entity?.career ? allActiveSkillIds().filter((id) => careerGroupOf(entity, id) == null) : []);
 /** SKILL-TRADE (Discord #feature-feedback, Spat: "Pls allow us to swap class skills from other catagories"): the class
  *  skills that may take `out`'s place - unmastered, in another group - and `out` takes theirs. Both stay class skills
  *  and neither is mastered, so no mastery slot moves. */
@@ -69,14 +71,15 @@ export function swapTradeChoices(entity, out) {
 export function skillSwapRefusal(entity, out, inn) {
   if (!entity?.career) return t('skillswap.refuse.career', 'You have no class to change.');
   if (!careerGroupOf(entity, out)) return t('skillswap.refuse.out', 'Choose one of your class skills to give up.');
-  if (isMasteredSkill(entity, out)) return t('skillswap.refuse.mastered', 'A mastered skill stays in your class.');
+  if (isMasteredSkill(entity, out) && !isOrphanedCareerSkill(out)) return t('skillswap.refuse.mastered', 'A mastered skill stays in your class.');
   if (!swapInChoices(entity).includes(inn) && !swapTradeChoices(entity, out).includes(inn)) {
     return isMasteredSkill(entity, inn)
       ? t('skillswap.refuse.inMastered', 'A mastered skill stays in its group.')
       : t('skillswap.refuse.in', 'Choose a skill outside your class, or one from another group, to take its place.');
   }
+  const cost = swapCostFor(out);
   const have = resetGold(entity);
-  if (have >= SKILL_SWAP_GOLD) return null;
+  if (have >= cost) return null;
   const words = { gold: SKILL_SWAP_GOLD, have };
   return entity._online === true
     ? t('skillswap.refuse.gold', 'Changing a class skill costs {gold, number} gold. You have {have, number}.', words)
@@ -153,12 +156,16 @@ export function swapSkill(entity, out, inn) {
   const group = careerGroupOf(entity, out),
     other = careerGroupOf(entity, inn);
   const held = heldSum(entity);
-  payUndoable(entity, SKILL_SWAP_GOLD, entity._online === true ? accountOfSave(entity, REALM_EMPIRE_ACCOUNT) : null);
+  const cost = swapCostFor(out);
+  if (cost > 0) payUndoable(entity, cost, entity._online === true ? accountOfSave(entity, REALM_EMPIRE_ACCOUNT) : null);
+  if (isOrphanedCareerSkill(out) && Array.isArray(entity.masteredSkills)) {
+    entity.masteredSkills = entity.masteredSkills.filter((id) => id !== out);
+  }
   entity.career = swappedCareer(entity, out, inn);
   const rise = Math.max(0, levelUpSkillSum(entity) - held);
   entity.startingLevelUpSkillSum = startAfterRise(entity, held, held + rise);
   entity.currentLevelUpSkillSum = held + rise;
-  const words = { inn: SKILL_NAMES[inn], out: SKILL_NAMES[out], group: groupWord(group), other: groupWord(other) };
+  const words = { inn: skillName(inn), out: skillName(out), group: groupWord(group), other: groupWord(other) };
   return {
     ok: true,
     text: other

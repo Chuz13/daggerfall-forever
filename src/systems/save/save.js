@@ -70,6 +70,10 @@ import { GUILD_GROUPS } from '../../formats/factionFile.js';   // the membership
 import { appStorage } from '../appStorage.js';   // DA1: localStorage in a browser, real save files in the desktop shell
 import { normalTribute } from '../../world/lefayMonument.js';   // LEFAY1: the flowers a character laid at Julian LeFay's monument
 import { normalPracticeHeld } from '../masterSkills.js';   // AUDIT RPT1026 F1: the practice Master Skills switched off holds aside
+import { sanitizeCustomSkills, getCustomSkillIds, ensureCustomSkillEntry } from '../skills.js';
+import { isValidCustomSkillId, sanitizeCustomSkillNumberMap } from '../skills/skillRegistry.js';
+
+const isValidSkillId = (id) => Number.isInteger(id) || isValidCustomSkillId(id);
 import { characterIdOf, adoptLegacyCards, mintCharacterId } from '../characterId.js';   // CHARID1: a character is an id, not a name
 import { isOnlinePage } from '../online/onlineLane.js';   // ONLINE-DEATH-FIX: the page is online
 import { STREAMING_TERRAIN_SCALE, GROUND_FRAME_LAW } from '../../world/terrain/terrainSampler.js';   // TERRAIN-SCALE1: the scale every saved exterior height stands on; BAY-LEFT-GROUND: and its frame's law
@@ -443,6 +447,9 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
   // is automatic and recomputed from the party.
   snap.skillUseFrac = Array.isArray(entity.skillUseFrac) ? [...entity.skillUseFrac] : null;
   snap.skillProgress = Array.isArray(entity.skillProgress) ? [...entity.skillProgress] : null;
+  snap.customSkills = sanitizeCustomSkills(entity.customSkills);
+  snap.customSkillUseFrac = sanitizeCustomSkillNumberMap(entity.customSkillUseFrac);
+  snap.customSkillProgress = sanitizeCustomSkillNumberMap(entity.customSkillProgress);
   snap.masterSkills = entity.masterSkills === true;   // SOFTCAP3: the Master Skills switch
   snap.masterSkillsAsked = !!entity.masterSkillsAsked;   // SOFTCAP3: the one-time offline offer, made
   snap.masterSkillsInfoSeen = !!entity.masterSkillsInfoSeen;   // SOFTCAP3: the one-time online explanation, shown
@@ -1020,14 +1027,18 @@ export function restorePlayer(entity, snap, spellsByIndex = null, { dryRun = fal
   entity.skillUses = [...snap.skillUses];
   entity.skillUseFrac = Array.isArray(snap.skillUseFrac) ? [...snap.skillUseFrac] : null;   // SOFTCAP1
   entity.skillProgress = Array.isArray(snap.skillProgress) ? [...snap.skillProgress] : null;   // SOFTCAP1
+  entity.customSkills = sanitizeCustomSkills(snap.customSkills);
+  for (const cid of getCustomSkillIds({ activeOnly: true })) ensureCustomSkillEntry(entity, cid);
+  entity.customSkillUseFrac = sanitizeCustomSkillNumberMap(snap.customSkillUseFrac);
+  entity.customSkillProgress = sanitizeCustomSkillNumberMap(snap.customSkillProgress);
   entity.masterSkills = snap.masterSkills === true;   // SOFTCAP3
   entity.masterSkillsAsked = snap.masterSkillsAsked === true;   // SOFTCAP3
   entity.masterSkillsInfoSeen = snap.masterSkillsInfoSeen === true;   // SOFTCAP3
   entity.masterPracticeHeld = normalPracticeHeld(snap.masterPracticeHeld);   // AUDIT RPT1026 F1: a save from before it held none
   entity.lefayTribute = normalTribute(snap.lefayTribute);   // LEFAY1: a save from before it laid none
   entity.stewartTribute = normalTribute(snap.stewartTribute);   // STEWART-MONUMENT: a save from before it laid none
-  entity.masteredSkills = Array.isArray(snap.masteredSkills) ? snap.masteredSkills.filter(Number.isInteger) : [];   // SOFTCAP4
-  entity.masteryPrompted = Array.isArray(snap.masteryPrompted) ? snap.masteryPrompted.filter(Number.isInteger) : [];   // SOFTCAP4
+  entity.masteredSkills = Array.isArray(snap.masteredSkills) ? snap.masteredSkills.filter(isValidSkillId) : [];   // SOFTCAP4
+  entity.masteryPrompted = Array.isArray(snap.masteryPrompted) ? snap.masteryPrompted.filter(isValidSkillId) : [];   // SOFTCAP4
   entity.arcanePath = isPathId(snap.arcanePath) ? snap.arcanePath : null;   // SCHOOLS1: an id no table holds reads as none
   entity.pathPrompted = snap.pathPrompted === true;   // SCHOOLS1
   entity.martialPath = isMartialPathId(snap.martialPath) ? snap.martialPath : null;   // MARTIAL1: an id no table holds reads as none

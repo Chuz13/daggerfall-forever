@@ -125,6 +125,17 @@ export function careerGroupOf(entity, id) {
   return null;
 }
 
+// CSF: zero-import leaf helpers for reading/writing dual-key (number | "ns:slug") skill values & uses.
+let _masterySkillGate = () => true;
+export function setMasterySkillGate(fn) {
+  _masterySkillGate = typeof fn === 'function' ? fn : () => true;
+}
+
+function rawSkillVal(entity, id) {
+  if (typeof id === 'string') return entity?.customSkills?.[id]?.value ?? 0;
+  return Array.isArray(entity?.skills) ? (entity.skills[id] ?? 0) : 0;
+}
+
 export const masteredSkills = (entity) => (Array.isArray(entity?.masteredSkills) ? entity.masteredSkills : []);
 export const isMasteredSkill = (entity, id) => masteredSkills(entity).includes(id);
 
@@ -153,10 +164,11 @@ export const skillCanPassCap = (entity, id) => masterSkillsActive(entity) && isM
 /** Why this skill cannot be mastered now, or null when it can. */
 export function masteryRefusal(entity, id) {
   if (!masterSkillsActive(entity)) return 'Master Skills is off.';
+  if (typeof id === 'string' && !_masterySkillGate(id)) return 'This skill is currently inactive.';
   const g = careerGroupOf(entity, id);
   if (!g) return 'Only primary, major and minor skills can be mastered.';
   if (isMasteredSkill(entity, id)) return 'Already mastered.';
-  if (!((entity.skills?.[id] ?? 0) >= 100)) return 'A skill can be mastered once it reaches 100.';
+  if (!(rawSkillVal(entity, id) >= 100)) return 'A skill can be mastered once it reaches 100.';
   if (masterySlots(entity, g).left <= 0) return `All ${MASTERY_SLOTS[g]} ${g} masteries are chosen.`;
   return null;
 }
@@ -169,7 +181,12 @@ export function masteryRefusal(entity, id) {
  *  switched on) turned 20,000 plain uses into a point every rest. The counter of a skill that may now pass 100 held
  *  only plain uses, so it goes (the weighted fraction, skillUseFrac, is the tough-foe rule's own and stays). */
 function dropPlainPractice(entity, id) {
-  if ((entity?.skills?.[id] ?? 0) >= 100 && Array.isArray(entity.skillUses) && id < entity.skillUses.length)
+  if (rawSkillVal(entity, id) < 100) return;
+  if (typeof id === 'string') {
+    if (entity?.customSkills?.[id]) entity.customSkills[id].uses = 0;
+    return;
+  }
+  if (Array.isArray(entity?.skillUses) && id < entity.skillUses.length)
     entity.skillUses[id] = 0;
 }
 
@@ -183,19 +200,28 @@ function dropPlainPractice(entity, id) {
 export function normalPracticeHeld(held) {
   if (!held || typeof held !== 'object') return null;
   const out = {};
-  for (const [k, n] of Object.entries(held)) if (/^\d+$/.test(k) && Number.isFinite(n) && n > 0) out[k] = n;
+  for (const [k, n] of Object.entries(held)) if ((/^\d+$/.test(k) || k.includes(':')) && Number.isFinite(n) && n > 0) out[k] = n;
   return Object.keys(out).length ? out : null;
 }
 function holdMasterPractice(entity) {
   const held = {};
-  for (const id of masteredSkills(entity)) if ((entity.skills?.[id] ?? 0) >= 100) held[id] = entity.skillUses?.[id];
+  for (const id of masteredSkills(entity)) {
+    if (rawSkillVal(entity, id) < 100) continue;
+    held[id] = typeof id === 'string' ? entity.customSkills?.[id]?.uses : entity.skillUses?.[id];
+  }
   entity.masterPracticeHeld = normalPracticeHeld(held);
 }
 function returnMasterPractice(entity) {
   const held = normalPracticeHeld(entity.masterPracticeHeld);
   entity.masterPracticeHeld = null;
-  if (!held || !Array.isArray(entity.skillUses)) return;
-  for (const [k, n] of Object.entries(held)) if (Number(k) < entity.skillUses.length) entity.skillUses[Number(k)] = n;
+  if (!held) return;
+  for (const [k, n] of Object.entries(held)) {
+    if (k.includes(':')) {
+      if (entity?.customSkills?.[k]) entity.customSkills[k].uses = n;
+    } else if (Array.isArray(entity?.skillUses) && Number(k) < entity.skillUses.length) {
+      entity.skillUses[Number(k)] = n;
+    }
+  }
 }
 
 /** Master it - PERMANENT. Returns { ok, text }. */
@@ -204,7 +230,7 @@ export function masterSkill(entity, id, names = null) {
   if (why) return { ok: false, text: why };
   entity.masteredSkills = [...masteredSkills(entity), id];
   dropPlainPractice(entity, id); // RPT1026-PROGRESS: what it practised unmastered was counted whole
-  const n = names?.[id] ?? 'The skill';
+  const n = (typeof names === 'function' ? names(id) : names?.[id]) ?? 'The skill';
   return { ok: true, text: `${n} mastered: it can now pass 100.` };
 }
 
@@ -226,7 +252,7 @@ export function nextMasteryChoice(entity) {
 export function masteryChoiceRows(entity, id, names = {}) {
   const g = careerGroupOf(entity, id);
   const { max, left } = masterySlots(entity, g);
-  const name = names[id] ?? 'this skill';
+  const name = (typeof names === 'function' ? names(id) : names?.[id]) ?? 'this skill';
   const after = left - 1;
   return [
     `Master ${name}?`,
@@ -286,7 +312,7 @@ export function setMasterSkills(entity, on) {
 }
 
 const masteredPrimary = (entity) =>
-  Array.isArray(entity?.skills) && (entity.career?.primarySkills ?? []).some((id) => (entity.skills[id] ?? 0) >= 100);
+  Array.isArray(entity?.skills) && (entity.career?.primarySkills ?? []).some((id) => rawSkillVal(entity, id) >= 100);
 
 /** Which one-time box is owed now: 'info' (online, never shown), 'offer' (offline, never asked, off, free to
  *  switch), or null. Both wait for a mastered primary skill - the moment Daggerfall would stop you. */

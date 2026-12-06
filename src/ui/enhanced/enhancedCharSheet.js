@@ -82,6 +82,10 @@ import {
   realSkillValue,
   skillValueText,
   skillModOf,
+  skillName,
+  allActiveSkillIds,
+  permanentSkillValue,
+  isSkillActive,
 } from '../../systems/skills.js';
 import { mentorPartyNote } from '../../systems/mentorText.js'; // SOFTCAP1, MENTOR2: mentoring's words, through the text core
 import {
@@ -149,7 +153,7 @@ export function sheetModel(entity) {
   const e = entity ?? {};
   const career = [e.career?.primarySkills ?? [], e.career?.majorSkills ?? [], e.career?.minorSkills ?? []];
   const inCareer = new Set(career.flat());
-  const misc = SKILL_NAMES.map((_, id) => id).filter((id) => !inCareer.has(id));
+  const misc = allActiveSkillIds().filter((id) => !inCareer.has(id));
   const strength = liveStat(e, 'strength');
   return {
     name: e.name ?? '',
@@ -219,11 +223,11 @@ export function sheetModel(entity) {
       })),
       candidates: masteryCandidates(e).map((id) => ({
         id,
-        name: SKILL_NAMES[id],
-        rows: masteryChoiceRows(e, id, SKILL_NAMES),
+        name: skillName(id),
+        rows: masteryChoiceRows(e, id, skillName),
       })),
       isMastered: (id) => isMasteredSkill(e, id),
-      master: (id) => masterSkill(e, id, SKILL_NAMES),
+      master: (id) => masterSkill(e, id, skillName),
       // SCHOOLS1/MARTIAL1's specialisations moved to the Growth tab's guide (GROWTH2, ui/growth/specGuide.js specGuideModel);
       // AUDIT GROWTH LANE5-6 (AUDIT SCHOOLS L4 8's law again): the families this character can still reach (none held, the
       // slots left hold a pair) and those it holds - the page's line is drawn from them, never for a class with neither
@@ -245,25 +249,28 @@ export function sheetModel(entity) {
           label: MASTERY_GROUP_NAMES[g],
           ...slots,
           skills: (ids ?? []).map((id) => {
-            const value = Array.isArray(e.skills) ? (e.skills[id] ?? 0) : 0;
+            const value = permanentSkillValue(e, id);
+            const inactive = typeof id === 'string' && !isSkillActive(id);
             const mastered = isMasteredSkill(e, id);
             const candidate = !mastered && masteryCandidates(e).includes(id);
             const why =
-              mastered || candidate
-                ? null
-                : !masterSkillsActive(e)
-                  ? 'Off'
-                  : value < 100
-                    ? `${100 - value} to 100`
-                    : 'No slot left';
+              inactive
+                ? 'Inactive'
+                : mastered || candidate
+                  ? null
+                  : !masterSkillsActive(e)
+                    ? 'Off'
+                    : value < 100
+                      ? `${100 - value} to 100`
+                      : 'No slot left';
             return {
               id,
-              name: SKILL_NAMES[id],
+              name: skillName(id),
               value,
               mastered,
               candidate,
               why,
-              rows: candidate ? masteryChoiceRows(e, id, SKILL_NAMES) : null,
+              rows: candidate ? masteryChoiceRows(e, id, skillName) : null,
             };
           }),
         };

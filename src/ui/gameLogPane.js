@@ -11,7 +11,7 @@ import {
 } from '../systems/gameLog.js';
 import { t, getLocalizedEnemyName } from '../systems/textManager.js';
 import { getPref, setPref } from '../systems/uiPrefs.js';
-import { SKILL_NAMES } from '../systems/skills.js';
+import { SKILL_NAMES, skillName } from '../systems/skills.js';
 import { DISEASE_NAMES } from '../systems/diseases.js';
 import { enemyDisplayName } from '../characters/enemy/enemyBasics.js';
 import { shownItemName, itemNameParts } from '../systems/item/itemInfo.js';
@@ -184,6 +184,7 @@ function spellLabel(s) {
 }
 
 function skillLabel(skillId) {
+  if (typeof skillId === 'string') return skillName(skillId);
   return SKILL_NAMES[skillId] || t('log.skill.unknown', 'Skill');
 }
 

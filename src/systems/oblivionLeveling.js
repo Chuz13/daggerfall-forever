@@ -189,7 +189,8 @@ export function skillImpact(tier, s) {
  * without reaching into the entity.
  */
 export function addSkillProgress(entity, skillId, s) {
-  if (!(MAX_SKILL_VALUE > (entity.skills?.[skillId] ?? 0))) return 0;
+  const cur = typeof skillId === 'string' ? (entity.customSkills?.[skillId]?.value ?? 0) : (entity.skills?.[skillId] ?? 0);
+  if (!(MAX_SKILL_VALUE > cur)) return 0;
   const value = skillImpact(skillTier(entity, skillId), s);
   if (value <= 0) return 0;
   const progress = entity.levelProgress ?? 0;

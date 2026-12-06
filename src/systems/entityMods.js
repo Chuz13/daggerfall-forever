@@ -61,6 +61,7 @@ import {
   enchantWeightAllowanceMult,
 } from './enchantments.js';
 import { addEquipChangeListener } from './equip.js';
+import { registerSkillRaisedListener } from './skills.js';
 import { openBlowCeiling, closeBlowCeiling } from './powerCeiling.js'; // POWER-CEILING: the blow's powers multiplied, held under one product
 import { NUMBER_BODY_PARTS } from './armorMaterials.js'; // one home for the seven (audit24's one-home ratchet)
 export { NUMBER_BODY_PARTS };
@@ -186,6 +187,7 @@ export function computeEntityMods(entity) {
 }
 export const entityModsOf = (entity) => entity?._mods ?? EMPTY_MODS;
 addEquipChangeListener(computeEntityMods); // every equipItem/unequipItem, and the save's rebuildEquipState
+registerSkillRaisedListener('entityMods', (entity) => computeEntityMods(entity)); // CSF: passive skill-based folds recompute on skill raise
 
 // ── the accessors: ONE read per channel, DFU's channel included ─────
 /** AUDIT SET P-M1: the port's armour POINTS on a struck part alone - an armour affix's, a set's - protection, positive. */

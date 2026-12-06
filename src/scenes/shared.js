@@ -46,7 +46,7 @@ import { weatherSunlightScale, FOG_SETTINGS } from '../world/weather.js';   // D
 import { airLight, airColor, litFog, nightFogOn } from '../systems/weather/nightFog.js';   // NIGHT-FOG: the fog lit by the land's own light
 import { seasonValue, SEASONS, dateFromClassicMinutes } from '../systems/gameDate.js';   // DS1: the winter arm of that scale
 import { hasActiveEffect, isEntityWaterWalking, isBlending, isInvisible, isAShade } from '../systems/effects.js';
-import { skillValue, displaySkillValue, tallySkill, tallyMovementSkill, SKILLS, SKILL_NAMES } from '../systems/skills.js';   // MOVE-REAL: the climb's check is a motion tally
+import { skillValue, displaySkillValue, tallySkill, tallyMovementSkill, SKILLS, skillName } from '../systems/skills.js';   // MOVE-REAL: the climb's check is a motion tally
 import { expandRowValues } from '../systems/quest/questMacros.js';   // MACRO-3: the mastery box's %pcn and %ski
 // LV2: the level-up notification's seams. The CLASSIC lane's line and
 // box are still this file's - the seam takes them and uses them - so
@@ -1681,9 +1681,9 @@ export function raisePlayerSkills(entity, { say = () => {}, onLevelUp = null, ro
     (entity.masteryPrompted ??= []).push(pick);
     const intro = due === 'info' ? [...MASTER_SKILLS_INTRO_ROWS] : [];
     if (due === 'info') entity.masterSkillsInfoSeen = true;
-    ask([...intro, ...masteryChoiceRows(entity, pick, SKILL_NAMES)],
-      () => { const r = masterSkill(entity, pick, SKILL_NAMES); say(r.text); if (r.ok) audio.playOneShot(SOUND.ArenaFanfareLevelUp, 1); },
-      () => say(`You can still master ${SKILL_NAMES[pick]} later in your skill screen.`));
+    ask([...intro, ...masteryChoiceRows(entity, pick, skillName)],
+      () => { const r = masterSkill(entity, pick, skillName); say(r.text); if (r.ok) audio.playOneShot(SOUND.ArenaFanfareLevelUp, 1); },
+      () => say(`You can still master ${skillName(pick)} later in your skill screen.`));
   } else if (due === 'info') {
     entity.masterSkillsInfoSeen = true;
     ask([...MASTER_SKILLS_INFO_ROWS], null, null, { okOnly: true });

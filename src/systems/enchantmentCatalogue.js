@@ -48,7 +48,7 @@
 // "powers" and "side effects" two lists rather than one list with a
 // filter.
 
-import { SKILL_COUNT, SKILL_NAMES } from './skills.js';
+import { SKILL_COUNT, SKILL_NAMES, getEnchantableCustomSkills, isSkillActive, getSkillDef, skillName } from './skills.js';
 import { MOBILE_TYPES } from '../characters/mobile/mobileTypes.js';
 import { ENEMY_NAMES } from '../characters/enemy/enemyBasics.js';
 import { localizedStrings } from './textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language
@@ -245,6 +245,9 @@ export function enchantmentCost(type, param) {
     return hit ? hit[1] : null;
   }
   if (row.domain !== undefined) {
+    if (type === 'EnhancesSkill' && typeof p === 'string') {
+      return isSkillActive(p) && getSkillDef(p)?.enchantable ? row.cost : null;
+    }
     return Number.isInteger(p) && p >= 0 && p < row.domain ? row.cost : null;
   }
   return p === PARAM_NONE ? row.cost : null;
@@ -258,7 +261,14 @@ export function enchantmentParamValues(type) {
   if (!row) return [];
   if (row.costs) return row.costs.map((_, i) => i);
   if (row.spells) return row.spells.map(([id]) => id);
-  if (row.domain !== undefined) return Array.from({ length: row.domain }, (_, i) => i);
+  if (row.domain !== undefined) {
+    const base = Array.from({ length: row.domain }, (_, i) => i);
+    if (type === 'EnhancesSkill') {
+      const extra = getEnchantableCustomSkills();
+      if (extra.length) return [...base, ...extra.map((d) => d.id)];
+    }
+    return base;
+  }
   return [PARAM_NONE];
 }
 
@@ -333,7 +343,10 @@ const LABEL_KEYS = Object.freeze({
 export const enchantmentParams = (type) => {
   const row = ENCHANTMENT_COSTS[type];
   if (!row) return [];
-  if (type === 'EnhancesSkill') return SKILL_NAMES;
+  if (type === 'EnhancesSkill') {
+    const extra = getEnchantableCustomSkills();
+    return extra.length ? [...SKILL_NAMES, ...extra.map((d) => d.name)] : SKILL_NAMES;
+  }
   if (type === 'SoulBound') return SOUL_NAMES.map((name, id) => getLocalizedEnemyName(id, name));
   if (row.labels) return LABEL_KEYS[type]?.map((key) => ENCHANTMENT_TEXT[key]) ?? row.labels;
   if (row.spells) return row.spells.map(([id, , name]) => getLocalizedSpellName(id, name));
@@ -357,6 +370,9 @@ export function enchantmentParamName(type, param) {
   }
   if (param === -50 && type === 'CastWhenUsed') {
     return getLocalizedSpellName(50, 'Paralyze');
+  }
+  if (type === 'EnhancesSkill' && typeof param === 'string') {
+    return skillName(param);
   }
   const at = enchantmentParamValues(type).indexOf(param);
   return at >= 0 ? (enchantmentParams(type)[at] ?? '') : '';

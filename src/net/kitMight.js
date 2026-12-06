@@ -207,7 +207,7 @@ export function kitMightParts(save, lawful, { firm = {} } = {}) {
   const blessings = Array.isArray(save?.legacyBlessings) ? save.legacyBlessings : [];
   let mastery = 0;
   for (const s of WEAPON_SKILLS) {
-    const blessed = Math.min(BLESSING_SKILL_MAX, sumOf(blessings.filter((b) => (b?.skill | 0) === s).map((b) => Math.max(0, Math.min(BLESSING_POINTS, b.value | 0)))));
+    const blessed = Math.min(BLESSING_SKILL_MAX, sumOf(blessings.filter((b) => (typeof s === 'string' ? b?.skill === s : (b?.skill | 0) === s)).map((b) => Math.max(0, Math.min(BLESSING_POINTS, b.value | 0)))));
     const points = wornBest(worn, (it) => skillPoints(it, s)) + blessed + (sets.skills[s] ?? 0) + firmSkill(firm, s, sk);
     const climb = climbOf(sk, mastered, s) * (/** @type {any} */ (CLIMB_PER_POINT)[s] ?? 0) * 100;
     mastery = Math.max(mastery, climb + Math.min(WEAPON_GEAR_PCT_MOST, points * WEAPON_GEAR_PER_POINT));

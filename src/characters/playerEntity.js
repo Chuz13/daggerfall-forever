@@ -56,6 +56,8 @@ export const playerEntity = {
   // nothing, and raiseSkills had nothing to read. Found by the U24
   // live probe.
   skillUses: new Array(SKILL_COUNT).fill(0),
+  // Custom Skills Framework (CSF): dual-key storage for custom skills keyed by "namespace:slug".
+  customSkills: {},
   // A4, the same seam once more: DFU's PlayerEntity is constructed
   // with `new uint[2]` here too (PlayerEntity.cs:76) and both
   // accessors INDEX into it - Get reads a word, Set ORs into one - so

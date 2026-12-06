@@ -28,7 +28,7 @@ import {
   cureDiseaseOffer, payForCure, cureForFree,
   expandGuildMacros, NOT_ENOUGH_GOLD_ID, TRAINING_TOO_SKILLED_ID,
 } from '../systems/guild/guildServiceActions.js';
-import { SKILL_NAMES, permanentSkillValue } from '../systems/skills.js';
+import { skillName as getSkillDisplayName, permanentSkillValue } from '../systems/skills.js';
 import { trainingMax } from '../systems/guild/guildServices.js';   // RR2: the cap the refined price scales against
 import { rrTrainingCost, rrIntensiveCost, rrIntensiveOffered, RR_WEEK_BUTTON, RR_INTENSIVE_DAYS, RR_INTENSIVE_SKILL_POINTS, RR_TRAINING_LINES } from '../systems/roleplayRealism/rrRealism.js';   // RR2: GuildServiceTrainingRR's laws
 import { goldAmount, totalGoldAmount, deductGold } from '../systems/court.js';   // AUDIT-RR F24: GetGoldAmount (PlayerEntity.cs:1313-1316) counts letters of credit
@@ -315,7 +315,7 @@ export function buildTrainingFlow(entity, guild, membership, deps) {
         return [{ rows: macroRows(rows, NOT_ENOUGH_GOLD_ID, ctx) }];
       }
       return [{
-        picker: skills.map((s) => SKILL_NAMES[s] ?? String(s)),
+        picker: skills.map((s) => getSkillDisplayName(s) || String(s)),
         onPick: (i) => {
           const skill = skills[i];
           if (tooSkilledToTrain(entity, guild, skill)) {
@@ -351,7 +351,7 @@ export function buildRefinedTrainingFlow(entity, guild, membership, deps) {
   }
   const skills = trainableSkills(guild);
   return new ServiceFlowWindow([{
-    picker: skills.map((s) => SKILL_NAMES[s] ?? String(s)),
+    picker: skills.map((s) => getSkillDisplayName(s) || String(s)),
     onPick: (i) => {
       const skill = skills[i];
       if (tooSkilledToTrain(entity, guild, skill)) {
@@ -361,7 +361,7 @@ export function buildRefinedTrainingFlow(entity, guild, membership, deps) {
       const max = trainingMax();
       const trainingCost = rrTrainingCost(offer.price, skillValue, max, variablePrice);
       const intensiveCost = rrIntensiveCost(trainingCost, level);
-      const skillName = SKILL_NAMES[skill] ?? String(skill);
+      const skillName = getSkillDisplayName(skill) || String(skill);
       const ctx = { ...baseCtx, amount: trainingCost };
       const pay = (cost, train) => {
         if (totalGoldAmount(entity) < cost) return [{ rows: macroRows(rows, NOT_ENOUGH_GOLD_ID, ctx) }];   // `playerEntity.GetGoldAmount() < cost` (:142, :155)

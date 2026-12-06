@@ -1,4 +1,12 @@
-import { SKILLS, SKILL_COUNT, SKILLS_RECENTLY_RAISED_WORDS, levelUpSkillSum } from './skills.js';
+import {
+  SKILLS,
+  SKILL_COUNT,
+  SKILLS_RECENTLY_RAISED_WORDS,
+  levelUpSkillSum,
+  getChargenCustomSkillIds,
+  getCustomSkillIds,
+  getSkillDef,
+} from './skills.js';
 import { spellPointsFor } from '../combat/formulas.js'; // U10
 import { mintCharacterId } from './characterId.js'; // CHARID1
 import { CLASSIC_GAME_START_TIME } from './gameDate.js'; // AUDIT 23: the skill-check anchor
@@ -104,17 +112,25 @@ export function rollSkills(career, rolls = Math.random) {
   const range = (lo, hi) => lo + Math.floor(rolls() * (hi + 1 - lo));
   const skills = new Array(SKILL_COUNT);
   for (let i = 0; i < SKILL_COUNT; i++) skills[i] = range(SKILL_DEFAULT_MIN, SKILL_DEFAULT_MAX);
-  for (const id of career.primarySkills) skills[id] = PRIMARY_SKILL_MIN + range(0, SKILL_BONUS_ROLL_MAX);
-  for (const id of career.majorSkills) skills[id] = MAJOR_SKILL_MIN + range(0, SKILL_BONUS_ROLL_MAX);
-  for (const id of career.minorSkills) skills[id] = MINOR_SKILL_MIN + range(0, SKILL_BONUS_ROLL_MAX);
-  return {
-    skills,
-    groupPools: {
-      primary: BONUS_POOL_PER_SKILL_GROUP,
-      major: BONUS_POOL_PER_SKILL_GROUP,
-      minor: BONUS_POOL_PER_SKILL_GROUP,
-    },
+  for (const id of career.primarySkills) if (typeof id === 'number') skills[id] = PRIMARY_SKILL_MIN + range(0, SKILL_BONUS_ROLL_MAX);
+  for (const id of career.majorSkills) if (typeof id === 'number') skills[id] = MAJOR_SKILL_MIN + range(0, SKILL_BONUS_ROLL_MAX);
+  for (const id of career.minorSkills) if (typeof id === 'number') skills[id] = MINOR_SKILL_MIN + range(0, SKILL_BONUS_ROLL_MAX);
+  const customIds = new Set(getChargenCustomSkillIds());
+  for (const id of [...career.primarySkills, ...career.majorSkills, ...career.minorSkills]) {
+    if (typeof id === 'string') customIds.add(id);
+  }
+  const groupPools = {
+    primary: BONUS_POOL_PER_SKILL_GROUP,
+    major: BONUS_POOL_PER_SKILL_GROUP,
+    minor: BONUS_POOL_PER_SKILL_GROUP,
   };
+  if (customIds.size === 0) return { skills, groupPools };
+  const customSkills = {};
+  for (const cid of customIds) customSkills[cid] = range(SKILL_DEFAULT_MIN, SKILL_DEFAULT_MAX);
+  for (const id of career.primarySkills) if (typeof id === 'string') customSkills[id] = PRIMARY_SKILL_MIN + range(0, SKILL_BONUS_ROLL_MAX);
+  for (const id of career.majorSkills) if (typeof id === 'string') customSkills[id] = MAJOR_SKILL_MIN + range(0, SKILL_BONUS_ROLL_MAX);
+  for (const id of career.minorSkills) if (typeof id === 'string') customSkills[id] = MINOR_SKILL_MIN + range(0, SKILL_BONUS_ROLL_MAX);
+  return { skills, customSkills, groupPools };
 }
 
 // ---- Starting spells (S6), verbatim ----
@@ -251,14 +267,26 @@ export function spendPoolLowest(values, keysOrIds, pool) {
  * (mutates in place so every consumer sees it). Idempotent via
  * entity.chargenDone.
  */
+function spendSkillPoolLowest(skills, customSkills, ids, pool) {
+  const val = (k) => (typeof k === 'string' ? (customSkills?.[k] ?? 0) : skills[k]);
+  let p = pool;
+  while (p > 0) {
+    let low = ids[0];
+    for (const k of ids) if (val(k) < val(low)) low = k;
+    if (typeof low === 'string') customSkills[low] = (customSkills[low] ?? 0) + 1;
+    else skills[low] += 1;
+    p--;
+  }
+}
+
 export function createCharacter(playerEntity, career, careerIndex, { rolls = Math.random, name = career.name } = {}) {
   const { stats, bonusPool } = rollStats(career, rolls);
   spendPoolLowest(stats, STAT_KEYS, bonusPool); // headless policy; U2b's hand-distribution shipped and owns the live path
-  const { skills, groupPools } = rollSkills(career, rolls);
-  spendPoolLowest(skills, career.primarySkills, groupPools.primary);
-  spendPoolLowest(skills, career.majorSkills, groupPools.major);
-  spendPoolLowest(skills, career.minorSkills, groupPools.minor);
-  return applyCharacter(playerEntity, career, careerIndex, { name, stats, skills, rolls });
+  const { skills, customSkills = null, groupPools } = rollSkills(career, rolls);
+  spendSkillPoolLowest(skills, customSkills, career.primarySkills, groupPools.primary);
+  spendSkillPoolLowest(skills, customSkills, career.majorSkills, groupPools.major);
+  spendSkillPoolLowest(skills, customSkills, career.minorSkills, groupPools.minor);
+  return applyCharacter(playerEntity, career, careerIndex, { name, stats, skills, customSkills, rolls });
 }
 
 /** Apply FINISHED chargen values (the U2b flow's hand-distributed
@@ -268,7 +296,7 @@ export function applyCharacter(
   playerEntity,
   career,
   careerIndex,
-  { name = career.name, gender, race, raceId, faceIndex, stats, skills, rolls = Math.random } = {},
+  { name = career.name, gender, race, raceId, faceIndex, stats, skills, customSkills = null, rolls = Math.random } = {},
 ) {
   const maxHealth = rollMaxHealthLevel1(career);
   const maxMagicka = spellPoints(
@@ -311,6 +339,20 @@ export function applyCharacter(
     chargenDone: true,
     characterId: mintCharacterId(), // CHARID1: born with an id - a namesake can never write over this character's slot
   });
+  const nextCustom = {};
+  for (const cid of getCustomSkillIds({ activeOnly: true })) {
+    nextCustom[cid] = {
+      value: customSkills?.[cid] ?? getSkillDef(cid)?.startingValue ?? 5,
+      uses: 0,
+      recentlyRaised: false,
+    };
+  }
+  if (customSkills && typeof customSkills === 'object') {
+    for (const [cid, val] of Object.entries(customSkills)) {
+      if (!nextCustom[cid]) nextCustom[cid] = { value: Number(val) || 0, uses: 0, recentlyRaised: false };
+    }
+  }
+  playerEntity.customSkills = nextCustom;
   // S3b: the level-up sums anchor at creation (SetCurrentLevelUpSkillSum
   // over the starting skills = the starting sum, verbatim).
   playerEntity.startingLevelUpSkillSum = levelUpSkillSum(playerEntity); // AUDIT 68 S24-levelup-sum-duplicate: the one home, not an inline copy

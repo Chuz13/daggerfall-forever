@@ -34,7 +34,7 @@
 // as reward * (10 + rank) / 10. Ported with Math.trunc and the same
 // >> 8, which is JS int32 arithmetic and matches for any value that
 // fits - the same range C# int holds.
-import { SKILLS } from '../skills.js';
+import { SKILLS, getTrainersFor } from '../skills.js';
 import { isMember } from './guilds.js';
 import { localizedText, localizedTable } from '../textManager.js'; // L10N3d: the deity lines and Stendarr's mercy
 import { NPC_SERVICE } from './guildNpcServices.js';
@@ -255,9 +255,12 @@ export const DEITY_DESCRIPTIONS = localizedTable({
  *  trains NOTHING - KnightlyOrder.cs:81 returns null outright, and
  *  that is a law rather than a gap. */
 export function trainingSkills(guild) {
-  if (guild.divine) return TEMPLE_TRAINING_SKILLS[guild.divine];
-  if (guild.order) return null;
-  return TRAINING_SKILLS[guild.name] ?? null; // FGH2H-R: FightersGuildRR's override retired
+  if (!guild || guild.order) return null;
+  const base = guild.divine ? TEMPLE_TRAINING_SKILLS[guild.divine] : TRAINING_SKILLS[guild.name] ?? null; // FGH2H-R: FightersGuildRR's override retired
+  if (!base) return null;
+  const key = guild.divine ?? guild.name;
+  const extra = key ? getTrainersFor(key) : [];
+  return extra.length ? [...base, ...extra.map((d) => d.id)] : base;
 }
 
 /** GetTrainingMax (:335-338): defaultTrainingMax, and no guild

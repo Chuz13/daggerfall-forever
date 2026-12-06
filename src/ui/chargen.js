@@ -35,7 +35,7 @@ import { buildBackstory, repBoxRows, bonusPointsRows } from './chargenArt.js';  
 import { RACE_TEMPLATES, FACES_PER_RACE } from '../systems/races.js';   // S3c/U9
 import { audio } from '../systems/audio.js';
 import { SOUND } from '../systems/soundClips.js';
-import { SKILL_NAMES } from '../systems/skills.js';
+import { skillName } from '../systems/skills.js';
 import { drawText, measureText } from './text.js';
 import { nativeMetrics } from './native/nativePanel.js';
 import { chargenArtLoaded, drawChargenNative, loadFaceSet, chargenHit, raceDescriptionLines, classDescriptionLines, textRecordLines, DOUBLE_CLICK_DELAY_MS, CLASS_LIST_ROWS, ADV_PICKER_ITEM_COUNT, PLAYER_REFLEXES, REFLEX_COUNT, QUESTION_ROW_H, QSCROLL_H, QSCROLL_TEXT_OFFSET, QSCROLL_FRAMES, PICK_SCROLL_RECT, startConstellationAnim, tickConstellationAnim, stopConstellationAnim } from './chargenArt.js';   // U10 / U17 / U18 / U20a
@@ -421,9 +421,11 @@ export class ChargenFlow {
     // siblings run in SetupControls (:245/:253/:261) and NOWHERE else -
     // Reroll leaves all three group selections where they were.
     const first = !this.rolledSkills;
-    const { skills, groupPools } = rollSkills(this.career, this.rolls);
+    const { skills, customSkills = null, groupPools } = rollSkills(this.career, this.rolls);
     this.rolledSkills = [...skills];
     this.skills = [...skills];
+    this.rolledCustomSkills = customSkills ? { ...customSkills } : {};
+    this.customSkills = customSkills ? { ...customSkills } : {};
     this.pools = { ...groupPools };
     if (first) { this.skillCursor = 0; this.skillSel = { primary: 0, major: 0, minor: 0 }; }
   }
@@ -1467,10 +1469,14 @@ export class ChargenFlow {
       ? { group, id: this._skillInGroup(group) }
       : this._skillAt(this.skillCursor);
     if (!at?.id && at?.id !== 0) return;
+    const isCustom = typeof at.id === 'string';
+    const curVal = isCustom ? (this.customSkills?.[at.id] ?? 0) : this.skills[at.id];
+    const minVal = isCustom ? (this.rolledCustomSkills?.[at.id] ?? 0) : this.rolledSkills[at.id];
     const r = delta > 0
-      ? skillUp(this.skills[at.id], this.pools[at.group])
-      : skillDown(this.skills[at.id], this.rolledSkills[at.id], this.pools[at.group]);
-    this.skills[at.id] = r.working;
+      ? skillUp(curVal, this.pools[at.group])
+      : skillDown(curVal, minVal, this.pools[at.group]);
+    if (isCustom) (this.customSkills ??= {})[at.id] = r.working;
+    else this.skills[at.id] = r.working;
     this.pools[at.group] = r.pool;
   }
 
@@ -2258,7 +2264,8 @@ export class ChargenFlow {
 
   get done() { return this.state === 'done'; }
   result() {
-    return { name: this.name, gender: this.gender, race: this.race.key, raceId: this.race.id, faceIndex: this.faceIndex, careerIndex: this.classIndex, career: this.career, stats: this.stats, skills: this.skills, biographyEffects: this.biographyEffects, reflexes: this.reflexes, backStory: this.backStory,
+    const customSkills = this.customSkills && Object.keys(this.customSkills).length ? { ...this.customSkills } : undefined;
+    return { name: this.name, gender: this.gender, race: this.race.key, raceId: this.race.id, faceIndex: this.faceIndex, careerIndex: this.classIndex, career: this.career, stats: this.stats, skills: this.skills, ...(customSkills ? { customSkills } : {}), biographyEffects: this.biographyEffects, reflexes: this.reflexes, backStory: this.backStory,
       // U20a: the custom document halves - isCustom drives the
       // starting kit + the Spellsword spell rule, customReps the
       // sGroupReputations seed (PlayerEntity.AssignCharacter :844-848)
@@ -2319,7 +2326,7 @@ export class ChargenFlow {
       else if (c.sub === 'skillPick') {
         c.pickItems.slice(c.pickScroll, c.pickScroll + 12).forEach((id, i) => {
           const at = c.pickScroll + i;
-          line((at === c.pickCursor ? '> ' : '  ') + SKILL_NAMES[id], i, at === c.pickCursor ? hot : white);
+          line((at === c.pickCursor ? '> ' : '  ') + skillName(id), i, at === c.pickCursor ? hot : white);
         });
       } else if (c.sub === 'help') {
         HELP_TOPICS.forEach(([label], i) => line((i === c.pickCursor ? '> ' : '  ') + label, i, i === c.pickCursor ? hot : white));
@@ -2362,7 +2369,8 @@ export class ChargenFlow {
       let row = 0, idx = 0;
       for (const [group, ids] of this.skillRows()) {
         for (const id of ids) {
-          line(`${idx === this.skillCursor ? '> ' : '  '}${SKILL_NAMES[id]}  ${this.skills[id]}`, row, idx === this.skillCursor ? hot : white);
+          const val = typeof id === 'string' ? (this.customSkills?.[id] ?? 0) : this.skills[id];
+          line(`${idx === this.skillCursor ? '> ' : '  '}${skillName(id)}  ${val}`, row, idx === this.skillCursor ? hot : white);
           row++; idx++;
         }
         row++;

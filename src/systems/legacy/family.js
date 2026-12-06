@@ -13,7 +13,8 @@
 import { CLASS_CAREERS } from '../chargen.js';
 import { RACES, FACES_PER_RACE } from '../races.js';
 import { STAT_KEYS_ORDER } from '../statMods.js';
-import { SKILL_COUNT } from '../skills.js';
+import { SKILL_COUNT, sanitizeCustomSkills } from '../skills.js';
+import { isValidCustomSkillId } from '../skills/skillRegistry.js';
 import { firstName, surname as bankSurname, getNameBank, GENDERS } from '../../characters/nameHelper.js';
 import { getSeed, setSeed } from '../../formats/dfRandom.js';
 import { startAgeOf } from './age.js';
@@ -203,7 +204,8 @@ export const mintFamilyId = (now = Date.now(), rng = Math.random) =>
 
 /** The career's three skill groups, read off a career object (DFCareer's primary/major/minor, the port's arrays). */
 export function groupsOf(career) {
-  const ids = (a) => (Array.isArray(a) ? a.filter((n) => Number.isInteger(n) && n >= 0 && n < SKILL_COUNT) : []);
+  const isSkillKey = (n) => (Number.isInteger(n) && n >= 0 && n < SKILL_COUNT) || isValidCustomSkillId(n);
+  const ids = (a) => (Array.isArray(a) ? a.filter(isSkillKey) : []);
   return { primary: ids(career?.primarySkills), major: ids(career?.majorSkills), minor: ids(career?.minorSkills) };
 }
 
@@ -268,6 +270,9 @@ export function writePlayer(person, entity) {
   person.level = Math.max(1, Math.floor(Number(entity?.level) || 1));
   person.stats = permanentStats(entity);
   person.skills = permanentSkills(entity);
+  if (entity?.customSkills && typeof entity.customSkills === 'object' && Object.keys(entity.customSkills).length > 0) {
+    person.customSkills = sanitizeCustomSkills(entity.customSkills);
+  }
   if (entity?.characterId) person.characterId = String(entity.characterId);
   if (entity?.levelingSystem) person.leveling = String(entity.levelingSystem);
   return person;
@@ -431,9 +436,10 @@ export function bloodOf(...parents) {
  *  0..HEARTH_MAX. Keyed by skill id. */
 export function hearthOf(parent) {
   const out = {};
-  if (!parent?.skills) return out;
+  if (!parent?.skills && !parent?.customSkills) return out;
   for (const id of [...(parent.groups?.primary ?? []), ...(parent.groups?.major ?? [])]) {
-    const v = clamp(Math.floor((Number(parent.skills[id]) || 0) / 20), 0, HEARTH_MAX);
+    const raw = typeof id === 'string' ? parent.customSkills?.[id]?.value : parent.skills?.[id];
+    const v = clamp(Math.floor((Number(raw) || 0) / 20), 0, HEARTH_MAX);
     if (v > 0) out[id] = v;
   }
   return out;
@@ -549,17 +555,23 @@ function addFounderSibling(family, of, { rng, at, settings }) {
  * career): DFU's own chargen roll (`rollStats` + its pool spent lowest-first; `rollSkills` + its three pools) handed
  * in as `roll`, then the blood on each stat and the hearth on each skill. Stats are held to DFU's 100.
  * @param {{ blood:Record<string,number>, hearth:Record<string,number> }} person
- * @param {{ stats:Record<string,number>, skills:number[] }} rolled
+ * @param {{ stats:Record<string,number>, skills:number[], customSkills?:Record<string,number> }} rolled
  */
 export function bornValues(person, rolled) {
   const stats = {};
   for (const k of STAT_KEYS_ORDER) stats[k] = clamp((rolled.stats[k] | 0) + (person.blood?.[k] | 0), 1, 100);
   const skills = rolled.skills.slice();
+  /** @type {Record<string, number>} */
+  const customSkills = {};
   for (const [id, v] of Object.entries(person.hearth ?? {})) {
+    if (isValidCustomSkillId(id)) {
+      customSkills[id] = clamp(((rolled.customSkills?.[id] ?? 0) | 0) + (v | 0), 0, 100);
+      continue;
+    }
     const i = Number(id);
     if (i >= 0 && i < SKILL_COUNT) skills[i] = clamp((skills[i] | 0) + (v | 0), 0, 100);
   }
-  return { stats, skills };
+  return Object.keys(customSkills).length > 0 ? { stats, skills, customSkills } : { stats, skills };
 }
 
 // ---- deaths and the mantle ----------------------------------------------------------------------------------------
@@ -630,10 +642,14 @@ export function readFamily(rec) {
     p.children = Array.isArray(raw.children) ? raw.children.filter(Number.isInteger) : [];
     // AUDIT LEGACY A7: every nested list held to its shape - a damaged group threw "not iterable" inside the
     // Succession's choose (hearthOf), a damaged remains row inside every tick
-    const ids = (a) => (Array.isArray(a) ? a.filter((n) => Number.isInteger(n) && n >= 0 && n < SKILL_COUNT) : []);
+    const isSkillKey = (n) => (Number.isInteger(n) && n >= 0 && n < SKILL_COUNT) || isValidCustomSkillId(n);
+    const ids = (a) => (Array.isArray(a) ? a.filter(isSkillKey) : []);
     p.groups = { primary: ids(raw.groups?.primary), major: ids(raw.groups?.major), minor: ids(raw.groups?.minor) };
     p.stats = raw.stats && typeof raw.stats === 'object' ? raw.stats : null;
     p.skills = Array.isArray(raw.skills) ? raw.skills.map((v) => Number(v) || 0) : null;
+    if (raw.customSkills && typeof raw.customSkills === 'object') {
+      p.customSkills = sanitizeCustomSkills(raw.customSkills);
+    }
     p.blood = raw.blood && typeof raw.blood === 'object' ? raw.blood : {};
     p.hearth = raw.hearth && typeof raw.hearth === 'object' ? raw.hearth : {};
     p.estate = Math.max(0, Math.floor(Number(raw.estate) || 0));

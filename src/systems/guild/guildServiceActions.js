@@ -17,7 +17,7 @@
 // compares classic minutes, and trainSkill RETURNS the minutes the
 // host must advance rather than reaching for a clock it does not own.
 import { SKILLS, skillValue, permanentSkillValue } from '../skills.js';
-import { SKILL_ADVANCEMENT_MULTIPLIER } from '../advancement.js';
+import { SKILL_ADVANCEMENT_MULTIPLIER, skillAdvancementMultiplier } from '../advancement.js';
 import { FATIGUE_LOSS, liveStat } from '../statMods.js';
 // AUDIT 39 F100: all three windows gate on GetGoldAmount (PlayerEntity.cs
 // :1313-1316 = goldPieces + letters of credit), never on the purse alone -
@@ -176,7 +176,7 @@ export function tooSkilledToTrain(entity, guild, skill) {
  *  and is why this is 10..20 rather than 10..19. */
 export function trainSkill(entity, skill, nowClassicMinutes, rolls = Math.random) {
   entity.timeOfLastSkillTraining = nowClassicMinutes;
-  const mult = SKILL_ADVANCEMENT_MULTIPLIER[skill] ?? 0;
+  const mult = typeof skill === 'string' ? skillAdvancementMultiplier(skill) : (SKILL_ADVANCEMENT_MULTIPLIER[skill] ?? 0);
   const tally = (10 + Math.floor(rolls() * 11)) * mult;
   return {
     skill,

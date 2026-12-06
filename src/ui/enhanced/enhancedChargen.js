@@ -47,7 +47,7 @@ import { FACES_PER_RACE } from '../../systems/races.js';
 import { bitmapCanvas } from '../bitmapCanvas.js';
 import { STAT_KEYS_ORDER } from '../../systems/chargen.js';
 import { overlayAction, isTextEntryTarget } from '../input.js';   // CG2: one definition of 'a DOM field's key is the field's'
-import { SKILL_NAMES } from '../../systems/skills.js';
+import { skillName } from '../../systems/skills.js';
 import { reviseClassDescription } from '../../systems/stockClasses.js';   // CLASS-USE: the description names the revised skills
 import { QUESTION_COUNT } from '../../systems/classQuestions.js';        // AUDIT 39: the quiz's own count, not a tenth copy of ten
 import { HELP_TOPICS, REP_GROUPS, REP_MAX, DIFFICULTY_MIN, DIFFICULTY_MAX, advancementMultiplier, daggerFraction, customClassDoc } from '../../systems/customClass.js';              // AUDIT 39: the builder's help picker; CC-REP: the reputation ledger's groups and reach; UXB1-H/I: the class document, the dagger
@@ -530,7 +530,7 @@ function classProfile(career) {
   }
   box.append(attrs);
   const skills = (label, ids) => {
-    const names = (ids ?? []).map((id) => SKILL_NAMES[id]).filter(Boolean);
+    const names = (ids ?? []).map((id) => skillName(id)).filter(Boolean);
     if (!names.length) return null;
     const p = el('p', 'cprof-skills');
     p.append(el('span', 'cprof-label', label), document.createTextNode(names.join(', ')));
@@ -658,7 +658,7 @@ function customPickerPane(c) {
     ? c.pickList.map((k) => labelFor(k) || k)
     : c.sub === 'help'
       ? HELP_TOPICS.map(([name]) => name)
-      : (c.pickItems ?? []).map((id) => SKILL_NAMES[id] ?? `Skill ${id}`);
+      : (c.pickItems ?? []).map((id) => skillName(id) || `Skill ${id}`);
   const pane = el('div', 'stagebody solo');
   const wrap = el('div', 'skillpane');
   wrap.append(el('h2', null, c.pickList
@@ -838,7 +838,7 @@ function customClassStage() {
       const id = c.skills[slot];
       const row = el('div', 'row');
       const main = el('button', 'row-main');
-      main.append(el('div', 'row-name', id == null ? 'Choose a skill' : (SKILL_NAMES[id] ?? `Skill ${id}`)));
+      main.append(el('div', 'row-name', id == null ? 'Choose a skill' : (skillName(id) || `Skill ${id}`)));
       if (id != null) main.title = skillTooltip(id, 0, { group: label.toLowerCase() });
       main.onclick = () => { flow.applyHit({ customSkill: slot }); paint(); };
       row.append(main);
@@ -1370,11 +1370,12 @@ function skillsStage() {
       const at = cursor++;
       const row = el('div', `row${at === flow.skillCursor ? ' on' : ''}`);
       const main = el('button', 'row-main');
-      main.append(el('div', 'row-name', SKILL_NAMES[id] ?? `Skill ${id}`));
-      main.title = skillTooltip(id, flow.skills?.[id] ?? 0, { group, career: flow.career });
+      const val = typeof id === 'string' ? (flow.customSkills?.[id] ?? 0) : (flow.skills?.[id] ?? 0);
+      main.append(el('div', 'row-name', skillName(id) || `Skill ${id}`));
+      main.title = skillTooltip(id, val, { group, career: flow.career });
       main.onclick = () => { flow.applyHit({ setSkillCursor: at }); paint(); };
       row.append(main);
-      row.append(stepper(flow.skills?.[id] ?? 0, (dir) => {
+      row.append(stepper(val, (dir) => {
         flow.applyHit({ setSkillCursor: at });
         flow.applyHit({ skillStep: dir, group });
         paint();
@@ -1556,12 +1557,13 @@ function summaryStage() {
     col.append(sectionHead(group[0].toUpperCase() + group.slice(1), flow.pools?.[group] ?? 0));
     for (const id of ids) {
       const at = cursor++;
-      const r = reviewRow(SKILL_NAMES[id] ?? `Skill ${id}`, flow.skills?.[id] ?? 0, (dir) => {
+      const val = typeof id === 'string' ? (flow.customSkills?.[id] ?? 0) : (flow.skills?.[id] ?? 0);
+      const r = reviewRow(skillName(id) || `Skill ${id}`, val, (dir) => {
         flow.applyHit({ setSkillCursor: at });
         flow.applyHit({ skillStep: dir, group });
         paint();
       });
-      r.title = skillTooltip(id, flow.skills?.[id] ?? 0, { group, career: flow.career });
+      r.title = skillTooltip(id, val, { group, career: flow.career });
       col.append(r);
     }
   });

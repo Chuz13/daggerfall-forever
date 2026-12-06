@@ -16,10 +16,60 @@ import {
   movementTallyWeight,
   SKILL_SOFT_CAP,
   SKILL_HARD_CAP,
+  CHALLENGE_TTL_MS,
+  UNCHALLENGED_MAGIC_WEIGHT,
+  SPAM_HALF_LIFE_MS,
+  SPAM_FREE_BURST,
+  challengeQuality,
+  SKILL_CATEGORY,
 } from './skillSoftcap.js'; // MOVE-REAL: the movement skills' own weight
 import { mentoredSkill, MENTOR_PUPIL_TALLY } from './mentorMode.js';
-import { masterCappedSkill, skillCanPassCap } from './masterSkills.js'; // SOFTCAP3: Master Skills - past 100 only when on (and online)
+import { masterCappedSkill, skillCanPassCap, setMasterySkillGate } from './masterSkills.js'; // SOFTCAP3: Master Skills - past 100 only when on (and online)
+import {
+  registerSkill,
+  unregisterSkill,
+  unregisterModSkills,
+  getSkillDef,
+  isSkillRegistered,
+  isSkillActive,
+  getAllCustomSkills,
+  getCustomSkillIds,
+  getChargenCustomSkillIds,
+  getTrainersFor,
+  getGuildRankSkillsFor,
+  getEnchantableCustomSkills,
+  getLootPoolCustomSkillIds,
+  normalizeCustomSkillEntry,
+  sanitizeCustomSkills,
+  sanitizeCustomSkillNumberMap,
+  registerSkillRaisedListener,
+  unregisterSkillRaisedListener,
+  notifySkillRaised,
+} from './skills/skillRegistry.js';
 export { SKILL_SOFT_CAP, SKILL_HARD_CAP, effectiveSkill } from './skillSoftcap.js';
+export {
+  registerSkill,
+  unregisterSkill,
+  unregisterModSkills,
+  getSkillDef,
+  isSkillRegistered,
+  isSkillActive,
+  getAllCustomSkills,
+  getCustomSkillIds,
+  getChargenCustomSkillIds,
+  getTrainersFor,
+  getGuildRankSkillsFor,
+  getEnchantableCustomSkills,
+  getLootPoolCustomSkillIds,
+  normalizeCustomSkillEntry,
+  sanitizeCustomSkills,
+  sanitizeCustomSkillNumberMap,
+  registerSkillRaisedListener,
+  unregisterSkillRaisedListener,
+  notifySkillRaised,
+} from './skills/skillRegistry.js';
+
+setMasterySkillGate(isSkillActive);
 
 export const SKILLS = Object.freeze({
   Medical: 0,
@@ -186,11 +236,22 @@ export const WEAPON_SKILL = Object.freeze({
  *  the training cap (DaggerfallGuildServiceTraining.cs:101) read this
  *  one, so a worn Fortify/EnhancesSkill item cannot buy a promotion
  *  or move the 50-cap. */
+export function ensureCustomSkillEntry(entity, skillId) {
+  if (!entity || typeof skillId !== 'string' || !isSkillRegistered(skillId)) return null;
+  const map = (entity.customSkills ??= {});
+  if (!map[skillId] || typeof map[skillId] !== 'object') {
+    const def = getSkillDef(skillId);
+    map[skillId] = { value: def?.startingValue ?? 5, uses: 0, recentlyRaised: false };
+  }
+  return map[skillId];
+}
+
 export function permanentSkillValue(entity, skillId) {
   const o = entity.skillOverrides;
   if (o && o[skillId] != null) return o[skillId];
   const s = entity.skills;
   if (typeof s === 'number') return s;
+  if (typeof skillId === 'string') return entity.customSkills?.[skillId]?.value ?? 0;
   return s?.[skillId] ?? 0;
 }
 
@@ -275,7 +336,66 @@ export function skillValueText(entity, skillId) {
  *  what keeps the source's (uses * reflexesMod) >> 16 inside int32:
  *  20000 * 0x14000 fits; an unclamped tally would overflow the shift
  *  in C# and JS alike (caught by S3b's own test). */
+function customSkillCategory(skillId) {
+  const def = getSkillDef(skillId);
+  if (!def) return SKILL_CATEGORY.other;
+  if (def.isMagic || def.category === 'magic') return SKILL_CATEGORY.magic;
+  if (def.category === 'combat' || def.isArmor || def.category === 'armor') return SKILL_CATEGORY.combat;
+  if (def.category === 'stealth') return SKILL_CATEGORY.stealth;
+  return SKILL_CATEGORY.other;
+}
+
+function customOvercapTallyWeight(entity, skillId, amount, skill, now = Date.now()) {
+  if (!(amount > 0) || skill >= SKILL_HARD_CAP) return 0;
+  const cat = customSkillCategory(skillId);
+  const c = entity?._skillChallenge;
+  const ch = c && now - c.at <= CHALLENGE_TTL_MS ? c : null;
+  let q;
+  if (cat === SKILL_CATEGORY.combat) q = ch ? challengeQuality(ch.tier, skill) : 0;
+  else if (cat === SKILL_CATEGORY.magic) q = Math.max(UNCHALLENGED_MAGIC_WEIGHT, ch ? challengeQuality(ch.tier, skill) : 0);
+  else q = 1;
+  if (q <= 0) return 0;
+  const all = (entity._skillSpam ??= {});
+  const s = all[skillId] ?? { v: 0, at: now };
+  const dt = Math.max(0, now - s.at);
+  s.v = s.v * Math.pow(0.5, dt / SPAM_HALF_LIFE_MS) + amount * q;
+  s.at = now;
+  all[skillId] = s;
+  const free = SPAM_FREE_BURST[cat] ?? 6;
+  const spam = s.v <= free ? 1 : free / s.v;
+  return amount * q * spam;
+}
+
+function pupilUsesCustom(entity, skillId, amount) {
+  const frac = (entity._pupilFracCustom ??= {});
+  const total = (frac[skillId] ?? 0) + amount * MENTOR_PUPIL_TALLY;
+  const whole = Math.floor(total + 1e-9);
+  frac[skillId] = total - whole;
+  return whole;
+}
+
 export function tallySkill(entity, skillId, amount = 1, movement = false) {
+  if (typeof skillId === 'string') {
+    if (!isSkillActive(skillId)) return;
+    const entry = ensureCustomSkillEntry(entity, skillId);
+    if (!entry) return;
+    const real = entry.value ?? 0;
+    if (real >= SKILL_SOFT_CAP && skillCanPassCap(entity, skillId)) {
+      if (real >= SKILL_HARD_CAP) return;
+      const w = customOvercapTallyWeight(entity, skillId, amount, mentoredSkill(entity, real));
+      if (!(w > 0)) return;
+      const frac = (entity.customSkillUseFrac ??= {});
+      const total = (frac[skillId] ?? 0) + w;
+      const whole = Math.floor(total);
+      frac[skillId] = total - whole;
+      if (!whole) return;
+      entry.uses += whole;
+      return;
+    }
+    entry.uses += entity._pupil ? pupilUsesCustom(entity, skillId, amount) : amount;
+    if (entry.uses > 20000) entry.uses = 20000;
+    return;
+  }
   if (!entity.skillUses) return;
   // SOFTCAP1: a skill at 100+ counts only REAL use (skillSoftcap.js
   // overcapTallyWeight - a foe tough for the skill, no spam). The weight
@@ -357,6 +477,7 @@ function raisedWords(entity) {
 
 /** PlayerEntity.GetSkillRecentlyIncreased (:218-221). */
 export function getSkillRecentlyIncreased(entity, skillId) {
+  if (typeof skillId === 'string') return Boolean(entity?.customSkills?.[skillId]?.recentlyRaised);
   const w = raisedWords(entity);
   return (w[Math.floor(skillId / 32)] & (1 << (skillId % 32))) !== 0;
 }
@@ -366,6 +487,11 @@ export function getSkillRecentlyIncreased(entity, skillId) {
  *  an unmasked store would leave the word as a negative int32 and any
  *  save writing it as unsigned would disagree with this one. */
 export function setSkillRecentlyIncreased(entity, skillId) {
+  if (typeof skillId === 'string') {
+    const entry = ensureCustomSkillEntry(entity, skillId);
+    if (entry) entry.recentlyRaised = true;
+    return;
+  }
   const w = raisedWords(entity);
   const i = Math.floor(skillId / 32);
   w[i] = (w[i] | (1 << (skillId % 32))) >>> 0;
@@ -375,6 +501,11 @@ export function setSkillRecentlyIncreased(entity, skillId) {
  *  over both words. */
 export function resetSkillsRecentlyRaised(entity) {
   raisedWords(entity).fill(0);
+  if (entity?.customSkills && typeof entity.customSkills === 'object') {
+    for (const entry of Object.values(entity.customSkills)) {
+      if (entry && typeof entry === 'object') entry.recentlyRaised = false;
+    }
+  }
 }
 
 /** PlayerEntity.SetCurrentLevelUpSkillSum's sum: sum(primary) +
@@ -388,7 +519,11 @@ export function levelUpSkillSum(entity) {
   // 100, a quarter a point past it - so the long grind above 100 still
   // moves the level, slowly, instead of turning every eight-times-dearer
   // point into a full point of level progress.
-  const v = (id) => effectiveSkill(masterCappedSkill(entity, entity.skills[id], id)); // SOFTCAP3: capped at 100 while Master Skills is off
+  // CSF: custom career skills whose mod is uninstalled/inactive stay out of the sum cleanly (read via permanentSkillValue; never NaN).
+  const v = (id) => {
+    const raw = typeof id === 'string' ? (isSkillActive(id) ? permanentSkillValue(entity, id) : 0) : entity.skills[id];
+    return effectiveSkill(masterCappedSkill(entity, raw, id)); // SOFTCAP3: capped at 100 while Master Skills is off
+  };
   let sum = 0;
   for (const id of c.primarySkills) sum += v(id);
   let lowestMajor = Infinity;
@@ -461,4 +596,42 @@ export function jumpSpeedMultiplier(entity) {
     if (entity._enchantMods?.improvedAthleticism) m += IMPROVED_ATHLETICISM_MULTIPLIER;
   }
   return m;
+}
+
+// ---- CSF: dual-key skill lookup & classification helpers ----
+
+export function skillName(id) {
+  if (typeof id === 'number') return SKILL_NAMES[id] ?? '';
+  if (typeof id === 'string') return getSkillDef(id)?.name ?? id;
+  return '';
+}
+
+export function allActiveSkillIds() {
+  const vanilla = [];
+  for (let i = 0; i < SKILL_COUNT; i++) vanilla.push(i);
+  return [...vanilla, ...getCustomSkillIds({ activeOnly: true })];
+}
+
+export function isMagicSkill(id) {
+  if (typeof id === 'number') return MAGIC_SKILLS.includes(id);
+  if (typeof id === 'string') return Boolean(isSkillActive(id) && getSkillDef(id)?.isMagic);
+  return false;
+}
+
+export function isLanguageSkill(id) {
+  if (typeof id === 'number') return id >= SKILLS.Orcish && id <= SKILLS.Impish;
+  if (typeof id === 'string') return Boolean(isSkillActive(id) && getSkillDef(id)?.isLanguage);
+  return false;
+}
+
+export function isArmorSkill(id) {
+  if (typeof id === 'string') return Boolean(isSkillActive(id) && getSkillDef(id)?.isArmor);
+  return false;
+}
+
+export function orphanedCareerSkills(entity) {
+  const c = entity?.career;
+  if (!c) return [];
+  const all = [...(c.primarySkills ?? []), ...(c.majorSkills ?? []), ...(c.minorSkills ?? [])];
+  return all.filter((id) => typeof id === 'string' && !isSkillActive(id));
 }

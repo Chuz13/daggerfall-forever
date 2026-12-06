@@ -13,7 +13,18 @@ import { setMidScreenText } from '../../ui/midScreenText.js';
 import { t } from '../textManager.js';
 import { hurtPlayer, surfacePlayer } from '../../characters/playerEntity.js';
 import { FATIGUE_MULTIPLIER, maxFatigue, liveStat } from '../statMods.js';
-import { skillValue } from '../skills.js';
+import {
+  skillValue,
+  permanentSkillValue,
+  tallySkill,
+  registerSkill,
+  unregisterSkill,
+  unregisterModSkills,
+  getSkillDef,
+  isSkillActive,
+  getAllCustomSkills,
+  registerSkillRaisedListener,
+} from '../skills.js';
 import { SOUND } from '../soundClips.js';
 import { audio } from '../audio.js';
 import { computeEntityMods, registerEntityFold, registerWeaponBlowMod, EMPTY_MODS } from '../entityMods.js';
@@ -255,6 +266,9 @@ export function ensureModEngineBridges() {
   registerTakeListener('__modBridge', (item) => {
     emitModEvent('itemTaken', { item });
   });
+  registerSkillRaisedListener('__modBridge', (entity, skillId, newValue) => {
+    emitModEvent('skillRaised', { entity, skillId, newValue });
+  });
 }
 
 export function getModStatusChips() {
@@ -282,6 +296,7 @@ export function getModStatusChipsVersion() {
  */
 export function cleanupModResources(modId) {
   modSettingListeners().delete(modId);
+  unregisterModSkills(modId);
   const cleanups = _modCleanups.get(modId);
   if (cleanups) {
     for (const fn of cleanups) {
@@ -788,6 +803,58 @@ export function createModApi(modId) {
           unlocked: unlocked.includes(p.id),
         }));
       },
+    },
+
+    skills: {
+      /**
+       * Register a custom skill owned by this mod.
+       * @param {Parameters<typeof registerSkill>[0]} def
+       */
+      register: (def) => {
+        const reg = registerSkill({ ...def, modId });
+        addModCleanup(modId, () => unregisterSkill(reg.id));
+        return reg;
+      },
+
+      /**
+       * Unregister a custom skill owned by this mod.
+       * @param {string} id
+       */
+      unregister: (id) => {
+        const def = getSkillDef(id);
+        if (!def || def.modId !== modId) return false;
+        return unregisterSkill(id);
+      },
+
+      /**
+       * Live skill value on the active player entity.
+       * @param {number | string} id
+       */
+      getValue: (id) => (_playerRef ? skillValue(_playerRef, id) : 0),
+
+      /**
+       * Permanent skill value on the active player entity.
+       * @param {number | string} id
+       */
+      getPermanentValue: (id) => (_playerRef ? permanentSkillValue(_playerRef, id) : 0),
+
+      /**
+       * Tally practice uses toward a skill on the active player entity.
+       * @param {number | string} id
+       * @param {number} [amount]
+       */
+      tally: (id, amount = 1) => {
+        if (_playerRef) tallySkill(_playerRef, id, amount);
+      },
+
+      /** @param {string} id */
+      getDef: (id) => getSkillDef(id),
+
+      /** @param {unknown} id */
+      isActive: (id) => isSkillActive(id),
+
+      /** @param {{ activeOnly?: boolean }} [opts] */
+      getAll: (opts) => getAllCustomSkills(opts),
     },
 
     items: {

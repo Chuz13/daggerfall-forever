@@ -23,7 +23,15 @@
 
 import { OGHMA_BONUS_POOL } from './artifactEffects.js'; // V3: the sheet's oghmaBonusPool (:44)
 import { recordSkillAdvance, recordLevelUp } from './gameLog.js';
-import { SKILLS, setSkillRecentlyIncreased, levelUpSkillSum } from './skills.js';
+import {
+  SKILLS,
+  setSkillRecentlyIncreased,
+  levelUpSkillSum,
+  getSkillDef,
+  getCustomSkillIds,
+  isSkillActive,
+  notifySkillRaised,
+} from './skills.js';
 // SOFTCAP1: skills past 100 - the cost ladder and the milestones (a leaf)
 import { SKILL_SOFT_CAP, SKILL_HARD_CAP, softcapCostMultiplier, milestoneAt } from './skillSoftcap.js';
 import { masterSkillsActive, skillCanPassCap, masteryRefusal } from './masterSkills.js'; // SOFTCAP3: the climb past 100 and the lifted 95 lock are Master Skills'
@@ -121,10 +129,28 @@ export const levelUpSkillSumAnchor = (currentSum, level) => currentSum + 28 - le
 /** sum(primary) + sum(major) - lowest major + highest minor - one home in skills.js, re-exported for this file's importers. */
 export { levelUpSkillSum };
 
+export function skillAdvancementMultiplier(id) {
+  if (typeof id === 'string') return getSkillDef(id)?.advancementMultiplier ?? 1;
+  return SKILL_ADVANCEMENT_MULTIPLIER[id] ?? 1;
+}
+
+function rawSkillVal(entity, id) {
+  if (typeof id === 'string') return entity?.customSkills?.[id]?.value ?? 0;
+  return entity?.skills?.[id] ?? 0;
+}
+
+function passOrderIndex(id) {
+  return typeof id === 'number' ? id : (getSkillDef(id)?.passOrderIndex ?? Infinity);
+}
+
 export function alreadyMasteredASkill(entity) {
   // SOFTCAP1: `>=` - a primary climbed past 100 is still mastered (DFU's
   // `== 100` was the same test when 100 was the ceiling)
-  return entity.career.primarySkills.some((id) => entity.skills[id] >= SKILL_SOFT_CAP);
+  return (entity.career?.primarySkills ?? []).some((id) =>
+    typeof id === 'string'
+      ? isSkillActive(id) && (entity.customSkills?.[id]?.value ?? 0) >= SKILL_SOFT_CAP
+      : (entity.skills?.[id] ?? 0) >= SKILL_SOFT_CAP,
+  );
 }
 
 /** SOFTCAP1: the uses a raise FROM `skillValue` needs - DFU's number,
@@ -230,6 +256,7 @@ export function raiseSkills(
       setSkillRecentlyIncreased(entity, i);
       raised.push(i);
       if (entity.isPlayer !== false) recordSkillAdvance(i, entity.skills[i]);
+      notifySkillRaised(entity, i, entity.skills[i]);
       onRaise?.(i);
       const ms = milestoneAt(entity.skills[i]);
       if (ms) onMilestone?.(i, ms);
@@ -258,6 +285,7 @@ export function raiseSkills(
       setSkillRecentlyIncreased(entity, i);
       raised.push(i);
       if (entity.isPlayer !== false) recordSkillAdvance(i, entity.skills[i]);
+      notifySkillRaised(entity, i, entity.skills[i]);
       // PopupMessage("skillImprove") (:1388) - in the loop, ahead of
       // the mastery box for that same skill and ahead of the sheet.
       onRaise?.(i);
@@ -267,6 +295,48 @@ export function raiseSkills(
       // hook (scenes/shared.js raisePlayerSkills) - the LAW is which
       // skill, and when.
       if (entity.skills[i] === 100 && entity.career.primarySkills.includes(i)) onMastery?.(i);
+    }
+  }
+  // CSF: advance active custom skills using the exact same formulas & 95-lock rules.
+  for (const cid of getCustomSkillIds({ activeOnly: true })) {
+    const entry = entity.customSkills?.[cid];
+    if (!entry) continue;
+    const mult = skillAdvancementMultiplier(cid);
+    const needed = skillUsesForAdvancement(entry.value, mult, entity.career.advancementMultiplier, priceLevel);
+    const reflexesMod = 0x10000 - ((entity.reflexes - 2) << 13);
+    const calcUses = (entry.uses * reflexesMod) >> 16;
+    const master = masterSkillsActive(entity);
+    if (entry.value >= SKILL_SOFT_CAP && skillCanPassCap(entity, cid)) {
+      if (entry.value >= SKILL_HARD_CAP) continue;
+      const uses = Math.floor((entry.uses * reflexesMod) / 0x10000);
+      const cost = needed * softcapCostMultiplier(entry.value);
+      const progMap = (entity.customSkillProgress ??= {});
+      progMap[cid] = (progMap[cid] ?? 0) + uses / cost;
+      entry.uses = 0;
+      if (!(progMap[cid] >= 1)) continue;
+      const nextCost = softcapUsesForAdvancement(entry.value + 1, mult, entity.career.advancementMultiplier, priceLevel);
+      progMap[cid] = ((progMap[cid] - 1) * cost) / nextCost;
+      entry.value += 1;
+      setSkillRecentlyIncreased(entity, cid);
+      raised.push(cid);
+      if (entity.isPlayer !== false) recordSkillAdvance(cid, entry.value);
+      notifySkillRaised(entity, cid, entry.value);
+      onRaise?.(cid);
+      const ms = milestoneAt(entry.value);
+      if (ms) onMilestone?.(cid, ms);
+      continue;
+    }
+    if (calcUses < needed) continue;
+    entry.uses = 0;
+    if (entry.value < 100 && (entry.value < 95 || master || !alreadyMasteredASkill(entity))) {
+      if (virtue) addSkillProgress(entity, cid, virtueSettings);
+      entry.value += 1;
+      setSkillRecentlyIncreased(entity, cid);
+      raised.push(cid);
+      if (entity.isPlayer !== false) recordSkillAdvance(cid, entry.value);
+      notifySkillRaised(entity, cid, entry.value);
+      onRaise?.(cid);
+      if (entry.value === 100 && entity.career?.primarySkills?.includes(cid)) onMastery?.(cid);
     }
   }
   // SWAP-CYCLE (2026-10-20): the stored sum is the sum the level stands on, and a raise never lowers it. DFU's never could
@@ -314,20 +384,21 @@ export function raiseSkills(
  */
 export function skillAdvanceProgress(entity, i, { now = null } = {}) {
   const wait = skillCheckWait(entity, now);
-  const value = entity.skills?.[i] ?? 0;
+  const isCustom = typeof i === 'string';
+  const value = rawSkillVal(entity, i);
   const needed = skillUsesForAdvancement(
     value,
-    SKILL_ADVANCEMENT_MULTIPLIER[i],
+    skillAdvancementMultiplier(i),
     entity.career?.advancementMultiplier ?? 1,
     raisePriceLevel(entity),
   );
   const reflexesMod = 0x10000 - (((entity.reflexes ?? 2) - 2) << 13);
-  const tally = entity.skillUses?.[i] ?? 0;
+  const tally = isCustom ? (entity.customSkills?.[i]?.uses ?? 0) : (entity.skillUses?.[i] ?? 0);
   if (value >= SKILL_SOFT_CAP && skillCanPassCap(entity, i)) {
     if (value >= SKILL_HARD_CAP) return { have: 0, need: 0, ready: false, held: 'cap', wait };
     const cost = needed * softcapCostMultiplier(value);
     const uses = Math.floor((tally * reflexesMod) / 0x10000),
-      banked = entity.skillProgress?.[i] ?? 0;
+      banked = isCustom ? (entity.customSkillProgress?.[i] ?? 0) : (entity.skillProgress?.[i] ?? 0);
     return { have: Math.floor(banked * cost) + uses, need: cost, ready: banked + uses / cost >= 1, held: null, wait }; // the pass's own test
   }
   const have = (tally * reflexesMod) >> 16;
@@ -349,10 +420,12 @@ export function skillCheckWait(entity, now = null) {
 }
 /** The pass's raise of skill `i` below 100: its uses reach the requirement (the uses as Reflexes scales them). */
 const meetsBelowCap = (entity, i) =>
-  ((entity.skillUses?.[i] ?? 0) * (0x10000 - (((entity.reflexes ?? 2) - 2) << 13))) >> 16 >=
+  (((typeof i === 'string' ? (entity.customSkills?.[i]?.uses ?? 0) : (entity.skillUses?.[i] ?? 0)) *
+    (0x10000 - (((entity.reflexes ?? 2) - 2) << 13))) >>
+    16) >=
   skillUsesForAdvancement(
-    entity.skills?.[i] ?? 0,
-    SKILL_ADVANCEMENT_MULTIPLIER[i],
+    rawSkillVal(entity, i),
+    skillAdvancementMultiplier(i),
     entity.career?.advancementMultiplier ?? 1,
     raisePriceLevel(entity),
   );
@@ -360,8 +433,10 @@ const meetsBelowCap = (entity, i) =>
  *  already, or a primary before it in the pass at 99 that the pass raises to 100 (its own lock not standing). */
 function lockedBy(entity, i) {
   if (alreadyMasteredASkill(entity)) return true;
+  const iOrder = passOrderIndex(i);
   for (const j of entity.career?.primarySkills ?? []) {
-    if (j >= i || entity.skills?.[j] !== 99 || skillCanPassCap(entity, j)) continue;
+    if (typeof j === 'string' && !isSkillActive(j)) continue;
+    if (passOrderIndex(j) >= iOrder || rawSkillVal(entity, j) !== 99 || skillCanPassCap(entity, j)) continue;
     if (meetsBelowCap(entity, j) && !lockedBy(entity, j)) return true;
   }
   return false;
@@ -372,6 +447,9 @@ export function countReadyToImprove(entity, { now = null } = {}) {
   if (!entity?.chargenDone || !Array.isArray(entity.skillUses) || skillCheckWait(entity, now) > 0) return 0;
   let n = 0;
   for (let i = 0; i < entity.skillUses.length; i++) if (skillAdvanceProgress(entity, i).ready) n++;
+  for (const cid of getCustomSkillIds({ activeOnly: true })) {
+    if (entity.customSkills?.[cid] && skillAdvanceProgress(entity, cid).ready) n++;
+  }
   return n;
 }
 /** SKILL-TICK: the skills the next pass would raise, in the pass's order. None before chargen is done. */
@@ -379,6 +457,9 @@ export const skillsReadyToImprove = (entity) => {
   if (!entity?.chargenDone || !Array.isArray(entity.skillUses)) return [];
   const out = [];
   for (let i = 0; i < entity.skillUses.length; i++) if (skillAdvanceProgress(entity, i).ready) out.push(i);
+  for (const cid of getCustomSkillIds({ activeOnly: true })) {
+    if (entity.customSkills?.[cid] && skillAdvanceProgress(entity, cid).ready) out.push(cid);
+  }
   return out;
 };
 
