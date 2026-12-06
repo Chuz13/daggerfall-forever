@@ -2315,7 +2315,7 @@ export async function bootExterior(canvas, renderer, params, status) {
   // a crime in a temple converted and disabled townsfolk out in the road
   // and minted the watch outside the wall.
   const _guardPool = () => ((modes?.mode ?? 'exterior') !== 'exterior' ? [] : _livePersons.map(({ person, pos }) => ({
-    pos, fwdYaw: person.facingYaw, guard: person.guard,
+    pos, fwdYaw: person.facingYaw, guard: person.guard, person,
     live: () => !!population?.pool.find((i) => i.person === person)?.active,   // WATCH-FIX: still on the street, as read (cityGuards.js turnNpc) - world.js's twin
     disable: () => {
       const it = population?.pool.find((i) => i.person === person);
@@ -6509,7 +6509,7 @@ export async function bootExterior(canvas, renderer, params, status) {
           cityGuards.resolveCivilianHit(weaponRig.playerWeapon, eye, fwd, player.pos, _guardPool(),
             { onMurder: (immediate = true) => _spawnGuards(immediate), onHitSound: guardHitSound, swing, checkWitness: checkCrimeWitness }).then((r) => {
             if (r?.carriedHit) tallySwingSkills(playerEntity, weaponRig.playerWeapon.weapon, weaponRig.playerWeapon.blowWeight);
-            if (r?.crime) surfacePlayer();
+            if (r?.crime || r?.struck) surfacePlayer();
             // ROAD-B: WeaponEnvDamage's static-door arm (:474-477),
             // world.js's twin - THE FOUR HOSTS RULE.
             // AUDIT 23 (C9) - WeaponManager.cs:423-424: the no-enemy

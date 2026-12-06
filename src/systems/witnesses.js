@@ -146,6 +146,7 @@ export function hasCrimeWitness({
   }
 
   const playerInvisible = !!playerEntity && isInvisible(playerEntity);
+  const victimPerson = victim?.person ?? victim;
   let civilianWitness = null;
 
   for (const g of guards ?? []) {
@@ -173,7 +174,9 @@ export function hasCrimeWitness({
   }
 
   for (const p of pool ?? []) {
-    if (!p || p === victim || p.person === victim || p.person?.trampled || !p.pos) continue;
+    if (!p || !p.pos) continue;
+    if (typeof p.live === 'function' && !p.live()) continue;
+    if (p === victim || (p.person && p.person === victimPerson) || p.person?.trampled) continue;
     const isGuard = !!p.guard;
     if (
       canObserverSeePlayer({

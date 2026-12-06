@@ -2271,9 +2271,10 @@ export function effectsAlreadyOnTarget(spell, target) {
 export function tickActiveEffects(entity, sinks, rolls = Math.random) {
   const list = entity.activeEffects;
   if (!list || !list.length) return;
+  const snap = list.slice();
   const refires = [];
   const kept = [];
-  for (const a of list) {
+  for (const a of snap) {
     if (!a || a.ended) continue;
     // E2: an ITEM-PINNED entry (a held bundle's) is "always ticked" -
     // DoMagicRound :1733 `RoundsRemaining > 0 || fromEquippedItem !=
@@ -2289,7 +2290,7 @@ export function tickActiveEffects(entity, sinks, rolls = Math.random) {
       // D9: an INSTANT effect of a held bundle has its whole body in
       // MagicRound, so its round IS a re-apply. Collected rather than
       // run here: applySpell pushes onto entity.activeEffects, and
-      // this loop is still stepping `list`.
+      // this loop is still stepping `snap`.
       if (a.refire) refires.push(a.refire);
       runEffectRound(a, entity, sinks, rolls);
       if (a.ended) continue;
@@ -2308,17 +2309,23 @@ export function tickActiveEffects(entity, sinks, rolls = Math.random) {
     kept.push(a);
   }
   if (entity.activeEffects === list) {
+    if (list.length > snap.length) {
+      for (let i = snap.length; i < list.length; i++) {
+        const a = list[i];
+        if (a && !a.ended) kept.push(a);
+      }
+    }
     entity.activeEffects = kept;
   } else {
     // Re-entrant modification during runEffectRound (e.g. clearSparCombatEffects
     // or pushActive): preserve only entries that survived in entity.activeEffects
-    // plus any newly pushed entries not in `list`.
+    // plus any newly pushed entries not in `snap`.
     const current = Array.isArray(entity.activeEffects) ? entity.activeEffects : [];
     const currentSet = new Set(current);
-    const listSet = new Set(list);
+    const snapSet = new Set(snap);
     const merged = kept.filter((a) => !a.ended && currentSet.has(a));
     for (const a of current) {
-      if (a && !a.ended && !listSet.has(a)) merged.push(a);
+      if (a && !a.ended && !snapSet.has(a)) merged.push(a);
     }
     entity.activeEffects = merged;
   }
