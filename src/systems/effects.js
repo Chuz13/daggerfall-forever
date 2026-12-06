@@ -987,7 +987,11 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
   //     its target hits the caster with BOTH and the target with the
   //     paralyze. Recorded in Ledger B.
   let reflectedCount = ctx.reflectedCount ?? 0;
+  const sparEpoch = target?._sparEndedEpoch ?? 0;
   for (const e of spell.effects) {
+    // If an earlier effect in this same spell ended a spar duel (beginSparEnd),
+    // do not stack follow-up DoTs, poisons, or paralysis onto the surrendered foe.
+    if ((target?._sparEndedEpoch ?? 0) !== sparEpoch) break;
     // U44: an entry with a string KEY is DFU's EffectEntry shape and
     // has no classic pair to carry, so it rides with type -1. Every
     // other -1 is the classic reader's empty-slot sentinel.
@@ -2243,7 +2247,11 @@ export function effectActiveIdentity(e) {
  *  implemented has no identity and so always counts as absent. */
 export function effectsAlreadyOnTarget(spell, target) {
   const list = target.activeEffects ?? [];
+  const sparEpoch = target?._sparEndedEpoch ?? 0;
   for (const e of spell.effects) {
+    // If an earlier effect in this same spell ended a spar duel (beginSparEnd),
+    // do not stack follow-up DoTs, poisons, or paralysis onto the surrendered foe.
+    if ((target?._sparEndedEpoch ?? 0) !== sparEpoch) break;
     if (e.type <= -1) continue;   // classic record padding (bundles drop these)
     const id = effectActiveIdentity(e);
     const found = !!id && list.some((a) => a.kind === id.kind && (id.stat == null || a.stat === id.stat));
@@ -2264,7 +2272,9 @@ export function tickActiveEffects(entity, sinks, rolls = Math.random) {
   const list = entity.activeEffects;
   if (!list || !list.length) return;
   const refires = [];
-  entity.activeEffects = list.filter((a) => {
+  const kept = [];
+  for (const a of list) {
+    if (!a || a.ended) continue;
     // E2: an ITEM-PINNED entry (a held bundle's) is "always ticked" -
     // DoMagicRound :1733 `RoundsRemaining > 0 || fromEquippedItem !=
     // null` runs it whatever its rounds say, and :1739 keeps the
@@ -2275,22 +2285,43 @@ export function tickActiveEffects(entity, sinks, rolls = Math.random) {
     // still count down (BaseEntityEffect.RemoveRound floors at 0) -
     // they just never end the entry.
     if (a.heldItem) {
-      if (a.heldItem.equipSlot == null || (a.heldItem.currentCondition ?? 1) <= 0) return false;
+      if (a.heldItem.equipSlot == null || (a.heldItem.currentCondition ?? 1) <= 0) continue;
       // D9: an INSTANT effect of a held bundle has its whole body in
       // MagicRound, so its round IS a re-apply. Collected rather than
       // run here: applySpell pushes onto entity.activeEffects, and
-      // this callback is inside the filter that is still building it.
+      // this loop is still stepping `list`.
       if (a.refire) refires.push(a.refire);
       runEffectRound(a, entity, sinks, rolls);
+      if (a.ended) continue;
       if (a.roundsRemaining > 0) a.roundsRemaining--;
-      return true;
+      kept.push(a);
+      continue;
     }
-    if (a.permanent) return !a.ended;
-    if (a.roundsRemaining <= 0) return false;   // End(): expired last pass
+    if (a.permanent) {
+      if (!a.ended) kept.push(a);
+      continue;
+    }
+    if (a.roundsRemaining <= 0) continue;   // End(): expired last pass
     runEffectRound(a, entity, sinks, rolls);
+    if (a.ended) continue;
     a.roundsRemaining--;
-    return true;
-  });
+    kept.push(a);
+  }
+  if (entity.activeEffects === list) {
+    entity.activeEffects = kept;
+  } else {
+    // Re-entrant modification during runEffectRound (e.g. clearSparCombatEffects
+    // or pushActive): preserve only entries that survived in entity.activeEffects
+    // plus any newly pushed entries not in `list`.
+    const current = Array.isArray(entity.activeEffects) ? entity.activeEffects : [];
+    const currentSet = new Set(current);
+    const listSet = new Set(list);
+    const merged = kept.filter((a) => !a.ended && currentSet.has(a));
+    for (const a of current) {
+      if (a && !a.ended && !listSet.has(a)) merged.push(a);
+    }
+    entity.activeEffects = merged;
+  }
   // D9: the held bundles' instant re-fires, after the list has
   // settled. bypassSavingThrows and the item pin ride the ctx so the
   // pass takes the same gates the original apply took (a HeldMagicItem

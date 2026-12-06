@@ -34,6 +34,7 @@
 // the run takes the fist at once.
 
 import { createWeaponWidget } from '../weapon/weaponWidget.js';
+import { applyBlockPose } from '../weapon/blockPose.js';
 import { fpsWeaponQuad, getWeaponAnims, STATE_INDEX, WEAPON_TYPES, NATIVE_W, NATIVE_H, getExtendedRecordFrame } from '../fpsWeapon.js';
 import {
   nextSwingFrame,
@@ -212,10 +213,15 @@ export function createTwoHands({ audio = null, envHit = null, missEffect = null,
     const mirror = mirrorOf(hand, painted(v.state));
     const n = nudge(hand, canvas, q.rect.h, v.state !== 'Idle');
     const baseRect = moved(mirror ? mirrorRect(q.rect, canvas.width) : q.rect, n);
-    const rect = typeof transform === 'function' ? transform(baseRect, hand, mirror) : baseRect;
-    const uv = mirror ? MIRROR_UV : q.uv;
     const f = Math.min(v.frame, q.rec.frames.length - 1);
     const currMeta = q.rec.meta?.[f] ?? null;
+    const hasMeta = !!currMeta;
+    const cutR = (hasMeta ? (mirror ? !!currMeta.cutL : !!currMeta.cutR) : true) && baseRect.x + baseRect.w >= canvas.width - 1;
+    const cutL = (hasMeta ? (mirror ? !!currMeta.cutR : !!currMeta.cutL) : true) && baseRect.x <= 1;
+    const rect = typeof transform === 'function'
+      ? transform(baseRect, hand, mirror, { meta: currMeta, isMirrored: mirror, cutR, cutL, screenLeft: 0, screenRight: canvas.width })
+      : baseRect;
+    const uv = mirror ? MIRROR_UV : q.uv;
     const tracker = smoothTrackers[hand];
     if (v.state === 'Idle') {
       tracker.recordIdle(rect, currMeta);
@@ -277,13 +283,20 @@ export function createTwoHands({ audio = null, envHit = null, missEffect = null,
       });
       return slid.rect;
     }
-    renderer.drawScreenQuad(q.tex, rect, uv, tint ?? undefined);
+    renderer.drawScreenQuad(
+      q.tex,
+      rect,
+      uv,
+      tint ?? undefined,
+      rect.rotate ? { rotate: rect.rotate } : undefined,
+    );
     // WEAPON-GLOW1 (bible/05-Combat/Weapon-Glow.md): this hand's own weapon's element, its outline over its own picture -
     // the mirror's rect and source, measured in the record's own pixels (drawFpsWeapon's line)
     if (glow)
       renderer.drawScreenQuadGlow?.(q.tex, rect, uv, glow, {
         art: [q.rec.width, q.rec.height],
         view: [canvas.width, canvas.height],
+        ...(rect.rotate ? { rotate: rect.rotate } : {}),
       });
     return rect;
   }
@@ -317,21 +330,22 @@ export function createTwoHands({ audio = null, envHit = null, missEffect = null,
   ) {
     if (!renderer || !canvas || !twoHanded(st.mode)) return false;
     const hasBlock = !!(block && (block.guard > 0.001 || block.shove > 0.001));
-    const pairBlockXform = (r, hand, mirror) => {
+    const pairBlockXform = (r, hand, mirror, info = null) => {
       if (!hasBlock) return r;
-      const g = block.guard || 0;
-      const sh = block.shove || 0;
-      const rec = block.recoil || 0;
-      const bottom = r.y + r.h;
-      const sc = 1 + 0.10 * g + 0.16 * sh - 0.04 * rec;
-      const rw = r.w * sc;
-      const rh = r.h * sc;
       const onLeft = handOnLeft(hand, st.leftHanded);
-      const dirToCenter = onLeft ? 1 : -1;
-      const dx = dirToCenter * canvas.width * (0.12 * g - 0.03 * sh);
-      const rx = (mirror ? r.x - dx : r.x + dx);
-      const ry = bottom - rh + canvas.height * 0.03 * rec;
-      return { ...r, x: rx, y: ry, w: rw, h: rh };
+      const handSign = mirror ? (onLeft ? 1 : -1) : (onLeft ? -1 : 1);
+      return applyBlockPose(r, {
+        bv: block,
+        canvasWidth: canvas.width,
+        canvasHeight: canvas.height,
+        handSign,
+        cutR: info?.cutR ?? false,
+        cutL: info?.cutL ?? false,
+        screenLeft: info?.screenLeft ?? 0,
+        screenRight: info?.screenRight ?? canvas.width,
+        isPair: true,
+        mirrorMove: mirror,
+      });
     };
     // the running hands own the fists (drawRun, before this) - all but a punch on the run, drawn here over them
     for (const hand of drawOrder()) {
@@ -342,13 +356,13 @@ export function createTwoHands({ audio = null, envHit = null, missEffect = null,
       if (
         widgetOn &&
         clone?.draw(renderer, canvas, tint, {
-          transform: (r) => pairBlockXform(moved(r, nudgeBefore(hand, canvas, mirror, r.h, shows !== 0)), hand, mirror),
+          transform: (r, info) => pairBlockXform(moved(r, nudgeBefore(hand, canvas, mirror, r.h, shows !== 0)), hand, mirror, info),
           mirror,
           tracker: smoothTrackers[hand],
         })
       )
         continue;
-      if (shown) drawClassicHand(renderer, canvas, hand, artFor(hand), { tint, offsetHeight, glow: glowFor(hand), t, dt, transform: hasBlock ? (r) => pairBlockXform(r, hand, false) : null });
+      if (shown) drawClassicHand(renderer, canvas, hand, artFor(hand), { tint, offsetHeight, glow: glowFor(hand), t, dt, transform: hasBlock ? (r, _h, _m, info) => pairBlockXform(r, hand, false, info) : null });
     }
     return true;
   }

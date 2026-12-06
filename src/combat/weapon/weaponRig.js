@@ -24,6 +24,7 @@
 // objects; open exteriors have nothing in reach).
 
 import { PlayerWeapon, WEAPON_REACH, setWeaponPoseProbe, weaponPoseOf, USING_RIGHT_HAND_TEXT, handDesc } from '../playerWeapon.js';   // RR1: the rig's drawn state and weapon type, for laws that ask off-rig
+import { applyBlockPose } from './blockPose.js';
 import { eotbBody } from '../../player/eyeOfTheBeholder/eotbBody.js';   // EOTB5: the sprite body, for a player with no Morrowind data
 import { eotbCamera } from '../../player/eyeOfTheBeholder/eotbCamera.js';
 import { racialFpsWeapon } from '../../systems/lycanthropy.js';   // V4: the transformed rig's claws
@@ -2707,30 +2708,25 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
       // SPELL-HAND + ACTIVE-BLOCK: bottom-anchored guard pose & recoil/shove for 2D weapon & Weapon Widget
       const bvDraw = blockVisualState();
       const hasBlockVisual = bvDraw.guard > 0.001 || bvDraw.shove > 0.001;
-      const blockXform = (r) => {
-        let rx = r.x;
-        let ry = r.y;
-        let rw = r.w;
-        let rh = r.h;
-        if (_spellGuard.weapon > 0) ry += guardDrop(_spellGuard.weapon, rh);
-        if (hasBlockVisual && c) {
-          const bottom = ry + rh;
-          const handSign = playerWeapon.usingRightHand === false ? -1 : 1;
-          if (bvDraw.hasShield) {
-            const sc = 1 + 0.04 * bvDraw.guard + 0.10 * bvDraw.shove - 0.03 * bvDraw.recoil;
-            rw *= sc;
-            rh *= sc;
-            rx += c.width * (0.04 * bvDraw.guard - 0.03 * bvDraw.shove) * handSign;
-            ry = bottom - rh + c.height * 0.025 * bvDraw.recoil;
-          } else {
-            const sc = 1 + 0.10 * bvDraw.guard + 0.14 * bvDraw.shove - 0.04 * bvDraw.recoil;
-            rw *= sc;
-            rh *= sc;
-            rx -= handSign * c.width * (0.14 * bvDraw.guard - 0.04 * bvDraw.shove);
-            ry = bottom - rh + c.height * 0.03 * bvDraw.recoil;
-          }
+      const blockXform = (r, info = null) => {
+        let out = r;
+        if (_spellGuard.weapon > 0) {
+          out = { ...r, y: r.y + guardDrop(_spellGuard.weapon, r.h) };
         }
-        return { ...r, x: rx, y: ry, w: rw, h: rh };
+        if (hasBlockVisual && c) {
+          const handSign = playerWeapon.usingRightHand === false ? -1 : 1;
+          out = applyBlockPose(out, {
+            bv: bvDraw,
+            canvasWidth: c.width,
+            canvasHeight: c.height,
+            handSign,
+            cutR: info?.cutR ?? false,
+            cutL: info?.cutL ?? false,
+            screenLeft: info?.screenLeft ?? 0,
+            screenRight: info?.screenRight ?? c.width,
+          });
+        }
+        return out;
       };
       const needTransform = _spellGuard.weapon > 0 || hasBlockVisual;
       if (widgetOn() && c && widget.draw(renderer, c, fpTint, needTransform ? { transform: blockXform } : undefined)) return;

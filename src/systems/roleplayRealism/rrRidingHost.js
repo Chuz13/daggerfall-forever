@@ -46,6 +46,7 @@ export const RR_TRAMPLE_REACH = 0.9;
 export function createRrRidingContacts({
   playerEntity, feet, yaw, livePersons, foes, guards, isGuardRecord, splashBlood, playClip, ridingVolumeScale = () => RIDING_VOLUME_SCALE,
   spawnGuards, spawnCityGuard, setCrime, retire, hurtGuard, damageFoe, voice = () => null, playVoice = (f, v) => playClip(v.clip, 1), rolls = Math.random,
+  checkWitness = null,
 }) {
   const forward = () => { const y = yaw(); return [Math.sin(y), 0, Math.cos(y)]; };
   let lastAt = null;
@@ -93,10 +94,18 @@ export function createRrRidingContacts({
         const out = rrTrampleOutcome({ isGuard: !!person.guard, female: person.gender === GENDERS.Female });
         if (out.blood) splashBlood([at[0] + fwd[0] * 2, at[1] + 1, at[2] + fwd[2] * 2], fwd);   // blood.ShowBloodSplash(0, BloodPos()) (:149) - 2 ahead, 1 up
         if (out.clip) playClip(SOUND[out.clip], ridingVolumeScale());   // RidingVolumeScale x SoundVolume (:151) - the master bus carries SoundVolume (AUDIT-RR F16)
-        if (out.spawnGuards) spawnGuards();   // SpawnCityGuards(true) (:152)
         const from = person.living ?? null;   // AUDIT-C6: whom it stands for, read now - the body is the town's pool's, and dressed again
         if (out.chargeGuard) Promise.resolve(spawnCityGuard([...seat.pos], person.facingYaw ?? yaw(), [...at])).then((g) => { if (g) { g.livingFrom = from; chargeFoe(g, fwd); } }).catch((e) => console.error('[guards]', e));   // SpawnCityGuard + HandleCharge (:156-158); LW-FIX2: the guard marks whom it stands for
-        setCrime(CRIMES[out.crime]);   // (:160)
+        if (person.guard) {
+          if (out.spawnGuards) spawnGuards(true);   // SpawnCityGuards(true) (:152)
+          setCrime(CRIMES[out.crime]);   // (:160)
+        } else {
+          const witness = typeof checkWitness === 'function' ? checkWitness(person, at) : { witnessed: true, byGuard: true };
+          if (witness?.witnessed) {
+            if (out.spawnGuards) spawnGuards(!!witness.byGuard);
+            setCrime(CRIMES[out.crime]);
+          }
+        }
         if (out.remove) { person.trampled = true; retire(person); }   // (:161)
       }
     }

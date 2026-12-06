@@ -5,6 +5,8 @@
 // location's climate (CLIMATE.PAK -> GetWorldClimateSettings).
 
 import { setAirGround } from '../systems/weather/airTemperature.js';   // PRECIP1: the air's map (none here)
+import { hasCrimeWitness } from '../systems/witnesses.js';
+import { coverDistance } from '../ai/cover.js';
 import { customModelWaterSources } from '../world/capitalModels.js';
 import { walkModeOn, bindWalkMode } from '../player/walkMode.js';   // PADWALK: walk mode, one button on and off
 import { YesNoBoxWindow } from '../ui/yesNoBox.js';   // SOFTCAP3: the Master Skills offer
@@ -2032,6 +2034,7 @@ export async function bootExterior(canvas, renderer, params, status) {
     fx: (r, at, o) => magic.techniqueFx?.(r, at, o),
     viewYaw: () => cam.yaw,
     playerWeaponSheathed: () => !!weaponRig.playerWeapon.sheathed,   // AUDIT 24 (wave 42): pacification's drawn-weapon penalty
+    checkWitness: (victim, feet) => checkCrimeWitness(victim, feet),
     shake: (k) => betterAmbience.weaponKick(k),   // AUDIT TELL H6: my blow that staggers a watchman kicks the camera
     fightHere: () => fightNear([...cityGuards.guards, ...exteriorFoes.foes], player.pos),   // PROTECT-FIGHT: world.js's twin (AUDIT FB1025i D3: encounters.js fightNear)
     say: (l) => townTalk.say(l),   // C-slice: equipment breaks speak
@@ -2105,6 +2108,7 @@ export async function bootExterior(canvas, renderer, params, status) {
     viewYaw: () => cam.yaw,
     shake: (k) => betterAmbience.weaponKick(k),   // AUDIT TELL H6: the stagger's kick, as world.js's street pool has it
     playerWeaponSheathed: () => !!weaponRig.playerWeapon.sheathed,   // AUDIT 24 (wave 42): pacification's drawn-weapon penalty
+    checkWitness: (victim, feet) => checkCrimeWitness(victim, feet),
     currentMinute: () => Math.floor(playerTicker.ownMinutes),
     // GameObjectHelper.CreateEnemyCorpseMarker (:836-839) hands an
     // outdoor corpse to TrackLooseObject, which stamps the streamer's
@@ -2266,6 +2270,19 @@ export async function bootExterior(canvas, renderer, params, status) {
   // AUDIT-RR F15: EnhancedRiding is a component on the player in EVERY exterior (RoleplayRealism.cs:139-151) - this
   // host had the draw and nothing else. CanRun and the axis limits read these seams; the contacts run each frame.
   setRrHostSeams({ inTown: () => _isPlayerInTownStrict(), transportMode: () => player.transportMode, riding: () => player.riding });
+  function checkCrimeWitness(victim, feet = player.pos) {
+    return hasCrimeWitness({
+      mode: modes?.mode ?? 'exterior',
+      playerEntity,
+      playerFeet: feet,
+      victim,
+      pool: _guardPool(),
+      guards: cityGuards.guards,
+      foes: exteriorFoes.foes,
+      collider,
+      coverDistance,
+    });
+  }
   const rrRiding = createRrRidingContacts({
     playerEntity,
     feet: () => player.pos, yaw: () => cam.yaw,
@@ -2276,7 +2293,8 @@ export async function bootExterior(canvas, renderer, params, status) {
     splashBlood: (pos, fwd) => hitEffects.showBloodSplash(0, pos, fwd, LETHAL_HIT),
     playClip: (clip, volume) => audio.playOneShot(clip, volume),
     ridingVolumeScale: () => RIDING_VOLUME_SCALE,
-    spawnGuards: () => _spawnGuards(true),
+    spawnGuards: (immediate = true) => _spawnGuards(immediate),
+    checkWitness: (victim, feet) => checkCrimeWitness(victim, feet),
     spawnCityGuard: (pos, yaw, feet) => cityGuards.spawnCityGuard(pos, yaw, feet),
     setCrime: (crime) => setCrimeCommitted(playerEntity, crime),
     retire: (person) => population?.retire(person),
@@ -6489,7 +6507,7 @@ export async function bootExterior(canvas, renderer, params, status) {
             surfacePlayer();
           } else
           cityGuards.resolveCivilianHit(weaponRig.playerWeapon, eye, fwd, player.pos, _guardPool(),
-            { onMurder: () => _crimeResponse(), onHitSound: guardHitSound, swing }).then((r) => {
+            { onMurder: (immediate = true) => _spawnGuards(immediate), onHitSound: guardHitSound, swing, checkWitness: checkCrimeWitness }).then((r) => {
             if (r?.carriedHit) tallySwingSkills(playerEntity, weaponRig.playerWeapon.weapon, weaponRig.playerWeapon.blowWeight);
             if (r?.crime) surfacePlayer();
             // ROAD-B: WeaponEnvDamage's static-door arm (:474-477),

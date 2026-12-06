@@ -2747,6 +2747,7 @@ export function createLivingSceneHost(deps) {
     s.hostile = hostile;
     for (const f of s.foes) {
       if (f && !f.dead && f.ai) {
+        if (hostile) f._surrenderedSpar = false;
         f.ai.isHostile = hostile;
         f.ai.detected = hostile;
         f.ai.target = hostile ? deps.playerEntity() : null;
@@ -3998,6 +3999,7 @@ export function createLivingSceneHost(deps) {
         onHostile: () => {
           for (const f of s.foes) {
             if (f?.livingRole === 'wandering_adventurer' && f.ai) {
+              f._surrenderedSpar = false;
               f.ai.isHostile = true;
               f.ai.detected = true;
             }
@@ -6137,6 +6139,7 @@ export function createLivingSceneHost(deps) {
                 if (onStoodSite) {
                   setSiteHostile(stood, true);
                 } else if (rec.ai) {
+                  rec._surrenderedSpar = false;
                   rec.ai.isHostile = true;
                   rec.ai.detected = true;
                   rec.ai.target = player;
@@ -6164,6 +6167,7 @@ export function createLivingSceneHost(deps) {
                 if (onStoodSite) {
                   setSiteHostile(stood, true);
                 } else if (rec.ai) {
+                  rec._surrenderedSpar = false;
                   rec.ai.isHostile = true;
                   rec.ai.detected = true;
                   rec.ai.target = player;

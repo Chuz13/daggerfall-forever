@@ -7,6 +7,8 @@
 // recenters the world (streamingWorld.js).
 
 import { wireDelve } from '../net/delve/delveLink.js';   // DELVE II (DLV3): the session's doors to a dungeon's encounters
+import { hasCrimeWitness } from '../systems/witnesses.js';
+import { coverDistance } from '../ai/cover.js';
 import { DecisionBoxWindow } from '../ui/decisionBox.js';   // REST-WARN2: the Plus decision box
 import { wildGiantsAt, WILD_GIANT_STAND_M, WILD_GIANT_RESPAWN_MS, giantGroundBlocked } from '../systems/wild/wildGiants.js';   // ZONE-GIANTS
 import { cyrodiilMask } from '../systems/wild/cyrodiilZone.js';   // WW-C2: the open zone is Cyrodiil's
@@ -12236,6 +12238,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, audio, hitEffects, groundStands: (x, z) => Number.isFinite(heightAt(x, z)),   // FALL-HOLD: a watchman over a pixel not built is held, not stepped
     fx: (r, at, o) => magic.techniqueFx?.(r, at, o),
     playerWeaponSheathed: () => !!weaponRig.playerWeapon.sheathed,   // AUDIT 24 (wave 42): pacification's drawn-weapon penalty
+    checkWitness: (victim, feet) => checkCrimeWitness(victim, feet),
     shake: (k) => betterAmbience.weaponKick(k),   // AUDIT TELL H6: my blow that staggers a watchman kicks the camera
     raidHere: () => raidDefendingHere(),   // RAID-GUARDS: a raid on in this town spares its defenders every blow of the player's
     guardScale: () => (wildHere() ? ZONE_WATCH_SCALE : 1),   // ZONE-WATCH (systems/wild/wildZone.js ZONE_WATCH_SCALE): the open zone's towns post their watch ten times as strong
@@ -12293,6 +12296,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     dropLoot: (items, feet) => droppedLoot.dropPile(items, feet, `${playerTravelPixel().x},${playerTravelPixel().y}`),
     shake: (k) => betterAmbience.weaponKick(k),
     playerWeaponSheathed: () => !!weaponRig.playerWeapon.sheathed,   // AUDIT 24 (wave 42): pacification's drawn-weapon penalty
+    checkWitness: (victim, feet) => checkCrimeWitness(victim, feet),
     currentMinute: () => Math.floor(playerTicker.ownMinutes),
     currentPixelKey: () => `${playerTravelPixel().x},${playerTravelPixel().y}`,   // TrackLooseObject's stamp
     playerSinks: playerTicker.sinks,   // AUDIT 24 (wave 30): OnMonsterHit's fatigue rider drains through the host's one set of doors
@@ -12828,6 +12832,19 @@ export async function bootWorld(canvas, renderer, params, status) {
    *  and this is the routing. */
   /** RR2: EnhancedRiding's two contacts (EnhancedRiding.cs:135-215) - the trample and the charge -
    *  through their one home (systems/roleplayRealism/rrRidingHost.js, AUDIT-RR F15), on this host's own reads. */
+  function checkCrimeWitness(victim, feet = player.pos) {
+    return hasCrimeWitness({
+      mode: modes?.mode ?? 'exterior',
+      playerEntity,
+      playerFeet: feet,
+      victim,
+      pool: _guardPool(),
+      guards: cityGuards.guards,
+      foes: exteriorFoes.foes,
+      collider,
+      coverDistance,
+    });
+  }
   const rrRiding = createRrRidingContacts({
     playerEntity,
     feet: () => player.pos, yaw: () => cam.yaw,
@@ -12837,7 +12854,8 @@ export async function bootWorld(canvas, renderer, params, status) {
     splashBlood: (pos, fwd) => hitEffects.showBloodSplash(0, pos, fwd, LETHAL_HIT),
     playClip: (clip, volume) => audio.playOneShot(clip, volume),
     ridingVolumeScale: () => (_travelSoundsOff ? 0 : RIDING_VOLUME_SCALE),   // TransportManager.RidingVolumeScale - 0 for the journey (AUDIT-TO1 J1)
-    spawnGuards: () => _spawnGuards(true),
+    spawnGuards: (immediate = true) => _spawnGuards(immediate),
+    checkWitness: (victim, feet) => checkCrimeWitness(victim, feet),
     spawnCityGuard: (pos, yaw, feet) => cityGuards.spawnCityGuard(pos, yaw, feet),
     setCrime: (crime) => setCrimeCommitted(playerEntity, crime),
     retire: (person) => { livingDeedOf(person); for (const p of built.values()) if (p.population?.retire(person)) break; },   // LW7: a resident trampled is the living world's deed first
@@ -37306,7 +37324,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
             surfacePlayer();
           } else
           cityGuards.resolveCivilianHit(weaponRig.playerWeapon, cam.pos, lookFwd, player.pos, livingStruckPool(_guardPool()),
-            { onMurder: () => _crimeResponse(), onHitSound: guardHitSound, swing }).then((r) => {
+            { onMurder: (immediate = true) => _spawnGuards(immediate), onHitSound: guardHitSound, swing, checkWitness: checkCrimeWitness }).then((r) => {
             if (r?.carriedHit) tallySwingSkills(playerEntity, weaponRig.playerWeapon.weapon, weaponRig.playerWeapon.blowWeight);
             r ||= livingStrikeRoad(cam.pos, lookFwd);   // LW7: a swing that met nobody in the street, at the road's travellers - ROAD-SPARE: struck, spared, or nobody
             if (r?.crime || r?.struck) surfacePlayer();   // LW7: a traveller on the road, struck down
