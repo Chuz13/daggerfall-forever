@@ -39,7 +39,7 @@ Fate Weight is evaluated dynamically from live character stats, gear, property, 
 | `tr08_mortal_flesh` | **Transcending Mortal Flesh** | Active Lichdom, Vampirism, or Lycanthropy. |
 | `tr09_scourge_rivals` | **Scourge of Rivals** | `>= 10` Nemesis hunters defeated. |
 | `tr10_peerless_warrior` | **Peerless Warrior** | Any martial skill (`ShortBlade`, `LongBlade`, `HandToHand`, `Axe`, `BluntWeapon`, `Archery`, `CriticalStrike`) `>= 100`. |
-| `tr11_relic_bearer` | **Bearer of Daedric Power** | Hold `>= 3` distinct canonical artifacts (equipped or in pack). |
+| `tr11_relic_bearer` | **Bearer of Daedric Power** | Hold `>= 3` distinct canonical artifacts or [Elder Scrolls Relics](/artifacts/) (equipped or in pack). |
 | `tr12_unbroken` | **Walker in Shadows** | Any stealth skill (`Backstabbing`, `Stealth`, `Pickpocket`, `Lockpicking`, `Dodging`, `CriticalStrike`) `>= 100`. |
 | `tr21_titan_vitality` | **Unbroken Vessel** | Max Health `>= 500`. |
 | `tr23_skill_200` | **Apex Mastery** | Any single skill `>= 200`. |
@@ -64,7 +64,7 @@ Fate Weight is evaluated dynamically from live character stats, gear, property, 
 Once you reach **`16 / 24` Fate Weight**, two mutually exclusive paths open. Both converge on the exact same Direnni Tower trial:
 
 ### 1. The 13-Artifact Sacrifice (`source: 'artifacts'`)
-* Open **Pause → Apotheosis → Overview** outside Mantellan Crux and select **`13` distinct unequipped canonical artifacts** (out of the `23` canonical artifacts `0..22`). Equipped items are excluded so you cannot accidentally shatter worn gear.
+* Open **Pause → Apotheosis → Overview** outside Mantellan Crux and select **`13` distinct unequipped artifacts** — combining any of the `23` canonical artifacts (`0..22`) and the `67` **[Elder Scrolls Relics](/artifacts/)**. Equipped items are excluded so you cannot accidentally shatter worn gear.
 * **Consequence:** Permanently destroys the 13 sacrificed artifacts, permanently locks the Mantella usurpation fork, and inflicts **`-30` initial Pantheon standing** with any Daedric Prince whose signature artifact was shattered.
 * **Canonical Artifacts (`0..22`):** Masque of Clavicus Vile (`0`), Mehrunes' Razor (`1`), Mace of Molag Bal (`2`), Hircine's Ring (`3`), Sanguine's Rose (`4`), Oghma Infinium (`5`), Wabbajack (`6`), Ring of Namira (`7`), Skull of Corruption (`8`), Azura's Star (`9`), Volendrung (`10`), Warlock's Ring (`11`), Auriel's Bow (`12`), Necromancer's Amulet (`13`), Chrysamere (`14`), Lord's Mail (`15`), Staff of Magnus (`16`), Ring of Khajiit (`17`), Ebony Mail (`18`), Auriel's Shield (`19`), Spell Breaker (`20`), Skeleton's Key (`21`), Ebony Blade (`22`).
 

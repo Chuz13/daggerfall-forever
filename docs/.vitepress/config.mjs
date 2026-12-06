@@ -10,6 +10,7 @@ export default defineConfig({
       { text: 'Home', link: '/' },
       { text: 'Balance', link: '/balance/' },
       { text: 'Apotheosis', link: '/apotheosis/' },
+      { text: 'Artifacts', link: '/artifacts/' },
       { text: 'Living Tamriel', link: '/living-tamriel/' },
       { text: 'Mini-Dungeons', link: '/mini-dungeons/' },
       { text: 'Necromancy', link: '/necromancy/' },
@@ -36,6 +37,7 @@ export default defineConfig({
       {
         text: 'Gameplay Systems',
         items: [
+          { text: 'Elder Scrolls Relics (67)', link: '/artifacts/' },
           { text: 'Combat Balance & Difficulty', link: '/balance/' },
           { text: 'Living Tamriel', link: '/living-tamriel/' },
           { text: 'Mini-Dungeons', link: '/mini-dungeons/' },
