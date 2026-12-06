@@ -634,12 +634,25 @@ export function drawFpsWeapon(
     });
     return;
   }
-  const dr = typeof transform === 'function' ? transform(q.rect) : q.rect;
-  renderer.drawScreenQuad(tex, { x: dr.x, y: dr.y, w: dr.w, h: dr.h }, src, tint ?? undefined); // MAC-I: Tint
+  const mirror = !!src && src.u1 < src.u0;
+  const hasMeta = !!currMeta;
+  const cutR = (hasMeta ? (mirror ? !!currMeta.cutL : !!currMeta.cutR) : true) && q.rect.x + q.rect.w >= canvas.width - 1;
+  const cutL = (hasMeta ? (mirror ? !!currMeta.cutR : !!currMeta.cutL) : true) && q.rect.x <= 1;
+  const dr = typeof transform === 'function'
+    ? transform(q.rect, { meta: currMeta, isMirrored: mirror, cutR, cutL, screenLeft: 0, screenRight: canvas.width })
+    : q.rect;
+  renderer.drawScreenQuad(
+    tex,
+    { x: dr.x, y: dr.y, w: dr.w, h: dr.h },
+    src,
+    tint ?? undefined,
+    dr.rotate ? { rotate: dr.rotate } : undefined,
+  ); // MAC-I: Tint
   if (glow)
     renderer.drawScreenQuadGlow?.(tex, { x: dr.x, y: dr.y, w: dr.w, h: dr.h }, src, glow, {
       art: [rec.width, rec.height],
       view: [canvas.width, canvas.height],
+      ...(dr.rotate ? { rotate: dr.rotate } : {}),
     }); // WEAPON-GLOW1: emissive - the room's light never dims it; measured in the record's own pixels (an HD frame's texels are finer)
 }
 

@@ -122,6 +122,7 @@ import { widgetMetalName } from './weaponWidgetAssets.js';
 import { getItemHands } from '../../systems/equip.js';
 import { ITEM_HANDS } from '../../characters/equipTable.js';
 import { mirrorRect } from '../twoHands/handsLaw.js'; // TWO-HANDS: a hand of a pair on the left of the screen, drawn whole in the mirror
+import { mirrorBlockRotate } from './blockPose.js';
 import { emitModEvent } from '../../systems/mods/modEventBus.js';
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -1254,38 +1255,60 @@ export function createWeaponWidget({
     const tex = w.curCustomTexture?.tex ?? rec.frames[f];
     if (!tex) return false;
 
+    const uv = mirror
+      ? { u0: w.curAnimRect.u1, v0: w.curAnimRect.v0, u1: w.curAnimRect.u0, v1: w.curAnimRect.v1 }
+      : w.curAnimRect;
+    const isMirrored = uv.u1 < uv.u0;
+    const currMeta = w.curCustomTexture?.meta ?? rec.meta?.[f] ?? null;
+    const screenLeft = w.screenRect.x;
+    const screenRight = w.screenRect.x + w.screenRect.width;
+    // Detect cut-edge resting alignment from un-scaled, un-swayed weaponPosition so
+    // backward movement inertia (w.scale[0] < 1) or Active Block transforms never
+    // falsely clear cutR/cutL and expose the cut sprite border.
+    const baseRest = mirror ? mirrorRect(w.weaponPosition, w.screenRect.width, screenLeft) : w.weaponPosition;
+    const hasMeta = !!currMeta;
+    const cutR = (hasMeta ? (isMirrored ? !!currMeta.cutL : !!currMeta.cutR) : true) && baseRest.x + baseRest.w >= screenRight - 1;
+    const cutL = (hasMeta ? (isMirrored ? !!currMeta.cutR : !!currMeta.cutL) : true) && baseRest.x <= screenLeft + 1;
+    const preCutR = mirror ? cutL : cutR;
+    const preCutL = mirror ? cutR : cutL;
+    const isIdlePose = w.weaponState === S.Idle || (w.currentWeaponType === T.Bow && w.currentFrame === 0);
+    const canClampIdleCut =
+      isIdlePose && !w.animating && Math.abs(w.offsetCurrent[0]) < 1e-4 && Math.abs(w.offsetCurrent[1]) < 1e-4;
+
+    const clampCutEdges = (rect, cR, cL) => {
+      if (!canClampIdleCut) return rect;
+      let out = rect;
+      if (cR && out.x + out.w < screenRight) {
+        const dx = screenRight - (out.x + out.w);
+        out = out.rotate
+          ? { ...out, x: out.x + dx, rotate: { ...out.rotate, px: out.rotate.px + dx } }
+          : { ...out, x: out.x + dx };
+      }
+      if (cL && out.x > screenLeft) {
+        const dx = screenLeft - out.x;
+        out = out.rotate
+          ? { ...out, x: out.x + dx, rotate: { ...out.rotate, px: out.rotate.px + dx } }
+          : { ...out, x: out.x + dx };
+      }
+      return out;
+    };
+
     const placeRect = (base, position = undefined) => {
       if (!transform && !mirror) return position ? transformRect(base, { position }) : transformRect(base);
       const pos = position ?? (mirror ? [w.swayDx.bob - w.swayDx.inertia, w.position[1]] : w.position);
       let r = transformRect(base, { position: pos });
-      if (transform) r = transform(r);
-      if (mirror) r = mirrorRect(r, w.screenRect.width, w.screenRect.x);
+      r = clampCutEdges(r, preCutR, preCutL);
+      if (transform) r = transform(r, { meta: currMeta, isMirrored, cutR: preCutR, cutL: preCutL, screenLeft, screenRight });
+      if (mirror) {
+        const rotated = r.rotate ?? null;
+        r = mirrorRect(r, w.screenRect.width, screenLeft);
+        if (rotated) r = { ...r, rotate: mirrorBlockRotate(rotated, w.screenRect.width, screenLeft) };
+      }
       return r;
     };
 
-    const clampIdleCutX = (rect, baseNoSway, { isMirrored, meta }) => {
-      const isIdlePose = w.weaponState === S.Idle || (w.currentWeaponType === T.Bow && w.currentFrame === 0);
-      if (!isIdlePose || w.animating || Math.abs(w.offsetCurrent[0]) >= 1e-4 || Math.abs(w.offsetCurrent[1]) >= 1e-4) {
-        return rect;
-      }
-      const screenLeft = w.screenRect.x;
-      const screenRight = w.screenRect.x + w.screenRect.width;
-      const hasMeta = !!meta;
-      const cutR = (hasMeta ? (isMirrored ? !!meta.cutL : !!meta.cutR) : true) && baseNoSway.x + baseNoSway.w >= screenRight - 1;
-      const cutL = (hasMeta ? (isMirrored ? !!meta.cutR : !!meta.cutL) : true) && baseNoSway.x <= screenLeft + 1;
-      let out = rect;
-      if (cutR && out.x + out.w < screenRight) out = { ...out, x: screenRight - out.w };
-      if (cutL && out.x > screenLeft) out = { ...out, x: screenLeft };
-      return out;
-    };
-
-    const uv = mirror
-      ? { u0: w.curAnimRect.u1, v0: w.curAnimRect.v0, u1: w.curAnimRect.u0, v1: w.curAnimRect.v1 }
-      : w.curAnimRect;
-    const currMeta = w.curCustomTexture?.meta ?? rec.meta?.[f] ?? null;
     const rawRect = !transform && !mirror ? getWeaponRect() : placeRect(w.weaponPosition);
-    const baseNoSway = placeRect(w.weaponPosition, [0, 0]);
-    const baseRect = clampIdleCutX(rawRect, baseNoSway, { isMirrored: uv.u1 < uv.u0, meta: currMeta });
+    const baseRect = clampCutEdges(rawRect, cutR, cutL);
 
     if (w.weaponState === S.Idle) {
       tracker?.recordIdle?.(baseRect, currMeta);
@@ -1364,11 +1387,18 @@ export function createWeaponWidget({
       return true;
     }
 
-    renderer.drawScreenQuad(tex, baseRect, uv, tint ?? undefined);
+    renderer.drawScreenQuad(
+      tex,
+      baseRect,
+      uv,
+      tint ?? undefined,
+      baseRect.rotate ? { rotate: baseRect.rotate } : undefined,
+    );
     if (ctx.glow)
       renderer.drawScreenQuadGlow?.(tex, baseRect, uv, ctx.glow, {
         art: [rec.width, rec.height],
         view: [canvas.width, canvas.height],
+        ...(baseRect.rotate ? { rotate: baseRect.rotate } : {}),
       }); // WEAPON-GLOW1: the element's outline, as the sprite it stands in for draws it (the rig's ctx says it each frame), in the record's own pixels
     return true;
   }

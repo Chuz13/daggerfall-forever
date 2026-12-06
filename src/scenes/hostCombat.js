@@ -963,7 +963,7 @@ const AIMED_INFO = Object.freeze({ aimed: true });
 export function makeEnemiesHostile(foes) {
   let flipped = 0;
   for (const f of foes ?? []) {
-    if (!f || f.dead || !f.ai) continue;
+    if (!f || f.dead || !f.ai || isSparProtected(f) || isSparPeaceful(f)) continue;
     if (!f.ai.isHostile) flipped++;
     f.ai.isHostile = true;
   }

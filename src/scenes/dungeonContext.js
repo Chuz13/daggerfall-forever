@@ -40,6 +40,7 @@ import { recordAdventurerGrudge } from '../systems/living/nemesisHost.js';
 import { LIVING_WORDS } from '../systems/living/livingWords.js';
 import { equipAdventurerEntity, applyAdventurerCorpseLoot } from '../systems/living/adventurerGear.js';
 import { setCrimeCommitted, CRIMES } from '../systems/court.js';
+import { hasCrimeWitness } from '../systems/witnesses.js';
 import { LivingTamrielConfig } from '../systems/living/livingConfig.js';
 import { CLASS_TO_MOBILE_TYPE, buildDungeonAdventurerChoiceSpec, applyCompanionEntityStamp } from '../systems/living/livingWorldSpawner.js';
 import { getActiveCrisisContract, completeRegionalCrisisContract } from '../systems/living/crisisPresenter.js';
@@ -7062,7 +7063,8 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
    *  tryLanguagePacification stayed pacified and the room slept on.
    *  DaggerfallEntityBehaviour.cs:249-261's body is unchanged below. */
   function handleAttackFromPlayer(foe, playerFeet = null, peer = false, peerId = null) {
-    if (!foe?.ai || foe.companion != null) return;   // AUDIT CC-B1: no blow of the player's - nor a peer's - turns a companion
+    if (!foe?.ai || foe.companion != null || isSparProtected(foe)) return;   // AUDIT CC-B1: no blow of the player's - nor a peer's - turns a companion
+    if (!peer) foe._surrenderedSpar = false;
     // AUDIT WORLD2 B9/C4: a PEER's blow (applyHit) turns the struck foe alone - the room-wide wake and the charmed
     // ally's revert are the host player's own attack, and a peer's is not it
     // ROAD-B: ...and the AREA turns with it.
@@ -7142,10 +7144,21 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // AUDIT 68 S19-damagefoe-dead-reentry: a corpse takes no blow. EnemyDeath runs once; the round sinks tick on
     // after the killing tick inside one window, and each re-ran the whole death arm (trap, chime, OnEnemyDeath).
     if (foe.dead || isSparProtected(foe) || (fromPlayer && !peer && foe.companion != null)) return;   // CREW-COMPANIONS: and my companion takes no blow of mine (exteriorFoes' AUDIT NAV2 F55 gate) - it turned him
-    if (fromPlayer && !peer && !round && foe._surrenderedSpar) {
-      setCrimeCommitted(playerEntity, CRIMES.Assault);
-      hudText.add(LIVING_WORDS.adventurerAssaultCrime());
+    if (round && isSparPeaceful(foe)) return;
+    if (fromPlayer && !peer && !round && isSparPeaceful(foe)) {
       foe._surrenderedSpar = false;
+      const witness = hasCrimeWitness({
+        mode: 'dungeon',
+        playerEntity,
+        playerFeet,
+        victim: foe,
+        foes,
+        collider,
+      });
+      if (witness.witnessed) {
+        setCrimeCommitted(playerEntity, CRIMES.Assault);
+        hudText.add(LIVING_WORDS.adventurerAssaultCrime());
+      }
     }
     const bout = foe.entity?.bout ?? null;   // ARENA2: a fighter on the arena floor's sand (scenes/arena/arenaBouts.js)
     if (fromPlayer && !peer && !bout) renownFoeStruck(foe);   // RENOWN1: MY blow - a joiner's too, before the divert sends it to the host; ARENA2: no renown on the sand

@@ -99,9 +99,15 @@ export function clearSparCombatEffects(entity, { onlyFrom = null } = {}) {
   if (!Array.isArray(list) || !list.length) return;
   entity.activeEffects = list.filter((a) => {
     if (!a || !SPAR_CLEAR_KINDS.has(a.kind)) return true;
-    if (onlyFrom == null) return false;
-    if (a.caster === onlyFrom) return false;
-    if (a.kind === 'poison' && a.caster == null) return false;
+    let remove = false;
+    if (onlyFrom == null) remove = true;
+    else if (a.caster === onlyFrom) remove = true;
+    else if (a.kind === 'poison' && a.caster == null) remove = true;
+    if (remove) {
+      a.roundsRemaining = 0;
+      a.ended = true;
+      return false;
+    }
     return true;
   });
 }
@@ -129,6 +135,7 @@ export function beginSparEnd(foe, { playerWon = true, foes = [], playerEntity = 
   }
 
   if (foe.ai) foe.ai.isHostile = false;
+  if (foe.entity) foe.entity._sparEndedEpoch = (foe.entity._sparEndedEpoch ?? 0) + 1;
   resetCombatBody(foe);
 
   clearSparCombatEffects(foe.entity);

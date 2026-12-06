@@ -1763,7 +1763,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
   // {spared: true} (a spared body stood first on the ray and the swing
   // stopped on him - no door behind him is struck; AUDIT 29g),
   // {crime:'murder'} or {crime:'assault', carriedHit}.
-  async function resolveCivilianHit(playerWeapon, eye, lookDir, playerFeet, pool, { onMurder = () => {}, onHitSound = null, inViewFn = null, swing = null } = {}) {
+  async function resolveCivilianHit(playerWeapon, eye, lookDir, playerFeet, pool, { onMurder = () => {}, onHitSound = null, inViewFn = null, swing = null, checkWitness = null } = {}) {
     let best = null, bestD = Infinity;
     for (const p of pool) {
       const d = rayPersonDistance(eye, lookDir, p.pos);
@@ -1789,19 +1789,23 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
         [eye[0] + lookDir[0] * bestD, eye[1] + lookDir[1] * bestD, eye[2] + lookDir[2] * bestD],
         null, LETHAL_HIT);   // BLOOD1b: one hit kills a civilian, so the blow took ALL of them - the hundred rung, not an overkill
       best.disable();   // one weapon hit kills a civilian (SetActive(false))
-      setCrimeCommitted(playerEntity, CRIME_MURDER);   // V4: through the one setter (SuppressCrime)
       // CG2: WeaponManager.cs:510's TallyCrimeGuildRequirements(false,
       // 5) - the murdered civilian, worth FIVE to the Dark
       // Brotherhood against a guard's one. Three such killings arm the
       // invitation where it takes fifteen dead watchmen.
       tallyCrimeGuildRequirements(playerEntity, false, 5);
-      onMurder();       // SpawnCityGuards(true)
       // DISC10-D H1: `entityBehaviour.Entity.SetHealth(0)` then
       // OnWeaponHitEntity (WeaponManager.cs:514-521) - the vampire feeds and
       // the werewolf's KilledInnocent reads a dead CivilianNPC. The port's
       // wandering townsperson carries no entity, so the one DFU zeroes is
       // stood in by its only read field, the health, at 0.
       playerWeaponHitEntity(playerEntity, { health: 0 }, { isCivilian: true });
+      const witness = typeof checkWitness === 'function' ? checkWitness(best, playerFeet) : { witnessed: true, byGuard: true };
+      if (!witness?.witnessed) {
+        return { crime: null, struck: true, unwitnessed: true };
+      }
+      setCrimeCommitted(playerEntity, CRIME_MURDER);   // V4: through the one setter (SuppressCrime)
+      onMurder(!!witness.byGuard);       // SpawnCityGuards(true if guard witness, false if civilian)
       return { crime: 'murder' };
     }
     setCrimeCommitted(playerEntity, CRIME_ASSAULT);   // V4: through the one setter (SuppressCrime)

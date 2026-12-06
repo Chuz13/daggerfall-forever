@@ -296,6 +296,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
   spellsByIndex = null,   // X3-slice: () => the SPELLS.STD map (null until loaded) - casters need it
   hitEffects = null,   // AUDIT 24 (wave 39): the host's one blood/effect pool
   playerWeaponSheathed = () => false,   // AUDIT 24 (wave 42): CalculateEnemyPacification's -25 / +10 arm
+  checkWitness = null,
   // GameObjectHelper.CreateEnemyCorpseMarker (:836-839): a corpse
   // dropped OUTSIDE is handed to StreamingWorld.TrackLooseObject,
   // which stamps it with the streamer's CURRENT map pixel (:462-476)
@@ -925,7 +926,8 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     handleAttackFromPlayer(f, playerFeet);
   }
   function handleAttackFromPlayer(f, playerFeet = null, peer = false, peerId = null) {
-    if (!f?.ai || f.companion != null || (!peer && sparedBySwing(f))) return;   // AUDIT CC-B1: no blow of the player's - nor a peer's - turns a companion; STAGE3.4: nor a spared skirmish/siege ally
+    if (!f?.ai || f.companion != null || isSparProtected(f) || (!peer && sparedBySwing(f))) return;   // AUDIT CC-B1: no blow of the player's - nor a peer's - turns a companion; STAGE3.4: nor a spared skirmish/siege ally
+    if (!peer) f._surrenderedSpar = false;
     // ROAD-B: DaggerfallEntityBehaviour.cs:255-258 sits BEFORE the
     // call below and is a different law - the whole area turns, this
     // one foe additionally learns where the blow came from. The
@@ -1023,10 +1025,14 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
 
   function damageFoe(f, damage, playerFeet, knockDir = null, { fromPlayer = true, bypassShield = false, kind = 'melee', peer = false, peerId = null, whole = false, spell = null, striker = null, weapon = null, round = false, wc = null, element = null } = {}) {   // TELL8: `wc` a peer's blow's class (net/wire.js hitClassOf); RVN3: `element` a spell landing's (its weakness's weight)   // AUDIT CC-E1: `striker` the foe whose blow it is (hurtFromFoe's); TELL1: `weapon` the player's striking item, `round` a spell's later round (the poise meter's weight)
     if (f.dead || isSparProtected(f) || (fromPlayer && !peer && sparedBySwing(f))) return;   // AUDIT 68 S20-foe-dies-twice: a corpse takes no blow - a magic round after the killing one re-ran the whole death (notice, loot handlers, corpse)   // AUDIT NAV2 F55: and a shipmate none of the player's, whatever road it took here (cityGuards' damageGuard holds a raid's defender so) - the vampiric drain's reached him as the player's attack and turned him
-    if (fromPlayer && !peer && !round && f._surrenderedSpar) {
-      setCrimeCommitted(playerEntity, CRIMES.Assault);
-      say?.(LIVING_WORDS.adventurerAssaultCrime());
+    if (round && isSparPeaceful(f)) return;
+    if (fromPlayer && !peer && !round && isSparPeaceful(f)) {
       f._surrenderedSpar = false;
+      const witness = typeof checkWitness === 'function' ? checkWitness(f, playerFeet) : { witnessed: true, byGuard: false };
+      if (witness?.witnessed) {
+        setCrimeCommitted(playerEntity, CRIMES.Assault);
+        say?.(LIVING_WORDS.adventurerAssaultCrime());
+      }
     }
     const bout = f.entity?.bout ?? null;   // ARENA2: a fighter on the arena's sand (scenes/arena/arenaBouts.js)
     if (fromPlayer && !peer && !bout) renownFoeStruck(f);   // RENOWN1: MY blow - a puppet's too, before the divert sends it to the owner; ARENA2: never a bout fighter's (no renown on the sand)
