@@ -90,6 +90,12 @@ export function readSpellsStd(bytes) {
       rec.effects[0].type = 26;
       rec.effects[0].subType = -1;
     }
+    // Fix bad Jumping spell data from unpatched/Steam/GOG v1.07.213 SPELLS.STD:
+    // Spell index 38 ("Jumping") encodes unimplemented Diminution (32,-1) instead of Jumping (27,-1).
+    if (rec.index === 38 && rec.effects[0].type === 32 && (rec.effects[0].subType & 0xff) === 255) {
+      rec.effects[0].type = 27;
+      rec.effects[0].subType = -1;
+    }
     spells.push(rec);
   }
   return spells;

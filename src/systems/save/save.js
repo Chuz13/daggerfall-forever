@@ -83,7 +83,7 @@ import {
   setOnlineLayerExtra,
 } from '../renownLayer.js';   // RENOWN1: the online layer never reaches a save (EG15: nor the folds' magicka)
 import { stashedItemLists } from '../../net/realm/realmGoldLaw.js';   // AUDIT PRE-MERGE 0929 D3: every list of the character's own things a save carries
-import { DEPOSIT_MAX, depositOrderOk } from '../../net/bagLaw.js';   // AUDIT2 BAG1: a deposit's stamp, kept to a deposit's bounds
+import { DEPOSIT_MAX, depositOrderOk, BAG_TEMPLATE, BAG_ROW, BAG_BASE_PRICE } from '../../net/bagLaw.js';   // AUDIT2 BAG1: a deposit's stamp, kept to a deposit's bounds
 import { dragonKeepSaved, dragonKeepRestored } from '../dragon/dragonKeep.js';   // DRAGON5b: the tamed dragon's keep, saved with the character
 import { resetBlowEffects } from '../blowEffects.js';   // AUDIT TELL L2: a load forgets the last game's landings
 import { syncNecroTaintFromEntity } from '../necromancy/necroTaint.js';
@@ -905,6 +905,37 @@ export function repairItemLists(repairLists) {
     const n = repairPartsWeights(list);
     if (n) console.info(`[save] PARTS-WEIGHT: ${n} boat parts item(s) weighed as their hull alone`);
   }
+  // 0.7.7 templateIndex 600 collision: Totem of Claw and Fang moved to 702; repair both legitimate Totems
+  // saved at 600 and any Materials Bags bought on 0.7.7 with Totem metadata.
+  for (const list of repairLists) {
+    const n = repairBagTotemCollision(list);
+    if (n) console.info(`[save] BAG-TOTEM-600: repaired ${n} item(s) affected by template 600 collision`);
+  }
+}
+
+function repairBagTotemCollision(list) {
+  if (!Array.isArray(list)) return 0;
+  let repaired = 0;
+  for (const it of list) {
+    if (!it || typeof it !== 'object') continue;
+    if (it.esArtifact === 'totem-of-claw-and-fang' && it.templateIndex === BAG_TEMPLATE) {
+      it.templateIndex = 702;
+      if (it.group !== 'MiscItems') it.group = 'MiscItems';
+      repaired++;
+    } else if (
+      it.templateIndex === BAG_TEMPLATE &&
+      it.group === 'UselessItems2' &&
+      !it.esArtifact &&
+      (it.name !== BAG_ROW.name || it.value === 16000 || it.maxCondition === 1500)
+    ) {
+      it.name = BAG_ROW.name;
+      it.value = BAG_BASE_PRICE;
+      it.currentCondition = 0;
+      it.maxCondition = 0;
+      repaired++;
+    }
+  }
+  return repaired;
 }
 
 /** PORTAL1 (AUDIT PORTAL1 U9): how many saves this page has restored - every load, whichever host runs it, passes the one

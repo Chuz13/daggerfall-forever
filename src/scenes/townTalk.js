@@ -267,8 +267,6 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
   async function ensureLoaded() {
     if (loaded || loading) return loading;
     loading = (async () => {
-      try { font = makeFont(renderer, new FntFile().load(await fetchBytes('FONT0003.FNT')), 'FONT0003'); }
-      catch { console.warn('[town] FONT0003.FNT unavailable; talk UI text disabled'); }
       if (palette) preloadTalkArt({ renderer, fetchBytes, palette });   // U8b: TALK01I0 (art-less keeps the text chain)
       // ROAD-C c2/S10: the town map's native art (AMAP00I0 + TOWN00I0).
       // ONE preload for BOTH exterior hosts, because this is the one
@@ -279,15 +277,36 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
         preloadExteriorAutomapArt({ renderer, fetchBytes, palette })
           .catch(() => console.warn('[town] AMAP00I0/TOWN00I0 unavailable; the town map keeps its keyed shell'));
       }
-      try {
-        factions = new FactionFile();
-        factions.load(await fetchBytes('FACTION.TXT'));
-        addCustomFactions(factions.factionDict, factions.factionNameToId);   // RR3: DFU's TalkManager reads PlayerEntity.FactionData, which AddCustomFactions has filled - this reader stands in for it
-        _peopleRegion = regionNow();
-        people = getPeopleOfCurrentRegion(factions.factionDict, _peopleRegion);
-      } catch (e) { console.warn('[town] FACTION.TXT unavailable:', e.message); }
-      try { textRsc = new TextRsc().load(await fetchBytes('TEXT.RSC')); }
-      catch { console.warn('[town] TEXT.RSC unavailable; classic strings fall back'); }
+      const [fontRes, facRes, rscRes] = await Promise.allSettled([
+        fetchBytes('FONT0003.FNT'),
+        fetchBytes('FACTION.TXT'),
+        fetchBytes('TEXT.RSC'),
+      ]);
+      if (fontRes.status === 'fulfilled') {
+        try { font = makeFont(renderer, new FntFile().load(fontRes.value), 'FONT0003'); }
+        catch { console.warn('[town] FONT0003.FNT unavailable; talk UI text disabled'); }
+      } else {
+        console.warn('[town] FONT0003.FNT unavailable; talk UI text disabled');
+      }
+      if (facRes.status === 'fulfilled') {
+        try {
+          // Atomic publication: never expose an unpopulated FactionFile while FACTION.TXT is in flight.
+          const loadedFactions = new FactionFile();
+          loadedFactions.load(facRes.value);
+          addCustomFactions(loadedFactions.factionDict, loadedFactions.factionNameToId);   // RR3: DFU's TalkManager reads PlayerEntity.FactionData, which AddCustomFactions has filled - this reader stands in for it
+          factions = loadedFactions;
+          _peopleRegion = regionNow();
+          people = getPeopleOfCurrentRegion(factions.factionDict, _peopleRegion);
+        } catch (e) { console.warn('[town] FACTION.TXT unavailable:', e.message); }
+      } else {
+        console.warn('[town] FACTION.TXT unavailable:', facRes.reason?.message ?? facRes.reason);
+      }
+      if (rscRes.status === 'fulfilled') {
+        try { textRsc = new TextRsc().load(rscRes.value); }
+        catch { console.warn('[town] TEXT.RSC unavailable; classic strings fall back'); }
+      } else {
+        console.warn('[town] TEXT.RSC unavailable; classic strings fall back');
+      }
       // T3c: the named-building directory (the pool merge + the
       // classic seed names; guild/temple names resolve through the
       // faction tree, palaces through TEXT.RSC 475/476/477).

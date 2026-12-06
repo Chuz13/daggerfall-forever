@@ -633,6 +633,8 @@ function _applyTransfer(item, plan, from, to, rolls = Math.random, beforeLanding
   const moved = _splitOff(item, plan, from, rolls);
   const at = from.indexOf(moved);
   if (at >= 0) from.splice(at, 1);
+  // A looted/transferred item must never carry a corpse's or former wearer's equipSlot into its new container.
+  if (moved && moved.equipSlot != null) delete moved.equipSlot;
   beforeLanding?.(moved);   // STOLEN-GOODS: the theft's mark, written before the merge below can take the record
   // AUDIT 64 F54: DoTransferItem's own position
   // (DaggerfallInventoryWindow.cs:1573-1579) - "Always place quest

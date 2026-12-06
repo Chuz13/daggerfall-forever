@@ -370,6 +370,12 @@ export function applyAdventurerCorpseLoot(entity, mode = null, rolls = Math.rand
     }
   };
 
+  const stripLootEquipSlots = () => {
+    for (const it of entity.items || []) {
+      if (it && it.equipSlot != null) delete it.equipSlot;
+    }
+  };
+
   if (lootMode === LIVING_ADVENTURER_LOOT.ZERO) {
     entity.items = [];
     entity.goldPieces = Math.min(Number(entity.goldPieces) || 0, 5);
@@ -392,6 +398,7 @@ export function applyAdventurerCorpseLoot(entity, mode = null, rolls = Math.rand
       }
     }
     entity.items = supplies;
+    stripLootEquipSlots();
     recordCorpseLootDiag();
     return;
   }
@@ -446,6 +453,7 @@ export function applyAdventurerCorpseLoot(entity, mode = null, rolls = Math.rand
     }
 
     entity.items = kept;
+    stripLootEquipSlots();
     recordCorpseLootDiag();
     return;
   }
@@ -469,5 +477,6 @@ export function applyAdventurerCorpseLoot(entity, mode = null, rolls = Math.rand
   if (fullGold > 0 && !entity.items.some(isGoldPieces)) {
     entity.items.push(goldStack(fullGold));
   }
+  stripLootEquipSlots();
   recordCorpseLootDiag();
 }

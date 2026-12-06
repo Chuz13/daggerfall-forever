@@ -53,9 +53,17 @@ export const ITEM_TEMPLATES = Object.freeze(_rows);
 // same columns, marked `custom`; every reader that goes through
 // templateByIndex sees them and the frozen DFU table stays what it is.
 const _custom = new Map();
-export function registerCustomTemplates(rows) {
+const _customCollisions = [];
+export function registerCustomTemplates(rows, { allowOverride = false } = {}) {
   for (const t of rows ?? []) {
     if (!Number.isFinite(t?.index) || t.index < ITEM_TEMPLATES.length) continue;
+    if (!allowOverride) {
+      const prev = _custom.get(t.index);
+      if (prev && prev.name !== t.name) {
+        _customCollisions.push(Object.freeze({ index: t.index, prevName: prev.name, nextName: t.name }));
+        console.warn(`[itemTemplates] duplicate custom template index ${t.index}: "${prev.name}" overwritten by "${t.name}"`);
+      }
+    }
     _custom.set(
       t.index,
       Object.freeze({
@@ -75,6 +83,7 @@ export function registerCustomTemplates(rows) {
   }
   return _custom.size;
 }
+export const customTemplateCollisions = () => _customCollisions.slice();
 export function unregisterCustomTemplates(indices) {
   for (const idx of indices ?? []) {
     _custom.delete(idx);

@@ -298,7 +298,7 @@ export function syncModData() {
           ...row,
           name,
         };
-        _itemBridge?.registerCustomTemplates?.([normalizedRow]);
+        _itemBridge?.registerCustomTemplates?.([normalizedRow], { allowOverride: true });
         if (row.loreKey || row.lore) {
           const lore = row.loreKey ? t(row.loreKey, row.lore || '') : String(row.lore);
           if (lore) _itemBridge?.registerTemplateLore?.(row.index, lore);

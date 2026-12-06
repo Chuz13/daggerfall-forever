@@ -16870,6 +16870,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       // difference between reading a save and destroying one.
       const _qlMagicAt = performance.now();
       if (!spellsByIndex) await _magicRegistries.catch(() => null);
+      if (!townTalk.factionDict) await townTalk.ensureFactions?.().catch(() => null);
       // AUDIT 68 X3-transition-build-race: a door build still in flight
       // belongs to the game being replaced - abandon it and WAIT for it
       // to unwind (its context freed, any seams it borrowed handed back)
