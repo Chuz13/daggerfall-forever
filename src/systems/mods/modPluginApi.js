@@ -30,7 +30,7 @@ import { audio } from '../audio.js';
 import { computeEntityMods, registerEntityFold, registerWeaponBlowMod, EMPTY_MODS } from '../entityMods.js';
 import { registerBlowTakenMod } from '../blowTaken.js';
 import { registerSwingPaceMod } from '../../characters/weaponStates.js';
-import { registerSpellCostMod, registerSpellFreeCast } from '../spellcost.js';
+import { registerSpellCostMod, registerSpellFreeCast, registerCustomEffectCost, unregisterCustomEffectCost } from '../spellcost.js';
 import { registerSpellPowerMod, registerSpellPierceMod, registerSpellLandedListener } from '../spell/spellPower.js';
 import { registerCastSpeedMod } from '../castSpeed.js';
 import { registerAbsorptionChance } from '../absorption.js';
@@ -39,7 +39,7 @@ import { registerContainerLootHandler } from '../containerLoot.js';
 import { registerModPreventRestCondition, clearModPreventRestConditions } from '../rest/restSession.js';
 import { registerPlayerCastListener } from '../playerCasts.js';
 import { registerPlayerKillListener } from '../playerKills.js';
-import { registerPlayerStruckListener } from '../../combat/formulas.js';
+import { registerPlayerStruckListener, registerEnemyLanguage, unregisterEnemyLanguage } from '../../combat/formulas.js';
 import { registerTakeListener, goldPiecesOf, addGoldPieces, addItem } from '../inventory.js';
 import { getInteractionMode, setInteractionMode, interactionModeText, onInteractionModeChange } from '../../player/interactionMode.js';
 import { onMotorStep } from '../../player/motor.js';
@@ -855,6 +855,28 @@ export function createModApi(modId) {
 
       /** @param {{ activeOnly?: boolean }} [opts] */
       getAll: (opts) => getAllCustomSkills(opts),
+
+      /**
+       * Register a custom enemy language resolver for pacification checks.
+       * @param {string} id
+       * @param {(entity: any) => number | string | null} fn
+       */
+      registerLanguage: (id, fn) => {
+        const key = `mod:${modId}:${id}`;
+        registerEnemyLanguage(key, fn);
+        addModCleanup(modId, () => unregisterEnemyLanguage(key));
+      },
+
+      /**
+       * Register a custom magic effect cost entry keyed by `"type,subType"`.
+       * @param {string} effectKey
+       * @param {{ skill: number | string, duration?: any, chance?: any, magnitude?: any }} def
+       */
+      registerEffectCost: (effectKey, def) => {
+        const entry = registerCustomEffectCost(effectKey, def);
+        addModCleanup(modId, () => unregisterCustomEffectCost(effectKey));
+        return entry;
+      },
     },
 
     items: {

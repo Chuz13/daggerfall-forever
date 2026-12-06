@@ -48,7 +48,7 @@ import {
 import { corpsePrefabStruck, corpsePrefabBodies } from './corpseMarker.js';   // DEX5: a body a mod's corpse prefab stands, which my missile meets (AUDIT FB1031 II K4: and its line names)
 import { toBoxLocal } from '../systems/naval/navalBallistics.js';   // SERPENT4: a missile inside a box mark
 import { silenceBlocksCast, silencedText, pressButtonToFireSpellText, DOOR_SPELL_TEXT, SOUL_TRAP_TEXT } from '../systems/mysticism.js';
-import { calculateCastCost, castSchool, EFFECT_COST_TABLE } from '../systems/spellcost.js';   // SCHOOLS3: castSchool - the school a signature spell teaches
+import { calculateCastCost, castSchool, EFFECT_COST_TABLE, getEffectCostEntry } from '../systems/spellcost.js';   // SCHOOLS3: castSchool - the school a signature spell teaches
 import { tellSpellLanded } from '../systems/spell/spellPower.js';   // SCHOOLS3: my spell landed - the paths' riders answer it
 import '../systems/arcanePowers.js';   // AUDIT SCHOOLS L2 F8: what the paths DO, registered with THE ONE CAST ENGINE every page builds - the standalone dungeon page (scenes/dungeon.js) had their price and potency and none of their powers
 import '../systems/firmamentPowers.js';   // FIRM1: what the Firmament DOES, registered with the one cast engine every page builds, as the paths' are
@@ -1128,7 +1128,7 @@ export function createPlayerMagic({
   function tallyCastSkills(sp) {
     for (const e of sp.effects) {
       if (e.type < 0) continue;
-      if (!EFFECT_COST_TABLE[`${e.type},${e.subType & 0xff}`]) continue;
+      if (!getEffectCostEntry(e) && !sp?.customSchool) continue;
       tallySkill(playerEntity, castSchool(playerEntity, sp, e), 1);   // SCHOOLS3: a signature spell teaches its path's schools
     }
     // AUDIT 58: the ID door - PlayCastSound's `(uint)castSoundID`

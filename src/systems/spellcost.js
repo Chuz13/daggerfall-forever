@@ -28,7 +28,8 @@
 // it contributes nothing to the cost. Every one of the 60 distinct
 // keys the shipping SPELLS.STD uses has a class here.
 
-import { skillValue, displaySkillValue, realSkillValue, SKILLS } from './skills.js';
+import { skillValue, displaySkillValue, realSkillValue, SKILLS, isSkillActive } from './skills.js';
+import { isValidCustomSkillId } from './skills/skillRegistry.js';
 import { isOnlinePage } from './online/onlineLane.js'; // SPELL-COST-PAST: online, a skill past 100 never prices a spell under nothing
 import { pathCastSchool } from './arcanePaths.js'; // SCHOOLS3: a signature spell is cast in its path's two schools (a leaf)
 
@@ -156,23 +157,53 @@ const component = (c, starting, increase, per) =>
  *  reads. Absorption gates on Destruction and needs the partition the
  *  cost table already single-sources; the default matches effectCost's
  *  own (an unknown family is priced as Destruction). */
+const _customEffectCosts = new Map();
+
+/** Register a custom effect cost entry keyed by `"type,subTypeByte"` (e.g. `"200,255"`). */
+export function registerCustomEffectCost(key, def) {
+  if (typeof key !== 'string' || !key.includes(',')) {
+    throw new TypeError(`registerCustomEffectCost: invalid key "${String(key)}". Expected "type,subType".`);
+  }
+  if (!def || typeof def !== 'object' || (!Number.isInteger(def.skill) && !isValidCustomSkillId(def.skill))) {
+    throw new TypeError(`registerCustomEffectCost(${key}): def.skill must be a valid skill id.`);
+  }
+  const entry = Object.freeze({ ...def });
+  _customEffectCosts.set(key, entry);
+  return entry;
+}
+
+export function unregisterCustomEffectCost(key) {
+  return _customEffectCosts.delete(key);
+}
+
+export function getEffectCostEntry(e) {
+  if (!e || typeof e !== 'object') return null;
+  const key = `${e.type},${e.subType & 0xff}`;
+  return EFFECT_COST_TABLE[key] ?? _customEffectCosts.get(key) ?? null;
+}
+
 export function effectSchool(e) {
-  return EFFECT_COST_TABLE[`${e.type},${e.subType & 0xff}`]?.skill ?? 22;
+  if (typeof e?.school === 'string' && isSkillActive(e.school)) return e.school;
+  return getEffectCostEntry(e)?.skill ?? 22;
 }
 /** SCHOOLS3 (bible/06-Systems/Arcane-Specialisations.md section 6): THE SCHOOL AN EFFECT OF `spell` IS CAST IN by
  *  `entity` - its own (effectSchool), except in the caster's signature spell of their awake path, which is cast in that
  *  path's two schools (arcanePaths.js pathCastSchool). The price below, the cast engine's tally (scenes/hostMagic.js
  *  tallyCastSkills) and the school past 100 (systems/effects.js) all read it, so the three never disagree. */
-export const castSchool = (entity, spell, e) => pathCastSchool(entity, spell, effectSchool(e));
+export const castSchool = (entity, spell, e) => {
+  if (typeof spell?.customSchool === 'string' && isSkillActive(spell.customSchool)) return spell.customSchool;
+  return pathCastSchool(entity, spell, effectSchool(e));
+};
 
 export function effectCost(e, casterSkillOf, { online = true } = {}) {
   // subType normalized to BYTE (DFU MakeClassicKey casts the sbyte;
   // real records read 0xFF as -1 - parity fix 2026-08-16d)
-  const entry = EFFECT_COST_TABLE[`${e.type},${e.subType & 0xff}`];
+  const entry = getEffectCostEntry(e);
   // No effect class for this classic key: DFU drops the entry from
   // the bundle entirely, so it costs nothing.
   if (!entry) return { gold: 0, sp: 0 };
-  const skill = casterSkillOf(entry.skill);
+  const school = typeof e?.school === 'string' && isSkillActive(e.school) ? e.school : entry.skill;
+  const skill = casterSkillOf(school);
   let gold = 0;
   let activeComponents = false;
   if (entry.duration) {
@@ -253,7 +284,8 @@ export function calculateCastCost(spell, casterEntity, { portMods = true, online
     return { gold: baseSp * 400, sp: baseSp };
   }
 
-  const skillOf = (id) => skillValue(casterEntity, pathCastSchool(casterEntity, spell, id)); // SCHOOLS3: the school it is cast in
+  const customSchool = typeof spell?.customSchool === 'string' && isSkillActive(spell.customSchool) ? spell.customSchool : null;
+  const skillOf = (id) => skillValue(casterEntity, customSchool ?? pathCastSchool(casterEntity, spell, id)); // SCHOOLS3: the school it is cast in
   let gold = 0,
     sp = 0;
   for (const e of spell.effects) {

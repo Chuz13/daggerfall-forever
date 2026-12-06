@@ -2763,6 +2763,15 @@ export const FEATURES = Object.freeze([
       ]),
     }),
   }),
+  Object.freeze({
+    id: 'dff-armor-skills',
+    group: 'combat',
+    get title() { return t('features.dffArmorSkills.title', 'Armor skills (Light, Medium, Heavy)'); },
+    get note() { return t('features.dffArmorSkills.note', 'Adds Light, Medium, and Heavy Armor skills that improve equipped armor effectiveness and train when taking hits. Off by default; saves remain safe if toggled.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'dffArmorSkills', initial: false, online: 'player' }),
+  }),
 ]);
 
 // ── RF4: the lanes, and what the stores derive ────────────────────

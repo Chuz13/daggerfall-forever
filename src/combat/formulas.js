@@ -1141,11 +1141,27 @@ const MONSTER_LANGUAGE = new Map([
 /** DEX4b: a mod's language (TryGetOverride("GetEnemyEntityLanguageSkill"), :2810-2812) - `fn(entity)` -> a skill, or
  *  null for DFU's. */
 const _languages = [];
-export function registerEnemyLanguage(fn) {
-  if (typeof fn !== 'function') throw new Error('registerEnemyLanguage: a function of (entity)');
-  _languages.push(fn);
+const _namedLanguages = new Map();
+export function registerEnemyLanguage(keyOrFn, fn = null) {
+  if (typeof keyOrFn === 'function') {
+    _languages.push(keyOrFn);
+    return;
+  }
+  if (typeof keyOrFn === 'string') {
+    if (typeof fn === 'function') _namedLanguages.set(keyOrFn, fn);
+    else _namedLanguages.delete(keyOrFn);
+    return;
+  }
+  throw new Error('registerEnemyLanguage: a function of (entity) or (key, fn)');
+}
+export function unregisterEnemyLanguage(key) {
+  return _namedLanguages.delete(key);
 }
 export function enemyLanguageSkill(entity) {
+  for (const fn of _namedLanguages.values()) {
+    const s = fn(entity);
+    if (s != null) return s;
+  }
   for (const fn of _languages) {
     const s = fn(entity);
     if (s != null) return s;

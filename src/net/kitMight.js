@@ -164,9 +164,17 @@ function firmSkill(/** @type {Record<string, number>} */ firm, /** @type {number
 }
 /** The climb past 100 a mastered skill pays (0 to 40 points) - none for a skill the save never mastered (masterSkills.js
  *  masterCappedSkill holds it at 100). */
+/** Explicit allowlist of built-in DFF custom magic skills permitted in online Might potency.
+ *  Modded custom skills stay excluded so third-party mods cannot inflate server-side Might. */
+export const BUILTIN_ONLINE_MIGHT_MAGIC_SKILLS = /** @type {readonly string[]} */ (Object.freeze([]));
+
 const climbOf = (/** @type {any[]} */ sk, /** @type {number[]} */ mastered, /** @type {number} */ s) => {
   const v = Number(sk[s]);
   return mastered.includes(s) && Number.isFinite(v) ? Math.max(0, effectiveSkill(v) - SKILL_SOFT_CAP) : 0;
+};
+const customClimbOf = (/** @type {any} */ save, /** @type {string[]} */ masteredCustom, /** @type {string} */ s) => {
+  const v = Number(save?.customSkills?.[s]?.value);
+  return masteredCustom.includes(s) && Number.isFinite(v) ? Math.max(0, effectiveSkill(v) - SKILL_SOFT_CAP) : 0;
 };
 
 /**
@@ -216,7 +224,12 @@ export function kitMightParts(save, lawful, { firm = {} } = {}) {
   const skyBlow = Math.max(0, ...['LongBlade', 'ShortBlade', 'Axe', 'BluntWeapon', 'Archery', 'HandToHand']
     .flatMap((skill) => FOE_GROUPS.map((group) => blowPct(firm, { skill, group, unaware: true, wounded: true }))));
   // THE SPELL (spellPower.js spellPowerMult): the school past 100, then the loot's potency and Surge, the sky, the path
-  const school = Math.max(1, ...MAGIC_SKILLS.map((s) => 1 + climbOf(sk, mastered, s) * SCHOOL_POTENCY_PER_POINT));
+  const masteredCustom = (Array.isArray(save?.masteredSkills) ? save.masteredSkills : []).filter((s) => typeof s === 'string');
+  const school = Math.max(
+    1,
+    ...MAGIC_SKILLS.map((s) => 1 + climbOf(sk, mastered, s) * SCHOOL_POTENCY_PER_POINT),
+    ...BUILTIN_ONLINE_MIGHT_MAGIC_SKILLS.map((s) => 1 + customClimbOf(save, masteredCustom, s) * SCHOOL_POTENCY_PER_POINT),
+  );
   const surge = Math.max(0, ...worn.flatMap((it) => idsOf(it).map((id) => (powerOf(id)?.kind === 'surge' ? powerOf(id).pct : 0))));
   const loot = Math.min(SPELL_POWER_MOST, Math.min(POTENCY_CAP, wornBest(worn, (it) => sumOf(linesOf(it, 'potency').map((a) => a.value)))) + surge);
   const arcane = typeof save?.arcanePath === 'string' && PATH_BY_ID[save.arcanePath] ? /** @type {any} */ (PATH_SPELL_MOST)[save.arcanePath] ?? 0 : 0;

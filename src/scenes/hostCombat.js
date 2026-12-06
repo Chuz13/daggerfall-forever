@@ -10,7 +10,7 @@
 
 import { plainFoeLootRule, capFoeLoot, plainFoeRarityWeights, capLootList } from '../systems/foeLootCap.js';   // FOE-CAP: a plain foe's cap and ladder (RENOWN-LOOT: at the roller's Renown)
 import { renownLootQuarters, lootEased } from '../systems/renownLoot.js';   // RENOWN-LOOT: LOOT-EASE's buff by the roller's Renown
-import { SKILLS, tallySkill, skillValue, SKILL_NAMES } from '../systems/skills.js';
+import { SKILLS, tallySkill, skillValue, skillName } from '../systems/skills.js';
 import { effectiveLevel, lootGateLevel } from '../systems/mentorMode.js';   // SOFTCAP2: mentor mode - the level the world is built around; MENTOR2: the gate's, the real one
 import { vampireAttackVoice } from '../systems/vampirism.js';   // V5: GetCustomRaceGenderAttackSoundData
 import { liveLycanthropy } from '../systems/lycanthropy.js';   // AUDIT 39: SuppressOptionalCombatVoices, the racial override's own gate
@@ -998,7 +998,7 @@ export function tryLanguagePacification(ai, entity, mobileType, playerEntity, {
   if (isQuestFoe) return null;
   if (entity?.pacifyImmune) return null;   // WB8a: the gate's Warden hears no tongue - no roll, no tally, no line
   const lang = enemyLanguageSkill(entity);
-  if (lang === -1) return null;   // Skills.None - most monsters have no tongue
+  if (lang === -1 || lang == null) return null;   // Skills.None - most monsters have no tongue
   // X11: COMPREHEND LANGUAGES. DFU reads the live effect off
   // PlayerEffectManager inside CalculateEnemyPacification itself
   // (FormulaHelper.cs:377-380); the port hands it in, because
@@ -1011,7 +1011,7 @@ export function tryLanguagePacification(ai, entity, mobileType, playerEntity, {
     ai.isHostile = false;
     // languagePacified %e/%s. L10N3e: %e is GetLocalizedEnemyName's (EnemySenses.cs:519) - the name in the player's
     // language; the sentence around it is still the port's own (L10N3d's recorded difference from DFU's row).
-    say(`${getLocalizedEnemyName(mobileType, enemyDisplayName(mobileType) ?? 'The enemy')} is pacified by your ${SKILL_NAMES[lang]} skill.`);
+    say(`${getLocalizedEnemyName(mobileType, enemyDisplayName(mobileType) ?? 'The enemy')} is pacified by your ${skillName(lang)} skill.`);
     tallySkill(playerEntity, lang, 3);
     return { pacified: true, lang };
   }

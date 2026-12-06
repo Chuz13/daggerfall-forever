@@ -363,6 +363,8 @@ const NO_WINDOW_HERE = Object.freeze({
 /** The classic read-only sheet (F5). Toggle-closed by the same key
  *  or Escape; keys 1-4 pop the skill groups (interim text panels
  *  over the classic button rects' function). */
+export const CLASSIC_MISC_PER_PAGE = 24;
+
 export class CharSheet {
   /** U32: the four NAVIGATION buttons finally lead somewhere.
    *
@@ -385,6 +387,9 @@ export class CharSheet {
     this.child = null;      // the pushed window, or null
     this.notice = null;     // why a button did nothing, when it could not
     this.isChoiceWindow = true;   // U8a: receive RAW codes through townTalk (digit pages + F5 toggle)
+    this.miscPage = 0;
+    this._miscTotalPages = 1;
+    this._miscPageRow = null;
     // The rollout's state, mounted only while levelling.
     this.leveling = false;
     this.oghma = false;
@@ -575,7 +580,11 @@ export class CharSheet {
     }
     const pages = { 1: 1, 2: 2, 3: 3, 4: 4, Digit1: 1, Digit2: 2, Digit3: 3, Digit4: 4 };
     const p = pages[action];
-    if (p) { this.page = this.page === p ? 0 : p; return; }
+    if (p) { this.page = this.page === p ? 0 : p; this.miscPage = 0; return; }
+    if (this.page === 4 && this._miscPageRow) {
+      if (action === 'ArrowLeft' || action === 'BracketLeft') { this.miscPage = (this.miscPage + this._miscTotalPages - 1) % this._miscTotalPages; return; }
+      if (action === 'ArrowRight' || action === 'BracketRight') { this.miscPage = (this.miscPage + 1) % this._miscTotalPages; return; }
+    }
     if (this.page && (action === 'KeyM' || action === 'm')) { this._masterSkillsPrompt(); return; }   // SOFTCAP3: the skill page's Master Skills row
     if (this.page && this._pathRow && (action === 'KeyS' || action === 's')) { this._pathPrompt(); return; }   // SCHOOLS1: and its Specialisation row
     if (this.page && this._martialRow && (action === 'KeyW' || action === 'w')) { this._martialPrompt(); return; }   // MARTIAL1: and its Martial row
@@ -632,7 +641,8 @@ export class CharSheet {
     if (this.page && this._masterRow && inRect(this._masterRow, vx, vy)) { audio.playOneShot(SOUND.ButtonClick, 1); this._masterSkillsPrompt(); return true; }
     if (this.page && this._pathRow && inRect(this._pathRow, vx, vy)) { audio.playOneShot(SOUND.ButtonClick, 1); this._pathPrompt(); return true; }   // SCHOOLS1
     if (this.page && this._martialRow && inRect(this._martialRow, vx, vy)) { audio.playOneShot(SOUND.ButtonClick, 1); this._martialPrompt(); return true; }   // MARTIAL1
-    if (this.page) { this.page = 0; return true; }
+    if (this.page === 4 && this._miscPageRow && inRect(this._miscPageRow, vx, vy)) { audio.playOneShot(SOUND.ButtonClick, 1); this.miscPage = (this.miscPage + 1) % (this._miscTotalPages || 1); return true; }
+    if (this.page) { this.page = 0; this.miscPage = 0; return true; }
     const R = CHARSHEET_RECTS;
     // The rollout's own hit rects, while it is mounted: the eight stat
     // select buttons (StatsRollout.cs:110-131) and the spinner's two
@@ -848,8 +858,15 @@ export class CharSheet {
     const ids = this.page <= 3 ? career[this.page - 1]
       : allActiveSkillIds().filter((id) => !inCareer.has(id));
     const twoColumn = this.page === 4;   // :835 is the only caller that passes true
-    const showHth = ids.includes(SKILLS.HandToHand);
-    const lines = (twoColumn ? Math.ceil(ids.length / 2) : ids.length) + (showHth ? 1 : 0);
+    const totalPages = twoColumn && ids.length > CLASSIC_MISC_PER_PAGE ? Math.ceil(ids.length / CLASSIC_MISC_PER_PAGE) : 1;
+    this._miscTotalPages = totalPages;
+    if (this.miscPage >= totalPages) this.miscPage = 0;
+    const visibleIds = totalPages > 1
+      ? ids.slice(this.miscPage * CLASSIC_MISC_PER_PAGE, (this.miscPage + 1) * CLASSIC_MISC_PER_PAGE)
+      : ids;
+    const hasPagination = totalPages > 1;
+    const showHth = visibleIds.includes(SKILLS.HandToHand);
+    const lines = (twoColumn ? Math.ceil(visibleIds.length / 2) : visibleIds.length) + (showHth ? 1 : 0);
     // SCHOOLS1: the Specialisation row under it, while Master Skills is in force and a path is chosen or open
     // GROWTH4 (bible/10-UI/Growth.md section 7): where the guide opens (the enhanced pause's Growth tab - a document), the
     // row stands whenever this class can ever meet a path: S reads them all, opened or not
@@ -863,7 +880,7 @@ export class CharSheet {
     const martialText = martialPathOf(e) && masterSkillsActive(e) ? t('martial.sheet.chosen', '{name}  (W)', { name: martialPathOf(e).name })
       : masterSkillsActive(e) && martialChoices(e).length ? t('martial.sheet.choose', 'Martial specialization  (W)')
         : guide && martialPossible(e) ? t('martial.sheet.guide', 'Martial paths  (W)') : null;
-    const h = (lines + 1 + (pathText ? 1 : 0) + (martialText ? 1 : 0)) * 9 + 14;   // SOFTCAP3: + the Master Skills row under the skills
+    const h = (lines + 1 + (hasPagination ? 1 : 0) + (pathText ? 1 : 0) + (martialText ? 1 : 0)) * 9 + 14;   // SOFTCAP3: + the Master Skills row under the skills
     const w = twoColumn ? 246 : 130;
     const x = twoColumn ? Math.floor((320 - w) / 2) : 8;
     const y = twoColumn ? Math.floor((200 - h) / 2) : Math.min(100, 198 - h);   // AUDIT MARTIAL L4 L1: never past the screen's foot (Minor, Hand-to-Hand among them, both specialisation rows: 204 of 200)
@@ -878,7 +895,7 @@ export class CharSheet {
     // (:321), Color32(178,207,255,255) (DaggerfallUI.cs:66), so a
     // recently-raised row is pale BLUE here rather than the orange
     // DaggerfallHighlightTextColor (:54) this used to draw.
-    ids.forEach((id, i) =>
+    visibleIds.forEach((id, i) =>
       shadowText(renderer, font, `${skillName(id)} ${skillValueText(e, id)}%`,   // AUDIT 65 CV-1: GetSkillSummary's value token is GetLiveSkillValue (TextProvider.cs:503), not the permanent array
         m, x + 4 + (twoColumn && i % 2 ? 136 : 0), y + 13 + (twoColumn ? Math.floor(i / 2) : i) * 9,
         { color: getSkillRecentlyIncreased(e, id) ? SKILL_DIALOG_HIGHLIGHT_COLOR : isMasteredSkill(e, id) ? [0.95, 0.84, 0.48, 1] : [0.9, 0.9, 0.85, 1] }));   // SOFTCAP4: a mastered skill in gold
@@ -888,10 +905,16 @@ export class CharSheet {
         formatText(localizedText('hthDamageFormatString', '{0} dmg: {1}-{2}'), SKILL_NAMES[SKILLS.HandToHand], handToHandMinDamage(v), handToHandMaxDamage(v)),
         m, x + 4, y + 13 + (lines - 1) * 9, { color: [0.9, 0.9, 0.85, 1] });
     }
+    this._miscPageRow = null;
+    if (hasPagination) {
+      const py = y + 13 + lines * 9;
+      shadowText(renderer, font, `Page ${this.miscPage + 1}/${totalPages}  (<-/->)`, m, x + 4, py, { color: [0.86, 0.73, 0.35, 1] });
+      this._miscPageRow = [x, py - 1, w, 9];
+    }
     // SOFTCAP3: THE MASTER SKILLS ROW - its state and its key, in the dialog's highlight gold; a click on it or M
     // asks in DFU's Yes/No box (the rest of the plate still closes on a click, as ShowSkillsDialog's box does)
     // SOFTCAP4: on a CAREER page, with Master Skills in force, the row is that group's masteries (3/2/1 - MASTER-THREE)
-    const my = y + 13 + lines * 9;
+    const my = y + 13 + (lines + (hasPagination ? 1 : 0)) * 9;
     const grp = ['primary', 'major', 'minor'][this.page - 1] ?? null;
     const slots = grp && masterSkillsActive(e) ? masterySlots(e, grp) : null;
     shadowText(renderer, font, slots ? `Mastered ${slots.used}/${slots.max}  (M)` : `${masterSkillsStatusText(e)}  (M)`, m, x + 4, my, { color: [0.86, 0.73, 0.35, 1] });

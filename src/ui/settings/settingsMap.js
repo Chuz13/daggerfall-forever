@@ -553,6 +553,9 @@ export const CATEGORIES = Object.freeze([
       'feat:mini-dungeons-loot-quality',
       'feat:mini-dungeons-enemy-chance',
     ]),
+    sec('customSkills', () => t('settings.sec.customSkills', 'Custom Skills'), [
+      'feat:dff-armor-skills',
+    ]),
   ]),
 ]);
 
