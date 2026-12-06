@@ -385,6 +385,75 @@ export function getEventReputationSpec(eventId) {
 }
 
 /**
+ * Resolves planned skirmish reputation entries without mutating `player`.
+ * @param {any} player
+ * @param {{ eventId?: string|null, regionIndex: number, enemyRegionIndex?: number|null, repF1Delta?: number, repF2Delta?: number }} params
+ * @returns {{ planned: AppliedReputationEntry[], netLocalLegalDelta: number }}
+ */
+export function previewSkirmishReputationOutcome(
+  player,
+  { eventId = null, regionIndex, enemyRegionIndex = null, repF1Delta = 0, repF2Delta = 0 },
+) {
+  /** @type {AppliedReputationEntry[]} */
+  const planned = [];
+  let netLocalLegalDelta = 0;
+  if (!player || typeof player !== 'object') {
+    return { planned, netLocalLegalDelta };
+  }
+
+  const spec = getEventReputationSpec(eventId);
+
+  /**
+   * @param {readonly ReputationTargetSpec[]} targets
+   * @param {number} baseDelta
+   */
+  const collectTargets = (targets, baseDelta) => {
+    if (!Number.isFinite(baseDelta) || baseDelta === 0 || !Array.isArray(targets) || targets.length === 0) return;
+    for (const target of targets) {
+      const delta = scaleRepDelta(baseDelta, target.scale ?? 1);
+      if (delta === 0) continue;
+
+      if (target.kind === 'legal') {
+        const targetReg = resolveLegalTargetRegion(target, regionIndex, enemyRegionIndex);
+        if (targetReg === null) continue;
+        if (targetReg === regionIndex) {
+          netLocalLegalDelta += delta;
+        }
+        planned.push({
+          kind: 'legal',
+          targetKey: `legal:${targetReg}`,
+          regionIndex: targetReg,
+          label: formatReputationTargetLabel(target, { regionIndex, enemyRegionIndex }),
+          delta,
+        });
+      } else if (target.kind === 'sgroup') {
+        planned.push({
+          kind: 'sgroup',
+          targetKey: `sgroup:${target.group}`,
+          group: target.group,
+          label: formatReputationTargetLabel(target, { regionIndex, enemyRegionIndex }),
+          delta,
+        });
+      } else if (target.kind === 'faction') {
+        if (!player.factionRep?.dict) continue;
+        planned.push({
+          kind: 'faction',
+          targetKey: `faction:${target.factionId}`,
+          factionId: target.factionId,
+          label: formatReputationTargetLabel(target, { regionIndex, enemyRegionIndex }),
+          delta,
+        });
+      }
+    }
+  };
+
+  collectTargets(spec.f1, repF1Delta);
+  collectTargets(spec.f2, repF2Delta);
+
+  return { planned, netLocalLegalDelta };
+}
+
+/**
  * Applies skirmish choice reputation deltas to real canonical channels (legalRep, sGroupReputations, factionRep).
  * Never sums opposing sides into the same region's legalRep and emits no entries for `NONE` monster/beast sides.
  *
@@ -403,63 +472,34 @@ export function applySkirmishReputationOutcome(
     return { applied, netLocalLegalDelta };
   }
 
-  const spec = getEventReputationSpec(eventId);
+  const { planned } = previewSkirmishReputationOutcome(player, {
+    eventId,
+    regionIndex,
+    enemyRegionIndex,
+    repF1Delta,
+    repF2Delta,
+  });
 
-  /**
-   * @param {readonly ReputationTargetSpec[]} targets
-   * @param {number} baseDelta
-   */
-  const applyTargets = (targets, baseDelta) => {
-    if (!Number.isFinite(baseDelta) || baseDelta === 0 || !Array.isArray(targets) || targets.length === 0) return;
-    for (const target of targets) {
-      const delta = scaleRepDelta(baseDelta, target.scale ?? 1);
-      if (delta === 0) continue;
-
-      if (target.kind === 'legal') {
-        const targetReg = resolveLegalTargetRegion(target, regionIndex, enemyRegionIndex);
-        if (targetReg === null) continue;
-        adjustRegionalLegalRep(player, targetReg, delta);
-        if (targetReg === regionIndex) {
-          netLocalLegalDelta += delta;
-        }
-        applied.push({
-          kind: 'legal',
-          targetKey: `legal:${targetReg}`,
-          regionIndex: targetReg,
-          label: formatReputationTargetLabel(target, { regionIndex, enemyRegionIndex }),
-          delta,
-        });
-      } else if (target.kind === 'sgroup') {
-        adjustSocialGroupRep(player, target.group, delta);
-        applied.push({
-          kind: 'sgroup',
-          targetKey: `sgroup:${target.group}`,
-          group: target.group,
-          label: formatReputationTargetLabel(target, { regionIndex, enemyRegionIndex }),
-          delta,
-        });
-      } else if (target.kind === 'faction') {
-        if (!player.factionRep?.dict) continue;
-        let ok = false;
-        try {
-          ok = Boolean(changeReputation(player.factionRep, target.factionId, delta, true));
-        } catch {
-          ok = false;
-        }
-        if (!ok) continue;
-        applied.push({
-          kind: 'faction',
-          targetKey: `faction:${target.factionId}`,
-          factionId: target.factionId,
-          label: formatReputationTargetLabel(target, { regionIndex, enemyRegionIndex }),
-          delta,
-        });
+  for (const entry of planned) {
+    if (entry.kind === 'legal' && entry.regionIndex != null) {
+      adjustRegionalLegalRep(player, entry.regionIndex, entry.delta);
+      if (entry.regionIndex === regionIndex) {
+        netLocalLegalDelta += entry.delta;
       }
+      applied.push(entry);
+    } else if (entry.kind === 'sgroup' && entry.group != null) {
+      adjustSocialGroupRep(player, entry.group, entry.delta);
+      applied.push(entry);
+    } else if (entry.kind === 'faction' && entry.factionId != null) {
+      let ok = false;
+      try {
+        ok = Boolean(changeReputation(player.factionRep, entry.factionId, entry.delta, true));
+      } catch {
+        ok = false;
+      }
+      if (ok) applied.push(entry);
     }
-  };
-
-  applyTargets(spec.f1, repF1Delta);
-  applyTargets(spec.f2, repF2Delta);
+  }
 
   return { applied, netLocalLegalDelta };
 }

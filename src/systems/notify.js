@@ -172,9 +172,9 @@ export function mountWindow(win, { push = true } = {}) {
  * @param {boolean} [opts.push]              PushWindow over the open window (UserInterfaceManager.cs:79-91), which is what every DaggerfallUI.MessageBox does (ROAD-B B5's law); false is CloseWindow-then-Push, for a caller that means to dispatch the window it stands in
  * @returns {MessageBoxHandle}               `mounted` false when no presenter took it (it went to the HUD line); the chain is then a no-op, never a throw (AUDIT ENH-NOTICE3 F7 - the status chains call addNext without looking)
  */
-export function messageBox(text, { highlightColor = undefined, previousWindow = true, push = true } = {}) {
+export function messageBox(text, { highlightColor = undefined, previousWindow = true, push = true, minDisplayMs = 0 } = {}) {
   const rows = toRows(text);
-  const win = new ActionTextBox(rows, { highlightColor, previousWindow });
+  const win = new ActionTextBox(rows, { highlightColor, previousWindow, minDisplayMs });
   const handle = {
     addNext(next) {
       win.addNext(toRows(next));

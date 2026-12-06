@@ -282,9 +282,16 @@ test('Undead Horde: Urban Choice 2 & Wilderness Choice 3 grant reagent to player
   const urbanChoice = urban.getOpenedChoice();
   assert.ok(urbanChoice, 'Urban horde opens ChoiceWindow');
   urbanChoice.options[1].action();
-  assert.equal(totalItems(), 1, 'Urban Choice 2 grants 1 reagent item');
-  assert.ok(player.legalRep[17] < 0, 'Living legal rep decreases');
-  assert.ok(player.sGroupReputations[0] < 0, 'Commoners rep decreases');
+  assert.equal(totalItems(), 0, 'Urban Choice 2 defers reagent until victory');
+  assert.equal(player.legalRep[17] ?? 0, 0, 'Urban Choice 2 defers legal rep until victory');
+  const urbanSite = urban.host.getActiveSite();
+  for (const f of urbanSite.foes) {
+    if (f.livingRole === 'skirmish_guard') f.dead = true;
+  }
+  urban.host.frame(1.1);
+  assert.equal(totalItems(), 1, 'Urban Choice 2 grants 1 reagent item after victory');
+  assert.ok(player.legalRep[17] < 0, 'Living legal rep decreases after victory');
+  assert.ok(player.sGroupReputations[0] < 0, 'Commoners rep decreases after victory');
   assert.equal(player.sGroupReputations[5] ?? 0, 0, 'SupernaturalBeings rep is untouched');
 
   // 2. Wilderness Choice 3 (Dark Arts pact)

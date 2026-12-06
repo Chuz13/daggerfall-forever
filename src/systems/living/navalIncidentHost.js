@@ -126,15 +126,16 @@ export function resolveSideChoice(plan, choice, playerEntity = null, rng = Math.
       : choice === NAVAL_CHOICE.PIRATES
         ? SKILLS.Streetwise
         : SKILLS.Mercantile;
-  const rollResult = playerEntity
-    ? resolveLivingRoll({
-        formulaId: choice === NAVAL_CHOICE.PIRATES ? 'STREETWISE_LEVERAGE' : 'SOCIAL_DIPLOMACY',
-        playerEntity,
-        skillId,
-        difficulty: 45,
-        rng,
-      })
-    : null;
+  const rollResult =
+    playerEntity && choice !== NAVAL_CHOICE.NEUTRAL
+      ? resolveLivingRoll({
+          formulaId: choice === NAVAL_CHOICE.PIRATES ? 'STREETWISE_LEVERAGE' : 'SOCIAL_DIPLOMACY',
+          playerEntity,
+          skillId,
+          difficulty: 45,
+          rng,
+        })
+      : null;
 
   const out = {
     lawHostileToPlayer: false,
@@ -154,8 +155,6 @@ export function resolveSideChoice(plan, choice, playerEntity = null, rng = Math.
     out.lawHostileToPlayer = true;
     out.underworldRep = rollResult?.isTriumph ? 8 : 5;
     out.regionalBountyIssued = !rollResult?.isTriumph;
-  } else {
-    out.scavenge = true; // watch the battle, scavenge wreckage and cargo
   }
   return out;
 }

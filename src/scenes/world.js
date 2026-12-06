@@ -4406,6 +4406,11 @@ export async function bootWorld(canvas, renderer, params, status) {
       travelOptions?.messages?.pauseTravel?.();
       townTalk.showOverlay(new ChoiceWindow({ lines: spec.lines, options: spec.options }));
     },
+    showNotice: (rows, opts) => {
+      resetTimeScale();
+      travelOptions?.messages?.pauseTravel?.();
+      return messageBox(rows, opts);
+    },
     openLivingActor: (rec) => openLivingSiteActor(rec),
     playSound: (id) => audio?.playOneShot?.(id, 0.75),
     myId: () => (online?.id ?? 'player'),

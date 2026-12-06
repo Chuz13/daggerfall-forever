@@ -96,6 +96,7 @@ export class ActionTextBox {
       pauseWhileOpen = true,
       noticeHint = undefined,
       onClose = null,
+      minDisplayMs = 0,
     } = {},
   ) {
     this.onClose = typeof onClose === 'function' ? onClose : null;
@@ -106,6 +107,8 @@ export class ActionTextBox {
     this.previousWindow = previousWindow;
     this.pauseWhileOpen = pauseWhileOpen;
     this.noticeHint = noticeHint;
+    this._minDisplayMs = Math.max(0, Number(minDisplayMs) || 0);
+    this._openedAt = this._minDisplayMs > 0 ? Date.now() : 0;
   }
 
   /** The box was REPLACED rather than dismissed - a host's showOverlay
@@ -132,6 +135,9 @@ export class ActionTextBox {
   }
 
   input() {
+    if (this._minDisplayMs > 0 && Date.now() - this._openedAt < this._minDisplayMs) {
+      return;
+    }
     if (this._next.length) {
       this.lines = this._next.shift();
       return;

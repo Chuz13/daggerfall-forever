@@ -741,11 +741,19 @@ describe('Living Tamriel Playable Beta — Steps 1–3 Wiring', () => {
     afloat = true;
     setRegionCrisis(17, 'WAR', 'MID');
     host.frame(1.1);
+    await Promise.resolve();
+    await Promise.resolve();
     assert.ok(choiceSpec, 'Sailing in a crisis region triggers Naval Squadron ChoiceWindow');
     assert.equal(choiceSpec.options.length, 3);
     const repBefore = player.regionalReputations[17] || 0;
     choiceSpec.options[0].action(); // Join Navy
-    assert.ok(player.regionalReputations[17] > repBefore, 'Joining Provincial Navy grants positive regional reputation');
+    assert.equal(player.regionalReputations[17] || 0, repBefore, 'Joining Provincial Navy defers regional reputation until victory');
+    const navSite = host.getActiveSite();
+    for (const f of navSite.foes) {
+      if (f.livingRole === 'naval_pirate') f.dead = true;
+    }
+    host.frame(1.1);
+    assert.ok(player.regionalReputations[17] > repBefore, 'Defeating pirate squadron grants positive regional reputation');
   });
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -1168,6 +1176,9 @@ describe('Living Tamriel Playable Beta — Steps 1–3 Wiring', () => {
     };
 
     const host = createLivingSceneHost({
+      feet: () => [0, 0, 0],
+      ready: () => false,
+      afloat: () => true,
       playerEntity: () => player,
       regionIndex: () => 17,
       clock: () => 600,
@@ -1203,10 +1214,16 @@ describe('Living Tamriel Playable Beta — Steps 1–3 Wiring', () => {
     assert.equal(choicesOpened.length, 1, 'Naval squadron standBlueprint immediately opens side choice window');
     assert.equal(choicesOpened[0].options.length, 3, 'Presents 3 naval allegiances: Law, Pirates, Neutral');
 
-    // 2. Selecting Option 1 (Law) allies law foes and directs pirate ships to player
+    // 2. Selecting Option 1 (Law) allies law foes and directs pirate ships to player (rep deferred until victory)
     choicesOpened[0].options[0].action();
-    assert.equal(player.regionalReputations[17], 5, 'Joining Law awards +5 regional reputation');
+    assert.equal(player.regionalReputations[17], 0, 'Joining Law defers regional reputation until naval victory');
     assert.equal(site.navalSquadron.pirateShips[0].ship.target, 'player', 'Pirate ships target player');
+    site.navalSquadron.pirateShips[0].ship.damage = { state: 'sunk' };
+    for (const f of site.foes) {
+      if (f.livingRole === 'naval_pirate') f.dead = true;
+    }
+    host.frame(1.1);
+    assert.equal(player.regionalReputations[17], 5, 'Defeating pirate squadron awards +5 regional reputation');
 
     // 3. Console Commands: time add & crisis status
     const { getConsoleCommand } = await import('../../src/systems/consoleCommands.js');

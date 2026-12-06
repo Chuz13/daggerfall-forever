@@ -63,7 +63,7 @@ test('LT-05: side choice sets allies, hostility, underworld rep and bounty', () 
   assert.equal(pir.regionalBountyIssued, true);
 
   const neu = resolveSideChoice(mk(), NAVAL_CHOICE.NEUTRAL);
-  assert.equal(neu.scavenge, true);
+  assert.equal(neu.scavenge, false);
   assert.equal(neu.lawHostileToPlayer || neu.piratesHostileToPlayer, false);
 });
 

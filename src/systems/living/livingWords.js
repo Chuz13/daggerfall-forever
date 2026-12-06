@@ -557,9 +557,25 @@ export const LIVING_WORDS = Object.freeze({
   eventNeutral: () =>
     t('living.event.neutral', 'You chose not to intervene. The skirmish runs its course.'),
   eventJoinedWatch: () =>
-    t('living.event.joinedWatch', 'You joined the City Watch! Defend the town against the rebels! (+5 Regional Rep)'),
+    t('living.event.joinedWatch', 'You joined the City Watch! Defend the town against the rebels!'),
   eventJoinedRebels: () =>
-    t('living.event.joinedRebels', 'You joined the Insurgents! Overthrow the guards! (-15 Regional Rep)'),
+    t('living.event.joinedRebels', 'You joined the Insurgents! Overthrow the guards!'),
+  eventRewardPending: (summary = 'reward') =>
+    t('living.event.rewardPending', 'Reward upon victory: {summary}.', { summary }),
+  eventRewardPendingNone: () =>
+    t('living.event.rewardPendingNone', 'Resolve the conflict to complete this event.'),
+  eventResolvedHeader: (name = 'Event') =>
+    t('living.event.resolvedHeader', 'EVENT COMPLETED: {name}', { name }),
+  eventResolvedVictory: (side = 'Defenders') =>
+    t('living.event.resolvedVictory', 'The conflict is resolved — [{side}] prevailed!', { side }),
+  eventResolvedVictorySole: () =>
+    t('living.event.resolvedVictorySole', 'The foes are defeated and the conflict is resolved!'),
+  eventResolvedPeace: (f1 = 'Defenders', f2 = 'Attackers') =>
+    t('living.event.resolvedPeace', 'The conflict between [{f1}] and [{f2}] has been settled peacefully.', { f1, f2 }),
+  eventRewardsHeading: () =>
+    t('living.event.rewardsHeading', 'Rewards received:'),
+  eventAbandoned: () =>
+    t('living.event.abandoned', 'You left the skirmish unfinished — the promised reward is lost.'),
   eventChosenChaos: () =>
     t('living.event.chosenChaos', 'You choose Chaos! Both sides remain neutral to you unless struck, and crossfire is not a crime.'),
   skirmishStatueToppled: () =>

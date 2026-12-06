@@ -14,7 +14,8 @@
 // ═══════════════════════════════════════════════════════════════════════════════
 
 import { CLIMATES } from '../../formats/mapsFile.js';
-import { t } from '../textManager.js';
+import { REGION_NAMES } from '../../formats/mapsTables.js';
+import { t, getLocalizedRegionName } from '../textManager.js';
 import { adoptLight } from '../../render/lightId.js';
 import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
 import { SEASONS, seasonValue, dateFromClassicMinutes } from '../gameDate.js';
@@ -74,7 +75,9 @@ import {
   SKIRMISH_TEAMS,
 } from './urbanDirector.js';
 import { resolveCrisisChoiceCheck, getEventDisplayName, SKIRMISH_PROP_THEME } from './crisisRegistry.js';
-import { applySkirmishReputationOutcome } from './skirmishReputation.js';
+import { applySkirmishReputationOutcome, previewSkirmishReputationOutcome } from './skirmishReputation.js';
+import { messageBox } from '../notify.js';
+import { recordWorldEvent } from '../gameLog.js';
 import {
   LIVING_ROLL_DEGREE,
   LIVING_FORMULAS,
@@ -2055,15 +2058,15 @@ export {
 };
 
 function applyTownProsperityDelta(mapId, townName, shift, nowMin, say) {
-  if (mapId == null || !shift) return;
+  if (mapId == null || !shift) return null;
   const day = Math.floor((Number(nowMin) || 0) / 1440);
   const res = shiftSettlementProsperity(mapId, shift, day);
-  if (!res.applied) return;
-  if (res.applied > 0) {
-    say?.(townName ? LIVING_WORDS.prosperityImproved(townName, res.applied) : LIVING_WORDS.prosperityGenericImproved(res.applied), 5);
-  } else {
-    say?.(townName ? LIVING_WORDS.prosperityDeclined(townName, res.applied) : LIVING_WORDS.prosperityGenericDeclined(res.applied), 5);
-  }
+  if (!res.applied) return null;
+  const msg = res.applied > 0
+    ? (townName ? LIVING_WORDS.prosperityImproved(townName, res.applied) : LIVING_WORDS.prosperityGenericImproved(res.applied))
+    : (townName ? LIVING_WORDS.prosperityDeclined(townName, res.applied) : LIVING_WORDS.prosperityGenericDeclined(res.applied));
+  say?.(msg, 5);
+  return msg;
 }
 
 /**
@@ -2423,6 +2426,100 @@ export function createLivingSceneHost(deps) {
   let companionId = /** @type {number|string|null} */ (null);
   let companionDisplayName = 'Adventurer';
   let companionSpawning = false;
+  const noticeDelayS = Number.isFinite(deps.noticeDelayS) ? Math.max(0, deps.noticeDelayS) : 0.75;
+  const noticeGuardMs = Number.isFinite(deps.noticeGuardMs) ? Math.max(0, deps.noticeGuardMs) : 400;
+  let pendingNotice = /** @type {{ rows: string[], delayLeftS: number, minDisplayMs: number } | null} */ (null);
+
+  function presentNotice(rows, minDisplayMs) {
+    if (!Array.isArray(rows) || rows.length === 0) return;
+    if (typeof deps.showNotice === 'function') {
+      deps.showNotice(rows, { minDisplayMs });
+    } else {
+      messageBox(rows, { minDisplayMs });
+    }
+  }
+
+  function queueEventNotice(rows, { immediate = false, logText = '' } = {}) {
+    if (!Array.isArray(rows) || rows.length === 0) return;
+    const cleaned = [];
+    for (const r of rows) {
+      if (r === '' && cleaned.length > 0 && cleaned[cleaned.length - 1] !== '') {
+        cleaned.push('');
+      } else if (typeof r === 'string' && r.length > 0) {
+        cleaned.push(r);
+      }
+    }
+    while (cleaned.length > 0 && cleaned[cleaned.length - 1] === '') cleaned.pop();
+    if (cleaned.length === 0) return;
+    recordWorldEvent('living', logText || cleaned.filter(Boolean).join(' — '));
+    if (immediate) {
+      const guard = Math.min(250, noticeGuardMs);
+      Promise.resolve().then(() => presentNotice(cleaned, guard));
+      return;
+    }
+    if (noticeDelayS <= 0) {
+      presentNotice(cleaned, noticeGuardMs);
+      return;
+    }
+    pendingNotice = { rows: cleaned, delayLeftS: noticeDelayS, minDisplayMs: noticeGuardMs };
+  }
+
+  function formatPromisedSummary({
+    goldReward = 0,
+    repEntries = [],
+    faithReward = 0,
+    infReward = 0,
+    reagent = false,
+    custom = [],
+  } = {}) {
+    const parts = [];
+    if (goldReward > 0) parts.push(LIVING_WORDS.notifyGoldGained(goldReward));
+    if (faithReward > 0) parts.push(`+${faithReward} Faith`);
+    if (infReward > 0) parts.push(`+${infReward}% Inf.`);
+    for (const entry of repEntries) {
+      if (!entry || !entry.delta) continue;
+      if (entry.delta > 0) parts.push(LIVING_WORDS.notifyRepGained(entry.label, entry.delta));
+      else parts.push(LIVING_WORDS.notifyRepLost(entry.label, entry.delta));
+    }
+    if (reagent) parts.push(LIVING_WORDS.hordeReagentReceived('Dark Reagent'));
+    for (const c of custom) {
+      if (c) parts.push(c);
+    }
+    return parts.join(', ');
+  }
+
+  function buildCompletedNoticeRows({ eventName, summaryLine, extraLines = [], rewardLines = [] }) {
+    const rows = [LIVING_WORDS.eventResolvedHeader(eventName), summaryLine];
+    for (const line of extraLines) {
+      if (line) rows.push(line);
+    }
+    const nonEmptyRewards = rewardLines.filter(Boolean);
+    if (nonEmptyRewards.length > 0) {
+      rows.push('');
+      rows.push(LIVING_WORDS.eventRewardsHeading());
+      for (const r of nonEmptyRewards) {
+        rows.push(`• ${r}`);
+      }
+    }
+    return rows;
+  }
+
+  function makeWarPendingOutcome(warDesc, side, player) {
+    if (!warDesc) return null;
+    const isDivine = warDesc.warKind === 'divine' && isAscendedGod(player);
+    const sideAName = warDesc.sideAName ?? 'Vanguard';
+    const sideBName = warDesc.sideBName ?? 'Warband';
+    return {
+      kind: LIVING_SITE_KINDS.WAR_SKIRMISH,
+      targetSide: side === 'sideA' ? 'rebels' : 'guards',
+      allySide: side === 'sideA' ? 'guards' : 'rebels',
+      allyLabel: side === 'sideA' ? sideAName : sideBName,
+      foeLabel: side === 'sideA' ? sideBName : sideAName,
+      side,
+      isDivine,
+      warDesc,
+    };
+  }
 
   function dismissCompanionBody() {
     const old = companionFoe;
@@ -2771,7 +2868,7 @@ export function createLivingSceneHost(deps) {
     return best;
   }
 
-  function grantHordeReagent(player, rngFn = Math.random) {
+  function grantHordeReagent(player, rngFn = Math.random, { silent = false } = {}) {
     if (!player) return null;
     if (!Array.isArray(player.items)) player.items = [];
     const lootList = buildNecromancerBossLoot({
@@ -2787,7 +2884,9 @@ export function createLivingSceneHost(deps) {
     if (!gift) return null;
     addItem(player.items, gift);
     deps.surfacePlayer?.();
-    deps.say(LIVING_WORDS.hordeReagentReceived(gift.shortName || gift.name || 'Dark Reagent'), 5);
+    if (!silent) {
+      deps.say(LIVING_WORDS.hordeReagentReceived(gift.shortName || gift.name || 'Dark Reagent'), 5);
+    }
     return gift;
   }
 
@@ -3291,7 +3390,14 @@ export function createLivingSceneHost(deps) {
                 const res = resolveHoldupKinPeace({ playerEntity: player, recognition: kinRec });
                 if (res.goldDelta > 0) {
                   deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
-                  deps.say(LIVING_WORDS.holdupKingpinResTribute(res.goldDelta), 6);
+                  queueEventNotice(
+                    buildCompletedNoticeRows({
+                      eventName: titleText,
+                      summaryLine: LIVING_WORDS.holdupKingpinResTribute(res.goldDelta),
+                      rewardLines: [LIVING_WORDS.notifyGoldGained(res.goldDelta)],
+                    }),
+                    { immediate: true },
+                  );
                 } else {
                   deps.say(LIVING_WORDS.holdupKinResPeace(), 6);
                 }
@@ -3372,8 +3478,35 @@ export function createLivingSceneHost(deps) {
           deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
         }
 
-        for (const line of messageLines(fledCount)) {
-          if (line) deps.say(line, 6);
+        const linesOut = messageLines(fledCount).filter(Boolean);
+        const holdupRegLabel = getLocalizedRegionName(regIdx, () => REGION_NAMES[regIdx] ?? 'Region');
+        const isRewardedPeace =
+          !res.startHostile &&
+          (res.outcome === HOLDUP_OUTCOME.PEACE_REWARDED ||
+            res.outcome === HOLDUP_OUTCOME.INTIMIDATED_LOOT ||
+            res.outcome === HOLDUP_OUTCOME.MAGIC_FLED_LOOT ||
+            res.outcome === HOLDUP_OUTCOME.ESCAPED_PICKPOCKET);
+
+        if (isRewardedPeace) {
+          const rew = [];
+          if (res.goldDelta > 0) rew.push(LIVING_WORDS.notifyGoldGained(res.goldDelta));
+          if (res.repDelta > 0) rew.push(LIVING_WORDS.notifyRepGained(holdupRegLabel, res.repDelta));
+          queueEventNotice(
+            buildCompletedNoticeRows({
+              eventName: titleText,
+              summaryLine: linesOut[0] || LIVING_WORDS.eventResolvedVictorySole(),
+              extraLines: linesOut.slice(1),
+              rewardLines: rew,
+            }),
+            { immediate: true },
+          );
+        } else {
+          for (const line of linesOut) {
+            deps.say(line, 6);
+          }
+          if (res.startHostile && res.outcome !== HOLDUP_OUTCOME.FIGHT_ENRAGED) {
+            deps.say(LIVING_WORDS.eventRewardPending(LIVING_WORDS.notifyRepGained(holdupRegLabel, 2)), 5);
+          }
         }
 
         if (res.startHostile) {
@@ -3546,6 +3679,8 @@ export function createLivingSceneHost(deps) {
       deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);
       const nemesis = s.blueprint.meta?.nemesis;
       if (!nemesis) return;
+      const nemBounty = Math.max(150, Number(nemesis.contractBounty ?? 250));
+      const nemPendingLine = LIVING_WORDS.eventRewardPending(LIVING_WORDS.notifyGoldGained(nemBounty));
       deps.openChoice({
         lines: [
           `${nemesis.name} (${nemesis.factionName ? `${nemesis.factionName} — ` : ''}${nemesis.archetype || LIVING_WORDS.nemesisBountyHunter()}): "${LIVING_WORDS.nemesisMotive(nemesis.archetype)}"`,
@@ -3558,6 +3693,7 @@ export function createLivingSceneHost(deps) {
             action: () => {
               const res = resolveNemesisConfrontation(player, nemesis, 'taunt', rng);
               deps.say(res.message, 5);
+              deps.say(nemPendingLine, 5);
               if (res.resolution === NEMESIS_RESOLUTION.SOLO_DUEL_ACCEPTED) {
                 // Remove minions so only the Nemesis fights 1v1!
                 for (const f of s.foes) {
@@ -3577,14 +3713,26 @@ export function createLivingSceneHost(deps) {
             label: `2. ${LIVING_WORDS.nemesisOptionEtiquette()}`,
             action: () => {
               const res = resolveNemesisConfrontation(player, nemesis, 'etiquette', rng);
-              deps.say(res.message, 5);
               if (
                 res.resolution === NEMESIS_RESOLUTION.PACIFIED ||
                 res.resolution === NEMESIS_RESOLUTION.LUCK_SAVED
               ) {
                 setSiteHostile(s, false);
-                if (res.resolution === NEMESIS_RESOLUTION.PACIFIED && player) recordNemesisDefeated(player);
+                if (res.resolution === NEMESIS_RESOLUTION.PACIFIED && player) {
+                  recordNemesisDefeated(player);
+                  queueEventNotice(
+                    buildCompletedNoticeRows({
+                      eventName: nemesis.name,
+                      summaryLine: res.message,
+                    }),
+                    { immediate: true },
+                  );
+                } else {
+                  deps.say(res.message, 5);
+                }
               } else {
+                deps.say(res.message, 5);
+                deps.say(nemPendingLine, 5);
                 setSiteHostile(s, true);
               }
             },
@@ -3594,8 +3742,8 @@ export function createLivingSceneHost(deps) {
             label: `3. ${LIVING_WORDS.nemesisOptionStreetwise()}`,
             action: () => {
               const res = resolveNemesisConfrontation(player, nemesis, 'streetwise', rng);
-              deps.say(res.message, 5);
               if (res.resolution === NEMESIS_RESOLUTION.BRIBED && player) {
+                deps.say(res.message, 5);
                 const bribeCost = Number(res.bribeGold || Math.max(50, (nemesis.level || 1) * 40));
                 player.goldPieces = Math.max(0, Number(player.goldPieces ?? 0) - bribeCost);
                 setSiteHostile(s, false);
@@ -3604,8 +3752,21 @@ export function createLivingSceneHost(deps) {
                 res.resolution === NEMESIS_RESOLUTION.LUCK_SAVED
               ) {
                 setSiteHostile(s, false);
-                if (res.resolution === NEMESIS_RESOLUTION.INTIMIDATED && player) recordNemesisDefeated(player);
+                if (res.resolution === NEMESIS_RESOLUTION.INTIMIDATED && player) {
+                  recordNemesisDefeated(player);
+                  queueEventNotice(
+                    buildCompletedNoticeRows({
+                      eventName: nemesis.name,
+                      summaryLine: res.message,
+                    }),
+                    { immediate: true },
+                  );
+                } else {
+                  deps.say(res.message, 5);
+                }
               } else {
+                deps.say(res.message, 5);
+                deps.say(nemPendingLine, 5);
                 setSiteHostile(s, true);
               }
             },
@@ -3617,6 +3778,7 @@ export function createLivingSceneHost(deps) {
               const res = resolveNemesisConfrontation(player, nemesis, 'duel', rng);
               setSiteHostile(s, true);
               deps.say(res.message, 5);
+              deps.say(nemPendingLine, 5);
             },
           },
           {
@@ -3634,6 +3796,7 @@ export function createLivingSceneHost(deps) {
               } else {
                 setSiteHostile(s, true);
                 deps.say(LIVING_WORDS.nemesisYieldBroke(nemesis.name), 5);
+                deps.say(nemPendingLine, 5);
               }
             },
           },
@@ -4082,6 +4245,7 @@ export function createLivingSceneHost(deps) {
       const evt = s.blueprint.meta?.event;
       const f1Name = s.blueprint.meta?.faction1Name ?? 'Guard';
       const f2Name = s.blueprint.meta?.faction2Name ?? 'Rebel';
+      const eventTitle = evt ? getEventDisplayName(evt) : LIVING_WORDS.urbanSkirmishPrompt();
 
       if (evt && typeof evt.getChoices === 'function') {
         const rawChoices = evt.getChoices(f1Name, f2Name);
@@ -4097,159 +4261,111 @@ export function createLivingSceneHost(deps) {
             if (checkRes.goldShortage) {
               deps.say(LIVING_WORDS.roadAdvNoGold(checkRes.goldCost), 5);
               s.skirmishStance = 'chaos';
+              s.pendingOutcome = null;
               retargetSkirmishFoes(s);
               return;
             }
 
+            if (checkRes.hasSkillCheck && !checkRes.passed) {
+              const score = checkRes.rollResult?.totalScore ?? 50;
+              const dc = checkRes.rollResult?.targetScore ?? c.skillCheck?.target ?? 50;
+              s.pendingOutcome = null;
+              if (checkRes.hostileToPlayer) {
+                s.skirmishStance = 'both_hostile';
+                retargetSkirmishFoes(s);
+                deps.say(LIVING_WORDS.rollCriticalFailure(score, dc), 5);
+              } else {
+                s.skirmishStance = 'chaos';
+                retargetSkirmishFoes(s);
+                deps.say(LIVING_WORDS.rollFailure(score, dc), 5);
+              }
+              return;
+            }
+
+            let rollMsg = '';
             if (checkRes.hasSkillCheck) {
               const score = checkRes.rollResult?.totalScore ?? 50;
               const dc = checkRes.rollResult?.targetScore ?? c.skillCheck?.target ?? 50;
-              if (!checkRes.passed) {
-                if (checkRes.hostileToPlayer) {
-                  s.skirmishStance = 'both_hostile';
-                  retargetSkirmishFoes(s);
-                  deps.say(LIVING_WORDS.rollCriticalFailure(score, dc), 5);
-                } else {
-                  s.skirmishStance = 'chaos';
-                  retargetSkirmishFoes(s);
-                  deps.say(LIVING_WORDS.rollFailure(score, dc), 5);
-                }
-                return;
-              }
-
               if (checkRes.degree === LIVING_ROLL_DEGREE.TRIUMPH) {
-                deps.say(LIVING_WORDS.rollTriumph(score, dc), 5);
+                rollMsg = LIVING_WORDS.rollTriumph(score, dc);
               } else if (checkRes.degree === LIVING_ROLL_DEGREE.PARTIAL) {
                 if (player && typeof player.fatigue === 'number') {
                   player.fatigue = Math.max(1, player.fatigue - checkRes.fatigueCost);
                 }
-                deps.say(LIVING_WORDS.rollPartial(score, dc), 5);
-                if (checkRes.fatigueCost > 0) {
-                  deps.say(LIVING_WORDS.notifyFatigueLost(checkRes.fatigueCost), 4);
-                }
+                rollMsg = LIVING_WORDS.rollPartial(score, dc);
               } else {
-                deps.say(LIVING_WORDS.rollSuccess(score, dc), 5);
+                rollMsg = LIVING_WORDS.rollSuccess(score, dc);
               }
             }
 
             if (checkRes.goldCost > 0 && player) {
               player.goldPieces = Math.max(0, (player.goldPieces ?? 0) - checkRes.goldCost);
-              deps.say(LIVING_WORDS.notifyGoldSpent(checkRes.goldCost), 4);
-            }
-            if (checkRes.goldReward > 0 && player) {
-              player.goldPieces = (player.goldPieces ?? 0) + checkRes.goldReward;
-              deps.say(LIVING_WORDS.notifyGoldGained(checkRes.goldReward), 4);
             }
 
-            const repOutcome = player
-              ? applySkirmishReputationOutcome(player, {
-                eventId: evt?.id,
-                regionIndex: regIdx,
-                enemyRegionIndex: s.blueprint?.meta?.enemyRegionIndex ?? null,
-                repF1Delta: checkRes.repF1Delta || 0,
-                repF2Delta: checkRes.repF2Delta || 0,
-              })
-              : { applied: [], netLocalLegalDelta: 0 };
-            for (const entry of repOutcome.applied) {
-              if (entry.delta > 0) {
-                deps.say(LIVING_WORDS.notifyRepGained(entry.label, entry.delta), 4);
-              } else if (entry.delta < 0) {
-                deps.say(LIVING_WORDS.notifyRepLost(entry.label, entry.delta), 4);
-              }
-            }
+            const isPeaceChoice =
+              !c.duelBossOnSuccess &&
+              (c.stance === 'peace' ||
+                c.stance === 'bribe' ||
+                c.stance === 'ransom' ||
+                c.stance === 'purify' ||
+                c.stance === 'cure' ||
+                c.stance === 'consecrate' ||
+                c.stance === 'tame' ||
+                c.stance === 'chess_move' ||
+                c.stance === 'pay_release' ||
+                c.stance === 'buy_grain' ||
+                c.stance === 'donate_rations' ||
+                c.stance === 'feed_beasts');
 
-            const totalAppliedRep = repOutcome.applied.reduce((sum, entry) => sum + entry.delta, 0);
-            recordCrisisChoiceResolution({
-              regionIndex: regIdx,
-              crisisType: s.blueprint?.meta?.crisisType || 'SKIRMISH',
-              eventId: evt?.id || 'URBAN_SKIRMISH',
-              choiceIndex: idx,
-              choiceLabel: c.text,
-              predicted: {
-                gold: (c.goldReward ?? 0) - (c.goldCost ?? 0),
-                rep: totalAppliedRep,
-                fatigue: c.fatigueCost ?? 0,
-                xp: 0,
-              },
-              applied: {
-                goldDelta: (checkRes.goldReward || 0) - (checkRes.goldCost || 0),
-                repDelta: totalAppliedRep,
-                fatigueDelta: -(checkRes.fatigueCost || 0),
-                xpGained: 0,
-              },
-            });
-
-            if (c.stance === 'defenders' || c.stance === 'bodyguard') {
-              s.skirmishStance = 'watch';
-              retargetSkirmishFoes(s);
-              applyPlayerCrisisImpact(regIdx, {
-                stance: 'defenders',
-                degree: checkRes.degree || 'SUCCESS',
-                category: evt?.category || 'WAR',
-                playerEntity: player,
-                rolls: rng,
-              });
-              deps.say(LIVING_WORDS.eventJoinedF1(f1Name), 5);
-              const loc = deps.locationRecord?.() ?? null;
-              applyTownProsperityDelta(loc?.mapTableData?.mapId, loc?.name, checkRes.degree === 'TRIUMPH' ? 2 : 1, nowMin, deps.say);
-            } else if (c.stance === 'attackers') {
-              s.skirmishStance = 'rebels';
-              retargetSkirmishFoes(s);
-              applyPlayerCrisisImpact(regIdx, {
-                stance: 'attackers',
-                degree: checkRes.degree || 'SUCCESS',
-                category: evt?.category || 'WAR',
-                playerEntity: player,
-                rolls: rng,
-              });
-              if (evt?.id === UNDEAD_HORDE_EVENT_ID && player) {
-                grantHordeReagent(player, rng);
-              }
-              if (evt?.id === 'EVT_NEW_RULER_STATUE_UNVEILING') {
-                destroySiteDestructibles(s);
-                deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);
-                deps.say(LIVING_WORDS.skirmishStatueToppled(), 5);
-              } else if (evt?.id === 'EVT_PLAGUE_WATER_WELL_SCARE') {
-                destroySiteDestructibles(s);
-                deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);
-                deps.say(LIVING_WORDS.skirmishWellSmashed(), 5);
-              } else {
-                deps.say(LIVING_WORDS.eventJoinedF2(f2Name), 5);
-              }
-              const loc = deps.locationRecord?.() ?? null;
-              const ecoHurts =
-                evt?.id === 'EVT_FAMINE_BARN_RAID' ||
-                evt?.id === 'EVT_CRIME_DAYLIGHT_HEIST' ||
-                evt?.id === 'EVT_WAR_DESERTERS_SHAKEDOWN' ||
-                evt?.id === 'EVT_PLAGUE_WATER_WELL_SCARE' ||
-                evt?.id === 'EVT_NEW_RULER_STATUE_UNVEILING';
-              applyTownProsperityDelta(loc?.mapTableData?.mapId, loc?.name, ecoHurts ? -2 : -1, nowMin, deps.say);
-            } else if (c.duelBossOnSuccess && evt?.id === UNDEAD_HORDE_EVENT_ID) {
-              destroySiteDestructibles(s);
-              s.hordeReserve = [];
-              const livingMinions = s.foes.filter((f) => f?.isHordeMinion && !f.dead && deps.inPool(f));
-              banishHordeMinions(s, livingMinions);
-              s.skirmishStance = 'necromancer_duel';
-              retargetSkirmishFoes(s);
-              const bossName = s.blueprint.meta?.necromancer?.name ?? 'Necromancer';
-              deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);
-              deps.say(LIVING_WORDS.hordeObeliskShatteredDuel(bossName), 6);
-            } else if (
-              c.stance === 'peace' ||
-              c.stance === 'bribe' ||
-              c.stance === 'ransom' ||
-              c.stance === 'purify' ||
-              c.stance === 'cure' ||
-              c.stance === 'consecrate' ||
-              c.stance === 'tame' ||
-              c.stance === 'chess_move' ||
-              c.stance === 'pay_release' ||
-              c.stance === 'buy_grain' ||
-              c.stance === 'donate_rations' ||
-              c.stance === 'feed_beasts'
-            ) {
+            if (isPeaceChoice) {
+              s.pendingOutcome = null;
               s.skirmishStance = 'peace';
               retargetSkirmishFoes(s);
+
+              const rewardLines = [];
+              if (checkRes.goldCost > 0) rewardLines.push(LIVING_WORDS.notifyGoldSpent(checkRes.goldCost));
+              if (checkRes.fatigueCost > 0) rewardLines.push(LIVING_WORDS.notifyFatigueLost(checkRes.fatigueCost));
+              if (checkRes.goldReward > 0 && player) {
+                player.goldPieces = (player.goldPieces ?? 0) + checkRes.goldReward;
+                rewardLines.push(LIVING_WORDS.notifyGoldGained(checkRes.goldReward));
+                deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
+              }
+
+              const repOutcome = player
+                ? applySkirmishReputationOutcome(player, {
+                  eventId: evt?.id,
+                  regionIndex: regIdx,
+                  enemyRegionIndex: s.blueprint?.meta?.enemyRegionIndex ?? null,
+                  repF1Delta: checkRes.repF1Delta || 0,
+                  repF2Delta: checkRes.repF2Delta || 0,
+                })
+                : { applied: [], netLocalLegalDelta: 0 };
+              for (const entry of repOutcome.applied) {
+                if (entry.delta > 0) rewardLines.push(LIVING_WORDS.notifyRepGained(entry.label, entry.delta));
+                else if (entry.delta < 0) rewardLines.push(LIVING_WORDS.notifyRepLost(entry.label, entry.delta));
+              }
+
+              const totalAppliedRep = repOutcome.applied.reduce((sum, entry) => sum + entry.delta, 0);
+              recordCrisisChoiceResolution({
+                regionIndex: regIdx,
+                crisisType: s.blueprint?.meta?.crisisType || 'SKIRMISH',
+                eventId: evt?.id || 'URBAN_SKIRMISH',
+                choiceIndex: idx,
+                choiceLabel: c.text,
+                predicted: {
+                  gold: (c.goldReward ?? 0) - (c.goldCost ?? 0),
+                  rep: totalAppliedRep,
+                  fatigue: c.fatigueCost ?? 0,
+                  xp: 0,
+                },
+                applied: {
+                  goldDelta: (checkRes.goldReward || 0) - (checkRes.goldCost || 0),
+                  repDelta: totalAppliedRep,
+                  fatigueDelta: -(checkRes.fatigueCost || 0),
+                  xpGained: 0,
+                },
+              });
+
               applyPlayerCrisisImpact(regIdx, {
                 stance: 'peace',
                 degree: checkRes.degree || 'SUCCESS',
@@ -4258,10 +4374,117 @@ export function createLivingSceneHost(deps) {
                 rolls: rng,
               });
               onContractCompleted(regIdx);
-              deps.say(LIVING_WORDS.eventPeaceResolved(f1Name, f2Name), 5);
               const loc = deps.locationRecord?.() ?? null;
-              applyTownProsperityDelta(loc?.mapTableData?.mapId, loc?.name, checkRes.degree === 'TRIUMPH' ? 2 : 1, nowMin, deps.say);
+              const prosMsg = applyTownProsperityDelta(
+                loc?.mapTableData?.mapId,
+                loc?.name,
+                checkRes.degree === 'TRIUMPH' ? 2 : 1,
+                nowMin,
+                null,
+              );
+              if (prosMsg) rewardLines.push(prosMsg);
+
+              queueEventNotice(
+                buildCompletedNoticeRows({
+                  eventName: eventTitle,
+                  summaryLine: LIVING_WORDS.eventResolvedPeace(f1Name, f2Name),
+                  extraLines: rollMsg ? [rollMsg] : [],
+                  rewardLines,
+                }),
+                { immediate: true },
+              );
+              return;
+            }
+
+            if (c.stance === 'defenders' || c.stance === 'bodyguard' || c.stance === 'attackers' || (c.duelBossOnSuccess && evt?.id === UNDEAD_HORDE_EVENT_ID)) {
+              const isDuelBoss = Boolean(c.duelBossOnSuccess && evt?.id === UNDEAD_HORDE_EVENT_ID);
+              const isDefenders = c.stance === 'defenders' || c.stance === 'bodyguard';
+              const targetSide = isDuelBoss ? 'boss' : (isDefenders ? 'rebels' : 'guards');
+              const allySide = isDuelBoss ? null : (isDefenders ? 'guards' : 'rebels');
+              const allyLabel = isDefenders || isDuelBoss ? f1Name : f2Name;
+              const foeLabel = isDefenders ? f2Name : f1Name;
+              const deferredGold = isDuelBoss
+                ? (checkRes.goldReward > 0 ? checkRes.goldReward : Number(s.blueprint.meta?.hordeGoldReward ?? 0))
+                : (checkRes.goldReward || 0);
+              const ecoHurts =
+                evt?.id === 'EVT_FAMINE_BARN_RAID' ||
+                evt?.id === 'EVT_CRIME_DAYLIGHT_HEIST' ||
+                evt?.id === 'EVT_WAR_DESERTERS_SHAKEDOWN' ||
+                evt?.id === 'EVT_PLAGUE_WATER_WELL_SCARE' ||
+                evt?.id === 'EVT_NEW_RULER_STATUE_UNVEILING';
+              const prosperityDelta = isDefenders || isDuelBoss
+                ? (checkRes.degree === 'TRIUMPH' ? 2 : 1)
+                : (ecoHurts ? -2 : -1);
+              const loc = deps.locationRecord?.() ?? null;
+
+              if (isDuelBoss) {
+                destroySiteDestructibles(s);
+                s.hordeReserve = [];
+                const livingMinions = s.foes.filter((f) => f?.isHordeMinion && !f.dead && deps.inPool(f));
+                banishHordeMinions(s, livingMinions);
+                s.skirmishStance = 'necromancer_duel';
+                retargetSkirmishFoes(s);
+                const bossName = s.blueprint.meta?.necromancer?.name ?? 'Necromancer';
+                deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);
+                if (rollMsg) deps.say(rollMsg, 5);
+                if (checkRes.fatigueCost > 0) deps.say(LIVING_WORDS.notifyFatigueLost(checkRes.fatigueCost), 4);
+                deps.say(LIVING_WORDS.hordeObeliskShatteredDuel(bossName), 6);
+              } else {
+                s.skirmishStance = isDefenders ? 'watch' : 'rebels';
+                retargetSkirmishFoes(s);
+                if (checkRes.goldCost > 0) deps.say(LIVING_WORDS.notifyGoldSpent(checkRes.goldCost), 4);
+                if (rollMsg) deps.say(rollMsg, 5);
+                if (checkRes.fatigueCost > 0) deps.say(LIVING_WORDS.notifyFatigueLost(checkRes.fatigueCost), 4);
+                deps.say(isDefenders ? LIVING_WORDS.eventJoinedF1(f1Name) : LIVING_WORDS.eventJoinedF2(f2Name), 5);
+              }
+
+              s.pendingOutcome = {
+                kind: LIVING_SITE_KINDS.URBAN_SKIRMISH,
+                eventId: evt?.id || 'URBAN_SKIRMISH',
+                eventName: eventTitle,
+                targetSide,
+                allySide,
+                allyLabel,
+                foeLabel,
+                stance: isDuelBoss ? 'peace' : (isDefenders ? 'defenders' : 'attackers'),
+                degree: checkRes.degree || 'SUCCESS',
+                category: evt?.category || 'WAR',
+                regionIndex: regIdx,
+                enemyRegionIndex: s.blueprint?.meta?.enemyRegionIndex ?? null,
+                choiceIndex: idx,
+                choiceLabel: c.text,
+                predictedGold: (c.goldReward ?? 0) - (c.goldCost ?? 0),
+                goldCost: checkRes.goldCost || 0,
+                goldReward: deferredGold,
+                repF1Delta: checkRes.repF1Delta || 0,
+                repF2Delta: checkRes.repF2Delta || 0,
+                fatigueCost: checkRes.fatigueCost || 0,
+                prosperityDelta,
+                grantReagent: evt?.id === UNDEAD_HORDE_EVENT_ID && c.stance === 'attackers',
+                destroyPropsOnWin:
+                  c.stance === 'attackers' &&
+                  (evt?.id === 'EVT_NEW_RULER_STATUE_UNVEILING' || evt?.id === 'EVT_PLAGUE_WATER_WELL_SCARE'),
+                mapId: loc?.mapTableData?.mapId ?? null,
+                townName: loc?.name ?? null,
+              };
+
+              const repPreview = player
+                ? previewSkirmishReputationOutcome(player, {
+                  eventId: evt?.id,
+                  regionIndex: regIdx,
+                  enemyRegionIndex: s.blueprint?.meta?.enemyRegionIndex ?? null,
+                  repF1Delta: checkRes.repF1Delta || 0,
+                  repF2Delta: checkRes.repF2Delta || 0,
+                }).planned
+                : [];
+              const summary = formatPromisedSummary({
+                goldReward: deferredGold,
+                repEntries: repPreview,
+                reagent: s.pendingOutcome.grantReagent,
+              });
+              deps.say(summary ? LIVING_WORDS.eventRewardPending(summary) : LIVING_WORDS.eventRewardPendingNone(), 5);
             } else {
+              s.pendingOutcome = null;
               s.skirmishStance = 'chaos';
               retargetSkirmishFoes(s);
               deps.say(LIVING_WORDS.eventNeutral(), 5);
@@ -4288,8 +4511,23 @@ export function createLivingSceneHost(deps) {
               action: () => {
                 s.skirmishStance = 'watch';
                 retargetSkirmishFoes(s);
-                adjustPlayerRegionalRep(player, regIdx, 5);
+                const regLabel = getLocalizedRegionName(regIdx, () => REGION_NAMES[regIdx] ?? 'Local');
+                s.pendingOutcome = {
+                  kind: LIVING_SITE_KINDS.URBAN_SKIRMISH,
+                  fallback: true,
+                  eventId: 'URBAN_SKIRMISH',
+                  eventName: LIVING_WORDS.urbanSkirmishPrompt(),
+                  targetSide: 'rebels',
+                  allySide: 'guards',
+                  allyLabel: LIVING_WORDS.factionCityWatch(),
+                  foeLabel: LIVING_WORDS.factionRebels(),
+                  regionIndex: regIdx,
+                  goldReward: 0,
+                  repF1Delta: 5,
+                  thievesGuildRep: 0,
+                };
                 deps.say(LIVING_WORDS.eventJoinedWatch(), 5);
+                deps.say(LIVING_WORDS.eventRewardPending(LIVING_WORDS.notifyRepGained(regLabel, 5)), 5);
               },
             },
             {
@@ -4298,17 +4536,30 @@ export function createLivingSceneHost(deps) {
               action: () => {
                 s.skirmishStance = 'rebels';
                 retargetSkirmishFoes(s);
-                adjustPlayerRegionalRep(player, regIdx, -15);
-                if (player?.guildMemberships?.[9]) {
-                  player.guildMemberships[9].reputation = (player.guildMemberships[9].reputation ?? 0) + 10;
-                }
+                const regLabel = getLocalizedRegionName(regIdx, () => REGION_NAMES[regIdx] ?? 'Local');
+                s.pendingOutcome = {
+                  kind: LIVING_SITE_KINDS.URBAN_SKIRMISH,
+                  fallback: true,
+                  eventId: 'URBAN_SKIRMISH',
+                  eventName: LIVING_WORDS.urbanSkirmishPrompt(),
+                  targetSide: 'guards',
+                  allySide: 'rebels',
+                  allyLabel: LIVING_WORDS.factionRebels(),
+                  foeLabel: LIVING_WORDS.factionCityWatch(),
+                  regionIndex: regIdx,
+                  goldReward: 0,
+                  repF1Delta: -15,
+                  thievesGuildRep: 10,
+                };
                 deps.say(LIVING_WORDS.eventJoinedRebels(), 5);
+                deps.say(LIVING_WORDS.eventRewardPending(LIVING_WORDS.notifyRepLost(regLabel, -15)), 5);
               },
             },
             {
               code: 'Digit3',
               label: `3. ${LIVING_WORDS.urbanSkirmishOptionChaos()}`,
               action: () => {
+                s.pendingOutcome = null;
                 s.skirmishStance = 'chaos';
                 retargetSkirmishFoes(s);
                 deps.say(LIVING_WORDS.eventChosenChaos(), 5);
@@ -4320,6 +4571,7 @@ export function createLivingSceneHost(deps) {
     } else if (s.kind === LIVING_SITE_KINDS.NAVAL_SQUADRON) {
       const squad = s.blueprint.meta?.squadron;
       if (!squad) return;
+      const regLabel = getLocalizedRegionName(regIdx, () => REGION_NAMES[regIdx] ?? 'Local');
       deps.playSound?.(LIVING_SOUNDS.SWORD_CLINK);
       deps.openChoice({
         lines: [
@@ -4355,9 +4607,18 @@ export function createLivingSceneHost(deps) {
                   if (p?.ship) { p.ship.target = pId; p.ship.mode = 'engage'; }
                 }
               }
-              adjustPlayerRegionalRep(player, regIdx, 5);
-              onContractCompleted(regIdx);
+              s.pendingOutcome = {
+                kind: LIVING_SITE_KINDS.NAVAL_SQUADRON,
+                eventName: LIVING_WORDS.navalBattleNotice(),
+                targetSide: 'pirates',
+                allySide: 'law',
+                allyLabel: LIVING_WORDS.factionDefenders(regLabel),
+                regionIndex: regIdx,
+                repDelta: 5,
+                completeContract: true,
+              };
               deps.say(LIVING_WORDS.navalChoiceLaw(), 5);
+              deps.say(LIVING_WORDS.eventRewardPending(LIVING_WORDS.notifyRepGained(regLabel, 5)), 5);
             },
           },
           {
@@ -4389,31 +4650,34 @@ export function createLivingSceneHost(deps) {
                   if (l?.ship) { l.ship.target = pId; l.ship.mode = 'engage'; }
                 }
               }
-              adjustPlayerRegionalRep(player, regIdx, -(res.underworldRep || 5));
+              const repDelta = -(res.underworldRep || 5);
+              s.pendingOutcome = {
+                kind: LIVING_SITE_KINDS.NAVAL_SQUADRON,
+                eventName: LIVING_WORDS.navalBattleNotice(),
+                targetSide: 'law',
+                allySide: 'pirates',
+                allyLabel: 'Corsairs',
+                regionIndex: regIdx,
+                repDelta,
+                completeContract: false,
+              };
               deps.say(LIVING_WORDS.navalChoicePirates(), 5);
+              deps.say(LIVING_WORDS.eventRewardPending(LIVING_WORDS.notifyRepLost(regLabel, repDelta)), 5);
             },
           },
             {
               code: 'Digit3',
               label: `3. ${LIVING_WORDS.navalChoiceNeutral()}`,
               action: () => {
-                const res = resolveSideChoice(squad, NAVAL_CHOICE.NEUTRAL, player, rng);
+                resolveSideChoice(squad, NAVAL_CHOICE.NEUTRAL, player, rng);
+                s.pendingOutcome = null;
                 for (const f of s.foes) {
                   if (f?.livingRole === 'naval_law' || f?.livingRole === 'naval_pirate') {
                     f.allied = false;
                     f.shipmate = false;
                   }
                 }
-                if (res.scavenge && player) {
-                  const salvageGold = Math.round(
-                    (50 + Math.max(1, Number(player?.level ?? 1)) * 15) * (res.salvageBonusMult || 1)
-                  );
-                  player.goldPieces = Number(player.goldPieces ?? 0) + salvageGold;
-                  deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
-                  deps.say(LIVING_WORDS.navalScavenged(salvageGold), 5);
-                } else {
-                  deps.say(LIVING_WORDS.navalChoiceNeutral(), 4);
-                }
+                deps.say(LIVING_WORDS.navalChoiceNeutral(), 4);
               },
             },
           ],
@@ -4427,11 +4691,15 @@ export function createLivingSceneHost(deps) {
         s._lastSyncedPlayerStance = warDesc?.playerStance ?? null;
         const sideAName = warDesc?.sideAName ?? 'Vanguard';
         const sideBName = warDesc?.sideBName ?? 'Warband';
+        const warEventTitle = warDesc?.warKind === 'divine'
+          ? t('apotheosis.skirmish.titleDivine', 'Divine War Skirmish: {a} vs {b}', { a: sideAName, b: sideBName })
+          : t('apotheosis.skirmish.titleMundane', 'War Skirmish in {region}: {a} vs {b}', { region: warDesc?.regionName ?? 'Tamriel', a: sideAName, b: sideBName });
         const runPacify = () => {
           const res = resolveWarSkirmishPacify(player, warDesc, { nowMinutes: nowMin, rng });
           if (res.faithShortage) {
             deps.say(res.reason, 5);
             s.skirmishStance = 'neutral_watch';
+            s.pendingOutcome = null;
             retargetSkirmishFoes(s);
             return;
           }
@@ -4441,6 +4709,7 @@ export function createLivingSceneHost(deps) {
           const score = res.rollResult?.totalScore ?? 50;
           const dc = res.rollResult?.targetScore ?? 85;
           if (!res.pacified) {
+            s.pendingOutcome = null;
             if (res.skirmishStance === 'both_hostile') {
               deps.say(t('apotheosis.skirmish.pacifyCritFail', 'Parley failed fatally ({score}/{dc}) — both sides attack you!', { score, dc }), 6);
             } else {
@@ -4448,50 +4717,69 @@ export function createLivingSceneHost(deps) {
             }
             return;
           }
+          s.pendingOutcome = null;
           deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
           const progStr = `${Math.min(WAR_SKIRMISH_PACIFY_GOAL, res.pacifiedCount)}/${WAR_SKIRMISH_PACIFY_GOAL}`;
           const rewText = isAscendedGod(player)
             ? `+${res.faithReward} Faith +${res.infReward}% Inf.`
             : (res.goldReward > 0 ? `+${res.goldReward}g` : t('apotheosis.skirmish.pacifyPeaceWord', 'Truce sealed'));
-          if (res.degree === LIVING_ROLL_DEGREE.PARTIAL) {
-            deps.say(
-              t('apotheosis.skirmish.pacifyPartialMundane', 'Compromise truce ({score}/{dc}, {prog}) — extra fatigue & resources spent! {rew}', {
-                score,
-                dc,
-                prog: progStr,
-                rew: rewText,
-              }),
-              6,
-            );
-          } else {
-            deps.say(
-              t('apotheosis.skirmish.pacifyOkMundane', 'Skirmish pacified ({deg} {score}/{dc}, {prog})! {rew}', {
-                deg: res.degree,
-                score,
-                dc,
-                prog: progStr,
-                rew: rewText,
-              }),
-              6,
-            );
+          const msg = res.degree === LIVING_ROLL_DEGREE.PARTIAL
+            ? t('apotheosis.skirmish.pacifyPartialMundane', 'Compromise truce ({score}/{dc}, {prog}) — extra fatigue & resources spent! {rew}', {
+              score,
+              dc,
+              prog: progStr,
+              rew: rewText,
+            })
+            : t('apotheosis.skirmish.pacifyOkMundane', 'Skirmish pacified ({deg} {score}/{dc}, {prog})! {rew}', {
+              deg: res.degree,
+              score,
+              dc,
+              prog: progStr,
+              rew: rewText,
+            });
+          const rewLines = [];
+          if (isAscendedGod(player)) {
+            if (res.faithReward > 0) rewLines.push(`+${res.faithReward} Faith`);
+            if (res.infReward > 0) rewLines.push(`+${res.infReward}% Influence`);
+          } else if (res.goldReward > 0) {
+            rewLines.push(LIVING_WORDS.notifyGoldGained(res.goldReward));
           }
+          queueEventNotice(
+            buildCompletedNoticeRows({
+              eventName: warEventTitle,
+              summaryLine: msg,
+              rewardLines: rewLines,
+            }),
+            { immediate: true },
+          );
         };
+
+        const isDivineWar = warDesc?.warKind === 'divine';
+        const showDivineRewards = isDivineWar && isAscendedGod(player);
+        const rewardTag = showDivineRewards
+          ? t('apotheosis.skirmish.winPreviewDivine', '+35 Faith · +1% Inf')
+          : t('apotheosis.skirmish.winPreviewMundane', '+150g · Rep');
 
         // Never re-open ChoiceWindow once the player has chosen a stance for this war!
         if (warDesc?.playerStance === 'sideA') {
           s.skirmishStance = 'watch';
+          s.pendingOutcome = makeWarPendingOutcome(warDesc, 'sideA', player);
           retargetSkirmishFoes(s);
           deps.say(t('apotheosis.skirmish.savedSideA', 'Your banner rallies {side} against {foe}.', { side: sideAName, foe: sideBName }), 5);
+          deps.say(LIVING_WORDS.eventRewardPending(rewardTag), 5);
           return;
         }
         if (warDesc?.playerStance === 'sideB') {
           s.skirmishStance = 'rebels';
+          s.pendingOutcome = makeWarPendingOutcome(warDesc, 'sideB', player);
           retargetSkirmishFoes(s);
           deps.say(t('apotheosis.skirmish.savedSideB', 'Your banner rallies {side} against {foe}.', { side: sideBName, foe: sideAName }), 5);
+          deps.say(LIVING_WORDS.eventRewardPending(rewardTag), 5);
           return;
         }
         if (warDesc?.playerStance === 'watch') {
           s.skirmishStance = 'neutral_watch';
+          s.pendingOutcome = null;
           retargetSkirmishFoes(s);
           deps.say(t('apotheosis.skirmish.savedWatch', 'Observing the clash between {a} and {b} from the sidelines.', { a: sideAName, b: sideBName }), 4);
           return;
@@ -4501,11 +4789,6 @@ export function createLivingSceneHost(deps) {
           return;
         }
 
-        const isDivineWar = warDesc?.warKind === 'divine';
-        const showDivineRewards = isDivineWar && isAscendedGod(player);
-        const rewardTag = showDivineRewards
-          ? t('apotheosis.skirmish.winPreviewDivine', '+35 Faith · +1% Inf')
-          : t('apotheosis.skirmish.winPreviewMundane', '+150g · Rep');
         const curPac = Number(warDesc?.pacifiedCount ?? 0);
         const pacifyLabel = showDivineRewards
           ? t('apotheosis.skirmish.optPacifyDivineProgress', 'Reconcile & Pacify ({cost} Faith · DC 85 · {cur}/3)', { cost: DIVINE_SKIRMISH_PACIFY_FAITH_COST, cur: curPac })
@@ -4514,9 +4797,7 @@ export function createLivingSceneHost(deps) {
         deps.playSound?.(LIVING_SOUNDS.SWORD_CLINK);
         deps.openChoice({
           lines: [
-            isDivineWar
-              ? t('apotheosis.skirmish.titleDivine', 'Divine War Skirmish: {a} vs {b}', { a: sideAName, b: sideBName })
-              : t('apotheosis.skirmish.titleMundane', 'War Skirmish in {region}: {a} vs {b}', { region: warDesc?.regionName ?? 'Tamriel', a: sideAName, b: sideBName }),
+            warEventTitle,
             t('apotheosis.skirmish.choiceNote', 'Your stance will hold for this entire war (pacify 3 clashes to end regional war).'),
           ],
           options: [
@@ -4527,8 +4808,10 @@ export function createLivingSceneHost(deps) {
                 setWarPlayerStance(player, warDesc, 'sideA');
                 s._lastSyncedPlayerStance = 'sideA';
                 s.skirmishStance = 'watch';
+                s.pendingOutcome = makeWarPendingOutcome(warDesc, 'sideA', player);
                 retargetSkirmishFoes(s);
                 deps.say(t('apotheosis.skirmish.savedSideA', 'Your banner rallies {side} against {foe}.', { side: sideAName, foe: sideBName }), 5);
+                deps.say(LIVING_WORDS.eventRewardPending(rewardTag), 5);
               },
             },
             {
@@ -4538,8 +4821,10 @@ export function createLivingSceneHost(deps) {
                 setWarPlayerStance(player, warDesc, 'sideB');
                 s._lastSyncedPlayerStance = 'sideB';
                 s.skirmishStance = 'rebels';
+                s.pendingOutcome = makeWarPendingOutcome(warDesc, 'sideB', player);
                 retargetSkirmishFoes(s);
                 deps.say(t('apotheosis.skirmish.savedSideB', 'Your banner rallies {side} against {foe}.', { side: sideBName, foe: sideAName }), 5);
+                deps.say(LIVING_WORDS.eventRewardPending(rewardTag), 5);
               },
             },
             {
@@ -4554,6 +4839,7 @@ export function createLivingSceneHost(deps) {
                 setWarPlayerStance(player, warDesc, 'watch');
                 s._lastSyncedPlayerStance = 'watch';
                 s.skirmishStance = 'neutral_watch';
+                s.pendingOutcome = null;
                 retargetSkirmishFoes(s);
                 deps.say(t('apotheosis.skirmish.savedWatch', 'Observing the clash between {a} and {b} from the sidelines.', { a: sideAName, b: sideBName }), 4);
               },
@@ -4563,6 +4849,15 @@ export function createLivingSceneHost(deps) {
       } else if (s.kind === LIVING_SITE_KINDS.UNDEAD_HORDE) {
       const bossName = s.blueprint.meta?.necromancer?.name ?? 'Necromancer';
       const totalUndead = s.blueprint.meta?.hordeTotalUndead ?? 15;
+      const hordeGoldReward = Number(s.blueprint.meta?.hordeGoldReward ?? 250);
+      const hordeEventName = LIVING_WORDS.undeadHordeFaction();
+      const hordePendingRep = player
+        ? previewSkirmishReputationOutcome(player, {
+          eventId: UNDEAD_HORDE_EVENT_ID,
+          regionIndex: regIdx,
+          repF1Delta: 5,
+        }).planned
+        : [];
       deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);
       deps.openChoice({
         lines: [
@@ -4576,8 +4871,17 @@ export function createLivingSceneHost(deps) {
             action: () => {
               s.skirmishStance = 'wild_fight';
               s.hostile = true;
+              s.pendingOutcome = {
+                kind: LIVING_SITE_KINDS.UNDEAD_HORDE,
+                eventName: hordeEventName,
+                goldReward: hordeGoldReward,
+                repF1Delta: 5,
+                regionIndex: regIdx,
+              };
               retargetSkirmishFoes(s);
               deps.say(LIVING_WORDS.hordeWildAlert(bossName), 5);
+              const summary = formatPromisedSummary({ goldReward: hordeGoldReward, repEntries: hordePendingRep });
+              if (summary) deps.say(LIVING_WORDS.eventRewardPending(summary), 5);
             },
           },
           {
@@ -4603,18 +4907,37 @@ export function createLivingSceneHost(deps) {
                 banishHordeMinions(s, livingMinions);
                 s.skirmishStance = 'necromancer_duel';
                 s.hostile = true;
+                const bonusGold = checkRes.degree === LIVING_ROLL_DEGREE.TRIUMPH ? 50 : 0;
+                const duelGold = hordeGoldReward + bonusGold;
+                const duelRep = checkRes.repF1Delta || 5;
+                s.pendingOutcome = {
+                  kind: LIVING_SITE_KINDS.UNDEAD_HORDE,
+                  eventName: hordeEventName,
+                  goldReward: duelGold,
+                  repF1Delta: duelRep,
+                  regionIndex: regIdx,
+                };
                 retargetSkirmishFoes(s);
-                if (player) {
-                  applySkirmishReputationOutcome(player, {
+                deps.say(`${LIVING_WORDS.rollSuccess(score, dc)} ${LIVING_WORDS.hordeObeliskShatteredDuel(bossName)}`, 6);
+                const duelRepPreview = player
+                  ? previewSkirmishReputationOutcome(player, {
                     eventId: UNDEAD_HORDE_EVENT_ID,
                     regionIndex: regIdx,
-                    repF1Delta: 5,
-                  });
-                }
-                deps.say(`${LIVING_WORDS.rollSuccess(score, dc)} ${LIVING_WORDS.hordeObeliskShatteredDuel(bossName)}`, 6);
+                    repF1Delta: duelRep,
+                  }).planned
+                  : [];
+                const summary = formatPromisedSummary({ goldReward: duelGold, repEntries: duelRepPreview });
+                if (summary) deps.say(LIVING_WORDS.eventRewardPending(summary), 5);
               } else {
                 s.skirmishStance = 'wild_fight';
                 s.hostile = true;
+                s.pendingOutcome = {
+                  kind: LIVING_SITE_KINDS.UNDEAD_HORDE,
+                  eventName: hordeEventName,
+                  goldReward: hordeGoldReward,
+                  repF1Delta: 5,
+                  regionIndex: regIdx,
+                };
                 retargetSkirmishFoes(s);
                 deps.say(LIVING_WORDS.rollFailure(score, dc), 5);
               }
@@ -4642,16 +4965,35 @@ export function createLivingSceneHost(deps) {
                 s.skirmishStance = 'peace';
                 s.hordeCleared = true;
                 s.hostile = false;
+                s.pendingOutcome = null;
                 s.hordeReserve = [];
                 retargetSkirmishFoes(s);
+                const rewLines = [];
                 if (player) {
                   addNecroTaint(10, player);
-                  grantHordeReagent(player, rng);
+                  const gift = grantHordeReagent(player, rng, { silent: true });
+                  if (gift) {
+                    rewLines.push(LIVING_WORDS.hordeReagentReceived(gift.shortName || gift.name || 'Dark Reagent'));
+                  }
                 }
-                deps.say(LIVING_WORDS.hordeDarkPactSuccess(bossName), 6);
+                queueEventNotice(
+                  buildCompletedNoticeRows({
+                    eventName: hordeEventName,
+                    summaryLine: LIVING_WORDS.hordeDarkPactSuccess(bossName),
+                    rewardLines: rewLines,
+                  }),
+                  { immediate: true },
+                );
               } else {
                 s.skirmishStance = 'wild_fight';
                 s.hostile = true;
+                s.pendingOutcome = {
+                  kind: LIVING_SITE_KINDS.UNDEAD_HORDE,
+                  eventName: hordeEventName,
+                  goldReward: hordeGoldReward,
+                  repF1Delta: 5,
+                  regionIndex: regIdx,
+                };
                 retargetSkirmishFoes(s);
                 deps.say(LIVING_WORDS.hordeDarkPactFail(bossName), 5);
               }
@@ -4663,6 +5005,7 @@ export function createLivingSceneHost(deps) {
             action: () => {
               s.skirmishStance = 'neutral';
               s.hostile = false;
+              s.pendingOutcome = null;
               retargetSkirmishFoes(s);
               deps.say(LIVING_WORDS.eventNeutral(), 4);
             },
@@ -4696,6 +5039,8 @@ export function createLivingSceneHost(deps) {
       necromancerFoe: null,
       necromancerDeathHandled: false,
       hordeCleared: false,
+      pendingOutcome: /** @type {any} */ (null),
+      navalResolved: false,
     };
     stood = site;
 
@@ -5499,6 +5844,14 @@ export function createLivingSceneHost(deps) {
      */
     frame(dt) {
       if (dt <= 0) return;
+      if (pendingNotice) {
+        pendingNotice.delayLeftS -= dt;
+        if (pendingNotice.delayLeftS <= 0) {
+          const n = pendingNotice;
+          pendingNotice = null;
+          presentNotice(n.rows, n.minDisplayMs);
+        }
+      }
       if ((checkTimer -= dt) > 0) return;
       checkTimer = 1.0;
 
@@ -5522,6 +5875,9 @@ export function createLivingSceneHost(deps) {
             ? shouldCullSquadron(d)
             : d > SITE_KEEP_DISTANCE_M;
         if (shouldCull) {
+          if (stood.pendingOutcome && !stood.orderRestored && !stood.hordeCleared && !stood.navalResolved) {
+            deps.say(LIVING_WORDS.eventAbandoned(), 5);
+          }
           releaseSite();
           return;
         }
@@ -5529,6 +5885,45 @@ export function createLivingSceneHost(deps) {
           const curProj = Number(stood.blueprint.meta.activeProjectiles || 0);
           if (canFireProjectile(curProj)) {
             stood.blueprint.meta.activeProjectiles = curProj + 1;
+          }
+        }
+        if (stood.kind === LIVING_SITE_KINDS.NAVAL_SQUADRON && stood.pendingOutcome && !stood.navalResolved) {
+          const po = stood.pendingOutcome;
+          const targetShips = po.targetSide === 'pirates'
+            ? (stood.navalSquadron?.pirateShips ?? [])
+            : (stood.navalSquadron?.lawShips ?? []);
+          const targetFoeRole = po.targetSide === 'pirates' ? 'naval_pirate' : 'naval_law';
+          const targetFoes = stood.foes.filter((f) => f?.livingRole === targetFoeRole);
+          const isShipDefeated = (entry) =>
+            !entry ||
+            !entry.ship ||
+            entry.retired ||
+            ['sunk', 'sinking', 'struck', 'prize'].includes(entry.ship.damage?.state);
+          const hasTargets = targetShips.length > 0 || targetFoes.length > 0;
+          const shipsDefeated = targetShips.every(isShipDefeated);
+          const foesDefeated = targetFoes.every((f) => f.dead || !deps.inPool(f));
+          if (hasTargets && shipsDefeated && foesDefeated) {
+            stood.navalResolved = true;
+            stood.pendingOutcome = null;
+            const pl = deps.playerEntity();
+            const regLabel = getLocalizedRegionName(po.regionIndex, () => REGION_NAMES[po.regionIndex] ?? 'Local');
+            if (pl && po.repDelta) {
+              adjustPlayerRegionalRep(pl, po.regionIndex, po.repDelta);
+            }
+            if (po.completeContract) {
+              onContractCompleted(po.regionIndex);
+            }
+            deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
+            const rewLines = [];
+            if (po.repDelta > 0) rewLines.push(LIVING_WORDS.notifyRepGained(regLabel, po.repDelta));
+            else if (po.repDelta < 0) rewLines.push(LIVING_WORDS.notifyRepLost(regLabel, po.repDelta));
+            queueEventNotice(
+              buildCompletedNoticeRows({
+                eventName: po.eventName || LIVING_WORDS.navalBattleNotice(),
+                summaryLine: LIVING_WORDS.eventResolvedVictory(po.allyLabel),
+                rewardLines: rewLines,
+              }),
+            );
           }
         }
         if (
@@ -5545,14 +5940,22 @@ export function createLivingSceneHost(deps) {
               const nextPlayerStance = liveWar.playerStance ?? null;
               if (nextPlayerStance !== stood._lastSyncedPlayerStance) {
                 stood._lastSyncedPlayerStance = nextPlayerStance;
-                if (nextPlayerStance === 'sideA') stood.skirmishStance = 'watch';
-                else if (nextPlayerStance === 'sideB') stood.skirmishStance = 'rebels';
-                else if (nextPlayerStance === 'watch') stood.skirmishStance = 'neutral_watch';
-                else if (nextPlayerStance === 'peace') {
+                if (nextPlayerStance === 'sideA') {
+                  stood.skirmishStance = 'watch';
+                  stood.pendingOutcome = makeWarPendingOutcome(liveWar, 'sideA', deps.playerEntity());
+                } else if (nextPlayerStance === 'sideB') {
+                  stood.skirmishStance = 'rebels';
+                  stood.pendingOutcome = makeWarPendingOutcome(liveWar, 'sideB', deps.playerEntity());
+                } else if (nextPlayerStance === 'watch') {
+                  stood.skirmishStance = 'neutral_watch';
+                  stood.pendingOutcome = null;
+                } else if (nextPlayerStance === 'peace') {
                   stood.interacted = false;
+                  stood.pendingOutcome = null;
                 } else if (nextPlayerStance == null) {
                   stood.skirmishStance = 'neutral_watch';
                   stood.interacted = false;
+                  stood.pendingOutcome = null;
                 }
               }
             }
@@ -5583,15 +5986,142 @@ export function createLivingSceneHost(deps) {
                 }
               }
             };
-            if (rebelsDead) {
+            const po = stood.pendingOutcome;
+            if (po && po.kind === LIVING_SITE_KINDS.URBAN_SKIRMISH) {
+              const bossDead =
+                po.targetSide === 'boss' &&
+                stood.necromancerFoe &&
+                (stood.necromancerFoe.dead || !deps.inPool(stood.necromancerFoe));
+              const targetWon =
+                (po.targetSide === 'rebels' && rebelsDead) ||
+                (po.targetSide === 'guards' && guardsDead) ||
+                bossDead;
+              if (targetWon) {
+                stood.orderRestored = true;
+                stood.pendingOutcome = null;
+                const allyList = po.allySide === 'guards' ? guards : (po.allySide === 'rebels' ? rebels : []);
+                calmUrbanSurvivors(allyList);
+                const anyAllyAlive = allyList.some((u) => u && !u.dead && deps.inPool(u));
+                const pl = deps.playerEntity();
+                const rewardLines = [];
+                const extraLines = [];
+
+                if (po.goldReward > 0 && pl) {
+                  pl.goldPieces = Number(pl.goldPieces ?? 0) + po.goldReward;
+                  rewardLines.push(LIVING_WORDS.notifyGoldGained(po.goldReward));
+                }
+
+                let totalAppliedRep = 0;
+                if (po.fallback) {
+                  if (pl && po.repF1Delta) {
+                    adjustPlayerRegionalRep(pl, po.regionIndex, po.repF1Delta);
+                    totalAppliedRep += po.repF1Delta;
+                    const regLabel = getLocalizedRegionName(po.regionIndex, () => REGION_NAMES[po.regionIndex] ?? 'Local');
+                    if (po.repF1Delta > 0) rewardLines.push(LIVING_WORDS.notifyRepGained(regLabel, po.repF1Delta));
+                    else rewardLines.push(LIVING_WORDS.notifyRepLost(regLabel, po.repF1Delta));
+                  }
+                  if (pl && po.thievesGuildRep && pl.guildMemberships?.[9]) {
+                    pl.guildMemberships[9].reputation = (pl.guildMemberships[9].reputation ?? 0) + po.thievesGuildRep;
+                  }
+                } else {
+                  const repOutcome = pl
+                    ? applySkirmishReputationOutcome(pl, {
+                      eventId: po.eventId,
+                      regionIndex: po.regionIndex,
+                      enemyRegionIndex: po.enemyRegionIndex ?? null,
+                      repF1Delta: po.repF1Delta || 0,
+                      repF2Delta: po.repF2Delta || 0,
+                    })
+                    : { applied: [], netLocalLegalDelta: 0 };
+                  for (const entry of repOutcome.applied) {
+                    totalAppliedRep += entry.delta;
+                    if (entry.delta > 0) rewardLines.push(LIVING_WORDS.notifyRepGained(entry.label, entry.delta));
+                    else if (entry.delta < 0) rewardLines.push(LIVING_WORDS.notifyRepLost(entry.label, entry.delta));
+                  }
+                  recordCrisisChoiceResolution({
+                    regionIndex: po.regionIndex,
+                    crisisType: stood.blueprint?.meta?.crisisType || 'SKIRMISH',
+                    eventId: po.eventId || 'URBAN_SKIRMISH',
+                    choiceIndex: po.choiceIndex ?? 0,
+                    choiceLabel: po.choiceLabel || po.eventName,
+                    predicted: {
+                      gold: po.predictedGold ?? 0,
+                      rep: totalAppliedRep,
+                      fatigue: po.fatigueCost ?? 0,
+                      xp: 0,
+                    },
+                    applied: {
+                      goldDelta: (po.goldReward || 0) - (po.goldCost || 0),
+                      repDelta: totalAppliedRep,
+                      fatigueDelta: -(po.fatigueCost || 0),
+                      xpGained: 0,
+                    },
+                  });
+                  applyPlayerCrisisImpact(po.regionIndex, {
+                    stance: po.stance || 'defenders',
+                    degree: po.degree || 'SUCCESS',
+                    category: po.category || 'WAR',
+                    playerEntity: pl,
+                    rolls: rng,
+                  });
+                  if (po.prosperityDelta) {
+                    const prosMsg = applyTownProsperityDelta(po.mapId, po.townName, po.prosperityDelta, nowMin, null);
+                    if (prosMsg) rewardLines.push(prosMsg);
+                  }
+                  if (po.grantReagent && pl) {
+                    const gift = grantHordeReagent(pl, rng, { silent: true });
+                    if (gift) {
+                      rewardLines.push(LIVING_WORDS.hordeReagentReceived(gift.shortName || gift.name || 'Dark Reagent'));
+                    }
+                  }
+                  if (po.destroyPropsOnWin) {
+                    destroySiteDestructibles(stood);
+                    deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);
+                    if (po.eventId === 'EVT_NEW_RULER_STATUE_UNVEILING') {
+                      extraLines.push(LIVING_WORDS.skirmishStatueToppled());
+                    } else if (po.eventId === 'EVT_PLAGUE_WATER_WELL_SCARE') {
+                      extraLines.push(LIVING_WORDS.skirmishWellSmashed());
+                    }
+                  }
+                }
+
+                if (po.targetSide === 'rebels' || po.targetSide === 'boss') {
+                  const contractRes = completeRegionalCrisisContract(po.regionIndex, pl);
+                  if (contractRes) {
+                    rewardLines.push(contractRes.message);
+                  } else {
+                    onContractCompleted(po.regionIndex);
+                  }
+                }
+
+                deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
+                const summaryLine = anyAllyAlive && po.allyLabel
+                  ? LIVING_WORDS.eventResolvedVictory(po.allyLabel)
+                  : LIVING_WORDS.eventResolvedVictorySole();
+                queueEventNotice(
+                  buildCompletedNoticeRows({
+                    eventName: po.eventName,
+                    summaryLine,
+                    extraLines,
+                    rewardLines,
+                  }),
+                );
+              }
+            } else if (rebelsDead) {
               stood.orderRestored = true;
               calmUrbanSurvivors(guards);
-              if (stood.skirmishStance !== 'rebels' && stood.skirmishStance !== 'chaos') {
+              if (stood.skirmishStance !== 'rebels' && stood.skirmishStance !== 'chaos' && stood.skirmishStance !== 'both_hostile') {
                 const regIdx = deps.regionIndex();
                 const contractRes = completeRegionalCrisisContract(regIdx, deps.playerEntity());
                 if (contractRes) {
                   deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
-                  deps.say(contractRes.message, 6);
+                  queueEventNotice(
+                    buildCompletedNoticeRows({
+                      eventName: contractRes.contract?.title || LIVING_WORDS.urbanOrderRestored(),
+                      summaryLine: LIVING_WORDS.urbanOrderRestored(),
+                      rewardLines: [contractRes.message],
+                    }),
+                  );
                 } else {
                   onContractCompleted(regIdx);
                   deps.say(LIVING_WORDS.urbanOrderRestored(), 5);
@@ -5630,34 +6160,57 @@ export function createLivingSceneHost(deps) {
                 }
               }
             };
+            const warTitle = warDesc?.warKind === 'divine'
+              ? t('apotheosis.skirmish.titleDivine', 'Divine War Skirmish: {a} vs {b}', { a: warDesc?.sideAName ?? 'Vanguard', b: warDesc?.sideBName ?? 'Warband' })
+              : t('apotheosis.skirmish.titleMundane', 'War Skirmish in {region}: {a} vs {b}', { region: warDesc?.regionName ?? 'Tamriel', a: warDesc?.sideAName ?? 'Vanguard', b: warDesc?.sideBName ?? 'Warband' });
             if (activeSideA && rebelsDead) {
               stood.orderRestored = true;
+              stood.pendingOutcome = null;
               calmAllies(guards);
+              const anyAllyAlive = guards.some((g) => g && !g.dead);
               const pl = deps.playerEntity();
+              const rewLines = [];
+              let summary = anyAllyAlive
+                ? LIVING_WORDS.eventResolvedVictory(warDesc?.sideAName ?? 'Vanguard')
+                : LIVING_WORDS.eventResolvedVictorySole();
               if (warDesc.warKind === 'divine' && isAscendedGod(pl)) {
                 addApotheosisFaith(pl, 35, { source: 'war_skirmish_win', nowMinutes: nowMin });
                 shiftRegionInfluence(pl, warDesc.regIdx, 'player', 1.0);
-                deps.say(t('apotheosis.skirmish.winDivine', 'Enemy zealots routed! +35 Faith · +1.0% Influence.'), 5);
+                rewLines.push('+35 Faith', '+1.0% Influence');
+                summary = t('apotheosis.skirmish.winDivine', 'Enemy zealots routed! +35 Faith · +1.0% Influence.');
               } else if (pl) {
                 pl.goldPieces = (Number(pl.goldPieces) || 0) + 150;
                 adjustPlayerRegionalRep(pl, warDesc.regIdx, 3);
-                deps.say(t('apotheosis.skirmish.winMundane', 'Enemy warband routed! +150g · +3 Reputation.'), 5);
+                const regLabel = getLocalizedRegionName(warDesc.regIdx, () => REGION_NAMES[warDesc.regIdx] ?? 'Local');
+                rewLines.push(LIVING_WORDS.notifyGoldGained(150), LIVING_WORDS.notifyRepGained(regLabel, 3));
+                summary = t('apotheosis.skirmish.winMundane', 'Enemy warband routed! +150g · +3 Reputation.');
               }
               deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
+              queueEventNotice(buildCompletedNoticeRows({ eventName: warTitle, summaryLine: summary, rewardLines: rewLines }));
             } else if (activeSideB && guardsDead) {
               stood.orderRestored = true;
+              stood.pendingOutcome = null;
               calmAllies(rebels);
+              const anyAllyAlive = rebels.some((r) => r && !r.dead);
               const pl = deps.playerEntity();
+              const rewLines = [];
+              let summary = anyAllyAlive
+                ? LIVING_WORDS.eventResolvedVictory(warDesc?.sideBName ?? 'Warband')
+                : LIVING_WORDS.eventResolvedVictorySole();
               if (warDesc.warKind === 'divine' && isAscendedGod(pl)) {
                 addApotheosisFaith(pl, 35, { source: 'war_skirmish_win', nowMinutes: nowMin });
                 shiftRegionInfluence(pl, warDesc.regIdx, 'player', 1.0);
-                deps.say(t('apotheosis.skirmish.winDivine', 'Enemy zealots routed! +35 Faith · +1.0% Influence.'), 5);
+                rewLines.push('+35 Faith', '+1.0% Influence');
+                summary = t('apotheosis.skirmish.winDivine', 'Enemy zealots routed! +35 Faith · +1.0% Influence.');
               } else if (pl) {
                 pl.goldPieces = (Number(pl.goldPieces) || 0) + 150;
                 adjustPlayerRegionalRep(pl, warDesc.regIdx, -3);
-                deps.say(t('apotheosis.skirmish.winMundaneSideB', 'Opposing vanguard routed! +150g.'), 5);
+                const regLabel = getLocalizedRegionName(warDesc.regIdx, () => REGION_NAMES[warDesc.regIdx] ?? 'Local');
+                rewLines.push(LIVING_WORDS.notifyGoldGained(150), LIVING_WORDS.notifyRepLost(regLabel, -3));
+                summary = t('apotheosis.skirmish.winMundaneSideB', 'Opposing vanguard routed! +150g.');
               }
               deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
+              queueEventNotice(buildCompletedNoticeRows({ eventName: warTitle, summaryLine: summary, rewardLines: rewLines }));
             }
           }
         }
@@ -5723,18 +6276,36 @@ export function createLivingSceneHost(deps) {
             stood.foes.every((f) => f.dead || !deps.inPool(f))
           ) {
             stood.hordeCleared = true;
-            const goldReward = Number(stood.blueprint.meta?.hordeGoldReward ?? 250);
+            const po = stood.pendingOutcome;
+            stood.pendingOutcome = null;
+            const goldReward = Number(po?.goldReward ?? stood.blueprint.meta?.hordeGoldReward ?? 250);
+            const repF1Delta = Number(po?.repF1Delta ?? 5);
+            const regIdx = po?.regionIndex ?? deps.regionIndex();
             const pl = deps.playerEntity();
+            const rewLines = [];
             if (pl) {
-              pl.goldPieces = Number(pl.goldPieces ?? 0) + goldReward;
-              applySkirmishReputationOutcome(pl, {
+              if (goldReward > 0) {
+                pl.goldPieces = Number(pl.goldPieces ?? 0) + goldReward;
+                rewLines.push(LIVING_WORDS.notifyGoldGained(goldReward));
+              }
+              const repOutcome = applySkirmishReputationOutcome(pl, {
                 eventId: UNDEAD_HORDE_EVENT_ID,
-                regionIndex: deps.regionIndex(),
-                repF1Delta: 5,
+                regionIndex: regIdx,
+                repF1Delta,
               });
+              for (const entry of repOutcome.applied) {
+                if (entry.delta > 0) rewLines.push(LIVING_WORDS.notifyRepGained(entry.label, entry.delta));
+                else if (entry.delta < 0) rewLines.push(LIVING_WORDS.notifyRepLost(entry.label, entry.delta));
+              }
             }
             deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
-            deps.say(LIVING_WORDS.hordeWildCleared(goldReward), 6);
+            queueEventNotice(
+              buildCompletedNoticeRows({
+                eventName: po?.eventName || LIVING_WORDS.undeadHordeFaction(),
+                summaryLine: LIVING_WORDS.hordeWildCleared(goldReward),
+                rewardLines: rewLines,
+              }),
+            );
           }
         }
         if (
@@ -5751,7 +6322,17 @@ export function createLivingSceneHost(deps) {
             const contractRes = completeRegionalCrisisContract(regIdx, deps.playerEntity());
             if (contractRes) {
               deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
-              deps.say(contractRes.message, 6);
+              const regLabel = getLocalizedRegionName(regIdx, () => REGION_NAMES[regIdx] ?? 'Local');
+              queueEventNotice(
+                buildCompletedNoticeRows({
+                  eventName: contractRes.contract?.title || LIVING_WORDS.crisisContractWarTitle(),
+                  summaryLine: contractRes.message,
+                  rewardLines: [
+                    LIVING_WORDS.notifyGoldGained(contractRes.rewardGold),
+                    LIVING_WORDS.notifyRepGained(regLabel, contractRes.repDelta),
+                  ],
+                }),
+              );
             } else {
               onContractCompleted(regIdx);
             }
@@ -5769,11 +6350,16 @@ export function createLivingSceneHost(deps) {
           if (brigands.length > 0 && brigands.every((b) => b.dead || !deps.inPool(b))) {
             stood.holdupCleared = true;
             const regIdx = deps.regionIndex();
+            const regLabel = getLocalizedRegionName(regIdx, () => REGION_NAMES[regIdx] ?? 'Local');
+            const leaderName = stood.blueprint.meta?.leader?.name ?? 'Bandit Leader';
             adjustPlayerRegionalRep(deps.playerEntity(), regIdx, 2);
             deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
-            deps.say(
-              LIVING_WORDS.holdupCleared(stood.blueprint.meta?.leader?.name ?? 'Bandit Leader'),
-              6,
+            queueEventNotice(
+              buildCompletedNoticeRows({
+                eventName: leaderName,
+                summaryLine: LIVING_WORDS.holdupCleared(leaderName),
+                rewardLines: [LIVING_WORDS.notifyRepGained(regLabel, 2)],
+              }),
             );
           }
         }
@@ -5794,13 +6380,16 @@ export function createLivingSceneHost(deps) {
             }
             clearNemesisGrudge();
             deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
-            deps.say(
-              LIVING_WORDS.adventurerOutcome(
-                DUEL_OUTCOME.PLAYER_WON,
-                nemesis?.name ?? 'Nemesis',
-                bounty,
-              ),
-              6,
+            queueEventNotice(
+              buildCompletedNoticeRows({
+                eventName: nemesis?.name ?? LIVING_WORDS.nemesisBountyHunter(),
+                summaryLine: LIVING_WORDS.adventurerOutcome(
+                  DUEL_OUTCOME.PLAYER_WON,
+                  nemesis?.name ?? 'Nemesis',
+                  bounty,
+                ),
+                rewardLines: [LIVING_WORDS.notifyGoldGained(bounty)],
+              }),
             );
           }
         }
@@ -6194,6 +6783,7 @@ export function createLivingSceneHost(deps) {
     /** Clears any active site and releases all spawned actors and batches. */
     clear() {
       releaseSite();
+      pendingNotice = null;
       checkTimer = 0;
     },
   };
