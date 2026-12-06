@@ -45,7 +45,7 @@ test('LOOT13: luck multiplies - 1 at 50, a point 1%, half at 0 and half again at
 test('LOOT13: the source sets the odds again - a rat at Luck 65 stays under a tier-8 corpse at 50, a plain humanoid never reaches its ceiling by luck, and Luck 40 still finds - the drought lifting it', () => {
   const rat = (luck) => LR.rarityChances({ ...LR.corpseSource({ level: 1 }), luck });
   const t8 = (luck) => LR.rarityChances({ ...LR.corpseSource({ level: 8 }), luck });
-  assert.ok(near(rat(50).legendary, 2.2), 'a rat at Luck 50: 2.2 per mille, as LR1 measured it');
+  assert.ok(near(rat(50).legendary, 1.1), 'a rat at Luck 50: 1.1 per mille (halved from 2.2)');
   assert.ok(rat(65).legendary < 3, `a rat at Luck 65: ${rat(65).legendary.toFixed(2)} per mille (it was 32.2)`);
   assert.ok(rat(65).legendary < t8(50).legendary, 'and under a tier-8 corpse at Luck 50 - the source outranks the luck');
   const plain = (level, luck) => LR.rarityChances({ ...LR.corpseSource({ level }), luck, weights: PLAIN_FOE_RARITY_WEIGHTS });

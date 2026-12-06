@@ -61,7 +61,6 @@ export default function init(api) {
       decaySeconds = 0;
       syncChip();
       api.ui.showMidScreen(api.ui.t('ao.mid.discharge', '⚡ OVERLOAD DISCHARGED!'), 1.3);
-      api.audio.play('CastSpell3', 0.7);
       return;
     }
 
@@ -75,7 +74,6 @@ export default function init(api) {
           power: charges * getPowerPerStack(),
         }),
       );
-      api.audio.play('ArenaFanfareLevelUp', 0.5);
     }
 
     const vitals = api.player.getVitals();

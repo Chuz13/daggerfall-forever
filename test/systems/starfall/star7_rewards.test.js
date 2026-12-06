@@ -151,10 +151,10 @@ test('STAR7 THE DROP: a quarter of a star\'s spoils (the raids\' own share), the
   assert.equal(STARSPUN_SET_CHANCE, RAID_SET_CHANCE);
   let calls = 0;
   const counted = (...xs) => { const r = seq(...xs); return () => { calls++; return r(); }; };
-  assert.equal(rollStarspunPiece(counted(0.25)), null);
+  assert.equal(rollStarspunPiece(counted(0.125)), null);
   assert.equal(calls, 1);
   calls = 0;
-  assert.equal(rollStarspunPiece(counted(0.2, 0.5)).aetheric, 'starspun-hands');
+  assert.equal(rollStarspunPiece(counted(0.1, 0.5)).aetheric, 'starspun-hands');
   assert.equal(calls, 2);
   calls = 0;
   assert.equal(rollStarspunPiece(counted(0.5), true).aetheric, 'starspun-hands', 'the Heart-Star\'s: no chance taken');
@@ -318,7 +318,7 @@ test('STAR7 THE SPOILS: off the receipt\'s seed - gold 60 a level a fifth either
   for (let i = 0; i < 400; i++) { const r = rollStarSpoils(i * 7919 + 1, 10, n, k); glass.add(r.starglass.stackCount); sets.push(r.pieces.length > 1); }
   assert.deepEqual([...glass].sort(), [1, 2, 3]);
   const share = sets.filter(Boolean).length / sets.length;
-  assert.ok(share > 0.17 && share < 0.33, `a quarter of the time (${share})`);
+  assert.ok(share > 0.07 && share < 0.18, `an eighth of the time (${share})`);
   let hn = n;
   while (!witchesNight(hn)) hn++;
   for (let i = 0; i < 40; i++) {

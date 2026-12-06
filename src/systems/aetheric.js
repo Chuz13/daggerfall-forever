@@ -104,7 +104,7 @@ export const AETHERIC = 'aetheric';
 /** What an Aetheric piece adds to its price, over its make and its affixes - a flat sum, as a Rare's flavour's is. */
 export const AETHERIC_WORTH = 2500;
 /** The share of a kill's spoils that carries a Regalia piece. */
-export const REGALIA_CHANCE = 1 / 6;
+export const REGALIA_CHANCE = 1 / 12;
 /** The set the Regalia wears. */
 export const REGALIA_SET = 'ruhn';
 
@@ -476,7 +476,7 @@ export function rollRegalia(rolls = Math.random) {
 }
 
 /** RAID4b: the share of a town's thanks that carries a piece of the raiding party's own set. */
-export const RAID_SET_CHANCE = 1 / 4;
+export const RAID_SET_CHANCE = 1 / 8;
 /** RAID4b: the records of the set a raiding party's raids pay (the receipt's `y`) - [] for no such party. */
 export const raidSetPieces = (party) => { const set = raidSetOf(party); return set ? RAID_SET_PIECES.filter((r) => r.set === set.id) : []; };
 /** RAID4b, THE THANKS' LAST ROLL (systems/raidSpoils.js): null most times; else one piece of the party's own set, the
@@ -500,7 +500,7 @@ export function rollSerpentSetPiece(rolls = Math.random) {
 
 /** SD9d: the share of the Brass Remnant's spoils that carries a piece of the Brass of Numidium - a third (the design's: the
  *  hardest fight, the rarest feat - a Hollow rises after a rest and falls once). */
-export const NUMIDIUM_SET_CHANCE = 1 / 3;
+export const NUMIDIUM_SET_CHANCE = 1 / 6;
 /** SD9d, THE SPOILS' LAST ROLL (systems/superDungeon/sdSpoils.js, after everything they rolled before - every earlier spoils stays what
  *  it was for its seed): null most times; else one Numidium piece, the same seed choosing which. One roll when nothing
  *  drops, two when a piece does. */
@@ -526,11 +526,11 @@ export function rollStarspunPiece(rolls = Math.random, always = false) {
  *  cask of the Aether Storm's wrack (SEA-EVENTS - a fortieth, a twentieth). The Shallows and the Reaches carry none: the set
  *  is the deep's alone. */
 export const ELTHERIC_CHANCE = Object.freeze({
-  legend: Object.freeze({ deep: 1 / 4, abyss: 1 }),
-  vault: Object.freeze({ deep: 1 / 4, abyss: 1 / 2 }),
-  ruin: Object.freeze({ deep: 1 / 20, abyss: 1 / 10 }),
+  legend: Object.freeze({ deep: 1 / 8, abyss: 1 }),
+  vault: Object.freeze({ deep: 1 / 8, abyss: 1 / 4 }),
+  ruin: Object.freeze({ deep: 1 / 40, abyss: 1 / 20 }),
   fleet: Object.freeze({ deep: 1, abyss: 1 }),
-  storm: Object.freeze({ deep: 1 / 40, abyss: 1 / 20 }),   // SEA-EVENTS: a cask of the Aether Storm's wrack
+  storm: Object.freeze({ deep: 1 / 80, abyss: 1 / 40 }),   // SEA-EVENTS: a cask of the Aether Storm's wrack
 });
 /** SEA-SET: the Tidemail roll's own stream, salted off a source's seed (a legend's ship, a vault's day) so it moves no other
  *  roll of that seed. */

@@ -153,7 +153,7 @@ test('LR1: the odds follow the SOURCE - monotone in tier, luck and boss, capped,
   assert.ok(top.legendary <= top.rare && top.rare <= top.magic, 'the ladder never inverts');
   // LOOT13 (bible/06-Systems/Loot-II-Arc.md section 5): luck MULTIPLIES now - luck 0 halves the floor, it never zeroes it
   // (an additive 2 per mille a point took a Legendary's whole threshold away at Luck 44, and the drought's x3 with it)
-  assert.deepEqual(LR.rarityChances({ kind: 'corpse', tier: 0, luck: 0 }), { magic: 50, rare: 7.5, legendary: 0.5 }, 'LOOT13: luck 0 at tier 0 finds half the floor');
+  assert.deepEqual(LR.rarityChances({ kind: 'corpse', tier: 0, luck: 0 }), { magic: 50, rare: 7.5, legendary: 0.25 }, 'LOOT13: luck 0 at tier 0 finds half the floor');
   // the roll: one draw in [0, 1000), highest tier first
   const c = LR.rarityChances({ kind: 'corpse', tier: 10 });
   assert.equal(LR.rollRarity({ kind: 'corpse', tier: 10 }, () => (c.legendary - 0.5) / 1000), 'legendary');

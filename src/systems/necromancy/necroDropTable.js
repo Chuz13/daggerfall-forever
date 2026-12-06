@@ -59,20 +59,17 @@ export const NECRO_REAGENT_IDX = Object.freeze({
  */
 export const HUMAN_MAGE_DROPS = Object.freeze([
   { templateIndex: NECRO_REAGENT_IDX.Ectoplasm, chance: 1.00 },
-  { templateIndex: NECRO_REAGENT_IDX.Finger, chance: 1.00 },
   { templateIndex: NECRO_REAGENT_IDX.PureWater, chance: 0.40 },
   { templateIndex: NECRO_REAGENT_IDX.SaintsHair, chance: 0.25 },
 ]);
 
 export const HUMAN_WARRIOR_DROPS = Object.freeze([
   { templateIndex: NECRO_REAGENT_IDX.MediumTooth, chance: 1.00 },
-  { templateIndex: NECRO_REAGENT_IDX.Finger, chance: 1.00 },
   { templateIndex: NECRO_REAGENT_IDX.ElixirVitae, chance: 0.35 },
 ]);
 
 export const HUMAN_ROGUE_DROPS = Object.freeze([
   { templateIndex: NECRO_REAGENT_IDX.SmallTooth, chance: 1.00 },
-  { templateIndex: NECRO_REAGENT_IDX.Finger, chance: 1.00 },
   { templateIndex: NECRO_REAGENT_IDX.SnakeVenom, chance: 0.40 },
 ]);
 
@@ -393,7 +390,6 @@ export function getCreatureDropPool(corpse) {
   // Default humanoid fallback
   return [
     { templateIndex: NECRO_REAGENT_IDX.SmallTooth, chance: 1.00 },
-    { templateIndex: NECRO_REAGENT_IDX.Finger, chance: 1.00 },
     { templateIndex: NECRO_REAGENT_IDX.MediumTooth, chance: 0.40 },
   ];
 }

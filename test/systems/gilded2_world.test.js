@@ -128,7 +128,7 @@ test('GILDED2 THE MINT: a DFU weapon\'s own (CreateWeapon - its make, its span, 
 
 test('GILDED2 THE DROPS: ONE draw each, always - under its chance its record, else nothing; one in two hundred and fifty (mutants: the chances)', () => {
   on();
-  assert.deepEqual([GATE_GILDED_CHANCE, SERPENT_GILDED_CHANCE], [1 / 250, 1 / 250]);   // PIN MOVED (GILDED-RARER, 2026-10-24, the owner: "Reduce the drop rate of gilded weapons across the board"): one in a hundred each, before
+  assert.deepEqual([GATE_GILDED_CHANCE, SERPENT_GILDED_CHANCE], [1 / 750, 1 / 750]);   // Gilded reduced 3x (was 1/250)
   for (const [roll, chance, id] of [[rollDragonfireOath, GATE_GILDED_CHANCE, 'the-dragonfire-oath'], [rollSunkenSovereign, SERPENT_GILDED_CHANCE, 'the-sunken-sovereign']]) {
     const yes = counted(() => chance - 1e-9), no = counted(() => chance);
     assert.equal(roll(yes.rolls)?.gilded, id);

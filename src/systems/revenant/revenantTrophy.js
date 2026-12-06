@@ -104,7 +104,7 @@ export const TROPHY_NOUNS = Object.freeze({
   [W['Long Bow']]: ['Longbow', 'Reach'],
 });
 /** The chance of each tier at rank 1, and how much each rank above it moves from Magic to the better two. */
-export const TROPHY_RARITY = Object.freeze({ legendary: 0.12, rare: 0.33, legendaryPerRank: 0.05, rarePerRank: 0.04 });
+export const TROPHY_RARITY = Object.freeze({ legendary: 0.06, rare: 0.33, legendaryPerRank: 0.025, rarePerRank: 0.04 });
 
 const MELEE_AND_BOWS = new Set(Object.values(W));
 /** FNV-1a: a revenant's own pick, the same every time. */

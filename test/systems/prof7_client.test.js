@@ -141,9 +141,11 @@ test('PROF7 DONE WHEN: a bear felled by the player\'s own blow, skinned online w
       h.host.tick(0.016);
       assert.equal(h.host.target?.node.key, h.stamps.of(bear.entity).key, `bear ${i}: the body a node where it lies`);
       // PROF-MENU: the body's list - its knife and its search, the knife's word under its name; no plaque, the choice E opens
-      assert.deepEqual(h.host.hoverName(`prof:${h.host.target.node.key}`), { title: 'Grizzly Bear', subs: ['Hunting 50'], actions: [{ id: 'hide', label: 'Skin the Grizzly Bear' }, { id: 'search', label: 'Search the Grizzly Bear' }] });
-      assert.deepEqual([h.said.prompt.verb, h.said.prompt.rest], ['Choose', 'Skin the Grizzly Bear / Search the Grizzly Bear']);
+      assert.deepEqual(h.host.hoverName(`prof:${h.host.target.node.key}`), { title: 'Grizzly Bear', subs: ['Hunting 50'], actions: [{ id: 'search', label: 'Search the Grizzly Bear' }, { id: 'hide', label: 'Skin the Grizzly Bear' }] });
+      assert.deepEqual([h.said.prompt.verb, h.said.prompt.rest], ['Choose', 'Search the Grizzly Bear / Skin the Grizzly Bear']);
+      h.lit = 'hide';
       assert.equal(h.host.press(), true);
+      h.lit = null;
       assert.deepEqual(h.host.handTool(), KNIFE_HAND, 'DFU\'s Dagger');
       h.trace(bear);
       await answered(book);
@@ -270,8 +272,11 @@ test('PROF7 host: a body is a node only while the pack holds a knife; targeted w
     h.lit = null;
     // AUDIT 32 H4: a settlement is ground the knife never works - its row refused, and E goes on to the body's loot
     // (AUDIT 29 C1); what it needs said only when nothing else opened (VEIN-NEED)
-    assert.deepEqual(h.host.hoverName(`prof:${h.host.target.node.key}`).actions[0], { id: 'hide', label: 'Skin the Grizzly Bear', disabled: true, why: 'not in a settlement' });
+    const acts = h.host.hoverName(`prof:${h.host.target.node.key}`).actions;
+    assert.deepEqual(acts[0], { id: 'search', label: 'Search the Grizzly Bear' });
+    assert.deepEqual(acts[1], { id: 'hide', label: 'Skin the Grizzly Bear', disabled: true, why: 'not in a settlement' });
     assert.deepEqual([h.said.prompt.verb, h.said.prompt.rest], ['Search the Grizzly Bear', ''], 'no plaque: the one act left its prompt');
+    h.lit = 'hide';
     assert.deepEqual([h.host.press(), h.host.acting()], [false, false]);
     assert.equal(h.host.sayNeed(), true);
     assert.equal(h.said.at(-1), 'Skin the Grizzly Bear: not in a settlement');
@@ -282,6 +287,7 @@ test('PROF7 host: a body is a node only while the pack holds a knife; targeted w
     assert.deepEqual([h.said.at(-1), h.host.acting()], [KNIFE_REFUSALS.enemies, false]);
     world = WILDS;
     assert.equal(h.host.press(), true);
+    h.lit = null;
     h.host.tick(0.001);
     assert.equal(h.said.meter.state.kind, 'trace');
     assert.equal(h.said.meter.state.points.length, 6, 'a tier 2 body: six points');
@@ -307,7 +313,9 @@ test('PROF7 host: a body is a node only while the pack holds a knife; targeted w
     const rat = h.kill(MOBILE_TYPES.Rat, [0, 0, 2.2]);
     h.lookAt(rat);
     h.host.tick(0.016);
+    h.lit = 'hide';
     assert.equal(h.host.press(), true);
+    h.lit = null;
     h.foes.splice(h.foes.indexOf(rat), 1);
     h.host.tick(0.016);
     assert.deepEqual([h.host.acting(), asked.length], [false, 1]);
@@ -608,7 +616,9 @@ test('PROF7 regression: starting skinning via Interact (E / host.press()) on a f
     h.lookAt(rat);
     h.host.tick(0.016);
     assert.equal(h.host.target?.node.kind, 'body');
+    h.lit = 'hide';
     assert.equal(h.host.press(), true);   // E press (click = false)
+    h.lit = null;
     h.host.tick(0.001);
     assert.equal(h.said.meter?.state?.kind, 'trace');
     assert.equal(h.said.label, '');

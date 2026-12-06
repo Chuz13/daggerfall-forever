@@ -42,7 +42,7 @@ import { rollDragonfireOath } from '../gilded.js';   // GILDED2: the Dragonfire 
 /** Gold a level of the player's, before the seed's variation (0.8 to 1.2 of it). */
 export const SPOILS_GOLD_PER_LEVEL = 250;
 /** The Rare-or-better piece is Legendary this share of the time. */
-export const SPOILS_LEGENDARY = 0.1;
+export const SPOILS_LEGENDARY = 0.05;
 /** The source the two Magic-or-better pieces are laddered at: a boss, at the ladder's top tier, a player's even luck. */
 export const SPOILS_SOURCE = Object.freeze({ boss: true, tier: 21, luck: 50 });
 /** The gate's trophy: its template, its name and its price. WB12a (2026-10-01, Mac: "I'd like to rename the stones" -

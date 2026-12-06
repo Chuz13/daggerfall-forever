@@ -240,8 +240,10 @@ test('Arcane Overload mod: 0->4 stacks, cast speed/power/cost, free cast, discha
 
   const api = createModApi('arcane-overload');
   const logs = [];
+  const sounds = [];
   api.ui.notify = (m) => logs.push(m);
   api.ui.showMidScreen = (m) => logs.push(m);
+  api.audio.play = (id, vol) => sounds.push({ id, vol });
   initArcaneOverload(api);
 
   const foe = { isPlayer: false };
@@ -275,6 +277,7 @@ test('Arcane Overload mod: 0->4 stacks, cast speed/power/cost, free cast, discha
   assert.equal(getModStatusChips().length, 0);
   assert.equal(castRate(player), 1);
   assert.equal(spellPowerMult(player, foe), 1);
+  assert.equal(sounds.length, 0, 'Arcane Overload must not play audio cues on charge or discharge');
 
   // Console command test
   const cmdOut = executeConsoleCommand('overload_set', ['3']);

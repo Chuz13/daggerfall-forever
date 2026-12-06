@@ -294,7 +294,7 @@ export function pickLegendary(pool, family, rolls = Math.random) {
 export const RARITY_WEIGHTS = Object.freeze({
   magic:     Object.freeze({ base: 100, perTier: 15,  cap: 600 }),
   rare:      Object.freeze({ base: 15,  perTier: 6,   cap: 260 }),
-  legendary: Object.freeze({ base: 1,   perTier: 1.2, cap: 45 }),
+  legendary: Object.freeze({ base: 0.5, perTier: 0.6, cap: 22.5 }),
 });
 export const SOURCE_MULT = Object.freeze({ corpse: 1, pile: 1.3, boss: 2.5 });
 /** LOOT13 (the Loot arc II, bible/06-Systems/Loot-II-Arc.md section 5): LUCK IS A NUDGE, NEVER THE SOURCE. Luck was a

@@ -145,7 +145,7 @@ function rollRarityForTier(tier, rolls = Math.random) {
     return null;
   }
   // Tier 9
-  if (r < 0.10) return 'legendary';
+  if (r < 0.05) return 'legendary';
   if (r < 0.85) return 'rare';
   return 'magic';
 }

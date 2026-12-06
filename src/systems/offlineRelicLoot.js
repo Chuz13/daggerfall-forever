@@ -207,7 +207,7 @@ export function mintOfflineGun(kind = 'thunderlock', rolls = Math.random) {
   if (kind === 'lastlock') {
     const lastLock = legendaryById('the-last-lock');
     applyRarity(gun, 'legendary', rolls, lastLock ? [lastLock] : null);
-  } else if (rolls() < 0.15) {
+  } else if (rolls() < 0.075) {
     const lastLock = legendaryById('the-last-lock');
     applyRarity(gun, 'legendary', rolls, lastLock ? [lastLock] : null);
   } else {
@@ -402,13 +402,13 @@ export function rollOfflinePreApotheosisSpoils(ctx = { source: 'foe' }, rolls = 
     if (sets.length) {
       const setChance =
         source === 'foe'
-          ? titled ? 0.08 : isBoss ? 0.04 : 0.015
+          ? titled ? 0.04 : isBoss ? 0.02 : 0.0075
           : source === 'pile'
-            ? 0.022
+            ? 0.011
             : source === 'sea'
-              ? 0.075
+              ? 0.0375
               : 0;
-      if (setChance > 0 && rolls() < Math.min(0.25, setChance * eliteMult)) {
+      if (setChance > 0 && rolls() < Math.min(0.125, setChance * eliteMult)) {
         const setId = pick(sets, rolls);
         const rec = pickUnfoundBiased(SET_RECORDS[setId], 'aetheric', rolls);
         if (rec) out.push(mintAetheric(rec, { party: 1 }));
@@ -420,15 +420,15 @@ export function rollOfflinePreApotheosisSpoils(ctx = { source: 'foe' }, rolls = 
   if (level >= 16) {
     const eliteCapable = source === 'sea' || (source === 'foe' && (titled || isBoss)) || (source === 'pile' && ctx.eliteDungeon);
     if (eliteCapable) {
-      const gildedChance = source === 'sea' ? 0.025 : titled ? 0.03 : source === 'pile' ? 0.012 : 0.01;
+      const gildedChance = source === 'sea' ? 0.025 / 3 : titled ? 0.01 : source === 'pile' ? 0.004 : 0.01 / 3;
       if (rolls() < gildedChance * eliteMult) {
         addGildedForContext({ source, dungeonType, mobileType, out, rolls });
       }
-      if (isDwemerCtx && rolls() < (titled ? 0.035 : 0.015) * eliteMult) {
+      if (isDwemerCtx && rolls() < (titled ? 0.0175 : 0.0075) * eliteMult) {
         const maul = mintResonantMaul(rolls);
         if (maul) out.push(maul);
       }
-      const lordChance = titled ? 0.035 : source === 'foe' ? 0.012 : 0.01;
+      const lordChance = titled ? 0.0175 : source === 'foe' ? 0.006 : 0.005;
       if (rolls() < lordChance * eliteMult) {
         const lordPool = resolveLordPoolForContext({ source, dungeonType, mobileType });
         const lordKey = pick(lordPool, rolls);
@@ -443,18 +443,18 @@ export function rollOfflinePreApotheosisSpoils(ctx = { source: 'foe' }, rolls = 
     const arrowChance =
       source === 'foe'
         ? titled
-          ? 0.025
+          ? 0.0125
           : ARCHER_FOE_MOBILES.has(mobileType)
-            ? 0.02
+            ? 0.01
             : isBoss
-              ? 0.015
+              ? 0.0075
               : 0
         : source === 'pile'
           ? STARFLIGHT_DUNGEONS.has(dungeonType)
-            ? 0.012
+            ? 0.006
             : 0
           : source === 'sea'
-            ? 0.015
+            ? 0.0075
             : 0;
     if (arrowChance > 0 && rolls() < arrowChance * eliteMult) {
       out.push(createInfiniteArrow({ identified: false, rolls }));

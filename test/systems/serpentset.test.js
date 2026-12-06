@@ -170,16 +170,16 @@ test('SERPENT-SET minted and checked: each record mints as its make - Ebony armo
 });
 
 test('SERPENT-SET the drop: a quarter of a hoard (the raids\' own share), the same seed choosing which - one roll when nothing drops, two when a piece does; never on a world drop or the Broker\'s shelf (mutants: the chance; the pick)', () => {
-  assert.equal(SERPENT_SET_CHANCE, 1 / 4);
+  assert.equal(SERPENT_SET_CHANCE, 1 / 8);
   assert.equal(SERPENT_SET_CHANCE, RAID_SET_CHANCE);
   let calls = 0;
   const counted = (...xs) => { const r = seq(...xs); return () => { calls++; return r(); }; };
-  assert.equal(rollSerpentSetPiece(counted(0.25)), null, 'not under the line');
+  assert.equal(rollSerpentSetPiece(counted(0.125)), null, 'not under the line');
   assert.equal(calls, 1, 'one roll when nothing drops');
   calls = 0;
-  assert.equal(rollSerpentSetPiece(counted(0.2, 0.5)).aetheric, 'coilscale-grip');
+  assert.equal(rollSerpentSetPiece(counted(0.1, 0.5)).aetheric, 'coilscale-grip');
   assert.equal(calls, 2, 'two when a piece does');
-  assert.equal(rollSerpentSetPiece(seq(0.24999, 0.9999)).aetheric, 'coilscale-fang');
+  assert.equal(rollSerpentSetPiece(seq(0.12499, 0.9999)).aetheric, 'coilscale-fang');
   assert.equal(rollSerpentSetPiece(seq(0, 0)).aetheric, 'coilscale-crest');
   for (let d = 0; d < 60; d++) assert.ok(!brokerStock(d).some((o) => o.set === 'coilscale' || o.item?.sigil?.set === 'coilscale'), `day ${d}: the Broker never shelves it`);
   assert.match(strip(read('src/systems/sigil/sigilBroker.js')), /for \(const set of WORLD_SET_IDS\)[\s\S]*const wset = pick\(WORLD_SET_IDS, rolls\);[\s\S]*offer\('regalia', 'ruhn',/, 'the Broker shelves the world\'s sets and the Regalia alone');
@@ -207,7 +207,7 @@ test('SERPENT-SET the hoard: every hoard - a ship that dealt and one that stood 
   // a Rare piece's last-pass line and then its technique as the hoard's last draw, is seed 6's
   const h = rollSerpentSpoils(6, 12, 'dealt');
   assert.deepEqual([h.gold, h.pieces.map((p) => [p.item.name, p.tier])], [1940, [
-    ["Warrior's Flail of Skill", 'rare'], ['Torc of Warding', 'magic'],
+    ["Warrior's Warhammer of Skill", 'rare'], ['Torc of Warding', 'magic'],
   ]]);
   // PIN MOVED (TECH1, bible/05-Combat/Weapon-Techniques.md): a weapon's technique is the hoard's very last draw, after the
   // gem arc's - this seed's broadsword rolls Leap Strike there, its line after the last pass's

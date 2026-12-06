@@ -38,6 +38,7 @@ import {
   fingerOfDeathSpell,
   lichParalyzingTouchSpell,
   mortalDisguiseSpell,
+  necroLevitateSpell,
 } from '../systems/necromancy/necromanticSpells.js';
 import { getPlayerTaint, getTaintTier, TAINT_TIERS } from '../systems/necromancy/necroTaint.js';
 import { activeUndeadCount, calculateUndeadCapacity, usedUndeadPoints } from '../systems/necromancy/undeadCapacity.js';
@@ -615,6 +616,7 @@ function renderBenefitCards(container, title, cards) {
 
 function lichBenefitCards(isActive) {
   const touchName = shownSpellName(lichParalyzingTouchSpell());
+  const flightName = shownSpellName(necroLevitateSpell());
   const disguiseName = shownSpellName(mortalDisguiseSpell());
   return [
     {
@@ -644,7 +646,7 @@ function lichBenefitCards(isActive) {
     {
       title: t('lichdom.lich.benSpellsTitle', 'Innate Spells & Risks'),
       desc: t('lichdom.lich.benSpellsDesc', 'Grants {touch} and {disguise}. Holy ground burns, Taint locks at 100, and towns treat exposure as Treason.', {
-        touch: touchName,
+        touch: `${touchName}, ${flightName}`,
         disguise: disguiseName,
       }),
       active: isActive,
@@ -655,6 +657,7 @@ function lichBenefitCards(isActive) {
 function archLichBenefitCards(isActive) {
   const fingerName = shownSpellName(fingerOfDeathSpell());
   const touchName = shownSpellName(lichParalyzingTouchSpell());
+  const flightName = shownSpellName(necroLevitateSpell());
   const disguiseName = shownSpellName(mortalDisguiseSpell());
   return [
     {
@@ -688,7 +691,7 @@ function archLichBenefitCards(isActive) {
         'Gains {finger} (50 base SP). Keeps {touch}, {disguise}, holy ground burn, and 100 Taint.',
         {
           finger: fingerName,
-          touch: touchName,
+          touch: `${touchName}, ${flightName}`,
           disguise: disguiseName,
         },
       ),

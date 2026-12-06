@@ -35,7 +35,7 @@ import { t } from '../textManager.js';
 /** Gold a level of the member's, before the seed's variation. */
 export const KT_SPOILS_GOLD_PER_LEVEL = 450;
 /** The first piece is Legendary this share of the time, else Rare. */
-export const KT_SPOILS_LEGENDARY = 0.25;
+export const KT_SPOILS_LEGENDARY = 0.125;
 /** The source the second piece is laddered at: a boss past the ladder's top, a lucky hand. */
 export const KT_SPOILS_SOURCE = Object.freeze({ boss: true, tier: 22, luck: 65 });
 /** The Pellets the Ketch's foundry pays, always: from `min` to `max`, one draw. */

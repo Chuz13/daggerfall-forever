@@ -62,7 +62,7 @@ export const ELITE_FOE_DUNGEON_MAX = 4;
 /** A normal (not Elite) dungeon holds at most one elite, and only this often (ELITE-RATES: one in five again). */
 export const ELITE_FOE_NORMAL_DUNGEON_CHANCE = 0.2;
 /** The elite's extra drop - better loot than its kind carries. */
-export const ELITE_FOE_LOOT = Object.freeze({ magic: 2, common: 1, legendaryChance: 0.06, goldPerLevel: [20, 60] }); // ELITE-RARE: the Rare's chance is eliteRareChance's, by level
+export const ELITE_FOE_LOOT = Object.freeze({ magic: 2, common: 1, legendaryChance: 0.03, goldPerLevel: [20, 60] }); // ELITE-RARE: the Rare's chance is eliteRareChance's, by level
 /** ELITE-RARE (2026-10-03, Mac: an elite's Rare "should be half of" a champion's blue): the elite's extra Rare roll, at a
  *  level - half the chance a champion's body of that level carries a Magic or better, with ELITE_RARE_PIECES eligible
  *  pieces on it (systems/loot/lootRarity.js championSource: its Magic at half a plain foe's), at Luck 50. It was a flat 25%. */

@@ -198,7 +198,9 @@ test('AUDIT 32 H2/H9: a dungeon with no identity is one the host stands in - its
     // a dungeon WITH an identity: the body's harvest names no ground all the same
     h.host.enterDungeon({ id: 1234, climate: WOODS, region: GLENUMBRA, wall: () => null, stand: async () => null, drop: () => {} });
     h.host.tick(0.016);
+    h.lit = 'hide';
     assert.equal(h.host.press(), true);
+    h.lit = null;
     h.host.tick(0.001);
     h.host.tick(1.3);   // Gentle-free: the trace - drawn along its line below
     const pts = h.said.meter.state.points;
@@ -226,9 +228,11 @@ test('AUDIT 32 H4: at sea the knife never works - no ready node, and E goes on t
     const fish = h.kill(MOBILE_TYPES.Slaughterfish, [0, 0, 2.2]);
     h.lookAt(fish);
     h.host.tick(0.016);
-    // PROF-MENU: the knife's row refused with its reason, the search the one row to press - handed on to the ray's loot
-    assert.deepEqual(h.menu().actions, [{ id: 'hide', label: 'Skin the Slaughterfish', disabled: true, why: 'not out here' }, { id: 'search', label: 'Search the Slaughterfish' }]);
+    // PROF-MENU: search is first, knife's row refused with its reason
+    assert.deepEqual(h.menu().actions, [{ id: 'search', label: 'Search the Slaughterfish' }, { id: 'hide', label: 'Skin the Slaughterfish', disabled: true, why: 'not out here' }]);
+    h.lit = 'hide';
     assert.deepEqual([h.host.press(), h.host.acting()], [false, false]);
+    h.lit = null;
   } finally { h.done(); setForagingHost(null); }
 });
 
@@ -246,9 +250,13 @@ test('AUDIT 32 H7: a body is reached as DFU reaches its corpse (3.75 from the ey
       h.host.tick(0.016);
       assert.equal(h.host.target?.node.kind, 'body', `eye ${eyeH}, body at ${y}, ${dz} m`);
       // PROF-MENU: a ready knife's word the list's sub-line; a refused one its reason on the knife's row
-      if (want === 'step back') assert.equal(h.menu().actions[0].why, want);
+      if (want === 'step back') assert.equal(h.menu().actions.find((a) => a.id === 'hide')?.why, want);
       else assert.equal(h.menu().subs[0], want);
-      if (want === 'step back') assert.equal(h.host.press(), false, 'stood over: E goes on to the loot');
+      if (want === 'step back') {
+        h.lit = 'hide';
+        assert.equal(h.host.press(), false, 'stood over: E goes on to the loot');
+        h.lit = null;
+      }
     } finally { h.done(); }
   }
   // a body inside the reach across the ground but past it from the eye is none - DFU's corpse is out of reach there too
@@ -274,7 +282,7 @@ test('AUDIT 32 H8 (PROF-MENU): the list\'s search opens the body\'s own loot by 
     const b = h.kill(MOBILE_TYPES.GrizzlyBear, [0, 0, 2.2], { lootKey: 'foeCorpse:7' });
     h.lookAt(b);
     h.host.tick(0.016);
-    assert.deepEqual(h.menu().actions.map((a) => a.label), ['Skin the Grizzly Bear', 'Search the Grizzly Bear']);
+    assert.deepEqual(h.menu().actions.map((a) => a.label), ['Search the Grizzly Bear', 'Skin the Grizzly Bear']);
     h.lit = 'search';   // the plaque's light on the search
     assert.deepEqual([h.host.press(), opened, h.host.acting()], [true, ['foeCorpse:7'], false], 'opened by its key');
     // emptied (its key gone): the search is let go, and none is offered

@@ -80,7 +80,7 @@ export const ERRAND = Object.freeze({
   TIERS: Object.freeze({
     MAGIC: 0.5,
     RARE: Object.freeze([0.06, 0.03, 0.02]),
-    LEGENDARY: Object.freeze([0.005, 0.004, 0.003]),
+    LEGENDARY: Object.freeze([0.0025, 0.002, 0.0015]),
   }),
   STEP_MAX: 30,
 });

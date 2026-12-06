@@ -19,7 +19,6 @@ import {
   lifeTapSpell,
   boneArmorSpell,
   archLichdomSpell,
-  necroLevitateSpell,
   controlUndeadSpell,
   sutureCadaverSpell,
 } from './necromanticSpells.js';
@@ -80,7 +79,6 @@ export function getAllNecroSpells() {
     lifeTapSpell(),
     boneArmorSpell(),
     archLichdomSpell(),
-    necroLevitateSpell(),
     controlUndeadSpell(),
     sutureCadaverSpell(),
   ];
