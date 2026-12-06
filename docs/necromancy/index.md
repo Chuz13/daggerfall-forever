@@ -11,7 +11,7 @@ Daggerfall Forever features a complete **Dark Arts & Necromancy** progression pa
    * Drops from **Liches** (`25%` chance) and **Ancient Liches** (`50%` chance).
 2. **Read the Grimoire:**
    * Marks your character as an initiate of the Dark Arts (`necroGrimoireRead`).
-   * Immediately grants **9 core spells**: `Animate Dead`, `Mass Animate Dead`, `Corpse Explosion`, `Life Tap`, `Bone Armor`, `Arch-Lichdom`, `Dark Flight`, `Control Undead`, and `Suture Cadaver`.
+   * Immediately grants **8 core spells**: `Animate Dead`, `Mass Animate Dead`, `Corpse Explosion`, `Life Tap`, `Bone Armor`, `Arch-Lichdom`, `Control Undead`, and `Suture Cadaver`.
    * Grants the **Potion Recipe** for the **Elixir of Unlife** (if not already owned).
    * Unlocks **8 necromantic spell effects** in the Spell Maker.
 
@@ -75,7 +75,7 @@ Once you read the `Grimoire of the Worm` (or are already a Lich/Archlich), a ded
 * **Immunities & Mitigations:** Immune to Paralysis, Disease, Poison, Drowning, and normal weapons below **Silver** (`minMetalToHit: Silver`). Incoming arrow damage reduced by `50%`. Survival needs (thirst, sleep debt, exposure) and active Climates & Calories survival effects are cleared upon ascension; curing Lichdom resets Necromantic Taint to `0`.
 * **Weaknesses & Law:** Vulnerable to holy ground (`holyDamage: true`). Taint locked at `100`. Walking undisguised in a settlement triggers `Treason` (`High_Treason` in Hammerfell).
 * **Immortality (Reconstitution):** Physical death is intercepted - your vitals restore to `100%`, curses/drains clear, `30` in-game days pass (`43,200` min), and you reconstitute at the nearest cemetery with zero gold/permadeath penalties.
-* **Innate Spells:** `Paralyzing Touch` and `Mortal Disguise`.
+* **Innate Spells:** `Paralyzing Touch`, `Dark Flight`, and `Mortal Disguise`.
 
 ### As an Archlich (Ancient Lich)
 * **Attributes & Skills:** `INT +50`, `WIL +50`, `PER -60` (suppressed to `0` while disguised); `Mysticism +60`, `Destruction +40`, `Alteration +40`.
@@ -98,7 +98,7 @@ Once you read the `Grimoire of the Worm` (or are already a Lich/Archlich), a ded
 | **Mortal Disguise** | Illusion / Caster Only | Yes (Lich-innate) | Suppresses Lich Personality penalty, zeroes trade taint penalty, and prevents settlement Lichdom law violations for `duration` rounds. Broken immediately if you cast any other necromantic spell. |
 | **Suture Cadaver** | Mysticism / Caster Only | Yes | Consumes `3–5` corpses within `8m` (requires `6` control slots) to stitch a **Flesh Colossus** (`maxHealth = max(250, round(sum(corpse.maxHealth) * 0.8))`). |
 | **Arch-Lichdom** | Mysticism / Caster Only | No | Ritual spell (`500` base magicka at Mysticism 200) to ascend from Lich to Ancient Lich. |
-| **Dark Flight** | Alteration / Caster Only | No | Grimoire-granted Levitate (`5 SP` minimum cost). |
+| **Dark Flight** | Thaumaturgy / Caster Only | No | Lich-innate Levitate (`durationBase: 10, durationMod: 5`, scales with Thaumaturgy). |
 | **Paralyzing Touch** | Illusion / Touch | No | Lich-innate Paralyze on touch (`5 SP` minimum cost). |
 | **Finger of Death** | Destruction / Target at Range | No | Ancient Lich-innate single-target Disintegrate (`50` base magicka). |
 

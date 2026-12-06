@@ -440,12 +440,12 @@ test('RAID4b the wire\'s marks (AUDIT SET D6, widened): a raid set\'s sigil only
 });
 
 test('RAID4b the set piece\'s roll, a town\'s thanks\' last: RAID_SET_CHANCE of the time a piece of the PARTY\'S own set, the same seed choosing which - one roll when none comes, none at all for a party no set names (mutants: the chance inverted; another party\'s set; the last record unreachable)', () => {
-  assert.equal(RAID_SET_CHANCE, 1 / 4);
-  assert.equal(rollRaidSetPiece(0, seq(RAID_SET_CHANCE)), null, 'a quarter is not under a quarter');
+  assert.equal(RAID_SET_CHANCE, 1 / 8);
+  assert.equal(rollRaidSetPiece(0, seq(RAID_SET_CHANCE)), null, 'an eighth is not under an eighth');
   let n = 0;
   assert.equal(rollRaidSetPiece(1, () => { n++; return 0.9; }), null);
   assert.equal(n, 1, 'one roll when none comes');
-  assert.equal(rollRaidSetPiece(0, seq(0.2499, 0)).aetheric, 'oath-helm');
+  assert.equal(rollRaidSetPiece(0, seq(0.1249, 0)).aetheric, 'oath-helm');
   assert.equal(rollRaidSetPiece(1, seq(0, 0.9999)).aetheric, 'thieftaker-saber', 'the last record reachable');
   assert.equal(rollRaidSetPiece(2, seq(0, 0.5)).aetheric, 'orcsbane-gauntlets', 'the fifth of nine');
   n = 0;
@@ -476,7 +476,7 @@ test('RAID4b a town\'s thanks off the receipt\'s seed: gold RAID_SPOILS_GOLD_PER
     }
     assert.equal(JSON.stringify(rollRaidSpoils(seed, level, party)), JSON.stringify(s), 'the same seed, the same thanks');
   }
-  assert.ok(sets > 60 && sets < 140, `about a quarter carry a set piece (${sets} of 400)`);
+  assert.ok(sets > 25 && sets < 80, `about an eighth carry a set piece (${sets} of 400)`);
   assert.deepEqual([...partyOf.keys()].sort(), [0, 1, 2]);
   const list = raidSpoilsList(12345, 10, 2);
   assert.deepEqual(list.map((p) => p.kind), [...list.slice(0, -1).map(() => 'item'), 'gold']);

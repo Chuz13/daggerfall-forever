@@ -38,7 +38,7 @@ test('KETCH THE SHARE: gold 450 a level the seed varying it a fifth either way; 
 });
 
 test('KETCH THE GUNS: the Thunderlock one share in ten, the Pistolet one in eight, each its own draw - and the Ketch\'s Gilded pair, Volendrung\'s Echo and the Ketchmaster\'s Word, one in a hundred each, rarer than the Gilded rung\'s others (mutants: the two guns one draw; the Gilded at the old chance; a gun every share)', () => {
-  assert.deepEqual([KT_THUNDERLOCK_CHANCE, KT_PISTOLET_CHANCE, KETCH_GILDED_CHANCE], [1 / 10, 1 / 8, 1 / 100]);
+  assert.deepEqual([KT_THUNDERLOCK_CHANCE, KT_PISTOLET_CHANCE, KETCH_GILDED_CHANCE], [1 / 10, 1 / 8, 1 / 300]);
   assert.ok(KETCH_GILDED_CHANCE <= GILDED_CHANCE, 'never likelier than the Hour\'s');
   const tl = rolls.filter((s) => s.guns.some((g) => /Thunderlock/.test(g.name))).length / N;
   const pi = rolls.filter((s) => s.guns.some((g) => /Pistolet/.test(g.name))).length / N;

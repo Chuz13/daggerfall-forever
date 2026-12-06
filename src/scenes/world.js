@@ -12201,11 +12201,16 @@ export async function bootWorld(canvas, renderer, params, status) {
     for (const p of built.values()) {
       if (!p.springs?.length) continue;
       const t = state.pixelTranslation(p.px, p.py);
-      for (const s of p.springs) _springs.push({ pos: [s.pos[0] + t[0], s.pos[1] + t[1], s.pos[2] + t[2]], dry: s.dry });
+      for (const s of p.springs) _springs.push({ pos: [s.pos[0] + t[0], s.pos[1] + t[1], s.pos[2] + t[2]], dry: s.dry, r: s.r, h: s.h, minY: s.minY, surface: s.surface });
     }
     return _springs;
   };
-  const springTargets = () => springList().map((s, i) => ({ key: `water:${i}`, aabb: { min: [s.pos[0] - 0.8, s.pos[1], s.pos[2] - 0.8], max: [s.pos[0] + 0.8, s.pos[1] + 1.6, s.pos[2] + 0.8] }, distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE }));
+  const springTargets = () => springList().map((s, i) => {
+    const r = s.r ?? 0.8;
+    const y0 = s.pos[1] + (s.minY ?? 0);
+    const y1 = s.pos[1] + (s.h ?? 1.6);
+    return { key: `water:${i}`, aabb: { min: [s.pos[0] - r, y0, s.pos[2] - r], max: [s.pos[0] + r, y1, s.pos[2] + r] }, distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE, ...(s.surface ? { surface: true } : {}) };
+  });
   const springAt = (key) => springList()[Number(key.split(':')[1])] ?? null;
   const drinkAtSpring = (key) => {
     const s = springAt(key);

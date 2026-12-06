@@ -67,7 +67,7 @@ test('RENOWN-LOOT the table Mac chose: each knob moves the same share of LOOT-EA
   // the piles and the ladder's other tiers move alike
   assert.deepEqual(healingSupplyChances(2).pile, { healing: 6, magicka: 2 });   // POT-THIN: 15 and 5
   assert.deepEqual(healingSupplyChances(6).pile, { healing: 10, magicka: 6 });   // POT-THIN: 21 and 15
-  assert.deepEqual(plainFoeRarityWeights(6), { magic: { base: 55, perTier: 5.5, cap: 210 }, rare: { base: 7, perTier: 1.4, cap: 44.5 }, legendary: { base: 0.175, perTier: 0.0875, cap: 3.5 } });
+  assert.deepEqual(plainFoeRarityWeights(6), { magic: { base: 55, perTier: 5.5, cap: 210 }, rare: { base: 7, perTier: 1.4, cap: 44.5 }, legendary: { base: 0.0875, perTier: 0.04375, cap: 1.75 } });
   assert.deepEqual(plainFoeRarityWeights(2).magic, { base: 45, perTier: 4.5, cap: 170 }, 'from FOE-CAP\'s first numbers');
   assert.equal(plainFoeRarityWeights(5).rare.perTier, 1.3, 'settled: a quarter of 0.4 past 1.2 is 1.3, never 1.2999999999999998');
   assert.equal(lootEased(0.8, 1.2, 3), 1.1);

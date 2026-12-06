@@ -134,12 +134,12 @@ test('SET6 the Regalia worn whole: the nine places count nine, and online every 
 });
 
 test('SET6 the drop: the spoils\' LAST roll - a Regalia piece a sixth of the time, the same seed choosing which, one roll when none drops - so every earlier spoils (the gold, the three graded pieces) is exactly what it was for its seed; the piece leaves last, Aetheric and known (mutants: the roll before the graded pieces; a chance of its own; every piece the same)', () => {
-  assert.equal(REGALIA_CHANCE, 1 / 6);
-  assert.equal(rollRegalia(seq(1 / 6)), null, 'a sixth is not under a sixth');
+  assert.equal(REGALIA_CHANCE, 1 / 12);
+  assert.equal(rollRegalia(seq(1 / 12)), null, 'a twelfth is not under a twelfth');
   const one = counted(() => 0.5);
   assert.equal(rollRegalia(one.rolls), null);
   assert.equal(one.n, 1, 'one roll when nothing drops');
-  assert.equal(rollRegalia(seq(0.1666, 0)).aetheric, REGALIA[0].id);
+  assert.equal(rollRegalia(seq(0.0833, 0)).aetheric, REGALIA[0].id);
   assert.equal(rollRegalia(seq(0, 0.9999)).aetheric, REGALIA[8].id, 'the last record reachable');
   // the pre-SET6 spoils, spelt with the same public makers: the gold and the three graded pieces are the same
   const before = (seed, level) => {
@@ -175,7 +175,7 @@ test('SET6 the drop: the spoils\' LAST roll - a Regalia piece a sixth of the tim
     assert.equal(p.item.isIdentified, true);
     seen.add(p.item.aetheric);
   }
-  assert.ok(Math.abs(drops / 3000 - 1 / 6) < 0.02, `a sixth of the kills (${drops} of 3000)`);
+  assert.ok(Math.abs(drops / 3000 - 1 / 12) < 0.02, `a twelfth of the kills (${drops} of 3000)`);
   assert.equal(seen.size, 9, 'every piece of the nine drops');
   assert.deepEqual(rollSpoils(77, 12), rollSpoils(77, 12), 'the same seed, the same spoils');
 });

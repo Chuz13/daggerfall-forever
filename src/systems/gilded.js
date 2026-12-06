@@ -110,16 +110,16 @@ export const GILDED = 'gilded';
 export const GILDED_WORTH = 12500;
 /** The share of the Brass Remnant's earned receipts whose spoils carry the Hourlock: one in a hundred (GILDED-RARER; it was
  *  one in fifty). */
-export const GILDED_CHANCE = 1 / 100;
-/** GILDED2: the share of the gate Warden's spoils that carry the Dragonfire Oath - one in two hundred and fifty (a gate every
- *  two hours; GILDED-RARER - it was one in a hundred). */
-export const GATE_GILDED_CHANCE = 1 / 250;
-/** GILDED2: the share of a dealing ship's serpent hoards that carry the Sunken Sovereign - one in two hundred and fifty (a
- *  serpent every four hours, a ship that stood never; GILDED-RARER - it was one in a hundred). */
-export const SERPENT_GILDED_CHANCE = 1 / 250;
+export const GILDED_CHANCE = 1 / 300;
+/** GILDED2: the share of the gate Warden's spoils that carry the Dragonfire Oath - one in seven hundred and fifty (a gate every
+ *  two hours; GILDED-RARER - it was one in two hundred and fifty). */
+export const GATE_GILDED_CHANCE = 1 / 750;
+/** GILDED2: the share of a dealing ship's serpent hoards that carry the Sunken Sovereign - one in seven hundred and fifty (a
+ *  serpent every four hours, a ship that stood never; GILDED-RARER - it was one in two hundred and fifty). */
+export const SERPENT_GILDED_CHANCE = 1 / 750;
 /** KETCH: the share of the Tonal Warden's earned receipts whose spoils carry each of the Ketch's two - Volendrung's Echo and
- *  the Ketchmaster's Word, each its own draw: one in a hundred apiece (a voyage a week, one receipt an account a voyage). */
-export const KETCH_GILDED_CHANCE = 1 / 100;
+ *  the Ketchmaster's Word, each its own draw: one in three hundred apiece (a voyage a week, one receipt an account a voyage). */
+export const KETCH_GILDED_CHANCE = 1 / 300;
 
 /** THE HOUR TOLLS - the Hourlock's power (systems/loot/lootPowers.js does it, kind 'toll'). `every` landed shots, the last
  *  strikes `pct`% harder; `refund`: a foe it fells gives its shot back (GUNS-UNFOUND: an arrow off the bow, a pellet off

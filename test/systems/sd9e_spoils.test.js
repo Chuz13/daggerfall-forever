@@ -40,7 +40,7 @@ const T0 = 1_000_000;
 // ── the roll ──────────────────────────────────────────────────────────
 
 test('SD9e THE ROLL: section 11\'s table - gold 400 a level, a fifth either way; a first piece Legendary a quarter of the time, else Rare; two Rare or better at a boss past the ladder\'s top tier with a lucky hand; every piece known, wearable and never under Rare; the Brass of Numidium a third of the time, after them; the Hourlock one in fifty, last of all (GILDED1); the same seed the same spoils (mutants: the gold; the share; a Magic piece; the source)', () => {
-  assert.deepEqual([SD_SPOILS_GOLD_PER_LEVEL, SD_SPOILS_LEGENDARY, { ...SD_SPOILS_SOURCE }], [400, 0.25, { boss: true, tier: 24, luck: 70 }]);
+  assert.deepEqual([SD_SPOILS_GOLD_PER_LEVEL, SD_SPOILS_LEGENDARY, { ...SD_SPOILS_SOURCE }], [400, 0.125, { boss: true, tier: 24, luck: 70 }]);
   let brass = 0, hour = 0, firstLeg = 0;
   const N = 1500;
   for (let seed = 1; seed <= N; seed++) {
@@ -63,7 +63,7 @@ test('SD9e THE ROLL: section 11\'s table - gold 400 a level, a fifth either way;
   }
   assert.ok(Math.abs(brass / N - NUMIDIUM_SET_CHANCE) < 0.04, `the Brass ${brass} of ${N}`);
   assert.ok(hour > 0 && Math.abs(hour / N - GILDED_CHANCE) < 0.015, `the Hourlock ${hour} of ${N}`);
-  assert.ok(firstLeg / N <= SD_SPOILS_LEGENDARY + 0.03 && firstLeg / N > 0.1, `a first Legendary ${firstLeg} of ${N} (a kind with no record falls to Rare)`);
+  assert.ok(firstLeg / N <= SD_SPOILS_LEGENDARY + 0.03 && firstLeg / N > 0.05, `a first Legendary ${firstLeg} of ${N} (a kind with no record falls to Rare)`);
   assert.deepEqual(JSON.parse(JSON.stringify(rollSdSpoils(77, 9))), JSON.parse(JSON.stringify(rollSdSpoils(77, 9))), 'the same seed, the same spoils');
   assert.equal(rollSdSpoils(77, 0).gold, rollSdSpoils(77, 1).gold, 'a level under 1 is 1');
   assert.deepEqual(JSON.parse(JSON.stringify(rollSdSpoils(77, -3))), JSON.parse(JSON.stringify(rollSdSpoils(77, 1))), 'and below nought');
@@ -78,7 +78,7 @@ test('SD9e THE ORDER: the roll is its law\'s stream, read in order - the gold, t
     const rolls = seededRng(seed >>> 0);
     const gold = Math.round(400 * level * (0.8 + 0.4 * rolls()));
     const g = (item, tier) => { applyRarity(item, tier, rolls); item.isIdentified = true; return { item, tier: item.rarity ?? tier }; };
-    const pieces = [g(spoilsBase(level, rolls), rolls() < 0.25 ? 'legendary' : 'rare')];
+    const pieces = [g(spoilsBase(level, rolls), rolls() < 0.125 ? 'legendary' : 'rare')];
     for (let i = 0; i < 2; i++) { const ch = rarityChances({ boss: true, tier: 24, luck: 70 }); pieces.push(g(spoilsBase(level, rolls), rolls() * ch.rare < ch.legendary ? 'legendary' : 'rare')); }
     lastPass(pieces.map((p) => p.item), rolls);
     const brass = rollNumidiumPiece(rolls);

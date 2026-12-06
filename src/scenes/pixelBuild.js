@@ -3,6 +3,7 @@
 // settled names by value at construction, every live one (a `let` someone writes, a `const` made below) read at its
 // use as `host.<name>` - as the code read them where it was.
 import { ANIMAL_SOUND_BY_RECORD, ANIMALS_ARCHIVE } from '../systems/soundClips.js';
+import { customModelWaterSources } from '../world/capitalModels.js';
 import { applyClimate, getNatureArchive, getTerrainGroundArchive, INTERIOR_SEASON, SEASON, winterSetSnowless } from '../world/climateSwaps.js';
 import { SEA_LEVEL_M } from '../systems/weather/airTemperature.js';   // PRECIP4: heights above the sea, the snow's
 import { ARENA_BLOCK } from '../world/arena/arenaCity.js';
@@ -642,6 +643,20 @@ export function createPixelBuild(host) {
           const climateFree = isClimateFreeModel(placed.modelIdNum);   // ARENA1: the colosseum - never swapped, nor a key of the pixel's table
           if (!climateFree) await remapSubMeshes(gpu.subMeshes, texRemap, townClimateArchive, pipeline, townClimateBase);   // AUDIT PRECIP HOST-7: kept in the table's recipe under its climate
           if (WATER_SOURCE_MODELS.includes(placed.modelIdNum)) pixelSprings.push({ pos: [local[12], local[13], local[14]], dry: false });   // SURV3: a trough is a water source
+          for (const ws of customModelWaterSources(placed.modelIdNum)) {
+            pixelSprings.push({
+              pos: [
+                local[0] * ws.x + local[4] * ws.y + local[8] * ws.z + local[12],
+                local[1] * ws.x + local[5] * ws.y + local[9] * ws.z + local[13],
+                local[2] * ws.x + local[6] * ws.y + local[10] * ws.z + local[14],
+              ],
+              dry: false,
+              r: ws.r,
+              h: ws.h,
+              minY: ws.minY,
+              surface: true,
+            });
+          }
           unionBox(box);
           const entry = { gpu, local, _box: box, _order: placed.modelIdNum };   // EV6: sort key
           if (climateFree) entry.texRemap = NO_CLIMATE_REMAP;   // ARENA1: drawn by its own table (an empty one - never the pixel's)

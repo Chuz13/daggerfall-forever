@@ -142,7 +142,7 @@ test('INDOOR-SKIN: in a building the gathering host finds the body (its loose no
     pixelTranslation: (x, y, out) => { out[0] = 0; out[1] = 0; out[2] = 0; return out; }, pixelInfo: () => ({ climate: 231, region: 59 }), nowMs: () => NOW,
     eye: () => ({ pos: eyePos(), dir: [Math.sin((view.yaw * Math.PI) / 180) * Math.cos((view.pitch * Math.PI) / 180), Math.sin((view.pitch * Math.PI) / 180), Math.cos((view.yaw * Math.PI) / 180) * Math.cos((view.pitch * Math.PI) / 180)] }),
     view: () => view, feet: () => feet, entity: () => ({ items: [{ templateIndex: SKINNING_KNIFE.templateIndex, name: 'Skinning Knife', currentCondition: 50, maxCondition: 50 }] }),
-    keyLabel: () => 'E', input: () => input,
+    keyLabel: () => 'E', input: () => input, lit: () => 'hide',
     clear: (from, to, underground, interior) => { cleared.push([underground, interior]); return true; },
     // world.js: the street's host is off in a building, a dungeon's too - the building's own gate
     active: () => false, activeDungeon: () => false, activeInterior: () => indoors && !windowUp,
@@ -156,7 +156,7 @@ test('INDOOR-SKIN: in a building the gathering host finds the body (its loose no
     assert.equal(host.target?.node.kind, 'body', 'the rat\'s body is a node in the building');
     assert.equal(host.target?.interior, true, 'found as the building\'s');
     assert.deepEqual(cleared.at(-1), [false, true], 'seen through the building\'s own walls, not the street\'s collider');
-    assert.deepEqual(host.hoverName(`prof:${host.target.node.key}`)?.actions?.[0], { id: 'hide', label: 'Skin the Rat' }, 'the list offers the knife');
+    assert.deepEqual(host.hoverName(`prof:${host.target.node.key}`)?.actions, [{ id: 'search', label: 'Search the Rat' }, { id: 'hide', label: 'Skin the Rat' }], 'the list offers search first, then the knife');
     assert.equal(host.press(), true, 'E is the knife\'s');
     assert.equal(host.acting(), true, 'the trace plays');
     host.tick(0.001);

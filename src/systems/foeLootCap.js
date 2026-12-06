@@ -71,13 +71,13 @@ export const ELITE_DUNGEON_FOE_LOOT_CAP = 5;
 export const PLAIN_FOE_RARITY_WEIGHTS = Object.freeze({
   magic: Object.freeze({ base: 50, perTier: 5, cap: 190 }),
   rare: Object.freeze({ base: 6, perTier: 1.2, cap: 38 }),
-  legendary: Object.freeze({ base: 0.15, perTier: 0.075, cap: 3 }),
+  legendary: Object.freeze({ base: 0.075, perTier: 0.0375, cap: 1.5 }),
 });
 /** FOE-CAP's first numbers - the live game's ladder before LOOT-EASE, where RENOWN-LOOT's step starts. */
 export const PLAIN_FOE_RARITY_WEIGHTS_BEFORE = Object.freeze({
   magic: Object.freeze({ base: 40, perTier: 4, cap: 150 }),
   rare: Object.freeze({ base: 4, perTier: 0.8, cap: 25 }),
-  legendary: Object.freeze({ base: 0.1, perTier: 0.05, cap: 2 }),
+  legendary: Object.freeze({ base: 0.05, perTier: 0.025, cap: 1 }),
 });
 const _ladders = new Map();
 /** RENOWN-LOOT (systems/renownLoot.js): the plain ladder at `quarters` of LOOT-EASE's buff - every tier's base, step and

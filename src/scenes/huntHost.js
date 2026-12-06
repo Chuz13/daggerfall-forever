@@ -275,10 +275,11 @@ export function huntKind({ book, bodies, openLoot = null, trophy = null }) {
 
       const rows = [];
 
-      // 1. Skinning action (for any hunting body node)
-      if (!b.key?.startsWith('necro_corpse:') || b.hide) {
-        const skin = { ...this.plan(b, ctx), id: 'hide' };
-        rows.push(skin);
+      // 1. Search / Loot action (always first when available so default Interact searches first)
+      if (searchable(b) && !b.foeRef?.corpseDisabled && !b.entity?.corpseDisabled) {
+        const key = openLoot ? b.lootKey() : null;
+        const search = huntPlan({ body: b, taken: false, counting: false, rank: 0, storesFull: () => false, high: 0, loot: true });
+        rows.push({ ...search, profession: 'hunting', id: 'search', ...(key ? { open: () => openLoot?.(key) } : {}) });
       }
 
       // 2. Necromantic Harvest action (if player has blade/skinning knife and corpse not yet harvested)
@@ -326,11 +327,10 @@ export function huntKind({ book, bodies, openLoot = null, trophy = null }) {
         });
       }
 
-      // 3. Search / Loot action
-      if (searchable(b) && !b.foeRef?.corpseDisabled && !b.entity?.corpseDisabled) {
-        const key = openLoot ? b.lootKey() : null;
-        const search = huntPlan({ body: b, taken: false, counting: false, rank: 0, storesFull: () => false, high: 0, loot: true });
-        rows.push({ ...search, profession: 'hunting', id: 'search', ...(key ? { open: () => openLoot?.(key) } : {}) });
+      // 3. Skinning action (for any hunting body node when carrying a Skinning Knife)
+      if (hasKnife && (!b.key?.startsWith('necro_corpse:') || b.hide)) {
+        const skin = { ...this.plan(b, ctx), id: 'hide' };
+        rows.push(skin);
       }
 
       // If only search is left, yield directly to quick loot window

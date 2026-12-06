@@ -22,23 +22,23 @@ export const EG_PAY_MARKS = 20;
 /** Taken this many times without a Panoply piece, the next roll gives one (the service's `eg_pity`). */
 export const EG_PANOPLY_PITY = 10;
 /** A Valkynaz's Redoubt's Panoply odds, 1 in this. */
-export const EG_PANOPLY_VALK_IN = 3;
+export const EG_PANOPLY_VALK_IN = 6;
 /** A Valkynaz's Redoubt's Weir Key, this share of the time, at most one an account an arena week. */
 export const EG_VALK_KEY_ODDS = 1 / 4;
 /** The Broker's Panoply sink: one piece of the buyer's choosing, once an account an arena week, for this many embers. */
 export const EG_SINK_EMBERS = 20;
 /** The lord's named Legendary: 1 in this at its Redoubt. */
-export const EG_LORD_ARM_IN = 8;
+export const EG_LORD_ARM_IN = 16;
 
 /** Whether Redoubt `w` is a Valkynaz's (every fifth). Pure. */
 export const egValkRedoubt = (w) => Number.isSafeInteger(w) && w >= 5 && w % 5 === 0;
 /** How many times Redoubt `w`'s spoils are rolled: twice at a Valkynaz's. Pure. */
 export const egSpoilsPasses = (w) => (egValkRedoubt(w) ? 2 : 1);
-/** The Panoply's odds at Redoubt `w`, 1 in this: 12 at Redoubt 1, 4 from Redoubt 16, 3 at a Valkynaz's. Pure. */
+/** The Panoply's odds at Redoubt `w`, 1 in this: 24 at Redoubt 1, 8 from Redoubt 16, 6 at a Valkynaz's. Pure. */
 export const egPanoplyIn = (w) =>
-  egValkRedoubt(w) ? EG_PANOPLY_VALK_IN : Math.max(4, 12 - Math.floor(Math.max(1, w | 0) / 2));
-/** The Legendary's share of the first piece: 20% at Redoubt 1, +3% a Redoubt, to 65% (Redoubt 16). Pure. */
-export const egLegendaryShare = (w) => Math.min(0.65, 0.2 + 0.03 * (Math.max(1, w | 0) - 1));
+  egValkRedoubt(w) ? EG_PANOPLY_VALK_IN : 2 * Math.max(4, 12 - Math.floor(Math.max(1, w | 0) / 2));
+/** The Legendary's share of the first piece: 10% at Redoubt 1, +1.5% a Redoubt, to 32.5% (Redoubt 16). Pure. */
+export const egLegendaryShare = (w) => Math.min(0.325, 0.1 + 0.015 * (Math.max(1, w | 0) - 1));
 
 /** A 32-bit mix (murmur3's finalizer) - a pass's seed and the Panoply's stream off it. Pure. */
 function mix(x) {

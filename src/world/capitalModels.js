@@ -14,16 +14,17 @@ import { registerPortBlock, registerPortBlockOf, installWorldDataReplacement, re
 import { CASTLE_BLOCKS, castleBlockOf } from './capitalCastles.js';   // WW7-4
 import { capitalGateThings } from './capitalCarriages.js';   // CAPITAL-CARRIAGES: Immersive Travel's carriages at the capitals' gates
 import { addVendorTextures } from '../systems/textureReplacement.js';
-import { CAPITALS, CAPITAL_MODELS, capitalPortBlocks, BLOCK_M, portBlockJson, miscModelAt, startMarkerAt, inCapitalRim, CAPITAL_NO_GROUND } from './tamrielCapitals.js';
-import { IMPERIAL_PARTS, IMPERIAL_MODELS, IMPERIAL_SLICE_PARTS, IMPERIAL_SPAN, IMPERIAL_LOD_PARTS, imperialSliceRect } from './imperialCity.js';   // TS5: the Imperial City's landmarks carried in parts
-import { imperialBlockJson, imperialBlockIndex, imperialBlockName, imperialModelBuild, isFabricModelId, isSkylineId, imperialBlockOf } from './imperialBlocks.js';
+import { CAPITALS, CAPITAL_MODELS, SOLITUDE, capitalPortBlocks, BLOCK_M, portBlockJson, miscModelAt, startMarkerAt, inCapitalRim, CAPITAL_NO_GROUND } from './tamrielCapitals.js';
+import { IMPERIAL, IMPERIAL_PARTS, IMPERIAL_MODELS, IMPERIAL_SLICE_PARTS, IMPERIAL_SPAN, IMPERIAL_LOD_PARTS, IMPERIAL_CELLS, imperialGeo, imperialSliceRect } from './imperialCity.js';   // TS5: the Imperial City's landmarks carried in parts
+import { IMPERIAL_FABRIC_MODEL, imperialBlockJson, imperialBlockIndex, imperialBlockName, imperialModelBuild, isFabricModelId, isSkylineId, imperialBlockOf } from './imperialBlocks.js';
+import { fabricCell, SQUARE_FOUNTAIN, WELL } from './imperialFabric.js';
 import { withFabricBuildings } from './imperialFabricBuildings.js';   // BLD: the fabric's buildings entered
 import { imperialPrebuilt } from './imperialPrebuild.js';   // IC-GRAND's perf pass: what its worker made   // IC-GRAND: its blocks and its fabric's models, families
 import { imperialArt } from './imperialArt.js';   // IC-GRAND: the fabric's walls' pictures
 import { capitalTreeArt } from './capitalTreeArt.js';   // CAPITAL-TREES: the capitals' trees' pictures
 import { CAPITAL_ARCHIVE, CAPITAL_ART, isCapitalCut, flatTriangles } from './capitalShapes.js';
 import { buildImperialTower, buildImperialTowerLod, buildImperialPalaceLod, buildPalaceWall, buildEmperorsTombs, buildCityWall, buildDistrictWalls, buildTempleOfTheOne, buildTalosStatue, buildImperialPrison, buildArcaneUniversity, buildWaterfront, buildTalosBridge, buildNineDivines, buildImperialPalace, buildPalaceGardens, nearRect } from './capitalImperial.js';   // TESA11
-import { buildSolitudeArch, buildBluePalace, buildSolitudeWall, buildCastleDour, buildSolitudeDocks, buildSolitudeCliffs, buildSolitudeTerraces } from './capitalSolitude.js';
+import { buildSolitudeArch, buildBluePalace, buildSolitudeWall, buildCastleDour, buildSolitudeDocks, buildSolitudeCliffs, buildSolitudeTerraces, levelY } from './capitalSolitude.js';
 import { buildMournholdPlaza, buildHighFane, buildMournholdPalace, buildGreatBazaar, buildMournholdWall, buildMournholdGardens } from './capitalMournhold.js';
 import { buildAlinorPalace, buildAlinorHarbour, buildAlinorWall, buildAlinorBridges } from './capitalAlinor.js';
 import { buildGrahtOak } from './capitalFalinesti.js';
@@ -500,6 +501,43 @@ export function imperialPartModel(id) {
   const part = PART_OF.get(id);
   if (!part) return null;
   return modelPart('of' in part ? lodWhole(part.base) : imperialPartBuild(part.base, imperialSliceRect(part.s)), imperialSliceRect(part.s));
+}
+const EMPTY_WATER_SOURCES = Object.freeze([]);
+/**
+ * Model-local water sources (in world +z north frame) baked into composite capital meshes:
+ * Imperial City square fountains & yard wells, Palace Gardens monumental fountains, and Solitude's Blue Palace court fountain.
+ * @param {number} modelIdNum
+ * @returns {ReadonlyArray<{ x: number, y: number, z: number, r: number, h: number, minY: number }>}
+ */
+export function customModelWaterSources(modelIdNum) {
+  if (!Number.isFinite(modelIdNum)) return EMPTY_WATER_SOURCES;
+  if (isFabricModelId(modelIdNum) && !isSkylineId(modelIdNum)) {
+    const k = modelIdNum - IMPERIAL_FABRIC_MODEL;
+    const r = Math.floor(k / IMPERIAL_CELLS);
+    const c = k % IMPERIAL_CELLS;
+    const L = fabricCell(r, c);
+    if (!L.fountains.length && !L.wells.length) return EMPTY_WATER_SOURCES;
+    const out = [];
+    for (const [fx, fz] of L.fountains) out.push({ x: fx, y: 0, z: -fz, r: SQUARE_FOUNTAIN.r, h: SQUARE_FOUNTAIN.h, minY: 0.2 });
+    for (const [wx, wz] of L.wells) out.push({ x: wx, y: 0, z: -wz, r: WELL.r, h: WELL.h, minY: 0.2 });
+    return out;
+  }
+  const part = PART_OF.get(modelIdNum);
+  if (part && !('of' in part) && part.base === IMPERIAL_MODELS.palaceGardens) {
+    const [x0, z0, x1, z1] = imperialSliceRect(part.s);
+    const out = [];
+    for (const [fx, fz] of imperialGeo().fountains) {
+      if (fx >= x0 && fx < x1 && fz >= z0 && fz < z1) {
+        out.push({ x: fx, y: 0, z: -fz, r: IMPERIAL.gardens.fountainR, h: 6.4, minY: 0.2 });
+      }
+    }
+    return out.length ? out : EMPTY_WATER_SOURCES;
+  }
+  if (modelIdNum === CAPITAL_MODELS.bluePalace) {
+    const F = SOLITUDE.palace.fountain;
+    return [{ x: F.x, y: levelY(SOLITUDE.stack.top), z: -F.z, r: F.r, h: 3.2, minY: 0.2 }];
+  }
+  return EMPTY_WATER_SOURCES;
 }
 /** The slices' footprints lately made, IMPERIAL_KEEP.footprints of them. @type {Map<number, ?((x: number, z: number) => boolean)>} */
 const _footprints = new Map();

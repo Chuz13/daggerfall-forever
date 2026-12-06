@@ -116,7 +116,7 @@ test('NecroGrimoire 6 & 8: Reading grimoire sets NecroGrimoireRead and grants al
   assert.equal(res.kind, 'text');
   assert.equal(dummyPlayer.NecroGrimoireRead, true, 'NecroGrimoireRead flag must be true');
   assert.equal(dummyPlayer.necroGrimoireRead, true, 'necroGrimoireRead flag must be true');
-  assert.equal(dummyPlayer.spells.length, 9, 'Must have granted all 9 grimoire spells (including Mass Animate Dead, Arch-Lichdom, Dark Flight, Control Undead, Suture Cadaver)');
+  assert.equal(dummyPlayer.spells.length, 8, 'Must have granted all 8 grimoire spells (including Mass Animate Dead, Arch-Lichdom, Control Undead, Suture Cadaver)');
 
   const names = dummyPlayer.spells.map((s) => s.name);
   assert.ok(names.includes('Animate Dead'));
@@ -124,7 +124,7 @@ test('NecroGrimoire 6 & 8: Reading grimoire sets NecroGrimoireRead and grants al
   assert.ok(names.includes('Corpse Explosion'));
   assert.ok(names.includes('Life Tap'));
   assert.ok(names.includes('Bone Armor'));
-  assert.ok(names.includes('Dark Flight'));
+  assert.ok(!names.includes('Dark Flight'), 'Dark Flight must be granted by Lichdom, not Grimoire');
   assert.ok(names.includes('Control Undead'));
   assert.ok(names.includes('Suture Cadaver'));
   assert.ok(!names.includes('Lichdom'), 'Lichdom spell must not be granted');
@@ -139,7 +139,7 @@ test('NecroGrimoire 6 & 8: Reading grimoire sets NecroGrimoireRead and grants al
 
   // Reading again should not duplicate spells
   const res2 = useItem(item, [item], { entity: dummyPlayer });
-  assert.equal(dummyPlayer.spells.length, 9);
+  assert.equal(dummyPlayer.spells.length, 8);
   assert.ok(res2.text.includes('already deciphered'));
 });
 

@@ -380,8 +380,8 @@ export function lichParalyzingTouchSpell() {
 }
 
 /**
- * Creates a ready-made spell record for Dark Flight (Levitation at will, granted by Grimoire).
- * Uses existing Levitate effect (14,255) CasterOnly, minimal mana cost (5 SP), maximum duration.
+ * Creates a ready-made spell record for Dark Flight (Levitation, granted upon becoming a Lich).
+ * Uses existing Levitate effect (14,255) CasterOnly with tuned duration (no 5 SP floor).
  * @returns {object}
  */
 export function necroLevitateSpell() {
@@ -396,13 +396,12 @@ export function necroLevitateSpell() {
     necro: true,
     custom: true,
     craftable: false,
-    minimumCastingCost: true,
     effects: [
       {
         type: 14,
         subType: 255,
-        durationBase: 60,
-        durationMod: 20,
+        durationBase: 10,
+        durationMod: 5,
         durationPerLevel: 1,
         chanceBase: 0,
         chanceMod: 0,

@@ -19,7 +19,7 @@ import { FORK_FLAGS } from '../../config/forkFlags.js';
 import { registerBlowTakenMod } from '../blowTaken.js';
 import { t } from '../textManager.js';
 import { lockLichTaint, setNecroTaint } from './necroTaint.js';
-import { lichParalyzingTouchSpell, mortalDisguiseSpell, fingerOfDeathSpell } from './necromanticSpells.js';
+import { lichParalyzingTouchSpell, mortalDisguiseSpell, fingerOfDeathSpell, necroLevitateSpell } from './necromanticSpells.js';
 
 export const LICHDOM_CURSE_KEY = 'Lichdom';
 export const ANCIENT_LICHDOM_CURSE_KEY = 'AncientLichdom';
@@ -231,7 +231,7 @@ export function breakMortalDisguise(entity, { say = null } = {}) {
 }
 
 /**
- * Grants the Lich-exclusive innate spells (Paralyzing Touch and Mortal Disguise) to an entity's spellbook.
+ * Grants the Lich-exclusive innate spells (Paralyzing Touch, Dark Flight, and Mortal Disguise) to an entity's spellbook.
  * @param {object} entity
  */
 export function grantLichInnateSpells(entity) {
@@ -239,7 +239,7 @@ export function grantLichInnateSpells(entity) {
   if (!Array.isArray(entity.spells)) {
     entity.spells = [];
   }
-  for (const sp of [lichParalyzingTouchSpell(), mortalDisguiseSpell()]) {
+  for (const sp of [lichParalyzingTouchSpell(), necroLevitateSpell(), mortalDisguiseSpell()]) {
     const exists = entity.spells.some(
       (s) => s && (s.name === sp.name || (s.index != null && s.index === sp.index)),
     );

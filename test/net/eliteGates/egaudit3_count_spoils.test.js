@@ -210,10 +210,10 @@ test('AUDIT EG III #1 THE CLIENT TELLS THE ROOM OF A REDOUBT PAID ALREADY THIS W
 test('AUDIT EG III #1 THE RECAP AND THE STAKE (sections 16.3 and 27.6): the recap counts the Reliquaries THE SEAL and a void open, as the way home and the last word do, and none at a tear; the rest card shows the stake - how many, how many of a Valkynaz\'s Redoubt, and about 1 in how many hold a Panoply piece at twice each Redoubt\'s odds (*likely* past two in three); none, no line (mutants: THE SEAL or a void left out; the odds not doubled; the Valkynaz uncounted)', () => {
   const E0 = { ...EG_STATE_EMPTY, b: CB, h: 17, rd: 3, seed: 77, wk: T0, co: [[ME, 'Mac', 1, 1, 0, 1, 0, 0, 0, 1]], ms: [[ME, 3, 0, 0, 0, [], [], -1, [1, 2, 3]]] };
   for (const [why, n] of [['home', 3], ['seal', 3], ['last', 3], ['void', 3], ['tear', 0], ['wipe', 0]]) assert.equal(egRecapModel(E0, ME, [], T0 + 60_000, { why }).opened, n, why);
-  assert.equal(egStakeText([1]), '1 Reliquary - a Panoply piece about 1 in 6', 'twice Redoubt 1\'s 1 in 12');
-  assert.equal(egStakeText([1, 2, 3, 4]), '4 Reliquaries - a Panoply piece about 1 in 2');
-  assert.equal(egStakeText([2, 3, 4, 5]), '4 Reliquaries - 1 Valkynaz - a Panoply piece likely');
-  assert.equal(egStakeText([16]), '1 Reliquary - a Panoply piece about 1 in 2', 'twice Redoubt 16\'s 1 in 4');
+  assert.equal(egStakeText([1]), '1 Reliquary - a Panoply piece about 1 in 12', 'twice Redoubt 1\'s 1 in 24');
+  assert.equal(egStakeText([1, 2, 3, 4]), '4 Reliquaries - a Panoply piece about 1 in 3');
+  assert.equal(egStakeText([2, 3, 4, 5]), '4 Reliquaries - 1 Valkynaz - a Panoply piece about 1 in 2');
+  assert.equal(egStakeText([16]), '1 Reliquary - a Panoply piece about 1 in 4', 'twice Redoubt 16\'s 1 in 8');
   assert.equal(egStakeText([]), '');
   // on the HUD at the rest, from the room's own state
   const { B, clock } = breachAt(15, 'rest');

@@ -5,6 +5,7 @@
 // location's climate (CLIMATE.PAK -> GetWorldClimateSettings).
 
 import { setAirGround } from '../systems/weather/airTemperature.js';   // PRECIP1: the air's map (none here)
+import { customModelWaterSources } from '../world/capitalModels.js';
 import { walkModeOn, bindWalkMode } from '../player/walkMode.js';   // PADWALK: walk mode, one button on and off
 import { YesNoBoxWindow } from '../ui/yesNoBox.js';   // SOFTCAP3: the Master Skills offer
 import { effectiveLevel } from '../systems/mentorMode.js';   // SOFTCAP2: mentor mode - the level the world is built around
@@ -743,6 +744,20 @@ export async function bootExterior(canvas, renderer, params, status) {
       if (!mesh) continue;
       const matrix = multiply(originMatrix, placed.matrix);
       if (WATER_SOURCE_MODELS.includes(placed.modelIdNum)) springs.push({ pos: [matrix[12], matrix[13], matrix[14]], dry: false });   // SURV3: a trough
+      for (const ws of customModelWaterSources(placed.modelIdNum)) {
+        springs.push({
+          pos: [
+            matrix[0] * ws.x + matrix[4] * ws.y + matrix[8] * ws.z + matrix[12],
+            matrix[1] * ws.x + matrix[5] * ws.y + matrix[9] * ws.z + matrix[13],
+            matrix[2] * ws.x + matrix[6] * ws.y + matrix[10] * ws.z + matrix[14],
+          ],
+          dry: false,
+          r: ws.r,
+          h: ws.h,
+          minY: ws.minY,
+          surface: true,
+        });
+      }
       const cpu = cpuModels.get(placed.modelIdNum);
       const entry = { mesh, matrix, order: placed.modelIdNum, box: transformedAabb(archAabb(placed.modelIdNum, cpu.positions), matrix) };   // EV3; EV6: sort key
       if (isClimateFreeModel(placed.modelIdNum)) entry.texRemap = NO_CLIMATE_REMAP;   // ARENA1: never the location's swap table
@@ -1975,7 +1990,12 @@ export async function bootExterior(canvas, renderer, params, status) {
   // city's `springs` is built ONCE at layout and never rebuilt, so
   // there is no shared slot to get out of step. `springAt` exists all
   // the same, so the two hosts spell the lookup one way.
-  const springTargets = () => (survivalOn() ? springs.map((s, i) => ({ key: `water:${i}`, aabb: { min: [s.pos[0] - 0.8, s.pos[1], s.pos[2] - 0.8], max: [s.pos[0] + 0.8, s.pos[1] + 1.6, s.pos[2] + 0.8] }, distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE })) : []);
+  const springTargets = () => (survivalOn() ? springs.map((s, i) => {
+    const r = s.r ?? 0.8;
+    const y0 = s.pos[1] + (s.minY ?? 0);
+    const y1 = s.pos[1] + (s.h ?? 1.6);
+    return { key: `water:${i}`, aabb: { min: [s.pos[0] - r, y0, s.pos[2] - r], max: [s.pos[0] + r, y1, s.pos[2] + r] }, distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE, ...(s.surface ? { surface: true } : {}) };
+  }) : []);
   const springAt = (key) => springs[Number(key.split(':')[1])] ?? null;
   const drinkAtSpring = (key) => { const s = springAt(key); if (!s) return false; townTalk.say(s.dry ? DRY_SOURCE_TEXT : drinkAtSource(playerEntity, Math.floor(ownMinutes())).text); return true; };   // LIVED1: thirst is the body's own clock
   // ROAD-G G2: THIS HOST'S ACTIVE-ENEMY DATABASE, ABOVE GROUND. DFU has

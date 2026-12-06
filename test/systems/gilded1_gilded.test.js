@@ -192,7 +192,7 @@ test('GILDED1 NO DOOR ALTERS IT: the salvage, the Reforge, the hone, the exalt, 
 
 test('GILDED1 THE DROP: ONE draw, always - under GILDED_CHANCE the Hourlock, else nothing; one in a hundred (mutants: the chance)', () => {
   on();
-  assert.equal(GILDED_CHANCE, 1 / 100);   // PIN MOVED (GILDED-RARER, 2026-10-24, the owner: "Reduce the drop rate of gilded weapons across the board"): one in fifty, before
+  assert.equal(GILDED_CHANCE, 1 / 300);   // Gilded reduced 3x (was 1/100)
   const yes = counted(() => GILDED_CHANCE - 1e-9), no = counted(() => GILDED_CHANCE);
   const got = rollHourlock(yes.rolls);
   assert.equal(got?.gilded, 'the-hourlock');

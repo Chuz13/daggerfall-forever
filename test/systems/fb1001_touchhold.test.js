@@ -266,7 +266,7 @@ test('TOUCH-HOLD knife: the Skinning Knife\'s Use from the hotbar at a body star
     s.lookAt(bear);
     s.host.tick(0.016);
     assert.equal(s.host.target?.node.kind, 'body');
-    assert.deepEqual([s.prompt.verb, s.prompt.rest], ['Choose', 'Skin the Grizzly Bear / Search the Grizzly Bear'], 'PROF-MENU: no plaque - the choice E opens');
+    assert.deepEqual([s.prompt.verb, s.prompt.rest], ['Choose', 'Search the Grizzly Bear / Skin the Grizzly Bear'], 'PROF-MENU: no plaque - the choice E opens');
     assert.equal(usableItem(s.knife), true, 'the card offers Use');
     const r = s.hotbar();
     assert.equal(s.host.acting(), true, `the knife's Use started the skinning: ${JSON.stringify(r)} ${s.said}`);

@@ -33,7 +33,7 @@ import { bossCardRoll } from '../bossCards.js';   // CARDS9: the Brass Remnant's
 /** Gold a level of the player's, before the seed's variation (0.8 to 1.2 of it) - over half again a gate boss's. */
 export const SD_SPOILS_GOLD_PER_LEVEL = 400;
 /** The first piece is Legendary this share of the time, else Rare. */
-export const SD_SPOILS_LEGENDARY = 0.25;
+export const SD_SPOILS_LEGENDARY = 0.125;
 /** The source the two Rare-or-better pieces are laddered at: a boss, past the ladder's top tier, a lucky hand. */
 export const SD_SPOILS_SOURCE = Object.freeze({ boss: true, tier: 24, luck: 70 });
 /** The device's record of spoils no save holds yet, and the receipts spent - the spoils pool's two keys, the Hour's own. */

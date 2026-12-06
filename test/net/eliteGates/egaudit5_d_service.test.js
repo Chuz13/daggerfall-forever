@@ -139,7 +139,7 @@ test('AUDIT EG V L8-9 AN END KEEPS ITS WAGER, AND THE DEPTHS\' ROW NAMES IT (sec
 
 // ── L9-5 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 test('AUDIT EG V L9-5 THE LEGENDARY\'S SHARE CLIMBS 3% A REDOUBT (section 19: "20% at Redoubt 1, +3% a Redoubt, to 65% (Redoubt 16)"): every Redoubt between its ends, not only the ends test/net/eliteGates/egeco_pay.test.js read (mutant: a steeper climb)', () => {
-  for (const [w, v] of [[1, 0.2], [2, 0.23], [5, 0.32], [10, 0.47], [15, 0.62], [16, 0.65], [17, 0.65]]) assert.ok(Math.abs(egLegendaryShare(w) - v) < 1e-9, `Redoubt ${w}: ${egLegendaryShare(w)}`);
+  for (const [w, v] of [[1, 0.1], [2, 0.115], [5, 0.16], [10, 0.235], [15, 0.31], [16, 0.325], [17, 0.325]]) assert.ok(Math.abs(egLegendaryShare(w) - v) < 1e-9, `Redoubt ${w}: ${egLegendaryShare(w)}`);
 });
 
 // ── L9-6 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────

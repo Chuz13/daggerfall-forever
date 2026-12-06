@@ -33,7 +33,7 @@ export const STAFF_SPOILS_TABLE = Object.freeze({
   source: Object.freeze({ kind: 'pile', tier: 16, luck: 50 }),
   everyone: Object.freeze(['magic']),
   top: Object.freeze(['rare']),
-  first: Object.freeze({ legendary: 0.1, least: 'rare' }),
+  first: Object.freeze({ legendary: 0.05, least: 'rare' }),
 });
 /** The receipt's day as the spoils pool keys it spent: its event, never a raid's or a gate's. */
 export const staffSpoilsDay = (/** @type {string} */ id) => `sev:${id}`;

@@ -15,7 +15,7 @@ import { DRAGON_SPOILS_TEXT } from './dragonWords.js';
 /** Gold a level of the player's, before the seed's variation (0.8 to 1.2 of it). */
 export const DRAGON_GOLD_PER_LEVEL = 180;
 /** The Rare-or-better piece is Legendary this share of the time. */
-export const DRAGON_SPOILS_LEGENDARY = 0.15;
+export const DRAGON_SPOILS_LEGENDARY = 0.075;
 /** The device's record of a hoard no save holds yet, and the receipts spent - the dragon's own spoils-pool keys. */
 export const DRAGON_SPOILS_KEYS = Object.freeze({ store: 'dragon4.spoils', day: 'dragon4.spoilsDay' });
 export const DRAGON_SPOILS_RECORDS_MAX = 16;

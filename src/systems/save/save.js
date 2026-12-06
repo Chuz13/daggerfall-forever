@@ -63,6 +63,8 @@ import { saneSaveClock } from '../offlineCopy.js';   // AUDIT LIVED1b F3: the en
 import { isMembershipStore } from '../guild/guilds.js';   // V2e: the two-book membership store rides the save whole
 import { createBankAccounts, createHouses, LOAN_AMNESTY, padRegionTable, blankAccount, blankHouse, allDeeds, copyHouseSlot, syncUnifiedBankAccounts } from '../banking.js';   // JAN1: a save with no accounts restores the full table - an EMPTY one is truthy and the host's `??=` never minted it
 import { setItemFields } from '../item/itemTemplates.js';   // JAN1: an item saved before MAC-N1 (no value) is set on the way in, so the trade strip never sums NaN
+import { isAnyLich } from '../necromancy/lichdomStatus.js';
+import { necroLevitateSpell } from '../necromancy/necromanticSpells.js';
 import { restoreKnightlyOrderFlags } from '../knightlyGifts.js';   // D9: KnightlyOrder.RestoreGuildData's armour-bit back-fill
 import { GUILD_GROUPS } from '../../formats/factionFile.js';   // the membership book's key IS the guild group
 import { appStorage } from '../appStorage.js';   // DA1: localStorage in a browser, real save files in the desktop shell
@@ -1453,6 +1455,7 @@ export function restorePlayer(entity, snap, spellsByIndex = null, { dryRun = fal
   // CURSE-REPAIR1: after the spellbook AND the effect list (and the racial marker) are back - a tagged curse spell with no
   // curse behind it is a curse the round clock pruned before CURSE-PERSIST1, given back at the save's own clock.
   repairLostCurses(entity, { now: Math.floor(snap.classicMinutes ?? 0) });
+  const migratedReadied = migrateDarkFlightSpell(entity, snap.readiedSpellIndex);
   // T4: a load replaces the discovery store; a pre-T4 save carries no
   // field and restores an empty one (nothing was discoverable then).
   // BAY-LEFT-MAPS (C7 = E2): with the deeds restored above - a house past the Bay keeps its residence in its own town's book
@@ -1537,7 +1540,30 @@ export function restorePlayer(entity, snap, spellsByIndex = null, { dryRun = fal
   // TIME3 (bible/06-Systems/Online-Time-Arc.md 6.3): the quest block on the character's clock - an online save taken
   // before TIME3 kept its countdowns on the world's, and they move onto the character's once, by the distance at the
   // save (quest/questStamps.js questBlockOnOwnClock); a TIME3 save and any offline one are there already.
-  return { position: snap.position, pose: snap.pose ?? null, classicMinutes: snap.classicMinutes, readiedSpellIndex: snap.readiedSpellIndex, world: snap.world ?? null, locationKey: snap.locationKey ?? null, quest: questBlockOnOwnClock(snap) ?? null, talk: snap.talk ?? null, interior: snap.interior ?? null, dungeon: snap.dungeon ?? null, travelMap: snap.travelMap ?? null, escortingFaces: snap.escortingFaces ?? null, quickslots: snap.quickslots ?? null, spawns: snap.spawns ?? null, smallerDungeonsState: snap.smallerDungeonsState ?? 0, modData: snap.modData ?? null, terrainScale: snap.terrainScale ?? null, groundFrame: snap.groundFrame ?? null };   // TERRAIN-SCALE1: null - written before the stamp, on the prefab's 1.5; BAY-LEFT-GROUND: null - before the frame's law moved
+  return { position: snap.position, pose: snap.pose ?? null, classicMinutes: snap.classicMinutes, readiedSpellIndex: migratedReadied, world: snap.world ?? null, locationKey: snap.locationKey ?? null, quest: questBlockOnOwnClock(snap) ?? null, talk: snap.talk ?? null, interior: snap.interior ?? null, dungeon: snap.dungeon ?? null, travelMap: snap.travelMap ?? null, escortingFaces: snap.escortingFaces ?? null, quickslots: snap.quickslots ?? null, spawns: snap.spawns ?? null, smallerDungeonsState: snap.smallerDungeonsState ?? 0, modData: snap.modData ?? null, terrainScale: snap.terrainScale ?? null, groundFrame: snap.groundFrame ?? null };   // TERRAIN-SCALE1: null - written before the stamp, on the prefab's 1.5; BAY-LEFT-GROUND: null - before the frame's law moved
+}
+
+function migrateDarkFlightSpell(entity, readiedSpellIndex) {
+  if (!Array.isArray(entity.spells)) return readiedSpellIndex;
+  const isFlight = (s) => s && (s.index === -56 || s.name === 'Dark Flight');
+  if (!isAnyLich(entity)) {
+    const hadFlight = entity.spells.some(isFlight);
+    if (hadFlight) entity.spells = entity.spells.filter((s) => !isFlight(s));
+    return readiedSpellIndex === -56 ? null : readiedSpellIndex;
+  }
+  const idx = entity.spells.findIndex(isFlight);
+  if (idx >= 0) {
+    const cur = entity.spells[idx];
+    const isLegacy = cur.minimumCastingCost === true || cur.effects?.[0]?.durationBase === 60;
+    if (isLegacy) {
+      const fresh = /** @type {any} */ (necroLevitateSpell());
+      if (cur.name && cur.name !== 'Dark Flight') fresh.name = cur.name;
+      entity.spells[idx] = fresh;
+    }
+  } else {
+    entity.spells.push(necroLevitateSpell());
+  }
+  return readiedSpellIndex;
 }
 
 /** AUDIT LIVED1 F (K3/S4): A SAVE FROM BEFORE LIVED1 CAN HOLD A MARKER AHEAD OF ITS OWN CLOCK. RESTX2's online rest ran

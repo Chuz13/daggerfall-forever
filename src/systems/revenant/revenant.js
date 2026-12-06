@@ -184,7 +184,7 @@ export const REVENANT_LOOT = Object.freeze({
   goldPerLevel: [15, 40],   // times the rank
   magicChance: 0.5,
   rareChance: 0.15, rarePerRank: 0.1,
-  legendaryChance: 0.03, legendaryPerRank: 0.03,
+  legendaryChance: 0.015, legendaryPerRank: 0.015,
   rareFromRank: 3,          // a Rare always, from this rank
 });
 /** The save slot's vendor, and the app storage's key. */

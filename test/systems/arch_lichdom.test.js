@@ -75,14 +75,14 @@ test('Necro spells: Grimoire grants Arch-Lichdom along with core spells, but exc
   const res = readNecroGrimoire(dummyPlayer);
   assert.ok(!dummyPlayer.spells.some((s) => s.name === 'Lichdom'));
   assert.ok(dummyPlayer.spells.some((s) => s.name === 'Arch-Lichdom'));
-  assert.ok(dummyPlayer.spells.some((s) => s.name === 'Dark Flight'));
+  assert.ok(!dummyPlayer.spells.some((s) => s.name === 'Dark Flight'));
   assert.ok(dummyPlayer.spells.some((s) => s.name === 'Control Undead'));
   assert.ok(dummyPlayer.spells.some((s) => s.name === 'Suture Cadaver'));
   assert.ok(dummyPlayer.spells.some((s) => s.name === 'Mass Animate Dead'));
   assert.ok(!dummyPlayer.spells.some((s) => s.name === 'Paralyzing Touch'));
   assert.ok(!dummyPlayer.spells.some((s) => s.name === 'Mortal Disguise'));
   assert.ok(!dummyPlayer.spells.some((s) => s.name === 'Finger of Death'));
-  assert.equal(dummyPlayer.spells.length, 9, '4 standard necro spells + Mass Animate Dead + Arch-Lichdom + Dark Flight + Control Undead + Suture Cadaver');
+  assert.equal(dummyPlayer.spells.length, 8, '4 standard necro spells + Mass Animate Dead + Arch-Lichdom + Control Undead + Suture Cadaver');
 
   // Verify Elixir of Unlife Potion Recipe is granted to items
   assert.equal(dummyPlayer.items.length, 1);
@@ -689,7 +689,7 @@ test('Lich Innate Spells & Grimoire Spells: Paralyzing Touch, Dark Flight, Contr
   const { spellMakerGroups } = await import('../../src/systems/spell/spellEffects.js');
   const { allowedTargetsOf, TARGET_FLAGS, TARGET_FLAGS_OTHER, TARGET_FLAGS_SELF } = await import('../../src/systems/spell/spellMaker.js');
 
-  // 1. Paralyzing Touch & Dark Flight cost 5 SP (minimumCastingCost) and have max duration (60 + 20 per 1 level)
+  // 1. Paralyzing Touch costs 5 SP (minimumCastingCost); Dark Flight uses tuned Levitate formula cost (no minimumCastingCost)
   const para = lichParalyzingTouchSpell();
   const darkFlight = necroLevitateSpell();
   assert.equal(para.minimumCastingCost, true);
@@ -699,14 +699,15 @@ test('Lich Innate Spells & Grimoire Spells: Paralyzing Touch, Dark Flight, Contr
   assert.equal(para.effects[0].durationBase, 60);
   assert.equal(calculateCastCost(para, { skills: {}, stats: {} }).sp, 5);
 
-  assert.equal(darkFlight.minimumCastingCost, true);
+  assert.equal(Boolean(darkFlight.minimumCastingCost), false);
   assert.equal(darkFlight.rangeType, 0, 'CasterOnly');
   assert.equal(darkFlight.effects[0].type, 14);
   assert.equal(darkFlight.effects[0].subType, 255);
-  assert.equal(darkFlight.effects[0].durationBase, 60);
-  assert.equal(calculateCastCost(darkFlight, { skills: {}, stats: {} }).sp, 5);
+  assert.equal(darkFlight.effects[0].durationBase, 10);
+  assert.equal(darkFlight.effects[0].durationMod, 5);
+  assert.ok(calculateCastCost(darkFlight, { skills: { [SKILLS.Thaumaturgy]: 50 }, stats: {} }).sp > 5);
 
-  // 2. Lichdom grants Paralyzing Touch & Mortal Disguise, locks taint at 100, and Arch-Lichdom keeps taint at 100
+  // 2. Lichdom grants Paralyzing Touch, Dark Flight & Mortal Disguise, locks taint at 100, and Arch-Lichdom keeps taint at 100
   _resetTaintForTests();
   const lichPlayer = {
     level: 30,
@@ -719,6 +720,7 @@ test('Lich Innate Spells & Grimoire Spells: Paralyzing Touch, Dark Flight, Contr
   };
   applyLichdom(lichPlayer);
   assert.ok(lichPlayer.spells.some((s) => s.index === -55 && s.name === 'Paralyzing Touch'));
+  assert.ok(lichPlayer.spells.some((s) => s.index === -56 && s.name === 'Dark Flight'));
   assert.ok(lichPlayer.spells.some((s) => s.index === -54 && s.name === 'Mortal Disguise'));
   assert.equal(lichPlayer.necroTaint, 100);
   assert.equal(getPlayerTaint(lichPlayer), 100);

@@ -118,18 +118,18 @@ test('FOE-CAP: three at most, gold folded and kept, a quest item never dropped, 
 
 test('FOE-CAP: the plain ladder - white the rule, blue rare, yellow very rare, orange almost never (LOOT-EASE: a quarter more blue, half again the yellow and the orange)', () => {
   const plain = rarityChances({ tier: 8, weights: PLAIN_FOE_RARITY_WEIGHTS });
-  assert.deepEqual(plain, { magic: 90, rare: 15.6, legendary: 0.75 });
-  assert.deepEqual(rarityChances({ tier: 0, weights: PLAIN_FOE_RARITY_WEIGHTS }), { magic: 50, rare: 6, legendary: 0.15 }, 'the floor');
+  assert.deepEqual(plain, { magic: 90, rare: 15.6, legendary: 0.375 });
+  assert.deepEqual(rarityChances({ tier: 0, weights: PLAIN_FOE_RARITY_WEIGHTS }), { magic: 50, rare: 6, legendary: 0.075 }, 'the floor');
   // LOOT13 (bible/06-Systems/Loot-II-Arc.md section 5): luck leans on the source's odds - Luck 70 is a fifth more of each, where
   // the additive 2 per mille a point took a tier-8 foe to every ceiling (yellow 3.8%, orange 0.3% - the orange twenty times over)
   const leaned = rarityChances({ tier: 8, luck: 70, weights: PLAIN_FOE_RARITY_WEIGHTS });
   for (const k of ['magic', 'rare', 'legendary']) assert.ok(Math.abs(leaned[k] - plain[k] * 1.2) < 1e-9, `LOOT13: luck 70 leans ${k} a fifth`);
   assert.ok(leaned.rare < PLAIN_FOE_RARITY_WEIGHTS.rare.cap && leaned.legendary < PLAIN_FOE_RARITY_WEIGHTS.legendary.cap, 'LOOT13: luck alone no longer reaches the ceilings');
   assert.deepEqual(PLAIN_FOE_RARITY_WEIGHTS, {
-    magic: { base: 50, perTier: 5, cap: 190 }, rare: { base: 6, perTier: 1.2, cap: 38 }, legendary: { base: 0.15, perTier: 0.075, cap: 3 },
+    magic: { base: 50, perTier: 5, cap: 190 }, rare: { base: 6, perTier: 1.2, cap: 38 }, legendary: { base: 0.075, perTier: 0.0375, cap: 1.5 },
   });
   const old = rarityChances({ tier: 8 });
-  assert.deepEqual(old, { magic: 220, rare: 63, legendary: 10.6 });
+  assert.deepEqual(old, { magic: 220, rare: 63, legendary: 5.3 });
   for (const t of [0, 5, 10, 17]) {
     const p = rarityChances({ tier: t, weights: PLAIN_FOE_RARITY_WEIGHTS }), f = rarityChances({ tier: t });
     assert.ok(p.magic <= f.magic / 2 && p.rare <= f.rare / 2 && p.legendary <= f.legendary / 4, `tier ${t}: at most half the whole ladder's blue and yellow, a quarter its orange`);

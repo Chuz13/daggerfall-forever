@@ -43,7 +43,7 @@ export const SERPENT_SPOILS_GOLD_PER_LEVEL = 160;
 /** A ship that stood, not dealt: this share of the gold. */
 export const STOOD_GOLD = 0.6;
 /** The Rare-or-better piece is Legendary this share of the time. */
-export const SERPENT_SPOILS_LEGENDARY = 0.15;
+export const SERPENT_SPOILS_LEGENDARY = 0.075;
 /** The source the Magic-or-better piece is laddered at: a boss, high on the ladder, a player's even luck. */
 export const SERPENT_SPOILS_SOURCE = Object.freeze({ boss: true, tier: 18, luck: 50 });
 /** The device's record of a hoard no save holds yet, and the receipts spent - the spoils pool's two keys, the serpent's
