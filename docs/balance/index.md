@@ -115,6 +115,17 @@ Elites, Nemesis hunters, and trait-rolled regular mobs can carry up to 1–2 tra
 
 ---
 
+## 8. Real-Time Combat Consumables (`tacticalConsume.js`)
+
+An independent optional anti-abuse toggle (**Settings → Combat → Rules & armour → Real-time combat consumables**, `Off` by default, not controlled by Difficulty Presets):
+
+* **In-Combat Trigger:** Whenever hostile foes are nearby (`areEnemiesNearby`), a duel is active, or within `3s` of taking damage, using standard alchemy potions, food, waterskins, or Roleplay Realism bandages auto-closes the inventory and runs a `1.3s` live unpaused channel.
+* **Hard Commitment & Locks:** First-person hands smoothly lower, on-foot movement slows to `0.55x` (horses unaffected), and attacks, active block/parry/shove, and spellcasting are locked until completion.
+* **Pause & Interruption:** Opening the pause menu freezes the timer without advancing it. Re-opening the inventory, hard stagger, knockdown, paralysis, or death cancels the channel without consuming the item.
+* **Exemptions:** Usage outside combat, `Elixir of Unlife`, Elder Scrolls Relics (`The White Phial`, `Bittercup`, `Everflow Ewer`, `Flask of Lillandril`), and quest items remain instant.
+
+---
+
 ## Balance Console Commands
 
 | Command | Syntax | Purpose |
@@ -126,4 +137,6 @@ Elites, Nemesis hunters, and trait-rolled regular mobs can carry up to 1–2 tra
 | `stagger` | `stagger [status\|me\|clear]` | Inspect, trigger, or clear hard player stagger state. |
 | `testtrait` | `testtrait <trait> [mob]` | Spawn an elite foe with a specific `BOSS_TRAITS` trait. |
 | `give_stat_gear` | `give_stat_gear [kit \| <attribute> [1..15]]` | Grant a 10-piece Stat Overcap QA Kit or a single stat ring. |
+| `tactical_drink` | `tactical_drink [on\|off\|status\|kit]` | Toggle or inspect Real-time combat consumables, or grant a full QA consumables kit. |
+| `addpotion` | `addpotion <name\|list> [count]` | List or add any standard alchemy potion by recipe name. |
 | `encounter` | `encounter [random\|wild\|camp\|merchant\|adv\|bandit\|plea\|nemesis\|checkpoint\|skirmish [EVT_ID]\|war\|naval]` | Trigger any Living Tamriel encounter in exterior world mode. |

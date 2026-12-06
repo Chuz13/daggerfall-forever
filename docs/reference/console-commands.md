@@ -61,6 +61,7 @@ This is the complete reference for all console commands currently implemented in
 | `combat_parry_glint` | - | `combat_parry_glint [off\|outline\|icon\|status]` | Inspects or sets Classic enemy attack indicator mode. |
 | `combat_block` | - | `combat_block [on\|off\|status]` | Toggles or inspects Active block & parry and active shield/weapon profile. |
 | `combat_mouse` | - | `combat_mouse [modern\|classic\|status]` | Toggles or inspects Modern mouse combat (`LMB=Swing, RMB=Block/Parry, E=Interact`). |
+| `tactical_drink` | `tactical_consume` | `tactical_drink [on\|off\|status\|kit]` | Toggles or inspects Real-time combat consumables; `kit` grants a full QA pack (potions, food, waterskin, bandages, Elixir of Unlife, The White Phial). |
 | `combat_test` | - | `combat_test <hit\|crit\|kill\|armor\|cleave\|slowmo\|blood\|blood_left\|blood_right\|gore_kill\|lowhp\|killstreak\|riposte\|damage_left\|damage_right\|damage_back\|whoosh\|parry\|parry_icon\|block\|guardbreak\|shove\|reset>` | Triggers any live Combat Feel / Active Block / Camera Blood QA demo in-game. |
 | `encounter` | - | `encounter [random\|wild\|camp\|merchant\|adv\|bandit\|plea\|nemesis\|checkpoint\|skirmish [EVT_ID]\|war\|naval]` | Triggers a Living Tamriel encounter in exterior world mode (`skirmish` accepts an optional `EVT_ID`). |
 | `tcl` | `noclip` | `tcl` | Toggles collision (`noclip` + `fly`). |
@@ -71,6 +72,7 @@ This is the complete reference for all console commands currently implemented in
 | `advance_days` | `advancedays`, `pass_days` | `advance_days <days>` | Advances world clock by `<days>`. |
 | `set_weather` | `weather` | `set_weather <0..6\|type>` | Pins a `180`-minute (3h) weather override (`sunny`/`clear`, `cloudy`/`clouds`, `overcast`, `fog`/`foggy`, `rain`/`rainy`, `thunder`/`thunderstorm`/`storm`, `snow`/`snowy`). |
 | `additem` | `item` | `additem <id\|name> [count] [material]` | Adds item(s); material (`0..9`, `iron`..`daedric`, `elf`, `dwarf`, `adamantite`, `orc`, `daedra`, `leather`, `chain`) can also come first or combined (`daedric_claymore`). Supports substring matching + special aliases (`lockpick` stack, `grimoire`/`grimoire_of_the_worm`/`necro_grimoire`/`tome_of_unlife`/`necro_book`/`book_of_unlife`, `elixir_unlife`/`elixir_of_unlife`, `lich_ingredients`/`elixir_reagents`, `skinning_knife`/`flaying_knife`, `dragon`/`dwarven_dragon`/`dwemer_dragon`). |
+| `addpotion` | `give_potion` | `addpotion <name\|list> [count]` | Lists or adds any of the 20 standard alchemy potions by recipe name (e.g. `addpotion healing 3`). |
 | `set_attr` | `set_stat`, `setstat`, `setattr`, `stat` | `set_attr <attrPrefix> <value>` | Sets an attribute (prefix match). |
 | `mod_attr` | `mod_stat` | `mod_attr <attrPrefix> <delta>` | Modifies an attribute by `<delta>` (prefix match). |
 | `give_stat_gear` | `stat_gear`, `overcap_gear` | `give_stat_gear [kit \| <attribute> [1..15]]` | Grants a 10-piece identified Stat Overcap QA Kit (non-overlapping slots) or a single stat ring (`1..15`) for testing `> 100` attribute overcap. |
