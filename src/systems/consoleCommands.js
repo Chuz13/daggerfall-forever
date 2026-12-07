@@ -180,7 +180,7 @@ import { weaponOfMaterial, armorOfMaterial } from '../combat/enemyEquipment.js';
 import { ARMOR_MATERIAL } from './armorMaterials.js';
 import { MATERIAL_NAMES } from './mods/modDataSync.js';
 import { computeEntityMods } from './entityMods.js';
-import { SKILLS } from './skills.js';
+import { SKILLS, getAllCustomSkills, skillName, ensureCustomSkillEntry } from './skills.js';
 import { getActiveRecord as getActiveFirmRecord, saveOfflineRecord as saveFirmRecord, addOfflineRenownXp, setOfflineRenownLevel } from './offlineFirmament.js';
 import { renownForXp, renownXpFor, renownProgress } from '../net/renown.js';
 import { setFirmamentTree } from './firmamentLive.js';
@@ -1628,12 +1628,54 @@ registerCommand('overcap_gear', 'Alias for give_stat_gear', 'overcap_gear [kit |
 
 function resolveSkillId(name) {
   if (!name) return null;
-  const clean = String(name).toLowerCase().replace(/[\s_-]/g, '');
+  const rawLower = String(name).trim().toLowerCase();
+  const clean = rawLower.replace(/[\s_-]/g, '');
   const entry = Object.entries(SKILLS).find(([k]) => {
     const kClean = k.toLowerCase().replace(/[\s_-]/g, '');
     return kClean === clean || kClean.startsWith(clean);
   });
-  return entry ? { name: entry[0], id: entry[1] } : null;
+  if (entry) return { name: entry[0], id: entry[1], isCustom: false, inactive: false };
+
+  const matchCustom = (list) => {
+    for (const def of list) {
+      const idLower = def.id.toLowerCase();
+      if (idLower === rawLower) return def;
+    }
+    for (const def of list) {
+      const slug = def.id.includes(':') ? def.id.slice(def.id.indexOf(':') + 1) : def.id;
+      const slugClean = slug.toLowerCase().replace(/[\s_-]/g, '');
+      const canonicalClean = def.name.toLowerCase().replace(/[\s_-]/g, '');
+      const localClean = skillName(def.id).toLowerCase().replace(/[\s_-]/g, '');
+      if (slugClean === clean || canonicalClean === clean || localClean === clean) return def;
+    }
+    if (clean.length >= 2) {
+      for (const def of list) {
+        const slug = def.id.includes(':') ? def.id.slice(def.id.indexOf(':') + 1) : def.id;
+        const slugClean = slug.toLowerCase().replace(/[\s_-]/g, '');
+        const canonicalClean = def.name.toLowerCase().replace(/[\s_-]/g, '');
+        const localClean = skillName(def.id).toLowerCase().replace(/[\s_-]/g, '');
+        if (slugClean.startsWith(clean) || canonicalClean.startsWith(clean) || localClean.startsWith(clean)) return def;
+      }
+    }
+    return null;
+  };
+
+  const activeMatch = matchCustom(getAllCustomSkills({ activeOnly: true }));
+  if (activeMatch) return { name: skillName(activeMatch.id), id: activeMatch.id, isCustom: true, inactive: false };
+
+  const anyMatch = matchCustom(getAllCustomSkills({ activeOnly: false }));
+  if (anyMatch) return { name: skillName(anyMatch.id), id: anyMatch.id, isCustom: true, inactive: true };
+
+  return null;
+}
+
+function parseSkillCommandArgs(args) {
+  if (!args || args.length < 2) return null;
+  const num = parseInt(args[args.length - 1], 10);
+  if (Number.isNaN(num)) return null;
+  const query = args.slice(0, -1).join(' ').trim();
+  if (!query) return null;
+  return { query, num };
 }
 
 registerCommand(
@@ -1641,16 +1683,24 @@ registerCommand(
   'Set player skill value: set_skill <name> <value>',
   'set_skill <skillName> <value>',
   (args = []) => {
-    if (!args || args.length < 2) return 'Usage: set_skill <skillName> <value>';
-    const resolved = resolveSkillId(args[0]);
-    if (!resolved) return `Unknown skill "${args[0]}". Example: LongBlade, Destruction, Stealth, Medical.`;
-    const val = parseInt(args[1], 10);
-    if (Number.isNaN(val)) return 'Usage: set_skill <skillName> <value>';
-    if (typeof playerEntity.skills === 'number' || !Array.isArray(playerEntity.skills)) {
-      playerEntity.skills = new Array(35).fill(typeof playerEntity.skills === 'number' ? playerEntity.skills : 30);
+    const parsed = parseSkillCommandArgs(args);
+    if (!parsed) return 'Usage: set_skill <skillName> <value>';
+    const resolved = resolveSkillId(parsed.query);
+    if (!resolved) return `Unknown skill "${parsed.query}". Example: LongBlade, Destruction, Stealth, Medical.`;
+    if (resolved.inactive) {
+      return `Skill "${resolved.name}" (${resolved.id}) is currently disabled. Enable it in Options -> DFF -> Custom Skills first.`;
     }
-    const next = Math.max(0, Math.min(200, val));
-    playerEntity.skills[resolved.id] = next;
+    const next = Math.max(0, Math.min(200, parsed.num));
+    if (resolved.isCustom) {
+      const entry = ensureCustomSkillEntry(playerEntity, resolved.id);
+      if (!entry) return `Unknown skill "${parsed.query}". Example: LongBlade, Destruction, Stealth, Medical.`;
+      entry.value = next;
+    } else {
+      if (typeof playerEntity.skills === 'number' || !Array.isArray(playerEntity.skills)) {
+        playerEntity.skills = new Array(35).fill(typeof playerEntity.skills === 'number' ? playerEntity.skills : 30);
+      }
+      playerEntity.skills[resolved.id] = next;
+    }
     if (next > 100) {
       playerEntity.masterSkills = true;
       if (!Array.isArray(playerEntity.masteredSkills)) playerEntity.masteredSkills = [];
@@ -1658,8 +1708,9 @@ registerCommand(
         playerEntity.masteredSkills.push(resolved.id);
       }
     }
+    computeEntityMods(playerEntity);
     surfacePlayer?.();
-    return `Skill ${resolved.name} set to ${playerEntity.skills[resolved.id]}.`;
+    return `Skill ${resolved.name} set to ${next}.`;
   }
 );
 
@@ -1668,17 +1719,29 @@ registerCommand(
   'Modify player skill value by delta: mod_skill <name> <delta>',
   'mod_skill <skillName> <delta>',
   (args = []) => {
-    if (!args || args.length < 2) return 'Usage: mod_skill <skillName> <delta>';
-    const resolved = resolveSkillId(args[0]);
-    if (!resolved) return `Unknown skill "${args[0]}". Example: LongBlade, Destruction, Stealth, Medical.`;
-    const delta = parseInt(args[1], 10);
-    if (Number.isNaN(delta)) return 'Usage: mod_skill <skillName> <delta>';
-    if (typeof playerEntity.skills === 'number' || !Array.isArray(playerEntity.skills)) {
-      playerEntity.skills = new Array(35).fill(typeof playerEntity.skills === 'number' ? playerEntity.skills : 30);
+    const parsed = parseSkillCommandArgs(args);
+    if (!parsed) return 'Usage: mod_skill <skillName> <delta>';
+    const resolved = resolveSkillId(parsed.query);
+    if (!resolved) return `Unknown skill "${parsed.query}". Example: LongBlade, Destruction, Stealth, Medical.`;
+    if (resolved.inactive) {
+      return `Skill "${resolved.name}" (${resolved.id}) is currently disabled. Enable it in Options -> DFF -> Custom Skills first.`;
     }
-    const cur = playerEntity.skills[resolved.id] ?? 30;
-    const next = Math.max(0, Math.min(200, cur + delta));
-    playerEntity.skills[resolved.id] = next;
+    const delta = parsed.num;
+    let next;
+    if (resolved.isCustom) {
+      const entry = ensureCustomSkillEntry(playerEntity, resolved.id);
+      if (!entry) return `Unknown skill "${parsed.query}". Example: LongBlade, Destruction, Stealth, Medical.`;
+      const cur = entry.value ?? 5;
+      next = Math.max(0, Math.min(200, cur + delta));
+      entry.value = next;
+    } else {
+      if (typeof playerEntity.skills === 'number' || !Array.isArray(playerEntity.skills)) {
+        playerEntity.skills = new Array(35).fill(typeof playerEntity.skills === 'number' ? playerEntity.skills : 30);
+      }
+      const cur = playerEntity.skills[resolved.id] ?? 30;
+      next = Math.max(0, Math.min(200, cur + delta));
+      playerEntity.skills[resolved.id] = next;
+    }
     if (next > 100) {
       playerEntity.masterSkills = true;
       if (!Array.isArray(playerEntity.masteredSkills)) playerEntity.masteredSkills = [];
@@ -1686,6 +1749,7 @@ registerCommand(
         playerEntity.masteredSkills.push(resolved.id);
       }
     }
+    computeEntityMods(playerEntity);
     surfacePlayer?.();
     return `Skill ${resolved.name} modified by ${delta > 0 ? '+' : ''}${delta} to ${next}.`;
   }

@@ -64,6 +64,20 @@ export function armorSkillBonus(val) {
 }
 
 /**
+ * Dynamic tooltip lines for built-in armor skills.
+ * @param {number} val
+ * @returns {string[]}
+ */
+export function armorTooltipLines(val) {
+  return [
+    t('tooltip.skill.armor.bonus', 'Armor rating bonus at {skill}%: +{bonus} per matching piece', {
+      skill: val,
+      bonus: armorSkillBonus(val),
+    }),
+  ];
+}
+
+/**
  * EntityMods fold: adds per-body-part armor points from Light/Medium/Heavy Armor skills.
  * Returns `EMPTY_MODS` when disabled or when no armor skill grants a bonus.
  * @param {any} entity
@@ -125,7 +139,14 @@ export function registerBuiltinArmorSkills() {
   if (!isSkillRegistered(ARMOR_SKILLS.LightArmor)) {
     registerSkill({
       id: ARMOR_SKILLS.LightArmor,
-      name: t('skill.dff.lightArmor', 'Light Armor'),
+      name: 'Light Armor',
+      getName: () => t('skill.dff.lightArmor', 'Light Armor'),
+      description: () =>
+        t(
+          'skill.desc.dff.lightArmor',
+          'Proficiency with leather armor. Increases armor rating by +1 per 10 skill points on each equipped leather piece and trains when struck while wearing leather.',
+        ),
+      getTooltipLines: armorTooltipLines,
       category: 'armor',
       armorWeight: 'light',
       primaryAttribute: 'agi',
@@ -143,7 +164,14 @@ export function registerBuiltinArmorSkills() {
   if (!isSkillRegistered(ARMOR_SKILLS.MediumArmor)) {
     registerSkill({
       id: ARMOR_SKILLS.MediumArmor,
-      name: t('skill.dff.mediumArmor', 'Medium Armor'),
+      name: 'Medium Armor',
+      getName: () => t('skill.dff.mediumArmor', 'Medium Armor'),
+      description: () =>
+        t(
+          'skill.desc.dff.mediumArmor',
+          'Proficiency with chain armor. Increases armor rating by +1 per 10 skill points on each equipped chain piece and trains when struck while wearing chain.',
+        ),
+      getTooltipLines: armorTooltipLines,
       category: 'armor',
       armorWeight: 'medium',
       primaryAttribute: 'end',
@@ -161,7 +189,14 @@ export function registerBuiltinArmorSkills() {
   if (!isSkillRegistered(ARMOR_SKILLS.HeavyArmor)) {
     registerSkill({
       id: ARMOR_SKILLS.HeavyArmor,
-      name: t('skill.dff.heavyArmor', 'Heavy Armor'),
+      name: 'Heavy Armor',
+      getName: () => t('skill.dff.heavyArmor', 'Heavy Armor'),
+      description: () =>
+        t(
+          'skill.desc.dff.heavyArmor',
+          'Proficiency with plate armor. Increases armor rating by +1 per 10 skill points on each equipped plate piece and trains when struck while wearing plate.',
+        ),
+      getTooltipLines: armorTooltipLines,
       category: 'armor',
       armorWeight: 'heavy',
       primaryAttribute: 'str',

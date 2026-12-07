@@ -45,6 +45,8 @@ import {
   registerSkillRaisedListener,
   unregisterSkillRaisedListener,
   notifySkillRaised,
+  PRIMARY_ATTR_TO_STAT,
+  governingStatForCustomSkill,
 } from './skills/skillRegistry.js';
 export { SKILL_SOFT_CAP, SKILL_HARD_CAP, effectiveSkill } from './skillSoftcap.js';
 export {
@@ -67,6 +69,8 @@ export {
   registerSkillRaisedListener,
   unregisterSkillRaisedListener,
   notifySkillRaised,
+  PRIMARY_ATTR_TO_STAT,
+  governingStatForCustomSkill,
 } from './skills/skillRegistry.js';
 
 setMasterySkillGate(isSkillActive);
@@ -250,8 +254,12 @@ export function permanentSkillValue(entity, skillId) {
   const o = entity.skillOverrides;
   if (o && o[skillId] != null) return o[skillId];
   const s = entity.skills;
+  if (typeof skillId === 'string') {
+    const customVal = entity.customSkills?.[skillId]?.value;
+    if (typeof customVal === 'number') return customVal;
+    return typeof s === 'number' ? s : 0;
+  }
   if (typeof s === 'number') return s;
-  if (typeof skillId === 'string') return entity.customSkills?.[skillId]?.value ?? 0;
   return s?.[skillId] ?? 0;
 }
 
@@ -602,8 +610,34 @@ export function jumpSpeedMultiplier(entity) {
 
 export function skillName(id) {
   if (typeof id === 'number') return SKILL_NAMES[id] ?? '';
-  if (typeof id === 'string') return getSkillDef(id)?.name ?? id;
+  if (typeof id === 'string') {
+    const def = getSkillDef(id);
+    if (typeof def?.getName === 'function') {
+      try {
+        const dynamic = def.getName();
+        if (typeof dynamic === 'string' && dynamic.trim()) return dynamic;
+      } catch {
+        // Fall back to canonical static name if custom getName throws.
+      }
+    }
+    return def?.name ?? id;
+  }
   return '';
+}
+
+export function skillCustomDescription(id) {
+  if (typeof id !== 'string') return '';
+  const def = getSkillDef(id);
+  if (!def?.description) return '';
+  if (typeof def.description === 'function') {
+    try {
+      const dynamic = def.description();
+      return typeof dynamic === 'string' ? dynamic : '';
+    } catch {
+      return '';
+    }
+  }
+  return typeof def.description === 'string' ? def.description : '';
 }
 
 export function allActiveSkillIds() {

@@ -13,7 +13,7 @@
 //  TRIUMPH -> SUCCESS -> PARTIAL (Success at a cost / Luck save) -> FAILURE -> CRITICAL_FAILURE
 // ═══════════════════════════════════════════════════════════════════════════════
 
-import { SKILLS, SKILL_KEYS, skillValue } from '../skills.js';
+import { SKILLS, SKILL_KEYS, skillValue, isSkillRegistered, governingStatForCustomSkill } from '../skills.js';
 import { liveStat } from '../statMods.js';
 import { dice100 } from '../../combat/formulas.js';
 import { LivingTamrielConfig } from './livingConfig.js';
@@ -493,6 +493,12 @@ export function readPlayerSkill(playerEntity, skillId, fallback = 30) {
     if (typeof enumIdx === 'number') {
       return readPlayerSkill(playerEntity, enumIdx, fallback);
     }
+    if (isSkillRegistered(skillId) || playerEntity?.customSkills?.[skillId] != null) {
+      const liveVal = skillValue(playerEntity, skillId);
+      if (typeof liveVal === 'number' && liveVal > 0) return liveVal;
+      const stored = playerEntity?.customSkills?.[skillId]?.value;
+      if (typeof stored === 'number' && !Number.isNaN(stored)) return stored;
+    }
     const byStr =
       playerEntity?.skills?.[skillId] ??
       playerEntity?.skills?.[skillId.toLowerCase()];
@@ -584,7 +590,13 @@ export function resolveLivingRoll({
   const spec = LIVING_FORMULAS[formulaId] || LIVING_FORMULAS.CRISIS_SPECIALIST;
   const resolvedStatName =
     statName ||
-    (typeof skillId === 'number' ? SKILL_GOVERNING_STAT[skillId] : null) ||
+    (typeof skillId === 'number'
+      ? SKILL_GOVERNING_STAT[skillId]
+      : typeof skillId === 'string'
+        ? (typeof SKILLS[/** @type {keyof typeof SKILLS} */ (skillId)] === 'number'
+            ? SKILL_GOVERNING_STAT[SKILLS[/** @type {keyof typeof SKILLS} */ (skillId)]]
+            : governingStatForCustomSkill(skillId))
+        : null) ||
     spec.defaultStat ||
     'personality';
 

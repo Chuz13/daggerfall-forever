@@ -7,6 +7,17 @@ const VALID_CATEGORIES = new Set(['combat', 'magic', 'stealth', 'language', 'arm
 const VALID_ATTRIBUTES = new Set(['str', 'int', 'wil', 'agi', 'end', 'per', 'spd', 'luc']);
 const VALID_ARMOR_WEIGHTS = new Set(['light', 'medium', 'heavy']);
 
+export const PRIMARY_ATTR_TO_STAT = Object.freeze({
+  str: 'strength',
+  int: 'intelligence',
+  wil: 'willpower',
+  agi: 'agility',
+  end: 'endurance',
+  per: 'personality',
+  spd: 'speed',
+  luc: 'luck',
+});
+
 /**
  * @typedef {'combat' | 'magic' | 'stealth' | 'language' | 'armor' | 'misc'} CustomSkillCategory
  * @typedef {'str' | 'int' | 'wil' | 'agi' | 'end' | 'per' | 'spd' | 'luc'} PrimaryAttributeKey
@@ -14,6 +25,9 @@ const VALID_ARMOR_WEIGHTS = new Set(['light', 'medium', 'heavy']);
  * @typedef {{
  *   id: string,
  *   name: string,
+ *   getName: (() => string) | null,
+ *   description: string | (() => string) | null,
+ *   getTooltipLines: ((skillValue: number) => string[]) | null,
  *   category: CustomSkillCategory,
  *   primaryAttribute: PrimaryAttributeKey,
  *   advancementMultiplier: number,
@@ -97,6 +111,24 @@ export function registerSkill(def) {
     throw new TypeError(`registerSkill(${def.id}): isActive must be a function or null.`);
   }
 
+  const getName = def.getName ?? null;
+  if (getName !== null && typeof getName !== 'function') {
+    throw new TypeError(`registerSkill(${def.id}): getName must be a function or null.`);
+  }
+
+  let description = def.description ?? null;
+  if (description !== null && typeof description !== 'string' && typeof description !== 'function') {
+    throw new TypeError(`registerSkill(${def.id}): description must be a string, function, or null.`);
+  }
+  if (typeof description === 'string') {
+    description = description.trim() || null;
+  }
+
+  const getTooltipLines = def.getTooltipLines ?? null;
+  if (getTooltipLines !== null && typeof getTooltipLines !== 'function') {
+    throw new TypeError(`registerSkill(${def.id}): getTooltipLines must be a function or null.`);
+  }
+
   const passOrderIndex =
     typeof def.passOrderIndex === 'number' && Number.isFinite(def.passOrderIndex)
       ? def.passOrderIndex
@@ -106,6 +138,9 @@ export function registerSkill(def) {
   const normalized = Object.freeze({
     id: def.id,
     name: def.name.trim(),
+    getName,
+    description,
+    getTooltipLines,
     category: def.category,
     primaryAttribute,
     advancementMultiplier,
@@ -169,6 +204,18 @@ export function _resetSkillRegistryForTests() {
  */
 export function getSkillDef(id) {
   return _registry.get(id) ?? null;
+}
+
+/**
+ * Resolve full stat name (`'strength' | ... | 'luck'`) for a custom skill's primaryAttribute.
+ * @param {unknown} id
+ * @returns {string | null}
+ */
+export function governingStatForCustomSkill(id) {
+  if (typeof id !== 'string') return null;
+  const def = _registry.get(id);
+  if (!def) return null;
+  return PRIMARY_ATTR_TO_STAT[def.primaryAttribute] ?? null;
 }
 
 /**

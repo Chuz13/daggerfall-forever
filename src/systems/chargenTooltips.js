@@ -19,7 +19,14 @@ import {
   handToHandMinDamage,
   handToHandMaxDamage,
 } from '../combat/formulas.js';
-import { SKILLS, SKILL_NAMES, isMagicSkill } from './skills.js';
+import {
+  SKILLS,
+  SKILL_NAMES,
+  isMagicSkill,
+  getSkillDef,
+  skillCustomDescription,
+  governingStatForCustomSkill,
+} from './skills.js';
 import { advDisAdjustment, secondaryListFor, labelFor } from './specialAdvantages.js';
 import { advancementMultiplier } from './customClass.js';
 import { t } from './textManager.js';
@@ -204,6 +211,7 @@ const SKILL_DESCRIPTIONS = Object.freeze({
  * @param {number | string} skillId
  */
 export function skillDescription(skillId) {
+  if (typeof skillId === 'string') return skillCustomDescription(skillId);
   const key = Object.keys(SKILLS).find((k) => SKILLS[k] === skillId);
   if (!key) return '';
   const lower = key.charAt(0).toLowerCase() + key.slice(1);
@@ -219,10 +227,13 @@ export function skillDescription(skillId) {
  */
 export function skillTooltip(skillId, skillValue = 0, { group = null, career = null } = {}) {
   const desc = skillDescription(skillId);
-  const lines = [desc];
+  const lines = desc ? [desc] : [];
 
   // Governing attribute
-  const govStat = SKILL_GOVERNING_STAT[skillId];
+  const govStat =
+    typeof skillId === 'number'
+      ? SKILL_GOVERNING_STAT[skillId]
+      : governingStatForCustomSkill(skillId);
   if (govStat) {
     lines.push(t('tooltip.skill.governing', 'Governing Attribute: {stat}', { stat: statName(govStat) }));
   }
@@ -261,6 +272,22 @@ export function skillTooltip(skillId, skillValue = 0, { group = null, career = n
     const discount = Math.round((1 - costMult) * 100);
     if (discount > 0) {
       lines.push(t('tooltip.skill.magic.discount', 'Spell cost reduction at {skill}%: -{discount}% SP', { skill: skillValue, discount }));
+    }
+  }
+
+  if (typeof skillId === 'string') {
+    const def = getSkillDef(skillId);
+    if (typeof def?.getTooltipLines === 'function') {
+      try {
+        const extra = def.getTooltipLines(skillValue);
+        if (Array.isArray(extra)) {
+          for (const line of extra) {
+            if (typeof line === 'string' && line.trim()) lines.push(line);
+          }
+        }
+      } catch {
+        // Ignore throwing custom tooltip callback.
+      }
     }
   }
 
