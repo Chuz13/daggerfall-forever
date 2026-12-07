@@ -32,6 +32,8 @@ import { MAGIC_ONLY_KEYS } from '../effects.js'; // AUDIT 26 F181: the AllowedEl
 import { totalGoldAmount, deductGold } from '../court.js';
 import { localizedText } from '../textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language
 import { isNecroEffect } from './spellEffects.js';
+import { CHAIN_RANGE_TYPE, chainAllowedForTargets } from './chainSpell.js';
+export { CHAIN_RANGE_TYPE };
 
 /** AUDIT 26 F181 - THE ALLOWED TARGET AND ELEMENT SETS.
  *
@@ -187,9 +189,15 @@ export const firstAllowedIndex = (flags) => {
   return -1;
 };
 
+/** Checks whether `index` (vanilla 0..4 or CHAIN_RANGE_TYPE 5) is allowed by `flags`. */
+export function isTargetAllowed(index, flags) {
+  if (index === CHAIN_RANGE_TYPE) return chainAllowedForTargets(flags);
+  return Boolean(flags & flagOfIndex(index));
+}
+
 /** EnforceSelectedButtons (:595-603): only an ILLEGAL selection moves. */
 export function enforceSelected(index, flags) {
-  if (flags & flagOfIndex(index)) return index;
+  if (isTargetAllowed(index, flags)) return index;
   const first = firstAllowedIndex(flags);
   return first === -1 ? index : first;
 }

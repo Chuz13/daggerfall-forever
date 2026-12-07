@@ -119,7 +119,10 @@ import {
   TARGET_FLAGS_ALL,
   ELEMENT_FLAGS_MAGIC_ONLY,
   SPELL_ICON_COUNT,
+  CHAIN_RANGE_TYPE,
+  isTargetAllowed,
 } from '../../systems/spell/spellMaker.js';
+import { t } from '../../systems/textManager.js';
 import { goldAmount } from '../../systems/court.js';
 import { firstHotkey, shortcutBinding, sequenceString, normalizeCode } from '../../systems/dialogShortcuts.js';
 import { localizedStrings } from '../../systems/textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language
@@ -149,6 +152,7 @@ export const SPELL_MAKER_RECTS = Object.freeze({
   singleTargetAtRange: [275, 146, 24, 16],
   areaAroundCaster: [275, 162, 24, 16],
   areaAtRange: [275, 178, 24, 16],
+  chain: [206, 178, 34, 16],
   fireBased: [299, 114, 16, 16],
   coldBased: [299, 130, 16, 16],
   poisonBased: [299, 146, 16, 16],
@@ -202,6 +206,7 @@ export const TARGET_BUTTONS = Object.freeze([
   'areaAroundCaster',
   'areaAtRange',
 ]);
+export const ALL_TARGET_BUTTONS = Object.freeze([...TARGET_BUTTONS, 'chain']);
 export const ELEMENT_BUTTONS = Object.freeze(['fireBased', 'coldBased', 'poisonBased', 'shockBased', 'magicBased']);
 
 /** AddTipButton's tag -> the localized string, VERBATIM from DFU's own
@@ -757,7 +762,7 @@ export class SpellMakerWindow {
   /** SetSpellTarget (:487-521) - an illegal bit returns EARLY, so the
    *  button is inert rather than refusing out loud. */
   _setTarget(index) {
-    if (!(this.allowedTargets & flagOfIndex(index))) return;
+    if (!isTargetAllowed(index, this.allowedTargets)) return;
     this.rangeType = index;
     this._updateSpellCosts(); // SetSpellTarget ends in UpdateSpellCosts (:520)
   }
@@ -863,6 +868,7 @@ export class SpellMakerWindow {
   /** The tip for a button: the localized string plus " (<hotkey>)"
    *  when the shortcut table carries one (:1043-1051). */
   tipFor(key) {
+    if (key === 'chain') return t('spell.target.chainTip', 'Chain (jumps to nearby targets)');
     const text = SPELL_MAKER_TIPS[key] ?? '';
     const seq = shortcutBinding(SPELL_MAKER_SHORTCUTS[key]);
     return seq?.code ? `${text} (${sequenceString(seq)})` : text;
@@ -994,6 +1000,11 @@ export class SpellMakerWindow {
       default:
         break;
     }
+    if (key === 'chain') {
+      this._setTarget(CHAIN_RANGE_TYPE);
+      audio.playOneShot(SOUND.ButtonClick, 1);
+      return;
+    }
     const t = TARGET_BUTTONS.indexOf(key);
     if (t >= 0) {
       this._setTarget(t);
@@ -1055,8 +1066,26 @@ export class SpellMakerWindow {
     drawImg(renderer, _art, m, 0, 0);
 
     // the selected target and element marks, drawn back over the base
-    drawSelectMark(renderer, m, TARGET_BUTTONS[this.rangeType], SPELL_MAKER_RECTS[TARGET_BUTTONS[this.rangeType]]);
+    if (this.rangeType >= 0 && this.rangeType < TARGET_BUTTONS.length) {
+      drawSelectMark(renderer, m, TARGET_BUTTONS[this.rangeType], SPELL_MAKER_RECTS[TARGET_BUTTONS[this.rangeType]]);
+    }
     drawSelectMark(renderer, m, ELEMENT_BUTTONS[this.element], SPELL_MAKER_RECTS[ELEMENT_BUTTONS[this.element]]);
+    {
+      const [cx, cy, cw, ch] = SPELL_MAKER_RECTS.chain;
+      const selected = this.rangeType === CHAIN_RANGE_TYPE;
+      const allowed = isTargetAllowed(CHAIN_RANGE_TYPE, this.allowedTargets);
+      drawRect(renderer, m, cx, cy, cw, ch, selected ? [0.18, 0.14, 0.05, 0.95] : [0.07, 0.07, 0.1, 0.9]);
+      const border = selected ? [0.95, 0.82, 0.32, 1] : allowed ? [0.55, 0.5, 0.38, 0.9] : [0.28, 0.28, 0.3, 0.7];
+      drawRect(renderer, m, cx, cy, cw, 1, border);
+      drawRect(renderer, m, cx, cy + ch - 1, cw, 1, border);
+      drawRect(renderer, m, cx, cy, 1, ch, border);
+      drawRect(renderer, m, cx + cw - 1, cy, 1, ch, border);
+      shadowText(renderer, font, 'CHAIN', m, cx, cy + 5, {
+        align: 'center',
+        w: cw,
+        color: selected ? [1, 0.92, 0.45, 1] : allowed ? [0.85, 0.82, 0.72, 1] : [0.45, 0.45, 0.48, 0.8],
+      });
+    }
     // ...and the icon well, whose background IS the chosen icon
     drawSpellIcon(renderer, m, this.icon, SPELL_MAKER_RECTS.selectIcon);
 

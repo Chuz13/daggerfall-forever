@@ -285,6 +285,9 @@ export function rangedDamageSpells(spellsByIndex) {
   return out;
 }
 
+import { CHAIN_RANGE_TYPE } from './spell/chainSpell.js';
+export { CHAIN_RANGE_TYPE };
+
 /** ClassicTargetIndexToTargetType, verbatim (rangeType byte). */
 export const TARGET_TYPES = Object.freeze([
   'CasterOnly',
@@ -293,6 +296,11 @@ export const TARGET_TYPES = Object.freeze([
   'AreaAroundCaster',
   'AreaAtRange',
 ]);
+
+export function targetTypeName(rangeType) {
+  if (rangeType === CHAIN_RANGE_TYPE) return 'Chain';
+  return TARGET_TYPES[rangeType] ?? '';
+}
 
 /** Missile.ExplosionRadius, verbatim (world units == Unity meters
  *  throughout the port). */

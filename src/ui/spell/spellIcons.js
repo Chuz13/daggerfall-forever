@@ -26,7 +26,9 @@
 // textures: drawImgCrop maps a source rect straight onto a
 // destination rect, so one upload serves every icon.
 
-import { loadImg, drawImgCrop } from '../native/nativePanel.js';
+import { loadImg, drawImgCrop, drawRect } from '../native/nativePanel.js';
+import { t } from '../../systems/textManager.js';
+import { CHAIN_RANGE_TYPE } from '../../systems/spell/chainSpell.js';
 // ONE HOME: SpellIconCollection.SpellIconCount is already declared in
 // systems/spell/spellMaker.js, where S1's SetIcon wrap reads it. This is
 // the same DFU member, so it is imported and re-exported rather than
@@ -155,6 +157,21 @@ export function drawSpellIcon(renderer, m, index, dst) {
 }
 
 export function drawTargetIcon(renderer, m, targetType, dst) {
+  if (targetType === CHAIN_RANGE_TYPE && dst) {
+    const [x, y, w, h] = dst;
+    drawRect(renderer, m, x, y, w, h, [0.08, 0.1, 0.16, 0.92]);
+    drawRect(renderer, m, x, y, w, 1, [0.78, 0.65, 0.25, 0.95]);
+    drawRect(renderer, m, x, y + h - 1, w, 1, [0.78, 0.65, 0.25, 0.95]);
+    drawRect(renderer, m, x, y, 1, h, [0.78, 0.65, 0.25, 0.95]);
+    drawRect(renderer, m, x + w - 1, y, 1, h, [0.78, 0.65, 0.25, 0.95]);
+    // Three glowing target nodes connected by a jagged chain bolt
+    drawRect(renderer, m, x + 3, y + 6, 3, 3, [0.45, 0.92, 1.0, 1.0]);
+    drawRect(renderer, m, x + 11, y + 3, 3, 3, [0.45, 0.92, 1.0, 1.0]);
+    drawRect(renderer, m, x + 18, y + 9, 3, 3, [0.45, 0.92, 1.0, 1.0]);
+    drawRect(renderer, m, x + 6, y + 5, 5, 2, [0.95, 0.98, 0.55, 1.0]);
+    drawRect(renderer, m, x + 14, y + 6, 4, 2, [0.95, 0.98, 0.55, 1.0]);
+    return true;
+  }
   if (!_art) return false;
   drawImgCrop(renderer, _art.mask, m, targetIconRect(targetType), dst);
   return true;
@@ -197,3 +214,8 @@ const inEnumOrder = (table) =>
   );
 export const TARGET_DESCRIPTIONS = inEnumOrder(TARGET_TEXT);
 export const ELEMENT_DESCRIPTIONS = inEnumOrder(ELEMENT_TEXT);
+
+export function targetDescriptionOf(rangeType) {
+  if (rangeType === CHAIN_RANGE_TYPE) return t('spell.target.chainDesc', 'Chain (up to 4 targets)');
+  return TARGET_DESCRIPTIONS[rangeType] ?? null;
+}

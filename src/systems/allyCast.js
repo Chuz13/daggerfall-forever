@@ -169,7 +169,7 @@ export function allyCastSpell(d, { stranger = false, companion = false } = {}) {
  *  unknown one (they are never redirected). */
 export function allyReachFor(rangeType) {
   if (rangeType === 0 || rangeType === 1) return ALLY_TOUCH_REACH;
-  if (rangeType === 2) return ALLY_RANGE_REACH;
+  if (rangeType === 2 || rangeType === 5) return ALLY_RANGE_REACH;
   return null;
 }
 
@@ -190,7 +190,7 @@ export function allyCastFrame(spell, level, to) {
     spell: {
       name: String(spell?.name ?? ''),
       element: spell?.element ?? 4,
-      rangeType: spell?.rangeType === 2 ? 2 : 1,
+      rangeType: spell?.rangeType === 2 || spell?.rangeType === 5 ? 2 : 1,
       icon: Number.isInteger(spell?.icon) && spell.icon >= 0 && spell.icon < SPELL_ICON_COUNT ? spell.icon : 0,
       effects: (Array.isArray(spell?.effects) ? spell.effects : [])
         .filter((e) => e && Number.isInteger(e.type) && e.type >= 0)

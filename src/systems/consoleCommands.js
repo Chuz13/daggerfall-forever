@@ -181,6 +181,7 @@ import { ARMOR_MATERIAL } from './armorMaterials.js';
 import { MATERIAL_NAMES } from './mods/modDataSync.js';
 import { computeEntityMods } from './entityMods.js';
 import { SKILLS, getAllCustomSkills, skillName, ensureCustomSkillEntry } from './skills.js';
+import { builtinChainSpells } from './spell/chainSpell.js';
 import { getActiveRecord as getActiveFirmRecord, saveOfflineRecord as saveFirmRecord, addOfflineRenownXp, setOfflineRenownLevel } from './offlineFirmament.js';
 import { renownForXp, renownXpFor, renownProgress } from '../net/renown.js';
 import { setFirmamentTree } from './firmamentLive.js';
@@ -1782,6 +1783,24 @@ registerCommand('setlevel', 'Set player character level: setlevel <level>', 'set
 registerCommand('level', 'Set player character level: level <level>', 'level <level>', handleLevelCommand);
 registerCommand('setskill', 'Set player skill value: setskill <name> <value>', 'setskill <skillName> <value>', (args = []) => getConsoleCommand('set_skill').callback(args));
 registerCommand('skill', 'Set player skill value: skill <name> <value>', 'skill <skillName> <value>', (args = []) => getConsoleCommand('set_skill').callback(args));
+
+function handleGiveChainSpells() {
+  playerEntity.spells = playerEntity.spells || [];
+  let added = 0;
+  for (const sp of builtinChainSpells()) {
+    const exists = playerEntity.spells.some((s) => s?.index === sp.index || s?.name === sp.name);
+    if (!exists) {
+      playerEntity.spells.push(sp);
+      added++;
+    }
+  }
+  surfacePlayer?.();
+  return added > 0
+    ? `Added ${added} Chain spell(s) to your spellbook.`
+    : 'All built-in Chain spells are already in your spellbook.';
+}
+registerCommand('give_chain_spells', 'Grant all 4 built-in Chain spells to your spellbook', 'give_chain_spells', handleGiveChainSpells);
+registerCommand('chain_spells', 'Alias for give_chain_spells', 'chain_spells', handleGiveChainSpells);
 registerCommand('setstat', 'Set player attribute: setstat <name> <value>', 'setstat <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));
 registerCommand('setattr', 'Set player attribute: setattr <name> <value>', 'setattr <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));
 registerCommand('stat', 'Set player attribute: stat <name> <value>', 'stat <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));

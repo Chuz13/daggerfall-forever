@@ -89,7 +89,7 @@ export function dragonFire(now) {
  *  @param {{ n: number, rangeType: number, element: number }} cast */
 export const dragonWireCast = (cast) => ({
   n: (cast.n + _volleys) & 0xffff,
-  rangeType: _ride ? 2 : cast.rangeType,
+  rangeType: _ride ? 2 : (cast.rangeType >= 5 ? 2 : cast.rangeType),
   element: _ride ? 3 : cast.element,
 });
 /** DRAGON-SHOTS: a peer's cast drawn (`fx`, the engine's spellVisual, with `look` its { from, dir, ... }) - from both cannons

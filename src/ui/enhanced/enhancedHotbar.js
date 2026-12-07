@@ -38,6 +38,7 @@
 import { injectEnhancedStyle, injectEnhancedFonts } from './enhancedStyle.js';
 import { PIXEL_STACK } from '../pixelifyFive.js';
 import { getPref } from '../../systems/uiPrefs.js';
+import { t } from '../../systems/textManager.js';
 import { HOTBAR_STYLES, hotbarForced } from '../../systems/uiSkin.js'; // DIAMOND-HB: the styles that are this bar; PVP-SET: held up under the flag
 import { isTextEntryTarget, bindings, eventActions, mouseCode, hostPaused } from '../input.js'; // AUDIT FB1018f L2-5: and the host's pause, at the press
 import { HOTBAR_SLOT_ACTIONS } from '../../systems/inputActions.js'; // KB1: the ten slots are ten registry actions
@@ -479,8 +480,9 @@ export function spellInitials(name) {
   );
 }
 const ELEMENT_CLASS = ['fire', 'frost', 'poison', 'shock', 'magic'];
-const RANGE_MARK = ['\u25cf', '\u270b', '\u2192', '\u25ce', '\u2735']; // self, touch, target, area, area-at-range
+const RANGE_MARK = ['\u25cf', '\u270b', '\u2192', '\u25ce', '\u2735', '\u26a1']; // self, touch, target, area, area-at-range, chain
 const RANGE_WORD = ['Caster only', 'Touch', 'Target at range', 'Area around caster', 'Area at range'];
+const rangeLabel = (rt) => (rt === 5 ? t('spell.target.chain', 'Chain') : (RANGE_WORD[rt] ?? ''));
 
 // ── BUILD ─────────────────────────────────────────────────────────
 function build() {
@@ -727,7 +729,7 @@ function paintSlot(s, v, entity, m = null) {
   for (const c of ELEMENT_CLASS) n.classList.toggle(`el-${c}`, spellish && ELEMENT_CLASS[v.element] === c);
   n.title = v.empty
     ? `Slot ${v.slot + 1}`
-    : `${v.name}${v.type === 'spell' && RANGE_WORD[v.rangeType] ? ` (${RANGE_WORD[v.rangeType]})` : ''}`;
+    : `${v.name}${v.type === 'spell' && rangeLabel(v.rangeType) ? ` (${rangeLabel(v.rangeType)})` : ''}`;
   if (v.empty) {
     iconFor(s, v.slot, null, entity);
     s.glyph.textContent = '';

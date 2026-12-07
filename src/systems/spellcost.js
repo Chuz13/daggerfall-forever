@@ -147,7 +147,7 @@ export const EFFECT_COST_TABLE = Object.freeze({
   '40,255': row(SKILLS.Thaumaturgy, { chance: costs(40, 100, 28) }), // Identify
 });
 
-export const TARGET_COST_MULT = Object.freeze({ 0: 1.0, 1: 1.0, 2: 1.5, 3: 2.0, 4: 2.5 });
+export const TARGET_COST_MULT = Object.freeze({ 0: 1.0, 1: 1.0, 2: 1.5, 3: 2.0, 4: 2.5, 5: 2.25 });
 
 const component = (c, starting, increase, per) =>
   Math.trunc(c.offset + c.A * starting + c.B * Math.trunc(increase / Math.max(1, per)));
@@ -468,7 +468,7 @@ const CLASSIC_SETTINGS_TYPES = [
   1, 2, 3, 4, 5, 4, 4, 2, 1, 6, 5, 6, 1, 3, 3, 3, 1, 4, 2, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 1, 3, 3, 1, 1, 1, 2, 2, 1, 1,
   1, 1, 1, 3, 4, 1, 2, 2, 2, 2, 2, 2,
 ];
-const CLASSIC_RANGE_MODIFIERS = [2, 2, 3, 4, 5];
+const CLASSIC_RANGE_MODIFIERS = [2, 2, 3, 4, 5, 5];
 
 /** C# int division truncates; every field here is a u8, so floor and
  *  trunc agree. The `|| 1` divisor guard is the port's: DFU would

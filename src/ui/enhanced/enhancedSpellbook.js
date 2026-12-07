@@ -41,7 +41,7 @@ import { effectByKey, classicEffectSettings } from '../../systems/spell/spellEff
 import { t } from '../../systems/textManager.js';   // SB-FX: an effect's numbers in the player's language
 import { shownSpellName } from '../../systems/loot/loot.js';   // L10N3e: a stock spell's name in the player's language
 import { spellQuickslot, setSpellQuickslot, clearSpellQuickslot } from '../../systems/quickslots.js';   // HOTSLOT: the book is where a spell is slotted
-import { TARGET_DESCRIPTIONS, ELEMENT_DESCRIPTIONS, SPELL_ICON_COUNT } from '../spell/spellIcons.js';
+import { TARGET_DESCRIPTIONS, ELEMENT_DESCRIPTIONS, SPELL_ICON_COUNT, targetDescriptionOf } from '../spell/spellIcons.js';
 import { spellIconPicture, spellIconUrl } from './enhancedArt.js';   // UI2: the spell's own icon, carried onto the hotbar
 /** UI2: the hotbar ghost's picture box - its 46px tile inside the 2px frame, less two a side. */
 const SPELL_DRAG_BOX = 38;
@@ -132,12 +132,12 @@ export function effectWords(effect) {
 }
 
 /** The two words the classic shows as TOOLTIPS on the target and
- *  element icons (spellbookWindow.js:"this.tip.show(TARGET_DESCRIPTIONS[spell.rangeType] ?? null, vx, vy)"/spellbookWindow.js:"this.tip.show(ELEMENT_DESCRIPTIONS[spell.element] ?? null, vx, vy)"). This window draws no
+ *  element icons (spellbookWindow.js:"this.tip.show(targetDescriptionOf(spell.rangeType), vx, vy)"/spellbookWindow.js:"this.tip.show(ELEMENT_DESCRIPTIONS[spell.element] ?? null, vx, vy)"). This window draws no
  *  icons - it reads no ARENA2 - so it prints what those icons mean,
  *  which is strictly more than the classic tells you at a glance. */
 export function spellFrame(spell) {
   return {
-    target: TARGET_DESCRIPTIONS[spell?.rangeType ?? -1] ?? null,
+    target: targetDescriptionOf(spell?.rangeType ?? -1),
     element: ELEMENT_DESCRIPTIONS[spell?.element ?? -1] ?? null,
   };
 }

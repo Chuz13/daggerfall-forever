@@ -338,6 +338,31 @@ export class SpellImpactFx {
   }
 
   /**
+   * 3D chain arc between two world points with element-colored bolts, point light, and impact sparks.
+   * @param {string} kind
+   * @param {readonly number[]} fromPos
+   * @param {readonly number[]} toPos
+   * @param {{ delay?: number, life?: number, width?: number, scale?: number }} [opts]
+   */
+  addChainArc(kind, fromPos, toPos, { delay = 0, life = 0.38, width = 0.085, scale = 1 } = {}) {
+    if (!Array.isArray(fromPos) || fromPos.length < 3 || !Array.isArray(toPos) || toPos.length < 3) return;
+    const look = this.looks[kind] ?? this.looks.magic;
+    this._bolt(look, fromPos, toPos, { delay, life, w: width });
+    this._bolt(look, fromPos, toPos, { delay: delay + 0.025, life: life * 0.85, w: width * 0.62 });
+    this._light(look, toPos, scale * 0.75, { delay, life: Math.min(life, 0.3) });
+    for (let i = 0; i < 6; i++) {
+      const th = (i / 6) * TAU + this.r(-0.3, 0.3);
+      const sp = this.r(1.5, 4.2);
+      this._part(
+        look,
+        toPos,
+        [Math.cos(th) * sp, this.r(0.8, 3.0), Math.sin(th) * sp],
+        { delay, life: this.r(0.22, 0.42), w: 0.032, g: 5.5, I: 1.3 },
+      );
+    }
+  }
+
+  /**
    * ONE LANDING. `kind` an IMPACT_FX_KINDS name; `at` where it landed (scene frame). `ground` the floor's height under it (null:
    * a body's height below), `back` the unit direction out of what it struck (sparks spray back that way), `scale` the
    * missile's size, `power` 1 a bolt's, more for a blast, less for a touch; `radius` a heal's reach and `minR` the hole

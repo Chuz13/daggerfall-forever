@@ -45,6 +45,10 @@ import {
   MISSILE_LIFESPAN_S, EXPLOSION_RADIUS, BODY_CAPSULE_RADIUS, pickTouchTarget, sweepFoes, sphereOverlapsCapsule,   // ROAD-H H2: DoAreaOfEffect's OverlapSphere, against the player's capsule too
   missileHitsCapsule, PLAYER_BODY_RADIUS, flightBodies, struckPoints,   // TRUNK-FOES: the bodies a flight strikes   // AUDIT 62 F21 (review): the SphereCast contact test   // AUDIT 65 CV-2: the PLAYER's own controller radius (motor.js CAPSULE_RADIUS), not the foe's
 } from '../systems/spellcast.js';
+import {
+  CHAIN_RANGE_TYPE, CHAIN_MAX_TARGETS, CHAIN_JUMP_RADIUS, CHAIN_HOP_DELAY_S,
+  scaleSpellForChainHop, pickNextChainTarget,
+} from '../systems/spell/chainSpell.js';
 import { corpsePrefabStruck, corpsePrefabBodies } from './corpseMarker.js';   // DEX5: a body a mod's corpse prefab stands, which my missile meets (AUDIT FB1031 II K4: and its line names)
 import { toBoxLocal } from '../systems/naval/navalBallistics.js';   // SERPENT4: a missile inside a box mark
 import { silenceBlocksCast, silencedText, pressButtonToFireSpellText, DOOR_SPELL_TEXT, SOUL_TRAP_TEXT } from '../systems/mysticism.js';
@@ -1057,6 +1061,109 @@ export function createPlayerMagic({
    *  bursts, or if it bursts nowhere - as a self-cast, never saved against (ALLY-CAST C1's law for a gift), once, at the
    *  cast: the burst passes its caster by (explodeAt). A spell with harm in it is DFU's: its caster only where its blast
    *  reaches them, and saved against. */
+  /** Chain spell delivery queue (rangeType 5): delayed hops between targets with LOS + decay. */
+  const chainQueue = [];
+  const chainPosOf = (t) => bodyMid(t) ?? (t?.pos ? [t.pos[0], t.pos[1] + 0.9, t.pos[2]] : null);
+  const chainLosClear = (a, b, d) => {
+    if (!collider?.raycast || !(d > 1e-4)) return true;
+    try {
+      const hit = collider.raycast(a, [(b[0] - a[0]) / d, (b[1] - a[1]) / d, (b[2] - a[2]) / d], d);
+      return !Number.isFinite(hit) || hit >= d - 0.05;
+    } catch {
+      return true;
+    }
+  };
+  function enqueueChain(originPos, originTarget, spell, casterLevel, caster, { visited, hopIndex = 1, mode = 'hostile', allies = false, duel = false, boss = false }) {
+    if (!originPos || hopIndex >= CHAIN_MAX_TARGETS) return;
+    chainQueue.push({
+      originPos: [originPos[0], originPos[1], originPos[2]],
+      originTarget,
+      spell,
+      casterLevel,
+      caster,
+      visited,
+      hopIndex,
+      delay: CHAIN_HOP_DELAY_S,
+      mode,
+      allies,
+      duel,
+      boss,
+    });
+  }
+  function stepChainQueue(dt, playerFeet, playerHeight) {
+    for (let i = chainQueue.length - 1; i >= 0; i--) {
+      const job = chainQueue[i];
+      job.delay -= dt;
+      if (job.delay > 0) continue;
+      chainQueue.splice(i, 1);
+      const origin = (job.originTarget && !job.originTarget.dead && chainPosOf(job.originTarget)) || job.originPos;
+      const candidates = [];
+      if (job.mode === 'ally') {
+        for (const t of allyMarksFor(job.spell, false)) {
+          if (!job.visited.has(t)) candidates.push({ kind: 'ally', target: t, pos: chainPosOf(t) });
+        }
+        for (const t of companionMarksFor(job.spell, false)) {
+          if (!job.visited.has(t)) candidates.push({ kind: 'companion', target: t, pos: chainPosOf(t) });
+        }
+        if (playerFeet && !job.visited.has(playerEntity)) {
+          candidates.push({ kind: 'player', target: playerEntity, pos: [playerFeet[0], playerFeet[1] + playerHeight * 0.55, playerFeet[2]] });
+        }
+      } else {
+        for (const t of playerTargets()) {
+          if (!t.dead && !isSparProtected(t) && !job.visited.has(t)) {
+            candidates.push({ kind: 'foe', target: t, pos: chainPosOf(t) });
+          }
+        }
+        if (job.duel) {
+          for (const t of duelMarksFor(job.spell)) {
+            if (!job.visited.has(t)) candidates.push({ kind: 'duel', target: t, pos: chainPosOf(t) });
+          }
+        }
+        if (job.boss) {
+          for (const t of bossMarksFor(job.spell)) {
+            if (!job.visited.has(t)) candidates.push({ kind: 'boss', target: t, pos: chainPosOf(t) });
+          }
+        }
+      }
+      const picked = pickNextChainTarget(origin, candidates, null, {
+        radius: CHAIN_JUMP_RADIUS,
+        posOf: (c) => c.pos,
+        losClear: chainLosClear,
+      });
+      if (!picked) continue;
+      const next = picked.target;
+      job.visited.add(next.target);
+      const kind = fxKindOf(job.spell);
+      try { fx.addChainArc(kind, origin, picked.pos, { life: 0.38, width: 0.085 }); } catch { /* fx is optional */ }
+      try { impacts.showImpactFlash(missileArchive(job.spell.element), picked.pos, 0.75); } catch { /* ignore */ }
+      try { audio.play3dId?.(SPELL_CAST_SOUND[job.spell.element] ?? SPELL_CAST_SOUND[4], picked.pos, 0.55, { maxDistance: 28 }); } catch { /* ignore */ }
+      const scaled = scaleSpellForChainHop(job.spell, job.hopIndex);
+      if (next.kind === 'foe') {
+        const res = applySpellToFoe(scaled, job.casterLevel, next.target, job.caster);
+        if (res?.reflected || res?.absorbed) continue;
+      } else if (next.kind === 'duel') {
+        giveToDuel(next.target, scaled);
+      } else if (next.kind === 'boss') {
+        giveToBoss(next.target, scaled, job.caster);
+      } else if (next.kind === 'ally') {
+        giveToAlly(next.target, scaled);
+      } else if (next.kind === 'companion') {
+        giveToCompanion(next.target, scaled);
+      } else if (next.kind === 'player') {
+        const pr = applySpellToPlayer({ ...scaled, rangeType: 0 }, job.casterLevel, job.caster);
+        if (pr?.healed > 0) say(`You are healed ${pr.healed} points.`);
+      }
+      enqueueChain(picked.pos, next.target, job.spell, job.casterLevel, job.caster, {
+        visited: job.visited,
+        hopIndex: job.hopIndex + 1,
+        mode: job.mode,
+        allies: job.allies,
+        duel: job.duel,
+        boss: job.boss,
+      });
+    }
+  }
+
   function giveAreaToCaster(sp, cast = null) {
     if (!allyCastable(sp)) return;
     const r = applySpellToPlayer({ ...sp, rangeType: 0 }, castingLevel(playerEntity), playerCaster(cast));
@@ -1364,7 +1471,7 @@ export function createPlayerMagic({
         else landFx(kind, at, { power: 1.2, area: EXPLOSION_RADIUS, areaFrom: eye, heard: 40, shake: 3 }); }
       return done(true);
     }
-    if (sp.rangeType !== 2 && sp.rangeType !== 4) return done(false);
+    if (sp.rangeType !== 2 && sp.rangeType !== 4 && sp.rangeType !== 5) return done(false);
     lastCastCost = cost;
     tallyCastSkills(sp);
     surfacePlayer();
@@ -1734,6 +1841,16 @@ export function createPlayerMagic({
           if (m.spell.rangeType === 4) explodeAt(at, m.spell, castingLevel(playerEntity), playerFeet, playerCaster(m.cast ?? null), { playerHeight, allies: true, duel: !!m.duel, boss: m.boss ?? !!m.duel });
           else if (hitMate.companion) giveToCompanion(hitMate, m.spell);   // COMPANION-KIT
           else giveToAlly(hitMate, m.spell);
+          if (m.spell.rangeType === CHAIN_RANGE_TYPE) {
+            enqueueChain(chainPosOf(hitMate) ?? at, hitMate, m.spell, castingLevel(playerEntity), playerCaster(m.cast ?? null), {
+              visited: new Set([hitMate]),
+              hopIndex: 1,
+              mode: 'ally',
+              allies: true,
+              duel: !!m.duel,
+              boss: m.boss ?? !!m.duel,
+            });
+          }
           showImpactFlash(m, at);
           retireMissile(m);
           continue;
@@ -1756,6 +1873,16 @@ export function createPlayerMagic({
           }
           if (m.spell.rangeType === 4) explodeAt(at, m.spell, castingLevel(playerEntity), playerFeet, playerCaster(m.cast ?? null), { playerHeight, allies: !!m.ally, duel: true, boss: m.boss ?? true });
           else giveToDuel(hitFoe, m.spell);
+          if (m.spell.rangeType === CHAIN_RANGE_TYPE) {
+            enqueueChain(chainPosOf(hitFoe) ?? at, hitFoe, m.spell, castingLevel(playerEntity), playerCaster(m.cast ?? null), {
+              visited: new Set([hitFoe]),
+              hopIndex: 1,
+              mode: 'hostile',
+              allies: !!m.ally,
+              duel: true,
+              boss: m.boss ?? true,
+            });
+          }
           showImpactFlash(m, at);
           retireMissile(m);
           continue;
@@ -1778,6 +1905,16 @@ export function createPlayerMagic({
           }
           if (m.spell.rangeType === 4) explodeAt(at, m.spell, castingLevel(playerEntity), playerFeet, playerCaster(m.cast ?? null), { playerHeight, allies: !!m.ally, duel: !!m.duel, boss: true });
           else giveToBoss(hitBoss, m.spell, playerCaster(m.cast ?? null));
+          if (m.spell.rangeType === CHAIN_RANGE_TYPE) {
+            enqueueChain(chainPosOf(hitBoss) ?? at, hitBoss, m.spell, castingLevel(playerEntity), playerCaster(m.cast ?? null), {
+              visited: new Set([hitBoss]),
+              hopIndex: 1,
+              mode: 'hostile',
+              allies: !!m.ally,
+              duel: !!m.duel,
+              boss: true,
+            });
+          }
           showImpactFlash(m, at);
           retireMissile(m);
           continue;
@@ -1807,7 +1944,19 @@ export function createPlayerMagic({
           }
           if (m.spell.rangeType === 4) explodeAt(m.pos, m.spell, castingLevel(playerEntity), playerFeet, playerCaster(m.cast ?? null), { playerHeight, allies: !!m.ally, duel: !!m.duel, boss: m.boss ?? !!m.duel });
           else if (m.dragon) foeSinks(f, true)?.hurt?.(DRAGON_BOLT_DAMAGE, { fromPlayer: true });   // DRAGON-RIDE: no save, no resist
-          else applySpellToFoe(m.spell, castingLevel(playerEntity), f, playerCaster(m.cast ?? null));
+          else {
+            const res = applySpellToFoe(m.spell, castingLevel(playerEntity), f, playerCaster(m.cast ?? null));
+            if (m.spell.rangeType === CHAIN_RANGE_TYPE && !res?.reflected && !res?.absorbed) {
+              enqueueChain(chainPosOf(f) ?? m.pos, f, m.spell, castingLevel(playerEntity), playerCaster(m.cast ?? null), {
+                visited: new Set([f]),
+                hopIndex: 1,
+                mode: allyCastable(m.spell) ? 'ally' : 'hostile',
+                allies: !!m.ally,
+                duel: !!m.duel,
+                boss: m.boss ?? !!m.duel,
+              });
+            }
+          }
           showImpactFlash(m, [m.pos[0], m.pos[1], m.pos[2]]);   // F033
           retireMissile(m);
           break;
@@ -1836,6 +1985,7 @@ export function createPlayerMagic({
     // EVERY ALLOCATION HAS AN OWNER: retired missiles leave the list
     // (their batches were freed at retire).
     for (let i = missiles.length - 1; i >= 0; i--) if (missiles[i].dead) missiles.splice(i, 1);
+    stepChainQueue(dt, playerFeet, playerHeight);
   }
 
   /** E2: CastWhenUsed's CasterOnly arm (CastWhenUsed.cs:120-141) -
@@ -2013,6 +2163,7 @@ export function createPlayerMagic({
       // AUDIT-STOREFRONT II (lane C 2): both passes broken before anything else - an idle warm still waiting (no pass
       // built yet) then stands down, never building one on this dead engine's context
       killBroken = fxBroken = true;
+      chainQueue.length = 0;
       for (const m of missiles) retireMissile(m);
       missiles.length = 0;
       candle.clear();
@@ -2033,6 +2184,7 @@ export function createPlayerMagic({
      *  candle and the impact batches with it; the engine outlives a
      *  fast travel, so this frees the flights alone. */
     clearMissiles() {
+      chainQueue.length = 0;
       for (const m of missiles) retireMissile(m);
       missiles.length = 0;
       clearSparks(); fx.clear();   // IMPACTFX: a load or a teleport leaves no burst behind in the old place
@@ -2122,7 +2274,7 @@ export function createPlayerMagic({
       // no light of their own (ui/eliteGates/egAccess.js egAllyLook - the Spire's client says when); everywhere else, as they always were
       const quiet = egAllyLook();
       mwFx.cast(look, feet, quiet ? { alpha: quiet.alpha } : undefined);
-      if (rangeType === 2 || rangeType === 4) {
+      if (rangeType === 2 || rangeType === 4 || rangeType === 5) {
         if (!Array.isArray(dir) || dir.length !== 3 || !dir.every(Number.isFinite)) return false;
         missiles.push(withBolt({ spell: look, pos: [...from], dir: [...dir], age: 0, batch: null, fromPlayer: null, visual: true, casterId, quiet }));   // MW-SPELLFX1: its bolt; EG-ZG: and its quiet share
         return true;

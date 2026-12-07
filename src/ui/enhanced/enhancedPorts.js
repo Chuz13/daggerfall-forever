@@ -32,10 +32,10 @@ import { ITEM_RECTS, TAB_PAGES } from '../item/itemMakerWindow.js';
 import { enchantmentName, enchantmentParams, enchantmentParamName, PARAM_NONE } from '../../systems/enchantmentCatalogue.js';
 import { makerKeepsName } from '../../systems/enchanting.js';   // GILDED-MAKER: the rename's one law, both skins
 import {
-  SPELL_MAKER_RECTS, SPELL_MAKER_TIPS, EFFECT_NAME_PANELS, TARGET_BUTTONS, ELEMENT_BUTTONS,
+  SPELL_MAKER_RECTS, SPELL_MAKER_TIPS, EFFECT_NAME_PANELS, TARGET_BUTTONS, ALL_TARGET_BUTTONS, ELEMENT_BUTTONS,
   EDITOR_RECTS, SPINNER_UP, SPINNER_DOWN, spinnerPart,
 } from '../spell/spellMakerWindow.js';
-import { flagOfIndex, spinnerRange } from '../../systems/spell/spellMaker.js';   // HOLD-STEP: a typed value's range, said on its field
+import { flagOfIndex, spinnerRange, isTargetAllowed } from '../../systems/spell/spellMaker.js';   // HOLD-STEP: a typed value's range, said on its field
 import { SPELLBOOK_RECTS, spellPointCost, spellEffects } from '../spellbookWindow.js';   // SHOP-PLUS: the spell shop is the book in buy mode
 import { effectWords, spellFrame } from './enhancedSpellbook.js';        // ...and says a spell in the enhanced book's own words
 import { totalGoldAmount } from '../../systems/court.js';
@@ -344,8 +344,12 @@ const spellMaker = {
           [{ type: 'rows', title: 'Effects', key: 'fx', items: slots },
             { type: 'actions', layout: 'row', items: [{ label: 'Add effect', primary: !full, disabled: full, act: at(w, R.addEffect) }] },
             { type: 'field', label: 'Name', value: w.name, placeholder: 'Unnamed', button: { label: 'Name spell', act: at(w, R.nameSpell) } }],
-          [{ type: 'chips', label: 'Target', items: TARGET_BUTTONS.map((k, i) => ({ label: SPELL_MAKER_TIPS[k], on: w.rangeType === i,
-            disabled: !(w.allowedTargets & flagOfIndex(i)), act: at(w, R[k]) })) },
+          [{ type: 'chips', label: 'Target', items: ALL_TARGET_BUTTONS.map((k, i) => ({
+            label: k === 'chain' ? t('spell.target.chain', 'Chain') : SPELL_MAKER_TIPS[k],
+            on: w.rangeType === i,
+            disabled: !isTargetAllowed(i, w.allowedTargets),
+            act: at(w, R[k]),
+          })) },
           { type: 'chips', label: 'Element', items: ELEMENT_BUTTONS.map((k, i) => ({ label: SPELL_MAKER_TIPS[k].replace(' based', ''), on: w.element === i,
             disabled: !(w.allowedElements & flagOfIndex(i)), act: at(w, R[k]) })) },
           { type: 'group', title: 'Icon', cls: 'port-iconrow', blocks: [

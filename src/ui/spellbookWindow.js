@@ -136,7 +136,7 @@ import { codeMeans } from '../systems/inputActions.js';   // UXB1-S: its own key
 import { localizedText } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
 import {
   preloadSpellIcons, drawSpellIcon, drawTargetIcon, drawElementIcon,
-  TARGET_DESCRIPTIONS, ELEMENT_DESCRIPTIONS,
+  TARGET_DESCRIPTIONS, ELEMENT_DESCRIPTIONS, targetDescriptionOf,
 } from './spell/spellIcons.js';
 import { effectByKey, spellBookDescriptionId, effectMacroSource, portEffectDescription } from '../systems/spell/spellEffects.js';
 import { expandRowValues, sourceValues } from '../systems/quest/questMacros.js';   // MACRO-5: the effect popup's source
@@ -355,7 +355,7 @@ export class SpellbookWindow {
    *  duplicate of a spell you already know, and so does this - DFU's
    *  own note says to leave it alone. */
   loadSpellsForSale() {
-    const all = this.deps.offered?.() ?? [];
+    const all = [...(this.deps.offered?.() ?? []), ...(this.deps.extraOffered?.() ?? [])];
     this.offeredSpells = all
       .filter((sp) => sp && !String(sp.name ?? '').startsWith('!'))   // the FILE's name, before the bundle is made (:302)
       .sort(byShownName);
@@ -500,7 +500,7 @@ export class SpellbookWindow {
     if (this.top || !spell) { this.tip.hide(); return; }
     if (inRect(SPELLBOOK_RECTS.spellIcon, x, y) && !this.buyMode) { this.tip.show(selectIconTip(), vx, vy); return; }
     if (inRect(SPELLBOOK_RECTS.targetIcon, x, y)) {
-      this.tip.show(TARGET_DESCRIPTIONS[spell.rangeType] ?? null, vx, vy);
+      this.tip.show(targetDescriptionOf(spell.rangeType), vx, vy);
       return;
     }
     if (inRect(SPELLBOOK_RECTS.elementIcon, x, y)) {
