@@ -182,6 +182,7 @@ import { MATERIAL_NAMES } from './mods/modDataSync.js';
 import { computeEntityMods } from './entityMods.js';
 import { SKILLS, getAllCustomSkills, skillName, ensureCustomSkillEntry } from './skills.js';
 import { builtinChainSpells } from './spell/chainSpell.js';
+import { chronomancyEnabled, builtinChronomancySpells } from './skills/builtinChronomancy.js';
 import { getActiveRecord as getActiveFirmRecord, saveOfflineRecord as saveFirmRecord, addOfflineRenownXp, setOfflineRenownLevel } from './offlineFirmament.js';
 import { renownForXp, renownXpFor, renownProgress } from '../net/renown.js';
 import { setFirmamentTree } from './firmamentLive.js';
@@ -1801,6 +1802,31 @@ function handleGiveChainSpells() {
 }
 registerCommand('give_chain_spells', 'Grant all 4 built-in Chain spells to your spellbook', 'give_chain_spells', handleGiveChainSpells);
 registerCommand('chain_spells', 'Alias for give_chain_spells', 'chain_spells', handleGiveChainSpells);
+
+function handleGiveChronoSpells(args = []) {
+  const force = String(args?.[0] ?? '').toLowerCase() === 'force';
+  if (!chronomancyEnabled()) {
+    if (!force) {
+      return 'Chronomancy is disabled. Enable it in Options -> DFF -> Custom Skills first (or run give_chrono_spells force).';
+    }
+    setPref('dffChronomancy', true);
+  }
+  playerEntity.spells = playerEntity.spells || [];
+  let added = 0;
+  for (const sp of builtinChronomancySpells()) {
+    const exists = playerEntity.spells.some((s) => s?.index === sp.index || s?.name === sp.name);
+    if (!exists) {
+      playerEntity.spells.push(sp);
+      added++;
+    }
+  }
+  surfacePlayer?.();
+  return added > 0
+    ? `Added ${added} Chronomancy spell(s) to your spellbook.`
+    : 'All built-in Chronomancy spells are already in your spellbook.';
+}
+registerCommand('give_chrono_spells', 'Grant all 8 Chronomancy spells to your spellbook', 'give_chrono_spells [force]', handleGiveChronoSpells);
+registerCommand('chrono_spells', 'Alias for give_chrono_spells', 'chrono_spells [force]', handleGiveChronoSpells);
 registerCommand('setstat', 'Set player attribute: setstat <name> <value>', 'setstat <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));
 registerCommand('setattr', 'Set player attribute: setattr <name> <value>', 'setattr <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));
 registerCommand('stat', 'Set player attribute: stat <name> <value>', 'stat <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));

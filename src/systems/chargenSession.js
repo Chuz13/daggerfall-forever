@@ -25,6 +25,7 @@ import { ChargenFlow, handHeroGenderToGrammar } from '../ui/chargen.js';   // L1
 import { applyCharacter, createCharacter, assignStartingSpells, CLASS_CAREERS } from './chargen.js';   // RRI2: AssignStartingSpells, the delegate
 import { computeEntityMods } from './entityMods.js';
 import './skills/builtinArmorSkills.js'; // CSF Phase 3: opt-in Light/Medium/Heavy Armor skills (off by default)
+import './skills/builtinChronomancy.js'; // Chronomancy magic school (opt-in, off by default)
 import { applyDressStanding } from './clothingStanding.js';
 import { maxFatigue } from './statMods.js';
 import { levelUpSkillSum } from './advancement.js';   // AUDIT 18: SetCurrentLevelUpSkillSum, one home

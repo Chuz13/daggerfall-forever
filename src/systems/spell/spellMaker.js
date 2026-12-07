@@ -103,6 +103,9 @@ const SELF_TARGET_KEYS = new Set([
   '51,255', // NECROMANCY: Bone Armor (CasterOnly buff)
   '54,255', // NECROMANCY: Mortal Disguise (CasterOnly buff)
   '56,255', // NECROMANCY: Mass Animate Dead (CasterOnly AoE around caster)
+  '60,255', // CHRONOMANCY: Rewind Flesh (CasterOnly)
+  '61,255', // CHRONOMANCY: Echo Step (CasterOnly)
+  '62,255', // CHRONOMANCY: Shift the Hour (CasterOnly)
 ]);
 const OTHER_TARGET_KEYS = new Set([
   '0,255',
@@ -141,6 +144,8 @@ const OTHER_TARGET_KEYS = new Set([
   '48,255', // NECROMANCY: Corpse Explosion
   '49,255', // NECROMANCY: Life Tap
   '53,255', // NECROMANCY: Control Undead (any target except CasterOnly)
+  '58,255', // CHRONOMANCY: Temporal Dilation (Slow)
+  '59,255', // CHRONOMANCY: Temporal Stasis
 ]);
 
 export const allowedTargetsOf = (type, subType) => {

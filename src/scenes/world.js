@@ -13106,6 +13106,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     playerEntity,
     playerSinks: playerSpellSinks,
     say: (l) => townTalk.say(l),
+    warpPlayerPos: (pos) => { if (pos && typeof player?.spawn === 'function') player.spawn(pos[0], pos[1], pos[2]); },
     now: () => playerTicker.ownMinutes,   // V2a: MorphSelf's once-a-day clock
     // QG1: the ready-spell doors - the machine's CastSpellDo /
     // CastEffectDo latches ride these two events (machine.js's own

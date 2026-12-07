@@ -2772,6 +2772,15 @@ export const FEATURES = Object.freeze([
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({ store: 'prefs', key: 'dffArmorSkills', initial: false, online: 'player' }),
   }),
+  Object.freeze({
+    id: 'dff-chronomancy',
+    group: 'combat',
+    get title() { return t('features.dffChronomancy.title', 'Chronomancy (Time Magic School)'); },
+    get note() { return t('features.dffChronomancy.note', 'Adds the Chronomancy magic school with 8 time spells, Spellmaker effects, Haste, Temporal Dilation, Stasis, Rewind Flesh, and Echo Step. Off by default; saves remain safe if toggled.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'dffChronomancy', initial: false, online: 'player' }),
+  }),
 ]);
 
 // ── RF4: the lanes, and what the stores derive ────────────────────

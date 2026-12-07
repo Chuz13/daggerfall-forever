@@ -275,6 +275,12 @@ export const MAGIC_ONLY_KEYS = new Set([
   '54,255',   // NECROMANCY: Mortal Disguise (Illusion)
   '55,255',   // NECROMANCY: Suture Cadaver (Mysticism)
   '56,255',   // NECROMANCY: Mass Animate Dead (Mysticism)
+  '57,255',   // CHRONOMANCY: Haste of Akatosh
+  '58,255',   // CHRONOMANCY: Temporal Dilation (Slow)
+  '59,255',   // CHRONOMANCY: Temporal Stasis
+  '60,255',   // CHRONOMANCY: Rewind Flesh
+  '61,255',   // CHRONOMANCY: Echo Step
+  '62,255',   // CHRONOMANCY: Shift the Hour
 ]);
 
 /** THE BUFF LANDING ALERTS - every line DFU speaks on the frame a
@@ -451,7 +457,19 @@ export const isSilencedEffect = (entity) => hasActiveEffect(entity, 'silenced');
  *  FreeAction frees the entity NOW, and if FreeAction expires while
  *  the paralysis still has rounds, the paralysis RESUMES. */
 export const entityIsParalyzed = (entity) =>
-  hasActiveEffect(entity, 'paralyze') && !isImmuneToParalysis(entity);
+  (hasActiveEffect(entity, 'paralyze') || hasActiveEffect(entity, 'chronoStasis')) && !isImmuneToParalysis(entity);
+
+/** AI time-dilation multiplier for enemies affected by Chronomancy Slow (0.45x speed). */
+export const chronoTimeScale = (entity) => (hasActiveEffect(entity, 'chronoSlow') ? 0.45 : 1);
+
+/** Live magnitude (0..100) of active Chronomancy Haste on an entity, or 0 if inactive. */
+export function chronoHastePower(entity) {
+  let best = 0;
+  for (const a of entity?.activeEffects ?? []) {
+    if (a.kind === 'chronoHaste' && !a.ended && Number(a.magnitude) > best) best = Number(a.magnitude);
+  }
+  return best;
+}
 
 export const isHealHealth = (e) => e.type === 10 && e.subType === 8;
 export const isDamageHealth = (e) => e.type === 4 && e.subType === 0;
@@ -1678,6 +1696,75 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
         }
       }
       pushInstantMarker(target, 'massAnimateDead', e);
+      continue;
+    }
+    if (e.type === 57 && classicSub(e) === 255) {
+      const rounds = Math.max(1, rollDuration(e, casterLevel));
+      let mag = magnitude(e);
+      const k = mag > 0 ? potencyOf(e, true) : 1;
+      if (k !== 1) mag = Math.max(1, Math.round(mag * k));
+      const inc = findInc((a) => a.kind === 'chronoHaste');
+      if (inc) {
+        renewRounds(inc, rounds - 1);
+        if (mag > (inc.magnitude ?? 0)) inc.magnitude = mag;
+      } else {
+        pushActive(target, { kind: 'chronoHaste', roundsRemaining: rounds, magnitude: mag }, sinks, rolls);
+      }
+      out.continuous++;
+      continue;
+    }
+    if (e.type === 58 && classicSub(e) === 255) {
+      handleAttackFromSource(caster?.entity ?? null);
+      const rounds = Math.max(1, rollDuration(e, casterLevel));
+      const chanceOk = ctx.bypassChance === true || dice100(chanceOf(e, false), rolls());
+      if (!chanceOk) out.chanceFailed = (out.chanceFailed ?? 0) + 1;
+      if (rounds > 0) {
+        const inc = findInc((a) => a.kind === 'chronoSlow');
+        if (inc) {
+          renewRounds(inc, rounds - 1);
+        } else if (chanceOk) {
+          if (!assignSave || savingThrow(spell.element, EFFECT_FLAGS.Magic | flag, target, 0, rolls) !== 0) {
+            pushActive(target, { kind: 'chronoSlow', roundsRemaining: rounds }, sinks, rolls);
+            out.continuous++;
+          } else {
+            out.saved = (out.saved ?? 0) + 1;
+          }
+        }
+      }
+      continue;
+    }
+    if (e.type === 59 && classicSub(e) === 255) {
+      if (isEntityImmuneToParalysis(target)) continue;
+      handleAttackFromSource(caster?.entity ?? null);
+      const rounds = Math.max(1, rollDuration(e, casterLevel));
+      const chanceOk = ctx.bypassChance === true || dice100(chanceOf(e, false), rolls());
+      if (!chanceOk) out.chanceFailed = (out.chanceFailed ?? 0) + 1;
+      if (rounds > 0) {
+        const inc = findInc((a) => a.kind === 'chronoStasis');
+        if (inc) {
+          renewRounds(inc, rounds - 1);
+        } else if (chanceOk) {
+          if (!assignSave || savingThrow(spell.element, EFFECT_FLAGS.Paralysis | flag, target, 0, rolls) !== 0) {
+            pushActive(target, { kind: 'chronoStasis', roundsRemaining: rounds }, sinks, rolls);
+            out.paralyzed = (out.paralyzed ?? 0) + 1;
+            out.continuous++;
+          } else {
+            out.saved = (out.saved ?? 0) + 1;
+          }
+        }
+      }
+      continue;
+    }
+    if (e.type === 60 && classicSub(e) === 255) {
+      if (spell.rangeType === 0) out.chronoRewind = true;
+      continue;
+    }
+    if (e.type === 61 && classicSub(e) === 255) {
+      if (spell.rangeType === 0) out.chronoEcho = true;
+      continue;
+    }
+    if (e.type === 62 && classicSub(e) === 255) {
+      if (spell.rangeType === 0) out.chronoShift = true;
       continue;
     }
     // X1: SPELL ABSORPTION (20) and SPELL RESISTANCE (22) - both are

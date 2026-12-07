@@ -60,7 +60,11 @@ import { applySpell, spellReflectedText, hasActiveEffect, isSoulTrapEffect, spel
 import { castCorpseExplosion } from '../systems/necromancy/necromanticSpells.js';
 import { corpsesNear } from '../systems/necromancy/corpseRegistry.js';
 import { spellToFoeOwner } from '../systems/enchantments.js';   // RPT1026-FIGHTS (TRAP-TO-OWNER): the session's door to a foe another player runs
-import { localizedText } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
+import { localizedText, t } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
+import { createChronoRewindBuffer, createChronoAnchor } from '../systems/skills/builtinChronomancy.js';
+import { computeEntityMods } from '../systems/entityMods.js';
+import { isOnlinePage } from '../systems/online/onlineLane.js';
+import { advanceOwnMinutes } from '../systems/worldTick.js';
 import { potionBundle } from '../systems/potions.js';   // U44: DrinkPotion's bundle
 import { pvpPotionBundle } from '../combat/pvpPotions.js';   // PVP-POTIONS
 import { potentEffect } from '../net/alchemyLaw.js';   // PROF12: a Potent potion's magnitudes
@@ -210,6 +214,7 @@ export function createPlayerMagic({
   playerEntity, playerSinks, say, surfacePlayer,
   foes, foeSinks, absorbCtx,
   onTeleport = null,   // TP-slice: the Teleport effect's prompt seam (the host owns the box)
+  warpPlayerPos = null, // Chronomancy Echo Step: local-scene warp seam
   onIdentify = null,   // X7: the Identify effect's window seam ({chance, refund}) - same shape as onTeleport
   onDispel = null,     // X9: the creature-dispel sweep seam ({group, chance}) - the host owns the scan and the pool
   onDispelMagic = null,// X10: the bundle-picker seam ({chance}) - the host owns the window
@@ -982,6 +987,49 @@ export function createPlayerMagic({
     // :63-68); the marker only rises on CasterOnly arrivals and this
     // is the PLAYER seam - :88-90's player gate, structurally.
     if (r.teleport) onTeleport?.();
+    if (r.chronoRewind) {
+      const res = chronoRewind.rewind(playerEntity, { nowS: chronoClockS });
+      if (_doorFeet) landFx('magic', _doorFeet, { radius: 1.0, minR: 0.4, heard: 24 });
+      surfacePlayer();
+      if (res.restoredHp > 0 || res.restoredFatigue > 0 || res.cured > 0) {
+        say(t('chrono.rewind.done', 'Time rewinds your wounds (+{hp} HP).', { hp: res.restoredHp }));
+      } else {
+        say(t('chrono.rewind.steady', 'Time holds steady; no wounds to rewind.'));
+      }
+    }
+    if (r.chronoEcho) {
+      const active = chronoAnchor.active(chronoClockS);
+      if (active && typeof warpPlayerPos === 'function') {
+        const ret = chronoAnchor.triggerReturn(playerEntity, chronoClockS);
+        if (ret) {
+          warpPlayerPos(ret.pos);
+          if (ret.healAmount > 0) playerSinks?.heal?.(ret.healAmount);
+          landFx('magic', ret.pos, { radius: 1.2, minR: 0.4, heard: 28 });
+          surfacePlayer();
+          say(t('chrono.echo.returned', 'Time snaps you back to your anchor.'));
+        }
+      } else if (_doorFeet && typeof warpPlayerPos === 'function') {
+        chronoAnchor.place(_doorFeet, playerEntity?.health ?? 0, chronoClockS, 25);
+        chronoAnchorFxAt = chronoClockS;
+        landFx('magic', _doorFeet, { radius: 1.0, minR: 0.35, heard: 24 });
+        say(t('chrono.echo.placed', 'Temporal anchor set for 25 seconds.'));
+      } else {
+        say(t('chrono.echo.unavailable', 'Echo Step cannot anchor here.'));
+      }
+    }
+    if (r.chronoShift) {
+      if (isOnlinePage()) {
+        say(t('chrono.shift.onlineBlocked', 'Shift the Hour can only bend time offline.'));
+      } else {
+        advanceOwnMinutes(360);
+        if (_doorFeet) landFx('magic', _doorFeet, { radius: 1.2, minR: 0.4, heard: 24 });
+        surfacePlayer();
+        say(t('chrono.shift.done', 'Time surges forward by six hours.'));
+      }
+    }
+    if ((spell?.effects ?? []).some((e) => e && (e.type === 57 || e.type === 58))) {
+      computeEntityMods(playerEntity);
+    }
     // X7: the Identify effect opens a window rather than landing. The
     // REFUND happens here, at the one place that charged the cast:
     // Identify.cs:50-56 gives back its own spell point cost (floored
@@ -1063,6 +1111,10 @@ export function createPlayerMagic({
    *  reaches them, and saved against. */
   /** Chain spell delivery queue (rangeType 5): delayed hops between targets with LOS + decay. */
   const chainQueue = [];
+  const chronoRewind = createChronoRewindBuffer();
+  const chronoAnchor = createChronoAnchor();
+  let chronoClockS = 0;
+  let chronoAnchorFxAt = -Infinity;
   const chainPosOf = (t) => bodyMid(t) ?? (t?.pos ? [t.pos[0], t.pos[1] + 0.9, t.pos[2]] : null);
   const chainLosClear = (a, b, d) => {
     if (!collider?.raycast || !(d > 1e-4)) return true;
@@ -1726,6 +1778,15 @@ export function createPlayerMagic({
     // (systems/playerDoor.js: what a set's power reaches past the one blow through)
     _doorFeet = playerFeet ?? null;
     setPlayerDoor(_door);
+    chronoClockS += dt;
+    chronoRewind.sample(playerEntity, chronoClockS);
+    {
+      const anch = chronoAnchor.active(chronoClockS);
+      if (anch && chronoClockS - chronoAnchorFxAt >= 0.45) {
+        chronoAnchorFxAt = chronoClockS;
+        try { fx.add('magic', anch.pos, { ground: anch.pos[1], scale: 0.75, power: 0.5, radius: 0.7 }); } catch { /* fx optional */ }
+      }
+    }
     stepSparks(dt);   // IMPACTFEEL (after the door: SET2 publishes it first thing each frame): the chunks' flight
     fx.step(dt);      // IMPACTFX: the light's
     stepKills(dt);    // STOREFRONT: the kill effects and their ghosts
@@ -2164,6 +2225,8 @@ export function createPlayerMagic({
       // built yet) then stands down, never building one on this dead engine's context
       killBroken = fxBroken = true;
       chainQueue.length = 0;
+      chronoAnchor.clear();
+      chronoRewind.clear();
       for (const m of missiles) retireMissile(m);
       missiles.length = 0;
       candle.clear();
@@ -2185,6 +2248,8 @@ export function createPlayerMagic({
      *  fast travel, so this frees the flights alone. */
     clearMissiles() {
       chainQueue.length = 0;
+      chronoAnchor.clear();
+      chronoRewind.clear();
       for (const m of missiles) retireMissile(m);
       missiles.length = 0;
       clearSparks(); fx.clear();   // IMPACTFX: a load or a teleport leaves no burst behind in the old place

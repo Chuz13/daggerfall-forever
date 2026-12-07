@@ -465,6 +465,85 @@ export const isNecroEffect = (type, subType) => {
   return NECRO_EFFECT_KEYS.has(k) || NECRO_EFFECT_KEYS.has(`${type},255`);
 };
 
+/** Dynamic custom spell effect registry (CSF / built-in schools like Chronomancy).
+ *  Kept separate from static SPELL_MAKER_EFFECTS so vanilla catalog counts stay invariant. */
+const _customEffects = new Map();
+
+export function registerCustomSpellEffect({
+  type,
+  subType = 255,
+  group,
+  subgroup = '',
+  supports = [],
+  craftable = true,
+  isActive = null,
+  descriptionLines = null,
+  getGroup = null,
+  getSubgroup = null,
+}) {
+  const key = `${type},${subType}`;
+  const supportSet = new Set(supports);
+  const rec = {
+    key,
+    type,
+    subType,
+    get group() {
+      if (typeof getGroup === 'function') {
+        try {
+          const v = getGroup();
+          if (typeof v === 'string' && v.trim()) return v;
+        } catch {
+          /* fallback */
+        }
+      }
+      return group;
+    },
+    get subgroup() {
+      if (typeof getSubgroup === 'function') {
+        try {
+          const v = getSubgroup();
+          if (typeof v === 'string') return v;
+        } catch {
+          /* fallback */
+        }
+      }
+      return subgroup;
+    },
+    get name() {
+      return this.subgroup ? `${this.group} ${this.subgroup}` : this.group;
+    },
+    supports: Object.freeze({
+      duration: supportSet.has('duration') || supportSet.has('D'),
+      chance: supportSet.has('chance') || supportSet.has('C'),
+      magnitude: supportSet.has('magnitude') || supportSet.has('M'),
+    }),
+    craftable: Boolean(craftable),
+    isActive: typeof isActive === 'function' ? isActive : null,
+    descriptionLines: descriptionLines ?? null,
+  };
+  _customEffects.set(key, rec);
+  return rec;
+}
+
+export function unregisterCustomSpellEffect(key) {
+  return _customEffects.delete(key);
+}
+
+export function getCustomSpellEffects({ activeOnly = true } = {}) {
+  const out = [];
+  for (const rec of _customEffects.values()) {
+    if (activeOnly && rec.isActive) {
+      try {
+        if (!rec.isActive()) continue;
+      } catch {
+        continue;
+      }
+    }
+    out.push(rec);
+  }
+  return out;
+}
+
 /** The group picker's list: de-duplicated group names, alpha-sorted
  *  (EntityEffectBroker.GetGroupNames(sortAlpha: true)). GetGroupNames
  *  filters on the crafting station, so a registry-only row (MorphSelf)
@@ -474,7 +553,9 @@ export const isNecroEffect = (type, subType) => {
 export const spellMakerGroups = (entity = null) => {
   const ent = entity ?? playerEntity;
   const necroAllowed = !!(ent?.NecroGrimoireRead || ent?.necroGrimoireRead);
-  return [...new Set(SPELL_MAKER_EFFECTS.filter((e) => e.craftable && (necroAllowed || !isNecroEffectKey(e.key))).map((e) => e.group))].sort();
+  const base = SPELL_MAKER_EFFECTS.filter((e) => e.craftable && (necroAllowed || !isNecroEffectKey(e.key)));
+  const extra = getCustomSpellEffects({ activeOnly: true }).filter((e) => e.craftable);
+  return [...new Set([...base, ...extra].map((e) => e.group))].sort();
 };
 
 /** The subgroup picker's list for one group, sorted by SubGroupName
@@ -484,16 +565,16 @@ export const spellMakerGroups = (entity = null) => {
 export const spellMakerSubgroups = (group, entity = null) => {
   const ent = entity ?? playerEntity;
   const necroAllowed = !!(ent?.NecroGrimoireRead || ent?.necroGrimoireRead);
-  return SPELL_MAKER_EFFECTS.filter((e) => e.group === group && e.craftable && (necroAllowed || !isNecroEffectKey(e.key))).sort((a, b) =>
-    a.subgroup.localeCompare(b.subgroup),
-  );
+  const base = SPELL_MAKER_EFFECTS.filter((e) => e.group === group && e.craftable && (necroAllowed || !isNecroEffectKey(e.key)));
+  const extra = getCustomSpellEffects({ activeOnly: true }).filter((e) => e.group === group && e.craftable);
+  return [...base, ...extra].sort((a, b) => a.subgroup.localeCompare(b.subgroup));
 };
 
 /** EntityEffectBroker.GetEffectTemplate (:641) - the whole REGISTRY,
  *  including the rows no crafting station offers. The spellbook names
  *  effects through this; the maker's pickers go through the two
  *  functions above. */
-export const effectByKey = (key) => SPELL_MAKER_EFFECTS.find((e) => e.key === key) ?? null;
+export const effectByKey = (key) => SPELL_MAKER_EFFECTS.find((e) => e.key === key) ?? _customEffects.get(key) ?? null;
 
 /** QG1: DFU's effect-template REGISTRY key for a classic pair. Every
  *  DFU effect class carries a per-class EffectKey literal, and the
@@ -782,7 +863,20 @@ export const PORT_EFFECT_DESCRIPTIONS = new Map([
     ]),
   ],
 ]);
-export const portEffectDescription = (key) => PORT_EFFECT_DESCRIPTIONS.get(key) ?? null;
+export const portEffectDescription = (key) => {
+  const built = PORT_EFFECT_DESCRIPTIONS.get(key);
+  if (built) return built;
+  const custom = _customEffects.get(key)?.descriptionLines;
+  if (typeof custom === 'function') {
+    try {
+      const lines = custom();
+      return Array.isArray(lines) ? lines : null;
+    } catch {
+      return null;
+    }
+  }
+  return Array.isArray(custom) ? custom : null;
+};
 
 /** ROAD-E E8 - SpellMakerDescription, the record the SETTINGS EDITOR
  *  puts on its parchment (DaggerfallEffectSettingsEditorWindow.cs
