@@ -2929,7 +2929,13 @@ export async function bootExterior(canvas, renderer, params, status) {
   };
   const magic = createPlayerMagic({
     onTeleport: () => teleportPrompt(),   // TP2: the 4000 box, the arms this host can take
-    warpPlayerPos: (pos) => { if (pos && typeof player?.spawn === 'function') player.spawn(pos[0], pos[1], pos[2]); },
+    warpPlayerPos: (pos) => {
+      if (!pos || typeof player?.spawn !== 'function') return;
+      const prevArena = player.arena;
+      player.spawn(pos[0], pos[1], pos[2]);
+      player.arena = prevArena;
+      if (cam && player.eye) cam.pos = [...player.eye];
+    },
     // X11b: the Create Item picker, through the same worldModes opener
     // the streaming host uses - which mounts into whichever slot the
     // current mode actually draws.

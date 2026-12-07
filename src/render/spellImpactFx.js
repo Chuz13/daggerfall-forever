@@ -99,6 +99,15 @@ export const FX_LOOK = Object.freeze({
 
 const TAU = Math.PI * 2;
 
+const CHRONO_BEACON_LOOK = Object.freeze({
+  hot: [0.95, 0.98, 0.85],
+  main: [0.35, 0.92, 0.88],
+  end: [0.12, 0.45, 0.65],
+  light: [0.55, 1.25, 1.15],
+  range: 3.5,
+  lightS: 0.55,
+});
+
 /** TECH-FX (bible/05-Combat/Weapon-Techniques.md THE FEEL): a weapon technique's two looks - its ENERGY, in the
  *  technique's own blue (combat/techniques.js TECH_COLOR, the marks' and the HUD chip's), and the STONE-DUST its blows
  *  throw off the ground, warm and short-lived (the pass is additive, so it reads as glowing grit, never grey). Not
@@ -360,6 +369,64 @@ export class SpellImpactFx {
         { delay, life: this.r(0.22, 0.42), w: 0.032, g: 5.5, I: 1.3 },
       );
     }
+  }
+
+  /**
+   * Pulsing 3D temporal beacon at the Echo Step anchor position.
+   * Accepts both Array and TypedArray coordinates.
+   * @param {ArrayLike<number>} pos
+   * @param {{ remainingShare?: number }} [opts]
+   */
+  addChronoBeacon(pos, { remainingShare = 1 } = {}) {
+    if (!pos || typeof pos.length !== 'number' || pos.length < 3) return false;
+    const x = Number(pos[0]),
+      y = Number(pos[1]),
+      z = Number(pos[2]);
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) return false;
+    const look = CHRONO_BEACON_LOOK;
+    const share = Math.max(0, Math.min(1, Number.isFinite(remainingShare) ? remainingShare : 1));
+    const urgent = share <= 0.2;
+    this._decal(look, [x, y + 0.04, z], {
+      shape: FX_SHAPE.pool,
+      r0: 0.72,
+      r1: 0.78,
+      life: 0.62,
+      fadeIn: 0.12,
+      I: urgent ? 0.75 : 0.55,
+    });
+    this._decal(look, [x, y + 0.05, z], {
+      shape: FX_SHAPE.ring,
+      r0: 0.35,
+      r1: 0.95,
+      band: 0.12,
+      life: 0.58,
+      fadeIn: 0.08,
+      I: urgent ? 1.05 : 0.85,
+      hot: urgent,
+    });
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * TAU + this.r(-0.2, 0.2);
+      const rad = this.r(0.18, 0.56);
+      const tang = this.r(0.12, 0.35);
+      this._part(
+        look,
+        [x + Math.cos(a) * rad, y + this.r(0.05, 0.35), z + Math.sin(a) * rad],
+        [-Math.sin(a) * tang, this.r(0.7, 1.7), Math.cos(a) * tang],
+        {
+          delay: this.r(0, 0.28),
+          life: this.r(0.65, 1.05),
+          w: this.r(0.018, 0.032),
+          g: -0.9,
+          drag: 0.4,
+          shape: i % 3 === 0 ? FX_SHAPE.star : FX_SHAPE.spark,
+          I: urgent ? 1.25 : 1.0,
+          fadeIn: 0.08,
+          sway: 0.25,
+        },
+      );
+    }
+    this._light(look, [x, y + 0.6, z], 0.45, { life: 0.55, fadeIn: 0.1 });
+    return true;
   }
 
   /**

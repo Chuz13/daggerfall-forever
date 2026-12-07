@@ -44,6 +44,7 @@ import { computeEntityMods } from '../../src/systems/entityMods.js';
 import { castRate } from '../../src/systems/castSpeed.js';
 import { runSpeedMult } from '../../src/player/motor.js';
 import { createPlayerMagic } from '../../src/scenes/hostMagic.js';
+import { SpellImpactFx } from '../../src/render/spellImpactFx.js';
 import { worldMinutes, setWorldMinutes } from '../../src/systems/worldTick.js';
 import { snapshotPlayer, restorePlayer } from '../../src/systems/save/save.js';
 import { getConsoleCommand } from '../../src/systems/consoleCommands.js';
@@ -208,6 +209,7 @@ test('Chronomancy Rewind Flesh, Echo Step, and Shift the Hour in hostMagic + sav
     foes: () => [],
     foeSinks: () => ({}),
     absorbCtx: () => ({ inside: false, day: true }),
+    surfacePlayer: () => {},
     castBusy: () => false,
     warpPlayerPos: (p) => warps.push([...p]),
   });
@@ -359,4 +361,68 @@ test('Chronomancy regressions: Rewind anti-double-cast, chronoStasis cure, Ancho
   assert.equal(canEndBundle({ bundleId: 1, bundleType: 'Spell', entries: [{ kind: 'chronoHaste' }] }), true);
   assert.equal(canEndBundle({ bundleId: 2, bundleType: 'Spell', entries: [{ kind: 'chronoSlow' }] }), false);
   assert.equal(canEndBundle({ bundleId: 3, bundleType: 'Spell', entries: [{ kind: 'chronoStasis' }] }), false);
+});
+
+test('Echo Step works with Float32Array player.pos in hostMagic and spawns 3D beacon VFX', () => {
+  setPref('dffChronomancy', true);
+  const hero = {
+    level: 10,
+    health: 100,
+    maxHealth: 100,
+    magicka: 200,
+    maxMagicka: 200,
+    fatigue: 6400,
+    stats: { willpower: 70, intelligence: 60, strength: 50, endurance: 50, speed: 50, agility: 50, personality: 50, luck: 50 },
+    skills: { 22: 50 },
+    customSkills: { [CHRONOMANCY_SKILL]: { value: 60 } },
+    activeEffects: [],
+    spells: [],
+  };
+  const said = [];
+  const warps = [];
+  const heals = [];
+  const magic = createPlayerMagic({
+    playerEntity: hero,
+    playerSinks: { heal: (n) => heals.push(n) },
+    say: (msg) => said.push(msg),
+    warpPlayerPos: (pos) => warps.push([...pos]),
+    renderer: {},
+    audio: { playOneShotId() {} },
+    absorbCtx: () => ({ inside: false, day: true }),
+    surfacePlayer: () => {},
+    flatAnims: { add() {}, remove() {}, tick() {} },
+    getTexture: async () => null,
+    foes: () => [],
+  });
+
+  const echoSpell = builtinChronomancySpells().find((s) => s.index === -2206);
+  assert.ok(echoSpell);
+
+  // Real motor.pos is a Float32Array(3)
+  magic.update(0.1, new Float32Array([10, 2, -5]));
+  assert.equal(magic.readySpell(echoSpell), true);
+  assert.equal(said.some((s) => /anchor set/i.test(s)), true);
+  assert.equal(warps.length, 0);
+
+  // Moving away and stepping updates anchor beacon pulses
+  magic.update(0.6, new Float32Array([25, 2, -5]));
+  hero.health = 60;
+
+  // Second cast returns to anchor and heals 50% of lost HP (40 * 0.5 = 20)
+  assert.equal(magic.readySpell(echoSpell), true);
+  assert.deepEqual(warps, [[10, 2, -5]]);
+  assert.deepEqual(heals, [20]);
+  assert.equal(said.some((s) => /snaps you back/i.test(s)), true);
+});
+
+test('SpellImpactFx.addChronoBeacon accepts Array and Float32Array with soft local light', () => {
+  const fx = new SpellImpactFx(() => 0.5);
+  assert.equal(fx.addChronoBeacon(new Float32Array([4, 1, -3]), { remainingShare: 0.8 }), true);
+  assert.equal(fx.live, true);
+  assert.ok(fx.decals.length >= 2);
+  assert.ok(fx.parts.length >= 10);
+  assert.equal(fx.lights.length, 1);
+  assert.ok(fx.lights[0].range <= 4.5, 'beacon light stays softer than combat bursts');
+  assert.equal(fx.addChronoBeacon([1, 2, 3], { remainingShare: 0.1 }), true);
+  assert.equal(fx.addChronoBeacon([NaN, 0, 0]), false);
 });

@@ -140,9 +140,13 @@ export function createChronoAnchor() {
       return anchor;
     },
     place(pos, health, nowS, durationS = 25) {
-      if (!Array.isArray(pos) || pos.length < 3) return null;
+      if (!pos || typeof pos.length !== 'number' || pos.length < 3) return null;
+      const x = Number(pos[0]),
+        y = Number(pos[1]),
+        z = Number(pos[2]);
+      if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) return null;
       anchor = {
-        pos: [pos[0], pos[1], pos[2]],
+        pos: [x, y, z],
         health: Number(health ?? 0),
         placedAt: Number(nowS ?? 0),
         expiresAt: Number(nowS ?? 0) + durationS,
@@ -159,7 +163,7 @@ export function createChronoAnchor() {
       return { pos: a.pos, healAmount };
     },
     shift(offset) {
-      if (!anchor || !Array.isArray(offset) || offset.length < 3) return;
+      if (!anchor || !offset || typeof offset.length !== 'number' || offset.length < 3) return;
       anchor.pos[0] += Number(offset[0]) || 0;
       anchor.pos[1] += Number(offset[1]) || 0;
       anchor.pos[2] += Number(offset[2]) || 0;

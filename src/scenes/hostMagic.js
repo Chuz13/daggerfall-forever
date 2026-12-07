@@ -989,7 +989,8 @@ export function createPlayerMagic({
     if (r.teleport) onTeleport?.();
     if (r.chronoRewind) {
       const res = chronoRewind.rewind(playerEntity, { nowS: chronoClockS });
-      if (_doorFeet) landFx('magic', _doorFeet, { radius: 1.0, minR: 0.4, heard: 24 });
+      const feet3 = chronoVec3(_doorFeet);
+      if (feet3) landFx('magic', feet3, { radius: 1.0, minR: 0.4, heard: 24 });
       surfacePlayer();
       if (res.restoredHp > 0) {
         say(t('chrono.rewind.done', 'Time rewinds your wounds (+{hp} HP).', { hp: res.restoredHp }));
@@ -1011,10 +1012,15 @@ export function createPlayerMagic({
           say(t('chrono.echo.returned', 'Time snaps you back to your anchor.'));
         }
       } else if (_doorFeet && typeof warpPlayerPos === 'function') {
-        chronoAnchor.place(_doorFeet, playerEntity?.health ?? 0, chronoClockS, 25);
-        chronoAnchorFxAt = chronoClockS;
-        landFx('magic', _doorFeet, { radius: 1.0, minR: 0.35, heard: 24 });
-        say(t('chrono.echo.placed', 'Temporal anchor set for 25 seconds.'));
+        const placed = chronoAnchor.place(_doorFeet, playerEntity?.health ?? 0, chronoClockS, 25);
+        if (placed) {
+          chronoAnchorFxAt = chronoClockS;
+          try { fx.addChronoBeacon(placed.pos, { remainingShare: 1 }); } catch { /* fx optional */ }
+          landFx('magic', placed.pos, { radius: 1.0, minR: 0.35, heard: 24 });
+          say(t('chrono.echo.placed', 'Temporal anchor set for 25 seconds.'));
+        } else {
+          say(t('chrono.echo.unavailable', 'Echo Step cannot anchor here.'));
+        }
       } else {
         say(t('chrono.echo.unavailable', 'Echo Step cannot anchor here.'));
       }
@@ -1033,7 +1039,8 @@ export function createPlayerMagic({
         say(t('chrono.shift.onlineBlocked', 'Shift the Hour can only bend time offline.'));
       } else {
         advanceOwnMinutes(360);
-        if (_doorFeet) landFx('magic', _doorFeet, { radius: 1.2, minR: 0.4, heard: 24 });
+        const feet3 = chronoVec3(_doorFeet);
+        if (feet3) landFx('magic', feet3, { radius: 1.2, minR: 0.4, heard: 24 });
         surfacePlayer();
         say(t('chrono.shift.done', 'Time surges forward by six hours.'));
       }
@@ -1126,6 +1133,7 @@ export function createPlayerMagic({
   const chronoAnchor = createChronoAnchor();
   let chronoClockS = 0;
   let chronoAnchorFxAt = -Infinity;
+  const chronoVec3 = (p) => (p && typeof p.length === 'number' && p.length >= 3 ? [Number(p[0]), Number(p[1]), Number(p[2])] : null);
   const chainPosOf = (t) => bodyMid(t) ?? (t?.pos ? [t.pos[0], t.pos[1] + 0.9, t.pos[2]] : null);
   const chainLosClear = (a, b, d) => {
     if (!collider?.raycast || !(d > 1e-4)) return true;
@@ -1793,9 +1801,14 @@ export function createPlayerMagic({
     chronoRewind.sample(playerEntity, chronoClockS);
     {
       const anch = chronoAnchor.active(chronoClockS);
-      if (anch && chronoClockS - chronoAnchorFxAt >= 0.45) {
-        chronoAnchorFxAt = chronoClockS;
-        try { fx.add('magic', anch.pos, { ground: anch.pos[1], scale: 0.75, power: 0.5, radius: 0.7 }); } catch { /* fx optional */ }
+      if (anch) {
+        const span = Math.max(1, (anch.expiresAt ?? 0) - (anch.placedAt ?? 0));
+        const remShare = Math.max(0, Math.min(1, ((anch.expiresAt ?? 0) - chronoClockS) / span));
+        const pulseEvery = remShare <= 0.2 ? 0.3 : 0.5;
+        if (chronoClockS - chronoAnchorFxAt >= pulseEvery) {
+          chronoAnchorFxAt = chronoClockS;
+          try { fx.addChronoBeacon(anch.pos, { remainingShare: remShare }); } catch { /* fx optional */ }
+        }
       }
     }
     stepSparks(dt);   // IMPACTFEEL (after the door: SET2 publishes it first thing each frame): the chunks' flight
