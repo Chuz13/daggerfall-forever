@@ -991,8 +991,10 @@ export function createPlayerMagic({
       const res = chronoRewind.rewind(playerEntity, { nowS: chronoClockS });
       if (_doorFeet) landFx('magic', _doorFeet, { radius: 1.0, minR: 0.4, heard: 24 });
       surfacePlayer();
-      if (res.restoredHp > 0 || res.restoredFatigue > 0 || res.cured > 0) {
+      if (res.restoredHp > 0) {
         say(t('chrono.rewind.done', 'Time rewinds your wounds (+{hp} HP).', { hp: res.restoredHp }));
+      } else if (res.restoredFatigue > 0 || res.cured > 0) {
+        say(t('chrono.rewind.restored', 'Time restores your body and clears fresh afflictions.'));
       } else {
         say(t('chrono.rewind.steady', 'Time holds steady; no wounds to rewind.'));
       }
@@ -1019,6 +1021,15 @@ export function createPlayerMagic({
     }
     if (r.chronoShift) {
       if (isOnlinePage()) {
+        const activeFx = (spell?.effects ?? []).filter((e) => e && Number.isInteger(e.type) && e.type >= 0);
+        const shiftOnly = activeFx.length > 0 && activeFx.every((e) => e.type === 62 && (e.subType & 0xff) === 255);
+        if (shiftOnly && caster?.entity === playerEntity) {
+          const spent = caster.cast?.cost ?? 0;
+          if (spent > 0) {
+            playerEntity.magicka = Math.min(playerEntity.maxMagicka ?? Infinity, (playerEntity.magicka ?? 0) + spent);
+            surfacePlayer();
+          }
+        }
         say(t('chrono.shift.onlineBlocked', 'Shift the Hour can only bend time offline.'));
       } else {
         advanceOwnMinutes(360);
@@ -2179,6 +2190,7 @@ export function createPlayerMagic({
      *  Both `pos` and `firePos` shift - the batch origin is their
      *  DIFFERENCE, recomputed next update, so no GL churn is needed. */
     offsetAll(offset) {
+      chronoAnchor.shift(offset);
       candle.offsetAll(offset);
       for (const m of peerCandleMounts.values()) m.offsetAll(offset);   // PEERLIGHT2
       impacts.offsetAll(offset);   // F033: a flash mid-animation follows the recenter too
@@ -2246,6 +2258,9 @@ export function createPlayerMagic({
      *  load or a teleport. destroy() above is terminal and takes the
      *  candle and the impact batches with it; the engine outlives a
      *  fast travel, so this frees the flights alone. */
+    clearChronoAnchor() {
+      chronoAnchor.clear();
+    },
     clearMissiles() {
       chainQueue.length = 0;
       chronoAnchor.clear();

@@ -269,7 +269,8 @@ export async function bootDungeon(canvas, renderer, params, status) {
     player.freezeMotor = TELEPORT_FREEZE_S;
     player.spawn(pos[0], pos[1], pos[2]);
     cam.pos = [...player.eye];
-    console.log(`[action] teleport -> [${pos.map((v) => v.toFixed(2)).join(', ')}] (marker yaw ${yawDeg.toFixed(1)}, not applied - PlayerMouseLook owns the heading)`);
+    const yawText = Number.isFinite(yawDeg) ? yawDeg.toFixed(1) : 'none';
+    console.log(`[action] teleport -> [${pos.map((v) => v.toFixed(2)).join(', ')}] (marker yaw ${yawText}, not applied - PlayerMouseLook owns the heading)`);
   };
   // MWCROUCH: the frame's key EDGES (ui/input.js). The four press
   // latches this host used to keep - crouch, E, Z and H - were

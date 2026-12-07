@@ -36,7 +36,10 @@ import {
   chronoTimeScale,
   chronoHastePower,
   entityIsParalyzed,
+  cureParalyzation,
 } from '../../src/systems/effects.js';
+import { SpellMakerWindow } from '../../src/ui/spell/spellMakerWindow.js';
+import { ENDABLE_KINDS, canEndBundle } from '../../src/systems/mysticism.js';
 import { computeEntityMods } from '../../src/systems/entityMods.js';
 import { castRate } from '../../src/systems/castSpeed.js';
 import { runSpeedMult } from '../../src/player/motor.js';
@@ -264,6 +267,7 @@ test('Chronomancy console command give_chrono_spells and 26-locale Port_Strings.
     'spell.dff.shiftTheHour',
     'spell.dff.chronoWard',
     'chrono.rewind.done',
+    'chrono.rewind.restored',
     'chrono.rewind.steady',
     'chrono.echo.placed',
     'chrono.echo.returned',
@@ -285,4 +289,74 @@ test('Chronomancy console command give_chrono_spells and 26-locale Port_Strings.
       assert.doesNotThrow(() => tm.parseMessage(val), `${code}: invalid ICU for ${k}`);
     }
   }
+});
+
+test('Chronomancy SpellMakerWindow: effectOf, EffectSettingsEditorWindow flags, and descriptionRows work', () => {
+  setPref('dffChronomancy', true);
+  const w = new SpellMakerWindow({ entity: playerEntity });
+
+  // 57,255 Temporal Haste supports duration + magnitude (not chance)
+  w._addAndEditSlot(effectByKey('57,255'));
+  assert.equal(w.effectOf(w.slots[0])?.key, '57,255');
+  assert.ok(w.editor);
+  assert.equal(w.editor.enabled('durationBase'), true);
+  assert.equal(w.editor.enabled('magnitudeBaseLow'), true);
+  assert.equal(w.editor.enabled('chanceBase'), false);
+  const hasteRows = w.editor.descriptionRows();
+  assert.ok(hasteRows.length >= 2 && hasteRows.every((r) => typeof r.text === 'string' && r.center === true));
+
+  // 58,255 Temporal Dilation & 59,255 Temporal Stasis support duration + chance (not magnitude)
+  w._addAndEditSlot(effectByKey('58,255'));
+  assert.equal(w.editor.enabled('durationBase'), true);
+  assert.equal(w.editor.enabled('chanceBase'), true);
+  assert.equal(w.editor.enabled('magnitudeBaseLow'), false);
+
+  w._addAndEditSlot(effectByKey('59,255'));
+  assert.equal(w.effectOf(w.slots[2])?.key, '59,255');
+  assert.equal(w.editor.enabled('durationBase'), true);
+  assert.equal(w.editor.enabled('chanceBase'), true);
+  assert.equal(w.editor.enabled('magnitudeBaseLow'), false);
+});
+
+test('Chronomancy regressions: Rewind anti-double-cast, chronoStasis cure, Anchor shift, and HUD endable Haste', () => {
+  // 1. Anchor shift for floating-origin recenter & safe no-op when empty
+  const anchor = createChronoAnchor();
+  assert.doesNotThrow(() => anchor.shift([819.2, 0, -819.2]));
+  anchor.place([10, 2, -5], 100, 1);
+  anchor.shift([819.2, 0, -819.2]);
+  assert.deepEqual(anchor.active(2).pos, [829.2, 2, -824.2]);
+
+  // 2. Rewind cures chronoStasis and prevents immediate double-rewind exploit
+  const hero = { health: 100, maxHealth: 100, fatigue: 6400, stats: { strength: 50, endurance: 50 }, activeEffects: [] };
+  const buf = createChronoRewindBuffer();
+  buf.sample(hero, 0);
+  hero.health = 60;
+  hero.activeEffects.push({ kind: 'chronoStasis', roundsRemaining: 3 });
+  const r1 = buf.rewind(hero, { nowS: 5 });
+  assert.equal(r1.restoredHp, 40);
+  assert.equal(r1.cured, 1);
+  assert.equal(hero.health, 100);
+  assert.equal(hero.activeEffects.some((a) => a.kind === 'chronoStasis'), false);
+
+  // Taking new damage immediately after rewind must NOT re-use the old pre-rewind sample
+  hero.health = 70;
+  const r2 = buf.rewind(hero, { nowS: 5.2 });
+  assert.equal(r2.restoredHp, 0);
+  assert.equal(hero.health, 70);
+
+  // 3. cureParalyzation removes chronoStasis as well as paralyze
+  const victim = {
+    activeEffects: [
+      { kind: 'paralyze', roundsRemaining: 2 },
+      { kind: 'chronoStasis', roundsRemaining: 2 },
+    ],
+  };
+  cureParalyzation(victim);
+  assert.equal(victim.activeEffects.length, 0);
+
+  // 4. ENDABLE_KINDS allows ending chronoHaste, but not chronoSlow or chronoStasis
+  assert.equal(ENDABLE_KINDS.has('chronoHaste'), true);
+  assert.equal(canEndBundle({ bundleId: 1, bundleType: 'Spell', entries: [{ kind: 'chronoHaste' }] }), true);
+  assert.equal(canEndBundle({ bundleId: 2, bundleType: 'Spell', entries: [{ kind: 'chronoSlow' }] }), false);
+  assert.equal(canEndBundle({ bundleId: 3, bundleType: 'Spell', entries: [{ kind: 'chronoStasis' }] }), false);
 });

@@ -89,7 +89,8 @@ import { audio } from '../../systems/audio.js';
 import { SOUND } from '../../systems/soundClips.js';
 import { notifyApotheosisEvent } from '../../systems/apotheosis/apotheosisLive.js';
 import {
-  SPELL_MAKER_EFFECTS,
+  effectByKey,
+  portEffectDescription,
   spellMakerGroups,
   spellMakerSubgroups,
   spellMakerDescriptionId,
@@ -397,8 +398,12 @@ export class EffectSettingsEditorWindow {
    *  record cannot be read. DFU throws on an empty set (:262-266);
    *  the port draws an empty parchment (never traps). */
   descriptionRows() {
-    const id = spellMakerDescriptionId(this.deps.effect?.key ?? '');
-    if (id == null) return [];
+    const key = this.deps.effect?.key ?? '';
+    const id = spellMakerDescriptionId(key);
+    if (id == null) {
+      const own = portEffectDescription(key);
+      return own ? own.map((text) => ({ text, center: true })) : [];
+    }
     return this.deps.rows?.(id) ?? [];
   }
 
@@ -592,7 +597,7 @@ export class SpellMakerWindow {
   }
 
   effectOf(slot) {
-    return slot ? (SPELL_MAKER_EFFECTS.find((e) => e.key === slot.key) ?? null) : null;
+    return slot ? effectByKey(slot.key) : null;
   }
 
   /** SetStatusLabels (:354-360). moneyLabel is PlayerEntity.GoldPieces

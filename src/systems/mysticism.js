@@ -335,6 +335,7 @@ export const ENDABLE_KINDS = Object.freeze(
     'healFatigue',
     'healSpellPoints',
     'healAttribute',
+    'chronoHaste',
     DISH_STAMINA_KIND, // AUDIT PROF-541 K6: the Tart's (cookItems.js feedEffect) - the other dishes are Fortify Attribute's
     ...Object.values(BUFF_KINDS).filter((k) => k !== 'silenced'),
   ]),

@@ -483,6 +483,9 @@ export function registerCustomSpellEffect({
 }) {
   const key = `${type},${subType}`;
   const supportSet = new Set(supports);
+  const hasDuration = supportSet.has('duration') || supportSet.has('D');
+  const hasChance = supportSet.has('chance') || supportSet.has('C');
+  const hasMagnitude = supportSet.has('magnitude') || supportSet.has('M');
   const rec = {
     key,
     type,
@@ -512,10 +515,14 @@ export function registerCustomSpellEffect({
     get name() {
       return this.subgroup ? `${this.group} ${this.subgroup}` : this.group;
     },
+    duration: hasDuration,
+    chance: hasChance,
+    magnitude: hasMagnitude,
+    ported: true,
     supports: Object.freeze({
-      duration: supportSet.has('duration') || supportSet.has('D'),
-      chance: supportSet.has('chance') || supportSet.has('C'),
-      magnitude: supportSet.has('magnitude') || supportSet.has('M'),
+      duration: hasDuration,
+      chance: hasChance,
+      magnitude: hasMagnitude,
     }),
     craftable: Boolean(craftable),
     isActive: typeof isActive === 'function' ? isActive : null,

@@ -105,6 +105,14 @@ export function createChronoRewindBuffer() {
         cureAllOfKind(entity, 'paralyze');
         cured++;
       }
+      if (hasActiveEffect(entity, 'chronoStasis')) {
+        cureAllOfKind(entity, 'chronoStasis');
+        cured++;
+      }
+      if (restoredHp > 0 || restoredFatigue > 0 || cured > 0) {
+        samples.length = 0;
+        lastSampleS = -Infinity;
+      }
       return { restoredHp, restoredFatigue, cured };
     },
     clear() {
@@ -149,6 +157,12 @@ export function createChronoAnchor() {
       const lost = Math.max(0, a.health - curHp);
       const healAmount = Math.round(lost * 0.5);
       return { pos: a.pos, healAmount };
+    },
+    shift(offset) {
+      if (!anchor || !Array.isArray(offset) || offset.length < 3) return;
+      anchor.pos[0] += Number(offset[0]) || 0;
+      anchor.pos[1] += Number(offset[1]) || 0;
+      anchor.pos[2] += Number(offset[2]) || 0;
     },
     clear() {
       anchor = null;

@@ -635,7 +635,7 @@ export const cureAllDiseases = (t) => cureAllOfKind(t, 'disease');
 export const plainDiseaseLive = (t) => (t?.activeEffects ?? []).some((a) => a.kind === 'disease' && !a.ended && !a.infection);
 export const cureDiseasesInfectionsLast = (t) => cureAllOfKind(t, 'disease', plainDiseaseLive(t));
 export const cureAllPoisons = (t) => cureAllOfKind(t, 'poison');
-export const cureParalyzation = (t) => cureAllOfKind(t, 'paralyze');
+export const cureParalyzation = (t) => { cureAllOfKind(t, 'paralyze'); cureAllOfKind(t, 'chronoStasis'); };
 const CURE_MARKER_KINDS = Object.freeze(['cureDisease', 'curePoison', 'cureParalyzation']);   // the three cure CLASSES themselves
 
 /** Duration in rounds, verbatim (straight arithmetic, no roll).
