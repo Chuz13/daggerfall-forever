@@ -5,9 +5,9 @@
 
 import { t } from '../textManager.js';
 import { getPref, addPrefListener } from '../uiPrefs.js';
-import { familyOfNative, MATERIAL_FAMILY, isShieldTemplate, NUMBER_BODY_PARTS } from '../armorMaterials.js';
+import { familyOfNative, MATERIAL_FAMILY, isShieldTemplate, NUMBER_BODY_PARTS, itemArmorValue } from '../armorMaterials.js';
 import { rriNativeMaterialValue } from '../roleplayRealismItems/rriItems.js';
-import { equipTableOf, slotForBodyPart } from '../equip.js';
+import { equipTableOf, slotForBodyPart, isBrokenItem, isForbiddenEquip } from '../equip.js';
 import { registerEntityFold, computeEntityMods, EMPTY_MODS } from '../entityMods.js';
 import { registerPlayerStruckListener } from '../../combat/formulas.js';
 import { playerEntity } from '../../characters/playerEntity.js';
@@ -15,6 +15,9 @@ import {
   registerSkill,
   isSkillRegistered,
   skillValue,
+  displaySkillValue,
+  effectiveSkill,
+  skillName,
   tallySkill,
   ensureCustomSkillEntry,
 } from '../skills.js';
@@ -54,25 +57,58 @@ export function armorSkillForWeight(weight) {
   return null;
 }
 
+export const ARMOR_SKILL_PCT_PER_POINT = 0.5;
+export const ARMOR_SKILL_MIN_STEP = 25;
+
 /**
- * Armor rating bonus granted by an armor skill: +1 per 10 skill points (up to +10 at 100, +14 at 200).
+ * Percentage bonus granted at effective skill `val` (+0.5% per point: +50% at 100, +70% at 200/eff 140).
  * @param {number} val
  * @returns {number}
  */
-export function armorSkillBonus(val) {
-  return Math.floor(Math.max(0, Number(val) || 0) / 10);
+export function armorSkillBonusPercent(val) {
+  return Math.round(Math.max(0, Number(val) || 0) * ARMOR_SKILL_PCT_PER_POINT * 10) / 10;
+}
+
+/**
+ * Minimum flat armor rating bonus at effective skill `val` (+1 per 25 skill points).
+ * @param {number} val
+ * @returns {number}
+ */
+export function armorSkillMinBonus(val) {
+  return Math.floor(Math.max(0, Number(val) || 0) / ARMOR_SKILL_MIN_STEP);
+}
+
+/**
+ * Armor rating bonus granted by an armor skill for an item with base AR `baseArmorValue`:
+ * max(floor(skill / 25), round(baseArmorValue * skill * 0.005)).
+ * Returns 0 if `baseArmorValue` is not positive.
+ * @param {number} val
+ * @param {number} [baseArmorValue=0]
+ * @returns {number}
+ */
+export function armorSkillBonus(val, baseArmorValue = 0) {
+  const base = Number(baseArmorValue) || 0;
+  if (!(base > 0)) return 0;
+  const eff = Math.max(0, Number(val) || 0);
+  const pctBonus = Math.round((base * (eff * ARMOR_SKILL_PCT_PER_POINT)) / 100);
+  return Math.max(armorSkillMinBonus(eff), pctBonus);
 }
 
 /**
  * Dynamic tooltip lines for built-in armor skills.
+ * Note: `skillTooltip` passes `displaySkillValue` (0..200); we convert via `effectiveSkill`
+ * so skills above 100 truthfully report the softcapped combat percentage and floor.
  * @param {number} val
  * @returns {string[]}
  */
 export function armorTooltipLines(val) {
+  const raw = Math.max(0, Number(val) || 0);
+  const eff = effectiveSkill(raw);
   return [
-    t('tooltip.skill.armor.bonus', 'Armor rating bonus at {skill}%: +{bonus} per matching piece', {
-      skill: val,
-      bonus: armorSkillBonus(val),
+    t('tooltip.skill.armor.bonus', 'Armor rating bonus at {skill}%: +{pct}% of each matching piece (min +{min})', {
+      skill: raw,
+      pct: armorSkillBonusPercent(eff),
+      min: armorSkillMinBonus(eff),
     }),
   ];
 }
@@ -94,13 +130,101 @@ export function computeArmorSkillMods(entity) {
     const weight = armorWeightOfItem(item);
     const skillId = armorSkillForWeight(weight);
     if (!skillId) continue;
-    const bonus = armorSkillBonus(skillValue(entity, skillId));
+    const baseArmor = itemArmorValue(item);
+    const bonus = armorSkillBonus(skillValue(entity, skillId), baseArmor);
     if (bonus > 0) {
       armorParts[part] = bonus;
       any = true;
     }
   }
   return any ? { armorParts } : EMPTY_MODS;
+}
+
+/**
+ * Resolve armor skill metadata and current/projected bonus for an item card.
+ * Returns `null` when `dffArmorSkills` is OFF or when the item has no armor skill (shields, weapons, clothing).
+ * @param {any} item
+ * @param {any} [entity=null]
+ * @param {{ equipped?: boolean }} [options]
+ * @returns {{
+ *   weight: 'light' | 'medium' | 'heavy',
+ *   skillId: string,
+ *   skillName: string,
+ *   baseArmor: number,
+ *   skillValue: number | null,
+ *   displaySkill: number | null,
+ *   bonusPercent: number | null,
+ *   bonusArmor: number | null,
+ *   totalArmor: number,
+ *   equipped: boolean,
+ *   status: 'active' | 'onEquip' | 'forbidden' | 'broken' | null,
+ * } | null}
+ */
+export function itemArmorSkillInfo(item, entity = null, { equipped = undefined } = {}) {
+  if (!armorSkillsEnabled()) return null;
+  const weight = armorWeightOfItem(item);
+  const skillId = armorSkillForWeight(weight);
+  if (!weight || !skillId) return null;
+  const baseArmor = itemArmorValue(item);
+  const name = skillName(skillId);
+  if (!entity) {
+    return {
+      weight,
+      skillId,
+      skillName: name,
+      baseArmor,
+      skillValue: null,
+      displaySkill: null,
+      bonusPercent: null,
+      bonusArmor: null,
+      totalArmor: baseArmor,
+      equipped: false,
+      status: null,
+    };
+  }
+  const effVal = skillValue(entity, skillId);
+  const dispVal = displaySkillValue(entity, skillId);
+  const bonusPercent = armorSkillBonusPercent(effVal);
+  const rawBonus = armorSkillBonus(effVal, baseArmor);
+  const table = equipTableOf(entity);
+  const isWorn = equipped !== undefined ? Boolean(equipped) : Boolean(table && table.includes(item));
+  const broken = isBrokenItem(item);
+  const forbidden = isForbiddenEquip(entity.career, item);
+  /** @type {'active' | 'onEquip' | 'forbidden' | 'broken'} */
+  const status = isWorn ? 'active' : broken ? 'broken' : forbidden ? 'forbidden' : 'onEquip';
+  const bonusArmor = status === 'broken' ? 0 : rawBonus;
+  return {
+    weight,
+    skillId,
+    skillName: name,
+    baseArmor,
+    skillValue: effVal,
+    displaySkill: dispVal,
+    bonusPercent,
+    bonusArmor,
+    totalArmor: baseArmor + bonusArmor,
+    equipped: isWorn,
+    status,
+  };
+}
+
+/**
+ * Format the Skill Bonus value text for item cards and stat rows.
+ * @param {ReturnType<typeof itemArmorSkillInfo>} info
+ * @returns {string | null}
+ */
+export function formatArmorSkillBonusText(info) {
+  if (!info || info.bonusArmor == null) return null;
+  if (info.status === 'broken') {
+    return `+0 · ${t('item.armorSkill.broken', 'broken')}`;
+  }
+  const statusText =
+    info.status === 'active'
+      ? t('item.armorSkill.active', 'active')
+      : info.status === 'forbidden'
+        ? t('item.armorSkill.forbidden', 'class restricted')
+        : t('item.armorSkill.onEquip', 'on equip');
+  return `+${info.bonusArmor} (+${info.bonusPercent}%) · ${statusText}`;
 }
 
 /**
@@ -144,7 +268,7 @@ export function registerBuiltinArmorSkills() {
       description: () =>
         t(
           'skill.desc.dff.lightArmor',
-          'Proficiency with leather armor. Increases armor rating by +1 per 10 skill points on each equipped leather piece and trains when struck while wearing leather.',
+          'Proficiency with leather armor. Increases each leather piece\'s armor rating by +0.5% per skill point (+50% at 100, min +1 per 25) and trains when struck while wearing leather.',
         ),
       getTooltipLines: armorTooltipLines,
       category: 'armor',
@@ -169,7 +293,7 @@ export function registerBuiltinArmorSkills() {
       description: () =>
         t(
           'skill.desc.dff.mediumArmor',
-          'Proficiency with chain armor. Increases armor rating by +1 per 10 skill points on each equipped chain piece and trains when struck while wearing chain.',
+          'Proficiency with chain armor. Increases each chain piece\'s armor rating by +0.5% per skill point (+50% at 100, min +1 per 25) and trains when struck while wearing chain.',
         ),
       getTooltipLines: armorTooltipLines,
       category: 'armor',
@@ -194,7 +318,7 @@ export function registerBuiltinArmorSkills() {
       description: () =>
         t(
           'skill.desc.dff.heavyArmor',
-          'Proficiency with plate armor. Increases armor rating by +1 per 10 skill points on each equipped plate piece and trains when struck while wearing plate.',
+          'Proficiency with plate armor. Increases each plate piece\'s armor rating by +0.5% per skill point (+50% at 100, min +1 per 25) and trains when struck while wearing plate.',
         ),
       getTooltipLines: armorTooltipLines,
       category: 'armor',

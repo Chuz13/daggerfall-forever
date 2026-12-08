@@ -221,6 +221,9 @@ export function mountEnhancedPlayerTrade(hostEl, { session, deps }) {
     if (line.damage != null) bits.push(`Damage ${line.damage}`);
     if (line.armour != null) bits.push(`Armour ${line.armour}`);
     if (line.armorType != null) bits.push(`${line.armorType} armor`);   // ARMOR-TYPE (Voice.md rule 8: American spelling)
+    if (line.armorSkill != null) {
+      bits.push(line.armorSkill.bonusArmor > 0 ? `${line.armorSkill.skillName} +${line.armorSkill.bonusArmor}` : line.armorSkill.skillName);
+    }
     for (const t of line.survival ?? []) bits.push(t);
     info.append(el('p', 'meta', bits.filter(Boolean).join(' · ')));
     if (isStolen(selected.item)) info.append(el('p', 'meta ptrade-stolen', stolenLine()));   // AUDIT RPT1026 C4: what taking it means - the counter's and the court's

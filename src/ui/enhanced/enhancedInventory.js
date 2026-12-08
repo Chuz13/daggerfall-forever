@@ -57,6 +57,8 @@
 // ═══════════════════════════════════════════════════════════════════
 
 import { isRestItem } from '../../systems/rest/restItems.js';   // REST6: the seven's card lines
+import { itemArmorSkillInfo, formatArmorSkillBonusText } from '../../systems/skills/builtinArmorSkills.js';
+import { playerEntity } from '../../characters/playerEntity.js';
 import { isEsRelic } from '../../systems/esRelics/esRelicsData.js';
 import { esRelicCardLines } from '../../systems/esRelics/esRelicsStore.js';
 import { releaseLook } from '../../player/pointerLock.js';
@@ -468,6 +470,7 @@ export function itemLine(item, identity = undefined) {
     damage: itemDamageLine(item),
     armour: itemArmourLine(item),
     armorType: itemArmorTypeLine(item),   // ARMOR-TYPE: Leather, Chain or Plate (systems/item/itemInfo.js) - null for anything not armour
+    armorSkill: itemArmorSkillInfo(item, identity),
     // MAC-M2 (Mac: "The Tooltip of weapons should also show if the
     // weapon is 1h or 2h"): the same shape as the two above - the
     // ANSWER is systems/itemInfo's, off the port's one GetItemHands, so
@@ -2788,6 +2791,7 @@ export function showItemHover(item, ctx, row, side = 'shop', { asked = false } =
   const before = deps;
   let built;
   deps = { ...before, ...ctx };
+  if (!deps.entity) deps.entity = playerEntity;
   try { built = infoCard(item, side, () => { if (tipEl && tipFor === item) showItemHover(item, ctx, row, side); }, { own: false }); } finally { deps = before; }   // AUDIT FB1019 A1: another window's card - each piece where it lies
   tipEl = el('div', 'inv-tip');
   tipFor = item;
@@ -3572,9 +3576,43 @@ function infoCard(picked, side, ready = render, { body = false, own = true } = {
   // question. Only one of the two ever draws: an item is a weapon or it
   // is armour, and `pair` skips a null.
   pair('Damage', line.damage);
-  pair('Armour', line.armour);
+  const armorSkill = line.armorSkill
+    ? itemArmorSkillInfo(picked, deps.entity, {
+        equipped: side === 'local' && Boolean(equipTableOf(deps.entity)?.includes(picked)),
+      })
+    : null;
+  if (line.armour != null) {
+    if (armorSkill && armorSkill.bonusArmor > 0 && armorSkill.status !== 'forbidden') {
+      const g = el('div', 'pair');
+      const dd = el('dd');
+      dd.append(
+        el('span', null, String(line.armour)),
+        el('span', `armor-skill-add ${armorSkill.status === 'active' ? 'is-active' : 'is-equip'}`, ` (+${armorSkill.bonusArmor})`),
+      );
+      g.append(el('dt', null, 'Armour'), dd);
+      dl.append(g);
+    } else {
+      pair('Armour', line.armour);
+    }
+  }
   pair('Worth', letterWorthGold(picked));   // TRADE-LOC II: a letter of credit is its worth - the card every pack, shop and trade hover shows says it
   pair('Type', line.armorType);   // ARMOR-TYPE: beside the number it sets - right under Armour, as Worth is a letter's alone
+  if (armorSkill) {
+    pair(
+      t('item.armorSkill.label', 'Skill'),
+      armorSkill.displaySkill != null ? `${armorSkill.skillName} · ${armorSkill.displaySkill}` : armorSkill.skillName,
+      'armor-skill',
+    );
+    if (armorSkill.bonusArmor != null) {
+      const bonusCls =
+        armorSkill.status === 'active'
+          ? 'armor-bonus is-active'
+          : armorSkill.status === 'forbidden' || armorSkill.status === 'broken'
+            ? 'armor-bonus is-warn'
+            : 'armor-bonus is-equip';
+      pair(t('item.armorSkill.bonusLabel', 'Skill Bonus'), formatArmorSkillBonusText(armorSkill), bonusCls);
+    }
+  }
   // MAC-M2: under the damage, because it is the same question - how the
   // thing is swung - and above the weight, which is not. Null for
   // everything that is not a weapon, so no book grows an empty row.

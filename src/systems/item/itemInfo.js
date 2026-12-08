@@ -65,6 +65,7 @@ import { isHandWraps } from '../../characters/handWrapsIds.js';   // HAND-WRAPS:
 import { isInfiniteArrow } from '../../characters/infiniteArrowIds.js';
 import { isEsRelic, esRelicRecordOf } from '../esRelics/esRelicsData.js';
 import { esRelicCardLines } from '../esRelics/esRelicsStore.js';
+import { itemArmorSkillInfo, formatArmorSkillBonusText } from '../skills/builtinArmorSkills.js';
 /** RPT1026-CLIENT (private reports: Weir Keys that seemed to vanish, and one back again at the next sign-in): the Weir Keys are the
  *  account's balance (Elite-Gates.md section 5), shared by every character on it, and nothing the player saw said so. The
  *  card's second line - EG_TEXT's own lines ride the relay's bundle, so this one is the card's. */
@@ -1116,13 +1117,23 @@ export function itemQualityText(item) {
   return t(`item.quality.${key}`, DEFAULT_QUALITY_NAMES[item.quality]);
 }
 
-export function itemStatRows(item) {
+export function itemStatRows(item, entity = null) {
   if (!item) return [];
   const rows = [];
   const push = (label, text) => { if (text != null && text !== '') rows.push({ label, text }); };
   push('Damage', itemDamageLine(item));
   push('Armour', itemArmourLine(item));
   push('Type', itemArmorTypeLine(item));   // ARMOR-TYPE: Leather, Chain or Plate
+  const armorSkill = itemArmorSkillInfo(item, entity);
+  if (armorSkill) {
+    push(
+      t('item.armorSkill.label', 'Skill'),
+      armorSkill.displaySkill != null ? `${armorSkill.skillName} · ${armorSkill.displaySkill}` : armorSkill.skillName,
+    );
+    if (armorSkill.bonusArmor != null) {
+      push(t('item.armorSkill.bonusLabel', 'Skill Bonus'), formatArmorSkillBonusText(armorSkill));
+    }
+  }
   push('Hands', itemHandsLine(item));
   push('Material', itemNameParts(item).material);
   const quality = itemQualityText(item);

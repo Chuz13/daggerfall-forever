@@ -262,11 +262,12 @@ test('5. Built-in Armor Skills: opt-in pref OFF/ON, equip mods, combat tally, an
   assert.equal(armorWeightOfItem(ironCuirass), 'heavy');
   assert.equal(armorWeightOfItem(leatherGreaves), 'light');
   assert.equal(armorWeightOfItem(daedricShield), null);
-  assert.equal(armorSkillBonus(50), 5);
+  assert.equal(armorSkillBonus(50, 7), 2);
+  assert.equal(armorSkillBonus(100, 21), 11);
 
   const mods = computeArmorSkillMods(entity);
-  assert.equal(mods.armorParts[0], 4); // Head = Chain Helm -> Medium Armor 40 -> +4
-  assert.equal(mods.armorParts[3], 5); // Chest = Iron Cuirass -> Heavy Armor 50 -> +5
+  assert.equal(mods.armorParts[0], 1); // Head = Chain Helm (base 6) -> Medium Armor 40 -> max(floor(40/25)=1, round(6*0.2)=1) = 1
+  assert.equal(mods.armorParts[3], 2); // Chest = Iron Cuirass (base 7) -> Heavy Armor 50 -> max(floor(50/25)=2, round(7*0.25)=2) = 2
   assert.equal(mods.armorParts[5], 0); // Legs bare -> 0
 
   // Struck on Head (part 0): ONLY Medium Armor tallies

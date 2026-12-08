@@ -350,10 +350,10 @@ export const quickLootSelection = () => (_sel ? { ..._sel } : null);
  *
  * @returns {{label: string, text: string}[]} empty when nothing is lit
  */
-export function quickLootStats(frame) {
+export function quickLootStats(frame, entity = null) {
   const row = quickLootRow(frame);
   if (row < 0) return [];
-  return itemStatRows(frame?.rows?.[row]?.item ?? null);
+  return itemStatRows(frame?.rows?.[row]?.item ?? null, entity);
 }
 
 /** Freed with the host that raised it: a selection is ABOUT a key in a

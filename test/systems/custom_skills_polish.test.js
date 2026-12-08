@@ -84,7 +84,7 @@ test('CSF Polish: skillName and armor descriptions update dynamically with local
   tm.patchLocaleTable('ru', 'Port_Strings', [
     ['skill.dff.heavyArmor', 'Тяжёлая броня'],
     ['skill.desc.dff.heavyArmor', 'Владение латной бронёй.'],
-    ['tooltip.skill.armor.bonus', 'Бонус класса брони при {skill}%: +{bonus} за подходящую часть'],
+    ['tooltip.skill.armor.bonus', 'Бонус класса брони при {skill}%: +{pct}% к базе подходящей части (мин. +{min})'],
   ]);
 
   assert.equal(skillName(ARMOR_SKILLS.HeavyArmor), 'Heavy Armor');
@@ -96,7 +96,7 @@ test('CSF Polish: skillName and armor descriptions update dynamically with local
 
   const tipRu = skillTooltip(ARMOR_SKILLS.HeavyArmor, 50);
   assert.match(tipRu, /Владение латной бронёй/);
-  assert.match(tipRu, /Бонус класса брони при 50%: \+5 за подходящую часть/);
+  assert.match(tipRu, /Бонус класса брони при 50%: \+25% к базе подходящей части \(мин\. \+2\)/);
 });
 
 test('CSF Polish: chargenTooltips renders custom skill descriptions, governing attributes, magic/armor bonuses, and omits empty lines', () => {
@@ -107,11 +107,11 @@ test('CSF Polish: chargenTooltips renders custom skill descriptions, governing a
   assert.match(lightTip, /Proficiency with leather armor/);
   assert.match(lightTip, /Governing Attribute: Agility/);
   assert.match(lightTip, /Class Skill \(Primary\)/);
-  assert.match(lightTip, /Armor rating bonus at 40%: \+4 per matching piece/);
+  assert.match(lightTip, /Armor rating bonus at 40%: \+20% of each matching piece \(min \+1\)/);
 
   const heavyTip = skillTooltip(ARMOR_SKILLS.HeavyArmor, 30);
   assert.match(heavyTip, /Governing Attribute: Strength/);
-  assert.match(heavyTip, /Armor rating bonus at 30%: \+3 per matching piece/);
+  assert.match(heavyTip, /Armor rating bonus at 30%: \+15% of each matching piece \(min \+1\)/);
 
   registerSkill({
     id: 'test:chronomancy',
@@ -184,8 +184,8 @@ test('CSF Polish: console set_skill, setskill, and mod_skill support custom skil
   const res1 = setSkill.callback(['Heavy', 'Armor', '60']);
   assert.equal(res1, 'Skill Heavy Armor set to 60.');
   assert.equal(playerEntity.customSkills[ARMOR_SKILLS.HeavyArmor].value, 60);
-  // 60 / 10 = +6 armor rating on Chest (part 3)
-  assert.equal(entityModsOf(playerEntity).armorParts?.[3], 6);
+  // Iron Cuirass (base 7) at Heavy Armor 60 (+30%, min +2): round(7 * 0.3) = 2
+  assert.equal(entityModsOf(playerEntity).armorParts?.[3], 2);
 
   // Slug lookup via setskill alias + mastery > 100
   const res2 = setAlias.callback(['light_armor', '120']);
@@ -198,10 +198,11 @@ test('CSF Polish: console set_skill, setskill, and mod_skill support custom skil
   const res3 = modSkill.callback(['dff:heavy_armor', '+20']);
   assert.equal(res3, 'Skill Heavy Armor modified by +20 to 80.');
   assert.equal(playerEntity.customSkills[ARMOR_SKILLS.HeavyArmor].value, 80);
-  assert.equal(entityModsOf(playerEntity).armorParts?.[3], 8);
+  // Iron Cuirass (base 7) at Heavy Armor 80 (+40%, min +3): round(7 * 0.4) = 3
+  assert.equal(entityModsOf(playerEntity).armorParts?.[3], 3);
 });
 
-test('CSF Polish: all 26 Port_Strings.csv files contain the 10 new CSF keys with valid ICU placeholders', () => {
+test('CSF Polish: all 26 Port_Strings.csv files contain the CSF & armorSkill keys with valid ICU placeholders', () => {
   const requiredKeys = [
     'settings.sec.customSkills',
     'features.dffArmorSkills.title',
@@ -213,6 +214,12 @@ test('CSF Polish: all 26 Port_Strings.csv files contain the 10 new CSF keys with
     'skill.desc.dff.mediumArmor',
     'skill.desc.dff.heavyArmor',
     'tooltip.skill.armor.bonus',
+    'item.armorSkill.label',
+    'item.armorSkill.bonusLabel',
+    'item.armorSkill.active',
+    'item.armorSkill.onEquip',
+    'item.armorSkill.forbidden',
+    'item.armorSkill.broken',
   ];
 
   const localesRoot = new URL('../../locales/', import.meta.url);
@@ -229,6 +236,9 @@ test('CSF Polish: all 26 Port_Strings.csv files contain the 10 new CSF keys with
       assert.doesNotThrow(() => tm.parseMessage(val), `${code}: invalid ICU pattern for ${k}`);
     }
     const bonusPattern = map.get('tooltip.skill.armor.bonus');
-    assert.ok(bonusPattern.includes('{skill}') && bonusPattern.includes('{bonus}'), `${code}: tooltip.skill.armor.bonus missing placeholders`);
+    assert.ok(
+      bonusPattern.includes('{skill}') && bonusPattern.includes('{pct}') && bonusPattern.includes('{min}'),
+      `${code}: tooltip.skill.armor.bonus missing placeholders`,
+    );
   }
 });

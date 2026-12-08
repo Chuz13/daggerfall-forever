@@ -54,6 +54,7 @@ import { setClassicLootFrame } from '../systems/classicLootFrame.js';   // DISC2
 import { bodyStackMark, resetBodyStack } from '../player/lootStack.js';   // LOOT-STACK: the plaque counts the pile the pick noted
 import { armDrawWatchdog, disarmDraw } from './drawWatchdog.js'; import { destroyPickupFeed, clearPickupFeed } from './pickupFeed.js';   // DISC29-D: the watchdog counts frames, not milliseconds; PICKUP-FEED: the take's cards, freed with this teardown
 import { PLAQUE_MINE_TAG } from '../systems/roomLoot.js';   // PARTY-LOOT: a row of this player's own bonus says so
+import { playerEntity } from '../characters/playerEntity.js';
 
 /** The gap in CSS pixels between the cross's lower arm tip and the
  *  plaque's top edge. Large enough that the two never read as one
@@ -444,7 +445,7 @@ export function showWorldPlaque(frame, anchor = null) {
   // is, and neither is in the frame. A resize with the crosshair held
   // still would otherwise leave the panel off the screen edge it was
   // laid out against.
-  const stats = quickLootStats(frame);   // the WHOLE frame's lit row - as the take reads it
+  const stats = quickLootStats(frame, playerEntity);   // the WHOLE frame's lit row - as the take reads it
   const lit = quickLootRow(frame);
   const win = windowOf(frame, lit);   // LOOT-SCROLL: HOVER_MAX rows about the lit one
   const actionLayout = frame?.kind === 'actions' ? `${lastTop}|${globalThis.innerWidth ?? 0}|${globalThis.innerHeight ?? 0}` : '';

@@ -2716,6 +2716,12 @@ export const ARMOUR_CSS = `
 .card .cmp .cmp-d.up { color: #74d9a0; }
 .card .cmp .cmp-d.down { color: #d98074; }
 .card .cmp .cmp-d.same { color: #a89f88; }
+.card .armor-skill-add.is-active, .card dd.armor-bonus.is-active { color: #74d9a0; }
+.card .armor-skill-add.is-equip { color: #c7d9b8; }
+.card dd.armor-bonus.is-equip { color: #efe8d6; }
+.card dd.armor-bonus.is-warn { color: #d98074; }
+.pack-shell .packtip.packdetail .card .stats .pair-armor-skill,
+.pack-shell .packtip.packdetail .card .stats .pair-armor-bonus { white-space: normal; }
 /* LOOT18: the lines a wear would change - a line a row, its chip at its end; a lost line struck through */
 .card .cmp-lines .cmp-linelist { list-style: none; margin: 0; padding: 0; }
 .card .cmp-lines .cmp-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 1px 0; }
