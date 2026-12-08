@@ -11,7 +11,7 @@ import { registerCastSpeedMod } from '../castSpeed.js';
 import { registerRunSpeedMod } from '../../player/motor.js';
 import { registerCustomEffectCost } from '../spellcost.js';
 import { registerCustomSpellEffect } from '../spell/spellEffects.js';
-import { chronoHastePower, hasActiveEffect, cureAllOfKind, maxFatigue } from '../effects.js';
+import { chronoHastePower, hasActiveEffect, cureAllOfKind, maxFatigue, registerModEffectKind } from '../effects.js';
 import { CHAIN_RANGE_TYPE } from '../spell/chainSpell.js';
 import { playerEntity } from '../../characters/playerEntity.js';
 import { registerSkill, isSkillRegistered, ensureCustomSkillEntry } from '../skills.js';
@@ -510,6 +510,9 @@ export function registerBuiltinChronomancy() {
 
   if (!_wired) {
     _wired = true;
+    registerModEffectKind('chronoHaste', chronomancyEnabled);
+    registerModEffectKind('chronoSlow', chronomancyEnabled);
+    registerModEffectKind('chronoStasis', chronomancyEnabled);
     registerEntityFold('dff_chronomancy', computeChronoMods);
     registerCastSpeedMod('dff_chronomancy', (entity) => {
       if (!chronomancyEnabled() || !entity) return 0;
@@ -527,6 +530,11 @@ export function registerBuiltinChronomancy() {
     addPrefListener((key, val) => {
       if (key !== 'dffChronomancy') return;
       if (val === true) ensureCustomSkillEntry(playerEntity, CHRONOMANCY_SKILL);
+      if (val === false && Array.isArray(playerEntity?.activeEffects)) {
+        playerEntity.activeEffects = playerEntity.activeEffects.filter(
+          (a) => a && a.kind !== 'chronoHaste' && a.kind !== 'chronoSlow' && a.kind !== 'chronoStasis',
+        );
+      }
       computeEntityMods(playerEntity);
     });
   }

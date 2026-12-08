@@ -1,0 +1,232 @@
+[
+  {
+    "index": 9201,
+    "spellName": "Bloodletting",
+    "nameKey": "bm.spell.bloodletting",
+    "customSchool": "blood-magic:hemomancy",
+    "element": 4,
+    "rangeType": 0,
+    "cost": 0,
+    "icon": 10,
+    "castMeta": { "hpOnly": true, "baseHp": 22 },
+    "effects": [
+      {
+        "type": -1,
+        "subType": -1,
+        "key": "blood-magic:blood_ritual",
+        "magnitudeBaseLow": 18,
+        "magnitudeBaseHigh": 24,
+        "magnitudeLevelBase": 1,
+        "magnitudeLevelHigh": 2,
+        "magnitudePerLevel": 2
+      }
+    ]
+  },
+  {
+    "index": 9202,
+    "spellName": "Crimson Lash",
+    "nameKey": "bm.spell.crimsonLash",
+    "customSchool": "blood-magic:hemomancy",
+    "element": 4,
+    "rangeType": 2,
+    "cost": 0,
+    "icon": 22,
+    "castMeta": { "hpShare": 0.6 },
+    "effects": [
+      {
+        "type": -1,
+        "subType": -1,
+        "key": "blood-magic:hemorrhage",
+        "durationBase": 3,
+        "durationMod": 1,
+        "durationPerLevel": 3,
+        "magnitudeBaseLow": 6,
+        "magnitudeBaseHigh": 10,
+        "magnitudeLevelBase": 1,
+        "magnitudeLevelHigh": 2,
+        "magnitudePerLevel": 2
+      }
+    ]
+  },
+  {
+    "index": 9203,
+    "spellName": "Veinburst",
+    "nameKey": "bm.spell.veinburst",
+    "customSchool": "blood-magic:hemomancy",
+    "element": 4,
+    "rangeType": 2,
+    "cost": 0,
+    "icon": 18,
+    "castMeta": { "hpShare": 0.6 },
+    "effects": [
+      {
+        "type": -1,
+        "subType": -1,
+        "key": "blood-magic:blood_boil",
+        "magnitudeBaseLow": 12,
+        "magnitudeBaseHigh": 20,
+        "magnitudeLevelBase": 2,
+        "magnitudeLevelHigh": 4,
+        "magnitudePerLevel": 1
+      }
+    ]
+  },
+  {
+    "index": 9204,
+    "spellName": "Sanguine Chain",
+    "nameKey": "bm.spell.sanguineChain",
+    "customSchool": "blood-magic:hemomancy",
+    "element": 4,
+    "rangeType": 5,
+    "cost": 0,
+    "icon": 15,
+    "castMeta": { "hpShare": 0.5 },
+    "effects": [
+      {
+        "type": -1,
+        "subType": -1,
+        "key": "blood-magic:crimson_siphon",
+        "durationBase": 3,
+        "durationMod": 1,
+        "durationPerLevel": 3,
+        "magnitudeBaseLow": 6,
+        "magnitudeBaseHigh": 10,
+        "magnitudeLevelBase": 1,
+        "magnitudeLevelHigh": 2,
+        "magnitudePerLevel": 2
+      }
+    ]
+  },
+  {
+    "index": 9205,
+    "spellName": "Crimson Aegis",
+    "nameKey": "bm.spell.crimsonAegis",
+    "customSchool": "blood-magic:hemomancy",
+    "element": 4,
+    "rangeType": 0,
+    "cost": 0,
+    "icon": 30,
+    "castMeta": { "hpShare": 0.5 },
+    "effects": [
+      {
+        "type": -1,
+        "subType": -1,
+        "key": "blood-magic:coagulate",
+        "durationBase": 4,
+        "durationMod": 1,
+        "durationPerLevel": 2,
+        "magnitudeBaseLow": 25,
+        "magnitudeBaseHigh": 40,
+        "magnitudeLevelBase": 3,
+        "magnitudeLevelHigh": 5,
+        "magnitudePerLevel": 1
+      }
+    ]
+  },
+  {
+    "index": 9206,
+    "spellName": "Pact of the Crimson Vein",
+    "nameKey": "bm.spell.sanguinePact",
+    "customSchool": "blood-magic:hemomancy",
+    "element": 4,
+    "rangeType": 0,
+    "cost": 0,
+    "icon": 14,
+    "castMeta": { "hpShare": 0.5 },
+    "effects": [
+      {
+        "type": -1,
+        "subType": -1,
+        "key": "blood-magic:sanguine_pact",
+        "durationBase": 4,
+        "durationMod": 1,
+        "durationPerLevel": 2,
+        "magnitudeBaseLow": 20,
+        "magnitudeBaseHigh": 30,
+        "magnitudeLevelBase": 1,
+        "magnitudeLevelHigh": 2,
+        "magnitudePerLevel": 2
+      }
+    ]
+  },
+  {
+    "index": 9207,
+    "spellName": "Exsanguinate",
+    "nameKey": "bm.spell.exsanguinate",
+    "customSchool": "blood-magic:hemomancy",
+    "element": 4,
+    "rangeType": 4,
+    "cost": 0,
+    "icon": 25,
+    "castMeta": { "hpShare": 0.5 },
+    "effects": [
+      {
+        "type": -1,
+        "subType": -1,
+        "key": "blood-magic:hemorrhage",
+        "durationBase": 3,
+        "durationMod": 1,
+        "durationPerLevel": 3,
+        "magnitudeBaseLow": 5,
+        "magnitudeBaseHigh": 9,
+        "magnitudeLevelBase": 1,
+        "magnitudeLevelHigh": 2,
+        "magnitudePerLevel": 2
+      },
+      {
+        "type": 7,
+        "subType": 4,
+        "magnitudeBaseLow": 8,
+        "magnitudeBaseHigh": 14,
+        "magnitudeLevelBase": 1,
+        "magnitudeLevelHigh": 2,
+        "magnitudePerLevel": 2
+      },
+      {
+        "type": 7,
+        "subType": 0,
+        "magnitudeBaseLow": 8,
+        "magnitudeBaseHigh": 14,
+        "magnitudeLevelBase": 1,
+        "magnitudeLevelHigh": 2,
+        "magnitudePerLevel": 2
+      }
+    ]
+  },
+  {
+    "index": 9208,
+    "spellName": "Heartrend Nova",
+    "nameKey": "bm.spell.heartrendNova",
+    "customSchool": "blood-magic:hemomancy",
+    "element": 4,
+    "rangeType": 3,
+    "cost": 0,
+    "icon": 27,
+    "castMeta": { "hpShare": 0.75 },
+    "effects": [
+      {
+        "type": -1,
+        "subType": -1,
+        "key": "blood-magic:blood_boil",
+        "magnitudeBaseLow": 10,
+        "magnitudeBaseHigh": 16,
+        "magnitudeLevelBase": 2,
+        "magnitudeLevelHigh": 3,
+        "magnitudePerLevel": 1
+      },
+      {
+        "type": -1,
+        "subType": -1,
+        "key": "blood-magic:crimson_siphon",
+        "durationBase": 3,
+        "durationMod": 1,
+        "durationPerLevel": 3,
+        "magnitudeBaseLow": 5,
+        "magnitudeBaseHigh": 8,
+        "magnitudeLevelBase": 1,
+        "magnitudeLevelHigh": 1,
+        "magnitudePerLevel": 2
+      }
+    ]
+  }
+]

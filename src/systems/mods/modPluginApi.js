@@ -24,6 +24,7 @@ import {
   isSkillActive,
   getAllCustomSkills,
   registerSkillRaisedListener,
+  ensureCustomSkillEntry,
 } from '../skills.js';
 import { SOUND } from '../soundClips.js';
 import { audio } from '../audio.js';
@@ -48,7 +49,29 @@ import { dateFromClassicMinutes } from '../gameDate.js';
 import { getModSetting, setModSetting, getModSettingsSchema, readModFile } from './modRegistry.js';
 import { registerItemUseHandler, itemUseHandler, setItemFields, mintCondition, templateByIndex } from '../item/itemTemplates.js';
 import { legendaryById, applyRarity } from '../loot/lootRarity.js';
-import { getModCustomItemMeta, getModSpellRecord, getModLegendaryRecord } from './modDataSync.js';
+import {
+  getModCustomItemMeta,
+  getModSpellRecord,
+  getModLegendaryRecord,
+  registerRuntimeOfferedSpell,
+  unregisterRuntimeOfferedSpells,
+} from './modDataSync.js';
+import { registerCustomSpellEffect, unregisterCustomSpellEffect } from '../spell/spellEffects.js';
+import { isCustomStringEffectKey } from '../spell/effectKeys.js';
+import { registerCastPaymentMod } from '../spell/castPayment.js';
+import { spellRecordFromJson } from '../spell/standardSpells.js';
+import {
+  registerCustomEffectRuntime,
+  unregisterCustomEffectRuntime,
+  applyCustomEffectDirect,
+  hasActiveEffect,
+  cureAllOfKind,
+} from '../effects.js';
+import { registerEndableKind, unregisterEndableKind } from '../mysticism.js';
+import { registerStatusTip, unregisterStatusTip } from '../../ui/hud/statusTips.js';
+import { registerBeneficialEffectKey, unregisterBeneficialEffectKey } from '../allyCast.js';
+import { clearBleed } from '../blowEffects.js';
+import { ENEMY_GROUPS, enemyEntityGroup } from '../../combat/enemyGroups.js';
 
 /** @type {Map<string, Record<string, any>>} */
 const _modStorageStore = new Map();
@@ -297,6 +320,7 @@ export function getModStatusChipsVersion() {
 export function cleanupModResources(modId) {
   modSettingListeners().delete(modId);
   unregisterModSkills(modId);
+  unregisterRuntimeOfferedSpells(modId);
   const cleanups = _modCleanups.get(modId);
   if (cleanups) {
     for (const fn of cleanups) {
@@ -708,6 +732,11 @@ export function createModApi(modId) {
         registerModPreventRestCondition(key, fn, message);
         if (typeof fn === 'function') addModCleanup(modId, () => registerModPreventRestCondition(key, null));
       },
+      castPayment: (name, fn) => {
+        const key = regModKey(name);
+        registerCastPaymentMod(key, fn);
+        if (typeof fn === 'function') addModCleanup(modId, () => registerCastPaymentMod(key, null));
+      },
       refresh: () => {
         if (_playerRef) {
           try {
@@ -812,6 +841,7 @@ export function createModApi(modId) {
        */
       register: (def) => {
         const reg = registerSkill({ ...def, modId });
+        if (_playerRef) ensureCustomSkillEntry(_playerRef, reg.id);
         addModCleanup(modId, () => unregisterSkill(reg.id));
         return reg;
       },
@@ -990,6 +1020,243 @@ export function createModApi(modId) {
         _playerRef.spells.push(copy);
         surfacePlayer?.();
         return true;
+      },
+      /**
+       * Register a custom/mod spell effect across Spellmaker, cost table, runtime, HUD tooltips, and save/load.
+       * @param {Record<string, any>} def
+       */
+      registerEffect: (def) => {
+        if (!def || typeof def !== 'object') {
+          throw new TypeError('api.spells.registerEffect: definition must be an object.');
+        }
+        let key;
+        const hasNumeric = Number.isInteger(def.type) && def.type >= 0;
+        if (hasNumeric) {
+          const sub = Number.isInteger(def.subType) ? def.subType : 255;
+          key = `${def.type},${sub}`;
+        } else {
+          const rawId = typeof def.id === 'string' && def.id.trim() ? def.id.trim() : typeof def.key === 'string' ? def.key.trim() : '';
+          if (!rawId) throw new TypeError('api.spells.registerEffect: id or type is required.');
+          key = rawId.includes(':') ? rawId : `${modId}:${rawId}`;
+          if (!isCustomStringEffectKey(key)) {
+            throw new TypeError(`api.spells.registerEffect: invalid effect id "${key}".`);
+          }
+        }
+        const kind = typeof def.kind === 'string' && def.kind.trim() ? def.kind.trim() : key;
+        const group = def.group || def.schoolName || modId;
+        const subgroup = def.subgroup || def.name || '';
+        const targetMode = def.targetMode === 'self' || def.targetMode === 'other' ? def.targetMode : 'all';
+        const magicOnly = def.magicOnly !== undefined ? Boolean(def.magicOnly) : true;
+        const beneficial = Boolean(def.beneficial);
+        const tags = Array.isArray(def.tags) ? def.tags : [];
+
+        registerCustomSpellEffect({
+          key,
+          type: hasNumeric ? def.type : -1,
+          subType: hasNumeric ? (Number.isInteger(def.subType) ? def.subType : 255) : -1,
+          group,
+          getGroup: typeof def.getGroup === 'function' ? def.getGroup : null,
+          subgroup,
+          getSubgroup: typeof def.getSubgroup === 'function' ? def.getSubgroup : null,
+          supports: Array.isArray(def.supports) ? def.supports : [],
+          craftable: def.craftable !== undefined ? Boolean(def.craftable) : true,
+          isActive: typeof def.isActive === 'function' ? def.isActive : null,
+          descriptionLines: def.descriptionLines ?? null,
+          targetMode,
+          magicOnly,
+          beneficial,
+          tags,
+        });
+        addModCleanup(modId, () => unregisterCustomSpellEffect(key));
+
+        if (def.school != null) {
+          const costDef = {
+            skill: def.school,
+            ...(def.cost && typeof def.cost === 'object' ? def.cost : {}),
+          };
+          registerCustomEffectCost(key, costDef);
+          addModCleanup(modId, () => unregisterCustomEffectCost(key));
+        }
+
+        registerCustomEffectRuntime(key, {
+          ...def,
+          key,
+          kind,
+          magicOnly,
+          beneficial,
+          tags,
+        });
+        addModCleanup(modId, () => {
+          unregisterCustomEffectRuntime(key);
+          if (Array.isArray(_playerRef?.activeEffects)) {
+            _playerRef.activeEffects = _playerRef.activeEffects.filter(
+              (a) => a && a.customEffectKey !== key && !(isCustomStringEffectKey(kind) && a.kind === kind),
+            );
+          }
+        });
+
+        if (def.endable) {
+          registerEndableKind(kind);
+          addModCleanup(modId, () => unregisterEndableKind(kind));
+        }
+        if (typeof def.statusTip === 'function') {
+          registerStatusTip(kind, def.statusTip);
+          addModCleanup(modId, () => unregisterStatusTip(kind));
+        }
+        if (beneficial) {
+          registerBeneficialEffectKey(key);
+          addModCleanup(modId, () => unregisterBeneficialEffectKey(key));
+        }
+
+        return { key, kind };
+      },
+      /**
+       * Programmatically offer a mod spell at guild/temple spell vendors (auto-cleaned on mod disable).
+       * @param {Record<string, any>} spellDef
+       */
+      registerOffered: (spellDef) => {
+        if (!spellDef || typeof spellDef !== 'object') return null;
+        const rec = spellDef.effects?.[0] && 'durationBase' in spellDef.effects[0]
+          ? { ...structuredClone(spellDef), modSpell: true, modId }
+          : spellRecordFromJson({ ...spellDef, modSpell: true, modId });
+        registerRuntimeOfferedSpell(modId, rec);
+        return rec;
+      },
+    },
+
+    effects: {
+      has: (entity, keyOrKind) =>
+        Array.isArray(entity?.activeEffects) &&
+        entity.activeEffects.some((a) => a && !a.ended && (a.kind === keyOrKind || a.customEffectKey === keyOrKind)),
+      get: (entity, keyOrKind) =>
+        (Array.isArray(entity?.activeEffects)
+          ? entity.activeEffects.find((a) => a && !a.ended && (a.kind === keyOrKind || a.customEffectKey === keyOrKind))
+          : null) ?? null,
+      hasTag: (entity, tag) =>
+        Array.isArray(entity?.activeEffects) &&
+        entity.activeEffects.some((a) => a && !a.ended && Array.isArray(a.tags) && a.tags.includes(tag)),
+      findByTag: (entity, tag) =>
+        Array.isArray(entity?.activeEffects)
+          ? entity.activeEffects.filter((a) => a && !a.ended && Array.isArray(a.tags) && a.tags.includes(tag))
+          : [],
+      remove: (entity, keyOrKind) => {
+        if (!Array.isArray(entity?.activeEffects)) return 0;
+        let removed = 0;
+        entity.activeEffects = entity.activeEffects.filter((a) => {
+          if (a && (a.kind === keyOrKind || a.customEffectKey === keyOrKind)) {
+            a.ended = true;
+            removed++;
+            return false;
+          }
+          return true;
+        });
+        if (removed > 0 && entity === _playerRef) {
+          try {
+            computeEntityMods(_playerRef);
+            surfacePlayer?.();
+          } catch {}
+        }
+        return removed;
+      },
+      removeByTag: (entity, tag) => {
+        if (!Array.isArray(entity?.activeEffects)) return 0;
+        let removed = 0;
+        entity.activeEffects = entity.activeEffects.filter((a) => {
+          if (a && Array.isArray(a.tags) && a.tags.includes(tag)) {
+            a.ended = true;
+            removed++;
+            return false;
+          }
+          return true;
+        });
+        if (removed > 0 && entity === _playerRef) {
+          try {
+            computeEntityMods(_playerRef);
+            surfacePlayer?.();
+          } catch {}
+        }
+        return removed;
+      },
+      cure: (entity, kind) => {
+        if (!entity) return 0;
+        let count = 0;
+        if (kind === 'bleed') {
+          if (clearBleed(entity)) count++;
+          if (Array.isArray(entity.activeEffects)) {
+            entity.activeEffects = entity.activeEffects.filter((a) => {
+              if (a && Array.isArray(a.tags) && a.tags.includes('bleed')) {
+                a.ended = true;
+                count++;
+                return false;
+              }
+              return true;
+            });
+          }
+          return count;
+        }
+        if (hasActiveEffect(entity, kind)) {
+          cureAllOfKind(entity, kind);
+          count++;
+        }
+        return count;
+      },
+      apply: (target, effectKey, opts = {}) => applyCustomEffectDirect(target, effectKey, opts),
+    },
+
+    entities: {
+      classify: (entity) => {
+        if (!entity) {
+          return {
+            isPlayer: false,
+            isUndead: false,
+            isWerecreature: false,
+            isDaedra: false,
+            isConstruct: false,
+            isLiving: false,
+            group: ENEMY_GROUPS.None,
+            hp: 0,
+            maxHp: 0,
+            hpPct: 0,
+          };
+        }
+        const isMonsterCareer = !entity.isPlayer && !entity.isClass && entity.careerIndex !== undefined;
+        const group = isMonsterCareer ? enemyEntityGroup(entity.careerIndex) : ENEMY_GROUPS.None;
+        const ro = entity?.racialOverride && !entity.racialOverride.ended ? entity.racialOverride : null;
+        const roKind = typeof ro === 'string' ? ro : ro ? (ro.racial || ro.kind) : null;
+        const isUndead =
+          Boolean(entity.isUndead) ||
+          entity.affinity === 'Undead' ||
+          roKind === 'vampirism' ||
+          roKind === 'lichdom' ||
+          roKind === 'ancient_lichdom' ||
+          group === ENEMY_GROUPS.Undead;
+        const isWerecreature =
+          Boolean(entity.isWerecreature) ||
+          entity.affinity === 'Werecreature' ||
+          roKind === 'lycanthropy' ||
+          (isMonsterCareer &&
+            (entity.careerIndex === 9 || entity.careerIndex === 14 ||
+              (group === ENEMY_GROUPS.Animals && entity.minMetalToHit >= 2)));
+        const isDaedra = Boolean(entity.isDaedra) || entity.affinity === 'Daedra' || group === ENEMY_GROUPS.Daedra;
+        const isConstruct =
+          Boolean(entity.isConstruct) ||
+          Boolean(entity.isClockwork) ||
+          entity.affinity === 'Construct' ||
+          (isMonsterCareer && entity.careerIndex >= 35 && entity.careerIndex <= 38);
+        const hp = Number(entity.health ?? 0);
+        const maxHp = Math.max(1, Number(entity.maxHealth ?? entity.rawMaxHealth ?? (hp > 0 ? hp : 100)));
+        return {
+          isPlayer: Boolean(entity.isPlayer),
+          isUndead,
+          isWerecreature,
+          isDaedra,
+          isConstruct,
+          isLiving: !isUndead && !isConstruct,
+          group,
+          hp,
+          maxHp,
+          hpPct: Math.max(0, Math.min(1, hp / maxHp)),
+        };
       },
     },
 

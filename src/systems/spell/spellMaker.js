@@ -31,7 +31,8 @@ import { skillValue } from '../skills.js'; // E8: the editor's per-effect cost r
 import { MAGIC_ONLY_KEYS } from '../effects.js'; // AUDIT 26 F181: the AllowedElements set, already read off the effect classes
 import { totalGoldAmount, deductGold } from '../court.js';
 import { localizedText } from '../textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language
-import { isNecroEffect } from './spellEffects.js';
+import { isNecroEffect, effectByKey } from './spellEffects.js';
+import { effectKeyOf, isRealEffect } from './effectKeys.js';
 import { CHAIN_RANGE_TYPE, chainAllowedForTargets } from './chainSpell.js';
 export { CHAIN_RANGE_TYPE };
 
@@ -148,23 +149,33 @@ const OTHER_TARGET_KEYS = new Set([
   '59,255', // CHRONOMANCY: Temporal Stasis
 ]);
 
-export const allowedTargetsOf = (type, subType) => {
-  const k = `${type},${subType}`;
+export const allowedTargetsOf = (type, subType, key = null) => {
+  const k = key || (Number.isInteger(type) && type >= 0 ? `${type},${(subType ?? -1) & 0xff}` : null);
+  if (!k) return TARGET_FLAGS_ALL;
   if (SELF_TARGET_KEYS.has(k)) return TARGET_FLAGS_SELF;
   if (OTHER_TARGET_KEYS.has(k)) return TARGET_FLAGS_OTHER;
+  const custom = effectByKey(k);
+  if (custom?.targetMode === 'self') return TARGET_FLAGS_SELF;
+  if (custom?.targetMode === 'other') return TARGET_FLAGS_OTHER;
   return TARGET_FLAGS_ALL;
 };
 /** The element half needs no second table: MAGIC_ONLY_KEYS already IS
  *  the set of effects whose AllowedElements is ElementFlags_MagicOnly,
  *  read off the same classes for the GetElementType law. The two
  *  derivations were cross-checked key for key and agree exactly. */
-export const allowedElementsOf = (type, subType) =>
-  MAGIC_ONLY_KEYS.has(`${type},${subType}`) ? ELEMENT_FLAGS_MAGIC_ONLY : ELEMENT_FLAGS_ALL;
+export const allowedElementsOf = (type, subType, key = null) => {
+  const k = key || (Number.isInteger(type) && type >= 0 ? `${type},${(subType ?? -1) & 0xff}` : null);
+  if (!k) return ELEMENT_FLAGS_ALL;
+  if (MAGIC_ONLY_KEYS.has(k)) return ELEMENT_FLAGS_MAGIC_ONLY;
+  const custom = effectByKey(k);
+  if (custom?.magicOnly) return ELEMENT_FLAGS_MAGIC_ONLY;
+  return ELEMENT_FLAGS_ALL;
+};
 
 /** UpdateAllowedButtons, verbatim. `slots` is the window's three, of
  *  which any may be empty - DFU's own loop skips a slot with no key. */
 export function updateAllowedButtons(slots) {
-  const used = (slots ?? []).filter((sl) => sl && sl.type != null);
+  const used = (slots ?? []).filter((sl) => sl && isRealEffect(sl));
   // The default arm (:564-570) does NOT merely enforce: it CALLS
   // SetSpellTarget(CasterOnly) and SetSpellElement(Magic), so
   // deleting the last effect snaps a selection of, say, Area At
@@ -176,8 +187,9 @@ export function updateAllowedButtons(slots) {
   let targets = TARGET_FLAGS_ALL;
   let elements = ELEMENT_FLAGS_MAGIC_ONLY;
   for (const sl of used) {
-    targets &= allowedTargetsOf(sl.type, sl.subType);
-    elements |= allowedElementsOf(sl.type, sl.subType);
+    const k = effectKeyOf(sl);
+    targets &= allowedTargetsOf(sl.type, sl.subType, k);
+    elements |= allowedElementsOf(sl.type, sl.subType, k);
   }
   return { targets, elements, forced: false };
 }
@@ -367,14 +379,16 @@ export function buildCustomSpell({
 }) {
   const effects = [];
   for (const s of slots ?? []) {
-    if (!s || s.type == null || s.type < 0) continue;
+    if (!s || !isRealEffect(s)) continue;
     const st = { ...blankEffectSettings(), ...(s.settings ?? {}) };
     // ABSORB-NERF: a Spell Absorption record never carries a chanceBase past the maker's own 50
     if (`${s.type},${s.subType ?? -1}` === SPELL_ABSORPTION_KEY && st.chanceBase > SPELL_ABSORPTION_CHANCE_BASE_MAX)
       st.chanceBase = SPELL_ABSORPTION_CHANCE_BASE_MAX;
+    const isStringCustom = typeof s.key === 'string' && s.key.trim() && !(Number.isInteger(s.type) && s.type >= 0);
     effects.push({
-      type: s.type,
-      subType: s.subType ?? -1,
+      type: isStringCustom ? -1 : s.type,
+      subType: isStringCustom ? -1 : (s.subType ?? -1),
+      ...(isStringCustom ? { key: s.key.trim() } : {}),
       durationBase: st.durationBase,
       durationMod: st.durationMod,
       durationPerLevel: st.durationPerLevel,
@@ -421,9 +435,18 @@ export function spellMakerCost(spell, entity) {
  *  reads the PLAYER's live skill (FormulaHelper.cs:2271-2275), which
  *  is the entity this window was opened for. */
 export function editedEffectCost(slot, entity) {
-  if (!slot || slot.type == null || slot.type < 0) return { gold: 0, sp: 0 };
+  if (!slot || !isRealEffect(slot)) return { gold: 0, sp: 0 };
   const st = { ...blankEffectSettings(), ...(slot.settings ?? {}) };
-  return effectCost({ type: slot.type, subType: slot.subType ?? -1, ...st }, (id) => skillValue(entity, id));
+  const isStringCustom = typeof slot.key === 'string' && slot.key.trim() && !(Number.isInteger(slot.type) && slot.type >= 0);
+  return effectCost(
+    {
+      type: isStringCustom ? -1 : slot.type,
+      subType: isStringCustom ? -1 : (slot.subType ?? -1),
+      ...(isStringCustom ? { key: slot.key.trim() } : {}),
+      ...st,
+    },
+    (id) => skillValue(entity, id),
+  );
 }
 
 // ---- the purchase ladder -------------------------------------------

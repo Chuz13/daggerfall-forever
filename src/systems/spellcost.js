@@ -30,6 +30,7 @@
 
 import { skillValue, displaySkillValue, realSkillValue, SKILLS, isSkillActive } from './skills.js';
 import { isValidCustomSkillId } from './skills/skillRegistry.js';
+import { effectKeyOf, isRealEffect, isCustomStringEffectKey } from './spell/effectKeys.js';
 import { isOnlinePage } from './online/onlineLane.js'; // SPELL-COST-PAST: online, a skill past 100 never prices a spell under nothing
 import { pathCastSchool } from './arcanePaths.js'; // SCHOOLS3: a signature spell is cast in its path's two schools (a leaf)
 
@@ -159,16 +160,16 @@ const component = (c, starting, increase, per) =>
  *  own (an unknown family is priced as Destruction). */
 const _customEffectCosts = new Map();
 
-/** Register a custom effect cost entry keyed by `"type,subTypeByte"` (e.g. `"200,255"`). */
+/** Register a custom effect cost entry keyed by `"type,subTypeByte"` (e.g. `"200,255"`) or `"modId:slug"`. */
 export function registerCustomEffectCost(key, def) {
-  if (typeof key !== 'string' || !key.includes(',')) {
-    throw new TypeError(`registerCustomEffectCost: invalid key "${String(key)}". Expected "type,subType".`);
+  if (typeof key !== 'string' || (!key.includes(',') && !isCustomStringEffectKey(key))) {
+    throw new TypeError(`registerCustomEffectCost: invalid key "${String(key)}". Expected "type,subType" or "modId:slug".`);
   }
   if (!def || typeof def !== 'object' || (!Number.isInteger(def.skill) && !isValidCustomSkillId(def.skill))) {
     throw new TypeError(`registerCustomEffectCost(${key}): def.skill must be a valid skill id.`);
   }
   const entry = Object.freeze({ ...def });
-  _customEffectCosts.set(key, entry);
+  _customEffectCosts.set(key.trim(), entry);
   return entry;
 }
 
@@ -177,8 +178,8 @@ export function unregisterCustomEffectCost(key) {
 }
 
 export function getEffectCostEntry(e) {
-  if (!e || typeof e !== 'object') return null;
-  const key = `${e.type},${e.subType & 0xff}`;
+  const key = effectKeyOf(e);
+  if (!key) return null;
   return EFFECT_COST_TABLE[key] ?? _customEffectCosts.get(key) ?? null;
 }
 
@@ -289,7 +290,7 @@ export function calculateCastCost(spell, casterEntity, { portMods = true, online
   let gold = 0,
     sp = 0;
   for (const e of spell.effects) {
-    if (e.type <= -1) continue;
+    if (!isRealEffect(e)) continue;
     const c = effectCost(e, skillOf, { online });
     gold += c.gold;
     sp += c.sp;
@@ -317,18 +318,20 @@ export function calculateCastCost(spell, casterEntity, { portMods = true, online
       } // LOOT15: and the spell, for a power that reads its school
     }
   }
+  let freeCast = false;
   if (portMods && casterEntity?.isPlayer)
     for (const fn of _freeCasts.values()) {
       try {
         if (fn(casterEntity, spell) === true) {
           sp = 0;
+          freeCast = true;
           break;
         }
       } catch {
         /* a door is not the cast's problem */
       }
     } // EG-ZS
-  return { gold, sp };
+  return { gold, sp, freeCast };
 }
 
 // ── E2: the CLASSIC-REVERSED casting cost ──────────────────────────

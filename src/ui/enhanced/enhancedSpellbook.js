@@ -38,6 +38,8 @@ import {
   VAMPIRE_SPELL_TAG, LYCANTHROPY_SPELL_TAG, editBookSpell,
 } from '../spellbookWindow.js';
 import { effectByKey, classicEffectSettings } from '../../systems/spell/spellEffects.js';   // the classic book's own source (spellbookWindow.js:"computed from the"); SB-FX: and the settings its effect popup reads
+import { effectKeyOf } from '../../systems/spell/effectKeys.js';
+import { resolveCastPayment } from '../../systems/spell/castPayment.js';
 import { t } from '../../systems/textManager.js';   // SB-FX: an effect's numbers in the player's language
 import { shownSpellName } from '../../systems/loot/loot.js';   // L10N3e: a stock spell's name in the player's language
 import { spellQuickslot, setSpellQuickslot, clearSpellQuickslot } from '../../systems/quickslots.js';   // HOTSLOT: the book is where a spell is slotted
@@ -111,7 +113,8 @@ let deleting = null;   // AUDIT 39: DeleteButton's deleteSpellIndex - the row th
  */
 export function effectWords(effect) {
   if (!effect) return null;
-  const key = `${effect.type},${effect.subType & 0xff}`;
+  const key = effectKeyOf(effect);
+  if (!key) return null;
   const template = effectByKey(key);
   if (!template) return { group: effectNotFoundText(), subgroup: key, parts: [] };
   const s = classicEffectSettings(effect);
@@ -218,9 +221,10 @@ function paint() {
   const rail = el('div', 'px-qrail');
   for (const r of rows) {
     if (hotbarAcceptsDrops()) spellIconPicture(r.spell?.icon, { box: SPELL_DRAG_BOX });   // UI2: warmed, so a drag starts with it
+    const rowPay = deps.entity ? resolveCastPayment(deps.entity, r.spell, r.cost) : null;
     const b = el('button', `px-qrow sb-row${r.i === picked ? ' on' : ''}`);
     b.append(el('span', 'px-c', '\u25c6'), document.createTextNode(r.name));
-    b.append(el('span', 'sb-cost', String(r.cost)));
+    b.append(el('span', 'sb-cost', rowPay?.custom ? rowPay.label : String(r.cost)));
     b._hotbarSpell = r.spell;   // DIAMOND-HB: point at it and press a hotbar key
     // HB1: a rail row DRAGS onto the hotbar under the window. A mouse
     // crosses at 4px, a finger on a hold, so a click is still a pick.
@@ -252,9 +256,16 @@ function paint() {
   const meta = el('div', 'px-qmeta');
   // AFFORDABLE OR NOT, which is the question a player opens this book
   // with. The classic answers it only by failing at the cast.
-  const short = Number.isFinite(magicka) && sel.cost > magicka;
-  meta.append(el('span', `px-qtimer${short ? ' urgent' : ''}`,
-    short ? `${sel.cost} spell points. Not enough magicka` : `${sel.cost} spell points`));
+  const selPay = deps.entity ? resolveCastPayment(deps.entity, sel.spell, sel.cost) : null;
+  if (selPay?.custom) {
+    const short = !selPay.ok;
+    meta.append(el('span', `px-qtimer${short ? ' urgent' : ''}`,
+      short ? `${selPay.label}. ${selPay.denyText || 'Cannot afford cast'}` : selPay.label));
+  } else {
+    const short = Number.isFinite(magicka) && sel.cost > magicka;
+    meta.append(el('span', `px-qtimer${short ? ' urgent' : ''}`,
+      short ? `${sel.cost} spell points. Not enough magicka` : `${sel.cost} spell points`));
+  }
   detail.append(meta);
   // THE TWO ICONS THE CLASSIC DRAWS, as the words they mean. This
   // window reads no ARENA2, and the classic only tells you these on

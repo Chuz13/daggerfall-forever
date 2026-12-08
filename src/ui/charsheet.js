@@ -33,7 +33,7 @@ import { totalGoldAmount } from '../systems/court.js';   // PlayerEntity.GetGold
 import { entityMaxEncumbrance, handToHandMinDamage, handToHandMaxDamage } from '../combat/formulas.js';   // U10; AUDIT 63 F34: CalculateHandToHandMin/MaxDamage
 import { STAT_KEYS_ORDER } from '../systems/chargen.js';
 import { statDescriptionRows } from '../systems/talk/talkMacros.js';   // ATTRMACRO1: SetTextTokens' macro pass over TEXT.RSC records 0..7
-import { SKILLS, SKILL_NAMES, skillValue, skillValueText, getSkillRecentlyIncreased, resetSkillsRecentlyRaised, skillName, allActiveSkillIds } from '../systems/skills.js';
+import { SKILLS, SKILL_NAMES, skillValue, skillValueText, getSkillRecentlyIncreased, resetSkillsRecentlyRaised, skillName, displaySkillName, allActiveSkillIds } from '../systems/skills.js';
 import { applyLevelUp, bonusPoolFor, LEVELUP_SKILL_SUM_PER_LEVEL } from '../systems/advancement.js';
 import { onlineLevelFraction } from '../systems/levelClimb.js';   // LEVEL-45
 import { refreshOnlineLayer } from '../systems/renownLayer.js';   // AUDIT LEVEL-EVEN L2-2: the rollout's points reach the online floor
@@ -896,7 +896,7 @@ export class CharSheet {
     // recently-raised row is pale BLUE here rather than the orange
     // DaggerfallHighlightTextColor (:54) this used to draw.
     visibleIds.forEach((id, i) =>
-      shadowText(renderer, font, `${skillName(id)} ${skillValueText(e, id)}%`,   // AUDIT 65 CV-1: GetSkillSummary's value token is GetLiveSkillValue (TextProvider.cs:503), not the permanent array
+      shadowText(renderer, font, `${displaySkillName(id)} ${skillValueText(e, id)}%`,   // AUDIT 65 CV-1: GetSkillSummary's value token is GetLiveSkillValue (TextProvider.cs:503), not the permanent array
         m, x + 4 + (twoColumn && i % 2 ? 136 : 0), y + 13 + (twoColumn ? Math.floor(i / 2) : i) * 9,
         { color: getSkillRecentlyIncreased(e, id) ? SKILL_DIALOG_HIGHLIGHT_COLOR : isMasteredSkill(e, id) ? [0.95, 0.84, 0.48, 1] : [0.9, 0.9, 0.85, 1] }));   // SOFTCAP4: a mastered skill in gold
     if (showHth) {

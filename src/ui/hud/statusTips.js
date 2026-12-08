@@ -116,6 +116,14 @@ export const ENTRY_WORDS = Object.freeze({
   openArmed: () => null,
   lockArmed: () => null,
 });
+
+const _customEntryWords = new Map();
+export function registerStatusTip(kind, fn) {
+  if (typeof kind === 'string' && kind && typeof fn === 'function') _customEntryWords.set(kind, fn);
+}
+export function unregisterStatusTip(kind) {
+  _customEntryWords.delete(kind);
+}
 /** An entry kind with no sentence of its own, said from its name ("waterWalkingSilent" - "Water walking silent"). */
 export const kindSaid = (kind) => {
   const s = String(kind ?? '')
@@ -163,7 +171,18 @@ export function spellTipLines(entity, bundleId) {
         continue;
       }
     }
-    const say = Object.hasOwn(ENTRY_WORDS, a.kind) ? ENTRY_WORDS[a.kind](a) : kindSaid(a.kind);
+    let say = null;
+    if (_customEntryWords.has(a.kind)) {
+      try {
+        say = _customEntryWords.get(a.kind)(a);
+      } catch {
+        say = null;
+      }
+    } else if (Object.hasOwn(ENTRY_WORDS, a.kind)) {
+      say = ENTRY_WORDS[a.kind](a);
+    } else {
+      say = kindSaid(a.kind);
+    }
     if (say && !out.includes(say)) out.push(say);
   }
   return out;

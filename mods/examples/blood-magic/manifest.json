@@ -1,0 +1,52 @@
+{
+  "id": "blood-magic",
+  "name": "Blood Magic",
+  "version": "1.0.0",
+  "author": "13",
+  "description": "Adds the Hemomancy (Blood Magic) school governed by Endurance: 6 Spellmaker effects, 8 spells, blood-casting HP costs, bleed finishers, and MCM settings.",
+  "enabled": false,
+  "locales": "locales.json",
+  "entry": "plugin.js",
+  "data": {
+    "spells": "spells.json"
+  },
+  "settings": [
+    {
+      "key": "hpCostScale",
+      "type": "number",
+      "label": "Blood HP Cost Multiplier",
+      "labelKey": "bm.cfg.hpCostScale",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.25,
+      "default": 1
+    },
+    {
+      "key": "nonLivingMult",
+      "type": "number",
+      "label": "Damage vs Undead/Constructs",
+      "labelKey": "bm.cfg.nonLivingMult",
+      "min": 0.25,
+      "max": 1,
+      "step": 0.25,
+      "default": 0.5
+    },
+    {
+      "key": "pactHpRatio",
+      "type": "number",
+      "label": "Sanguine Pact HP/SP Ratio",
+      "labelKey": "bm.cfg.pactHpRatio",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.25,
+      "default": 1
+    },
+    {
+      "key": "grantStarterSpell",
+      "type": "boolean",
+      "label": "Grant Bloodletting on Start",
+      "labelKey": "bm.cfg.grantStarterSpell",
+      "default": false
+    }
+  ]
+}

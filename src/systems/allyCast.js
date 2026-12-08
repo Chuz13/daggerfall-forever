@@ -21,6 +21,7 @@
 // "Spells from strangers" switch is on (STRANGER_CAST_TYPES below). A crafted frame carrying Damage Health or Paralyze
 // lands nothing from anyone. So friendly fire is off by construction, and the relay never has to judge a spell.
 import { MAX_EFFECTS_PER_SPELL, SPELL_ICON_COUNT } from './spell/spellMaker.js';
+import { effectKeyOf, isRealEffect } from './spell/effectKeys.js';
 import { TOUCH_RANGE, TOUCH_SPHERE_CAST_RADIUS } from './spellcast.js';
 import { CAST_LEVEL_MAX } from '../net/wire.js'; // PEER-CAST: the frame's level bound, clamped to at the sender
 
@@ -48,14 +49,27 @@ export const ALLY_CAST_TYPES = Object.freeze(
   new Set([3, 8, 9, 10, 13, 14, 15, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 35, 39, 44]),
 );
 
+const _customBeneficialKeys = new Set();
+export function registerBeneficialEffectKey(key) {
+  if (typeof key === 'string' && key.trim()) _customBeneficialKeys.add(key.trim());
+}
+export function unregisterBeneficialEffectKey(key) {
+  _customBeneficialKeys.delete(key);
+}
+
 /** An effect entry that is one of the beneficial families (an empty slot, type -1, is neither). */
-export const allyEffect = (e) => !!e && Number.isInteger(e.type) && e.type >= 0 && ALLY_CAST_TYPES.has(e.type);
+export const allyEffect = (e) => {
+  if (!e) return false;
+  if (Number.isInteger(e.type) && e.type >= 0 && ALLY_CAST_TYPES.has(e.type)) return true;
+  const k = effectKeyOf(e);
+  return k ? _customBeneficialKeys.has(k) : false;
+};
 
 /** Whether a spell may be cast on an ally at all: it carries at least one real effect and EVERY real effect is
  *  beneficial - a Heal + Damage Health spell is not a gift, and goes the ordinary way. */
 export function allyCastable(spell) {
   const fx = Array.isArray(spell?.effects)
-    ? spell.effects.filter((e) => e && Number.isInteger(e.type) && e.type >= 0)
+    ? spell.effects.filter(isRealEffect)
     : [];
   return fx.length > 0 && fx.every(allyEffect);
 }

@@ -18,7 +18,18 @@ const EFFECT_FIELDS = Object.freeze(['type', 'subType', 'durationBase', 'duratio
 const RECORD_FIELDS = Object.freeze({ spellName: 'name', element: 'element', rangeType: 'rangeType', cost: 'cost', index: 'index', icon: 'icon' });
 
 const blankEffect = () => Object.fromEntries(EFFECT_FIELDS.map((k) => [k, 0]));
-const effectOf = (item) => { const e = blankEffect(); for (const k of EFFECT_FIELDS) if (Number.isInteger(item?.[k])) e[k] = item[k]; return e; };
+const effectOf = (item) => {
+  const e = blankEffect();
+  for (const k of EFFECT_FIELDS) if (Number.isInteger(item?.[k])) e[k] = item[k];
+  if (typeof item?.key === 'string' && item.key.trim()) {
+    e.key = item.key.trim();
+    if (!Number.isInteger(item.type) || item.type < 0) {
+      e.type = -1;
+      e.subType = -1;
+    }
+  }
+  return e;
+};
 
 const _assets = [];
 /** A mod's `SpellRecords.json` (its parsed list), merged in the order mods register - DFU's mod order. */
@@ -42,6 +53,12 @@ export function spellRecordFromJson(item, base = null) {
     r[field] = field === 'name' ? String(item[json]) : item[json];
   }
   if (Array.isArray(item.effects)) r.effects = item.effects.map(effectOf);
+  if (typeof item.customSchool === 'string' && item.customSchool.trim()) r.customSchool = item.customSchool.trim();
+  if (item.modSpell === true) r.modSpell = true;
+  if (typeof item.modId === 'string' && item.modId.trim()) r.modId = item.modId.trim();
+  if (Array.isArray(item.vendorGroups)) r.vendorGroups = [...item.vendorGroups];
+  if (Array.isArray(item.tags)) r.tags = [...item.tags];
+  if (item.castMeta && typeof item.castMeta === 'object') r.castMeta = structuredClone(item.castMeta);
   return r;
 }
 

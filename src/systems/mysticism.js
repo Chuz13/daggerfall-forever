@@ -342,11 +342,21 @@ export const ENDABLE_KINDS = Object.freeze(
     ...Object.values(BUFF_KINDS).filter((k) => k !== 'silenced'),
   ]),
 );
+const _customEndableKinds = new Set();
+export function registerEndableKind(kind) {
+  if (typeof kind === 'string' && kind) _customEndableKinds.add(kind);
+}
+export function unregisterEndableKind(kind) {
+  _customEndableKinds.delete(kind);
+}
 /** Whether a live bundle (liveBundles') is the player's to end. */
 export function canEndBundle(bundle) {
   if (!bundle || bundle.bundleType === 'HeldMagicItem') return false;
   const entries = bundle.entries ?? [];
-  return entries.length > 0 && entries.every((a) => !a.bundleDuel && !a.permanent && ENDABLE_KINDS.has(a.kind));
+  return (
+    entries.length > 0 &&
+    entries.every((a) => !a.bundleDuel && !a.permanent && (ENDABLE_KINDS.has(a.kind) || _customEndableKinds.has(a.kind)))
+  );
 }
 /** BUFF-END: end one - every entry of the bundle, as Dispel Magic takes a self-cast one (dispelBundle, no roll) and
  *  without its line. Removal is the port's End() (effects.js: what an effect does is read from the list). Answers the

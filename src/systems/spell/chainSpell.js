@@ -3,6 +3,7 @@
 // Leaf module (only imports textManager.js) so spellMaker.js, spellcast.js, and UI can import it cycle-free.
 
 import { t } from '../textManager.js';
+import { isRealEffect } from './effectKeys.js';
 
 export const CHAIN_RANGE_TYPE = 5;
 export const CHAIN_COST_MULT = 2.25;
@@ -54,7 +55,7 @@ export function scaleSpellForChainHop(spell, hopIndex) {
   return {
     ...spell,
     effects: (spell.effects ?? []).map((e) => {
-      if (!e || e.type < 0) return e;
+      if (!isRealEffect(e)) return e;
       const baseLow = scalePos(e.magnitudeBaseLow);
       const baseHigh = Math.max(baseLow, scalePos(e.magnitudeBaseHigh));
       const lvlBase = scalePos(e.magnitudeLevelBase);

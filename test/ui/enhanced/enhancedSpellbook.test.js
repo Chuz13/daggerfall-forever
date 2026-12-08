@@ -168,7 +168,7 @@ test('PX23 book: the pixel family\'s own bones, and no invented furniture', () =
   // The cost rides the rail row, right-aligned in brass - the classic's
   // "cost - name" as a column, which reads better than a prefix.
   assert.match(css, /\.sb-shell \.sb-cost, \.cr-shell \.sb-cost \{ margin-left: auto; color: var\(--brass\);/);
-  assert.match(book, /b\.append\(el\('span', 'sb-cost', String\(r\.cost\)\)\);/);
+  assert.match(book, /b\.append\(el\('span', 'sb-cost', .*String\(r\.cost\)\)\);/);
 });
 
 // ── PX23b: THE SAME LOVE (Mac: "revisit the spell UI") ────────────

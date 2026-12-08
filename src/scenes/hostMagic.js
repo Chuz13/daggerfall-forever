@@ -53,10 +53,12 @@ import { corpsePrefabStruck, corpsePrefabBodies } from './corpseMarker.js';   //
 import { toBoxLocal } from '../systems/naval/navalBallistics.js';   // SERPENT4: a missile inside a box mark
 import { silenceBlocksCast, silencedText, pressButtonToFireSpellText, DOOR_SPELL_TEXT, SOUL_TRAP_TEXT } from '../systems/mysticism.js';
 import { calculateCastCost, castSchool, EFFECT_COST_TABLE, getEffectCostEntry } from '../systems/spellcost.js';   // SCHOOLS3: castSchool - the school a signature spell teaches
+import { isRealEffect, isCustomStringEffectKey, effectKeyOf } from '../systems/spell/effectKeys.js';
+import { resolveCastPayment, spendCastPayment, refundCastPayment } from '../systems/spell/castPayment.js';
 import { tellSpellLanded } from '../systems/spell/spellPower.js';   // SCHOOLS3: my spell landed - the paths' riders answer it
 import '../systems/arcanePowers.js';   // AUDIT SCHOOLS L2 F8: what the paths DO, registered with THE ONE CAST ENGINE every page builds - the standalone dungeon page (scenes/dungeon.js) had their price and potency and none of their powers
 import '../systems/firmamentPowers.js';   // FIRM1: what the Firmament DOES, registered with the one cast engine every page builds, as the paths' are
-import { applySpell, spellReflectedText, hasActiveEffect, isSoulTrapEffect, spellSways } from '../systems/effects.js';   // WBX7: a soul trap meets the court's boss too
+import { applySpell, spellReflectedText, hasActiveEffect, isSoulTrapEffect, spellSways, getCustomEffectRuntime } from '../systems/effects.js';   // WBX7: a soul trap meets the court's boss too
 import { castCorpseExplosion } from '../systems/necromancy/necromanticSpells.js';
 import { corpsesNear } from '../systems/necromancy/corpseRegistry.js';
 import { spellToFoeOwner } from '../systems/enchantments.js';   // RPT1026-FIGHTS (TRAP-TO-OWNER): the session's door to a foe another player runs
@@ -333,7 +335,7 @@ export function createPlayerMagic({
   /** AUDIT SCHOOLS L1 M6: what a landing's damage could take - never past the health the body held before it. */
   const tookOf = (r, before) => { const d = Number.isFinite(r?.damage) ? r.damage : 0; return Number.isFinite(before) ? Math.max(0, Math.min(d, before)) : d; };
   /** AUDIT SCHOOLS: a release's token - `{ cost }`, the magicka the ready charged (0 for a free one). */
-  const newCast = (cost) => ({ cost: Number.isFinite(cost) && cost > 0 ? cost : 0 });
+  const newCast = (cost, paid = null) => ({ cost: Number.isFinite(cost) && cost > 0 ? cost : 0, ...(paid ? { paid } : {}) });
   /** GIFT-QUIET (systems/allyCast.js GIFT_LINE_QUIET_S): a gift's line - an armed ready's, a caster's - said at most once
    *  in the window (createGiftLineGate); `fresh` says it whatever the window. */
   const giftGate = createGiftLineGate(giftClockMs);
@@ -350,7 +352,7 @@ export function createPlayerMagic({
     let why = null;
     try { why = castRefusal?.() ?? null; } catch { why = null; }
     if (!why) return false;
-    readiedSpell = null; readiedFree = false; readiedCost = 0;
+    readiedSpell = null; readiedFree = false; readiedCost = 0; readiedPayment = null;
     say(why);
     return true;
   }
@@ -360,7 +362,7 @@ export function createPlayerMagic({
     let why = null;
     try { why = spellRefusal?.(sp) ?? sandSpellRefusal(sp) ?? pvpSpellRefusal(sp); } catch { why = null; }   // AUDIT ARENA-LADDER: and the sand's kit law, in every host (systems/arena/arenaKit.js); PVP-RULES: and the flag's (systems/wild/pvpRules.js)
     if (!why) return false;
-    readiedSpell = null; readiedFree = false; readiedCost = 0;
+    readiedSpell = null; readiedFree = false; readiedCost = 0; readiedPayment = null;
     say(why);
     return true;
   }
@@ -583,6 +585,7 @@ export function createPlayerMagic({
   // the one quoted and gated at ready. Cleared wherever readiedSpell
   // is cleared, as DFU zeroes it at :342, :394, :2088 and :2141.
   let readiedCost = 0;
+  let readiedPayment = null;
   // AUDIT 23 (magic-5): DFU's lastReadySpellCastingCost - set on every
   // player cast, read by the absorption refund cap when the player's
   // own spell lands back on them (EntityEffectManager.cs:600-604).
@@ -1030,9 +1033,9 @@ export function createPlayerMagic({
         const activeFx = (spell?.effects ?? []).filter((e) => e && Number.isInteger(e.type) && e.type >= 0);
         const shiftOnly = activeFx.length > 0 && activeFx.every((e) => e.type === 62 && (e.subType & 0xff) === 255);
         if (shiftOnly && caster?.entity === playerEntity) {
-          const spent = caster.cast?.cost ?? 0;
-          if (spent > 0) {
-            playerEntity.magicka = Math.min(playerEntity.maxMagicka ?? Infinity, (playerEntity.magicka ?? 0) + spent);
+          const spent = caster.cast?.paid ?? { magicka: caster.cast?.cost ?? 0 };
+          if ((spent.magicka ?? 0) > 0 || (spent.health ?? 0) > 0 || (spent.fatigue ?? 0) > 0) {
+            refundCastPayment(playerEntity, spent);
             surfacePlayer();
           }
         }
@@ -1306,7 +1309,7 @@ export function createPlayerMagic({
   // cast sound at the player.
   function tallyCastSkills(sp) {
     for (const e of sp.effects) {
-      if (e.type < 0) continue;
+      if (!isRealEffect(e)) continue;
       if (!getEffectCostEntry(e) && !sp?.customSchool) continue;
       tallySkill(playerEntity, castSchool(playerEntity, sp, e), 1);   // SCHOOLS3: a signature spell teaches its path's schools
     }
@@ -1416,7 +1419,7 @@ export function createPlayerMagic({
     const eye = lastAim ? lastAim.eye : p.eye;
     const dir = lastAim ? lastAim.dir : p.dir;
     // :2141 - readySpellDoesNotCostSpellPoints clears with the ready.
-    const done = (v) => { lastSpell = sp; onCastReadySpell?.(sp); if (v) tellPlayerCast(playerEntity, sp, cost); readiedSpell = null; readiedFree = false; readiedCost = 0; return v; };   // :2136-2141 (lastSpell = readySpell, the raise, then the clear); EG15: a cast that left the hands told with its cost, beside the raise - every host builds this one engine
+    const done = (v) => { lastSpell = sp; onCastReadySpell?.(sp); if (v) tellPlayerCast(playerEntity, sp, cost); readiedSpell = null; readiedFree = false; readiedCost = 0; readiedPayment = null; return v; };   // :2136-2141 (lastSpell = readySpell, the raise, then the clear); EG15: a cast that left the hands told with its cost, beside the raise - every host builds this one engine
     // ALLY-CAST: THE PARTY MATE UNDER THE CROSSHAIR takes a beneficial CasterOnly, ByTouch or SingleTargetAtRange
     // cast - the port's own targeting (systems/allyCast.js, a recorded departure): a CasterOnly Heal read off a
     // friend is a touch on them, not on me. The spell is spent as any cast is (the magicka went at the cast, the
@@ -1456,15 +1459,15 @@ export function createPlayerMagic({
       giftFx(sp, bodyMid(mine));   // IMPACTFX
       return done(true);
     }
-    const cast = newCast(cost);   // AUDIT SCHOOLS: this release's token, carried by every landing of it
+    const cast = newCast(p.paid?.magicka ?? cost, p.paid ?? null);   // AUDIT SCHOOLS: this release's token, carried by every landing of it
     if (sp.rangeType === 0) {
       // S7: CasterOnly applies to SELF (Balyna's Balm heals) - no
       // missile; AssignBundle at :2117.
       tallyCastSkills(sp);
       if (sp.pvpKit) declareKitSelf(sp.pvpKit);   // PVP-VITALS: the referee pays for it and credits its heal
       const r = applySpellToPlayer(sp, castingLevel(playerEntity), playerCaster(cast));
-      if (r?.sutureCadaverFailed && cost > 0) {
-        playerEntity.magicka = Math.min(playerEntity.maxMagicka ?? Infinity, (playerEntity.magicka ?? 0) + cost);
+      if (r?.sutureCadaverFailed) {
+        refundCastPayment(playerEntity, p.paid ?? { magicka: cost });
       }
       if (r?.massAnimateDead > 0 && eye) {
         const fxR = Math.max(2, Math.min(30, r.massAnimateDeadRadius ?? EXPLOSION_RADIUS));
@@ -1501,8 +1504,8 @@ export function createPlayerMagic({
       else if (hasNecroTouch(sp)) {
         playerEntity.necroTargetPos = alongAim(eye, dir, 2.0);
         const r = applySpellToPlayer({ ...sp, rangeType: 0 }, castingLevel(playerEntity), playerCaster(cast));
-        if (r?.sutureCadaverFailed && cost > 0) {
-          playerEntity.magicka = Math.min(playerEntity.maxMagicka ?? Infinity, (playerEntity.magicka ?? 0) + cost);
+        if (r?.sutureCadaverFailed) {
+          refundCastPayment(playerEntity, p.paid ?? { magicka: cost });
         }
       }
       // IMPACTFX: the touch, seen where it met - a heal rising at whoever took it, the element's small spray on a foe
@@ -1622,8 +1625,11 @@ export function createPlayerMagic({
     // single frame of hand motion has run.
     // DecreaseMagicka -> SetMagicka clamps at 0 (DaggerfallEntity.cs:374-381
     // `Mathf.Clamp(amount, 0, MaxMagicka)`), it never refuses the cast.
-    playerEntity.magicka = Math.max(0, (playerEntity.magicka ?? 0) - cost);
-    const parked = { cost, eye: eye ? [...eye] : null, dir: dir ? [...dir] : null };
+    const spent = readiedFree
+      ? { magicka: 0, health: 0, fatigue: 0 }
+      : spendCastPayment(playerEntity, readiedPayment ?? { magicka: cost, health: 0, fatigue: 0 });
+    if (spent.health > 0 || spent.fatigue > 0) surfacePlayer();
+    const parked = { cost: spent.magicka, paid: spent, eye: eye ? [...eye] : null, dir: dir ? [...dir] : null };
     // :430-435 - the player's arm plays the animation and blocks
     // further casting until it releases.
     if (startCastAnim && startCastAnim(sp, () => releaseFrame(parked))) {
@@ -1656,19 +1662,38 @@ export function createPlayerMagic({
     // in motion, and unlike the silence arm this one does NOT clear the
     // spell already readied: DFU returns false before touching a field.
     if (castInProgress) return false;
+    if (!free && Array.isArray(sp?.effects)) {
+      const realEffects = sp.effects.filter(isRealEffect);
+      if (
+        realEffects.length > 0 &&
+        realEffects.every((e) => {
+          const k = effectKeyOf(e);
+          return isCustomStringEffectKey(k) && !getCustomEffectRuntime(k);
+        })
+      ) {
+        readiedSpell = null;
+        readiedCost = 0;
+        readiedPayment = null;
+        say(t('spell.modUnavailable', 'This spell requires an inactive mod.'));
+        return false;
+      }
+    }
     // :326-328 - CalculateTotalEffectCosts runs ONCE, here, and the
     // number is STORED in readySpellCastingCost. Every later reader
     // (the :337 gate, the :423-425 spend) reads the stored number.
-    const spellPointCost = free ? 0 : calculateCastCost(sp, playerEntity).sp;
-    if (!free && (playerEntity.magicka ?? 0) < spellPointCost) {
+    const costRes = free ? { sp: 0, freeCast: false } : calculateCastCost(sp, playerEntity);
+    const payment = resolveCastPayment(playerEntity, sp, costRes.sp, { free, isFreeCast: !!costRes.freeCast });
+    if (!free && !payment.ok) {
       readiedSpell = null;
       readiedCost = 0;   // :341-342
-      say(localizedText('youDontHaveTheSpellPoints', "You don't have the spell points."));   // :339
+      readiedPayment = null;
+      say(payment.denyText || localizedText('youDontHaveTheSpellPoints', "You don't have the spell points."));   // :339
       return false;
     }
     readiedSpell = sp;
     readiedFree = free;
-    readiedCost = spellPointCost;
+    readiedCost = payment.magicka;
+    readiedPayment = payment;
     mwFx.prepare(sp);   // MW-SPELLFX1: its visuals load while it waits, so the cast is not a frame late
     onNewReadySpell?.(sp);   // :348 - after the assignment, before the CasterOnly instant cast
     if (sp.rangeType === 0) {
@@ -1860,8 +1885,8 @@ export function createPlayerMagic({
         if (m.fromPlayer !== false && !m.visual && (m.spell?.effects ?? []).some((e) => e && (e.type === 47 || e.type === 55))) {
           playerEntity.necroTargetPos = impact;
           const r = applySpellToPlayer({ ...m.spell, rangeType: 0 }, castingLevel(playerEntity), playerCaster(m.cast ?? null));
-          if (r?.sutureCadaverFailed && m.cast?.cost > 0) {
-            playerEntity.magicka = Math.min(playerEntity.maxMagicka ?? Infinity, (playerEntity.magicka ?? 0) + m.cast.cost);
+          if (r?.sutureCadaverFailed && m.cast) {
+            refundCastPayment(playerEntity, m.cast.paid ?? { magicka: m.cast.cost ?? 0 });
           }
           showImpactFlash(m, impact);
           retireMissile(m);
@@ -2114,7 +2139,7 @@ export function createPlayerMagic({
      *  cost with them (the port keeps the cost beside the ready). */
     abortReadySpell() {
       if (!readiedSpell) return false;
-      readiedSpell = null; readiedFree = false; readiedCost = 0;
+      readiedSpell = null; readiedFree = false; readiedCost = 0; readiedPayment = null;
       if (pendingClickCast) setPending(false);   // AUDIT SPELL-HAND L4-6: and the press waiting for it
       return true;
     },
@@ -2323,11 +2348,11 @@ export function createPlayerMagic({
     // click back outside) or destroyed with the dungeon's, the item's condition spent and no spell cast.
     handReadyTo(other) {
       if (!readiedSpell || !other?.takeReady) return false;
-      other.takeReady({ sp: readiedSpell, free: readiedFree, cost: readiedCost, pending: pendingClickCast });   // AUDIT SPELL-HAND L4-6: a press waiting on a blow crosses with its spell
-      readiedSpell = null; readiedFree = false; readiedCost = 0; pendingClickCast = false;
+      other.takeReady({ sp: readiedSpell, free: readiedFree, cost: readiedCost, payment: readiedPayment, pending: pendingClickCast });   // AUDIT SPELL-HAND L4-6: a press waiting on a blow crosses with its spell
+      readiedSpell = null; readiedFree = false; readiedCost = 0; readiedPayment = null; pendingClickCast = false;
       return true;
     },
-    takeReady({ sp = null, free = false, cost = 0, pending = false } = {}) { readiedSpell = sp; readiedFree = !!sp && !!free; readiedCost = sp ? cost : 0; setPending(!!sp && !!pending); },
+    takeReady({ sp = null, free = false, cost = 0, payment = null, pending = false } = {}) { readiedSpell = sp; readiedFree = !!sp && !!free; readiedCost = sp ? cost : 0; readiedPayment = sp ? payment : null; setPending(!!sp && !!pending); },
     allyInReach,   // AUDIT ALLY-CAST A5: the plaque's question, answered by THIS engine's pick and collider
     setReadiedByIndex(index, spellsByIndex) {
       // S1: a MADE spell has no SPELLS.STD index (it carries a
@@ -2343,11 +2368,13 @@ export function createPlayerMagic({
       // :327-328, so a restored ready is priced at restore time rather
       // than re-priced at the click.
       readiedCost = readiedSpell ? calculateCastCost(readiedSpell, playerEntity).sp : 0;
+      readiedPayment = readiedSpell ? resolveCastPayment(playerEntity, readiedSpell, readiedCost) : null;
     },
     setReadied(sp) {
       readiedSpell = sp ?? null;
       readiedFree = false;
       readiedCost = readiedSpell ? calculateCastCost(readiedSpell, playerEntity).sp : 0;   // :327-328
+      readiedPayment = readiedSpell ? resolveCastPayment(playerEntity, readiedSpell, readiedCost) : null;
     },
     /** SPELLFX1: another player's cast, DRAWN (the Unity co-op's RpcPlayPlayerSpellCastVisual): a ranged cast flies as
      *  a missile of its element from their eye along their aim, and a touch, self or area cast flashes where it went

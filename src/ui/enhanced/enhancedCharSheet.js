@@ -83,6 +83,7 @@ import {
   skillValueText,
   skillModOf,
   skillName,
+  displaySkillName,
   allActiveSkillIds,
   permanentSkillValue,
   isSkillActive,
@@ -265,7 +266,7 @@ export function sheetModel(entity) {
                       : 'No slot left';
             return {
               id,
-              name: skillName(id),
+              name: displaySkillName(id),
               value,
               mastered,
               candidate,

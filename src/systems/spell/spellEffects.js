@@ -36,6 +36,7 @@
 
 import { localizedStrings, localizedTable } from '../textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language
 import { playerEntity } from '../../characters/playerEntity.js';
+import { effectKeyOf } from './effectKeys.js';
 
 /** The 8 attributes in DFCareer.Stats order - note PERSONALITY is 5,
  *  ahead of Speed, which is the order the classic subType uses. */
@@ -470,8 +471,9 @@ export const isNecroEffect = (type, subType) => {
 const _customEffects = new Map();
 
 export function registerCustomSpellEffect({
-  type,
-  subType = 255,
+  key: customKey = null,
+  type = -1,
+  subType = -1,
   group,
   subgroup = '',
   supports = [],
@@ -480,16 +482,24 @@ export function registerCustomSpellEffect({
   descriptionLines = null,
   getGroup = null,
   getSubgroup = null,
+  targetMode = 'all',
+  magicOnly = true,
+  beneficial = false,
+  tags = [],
 }) {
-  const key = `${type},${subType}`;
+  const key = typeof customKey === 'string' && customKey.trim() ? customKey.trim() : `${type},${subType}`;
+  const effType = typeof customKey === 'string' && customKey.trim() && !(Number.isInteger(type) && type >= 0) ? -1 : type;
+  const effSubType = typeof customKey === 'string' && customKey.trim() && !(Number.isInteger(type) && type >= 0) ? -1 : subType;
   const supportSet = new Set(supports);
   const hasDuration = supportSet.has('duration') || supportSet.has('D');
   const hasChance = supportSet.has('chance') || supportSet.has('C');
   const hasMagnitude = supportSet.has('magnitude') || supportSet.has('M');
+  const normalizedTargetMode = targetMode === 'self' || targetMode === 'other' ? targetMode : 'all';
+  const normalizedTags = Object.freeze(Array.isArray(tags) ? tags.filter((x) => typeof x === 'string' && x.trim()) : []);
   const rec = {
     key,
-    type,
-    subType,
+    type: effType,
+    subType: effSubType,
     get group() {
       if (typeof getGroup === 'function') {
         try {
@@ -527,6 +537,10 @@ export function registerCustomSpellEffect({
     craftable: Boolean(craftable),
     isActive: typeof isActive === 'function' ? isActive : null,
     descriptionLines: descriptionLines ?? null,
+    targetMode: normalizedTargetMode,
+    magicOnly: Boolean(magicOnly),
+    beneficial: Boolean(beneficial),
+    tags: normalizedTags,
   };
   _customEffects.set(key, rec);
   return rec;
@@ -727,7 +741,8 @@ export const SPELLBOOK_DESCRIPTION_IDS = new Map([
  *  box reads "Duration: 1 + 1 per 1 level(s)" in DFU - so the
  *  unsupported ones are the defaults, not the record's zeros. */
 export function classicEffectSettings(e) {
-  const t = e ? effectByKey(`${e.type},${e.subType & 0xff}`) : null;
+  const key = effectKeyOf(e);
+  const t = key ? effectByKey(key) : null;
   const s = {
     durationBase: 1,
     durationPlus: 1,

@@ -597,3 +597,43 @@ test('End-to-end contracts for all 8 Chronomancy spells + HUD statusTips + 26 lo
     }
   }
 });
+
+test('Chronomancy disabled save-load and pref toggle strip active chrono effects while keeping vanilla effects', () => {
+  registerBuiltinChronomancy();
+  setPref('dffChronomancy', true);
+
+  playerEntity.activeEffects = [
+    { kind: 'chronoHaste', magnitude: 30, roundsRemaining: 4 },
+    { kind: 'chronoSlow', roundsRemaining: 3 },
+    { kind: 'chronoStasis', roundsRemaining: 2 },
+    { kind: 'shield', roundsRemaining: 5, shieldRemaining: 15 },
+  ];
+
+  const snap = snapshotPlayer(playerEntity);
+
+  // Toggling dffChronomancy off strips chrono effects from playerEntity immediately
+  setPref('dffChronomancy', false);
+  assert.equal(playerEntity.activeEffects.some((a) => a.kind.startsWith('chrono')), false);
+  assert.equal(playerEntity.activeEffects.some((a) => a.kind === 'shield'), true);
+
+  // Restoring a snapshot taken with Chronomancy active while dffChronomancy is OFF strips chrono effects
+  const restored = {
+    name: 'ChronoMage',
+    level: 5,
+    health: 80,
+    maxHealth: 80,
+    magicka: 100,
+    maxMagicka: 100,
+    fatigue: 60,
+    stats: { strength: 50, intelligence: 60, willpower: 70, agility: 50, endurance: 50, personality: 50, speed: 50, luck: 50 },
+    skills: new Array(35).fill(30),
+    skillUses: new Array(35).fill(0),
+    customSkills: {},
+    activeEffects: [],
+    spells: [],
+    items: [],
+  };
+  restorePlayer(restored, snap, null);
+  assert.equal(restored.activeEffects.length, 1);
+  assert.equal(restored.activeEffects[0].kind, 'shield');
+});

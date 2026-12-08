@@ -608,6 +608,16 @@ export function jumpSpeedMultiplier(entity) {
 
 // ---- CSF: dual-key skill lookup & classification helpers ----
 
+function formatUnregisteredSkillId(id) {
+  const colon = id.indexOf(':');
+  const slug = colon >= 0 ? id.slice(colon + 1) : id;
+  const label = slug
+    .replace(/[_-]+/g, ' ')
+    .trim()
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+  return label || id;
+}
+
 export function skillName(id) {
   if (typeof id === 'number') return SKILL_NAMES[id] ?? '';
   if (typeof id === 'string') {
@@ -623,6 +633,13 @@ export function skillName(id) {
     return def?.name ?? id;
   }
   return '';
+}
+
+export function displaySkillName(id) {
+  if (typeof id === 'string' && !getSkillDef(id)) {
+    return formatUnregisteredSkillId(id);
+  }
+  return skillName(id);
 }
 
 export function skillCustomDescription(id) {

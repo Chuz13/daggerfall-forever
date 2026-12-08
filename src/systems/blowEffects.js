@@ -205,6 +205,13 @@ export function tickBleed(entity, hurt, now = tacticsNow()) {
   return dealt;
 }
 
+/** Clear any active wound bleed on `entity`. */
+export function clearBleed(entity) {
+  if (!entity || !entity.bleed) return false;
+  entity.bleed = null;
+  return true;
+}
+
 /** AUDIT TELL L2: a load - the queue, the knockdown and its guard forgotten, and `entity`'s bleed ended (the last
  *  game's landings are nobody's in this one; save.js restorePlayer). The motor's own are its placement's (spawn). */
 export function resetBlowEffects(entity = null) {

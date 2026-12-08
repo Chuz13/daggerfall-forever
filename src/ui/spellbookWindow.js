@@ -139,6 +139,8 @@ import {
   TARGET_DESCRIPTIONS, ELEMENT_DESCRIPTIONS, targetDescriptionOf,
 } from './spell/spellIcons.js';
 import { effectByKey, spellBookDescriptionId, effectMacroSource, portEffectDescription } from '../systems/spell/spellEffects.js';
+import { effectKeyOf, isRealEffect } from '../systems/spell/effectKeys.js';
+import { resolveCastPayment } from '../systems/spell/castPayment.js';
 import { expandRowValues, sourceValues } from '../systems/quest/questMacros.js';   // MACRO-5: the effect popup's source
 import { calculateTradePrice } from '../systems/shopStock.js';
 import { ROW_SPACING, SELECTED_TEXT_COLOR } from './listPicker.js';   // ListBox.cs:36-37 and DaggerfallUI.cs:62 - one home each
@@ -246,7 +248,7 @@ const lerpGrey = (c) => c.map((v, i) => (i === 3 ? v : v + (0.5 - v) * DESATURAT
 /** The effect slots a record really carries: the reader keeps three
  *  and marks the unused ones type -1, where DFU's converted bundle
  *  simply has fewer (:552-560 walks Effects.Length). */
-export const spellEffects = (spell) => (spell?.effects ?? []).filter((e) => e && e.type >= 0);
+export const spellEffects = (spell) => (spell?.effects ?? []).filter(isRealEffect);
 
 /** PopulateSpellsList's row text (:271) and its free-cast quirk
  *  (:266-267). L10N3e: the bundle's Name, which DFU gave a stock spell
@@ -371,10 +373,15 @@ export class SpellbookWindow {
     const available = this.buyMode ? null : (this.deps.entity?.magicka ?? null);
     this._rows = list.map((spell) => {
       const cost = spellPointCost(spell, this.deps.castCost);
+      const payment = !this.buyMode && this.deps.entity ? resolveCastPayment(this.deps.entity, spell, cost) : null;
+      const customCost = !!payment?.custom;
       return {
-        spell, cost, text: spellRowText(spell, cost),
+        spell,
+        cost,
+        payment,
+        text: customCost ? `${payment.label} - ${shownSpellName(spell)}` : spellRowText(spell, cost),
         // Desaturate what the player cannot afford (:268-275)
-        dim: available != null && available < cost,
+        dim: customCost ? !payment.ok : available != null && available < cost,
       };
     });
     if (preservePosition) {
@@ -565,7 +572,8 @@ export class SpellbookWindow {
     const effects = spellEffects(this.selected);
     const e = effects[slot];
     if (!e) return ['', ''];
-    const key = `${e.type},${e.subType & 0xff}`;
+    const key = effectKeyOf(e);
+    if (!key) return ['', ''];
     const template = effectByKey(key);
     if (!template) return [effectNotFoundText(), key];
     return [template.group, template.subgroup ?? ''];
@@ -962,7 +970,8 @@ export class SpellbookWindow {
   _effectDescription(slot) {
     const e = spellEffects(this.selected)[slot];
     if (!e) return null;
-    const key = `${e.type},${e.subType & 0xff}`;
+    const key = effectKeyOf(e);
+    if (!key) return null;
     const id = spellBookDescriptionId(key);
     if (id == null) { const own = portEffectDescription(key); return own ? [...own] : null; }   // RESURRECT1: the port's own effect's own words
     // MACRO-5: SetTextTokens(effect.SpellBookDescription, EFFECT) - the

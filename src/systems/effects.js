@@ -34,6 +34,7 @@ import { savingThrow, rollMagnitude, EFFECT_FLAGS, careerTolerance, isDamageHeal
 import { mentorDamageTakenMult } from './mentorMode.js';   // SOFTCAP2: a leaf
 import { spellPowerMult, spellPierce, schoolMult } from './spell/spellPower.js';   // BAL9: my damage spell's power and pierce (a leaf); SCHOOLS2: every school past 100
 import { castSchool } from './spellcost.js';   // SCHOOLS3: the school an effect is cast in (a signature spell's path's)
+import { effectKeyOf, isCustomStringEffectKey } from './spell/effectKeys.js';
 import { noteFeudHarm, elementFeudClass } from './feudLedger.js';   // RVN1: my spell's round, in its fight's ledger (a leaf)
 import { raceById, raceByKey } from './races.js';   // L2-slice (magic-10): the racial immunity arm
 import { effectiveRaceTemplate } from './racialOverhaulData.js';
@@ -371,7 +372,107 @@ export const isEntityWaterWalking = (entity) => hasActiveEffect(entity, 'waterWa
  *  the port's flat list would keep any kind, so a restore asks this (systems/save/save.js restorePlayer). */
 const _modEffectKinds = new Map();
 export function registerModEffectKind(kind, loaded) { _modEffectKinds.set(kind, loaded); }
-export const effectKindLoaded = (kind) => !_modEffectKinds.has(kind) || !!_modEffectKinds.get(kind)();
+export function effectKindLoaded(kind) {
+  if (typeof kind === 'string' && isCustomStringEffectKey(kind)) {
+    return _customEffectByKind.has(kind) || _customEffectRuntimes.has(kind);
+  }
+  return !_modEffectKinds.has(kind) || !!_modEffectKinds.get(kind)();
+}
+
+export function effectEntryLoaded(entry) {
+  if (!entry || typeof entry !== 'object') return false;
+  if (typeof entry.customEffectKey === 'string' && entry.customEffectKey.trim()) {
+    if (!_customEffectRuntimes.has(entry.customEffectKey) && !_customEffectByKind.has(entry.kind)) {
+      return false;
+    }
+  }
+  return effectKindLoaded(entry.kind);
+}
+
+const _customEffectRuntimes = new Map();
+const _customEffectByKind = new Map();
+
+/**
+ * Register a runtime handler for a custom/mod spell effect (`"modId:slug"` or `"type,subType"`).
+ * @param {string} key
+ * @param {Record<string, any>} def
+ */
+export function registerCustomEffectRuntime(key, def) {
+  if (typeof key !== 'string' || !key.trim() || !def || typeof def !== 'object') return null;
+  const k = key.trim();
+  const kind = typeof def.kind === 'string' && def.kind.trim() ? def.kind.trim() : k;
+  const beneficial = Boolean(def.beneficial);
+  const hostile = Boolean(def.hostile);
+  const rt = Object.freeze({
+    key: k,
+    kind,
+    school: def.school ?? SKILLS.Destruction,
+    tags: Object.freeze(Array.isArray(def.tags) ? def.tags.filter((x) => typeof x === 'string' && x.trim()) : []),
+    magicOnly: def.magicOnly !== undefined ? Boolean(def.magicOnly) : true,
+    hostile,
+    beneficial,
+    resistible: def.resistible !== undefined ? Boolean(def.resistible) : !beneficial,
+    reflectable: def.reflectable !== undefined ? Boolean(def.reflectable) : hostile,
+    absorbable: def.absorbable !== undefined ? Boolean(def.absorbable) : hostile,
+    saveScaled: def.saveScaled !== undefined ? Boolean(def.saveScaled) : hostile,
+    isShieldPool: Boolean(def.isShieldPool),
+    stackMode: def.stackMode === 'replace' || def.stackMode === 'stack' ? def.stackMode : 'renew',
+    onApply: typeof def.onApply === 'function' ? def.onApply : null,
+    onTick: typeof def.onTick === 'function' ? def.onTick : null,
+    onExpire: typeof def.onExpire === 'function' ? def.onExpire : null,
+  });
+  _customEffectRuntimes.set(k, rt);
+  _customEffectByKind.set(kind, rt);
+  registerModEffectKind(kind, () => _customEffectByKind.has(kind));
+  return rt;
+}
+
+export function unregisterCustomEffectRuntime(key) {
+  const prev = _customEffectRuntimes.get(key);
+  if (!prev) return false;
+  _customEffectRuntimes.delete(key);
+  if (_customEffectByKind.get(prev.kind) === prev) {
+    _customEffectByKind.delete(prev.kind);
+  }
+  return true;
+}
+
+export const getCustomEffectRuntime = (key) => (typeof key === 'string' ? (_customEffectRuntimes.get(key) ?? null) : null);
+export const getCustomEffectRuntimeByKind = (kind) => (typeof kind === 'string' ? (_customEffectByKind.get(kind) ?? null) : null);
+export const isCustomMagicOnly = (key) => Boolean(getCustomEffectRuntime(key)?.magicOnly);
+
+/**
+ * Apply a registered custom effect directly to `target` without building a full spell (e.g. from weapon hits or items).
+ */
+export function applyCustomEffectDirect(target, key, { caster = null, casterLevel = 1, magnitude = 10, duration = 3, chance = 100, element = 4, sinks = {}, rolls = Math.random, ctx = {} } = {}) {
+  if (!target || !key) return null;
+  const rt = _customEffectRuntimes.get(key);
+  if (!rt) return null;
+  const syntheticEffect = {
+    type: -1,
+    subType: -1,
+    key: rt.key,
+    durationBase: duration,
+    durationMod: 0,
+    durationPerLevel: 1,
+    chanceBase: chance,
+    chanceMod: 0,
+    chancePerLevel: 1,
+    magnitudeBaseLow: magnitude,
+    magnitudeBaseHigh: magnitude,
+    magnitudeLevelBase: 0,
+    magnitudeLevelHigh: 0,
+    magnitudePerLevel: 1,
+  };
+  const syntheticSpell = {
+    name: rt.kind,
+    element,
+    rangeType: rt.beneficial ? 0 : 2,
+    effects: [syntheticEffect],
+    ...(typeof rt.school === 'string' ? { customSchool: rt.school } : {}),
+  };
+  return applySpell(syntheticSpell, casterLevel, target, sinks, rolls, caster ? { entity: caster, sinks } : null, ctx);
+}
 
 // S22 FreeAction: the two DFU laws.
 // DaggerfallEntity.IsImmuneToParalysis (THE ENTITY FLAG) is written
@@ -787,6 +888,53 @@ function runEffectRound(a, target, sinks, rolls) {
       if (k !== 1) n = Math.max(1, Math.round(n * k));
     }
     if (n > 0 && sinks.heal) { const held = regenShare(n, 'spell', target); if (held > 0) sinks.heal(held); }   // WBX6 / EVENT-RULES: a made level holds regeneration - half, and none just after a hurt (systems/courtRules.js)
+  } else if (a.customEffectKey || _customEffectByKind.has(a.kind)) {
+    const rt = _customEffectRuntimes.get(a.customEffectKey) ?? _customEffectByKind.get(a.kind);
+    if (rt?.onTick) {
+      const helpers = {
+        hurtTarget: (amount, extraOpts = {}) => {
+          const dmg = Math.max(0, Math.round(Number(amount) || 0));
+          if (!(dmg > 0)) return 0;
+          const hpBefore = Math.max(0, Number(target?.health ?? 0));
+          const actual = Math.min(hpBefore, dmg);
+          if (target?.isPlayer && a.caster && !a.caster.isPlayer) markPlayerHarm(a.caster);
+          if (sinks?.hurt) {
+            sinks.hurt(dmg, { fromPlayer: !a.noAggro && (!a.caster || !!a.caster.isPlayer), bundleDuel: !!a.bundleDuel, round: true, element: a.element ?? 4, ...extraOpts });
+          } else if (target && Number.isFinite(target.health)) {
+            target.health = Math.max(0, target.health - dmg);
+          }
+          if (target && !target.isPlayer && !a.noAggro && (!a.caster || (a.caster.isPlayer && !a.caster.peer))) {
+            noteFeudHarm(target, elementFeudClass(a.element ?? 4), dmg);
+          }
+          if (rt.hostile) handleAttackFromSource(a.caster ?? null);
+          return actual;
+        },
+        healTarget: (amount) => {
+          const heal = Math.max(0, Math.round(Number(amount) || 0));
+          if (!(heal > 0)) return 0;
+          if (sinks?.heal) sinks.heal(heal);
+          else if (target && Number.isFinite(target.health)) {
+            target.health = Math.min(target.maxHealth ?? Infinity, target.health + heal);
+          }
+          return heal;
+        },
+        healCaster: (amount) => {
+          const c = a.caster;
+          const heal = Math.max(0, Math.round(Number(amount) || 0));
+          if (!c || c === target || c.dead || !((c.health ?? 0) > 0) || !(heal > 0)) return 0;
+          const maxHp = c.maxHealth ?? 100;
+          const before = Number(c.health ?? 0);
+          c.health = Math.min(maxHp, before + heal);
+          return Math.max(0, Math.round(c.health - before));
+        },
+        say: (msg) => sinks?.say?.(msg),
+      };
+      try {
+        rt.onTick({ entry: a, target, caster: a.caster ?? null, sinks, rolls, helpers });
+      } catch (err) {
+        console.warn(`[Effects] Custom onTick error for '${rt.key}':`, err?.message ?? err);
+      }
+    }
   }
 }
 
@@ -911,7 +1059,11 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
   // TargetFlags_All, so touch and ranged casts of them really exist.
   // MAGIC_ONLY_KEYS below is the whole set, read off the effect
   // classes rather than guessed at.
-  const savesAsMagic = (e) => MAGIC_ONLY_KEYS.has(`${e.type},${classicSub(e)}`);
+  const savesAsMagic = (e) => {
+    if (MAGIC_ONLY_KEYS.has(`${e.type},${classicSub(e)}`)) return true;
+    const k = effectKeyOf(e);
+    return k ? Boolean(_customEffectRuntimes.get(k)?.magicOnly) : false;
+  };
   const saveElement = (e) => (savesAsMagic(e) ? 4 : spell.element);          // DFCareer.Elements.Magic
   // AUDIT 24 systems: the FLAG is NOT overridden. SavingThrow computes
   // its two arguments from different sources (FormulaHelper.cs:
@@ -1014,6 +1166,8 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
     // has no classic pair to carry, so it rides with type -1. Every
     // other -1 is the classic reader's empty-slot sentinel.
     if (e.type <= -1 && !e.key) continue;
+    const customKey = effectKeyOf(e);
+    const customRt = customKey ? (_customEffectRuntimes.get(customKey) ?? null) : null;
     // AUDIT 26 F074: the hard-immunity drop for an incoming Paralyze
     // sits BEFORE the absorption/reflection/resistance chain - the
     // `continue` at EEM:495-498 precedes the caster block at
@@ -1040,11 +1194,13 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       // E1: IsAbsorbingSpells (:1196) is LIVE - the AbsorbsSpells
       // enchantment's constant fold on the target. The caller's own
       // ctx.absorbing (probe surface) still wins when set.
-      const sp = tryAbsorption(e, spell.rangeType ?? 0, target, { ...ctx, absorbing: ctx?.absorbing ?? entityAbsorbsSpells(target), rolls, paid: caster.entity === target ? (caster.cast?.cost ?? 0) : 0 });   // AUDIT RPT1026 F3: my own spell's spend
-      if (sp > 0) {
-        totalAbsorbed += sp;
-        out.absorbed = (out.absorbed ?? 0) + sp;
-        continue;
+      if (!customRt || customRt.absorbable !== false) {
+        const sp = tryAbsorption(e, spell.rangeType ?? 0, target, { ...ctx, absorbing: ctx?.absorbing ?? entityAbsorbsSpells(target), rolls, paid: caster.entity === target ? (caster.cast?.cost ?? 0) : 0 });   // AUDIT RPT1026 F3: my own spell's spend
+        if (sp > 0) {
+          totalAbsorbed += sp;
+          out.absorbed = (out.absorbed ?? 0) + sp;
+          continue;
+        }
       }
       // X11: SPELL REFLECTION, SECOND in DFU's chain (TryReflection
       // :1207-1244) - between absorption and resistance, and unlike
@@ -1064,7 +1220,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       // No CasterOnly test: DFU has none either, because "do not
       // reflect spells from same caster onto self" (:1220-1222)
       // already covers it - a CasterOnly spell has caster === target.
-      if (ctx.bypassSavingThrows !== true && reflectedCount === 0 && caster.entity !== target) {
+      if (ctx.bypassSavingThrows !== true && reflectedCount === 0 && caster.entity !== target && (!customRt || customRt.reflectable !== false)) {
         const fc = spellReflectionChance(target);
         if (fc > 0 && dice100(fc, rolls())) {
           reflectedCount++;                        // sourceBundle.IncrementReflectionCount()
@@ -1077,7 +1233,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       // no re-target, no reduced magnitude, just dropped. A CasterOnly
       // spell is never resisted (:1256), so a self-buff cannot be
       // refused by the caster's own resistance.
-      if ((spell.rangeType ?? 0) !== 0 && ctx.bypassSavingThrows !== true) {
+      if ((spell.rangeType ?? 0) !== 0 && ctx.bypassSavingThrows !== true && (!customRt || customRt.resistible !== false)) {
         const rc = spellResistanceChance(target);
         if (rc > 0 && Math.floor(rolls() * 100) < rc) {
           out.resisted = (out.resisted ?? 0) + 1;
@@ -1767,6 +1923,121 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       if (spell.rangeType === 0) out.chronoShift = true;
       continue;
     }
+    if (customRt) {
+      if (customRt.hostile) handleAttackFromSource(caster?.entity ?? null);
+      const rounds = Math.max(0, rollDuration(e, casterLevel));
+      const ch = chanceOf(e, customRt.beneficial);
+      const hasChanceCfg = (e.chanceBase ?? 0) > 0 || (e.chanceMod ?? 0) > 0;
+      const chanceOk = !hasChanceCfg || ctx.bypassChance === true || dice100(ch, rolls());
+      let rawMag = magnitude(e);
+      if (customRt.hostile) {
+        rawMag = casterDamageScaled(rawMag, caster?.entity ?? null, target, schoolOf(e));
+      } else {
+        const k = potencyOf(e, customRt.beneficial);
+        if (k !== 1 && rawMag > 0) rawMag = Math.max(1, Math.round(rawMag * k));
+      }
+      const savePercent = (assignSave && customRt.saveScaled && customRt.resistible)
+        ? savingThrow(saveElement(e), EFFECT_FLAGS.Magic | flag, target, 0, rolls, caster?.entity ? spellPierce(caster.entity, target) : 0)
+        : 100;
+      const pushCustomActive = (extraFields = {}) => {
+        const rds = Math.max(1, Number(extraFields.roundsRemaining ?? rounds) || 1);
+        const entry = {
+          kind: customRt.kind,
+          customEffectKey: customRt.key,
+          tags: [...customRt.tags],
+          isShieldPool: customRt.isShieldPool,
+          roundsRemaining: rds,
+          magnitude: rawMag,
+          casterLevel,
+          element: saveElement(e),
+          school: schoolOf(e),
+          effect: { ...e },
+          caster: caster?.entity ?? null,
+          ...extraFields,
+        };
+        if (customRt.stackMode === 'renew') {
+          const inc = findInc((a) => !a.ended && a.kind === customRt.kind);
+          if (inc) {
+            renewActing(inc, rds, target, sinks, rolls);
+            if ((entry.magnitude ?? 0) > (inc.magnitude ?? 0)) inc.magnitude = entry.magnitude;
+            if (entry.shieldRemaining != null) inc.shieldRemaining = Math.max(Number(inc.shieldRemaining) || 0, Number(entry.shieldRemaining) || 0);
+            if (entry.startingShield != null) inc.startingShield = Math.max(Number(inc.startingShield) || 0, Number(entry.startingShield) || 0);
+            out.continuous++;
+            return inc;
+          }
+        } else if (customRt.stackMode === 'replace') {
+          const inc = findInc((a) => !a.ended && a.kind === customRt.kind);
+          if (inc) { inc.ended = true; inc.roundsRemaining = 0; }
+        }
+        pushActive(target, entry, sinks, rolls);
+        out.continuous++;
+        if (customRt.beneficial) out.buffs = (out.buffs ?? 0) + 1;
+        return entry;
+      };
+      const helpers = {
+        hurtTarget: (amount, extraOpts = {}) => {
+          const dmg = Math.max(0, Math.round(Number(amount) || 0));
+          if (!(dmg > 0)) return 0;
+          const hpBefore = Math.max(0, Number(target?.health ?? 0));
+          const actual = Math.min(hpBefore, dmg);
+          if (sinks?.hurt) {
+            sinks.hurt(dmg, { fromPlayer: !!(caster?.entity?.isPlayer), element: saveElement(e), ...extraOpts });
+          } else if (target && Number.isFinite(target.health)) {
+            target.health = Math.max(0, target.health - dmg);
+          }
+          out.damage += dmg;
+          return actual;
+        },
+        healTarget: (amount) => {
+          const heal = Math.max(0, Math.round(Number(amount) || 0));
+          if (!(heal > 0)) return 0;
+          if (sinks?.heal) sinks.heal(heal);
+          else if (target && Number.isFinite(target.health)) {
+            target.health = Math.min(target.maxHealth ?? Infinity, target.health + heal);
+          }
+          out.healed += heal;
+          return heal;
+        },
+        healCaster: (amount) => {
+          const c = caster?.entity;
+          const heal = Math.max(0, Math.round(Number(amount) || 0));
+          if (!c || c === target || c.dead || !((c.health ?? 0) > 0) || !(heal > 0)) return 0;
+          const maxHp = c.maxHealth ?? 100;
+          const before = Number(c.health ?? 0);
+          c.health = Math.min(maxHp, before + heal);
+          return Math.max(0, Math.round(c.health - before));
+        },
+        pushActive: pushCustomActive,
+        say: (msg) => sinks?.say?.(msg),
+      };
+      if (customRt.onApply) {
+        try {
+          customRt.onApply({
+            caster: caster?.entity ?? null,
+            target,
+            spell,
+            effect: e,
+            casterLevel,
+            magnitude: rawMag,
+            duration: rounds,
+            chance: ch,
+            chanceOk,
+            savePercent,
+            sinks,
+            rolls,
+            ctx,
+            paid: ctx?.paid ?? caster?.cast?.paid ?? null,
+            out,
+            helpers,
+          });
+        } catch (err) {
+          console.warn(`[Effects] Custom onApply error for '${customRt.key}':`, err?.message ?? err);
+        }
+      } else if (rounds > 0) {
+        pushCustomActive();
+      }
+      continue;
+    }
     // X1: SPELL ABSORPTION (20) and SPELL RESISTANCE (22) - both are
     // chance-carrying duration buffs the INCOMING-spell chain reads,
     // not effects that act when cast. Absorption's chance is consulted
@@ -2325,7 +2596,10 @@ export function effectActiveIdentity(e) {
   if (isTransferFatigue(e)) return { kind: 'transferFatigue' };
   if (isCureDisease(e) || isCurePoison(e) || isCureParalyzation(e)) return { kind: CURE_MARKER_KINDS[e.subType] };
   const b = buffKind(e);
-  return b ? { kind: b } : null;
+  if (b) return { kind: b };
+  const customKey = effectKeyOf(e);
+  const customRt = customKey ? _customEffectRuntimes.get(customKey) : null;
+  return customRt ? { kind: customRt.kind } : null;
 }
 
 /** EnemyMotor.EffectsAlreadyOnTarget, verbatim shape: true only when
@@ -2389,7 +2663,20 @@ export function tickActiveEffects(entity, sinks, rolls = Math.random) {
       if (!a.ended) kept.push(a);
       continue;
     }
-    if (a.roundsRemaining <= 0) continue;   // End(): expired last pass
+    if (a.roundsRemaining <= 0) {
+      if (!a._expireFired && (a.customEffectKey || _customEffectByKind.has(a.kind))) {
+        a._expireFired = true;
+        const rt = _customEffectRuntimes.get(a.customEffectKey) ?? _customEffectByKind.get(a.kind);
+        if (rt?.onExpire) {
+          try {
+            rt.onExpire({ entry: a, target: entity, caster: a.caster ?? null, sinks, rolls });
+          } catch (err) {
+            console.warn(`[Effects] Custom onExpire error for '${rt.key}':`, err?.message ?? err);
+          }
+        }
+      }
+      continue;   // End(): expired last pass
+    }
     runEffectRound(a, entity, sinks, rolls);
     if (a.ended) continue;
     a.roundsRemaining--;

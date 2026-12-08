@@ -38,7 +38,7 @@ import { createSceneCache, snapshotSceneCache, restoreSceneCache } from '../scen
 import { seedCustomSpellIndex } from '../spell/spellMaker.js';   // S1: made spells carry their own record
 import { isPathId, pathWitnessed, pathFindings } from '../arcanePaths.js';   // SCHOOLS1: the specialisation's id, read through its own table
 import { isMartialPathId } from '../martialPaths.js';   // MARTIAL1: the martial specialisation's id, read through its own table
-import { seedBundleSeq, effectKindLoaded } from '../effects.js';   // X10: the live-bundle counter's restore half; AUDIT PRE-MERGE 0928 S3: a mod's effect restores only while its mod is loaded
+import { seedBundleSeq, effectKindLoaded, effectEntryLoaded } from '../effects.js';   // X10: the live-bundle counter's restore half; AUDIT PRE-MERGE 0928 S3: a mod's effect restores only while its mod is loaded
 import { repairLostCurses } from '../curseRepair.js';   // CURSE-REPAIR1: a curse the round clock pruned, given back
 import { repairUnmintedConditions, repoolWeaponConditions } from '../conditionRepair.js';   // DISC21-A: a wearable minted with no condition, minted; WEAPON-POOL: a weapon on its row's pool, moved to the one pool
 import { restackStones, nameEmbers, PORTAL_GIFT, givePortalGift, PORTAL_BOOK_GIFT, givePortalBookGift } from '../gate/gateSpoils.js';   // SS1: Sigil Stones saved before they stacked, folded into one stack; WB12a: and named Deadlands Embers
@@ -308,6 +308,10 @@ export const copyEffectEntry = (a) => {
   if (a.statMods) c.statMods = { ...a.statMods };
   if (a.statMaxMods) c.statMaxMods = { ...a.statMaxMods };   // MACE-MAX: the max mods, saved with their effect as DFU's effectData.statMaxMods is (EntityEffectManager.cs:2269)
   if (a.skillMods) c.skillMods = { ...a.skillMods };   // V2a: the racial override's second map
+  if (Array.isArray(a.tags)) c.tags = [...a.tags];
+  if (a.data && typeof a.data === 'object') {
+    try { c.data = JSON.parse(JSON.stringify(a.data)); } catch { delete c.data; }
+  }
 
   // AUDIT 24 (wave 31): the continuous-damage entries carry their CASTER
   // (IEntityEffect.Caster - HandleAttackFromSource needs it to break the
@@ -319,6 +323,7 @@ export const copyEffectEntry = (a) => {
   // Leaving it in would put the whole player entity - and, through the
   // foes, the scene - inside the save envelope.
   delete c.caster;
+  delete c.sinks;
   return c;
 };
 
@@ -1211,7 +1216,7 @@ export function restorePlayer(entity, snap, spellsByIndex = null, { dryRun = fal
   giveBinderGift(entity);   // CARDS8: and the Card Binder and its starter deck, once - at the pack's end too
   giveLockpickGift(entity);   // LOCKPICK: and a picking class from before the lockpick, its picks - at the pack's end too
   givePortalBookGift(entity);   // PORTAL-BOOK: and the Portal Book, once - at the pack's end too
-  entity.activeEffects = (snap.activeEffects ?? []).filter((a) => !a.heldItem && !a.bundleDuel).filter((a) => effectKindLoaded(a.kind)).map(copyEffectEntry);   // E2: a stale pin in an old snapshot cannot re-link - drop it (DFU :2312); AUDIT DUEL1 B4: nor a duel's spell a save from before the filter kept; AUDIT PRE-MERGE 0928 S3: nor an effect of a mod not loaded (Come Sail Away's water walk)
+  entity.activeEffects = (snap.activeEffects ?? []).filter((a) => !a.heldItem && !a.bundleDuel).filter((a) => effectEntryLoaded(a)).map(copyEffectEntry);   // E2: a stale pin in an old snapshot cannot re-link - drop it (DFU :2312); AUDIT DUEL1 B4: nor a duel's spell a save from before the filter kept; AUDIT PRE-MERGE 0928 S3: nor an effect of a mod not loaded (Come Sail Away's water walk)
   // DISC10-D/E V11: THE DREAM'S PUSH IS NOT SAVED. CustomSaveData_v1 keeps
   // the two PLAYED flags and the day (VampirismInfection.cs:221-251,
   // LycanthropyInfection.cs:143-149); warningDreamVideoScheduled restores

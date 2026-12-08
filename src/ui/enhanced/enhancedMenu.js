@@ -209,7 +209,7 @@ import { activeMemberships, guildOfFaction } from '../../systems/guild/guilds.js
 import { resolveVariantGuild } from '../../systems/guild/guildVariants.js';   // WAY-BACK: ...a temple's or an order's
 import { playerEntity } from '../../characters/playerEntity.js';
 // PX6: the Stats page's skill labels - the one home (systems/skills.js).
-import { SKILLS, SKILL_NAMES, skillName } from '../../systems/skills.js';
+import { SKILLS, SKILL_NAMES, skillName, displaySkillName, isSkillActive } from '../../systems/skills.js';
 import { getAllPerks, getUnlockedPerks } from '../../systems/perks/perkRegistry.js';
 import { getAllRegisteredPerks } from '../../systems/mods/modPluginApi.js';
 import { overlayAction, bindings, eventMeans } from '../input.js';   // U51: Escape, through the shared table; UXB1-F: the live keys a tile names; DISC28-A: the pause action's own key
@@ -5985,7 +5985,10 @@ function statsSkills(detail, m) {
       r.title = skillTooltip(id, m.skill(id), { group: group.name?.toLowerCase(), career: playerEntity?.career });
       const top = el('div', 'px-mtop');
       const mastered = !!m.master?.isMastered?.(id);   // SOFTCAP4: a mastered skill wears the diamond, in gold
-      top.append(el('span', mastered ? 'k px-mastered' : 'k', `${mastered ? '\u25c6 ' : ''}${skillName(id) || t('pause.skills.unknown', 'Skill {id}', { id })}`), el('span', 'v', m.skillText ? m.skillText(id) : String(m.skill(id))));
+      const inactive = typeof id === 'string' && !isSkillActive(id);
+      const displayName = displaySkillName(id) || t('pause.skills.unknown', 'Skill {id}', { id });
+      const label = `${mastered ? '\u25c6 ' : ''}${displayName}${inactive ? ` (${t('skills.inactive', 'Inactive')})` : ''}`;
+      top.append(el('span', mastered ? 'k px-mastered' : 'k', label), el('span', 'v', m.skillText ? m.skillText(id) : String(m.skill(id))));
       // SOFTCAP1/6: 0..100 as ever, and under a MASTERED skill the gold 100..200 bar (its track shows from the moment
       // of mastery, empty at 100) - the one mark this pane carries of it
       r.append(top, skillMeter(m.skillBase ? m.skillBase(id) : m.skill(id), mastered));   // SOFTCAP7: the bars climb the TRAINED value

@@ -31,6 +31,8 @@ const _modCustomItemIndices = new Set();
 const _modItemsByIndex = new Map();
 const _modSpellSources = new Set();
 const _modSpellsByIndex = new Map();
+const _modOfferedSpells = [];
+const _runtimeOfferedSpells = new Map();
 const _modLegendaryIds = new Set();
 const _modLegendariesById = new Map();
 
@@ -47,6 +49,7 @@ function clearModContentRegistrations() {
   }
   _modSpellSources.clear();
   _modSpellsByIndex.clear();
+  _modOfferedSpells.length = 0;
 
   for (const id of _modLegendaryIds) {
     _legendaryBridge?.unregisterLegendary?.(id);
@@ -58,6 +61,42 @@ function clearModContentRegistrations() {
 export const getModCustomItemMeta = (index) => _modItemsByIndex.get(index) ?? null;
 export const getModSpellRecord = (index) => _modSpellsByIndex.get(index) ?? null;
 export const getModLegendaryRecord = (id) => _modLegendariesById.get(id) ?? null;
+
+export function registerRuntimeOfferedSpell(modId, spell) {
+  if (!modId || !spell || typeof spell !== 'object') return false;
+  let list = _runtimeOfferedSpells.get(modId);
+  if (!list) {
+    list = [];
+    _runtimeOfferedSpells.set(modId, list);
+  }
+  list.push(spell);
+  return true;
+}
+
+export function unregisterRuntimeOfferedSpells(modId) {
+  return _runtimeOfferedSpells.delete(modId);
+}
+
+/**
+ * Return all mod-provided spells eligible for spell vendors (data.spells + api.spells.registerOffered).
+ * @param {{ vendor?: string | null }} [opts]
+ */
+export function getModOfferedSpells({ vendor = null } = {}) {
+  const out = [];
+  const accept = (sp) => {
+    if (!sp || typeof sp !== 'object') return;
+    if (String(sp.name ?? '').startsWith('!')) return;
+    if (vendor && Array.isArray(sp.vendorGroups) && sp.vendorGroups.length > 0 && !sp.vendorGroups.includes(vendor)) {
+      return;
+    }
+    out.push(sp);
+  };
+  for (const sp of _modOfferedSpells) accept(sp);
+  for (const list of _runtimeOfferedSpells.values()) {
+    for (const sp of list) accept(sp);
+  }
+  return out;
+}
 
 export const VANILLA_WEAPON_MATERIAL_MODIFIER = Object.freeze([-1, 0, 0, 1, 2, 3, 3, 4, 5, 6]);
 export const REBALANCED_WEAPON_MATERIAL_MODIFIER = Object.freeze([0, 0, 0, 1, 1, 2, 2, 3, 3, 4]);
@@ -329,15 +368,19 @@ export function syncModData() {
         .map((item) => {
           const fallbackName = item.spellName || item.name || (Number.isInteger(item.index) ? `Spell ${item.index}` : 'Mod Spell');
           const spellName = item.nameKey ? t(item.nameKey, fallbackName) : fallbackName;
-          return { ...item, spellName };
+          return { ...item, spellName, modSpell: true, modId: mod.id };
         });
       if (normalizedList.length > 0) {
         const source = `mod:${mod.id}`;
         registerSpellRecordsAsset(source, normalizedList);
         _modSpellSources.add(source);
         for (const item of normalizedList) {
+          const rec = spellRecordFromJson(item);
           if (Number.isInteger(item.index)) {
-            _modSpellsByIndex.set(item.index, spellRecordFromJson(item));
+            _modSpellsByIndex.set(item.index, rec);
+          }
+          if (item.vendorOffered !== false && !String(rec.name ?? '').startsWith('!')) {
+            _modOfferedSpells.push(rec);
           }
         }
       }

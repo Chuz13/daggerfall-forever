@@ -350,6 +350,30 @@ async function loadFactions(fetchBytes) {
  *  Returns { flow, careers, spellsByIndex, biogs } - the flow ready to
  *  run, plus the tables a host needs for finishChargen. */
 export async function createChargenFlow(fetchBytes, { rolls = Math.random } = {}) {
+  try {
+    const { FORK_FLAGS } = await import('../config/forkFlags.js');
+    if (FORK_FLAGS?.ENABLE_MODS) {
+      const [
+        { playerEntity },
+        { setModApiContext },
+        { discoverMods },
+        { syncModData },
+        { loadActiveModPlugins },
+      ] = await Promise.all([
+        import('../characters/playerEntity.js'),
+        import('./mods/modPluginApi.js'),
+        import('./mods/modRegistry.js'),
+        import('./mods/modDataSync.js'),
+        import('./mods/modPluginLoader.js'),
+      ]);
+      setModApiContext({ player: playerEntity });
+      discoverMods();
+      syncModData();
+      await loadActiveModPlugins();
+    }
+  } catch (e) {
+    console.warn('[Mods] Chargen mod initialization error:', e);
+  }
   const [careers, spellsByIndex, biogs, questionData, factionDict] = await Promise.all([
     loadCareers(fetchBytes), loadSpellIndex(fetchBytes), loadBiogs(fetchBytes),
     loadClassQuestionData(fetchBytes),   // U18
