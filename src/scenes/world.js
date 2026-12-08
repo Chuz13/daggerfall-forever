@@ -448,6 +448,12 @@ import {
   shouldInterruptFastTravelForWar,
   shouldTriggerChampionHunt,
 } from '../systems/apotheosis/apotheosisCore.js';
+import {
+  conjurationEnabled,
+  conjurationSummonParty,
+  applyConjurationSummonStrength,
+  isPlanarMarked,
+} from '../systems/skills/builtinConjuration.js';
 import { isAscendedGod, setApotheosisRebirthHook, setApotheosisRebirthFailedHook, APOTHEOSIS_REBIRTH_MINUTES } from '../systems/apotheosis/apotheosisLive.js';
 import {
   isDirenniTowerLocation,
@@ -8039,7 +8045,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     visit: { may: (t) => caravanVisitMay(t), enter: (t) => caravanVisitEnter(t) },   // WAGONS2-VISIT: another's caravan, open to me
     horses: () => horseCountOf(playerEntity.items ?? []),   // WAGONS3: my parked pair keeps its second horse while I own two
     playerCapsule: () => (walkMode && playerSpawned ? { feet: player.pos, height: player.height, radius: CAPSULE_RADIUS } : null),   // WAGONS3: my parked wagon's box never stands round me
-    bodyCapsules: () => [...crewAshore.capsules(), ...revenantAshore.capsules(), ...championAshore.capsules()],   // FIELD BUGS 2026-10-18 WAGON-ALIGHT: nor round my companions (both layers stand below; the pool steps only once frames run)
+    bodyCapsules: () => [...crewAshore.capsules(), ...revenantAshore.capsules(), ...championAshore.capsules(), ...conjurationAshore.capsules()],   // FIELD BUGS 2026-10-18 WAGON-ALIGHT: nor round my companions (both layers stand below; the pool steps only once frames run)
     renderShift: () => { if (!walkMode || !playerSpawned) return null; const f = player.feetAt(); return [f[0] - player.pos[0], 0, f[2] - player.pos[2]]; },   // WAGONS3: my driven wagon drawn where I am drawn
     peerAnchor: (id) => { const sh = _peerMapPoses.get(id); return sh && (sh.rd | 0) === 2 ? onlineToScene(sh) : null; },   // AUDIT HCC O5: the change key in the wire frame (campToWire is the pose's law, declared with the stream below; read only once frames run); WAGON-HITCH: where another player's cart rider stands as drawn this frame (`rd` 2, the cart - the pose peerRiders stands them on, boat-adjusted; the online frame fills the map before the pool steps), so their trailing wagon hangs from the rider seen here rather than easing apart from it
   });
@@ -10497,12 +10503,15 @@ export async function bootWorld(canvas, renderer, params, status) {
         if (f.livingRole === 'undead_minion' && !displayName) {
           displayName = f.entity?.name || 'Undead Thrall';
         }
+        if (f.livingRole === 'conjuration_summon' && !displayName) {
+          displayName = f.entity?.name || 'Planar Summon';
+        }
         if (f.undeadStance === 'feign_death' && displayName) {
           displayName = `${displayName} [${t('necro.stance.feigningDeath', 'Feigning Death')}]`;
         }
         points.push({ x: at.x, y: at.y, share: max > 0 ? Math.max(0, f.entity.health) / max : 1, distance: d,
           // AUDIT WK-U3: another player's companion, his own name as his owner's frame gives it (his class's never) and no more
-          ...(mate || f.livingRole === 'undead_minion' ? (f.puppet ? { name: displayName, fx: [] } : { name: displayName, hp: f.entity.health, hpMax: max, fx: composePartyFx(f.entity) }) : {}) });
+          ...(mate || f.livingRole === 'undead_minion' || f.livingRole === 'conjuration_summon' ? (f.puppet ? { name: displayName, fx: [] } : { name: displayName, hp: f.entity.health, hpMax: max, fx: composePartyFx(f.entity) }) : {}) });
       }
     }
     drawCrewBars(points, { covered, scale: enhancedHudScale() });
@@ -11080,6 +11089,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     !f.puppet &&
     f.livingRole !== 'apotheosis_champion' &&
     f.livingRole !== 'undead_minion' &&
+    f.livingRole !== 'conjuration_summon' &&
     (f.entity?.health ?? 1) > 0 &&
     f.entity?.team !== 'PlayerAlly' &&
     f.entity?.mobileTeam !== 'PlayerAlly' &&
@@ -11136,6 +11146,117 @@ export async function bootWorld(canvas, renderer, params, status) {
             : modes?.mode === 'interior'
               ? modes?.interiorFoes?.foes
               : exteriorFoes?.foes) ?? exteriorFoes?.foes ?? [];
+        let nearest = null;
+        let nearestDist = 35;
+        for (const f of activePoolFoes) {
+          if (!isHostileToChampions(f, rec)) continue;
+          const ff = f.ai?.feet ?? f.pos;
+          if (!ff) continue;
+          const dist = Math.hypot(ff[0] - pFeet[0], ff[2] - pFeet[2]);
+          if (dist < nearestDist) {
+            nearestDist = dist;
+            nearest = f;
+          }
+        }
+        if (nearest) {
+          const nf = nearest.ai?.feet ?? nearest.pos;
+          if (typeof rec.ai.makeEnemyHostileToAttacker === 'function') {
+            rec.ai.makeEnemyHostileToAttacker(nearest, nf, 9999);
+          }
+          rec.ai.target = nearest;
+          rec.ai.secondaryTarget = nearest;
+          rec.ai.targetSenses = nearest;
+          rec.ai._armedTargeting = true;
+          rec.ai.inSight = true;
+          rec.ai.detected = true;
+          rec.ai.giveUpTimer = 9999;
+          rec.ai.follow = null;
+          rec.ai.isHostile = false;
+          rec.ai.moving = true;
+          if (typeof rec.ai.resumeLive === 'function') rec.ai.resumeLive();
+        } else {
+          rec.ai.follow = { feet: () => (walkMode && playerSpawned ? player.pos : cam.pos), stop: 2.0 };
+          rec.ai.isHostile = false;
+        }
+      } else {
+        rec.ai._armedTargeting = true;
+        rec.ai.follow = null;
+        rec.ai.isHostile = false;
+        rec.ai.moving = true;
+      }
+    },
+  });
+
+  const conjurationAshore = createCrewAshore({
+    party: () => (playerSpawned && conjurationEnabled() ? conjurationSummonParty : null),
+    place: () => companionPlace({ crew: false }),
+    leader: () => (playerSpawned ? { feet: [player.pos[0], player.pos[1], player.pos[2]], yaw: cam.yaw, grounded: !!player.grounded && !player.levitating && !player.swimming } : null),
+    now: () => Math.floor(playerTicker.ownMinutes),
+    onKnocked: (c) => {
+      c.dead = true;
+      c.expired = true;
+      townTalk?.say?.(t('conjuration.summon.banished', '{name} dissolves back into Oblivion.', { name: c.title || c.name }));
+    },
+    onStood: (c, rec) => {
+      rec.livingRole = 'conjuration_summon';
+      rec.shipmate = true;
+      rec.conjurationSummon = c.id;
+      applyConjurationSummonStrength(rec.entity, c, { fresh: !(c.maxHealth > 0) });
+      if (rec.entity) {
+        rec.entity.team = 'PlayerAlly';
+        rec.entity.mobileTeam = 'PlayerAlly';
+      }
+      if (rec.ai) {
+        rec.ai.isHostile = false;
+        rec.ai.target = null;
+        rec.ai.secondaryTarget = null;
+        rec.ai.giveUpTimer = 0;
+      }
+    },
+    follow: (c, rec, i, defFollow) => {
+      const hasTgt = isHostileToChampions(rec.ai?.target, rec);
+      return hasTgt ? null : defFollow;
+    },
+    onFrame: (_c, rec) => {
+      if (rec.entity) {
+        rec.entity.team = 'PlayerAlly';
+        rec.entity.mobileTeam = 'PlayerAlly';
+      }
+      if (!rec.ai) return;
+      rec.ai.canAct = true;
+      if (!isHostileToChampions(rec.ai.target, rec)) {
+        rec.ai.target = null;
+        rec.ai.secondaryTarget = null;
+      }
+      const activePoolFoes =
+        (modes?.mode === 'dungeon'
+          ? modes?.dungeonCtx?.foes
+          : modes?.mode === 'interior'
+            ? modes?.interiorFoes?.foes
+            : exteriorFoes?.foes) ?? exteriorFoes?.foes ?? [];
+      const markedFoe = !isPlanarMarked(rec.ai.target?.entity)
+        ? activePoolFoes.find((f) => isHostileToChampions(f, rec) && isPlanarMarked(f.entity))
+        : null;
+      if (markedFoe) {
+        const mf = markedFoe.ai?.feet ?? markedFoe.pos;
+        if (mf && typeof rec.ai.makeEnemyHostileToAttacker === 'function') {
+          rec.ai.makeEnemyHostileToAttacker(markedFoe, mf, 9999);
+        }
+        rec.ai.target = markedFoe;
+        rec.ai.secondaryTarget = markedFoe;
+        rec.ai.targetSenses = markedFoe;
+        rec.ai._armedTargeting = true;
+        rec.ai.inSight = true;
+        rec.ai.detected = true;
+        rec.ai.giveUpTimer = 9999;
+        rec.ai.follow = null;
+        rec.ai.isHostile = false;
+        rec.ai.moving = true;
+        if (typeof rec.ai.resumeLive === 'function') rec.ai.resumeLive();
+        return;
+      }
+      if (!rec.ai.target) {
+        const pFeet = walkMode && playerSpawned ? player.pos : cam.pos;
         let nearest = null;
         let nearestDist = 35;
         for (const f of activePoolFoes) {
@@ -11942,6 +12063,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     try { revenantAshore.frame(); } catch (e) { console.warn('[companions] the sworn', e?.message ?? e); }
     try { undeadAshore.frame(); } catch (e) { console.warn('[undead] minions', e?.message ?? e); }
     try { championAshore.frame(); } catch (e) { console.warn('[champions] divine', e?.message ?? e); }
+    try { conjurationAshore.frame(); } catch (e) { console.warn('[conjuration] summons', e?.message ?? e); }
     if (playerSpawned && apotheosisChampionParty.party.length > 0) {
       const nowAuraMs = performance.now();
       if (nowAuraMs - _champAuraLastMs >= 2000) {
@@ -13094,7 +13216,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     lairHere: createLairDoor({ maps, blocks, arch, locations: locationIndex, dungeons: _bountyDungeonPixels, regions: _dungeonRegionPixels, here: playerTravelPixel, pastBay: provinceQuestPlaces }),   // LAIR-WORLD: and the lairs past the Bay
     allyMarks: (sp) => allyMarksNear(sp),   // AID1 onto ALLY-CAST: the party mates' bodies, for a beneficial touch, missile or blast (declared beside allyTargetPick, below) - SPELL-GIFT: the spell rides, for the strangers its list may reach
     peerBodies: () => peersNear(),   // SPELLFX1: every player's body, where a peer's drawn missile stops (declared below this engine's build)
-    companionBodies: () => [...crewAshore.bodies(), ...revenantAshore.bodies(), ...championAshore.bodies()],   // COMPANION-KIT: my companions here - my healing and buffs reach them (REVENANT-COMPANION: the sworn too)
+    companionBodies: () => [...crewAshore.bodies(), ...revenantAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies()],   // COMPANION-KIT: my companions here - my healing and buffs reach them (REVENANT-COMPANION: the sworn too)
     // DUEL1: my duel opponent's body, for my harmful spells alone, while we fight - and the door the blow leaves by
     duelMark: () => { if (!duelMgr.fighting) return siegeSpellMarks(); const b = duelBody(duelMgr.opponent); return b ? { ...b, name: peerName(b.id) ?? 'your opponent' } : null; },   // AUDIT-SEATS G5: outside a duel, a siege's foes (WILD1: and past them the open zone's fair players)
     castAtDuel: (id, sp) => duelSpellOut(id, sp),
@@ -13114,6 +13236,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       if (cam && player.eye) cam.pos = [...player.eye];
     },
     unsheatheWeapon: () => { if (weaponRig?.playerWeapon?.sheathed) weaponRig.toggleSheath?.(); },
+    getConjurationSummonBodies: () => conjurationAshore.bodies(),
     now: () => playerTicker.ownMinutes,   // V2a: MorphSelf's once-a-day clock
     // QG1: the ready-spell doors - the machine's CastSpellDo /
     // CastEffectDo latches ride these two events (machine.js's own
@@ -30341,7 +30464,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     linkItem: (item) => linkItemInChat(item), canPostItem: () => canPostItemInChat(),   // CHAT-POST: the building's and the dungeon's packs link too
     partyNear: () => partyOnMaps(), professionMarks: (feet) => professionMarks(feet),   // DISC23-A: the party's bodies, for the dungeon's and the building's plans (AUDIT pre-merge I-E: those drawn here); NODE-MARKS: the dungeon's veins (and a body the knife may skin) on its compass, at its own feet
     allyMarks: (sp) => allyMarksNear(sp),   // AID1 onto ALLY-CAST: the dungeon's own cast engine gives to the same mates - SPELL-GIFT: and strangers, by the spell
-    companionBodies: () => [...crewAshore.bodies(), ...revenantAshore.bodies(), ...championAshore.bodies()],   // COMPANION-KIT: my companions underground, for the dungeon's own cast engine (REVENANT-COMPANION: the sworn too)
+    companionBodies: () => [...crewAshore.bodies(), ...revenantAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies()],   // COMPANION-KIT: my companions underground, for the dungeon's own cast engine (REVENANT-COMPANION: the sworn too)
     openCompanionPack: (rec) => openCompanionPack(rec),   // COMPANION-KIT: a companion activated indoors or underground - his pack
     openRevenantFate: (rec) => openRevenantFate(rec),   // REVENANT-FATE: a beaten revenant indoors or underground - its choice
     shakeCamera: (k) => betterAmbience.weaponKick(k),   // REVENANT-FATE: an execution's blow, felt
@@ -31597,7 +31720,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         for (const f of list) {
           if (
             !f || f.dead || isProtected(f) || f.companion || f.allied ||
-            f.livingRole === 'apotheosis_champion' || f.livingRole === 'undead_minion' ||
+            f.livingRole === 'apotheosis_champion' || f.livingRole === 'undead_minion' || f.livingRole === 'conjuration_summon' ||
             f.entity?.team === 'PlayerAlly' || f.entity?.mobileTeam === 'PlayerAlly'
           ) continue;
           const isHostile = !!f.ai?.isHostile || (
@@ -31633,7 +31756,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       pacifyList(cityGuards?.guards, true);
       pacifyList(modes?.dungeonCtx?.foes, false);
       pacifyList(modes?.interiorFoes?.foes, false);
-      for (const body of [...crewAshore.bodies(), ...revenantAshore.bodies(), ...undeadAshore.bodies(), ...championAshore.bodies()]) {
+      for (const body of [...crewAshore.bodies(), ...revenantAshore.bodies(), ...undeadAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies()]) {
         if (body?.ai) {
           body.ai.target = null;
           body.ai.secondaryTarget = null;

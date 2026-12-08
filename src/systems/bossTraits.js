@@ -455,6 +455,7 @@ export function isUndeadMinion(entity) {
   if (!entity) return false;
   return (
     entity.livingRole === 'undead_minion' ||
+    entity.livingRole === 'conjuration_summon' ||
     entity.team === 'PlayerAlly' ||
     entity.mobileTeam === 'PlayerAlly' ||
     entity.allied === true ||

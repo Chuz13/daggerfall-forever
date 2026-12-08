@@ -282,8 +282,11 @@ export const MAGIC_ONLY_KEYS = new Set([
   '60,255',   // CHRONOMANCY: Rewind Flesh
   '61,255',   // CHRONOMANCY: Echo Step
   '62,255',   // CHRONOMANCY: Shift the Hour
+  '63,0', '63,1', '63,2', '63,3', '63,4', '63,5', '63,6', '63,7', // CONJURATION: Summon Allies
   '64,0', '64,1', '64,2', '64,3', '64,4', '64,5', '64,6', '64,7', // CONJURATION: Bound Weapons
   '65,255',   // CONJURATION: Bound Arrows & Planar Volley
+  '66,0',     // CONJURATION: Void Swap
+  '66,1',     // CONJURATION: Sever the Pact
 ]);
 
 /** THE BUFF LANDING ALERTS - every line DFU speaks on the frame a
@@ -1880,6 +1883,38 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       out.continuous++;
       continue;
     }
+    if (e.type === 66) {
+      const sub = classicSub(e);
+      if (sub === 0) {
+        if (spell.rangeType === 0 || target === caster?.entity) out.conjureVoidSwap = true;
+        continue;
+      }
+      if (sub === 1) {
+        let mag = Math.max(1, magnitude(e));
+        const k = potencyOf(e, false);
+        if (k !== 1) mag = Math.max(1, Math.round(mag * k));
+        if (spell.rangeType === 0 || target === caster?.entity) {
+          out.conjureSeverSelf = { magnitude: mag };
+        } else {
+          handleAttackFromSource(caster?.entity ?? null);
+          const pct = assignSave ? savingThrow(spell.element, EFFECT_FLAGS.Magic | flag, target, 0, rolls) : 100;
+          if (pct > 0) {
+            const mob = target?.mobileId ?? target?.mobileType ?? target?.basics?.id;
+            const banishable = Boolean(
+              target?.conjurationSummon ||
+              (Number.isInteger(mob) && [1, 2, 15, 17, 18, 19, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 37, 38].includes(mob)),
+            );
+            const raw = banishable ? Math.round(mag * 2) : mag;
+            const dmg = Math.max(1, Math.round((raw * pct) / 100));
+            sinks.hurt?.(dmg, { fromPlayer: Boolean(caster?.entity?.isPlayer), element: spell.element ?? 4 });
+            out.damage += dmg;
+          } else {
+            out.saved = (out.saved ?? 0) + 1;
+          }
+        }
+        continue;
+      }
+    }
     if (e.type === 58 && classicSub(e) === 255) {
       handleAttackFromSource(caster?.entity ?? null);
       const rounds = Math.max(1, rollDuration(e, casterLevel));
@@ -1934,6 +1969,14 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       if (spell.rangeType === 0) out.chronoShift = true;
       continue;
     }
+    if (e.type === 63) {
+      const sub = classicSub(e);
+      if (sub >= 0 && sub <= 7 && (spell.rangeType === 0 || target === caster?.entity)) {
+        const rounds = Math.max(1, rollDuration(e, casterLevel));
+        (out.conjureSummons ??= []).push({ subType: sub, rounds });
+      }
+      continue;
+    }
     if (e.type === 64) {
       const sub = classicSub(e);
       if (sub >= 0 && sub <= 7 && (spell.rangeType === 0 || target === caster?.entity)) {
@@ -1959,6 +2002,38 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       }
       out.continuous++;
       continue;
+    }
+    if (e.type === 66) {
+      const sub = classicSub(e);
+      if (sub === 0) {
+        if (spell.rangeType === 0 || target === caster?.entity) out.conjureVoidSwap = true;
+        continue;
+      }
+      if (sub === 1) {
+        let mag = Math.max(1, magnitude(e));
+        const k = potencyOf(e, false);
+        if (k !== 1) mag = Math.max(1, Math.round(mag * k));
+        if (spell.rangeType === 0 || target === caster?.entity) {
+          out.conjureSeverSelf = { magnitude: mag };
+        } else {
+          handleAttackFromSource(caster?.entity ?? null);
+          const pct = assignSave ? savingThrow(spell.element, EFFECT_FLAGS.Magic | flag, target, 0, rolls) : 100;
+          if (pct > 0) {
+            const mob = target?.mobileId ?? target?.mobileType ?? target?.basics?.id;
+            const banishable = Boolean(
+              target?.conjurationSummon ||
+              (Number.isInteger(mob) && [1, 2, 15, 17, 18, 19, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 37, 38].includes(mob)),
+            );
+            const raw = banishable ? Math.round(mag * 2) : mag;
+            const dmg = Math.max(1, Math.round((raw * pct) / 100));
+            sinks.hurt?.(dmg, { fromPlayer: Boolean(caster?.entity?.isPlayer), element: spell.element ?? 4 });
+            out.damage += dmg;
+          } else {
+            out.saved = (out.saved ?? 0) + 1;
+          }
+        }
+        continue;
+      }
     }
     if (customRt) {
       if (customRt.hostile) handleAttackFromSource(caster?.entity ?? null);

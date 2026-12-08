@@ -183,7 +183,7 @@ import { computeEntityMods } from './entityMods.js';
 import { SKILLS, getAllCustomSkills, skillName, skillValue, ensureCustomSkillEntry } from './skills.js';
 import { builtinChainSpells } from './spell/chainSpell.js';
 import { chronomancyEnabled, builtinChronomancySpells } from './skills/builtinChronomancy.js';
-import { conjurationEnabled, builtinConjurationSpells, conjurationState, conjurationMaxSummons } from './skills/builtinConjuration.js';
+import { conjurationEnabled, builtinConjurationSpells, conjurationState, conjurationMaxSummons, activeConjurationSummons } from './skills/builtinConjuration.js';
 import { getActiveRecord as getActiveFirmRecord, saveOfflineRecord as saveFirmRecord, addOfflineRenownXp, setOfflineRenownLevel } from './offlineFirmament.js';
 import { renownForXp, renownXpFor, renownProgress } from '../net/renown.js';
 import { setFirmamentTree } from './firmamentLive.js';
@@ -1853,11 +1853,13 @@ function handleGiveConjurationSpells(args = []) {
 }
 registerCommand('give_conjuration_spells', 'Grant all built-in Conjuration spells to your spellbook', 'give_conjuration_spells [force]', handleGiveConjurationSpells);
 registerCommand('conjure_spells', 'Alias for give_conjuration_spells', 'conjure_spells [force]', handleGiveConjurationSpells);
-registerCommand('conjure_status', 'Show Conjuration skill, summon cap, and active bound gear', 'conjure_status', () => {
+registerCommand('conjure_status', 'Show Conjuration skill, summon cap, active summons, and bound gear', 'conjure_status', () => {
   const lvl = skillValue(playerEntity, 'dff:conjuration');
   const cap = conjurationMaxSummons(lvl);
   const st = conjurationState(playerEntity);
-  return `Conjuration=${lvl} (cap=${cap}), boundWeapon=${st?.boundWeaponUid ?? 'none'}, snapR=${st?.prevRightUid ?? 'none'}, snapL=${st?.prevLeftUid ?? 'none'}.`;
+  const active = activeConjurationSummons(playerEntity);
+  const names = active.length ? ` [${active.map((s) => s.title || s.name).join(', ')}]` : '';
+  return `Conjuration=${lvl} (cap=${cap}), summons=${active.length}/${cap}${names}, boundWeapon=${st?.boundWeaponUid ?? 'none'}, snapR=${st?.prevRightUid ?? 'none'}, snapL=${st?.prevLeftUid ?? 'none'}.`;
 });
 registerCommand('setstat', 'Set player attribute: setstat <name> <value>', 'setstat <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));
 registerCommand('setattr', 'Set player attribute: setattr <name> <value>', 'setattr <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));

@@ -740,7 +740,7 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   // is DFU's CALLERS' work and runs after either core. The override gets
   // the whole option bag plus the notes.
   if (weapon?.apotheosisGodWeapon) toHitMod += 25;
-  const conjMod = _conjurationCombatHook ? _conjurationCombatHook(attacker, weapon) : null;
+  const conjMod = _conjurationCombatHook ? _conjurationCombatHook(attacker, weapon, target) : null;
   if (conjMod) {
     if (Number.isFinite(conjMod.hitBonus)) toHitMod += conjMod.hitBonus;
     if (Number.isFinite(conjMod.dmgBonus)) damageMod += conjMod.dmgBonus;
@@ -966,6 +966,9 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   if (!attacker.isPlayer && damage > 0 && Number.isFinite(attacker.damageScale) && attacker.damageScale !== 1) {
     notes.diag.damage.eliteScale = attacker.damageScale;
     damage = Math.max(1, Math.round(damage * attacker.damageScale));
+  }
+  if (damage > 0 && Number.isFinite(conjMod?.damageMult) && conjMod.damageMult > 1) {
+    damage = Math.max(1, Math.round(damage * conjMod.damageMult));
   }
   // SOFTCAP1: MENTOR MODE at the same tail - a mentored player's weapon lands
   // at its gear scale, and a mentored player takes blows as if carrying the

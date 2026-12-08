@@ -202,6 +202,15 @@
 
 ---
 
+## 18. Built-In Conjuration Magic School (`dff:conjuration`)
+- **Essence & Intent:** Add an Intelligence-governed built-in Conjuration school (ON by default under `Options › DFF › Custom Skills`, `dffConjuration`) on top of the Custom Skills Framework, blending Skyrim/Morrowind Bound Weapons, Bound Arrows, and Daedric/Atronach summons with active tactical synergies.
+- **What Changed:**
+  - **Bound Weapons & Bound Arrows (`64,0..7`, `65,255`):** Weightless, unbreakable, Oblivion-glowing (`edge2`) weapons scaling from Silver to Daedric (with `100+` **Planar Overcharge**), instant auto-equip and unsheathe without swap delay, smart 1H/2H+shield snapshotting with automatic restoration on expiry or dismissal (including across save/load), plus **Bound Bow** / **Bound Quiver** arrows with **Planar Volley** immunity piercing.
+  - **Allied Summons & Tactical Spells (`63,0..7`, `66,0..1`):** 8 summonable Daedra/Atronach/Spirit forms via `createCrewAshore` (`1` at `0–69`, `2` at `70–99`, `3` at `100–199`, `4` at `200+`, auto-replacing oldest on cap), **Planar Mark** (Bound Weapon/Volley hits focus summons onto the marked foe for `+25%` damage and heal active summons), **Void Swap** (position swap + brief ward + shockwave taunt), **Sever the Pact** (elemental summon detonation + Magicka refund, bound-weapon dismissal, or `2x` Banish vs Daedra/Undead), 12 vendor spells in Mages Guild & Temples, HUD chips, `conjure_spells` / `conjure_status` console commands, and full 26-language localization.
+- **Key Modules:** `src/systems/skills/builtinConjuration.js`, `src/systems/effects.js`, `src/scenes/hostMagic.js`, `src/scenes/world.js`, `src/combat/formulas.js`, `src/systems/save/save.js`, `src/systems/createItem.js`, `src/systems/features.js`, `src/ui/settings/settingsMap.js`.
+
+---
+
 ## 18. Custom Skills Framework (CSF), Opt-In Armor Skills, Chain Spells & Chronomancy
 - **Essence & Intent:** Provide a save-safe dual-key skill architecture alongside opt-in Armor Skills, the Chain spell form, and the Chronomancy school without altering vanilla skill indices (`0..34`).
 - **What Changed:**

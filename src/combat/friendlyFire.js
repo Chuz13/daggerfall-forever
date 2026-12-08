@@ -42,6 +42,7 @@ export const isAoeAlly = (t) =>
     t.allied === true ||
     t.livingRole === 'undead_minion' ||
     t.livingRole === 'apotheosis_champion' ||
+    t.livingRole === 'conjuration_summon' ||
     t.livingRole === 'cult_siege_defender');
 
 /** Whether `t` (a pool's foe) is a shipmate or spared ally. */

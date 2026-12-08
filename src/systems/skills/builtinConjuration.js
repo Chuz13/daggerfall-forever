@@ -10,12 +10,14 @@ import { getPref, addPrefListener } from '../uiPrefs.js';
 import { registerCustomEffectCost } from '../spellcost.js';
 import { registerCustomSpellEffect } from '../spell/spellEffects.js';
 import { planarVolleyPower, registerModEffectKind } from '../effects.js';
-import { registerConjurationCombatHook } from '../../combat/formulas.js';
+import { registerConjurationCombatHook, registerPlayerStrikeListener } from '../../combat/formulas.js';
+import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
 import { playerEntity } from '../../characters/playerEntity.js';
 import {
   registerSkill,
   isSkillRegistered,
   skillValue,
+  displaySkillValue,
   effectiveSkill,
   ensureCustomSkillEntry,
 } from '../skills.js';
@@ -51,6 +53,41 @@ export const BOUND_WEAPON_SUBTYPES = Object.freeze([
   Object.freeze({ subType: 5, key: 'staff', templateIndex: WEAPONS.Staff, subgroup: 'Bound Staff', defaultLabel: 'Bound Staff', twoHanded: true, icon: 47 }),
   Object.freeze({ subType: 6, key: 'shortbow', templateIndex: WEAPONS.Short_Bow, subgroup: 'Bound Short Bow', defaultLabel: 'Bound Short Bow', twoHanded: true, icon: 48 }),
   Object.freeze({ subType: 7, key: 'bow', templateIndex: WEAPONS.Long_Bow, subgroup: 'Bound Long Bow', defaultLabel: 'Bound Bow', twoHanded: true, icon: 49 }),
+]);
+
+export const SUMMON_CREATURE_SUBTYPES = Object.freeze([
+  Object.freeze({ subType: 0, key: 'imp', mobile: MOBILE_TYPES.Imp, subgroup: 'Summon Imp', defaultName: 'Conjured Imp', element: 'shock', baseHp: 45, damageScale: 1.0, costA: 28, costB: 16 }),
+  Object.freeze({ subType: 1, key: 'spriggan', mobile: MOBILE_TYPES.Spriggan, subgroup: 'Summon Spriggan', defaultName: 'Conjured Spriggan', element: 'magic', baseHp: 75, damageScale: 1.05, costA: 34, costB: 20 }),
+  Object.freeze({ subType: 2, key: 'fireAtronach', mobile: MOBILE_TYPES.FireAtronach, subgroup: 'Summon Fire Atronach', defaultName: 'Fire Atronach', element: 'fire', baseHp: 120, damageScale: 1.15, costA: 42, costB: 26 }),
+  Object.freeze({ subType: 3, key: 'iceAtronach', mobile: MOBILE_TYPES.IceAtronach, subgroup: 'Summon Ice Atronach', defaultName: 'Ice Atronach', element: 'frost', baseHp: 185, damageScale: 1.2, costA: 48, costB: 32 }),
+  Object.freeze({ subType: 4, key: 'ironAtronach', mobile: MOBILE_TYPES.IronAtronach, subgroup: 'Summon Iron Atronach', defaultName: 'Iron Atronach', element: 'magic', baseHp: 240, damageScale: 1.15, costA: 52, costB: 36 }),
+  Object.freeze({ subType: 5, key: 'daedroth', mobile: MOBILE_TYPES.Daedroth, subgroup: 'Summon Daedroth', defaultName: 'Conjured Daedroth', element: 'shock', baseHp: 225, damageScale: 1.3, costA: 58, costB: 40 }),
+  Object.freeze({ subType: 6, key: 'daedraSeducer', mobile: MOBILE_TYPES.DaedraSeducer, subgroup: 'Summon Daedra Seducer', defaultName: 'Daedra Seducer', element: 'magic', baseHp: 250, damageScale: 1.35, costA: 64, costB: 46 }),
+  Object.freeze({ subType: 7, key: 'daedraLord', mobile: MOBILE_TYPES.DaedraLord, subgroup: 'Summon Daedra Lord', defaultName: 'Daedra Lord', element: 'fire', baseHp: 360, damageScale: 1.5, costA: 78, costB: 58 }),
+]);
+
+export const PLANAR_MARK_MS = 6000;
+const BANISHABLE_MOBILES = new Set([
+  MOBILE_TYPES.Imp,
+  MOBILE_TYPES.Spriggan,
+  MOBILE_TYPES.SkeletalWarrior,
+  MOBILE_TYPES.Zombie,
+  MOBILE_TYPES.Ghost,
+  MOBILE_TYPES.Mummy,
+  MOBILE_TYPES.Wraith,
+  MOBILE_TYPES.FrostDaedra,
+  MOBILE_TYPES.FireDaedra,
+  MOBILE_TYPES.Daedroth,
+  MOBILE_TYPES.Vampire,
+  MOBILE_TYPES.DaedraSeducer,
+  MOBILE_TYPES.VampireAncient,
+  MOBILE_TYPES.DaedraLord,
+  MOBILE_TYPES.Lich,
+  MOBILE_TYPES.AncientLich,
+  MOBILE_TYPES.FireAtronach,
+  MOBILE_TYPES.IronAtronach,
+  MOBILE_TYPES.FleshAtronach,
+  MOBILE_TYPES.IceAtronach,
 ]);
 
 export const conjurationEnabled = () => getPref('dffConjuration') !== false;
@@ -157,6 +194,7 @@ export function conjurationState(entity) {
     if (!('boundSubType' in cur)) cur.boundSubType = null;
     if (!('prevRightUid' in cur)) cur.prevRightUid = null;
     if (!('prevLeftUid' in cur)) cur.prevLeftUid = null;
+    if (!Array.isArray(cur.summons)) cur.summons = [];
     return cur;
   }
   entity.conjuration = {
@@ -164,8 +202,208 @@ export function conjurationState(entity) {
     boundSubType: null,
     prevRightUid: null,
     prevLeftUid: null,
+    summons: [],
   };
   return entity.conjuration;
+}
+
+let _summonSeq = 1;
+
+/**
+ * Summon HP/damage multiplier by Conjuration skill (1.0x at 0, 1.5x at 100, 2.0x at 200).
+ * @param {number} skillVal
+ */
+export function conjurationSummonScale(skillVal) {
+  return 1 + Math.min(1.0, Math.max(0, Number(skillVal) || 0) * 0.005);
+}
+
+/**
+ * Sweep expired or dead summons from `entity.conjuration.summons`.
+ * @param {any} entity
+ * @param {number} [nowMinutes]
+ */
+export function tickConjurationSummons(entity, nowMinutes = 0) {
+  const list = entity?.conjuration?.summons;
+  if (!Array.isArray(list) || !list.length) return { expired: [] };
+  const now = Math.floor(Number(nowMinutes) || 0);
+  const expired = [];
+  const keep = [];
+  for (const s of list) {
+    if (!s || s.dead || s.expired || now >= (s.expiresAtMinute ?? 0)) {
+      if (s) s.expired = true;
+      expired.push(s);
+    } else {
+      keep.push(s);
+    }
+  }
+  if (expired.length) entity.conjuration.summons = keep;
+  return { expired };
+}
+
+/**
+ * Return active non-dead, non-expired Conjuration summons for `entity`.
+ * @param {any} [entity]
+ */
+export function activeConjurationSummons(entity = playerEntity) {
+  const list = entity?.conjuration?.summons;
+  if (!Array.isArray(list)) return [];
+  return list.filter((s) => s && !s.dead && !s.expired);
+}
+
+/**
+ * Summon an allied Daedra/Atronach/Spirit (`subType` 0..7), enforcing the 1/2/3/4 cap.
+ * Exceeding cap automatically dismisses the oldest active summon.
+ * @param {any} entity
+ * @param {number} subType
+ * @param {{ nowMinutes?: number, rounds?: number }} [opts]
+ */
+export function summonConjurationAlly(entity, subType, { nowMinutes = 0, rounds = 12 } = {}) {
+  if (!entity || !conjurationEnabled()) return null;
+  const spec = SUMMON_CREATURE_SUBTYPES[subType];
+  if (!spec) return null;
+
+  const now = Math.max(0, Math.floor(Number(nowMinutes) || 0));
+  const dur = Math.max(1, Math.round(Number(rounds) || 1));
+  const state = conjurationState(entity);
+  tickConjurationSummons(entity, now);
+
+  const skill = displaySkillValue(entity, CONJURATION_SKILL);
+  const cap = conjurationMaxSummons(skill);
+  const scale = conjurationSummonScale(skill);
+  const dismissed = [];
+
+  while (state.summons.length >= cap) {
+    const oldest = state.summons.shift();
+    if (oldest) {
+      oldest.expired = true;
+      dismissed.push(oldest);
+    }
+  }
+
+  const maxHp = Math.max(25, Math.round(spec.baseHp * scale));
+  const id = `summon_${_summonSeq++}_${now}`;
+  const label = t(`conjuration.summon.${spec.key}`, spec.defaultName);
+  const summon = {
+    id,
+    key: `conj:${id}`,
+    boat: 'conj',
+    name: id,
+    title: label,
+    subType,
+    mobile: spec.mobile,
+    element: spec.element,
+    gender: 'male',
+    health: maxHp,
+    maxHealth: maxHp,
+    damageScale: Number((spec.damageScale * scale).toFixed(2)),
+    expiresAtMinute: now + dur,
+    initialMinutes: dur,
+    dead: false,
+    expired: false,
+  };
+  state.summons.push(summon);
+  return { summon, dismissed, cap, activeCount: state.summons.length };
+}
+
+/**
+ * Apply scaled HP, damage, element, and empty loot table to a spawned summon body entity.
+ * @param {any} recEntity
+ * @param {any} c
+ * @param {{ fresh?: boolean }} [opts]
+ */
+export function applyConjurationSummonStrength(recEntity, c, { fresh = true } = {}) {
+  if (!recEntity || !c) return;
+  recEntity.name = c.title || c.name;
+  recEntity.conjurationSummon = true;
+  recEntity.conjurationElement = c.element;
+  recEntity.damageScale = c.damageScale ?? 1;
+  recEntity.items = [];
+  if (Number.isFinite(c.maxHealth) && c.maxHealth > 0) {
+    recEntity.maxHealth = c.maxHealth;
+    recEntity.rawMaxHealth = c.maxHealth;
+    recEntity.health = fresh ? c.maxHealth : Math.max(1, Math.min(c.maxHealth, c.health ?? c.maxHealth));
+  }
+}
+
+/**
+ * Dismiss all active Conjuration summons and return total Magicka refund (40% of remaining time).
+ * @param {any} entity
+ * @param {number} [nowMinutes]
+ */
+export function dismissAllConjurationSummons(entity, nowMinutes = 0) {
+  const list = entity?.conjuration?.summons;
+  if (!Array.isArray(list) || !list.length) return { dismissed: [], manaRefund: 0 };
+  const now = Math.max(0, Math.floor(Number(nowMinutes) || 0));
+  const dismissed = [];
+  let totalRem = 0;
+  for (const s of list) {
+    if (!s || s.dead || s.expired) continue;
+    s.expired = true;
+    dismissed.push(s);
+    const rem = Math.max(0, (s.expiresAtMinute ?? now) - now);
+    totalRem += rem;
+  }
+  entity.conjuration.summons = [];
+  const manaRefund = dismissed.length > 0 ? Math.min(120, Math.max(6, Math.round(totalRem * 3.5))) : 0;
+  return { dismissed, manaRefund };
+}
+
+/** `createCrewAshore` party adapter for Conjuration summons. */
+export const conjurationSummonParty = {
+  get party() {
+    return conjurationEnabled() ? activeConjurationSummons(playerEntity) : [];
+  },
+  wake(now) {
+    tickConjurationSummons(playerEntity, now);
+  },
+  isAshore(_boat, name) {
+    return activeConjurationSummons(playerEntity).some((s) => s.id === name || s.name === name || s.key === `conj:${name}`);
+  },
+  knock(_boat, name) {
+    const list = playerEntity?.conjuration?.summons;
+    if (!Array.isArray(list)) return true;
+    const s = list.find((m) => m.id === name || m.name === name || m.key === `conj:${name}`);
+    if (s) {
+      s.dead = true;
+      s.expired = true;
+      playerEntity.conjuration.summons = list.filter((m) => m !== s);
+    }
+    return true;
+  },
+  hurt(_boat, name, hp, maxHp) {
+    const list = playerEntity?.conjuration?.summons;
+    if (!Array.isArray(list)) return;
+    const s = list.find((m) => m.id === name || m.name === name || m.key === `conj:${name}`);
+    if (s) {
+      s.health = hp;
+      if (Number.isFinite(maxHp) && maxHp > 0) s.maxHealth = maxHp;
+      if (hp <= 0) {
+        s.dead = true;
+        s.expired = true;
+        playerEntity.conjuration.summons = list.filter((m) => m !== s);
+      }
+    }
+  },
+};
+
+/** Mark a foe with Planar Mark for 6 seconds so Conjuration summons focus it (+25% damage). */
+export function markPlanarTarget(target, nowMs = Date.now()) {
+  if (!target || typeof target !== 'object') return false;
+  target._planarMarkUntil = nowMs + PLANAR_MARK_MS;
+  return true;
+}
+
+/** Whether `target` currently carries an active Planar Mark. */
+export function isPlanarMarked(target, nowMs = Date.now()) {
+  return Boolean(target && Number(target._planarMarkUntil) > nowMs);
+}
+
+/** Whether `target` is a Daedra, Atronach, Spirit, or Undead vulnerable to Banish. */
+export function isBanishableEntity(target) {
+  if (!target) return false;
+  if (target.conjurationSummon) return true;
+  const mob = target.mobileId ?? target.mobileType ?? target.basics?.id;
+  return Number.isInteger(mob) && BANISHABLE_MOBILES.has(mob);
 }
 
 let _equipGuard = false;
@@ -413,6 +651,27 @@ export function conjurationHudChips(entity, nowMinutes = 0) {
     });
   }
 
+  for (const s of activeConjurationSummons(entity)) {
+    const rem = Math.max(0, (s.expiresAtMinute ?? now) - now);
+    const foot = `${rem}m`;
+    const hpPct = s.maxHealth > 0 ? Math.max(0, Math.round((s.health / s.maxHealth) * 100)) : 100;
+    chips.push({
+      key: `mod:conjuration:summon:${s.id}`,
+      kind: 'buff',
+      glyph: 'arcane',
+      name: s.title || s.name,
+      foot,
+      blink: rem <= 1,
+      meta,
+      lines: [
+        t('conjuration.hud.summonDesc', 'Planar ally ({hp}% HP). Strikes with Bound Weapons mark targets for +25% summon damage.', {
+          hp: hpPct,
+        }),
+      ],
+      tipFoot: t('conjuration.hud.remaining', '{t} remaining', { t: foot }),
+    });
+  }
+
   return chips;
 }
 
@@ -541,6 +800,106 @@ export function builtinConjurationSpells() {
         },
       ],
     }),
+    makeConjurationSpell({
+      index: -2306,
+      name: t('spell.dff.conjureImp', 'Conjure Imp'),
+      icon: 25,
+      effects: [
+        {
+          type: CONJURATION_EFFECTS.Summon,
+          subType: 0,
+          durationBase: 8,
+          durationMod: 2,
+          durationPerLevel: 2,
+        },
+      ],
+    }),
+    makeConjurationSpell({
+      index: -2307,
+      name: t('spell.dff.conjureFireAtronach', 'Conjure Fire Atronach'),
+      icon: 26,
+      element: 0,
+      effects: [
+        {
+          type: CONJURATION_EFFECTS.Summon,
+          subType: 2,
+          durationBase: 8,
+          durationMod: 2,
+          durationPerLevel: 2,
+        },
+      ],
+    }),
+    makeConjurationSpell({
+      index: -2308,
+      name: t('spell.dff.conjureIceAtronach', 'Conjure Ice Atronach'),
+      icon: 27,
+      element: 1,
+      effects: [
+        {
+          type: CONJURATION_EFFECTS.Summon,
+          subType: 3,
+          durationBase: 8,
+          durationMod: 2,
+          durationPerLevel: 2,
+        },
+      ],
+    }),
+    makeConjurationSpell({
+      index: -2309,
+      name: t('spell.dff.conjureDaedroth', 'Conjure Daedroth'),
+      icon: 28,
+      effects: [
+        {
+          type: CONJURATION_EFFECTS.Summon,
+          subType: 5,
+          durationBase: 6,
+          durationMod: 2,
+          durationPerLevel: 2,
+        },
+      ],
+    }),
+    makeConjurationSpell({
+      index: -2310,
+      name: t('spell.dff.conjureDaedraLord', 'Conjure Daedra Lord'),
+      icon: 29,
+      element: 0,
+      effects: [
+        {
+          type: CONJURATION_EFFECTS.Summon,
+          subType: 7,
+          durationBase: 6,
+          durationMod: 1,
+          durationPerLevel: 2,
+        },
+      ],
+    }),
+    makeConjurationSpell({
+      index: -2311,
+      name: t('spell.dff.voidSwap', 'Void Swap'),
+      icon: 30,
+      effects: [
+        {
+          type: CONJURATION_EFFECTS.PlanarArt,
+          subType: 0,
+        },
+      ],
+    }),
+    makeConjurationSpell({
+      index: -2312,
+      name: t('spell.dff.severPact', 'Sever the Pact'),
+      icon: 31,
+      effects: [
+        {
+          type: CONJURATION_EFFECTS.PlanarArt,
+          subType: 1,
+          magnitudeBaseLow: 25,
+          magnitudeBaseHigh: 45,
+          magnitudeLevelBase: 3,
+          magnitudeLevelHigh: 5,
+          magnitudePerLevel: 2,
+        },
+      ],
+    }),
   ];
 }
 
@@ -622,17 +981,106 @@ export function registerBuiltinConjuration() {
     ],
   });
 
+  for (const spec of SUMMON_CREATURE_SUBTYPES) {
+    registerCustomEffectCost(`${CONJURATION_EFFECTS.Summon},${spec.subType}`, {
+      skill: CONJURATION_SKILL,
+      duration: { A: spec.costA, B: spec.costB, offset: 0 },
+    });
+    registerCustomSpellEffect({
+      type: CONJURATION_EFFECTS.Summon,
+      subType: spec.subType,
+      group: 'Conjuration',
+      subgroup: spec.subgroup,
+      supports: ['duration'],
+      targetMode: 'self',
+      magicOnly: true,
+      isActive: conjurationEnabled,
+      descriptionLines: () => [
+        spec.subgroup,
+        'Calls an allied Oblivion entity to fight beside',
+        'you. Scales HP & damage with Conjuration.',
+      ],
+    });
+  }
+
+  registerCustomEffectCost(`${CONJURATION_EFFECTS.PlanarArt},0`, { skill: CONJURATION_SKILL });
+  registerCustomSpellEffect({
+    type: CONJURATION_EFFECTS.PlanarArt,
+    subType: 0,
+    group: 'Conjuration',
+    subgroup: 'Void Swap',
+    supports: [],
+    targetMode: 'self',
+    magicOnly: true,
+    isActive: conjurationEnabled,
+    descriptionLines: () => [
+      'Void Swap',
+      'Swaps positions with your active summon, grants',
+      'a brief ward, and taunts nearby foes onto it.',
+    ],
+  });
+
+  registerCustomEffectCost(`${CONJURATION_EFFECTS.PlanarArt},1`, {
+    skill: CONJURATION_SKILL,
+    magnitude: { A: 24, B: 22, offset: 0 },
+  });
+  registerCustomSpellEffect({
+    type: CONJURATION_EFFECTS.PlanarArt,
+    subType: 1,
+    group: 'Conjuration',
+    subgroup: 'Sever the Pact',
+    supports: ['magnitude'],
+    targetMode: 'all',
+    magicOnly: true,
+    isActive: conjurationEnabled,
+    descriptionLines: () => [
+      'Sever the Pact',
+      'Detonates your active summons for elemental AoE',
+      'and Magicka refund, or banishes hostile Daedra.',
+    ],
+  });
+
   if (!_wired) {
     _wired = true;
     registerModEffectKind('planarVolley', conjurationEnabled);
 
-    registerConjurationCombatHook((attacker, weapon) => {
-      if (!conjurationEnabled() || !attacker?.isPlayer) return null;
+    let _lastTetherHealMs = 0;
+    let _tetherHitCount = 0;
+    registerPlayerStrikeListener('dff:conjuration_planar_mark', (attacker, target, damage, weapon) => {
+      if (!conjurationEnabled() || !attacker?.isPlayer || !(damage > 0) || !target) return;
+      const isBoundWep = Boolean(weapon?.boundConjured);
+      const isBow = weapon?.templateIndex === WEAPONS.Short_Bow || weapon?.templateIndex === WEAPONS.Long_Bow;
+      const isVolleyBow = isBow && planarVolleyPower(attacker) > 0;
+      if (!isBoundWep && !isVolleyBow) return;
+
+      markPlanarTarget(target);
+
+      const nowMs = Date.now();
+      const summons = activeConjurationSummons(attacker);
+      if (summons.length && nowMs - _lastTetherHealMs >= 1500) {
+        _lastTetherHealMs = nowMs;
+        _tetherHitCount++;
+        for (const s of summons) {
+          const heal = Math.max(2, Math.round((s.maxHealth ?? 50) * 0.04));
+          s.health = Math.min(s.maxHealth ?? s.health, (s.health ?? 0) + heal);
+          if (_tetherHitCount % 3 === 0 && Number.isFinite(s.expiresAtMinute)) {
+            s.expiresAtMinute += 1;
+          }
+        }
+      }
+    });
+
+    registerConjurationCombatHook((attacker, weapon, target) => {
+      if (!conjurationEnabled()) return null;
+      if (attacker?.conjurationSummon && isPlanarMarked(target)) {
+        return { damageMult: 1.25 };
+      }
+      if (!attacker?.isPlayer) return null;
       const isBoundWep = Boolean(weapon?.boundConjured);
       const isBow = weapon?.templateIndex === WEAPONS.Short_Bow || weapon?.templateIndex === WEAPONS.Long_Bow;
       const volley = isBow ? planarVolleyPower(attacker) : 0;
       if (!isBoundWep && !(volley > 0)) return null;
-      const over = isBoundWep ? boundOverchargeBonus(skillValue(attacker, CONJURATION_SKILL)) : { hitBonus: 0, dmgBonus: 0 };
+      const over = isBoundWep ? boundOverchargeBonus(displaySkillValue(attacker, CONJURATION_SKILL)) : { hitBonus: 0, dmgBonus: 0 };
       const volleyDmg = volley > 0 ? Math.max(2, Math.round(volley * 0.25)) : 0;
       return {
         hitBonus: over.hitBonus,
@@ -677,6 +1125,7 @@ export function registerBuiltinConjuration() {
           playerEntity.activeEffects = playerEntity.activeEffects.filter((a) => a && a.kind !== 'planarVolley');
         }
         dismissBoundWeapon(playerEntity, { restore: true });
+        dismissAllConjurationSummons(playerEntity, 0);
       }
     });
   }

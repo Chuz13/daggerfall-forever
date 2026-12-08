@@ -65,11 +65,18 @@ import { spellToFoeOwner } from '../systems/enchantments.js';   // RPT1026-FIGHT
 import { localizedText, t } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
 import { createChronoRewindBuffer, createChronoAnchor } from '../systems/skills/builtinChronomancy.js';
 import {
+  CONJURATION_SKILL,
   conjureBoundWeapon,
   conjureBoundArrows,
   boundWeaponMaterialName,
   conjurationEnabled,
+  summonConjurationAlly,
+  activeConjurationSummons,
+  dismissAllConjurationSummons,
+  dismissBoundWeapon,
+  isBanishableEntity,
 } from '../systems/skills/builtinConjuration.js';
+import { skillValue } from '../systems/skills.js';
 import { computeEntityMods } from '../systems/entityMods.js';
 import { isOnlinePage } from '../systems/online/onlineLane.js';
 import { advanceOwnMinutes, worldMinutes } from '../systems/worldTick.js';
@@ -224,6 +231,7 @@ export function createPlayerMagic({
   onTeleport = null,   // TP-slice: the Teleport effect's prompt seam (the host owns the box)
   warpPlayerPos = null, // Chronomancy Echo Step: local-scene warp seam
   unsheatheWeapon = null, // Conjuration Bound Weapon: auto-unsheathe on cast
+  getConjurationSummonBodies = null, // Conjuration: live summon bodies for Void Swap & Sever the Pact
   onIdentify = null,   // X7: the Identify effect's window seam ({chance, refund}) - same shape as onTeleport
   onDispel = null,     // X9: the creature-dispel sweep seam ({group, chance}) - the host owns the scan and the pool
   onDispelMagic = null,// X10: the bundle-picker seam ({chance}) - the host owns the window
@@ -1095,6 +1103,145 @@ export function createPlayerMagic({
         }
       }
       surfacePlayer();
+    }
+    if (conjurationEnabled() && r.conjureSummons?.length) {
+      const nowMin = Math.floor(typeof now === 'function' ? now() : worldMinutes());
+      const feet3 = chronoVec3(_doorFeet);
+      let didFx = false;
+      for (const sm of r.conjureSummons) {
+        const res = summonConjurationAlly(playerEntity, sm.subType, { nowMinutes: nowMin, rounds: sm.rounds });
+        if (res?.summon) {
+          if (!didFx && feet3) { landFx('magic', feet3, { radius: 1.2, minR: 0.4, heard: 28 }); didFx = true; }
+          if (res.dismissed?.length) {
+            say(t('conjuration.summon.replaced', '{old} returns to Oblivion as {name} answers your call.', {
+              old: res.dismissed[0].title || res.dismissed[0].name,
+              name: res.summon.title || res.summon.name,
+            }));
+          } else {
+            say(t('conjuration.summon.arrived', '{name} answers your call ({count}/{cap}).', {
+              name: res.summon.title || res.summon.name,
+              count: res.activeCount,
+              cap: res.cap,
+            }));
+          }
+        }
+      }
+      surfacePlayer();
+    }
+    if (conjurationEnabled() && r.conjureVoidSwap) {
+      const bodies = (getConjurationSummonBodies?.() ?? []).filter((b) => b && !b.dead && b.ai?.feet);
+      const body = bodies[0] ?? null;
+      const pFeet = chronoVec3(_doorFeet);
+      const sFeet = body ? chronoVec3(body.ai.feet) : null;
+      if (!body || !sFeet || !pFeet || typeof warpPlayerPos !== 'function') {
+        if (caster?.entity === playerEntity) {
+          const spent = caster.cast?.paid ?? { magicka: caster.cast?.cost ?? 0 };
+          if ((spent.magicka ?? 0) > 0 || (spent.health ?? 0) > 0 || (spent.fatigue ?? 0) > 0) {
+            refundCastPayment(playerEntity, spent);
+          }
+        }
+        say(t('conjuration.swap.noSummon', 'No active summon to swap with.'));
+        surfacePlayer();
+      } else {
+        warpPlayerPos(sFeet);
+        body.ai.feet[0] = pFeet[0];
+        body.ai.feet[1] = pFeet[1];
+        body.ai.feet[2] = pFeet[2];
+        if (body.pos && typeof body.pos.length === 'number' && body.pos.length >= 3) {
+          body.pos[0] = pFeet[0];
+          body.pos[1] = pFeet[1];
+          body.pos[2] = pFeet[2];
+        }
+        const skill = skillValue(playerEntity, CONJURATION_SKILL);
+        const wardPool = 25 + Math.floor(skill * 0.4);
+        playerEntity.activeEffects = playerEntity.activeEffects || [];
+        playerEntity.activeEffects.push({
+          kind: 'shield',
+          roundsRemaining: 2,
+          magnitude: wardPool,
+          startingShield: wardPool,
+          shieldRemaining: wardPool,
+          ended: false,
+        });
+        const shockDmg = 10 + Math.floor(skill * 0.2);
+        const pool = typeof foes === 'function' ? (foes() ?? []) : [];
+        for (const f of pool) {
+          if (!f || f.dead || f === body || isAoeAlly(f)) continue;
+          const ff = f.ai?.feet ?? f.pos;
+          if (!ff) continue;
+          if (Math.hypot(ff[0] - pFeet[0], ff[1] - pFeet[1], ff[2] - pFeet[2]) <= 5.5) {
+            foeSinks(f, true)?.hurt?.(shockDmg, { fromPlayer: true, element: 3 });
+            if (f.ai) {
+              f.ai.target = body;
+              f.ai.secondaryTarget = body;
+            }
+          }
+        }
+        landFx('magic', sFeet, { radius: 1.0, minR: 0.35, heard: 24 });
+        landFx('shock', pFeet, { radius: 2.2, minR: 0.5, heard: 28 });
+        say(t('conjuration.swap.done', 'Void Swap! You trade places with {name}.', { name: body.entity?.name || 'your summon' }));
+        surfacePlayer();
+      }
+    }
+    if (conjurationEnabled() && r.conjureSeverSelf) {
+      const nowMin = Math.floor(typeof now === 'function' ? now() : worldMinutes());
+      const pFeet = chronoVec3(_doorFeet);
+      const mag = Math.max(10, Number(r.conjureSeverSelf.magnitude) || 25);
+      const active = activeConjurationSummons(playerEntity);
+      const bodies = getConjurationSummonBodies?.() ?? [];
+      const pool = typeof foes === 'function' ? (foes() ?? []) : [];
+
+      let banishedCount = 0;
+      if (pFeet) {
+        for (const f of pool) {
+          if (!f || f.dead || isAoeAlly(f) || !isBanishableEntity(f.entity ?? f)) continue;
+          const ff = f.ai?.feet ?? f.pos;
+          if (!ff) continue;
+          if (Math.hypot(ff[0] - pFeet[0], ff[1] - pFeet[1], ff[2] - pFeet[2]) <= 10.0) {
+            foeSinks(f, true)?.hurt?.(Math.round(mag * 2), { fromPlayer: true, element: 4 });
+            banishedCount++;
+          }
+        }
+      }
+
+      if (active.length > 0) {
+        for (const s of active) {
+          const b = bodies.find((x) => x && (x.conjurationSummon === s.id || x.entity?.name === s.name));
+          const pos = (b?.ai?.feet ? chronoVec3(b.ai.feet) : null) || pFeet;
+          if (pos) {
+            const elemIdx = s.element === 'fire' ? 0 : s.element === 'frost' ? 1 : s.element === 'shock' ? 3 : 4;
+            for (const f of pool) {
+              if (!f || f.dead || isAoeAlly(f)) continue;
+              const ff = f.ai?.feet ?? f.pos;
+              if (!ff) continue;
+              if (Math.hypot(ff[0] - pos[0], ff[1] - pos[1], ff[2] - pos[2]) <= 6.5) {
+                foeSinks(f, true)?.hurt?.(mag, { fromPlayer: true, element: elemIdx });
+              }
+            }
+            landFx(s.element || 'magic', pos, { radius: 2.5, minR: 0.6, heard: 32 });
+          }
+        }
+        const { dismissed, manaRefund } = dismissAllConjurationSummons(playerEntity, nowMin);
+        if (manaRefund > 0) {
+          playerEntity.magicka = Math.min(playerEntity.maxMagicka ?? Infinity, (playerEntity.magicka ?? 0) + manaRefund);
+        }
+        say(t('conjuration.sever.detonated', 'Severed {count} pact(s) (+{sp} SP).', { count: dismissed.length, sp: manaRefund }));
+        surfacePlayer();
+      } else {
+        const hasBound = Boolean(playerEntity?.conjuration?.boundWeaponUid);
+        if (hasBound) {
+          dismissBoundWeapon(playerEntity, { restore: true });
+          playerEntity.magicka = Math.min(playerEntity.maxMagicka ?? Infinity, (playerEntity.magicka ?? 0) + 10);
+          say(t('conjuration.sever.weapon', 'Bound weapon dismissed (+10 SP).'));
+          surfacePlayer();
+        } else if (banishedCount > 0) {
+          if (pFeet) landFx('magic', pFeet, { radius: 2.5, minR: 0.6, heard: 28 });
+          say(t('conjuration.sever.banished', 'Planar shockwave banishes {count} entity(ies)!', { count: banishedCount }));
+          surfacePlayer();
+        } else {
+          say(t('conjuration.sever.none', 'No active planar pact to sever.'));
+        }
+      }
     }
     // X7: the Identify effect opens a window rather than landing. The
     // REFUND happens here, at the one place that charged the cast:

@@ -7,8 +7,10 @@ import {
   CONJURATION_SKILL,
   CONJURATION_EFFECTS,
   BOUND_WEAPON_SUBTYPES,
+  SUMMON_CREATURE_SUBTYPES,
   conjurationEnabled,
   conjurationMaxSummons,
+  conjurationSummonScale,
   boundWeaponMaterialForSkill,
   boundOverchargeBonus,
   conjurationState,
@@ -16,10 +18,21 @@ import {
   conjureBoundArrows,
   restoreBoundSnapshot,
   dismissBoundWeapon,
+  summonConjurationAlly,
+  tickConjurationSummons,
+  activeConjurationSummons,
+  applyConjurationSummonStrength,
+  conjurationSummonParty,
+  dismissAllConjurationSummons,
+  markPlanarTarget,
+  isPlanarMarked,
+  isBanishableEntity,
   conjurationHudChips,
   builtinConjurationSpells,
   registerBuiltinConjuration,
 } from '../../src/systems/skills/builtinConjuration.js';
+import { createPlayerMagic } from '../../src/scenes/hostMagic.js';
+import { MOBILE_TYPES } from '../../src/characters/mobile/mobileTypes.js';
 import {
   allActiveSkillIds,
   governingStatForCustomSkill,
@@ -65,6 +78,8 @@ const origCustomSkills = playerEntity.customSkills;
 const origItems = playerEntity.items;
 const origEquip = playerEntity.equip;
 const origConjuration = playerEntity.conjuration;
+const origMasterSkills = playerEntity.masterSkills;
+const origMasteredSkills = playerEntity.masteredSkills;
 
 function resetTestPlayer() {
   playerEntity.spells = [];
@@ -97,6 +112,8 @@ afterEach(() => {
   playerEntity.items = origItems;
   playerEntity.equip = origEquip;
   playerEntity.conjuration = origConjuration;
+  playerEntity.masterSkills = origMasterSkills;
+  playerEntity.masteredSkills = origMasteredSkills;
   registerBuiltinConjuration();
 });
 
@@ -323,7 +340,7 @@ test('Spell Maker exposes Conjuration effects with Self target, and HUD chips + 
   const groups = spellMakerGroups();
   assert.ok(groups.includes('Conjuration'));
   const subs = spellMakerSubgroups('Conjuration');
-  assert.equal(subs.length, BOUND_WEAPON_SUBTYPES.length + 1);
+  assert.equal(subs.length, BOUND_WEAPON_SUBTYPES.length + 1 + SUMMON_CREATURE_SUBTYPES.length + 2);
 
   const bladeKey = `${CONJURATION_EFFECTS.BoundWeapon},1`;
   const bladeFx = effectByKey(bladeKey);
@@ -342,19 +359,215 @@ test('Spell Maker exposes Conjuration effects with Self target, and HUD chips + 
   // HUD chips
   conjureBoundWeapon(playerEntity, 1, { nowMinutes: 100, rounds: 10 });
   conjureBoundArrows(playerEntity, { nowMinutes: 100, rounds: 10, magnitude: 10 });
+  summonConjurationAlly(playerEntity, 2, { nowMinutes: 100, rounds: 10 });
   const chips = conjurationHudChips(playerEntity, 102);
-  assert.equal(chips.length, 2);
+  assert.equal(chips.length, 3);
   assert.equal(chips[0].key, 'mod:conjuration:weapon');
   assert.equal(chips[1].key, 'mod:conjuration:arrows');
+  assert.ok(chips[2].key.startsWith('mod:conjuration:summon:'));
 
   // Console commands
   const msg = getConsoleCommand('conjure_spells').callback([]);
-  assert.ok(msg.includes('5'));
+  assert.ok(msg.includes('12'));
   const stMsg = getConsoleCommand('conjure_status').callback([]);
   assert.ok(stMsg.includes('Conjuration='));
+  assert.ok(stMsg.includes('summons=1/1'));
 });
 
-test('All 26 locale files contain Conjuration keys', () => {
+test('Summon cap progression (1/2/3/4), auto-replace oldest, scaling, and party adapter', () => {
+  resetTestPlayer();
+  playerEntity.customSkills[CONJURATION_SKILL] = { value: 50, uses: 0, recentlyRaised: false };
+
+  // Cap = 1 at skill 50: second summon replaces first
+  const s1 = summonConjurationAlly(playerEntity, 0, { nowMinutes: 10, rounds: 10 });
+  assert.equal(s1.cap, 1);
+  assert.equal(s1.activeCount, 1);
+  const s2 = summonConjurationAlly(playerEntity, 2, { nowMinutes: 11, rounds: 10 });
+  assert.equal(s2.dismissed.length, 1);
+  assert.equal(s2.dismissed[0].id, s1.summon.id);
+  assert.equal(activeConjurationSummons(playerEntity).length, 1);
+
+  // Cap = 2 at skill 70, 3 at 100, 4 at 200
+  playerEntity.customSkills[CONJURATION_SKILL].value = 70;
+  summonConjurationAlly(playerEntity, 3, { nowMinutes: 12, rounds: 10 });
+  assert.equal(activeConjurationSummons(playerEntity).length, 2);
+
+  playerEntity.customSkills[CONJURATION_SKILL].value = 100;
+  summonConjurationAlly(playerEntity, 5, { nowMinutes: 13, rounds: 10 });
+  assert.equal(activeConjurationSummons(playerEntity).length, 3);
+
+  playerEntity.masterSkills = true;
+  playerEntity.masteredSkills = [CONJURATION_SKILL];
+  playerEntity.customSkills[CONJURATION_SKILL].value = 200;
+  assert.equal(conjurationSummonScale(200), 2.0);
+  const sLord = summonConjurationAlly(playerEntity, 7, { nowMinutes: 14, rounds: 10 });
+  assert.equal(activeConjurationSummons(playerEntity).length, 4);
+  assert.equal(sLord.summon.maxHealth, 720);
+
+  // applyConjurationSummonStrength clears loot & applies scaled HP/damage
+  const bodyEnt = { items: [{ name: 'ShouldBeCleared' }], health: 10, maxHealth: 10 };
+  applyConjurationSummonStrength(bodyEnt, sLord.summon, { fresh: true });
+  assert.equal(bodyEnt.conjurationSummon, true);
+  assert.deepEqual(bodyEnt.items, []);
+  assert.equal(bodyEnt.health, 720);
+
+  // Party adapter wake & hurt
+  conjurationSummonParty.hurt(null, sLord.summon.id, 0, 720);
+  assert.equal(activeConjurationSummons(playerEntity).length, 3);
+  // Duplicate summon identity: two Fire Atronachs hurt/knock independently by unique c.name
+  playerEntity.customSkills[CONJURATION_SKILL].value = 70;
+  const f1 = summonConjurationAlly(playerEntity, 2, { nowMinutes: 200, rounds: 10 });
+  const f2 = summonConjurationAlly(playerEntity, 2, { nowMinutes: 200, rounds: 10 });
+  assert.notEqual(f1.summon.name, f2.summon.name);
+  assert.equal(f1.summon.title, f2.summon.title);
+  conjurationSummonParty.hurt('conj', f2.summon.name, 50, f2.summon.maxHealth);
+  assert.equal(f1.summon.health, f1.summon.maxHealth);
+  assert.equal(f2.summon.health, 50);
+  conjurationSummonParty.knock('conj', f2.summon.name);
+  assert.equal(activeConjurationSummons(playerEntity).length, 1);
+  assert.equal(activeConjurationSummons(playerEntity)[0].id, f1.summon.id);
+
+  tickConjurationSummons(playerEntity, 300);
+  assert.equal(activeConjurationSummons(playerEntity).length, 0);
+});
+
+test('Planar Mark: Bound Weapon hit marks target, boosts summon damage +25%, and heals summon', () => {
+  resetTestPlayer();
+  playerEntity.isPlayer = true;
+  playerEntity.customSkills[CONJURATION_SKILL] = { value: 60, uses: 0, recentlyRaised: false };
+
+  const bound = conjureBoundWeapon(playerEntity, 1, { nowMinutes: 10, rounds: 10 });
+  const sm = summonConjurationAlly(playerEntity, 2, { nowMinutes: 10, rounds: 10 });
+  sm.summon.health = Math.floor(sm.summon.maxHealth * 0.5);
+  const hpBefore = sm.summon.health;
+
+  const target = {
+    isPlayer: false,
+    level: 5,
+    health: 200,
+    maxHealth: 200,
+    armorValues: [100, 100, 100, 100, 100, 100, 100],
+    stats: { strength: 50, intelligence: 50, willpower: 50, agility: 50, endurance: 50, personality: 50, speed: 50, luck: 50 },
+  };
+
+  // Player strikes with Bound Weapon -> triggers Planar Mark + summon heal
+  calculateAttackDamage(playerEntity, target, {
+    weapon: bound.item,
+    toHitMod: 200,
+    rolls: () => 0.01,
+  });
+  assert.equal(isPlanarMarked(target), true);
+  assert.ok(sm.summon.health > hpBefore);
+
+  // Summon attacks unmarked vs marked target (+25% damage)
+  const summonAttacker = {
+    isPlayer: false,
+    conjurationSummon: true,
+    isClass: false,
+    basics: { minDamage: 20, maxDamage: 20, minDamage2: 0, maxDamage2: 0, minDamage3: 0, maxDamage3: 0 },
+    skills: new Array(35).fill(80),
+    stats: { strength: 50, intelligence: 50, willpower: 50, agility: 50, endurance: 50, personality: 50, speed: 50, luck: 50 },
+  };
+  const unmarked = { ...target, _planarMarkUntil: 0 };
+  const dmgUnmarked = calculateAttackDamage(summonAttacker, unmarked, { toHitMod: 200, rolls: () => 0.01, dfRand: () => 0 });
+  const dmgMarked = calculateAttackDamage(summonAttacker, target, { toHitMod: 200, rolls: () => 0.01, dfRand: () => 0 });
+  assert.ok(dmgMarked > dmgUnmarked);
+});
+
+test('Void Swap & Sever the Pact in hostMagic (self detonate, bound dismiss, targeted Banish)', () => {
+  resetTestPlayer();
+  playerEntity.isPlayer = true;
+  playerEntity.magicka = 50;
+  playerEntity.maxMagicka = 200;
+  playerEntity.customSkills[CONJURATION_SKILL] = { value: 60, uses: 0, recentlyRaised: false };
+
+  let warpedTo = null;
+  const says = [];
+  const summonBody = {
+    dead: false,
+    conjurationSummon: null,
+    entity: { name: 'Fire Atronach', team: 'PlayerAlly' },
+    ai: { feet: [10, 0, 10], target: null, secondaryTarget: null },
+    pos: [10, 0, 10],
+  };
+  const hostileDamage = [];
+  const hostileFoe = {
+    dead: false,
+    entity: { mobileId: MOBILE_TYPES.Daedroth, team: 'PlayerEnemy', health: 150 },
+    ai: { feet: [1, 0, 1], target: null, secondaryTarget: null },
+  };
+  const summonList = [];
+  const magic = createPlayerMagic({
+    renderer: {},
+    audio: {},
+    getTexture: () => null,
+    uploadRecord: () => null,
+    collider: { raycast: () => Infinity, surfaceHit: () => null, groundNormal: () => [0, 1, 0] },
+    playerEntity,
+    playerSinks: { hurt: () => {}, heal: () => {} },
+    say: (s) => says.push(s),
+    surfacePlayer: () => {},
+    foes: () => [hostileFoe],
+    foeSinks: () => ({ hurt: (n) => hostileDamage.push(n) }),
+    absorbCtx: () => ({ inside: false, day: true }),
+    warpPlayerPos: (pos) => { warpedTo = [...pos]; },
+    getConjurationSummonBodies: () => summonList,
+    now: () => 100,
+  });
+
+  // 1. Void Swap with active summon
+  const sm = summonConjurationAlly(playerEntity, 2, { nowMinutes: 100, rounds: 10 });
+  summonBody.conjurationSummon = sm.summon.id;
+  summonList.push(summonBody);
+
+  magic.update(0.016, [0, 0, 0]);
+  const swapSpell = builtinConjurationSpells().find((s) => s.index === -2311);
+  magic.applySpellToPlayer(swapSpell, 5, null, {});
+  assert.deepEqual(warpedTo, [10, 0, 10]);
+  assert.deepEqual(Array.from(summonBody.ai.feet), [0, 0, 0]);
+  assert.ok(playerEntity.activeEffects.some((a) => a.kind === 'shield' && !a.ended));
+  assert.equal(hostileFoe.ai.target, summonBody);
+  assert.ok(hostileDamage.length > 0);
+
+  // 2. Sever the Pact self-cast detonates summon + refunds mana + banishes Daedroth
+  const mpBeforeSever = playerEntity.magicka;
+  const dmgCountBefore = hostileDamage.length;
+  const severSpell = builtinConjurationSpells().find((s) => s.index === -2312);
+  magic.applySpellToPlayer(severSpell, 5, null, {});
+  assert.equal(activeConjurationSummons(playerEntity).length, 0);
+  assert.ok(playerEntity.magicka > mpBeforeSever);
+  assert.ok(hostileDamage.length > dmgCountBefore);
+
+  // 3. Sever the Pact with no summons but active Bound Weapon dismisses & restores real sword
+  summonList.length = 0;
+  const realSword = createWeapon(WEAPONS.Longsword, WEAPON_MATERIALS.Steel, () => 0.5);
+  realSword.uid = '9999888877776666';
+  playerEntity.items.push(realSword);
+  equipItem(playerEntity, realSword, EQUIP_SLOTS.RightHand);
+  conjureBoundWeapon(playerEntity, 1, { nowMinutes: 100, rounds: 10 });
+  magic.applySpellToPlayer(severSpell, 5, null, {});
+  assert.equal(equipTableOf(playerEntity)[EQUIP_SLOTS.RightHand], realSword);
+
+  // 4. Targeted Banish (66,1) deals 2x damage to banishable entity vs human
+  const banishSpell = { ...severSpell, rangeType: 2 };
+  const daedraTarget = { mobileId: MOBILE_TYPES.DaedraLord, health: 200 };
+  const humanTarget = { mobileId: MOBILE_TYPES.Warrior, health: 200 };
+  assert.equal(isBanishableEntity(daedraTarget), true);
+  assert.equal(isBanishableEntity(humanTarget), false);
+  const dRes = applySpell(banishSpell, 5, daedraTarget, {}, () => 0.5, { entity: playerEntity }, { bypassSavingThrows: true });
+  const hRes = applySpell(banishSpell, 5, humanTarget, {}, () => 0.5, { entity: playerEntity }, { bypassSavingThrows: true });
+  assert.equal(dRes.damage, hRes.damage * 2);
+
+  // 5. Save/load deep-clones active summons
+  summonConjurationAlly(playerEntity, 3, { nowMinutes: 100, rounds: 10 });
+  const snap = snapshotPlayer(playerEntity);
+  resetTestPlayer();
+  restorePlayer(playerEntity, snap);
+  assert.equal(activeConjurationSummons(playerEntity).length, 1);
+  assert.equal(activeConjurationSummons(playerEntity)[0].mobile, MOBILE_TYPES.IceAtronach);
+});
+
+test('All 26 locale files contain Conjuration Iteration 1 & 2 keys', () => {
   const dirs = readdirSync('locales').filter((d) => !d.startsWith('.'));
   assert.equal(dirs.length, 26);
   const required = [
@@ -363,6 +576,12 @@ test('All 26 locale files contain Conjuration keys', () => {
     'spell.dff.boundBlade',
     'spell.dff.boundBow',
     'spell.dff.boundQuiver',
+    'spell.dff.conjureImp',
+    'spell.dff.conjureDaedraLord',
+    'spell.dff.voidSwap',
+    'spell.dff.severPact',
+    'conjuration.swap.done',
+    'conjuration.sever.detonated',
     'status.planarVolley',
   ];
   for (const lang of dirs) {
