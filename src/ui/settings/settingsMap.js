@@ -556,6 +556,7 @@ export const CATEGORIES = Object.freeze([
     sec('customSkills', () => t('settings.sec.customSkills', 'Custom Skills'), [
       'feat:dff-armor-skills',
       'feat:dff-chronomancy',
+      'feat:dff-conjuration',
     ]),
   ]),
 ]);

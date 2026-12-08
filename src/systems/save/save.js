@@ -258,6 +258,8 @@ const ENTITY_FIELDS = [
   'legacyBlessings',
   // APOTHEOSIS: Fate Weight progression counters & Ascension/Portfolio state (systems/apotheosis/apotheosisCore.js)
   'totalKills', 'booksRead', 'nemesesDefeated', 'questsCompleted', 'apotheosis',
+  // CONJURATION: Bound Weapon & displaced gear snapshot (systems/skills/builtinConjuration.js)
+  'conjuration',
   // APPEARANCES (bible/04-Characters/Wardrobe.md): every look the character has held (systems/appearances.js), keys of
   // net/appearanceLaw.js. A save older than this field restores undefined: none yet, and the first frame collects the pack.
   'appearances',
@@ -458,6 +460,7 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
   snap.masterSkills = entity.masterSkills === true;   // SOFTCAP3: the Master Skills switch
   snap.masterSkillsAsked = !!entity.masterSkillsAsked;   // SOFTCAP3: the one-time offline offer, made
   snap.masterSkillsInfoSeen = !!entity.masterSkillsInfoSeen;   // SOFTCAP3: the one-time online explanation, shown
+  snap.conjuration = entity.conjuration && typeof entity.conjuration === 'object' ? { ...entity.conjuration } : null;
   snap.masterPracticeHeld = normalPracticeHeld(entity.masterPracticeHeld);   // AUDIT RPT1026 F1: the tough-foe practice held while the switch is off
   snap.lefayTribute = normalTribute(entity.lefayTribute);   // LEFAY1: the flowers laid at Julian LeFay's monument - how many, and the newest where they lay
   snap.stewartTribute = normalTribute(entity.stewartTribute);   // STEWART-MONUMENT: and at Patrick Stewart's
@@ -572,6 +575,7 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
         : {}),
     }
     : null;
+  entity.conjuration = snap.conjuration && typeof snap.conjuration === 'object' ? { ...snap.conjuration } : null;
   // S1: a STOCK spell travels as its SPELLS.STD index (the compact
   // shape every pre-S1 save carries); a MADE spell has no file index,
   // so its whole record rides instead. The restore tells them apart
@@ -684,6 +688,7 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
       ? { mortal: copyMembershipBook(entity.guildMemberships.mortal), vampire: copyMembershipBook(entity.guildMemberships.vampire) }
       : copyMembershipBook(entity.guildMemberships))
     : null;
+  entity.conjuration = snap.conjuration && typeof snap.conjuration === 'object' ? { ...snap.conjuration } : null;
   // T4: the building-discovery store (PlayerGPS discoveredLocations -
   // DFU serialises it in SaveData_v1). Module-level world state, so
   // the snapshot reads the store, not the entity.
@@ -1155,6 +1160,7 @@ export function restorePlayer(entity, snap, spellsByIndex = null, { dryRun = fal
         : {}),
     }
     : null;
+  entity.conjuration = snap.conjuration && typeof snap.conjuration === 'object' ? { ...snap.conjuration } : null;
   // E4: `entity.GoldPieces = data.playerEntity.goldPieces`
   // (SerializablePlayer.cs:302). The pre-E4 MIGRATION that goes with
   // it runs further down, below the two index-keyed relinks - see

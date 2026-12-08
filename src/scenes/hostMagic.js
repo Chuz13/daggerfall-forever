@@ -64,9 +64,15 @@ import { corpsesNear } from '../systems/necromancy/corpseRegistry.js';
 import { spellToFoeOwner } from '../systems/enchantments.js';   // RPT1026-FIGHTS (TRAP-TO-OWNER): the session's door to a foe another player runs
 import { localizedText, t } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
 import { createChronoRewindBuffer, createChronoAnchor } from '../systems/skills/builtinChronomancy.js';
+import {
+  conjureBoundWeapon,
+  conjureBoundArrows,
+  boundWeaponMaterialName,
+  conjurationEnabled,
+} from '../systems/skills/builtinConjuration.js';
 import { computeEntityMods } from '../systems/entityMods.js';
 import { isOnlinePage } from '../systems/online/onlineLane.js';
-import { advanceOwnMinutes } from '../systems/worldTick.js';
+import { advanceOwnMinutes, worldMinutes } from '../systems/worldTick.js';
 import { potionBundle } from '../systems/potions.js';   // U44: DrinkPotion's bundle
 import { pvpPotionBundle } from '../combat/pvpPotions.js';   // PVP-POTIONS
 import { potentEffect } from '../net/alchemyLaw.js';   // PROF12: a Potent potion's magnitudes
@@ -217,6 +223,7 @@ export function createPlayerMagic({
   foes, foeSinks, absorbCtx,
   onTeleport = null,   // TP-slice: the Teleport effect's prompt seam (the host owns the box)
   warpPlayerPos = null, // Chronomancy Echo Step: local-scene warp seam
+  unsheatheWeapon = null, // Conjuration Bound Weapon: auto-unsheathe on cast
   onIdentify = null,   // X7: the Identify effect's window seam ({chance, refund}) - same shape as onTeleport
   onDispel = null,     // X9: the creature-dispel sweep seam ({group, chance}) - the host owns the scan and the pool
   onDispelMagic = null,// X10: the bundle-picker seam ({chance}) - the host owns the window
@@ -1050,6 +1057,44 @@ export function createPlayerMagic({
     }
     if ((spell?.effects ?? []).some((e) => e && (e.type === 57 || e.type === 58))) {
       computeEntityMods(playerEntity);
+    }
+    if (conjurationEnabled() && (r.conjureBoundWeapons?.length || r.conjureBoundArrows)) {
+      const nowMin = Math.floor(typeof now === 'function' ? now() : worldMinutes());
+      const feet3 = chronoVec3(_doorFeet);
+      let didFx = false;
+      if (r.conjureBoundWeapons?.length) {
+        for (const bw of r.conjureBoundWeapons) {
+          const res = conjureBoundWeapon(playerEntity, bw.subType, { nowMinutes: nowMin, rounds: bw.rounds, rolls });
+          if (res?.item) {
+            unsheatheWeapon?.();
+            if (!didFx && feet3) { landFx('magic', feet3, { radius: 1.0, minR: 0.35, heard: 24 }); didFx = true; }
+            const matName = boundWeaponMaterialName(res.material);
+            say(
+              res.refreshed
+                ? t('conjuration.bound.refreshed', '{weapon} pact renewed.', { weapon: res.item.name })
+                : t('conjuration.bound.summoned', '{material} {weapon} conjured to your hand.', {
+                    material: matName,
+                    weapon: res.item.name,
+                  }),
+            );
+          }
+        }
+      }
+      if (r.conjureBoundArrows) {
+        const res = conjureBoundArrows(playerEntity, {
+          nowMinutes: nowMin,
+          rounds: r.conjureBoundArrows.rounds,
+          magnitude: r.conjureBoundArrows.magnitude,
+          rolls,
+        });
+        if (res?.count) {
+          if (!didFx && feet3) { landFx('magic', feet3, { radius: 0.9, minR: 0.3, heard: 20 }); didFx = true; }
+          if (!r.conjureBoundWeapons?.length) {
+            say(t('conjuration.arrows.summoned', '{count} Bound Arrows conjured into your quiver.', { count: res.count }));
+          }
+        }
+      }
+      surfacePlayer();
     }
     // X7: the Identify effect opens a window rather than landing. The
     // REFUND happens here, at the one place that charged the cast:

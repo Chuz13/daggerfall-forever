@@ -34,6 +34,7 @@ import { resurrectionSpell } from '../systems/resurrect.js';   // RESURRECT1
 import { sharedCartographySpell } from '../systems/party/partyMap.js';   // PARTY-MAP
 import { builtinChainSpells } from '../systems/spell/chainSpell.js';
 import { chronomancyEnabled, builtinChronomancySpells } from '../systems/skills/builtinChronomancy.js';
+import { conjurationEnabled, builtinConjurationSpells } from '../systems/skills/builtinConjuration.js';
 import { getModOfferedSpells } from '../systems/mods/modDataSync.js';
 import { signatureOffers } from '../systems/signatureSpells.js';   // SCHOOLS3: a path's signature spell on the Buy Spells shelf
 import { isOnlinePage } from '../systems/online/onlineLane.js';   // RESURRECT1: the shelf's online arm
@@ -6860,7 +6861,12 @@ export function createWorldModes(host) {
           const modOffers = getModOfferedSpells({ vendor: b?.factionId ?? null }).filter(
             (sp) => !Number.isInteger(sp?.index) || !sbi.has(sp.index),
           );
-          return [...builtinChainSpells(), ...(chronomancyEnabled() ? builtinChronomancySpells() : []), ...modOffers];
+          return [
+            ...builtinChainSpells(),
+            ...(chronomancyEnabled() ? builtinChronomancySpells() : []),
+            ...(conjurationEnabled() ? builtinConjurationSpells() : []),
+            ...modOffers,
+          ];
         },
         buildingQuality: () => b?.quality ?? 0,
         priceFactor: () => (ownTemple ? 0 : bookFactor),   // CHAP3c: the hall's chapter's band on a spell's price

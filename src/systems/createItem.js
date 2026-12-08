@@ -188,18 +188,34 @@ export function grantCreatedItem(entity, index, opts = {}) {
  *
  * @returns the items removed.
  */
+const _expiryListeners = new Map();
+/**
+ * Register a listener notified when summoned items expire in `removeExpiredItems`.
+ * @param {string} key
+ * @param {((entity: any, doomed: any[]) => void) | null} fn
+ */
+export function registerSummonedExpiryListener(key, fn) {
+  if (typeof key !== 'string' || !key) return;
+  if (typeof fn === 'function') _expiryListeners.set(key, fn);
+  else _expiryListeners.delete(key);
+}
+
 export function removeExpiredItems(entity, nowMinutes) {
   const list = entity?.items;
   if (!Array.isArray(list) || !list.length) return [];
   const doomed = list.filter((it) => isSummoned(it) && it.timeForItemToDisappear < nowMinutes);
   if (!doomed.length) return [];
   const slots = equipTableOf(entity);
+  for (const item of doomed) item._expiring = true;
   for (const item of doomed) {
     for (let slot = 0; slot < slots.length; slot++) {
       if (slots[slot] === item) unequipSlot(entity, slot);
     }
     const i = list.indexOf(item);
     if (i >= 0) list.splice(i, 1);
+  }
+  for (const fn of _expiryListeners.values()) {
+    try { fn(entity, doomed); } catch { /* listener errors must not break expiry sweep */ }
   }
   return doomed;
 }

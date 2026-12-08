@@ -152,6 +152,8 @@ export const ITEM_FIELDS = Object.freeze({
   // APOTHEOSIS 4.4: Supreme God's unbreakable Sovereign Weapon
   apotheosisUnbreakable: bool(),
   apotheosisGodWeapon: bool(),
+  // CONJURATION: weightless, unbreakable Bound Weapon / Bound Arrows
+  boundConjured: bool(),
   // SS5: the Sigil Stones the Broker took for a ware (systems/sigil/sigilBroker.js brokerStock) - its dismantle's measure
   stonesPaid: int({ min: 1 }),
   // PROF3: a crafted piece (systems/smithItems.js) - its quality (0 Crude .. 4 Masterwork), its provenance id (the

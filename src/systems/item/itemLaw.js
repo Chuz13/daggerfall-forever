@@ -274,8 +274,8 @@ export function itemFindings(v, opts = {}) {
   // ── HACKED-GOLD (GOLD-INT): a letter of credit's worth is gold - at most what one count holds (a classic save's, its
   //    tree's unsigned) ──
   if (item.templateIndex === LETTER_OF_CREDIT_TEMPLATE && typeof item.value === 'number' && item.value > (classic ? CLASSIC_VALUE_MAX : GOLD_INT_MAX)) out.add('value');
-  // ── a conjured item: only Create Item's, and it vanishes ─────────────
-  if (has(item, 'timeForItemToDisappear') && item.timeForItemToDisappear > 0 && !SUMMONED.has(`${item.group}:${item.templateIndex}`)) out.add('summoned');
+  // ── a conjured item: Create Item's or Conjuration's Bound Weapons/Arrows, and it vanishes ─────────────
+  if (has(item, 'timeForItemToDisappear') && item.timeForItemToDisappear > 0 && !SUMMONED.has(`${item.group}:${item.templateIndex}`) && !(item.boundConjured === true && item.group === 'Weapons')) out.add('summoned');
   // ── a poisoned blade, a trapped soul, an artifact's marks ────────────
   if (has(item, 'poisonType') && item.poisonType !== -1 && !(item.group === 'Weapons' && item.poisonType >= LAW_POISON_FIRST && item.poisonType <= LAW_POISON_LAST)) out.add('poison');
   if (has(item, 'trappedSoulType') && item.trappedSoulType !== -1

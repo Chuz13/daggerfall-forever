@@ -13113,6 +13113,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       player.arena = prevArena;
       if (cam && player.eye) cam.pos = [...player.eye];
     },
+    unsheatheWeapon: () => { if (weaponRig?.playerWeapon?.sheathed) weaponRig.toggleSheath?.(); },
     now: () => playerTicker.ownMinutes,   // V2a: MorphSelf's once-a-day clock
     // QG1: the ready-spell doors - the machine's CastSpellDo /
     // CastEffectDo latches ride these two events (machine.js's own

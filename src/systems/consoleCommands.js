@@ -180,9 +180,10 @@ import { weaponOfMaterial, armorOfMaterial } from '../combat/enemyEquipment.js';
 import { ARMOR_MATERIAL } from './armorMaterials.js';
 import { MATERIAL_NAMES } from './mods/modDataSync.js';
 import { computeEntityMods } from './entityMods.js';
-import { SKILLS, getAllCustomSkills, skillName, ensureCustomSkillEntry } from './skills.js';
+import { SKILLS, getAllCustomSkills, skillName, skillValue, ensureCustomSkillEntry } from './skills.js';
 import { builtinChainSpells } from './spell/chainSpell.js';
 import { chronomancyEnabled, builtinChronomancySpells } from './skills/builtinChronomancy.js';
+import { conjurationEnabled, builtinConjurationSpells, conjurationState, conjurationMaxSummons } from './skills/builtinConjuration.js';
 import { getActiveRecord as getActiveFirmRecord, saveOfflineRecord as saveFirmRecord, addOfflineRenownXp, setOfflineRenownLevel } from './offlineFirmament.js';
 import { renownForXp, renownXpFor, renownProgress } from '../net/renown.js';
 import { setFirmamentTree } from './firmamentLive.js';
@@ -1827,6 +1828,37 @@ function handleGiveChronoSpells(args = []) {
 }
 registerCommand('give_chrono_spells', 'Grant all 8 Chronomancy spells to your spellbook', 'give_chrono_spells [force]', handleGiveChronoSpells);
 registerCommand('chrono_spells', 'Alias for give_chrono_spells', 'chrono_spells [force]', handleGiveChronoSpells);
+
+function handleGiveConjurationSpells(args = []) {
+  const force = String(args?.[0] ?? '').toLowerCase() === 'force';
+  if (!conjurationEnabled()) {
+    if (!force) {
+      return 'Conjuration is disabled. Enable it in Options -> DFF -> Custom Skills first (or run give_conjuration_spells force).';
+    }
+    setPref('dffConjuration', true);
+  }
+  playerEntity.spells = playerEntity.spells || [];
+  let added = 0;
+  for (const sp of builtinConjurationSpells()) {
+    const exists = playerEntity.spells.some((s) => s?.index === sp.index || s?.name === sp.name);
+    if (!exists) {
+      playerEntity.spells.push(sp);
+      added++;
+    }
+  }
+  surfacePlayer?.();
+  return added > 0
+    ? `Added ${added} Conjuration spell(s) to your spellbook.`
+    : 'All built-in Conjuration spells are already in your spellbook.';
+}
+registerCommand('give_conjuration_spells', 'Grant all built-in Conjuration spells to your spellbook', 'give_conjuration_spells [force]', handleGiveConjurationSpells);
+registerCommand('conjure_spells', 'Alias for give_conjuration_spells', 'conjure_spells [force]', handleGiveConjurationSpells);
+registerCommand('conjure_status', 'Show Conjuration skill, summon cap, and active bound gear', 'conjure_status', () => {
+  const lvl = skillValue(playerEntity, 'dff:conjuration');
+  const cap = conjurationMaxSummons(lvl);
+  const st = conjurationState(playerEntity);
+  return `Conjuration=${lvl} (cap=${cap}), boundWeapon=${st?.boundWeaponUid ?? 'none'}, snapR=${st?.prevRightUid ?? 'none'}, snapL=${st?.prevLeftUid ?? 'none'}.`;
+});
 registerCommand('setstat', 'Set player attribute: setstat <name> <value>', 'setstat <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));
 registerCommand('setattr', 'Set player attribute: setattr <name> <value>', 'setattr <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));
 registerCommand('stat', 'Set player attribute: stat <name> <value>', 'stat <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));

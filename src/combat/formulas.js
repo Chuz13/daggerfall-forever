@@ -740,6 +740,11 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   // is DFU's CALLERS' work and runs after either core. The override gets
   // the whole option bag plus the notes.
   if (weapon?.apotheosisGodWeapon) toHitMod += 25;
+  const conjMod = _conjurationCombatHook ? _conjurationCombatHook(attacker, weapon) : null;
+  if (conjMod) {
+    if (Number.isFinite(conjMod.hitBonus)) toHitMod += conjMod.hitBonus;
+    if (Number.isFinite(conjMod.dmgBonus)) damageMod += conjMod.dmgBonus;
+  }
   const core = _overrides.get('calculateAttackDamage');
   // WIDGET-RECOIL (FIELD BUGS 2026-10-03, SlipperyPeasant: "I think the recoil module isnt working either"): a core
   // that rolls its own part hands it back (`onStruck`) - PCAAO's, on by default, rolled one the tail never saw, so the
@@ -755,7 +760,7 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   if (overridden !== undefined) {
     damage = notes.shared ? overridden : shared(overridden);
   } else {
-  if (weapon && !weapon.apotheosisGodWeapon && (target.minMetalToHit ?? -1) > weapon.material) {
+  if (weapon && !weapon.apotheosisGodWeapon && !conjMod?.bypassMaterialImmunity && (target.minMetalToHit ?? -1) > weapon.material) {
     // L-slice (AUDIT 23 combat-16): FormulaHelper.cs:576-583 - a
     // too-low weapon material returns 0, and when the attacker is
     // the PLAYER the HUD says so (`materialIneffective`,
@@ -908,7 +913,7 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   if (tgtProfile) {
     if (tgtProfile.ethereal) {
       const wepMat = weapon?.material ?? -1;
-      const isMagicalOrSilver = isEnchantedItem(weapon) || wepMat >= 2;
+      const isMagicalOrSilver = isEnchantedItem(weapon) || wepMat >= 2 || Boolean(conjMod?.bypassMaterialImmunity);
       if (!isMagicalOrSilver) {
         if (attacker.isPlayer) say?.(materialIneffectiveText());
         return report(0);
@@ -1077,6 +1082,12 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
     for (const fn of _playerStrikeListeners.values()) { try { fn(attacker, target, damage, weapon, info); } catch { /* a set is not the blow's problem */ } }
   }
   return report(damage);
+}
+
+let _conjurationCombatHook = null;
+/** Register Conjuration's combat modifier hook (Bound Weapon Overcharge & Planar Volley). */
+export function registerConjurationCombatHook(fn) {
+  _conjurationCombatHook = typeof fn === 'function' ? fn : null;
 }
 
 let _playerAttackHook = null;

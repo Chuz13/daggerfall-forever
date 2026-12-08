@@ -2936,6 +2936,7 @@ export async function bootExterior(canvas, renderer, params, status) {
       player.arena = prevArena;
       if (cam && player.eye) cam.pos = [...player.eye];
     },
+    unsheatheWeapon: () => { if (weaponRig?.playerWeapon?.sheathed) weaponRig.toggleSheath?.(); },
     // X11b: the Create Item picker, through the same worldModes opener
     // the streaming host uses - which mounts into whichever slot the
     // current mode actually draws.

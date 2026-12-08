@@ -2781,6 +2781,15 @@ export const FEATURES = Object.freeze([
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({ store: 'prefs', key: 'dffChronomancy', initial: false, online: 'player' }),
   }),
+  Object.freeze({
+    id: 'dff-conjuration',
+    group: 'combat',
+    get title() { return t('features.dffConjuration.title', 'Conjuration (Planar Magic School)'); },
+    get note() { return t('features.dffConjuration.note', 'Adds the Conjuration magic school with weightless scaling Bound Weapons, Bound Arrows, and planar summon support. On by default; saves remain safe if toggled.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'dffConjuration', initial: true, online: 'player' }),
+  }),
 ]);
 
 // ── RF4: the lanes, and what the stores derive ────────────────────

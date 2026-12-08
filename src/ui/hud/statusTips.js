@@ -107,6 +107,10 @@ export const ENTRY_WORDS = Object.freeze({
   },
   chronoSlow: () => t('status.chronoSlow', 'Time dilated: Speed -25, Agility -20, cast speed -30%.'),
   chronoStasis: () => t('status.chronoStasis', 'Frozen in temporal stasis: cannot move, attack, or cast.'),
+  planarVolley: (a) =>
+    t('status.planarVolley', 'Planar Volley: bows deal +{dmg} magic damage and pierce material immunities.', {
+      dmg: Math.max(2, Math.round((a?.magnitude ?? 8) * 0.25)),
+    }),
   spellReflection: (a) =>
     Number.isFinite(a?.chance)
       ? t('status.spellReflectionChance', 'Reflects incoming spells back at the caster ({chance}% chance).', {

@@ -570,7 +570,7 @@ export function blowWear(amount, rolls = Math.random) {
 }
 
 export function lowerCondition(item, amount, owner = null, say = null, removeFrom = null, nameOf = null) {
-  if (item?.apotheosisUnbreakable) return false;
+  if (item?.apotheosisUnbreakable || item?.boundConjured) return false;
   mintCondition(item);
   // AUDIT WEAPON-POOL P2: a weapon still on its row's pool - back from a store the load does not walk (hung in a room, a
   // revenant's take, a quest's prize, an heir's bequest, a market or vault record) - moves to the one pool before it wears

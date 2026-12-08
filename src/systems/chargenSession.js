@@ -26,6 +26,7 @@ import { applyCharacter, createCharacter, assignStartingSpells, CLASS_CAREERS } 
 import { computeEntityMods } from './entityMods.js';
 import './skills/builtinArmorSkills.js'; // CSF Phase 3: opt-in Light/Medium/Heavy Armor skills (off by default)
 import './skills/builtinChronomancy.js'; // Chronomancy magic school (opt-in, off by default)
+import './skills/builtinConjuration.js'; // Conjuration magic school (built-in, on by default)
 import { applyDressStanding } from './clothingStanding.js';
 import { maxFatigue } from './statMods.js';
 import { levelUpSkillSum } from './advancement.js';   // AUDIT 18: SetCurrentLevelUpSkillSum, one home

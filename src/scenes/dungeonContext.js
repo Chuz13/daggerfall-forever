@@ -3914,6 +3914,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       hudText.add('(Recall pends in the standalone dungeon - the anchor machinery lives in the streaming ?world host)');
     },
     warpPlayerPos: (pos) => { if (pos) actions?.onTeleport?.({ pos }); },
+    unsheatheWeapon: () => { if (weaponRig?.playerWeapon?.sheathed) weaponRig.toggleSheath?.(); },
     // X9: the creature dispel. This host is where undead and daedra
     // actually live, so it is the one that matters. removeFoe IS
     // GameObject.Destroy - no corpse, no loot, no death - and

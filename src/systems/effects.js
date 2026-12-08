@@ -282,6 +282,8 @@ export const MAGIC_ONLY_KEYS = new Set([
   '60,255',   // CHRONOMANCY: Rewind Flesh
   '61,255',   // CHRONOMANCY: Echo Step
   '62,255',   // CHRONOMANCY: Shift the Hour
+  '64,0', '64,1', '64,2', '64,3', '64,4', '64,5', '64,6', '64,7', // CONJURATION: Bound Weapons
+  '65,255',   // CONJURATION: Bound Arrows & Planar Volley
 ]);
 
 /** THE BUFF LANDING ALERTS - every line DFU speaks on the frame a
@@ -568,6 +570,15 @@ export function chronoHastePower(entity) {
   let best = 0;
   for (const a of entity?.activeEffects ?? []) {
     if (a.kind === 'chronoHaste' && !a.ended && Number(a.magnitude) > best) best = Number(a.magnitude);
+  }
+  return best;
+}
+
+/** Live magnitude of active Conjuration Planar Volley on an entity, or 0 if inactive. */
+export function planarVolleyPower(entity) {
+  let best = 0;
+  for (const a of entity?.activeEffects ?? []) {
+    if (a.kind === 'planarVolley' && !a.ended && Number(a.magnitude) > best) best = Number(a.magnitude);
   }
   return best;
 }
@@ -1921,6 +1932,32 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
     }
     if (e.type === 62 && classicSub(e) === 255) {
       if (spell.rangeType === 0) out.chronoShift = true;
+      continue;
+    }
+    if (e.type === 64) {
+      const sub = classicSub(e);
+      if (sub >= 0 && sub <= 7 && (spell.rangeType === 0 || target === caster?.entity)) {
+        const rounds = Math.max(1, rollDuration(e, casterLevel));
+        (out.conjureBoundWeapons ??= []).push({ subType: sub, rounds });
+      }
+      continue;
+    }
+    if (e.type === 65 && classicSub(e) === 255) {
+      const rounds = Math.max(1, rollDuration(e, casterLevel));
+      let mag = Math.max(1, magnitude(e));
+      const k = potencyOf(e, true);
+      if (k !== 1) mag = Math.max(1, Math.round(mag * k));
+      if (spell.rangeType === 0 || target === caster?.entity) {
+        out.conjureBoundArrows = { rounds, magnitude: mag };
+      }
+      const inc = findInc((a) => a.kind === 'planarVolley');
+      if (inc) {
+        renewRounds(inc, rounds - 1);
+        if (mag > (inc.magnitude ?? 0)) inc.magnitude = mag;
+      } else {
+        pushActive(target, { kind: 'planarVolley', roundsRemaining: rounds, magnitude: mag }, sinks, rolls);
+      }
+      out.continuous++;
       continue;
     }
     if (customRt) {
