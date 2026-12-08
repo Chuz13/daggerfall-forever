@@ -1281,7 +1281,8 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
         else if (!(g.ai.fleeLeft > 0)) g.ai.flee(playerFeet, DEFENDER_LEAVE_LEG_SECONDS);
       }
       applyEnemyMotorEffectFlags(g.ai, g.entity);   // A5: Levitate.SetEnemyMotor's IsLevitating, folded from the effect's presence
-      if (groundStands && !groundStands(g.ai.feet[0], g.ai.feet[2])) g.ai.holdFrame(); else g.ai.update(foeFrameDt(dt) * chronoTimeScale(g.entity), playerFeet, _armed(g, senses), _gParalyzed);   // FALL-HOLD (exteriorFoes.js); FOE-CATCHUP: three steps a frame at most
+      const _chronoScale = chronoTimeScale(g.entity);
+      if (groundStands && !groundStands(g.ai.feet[0], g.ai.feet[2])) g.ai.holdFrame(); else g.ai.update(foeFrameDt(dt) * _chronoScale, playerFeet, _armed(g, senses), _gParalyzed);   // FALL-HOLD (exteriorFoes.js); FOE-CATCHUP: three steps a frame at most
       // WERE-FRIGHT: a watchman frightened off (frighten, above) whose run is over is gone - the walk-away, no body,
       // as the watch goes when a crime clears. While he runs he only runs: no target, so no swing (below), no bark
       // (below), and - his run sensing nothing (EnemyAI.flee) - no alert and no tongue roll.
@@ -1355,7 +1356,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
         tickEnemySound(g.sounds, g.ai.feet, g.fleeing ? null : playerFeet, dt, { audio, collider, hearing: acuteHearingMultiplier(playerEntity) });   // WERE-FRIGHT: a man running from a beast calls no halt - the attract bark asks no hostility, only the player inside 16 m, so a fleer is handed no player (the cadence steps as DFU's does with the player out of range)
       }
       g.mobile.frameSpeedDivisor = Math.max(1, Math.trunc((g.entity.stats?.speed ?? 50) / Math.max(8, liveStat(g.entity, 'speed'))));   // AUDIT 23 (characters-11)
-      if (!_gParalyzed && _tgt) g.attack.update(foeFrameDt(dt), g.ai, _tgt);   // MT-ii: at the SELECTED target;/ AUDIT (pre-merge) P5: FOE-CATCHUP's step - the motor's clock, not the frame's (a 1 s hitch no longer swings at once)
+      if (!_gParalyzed && _tgt) g.attack.update(foeFrameDt(dt) * _chronoScale, g.ai, _tgt);   // MT-ii: at the SELECTED target;/ AUDIT (pre-merge) P5: FOE-CATCHUP's step - the motor's clock, not the frame's (a 1 s hitch no longer swings at once)
       const seq = g.attack.swingSeq;   // AUDIT 68 S04-strike-edge-cut: EnemyAttack's own start count, the foes' one edge law
       const strikeEdge = seq !== g._swingSeq;
       g._swingSeq = seq;
@@ -1372,7 +1373,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
           onFoeBackstabSwing({ attackerPos: g.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), audio, dist: g.ai._dist });
         }
       }
-      g._mout = g.mobile.update(dt, {
+      g._mout = g.mobile.update(dt * _chronoScale, {
         moving: g.ai.moving,
         striking: strikeEdge,
         hurting: g.ai.hurtKnock || g.ai.staggered,   // TELL1: a staggered watchman's Hurt held for his stagger

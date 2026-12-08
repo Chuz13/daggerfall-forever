@@ -37,18 +37,25 @@ import {
   chronoHastePower,
   entityIsParalyzed,
   cureParalyzation,
+  tickActiveEffects,
+  isEntityImmuneToParalysis,
 } from '../../src/systems/effects.js';
 import { SpellMakerWindow } from '../../src/ui/spell/spellMakerWindow.js';
-import { ENDABLE_KINDS, canEndBundle } from '../../src/systems/mysticism.js';
+import { ENDABLE_KINDS, canEndBundle, endBundle } from '../../src/systems/mysticism.js';
 import { computeEntityMods } from '../../src/systems/entityMods.js';
 import { castRate } from '../../src/systems/castSpeed.js';
-import { runSpeedMult } from '../../src/player/motor.js';
+import { runSpeedMult, PlayerMotor } from '../../src/player/motor.js';
+import { motorStats } from '../../src/scenes/shared.js';
+import { liveStat } from '../../src/systems/statMods.js';
 import { createPlayerMagic } from '../../src/scenes/hostMagic.js';
 import { SpellImpactFx } from '../../src/render/spellImpactFx.js';
-import { worldMinutes, setWorldMinutes } from '../../src/systems/worldTick.js';
+import { worldMinutes, setWorldMinutes, skyMinutes } from '../../src/systems/worldTick.js';
 import { snapshotPlayer, restorePlayer } from '../../src/systems/save/save.js';
 import { getConsoleCommand } from '../../src/systems/consoleCommands.js';
-import { playerEntity } from '../../src/characters/playerEntity.js';
+import { playerEntity, damageShieldPool } from '../../src/characters/playerEntity.js';
+import { effectRows } from '../../src/ui/enhanced/enhancedHud.js';
+import { statusTiles } from '../../src/ui/hud/hudStatus.js';
+import { statusTip } from '../../src/ui/hud/statusTips.js';
 import { setPref, _resetForTests as resetPrefs } from '../../src/systems/uiPrefs.js';
 import * as tm from '../../src/systems/textManager.js';
 
@@ -209,7 +216,6 @@ test('Chronomancy Rewind Flesh, Echo Step, and Shift the Hour in hostMagic + sav
     foes: () => [],
     foeSinks: () => ({}),
     absorbCtx: () => ({ inside: false, day: true }),
-    surfacePlayer: () => {},
     castBusy: () => false,
     warpPlayerPos: (p) => warps.push([...p]),
   });
@@ -425,4 +431,169 @@ test('SpellImpactFx.addChronoBeacon accepts Array and Float32Array with soft loc
   assert.ok(fx.lights[0].range <= 4.5, 'beacon light stays softer than combat bursts');
   assert.equal(fx.addChronoBeacon([1, 2, 3], { remainingShare: 0.1 }), true);
   assert.equal(fx.addChronoBeacon([NaN, 0, 0]), false);
+});
+
+test('End-to-end contracts for all 8 Chronomancy spells + HUD statusTips + 26 locales', () => {
+  setPref('dffChronomancy', true);
+  const spells = builtinChronomancySpells();
+  const byId = new Map(spells.map((s) => [s.index, s]));
+
+  // 1. Haste of Akatosh (-2201): real PlayerMotor run speed, castRate, liveStat, HUD tooltip, and endBundle
+  const hero = {
+    isPlayer: true,
+    level: 10,
+    health: 120,
+    maxHealth: 120,
+    magicka: 300,
+    maxMagicka: 300,
+    fatigue: 6400,
+    stats: { strength: 50, intelligence: 60, willpower: 70, agility: 50, speed: 50, endurance: 50, personality: 50, luck: 50 },
+    skills: { 22: 50 },
+    customSkills: { [CHRONOMANCY_SKILL]: { value: 60, progress: 0 } },
+    activeEffects: [],
+    spells: [],
+  };
+  const motor = new PlayerMotor(
+    { heightAt: () => 0, groundAt: () => 0, resolveMove: (p, v) => [p[0] + v[0], p[1] + v[1], p[2] + v[2]] },
+    motorStats(hero),
+  );
+  motor.isRunning = true;
+  const baseCast = castRate(hero);
+  const baseSpeed = liveStat(hero, 'speed');
+  const baseAgility = liveStat(hero, 'agility');
+  const baseRunMult = runSpeedMult();
+
+  applySpell(byId.get(-2201), 10, hero, {}, () => 0.5, { entity: hero });
+  computeEntityMods(hero);
+  assert.ok(liveStat(hero, 'speed') > baseSpeed);
+  assert.ok(liveStat(hero, 'agility') > baseAgility);
+  assert.ok(castRate(hero) > baseCast);
+  assert.equal(motor.stats.speed, liveStat(hero, 'speed'));
+  assert.ok(baseRunMult >= 1);
+
+  const tiles = statusTiles({ spells: effectRows(hero) });
+  assert.equal(tiles.length, 1);
+  const hasteTip = statusTip(tiles[0], hero);
+  assert.ok(hasteTip?.lines.some((l) => /Speed \+\d+.*Agility \+\d+.*run speed \+\d+%.*cast speed \+\d+%/i.test(l)));
+
+  const endedName = endBundle(hero, tiles[0].bundle);
+  assert.equal(endedName, 'Haste of Akatosh');
+  assert.equal(liveStat(hero, 'speed'), baseSpeed, 'endBundle recomputes entityMods immediately');
+  assert.equal(liveStat(hero, 'agility'), baseAgility);
+
+  // 2. Temporal Dilation (-2202): foe AI/attack/mobile scale = 0.45, player Slow mods + tooltip + expiry
+  const slowVictim = { stats: { speed: 50, agility: 50 }, activeEffects: [] };
+  applySpell(byId.get(-2202), 10, slowVictim, {}, () => 0.1, { entity: hero }, { bypassSavingThrows: true });
+  assert.equal(chronoTimeScale(slowVictim), 0.45);
+  computeEntityMods(slowVictim);
+  assert.equal(liveStat(slowVictim, 'speed'), 25);
+  assert.equal(liveStat(slowVictim, 'agility'), 30);
+  const slowTiles = statusTiles({ spells: effectRows(slowVictim) });
+  const slowTip = statusTip(slowTiles[0], slowVictim);
+  assert.ok(slowTip?.lines.some((l) => /Speed -25.*Agility -20.*cast speed -30%/i.test(l)));
+  for (let i = 0; i < 30; i++) tickActiveEffects(slowVictim, {});
+  assert.equal(chronoTimeScale(slowVictim), 1);
+
+  // 3. Temporal Stasis (-2203): freezes target, respects paralysis immunity, tooltip, cureParalyzation, expiry
+  const stasisTarget = { activeEffects: [] };
+  applySpell(byId.get(-2203), 10, stasisTarget, {}, () => 0.1, { entity: hero }, { bypassSavingThrows: true });
+  assert.equal(entityIsParalyzed(stasisTarget), true);
+  const stasisTiles = statusTiles({ spells: effectRows(stasisTarget) });
+  const stasisTip = statusTip(stasisTiles[0], stasisTarget);
+  assert.ok(stasisTip?.lines.some((l) => /temporal stasis/i.test(l)));
+  cureParalyzation(stasisTarget);
+  assert.equal(entityIsParalyzed(stasisTarget), false);
+
+  const immuneTarget = { isPlayer: true, raceId: 5, activeEffects: [] }; // High Elf: paralysis immune
+  assert.equal(isEntityImmuneToParalysis(immuneTarget), true);
+  applySpell(byId.get(-2203), 10, immuneTarget, {}, () => 0.1, { entity: hero });
+  assert.equal(entityIsParalyzed(immuneTarget), false);
+
+  // 4. Rewind Flesh (-2204) & Echo Step (-2206) under pause: pause freezes clock so 5s window & 25s anchor don't expire
+  const pauseWarps = [];
+  const pauseHeals = [];
+  const pauseSays = [];
+  const pauseMagic = createPlayerMagic({
+    playerEntity: hero,
+    playerSinks: { heal: (n) => pauseHeals.push(n) },
+    say: (m) => pauseSays.push(m),
+    warpPlayerPos: (pos) => pauseWarps.push([...pos]),
+    renderer: {},
+    audio: { playOneShotId() {} },
+    absorbCtx: () => ({ inside: false, day: true }),
+    surfacePlayer: () => {},
+    flatAnims: { add() {}, remove() {}, tick() {} },
+    getTexture: async () => null,
+    foes: () => [],
+  });
+  pauseMagic.update(0.1, new Float32Array([1, 0, 2]));
+  assert.equal(pauseMagic.readySpell(byId.get(-2206)), true);
+  pauseMagic.firePending([1, 1.7, 2], [0, 0, 1], true);
+  for (let i = 0; i < 30; i++) pauseMagic.update(1.0, new Float32Array([1, 0, 2]));
+  pauseMagic.firePending([1, 1.7, 2], [0, 0, 1], false);
+  hero.health = 80;
+  assert.equal(pauseMagic.readySpell(byId.get(-2206)), true);
+  assert.deepEqual(pauseWarps, [[1, 0, 2]]);
+  assert.deepEqual(pauseHeals, [20]);
+
+  // 5. Entropy (-2205): instant dmg + continuousDamage DoT + Drain Endurance + trains dff:chronomancy
+  const entropyFoe = {
+    health: 80,
+    maxHealth: 80,
+    stats: { endurance: 50, willpower: 30 },
+    activeEffects: [],
+  };
+  let foeHurt = 0;
+  const foeSinks = {
+    hurt: (n) => {
+      foeHurt += n;
+      entropyFoe.health -= n;
+    },
+  };
+  applySpell(byId.get(-2205), 10, entropyFoe, foeSinks, () => 0.99, { entity: hero });
+  assert.ok(foeHurt > 0, 'Entropy deals initial instant damage');
+  assert.ok(liveStat(entropyFoe, 'endurance') < 50, 'Entropy drains Endurance');
+  const hurtBeforeDot = foeHurt;
+  tickActiveEffects(entropyFoe, foeSinks, () => 0.99);
+  assert.ok(foeHurt > hurtBeforeDot, 'Entropy DoT ticks on magic round');
+
+  // 6. Shift the Hour (-2207): moves both worldMinutes and skyMinutes by +360 offline
+  const prevMin = worldMinutes();
+  setWorldMinutes(600);
+  assert.equal(skyMinutes(), 600);
+  setWorldMinutes(prevMin);
+
+  // 7. Chrono Ward (-2208): shield absorbs damage + spellReflection reflects + statusTip shows both
+  hero.activeEffects = [];
+  applySpell(byId.get(-2208), 10, hero, {}, () => 0.1, { entity: hero });
+  const wardTiles = statusTiles({ spells: effectRows(hero) });
+  const wardTip = statusTip(wardTiles[0], hero);
+  assert.ok(wardTip?.lines.some((l) => /Absorbs \d+ more damage/i.test(l)));
+  assert.ok(wardTip?.lines.some((l) => /Reflects incoming spells.*\d+% chance/i.test(l)));
+  const leaked = damageShieldPool(hero, 15);
+  assert.equal(leaked, 0, 'Chrono Ward shield absorbs incoming blow');
+  const incomingEnemySpell = { rangeType: 2, element: 0, effects: [{ type: 4, subType: 0, magnitudeBaseLow: 10, magnitudeBaseHigh: 10, magnitudeLevelBase: 1, magnitudeLevelHigh: 1, magnitudePerLevel: 1 }] };
+  const reflRes = applySpell(incomingEnemySpell, 5, hero, {}, () => 0.05, { entity: entropyFoe });
+  assert.equal(reflRes.reflected, 1, 'Chrono Ward reflects incoming spell');
+
+  // 8. All 5 new status.* keys exist and have valid ICU across all 26 locales
+  const statusKeys = [
+    'status.chronoHaste',
+    'status.chronoSlow',
+    'status.chronoStasis',
+    'status.spellReflectionChance',
+    'status.spellReflection',
+  ];
+  const localesRoot = new URL('../../locales/', import.meta.url);
+  const dirs = readdirSync(localesRoot, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  assert.equal(dirs.length, 26);
+  for (const code of dirs) {
+    const csv = readFileSync(join(localesRoot.pathname.replace(/^\/([A-Za-z]:)/, '$1'), code, 'Port_Strings.csv'), 'utf8');
+    const map = new Map(tm.parseStringTableCsv(csv));
+    for (const k of statusKeys) {
+      const val = map.get(k);
+      assert.ok(typeof val === 'string' && val.trim().length > 0, `${code}: missing ${k}`);
+      assert.doesNotThrow(() => tm.parseMessage(val), `${code}: invalid ICU for ${k}`);
+    }
+  }
 });

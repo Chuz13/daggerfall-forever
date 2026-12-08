@@ -70,6 +70,7 @@ import { setEnchantmentEffectDoors } from './enchantments.js'; // AUDIT 63 F14: 
 import { localizedStrings, localizedText } from './textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language
 import { DISH_STAMINA_KIND } from './cookItems.js'; // AUDIT PROF-541 K6: the Orchard Tart's stamina, a dish the player may end as the others
 import { DWARVEN_DRAGON_ID } from '../characters/dwarvenDragonId.js'; // DWARVEN-DRAGON: a clockwork has no soul to trap
+import { computeEntityMods } from './entityMods.js';
 
 /** The ten, with the classic key DFU registers and which of the three
  *  cost axes each supports. `chance` and `duration` cost pairs are
@@ -305,6 +306,7 @@ export function dispelBundle(entity, bundleId, { selfCast = false, roll01 = 0, c
     return { removed: 0, alert: 'dispelMagicFailed' };
   }
   entity.activeEffects = list.filter((a) => a.bundleId !== bundleId);
+  computeEntityMods(entity);
   return { removed: doomed.length, alert: 'dispelMagicSuccess' };
 }
 

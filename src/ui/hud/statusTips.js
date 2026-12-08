@@ -23,6 +23,7 @@ import { SD_REZ_PAGE_SLACK_MS } from '../../systems/superDungeon/sdSlots.js'; //
 import { mentorTipCard } from '../../systems/mentorText.js'; // MENTOR2: the mentor's tile, in its own words
 import { EG_DOWN_MS } from '../../net/eliteGates/egBrain.js'; // AUDIT WORLD-EVENTS L1-4: a fall's window to be raised in (the Ketch's KT_DOWN_MS pinned equal)
 import { LIVING_WORDS } from '../../systems/living/livingWords.js';
+import { chronoHasteBonuses } from '../../systems/skills/builtinChronomancy.js';
 
 /** The attributes as the sheet names them. */
 export const STAT_WORDS = Object.freeze({
@@ -95,6 +96,23 @@ export const ENTRY_WORDS = Object.freeze({
   light: () => 'A light follows you.',
   soulTrap: () => 'A creature that dies under it gives up its soul to an empty soul gem.',
   disguise: () => t('necro.tip.disguise', 'Masks your undead nature and necromantic taint from mortals.'),
+  chronoHaste: (a) => {
+    const b = chronoHasteBonuses(a?.magnitude ?? 25);
+    return t('status.chronoHaste', 'Speed +{speed}, Agility +{agility}, run speed +{run}%, cast speed +{cast}%.', {
+      speed: b.speed,
+      agility: b.agility,
+      run: b.runPct,
+      cast: b.castPct,
+    });
+  },
+  chronoSlow: () => t('status.chronoSlow', 'Time dilated: Speed -25, Agility -20, cast speed -30%.'),
+  chronoStasis: () => t('status.chronoStasis', 'Frozen in temporal stasis: cannot move, attack, or cast.'),
+  spellReflection: (a) =>
+    Number.isFinite(a?.chance)
+      ? t('status.spellReflectionChance', 'Reflects incoming spells back at the caster ({chance}% chance).', {
+          chance: Math.round(a.chance),
+        })
+      : t('status.spellReflection', 'Reflects incoming spells back at the caster.'),
   openArmed: () => null,
   lockArmed: () => null,
 });

@@ -1133,6 +1133,7 @@ export function createPlayerMagic({
   const chronoAnchor = createChronoAnchor();
   let chronoClockS = 0;
   let chronoAnchorFxAt = -Infinity;
+  let _chronoPaused = false;
   const chronoVec3 = (p) => (p && typeof p.length === 'number' && p.length >= 3 ? [Number(p[0]), Number(p[1]), Number(p[2])] : null);
   const chainPosOf = (t) => bodyMid(t) ?? (t?.pos ? [t.pos[0], t.pos[1] + 0.9, t.pos[2]] : null);
   const chainLosClear = (a, b, d) => {
@@ -1797,9 +1798,9 @@ export function createPlayerMagic({
     // (systems/playerDoor.js: what a set's power reaches past the one blow through)
     _doorFeet = playerFeet ?? null;
     setPlayerDoor(_door);
-    chronoClockS += dt;
-    chronoRewind.sample(playerEntity, chronoClockS);
-    {
+    if (!_chronoPaused && dt > 0) {
+      chronoClockS += dt;
+      chronoRewind.sample(playerEntity, chronoClockS);
       const anch = chronoAnchor.active(chronoClockS);
       if (anch) {
         const span = Math.max(1, (anch.expiresAt ?? 0) - (anch.placedAt ?? 0));
@@ -2169,6 +2170,7 @@ export function createPlayerMagic({
       return false;
     },
     firePending(eye, dir, held = false) {
+      _chronoPaused = !!held;
       // ROAD-E6: every host calls this once a frame with its LIVE
       // eye/dir whether or not a click is pending, which makes it the
       // engine's window onto the caster transform DFU's release-frame

@@ -30,6 +30,21 @@ export const CHRONO_EFFECTS = Object.freeze({
 export const chronomancyEnabled = () => getPref('dffChronomancy') === true;
 
 /**
+ * Computed bonuses from active Temporal Haste magnitude (single-sourced for mods & HUD tooltips).
+ * @param {number} haste
+ */
+export function chronoHasteBonuses(haste) {
+  const h = Number(haste) || 0;
+  if (!(h > 0)) return { speed: 0, agility: 0, runPct: 0, castPct: 0 };
+  return {
+    speed: Math.min(35, 10 + Math.round(h * 0.25)),
+    agility: Math.min(25, 5 + Math.round(h * 0.2)),
+    runPct: Math.round(Math.min(0.35, 0.15 + h * 0.002) * 100),
+    castPct: Math.min(45, 15 + Math.round(h * 0.3)),
+  };
+}
+
+/**
  * EntityMods fold for active Chronomancy buffs/debuffs (Haste & Slow).
  * @param {any} entity
  */
@@ -41,8 +56,9 @@ export function computeChronoMods(entity) {
   let speed = 0;
   let agility = 0;
   if (haste > 0) {
-    speed += Math.min(35, 10 + Math.round(haste * 0.25));
-    agility += Math.min(25, 5 + Math.round(haste * 0.2));
+    const b = chronoHasteBonuses(haste);
+    speed += b.speed;
+    agility += b.agility;
   }
   if (slowed) {
     speed -= 25;
@@ -499,14 +515,14 @@ export function registerBuiltinChronomancy() {
       if (!chronomancyEnabled() || !entity) return 0;
       let pct = 0;
       const haste = chronoHastePower(entity);
-      if (haste > 0) pct += Math.min(45, 15 + Math.round(haste * 0.3));
+      if (haste > 0) pct += chronoHasteBonuses(haste).castPct;
       if (hasActiveEffect(entity, 'chronoSlow')) pct -= 30;
       return pct;
     });
     registerRunSpeedMod('dff_chronomancy', () => {
       if (!chronomancyEnabled()) return 1;
       const haste = chronoHastePower(playerEntity);
-      return haste > 0 ? 1 + Math.min(0.35, 0.15 + haste * 0.002) : 1;
+      return haste > 0 ? 1 + chronoHasteBonuses(haste).runPct / 100 : 1;
     });
     addPrefListener((key, val) => {
       if (key !== 'dffChronomancy') return;
