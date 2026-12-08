@@ -8,6 +8,7 @@ import {
   clearVirtualMods,
   discoverMods,
   setModEnabled,
+  setModSetting,
   _resetModRegistry,
 } from '../../src/systems/mods/modRegistry.js';
 import {
@@ -510,6 +511,48 @@ test('Disabled-mod save integrity: cold restore strips mod effects, keeps vanill
     }],
   };
   assert.equal(magic.readySpell(vanillaHeal), true);
+
+  resetAll();
+});
+
+test('nonLivingMult=0 makes Undead & Constructs immune to Blood Magic damage/bleed/leech while living foes still take damage', async () => {
+  resetAll();
+  const player = makePlayer({ health: 60, maxHealth: 120 });
+  await bootBloodMagic(player);
+
+  const nextMult = setModSetting('blood-magic', 'nonLivingMult', 0);
+  assert.equal(nextMult, 0);
+
+  const lash = getModSpellRecord(9202);
+  const veinburst = getModSpellRecord(9203);
+  const chain = getModSpellRecord(9204);
+
+  const skeleton = { health: 200, maxHealth: 200, careerIndex: 15, activeEffects: [] };
+  const construct = { health: 200, maxHealth: 200, isConstruct: true, activeEffects: [] };
+  const bandit = { health: 200, maxHealth: 200, careerIndex: 1, activeEffects: [] };
+
+  applySpell(veinburst, 1, skeleton, {}, () => 0.99, { entity: player });
+  applySpell(lash, 1, skeleton, {}, () => 0.99, { entity: player });
+  applySpell(chain, 1, skeleton, {}, () => 0.99, { entity: player });
+  assert.equal(skeleton.health, 200);
+  assert.equal(skeleton.activeEffects.length, 0);
+  assert.equal(player.health, 60);
+
+  applySpell(veinburst, 1, construct, {}, () => 0.99, { entity: player });
+  assert.equal(construct.health, 200);
+
+  // Even a pre-existing DoT deals 0 damage/leech once nonLivingMult is lowered to 0
+  skeleton.activeEffects.push(
+    { kind: 'blood-magic:hemorrhage', customEffectKey: 'blood-magic:hemorrhage', magnitude: 10, roundsRemaining: 2 },
+    { kind: 'blood-magic:crimson_siphon', customEffectKey: 'blood-magic:crimson_siphon', magnitude: 10, roundsRemaining: 2, caster: player },
+  );
+  tickActiveEffects(skeleton, {}, () => 0.99);
+  assert.equal(skeleton.health, 200);
+  assert.equal(player.health, 60);
+
+  // Living target still takes full damage
+  applySpell(veinburst, 1, bandit, {}, () => 0.99, { entity: player });
+  assert.ok(bandit.health < 200);
 
   resetAll();
 });

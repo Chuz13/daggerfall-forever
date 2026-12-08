@@ -132,6 +132,6 @@ When **Armor Skills** (`dffArmorSkills`) is enabled under **Settings → DFF →
 | Setting Key | Type | Range | Default | Effect |
 | :--- | :--- | :---: | :---: | :--- |
 | `hpCostScale` | Number | `0.5 – 2.0` (step `0.25`) | `1` | Multiplies all Blood Magic HP casting costs. |
-| `nonLivingMult` | Number | `0.25 – 1.0` (step `0.25`) | `0.5` | Damage multiplier for Hemomancy effects against Undead and Constructs. |
+| `nonLivingMult` | Number | `0 – 1.0` (step `0.25`) | `0.5` | Damage multiplier for Hemomancy effects against Undead and Constructs (`0` = immune). |
 | `pactHpRatio` | Number | `0.5 – 2.0` (step `0.25`) | `1` | Health-per-missing-SP ratio while **Sanguine Pact** is active. |
 | `grantStarterSpell` | Boolean | `true / false` | `false` | Automatically grants **Bloodletting** (`9201`) when initializing the mod. |

@@ -15,7 +15,11 @@ export default function init(api) {
   const SPELL_INDICES = [9201, 9202, 9203, 9204, 9205, 9206, 9207, 9208];
 
   const getHpCostScale = () => Math.max(0.25, Number(api.settings?.get?.('hpCostScale')) || 1);
-  const getNonLivingMult = () => Math.max(0.1, Math.min(1, Number(api.settings?.get?.('nonLivingMult')) || 0.5));
+  const getNonLivingMult = () => {
+    const raw = api.settings?.get?.('nonLivingMult');
+    const n = raw === undefined || raw === null || raw === '' ? 0.5 : Number(raw);
+    return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 0.5;
+  };
   const getPactHpRatio = () => Math.max(0.25, Number(api.settings?.get?.('pactHpRatio')) || 1);
 
   const pactBonuses = (mag) => {
@@ -89,7 +93,8 @@ export default function init(api) {
       api.ui.t('bm.tip.hemorrhage', 'Hemorrhage: bleeding {dmg} per round (+40% below 50% HP).', {
         dmg: Math.max(1, Math.round(a?.magnitude ?? 6)),
       }),
-    onApply: ({ helpers, duration, magnitude, savePercent }) => {
+    onApply: ({ target, helpers, duration, magnitude, savePercent }) => {
+      if (!api.entities.classify(target).isLiving && getNonLivingMult() <= 0) return;
       const effMag = Math.max(1, Math.round((magnitude * savePercent) / 100));
       if (effMag <= 0) return;
       helpers.pushActive({ roundsRemaining: Math.max(1, duration), magnitude: effMag });
@@ -97,7 +102,11 @@ export default function init(api) {
     onTick: ({ entry, target, helpers }) => {
       const cls = api.entities.classify(target);
       let dmg = Math.max(1, Number(entry.magnitude) || 1);
-      if (!cls.isLiving) dmg = Math.max(1, Math.round(dmg * getNonLivingMult()));
+      if (!cls.isLiving) {
+        const mult = getNonLivingMult();
+        if (mult <= 0) return;
+        dmg = Math.max(1, Math.round(dmg * mult));
+      }
       if (cls.hpPct < 0.5) dmg = Math.max(1, Math.round(dmg * 1.4));
       helpers.hurtTarget(dmg);
     },
@@ -127,7 +136,8 @@ export default function init(api) {
       api.ui.t('bm.tip.crimsonSiphon', 'Crimson Siphon: draining {dmg} per round to the caster.', {
         dmg: Math.max(1, Math.round(a?.magnitude ?? 6)),
       }),
-    onApply: ({ helpers, duration, magnitude, savePercent }) => {
+    onApply: ({ target, helpers, duration, magnitude, savePercent }) => {
+      if (!api.entities.classify(target).isLiving && getNonLivingMult() <= 0) return;
       const effMag = Math.max(1, Math.round((magnitude * savePercent) / 100));
       if (effMag <= 0) return;
       helpers.pushActive({ roundsRemaining: Math.max(1, duration), magnitude: effMag });
@@ -135,7 +145,11 @@ export default function init(api) {
     onTick: ({ entry, target, caster, helpers }) => {
       const cls = api.entities.classify(target);
       let dmg = Math.max(1, Number(entry.magnitude) || 1);
-      if (!cls.isLiving) dmg = Math.max(1, Math.round(dmg * getNonLivingMult()));
+      if (!cls.isLiving) {
+        const mult = getNonLivingMult();
+        if (mult <= 0) return;
+        dmg = Math.max(1, Math.round(dmg * mult));
+      }
       const dealt = helpers.hurtTarget(dmg);
       if (dealt > 0) {
         const leech = Math.max(1, Math.round(dealt * 0.5));
@@ -168,8 +182,10 @@ export default function init(api) {
     ],
     onApply: ({ target, helpers, magnitude, savePercent }) => {
       const cls = api.entities.classify(target);
+      const mult = cls.isLiving ? 1 : getNonLivingMult();
+      if (mult <= 0) return;
       let dmg = Math.max(1, Math.round((magnitude * savePercent) / 100));
-      if (!cls.isLiving) dmg = Math.max(1, Math.round(dmg * getNonLivingMult()));
+      if (!cls.isLiving) dmg = Math.max(1, Math.round(dmg * mult));
       const primed =
         api.effects.hasTag(target, 'bleed') ||
         api.effects.hasTag(target, 'siphon') ||
