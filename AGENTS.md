@@ -48,7 +48,7 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
     - **Lighting Seam**: Dynamic lights MUST be `{ x, y, z, range, color? }` objects registered via `adoptLight(lightObj, sourceEntity)` (`src/render/lightId.js`); raw `[x, y, z, r]` arrays corrupt `uPointLights` with `NaN`.
     - **Item Factories**: Never push raw JS objects into `entity.items` or `playerEntity.items`; use `setItemFields`, `goldPieces`/`goldStack`, `createWeapon`, `armorOfMaterial`, `makePotion`.
     - **Mob Equipment & 3D Bodies**: Register worn 3D mob gear in both `equipTableOf(entity)` (renderer) and `entity.items` (corpse loot).
-    - **Localization (26 Languages)**: Add minimal player-facing strings simultaneously across all 26 `locales/<lang>/Port_Strings.csv` files; no hardcoded logic strings.
+    - **Localization (26 Languages)**: Add minimal player-facing strings simultaneously across all 26 `locales/<lang>/Port_Strings.csv` files, genuinely translated into each target language (never copy-pasted English fallback); no hardcoded logic strings.
     - **Scene & AI Motor Seam**: On `spawnFoe`, validate `rec.ai` and `rec.entity`; mutate mob coordinates only in sync with `ai.feet`.
     - **WebGL Anti-NaN Guard**: Validate coordinates, dimensions, and yaw angles with `Number.isFinite()` before packing into render buffers (`packLight`, `queueCharacterSprite`, `drawRigSpriteBox`).
     - **Inventory & Wallet Integrity**: Wrap gold deductions in `Math.max(0, ...)`; mint/grant items strictly via `mintCondition` and `setItemFields`.
@@ -71,6 +71,7 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
     - **For the Impact Estimate format, hot-path GPU/CPU/DOM/Boot guardrails, profiling probes (`perfProbe`/`frameProbe`/`frameAb`), and blocking regression thresholds, read the `dff-performance-gate` skill (`.agents/skills/dff-performance-gate/SKILL.md`).**
 16. **LOCALIZATION HYGIENE**:
     - Always add any new player-facing text across all 26 languages currently present in `locales/<lang>/Port_Strings.csv`, using the minimal number of strings needed.
+    - Every new or modified string MUST be genuinely translated into each of the 26 target languages with exact ICU `{placeholder}` parity — never copy-paste English text into non-English locale files.
     - Never add or modify unnecessary strings in localization files.
 17. **REUSE EXISTING ENGINE CODE & LIVE WIRING**:
     - When developing new gameplay mechanics and features, always use existing engine logic, methods, and math first. If genuinely new logic or systems are required, explicitly specify this to the user.

@@ -567,27 +567,63 @@ test('Void Swap & Sever the Pact in hostMagic (self detonate, bound dismiss, tar
   assert.equal(activeConjurationSummons(playerEntity)[0].mobile, MOBILE_TYPES.IceAtronach);
 });
 
-test('All 26 locale files contain Conjuration Iteration 1 & 2 keys', () => {
+test('All 26 locale files contain genuinely translated Conjuration keys with exact placeholders', () => {
   const dirs = readdirSync('locales').filter((d) => !d.startsWith('.'));
   assert.equal(dirs.length, 26);
-  const required = [
-    'features.dffConjuration.title',
-    'skill.dff.conjuration',
-    'spell.dff.boundBlade',
-    'spell.dff.boundBow',
-    'spell.dff.boundQuiver',
-    'spell.dff.conjureImp',
-    'spell.dff.conjureDaedraLord',
-    'spell.dff.voidSwap',
-    'spell.dff.severPact',
-    'conjuration.swap.done',
-    'conjuration.sever.detonated',
-    'status.planarVolley',
+  const parseCsv = (raw) => {
+    const map = new Map();
+    for (const line of raw.split(/\r?\n/)) {
+      if (!line) continue;
+      const comma = line.indexOf(',');
+      if (comma <= 0) continue;
+      const k = line.slice(0, comma).trim();
+      let v = line.slice(comma + 1).trim();
+      if (v.startsWith('"') && v.endsWith('"')) v = v.slice(1, -1).replace(/""/g, '"');
+      map.set(k, v);
+    }
+    return map;
+  };
+  const placeholdersOf = (s) => (s.match(/\{[a-zA-Z0-9_]+\}/g) || []).sort().join(',');
+
+  const enMap = parseCsv(readFileSync(join('locales', 'en', 'Port_Strings.csv'), 'utf8'));
+  const conjKeys = [...enMap.keys()].filter(
+    (k) =>
+      k.startsWith('features.dffConjuration.') ||
+      k.startsWith('skill.dff.conjuration') ||
+      k.startsWith('skill.desc.dff.conjuration') ||
+      k.startsWith('tooltip.skill.conjuration.') ||
+      k.startsWith('material.') ||
+      k.startsWith('item.bound.') ||
+      k.startsWith('spell.dff.bound') ||
+      k.startsWith('spell.dff.conjure') ||
+      k === 'spell.dff.voidSwap' ||
+      k === 'spell.dff.severPact' ||
+      k.startsWith('conjuration.') ||
+      k === 'status.planarVolley',
+  );
+  assert.equal(conjKeys.length, 60);
+
+  const proseKeys = [
+    'features.dffConjuration.note',
+    'skill.desc.dff.conjuration',
+    'conjuration.hud.summonDesc',
+    'conjuration.sever.none',
   ];
+
   for (const lang of dirs) {
-    const csv = readFileSync(join('locales', lang, 'Port_Strings.csv'), 'utf8');
-    for (const k of required) {
-      assert.ok(csv.includes(`${k},`), `${lang} missing ${k}`);
+    const map = parseCsv(readFileSync(join('locales', lang, 'Port_Strings.csv'), 'utf8'));
+    for (const k of conjKeys) {
+      assert.ok(map.has(k), `${lang} missing ${k}`);
+      assert.equal(
+        placeholdersOf(map.get(k)),
+        placeholdersOf(enMap.get(k)),
+        `${lang} placeholder mismatch on ${k}`,
+      );
+    }
+    if (lang !== 'en') {
+      for (const pk of proseKeys) {
+        assert.notEqual(map.get(pk), enMap.get(pk), `${lang} did not translate ${pk}`);
+      }
     }
   }
 });
