@@ -76,8 +76,8 @@ This is the complete reference for all console commands currently implemented in
 | `set_attr` | `set_stat`, `setstat`, `setattr`, `stat` | `set_attr <attrPrefix> <value>` | Sets an attribute (prefix match). |
 | `mod_attr` | `mod_stat` | `mod_attr <attrPrefix> <delta>` | Modifies an attribute by `<delta>` (prefix match). |
 | `give_stat_gear` | `stat_gear`, `overcap_gear` | `give_stat_gear [kit \| <attribute> [1..15]]` | Grants a 10-piece identified Stat Overcap QA Kit (non-overlapping slots) or a single stat ring (`1..15`) for testing `> 100` attribute overcap. |
-| `set_skill` | `setskill`, `skill` | `set_skill <skillPrefix> <0..200>` | Sets skill (`> 100` enables mastery overcap; prefix match). |
-| `mod_skill` | - | `mod_skill <skillPrefix> <delta>` | Modifies skill, clamped `0..200` (prefix match). |
+| `set_skill` | `setskill`, `skill` | `set_skill <skillPrefix> <0..200>` | Sets vanilla or custom skill (`> 100` enables mastery overcap; prefix match, e.g. `light_armor`, `chronomancy`, `hemomancy`). |
+| `mod_skill` | - | `mod_skill <skillPrefix> <delta>` | Modifies vanilla or custom skill, clamped `0..200` (prefix match). |
 | `set_level` | `setlevel`, `level` | `set_level <level>` | Sets player level (`>= 1`), recalculates HP floor, applies God/Lich/Firmament scaling, and preserves current HP percentage. |
 | `set_max_magicka` | `max_magicka`, `setmaxmagicka`, `maxmagicka`, `set_mana`, `set_max_mana`, `max_mana` | `set_max_magicka <value\|reset>` | Overrides max magicka or resets (`reset`/`auto`/`default`). |
 | `set` | - | `set <skill\|stat\|attr\|level\|maxmagicka\|max_magicka\|maxmana\|max_mana\|magicka\|mana> <name> [val]` | Unified setter; without keyword, tries skill prefix first, then attribute prefix. |
@@ -110,6 +110,7 @@ This is the complete reference for all console commands currently implemented in
 | `living` | - | See subcommands below | In World Mode, exposes the full `executeLivingConsoleCommand` suite. *(Outside World Mode, supports `living adv\|adventurer <tick\|kill_in_dungeon\|setlevel\|settrait\|quote\|companion [status\|dismiss]\|list>`.)* |
 | `rcf` | - | `rcf <status \| tier <0..3\|off\|light\|mid\|high> \| set_sgroup <0..10\|prefix> <n> \| set_faction <id\|alias> <n> \| give_stolen [item] \| test_rumor \| test_contraband>` | Inspects and tests Reputation Consequences Framework (`db`, `thieves`/`tg`, `knights`/`ko`, `mages`/`mg`, `fighters`/`fg`, `temple`, `arkay`, `julianos`, `kynareth`, `mara`, `stendarr`, `dibella`, `zenithar`, `akatosh`). |
 | `raceaudit` | `racecheck` | `raceaudit [all [lvl]]` | Audits live Racial Overhaul state, saving throws, toggle `ON↔OFF` vital rescaling, and save/load round-trip invariants for the active character (or all 8 playable races at level `lvl`, default `10`). |
+| `give_chrono_spells` | `chrono_spells` | `give_chrono_spells [force]` | Grants all 8 built-in [Chronomancy](/custom-skills/#_4-chronomancy-dff-chronomancy) spells to your spellbook (`force` also enables `dffChronomancy` if OFF). *(When the bundled `blood-magic` mod is enabled, `bloodspells` and `bloodstatus` are also registered.)* |
 | `dumplog` / `dumpcombat` / `dumpspawns` / `dumpall` | - | `dumpall [reason]` | Dumps diagnostic telemetry logs to disk with optional `[reason]`. |
 
 ### `living` Subcommands (World Mode)

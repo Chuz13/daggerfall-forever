@@ -6,7 +6,7 @@ Daggerfall Forever (DFF) includes a **native JavaScript & JSON modding system (M
 
 ## What Native DFF Mods Can Do
 
-Native mods live in `<userData>/Mods/<modId>/` in the packaged desktop app (or `mods/` in source checkouts) and are built from plain JSON files and standard ES JavaScript (`plugin.js`). On desktop launch, the **13 bundled mods** are automatically seeded into `<userData>/Mods/` and unmodified bundled mods are automatically updated when the client updates (preserving any local user edits and third-party mods):
+Native mods live in `<userData>/Mods/<modId>/` in the packaged desktop app (or `mods/` in source checkouts) and are built from plain JSON files and standard ES JavaScript (`plugin.js`). On desktop launch, the **14 bundled mods** are automatically seeded into `<userData>/Mods/` and unmodified bundled mods are automatically updated when the client updates (preserving any local user edits and third-party mods):
 
 * **Data-Driven JSON Overrides & Content (`data` in `manifest.json`):**
   * `combat` (`combat.json`) - Tune armor-class fatigue multipliers (`heavyArmorFatigueMultiplier`, `mediumArmorFatigueMultiplier`, `lightArmorFatigueMultiplier`).
@@ -14,11 +14,12 @@ Native mods live in `<userData>/Mods/<modId>/` in the packaged desktop app (or `
   * `materials` (`materials.json`) - Customize weapon/armor material scaling (`Iron` through `Daedric`: damage, swing speed, undead/werecreature multipliers, strength requirements).
   * `quality` (`quality.json`) - Define craftsmanship quality tiers (e.g., `crude` to `masterwork`) with damage, armor, condition, price, and spawn weight modifiers.
   * `items` (`items.json`) - Register new custom item templates (`index >= 9000`) with localized names, Info lore, weight, price, and icons.
-  * `spells` (`spells.json`) - Add or patch standard spells in `SPELLS.STD` with localized names and effect records.
+  * `spells` (`spells.json`) - Add or patch standard spells in `SPELLS.STD` with localized names, custom schools (`customSchool`), `castMeta`, and classic or namespaced string effect records (`"modId:slug"`).
   * `legendaries` (`legendaries.json`) - Register new legendary items with affixes, enchantments, lore, and legendary powers.
 * **Scripted Plugins (`entry: "plugin.js"`):**
   * Subscribe to gameplay events (`worldTick`, `secondTick`, `magicRound`, `combatAttackResolved`, `combat:enemyKill`, `playerCast`, `spellLanded`, `playerKill`, `playerStruck`, `itemTaken`, `player:crouchChanged`, `player:sneakChanged`, `player:interactionModeChanged`, `perk:unlocked`, etc.) via `api.events`.
-  * Register live gameplay **Modifiers** (`castSpeed`, `spellPower`, `spellCost`, `spellFreeCast`, `spellPierce`, `swingPace`, `weaponBlow`, `blowTaken`, `absorption`, `entityFold`, `enemyLoot`, `tabledLoot`, `containerLoot`, `preventRest`) via `api.modifiers`.
+  * Register live gameplay **Modifiers** (`castSpeed`, `spellPower`, `spellCost`, `spellFreeCast`, `spellPierce`, `castPayment`, `swingPace`, `weaponBlow`, `blowTaken`, `absorption`, `entityFold`, `enemyLoot`, `tabledLoot`, `containerLoot`, `preventRest`) via `api.modifiers`.
+  * Register full **Custom Skills & Magic Schools** (`api.skills.register`) integrated with Chargen, Master Skills (`100–200`), Guild Trainers & Ranks, Enchanting, and Loot affixes, plus **Custom Spellmaker & Runtime Effects** (`api.spells.registerEffect`), programmatic vendor spells (`api.spells.registerOffered`), tag-based effect queries/curing (`api.effects`), and target classification (`api.entities.classify`).
   * Read and modify player vitals, stats, skills, gold, inventory, and interaction modes (`steal`, `grab`, `info`, `talk`) via `api.player`.
   * Query world state (time, night/day, interior/exterior, biome, weather, season) via `api.world`.
   * Display HUD notifications, mid-screen banners, **live HUD Status Chips** with hover tooltips (`api.ui.setStatusChip`), and 26-language translations (`api.ui.t`).
@@ -31,7 +32,7 @@ Native mods live in `<userData>/Mods/<modId>/` in the packaged desktop app (or `
   * Bundle a `locales.json` alongside your mod covering any or all of DFF's 26 supported languages without touching engine CSV files.
 * **Safe-Save, Diagnostics & Hot-Rescan:**
   * Runtime exceptions inside a mod are caught, isolated, and shown as a red `Script error:` banner directly on that mod's card in the Mod Manager without crashing the game loop.
-  * Removing a mod unregisters its modifiers, HUD chips, items/spells/legendaries, and leaves vanilla saves clean without orphan save bloat.
+  * Removing or disabling a mod unregisters its skills, effects, modifiers, HUD chips, vendor spells, and active mod HUD effects on save load/cleanup while preserving dormant skill progress and spells cleanly.
   * Edit JSON or `plugin.js` while the game is running and click **Rescan** in the Mod Manager to reload immediately without restarting.
 
 ---
@@ -52,4 +53,4 @@ Native mods live in `<userData>/Mods/<modId>/` in the packaged desktop app (or `
 ## Next Steps
 
 * **[How to Start Modding](/modding/getting-started)** - Folder structure, `manifest.json` (`settings`, `locales`, `data`), and full Sandbox API v2 reference.
-* **[Example Mods](/modding/examples)** - Detailed walkthrough of all 13 bundled mods in `mods/examples/`.
+* **[Example Mods](/modding/examples)** - Detailed walkthrough of all 14 bundled mods in `mods/examples/`.

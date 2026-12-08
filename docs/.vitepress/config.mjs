@@ -15,6 +15,7 @@ export default defineConfig({
       { text: 'Mini-Dungeons', link: '/mini-dungeons/' },
       { text: 'Necromancy', link: '/necromancy/' },
       { text: 'Races', link: '/racial-overhaul/' },
+      { text: 'Custom Skills', link: '/custom-skills/' },
       { text: 'Features & Settings', link: '/features/global-changes' },
       { text: 'Modding', link: '/modding/' },
       { text: 'Console', link: '/reference/console-commands' }
@@ -42,7 +43,8 @@ export default defineConfig({
           { text: 'Living Tamriel', link: '/living-tamriel/' },
           { text: 'Mini-Dungeons', link: '/mini-dungeons/' },
           { text: 'Necromancy & Lichdom', link: '/necromancy/' },
-          { text: 'Racial Overhaul', link: '/racial-overhaul/' }
+          { text: 'Racial Overhaul', link: '/racial-overhaul/' },
+          { text: 'Custom Skills & Magic Schools', link: '/custom-skills/' }
         ]
       },
       {

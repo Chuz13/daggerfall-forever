@@ -1,6 +1,6 @@
 # How to Start Modding
 
-Creating a native DFF mod requires only a text editor. In the packaged desktop app, mods live in `<userData>/Mods/<modId>/` (and the **11 bundled examples** are seeded there automatically on launch without overwriting existing folders); in source checkouts, they reside under `mods/` (for example, `mods/my-first-mod/`).
+Creating a native DFF mod requires only a text editor. In the packaged desktop app, mods live in `<userData>/Mods/<modId>/` (and the **14 bundled examples** are seeded there automatically on launch without overwriting existing folders); in source checkouts, they reside under `mods/` (for example, `mods/my-first-mod/`).
 
 ---
 
@@ -78,7 +78,7 @@ Every mod must declare a `manifest.json` at its root:
 * `materials` — Material weapon/armor scaling overrides (`Iron`..`Daedric`).
 * `quality` — Craftsmanship tiers (`crude`..`masterwork`).
 * `items` — Array of custom item templates. **Custom `index` must be an integer `>= 9000`** (indices `< 9000` are reserved for vanilla and built-in DFF items and will be skipped). Supports `nameKey` and `loreKey`.
-* `spells` — Array of `SpellRecords.json`-compatible spell definitions merged into `SPELLS.STD`. Supports `nameKey`.
+* `spells` — Array of `SpellRecords.json`-compatible spell definitions merged into `SPELLS.STD` and offered by spell vendors (`vendorGroups`, e.g. `["MagesGuild"]` or `["Temples"]`). Supports `nameKey`, `customSchool`, `castMeta`, `tags`, Chain targeting (`rangeType: 5`), and namespaced custom effects (`{ "type": -1, "subType": -1, "key": "modId:slug", ... }`). Spells registered via `data.spells` or `api.spells.registerOffered` are automatically tagged `modSpell: true`.
 * `legendaries` — Array of legendary item records (`id`, `name`, `group`, `templates`, `affixes`, `enchantment?`, `power?`, `lore?`). Supports `nameKey`, `loreKey`, and `power.nameKey`/`briefKey`/`textKey`.
 
 ### Mini-MCM Settings Schema (`manifest.json → settings`)
@@ -129,7 +129,7 @@ export default function init(api) {
   * Tick & time: `worldTick`, `secondTick`, `magicRound`
   * Combat: `combatAttackResolved`, `combat:enemyKill`, `weaponWallClank`, `playerCast`, `spellLanded`, `playerKill`, `playerStruck`
   * Inventory & movement: `itemTaken`, `player:crouchChanged`, `player:sneakChanged`, `player:interactionModeChanged`
-  * Perks: `perk:unlocked`
+  * Skills & Perks: `skillRaised`, `perk:unlocked`
 
 ### `api.modifiers`
 All registered modifiers are tracked per mod and **automatically removed** when the mod is disabled or unloaded:
@@ -137,6 +137,7 @@ All registered modifiers are tracked per mod and **automatically removed** when 
 * `api.modifiers.weaponBlow(name, fn)` / `api.modifiers.blowTaken(name, fn)` — Adjust outgoing/incoming melee damage.
 * `api.modifiers.swingPace(name, fn)` — Weapon swing speed multiplier (e.g. `1.15`).
 * `api.modifiers.spellCost(name, fn)` / `api.modifiers.spellFreeCast(name, fn)` — Adjust spell magicka cost or grant free casts.
+* `api.modifiers.castPayment(name, fn)` — Override or split spell casting costs across resources (`{ magicka, health, fatigue, label, denyText }`) before ready/cast; supports non-lethal HP guards and automatic refunds.
 * `api.modifiers.spellPower(name, fn)` / `api.modifiers.spellPierce(name, fn)` / `api.modifiers.castSpeed(name, fn)` — Boost spell damage/magnitude, resistance pierce, and cast speed.
 * `api.modifiers.absorption(name, fn)` — Spell absorption chance bonus.
 * `api.modifiers.enemyLoot(name, fn)` / `api.modifiers.tabledLoot(name, fn)` / `api.modifiers.containerLoot(name, fn)` — Inject extra loot drops.
@@ -175,11 +176,28 @@ All registered modifiers are tracked per mod and **automatically removed** when 
 * `api.settings.get(key)` / `api.settings.set(key, value)` / `api.settings.getAll()`
 * `api.settings.onChange(keyOrFn, maybeFn)` — Subscribe to live Mini-MCM changes (`onChange(fn)` or `onChange('myKey', fn)`).
 
+### `api.skills` (Custom Skills Framework)
+Skills registered via `api.skills.register` are owned by `modId` and automatically cleaned up on disable/unload while keeping `entity.customSkills` progress save-safe:
+* `api.skills.register(def)` — Register a custom skill (`id`, `name`, `getName?`, `description?`, `category` `'magic' | 'weapon' | 'armor' | 'language' | 'misc'`, `primaryAttribute?`, `advancementMultiplier?`, `chargen?`, `trainers?`, `guildRankSkills?`, `enchantable?`, `lootPool?`, `startingValue?`).
+* `api.skills.unregister(id)` / `getDef(id)` / `isActive(id)` / `getAll(opts?)`
+* `api.skills.getValue(id)` / `getPermanentValue(id)` / `tally(id, amount = 1)`
+* `api.skills.registerLanguage(id, fn)` — Register a custom enemy language resolver for pacification checks.
+* `api.skills.registerEffectCost(effectKey, { skill, duration?, chance?, magnitude? })` — Bind a classic `"type,subType"` or custom effect key to a custom skill's cost scaling.
+
 ### `api.items` & `api.spells`
 * `api.items.onUse(templateIndex, fn)` — Register a custom **Use** handler (`fn(item, collection, ctx)` where `ctx.consume()` decrements/removes the used item).
 * `api.items.give(templateIndex, { count?, group? })` — Mint and give a template-backed item to the player.
 * `api.items.giveLegendary(legendaryId, { templateIndex?, group?, material? })` — Mint and give a legendary item to the player.
 * `api.spells.get(spellIndex)` / `api.spells.has(spellIndex)` / `api.spells.grant(spellIndexOrObj)`
+* `api.spells.registerEffect(def)` — Register a custom Spellmaker + runtime effect (`id` auto-namespaced to `modId:id`, `school`, `group`/`getGroup`, `subgroup`/`getSubgroup`, `supports` `['duration', 'chance', 'magnitude']`, `targetMode` `'self' | 'other' | 'all'`, `magicOnly`, `hostile`, `beneficial`, `isShieldPool`, `endable`, `stackMode` `'renew' | 'replace' | 'stack'`, `tags`, `cost`, `descriptionLines`, `statusTip`, and lifecycle hooks `onApply`, `onTick`, `onExpire`). Automatically registers cost, Spellmaker entry, runtime, HUD tooltips, and save/hot-disable cleanup.
+* `api.spells.registerOffered(spellDef)` — Programmatically offer a mod spell at guild/temple spell vendors (auto-cleaned on disable).
+
+### `api.effects` & `api.entities`
+* `api.effects.has(entity, keyOrKind)` / `get(entity, keyOrKind)` — Inspect active effects on any entity.
+* `api.effects.hasTag(entity, tag)` / `findByTag(entity, tag)` — Query active effects by tag (ideal for cross-spell or cross-mod combos, e.g. `'bleed'`, `'siphon'`).
+* `api.effects.remove(entity, keyOrKind)` / `removeByTag(entity, tag)` / `cure(entity, kind)` — Remove or cure active effects (`cure(entity, 'bleed')` clears both native bleed and `'bleed'`-tagged custom effects).
+* `api.effects.apply(target, effectKey, opts?)` — Apply a registered custom effect directly from a script.
+* `api.entities.classify(entity)` — Returns `{ isPlayer, isUndead, isWerecreature, isDaedra, isConstruct, isLiving, group, hp, maxHp, hpPct }` for target-aware scaling.
 
 ### `api.files`
 * `api.files.read(relPath)` — Read a UTF-8 file strictly inside this mod's folder (`..` and absolute paths are blocked).
@@ -189,3 +207,12 @@ All registered modifiers are tracked per mod and **automatically removed** when 
 * `api.perks.register({ id, name, desc, icon?, check? })` / `has(id)` / `unlock(id)` / `getAll()`
 * `api.storage.get(key, defaultValue = null)` / `set(key, value)` — Isolated per-save persistence under `modData[modId]`.
 * `api.onCleanup(fn)` — Register a custom teardown callback invoked on disable/unload/Rescan.
+
+---
+
+## 6. Building a Custom Skill & Magic School (CSF)
+
+With `api.skills`, `api.spells.registerEffect`, `api.modifiers.castPayment`, `api.effects`, and `api.entities.classify`, mods can add complete new magic schools, weapon/armor masteries, custom languages, tag-based combo spells, and alternative casting resources (Health, Fatigue, or hybrid costs) without editing any engine files.
+
+* **Idempotent & Save-Safe:** Keep effect IDs (`modId:slug`) and skill IDs (`modId:skill`) stable across releases. When a player disables your mod, DFF preserves dormant `entity.customSkills` and `modSpell` entries, formats inactive skills cleanly in UI (`Skill (Inactive)`), offers a 0-gold Guild Skill Swap for orphaned career slots, strips unloaded mod effects on load/disable, and refuses casts of disabled-mod spells without spending resources.
+* **Reference Implementation:** See [Custom Skills & Magic Schools](/custom-skills/) and the [Blood Magic Mod Walkthrough](/modding/examples#14-blood-magic-custom-skill-magic-school-showcase-disabled-by-default) (`mods/examples/blood-magic/`).

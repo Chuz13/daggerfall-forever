@@ -1,6 +1,6 @@
 # Settings Added Outside the DFF Tab
 
-While major frameworks (**Races & Character** / [Racial Overhaul](/racial-overhaul/), **Living Tamriel (Beta)**, **Dark Arts & Necromancy (Beta)**, **Apotheosis: Path of CHIM**, and **[Mini-Dungeons](/mini-dungeons/)**) live under the bottom **DFF** tab in the Enhanced Settings menu, many DFF features and granular toggles are placed directly in their natural vanilla/DFO categories or the Profile / Look selector.
+While major frameworks (**Races & Character** / [Racial Overhaul](/racial-overhaul/), **Custom Skills** — **Armor Skills** & **Chronomancy**, both `Off` by default — see [Custom Skills & Magic Schools](/custom-skills/), **Living Tamriel (Beta)**, **Dark Arts & Necromancy (Beta)**, **Apotheosis: Path of CHIM**, and **[Mini-Dungeons](/mini-dungeons/)**) live under the bottom **DFF** tab in the Enhanced Settings menu (while **Blood Magic** is toggled separately as an external mod under **Main Menu → Mods** with its own Mini-MCM **⚙ Settings**), many DFF features and granular toggles are placed directly in their natural vanilla/DFO categories or the Profile / Look selector.
 
 ---
 

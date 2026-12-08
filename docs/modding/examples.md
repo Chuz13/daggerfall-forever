@@ -1,6 +1,6 @@
 # Example Mods Walkthrough
 
-Daggerfall Forever ships with **13 bundled mods** in `mods/examples/` (automatically seeded into `<userData>/Mods/` in the packaged desktop app, and auto-updated on client updates unless locally modified). Together they demonstrate JSON overrides, custom content (`items`, `spells`, `legendaries`), live modifiers, HUD status chips, Mini-MCM settings, and 26-language localization.
+Daggerfall Forever ships with **14 bundled mods** in `mods/examples/` (automatically seeded into `<userData>/Mods/` in the packaged desktop app, and auto-updated on client updates unless locally modified). Together they demonstrate JSON overrides, custom content (`items`, `spells`, `legendaries`), custom skills and Spellmaker magic schools, live modifiers, HUD status chips, Mini-MCM settings, and 26-language localization.
 
 ---
 
@@ -99,3 +99,17 @@ Daggerfall Forever ships with **13 bundled mods** in `mods/examples/` (automatic
 * **Author:** **Osmicnosap** (upgraded for DFF Mod API v2; ships disabled by default so players can opt in from the Mods menu).
 * **What it does:** Adds continuous passive Fatigue regeneration (`regenPerSecond` FP/sec), with an option to pause regeneration while running, plus a live **Stamina Regen** HUD status chip.
 * **Console & MCM:** Includes `sregen_status`, `sregen_drain`, 26-language `locales.json`, and MCM settings (`regenPerSecond` `0.5–10`, `pauseWhileRunning`, `showChip`).
+
+---
+
+## 14. `blood-magic` (Custom Skill & Magic School Showcase — Disabled by Default)
+* **Files:** `manifest.json`, `locales.json`, `spells.json`, `plugin.js`
+* **What it does:** Implements the complete **Blood Magic (Hemomancy)** school (`blood-magic:hemomancy`) as a 100% external mod with zero engine hardcodes — adding an Endurance-governed skill, 6 Spellmaker/runtime effects, 8 vendor spells (`9201`–`9208`), Health-funded blood casting, bleed/siphon/low-HP synergies, 4 Mini-MCM settings, and EN/RU locales.
+* **How it works (Architecture Breakdown):**
+  * **`api.skills.register`:** Registers `blood-magic:hemomancy` (`category: 'magic'`, `primaryAttribute: 'end'`, `chargen: true`, `trainers` & `guildRankSkills: ['MagesGuild', 'DarkBrotherhood']`, `enchantable: true`, `lootPool: true`).
+  * **`api.spells.registerEffect`:** Registers 6 namespaced effects (`blood-magic:hemorrhage`, `crimson_siphon`, `blood_boil`, `sanguine_pact`, `coagulate`, `blood_ritual`) with custom `cost` formulas, `targetMode`, `tags` (`bleed`, `siphon`, `burst`, `shield`, `pact`, `ritual`), `isShieldPool`, `endable`, `statusTip`, and `onApply` / `onTick` hooks.
+  * **`spells.json`:** Declares 8 spells referencing `"type": -1, "subType": -1, "key": "blood-magic:<slug>"`, `customSchool: "blood-magic:hemomancy"`, and `castMeta` (`hpOnly`, `baseHp`, `hpShare`), including **Sanguine Chain** (`rangeType: 5` Chain form) and **Exsanguinate** (hybrid custom bleed + vanilla Drain Endurance/Strength).
+  * **`api.modifiers.castPayment` + `spellPower` + `spellPierce`:** Replaces or splits SP costs into Health (with a non-lethal `>= 1 HP` guard and up to `45%` skill discount), and lets **Sanguine Pact** fund Magicka shortfalls for *any* spell with HP.
+  * **`api.effects.*` & `api.entities.classify`:** Powers `+40%` execute `<50%` HP, `+60%` primed finishers (`api.effects.hasTag(target, 'bleed')`), non-living damage scaling (`!cls.isLiving`), and `api.effects.cure(target, 'bleed')`.
+  * **Console & MCM:** Registers `bloodspells` and `bloodstatus`, and reads `hpCostScale`, `nonLivingMult`, `pactHpRatio`, and `grantStarterSpell` from `manifest.json → settings`.
+* **Full Spell & Effect Tables:** See [Custom Skills & Magic Schools → Blood Magic](/custom-skills/#_5-blood-magic-hemomancy-blood-magic-hemomancy).
