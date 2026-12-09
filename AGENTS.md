@@ -34,7 +34,7 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
    - CommonJS (`*.cjs`) in `app/` (Electron main and launcher support modules).
    - Zero frontend framework dependencies: keep vanilla DOM and custom WebGL2 renderer.
 7. **RELEASE & VERSIONING DISCIPLINE**:
-   - Version bumps must synchronize across `app/package.json`, root `package.json`, and `scripts/updateLine.mjs`.
+   - Version bumps must synchronize across `package.json`, `app/package.json`, `src/systems/diagnostics/eventTimeline.js`, and `src/systems/diagnostics/sessionLogger.js` (do not modify `scripts/updateLine.mjs`).
    - Git release tag format strictly follows `app-v<major>.<minor>.<patch>` (demanded by updater logic).
    - Before tagging or pushing a release, `npm run lint`, `npm run types`, `npm run build`, `npm run gates`, and `npm run gates:release` MUST all pass locally with 0 failures.
    - Version bumps only occur at milestone finalizations or upon direct command.
