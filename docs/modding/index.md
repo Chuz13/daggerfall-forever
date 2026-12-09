@@ -24,16 +24,16 @@ Native mods live in `<userData>/Mods/<modId>/` in the packaged desktop app (or `
   * Query world state (time, night/day, interior/exterior, biome, weather, season) via `api.world`.
   * Display HUD notifications, mid-screen banners, **live HUD Status Chips** with hover tooltips (`api.ui.setStatusChip`), and 26-language translations (`api.ui.t`).
   * Register custom **Use handlers** (`api.items.onUse`), grant items/legendaries/spells (`api.items.give`, `api.spells.grant`), and read mod-local files (`api.files.read`, `api.files.readJson`).
-  * Register and unlock **Dynamic Perks** via `api.perks` (shown automatically in the in-game Growth/Perks UI).
-  * Declare **Mini-MCM Settings** in `manifest.json` (`settings`) and react live via `api.settings.get` / `onChange`.
+  * Register and unlock **Dynamic Perks** via `api.perks` (enabled perk mods auto-load when opening **Main Menu → Mods** and appear in both the Mod Manager's **All Perks Added by Mods** summary and the in-game **Pause → Stats → Perks** / **Growth** screens).
+  * Declare **Mini-MCM Settings** in `manifest.json` (`settings`) and react live via `api.settings.get` / `onChange` in both **Main Menu → Mods** and **Pause → System → Mods** (`⚙ Settings`).
   * Register custom **Console Commands** via `api.console.register`.
   * Persist mod-specific data safely per save via `api.storage` (`Safe-Save` isolation under `modData[modId]`).
 * **Autonomous 26-Language Localization (`locales`):**
   * Bundle a `locales.json` alongside your mod covering any or all of DFF's 26 supported languages without touching engine CSV files.
 * **Safe-Save, Diagnostics & Hot-Rescan:**
-  * Runtime exceptions inside a mod are caught, isolated, and shown as a red `Script error:` banner directly on that mod's card in the Mod Manager without crashing the game loop.
+  * Runtime exceptions inside a mod (or missing/unreadable `entry` files) are caught, isolated, and shown as a red `Script error:` banner directly on that mod's card in the Mod Manager without crashing the game loop.
   * Removing or disabling a mod unregisters its skills, effects, modifiers, HUD chips, vendor spells, and active mod HUD effects on save load/cleanup while preserving dormant skill progress and spells cleanly.
-  * Edit JSON or `plugin.js` while the game is running and click **Rescan** in the Mod Manager to reload immediately without restarting.
+  * Enable/disable mods, reorder load order, and click **Rescan** in **Main Menu → Mods** to reload JSON or `plugin.js` immediately without restarting. During gameplay, **Pause → System → Mods** keeps **⚙ Settings** (Mini-MCM) live while locking enable/disable, load-order, and **Rescan** controls read-only to protect active saves and effects.
 
 ---
 

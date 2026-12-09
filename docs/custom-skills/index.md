@@ -196,7 +196,7 @@ When **Armor Skills** (`dffArmorSkills`) is enabled under **Settings → DFF →
 | `9207` | **Exsanguinate** | Area at Range | `50%` HP / `50%` SP | AoE debuff: `Hemorrhage` + vanilla `Drain Endurance` + vanilla `Drain Strength`. |
 | `9208` | **Heartrend Nova** | Area Around Caster | `75%` HP / `25%` SP | Close-range nova: `Blood Boil` burst + `Crimson Siphon` DoT around the caster. |
 
-### Blood Magic Mini-MCM Settings (`Main Menu → Mods → Blood Magic → ⚙ Settings`)
+### Blood Magic Mini-MCM Settings (`Main Menu → Mods` or `Pause → System → Mods` → Blood Magic → ⚙ Settings)
 
 | Setting Key | Type | Range | Default | Effect |
 | :--- | :--- | :---: | :---: | :--- |

@@ -281,6 +281,14 @@ export function discoverMods() {
 }
 
 /**
+ * Return whether mod discovery has run at least once.
+ * @returns {boolean}
+ */
+export function isModsInitialized() {
+  return Boolean(_initialized);
+}
+
+/**
  * Return all discovered mods.
  * @returns {LoadedMod[]}
  */

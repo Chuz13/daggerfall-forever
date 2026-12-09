@@ -5,7 +5,14 @@
 // Passes isolated `api` context to mod's `init(api)` function.
 
 import { getActiveMods, readModFile } from './modRegistry.js';
-import { createModApi, unregisterModPerks, cleanupModResources, addModCleanup } from './modPluginApi.js';
+import {
+  createModApi,
+  unregisterModPerks,
+  cleanupModResources,
+  addModCleanup,
+  pruneUnloadedModEffects,
+  refreshModPlayerState,
+} from './modPluginApi.js';
 import { removeModListeners } from './modEventBus.js';
 import { unregisterPerk } from '../perks/perkRegistry.js';
 
@@ -26,11 +33,35 @@ const _virtualInitHandlers = new Map();
 /** @type {Map<string, string>} */
 const _pluginErrors = new Map();
 
-function cleanupModPartialState(modId) {
+function cleanupModPartialState(modId, opts = undefined) {
   removeModListeners(modId);
   unregisterPerk(modId);
   unregisterModPerks(modId);
-  cleanupModResources(modId);
+  cleanupModResources(modId, opts);
+}
+
+/**
+ * Return current plugin load generation counter (increments on every unload/reload).
+ * @returns {number}
+ */
+export function getPluginLoadGeneration() {
+  return _loadGeneration;
+}
+
+/**
+ * Return true if any active scripted mod has not yet been loaded, started loading, or failed.
+ * @returns {boolean}
+ */
+export function hasPendingActivePlugins() {
+  const activeMods = getActiveMods();
+  for (const mod of activeMods) {
+    const hasScript = Boolean(mod.manifest?.entry || _virtualInitHandlers.has(mod.id));
+    if (!hasScript) continue;
+    if (!_loadedPluginIds.has(mod.id) && !_loadingPluginIds.has(mod.id) && !_failedPluginIds.has(mod.id)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /**
@@ -65,6 +96,7 @@ export function registerVirtualPluginHandler(modId, initFn) {
 export async function loadActiveModPlugins() {
   const gen = _loadGeneration;
   const activeMods = getActiveMods();
+  let loadedAny = false;
 
   for (const mod of activeMods) {
     if (gen !== _loadGeneration) return;
@@ -92,6 +124,7 @@ export async function loadActiveModPlugins() {
         if (typeof cleanup === 'function') addModCleanup(mod.id, cleanup);
         _loadedPluginIds.add(mod.id);
         _pluginErrors.delete(mod.id);
+        loadedAny = true;
       } catch (err) {
         cleanupModPartialState(mod.id);
         _failedPluginIds.add(mod.id);
@@ -108,6 +141,9 @@ export async function loadActiveModPlugins() {
     if (entryFile) {
       const code = readModFile(mod.id, entryFile);
       if (!code) {
+        const msg = `Entry file '${entryFile}' not found or empty`;
+        _failedPluginIds.add(mod.id);
+        _pluginErrors.set(mod.id, msg);
         console.warn(`[ModPluginLoader] Could not read entry file '${entryFile}' for mod '${mod.id}'`);
         continue;
       }
@@ -142,6 +178,7 @@ export async function loadActiveModPlugins() {
         if (typeof cleanup === 'function') addModCleanup(mod.id, cleanup);
         _loadedPluginIds.add(mod.id);
         _pluginErrors.delete(mod.id);
+        loadedAny = true;
       } catch (err) {
         cleanupModPartialState(mod.id);
         _failedPluginIds.add(mod.id);
@@ -153,22 +190,40 @@ export async function loadActiveModPlugins() {
       }
     }
   }
+
+  if (loadedAny && gen === _loadGeneration) {
+    refreshModPlayerState();
+  }
 }
 
 /**
  * Unload all running plugins and detach their event bus listeners and registered perks.
+ * @param {{ preserveActiveEffects?: boolean }} [opts]
  */
-export function unloadModPlugins() {
+export function unloadModPlugins(opts = undefined) {
   _loadGeneration++;
   for (const modId of _loadedPluginIds) {
-    cleanupModPartialState(modId);
+    cleanupModPartialState(modId, opts);
   }
   for (const modId of _failedPluginIds) {
-    cleanupModPartialState(modId);
+    cleanupModPartialState(modId, opts);
   }
   _loadedPluginIds.clear();
   _failedPluginIds.clear();
   _pluginErrors.clear();
+}
+
+/**
+ * Reload all active scripted plugins cleanly while preserving active custom effects
+ * belonging to mods that remain enabled.
+ */
+export async function reloadActiveModPlugins() {
+  unloadModPlugins({ preserveActiveEffects: true });
+  const gen = _loadGeneration;
+  await loadActiveModPlugins();
+  if (gen !== _loadGeneration) return;
+  pruneUnloadedModEffects();
+  refreshModPlayerState();
 }
 
 /**

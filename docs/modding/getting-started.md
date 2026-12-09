@@ -92,10 +92,9 @@ Each entry in `settings` supports:
 
 ## 3. Managing, Debugging & Testing In-Game
 
-1. Launch Daggerfall Forever and open the **Mods** pane in the Pause / Main Menu.
-2. Enable or disable mods, adjust **load order** (later mods override earlier JSON keys), and click **⚙ Settings** on any mod that declares `settings`.
-3. **Runtime Error Diagnostics:** If `plugin.js` throws during load or execution, the error is isolated (the game continues running) and displayed as a red `Script error: ...` banner directly on that mod's card.
-4. **Hot-Rescan:** Edit JSON or `plugin.js` on disk and click **Rescan** to reload immediately without restarting.
+1. **Main Menu → Mods:** Enable or disable mods, adjust **load order** (later mods override earlier JSON keys), click **Rescan** after editing JSON or `plugin.js` on disk, inspect auto-loaded perks in **All Perks Added by Mods**, and tweak **⚙ Settings**.
+2. **Pause → System → Mods (In-Game):** Tweak **⚙ Settings** (Mini-MCM) live mid-session and inspect active perks and diagnostics. Enabling, disabling, reordering, and **Rescan** are locked read-only during gameplay to protect active saves and effects.
+3. **Runtime Error Diagnostics:** If `plugin.js` throws during load/execution or its `entry` file cannot be read, the error is isolated (the game continues running) and displayed as a red `Script error: ...` banner directly on that mod's card.
 
 ---
 

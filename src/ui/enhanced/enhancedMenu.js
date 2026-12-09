@@ -5479,15 +5479,17 @@ function pauseFamily(body) {
 export const SYSTEM_PANES = Object.freeze([
   ['resume', 'Resume'], ['save', 'Save Game'], ['load', 'Load Game'],
   ['settings', 'Settings'],   // FT16: Controls is a category INSIDE it
+  ['mods', 'Mods'],
   ['overhauls', 'Overhauls'],   // OVH1
   ['screenshots', 'Screenshots'],   // LOAD1: the gallery, mid-game too
-  ['about', 'About'], ['exit', 'Exit'],   // FT14: no Mods pane
+  ['about', 'About'], ['exit', 'Exit'],
 ]);
 
 function pauseSystem(body) {
   const wrap = el('div', 'px-journal');
   const rail = el('div', 'px-qrail');
   for (const [id, label] of SYSTEM_PANES) {
+    if (id === 'mods' && !FORK_FLAGS.ENABLE_MODS) continue;
     const b = el('button', `px-qrow${id === sysSec && !RAIL_ACTS[id] ? ' on' : ''}`);
     b.append(el('span', 'px-c', '\u25c6'), document.createTextNode(railLabel(label)));   // L10N4: the rail's own words
     b.onclick = RAIL_ACTS[id] ? () => onAction(RAIL_ACTS[id])
@@ -5514,7 +5516,11 @@ function pauseSystem(body) {
   } else {
     ({
       save: paneSave, load: paneLoad,
-      mods: (b) => drawModsPane(b, render),
+      mods: (b) => drawModsPane(b, render, {
+        pause: true,
+        online: isOnlinePage(),
+        isCurrent: () => mode === 'pause' && pauseTab === 'system' && sysSec === 'mods',
+      }),
       overhauls: paneOverhauls,   // OVH1
       screenshots: drawShotsPane,   // LOAD1
       about: paneAbout, exit: paneExit,
@@ -6825,7 +6831,11 @@ function renderInto() {
         continue: paneContinue, new: paneNew, load: paneLoad, online: paneOnline,   // ONLINE1
         test: paneTest,
         save: paneSave, exit: paneExit,
-        mods: (b) => drawModsPane(b, render),
+        mods: (b) => drawModsPane(b, render, {
+          pause: false,
+          online: false,
+          isCurrent: () => section === 'mods',
+        }),
         overhauls: paneOverhauls,   // OVH1
         screenshots: drawShotsPane,   // LOAD1
         tutorials: drawTutorialsPane,   // TUT1
@@ -7118,6 +7128,7 @@ export function mountEnhancedMenu(host, {
   else if (at === 'season') { seasonOpen = true; seasonFocusIn = true; }   // SEASON-BOOK: `/season` - the pause face with the season window open
   else if (at === 'collections' || COLLECTION_PARTS.some(([id]) => id === at)) { pauseTab = 'holdings'; holdSec = 'collections'; if (at !== 'collections') setCollectionsPart(at); }   // AUDIT CARDS-5 D14: the Collections page by name, or one of its parts - AUDIT COLLECTIONS-II (lanes 2, 5): every part, the wardrobe's four too
   else if (at === 'companions') { pauseTab = 'holdings'; holdSec = 'companions'; }   // RVN-STARS: back from a sworn one's stars
+  else if (at === 'mods' && mode === 'pause' && FORK_FLAGS.ENABLE_MODS) { pauseTab = 'system'; sysSec = 'mods'; }
   _eff = null;
   render();
   backArmed = null;   // AUDIT DISC28 UI-2: a press is a visit's - the last screen's never answers on this one

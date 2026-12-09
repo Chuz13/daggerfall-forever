@@ -6947,6 +6947,52 @@ body:has(.travelpanel-junction.show) .qtrack { visibility: hidden; }
   .lv-star .lv-val { font-size: 17px; }
   .lv-star .lv-gem { font-size: 15px; }
 }
+/* ── NATIVE MOD MANAGER & PAUSE MINI-MCM ────────────────────────── */
+.mods-list { display: flex; flex-direction: column; gap: 12px; }
+.mod-card { display: flex; flex-direction: column; gap: 6px; }
+.mod-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mod-title-area { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mod-title { margin: 0; }
+.mod-enable-checkbox { width: 18px; height: 18px; accent-color: var(--brass); cursor: pointer; flex-shrink: 0; }
+.mod-enable-checkbox:disabled { cursor: default; opacity: 0.6; }
+.mod-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.mod-tag { font-size: 12px; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.08em; text-transform: uppercase; }
+.tag-data { background: rgba(70, 130, 180, 0.25); border: 1px solid rgba(70, 130, 180, 0.6); }
+.tag-script { background: rgba(180, 130, 70, 0.25); border: 1px solid rgba(180, 130, 70, 0.6); }
+.mod-pause-notice { border-left: 3px solid var(--brass); padding: 4px 10px; background: rgba(192, 138, 62, 0.12); color: var(--bone); }
+.mod-manifest-error, .mod-runtime-error { color: #ff7b7b; }
+.mod-perks-box { margin-top: 6px; padding: 8px 10px; border-radius: 4px; background: rgba(0, 0, 0, 0.24); border: 1px solid rgba(125, 116, 96, 0.35); display: flex; flex-direction: column; gap: 4px; }
+.mod-perks-title { font-weight: bold; color: var(--brass); }
+.mod-perk-item { font-size: 14px; line-height: 1.4; }
+.mod-perk-item.is-unlocked { color: #e0c36a; }
+.mod-perk-summary { padding: 6px 8px; border-radius: 4px; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(125, 116, 96, 0.28); }
+.mod-perk-summary.is-active { background: rgba(224, 195, 106, 0.08); border-color: rgba(224, 195, 106, 0.35); }
+.mod-perk-summary.is-inactive { opacity: 0.72; }
+.mod-perk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.mod-perk-head-main { min-width: 0; }
+.mod-perk-summary.is-active .mod-perk-name { color: #e0c36a; }
+.mod-perk-status { font-weight: bold; font-size: 12px; letter-spacing: 0.08em; flex-shrink: 0; }
+.mod-perk-summary.is-active .mod-perk-status { color: #78c278; }
+.mod-perk-summary.is-inactive .mod-perk-status { color: #e06868; }
+.mod-perk-desc { margin-top: 2px; }
+.mod-perks-empty { font-style: italic; }
+.mod-actions { flex-wrap: wrap; }
+.mod-settings-box { margin-top: 8px; padding: 10px 12px; border-radius: 4px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(125, 116, 96, 0.35); display: flex; flex-direction: column; gap: 10px; }
+.mod-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mod-setting-label-wrap { flex: 1 1 220px; min-width: 0; }
+.mod-setting-label { font-size: 15px; }
+.mod-setting-desc { font-size: 13px; opacity: 0.85; }
+.mod-setting-control { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.mod-setting-checkbox { width: 18px; height: 18px; accent-color: var(--brass); cursor: pointer; }
+.mod-setting-range { accent-color: var(--brass); cursor: pointer; }
+.mod-setting-val { min-width: 36px; text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
+.mod-setting-select { font: inherit; font-size: 14px; padding: 4px 8px; background: var(--slate); color: var(--bone); border: 1px solid rgba(125, 116, 96, 0.55); border-radius: 3px; }
+.mod-settings-reset { align-self: flex-end; }
+.px-sys .mod-pause-notice { color: #e9e4d9; }
+.px-sys .mod-perks-box, .px-sys .mod-settings-box { background: rgba(0, 0, 0, 0.3); border-color: rgba(125, 116, 96, 0.45); }
+.px-sys .mod-setting-label, .px-sys .mod-setting-val { color: #d8cfae; text-shadow: 2px 2px 0 rgba(0,0,0,0.8); }
+.px-sys .mod-setting-select { background: #14181e; color: #d8cfae; border: 2px solid rgba(125,116,96,0.55); min-height: 36px; }
+.px-sys .mod-settings-reset { min-height: 36px; padding: 4px 14px; font-size: 14px; }
 `;
 
 export const ENHANCED_STYLE_ID = 'dagger-enhanced-style';

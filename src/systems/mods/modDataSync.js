@@ -163,6 +163,10 @@ let _synced = false;
 registerMaterialArmorResolver(getEffectiveMaterialArmorValue);
 registerQualityArmorModifierResolver(getQualityArmorModifier);
 
+export function isModDataSynced() {
+  return Boolean(_synced);
+}
+
 /**
  * Sync and apply all data modifications from active mods.
  */

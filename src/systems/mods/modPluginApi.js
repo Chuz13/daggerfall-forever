@@ -66,6 +66,7 @@ import {
   applyCustomEffectDirect,
   hasActiveEffect,
   cureAllOfKind,
+  effectEntryLoaded,
 } from '../effects.js';
 import { registerEndableKind, unregisterEndableKind } from '../mysticism.js';
 import { registerStatusTip, unregisterStatusTip } from '../../ui/hud/statusTips.js';
@@ -155,6 +156,7 @@ export function getPlayerMaxFatigue(entity) {
  */
 let _playerRef = null;
 let _worldRef = null;
+let _skipActiveEffectCleanup = false;
 
 /** @type {Map<string, Set<() => void>>} */
 const _modCleanups = new Map();
@@ -314,35 +316,56 @@ export function getModStatusChipsVersion() {
 }
 
 /**
+ * Remove any active custom effects on `_playerRef` whose mod runtime is no longer loaded.
+ */
+export function pruneUnloadedModEffects() {
+  if (!Array.isArray(_playerRef?.activeEffects)) return;
+  _playerRef.activeEffects = _playerRef.activeEffects.filter((a) => effectEntryLoaded(a));
+}
+
+/**
+ * Recompute entity modifiers and refresh HUD state for the live player entity.
+ */
+export function refreshModPlayerState() {
+  if (!_playerRef) return;
+  try {
+    computeEntityMods(_playerRef);
+    surfacePlayer?.();
+  } catch {
+    // ignore on partial test mocks
+  }
+}
+
+/**
  * Clean up all modifiers, HUD chips, rest gates, and console commands registered by a mod.
  * @param {string} modId
+ * @param {{ preserveActiveEffects?: boolean }} [opts]
  */
-export function cleanupModResources(modId) {
+export function cleanupModResources(modId, { preserveActiveEffects = false } = {}) {
   modSettingListeners().delete(modId);
   unregisterModSkills(modId);
   unregisterRuntimeOfferedSpells(modId);
   const cleanups = _modCleanups.get(modId);
   if (cleanups) {
-    for (const fn of cleanups) {
-      try {
-        fn();
-      } catch (e) {
-        console.warn(`[ModPluginApi] Cleanup error for '${modId}':`, e?.message ?? e);
+    const prevSkip = _skipActiveEffectCleanup;
+    _skipActiveEffectCleanup = Boolean(preserveActiveEffects);
+    try {
+      for (const fn of cleanups) {
+        try {
+          fn();
+        } catch (e) {
+          console.warn(`[ModPluginApi] Cleanup error for '${modId}':`, e?.message ?? e);
+        }
       }
+    } finally {
+      _skipActiveEffectCleanup = prevSkip;
     }
     _modCleanups.delete(modId);
   }
   if (_modStatusChips.delete(modId)) {
     _modStatusChipsVersion++;
   }
-  if (_playerRef) {
-    try {
-      computeEntityMods(_playerRef);
-      surfacePlayer?.();
-    } catch {
-      // ignore on partial test mocks
-    }
-  }
+  refreshModPlayerState();
 }
 
 export function setModApiContext({ player = null, world = null } = {}) {
@@ -1088,7 +1111,7 @@ export function createModApi(modId) {
         });
         addModCleanup(modId, () => {
           unregisterCustomEffectRuntime(key);
-          if (Array.isArray(_playerRef?.activeEffects)) {
+          if (!_skipActiveEffectCleanup && Array.isArray(_playerRef?.activeEffects)) {
             _playerRef.activeEffects = _playerRef.activeEffects.filter(
               (a) => a && a.customEffectKey !== key && !(isCustomStringEffectKey(kind) && a.kind === kind),
             );
