@@ -154,7 +154,7 @@ export function buildDiagnosticSnapshot(triggerReason = 'manual') {
 
   return {
     meta: {
-      gameVersion: '0.8.0',
+      gameVersion: '0.8.1',
       timestamp: new Date().toISOString(),
       sessionDurationSeconds: sessionDurationSec,
       triggerReason,

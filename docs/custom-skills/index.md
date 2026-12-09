@@ -8,7 +8,7 @@ Daggerfall Forever introduces the **Custom Skills Framework (CSF)** — an exten
 
 ### Dual-Key Architecture & Save Safety
 * **Vanilla Skills (`0..34`):** Remain untouched in `entity.skills[]` and `entity.skillUses[]` for 100% compatibility with classic saves and formulas.
-* **Custom Skills (`"modId:slug"`):** Stored separately in `entity.customSkills[id] = { value, uses, recentlyRaised }`. Built-in DFF skills use the `dff:` namespace (e.g., `dff:light_armor`, `dff:chronomancy`), while mods use their own `modId` (e.g., `blood-magic:hemomancy`).
+* **Custom Skills (`"modId:slug"`):** Stored separately in `entity.customSkills[id] = { value, uses, recentlyRaised }`. Built-in DFF skills use the `dff:` namespace (e.g., `dff:light_armor`, `dff:chronomancy`, `dff:conjuration`), while mods use their own `modId` (e.g., `blood-magic:hemomancy`).
 * **Full Engine Integration:** Registered custom skills automatically participate in:
   * **Character Creation:** Selectable in Primary, Major, Minor, and Miscellaneous skill pools (when `chargen: true`).
   * **Advancement & Master Skills:** Classic and Oblivion-style leveling, `levelUpSkillSum`, guild training (`trainSkill`), and Master Skills (`100 → 200`).
@@ -16,7 +16,7 @@ Daggerfall Forever introduces the **Custom Skills Framework (CSF)** — an exten
 * **Save-Integrity Guarantees (Disabling Mid-Playthrough):**
   * **Dormant Progress Retention:** Disabling a custom skill or unloading a mod preserves your character's `entity.customSkills` values/uses, `career` slot references, and known spells. Re-enabling the system or mod restores everything seamlessly.
   * **Clean UI & 0-Gold Skill Swap:** Inactive custom skills display cleanly (e.g. `Hemomancy (Inactive)` in the Pause skills list) instead of raw IDs, and Guild Trainers offer a **0-gold Skill Swap** for orphaned career skill slots.
-  * **Strict Active-Effect Cleanup:** On save load (and live toggle/unload), active HUD buffs/debuffs belonging to unloaded mods or disabled Chronomancy are cleanly stripped so no broken chips remain.
+  * **Strict Active-Effect Cleanup:** On save load (and live toggle/unload), active HUD buffs/debuffs belonging to unloaded mods or disabled Chronomancy/Conjuration are cleanly stripped so no broken chips remain.
   * **Safe Cast Refusal:** Attempting to ready a spell whose custom/mod effects are all unloaded refuses cleanly (`This spell requires an inactive mod.`) without spending Magicka or Health.
 
 ---
@@ -27,6 +27,7 @@ Daggerfall Forever introduces the **Custom Skills Framework (CSF)** — an exten
 | :--- | :--- | :---: | :--- |
 | **Armor Skills** (`Light`, `Medium`, `Heavy`) | Built-in CSF (`dffArmorSkills`) | **Off** | **Settings → DFF → Custom Skills** *(live-toggleable)* |
 | **Chronomancy** (`dff:chronomancy`) | Built-in CSF (`dffChronomancy`) | **Off** | **Settings → DFF → Custom Skills** *(live-toggleable)* |
+| **Conjuration** (`dff:conjuration`) | Built-in CSF (`dffConjuration`) | **On** | **Settings → DFF → Custom Skills** *(live-toggleable)* |
 | **Blood Magic / Hemomancy** (`blood-magic:hemomancy`) | **Bundled External Mod** (`mods/examples/blood-magic/`) | **Disabled** | **Main Menu → Mods** (`Blood Magic` + **⚙ Settings**) |
 
 > [!NOTE]
@@ -89,7 +90,75 @@ When **Armor Skills** (`dffArmorSkills`) is enabled under **Settings → DFF →
 
 ---
 
-## 5. Blood Magic / Hemomancy (`blood-magic:hemomancy`)
+## 5. Conjuration (`dff:conjuration`)
+
+**Conjuration** is a built-in magic school (`dffConjuration`, **ON** by default under **Settings → DFF → Custom Skills**) focused on calling weightless planar arms, Bound Arrows, and allied Oblivion/Atronach/Spirit entities with active combat synergies.
+
+* **Governing Attribute:** Intelligence (`int`)
+* **Trainers:** Mages Guild, Temple of Julianos *(Guild Rank Skill: Mages Guild)*
+* **Spell Sources:** Spellmaker (`Conjuration` group), Mages Guild & Temple spell vendors, and console commands `give_conjuration_spells [force]` (`conjure_spells`) / `conjure_status`
+
+### Bound Weapons & Bound Arrows
+* **Weightless, Unbreakable & Glowing:** Conjured weapons (`0 kg`, `0` gold, `edge2` Oblivion glow) cannot break and automatically equip and unsheathe into your hand without swap delay.
+* **Smart Gear Snapshotting:** Casting a Bound Weapon snapshots any displaced Right/Left-hand weapon or shield (`prevRightUid` / `prevLeftUid`) and automatically restores your real gear when the spell expires, is dismissed, or is loaded from a save.
+* **Material Scaling & Planar Overcharge:** Bound Weapons scale in material tier with Conjuration skill (**Silver** `0–19`, **Dwarven** `20–39`, **Mithril** `40–59`, **Ebony** `60–79`, **Daedric** `80+`). Above `100`, **Planar Overcharge** grants up to **+20 Hit** and **+12 Damage** at `200`.
+* **Bound Arrows & Planar Volley:** Conjuring Bound Arrows (`65,255`) creates weightless planar arrows and empowers bow shots with **Planar Volley** — adding magic bonus damage and bypassing creature material immunities.
+
+### Allied Summons & Active Synergies
+* **8 Summonable Allies (`63,0..7`):** Calls an allied *Imp*, *Spriggan*, *Fire Atronach*, *Ice Atronach*, *Iron Atronach*, *Daedroth*, *Daedra Seducer*, or *Daedra Lord*. Summon HP and damage scale with Conjuration (`1.0x` at `0`, `1.5x` at `100`, `2.0x` at `200`).
+* **Simultaneous Summon Cap:** Up to **1** active summon at `0–69`, **2** at `70–99`, **3** at `100–199`, and **4** at `200+` skill. Exceeding the cap automatically dismisses the oldest active summon.
+* **Planar Mark:** Striking an enemy with a Bound Weapon or Planar Volley bow shot applies a `6`-second **Planar Mark**, focusing your active summons onto that target for **+25% summon damage**, healing active summons for **4% max HP** (throttled), and extending summon duration by `+1m` every 3rd tethered hit.
+* **Void Swap (`66,0`):** Trades positions with your active summon, grants a brief protective ward, and unleashes a shockwave that taunts nearby enemies onto the summon.
+* **Sever the Pact (`66,1`):** Detonates active summons for elemental AoE damage and refunds Magicka (`40%` of remaining time, `6–120` SP); if no summons are active, dismisses your active Bound Weapon for `+10` SP; also unleashes a **2x Banish** planar shockwave against nearby Daedra, Atronachs, Spirits, and Undead.
+
+### Conjuration Spellmaker Effects (`23`)
+
+| Effect Key | Name | Target | Supports | Mechanics |
+| :--- | :--- | :--- | :--- | :--- |
+| `64,0` | **Bound Dagger** | Self | Duration | Conjures a 1H Bound Dagger into your Right Hand. |
+| `64,1` | **Bound Blade** | Self | Duration | Conjures a 1H Bound Longsword into your Right Hand. |
+| `64,2` | **Bound Katana** | Self | Duration | Conjures a 1H Bound Katana into your Right Hand. |
+| `64,3` | **Bound Battleaxe** | Self | Duration | Conjures a 1H Bound Battleaxe into your Right Hand. |
+| `64,4` | **Bound Warhammer** | Self | Duration | Conjures a 2H Bound Warhammer. |
+| `64,5` | **Bound Staff** | Self | Duration | Conjures a 2H Bound Staff. |
+| `64,6` | **Bound Short Bow** | Self | Duration | Conjures a 2H Bound Short Bow. |
+| `64,7` | **Bound Long Bow** | Self | Duration | Conjures a 2H Bound Long Bow. |
+| `64,8` | **Bound Claymore** | Self | Duration | Conjures a 2H Bound Claymore. |
+| `64,9` | **Bound Dai-Katana** | Self | Duration | Conjures a 2H Bound Dai-Katana. |
+| `64,10` | **Bound War Axe** | Self | Duration | Conjures a 2H Bound War Axe. |
+| `64,11` | **Bound Mace** | Self | Duration | Conjures a 1H Bound Mace into your Right Hand. |
+| `65,255` | **Bound Arrows** | Self | Duration, Magnitude | Conjures weightless planar arrows (`12–99`) + Planar Volley buff. |
+| `63,0` | **Summon Imp** | Self | Duration | Calls a Conjured Imp (`45` base HP, shock). |
+| `63,1` | **Summon Spriggan** | Self | Duration | Calls a Conjured Spriggan (`75` base HP, magic). |
+| `63,2` | **Summon Fire Atronach** | Self | Duration | Calls a Fire Atronach (`120` base HP, fire). |
+| `63,3` | **Summon Ice Atronach** | Self | Duration | Calls an Ice Atronach (`185` base HP, frost). |
+| `63,4` | **Summon Iron Atronach** | Self | Duration | Calls an Iron Atronach (`240` base HP, magic). |
+| `63,5` | **Summon Daedroth** | Self | Duration | Calls a Conjured Daedroth (`225` base HP, shock). |
+| `63,6` | **Summon Daedra Seducer** | Self | Duration | Calls a Daedra Seducer (`250` base HP, magic). |
+| `63,7` | **Summon Daedra Lord** | Self | Duration | Calls a Daedra Lord (`360` base HP, fire). |
+| `66,0` | **Void Swap** | Self | — | Swaps places with your summon, grants ward, and taunts nearby foes. |
+| `66,1` | **Sever the Pact** | All | Magnitude | Detonates summons for AoE + SP refund, dismisses bound weapon, or banishes Daedra/Undead. |
+
+### Ready-Made Conjuration Spells (`12`)
+
+| Index | Spell Name | Effects & Role |
+| :---: | :--- | :--- |
+| `-2301` | **Bound Dagger** | Conjures a weightless Bound Dagger (`64,0`). |
+| `-2302` | **Bound Blade** | Conjures a weightless Bound Longsword (`64,1`). |
+| `-2303` | **Bound Battleaxe** | Conjures a weightless Bound Battleaxe (`64,3`). |
+| `-2304` | **Bound Bow** | Conjures a Bound Long Bow (`64,7`) + Bound Arrows (`65,255`). |
+| `-2305` | **Bound Quiver** | Conjures a larger stack of Bound Arrows (`65,255`) + Planar Volley. |
+| `-2306` | **Conjure Imp** | Summons an allied Imp (`63,0`). |
+| `-2307` | **Conjure Fire Atronach** | Summons an allied Fire Atronach (`63,2`). |
+| `-2308` | **Conjure Ice Atronach** | Summons an allied Ice Atronach (`63,3`). |
+| `-2309` | **Conjure Daedroth** | Summons an allied Daedroth (`63,5`). |
+| `-2310` | **Conjure Daedra Lord** | Summons an allied Daedra Lord (`63,7`). |
+| `-2311` | **Void Swap** | Position swap with active summon + brief ward + shockwave taunt (`66,0`). |
+| `-2312` | **Sever the Pact** | Detonates active summons for AoE + SP refund, dismisses bound weapon, or banishes Daedra/Undead (`66,1`). |
+
+---
+
+## 6. Blood Magic / Hemomancy (`blood-magic:hemomancy`)
 
 **Blood Magic** is an opt-in **external mod** (`mods/examples/blood-magic/`, disabled by default in **Main Menu → Mods**) that adds the **Hemomancy** school — trading vitality for arcane power, punishing wounded or bleeding foes, and hardening blood into living armor.
 

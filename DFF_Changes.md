@@ -202,15 +202,6 @@
 
 ---
 
-## 19. Built-In Conjuration Magic School (`dff:conjuration`)
-- **Essence & Intent:** Add an Intelligence-governed built-in Conjuration school (ON by default under `Options › DFF › Custom Skills`, `dffConjuration`) on top of the Custom Skills Framework, blending Skyrim/Morrowind Bound Weapons, Bound Arrows, and Daedric/Atronach summons with active tactical synergies.
-- **What Changed:**
-  - **Bound Weapons & Bound Arrows (`64,0..11`, `65,255`):** Weightless, unbreakable, Oblivion-glowing (`edge2`) weapons (with 1H & 2H Spell Maker effects across weapon skills) scaling from Silver to Daedric (with `100+` **Planar Overcharge**), instant auto-equip and unsheathe without swap delay, smart 1H/2H+shield snapshotting with automatic restoration on expiry or dismissal (including across save/load), plus **Bound Bow** / **Bound Quiver** arrows with **Planar Volley** immunity piercing.
-  - **Allied Summons & Tactical Spells (`63,0..7`, `66,0..1`):** 8 summonable Daedra/Atronach/Spirit forms via `createCrewAshore` (`1` at `0–69`, `2` at `70–99`, `3` at `100–199`, `4` at `200+`, auto-replacing oldest on cap), **Planar Mark** (Bound Weapon/Volley hits focus summons onto the marked foe for `+25%` damage and heal active summons), **Void Swap** (position swap + brief ward + shockwave taunt), **Sever the Pact** (elemental summon detonation + Magicka refund, bound-weapon dismissal, or `2x` Banish vs Daedra/Undead), 12 vendor spells in Mages Guild & Temples, HUD chips, `conjure_spells` / `conjure_status` console commands, and full 26-language localization.
-- **Key Modules:** `src/systems/skills/builtinConjuration.js`, `src/systems/effects.js`, `src/scenes/hostMagic.js`, `src/scenes/world.js`, `src/combat/formulas.js`, `src/systems/save/save.js`, `src/systems/createItem.js`, `src/systems/features.js`, `src/ui/settings/settingsMap.js`.
-
----
-
 ## 18. Custom Skills Framework (CSF), Opt-In Armor Skills, Chain Spells & Chronomancy
 - **Essence & Intent:** Provide a save-safe dual-key skill architecture alongside opt-in Armor Skills, the Chain spell form, and the Chronomancy school without altering vanilla skill indices (`0..34`).
 - **What Changed:**
@@ -228,3 +219,12 @@
   - **Universal Custom Magic / Mod Magic API (`modPluginApi.js`, `castPayment.js`, `effectKeys.js`):** Extended Mod API v2 with `api.skills`, `api.spells.registerEffect`, `api.modifiers.castPayment`, `api.effects`, and `api.entities.classify` (living/undead/construct), wired cleanly into `hostMagic.js`, `effects.js`, `spellMaker.js`, `spellcost.js`, Spellbook UI, HUD status tooltips, and save-integrity cleanup.
   - **Blood Magic / Hemomancy Bundled External Mod (`mods/examples/blood-magic/`, disabled by default in `Main Menu → Mods`):** Pure Mod API v2 external mod adding `blood-magic:hemomancy` (Endurance, Mages Guild & Dark Brotherhood), Health-funded casting with non-lethal guard and up to `45%` skill HP-cost discount, 6 Spellmaker effects (`Hemorrhage`, `Crimson Siphon`, `Blood Boil`, `Sanguine Pact`, `Coagulate`, `Blood Ritual`), 8 spells (`9201..9208`), 26-locale `locales.json`, Mini-MCM settings (`hpCostScale`, `nonLivingMult` allowing explicit `0` for full undead/construct immunity, `pactHpRatio`, `grantStarterSpell`), `bloodspells`/`bloodstatus` console commands, and Playwright `tools/bloodMagicProbe.mjs`.
 - **Key Modules:** `src/systems/mods/modPluginApi.js`, `src/systems/mods/modDataSync.js`, `src/systems/spell/castPayment.js`, `src/systems/spell/effectKeys.js`, `src/systems/effects.js`, `src/scenes/hostMagic.js`, `mods/examples/blood-magic/`, `tools/bloodMagicProbe.mjs`.
+
+---
+
+## 20. Built-In Conjuration Magic School (`dff:conjuration`)
+- **Essence & Intent:** Add an Intelligence-governed built-in Conjuration school (ON by default under `Options › DFF › Custom Skills`, `dffConjuration`) on top of the Custom Skills Framework, blending Skyrim/Morrowind Bound Weapons, Bound Arrows, and Daedric/Atronach summons with active tactical synergies.
+- **What Changed:**
+  - **Bound Weapons & Bound Arrows (`64,0..11`, `65,255`):** Weightless, unbreakable, Oblivion-glowing (`edge2`) weapons (with 1H & 2H Spell Maker effects across weapon skills) scaling from Silver to Daedric (with `100+` **Planar Overcharge**), instant auto-equip and unsheathe without swap delay, smart 1H/2H+shield snapshotting with automatic restoration on expiry or dismissal (including across save/load), plus **Bound Bow** / **Bound Quiver** arrows with **Planar Volley** immunity piercing.
+  - **Allied Summons & Tactical Spells (`63,0..7`, `66,0..1`):** 8 summonable Daedra/Atronach/Spirit forms via `createCrewAshore` (`1` at `0–69`, `2` at `70–99`, `3` at `100–199`, `4` at `200+`, auto-replacing oldest on cap), **Planar Mark** (Bound Weapon/Volley hits focus summons onto the marked foe for `+25%` damage and heal active summons), **Void Swap** (position swap + brief ward + shockwave taunt), **Sever the Pact** (elemental summon detonation + Magicka refund, bound-weapon dismissal, or `2x` Banish vs Daedra/Undead), 12 vendor spells in Mages Guild & Temples, HUD chips, `conjure_spells` / `conjure_status` console commands, and full 26-language localization.
+- **Key Modules:** `src/systems/skills/builtinConjuration.js`, `src/systems/effects.js`, `src/scenes/hostMagic.js`, `src/scenes/world.js`, `src/combat/formulas.js`, `src/systems/save/save.js`, `src/systems/createItem.js`, `src/systems/features.js`, `src/ui/settings/settingsMap.js`.
