@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: provinsi yang liar dan berbahaya. Musuh empat kali le
 wild.zone.enter,"Kamu memasuki {zone}, provinsi yang liar dan berbahaya. Musuh di sini empat kali lebih kuat."
 wild.zone.revenantOne,"Hanya satu revenant yang boleh berjalan di sisimu di Cyrodiil."
 wild.zone.unstuckOut,"/unstuck tidak berfungsi di luar ruangan di Cyrodiil."
+features.dffExpandedSpells.title,Efek Mantra Lore Diperluas
+features.dffExpandedSpells.note,Menambahkan 16 efek mantra lore dan 22 mantra di semua 6 aliran sihir klasik. Aktif secara bawaan; aman untuk simpanan.
+element.fire,Api
+element.frost,Es
+element.poison,Racun
+element.shock,Petir
+element.magic,Sihir
+spellGroup.dff.destruction,Kehancuran
+spellGroup.dff.alteration,Perubahan
+spellGroup.dff.thaumaturgy,Taumaturgi
+spellGroup.dff.mysticism,Mistisisme
+spellGroup.dff.restoration,Pemulihan
+spellGroup.dff.illusion,Ilusi
+spell.dff.weaknessFire,Kelemahan terhadap Api
+spell.dff.weaknessFrost,Kelemahan terhadap Es
+spell.dff.weaknessMagic,Kelemahan terhadap Sihir
+spell.dff.flameBlade,Pedang Api
+spell.dff.oakflesh,Kulit Ek
+spell.dff.ebonyflesh,Kulit Eboni
+spell.dff.feather,Bulu
+spell.dff.hearthsEmbrace,Pelukan Perapian
+spell.dff.flameCloak,Jubah Api
+spell.dff.frostCloak,Jubah Es
+spell.dff.arcaneHarvest,Panen Arkana
+spell.dff.blessingOfZenithar,Berkat Zenithar
+spell.dff.martialFocus,Fokus Bela Diri
+spell.dff.fontOfMagicka,Sumber Magicka
+spell.dff.sanctuary,Suaka
+spell.dff.markForDeath,Tanda Kematian
+spell.dff.purgeAfflictions,Bersihkan Penyakit
+spell.dff.nightEye,Mata Malam
+spell.dff.telekineticWave,Gelombang Telekinetik
+spell.dff.turnUndead,Usir Mayat Hidup
+spell.dff.demoralize,Demoralisasi
+spell.dff.arcaneSurge,Lonjakan Arkana
+spell.dff.fx.weakness,Kelemahan Elemen
+spell.dff.fx.weakness.desc,Menurunkan ketahanan target dan meningkatkan kerusakan sihir elemen.
+spell.dff.fx.elementalWeapon,Senjata Elemen
+spell.dff.fx.elementalWeapon.desc,Memberikan kerusakan elemen tambahan pada serangan senjata.
+spell.dff.fx.stoneskin,Zirah Penyihir
+spell.dff.fx.stoneskin.desc,Mengeraskan kulit seperti batu dan menambah nilai zirah.
+spell.dff.fx.feather,Bulu
+spell.dff.fx.feather.desc,Meringankan beban dan menambah kapasitas bawaan.
+spell.dff.fx.climateWard,Pelindung Iklim
+spell.dff.fx.climateWard.desc,"Melindungi dari dingin dan panas, mengeringkan pakaian, mengurangi lelah."
+spell.dff.fx.elementalCloak,Jubah Elemen
+spell.dff.fx.elementalCloak.desc,Menyelimuti dengan aura elemen yang memberi ketahanan dan membalas serangan.
+spell.dff.fx.arcaneHarvest,Panen Arkana
+spell.dff.fx.arcaneHarvest.desc,Menandai musuh; membunuhnya memulihkan Magicka.
+spell.dff.fx.fortifyMartial,Perkuat Bela Diri
+spell.dff.fx.fortifyStealth,Perkuat Mengendap
+spell.dff.fx.fortifySpeech,Perkuat Bicara
+spell.dff.fx.fortifyLore,Perkuat Atletik
+spell.dff.fx.fortifySkill.desc,Meningkatkan keahlian non-sihir sementara.
+spell.dff.fx.fortifyMagicka,Perkuat Magicka
+spell.dff.fx.fortifyMagicka.desc,Meningkatkan batas maksimum Magicka sementara.
+spell.dff.fx.sanctuary,Suaka
+spell.dff.fx.sanctuary.desc,"Mengaburkan siluet, mengurangi kerusakan senjata dan menaikkan Kelincahan."
+spell.dff.fx.markedForDeath,Tanda Kematian
+spell.dff.fx.markedForDeath.desc,Meretakkan zirah target dan meningkatkan kerusakan fisik.
+spell.dff.fx.purge,Bersihkan Penyakit
+spell.dff.fx.purge.desc,"Menyembuhkan racun, penyakit, lumpuh, bisu, dan kutukan."
+spell.dff.fx.nightEye,Mata Malam
+spell.dff.fx.nightEye.desc,Memberi penglihatan jelas dalam gelap tanpa cahaya.
+spell.dff.fx.forcePush,Dorongan Gaya
+spell.dff.fx.forcePush.desc,Mendorong mundur musuh dan membuat mereka terhuyung.
+spell.dff.fx.turnUndead,Usir Mayat Hidup
+spell.dff.fx.turnUndead.desc,Membuat mayat hidup lari ketakutan.
+spell.dff.fx.demoralize,Demoralisasi
+spell.dff.fx.demoralize.desc,Menimbulkan kepanikan pada musuh hidup agar lari.
+spell.dff.fx.arcaneSurge,Lonjakan Arkana
+spell.dff.fx.arcaneSurge.desc,"Mempercepat mantra, meningkatkan kekuatan, menembus ketahanan."
+spell.dff.tip.weakness,Kelemahan ({el}): -{mag}% ketahanan dan +{mag}% kerusakan sihir.
+spell.dff.tip.elementalWeapon,Senjata Elemen ({el}): +{dmg} kerusakan bonus.
+spell.dff.tip.stoneskin,Zirah Penyihir: +{ar} Nilai Zirah di semua bagian tubuh.
+spell.dff.tip.feather,Bulu: +{pct}% kapasitas bawaan.
+spell.dff.tip.climateWard,"Pelindung Iklim: +/-{deg}° perlindungan, -{fat}% kelelahan."
+spell.dff.tip.elementalCloak,Jubah Elemen ({el}): +{res}% ketahanan dan {dmg} serangan balik.
+spell.dff.tip.arcaneHarvest,Panen Arkana: membunuh target memulihkan {mag} Magicka.
+spell.dff.tip.fortifyMartial,Perkuat Bela Diri: +{mag} ke keahlian senjata dan Serangan Kritis.
+spell.dff.tip.fortifyStealth,"Perkuat Mengendap: +{mag} ke Mengendap, Buka Kunci, Menghindar."
+spell.dff.tip.fortifySpeech,"Perkuat Bicara: +{mag} ke Dagang, Etiket, dan Pengetahuan Jalan."
+spell.dff.tip.fortifyLore,"Perkuat Atletik: +{mag} ke Medis, Lari, Lompat, dan Renang."
+spell.dff.tip.fortifyMagicka,Perkuat Magicka: +{mag} Magicka maksimum.
+spell.dff.tip.sanctuary,Suaka: -{pct}% kerusakan fisik dan +{agi} Kelincahan.
+spell.dff.tip.markedForDeath,Tanda Kematian: zirah berkurang dan +{pct}% kerusakan fisik.
+spell.dff.tip.nightEye,Mata Malam: penglihatan tajam dalam gelap tanpa cahaya.
+spell.dff.tip.turnUndead,Terusir: lari dari kekuatan suci.
+spell.dff.tip.demoralize,Demoralisasi: lari ketakutan.
+spell.dff.tip.arcaneSurge,"Lonjakan Arkana: +{spd}% kecepatan, +{pwr}% kekuatan, +{prc} penetrasi."
+spell.dff.arcaneHarvest.gain,Panen Arkana memulihkan {n} Magicka.
+spell.dff.purge.done,Tubuh dan jiwamu bersih dari segala penyakit.

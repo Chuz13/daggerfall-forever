@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: una provincia salvaje y peligrosa. Los enemigos son c
 wild.zone.enter,"Entras en {zone}, una provincia salvaje y peligrosa. Aquí los enemigos son cuatro veces más fuertes."
 wild.zone.revenantOne,"Solo un retornado puede caminar a tu lado en Cyrodiil."
 wild.zone.unstuckOut,"/unstuck no funciona al aire libre en Cyrodiil."
+features.dffExpandedSpells.title,Efectos de hechizos ampliados del lore
+features.dffExpandedSpells.note,Añade 16 efectos de hechizo fieles al lore y 22 hechizos en las 6 escuelas clásicas. Activo por defecto; seguro para las partidas.
+element.fire,Fuego
+element.frost,Escarcha
+element.poison,Veneno
+element.shock,Descarga
+element.magic,Magia
+spellGroup.dff.destruction,Destrucción
+spellGroup.dff.alteration,Alteración
+spellGroup.dff.thaumaturgy,Taumaturgia
+spellGroup.dff.mysticism,Misticismo
+spellGroup.dff.restoration,Restauración
+spellGroup.dff.illusion,Ilusión
+spell.dff.weaknessFire,Debilidad al fuego
+spell.dff.weaknessFrost,Debilidad a la escarcha
+spell.dff.weaknessMagic,Debilidad a la magia
+spell.dff.flameBlade,Hoja flameante
+spell.dff.oakflesh,Piel de roble
+spell.dff.ebonyflesh,Piel de ébano
+spell.dff.feather,Pluma
+spell.dff.hearthsEmbrace,Abrazo del hogar
+spell.dff.flameCloak,Manto de llamas
+spell.dff.frostCloak,Manto de escarcha
+spell.dff.arcaneHarvest,Cosecha arcana
+spell.dff.blessingOfZenithar,Bendición de Zenithar
+spell.dff.martialFocus,Enfoque marcial
+spell.dff.fontOfMagicka,Fuente de magicka
+spell.dff.sanctuary,Santuario
+spell.dff.markForDeath,Marca de muerte
+spell.dff.purgeAfflictions,Purgar aflicciones
+spell.dff.nightEye,Ojo nocturno
+spell.dff.telekineticWave,Onda telequinética
+spell.dff.turnUndead,Ahuyentar no muertos
+spell.dff.demoralize,Desmoralizar
+spell.dff.arcaneSurge,Oleada arcana
+spell.dff.fx.weakness,Debilidad elemental
+spell.dff.fx.weakness.desc,Reduce la resistencia del objetivo y aumenta el daño de hechizos elementales.
+spell.dff.fx.elementalWeapon,Arma elemental
+spell.dff.fx.elementalWeapon.desc,Imbuye los golpes de arma con daño elemental adicional.
+spell.dff.fx.stoneskin,Armadura de mago
+spell.dff.fx.stoneskin.desc,Endurece la piel como piedra y otorga armadura en todo el cuerpo.
+spell.dff.fx.feather,Pluma
+spell.dff.fx.feather.desc,Aligera tu carga y aumenta la capacidad de transporte.
+spell.dff.fx.climateWard,Resguardo climático
+spell.dff.fx.climateWard.desc,"Protege del frío y calor, mantiene seco y reduce el cansancio."
+spell.dff.fx.elementalCloak,Manto elemental
+spell.dff.fx.elementalCloak.desc,Rodea al lanzador con un aura que otorga resistencia y daña a atacantes cuerpo a cuerpo.
+spell.dff.fx.arcaneHarvest,Cosecha arcana
+spell.dff.fx.arcaneHarvest.desc,Marca a un enemigo; matarlo restaura magicka al lanzador.
+spell.dff.fx.fortifyMartial,Fortalecer combate
+spell.dff.fx.fortifyStealth,Fortalecer sigilo
+spell.dff.fx.fortifySpeech,Fortalecer elocuencia
+spell.dff.fx.fortifyLore,Fortalecer atletismo
+spell.dff.fx.fortifySkill.desc,Aumenta temporalmente las habilidades no mágicas de esta disciplina.
+spell.dff.fx.fortifyMagicka,Fortalecer magicka
+spell.dff.fx.fortifyMagicka.desc,Aumenta temporalmente tu reserva máxima de magicka.
+spell.dff.fx.sanctuary,Santuario
+spell.dff.fx.sanctuary.desc,"Distorsiona tu silueta, reduciendo el daño de armas y subiendo Agilidad."
+spell.dff.fx.markedForDeath,Marca de muerte
+spell.dff.fx.markedForDeath.desc,Fractura la armadura del objetivo y aumenta el daño físico recibido.
+spell.dff.fx.purge,Purgar aflicciones
+spell.dff.fx.purge.desc,"Cura veneno, enfermedad, parálisis, silencio, drenajes y maldiciones."
+spell.dff.fx.nightEye,Ojo nocturno
+spell.dff.fx.nightEye.desc,Otorga visión clara en la oscuridad sin emitir luz visible.
+spell.dff.fx.forcePush,Empujón de fuerza
+spell.dff.fx.forcePush.desc,Empuja a los enemigos con una onda de choque y los aturde.
+spell.dff.fx.turnUndead,Ahuyentar no muertos
+spell.dff.fx.turnUndead.desc,Hace huir a los no muertos presas del terror.
+spell.dff.fx.demoralize,Desmoralizar
+spell.dff.fx.demoralize.desc,Infunde pánico en enemigos vivos y los hace huir.
+spell.dff.fx.arcaneSurge,Oleada arcana
+spell.dff.fx.arcaneSurge.desc,"Acelera el lanzamiento, potencia el daño y penetra resistencia mágica."
+spell.dff.tip.weakness,Debilidad ({el}): -{mag}% resistencia y +{mag}% daño de hechizos.
+spell.dff.tip.elementalWeapon,Arma elemental ({el}): +{dmg} de daño adicional.
+spell.dff.tip.stoneskin,Armadura de mago: +{ar} de armadura en todo el cuerpo.
+spell.dff.tip.feather,Pluma: +{pct}% capacidad de carga.
+spell.dff.tip.climateWard,"Resguardo climático: +/-{deg}° de protección, -{fat}% de fatiga."
+spell.dff.tip.elementalCloak,Manto elemental ({el}): +{res}% resistencia y {dmg} represalia.
+spell.dff.tip.arcaneHarvest,Cosecha arcana: matar este objetivo restaura {mag} magicka.
+spell.dff.tip.fortifyMartial,Fortalecer combate: +{mag} en armas y Golpe crítico.
+spell.dff.tip.fortifyStealth,"Fortalecer sigilo: +{mag} en Sigilo, Ganzúas y Esquiva."
+spell.dff.tip.fortifySpeech,"Fortalecer elocuencia: +{mag} en Mercantil, Etiqueta y Callejero."
+spell.dff.tip.fortifyLore,"Fortalecer atletismo: +{mag} en Medicina, Correr, Saltar y Nadar."
+spell.dff.tip.fortifyMagicka,Fortalecer magicka: +{mag} magicka máxima.
+spell.dff.tip.sanctuary,Santuario: -{pct}% daño físico y +{agi} Agilidad.
+spell.dff.tip.markedForDeath,Marca de muerte: armadura reducida y +{pct}% daño físico.
+spell.dff.tip.nightEye,Ojo nocturno: visión mejorada en la oscuridad sin luz visible.
+spell.dff.tip.turnUndead,Ahuyentado: huye de la fuerza sagrada.
+spell.dff.tip.demoralize,Desmoralizado: huye en pánico.
+spell.dff.tip.arcaneSurge,"Oleada arcana: +{spd}% velocidad, +{pwr}% poder, +{prc} penetración."
+spell.dff.arcaneHarvest.gain,Cosecha arcana restaura {n} de magicka.
+spell.dff.purge.done,Tu cuerpo y espíritu quedan limpios de aflicciones.

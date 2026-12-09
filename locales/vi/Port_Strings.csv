@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: một vùng đất hoang dã và hiểm trở. Kẻ �
 wild.zone.enter,"Bạn tiến vào {zone}, một vùng đất hoang dã và hiểm trở. Kẻ địch ở đây mạnh gấp bốn lần."
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
+features.dffExpandedSpells.title,Hiệu ứng phép thuật mở rộng theo truyền thuyết
+features.dffExpandedSpells.note,Thêm 16 hiệu ứng phép thuật chuẩn truyền thuyết và 22 phép vào cả 6 trường phái cổ điển. Bật mặc định; an toàn cho file lưu.
+element.fire,Lửa
+element.frost,Băng
+element.poison,Độc
+element.shock,Sét
+element.magic,Phép
+spellGroup.dff.destruction,Hủy diệt
+spellGroup.dff.alteration,Biến đổi
+spellGroup.dff.thaumaturgy,Kỳ thuật
+spellGroup.dff.mysticism,Huyền bí
+spellGroup.dff.restoration,Phục hồi
+spellGroup.dff.illusion,Ảo ảnh
+spell.dff.weaknessFire,Yếu trước Lửa
+spell.dff.weaknessFrost,Yếu trước Băng
+spell.dff.weaknessMagic,Yếu trước Phép
+spell.dff.flameBlade,Kiếm Lửa
+spell.dff.oakflesh,Da Sồi
+spell.dff.ebonyflesh,Da Mun
+spell.dff.feather,Lông vũ
+spell.dff.hearthsEmbrace,Hơi ấm Lò sưởi
+spell.dff.flameCloak,Áo choàng Lửa
+spell.dff.frostCloak,Áo choàng Băng
+spell.dff.arcaneHarvest,Thu hoạch Huyền bí
+spell.dff.blessingOfZenithar,Phước lành Zenithar
+spell.dff.martialFocus,Tập trung Chiến đấu
+spell.dff.fontOfMagicka,Suối nguồn Ma lực
+spell.dff.sanctuary,Thánh địa
+spell.dff.markForDeath,Dấu ấn Tử thần
+spell.dff.purgeAfflictions,Thanh tẩy Bệnh tật
+spell.dff.nightEye,Mắt Đêm
+spell.dff.telekineticWave,Sóng Tâm linh
+spell.dff.turnUndead,Xua đuổi Xác sống
+spell.dff.demoralize,Làm nhụt chí
+spell.dff.arcaneSurge,Dòng chảy Huyền bí
+spell.dff.fx.weakness,Yếu nguyên tố
+spell.dff.fx.weakness.desc,Giảm kháng nguyên tố của mục tiêu và tăng sát thương phép.
+spell.dff.fx.elementalWeapon,Vũ khí Nguyên tố
+spell.dff.fx.elementalWeapon.desc,Truyền sát thương nguyên tố cộng thêm vào đòn đánh.
+spell.dff.fx.stoneskin,Giáp Pháp sư
+spell.dff.fx.stoneskin.desc,"Làm cứng da như đá, tăng chỉ số giáp toàn thân."
+spell.dff.fx.feather,Lông vũ
+spell.dff.fx.feather.desc,"Giảm gánh nặng, tăng sức mang tối đa."
+spell.dff.fx.climateWard,Bùa Khí hậu
+spell.dff.fx.climateWard.desc,"Chống rét nóng, giữ khô ráo và giảm hao thể lực."
+spell.dff.fx.elementalCloak,Áo choàng Nguyên tố
+spell.dff.fx.elementalCloak.desc,Bao bọc hào quang kháng nguyên tố và phản đòn cận chiến.
+spell.dff.fx.arcaneHarvest,Thu hoạch Huyền bí
+spell.dff.fx.arcaneHarvest.desc,Đánh dấu kẻ địch; tiêu diệt chúng sẽ hồi ma lực.
+spell.dff.fx.fortifyMartial,Cường hóa Võ thuật
+spell.dff.fx.fortifyStealth,Cường hóa Ẩn nấp
+spell.dff.fx.fortifySpeech,Cường hóa Giao tiếp
+spell.dff.fx.fortifyLore,Cường hóa Thể lực
+spell.dff.fx.fortifySkill.desc,Tạm thời tăng các kỹ năng phi phép thuật.
+spell.dff.fx.fortifyMagicka,Cường hóa Ma lực
+spell.dff.fx.fortifyMagicka.desc,Tạm thời tăng giới hạn ma lực tối đa.
+spell.dff.fx.sanctuary,Thánh địa
+spell.dff.fx.sanctuary.desc,"Làm mờ bóng dáng, giảm sát thương vũ khí và tăng Nhanh nhẹn."
+spell.dff.fx.markedForDeath,Dấu ấn Tử thần
+spell.dff.fx.markedForDeath.desc,Làm rạn giáp mục tiêu và tăng sát thương vật lý phải chịu.
+spell.dff.fx.purge,Thanh tẩy Bệnh tật
+spell.dff.fx.purge.desc,"Giải độc, bệnh tật, tê liệt, câm lặng và lời nguyền."
+spell.dff.fx.nightEye,Mắt Đêm
+spell.dff.fx.nightEye.desc,Giúp nhìn rõ trong bóng tối mà không phát sáng.
+spell.dff.fx.forcePush,Đẩy Lực
+spell.dff.fx.forcePush.desc,Đẩy lùi kẻ địch bằng sóng chấn động và làm loạng choạng.
+spell.dff.fx.turnUndead,Xua đuổi Xác sống
+spell.dff.fx.turnUndead.desc,Khiến xác sống hoảng loạn bỏ chạy.
+spell.dff.fx.demoralize,Làm nhụt chí
+spell.dff.fx.demoralize.desc,"Gây hoảng loạn cho kẻ địch sống, buộc chúng bỏ chạy."
+spell.dff.fx.arcaneSurge,Dòng chảy Huyền bí
+spell.dff.fx.arcaneSurge.desc,"Tăng tốc thi triển, cường hóa phép và xuyên kháng."
+spell.dff.tip.weakness,Yếu ({el}): -{mag}% kháng và +{mag}% sát thương phép.
+spell.dff.tip.elementalWeapon,Vũ khí Nguyên tố ({el}): +{dmg} sát thương cộng thêm.
+spell.dff.tip.stoneskin,Giáp Pháp sư: +{ar} Giáp cho toàn thân.
+spell.dff.tip.feather,Lông vũ: +{pct}% sức mang.
+spell.dff.tip.climateWard,"Bùa Khí hậu: +/-{deg}° bảo vệ, -{fat}% hao thể lực."
+spell.dff.tip.elementalCloak,Áo choàng Nguyên tố ({el}): +{res}% kháng và {dmg} phản đòn.
+spell.dff.tip.arcaneHarvest,Thu hoạch Huyền bí: hạ mục tiêu hồi {mag} ma lực.
+spell.dff.tip.fortifyMartial,Cường hóa Võ thuật: +{mag} kỹ năng vũ khí và Chí mạng.
+spell.dff.tip.fortifyStealth,"Cường hóa Ẩn nấp: +{mag} Ẩn nấp, Mở khóa và Né tránh."
+spell.dff.tip.fortifySpeech,"Cường hóa Giao tiếp: +{mag} Thương mại, Lễ nghi và Đường phố."
+spell.dff.tip.fortifyLore,"Cường hóa Thể lực: +{mag} Y tế, Chạy, Nhảy và Bơi."
+spell.dff.tip.fortifyMagicka,Cường hóa Ma lực: +{mag} ma lực tối đa.
+spell.dff.tip.sanctuary,Thánh địa: -{pct}% sát thương vật lý và +{agi} Nhanh nhẹn.
+spell.dff.tip.markedForDeath,Dấu ấn Tử thần: giảm giáp và +{pct}% sát thương vật lý.
+spell.dff.tip.nightEye,Mắt Đêm: tăng thị lực trong bóng tối không lộ sáng.
+spell.dff.tip.turnUndead,Bị xua đuổi: đang tháo chạy khỏi thần lực.
+spell.dff.tip.demoralize,Nhụt chí: đang hoảng loạn bỏ chạy.
+spell.dff.tip.arcaneSurge,"Dòng chảy Huyền bí: +{spd}% tốc độ, +{pwr}% sức mạnh, +{prc} xuyên kháng."
+spell.dff.arcaneHarvest.gain,Thu hoạch Huyền bí hồi {n} ma lực.
+spell.dff.purge.done,Cơ thể và tinh thần bạn đã được thanh tẩy.

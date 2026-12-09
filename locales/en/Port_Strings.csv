@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: a wild and perilous province. Foes here are four time
 wild.zone.enter,"You enter {zone}, an untamed and perilous province. Foes here are four times as strong."
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
+features.dffExpandedSpells.title,Expanded Lore Spell Effects
+features.dffExpandedSpells.note,Adds 16 lore-friendly spell effects and 22 spells across all 6 classic magic schools. On by default; saves remain safe if toggled.
+element.fire,Fire
+element.frost,Frost
+element.poison,Poison
+element.shock,Shock
+element.magic,Magic
+spellGroup.dff.destruction,Destruction
+spellGroup.dff.alteration,Alteration
+spellGroup.dff.thaumaturgy,Thaumaturgy
+spellGroup.dff.mysticism,Mysticism
+spellGroup.dff.restoration,Restoration
+spellGroup.dff.illusion,Illusion
+spell.dff.weaknessFire,Weakness to Fire
+spell.dff.weaknessFrost,Weakness to Frost
+spell.dff.weaknessMagic,Weakness to Magic
+spell.dff.flameBlade,Flame Blade
+spell.dff.oakflesh,Oakflesh
+spell.dff.ebonyflesh,Ebonyflesh
+spell.dff.feather,Feather
+spell.dff.hearthsEmbrace,Hearth's Embrace
+spell.dff.flameCloak,Flame Cloak
+spell.dff.frostCloak,Frost Cloak
+spell.dff.arcaneHarvest,Arcane Harvest
+spell.dff.blessingOfZenithar,Blessing of Zenithar
+spell.dff.martialFocus,Martial Focus
+spell.dff.fontOfMagicka,Font of Magicka
+spell.dff.sanctuary,Sanctuary
+spell.dff.markForDeath,Mark for Death
+spell.dff.purgeAfflictions,Purge Afflictions
+spell.dff.nightEye,Night Eye
+spell.dff.telekineticWave,Telekinetic Wave
+spell.dff.turnUndead,Turn Undead
+spell.dff.demoralize,Demoralize
+spell.dff.arcaneSurge,Arcane Surge
+spell.dff.fx.weakness,Weakness to Element
+spell.dff.fx.weakness.desc,Lowers the target resistance to the chosen element and increases elemental spell damage taken.
+spell.dff.fx.elementalWeapon,Elemental Weapon
+spell.dff.fx.elementalWeapon.desc,Imbues weapon strikes with bonus elemental damage.
+spell.dff.fx.stoneskin,Mage Armor
+spell.dff.fx.stoneskin.desc,"Hardens the skin like stone, granting Armor Rating across all body parts."
+spell.dff.fx.feather,Feather
+spell.dff.fx.feather.desc,"Lightens your burden, increasing maximum carrying capacity."
+spell.dff.fx.climateWard,Climate Ward
+spell.dff.fx.climateWard.desc,"Shields against harsh cold and heat, keeps clothes dry, and reduces fatigue drain."
+spell.dff.fx.elementalCloak,Elemental Cloak
+spell.dff.fx.elementalCloak.desc,Surrounds the caster with an elemental aura that grants resistance and retaliates against melee attackers.
+spell.dff.fx.arcaneHarvest,Arcane Harvest
+spell.dff.fx.arcaneHarvest.desc,Marks a foe so slaying them before the spell expires restores Magicka to the caster.
+spell.dff.fx.fortifyMartial,Fortify Martial
+spell.dff.fx.fortifyStealth,Fortify Stealth
+spell.dff.fx.fortifySpeech,Fortify Speech
+spell.dff.fx.fortifyLore,Fortify Athletics
+spell.dff.fx.fortifySkill.desc,Temporarily raises non-magical skills in this discipline.
+spell.dff.fx.fortifyMagicka,Fortify Magicka
+spell.dff.fx.fortifyMagicka.desc,Temporarily raises your maximum Magicka pool.
+spell.dff.fx.sanctuary,Sanctuary
+spell.dff.fx.sanctuary.desc,"Distorts your silhouette, reducing incoming weapon damage and raising Agility."
+spell.dff.fx.markedForDeath,Marked for Death
+spell.dff.fx.markedForDeath.desc,Fractures the target armor and increases physical damage taken.
+spell.dff.fx.purge,Purge Afflictions
+spell.dff.fx.purge.desc,"Cleanses poison, disease, paralysis, silence, drains, and hostile curses at once."
+spell.dff.fx.nightEye,Night Eye
+spell.dff.fx.nightEye.desc,Grants clear vision in darkness without emitting a visible light.
+spell.dff.fx.forcePush,Force Push
+spell.dff.fx.forcePush.desc,"Blasts foes back with a telekinetic shockwave, staggering them and dealing minor force damage."
+spell.dff.fx.turnUndead,Turn Undead
+spell.dff.fx.turnUndead.desc,Drives undead creatures to flee in terror.
+spell.dff.fx.demoralize,Demoralize
+spell.dff.fx.demoralize.desc,"Instills panic in living foes, forcing them to flee."
+spell.dff.fx.arcaneSurge,Arcane Surge
+spell.dff.fx.arcaneSurge.desc,"Accelerates casting speed, boosts spell power, and pierces target magic resistance."
+spell.dff.tip.weakness,Weakness to {el}: -{mag}% resistance and +{mag}% spell damage taken.
+spell.dff.tip.elementalWeapon,Elemental Weapon ({el}): +{dmg} bonus damage on melee and bow hits.
+spell.dff.tip.stoneskin,Mage Armor: +{ar} Armor Rating on all body parts.
+spell.dff.tip.feather,Feather: +{pct}% carrying capacity.
+spell.dff.tip.climateWard,"Climate Ward: +/-{deg} deg exposure protection, -{fat}% fatigue drain."
+spell.dff.tip.elementalCloak,Elemental Cloak ({el}): +{res}% resist and {dmg} melee retaliation.
+spell.dff.tip.arcaneHarvest,Arcane Harvest: slaying this target restores {mag} Magicka.
+spell.dff.tip.fortifyMartial,Fortify Martial: +{mag} to weapon and Critical Strike skills.
+spell.dff.tip.fortifyStealth,"Fortify Stealth: +{mag} to Stealth, Lockpicking, Dodging, and subterfuge."
+spell.dff.tip.fortifySpeech,"Fortify Speech: +{mag} to Mercantile, Etiquette, and Streetwise."
+spell.dff.tip.fortifyLore,"Fortify Athletics: +{mag} to Medical, Running, Jumping, and Swimming."
+spell.dff.tip.fortifyMagicka,Fortify Magicka: +{mag} maximum Magicka.
+spell.dff.tip.sanctuary,Sanctuary: -{pct}% physical damage taken and +{agi} Agility.
+spell.dff.tip.markedForDeath,Marked for Death: reduced armor and +{pct}% physical damage taken.
+spell.dff.tip.nightEye,Night Eye: enhanced sight in darkness without revealing light.
+spell.dff.tip.turnUndead,Turned: fleeing from holy force.
+spell.dff.tip.demoralize,Demoralized: fleeing in panic.
+spell.dff.tip.arcaneSurge,"Arcane Surge: +{spd}% cast speed, +{pwr}% spell power, +{prc} spell pierce."
+spell.dff.arcaneHarvest.gain,Arcane Harvest restores {n} Magicka.
+spell.dff.purge.done,Your body and spirit are cleansed of afflictions.

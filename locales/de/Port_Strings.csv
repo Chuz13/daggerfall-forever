@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: eine wilde und gefährliche Provinz. Gegner sind hier
 wild.zone.enter,"Du betrittst {zone}, eine wilde und gefährliche Provinz. Gegner sind hier viermal so stark."
 wild.zone.revenantOne,"In Cyrodiil darf nur ein Wiedergänger an deiner Seite gehen."
 wild.zone.unstuckOut,"/unstuck funktioniert in Cyrodiil im Freien nicht."
+features.dffExpandedSpells.title,Erweiterte Überlieferungs-Zaubereffekte
+features.dffExpandedSpells.note,Fügt 16 lore-treue Zaubereffekte und 22 Zauber für alle 6 klassischen Magieschulen hinzu. Standardmäßig aktiv; Spielstände bleiben sicher.
+element.fire,Feuer
+element.frost,Frost
+element.poison,Gift
+element.shock,Schock
+element.magic,Magie
+spellGroup.dff.destruction,Zerstörung
+spellGroup.dff.alteration,Veränderung
+spellGroup.dff.thaumaturgy,Thaumaturgie
+spellGroup.dff.mysticism,Mystik
+spellGroup.dff.restoration,Wiederherstellung
+spellGroup.dff.illusion,Illusion
+spell.dff.weaknessFire,Feueranfälligkeit
+spell.dff.weaknessFrost,Frostanfälligkeit
+spell.dff.weaknessMagic,Magieanfälligkeit
+spell.dff.flameBlade,Flammenklinge
+spell.dff.oakflesh,Eichenhaut
+spell.dff.ebonyflesh,Ebenerzhaut
+spell.dff.feather,Feder
+spell.dff.hearthsEmbrace,Umarmung des Herdes
+spell.dff.flameCloak,Flammenmantel
+spell.dff.frostCloak,Frostmantel
+spell.dff.arcaneHarvest,Arkane Ernte
+spell.dff.blessingOfZenithar,Segen von Zenithar
+spell.dff.martialFocus,Kampffokus
+spell.dff.fontOfMagicka,Quelle der Magicka
+spell.dff.sanctuary,Zuflucht
+spell.dff.markForDeath,Todesmal
+spell.dff.purgeAfflictions,Leiden läutern
+spell.dff.nightEye,Nachtauge
+spell.dff.telekineticWave,Telekinetische Welle
+spell.dff.turnUndead,Untote vertreiben
+spell.dff.demoralize,Demoralisieren
+spell.dff.arcaneSurge,Arkaner Schub
+spell.dff.fx.weakness,Elementaranfälligkeit
+spell.dff.fx.weakness.desc,Senkt die Elementarresistenz des Ziels und erhöht erlittenen Zauberschaden.
+spell.dff.fx.elementalWeapon,Elementarwaffe
+spell.dff.fx.elementalWeapon.desc,Verleiht Waffenangriffen zusätzlichen Elementarschaden.
+spell.dff.fx.stoneskin,Magierrüstung
+spell.dff.fx.stoneskin.desc,Härtet die Haut wie Stein und gewährt Rüstungswert für alle Körperteile.
+spell.dff.fx.feather,Feder
+spell.dff.fx.feather.desc,Erleichtert die Last und erhöht die maximale Tragkraft.
+spell.dff.fx.climateWard,Klimaschutz
+spell.dff.fx.climateWard.desc,"Schützt vor Kälte und Hitze, hält Kleidung trocken und senkt Ausdauerverlust."
+spell.dff.fx.elementalCloak,Elementarmantel
+spell.dff.fx.elementalCloak.desc,"Umgibt den Zauberer mit einer Aura, die Resistenz verleiht und Nahkämpfer verletzt."
+spell.dff.fx.arcaneHarvest,Arkane Ernte
+spell.dff.fx.arcaneHarvest.desc,"Markiert einen Feind; wird er getötet, erhält der Zauberer Magicka zurück."
+spell.dff.fx.fortifyMartial,Kampfkunst stärken
+spell.dff.fx.fortifyStealth,Schleichen stärken
+spell.dff.fx.fortifySpeech,Redekunst stärken
+spell.dff.fx.fortifyLore,Athletik stärken
+spell.dff.fx.fortifySkill.desc,Erhöht vorübergehend nicht-magische Fertigkeiten dieser Disziplin.
+spell.dff.fx.fortifyMagicka,Magicka festigen
+spell.dff.fx.fortifyMagicka.desc,Erhöht vorübergehend das maximale Magicka.
+spell.dff.fx.sanctuary,Zuflucht
+spell.dff.fx.sanctuary.desc,"Verzerrt die Silhouette, senkt Waffenschaden und erhöht Geschicklichkeit."
+spell.dff.fx.markedForDeath,Todesmal
+spell.dff.fx.markedForDeath.desc,Schwächt die Rüstung des Ziels und erhöht erlittenen physischen Schaden.
+spell.dff.fx.purge,Leiden läutern
+spell.dff.fx.purge.desc,"Heilt Gift, Krankheit, Lähmung, Stille, Entzug und Flüche zugleich."
+spell.dff.fx.nightEye,Nachtauge
+spell.dff.fx.nightEye.desc,Verleiht klare Sicht im Dunkeln ohne sichtbare Lichtquelle.
+spell.dff.fx.forcePush,Machtstoß
+spell.dff.fx.forcePush.desc,Schleudert Feinde mit einer Schockwelle zurück und bringt sie ins Taumeln.
+spell.dff.fx.turnUndead,Untote vertreiben
+spell.dff.fx.turnUndead.desc,Treibt Untote voller Entsetzen in die Flucht.
+spell.dff.fx.demoralize,Demoralisieren
+spell.dff.fx.demoralize.desc,Versetzt lebende Feinde in Panik und zwingt sie zur Flucht.
+spell.dff.fx.arcaneSurge,Arkaner Schub
+spell.dff.fx.arcaneSurge.desc,"Beschleunigt das Zaubern, stärkt Zauberkraft und durchdringt Magieresistenz."
+spell.dff.tip.weakness,Anfälligkeit ({el}): -{mag}% Resistenz und +{mag}% Zauberschaden.
+spell.dff.tip.elementalWeapon,Elementarwaffe ({el}): +{dmg} Zusatzschaden bei Treffern.
+spell.dff.tip.stoneskin,Magierrüstung: +{ar} Rüstungswert auf alle Körperteile.
+spell.dff.tip.feather,Feder: +{pct}% Tragkraft.
+spell.dff.tip.climateWard,"Klimaschutz: +/-{deg}° Wetterschutz, -{fat}% Ausdauerverbrauch."
+spell.dff.tip.elementalCloak,Elementarmantel ({el}): +{res}% Resistenz und {dmg} Nahkampf-Vergeltung.
+spell.dff.tip.arcaneHarvest,Arkane Ernte: Töten dieses Ziels stellt {mag} Magicka wieder her.
+spell.dff.tip.fortifyMartial,Kampfkunst stärken: +{mag} auf Waffen- und Kritischer-Treffer-Fertigkeiten.
+spell.dff.tip.fortifyStealth,"Schleichen stärken: +{mag} auf Schleichen, Schlösserknacken und Ausweichen."
+spell.dff.tip.fortifySpeech,"Redekunst stärken: +{mag} auf Feilschen, Etikette und Gassenwissen."
+spell.dff.tip.fortifyLore,"Athletik stärken: +{mag} auf Medizin, Laufen, Springen und Schwimmen."
+spell.dff.tip.fortifyMagicka,Magicka festigen: +{mag} maximales Magicka.
+spell.dff.tip.sanctuary,Zuflucht: -{pct}% physischer Schaden und +{agi} Geschicklichkeit.
+spell.dff.tip.markedForDeath,Todesmal: verringerte Rüstung und +{pct}% physischer Schaden.
+spell.dff.tip.nightEye,Nachtauge: verbesserte Sicht im Dunkeln ohne verräterisches Licht.
+spell.dff.tip.turnUndead,Vertrieben: flieht vor heiliger Macht.
+spell.dff.tip.demoralize,Demoralisiert: flieht in Panik.
+spell.dff.tip.arcaneSurge,"Arkaner Schub: +{spd}% Zaubertempo, +{pwr}% Zauberkraft, +{prc} Durchdringung."
+spell.dff.arcaneHarvest.gain,Arkane Ernte stellt {n} Magicka wieder her.
+spell.dff.purge.done,Euer Körper und Geist sind von Leiden gereinigt.

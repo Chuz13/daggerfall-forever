@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: en vild och farlig provins. Fiender här är fyra gå
 wild.zone.enter,"Du går in i {zone}, en vild och farlig provins. Fiender här är fyra gånger så starka."
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
+features.dffExpandedSpells.title,Utökade lore-besvärjelseeffekter
+features.dffExpandedSpells.note,Lägger till 16 lore-trogna besvärjelseeffekter och 22 besvärjelser i alla 6 klassiska magiskolor. På som standard; säkert för sparningar.
+element.fire,Eld
+element.frost,Frost
+element.poison,Gift
+element.shock,Blixt
+element.magic,Magi
+spellGroup.dff.destruction,Förstörelse
+spellGroup.dff.alteration,Förändring
+spellGroup.dff.thaumaturgy,Taumaturgi
+spellGroup.dff.mysticism,Mystik
+spellGroup.dff.restoration,Återställning
+spellGroup.dff.illusion,Illusion
+spell.dff.weaknessFire,Svaghet för eld
+spell.dff.weaknessFrost,Svaghet för frost
+spell.dff.weaknessMagic,Svaghet för magi
+spell.dff.flameBlade,Flammeklinga
+spell.dff.oakflesh,Ekhud
+spell.dff.ebonyflesh,Ebenholthud
+spell.dff.feather,Fjäder
+spell.dff.hearthsEmbrace,Härdens famn
+spell.dff.flameCloak,Flammanteln
+spell.dff.frostCloak,Frostmanteln
+spell.dff.arcaneHarvest,Arkan skörd
+spell.dff.blessingOfZenithar,Zenithars välsignelse
+spell.dff.martialFocus,Stridsfokus
+spell.dff.fontOfMagicka,Magickakälla
+spell.dff.sanctuary,Fristad
+spell.dff.markForDeath,Dödsmärke
+spell.dff.purgeAfflictions,Rena plågor
+spell.dff.nightEye,Nattöga
+spell.dff.telekineticWave,Telekinetisk våg
+spell.dff.turnUndead,Fördriv odöda
+spell.dff.demoralize,Demoralisera
+spell.dff.arcaneSurge,Arkan våg
+spell.dff.fx.weakness,Elementär svaghet
+spell.dff.fx.weakness.desc,Sänker målets motstånd och ökar elementär besvärjelseskada.
+spell.dff.fx.elementalWeapon,Elementärt vapen
+spell.dff.fx.elementalWeapon.desc,Ger vapenattacker extra elementärskada.
+spell.dff.fx.stoneskin,Magikerrustning
+spell.dff.fx.stoneskin.desc,Härdar huden som sten och ger rustning på alla kroppsdelar.
+spell.dff.fx.feather,Fjäder
+spell.dff.fx.feather.desc,Lättar din börda och ökar bärkapaciteten.
+spell.dff.fx.climateWard,Klimatskydd
+spell.dff.fx.climateWard.desc,"Skyddar mot kyla och hetta, torkar kläder och minskar trötthet."
+spell.dff.fx.elementalCloak,Elementär mantel
+spell.dff.fx.elementalCloak.desc,Omger kastaren med en aura som ger motstånd och skadar närstridsfiender.
+spell.dff.fx.arcaneHarvest,Arkan skörd
+spell.dff.fx.arcaneHarvest.desc,Märker en fiende: att dräpa den återställer magicka.
+spell.dff.fx.fortifyMartial,Stärk strid
+spell.dff.fx.fortifyStealth,Stärk smygande
+spell.dff.fx.fortifySpeech,Stärk talkonst
+spell.dff.fx.fortifyLore,Stärk atletik
+spell.dff.fx.fortifySkill.desc,Höjer tillfälligt icke-magiska färdigheter i denna disciplin.
+spell.dff.fx.fortifyMagicka,Stärk magicka
+spell.dff.fx.fortifyMagicka.desc,Ökar tillfälligt din maximala magicka.
+spell.dff.fx.sanctuary,Fristad
+spell.dff.fx.sanctuary.desc,"Förvränger siluetten, minskar vapenskada och ökar Smidighet."
+spell.dff.fx.markedForDeath,Dödsmärke
+spell.dff.fx.markedForDeath.desc,Försvagar målets rustning och ökar fysisk skada.
+spell.dff.fx.purge,Rena plågor
+spell.dff.fx.purge.desc,"Renar gift, sjukdom, förlamning, tystnad och förbannelser."
+spell.dff.fx.nightEye,Nattöga
+spell.dff.fx.nightEye.desc,Ger klar syn i mörker utan synligt ljus.
+spell.dff.fx.forcePush,Kraftstöt
+spell.dff.fx.forcePush.desc,Kastar tillbaka fiender med en chockvåg och får dem att vackla.
+spell.dff.fx.turnUndead,Fördriv odöda
+spell.dff.fx.turnUndead.desc,Får odöda att fly i skräck.
+spell.dff.fx.demoralize,Demoralisera
+spell.dff.fx.demoralize.desc,Ingjuter panik i levande fiender så de flyr.
+spell.dff.fx.arcaneSurge,Arkan våg
+spell.dff.fx.arcaneSurge.desc,"Snabbar upp kastning, ökar kraft och genomtränger motstånd."
+spell.dff.tip.weakness,Svaghet ({el}): -{mag}% motstånd och +{mag}% magisk skada.
+spell.dff.tip.elementalWeapon,Elementärt vapen ({el}): +{dmg} bonusskada.
+spell.dff.tip.stoneskin,Magikerrustning: +{ar} rustning på alla kroppsdelar.
+spell.dff.tip.feather,Fjäder: +{pct}% bärkapacitet.
+spell.dff.tip.climateWard,"Klimatskydd: +/-{deg}° skydd, -{fat}% trötthet."
+spell.dff.tip.elementalCloak,Elementär mantel ({el}): +{res}% motstånd och {dmg} vedergällning.
+spell.dff.tip.arcaneHarvest,Arkan skörd: dråp återställer {mag} magicka.
+spell.dff.tip.fortifyMartial,Stärk strid: +{mag} till vapen och Kritisk träff.
+spell.dff.tip.fortifyStealth,"Stärk smygande: +{mag} till Smygande, Låsdyrkning och Undvikande."
+spell.dff.tip.fortifySpeech,"Stärk talkonst: +{mag} till Köpslående, Etikett och Gatuvana."
+spell.dff.tip.fortifyLore,"Stärk atletik: +{mag} till Medicin, Löpning, Hopp och Simning."
+spell.dff.tip.fortifyMagicka,Stärk magicka: +{mag} maximal magicka.
+spell.dff.tip.sanctuary,Fristad: -{pct}% fysisk skada och +{agi} Smidighet.
+spell.dff.tip.markedForDeath,Dödsmärke: sänkt rustning och +{pct}% fysisk skada.
+spell.dff.tip.nightEye,Nattöga: förbättrad syn i mörker utan synligt ljus.
+spell.dff.tip.turnUndead,Fördriven: flyr från helig kraft.
+spell.dff.tip.demoralize,Demoraliserad: flyr i panik.
+spell.dff.tip.arcaneSurge,"Arkan våg: +{spd}% hastighet, +{pwr}% kraft, +{prc} genomträngning."
+spell.dff.arcaneHarvest.gain,Arkan skörd återställer {n} magicka.
+spell.dff.purge.done,Din kropp och själ är renade från plågor.

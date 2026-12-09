@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: vad és veszélyes tartomány. Az ellenfelek négysze
 wild.zone.enter,"Belépsz ide: {zone}, egy vad és veszélyes tartomány. Az ellenfelek itt négyszer erősebbek."
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
+features.dffExpandedSpells.title,Bővített lore varázslathatások
+features.dffExpandedSpells.note,16 lore-hű varázslathatást és 22 varázslatot ad mind a 6 klasszikus mágiaiskolához. Alapértelmezésben bekapcsolva; mentésbiztos.
+element.fire,Tűz
+element.frost,Fagy
+element.poison,Méreg
+element.shock,Villám
+element.magic,Mágia
+spellGroup.dff.destruction,Pusztítás
+spellGroup.dff.alteration,Változtatás
+spellGroup.dff.thaumaturgy,Taumaturgia
+spellGroup.dff.mysticism,Misztika
+spellGroup.dff.restoration,Helyreállítás
+spellGroup.dff.illusion,Illúzió
+spell.dff.weaknessFire,Tűzérzékenység
+spell.dff.weaknessFrost,Fagyérzékenység
+spell.dff.weaknessMagic,Mágiaérzékenység
+spell.dff.flameBlade,Lángpenge
+spell.dff.oakflesh,Tölgybőr
+spell.dff.ebonyflesh,Ébenbőr
+spell.dff.feather,Pehely
+spell.dff.hearthsEmbrace,Tűzhely ölelése
+spell.dff.flameCloak,Lángköpeny
+spell.dff.frostCloak,Fagyköpeny
+spell.dff.arcaneHarvest,Arkán aratás
+spell.dff.blessingOfZenithar,Zenithar áldása
+spell.dff.martialFocus,Harci fókusz
+spell.dff.fontOfMagicka,Magicka forrása
+spell.dff.sanctuary,Menedék
+spell.dff.markForDeath,Halál jele
+spell.dff.purgeAfflictions,Kórok megtisztítása
+spell.dff.nightEye,Éjszakai szem
+spell.dff.telekineticWave,Telekinetikus hullám
+spell.dff.turnUndead,Élőholtak elűzése
+spell.dff.demoralize,Demoralizálás
+spell.dff.arcaneSurge,Arkán hullám
+spell.dff.fx.weakness,Elemi érzékenység
+spell.dff.fx.weakness.desc,Csökkenti a célpont ellenállását és növeli az elemi sebzést.
+spell.dff.fx.elementalWeapon,Elemi fegyver
+spell.dff.fx.elementalWeapon.desc,További elemi sebzéssel ruházza fel a fegyvercsapásokat.
+spell.dff.fx.stoneskin,Máguspáncél
+spell.dff.fx.stoneskin.desc,"Kőkeménnyé teszi a bőrt, növelve a páncélértéket."
+spell.dff.fx.feather,Pehely
+spell.dff.fx.feather.desc,"Könnyíti a terhet, növelve a teherbírást."
+spell.dff.fx.climateWard,Éghajlatvédelem
+spell.dff.fx.climateWard.desc,"Véd a hideg és hőség ellen, szárít és csökkenti a fáradtságot."
+spell.dff.fx.elementalCloak,Elemi köpeny
+spell.dff.fx.elementalCloak.desc,"Elemi aurával övez, amely ellenállást ad és visszavág közelharcban."
+spell.dff.fx.arcaneHarvest,Arkán aratás
+spell.dff.fx.arcaneHarvest.desc,Megjelöl egy ellenséget: megölése visszaállítja a magickát.
+spell.dff.fx.fortifyMartial,Harc erősítése
+spell.dff.fx.fortifyStealth,Lopakodás erősítése
+spell.dff.fx.fortifySpeech,Ékesszólás erősítése
+spell.dff.fx.fortifyLore,Atlétika erősítése
+spell.dff.fx.fortifySkill.desc,Ideiglenesen növeli a nem mágikus jártasságokat.
+spell.dff.fx.fortifyMagicka,Magicka növelése
+spell.dff.fx.fortifyMagicka.desc,Ideiglenesen növeli a maximális magickát.
+spell.dff.fx.sanctuary,Menedék
+spell.dff.fx.sanctuary.desc,"Torzítja a körvonalat, csökkenti a fegyversebzést és növeli az Ügyességet."
+spell.dff.fx.markedForDeath,Halál jele
+spell.dff.fx.markedForDeath.desc,Megtöri a célpont páncélját és növeli a fizikai sebzést.
+spell.dff.fx.purge,Kórok megtisztítása
+spell.dff.fx.purge.desc,"Megtisztít méregtől, kórtól, bénulástól, némítástól és átkoktól."
+spell.dff.fx.nightEye,Éjszakai szem
+spell.dff.fx.nightEye.desc,Tisztánlátást ad a sötétben látható fény nélkül.
+spell.dff.fx.forcePush,Erőlökés
+spell.dff.fx.forcePush.desc,Hátralöki és megtántorítja az ellenséget.
+spell.dff.fx.turnUndead,Élőholtak elűzése
+spell.dff.fx.turnUndead.desc,Menekülésre készteti az élőholtakat.
+spell.dff.fx.demoralize,Demoralizálás
+spell.dff.fx.demoralize.desc,Pánikot kelt az élő ellenségekben.
+spell.dff.fx.arcaneSurge,Arkán hullám
+spell.dff.fx.arcaneSurge.desc,"Gyorsítja a varázslást, növeli az erőt és áttöri az ellenállást."
+spell.dff.tip.weakness,Érzékenység ({el}): -{mag}% ellenállás és +{mag}% sebzés.
+spell.dff.tip.elementalWeapon,Elemi fegyver ({el}): +{dmg} bónusz sebzés.
+spell.dff.tip.stoneskin,Máguspáncél: +{ar} páncélérték minden testrészre.
+spell.dff.tip.feather,Pehely: +{pct}% teherbírás.
+spell.dff.tip.climateWard,"Éghajlatvédelem: +/-{deg}° védelem, -{fat}% fáradás."
+spell.dff.tip.elementalCloak,Elemi köpeny ({el}): +{res}% ellenállás és {dmg} visszavágás.
+spell.dff.tip.arcaneHarvest,Arkán aratás: megölése {mag} magickát ad vissza.
+spell.dff.tip.fortifyMartial,Harc erősítése: +{mag} fegyver és Kritikus csapás jártasságra.
+spell.dff.tip.fortifyStealth,"Lopakodás erősítése: +{mag} Lopakodás, Zárnyitás és Kitérés."
+spell.dff.tip.fortifySpeech,"Ékesszólás erősítése: +{mag} Kereskedelem, Illem és Utcai rutin."
+spell.dff.tip.fortifyLore,"Atlétika erősítése: +{mag} Orvoslás, Futás, Ugrás és Úszás."
+spell.dff.tip.fortifyMagicka,Magicka növelése: +{mag} maximális magicka.
+spell.dff.tip.sanctuary,Menedék: -{pct}% fizikai sebzés és +{agi} Ügyesség.
+spell.dff.tip.markedForDeath,Halál jele: csökkentett páncél és +{pct}% fizikai sebzés.
+spell.dff.tip.nightEye,Éjszakai szem: éleslátás a sötétben leleplező fény nélkül.
+spell.dff.tip.turnUndead,Elűzve: menekül a szent erő elől.
+spell.dff.tip.demoralize,Demoralizált: pánikban menekül.
+spell.dff.tip.arcaneSurge,"Arkán hullám: +{spd}% gyorsaság, +{pwr}% erő, +{prc} áttörés."
+spell.dff.arcaneHarvest.gain,Arkán aratás {n} magickát állít vissza.
+spell.dff.purge.done,Tested és lelked megtisztult a kóroktól.

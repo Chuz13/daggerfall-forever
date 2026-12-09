@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: μια άγρια και επικίνδυνη επα�
 wild.zone.enter,"Μπαίνεις στα {zone}, μια άγρια και επικίνδυνη επαρχία. Οι εχθροί εδώ είναι τέσσερις φορές πιο δυνατοί."
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
+features.dffExpandedSpells.title,Εκτεταμένα εφέ ξορκιών lore
+features.dffExpandedSpells.note,Προσθέτει 16 εφέ ξορκιών και 22 ξόρκια στις 6 κλασικές σχολές μαγείας. Ενεργό από προεπιλογή· ασφαλές για αποθηκεύσεις.
+element.fire,Φωτιά
+element.frost,Πάγος
+element.poison,Δηλητήριο
+element.shock,Κεραυνός
+element.magic,Μαγεία
+spellGroup.dff.destruction,Καταστροφή
+spellGroup.dff.alteration,Αλλοίωση
+spellGroup.dff.thaumaturgy,Θαυματουργία
+spellGroup.dff.mysticism,Μυστικισμός
+spellGroup.dff.restoration,Αποκατάσταση
+spellGroup.dff.illusion,Ψευδαίσθηση
+spell.dff.weaknessFire,Αδυναμία στη φωτιά
+spell.dff.weaknessFrost,Αδυναμία στον πάγο
+spell.dff.weaknessMagic,Αδυναμία στη μαγεία
+spell.dff.flameBlade,Φλεγόμενη λεπίδα
+spell.dff.oakflesh,Δρύινη σάρκα
+spell.dff.ebonyflesh,Εβένινη σάρκα
+spell.dff.feather,Πούπουλο
+spell.dff.hearthsEmbrace,Αγκαλιά της εστίας
+spell.dff.flameCloak,Μανδύας φωτιάς
+spell.dff.frostCloak,Μανδύας πάγου
+spell.dff.arcaneHarvest,Αρκανική συγκομιδή
+spell.dff.blessingOfZenithar,Ευλογία του Ζένιθαρ
+spell.dff.martialFocus,Μαχητική εστίαση
+spell.dff.fontOfMagicka,Πηγή μαγείας
+spell.dff.sanctuary,Άσυλο
+spell.dff.markForDeath,Σημάδι θανάτου
+spell.dff.purgeAfflictions,Κάθαρση παθήσεων
+spell.dff.nightEye,Νυχτερινό μάτι
+spell.dff.telekineticWave,Τηλεκινητικό κύμα
+spell.dff.turnUndead,Αποτροπή νεκροζώντανων
+spell.dff.demoralize,Αποθάρρυνση
+spell.dff.arcaneSurge,Αρκανικό κύμα
+spell.dff.fx.weakness,Στοιχειακή αδυναμία
+spell.dff.fx.weakness.desc,Μειώνει την αντίσταση του στόχου και αυξάνει τη στοιχειακή ζημιά.
+spell.dff.fx.elementalWeapon,Στοιχειακό όπλο
+spell.dff.fx.elementalWeapon.desc,Προσθέτει στοιχειακή ζημιά στα χτυπήματα όπλων.
+spell.dff.fx.stoneskin,Πανοπλία μάγου
+spell.dff.fx.stoneskin.desc,"Σκληραίνει το δέρμα σαν πέτρα, δίνοντας θωράκιση."
+spell.dff.fx.feather,Πούπουλο
+spell.dff.fx.feather.desc,Ελαφραίνει το φορτίο αυξάνοντας τη χωρητικότητα.
+spell.dff.fx.climateWard,Κλιματική προστασία
+spell.dff.fx.climateWard.desc,"Προστατεύει από κρύο και ζέστη, στεγνώνει και μειώνει την κόπωση."
+spell.dff.fx.elementalCloak,Στοιχειακός μανδύας
+spell.dff.fx.elementalCloak.desc,Περιβάλλει με αύρα αντίστασης και αντεπίθεσης σώμα με σώμα.
+spell.dff.fx.arcaneHarvest,Αρκανική συγκομιδή
+spell.dff.fx.arcaneHarvest.desc,Σημαδεύει εχθρό: ο θάνατός του αναπληρώνει μαγεία.
+spell.dff.fx.fortifyMartial,Ενίσχυση μάχης
+spell.dff.fx.fortifyStealth,Ενίσχυση κρυψίματος
+spell.dff.fx.fortifySpeech,Ενίσχυση ρητορικής
+spell.dff.fx.fortifyLore,Ενίσχυση αθλητισμού
+spell.dff.fx.fortifySkill.desc,Αυξάνει προσωρινά μη μαγικές δεξιότητες.
+spell.dff.fx.fortifyMagicka,Ενίσχυση μαγείας
+spell.dff.fx.fortifyMagicka.desc,Αυξάνει προσωρινά τη μέγιστη μαγεία.
+spell.dff.fx.sanctuary,Άσυλο
+spell.dff.fx.sanctuary.desc,"Παραμορφώνει τη σιλουέτα, μειώνοντας τη ζημιά όπλων."
+spell.dff.fx.markedForDeath,Σημάδι θανάτου
+spell.dff.fx.markedForDeath.desc,Ραγίζει τη θωράκιση και αυξάνει τη σωματική ζημιά.
+spell.dff.fx.purge,Κάθαρση παθήσεων
+spell.dff.fx.purge.desc,"Θεραπεύει δηλητήριο, ασθένεια, παράλυση, σιωπή και κατάρες."
+spell.dff.fx.nightEye,Νυχτερινό μάτι
+spell.dff.fx.nightEye.desc,Χαρίζει καθαρή όραση στο σκοτάδι χωρίς ορατό φως.
+spell.dff.fx.forcePush,Ώθηση δύναμης
+spell.dff.fx.forcePush.desc,Απωθεί τους εχθρούς με ωστικό κύμα και τους ζαλίζει.
+spell.dff.fx.turnUndead,Αποτροπή νεκροζώντανων
+spell.dff.fx.turnUndead.desc,Τρέπει τους νεκροζώντανους σε φυγή.
+spell.dff.fx.demoralize,Αποθάρρυνση
+spell.dff.fx.demoralize.desc,Προκαλεί πανικό σε ζωντανούς εχθρούς.
+spell.dff.fx.arcaneSurge,Αρκανικό κύμα
+spell.dff.fx.arcaneSurge.desc,"Επιταχύνει τα ξόρκια, αυξάνει τη δύναμη και διαπερνά αντίσταση."
+spell.dff.tip.weakness,Αδυναμία ({el}): -{mag}% αντίσταση και +{mag}% μαγική ζημιά.
+spell.dff.tip.elementalWeapon,Στοιχειακό όπλο ({el}): +{dmg} επιπλέον ζημιά.
+spell.dff.tip.stoneskin,Πανοπλία μάγου: +{ar} θωράκιση σε όλο το σώμα.
+spell.dff.tip.feather,Πούπουλο: +{pct}% χωρητικότητα.
+spell.dff.tip.climateWard,"Κλιματική προστασία: +/-{deg}° προστασία, -{fat}% κόπωση."
+spell.dff.tip.elementalCloak,Στοιχειακός μανδύας ({el}): +{res}% αντίσταση και {dmg} αντεπίθεση.
+spell.dff.tip.arcaneHarvest,Αρκανική συγκομιδή: ο φόνος αναπληρώνει {mag} μαγεία.
+spell.dff.tip.fortifyMartial,Ενίσχυση μάχης: +{mag} σε όπλα και Καίριο χτύπημα.
+spell.dff.tip.fortifyStealth,"Ενίσχυση κρυψίματος: +{mag} σε Απόκρυψη, Διαρρήξεις και Αποφυγή."
+spell.dff.tip.fortifySpeech,"Ενίσχυση ρητορικής: +{mag} σε Εμπόριο, Εθιμοτυπία και Δρόμο."
+spell.dff.tip.fortifyLore,"Ενίσχυση αθλητισμού: +{mag} σε Ιατρική, Τρέξιμο, Άλμα και Κολύμβηση."
+spell.dff.tip.fortifyMagicka,Ενίσχυση μαγείας: +{mag} μέγιστη μαγεία.
+spell.dff.tip.sanctuary,Άσυλο: -{pct}% σωματική ζημιά και +{agi} Ευκινησία.
+spell.dff.tip.markedForDeath,Σημάδι θανάτου: μειωμένη θωράκιση και +{pct}% σωματική ζημιά.
+spell.dff.tip.nightEye,Νυχτερινό μάτι: ενισχυμένη όραση στο σκοτάδι χωρίς φως.
+spell.dff.tip.turnUndead,Αποτροπή: φεύγει από ιερή δύναμη.
+spell.dff.tip.demoralize,Αποθαρρυμένος: φεύγει πανικόβλητος.
+spell.dff.tip.arcaneSurge,"Αρκανικό κύμα: +{spd}% ταχύτητα, +{pwr}% δύναμη, +{prc} διάτρηση."
+spell.dff.arcaneHarvest.gain,Η αρκανική συγκομιδή αναπληρώνει {n} μαγεία.
+spell.dff.purge.done,Το σώμα και το πνεύμα σας καθάρθηκαν.

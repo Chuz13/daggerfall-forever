@@ -222,6 +222,20 @@
 
 ---
 
+## 20. Expanded Lore Spell Effects (All 6 Classic Schools)
+- **Essence & Intent:** Enrich every classic Daggerfall Forever magic school and hybrid build with 16 lore-faithful Elder Scrolls spell effects using existing art, VFX, and canonical engine modifier/hook seams with zero shadow state.
+- **What Changed:**
+  - **16 Effects (19 Spell Maker Keys) & 22 Ready-Made Spells (`-2401..-2422`)** sold by Mages Guilds and Temples (`dffExpandedSpells` toggle under `Settings → DFF → Custom Skills`, ON by default, save-safe, plus `give_expanded_spells` console command):
+    - *Destruction:* `Weakness to Element/Magic`, `Elemental Weapon`, `Marked for Death` (armor sunder + physical vulnerability).
+    - *Alteration:* `Mage Armor` (`Oakflesh`/`Ebonyflesh`), `Feather` (carry weight), `Climate Ward` (`Hearth's Embrace` — Climates & Calories cold/heat/dry/fatigue protection).
+    - *Thaumaturgy:* `Elemental Cloak` (`Flame`/`Frost Cloak` — resistance + melee retaliation), `Arcane Surge` (cast speed, spell power, spell pierce).
+    - *Mysticism:* `Force Push` (`Telekinetic Wave` — knockback + stagger), `Arcane Harvest` (Magicka restore on marked kill).
+    - *Restoration:* `Turn Undead`, `Fortify Skill` (4 non-magic disciplines: Martial, Stealth, Speech, Athletics), `Fortify Magicka`, `Purge Afflictions`.
+    - *Illusion:* `Night Eye` (darkness vision without revealing light), `Sanctuary` (physical damage mitigation + Agility), `Demoralize` (living-foe fear).
+- **Key Modules:** `src/systems/spell/builtinExpandedSpells.js`, `src/systems/racialOverhaul.js`, `src/scenes/worldModes.js`, `src/systems/features.js`, `src/ui/settings/settingsMap.js`, `src/systems/consoleCommands.js`.
+
+---
+
 ## 20. Built-In Conjuration Magic School (`dff:conjuration`)
 - **Essence & Intent:** Add an Intelligence-governed built-in Conjuration school (ON by default under `Options › DFF › Custom Skills`, `dffConjuration`) on top of the Custom Skills Framework, blending Skyrim/Morrowind Bound Weapons, Bound Arrows, and Daedric/Atronach summons with active tactical synergies.
 - **What Changed:**

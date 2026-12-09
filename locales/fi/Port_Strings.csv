@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: villi ja vaarallinen maakunta. Viholliset ovat tääl
 wild.zone.enter,"Saavut alueelle {zone}, villiin ja vaaralliseen maakuntaan. Viholliset ovat täällä neljä kertaa vahvempia."
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
+features.dffExpandedSpells.title,Laajennetut lore-loitsutehosteet
+features.dffExpandedSpells.note,Lisää 16 lore-uskollista loitsutehostetta ja 22 loitsua kaikkiin 6 klassiseen taikakouluun. Oletuksena päällä; turvallinen tallennuksille.
+element.fire,Tuli
+element.frost,Routa
+element.poison,Myrkky
+element.shock,Sähkö
+element.magic,Taikuus
+spellGroup.dff.destruction,Tuho
+spellGroup.dff.alteration,Muutos
+spellGroup.dff.thaumaturgy,Ihmetyö
+spellGroup.dff.mysticism,Mystiikka
+spellGroup.dff.restoration,Palautus
+spellGroup.dff.illusion,Illuusio
+spell.dff.weaknessFire,Heikkous tulelle
+spell.dff.weaknessFrost,Heikkous roudalle
+spell.dff.weaknessMagic,Heikkous taikuudelle
+spell.dff.flameBlade,Liekkiterä
+spell.dff.oakflesh,Tammi-iho
+spell.dff.ebonyflesh,Eeben-iho
+spell.dff.feather,Höyhen
+spell.dff.hearthsEmbrace,Lieden syleily
+spell.dff.flameCloak,Liekkiviitta
+spell.dff.frostCloak,Routaviitta
+spell.dff.arcaneHarvest,Arkaani sato
+spell.dff.blessingOfZenithar,Zenitharin siunaus
+spell.dff.martialFocus,Taistelukeskittyminen
+spell.dff.fontOfMagicka,Magian lähde
+spell.dff.sanctuary,Turvapaikka
+spell.dff.markForDeath,Kuoleman merkki
+spell.dff.purgeAfflictions,Puhdista vaivat
+spell.dff.nightEye,Yösilmä
+spell.dff.telekineticWave,Telekineettinen aalto
+spell.dff.turnUndead,Karkota epäkuolleet
+spell.dff.demoralize,Lannista
+spell.dff.arcaneSurge,Arkaani syöksy
+spell.dff.fx.weakness,Alkuaineheikkous
+spell.dff.fx.weakness.desc,Laskee kohteen alkuainevastusta ja lisää loitsuvahinkoa.
+spell.dff.fx.elementalWeapon,Alkuainease
+spell.dff.fx.elementalWeapon.desc,Lisää aseiskuihin ylimääräistä alkuainevahinkoa.
+spell.dff.fx.stoneskin,Maagin panssari
+spell.dff.fx.stoneskin.desc,Kovettaa ihon ja lisää panssariarvoa kaikkiin ruumiinosiin.
+spell.dff.fx.feather,Höyhen
+spell.dff.fx.feather.desc,Keventää taakkaa ja lisää kantokykyä.
+spell.dff.fx.climateWard,Ilmastosuoja
+spell.dff.fx.climateWard.desc,"Suojaa kylmältä ja kuumalta, kuivaa vaatteet ja vähentää väsymystä."
+spell.dff.fx.elementalCloak,Alkuaineviitta
+spell.dff.fx.elementalCloak.desc,"Ympäröi loitsijan auralla, joka antaa suojaa ja iskee lähitaistelijoita."
+spell.dff.fx.arcaneHarvest,Arkaani sato
+spell.dff.fx.arcaneHarvest.desc,Merkitsee vihollisen: surmaaminen palauttaa magicka-pisteitä.
+spell.dff.fx.fortifyMartial,Vahvista taistelua
+spell.dff.fx.fortifyStealth,Vahvista hiivintää
+spell.dff.fx.fortifySpeech,Vahvista puhetaitoa
+spell.dff.fx.fortifyLore,Vahvista urheilua
+spell.dff.fx.fortifySkill.desc,Korottaa tilapäisesti tämän alan ei-maagisia taitoja.
+spell.dff.fx.fortifyMagicka,Vahvista magickaa
+spell.dff.fx.fortifyMagicka.desc,Korottaa tilapäisesti maksimimagickaasi.
+spell.dff.fx.sanctuary,Turvapaikka
+spell.dff.fx.sanctuary.desc,"Vääristää hahmoa, vähentää asevahinkoa ja lisää Ketteryyttä."
+spell.dff.fx.markedForDeath,Kuoleman merkki
+spell.dff.fx.markedForDeath.desc,Heikentää kohteen panssaria ja lisää fyysistä vahinkoa.
+spell.dff.fx.purge,Puhdista vaivat
+spell.dff.fx.purge.desc,"Puhdistaa myrkyn, taudit, halvauksen, hiljaisuuden ja kiroukset."
+spell.dff.fx.nightEye,Yösilmä
+spell.dff.fx.nightEye.desc,Antaa tarkan näön pimeässä ilman näkyvää valoa.
+spell.dff.fx.forcePush,Voimatyöntö
+spell.dff.fx.forcePush.desc,Työntää viholliset taakse ja horjuttaa heitä.
+spell.dff.fx.turnUndead,Karkota epäkuolleet
+spell.dff.fx.turnUndead.desc,Ajaa epäkuolleet pakoon kauhuissaan.
+spell.dff.fx.demoralize,Lannista
+spell.dff.fx.demoralize.desc,Herättää pakokauhua elävissä vihollisissa.
+spell.dff.fx.arcaneSurge,Arkaani syöksy
+spell.dff.fx.arcaneSurge.desc,"Nopeuttaa loitsimista, lisää tehoa ja läpäisee vastuksen."
+spell.dff.tip.weakness,Heikkous ({el}): -{mag}% vastus ja +{mag}% loitsuvahinko.
+spell.dff.tip.elementalWeapon,Alkuainease ({el}): +{dmg} lisävahinkoa.
+spell.dff.tip.stoneskin,Maagin panssari: +{ar} panssaria kaikkiin osiin.
+spell.dff.tip.feather,Höyhen: +{pct}% kantokykyä.
+spell.dff.tip.climateWard,"Ilmastosuoja: +/-{deg}° suoja, -{fat}% väsymystä."
+spell.dff.tip.elementalCloak,Alkuaineviitta ({el}): +{res}% vastus ja {dmg} vastaisku.
+spell.dff.tip.arcaneHarvest,Arkaani sato: surmaaminen palauttaa {mag} magickaa.
+spell.dff.tip.fortifyMartial,Vahvista taistelua: +{mag} ase- ja kriittisiin taitoihin.
+spell.dff.tip.fortifyStealth,"Vahvista hiivintää: +{mag} hiivintään, tiirikointiin ja väistöön."
+spell.dff.tip.fortifySpeech,"Vahvista puhetaitoa: +{mag} kaupankäyntiin, etikettiin ja katutietoon."
+spell.dff.tip.fortifyLore,"Vahvista urheilua: +{mag} lääkintään, juoksuun, hyppyyn ja uintiin."
+spell.dff.tip.fortifyMagicka,Vahvista magickaa: +{mag} maksimimagickaa.
+spell.dff.tip.sanctuary,Turvapaikka: -{pct}% fyysistä vahinkoa ja +{agi} Ketteryyttä.
+spell.dff.tip.markedForDeath,Kuoleman merkki: heikompi panssari ja +{pct}% fyysistä vahinkoa.
+spell.dff.tip.nightEye,Yösilmä: parannettu pimeänäkö ilman paljastavaa valoa.
+spell.dff.tip.turnUndead,Karkotettu: pakenee pyhää voimaa.
+spell.dff.tip.demoralize,Lannistettu: pakenee pakokauhussa.
+spell.dff.tip.arcaneSurge,"Arkaani syöksy: +{spd}% nopeus, +{pwr}% teho, +{prc} läpäisy."
+spell.dff.arcaneHarvest.gain,Arkaani sato palauttaa {n} magickaa.
+spell.dff.purge.done,Kehosi ja mielesi on puhdistettu vaivoista.

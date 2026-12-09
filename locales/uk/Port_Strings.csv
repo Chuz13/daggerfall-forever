@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: дика й небезпечна провінція. 
 wild.zone.enter,"Ви входите в {zone}, дику й небезпечну провінцію. Вороги тут учетверо сильніші."
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
+features.dffExpandedSpells.title,Розширені лорні ефекти заклять
+features.dffExpandedSpells.note,Додає 16 лорних ефектів і 22 закляття для всіх 6 класичних шкіл магії. Увімкнено за замовчуванням; безпечно для збережень.
+element.fire,Вогонь
+element.frost,Мороз
+element.poison,Отрута
+element.shock,Блискавка
+element.magic,Магія
+spellGroup.dff.destruction,Руйнування
+spellGroup.dff.alteration,Зміна
+spellGroup.dff.thaumaturgy,Тауматургія
+spellGroup.dff.mysticism,Містицизм
+spellGroup.dff.restoration,Відновлення
+spellGroup.dff.illusion,Ілюзія
+spell.dff.weaknessFire,Вразливість до вогню
+spell.dff.weaknessFrost,Вразливість до морозу
+spell.dff.weaknessMagic,Вразливість до магії
+spell.dff.flameBlade,Палаючий клинок
+spell.dff.oakflesh,Дубова плоть
+spell.dff.ebonyflesh,Ебонітова плоть
+spell.dff.feather,Пір’їнка
+spell.dff.hearthsEmbrace,Обійми вогнища
+spell.dff.flameCloak,Вогняний плащ
+spell.dff.frostCloak,Морозний плащ
+spell.dff.arcaneHarvest,Таємні жнива
+spell.dff.blessingOfZenithar,Благословення Зенітара
+spell.dff.martialFocus,Бойова зосередженість
+spell.dff.fontOfMagicka,Джерело магії
+spell.dff.sanctuary,Притулок
+spell.dff.markForDeath,Мітка смерті
+spell.dff.purgeAfflictions,Очищення від недуг
+spell.dff.nightEye,Нічне око
+spell.dff.telekineticWave,Телекінетична хвиля
+spell.dff.turnUndead,Вигнання нежиті
+spell.dff.demoralize,Деморалізація
+spell.dff.arcaneSurge,Сплеск таємничості
+spell.dff.fx.weakness,Вразливість до стихії
+spell.dff.fx.weakness.desc,Знижує опір цілі обраній стихії та підсилює стихійну шкоду.
+spell.dff.fx.elementalWeapon,Стихійна зброя
+spell.dff.fx.elementalWeapon.desc,Наділяє удари зброї додатковою стихійною шкодою.
+spell.dff.fx.stoneskin,Обладунок мага
+spell.dff.fx.stoneskin.desc,"Зміцнює шкіру наче камінь, додаючи броню всім частинам тіла."
+spell.dff.fx.feather,Пір’їнка
+spell.dff.fx.feather.desc,"Полегшує ношу, збільшуючи максимальну вагу перенесення."
+spell.dff.fx.climateWard,Оберіг клімату
+spell.dff.fx.climateWard.desc,"Захищає від холоду й спеки, сушить одяг і зменшує втому."
+spell.dff.fx.elementalCloak,Стихійний плащ
+spell.dff.fx.elementalCloak.desc,"Оточує стихійною аурою, що дає опір і б’є нападників у ближньому бою."
+spell.dff.fx.arcaneHarvest,Таємні жнива
+spell.dff.fx.arcaneHarvest.desc,Позначає ворога: його вбивство відновлює ману чаклуна.
+spell.dff.fx.fortifyMartial,Посилення бою
+spell.dff.fx.fortifyStealth,Посилення скритності
+spell.dff.fx.fortifySpeech,Посилення красномовства
+spell.dff.fx.fortifyLore,Посилення атлетики
+spell.dff.fx.fortifySkill.desc,Тимчасово підвищує немагічні навички цієї групи.
+spell.dff.fx.fortifyMagicka,Збільшення магії
+spell.dff.fx.fortifyMagicka.desc,Тимчасово підвищує максимальний запас мани.
+spell.dff.fx.sanctuary,Притулок
+spell.dff.fx.sanctuary.desc,"Спотворює силует, зменшуючи шкоду від зброї та підвищуючи Спритність."
+spell.dff.fx.markedForDeath,Мітка смерті
+spell.dff.fx.markedForDeath.desc,Послаблює броню цілі та збільшує фізичну шкоду.
+spell.dff.fx.purge,Очищення від недуг
+spell.dff.fx.purge.desc,"Знімає отруту, хвороби, параліч, німоту, виснаження та прокляття."
+spell.dff.fx.nightEye,Нічне око
+spell.dff.fx.nightEye.desc,Дає чіткий зір у темряві без видимого джерела світла.
+spell.dff.fx.forcePush,Силовий поштовх
+spell.dff.fx.forcePush.desc,"Відкидає ворогів ударною хвилею, приголомшуючи їх."
+spell.dff.fx.turnUndead,Вигнання нежиті
+spell.dff.fx.turnUndead.desc,Змушує нежить тікати в жаху.
+spell.dff.fx.demoralize,Деморалізація
+spell.dff.fx.demoralize.desc,"Навіює паніку живим ворогам, змушуючи тікати."
+spell.dff.fx.arcaneSurge,Сплеск таємничості
+spell.dff.fx.arcaneSurge.desc,"Прискорює творення заклять, підсилює силу та пробиває опір."
+spell.dff.tip.weakness,Вразливість ({el}): -{mag}% опору та +{mag}% шкоди від магії.
+spell.dff.tip.elementalWeapon,Стихійна зброя ({el}): +{dmg} шкоди при влучанні.
+spell.dff.tip.stoneskin,Обладунок мага: +{ar} до броні всіх частин тіла.
+spell.dff.tip.feather,Пір’їнка: +{pct}% до вантажопідйомності.
+spell.dff.tip.climateWard,"Оберіг клімату: +/-{deg}° захисту від погоди, -{fat}% витрати втоми."
+spell.dff.tip.elementalCloak,Стихійний плащ ({el}): +{res}% опору та {dmg} відплати в ближньому бою.
+spell.dff.tip.arcaneHarvest,Таємні жнива: вбивство цілі відновить {mag} мани.
+spell.dff.tip.fortifyMartial,Посилення бою: +{mag} до навичок зброї та критичного удару.
+spell.dff.tip.fortifyStealth,"Посилення скритності: +{mag} до скритності, зламу й ухилення."
+spell.dff.tip.fortifySpeech,"Посилення красномовства: +{mag} до торгівлі, етикету та знання вулиць."
+spell.dff.tip.fortifyLore,"Посилення атлетики: +{mag} до медицини, бігу, стрибків і плавання."
+spell.dff.tip.fortifyMagicka,Збільшення магії: +{mag} до максимуму мани.
+spell.dff.tip.sanctuary,Притулок: -{pct}% фізичної шкоди та +{agi} Спритності.
+spell.dff.tip.markedForDeath,Мітка смерті: знижено броню та +{pct}% фізичної шкоди.
+spell.dff.tip.nightEye,Нічне око: гострий зір у темряві без видимого світла.
+spell.dff.tip.turnUndead,Вигнання: нежить тікає від святої сили.
+spell.dff.tip.demoralize,Деморалізація: тікає в паніці.
+spell.dff.tip.arcaneSurge,"Сплеск таємничості: +{spd}% швидкості, +{pwr}% сили, +{prc} пробиття."
+spell.dff.arcaneHarvest.gain,Таємні жнива відновлюють {n} мани.
+spell.dff.purge.done,Ваші тіло й дух очищено від недуг.
