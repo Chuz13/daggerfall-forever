@@ -1871,11 +1871,12 @@ function handleGiveExpandedSpells(args = []) {
       added++;
     }
   }
+  surfacePlayer?.();
   return added > 0
     ? `Granted ${added} Expanded Lore spell${added === 1 ? '' : 's'} to your spellbook.`
     : 'All built-in Expanded Lore spells are already in your spellbook.';
 }
-registerCommand('give_expanded_spells', 'Grant all 22 Expanded Lore spells to your spellbook', 'give_expanded_spells [force]', handleGiveExpandedSpells);
+registerCommand('give_expanded_spells', 'Grant all 24 Expanded Lore spells to your spellbook', 'give_expanded_spells [force]', handleGiveExpandedSpells);
 registerCommand('expanded_spells', 'Alias for give_expanded_spells', 'expanded_spells [force]', handleGiveExpandedSpells);
 registerCommand('conjure_status', 'Show Conjuration skill, summon cap, active summons, and bound gear', 'conjure_status', () => {
   const lvl = skillValue(playerEntity, 'dff:conjuration');

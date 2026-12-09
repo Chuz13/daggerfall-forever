@@ -12037,7 +12037,7 @@ wild.zone.enter,"Kamu memasuki {zone}, provinsi yang liar dan berbahaya. Musuh d
 wild.zone.revenantOne,"Hanya satu revenant yang boleh berjalan di sisimu di Cyrodiil."
 wild.zone.unstuckOut,"/unstuck tidak berfungsi di luar ruangan di Cyrodiil."
 features.dffExpandedSpells.title,Efek Mantra Lore Diperluas
-features.dffExpandedSpells.note,Menambahkan 16 efek mantra lore dan 22 mantra di semua 6 aliran sihir klasik. Aktif secara bawaan; aman untuk simpanan.
+features.dffExpandedSpells.note,Menambahkan 16 efek mantra lore dan 24 mantra di semua 6 aliran sihir klasik. Aktif secara bawaan; aman untuk simpanan.
 element.fire,Api
 element.frost,Es
 element.poison,Racun
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Demoralisasi: lari ketakutan.
 spell.dff.tip.arcaneSurge,"Lonjakan Arkana: +{spd}% kecepatan, +{pwr}% kekuatan, +{prc} penetrasi."
 spell.dff.arcaneHarvest.gain,Panen Arkana memulihkan {n} Magicka.
 spell.dff.purge.done,Tubuh dan jiwamu bersih dari segala penyakit.
+spell.dff.shadowsGuile,Kelicikan Bayangan
+spell.dff.travelersVigor,Semangat Pengelana

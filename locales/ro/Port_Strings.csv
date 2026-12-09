@@ -12037,7 +12037,7 @@ wild.zone.enter,"Intri în {zone}, o provincie sălbatică și periculoasă. Aic
 wild.zone.revenantOne,"În Cyrodiil doar un strigoi poate merge alături de tine."
 wild.zone.unstuckOut,"/unstuck nu funcționează în aer liber în Cyrodiil."
 features.dffExpandedSpells.title,Efecte de vrăji extinse din lore
-features.dffExpandedSpells.note,Adaugă 16 efecte de vrăji și 22 de vrăji în toate cele 6 școli clasice de magie. Activ implicit; sigur pentru salvări.
+features.dffExpandedSpells.note,Adaugă 16 efecte de vrăji și 24 de vrăji în toate cele 6 școli clasice de magie. Activ implicit; sigur pentru salvări.
 element.fire,Foc
 element.frost,Îngheț
 element.poison,Otravă
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Demoralizat: fuge în panică.
 spell.dff.tip.arcaneSurge,"Val arcan: +{spd}% viteză, +{pwr}% putere, +{prc} străpungere."
 spell.dff.arcaneHarvest.gain,Recolta arcană reface {n} magicka.
 spell.dff.purge.done,Corpul și spiritul tău sunt curățate de suferințe.
+spell.dff.shadowsGuile,Viclenia umbrei
+spell.dff.travelersVigor,Vigoarea călătorului

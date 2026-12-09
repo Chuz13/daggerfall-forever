@@ -12037,7 +12037,7 @@ wild.zone.enter,"Entri nelle {zone}, una provincia selvaggia e pericolosa. Qui i
 wild.zone.revenantOne,"A Cyrodiil può camminare al tuo fianco un solo redivivo."
 wild.zone.unstuckOut,"/unstuck non funziona all’aperto a Cyrodiil."
 features.dffExpandedSpells.title,Effetti incantesimi estesi della lore
-features.dffExpandedSpells.note,Aggiunge 16 effetti magici fedeli alla lore e 22 incantesimi nelle 6 scuole classiche. Attivo di default; sicuro per i salvataggi.
+features.dffExpandedSpells.note,Aggiunge 16 effetti magici fedeli alla lore e 24 incantesimi nelle 6 scuole classiche. Attivo di default; sicuro per i salvataggi.
 element.fire,Fuoco
 element.frost,Gelo
 element.poison,Veleno
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Demoralizzato: fugge in preda al panico.
 spell.dff.tip.arcaneSurge,"Ondata arcana: +{spd}% velocità, +{pwr}% potere, +{prc} penetrazione."
 spell.dff.arcaneHarvest.gain,Raccolto arcano ripristina {n} magicka.
 spell.dff.purge.done,Il tuo corpo e spirito sono purificati dalle afflizioni.
+spell.dff.shadowsGuile,Astuzia dell'ombra
+spell.dff.travelersVigor,Vigore del viaggiatore

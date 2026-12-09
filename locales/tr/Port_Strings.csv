@@ -12037,7 +12037,7 @@ wild.zone.enter,"{zone} bölgesine giriyorsun, vahşi ve tehlikeli bir bölge. B
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
 features.dffExpandedSpells.title,Genişletilmiş Lore Büyü Etkileri
-features.dffExpandedSpells.note,Tüm 6 klasik büyü okuluna 16 lore uyumlu büyü efekti ve 22 büyü ekler. Varsayılan olarak açık; kayıtlar için güvenlidir.
+features.dffExpandedSpells.note,Tüm 6 klasik büyü okuluna 16 lore uyumlu büyü efekti ve 24 büyü ekler. Varsayılan olarak açık; kayıtlar için güvenlidir.
 element.fire,Ateş
 element.frost,Buz
 element.poison,Zehir
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Morali Bozuk: panikle kaçıyor.
 spell.dff.tip.arcaneSurge,"Gizemli Patlama: +%{spd} hız, +%{pwr} güç, +{prc} delme."
 spell.dff.arcaneHarvest.gain,Gizemli Hasat {n} Magicka yeniliyor.
 spell.dff.purge.done,Bedenin ve ruhun tüm illetlerden arındı.
+spell.dff.shadowsGuile,Gölgenin Kurnazlığı
+spell.dff.travelersVigor,Gezginin Dinçliği

@@ -2794,7 +2794,7 @@ export const FEATURES = Object.freeze([
     id: 'dff-expanded-spells',
     group: 'combat',
     get title() { return t('features.dffExpandedSpells.title', 'Expanded Lore Spell Effects'); },
-    get note() { return t('features.dffExpandedSpells.note', 'Adds 16 lore-friendly spell effects (Weakness, Elemental Weapon, Mage Armor, Feather, Climate Ward, Cloaks, Arcane Harvest, Fortify Skill/Magicka, Sanctuary, Mark for Death, Purge, Night Eye, Force Push, Turn Undead, Fear, Arcane Surge) and 22 spells across all 6 classic schools. On by default; saves remain safe if toggled.'); },
+    get note() { return t('features.dffExpandedSpells.note', 'Adds 16 lore-friendly spell effects (Weakness, Elemental Weapon, Mage Armor, Feather, Climate Ward, Cloaks, Arcane Harvest, Fortify Skill/Magicka, Sanctuary, Mark for Death, Purge, Night Eye, Force Push, Turn Undead, Fear, Arcane Surge) and 24 spells across all 6 classic schools. On by default; saves remain safe if toggled.'); },
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({ store: 'prefs', key: 'dffExpandedSpells', initial: true, online: 'player' }),

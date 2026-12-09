@@ -38,6 +38,7 @@ import { savingChance, EFFECT_FLAGS } from '../../src/systems/spellcast.js';
 import { reportPlayerKill } from '../../src/systems/playerKills.js';
 import { setPlayerDoor } from '../../src/systems/playerDoor.js';
 import { SKILLS } from '../../src/systems/skills.js';
+import { getConsoleCommand } from '../../src/systems/consoleCommands.js';
 import { playerEntity } from '../../src/characters/playerEntity.js';
 
 function makeEntity(extra = {}) {
@@ -69,12 +70,14 @@ function makeEntity(extra = {}) {
 
 const _savedPref = getPref(EXPANDED_SPELLS_PREF);
 const _savedPlayerActive = playerEntity.activeEffects;
+const _savedPlayerSpells = playerEntity.spells;
 const _savedPlayerMagicka = playerEntity.magicka;
 const _savedPlayerMaxMagicka = playerEntity.maxMagicka;
 
 afterEach(() => {
   setPref(EXPANDED_SPELLS_PREF, _savedPref);
   playerEntity.activeEffects = _savedPlayerActive ?? [];
+  playerEntity.spells = _savedPlayerSpells;
   playerEntity.magicka = _savedPlayerMagicka;
   playerEntity.maxMagicka = _savedPlayerMaxMagicka;
   computeEntityMods(playerEntity);
@@ -106,18 +109,36 @@ test('Settings contract: feat:dff-expanded-spells is wired cleanly and toggles l
   assert.equal(effectEntryLoaded({ kind: 'dffStoneskin', customEffectKey: 'dff:stoneskin' }), false);
 });
 
-test('Catalog: 22 spells live in ready-made band (-47101..-47122) and valid Spell Maker effects', () => {
+test('Catalog: 24 spells live in ready-made band (-47101..-47124), cover all 20 effect keys, and console command grants them', () => {
   setPref(EXPANDED_SPELLS_PREF, true);
   const spells = builtinExpandedSpells();
-  assert.equal(spells.length, 22);
+  assert.equal(spells.length, 24);
   const indices = new Set(spells.map((s) => s.index));
-  assert.equal(indices.size, 22);
+  assert.equal(indices.size, 24);
+  const coveredKeys = new Set();
   for (const sp of spells) {
-    assert.ok(sp.index <= -47101 && sp.index >= -47122, `unexpected index ${sp.index}`);
+    assert.ok(sp.index <= -47101 && sp.index >= -47124, `unexpected index ${sp.index}`);
     assert.equal(isReadyMadeSpellIndex(sp.index), true, `spell ${sp.name} must be in ready-made band`);
     const cost = calculateCastCost(sp, makeEntity({ isPlayer: true }));
     assert.ok(cost.sp >= 5, `spell ${sp.name} should cost >= 5 SP`);
+    for (const ef of sp.effects) {
+      if (ef?.key) coveredKeys.add(ef.key);
+    }
   }
+  for (const k of Object.values(EXPANDED_EFFECT_KEYS)) {
+    assert.ok(coveredKeys.has(k), `every effect key must have a ready-made spell (${k})`);
+  }
+
+  // Console command give_expanded_spells grants all 24 spells without duplicates
+  playerEntity.spells = [];
+  const cmd = getConsoleCommand('give_expanded_spells');
+  assert.ok(cmd, 'give_expanded_spells console command must be registered');
+  const msg1 = cmd.callback([]);
+  assert.match(msg1, /24/);
+  assert.equal(playerEntity.spells.length, 24);
+  const msg2 = cmd.callback([]);
+  assert.match(msg2, /already in your spellbook/i);
+  assert.equal(playerEntity.spells.length, 24);
 
   const customEffects = getCustomSpellEffects({ activeOnly: true });
   const keys = new Set(customEffects.map((e) => e.key));
@@ -461,6 +482,8 @@ test('26-language localization parity for all expanded spell keys', () => {
     'spell.dff.turnUndead',
     'spell.dff.demoralize',
     'spell.dff.arcaneSurge',
+    'spell.dff.shadowsGuile',
+    'spell.dff.travelersVigor',
     'spell.dff.tip.weakness',
     'spell.dff.tip.arcaneSurge',
     'spell.dff.arcaneHarvest.gain',

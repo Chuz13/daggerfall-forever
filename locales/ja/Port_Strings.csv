@@ -12037,7 +12037,7 @@ wild.zone.enter,"{zone}に入りました。過酷で危険な地域です。敵
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
 features.dffExpandedSpells.title,拡張ロア魔法効果
-features.dffExpandedSpells.note,6つの古典魔法学派に16のロア準拠効果と22の呪文を追加します。初期状態で有効。セーブデータに影響しません。
+features.dffExpandedSpells.note,6つの古典魔法学派に16のロア準拠効果と24の呪文を追加します。初期状態で有効。セーブデータに影響しません。
 element.fire,炎
 element.frost,氷
 element.poison,毒
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,戦意喪失: パニックで逃走中。
 spell.dff.tip.arcaneSurge,アルケイン・サージ: 詠唱 +{spd}%、威力 +{pwr}%、貫通 +{prc}。
 spell.dff.arcaneHarvest.gain,アルケイン・ハーベストがマジカを {n} 回復した。
 spell.dff.purge.done,肉体と精神が苦痛から浄化された。
+spell.dff.shadowsGuile,影の狡知
+spell.dff.travelersVigor,旅人の活力

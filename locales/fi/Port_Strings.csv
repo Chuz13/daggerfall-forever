@@ -12037,7 +12037,7 @@ wild.zone.enter,"Saavut alueelle {zone}, villiin ja vaaralliseen maakuntaan. Vih
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
 features.dffExpandedSpells.title,Laajennetut lore-loitsutehosteet
-features.dffExpandedSpells.note,Lisää 16 lore-uskollista loitsutehostetta ja 22 loitsua kaikkiin 6 klassiseen taikakouluun. Oletuksena päällä; turvallinen tallennuksille.
+features.dffExpandedSpells.note,Lisää 16 lore-uskollista loitsutehostetta ja 24 loitsua kaikkiin 6 klassiseen taikakouluun. Oletuksena päällä; turvallinen tallennuksille.
 element.fire,Tuli
 element.frost,Routa
 element.poison,Myrkky
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Lannistettu: pakenee pakokauhussa.
 spell.dff.tip.arcaneSurge,"Arkaani syöksy: +{spd}% nopeus, +{pwr}% teho, +{prc} läpäisy."
 spell.dff.arcaneHarvest.gain,Arkaani sato palauttaa {n} magickaa.
 spell.dff.purge.done,Kehosi ja mielesi on puhdistettu vaivoista.
+spell.dff.shadowsGuile,Varjon oveluus
+spell.dff.travelersVigor,Matkaajan tarmo

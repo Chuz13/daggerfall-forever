@@ -12037,7 +12037,7 @@ wild.zone.enter,"Vous entrez dans {zone}, une province sauvage et périlleuse. L
 wild.zone.revenantOne,"Un seul revenant peut marcher à vos côtés en Cyrodiil."
 wild.zone.unstuckOut,"/unstuck ne fonctionne pas en plein air en Cyrodiil."
 features.dffExpandedSpells.title,Effets de sorts étendus du lore
-features.dffExpandedSpells.note,Ajoute 16 effets de sorts fidèles au lore et 22 sorts dans les 6 écoles classiques. Activé par défaut ; sans risque pour les sauvegardes.
+features.dffExpandedSpells.note,Ajoute 16 effets de sorts fidèles au lore et 24 sorts dans les 6 écoles classiques. Activé par défaut ; sans risque pour les sauvegardes.
 element.fire,Feu
 element.frost,Givre
 element.poison,Poison
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Démoralisé : fuit en panique.
 spell.dff.tip.arcaneSurge,"Afflux arcanique : +{spd}% vitesse, +{pwr}% puissance, +{prc} pénétration."
 spell.dff.arcaneHarvest.gain,Moisson arcanique restaure {n} points de magie.
 spell.dff.purge.done,Votre corps et votre esprit sont purifiés.
+spell.dff.shadowsGuile,Ruse de l'ombre
+spell.dff.travelersVigor,Vigueur du voyageur

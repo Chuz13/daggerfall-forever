@@ -12037,7 +12037,7 @@ wild.zone.enter,"Entras en {zone}, una provincia salvaje y peligrosa. Aquí los 
 wild.zone.revenantOne,"Solo un retornado puede caminar a tu lado en Cyrodiil."
 wild.zone.unstuckOut,"/unstuck no funciona al aire libre en Cyrodiil."
 features.dffExpandedSpells.title,Efectos de hechizos ampliados del lore
-features.dffExpandedSpells.note,Añade 16 efectos de hechizo fieles al lore y 22 hechizos en las 6 escuelas clásicas. Activo por defecto; seguro para las partidas.
+features.dffExpandedSpells.note,Añade 16 efectos de hechizo fieles al lore y 24 hechizos en las 6 escuelas clásicas. Activo por defecto; seguro para las partidas.
 element.fire,Fuego
 element.frost,Escarcha
 element.poison,Veneno
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Desmoralizado: huye en pánico.
 spell.dff.tip.arcaneSurge,"Oleada arcana: +{spd}% velocidad, +{pwr}% poder, +{prc} penetración."
 spell.dff.arcaneHarvest.gain,Cosecha arcana restaura {n} de magicka.
 spell.dff.purge.done,Tu cuerpo y espíritu quedan limpios de aflicciones.
+spell.dff.shadowsGuile,Astucia de la sombra
+spell.dff.travelersVigor,Vigor del viajero

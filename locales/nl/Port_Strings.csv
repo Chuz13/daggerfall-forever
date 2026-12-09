@@ -12037,7 +12037,7 @@ wild.zone.enter,"Je betreedt {zone}, een wilde en gevaarlijke provincie. Vijande
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
 features.dffExpandedSpells.title,Uitgebreide lore-spreukeffecten
-features.dffExpandedSpells.note,Voegt 16 lore-trouwe spreukeffecten en 22 spreuken toe aan alle 6 klassieke magiescholen. Standaard aan; veilig voor saves.
+features.dffExpandedSpells.note,Voegt 16 lore-trouwe spreukeffecten en 24 spreuken toe aan alle 6 klassieke magiescholen. Standaard aan; veilig voor saves.
 element.fire,Vuur
 element.frost,Vorst
 element.poison,Gif
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Gedemoraliseerd: vlucht in paniek.
 spell.dff.tip.arcaneSurge,"Arcane stoot: +{spd}% snelheid, +{pwr}% kracht, +{prc} doorboring."
 spell.dff.arcaneHarvest.gain,Arcane oogst herstelt {n} magicka.
 spell.dff.purge.done,Uw lichaam en geest zijn gezuiverd van kwalen.
+spell.dff.shadowsGuile,Sluwheid van de schaduw
+spell.dff.travelersVigor,Kracht van de reiziger

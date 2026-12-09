@@ -12037,7 +12037,7 @@ wild.zone.enter,"Vstupuješ do {zone}, divoké a nebezpečné provincie. Nepřá
 wild.zone.revenantOne,"V Cyrodiilu smí po tvém boku kráčet jen jeden revenant."
 wild.zone.unstuckOut,"/unstuck v Cyrodiilu venku nefunguje."
 features.dffExpandedSpells.title,Rozšířené lore efekty kouzel
-features.dffExpandedSpells.note,Přidává 16 lore efektů kouzel a 22 kouzel do všech 6 klasických škol magie. Ve výchozím stavu zapnuto; bezpečné pro uložení.
+features.dffExpandedSpells.note,Přidává 16 lore efektů kouzel a 24 kouzel do všech 6 klasických škol magie. Ve výchozím stavu zapnuto; bezpečné pro uložení.
 element.fire,Oheň
 element.frost,Mráz
 element.poison,Jed
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Demoralizován: prchá v panice.
 spell.dff.tip.arcaneSurge,"Arkánní nápor: +{spd}% rychlosti, +{pwr}% síly, +{prc} průraznosti."
 spell.dff.arcaneHarvest.gain,Arkánní sklizeň obnovuje {n} magicky.
 spell.dff.purge.done,Tvé tělo i duch jsou očištěny od neduhů.
+spell.dff.shadowsGuile,Lstivost stínu
+spell.dff.travelersVigor,Elán poutníka
