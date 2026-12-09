@@ -12037,7 +12037,7 @@ wild.zone.enter,"Вы входите в {zone}, дикую и опасную п�
 wild.zone.revenantOne,"В Cyrodiil рядом с вами может идти лишь один ревенант."
 wild.zone.unstuckOut,"/unstuck не работает под открытым небом в Cyrodiil."
 features.dffExpandedSpells.title,Расширенные лорные эффекты заклинаний
-features.dffExpandedSpells.note,Добавляет 16 лорных эффектов и 22 заклинания для всех 6 классических школ магии. Включено по умолчанию; переключение безопасно для сохранений.
+features.dffExpandedSpells.note,Добавляет 16 лорных эффектов и 24 заклинания для всех 6 классических школ магии. Включено по умолчанию; переключение безопасно для сохранений.
 element.fire,Огонь
 element.frost,Мороз
 element.poison,Яд
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Деморализация: бежит в панике.
 spell.dff.tip.arcaneSurge,"Волна магии: +{spd}% скорости каста, +{pwr}% силы заклинаний, +{prc} пробивания."
 spell.dff.arcaneHarvest.gain,Тайная жатва восстанавливает {n} маны.
 spell.dff.purge.done,Ваши тело и дух очищены от недугов.
+spell.dff.shadowsGuile,Коварство тени
+spell.dff.travelersVigor,Бодрость путника

@@ -12037,7 +12037,7 @@ wild.zone.enter,"Du går ind i {zone}, en vild og farefuld provins. Fjender her 
 wild.zone.revenantOne,"Kun én genganger må gå ved din side i Cyrodiil."
 wild.zone.unstuckOut,"/unstuck virker ikke udendørs i Cyrodiil."
 features.dffExpandedSpells.title,Udvidede lore-besværgelseseffekter
-features.dffExpandedSpells.note,Tilføjer 16 lore-tro besværgelseseffekter og 22 besværgelser i alle 6 klassiske magiskoler. Slået til som standard; sikkert for gemte spil.
+features.dffExpandedSpells.note,Tilføjer 16 lore-tro besværgelseseffekter og 24 besværgelser i alle 6 klassiske magiskoler. Slået til som standard; sikkert for gemte spil.
 element.fire,Ild
 element.frost,Frost
 element.poison,Gift
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Demoraliseret: flygter i panik.
 spell.dff.tip.arcaneSurge,"Arkan bølge: +{spd}% hastighed, +{pwr}% kraft, +{prc} gennemborende."
 spell.dff.arcaneHarvest.gain,Arkan høst gendanner {n} magicka.
 spell.dff.purge.done,Din krop og ånd er renset for lidelser.
+spell.dff.shadowsGuile,Skyggens list
+spell.dff.travelersVigor,Rejsendes styrke

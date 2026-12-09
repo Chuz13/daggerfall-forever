@@ -12037,7 +12037,7 @@ wild.zone.enter,"Ви входите в {zone}, дику й небезпечну
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
 features.dffExpandedSpells.title,Розширені лорні ефекти заклять
-features.dffExpandedSpells.note,Додає 16 лорних ефектів і 22 закляття для всіх 6 класичних шкіл магії. Увімкнено за замовчуванням; безпечно для збережень.
+features.dffExpandedSpells.note,Додає 16 лорних ефектів і 24 закляття для всіх 6 класичних шкіл магії. Увімкнено за замовчуванням; безпечно для збережень.
 element.fire,Вогонь
 element.frost,Мороз
 element.poison,Отрута
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Деморалізація: тікає в паніці.
 spell.dff.tip.arcaneSurge,"Сплеск таємничості: +{spd}% швидкості, +{pwr}% сили, +{prc} пробиття."
 spell.dff.arcaneHarvest.gain,Таємні жнива відновлюють {n} мани.
 spell.dff.purge.done,Ваші тіло й дух очищено від недуг.
+spell.dff.shadowsGuile,Підступність тіні
+spell.dff.travelersVigor,Бадьорість мандрівника

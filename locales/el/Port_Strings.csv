@@ -12037,7 +12037,7 @@ wild.zone.enter,"Μπαίνεις στα {zone}, μια άγρια και επι
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
 features.dffExpandedSpells.title,Εκτεταμένα εφέ ξορκιών lore
-features.dffExpandedSpells.note,Προσθέτει 16 εφέ ξορκιών και 22 ξόρκια στις 6 κλασικές σχολές μαγείας. Ενεργό από προεπιλογή· ασφαλές για αποθηκεύσεις.
+features.dffExpandedSpells.note,Προσθέτει 16 εφέ ξορκιών και 24 ξόρκια στις 6 κλασικές σχολές μαγείας. Ενεργό από προεπιλογή· ασφαλές για αποθηκεύσεις.
 element.fire,Φωτιά
 element.frost,Πάγος
 element.poison,Δηλητήριο
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Αποθαρρυμένος: φεύγει πανικόβ
 spell.dff.tip.arcaneSurge,"Αρκανικό κύμα: +{spd}% ταχύτητα, +{pwr}% δύναμη, +{prc} διάτρηση."
 spell.dff.arcaneHarvest.gain,Η αρκανική συγκομιδή αναπληρώνει {n} μαγεία.
 spell.dff.purge.done,Το σώμα και το πνεύμα σας καθάρθηκαν.
+spell.dff.shadowsGuile,Πανουργία της σκιάς
+spell.dff.travelersVigor,Σθένος του ταξιδιώτη

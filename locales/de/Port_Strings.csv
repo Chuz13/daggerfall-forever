@@ -12037,7 +12037,7 @@ wild.zone.enter,"Du betrittst {zone}, eine wilde und gefährliche Provinz. Gegne
 wild.zone.revenantOne,"In Cyrodiil darf nur ein Wiedergänger an deiner Seite gehen."
 wild.zone.unstuckOut,"/unstuck funktioniert in Cyrodiil im Freien nicht."
 features.dffExpandedSpells.title,Erweiterte Überlieferungs-Zaubereffekte
-features.dffExpandedSpells.note,Fügt 16 lore-treue Zaubereffekte und 22 Zauber für alle 6 klassischen Magieschulen hinzu. Standardmäßig aktiv; Spielstände bleiben sicher.
+features.dffExpandedSpells.note,Fügt 16 lore-treue Zaubereffekte und 24 Zauber für alle 6 klassischen Magieschulen hinzu. Standardmäßig aktiv; Spielstände bleiben sicher.
 element.fire,Feuer
 element.frost,Frost
 element.poison,Gift
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Demoralisiert: flieht in Panik.
 spell.dff.tip.arcaneSurge,"Arkaner Schub: +{spd}% Zaubertempo, +{pwr}% Zauberkraft, +{prc} Durchdringung."
 spell.dff.arcaneHarvest.gain,Arkane Ernte stellt {n} Magicka wieder her.
 spell.dff.purge.done,Euer Körper und Geist sind von Leiden gereinigt.
+spell.dff.shadowsGuile,List der Schatten
+spell.dff.travelersVigor,Kraft des Reisenden

@@ -346,7 +346,7 @@ function makeExpandedSpell({ index, name, rangeType = 0, element = 4, icon = 15,
 }
 
 /**
- * 22 ready-made Expanded Lore spells offered by Mages Guild & Temples when `dffExpandedSpells` is ON.
+ * 24 ready-made Expanded Lore spells offered by Mages Guild & Temples when `dffExpandedSpells` is ON.
  */
 export function builtinExpandedSpells() {
   return [
@@ -770,6 +770,46 @@ export function builtinExpandedSpells() {
           magnitudeLevelBase: 2,
           magnitudeLevelHigh: 3,
           magnitudePerLevel: 2,
+        },
+      ],
+    }),
+    makeExpandedSpell({
+      index: -47123,
+      name: t('spell.dff.shadowsGuile', "Shadow's Guile"),
+      rangeType: 0,
+      element: 4,
+      icon: 33,
+      effects: [
+        {
+          key: EXPANDED_EFFECT_KEYS.FortifyStealth,
+          durationBase: 8,
+          durationMod: 2,
+          durationPerLevel: 2,
+          magnitudeBaseLow: 12,
+          magnitudeBaseHigh: 18,
+          magnitudeLevelBase: 1,
+          magnitudeLevelHigh: 2,
+          magnitudePerLevel: 3,
+        },
+      ],
+    }),
+    makeExpandedSpell({
+      index: -47124,
+      name: t('spell.dff.travelersVigor', "Traveler's Vigor"),
+      rangeType: 0,
+      element: 4,
+      icon: 34,
+      effects: [
+        {
+          key: EXPANDED_EFFECT_KEYS.FortifyLore,
+          durationBase: 10,
+          durationMod: 2,
+          durationPerLevel: 2,
+          magnitudeBaseLow: 12,
+          magnitudeBaseHigh: 18,
+          magnitudeLevelBase: 1,
+          magnitudeLevelHigh: 2,
+          magnitudePerLevel: 3,
         },
       ],
     }),

@@ -12037,7 +12037,7 @@ wild.zone.enter,"Du går in i {zone}, en vild och farlig provins. Fiender här �
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
 features.dffExpandedSpells.title,Utökade lore-besvärjelseeffekter
-features.dffExpandedSpells.note,Lägger till 16 lore-trogna besvärjelseeffekter och 22 besvärjelser i alla 6 klassiska magiskolor. På som standard; säkert för sparningar.
+features.dffExpandedSpells.note,Lägger till 16 lore-trogna besvärjelseeffekter och 24 besvärjelser i alla 6 klassiska magiskolor. På som standard; säkert för sparningar.
 element.fire,Eld
 element.frost,Frost
 element.poison,Gift
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Demoraliserad: flyr i panik.
 spell.dff.tip.arcaneSurge,"Arkan våg: +{spd}% hastighet, +{pwr}% kraft, +{prc} genomträngning."
 spell.dff.arcaneHarvest.gain,Arkan skörd återställer {n} magicka.
 spell.dff.purge.done,Din kropp och själ är renade från plågor.
+spell.dff.shadowsGuile,Skuggans list
+spell.dff.travelersVigor,Resenärens kraft

@@ -12037,7 +12037,7 @@ wild.zone.enter,"Wkraczasz we {zone}, dziką i niebezpieczną prowincję. Wrogow
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
 features.dffExpandedSpells.title,Rozszerzone efekty zaklęć z lore
-features.dffExpandedSpells.note,Dodaje 16 efektów zaklęć i 22 czary we wszystkich 6 klasycznych szkołach magii. Domyślnie włączone; bezpieczne dla zapisów.
+features.dffExpandedSpells.note,Dodaje 16 efektów zaklęć i 24 czary we wszystkich 6 klasycznych szkołach magii. Domyślnie włączone; bezpieczne dla zapisów.
 element.fire,Ogień
 element.frost,Mróz
 element.poison,Trucizna
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Zdemoralizowany: ucieka w panice.
 spell.dff.tip.arcaneSurge,"Tajemny przypływ: +{spd}% szybkości, +{pwr}% mocy, +{prc} przebicia."
 spell.dff.arcaneHarvest.gain,Tajemne żniwa przywracają {n} many.
 spell.dff.purge.done,Twoje ciało i duch zostały oczyszczone z dolegliwości.
+spell.dff.shadowsGuile,Podstęp cienia
+spell.dff.travelersVigor,Wigor podróżnika

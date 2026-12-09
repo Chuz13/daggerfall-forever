@@ -12037,7 +12037,7 @@ wild.zone.enter,"你进入了{zone}，这是一片蛮荒而凶险的省份。这
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
 features.dffExpandedSpells.title,扩展背景法术效果
-features.dffExpandedSpells.note,为全部6个经典魔法学派添加16种符合背景的法术效果与22个法术。默认开启；切换不影响存档安全。
+features.dffExpandedSpells.note,为全部6个经典魔法学派添加16种符合背景的法术效果与24个法术。默认开启；切换不影响存档安全。
 element.fire,火焰
 element.frost,冰霜
 element.poison,毒素
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,士气低落：正惊慌逃跑。
 spell.dff.tip.arcaneSurge,奥术涌动：施法速度 +{spd}%，法术威力 +{pwr}%，法术穿透 +{prc}。
 spell.dff.arcaneHarvest.gain,奥术收割恢复了 {n} 点法力。
 spell.dff.purge.done,你的身心已从灾厄中净化。
+spell.dff.shadowsGuile,暗影诡计
+spell.dff.travelersVigor,旅者活力

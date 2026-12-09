@@ -12037,7 +12037,7 @@ wild.zone.enter,"You enter {zone}, an untamed and perilous province. Foes here a
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
 features.dffExpandedSpells.title,Expanded Lore Spell Effects
-features.dffExpandedSpells.note,Adds 16 lore-friendly spell effects and 22 spells across all 6 classic magic schools. On by default; saves remain safe if toggled.
+features.dffExpandedSpells.note,Adds 16 lore-friendly spell effects and 24 spells across all 6 classic magic schools. On by default; saves remain safe if toggled.
 element.fire,Fire
 element.frost,Frost
 element.poison,Poison
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Demoralized: fleeing in panic.
 spell.dff.tip.arcaneSurge,"Arcane Surge: +{spd}% cast speed, +{pwr}% spell power, +{prc} spell pierce."
 spell.dff.arcaneHarvest.gain,Arcane Harvest restores {n} Magicka.
 spell.dff.purge.done,Your body and spirit are cleansed of afflictions.
+spell.dff.shadowsGuile,Shadow's Guile
+spell.dff.travelersVigor,Traveler's Vigor

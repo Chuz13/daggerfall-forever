@@ -12037,7 +12037,7 @@ wild.zone.enter,"Влизаш в {zone}, дива и опасна провинц
 wild.zone.revenantOne,"Само един ревенант може да върви до теб в Cyrodiil."
 wild.zone.unstuckOut,"/unstuck не работи на открито в Cyrodiil."
 features.dffExpandedSpells.title,Разширени лор ефекти на заклинанията
-features.dffExpandedSpells.note,Добавя 16 лор ефекта и 22 заклинания за всички 6 класически магически школи. Включено по подразбиране; безопасно за записите.
+features.dffExpandedSpells.note,Добавя 16 лор ефекта и 24 заклинания за всички 6 класически магически школи. Включено по подразбиране; безопасно за записите.
 element.fire,Огън
 element.frost,Мраз
 element.poison,Отрова
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,Деморализиран: бяга в паника.
 spell.dff.tip.arcaneSurge,"Тайнствен порив: +{spd}% скорост, +{pwr}% сила, +{prc} пробив."
 spell.dff.arcaneHarvest.gain,Тайната жътва възстановява {n} магия.
 spell.dff.purge.done,Тялото и духът ви са пречистени от недъзи.
+spell.dff.shadowsGuile,Коварството на сянката
+spell.dff.travelersVigor,Бодрост на пътника

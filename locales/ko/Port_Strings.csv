@@ -12037,7 +12037,7 @@ wild.zone.enter,"{zone}에 들어섭니다. 거칠고 위험한 지역입니다.
 wild.zone.revenantOne,"Cyrodiil에서는 레버넌트 하나만 곁에 둘 수 있습니다."
 wild.zone.unstuckOut,"Cyrodiil의 야외에서는 /unstuck이 작동하지 않습니다."
 features.dffExpandedSpells.title,확장 로어 마법 효과
-features.dffExpandedSpells.note,6개 고전 마법 학파에 16가지 로어 기반 마법 효과와 22개 주문을 추가합니다. 기본 활성화; 세이브에 안전합니다.
+features.dffExpandedSpells.note,6개 고전 마법 학파에 16가지 로어 기반 마법 효과와 24개 주문을 추가합니다. 기본 활성화; 세이브에 안전합니다.
 element.fire,화염
 element.frost,냉기
 element.poison,독
@@ -12128,3 +12128,5 @@ spell.dff.tip.demoralize,사기 저하: 공포에 질려 도주 중.
 spell.dff.tip.arcaneSurge,"비전 쇄도: 시전 속도 +{spd}%, 주문 위력 +{pwr}%, 관통 +{prc}."
 spell.dff.arcaneHarvest.gain,비전 수확으로 매지카 {n} 회복.
 spell.dff.purge.done,육체와 정신의 모든 고통이 정화되었습니다.
+spell.dff.shadowsGuile,그림자의 교활함
+spell.dff.travelersVigor,여행자의 활력
