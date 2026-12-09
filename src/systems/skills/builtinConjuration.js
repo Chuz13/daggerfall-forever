@@ -1,6 +1,6 @@
 // @ts-check
 // Built-in Conjuration Magic School (CSF):
-// Registers `dff:conjuration`, Bound Weapons (64,0..7), Bound Arrows + Planar Volley (65,255),
+// Registers `dff:conjuration`, Bound Weapons (64,0..11), Bound Arrows + Planar Volley (65,255),
 // Planar Material Scaling + Overcharge (100+), auto-equip/unsheathe, smart 1H/2H+shield
 // snapshot & auto-restore on expiration, and HUD status chips.
 // Gated behind Options -> DFF -> Custom Skills (`dffConjuration` pref, ON by default).
@@ -48,11 +48,15 @@ export const BOUND_WEAPON_SUBTYPES = Object.freeze([
   Object.freeze({ subType: 0, key: 'dagger', templateIndex: WEAPONS.Dagger, subgroup: 'Bound Dagger', defaultLabel: 'Bound Dagger', twoHanded: false, icon: 42 }),
   Object.freeze({ subType: 1, key: 'blade', templateIndex: WEAPONS.Longsword, subgroup: 'Bound Blade', defaultLabel: 'Bound Blade', twoHanded: false, icon: 43 }),
   Object.freeze({ subType: 2, key: 'katana', templateIndex: WEAPONS.Katana, subgroup: 'Bound Katana', defaultLabel: 'Bound Katana', twoHanded: false, icon: 44 }),
-  Object.freeze({ subType: 3, key: 'battleaxe', templateIndex: WEAPONS.Battle_Axe, subgroup: 'Bound Battleaxe', defaultLabel: 'Bound Battleaxe', twoHanded: true, icon: 45 }),
+  Object.freeze({ subType: 3, key: 'battleaxe', templateIndex: WEAPONS.Battle_Axe, subgroup: 'Bound Battleaxe', defaultLabel: 'Bound Battleaxe', twoHanded: false, icon: 45 }),
   Object.freeze({ subType: 4, key: 'warhammer', templateIndex: WEAPONS.Warhammer, subgroup: 'Bound Warhammer', defaultLabel: 'Bound Warhammer', twoHanded: true, icon: 46 }),
   Object.freeze({ subType: 5, key: 'staff', templateIndex: WEAPONS.Staff, subgroup: 'Bound Staff', defaultLabel: 'Bound Staff', twoHanded: true, icon: 47 }),
   Object.freeze({ subType: 6, key: 'shortbow', templateIndex: WEAPONS.Short_Bow, subgroup: 'Bound Short Bow', defaultLabel: 'Bound Short Bow', twoHanded: true, icon: 48 }),
   Object.freeze({ subType: 7, key: 'bow', templateIndex: WEAPONS.Long_Bow, subgroup: 'Bound Long Bow', defaultLabel: 'Bound Bow', twoHanded: true, icon: 49 }),
+  Object.freeze({ subType: 8, key: 'claymore', templateIndex: WEAPONS.Claymore, subgroup: 'Bound Claymore', defaultLabel: 'Bound Claymore', twoHanded: true, icon: 43 }),
+  Object.freeze({ subType: 9, key: 'daikatana', templateIndex: WEAPONS.Dai_Katana, subgroup: 'Bound Dai-Katana', defaultLabel: 'Bound Dai-Katana', twoHanded: true, icon: 44 }),
+  Object.freeze({ subType: 10, key: 'waraxe', templateIndex: WEAPONS.War_Axe, subgroup: 'Bound War Axe', defaultLabel: 'Bound War Axe', twoHanded: true, icon: 45 }),
+  Object.freeze({ subType: 11, key: 'mace', templateIndex: WEAPONS.Mace, subgroup: 'Bound Mace', defaultLabel: 'Bound Mace', twoHanded: false, icon: 46 }),
 ]);
 
 export const SUMMON_CREATURE_SUBTYPES = Object.freeze([
@@ -416,7 +420,7 @@ function removeBoundItemFromList(entity, item) {
 }
 
 /**
- * Conjure a Bound Weapon (`subType` 0..7) directly into the player's RightHand slot,
+ * Conjure a Bound Weapon (`subType` 0..11) directly into the player's RightHand slot,
  * snapshotting displaced real gear for automatic restoration on expiry.
  * @param {any} entity
  * @param {number} subType

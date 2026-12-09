@@ -56,6 +56,8 @@ import {
 import { FEATURES, checkFeatures } from '../../src/systems/features.js';
 import { whereIs } from '../../src/ui/settings/settingsMap.js';
 import { WEAPONS, WEAPON_MATERIALS } from '../../src/characters/weapons.js';
+import { WEAPON_HANDS } from '../../src/characters/equipRules.js';
+import { flyerStandFeet } from '../../src/characters/enemy/enemyAnchor.js';
 import { createWeapon, armorOfMaterial } from '../../src/combat/enemyEquipment.js';
 import { ARMOR_MATERIAL } from '../../src/systems/armorMaterials.js';
 import { EQUIP_SLOTS, equipTableOf, equipItem, lowerCondition } from '../../src/systems/equip.js';
@@ -221,15 +223,16 @@ test('Bound 2H chaining (Sword+Shield -> Bound Bow -> Bound Battleaxe -> expiry)
   assert.equal(slots[EQUIP_SLOTS.RightHand], bowRes.item);
   assert.equal(slots[EQUIP_SLOTS.LeftHand], null);
 
-  // Chain into Bound Battleaxe (2H) -> must NOT overwrite original Sword+Shield snapshot
-  const axeRes = conjureBoundWeapon(playerEntity, 3, { nowMinutes: 52, rounds: 12 });
+  // Chain into Bound War Axe (2H) -> must NOT overwrite original Sword+Shield snapshot
+  const axeRes = conjureBoundWeapon(playerEntity, 10, { nowMinutes: 52, rounds: 12 });
   assert.notEqual(axeRes.item, bowRes.item);
   assert.equal(playerEntity.items.includes(bowRes.item), false);
   assert.equal(slots[EQUIP_SLOTS.RightHand], axeRes.item);
+  assert.equal(slots[EQUIP_SLOTS.LeftHand], null);
 
-  // Recasting same Bound Battleaxe refreshes duration without duplicating
+  // Recasting same Bound War Axe refreshes duration without duplicating
   const countBefore = playerEntity.items.length;
-  const refreshRes = conjureBoundWeapon(playerEntity, 3, { nowMinutes: 55, rounds: 20 });
+  const refreshRes = conjureBoundWeapon(playerEntity, 10, { nowMinutes: 55, rounds: 20 });
   assert.equal(refreshRes.refreshed, true);
   assert.equal(playerEntity.items.length, countBefore);
   assert.equal(axeRes.item.timeForItemToDisappear, 75);
@@ -601,14 +604,16 @@ test('All 26 locale files contain genuinely translated Conjuration keys with exa
       k.startsWith('conjuration.') ||
       k === 'status.planarVolley',
   );
-  assert.equal(conjKeys.length, 60);
-
   const proseKeys = [
     'features.dffConjuration.note',
     'skill.desc.dff.conjuration',
     'conjuration.hud.summonDesc',
     'conjuration.sever.none',
+    'item.bound.claymore',
+    'item.bound.waraxe',
+    'item.bound.mace',
   ];
+  assert.equal(conjKeys.length, 64);
 
   for (const lang of dirs) {
     const map = parseCsv(readFileSync(join('locales', lang, 'Port_Strings.csv'), 'utf8'));
@@ -626,4 +631,71 @@ test('All 26 locale files contain genuinely translated Conjuration keys with exa
       }
     }
   }
+});
+
+test('All 12 Bound Weapon subtypes match WEAPON_HANDS, pass itemLaw, preserve/displace shields, and work in Spell Maker', () => {
+  assert.equal(BOUND_WEAPON_SUBTYPES.length, 12);
+  assert.equal(builtinConjurationSpells().length, 12);
+  const subs = spellMakerSubgroups('Conjuration');
+
+  for (const spec of BOUND_WEAPON_SUBTYPES) {
+    assert.equal(
+      spec.twoHanded,
+      WEAPON_HANDS[spec.templateIndex] === 'Both',
+      `twoHanded mismatch on ${spec.key}`,
+    );
+    assert.ok(subs.some((s) => s.subgroup === spec.subgroup), `missing Spell Maker subgroup ${spec.subgroup}`);
+
+    resetTestPlayer();
+    playerEntity.customSkills[CONJURATION_SKILL] = { value: 65, uses: 0, recentlyRaised: false };
+    const realSword = createWeapon(WEAPONS.Longsword, WEAPON_MATERIALS.Steel, () => 0.5);
+    realSword.uid = `real-sw-${spec.subType}`;
+    const realShield = armorOfMaterial(109, ARMOR_MATERIAL.Steel);
+    realShield.uid = `real-sh-${spec.subType}`;
+    playerEntity.items.push(realSword, realShield);
+    equipItem(playerEntity, realSword, EQUIP_SLOTS.RightHand);
+    equipItem(playerEntity, realShield, EQUIP_SLOTS.LeftHand);
+
+    const customSpell = {
+      effects: [{ type: CONJURATION_EFFECTS.BoundWeapon, subType: spec.subType, durationBase: 8, durationMod: 2, durationPerLevel: 2 }],
+      rangeType: 0,
+      element: 4,
+      customSchool: CONJURATION_SKILL,
+    };
+    const out = applySpell(customSpell, 5, playerEntity, {}, () => 0.5);
+    assert.equal(out.conjureBoundWeapons?.length, 1, `applySpell did not emit BoundWeapon for ${spec.subType}`);
+    assert.equal(out.conjureBoundWeapons[0].subType, spec.subType);
+
+    const res = conjureBoundWeapon(playerEntity, spec.subType, { nowMinutes: 100, rounds: 10 });
+    assert.ok(res?.item, `failed to conjure ${spec.key}`);
+    assert.deepEqual(itemFindings(res.item), [], `itemLaw failed on ${spec.key}`);
+
+    const slots = equipTableOf(playerEntity);
+    assert.equal(slots[EQUIP_SLOTS.RightHand], res.item);
+    if (spec.twoHanded) {
+      assert.equal(slots[EQUIP_SLOTS.LeftHand], null, `2H ${spec.key} should displace shield`);
+    } else {
+      assert.equal(slots[EQUIP_SLOTS.LeftHand], realShield, `1H ${spec.key} should preserve shield`);
+    }
+
+    removeExpiredItems(playerEntity, 200);
+    assert.equal(slots[EQUIP_SLOTS.RightHand], realSword);
+    assert.equal(slots[EQUIP_SLOTS.LeftHand], realShield);
+  }
+});
+
+test('Flying companion spawn preserves floor-level feet via feetGiven: true instead of sinking into floor', () => {
+  const flatCollider = { raycast: () => 0.2 };
+  const givenFeet = flyerStandFeet(flatCollider, [5, 0, 5], 1.6, true);
+  assert.deepEqual(givenFeet, [5, 0, 5]);
+  const unflooredCentre = flyerStandFeet({ raycast: () => Infinity }, [5, 0, 5], 1.6, false);
+  assert.deepEqual(unflooredCentre, [5, -0.8, 5]);
+
+  const worldSrc = readFileSync(join('src', 'scenes', 'world.js'), 'utf8');
+  assert.match(worldSrc, /const standIn = \(pool\) => \(mobile, feet, o\) => pool\.spawnFoe\(mobile, feet, \{[^}]*feetGiven: true[^}]*\}\)/);
+  assert.match(worldSrc, /spawn: \(mobile, feet, o\) => d\.spawnLooseFoe\(mobile, feet, \{[^}]*feetGiven: true[^}]*\}\)/);
+
+  const dungeonSrc = readFileSync(join('src', 'scenes', 'dungeonContext.js'), 'utf8');
+  assert.match(dungeonSrc, /async function spawnLooseFoe\([^)]*feetGiven = false/);
+  assert.match(dungeonSrc, /buildFoeAt\(e, false, \{ feetGiven \}\)/);
 });

@@ -283,7 +283,7 @@ export const MAGIC_ONLY_KEYS = new Set([
   '61,255',   // CHRONOMANCY: Echo Step
   '62,255',   // CHRONOMANCY: Shift the Hour
   '63,0', '63,1', '63,2', '63,3', '63,4', '63,5', '63,6', '63,7', // CONJURATION: Summon Allies
-  '64,0', '64,1', '64,2', '64,3', '64,4', '64,5', '64,6', '64,7', // CONJURATION: Bound Weapons
+  '64,0', '64,1', '64,2', '64,3', '64,4', '64,5', '64,6', '64,7', '64,8', '64,9', '64,10', '64,11', // CONJURATION: Bound Weapons
   '65,255',   // CONJURATION: Bound Arrows & Planar Volley
   '66,0',     // CONJURATION: Void Swap
   '66,1',     // CONJURATION: Sever the Pact
@@ -1971,7 +1971,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
     }
     if (e.type === 63) {
       const sub = classicSub(e);
-      if (sub >= 0 && sub <= 7 && (spell.rangeType === 0 || target === caster?.entity)) {
+      if (sub >= 0 && sub <= 11 && (spell.rangeType === 0 || target === caster?.entity)) {
         const rounds = Math.max(1, rollDuration(e, casterLevel));
         (out.conjureSummons ??= []).push({ subType: sub, rounds });
       }
@@ -1979,7 +1979,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
     }
     if (e.type === 64) {
       const sub = classicSub(e);
-      if (sub >= 0 && sub <= 7 && (spell.rangeType === 0 || target === caster?.entity)) {
+      if (sub >= 0 && sub <= 11 && (spell.rangeType === 0 || target === caster?.entity)) {
         const rounds = Math.max(1, rollDuration(e, casterLevel));
         (out.conjureBoundWeapons ??= []).push({ subType: sub, rounds });
       }
