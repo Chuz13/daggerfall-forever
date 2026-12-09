@@ -30,7 +30,7 @@
     "types": "tsc -p tsconfig.json",
     "check": "npm run lint && npm run types && npm test && npm run build",
     "cites": "node tools/citeAnchor.mjs",
-    "gates": "node --test test/bible/manifest.test.js test/tooling/citeanchor.test.js test/scenes/citedrift.test.js test/bible/audit18_bible_docs.test.js test/tooling/tamrielwide.test.js test/systems/org2_options.test.js test/ui/brand.test.js",
+    "gates": "node --test test/bible/manifest.test.js test/tooling/citeanchor.test.js test/scenes/citedrift.test.js test/tooling/tamrielwide.test.js test/systems/org2_options.test.js test/ui/brand.test.js",
     "gates:release": "node --test test/ui/brand.test.js test/ui/fork_cloudsaves.test.js test/systems/offline_firmament.test.js test/systems/unified_bank_and_city247.test.js test/systems/screenshotstorage.test.js test/ui/enhanced/reflexes_setting.test.js test/ui/kb1_keybinds.test.js test/ai/nav/enhancedAI.test.js test/characters/fb1031_foes.test.js",
     "gates:style": "node --test test/tooling/plaintext.test.js test/tooling/commenttags.test.js",
     "prebuild": "node scripts/buildTag.mjs",

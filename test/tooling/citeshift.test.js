@@ -197,7 +197,7 @@ test('CITE-BUF: the git helper answers with the whole of the port\'s largest fil
   const root = new URL('../..', import.meta.url);
   const src = rf(new URL('tools/citeShift.mjs', root), 'utf8');
   assert.match(src, /const git = \(\.\.\.args\) => execFileSync\('git', args, \{ cwd: ROOT, encoding: 'utf8', maxBuffer: GIT_MAX_BUFFER \}\);/, 'the helper carries the wide buffer');
-  const files = execFileSync('git', ['ls-files', 'src', 'bible', 'test', 'tools'], { cwd: root, encoding: 'utf8', maxBuffer: GIT_MAX_BUFFER }).split('\n').filter(Boolean);
+  const files = execFileSync('git', ['ls-files', 'src', 'test', 'tools'], { cwd: root, encoding: 'utf8', maxBuffer: GIT_MAX_BUFFER }).split('\n').filter(Boolean);
   const biggest = Math.max(...files.map((f) => { try { return statSync(new URL(f, root)).size; } catch { return 0; } }));
   assert.ok(biggest > 1024 * 1024, 'the case is real: a tracked file is past the 1 MiB default');
   assert.ok(GIT_MAX_BUFFER >= biggest * 16, `room for the largest file (${biggest} bytes) many times over`);

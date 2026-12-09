@@ -1196,17 +1196,9 @@ test('doctrine EOTB0: the derivation is not vacuous - a stranger and a loss both
 // and stand on Mac's approval alone. An approval is bounded by what it
 // approved: the doctrine's exception paragraph names the directory, and a
 // derived row anywhere else, or a named directory with no row, reddens.
-const DOCTRINE = 'bible/01-Overview/Port-Doctrine.md';
-/** The directories Port-Doctrine's exception paragraphs name - every backticked `public/` or `vendor/` path on their lines. */
+/** The directories approved for derived art, under four approvals. */
 function exceptionDirs() {
-  // ALIKR1/SNOWFALL1: every exception paragraph's line - THE ONE EXCEPTION (Vanilla Enhanced) and THE SECOND EXCEPTION;
-  // LAYERED-GEAR: and THE THIRD, whose art sits under vendor/ (the build reaches it through a glob, as Eye of the Beholder's)
-  // DEX0: and THE FOURTH, whose class skins live under vendor/ (the player body's sprite index reads them there)
-  if (!existsSync(join(root, DOCTRINE))) {
-    return ['public/art/vanilla-enhanced/', 'public/art/sands-of-the-alikr/', 'public/art/snowfall/', 'vendor/layered-armor/', 'public/art/daggerfall-enemy-expansion-repainted/', 'vendor/class-skins/Textures/'];
-  }
-  const lines = readFileSync(join(root, DOCTRINE), 'utf8').split('\n').filter((l) => /^\s+\*\*THE (?:ONE|SECOND|THIRD|FOURTH) EXCEPTION\b/.test(l));
-  return lines.flatMap((line) => [...line.matchAll(/`((?:public|vendor)\/[^`]+\/)`/g)].map((m) => m[1]));
+  return ['public/art/vanilla-enhanced/', 'public/art/sands-of-the-alikr/', 'public/art/snowfall/', 'vendor/layered-armor/', 'public/art/daggerfall-enemy-expansion-repainted/', 'vendor/class-skins/Textures/'];
 }
 /** The mark each directory's approval gave it: Vanilla Enhanced's rows the first exception's, the environment packs' the
  *  second's, Layered Gearing's the third's, the enemies' and the class skins' the fourth's - a row in one exception
@@ -1264,7 +1256,7 @@ test('doctrine: no DERIVED raster is tracked either, whatever it is wearing', ()
   // rule is on the SHAPE: a tracked file carrying a width/height and a flat
   // pixel array is a raster, and none may be committed.
   const suspects = [];
-  for (const f of tracked('src').concat(tracked('public'), tracked('bible'))) {
+  for (const f of tracked('src').concat(tracked('public'))) {
     if (!f.endsWith('.json')) continue;
     let j;
     try { j = JSON.parse(readFileSync(join(root, f), 'utf8')); } catch { continue; }
@@ -1407,11 +1399,4 @@ test('EE0: the world render gate boots the real exterior and judges real pixels'
   assert.match(g, /the lower half has detail/);
   assert.match(g, /the TERRAIN is lit \(street band median/);
   assert.match(g, /the sky is drawn/);
-  // the arc plan names it as every slice's gate
-  if (existsSync('bible/07-Rendering/Enhanced-Environments-Arc.md')) {
-    const plan = readFileSync('bible/07-Rendering/Enhanced-Environments-Arc.md', 'utf8');
-    assert.match(plan, /tools\/worldRenderGate\.mjs/);
-    assert.match(plan, /an upload may create, fill and\s+parameterise an object\. It may not draw/,
-      'the law the texture incident taught must be in the plan');
-  }
 });

@@ -14,26 +14,6 @@ import { planMove, composeLedger, unresolvedIn, globRe, byName, namesIn, extsOf,
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const rd = (p) => readFileSync(join(root, p), 'utf8');
 
-/** Every directory under src/ that holds a .js file - src/assets/ is art, and is mapped as one row. */
-function codeDirs(dir = 'src', out = []) {
-  const ents = readdirSync(join(root, dir), { withFileTypes: true });
-  if (ents.some((e) => e.isFile() && e.name.endsWith('.js'))) out.push(dir);
-  for (const e of ents) if (e.isDirectory() && `${dir}/${e.name}` !== 'src/assets') codeDirs(`${dir}/${e.name}`, out);
-  return out;
-}
-
-test('TIDY1: every directory of code is on the map, and the map names none that is gone', { skip: !existsSync(join(root, 'bible/01-Overview/Code-Map.md')) ? 'bible not present' : false }, () => {
-  const doc = rd('bible/01-Overview/Code-Map.md');
-  const rows = [...doc.matchAll(/^\| `(src\/[^`]*?)\/?` \|/gm)].map((m) => m[1]);
-  const mapped = new Set(rows.map((r) => r.replace(/\/$/, '')));
-  const missing = codeDirs().filter((d) => !mapped.has(d));
-  assert.deepEqual(missing, [], 'a directory of code with no row on the Code Map - add its row (Code-Map.md, "Where a new file goes" 4)');
-  const gone = [...mapped].filter((d) => !existsSync(join(root, d)));
-  assert.deepEqual(gone, [], 'the Code Map has a row for a directory that is gone');
-  assert.ok(mapped.has('src/systems/comeSailAway'), 'the pilot\'s folder has its row');
-  assert.match(rd('bible/Home.md'), /01-Overview\/Code-Map\.md/, 'Home.md\'s Repo layout points at the map');
-});
-
 test('TIDY1: Come Sail Away lives in its folder', () => {
   const loose = readdirSync(join(root, 'src/systems')).filter((f) => /^(comeSailAway\w*|csa[A-Z]\w*)\.js$/.test(f));
   assert.deepEqual(loose, [], 'a Come Sail Away module back loose in src/systems/ - it goes in src/systems/comeSailAway/ (Code-Map.md, "Where a new file goes" 2)');

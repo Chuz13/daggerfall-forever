@@ -3,7 +3,7 @@
 // counted a file at a time by tools/tamrielWide.mjs, and held to tools/tamrielWideBaseline.json, which only goes down.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
 import { IDIOMS, BAY_OWN, BASELINE, ROOT, countIn, codeOf, measure, verdict, lowered } from '../../tools/tamrielWide.mjs';
 
@@ -75,12 +75,9 @@ test('TAMRIEL-WIDE the baseline lists only the idioms, each file with a count ab
   for (const id of ids) for (const [f, n] of Object.entries(base[id])) assert.ok(Number.isSafeInteger(n) && n > 0, `${id} ${f}`);
 });
 
-test('TAMRIEL-WIDE the law is written where a contributor reads it: Home.md, Port-Doctrine and CLAUDE.md name the rule and its gate', () => {
-  for (const f of ['bible/Home.md', 'bible/01-Overview/Port-Doctrine.md', 'CLAUDE.md']) {
-    const url = new URL(`../../${f}`, import.meta.url);
-    if (!existsSync(url)) continue;
-    const page = readFileSync(url, 'utf8');
-    assert.match(page, /TAMRIEL-WIDE/, f);
-    assert.match(page, /tamrielwide\.test\.js/, f);
-  }
+test('TAMRIEL-WIDE the law is written where a contributor reads it: AGENTS.md names the rule and package.json wires its gate', () => {
+  const agents = readFileSync(new URL('../../AGENTS.md', import.meta.url), 'utf8');
+  assert.match(agents, /TAMRIEL-WIDE/, 'AGENTS.md');
+  const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+  assert.match(pkg.scripts.gates, /tamrielwide\.test\.js/, 'package.json gates');
 });

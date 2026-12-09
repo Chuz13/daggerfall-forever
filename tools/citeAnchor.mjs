@@ -593,7 +593,7 @@ export function citedLines(text, target, root = ROOT) {
 
 /** The docs a cite can stand in, and the code it can point at - git's tracked files, as citeShift reads them. */
 export function trackedSets(root = ROOT) {
-  const files = execFileSync('git', ['ls-files', 'bible', 'test', 'src', 'tools'], {
+  const files = execFileSync('git', ['ls-files', 'test', 'src', 'tools'], {
     cwd: root,
     encoding: 'utf8',
     maxBuffer: GIT_MAX_BUFFER,

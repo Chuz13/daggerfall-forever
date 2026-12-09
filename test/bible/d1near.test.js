@@ -7,7 +7,7 @@
 // D1-NEAR; audited, bible/01-Overview/audits/Audit-D1-Near.md (its own pins: test/bible/audit_d1near.test.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, WF, STEP, workflow, stepRun, runStep, d1Answer, PLAN_UP, PLAN_DOWN } from '../d1nearStep.mjs';
 
@@ -30,9 +30,6 @@ function tomlTable(toml, name) {
   return out;
 }
 
-/** Every .md under a directory, by path. */
-const markdownUnder = (dir) => !existsSync(join(ROOT, dir)) ? [] : readdirSync(join(ROOT, dir), { recursive: true }).map(String).filter((f) => f.endsWith('.md')).map((f) => join(dir, f));
-
 /** The three sentences SCALE1, SCALE4d and SCALE4g wrote and nothing measured: Smart Placement running the Worker near,
  *  or beside, its database. A QUOTE of them stands as history (a double-quoted span is read as one, and dropped). */
 const SMART_NEAR = /Smart Placement runs the (?:account )?Worker (?:near|beside)|Under Smart Placement,? the (?:account )?Worker runs (?:near|beside)|runs under Smart Placement,? (?:near|beside)/i;
@@ -46,9 +43,6 @@ test('D1-NEAR the placement: the account Worker\'s one [placement] table names i
   // Smart Placement is the one that ran the Worker in Sydney
   assert.deepEqual(placement, { region: 'aws:us-west-1' });
   for (const l of toml.split('\n')) if (!l.trim().startsWith('#')) assert.doesNotMatch(l, /^\s*mode\s*=\s*"smart"/, 'no live line asks for Smart Placement');
-  // NO PAGE SAYS IT ANY MORE - the claim three records leaned on, retired where it stood; a quote of it is history
-  const standing = markdownUnder('bible').filter((f) => SMART_NEAR.test(unquoted(src(f))));
-  assert.deepEqual(standing, [], 'a page of the bible still says Smart Placement runs the account Worker beside its database');
   assert.ok(SMART_NEAR.test('Smart Placement runs the Worker near its database.'), 'the pin reads SCALE1\'s own sentence');
   assert.ok(!SMART_NEAR.test(unquoted('SCALE1 wrote "Smart Placement runs the Worker near its database."')), 'and lets a quote of it stand');
 });
