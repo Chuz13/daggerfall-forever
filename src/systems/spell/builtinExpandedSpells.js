@@ -14,6 +14,7 @@ import { registerCustomEffectCost } from '../spellcost.js';
 import { registerCustomSpellEffect } from './spellEffects.js';
 import {
   registerCustomEffectRuntime,
+  registerModEffectKind,
   hasActiveEffect,
   cureAllOfKind,
   cureDiseasesInfectionsLast,
@@ -26,6 +27,7 @@ import { registerAttackResolutionListener } from '../../combat/formulas.js';
 import { registerPlayerKillListener } from '../playerKills.js';
 import { playerDoor } from '../playerDoor.js';
 import { enemyGroupOf, NEARBY } from '../nearbyObjects.js';
+import { isClassEnemyId } from '../../characters/enemy/enemyBasics.js';
 import { forceStaggerFoe } from '../../ai/tactics.js';
 import { SKILLS } from '../skills.js';
 import { WEAPONS } from '../../characters/weapons.js';
@@ -124,6 +126,25 @@ function isVec3(v) {
       Number.isFinite(v[1]) &&
       Number.isFinite(v[2]),
   );
+}
+
+function targetMobileId(target) {
+  return target?.mobileType ?? target?.mobileId ?? target?.basics?.id ?? null;
+}
+
+function isUndeadFoe(target) {
+  if (!target || target.isPlayer || target.pacifyImmune || target.staffBoss || target.apotheosisAvatar) return false;
+  const mt = targetMobileId(target);
+  if (mt == null || target.isClass || isClassEnemyId(mt)) return false;
+  return enemyGroupOf(mt) === NEARBY.Undead;
+}
+
+function isLivingFoe(target) {
+  if (!target || target.isPlayer || target.pacifyImmune || target.staffBoss || target.apotheosisAvatar) return false;
+  const mt = targetMobileId(target);
+  if (mt == null) return false;
+  if (target.isClass || isClassEnemyId(mt)) return true;
+  return enemyGroupOf(mt) !== NEARBY.Undead;
 }
 
 function liveEffectsOfKind(entity, kind) {
@@ -330,7 +351,7 @@ function makeExpandedSpell({ index, name, rangeType = 0, element = 4, icon = 15,
 export function builtinExpandedSpells() {
   return [
     makeExpandedSpell({
-      index: -2401,
+      index: -47101,
       name: t('spell.dff.weaknessFire', 'Weakness to Fire'),
       rangeType: 2,
       element: 0,
@@ -350,7 +371,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2402,
+      index: -47102,
       name: t('spell.dff.weaknessFrost', 'Weakness to Frost'),
       rangeType: 2,
       element: 1,
@@ -370,7 +391,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2403,
+      index: -47103,
       name: t('spell.dff.weaknessMagic', 'Weakness to Magic'),
       rangeType: 2,
       element: 4,
@@ -390,7 +411,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2404,
+      index: -47104,
       name: t('spell.dff.flameBlade', 'Flame Blade'),
       rangeType: 0,
       element: 0,
@@ -410,7 +431,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2405,
+      index: -47105,
       name: t('spell.dff.oakflesh', 'Oakflesh'),
       rangeType: 0,
       element: 4,
@@ -430,7 +451,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2406,
+      index: -47106,
       name: t('spell.dff.ebonyflesh', 'Ebonyflesh'),
       rangeType: 0,
       element: 4,
@@ -450,7 +471,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2407,
+      index: -47107,
       name: t('spell.dff.feather', 'Feather'),
       rangeType: 0,
       element: 4,
@@ -470,7 +491,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2408,
+      index: -47108,
       name: t('spell.dff.hearthsEmbrace', "Hearth's Embrace"),
       rangeType: 0,
       element: 4,
@@ -490,7 +511,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2409,
+      index: -47109,
       name: t('spell.dff.flameCloak', 'Flame Cloak'),
       rangeType: 0,
       element: 0,
@@ -510,7 +531,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2410,
+      index: -47110,
       name: t('spell.dff.frostCloak', 'Frost Cloak'),
       rangeType: 0,
       element: 1,
@@ -530,7 +551,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2411,
+      index: -47111,
       name: t('spell.dff.arcaneHarvest', 'Arcane Harvest'),
       rangeType: 2,
       element: 4,
@@ -550,7 +571,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2412,
+      index: -47112,
       name: t('spell.dff.blessingOfZenithar', 'Blessing of Zenithar'),
       rangeType: 0,
       element: 4,
@@ -570,7 +591,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2413,
+      index: -47113,
       name: t('spell.dff.martialFocus', 'Martial Focus'),
       rangeType: 0,
       element: 4,
@@ -590,7 +611,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2414,
+      index: -47114,
       name: t('spell.dff.fontOfMagicka', 'Font of Magicka'),
       rangeType: 0,
       element: 4,
@@ -610,7 +631,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2415,
+      index: -47115,
       name: t('spell.dff.sanctuary', 'Sanctuary'),
       rangeType: 0,
       element: 4,
@@ -630,7 +651,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2416,
+      index: -47116,
       name: t('spell.dff.markForDeath', 'Mark for Death'),
       rangeType: 2,
       element: 4,
@@ -650,7 +671,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2417,
+      index: -47117,
       name: t('spell.dff.purgeAfflictions', 'Purge Afflictions'),
       rangeType: 0,
       element: 4,
@@ -665,7 +686,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2418,
+      index: -47118,
       name: t('spell.dff.nightEye', 'Night Eye'),
       rangeType: 0,
       element: 4,
@@ -680,7 +701,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2419,
+      index: -47119,
       name: t('spell.dff.telekineticWave', 'Telekinetic Wave'),
       rangeType: 3,
       element: 4,
@@ -697,7 +718,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2420,
+      index: -47120,
       name: t('spell.dff.turnUndead', 'Turn Undead'),
       rangeType: 3,
       element: 4,
@@ -715,7 +736,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2421,
+      index: -47121,
       name: t('spell.dff.demoralize', 'Demoralize'),
       rangeType: 2,
       element: 4,
@@ -733,7 +754,7 @@ export function builtinExpandedSpells() {
       ],
     }),
     makeExpandedSpell({
-      index: -2422,
+      index: -47122,
       name: t('spell.dff.arcaneSurge', 'Arcane Surge'),
       rangeType: 0,
       element: 4,
@@ -802,16 +823,31 @@ export function registerBuiltinExpandedSpells() {
     resistible: true,
     reflectable: true,
     absorbable: true,
-    saveScaled: true,
-    stackMode: 'renew',
-    onApply: ({ target, spell, duration, magnitude, savePercent, helpers }) => {
-      if (!expandedSpellsEnabled() || savePercent <= 0) return;
-      const effMag = Math.max(10, Math.min(60, Math.round((magnitude * savePercent) / 100)));
-      helpers.pushActive({
-        roundsRemaining: Math.max(1, duration),
-        magnitude: effMag,
-        element: spell?.element ?? 4,
-      });
+    saveScaled: false,
+    stackMode: 'stack',
+    onApply: ({ target, spell, duration, magnitude, out, helpers }) => {
+      if (!expandedSpellsEnabled()) return;
+      if (!(magnitude > 0)) {
+        out.saved = (out.saved ?? 0) + 1;
+        return;
+      }
+      const el = spell?.element ?? 4;
+      const effMag = Math.max(10, Math.min(60, Math.round(magnitude)));
+      const rds = Math.max(1, duration);
+      const inc = (target?.activeEffects ?? []).find(
+        (a) => a && !a.ended && a.kind === 'dffWeakness' && a.element === el,
+      );
+      if (inc) {
+        inc.roundsRemaining = Math.max(Number(inc.roundsRemaining) || 0, rds);
+        inc.magnitude = Math.max(Number(inc.magnitude) || 0, effMag);
+        out.continuous++;
+      } else {
+        helpers.pushActive({
+          roundsRemaining: rds,
+          magnitude: effMag,
+          element: el,
+        });
+      }
       computeEntityMods(target);
     },
     onExpire: ({ target }) => computeEntityMods(target),
@@ -856,7 +892,7 @@ export function registerBuiltinExpandedSpells() {
     reflectable: false,
     absorbable: false,
     saveScaled: false,
-    stackMode: 'renew',
+    stackMode: 'replace',
     onApply: ({ spell, duration, magnitude, helpers }) => {
       if (!expandedSpellsEnabled()) return;
       helpers.pushActive({
@@ -1066,7 +1102,7 @@ export function registerBuiltinExpandedSpells() {
     reflectable: false,
     absorbable: false,
     saveScaled: false,
-    stackMode: 'renew',
+    stackMode: 'replace',
     onApply: ({ target, spell, duration, magnitude, helpers }) => {
       if (!expandedSpellsEnabled()) return;
       helpers.pushActive({
@@ -1123,8 +1159,12 @@ export function registerBuiltinExpandedSpells() {
     absorbable: true,
     saveScaled: false,
     stackMode: 'renew',
-    onApply: ({ duration, magnitude, savePercent, helpers }) => {
-      if (!expandedSpellsEnabled() || savePercent <= 0) return;
+    onApply: ({ duration, magnitude, out, helpers }) => {
+      if (!expandedSpellsEnabled()) return;
+      if (!(magnitude > 0)) {
+        out.saved = (out.saved ?? 0) + 1;
+        return;
+      }
       helpers.pushActive({
         roundsRemaining: Math.max(1, duration),
         magnitude: Math.max(5, Math.min(80, Math.round(magnitude))),
@@ -1369,11 +1409,15 @@ export function registerBuiltinExpandedSpells() {
     resistible: true,
     reflectable: true,
     absorbable: true,
-    saveScaled: true,
+    saveScaled: false,
     stackMode: 'renew',
-    onApply: ({ target, duration, magnitude, savePercent, helpers }) => {
-      if (!expandedSpellsEnabled() || savePercent <= 0) return;
-      const effMag = Math.max(10, Math.min(45, Math.round((magnitude * savePercent) / 100)));
+    onApply: ({ target, duration, magnitude, out, helpers }) => {
+      if (!expandedSpellsEnabled()) return;
+      if (!(magnitude > 0)) {
+        out.saved = (out.saved ?? 0) + 1;
+        return;
+      }
+      const effMag = Math.max(10, Math.min(45, Math.round(magnitude)));
       helpers.pushActive({
         roundsRemaining: Math.max(1, duration),
         magnitude: effMag,
@@ -1420,19 +1464,26 @@ export function registerBuiltinExpandedSpells() {
     reflectable: false,
     absorbable: false,
     saveScaled: false,
-    onApply: ({ target, chanceOk, helpers }) => {
-      if (!expandedSpellsEnabled() || !chanceOk || !target) return;
+    onApply: ({ target, chanceOk, out, helpers }) => {
+      if (!expandedSpellsEnabled() || !target) return;
+      if (!chanceOk) {
+        out.chanceFailed = (out.chanceFailed ?? 0) + 1;
+        return;
+      }
       cureAllOfKind(target, 'poison');
       cureDiseasesInfectionsLast(target);
       cureParalyzation(target);
       cureAllOfKind(target, 'silenced');
       cureAllOfKind(target, 'drainAttribute');
+      cureAllOfKind(target, 'transferAttribute');
       cureAllOfKind(target, 'continuousDamage');
       cureAllOfKind(target, 'continuousDamageFatigue');
       cureAllOfKind(target, 'continuousDamageSpellPoints');
       cureAllOfKind(target, 'chronoSlow');
       cureAllOfKind(target, 'dffWeakness');
       cureAllOfKind(target, 'dffMarkedForDeath');
+      cureAllOfKind(target, 'dffTurned');
+      cureAllOfKind(target, 'dffDemoralized');
       computeEntityMods(target);
       helpers.say(t('spell.dff.purge.done', 'Your body and spirit are cleansed of afflictions.'));
     },
@@ -1514,28 +1565,34 @@ export function registerBuiltinExpandedSpells() {
     resistible: true,
     reflectable: true,
     absorbable: true,
-    saveScaled: true,
-    onApply: ({ caster, target, magnitude, savePercent, ctx, helpers }) => {
-      if (!expandedSpellsEnabled() || savePercent <= 0) return;
-      const dmg = Math.max(1, Math.round((magnitude * 0.2 * savePercent) / 100));
+    saveScaled: false,
+    onApply: ({ caster, target, magnitude, out, ctx, helpers }) => {
+      if (!expandedSpellsEnabled()) return;
+      if (!(magnitude > 0)) {
+        out.saved = (out.saved ?? 0) + 1;
+        return;
+      }
+      const dmg = Math.max(1, Math.round(magnitude * 0.2));
       if (dmg > 0) helpers.hurtTarget(dmg);
       const ai = ctx?.foe?.ai;
       if (!ai) return;
-      const foeFeet = ai.feet;
-      const origin = playerDoor()?.feet?.() ?? caster?.ai?.feet;
-      let nx = 0;
-      let nz = 1;
-      if (isVec3(foeFeet) && isVec3(origin)) {
-        const dx = foeFeet[0] - origin[0];
-        const dz = foeFeet[2] - origin[2];
-        const len = Math.hypot(dx, dz);
-        if (len > 0.001) {
-          nx = dx / len;
-          nz = dz / len;
+      if (!target?.staffBoss && !target?.apotheosisAvatar) {
+        const foeFeet = ai.feet;
+        const origin = playerDoor()?.feet?.() ?? caster?.ai?.feet;
+        let nx = 0;
+        let nz = 1;
+        if (isVec3(foeFeet) && isVec3(origin)) {
+          const dx = foeFeet[0] - origin[0];
+          const dz = foeFeet[2] - origin[2];
+          const len = Math.hypot(dx, dz);
+          if (len > 0.001) {
+            nx = dx / len;
+            nz = dz / len;
+          }
         }
+        ai.knockbackSpeed = Math.max(Number(ai.knockbackSpeed) || 0, Math.min(11, 4.5 + magnitude * 0.12));
+        ai.knockbackDir = [nx, 0, nz];
       }
-      ai.knockbackSpeed = Math.max(Number(ai.knockbackSpeed) || 0, Math.min(11, 4.5 + magnitude * 0.12));
-      ai.knockbackDir = [nx, 0, nz];
       forceStaggerFoe(ai, target, Math.min(2.2, 0.8 + magnitude * 0.025));
     },
   });
@@ -1554,7 +1611,7 @@ export function registerBuiltinExpandedSpells() {
       descDefault: 'Drives undead creatures to flee in terror.',
       tipId: 'spell.dff.tip.turnUndead',
       tipDefault: 'Turned: fleeing from holy force.',
-      matches: (target) => enemyGroupOf(target?.mobileType ?? target?.careerIndex) === NEARBY.Undead,
+      matches: isUndeadFoe,
     },
     {
       key: EXPANDED_EFFECT_KEYS.Demoralize,
@@ -1568,8 +1625,7 @@ export function registerBuiltinExpandedSpells() {
       descDefault: 'Instills panic in living foes, forcing them to flee.',
       tipId: 'spell.dff.tip.demoralize',
       tipDefault: 'Demoralized: fleeing in panic.',
-      matches: (target) =>
-        enemyGroupOf(target?.mobileType ?? target?.careerIndex) !== NEARBY.Undead && !target?.staffBoss,
+      matches: isLivingFoe,
     },
   ];
   for (const fd of fearDefs) {
@@ -1601,11 +1657,18 @@ export function registerBuiltinExpandedSpells() {
       resistible: true,
       reflectable: true,
       absorbable: true,
-      saveScaled: false,
+      saveScaled: true,
       stackMode: 'renew',
-      onApply: ({ caster, target, duration, chanceOk, savePercent, ctx, helpers }) => {
-        if (!expandedSpellsEnabled() || !chanceOk || savePercent <= 0) return;
-        if (!fd.matches(target)) return;
+      onApply: ({ caster, target, duration, chanceOk, savePercent, out, ctx, helpers }) => {
+        if (!expandedSpellsEnabled() || !fd.matches(target)) return;
+        if (!chanceOk) {
+          out.chanceFailed = (out.chanceFailed ?? 0) + 1;
+          return;
+        }
+        if (savePercent <= 0) {
+          out.saved = (out.saved ?? 0) + 1;
+          return;
+        }
         helpers.pushActive({ roundsRemaining: Math.max(1, duration) });
         const ai = ctx?.foe?.ai;
         if (typeof ai?.flee === 'function') {
@@ -1672,6 +1735,10 @@ export function registerBuiltinExpandedSpells() {
   registerEndableKind('dffArcaneSurge');
   registerBeneficialEffectKey(EXPANDED_EFFECT_KEYS.ArcaneSurge);
 
+  for (const kind of EXPANDED_ACTIVE_KINDS) {
+    registerModEffectKind(kind, expandedSpellsEnabled);
+  }
+
   if (!_wired) {
     _wired = true;
 
@@ -1725,6 +1792,7 @@ export function registerBuiltinExpandedSpells() {
       if (_retaliating || !expandedSpellsEnabled()) return;
       if (!hit || !(damage > 0) || !target?.isPlayer || target.peer) return;
       if (!attacker || attacker === target || attacker.isPlayer) return;
+      if (attacker.dead || !((attacker.health ?? 0) > 0)) return;
       if (
         weapon?.templateIndex === WEAPONS.Short_Bow ||
         weapon?.templateIndex === WEAPONS.Long_Bow ||

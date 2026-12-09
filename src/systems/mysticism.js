@@ -307,6 +307,9 @@ export function dispelBundle(entity, bundleId, { selfCast = false, roll01 = 0, c
   }
   entity.activeEffects = list.filter((a) => a.bundleId !== bundleId);
   computeEntityMods(entity);
+  if (Number.isFinite(entity?.magicka) && Number.isFinite(entity?.maxMagicka) && entity.magicka > entity.maxMagicka) {
+    entity.magicka = entity.maxMagicka;
+  }
   return { removed: doomed.length, alert: 'dispelMagicSuccess' };
 }
 
