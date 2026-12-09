@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: o provincie sălbatică și periculoasă. Dușmanii s
 wild.zone.enter,"Intri în {zone}, o provincie sălbatică și periculoasă. Aici dușmanii sunt de patru ori mai puternici."
 wild.zone.revenantOne,"În Cyrodiil doar un strigoi poate merge alături de tine."
 wild.zone.unstuckOut,"/unstuck nu funcționează în aer liber în Cyrodiil."
+features.dffExpandedSpells.title,Efecte de vrăji extinse din lore
+features.dffExpandedSpells.note,Adaugă 16 efecte de vrăji și 22 de vrăji în toate cele 6 școli clasice de magie. Activ implicit; sigur pentru salvări.
+element.fire,Foc
+element.frost,Îngheț
+element.poison,Otravă
+element.shock,Șoc
+element.magic,Magie
+spellGroup.dff.destruction,Distrugere
+spellGroup.dff.alteration,Alterare
+spellGroup.dff.thaumaturgy,Taumaturgie
+spellGroup.dff.mysticism,Misticism
+spellGroup.dff.restoration,Restaurare
+spellGroup.dff.illusion,Iluzie
+spell.dff.weaknessFire,Slăbiciune la foc
+spell.dff.weaknessFrost,Slăbiciune la îngheț
+spell.dff.weaknessMagic,Slăbiciune la magie
+spell.dff.flameBlade,Lamă de foc
+spell.dff.oakflesh,Piele de stejar
+spell.dff.ebonyflesh,Piele de abanos
+spell.dff.feather,Pană
+spell.dff.hearthsEmbrace,Îmbrățișarea vetrei
+spell.dff.flameCloak,Mantia flăcărilor
+spell.dff.frostCloak,Mantia înghețului
+spell.dff.arcaneHarvest,Recoltă arcană
+spell.dff.blessingOfZenithar,Binecuvântarea lui Zenithar
+spell.dff.martialFocus,Concentrare marțială
+spell.dff.fontOfMagicka,Izvor de magicka
+spell.dff.sanctuary,Sanctuar
+spell.dff.markForDeath,Semnul morții
+spell.dff.purgeAfflictions,Curățarea suferințelor
+spell.dff.nightEye,Ochi de noapte
+spell.dff.telekineticWave,Undă telekinetică
+spell.dff.turnUndead,Alungarea strigoilor
+spell.dff.demoralize,Demoralizare
+spell.dff.arcaneSurge,Val arcan
+spell.dff.fx.weakness,Slăbiciune elementală
+spell.dff.fx.weakness.desc,Scade rezistența țintei și crește daunele magice elementale.
+spell.dff.fx.elementalWeapon,Armă elementală
+spell.dff.fx.elementalWeapon.desc,Înzestrează loviturile cu daune elementale suplimentare.
+spell.dff.fx.stoneskin,Armură de mag
+spell.dff.fx.stoneskin.desc,"Întărește pielea ca piatra, oferind armură pe tot corpul."
+spell.dff.fx.feather,Pană
+spell.dff.fx.feather.desc,"Ușurează povara, crescând capacitatea de transport."
+spell.dff.fx.climateWard,Protecție climatică
+spell.dff.fx.climateWard.desc,"Protejează de frig și căldură, usucă hainele și reduce oboseala."
+spell.dff.fx.elementalCloak,Mantie elementală
+spell.dff.fx.elementalCloak.desc,Înconjoară cu o aură ce oferă rezistență și lovește atacatorii.
+spell.dff.fx.arcaneHarvest,Recoltă arcană
+spell.dff.fx.arcaneHarvest.desc,Marchează un inamic: uciderea lui reface magicka.
+spell.dff.fx.fortifyMartial,Fortificare luptă
+spell.dff.fx.fortifyStealth,Fortificare furișare
+spell.dff.fx.fortifySpeech,Fortificare elocvență
+spell.dff.fx.fortifyLore,Fortificare atletism
+spell.dff.fx.fortifySkill.desc,Crește temporar abilitățile non-magice din această disciplină.
+spell.dff.fx.fortifyMagicka,Fortificare magicka
+spell.dff.fx.fortifyMagicka.desc,Crește temporar rezerva maximă de magicka.
+spell.dff.fx.sanctuary,Sanctuar
+spell.dff.fx.sanctuary.desc,"Distorsionează silueta, reducând daunele și crescând Agilitatea."
+spell.dff.fx.markedForDeath,Semnul morții
+spell.dff.fx.markedForDeath.desc,Fracturează armura țintei și crește daunele fizice.
+spell.dff.fx.purge,Curățarea suferințelor
+spell.dff.fx.purge.desc,"Curăță otrava, bolile, paralizia, tăcerea și blestemele."
+spell.dff.fx.nightEye,Ochi de noapte
+spell.dff.fx.nightEye.desc,Oferă vedere clară în întuneric fără lumină vizibilă.
+spell.dff.fx.forcePush,Împingere de forță
+spell.dff.fx.forcePush.desc,Împinge inamicii înapoi și îi dezechilibrează.
+spell.dff.fx.turnUndead,Alungarea strigoilor
+spell.dff.fx.turnUndead.desc,Pune strigoii pe fugă cu groază.
+spell.dff.fx.demoralize,Demoralizare
+spell.dff.fx.demoralize.desc,"Insuflă panică inamicilor vii, forțându-i să fugă."
+spell.dff.fx.arcaneSurge,Val arcan
+spell.dff.fx.arcaneSurge.desc,"Accelerează lansarea, crește puterea și străpunge rezistența."
+spell.dff.tip.weakness,Slăbiciune ({el}): -{mag}% rezistență și +{mag}% daune magice.
+spell.dff.tip.elementalWeapon,Armă elementală ({el}): +{dmg} daune bonus.
+spell.dff.tip.stoneskin,Armură de mag: +{ar} armură pe toate părțile corpului.
+spell.dff.tip.feather,Pană: +{pct}% capacitate de transport.
+spell.dff.tip.climateWard,"Protecție climatică: +/-{deg}° protecție, -{fat}% oboseală."
+spell.dff.tip.elementalCloak,Mantie elementală ({el}): +{res}% rezistență și {dmg} ripostă.
+spell.dff.tip.arcaneHarvest,Recoltă arcană: uciderea țintei reface {mag} magicka.
+spell.dff.tip.fortifyMartial,Fortificare luptă: +{mag} la arme și Lovitură critică.
+spell.dff.tip.fortifyStealth,"Fortificare furișare: +{mag} la Furișare, Sparge-lacăte și Esiv."
+spell.dff.tip.fortifySpeech,"Fortificare elocvență: +{mag} la Comerț, Etichetă și Stradă."
+spell.dff.tip.fortifyLore,"Fortificare atletism: +{mag} la Medicină, Alergare, Sărituri și Înot."
+spell.dff.tip.fortifyMagicka,Fortificare magicka: +{mag} magicka maximă.
+spell.dff.tip.sanctuary,Sanctuar: -{pct}% daune fizice și +{agi} Agilitate.
+spell.dff.tip.markedForDeath,Semnul morții: armură redusă și +{pct}% daune fizice.
+spell.dff.tip.nightEye,Ochi de noapte: vedere sporită în întuneric fără lumină vizibilă.
+spell.dff.tip.turnUndead,Alungat: fuge de puterea sfântă.
+spell.dff.tip.demoralize,Demoralizat: fuge în panică.
+spell.dff.tip.arcaneSurge,"Val arcan: +{spd}% viteză, +{pwr}% putere, +{prc} străpungere."
+spell.dff.arcaneHarvest.gain,Recolta arcană reface {n} magicka.
+spell.dff.purge.done,Corpul și spiritul tău sunt curățate de suferințe.

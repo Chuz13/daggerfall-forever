@@ -35,6 +35,7 @@ import { sharedCartographySpell } from '../systems/party/partyMap.js';   // PART
 import { builtinChainSpells } from '../systems/spell/chainSpell.js';
 import { chronomancyEnabled, builtinChronomancySpells } from '../systems/skills/builtinChronomancy.js';
 import { conjurationEnabled, builtinConjurationSpells } from '../systems/skills/builtinConjuration.js';
+import { expandedSpellsEnabled, builtinExpandedSpells } from '../systems/spell/builtinExpandedSpells.js';
 import { getModOfferedSpells } from '../systems/mods/modDataSync.js';
 import { signatureOffers } from '../systems/signatureSpells.js';   // SCHOOLS3: a path's signature spell on the Buy Spells shelf
 import { isOnlinePage } from '../systems/online/onlineLane.js';   // RESURRECT1: the shelf's online arm
@@ -6865,6 +6866,7 @@ export function createWorldModes(host) {
             ...builtinChainSpells(),
             ...(chronomancyEnabled() ? builtinChronomancySpells() : []),
             ...(conjurationEnabled() ? builtinConjurationSpells() : []),
+            ...(expandedSpellsEnabled() ? builtinExpandedSpells() : []),
             ...modOffers,
           ];
         },

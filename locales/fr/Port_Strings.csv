@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone} : une province sauvage et périlleuse. Les ennemis y s
 wild.zone.enter,"Vous entrez dans {zone}, une province sauvage et périlleuse. Les ennemis y sont quatre fois plus forts."
 wild.zone.revenantOne,"Un seul revenant peut marcher à vos côtés en Cyrodiil."
 wild.zone.unstuckOut,"/unstuck ne fonctionne pas en plein air en Cyrodiil."
+features.dffExpandedSpells.title,Effets de sorts étendus du lore
+features.dffExpandedSpells.note,Ajoute 16 effets de sorts fidèles au lore et 22 sorts dans les 6 écoles classiques. Activé par défaut ; sans risque pour les sauvegardes.
+element.fire,Feu
+element.frost,Givre
+element.poison,Poison
+element.shock,Foudre
+element.magic,Magie
+spellGroup.dff.destruction,Destruction
+spellGroup.dff.alteration,Altération
+spellGroup.dff.thaumaturgy,Thaumaturgie
+spellGroup.dff.mysticism,Mysticisme
+spellGroup.dff.restoration,Guérison
+spellGroup.dff.illusion,Illusion
+spell.dff.weaknessFire,Vulnérabilité au feu
+spell.dff.weaknessFrost,Vulnérabilité au givre
+spell.dff.weaknessMagic,Vulnérabilité à la magie
+spell.dff.flameBlade,Lame de flamme
+spell.dff.oakflesh,Corps de chêne
+spell.dff.ebonyflesh,Corps d’ébonite
+spell.dff.feather,Plume
+spell.dff.hearthsEmbrace,Étreinte du foyer
+spell.dff.flameCloak,Manteau de flammes
+spell.dff.frostCloak,Manteau de givre
+spell.dff.arcaneHarvest,Moisson arcanique
+spell.dff.blessingOfZenithar,Bénédiction de Zénithar
+spell.dff.martialFocus,Concentration martiale
+spell.dff.fontOfMagicka,Source de magie
+spell.dff.sanctuary,Sanctuaire
+spell.dff.markForDeath,Marque de mort
+spell.dff.purgeAfflictions,Purge des maux
+spell.dff.nightEye,Œil nocturne
+spell.dff.telekineticWave,Onde télékinétique
+spell.dff.turnUndead,Renvoi des morts-vivants
+spell.dff.demoralize,Démoralisation
+spell.dff.arcaneSurge,Afflux arcanique
+spell.dff.fx.weakness,Vulnérabilité élémentaire
+spell.dff.fx.weakness.desc,Réduit la résistance de la cible et augmente les dégâts des sorts élémentaires.
+spell.dff.fx.elementalWeapon,Arme élémentaire
+spell.dff.fx.elementalWeapon.desc,Imprègne les coups d’arme de dégâts élémentaires bonus.
+spell.dff.fx.stoneskin,Armure de mage
+spell.dff.fx.stoneskin.desc,Durcit la peau comme la pierre et augmente la classe d’armure.
+spell.dff.fx.feather,Plume
+spell.dff.fx.feather.desc,Allège votre fardeau et augmente la capacité de charge.
+spell.dff.fx.climateWard,Protection climatique
+spell.dff.fx.climateWard.desc,"Protège du froid et de la chaleur, garde au sec et réduit la fatigue."
+spell.dff.fx.elementalCloak,Manteau élémentaire
+spell.dff.fx.elementalCloak.desc,Entoure le lanceur d’une aura offrant résistance et riposte au corps à corps.
+spell.dff.fx.arcaneHarvest,Moisson arcanique
+spell.dff.fx.arcaneHarvest.desc,Marque un ennemi : le tuer avant la fin restaure de la magie.
+spell.dff.fx.fortifyMartial,Renfort martial
+spell.dff.fx.fortifyStealth,Renfort de furtivité
+spell.dff.fx.fortifySpeech,Renfort d’éloquence
+spell.dff.fx.fortifyLore,Renfort d’athlétisme
+spell.dff.fx.fortifySkill.desc,Augmente temporairement les compétences non magiques de cette discipline.
+spell.dff.fx.fortifyMagicka,Augmentation de magie
+spell.dff.fx.fortifyMagicka.desc,Augmente temporairement votre réserve maximale de magie.
+spell.dff.fx.sanctuary,Sanctuaire
+spell.dff.fx.sanctuary.desc,"Déforme votre silhouette, réduisant les dégâts des armes et augmentant l’Agilité."
+spell.dff.fx.markedForDeath,Marque de mort
+spell.dff.fx.markedForDeath.desc,Brise l’armure de la cible et augmente les dégâts physiques subis.
+spell.dff.fx.purge,Purge des maux
+spell.dff.fx.purge.desc,"Guérit poison, maladie, paralysie, silence, drain et malédictions."
+spell.dff.fx.nightEye,Œil nocturne
+spell.dff.fx.nightEye.desc,Offre une vision claire dans le noir sans émettre de lumière.
+spell.dff.fx.forcePush,Poussée de force
+spell.dff.fx.forcePush.desc,Repousse les ennemis par une onde de choc et les étourdit.
+spell.dff.fx.turnUndead,Renvoi des morts-vivants
+spell.dff.fx.turnUndead.desc,Met les morts-vivants en fuite.
+spell.dff.fx.demoralize,Démoralisation
+spell.dff.fx.demoralize.desc,Sème la panique chez les vivants et les force à fuir.
+spell.dff.fx.arcaneSurge,Afflux arcanique
+spell.dff.fx.arcaneSurge.desc,"Accélère l’incantation, renforce la puissance et perce la résistance."
+spell.dff.tip.weakness,Vulnérabilité ({el}) : -{mag}% résistance et +{mag}% dégâts des sorts.
+spell.dff.tip.elementalWeapon,Arme élémentaire ({el}) : +{dmg} dégâts bonus.
+spell.dff.tip.stoneskin,Armure de mage : +{ar} d’armure sur tout le corps.
+spell.dff.tip.feather,Plume : +{pct}% capacité de charge.
+spell.dff.tip.climateWard,"Protection climatique : +/-{deg}° d’abri, -{fat}% de fatigue."
+spell.dff.tip.elementalCloak,Manteau élémentaire ({el}) : +{res}% résistance et {dmg} riposte.
+spell.dff.tip.arcaneHarvest,Moisson arcanique : tuer cette cible restaure {mag} magie.
+spell.dff.tip.fortifyMartial,Renfort martial : +{mag} aux armes et Coup critique.
+spell.dff.tip.fortifyStealth,"Renfort de furtivité : +{mag} en Discrétion, Crochetage et Esquive."
+spell.dff.tip.fortifySpeech,"Renfort d’éloquence : +{mag} en Marchandage, Étiquette et Rue."
+spell.dff.tip.fortifyLore,"Renfort d’athlétisme : +{mag} en Médecine, Course, Saut et Natation."
+spell.dff.tip.fortifyMagicka,Augmentation de magie : +{mag} magie maximale.
+spell.dff.tip.sanctuary,Sanctuaire : -{pct}% dégâts physiques et +{agi} Agilité.
+spell.dff.tip.markedForDeath,Marque de mort : armure réduite et +{pct}% dégâts physiques.
+spell.dff.tip.nightEye,Œil nocturne : vision améliorée dans le noir sans lumière visible.
+spell.dff.tip.turnUndead,Renvoi : fuit la force sacrée.
+spell.dff.tip.demoralize,Démoralisé : fuit en panique.
+spell.dff.tip.arcaneSurge,"Afflux arcanique : +{spd}% vitesse, +{pwr}% puissance, +{prc} pénétration."
+spell.dff.arcaneHarvest.gain,Moisson arcanique restaure {n} points de magie.
+spell.dff.purge.done,Votre corps et votre esprit sont purifiés.

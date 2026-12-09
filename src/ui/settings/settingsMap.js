@@ -557,6 +557,7 @@ export const CATEGORIES = Object.freeze([
       'feat:dff-armor-skills',
       'feat:dff-chronomancy',
       'feat:dff-conjuration',
+      'feat:dff-expanded-spells',
     ]),
   ]),
 ]);

@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}：蛮荒而凶险的省份。这里的敌人强四倍�
 wild.zone.enter,"你进入了{zone}，这是一片蛮荒而凶险的省份。这里的敌人强四倍。"
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
+features.dffExpandedSpells.title,扩展背景法术效果
+features.dffExpandedSpells.note,为全部6个经典魔法学派添加16种符合背景的法术效果与22个法术。默认开启；切换不影响存档安全。
+element.fire,火焰
+element.frost,冰霜
+element.poison,毒素
+element.shock,闪电
+element.magic,魔法
+spellGroup.dff.destruction,毁灭
+spellGroup.dff.alteration,变化
+spellGroup.dff.thaumaturgy,奇术
+spellGroup.dff.mysticism,神秘
+spellGroup.dff.restoration,恢复
+spellGroup.dff.illusion,幻术
+spell.dff.weaknessFire,火焰虚弱
+spell.dff.weaknessFrost,冰霜虚弱
+spell.dff.weaknessMagic,魔法虚弱
+spell.dff.flameBlade,烈焰之刃
+spell.dff.oakflesh,橡木甲
+spell.dff.ebonyflesh,乌木甲
+spell.dff.feather,羽落术
+spell.dff.hearthsEmbrace,炉火拥抱
+spell.dff.flameCloak,烈焰斗篷
+spell.dff.frostCloak,冰霜斗篷
+spell.dff.arcaneHarvest,奥术收割
+spell.dff.blessingOfZenithar,泽尼萨尔的祝福
+spell.dff.martialFocus,武技专注
+spell.dff.fontOfMagicka,魔力之泉
+spell.dff.sanctuary,庇护所
+spell.dff.markForDeath,死亡印记
+spell.dff.purgeAfflictions,净化灾厄
+spell.dff.nightEye,夜眼
+spell.dff.telekineticWave,念力冲击波
+spell.dff.turnUndead,驱散不死
+spell.dff.demoralize,士气低落
+spell.dff.arcaneSurge,奥术涌动
+spell.dff.fx.weakness,元素虚弱
+spell.dff.fx.weakness.desc,降低目标对应元素抗性并提高其受到的元素法术伤害。
+spell.dff.fx.elementalWeapon,元素武器
+spell.dff.fx.elementalWeapon.desc,为武器攻击附带额外的元素伤害。
+spell.dff.fx.stoneskin,法师护甲
+spell.dff.fx.stoneskin.desc,使皮肤如岩石般坚硬，提升全身护甲值。
+spell.dff.fx.feather,羽落术
+spell.dff.fx.feather.desc,减轻负重，提升最大携带上限。
+spell.dff.fx.climateWard,气候结界
+spell.dff.fx.climateWard.desc,抵御严寒酷暑、保持衣物干燥并减少疲劳消耗。
+spell.dff.fx.elementalCloak,元素斗篷
+spell.dff.fx.elementalCloak.desc,以元素灵气护体，提供抗性并对近战攻击者造成反伤。
+spell.dff.fx.arcaneHarvest,奥术收割
+spell.dff.fx.arcaneHarvest.desc,标记敌人，在持续时间内击杀可恢复法力。
+spell.dff.fx.fortifyMartial,强化武技
+spell.dff.fx.fortifyStealth,强化潜行
+spell.dff.fx.fortifySpeech,强化口才
+spell.dff.fx.fortifyLore,强化运动
+spell.dff.fx.fortifySkill.desc,临时提升该领域的非魔法技能。
+spell.dff.fx.fortifyMagicka,强化法力
+spell.dff.fx.fortifyMagicka.desc,临时提升最大法力上限。
+spell.dff.fx.sanctuary,庇护所
+spell.dff.fx.sanctuary.desc,扭曲身形，降低受到的武器伤害并提升敏捷。
+spell.dff.fx.markedForDeath,死亡印记
+spell.dff.fx.markedForDeath.desc,击碎目标护甲并提高其受到的物理伤害。
+spell.dff.fx.purge,净化灾厄
+spell.dff.fx.purge.desc,一次性清除毒素、疾病、麻痹、沉默、吸取和诅咒。
+spell.dff.fx.nightEye,夜眼
+spell.dff.fx.nightEye.desc,在黑暗中获得清晰视野且不会发出可见光源。
+spell.dff.fx.forcePush,念力推击
+spell.dff.fx.forcePush.desc,用念力冲击波击退敌人，使其踉跄并造成少量伤害。
+spell.dff.fx.turnUndead,驱散不死
+spell.dff.fx.turnUndead.desc,使不死生物在恐惧中逃跑。
+spell.dff.fx.demoralize,士气低落
+spell.dff.fx.demoralize.desc,使活体敌人陷入恐慌并逃跑。
+spell.dff.fx.arcaneSurge,奥术涌动
+spell.dff.fx.arcaneSurge.desc,加快施法速度、提升法术威力并穿透目标魔法抗性。
+spell.dff.tip.weakness,虚弱 ({el})：抗性 -{mag}%，承受法术伤害 +{mag}%。
+spell.dff.tip.elementalWeapon,元素武器 ({el})：武器命中附加 +{dmg} 伤害。
+spell.dff.tip.stoneskin,法师护甲：全身护甲值 +{ar}。
+spell.dff.tip.feather,羽落术：负重上限 +{pct}%。
+spell.dff.tip.climateWard,气候结界：+/-{deg}度抗性，疲劳消耗 -{fat}%。
+spell.dff.tip.elementalCloak,元素斗篷 ({el})：抗性 +{res}%，近战反伤 {dmg}。
+spell.dff.tip.arcaneHarvest,奥术收割：击杀目标恢复 {mag} 法力。
+spell.dff.tip.fortifyMartial,强化武技：武器与暴击技能 +{mag}。
+spell.dff.tip.fortifyStealth,强化潜行：潜行、开锁、闪避等技能 +{mag}。
+spell.dff.tip.fortifySpeech,强化口才：交易、礼仪与市井技能 +{mag}。
+spell.dff.tip.fortifyLore,强化运动：医术、奔跑、跳跃与游泳 +{mag}。
+spell.dff.tip.fortifyMagicka,强化法力：最大法力 +{mag}。
+spell.dff.tip.sanctuary,庇护所：受到物理伤害 -{pct}%，敏捷 +{agi}。
+spell.dff.tip.markedForDeath,死亡印记：护甲降低，承受物理伤害 +{pct}%。
+spell.dff.tip.nightEye,夜眼：黑暗中视野增强且不暴露光源。
+spell.dff.tip.turnUndead,被驱散：正逃离神圣力量。
+spell.dff.tip.demoralize,士气低落：正惊慌逃跑。
+spell.dff.tip.arcaneSurge,奥术涌动：施法速度 +{spd}%，法术威力 +{pwr}%，法术穿透 +{prc}。
+spell.dff.arcaneHarvest.gain,奥术收割恢复了 {n} 点法力。
+spell.dff.purge.done,你的身心已从灾厄中净化。

@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: vahşi ve tehlikeli bir bölge. Düşmanlar dört kat
 wild.zone.enter,"{zone} bölgesine giriyorsun, vahşi ve tehlikeli bir bölge. Buradaki düşmanlar dört kat güçlü."
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
+features.dffExpandedSpells.title,Genişletilmiş Lore Büyü Etkileri
+features.dffExpandedSpells.note,Tüm 6 klasik büyü okuluna 16 lore uyumlu büyü efekti ve 22 büyü ekler. Varsayılan olarak açık; kayıtlar için güvenlidir.
+element.fire,Ateş
+element.frost,Buz
+element.poison,Zehir
+element.shock,Şok
+element.magic,Büyü
+spellGroup.dff.destruction,Yıkım
+spellGroup.dff.alteration,Değişim
+spellGroup.dff.thaumaturgy,Tomaturji
+spellGroup.dff.mysticism,Mistisizm
+spellGroup.dff.restoration,Yenileme
+spellGroup.dff.illusion,İllüzyon
+spell.dff.weaknessFire,Ateşe Zayıflık
+spell.dff.weaknessFrost,Buza Zayıflık
+spell.dff.weaknessMagic,Büyüye Zayıflık
+spell.dff.flameBlade,Alev Kılıcı
+spell.dff.oakflesh,Meşe Derisi
+spell.dff.ebonyflesh,Abanoz Derisi
+spell.dff.feather,Tüy
+spell.dff.hearthsEmbrace,Ocak Kucağı
+spell.dff.flameCloak,Alev Pelerini
+spell.dff.frostCloak,Buz Pelerini
+spell.dff.arcaneHarvest,Gizemli Hasat
+spell.dff.blessingOfZenithar,Zenithar Kutsaması
+spell.dff.martialFocus,Savaş Odağı
+spell.dff.fontOfMagicka,Magicka Pınarı
+spell.dff.sanctuary,Sığınak
+spell.dff.markForDeath,Ölüm İşareti
+spell.dff.purgeAfflictions,İlletleri Arındır
+spell.dff.nightEye,Gece Gözü
+spell.dff.telekineticWave,Telekinetik Dalga
+spell.dff.turnUndead,Hortlakları Kov
+spell.dff.demoralize,Moral Bozukluğu
+spell.dff.arcaneSurge,Gizemli Patlama
+spell.dff.fx.weakness,Element Zayıflığı
+spell.dff.fx.weakness.desc,Hedefin direncini düşürür ve alınan büyü hasarını artırır.
+spell.dff.fx.elementalWeapon,Element Silahı
+spell.dff.fx.elementalWeapon.desc,Silah vuruşlarına ek element hasarı ekler.
+spell.dff.fx.stoneskin,Büyücü Zırhı
+spell.dff.fx.stoneskin.desc,Cildi taş gibi sertleştirerek zırh puanı kazandırır.
+spell.dff.fx.feather,Tüy
+spell.dff.fx.feather.desc,Yükünüzü hafifletir ve taşıma kapasitesini artırır.
+spell.dff.fx.climateWard,İklim Koruması
+spell.dff.fx.climateWard.desc,"Soğuk ve sıcaktan korur, kuru tutar ve yorgunluğu azaltır."
+spell.dff.fx.elementalCloak,Element Pelerini
+spell.dff.fx.elementalCloak.desc,Direnç veren ve yakın dövüşçülere hasar yansıtan bir aura oluşturur.
+spell.dff.fx.arcaneHarvest,Gizemli Hasat
+spell.dff.fx.arcaneHarvest.desc,Düşmanı işaretler; öldürülünce magicka yeniler.
+spell.dff.fx.fortifyMartial,Savaşı Güçlendir
+spell.dff.fx.fortifyStealth,Gizliliği Güçlendir
+spell.dff.fx.fortifySpeech,Hitabeti Güçlendir
+spell.dff.fx.fortifyLore,Atletizmi Güçlendir
+spell.dff.fx.fortifySkill.desc,Bu alandaki büyü dışı yetenekleri geçici olarak artırır.
+spell.dff.fx.fortifyMagicka,Magicka Güçlendir
+spell.dff.fx.fortifyMagicka.desc,Azami Magicka havuzunu geçici olarak artırır.
+spell.dff.fx.sanctuary,Sığınak
+spell.dff.fx.sanctuary.desc,"Silueti bozar, silah hasarını azaltır ve Çevikliği artırır."
+spell.dff.fx.markedForDeath,Ölüm İşareti
+spell.dff.fx.markedForDeath.desc,Hedefin zırhını kırar ve alınan fiziksel hasarı artırır.
+spell.dff.fx.purge,İlletleri Arındır
+spell.dff.fx.purge.desc,"Zehir, hastalık, felç, sessizlik ve lanetleri anında temizler."
+spell.dff.fx.nightEye,Gece Gözü
+spell.dff.fx.nightEye.desc,Görünür ışık yaymadan karanlıkta net görüş sağlar.
+spell.dff.fx.forcePush,Güç İtmesi
+spell.dff.fx.forcePush.desc,Düşmanları şok dalgasıyla geri savurur ve sendeletir.
+spell.dff.fx.turnUndead,Hortlakları Kov
+spell.dff.fx.turnUndead.desc,Hortlakları dehşet içinde kaçmaya zorlar.
+spell.dff.fx.demoralize,Moral Bozukluğu
+spell.dff.fx.demoralize.desc,Canlı düşmanlara panik salıp kaçmaya zorlar.
+spell.dff.fx.arcaneSurge,Gizemli Patlama
+spell.dff.fx.arcaneSurge.desc,"Büyü hızını ve gücünü artırır, direnci deler."
+spell.dff.tip.weakness,Zayıflık ({el}): -%{mag} direnç ve +%{mag} büyü hasarı.
+spell.dff.tip.elementalWeapon,Element Silahı ({el}): +{dmg} ek hasar.
+spell.dff.tip.stoneskin,Büyücü Zırhı: Tüm bölgelerde +{ar} Zırh Puanı.
+spell.dff.tip.feather,Tüy: +%{pct} taşıma kapasitesi.
+spell.dff.tip.climateWard,"İklim Koruması: +/-{deg}° koruma, -%{fat} yorgunluk."
+spell.dff.tip.elementalCloak,Element Pelerini ({el}): +%{res} direnç ve {dmg} yakın dövüş hasarı.
+spell.dff.tip.arcaneHarvest,Gizemli Hasat: hedefi öldürmek {mag} Magicka yeniler.
+spell.dff.tip.fortifyMartial,Savaşı Güçlendir: Silah ve Kritik Vuruş yeteneklerine +{mag}.
+spell.dff.tip.fortifyStealth,"Gizliliği Güçlendir: Gizlilik, Kilit Açma ve Kaçınmaya +{mag}."
+spell.dff.tip.fortifySpeech,"Hitabeti Güçlendir: Ticaret, Görgü ve Sokak Bilgisine +{mag}."
+spell.dff.tip.fortifyLore,"Atletizmi Güçlendir: Tıp, Koşu, Zıplama ve Yüzmeye +{mag}."
+spell.dff.tip.fortifyMagicka,Magicka Güçlendir: +{mag} azami Magicka.
+spell.dff.tip.sanctuary,Sığınak: -%{pct} fiziksel hasar ve +{agi} Çeviklik.
+spell.dff.tip.markedForDeath,Ölüm İşareti: düşük zırh ve +%{pct} fiziksel hasar.
+spell.dff.tip.nightEye,Gece Gözü: ışık yaymadan karanlıkta gelişmiş görüş.
+spell.dff.tip.turnUndead,Kovuldu: kutsal güçten kaçıyor.
+spell.dff.tip.demoralize,Morali Bozuk: panikle kaçıyor.
+spell.dff.tip.arcaneSurge,"Gizemli Patlama: +%{spd} hız, +%{pwr} güç, +{prc} delme."
+spell.dff.arcaneHarvest.gain,Gizemli Hasat {n} Magicka yeniliyor.
+spell.dff.purge.done,Bedenin ve ruhun tüm illetlerden arındı.

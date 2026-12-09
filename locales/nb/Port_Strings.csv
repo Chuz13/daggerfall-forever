@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: en vill og farefull provins. Fiender her er fire gang
 wild.zone.enter,"Du går inn i {zone}, en vill og farefull provins. Fiender her er fire ganger så sterke."
 wild.zone.revenantOne,"Bare én gjenganger kan gå ved din side i Cyrodiil."
 wild.zone.unstuckOut,"/unstuck virker ikke utendørs i Cyrodiil."
+features.dffExpandedSpells.title,Utvidede lore-formeleffekter
+features.dffExpandedSpells.note,Legger til 16 lore-tro formeleffekter og 22 formler i alle 6 klassiske magiskoler. På som standard; trygt for lagringer.
+element.fire,Ild
+element.frost,Frost
+element.poison,Gift
+element.shock,Lyn
+element.magic,Magi
+spellGroup.dff.destruction,Ødeleggelse
+spellGroup.dff.alteration,Forandring
+spellGroup.dff.thaumaturgy,Taumaturgi
+spellGroup.dff.mysticism,Mystikk
+spellGroup.dff.restoration,Gjenopprettelse
+spellGroup.dff.illusion,Illusjon
+spell.dff.weaknessFire,Svakhet for ild
+spell.dff.weaknessFrost,Svakhet for frost
+spell.dff.weaknessMagic,Svakhet for magi
+spell.dff.flameBlade,Flammeklinge
+spell.dff.oakflesh,Eikehud
+spell.dff.ebonyflesh,Ebenholthud
+spell.dff.feather,Fjær
+spell.dff.hearthsEmbrace,Gruens favntak
+spell.dff.flameCloak,Flammekappe
+spell.dff.frostCloak,Frostkappe
+spell.dff.arcaneHarvest,Arkan høst
+spell.dff.blessingOfZenithar,Zenithars velsignelse
+spell.dff.martialFocus,Kampfokus
+spell.dff.fontOfMagicka,Magickas kilde
+spell.dff.sanctuary,Helligdom
+spell.dff.markForDeath,Dødsmerke
+spell.dff.purgeAfflictions,Rens lidelser
+spell.dff.nightEye,Nattøye
+spell.dff.telekineticWave,Telekinetisk bølge
+spell.dff.turnUndead,Fordriv vandøde
+spell.dff.demoralize,Demoraliser
+spell.dff.arcaneSurge,Arkan bølge
+spell.dff.fx.weakness,Elementær svakhet
+spell.dff.fx.weakness.desc,Senker målets motstand og øker elementær formelskade.
+spell.dff.fx.elementalWeapon,Elementært våpen
+spell.dff.fx.elementalWeapon.desc,Tilfører ekstra elementær skade til våpenangrep.
+spell.dff.fx.stoneskin,Magikerrustning
+spell.dff.fx.stoneskin.desc,Herder huden som stein og gir rustning på hele kroppen.
+spell.dff.fx.feather,Fjær
+spell.dff.fx.feather.desc,Letter byrden din og øker bæreevnen.
+spell.dff.fx.climateWard,Klimavern
+spell.dff.fx.climateWard.desc,"Beskytter mot kulde og varme, tørker klær og demper tretthet."
+spell.dff.fx.elementalCloak,Elementær kappe
+spell.dff.fx.elementalCloak.desc,Omgir kasteren med en aura som gir motstand og slår tilbake.
+spell.dff.fx.arcaneHarvest,Arkan høst
+spell.dff.fx.arcaneHarvest.desc,Merker en fiende: å drepe den gjenoppretter magicka.
+spell.dff.fx.fortifyMartial,Styrk kamp
+spell.dff.fx.fortifyStealth,Styrk sniking
+spell.dff.fx.fortifySpeech,Styrk talekunst
+spell.dff.fx.fortifyLore,Styrk atletikk
+spell.dff.fx.fortifySkill.desc,Øker midlertidig ikke-magiske ferdigheter i denne disiplinen.
+spell.dff.fx.fortifyMagicka,Styrk magicka
+spell.dff.fx.fortifyMagicka.desc,Øker midlertidig din maksimale magicka.
+spell.dff.fx.sanctuary,Helligdom
+spell.dff.fx.sanctuary.desc,"Forvrenger silhuetten, demper våpenskade og øker Smidighet."
+spell.dff.fx.markedForDeath,Dødsmerke
+spell.dff.fx.markedForDeath.desc,Svekker målets rustning og øker fysisk skade.
+spell.dff.fx.purge,Rens lidelser
+spell.dff.fx.purge.desc,"Fjerner gift, sykdom, lammelse, stillhet og forbannelser."
+spell.dff.fx.nightEye,Nattøye
+spell.dff.fx.nightEye.desc,Gir klart syn i mørke uten synlig lys.
+spell.dff.fx.forcePush,Kraftstøt
+spell.dff.fx.forcePush.desc,Blåser fiender bakover og bringer dem ut av balanse.
+spell.dff.fx.turnUndead,Fordriv vandøde
+spell.dff.fx.turnUndead.desc,Driver vandøde på flukt i redsel.
+spell.dff.fx.demoralize,Demoraliser
+spell.dff.fx.demoralize.desc,Skaper panikk hos levende fiender og tvinger dem på flukt.
+spell.dff.fx.arcaneSurge,Arkan bølge
+spell.dff.fx.arcaneSurge.desc,"Fremskynder kasting, øker kraft og bryter gjennom motstand."
+spell.dff.tip.weakness,Svakhet ({el}): -{mag}% motstand og +{mag}% magisk skade.
+spell.dff.tip.elementalWeapon,Elementært våpen ({el}): +{dmg} bonusskade.
+spell.dff.tip.stoneskin,Magikerrustning: +{ar} rustning på alle kroppsdeler.
+spell.dff.tip.feather,Fjær: +{pct}% bæreevne.
+spell.dff.tip.climateWard,"Klimavern: +/-{deg}° beskyttelse, -{fat}% tretthet."
+spell.dff.tip.elementalCloak,Elementær kappe ({el}): +{res}% motstand og {dmg} gjengjeldelse.
+spell.dff.tip.arcaneHarvest,Arkan høst: drap gjenoppretter {mag} magicka.
+spell.dff.tip.fortifyMartial,Styrk kamp: +{mag} til våpen og Kritisk slag.
+spell.dff.tip.fortifyStealth,"Styrk sniking: +{mag} til Sniking, Dirking og Unnvikelse."
+spell.dff.tip.fortifySpeech,"Styrk talekunst: +{mag} til Handel, Etikette og Gatekunnskap."
+spell.dff.tip.fortifyLore,"Styrk atletikk: +{mag} til Medisin, Løping, Hopping og Svømming."
+spell.dff.tip.fortifyMagicka,Styrk magicka: +{mag} maksimal magicka.
+spell.dff.tip.sanctuary,Helligdom: -{pct}% fysisk skade og +{agi} Smidighet.
+spell.dff.tip.markedForDeath,Dødsmerke: senket rustning og +{pct}% fysisk skade.
+spell.dff.tip.nightEye,Nattøye: forbedret syn i mørke uten synlig lys.
+spell.dff.tip.turnUndead,Fordrevet: flykter fra hellig kraft.
+spell.dff.tip.demoralize,Demoralisert: flykter i panikk.
+spell.dff.tip.arcaneSurge,"Arkan bølge: +{spd}% hastighet, +{pwr}% kraft, +{prc} gjennomtrengning."
+spell.dff.arcaneHarvest.gain,Arkan høst gjenoppretter {n} magicka.
+spell.dff.purge.done,Kroppen og ånden din er renset for lidelser.

@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}：過酷で危険な地域。敵は4倍強くなりま
 wild.zone.enter,"{zone}に入りました。過酷で危険な地域です。敵は4倍強くなります。"
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
+features.dffExpandedSpells.title,拡張ロア魔法効果
+features.dffExpandedSpells.note,6つの古典魔法学派に16のロア準拠効果と22の呪文を追加します。初期状態で有効。セーブデータに影響しません。
+element.fire,炎
+element.frost,氷
+element.poison,毒
+element.shock,雷撃
+element.magic,魔法
+spellGroup.dff.destruction,破壊
+spellGroup.dff.alteration,変性
+spellGroup.dff.thaumaturgy,奇蹟
+spellGroup.dff.mysticism,神秘
+spellGroup.dff.restoration,回復
+spellGroup.dff.illusion,幻惑
+spell.dff.weaknessFire,炎耐性低下
+spell.dff.weaknessFrost,氷耐性低下
+spell.dff.weaknessMagic,魔法耐性低下
+spell.dff.flameBlade,炎の刃
+spell.dff.oakflesh,オークフレッシュ
+spell.dff.ebonyflesh,エボニーフレッシュ
+spell.dff.feather,フェザー
+spell.dff.hearthsEmbrace,炉辺の抱擁
+spell.dff.flameCloak,炎のマント
+spell.dff.frostCloak,氷のマント
+spell.dff.arcaneHarvest,アルケイン・ハーベスト
+spell.dff.blessingOfZenithar,ゼニタールの祝福
+spell.dff.martialFocus,武術集中
+spell.dff.fontOfMagicka,マジカの泉
+spell.dff.sanctuary,サンクチュアリ
+spell.dff.markForDeath,死の標的
+spell.dff.purgeAfflictions,苦痛の浄化
+spell.dff.nightEye,ナイトアイ
+spell.dff.telekineticWave,念動波
+spell.dff.turnUndead,アンデッド退散
+spell.dff.demoralize,戦意喪失
+spell.dff.arcaneSurge,アルケイン・サージ
+spell.dff.fx.weakness,属性耐性低下
+spell.dff.fx.weakness.desc,対象の属性耐性を下げ、受ける属性魔法ダメージを増加させます。
+spell.dff.fx.elementalWeapon,属性武器
+spell.dff.fx.elementalWeapon.desc,武器攻撃に追加の属性ダメージを付与します。
+spell.dff.fx.stoneskin,メイジアーマー
+spell.dff.fx.stoneskin.desc,皮膚を石のように硬化させ、全身の防御力を上げます。
+spell.dff.fx.feather,フェザー
+spell.dff.fx.feather.desc,荷物を軽くし、最大所持重量を増やします。
+spell.dff.fx.climateWard,気候の護り
+spell.dff.fx.climateWard.desc,寒暖から身を守り、衣類を乾かし、疲労を抑えます。
+spell.dff.fx.elementalCloak,属性のマント
+spell.dff.fx.elementalCloak.desc,属性のオーラを纏い、耐性を得て近接攻撃者に反撃します。
+spell.dff.fx.arcaneHarvest,アルケイン・ハーベスト
+spell.dff.fx.arcaneHarvest.desc,敵を標的にし、効果中に倒すとマジカを回復します。
+spell.dff.fx.fortifyMartial,武術強化
+spell.dff.fx.fortifyStealth,隠密強化
+spell.dff.fx.fortifySpeech,話術強化
+spell.dff.fx.fortifyLore,運動強化
+spell.dff.fx.fortifySkill.desc,この分野の非魔法スキルを一時的に上昇させます。
+spell.dff.fx.fortifyMagicka,マジカ上昇
+spell.dff.fx.fortifyMagicka.desc,最大マジカを一時的に増やします。
+spell.dff.fx.sanctuary,サンクチュアリ
+spell.dff.fx.sanctuary.desc,輪郭を歪め、武器ダメージを軽減し敏捷性を上げます。
+spell.dff.fx.markedForDeath,死の標的
+spell.dff.fx.markedForDeath.desc,対象の防具を砕き、受ける物理ダメージを増加させます。
+spell.dff.fx.purge,苦痛の浄化
+spell.dff.fx.purge.desc,毒・病気・麻痺・沈黙・吸収・呪いを一度に浄化します。
+spell.dff.fx.nightEye,ナイトアイ
+spell.dff.fx.nightEye.desc,光を発することなく暗闇ではっきり見えるようになります。
+spell.dff.fx.forcePush,フォースプッシュ
+spell.dff.fx.forcePush.desc,念動波で敵を吹き飛ばし、よろめかせて小ダメージを与えます。
+spell.dff.fx.turnUndead,アンデッド退散
+spell.dff.fx.turnUndead.desc,アンデッドを恐怖で逃走させます。
+spell.dff.fx.demoralize,戦意喪失
+spell.dff.fx.demoralize.desc,生きた敵にパニックを与え逃走させます。
+spell.dff.fx.arcaneSurge,アルケイン・サージ
+spell.dff.fx.arcaneSurge.desc,詠唱速度と魔法威力を上げ、魔法耐性を貫通します。
+spell.dff.tip.weakness,弱体 ({el}): 耐性 -{mag}%、魔法被ダメージ +{mag}%。
+spell.dff.tip.elementalWeapon,属性武器 ({el}): 攻撃命中時 +{dmg} 追加ダメージ。
+spell.dff.tip.stoneskin,メイジアーマー: 全身の防御力 +{ar}。
+spell.dff.tip.feather,フェザー: 所持重量上限 +{pct}%。
+spell.dff.tip.climateWard,気候の護り: +/-{deg}度耐性、疲労消耗 -{fat}%。
+spell.dff.tip.elementalCloak,属性のマント ({el}): 耐性 +{res}%、近接反撃 {dmg}。
+spell.dff.tip.arcaneHarvest,アルケイン・ハーベスト: 倒すとマジカを {mag} 回復。
+spell.dff.tip.fortifyMartial,武術強化: 武器・クリティカルスキル +{mag}。
+spell.dff.tip.fortifyStealth,隠密強化: 隠密・開錠・回避スキル +{mag}。
+spell.dff.tip.fortifySpeech,話術強化: 商業・礼儀・処世スキル +{mag}。
+spell.dff.tip.fortifyLore,運動強化: 医療・走力・跳躍・水泳スキル +{mag}。
+spell.dff.tip.fortifyMagicka,マジカ上昇: 最大マジカ +{mag}。
+spell.dff.tip.sanctuary,サンクチュアリ: 物理ダメージ -{pct}%、敏捷性 +{agi}。
+spell.dff.tip.markedForDeath,死の標的: 防御力低下、物理被ダメージ +{pct}%。
+spell.dff.tip.nightEye,ナイトアイ: 光を発さずに暗視強化中。
+spell.dff.tip.turnUndead,退散中: 聖なる力から逃走中。
+spell.dff.tip.demoralize,戦意喪失: パニックで逃走中。
+spell.dff.tip.arcaneSurge,アルケイン・サージ: 詠唱 +{spd}%、威力 +{pwr}%、貫通 +{prc}。
+spell.dff.arcaneHarvest.gain,アルケイン・ハーベストがマジカを {n} 回復した。
+spell.dff.purge.done,肉体と精神が苦痛から浄化された。

@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: дива и опасна провинция. Враг
 wild.zone.enter,"Влизаш в {zone}, дива и опасна провинция. Тук враговете са четири пъти по-силни."
 wild.zone.revenantOne,"Само един ревенант може да върви до теб в Cyrodiil."
 wild.zone.unstuckOut,"/unstuck не работи на открито в Cyrodiil."
+features.dffExpandedSpells.title,Разширени лор ефекти на заклинанията
+features.dffExpandedSpells.note,Добавя 16 лор ефекта и 22 заклинания за всички 6 класически магически школи. Включено по подразбиране; безопасно за записите.
+element.fire,Огън
+element.frost,Мраз
+element.poison,Отрова
+element.shock,Мълния
+element.magic,Магия
+spellGroup.dff.destruction,Разрушение
+spellGroup.dff.alteration,Промяна
+spellGroup.dff.thaumaturgy,Тауматургия
+spellGroup.dff.mysticism,Мистицизъм
+spellGroup.dff.restoration,Възстановяване
+spellGroup.dff.illusion,Илюзия
+spell.dff.weaknessFire,Уязвимост към огън
+spell.dff.weaknessFrost,Уязвимост към мраз
+spell.dff.weaknessMagic,Уязвимост към магия
+spell.dff.flameBlade,Пламтящо острие
+spell.dff.oakflesh,Дъбова плът
+spell.dff.ebonyflesh,Абаносова плът
+spell.dff.feather,Перо
+spell.dff.hearthsEmbrace,Прегръдка на огнището
+spell.dff.flameCloak,Огнен плащ
+spell.dff.frostCloak,Мразен плащ
+spell.dff.arcaneHarvest,Тайна жътва
+spell.dff.blessingOfZenithar,Благословия на Зенитар
+spell.dff.martialFocus,Боен фокус
+spell.dff.fontOfMagicka,Извор на магия
+spell.dff.sanctuary,Убежище
+spell.dff.markForDeath,Белег на смъртта
+spell.dff.purgeAfflictions,Пречистване от недъзи
+spell.dff.nightEye,Нощно око
+spell.dff.telekineticWave,Телекинетична вълна
+spell.dff.turnUndead,Прогонване на немъртви
+spell.dff.demoralize,Деморализиране
+spell.dff.arcaneSurge,Тайнствен порив
+spell.dff.fx.weakness,Стихийна уязвимост
+spell.dff.fx.weakness.desc,Намалява съпротивата на целта и увеличава стихийните щети.
+spell.dff.fx.elementalWeapon,Стихийно оръжие
+spell.dff.fx.elementalWeapon.desc,Добавя стихийни щети към ударите с оръжие.
+spell.dff.fx.stoneskin,Броня на мага
+spell.dff.fx.stoneskin.desc,Втвърдява кожата като камък и дава броня на цялото тяло.
+spell.dff.fx.feather,Перо
+spell.dff.fx.feather.desc,Облекчава товара и увеличава товароносимостта.
+spell.dff.fx.climateWard,Климатична защита
+spell.dff.fx.climateWard.desc,"Защитава от студ и жега, подсушава и намалява умората."
+spell.dff.fx.elementalCloak,Стихиен плащ
+spell.dff.fx.elementalCloak.desc,"Обгръща със стихийна аура, даваща съпротива и отмъщение в близък бой."
+spell.dff.fx.arcaneHarvest,Тайна жътва
+spell.dff.fx.arcaneHarvest.desc,Бележи враг: убийството му възстановява магия.
+spell.dff.fx.fortifyMartial,Усилване на боя
+spell.dff.fx.fortifyStealth,Усилване на промъкването
+spell.dff.fx.fortifySpeech,Усилване на красноречието
+spell.dff.fx.fortifyLore,Усилване на атлетиката
+spell.dff.fx.fortifySkill.desc,Временно повишава немагическите умения в тази дисциплина.
+spell.dff.fx.fortifyMagicka,Усилване на магията
+spell.dff.fx.fortifyMagicka.desc,Временно повишава максималния запас от магия.
+spell.dff.fx.sanctuary,Убежище
+spell.dff.fx.sanctuary.desc,"Изкривява силуета, намалява щетите от оръжия и вдига Ловкостта."
+spell.dff.fx.markedForDeath,Белег на смъртта
+spell.dff.fx.markedForDeath.desc,Отслабва бронята на целта и увеличава физическите щети.
+spell.dff.fx.purge,Пречистване от недъзи
+spell.dff.fx.purge.desc,"Премахва отрова, болести, парализа, мълчание и проклятия."
+spell.dff.fx.nightEye,Нощно око
+spell.dff.fx.nightEye.desc,Дава ясно зрение в тъмното без видима светлина.
+spell.dff.fx.forcePush,Силов тласък
+spell.dff.fx.forcePush.desc,Отблъсква враговете с ударна вълна и ги зашеметява.
+spell.dff.fx.turnUndead,Прогонване на немъртви
+spell.dff.fx.turnUndead.desc,Прогонва немъртвите в ужас.
+spell.dff.fx.demoralize,Деморализиране
+spell.dff.fx.demoralize.desc,Всява паника у живите врагове и ги кара да бягат.
+spell.dff.fx.arcaneSurge,Тайнствен порив
+spell.dff.fx.arcaneSurge.desc,"Ускорява магията, усилва силата и пробива съпротивата."
+spell.dff.tip.weakness,Уязвимост ({el}): -{mag}% съпротива и +{mag}% магически щети.
+spell.dff.tip.elementalWeapon,Стихийно оръжие ({el}): +{dmg} допълнителни щети.
+spell.dff.tip.stoneskin,Броня на мага: +{ar} броня за всички части на тялото.
+spell.dff.tip.feather,Перо: +{pct}% товароносимост.
+spell.dff.tip.climateWard,"Климатична защита: +/-{deg}° защита, -{fat}% умора."
+spell.dff.tip.elementalCloak,Стихиен плащ ({el}): +{res}% съпротива и {dmg} отмъщение.
+spell.dff.tip.arcaneHarvest,Тайна жътва: убийството възстановява {mag} магия.
+spell.dff.tip.fortifyMartial,Усилване на боя: +{mag} към оръжия и Критичен удар.
+spell.dff.tip.fortifyStealth,"Усилване на промъкването: +{mag} към промъкване, ключарство и избягване."
+spell.dff.tip.fortifySpeech,"Усилване на красноречието: +{mag} към търговия, етикет и улични умения."
+spell.dff.tip.fortifyLore,"Усилване на атлетиката: +{mag} към медицина, бягане, скачане и плуване."
+spell.dff.tip.fortifyMagicka,Усилване на магията: +{mag} максимална магия.
+spell.dff.tip.sanctuary,Убежище: -{pct}% физически щети и +{agi} Ловкост.
+spell.dff.tip.markedForDeath,Белег на смъртта: намалена броня и +{pct}% физически щети.
+spell.dff.tip.nightEye,Нощно око: засилено зрение в тъмното без светлина.
+spell.dff.tip.turnUndead,Прогонен: бяга от свята сила.
+spell.dff.tip.demoralize,Деморализиран: бяга в паника.
+spell.dff.tip.arcaneSurge,"Тайнствен порив: +{spd}% скорост, +{pwr}% сила, +{prc} пробив."
+spell.dff.arcaneHarvest.gain,Тайната жътва възстановява {n} магия.
+spell.dff.purge.done,Тялото и духът ви са пречистени от недъзи.

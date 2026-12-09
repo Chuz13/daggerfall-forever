@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: дикая и опасная провинция. Вр
 wild.zone.enter,"Вы входите в {zone}, дикую и опасную провинцию. Враги здесь вчетверо сильнее."
 wild.zone.revenantOne,"В Cyrodiil рядом с вами может идти лишь один ревенант."
 wild.zone.unstuckOut,"/unstuck не работает под открытым небом в Cyrodiil."
+features.dffExpandedSpells.title,Расширенные лорные эффекты заклинаний
+features.dffExpandedSpells.note,Добавляет 16 лорных эффектов и 22 заклинания для всех 6 классических школ магии. Включено по умолчанию; переключение безопасно для сохранений.
+element.fire,Огонь
+element.frost,Мороз
+element.poison,Яд
+element.shock,Электричество
+element.magic,Магия
+spellGroup.dff.destruction,Разрушение
+spellGroup.dff.alteration,Изменение
+spellGroup.dff.thaumaturgy,Тауматургия
+spellGroup.dff.mysticism,Мистицизм
+spellGroup.dff.restoration,Восстановление
+spellGroup.dff.illusion,Иллюзия
+spell.dff.weaknessFire,Уязвимость к огню
+spell.dff.weaknessFrost,Уязвимость к морозу
+spell.dff.weaknessMagic,Уязвимость к магии
+spell.dff.flameBlade,Пылающий клинок
+spell.dff.oakflesh,Дубовая плоть
+spell.dff.ebonyflesh,Эбонитовая плоть
+spell.dff.feather,Пёрышко
+spell.dff.hearthsEmbrace,Объятия очага
+spell.dff.flameCloak,Огненный плащ
+spell.dff.frostCloak,Морозный плащ
+spell.dff.arcaneHarvest,Тайная жатва
+spell.dff.blessingOfZenithar,Благословение Зенитара
+spell.dff.martialFocus,Боевой настрой
+spell.dff.fontOfMagicka,Источник магии
+spell.dff.sanctuary,Прибежище
+spell.dff.markForDeath,Метка смерти
+spell.dff.purgeAfflictions,Очищение от недугов
+spell.dff.nightEye,Ночной глаз
+spell.dff.telekineticWave,Телекинетическая волна
+spell.dff.turnUndead,Изгнание нежити
+spell.dff.demoralize,Деморализация
+spell.dff.arcaneSurge,Волна магии
+spell.dff.fx.weakness,Уязвимость к стихии
+spell.dff.fx.weakness.desc,Снижает сопротивление цели выбранной стихии и усиливает входящий стихийный урон.
+spell.dff.fx.elementalWeapon,Стихийное оружие
+spell.dff.fx.elementalWeapon.desc,Наделяет удары оружия дополнительным стихийным уроном.
+spell.dff.fx.stoneskin,Доспех мага
+spell.dff.fx.stoneskin.desc,"Укрепляет кожу как камень, повышая класс брони всех частей тела."
+spell.dff.fx.feather,Пёрышко
+spell.dff.fx.feather.desc,"Облегчает ношу, увеличивая максимальный переносимый вес."
+spell.dff.fx.climateWard,Оберег стихии
+spell.dff.fx.climateWard.desc,"Защищает от лютых холода и жары, сушит одежду и снижает расход бодрости."
+spell.dff.fx.elementalCloak,Стихийный плащ
+spell.dff.fx.elementalCloak.desc,Окружает мага стихийной аурой: даёт сопротивление и бьёт атакующих в ближнем бою.
+spell.dff.fx.arcaneHarvest,Тайная жатва
+spell.dff.fx.arcaneHarvest.desc,Помечает врага: его убийство до конца эффекта восполняет ману заклинателя.
+spell.dff.fx.fortifyMartial,Усиление боя
+spell.dff.fx.fortifyStealth,Усиление скрытности
+spell.dff.fx.fortifySpeech,Усиление красноречия
+spell.dff.fx.fortifyLore,Усиление атлетики
+spell.dff.fx.fortifySkill.desc,Временно повышает немагические навыки этой группы.
+spell.dff.fx.fortifyMagicka,Увеличение магии
+spell.dff.fx.fortifyMagicka.desc,Временно повышает максимальный запас маны.
+spell.dff.fx.sanctuary,Прибежище
+spell.dff.fx.sanctuary.desc,"Искажает силуэт, снижая входящий урон оружием и повышая Ловкость."
+spell.dff.fx.markedForDeath,Метка смерти
+spell.dff.fx.markedForDeath.desc,Ослабляет броню цели и увеличивает получаемый физический урон.
+spell.dff.fx.purge,Очищение от недугов
+spell.dff.fx.purge.desc,"Снимает яды, болезни, паралич, безмолвие, истощение и враждебные проклятия."
+spell.dff.fx.nightEye,Ночной глаз
+spell.dff.fx.nightEye.desc,"Даёт ясное зрение в темноте, не создавая видимого света."
+spell.dff.fx.forcePush,Силовой толчок
+spell.dff.fx.forcePush.desc,"Отбрасывает врагов ударной волной, оглушая их и нанося небольшой урон."
+spell.dff.fx.turnUndead,Изгнание нежити
+spell.dff.fx.turnUndead.desc,Обращает нежить в бегство в ужасе.
+spell.dff.fx.demoralize,Деморализация
+spell.dff.fx.demoralize.desc,"Вселяет панику в живых врагов, заставляя их бежать."
+spell.dff.fx.arcaneSurge,Волна магии
+spell.dff.fx.arcaneSurge.desc,"Ускоряет чтение заклинаний, усиливает магию и пробивает сопротивление цели."
+spell.dff.tip.weakness,Уязвимость ({el}): -{mag}% сопротивления и +{mag}% урона от магии.
+spell.dff.tip.elementalWeapon,Стихийное оружие ({el}): +{dmg} урона при попадании.
+spell.dff.tip.stoneskin,Доспех мага: +{ar} к классу брони всех частей тела.
+spell.dff.tip.feather,Пёрышко: +{pct}% к переносимому весу.
+spell.dff.tip.climateWard,"Оберег стихии: +/-{deg}° к защите от погоды, -{fat}% расхода бодрости."
+spell.dff.tip.elementalCloak,Стихийный плащ ({el}): +{res}% сопротивления и {dmg} ответного урона в ближнем бою.
+spell.dff.tip.arcaneHarvest,Тайная жатва: убийство цели восстановит {mag} маны.
+spell.dff.tip.fortifyMartial,Усиление боя: +{mag} к навыкам оружия и критического удара.
+spell.dff.tip.fortifyStealth,"Усиление скрытности: +{mag} к скрытности, взлому, уклонению и воровству."
+spell.dff.tip.fortifySpeech,"Усиление красноречия: +{mag} к торговле, этикету и знанию улиц."
+spell.dff.tip.fortifyLore,"Усиление атлетики: +{mag} к медицине, бегу, прыжкам и плаванию."
+spell.dff.tip.fortifyMagicka,Увеличение магии: +{mag} к максимуму маны.
+spell.dff.tip.sanctuary,Прибежище: -{pct}% физического урона и +{agi} Ловкости.
+spell.dff.tip.markedForDeath,Метка смерти: снижена броня и +{pct}% входящего физического урона.
+spell.dff.tip.nightEye,Ночной глаз: острое зрение в темноте без демаскирующего света.
+spell.dff.tip.turnUndead,Изгнание: нежить бежит от святой силы.
+spell.dff.tip.demoralize,Деморализация: бежит в панике.
+spell.dff.tip.arcaneSurge,"Волна магии: +{spd}% скорости каста, +{pwr}% силы заклинаний, +{prc} пробивания."
+spell.dff.arcaneHarvest.gain,Тайная жатва восстанавливает {n} маны.
+spell.dff.purge.done,Ваши тело и дух очищены от недугов.

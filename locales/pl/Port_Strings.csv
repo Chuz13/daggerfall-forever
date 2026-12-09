@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: dzika i niebezpieczna prowincja. Wrogowie są tu czte
 wild.zone.enter,"Wkraczasz we {zone}, dziką i niebezpieczną prowincję. Wrogowie są tu czterokrotnie silniejsi."
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
+features.dffExpandedSpells.title,Rozszerzone efekty zaklęć z lore
+features.dffExpandedSpells.note,Dodaje 16 efektów zaklęć i 22 czary we wszystkich 6 klasycznych szkołach magii. Domyślnie włączone; bezpieczne dla zapisów.
+element.fire,Ogień
+element.frost,Mróz
+element.poison,Trucizna
+element.shock,Porażenie
+element.magic,Magia
+spellGroup.dff.destruction,Zniszczenie
+spellGroup.dff.alteration,Przemiana
+spellGroup.dff.thaumaturgy,Taumaturgia
+spellGroup.dff.mysticism,Mistycyzm
+spellGroup.dff.restoration,Przywrócenie
+spellGroup.dff.illusion,Iluzja
+spell.dff.weaknessFire,Podatność na ogień
+spell.dff.weaknessFrost,Podatność na mróz
+spell.dff.weaknessMagic,Podatność na magię
+spell.dff.flameBlade,Płomienne ostrze
+spell.dff.oakflesh,Dębowa skóra
+spell.dff.ebonyflesh,Ebonowa skóra
+spell.dff.feather,Piórko
+spell.dff.hearthsEmbrace,Objęcia domowego ogniska
+spell.dff.flameCloak,Płaszcz ognia
+spell.dff.frostCloak,Płaszcz mrozu
+spell.dff.arcaneHarvest,Tajemne żniwa
+spell.dff.blessingOfZenithar,Błogosławieństwo Zenithara
+spell.dff.martialFocus,Skupienie bojowe
+spell.dff.fontOfMagicka,Źródło magii
+spell.dff.sanctuary,Sanktuarium
+spell.dff.markForDeath,Znak śmierci
+spell.dff.purgeAfflictions,Oczyszczenie
+spell.dff.nightEye,Nocne oko
+spell.dff.telekineticWave,Fala telekinetyczna
+spell.dff.turnUndead,Odpędzenie nieumarłych
+spell.dff.demoralize,Demoralizacja
+spell.dff.arcaneSurge,Tajemny przypływ
+spell.dff.fx.weakness,Podatność na żywioł
+spell.dff.fx.weakness.desc,Obniża odporność celu na żywioł i zwiększa obrażenia od zaklęć.
+spell.dff.fx.elementalWeapon,Broń żywiołów
+spell.dff.fx.elementalWeapon.desc,Nasyca ataki bronią dodatkowymi obrażeniami żywiołów.
+spell.dff.fx.stoneskin,Pancerz maga
+spell.dff.fx.stoneskin.desc,"Utwardza skórę jak kamień, zwiększając pancerz."
+spell.dff.fx.feather,Piórko
+spell.dff.fx.feather.desc,"Zmniejsza ciężar, zwiększając udźwig."
+spell.dff.fx.climateWard,Ochrona przed klimatem
+spell.dff.fx.climateWard.desc,"Chroni przed zimnem i upałem, osusza i zmniejsza zmęczenie."
+spell.dff.fx.elementalCloak,Płaszcz żywiołów
+spell.dff.fx.elementalCloak.desc,Otacza aurą żywiołu zapewniającą odporność i kontratak w zwarciu.
+spell.dff.fx.arcaneHarvest,Tajemne żniwa
+spell.dff.fx.arcaneHarvest.desc,Naznacza wroga: zabicie go przywraca manę rzucającemu.
+spell.dff.fx.fortifyMartial,Wzmocnienie walki
+spell.dff.fx.fortifyStealth,Wzmocnienie skradania
+spell.dff.fx.fortifySpeech,Wzmocnienie retoryki
+spell.dff.fx.fortifyLore,Wzmocnienie atletyki
+spell.dff.fx.fortifySkill.desc,Tymczasowo podnosi niemagiczne umiejętności z tej dziedziny.
+spell.dff.fx.fortifyMagicka,Wzmocnienie magii
+spell.dff.fx.fortifyMagicka.desc,Tymczasowo zwiększa maksymalną pulę many.
+spell.dff.fx.sanctuary,Sanktuarium
+spell.dff.fx.sanctuary.desc,"Zniekształca sylwetkę, zmniejszając obrażenia i zwiększając Zręczność."
+spell.dff.fx.markedForDeath,Znak śmierci
+spell.dff.fx.markedForDeath.desc,Osłabia pancerz celu i zwiększa otrzymywane obrażenia fizyczne.
+spell.dff.fx.purge,Oczyszczenie
+spell.dff.fx.purge.desc,"Usuwa truciznę, choroby, paraliż, ciszę, wyssanie i klątwy."
+spell.dff.fx.nightEye,Nocne oko
+spell.dff.fx.nightEye.desc,Zapewnia wyraźny wzrok w ciemności bez widocznego światła.
+spell.dff.fx.forcePush,Pchnięcie mocy
+spell.dff.fx.forcePush.desc,"Odrzuca wrogów falą uderzeniową, oszałamiając ich."
+spell.dff.fx.turnUndead,Odpędzenie nieumarłych
+spell.dff.fx.turnUndead.desc,Zmusza nieumarłych do ucieczki w popłochu.
+spell.dff.fx.demoralize,Demoralizacja
+spell.dff.fx.demoralize.desc,"Wzbudza panikę u żywych wrogów, zmuszając do ucieczki."
+spell.dff.fx.arcaneSurge,Tajemny przypływ
+spell.dff.fx.arcaneSurge.desc,"Przyspiesza rzucanie, wzmacnia moc i przebija odporność."
+spell.dff.tip.weakness,Podatność ({el}): -{mag}% odporności i +{mag}% obrażeń od zaklęć.
+spell.dff.tip.elementalWeapon,Broń żywiołów ({el}): +{dmg} dodatkowych obrażeń.
+spell.dff.tip.stoneskin,Pancerz maga: +{ar} pancerza na wszystkie części ciała.
+spell.dff.tip.feather,Piórko: +{pct}% udźwigu.
+spell.dff.tip.climateWard,"Ochrona przed klimatem: +/-{deg}° osłony, -{fat}% zmęczenia."
+spell.dff.tip.elementalCloak,Płaszcz żywiołów ({el}): +{res}% odporności i {dmg} kontrataku.
+spell.dff.tip.arcaneHarvest,Tajemne żniwa: zabicie celu przywraca {mag} many.
+spell.dff.tip.fortifyMartial,Wzmocnienie walki: +{mag} do broni i Ciosu krytycznego.
+spell.dff.tip.fortifyStealth,"Wzmocnienie skradania: +{mag} do Skradania, Otwierania zamków i Uników."
+spell.dff.tip.fortifySpeech,"Wzmocnienie retoryki: +{mag} do Handlu, Etykiety i Znajomości ulic."
+spell.dff.tip.fortifyLore,"Wzmocnienie atletyki: +{mag} do Medycyny, Biegu, Skoku i Pływania."
+spell.dff.tip.fortifyMagicka,Wzmocnienie magii: +{mag} maksymalnej many.
+spell.dff.tip.sanctuary,Sanktuarium: -{pct}% obrażeń fizycznych i +{agi} Zręczności.
+spell.dff.tip.markedForDeath,Znak śmierci: obniżony pancerz i +{pct}% obrażeń fizycznych.
+spell.dff.tip.nightEye,Nocne oko: lepszy wzrok w ciemności bez widocznego światła.
+spell.dff.tip.turnUndead,Odpędzony: ucieka przed świętą mocą.
+spell.dff.tip.demoralize,Zdemoralizowany: ucieka w panice.
+spell.dff.tip.arcaneSurge,"Tajemny przypływ: +{spd}% szybkości, +{pwr}% mocy, +{prc} przebicia."
+spell.dff.arcaneHarvest.gain,Tajemne żniwa przywracają {n} many.
+spell.dff.purge.done,Twoje ciało i duch zostały oczyszczone z dolegliwości.

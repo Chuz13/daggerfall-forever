@@ -184,6 +184,7 @@ import { SKILLS, getAllCustomSkills, skillName, skillValue, ensureCustomSkillEnt
 import { builtinChainSpells } from './spell/chainSpell.js';
 import { chronomancyEnabled, builtinChronomancySpells } from './skills/builtinChronomancy.js';
 import { conjurationEnabled, builtinConjurationSpells, conjurationState, conjurationMaxSummons, activeConjurationSummons } from './skills/builtinConjuration.js';
+import { expandedSpellsEnabled, builtinExpandedSpells } from './spell/builtinExpandedSpells.js';
 import { getActiveRecord as getActiveFirmRecord, saveOfflineRecord as saveFirmRecord, addOfflineRenownXp, setOfflineRenownLevel } from './offlineFirmament.js';
 import { renownForXp, renownXpFor, renownProgress } from '../net/renown.js';
 import { setFirmamentTree } from './firmamentLive.js';
@@ -1853,6 +1854,29 @@ function handleGiveConjurationSpells(args = []) {
 }
 registerCommand('give_conjuration_spells', 'Grant all built-in Conjuration spells to your spellbook', 'give_conjuration_spells [force]', handleGiveConjurationSpells);
 registerCommand('conjure_spells', 'Alias for give_conjuration_spells', 'conjure_spells [force]', handleGiveConjurationSpells);
+function handleGiveExpandedSpells(args = []) {
+  const force = String(args?.[0] ?? '').toLowerCase() === 'force';
+  if (!expandedSpellsEnabled()) {
+    if (!force) {
+      return 'Expanded Lore Spell Effects are disabled. Enable them in Options -> DFF -> Custom Skills first (or run give_expanded_spells force).';
+    }
+    setPref('dffExpandedSpells', true);
+  }
+  playerEntity.spells = playerEntity.spells || [];
+  let added = 0;
+  for (const sp of builtinExpandedSpells()) {
+    const exists = playerEntity.spells.some((s) => s?.index === sp.index || s?.name === sp.name);
+    if (!exists) {
+      playerEntity.spells.push(sp);
+      added++;
+    }
+  }
+  return added > 0
+    ? `Granted ${added} Expanded Lore spell${added === 1 ? '' : 's'} to your spellbook.`
+    : 'All built-in Expanded Lore spells are already in your spellbook.';
+}
+registerCommand('give_expanded_spells', 'Grant all 22 Expanded Lore spells to your spellbook', 'give_expanded_spells [force]', handleGiveExpandedSpells);
+registerCommand('expanded_spells', 'Alias for give_expanded_spells', 'expanded_spells [force]', handleGiveExpandedSpells);
 registerCommand('conjure_status', 'Show Conjuration skill, summon cap, active summons, and bound gear', 'conjure_status', () => {
   const lvl = skillValue(playerEntity, 'dff:conjuration');
   const cap = conjurationMaxSummons(lvl);

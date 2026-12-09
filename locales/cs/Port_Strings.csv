@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: divoká a nebezpečná provincie. Nepřátelé jsou t
 wild.zone.enter,"Vstupuješ do {zone}, divoké a nebezpečné provincie. Nepřátelé jsou tu čtyřikrát silnější."
 wild.zone.revenantOne,"V Cyrodiilu smí po tvém boku kráčet jen jeden revenant."
 wild.zone.unstuckOut,"/unstuck v Cyrodiilu venku nefunguje."
+features.dffExpandedSpells.title,Rozšířené lore efekty kouzel
+features.dffExpandedSpells.note,Přidává 16 lore efektů kouzel a 22 kouzel do všech 6 klasických škol magie. Ve výchozím stavu zapnuto; bezpečné pro uložení.
+element.fire,Oheň
+element.frost,Mráz
+element.poison,Jed
+element.shock,Blesk
+element.magic,Magie
+spellGroup.dff.destruction,Ničení
+spellGroup.dff.alteration,Proměna
+spellGroup.dff.thaumaturgy,Divotvorba
+spellGroup.dff.mysticism,Mystika
+spellGroup.dff.restoration,Obnova
+spellGroup.dff.illusion,Iluze
+spell.dff.weaknessFire,Zranitelnost ohněm
+spell.dff.weaknessFrost,Zranitelnost mrazem
+spell.dff.weaknessMagic,Zranitelnost magií
+spell.dff.flameBlade,Ohnivá čepel
+spell.dff.oakflesh,Dubová kůže
+spell.dff.ebonyflesh,Ebenová kůže
+spell.dff.feather,Pírko
+spell.dff.hearthsEmbrace,Objetí krbu
+spell.dff.flameCloak,Ohnivý plášť
+spell.dff.frostCloak,Mrazivý plášť
+spell.dff.arcaneHarvest,Arkánní sklizeň
+spell.dff.blessingOfZenithar,Požehnání Zenithara
+spell.dff.martialFocus,Bojové soustředění
+spell.dff.fontOfMagicka,Pramen magicky
+spell.dff.sanctuary,Útočiště
+spell.dff.markForDeath,Znamení smrti
+spell.dff.purgeAfflictions,Očištění neduhů
+spell.dff.nightEye,Noční oko
+spell.dff.telekineticWave,Telekinetická vlna
+spell.dff.turnUndead,Odvrácení nemrtvých
+spell.dff.demoralize,Demoralizace
+spell.dff.arcaneSurge,Arkánní nápor
+spell.dff.fx.weakness,Zranitelnost živlem
+spell.dff.fx.weakness.desc,Snižuje odolnost cíle vůči živlu a zvyšuje poškození kouzly.
+spell.dff.fx.elementalWeapon,Živelná zbraň
+spell.dff.fx.elementalWeapon.desc,Propůjčuje úderům zbraní bonusové živelné poškození.
+spell.dff.fx.stoneskin,Mágovo brnění
+spell.dff.fx.stoneskin.desc,Zpevňuje kůži jako kámen a zvyšuje hodnotu zbroje.
+spell.dff.fx.feather,Pírko
+spell.dff.fx.feather.desc,Odlehčuje náklad a zvyšuje nosnost.
+spell.dff.fx.climateWard,Ochrana před klimatem
+spell.dff.fx.climateWard.desc,"Chrání před mrazem i vedrem, suší oděv a snižuje únavu."
+spell.dff.fx.elementalCloak,Živelný plášť
+spell.dff.fx.elementalCloak.desc,Obklopí sesilatele živelnou aurou s odolností a odvetou v boji zblízka.
+spell.dff.fx.arcaneHarvest,Arkánní sklizeň
+spell.dff.fx.arcaneHarvest.desc,Označí nepřítele: jeho zabití obnoví sesilateli magicku.
+spell.dff.fx.fortifyMartial,Posílení boje
+spell.dff.fx.fortifyStealth,Posílení plížení
+spell.dff.fx.fortifySpeech,Posílení řečnictví
+spell.dff.fx.fortifyLore,Posílení atletiky
+spell.dff.fx.fortifySkill.desc,Dočasně zvyšuje nemagické dovednosti v tomto oboru.
+spell.dff.fx.fortifyMagicka,Posílení magicky
+spell.dff.fx.fortifyMagicka.desc,Dočasně zvyšuje maximální zásobu magicky.
+spell.dff.fx.sanctuary,Útočiště
+spell.dff.fx.sanctuary.desc,"Zkreslí obrys, sníží poškození zbraněmi a zvýší Obratnost."
+spell.dff.fx.markedForDeath,Znamení smrti
+spell.dff.fx.markedForDeath.desc,Naruší zbroj cíle a zvýší přijaté fyzické poškození.
+spell.dff.fx.purge,Očištění neduhů
+spell.dff.fx.purge.desc,"Odstraní jed, nemoci, paralýzu, umlčení, vysátí i kletby."
+spell.dff.fx.nightEye,Noční oko
+spell.dff.fx.nightEye.desc,Umožňuje vidět ve tmě bez viditelného světla.
+spell.dff.fx.forcePush,Silový náraz
+spell.dff.fx.forcePush.desc,Odhodí nepřátele tlakovou vlnou a vyvede je z rovnováhy.
+spell.dff.fx.turnUndead,Odvrácení nemrtvých
+spell.dff.fx.turnUndead.desc,Donutí nemrtvé k panickému útěku.
+spell.dff.fx.demoralize,Demoralizace
+spell.dff.fx.demoralize.desc,Vyvolá u živých nepřátel paniku a zažene je na útěk.
+spell.dff.fx.arcaneSurge,Arkánní nápor
+spell.dff.fx.arcaneSurge.desc,"Zrychluje sesílání, zvyšuje sílu kouzel a proráží odolnost."
+spell.dff.tip.weakness,Zranitelnost ({el}): -{mag}% odolnosti a +{mag}% poškození kouzly.
+spell.dff.tip.elementalWeapon,Živelná zbraň ({el}): +{dmg} bonusového poškození.
+spell.dff.tip.stoneskin,Mágovo brnění: +{ar} zbroje na všechny části těla.
+spell.dff.tip.feather,Pírko: +{pct}% nosnosti.
+spell.dff.tip.climateWard,"Ochrana před klimatem: +/-{deg}° ochrany, -{fat}% únavy."
+spell.dff.tip.elementalCloak,Živelný plášť ({el}): +{res}% odolnosti a {dmg} odvety.
+spell.dff.tip.arcaneHarvest,Arkánní sklizeň: zabití cíle obnoví {mag} magicky.
+spell.dff.tip.fortifyMartial,Posílení boje: +{mag} ke zbraním a Kritickému zásahu.
+spell.dff.tip.fortifyStealth,"Posílení plížení: +{mag} k Plížení, Zámkům a Uhýbání."
+spell.dff.tip.fortifySpeech,"Posílení řečnictví: +{mag} k Obchodování, Etiketě a Znalosti ulice."
+spell.dff.tip.fortifyLore,"Posílení atletiky: +{mag} k Lékařství, Běhu, Skákání a Plavání."
+spell.dff.tip.fortifyMagicka,Posílení magicky: +{mag} maximální magicky.
+spell.dff.tip.sanctuary,Útočiště: -{pct}% fyzického poškození a +{agi} Obratnosti.
+spell.dff.tip.markedForDeath,Znamení smrti: snížená zbroj a +{pct}% fyzického poškození.
+spell.dff.tip.nightEye,Noční oko: lepší zrak ve tmě bez viditelného světla.
+spell.dff.tip.turnUndead,Odvrácen: prchá před svatou silou.
+spell.dff.tip.demoralize,Demoralizován: prchá v panice.
+spell.dff.tip.arcaneSurge,"Arkánní nápor: +{spd}% rychlosti, +{pwr}% síly, +{prc} průraznosti."
+spell.dff.arcaneHarvest.gain,Arkánní sklizeň obnovuje {n} magicky.
+spell.dff.purge.done,Tvé tělo i duch jsou očištěny od neduhů.

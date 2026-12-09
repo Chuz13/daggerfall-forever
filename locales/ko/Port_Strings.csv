@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: 거칠고 위험한 지역입니다. 적은 네 배 �
 wild.zone.enter,"{zone}에 들어섭니다. 거칠고 위험한 지역입니다. 적은 네 배 강합니다."
 wild.zone.revenantOne,"Cyrodiil에서는 레버넌트 하나만 곁에 둘 수 있습니다."
 wild.zone.unstuckOut,"Cyrodiil의 야외에서는 /unstuck이 작동하지 않습니다."
+features.dffExpandedSpells.title,확장 로어 마법 효과
+features.dffExpandedSpells.note,6개 고전 마법 학파에 16가지 로어 기반 마법 효과와 22개 주문을 추가합니다. 기본 활성화; 세이브에 안전합니다.
+element.fire,화염
+element.frost,냉기
+element.poison,독
+element.shock,전격
+element.magic,마법
+spellGroup.dff.destruction,파괴
+spellGroup.dff.alteration,변화
+spellGroup.dff.thaumaturgy,기적학
+spellGroup.dff.mysticism,신비
+spellGroup.dff.restoration,회복
+spellGroup.dff.illusion,환영
+spell.dff.weaknessFire,화염 취약
+spell.dff.weaknessFrost,냉기 취약
+spell.dff.weaknessMagic,마법 취약
+spell.dff.flameBlade,화염의 검
+spell.dff.oakflesh,참나무 피부
+spell.dff.ebonyflesh,흑단 피부
+spell.dff.feather,깃털
+spell.dff.hearthsEmbrace,화로의 포옹
+spell.dff.flameCloak,화염 망토
+spell.dff.frostCloak,냉기 망토
+spell.dff.arcaneHarvest,비전 수확
+spell.dff.blessingOfZenithar,제니타르의 축복
+spell.dff.martialFocus,무예 집중
+spell.dff.fontOfMagicka,매지카의 샘
+spell.dff.sanctuary,성역
+spell.dff.markForDeath,죽음의 표식
+spell.dff.purgeAfflictions,고통 정화
+spell.dff.nightEye,밤의 눈
+spell.dff.telekineticWave,염동파
+spell.dff.turnUndead,언데드 퇴치
+spell.dff.demoralize,사기 저하
+spell.dff.arcaneSurge,비전 쇄도
+spell.dff.fx.weakness,속성 취약
+spell.dff.fx.weakness.desc,대상의 속성 저항을 낮추고 받는 속성 마법 피해를 증가시킵니다.
+spell.dff.fx.elementalWeapon,속성 무기
+spell.dff.fx.elementalWeapon.desc,무기 공격에 추가 속성 피해를 부여합니다.
+spell.dff.fx.stoneskin,마법사 갑옷
+spell.dff.fx.stoneskin.desc,피부를 돌처럼 단단하게 만들어 전신 방어도를 높입니다.
+spell.dff.fx.feather,깃털
+spell.dff.fx.feather.desc,짐을 가볍게 하여 최대 소지 무게를 늘립니다.
+spell.dff.fx.climateWard,기후 보호막
+spell.dff.fx.climateWard.desc,추위와 더위를 막아주고 옷을 건조하게 유지하며 피로를 줄입니다.
+spell.dff.fx.elementalCloak,속성 망토
+spell.dff.fx.elementalCloak.desc,속성 오라로 저항력을 얻고 근접 공격자에게 반격 피해를 줍니다.
+spell.dff.fx.arcaneHarvest,비전 수확
+spell.dff.fx.arcaneHarvest.desc,적을 표식하여 처치 시 시전자의 매지카를 회복합니다.
+spell.dff.fx.fortifyMartial,전투 기술 강화
+spell.dff.fx.fortifyStealth,은신 기술 강화
+spell.dff.fx.fortifySpeech,화술 강화
+spell.dff.fx.fortifyLore,운동 기술 강화
+spell.dff.fx.fortifySkill.desc,이 분야의 비마법 기술을 일시적으로 높입니다.
+spell.dff.fx.fortifyMagicka,매지카 강화
+spell.dff.fx.fortifyMagicka.desc,최대 매지카를 일시적으로 증가시킵니다.
+spell.dff.fx.sanctuary,성역
+spell.dff.fx.sanctuary.desc,윤곽을 일그러뜨려 물리 피해를 줄이고 민첩을 높입니다.
+spell.dff.fx.markedForDeath,죽음의 표식
+spell.dff.fx.markedForDeath.desc,대상의 방어도를 깎고 받는 물리 피해를 증가시킵니다.
+spell.dff.fx.purge,고통 정화
+spell.dff.fx.purge.desc,"독, 질병, 마비, 침묵, 흡수 및 저주를 한 번에 정화합니다."
+spell.dff.fx.nightEye,밤의 눈
+spell.dff.fx.nightEye.desc,빛을 내뿜지 않고 어둠 속에서 선명하게 볼 수 있습니다.
+spell.dff.fx.forcePush,염동 충격
+spell.dff.fx.forcePush.desc,염동 충격파로 적을 밀쳐내고 비틀거리게 만듭니다.
+spell.dff.fx.turnUndead,언데드 퇴치
+spell.dff.fx.turnUndead.desc,언데드를 공포에 질려 도망치게 합니다.
+spell.dff.fx.demoralize,사기 저하
+spell.dff.fx.demoralize.desc,살아있는 적에게 공포를 심어 도망치게 합니다.
+spell.dff.fx.arcaneSurge,비전 쇄도
+spell.dff.fx.arcaneSurge.desc,"시전 속도, 주문 위력을 높이고 마법 저항을 관통합니다."
+spell.dff.tip.weakness,"취약 ({el}): 저항 -{mag}%, 마법 피해 +{mag}%."
+spell.dff.tip.elementalWeapon,속성 무기 ({el}): 명중 시 +{dmg} 추가 피해.
+spell.dff.tip.stoneskin,마법사 갑옷: 전신 방어도 +{ar}.
+spell.dff.tip.feather,깃털: 소지 무게 +{pct}%.
+spell.dff.tip.climateWard,"기후 보호막: +/-{deg}도 보호, 피로 소모 -{fat}%."
+spell.dff.tip.elementalCloak,"속성 망토 ({el}): 저항 +{res}%, 근접 반격 {dmg}."
+spell.dff.tip.arcaneHarvest,비전 수확: 처치 시 매지카 {mag} 회복.
+spell.dff.tip.fortifyMartial,전투 기술 강화: 무기 및 치명타 기술 +{mag}.
+spell.dff.tip.fortifyStealth,"은신 기술 강화: 은신, 자물쇠 따기, 회피 +{mag}."
+spell.dff.tip.fortifySpeech,"화술 강화: 상술, 예절, 세상물정 +{mag}."
+spell.dff.tip.fortifyLore,"운동 기술 강화: 의학, 달리기, 도약, 수영 +{mag}."
+spell.dff.tip.fortifyMagicka,매지카 강화: 최대 매지카 +{mag}.
+spell.dff.tip.sanctuary,"성역: 물리 피해 -{pct}%, 민첩 +{agi}."
+spell.dff.tip.markedForDeath,죽음의 표식: 방어도 감소 및 물리 피해 +{pct}%.
+spell.dff.tip.nightEye,밤의 눈: 빛을 내지 않고 어둠 속 시야 강화.
+spell.dff.tip.turnUndead,퇴치됨: 신성한 힘으로부터 도주 중.
+spell.dff.tip.demoralize,사기 저하: 공포에 질려 도주 중.
+spell.dff.tip.arcaneSurge,"비전 쇄도: 시전 속도 +{spd}%, 주문 위력 +{pwr}%, 관통 +{prc}."
+spell.dff.arcaneHarvest.gain,비전 수확으로 매지카 {n} 회복.
+spell.dff.purge.done,육체와 정신의 모든 고통이 정화되었습니다.

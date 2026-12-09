@@ -12036,3 +12036,95 @@ wild.zone.chipTip,"{zone}: een wilde en gevaarlijke provincie. Vijanden zijn hie
 wild.zone.enter,"Je betreedt {zone}, een wilde en gevaarlijke provincie. Vijanden zijn hier vier keer zo sterk."
 wild.zone.revenantOne,"Only one revenant may walk at your side in Cyrodiil."
 wild.zone.unstuckOut,"/unstuck does not work outdoors in Cyrodiil."
+features.dffExpandedSpells.title,Uitgebreide lore-spreukeffecten
+features.dffExpandedSpells.note,Voegt 16 lore-trouwe spreukeffecten en 22 spreuken toe aan alle 6 klassieke magiescholen. Standaard aan; veilig voor saves.
+element.fire,Vuur
+element.frost,Vorst
+element.poison,Gif
+element.shock,Schok
+element.magic,Magie
+spellGroup.dff.destruction,Vernietiging
+spellGroup.dff.alteration,Verandering
+spellGroup.dff.thaumaturgy,Thaumaturgie
+spellGroup.dff.mysticism,Mystiek
+spellGroup.dff.restoration,Herstel
+spellGroup.dff.illusion,Illusie
+spell.dff.weaknessFire,Zwakte voor vuur
+spell.dff.weaknessFrost,Zwakte voor vorst
+spell.dff.weaknessMagic,Zwakte voor magie
+spell.dff.flameBlade,Vlammenkling
+spell.dff.oakflesh,Eikenhuid
+spell.dff.ebonyflesh,Ebbenhuid
+spell.dff.feather,Veer
+spell.dff.hearthsEmbrace,Omhelzing van de haard
+spell.dff.flameCloak,Vlammenmantel
+spell.dff.frostCloak,Vorstmantel
+spell.dff.arcaneHarvest,Arcane oogst
+spell.dff.blessingOfZenithar,Zegen van Zenithar
+spell.dff.martialFocus,Krijgsfocus
+spell.dff.fontOfMagicka,Bron van magicka
+spell.dff.sanctuary,Toevluchtsoord
+spell.dff.markForDeath,Merkteken des doods
+spell.dff.purgeAfflictions,Kwalen zuiveren
+spell.dff.nightEye,Nachtoog
+spell.dff.telekineticWave,Telekinetische golf
+spell.dff.turnUndead,Ondoden verdrijven
+spell.dff.demoralize,Demoraliseren
+spell.dff.arcaneSurge,Arcane stoot
+spell.dff.fx.weakness,Elementaire zwakte
+spell.dff.fx.weakness.desc,Verlaagt elementaire weerstand en verhoogt ontvangen spreukschade.
+spell.dff.fx.elementalWeapon,Elementair wapen
+spell.dff.fx.elementalWeapon.desc,Voorziet wapenaanvallen van extra elementaire schade.
+spell.dff.fx.stoneskin,Magiërpantser
+spell.dff.fx.stoneskin.desc,Verhardt de huid als steen en verhoogt de pantserwaarde.
+spell.dff.fx.feather,Veer
+spell.dff.fx.feather.desc,Verlicht uw last en verhoogt het draagvermogen.
+spell.dff.fx.climateWard,Klimaatbescherming
+spell.dff.fx.climateWard.desc,"Beschermt tegen kou en hitte, droogt kleding en vermindert vermoeidheid."
+spell.dff.fx.elementalCloak,Elementaire mantel
+spell.dff.fx.elementalCloak.desc,Omhult met een aura die weerstand geeft en aanvallers terugslaat.
+spell.dff.fx.arcaneHarvest,Arcane oogst
+spell.dff.fx.arcaneHarvest.desc,Merkt een vijand: doden herstelt magicka.
+spell.dff.fx.fortifyMartial,Vechtkunst versterken
+spell.dff.fx.fortifyStealth,Sluipen versterken
+spell.dff.fx.fortifySpeech,Welsprekendheid versterken
+spell.dff.fx.fortifyLore,Atletiek versterken
+spell.dff.fx.fortifySkill.desc,Verhoogt tijdelijk niet-magische vaardigheden in deze discipline.
+spell.dff.fx.fortifyMagicka,Magicka versterken
+spell.dff.fx.fortifyMagicka.desc,Verhoogt tijdelijk uw maximale magicka.
+spell.dff.fx.sanctuary,Toevluchtsoord
+spell.dff.fx.sanctuary.desc,"Vervormt het silhouet, verlaagt wapenschade en verhoogt Behendigheid."
+spell.dff.fx.markedForDeath,Merkteken des doods
+spell.dff.fx.markedForDeath.desc,Breekt het pantser van het doelwit en verhoogt fysieke schade.
+spell.dff.fx.purge,Kwalen zuiveren
+spell.dff.fx.purge.desc,"Geneest gif, ziekte, verlamming, stilte, uitputting en vloeken."
+spell.dff.fx.nightEye,Nachtoog
+spell.dff.fx.nightEye.desc,Geeft helder zicht in het donker zonder zichtbaar licht.
+spell.dff.fx.forcePush,Krachtstoot
+spell.dff.fx.forcePush.desc,Blaast vijanden achteruit en brengt ze aan het wankelen.
+spell.dff.fx.turnUndead,Ondoden verdrijven
+spell.dff.fx.turnUndead.desc,Jaagt ondoden op de vlucht.
+spell.dff.fx.demoralize,Demoraliseren
+spell.dff.fx.demoralize.desc,Jaagt levende vijanden angst aan zodat ze vluchten.
+spell.dff.fx.arcaneSurge,Arcane stoot
+spell.dff.fx.arcaneSurge.desc,"Versnelt spreuken, verhoogt kracht en doorboort weerstand."
+spell.dff.tip.weakness,Zwakte ({el}): -{mag}% weerstand en +{mag}% spreukschade.
+spell.dff.tip.elementalWeapon,Elementair wapen ({el}): +{dmg} bonusschade.
+spell.dff.tip.stoneskin,Magiërpantser: +{ar} pantser op alle lichaamsdelen.
+spell.dff.tip.feather,Veer: +{pct}% draagvermogen.
+spell.dff.tip.climateWard,"Klimaatbescherming: +/-{deg}° bescherming, -{fat}% vermoeidheid."
+spell.dff.tip.elementalCloak,Elementaire mantel ({el}): +{res}% weerstand en {dmg} vergelding.
+spell.dff.tip.arcaneHarvest,Arcane oogst: doden herstelt {mag} magicka.
+spell.dff.tip.fortifyMartial,Vechtkunst versterken: +{mag} op wapens en Kritieke treffer.
+spell.dff.tip.fortifyStealth,"Sluipen versterken: +{mag} op Sluipen, Slotopenen en Ontwijken."
+spell.dff.tip.fortifySpeech,"Welsprekendheid versterken: +{mag} op Handel, Etiquette en Straatwijsheid."
+spell.dff.tip.fortifyLore,"Atletiek versterken: +{mag} op Geneeskunde, Rennen, Springen en Zwemmen."
+spell.dff.tip.fortifyMagicka,Magicka versterken: +{mag} maximale magicka.
+spell.dff.tip.sanctuary,Toevluchtsoord: -{pct}% fysieke schade en +{agi} Behendigheid.
+spell.dff.tip.markedForDeath,Merkteken des doods: lager pantser en +{pct}% fysieke schade.
+spell.dff.tip.nightEye,Nachtoog: beter zicht in het donker zonder zichtbaar licht.
+spell.dff.tip.turnUndead,Verdreven: vlucht voor heilige kracht.
+spell.dff.tip.demoralize,Gedemoraliseerd: vlucht in paniek.
+spell.dff.tip.arcaneSurge,"Arcane stoot: +{spd}% snelheid, +{pwr}% kracht, +{prc} doorboring."
+spell.dff.arcaneHarvest.gain,Arcane oogst herstelt {n} magicka.
+spell.dff.purge.done,Uw lichaam en geest zijn gezuiverd van kwalen.

@@ -28,6 +28,7 @@ import { registerSpellPowerMod } from './spell/spellPower.js';
 import { registerCastSpeedMod } from './castSpeed.js';
 import { registerSwingPaceMod } from '../characters/weaponStates.js';
 import { setNightVisionReader } from '../render/renderer.js';
+import { nightEyeBoost } from './spell/builtinExpandedSpells.js';
 import { addPrefListener } from './uiPrefs.js';
 import { keepFraction, offlineBaseMaxHealth } from './renownLayer.js';
 import { maxFatigue } from './statMods.js';
@@ -256,7 +257,7 @@ export function installRacialOverhaul() {
   registerSpellPowerMod('racialOverhaul', racialSpellPower);
   registerCastSpeedMod('racialOverhaul', racialCastSpeed);
   registerSwingPaceMod('racialOverhaul', racialSwingPace);
-  setNightVisionReader(() => racialNightVisionBoost(playerEntity));
+  setNightVisionReader(() => Math.max(racialNightVisionBoost(playerEntity), nightEyeBoost(playerEntity)));
 
   addPrefListener((key) => {
     if (key !== RACIAL_OVERHAUL_PREF && key !== '*') return;
