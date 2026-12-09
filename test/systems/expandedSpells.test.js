@@ -19,8 +19,10 @@ import {
   effectByKey,
   portEffectDescription,
 } from '../../src/systems/spell/spellEffects.js';
+import { isReadyMadeSpellIndex } from '../../src/systems/spell/spellMaker.js';
 import { calculateCastCost } from '../../src/systems/spellcost.js';
-import { applySpell, hasActiveEffect } from '../../src/systems/effects.js';
+import { applySpell, hasActiveEffect, effectEntryLoaded } from '../../src/systems/effects.js';
+import { endBundle } from '../../src/systems/mysticism.js';
 import {
   computeEntityMods,
   entityModsOf,
@@ -34,7 +36,7 @@ import { castRate } from '../../src/systems/castSpeed.js';
 import { spellPowerMult, spellPierce } from '../../src/systems/spell/spellPower.js';
 import { savingChance, EFFECT_FLAGS } from '../../src/systems/spellcast.js';
 import { reportPlayerKill } from '../../src/systems/playerKills.js';
-import { setPlayerDoor, playerDoor } from '../../src/systems/playerDoor.js';
+import { setPlayerDoor } from '../../src/systems/playerDoor.js';
 import { SKILLS } from '../../src/systems/skills.js';
 import { playerEntity } from '../../src/characters/playerEntity.js';
 
@@ -91,6 +93,7 @@ test('Settings contract: feat:dff-expanded-spells is wired cleanly and toggles l
 
   setPref(EXPANDED_SPELLS_PREF, true);
   assert.equal(expandedSpellsEnabled(), true);
+  assert.equal(effectEntryLoaded({ kind: 'dffStoneskin', customEffectKey: 'dff:stoneskin' }), true);
 
   playerEntity.activeEffects = [{ kind: 'dffStoneskin', magnitude: 15, roundsRemaining: 5 }];
   computeEntityMods(playerEntity);
@@ -100,16 +103,18 @@ test('Settings contract: feat:dff-expanded-spells is wired cleanly and toggles l
   assert.equal(expandedSpellsEnabled(), false);
   assert.equal(hasActiveEffect(playerEntity, 'dffStoneskin'), false);
   assert.equal(entityArmorPoints(playerEntity, 0), 0);
+  assert.equal(effectEntryLoaded({ kind: 'dffStoneskin', customEffectKey: 'dff:stoneskin' }), false);
 });
 
-test('Catalog: 22 spells have unique negative indices and valid Spell Maker effects', () => {
+test('Catalog: 22 spells live in ready-made band (-47101..-47122) and valid Spell Maker effects', () => {
   setPref(EXPANDED_SPELLS_PREF, true);
   const spells = builtinExpandedSpells();
   assert.equal(spells.length, 22);
   const indices = new Set(spells.map((s) => s.index));
   assert.equal(indices.size, 22);
   for (const sp of spells) {
-    assert.ok(sp.index <= -2401 && sp.index >= -2422, `unexpected index ${sp.index}`);
+    assert.ok(sp.index <= -47101 && sp.index >= -47122, `unexpected index ${sp.index}`);
+    assert.equal(isReadyMadeSpellIndex(sp.index), true, `spell ${sp.name} must be in ready-made band`);
     const cost = calculateCastCost(sp, makeEntity({ isPlayer: true }));
     assert.ok(cost.sp >= 5, `spell ${sp.name} should cost >= 5 SP`);
   }
@@ -133,41 +138,127 @@ test('Weakness to Element, Elemental Weapon, Stoneskin, Feather, Climate Ward, S
   const foe = makeEntity({ mobileType: 15 }); // Skeleton (Undead)
   const caster = { entity: player, sinks: {} };
 
-  // Weakness to Fire (-2401)
+  // Weakness to Fire (-47101)
   const baseChance = savingChance(0, EFFECT_FLAGS.Fire, foe).chance;
-  applySpell(byIdx.get(-2401), 10, foe, {}, () => 0.99, caster, { bypassSavingThrows: true });
+  applySpell(byIdx.get(-47101), 10, foe, {}, () => 0.99, caster, { bypassSavingThrows: true });
   assert.equal(hasActiveEffect(foe, 'dffWeakness'), true);
   assert.ok(savingChance(0, EFFECT_FLAGS.Fire, foe).chance < baseChance, 'fire saving chance should drop');
   assert.ok(blowTaken(100, player, foe, null, { kind: 'spell', element: 0 }) > 100);
 
-  // Elemental Weapon (-2404)
-  applySpell(byIdx.get(-2404), 10, player, {}, () => 0.5, caster);
+  // Elemental Weapon (-47104)
+  applySpell(byIdx.get(-47104), 10, player, {}, () => 0.5, caster);
   assert.ok(weaponBlowMods(null, 20, player, foe, { estimate: true }) > 20);
 
-  // Oakflesh (-2405)
-  applySpell(byIdx.get(-2405), 10, player, {}, () => 0.5, caster);
+  // Oakflesh (-47105)
+  applySpell(byIdx.get(-47105), 10, player, {}, () => 0.5, caster);
   assert.ok(entityArmorPoints(player, 0) > 0);
 
-  // Feather (-2407)
-  applySpell(byIdx.get(-2407), 10, player, {}, () => 0.5, caster);
+  // Feather (-47107)
+  applySpell(byIdx.get(-47107), 10, player, {}, () => 0.5, caster);
   assert.ok(entityWeightMult(player) > 0);
 
-  // Hearth's Embrace (-2408)
-  applySpell(byIdx.get(-2408), 10, player, {}, () => 0.5, caster);
+  // Hearth's Embrace (-47108)
+  applySpell(byIdx.get(-47108), 10, player, {}, () => 0.5, caster);
   const mods = entityModsOf(player);
   assert.ok(mods.coldDegrees > 0 && mods.heatDegrees > 0 && mods.dry > 0 && mods.fatigueLess > 0);
 
-  // Sanctuary (-2415)
-  applySpell(byIdx.get(-2415), 10, player, {}, () => 0.5, caster);
+  // Sanctuary (-47115)
+  applySpell(byIdx.get(-47115), 10, player, {}, () => 0.5, caster);
   assert.ok(blowTaken(100, foe, player, null, { kind: 'melee' }) < 100);
 
-  // Mark for Death (-2416)
-  applySpell(byIdx.get(-2416), 10, foe, {}, () => 0.99, caster, { bypassSavingThrows: true });
+  // Mark for Death (-47116)
+  applySpell(byIdx.get(-47116), 10, foe, {}, () => 0.99, caster, { bypassSavingThrows: true });
   assert.ok(entityArmorPoints(foe, 0) < 0);
   assert.ok(blowTaken(100, player, foe, null, { kind: 'melee' }) > 100);
 });
 
-test('Fortify Skill, Fortify Magicka (no recast exploit), Purge, Night Eye, Arcane Surge', () => {
+test('Element switching: Cloak replaces element cleanly; Weakness stacks distinct elements and renews same', () => {
+  setPref(EXPANDED_SPELLS_PREF, true);
+  const spells = builtinExpandedSpells();
+  const byIdx = new Map(spells.map((s) => [s.index, s]));
+
+  const player = makeEntity({ isPlayer: true });
+  const foe = makeEntity({ mobileType: 15 });
+  const caster = { entity: player, sinks: {} };
+
+  // Flame Cloak (-47109) -> Frost Cloak (-47110) replaces fire with frost
+  applySpell(byIdx.get(-47109), 10, player, {}, () => 0.5, caster);
+  assert.ok((entityModsOf(player).resist.fire ?? 0) > 0);
+  applySpell(byIdx.get(-47110), 10, player, {}, () => 0.5, caster);
+  const activeCloaks = player.activeEffects.filter((a) => !a.ended && a.kind === 'dffElementalCloak');
+  assert.equal(activeCloaks.length, 1);
+  assert.equal(activeCloaks[0].element, 1);
+  assert.equal(entityModsOf(player).resist.fire ?? 0, 0);
+  assert.ok((entityModsOf(player).resist.frost ?? 0) > 0);
+
+  // Weakness to Fire (-47101) + Weakness to Magic (-47103) both persist; recasting Fire renews without duplicating
+  applySpell(byIdx.get(-47101), 10, foe, {}, () => 0.99, caster, { bypassSavingThrows: true });
+  applySpell(byIdx.get(-47103), 10, foe, {}, () => 0.99, caster, { bypassSavingThrows: true });
+  applySpell(byIdx.get(-47101), 10, foe, {}, () => 0.99, caster, { bypassSavingThrows: true });
+  const weaknesses = foe.activeEffects.filter((a) => !a.ended && a.kind === 'dffWeakness');
+  assert.equal(weaknesses.length, 2);
+  assert.deepEqual(weaknesses.map((w) => w.element).sort(), [0, 4]);
+});
+
+test('Saving throw & immunity: resisted hostile spells apply no debuff, damage, knockback, or flee', () => {
+  setPref(EXPANDED_SPELLS_PREF, true);
+  const spells = builtinExpandedSpells();
+  const byIdx = new Map(spells.map((s) => [s.index, s]));
+  const player = makeEntity({ isPlayer: true });
+  const caster = { entity: player, sinks: {} };
+
+  const immuneSkeleton = makeEntity({
+    mobileType: 15,
+    career: { immunityFlags: EFFECT_FLAGS.Magic | EFFECT_FLAGS.Fire },
+  });
+
+  // Weakness to Fire vs Fire-immune foe
+  const rWeak = applySpell(byIdx.get(-47101), 10, immuneSkeleton, {}, () => 0.5, caster);
+  assert.equal(hasActiveEffect(immuneSkeleton, 'dffWeakness'), false);
+  assert.ok((rWeak.saved ?? 0) >= 1);
+
+  // Mark for Death vs Magic-immune foe
+  const rMark = applySpell(byIdx.get(-47116), 10, immuneSkeleton, {}, () => 0.5, caster);
+  assert.equal(hasActiveEffect(immuneSkeleton, 'dffMarkedForDeath'), false);
+  assert.ok((rMark.saved ?? 0) >= 1);
+
+  // Arcane Harvest vs Magic-immune foe
+  const rHarv = applySpell(byIdx.get(-47111), 10, immuneSkeleton, {}, () => 0.5, caster);
+  assert.equal(hasActiveEffect(immuneSkeleton, 'dffArcaneHarvest'), false);
+  assert.ok((rHarv.saved ?? 0) >= 1);
+
+  // Force Push vs Magic-immune foe
+  const aiPush = { feet: [3, 0, 4], knockbackSpeed: 0, knockbackDir: [0, 0, 0] };
+  const rPush = applySpell(
+    byIdx.get(-47119),
+    10,
+    immuneSkeleton,
+    { hurt: (d) => { immuneSkeleton.health -= d; } },
+    () => 0.5,
+    caster,
+    { foe: { ai: aiPush, entity: immuneSkeleton } },
+  );
+  assert.equal(immuneSkeleton.health, 100);
+  assert.equal(aiPush.knockbackSpeed, 0);
+  assert.ok((rPush.saved ?? 0) >= 1);
+
+  // Turn Undead vs Magic-immune Skeleton
+  let fleeCalls = 0;
+  const rTurn = applySpell(
+    byIdx.get(-47120),
+    10,
+    immuneSkeleton,
+    {},
+    () => 0.5,
+    caster,
+    { bypassChance: true, foe: { ai: { feet: [2, 0, 0], flee: () => { fleeCalls++; } }, entity: immuneSkeleton } },
+  );
+  assert.equal(hasActiveEffect(immuneSkeleton, 'dffTurned'), false);
+  assert.equal(fleeCalls, 0);
+  assert.ok((rTurn.saved ?? 0) >= 1);
+});
+
+test('Fortify Skill, Fortify Magicka (no recast exploit & endBundle clamp), Purge, Night Eye, Arcane Surge', () => {
   setPref(EXPANDED_SPELLS_PREF, true);
   const spells = builtinExpandedSpells();
   const byIdx = new Map(spells.map((s) => [s.index, s]));
@@ -175,49 +266,71 @@ test('Fortify Skill, Fortify Magicka (no recast exploit), Purge, Night Eye, Arca
   const player = makeEntity({ isPlayer: true, magicka: 40, maxMagicka: 100 });
   const caster = { entity: player, sinks: {} };
 
-  // Martial Focus (-2413) & Blessing of Zenithar (-2412)
-  applySpell(byIdx.get(-2413), 10, player, {}, () => 0.5, caster);
+  // Martial Focus (-47113) & Blessing of Zenithar (-47112)
+  applySpell(byIdx.get(-47113), 10, player, {}, () => 0.5, caster);
   assert.ok(entitySkillMod(player, SKILLS.LongBlade) > 0);
   assert.equal(entitySkillMod(player, SKILLS.Destruction), 0, 'must not buff magic schools');
 
-  applySpell(byIdx.get(-2412), 10, player, {}, () => 0.5, caster);
+  applySpell(byIdx.get(-47112), 10, player, {}, () => 0.5, caster);
   assert.ok(entitySkillMod(player, SKILLS.Mercantile) > 0);
 
-  // Font of Magicka (-2414): grants initial magicka boost once, not on recast
-  applySpell(byIdx.get(-2414), 10, player, {}, () => 0.5, caster);
+  // Font of Magicka (-47114): grants initial magicka boost once, not on recast; endBundle clamps magicka
+  let dynamicBonus = 0;
+  Object.defineProperty(player, 'maxMagicka', {
+    configurable: true,
+    get() {
+      return 100 + (entityModsOf(this).magicka ?? 0) + dynamicBonus;
+    },
+  });
+  applySpell(byIdx.get(-47114), 10, player, {}, () => 0.5, caster);
   assert.ok(entityModsOf(player).magicka >= 40);
   const mpAfterFirst = player.magicka;
   assert.ok(mpAfterFirst > 40);
-  applySpell(byIdx.get(-2414), 10, player, {}, () => 0.5, caster);
+  applySpell(byIdx.get(-47114), 10, player, {}, () => 0.5, caster);
   assert.equal(player.magicka, mpAfterFirst, 'recasting Fortify Magicka must not grant infinite magicka');
 
-  // Night Eye (-2418)
+  player.magicka = player.maxMagicka; // full boosted pool (e.g. 150)
+  const fontEntry = player.activeEffects.find((a) => a.kind === 'dffFortifyMagicka');
+  assert.ok(fontEntry?.bundleId != null);
+  endBundle(player, fontEntry.bundleId);
+  assert.equal(player.magicka, 100, 'ending Font of Magicka must clamp magicka to restored maxMagicka');
+  dynamicBonus = 0;
+
+  // Night Eye (-47118)
   assert.equal(nightEyeBoost(player), 0);
-  applySpell(byIdx.get(-2418), 10, player, {}, () => 0.5, caster);
+  applySpell(byIdx.get(-47118), 10, player, {}, () => 0.5, caster);
   assert.equal(nightEyeBoost(player), 0.22);
 
-  // Arcane Surge (-2422)
+  // Arcane Surge (-47122)
   const baseCast = castRate(player);
   const basePower = spellPowerMult(player, makeEntity());
   const basePierce = spellPierce(player, makeEntity());
-  applySpell(byIdx.get(-2422), 10, player, {}, () => 0.5, caster);
+  applySpell(byIdx.get(-47122), 10, player, {}, () => 0.5, caster);
   assert.ok(castRate(player) > baseCast);
   assert.ok(spellPowerMult(player, makeEntity()) > basePower);
   assert.ok(spellPierce(player, makeEntity()) > basePierce);
 
-  // Purge Afflictions (-2417)
+  // Purge Afflictions (-47117)
   player.activeEffects.push(
     { kind: 'poison', roundsRemaining: 4 },
     { kind: 'silenced', roundsRemaining: 4 },
+    { kind: 'transferAttribute', stat: 'strength', magnitude: 10, roundsRemaining: 4 },
     { kind: 'dffWeakness', element: 0, magnitude: 20, roundsRemaining: 4 },
+    { kind: 'dffDemoralized', roundsRemaining: 3 },
   );
-  applySpell(byIdx.get(-2417), 10, player, {}, () => 0.01, caster, { bypassChance: true });
+  const rPurgeFail = applySpell(byIdx.get(-47117), 1, player, {}, () => 0.99, caster);
+  assert.equal(rPurgeFail.chanceFailed, 1);
+  assert.equal(hasActiveEffect(player, 'poison'), true);
+
+  applySpell(byIdx.get(-47117), 10, player, {}, () => 0.01, caster, { bypassChance: true });
   assert.equal(hasActiveEffect(player, 'poison'), false);
   assert.equal(hasActiveEffect(player, 'silenced'), false);
+  assert.equal(hasActiveEffect(player, 'transferAttribute'), false);
   assert.equal(hasActiveEffect(player, 'dffWeakness'), false);
+  assert.equal(hasActiveEffect(player, 'dffDemoralized'), false);
 });
 
-test('Arcane Harvest, Force Push, Turn Undead, Demoralize', () => {
+test('Arcane Harvest, Force Push (boss knockback guard), Turn Undead & Demoralize (class enemies + reflection guard)', () => {
   setPref(EXPANDED_SPELLS_PREF, true);
   const spells = builtinExpandedSpells();
   const byIdx = new Map(spells.map((s) => [s.index, s]));
@@ -233,14 +346,14 @@ test('Arcane Harvest, Force Push, Turn Undead, Demoralize', () => {
     say: () => {},
   });
 
-  // Arcane Harvest (-2411)
+  // Arcane Harvest (-47111)
   const foe1 = makeEntity({ mobileType: 129 });
-  applySpell(byIdx.get(-2411), 10, foe1, {}, () => 0.99, caster, { bypassSavingThrows: true });
+  applySpell(byIdx.get(-47111), 10, foe1, {}, () => 0.99, caster, { bypassSavingThrows: true });
   assert.equal(hasActiveEffect(foe1, 'dffArcaneHarvest'), true);
   reportPlayerKill(foe1, { kind: 'spell' });
   assert.ok(playerEntity.magicka > 50, 'Arcane Harvest kill should restore player magicka');
 
-  // Force Push (-2419)
+  // Force Push (-47119) normal foe vs staffBoss
   const aiPush = {
     feet: [3, 0, 4],
     knockbackSpeed: 0,
@@ -249,7 +362,7 @@ test('Arcane Harvest, Force Push, Turn Undead, Demoralize', () => {
   };
   const foePush = makeEntity({ mobileType: 129 });
   applySpell(
-    byIdx.get(-2419),
+    byIdx.get(-47119),
     10,
     foePush,
     { hurt: (d) => { foePush.health -= d; } },
@@ -261,34 +374,55 @@ test('Arcane Harvest, Force Push, Turn Undead, Demoralize', () => {
   assert.ok(aiPush.knockbackSpeed > 4);
   assert.equal(aiPush._tac.state, 'staggered');
 
-  // Turn Undead (-2420) affects undead only
+  const bossAi = { feet: [3, 0, 4], knockbackSpeed: 0, knockbackDir: [0, 0, 0] };
+  const bossFoe = makeEntity({ mobileType: 129, staffBoss: true });
+  applySpell(
+    byIdx.get(-47119),
+    10,
+    bossFoe,
+    { hurt: (d) => { bossFoe.health -= d; } },
+    () => 0.99,
+    caster,
+    { bypassSavingThrows: true, foe: { ai: bossAi, entity: bossFoe } },
+  );
+  assert.equal(bossAi.knockbackSpeed, 0, 'Force Push must not knock back staffBoss');
+
+  // Turn Undead (-47120) affects undead monsters only; ignores class enemies like City Watch (146) or Mage (143)
   let fleeCalls = 0;
-  const aiUndead = { feet: [2, 0, 0], flee: () => { fleeCalls++; } };
+  const aiMock = { feet: [2, 0, 0], flee: () => { fleeCalls++; } };
   const undead = makeEntity({ mobileType: 15 }); // Skeleton
-  const bandit = makeEntity({ mobileType: 129 }); // Humanoid
-  applySpell(byIdx.get(-2420), 10, undead, {}, () => 0.01, caster, {
+  const cityWatch = makeEntity({ mobileType: 146, isClass: true }); // City Watchman (146 - 128 = 18 collides with Ghost monster id!)
+  const humanMage = makeEntity({ mobileType: 143, isClass: true }); // Mage (143 - 128 = 15 collides with Skeleton monster id!)
+
+  applySpell(byIdx.get(-47120), 10, undead, {}, () => 0.99, caster, {
     bypassSavingThrows: true,
     bypassChance: true,
-    foe: { ai: aiUndead, entity: undead },
+    foe: { ai: aiMock, entity: undead },
   });
   assert.equal(hasActiveEffect(undead, 'dffTurned'), true);
   assert.equal(fleeCalls, 1);
 
-  applySpell(byIdx.get(-2420), 10, bandit, {}, () => 0.01, caster, {
+  applySpell(byIdx.get(-47120), 10, cityWatch, {}, () => 0.99, caster, {
     bypassSavingThrows: true,
     bypassChance: true,
-    foe: { ai: aiUndead, entity: bandit },
+    foe: { ai: aiMock, entity: cityWatch },
   });
-  assert.equal(hasActiveEffect(bandit, 'dffTurned'), false);
+  assert.equal(hasActiveEffect(cityWatch, 'dffTurned'), false, 'City Watchman must not be treated as Undead');
 
-  // Demoralize (-2421) affects living foes, skips undead
-  applySpell(byIdx.get(-2421), 10, bandit, {}, () => 0.01, caster, {
+  // Demoralize (-47121) affects class enemies & living monsters, skips undead & player reflection
+  applySpell(byIdx.get(-47121), 10, humanMage, {}, () => 0.99, caster, {
     bypassSavingThrows: true,
     bypassChance: true,
-    foe: { ai: aiUndead, entity: bandit },
+    foe: { ai: aiMock, entity: humanMage },
   });
-  assert.equal(hasActiveEffect(bandit, 'dffDemoralized'), true);
+  assert.equal(hasActiveEffect(humanMage, 'dffDemoralized'), true);
   assert.equal(fleeCalls, 2);
+
+  applySpell(byIdx.get(-47121), 10, playerEntity, {}, () => 0.99, caster, {
+    bypassSavingThrows: true,
+    bypassChance: true,
+  });
+  assert.equal(hasActiveEffect(playerEntity, 'dffDemoralized'), false, 'Demoralize must never affect player');
 });
 
 test('26-language localization parity for all expanded spell keys', () => {
