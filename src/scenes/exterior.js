@@ -310,7 +310,7 @@ import { armUnloadGuard, releaseUnloadGuard } from '../systems/unloadGuard.js'; 
 import { hudShortcutKey, retroToggleKey, hudRenderEnabled } from '../ui/hud/hudShortcuts.js';   // AUDIT 64 F36/F37: DaggerfallHUD.Update's LargeHUDToggle / HUDToggle arms; AUDIT PRE-MERGE 1003 U8: the arena's HUD hides with the toggle
 import { createActivateGate, activateFrame, setClickDelay } from '../systems/activateGate.js';   // A8: PlayerActivate's ActivateCenterObject frame
 import { openPauseFlow, preloadPauseFlowArt, pauseDoorReady, pauseOpts } from '../ui/pauseDoor.js';   // I3/I4; U51 picks the skin; MAC-L1: pauseOpts is the ONE reader of the door's options
-import { isTacticalPaused } from '../player/tacticalPause.js';
+import { isTacticalPaused, isTacticalSimPaused } from '../player/tacticalPause.js';
 import { createBestiaryInspectHost } from './bestiaryInspectHost.js';
 import { setBestiaryFetchBytes } from '../ui/bestiary/bestiaryPane.js';
 import { openPixelDial } from '../ui/pixelDial.js';   // PX15b: the Tab compass rose
@@ -1526,7 +1526,7 @@ export async function bootExterior(canvas, renderer, params, status) {
    *
    *  `modes?.` because the mode machine is built further down and the
    *  event handlers that ask this are bound before it exists. */
-  const gamePaused = () => isTacticalPaused() || townTalk.overlayActive || (modes?.overlayHeld ?? false);
+  const gamePaused = () => isTacticalSimPaused() || townTalk.overlayActive || (modes?.overlayHeld ?? false);
 
   // ═══ MAC-K3: THE MOUNT ═════════════════════════════════════════
   //
@@ -4021,9 +4021,9 @@ export async function bootExterior(canvas, renderer, params, status) {
     getEye: () => cam.pos,
     getLookDir: () => [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)],
     getProjView: () => ({ proj: _lastProj, view: _lastView }),
-    getViewportRect: () => renderer.worldViewportRect,
+    getViewportRect: () => worldViewportRect(canvas.clientWidth, canvas.clientHeight),
     getFoes: () => [...(cityGuards?.guards ?? []), ...(exteriorFoes?.foes ?? []), ...(modes?.liveFoes?.() ?? [])],
-    getCollider: () => (modeNow() === 'exterior' ? null : (modes?.collider?.() ?? null)),
+    getCollider: () => player.collider ?? null,
     getRegionIndex: () => playerEntity?.regionIndex ?? null,
     say: (text) => townTalk.say?.(text),
   });
@@ -5428,7 +5428,7 @@ export async function bootExterior(canvas, renderer, params, status) {
     // outside. DestroyLightSources_OnTransition is an EVENT in the mod
     // (0x7d1), not a frame-tail chore.
     noteLocalPlayer(walkMode ? player.pos : cam.pos, [Math.sin(cam.yaw), 0, Math.cos(cam.yaw)], playerEntity?.reflexes);   // TACT2: where I stand and face - AUDIT TACT D2: before the building's and the dungeon's frames too
-    tickTactics(foeFrameDt(_questBoxHoldsFoes() || (_mode() === 'dungeon' && !!modes?.dungeonCtx?.uiOverlayActive) ? 0 : dt * combatSimScale()));   // AUDIT TACT D10/A3: the brain's clock is the foes' own step; AUDIT TELL H1: a dungeon's window holds its foes, and their wind-ups with them
+    tickTactics(foeFrameDt(gamePaused() || _questBoxHoldsFoes() || (_mode() === 'dungeon' && !!modes?.dungeonCtx?.uiOverlayActive) ? 0 : dt * combatSimScale()));   // AUDIT TACT D10/A3: the brain's clock is the foes' own step; AUDIT TELL H1: a dungeon's window holds its foes, and their wind-ups with them
     if (_mode() !== _torchesMode) { droppedTorches.destroyAll(); weaponRig.silenceTorch();   /* DISC6: the street's rig leaves (or retakes) the frame - its torch loop falls silent, and the rig that ticks starts its own */ if (_torchesMode === 'exterior') lefay.destroyAll();   /* LEFAY1: its collider down, never carried in */ _torchesMode = _mode(); }   // HT1
     if (modes.frame(dt, now)) {
       if (!skyInside) { skyInside = true; sky.setInside(true); }   // DS1: InteriorTransitionEvent
@@ -5505,7 +5505,7 @@ export async function bootExterior(canvas, renderer, params, status) {
       }
       const crouchHeld = held(keys, 'Crouch');   // P12 host parity (audit F4); I2: DFU's default C
       const crouchPress = pressed(latch.edge, keys, 'Crouch');   // MWCROUCH: GetKeyDown, not a held-ring derivation - the levitate descent below still reads the HELD key
-      const _overlayHeld = (modes?.dungeonCtx?.uiOverlayActive ?? false) || townTalk.overlayActive;   // chargen/windows/talk hold the motor - typing must not walk the player
+      const _overlayHeld = isTacticalSimPaused() || (modes?.dungeonCtx?.uiOverlayActive ?? false) || townTalk.overlayActive;   // chargen/windows/talk hold the motor - typing must not walk the player
       // AUDIT 18 F9: the player's world clock, HELD by the same gate.
       // It ran only inside a dungeon before F8 moved it here; F8 then
       // ran it unconditionally, which is the U7 bug shape inverted -
@@ -5572,7 +5572,7 @@ export async function bootExterior(canvas, renderer, params, status) {
       // as a RELEASE to the motor's press-edge latches, so a key held
       // through the paralysis fired a synthetic press on the frame it lifted.
       player.rideSpeedScale = upkeep.rideScale(player.transportMode, wagonLoadShare());   // STEED1/WAGONS4: world.js's twin
-      playerBlowFrame({ motor: player, entity: playerEntity, shake: (k) => betterAmbience.weaponKick(k), hurt: (n) => { hurtPlayer(playerEntity, n); flashPlayerDamage(n); surfacePlayer(); } });   // TELL6e: a landing's push, rattle, knockdown and bleed
+      if (!gamePaused()) playerBlowFrame({ motor: player, entity: playerEntity, shake: (k) => betterAmbience.weaponKick(k), hurt: (n) => { hurtPlayer(playerEntity, n); flashPlayerDamage(n); surfacePlayer(); } });   // TELL6e: a landing's push, rattle, knockdown and bleed
       if (_overlayHeld) player.holdFrame();   // DISC8-G: a held motor reports no landing and no jump
       if (!_overlayHeld) player.update(dt, paralyzed ? { forward: 0, strafe: 0, run: held(keys, 'Run'), autoRun: held(keys, 'AutoRun'), back: mv.backwards, sneak: held(keys, 'Sneak') || walkModeOn(), jump: false, up: false, down: false, crouch: crouchPress } : {
         forward: axes.forward,   // AUDIT 28 W8: InputManager's axes - accelerated under MovementAcceleration, the held difference without
@@ -6416,8 +6416,8 @@ export async function bootExterior(canvas, renderer, params, status) {
       droppedLoot.tickFlats(dt);   // FA1 slice 3
       personBatches.push(...droppedLoot.batches());   // U8e: the ground piles
       // AUDIT 24 (wave 39): blood splashes ride the person axis too.
-      hitEffects.tick(dt * combatSimScale());
-      hitEffects.bleedPlayer(popDt, walkMode ? player.pos : cam.pos, playerEntity);   // BLOOD2e: the player's own blood, at the feet, on the same clock; BLOOD AUDIT 5: not under a window, and the host's own feet
+      hitEffects.tick(gamePaused() ? 0 : dt * combatSimScale());
+      hitEffects.bleedPlayer(gamePaused() ? 0 : popDt, walkMode ? player.pos : cam.pos, playerEntity);   // BLOOD2e: the player's own blood, at the feet, on the same clock; BLOOD AUDIT 5: not under a window, and the host's own feet
       personBatches.push(...hitEffects.batches());
       droppedTorches.tick(dt); personBatches.push(...droppedTorches.batches());   // HT1
       camps.tick(dt); personBatches.push(...camps.batches());   // SURV3
@@ -6494,7 +6494,7 @@ export async function bootExterior(canvas, renderer, params, status) {
       if ((modes?.mode ?? 'exterior') === 'exterior') {
         const _mfwd = [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)];
         magic.firePending([...cam.pos], _mfwd, gamePaused());   // AUDIT SPELL-HAND L4-6: a kept press never leaves under a window
-        magic.update(dt * combatSimScale(), player.pos, _mfwd, player.height, player.feetAt());   // X11: the candle hangs off the look direction; DISC13-A off the render feet
+        magic.update(gamePaused() ? 0 : dt * combatSimScale(), player.pos, _mfwd, player.height, player.feetAt());   // X11: the candle hangs off the look direction; DISC13-A off the render feet
         { const mv = lycanthropeMoveSound(playerEntity, dt); if (mv != null) audio.playOneShot(mv, 1); }   // LM1: the beast's own noise while transformed (real time)
       }
       // U8h/AUDIT 17e F17: the worn-weapon bind moved INTO createWeaponRig

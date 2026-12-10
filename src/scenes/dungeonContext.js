@@ -33,7 +33,7 @@ import { standDungeonFlora } from '../world/dungeon/dungeonFlora.js';   // the s
 import { withFireMarks } from '../ui/nodeMarks.js';   // REST3: the campfires on the compass
 import { expandMacros } from '../systems/talk/talkSession.js';   // MACRO1: the global symbols every TEXT.RSC box passes through (MacroHelper)
 import { executeConsoleCommand } from '../systems/consoleCommands.js';   // E3: the probe door runs the real database
-import { isTacticalPaused, exitTacticalPause } from '../player/tacticalPause.js';
+import { isTacticalPaused, isTacticalSimPaused, exitTacticalPause } from '../player/tacticalPause.js';
 import { enterDungeonAutomap, exitDungeonAutomap, detachedAutomapRecord, buildRevealIndex, bindAutomapLayout, automapRevealTick, automapEntranceTick, automapTrailTick, automapWaySteps, capsuleCentreFromEye, SCAN_INTERVAL_S, recordTeleporterConnection, teleporterConnection, registerAutomapConsoleCommands } from '../systems/automap/automap.js';   // A1; ROAD-C c2/S8 the teleport listener + the three console verbs, ROAD-E E3 on the command database
 import { automapKeyOf } from '../systems/automap/automap.js';   // TESA8: a dungeon's automap key by its location - a lair past the Bay its own
 import { isDungeonInCooldown, claimFallenAdventurerRemains, getDungeonActiveAdventurer, getActiveAdventurerCompanion, dismissAdventurerCompanion, DUEL_OUTCOME } from '../systems/living/adventurerSim.js';
@@ -2658,7 +2658,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
    *  between such a write and the next `reconcile` the live slot is the
    *  only witness - and it is asked through the module's own law
    *  (UserInterfaceWindow.cs:141), not by truthiness. */
-  const dungeonPaused = () => isTacticalPaused() || dungeonWindows.paused() || pauseWhileOpen(activeOverlay);
+  const dungeonPaused = () => isTacticalSimPaused() || dungeonWindows.paused() || pauseWhileOpen(activeOverlay);
   /** ROAD-B B5 - THE PUSH DOOR, one home. B1 landed it as
    *  `ctx.showOverlay` and recorded that a scatter of older
    *  `if (!activeOverlay) activeOverlay = ...` REFUSALS was left
@@ -7885,10 +7885,10 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // hosts share and this is the one frame function both call, so the
     // clock lives here and no host can forget it. Real dt, and it ENDS
     // (a finished splash frees its batch inside tick).
-    const simDt = dt * combatSimScale();
+    const simDt = isTacticalSimPaused() ? 0 : dt * combatSimScale();
     hitEffects.tick(simDt);
-    hitEffects.bleed(dt, foes, foeBleedView);   // BLOOD2c: the wounded drip, the dead bleed out
-    hitEffects.bleedPlayer(dt, playerFeet, playerEntity);   // BLOOD2e: and the player's own blood, at the feet
+    hitEffects.bleed(isTacticalSimPaused() ? 0 : dt, foes, foeBleedView);   // BLOOD2c: the wounded drip, the dead bleed out
+    hitEffects.bleedPlayer(isTacticalSimPaused() ? 0 : dt, playerFeet, playerEntity);   // BLOOD2e: and the player's own blood, at the feet
     droppedTorches.tick(dt);   // HT1: the burn, the flight, the flames
     camps.tick(dt);   // SURV3: the fires burn down
     sweepColdPeers(dt);   // AUDIT REST-PARTY B3: a room's cold fire whose owner left the room goes with them (AUDIT REST II F9: once a second, while a peer's camp stands)
@@ -8104,7 +8104,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     const _tick = tickPlayerMinutes({
       entity: playerEntity,
       classicMinutes: classicMinutesRef.value,
-      dt,
+      dt: isTacticalSimPaused() ? 0 : dt,
       sinks: playerSinks,
       activity: _activity,
       fatigueMultiplier: fatigueLossMultiplier(),
@@ -8144,14 +8144,14 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // AUDIT 24 (wave 31): every entity has an EntityEffectManager, so the
     // stat-zero kill is a FOE law too - a drained-to-zero Strength kills
     // the thing you drained. Off the frame's dt, not the minute loop.
-    for (const f of foes) if (!f.dead) killIfAnyLiveStatZero(f.entity, (f._sinksNoSrc ??= foeSinks(f, false)), dt);   // AUDIT 68 S19-round-ticks-player-provenance: SetHealth(0), no source
+    for (const f of foes) if (!f.dead) killIfAnyLiveStatZero(f.entity, (f._sinksNoSrc ??= foeSinks(f, false)), isTacticalSimPaused() ? 0 : dt);   // AUDIT 68 S19-round-ticks-player-provenance: SetHealth(0), no source
     collisionTriggers(dt, playerFeet, moveHeld, playerHeight, playerMove);
     updateMissiles(dt, playerFeet, playerHeight);
     // X11: the look direction and the capsule height ride along now -
     // the engine hangs the Light effect's magic candle 1.4 units in
     // FRONT of the player, and `-view[2..10]` is the same forward the
     // cast above fires down.
-    magic.update(dt, playerFeet, [-aimed[2], -aimed[6], -aimed[10]], playerHeight, playerRenderFeet);   // M3: player spell missiles fly in the engine; DISC13-A the candle off the render feet
+    magic.update(isTacticalSimPaused() ? 0 : dt, playerFeet, [-aimed[2], -aimed[6], -aimed[10]], playerHeight, playerRenderFeet);   // M3: player spell missiles fly in the engine; DISC13-A the candle off the render feet
     { const mv = lycanthropeMoveSound(playerEntity, dt); if (mv != null) audio.playOneShot(mv, 1); }   // LM1: the beast's own noise while transformed (real time)
     // S19: WeaponManager's paralysis gate - weapons hide and the
     // machine holds while paralyzed (casting is NOT gated, verbatim:

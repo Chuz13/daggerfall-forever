@@ -96,6 +96,12 @@ export function createBestiaryInspectHost({
     }
   };
 
+  const onCanvasMouseDown = (e) => {
+    if (!isTacticalPaused()) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  };
+
   const onCanvasContextMenu = (e) => {
     if (!isTacticalPaused()) return;
     e.preventDefault();
@@ -127,11 +133,13 @@ export function createBestiaryInspectHost({
       onInspect: inspectCrosshairOrBestiary,
     });
     canvas?.addEventListener?.('pointerdown', onCanvasPointerDown, true);
+    canvas?.addEventListener?.('mousedown', onCanvasMouseDown, true);
     canvas?.addEventListener?.('contextmenu', onCanvasContextMenu, true);
     canvas?.addEventListener?.('dblclick', onCanvasDblClick, true);
     return () => {
       unbindKeys();
       canvas?.removeEventListener?.('pointerdown', onCanvasPointerDown, true);
+      canvas?.removeEventListener?.('mousedown', onCanvasMouseDown, true);
       canvas?.removeEventListener?.('contextmenu', onCanvasContextMenu, true);
       canvas?.removeEventListener?.('dblclick', onCanvasDblClick, true);
     };
