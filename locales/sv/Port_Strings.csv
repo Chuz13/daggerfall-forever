@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Arkan skörd återställer {n} magicka.
 spell.dff.purge.done,Din kropp och själ är renade från plågor.
 spell.dff.shadowsGuile,Skuggans list
 spell.dff.travelersVigor,Resenärens kraft
+spell.dff.weakness.applied,"Målet försvagat mot {el} (-{mag}% motstånd, +{mag}% skada)."
+spell.dff.markedForDeath.applied,"Målet märkt för döden (-{ar} rustning, +{pct}% fys. skada)."
+spell.dff.resisted,Målet motstod besvärjelsen.

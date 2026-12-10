@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Η αρκανική συγκομιδή αναπλη
 spell.dff.purge.done,Το σώμα και το πνεύμα σας καθάρθηκαν.
 spell.dff.shadowsGuile,Πανουργία της σκιάς
 spell.dff.travelersVigor,Σθένος του ταξιδιώτη
+spell.dff.weakness.applied,"Ο στόχος εξασθένησε σε {el} (-{mag}% αντίσταση, +{mag}% ζημιά)."
+spell.dff.markedForDeath.applied,"Ο στόχος σημαδεύτηκε για θάνατο (-{ar} πανοπλία, +{pct}% φυσ. ζημιά)."
+spell.dff.resisted,Ο στόχος αντιστάθηκε στο ξόρκι.

@@ -386,7 +386,10 @@ export function pcaaoArmorToHit(target, struckBodyPart) {
   if (struckBodyPart <= values.length) result = values[struckBodyPart] ?? 0;
   if (isPlayer(target))
     result = 100 - entityEnchantArmorMod(target) - entityArmorPoints(target, struckBodyPart); // RF1 + AUDIT SET P-M1
-  else if (isClassEnemy(target)) result = 60;
+  else {
+    if (isClassEnemy(target)) result = 60;
+    result -= entityArmorPoints(target, struckBodyPart);
+  }
   return result;
 }
 

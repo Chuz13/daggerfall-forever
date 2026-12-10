@@ -85,6 +85,31 @@ export function weaponElement(item, { ladder = lootRarityOn() } = {}) {
   return i < 0 ? null : { element: PROC_ELEMENTS[i], total: _total };
 }
 
+/** @type {Array<() => { look: string, level: number } | null>} */
+const _imbueGlowReaders = [];
+
+/**
+ * Register a zero-arg hot-path reader returning a pre-frozen `{ look, level }` or null
+ * for temporary weapon imbues (e.g. Elemental Weapon).
+ * @param {() => { look: string, level: number } | null} reader
+ */
+export function registerWeaponImbueGlow(reader) {
+  if (typeof reader === 'function' && !_imbueGlowReaders.includes(reader)) {
+    _imbueGlowReaders.push(reader);
+  }
+}
+
+function readImbueGlow() {
+  for (let i = 0; i < _imbueGlowReaders.length; i++) {
+    const r = _imbueGlowReaders[i]();
+    if (r) {
+      const s = glowSpec(r.look, r.level);
+      if (s) return s;
+    }
+  }
+  return null;
+}
+
 /** The spec a weapon wears, or null - the hot path: no object built, the switches read only for a weapon in hand. */
 function specOf(item, arcane, on, ladder) {
   if (!item || !(on ?? weaponGlowOn())) return null;
@@ -92,6 +117,8 @@ function specOf(item, arcane, on, ladder) {
     const set = glowFromWord(item.glowSet);
     if (set) return set;
   } // GLOW-SET: law 9, a staff's pick, first
+  const imbue = readImbueGlow();
+  if (imbue) return imbue;
   if (isHandWraps(item)) return fistGlow(undefined, true); // WRAPS-AURA: wraps glow by the weapon aura alone
   if (isGilded(item) && (ladder ?? lootRarityOn())) return glowSpec('gilded', GILDED_LEVEL); // GILDED-GLOW: law 8, first
   const i = elementIndex(item, ladder ?? lootRarityOn());
@@ -115,8 +142,13 @@ export function armoryWeaponLook(kit = ownArmory()) {
 /** ARMORY-FISTS (2026-10-30): law 7
  *  on a BARE fist. A fist in Hand Wraps already wears it through the wraps; one with nothing wears the kit's weapon
  *  piece itself. `kit` is mine by default, a peer's as their token says it. */
-export function fistGlow(kit = ownArmory(), on = weaponGlowOn()) {
-  const look = on ? armoryWeaponLook(kit) : null;
+export function fistGlow(kit, on = weaponGlowOn()) {
+  if (!on) return null;
+  if (kit === undefined) {
+    const imbue = readImbueGlow();
+    if (imbue) return imbue;
+  }
+  const look = armoryWeaponLook(kit === undefined ? ownArmory() : kit);
   return look ? glowSpec(look, ARMORY_LEVEL) : null;
 }
 /** The look of a kit whose ONLY piece is a weapon's - the shop's stage for it is the blade's (render/weaponPiecePreview.js),

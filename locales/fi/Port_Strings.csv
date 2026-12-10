@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Arkaani sato palauttaa {n} magickaa.
 spell.dff.purge.done,Kehosi ja mielesi on puhdistettu vaivoista.
 spell.dff.shadowsGuile,Varjon oveluus
 spell.dff.travelersVigor,Matkaajan tarmo
+spell.dff.weakness.applied,"Kohde heikennetty elementille {el} (-{mag}% vastus, +{mag}% vahinko)."
+spell.dff.markedForDeath.applied,"Kohde merkitty kuolemaan (-{ar} panssari, +{pct}% fyys. vahinko)."
+spell.dff.resisted,Kohde vastusti loitsua.

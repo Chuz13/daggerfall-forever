@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Panen Arkana memulihkan {n} Magicka.
 spell.dff.purge.done,Tubuh dan jiwamu bersih dari segala penyakit.
 spell.dff.shadowsGuile,Kelicikan Bayangan
 spell.dff.travelersVigor,Semangat Pengelana
+spell.dff.weakness.applied,"Target melemah terhadap {el} (-{mag}% tahan, +{mag}% kerusakan)."
+spell.dff.markedForDeath.applied,"Target ditandai mati (-{ar} zirah, +{pct}% kerusakan fisik)."
+spell.dff.resisted,Target menahan mantra.

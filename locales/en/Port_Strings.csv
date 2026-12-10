@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Arcane Harvest restores {n} Magicka.
 spell.dff.purge.done,Your body and spirit are cleansed of afflictions.
 spell.dff.shadowsGuile,Shadow's Guile
 spell.dff.travelersVigor,Traveler's Vigor
+spell.dff.weakness.applied,"Target weakened to {el} (-{mag}% resist, +{mag}% dmg)."
+spell.dff.markedForDeath.applied,"Target Marked for Death (-{ar} armor, +{pct}% physical dmg)."
+spell.dff.resisted,Target resisted the spell.

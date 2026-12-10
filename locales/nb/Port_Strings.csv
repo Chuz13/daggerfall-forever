@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Arkan høst gjenoppretter {n} magicka.
 spell.dff.purge.done,Kroppen og ånden din er renset for lidelser.
 spell.dff.shadowsGuile,Skyggens list
 spell.dff.travelersVigor,Reisendes styrke
+spell.dff.weakness.applied,"Målet svekket mot {el} (-{mag}% motstand, +{mag}% skade)."
+spell.dff.markedForDeath.applied,"Målet merket for døden (-{ar} rustning, +{pct}% fys. skade)."
+spell.dff.resisted,Målet motsto trolldommen.

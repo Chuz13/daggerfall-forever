@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Тайната жътва възстановява 
 spell.dff.purge.done,Тялото и духът ви са пречистени от недъзи.
 spell.dff.shadowsGuile,Коварството на сянката
 spell.dff.travelersVigor,Бодрост на пътника
+spell.dff.weakness.applied,"Целта е уязвима към {el} (-{mag}% съпр., +{mag}% щети)."
+spell.dff.markedForDeath.applied,"Целта е белязана за смърт (-{ar} броня, +{pct}% физ. щети)."
+spell.dff.resisted,Целта устоя на заклинанието.

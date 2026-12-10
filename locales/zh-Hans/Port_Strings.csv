@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,奥术收割恢复了 {n} 点法力。
 spell.dff.purge.done,你的身心已从灾厄中净化。
 spell.dff.shadowsGuile,暗影诡计
 spell.dff.travelersVigor,旅者活力
+spell.dff.weakness.applied,目标对{el}的抗性降低（-{mag}%抗性，+{mag}%伤害）。
+spell.dff.markedForDeath.applied,目标被死亡标记（-{ar}护甲，+{pct}%物理伤害）。
+spell.dff.resisted,目标抵抗了法术。

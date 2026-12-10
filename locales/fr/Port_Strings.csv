@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Moisson arcanique restaure {n} points de magie.
 spell.dff.purge.done,Votre corps et votre esprit sont purifiés.
 spell.dff.shadowsGuile,Ruse de l'ombre
 spell.dff.travelersVigor,Vigueur du voyageur
+spell.dff.weakness.applied,"Cible affaiblie contre {el} (-{mag}% rés., +{mag}% dégâts)."
+spell.dff.markedForDeath.applied,"Cible marquée pour la mort (-{ar} armure, +{pct}% dégâts phys.)."
+spell.dff.resisted,La cible a résisté au sort.

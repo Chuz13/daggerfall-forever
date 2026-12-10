@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Arkánní sklizeň obnovuje {n} magicky.
 spell.dff.purge.done,Tvé tělo i duch jsou očištěny od neduhů.
 spell.dff.shadowsGuile,Lstivost stínu
 spell.dff.travelersVigor,Elán poutníka
+spell.dff.weakness.applied,"Cíl oslaben vůči {el} (-{mag}% odolnosti, +{mag}% poškození)."
+spell.dff.markedForDeath.applied,"Cíl označen pro smrt (-{ar} zbroje, +{pct}% fyz. poškození)."
+spell.dff.resisted,Cíl kouzlu odolal.

@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Arkane Ernte stellt {n} Magicka wieder her.
 spell.dff.purge.done,Euer Körper und Geist sind von Leiden gereinigt.
 spell.dff.shadowsGuile,List der Schatten
 spell.dff.travelersVigor,Kraft des Reisenden
+spell.dff.weakness.applied,"Ziel geschwächt gegen {el} (-{mag}% Resistenz, +{mag}% Schaden)."
+spell.dff.markedForDeath.applied,"Ziel für den Tod gezeichnet (-{ar} Rüstung, +{pct}% phys. Schaden)."
+spell.dff.resisted,Ziel hat dem Zauber widerstanden.

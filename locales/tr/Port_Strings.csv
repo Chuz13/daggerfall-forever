@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Gizemli Hasat {n} Magicka yeniliyor.
 spell.dff.purge.done,Bedenin ve ruhun tüm illetlerden arındı.
 spell.dff.shadowsGuile,Gölgenin Kurnazlığı
 spell.dff.travelersVigor,Gezginin Dinçliği
+spell.dff.weakness.applied,"Hedef {el} türüne zayıflatıldı (-%{mag} direnç, +%{mag} hasar)."
+spell.dff.markedForDeath.applied,"Hedef ölüm için işaretlendi (-{ar} zırh, +%{pct} fiziksel hasar)."
+spell.dff.resisted,Hedef büyüye direndi.

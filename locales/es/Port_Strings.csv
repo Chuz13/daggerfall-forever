@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Cosecha arcana restaura {n} de magicka.
 spell.dff.purge.done,Tu cuerpo y espíritu quedan limpios de aflicciones.
 spell.dff.shadowsGuile,Astucia de la sombra
 spell.dff.travelersVigor,Vigor del viajero
+spell.dff.weakness.applied,"Objetivo debilitado contra {el} (-{mag}% res., +{mag}% daño)."
+spell.dff.markedForDeath.applied,"Objetivo marcado para morir (-{ar} armadura, +{pct}% daño físico)."
+spell.dff.resisted,El objetivo resistió el hechizo.

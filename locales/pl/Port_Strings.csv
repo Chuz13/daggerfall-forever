@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Tajemne żniwa przywracają {n} many.
 spell.dff.purge.done,Twoje ciało i duch zostały oczyszczone z dolegliwości.
 spell.dff.shadowsGuile,Podstęp cienia
 spell.dff.travelersVigor,Wigor podróżnika
+spell.dff.weakness.applied,"Cel osłabiony na {el} (-{mag}% odp., +{mag}% obrażeń)."
+spell.dff.markedForDeath.applied,"Cel oznaczony na śmierć (-{ar} pancerza, +{pct}% obr. fiz.)."
+spell.dff.resisted,Cel oparł się zaklęciu.

@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Thu hoạch Huyền bí hồi {n} ma lực.
 spell.dff.purge.done,Cơ thể và tinh thần bạn đã được thanh tẩy.
 spell.dff.shadowsGuile,Mưu mẹo Bóng tối
 spell.dff.travelersVigor,Sinh lực Lữ khách
+spell.dff.weakness.applied,"Mục tiêu bị suy yếu trước {el} (-{mag}% kháng, +{mag}% sát thương)."
+spell.dff.markedForDeath.applied,"Mục tiêu bị đánh dấu tử thần (-{ar} giáp, +{pct}% sát thương vật lý)."
+spell.dff.resisted,Mục tiêu đã kháng phép.

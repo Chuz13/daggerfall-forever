@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Arcane oogst herstelt {n} magicka.
 spell.dff.purge.done,Uw lichaam en geest zijn gezuiverd van kwalen.
 spell.dff.shadowsGuile,Sluwheid van de schaduw
 spell.dff.travelersVigor,Kracht van de reiziger
+spell.dff.weakness.applied,"Doelwit verzwakt voor {el} (-{mag}% weerstand, +{mag}% schade)."
+spell.dff.markedForDeath.applied,"Doelwit gemerkt voor de dood (-{ar} pantser, +{pct}% fys. schade)."
+spell.dff.resisted,Doelwit weerstond de spreuk.

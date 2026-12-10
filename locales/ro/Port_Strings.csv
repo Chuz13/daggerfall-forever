@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Recolta arcană reface {n} magicka.
 spell.dff.purge.done,Corpul și spiritul tău sunt curățate de suferințe.
 spell.dff.shadowsGuile,Viclenia umbrei
 spell.dff.travelersVigor,Vigoarea călătorului
+spell.dff.weakness.applied,"Țintă slăbită la {el} (-{mag}% rez., +{mag}% daune)."
+spell.dff.markedForDeath.applied,"Țintă marcată pentru moarte (-{ar} armură, +{pct}% daune fiz.)."
+spell.dff.resisted,Ținta a rezistat vrăjii.

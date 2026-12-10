@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Таємні жнива відновлюють {n} 
 spell.dff.purge.done,Ваші тіло й дух очищено від недуг.
 spell.dff.shadowsGuile,Підступність тіні
 spell.dff.travelersVigor,Бадьорість мандрівника
+spell.dff.weakness.applied,"Ціль ослаблена до стихії: {el} (-{mag}% опору, +{mag}% шкоди)."
+spell.dff.markedForDeath.applied,"Ціль позначено смертю (-{ar} броні, +{pct}% фіз. шкоди)."
+spell.dff.resisted,Ціль чинила опір заклинанню.

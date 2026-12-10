@@ -21,7 +21,9 @@ import {
 } from '../../src/systems/spell/spellEffects.js';
 import { isReadyMadeSpellIndex } from '../../src/systems/spell/spellMaker.js';
 import { calculateCastCost } from '../../src/systems/spellcost.js';
-import { applySpell, hasActiveEffect, effectEntryLoaded } from '../../src/systems/effects.js';
+import { applySpell, hasActiveEffect, effectEntryLoaded, entityIsParalyzed } from '../../src/systems/effects.js';
+import { meshGlow, spriteGlow, fistGlow } from '../../src/systems/weaponGlow.js';
+import { pcaaoArmorToHit } from '../../src/combat/pcaao.js';
 import { endBundle } from '../../src/systems/mysticism.js';
 import {
   computeEntityMods,
@@ -488,6 +490,9 @@ test('26-language localization parity for all expanded spell keys', () => {
     'spell.dff.tip.arcaneSurge',
     'spell.dff.arcaneHarvest.gain',
     'spell.dff.purge.done',
+    'spell.dff.weakness.applied',
+    'spell.dff.markedForDeath.applied',
+    'spell.dff.resisted',
   ];
 
   const extractPlaceholders = (s) => [...String(s).matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map((m) => m[1]).sort();
@@ -503,4 +508,130 @@ test('26-language localization parity for all expanded spell keys', () => {
       );
     }
   }
+});
+
+test('Elemental Weapon provides 3D/2D weapon glow & bare-fist glow across all elements, isolated from peers', () => {
+  setPref(EXPANDED_SPELLS_PREF, true);
+  setPref('weaponGlow', true);
+  const spells = builtinExpandedSpells();
+  const byIdx = new Map(spells.map((s) => [s.index, s]));
+  const plainSword = { templateIndex: 120, isIdentified: true };
+
+  // Clean slate
+  playerEntity.activeEffects = [];
+  assert.equal(meshGlow(plainSword, { on: true }), null);
+  assert.equal(spriteGlow(plainSword, { on: true }), null);
+  assert.equal(fistGlow(undefined, true), null);
+
+  // Flame Blade (-47104, Fire -> fire3)
+  const caster = { entity: playerEntity, sinks: {} };
+  applySpell(byIdx.get(-47104), 10, playerEntity, {}, () => 0.5, caster);
+  assert.equal(meshGlow(plainSword, { on: true })?.word, 'fire3');
+  assert.equal(spriteGlow(plainSword, { on: true })?.word, 'fire3');
+  assert.equal(fistGlow(undefined, true)?.word, 'fire3');
+  // Peer isolation: passing explicit peer kit must NOT read local player's buff
+  assert.equal(fistGlow({ weapon: null }, true), null);
+
+  // Frost (1 -> frost3), Shock (3 -> shock3), Poison (2 -> arcane2), Magic (4 -> arcane2)
+  const cases = [
+    [1, 'frost3'],
+    [3, 'shock3'],
+    [2, 'arcane2'],
+    [4, 'arcane2'],
+  ];
+  for (const [el, expectedWord] of cases) {
+    const custom = { ...byIdx.get(-47104), element: el };
+    applySpell(custom, 10, playerEntity, {}, () => 0.5, caster);
+    assert.equal(meshGlow(plainSword, { on: true })?.word, expectedWord, `element ${el} should yield ${expectedWord}`);
+  }
+
+  // Pref OFF or buff cleared -> glow disappears
+  setPref(EXPANDED_SPELLS_PREF, false);
+  assert.equal(meshGlow(plainSword, { on: true }), null);
+  assert.equal(fistGlow(undefined, true), null);
+  setPref(EXPANDED_SPELLS_PREF, true);
+  playerEntity.activeEffects = [];
+});
+
+test('Weakness to Fire lands on Fire-immune Daedra Lord, breaks Fire immunity, never paralyzes, and boosts Fireball & Flame Blade', () => {
+  setPref(EXPANDED_SPELLS_PREF, true);
+  const spells = builtinExpandedSpells();
+  const byIdx = new Map(spells.map((s) => [s.index, s]));
+  const said = [];
+  setPlayerDoor({
+    feet: () => [0, 0, 0],
+    foes: () => [],
+    hurtFoe: () => {},
+    say: (m) => said.push(m),
+  });
+
+  const daedraLord = makeEntity({
+    mobileType: 31,
+    health: 200,
+    maxHealth: 200,
+    armorValues: [-50, -50, -50, -50, -50, -50, -50],
+    career: { immunityFlags: EFFECT_FLAGS.Fire },
+  });
+  playerEntity.activeEffects = [];
+  const caster = { entity: playerEntity, sinks: {} };
+
+  assert.equal(savingChance(0, EFFECT_FLAGS.Fire, daedraLord).immune, true);
+
+  // Weakness to Fire (-47101) rolls Magic save (not Fire), so it lands on Fire-Immune Daedra Lord
+  const rWeak = applySpell(byIdx.get(-47101), 10, daedraLord, {}, () => 0.95, caster);
+  assert.equal(hasActiveEffect(daedraLord, 'dffWeakness'), true);
+  assert.equal(rWeak.saved ?? 0, 0);
+  assert.equal(entityIsParalyzed(daedraLord), false, 'Weakness to Fire must never paralyze');
+  assert.equal(savingChance(0, EFFECT_FLAGS.Fire, daedraLord).immune, false, 'Fire immunity should be broken');
+  assert.ok(said.some((s) => s.includes('Fire')), 'Player should receive HUD feedback');
+
+  // Fireball (Damage Health, element 0) now deals real amplified damage
+  const fireball = {
+    element: 0,
+    rangeType: 2,
+    effects: [{ type: 4, subType: 0, magnitudeBaseLow: 20, magnitudeBaseHigh: 20, magnitudeLevelBase: 0, magnitudeLevelHigh: 0, magnitudePerLevel: 1 }],
+  };
+  let hurtTotal = 0;
+  applySpell(fireball, 10, daedraLord, { hurt: (d) => { hurtTotal += d; } }, () => 0.95, caster);
+  assert.ok(hurtTotal > 0, 'Fire spell should damage Daedra Lord after Weakness to Fire');
+
+  // Flame Blade bonus melee damage is also amplified by matching Fire weakness
+  applySpell(byIdx.get(-47104), 10, playerEntity, {}, () => 0.5, caster);
+  const plainSword = { templateIndex: 120, isIdentified: true };
+  const baseWithNoWeakness = weaponBlowMods(plainSword, 20, playerEntity, makeEntity(), { estimate: true });
+  const boostedWithWeakness = weaponBlowMods(plainSword, 20, playerEntity, daedraLord, { estimate: true });
+  assert.ok(boostedWithWeakness > baseWithNoWeakness, 'Flame Blade bonus should be amplified by Weakness to Fire');
+  playerEntity.activeEffects = [];
+});
+
+test('Marked for Death reduces foe armor in pcaaoArmorToHit (monster & class enemy) and amplifies physical damage', () => {
+  setPref(EXPANDED_SPELLS_PREF, true);
+  const spells = builtinExpandedSpells();
+  const byIdx = new Map(spells.map((s) => [s.index, s]));
+  const said = [];
+  setPlayerDoor({
+    feet: () => [0, 0, 0],
+    foes: () => [],
+    hurtFoe: () => {},
+    say: (m) => said.push(m),
+  });
+
+  const monster = makeEntity({ mobileType: 31, armorValues: [-50, -50, -50, -50, -50, -50, -50] });
+  const classFoe = makeEntity({ mobileType: 129, isClass: true });
+  const caster = { entity: playerEntity, sinks: {} };
+
+  const baseMonsterToHit = pcaaoArmorToHit(monster, 2);
+  const baseClassToHit = pcaaoArmorToHit(classFoe, 2);
+  assert.equal(baseMonsterToHit, -50);
+  assert.equal(baseClassToHit, 60);
+
+  applySpell(byIdx.get(-47116), 10, monster, {}, () => 0.95, caster);
+  applySpell(byIdx.get(-47116), 10, classFoe, {}, () => 0.95, caster);
+
+  assert.equal(hasActiveEffect(monster, 'dffMarkedForDeath'), true);
+  assert.equal(hasActiveEffect(classFoe, 'dffMarkedForDeath'), true);
+  assert.ok(pcaaoArmorToHit(monster, 2) > baseMonsterToHit, 'Monster should be easier to hit under PCAAO');
+  assert.ok(pcaaoArmorToHit(classFoe, 2) > baseClassToHit, 'Class enemy should be easier to hit under PCAAO');
+  assert.ok(blowTaken(20, playerEntity, monster, null, { kind: 'melee' }) > 20, 'Physical damage should be amplified');
+  assert.ok(said.some((s) => s.includes('Marked for Death')), 'Player should receive Marked for Death HUD feedback');
 });

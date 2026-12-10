@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Тайная жатва восстанавлива�
 spell.dff.purge.done,Ваши тело и дух очищены от недугов.
 spell.dff.shadowsGuile,Коварство тени
 spell.dff.travelersVigor,Бодрость путника
+spell.dff.weakness.applied,"Цель уязвима к стихии: {el} (-{mag}% сопр., +{mag}% урона)."
+spell.dff.markedForDeath.applied,"Цель отмечена смертью (-{ar} брони, +{pct}% физ. урона)."
+spell.dff.resisted,Цель сопротивлялась заклинанию.

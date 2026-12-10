@@ -9,7 +9,9 @@ import { getPref, addPrefListener } from '../uiPrefs.js';
 import { registerEntityFold, registerWeaponBlowMod, computeEntityMods, EMPTY_MODS } from '../entityMods.js';
 import { registerBlowTakenMod } from '../blowTaken.js';
 import { registerCastSpeedMod } from '../castSpeed.js';
-import { registerSpellPowerMod, registerSpellPierceMod } from './spellPower.js';
+import { registerSpellPowerMod, registerSpellPierceMod, spellPierce } from './spellPower.js';
+import { savingThrow, rollMagnitude, EFFECT_FLAGS } from '../spellcast.js';
+import { registerWeaponImbueGlow, ARCANE_LEVEL } from '../weaponGlow.js';
 import { registerCustomEffectCost } from '../spellcost.js';
 import { registerCustomSpellEffect } from './spellEffects.js';
 import {
@@ -84,6 +86,13 @@ const EXPANDED_ACTIVE_KINDS = new Set([
 
 const EL_NAMES = Object.freeze(['fire', 'frost', 'poison', 'shock', 'magic']);
 const FX_KINDS = Object.freeze(['fire', 'frost', 'poison', 'shock', 'magic']);
+const IMBUE_GLOW_SPECS = Object.freeze([
+  Object.freeze({ look: 'fire', level: 3 }),
+  Object.freeze({ look: 'frost', level: 3 }),
+  Object.freeze({ look: 'arcane', level: ARCANE_LEVEL }),
+  Object.freeze({ look: 'shock', level: 3 }),
+  Object.freeze({ look: 'arcane', level: ARCANE_LEVEL }),
+]);
 
 const MARTIAL_SKILLS = Object.freeze([
   SKILLS.LongBlade,
@@ -288,7 +297,7 @@ export function computeExpandedSpellMods(entity) {
         break;
       }
       case 'dffMarkedForDeath': {
-        const pen = Math.min(6, Math.max(1, Math.round(mag / 7)));
+        const pen = Math.min(10, Math.max(2, Math.round(mag / 4)));
         for (let i = 0; i < NUMBER_BODY_PARTS; i++) armorParts[i] -= pen;
         touched = true;
         break;
@@ -865,14 +874,23 @@ export function registerBuiltinExpandedSpells() {
     absorbable: true,
     saveScaled: false,
     stackMode: 'stack',
-    onApply: ({ target, spell, duration, magnitude, out, helpers }) => {
+    onApply: ({ caster, target, spell, effect, casterLevel, duration, magnitude, rolls, out, helpers }) => {
       if (!expandedSpellsEnabled()) return;
-      if (!(magnitude > 0)) {
+      const el = spell?.element ?? 4;
+      let effMagRaw = magnitude;
+      if (el !== 4 && (spell?.rangeType ?? 0) !== 0 && effect) {
+        const base = rollMagnitude(effect, casterLevel, rolls);
+        const pct = savingThrow(4, EFFECT_FLAGS.Magic, target, 0, rolls, caster ? spellPierce(caster, target) : 0);
+        effMagRaw = Math.trunc((base * pct) / 100);
+      }
+      if (!(effMagRaw > 0)) {
         out.saved = (out.saved ?? 0) + 1;
+        if (caster?.isPlayer) {
+          playerDoor()?.say?.(t('spell.dff.resisted', 'Target resisted the spell.'));
+        }
         return;
       }
-      const el = spell?.element ?? 4;
-      const effMag = Math.max(10, Math.min(60, Math.round(magnitude)));
+      const effMag = Math.max(10, Math.min(60, Math.round(effMagRaw)));
       const rds = Math.max(1, duration);
       const inc = (target?.activeEffects ?? []).find(
         (a) => a && !a.ended && a.kind === 'dffWeakness' && a.element === el,
@@ -889,6 +907,14 @@ export function registerBuiltinExpandedSpells() {
         });
       }
       computeEntityMods(target);
+      if (caster?.isPlayer) {
+        playerDoor()?.say?.(
+          t('spell.dff.weakness.applied', 'Target weakened to {el} (-{mag}% resist, +{mag}% dmg).', {
+            el: elLabel(el),
+            mag: effMag,
+          }),
+        );
+      }
     },
     onExpire: ({ target }) => computeEntityMods(target),
   });
@@ -1451,10 +1477,13 @@ export function registerBuiltinExpandedSpells() {
     absorbable: true,
     saveScaled: false,
     stackMode: 'renew',
-    onApply: ({ target, duration, magnitude, out, helpers }) => {
+    onApply: ({ caster, target, duration, magnitude, out, helpers }) => {
       if (!expandedSpellsEnabled()) return;
       if (!(magnitude > 0)) {
         out.saved = (out.saved ?? 0) + 1;
+        if (caster?.isPlayer) {
+          playerDoor()?.say?.(t('spell.dff.resisted', 'Target resisted the spell.'));
+        }
         return;
       }
       const effMag = Math.max(10, Math.min(45, Math.round(magnitude)));
@@ -1463,6 +1492,15 @@ export function registerBuiltinExpandedSpells() {
         magnitude: effMag,
       });
       computeEntityMods(target);
+      if (caster?.isPlayer) {
+        const pen = Math.min(10, Math.max(2, Math.round(effMag / 4)));
+        playerDoor()?.say?.(
+          t('spell.dff.markedForDeath.applied', 'Target Marked for Death (-{ar} armor, +{pct}% physical dmg).', {
+            ar: pen,
+            pct: Math.min(40, effMag),
+          }),
+        );
+      }
     },
     onExpire: ({ target }) => computeEntityMods(target),
   });
@@ -1782,6 +1820,13 @@ export function registerBuiltinExpandedSpells() {
   if (!_wired) {
     _wired = true;
 
+    registerWeaponImbueGlow(() => {
+      if (!expandedSpellsEnabled()) return null;
+      const buff = bestEffectOfKind(playerEntity, 'dffElementalWeapon');
+      if (!buff) return null;
+      return IMBUE_GLOW_SPECS[buff.element] ?? IMBUE_GLOW_SPECS[0];
+    });
+
     registerEntityFold('dffExpandedSpells', computeExpandedSpellMods);
 
     registerBlowTakenMod('dffExpandedSpells', (_attacker, target, _weapon, info) => {
@@ -1814,7 +1859,20 @@ export function registerBuiltinExpandedSpells() {
       if (!expandedSpellsEnabled() || !attacker?.isPlayer || !(damage > 0)) return damage;
       const buff = bestEffectOfKind(attacker, 'dffElementalWeapon');
       if (!buff) return damage;
-      const bonus = Math.max(2, Math.round((Number(buff.magnitude) || 10) * 0.45));
+      let bonus = Math.max(2, Math.round((Number(buff.magnitude) || 10) * 0.45));
+      if (target) {
+        const weaknesses = liveEffectsOfKind(target, 'dffWeakness');
+        let mult = 1;
+        for (const w of weaknesses) {
+          const wmag = Math.max(0, Number(w.magnitude) || 0);
+          if (w.element === buff.element) {
+            mult *= 1 + Math.min(0.6, wmag / 100);
+          } else if (w.element === 4 && buff.element !== 4) {
+            mult *= 1 + Math.min(0.45, (wmag * 0.75) / 100);
+          }
+        }
+        if (mult > 1) bonus = Math.max(bonus + 1, Math.round(bonus * mult));
+      }
       if (!info?.estimate && target) {
         try {
           const foeRec = playerDoor()?.foes?.()?.find((f) => f && !f.dead && f.entity === target);

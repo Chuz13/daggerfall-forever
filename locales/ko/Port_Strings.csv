@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,비전 수확으로 매지카 {n} 회복.
 spell.dff.purge.done,육체와 정신의 모든 고통이 정화되었습니다.
 spell.dff.shadowsGuile,그림자의 교활함
 spell.dff.travelersVigor,여행자의 활력
+spell.dff.weakness.applied,"대상이 {el}에 약해짐 (저항 -{mag}%, 피해 +{mag}%)."
+spell.dff.markedForDeath.applied,"대상이 죽음의 표식에 걸림 (방어구 -{ar}, 물리 피해 +{pct}%)."
+spell.dff.resisted,대상이 주문에 저항했습니다.

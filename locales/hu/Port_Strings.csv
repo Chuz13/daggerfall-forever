@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Arkán aratás {n} magickát állít vissza.
 spell.dff.purge.done,Tested és lelked megtisztult a kóroktól.
 spell.dff.shadowsGuile,Az árnyék ravaszsága
 spell.dff.travelersVigor,Az utazó ereje
+spell.dff.weakness.applied,"Célpont gyengítve ({el}: -{mag}% ellenállás, +{mag}% sebzés)."
+spell.dff.markedForDeath.applied,"Célpont halálra jelölve (-{ar} páncél, +{pct}% fiz. sebzés)."
+spell.dff.resisted,A célpont ellenállt a varázslatnak.

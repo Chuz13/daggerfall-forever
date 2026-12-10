@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,Raccolto arcano ripristina {n} magicka.
 spell.dff.purge.done,Il tuo corpo e spirito sono purificati dalle afflizioni.
 spell.dff.shadowsGuile,Astuzia dell'ombra
 spell.dff.travelersVigor,Vigore del viaggiatore
+spell.dff.weakness.applied,"Bersaglio indebolito a {el} (-{mag}% res., +{mag}% danni)."
+spell.dff.markedForDeath.applied,"Bersaglio segnato per la morte (-{ar} armatura, +{pct}% danni fis.)."
+spell.dff.resisted,Il bersaglio ha resistito all'incantesimo.

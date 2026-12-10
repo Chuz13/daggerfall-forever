@@ -12130,3 +12130,6 @@ spell.dff.arcaneHarvest.gain,アルケイン・ハーベストがマジカを {n
 spell.dff.purge.done,肉体と精神が苦痛から浄化された。
 spell.dff.shadowsGuile,影の狡知
 spell.dff.travelersVigor,旅人の活力
+spell.dff.weakness.applied,対象の{el}耐性低下（耐性-{mag}%、ダメージ+{mag}%）。
+spell.dff.markedForDeath.applied,対象に死の標的を付与（防具-{ar}、物理ダメージ+{pct}%）。
+spell.dff.resisted,対象は呪文に抵抗した。
