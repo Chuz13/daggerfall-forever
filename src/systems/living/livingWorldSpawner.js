@@ -57,7 +57,8 @@ import {
 } from './settlementProsperity.js';
 import { getQuarantineReliefPostInfo } from './quarantineGate.js';
 import { checkCampFootprintSlope, snapPropToGround } from './campInjector.js';
-import { lodgedIn, freeLodgedFeet } from '../../characters/foeSpacing.js';
+import { lodgedIn, freeLodgedFeet, bodyFits } from '../../characters/foeSpacing.js';
+import { CAPSULE_RADIUS } from '../../player/motor.js';
 import {
   shouldSpawnRoadCheckpoint,
   evaluateCheckpointEncounter,
@@ -269,6 +270,24 @@ export const LIVING_MODELS = Object.freeze({
   WELL_PEDESTAL: 74086, // Carved stone wellhead pedestal
   ALTAR: 74091,         // Grand temple altar pedestal
   ARCH: 62317,          // Marble monument arch
+});
+
+const LIVING_MODEL_FALLBACK_RADIUS = Object.freeze({
+  [LIVING_MODELS.OBELISK]: 1.35,
+  [LIVING_MODELS.COFFIN]: 2.05,
+  [LIVING_MODELS.CASKET]: 2.15,
+  [LIVING_MODELS.TENT]: 2.0,
+  [LIVING_MODELS.PAVILION]: 2.95,
+  [LIVING_MODELS.CANOPY]: 2.5,
+  [LIVING_MODELS.WAGON]: 2.4,
+  [LIVING_MODELS.CAGE]: 1.1,
+  [LIVING_MODELS.STATUE]: 0.85,
+  [LIVING_MODELS.ALTAR]: 1.15,
+  [LIVING_MODELS.WELL_PEDESTAL]: 1.2,
+  [LIVING_MODELS.CRATES]: 1.1,
+  [LIVING_MODELS.BOXES]: 1.0,
+  [LIVING_MODELS.BANNER]: 0.65,
+  [LIVING_MODELS.CHEST]: 0.85,
 });
 
 /** Existing TEXTURE.xxx billboard flats used for Living Tamriel props. */
@@ -2689,9 +2708,188 @@ export function createLivingSceneHost(deps) {
 
   /** @type {Map<number, number>} modelId -> cached minY in local mesh space */
   const modelMinYCache = new Map();
+  /** @type {Map<number, { minX: number, maxX: number, minZ: number, maxZ: number }>} */
+  const modelFootprintCache = new Map();
 
   function getCpuModel(modelId) {
     return deps.meshes?.cpuModels?.get?.(modelId) ?? gpuModels.get(modelId)?.cpu ?? null;
+  }
+
+  function getModelLocalFootprint(modelId) {
+    if (modelFootprintCache.has(modelId)) {
+      return modelFootprintCache.get(modelId);
+    }
+    const cpu = getCpuModel(modelId);
+    if (cpu?.positions?.length >= 3) {
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minZ = Infinity;
+      let maxZ = -Infinity;
+      for (let i = 0; i < cpu.positions.length; i += 3) {
+        const x = cpu.positions[i];
+        const z = cpu.positions[i + 2];
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (z < minZ) minZ = z;
+        if (z > maxZ) maxZ = z;
+      }
+      if (Number.isFinite(minX) && Number.isFinite(maxX) && Number.isFinite(minZ) && Number.isFinite(maxZ)) {
+        const box = { minX, maxX, minZ, maxZ };
+        modelFootprintCache.set(modelId, box);
+        return box;
+      }
+    }
+    return null;
+  }
+
+  function meshWorldBoundsXZ(m) {
+    const cx = m?.feet?.[0] ?? 0;
+    const cz = m?.feet?.[2] ?? 0;
+    const pad = CAPSULE_RADIUS + 0.15;
+    const local = getModelLocalFootprint(m.modelId);
+    if (local) {
+      const rad = ((Number(m.yawDeg) || 0) * Math.PI) / 180;
+      const cos = Math.cos(rad);
+      const sin = Math.sin(rad);
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minZ = Infinity;
+      let maxZ = -Infinity;
+      const corners = [
+        [local.minX, local.minZ],
+        [local.maxX, local.minZ],
+        [local.minX, local.maxZ],
+        [local.maxX, local.maxZ],
+      ];
+      for (const [lx, lz] of corners) {
+        const wx = cx + lx * cos + lz * sin;
+        const wz = cz - lx * sin + lz * cos;
+        if (wx < minX) minX = wx;
+        if (wx > maxX) maxX = wx;
+        if (wz < minZ) minZ = wz;
+        if (wz > maxZ) maxZ = wz;
+      }
+      return { minX: minX - pad, maxX: maxX + pad, minZ: minZ - pad, maxZ: maxZ + pad, cx, cz };
+    }
+    const r = (LIVING_MODEL_FALLBACK_RADIUS[m.modelId] ?? 1.2) + pad;
+    return { minX: cx - r, maxX: cx + r, minZ: cz - r, maxZ: cz + r, cx, cz };
+  }
+
+  function overlapsSiteProp(blueprint, x, z) {
+    const list = blueprint?.meshes;
+    if (!Array.isArray(list) || list.length === 0) return null;
+    for (const m of list) {
+      if (!m || m.modelId === LIVING_MODELS.ARCH) continue;
+      const b = meshWorldBoundsXZ(m);
+      if (x >= b.minX && x <= b.maxX && z >= b.minZ && z <= b.maxZ) {
+        return b;
+      }
+    }
+    return null;
+  }
+
+  function isLodgedAt(feet) {
+    return Boolean(deps.lodgedIn?.(feet) || (deps.collider && lodgedIn(deps.collider, feet)));
+  }
+
+  function fitsAt(feet, height) {
+    return !deps.collider?.sphereOverlaps || bodyFits(deps.collider, feet, height);
+  }
+
+  function isRoofOrOverheadBlocked(feet) {
+    if (!deps.raycastHit) return false;
+    // Probe downwards from 15m above feet to verify surface is ground, not building roof
+    const topHit = deps.raycastHit([feet[0], feet[1] + 15, feet[2]], [0, -1, 0], 25);
+    if (topHit && Number.isFinite(topHit.dist)) {
+      const surfaceY = feet[1] + 15 - topHit.dist;
+      if (surfaceY - feet[1] > 0.85) {
+        return true; // Landed on a roof, parapet or awning
+      }
+    }
+    // Probe upwards to check if under a ceiling/balcony/interior room
+    const skyHit = deps.raycastHit([feet[0], feet[1] + 1.8, feet[2]], [0, 1, 0], 2.5);
+    if (skyHit && Number.isFinite(skyHit.dist) && skyHit.back !== true) {
+      return true; // Blocked overhead
+    }
+    return false;
+  }
+
+  function findClearSpotAround(
+    blueprint,
+    anchorX,
+    anchorZ,
+    fallbackY,
+    { rings = [2.4, 3.4, 4.5, 5.8], baseAngle = 0, height = undefined, checkRoof = true, minDistFromCenter = 0 } = {},
+  ) {
+    const centerX = blueprint?.center?.[0] ?? anchorX;
+    const centerZ = blueprint?.center?.[2] ?? anchorZ;
+    for (const r of rings) {
+      for (let k = 0; k < 8; k++) {
+        const ang = baseAngle + k * (Math.PI / 4);
+        const cx = anchorX + Math.cos(ang) * r;
+        const cz = anchorZ + Math.sin(ang) * r;
+        if (minDistFromCenter > 0 && Math.hypot(cx - centerX, cz - centerZ) < minDistFromCenter) {
+          continue;
+        }
+        const cy = snapPropToGround(deps.heightAt, cx, cz, 0.02, fallbackY);
+        if (!Number.isFinite(cy) || Math.abs(cy - fallbackY) > 2.5) continue;
+        if (overlapsSiteProp(blueprint, cx, cz)) continue;
+        const spot = [cx, cy, cz];
+        if (isLodgedAt(spot) || !fitsAt(spot, height)) continue;
+        if (checkRoof && isRoofOrOverheadBlocked(spot)) continue;
+        return spot;
+      }
+    }
+    return null;
+  }
+
+  function rescueSiteFoeFromProps(site, rec) {
+    if (!site || !rec || rec.dead || !rec.ai?.feet) return false;
+    const feet = rec.ai.feet;
+    const height = rec.ai.height;
+    const airborne = Boolean(rec.ai.flies || rec.ai.swims || rec.ai.levitating);
+    const lodged = isLodgedAt(feet);
+    const propHit = overlapsSiteProp(site.blueprint, feet[0], feet[2]);
+    const trappedInProp = Boolean(propHit && !fitsAt(feet, height));
+    if (!lodged && !trappedInProp) return false;
+
+    if (lodged) {
+      const freed =
+        deps.freeLodgedFeet?.(feet, { height, airborne }) ||
+        (deps.collider && freeLodgedFeet(deps.collider, feet, { height, airborne }));
+      if (freed && !isLodgedAt(feet) && !overlapsSiteProp(site.blueprint, feet[0], feet[2]) && fitsAt(feet, height)) {
+        rec.ai.lastGroundedY = feet[1];
+        if (rec.feet && rec.feet !== feet) {
+          rec.feet[0] = feet[0];
+          rec.feet[1] = feet[1];
+          rec.feet[2] = feet[2];
+        }
+        return true;
+      }
+    }
+
+    const ax = propHit ? propHit.cx : feet[0];
+    const az = propHit ? propHit.cz : feet[2];
+    const refX = propHit?.cx ?? site.blueprint?.center?.[0] ?? ax;
+    const refZ = propHit?.cz ?? site.blueprint?.center?.[2] ?? az;
+    const baseAngle = Math.atan2(feet[2] - refZ, feet[0] - refX);
+    const spot = findClearSpotAround(site.blueprint, ax, az, feet[1], {
+      rings: [1.6, 2.4, 3.2, 4.2, 5.4],
+      baseAngle,
+      height,
+      checkRoof: false,
+    });
+    if (!spot) return false;
+    feet[0] = spot[0];
+    feet[1] = spot[1];
+    feet[2] = spot[2];
+    rec.ai.lastGroundedY = spot[1];
+    if (rec.feet && rec.feet !== feet) {
+      rec.feet[0] = spot[0];
+      rec.feet[1] = spot[1];
+      rec.feet[2] = spot[2];
+    }
+    return true;
   }
 
   function meshGroundOffsetY(modelId) {
@@ -2746,6 +2944,12 @@ export function createLivingSceneHost(deps) {
       }
     }
     site._colliderCount = site.blueprint.meshes.length;
+    if (Array.isArray(site.foes) && site.foes.length > 0) {
+      for (const rec of site.foes) {
+        if (!rec || rec.dead || (deps.inPool && !deps.inPool(rec))) continue;
+        rescueSiteFoeFromProps(site, rec);
+      }
+    }
   }
 
   function destroySiteDestructibles(site) {
@@ -5059,37 +5263,50 @@ export function createLivingSceneHost(deps) {
 
       const actorFeet = [...a.feet];
 
-      // Geometry & Anti-Roof Safety Pipeline
-      let isRoofOrBlocked = false;
-      if (deps.raycastHit) {
-        // Probe downwards from 15m above feet to verify surface is ground, not building roof
-        const topHit = deps.raycastHit([actorFeet[0], actorFeet[1] + 15, actorFeet[2]], [0, -1, 0], 25);
-        if (topHit && Number.isFinite(topHit.dist)) {
-          const surfaceY = actorFeet[1] + 15 - topHit.dist;
-          if (surfaceY - actorFeet[1] > 0.85) {
-            isRoofOrBlocked = true; // Landed on a roof, parapet or awning
-          }
+      // Geometry, Prop Footprint & Anti-Roof Safety Pipeline
+      let isRoofOrBlocked = isRoofOrOverheadBlocked(actorFeet);
+      let inProp = Boolean(overlapsSiteProp(blueprint, actorFeet[0], actorFeet[2]));
+      let isLodged = isLodgedAt(actorFeet);
+      let doesNotFit = !fitsAt(actorFeet);
+
+      if (isLodged) {
+        if (deps.freeLodgedFeet) {
+          deps.freeLodgedFeet(actorFeet);
+        } else if (deps.collider) {
+          freeLodgedFeet(deps.collider, actorFeet);
         }
-        // Probe upwards to check if under a ceiling/balcony/interior room
-        if (!isRoofOrBlocked) {
-          const skyHit = deps.raycastHit([actorFeet[0], actorFeet[1] + 1.8, actorFeet[2]], [0, 1, 0], 2.5);
-          if (skyHit && Number.isFinite(skyHit.dist) && skyHit.back !== true) {
-            isRoofOrBlocked = true; // Blocked overhead
-          }
-        }
+        inProp = Boolean(overlapsSiteProp(blueprint, actorFeet[0], actorFeet[2]));
+        isLodged = isLodgedAt(actorFeet);
+        doesNotFit = !fitsAt(actorFeet);
+        isRoofOrBlocked = isRoofOrOverheadBlocked(actorFeet);
       }
-      if (isRoofOrBlocked || allowCenterFallback) {
-        const isLodged = deps.lodgedIn?.(actorFeet) || (deps.collider && lodgedIn(deps.collider, actorFeet));
-        if (isRoofOrBlocked || isLodged) {
-          const anchor =
-            blueprint.kind === LIVING_SITE_KINDS.BANDIT_HOLDUP && blueprint.meta?.leaderCenter
-              ? blueprint.meta.leaderCenter
-              : blueprint.center;
-          const fallbackDist = 1.2 + (Math.random() - 0.5) * 1.8;
-          const fallbackAngle = Math.random() * Math.PI * 2;
-          actorFeet[0] = anchor[0] + Math.cos(fallbackAngle) * fallbackDist;
-          actorFeet[2] = anchor[2] + Math.sin(fallbackAngle) * fallbackDist;
-          actorFeet[1] = snapPropToGround(deps.heightAt, actorFeet[0], actorFeet[2]);
+
+      if (isRoofOrBlocked || inProp || isLodged || doesNotFit) {
+        const anchor =
+          blueprint.kind === LIVING_SITE_KINDS.BANDIT_HOLDUP && blueprint.meta?.leaderCenter
+            ? blueprint.meta.leaderCenter
+            : blueprint.center;
+        const minDistFromCenter = blueprint.kind === LIVING_SITE_KINDS.BANDIT_HOLDUP ? 3.2 : 0;
+        if (allowCenterFallback || isRoofOrBlocked || inProp || isLodged || doesNotFit) {
+          let spot = findClearSpotAround(blueprint, anchor[0], anchor[2], anchor[1], {
+            rings: [2.4, 3.4, 4.5, 5.8],
+            baseAngle: Math.random() * Math.PI * 2,
+            checkRoof: true,
+            minDistFromCenter,
+          });
+          if (!spot && a.isHordeNecromancer) {
+            spot = findClearSpotAround(blueprint, anchor[0], anchor[2], anchor[1], {
+              rings: [6.5, 8.0],
+              baseAngle: Math.random() * Math.PI * 2,
+              checkRoof: true,
+              minDistFromCenter,
+            });
+          }
+          if (spot) {
+            actorFeet[0] = spot[0];
+            actorFeet[1] = spot[1];
+            actorFeet[2] = spot[2];
+          }
         }
       }
 
@@ -5100,16 +5317,8 @@ export function createLivingSceneHost(deps) {
         return;
       }
 
-      if (deps.lodgedIn?.(actorFeet) || (deps.collider && lodgedIn(deps.collider, actorFeet))) {
-        if (deps.freeLodgedFeet) {
-          deps.freeLodgedFeet(actorFeet);
-        } else if (deps.collider) {
-          freeLodgedFeet(deps.collider, actorFeet);
-        }
-      }
-
-      // If still lodged in solid geometry (wall, rock, tree trunk), skip this extra mob to prevent clipping
-      if (deps.lodgedIn?.(actorFeet) || (deps.collider && lodgedIn(deps.collider, actorFeet))) {
+      // If still lodged in solid geometry or trapped inside a site prop, skip this mob to prevent clipping
+      if (isLodgedAt(actorFeet) || (Boolean(overlapsSiteProp(blueprint, actorFeet[0], actorFeet[2])) && !fitsAt(actorFeet))) {
         return;
       }
 
@@ -5289,6 +5498,7 @@ export function createLivingSceneHost(deps) {
             }
           }
           site.foes.push(rec);
+          rescueSiteFoeFromProps(site, rec);
           if (
             blueprint.kind === LIVING_SITE_KINDS.URBAN_SKIRMISH ||
             blueprint.kind === LIVING_SITE_KINDS.WAR_SKIRMISH ||

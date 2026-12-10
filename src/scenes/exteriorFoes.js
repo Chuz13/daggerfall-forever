@@ -30,7 +30,7 @@ import { EnemyAI, isBackFacing, withinYaw, MELEE_DISTANCE, foeFrameDt } from '..
 import { pilotFoe, pilotSteer } from '../systems/staffBossPilot.js';   // STAFF-PILOT: a staff member steering their event's mini boss
 import { EnhancedEnemyAI } from '../ai/enhancedMotor.js';   // FIELD BUGS 2026-10-16b INDOOR-WATCH: the routes, where the host hands a mesh (`nav`)
 import { getPref } from '../systems/uiPrefs.js';   // INDOOR-WATCH: the Enhanced AI switch, as the dungeon's construction sites read it
-import { spaceFoes, freeLodgedFeet } from '../characters/foeSpacing.js';   // FOE-SPACING: the pack keeps apart; FIELD BUGS 2026-10-04d CRATE-FREE: and no foe stands in a crate
+import { spaceFoes, lodgedIn, freeLodgedFeet } from '../characters/foeSpacing.js';   // FOE-SPACING: the pack keeps apart; FIELD BUGS 2026-10-04d CRATE-FREE: and no foe stands in a crate
 import { blowConnects, blowScaled } from '../ai/foeBlows.js';   // TACT4
 import { foeGlint, tacticsNow, beginRoar } from '../ai/tactics.js';   // TELL2: a wind-up's glint (bible/12-Enhanced-AI/Feud-Arc.md section 4.2); TELL8: the record's wind-up on the foes' clock; RVN4: a last stand's roar
 import { feudRevealWeak, feudWeakBlow } from '../systems/feudLedger.js';   // RVN13: a peer's blow of its weakness; AUDIT FEUD: and mine on a puppet
@@ -1444,7 +1444,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     return _targetFeet(f, playerFeet) ? targetAimPoint(f.ai.target, playerFeet, playerHeight) : null;
   }
 
-  let _ecvT = 0, _lastPlayerHeight = CAPSULE_HEIGHT;   // ECV1: the pool's clock (seconds), for the shimmer and the hit reveal   // ROAD-H H2: the LIVE player capsule the last tick carried - the AreaAroundCaster blast measures its OverlapSphere against it (DaggerfallMissile.cs:481)
+  let _ecvT = 0, _lastPlayerHeight = CAPSULE_HEIGHT, _lodgeCheckS = 1.0;   // ECV1: the pool's clock (seconds), for the shimmer and the hit reveal   // ROAD-H H2: the LIVE player capsule the last tick carried - the AreaAroundCaster blast measures its OverlapSphere against it (DaggerfallMissile.cs:481)
   /** The foe's melee frame AT THE PLAYER - the player arm of MeleeDamage (EnemyAttack.cs:150-175): the reach and the
    *  yaw cone, Dodging tallied, the roll, the riders, the hurt and the flash, the whiff and the voice. One home for
    *  my own foe's blow and, since WORLD6b-ii, a puppet's whose owner's foe is striking me. */
@@ -1929,6 +1929,25 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     tickCorpseMarkers(corpseBatches, dt);   // AUDIT DEX B3: a body of more than one frame animates (the Hell Hound's)
     _peerFrame++;   // WORLD6b-ii: the peers are read once a frame
     const _bossS = tickBossClock(performance.now(), !(dt > 0));   // AUDIT WORLD-EVENTS L2-5: the traits' clock - a pause holds it
+    if (!playerInside && dt > 0 && collider?.raycastHit && collider?.sphereOverlaps) {
+      _lodgeCheckS -= dt;
+      if (_lodgeCheckS <= 0) {
+        _lodgeCheckS = 1.0;
+        for (const f of foes) {
+          if (
+            !f || f.dead || f.puppet || !f.ai?.feet ||
+            f.yielded || f.executing || f.sparing || f.leaving ||
+            isSparProtected(f) || f.undeadStance === 'feign_death' ||
+            f.ai.seat || f.ai.flies || f.ai.swims || f.ai.levitating ||
+            chronoTimeScale(f.entity) <= 0 ||
+            (groundStands && !groundStands(f.ai.feet[0], f.ai.feet[2]))
+          ) continue;
+          if (lodgedIn(collider, f.ai.feet) && freeLodgedFeet(collider, f.ai.feet, { height: f.ai.height, airborne: false })) {
+            f.ai.lastGroundedY = f.ai.feet[1];
+          }
+        }
+      }
+    }
     spaceFoes(foes, collider, foeFrameDt(dt));   // FOE-SPACING: two bodies in one spot are pushed apart (characters/foeSpacing.js)
     for (const f of foes) {
       // B1: the QuestResourceBehaviour drives every frame the object

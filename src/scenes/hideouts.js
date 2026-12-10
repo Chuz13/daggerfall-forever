@@ -36,6 +36,8 @@ import { DAY_MIN } from '../systems/livingWorld/dayPlan.js';
 import { takeOf, TAKE_DAYS } from '../systems/livingWorld/outlaws.js'; // AUDIT LW-II-2 P5: the chest's law, here to be run
 import { isBagItem } from '../net/bagLaw.js'; // AUDIT LW-II-2 C4: a general store's fixed pieces, none of a chest's
 import { isSurvivalItem } from '../systems/survival/items.js';
+import { lodgedIn, freeLodgedFeet, bodyFits } from '../characters/foeSpacing.js';
+import { CAPSULE_RADIUS } from '../player/motor.js';
 
 /** A hideout this near the player on foot (m) is stood; let go past BAND_KEEP_M. */
 export const BAND_LIVE_M = 200;
@@ -202,6 +204,51 @@ export function createHideouts(deps) {
     }
   }
 
+  function rescueHideoutFoe(s, rec) {
+    if (!s?.tents || !deps.collider || !rec || rec.dead || !rec.ai?.feet) return false;
+    const feet = rec.ai.feet;
+    const height = rec.ai.height;
+    const airborne = Boolean(rec.ai.flies || rec.ai.swims || rec.ai.levitating);
+    const lodged = lodgedIn(deps.collider, feet);
+    const hitTent = s.tents.find(
+      (tt) => Math.hypot(feet[0] - tt.feet[0], feet[2] - tt.feet[2]) < 2.25 + CAPSULE_RADIUS,
+    );
+    const trappedInTent = Boolean(hitTent && deps.collider.sphereOverlaps && !bodyFits(deps.collider, feet, height));
+    if (!lodged && !trappedInTent) return false;
+
+    if (lodged && freeLodgedFeet(deps.collider, feet, { height, airborne })) {
+      const stillInTent = s.tents.some(
+        (tt) => Math.hypot(feet[0] - tt.feet[0], feet[2] - tt.feet[2]) < 2.25 + CAPSULE_RADIUS,
+      );
+      if (!stillInTent || !deps.collider.sphereOverlaps || bodyFits(deps.collider, feet, height)) {
+        rec.ai.lastGroundedY = feet[1];
+        return true;
+      }
+    }
+
+    if (hitTent) {
+      const baseAng = Math.atan2(feet[2] - hitTent.feet[2], feet[0] - hitTent.feet[0]);
+      for (const r of [2.6, 3.4, 4.2]) {
+        for (let k = 0; k < 8; k++) {
+          const ang = baseAng + k * (Math.PI / 4);
+          const x = hitTent.feet[0] + Math.cos(ang) * r;
+          const z = hitTent.feet[2] + Math.sin(ang) * r;
+          const y = deps.collider.heightAt?.(x, z) ?? feet[1];
+          if (!Number.isFinite(y)) continue;
+          const spot = [x, y, z];
+          if (lodgedIn(deps.collider, spot)) continue;
+          if (deps.collider.sphereOverlaps && !bodyFits(deps.collider, spot, height)) continue;
+          feet[0] = x;
+          feet[1] = y;
+          feet[2] = z;
+          rec.ai.lastGroundedY = y;
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   function syncTentColliders(s) {
     if (!s?.tents || !deps.collider?.addMesh) return;
     const cpu = getTentCpu();
@@ -214,6 +261,12 @@ export function createHideouts(deps) {
         const m = trs(tt.feet[0], tt.feet[1], tt.feet[2], 0, (tt.yaw * 180) / Math.PI, 0);
         deps.collider.addMesh(bKey, cpu.positions, cpu.indices, m);
       } catch (_e) {}
+    }
+    if (Array.isArray(s.foes) && s.foes.length > 0) {
+      for (const rec of s.foes) {
+        if (!rec || rec.dead || (deps.inPool && !deps.inPool(rec))) continue;
+        rescueHideoutFoe(s, rec);
+      }
     }
   }
 
@@ -370,6 +423,7 @@ export function createHideouts(deps) {
           if (rec.entity) rec.entity.name = p.name;
           rec.living = { outlaw: p.id };
           s.foes.push(rec);
+          rescueHideoutFoe(s, rec);
         })
         .catch(() => {
           s.spawning--;
