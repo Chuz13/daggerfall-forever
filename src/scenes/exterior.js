@@ -204,6 +204,7 @@ import { restDecision, getPreventedRestMessage } from '../systems/rest/restSessi
 import { preloadQuestJournalArt } from '../ui/quest/questJournal.js';   // U43: the LogBook and NoteBook doors   // QX1 dropped the unused `QuestJournalWindow` beside it - the classic window is reached through the chronicle door, never constructed here
 import { createChronicleWindow } from '../ui/chronicleDoor.js';   // QX1/PX24d: the chronicle's ONE door - the skin fork lives behind it, and its classic arm IS the art gate
 import { preloadBookArt } from '../ui/bookReader.js'; import { makeOpenBookHook } from '../ui/bookDoor.js';   // B1; EB1: the reader's ONE door
+import { setSkillBookHost } from '../systems/skillBooks.js';
 import { DeathScreen } from '../ui/deathScreen.js';   // AUDIT 21 hosts F6: dying above ground
 import { loadHud, drawHud } from '../ui/hud/hud.js';   // AUDIT 21 hosts F7: the classic HUD, which this host did not draw
 import { largeHudOptions, routeLargeHudClick, hudLargeNextMode, hudLargePrevMode, activeMouseOverLargeHUD, trackLargeHudPointer } from '../ui/hud/hudLarge.js';   // U45: the classic bottom bar and its eleven panels; ROAD-Ar: and the guard that stops them being world clicks too
@@ -1571,6 +1572,27 @@ export async function bootExterior(canvas, renderer, params, status) {
   // B1 + AUDIT B-C2: an async open must not clobber a window the
   // player opened while the book was loading.
   const openBookHook = makeOpenBookHook({ fetchBytes, showReader: (w) => { if (!townTalk.overlayActive || townTalk.overlayDone) townTalk.showOverlay(w); } });   // EB4: the pack is done, not yet dropped, when the file lands
+  setSkillBookHost({
+    advanceMinutes: (m) => {
+      const sub = modes?.skillBookHost?.();
+      if (sub) { sub.advanceMinutes?.(m); return; }
+      playerTicker.advance(m);
+      runEncounterTick(walkMode ? player.pos : cam.pos, true);
+    },
+    enemiesNearby: () => {
+      const sub = modes?.skillBookHost?.();
+      return sub ? !!sub.enemiesNearby?.() : areEnemiesNearby(exteriorFoePool(), { resting: true });
+    },
+    placeKind: () => {
+      const sub = modes?.skillBookHost?.();
+      return sub ? sub.placeKind?.() : 'exterior';
+    },
+    say: (l) => {
+      const sub = modes?.skillBookHost?.();
+      if (sub) sub.say?.(l);
+      else townTalk.say(l);
+    },
+  });
   // AUDIT 21 (hosts lane, F7): the classic HUD art. loadHud swallows a missing
   // file and answers null, and drawHud no-ops on null, so a host without the
   // art draws no HUD rather than failing to boot - the same law the title

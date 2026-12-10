@@ -69,6 +69,10 @@ import { wrapText } from './talkWindow.js'; // ROAD-D D10: TextLabel's word wrap
 import { RSC, TOKEN_TEXT, RSC_CUSTOM, markupTokens } from '../formats/textRsc.js';
 import { BookFile } from '../formats/bookFile.js';
 import { loadBookPrices } from '../systems/books.js'; // A2: the book-price warm
+import { skillBookMeta } from '../systems/skillBooksData.js';
+import { skillBooksEnabled, studyBookPreview, performBookStudy } from '../systems/skillBooks.js';
+import { playerEntity } from '../characters/playerEntity.js';
+import { t } from '../systems/textManager.js';
 import { audio } from '../systems/audio.js';
 import { SOUND } from '../systems/soundClips.js';
 
@@ -76,6 +80,7 @@ export const BOOK_RECTS = Object.freeze({
   nextPage: [208, 188, 14, 8],
   previousPage: [181, 188, 14, 48], // DFU's verbatim odd height
   exit: [277, 187, 32, 10],
+  study: [12, 187, 160, 11],
 });
 export const PAGE_PANEL = Object.freeze({ x: 10, y: 21, w: 300, h: 159 }); // classic geometry
 export const SCROLL_AMOUNT = 24;
@@ -319,6 +324,7 @@ export class BookReaderWindow {
     this.currentPage = 0; // page-turn sound only
     this.done = false;
     this.isChoiceWindow = true; // raw codes through the overlay seam
+    this._studyFeedback = '';
     audio.playOneShot(SOUND.OpenBook, 1); // Setup/OnPush (:59, :90)
   }
 
@@ -344,6 +350,16 @@ export class BookReaderWindow {
     }
     if (code === 'ArrowDown' || code === 'KeyN') this.scrollBook(-SCROLL_AMOUNT);
     if (code === 'ArrowUp' || code === 'KeyP') this.scrollBook(SCROLL_AMOUNT);
+    if (code === 'KeyS') this._tryStudy();
+  }
+
+  _tryStudy() {
+    const bookId = this.book?._bookId ?? null;
+    if (bookId == null || !skillBooksEnabled() || !skillBookMeta(bookId)) return false;
+    const res = performBookStudy(playerEntity, bookId);
+    audio.playOneShot(res?.ok ? SOUND.PageTurn : SOUND.ButtonClick, 1);
+    this._studyFeedback = res?.ok ? res.summary : (res?.reasonText ?? '');
+    return true;
   }
 
   wheel(dir) {
@@ -352,6 +368,7 @@ export class BookReaderWindow {
   }
 
   click(vx, vy) {
+    if (inRect(BOOK_RECTS.study, vx, vy) && this._tryStudy()) return true;
     if (inRect(BOOK_RECTS.exit, vx, vy)) {
       audio.playOneShot(SOUND.ButtonClick, 1);
       this.done = true;
@@ -415,6 +432,16 @@ export class BookReaderWindow {
       }
     } finally {
       renderer.clearScreenScissor?.();
+    }
+    const bookId = this.book?._bookId ?? null;
+    if (bookId != null && skillBooksEnabled() && skillBookMeta(bookId)) {
+      const prev = studyBookPreview(playerEntity, bookId);
+      const label = this._studyFeedback
+        ? this._studyFeedback.slice(0, 42)
+        : prev.ok
+          ? `[S] ${t('skillbooks.ui.studyBtn', 'Study ({0}h)', String(prev.hours))} · ${prev.skillName}`
+          : prev.reasonText || t('skillbooks.err.studied', 'Already studied');
+      shadowText(renderer, font, label, m, BOOK_RECTS.study[0], BOOK_RECTS.study[1] + 2);
     }
   }
 

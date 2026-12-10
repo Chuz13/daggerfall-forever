@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiariusz: Unknown
 bestiary.selectCreature,Bestiariusz: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiariusz: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiariusz: No creatures match these filters.
+features.dffSkillBooks.title,Księgi umiejętności
+features.dffSkillBooks.note,"Pozwala studiować unikalne księgi dla wszystkich umiejętności, dając praktykę i stałą premię do nauki z limitami kręgów oraz wymaganiami."
+features.dffSkillBooks.off,Wyłączone
+features.dffSkillBooks.balanced,Zrównoważony (Praktyka + Tempo)
+features.dffSkillBooks.passive,Tylko tempo nauki
+features.dffSkillBooks.classic,Tylko klasyczna nauka
+features.dffSkillBookHints.title,Wskazówki ksiąg
+features.dffSkillBookHints.note,"Określa, czy dyscyplina i krąg księgi są widoczne w sklepach, na półkach i w ekwipunku przed jej otwarciem."
+features.dffSkillBookHints.show,Pokaż umiejętność i krąg
+features.dffSkillBookHints.hide,Ukryj do otwarcia
+skillbooks.tier1,Elementarz
+skillbooks.tier2,Traktat
+skillbooks.tier3,Kodeks mistrzowski
+skillbooks.err.disabled,Księgi umiejętności są wyłączone w ustawieniach.
+skillbooks.err.inactive,Ta umiejętność jest obecnie wyłączona.
+skillbooks.err.studied,Już przestudiowano
+skillbooks.err.enemies,W pobliżu są wrogowie
+skillbooks.err.poison,Nie można się skupić pod wpływem trucizny
+skillbooks.err.fatigue,Zbyt wyczerpany na naukę
+skillbooks.err.req,Wymaga INT {0} lub {1} {2}
+skillbooks.err.cap,Umiejętność powyżej limitu ({0})
+skillbooks.unknownBook,Tom
+skillbooks.studiedLang,Przestudiowano {0}: +{1} {2} ({3}% tempo)
+skillbooks.studiedInsight,Przestudiowano {0}: praktyka {1} ({2}% tempo)
+skillbooks.studiedPassive,Przestudiowano {0}: tempo nauki {1} wynosi +{2}%
+skillbooks.card.loreRead,Księga wiedzy · Przeczytana
+skillbooks.card.unopened,"Nieotwarta księga · Otwórz, aby sprawdzić"
+skillbooks.card.header,{0} · Krąg {1} ({2})
+skillbooks.card.capOnly,Limit praktyki: {0}
+skillbooks.card.bonus,Limit: {0} · Na stałe +{1}% tempa
+skillbooks.card.studied,✓ Przestudiowano
+skillbooks.card.reqMet,Wymaga INT {0} lub {1} {2} (Spełnione)
+skillbooks.card.reqNeed,Wymaga INT {0} lub {1} {2}
+skillbooks.ui.cap,Limit {0}
+skillbooks.ui.studyBtn,Studiuj ({0} godz.)
+skillbooks.ui.readyHint,Umiejętność gotowa do awansu; nadmiar praktyki przejdzie po odpoczynku.
+skillbooks.ui.studying,Studiowanie...
+skillbooks.sheet.bib,Księgi ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Księgi {0}/{1} (+{2}%)
+skillbooks.log.entry,"Przestudiowano {0} ({1}, krąg {2}): +{3}% tempa"
+skillbooks.studiedInsightPct,"Przestudiowano {0}: +{1}% postępu w {2} — odpocznij, by awansować ({3}% tempa)"
+skillbooks.studiedAboveCap,"Przestudiowano {0}: {1} powyżej limitu ({2}), tempo nauki wynosi teraz +{3}%"
+skillbooks.ui.aboveCap,Umiejętność {0} ≥ limit {1} (tylko tempo)
+skillbooks.ui.gainUses,"+{0}% postępu (odpocznij, by awansować)"
+skillbooks.card.aboveCap,Umiejętność {0} ≥ limit {1} · Tylko premia tempa

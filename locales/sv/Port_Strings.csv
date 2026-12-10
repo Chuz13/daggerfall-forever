@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiarium: Unknown
 bestiary.selectCreature,Bestiarium: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiarium: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiarium: No creatures match these filters.
+features.dffSkillBooks.title,Färdighetsböcker
+features.dffSkillBooks.note,Gör det möjligt att studera unika böcker i alla färdigheter för praktisk insikt och permanent inlärningsbonus med nivåtak.
+features.dffSkillBooks.off,Av
+features.dffSkillBooks.balanced,Balanserad (Insikt + Tempo)
+features.dffSkillBooks.passive,Endast passiv takt
+features.dffSkillBooks.classic,Endast klassisk studie
+features.dffSkillBookHints.title,Boktips
+features.dffSkillBookHints.note,"Styr om färdighet och nivå visas i butiker, bokhyllor och packning innan boken öppnas."
+features.dffSkillBookHints.show,Visa färdighet och nivå
+features.dffSkillBookHints.hide,Dölj tills öppnad
+skillbooks.tier1,Grundbok
+skillbooks.tier2,Avhandling
+skillbooks.tier3,Mästarkodex
+skillbooks.err.disabled,Färdighetsböcker är inaktiverade i inställningarna.
+skillbooks.err.inactive,Denna färdighet är för närvarande inaktiverad.
+skillbooks.err.studied,Redan studerad
+skillbooks.err.enemies,Fiender är i närheten
+skillbooks.err.poison,Kan inte koncentrera sig när förgiftad
+skillbooks.err.fatigue,För utmattad för att studera
+skillbooks.err.req,Kräver INT {0} eller {1} {2}
+skillbooks.err.cap,Färdigheten överskrider gränsen ({0})
+skillbooks.unknownBook,Band
+skillbooks.studiedLang,Studerade {0}: +{1} {2} ({3}% takt)
+skillbooks.studiedInsight,Studerade {0}: insikt i {1} ({2}% takt)
+skillbooks.studiedPassive,Studerade {0}: inlärningstakt för {1} nu +{2}%
+skillbooks.card.loreRead,Berättelsebok · Redan läst
+skillbooks.card.unopened,Oöppnad bok · Öppna för att granska
+skillbooks.card.header,{0} · Nivå {1} ({2})
+skillbooks.card.capOnly,Praktiktak: {0}
+skillbooks.card.bonus,Tak: {0} · Permanent +{1}% takt
+skillbooks.card.studied,✓ Studerad
+skillbooks.card.reqMet,Kräver INT {0} eller {1} {2} (Uppfyllt)
+skillbooks.card.reqNeed,Kräver INT {0} eller {1} {2}
+skillbooks.ui.cap,Tak {0}
+skillbooks.ui.studyBtn,Studera ({0} t)
+skillbooks.ui.readyHint,Färdigheten är redo att höjas; överskott förs vidare efter vila.
+skillbooks.ui.studying,Studerar...
+skillbooks.sheet.bib,Böcker ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Böcker {0}/{1} (+{2}%)
+skillbooks.log.entry,"Studerade {0} ({1}, nivå {2}): +{3}% takt"
+skillbooks.studiedInsightPct,Studerade {0}: +{1}% framsteg i {2} — vila för att öka ({3}% hastighet)
+skillbooks.studiedAboveCap,"Studerade {0}: {1} över gränsen ({2}), inlärningshastighet är nu +{3}%"
+skillbooks.ui.aboveCap,Färdighet {0} ≥ gräns {1} (endast hastighet)
+skillbooks.ui.gainUses,+{0}% framsteg (vila för att öka)
+skillbooks.card.aboveCap,Färdighet {0} ≥ gräns {1} · Endast hastighetsbonus

@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiaire: Unknown
 bestiary.selectCreature,Bestiaire: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiaire: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiaire: No creatures match these filters.
+features.dffSkillBooks.title,Livres de compétences
+features.dffSkillBooks.note,"Permet d’étudier des livres uniques pour toutes les compétences afin d’obtenir un gain pratique et un bonus permanent d’apprentissage, avec limites de palier."
+features.dffSkillBooks.off,Désactivé
+features.dffSkillBooks.balanced,Équilibré (Pratique + Vitesse)
+features.dffSkillBooks.passive,Vitesse passive uniquement
+features.dffSkillBooks.classic,Étude classique uniquement
+features.dffSkillBookHints.title,Indices des livres
+features.dffSkillBookHints.note,"Détermine si la compétence et le palier d’un livre s’affichent en boutique, sur les étagères et dans l’inventaire avant ouverture."
+features.dffSkillBookHints.show,Afficher compétence et palier
+features.dffSkillBookHints.hide,Masquer jusqu’à ouverture
+skillbooks.tier1,Manuel
+skillbooks.tier2,Traité
+skillbooks.tier3,Codex de maître
+skillbooks.err.disabled,Les livres de compétences sont désactivés dans les paramètres.
+skillbooks.err.inactive,Cette compétence est actuellement désactivée.
+skillbooks.err.studied,Déjà étudié
+skillbooks.err.enemies,Des ennemis sont proches
+skillbooks.err.poison,Impossible de se concentrer sous l’effet du poison
+skillbooks.err.fatigue,Trop épuisé pour étudier
+skillbooks.err.req,Requiert INT {0} ou {1} {2}
+skillbooks.err.cap,Compétence au-delà du palier ({0})
+skillbooks.unknownBook,Tome
+skillbooks.studiedLang,{0} étudié : +{1} {2} ({3}% vitesse)
+skillbooks.studiedInsight,{0} étudié : pratique de {1} ({2}% vitesse)
+skillbooks.studiedPassive,{0} étudié : vitesse de {1} maintenant +{2}%
+skillbooks.card.loreRead,Livre d’histoire · Déjà lu
+skillbooks.card.unopened,Livre non ouvert · Ouvrir pour examiner
+skillbooks.card.header,{0} · Palier {1} ({2})
+skillbooks.card.capOnly,Plafond pratique : {0}
+skillbooks.card.bonus,Plafond : {0} · +{1}% vitesse permanente
+skillbooks.card.studied,✓ Étudié
+skillbooks.card.reqMet,Requiert INT {0} ou {1} {2} (Rempli)
+skillbooks.card.reqNeed,Requiert INT {0} ou {1} {2}
+skillbooks.ui.cap,Plafond {0}
+skillbooks.ui.studyBtn,Étudier ({0} h)
+skillbooks.ui.readyHint,Compétence déjà prête à monter ; le surplus sera conservé après le repos.
+skillbooks.ui.studying,Étude...
+skillbooks.sheet.bib,Livres ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Livres {0}/{1} (+{2}%)
+skillbooks.log.entry,"{0} étudié ({1}, palier {2}) : +{3}% vitesse"
+skillbooks.studiedInsightPct,Étudié {0} : +{1}% de progrès en {2} — reposez-vous pour monter ({3}% vitesse)
+skillbooks.studiedAboveCap,"Étudié {0} : {1} au-dessus du seuil ({2}), vitesse d’apprentissage +{3}%"
+skillbooks.ui.aboveCap,Compétence {0} ≥ seuil {1} (vitesse seule)
+skillbooks.ui.gainUses,+{0}% progrès (repos pour monter)
+skillbooks.card.aboveCap,Compétence {0} ≥ seuil {1} · Bonus de vitesse seul

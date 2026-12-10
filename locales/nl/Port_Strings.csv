@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiarium: Unknown
 bestiary.selectCreature,Bestiarium: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiarium: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiarium: No creatures match these filters.
+features.dffSkillBooks.title,Vaardigheidsboeken
+features.dffSkillBooks.note,"Maakt het bestuderen van unieke boeken voor alle vaardigheden mogelijk voor praktijkinzicht en blijvende leerbonussen, met niveaulimieten."
+features.dffSkillBooks.off,Uit
+features.dffSkillBooks.balanced,Gebalanceerd (Inzicht + Tempo)
+features.dffSkillBooks.passive,Alleen passief tempo
+features.dffSkillBooks.classic,Alleen klassieke studie
+features.dffSkillBookHints.title,Boekhints
+features.dffSkillBookHints.note,"Bepaalt of vaardigheid en niveau van boeken in winkels, kasten en inventaris worden getoond vóór het openen."
+features.dffSkillBookHints.show,Toon vaardigheid en niveau
+features.dffSkillBookHints.hide,Verbergen tot geopend
+skillbooks.tier1,Leerboek
+skillbooks.tier2,Verhandeling
+skillbooks.tier3,Meestercodex
+skillbooks.err.disabled,Vaardigheidsboeken zijn uitgeschakeld in de instellingen.
+skillbooks.err.inactive,Deze vaardigheid is momenteel uitgeschakeld.
+skillbooks.err.studied,Al bestudeerd
+skillbooks.err.enemies,Er zijn vijanden in de buurt
+skillbooks.err.poison,Kan niet concentreren terwijl je vergiftigd bent
+skillbooks.err.fatigue,Te uitgeput om te studeren
+skillbooks.err.req,Vereist INT {0} of {1} {2}
+skillbooks.err.cap,Vaardigheid overschrijdt limiet ({0})
+skillbooks.unknownBook,Boekdeel
+skillbooks.studiedLang,{0} bestudeerd: +{1} {2} ({3}% tempo)
+skillbooks.studiedInsight,{0} bestudeerd: inzicht in {1} ({2}% tempo)
+skillbooks.studiedPassive,{0} bestudeerd: leertempo van {1} nu +{2}%
+skillbooks.card.loreRead,Verhaalboek · Al gelezen
+skillbooks.card.unopened,Ongeopend boek · Open om te bekijken
+skillbooks.card.header,{0} · Niveau {1} ({2})
+skillbooks.card.capOnly,Praktijklimiet: {0}
+skillbooks.card.bonus,Limiet: {0} · Blijvend +{1}% tempo
+skillbooks.card.studied,✓ Bestudeerd
+skillbooks.card.reqMet,Vereist INT {0} of {1} {2} (Voldaan)
+skillbooks.card.reqNeed,Vereist INT {0} of {1} {2}
+skillbooks.ui.cap,Limiet {0}
+skillbooks.ui.studyBtn,Bestudeer ({0} u)
+skillbooks.ui.readyHint,Vaardigheid is klaar om te stijgen; overschot blijft bewaard na rust.
+skillbooks.ui.studying,Bestuderen...
+skillbooks.sheet.bib,Boeken ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Boeken {0}/{1} (+{2}%)
+skillbooks.log.entry,"{0} bestudeerd ({1}, niveau {2}): +{3}% tempo"
+skillbooks.studiedInsightPct,{0} bestudeerd: +{1}% voortgang in {2} — rust uit om te stijgen ({3}% snelheid)
+skillbooks.studiedAboveCap,"{0} bestudeerd: {1} boven limiet ({2}), leersnelheid is nu +{3}%"
+skillbooks.ui.aboveCap,Vaardigheid {0} ≥ limiet {1} (alleen snelheid)
+skillbooks.ui.gainUses,+{0}% voortgang (rust om te stijgen)
+skillbooks.card.aboveCap,Vaardigheid {0} ≥ limiet {1} · Alleen snelheidsbonus

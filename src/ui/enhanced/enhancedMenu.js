@@ -116,6 +116,7 @@ import { mwRaceId } from '../../formats/morrowind/mwNpc.js';
 import { EQUIP_SLOTS, equipTableOf } from '../../systems/equip.js';
 import { boonStatRows, penaltyStatRows } from '../temperatureCard.js';   // AUDIT C&C B11: the Attributes page names the boons that raise them and penalties that lower them
 import { statTooltip, skillTooltip } from '../../systems/chargenTooltips.js';
+import { skillBibliographySummary } from '../../systems/skillBooks.js';
 import { dfWornEquipment } from '../../formats/morrowind/mwItemMap.js';
 import { ARMOR_ENUM } from '../../combat/enemyEquipment.js';
 import { morrowindDataCount, morrowindDataCounted, countMorrowindArchives, assetPickerOpen, textureStoreRegistered, textureStoreSettled } from '../../scenes/dataSource.js';   // MAC1: the boot door counts the store itself; AUDIT 65 XL-6: by NAME - it never reads a stored file   // MW-IMPORT: the attach door; MWFIX: and the modal it opens owns the keyboard
@@ -5990,7 +5991,9 @@ function statsSkills(detail, m) {
     const grid = el('div', 'px-skillgrid');
     for (const id of group.ids) {
       const r = el('div', 'px-skill');
-      r.title = skillTooltip(id, m.skill(id), { group: group.name?.toLowerCase(), career: playerEntity?.career });
+      const bib = skillBibliographySummary(playerEntity, id);
+      const baseTip = skillTooltip(id, m.skill(id), { group: group.name?.toLowerCase(), career: playerEntity?.career });
+      r.title = bib ? `${baseTip}\n\n${t('skillbooks.sheet.bib', 'Skill Books ({0}/{1} · +{2}%)', String(bib.studied), String(bib.total), String(bib.ratePct))}:\n${bib.lines.join('\n')}` : baseTip;
       const top = el('div', 'px-mtop');
       const mastered = !!m.master?.isMastered?.(id);   // SOFTCAP4: a mastered skill wears the diamond, in gold
       const inactive = typeof id === 'string' && !isSkillActive(id);
@@ -6001,7 +6004,8 @@ function statsSkills(detail, m) {
       // of mastery, empty at 100) - the one mark this pane carries of it
       r.append(top, skillMeter(m.skillBase ? m.skillBase(id) : m.skill(id), mastered));   // SOFTCAP7: the bars climb the TRAINED value
       const tick = m.progress ? skillTickText(m.progress(id, ownMinutes())) : '';   // SKILL-TICK; AUDIT SUGGESTIONS-1019 L3-1: on the character's own clock (systems/worldTick.js), the gate's
-      if (tick) r.append(el('div', 'px-skilltick', tick));
+      const bibTag = bib && bib.studied > 0 ? ` · ${t('skillbooks.sheet.short', 'Books {0}/{1} (+{2}%)', String(bib.studied), String(bib.total), String(bib.ratePct))}` : '';
+      if (tick || bibTag) r.append(el('div', 'px-skilltick', `${tick}${bibTag}`));
       grid.append(r);
     }
     detail.append(grid);

@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiář: Unknown
 bestiary.selectCreature,Bestiář: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiář: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiář: No creatures match these filters.
+features.dffSkillBooks.title,Knihy dovedností
+features.dffSkillBooks.note,Umožňuje studovat unikátní knihy pro všechny dovednosti s praktickým přínosem i trvalým bonusem k rychlosti učení a limity úrovní.
+features.dffSkillBooks.off,Vypnuto
+features.dffSkillBooks.balanced,Vyvážený (Praxe + Tempo)
+features.dffSkillBooks.passive,Pouze pasivní tempo
+features.dffSkillBooks.classic,Pouze klasické studium
+features.dffSkillBookHints.title,Nápovědy knih
+features.dffSkillBookHints.note,"Určuje, zda se obor a úroveň knihy zobrazují v obchodech, knihovnách a inventáři před jejím otevřením."
+features.dffSkillBookHints.show,Zobrazit dovednost a úroveň
+features.dffSkillBookHints.hide,Skrýt do otevření
+skillbooks.tier1,Příručka
+skillbooks.tier2,Pojednání
+skillbooks.tier3,Mistrovský kodex
+skillbooks.err.disabled,Knihy dovedností jsou v nastavení vypnuté.
+skillbooks.err.inactive,Tato dovednost je momentálně vypnutá.
+skillbooks.err.studied,Již prostudováno
+skillbooks.err.enemies,V okolí jsou nepřátelé
+skillbooks.err.poison,Pod vlivem jedu se nelze soustředit
+skillbooks.err.fatigue,Příliš vyčerpaný ke studiu
+skillbooks.err.req,Vyžaduje INT {0} nebo {1} {2}
+skillbooks.err.cap,Dovednost přesahuje limit ({0})
+skillbooks.unknownBook,Svazek
+skillbooks.studiedLang,Prostudováno {0}: +{1} {2} ({3}% tempo)
+skillbooks.studiedInsight,Prostudováno {0}: praxe {1} ({2}% tempo)
+skillbooks.studiedPassive,Prostudováno {0}: tempo učení {1} je nyní +{2}%
+skillbooks.card.loreRead,Kniha příběhů · Přečteno
+skillbooks.card.unopened,Neotevřená kniha · Otevřete pro prohlédnutí
+skillbooks.card.header,{0} · Úroveň {1} ({2})
+skillbooks.card.capOnly,Limit praxe: {0}
+skillbooks.card.bonus,Limit: {0} · Trvale +{1}% tempa
+skillbooks.card.studied,✓ Prostudováno
+skillbooks.card.reqMet,Vyžaduje INT {0} nebo {1} {2} (Splněno)
+skillbooks.card.reqNeed,Vyžaduje INT {0} nebo {1} {2}
+skillbooks.ui.cap,Limit {0}
+skillbooks.ui.studyBtn,Studovat ({0} h)
+skillbooks.ui.readyHint,Dovednost je připravena ke zvýšení; přebytek se přenese po odpočinku.
+skillbooks.ui.studying,Studuji...
+skillbooks.sheet.bib,Knihy ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Knihy {0}/{1} (+{2}%)
+skillbooks.log.entry,"Prostudováno {0} ({1}, úroveň {2}): +{3}% tempa"
+skillbooks.studiedInsightPct,Prostudováno {0}: +{1}% pokrok v {2} — odpočiňte si pro zvýšení ({3}% rychlost)
+skillbooks.studiedAboveCap,"Prostudováno {0}: {1} nad limitem ({2}), rychlost učení je nyní +{3}%"
+skillbooks.ui.aboveCap,Dovednost {0} ≥ limit {1} (jen rychlost)
+skillbooks.ui.gainUses,+{0}% pokrok (odpočiňte si pro postup)
+skillbooks.card.aboveCap,Dovednost {0} ≥ limit {1} · Jen bonus k rychlosti

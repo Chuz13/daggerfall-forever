@@ -282,3 +282,13 @@
 - **Key Modules:** `src/systems/bestiary/` (`bestiaryStore.js`, `bestiaryCatalog.js`), `src/ui/bestiary/` (`bestiaryCard.js`, `inspectModal.js`, `bestiaryPane.js`), `src/ui/hud/` (`enemyEffectsView.js`, `hudFoeTarget.js`, `statusTips.js`), `src/player/tacticalPause.js`, `src/scenes/bestiaryInspectHost.js`, `src/ui/enhanced/` (`enhancedHud.js`, `enhancedMenu.js`, `enhancedStyle.js`).
 
 ---
+
+---
+
+## 24. Skill Books (Scholarly Study — All 35 Classic + 5 CSF Skills)
+- **Essence & Intent:** Reward reading and book hunting across Tamriel with anti-hoarding, lore-authentic skill progression across all 35 classic skills and 5 built-in CSF skills (`Conjuration`, `Light/Medium/Heavy Armor`, `Chronomancy`) while preserving `Master Skills (100–200)` real-use rules and existing book/bookshelf invariants.
+- **What Changed:**
+  - **Hybrid Progression (`skillBooks.js`, `skillBooksData.js`, `skillBookRate.js`):** Each skill has 3 tiers (**Tier I Primer** up to `45`, **Tier II Treatise** up to `75`, **Tier III Master Codex** up to `95`), combining classic/port books with 76 compact UTF-8 manuals (`430..505`). Studying a unique book once grants practical insight (or direct points for the 9 Languages) plus a permanent learning-speed bonus (`+5%/book` below `100`, `+2%/book` overcap `100–200`, `+15%/book` for Languages) that carries excess insight across rests (`pendingBookInsight`).
+  - **Anti-Exploit & World Integration:** Enforces `INT >= minInt || skill >= minSkill` comprehension gates, time (`1–3h`) and fatigue costs (discounted in owned homes, libraries/guilds/temples, and by completing lore series), nearby-enemy/poison blocks, weekly-seeded guild/temple/public library shelves, shop quality tiers, and Regional Risk III–IV / boss Tier III loot drops.
+  - **UI, Settings & QA:** Deliberate `Study` ribbon in both `enhancedBook.js` and `bookReader.js`, inventory/shop cards, skill sheet bibliographies, `Event Log` entries, `feat:dff-skill-books` (`Balanced`, `Passive Only`, `Classic Study`, `Off`) & `feat:dff-skill-book-hints` under `DFF › Custom Skills`, `skillbooks` console command, and 26-language localization.
+- **Key Modules:** `src/systems/skillBooksData.js`, `src/systems/skillBookRate.js`, `src/systems/skillBooks.js`, `src/systems/books.js`, `src/systems/skills.js`, `src/systems/advancement.js`, `src/systems/save/save.js`, `src/ui/bookDoor.js`, `src/ui/bookReader.js`, `src/ui/enhanced/enhancedInventory.js`, `src/ui/enhanced/enhancedMenu.js`.

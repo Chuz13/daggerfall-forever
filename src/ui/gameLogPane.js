@@ -358,6 +358,17 @@ export function formatEntrySummary(entry, opts = {}) {
       ? t('log.loot.gold', '+{n} Gold', { n: it.count })
       : it.count > 1 ? `${it.name} ×${it.count}` : it.name));
     text = t('log.loot.line', 'Looted: {items}', { items: parts.join(', ') });
+  } else if (entry.kind === 'skillBook') {
+    glyph = '📖';
+    text = t(
+      'skillbooks.log.entry',
+      'Studied {0} ({1}, Tier {2}): +{3}% learning speed',
+      String(d.title ?? 'Book'),
+      String(d.skillName ?? ''),
+      String(d.tier ?? 1),
+      String(d.ratePct ?? 0),
+    );
+    badges.push({ cls: 'world', label: 'STUDY' });
   } else if (entry.kind === 'spell_tome') {
     glyph = '📖';
     const spLabel = spellLabel({ index: d.spellIndex, name: d.spellName });
@@ -500,6 +511,7 @@ function filterEntries(entries, { flavorOn }) {
         || e.data?.caster?.isPlayer
         || e.kind === 'kill'
         || e.kind === 'skill'
+        || e.kind === 'skillBook'
         || e.kind === 'levelUp'
         || e.kind === 'loot'
         || e.kind === 'death'

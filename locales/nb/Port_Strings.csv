@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiarium: Unknown
 bestiary.selectCreature,Bestiarium: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiarium: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiarium: No creatures match these filters.
+features.dffSkillBooks.title,Ferdighetsbøker
+features.dffSkillBooks.note,"Lar deg studere unike bøker for alle ferdigheter for praktisk innsikt og varig læringsbonus, med nivåtak og intelligens-/ferdighetskrav."
+features.dffSkillBooks.off,Av
+features.dffSkillBooks.balanced,Balansert (Innsikt + Tempo)
+features.dffSkillBooks.passive,Kun passiv hastighet
+features.dffSkillBooks.classic,Kun klassisk studium
+features.dffSkillBookHints.title,Bokhint
+features.dffSkillBookHints.note,"Styrer om ferdighet og nivå vises i butikker, bokhyller og inventar før boken åpnes."
+features.dffSkillBookHints.show,Vis ferdighet og nivå
+features.dffSkillBookHints.hide,Skjul til åpnet
+skillbooks.tier1,Grunnbok
+skillbooks.tier2,Avhandling
+skillbooks.tier3,Mesterkodeks
+skillbooks.err.disabled,Ferdighetsbøker er deaktivert i innstillingene.
+skillbooks.err.inactive,Denne ferdigheten er deaktivert.
+skillbooks.err.studied,Allerede studert
+skillbooks.err.enemies,Fiender er i nærheten
+skillbooks.err.poison,Kan ikke konsentrere seg når forgiftet
+skillbooks.err.fatigue,For utmattet til å studere
+skillbooks.err.req,Krever INT {0} eller {1} {2}
+skillbooks.err.cap,Ferdighet overstiger grensen ({0})
+skillbooks.unknownBook,Bind
+skillbooks.studiedLang,Studerte {0}: +{1} {2} ({3}% tempo)
+skillbooks.studiedInsight,Studerte {0}: innsikt i {1} ({2}% tempo)
+skillbooks.studiedPassive,Studerte {0}: læringstempo for {1} nå +{2}%
+skillbooks.card.loreRead,Historiebok · Allerede lest
+skillbooks.card.unopened,Uåpnet bok · Åpne for å inspisere
+skillbooks.card.header,{0} · Nivå {1} ({2})
+skillbooks.card.capOnly,Praksistak: {0}
+skillbooks.card.bonus,Tak: {0} · Varig +{1}% tempo
+skillbooks.card.studied,✓ Studert
+skillbooks.card.reqMet,Krever INT {0} eller {1} {2} (Oppfylt)
+skillbooks.card.reqNeed,Krever INT {0} eller {1} {2}
+skillbooks.ui.cap,Tak {0}
+skillbooks.ui.studyBtn,Studer ({0} t)
+skillbooks.ui.readyHint,Ferdighet er klar til å øke; overskudd overføres etter hvile.
+skillbooks.ui.studying,Studerer...
+skillbooks.sheet.bib,Bøker ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Bøker {0}/{1} (+{2}%)
+skillbooks.log.entry,"Studerte {0} ({1}, nivå {2}): +{3}% tempo"
+skillbooks.studiedInsightPct,Studerte {0}: +{1}% fremgang i {2} — hvil for å øke ({3}% fart)
+skillbooks.studiedAboveCap,"Studerte {0}: {1} over grensen ({2}), læringsfart er nå +{3}%"
+skillbooks.ui.aboveCap,Ferdighet {0} ≥ grense {1} (kun fart)
+skillbooks.ui.gainUses,+{0}% fremgang (hvil for å øke)
+skillbooks.card.aboveCap,Ferdighet {0} ≥ grense {1} · Kun fartsbonus

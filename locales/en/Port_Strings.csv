@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Unknown
 bestiary.selectCreature,Select a creature to view its dossier.
 bestiary.unknownEntry,"{name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,No creatures match these filters.
+features.dffSkillBooks.title,Skill Books
+features.dffSkillBooks.note,"Allows studying unique books across all skills for practical insight and permanent learning-speed bonuses, with tier caps and Intelligence/skill gates."
+features.dffSkillBooks.off,Off
+features.dffSkillBooks.balanced,Balanced (Insight + Rate)
+features.dffSkillBooks.passive,Passive Rate Only
+features.dffSkillBooks.classic,Classic Study Only
+features.dffSkillBookHints.title,Skill Book Hints
+features.dffSkillBookHints.note,"Controls whether skill book disciplines and tiers are shown in shops, bookshelves, and inventory before you open them."
+features.dffSkillBookHints.show,Show Skill & Tier
+features.dffSkillBookHints.hide,Hide Until Opened
+skillbooks.tier1,Primer
+skillbooks.tier2,Treatise
+skillbooks.tier3,Master Codex
+skillbooks.err.disabled,Skill Books are disabled in settings.
+skillbooks.err.inactive,This skill is currently disabled.
+skillbooks.err.studied,Already studied
+skillbooks.err.enemies,Enemies are nearby
+skillbooks.err.poison,Cannot concentrate while poisoned
+skillbooks.err.fatigue,Too exhausted to study
+skillbooks.err.req,Requires INT {0} or {1} {2}
+skillbooks.err.cap,Skill exceeds this tome’s limit ({0})
+skillbooks.unknownBook,Tome
+skillbooks.studiedLang,Studied {0}: +{1} {2} ({3}% learning speed)
+skillbooks.studiedInsight,Studied {0}: {1} insight gained ({2}% learning speed)
+skillbooks.studiedPassive,Studied {0}: {1} learning speed is now +{2}%
+skillbooks.card.loreRead,Lore book · Already read
+skillbooks.card.unopened,Unopened book · Open to inspect contents
+skillbooks.card.header,{0} · Tier {1} ({2})
+skillbooks.card.capOnly,Practice cap: {0}
+skillbooks.card.bonus,Cap: {0} · Permanent +{1}% learning speed
+skillbooks.card.studied,✓ Studied
+skillbooks.card.reqMet,Requires INT {0} or {1} {2} (Met)
+skillbooks.card.reqNeed,Requires INT {0} or {1} {2}
+skillbooks.ui.cap,Cap {0}
+skillbooks.ui.studyBtn,Study ({0}h)
+skillbooks.ui.readyHint,Skill is already ready to advance; excess insight will carry over after rest.
+skillbooks.ui.studying,Studying...
+skillbooks.sheet.bib,Skill Books ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Books {0}/{1} (+{2}%)
+skillbooks.log.entry,"Studied {0} ({1}, Tier {2}): +{3}% learning speed"
+skillbooks.studiedInsightPct,Studied {0}: +{1}% {2} progress — rest to advance ({3}% speed)
+skillbooks.studiedAboveCap,"Studied {0}: {1} above cap ({2}), learning speed is now +{3}%"
+skillbooks.ui.aboveCap,Skill {0} ≥ Cap {1} (speed only)
+skillbooks.ui.gainUses,+{0}% progress (rest to advance)
+skillbooks.card.aboveCap,Skill {0} ≥ Cap {1} · Speed bonus only

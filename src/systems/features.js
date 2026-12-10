@@ -2853,6 +2853,44 @@ export const FEATURES = Object.freeze([
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({ store: 'prefs', key: 'dffSpellTomes', initial: true, online: 'player' }),
   }),
+  Object.freeze({
+    id: 'dff-skill-books',
+    group: 'character',
+    get title() { return t('features.dffSkillBooks.title', 'Skill Books'); },
+    get note() { return t('features.dffSkillBooks.note', 'Allows studying unique books across all skills for practical insight and permanent learning-speed bonuses, with tier caps and Intelligence/skill gates.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'dffSkillBooks',
+      initial: 'balanced',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('off', () => t('features.dffSkillBooks.off', 'Off')),
+        tier('balanced', () => t('features.dffSkillBooks.balanced', 'Balanced (Insight + Rate)')),
+        tier('passive', () => t('features.dffSkillBooks.passive', 'Passive Rate Only')),
+        tier('classic', () => t('features.dffSkillBooks.classic', 'Classic Study Only')),
+      ]),
+    }),
+  }),
+  Object.freeze({
+    id: 'dff-skill-book-hints',
+    group: 'interface',
+    get title() { return t('features.dffSkillBookHints.title', 'Skill Book Hints'); },
+    get note() { return t('features.dffSkillBookHints.note', 'Controls whether skill book disciplines and tiers are shown in shops, bookshelves, and inventory before you open them.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'dffSkillBookHints',
+      initial: 'show',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('show', () => t('features.dffSkillBookHints.show', 'Show Skill & Tier')),
+        tier('hide', () => t('features.dffSkillBookHints.hide', 'Hide Until Opened')),
+      ]),
+    }),
+  }),
 ]);
 
 // ── RF4: the lanes, and what the stores derive ────────────────────

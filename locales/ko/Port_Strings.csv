@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,도감: Unknown
 bestiary.selectCreature,도감: Select a creature to view its dossier.
 bestiary.unknownEntry,"도감: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,도감: No creatures match these filters.
+features.dffSkillBooks.title,기술 서적
+features.dffSkillBooks.note,모든 기술에 대해 고유 서적을 연구하여 실전 경험치와 영구적인 학습 속도 보너스를 얻습니다(등급 상한 및 지능/기술 조건 적용).
+features.dffSkillBooks.off,끄기
+features.dffSkillBooks.balanced,균형 (실전 + 속도)
+features.dffSkillBooks.passive,패시브 속도만
+features.dffSkillBooks.classic,클래식 연구만
+features.dffSkillBookHints.title,기술 서적 힌트
+features.dffSkillBookHints.note,"책을 펼치기 전에 상점, 책장, 인벤토리에 기술과 등급을 표시할지 설정합니다."
+features.dffSkillBookHints.show,기술 및 등급 표시
+features.dffSkillBookHints.hide,열기 전까지 숨기기
+skillbooks.tier1,입문서
+skillbooks.tier2,논문
+skillbooks.tier3,대가의 법전
+skillbooks.err.disabled,설정에서 기술 서적이 비활성화되어 있습니다.
+skillbooks.err.inactive,이 기술은 현재 비활성화되어 있습니다.
+skillbooks.err.studied,이미 연구함
+skillbooks.err.enemies,주변에 적이 있습니다
+skillbooks.err.poison,중독 상태에서는 집중할 수 없습니다
+skillbooks.err.fatigue,너무 지쳐서 연구할 수 없습니다
+skillbooks.err.req,지능 {0} 또는 {1} {2} 필요
+skillbooks.err.cap,기술이 서적 한도({0})를 넘었습니다
+skillbooks.unknownBook,서적
+skillbooks.studiedLang,{0} 연구 완료: +{1} {2} (학습 속도 {3}%)
+skillbooks.studiedInsight,{0} 연구 완료: {1} 실전 획득 (학습 속도 {2}%)
+skillbooks.studiedPassive,{0} 연구 완료: {1} 학습 속도 +{2}%
+skillbooks.card.loreRead,전승 서적 · 읽음
+skillbooks.card.unopened,미개봉 서적 · 펼쳐서 내용 확인
+skillbooks.card.header,{0} · {1}등급 ({2})
+skillbooks.card.capOnly,실전 상한: {0}
+skillbooks.card.bonus,상한: {0} · 영구 +{1}% 학습 속도
+skillbooks.card.studied,✓ 연구함
+skillbooks.card.reqMet,지능 {0} 또는 {1} {2} 필요 (충족)
+skillbooks.card.reqNeed,지능 {0} 또는 {1} {2} 필요
+skillbooks.ui.cap,상한 {0}
+skillbooks.ui.studyBtn,연구 ({0}시간)
+skillbooks.ui.readyHint,기술이 이미 상승 준비 상태입니다. 초과분은 휴식 후 이월됩니다.
+skillbooks.ui.studying,연구 중...
+skillbooks.sheet.bib,기술 서적 ({0}/{1} · +{2}%)
+skillbooks.sheet.short,서적 {0}/{1} (+{2}%)
+skillbooks.log.entry,"{0} 연구 ({1}, {2}등급): 학습 속도 +{3}%"
+skillbooks.studiedInsightPct,{0} 학습: {2} 진행도 +{1}% — 휴식 시 상승 (학습 속도 {3}%)
+skillbooks.studiedAboveCap,{0} 학습: {1}이(가) 상한({2}) 이상이므로 학습 속도 +{3}%만 적용됨
+skillbooks.ui.aboveCap,기술 {0} ≥ 상한 {1} (속도만)
+skillbooks.ui.gainUses,+{0}% 진행도 (휴식 시 상승)
+skillbooks.card.aboveCap,기술 {0} ≥ 상한 {1} · 속도 보너스만 적용

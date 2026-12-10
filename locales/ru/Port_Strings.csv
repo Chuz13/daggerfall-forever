@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Неизвестные
 bestiary.selectCreature,"Выберите существо, чтобы просмотреть досье."
 bestiary.unknownEntry,"{name} ещё не встречался. Найдите, осмотрите, победите или умиротворите его в Тамриэле, чтобы начать досье."
 bestiary.noMatches,Нет существ по выбранным фильтрам.
+features.dffSkillBooks.title,Книги навыков
+features.dffSkillBooks.note,"Позволяет изучать уникальные книги для всех навыков, получая практику и постоянный бонус к скорости обучения с ограничениями по тиру и Интеллекту/навыку."
+features.dffSkillBooks.off,Выкл
+features.dffSkillBooks.balanced,Сбалансированный (Практика + Скорость)
+features.dffSkillBooks.passive,Только скорость обучения
+features.dffSkillBooks.classic,Только классическая практика
+features.dffSkillBookHints.title,Подсказки книг навыков
+features.dffSkillBookHints.note,"Определяет, показываются ли навык и тир книги в лавках, на полках и в инвентаре до её первого открытия."
+features.dffSkillBookHints.show,Показывать навык и тир
+features.dffSkillBookHints.hide,Скрывать до открытия
+skillbooks.tier1,Наставление
+skillbooks.tier2,Трактат
+skillbooks.tier3,Мастер-кодекс
+skillbooks.err.disabled,Книги навыков отключены в настройках.
+skillbooks.err.inactive,Этот навык сейчас отключён.
+skillbooks.err.studied,Уже изучено
+skillbooks.err.enemies,Рядом враги
+skillbooks.err.poison,Яд мешает сосредоточиться
+skillbooks.err.fatigue,Слишком устали для чтения
+skillbooks.err.req,Нужен ИНТ {0} или {1} {2}
+skillbooks.err.cap,Навык выше предела тома ({0})
+skillbooks.unknownBook,Том
+skillbooks.studiedLang,Изучено «{0}»: +{1} {2} ({3}% к скорости)
+skillbooks.studiedInsight,Изучено «{0}»: получена практика «{1}» ({2}% к скорости)
+skillbooks.studiedPassive,Изучено «{0}»: скорость роста «{1}» теперь +{2}%
+skillbooks.card.loreRead,Лорная книга · Прочитана
+skillbooks.card.unopened,"Непрочитанная книга · Откройте, чтобы осмотреть"
+skillbooks.card.header,{0} · Тир {1} ({2})
+skillbooks.card.capOnly,Потолок практики: {0}
+skillbooks.card.bonus,Потолок: {0} · Навсегда +{1}% к скорости
+skillbooks.card.studied,✓ Изучено
+skillbooks.card.reqMet,Требуется ИНТ {0} или {1} {2} (Выполнено)
+skillbooks.card.reqNeed,Требуется ИНТ {0} или {1} {2}
+skillbooks.ui.cap,Потолок {0}
+skillbooks.ui.studyBtn,Изучить ({0} ч)
+skillbooks.ui.readyHint,Навык уже готов к повышению; избыток практики перенесётся после отдыха.
+skillbooks.ui.studying,Изучение...
+skillbooks.sheet.bib,Книги навыков ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Книги {0}/{1} (+{2}%)
+skillbooks.log.entry,"Изучено «{0}» ({1}, тир {2}): +{3}% к скорости"
+skillbooks.studiedInsightPct,Изучена {0}: +{1}% прогресса «{2}» — отдохните для повышения ({3}% скорости)
+skillbooks.studiedAboveCap,"Изучена {0}: «{1}» выше порога ({2}), скорость обучения теперь +{3}%"
+skillbooks.ui.aboveCap,Навык {0} ≥ порога {1} (только скорость)
+skillbooks.ui.gainUses,+{0}% прогресса (отдых для роста)
+skillbooks.card.aboveCap,Навык {0} ≥ порога {1} · Только бонус скорости

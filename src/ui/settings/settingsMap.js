@@ -563,6 +563,8 @@ export const CATEGORIES = Object.freeze([
       'feat:dff-conjuration',
       'feat:dff-expanded-spells',
       'feat:dff-spell-tomes',
+      'feat:dff-skill-books',
+      'feat:dff-skill-book-hints',
     ]),
   ]),
 ]);

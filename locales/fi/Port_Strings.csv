@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiaario: Unknown
 bestiary.selectCreature,Bestiaario: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiaario: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiaario: No creatures match these filters.
+features.dffSkillBooks.title,Taitokirjat
+features.dffSkillBooks.note,"Mahdollistaa ainutlaatuisten kirjojen opiskelun kaikissa taidoissa, antaen harjoitusta ja pysyvän oppimisnopeusbonuksen tasorajoin."
+features.dffSkillBooks.off,Pois
+features.dffSkillBooks.balanced,Tasapainotettu (Käytäntö + Nopeus)
+features.dffSkillBooks.passive,Vain passiivinen nopeus
+features.dffSkillBooks.classic,Vain perinteinen opiskelu
+features.dffSkillBookHints.title,Kirjavihjeet
+features.dffSkillBookHints.note,"Määrittää, näytetäänkö kirjan taito ja taso kaupoissa, hyllyissä ja repussa ennen avaamista."
+features.dffSkillBookHints.show,Näytä taito ja taso
+features.dffSkillBookHints.hide,Piilota avaamiseen asti
+skillbooks.tier1,Alkeisopas
+skillbooks.tier2,Tutkielma
+skillbooks.tier3,Mestarikoodeksi
+skillbooks.err.disabled,Taitokirjat on poistettu käytöstä asetuksissa.
+skillbooks.err.inactive,Tämä taito on tällä hetkellä pois käytöstä.
+skillbooks.err.studied,Jo opiskeltu
+skillbooks.err.enemies,Vihollisia on lähellä
+skillbooks.err.poison,Myrkytettynä ei voi keskittyä
+skillbooks.err.fatigue,Liian uupunut opiskelemaan
+skillbooks.err.req,Vaatii ÄLY {0} tai {1} {2}
+skillbooks.err.cap,Taito ylittää rajan ({0})
+skillbooks.unknownBook,Nide
+skillbooks.studiedLang,Opiskeltu {0}: +{1} {2} ({3}% nopeus)
+skillbooks.studiedInsight,"Opiskeltu {0}: harjoitusta ({1}, {2}% nopeus)"
+skillbooks.studiedPassive,Opiskeltu {0}: taidon {1} nopeus nyt +{2}%
+skillbooks.card.loreRead,Tarinakirja · Jo luettu
+skillbooks.card.unopened,Avaamaton kirja · Avaa tarkistaaksesi
+skillbooks.card.header,{0} · Taso {1} ({2})
+skillbooks.card.capOnly,Harjoitusraja: {0}
+skillbooks.card.bonus,Raja: {0} · Pysyvä +{1}% nopeus
+skillbooks.card.studied,✓ Opiskeltu
+skillbooks.card.reqMet,Vaatii ÄLY {0} tai {1} {2} (Täyttyy)
+skillbooks.card.reqNeed,Vaatii ÄLY {0} tai {1} {2}
+skillbooks.ui.cap,Raja {0}
+skillbooks.ui.studyBtn,Opiskele ({0} t)
+skillbooks.ui.readyHint,Taito on valmis nousemaan; ylimääräinen edistyminen siirtyy levon jälkeen.
+skillbooks.ui.studying,Opiskellaan...
+skillbooks.sheet.bib,Kirjat ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Kirjat {0}/{1} (+{2}%)
+skillbooks.log.entry,"Opiskeltu {0} ({1}, taso {2}): +{3}% nopeus"
+skillbooks.studiedInsightPct,Opiskeltu {0}: +{1}% edistyminen ({2}) — lepää noustaksesi ({3}% nopeus)
+skillbooks.studiedAboveCap,"Opiskeltu {0}: {1} yli rajan ({2}), oppimisnopeus on nyt +{3}%"
+skillbooks.ui.aboveCap,Taito {0} ≥ raja {1} (vain nopeus)
+skillbooks.ui.gainUses,+{0}% edistyminen (lepää noustaksesi)
+skillbooks.card.aboveCap,Taito {0} ≥ raja {1} · Vain nopeusbonus
