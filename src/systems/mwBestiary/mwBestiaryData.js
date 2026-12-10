@@ -1,6 +1,8 @@
 // @ts-check
 // DFF Morrowind Bestiary — 29 creatures (IDs 300..328) backed by runtime-tinted 2D flats and native Morrowind 3D CREA rigs.
 
+import { WEAPON_MATERIALS } from '../../characters/weapons.js';
+
 export const MW_BESTIARY_ARCHIVE_BASE = 38600;
 export const MW_BESTIARY_PREF = 'dffMwBestiary';
 
@@ -173,7 +175,7 @@ const RAW_SPECS = [
     hp: [40, 95],
     dmg: [12, 32],
     armorValue: -4,
-    minMetalToHit: 3, // Silver+
+    minMetalToHit: WEAPON_MATERIALS.Silver, // Silver+
     weight: 220,
     soulPts: 10000,
     affinity: 'Daedra',
@@ -202,7 +204,7 @@ const RAW_SPECS = [
     hp: [50, 185],
     dmg: [20, 55],
     armorValue: -10,
-    minMetalToHit: 6, // Mithril+
+    minMetalToHit: WEAPON_MATERIALS.Mithril, // Mithril+
     weight: 200,
     soulPts: 250000,
     affinity: 'Daedra',
@@ -240,7 +242,7 @@ const RAW_SPECS = [
     hp: [28, 95],
     dmg: [12, 32],
     armorValue: -4,
-    minMetalToHit: 3, // Silver+
+    minMetalToHit: WEAPON_MATERIALS.Silver, // Silver+
     weight: 160,
     soulPts: 30000,
     affinity: 'Undead',
@@ -283,7 +285,7 @@ const RAW_SPECS = [
     hp: [22, 68],
     dmg: [10, 28],
     armorValue: -2,
-    minMetalToHit: 3, // Silver+
+    minMetalToHit: WEAPON_MATERIALS.Silver, // Silver+
     weight: 80,
     soulPts: 30000,
     affinity: 'Undead',
@@ -320,7 +322,7 @@ const RAW_SPECS = [
     hp: [45, 130],
     dmg: [18, 46],
     armorValue: -6,
-    minMetalToHit: 3, // Silver+
+    minMetalToHit: WEAPON_MATERIALS.Silver, // Silver+
     weight: 260,
     soulPts: 30000,
     affinity: 'Undead',
@@ -480,7 +482,7 @@ const RAW_SPECS = [
     hp: [14, 38],
     dmg: [4, 12],
     armorValue: -1,
-    minMetalToHit: 1, // Iron+
+    minMetalToHit: WEAPON_MATERIALS.Iron, // Iron+
     weight: 110,
     soulPts: 0,
     affinity: 'Golem',
@@ -548,7 +550,7 @@ const RAW_SPECS = [
     hp: [42, 125],
     dmg: [16, 42],
     armorValue: -6,
-    minMetalToHit: 2, // Steel+
+    minMetalToHit: WEAPON_MATERIALS.Steel, // Steel+
     weight: 185,
     soulPts: 10000,
     affinity: 'Darkness',
@@ -633,7 +635,7 @@ const RAW_SPECS = [
     hp: [65, 165],
     dmg: [20, 52],
     armorValue: -5,
-    minMetalToHit: 3, // Silver+
+    minMetalToHit: WEAPON_MATERIALS.Silver, // Silver+
     weight: 420,
     soulPts: 10000,
     affinity: 'Darkness',
@@ -667,7 +669,7 @@ const RAW_SPECS = [
     hp: [90, 220],
     dmg: [32, 75],
     armorValue: -10,
-    minMetalToHit: 6,
+    minMetalToHit: WEAPON_MATERIALS.Mithril,
     weight: 450,
     soulPts: 500000,
     affinity: 'Daedra',
@@ -702,7 +704,7 @@ const RAW_SPECS = [
     hp: [75, 185],
     dmg: [26, 65],
     armorValue: -8,
-    minMetalToHit: 6,
+    minMetalToHit: WEAPON_MATERIALS.Mithril,
     weight: 260,
     soulPts: 500000,
     affinity: 'Daedra',
@@ -739,7 +741,7 @@ const RAW_SPECS = [
     hp: [36, 105],
     dmg: [14, 38],
     armorValue: -5,
-    minMetalToHit: 5, // Dwarven+
+    minMetalToHit: WEAPON_MATERIALS.Dwarven, // Dwarven+
     weight: 165,
     soulPts: 30000,
     affinity: 'Daedra',
@@ -806,7 +808,7 @@ const RAW_SPECS = [
     hp: [30, 88],
     dmg: [14, 36],
     armorValue: -4,
-    minMetalToHit: 3,
+    minMetalToHit: WEAPON_MATERIALS.Silver,
     weight: 210,
     soulPts: 0,
     affinity: 'Golem',
@@ -837,7 +839,7 @@ const RAW_SPECS = [
     hp: [55, 155],
     dmg: [22, 56],
     armorValue: -8,
-    minMetalToHit: 5,
+    minMetalToHit: WEAPON_MATERIALS.Dwarven,
     weight: 380,
     soulPts: 10000,
     affinity: 'Golem',
@@ -866,7 +868,7 @@ const RAW_SPECS = [
     hp: [110, 260],
     dmg: [30, 72],
     armorValue: -12,
-    minMetalToHit: 7, // Adamantium+
+    minMetalToHit: WEAPON_MATERIALS.Adamantium, // Adamantium+
     weight: 600,
     soulPts: 100000,
     affinity: 'Golem',
@@ -900,7 +902,7 @@ const RAW_SPECS = [
     hp: [90, 220],
     dmg: [28, 68],
     armorValue: -10,
-    minMetalToHit: 6,
+    minMetalToHit: WEAPON_MATERIALS.Mithril,
     weight: 280,
     soulPts: 500000,
     affinity: 'Daedra',
@@ -1049,7 +1051,7 @@ const RAW_SPECS = [
     hp: [40, 115],
     dmg: [14, 38],
     armorValue: -4,
-    minMetalToHit: 3,
+    minMetalToHit: WEAPON_MATERIALS.Silver,
     weight: 180,
     soulPts: 30000,
     affinity: 'Darkness',
@@ -1082,7 +1084,7 @@ const RAW_SPECS = [
     hp: [55, 160],
     dmg: [20, 52],
     armorValue: -8,
-    minMetalToHit: 5,
+    minMetalToHit: WEAPON_MATERIALS.Dwarven,
     weight: 210,
     soulPts: 150000,
     affinity: 'Darkness',

@@ -3718,7 +3718,7 @@ export async function bootExterior(canvas, renderer, params, status) {
       // U45: the ladder below and the large HUD's panels are the SAME
       // doors, so they are one object now rather than two ladders that
       // would drift. `hudCtx` is ui/input.js's routeAction contract.
-      if (!townTalk.overlayActive && (modes?.mode ?? 'exterior') === 'exterior') {
+      if (!townTalk.overlayActive && !isTacticalSimPaused() && (modes?.mode ?? 'exterior') === 'exterior') {
         // AUDIT DISC28 UI-7: THE PRESS EDGE FOR EVERY ARM OF THIS LADDER, as routeKey's own routeKeyAction has it (a
         // repeat of an action is swallowed before any door). AUDIT KB1 put this ladder's guard at the TAIL, below the
         // arms written inline above it, so a held F9 still quicksaved on every repeat (the tail's own note says it
@@ -3982,7 +3982,7 @@ export async function bootExterior(canvas, renderer, params, status) {
   for (const kind of ['mousedown', 'mouseup']) addEventListener(kind, (e) => { if (e.button === 3 || e.button === 4) e.preventDefault(); });
   registerWeaponSheathedReader(() => !!(modes?.liveArm?.()?.rig ?? weaponRig)?.playerWeapon?.sheathed);
   let swingDownBtn = -1;
-  addEventListener('mousedown', (e) => { if (isSwingButton(e.button)) { swingDownBtn = e.button; rightHeld = true; } const mc = mouseCode(e.button); if (mc) { keys.add(mc); noteKeyDown(latch.edge, mc); } if (isSwingButton(e.button) && !townTalk.overlayActive && walkMode && modeNow() === 'exterior') { if (magic.interceptAttack(true)) return; weaponRig.attackInput(0, 0, true); } });   // M2; FIX-F: the swing's button is the registry's
+  addEventListener('mousedown', (e) => { if (isSwingButton(e.button)) { swingDownBtn = e.button; rightHeld = true; } const mc = mouseCode(e.button); if (mc) { keys.add(mc); noteKeyDown(latch.edge, mc); } if (isSwingButton(e.button) && !townTalk.overlayActive && !isTacticalSimPaused() && walkMode && modeNow() === 'exterior') { if (magic.interceptAttack(true)) return; weaponRig.attackInput(0, 0, true); } });   // M2; FIX-F: the swing's button is the registry's
   addEventListener('mouseup', (e) => { const wasSwing = (swingDownBtn >= 0 && e.button === swingDownBtn) || isSwingButton(e.button); if (wasSwing) { swingDownBtn = -1; rightHeld = false; } const mc = mouseCode(e.button); if (mc) { keys.delete(mc); noteKeyUp(latch.edge, mc); } if (wasSwing && walkMode && modeNow() === 'exterior') weaponRig.attackInput(0, 0, false); });   // the RELEASE is never gated - a window opened mid-swing must still let go
   const inputHooks = {   // GP1: one hooks object for the finger AND the pad   // mobile: stick synthesizes WASD; the right half is classified (TI1)
     look: (dx, dy) => {
@@ -4039,12 +4039,12 @@ export async function bootExterior(canvas, renderer, params, status) {
     fetchBytes,
     isBlocked: () => townTalk.overlayActive || (modes?.overlayHeld ?? false),
     isOnline: () => false,
-    openBestiaryTab: () => hudCtx.togglePause({ at: 'bestiary' }),
+    openBestiaryTab: () => { if (!modes?.openPauseAt?.('bestiary')) hudCtx.togglePause({ at: 'bestiary' }); },
     getEye: () => cam.pos,
     getLookDir: () => [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)],
     getProjView: () => ({ proj: _lastProj, view: _lastView }),
     getViewportRect: () => worldViewportRect(canvas.clientWidth, canvas.clientHeight),
-    getFoes: () => [...(cityGuards?.guards ?? []), ...(exteriorFoes?.foes ?? []), ...(modes?.liveFoes?.() ?? [])],
+    getFoes: () => ((modes?.mode ?? 'exterior') === 'exterior' ? [...(cityGuards?.guards ?? []), ...(exteriorFoes?.foes ?? [])] : (modes?.liveFoes?.() ?? [])),
     getCollider: () => player.collider ?? null,
     getRegionIndex: () => playerEntity?.regionIndex ?? null,
     say: (text) => townTalk.say?.(text),

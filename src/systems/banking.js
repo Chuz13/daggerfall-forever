@@ -351,7 +351,7 @@ export function allocateHouseToPlayer(houses, regionIndex, { buildingKey, mapId,
  * "no building".
  */
 export function purchaseHouse(accounts, houses, regionIndex, house, player, {
-  meshRadius = 0, mapId = 0, location = '', sideEffects = {}, online = isOnlinePage(),
+  meshRadius = 0, mapId = 0, location = '', sideEffects = {}, online = isUnifiedBankActive(),
 } = {}) {
   if (!(house?.buildingKey > 0)) return { result: TRANSACTION_RESULT.NONE };
   if (regionHousesFull(houses, regionIndex)) return { result: TRANSACTION_RESULT.NONE };   // HOUSES-3: never paid for a deed with no room (the bank refused before the list)

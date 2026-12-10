@@ -581,7 +581,7 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
         : {}),
     }
     : null;
-  entity.conjuration = snap.conjuration && typeof snap.conjuration === 'object' ? structuredClone(snap.conjuration) : null;
+  snap.conjuration = entity.conjuration && typeof entity.conjuration === 'object' ? structuredClone(entity.conjuration) : null;
   // S1: a STOCK spell travels as its SPELLS.STD index (the compact
   // shape every pre-S1 save carries); a MADE spell has no file index,
   // so its whole record rides instead. The restore tells them apart
@@ -694,7 +694,6 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
       ? { mortal: copyMembershipBook(entity.guildMemberships.mortal), vampire: copyMembershipBook(entity.guildMemberships.vampire) }
       : copyMembershipBook(entity.guildMemberships))
     : null;
-  entity.conjuration = snap.conjuration && typeof snap.conjuration === 'object' ? structuredClone(snap.conjuration) : null;
   // T4: the building-discovery store (PlayerGPS discoveredLocations -
   // DFU serialises it in SaveData_v1). Module-level world state, so
   // the snapshot reads the store, not the entity.

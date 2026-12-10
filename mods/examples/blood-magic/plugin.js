@@ -339,8 +339,11 @@ export default function init(api) {
     if (!blood && !pact) return null;
 
     const denyText = api.ui.t('bm.deny.health', 'Your blood is too thin to pay that price.');
+    const realEffects = Array.isArray(spell?.effects)
+      ? spell.effects.filter((e) => e && ((e.type != null && e.type >= 0) || typeof e.key === 'string'))
+      : [];
     const hasRitual = Boolean(spell?.castMeta?.hpOnly) ||
-      (Array.isArray(spell?.effects) && spell.effects.some((e) => e?.key === FX.BLOOD_RITUAL));
+      (realEffects.length > 0 && realEffects.every((e) => e?.key === FX.BLOOD_RITUAL));
 
     // Bloodletting always requires a blood sacrifice (never free-mana via Arcane Overload)
     if (hasRitual) {

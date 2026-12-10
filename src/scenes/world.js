@@ -44,7 +44,8 @@ import { DEVOTED } from '../systems/revenant/revenantFeud.js';   // RVN11 (Feud-
 import { SKY_CLEAR } from '../render/renderer.js'; import { centreFromFeet } from '../characters/enemy/enemyAnchor.js';   // REVIEW 2026-09-05: one line, so the cites below it hold
 import { Arch3dFile } from '../formats/arch3dFile.js';
 import { requestLook, releaseLook, makeLookGate, bindCursorToggle, setCursorActive, cursorActive } from '../player/pointerLock.js';   // U45: bindCursorToggle is PlayerMouseLook.cursorActive; releaseLook: the chat's open (AUDIT CHAT C2); HERB-CURSOR: an act's free cursor
-import { isTacticalPaused, isTacticalSimPaused } from '../player/tacticalPause.js';
+import { isTacticalPaused, isTacticalSimPaused, exitTacticalPause } from '../player/tacticalPause.js';
+import { closeUnitInspect } from '../ui/bestiary/inspectModal.js';
 import { createBestiaryInspectHost } from './bestiaryInspectHost.js';
 import { setBestiaryFetchBytes } from '../ui/bestiary/bestiaryPane.js';
 import { attachTouch } from '../ui/touch/touch.js';
@@ -7002,6 +7003,8 @@ export async function bootWorld(canvas, renderer, params, status) {
   // door in playerEntity.js; the door calls this. Registered here rather than
   // passed down four call chains, because there is one player and one death.
   setDeathPresenter(() => {
+    closeUnitInspect({ restorePause: false, relock: false });
+    exitTacticalPause({ relock: false });
     poiEditorLeave?.('back');   // AUDIT POI E14: a death ends the POI editor - the eye back in the body the sequence sinks from, the motor its own again
     if (csaRuntime) csaCall(() => csaRuntime.OnPlayerDeath());   // CSA-D: PlayerEntity.OnDeath -> ComeSailAway.OnPlayerDeath
     // DC1: the sequence starts from the LIVE eye and capsule, the way
@@ -15856,6 +15859,8 @@ export async function bootWorld(canvas, renderer, params, status) {
    *  (forceExitToExterior's); a load reaches those only from the pause, which opens over none. Bounded: a close that
    *  keeps opening a successor stops at 16. */
   function closeWindowsForLoad() {
+    closeUnitInspect({ restorePause: false, relock: false });
+    exitTacticalPause({ relock: false });
     for (let n = 0; n < 16 && townTalk.overlay && !(townTalk.overlay instanceof DeathScreen); n++) townTalk.closeOverlay();
     // AUDIT DUPE-LOAD: and what waits BENEATH the death screen - a window a box covered when the death took the top, a
     // box pushed while it stands (holdsTop) - goes uncalled: closeDeathScreen uncovered it over the loaded game. The
@@ -19001,7 +19006,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       // (the view's own refusal, said on the notice line), not silent. AUDIT DEEP2 A5: an auto-repeat is nothing - a
       // held key flipped the view up and down thirty times a second.
       if (!townTalk.overlayActive && act === 'TravelView') { if (e.repeat) return true; travelViewKey(); return true; }
-      if (!townTalk.overlayActive && (modes?.mode ?? 'exterior') === 'exterior') {
+      if (!townTalk.overlayActive && !isTacticalSimPaused() && (modes?.mode ?? 'exterior') === 'exterior') {
         // AUDIT DISC28 UI-7: THE PRESS EDGE FOR EVERY ARM OF THIS LADDER, as routeKey's own routeKeyAction has it (a
         // repeat of an action is swallowed before any door). AUDIT KB1 put this ladder's guard at the TAIL, below the
         // arms written inline above it, so a held F9 still quicksaved on every repeat (the tail's own note says it
@@ -19484,7 +19489,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // Unity/DOM middle-button crossover; the RELEASE is unconditional.
   registerWeaponSheathedReader(() => !naval?.atGuns && !dragonMounted() && !!(modes?.liveArm?.()?.rig ?? weaponRig)?.playerWeapon?.sheathed);
   let swingDownBtn = -1;
-  addEventListener('mousedown', (e) => { if (isSwingButton(e.button)) { swingDownBtn = e.button; rightHeld = true; } const mc = mouseCode(e.button); if (mc) { keys.add(mc); noteKeyDown(latch.edge, mc); } if (isSwingButton(e.button) && !townTalk.overlayActive && walkMode && modeNow() === 'exterior') { if (gatherHost?.acting()) return; if (magic.interceptAttack(true)) return; if (naval?.attackInput(true)) return; weaponRig.attackInput(0, 0, true); } });   // PROF1: an act's press is the act's   // M2; FIX-F: the swing's button is the registry's (Mouse1 -> SwingWeapon by default); NAV-H: held at a helm with guns, they are laid
+  addEventListener('mousedown', (e) => { if (isSwingButton(e.button)) { swingDownBtn = e.button; rightHeld = true; } const mc = mouseCode(e.button); if (mc) { keys.add(mc); noteKeyDown(latch.edge, mc); } if (isSwingButton(e.button) && !townTalk.overlayActive && !isTacticalSimPaused() && walkMode && modeNow() === 'exterior') { if (gatherHost?.acting()) return; if (magic.interceptAttack(true)) return; if (naval?.attackInput(true)) return; weaponRig.attackInput(0, 0, true); } });   // PROF1: an act's press is the act's   // M2; FIX-F: the swing's button is the registry's (Mouse1 -> SwingWeapon by default); NAV-H: held at a helm with guns, they are laid
   // VIEW-TOGGLE (from VOICE1, which is reverted): the mouse's side buttons are the bindings' in the world - never the browser's Back/Forward
   for (const kind of ['mousedown', 'mouseup']) addEventListener(kind, (e) => { if (e.button === 3 || e.button === 4) e.preventDefault(); });
   addEventListener('mouseup', (e) => { const wasSwing = (swingDownBtn >= 0 && e.button === swingDownBtn) || isSwingButton(e.button); if (wasSwing) { swingDownBtn = -1; rightHeld = false; } const mc = mouseCode(e.button); if (mc) { keys.delete(mc); noteKeyUp(latch.edge, mc); } if (wasSwing && walkMode && modeNow() === 'exterior') weaponRig.attackInput(0, 0, false); if (wasSwing) navalRelease(); });   // the RELEASE is never gated - a window opened mid-swing must still let go; NAV-H: let go at the helm, the broadside fires (a window over it puts the aim down unfired)
@@ -19495,12 +19500,12 @@ export async function bootWorld(canvas, renderer, params, status) {
     fetchBytes,
     isBlocked: () => staffTeleportHeld || townTalk.overlayActive || (modes?.overlayHeld ?? false) || !!travelView?.active,
     isOnline: () => !!online,
-    openBestiaryTab: () => hudCtx.togglePause({ at: 'bestiary' }),
+    openBestiaryTab: () => { if (!modes?.openPauseAt?.('bestiary')) hudCtx.togglePause({ at: 'bestiary' }); },
     getEye: () => cam.pos,
     getLookDir: () => [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)],
     getProjView: () => ({ proj: _lastProj, view: _lastView }),
     getViewportRect: () => worldViewportRect(canvas.clientWidth, canvas.clientHeight),
-    getFoes: () => [...(cityGuards?.guards ?? []), ...(exteriorFoes?.foes ?? []), ...(modes?.liveFoes?.() ?? [])],
+    getFoes: () => ((modes?.mode ?? 'exterior') === 'exterior' ? [...(cityGuards?.guards ?? []), ...(exteriorFoes?.foes ?? [])] : (modes?.liveFoes?.() ?? [])),
     getCollider: () => player.collider ?? null,
     getRegionIndex: () => _questLoc()?.regionIndex ?? playerEntity?.regionIndex ?? null,
     say: (msg) => townTalk.say?.(msg) ?? setMidScreenText?.(msg),
@@ -30888,6 +30893,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     horseCart: hccRuntimeOn,   // HCC: the runtime's transition handlers and storage-access word, when the mod is on
     onPreTransition: () => { const n = handOverFoes(); if (n) console.info(`[foes] handed ${n} foe(s) at the door`); doorToken.entering(); },   // AUDIT PSCALE1 NET-3: a door out of the open country hands my foes to the players outside   // DOOR-TOKEN: and the room behind it has its token minted while the place builds
     horseCartSave: () => hccRuntime.getSaveData(),   // AUDIT HCC H3: the record a dungeon save carries (DFU's per-mod slot, whatever the switch says)
+    getConjurationSummonBodies: () => conjurationAshore.bodies(),
     deepCleared: (loc, stops, entry) => livingDeepCleared(loc, stops, entry),   // LW14: the stops a company left, at a dungeon's build
     openLivingDiver: (rec) => (
     rec?.livingRole === 'recruited_companion'

@@ -3865,6 +3865,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     allyMarks: opts.allyMarks ? (sp) => opts.allyMarks(sp) : null,   // SPELL-GIFT: the spell rides, for the strangers its list may reach
     peerBodies: opts.peers ? () => opts.peers() : null,   // SPELLFX1: every player's body, where a peer's drawn missile stops
     companionBodies: opts.companionBodies ? () => opts.companionBodies() : null,   // COMPANION-KIT: my companions here (the dungeon's own records)
+    getConjurationSummonBodies: opts.getConjurationSummonBodies ? () => opts.getConjurationSummonBodies() : null,
     // QG1: the ready-spell doors - this host's own cast engine raises
     // into the same machine the world lane's does (opts.questBridge is
     // handed down by world.js/worldModes; the standalone ?dungeon
@@ -6463,7 +6464,6 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
   // the room knows nothing of it and the memory carries nothing for it, which is what "the memory carries emptied,
   // not contents" asked for. The moment anyone OPENS one it becomes the ROOM's: its contents are published, everyone
   // adopts them in place, and every later take is published on the window's close - the same moment DFU's own law
-  // frees an emptied pile's flat. From then on the room's memory carries that container, and only that container.
   // AUDIT WORLD4 C1: in place EXCEPT under an open window - a container you have open is yours until you close it.
   // WORLD4 said "a window already open updates under the reader's hands"; the default skin's pack binds each loot
   // row to the item OBJECT and never repaints, so that landing orphaned every row and the next click took the item
@@ -10618,6 +10618,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // painted. ROAD-tail: that is what the stack's own pause LATCH
     // answers, so the question is asked once, in `dungeonPaused`.
     get uiOverlayActive() { return dungeonPaused(); },
+    get hasModalWindow() { return dungeonWindows.paused() || pauseWhileOpen(activeOverlay); },
     /** AUDIT DW-F: the swimmer UnderwaterPresentationEffects.UpdateSwimSfx reads in a dungeon (it has no IsPlayerInside
      *  test) - the capsule the last frame carried, PlayerEnterExit.IsPlayerSwimming, the water walker; null before one. */
     swimmer() {
