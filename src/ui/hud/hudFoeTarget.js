@@ -175,6 +175,24 @@ export function foeTargetRef() {
   return e && !_foe.dead && !(e.relayHealth && !(relayShareOf(e) > 0)) ? e : null; // STAND-IN-BAR: a relay's body fallen is no target
 }
 
+/** Full target record (`{ entity, ai, ... }`) or null, for HUD effect chips and Unit Inspect. */
+export function foeTargetRecord() {
+  const e = _foe?.entity;
+  return e && !_foe.dead && !(e.relayHealth && !(relayShareOf(e) > 0)) ? _foe : null;
+}
+
+/** Pin any live unit onto the target bar (used by Tactical Pause 3D picking). */
+export function pinFoeTarget(foe, fallbackName = null) {
+  if (!foe?.entity || foe.dead) return false;
+  const bout = foe.entity.bout;
+  if (bout && !bout.chained) return false;
+  _foe = foe;
+  _left = FOE_TARGET_SECONDS;
+  _hoverFallback = fallbackName || null;
+  _sinceStruck = 0;
+  return true;
+}
+
 /** A host tearing down, and the tests. */
 export function clearFoeTarget() {
   _foe = null;

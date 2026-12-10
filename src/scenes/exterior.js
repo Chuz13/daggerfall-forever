@@ -310,6 +310,9 @@ import { armUnloadGuard, releaseUnloadGuard } from '../systems/unloadGuard.js'; 
 import { hudShortcutKey, retroToggleKey, hudRenderEnabled } from '../ui/hud/hudShortcuts.js';   // AUDIT 64 F36/F37: DaggerfallHUD.Update's LargeHUDToggle / HUDToggle arms; AUDIT PRE-MERGE 1003 U8: the arena's HUD hides with the toggle
 import { createActivateGate, activateFrame, setClickDelay } from '../systems/activateGate.js';   // A8: PlayerActivate's ActivateCenterObject frame
 import { openPauseFlow, preloadPauseFlowArt, pauseDoorReady, pauseOpts } from '../ui/pauseDoor.js';   // I3/I4; U51 picks the skin; MAC-L1: pauseOpts is the ONE reader of the door's options
+import { isTacticalPaused } from '../player/tacticalPause.js';
+import { createBestiaryInspectHost } from './bestiaryInspectHost.js';
+import { setBestiaryFetchBytes } from '../ui/bestiary/bestiaryPane.js';
 import { openPixelDial } from '../ui/pixelDial.js';   // PX15b: the Tab compass rose
 import { stampResidenceQuestNames, registerExteriorAutomapConsoleCommands } from '../ui/exteriorAutomapWindow.js';   // QX1/ROAD-D D5: the quest-residence plate name; E3: ExteriorAutoMapConsoleCommands
 import { createTownMapWindow, townMapDoorReady } from '../ui/town/townMapDoor.js';   // EM4: the skin fork
@@ -1523,7 +1526,7 @@ export async function bootExterior(canvas, renderer, params, status) {
    *
    *  `modes?.` because the mode machine is built further down and the
    *  event handlers that ask this are bound before it exists. */
-  const gamePaused = () => townTalk.overlayActive || (modes?.overlayHeld ?? false);
+  const gamePaused = () => isTacticalPaused() || townTalk.overlayActive || (modes?.overlayHeld ?? false);
 
   // ═══ MAC-K3: THE MOUNT ═════════════════════════════════════════
   //
@@ -3995,7 +3998,7 @@ export async function bootExterior(canvas, renderer, params, status) {
     dial: isEnhanced(),
     enhanced: isEnhanced(),   // AUDIT FONT F5: the layer's text in the pixel face under the enhanced skin - FONT1 wired this in scenes/world.js alone, so every OTHER host's touch buttons stayed system-ui
     cycleMode: () => townTalk.nextMode(),   // T3-touch: the phone's F1-F4
-    padAction: (act) => (MODE_ACTIONS[act] ? townTalk.pickMode(MODE_ACTIONS[act]) : false),   // MODE-WHEEL: PAD-BINDS' door for an action on no key - the four mode actions ship unbound, so the pad's NextMode lands here
+    padAction: (act) => (bestiaryHost.handlePadAction(act) ? true : (MODE_ACTIONS[act] ? townTalk.pickMode(MODE_ACTIONS[act]) : false)),   // MODE-WHEEL: PAD-BINDS' door for an action on no key - the four mode actions ship unbound, so the pad's NextMode lands here
     overlayActive: () => townTalk.overlayActive,
     // AUDIT 62 F7: the finger's pause gate - the same predicate the
     // mouse arms carry (the mousemove look needs the pointer lock a
@@ -4007,6 +4010,25 @@ export async function bootExterior(canvas, renderer, params, status) {
   };
   const touch = attachTouch(canvas, inputHooks);
   const gamepad = attachGamepad(canvas, inputHooks);   // GP1: null without the Gamepad API
+  setBestiaryFetchBytes(fetchBytes);
+  const bestiaryHost = createBestiaryInspectHost({
+    canvas,
+    playerEntity,
+    fetchBytes,
+    isBlocked: () => townTalk.overlayActive || (modes?.overlayHeld ?? false),
+    isOnline: () => false,
+    openBestiaryTab: () => hudCtx.togglePause({ at: 'bestiary' }),
+    getEye: () => cam.pos,
+    getLookDir: () => [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)],
+    getProjView: () => ({ proj: _lastProj, view: _lastView }),
+    getViewportRect: () => renderer.worldViewportRect,
+    getFoes: () => [...(cityGuards?.guards ?? []), ...(exteriorFoes?.foes ?? []), ...(modes?.liveFoes?.() ?? [])],
+    getCollider: () => (modeNow() === 'exterior' ? null : (modes?.collider?.() ?? null)),
+    getRegionIndex: () => playerEntity?.regionIndex ?? null,
+    say: (text) => townTalk.say?.(text),
+  });
+  globalThis.__bestiaryInspect = bestiaryHost;
+  bestiaryHost.bind();
 
   // ---- QX1: THE QUEST BRIDGE - THE MACHINE OVER THIS ONE CITY ----
   //
@@ -6615,6 +6637,9 @@ export async function bootExterior(canvas, renderer, params, status) {
       drawHud(renderer, canvas, hudArt, playerEntity,
         ((Math.atan2(_hfw[0], _hfw[1]) / (Math.PI * 2)) % 1 + 1) % 1, dt,
         { font: townTalk.font, cursorActive: gamePaused(),
+          tacticalPaused: isTacticalPaused(),
+          onInspectTarget: (foe) => bestiaryHost.inspectFoe(foe),
+          onResumeTacticalPause: () => bestiaryHost.resume(),
           // AUDIT 64 F35 (review round): the PAINT's gate - see
           // world.js. A message box carries the HUD under it
           // (DaggerfallUI.cs:1330 over DaggerfallPopupWindow.cs:76-84);

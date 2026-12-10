@@ -64,6 +64,8 @@ export const PLUS_BIND_ROWS = Object.freeze([
   { id: 'hold', label: 'Ship\'s hold', sec: 'ShipHold' },
   // TECH-KEY2: the held martial path's signature, whatever line the weapon carries - no pad button ships on it
   { id: 'technique2', label: 'Martial technique (hold to aim)', sec: 'SignatureTechnique' },
+  { id: 'tacticalpause', label: 'Tactical pause (tooltips & inspect)', sec: 'TacticalPause' },
+  { id: 'inspect', label: 'Inspect unit / Bestiary', sec: 'InspectTarget' },
 ]);
 
 /** The pad button a row is on, or null. */

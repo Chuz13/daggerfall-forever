@@ -69,6 +69,8 @@ import { FOUND_NOTHING_VALUABLE_TEXT_ID } from '../systems/talk/talk.js';   // G
 import { hideWorldPlaque, destroyWorldPlaque } from '../ui/worldPlaque.js';   // AUDIT-WH H4: the plaque's hide door, for the overlay branch that returns above drawFoes
 import { quickLootWheel, quickLootArm } from '../systems/quickLoot.js';   // QUICK-LOOT B4: the plaque owns the wheel while it lists, and the two keys arm what the next activate means
 import { createMusicDirector, fetchBytes, motorStats, climbingDeps, parkourDeps, doorSpellFor, wireDoorSpells, claimFrame, frameAlive, frameHeld } from './shared.js';
+import { createBestiaryInspectHost } from './bestiaryInspectHost.js';
+import { setBestiaryFetchBytes } from '../ui/bestiary/bestiaryPane.js';
 import { standFromVoid, dungeonVoidText } from '../player/enterExit.js';   // FIELD BUGS 2026-10-19f VOID-DUNGEON: the failsafe and its line
 import { isTextEntryTarget, keyEdges, noteKeyDown, noteKeyUp, letGoOnBlur, beginInputFrame, pressed, released, routeKey, routeKeyUp, held, moveHeld, anyMove, actionsOf, swallowBrowserKey, mouseCode, isSwingButton, registerWeaponSheathedReader, swingHeld, keyboardLook, installContextMenuGuard, swingKeyHeld, blockActionHeld } from '../ui/input.js';
 import { armUnloadGuard } from '../systems/unloadGuard.js';   // MAC-L3: one door in front of every way out of a running game   // AUDIT 39r: the mouse half of the held set
@@ -560,8 +562,26 @@ export async function bootDungeon(canvas, renderer, params, status) {
     if (hadOverlay && !ctx.uiOverlayActive) requestLook(canvas);
   });
   addEventListener('mouseup', (e) => { const wasSwing = (swingDownBtn >= 0 && e.button === swingDownBtn) || isSwingButton(e.button); if (wasSwing) { swingDownBtn = -1; rightHeld = false; } const mc = mouseCode(e.button); if (mc) { keys.delete(mc); noteKeyUp(keyEdge, mc); } if (wasSwing) ctx.playerAttackInput(0, 0, false); });
+  const bestiaryHost = createBestiaryInspectHost({
+    canvas,
+    playerEntity,
+    fetchBytes,
+    isBlocked: () => !!ctx.uiOverlayActive,
+    isOnline: () => false,
+    openBestiaryTab: () => ctx.togglePause({ at: 'bestiary' }),
+    getEye: () => cam.pos,
+    getLookDir: () => [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)],
+    getProjView: () => ({ proj: _lastProj, view: _lastView }),
+    getViewportRect: () => renderer.worldViewportRect,
+    getFoes: () => ctx.liveFoes?.() ?? [],
+    getCollider: () => ctx.collider ?? null,
+    getRegionIndex: () => playerEntity?.regionIndex ?? null,
+  });
+  setBestiaryFetchBytes(fetchBytes);
+  globalThis.__bestiaryInspect = bestiaryHost;
+  bestiaryHost.bind();
   const inputHooks = {   // GP1: one hooks object for the finger AND the pad   // mobile: stick synthesizes WASD; the right half is classified (TI1)
-    padAction: (act) => (MODE_ACTIONS[act] ? pickMode(MODE_ACTIONS[act]) : false),   // MODE-WHEEL: PAD-BINDS' door for an action on no key - the four mode actions ship unbound, so the pad's NextMode lands here
+    padAction: (act) => (bestiaryHost.handlePadAction(act) ? true : (MODE_ACTIONS[act] ? pickMode(MODE_ACTIONS[act]) : false)),   // MODE-WHEEL: PAD-BINDS' door for an action on no key - the four mode actions ship unbound, so the pad's NextMode lands here
     look: (dx, dy) => {
       lookFilter.add(dx * lookScale(), -dy * lookScale() * lookInvert());   // AUDIT 28 W7: through the look filter (HANDEDNESS, mat4's law)
     },

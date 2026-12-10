@@ -53,6 +53,7 @@ import { corpsePrefabStruck, corpsePrefabBodies } from './corpseMarker.js';   //
 import { toBoxLocal } from '../systems/naval/navalBallistics.js';   // SERPENT4: a missile inside a box mark
 import { silenceBlocksCast, silencedText, pressButtonToFireSpellText, DOOR_SPELL_TEXT, SOUL_TRAP_TEXT } from '../systems/mysticism.js';
 import { calculateCastCost, castSchool, EFFECT_COST_TABLE, getEffectCostEntry } from '../systems/spellcost.js';   // SCHOOLS3: castSchool - the school a signature spell teaches
+import { recordBestiaryPacify } from '../systems/bestiary/bestiaryStore.js';
 import { isRealEffect, isCustomStringEffectKey, effectKeyOf } from '../systems/spell/effectKeys.js';
 import { resolveCastPayment, spendCastPayment, refundCastPayment } from '../systems/spell/castPayment.js';
 import { tellSpellLanded } from '../systems/spell/spellPower.js';   // SCHOOLS3: my spell landed - the paths' riders answer it
@@ -945,7 +946,10 @@ export function createPlayerMagic({
     // damage doors restore hostility when the player attacks
     // (MakeEnemyHostileToAttacker), which is classic's own
     // "until player attacks them".
-    if (r.pacify && foe.ai && !foe.entity?.pacifyImmune) foe.ai.isHostile = false;   // WB8a: never the gate's Warden
+    if (r.pacify && foe.ai && !foe.entity?.pacifyImmune) {
+      foe.ai.isHostile = false;   // WB8a: never the gate's Warden
+      recordBestiaryPacify(playerEntity, foe, { regionIndex: playerEntity?.regionIndex ?? null });
+    }
     if (r?.controlledUndead && foe) {
       if (foe.ai) {
         foe.ai.isHostile = false;

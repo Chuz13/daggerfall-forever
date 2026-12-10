@@ -2038,6 +2038,15 @@ export const FEATURES = Object.freeze([
     control: Object.freeze({ store: 'prefs', key: 'hudCalm', initial: true, online: 'player' }),
   }),
   Object.freeze({
+    id: 'dff-foe-effect-icons',
+    group: 'interface',
+    get title() { return t('features.dffFoeEffectIcons.title', 'Enemy Effect Icons'); },
+    get note() { return t('features.dffFoeEffectIcons.note', 'Shows active spell, bleed, poison, and status icons beneath the target enemy health bar.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'dffFoeEffectIcons', initial: true, online: 'player' }),
+  }),
+  Object.freeze({
     id: 'near-death-warning',
     group: 'interface',   // FT18: was combat
     get title() { return t('features.nearDeathWarning.title', 'Near Death Warning'); },
@@ -2807,6 +2816,33 @@ export const FEATURES = Object.freeze([
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({ store: 'prefs', key: 'dffMwBestiary', initial: true, online: 'player' }),
+  }),
+  Object.freeze({
+    id: 'dff-bestiary-mode',
+    group: 'combat',
+    get title() { return t('features.dffBestiaryMode.title', 'Bestiary Mode'); },
+    get note() { return t('features.dffBestiaryMode.note', 'Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'dffBestiaryMode',
+      initial: 'knowledge',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('knowledge', () => t('features.dffBestiaryMode.tier.knowledge', 'Knowledge')),
+        tier('full', () => t('features.dffBestiaryMode.tier.full', 'Full Data')),
+      ]),
+    }),
+  }),
+  Object.freeze({
+    id: 'dff-bestiary-mastery-bonus',
+    group: 'combat',
+    get title() { return t('features.dffBestiaryMasteryBonus.title', 'Bestiary Mastery Bonus'); },
+    get note() { return t('features.dffBestiaryMasteryBonus.note', 'Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'dffBestiaryMasteryBonus', initial: true, online: 'player' }),
   }),
   Object.freeze({
     id: 'dff-spell-tomes',

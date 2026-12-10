@@ -137,10 +137,55 @@ export const kindSaid = (kind) => {
   return s ? `${s.charAt(0).toUpperCase()}${s.slice(1)}.` : null;
 };
 
+/** Target-perspective wording for live effect entries shown on enemy HUD/Inspect. */
+export const TARGET_ENTRY_WORDS = Object.freeze({
+  fortifyAttribute: (a) =>
+    Number.isFinite(a.magnitude)
+      ? t('foeFx.fortifyAttrVal', 'Raises target {stat} by {n}.', { stat: statWord(a.stat), n: a.magnitude })
+      : t('foeFx.fortifyAttr', 'Raises target {stat}.', { stat: statWord(a.stat) }),
+  drainAttribute: (a) =>
+    Number.isFinite(a.magnitude)
+      ? t('foeFx.drainAttrVal', 'Lowers target {stat} by {n}.', { stat: statWord(a.stat), n: a.magnitude })
+      : t('foeFx.drainAttr', 'Lowers target {stat}.', { stat: statWord(a.stat) }),
+  transferAttribute: (a) =>
+    t('foeFx.transferAttr', 'Drains {stat} from the target.', { stat: statWord(a.stat) }),
+  continuousDamage: () => t('foeFx.contDmg', 'Deals health damage every round.'),
+  continuousDamageFatigue: () => t('foeFx.contFat', 'Drains fatigue every round.'),
+  continuousDamageSpellPoints: () => t('foeFx.contMp', 'Drains magicka every round.'),
+  regenerate: () => t('foeFx.regen', 'Restores target health every round.'),
+  paralyze: () => t('foeFx.paralyze', 'Target cannot move or act.'),
+  shield: (a) =>
+    Number.isFinite(a.shieldRemaining)
+      ? t('foeFx.shieldVal', 'Absorbs {n} more damage.', { n: Math.max(0, Math.round(a.shieldRemaining)) })
+      : t('foeFx.shield', 'Absorbs incoming damage.'),
+  boneArmor: (a) => TARGET_ENTRY_WORDS.shield(a),
+  elementalResistance: (a) =>
+    t('foeFx.elemResist', 'Resists {elem}{chance}.', {
+      elem: RESIST_WORDS[a.element] ?? 'elemental',
+      chance: Number.isFinite(a.chance) ? ` (${a.chance}%)` : '',
+    }),
+  chameleonNormal: () => t('foeFx.chameleon', 'Target blends into surroundings.'),
+  chameleonTrue: () => t('foeFx.chameleon', 'Target blends into surroundings.'),
+  invisNormal: () => t('foeFx.invis', 'Target is invisible.'),
+  invisTrue: () => t('foeFx.invis', 'Target is invisible.'),
+  shadeNormal: () => t('foeFx.shade', 'Target is veiled in shadow.'),
+  shadeTrue: () => t('foeFx.shade', 'Target is veiled in shadow.'),
+  freeAction: () => t('foeFx.freeAction', 'Target cannot be paralyzed.'),
+  silenced: () => t('foeFx.silenced', 'Target cannot cast spells.'),
+  soulTrap: () => t('foeFx.soulTrap', 'If slain while active, captures soul into an empty soul gem.'),
+  spellReflection: (a) =>
+    Number.isFinite(a?.chance)
+      ? t('foeFx.reflectChance', 'Reflects incoming spells ({chance}% chance).', { chance: Math.round(a.chance) })
+      : t('foeFx.reflect', 'Reflects incoming spells.'),
+  openArmed: () => null,
+  lockArmed: () => null,
+});
+
 /** The sentences a spell's live entries say - each once, in their order. */
-export function spellTipLines(entity, bundleId) {
+export function spellTipLines(entity, bundleId, { perspective = 'player' } = {}) {
   const out = [];
   if (bundleId == null) return out;
+  const wordTable = perspective === 'target' ? TARGET_ENTRY_WORDS : ENTRY_WORDS;
   for (const a of entity?.activeEffects ?? []) {
     if (!a || a.ended || a.bundleId !== bundleId || a.instant) continue;
     if (a.kind === 'racialOverride') {
@@ -182,7 +227,9 @@ export function spellTipLines(entity, bundleId) {
       } catch {
         say = null;
       }
-    } else if (Object.hasOwn(ENTRY_WORDS, a.kind)) {
+    } else if (Object.hasOwn(wordTable, a.kind)) {
+      say = wordTable[a.kind](a);
+    } else if (perspective === 'target' && Object.hasOwn(ENTRY_WORDS, a.kind)) {
       say = ENTRY_WORDS[a.kind](a);
     } else {
       say = kindSaid(a.kind);
@@ -482,4 +529,39 @@ export function madeRulesTile(level, pausedMs = 0) {
     name: MADE_LEVEL_PLACE[/** @type {'court'|'hour'|'spire'|'ketch'} */ (level)](),
     foot: pausedMs > 0 ? `${Math.ceil(pausedMs / 1000)}s` : null,
   };
+}
+
+/** Build a hover tip `{ title, meta, lines, foot }` for an enemy effect chip. */
+export function foeEffectTip(chip, entity) {
+  if (!chip) return null;
+  if (chip.key === 'more') {
+    return {
+      title: chip.name || t('foeFx.moreTitle', 'More effects'),
+      meta: t('foeFx.moreMeta', 'Status'),
+      lines: [t('foeFx.moreLine', 'Open Unit Inspect to view all active effects on this target.')],
+      foot: null,
+    };
+  }
+  const meta = chip.meta || (chip.kind === 'buff'
+    ? t('foeFx.metaBuff', 'Enemy Buff')
+    : chip.kind === 'debuff'
+      ? t('foeFx.metaDebuff', 'Enemy Debuff')
+      : t('foeFx.metaStatus', 'Status'));
+  const lines = [];
+  if (chip.bundleId != null && entity) {
+    lines.push(...spellTipLines(entity, chip.bundleId, { perspective: 'target' }));
+  }
+  if (!lines.length && chip.description) lines.push(String(chip.description));
+  if (!lines.length && chip.sourceKind) {
+    const s = Object.hasOwn(TARGET_ENTRY_WORDS, chip.sourceKind)
+      ? TARGET_ENTRY_WORDS[chip.sourceKind]({})
+      : kindSaid(chip.sourceKind);
+    if (s) lines.push(s);
+  }
+  const foot = chip.permanent
+    ? t('foeFx.permanent', 'Permanent')
+    : chip.foot
+      ? t('foeFx.remaining', 'Remaining: {time}', { time: chip.foot })
+      : null;
+  return { title: String(chip.name ?? ''), meta, lines, foot };
 }

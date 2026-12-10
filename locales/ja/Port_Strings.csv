@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,アセンデッド・スリーパー
 "spellbook.search.clear","検索をクリア"
 features.dffSpellTomes.title,呪文の書
 features.dffSpellTomes.note,敵（特に魔術師）、戦利品の山、コンテナ、ミニダンジョンからランダムな呪文の書がドロップします。オフにすると新規ドロップが止まります。所持中の書や習得済みの呪文は安全です。
+input.action.tacticalPause,タクティカルポーズ
+input.action.inspectTarget,調査 / モンスター図鑑
+features.dffFoeEffectIcons.title,有効な効果 (HUD)
+features.dffFoeEffectIcons.note,"モンスター図鑑: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,モンスター図鑑
+features.dffBestiaryMode.note,"モンスター図鑑: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,知識
+features.dffBestiaryMode.tier.full,全データ
+features.dffBestiaryMasteryBonus.title,モンスター図鑑 (+5%)
+features.dffBestiaryMasteryBonus.note,モンスター図鑑: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,調査
+foe.traitMeta,特性
+tacticalPause.resume,再開
+tacticalPause.hint,タクティカルポーズ · 調査: {inspect} · 再開: {pause}
+tacticalPause.padHint,タクティカルポーズ · A · Y: 調査 · B: 再開
+pause.tab.bestiary,モンスター図鑑
+inspect.title,調査 (モンスター図鑑)
+inspect.close,閉じる
+foeFx.fortifyAttrVal,モンスター図鑑: Raises target {stat} by {n}.
+foeFx.fortifyAttr,モンスター図鑑: Raises target {stat}.
+foeFx.drainAttrVal,モンスター図鑑: Lowers target {stat} by {n}.
+foeFx.drainAttr,モンスター図鑑: Lowers target {stat}.
+foeFx.transferAttr,モンスター図鑑: Drains {stat} from the target.
+foeFx.contDmg,モンスター図鑑: Deals health damage every round.
+foeFx.contFat,モンスター図鑑: Drains fatigue every round.
+foeFx.contMp,モンスター図鑑: Drains magicka every round.
+foeFx.regen,モンスター図鑑: Restores target health every round.
+foeFx.paralyze,モンスター図鑑: Target cannot move or act.
+foeFx.shieldVal,モンスター図鑑: Absorbs {n} more damage.
+foeFx.shield,モンスター図鑑: Absorbs incoming damage.
+foeFx.elemResist,モンスター図鑑: Resists {elem}{chance}.
+foeFx.chameleon,モンスター図鑑: Target blends into surroundings.
+foeFx.invis,モンスター図鑑: Target is invisible.
+foeFx.shade,モンスター図鑑: Target is veiled in shadow.
+foeFx.freeAction,モンスター図鑑: Target cannot be paralyzed.
+foeFx.silenced,モンスター図鑑: Target cannot cast spells.
+foeFx.soulTrap,"モンスター図鑑: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,モンスター図鑑: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,モンスター図鑑: Reflects incoming spells.
+foeFx.moreTitle,モンスター図鑑: More effects
+foeFx.moreMeta,モンスター図鑑: Status
+foeFx.moreLine,モンスター図鑑: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,モンスター図鑑: Enemy Buff
+foeFx.metaDebuff,モンスター図鑑: Enemy Debuff
+foeFx.metaStatus,モンスター図鑑: Status
+foeFx.permanent,モンスター図鑑: Permanent
+foeFx.remaining,モンスター図鑑: Remaining: {time}
+foeFx.unnamedSpell,モンスター図鑑: Spell Effect
+foeFx.bleed.name,モンスター図鑑: Bleeding
+foeFx.bleed.desc,モンスター図鑑: Losing health every tick from deep wounds.
+foeFx.poison.name,モンスター図鑑: Poisoned
+foeFx.poison.desc,モンスター図鑑: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,モンスター図鑑: Diseased
+foeFx.disease.desc,モンスター図鑑: Afflicted by a debilitating disease.
+foeFx.staggered.name,モンスター図鑑: Staggered
+foeFx.staggered.desc,モンスター図鑑: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,モンスター図鑑: Pacified
+foeFx.pacified.desc,モンスター図鑑: Will not attack unless provoked.
+foeFx.wrathful.name,モンスター図鑑: Wrathful
+foeFx.wrathful.desc,モンスター図鑑: Enraged: deals {mult}x damage.
+foeFx.aegis.name,モンスター図鑑: Aegis
+foeFx.aegis.desc,モンスター図鑑: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,モンスター図鑑: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,モンスター図鑑: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,モンスター図鑑: Any (Iron / Unarmed)
+bestiary.metal.iron,モンスター図鑑: Iron+
+bestiary.metal.steel,モンスター図鑑: Steel+
+bestiary.metal.silver,モンスター図鑑: Silver+
+bestiary.metal.elven,モンスター図鑑: Elven+
+bestiary.metal.dwarven,モンスター図鑑: Dwarven+
+bestiary.metal.mithril,モンスター図鑑: Mithril+
+bestiary.metal.adamantium,モンスター図鑑: Adamantium+
+bestiary.metal.ebony,モンスター図鑑: Ebony+
+bestiary.metal.orcish,モンスター図鑑: Orcish+
+bestiary.metal.daedric,モンスター図鑑: Daedric
+bestiary.group.animal,モンスター図鑑: Animal
+bestiary.group.humanoid,モンスター図鑑: Humanoid
+bestiary.group.undead,モンスター図鑑: Undead
+bestiary.group.daedra,モンスター図鑑: Daedra
+bestiary.group.construct,モンスター図鑑: Construct
+bestiary.group.class,モンスター図鑑: Class / Mortal
+bestiary.group.other,モンスター図鑑: Creature
+bestiary.behav.flying,モンスター図鑑: Flying
+bestiary.behav.aquatic,モンスター図鑑: Aquatic
+bestiary.behav.spectral,モンスター図鑑: Spectral
+bestiary.behav.guard,モンスター図鑑: Guard
+bestiary.behav.general,モンスター図鑑: Terrestrial
+bestiary.tol.immune,モンスター図鑑: Immune
+bestiary.tol.resistant,モンスター図鑑: Resistant
+bestiary.tol.weak,モンスター図鑑: Weak
+bestiary.tol.normal,モンスター図鑑: Normal
+bestiary.none,なし
+bestiary.elem.fire,モンスター図鑑: Fire
+bestiary.elem.frost,モンスター図鑑: Frost
+bestiary.elem.poison,モンスター図鑑: Poison
+bestiary.elem.shock,モンスター図鑑: Shock
+bestiary.elem.magic,モンスター図鑑: Magic
+bestiary.elem.paralysis,モンスター図鑑: Paralysis
+bestiary.elem.disease,モンスター図鑑: Disease
+bestiary.scalesWithPlayer,モンスター図鑑: Scales with player
+bestiary.gearBased,モンスター図鑑: Equipped Armor
+bestiary.hp.uninjured,モンスター図鑑: Uninjured
+bestiary.hp.lightlyWounded,モンスター図鑑: Lightly Wounded
+bestiary.hp.wounded,モンスター図鑑: Wounded
+bestiary.hp.nearDeath,モンスター図鑑: Near Death
+bestiary.disp.ally,モンスター図鑑: Allied
+bestiary.disp.pacified,モンスター図鑑: Pacified
+bestiary.disp.hostile,モンスター図鑑: Hostile
+bestiary.tierSealed,モンスター図鑑: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"モンスター図鑑: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,熟達
+bestiary.fullDataBadge,全データ
+bestiary.openInBestiary,モンスター図鑑
+bestiary.health,体力
+bestiary.bossTraits,特性
+bestiary.activeEffects,有効な効果
+bestiary.noActiveEffects,モンスター図鑑: No active spell or status effects.
+bestiary.researchTier,モンスター図鑑: Research Tier {tier} / 4
+bestiary.studyPtsNext,モンスター図鑑: {pts} / {next} Study Pts
+bestiary.studyPtsDone,モンスター図鑑: {pts} Study Pts (Mastered)
+bestiary.stat.killed,モンスター図鑑: Slain
+bestiary.stat.pacified,モンスター図鑑: Pacified
+bestiary.stat.soulTrapped,モンスター図鑑: Soul Trapped
+bestiary.stat.harvested,モンスター図鑑: Harvested
+bestiary.stat.slainBy,モンスター図鑑: Slain By
+bestiary.masteryActive,モンスター図鑑: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,モンスター図鑑: Tier 1 — Field Notes
+bestiary.field.minMetal,モンスター図鑑: Min. Weapon Material
+bestiary.field.level,モンスター図鑑: Base Level
+bestiary.field.hpRange,モンスター図鑑: Health Range
+bestiary.field.armor,モンスター図鑑: Armor Value
+bestiary.field.speed,モンスター図鑑: Speed
+bestiary.field.language,モンスター図鑑: Pacification Language
+bestiary.tier1Hint,"モンスター図鑑: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,モンスター図鑑: Tier 2 — Elements & Senses
+bestiary.sense.invis,モンスター図鑑: Sees through invisibility
+bestiary.sense.doors,モンスター図鑑: Can open doors
+bestiary.senses,モンスター図鑑: Senses
+bestiary.tier2Hint,"モンスター図鑑: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"モンスター図鑑: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,モンスター図鑑: Attack Damage
+bestiary.weaponBased,モンスター図鑑: Weapon-based
+bestiary.field.soulPts,モンスター図鑑: Soul Value
+bestiary.field.lootTable,モンスター図鑑: Loot Table
+bestiary.field.spells,モンスター図鑑: Known Spells
+bestiary.tier3Hint,"モンスター図鑑: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,モンスター図鑑: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,モンスター図鑑: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,モンスター図鑑: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,モンスター図鑑: Sightings Across Tamriel ({n})
+bestiary.summary,モンスター図鑑: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,検索...
+bestiary.filter.allGroups,モンスター図鑑: All Groups
+bestiary.filter.allSources,モンスター図鑑: All Sources
+bestiary.filter.allProgress,モンスター図鑑: All Status
+bestiary.filter.discovered,モンスター図鑑: Discovered
+bestiary.filter.mastered,モンスター図鑑: Mastered
+bestiary.filter.unknown,モンスター図鑑: Unknown
+bestiary.selectCreature,モンスター図鑑: Select a creature to view its dossier.
+bestiary.unknownEntry,"モンスター図鑑: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,モンスター図鑑: No creatures match these filters.

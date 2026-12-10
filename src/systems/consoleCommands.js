@@ -200,6 +200,10 @@ import { SKILLS, getAllCustomSkills, skillName, skillValue, ensureCustomSkillEnt
 import { builtinChainSpells } from './spell/chainSpell.js';
 import { chronomancyEnabled, builtinChronomancySpells } from './skills/builtinChronomancy.js';
 import { conjurationEnabled, builtinConjurationSpells, conjurationState, conjurationMaxSummons, activeConjurationSummons } from './skills/builtinConjuration.js';
+import {
+  bestiaryTier, unlockBestiarySpecies, resetBestiary,
+} from './bestiary/bestiaryStore.js';
+import { bestiarySpeciesList } from './bestiary/bestiaryCatalog.js';
 import { expandedSpellsEnabled, builtinExpandedSpells } from './spell/builtinExpandedSpells.js';
 import { getActiveRecord as getActiveFirmRecord, saveOfflineRecord as saveFirmRecord, addOfflineRenownXp, setOfflineRenownLevel } from './offlineFirmament.js';
 import { renownForXp, renownXpFor, renownProgress } from '../net/renown.js';
@@ -1922,6 +1926,41 @@ registerCommand('conjure_status', 'Show Conjuration skill, summon cap, active su
 registerCommand('setstat', 'Set player attribute: setstat <name> <value>', 'setstat <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));
 registerCommand('setattr', 'Set player attribute: setattr <name> <value>', 'setattr <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));
 registerCommand('stat', 'Set player attribute: stat <name> <value>', 'stat <attribute> <value>', (args = []) => getConsoleCommand('set_attr').callback(args));
+
+registerCommand('bestiary', 'Bestiary QA tools: bestiary status | unlock <id|all> | study <id> <pts> | reset', 'bestiary <subcommand>', (args = []) => {
+  const sub = String(args[0] ?? 'status').toLowerCase();
+  if (sub === 'reset') {
+    resetBestiary(playerEntity);
+    return 'Bestiary progress reset.';
+  }
+  if (sub === 'unlock') {
+    const target = String(args[1] ?? '').toLowerCase();
+    if (target === 'all') {
+      const list = bestiarySpeciesList(playerEntity);
+      for (const sp of list) unlockBestiarySpecies(playerEntity, sp.id);
+      return `Unlocked Tier 4 Mastery for ${list.length} Bestiary species.`;
+    }
+    const id = Number(args[1]);
+    if (!Number.isInteger(id)) return 'Usage: bestiary unlock <mobileType|all>';
+    unlockBestiarySpecies(playerEntity, id);
+    return `Unlocked Tier 4 Mastery for species #${id}.`;
+  }
+  if (sub === 'study') {
+    const id = Number(args[1]);
+    const pts = Number(args[2]);
+    if (!Number.isInteger(id) || !Number.isFinite(pts)) return 'Usage: bestiary study <mobileType> <points>';
+    unlockBestiarySpecies(playerEntity, id, pts);
+    return `Set species #${id} study points to at least ${pts} (Tier ${bestiaryTier(playerEntity, id)}).`;
+  }
+  const list = bestiarySpeciesList(playerEntity);
+  let seen = 0, mastered = 0;
+  for (const sp of list) {
+    const t0 = bestiaryTier(playerEntity, sp.id);
+    if (t0 >= 0) seen++;
+    if (t0 >= 4) mastered++;
+  }
+  return `Bestiary: ${seen}/${list.length} discovered, ${mastered}/${list.length} mastered.`;
+});
 
 function handleSetMaxMagicka(args = []) {
   if (!playerEntity) return 'No player entity found.';

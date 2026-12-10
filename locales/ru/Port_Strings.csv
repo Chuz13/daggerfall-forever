@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,Поднявшийся спящий
 "spellbook.search.clear","Очистить поиск"
 features.dffSpellTomes.title,Книги заклинаний
 features.dffSpellTomes.note,"Случайные книги заклинаний могут выпадать с врагов (особенно с магов), из куч лута, контейнеров и мини-подземелий. Выключение останавливает новый дроп; уже найденные книги и изученные заклинания сохраняются."
+input.action.tacticalPause,Тактическая пауза (подсказки и выбор целей)
+input.action.inspectTarget,Осмотр существа / Бестиарий
+features.dffFoeEffectIcons.title,Иконки эффектов врагов
+features.dffFoeEffectIcons.note,"Показывает иконки активных заклинаний, кровотечения, яда и статусов под полоской здоровья врага."
+features.dffBestiaryMode.title,Режим Бестиария
+features.dffBestiaryMode.note,"«Знания» открывают характеристики, сопротивления и заклинания по мере побед, умиротворения, захвата душ и разделки. «Полные данные» открывают все досье сразу."
+features.dffBestiaryMode.tier.knowledge,Знания
+features.dffBestiaryMode.tier.full,Полные данные
+features.dffBestiaryMasteryBonus.title,Бонус мастерства Бестиария
+features.dffBestiaryMasteryBonus.note,"Даёт +5% к урону и +5% к шансу умиротворения против видов, изученных до 4-го ранга мастерства в бою или мирным путём."
+foe.inspectBtn,Осмотр
+foe.traitMeta,Особенность босса
+tacticalPause.resume,Продолжить
+tacticalPause.hint,ТАКТИЧЕСКАЯ ПАУЗА · Наведите на иконки · ЛКМ: цель · ПКМ / {inspect}: осмотр · {pause}: продолжить
+tacticalPause.padHint,ТАКТИЧЕСКАЯ ПАУЗА · Наведите курсор на иконки · A: цель · Y: осмотр · B: продолжить
+pause.tab.bestiary,Бестиарий
+inspect.title,Осмотр существа
+inspect.close,Закрыть
+foeFx.fortifyAttrVal,Повышает {stat} цели на {n}.
+foeFx.fortifyAttr,Повышает {stat} цели.
+foeFx.drainAttrVal,Снижает {stat} цели на {n}.
+foeFx.drainAttr,Снижает {stat} цели.
+foeFx.transferAttr,Поглощает {stat} цели.
+foeFx.contDmg,Наносит урон здоровью каждый раунд.
+foeFx.contFat,Истощает запас сил каждый раунд.
+foeFx.contMp,Вытягивает магию каждый раунд.
+foeFx.regen,Восстанавливает здоровье цели каждый раунд.
+foeFx.paralyze,Цель не может двигаться или действовать.
+foeFx.shieldVal,Поглощает ещё {n} ед. урона.
+foeFx.shield,Поглощает входящий урон.
+foeFx.elemResist,Сопротивление: {elem}{chance}.
+foeFx.chameleon,Цель сливается с окружением.
+foeFx.invis,Цель невидима.
+foeFx.shade,Цель скрыта в тени.
+foeFx.freeAction,Цель нельзя парализовать.
+foeFx.silenced,Цель не может творить заклинания.
+foeFx.soulTrap,При смерти душа будет заключена в пустой камень душ.
+foeFx.reflectChance,Отражает заклинания (шанс {chance}%).
+foeFx.reflect,Отражает заклинания.
+foeFx.moreTitle,Другие эффекты
+foeFx.moreMeta,Статус
+foeFx.moreLine,"Откройте осмотр существа, чтобы увидеть все активные эффекты."
+foeFx.metaBuff,Бафф врага
+foeFx.metaDebuff,Дебафф врага
+foeFx.metaStatus,Статус
+foeFx.permanent,Постоянно
+foeFx.remaining,Осталось: {time}
+foeFx.unnamedSpell,Эффект заклинания
+foeFx.bleed.name,Кровотечение
+foeFx.bleed.desc,Теряет здоровье каждый тик от глубоких ран.
+foeFx.poison.name,Отравление
+foeFx.poison.desc,Получает урон от яда и теряет характеристики.
+foeFx.disease.name,Болезнь
+foeFx.disease.desc,Ослаблено изнуряющей болезнью.
+foeFx.staggered.name,Ошеломление
+foeFx.staggered.desc,Выведено из равновесия: уязвимо для ударов и не может атаковать.
+foeFx.pacified.name,Умиротворено
+foeFx.pacified.desc,"Не атакует, пока не спровоцировано."
+foeFx.wrathful.name,Ярость
+foeFx.wrathful.desc,В ярости: наносит {mult}x урона.
+foeFx.aegis.name,Эгида
+foeFx.aegis.desc,Временно неуязвимо для любого урона.
+bestiary.toast.mastered,Мастерство Бестиария: {name} (ранг 4)!
+bestiary.toast.tierUp,Бестиарий обновлён: {name} — ранг {tier}.
+bestiary.metal.any,Любой (железо / кулаки)
+bestiary.metal.iron,Железо+
+bestiary.metal.steel,Сталь+
+bestiary.metal.silver,Серебро+
+bestiary.metal.elven,Эльфийское+
+bestiary.metal.dwarven,Двемерское+
+bestiary.metal.mithril,Мифрил+
+bestiary.metal.adamantium,Адамантий+
+bestiary.metal.ebony,Эбонит+
+bestiary.metal.orcish,Орочье+
+bestiary.metal.daedric,Даэдрическое
+bestiary.group.animal,Зверь
+bestiary.group.humanoid,Гуманоид
+bestiary.group.undead,Нежить
+bestiary.group.daedra,Даэдра
+bestiary.group.construct,Конструкт
+bestiary.group.class,Класс / Смертный
+bestiary.group.other,Существо
+bestiary.behav.flying,Летающее
+bestiary.behav.aquatic,Водное
+bestiary.behav.spectral,Призрачное
+bestiary.behav.guard,Стража
+bestiary.behav.general,Наземное
+bestiary.tol.immune,Иммунитет
+bestiary.tol.resistant,Сопротивление
+bestiary.tol.weak,Уязвимость
+bestiary.tol.normal,Обычно
+bestiary.none,Нет
+bestiary.elem.fire,Огонь
+bestiary.elem.frost,Холод
+bestiary.elem.poison,Яд
+bestiary.elem.shock,Молния
+bestiary.elem.magic,Магия
+bestiary.elem.paralysis,Паралич
+bestiary.elem.disease,Болезни
+bestiary.scalesWithPlayer,Растёт с уровнем игрока
+bestiary.gearBased,По экипировке
+bestiary.hp.uninjured,Невредим
+bestiary.hp.lightlyWounded,Легко ранен
+bestiary.hp.wounded,Ранен
+bestiary.hp.nearDeath,При смерти
+bestiary.disp.ally,Союзник
+bestiary.disp.pacified,Умиротворён
+bestiary.disp.hostile,Враждебен
+bestiary.tierSealed,Ранг {tier} — Запечатанные знания
+bestiary.studyMore,"Получите ещё {n} очк. изучения: побеждайте, умиротворяйте, захватывайте души или разделывайте этот вид."
+bestiary.masteredBadge,Мастер
+bestiary.fullDataBadge,Полные данные
+bestiary.openInBestiary,Открыть в Бестиарии
+bestiary.health,Здоровье
+bestiary.bossTraits,Особенности
+bestiary.activeEffects,Активные эффекты и статусы
+bestiary.noActiveEffects,Нет активных заклинаний или статусов.
+bestiary.researchTier,Уровень изучения: {tier} / 4
+bestiary.studyPtsNext,{pts} / {next} очк. изучения
+bestiary.studyPtsDone,{pts} очк. изучения (Мастер)
+bestiary.stat.killed,Убито
+bestiary.stat.pacified,Умиротворено
+bestiary.stat.soulTrapped,Захвачено душ
+bestiary.stat.harvested,Разделано
+bestiary.stat.slainBy,Смертей от него
+bestiary.masteryActive,Бонус мастерства активен: +5% урона и +5% шанса умиротворения против этого вида.
+bestiary.tier1Title,Ранг 1 — Полевые заметки
+bestiary.field.minMetal,Мин. материал оружия
+bestiary.field.level,Базовый уровень
+bestiary.field.hpRange,Диапазон здоровья
+bestiary.field.armor,Класс брони
+bestiary.field.speed,Скорость
+bestiary.field.language,Язык умиротворения
+bestiary.tier1Hint,"Открывает требуемый материал оружия, уровень, броню, скорость и язык."
+bestiary.tier2Title,Ранг 2 — Стихии и чувства
+bestiary.sense.invis,Видит сквозь невидимость
+bestiary.sense.doors,Открывает двери
+bestiary.senses,Чувства
+bestiary.tier2Hint,Открывает все 7 каналов сопротивлений/иммунитетов/уязвимостей и чувства.
+bestiary.tier3Title,"Ранг 3 — Бой, магия и добыча"
+bestiary.field.attacks,Урон атак
+bestiary.weaponBased,От оружия
+bestiary.field.soulPts,Ёмкость души
+bestiary.field.lootTable,Таблица добычи
+bestiary.field.spells,Заклинания
+bestiary.tier3Hint,"Открывает урон атак, список заклинаний, ценность души и тир добычи."
+bestiary.tier4Title,Ранг 4 — Мастерство и характеристики
+bestiary.noCareerAttrs,Базовые характеристики масштабируются от уровня встречи.
+bestiary.tier4Hint,Открывает все 8 характеристик и бонус Мастерства (+5% к урону и умиротворению).
+bestiary.regionsSeen,Встречи в Тамриэле ({n})
+bestiary.summary,Открыто {found}/{total} · Мастерство {master}/{total}
+bestiary.searchPlaceholder,Поиск существ...
+bestiary.filter.allGroups,Все группы
+bestiary.filter.allSources,Все источники
+bestiary.filter.allProgress,Любой статус
+bestiary.filter.discovered,Встреченные
+bestiary.filter.mastered,Изученные
+bestiary.filter.unknown,Неизвестные
+bestiary.selectCreature,"Выберите существо, чтобы просмотреть досье."
+bestiary.unknownEntry,"{name} ещё не встречался. Найдите, осмотрите, победите или умиротворите его в Тамриэле, чтобы начать досье."
+bestiary.noMatches,Нет существ по выбранным фильтрам.

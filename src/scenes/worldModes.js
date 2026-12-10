@@ -33,6 +33,7 @@ import { iilActive, iilInteriorLights, iilDungeonLights, iilTorch, iilSyncLane }
 import { resurrectionSpell } from '../systems/resurrect.js';   // RESURRECT1
 import { sharedCartographySpell } from '../systems/party/partyMap.js';   // PARTY-MAP
 import { builtinChainSpells } from '../systems/spell/chainSpell.js';
+import { isTacticalPaused, exitTacticalPause } from '../player/tacticalPause.js';
 import { chronomancyEnabled, builtinChronomancySpells } from '../systems/skills/builtinChronomancy.js';
 import { conjurationEnabled, builtinConjurationSpells } from '../systems/skills/builtinConjuration.js';
 import { expandedSpellsEnabled, builtinExpandedSpells } from '../systems/spell/builtinExpandedSpells.js';
@@ -2723,7 +2724,7 @@ export function createWorldModes(host) {
    *  (UserInterfaceWindow.cs:141), so DaggerfallHUD's opt-out stays
    *  true of both terms. Once `reconcile` has run, the latch alone
    *  answers and it answers for the whole DEPTH. */
-  const interiorPaused = () => interiorWindows.paused() || pauseWhileOpen(interiorOverlay);
+  const interiorPaused = () => isTacticalPaused() || interiorWindows.paused() || pauseWhileOpen(interiorOverlay);
   /** AUDIT 64 F35 (review round): the HUD's paint gate, shaped exactly
    *  like `overlayHeld`'s mode half above and asked of the same two
    *  stacks. A window being up is not enough to blank the HUD - DFU
@@ -8624,6 +8625,7 @@ export function createWorldModes(host) {
     ctx.destroy();
   }
   async function enterInteriorCore(hit, entries, restore = null, entry = null) {   // INSTANCES: `entry` - the door's answer (enterBuildingDoor)
+    exitTacticalPause({ relock: false });
     cancelTacticalConsume();
     const link = host.linkedBankCabin?.();
     if (!hit.sailingCabin && !restore && link && SHIP_INTERIOR_MAP_IDS[link.type] === questSceneCtx?.()?.mapId) return host.enterLinkedBankCabin?.() ?? false;
@@ -9987,6 +9989,7 @@ export function createWorldModes(host) {
     dungeon: loc.dungeon && { ...loc.dungeon, blocks: loc.dungeon.blocks?.map((b) => ({ ...b })) },
   });
   async function tryEnterDungeon(hit, entries, { preferEnterMarker = false, fromLoad = false, holdOpen = false, entry = null, recorded = undefined } = {}) {
+    exitTacticalPause({ relock: false });
     // INSTANCES (bible/11-Multiplayer/Instances.md): THE ENTRY IS DECIDED, NEVER ASKED HERE (the audit: a popup asked from
     // here answered "not entered" to a quest's transfer, which then stood the player at dungeon coordinates outside) - a
     // player's door hands its popup's answer (enterDungeonDoor); every other way in takes the door's rule
@@ -12031,6 +12034,9 @@ export function createWorldModes(host) {
           // not appear. This frame ends `return true`, so world.js's
           // own drawHud (which does pass it) never runs in here.
           cursorActive: overlayHeld,
+          tacticalPaused: isTacticalPaused(),
+          onInspectTarget: (foe) => globalThis.__bestiaryInspect?.inspectFoe?.(foe),
+          onResumeTacticalPause: () => exitTacticalPause({ relock: true, canvas }),
           // AUDIT 64 F35 (review round): and the PAINT's own gate - a
           // message box paints the HUD under it (DaggerfallUI.cs:1330
           // over DaggerfallPopupWindow.cs:76-84), a null-previous
@@ -14966,6 +14972,7 @@ export function createWorldModes(host) {
     cabinHolds, cabinSold,   // SHIPYARDS: a ship sold at a shipyard - what her cabin still holds, and her cabin let go with her
     attemptExteriorDoorBash,   // ROAD-B: WeaponEnvDamage's static-door arm (PlayerActivate.cs:1056-1079)
     frame,
+    liveFoes: () => (mode === 'interior' ? interiorFoePool() : mode === 'dungeon' ? (dungeonCtx?.liveFoes?.() ?? []) : []),
     installShotProbes,
   };
   // SIT1: A CHAIR'S SEAT ON THE WIRE - the card seat's pose answers first (CARDS2b's own door, as it was), and a chair's

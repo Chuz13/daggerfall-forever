@@ -323,7 +323,7 @@ export const activeSpellIconsPlaced = () => (nowMs() - _placedAt <= PLACED_FRESH
  * is PAUSED or the cursor is active, never while the player is
  * looking around with the pointer captured.
  */
-function drawSpellIconRows(renderer, canvas, vitals, dt, { font, cursorActive, largeHudRect, hover }) {
+function drawSpellIconRows(renderer, canvas, vitals, dt, { font, cursorActive, largeHudRect, hover, tacticalPaused = false }) {
   const at = hover ?? hudPointer();
   const m = nativeMetrics(canvas);
   const blink = _spellBlink.tick(dt);
@@ -337,7 +337,7 @@ function drawSpellIconRows(renderer, canvas, vitals, dt, { font, cursorActive, l
   if (!font) { spellTip().hide(); return; }
   // BUFF-END: ...OR THE CURSOR IS ACTIVE. The hosts hand `cursorActive` their paused flag, so the freed mouse (Enter,
   // FreeMouse) - DFU's other half of the gate - showed no name over the icon it was about to right-click and end
-  const tipOn = cursorActive || freedCursor();
+  const tipOn = cursorActive || freedCursor() || tacticalPaused;
   const hit = (tipOn && at) ? activeSpellAt(_placedSpellIcons, at[0], at[1]) : null;
   spellTip().show(hit?.displayName ?? null, at?.[0] ?? 0, at?.[1] ?? 0);
   spellTip().update(dt);
@@ -550,7 +550,8 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
     serpent = null, sd = null, star = null,
     grip = null,   // CLIMB2: the enhanced climb's grip, { amount, low } or null
     steed = null,   // STEED1: the ridden horse's breath, the same shape (systems/upkeep/upkeepRuntime.js bar) - drawn in the grip's place, a rider holding no wall
-    readied = null, weapon = null, weaponSheathed = true, quickUse = null, quickSwap = null, quickOffHand = null, quickSpell = null, quickSwitchHand = null } = {}) {   // PX30b: for the enhanced HUD's hand plaques; AUDIT 28 W2: the arrow counter's gate; AUDIT 64 F35: the host's previousWindow answer; QS3: the diamond's sheathe state and its two phone taps; QS6: the caption's spell chip press
+    readied = null, weapon = null, weaponSheathed = true, quickUse = null, quickSwap = null, quickOffHand = null, quickSpell = null, quickSwitchHand = null,
+    tacticalPaused = false, onInspectTarget = null, onResumeTacticalPause = null } = {}) {   // PX30b: for the enhanced HUD's hand plaques; AUDIT 28 W2: the arrow counter's gate; AUDIT 64 F35: the host's previousWindow answer; QS3: the diamond's sheathe state and its two phone taps; QS6: the caption's spell chip press
   // RETRO-UI (FIELD BUGS 2026-10-03): under retro mode's pillarbox the HUD lays out in DFU's CustomScreenRect - the
   // pillarbox's canvas, drawn at its place (ui/uiScreen.js) - not over the black bars. Once: a UI canvas answers itself.
   lastCompassBox = null;   // NOTICE-PANEL: set again only where a classic compass is drawn below
@@ -653,7 +654,7 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
   // its own previous - and this call falls back to `cursorActive` only
   // for a caller that answers nothing (the old, blunter law).
   // MAP-FIELD2: `hudHidden` is the OTHER question - a window that takes the HUD away outright rather than being painted over it, so it skips the large-HUD carve-out (which is DFU's own law, for DFU's own windows; see windowStack.hidesHud).
-  const hudCovered = hudHidden || ((windowCoversHud ?? cursorActive) && !largeHud?.art);
+  const hudCovered = hudHidden || (((windowCoversHud ?? cursorActive) && !tacticalPaused) && !largeHud?.art);
   const hudDrawn = hudRenderEnabled() && !hudCovered;
   // F-A6 (self-audit): DFU's flicker steps on Time.deltaTime, which a
   // paused game holds at 0 (timeScale) - the tint FREEZES under a
@@ -739,9 +740,12 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
       // AUDIT 64 F37: the enhanced skin is a persistent DOM overlay -
       // it stays painted unless told otherwise - so a hidden HUD must
       // reach its hide door rather than be skipped by an early return.
-      hidden: cursorActive || !hudRenderEnabled(),
+      hidden: (cursorActive && !tacticalPaused) || !hudRenderEnabled(),
       reticleHidden,   // AUDIT DEEP T1-9: the travel view's - no crosshair on a camera 450 m up, the vitals kept
       paused: !!cursorActive,   // AUDIT CONTRIB H1: the hotbar's keys follow the game's pause, not the HUD's visibility
+      tacticalPaused: !!tacticalPaused,
+      onInspectTarget: onInspectTarget ?? null,
+      onResumeTacticalPause: onResumeTacticalPause ?? null,
       // PX30b: the two things the reference's ability bar would hold.
       // drawHud already takes an options bag; a host that knows
       // neither passes neither, and the plaque never draws.
@@ -848,7 +852,7 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
     // FE1: the escort faces survive the large HUD - the force-off
     // block (DaggerfallHUD.cs:214-220) never names escortingFaces.
     drawEscortFaces(renderer, canvas);
-    drawSpellIconRows(renderer, canvas, vitals, dt, { font, cursorActive, largeHudRect: lastLargeHudBar, hover });
+    drawSpellIconRows(renderer, canvas, vitals, dt, { font, cursorActive, largeHudRect: lastLargeHudBar, hover, tacticalPaused });
     return;
   }
   lastLargeHudBar = null;
@@ -939,7 +943,7 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
   drawBlockHud(renderer, canvas, { entity: vitals, cursorActive, scale: s });
   drawTacticalConsumeHud(renderer, canvas, { cursorActive, scale: s });
   drawClassicLoot(renderer, canvas, font);   // DISC22-C: quick loot's classic face, beside the crosshair
-  drawSpellIconRows(renderer, canvas, vitals, dt, { font, cursorActive, largeHudRect: null, hover });
+  drawSpellIconRows(renderer, canvas, vitals, dt, { font, cursorActive, largeHudRect: null, hover, tacticalPaused });
 }
 
 /** COMPASS-PARTY (2026-09-27, Discord - Ashley: "just lil green marks that point in that direction"): the party on

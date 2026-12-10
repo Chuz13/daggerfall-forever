@@ -62,6 +62,7 @@ import { billboardSize } from '../world/rmbFlats.js';
 import { addItem, takeOneInto } from '../systems/inventory.js'; // QUICK-LOOT B2: the one-item door, which the bulk take below is now written over
 import { SOUND } from '../systems/soundClips.js';
 import { lootRarityOn, bestRarity, RARITIES } from '../systems/loot/lootRarity.js'; // LR3: the drop chime asks the body's best tier
+import { recordBestiaryKill } from '../systems/bestiary/bestiaryStore.js';
 import { CORPSE_ACTIVATION_DISTANCE, RAY_DISTANCE } from '../player/activate.js';
 import { enemyDisplayName, ENEMY_BASICS } from '../characters/enemy/enemyBasics.js';
 import { FlatAnim, isAnimatedFlat } from '../render/flatAnimation.js'; // AUDIT DEX B3: a corpse of more than one frame animates, as DFU's billboard does
@@ -183,6 +184,12 @@ export function raiseEnemyDeath(entity, opts = {}) {
     } catch (e) {
       console.warn('[enemyDeath] a handler threw', e);
     }
+  }
+  const player = opts?.playerEntity ?? globalThis.__sceneContext?.playerEntity ?? null;
+  if (player && entity && entity !== player) {
+    const mt = opts?.mobileType ?? entity?.mobileType;
+    const reg = opts?.regionIndex ?? globalThis.__sceneContext?.regionIndex?.() ?? player?.regionIndex ?? null;
+    recordBestiaryKill(player, mt != null ? { ...entity, mobileType: mt } : entity, { regionIndex: reg });
   }
   capFoeLoot(entity); // FOE-CAP: after EVERY handler's find - a plain foe's body never carries more than its cap
 }

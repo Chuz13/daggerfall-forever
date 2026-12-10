@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,Yükselmiş Uyuyan
 "spellbook.search.clear","Aramayı temizle"
 features.dffSpellTomes.title,Büyü Kitapları
 features.dffSpellTomes.note,"Rastgele büyü kitapları düşmanlardan (özellikle büyücülerden), ganimet yığınlarından, sandıklardan ve mini zindanlardan düşebilir. Kapatmak yeni düşmeleri durdurur; mevcut kitaplar ve öğrenilen büyüler güvende kalır."
+input.action.tacticalPause,Taktiksel Duraklatma
+input.action.inspectTarget,İncele / Yaratık Kitabı
+features.dffFoeEffectIcons.title,Aktif Etkiler (HUD)
+features.dffFoeEffectIcons.note,"Yaratık Kitabı: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,Yaratık Kitabı
+features.dffBestiaryMode.note,"Yaratık Kitabı: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,Bilgi
+features.dffBestiaryMode.tier.full,Tam Veri
+features.dffBestiaryMasteryBonus.title,Yaratık Kitabı (+5%)
+features.dffBestiaryMasteryBonus.note,Yaratık Kitabı: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,İncele
+foe.traitMeta,Özellikler
+tacticalPause.resume,Devam Et
+tacticalPause.hint,Taktiksel Duraklatma · İncele: {inspect} · Devam Et: {pause}
+tacticalPause.padHint,Taktiksel Duraklatma · A · Y: İncele · B: Devam Et
+pause.tab.bestiary,Yaratık Kitabı
+inspect.title,İncele (Yaratık Kitabı)
+inspect.close,Kapat
+foeFx.fortifyAttrVal,Yaratık Kitabı: Raises target {stat} by {n}.
+foeFx.fortifyAttr,Yaratık Kitabı: Raises target {stat}.
+foeFx.drainAttrVal,Yaratık Kitabı: Lowers target {stat} by {n}.
+foeFx.drainAttr,Yaratık Kitabı: Lowers target {stat}.
+foeFx.transferAttr,Yaratık Kitabı: Drains {stat} from the target.
+foeFx.contDmg,Yaratık Kitabı: Deals health damage every round.
+foeFx.contFat,Yaratık Kitabı: Drains fatigue every round.
+foeFx.contMp,Yaratık Kitabı: Drains magicka every round.
+foeFx.regen,Yaratık Kitabı: Restores target health every round.
+foeFx.paralyze,Yaratık Kitabı: Target cannot move or act.
+foeFx.shieldVal,Yaratık Kitabı: Absorbs {n} more damage.
+foeFx.shield,Yaratık Kitabı: Absorbs incoming damage.
+foeFx.elemResist,Yaratık Kitabı: Resists {elem}{chance}.
+foeFx.chameleon,Yaratık Kitabı: Target blends into surroundings.
+foeFx.invis,Yaratık Kitabı: Target is invisible.
+foeFx.shade,Yaratık Kitabı: Target is veiled in shadow.
+foeFx.freeAction,Yaratık Kitabı: Target cannot be paralyzed.
+foeFx.silenced,Yaratık Kitabı: Target cannot cast spells.
+foeFx.soulTrap,"Yaratık Kitabı: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,Yaratık Kitabı: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,Yaratık Kitabı: Reflects incoming spells.
+foeFx.moreTitle,Yaratık Kitabı: More effects
+foeFx.moreMeta,Yaratık Kitabı: Status
+foeFx.moreLine,Yaratık Kitabı: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,Yaratık Kitabı: Enemy Buff
+foeFx.metaDebuff,Yaratık Kitabı: Enemy Debuff
+foeFx.metaStatus,Yaratık Kitabı: Status
+foeFx.permanent,Yaratık Kitabı: Permanent
+foeFx.remaining,Yaratık Kitabı: Remaining: {time}
+foeFx.unnamedSpell,Yaratık Kitabı: Spell Effect
+foeFx.bleed.name,Yaratık Kitabı: Bleeding
+foeFx.bleed.desc,Yaratık Kitabı: Losing health every tick from deep wounds.
+foeFx.poison.name,Yaratık Kitabı: Poisoned
+foeFx.poison.desc,Yaratık Kitabı: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,Yaratık Kitabı: Diseased
+foeFx.disease.desc,Yaratık Kitabı: Afflicted by a debilitating disease.
+foeFx.staggered.name,Yaratık Kitabı: Staggered
+foeFx.staggered.desc,Yaratık Kitabı: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,Yaratık Kitabı: Pacified
+foeFx.pacified.desc,Yaratık Kitabı: Will not attack unless provoked.
+foeFx.wrathful.name,Yaratık Kitabı: Wrathful
+foeFx.wrathful.desc,Yaratık Kitabı: Enraged: deals {mult}x damage.
+foeFx.aegis.name,Yaratık Kitabı: Aegis
+foeFx.aegis.desc,Yaratık Kitabı: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,Yaratık Kitabı: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,Yaratık Kitabı: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,Yaratık Kitabı: Any (Iron / Unarmed)
+bestiary.metal.iron,Yaratık Kitabı: Iron+
+bestiary.metal.steel,Yaratık Kitabı: Steel+
+bestiary.metal.silver,Yaratık Kitabı: Silver+
+bestiary.metal.elven,Yaratık Kitabı: Elven+
+bestiary.metal.dwarven,Yaratık Kitabı: Dwarven+
+bestiary.metal.mithril,Yaratık Kitabı: Mithril+
+bestiary.metal.adamantium,Yaratık Kitabı: Adamantium+
+bestiary.metal.ebony,Yaratık Kitabı: Ebony+
+bestiary.metal.orcish,Yaratık Kitabı: Orcish+
+bestiary.metal.daedric,Yaratık Kitabı: Daedric
+bestiary.group.animal,Yaratık Kitabı: Animal
+bestiary.group.humanoid,Yaratık Kitabı: Humanoid
+bestiary.group.undead,Yaratık Kitabı: Undead
+bestiary.group.daedra,Yaratık Kitabı: Daedra
+bestiary.group.construct,Yaratık Kitabı: Construct
+bestiary.group.class,Yaratık Kitabı: Class / Mortal
+bestiary.group.other,Yaratık Kitabı: Creature
+bestiary.behav.flying,Yaratık Kitabı: Flying
+bestiary.behav.aquatic,Yaratık Kitabı: Aquatic
+bestiary.behav.spectral,Yaratık Kitabı: Spectral
+bestiary.behav.guard,Yaratık Kitabı: Guard
+bestiary.behav.general,Yaratık Kitabı: Terrestrial
+bestiary.tol.immune,Yaratık Kitabı: Immune
+bestiary.tol.resistant,Yaratık Kitabı: Resistant
+bestiary.tol.weak,Yaratık Kitabı: Weak
+bestiary.tol.normal,Yaratık Kitabı: Normal
+bestiary.none,Yok
+bestiary.elem.fire,Yaratık Kitabı: Fire
+bestiary.elem.frost,Yaratık Kitabı: Frost
+bestiary.elem.poison,Yaratık Kitabı: Poison
+bestiary.elem.shock,Yaratık Kitabı: Shock
+bestiary.elem.magic,Yaratık Kitabı: Magic
+bestiary.elem.paralysis,Yaratık Kitabı: Paralysis
+bestiary.elem.disease,Yaratık Kitabı: Disease
+bestiary.scalesWithPlayer,Yaratık Kitabı: Scales with player
+bestiary.gearBased,Yaratık Kitabı: Equipped Armor
+bestiary.hp.uninjured,Yaratık Kitabı: Uninjured
+bestiary.hp.lightlyWounded,Yaratık Kitabı: Lightly Wounded
+bestiary.hp.wounded,Yaratık Kitabı: Wounded
+bestiary.hp.nearDeath,Yaratık Kitabı: Near Death
+bestiary.disp.ally,Yaratık Kitabı: Allied
+bestiary.disp.pacified,Yaratık Kitabı: Pacified
+bestiary.disp.hostile,Yaratık Kitabı: Hostile
+bestiary.tierSealed,Yaratık Kitabı: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"Yaratık Kitabı: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,Ustalaşıldı
+bestiary.fullDataBadge,Tam Veri
+bestiary.openInBestiary,Yaratık Kitabı
+bestiary.health,Sağlık
+bestiary.bossTraits,Özellikler
+bestiary.activeEffects,Aktif Etkiler
+bestiary.noActiveEffects,Yaratık Kitabı: No active spell or status effects.
+bestiary.researchTier,Yaratık Kitabı: Research Tier {tier} / 4
+bestiary.studyPtsNext,Yaratık Kitabı: {pts} / {next} Study Pts
+bestiary.studyPtsDone,Yaratık Kitabı: {pts} Study Pts (Mastered)
+bestiary.stat.killed,Yaratık Kitabı: Slain
+bestiary.stat.pacified,Yaratık Kitabı: Pacified
+bestiary.stat.soulTrapped,Yaratık Kitabı: Soul Trapped
+bestiary.stat.harvested,Yaratık Kitabı: Harvested
+bestiary.stat.slainBy,Yaratık Kitabı: Slain By
+bestiary.masteryActive,Yaratık Kitabı: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,Yaratık Kitabı: Tier 1 — Field Notes
+bestiary.field.minMetal,Yaratık Kitabı: Min. Weapon Material
+bestiary.field.level,Yaratık Kitabı: Base Level
+bestiary.field.hpRange,Yaratık Kitabı: Health Range
+bestiary.field.armor,Yaratık Kitabı: Armor Value
+bestiary.field.speed,Yaratık Kitabı: Speed
+bestiary.field.language,Yaratık Kitabı: Pacification Language
+bestiary.tier1Hint,"Yaratık Kitabı: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,Yaratık Kitabı: Tier 2 — Elements & Senses
+bestiary.sense.invis,Yaratık Kitabı: Sees through invisibility
+bestiary.sense.doors,Yaratık Kitabı: Can open doors
+bestiary.senses,Yaratık Kitabı: Senses
+bestiary.tier2Hint,"Yaratık Kitabı: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"Yaratık Kitabı: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,Yaratık Kitabı: Attack Damage
+bestiary.weaponBased,Yaratık Kitabı: Weapon-based
+bestiary.field.soulPts,Yaratık Kitabı: Soul Value
+bestiary.field.lootTable,Yaratık Kitabı: Loot Table
+bestiary.field.spells,Yaratık Kitabı: Known Spells
+bestiary.tier3Hint,"Yaratık Kitabı: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,Yaratık Kitabı: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,Yaratık Kitabı: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,Yaratık Kitabı: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,Yaratık Kitabı: Sightings Across Tamriel ({n})
+bestiary.summary,Yaratık Kitabı: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,Ara...
+bestiary.filter.allGroups,Yaratık Kitabı: All Groups
+bestiary.filter.allSources,Yaratık Kitabı: All Sources
+bestiary.filter.allProgress,Yaratık Kitabı: All Status
+bestiary.filter.discovered,Yaratık Kitabı: Discovered
+bestiary.filter.mastered,Yaratık Kitabı: Mastered
+bestiary.filter.unknown,Yaratık Kitabı: Unknown
+bestiary.selectCreature,Yaratık Kitabı: Select a creature to view its dossier.
+bestiary.unknownEntry,"Yaratık Kitabı: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,Yaratık Kitabı: No creatures match these filters.

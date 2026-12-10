@@ -47,6 +47,7 @@ import { CORPSE_ACTIVATION_DISTANCE } from '../player/activate.js';
 import { PITCH_FLOOR } from '../player/lookFilter.js';
 import { canHarvestCorpseWithInventory, harvestAllFromCorpse, getCorpse } from '../systems/necromancy/corpseRegistry.js';
 import { hasReadGrimoire } from '../systems/necromancy/necroGrimoire.js';
+import { recordBestiaryHarvest } from '../systems/bestiary/bestiaryStore.js';
 
 /** The Skinning Knife in the hand (FORAGE0 14.2): DFU's own Dagger. */
 export const KNIFE_HAND = Object.freeze({ group: 'Weapons', templateIndex: 113, material: 0 });
@@ -318,6 +319,7 @@ export function huntKind({ book, bodies, openLoot = null, trophy = null }) {
               corpseRecord.corpseState = 'desecrated';
             }
             if (res.success && res.yields && res.yields.length > 0) {
+              recordBestiaryHarvest(entity, targetCorpse, { regionIndex: entity?.regionIndex ?? null });
               const msg = t('necro.harvest.done', 'You harvest necromantic reagents from {0}: {1}.', name, (res.yields || []).join(', '));
               globalThis.__sceneContext?.say?.(msg);
             } else {
@@ -365,9 +367,13 @@ export function huntKind({ book, bodies, openLoot = null, trophy = null }) {
      *  the beast skinned (a reloaded page's kept harvest: its hide's first foe), into the pack once - the gather host's
      *  `entity`'s. */
     answered(/** @type {any} */ d, /** @type {(t: string) => void} */ toast, /** @type {any} */ o = null) {
-      if (!d?.trophy || !d.node || mounted.has(d.node) || typeof trophy !== 'function') return;
-      mounted.add(d.node);
+      if (!d?.node) return;
       const foe = skinned.get(d.node) ?? HIDES.find((h) => h.key === d.material)?.foes?.[0];
+      if (Number.isSafeInteger(foe) && o?.entity) {
+        recordBestiaryHarvest(o.entity, { mobileType: foe, _key: d.node }, { regionIndex: o.entity?.regionIndex ?? null });
+      }
+      if (!d?.trophy || mounted.has(d.node) || typeof trophy !== 'function') return;
+      mounted.add(d.node);
       if (Number.isSafeInteger(foe) && trophy(foe, o?.entity ?? null)) toast(trophyLine(foe));
     },
     cleanNote: () => ' (a clean pelt)',

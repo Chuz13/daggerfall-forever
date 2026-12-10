@@ -43,6 +43,7 @@ import { SHIELD_PARTS } from '../systems/armorMaterials.js';
 import { isHandWraps } from '../characters/handWrapsIds.js';   // HAND-WRAPS: the fists' weapon (a leaf)
 import { clawMetalDamage } from './clawMetal.js';   // BAL6-GAUNTLETS: the beast's claws take its gauntlets' metal
 import { totalWeight } from '../systems/inventory.js';   // EW1: ItemCollection.GetWeight, the one home for a stack's kg
+import { bestiaryMasteryDamageMult } from '../systems/bestiary/bestiaryStore.js';
 import { liveVampirism, liveUndeadCurse } from '../systems/racialLive.js';   // VU1: an import-free LEAF - vampirism.js cycles back here through loot.js
 import { breakNormalPowerConcealment } from '../systems/concealment.js';   // wave 31: BreakNormalPowerConcealmentEffects, in its own leaf so this import cannot cycle
 import { localizedText } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language (an import-free leaf)
@@ -712,6 +713,10 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   // at the tail is past the block the roll is made in.
   let struckPart = -1;
   const report = (damage) => {
+    if (damage > 0) {
+      const bm = bestiaryMasteryDamageMult(attacker, target);
+      if (bm !== 1) damage = Math.max(1, Math.round(damage * bm));
+    }
     if (notes.diag?.damage) {
       notes.diag.damage.finalDamage = damage;
       if (notes.diag.core !== 'pcaao' && notes.diag.damage.rawDamage > damage) {

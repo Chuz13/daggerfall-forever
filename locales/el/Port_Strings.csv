@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,Ανελθών Κοιμώμενος
 "spellbook.search.clear","Καθαρισμός αναζήτησης"
 features.dffSpellTomes.title,Τόμοι Ξορκιών
 features.dffSpellTomes.note,"Τυχαίοι τόμοι ξορκιών μπορούν να πέφτουν από εχθρούς (ιδιαίτερα μάγους), σωρούς λαφύρων, δοχεία και μίνι-μπουντρούμια. Η απενεργοποίηση σταματά τις νέες πτώσεις· οι υπάρχοντες τόμοι και τα μαθεμένα ξόρκια παραμένουν ασφαλή."
+input.action.tacticalPause,Τακτική παύση
+input.action.inspectTarget,Επιθεώρηση / Κτηνολόγιο
+features.dffFoeEffectIcons.title,Ενεργά εφέ (HUD)
+features.dffFoeEffectIcons.note,"Κτηνολόγιο: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,Κτηνολόγιο
+features.dffBestiaryMode.note,"Κτηνολόγιο: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,Γνώση
+features.dffBestiaryMode.tier.full,Πλήρη δεδομένα
+features.dffBestiaryMasteryBonus.title,Κτηνολόγιο (+5%)
+features.dffBestiaryMasteryBonus.note,Κτηνολόγιο: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,Επιθεώρηση
+foe.traitMeta,Χαρακτηριστικά
+tacticalPause.resume,Συνέχεια
+tacticalPause.hint,Τακτική παύση · Επιθεώρηση: {inspect} · Συνέχεια: {pause}
+tacticalPause.padHint,Τακτική παύση · A · Y: Επιθεώρηση · B: Συνέχεια
+pause.tab.bestiary,Κτηνολόγιο
+inspect.title,Επιθεώρηση (Κτηνολόγιο)
+inspect.close,Κλείσιμο
+foeFx.fortifyAttrVal,Κτηνολόγιο: Raises target {stat} by {n}.
+foeFx.fortifyAttr,Κτηνολόγιο: Raises target {stat}.
+foeFx.drainAttrVal,Κτηνολόγιο: Lowers target {stat} by {n}.
+foeFx.drainAttr,Κτηνολόγιο: Lowers target {stat}.
+foeFx.transferAttr,Κτηνολόγιο: Drains {stat} from the target.
+foeFx.contDmg,Κτηνολόγιο: Deals health damage every round.
+foeFx.contFat,Κτηνολόγιο: Drains fatigue every round.
+foeFx.contMp,Κτηνολόγιο: Drains magicka every round.
+foeFx.regen,Κτηνολόγιο: Restores target health every round.
+foeFx.paralyze,Κτηνολόγιο: Target cannot move or act.
+foeFx.shieldVal,Κτηνολόγιο: Absorbs {n} more damage.
+foeFx.shield,Κτηνολόγιο: Absorbs incoming damage.
+foeFx.elemResist,Κτηνολόγιο: Resists {elem}{chance}.
+foeFx.chameleon,Κτηνολόγιο: Target blends into surroundings.
+foeFx.invis,Κτηνολόγιο: Target is invisible.
+foeFx.shade,Κτηνολόγιο: Target is veiled in shadow.
+foeFx.freeAction,Κτηνολόγιο: Target cannot be paralyzed.
+foeFx.silenced,Κτηνολόγιο: Target cannot cast spells.
+foeFx.soulTrap,"Κτηνολόγιο: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,Κτηνολόγιο: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,Κτηνολόγιο: Reflects incoming spells.
+foeFx.moreTitle,Κτηνολόγιο: More effects
+foeFx.moreMeta,Κτηνολόγιο: Status
+foeFx.moreLine,Κτηνολόγιο: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,Κτηνολόγιο: Enemy Buff
+foeFx.metaDebuff,Κτηνολόγιο: Enemy Debuff
+foeFx.metaStatus,Κτηνολόγιο: Status
+foeFx.permanent,Κτηνολόγιο: Permanent
+foeFx.remaining,Κτηνολόγιο: Remaining: {time}
+foeFx.unnamedSpell,Κτηνολόγιο: Spell Effect
+foeFx.bleed.name,Κτηνολόγιο: Bleeding
+foeFx.bleed.desc,Κτηνολόγιο: Losing health every tick from deep wounds.
+foeFx.poison.name,Κτηνολόγιο: Poisoned
+foeFx.poison.desc,Κτηνολόγιο: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,Κτηνολόγιο: Diseased
+foeFx.disease.desc,Κτηνολόγιο: Afflicted by a debilitating disease.
+foeFx.staggered.name,Κτηνολόγιο: Staggered
+foeFx.staggered.desc,Κτηνολόγιο: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,Κτηνολόγιο: Pacified
+foeFx.pacified.desc,Κτηνολόγιο: Will not attack unless provoked.
+foeFx.wrathful.name,Κτηνολόγιο: Wrathful
+foeFx.wrathful.desc,Κτηνολόγιο: Enraged: deals {mult}x damage.
+foeFx.aegis.name,Κτηνολόγιο: Aegis
+foeFx.aegis.desc,Κτηνολόγιο: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,Κτηνολόγιο: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,Κτηνολόγιο: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,Κτηνολόγιο: Any (Iron / Unarmed)
+bestiary.metal.iron,Κτηνολόγιο: Iron+
+bestiary.metal.steel,Κτηνολόγιο: Steel+
+bestiary.metal.silver,Κτηνολόγιο: Silver+
+bestiary.metal.elven,Κτηνολόγιο: Elven+
+bestiary.metal.dwarven,Κτηνολόγιο: Dwarven+
+bestiary.metal.mithril,Κτηνολόγιο: Mithril+
+bestiary.metal.adamantium,Κτηνολόγιο: Adamantium+
+bestiary.metal.ebony,Κτηνολόγιο: Ebony+
+bestiary.metal.orcish,Κτηνολόγιο: Orcish+
+bestiary.metal.daedric,Κτηνολόγιο: Daedric
+bestiary.group.animal,Κτηνολόγιο: Animal
+bestiary.group.humanoid,Κτηνολόγιο: Humanoid
+bestiary.group.undead,Κτηνολόγιο: Undead
+bestiary.group.daedra,Κτηνολόγιο: Daedra
+bestiary.group.construct,Κτηνολόγιο: Construct
+bestiary.group.class,Κτηνολόγιο: Class / Mortal
+bestiary.group.other,Κτηνολόγιο: Creature
+bestiary.behav.flying,Κτηνολόγιο: Flying
+bestiary.behav.aquatic,Κτηνολόγιο: Aquatic
+bestiary.behav.spectral,Κτηνολόγιο: Spectral
+bestiary.behav.guard,Κτηνολόγιο: Guard
+bestiary.behav.general,Κτηνολόγιο: Terrestrial
+bestiary.tol.immune,Κτηνολόγιο: Immune
+bestiary.tol.resistant,Κτηνολόγιο: Resistant
+bestiary.tol.weak,Κτηνολόγιο: Weak
+bestiary.tol.normal,Κτηνολόγιο: Normal
+bestiary.none,Κανένα
+bestiary.elem.fire,Κτηνολόγιο: Fire
+bestiary.elem.frost,Κτηνολόγιο: Frost
+bestiary.elem.poison,Κτηνολόγιο: Poison
+bestiary.elem.shock,Κτηνολόγιο: Shock
+bestiary.elem.magic,Κτηνολόγιο: Magic
+bestiary.elem.paralysis,Κτηνολόγιο: Paralysis
+bestiary.elem.disease,Κτηνολόγιο: Disease
+bestiary.scalesWithPlayer,Κτηνολόγιο: Scales with player
+bestiary.gearBased,Κτηνολόγιο: Equipped Armor
+bestiary.hp.uninjured,Κτηνολόγιο: Uninjured
+bestiary.hp.lightlyWounded,Κτηνολόγιο: Lightly Wounded
+bestiary.hp.wounded,Κτηνολόγιο: Wounded
+bestiary.hp.nearDeath,Κτηνολόγιο: Near Death
+bestiary.disp.ally,Κτηνολόγιο: Allied
+bestiary.disp.pacified,Κτηνολόγιο: Pacified
+bestiary.disp.hostile,Κτηνολόγιο: Hostile
+bestiary.tierSealed,Κτηνολόγιο: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"Κτηνολόγιο: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,Κυριαρχία
+bestiary.fullDataBadge,Πλήρη δεδομένα
+bestiary.openInBestiary,Κτηνολόγιο
+bestiary.health,Υγεία
+bestiary.bossTraits,Χαρακτηριστικά
+bestiary.activeEffects,Ενεργά εφέ
+bestiary.noActiveEffects,Κτηνολόγιο: No active spell or status effects.
+bestiary.researchTier,Κτηνολόγιο: Research Tier {tier} / 4
+bestiary.studyPtsNext,Κτηνολόγιο: {pts} / {next} Study Pts
+bestiary.studyPtsDone,Κτηνολόγιο: {pts} Study Pts (Mastered)
+bestiary.stat.killed,Κτηνολόγιο: Slain
+bestiary.stat.pacified,Κτηνολόγιο: Pacified
+bestiary.stat.soulTrapped,Κτηνολόγιο: Soul Trapped
+bestiary.stat.harvested,Κτηνολόγιο: Harvested
+bestiary.stat.slainBy,Κτηνολόγιο: Slain By
+bestiary.masteryActive,Κτηνολόγιο: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,Κτηνολόγιο: Tier 1 — Field Notes
+bestiary.field.minMetal,Κτηνολόγιο: Min. Weapon Material
+bestiary.field.level,Κτηνολόγιο: Base Level
+bestiary.field.hpRange,Κτηνολόγιο: Health Range
+bestiary.field.armor,Κτηνολόγιο: Armor Value
+bestiary.field.speed,Κτηνολόγιο: Speed
+bestiary.field.language,Κτηνολόγιο: Pacification Language
+bestiary.tier1Hint,"Κτηνολόγιο: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,Κτηνολόγιο: Tier 2 — Elements & Senses
+bestiary.sense.invis,Κτηνολόγιο: Sees through invisibility
+bestiary.sense.doors,Κτηνολόγιο: Can open doors
+bestiary.senses,Κτηνολόγιο: Senses
+bestiary.tier2Hint,"Κτηνολόγιο: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"Κτηνολόγιο: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,Κτηνολόγιο: Attack Damage
+bestiary.weaponBased,Κτηνολόγιο: Weapon-based
+bestiary.field.soulPts,Κτηνολόγιο: Soul Value
+bestiary.field.lootTable,Κτηνολόγιο: Loot Table
+bestiary.field.spells,Κτηνολόγιο: Known Spells
+bestiary.tier3Hint,"Κτηνολόγιο: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,Κτηνολόγιο: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,Κτηνολόγιο: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,Κτηνολόγιο: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,Κτηνολόγιο: Sightings Across Tamriel ({n})
+bestiary.summary,Κτηνολόγιο: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,Αναζήτηση...
+bestiary.filter.allGroups,Κτηνολόγιο: All Groups
+bestiary.filter.allSources,Κτηνολόγιο: All Sources
+bestiary.filter.allProgress,Κτηνολόγιο: All Status
+bestiary.filter.discovered,Κτηνολόγιο: Discovered
+bestiary.filter.mastered,Κτηνολόγιο: Mastered
+bestiary.filter.unknown,Κτηνολόγιο: Unknown
+bestiary.selectCreature,Κτηνολόγιο: Select a creature to view its dossier.
+bestiary.unknownEntry,"Κτηνολόγιο: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,Κτηνολόγιο: No creatures match these filters.

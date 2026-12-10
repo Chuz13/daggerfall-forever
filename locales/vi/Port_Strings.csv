@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,Kẻ Ngủ Thăng Hoa
 "spellbook.search.clear","Xóa tìm kiếm"
 features.dffSpellTomes.title,Sách Phép Thuật
 features.dffSpellTomes.note,"Sách phép ngẫu nhiên có thể rơi từ kẻ địch (đặc biệt là pháp sư), đống chiến lợi phẩm, rương chứa và hầm ngục nhỏ. Tắt tùy chọn này sẽ ngừng rơi sách mới; sách hiện có và phép đã học vẫn an toàn."
+input.action.tacticalPause,Tạm dừng chiến thuật
+input.action.inspectTarget,Kiểm tra / Sách quái vật
+features.dffFoeEffectIcons.title,Hiệu ứng đang hoạt động (HUD)
+features.dffFoeEffectIcons.note,"Sách quái vật: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,Sách quái vật
+features.dffBestiaryMode.note,"Sách quái vật: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,Kiến thức
+features.dffBestiaryMode.tier.full,Dữ liệu đầy đủ
+features.dffBestiaryMasteryBonus.title,Sách quái vật (+5%)
+features.dffBestiaryMasteryBonus.note,Sách quái vật: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,Kiểm tra
+foe.traitMeta,Đặc tính
+tacticalPause.resume,Tiếp tục
+tacticalPause.hint,Tạm dừng chiến thuật · Kiểm tra: {inspect} · Tiếp tục: {pause}
+tacticalPause.padHint,Tạm dừng chiến thuật · A · Y: Kiểm tra · B: Tiếp tục
+pause.tab.bestiary,Sách quái vật
+inspect.title,Kiểm tra (Sách quái vật)
+inspect.close,Đóng
+foeFx.fortifyAttrVal,Sách quái vật: Raises target {stat} by {n}.
+foeFx.fortifyAttr,Sách quái vật: Raises target {stat}.
+foeFx.drainAttrVal,Sách quái vật: Lowers target {stat} by {n}.
+foeFx.drainAttr,Sách quái vật: Lowers target {stat}.
+foeFx.transferAttr,Sách quái vật: Drains {stat} from the target.
+foeFx.contDmg,Sách quái vật: Deals health damage every round.
+foeFx.contFat,Sách quái vật: Drains fatigue every round.
+foeFx.contMp,Sách quái vật: Drains magicka every round.
+foeFx.regen,Sách quái vật: Restores target health every round.
+foeFx.paralyze,Sách quái vật: Target cannot move or act.
+foeFx.shieldVal,Sách quái vật: Absorbs {n} more damage.
+foeFx.shield,Sách quái vật: Absorbs incoming damage.
+foeFx.elemResist,Sách quái vật: Resists {elem}{chance}.
+foeFx.chameleon,Sách quái vật: Target blends into surroundings.
+foeFx.invis,Sách quái vật: Target is invisible.
+foeFx.shade,Sách quái vật: Target is veiled in shadow.
+foeFx.freeAction,Sách quái vật: Target cannot be paralyzed.
+foeFx.silenced,Sách quái vật: Target cannot cast spells.
+foeFx.soulTrap,"Sách quái vật: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,Sách quái vật: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,Sách quái vật: Reflects incoming spells.
+foeFx.moreTitle,Sách quái vật: More effects
+foeFx.moreMeta,Sách quái vật: Status
+foeFx.moreLine,Sách quái vật: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,Sách quái vật: Enemy Buff
+foeFx.metaDebuff,Sách quái vật: Enemy Debuff
+foeFx.metaStatus,Sách quái vật: Status
+foeFx.permanent,Sách quái vật: Permanent
+foeFx.remaining,Sách quái vật: Remaining: {time}
+foeFx.unnamedSpell,Sách quái vật: Spell Effect
+foeFx.bleed.name,Sách quái vật: Bleeding
+foeFx.bleed.desc,Sách quái vật: Losing health every tick from deep wounds.
+foeFx.poison.name,Sách quái vật: Poisoned
+foeFx.poison.desc,Sách quái vật: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,Sách quái vật: Diseased
+foeFx.disease.desc,Sách quái vật: Afflicted by a debilitating disease.
+foeFx.staggered.name,Sách quái vật: Staggered
+foeFx.staggered.desc,Sách quái vật: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,Sách quái vật: Pacified
+foeFx.pacified.desc,Sách quái vật: Will not attack unless provoked.
+foeFx.wrathful.name,Sách quái vật: Wrathful
+foeFx.wrathful.desc,Sách quái vật: Enraged: deals {mult}x damage.
+foeFx.aegis.name,Sách quái vật: Aegis
+foeFx.aegis.desc,Sách quái vật: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,Sách quái vật: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,Sách quái vật: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,Sách quái vật: Any (Iron / Unarmed)
+bestiary.metal.iron,Sách quái vật: Iron+
+bestiary.metal.steel,Sách quái vật: Steel+
+bestiary.metal.silver,Sách quái vật: Silver+
+bestiary.metal.elven,Sách quái vật: Elven+
+bestiary.metal.dwarven,Sách quái vật: Dwarven+
+bestiary.metal.mithril,Sách quái vật: Mithril+
+bestiary.metal.adamantium,Sách quái vật: Adamantium+
+bestiary.metal.ebony,Sách quái vật: Ebony+
+bestiary.metal.orcish,Sách quái vật: Orcish+
+bestiary.metal.daedric,Sách quái vật: Daedric
+bestiary.group.animal,Sách quái vật: Animal
+bestiary.group.humanoid,Sách quái vật: Humanoid
+bestiary.group.undead,Sách quái vật: Undead
+bestiary.group.daedra,Sách quái vật: Daedra
+bestiary.group.construct,Sách quái vật: Construct
+bestiary.group.class,Sách quái vật: Class / Mortal
+bestiary.group.other,Sách quái vật: Creature
+bestiary.behav.flying,Sách quái vật: Flying
+bestiary.behav.aquatic,Sách quái vật: Aquatic
+bestiary.behav.spectral,Sách quái vật: Spectral
+bestiary.behav.guard,Sách quái vật: Guard
+bestiary.behav.general,Sách quái vật: Terrestrial
+bestiary.tol.immune,Sách quái vật: Immune
+bestiary.tol.resistant,Sách quái vật: Resistant
+bestiary.tol.weak,Sách quái vật: Weak
+bestiary.tol.normal,Sách quái vật: Normal
+bestiary.none,Không
+bestiary.elem.fire,Sách quái vật: Fire
+bestiary.elem.frost,Sách quái vật: Frost
+bestiary.elem.poison,Sách quái vật: Poison
+bestiary.elem.shock,Sách quái vật: Shock
+bestiary.elem.magic,Sách quái vật: Magic
+bestiary.elem.paralysis,Sách quái vật: Paralysis
+bestiary.elem.disease,Sách quái vật: Disease
+bestiary.scalesWithPlayer,Sách quái vật: Scales with player
+bestiary.gearBased,Sách quái vật: Equipped Armor
+bestiary.hp.uninjured,Sách quái vật: Uninjured
+bestiary.hp.lightlyWounded,Sách quái vật: Lightly Wounded
+bestiary.hp.wounded,Sách quái vật: Wounded
+bestiary.hp.nearDeath,Sách quái vật: Near Death
+bestiary.disp.ally,Sách quái vật: Allied
+bestiary.disp.pacified,Sách quái vật: Pacified
+bestiary.disp.hostile,Sách quái vật: Hostile
+bestiary.tierSealed,Sách quái vật: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"Sách quái vật: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,Thành thạo
+bestiary.fullDataBadge,Dữ liệu đầy đủ
+bestiary.openInBestiary,Sách quái vật
+bestiary.health,Máu
+bestiary.bossTraits,Đặc tính
+bestiary.activeEffects,Hiệu ứng đang hoạt động
+bestiary.noActiveEffects,Sách quái vật: No active spell or status effects.
+bestiary.researchTier,Sách quái vật: Research Tier {tier} / 4
+bestiary.studyPtsNext,Sách quái vật: {pts} / {next} Study Pts
+bestiary.studyPtsDone,Sách quái vật: {pts} Study Pts (Mastered)
+bestiary.stat.killed,Sách quái vật: Slain
+bestiary.stat.pacified,Sách quái vật: Pacified
+bestiary.stat.soulTrapped,Sách quái vật: Soul Trapped
+bestiary.stat.harvested,Sách quái vật: Harvested
+bestiary.stat.slainBy,Sách quái vật: Slain By
+bestiary.masteryActive,Sách quái vật: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,Sách quái vật: Tier 1 — Field Notes
+bestiary.field.minMetal,Sách quái vật: Min. Weapon Material
+bestiary.field.level,Sách quái vật: Base Level
+bestiary.field.hpRange,Sách quái vật: Health Range
+bestiary.field.armor,Sách quái vật: Armor Value
+bestiary.field.speed,Sách quái vật: Speed
+bestiary.field.language,Sách quái vật: Pacification Language
+bestiary.tier1Hint,"Sách quái vật: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,Sách quái vật: Tier 2 — Elements & Senses
+bestiary.sense.invis,Sách quái vật: Sees through invisibility
+bestiary.sense.doors,Sách quái vật: Can open doors
+bestiary.senses,Sách quái vật: Senses
+bestiary.tier2Hint,"Sách quái vật: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"Sách quái vật: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,Sách quái vật: Attack Damage
+bestiary.weaponBased,Sách quái vật: Weapon-based
+bestiary.field.soulPts,Sách quái vật: Soul Value
+bestiary.field.lootTable,Sách quái vật: Loot Table
+bestiary.field.spells,Sách quái vật: Known Spells
+bestiary.tier3Hint,"Sách quái vật: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,Sách quái vật: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,Sách quái vật: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,Sách quái vật: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,Sách quái vật: Sightings Across Tamriel ({n})
+bestiary.summary,Sách quái vật: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,Tìm kiếm...
+bestiary.filter.allGroups,Sách quái vật: All Groups
+bestiary.filter.allSources,Sách quái vật: All Sources
+bestiary.filter.allProgress,Sách quái vật: All Status
+bestiary.filter.discovered,Sách quái vật: Discovered
+bestiary.filter.mastered,Sách quái vật: Mastered
+bestiary.filter.unknown,Sách quái vật: Unknown
+bestiary.selectCreature,Sách quái vật: Select a creature to view its dossier.
+bestiary.unknownEntry,"Sách quái vật: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,Sách quái vật: No creatures match these filters.

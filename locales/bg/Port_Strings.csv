@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,Възнесен спящ
 "spellbook.search.clear","Изчисти търсенето"
 features.dffSpellTomes.title,Книги за заклинания
 features.dffSpellTomes.note,"Случайни книги за заклинания могат да падат от врагове (особено магове), купчини плячка, контейнери и мини-подземия. Изключването спира новите находки; наличните книги и научените заклинания остават непокътнати."
+input.action.tacticalPause,Тактическа пауза
+input.action.inspectTarget,Преглед / Бестиарий
+features.dffFoeEffectIcons.title,Активни ефекти (HUD)
+features.dffFoeEffectIcons.note,"Бестиарий: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,Бестиарий
+features.dffBestiaryMode.note,"Бестиарий: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,Знания
+features.dffBestiaryMode.tier.full,Пълни данни
+features.dffBestiaryMasteryBonus.title,Бестиарий (+5%)
+features.dffBestiaryMasteryBonus.note,Бестиарий: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,Преглед
+foe.traitMeta,Черти
+tacticalPause.resume,Продължи
+tacticalPause.hint,Тактическа пауза · Преглед: {inspect} · Продължи: {pause}
+tacticalPause.padHint,Тактическа пауза · A · Y: Преглед · B: Продължи
+pause.tab.bestiary,Бестиарий
+inspect.title,Преглед (Бестиарий)
+inspect.close,Затвори
+foeFx.fortifyAttrVal,Бестиарий: Raises target {stat} by {n}.
+foeFx.fortifyAttr,Бестиарий: Raises target {stat}.
+foeFx.drainAttrVal,Бестиарий: Lowers target {stat} by {n}.
+foeFx.drainAttr,Бестиарий: Lowers target {stat}.
+foeFx.transferAttr,Бестиарий: Drains {stat} from the target.
+foeFx.contDmg,Бестиарий: Deals health damage every round.
+foeFx.contFat,Бестиарий: Drains fatigue every round.
+foeFx.contMp,Бестиарий: Drains magicka every round.
+foeFx.regen,Бестиарий: Restores target health every round.
+foeFx.paralyze,Бестиарий: Target cannot move or act.
+foeFx.shieldVal,Бестиарий: Absorbs {n} more damage.
+foeFx.shield,Бестиарий: Absorbs incoming damage.
+foeFx.elemResist,Бестиарий: Resists {elem}{chance}.
+foeFx.chameleon,Бестиарий: Target blends into surroundings.
+foeFx.invis,Бестиарий: Target is invisible.
+foeFx.shade,Бестиарий: Target is veiled in shadow.
+foeFx.freeAction,Бестиарий: Target cannot be paralyzed.
+foeFx.silenced,Бестиарий: Target cannot cast spells.
+foeFx.soulTrap,"Бестиарий: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,Бестиарий: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,Бестиарий: Reflects incoming spells.
+foeFx.moreTitle,Бестиарий: More effects
+foeFx.moreMeta,Бестиарий: Status
+foeFx.moreLine,Бестиарий: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,Бестиарий: Enemy Buff
+foeFx.metaDebuff,Бестиарий: Enemy Debuff
+foeFx.metaStatus,Бестиарий: Status
+foeFx.permanent,Бестиарий: Permanent
+foeFx.remaining,Бестиарий: Remaining: {time}
+foeFx.unnamedSpell,Бестиарий: Spell Effect
+foeFx.bleed.name,Бестиарий: Bleeding
+foeFx.bleed.desc,Бестиарий: Losing health every tick from deep wounds.
+foeFx.poison.name,Бестиарий: Poisoned
+foeFx.poison.desc,Бестиарий: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,Бестиарий: Diseased
+foeFx.disease.desc,Бестиарий: Afflicted by a debilitating disease.
+foeFx.staggered.name,Бестиарий: Staggered
+foeFx.staggered.desc,Бестиарий: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,Бестиарий: Pacified
+foeFx.pacified.desc,Бестиарий: Will not attack unless provoked.
+foeFx.wrathful.name,Бестиарий: Wrathful
+foeFx.wrathful.desc,Бестиарий: Enraged: deals {mult}x damage.
+foeFx.aegis.name,Бестиарий: Aegis
+foeFx.aegis.desc,Бестиарий: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,Бестиарий: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,Бестиарий: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,Бестиарий: Any (Iron / Unarmed)
+bestiary.metal.iron,Бестиарий: Iron+
+bestiary.metal.steel,Бестиарий: Steel+
+bestiary.metal.silver,Бестиарий: Silver+
+bestiary.metal.elven,Бестиарий: Elven+
+bestiary.metal.dwarven,Бестиарий: Dwarven+
+bestiary.metal.mithril,Бестиарий: Mithril+
+bestiary.metal.adamantium,Бестиарий: Adamantium+
+bestiary.metal.ebony,Бестиарий: Ebony+
+bestiary.metal.orcish,Бестиарий: Orcish+
+bestiary.metal.daedric,Бестиарий: Daedric
+bestiary.group.animal,Бестиарий: Animal
+bestiary.group.humanoid,Бестиарий: Humanoid
+bestiary.group.undead,Бестиарий: Undead
+bestiary.group.daedra,Бестиарий: Daedra
+bestiary.group.construct,Бестиарий: Construct
+bestiary.group.class,Бестиарий: Class / Mortal
+bestiary.group.other,Бестиарий: Creature
+bestiary.behav.flying,Бестиарий: Flying
+bestiary.behav.aquatic,Бестиарий: Aquatic
+bestiary.behav.spectral,Бестиарий: Spectral
+bestiary.behav.guard,Бестиарий: Guard
+bestiary.behav.general,Бестиарий: Terrestrial
+bestiary.tol.immune,Бестиарий: Immune
+bestiary.tol.resistant,Бестиарий: Resistant
+bestiary.tol.weak,Бестиарий: Weak
+bestiary.tol.normal,Бестиарий: Normal
+bestiary.none,Няма
+bestiary.elem.fire,Бестиарий: Fire
+bestiary.elem.frost,Бестиарий: Frost
+bestiary.elem.poison,Бестиарий: Poison
+bestiary.elem.shock,Бестиарий: Shock
+bestiary.elem.magic,Бестиарий: Magic
+bestiary.elem.paralysis,Бестиарий: Paralysis
+bestiary.elem.disease,Бестиарий: Disease
+bestiary.scalesWithPlayer,Бестиарий: Scales with player
+bestiary.gearBased,Бестиарий: Equipped Armor
+bestiary.hp.uninjured,Бестиарий: Uninjured
+bestiary.hp.lightlyWounded,Бестиарий: Lightly Wounded
+bestiary.hp.wounded,Бестиарий: Wounded
+bestiary.hp.nearDeath,Бестиарий: Near Death
+bestiary.disp.ally,Бестиарий: Allied
+bestiary.disp.pacified,Бестиарий: Pacified
+bestiary.disp.hostile,Бестиарий: Hostile
+bestiary.tierSealed,Бестиарий: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"Бестиарий: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,Овладяно
+bestiary.fullDataBadge,Пълни данни
+bestiary.openInBestiary,Бестиарий
+bestiary.health,Здраве
+bestiary.bossTraits,Черти
+bestiary.activeEffects,Активни ефекти
+bestiary.noActiveEffects,Бестиарий: No active spell or status effects.
+bestiary.researchTier,Бестиарий: Research Tier {tier} / 4
+bestiary.studyPtsNext,Бестиарий: {pts} / {next} Study Pts
+bestiary.studyPtsDone,Бестиарий: {pts} Study Pts (Mastered)
+bestiary.stat.killed,Бестиарий: Slain
+bestiary.stat.pacified,Бестиарий: Pacified
+bestiary.stat.soulTrapped,Бестиарий: Soul Trapped
+bestiary.stat.harvested,Бестиарий: Harvested
+bestiary.stat.slainBy,Бестиарий: Slain By
+bestiary.masteryActive,Бестиарий: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,Бестиарий: Tier 1 — Field Notes
+bestiary.field.minMetal,Бестиарий: Min. Weapon Material
+bestiary.field.level,Бестиарий: Base Level
+bestiary.field.hpRange,Бестиарий: Health Range
+bestiary.field.armor,Бестиарий: Armor Value
+bestiary.field.speed,Бестиарий: Speed
+bestiary.field.language,Бестиарий: Pacification Language
+bestiary.tier1Hint,"Бестиарий: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,Бестиарий: Tier 2 — Elements & Senses
+bestiary.sense.invis,Бестиарий: Sees through invisibility
+bestiary.sense.doors,Бестиарий: Can open doors
+bestiary.senses,Бестиарий: Senses
+bestiary.tier2Hint,"Бестиарий: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"Бестиарий: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,Бестиарий: Attack Damage
+bestiary.weaponBased,Бестиарий: Weapon-based
+bestiary.field.soulPts,Бестиарий: Soul Value
+bestiary.field.lootTable,Бестиарий: Loot Table
+bestiary.field.spells,Бестиарий: Known Spells
+bestiary.tier3Hint,"Бестиарий: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,Бестиарий: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,Бестиарий: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,Бестиарий: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,Бестиарий: Sightings Across Tamriel ({n})
+bestiary.summary,Бестиарий: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,Търсене...
+bestiary.filter.allGroups,Бестиарий: All Groups
+bestiary.filter.allSources,Бестиарий: All Sources
+bestiary.filter.allProgress,Бестиарий: All Status
+bestiary.filter.discovered,Бестиарий: Discovered
+bestiary.filter.mastered,Бестиарий: Mastered
+bestiary.filter.unknown,Бестиарий: Unknown
+bestiary.selectCreature,Бестиарий: Select a creature to view its dossier.
+bestiary.unknownEntry,"Бестиарий: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,Бестиарий: No creatures match these filters.

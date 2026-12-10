@@ -1876,7 +1876,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     const feet = collider ? floorLanding(collider, [f.ai.feet[0], f.ai.feet[1] + 0.1, f.ai.feet[2]]) : [f.ai.feet[0], f.ai.feet[1], f.ai.feet[2]];
     // AUDIT (2026-10-02): ITS SOUL - the kill door's X5 trap and V3 Star, which the yield ran ahead of: an execution is a
     // death, and a trap that finds no gem cannot refuse the one the player chose
-    const trap = attemptSoulTrap(f.entity, f.mobileType, playerEntity.items, Math.random());
+    const trap = attemptSoulTrap(f.entity, f.mobileType, playerEntity.items, Math.random(), { player: playerEntity });
     if (trap.alert && trap.alert !== 'trapNoneEmpty') say?.(SOUL_TRAP_TEXT[trap.alert]);
     if (!isClassEnemyId(f.mobileType) && isAzurasStarEquipped(playerEntity) && fillEmptyTrap(playerEntity.items, f.mobileType, { azurasStarOnly: true })) say?.(SOUL_TRAP_TEXT.trapSuccess);
     reportPlayerKill(f.entity, { kind: 'melee' });   // SET2: a kill of mine

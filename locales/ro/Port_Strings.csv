@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,Adormit Înălțat
 "spellbook.search.clear","Șterge căutarea"
 features.dffSpellTomes.title,Tomuri de vrăji
 features.dffSpellTomes.note,"Tomuri aleatorii de vrăji pot pica de la inamici (mai ales magi), grămezi de pradă, containere și mini-temnițe. Dezactivarea oprește noile apariții; tomurile existente și vrăjile învățate rămân în siguranță."
+input.action.tacticalPause,Pauză tactică
+input.action.inspectTarget,Inspectează / Bestiar
+features.dffFoeEffectIcons.title,Efecte active (HUD)
+features.dffFoeEffectIcons.note,"Bestiar: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,Bestiar
+features.dffBestiaryMode.note,"Bestiar: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,Cunoștințe
+features.dffBestiaryMode.tier.full,Date complete
+features.dffBestiaryMasteryBonus.title,Bestiar (+5%)
+features.dffBestiaryMasteryBonus.note,Bestiar: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,Inspectează
+foe.traitMeta,Trăsături
+tacticalPause.resume,Continuă
+tacticalPause.hint,Pauză tactică · Inspectează: {inspect} · Continuă: {pause}
+tacticalPause.padHint,Pauză tactică · A · Y: Inspectează · B: Continuă
+pause.tab.bestiary,Bestiar
+inspect.title,Inspectează (Bestiar)
+inspect.close,Închide
+foeFx.fortifyAttrVal,Bestiar: Raises target {stat} by {n}.
+foeFx.fortifyAttr,Bestiar: Raises target {stat}.
+foeFx.drainAttrVal,Bestiar: Lowers target {stat} by {n}.
+foeFx.drainAttr,Bestiar: Lowers target {stat}.
+foeFx.transferAttr,Bestiar: Drains {stat} from the target.
+foeFx.contDmg,Bestiar: Deals health damage every round.
+foeFx.contFat,Bestiar: Drains fatigue every round.
+foeFx.contMp,Bestiar: Drains magicka every round.
+foeFx.regen,Bestiar: Restores target health every round.
+foeFx.paralyze,Bestiar: Target cannot move or act.
+foeFx.shieldVal,Bestiar: Absorbs {n} more damage.
+foeFx.shield,Bestiar: Absorbs incoming damage.
+foeFx.elemResist,Bestiar: Resists {elem}{chance}.
+foeFx.chameleon,Bestiar: Target blends into surroundings.
+foeFx.invis,Bestiar: Target is invisible.
+foeFx.shade,Bestiar: Target is veiled in shadow.
+foeFx.freeAction,Bestiar: Target cannot be paralyzed.
+foeFx.silenced,Bestiar: Target cannot cast spells.
+foeFx.soulTrap,"Bestiar: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,Bestiar: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,Bestiar: Reflects incoming spells.
+foeFx.moreTitle,Bestiar: More effects
+foeFx.moreMeta,Bestiar: Status
+foeFx.moreLine,Bestiar: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,Bestiar: Enemy Buff
+foeFx.metaDebuff,Bestiar: Enemy Debuff
+foeFx.metaStatus,Bestiar: Status
+foeFx.permanent,Bestiar: Permanent
+foeFx.remaining,Bestiar: Remaining: {time}
+foeFx.unnamedSpell,Bestiar: Spell Effect
+foeFx.bleed.name,Bestiar: Bleeding
+foeFx.bleed.desc,Bestiar: Losing health every tick from deep wounds.
+foeFx.poison.name,Bestiar: Poisoned
+foeFx.poison.desc,Bestiar: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,Bestiar: Diseased
+foeFx.disease.desc,Bestiar: Afflicted by a debilitating disease.
+foeFx.staggered.name,Bestiar: Staggered
+foeFx.staggered.desc,Bestiar: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,Bestiar: Pacified
+foeFx.pacified.desc,Bestiar: Will not attack unless provoked.
+foeFx.wrathful.name,Bestiar: Wrathful
+foeFx.wrathful.desc,Bestiar: Enraged: deals {mult}x damage.
+foeFx.aegis.name,Bestiar: Aegis
+foeFx.aegis.desc,Bestiar: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,Bestiar: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,Bestiar: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,Bestiar: Any (Iron / Unarmed)
+bestiary.metal.iron,Bestiar: Iron+
+bestiary.metal.steel,Bestiar: Steel+
+bestiary.metal.silver,Bestiar: Silver+
+bestiary.metal.elven,Bestiar: Elven+
+bestiary.metal.dwarven,Bestiar: Dwarven+
+bestiary.metal.mithril,Bestiar: Mithril+
+bestiary.metal.adamantium,Bestiar: Adamantium+
+bestiary.metal.ebony,Bestiar: Ebony+
+bestiary.metal.orcish,Bestiar: Orcish+
+bestiary.metal.daedric,Bestiar: Daedric
+bestiary.group.animal,Bestiar: Animal
+bestiary.group.humanoid,Bestiar: Humanoid
+bestiary.group.undead,Bestiar: Undead
+bestiary.group.daedra,Bestiar: Daedra
+bestiary.group.construct,Bestiar: Construct
+bestiary.group.class,Bestiar: Class / Mortal
+bestiary.group.other,Bestiar: Creature
+bestiary.behav.flying,Bestiar: Flying
+bestiary.behav.aquatic,Bestiar: Aquatic
+bestiary.behav.spectral,Bestiar: Spectral
+bestiary.behav.guard,Bestiar: Guard
+bestiary.behav.general,Bestiar: Terrestrial
+bestiary.tol.immune,Bestiar: Immune
+bestiary.tol.resistant,Bestiar: Resistant
+bestiary.tol.weak,Bestiar: Weak
+bestiary.tol.normal,Bestiar: Normal
+bestiary.none,Niciuna
+bestiary.elem.fire,Bestiar: Fire
+bestiary.elem.frost,Bestiar: Frost
+bestiary.elem.poison,Bestiar: Poison
+bestiary.elem.shock,Bestiar: Shock
+bestiary.elem.magic,Bestiar: Magic
+bestiary.elem.paralysis,Bestiar: Paralysis
+bestiary.elem.disease,Bestiar: Disease
+bestiary.scalesWithPlayer,Bestiar: Scales with player
+bestiary.gearBased,Bestiar: Equipped Armor
+bestiary.hp.uninjured,Bestiar: Uninjured
+bestiary.hp.lightlyWounded,Bestiar: Lightly Wounded
+bestiary.hp.wounded,Bestiar: Wounded
+bestiary.hp.nearDeath,Bestiar: Near Death
+bestiary.disp.ally,Bestiar: Allied
+bestiary.disp.pacified,Bestiar: Pacified
+bestiary.disp.hostile,Bestiar: Hostile
+bestiary.tierSealed,Bestiar: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"Bestiar: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,Stăpânit
+bestiary.fullDataBadge,Date complete
+bestiary.openInBestiary,Bestiar
+bestiary.health,Sănătate
+bestiary.bossTraits,Trăsături
+bestiary.activeEffects,Efecte active
+bestiary.noActiveEffects,Bestiar: No active spell or status effects.
+bestiary.researchTier,Bestiar: Research Tier {tier} / 4
+bestiary.studyPtsNext,Bestiar: {pts} / {next} Study Pts
+bestiary.studyPtsDone,Bestiar: {pts} Study Pts (Mastered)
+bestiary.stat.killed,Bestiar: Slain
+bestiary.stat.pacified,Bestiar: Pacified
+bestiary.stat.soulTrapped,Bestiar: Soul Trapped
+bestiary.stat.harvested,Bestiar: Harvested
+bestiary.stat.slainBy,Bestiar: Slain By
+bestiary.masteryActive,Bestiar: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,Bestiar: Tier 1 — Field Notes
+bestiary.field.minMetal,Bestiar: Min. Weapon Material
+bestiary.field.level,Bestiar: Base Level
+bestiary.field.hpRange,Bestiar: Health Range
+bestiary.field.armor,Bestiar: Armor Value
+bestiary.field.speed,Bestiar: Speed
+bestiary.field.language,Bestiar: Pacification Language
+bestiary.tier1Hint,"Bestiar: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,Bestiar: Tier 2 — Elements & Senses
+bestiary.sense.invis,Bestiar: Sees through invisibility
+bestiary.sense.doors,Bestiar: Can open doors
+bestiary.senses,Bestiar: Senses
+bestiary.tier2Hint,"Bestiar: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"Bestiar: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,Bestiar: Attack Damage
+bestiary.weaponBased,Bestiar: Weapon-based
+bestiary.field.soulPts,Bestiar: Soul Value
+bestiary.field.lootTable,Bestiar: Loot Table
+bestiary.field.spells,Bestiar: Known Spells
+bestiary.tier3Hint,"Bestiar: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,Bestiar: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,Bestiar: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,Bestiar: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,Bestiar: Sightings Across Tamriel ({n})
+bestiary.summary,Bestiar: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,Caută...
+bestiary.filter.allGroups,Bestiar: All Groups
+bestiary.filter.allSources,Bestiar: All Sources
+bestiary.filter.allProgress,Bestiar: All Status
+bestiary.filter.discovered,Bestiar: Discovered
+bestiary.filter.mastered,Bestiar: Mastered
+bestiary.filter.unknown,Bestiar: Unknown
+bestiary.selectCreature,Bestiar: Select a creature to view its dossier.
+bestiary.unknownEntry,"Bestiar: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,Bestiar: No creatures match these filters.

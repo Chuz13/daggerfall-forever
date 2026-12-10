@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,Ylennyt nukkuja
 "spellbook.search.clear","Tyhjennä haku"
 features.dffSpellTomes.title,Loitsukirjat
 features.dffSpellTomes.note,"Satunnaisia loitsukirjoja voi pudota vihollisilta (erityisesti maageilta), saaliskasoista, säiliöistä ja miniluolastoista. Poistaminen käytöstä estää uudet löydöt; olemassa olevat kirjat ja opitut loitsut pysyvät tallessa."
+input.action.tacticalPause,Taktinen tauko
+input.action.inspectTarget,Tarkastele / Bestiaario
+features.dffFoeEffectIcons.title,Aktiiviset tehosteet (HUD)
+features.dffFoeEffectIcons.note,"Bestiaario: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,Bestiaario
+features.dffBestiaryMode.note,"Bestiaario: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,Tieto
+features.dffBestiaryMode.tier.full,Täydet tiedot
+features.dffBestiaryMasteryBonus.title,Bestiaario (+5%)
+features.dffBestiaryMasteryBonus.note,Bestiaario: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,Tarkastele
+foe.traitMeta,Piirteet
+tacticalPause.resume,Jatka
+tacticalPause.hint,Taktinen tauko · Tarkastele: {inspect} · Jatka: {pause}
+tacticalPause.padHint,Taktinen tauko · A · Y: Tarkastele · B: Jatka
+pause.tab.bestiary,Bestiaario
+inspect.title,Tarkastele (Bestiaario)
+inspect.close,Sulje
+foeFx.fortifyAttrVal,Bestiaario: Raises target {stat} by {n}.
+foeFx.fortifyAttr,Bestiaario: Raises target {stat}.
+foeFx.drainAttrVal,Bestiaario: Lowers target {stat} by {n}.
+foeFx.drainAttr,Bestiaario: Lowers target {stat}.
+foeFx.transferAttr,Bestiaario: Drains {stat} from the target.
+foeFx.contDmg,Bestiaario: Deals health damage every round.
+foeFx.contFat,Bestiaario: Drains fatigue every round.
+foeFx.contMp,Bestiaario: Drains magicka every round.
+foeFx.regen,Bestiaario: Restores target health every round.
+foeFx.paralyze,Bestiaario: Target cannot move or act.
+foeFx.shieldVal,Bestiaario: Absorbs {n} more damage.
+foeFx.shield,Bestiaario: Absorbs incoming damage.
+foeFx.elemResist,Bestiaario: Resists {elem}{chance}.
+foeFx.chameleon,Bestiaario: Target blends into surroundings.
+foeFx.invis,Bestiaario: Target is invisible.
+foeFx.shade,Bestiaario: Target is veiled in shadow.
+foeFx.freeAction,Bestiaario: Target cannot be paralyzed.
+foeFx.silenced,Bestiaario: Target cannot cast spells.
+foeFx.soulTrap,"Bestiaario: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,Bestiaario: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,Bestiaario: Reflects incoming spells.
+foeFx.moreTitle,Bestiaario: More effects
+foeFx.moreMeta,Bestiaario: Status
+foeFx.moreLine,Bestiaario: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,Bestiaario: Enemy Buff
+foeFx.metaDebuff,Bestiaario: Enemy Debuff
+foeFx.metaStatus,Bestiaario: Status
+foeFx.permanent,Bestiaario: Permanent
+foeFx.remaining,Bestiaario: Remaining: {time}
+foeFx.unnamedSpell,Bestiaario: Spell Effect
+foeFx.bleed.name,Bestiaario: Bleeding
+foeFx.bleed.desc,Bestiaario: Losing health every tick from deep wounds.
+foeFx.poison.name,Bestiaario: Poisoned
+foeFx.poison.desc,Bestiaario: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,Bestiaario: Diseased
+foeFx.disease.desc,Bestiaario: Afflicted by a debilitating disease.
+foeFx.staggered.name,Bestiaario: Staggered
+foeFx.staggered.desc,Bestiaario: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,Bestiaario: Pacified
+foeFx.pacified.desc,Bestiaario: Will not attack unless provoked.
+foeFx.wrathful.name,Bestiaario: Wrathful
+foeFx.wrathful.desc,Bestiaario: Enraged: deals {mult}x damage.
+foeFx.aegis.name,Bestiaario: Aegis
+foeFx.aegis.desc,Bestiaario: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,Bestiaario: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,Bestiaario: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,Bestiaario: Any (Iron / Unarmed)
+bestiary.metal.iron,Bestiaario: Iron+
+bestiary.metal.steel,Bestiaario: Steel+
+bestiary.metal.silver,Bestiaario: Silver+
+bestiary.metal.elven,Bestiaario: Elven+
+bestiary.metal.dwarven,Bestiaario: Dwarven+
+bestiary.metal.mithril,Bestiaario: Mithril+
+bestiary.metal.adamantium,Bestiaario: Adamantium+
+bestiary.metal.ebony,Bestiaario: Ebony+
+bestiary.metal.orcish,Bestiaario: Orcish+
+bestiary.metal.daedric,Bestiaario: Daedric
+bestiary.group.animal,Bestiaario: Animal
+bestiary.group.humanoid,Bestiaario: Humanoid
+bestiary.group.undead,Bestiaario: Undead
+bestiary.group.daedra,Bestiaario: Daedra
+bestiary.group.construct,Bestiaario: Construct
+bestiary.group.class,Bestiaario: Class / Mortal
+bestiary.group.other,Bestiaario: Creature
+bestiary.behav.flying,Bestiaario: Flying
+bestiary.behav.aquatic,Bestiaario: Aquatic
+bestiary.behav.spectral,Bestiaario: Spectral
+bestiary.behav.guard,Bestiaario: Guard
+bestiary.behav.general,Bestiaario: Terrestrial
+bestiary.tol.immune,Bestiaario: Immune
+bestiary.tol.resistant,Bestiaario: Resistant
+bestiary.tol.weak,Bestiaario: Weak
+bestiary.tol.normal,Bestiaario: Normal
+bestiary.none,Ei mitään
+bestiary.elem.fire,Bestiaario: Fire
+bestiary.elem.frost,Bestiaario: Frost
+bestiary.elem.poison,Bestiaario: Poison
+bestiary.elem.shock,Bestiaario: Shock
+bestiary.elem.magic,Bestiaario: Magic
+bestiary.elem.paralysis,Bestiaario: Paralysis
+bestiary.elem.disease,Bestiaario: Disease
+bestiary.scalesWithPlayer,Bestiaario: Scales with player
+bestiary.gearBased,Bestiaario: Equipped Armor
+bestiary.hp.uninjured,Bestiaario: Uninjured
+bestiary.hp.lightlyWounded,Bestiaario: Lightly Wounded
+bestiary.hp.wounded,Bestiaario: Wounded
+bestiary.hp.nearDeath,Bestiaario: Near Death
+bestiary.disp.ally,Bestiaario: Allied
+bestiary.disp.pacified,Bestiaario: Pacified
+bestiary.disp.hostile,Bestiaario: Hostile
+bestiary.tierSealed,Bestiaario: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"Bestiaario: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,Hallittu
+bestiary.fullDataBadge,Täydet tiedot
+bestiary.openInBestiary,Bestiaario
+bestiary.health,Terveys
+bestiary.bossTraits,Piirteet
+bestiary.activeEffects,Aktiiviset tehosteet
+bestiary.noActiveEffects,Bestiaario: No active spell or status effects.
+bestiary.researchTier,Bestiaario: Research Tier {tier} / 4
+bestiary.studyPtsNext,Bestiaario: {pts} / {next} Study Pts
+bestiary.studyPtsDone,Bestiaario: {pts} Study Pts (Mastered)
+bestiary.stat.killed,Bestiaario: Slain
+bestiary.stat.pacified,Bestiaario: Pacified
+bestiary.stat.soulTrapped,Bestiaario: Soul Trapped
+bestiary.stat.harvested,Bestiaario: Harvested
+bestiary.stat.slainBy,Bestiaario: Slain By
+bestiary.masteryActive,Bestiaario: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,Bestiaario: Tier 1 — Field Notes
+bestiary.field.minMetal,Bestiaario: Min. Weapon Material
+bestiary.field.level,Bestiaario: Base Level
+bestiary.field.hpRange,Bestiaario: Health Range
+bestiary.field.armor,Bestiaario: Armor Value
+bestiary.field.speed,Bestiaario: Speed
+bestiary.field.language,Bestiaario: Pacification Language
+bestiary.tier1Hint,"Bestiaario: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,Bestiaario: Tier 2 — Elements & Senses
+bestiary.sense.invis,Bestiaario: Sees through invisibility
+bestiary.sense.doors,Bestiaario: Can open doors
+bestiary.senses,Bestiaario: Senses
+bestiary.tier2Hint,"Bestiaario: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"Bestiaario: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,Bestiaario: Attack Damage
+bestiary.weaponBased,Bestiaario: Weapon-based
+bestiary.field.soulPts,Bestiaario: Soul Value
+bestiary.field.lootTable,Bestiaario: Loot Table
+bestiary.field.spells,Bestiaario: Known Spells
+bestiary.tier3Hint,"Bestiaario: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,Bestiaario: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,Bestiaario: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,Bestiaario: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,Bestiaario: Sightings Across Tamriel ({n})
+bestiary.summary,Bestiaario: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,Hae...
+bestiary.filter.allGroups,Bestiaario: All Groups
+bestiary.filter.allSources,Bestiaario: All Sources
+bestiary.filter.allProgress,Bestiaario: All Status
+bestiary.filter.discovered,Bestiaario: Discovered
+bestiary.filter.mastered,Bestiaario: Mastered
+bestiary.filter.unknown,Bestiaario: Unknown
+bestiary.selectCreature,Bestiaario: Select a creature to view its dossier.
+bestiary.unknownEntry,"Bestiaario: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,Bestiaario: No creatures match these filters.

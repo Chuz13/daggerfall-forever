@@ -110,8 +110,11 @@ import { markSetFrame, setShades } from '../setCard.js';   // SET5: a set piece'
 import { setIdOf, setById } from '../../systems/sigil/sigilSets.js';
 import { controllerLook } from '../../player/lookFilter.js';   // GP1's own latch: "the last input was the pad"
 import { bindings } from '../input.js';
+import { codeForAction } from '../../systems/inputActions.js';
+import { buttonText } from '../../systems/controlsConfig.js';
 // (breathShortThreshold lives in hud.js, imported below with compassScroll)
-import { foeTarget, foeTargetRef, tickFoeTarget } from '../hud/hudFoeTarget.js';
+import { foeTarget, foeTargetRef, foeTargetRecord, tickFoeTarget } from '../hud/hudFoeTarget.js';
+import { collectEnemyEffects, collectEnemyTraits, bindFoeInspectButtons } from '../hud/enemyEffectsView.js';
 // PX32: the reticle's LAWS are the classic module's - which setting shows
 // a crosshair, which style makes the mode word the crosshair, which
 // styles show a corner word - imported rather than restated.
@@ -119,7 +122,7 @@ import { crosshairEnabled, interactionIconStyle, iconReplacesCrosshair, modeIcon
 import { getInteractionMode } from '../../player/interactionMode.js';
 import { tickHudLayout, hudArranging } from '../hud/hudLayout.js';
 import { bindHudTips, showHudTip, hideHudTip, hudTipShowing } from '../hud/hudTip.js';   // HUD-TIP: the status tiles' hover cards, the pack's own card
-import { statusTip, madeRulesTile } from '../hud/statusTips.js';
+import { statusTip, foeEffectTip, madeRulesTile } from '../hud/statusTips.js';
 import { getModStatusChips, getModStatusChipsVersion } from '../../systems/mods/modPluginApi.js';
 import { esRelicHudChips } from '../../systems/esRelics/esRelics.js';
 import { conjurationHudChips } from '../../systems/skills/builtinConjuration.js';
@@ -733,7 +736,11 @@ function build(doc) {
   top.append(compass);
 
   const foe = el('div', 'hud-foe');
+  const foeHead = el('div', 'hud-foehead');
   const foeName = el('div', 'hud-foename');
+  const foeInspectBtn = el('button', 'hud-foeinspect', t('foe.inspectBtn', 'Inspect'));
+  foeInspectBtn.type = 'button';
+  foeHead.append(foeName, foeInspectBtn);
   const foeTrack = el('div', 'hud-track hud-foetrack');
   const foeFill = el('i', 'hud-fill');
   foeTrack.append(foeFill);
@@ -766,9 +773,22 @@ function build(doc) {
   const foeTraits = el('div', 'hud-foetraits');
   const foeWard = el('i', 'hud-foeward');
   foeTrack.append(foeWard);
-  foe.append(foeName, foeTraits, foeTrack, foeBlade, foePoise);
+  const foeFx = el('div', 'hud-foeeffects');
+  foe.append(foeHead, foeTraits, foeTrack, foeBlade, foePoise, foeFx);
+  bindFoeTips(foe);
   top.append(foe);
-  root.append(top);
+  const tacPause = el('div', 'hud-tacpause');
+  const tacBar = el('div', 'hud-tacpause-bar');
+  const tacText = el('span', 'hud-tacpause-text');
+  const tacResume = el('button', 'hud-tacpause-btn', t('tacticalPause.resume', 'Resume'));
+  tacResume.type = 'button';
+  tacBar.append(tacText, tacResume);
+  tacPause.append(tacBar);
+  holds.push({ off: bindFoeInspectButtons(foeInspectBtn, tacResume, {
+    onInspect: () => { const rec = foeTargetRecord(); if (rec) liveOpts.onInspectTarget?.(rec); },
+    onResume: () => liveOpts.onResumeTacticalPause?.(),
+  }) });
+  root.append(top, tacPause);
 
   // BOTTOM: the three vitals, then the effects beneath them.
   const bottom = el('div', 'hud-bottom');
@@ -1041,7 +1061,7 @@ function build(doc) {
   cells.main.cell.addEventListener('pointerdown', tap(() => { liveOpts.quickSwitchHand?.(); }));
 
   doc.body.append(root);
-  return { root, bottom, bars, compass, marks, detectMarks: [], partyMarks: [], shipMarks: [], nodeMarks: [], boatMarks: [], gateMark: null, archMark: null, serpentMark: null, sdMark: null, starMark: null, questMark: null, wayOutMark: null, foe, foeName, foeTraits, foeWard, foeFill, foeGhost, foeChunks, foeBladeFull, foePoise, foePoiseFill, foePoiseWord, magicka, health, fatigue,
+  return { root, bottom, bars, compass, marks, detectMarks: [], partyMarks: [], shipMarks: [], nodeMarks: [], boatMarks: [], gateMark: null, archMark: null, serpentMark: null, sdMark: null, starMark: null, questMark: null, wayOutMark: null, foe, foeName, foeInspectBtn, foeTraits, foeWard, foeFill, foeGhost, foeChunks, foeBladeFull, foePoise, foePoiseFill, foePoiseWord, foeFx, tacPause, tacText, magicka, health, fatigue,
     temp: { el: temp, glyph: tempGlyph, num: tempNum, word: tempWord, mark: tempMark },   // TEMP-UI: the temperature plate
     stat, quickCap: cap, quickDiamond: diamond, top,   // UI3: the status widget, the caption it stands on, the diamond it may stand beside and the top block over it (its band is measured from them)
     renown, renownBox, renownFill, renownGhost, renownNum, adv,
@@ -1158,11 +1178,13 @@ export function hideEnhancedHud() {
 
 export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
   const { hidden = false } = opts;
+  const effDt = opts.tacticalPaused ? 0 : dt;
   if (typeof document === 'undefined') return;
   if (!host) { parts = build(document); host = parts.root; mountHotbarDock(parts.hotDock, parts.gemDock); }   // DIAMOND-HB: and the diamond's corner
+  liveOpts = opts;
   tickHudLayout(document);   // HUD-MOVE: starts once - the player's layout and the lock; its sweeps are its own interval's (PERF-HUD1)
   wearUiPillar(document, host);   // RETRO-UI: inside retro mode's pillarbox, as the held map stands (DISC25-B)
-  tickFoeTarget(dt);
+  tickFoeTarget(effDt);
   // HB1: the hotbar hears every frame, hidden or not - a hidden HUD is
   // exactly when it may still be up under the pack as a drop target.
   drawEnhancedHotbar(vitals, opts);
@@ -1225,33 +1247,49 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
   drawExtraNodeMarks(opts.extraNodes ?? null, opts.playerXZ ?? null, heading01);
 
   // THE TARGET, when there is one.
-  const t = foeTarget();
-  if (!t) {
+  const canInspect = (cursorActive() && !overlayOpen() && !controllerLook()) || !!opts.tacticalPaused;
+  if (last.foeInspectable !== canInspect) {
+    last.foeInspectable = canInspect;
+    parts.foe.classList.toggle('inspectable', canInspect);
+    if (!canInspect && String(hudTipShowing() ?? '').startsWith('foe:')) hideHudTip();
+  }
+  const target = foeTarget();
+  if (!target) {
     if (last.foe !== null) { last.foe = null; parts.foe.classList.remove('on'); }
     last.foeRef = null;
     if (last.foePoise !== null) { last.foePoise = null; last.foePoiseRef = null; parts.foe.classList.remove('poised'); parts.foePoise.className = 'hud-foepoise'; }
+    if (last.foeFxKey !== '') { last.foeFxKey = ''; parts.foeFx.replaceChildren(); parts.foe.classList.remove('has-fx'); }
+    if (last.foeTraitKey !== '') { last.foeTraitKey = ''; parts.foeTraits.replaceChildren(); parts.foe.classList.remove('traited'); }
   } else {
-    if (last.foe !== t.name) { last.foe = t.name; parts.foe.classList.add('on'); }
+    if (last.foe !== target.name) { last.foe = target.name; parts.foe.classList.add('on'); }
     // FRAME1b: the loss readout follows the FOE, not its name. Keyed on the
     // name, two foes called "Rat" shared one ghost, and switching between
     // them broke a piece off from the other rat's health - a chunk hanging
     // across the middle of the bar, nowhere near this foe's fill.
     const ref = foeTargetRef();
-    const foePct = (t.health / t.maxHealth) * 100;
+    const foeRec = foeTargetRecord();
+    const foePct = (target.health / target.maxHealth) * 100;
     if (last.foeRef !== ref) {
       last.foeRef = ref;
       const was = Math.max(0, Math.min(100, (ref && foeSeen.get(ref)) ?? 100));
       ghosts.foe = { at: was, pct: was, hold: GHOST_HOLD };
     }
-    put(parts.foeName, 'foeName', t.name);
-    const traits = (t.traits ?? []).join(' \u00b7 ');   // BOSS-TRAITS: every trait's word; its ward's share of its health over the bar
-    put(parts.foeTraits, 'foeTraits', traits);
-    const rules = (t.rules ?? []).join('\n');   // AUDIT WORLD-EVENTS L5-6: what each trait does, the line's tip
-    if (last.foeRules !== rules) { last.foeRules = rules; parts.foeTraits.title = rules; }
-    if (last.foeTraited !== !!traits) { last.foeTraited = !!traits; parts.foe.classList.toggle('traited', !!traits); }
-    width(parts.foeWard, 'foeWard', Math.max(0, Math.min(100, ((t.ward ?? 0) / t.maxHealth) * 100)));
+    put(parts.foeName, 'foeName', target.name);
+    const traitList = collectEnemyTraits(ref);
+    const traitKey = traitList.map((tr) => `${tr.id}:${tr.word}`).join('|');
+    if (last.foeTraitKey !== traitKey) {
+      last.foeTraitKey = traitKey;
+      parts.foe.classList.toggle('traited', traitList.length > 0);
+      parts.foeTraits.replaceChildren(...traitList.map((tr) => {
+        const b = el('span', 'hud-foetrait', tr.word);
+        b._traitTip = { title: tr.word, meta: t('foe.traitMeta', 'Boss Trait'), lines: tr.rule ? [tr.rule] : [], foot: null };
+        b.dataset.trait = tr.id;
+        return b;
+      }));
+    }
+    width(parts.foeWard, 'foeWard', Math.max(0, Math.min(100, ((target.ward ?? 0) / target.maxHealth) * 100)));
     width(parts.foeFill, 'foeFill', foePct);
-    lossTick('foe', { ghost: parts.foeGhost, chunks: parts.foeChunks }, foePct, dt, FOE_CHUNK_MIN_LOSS);
+    lossTick('foe', { ghost: parts.foeGhost, chunks: parts.foeChunks }, foePct, effDt, FOE_CHUNK_MIN_LOSS);
     if (ref) foeSeen.set(ref, foePct);
     // FOEBAR1: the blade face, when the pref says so - the class picks
     // which of the two children shows, and the red picture is clipped in
@@ -1259,12 +1297,12 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
     const blade = getPref('foeBarStyle') === 'blade';
     if (last.foeStyle !== blade) { last.foeStyle = blade; parts.foe.classList.toggle('blade', blade); }
     if (blade) clipInset(parts.foeBladeFull, 'foeBlade', bladeInset(foePct));
-    const o = t.fade < 1 ? String(t.fade.toFixed(2)) : '';
+    const o = target.fade < 1 ? String(target.fade.toFixed(2)) : '';
     if (parts.foe.style.opacity !== o) parts.foe.style.opacity = o;
     // TELL9 (11.1): the poise track - its state a class (the sheet's colour, the hatch, the flash), its fill, its word
     // POISE-QUIET (2026-10-06, the player: "the block under the monsters hp must go"): an EMPTY track (no wind-up, no
     // iron, no stagger, no opening) is not drawn - the bar stands alone until the foe's poise has something to say
-    const p = t.poise && t.poise.state && t.poise.state !== 'empty' ? t.poise : null;
+    const p = target.poise && target.poise.state && target.poise.state !== 'empty' ? target.poise : null;
     const pk = p ? p.state : '';
     if (last.foePoise !== pk || last.foePoiseRef !== ref) {
       // AUDIT TELL U4: the flash is a break's - THIS foe going into its stagger, never the bar turned onto one already in it
@@ -1279,6 +1317,21 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
       width(parts.foePoiseFill, 'foePoiseFill', p.fill * 100);
       put(parts.foePoiseWord, 'foePoiseWord', p.word);
     }
+    drawFoeEffects(foeRec ?? ref, p);
+  }
+  const tacOn = !!opts.tacticalPaused;
+  if (last.tacOn !== tacOn) {
+    last.tacOn = tacOn;
+    parts.tacPause.classList.toggle('on', tacOn);
+  }
+  if (tacOn) {
+    const pad = controllerLook();
+    const tpKey = buttonText(codeForAction(bindings(), 'TacticalPause'), true);
+    const insKey = buttonText(codeForAction(bindings(), 'InspectTarget'), true);
+    const msg = pad
+      ? t('tacticalPause.padHint', 'TACTICAL PAUSE · Hover icons for tooltips · A: Target unit · Y: Inspect · B: Resume')
+      : t('tacticalPause.hint', 'TACTICAL PAUSE · Hover icons · LMB: Target unit · RMB / {inspect}: Inspect · {pause}: Resume', { inspect: insKey, pause: tpKey });
+    put(parts.tacText, 'tacText', msg);
   }
 
   // THE VITALS. maxFatigue is the (Str+End)x64 ceiling the classic
@@ -1312,7 +1365,7 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
     const text = formatVitalValue(now, max, key, vitalsMode);
     put(part.num, `${key}N`, text);
     // VB2: the lost chunk behind the fill, and the health frame's warning.
-    lossTick(key, part, pct, dt, CHUNK_MIN_LOSS);
+    lossTick(key, part, pct, effDt, CHUNK_MIN_LOSS);
     const low = key === 'health' && now > 0 && pct <= LOW_HEALTH_PCT;
     if (last[`${key}Low`] !== low) { last[`${key}Low`] = low; part.wrap.classList.toggle('low', low); }
   }
@@ -1326,7 +1379,7 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
   // L4 M3: and never at rest while the HUD is arranged - split, each bar is the editor's and their box was left at rest
   const allFull = rows.every(([key, , now, max]) => (key === 'magicka' && !(Number(vitals.maxMagicka) > 0)) || now > max - 1);
   const calm = getPref(HUD_CALM_PREF) !== false && !hudArranging() && allFull && !parts.foe?.classList?.contains?.('on');
-  last.calmFor = calm ? (last.calmFor ?? 0) + (dt > 0 ? dt : 0) : 0;
+  last.calmFor = calm ? (last.calmFor ?? 0) + (effDt > 0 ? effDt : 0) : 0;
   const rest = calm && last.calmFor >= VITALS_REST_S;
   if (last.vitalsRest !== rest) { last.vitalsRest = rest; parts.bars?.classList?.toggle?.('rest', rest); }
 
@@ -1511,7 +1564,7 @@ function drawStatus(vitals, opts, live = null) {
   last.statEntity = vitals;   // BUFF-END: the entity a right-click ends a spell on is the one this frame drew
   // BUFF-END: the freed mouse (Enter, or FreeMouse) with no window up and no pad in hand - the hotbar's own mouse mode -
   // lets a spell the player may end take the pointer; the rest of the HUD stays pointer-transparent
-  const ending = cursorActive() && !overlayOpen() && !controllerLook();
+  const ending = (cursorActive() && !overlayOpen() && !controllerLook()) || !!opts.tacticalPaused;
   if (last.statEnding !== ending) { last.statEnding = ending; parts.stat.classList.toggle('ending', ending); if (!ending && String(hudTipShowing() ?? '').startsWith('stat:')) hideHudTip(); }   // STATUS-TIPS: no pointer, no card
   const spells = effectRows(vitals);
   const powers = setPowerChips(vitals);   // SET5: the set powers (the host's - setHudSetChips)
@@ -1707,6 +1760,69 @@ function refreshStatTip() {
   hideHudTip();
   if (cell && parts.stat.classList.contains('ending')) {
     showHudTip(cell, statTipOf(cell), `stat:${cell._tip.key}:${cell._tip.shield ?? ''}`);
+  }
+}
+
+const FOE_FX_MAX = 10;
+function bindFoeTips(foe) {
+  const off = bindHudTips(foe, (target) => {
+    if (!foe.classList.contains('inspectable')) return null;
+    const chip = target?.closest?.('.hfe-chip');
+    if (chip?._fxTip) {
+      const entity = foeTargetRecord()?.entity ?? foeTargetRef();
+      return { node: chip, tip: foeEffectTip(chip._fxTip, entity), key: `foe:${chip._fxTip.key}` };
+    }
+    const tr = target?.closest?.('.hud-foetrait');
+    if (tr?._traitTip) {
+      return { node: tr, tip: tr._traitTip, key: `foe:trait:${tr.dataset.trait ?? tr.textContent}` };
+    }
+    return null;
+  });
+  holds.push({ off });
+}
+
+function foeFxChip(c, dpr) {
+  const cell = el('div', `hfe-chip ${c.kind}${c.blink ? ' blink' : ''}`);
+  cell._fxTip = c;
+  const tile = el('span', 'hfe-tile');
+  const pic = el('img', 'hfe-pic');
+  pic.alt = '';
+  pic.draggable = false;
+  if (c.glyph) {
+    pic.src = statusGlyphSrc(c.glyph) ?? '';
+  } else if (c.key === 'more') {
+    pic.style.display = 'none';
+  } else {
+    const fit = spellIconPicture(c.iconIndex ?? 0, { box: 18, dpr, onReady: () => { last.foeFxKey = null; } });
+    if (fit) showFitted(pic, fit); else pic.style.visibility = 'hidden';
+  }
+  tile.append(pic);
+  if (c.foot) tile.append(el('span', 'hfe-foot', c.foot));
+  cell.append(tile);
+  return cell;
+}
+
+function drawFoeEffects(foeOrEntity, poise) {
+  if (!parts?.foeFx) return;
+  const enabled = getPref('dffFoeEffectIcons') !== false;
+  const raw = enabled && foeOrEntity ? collectEnemyEffects(foeOrEntity, { poise }) : [];
+  const chips = raw.length > FOE_FX_MAX
+    ? [...raw.slice(0, FOE_FX_MAX - 1), { key: 'more', kind: 'neutral', name: `+${raw.length - (FOE_FX_MAX - 1)}`, foot: `+${raw.length - (FOE_FX_MAX - 1)}` }]
+    : raw;
+  const dpr = clampDpr(screenDpr() * (last.scale ?? 1));
+  const fxKey = `${chips.map((c) => `${c.key}:${c.kind}:${c.foot ?? ''}:${c.expiring ? 1 : 0}:${c.iconIndex ?? ''}:${c.glyph ?? ''}`).join('|')}#${dpr}`;
+  if (last.foeFxKey === fxKey) return;
+  last.foeFxKey = fxKey;
+  parts.foe.classList.toggle('has-fx', chips.length > 0);
+  parts.foeFx.replaceChildren(...chips.map((c) => foeFxChip({ ...c, blink: !!c.expiring }, dpr)));
+  const up = hudTipShowing();
+  if (typeof up === 'string' && up.startsWith('foe:')) {
+    const hit = [...parts.foeFx.children].find((n) => n._fxTip && `foe:${n._fxTip.key}` === up);
+    if (hit && parts.foe.classList.contains('inspectable')) {
+      showHudTip(hit, foeEffectTip(hit._fxTip, foeTargetRecord()?.entity ?? foeTargetRef()), up);
+    } else if (!up.startsWith('foe:trait:')) {
+      hideHudTip();
+    }
   }
 }
 
