@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Acechador del Corprus
 enemy.mw.ashZombie,Zombi de Ceniza
 enemy.mw.ashGhoul,Necrófago de Ceniza
 enemy.mw.ascendedSleeper,Durmiente Ascendido
+"item.spellTome.name","Tomo de hechizos"
+"item.spellTome.named","Tomo de hechizos: {0}"
+"item.spellTome.mysteryHint","Úsalo para estudiar un hechizo arcano aleatorio (tirada de Inteligencia; se destruye al acertar)."
+"item.spellTome.cardChance","Probabilidad de estudio: {0}% (INT {1} vs {2}, {3} PM)"
+"item.spellTome.cardKnown","Ya está en tu libro de hechizos"
+"item.spellTome.cardAttempts","Intentos restantes: {0}"
+"spelltome.emptyPool","Las runas arcanas son ilegibles en este momento."
+"spelltome.known","Ya conoces {0}. El tomo permanece intacto."
+"spelltome.learned","¡Descifras el tomo y aprendes {0}! Las páginas arcanas se deshacen en polvo. (INT {1}, prob. {2}%)"
+"spelltome.failed","No logras comprender {0} (INT {1}, prob. {2}%). El tomo se debilita ({3} intento(s) restante(s))."
+"spelltome.crumbled","No logras comprender {0} (INT {1}, prob. {2}%). ¡El frágil tomo se deshace en polvo!"
+"spellbook.search.placeholder","Buscar hechizos..."
+"spellbook.search.empty","No hay hechizos coincidentes."
+"spellbook.search.clear","Limpiar búsqueda"
+features.dffSpellTomes.title,Tomos de hechizos
+features.dffSpellTomes.note,"Pueden caer tomos de hechizos aleatorios de enemigos (especialmente magos), montones de botín, contenedores y minimazmorras. Desactivarlo detiene nuevos hallazgos; los tomos existentes y hechizos aprendidos permanecen seguros."

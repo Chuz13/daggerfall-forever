@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Corprus-sniker
 enemy.mw.ashZombie,Aske-zombie
 enemy.mw.ashGhoul,Aske-ghoul
 enemy.mw.ascendedSleeper,Opphøyet sover
+"item.spellTome.name","Formelbok"
+"item.spellTome.named","Formelbok: {0}"
+"item.spellTome.mysteryHint","Bruk for å studere en tilfeldig formel (Intelligens-kast; ødelegges ved suksess)."
+"item.spellTome.cardChance","Sjanse for å lære: {0}% (INT {1} mot {2}, {3} SP)"
+"item.spellTome.cardKnown","Allerede i formelboken din"
+"item.spellTome.cardAttempts","Gjenværende forsøk: {0}"
+"spelltome.emptyPool","De arkane runene er uleselige akkurat nå."
+"spelltome.known","Du kan allerede {0}. Boken forblir intakt."
+"spelltome.learned","Du tyder boken og lærer {0}! De magiske sidene smuldrer til støv. (INT {1}, sjanse {2}%)"
+"spelltome.failed","Du klarer ikke å forstå {0} (INT {1}, sjanse {2}%). Boken svekkes ({3} forsøk igjen)."
+"spelltome.crumbled","Du klarer ikke å forstå {0} (INT {1}, sjanse {2}%). Den skjøre boken smuldrer til støv!"
+"spellbook.search.placeholder","Søk etter formler..."
+"spellbook.search.empty","Ingen samsvarende formler."
+"spellbook.search.clear","Tøm søk"
+features.dffSpellTomes.title,Tryllebøker
+features.dffSpellTomes.note,"Tilfeldige tryllebøker kan falle fra fiender (spesielt magikere), byttehauger, beholdere og minidungeons. Å slå av dette stopper nye funn; eksisterende bøker og lærte formler forblir trygge."

@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,科普魯斯潛行者
 enemy.mw.ashZombie,灰燼殭屍
 enemy.mw.ashGhoul,灰燼食屍鬼
 enemy.mw.ascendedSleeper,昇華沉睡者
+"item.spellTome.name","法術書"
+"item.spellTome.named","法術書：{0}"
+"item.spellTome.mysteryHint","使用以研習隨機奧術法術（智力檢定；成功後銷毀）。"
+"item.spellTome.cardChance","研習成功率：{0}%（智力 {1} 對 {2}，{3} 法力）"
+"item.spellTome.cardKnown","已在你的法術書中"
+"item.spellTome.cardAttempts","剩餘嘗試次數：{0}"
+"spelltome.emptyPool","奧術符文目前無法辨認。"
+"spelltome.known","你已經學會了{0}。法術書完好無損。"
+"spelltome.learned","你破譯了法術書並學會了{0}！奧術書頁化為塵埃。（智力 {1}，成功率 {2}%）"
+"spelltome.failed","你未能領悟{0}（智力 {1}，成功率 {2}%）。法術書受損（剩餘 {3} 次機會）。"
+"spelltome.crumbled","你未能領悟{0}（智力 {1}，成功率 {2}%）。脆弱的法術書化為塵埃！"
+"spellbook.search.placeholder","搜尋法術..."
+"spellbook.search.empty","沒有相符的法術。"
+"spellbook.search.clear","清除搜尋"
+features.dffSpellTomes.title,法術書
+features.dffSpellTomes.note,敵人（尤其是法師）、戰利品堆、容器與迷你地牢可隨機掉落法術書。關閉後將停止新掉落；已有法術書與已學法術保持安全。

@@ -12,6 +12,7 @@ import {
 } from '../loot/loot.js';
 import { mintCondition, setItemFields } from '../item/itemTemplates.js';
 import { isEsRelic, rollEsRelicForContext } from '../esRelics/esRelicsStore.js';
+import { rollMiniDungeonSpellTome } from '../spell/spellTome.js';
 
 let _nextUid = 900000;
 function ensureValidItem(item, rng) {
@@ -131,6 +132,8 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
     const relic = rollEsRelicForContext({ source: 'pile', level: lvl, dungeonType: -1, boss: true, chanceOverride: 0.03 }, rng)[0];
     if (relic) items.push(relic);
   }
+
+  rollMiniDungeonSpellTome(items, isMain, rng);
 
   return items;
 }

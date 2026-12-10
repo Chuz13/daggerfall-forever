@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Corprus Avcısı
 enemy.mw.ashZombie,Kül Zombisi
 enemy.mw.ashGhoul,Kül Hortlağı
 enemy.mw.ascendedSleeper,Yükselmiş Uyuyan
+"item.spellTome.name","Büyü Kitabı"
+"item.spellTome.named","Büyü Kitabı: {0}"
+"item.spellTome.mysteryHint","Rastgele bir büyü öğrenmek için kullanın (Zeka zarı; başarılı olursa yok olur)."
+"item.spellTome.cardChance","Öğrenme şansı: %{0} (ZEK {1} / {2}, {3} SP)"
+"item.spellTome.cardKnown","Zaten büyü kitabınızda"
+"item.spellTome.cardAttempts","Kalan deneme: {0}"
+"spelltome.emptyPool","Gizemli rünler şu anda okunamıyor."
+"spelltome.known","{0} büyüsünü zaten biliyorsunuz. Kitap sağlam kalır."
+"spelltome.learned","Kitabı çözüp {0} büyüsünü öğrendiniz! Büyülü sayfalar toza dönüşüyor. (ZEK {1}, şans %{2})"
+"spelltome.failed","{0} büyüsünü kavrayamadınız (ZEK {1}, şans %{2}). Kitap yıpranıyor ({3} deneme kaldı)."
+"spelltome.crumbled","{0} büyüsünü kavrayamadınız (ZEK {1}, şans %{2}). Kırılgan kitap toza dönüşüyor!"
+"spellbook.search.placeholder","Büyü ara..."
+"spellbook.search.empty","Eşleşen büyü yok."
+"spellbook.search.clear","Aramayı temizle"
+features.dffSpellTomes.title,Büyü Kitapları
+features.dffSpellTomes.note,"Rastgele büyü kitapları düşmanlardan (özellikle büyücülerden), ganimet yığınlarından, sandıklardan ve mini zindanlardan düşebilir. Kapatmak yeni düşmeleri durdurur; mevcut kitaplar ve öğrenilen büyüler güvende kalır."

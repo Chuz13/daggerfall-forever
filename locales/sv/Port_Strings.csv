@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Corprus-smygare
 enemy.mw.ashZombie,Ask-zombie
 enemy.mw.ashGhoul,Ask-ghoul
 enemy.mw.ascendedSleeper,Uppstigen sovare
+"item.spellTome.name","Besvärjelsebok"
+"item.spellTome.named","Besvärjelsebok: {0}"
+"item.spellTome.mysteryHint","Använd för att studera en slumpmässig besvärjelse (Intelligensslag; förstörs vid framgång)."
+"item.spellTome.cardChance","Studiechans: {0}% (INT {1} mot {2}, {3} SP)"
+"item.spellTome.cardKnown","Redan i din besvärjelsebok"
+"item.spellTome.cardAttempts","Återstående försök: {0}"
+"spelltome.emptyPool","De arkana runorna är oläsliga just nu."
+"spelltome.known","Du kan redan {0}. Boken förblir oskadd."
+"spelltome.learned","Du tyder boken och lär dig {0}! De magiska sidorna smulas till stoft. (INT {1}, chans {2}%)"
+"spelltome.failed","Du lyckas inte greppa {0} (INT {1}, chans {2}%). Boken försvagas ({3} försök kvar)."
+"spelltome.crumbled","Du lyckas inte greppa {0} (INT {1}, chans {2}%). Den sköra boken smulas till stoft!"
+"spellbook.search.placeholder","Sök besvärjelser..."
+"spellbook.search.empty","Inga matchande besvärjelser."
+"spellbook.search.clear","Rensa sökning"
+features.dffSpellTomes.title,Trollformelböcker
+features.dffSpellTomes.note,"Slumpmässiga trollformelböcker kan falla från fiender (särskilt magiker), byteshögar, behållare och minigrottor. Att stänga av detta stoppar nya fynd; befintliga böcker och inlärda besvärjelser förblir säkra."

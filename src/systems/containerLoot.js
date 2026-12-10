@@ -22,6 +22,7 @@
 
 import { onShopShelfStocked } from './roleplayRealismItems/rriKits.js';
 import { RRI_VENDOR } from './roleplayRealismItems/rriItems.js';
+import { rollContainerSpellTome } from './spell/spellTome.js';
 
 /**
  * @typedef {object} ContainerLootArgs
@@ -42,6 +43,12 @@ const _handlers = new Map([
         /** @type {any} */ ({ buildingType: a.buildingType, quality: a.quality, containerType: a.containerType }),
         a.rolls ? { rolls: a.rolls } : {},
       );
+    },
+  ],
+  [
+    'spell-tome',
+    (/** @type {ContainerLootArgs} */ a) => {
+      rollContainerSpellTome(a.containerType, a.items, a.rolls ?? Math.random);
     },
   ],
 ]);

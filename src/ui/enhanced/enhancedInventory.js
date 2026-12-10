@@ -61,6 +61,7 @@ import { itemArmorSkillInfo, formatArmorSkillBonusText } from '../../systems/ski
 import { playerEntity } from '../../characters/playerEntity.js';
 import { isEsRelic } from '../../systems/esRelics/esRelicsData.js';
 import { esRelicCardLines } from '../../systems/esRelics/esRelicsStore.js';
+import { isSpellTome, spellTomeCardLines } from '../../systems/spell/spellTome.js';
 import { releaseLook } from '../../player/pointerLock.js';
 import { getPref, setPref } from '../../systems/uiPrefs.js';   // PLUS7: getPref, the hover card's switch; PACK-PHONE: setPref, the phone's Body
 import { USE_PENDING, powersRows, INFO_TEXT_POWERS } from '../native/nativeInventory.js';   // PLUS10: the Info box's powers record
@@ -484,6 +485,7 @@ export function itemLine(item, identity = undefined) {
     survival: isSurvivalItem(item) || isRestItem(item) ? survivalInfoTokens(item).slice(2).map((r) => r.text) : null,   // REST6: the seven's lines too
     ...(isPortalStone(item) || isStarglass(item) || isFestivalFace(item) || isLockpick(item) ? { survival: survivalInfoTokens(item).slice(2).map((r) => r.text) } : {}),   // PORTAL1: and the Portal Stone's; AUDIT STAR I2: and Starfall Glass's (this skin's card is its info); AUDIT STAR: and the Soul Cake's and the Hearth Offering's (WITCH1's lines, the classic box's alone before)
     ...(isEsRelic(item) && itemIsIdentified(item) ? { survival: esRelicCardLines(item) } : {}),
+    ...(isSpellTome(item) ? { survival: spellTomeCardLines(item, deps.entity ?? playerEntity) } : {}),
     // MAPLOOT1 (Discord: "Potion recipe's can't be read at all"): a recipe is READ, not used - DFU's use arm
     // is cannotUseThis (DaggerfallInventoryWindow.cs:1732-1740) and the knowledge is ShowInfoPopup's
     // (:1602-1609): "Recipe for Potion of %po" and the chained PotionRecipeIngredients box. This skin has no

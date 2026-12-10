@@ -48,6 +48,7 @@ import { hasArtifactEffect, hasArtifactSubtype, ARTIFACTS } from '../artifactEff
 import { isRestItem, restItemLines } from '../rest/restItems.js'; import { isPortalStone, portalStoneLines } from '../portalStone.js';   // REST6: the seven's cards; PORTAL1: and the Portal Stone's
 import { isPortalBook } from '../gate/gateSpoils.js'; import { portalBookLines } from '../portalBook.js';   // PORTAL-BOOK: and the Portal Book's
 import { maskText } from '../../net/nameFilter.js';   // TEXT-F1: a name a player typed, its words starred
+import { isSpellTome, spellTomeDisplayName } from '../spell/spellTome.js';
 import { isWalletItem, WALLET_CARD_LINES } from '../walletItem.js';   // WALLET1: the wallet's card
 import { isSoulCake, isHearthOffering, SOUL_CAKE_TEXT } from '../festival/soulCake.js';   // WITCH1: the festival's two items' cards
 import { isStarglass, STARGLASS_TEXT } from '../starfall/starglass.js';   // AUDIT STAR I2: Starfall Glass's card
@@ -647,6 +648,7 @@ export function resolveItemName(item) {
   const short = shownItemName(item) ?? templateName;
   if (item?.artifact) return short;
   if (item?.group === 'Books') return bookTitle(item?.message ?? -1) ?? short;
+  if (isSpellTome(item)) return spellTomeDisplayName(item);
   if (isIliacCard(item)) return iliacCardName(item);   // CARDS8: "Card: Rat" - the catalog's, never stored (a split mints a fresh record)
   return templateName ? short.replaceAll('%it', () => templateName) : short;
 }

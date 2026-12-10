@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,코프러스 추적자
 enemy.mw.ashZombie,재 좀비
 enemy.mw.ashGhoul,재 구울
 enemy.mw.ascendedSleeper,승천한 잠자는 자
+"item.spellTome.name","주문서"
+"item.spellTome.named","주문서: {0}"
+"item.spellTome.mysteryHint","사용하여 무작위 비전 주문을 익힙니다 (지능 판정; 성공 시 소멸)."
+"item.spellTome.cardChance","학습 확률: {0}% (지능 {1} vs {2}, {3} SP)"
+"item.spellTome.cardKnown","이미 주문책에 있습니다"
+"item.spellTome.cardAttempts","남은 시도 횟수: {0}"
+"spelltome.emptyPool","지금은 비전 룬을 읽을 수 없습니다."
+"spelltome.known","이미 {0} 주문을 알고 있습니다. 주문서는 온전합니다."
+"spelltome.learned","주문서를 해독하여 {0} 주문을 익혔습니다! 마법의 페이지가 먼지로 부서집니다. (지능 {1}, 확률 {2}%)"
+"spelltome.failed","{0} 주문을 이해하지 못했습니다 (지능 {1}, 확률 {2}%). 주문서가 약해졌습니다 (남은 시도: {3}회)."
+"spelltome.crumbled","{0} 주문을 이해하지 못했습니다 (지능 {1}, 확률 {2}%). 낡은 주문서가 먼지로 부서집니다!"
+"spellbook.search.placeholder","주문 검색..."
+"spellbook.search.empty","일치하는 주문이 없습니다."
+"spellbook.search.clear","검색 지우기"
+features.dffSpellTomes.title,주문서
+features.dffSpellTomes.note,"적(특히 마법사), 전리품 더미, 보관함, 미니 던전에서 무작위 주문서가 드롭될 수 있습니다. 끄면 새 주문서 드롭이 중단되며, 기존 주문서와 배운 주문은 안전하게 유지됩니다."

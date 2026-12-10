@@ -358,6 +358,21 @@ export function formatEntrySummary(entry, opts = {}) {
       ? t('log.loot.gold', '+{n} Gold', { n: it.count })
       : it.count > 1 ? `${it.name} ×${it.count}` : it.name));
     text = t('log.loot.line', 'Looted: {items}', { items: parts.join(', ') });
+  } else if (entry.kind === 'spell_tome') {
+    glyph = '📖';
+    const spLabel = spellLabel({ index: d.spellIndex, name: d.spellName });
+    if (d.outcome === 'learned') {
+      text = t('spelltome.learned', 'You decipher the tome and learn {0}! The arcane pages crumble to dust. (INT {1}, chance {2}%)', spLabel, String(d.intel ?? 0), String(d.chance ?? 0));
+      badges.push({ cls: 'magic', label: 'TOME' });
+    } else if (d.outcome === 'known') {
+      text = t('spelltome.known', 'You already know {0}. The tome remains intact.', spLabel);
+    } else if (d.outcome === 'crumbled') {
+      text = t('spelltome.crumbled', 'You fail to grasp {0} (INT {1}, chance {2}%). The fragile tome crumbles to dust!', spLabel, String(d.intel ?? 0), String(d.chance ?? 0));
+      badges.push({ cls: 'danger', label: 'CRUMBLED' });
+    } else {
+      text = t('spelltome.failed', 'You fail to grasp {0} (INT {1}, chance {2}%). The tome weakens ({3} attempt(s) left).', spLabel, String(d.intel ?? 0), String(d.chance ?? 0), String(d.attemptsLeft ?? 1));
+      if (formulas && Number.isFinite(d.roll)) inlineRoll = `[d100: ${d.roll}/${d.chance}%]`;
+    }
   } else {
     glyph = entry.kind === 'worldEvent' ? '⚑' : '•';
     text = String(d.rawText || '');

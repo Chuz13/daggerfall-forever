@@ -248,6 +248,28 @@ function blockNode(doc, b, acts, canvases) {
       }
       return n;
     }
+    case 'search': {
+      const n = el(doc, 'div', 'port-search');
+      const f = el(doc, 'input', 'port-search-input');
+      f.type = 'text';
+      f.autocomplete = 'off';
+      f.value = b.value ?? '';
+      f.placeholder = b.placeholder ?? 'Search...';
+      f.setAttribute('aria-label', b.placeholder ?? 'Search');
+      f.dataset.searchAct = String(acts.push(b.onInput) - 1);
+      n.append(f);
+      if (b.count) n.append(el(doc, 'span', 'port-search-meta', b.count));
+      if (b.value && b.onClear) {
+        const clr = el(doc, 'button', 'port-search-clear', '\u00d7');
+        clr.type = 'button';
+        clr.tabIndex = -1;
+        clr.title = b.clearLabel ?? 'Clear';
+        clr.setAttribute('aria-label', b.clearLabel ?? 'Clear');
+        clr.dataset.a = String(acts.push(b.onClear) - 1);
+        n.append(clr);
+      }
+      return n;
+    }
     default: return null;
   }
 }
@@ -375,7 +397,44 @@ export function portWindow(win, spec, doc = globalThis.document) {
       fn(v);
       sig = '';   // AUDIT 27h H3: repainted from the model - a value clamped to the one already set changes no view, and "999" stood in the field
     });
+    host.addEventListener('input', (e) => {
+      const sf = e.target.closest?.('.port-search-input');
+      if (!sf) return;
+      const fn = acts[Number(sf.dataset.searchAct)];
+      if (typeof fn === 'function') {
+        fn(sf.value);
+        sig = '';
+        const view = win.done ? null : spec.view(proxy);
+        if (view) { sig = viewSig(view); render(view); }
+      }
+    });
     host.addEventListener('keydown', (e) => {
+      const sf = e.target.closest?.('.port-search-input');
+      if (sf) {
+        e.stopPropagation();
+        swallowBrowserKey(e);
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          if (sf.value) {
+            const fn = acts[Number(sf.dataset.searchAct)];
+            if (typeof fn === 'function') {
+              fn('');
+              sig = '';
+              const view = win.done ? null : spec.view(proxy);
+              if (view) { sig = viewSig(view); render(view); }
+            }
+          } else {
+            sf.blur();
+          }
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          win.input?.(e.key, e);
+          sig = '';
+          const view = win.done ? null : spec.view(proxy);
+          if (view) { sig = viewSig(view); render(view); }
+        }
+        return;
+      }
       const f = e.target.closest?.('input[data-s]');
       if (!f) return;
       e.stopPropagation();   // the field's keys are the field's
@@ -407,10 +466,10 @@ export function portWindow(win, spec, doc = globalThis.document) {
     // AUDIT 27h H4: the typed field that has the focus keeps it through the rebuild - by its place (the labels repeat
     // across groups), with any text not yet committed and its selection. A Tab into the next field, whose commit
     // changed the view, dropped the focus to the page, and the keys typed next went to the classic editor.
-    const fieldsOf = () => [...body.querySelectorAll('input[data-s]')];
+    const fieldsOf = () => [...body.querySelectorAll('input[data-s], .port-search-input')];
     const had = doc.activeElement;
     const fi = had ? fieldsOf().indexOf(had) : -1;
-    const kept = fi >= 0 ? { value: had.value, dirty: had.value !== had.defaultValue, a: had.selectionStart, b: had.selectionEnd } : null;
+    const kept = fi >= 0 ? { value: had.value, isSearch: had.classList?.contains('port-search-input'), dirty: had.value !== had.defaultValue, a: had.selectionStart, b: had.selectionEnd } : null;
     body.replaceChildren();
     acts = [];
     canvases = [];
@@ -435,7 +494,7 @@ export function portWindow(win, spec, doc = globalThis.document) {
     }
     const nf = kept ? fieldsOf()[fi] : null;
     if (nf) {
-      if (kept.dirty) nf.value = kept.value;
+      if (kept.dirty && !kept.isSearch) nf.value = kept.value;
       nf.focus?.({ preventScroll: true });
       try { nf.setSelectionRange?.(kept.a, kept.b); } catch { /* a field that takes no selection */ }
     }
@@ -453,6 +512,7 @@ export function portWindow(win, spec, doc = globalThis.document) {
         case 'field': if (b.button?.act && !b.button.disabled) out.push(b.button.act); return;
         case 'spinner': if (!b.disabled) { if (b.down) out.push(b.down); if (b.set) out.push(b.set); if (b.up) out.push(b.up); } return;   // HOLD-STEP: render's order
         case 'iconGrid': for (const it of b.items) out.push(it.act); return;
+        case 'search': if (b.onInput) out.push(b.onInput); if (b.value && b.onClear) out.push(b.onClear); return;
         case 'group': for (const c of b.blocks) walk(c); return;
         case 'cols': for (const col of b.cols) for (const c of col) walk(c); return;
         default:

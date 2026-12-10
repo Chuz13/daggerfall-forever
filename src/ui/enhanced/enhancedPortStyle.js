@@ -125,4 +125,13 @@ button.port-row:hover .port-rowmark, .port-row.on .port-rowmark { visibility: vi
 .pick-row:hover, .pick-row.on { color: rgb(243,239,44); text-shadow: 2px 2px 0 rgb(93,77,12); }
 .pick-row:hover .pick-mark, .pick-row.on .pick-mark { visibility: visible; }
 .pick-num { margin-left: auto; font-size: 11px; color: #9c937d; text-shadow: none; }
+.port-search { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.port-search-input { flex: 1; min-width: 0; min-height: 34px; padding: 5px 10px;
+  background: rgba(10,12,17,0.78); border: 1px solid rgba(125,116,96,0.5);
+  color: #efe3bc; font: inherit; font-size: 15px; }
+.port-search-input:focus { outline: none; border-color: var(--brass, #c8a858); }
+.port-search-meta { color: #9c937d; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.port-search-clear { min-width: 28px; min-height: 28px; padding: 0 6px; cursor: pointer;
+  background: rgba(24,28,38,0.85); border: 1px solid rgba(125,116,96,0.5); color: #d8cfae; font: inherit; font-size: 15px; line-height: 1; }
+.port-search-clear:hover { border-color: var(--brass, #c8a858); color: #f3ef2c; }
 `;

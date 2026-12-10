@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Espreitador do Corprus
 enemy.mw.ashZombie,Zumbi das Cinzas
 enemy.mw.ashGhoul,Carniçal das Cinzas
 enemy.mw.ascendedSleeper,Adormecido Ascendido
+"item.spellTome.name","Tomo de Feitiços"
+"item.spellTome.named","Tomo de Feitiços: {0}"
+"item.spellTome.mysteryHint","Use para estudar um feitiço arcano aleatório (teste de Inteligência; destruído no sucesso)."
+"item.spellTome.cardChance","Chance de estudo: {0}% (INT {1} vs {2}, {3} PM)"
+"item.spellTome.cardKnown","Já está no seu grimório"
+"item.spellTome.cardAttempts","Tentativas restantes: {0}"
+"spelltome.emptyPool","As runas arcanas estão ilegíveis no momento."
+"spelltome.known","Você já conhece {0}. O tomo permanece intacto."
+"spelltome.learned","Você decifra o tomo e aprende {0}! As páginas arcanas viram pó. (INT {1}, chance {2}%)"
+"spelltome.failed","Você falha ao compreender {0} (INT {1}, chance {2}%). O tomo enfraquece ({3} tentativa(s) restante(s))."
+"spelltome.crumbled","Você falha ao compreender {0} (INT {1}, chance {2}%). O frágil tomo vira pó!"
+"spellbook.search.placeholder","Buscar feitiços..."
+"spellbook.search.empty","Nenhum feitiço encontrado."
+"spellbook.search.clear","Limpar busca"
+features.dffSpellTomes.title,Tomos de Feitiços
+features.dffSpellTomes.note,"Tomos de feitiços aleatórios podem cair de inimigos (especialmente magos), pilhas de saque, recipientes e minimasmorras. Desativar impede novas quedas; tomos existentes e feitiços aprendidos continuam seguros."

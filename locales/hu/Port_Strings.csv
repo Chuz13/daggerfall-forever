@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Corprus-lopakodó
 enemy.mw.ashZombie,Hamuzombi
 enemy.mw.ashGhoul,Hamughoul
 enemy.mw.ascendedSleeper,Felemelkedett alvó
+"item.spellTome.name","Varázskönyv"
+"item.spellTome.named","Varázskönyv: {0}"
+"item.spellTome.mysteryHint","Használd egy véletlenszerű varázslat tanulmányozásához (Intelligencia dobás; siker esetén megsemmisül)."
+"item.spellTome.cardChance","Tanulási esély: {0}% (INT {1} vs {2}, {3} SP)"
+"item.spellTome.cardKnown","Már szerepel a varázskönyvedben"
+"item.spellTome.cardAttempts","Hátralévő próbálkozások: {0}"
+"spelltome.emptyPool","Az arkán rúnák jelenleg olvashatatlanok."
+"spelltome.known","Már ismered a(z) {0} varázslatot. A kötet sértetlen marad."
+"spelltome.learned","Megfejted a kötetet és megtanulod a(z) {0} varázslatot! A lapok porrá omlanak. (INT {1}, esély {2}%)"
+"spelltome.failed","Nem sikerül megértened a(z) {0} varázslatot (INT {1}, esély {2}%). A kötet gyengül ({3} próbálkozás maradt)."
+"spelltome.crumbled","Nem sikerül megértened a(z) {0} varázslatot (INT {1}, esély {2}%). A törékeny kötet porrá omlik!"
+"spellbook.search.placeholder","Varázslatok keresése..."
+"spellbook.search.empty","Nincs találat."
+"spellbook.search.clear","Keresés törlése"
+features.dffSpellTomes.title,Varázskönyvek
+features.dffSpellTomes.note,"Véletlenszerű varázskönyvek eshetnek ellenségektől (különösen mágusoktól), zsákmányhalmokból, tárolókból és mini-kazamatákból. Kikapcsolása megállítja az új eséseket; a meglévő könyvek és tanult varázslatok biztonságban maradnak."

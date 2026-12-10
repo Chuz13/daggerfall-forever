@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Penguntit Corprus
 enemy.mw.ashZombie,Zombi Abu
 enemy.mw.ashGhoul,Ghoul Abu
 enemy.mw.ascendedSleeper,Penidur Terangkat
+"item.spellTome.name","Kitab Mantra"
+"item.spellTome.named","Kitab Mantra: {0}"
+"item.spellTome.mysteryHint","Gunakan untuk mempelajari mantra acak (uji Kecerdasan; hancur jika berhasil)."
+"item.spellTome.cardChance","Peluang belajar: {0}% (INT {1} vs {2}, {3} SP)"
+"item.spellTome.cardKnown","Sudah ada di buku mantramu"
+"item.spellTome.cardAttempts","Sisa percobaan: {0}"
+"spelltome.emptyPool","Rune arkana tidak terbaca saat ini."
+"spelltome.known","Anda sudah menguasai {0}. Kitab tetap utuh."
+"spelltome.learned","Anda memecahkan kode kitab dan mempelajari {0}! Halaman magisnya hancur menjadi debu. (INT {1}, peluang {2}%)"
+"spelltome.failed","Anda gagal memahami {0} (INT {1}, peluang {2}%). Kitab melemah ({3} percobaan tersisa)."
+"spelltome.crumbled","Anda gagal memahami {0} (INT {1}, peluang {2}%). Kitab rapuh itu hancur menjadi debu!"
+"spellbook.search.placeholder","Cari mantra..."
+"spellbook.search.empty","Tidak ada mantra yang cocok."
+"spellbook.search.clear","Hapus pencarian"
+features.dffSpellTomes.title,Kitab Mantra
+features.dffSpellTomes.note,"Kitab Mantra acak dapat jatuh dari musuh (terutama penyihir), tumpukan jarahan, wadah, dan mini-dungeon. Mematikannya menghentikan jatuhan baru; kitab yang sudah ada dan mantra yang dipelajari tetap aman."

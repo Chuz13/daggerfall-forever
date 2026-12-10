@@ -157,6 +157,7 @@ import { shownSpellName } from '../systems/loot/loot.js';   // L10N3e: a stock s
 import { totalGoldAmount } from '../systems/court.js';
 import { audio } from '../systems/audio.js';
 import { SOUND } from '../systems/soundClips.js';
+import { spellMatchesQuery } from '../systems/spell/spellSearch.js';
 
 /** The window's rects, verbatim (:33-55). */
 export const SPELLBOOK_RECTS = Object.freeze({
@@ -320,6 +321,9 @@ export class SpellbookWindow {
     this.offeredSpells = [];
     this.highlightedIndex = -1;
     this._lastRowClick = null;   // OT1: the list's last row click, for the timed use gesture
+    this.searchQuery = '';
+    this.searchActive = false;
+    this._visibleIndices = null;
     // SetupIcons (:436, :448, :454) points all three icon panels at
     // the shared defaultToolTip. U37 built that component; this is
     // the second window to hold one.
@@ -390,18 +394,63 @@ export class SpellbookWindow {
       else this.selectedIndex = oldSelected;
       this._clampScroll();
     }
+    this._rebuildVisibleIndices();
+  }
+
+  _rebuildVisibleIndices() {
+    const q = String(this.searchQuery ?? '').trim();
+    if (!q) {
+      this._visibleIndices = null;
+      this._clampScroll();
+      return;
+    }
+    const vis = [];
+    for (let i = 0; i < this._rows.length; i++) {
+      if (spellMatchesQuery(this._rows[i]?.spell, q)) vis.push(i);
+    }
+    this._visibleIndices = vis;
+    if (vis.length === 0) {
+      this.selectedIndex = -1;
+      this.scrollIndex = 0;
+    } else if (!vis.includes(this.selectedIndex)) {
+      this.selectedIndex = vis[0];
+      this.scrollIndex = 0;
+    }
+    this._clampScroll();
+  }
+
+  setSearchQuery(q = '') {
+    this.searchQuery = String(q ?? '');
+    this._rebuildVisibleIndices();
+  }
+
+  _visibleCount() {
+    return this._visibleIndices ? this._visibleIndices.length : this._rows.length;
+  }
+
+  _rowIndexAtVisiblePos(pos) {
+    if (pos < 0) return -1;
+    if (this._visibleIndices) return pos < this._visibleIndices.length ? this._visibleIndices[pos] : -1;
+    return pos < this._rows.length ? pos : -1;
+  }
+
+  _visiblePosOfRowIndex(rowIdx) {
+    if (rowIdx < 0) return -1;
+    if (this._visibleIndices) return this._visibleIndices.indexOf(rowIdx);
+    return rowIdx < this._rows.length ? rowIdx : -1;
   }
 
   /** SetDefaults (:186-203): the first spell, or none. */
   setDefaults() {
     this.selectedIndex = this._rows.length > 0 ? 0 : -1;
     this.scrollIndex = 0;
+    if (this._visibleIndices) this._rebuildVisibleIndices();
   }
 
   get selected() { return this._rows[this.selectedIndex]?.spell ?? null; }
 
   _clampScroll() {
-    const max = Math.max(0, this._rows.length - ROWS_DISPLAYED);
+    const max = Math.max(0, this._visibleCount() - ROWS_DISPLAYED);
     this.scrollIndex = Math.min(Math.max(0, this.scrollIndex), max);
   }
 
@@ -415,7 +464,7 @@ export class SpellbookWindow {
    *  does - so the drawn thumb, the paging arms and the drag can never
    *  disagree about where the list is. */
   _syncScrollBar() {
-    this.scrollBar.reset(ROWS_DISPLAYED, this._rows.length, this.scrollIndex);
+    this.scrollBar.reset(ROWS_DISPLAYED, this._visibleCount(), this.scrollIndex);
     return this.scrollBar;
   }
 
@@ -429,16 +478,20 @@ export class SpellbookWindow {
    *  press Up at the top of the book, and DFU leaves the view where
    *  it is while a guard-outside version yanks it back to zero. */
   selectPrevious() {
-    if (this.selectedIndex > 0) {
-      this.selectedIndex--;
-      if (this.selectedIndex < this.scrollIndex) this.scrollIndex = this.selectedIndex;
+    const pos = this._visiblePosOfRowIndex(this.selectedIndex);
+    if (pos > 0) {
+      const nextPos = pos - 1;
+      this.selectedIndex = this._rowIndexAtVisiblePos(nextPos);
+      if (nextPos < this.scrollIndex) this.scrollIndex = nextPos;
     }
   }
 
   selectNext() {
-    if (this.selectedIndex < this._rows.length - 1) {
-      this.selectedIndex++;
-      if (this.selectedIndex > this.scrollIndex + (ROWS_DISPLAYED - 1)) this.scrollIndex++;
+    const pos = this._visiblePosOfRowIndex(this.selectedIndex);
+    if (pos >= 0 && pos < this._visibleCount() - 1) {
+      const nextPos = pos + 1;
+      this.selectedIndex = this._rowIndexAtVisiblePos(nextPos);
+      if (nextPos > this.scrollIndex + (ROWS_DISPLAYED - 1)) this.scrollIndex++;
     }
   }
 
@@ -478,7 +531,7 @@ export class SpellbookWindow {
     }
     if (this.top || !inRect([lx, ly, lw, lh], x, y)) { this.highlightedIndex = -1; return; }
     const row = Math.floor((y - ly) / this._rowHeight());
-    const index = this.scrollIndex + row;
+    const index = this._rowIndexAtVisiblePos(this.scrollIndex + row);
     this.highlightedIndex = (index >= 0 && index < this._rows.length) ? index : -1;
   }
 
@@ -817,8 +870,36 @@ export class SpellbookWindow {
       return;
     }
     if (this.top) { this.top = null; return; }   // the click-anywhere boxes
+    if (this.searchActive) {
+      if (code === 'Escape') {
+        if (this.searchQuery) this.setSearchQuery('');
+        else this.searchActive = false;
+        return;
+      }
+      if (code === 'ArrowUp') { this.selectPrevious(); return; }
+      if (code === 'ArrowDown') { this.selectNext(); return; }
+      if (code === 'Enter' || code === 'NumpadEnter') {
+        this.searchActive = false;
+        if (!this.buyMode && this.selected) this.useSelected();
+        return;
+      }
+      if (code === 'Backspace') {
+        if (this.searchQuery) this.setSearchQuery(this.searchQuery.slice(0, -1));
+        return;
+      }
+      if (e?.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        this.setSearchQuery(this.searchQuery + e.key);
+        return;
+      }
+      return;
+    }
+    if (e?.key === '/' || ((e?.ctrlKey || e?.metaKey) && code === 'KeyF')) {
+      this.searchActive = true;
+      return;
+    }
     // Update's toggle-closed binding is the CAST key (:158-161,
     // :205-214), and the back button closes too.
+    if (code === 'Escape' && this.searchQuery) { this.setSearchQuery(''); return; }
     if (code === 'Escape' || codeMeans(bindings(), code, 'CastSpell')) { this._close(); return; }
     switch (code) {
       case 'ArrowUp': this.selectPrevious(); return;
@@ -944,7 +1025,7 @@ export class SpellbookWindow {
     const [lx, ly, lw, lh] = SPELLBOOK_RECTS.list;
     if (inRect([lx, ly, lw, lh], vx - PANEL_X, vy - PANEL_Y)) {
       const row = Math.floor((vy - PANEL_Y - ly) / this._rowHeight());
-      const index = this.scrollIndex + row;
+      const index = this._rowIndexAtVisiblePos(this.scrollIndex + row);
       if (index >= 0 && index < this._rows.length) {
         const t = this._now();   // BaseScreenComponent.cs:688 - leftClickTime = Time.realtimeSinceStartup
         const wasDouble = this._lastRowClick != null && (t - this._lastRowClick) < DOUBLE_CLICK_DELAY_MS;
@@ -1041,11 +1122,17 @@ export class SpellbookWindow {
     if (!font) return;
 
     // the list
-    const [lx, ly] = SPELLBOOK_RECTS.list;
+    const [lx, ly, lw] = SPELLBOOK_RECTS.list;
     const rh = this._rowHeight();
+    if (this.searchActive || this.searchQuery) {
+      const barY = PANEL_Y + ly - 9;
+      drawRect(renderer, m, PANEL_X + lx, barY, lw, 9, [0.08, 0.06, 0.04, 0.92]);
+      const label = `/${this.searchQuery}${this.searchActive ? '_' : ''}`.slice(0, 22);
+      shadowText(renderer, font, label, m, PANEL_X + lx + 2, barY + 1, { color: SELECTED_TEXT_COLOR });
+    }
     for (let r = 0; r < ROWS_DISPLAYED; r++) {
-      const i = this.scrollIndex + r;
-      const row = this._rows[i];
+      const i = this._rowIndexAtVisiblePos(this.scrollIndex + r);
+      const row = i >= 0 ? this._rows[i] : null;
       if (!row) break;
       // DecideTextColor's four arms (ListBox.cs:358-390). A SELECTED
       // row draws with selectedShadowPosition = Vector2.zero, so it

@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Corprus Stalker
 enemy.mw.ashZombie,Ash Zombie
 enemy.mw.ashGhoul,Ash Ghoul
 enemy.mw.ascendedSleeper,Ascended Sleeper
+"item.spellTome.name","Spell Tome"
+"item.spellTome.named","Spell Tome: {0}"
+"item.spellTome.mysteryHint","Use to study a random arcane spell (Intelligence roll; destroyed on success)."
+"item.spellTome.cardChance","Study chance: {0}% (INT {1} vs {2}, {3} SP)"
+"item.spellTome.cardKnown","Already in your spellbook"
+"item.spellTome.cardAttempts","Remaining attempts: {0}"
+"spelltome.emptyPool","The arcane runes are illegible right now."
+"spelltome.known","You already know {0}. The tome remains intact."
+"spelltome.learned","You decipher the tome and learn {0}! The arcane pages crumble to dust. (INT {1}, chance {2}%)"
+"spelltome.failed","You fail to grasp {0} (INT {1}, chance {2}%). The tome weakens ({3} attempt(s) left)."
+"spelltome.crumbled","You fail to grasp {0} (INT {1}, chance {2}%). The fragile tome crumbles to dust!"
+"spellbook.search.placeholder","Search spells..."
+"spellbook.search.empty","No matching spells."
+"spellbook.search.clear","Clear search"
+features.dffSpellTomes.title,Spell Tomes
+features.dffSpellTomes.note,"Random Spell Tomes can drop from enemies (especially mages), loot piles, containers, and mini-dungeons. Turning this off stops new tomes from dropping; existing tomes and learned spells stay safe."

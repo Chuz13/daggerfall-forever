@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Inseguitore del Corprus
 enemy.mw.ashZombie,Zombi delle Ceneri
 enemy.mw.ashGhoul,Ghoul delle Ceneri
 enemy.mw.ascendedSleeper,Dormiente Asceso
+"item.spellTome.name","Tomo degli incantesimi"
+"item.spellTome.named","Tomo degli incantesimi: {0}"
+"item.spellTome.mysteryHint","Usa per studiare un incantesimo casuale (tiro su Intelligenza; distrutto in caso di successo)."
+"item.spellTome.cardChance","Probabilità di studio: {0}% (INT {1} vs {2}, {3} PM)"
+"item.spellTome.cardKnown","Già nel tuo libro degli incantesimi"
+"item.spellTome.cardAttempts","Tentativi rimanenti: {0}"
+"spelltome.emptyPool","Le rune arcane sono illeggibili al momento."
+"spelltome.known","Conosci già {0}. Il tomo rimane intatto."
+"spelltome.learned","Decifri il tomo e impari {0}! Le pagine arcane si sbriciolano in polvere. (INT {1}, prob. {2}%)"
+"spelltome.failed","Non riesci a comprendere {0} (INT {1}, prob. {2}%). Il tomo si indebolisce ({3} tentativo/i rimasto/i)."
+"spelltome.crumbled","Non riesci a comprendere {0} (INT {1}, prob. {2}%). Il fragile tomo si sbriciola in polvere!"
+"spellbook.search.placeholder","Cerca incantesimi..."
+"spellbook.search.empty","Nessun incantesimo corrispondente."
+"spellbook.search.clear","Cancella ricerca"
+features.dffSpellTomes.title,Tomi magici
+features.dffSpellTomes.note,"Tomi magici casuali possono cadere dai nemici (specialmente maghi), cumuli di bottino, contenitori e mini-dungeon. Disattivarlo blocca i nuovi drop; i tomi esistenti e gli incantesimi appresi restano al sicuro."

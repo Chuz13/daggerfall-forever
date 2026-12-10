@@ -2139,6 +2139,15 @@ ${SB} .px-journal > .px-qrail { pointer-events: auto; }
 ${SB} .px-journal { position: static !important; display: block !important; height: 100%; background: none !important; border: 0 !important; padding: 0 !important; filter: none !important; }
 ${SB} .px-journal > .px-qrail { position: absolute; left: ${pk(26)}; top: ${pk(58)}; width: ${pk(318)}; height: ${pk(382)}; margin: 0;
   border: 0 !important; border-image: none !important; background: none !important; padding: 0 !important; overflow-y: auto; scrollbar-width: none; }
+${SB} .px-qrail .sb-search { background: #d9bc86 !important; padding: ${pk(3)} ${pk(6)} ${pk(5)} !important; margin: 0 0 ${pk(4)} !important;
+  border-bottom: 1px solid rgba(60,34,14,0.35) !important; }
+${SB} .px-qrail .sb-search-input { min-height: 26px !important; padding: ${pk(2)} ${pk(6)} !important; font-size: 14px !important;
+  background: rgba(255,244,216,0.55) !important; border: 1px solid rgba(60,34,14,0.45) !important; color: ${T.ink} !important; }
+${SB} .px-qrail .sb-search-input::placeholder { color: ${T.inkSoft} !important; opacity: 0.75; }
+${SB} .px-qrail .sb-search-meta { color: ${T.inkSoft} !important; font-size: 12px; }
+${SB} .px-qrail .sb-search-clear { background: rgba(255,244,216,0.55) !important; border: 1px solid rgba(60,34,14,0.45) !important; color: ${T.ink} !important;
+  min-width: 22px !important; min-height: 22px !important; }
+${SB} .px-qrail .sb-search-empty { color: ${T.inkSoft} !important; }
 ${SB} .px-journal > .px-qrail::-webkit-scrollbar { display: none; width: 0; }
 ${SB} .px-qrail .px-qrow { min-height: 0; padding: ${pk(4)} ${pk(8)} !important; font-size: 16px; line-height: 20px; letter-spacing: 0; text-transform: none; }
 ${SB} .px-qrail .sb-cost { color: ${T.inkSoft} !important; text-shadow: none !important; font-size: 16px; }

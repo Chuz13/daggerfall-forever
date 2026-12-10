@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,コープラス・ストーカー
 enemy.mw.ashZombie,アッシュ・ゾンビ
 enemy.mw.ashGhoul,アッシュ・グール
 enemy.mw.ascendedSleeper,アセンデッド・スリーパー
+"item.spellTome.name","呪文の書"
+"item.spellTome.named","呪文の書: {0}"
+"item.spellTome.mysteryHint","使用するとランダムな呪文を学習します（知性判定・成功で消滅）。"
+"item.spellTome.cardChance","習得率: {0}% (INT {1} / 目標 {2}, {3} SP)"
+"item.spellTome.cardKnown","すでに習得済みです"
+"item.spellTome.cardAttempts","残り試行回数: {0}"
+"spelltome.emptyPool","今は秘術のルーンが解読できない。"
+"spelltome.known","{0} はすでに習得している。書物はそのまま残った。"
+"spelltome.learned","書物を解読し、{0} を習得した！魔術の頁は塵となって崩れ去った。(INT {1}、成功率 {2}%)"
+"spelltome.failed","{0} を理解できなかった (INT {1}、成功率 {2}%)。書物が劣化した（残り {3} 回）。"
+"spelltome.crumbled","{0} を理解できなかった (INT {1}、成功率 {2}%)。脆い書物は塵となって崩れ去った！"
+"spellbook.search.placeholder","呪文を検索..."
+"spellbook.search.empty","一致する呪文がありません。"
+"spellbook.search.clear","検索をクリア"
+features.dffSpellTomes.title,呪文の書
+features.dffSpellTomes.note,敵（特に魔術師）、戦利品の山、コンテナ、ミニダンジョンからランダムな呪文の書がドロップします。オフにすると新規ドロップが止まります。所持中の書や習得済みの呪文は安全です。

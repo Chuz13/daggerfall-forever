@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Corprus-hiipijä
 enemy.mw.ashZombie,Tuhkazombi
 enemy.mw.ashGhoul,Tuhkaghouli
 enemy.mw.ascendedSleeper,Ylennyt nukkuja
+"item.spellTome.name","Loitsukirja"
+"item.spellTome.named","Loitsukirja: {0}"
+"item.spellTome.mysteryHint","Käytä opiskellaksesi satunnaisen loitsun (Älykkyysheitto; tuhoutuu onnistuessaan)."
+"item.spellTome.cardChance","Oppimismahdollisuus: {0}% (ÄLY {1} vs {2}, {3} SP)"
+"item.spellTome.cardKnown","Jo loitsukirjassasi"
+"item.spellTome.cardAttempts","Yrityksiä jäljellä: {0}"
+"spelltome.emptyPool","Salaperäiset riimut ovat nyt lukukelvottomia."
+"spelltome.known","Osaat jo loitsun {0}. Kirja säilyy ehjänä."
+"spelltome.learned","Tulkitset kirjan ja opit loitsun {0}! Taikasivut murenevat tomuksi. (ÄLY {1}, mahd. {2}%)"
+"spelltome.failed","Et ymmärrä loitsua {0} (ÄLY {1}, mahd. {2}%). Kirja heikkenee ({3} yritys(tä) jäljellä)."
+"spelltome.crumbled","Et ymmärrä loitsua {0} (ÄLY {1}, mahd. {2}%). Hauraat sivut murenevat tomuksi!"
+"spellbook.search.placeholder","Hae loitsuja..."
+"spellbook.search.empty","Ei vastaavia loitsuja."
+"spellbook.search.clear","Tyhjennä haku"
+features.dffSpellTomes.title,Loitsukirjat
+features.dffSpellTomes.note,"Satunnaisia loitsukirjoja voi pudota vihollisilta (erityisesti maageilta), saaliskasoista, säiliöistä ja miniluolastoista. Poistaminen käytöstä estää uudet löydöt; olemassa olevat kirjat ja opitut loitsut pysyvät tallessa."

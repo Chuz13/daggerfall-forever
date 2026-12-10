@@ -4191,6 +4191,20 @@ ${paceControlsCss('tview')}
   background: rgba(10,12,17,0.6); border: 2px solid rgba(125,116,96,0.35);
   color: #d8cfae; font: inherit; font-size: 15px; }
 .sb-shell .sb-rename input:focus { outline: none; border-color: var(--brass); }
+.sb-shell .sb-search { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 6px;
+  padding: 0 0 8px; margin: 0 0 6px; background: var(--panel, rgba(31,39,49,0.96)); border-bottom: 1px solid rgba(125,116,96,0.35); }
+.sb-shell .sb-search-input { flex: 1; min-width: 0; min-height: 34px; padding: 5px 10px;
+  background: rgba(10,12,17,0.78); border: 1px solid rgba(125,116,96,0.45);
+  color: #efe3bc; font: inherit; font-size: 14px; }
+.sb-shell .sb-search-input:focus { outline: none; border-color: var(--brass); }
+.sb-shell .sb-search-meta { color: #9c937d; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sb-shell .sb-search-clear { min-width: 28px; min-height: 28px; padding: 0 6px; cursor: pointer;
+  background: rgba(24,28,38,0.85); border: 1px solid rgba(125,116,96,0.45); color: #d8cfae; font: inherit; font-size: 15px; line-height: 1; }
+.sb-shell .sb-search-clear:hover { border-color: var(--brass); color: #f3ef2c; }
+.sb-shell .sb-raillist { display: flex; flex-direction: column; }
+.sb-shell .sb-search-empty { padding: 14px 8px; color: #9c937d; font-size: 13px; text-align: center; margin: 0; }
+.sb-shell .sb-search-empty-detail { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; min-height: 180px; }
 /* AUDIT-39r: the delete prompt covers the window it asks about. DFU's
    DaggerfallMessageBox is a PUSHED window, so the book beneath it is
    inert; here the book's controls are disabled and this scrim is what

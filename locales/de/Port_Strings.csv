@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Corprus-Schleicher
 enemy.mw.ashZombie,Aschenzombie
 enemy.mw.ashGhoul,Aschenghul
 enemy.mw.ascendedSleeper,Erleuchteter Schläfer
+"item.spellTome.name","Zauberbuch"
+"item.spellTome.named","Zauberbuch: {0}"
+"item.spellTome.mysteryHint","Benutzen, um einen zufälligen Zauber zu erlernen (Intelligenzwurf; bei Erfolg zerstört)."
+"item.spellTome.cardChance","Lernchance: {0}% (INT {1} gegen {2}, {3} MP)"
+"item.spellTome.cardKnown","Bereits in deinem Zauberbuch"
+"item.spellTome.cardAttempts","Verbleibende Versuche: {0}"
+"spelltome.emptyPool","Die arkanen Runen sind derzeit unleserlich."
+"spelltome.known","Ihr kennt {0} bereits. Das Buch bleibt unversehrt."
+"spelltome.learned","Ihr entziffert das Buch und erlernt {0}! Die Seiten zerfallen zu Staub. (INT {1}, Chance {2}%)"
+"spelltome.failed","Ihr begreift {0} nicht (INT {1}, Chance {2}%). Das Buch wird schwächer ({3} Versuch(e) übrig)."
+"spelltome.crumbled","Ihr begreift {0} nicht (INT {1}, Chance {2}%). Das brüchige Buch zerfällt zu Staub!"
+"spellbook.search.placeholder","Zauber suchen..."
+"spellbook.search.empty","Keine passenden Zauber."
+"spellbook.search.clear","Suche löschen"
+features.dffSpellTomes.title,Zauberbücher
+features.dffSpellTomes.note,"Zufällige Zauberbücher können von Feinden (besonders Magiern), Beutehaufen, Behältern und Mini-Dungeons fallen gelassen werden. Ausschalten verhindert neue Funde; vorhandene Bücher und gelernte Zauber bleiben sicher."

@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Urmăritor Corprus
 enemy.mw.ashZombie,Zombi de Cenușă
 enemy.mw.ashGhoul,Ghouli de Cenușă
 enemy.mw.ascendedSleeper,Adormit Înălțat
+"item.spellTome.name","Tom de vrăji"
+"item.spellTome.named","Tom de vrăji: {0}"
+"item.spellTome.mysteryHint","Folosește pentru a studia o vrajă aleatorie (test de Inteligență; distrus la succes)."
+"item.spellTome.cardChance","Șansă de studiu: {0}% (INT {1} vs {2}, {3} PM)"
+"item.spellTome.cardKnown","Deja în cartea ta de vrăji"
+"item.spellTome.cardAttempts","Încercări rămase: {0}"
+"spelltome.emptyPool","Runele arcane sunt ilizibile acum."
+"spelltome.known","Cunoști deja {0}. Tomul rămâne intact."
+"spelltome.learned","Descifrezi tomul și înveți {0}! Paginile arcane se prefac în praf. (INT {1}, șansă {2}%)"
+"spelltome.failed","Nu reușești să înțelegi {0} (INT {1}, șansă {2}%). Tomul slăbește ({3} încercări rămase)."
+"spelltome.crumbled","Nu reușești să înțelegi {0} (INT {1}, șansă {2}%). Tomul fragil se preface în praf!"
+"spellbook.search.placeholder","Caută vrăji..."
+"spellbook.search.empty","Nicio vrajă potrivită."
+"spellbook.search.clear","Șterge căutarea"
+features.dffSpellTomes.title,Tomuri de vrăji
+features.dffSpellTomes.note,"Tomuri aleatorii de vrăji pot pica de la inamici (mai ales magi), grămezi de pradă, containere și mini-temnițe. Dezactivarea oprește noile apariții; tomurile existente și vrăjile învățate rămân în siguranță."

@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Corprus-sluiper
 enemy.mw.ashZombie,Aszombie
 enemy.mw.ashGhoul,Asghoul
 enemy.mw.ascendedSleeper,Verheven slaper
+"item.spellTome.name","Spreukenboek"
+"item.spellTome.named","Spreukenboek: {0}"
+"item.spellTome.mysteryHint","Gebruik om een willekeurige spreuk te leren (Intelligentieworp; wordt vernietigd bij succes)."
+"item.spellTome.cardChance","Leerkans: {0}% (INT {1} vs {2}, {3} SP)"
+"item.spellTome.cardKnown","Al in je spreukenboek"
+"item.spellTome.cardAttempts","Resterende pogingen: {0}"
+"spelltome.emptyPool","De arcane runen zijn momenteel onleesbaar."
+"spelltome.known","Je kent {0} al. Het boek blijft heel."
+"spelltome.learned","Je ontcijfert het boek en leert {0}! De magische pagina's verkruimelen tot stof. (INT {1}, kans {2}%)"
+"spelltome.failed","Je begrijpt {0} niet (INT {1}, kans {2}%). Het boek verzwakt ({3} poging(en) over)."
+"spelltome.crumbled","Je begrijpt {0} niet (INT {1}, kans {2}%). Het broze boek verkruimelt tot stof!"
+"spellbook.search.placeholder","Zoek spreuken..."
+"spellbook.search.empty","Geen overeenkomende spreuken."
+"spellbook.search.clear","Zoekopdracht wissen"
+features.dffSpellTomes.title,Spreukenboeken
+features.dffSpellTomes.note,"Willekeurige spreukenboeken kunnen vallen van vijanden (vooral magiërs), buithopen, kisten en minikerkers. Uitschakelen stopt nieuwe drops; bestaande boeken en geleerde spreuken blijven veilig."

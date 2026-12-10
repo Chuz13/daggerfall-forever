@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Corprus-jæger
 enemy.mw.ashZombie,Aske-zombie
 enemy.mw.ashGhoul,Aske-ghoul
 enemy.mw.ascendedSleeper,Ophøjet sover
+"item.spellTome.name","Formelbog"
+"item.spellTome.named","Formelbog: {0}"
+"item.spellTome.mysteryHint","Brug til at studere en tilfældig trylleformular (Intelligens-rul; ødelægges ved succes)."
+"item.spellTome.cardChance","Chance for at lære: {0}% (INT {1} mod {2}, {3} SP)"
+"item.spellTome.cardKnown","Allerede i din formelbog"
+"item.spellTome.cardAttempts","Resterende forsøg: {0}"
+"spelltome.emptyPool","De arkane runer er ulæselige lige nu."
+"spelltome.known","Du kender allerede {0}. Bogen forbliver intakt."
+"spelltome.learned","Du tyder bogen og lærer {0}! De magiske sider smuldrer til støv. (INT {1}, chance {2}%)"
+"spelltome.failed","Du formår ikke at fatte {0} (INT {1}, chance {2}%). Bogen svækkes ({3} forsøg tilbage)."
+"spelltome.crumbled","Du formår ikke at fatte {0} (INT {1}, chance {2}%). Den skrøbelige bog smuldrer til støv!"
+"spellbook.search.placeholder","Søg efter formularer..."
+"spellbook.search.empty","Ingen matchende formularer."
+"spellbook.search.clear","Ryd søgning"
+features.dffSpellTomes.title,Tryllebøger
+features.dffSpellTomes.note,"Tilfældige tryllebøger kan falde fra fjender (især magikere), byttebunker, beholdere og minidungeons. Slås dette fra, falder der ikke nye bøger; eksisterende bøger og lærte besværgelser forbliver sikre."

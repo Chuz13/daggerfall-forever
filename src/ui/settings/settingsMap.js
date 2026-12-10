@@ -559,6 +559,7 @@ export const CATEGORIES = Object.freeze([
       'feat:dff-chronomancy',
       'feat:dff-conjuration',
       'feat:dff-expanded-spells',
+      'feat:dff-spell-tomes',
     ]),
   ]),
 ]);

@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Kẻ Rình Rập Corprus
 enemy.mw.ashZombie,Xác Sống Tro
 enemy.mw.ashGhoul,Ngạ Quỷ Tro
 enemy.mw.ascendedSleeper,Kẻ Ngủ Thăng Hoa
+"item.spellTome.name","Sách Phép Thuật"
+"item.spellTome.named","Sách Phép Thuật: {0}"
+"item.spellTome.mysteryHint","Dùng để học một phép ngẫu nhiên (tung Trí tuệ; bị phá hủy khi thành công)."
+"item.spellTome.cardChance","Tỷ lệ học: {0}% (INT {1} vs {2}, {3} SP)"
+"item.spellTome.cardKnown","Đã có trong sách phép của bạn"
+"item.spellTome.cardAttempts","Số lần thử còn lại: {0}"
+"spelltome.emptyPool","Các cổ ngữ huyền bí hiện không thể đọc được."
+"spelltome.known","Bạn đã biết {0}. Cuốn sách vẫn nguyên vẹn."
+"spelltome.learned","Bạn giải mã cuốn sách và học được {0}! Những trang phép tan thành bụi. (INT {1}, tỷ lệ {2}%)"
+"spelltome.failed","Bạn không thể lĩnh hội {0} (INT {1}, tỷ lệ {2}%). Cuốn sách yếu đi (còn {3} lần thử)."
+"spelltome.crumbled","Bạn không thể lĩnh hội {0} (INT {1}, tỷ lệ {2}%). Cuốn sách mong manh tan thành bụi!"
+"spellbook.search.placeholder","Tìm phép thuật..."
+"spellbook.search.empty","Không tìm thấy phép phù hợp."
+"spellbook.search.clear","Xóa tìm kiếm"
+features.dffSpellTomes.title,Sách Phép Thuật
+features.dffSpellTomes.note,"Sách phép ngẫu nhiên có thể rơi từ kẻ địch (đặc biệt là pháp sư), đống chiến lợi phẩm, rương chứa và hầm ngục nhỏ. Tắt tùy chọn này sẽ ngừng rơi sách mới; sách hiện có và phép đã học vẫn an toàn."

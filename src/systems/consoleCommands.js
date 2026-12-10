@@ -86,6 +86,20 @@ import {
 } from './necromancy/necromanticSpells.js';
 import { NECRO_GRIMOIRE_TEMPLATE } from './necromancy/necroGrimoire.js';
 import {
+  SPELL_TOME_TEMPLATE,
+  SPELL_TOME_DROP_CHANCES,
+  spellTomesEnabled,
+  createSpellTome,
+  useSpellTome,
+  getEligibleTomeSpells,
+  spellTomeLearnChance,
+  classifySpellTomeEnemyTier,
+  rollEnemySpellTome,
+  rollPileSpellTome,
+} from './spell/spellTome.js';
+import { isNonDisguiseNecroSpell } from './necromancy/necromanticSpells.js';
+import { ENEMY_BASICS } from '../characters/enemy/enemyBasics.js';
+import {
   APOTHEOSIS_QUEST_STEPS,
   APOTHEOSIS_SOURCES,
   APOTHEOSIS_STAGES,
@@ -1304,6 +1318,10 @@ export function findItemTemplate(query) {
   if (clean === 'grimoire' || clean === 'grimoireoftheworm' || clean === 'necrogrimoire' || clean === 'tomeofunlife' || clean === 'necrobook' || clean === 'bookofunlife') {
     const t = templateByIndex(NECRO_GRIMOIRE_TEMPLATE);
     if (t) return { template: t, index: NECRO_GRIMOIRE_TEMPLATE };
+  }
+  if (clean === 'spelltome' || clean === 'tome' || clean === 'spellbooktome') {
+    const t = templateByIndex(SPELL_TOME_TEMPLATE);
+    if (t) return { template: t, index: SPELL_TOME_TEMPLATE };
   }
   if (clean === 'dragon' || clean === 'dwarvendragon' || clean === 'dwemerdragon') {
     const t = templateByIndex(DRAGON_MOUNT_TEMPLATE);
@@ -6255,6 +6273,131 @@ registerCommand(
   'tactical_consume [on|off|status|kit]',
   handleTacticalDrinkCommand,
 );
+
+function findEligibleTomeSpell(query) {
+  const pool = getEligibleTomeSpells();
+  if (!query) return null;
+  const raw = String(query).trim();
+  const num = Number.parseInt(raw, 10);
+  if (Number.isFinite(num) && String(num) === raw) {
+    const byIdx = pool.find((s) => s.index === num);
+    if (byIdx) return byIdx;
+  }
+  const low = raw.toLowerCase();
+  return pool.find((s) => String(s.name ?? '').toLowerCase() === low)
+    ?? pool.find((s) => String(s.name ?? '').toLowerCase().includes(low))
+    ?? null;
+}
+
+function handleSpellTomeCommand(args = []) {
+  const sub = String(args[0] ?? 'help').toLowerCase();
+  const pool = getEligibleTomeSpells();
+
+  if (sub === 'give') {
+    const arg1 = args[1];
+    const countCandidate = Number.parseInt(arg1, 10);
+    const hasCount = Number.isFinite(countCandidate) && String(countCandidate) === String(arg1);
+    const count = hasCount ? Math.max(1, Math.min(20, countCandidate)) : 1;
+    const spellQuery = (hasCount ? args.slice(2) : args.slice(1)).join(' ').trim();
+    const targetSpell = spellQuery ? findEligibleTomeSpell(spellQuery) : null;
+    if (spellQuery && !targetSpell) return `No eligible Spell Tome spell matching "${spellQuery}".`;
+    if (!playerEntity.items) playerEntity.items = [];
+    const recs = [];
+    for (let i = 0; i < count; i++) {
+      const tome = createSpellTome({ spell: targetSpell });
+      addItem(playerEntity.items, tome);
+      recs.push(tome.worldTextureRecord);
+    }
+    surfacePlayer?.();
+    return `Added ${count}x Spell Tome${targetSpell ? ` (${targetSpell.name})` : ''} to inventory (icon records: [${recs.join(', ')}]).`;
+  }
+
+  if (sub === 'use') {
+    const spellQuery = args.slice(1).join(' ').trim();
+    const targetSpell = spellQuery ? findEligibleTomeSpell(spellQuery) : null;
+    if (spellQuery && !targetSpell) return `No eligible Spell Tome spell matching "${spellQuery}".`;
+    if (!playerEntity.items) playerEntity.items = [];
+    const tome = createSpellTome({ spell: targetSpell });
+    addItem(playerEntity.items, tome);
+    const res = useSpellTome(tome, playerEntity.items, { entity: playerEntity, forcedSpell: targetSpell });
+    return `[${res.outcome}] ${res.text}${res.roll != null ? ` (roll=${res.roll}/${res.chance}%, baseSp=${res.baseSp}, targetINT=${res.targetInt})` : ''}`;
+  }
+
+  if (sub === 'chance') {
+    const target = String(args[1] ?? 'table').trim();
+    const intArg = Number.parseInt(args[2], 10);
+    const intOverride = Number.isFinite(intArg) ? intArg : null;
+    if (target.toLowerCase() === 'table') {
+      if (!pool.length) return 'Spell Tome pool is empty (SPELLS.STD not loaded yet?).';
+      const sorted = [...pool].sort((a, b) => spellTomeLearnChance(playerEntity, a, { intOverride }).baseSp - spellTomeLearnChance(playerEntity, b, { intOverride }).baseSp);
+      const picks = [
+        sorted[0],
+        sorted[Math.floor(sorted.length * 0.25)],
+        sorted[Math.floor(sorted.length * 0.5)],
+        sorted[Math.floor(sorted.length * 0.75)],
+        sorted[Math.floor(sorted.length * 0.9)],
+        sorted[sorted.length - 1],
+      ].filter(Boolean);
+      const lines = picks.map((sp) => {
+        const c = spellTomeLearnChance(playerEntity, sp, { intOverride });
+        return `${sp.name}: baseSp=${c.baseSp}, targetINT=${c.targetInt}, chance=${c.chance}%`;
+      });
+      const usedInt = spellTomeLearnChance(playerEntity, picks[0], { intOverride }).intel;
+      return `Spell Tome INT Table (INT=${usedInt}): ${lines.join(' | ')}`;
+    }
+    const sp = findEligibleTomeSpell(args.slice(1, Number.isFinite(intArg) ? -1 : undefined).join(' ').trim()) ?? findEligibleTomeSpell(target);
+    if (!sp) return `No eligible Spell Tome spell matching "${target}".`;
+    const c = spellTomeLearnChance(playerEntity, sp, { intOverride });
+    return `${sp.name} (#${sp.index}): baseSp=${c.baseSp}, targetINT=${c.targetInt}, INT=${c.intel}, chance=${c.chance}%`;
+  }
+
+  if (sub === 'pool') {
+    const filter = args.slice(1).join(' ').trim().toLowerCase();
+    const necroHits = pool.filter((sp) => isNonDisguiseNecroSpell(sp) || sp.index === -54).length;
+    const matches = filter ? pool.filter((sp) => String(sp.name ?? '').toLowerCase().includes(filter)) : pool;
+    const preview = matches.slice(0, 20).map((sp) => `${sp.name}(${sp.index})`).join(', ');
+    return `Spell Tome pool: ${pool.length} eligible spells, necroExcluded=${necroHits === 0 ? 'OK(0)' : `FAIL(${necroHits})`}${filter ? `, matched=${matches.length}` : ''}. Sample: ${preview}`;
+  }
+
+  if (sub === 'loot') {
+    const kind = String(args[1] ?? 'mage').toLowerCase();
+    const trials = Math.max(100, Math.min(10000, Number.parseInt(args[2] || '1000', 10) || 1000));
+    const enabled = spellTomesEnabled();
+    let hits = 0;
+    if (kind === 'pile' || kind === 'pile_magic') {
+      const key = kind === 'pile_magic' ? 'U' : 'C';
+      const expected = enabled ? (kind === 'pile_magic' ? SPELL_TOME_DROP_CHANCES.pileMagic : SPELL_TOME_DROP_CHANCES.pileStandard) : 0;
+      for (let i = 0; i < trials; i++) {
+        const items = [];
+        if (rollPileSpellTome(items, key)) hits++;
+      }
+      return `Spell Tome pile loot (${kind}, key=${key}, setting=${enabled ? 'ON' : 'OFF'}, ${trials} trials): ${hits}/${trials} (${((hits / trials) * 100).toFixed(1)}%, expected ${(expected * 100).toFixed(1)}%).`;
+    }
+    const mapKind = {
+      mage: 128,
+      sorcerer: 131,
+      spellsword: 129,
+      monster: 26,
+      bandit: 144,
+    };
+    const mobId = mapKind[kind] ?? 128;
+    const basics = ENEMY_BASICS[mobId];
+    const tier = classifySpellTomeEnemyTier(basics, mobId);
+    const expected = enabled ? (SPELL_TOME_DROP_CHANCES[tier] ?? 0) : 0;
+    for (let i = 0; i < trials; i++) {
+      const items = [];
+      if (rollEnemySpellTome(items, basics, Math.random, mobId)) hits++;
+    }
+    return `Spell Tome enemy loot (${kind} id=${mobId}, tier=${tier}, setting=${enabled ? 'ON' : 'OFF'}, ${trials} trials): ${hits}/${trials} (${((hits / trials) * 100).toFixed(1)}%, expected ${(expected * 100).toFixed(1)}%).`;
+  }
+
+  return 'Usage: spelltome give [count] [spell] | use [spell] | chance [spell|table] [int] | pool [filter] | loot [mage|sorcerer|spellsword|monster|bandit|pile|pile_magic] [trials]';
+}
+
+registerCommand('spelltome', 'Test Spell Tomes: give | use | chance | pool | loot', 'spelltome <subcommand>', handleSpellTomeCommand);
+registerCommand('tome', 'Alias for spelltome', 'tome <subcommand>', handleSpellTomeCommand);
+registerCommand('give_tome', 'Give Spell Tome(s): give_tome [count] [spell]', 'give_tome [count] [spell]', (args = []) => handleSpellTomeCommand(['give', ...args]));
+registerCommand('addtome', 'Alias for give_tome', 'addtome [count] [spell]', (args = []) => handleSpellTomeCommand(['give', ...args]));
 
 /** THE PORT'S DOOR (the departure above). ConsoleUI.ToggleConsole
  *  refuses to open at all when `LypyL_GameConsole` is off (:51-53), so

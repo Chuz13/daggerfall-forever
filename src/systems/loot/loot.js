@@ -699,6 +699,7 @@ let _spellsByIndex = null;
 export function setSpellRecordsByIndex(byIndex) {
   _spellsByIndex = byIndex;
 }
+export const getSpellRecordsByIndex = () => _spellsByIndex;
 export const spellRecordOfIndex = (index) => _spellsByIndex?.get?.(index) ?? null;
 
 /** L10N3e: A SPELL'S NAME AS SHOWN - TextManager.GetLocalizedSpellName

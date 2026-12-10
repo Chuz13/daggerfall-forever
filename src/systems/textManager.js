@@ -364,7 +364,11 @@ export const getLocalizedSpellName = (id, standardName) =>
 /** GetLocalizedItemName (TextManager.cs:519-526): by item template index, else `fallback`. */
 export const getLocalizedItemName = (id, fallback) =>
   tryGetLocalizedText(TextCollections.TextItems, id) ??
-  (id === 586 ? t('item.mortarAndPestle', fallback || 'Mortar and Pestle') : fallback);
+  (id === 586
+    ? t('item.mortarAndPestle', fallback || 'Mortar and Pestle')
+    : id === 587
+      ? t('item.spellTome.name', fallback || 'Spell Tome')
+      : fallback);
 
 /** GetLocalizedMagicItemName (TextManager.cs:534-541): by magic item template index, else `fallback`. */
 export const getLocalizedMagicItemName = (id, fallback) =>

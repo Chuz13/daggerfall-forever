@@ -2808,6 +2808,15 @@ export const FEATURES = Object.freeze([
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({ store: 'prefs', key: 'dffMwBestiary', initial: true, online: 'player' }),
   }),
+  Object.freeze({
+    id: 'dff-spell-tomes',
+    group: 'loot',
+    get title() { return t('features.dffSpellTomes.title', 'Spell Tomes'); },
+    get note() { return t('features.dffSpellTomes.note', 'Random Spell Tomes can drop from enemies (especially mages), loot piles, containers, and mini-dungeons. Turning this off stops new tomes from dropping; existing tomes and learned spells stay safe.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'dffSpellTomes', initial: true, online: 'player' }),
+  }),
 ]);
 
 // ── RF4: the lanes, and what the stores derive ────────────────────

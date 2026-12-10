@@ -14,6 +14,7 @@
 import { isEnhancedPlus } from '../../systems/uiSkin.js';   // PLUS1: the ported windows are Enhanced Plus's
 import { isOnlinePage } from '../../systems/online/onlineLane.js';   // EMPIRE-BANK
 import { t } from '../../systems/textManager.js';
+import { spellMatchesQuery } from '../../systems/spell/spellSearch.js';
 import { EMPIRE_BANK_OF } from '../../world/buildingNames.js';
 import { portWindow, centreOf } from './enhancedPort.js';
 import { itemIconUrl, itemName, spellIconUrl, paintFrame } from './enhancedArt.js';
@@ -390,13 +391,18 @@ const spellShop = {
   kind: 'spellshop',
   view(w) {
     const rows = w._rows ?? [];
+    const query = w.searchQuery ?? '';
+    const qTrim = query.trim();
     const gold = totalGoldAmount(w.deps.entity);
-    const shelf = rows.map((r, i) => {
-      const price = priceOfRow(w, i);
-      return { label: r.spell?.name ?? '', value: `${price} gp`, on: i === w.selectedIndex, muted: price > gold,
-        hint: price > gold ? 'More than you have' : '',
-        act: () => { if (w.selectedIndex !== i) { w.selectedIndex = i; w._click?.(); } } };
-    });
+    const shelf = rows
+      .map((r, i) => ({ r, i }))
+      .filter(({ r }) => !qTrim || spellMatchesQuery(r.spell, qTrim))
+      .map(({ r, i }) => {
+        const price = priceOfRow(w, i);
+        return { label: r.spell?.name ?? '', value: `${price} gp`, on: i === w.selectedIndex, muted: price > gold,
+          hint: price > gold ? 'More than you have' : '',
+          act: () => { if (w.selectedIndex !== i) { w.selectedIndex = i; w._click?.(); } } };
+      });
     const sp = w.selected;
     const fr = spellFrame(sp);
     const fx = sp ? effectRowsOf(w, sp) : [];
@@ -408,7 +414,18 @@ const spellShop = {
       blocks: [
         { type: 'stats', items: [['Your gold', `${gold} gp`], ['Spells on offer', String(rows.length)], ['Price', sp ? `${price} gp` : '-', canPay ? '' : 'port-warn']] },
         { type: 'cols', template: 'minmax(0, 5fr) minmax(0, 6fr)', cols: [
-          [{ type: 'rows', title: 'On the shelf', key: 'offer', items: shelf, maxHeight: 360, empty: 'Nothing for sale here.' }],
+          [
+            {
+              type: 'search',
+              value: query,
+              placeholder: t('spellbook.search.placeholder', 'Search spells...'),
+              clearLabel: t('spellbook.search.clear', 'Clear search'),
+              count: qTrim ? `${shelf.length}/${rows.length}` : '',
+              onInput: (val) => { w.setSearchQuery?.(val); },
+              onClear: () => { w.setSearchQuery?.(''); },
+            },
+            { type: 'rows', title: 'On the shelf', key: 'offer', items: shelf, maxHeight: 330, empty: qTrim ? t('spellbook.search.empty', 'No matching spells.') : 'Nothing for sale here.' },
+          ],
           sp ? [
             { type: 'group', title: sp.name, cls: 'port-iconrow', blocks: [
               { type: 'picture', src: spellIconUrl(sp.icon ?? 0), alt: sp.name, cls: 'port-spellicon' },

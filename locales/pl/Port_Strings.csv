@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Tropiciel Spopielonych
 enemy.mw.ashZombie,Popielny Zombie
 enemy.mw.ashGhoul,Popielny Ghul
 enemy.mw.ascendedSleeper,Wyniesiony Śniący
+"item.spellTome.name","Księga zaklęć"
+"item.spellTome.named","Księga zaklęć: {0}"
+"item.spellTome.mysteryHint","Użyj, aby zbadać losowe zaklęcie (rzut na Inteligencję; niszczona po sukcesie)."
+"item.spellTome.cardChance","Szansa nauki: {0}% (INT {1} vs {2}, {3} PM)"
+"item.spellTome.cardKnown","Już w twojej księdze zaklęć"
+"item.spellTome.cardAttempts","Pozostałe próby: {0}"
+"spelltome.emptyPool","Tajemne runy są teraz nieczytelne."
+"spelltome.known","Znasz już zaklęcie {0}. Księga pozostaje nienaruszona."
+"spelltome.learned","Odszyfrowujesz księgę i poznajesz {0}! Magiczne strony rozsypują się w proch. (INT {1}, szansa {2}%)"
+"spelltome.failed","Nie udaje ci się pojąć {0} (INT {1}, szansa {2}%). Księga słabnie (pozostało prób: {3})."
+"spelltome.crumbled","Nie udaje ci się pojąć {0} (INT {1}, szansa {2}%). Krucha księga rozsypuje się w proch!"
+"spellbook.search.placeholder","Szukaj zaklęć..."
+"spellbook.search.empty","Brak pasujących zaklęć."
+"spellbook.search.clear","Wyczyść wyszukiwanie"
+features.dffSpellTomes.title,Księgi zaklęć
+features.dffSpellTomes.note,"Losowe księgi zaklęć mogą wypadać z wrogów (zwłaszcza magów), stosów łupów, pojemników i mini-lochów. Wyłączenie zatrzymuje nowe dropy; posiadane księgi i poznane zaklęcia pozostają bezpieczne."

@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Traqueur de Peste
 enemy.mw.ashZombie,Zombie des cendres
 enemy.mw.ashGhoul,Goule des cendres
 enemy.mw.ascendedSleeper,Dormeur élevé
+"item.spellTome.name","Tome de sort"
+"item.spellTome.named","Tome de sort : {0}"
+"item.spellTome.mysteryHint","Utilisez pour étudier un sort aléatoire (jet d'Intelligence ; détruit en cas de succès)."
+"item.spellTome.cardChance","Chance d'étude : {0}% (INT {1} vs {2}, {3} PM)"
+"item.spellTome.cardKnown","Déjà dans votre grimoire"
+"item.spellTome.cardAttempts","Tentatives restantes : {0}"
+"spelltome.emptyPool","Les runes arcaniques sont illisibles pour le moment."
+"spelltome.known","Vous connaissez déjà {0}. Le tome reste intact."
+"spelltome.learned","Vous déchiffrez le tome et apprenez {0} ! Les pages tombent en poussière. (INT {1}, chance {2}%)"
+"spelltome.failed","Vous ne parvenez pas à saisir {0} (INT {1}, chance {2}%). Le tome s'affaiblit ({3} tentative(s) restante(s))."
+"spelltome.crumbled","Vous ne parvenez pas à saisir {0} (INT {1}, chance {2}%). Le tome fragile tombe en poussière !"
+"spellbook.search.placeholder","Rechercher des sorts..."
+"spellbook.search.empty","Aucun sort correspondant."
+"spellbook.search.clear","Effacer la recherche"
+features.dffSpellTomes.title,Tomes de sorts
+features.dffSpellTomes.note,"Des tomes de sorts aléatoires peuvent tomber sur les ennemis (surtout les mages), les tas de butin, les conteneurs et les mini-donjons. Désactiver empêche les nouveaux drops ; les tomes existants et sorts appris restent sûrs."

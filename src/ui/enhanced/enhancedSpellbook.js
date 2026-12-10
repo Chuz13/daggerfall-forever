@@ -45,6 +45,7 @@ import { shownSpellName } from '../../systems/loot/loot.js';   // L10N3e: a stoc
 import { spellQuickslot, setSpellQuickslot, clearSpellQuickslot } from '../../systems/quickslots.js';   // HOTSLOT: the book is where a spell is slotted
 import { TARGET_DESCRIPTIONS, ELEMENT_DESCRIPTIONS, SPELL_ICON_COUNT, targetDescriptionOf } from '../spell/spellIcons.js';
 import { spellIconPicture, spellIconUrl } from './enhancedArt.js';   // UI2: the spell's own icon, carried onto the hotbar
+import { spellMatchesQuery } from '../../systems/spell/spellSearch.js';
 /** UI2: the hotbar ghost's picture box - its 46px tile inside the 2px frame, less two a side. */
 const SPELL_DRAG_BOX = 38;
 // HB1: the hotbar. With it chosen over the diamond, the book is where a
@@ -67,6 +68,7 @@ let deps = {};
 let unlistenKeys = () => {};
 let onExit = () => {};
 let picked = 0;
+let query = '';
 let notice = null;
 let renaming = null;   // PX23b: the name being edited, kept across renders
 let choosingIcon = false;   // SB-ICON: the icon grid is open under the chosen spell
@@ -182,43 +184,33 @@ function pxDivider(word) {
  *  So the book is drawn through the house's one repaint (ui/domRepaint.js, A REPAINT MUST NOT MOVE THE PAGE UNDER THE
  *  PLAYER): every scrolled pane is read, the book drawn, and each given back. */
 function render() {
-  if (host) repaintKeepingScroll(host, paint);
+  if (!host) return;
+  const active = typeof document !== 'undefined' ? document.activeElement : null;
+  const inSearch = active?.classList?.contains('sb-search-input');
+  const selA = inSearch ? active.selectionStart : null;
+  const selB = inSearch ? active.selectionEnd : null;
+  repaintKeepingScroll(host, paint);
+  if (inSearch) {
+    const nextInput = host.querySelector('.sb-search-input');
+    if (nextInput) {
+      nextInput.focus({ preventScroll: true });
+      try { nextInput.setSelectionRange(selA, selB); } catch { /* ignore */ }
+    }
+  }
 }
 
-function paint() {
-  if (!host) return;
-  host.innerHTML = '';
-  const shell = el('div', 'px-home px-over sb-shell');
-  const win = el('div', 'px-win');
-  for (const c of ['tl', 'tr', 'bl', 'br']) win.append(el('span', `px-gem px-corner px-${c}`));
+function visibleBookRows(allRows) {
+  const q = query.trim();
+  if (!q) return allRows;
+  return allRows.filter((r) => spellMatchesQuery(r.spell, q));
+}
 
-  // The bar: the title dead centre with the magicka under it, and Close
-  // at the right - the pack window's own three-zone head (PX19/PX21d),
-  // which is the shape every framed window in this UI already wears.
-  const head = el('header', 'sb-top');
-  const who = el('div', 'sb-who');
-  who.append(el('h2', null, 'Spellbook'));
-  const magicka = deps.entity?.magicka;
-  if (Number.isFinite(magicka)) who.append(el('p', 'sb-magicka', `${magicka} magicka`));
-  head.append(el('span', 'sb-spacer'), who);
-  const close = el('button', 'act', 'Close');
-  close.onclick = () => onExit();
-  head.append(close);
-  win.append(head);
-
-  const body = el('div', 'px-body');
-  const rows = bookModel(deps.spells?.() ?? [], deps.castCost);
+function paintRailList(railList, rows, allCount) {
+  railList.innerHTML = '';
   if (!rows.length) {
-    body.append(el('p', 'px-note', 'No spells yet.'));
-    win.append(body);
-    shell.append(win);
-    host.append(shell);
-    closeOnOutsideTap(shell, '.px-win', () => onExit());   // OT1
+    railList.append(el('p', 'sb-search-empty', t('spellbook.search.empty', 'No matching spells.')));
     return;
   }
-  if (picked >= rows.length) picked = rows.length - 1;
-  const wrap = el('div', 'px-journal');
-  const rail = el('div', 'px-qrail');
   for (const r of rows) {
     if (hotbarAcceptsDrops()) spellIconPicture(r.spell?.icon, { box: SPELL_DRAG_BOX });   // UI2: warmed, so a drag starts with it
     const rowPay = deps.entity ? resolveCastPayment(deps.entity, r.spell, r.cost) : null;
@@ -238,12 +230,24 @@ function paint() {
       if (takeHotbarDragClick()) return;   // the release of a drag is not a pick
       picked = r.i; notice = null; deleting = null; choosingIcon = false; render();
     };
-    rail.append(b);
+    railList.append(b);
   }
-  wrap.append(rail);
+}
 
-  const sel = rows[picked];
-  const detail = el('div', 'px-qdetail');
+function paintDetailColumn(detail, sel, magicka, allCount) {
+  detail.innerHTML = '';
+  if (!sel) {
+    detail.removeAttribute('data-scroll-key');
+    const empty = el('div', 'sb-search-empty-detail');
+    empty.append(el('p', 'px-note', t('spellbook.search.empty', 'No matching spells.')));
+    if (query.trim() && allCount > 0) {
+      const clr = el('button', 'act', t('spellbook.search.clear', 'Clear search'));
+      clr.onclick = () => { query = ''; notice = null; render(); };
+      empty.append(clr);
+    }
+    detail.append(empty);
+    return;
+  }
   // FB1018f SPELL-SCROLL: another spell's page starts at its top; the list keeps its place. AUDIT FB1018f L2-2: THE KEY
   // IS THE SPELL, NOT ITS ROW - it was `picked`, and a delete keeps `picked` (confirmDelete: the row gone, the next spell
   // takes its place), so the spell after a deleted one opened at the deleted one's offset. The spell's index is the port's
@@ -419,6 +423,135 @@ function paint() {
     detail.append(form);
   }
   if (notice) detail.append(el('p', 'sheet-notice', notice));
+}
+
+function paint() {
+  if (!host) return;
+  host.innerHTML = '';
+  const shell = el('div', 'px-home px-over sb-shell');
+  const win = el('div', 'px-win');
+  for (const c of ['tl', 'tr', 'bl', 'br']) win.append(el('span', `px-gem px-corner px-${c}`));
+
+  // The bar: the title dead centre with the magicka under it, and Close
+  // at the right - the pack window's own three-zone head (PX19/PX21d),
+  // which is the shape every framed window in this UI already wears.
+  const head = el('header', 'sb-top');
+  const who = el('div', 'sb-who');
+  who.append(el('h2', null, 'Spellbook'));
+  const magicka = deps.entity?.magicka;
+  if (Number.isFinite(magicka)) who.append(el('p', 'sb-magicka', `${magicka} magicka`));
+  head.append(el('span', 'sb-spacer'), who);
+  const close = el('button', 'act', 'Close');
+  close.onclick = () => onExit();
+  head.append(close);
+  win.append(head);
+
+  const body = el('div', 'px-body');
+  const allRows = bookModel(deps.spells?.() ?? [], deps.castCost);
+  if (!allRows.length) {
+    body.append(el('p', 'px-note', 'No spells yet.'));
+    win.append(body);
+    shell.append(win);
+    host.append(shell);
+    closeOnOutsideTap(shell, '.px-win', () => onExit());   // OT1
+    return;
+  }
+  if (picked >= allRows.length) picked = allRows.length - 1;
+  let visibleRows = visibleBookRows(allRows);
+  if (visibleRows.length && !visibleRows.some((r) => r.i === picked)) {
+    picked = visibleRows[0].i;
+  }
+
+  const wrap = el('div', 'px-journal');
+  const rail = el('div', 'px-qrail');
+
+  const searchBar = el('div', 'sb-search');
+  const searchInput = el('input', 'sb-search-input');
+  searchInput.type = 'text';
+  searchInput.value = query;
+  searchInput.placeholder = t('spellbook.search.placeholder', 'Search spells...');
+  searchInput.setAttribute('aria-label', t('spellbook.search.placeholder', 'Search spells...'));
+  const searchMeta = el('span', 'sb-search-meta', query.trim() ? `${visibleRows.length}/${allRows.length}` : '');
+  const clearBtn = el('button', 'sb-search-clear', '\u00d7');
+  clearBtn.type = 'button';
+  clearBtn.title = t('spellbook.search.clear', 'Clear search');
+  clearBtn.setAttribute('aria-label', t('spellbook.search.clear', 'Clear search'));
+  clearBtn.hidden = !query;
+
+  const railList = el('div', 'sb-raillist');
+  const detail = el('div', 'px-qdetail');
+
+  const syncFiltered = () => {
+    const freshAll = bookModel(deps.spells?.() ?? [], deps.castCost);
+    visibleRows = visibleBookRows(freshAll);
+    if (visibleRows.length && !visibleRows.some((r) => r.i === picked)) {
+      picked = visibleRows[0].i;
+    }
+    const qActive = !!query.trim();
+    searchMeta.textContent = qActive ? `${visibleRows.length}/${freshAll.length}` : '';
+    clearBtn.hidden = !query;
+    paintRailList(railList, visibleRows, freshAll.length);
+    const nextSel = visibleRows.find((r) => r.i === picked) ?? null;
+    paintDetailColumn(detail, nextSel, deps.entity?.magicka, freshAll.length);
+  };
+
+  searchInput.oninput = () => {
+    query = searchInput.value;
+    notice = null;
+    choosingIcon = false;
+    syncFiltered();
+  };
+  searchInput.onkeydown = (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!visibleRows.length) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const curPos = visibleRows.findIndex((r) => r.i === picked);
+      const nextPos = curPos < 0 ? 0 : (curPos + (e.key === 'ArrowDown' ? 1 : visibleRows.length - 1)) % visibleRows.length;
+      picked = visibleRows[nextPos].i;
+      notice = null;
+      choosingIcon = false;
+      syncFiltered();
+      const activeBtn = railList.querySelector('.sb-row.on');
+      activeBtn?.scrollIntoView?.({ block: 'nearest' });
+      return;
+    }
+    if (e.key === 'Enter') {
+      const selRow = visibleRows.find((r) => r.i === picked) ?? null;
+      if (selRow) {
+        e.preventDefault();
+        e.stopPropagation();
+        deps.onReady?.(selRow.spell, { noSpellPointCost: selRow.spell?.tag === LYCANTHROPY_SPELL_TAG });
+        onExit();
+      }
+      return;
+    }
+    if (overlayAction(e) === 'back') {
+      e.preventDefault();
+      e.stopPropagation();
+      if (query) {
+        query = '';
+        searchInput.value = '';
+        syncFiltered();
+      } else if (!e.repeat) {
+        onExit();
+      }
+    }
+  };
+  clearBtn.onclick = () => {
+    query = '';
+    searchInput.value = '';
+    syncFiltered();
+    searchInput.focus();
+  };
+
+  searchBar.append(searchInput, searchMeta, clearBtn);
+  rail.append(searchBar, railList);
+  wrap.append(rail);
+
+  paintRailList(railList, visibleRows, allRows.length);
+  const sel = visibleRows.find((r) => r.i === picked) ?? null;
+  paintDetailColumn(detail, sel, magicka, allRows.length);
   wrap.append(detail);
   body.append(wrap);
   win.append(body);
@@ -481,9 +614,19 @@ function deleteScrim() {
 }
 
 function onKey(e) {
+  const tNode = e.target;
+  if (tNode && (tNode.tagName === 'INPUT' || tNode.tagName === 'TEXTAREA' || tNode.isContentEditable)) return;
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyF') {
+    const inp = host?.querySelector('.sb-search-input');
+    if (inp && deleting === null) {
+      e.preventDefault();
+      e.stopPropagation();
+      inp.focus();
+      inp.select?.();
+    }
+    return;
+  }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  const t = e.target;
-  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
   const rows = deps.spells?.() ?? [];
   // THE DELETE BOX IS MODAL, as DFU's DaggerfallMessageBox is: the
   // rail's arrows are dead under it, and it answers to the same two
@@ -502,10 +645,23 @@ function onKey(e) {
     confirmDelete(yes);
     return;
   }
+  if (e.key === '/' && deleting === null) {
+    const inp = host?.querySelector('.sb-search-input');
+    if (inp) {
+      e.preventDefault();
+      e.stopPropagation();
+      inp.focus();
+      inp.select?.();
+      return;
+    }
+  }
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-    if (!rows.length) return;
+    const vis = visibleBookRows(bookModel(rows, deps.castCost));
+    if (!vis.length) return;
     e.preventDefault(); e.stopPropagation();
-    picked = (picked + (e.key === 'ArrowDown' ? 1 : rows.length - 1)) % rows.length;
+    const curPos = vis.findIndex((r) => r.i === picked);
+    const nextPos = curPos < 0 ? 0 : (curPos + (e.key === 'ArrowDown' ? 1 : vis.length - 1)) % vis.length;
+    picked = vis[nextPos].i;
     notice = null; choosingIcon = false;
     render();
     return;
@@ -515,6 +671,7 @@ function onKey(e) {
   // the line read Escape alone - the book opened on CastSpell and did not
   // close on it. The registry's answer, as the pack reads its own.
   if (choosingIcon && overlayAction(e) === 'back') { e.preventDefault(); e.stopPropagation(); choosingIcon = false; render(); return; }   // SB-ICON: Escape shuts the grid, not the book
+  if (query && overlayAction(e) === 'back') { e.preventDefault(); e.stopPropagation(); query = ''; render(); return; }
   if (overlayAction(e) !== 'back' && !eventMeans(e, 'CastSpell')) return;   // UXB1-S: its key, shared or not
   e.preventDefault();
   e.stopPropagation();
@@ -530,6 +687,7 @@ export function mountEnhancedSpellbook(hostEl, d = {}) {
   deps = d;
   onExit = d.onExit ?? (() => {});
   picked = 0;
+  query = '';
   notice = null;
   renaming = null;
   deleting = null;
@@ -548,7 +706,7 @@ export function mountEnhancedSpellbook(hostEl, d = {}) {
     destroy() {
       unlistenKeys();
       setHotbarDropMode('book', false);   // HB1
-      host = null; deps = {}; picked = 0; notice = null; renaming = null; deleting = null; choosingIcon = false;
+      host = null; deps = {}; picked = 0; query = ''; notice = null; renaming = null; deleting = null; choosingIcon = false;
     },
   };
 }

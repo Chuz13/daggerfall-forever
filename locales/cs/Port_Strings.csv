@@ -12164,3 +12164,19 @@ enemy.mw.corprusStalker,Lovec corprusu
 enemy.mw.ashZombie,Popelavá zombie
 enemy.mw.ashGhoul,Popelavý ghúl
 enemy.mw.ascendedSleeper,Vzestoupený spáč
+"item.spellTome.name","Kniha kouzel"
+"item.spellTome.named","Kniha kouzel: {0}"
+"item.spellTome.mysteryHint","Použijte ke studiu náhodného kouzla (hod na Inteligenci; při úspěchu je zničena)."
+"item.spellTome.cardChance","Šance na naučení: {0}% (INT {1} vs {2}, {3} MB)"
+"item.spellTome.cardKnown","Již ve vaší knize kouzel"
+"item.spellTome.cardAttempts","Zbývající pokusy: {0}"
+"spelltome.emptyPool","Tajemné runy jsou nyní nečitelné."
+"spelltome.known","Kouzlo {0} již znáte. Kniha zůstává neporušená."
+"spelltome.learned","Rozluštili jste knihu a naučili se {0}! Magické stránky se rozpadají v prach. (INT {1}, šance {2}%)"
+"spelltome.failed","Nepodařilo se vám pochopit {0} (INT {1}, šance {2}%). Kniha slábne (zbývá pokusů: {3})."
+"spelltome.crumbled","Nepodařilo se vám pochopit {0} (INT {1}, šance {2}%). Křehká kniha se rozpadá v prach!"
+"spellbook.search.placeholder","Hledat kouzla..."
+"spellbook.search.empty","Žádná odpovídající kouzla."
+"spellbook.search.clear","Vymazat hledání"
+features.dffSpellTomes.title,Knihy kouzel
+features.dffSpellTomes.note,"Náhodné knihy kouzel mohou padat z nepřátel (zejména mágů), hromad kořisti, beden a mini-dungeonů. Vypnutí zastaví padání nových knih; stávající knihy a naučená kouzla zůstanou v bezpečí."

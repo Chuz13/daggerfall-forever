@@ -25,6 +25,7 @@ description: Full architectural seams, recurring playtest pitfalls, and critical
 8. **Witness Pool Identity**: `_guardPool` entries must carry the underlying `person` reference, and `hasCrimeWitness` must skip `!p.live()` and `p.person === victimPerson` so a victim or disabled NPC never self-witnesses a crime.
 9. **Branding Gates (`BR1` / `BR5`) on Tracked Files & Settings Notes**: Never put legacy upstream product names (enforced by `test/ui/brand.test.js` `BR1`) in tracked files, and avoid bare `"Daggerfall"` in settings notes/locales where `BR5` requires `"Daggerfall Forever"` or neutral phrasing. Always run `npm run gates` after editing settings notes, locales, or tracked docs.
 10. **Zero-Multiplier Immunity & Unshipped DFU Books**: Allow explicit `0` multipliers (e.g. `nonLivingMult = 0` for undead/construct immunity) by using `Number.isFinite(v) ? v : defaultVal` rather than truthy `v || defaultVal`. Exclude unshipped DFU-only books (`112`/`113`) from loot, shops, and bookshelves when no `-LOC` asset exists.
+11. **Enhanced Port `blockNode` / `collectActs` Action Parity**: Whenever a new interactive block type in `src/ui/enhanced/enhancedPort.js` pushes a handler into `acts` inside `blockNode`, mirror the exact same push order in `collectActs(view)` so same-signature live refreshes never shift button callback indices.
 
 ---
 
