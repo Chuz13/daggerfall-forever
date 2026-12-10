@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Vigor del viajero
 spell.dff.weakness.applied,"Objetivo debilitado contra {el} (-{mag}% res., +{mag}% daño)."
 spell.dff.markedForDeath.applied,"Objetivo marcado para morir (-{ar} armadura, +{pct}% daño físico)."
 spell.dff.resisted,El objetivo resistió el hechizo.
+features.dffMwBestiary.title,Bestiario de Morrowind
+features.dffMwBestiary.note,"Añade 29 criaturas clásicas de Elder Scrolls en mazmorras, biomas de Tamriel, minimazmorras y eventos del mundo con sprites 2D teñidos y modelos 3D nativos."
+enemy.mw.clannfear,Clannfear
+enemy.mw.goldenSaint,Santo Dorado
+enemy.mw.bonelord,Señor de los Huesos
+enemy.mw.dwarvenSpectre,Espectro Dwemer
+enemy.mw.draugrLord,Señor Draugr
+enemy.mw.bonewolf,Lobo Óseo
+enemy.mw.plagueWolf,Lobo de la Plaga
+enemy.mw.snowBear,Oso Nival
+enemy.mw.plagueBear,Oso de la Plaga
+enemy.mw.centurionSpider,Araña Centurión
+enemy.mw.goblinOfficer,Oficial Trasgo
+enemy.mw.goblinWarchief,Jefe Trasgo
+enemy.mw.wildDurzog,Durzog Salvaje
+enemy.mw.warDurzog,Durzog de Guerra
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Aspecto de Fuerza de Hircine
+enemy.mw.hircineSpeed,Aspecto de Velocidad de Hircine
+enemy.mw.hunger,Hambre
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Fabricante Alimaña
+enemy.mw.hulkingFabricant,Fabricante Colosal
+enemy.mw.imperfect,Imperfecto
+enemy.mw.hircineGuile,Aspecto de Astucia de Hircine
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Acechador del Corprus
+enemy.mw.ashZombie,Zombi de Ceniza
+enemy.mw.ashGhoul,Necrófago de Ceniza
+enemy.mw.ascendedSleeper,Durmiente Ascendido

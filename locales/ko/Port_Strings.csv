@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,여행자의 활력
 spell.dff.weakness.applied,"대상이 {el}에 약해짐 (저항 -{mag}%, 피해 +{mag}%)."
 spell.dff.markedForDeath.applied,"대상이 죽음의 표식에 걸림 (방어구 -{ar}, 물리 피해 +{pct}%)."
 spell.dff.resisted,대상이 주문에 저항했습니다.
+features.dffMwBestiary.title,모로윈드 몬스터 도감
+features.dffMwBestiary.note,"던전, 탐리엘 생물군계, 미니 던전, 월드 이벤트에 29종의 엘더스크롤 크리처(색조 보정 2D 스프라이트 및 네이티브 3D 모델)를 추가합니다."
+enemy.mw.clannfear,클랜피어
+enemy.mw.goldenSaint,황금 성인
+enemy.mw.bonelord,본로드
+enemy.mw.dwarvenSpectre,드웨머 망령
+enemy.mw.draugrLord,드라우그 군주
+enemy.mw.bonewolf,뼈 늑대
+enemy.mw.plagueWolf,역병 늑대
+enemy.mw.snowBear,눈 곰
+enemy.mw.plagueBear,역병 곰
+enemy.mw.centurionSpider,백부장 거미
+enemy.mw.goblinOfficer,고블린 장교
+enemy.mw.goblinWarchief,고블린 대족장
+enemy.mw.wildDurzog,야생 두르조그
+enemy.mw.warDurzog,전투 두르조그
+enemy.mw.udyrfrykte,우디르프릭테
+enemy.mw.hircineStrength,허씬의 힘의 화신
+enemy.mw.hircineSpeed,허씬의 속도의 화신
+enemy.mw.hunger,헝거
+enemy.mw.riekling,리클링
+enemy.mw.verminousFabricant,해충 파브리칸트
+enemy.mw.hulkingFabricant,거대 파브리칸트
+enemy.mw.imperfect,불완전한 자
+enemy.mw.hircineGuile,허씬의 교활함의 화신
+enemy.mw.kagouti,카구티
+enemy.mw.shalk,샬크
+enemy.mw.corprusStalker,코프러스 추적자
+enemy.mw.ashZombie,재 좀비
+enemy.mw.ashGhoul,재 구울
+enemy.mw.ascendedSleeper,승천한 잠자는 자

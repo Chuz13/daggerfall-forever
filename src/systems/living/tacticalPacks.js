@@ -14,6 +14,7 @@
 // ═══════════════════════════════════════════════════════════════════════════════
 
 import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
+import { MW_BESTIARY_IDS } from '../mwBestiary/mwBestiaryData.js';
 import { getPref } from '../uiPrefs.js';
 import { isOnlinePage } from '../online/onlineLane.js';
 
@@ -44,6 +45,9 @@ const ORC_FAMILY = new Set([
   MOBILE_TYPES.OrcSergeant,
   MOBILE_TYPES.OrcShaman,
   MOBILE_TYPES.OrcWarlord,
+  MW_BESTIARY_IDS.GoblinOfficer,
+  MW_BESTIARY_IDS.GoblinWarchief,
+  MW_BESTIARY_IDS.Riekling,
 ]);
 
 /** @type {Set<number>} */
@@ -57,6 +61,10 @@ const UNDEAD_FAMILY = new Set([
   MOBILE_TYPES.VampireAncient,
   MOBILE_TYPES.Lich,
   MOBILE_TYPES.AncientLich,
+  MW_BESTIARY_IDS.Bonelord,
+  MW_BESTIARY_IDS.DwarvenSpectre,
+  MW_BESTIARY_IDS.DraugrLord,
+  MW_BESTIARY_IDS.Bonewolf,
 ]);
 
 /** @type {Set<number>} */
@@ -66,6 +74,12 @@ const DAEDRA_FAMILY = new Set([
   MOBILE_TYPES.Daedroth,
   MOBILE_TYPES.DaedraSeducer,
   MOBILE_TYPES.DaedraLord,
+  MW_BESTIARY_IDS.Clannfear,
+  MW_BESTIARY_IDS.GoldenSaint,
+  MW_BESTIARY_IDS.Hunger,
+  MW_BESTIARY_IDS.HircineStrength,
+  MW_BESTIARY_IDS.HircineSpeed,
+  MW_BESTIARY_IDS.HircineGuile,
 ]);
 
 /**

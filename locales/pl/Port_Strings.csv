@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Wigor podróżnika
 spell.dff.weakness.applied,"Cel osłabiony na {el} (-{mag}% odp., +{mag}% obrażeń)."
 spell.dff.markedForDeath.applied,"Cel oznaczony na śmierć (-{ar} pancerza, +{pct}% obr. fiz.)."
 spell.dff.resisted,Cel oparł się zaklęciu.
+features.dffMwBestiary.title,Bestiariusz Morrowind
+features.dffMwBestiary.note,"Dodaje 29 klasycznych stworzeń Elder Scrolls do lochów, biomów Tamriel, minilochów i wydarzeń ze zmodyfikowanymi barwnie sprite’ami 2D i natywnymi modelami 3D."
+enemy.mw.clannfear,Młokos
+enemy.mw.goldenSaint,Złota Święta
+enemy.mw.bonelord,Kościany Władca
+enemy.mw.dwarvenSpectre,Dwemerowe Widmo
+enemy.mw.draugrLord,Władca Draugrów
+enemy.mw.bonewolf,Kościany Wilk
+enemy.mw.plagueWolf,Wilk Zarazy
+enemy.mw.snowBear,Śnieżny Niedźwiedź
+enemy.mw.plagueBear,Niedźwiedź Zarazy
+enemy.mw.centurionSpider,Pająk Centurion
+enemy.mw.goblinOfficer,Oficer Goblinów
+enemy.mw.goblinWarchief,Wódz Goblinów
+enemy.mw.wildDurzog,Dziki Durzog
+enemy.mw.warDurzog,Bojowy Durzog
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Aspekt Siły Hircyna
+enemy.mw.hircineSpeed,Aspekt Szybkości Hircyna
+enemy.mw.hunger,Głód
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Szkodliwy Fabrykant
+enemy.mw.hulkingFabricant,Wielki Fabrykant
+enemy.mw.imperfect,Niedoskonały
+enemy.mw.hircineGuile,Aspekt Podstępu Hircyna
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Tropiciel Spopielonych
+enemy.mw.ashZombie,Popielny Zombie
+enemy.mw.ashGhoul,Popielny Ghul
+enemy.mw.ascendedSleeper,Wyniesiony Śniący

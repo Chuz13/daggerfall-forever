@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Бодрост на пътника
 spell.dff.weakness.applied,"Целта е уязвима към {el} (-{mag}% съпр., +{mag}% щети)."
 spell.dff.markedForDeath.applied,"Целта е белязана за смърт (-{ar} броня, +{pct}% физ. щети)."
 spell.dff.resisted,Целта устоя на заклинанието.
+features.dffMwBestiary.title,Бестиарий на Мороуинд
+features.dffMwBestiary.note,"Добавя 29 класически същества от Elder Scrolls в подземия, биоми на Тамриел, мини-подземия и световни събития с 2D спрайтове и 3D модели."
+enemy.mw.clannfear,Кланфиър
+enemy.mw.goldenSaint,Златен светец
+enemy.mw.bonelord,Костен лорд
+enemy.mw.dwarvenSpectre,Двемерски призрак
+enemy.mw.draugrLord,Лорд Драугр
+enemy.mw.bonewolf,Костен вълк
+enemy.mw.plagueWolf,Чумен вълк
+enemy.mw.snowBear,Снежна мечка
+enemy.mw.plagueBear,Чумна мечка
+enemy.mw.centurionSpider,Паяк центурион
+enemy.mw.goblinOfficer,Гоблин офицер
+enemy.mw.goblinWarchief,Гоблин вожд
+enemy.mw.wildDurzog,Див дурзог
+enemy.mw.warDurzog,Боен дурзог
+enemy.mw.udyrfrykte,Удурфрукте
+enemy.mw.hircineStrength,Аспект на силата на Хирсин
+enemy.mw.hircineSpeed,Аспект на скоростта на Хирсин
+enemy.mw.hunger,Гладник
+enemy.mw.riekling,Риклинг
+enemy.mw.verminousFabricant,Вредител фабрикант
+enemy.mw.hulkingFabricant,Огромен фабрикант
+enemy.mw.imperfect,Несъвършен
+enemy.mw.hircineGuile,Аспект на хитростта на Хирсин
+enemy.mw.kagouti,Кагути
+enemy.mw.shalk,Шалк
+enemy.mw.corprusStalker,Преследвач на корпрус
+enemy.mw.ashZombie,Пепелно зомби
+enemy.mw.ashGhoul,Пепелен гул
+enemy.mw.ascendedSleeper,Възнесен спящ

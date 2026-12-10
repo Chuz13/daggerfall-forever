@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Matkaajan tarmo
 spell.dff.weakness.applied,"Kohde heikennetty elementille {el} (-{mag}% vastus, +{mag}% vahinko)."
 spell.dff.markedForDeath.applied,"Kohde merkitty kuolemaan (-{ar} panssari, +{pct}% fyys. vahinko)."
 spell.dff.resisted,Kohde vastusti loitsua.
+features.dffMwBestiary.title,Morrowind-bestiaario
+features.dffMwBestiary.note,"Lisää 29 Elder Scrolls -olentoa luolastoihin, Tamrielin biomeihin, miniluolastoihin ja maailmantapahtumiin sävytetyillä 2D-spriteilla ja natiiveilla 3D-malleilla."
+enemy.mw.clannfear,Clannfear
+enemy.mw.goldenSaint,Kultainen pyhimys
+enemy.mw.bonelord,Luuruhtinas
+enemy.mw.dwarvenSpectre,Dwemer-aave
+enemy.mw.draugrLord,Draugr-ruhtinas
+enemy.mw.bonewolf,Luususi
+enemy.mw.plagueWolf,Ruttosusi
+enemy.mw.snowBear,Lumikarhu
+enemy.mw.plagueBear,Ruttokarhu
+enemy.mw.centurionSpider,Kenturiohämähäkki
+enemy.mw.goblinOfficer,Hiisiupseeri
+enemy.mw.goblinWarchief,Hiisipäällikkö
+enemy.mw.wildDurzog,Villi durzog
+enemy.mw.warDurzog,Sotadurzog
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Hircinen voiman hahmo
+enemy.mw.hircineSpeed,Hircinen nopeuden hahmo
+enemy.mw.hunger,Nälkä
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Syöpäläisfabrikantti
+enemy.mw.hulkingFabricant,Valtava fabrikantti
+enemy.mw.imperfect,Epätäydellinen
+enemy.mw.hircineGuile,Hircinen viekkauden hahmo
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Corprus-hiipijä
+enemy.mw.ashZombie,Tuhkazombi
+enemy.mw.ashGhoul,Tuhkaghouli
+enemy.mw.ascendedSleeper,Ylennyt nukkuja

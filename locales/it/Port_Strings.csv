@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Vigore del viaggiatore
 spell.dff.weakness.applied,"Bersaglio indebolito a {el} (-{mag}% res., +{mag}% danni)."
 spell.dff.markedForDeath.applied,"Bersaglio segnato per la morte (-{ar} armatura, +{pct}% danni fis.)."
 spell.dff.resisted,Il bersaglio ha resistito all'incantesimo.
+features.dffMwBestiary.title,Bestiario di Morrowind
+features.dffMwBestiary.note,"Aggiunge 29 creature classiche di Elder Scrolls tra dungeon, biomi di Tamriel, mini-dungeon ed eventi del mondo con sprite 2D colorati e modelli 3D nativi."
+enemy.mw.clannfear,Clannfear
+enemy.mw.goldenSaint,Santa Dorata
+enemy.mw.bonelord,Signore delle Ossa
+enemy.mw.dwarvenSpectre,Spettro Dwemer
+enemy.mw.draugrLord,Signore Draugr
+enemy.mw.bonewolf,Lupo d’Ossa
+enemy.mw.plagueWolf,Lupo della Piaga
+enemy.mw.snowBear,Orso delle Nevi
+enemy.mw.plagueBear,Orso della Piaga
+enemy.mw.centurionSpider,Ragno Centurione
+enemy.mw.goblinOfficer,Ufficiale Goblin
+enemy.mw.goblinWarchief,Capoguerra Goblin
+enemy.mw.wildDurzog,Durzog Selvaggio
+enemy.mw.warDurzog,Durzog da Guerra
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Aspetto della Forza di Hircine
+enemy.mw.hircineSpeed,Aspetto della Velocità di Hircine
+enemy.mw.hunger,Fame
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Fabbricante Parassita
+enemy.mw.hulkingFabricant,Fabbricante Colossale
+enemy.mw.imperfect,Imperfetto
+enemy.mw.hircineGuile,Aspetto dell’Astuzia di Hircine
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Inseguitore del Corprus
+enemy.mw.ashZombie,Zombi delle Ceneri
+enemy.mw.ashGhoul,Ghoul delle Ceneri
+enemy.mw.ascendedSleeper,Dormiente Asceso

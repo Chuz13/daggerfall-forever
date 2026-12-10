@@ -12,6 +12,7 @@
 // ═══════════════════════════════════════════════════════════════════════════════
 
 import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
+import { MW_BESTIARY_IDS, mwBestiaryOn } from '../mwBestiary/mwBestiaryData.js';
 import { LOCATION_TYPES } from '../../formats/mapsFile.js';
 import { REGION_NAMES, REGION_RACES, CLIMATES } from '../../formats/mapsTables.js';
 import { getLocalizedRegionName, t } from '../textManager.js';
@@ -1119,6 +1120,10 @@ export function resolveEventAttackersPool(
     if (lvl >= 6) {
       pool.push(southern ? MOBILE_TYPES.GiantScorpion : MOBILE_TYPES.Wereboar, MOBILE_TYPES.Giant);
     }
+    if (mwBestiaryOn()) {
+      pool.push(southern ? MW_BESTIARY_IDS.Kagouti : MW_BESTIARY_IDS.PlagueWolf, MW_BESTIARY_IDS.WildDurzog);
+      if (lvl >= 8) pool.push(southern ? MW_BESTIARY_IDS.Shalk : MW_BESTIARY_IDS.PlagueBear);
+    }
     return pool;
   }
 
@@ -1128,6 +1133,10 @@ export function resolveEventAttackersPool(
     if (lvl >= 6) pool.push(MOBILE_TYPES.Ghost, MOBILE_TYPES.Mummy);
     if (lvl >= 11) pool.push(MOBILE_TYPES.Wraith, MOBILE_TYPES.FleshAtronach);
     if (lvl >= 14) pool.push(MOBILE_TYPES.Vampire);
+    if (mwBestiaryOn()) {
+      if (lvl >= 8) pool.push(MW_BESTIARY_IDS.Bonewolf, MW_BESTIARY_IDS.CorprusStalker);
+      if (lvl >= 11) pool.push(MW_BESTIARY_IDS.Bonelord, MW_BESTIARY_IDS.DwarvenSpectre);
+    }
     return pool;
   }
 
@@ -1138,6 +1147,7 @@ export function resolveEventAttackersPool(
         : [MOBILE_TYPES.Mage, MOBILE_TYPES.Sorcerer, MOBILE_TYPES.Nightblade, MOBILE_TYPES.Spriggan, MOBILE_TYPES.Spider, MOBILE_TYPES.Imp];
     if (lvl >= 6) pool.push(MOBILE_TYPES.Harpy, MOBILE_TYPES.Werewolf);
     if (lvl >= 11) pool.push(MOBILE_TYPES.Gargoyle);
+    if (mwBestiaryOn() && lvl >= 10) pool.push(MW_BESTIARY_IDS.Clannfear);
     return pool;
   }
 
@@ -1145,6 +1155,11 @@ export function resolveEventAttackersPool(
     const pool = [MOBILE_TYPES.Imp, MOBILE_TYPES.Sorcerer];
     if (lvl >= 11) pool.push(MOBILE_TYPES.FireDaedra, MOBILE_TYPES.FrostDaedra, MOBILE_TYPES.Daedroth);
     if (lvl >= 14) pool.push(MOBILE_TYPES.DaedraSeducer);
+    if (mwBestiaryOn()) {
+      if (lvl >= 10) pool.push(MW_BESTIARY_IDS.Clannfear);
+      if (lvl >= 14) pool.push(MW_BESTIARY_IDS.Hunger);
+      if (lvl >= 18) pool.push(MW_BESTIARY_IDS.GoldenSaint);
+    }
     return pool;
   }
 

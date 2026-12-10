@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Traveler's Vigor
 spell.dff.weakness.applied,"Target weakened to {el} (-{mag}% resist, +{mag}% dmg)."
 spell.dff.markedForDeath.applied,"Target Marked for Death (-{ar} armor, +{pct}% physical dmg)."
 spell.dff.resisted,Target resisted the spell.
+features.dffMwBestiary.title,Morrowind Bestiary
+features.dffMwBestiary.note,"Adds 29 classic Elder Scrolls creatures across dungeons, Tamriel biomes, mini-dungeons, and world events with tinted 2D sprites and native 3D models."
+enemy.mw.clannfear,Clannfear
+enemy.mw.goldenSaint,Golden Saint
+enemy.mw.bonelord,Bonelord
+enemy.mw.dwarvenSpectre,Dwarven Spectre
+enemy.mw.draugrLord,Draugr Lord
+enemy.mw.bonewolf,Bonewolf
+enemy.mw.plagueWolf,Plague Wolf
+enemy.mw.snowBear,Snow Bear
+enemy.mw.plagueBear,Plague Bear
+enemy.mw.centurionSpider,Centurion Spider
+enemy.mw.goblinOfficer,Goblin Officer
+enemy.mw.goblinWarchief,Goblin Warchief
+enemy.mw.wildDurzog,Wild Durzog
+enemy.mw.warDurzog,War Durzog
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Hircine's Aspect of Strength
+enemy.mw.hircineSpeed,Hircine's Aspect of Speed
+enemy.mw.hunger,Hunger
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Verminous Fabricant
+enemy.mw.hulkingFabricant,Hulking Fabricant
+enemy.mw.imperfect,Imperfect
+enemy.mw.hircineGuile,Hircine's Aspect of Guile
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Corprus Stalker
+enemy.mw.ashZombie,Ash Zombie
+enemy.mw.ashGhoul,Ash Ghoul
+enemy.mw.ascendedSleeper,Ascended Sleeper

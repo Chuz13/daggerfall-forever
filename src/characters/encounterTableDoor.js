@@ -17,6 +17,7 @@
 import { ENCOUNTER_TABLES } from './encounterTables.js';
 
 const _selectors = [];
+const _modifiers = [];
 let _gen = 0;
 /** Register `{ table(index, place) => ids | null, choices(index) => ids[] | null }` - a mod's writes, read live. */
 export function registerEncounterTableSelector(selector) {
@@ -25,24 +26,47 @@ export function registerEncounterTableSelector(selector) {
   _selectors.push(selector);
   _gen++;
 }
+/** Register `(table, index, place) => ids | null` to post-process resolved encounter tables (e.g. DFF bestiary). */
+export function registerEncounterTableModifier(fn) {
+  if (typeof fn !== 'function') throw new Error('registerEncounterTableModifier: expected function');
+  _modifiers.push(fn);
+  _gen++;
+}
 /** Whether `selector` stands on the door (TESA-BIOME: systems/tamrielFauna.js stands its own once). */
 export const hasEncounterTableSelector = (selector) => _selectors.includes(selector);
+export const hasEncounterTableModifier = (fn) => _modifiers.includes(fn);
 /** Moves when the selectors do - what a reader that keeps an answer keys it by. */
 export const encounterTableGeneration = () => _gen;
 /** The test seam. */
 export function _resetEncounterTableSelectors() {
   _selectors.length = 0;
+  _modifiers.length = 0;
   _gen++;
+}
+
+function applyModifiers(table, index, place) {
+  if (!table || !_modifiers.length) return table;
+  let out = table;
+  for (const m of _modifiers) {
+    const next = m(out, index, place);
+    if (next) out = next;
+  }
+  return out;
 }
 
 /** The table a roll reads (null past the array, as ENCOUNTER_TABLES[index] reads undefined there): see the header. */
 export function encounterTable(index, place = null, rolls = null) {
+  let resolved = null;
   if (place?.local || place?.dungeon) {
     for (const s of _selectors) {
       const t = s.table(index, place);
-      if (t) return t;
+      if (t) {
+        resolved = t;
+        break;
+      }
     }
-    return ENCOUNTER_TABLES[index] ?? null;
+    if (!resolved) resolved = ENCOUNTER_TABLES[index] ?? null;
+    return applyModifiers(resolved, index, place);
   }
   const choices = encounterTableChoices(index);
   if (choices.length < 2) return choices[0] ?? null;
@@ -55,9 +79,15 @@ export function encounterTable(index, place = null, rolls = null) {
 
 /** Every table a roll for `index` may read, on any machine: a selector's, else DFU's one. */
 export function encounterTableChoices(index) {
+  let list = null;
   for (const s of _selectors) {
     const c = s.choices(index);
-    if (c?.length) return c;
+    if (c?.length) {
+      list = c;
+      break;
+    }
   }
-  return ENCOUNTER_TABLES[index] ? [ENCOUNTER_TABLES[index]] : [];
+  if (!list) list = ENCOUNTER_TABLES[index] ? [ENCOUNTER_TABLES[index]] : [];
+  if (!_modifiers.length) return list;
+  return list.map((t) => applyModifiers(t, index, null));
 }

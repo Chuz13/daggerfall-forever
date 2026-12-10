@@ -2799,6 +2799,15 @@ export const FEATURES = Object.freeze([
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({ store: 'prefs', key: 'dffExpandedSpells', initial: true, online: 'player' }),
   }),
+  Object.freeze({
+    id: 'dff-mw-bestiary',
+    group: 'combat',
+    get title() { return t('features.dffMwBestiary.title', 'Morrowind Bestiary'); },
+    get note() { return t('features.dffMwBestiary.note', 'Adds 29 classic Elder Scrolls creatures across dungeons, Tamriel biomes, mini-dungeons, and world events with tinted 2D sprites and native 3D models.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'dffMwBestiary', initial: true, online: 'player' }),
+  }),
 ]);
 
 // ── RF4: the lanes, and what the stores derive ────────────────────

@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Sinh lực Lữ khách
 spell.dff.weakness.applied,"Mục tiêu bị suy yếu trước {el} (-{mag}% kháng, +{mag}% sát thương)."
 spell.dff.markedForDeath.applied,"Mục tiêu bị đánh dấu tử thần (-{ar} giáp, +{pct}% sát thương vật lý)."
 spell.dff.resisted,Mục tiêu đã kháng phép.
+features.dffMwBestiary.title,Bách khoa quái vật Morrowind
+features.dffMwBestiary.note,"Thêm 29 sinh vật Elder Scrolls kinh điển vào hầm ngục, quần xã Tamriel, hầm ngục nhỏ và sự kiện thế giới với sprite 2D nhuộm màu và mô hình 3D gốc."
+enemy.mw.clannfear,Clannfear
+enemy.mw.goldenSaint,Thánh Vàng
+enemy.mw.bonelord,Chúa Tể Xương
+enemy.mw.dwarvenSpectre,Bóng Ma Dwemer
+enemy.mw.draugrLord,Chúa Tể Draugr
+enemy.mw.bonewolf,Sói Xương
+enemy.mw.plagueWolf,Sói Dịch Hạch
+enemy.mw.snowBear,Gấu Tuyết
+enemy.mw.plagueBear,Gấu Dịch Hạch
+enemy.mw.centurionSpider,Nhện Centurion
+enemy.mw.goblinOfficer,Sĩ Quan Yêu Tinh
+enemy.mw.goblinWarchief,Tù Trưởng Yêu Tinh
+enemy.mw.wildDurzog,Durzog Hoang
+enemy.mw.warDurzog,Durzog Chiến
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Hóa Thân Sức Mạnh của Hircine
+enemy.mw.hircineSpeed,Hóa Thân Tốc Độ của Hircine
+enemy.mw.hunger,Cơn Đói
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Cơ Nhân Sâu Bọ
+enemy.mw.hulkingFabricant,Cơ Nhân Khổng Lồ
+enemy.mw.imperfect,Bất Toàn
+enemy.mw.hircineGuile,Hóa Thân Xảo Quyệt của Hircine
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Kẻ Rình Rập Corprus
+enemy.mw.ashZombie,Xác Sống Tro
+enemy.mw.ashGhoul,Ngạ Quỷ Tro
+enemy.mw.ascendedSleeper,Kẻ Ngủ Thăng Hoa

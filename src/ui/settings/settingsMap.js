@@ -229,6 +229,7 @@ export const CATEGORIES = Object.freeze([
       'port:reflexes',
       'feat:mod-meanermonsters',
       'feat:mod-daggerfall-enemy-expansion',
+      'feat:dff-mw-bestiary',
       'feat:enemy-infighting',
       'Enhancements/EnemyInfighting',
     ]),

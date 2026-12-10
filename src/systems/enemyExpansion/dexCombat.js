@@ -53,8 +53,12 @@ export function createDexCombatDoors(enemies, propsOf) {
     /** registerSkeletalTarget, the override's whole test (:1593-1601): the Skeletal Warrior by its ID - not its career, so
      *  no class rides its slot (AUDIT DEX C2) - or a row whose Affinity cell read `Skeletal` (dexTables.js), the
      *  classic's or a mod id's. */
-    skeletal: (target) =>
-      target?.mobileType === SKELETAL_WARRIOR_INDEX || propsOf(target?.mobileType)?.isSkeletal === true,
+    skeletal: (target) => {
+      if (target?.mobileType === SKELETAL_WARRIOR_INDEX) return true;
+      const p = propsOf(target?.mobileType);
+      if (p) return p.isSkeletal === true;
+      return (target?.mobileType ?? 0) >= 300 ? null : false;
+    },
     /** registerEnemyGroup: the fifty's row (a mod's career index is its id), null for DFU's switch. */
     group: (careerIndex) => {
       const e = enemies.get(careerIndex);

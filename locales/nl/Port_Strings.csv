@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Kracht van de reiziger
 spell.dff.weakness.applied,"Doelwit verzwakt voor {el} (-{mag}% weerstand, +{mag}% schade)."
 spell.dff.markedForDeath.applied,"Doelwit gemerkt voor de dood (-{ar} pantser, +{pct}% fys. schade)."
 spell.dff.resisted,Doelwit weerstond de spreuk.
+features.dffMwBestiary.title,Morrowind-bestiarium
+features.dffMwBestiary.note,"Voegt 29 klassieke Elder Scrolls-wezens toe aan kerkers, Tamriel-biomen, minikerkers en wereldgebeurtenissen met getinte 2D-sprites en native 3D-modellen."
+enemy.mw.clannfear,Clannfear
+enemy.mw.goldenSaint,Gouden Heilige
+enemy.mw.bonelord,Bottenheer
+enemy.mw.dwarvenSpectre,Dwemer-schim
+enemy.mw.draugrLord,Draugr-heer
+enemy.mw.bonewolf,Bottenwolf
+enemy.mw.plagueWolf,Pestwolf
+enemy.mw.snowBear,Sneeuwbeer
+enemy.mw.plagueBear,Pestbeer
+enemy.mw.centurionSpider,Centurion-spin
+enemy.mw.goblinOfficer,Goblin-officier
+enemy.mw.goblinWarchief,Goblin-krijgsheer
+enemy.mw.wildDurzog,Wilde durzog
+enemy.mw.warDurzog,Oorlogsdurzog
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Hircines Aspect van Kracht
+enemy.mw.hircineSpeed,Hircines Aspect van Snelheid
+enemy.mw.hunger,Honger
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Ongedierte-fabrikant
+enemy.mw.hulkingFabricant,Kolossale fabrikant
+enemy.mw.imperfect,Onvolmaakte
+enemy.mw.hircineGuile,Hircines Aspect van List
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Corprus-sluiper
+enemy.mw.ashZombie,Aszombie
+enemy.mw.ashGhoul,Asghoul
+enemy.mw.ascendedSleeper,Verheven slaper

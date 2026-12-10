@@ -2353,7 +2353,7 @@ async function buildTpBody({
  * buildTpBody's so the rig, the GPU skin and the sprite take it unchanged, standing also as `built` (no arm), with the
  * record (`creature`) and XSCL as a uniform scale (Creature::adjustScale - weight and height alike).
  */
-async function buildCreatureBody({ creature, flies = false, deps = null }) {
+async function buildCreatureBody({ creature, flies = false, creatureScale = 1, deps = null }) {
   const ids = [].concat(creature).map((c) => String(c || '').toLowerCase());   // the candidates, in the match's order (characters/creatureBodies.js)
   try {
     const d = deps || await import('../scenes/dataSource.js');
@@ -2416,7 +2416,9 @@ async function buildCreatureBody({ creature, flies = false, deps = null }) {
       weapon: null, arrow: null, torch: null, hipLight: null, hipLightTried: false, holster: null, boneSources: [], sheathing: false,
       werewolf: false, leftArm: new Set(), rows: [], notes: [...(arm.notes || [])], pieces: armPieceRows(arm.pieces).length, skeletonBytes: modelBytes,
     };
-    const scale = Number.isFinite(rec.scale) && rec.scale > 0 ? rec.scale : 1;
+    const baseScale = Number.isFinite(rec.scale) && rec.scale > 0 ? rec.scale : 1;
+    const scaleMul = Number.isFinite(creatureScale) && creatureScale > 0 ? creatureScale : 1;
+    const scale = baseScale * scaleMul;
     // its standing height, metres: the idle's first frame over its feet (Z up, the model's origin its feet), scaled - what
     // a host culls and labels it by, where a person is the capsule (PeerBodies)
     const bb = arm.bounds;
@@ -2702,11 +2704,12 @@ export async function buildFpArm({
   creature = null,   // MWNPC9: a CREA id, or the match's candidates in order - a creature's body instead (buildCreatureBody)
   vampire = false,   // MWNPC14: a vampire's face - the race's vampire head
   flies = false,   // AUDIT MW-NPC II K5: a creature body that must fly (its CREA record's Flies flag)
+  creatureScale = 1,   // Optional multiplier over the CREA record's native XSCL
   npcFace = null,   // MWNPC17: an NPC's head and hair, each walked off its seed ({ head, hair } - characters/wardrobe.js npcFaceOf): no portrait to match
   ownHeads = false,   // MW-HEADS2 (the owner: "only the player Britons should recieve the new heads, not npcs"): a player's body - the local player's (weaponRig.js armBuildOptsOf) and a peer's (net/peer/peerBodies.js playerBuildOpts) - wears the port's own heads; every other the data's
   offWeapon = null,   // TWO-HANDS AUDIT 2: a pair's left-hand weapon, bound in the build on both rigs - the rig's own rebuilds hand the one it holds (setOffWeapon records it)
 } = {}) {
-  if (creature) return buildCreatureBody({ creature, flies, deps });   // MWNPC9
+  if (creature) return buildCreatureBody({ creature, flies, creatureScale, deps });   // MWNPC9
   const d = deps || await import('../scenes/dataSource.js');
   // WEREWOLF1: THE WOLF HOLDS NOTHING. setWerewolf's unequipAll empties both hands and every slot
   // (mechanicsmanagerimp.cpp:1896-1901), and the player's items are refused while transformed - so no weapon, no

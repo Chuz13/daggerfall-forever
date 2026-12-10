@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Σθένος του ταξιδιώτη
 spell.dff.weakness.applied,"Ο στόχος εξασθένησε σε {el} (-{mag}% αντίσταση, +{mag}% ζημιά)."
 spell.dff.markedForDeath.applied,"Ο στόχος σημαδεύτηκε για θάνατο (-{ar} πανοπλία, +{pct}% φυσ. ζημιά)."
 spell.dff.resisted,Ο στόχος αντιστάθηκε στο ξόρκι.
+features.dffMwBestiary.title,Βεστιάριο του Μόροουιντ
+features.dffMwBestiary.note,"Προσθέτει 29 πλάσματα του Elder Scrolls σε μπουντρούμια, βιώματα του Τάμριελ, μίνι-μπουντρούμια και παγκόσμια συμβάντα με 2D sprites και 3D μοντέλα."
+enemy.mw.clannfear,Κλάνφιαρ
+enemy.mw.goldenSaint,Χρυσός Άγιος
+enemy.mw.bonelord,Οστέινος Άρχοντας
+enemy.mw.dwarvenSpectre,Ντουέμερ Φάντασμα
+enemy.mw.draugrLord,Άρχοντας Ντράουγκρ
+enemy.mw.bonewolf,Οστέινος Λύκος
+enemy.mw.plagueWolf,Λύκος της Πανούκλας
+enemy.mw.snowBear,Χιονοαρκούδα
+enemy.mw.plagueBear,Αρκούδα της Πανούκλας
+enemy.mw.centurionSpider,Αράχνη Εκατόνταρχος
+enemy.mw.goblinOfficer,Αξιωματικός Γκόμπλιν
+enemy.mw.goblinWarchief,Αρχηγός Γκόμπλιν
+enemy.mw.wildDurzog,Άγριος Ντούρζογκ
+enemy.mw.warDurzog,Πολεμικός Ντούρζογκ
+enemy.mw.udyrfrykte,Ουντιρφρίκτε
+enemy.mw.hircineStrength,Όψη Δύναμης του Χίρσιν
+enemy.mw.hircineSpeed,Όψη Ταχύτητας του Χίρσιν
+enemy.mw.hunger,Πείνα
+enemy.mw.riekling,Ρίκλινγκ
+enemy.mw.verminousFabricant,Επιβλαβής Κατασκευασμένος
+enemy.mw.hulkingFabricant,Ογκώδης Κατασκευασμένος
+enemy.mw.imperfect,Ατελής
+enemy.mw.hircineGuile,Όψη Πονηριάς του Χίρσιν
+enemy.mw.kagouti,Καγκούτι
+enemy.mw.shalk,Σαλκ
+enemy.mw.corprusStalker,Ιχνηλάτης Κόρπρους
+enemy.mw.ashZombie,Ζόμπι της Στάχτης
+enemy.mw.ashGhoul,Γκουλ της Στάχτης
+enemy.mw.ascendedSleeper,Ανελθών Κοιμώμενος
