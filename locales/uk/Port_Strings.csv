@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Бестіарій: Unknown
 bestiary.selectCreature,Бестіарій: Select a creature to view its dossier.
 bestiary.unknownEntry,"Бестіарій: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Бестіарій: No creatures match these filters.
+features.dffSkillBooks.title,Книги навичок
+features.dffSkillBooks.note,"Дозволяє вивчати унікальні книги для всіх навичок, отримуючи практику й постійний бонус до швидкості навчання з обмеженнями за рівнем та Інтелектом/навичкою."
+features.dffSkillBooks.off,Вимк
+features.dffSkillBooks.balanced,Збалансований (Практика + Швидкість)
+features.dffSkillBooks.passive,Лише швидкість навчання
+features.dffSkillBooks.classic,Лише класична практика
+features.dffSkillBookHints.title,Підказки книг навичок
+features.dffSkillBookHints.note,"Визначає, чи показуються навичка й рівень книги в крамницях, на полицях та в інвентарі до першого відкриття."
+features.dffSkillBookHints.show,Показувати навичку і рівень
+features.dffSkillBookHints.hide,Ховати до відкриття
+skillbooks.tier1,Настанова
+skillbooks.tier2,Трактат
+skillbooks.tier3,Майстер-кодекс
+skillbooks.err.disabled,Книги навичок вимкнено в налаштуваннях.
+skillbooks.err.inactive,Ця навичка зараз вимкнена.
+skillbooks.err.studied,Вже вивчено
+skillbooks.err.enemies,Поруч вороги
+skillbooks.err.poison,Отрута заважає зосередитися
+skillbooks.err.fatigue,Занадто втомлені для навчання
+skillbooks.err.req,Потрібен ІНТ {0} або {1} {2}
+skillbooks.err.cap,Навичка вище межі тома ({0})
+skillbooks.unknownBook,Том
+skillbooks.studiedLang,Вивчено «{0}»: +{1} {2} ({3}% до швидкості)
+skillbooks.studiedInsight,Вивчено «{0}»: здобуто практику «{1}» ({2}% до швидкості)
+skillbooks.studiedPassive,Вивчено «{0}»: швидкість росту «{1}» тепер +{2}%
+skillbooks.card.loreRead,Лорна книга · Прочитана
+skillbooks.card.unopened,"Непрочитана книга · Відкрийте, щоб оглянути"
+skillbooks.card.header,{0} · Рівень {1} ({2})
+skillbooks.card.capOnly,Межа практики: {0}
+skillbooks.card.bonus,Межа: {0} · Назавжди +{1}% до швидкості
+skillbooks.card.studied,✓ Вивчено
+skillbooks.card.reqMet,Потрібен ІНТ {0} або {1} {2} (Виконано)
+skillbooks.card.reqNeed,Потрібен ІНТ {0} або {1} {2}
+skillbooks.ui.cap,Межа {0}
+skillbooks.ui.studyBtn,Вивчити ({0} год)
+skillbooks.ui.readyHint,Навичка вже готова до підвищення; надлишок практики перенесеться після відпочинку.
+skillbooks.ui.studying,Вивчення...
+skillbooks.sheet.bib,Книги навичок ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Книги {0}/{1} (+{2}%)
+skillbooks.log.entry,"Вивчено «{0}» ({1}, рівень {2}): +{3}% до швидкості"
+skillbooks.studiedInsightPct,Вивчено {0}: +{1}% прогресу «{2}» — відпочиньте для підвищення ({3}% швидкості)
+skillbooks.studiedAboveCap,"Вивчено {0}: «{1}» вище порога ({2}), швидкість навчання тепер +{3}%"
+skillbooks.ui.aboveCap,Навичка {0} ≥ порога {1} (лише швидкість)
+skillbooks.ui.gainUses,+{0}% прогресу (відпочинок для росту)
+skillbooks.card.aboveCap,Навичка {0} ≥ порога {1} · Лише бонус швидкості

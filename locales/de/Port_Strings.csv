@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiarium: Unknown
 bestiary.selectCreature,Bestiarium: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiarium: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiarium: No creatures match these filters.
+features.dffSkillBooks.title,Fertigkeitsbücher
+features.dffSkillBooks.note,"Ermöglicht das Studium einzigartiger Bücher für alle Fertigkeiten, mit Praxisimpuls und dauerhaftem Lernbonus samt Stufen- und Intelligenz-/Fertigkeitsgrenzen."
+features.dffSkillBooks.off,Aus
+features.dffSkillBooks.balanced,Ausgewogen (Praxis + Tempo)
+features.dffSkillBooks.passive,Nur Lerntempo
+features.dffSkillBooks.classic,Nur klassisches Studium
+features.dffSkillBookHints.title,Fertigkeitsbuch-Hinweise
+features.dffSkillBookHints.note,"Legt fest, ob Fertigkeit und Stufe eines Buches in Läden, Regalen und im Inventar vor dem Öffnen angezeigt werden."
+features.dffSkillBookHints.show,Fertigkeit & Stufe zeigen
+features.dffSkillBookHints.hide,Bis zum Öffnen verbergen
+skillbooks.tier1,Fibel
+skillbooks.tier2,Traktat
+skillbooks.tier3,Meisterkodex
+skillbooks.err.disabled,Fertigkeitsbücher sind in den Einstellungen deaktiviert.
+skillbooks.err.inactive,Diese Fertigkeit ist derzeit deaktiviert.
+skillbooks.err.studied,Bereits studiert
+skillbooks.err.enemies,Feinde in der Nähe
+skillbooks.err.poison,Vergiftet kann man sich nicht konzentrieren
+skillbooks.err.fatigue,Zu erschöpft zum Studieren
+skillbooks.err.req,Erfordert INT {0} oder {1} {2}
+skillbooks.err.cap,Fertigkeit übersteigt Buchlimit ({0})
+skillbooks.unknownBook,Band
+skillbooks.studiedLang,{0} studiert: +{1} {2} ({3}% Lerntempo)
+skillbooks.studiedInsight,{0} studiert: Einsicht in {1} ({2}% Lerntempo)
+skillbooks.studiedPassive,{0} studiert: Lerntempo für {1} jetzt +{2}%
+skillbooks.card.loreRead,Wissensbuch · Bereits gelesen
+skillbooks.card.unopened,Ungeöffnetes Buch · Zum Prüfen öffnen
+skillbooks.card.header,{0} · Stufe {1} ({2})
+skillbooks.card.capOnly,Praxisgrenze: {0}
+skillbooks.card.bonus,Limit: {0} · Dauerhaft +{1}% Lerntempo
+skillbooks.card.studied,✓ Studiert
+skillbooks.card.reqMet,Erfordert INT {0} oder {1} {2} (Erfüllt)
+skillbooks.card.reqNeed,Erfordert INT {0} oder {1} {2}
+skillbooks.ui.cap,Limit {0}
+skillbooks.ui.studyBtn,Studieren ({0} Std.)
+skillbooks.ui.readyHint,Fertigkeit ist bereits aufstiegsbereit; überschüssige Einsicht bleibt nach dem Rasten erhalten.
+skillbooks.ui.studying,Studiere...
+skillbooks.sheet.bib,Fertigkeitsbücher ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Bücher {0}/{1} (+{2}%)
+skillbooks.log.entry,"{0} studiert ({1}, Stufe {2}): +{3}% Lerntempo"
+skillbooks.studiedInsightPct,{0} studiert: +{1}% Fortschritt in {2} — zum Steigern ausruhen ({3}% Tempo)
+skillbooks.studiedAboveCap,"{0} studiert: {1} über dem Limit ({2}), Lerntempo beträgt nun +{3}%"
+skillbooks.ui.aboveCap,Fertigkeit {0} ≥ Limit {1} (nur Tempo)
+skillbooks.ui.gainUses,+{0}% Fortschritt (zum Steigern ruhen)
+skillbooks.card.aboveCap,Fertigkeit {0} ≥ Limit {1} · Nur Tempobonus

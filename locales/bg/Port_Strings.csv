@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Бестиарий: Unknown
 bestiary.selectCreature,Бестиарий: Select a creature to view its dossier.
 bestiary.unknownEntry,"Бестиарий: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Бестиарий: No creatures match these filters.
+features.dffSkillBooks.title,Книги за умения
+features.dffSkillBooks.note,"Позволява изучаване на уникални книги за всички умения с практически напредък и постоянен бонус за учене, с ограничения по ниво и Интелект."
+features.dffSkillBooks.off,Изкл.
+features.dffSkillBooks.balanced,Балансиран (Практика + Скорост)
+features.dffSkillBooks.passive,Само пасивна скорост
+features.dffSkillBooks.classic,Само класическо учене
+features.dffSkillBookHints.title,Подсказки за книги
+features.dffSkillBookHints.note,"Определя дали умението и нивото на книгата се показват в магазините, рафтовете и инвентара преди отваряне."
+features.dffSkillBookHints.show,Показвай умение и ниво
+features.dffSkillBookHints.hide,Скривай до отваряне
+skillbooks.tier1,Наръчник
+skillbooks.tier2,Трактат
+skillbooks.tier3,Майсторски кодекс
+skillbooks.err.disabled,Книгите за умения са изключени в настройките.
+skillbooks.err.inactive,Това умение в момента е изключено.
+skillbooks.err.studied,Вече е изучено
+skillbooks.err.enemies,Наблизо има врагове
+skillbooks.err.poison,Отровата пречи на концентрацията
+skillbooks.err.fatigue,Твърде изтощен за учене
+skillbooks.err.req,Изисква ИНТ {0} или {1} {2}
+skillbooks.err.cap,Умението надвишава прага ({0})
+skillbooks.unknownBook,Том
+skillbooks.studiedLang,Изучено {0}: +{1} {2} ({3}% скорост)
+skillbooks.studiedInsight,Изучено {0}: напредък в {1} ({2}% скорост)
+skillbooks.studiedPassive,Изучено {0}: скоростта за {1} вече е +{2}%
+skillbooks.card.loreRead,Книга с история · Прочетена
+skillbooks.card.unopened,Неотворена книга · Отворете за преглед
+skillbooks.card.header,{0} · Ниво {1} ({2})
+skillbooks.card.capOnly,Праг на практика: {0}
+skillbooks.card.bonus,Праг: {0} · Постоянно +{1}% скорост
+skillbooks.card.studied,✓ Изучено
+skillbooks.card.reqMet,Изисква ИНТ {0} или {1} {2} (Изпълнено)
+skillbooks.card.reqNeed,Изисква ИНТ {0} или {1} {2}
+skillbooks.ui.cap,Праг {0}
+skillbooks.ui.studyBtn,Изучи ({0} ч.)
+skillbooks.ui.readyHint,Умението е готово за покачване; излишъкът ще се пренесе след почивка.
+skillbooks.ui.studying,Изучаване...
+skillbooks.sheet.bib,Книги ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Книги {0}/{1} (+{2}%)
+skillbooks.log.entry,"Изучено {0} ({1}, ниво {2}): +{3}% скорост"
+skillbooks.studiedInsightPct,Изучена {0}: +{1}% прогресс по {2} — отдохните для повышения ({3}% скорости)
+skillbooks.studiedAboveCap,"Изучена {0}: {1} над прага ({2}), скоростта на учене вече е +{3}%"
+skillbooks.ui.aboveCap,Умение {0} ≥ праг {1} (само скорост)
+skillbooks.ui.gainUses,+{0}% прогрес (отдохнете за ниво)
+skillbooks.card.aboveCap,Умение {0} ≥ праг {1} · Само бонус скорост

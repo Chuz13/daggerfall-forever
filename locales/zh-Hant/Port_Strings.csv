@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,怪物圖鑑: Unknown
 bestiary.selectCreature,怪物圖鑑: Select a creature to view its dossier.
 bestiary.unknownEntry,"怪物圖鑑: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,怪物圖鑑: No creatures match these filters.
+features.dffSkillBooks.title,技能書
+features.dffSkillBooks.note,允許研讀所有技能的獨特書籍，獲得實戰感悟與永久學習速度加成，並帶有階位上限與智力/技能門檻。
+features.dffSkillBooks.off,關
+features.dffSkillBooks.balanced,平衡（感悟+速度）
+features.dffSkillBooks.passive,僅被動速度
+features.dffSkillBooks.classic,僅經典研習
+features.dffSkillBookHints.title,技能書提示
+features.dffSkillBookHints.note,控制是否在打開書籍前於商店、書架和背包中顯示其對應技能與階位。
+features.dffSkillBookHints.show,顯示技能與階位
+features.dffSkillBookHints.hide,打開前隱藏
+skillbooks.tier1,入門指南
+skillbooks.tier2,專著
+skillbooks.tier3,大師法典
+skillbooks.err.disabled,技能書已在設定中停用。
+skillbooks.err.inactive,此技能目前停用。
+skillbooks.err.studied,已研讀
+skillbooks.err.enemies,附近有敵人
+skillbooks.err.poison,中毒時無法集中精力
+skillbooks.err.fatigue,太過疲憊，無法研讀
+skillbooks.err.req,需要智力 {0} 或 {1} {2}
+skillbooks.err.cap,技能已超過此書上限（{0}）
+skillbooks.unknownBook,典籍
+skillbooks.studiedLang,已研讀《{0}》：+{1} {2}（學習速度 {3}%）
+skillbooks.studiedInsight,已研讀《{0}》：獲得{1}感悟（學習速度 {2}%）
+skillbooks.studiedPassive,已研讀《{0}》：{1}學習速度現為 +{2}%
+skillbooks.card.loreRead,典故書籍 · 已讀
+skillbooks.card.unopened,未開封書籍 · 打開以查看內容
+skillbooks.card.header,{0} · 第 {1} 階（{2}）
+skillbooks.card.capOnly,實戰上限：{0}
+skillbooks.card.bonus,上限：{0} · 永久 +{1}% 學習速度
+skillbooks.card.studied,✓ 已研讀
+skillbooks.card.reqMet,需要智力 {0} 或 {1} {2}（已滿足）
+skillbooks.card.reqNeed,需要智力 {0} 或 {1} {2}
+skillbooks.ui.cap,上限 {0}
+skillbooks.ui.studyBtn,研讀（{0}小時）
+skillbooks.ui.readyHint,技能已可提升；多餘感悟將在休息後結轉。
+skillbooks.ui.studying,研讀中...
+skillbooks.sheet.bib,技能書（{0}/{1} · +{2}%）
+skillbooks.sheet.short,書籍 {0}/{1} (+{2}%)
+skillbooks.log.entry,已研讀《{0}》（{1}，第 {2} 階）：學習速度 +{3}%
+skillbooks.studiedInsightPct,已研讀 {0}：{2} 進度 +{1}% — 休息後提升（學習速度 {3}%）
+skillbooks.studiedAboveCap,已研讀 {0}：{1} 已達上限（{2}），學習速度現為 +{3}%
+skillbooks.ui.aboveCap,技能 {0} ≥ 上限 {1}（僅加速）
+skillbooks.ui.gainUses,+{0}% 進度（休息後提升）
+skillbooks.card.aboveCap,技能 {0} ≥ 上限 {1} · 僅提供學習加速

@@ -194,7 +194,8 @@ import { triggerOpen, DOOR_SPELL_TEXT } from '../systems/mysticism.js';
 import { fetchBytes, ensureAudio, loadMagicRegistries, wireInfectionVideos, endRunToTitleMenu, exitToTitleMenu, sensesContext, wireDoorSpells, createDetectFeed, foeNearbyRecord, nearbyLootRecords, restFullyHealed, createRestDeps, fatigueLossMultiplierFor, realmSaveSink, playerFallDamage} from './shared.js';
 import { sayRealmSave } from '../systems/realmSaves.js';   // REALM P1.3: a save online lands in the realm; AUDIT REALM2 C2: said once it has
 import { getNearbyObjects } from '../systems/nearbyObjects.js';   // X9: the dispel sweep filters the same scan
-import { preloadBookArt } from '../ui/bookReader.js'; import { makeOpenBookHook } from '../ui/bookDoor.js';   // B1; EB1: the reader's ONE door
+import { preloadBookArt } from '../ui/bookReader.js'; import { makeOpenBookHook } from '../ui/bookDoor.js';
+import { setSkillBookHost, getSkillBookHost } from '../systems/skillBooks.js';   // B1; EB1: the reader's ONE door
 import { worldMinutes, skyMinutes, ownMinutes, setOwnMinutes, advanceOwnMinutes, sharedClockOn } from '../systems/worldTick.js';   // WORLD8: the relay's clock stamps a death and a take
 import { ListPickerWindow, listPickerArtLoaded, preloadListPickerArt } from '../ui/listPicker.js';   // X11b: the Create Item picker
 import { createItemLabels, grantCreatedItem, lastCreateItemIndex, setLastCreateItemIndex } from '../systems/createItem.js';   // X11b
@@ -2791,6 +2792,14 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
   // the player may have opened something else - the reader takes the
   // slot only if it is still free (never clobbers a live window).
   const openBookHook = makeOpenBookHook({ fetchBytes, showReader: (w) => { if (!activeOverlay || activeOverlay.done) activeOverlay = w; } });   // EB4: the pack is done, not yet dropped, when the file lands
+  if (!getSkillBookHost()) {
+    setSkillBookHost({
+      advanceMinutes: (m) => _restAdvance(m),
+      enemiesNearby: () => roomEncounterComing() || areEnemiesNearby(foes, { resting: true }),
+      placeKind: () => 'dungeon',
+      say: (l) => hudText.add(l),
+    });
+  }
   /** U42: the CLASSIC spellbook, ONE construction for the F5 sheet's
    *  button and the Backspace hotkey alike. PlayerEntity.GetSpells()
    *  is the player's own array and the window WRITES to it, so it is
@@ -9467,6 +9476,9 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // a mirrored session, same law.
     restEnemiesNearby: () => _restDeps.enemiesNearby(),   // AUDIT PARTY-REST: the mirror's own foe question, this host's scan
     enemiesNearby: () => areEnemiesNearby(foes),
+    skillBookAdvanceMinutes: (m) => _restAdvance(m),
+    skillBookEnemiesNearby: () => roomEncounterComing() || areEnemiesNearby(foes, { resting: true }),
+    skillBookSay: (l) => hudText.add(l),
     restDeps: () => _restDeps,   // REST5: the bag a party member's night is carried through, underground
     survivalEnvNow,   // AUDIT SURV-TIERS (the second pass): and the mirror's needs - world.js's ticker runs a mirrored night here with this host's reader
     get restState() {

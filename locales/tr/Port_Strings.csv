@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Yaratık Kitabı: Unknown
 bestiary.selectCreature,Yaratık Kitabı: Select a creature to view its dossier.
 bestiary.unknownEntry,"Yaratık Kitabı: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Yaratık Kitabı: No creatures match these filters.
+features.dffSkillBooks.title,Yetenek Kitapları
+features.dffSkillBooks.note,Tüm yetenekler için benzersiz kitapları inceleyerek pratik ilerleme ve kalıcı öğrenme hızı bonusu kazanmayı sağlar.
+features.dffSkillBooks.off,Kapalı
+features.dffSkillBooks.balanced,Dengeli (Pratik + Hız)
+features.dffSkillBooks.passive,Yalnızca Pasif Hız
+features.dffSkillBooks.classic,Yalnızca Klasik Çalışma
+features.dffSkillBookHints.title,Kitap İpuçları
+features.dffSkillBookHints.note,"Kitapların yetenek ve kademelerinin açılmadan önce dükkan, raf ve envanterde gösterilip gösterilmeyeceğini belirler."
+features.dffSkillBookHints.show,Yetenek ve Kademeyi Göster
+features.dffSkillBookHints.hide,Açılana Kadar Gizle
+skillbooks.tier1,Giriş Kitabı
+skillbooks.tier2,İnceleme
+skillbooks.tier3,Usta Kodeksi
+skillbooks.err.disabled,Yetenek kitapları ayarlarda devre dışı.
+skillbooks.err.inactive,Bu yetenek şu anda devre dışı.
+skillbooks.err.studied,Zaten incelendi
+skillbooks.err.enemies,Yakında düşmanlar var
+skillbooks.err.poison,Zehirliyken odaklanılamaz
+skillbooks.err.fatigue,Çalışmak için çok yorgun
+skillbooks.err.req,ZEK {0} veya {1} {2} gerekir
+skillbooks.err.cap,Yetenek kitap sınırını aşıyor ({0})
+skillbooks.unknownBook,Kitap
+skillbooks.studiedLang,{0} incelendi: +{1} {2} ({3}% hız)
+skillbooks.studiedInsight,{0} incelendi: {1} pratiği ({2}% hız)
+skillbooks.studiedPassive,{0} incelendi: {1} öğrenme hızı artık +{2}%
+skillbooks.card.loreRead,Bilgi kitabı · Okundu
+skillbooks.card.unopened,Açılmamış kitap · İncelemek için açın
+skillbooks.card.header,{0} · Kademe {1} ({2})
+skillbooks.card.capOnly,Pratik sınırı: {0}
+skillbooks.card.bonus,Sınır: {0} · Kalıcı +{1}% hız
+skillbooks.card.studied,✓ İncelendi
+skillbooks.card.reqMet,ZEK {0} veya {1} {2} gerekir (Karşılandı)
+skillbooks.card.reqNeed,ZEK {0} veya {1} {2} gerekir
+skillbooks.ui.cap,Sınır {0}
+skillbooks.ui.studyBtn,İncele ({0} sa)
+skillbooks.ui.readyHint,Yetenek yükselmeye hazır; fazla birikim dinlenmeden sonra aktarılır.
+skillbooks.ui.studying,İnceleniyor...
+skillbooks.sheet.bib,Kitaplar ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Kitap {0}/{1} (+{2}%)
+skillbooks.log.entry,"{0} incelendi ({1}, kademe {2}): +{3}% hız"
+skillbooks.studiedInsightPct,{0} incelendi: +{1}% {2} ilerlemesi — yükselmek için dinlen ({3}% hız)
+skillbooks.studiedAboveCap,"{0} incelendi: {1} sınırın ({2}) üzerinde, öğrenme hızı artık +{3}%"
+skillbooks.ui.aboveCap,Yetenek {0} ≥ sınır {1} (yalnızca hız)
+skillbooks.ui.gainUses,+{0}% ilerleme (yükselmek için dinlen)
+skillbooks.card.aboveCap,Yetenek {0} ≥ sınır {1} · Yalnızca hız bonusu

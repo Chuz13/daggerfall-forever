@@ -43,6 +43,7 @@ import { fullName } from '../../characters/nameHelper.js';   // %an: NameHelper.
 import { soulTrapNameSuffix } from '../mysticism.js';   // F077: ResolveItemLongName's soul arm
 import { potionRecipeByKey } from '../potions.js';   // IM1: %po's producer (GetPotionRecipe)
 import { bookTitle } from '../books.js';   // IM1: GetBookTitle's legacy-data arm
+import { skillBooksEnabled, skillBookCardLines } from '../skillBooks.js';
 import { dfRandPick } from '../../formats/textRsc.js';   // ROAD-A7: GetRandomTokens' dfRand draw
 import { hasArtifactEffect, hasArtifactSubtype, ARTIFACTS } from '../artifactEffects.js';
 import { isRestItem, restItemLines } from '../rest/restItems.js'; import { isPortalStone, portalStoneLines } from '../portalStone.js';   // REST6: the seven's cards; PORTAL1: and the Portal Stone's
@@ -941,6 +942,9 @@ export function itemInfoRows(item, rows, macros = {}) {
   }
   if (isEsRelic(item) && item?.group !== 'MiscItems' && itemIsIdentified(item)) {
     for (const ln of esRelicCardLines(item)) out.push({ text: ln, center: true });
+  }
+  if (item?.group === 'Books' && skillBooksEnabled()) {
+    for (const ln of skillBookCardLines(item, macros.entity)) out.push({ text: ln, center: true });
   }
   return out;
 }

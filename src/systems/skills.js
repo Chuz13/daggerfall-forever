@@ -25,6 +25,7 @@ import {
 } from './skillSoftcap.js'; // MOVE-REAL: the movement skills' own weight
 import { mentoredSkill, MENTOR_PUPIL_TALLY } from './mentorMode.js';
 import { masterCappedSkill, skillCanPassCap, setMasterySkillGate } from './masterSkills.js'; // SOFTCAP3: Master Skills - past 100 only when on (and online)
+import { bookSkillRateBonus } from './skillBookRate.js'; // SKILL-BOOKS: permanent passive rate bonus
 import {
   registerSkill,
   unregisterSkill,
@@ -390,7 +391,7 @@ export function tallySkill(entity, skillId, amount = 1, movement = false) {
     const real = entry.value ?? 0;
     if (real >= SKILL_SOFT_CAP && skillCanPassCap(entity, skillId)) {
       if (real >= SKILL_HARD_CAP) return;
-      const w = customOvercapTallyWeight(entity, skillId, amount, mentoredSkill(entity, real));
+      const w = customOvercapTallyWeight(entity, skillId, amount, mentoredSkill(entity, real)) * bookSkillRateBonus(entity, skillId, true);
       if (!(w > 0)) return;
       const frac = (entity.customSkillUseFrac ??= {});
       const total = (frac[skillId] ?? 0) + w;
@@ -400,7 +401,8 @@ export function tallySkill(entity, skillId, amount = 1, movement = false) {
       entry.uses += whole;
       return;
     }
-    entry.uses += entity._pupil ? pupilUsesCustom(entity, skillId, amount) : amount;
+    const baseAmt = entity._pupil ? pupilUsesCustom(entity, skillId, amount) : amount;
+    entry.uses += bookScaledUsesCustom(entity, skillId, baseAmt);
     if (entry.uses > 20000) entry.uses = 20000;
     return;
   }
@@ -417,9 +419,9 @@ export function tallySkill(entity, skillId, amount = 1, movement = false) {
   if (real >= SKILL_SOFT_CAP && skillCanPassCap(entity, skillId)) {
     // SOFTCAP4: and only for a MASTERED skill
     if (real >= SKILL_HARD_CAP) return;
-    const w = movement
+    const w = (movement
       ? movementTallyWeight(entity, skillId, amount, real)
-      : overcapTallyWeight(entity, skillId, amount, mentoredSkill(entity, real)); // MOVE-REAL; MENTOR2
+      : overcapTallyWeight(entity, skillId, amount, mentoredSkill(entity, real))) * bookSkillRateBonus(entity, skillId, true); // MOVE-REAL; MENTOR2
     if (!(w > 0)) return;
     const frac = (entity.skillUseFrac ??= new Array(SKILL_COUNT).fill(0));
     const total = (frac[skillId] ?? 0) + w;
@@ -433,8 +435,32 @@ export function tallySkill(entity, skillId, amount = 1, movement = false) {
     entity.skillUses[skillId] += whole;
     return;
   }
-  entity.skillUses[skillId] += entity._pupil ? pupilUses(entity, skillId, amount) : amount;
+  const baseAmt = entity._pupil ? pupilUses(entity, skillId, amount) : amount;
+  entity.skillUses[skillId] += bookScaledUses(entity, skillId, baseAmt);
   if (entity.skillUses[skillId] > 20000) entity.skillUses[skillId] = 20000;
+}
+
+/** SKILL-BOOKS: scale uses below 100 by the permanent studied-book rate bonus (no-op at 1.0). */
+function bookScaledUses(entity, skillId, amount) {
+  if (!(amount > 0) || !entity?.booksStudied?.length) return amount;
+  const mult = bookSkillRateBonus(entity, skillId, false);
+  if (mult === 1) return amount;
+  const frac = (entity._bookFrac ??= new Array(SKILL_COUNT).fill(0));
+  const total = (frac[skillId] ?? 0) + amount * mult;
+  const whole = Math.floor(total + 1e-9);
+  frac[skillId] = total - whole;
+  return whole;
+}
+
+function bookScaledUsesCustom(entity, skillId, amount) {
+  if (!(amount > 0) || !entity?.booksStudied?.length) return amount;
+  const mult = bookSkillRateBonus(entity, skillId, false);
+  if (mult === 1) return amount;
+  const frac = (entity._bookCustomFrac ??= {});
+  const total = (frac[skillId] ?? 0) + amount * mult;
+  const whole = Math.floor(total + 1e-9);
+  frac[skillId] = total - whole;
+  return whole;
 }
 
 /** MENTOR2: a pupil beside a mentor (mentorMode.js refreshPupil) trains MENTOR_PUPIL_TALLY times as fast below 100 -

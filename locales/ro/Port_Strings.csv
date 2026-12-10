@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiar: Unknown
 bestiary.selectCreature,Bestiar: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiar: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiar: No creatures match these filters.
+features.dffSkillBooks.title,Cărți de abilități
+features.dffSkillBooks.note,"Permite studierea cărților unice pentru toate abilitățile, oferind practică și bonus permanent de învățare, cu plafoane și cerințe."
+features.dffSkillBooks.off,Oprit
+features.dffSkillBooks.balanced,Echilibrat (Practică + Ritm)
+features.dffSkillBooks.passive,Doar ritm pasiv
+features.dffSkillBooks.classic,Doar studiu clasic
+features.dffSkillBookHints.title,Indicii cărți
+features.dffSkillBookHints.note,"Controlează dacă abilitatea și nivelul cărții apar în magazine, rafturi și inventar înainte de deschidere."
+features.dffSkillBookHints.show,Arată abilitatea și nivelul
+features.dffSkillBookHints.hide,Ascunde până la deschidere
+skillbooks.tier1,Îndrumar
+skillbooks.tier2,Tratat
+skillbooks.tier3,Codex de maestru
+skillbooks.err.disabled,Cărțile de abilități sunt dezactivate în setări.
+skillbooks.err.inactive,Această abilitate este dezactivată momentan.
+skillbooks.err.studied,Deja studiat
+skillbooks.err.enemies,Sunt inamici în apropiere
+skillbooks.err.poison,Nu te poți concentra fiind otrăvit
+skillbooks.err.fatigue,Prea epuizat pentru a studia
+skillbooks.err.req,Necesită INT {0} sau {1} {2}
+skillbooks.err.cap,Abilitatea depășește limita ({0})
+skillbooks.unknownBook,Tom
+skillbooks.studiedLang,Studiat {0}: +{1} {2} ({3}% ritm)
+skillbooks.studiedInsight,Studiat {0}: practică {1} ({2}% ritm)
+skillbooks.studiedPassive,Studiat {0}: ritmul pentru {1} este acum +{2}%
+skillbooks.card.loreRead,Carte de istorie · Citită
+skillbooks.card.unopened,Carte nedeschisă · Deschide pentru inspecție
+skillbooks.card.header,{0} · Nivel {1} ({2})
+skillbooks.card.capOnly,Plafon practică: {0}
+skillbooks.card.bonus,Plafon: {0} · Permanent +{1}% ritm
+skillbooks.card.studied,✓ Studiat
+skillbooks.card.reqMet,Necesită INT {0} sau {1} {2} (Îndeplinit)
+skillbooks.card.reqNeed,Necesită INT {0} sau {1} {2}
+skillbooks.ui.cap,Plafon {0}
+skillbooks.ui.studyBtn,Studiază ({0} h)
+skillbooks.ui.readyHint,Abilitatea e gata să crească; surplusul se păstrează după odihnă.
+skillbooks.ui.studying,Se studiază...
+skillbooks.sheet.bib,Cărți ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Cărți {0}/{1} (+{2}%)
+skillbooks.log.entry,"Studiat {0} ({1}, nivel {2}): +{3}% ritm"
+skillbooks.studiedInsightPct,Studiat {0}: +{1}% progres la {2} — odihnește-te pentru a crește ({3}% viteză)
+skillbooks.studiedAboveCap,"Studiat {0}: {1} peste limită ({2}), viteza de învățare este acum +{3}%"
+skillbooks.ui.aboveCap,Abilitate {0} ≥ limită {1} (doar viteză)
+skillbooks.ui.gainUses,+{0}% progres (odihnește-te pentru avans)
+skillbooks.card.aboveCap,Abilitate {0} ≥ limită {1} · Doar bonus de viteză

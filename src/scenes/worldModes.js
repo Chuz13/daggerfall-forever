@@ -109,6 +109,7 @@ import { survivalOn } from '../systems/survival/switch.js';
 import { markOutCold } from '../systems/survival/needs.js';   // AUDIT C&C N2: the collapse's hour a night on the ground
 import { makeOpenBookHook } from '../ui/bookDoor.js';   // BS1: the shelf pick opens the reader; EB1: through the reader's one door
 import { populateBookshelf, bookshelfAccess, bookshelfTitles, isBookshelfBuilding } from '../systems/bookshelf.js';   // BS1
+import { applySmartBookshelf, formatBookshelfPickerTitles } from '../systems/skillBooks.js';
 import { maxFatigue, liveStat, clampFatigue } from '../systems/statMods.js';   // AUDIT 23 (C5); U40: strength for MaxEncumbrance; AUDIT C&C N5: SetFatigue's clamp
 import { entityMaxEncumbrance } from '../combat/formulas.js';   // U40: the letter-of-credit gate
 import { nearestLights, capFadePairs } from '../world/city/cityLights.js';   // LA-AUDIT A5: the dungeon's cap fades
@@ -3662,6 +3663,16 @@ export function createWorldModes(host) {
    *  wrapper IS the item. Mounts into this host's own overlay slot
    *  (bookshelves are interior-only, one host). */
   const _openBookById = makeOpenBookHook({ fetchBytes, showReader: (w) => { interiorOverlay = w; } });
+  const interiorSkillBookPlace = (b = interiorBuilding) => {
+    if (mode === 'dungeon') return 'dungeon';
+    if (ownsThisInterior(b)) return 'home';
+    const bt = b?.buildingType;
+    if (bt === BUILDING_TYPES.Library) return 'library';
+    if (bt === BUILDING_TYPES.GuildHall) return 'guild';
+    if (bt === BUILDING_TYPES.Temple) return 'temple';
+    if (bt === BUILDING_TYPES.Tavern) return 'tavern';
+    return 'exterior';
+  };
   /** BS1: DaggerfallBookshelf.ReadBook (:66-89) on the shelf the click
    *  hit. The guild is the BUILDING faction's, resolved the way
    *  GetGuild(factionID) resolves DFU's; only a GuildHall or Temple
@@ -3690,10 +3701,16 @@ export function createWorldModes(host) {
     }
     const roll = chapterRollOf(guild);   // CHAP5a: the shelf's first book
     shelf.books ??= populateBookshelf();
+    applySmartBookshelf(shelf, b, {
+      locationKey: _intShared?.locationKey ?? String(questSceneCtx?.()?.mapId ?? 0),
+      shelfIndex: interiorCtx?.shelves?.indexOf(shelf) ?? 0,
+      gameMinutes: interiorTicker.ownMinutes,
+    });
     if (!listPickerArtLoaded()) return;   // no art, no window (the U8 idiom)
+    const pickerItems = formatBookshelfPickerTitles(shelf.books, playerEntity);
     let picker = null;
     picker = new ListPickerWindow({
-      items: roll ? [roll.title, ...bookshelfTitles(shelf.books)] : bookshelfTitles(shelf.books),
+      items: roll ? [roll.title, ...pickerItems] : pickerItems,
       onPick: (i) => {
         // PopWindow then OpenBook + the reader push (:93-95): the
         // picker yields, the reader arrives on the fetch.
@@ -8809,6 +8826,7 @@ export function createWorldModes(host) {
         hit.dfBlock, hit.dfBlock.index, hit.recordIndex, hit.climateBase, hit.season,
         hit.door.matrix, {
           voxelfolk, piece, paint, setupStaticNpc, houseOwned, peopleVisible, baseEditable, restyle: hit.restyle ?? null,   // CABIN-LOOK: a cabin stained (scenes/cabinLook.js)
+          allowCultAltar: Boolean(hit.dfBlock?.isApotheosisSanctuary || building?.buildingType === BUILDING_TYPES.Temple),
           // TAVERN-TABLE (world/card/cardTableProp.js; the owner: "Lets instead place a specific table in each inn"): every
           // tavern stands the card table's own prop - its one card table
           placeCardTable: isTavern(building?.buildingType ?? BUILDING_TYPES.None),
@@ -13910,6 +13928,25 @@ export function createWorldModes(host) {
       if (mode !== 'dungeon' || !dungeonCtx) return false;
       // AUDIT OH-F B1: handed back settled when the saved enemy set stands whole - the host's mod loop waits for it
       return dungeonCtx.restoreSaved(extras, placeLoadedPlayer, { session: false }) ?? true;   // DIAL-LOAD: the host's one load law places the player
+    },
+    skillBookHost() {
+      if (mode === 'dungeon' && dungeonCtx) {
+        return {
+          advanceMinutes: (m) => dungeonCtx.skillBookAdvanceMinutes?.(m),
+          enemiesNearby: () => !!dungeonCtx.skillBookEnemiesNearby?.(),
+          placeKind: () => 'dungeon',
+          say: (l) => dungeonCtx.skillBookSay?.(l),
+        };
+      }
+      if (mode === 'interior') {
+        return {
+          advanceMinutes: (n) => { interiorTicker.advance(n); host.encounterTick?.(); },
+          enemiesNearby: () => interiorEnemiesNearby({ resting: true }),
+          placeKind: () => interiorSkillBookPlace(),
+          say: (l) => host.say?.(l),
+        };
+      }
+      return null;
     },
     /** B1: CreateFoe's TryPlacement, this host's two INSIDE arms
      *  (CreateFoe.cs:194-211); false = retry next machine tick,

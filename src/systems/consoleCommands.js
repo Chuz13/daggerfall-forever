@@ -327,6 +327,10 @@ import { sigilStone, isSigilStone } from './gate/gateSpoils.js';
 import { starglass, isStarglass } from './starfall/starglass.js';
 import { createPellets, PELLET_TEMPLATE } from './thunderlock.js';
 import { breachBookFor, BREACH_BOOK_TEXT } from './breachBook.js';
+import { createBook } from './books.js';
+import { SKILL_BOOK_BY_ID, skillBookIdsByTier, skillBooksForSkill } from './skillBooksData.js';
+import { performBookStudy, skillBooksMode } from './skillBooks.js';
+import { SKILL_NAMES } from './skills.js';
 import { DUNGEON_TYPES } from '../formats/mapsFile.js';
 import { SURVIVAL_STORED, SURVIVAL_TIER_IDS } from './survival/difficulty.js';
 import { SURVIVAL_PREF, SURVIVAL_NO_WILD_SLEEP_PREF, survivalTier, noWildRoughRestOn } from './survival/switch.js';
@@ -6437,6 +6441,64 @@ registerCommand('spelltome', 'Test Spell Tomes: give | use | chance | pool | loo
 registerCommand('tome', 'Alias for spelltome', 'tome <subcommand>', handleSpellTomeCommand);
 registerCommand('give_tome', 'Give Spell Tome(s): give_tome [count] [spell]', 'give_tome [count] [spell]', (args = []) => handleSpellTomeCommand(['give', ...args]));
 registerCommand('addtome', 'Alias for give_tome', 'addtome [count] [spell]', (args = []) => handleSpellTomeCommand(['give', ...args]));
+
+function handleSkillBooksCommand(args = []) {
+  const sub = String(args[0] ?? 'status').toLowerCase();
+  if (sub === 'status') {
+    const studied = Array.isArray(playerEntity.booksStudied) ? playerEntity.booksStudied.length : 0;
+    const pending = Object.keys(playerEntity.pendingBookInsight ?? {}).length;
+    return `Skill Books: mode=${skillBooksMode()}, studied=${studied}/${SKILL_BOOK_BY_ID.size}, pendingSkills=${pending}`;
+  }
+  if (sub === 'reset') {
+    playerEntity.booksStudied = [];
+    playerEntity.pendingBookInsight = {};
+    return 'Skill Books progress reset for current character.';
+  }
+  if (sub === 'study') {
+    const id = Number.parseInt(args[1] ?? '', 10);
+    if (!Number.isInteger(id)) return 'Usage: skillbooks study <bookId>';
+    const res = performBookStudy(playerEntity, id);
+    return res.ok ? res.summary : `Cannot study #${id}: ${res.reasonText || res.reason}`;
+  }
+  if (sub === 'give') {
+    const target = String(args[1] ?? 'tier1').toLowerCase();
+    let ids = [];
+    if (target === 'tier1' || target === 't1' || target === '1') ids = skillBookIdsByTier(1);
+    else if (target === 'tier2' || target === 't2' || target === '2') ids = skillBookIdsByTier(2);
+    else if (target === 'tier3' || target === 't3' || target === '3') ids = skillBookIdsByTier(3);
+    else if (target === 'all') ids = [...SKILL_BOOK_BY_ID.keys()];
+    else {
+      const match = [...ALL_SKILLS_AND_CUSTOM_MATCH(target)];
+      if (match.length) ids = match;
+      else return 'Usage: skillbooks give <tier1|tier2|tier3|all|skillName>';
+    }
+    let added = 0;
+    for (const id of ids) {
+      const b = createBook(id);
+      if (b) {
+        addItem(playerEntity.items, b);
+        added++;
+      }
+    }
+    return `Added ${added} skill book(s) to inventory.`;
+  }
+  return 'Usage: skillbooks <status|give <tier1|tier2|tier3|all|skill>|study <id>|reset>';
+}
+function ALL_SKILLS_AND_CUSTOM_MATCH(q) {
+  const out = [];
+  for (const [id, name] of Object.entries(SKILL_NAMES)) {
+    if (String(name).toLowerCase().includes(q)) {
+      for (const b of skillBooksForSkill(Number(id))) out.push(b.bookId);
+    }
+  }
+  for (const cid of ['dff:conjuration', 'dff:light_armor', 'dff:medium_armor', 'dff:heavy_armor', 'dff:chronomancy']) {
+    if (cid.includes(q)) {
+      for (const b of skillBooksForSkill(cid)) out.push(b.bookId);
+    }
+  }
+  return out;
+}
+registerCommand('skillbooks', 'Inspect/give/study Skill Books: status | give | study | reset', 'skillbooks <subcommand>', handleSkillBooksCommand);
 
 /** THE PORT'S DOOR (the departure above). ConsoleUI.ToggleConsole
  *  refuses to open at all when `LypyL_GameConsole` is off (:51-53), so

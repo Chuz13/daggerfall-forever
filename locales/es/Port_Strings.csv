@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiario: Unknown
 bestiary.selectCreature,Bestiario: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiario: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiario: No creatures match these filters.
+features.dffSkillBooks.title,Libros de habilidades
+features.dffSkillBooks.note,"Permite estudiar libros únicos de todas las habilidades para obtener práctica y bonificaciones permanentes de aprendizaje, con límites de nivel e Inteligencia."
+features.dffSkillBooks.off,Desactivado
+features.dffSkillBooks.balanced,Equilibrado (Práctica + Ritmo)
+features.dffSkillBooks.passive,Solo ritmo pasivo
+features.dffSkillBooks.classic,Solo estudio clásico
+features.dffSkillBookHints.title,Pistas de libros
+features.dffSkillBookHints.note,"Controla si la disciplina y el nivel de los libros se muestran en tiendas, estanterías e inventario antes de abrirlos."
+features.dffSkillBookHints.show,Mostrar habilidad y nivel
+features.dffSkillBookHints.hide,Ocultar hasta abrir
+skillbooks.tier1,Manual
+skillbooks.tier2,Tratado
+skillbooks.tier3,Códice maestro
+skillbooks.err.disabled,Los libros de habilidades están desactivados en los ajustes.
+skillbooks.err.inactive,Esta habilidad está desactivada actualmente.
+skillbooks.err.studied,Ya estudiado
+skillbooks.err.enemies,Hay enemigos cerca
+skillbooks.err.poison,No puedes concentrarte estando envenenado
+skillbooks.err.fatigue,Demasiado agotado para estudiar
+skillbooks.err.req,Requiere INT {0} o {1} {2}
+skillbooks.err.cap,La habilidad supera el límite ({0})
+skillbooks.unknownBook,Tomo
+skillbooks.studiedLang,Estudiado {0}: +{1} {2} ({3}% ritmo)
+skillbooks.studiedInsight,Estudiado {0}: práctica de {1} ({2}% ritmo)
+skillbooks.studiedPassive,Estudiado {0}: ritmo de {1} ahora +{2}%
+skillbooks.card.loreRead,Libro de trasfondo · Ya leído
+skillbooks.card.unopened,Libro sin abrir · Ábrelo para inspeccionar
+skillbooks.card.header,{0} · Nivel {1} ({2})
+skillbooks.card.capOnly,Límite de práctica: {0}
+skillbooks.card.bonus,Límite: {0} · +{1}% ritmo permanente
+skillbooks.card.studied,✓ Estudiado
+skillbooks.card.reqMet,Requiere INT {0} o {1} {2} (Cumplido)
+skillbooks.card.reqNeed,Requiere INT {0} o {1} {2}
+skillbooks.ui.cap,Límite {0}
+skillbooks.ui.studyBtn,Estudiar ({0} h)
+skillbooks.ui.readyHint,La habilidad ya está lista para subir; el exceso se guardará tras descansar.
+skillbooks.ui.studying,Estudiando...
+skillbooks.sheet.bib,Libros ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Libros {0}/{1} (+{2}%)
+skillbooks.log.entry,"Estudiado {0} ({1}, nivel {2}): +{3}% ritmo"
+skillbooks.studiedInsightPct,Estudiado {0}: +{1}% progreso en {2} — descansa para subir ({3}% velocidad)
+skillbooks.studiedAboveCap,"Estudiado {0}: {1} sobre el límite ({2}), velocidad de aprendizaje +{3}%"
+skillbooks.ui.aboveCap,Habilidad {0} ≥ límite {1} (solo velocidad)
+skillbooks.ui.gainUses,+{0}% progreso (descansa para subir)
+skillbooks.card.aboveCap,Habilidad {0} ≥ límite {1} · Solo bonificación de velocidad

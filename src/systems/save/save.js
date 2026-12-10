@@ -257,7 +257,7 @@ const ENTITY_FIELDS = [
   // (systems/legacy/heirloom.js legacyFold). A save older than this field restores undefined: no blessing.
   'legacyBlessings',
   // APOTHEOSIS: Fate Weight progression counters & Ascension/Portfolio state (systems/apotheosis/apotheosisCore.js)
-  'totalKills', 'booksRead', 'nemesesDefeated', 'questsCompleted', 'apotheosis',
+  'totalKills', 'booksRead', 'booksStudied', 'pendingBookInsight', 'nemesesDefeated', 'questsCompleted', 'apotheosis',
   // CONJURATION: Bound Weapon & displaced gear snapshot (systems/skills/builtinConjuration.js)
   'conjuration',
   // APPEARANCES (bible/04-Characters/Wardrobe.md): every look the character has held (systems/appearances.js), keys of
@@ -551,6 +551,12 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
   snap.racialOverridePending = entity.racialOverridePending ? { ...entity.racialOverridePending } : null;
   // APOTHEOSIS: clone booksRead array and apotheosis state so later mutations cannot alias snapshots.
   snap.booksRead = Array.isArray(entity.booksRead) ? [...entity.booksRead] : [];
+  // SKILL-BOOKS: clone studied book IDs and pending insight overflow map.
+  snap.booksStudied = Array.isArray(entity.booksStudied) ? [...entity.booksStudied] : [];
+  snap.pendingBookInsight =
+    entity.pendingBookInsight && typeof entity.pendingBookInsight === 'object' && !Array.isArray(entity.pendingBookInsight)
+      ? { ...entity.pendingBookInsight }
+      : {};
   snap.apotheosis = entity.apotheosis && typeof entity.apotheosis === 'object'
     ? {
       ...entity.apotheosis,
@@ -1134,6 +1140,15 @@ export function restorePlayer(entity, snap, spellsByIndex = null, { dryRun = fal
   // APOTHEOSIS: normalize legacy saves and clone restored containers.
   entity.totalKills = Number.isFinite(Number(snap.totalKills)) && Number(snap.totalKills) >= 0 ? Math.trunc(Number(snap.totalKills)) : 0;
   entity.booksRead = Array.isArray(snap.booksRead) ? [...snap.booksRead] : [];
+  entity.booksStudied = Array.isArray(snap.booksStudied)
+    ? snap.booksStudied.filter((n) => Number.isInteger(n) && n >= 0)
+    : [];
+  entity.pendingBookInsight =
+    snap.pendingBookInsight && typeof snap.pendingBookInsight === 'object' && !Array.isArray(snap.pendingBookInsight)
+      ? Object.fromEntries(
+          Object.entries(snap.pendingBookInsight).filter(([, v]) => Number.isFinite(Number(v)) && Number(v) > 0),
+        )
+      : {};
   entity.nemesesDefeated = Number.isFinite(Number(snap.nemesesDefeated)) && Number(snap.nemesesDefeated) >= 0 ? Math.trunc(Number(snap.nemesesDefeated)) : 0;
   entity.questsCompleted = Number.isFinite(Number(snap.questsCompleted)) && Number(snap.questsCompleted) >= 0 ? Math.trunc(Number(snap.questsCompleted)) : 0;
   entity.apotheosis = snap.apotheosis && typeof snap.apotheosis === 'object'

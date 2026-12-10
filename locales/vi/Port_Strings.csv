@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Sách quái vật: Unknown
 bestiary.selectCreature,Sách quái vật: Select a creature to view its dossier.
 bestiary.unknownEntry,"Sách quái vật: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Sách quái vật: No creatures match these filters.
+features.dffSkillBooks.title,Sách kỹ năng
+features.dffSkillBooks.note,Cho phép nghiên cứu sách độc nhất cho mọi kỹ năng để nhận kinh nghiệm thực hành và thưởng tốc độ học vĩnh viễn.
+features.dffSkillBooks.off,Tắt
+features.dffSkillBooks.balanced,Cân bằng (Thực hành + Tốc độ)
+features.dffSkillBooks.passive,Chỉ tốc độ thụ động
+features.dffSkillBooks.classic,Chỉ nghiên cứu cổ điển
+features.dffSkillBookHints.title,Gợi ý sách kỹ năng
+features.dffSkillBookHints.note,"Điều chỉnh việc hiển thị kỹ năng và bậc sách trong cửa hàng, kệ sách và túi đồ trước khi mở."
+features.dffSkillBookHints.show,Hiện kỹ năng & bậc
+features.dffSkillBookHints.hide,Ẩn đến khi mở
+skillbooks.tier1,Sách nhập môn
+skillbooks.tier2,Chuyên luận
+skillbooks.tier3,Mật điển bậc thầy
+skillbooks.err.disabled,Sách kỹ năng đang tắt trong cài đặt.
+skillbooks.err.inactive,Kỹ năng này hiện đang tắt.
+skillbooks.err.studied,Đã nghiên cứu
+skillbooks.err.enemies,Có kẻ địch ở gần
+skillbooks.err.poison,Không thể tập trung khi bị trúng độc
+skillbooks.err.fatigue,Quá kiệt sức để nghiên cứu
+skillbooks.err.req,Cần INT {0} hoặc {1} {2}
+skillbooks.err.cap,Kỹ năng vượt giới hạn sách ({0})
+skillbooks.unknownBook,Sách
+skillbooks.studiedLang,Đã nghiên cứu {0}: +{1} {2} ({3}% tốc độ)
+skillbooks.studiedInsight,Đã nghiên cứu {0}: nhận thực hành {1} ({2}% tốc độ)
+skillbooks.studiedPassive,Đã nghiên cứu {0}: tốc độ {1} hiện là +{2}%
+skillbooks.card.loreRead,Sách truyền thuyết · Đã đọc
+skillbooks.card.unopened,Sách chưa mở · Mở để xem
+skillbooks.card.header,{0} · Bậc {1} ({2})
+skillbooks.card.capOnly,Giới hạn thực hành: {0}
+skillbooks.card.bonus,Giới hạn: {0} · Vĩnh viễn +{1}% tốc độ
+skillbooks.card.studied,✓ Đã nghiên cứu
+skillbooks.card.reqMet,Cần INT {0} hoặc {1} {2} (Đạt)
+skillbooks.card.reqNeed,Cần INT {0} hoặc {1} {2}
+skillbooks.ui.cap,Giới hạn {0}
+skillbooks.ui.studyBtn,Nghiên cứu ({0}g)
+skillbooks.ui.readyHint,Kỹ năng đã sẵn sàng tăng; phần dư sẽ được giữ lại sau khi nghỉ.
+skillbooks.ui.studying,Đang nghiên cứu...
+skillbooks.sheet.bib,Sách ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Sách {0}/{1} (+{2}%)
+skillbooks.log.entry,"Đã nghiên cứu {0} ({1}, bậc {2}): +{3}% tốc độ"
+skillbooks.studiedInsightPct,Đã học {0}: +{1}% tiến độ {2} — nghỉ ngơi để tăng cấp ({3}% tốc độ)
+skillbooks.studiedAboveCap,"Đã học {0}: {1} vượt ngưỡng ({2}), tốc độ học hiện là +{3}%"
+skillbooks.ui.aboveCap,Kỹ năng {0} ≥ ngưỡng {1} (chỉ tốc độ)
+skillbooks.ui.gainUses,+{0}% tiến độ (nghỉ để tăng cấp)
+skillbooks.card.aboveCap,Kỹ năng {0} ≥ ngưỡng {1} · Chỉ tăng tốc độ học

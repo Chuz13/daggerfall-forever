@@ -15,6 +15,8 @@ import { templateByIndex, mintCondition } from './item/itemTemplates.js';
 import { localizedBookExists, localizedBookHeader } from './localizedBook.js'; // L10N3f: LocalizedBook.cs, a translation's books
 import { globalVarsTable } from './quest/tables.js'; // L10N3f: LocalizedBookMeetsConditions reads QuestMachine.GlobalVarsTable
 import { PORT_BOOK_IDS, isPortBook, portBookTitle, portBookPrice } from './portBooks.js'; // WB12c: the port's own books
+import { isSkillManualBook, skillManualTitle, skillManualPrice } from './skillBooksData.js'; // SKILL-BOOKS: custom UTF-8 skill manuals
+import { skillBookPriceOverride } from './skillBookRate.js';
 
 const BOOK_IDS = Object.freeze([...BOOK_ID_TITLES.keys()]);
 /** Classic ARENA2/BOOKS stops at BOK00111.TXT; IDs 112/113 ("Bourn in Wood, Part I/II") are DFU-only -LOC books.
@@ -35,7 +37,7 @@ export const BOOK_TEMPLATE = 277;
  *  mapping and a miss there is not news. */
 const bookFileNameQuiet = (id) => {
   const key = id === 10000 ? 5 : id; // legacy save alias
-  return BOOK_ID_TITLES.has(key) || isPortBook(key) ? messageToBookFilename(key) : null; // WB12c: a port book's name is its id's own
+  return BOOK_ID_TITLES.has(key) || isPortBook(key) || isSkillManualBook(key) ? messageToBookFilename(key) : null; // WB12c: a port book's name is its id's own
 };
 
 /** GetBookFileName: mapped ids only; unknown ids warn and answer null
@@ -127,7 +129,7 @@ export function bookTitle(id) {
   const key = id === 10000 ? 5 : id;
   const localized = localizedBookHeader(bookFileNameQuiet(key));
   if (localized) return localized.title;
-  return BOOK_ID_TITLES.get(key) ?? portBookTitle(id);
+  return BOOK_ID_TITLES.get(key) ?? portBookTitle(id) ?? skillManualTitle(key);
 }
 
 export const CLASSIC_BOOK_COUNT = BOOK_IDS.length;
@@ -174,20 +176,20 @@ export function clearBookPrices() {
  *  entry for it (no ARENA2 warmed, or a file that would not open -
  *  DFU's own `!TryImportBook && !OpenBook` arm). */
 export const bookFilePrice = (id) =>
-  isPortBook(id) ? portBookPrice(id) : (_bookPrices.get(id === 10000 ? 5 : id) ?? null); // WB12c: a port book's is its own bytes'
+  isPortBook(id) ? portBookPrice(id) : isSkillManualBook(id) ? skillManualPrice(id) : (_bookPrices.get(id === 10000 ? 5 : id) ?? null); // WB12c: a port book's is its own bytes'
 
 /** The value a minted book carries: the FILE price, or the template's
  *  basePrice with one loud line when nothing warmed the registry. */
 export function bookValue(id) {
   const price = bookFilePrice(id);
-  if (price != null) return price;
+  if (price != null) return skillBookPriceOverride(id, price);
   if (!_warnedNoPrices) {
     _warnedNoPrices = true;
     console.log(
       '[books] no BOOKS prices registered - book values fall back to the template basePrice (loud interim: warm them with preloadBookPrices)',
     );
   }
-  return templateByIndex(BOOK_TEMPLATE)?.basePrice ?? 0;
+  return skillBookPriceOverride(id, templateByIndex(BOOK_TEMPLATE)?.basePrice ?? 0);
 }
 
 /**

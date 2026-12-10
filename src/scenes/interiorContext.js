@@ -361,13 +361,17 @@ export async function buildInteriorContext(deps, dfBlock, blockIndex, recordInde
   const iilFireplaces = [];   // IIL1: the fireplace models' centres (Improved Interior Lighting)
   const CULT_ALTAR_PRIMARY_PEDESTAL_IDS = new Set([74091, 74082, 74086, 74237]);
   const CULT_ALTAR_MODEL_IDS = new Set([74091, 74082, 74086, 74237, 41020, 41016, 41017]);
+  const CULT_ALTAR_COLLISIONLESS_IDS = new Set([74091, 74082, 74086, 74237, 41020]);
+  const allowCultAltar = Boolean(dfBlock?.isApotheosisSanctuary || opts.allowCultAltar);
   const cultAltarAnchors = [];
   for (const [pi, p] of interior.placements.entries()) {
     // NOTICE-PANEL (AUDIT FB1029g R2, the owner: "remove the notice board prop from all cities"): the town packs' rooms
     // place model 41739 too - a tavern's, a temple's, a gate's. None stands; its index is kept, so a room's keys hold
     if (isBulletinBoard(p.modelIdNum)) continue;
     const matrix = parent(p.matrix);
-    const isCultAltarModel = CULT_ALTAR_MODEL_IDS.has(Number(p.modelIdNum));
+    const mid = Number(p.modelIdNum);
+    const isCultAltarModel = allowCultAltar && CULT_ALTAR_MODEL_IDS.has(mid);
+    const isCollisionlessAltar = allowCultAltar && CULT_ALTAR_COLLISIONLESS_IDS.has(mid);
     if (dfBlock?.isApotheosisSanctuary && Number(p.modelIdNum) === 41020) {
       // APOTHEOSIS 3.2: underground sanctuary altar uses a 2D deity flat or player's chosen Statue instead of 41020 lectern, seated directly on floorY with zero physical collision.
       const floorY = parentPt(0, 0, 0)[1];
@@ -442,7 +446,8 @@ export async function buildInteriorContext(deps, dfBlock, blockIndex, recordInde
         aabb,
         pos: [(aabb.min[0] + aabb.max[0]) * 0.5, aabb.min[1], (aabb.min[2] + aabb.max[2]) * 0.5],
       });
-    } else {
+    }
+    if (!isCollisionlessAltar) {
       collider.addMesh(baseKey ? baseBucketOf(baseKey) : 'interior', cpu.positions, cpu.indices, matrix);
     }
     if (baseKey) base.addModel(baseKey, { model: p.modelIdNum, draw: drawList[drawList.length - 1], cpu, matrix, at: aabb.min.map((v, i) => (v + aabb.max[i]) / 2), aabb });

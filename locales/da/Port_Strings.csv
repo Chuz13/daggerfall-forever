@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiarium: Unknown
 bestiary.selectCreature,Bestiarium: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiarium: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiarium: No creatures match these filters.
+features.dffSkillBooks.title,Færdighedsbøger
+features.dffSkillBooks.note,Gør det muligt at studere unikke bøger i alle færdigheder for praktisk indsigt og varig læringsbonus med niveau- og intelligenskrav.
+features.dffSkillBooks.off,Fra
+features.dffSkillBooks.balanced,Balanceret (Indsigt + Tempo)
+features.dffSkillBooks.passive,Kun passiv hastighed
+features.dffSkillBooks.classic,Kun klassisk studie
+features.dffSkillBookHints.title,Bog-hints
+features.dffSkillBookHints.note,"Styrer om færdighed og niveau vises i butikker, bogreoler og inventar, før bogen åbnes."
+features.dffSkillBookHints.show,Vis færdighed og niveau
+features.dffSkillBookHints.hide,Skjul indtil åbnet
+skillbooks.tier1,Grundbog
+skillbooks.tier2,Afhandling
+skillbooks.tier3,Mesterkodeks
+skillbooks.err.disabled,Færdighedsbøger er deaktiveret i indstillingerne.
+skillbooks.err.inactive,Denne færdighed er i øjeblikket deaktiveret.
+skillbooks.err.studied,Allerede studeret
+skillbooks.err.enemies,Fjender er i nærheden
+skillbooks.err.poison,Kan ikke koncentrere sig under forgiftning
+skillbooks.err.fatigue,For udmattet til at studere
+skillbooks.err.req,Kræver INT {0} eller {1} {2}
+skillbooks.err.cap,Færdighed overstiger grænsen ({0})
+skillbooks.unknownBook,Bind
+skillbooks.studiedLang,Studerede {0}: +{1} {2} ({3}% tempo)
+skillbooks.studiedInsight,Studerede {0}: indsigt i {1} ({2}% tempo)
+skillbooks.studiedPassive,Studerede {0}: læringstempo for {1} nu +{2}%
+skillbooks.card.loreRead,Historiebog · Allerede læst
+skillbooks.card.unopened,Uåbnet bog · Åbn for at inspicere
+skillbooks.card.header,{0} · Trin {1} ({2})
+skillbooks.card.capOnly,Praksisgrænse: {0}
+skillbooks.card.bonus,Grænse: {0} · Varigt +{1}% tempo
+skillbooks.card.studied,✓ Studeret
+skillbooks.card.reqMet,Kræver INT {0} eller {1} {2} (Opfyldt)
+skillbooks.card.reqNeed,Kræver INT {0} eller {1} {2}
+skillbooks.ui.cap,Grænse {0}
+skillbooks.ui.studyBtn,Studér ({0} t)
+skillbooks.ui.readyHint,Færdighed er klar til stigning; overskydende indsigt gemmes efter hvile.
+skillbooks.ui.studying,Studerer...
+skillbooks.sheet.bib,Bøger ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Bøger {0}/{1} (+{2}%)
+skillbooks.log.entry,"Studerede {0} ({1}, trin {2}): +{3}% tempo"
+skillbooks.studiedInsightPct,Studeret {0}: +{1}% fremgang i {2} — hvil for at stige ({3}% hastighed)
+skillbooks.studiedAboveCap,"Studeret {0}: {1} over grænsen ({2}), læringshastighed er nu +{3}%"
+skillbooks.ui.aboveCap,Færdighed {0} ≥ grænse {1} (kun hastighed)
+skillbooks.ui.gainUses,+{0}% fremgang (hvil for at stige)
+skillbooks.card.aboveCap,Færdighed {0} ≥ grænse {1} · Kun hastighedsbonus

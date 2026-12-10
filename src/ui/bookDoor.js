@@ -43,6 +43,11 @@ import { BookReaderWindow } from './bookReader.js';
 import { BookFile } from '../formats/bookFile.js';
 import { getBookFileName } from '../systems/books.js';
 import { openPortBook } from '../systems/portBooks.js';   // WB12c: the port's own books, read before any file
+import { canonicalBookId, openSkillManualBook, skillBookMeta } from '../systems/skillBooksData.js';
+import { skillBooksEnabled, studyBookPreview, performBookStudy } from '../systems/skillBooks.js';
+import { t } from '../systems/textManager.js';
+import { audio } from '../systems/audio.js';
+import { SOUND } from '../systems/soundClips.js';
 import { setBookAuthor } from '../systems/item/itemInfo.js';   // IM1: the %ba cache
 import { openLocalizedBookFile } from '../systems/localizedBook.js';   // L10N3f: LocalizedBook.OpenBookFile's first arm
 import { playerEntity } from '../characters/playerEntity.js';
@@ -64,6 +69,16 @@ export function createBookReaderWindow(bookFile) {
  *  boxes). showReader swaps the host's overlay to the built window. */
 export function makeOpenBookHook({ fetchBytes, showReader }) {
   return async (item, onFail) => {
+    const bookId = canonicalBookId(item?.message ?? -1);
+    const manual = bookId != null ? openSkillManualBook(bookId) : null;
+    if (manual) {
+      await null;
+      setBookAuthor(bookId, manual.author);
+      recordBookRead(playerEntity, bookId);
+      const bookFile = manual;
+      showReader(createBookReaderWindow(bookFile));
+      return;
+    }
     const port = openPortBook(item?.message ?? -1);
     const name = port ? null : getBookFileName(item?.message ?? -1);
     if (!port && !name) { onFail?.(); return; }
@@ -76,6 +91,7 @@ export function makeOpenBookHook({ fetchBytes, showReader }) {
     // own books (WB12c) have no classic file and no -LOC one.
     const localized = name ? openLocalizedBookFile(name) : null;
     if (localized) {
+      if (bookId != null) localized._bookId = bookId;
       setBookAuthor(item?.message, localized.author);
       recordBookRead(playerEntity, item?.message);
       showReader(createBookReaderWindow(localized));
@@ -85,6 +101,7 @@ export function makeOpenBookHook({ fetchBytes, showReader }) {
       let bookFile = port;
       if (bookFile) await null;   // WB12c: after the pack's close, as a fetched file lands - never inside its hand-off (EB4)
       else { bookFile = new BookFile(); bookFile.load(await fetchBytes(name), name); }
+      if (bookId != null) bookFile._bookId = bookId;
       // IM1: the file's author line feeds the %ba cache - DFU reads it
       // at info time (BookAuthor :162-183); the port's read is here.
       setBookAuthor(item?.message, bookFile.author);
@@ -99,6 +116,13 @@ export function makeOpenBookHook({ fetchBytes, showReader }) {
 
 function enhancedBookOverlay(model) {
   let el = null;
+  let studyBar = null;
+  let studyFill = null;
+  let studyBtn = null;
+  let studyInfo = null;
+  let studyMsg = null;
+  let studyingAt = 0;
+  let studyRaf = 0;
   let view = null;
   let torn = false;
   let mounted = false;
@@ -107,10 +131,14 @@ function enhancedBookOverlay(model) {
   const teardown = () => {
     if (torn) return;
     torn = true;   // `done` reads this: true only once the book has left
+    if (studyRaf) cancelAnimationFrame(studyRaf);
+    studyRaf = 0;
+    studyingAt = 0;
     unregister();
     try { view?.destroy?.(); } catch { /* already gone */ }
     try { el?.remove(); } catch { /* ditto */ }
-    el = null; view = null;
+    try { studyBar?.remove(); } catch { /* ditto */ }
+    el = null; studyBar = null; studyFill = null; studyBtn = null; studyInfo = null; studyMsg = null; view = null;
   };
   const relock = () => { if (hostCanvas) requestLook(hostCanvas); };
   // The exit through the FACE, so the cover shuts and the book sinks
@@ -145,6 +173,102 @@ function enhancedBookOverlay(model) {
       mount: ({ mountEnhancedBook }) => { view = mountEnhancedBook(el, { model, onExit: teardown, relock }); },
       alive: () => !torn, host: el, onDismiss: exit, label: 'book',
     });
+    const bookId = model?.book?._bookId ?? null;
+    if (bookId != null && skillBooksEnabled() && skillBookMeta(bookId)) {
+      studyBar = document.createElement('div');
+      studyBar.id = 'enhanced-book-study-bar';
+      studyBar.style.cssText = [
+        'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15',
+        'display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:6px',
+        'background:rgba(24,18,13,0.92);border:1px solid rgba(196,162,96,0.55)',
+        'color:#efe2c4;font-family:Georgia,serif;font-size:13px;box-shadow:0 6px 22px rgba(0,0,0,0.55)',
+        'max-width:min(94vw,680px);pointer-events:auto',
+      ].join(';');
+      studyInfo = document.createElement('span');
+      studyInfo.style.cssText = 'flex:1;min-width:0;line-height:1.3';
+      studyBtn = document.createElement('button');
+      studyBtn.type = 'button';
+      studyBtn.style.cssText = [
+        'position:relative;overflow:hidden;padding:6px 14px;border-radius:4px;cursor:pointer',
+        'background:#3b2b18;border:1px solid #c4a260;color:#f6e9c9;font-weight:600;font-size:13px;white-space:nowrap',
+      ].join(';');
+      studyFill = document.createElement('span');
+      studyFill.style.cssText = 'position:absolute;inset:0;width:0%;background:rgba(196,162,96,0.35);pointer-events:none';
+      studyMsg = document.createElement('span');
+      studyMsg.style.cssText = 'position:relative;z-index:1';
+      studyBtn.append(studyFill, studyMsg);
+      studyBar.append(studyInfo, studyBtn);
+      document.body.append(studyBar);
+
+      const refreshBar = (customStatus = null) => {
+        if (!studyBar || torn) return;
+        const prev = studyBookPreview(playerEntity, bookId);
+        const tierName = prev.tierDef ? t(prev.tierDef.nameKey, prev.tierDef.nameFallback) : '';
+        const pct = prev.mode === 'classic' ? '' : ` · +${prev.stepPct}%`;
+        const capStr = prev.tierCap ? ` · ${t('skillbooks.ui.cap', 'Cap {0}', String(prev.tierCap))}` : '';
+        const placeBonusPct = prev.placeMod?.insight > 1 ? Math.round((prev.placeMod.insight - 1) * 100) : 0;
+        const placeStr = placeBonusPct > 0 ? ` · +${placeBonusPct}%` : '';
+        let outcomeStr = '';
+        if (!customStatus && prev.ok && prev.mode !== 'passive') {
+          if (prev.aboveCap) {
+            outcomeStr = ` · ${t('skillbooks.ui.aboveCap', 'Skill {0} ≥ Cap {1} (speed only)', String(prev.curSkill), String(prev.tierCap))}`;
+          } else if (prev.langGain > 0) {
+            outcomeStr = ` · +${prev.langGain} ${prev.skillName}`;
+          } else if (prev.insightPct > 0) {
+            outcomeStr = ` · ${t('skillbooks.ui.gainUses', '+{0}% progress (rest to advance)', String(prev.insightPct))}`;
+          }
+        }
+        studyInfo.textContent = customStatus
+          || `${prev.skillName ?? ''} (${tierName}${pct}${capStr}${placeStr})${outcomeStr}`;
+        if (prev.ok) {
+          studyBtn.disabled = false;
+          studyBtn.style.opacity = '1';
+          studyBtn.style.cursor = 'pointer';
+          studyMsg.textContent = t('skillbooks.ui.studyBtn', 'Study ({0}h)', String(prev.hours));
+          studyBtn.title = prev.readyPending
+            ? t('skillbooks.ui.readyHint', 'Skill is already ready to advance; excess insight will carry over after rest.')
+            : '';
+        } else {
+          studyBtn.disabled = true;
+          studyBtn.style.opacity = '0.6';
+          studyBtn.style.cursor = 'default';
+          studyMsg.textContent = prev.reasonText || t('skillbooks.err.studied', 'Already studied');
+        }
+      };
+
+      const CHANNEL_MS = 1400;
+      const stepChannel = () => {
+        if (torn || !studyingAt) return;
+        const pct = Math.min(1, (performance.now() - studyingAt) / CHANNEL_MS);
+        if (studyFill) studyFill.style.width = `${Math.round(pct * 100)}%`;
+        if (pct < 1) {
+          studyRaf = requestAnimationFrame(stepChannel);
+          return;
+        }
+        studyingAt = 0;
+        studyRaf = 0;
+        if (studyFill) studyFill.style.width = '0%';
+        const res = performBookStudy(playerEntity, bookId);
+        if (res?.ok) {
+          audio.playOneShot(SOUND.PageTurn, 1);
+          refreshBar(res.summary);
+        } else {
+          refreshBar(res?.reasonText || null);
+        }
+      };
+
+      studyBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        studyBtn.blur();
+        if (studyingAt || studyBtn.disabled) return;
+        const check = studyBookPreview(playerEntity, bookId);
+        if (!check.ok) { refreshBar(check.reasonText); return; }
+        studyingAt = performance.now();
+        studyMsg.textContent = t('skillbooks.ui.studying', 'Studying...');
+        studyRaf = requestAnimationFrame(stepChannel);
+      };
+      refreshBar();
+    }
   };
   return {
     // THE HOST CONTRACT, in the hosts' own words (ui/pauseDoor.js's

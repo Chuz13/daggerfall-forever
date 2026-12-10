@@ -35,6 +35,7 @@ import {
 // SOFTCAP1: skills past 100 - the cost ladder and the milestones (a leaf)
 import { SKILL_SOFT_CAP, SKILL_HARD_CAP, softcapCostMultiplier, milestoneAt } from './skillSoftcap.js';
 import { masterSkillsActive, skillCanPassCap, masteryRefusal } from './masterSkills.js'; // SOFTCAP3: the climb past 100 and the lifted 95 lock are Master Skills'
+import { drainPendingBookInsight } from './skillBookRate.js'; // SKILL-BOOKS: carry buffered insight across skill raises
 import { hitPointsPerLevelUp, spendPoolLowest } from './chargen.js';
 import { ONLINE_BONUS_POOL } from './levelEven.js'; // LEVEL-EVEN: online, every level's pool is 5
 import { onlineLevelFor } from './levelClimb.js'; // LEVEL-45: the online level, shared out to 45
@@ -264,6 +265,7 @@ export function raiseSkills(
     }
     if (calcUses < needed) continue;
     entity.skillUses[i] = 0;
+    drainPendingBookInsight(entity, i);
     // AlreadyMasteredASkill re-evaluated PER RAISE (audit F7): a
     // primary hitting 100 mid-pass blocks later 95+ raises, verbatim.
     // SOFTCAP3: Master Skills lifts DFU's 95 lock - every skill may reach 100 (and, above, the climb goes on)
@@ -328,6 +330,7 @@ export function raiseSkills(
     }
     if (calcUses < needed) continue;
     entry.uses = 0;
+    drainPendingBookInsight(entity, cid);
     if (entry.value < 100 && (entry.value < 95 || master || !alreadyMasteredASkill(entity))) {
       if (virtue) addSkillProgress(entity, cid, virtueSettings);
       entry.value += 1;

@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Κτηνολόγιο: Unknown
 bestiary.selectCreature,Κτηνολόγιο: Select a creature to view its dossier.
 bestiary.unknownEntry,"Κτηνολόγιο: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Κτηνολόγιο: No creatures match these filters.
+features.dffSkillBooks.title,Βιβλία δεξιοτήτων
+features.dffSkillBooks.note,"Επιτρέπει τη μελέτη μοναδικών βιβλίων για όλες τις δεξιότητες, προσφέροντας πρακτική πρόοδο και μόνιμο μπόνους μάθησης με όρια βαθμίδας."
+features.dffSkillBooks.off,Ανενεργό
+features.dffSkillBooks.balanced,Ισορροπημένο (Πράξη + Ρυθμός)
+features.dffSkillBooks.passive,Μόνο παθητικός ρυθμός
+features.dffSkillBooks.classic,Μόνο κλασική μελέτη
+features.dffSkillBookHints.title,Υποδείξεις βιβλίων
+features.dffSkillBookHints.note,"Ελέγχει αν η δεξιότητα και η βαθμίδα εμφανίζονται σε καταστήματα, ράφια και αποσκευές πριν το άνοιγμα."
+features.dffSkillBookHints.show,Εμφάνιση δεξιότητας & βαθμίδας
+features.dffSkillBookHints.hide,Απόκρυψη έως το άνοιγμα
+skillbooks.tier1,Εγχειρίδιο
+skillbooks.tier2,Πραγματεία
+skillbooks.tier3,Κώδικας Διδασκάλου
+skillbooks.err.disabled,Τα βιβλία δεξιοτήτων είναι απενεργοποιημένα στις ρυθμίσεις.
+skillbooks.err.inactive,Αυτή η δεξιότητα είναι απενεργοποιημένη.
+skillbooks.err.studied,Έχει ήδη μελετηθεί
+skillbooks.err.enemies,Υπάρχουν εχθροί κοντά
+skillbooks.err.poison,Αδύνατη η συγκέντρωση υπό δηλητηρίαση
+skillbooks.err.fatigue,Πολύ εξαντλημένος για μελέτη
+skillbooks.err.req,Απαιτεί ΝΟΗ {0} ή {1} {2}
+skillbooks.err.cap,Η δεξιότητα υπερβαίνει το όριο ({0})
+skillbooks.unknownBook,Τόμος
+skillbooks.studiedLang,Μελετήθηκε {0}: +{1} {2} ({3}% ρυθμός)
+skillbooks.studiedInsight,Μελετήθηκε {0}: πρόοδος σε {1} ({2}% ρυθμός)
+skillbooks.studiedPassive,Μελετήθηκε {0}: ρυθμός {1} τώρα +{2}%
+skillbooks.card.loreRead,Βιβλίο γνώσης · Έχει διαβαστεί
+skillbooks.card.unopened,Κλειστό βιβλίο · Ανοίξτε για έλεγχο
+skillbooks.card.header,{0} · Βαθμίδα {1} ({2})
+skillbooks.card.capOnly,Όριο πρακτικής: {0}
+skillbooks.card.bonus,Όριο: {0} · Μόνιμο +{1}% ρυθμός
+skillbooks.card.studied,✓ Μελετήθηκε
+skillbooks.card.reqMet,Απαιτεί ΝΟΗ {0} ή {1} {2} (Πληρούται)
+skillbooks.card.reqNeed,Απαιτεί ΝΟΗ {0} ή {1} {2}
+skillbooks.ui.cap,Όριο {0}
+skillbooks.ui.studyBtn,Μελέτη ({0} ώ)
+skillbooks.ui.readyHint,Η δεξιότητα είναι έτοιμη για άνοδο· το πλεόνασμα μεταφέρεται μετά από ανάπαυση.
+skillbooks.ui.studying,Μελέτη...
+skillbooks.sheet.bib,Βιβλία ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Βιβλία {0}/{1} (+{2}%)
+skillbooks.log.entry,"Μελετήθηκε {0} ({1}, βαθμίδα {2}): +{3}% ρυθμός"
+skillbooks.studiedInsightPct,Μελετήθηκε {0}: +{1}% πρόοδος σε {2} — ξεκουραστείτε για άνοδο ({3}% ταχύτητα)
+skillbooks.studiedAboveCap,"Μελετήθηκε {0}: {1} πάνω από το όριο ({2}), ταχύτητα μάθησης +{3}%"
+skillbooks.ui.aboveCap,Δεξιότητα {0} ≥ όριο {1} (μόνο ταχύτητα)
+skillbooks.ui.gainUses,+{0}% πρόοδος (ξεκουραστείτε για άνοδο)
+skillbooks.card.aboveCap,Δεξιότητα {0} ≥ όριο {1} · Μόνο μπόνους ταχύτητας

@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiárium: Unknown
 bestiary.selectCreature,Bestiárium: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiárium: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiárium: No creatures match these filters.
+features.dffSkillBooks.title,Képességkönyvek
+features.dffSkillBooks.note,"Lehetővé teszi egyedi könyvek tanulmányozását minden képességhez, gyakorlati előrelépéssel és tartós tanulási bónusszal, szintkorlátokkal."
+features.dffSkillBooks.off,Ki
+features.dffSkillBooks.balanced,Kiegyensúlyozott (Gyakorlat + Ütem)
+features.dffSkillBooks.passive,Csak passzív ütem
+features.dffSkillBooks.classic,Csak klasszikus tanulás
+features.dffSkillBookHints.title,Könyvtippek
+features.dffSkillBookHints.note,"Szabályozza, hogy a könyv képessége és szintje látható-e a boltokban, polcokon és felszerelésben kinyitás előtt."
+features.dffSkillBookHints.show,Képesség és szint mutatása
+features.dffSkillBookHints.hide,Elrejtés kinyitásig
+skillbooks.tier1,Alapozó
+skillbooks.tier2,Értekezés
+skillbooks.tier3,Mesterkódex
+skillbooks.err.disabled,A képességkönyvek ki vannak kapcsolva a beállításokban.
+skillbooks.err.inactive,Ez a képesség jelenleg ki van kapcsolva.
+skillbooks.err.studied,Már tanulmányozva
+skillbooks.err.enemies,Ellenségek vannak a közelben
+skillbooks.err.poison,Mérgezve nem tudsz koncentrálni
+skillbooks.err.fatigue,Túl kimerült a tanuláshoz
+skillbooks.err.req,Igényel INT {0} vagy {1} {2}
+skillbooks.err.cap,A képesség meghaladja a határt ({0})
+skillbooks.unknownBook,Kötet
+skillbooks.studiedLang,Tanulmányozva {0}: +{1} {2} ({3}% ütem)
+skillbooks.studiedInsight,Tanulmányozva {0}: {1} gyakorlat ({2}% ütem)
+skillbooks.studiedPassive,Tanulmányozva {0}: {1} tanulási üteme most +{2}%
+skillbooks.card.loreRead,Történeti könyv · Olvasva
+skillbooks.card.unopened,Bontatlan könyv · Nyisd ki a megtekintéshez
+skillbooks.card.header,{0} · {1}. szint ({2})
+skillbooks.card.capOnly,Gyakorlási határ: {0}
+skillbooks.card.bonus,Határ: {0} · Tartós +{1}% ütem
+skillbooks.card.studied,✓ Tanulmányozva
+skillbooks.card.reqMet,Igényel INT {0} vagy {1} {2} (Teljesítve)
+skillbooks.card.reqNeed,Igényel INT {0} vagy {1} {2}
+skillbooks.ui.cap,Határ {0}
+skillbooks.ui.studyBtn,Tanulás ({0} ó)
+skillbooks.ui.readyHint,A képesség már készen áll a szintlépésre; a többlet pihenés után átvivődik.
+skillbooks.ui.studying,Tanulás...
+skillbooks.sheet.bib,Könyvek ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Könyvek {0}/{1} (+{2}%)
+skillbooks.log.entry,"Tanulmányozva {0} ({1}, {2}. szint): +{3}% ütem"
+skillbooks.studiedInsightPct,Tanulmányozva {0}: +{1}% haladás ({2}) — pihenj a szintlépéshez ({3}% sebesség)
+skillbooks.studiedAboveCap,"Tanulmányozva {0}: {1} a korlát ({2}) felett, tanulási sebesség +{3}%"
+skillbooks.ui.aboveCap,Képzettség {0} ≥ korlát {1} (csak sebesség)
+skillbooks.ui.gainUses,+{0}% haladás (pihenj a fejlődéshez)
+skillbooks.card.aboveCap,Képzettség {0} ≥ korlát {1} · Csak sebességbónusz

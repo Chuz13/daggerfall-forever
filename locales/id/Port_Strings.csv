@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,Bestiari: Unknown
 bestiary.selectCreature,Bestiari: Select a creature to view its dossier.
 bestiary.unknownEntry,"Bestiari: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,Bestiari: No creatures match these filters.
+features.dffSkillBooks.title,Buku Keahlian
+features.dffSkillBooks.note,Memungkinkan mempelajari buku unik untuk semua keahlian guna memperoleh praktik dan bonus kecepatan belajar permanen dengan batas tingkat.
+features.dffSkillBooks.off,Mati
+features.dffSkillBooks.balanced,Seimbang (Praktik + Kecepatan)
+features.dffSkillBooks.passive,Hanya Kecepatan Pasif
+features.dffSkillBooks.classic,Hanya Studi Klasik
+features.dffSkillBookHints.title,Petunjuk Buku
+features.dffSkillBookHints.note,"Mengatur apakah keahlian dan tingkat buku ditampilkan di toko, rak, dan inventaris sebelum dibuka."
+features.dffSkillBookHints.show,Tampilkan Keahlian & Tingkat
+features.dffSkillBookHints.hide,Sembunyikan Hingga Dibuka
+skillbooks.tier1,Panduan Dasar
+skillbooks.tier2,Risalah
+skillbooks.tier3,Kodeks Master
+skillbooks.err.disabled,Buku Keahlian dinonaktifkan di pengaturan.
+skillbooks.err.inactive,Keahlian ini sedang dinonaktifkan.
+skillbooks.err.studied,Sudah dipelajari
+skillbooks.err.enemies,Ada musuh di dekat sini
+skillbooks.err.poison,Tidak bisa berkonsentrasi saat keracunan
+skillbooks.err.fatigue,Terlalu lelah untuk belajar
+skillbooks.err.req,Butuh INT {0} atau {1} {2}
+skillbooks.err.cap,Keahlian melebihi batas ({0})
+skillbooks.unknownBook,Kitab
+skillbooks.studiedLang,Mempelajari {0}: +{1} {2} ({3}% kecepatan)
+skillbooks.studiedInsight,Mempelajari {0}: wawasan {1} ({2}% kecepatan)
+skillbooks.studiedPassive,Mempelajari {0}: kecepatan {1} kini +{2}%
+skillbooks.card.loreRead,Buku kisah · Sudah dibaca
+skillbooks.card.unopened,Buku belum dibuka · Buka untuk memeriksa
+skillbooks.card.header,{0} · Tingkat {1} ({2})
+skillbooks.card.capOnly,Batas praktik: {0}
+skillbooks.card.bonus,Batas: {0} · Permanen +{1}% kecepatan
+skillbooks.card.studied,✓ Dipelajari
+skillbooks.card.reqMet,Butuh INT {0} atau {1} {2} (Terpenuhi)
+skillbooks.card.reqNeed,Butuh INT {0} atau {1} {2}
+skillbooks.ui.cap,Batas {0}
+skillbooks.ui.studyBtn,Pelajari ({0}j)
+skillbooks.ui.readyHint,Keahlian siap naik; kelebihan wawasan akan tersimpan setelah beristirahat.
+skillbooks.ui.studying,Mempelajari...
+skillbooks.sheet.bib,Buku ({0}/{1} · +{2}%)
+skillbooks.sheet.short,Buku {0}/{1} (+{2}%)
+skillbooks.log.entry,"Mempelajari {0} ({1}, tingkat {2}): +{3}% kecepatan"
+skillbooks.studiedInsightPct,Mempelajari {0}: +{1}% progres {2} — beristirahatlah untuk naik ({3}% kecepatan)
+skillbooks.studiedAboveCap,"Mempelajari {0}: {1} di atas batas ({2}), kecepatan belajar kini +{3}%"
+skillbooks.ui.aboveCap,Keahlian {0} ≥ batas {1} (hanya kecepatan)
+skillbooks.ui.gainUses,+{0}% progres (istirahat untuk naik)
+skillbooks.card.aboveCap,Keahlian {0} ≥ batas {1} · Hanya bonus kecepatan

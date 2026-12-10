@@ -671,6 +671,7 @@ import { openPixelDial, setDialOpenHook } from '../ui/pixelDial.js';   // PX15: 
 import { setClassicDialSource, refreshClassicDial } from '../ui/dialClassicArt.js';   // DIAL-CLASSIC: the dial's doors in Daggerfall's own art
 import { overlayOpen } from '../ui/enhanced/enhancedOverlays.js';   // AUDIT DEEP2 A3: the Tab dial (and every enhanced overlay) over the travel view
 import { preloadBookArt } from '../ui/bookReader.js'; import { makeOpenBookHook } from '../ui/bookDoor.js';   // B1; EB1: the reader's ONE door
+import { setSkillBookHost } from '../systems/skillBooks.js';
 import { DeathScreen } from '../ui/deathScreen.js';   // AUDIT 21 hosts F6: dying above ground
 import { loadHud, drawHud, hudScale, classicCompassAnchor } from '../ui/hud/hud.js';   // AUDIT 21 hosts F7: the classic HUD, which this host did not draw; ONLINE1: the names' scale
 import { initEscortFaces, addEscortFace, dropEscortFace, escortQuestEnded } from '../ui/hud/hudEscortFaces.js';   // FE1: the quest escorts' portrait column
@@ -7419,6 +7420,27 @@ export async function bootWorld(canvas, renderer, params, status) {
   // B1 + AUDIT B-C2: an async open must not clobber a window the
   // player opened while the book was loading.
   const openBookHook = makeOpenBookHook({ fetchBytes, showReader: (w) => { if (!townTalk.overlayActive || townTalk.overlayDone) townTalk.showOverlay(w); } });   // EB4: the pack is done, not yet dropped, when the file lands
+  setSkillBookHost({
+    advanceMinutes: (m) => {
+      const sub = modes?.skillBookHost?.();
+      if (sub) { sub.advanceMinutes?.(m); return; }
+      playerTicker.advance(m);
+      runEncounterTick(walkMode && playerSpawned ? player.pos : cam.pos, true);
+    },
+    enemiesNearby: () => {
+      const sub = modes?.skillBookHost?.();
+      return sub ? !!sub.enemiesNearby?.() : (duelEnemyNear() || areEnemiesNearby(exteriorFoePool(), { resting: true }) || navalHostileNear());
+    },
+    placeKind: () => {
+      const sub = modes?.skillBookHost?.();
+      return sub ? sub.placeKind?.() : (camps?.at?.(player.pos) ? 'camp' : _isPlayerInTownStrict() ? 'exterior' : 'wild');
+    },
+    say: (l) => {
+      const sub = modes?.skillBookHost?.();
+      if (sub) sub.say?.(l);
+      else townTalk.say(l);
+    },
+  });
   // AUDIT 21 (hosts lane, F7): the classic HUD art. loadHud swallows a missing
   // file and answers null, and drawHud no-ops on null, so a host without the
   // art draws no HUD rather than failing to boot - the same law the title

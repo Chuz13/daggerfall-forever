@@ -12341,3 +12341,48 @@ bestiary.filter.unknown,モンスター図鑑: Unknown
 bestiary.selectCreature,モンスター図鑑: Select a creature to view its dossier.
 bestiary.unknownEntry,"モンスター図鑑: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
 bestiary.noMatches,モンスター図鑑: No creatures match these filters.
+features.dffSkillBooks.title,スキルブック
+features.dffSkillBooks.note,全スキル対応の固有書物を研究し、実践経験値と永続的な習得速度ボーナスを得られます（段階上限と知力・スキル条件あり）。
+features.dffSkillBooks.off,オフ
+features.dffSkillBooks.balanced,バランス（実践＋速度）
+features.dffSkillBooks.passive,習得速度のみ
+features.dffSkillBooks.classic,クラシック研究のみ
+features.dffSkillBookHints.title,スキルブックのヒント
+features.dffSkillBookHints.note,本を開く前に店・本棚・所持品で対象スキルと段階を表示するかどうかを設定します。
+features.dffSkillBookHints.show,スキルと段階を表示
+features.dffSkillBookHints.hide,開くまで隠す
+skillbooks.tier1,入門書
+skillbooks.tier2,論文
+skillbooks.tier3,秘伝書
+skillbooks.err.disabled,スキルブックは設定で無効になっています。
+skillbooks.err.inactive,このスキルは現在無効です。
+skillbooks.err.studied,研究済み
+skillbooks.err.enemies,近くに敵がいます
+skillbooks.err.poison,毒状態では集中できません
+skillbooks.err.fatigue,疲労しすぎて研究できません
+skillbooks.err.req,知力 {0} または {1} {2} が必要
+skillbooks.err.cap,スキルが書物の上限（{0}）を超えています
+skillbooks.unknownBook,書物
+skillbooks.studiedLang,{0}を研究：+{1} {2}（習得速度{3}%）
+skillbooks.studiedInsight,{0}を研究：{1}の実践獲得（習得速度{2}%）
+skillbooks.studiedPassive,{0}を研究：{1}の習得速度が+{2}%になりました
+skillbooks.card.loreRead,伝承書・既読
+skillbooks.card.unopened,未開封の本・開いて内容を確認
+skillbooks.card.header,{0} · 第{1}段階（{2}）
+skillbooks.card.capOnly,実践上限：{0}
+skillbooks.card.bonus,上限：{0}・永続+{1}%習得速度
+skillbooks.card.studied,✓ 研究済み
+skillbooks.card.reqMet,要 知力 {0} または {1} {2}（達成）
+skillbooks.card.reqNeed,要 知力 {0} または {1} {2}
+skillbooks.ui.cap,上限 {0}
+skillbooks.ui.studyBtn,研究（{0}時間）
+skillbooks.ui.readyHint,スキルはすでに上昇準備完了です。余剰分は休息後に繰り越されます。
+skillbooks.ui.studying,研究中...
+skillbooks.sheet.bib,スキルブック ({0}/{1} · +{2}%)
+skillbooks.sheet.short,書物 {0}/{1} (+{2}%)
+skillbooks.log.entry,{0}を研究（{1}、第{2}段階）：習得速度+{3}%
+skillbooks.studiedInsightPct,{0}を研究：{2}の進捗+{1}%（休息で上昇・学習速度{3}%）
+skillbooks.studiedAboveCap,{0}を研究：{1}は上限({2})超過のため学習速度+{3}%のみ適用
+skillbooks.ui.aboveCap,スキル {0} ≥ 上限 {1}（速度のみ）
+skillbooks.ui.gainUses,+{0}% 進捗（休息で上昇）
+skillbooks.card.aboveCap,スキル {0} ≥ 上限 {1} · 学習速度ボーナスのみ
