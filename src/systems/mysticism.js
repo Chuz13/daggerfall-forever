@@ -64,7 +64,7 @@
 // search (activateSearchable) fires an armed Open on a crate's own lock;
 // a crate is no ActionSystem door. Lock stays a door's alone.
 import { EFFECT_FLAGS } from './spellcast.js';
-import { isSilencedEffect, BUFF_START_TEXT, WATER_WALKING_SILENT_KIND, BUFF_KINDS } from './effects.js'; // BUFF-END: the duration buffs are the kinds a player may end
+import { isSilencedEffect, BUFF_START_TEXT, WATER_WALKING_SILENT_KIND, BUFF_KINDS, fireCustomEffectExpire } from './effects.js'; // BUFF-END: the duration buffs are the kinds a player may end
 import { hasArtifactSubtype, ARTIFACTS } from './artifactEffects.js'; // ROAD-U: ContainsEnchantment, the way SoulTrap.cs asks
 import { setEnchantmentEffectDoors } from './enchantments.js'; // AUDIT 63 F14: SoulBound's Enchanted arm reaches RemoveFilledTrap through the doors bag (this leaf cannot be imported BY enchantments.js - effects.js sits between them)
 import { localizedStrings, localizedText } from './textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language
@@ -307,6 +307,7 @@ export function dispelBundle(entity, bundleId, { selfCast = false, roll01 = 0, c
     return { removed: 0, alert: 'dispelMagicFailed' };
   }
   entity.activeEffects = list.filter((a) => a.bundleId !== bundleId);
+  for (const a of doomed) fireCustomEffectExpire(entity, a);
   computeEntityMods(entity);
   if (Number.isFinite(entity?.magicka) && Number.isFinite(entity?.maxMagicka) && entity.magicka > entity.maxMagicka) {
     entity.magicka = entity.maxMagicka;

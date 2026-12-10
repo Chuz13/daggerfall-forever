@@ -1367,16 +1367,15 @@ export function registerBuiltinExpandedSpells() {
       if (!expandedSpellsEnabled()) return;
       const alreadyActive = hasActiveEffect(target, 'dffFortifyMagicka');
       const gain = Math.max(10, Math.min(200, Math.round(magnitude)));
-      let bonusGranted = 0;
-      const entry = { roundsRemaining: Math.max(1, duration), magnitude: gain, bonusGranted: 0 };
-      helpers.pushActive(entry);
+      const pushed = helpers.pushActive({ roundsRemaining: Math.max(1, duration), magnitude: gain, bonusGranted: 0 });
       computeEntityMods(target);
       if (!alreadyActive && Number.isFinite(target?.magicka)) {
         const cap = Number.isFinite(target.maxMagicka) ? target.maxMagicka : target.magicka + gain;
         const prev = target.magicka;
         target.magicka = Math.min(cap, prev + gain);
-        bonusGranted = Math.max(0, target.magicka - prev);
-        entry.bonusGranted = bonusGranted;
+        const bonusGranted = Math.max(0, target.magicka - prev);
+        const activeEntry = pushed ?? target?.activeEffects?.find((a) => !a.ended && a.kind === 'dffFortifyMagicka');
+        if (activeEntry) activeEntry.bonusGranted = bonusGranted;
       }
     },
     onExpire: ({ target, entry }) => {

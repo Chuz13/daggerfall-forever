@@ -46,6 +46,7 @@ import { sharedClockOn } from '../../systems/worldTick.js'; // the one predicate
 import { isCity247Active } from '../../systems/buildingLocks.js';
 import { isCityGateQuarantined } from '../../systems/living/quarantineGate.js';
 import { CITY_GATE_OPEN_MODEL_ID, CITY_GATE_CLOSED_MODEL_ID } from '../rmbLayout.js';
+export { CITY_GATE_CLOSED_MODEL_ID };
 
 /**
  * A freshly stood gate: `isOpen` true (DaggerfallCityGate.cs:19) and the
