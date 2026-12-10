@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,승천한 잠자는 자
 "spellbook.search.clear","검색 지우기"
 features.dffSpellTomes.title,주문서
 features.dffSpellTomes.note,"적(특히 마법사), 전리품 더미, 보관함, 미니 던전에서 무작위 주문서가 드롭될 수 있습니다. 끄면 새 주문서 드롭이 중단되며, 기존 주문서와 배운 주문은 안전하게 유지됩니다."
+input.action.tacticalPause,전술 일시정지
+input.action.inspectTarget,조사 / 도감
+features.dffFoeEffectIcons.title,활성 효과 (HUD)
+features.dffFoeEffectIcons.note,"도감: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,도감
+features.dffBestiaryMode.note,"도감: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,지식
+features.dffBestiaryMode.tier.full,전체 데이터
+features.dffBestiaryMasteryBonus.title,도감 (+5%)
+features.dffBestiaryMasteryBonus.note,도감: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,조사
+foe.traitMeta,특성
+tacticalPause.resume,계속
+tacticalPause.hint,전술 일시정지 · 조사: {inspect} · 계속: {pause}
+tacticalPause.padHint,전술 일시정지 · A · Y: 조사 · B: 계속
+pause.tab.bestiary,도감
+inspect.title,조사 (도감)
+inspect.close,닫기
+foeFx.fortifyAttrVal,도감: Raises target {stat} by {n}.
+foeFx.fortifyAttr,도감: Raises target {stat}.
+foeFx.drainAttrVal,도감: Lowers target {stat} by {n}.
+foeFx.drainAttr,도감: Lowers target {stat}.
+foeFx.transferAttr,도감: Drains {stat} from the target.
+foeFx.contDmg,도감: Deals health damage every round.
+foeFx.contFat,도감: Drains fatigue every round.
+foeFx.contMp,도감: Drains magicka every round.
+foeFx.regen,도감: Restores target health every round.
+foeFx.paralyze,도감: Target cannot move or act.
+foeFx.shieldVal,도감: Absorbs {n} more damage.
+foeFx.shield,도감: Absorbs incoming damage.
+foeFx.elemResist,도감: Resists {elem}{chance}.
+foeFx.chameleon,도감: Target blends into surroundings.
+foeFx.invis,도감: Target is invisible.
+foeFx.shade,도감: Target is veiled in shadow.
+foeFx.freeAction,도감: Target cannot be paralyzed.
+foeFx.silenced,도감: Target cannot cast spells.
+foeFx.soulTrap,"도감: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,도감: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,도감: Reflects incoming spells.
+foeFx.moreTitle,도감: More effects
+foeFx.moreMeta,도감: Status
+foeFx.moreLine,도감: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,도감: Enemy Buff
+foeFx.metaDebuff,도감: Enemy Debuff
+foeFx.metaStatus,도감: Status
+foeFx.permanent,도감: Permanent
+foeFx.remaining,도감: Remaining: {time}
+foeFx.unnamedSpell,도감: Spell Effect
+foeFx.bleed.name,도감: Bleeding
+foeFx.bleed.desc,도감: Losing health every tick from deep wounds.
+foeFx.poison.name,도감: Poisoned
+foeFx.poison.desc,도감: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,도감: Diseased
+foeFx.disease.desc,도감: Afflicted by a debilitating disease.
+foeFx.staggered.name,도감: Staggered
+foeFx.staggered.desc,도감: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,도감: Pacified
+foeFx.pacified.desc,도감: Will not attack unless provoked.
+foeFx.wrathful.name,도감: Wrathful
+foeFx.wrathful.desc,도감: Enraged: deals {mult}x damage.
+foeFx.aegis.name,도감: Aegis
+foeFx.aegis.desc,도감: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,도감: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,도감: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,도감: Any (Iron / Unarmed)
+bestiary.metal.iron,도감: Iron+
+bestiary.metal.steel,도감: Steel+
+bestiary.metal.silver,도감: Silver+
+bestiary.metal.elven,도감: Elven+
+bestiary.metal.dwarven,도감: Dwarven+
+bestiary.metal.mithril,도감: Mithril+
+bestiary.metal.adamantium,도감: Adamantium+
+bestiary.metal.ebony,도감: Ebony+
+bestiary.metal.orcish,도감: Orcish+
+bestiary.metal.daedric,도감: Daedric
+bestiary.group.animal,도감: Animal
+bestiary.group.humanoid,도감: Humanoid
+bestiary.group.undead,도감: Undead
+bestiary.group.daedra,도감: Daedra
+bestiary.group.construct,도감: Construct
+bestiary.group.class,도감: Class / Mortal
+bestiary.group.other,도감: Creature
+bestiary.behav.flying,도감: Flying
+bestiary.behav.aquatic,도감: Aquatic
+bestiary.behav.spectral,도감: Spectral
+bestiary.behav.guard,도감: Guard
+bestiary.behav.general,도감: Terrestrial
+bestiary.tol.immune,도감: Immune
+bestiary.tol.resistant,도감: Resistant
+bestiary.tol.weak,도감: Weak
+bestiary.tol.normal,도감: Normal
+bestiary.none,없음
+bestiary.elem.fire,도감: Fire
+bestiary.elem.frost,도감: Frost
+bestiary.elem.poison,도감: Poison
+bestiary.elem.shock,도감: Shock
+bestiary.elem.magic,도감: Magic
+bestiary.elem.paralysis,도감: Paralysis
+bestiary.elem.disease,도감: Disease
+bestiary.scalesWithPlayer,도감: Scales with player
+bestiary.gearBased,도감: Equipped Armor
+bestiary.hp.uninjured,도감: Uninjured
+bestiary.hp.lightlyWounded,도감: Lightly Wounded
+bestiary.hp.wounded,도감: Wounded
+bestiary.hp.nearDeath,도감: Near Death
+bestiary.disp.ally,도감: Allied
+bestiary.disp.pacified,도감: Pacified
+bestiary.disp.hostile,도감: Hostile
+bestiary.tierSealed,도감: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"도감: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,숙달
+bestiary.fullDataBadge,전체 데이터
+bestiary.openInBestiary,도감
+bestiary.health,체력
+bestiary.bossTraits,특성
+bestiary.activeEffects,활성 효과
+bestiary.noActiveEffects,도감: No active spell or status effects.
+bestiary.researchTier,도감: Research Tier {tier} / 4
+bestiary.studyPtsNext,도감: {pts} / {next} Study Pts
+bestiary.studyPtsDone,도감: {pts} Study Pts (Mastered)
+bestiary.stat.killed,도감: Slain
+bestiary.stat.pacified,도감: Pacified
+bestiary.stat.soulTrapped,도감: Soul Trapped
+bestiary.stat.harvested,도감: Harvested
+bestiary.stat.slainBy,도감: Slain By
+bestiary.masteryActive,도감: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,도감: Tier 1 — Field Notes
+bestiary.field.minMetal,도감: Min. Weapon Material
+bestiary.field.level,도감: Base Level
+bestiary.field.hpRange,도감: Health Range
+bestiary.field.armor,도감: Armor Value
+bestiary.field.speed,도감: Speed
+bestiary.field.language,도감: Pacification Language
+bestiary.tier1Hint,"도감: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,도감: Tier 2 — Elements & Senses
+bestiary.sense.invis,도감: Sees through invisibility
+bestiary.sense.doors,도감: Can open doors
+bestiary.senses,도감: Senses
+bestiary.tier2Hint,"도감: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"도감: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,도감: Attack Damage
+bestiary.weaponBased,도감: Weapon-based
+bestiary.field.soulPts,도감: Soul Value
+bestiary.field.lootTable,도감: Loot Table
+bestiary.field.spells,도감: Known Spells
+bestiary.tier3Hint,"도감: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,도감: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,도감: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,도감: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,도감: Sightings Across Tamriel ({n})
+bestiary.summary,도감: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,검색...
+bestiary.filter.allGroups,도감: All Groups
+bestiary.filter.allSources,도감: All Sources
+bestiary.filter.allProgress,도감: All Status
+bestiary.filter.discovered,도감: Discovered
+bestiary.filter.mastered,도감: Mastered
+bestiary.filter.unknown,도감: Unknown
+bestiary.selectCreature,도감: Select a creature to view its dossier.
+bestiary.unknownEntry,"도감: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,도감: No creatures match these filters.

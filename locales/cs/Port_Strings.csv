@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,Vzestoupený spáč
 "spellbook.search.clear","Vymazat hledání"
 features.dffSpellTomes.title,Knihy kouzel
 features.dffSpellTomes.note,"Náhodné knihy kouzel mohou padat z nepřátel (zejména mágů), hromad kořisti, beden a mini-dungeonů. Vypnutí zastaví padání nových knih; stávající knihy a naučená kouzla zůstanou v bezpečí."
+input.action.tacticalPause,Taktická pauza
+input.action.inspectTarget,Prozkoumat / Bestiář
+features.dffFoeEffectIcons.title,Aktivní efekty (HUD)
+features.dffFoeEffectIcons.note,"Bestiář: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,Bestiář
+features.dffBestiaryMode.note,"Bestiář: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,Znalosti
+features.dffBestiaryMode.tier.full,Plná data
+features.dffBestiaryMasteryBonus.title,Bestiář (+5%)
+features.dffBestiaryMasteryBonus.note,Bestiář: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,Prozkoumat
+foe.traitMeta,Vlastnosti
+tacticalPause.resume,Pokračovat
+tacticalPause.hint,Taktická pauza · Prozkoumat: {inspect} · Pokračovat: {pause}
+tacticalPause.padHint,Taktická pauza · A · Y: Prozkoumat · B: Pokračovat
+pause.tab.bestiary,Bestiář
+inspect.title,Prozkoumat (Bestiář)
+inspect.close,Zavřít
+foeFx.fortifyAttrVal,Bestiář: Raises target {stat} by {n}.
+foeFx.fortifyAttr,Bestiář: Raises target {stat}.
+foeFx.drainAttrVal,Bestiář: Lowers target {stat} by {n}.
+foeFx.drainAttr,Bestiář: Lowers target {stat}.
+foeFx.transferAttr,Bestiář: Drains {stat} from the target.
+foeFx.contDmg,Bestiář: Deals health damage every round.
+foeFx.contFat,Bestiář: Drains fatigue every round.
+foeFx.contMp,Bestiář: Drains magicka every round.
+foeFx.regen,Bestiář: Restores target health every round.
+foeFx.paralyze,Bestiář: Target cannot move or act.
+foeFx.shieldVal,Bestiář: Absorbs {n} more damage.
+foeFx.shield,Bestiář: Absorbs incoming damage.
+foeFx.elemResist,Bestiář: Resists {elem}{chance}.
+foeFx.chameleon,Bestiář: Target blends into surroundings.
+foeFx.invis,Bestiář: Target is invisible.
+foeFx.shade,Bestiář: Target is veiled in shadow.
+foeFx.freeAction,Bestiář: Target cannot be paralyzed.
+foeFx.silenced,Bestiář: Target cannot cast spells.
+foeFx.soulTrap,"Bestiář: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,Bestiář: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,Bestiář: Reflects incoming spells.
+foeFx.moreTitle,Bestiář: More effects
+foeFx.moreMeta,Bestiář: Status
+foeFx.moreLine,Bestiář: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,Bestiář: Enemy Buff
+foeFx.metaDebuff,Bestiář: Enemy Debuff
+foeFx.metaStatus,Bestiář: Status
+foeFx.permanent,Bestiář: Permanent
+foeFx.remaining,Bestiář: Remaining: {time}
+foeFx.unnamedSpell,Bestiář: Spell Effect
+foeFx.bleed.name,Bestiář: Bleeding
+foeFx.bleed.desc,Bestiář: Losing health every tick from deep wounds.
+foeFx.poison.name,Bestiář: Poisoned
+foeFx.poison.desc,Bestiář: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,Bestiář: Diseased
+foeFx.disease.desc,Bestiář: Afflicted by a debilitating disease.
+foeFx.staggered.name,Bestiář: Staggered
+foeFx.staggered.desc,Bestiář: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,Bestiář: Pacified
+foeFx.pacified.desc,Bestiář: Will not attack unless provoked.
+foeFx.wrathful.name,Bestiář: Wrathful
+foeFx.wrathful.desc,Bestiář: Enraged: deals {mult}x damage.
+foeFx.aegis.name,Bestiář: Aegis
+foeFx.aegis.desc,Bestiář: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,Bestiář: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,Bestiář: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,Bestiář: Any (Iron / Unarmed)
+bestiary.metal.iron,Bestiář: Iron+
+bestiary.metal.steel,Bestiář: Steel+
+bestiary.metal.silver,Bestiář: Silver+
+bestiary.metal.elven,Bestiář: Elven+
+bestiary.metal.dwarven,Bestiář: Dwarven+
+bestiary.metal.mithril,Bestiář: Mithril+
+bestiary.metal.adamantium,Bestiář: Adamantium+
+bestiary.metal.ebony,Bestiář: Ebony+
+bestiary.metal.orcish,Bestiář: Orcish+
+bestiary.metal.daedric,Bestiář: Daedric
+bestiary.group.animal,Bestiář: Animal
+bestiary.group.humanoid,Bestiář: Humanoid
+bestiary.group.undead,Bestiář: Undead
+bestiary.group.daedra,Bestiář: Daedra
+bestiary.group.construct,Bestiář: Construct
+bestiary.group.class,Bestiář: Class / Mortal
+bestiary.group.other,Bestiář: Creature
+bestiary.behav.flying,Bestiář: Flying
+bestiary.behav.aquatic,Bestiář: Aquatic
+bestiary.behav.spectral,Bestiář: Spectral
+bestiary.behav.guard,Bestiář: Guard
+bestiary.behav.general,Bestiář: Terrestrial
+bestiary.tol.immune,Bestiář: Immune
+bestiary.tol.resistant,Bestiář: Resistant
+bestiary.tol.weak,Bestiář: Weak
+bestiary.tol.normal,Bestiář: Normal
+bestiary.none,Žádné
+bestiary.elem.fire,Bestiář: Fire
+bestiary.elem.frost,Bestiář: Frost
+bestiary.elem.poison,Bestiář: Poison
+bestiary.elem.shock,Bestiář: Shock
+bestiary.elem.magic,Bestiář: Magic
+bestiary.elem.paralysis,Bestiář: Paralysis
+bestiary.elem.disease,Bestiář: Disease
+bestiary.scalesWithPlayer,Bestiář: Scales with player
+bestiary.gearBased,Bestiář: Equipped Armor
+bestiary.hp.uninjured,Bestiář: Uninjured
+bestiary.hp.lightlyWounded,Bestiář: Lightly Wounded
+bestiary.hp.wounded,Bestiář: Wounded
+bestiary.hp.nearDeath,Bestiář: Near Death
+bestiary.disp.ally,Bestiář: Allied
+bestiary.disp.pacified,Bestiář: Pacified
+bestiary.disp.hostile,Bestiář: Hostile
+bestiary.tierSealed,Bestiář: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"Bestiář: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,Zvládnuto
+bestiary.fullDataBadge,Plná data
+bestiary.openInBestiary,Bestiář
+bestiary.health,Zdraví
+bestiary.bossTraits,Vlastnosti
+bestiary.activeEffects,Aktivní efekty
+bestiary.noActiveEffects,Bestiář: No active spell or status effects.
+bestiary.researchTier,Bestiář: Research Tier {tier} / 4
+bestiary.studyPtsNext,Bestiář: {pts} / {next} Study Pts
+bestiary.studyPtsDone,Bestiář: {pts} Study Pts (Mastered)
+bestiary.stat.killed,Bestiář: Slain
+bestiary.stat.pacified,Bestiář: Pacified
+bestiary.stat.soulTrapped,Bestiář: Soul Trapped
+bestiary.stat.harvested,Bestiář: Harvested
+bestiary.stat.slainBy,Bestiář: Slain By
+bestiary.masteryActive,Bestiář: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,Bestiář: Tier 1 — Field Notes
+bestiary.field.minMetal,Bestiář: Min. Weapon Material
+bestiary.field.level,Bestiář: Base Level
+bestiary.field.hpRange,Bestiář: Health Range
+bestiary.field.armor,Bestiář: Armor Value
+bestiary.field.speed,Bestiář: Speed
+bestiary.field.language,Bestiář: Pacification Language
+bestiary.tier1Hint,"Bestiář: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,Bestiář: Tier 2 — Elements & Senses
+bestiary.sense.invis,Bestiář: Sees through invisibility
+bestiary.sense.doors,Bestiář: Can open doors
+bestiary.senses,Bestiář: Senses
+bestiary.tier2Hint,"Bestiář: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"Bestiář: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,Bestiář: Attack Damage
+bestiary.weaponBased,Bestiář: Weapon-based
+bestiary.field.soulPts,Bestiář: Soul Value
+bestiary.field.lootTable,Bestiář: Loot Table
+bestiary.field.spells,Bestiář: Known Spells
+bestiary.tier3Hint,"Bestiář: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,Bestiář: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,Bestiář: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,Bestiář: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,Bestiář: Sightings Across Tamriel ({n})
+bestiary.summary,Bestiář: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,Hledat...
+bestiary.filter.allGroups,Bestiář: All Groups
+bestiary.filter.allSources,Bestiář: All Sources
+bestiary.filter.allProgress,Bestiář: All Status
+bestiary.filter.discovered,Bestiář: Discovered
+bestiary.filter.mastered,Bestiář: Mastered
+bestiary.filter.unknown,Bestiář: Unknown
+bestiary.selectCreature,Bestiář: Select a creature to view its dossier.
+bestiary.unknownEntry,"Bestiář: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,Bestiář: No creatures match these filters.

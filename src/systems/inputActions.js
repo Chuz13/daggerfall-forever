@@ -225,6 +225,8 @@ export const ACTIONS = Object.freeze([
   'UndeadNexus', 'UndeadFollow', 'UndeadGuard', 'UndeadAttack', 'UndeadFeignDeath', 'UndeadRecall', 'UndeadDismiss', 'UndeadDetonate',
   // ACTIVE-BLOCK: hold to block, tap to parry; unbound in DEFAULT_BINDINGS (MMB/RMB fallback in ui/input.js)
   'BlockParry',
+  // TACTICAL-PAUSE & UNIT-INSPECT: toggle tactical pause (unlock cursor, read tooltips, pick 3D units) & inspect target/Bestiary
+  'TacticalPause', 'InspectTarget',
 ]);
 
 /** AUDIT SOC D3: THE PORT'S OWN ROWS, NAMED SO THE CLASSIC WINDOWS CAN YIELD THEM.
@@ -243,7 +245,8 @@ export const PORT_ACTIONS = Object.freeze(['SocialInteract', 'QuickUse1', 'Quick
   'BoatDisembark', 'BoatToggleLight', 'BoatToggleSail', 'BoatTrimRight', 'BoatTrimLeft', 'BoatTrimModifier',
   'BoatTimeScaleUp', 'BoatTimeScaleDown', 'BoatTimeScaleReset', 'TravelView', 'WalkMode', 'TogglePerspective', 'ActChoice', 'BoatSailUp', 'BoatSailDown', 'Professions',
   'LegacyFamily', 'ModeWheel', 'WeaponTechnique', 'Spyglass', 'SaddlePanel', 'ShipHold', 'ShotCycle', 'PartyPing', 'Decorate', 'SignatureTechnique', 'PvpFlag', 'HoldFreeMouse',
-  'UndeadNexus', 'UndeadFollow', 'UndeadGuard', 'UndeadAttack', 'UndeadFeignDeath', 'UndeadRecall', 'UndeadDismiss', 'UndeadDetonate', 'BlockParry']);   // HOLD-FREE-MOUSE   // PARTY-PING: the party's ping   // the decorator, unbound   // SHOT-KINDS: the guns' load   // CARGO-ANYWHERE: the ship's hold   // SPYGLASS: the captain's glass   // TECH1: the weapon's technique   // LEGACY1: Project Legacy's family tree; MODE-WHEEL: the mode wheel   // KB1; TV1; PADWALK; VIEW-TOGGLE; PROF1   // QUICK-LOOT B4: the plaque's two, drawn in the enhanced pane under their own heading - the classic windows cannot draw them at all
+  'UndeadNexus', 'UndeadFollow', 'UndeadGuard', 'UndeadAttack', 'UndeadFeignDeath', 'UndeadRecall', 'UndeadDismiss', 'UndeadDetonate', 'BlockParry',
+  'TacticalPause', 'InspectTarget']);   // HOLD-FREE-MOUSE   // PARTY-PING: the party's ping   // the decorator, unbound   // SHOT-KINDS: the guns' load   // CARGO-ANYWHERE: the ship's hold   // SPYGLASS: the captain's glass   // TECH1: the weapon's technique   // LEGACY1: Project Legacy's family tree; MODE-WHEEL: the mode wheel   // KB1; TV1; PADWALK; VIEW-TOGGLE; PROF1   // QUICK-LOOT B4: the plaque's two, drawn in the enhanced pane under their own heading - the classic windows cannot draw them at all
 
 const ACTION_SET = new Set(ACTIONS);
 
@@ -443,6 +446,9 @@ export const DEFAULT_BINDINGS = Object.freeze([
   ['Numpad1', 'UndeadFollow'],
   ['Numpad2', 'UndeadGuard'],
   ['Numpad3', 'UndeadDismiss'],
+  // TACTICAL-PAUSE & UNIT-INSPECT: Option A — F1 & F6 (free, conflict-free, rebindable)
+  ['F1', 'TacticalPause'],
+  ['F6', 'InspectTarget'],
 ]);
 
 /**
@@ -594,6 +600,7 @@ export const ACTION_GROUPS = Object.freeze([
     ['LogBook', journalKeyLabel('Quests', 'logbook')], ['NoteBook', journalKeyLabel('Notes', 'notebook')],   // FB1018D KEY-LOGBOOK
     ['AutoMap', 'Map'], ['TravelMap', 'Travel map'],
     ['QuickDial', 'Quick dial'], ['TravelView', 'Overworld (the travel view)'],
+    ['InspectTarget', t('input.action.inspectTarget', 'Inspect unit / Bestiary')],
   ]),
   g('Quickslots and hotbar', [
     ['QuickUse1', 'Use quickslot 1 / hotbar slot 1'], ['QuickUse2', 'Use quickslot 2 / hotbar slot 2'],
@@ -605,6 +612,7 @@ export const ACTION_GROUPS = Object.freeze([
   g('Mouse', [
     ['ActivateCursor', 'Free the mouse'], ['FreeMouse', 'Free the mouse (press again to look)'],
     ['HoldFreeMouse', t('input.action.holdFreeMouse', 'Hold to free the mouse (release to look)')],
+    ['TacticalPause', t('input.action.tacticalPause', 'Tactical pause (read tooltips & target units)')],
   ]),
   g('Online', [
     ['SocialInteract', 'Interact with player'],
@@ -1460,7 +1468,7 @@ export function repairUnloseableBindings(store) {
 
 /** KB1: THE FILE'S VERSION. 1 is every file before the keybinding standard (it carried no field); 2 is the standard;
  *  3 is MODE-WHEEL's (Left Alt let go of Sneak, so the wheel can land on it); 4 is PVP-KEY's (the flag told, keyless). */
-export const KEYBINDS_VERSION = 4;
+export const KEYBINDS_VERSION = 5;
 /** The actions a later version added, by that version: a file older than it is told when the action lands keyless. */
 const ADDED_AT = Object.freeze({
   ModeWheel: 3,
@@ -1473,6 +1481,8 @@ const ADDED_AT = Object.freeze({
   UndeadFollow: 4,
   UndeadGuard: 4,
   UndeadDismiss: 4,
+  TacticalPause: 5,
+  InspectTarget: 5,
 });
 
 /** KB1's step-1 rows, `[code, old default, the version that moved it]`: a file older than the version lets the code

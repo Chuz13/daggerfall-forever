@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,升华沉睡者
 "spellbook.search.clear","清除搜索"
 features.dffSpellTomes.title,法术书
 features.dffSpellTomes.note,敌人（尤其是法师）、战利品堆、容器和迷你地牢可随机掉落法术书。关闭后将停止新掉落；已有法术书和已学法术保持安全。
+input.action.tacticalPause,战术暂停
+input.action.inspectTarget,检视 / 怪物图鉴
+features.dffFoeEffectIcons.title,当前效果 (HUD)
+features.dffFoeEffectIcons.note,"怪物图鉴: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,怪物图鉴
+features.dffBestiaryMode.note,"怪物图鉴: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,探索知识
+features.dffBestiaryMode.tier.full,完整数据
+features.dffBestiaryMasteryBonus.title,怪物图鉴 (+5%)
+features.dffBestiaryMasteryBonus.note,怪物图鉴: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,检视
+foe.traitMeta,特性
+tacticalPause.resume,继续
+tacticalPause.hint,战术暂停 · 检视: {inspect} · 继续: {pause}
+tacticalPause.padHint,战术暂停 · A · Y: 检视 · B: 继续
+pause.tab.bestiary,怪物图鉴
+inspect.title,检视 (怪物图鉴)
+inspect.close,关闭
+foeFx.fortifyAttrVal,怪物图鉴: Raises target {stat} by {n}.
+foeFx.fortifyAttr,怪物图鉴: Raises target {stat}.
+foeFx.drainAttrVal,怪物图鉴: Lowers target {stat} by {n}.
+foeFx.drainAttr,怪物图鉴: Lowers target {stat}.
+foeFx.transferAttr,怪物图鉴: Drains {stat} from the target.
+foeFx.contDmg,怪物图鉴: Deals health damage every round.
+foeFx.contFat,怪物图鉴: Drains fatigue every round.
+foeFx.contMp,怪物图鉴: Drains magicka every round.
+foeFx.regen,怪物图鉴: Restores target health every round.
+foeFx.paralyze,怪物图鉴: Target cannot move or act.
+foeFx.shieldVal,怪物图鉴: Absorbs {n} more damage.
+foeFx.shield,怪物图鉴: Absorbs incoming damage.
+foeFx.elemResist,怪物图鉴: Resists {elem}{chance}.
+foeFx.chameleon,怪物图鉴: Target blends into surroundings.
+foeFx.invis,怪物图鉴: Target is invisible.
+foeFx.shade,怪物图鉴: Target is veiled in shadow.
+foeFx.freeAction,怪物图鉴: Target cannot be paralyzed.
+foeFx.silenced,怪物图鉴: Target cannot cast spells.
+foeFx.soulTrap,"怪物图鉴: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,怪物图鉴: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,怪物图鉴: Reflects incoming spells.
+foeFx.moreTitle,怪物图鉴: More effects
+foeFx.moreMeta,怪物图鉴: Status
+foeFx.moreLine,怪物图鉴: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,怪物图鉴: Enemy Buff
+foeFx.metaDebuff,怪物图鉴: Enemy Debuff
+foeFx.metaStatus,怪物图鉴: Status
+foeFx.permanent,怪物图鉴: Permanent
+foeFx.remaining,怪物图鉴: Remaining: {time}
+foeFx.unnamedSpell,怪物图鉴: Spell Effect
+foeFx.bleed.name,怪物图鉴: Bleeding
+foeFx.bleed.desc,怪物图鉴: Losing health every tick from deep wounds.
+foeFx.poison.name,怪物图鉴: Poisoned
+foeFx.poison.desc,怪物图鉴: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,怪物图鉴: Diseased
+foeFx.disease.desc,怪物图鉴: Afflicted by a debilitating disease.
+foeFx.staggered.name,怪物图鉴: Staggered
+foeFx.staggered.desc,怪物图鉴: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,怪物图鉴: Pacified
+foeFx.pacified.desc,怪物图鉴: Will not attack unless provoked.
+foeFx.wrathful.name,怪物图鉴: Wrathful
+foeFx.wrathful.desc,怪物图鉴: Enraged: deals {mult}x damage.
+foeFx.aegis.name,怪物图鉴: Aegis
+foeFx.aegis.desc,怪物图鉴: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,怪物图鉴: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,怪物图鉴: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,怪物图鉴: Any (Iron / Unarmed)
+bestiary.metal.iron,怪物图鉴: Iron+
+bestiary.metal.steel,怪物图鉴: Steel+
+bestiary.metal.silver,怪物图鉴: Silver+
+bestiary.metal.elven,怪物图鉴: Elven+
+bestiary.metal.dwarven,怪物图鉴: Dwarven+
+bestiary.metal.mithril,怪物图鉴: Mithril+
+bestiary.metal.adamantium,怪物图鉴: Adamantium+
+bestiary.metal.ebony,怪物图鉴: Ebony+
+bestiary.metal.orcish,怪物图鉴: Orcish+
+bestiary.metal.daedric,怪物图鉴: Daedric
+bestiary.group.animal,怪物图鉴: Animal
+bestiary.group.humanoid,怪物图鉴: Humanoid
+bestiary.group.undead,怪物图鉴: Undead
+bestiary.group.daedra,怪物图鉴: Daedra
+bestiary.group.construct,怪物图鉴: Construct
+bestiary.group.class,怪物图鉴: Class / Mortal
+bestiary.group.other,怪物图鉴: Creature
+bestiary.behav.flying,怪物图鉴: Flying
+bestiary.behav.aquatic,怪物图鉴: Aquatic
+bestiary.behav.spectral,怪物图鉴: Spectral
+bestiary.behav.guard,怪物图鉴: Guard
+bestiary.behav.general,怪物图鉴: Terrestrial
+bestiary.tol.immune,怪物图鉴: Immune
+bestiary.tol.resistant,怪物图鉴: Resistant
+bestiary.tol.weak,怪物图鉴: Weak
+bestiary.tol.normal,怪物图鉴: Normal
+bestiary.none,无
+bestiary.elem.fire,怪物图鉴: Fire
+bestiary.elem.frost,怪物图鉴: Frost
+bestiary.elem.poison,怪物图鉴: Poison
+bestiary.elem.shock,怪物图鉴: Shock
+bestiary.elem.magic,怪物图鉴: Magic
+bestiary.elem.paralysis,怪物图鉴: Paralysis
+bestiary.elem.disease,怪物图鉴: Disease
+bestiary.scalesWithPlayer,怪物图鉴: Scales with player
+bestiary.gearBased,怪物图鉴: Equipped Armor
+bestiary.hp.uninjured,怪物图鉴: Uninjured
+bestiary.hp.lightlyWounded,怪物图鉴: Lightly Wounded
+bestiary.hp.wounded,怪物图鉴: Wounded
+bestiary.hp.nearDeath,怪物图鉴: Near Death
+bestiary.disp.ally,怪物图鉴: Allied
+bestiary.disp.pacified,怪物图鉴: Pacified
+bestiary.disp.hostile,怪物图鉴: Hostile
+bestiary.tierSealed,怪物图鉴: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"怪物图鉴: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,已精通
+bestiary.fullDataBadge,完整数据
+bestiary.openInBestiary,怪物图鉴
+bestiary.health,生命值
+bestiary.bossTraits,特性
+bestiary.activeEffects,当前效果
+bestiary.noActiveEffects,怪物图鉴: No active spell or status effects.
+bestiary.researchTier,怪物图鉴: Research Tier {tier} / 4
+bestiary.studyPtsNext,怪物图鉴: {pts} / {next} Study Pts
+bestiary.studyPtsDone,怪物图鉴: {pts} Study Pts (Mastered)
+bestiary.stat.killed,怪物图鉴: Slain
+bestiary.stat.pacified,怪物图鉴: Pacified
+bestiary.stat.soulTrapped,怪物图鉴: Soul Trapped
+bestiary.stat.harvested,怪物图鉴: Harvested
+bestiary.stat.slainBy,怪物图鉴: Slain By
+bestiary.masteryActive,怪物图鉴: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,怪物图鉴: Tier 1 — Field Notes
+bestiary.field.minMetal,怪物图鉴: Min. Weapon Material
+bestiary.field.level,怪物图鉴: Base Level
+bestiary.field.hpRange,怪物图鉴: Health Range
+bestiary.field.armor,怪物图鉴: Armor Value
+bestiary.field.speed,怪物图鉴: Speed
+bestiary.field.language,怪物图鉴: Pacification Language
+bestiary.tier1Hint,"怪物图鉴: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,怪物图鉴: Tier 2 — Elements & Senses
+bestiary.sense.invis,怪物图鉴: Sees through invisibility
+bestiary.sense.doors,怪物图鉴: Can open doors
+bestiary.senses,怪物图鉴: Senses
+bestiary.tier2Hint,"怪物图鉴: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"怪物图鉴: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,怪物图鉴: Attack Damage
+bestiary.weaponBased,怪物图鉴: Weapon-based
+bestiary.field.soulPts,怪物图鉴: Soul Value
+bestiary.field.lootTable,怪物图鉴: Loot Table
+bestiary.field.spells,怪物图鉴: Known Spells
+bestiary.tier3Hint,"怪物图鉴: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,怪物图鉴: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,怪物图鉴: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,怪物图鉴: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,怪物图鉴: Sightings Across Tamriel ({n})
+bestiary.summary,怪物图鉴: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,搜索...
+bestiary.filter.allGroups,怪物图鉴: All Groups
+bestiary.filter.allSources,怪物图鉴: All Sources
+bestiary.filter.allProgress,怪物图鉴: All Status
+bestiary.filter.discovered,怪物图鉴: Discovered
+bestiary.filter.mastered,怪物图鉴: Mastered
+bestiary.filter.unknown,怪物图鉴: Unknown
+bestiary.selectCreature,怪物图鉴: Select a creature to view its dossier.
+bestiary.unknownEntry,"怪物图鉴: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,怪物图鉴: No creatures match these filters.

@@ -55,6 +55,7 @@ import { markFoeThreat, setFoePoiseReader } from '../ui/hud/hudFoeTarget.js';   
 import { HIT_TAGS, tagHit, showWord } from '../ui/hitNumbers.js';   // TELL9: the words on the hit
 import { comprehendLanguagesChance } from '../systems/effects.js';   // X11: the pacification bonus DFU reads inside its own formula
 import { isSparProtected, isSparPeaceful, isPlayerAllyFoe } from '../systems/living/sparSurrender.js';
+import { bestiaryMasteryPacifyBonus, recordBestiaryPacify } from '../systems/bestiary/bestiaryStore.js';
 
 // ---- DaggerfallUnityItem.GetWeaponSkillUsed / GetWeaponSkillIDAsShort ----
 /** The attack skill is a property of the weapon TEMPLATE, never of its
@@ -1006,9 +1007,10 @@ export function tryLanguagePacification(ai, entity, mobileType, playerEntity, {
   // cycle its concealment leaf exists to dodge. This is the one seam
   // all three enemy pools share, so one read covers dungeon foes,
   // exterior foes and the city watch alike.
-  const comprehend = comprehendLanguagesChance(playerEntity);
+  const comprehend = comprehendLanguagesChance(playerEntity) + bestiaryMasteryPacifyBonus(playerEntity, entity).langBonus;
   if (calculateEnemyPacification(playerEntity, lang, sheathed, undefined, comprehend)) {
     ai.isHostile = false;
+    recordBestiaryPacify(playerEntity, entity, { regionIndex: playerEntity?.regionIndex ?? null });
     // languagePacified %e/%s. L10N3e: %e is GetLocalizedEnemyName's (EnemySenses.cs:519) - the name in the player's
     // language; the sentence around it is still the port's own (L10N3d's recorded difference from DFU's row).
     say(`${getLocalizedEnemyName(mobileType, enemyDisplayName(mobileType) ?? 'The enemy')} is pacified by your ${skillName(lang)} skill.`);

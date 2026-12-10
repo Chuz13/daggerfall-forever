@@ -33,6 +33,7 @@ import { standDungeonFlora } from '../world/dungeon/dungeonFlora.js';   // the s
 import { withFireMarks } from '../ui/nodeMarks.js';   // REST3: the campfires on the compass
 import { expandMacros } from '../systems/talk/talkSession.js';   // MACRO1: the global symbols every TEXT.RSC box passes through (MacroHelper)
 import { executeConsoleCommand } from '../systems/consoleCommands.js';   // E3: the probe door runs the real database
+import { isTacticalPaused, exitTacticalPause } from '../player/tacticalPause.js';
 import { enterDungeonAutomap, exitDungeonAutomap, detachedAutomapRecord, buildRevealIndex, bindAutomapLayout, automapRevealTick, automapEntranceTick, automapTrailTick, automapWaySteps, capsuleCentreFromEye, SCAN_INTERVAL_S, recordTeleporterConnection, teleporterConnection, registerAutomapConsoleCommands } from '../systems/automap/automap.js';   // A1; ROAD-C c2/S8 the teleport listener + the three console verbs, ROAD-E E3 on the command database
 import { automapKeyOf } from '../systems/automap/automap.js';   // TESA8: a dungeon's automap key by its location - a lair past the Bay its own
 import { isDungeonInCooldown, claimFallenAdventurerRemains, getDungeonActiveAdventurer, getActiveAdventurerCompanion, dismissAdventurerCompanion, DUEL_OUTCOME } from '../systems/living/adventurerSim.js';
@@ -2498,7 +2499,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       } else if (st === 'done') {
         const feet = floorLanding(collider, [f.ai.feet[0], f.ai.feet[1] + 0.1, f.ai.feet[2]]);   // AUDIT (2026-10-02): its pile on the floor, never in the air
         // AUDIT (2026-10-02): ITS SOUL - the kill door's X5 trap and V3 Star, which the yield ran ahead of (the open world's law)
-        const trap = attemptSoulTrap(f.entity, f.mobileType, playerEntity.items, Math.random());
+        const trap = attemptSoulTrap(f.entity, f.mobileType, playerEntity.items, Math.random(), { player: playerEntity });
         if (trap.alert && trap.alert !== 'trapNoneEmpty' && SOUL_TRAP_TEXT[trap.alert]) hudText.add(SOUL_TRAP_TEXT[trap.alert]);
         if (!isClassEnemyId(f.mobileType) && isAzurasStarEquipped(playerEntity) && fillEmptyTrap(playerEntity.items, f.mobileType, { azurasStarOnly: true })) hudText.add(SOUL_TRAP_TEXT.trapSuccess);
         reportPlayerKill(f.entity, { kind: 'melee' });
@@ -2657,7 +2658,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
    *  between such a write and the next `reconcile` the live slot is the
    *  only witness - and it is asked through the module's own law
    *  (UserInterfaceWindow.cs:141), not by truthiness. */
-  const dungeonPaused = () => dungeonWindows.paused() || pauseWhileOpen(activeOverlay);
+  const dungeonPaused = () => isTacticalPaused() || dungeonWindows.paused() || pauseWhileOpen(activeOverlay);
   /** ROAD-B B5 - THE PUSH DOOR, one home. B1 landed it as
    *  `ctx.showOverlay` and recorded that a scatter of older
    *  `if (!activeOverlay) activeOverlay = ...` REFUSALS was left
@@ -8807,7 +8808,10 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // are this host's two nearby pools.
     const detected = detectFeed.tick(dt);
     drawHud(renderer, canvas, hudArt, playerEntity, heading01, dt,
-      { font: hudFont, cursorActive: !!activeOverlay,
+      { font: hudFont, cursorActive: !!activeOverlay || isTacticalPaused(),
+        tacticalPaused: isTacticalPaused(),
+        onInspectTarget: (foe) => opts.onInspectTarget?.(foe) ?? globalThis.__bestiaryInspect?.inspectFoe?.(foe),
+        onResumeTacticalPause: () => exitTacticalPause({ relock: true, canvas }),
         // AUDIT 64 F35 (review round): the PAINT's gate, which is not
         // "a window is open" - a message box carries the HUD under it
         // (DaggerfallUI.cs:1330 over DaggerfallPopupWindow.cs:76-84).
@@ -11414,6 +11418,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     exitDoors,
     castleShelves,   // AUDIT-SEATS: a castle's shelves, a crown's Hall of Records
     colliderTris,
+    liveFoes: () => foes,
     destroy() {
       _ctxDead = true;   // NT1 (F213): before anything frees - the warm-window continuations read it
       _unregisterPresenter();   // ENH-NOTICE3: the registration leaves with the context (the dead latch above is what REFUSES a box in the meantime - pushDungeonWindow reads it, AUDIT ENH-NOTICE3 F2)

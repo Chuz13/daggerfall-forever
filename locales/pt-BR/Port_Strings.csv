@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,Adormecido Ascendido
 "spellbook.search.clear","Limpar busca"
 features.dffSpellTomes.title,Tomos de Feitiços
 features.dffSpellTomes.note,"Tomos de feitiços aleatórios podem cair de inimigos (especialmente magos), pilhas de saque, recipientes e minimasmorras. Desativar impede novas quedas; tomos existentes e feitiços aprendidos continuam seguros."
+input.action.tacticalPause,Pausa Tática
+input.action.inspectTarget,Inspecionar / Bestiário
+features.dffFoeEffectIcons.title,Efeitos Ativos (HUD)
+features.dffFoeEffectIcons.note,"Bestiário: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,Bestiário
+features.dffBestiaryMode.note,"Bestiário: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,Conhecimento
+features.dffBestiaryMode.tier.full,Dados Completos
+features.dffBestiaryMasteryBonus.title,Bestiário (+5%)
+features.dffBestiaryMasteryBonus.note,Bestiário: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,Inspecionar
+foe.traitMeta,Traços
+tacticalPause.resume,Continuar
+tacticalPause.hint,Pausa Tática · Inspecionar: {inspect} · Continuar: {pause}
+tacticalPause.padHint,Pausa Tática · A · Y: Inspecionar · B: Continuar
+pause.tab.bestiary,Bestiário
+inspect.title,Inspecionar (Bestiário)
+inspect.close,Fechar
+foeFx.fortifyAttrVal,Bestiário: Raises target {stat} by {n}.
+foeFx.fortifyAttr,Bestiário: Raises target {stat}.
+foeFx.drainAttrVal,Bestiário: Lowers target {stat} by {n}.
+foeFx.drainAttr,Bestiário: Lowers target {stat}.
+foeFx.transferAttr,Bestiário: Drains {stat} from the target.
+foeFx.contDmg,Bestiário: Deals health damage every round.
+foeFx.contFat,Bestiário: Drains fatigue every round.
+foeFx.contMp,Bestiário: Drains magicka every round.
+foeFx.regen,Bestiário: Restores target health every round.
+foeFx.paralyze,Bestiário: Target cannot move or act.
+foeFx.shieldVal,Bestiário: Absorbs {n} more damage.
+foeFx.shield,Bestiário: Absorbs incoming damage.
+foeFx.elemResist,Bestiário: Resists {elem}{chance}.
+foeFx.chameleon,Bestiário: Target blends into surroundings.
+foeFx.invis,Bestiário: Target is invisible.
+foeFx.shade,Bestiário: Target is veiled in shadow.
+foeFx.freeAction,Bestiário: Target cannot be paralyzed.
+foeFx.silenced,Bestiário: Target cannot cast spells.
+foeFx.soulTrap,"Bestiário: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,Bestiário: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,Bestiário: Reflects incoming spells.
+foeFx.moreTitle,Bestiário: More effects
+foeFx.moreMeta,Bestiário: Status
+foeFx.moreLine,Bestiário: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,Bestiário: Enemy Buff
+foeFx.metaDebuff,Bestiário: Enemy Debuff
+foeFx.metaStatus,Bestiário: Status
+foeFx.permanent,Bestiário: Permanent
+foeFx.remaining,Bestiário: Remaining: {time}
+foeFx.unnamedSpell,Bestiário: Spell Effect
+foeFx.bleed.name,Bestiário: Bleeding
+foeFx.bleed.desc,Bestiário: Losing health every tick from deep wounds.
+foeFx.poison.name,Bestiário: Poisoned
+foeFx.poison.desc,Bestiário: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,Bestiário: Diseased
+foeFx.disease.desc,Bestiário: Afflicted by a debilitating disease.
+foeFx.staggered.name,Bestiário: Staggered
+foeFx.staggered.desc,Bestiário: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,Bestiário: Pacified
+foeFx.pacified.desc,Bestiário: Will not attack unless provoked.
+foeFx.wrathful.name,Bestiário: Wrathful
+foeFx.wrathful.desc,Bestiário: Enraged: deals {mult}x damage.
+foeFx.aegis.name,Bestiário: Aegis
+foeFx.aegis.desc,Bestiário: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,Bestiário: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,Bestiário: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,Bestiário: Any (Iron / Unarmed)
+bestiary.metal.iron,Bestiário: Iron+
+bestiary.metal.steel,Bestiário: Steel+
+bestiary.metal.silver,Bestiário: Silver+
+bestiary.metal.elven,Bestiário: Elven+
+bestiary.metal.dwarven,Bestiário: Dwarven+
+bestiary.metal.mithril,Bestiário: Mithril+
+bestiary.metal.adamantium,Bestiário: Adamantium+
+bestiary.metal.ebony,Bestiário: Ebony+
+bestiary.metal.orcish,Bestiário: Orcish+
+bestiary.metal.daedric,Bestiário: Daedric
+bestiary.group.animal,Bestiário: Animal
+bestiary.group.humanoid,Bestiário: Humanoid
+bestiary.group.undead,Bestiário: Undead
+bestiary.group.daedra,Bestiário: Daedra
+bestiary.group.construct,Bestiário: Construct
+bestiary.group.class,Bestiário: Class / Mortal
+bestiary.group.other,Bestiário: Creature
+bestiary.behav.flying,Bestiário: Flying
+bestiary.behav.aquatic,Bestiário: Aquatic
+bestiary.behav.spectral,Bestiário: Spectral
+bestiary.behav.guard,Bestiário: Guard
+bestiary.behav.general,Bestiário: Terrestrial
+bestiary.tol.immune,Bestiário: Immune
+bestiary.tol.resistant,Bestiário: Resistant
+bestiary.tol.weak,Bestiário: Weak
+bestiary.tol.normal,Bestiário: Normal
+bestiary.none,Nenhum
+bestiary.elem.fire,Bestiário: Fire
+bestiary.elem.frost,Bestiário: Frost
+bestiary.elem.poison,Bestiário: Poison
+bestiary.elem.shock,Bestiário: Shock
+bestiary.elem.magic,Bestiário: Magic
+bestiary.elem.paralysis,Bestiário: Paralysis
+bestiary.elem.disease,Bestiário: Disease
+bestiary.scalesWithPlayer,Bestiário: Scales with player
+bestiary.gearBased,Bestiário: Equipped Armor
+bestiary.hp.uninjured,Bestiário: Uninjured
+bestiary.hp.lightlyWounded,Bestiário: Lightly Wounded
+bestiary.hp.wounded,Bestiário: Wounded
+bestiary.hp.nearDeath,Bestiário: Near Death
+bestiary.disp.ally,Bestiário: Allied
+bestiary.disp.pacified,Bestiário: Pacified
+bestiary.disp.hostile,Bestiário: Hostile
+bestiary.tierSealed,Bestiário: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"Bestiário: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,Dominado
+bestiary.fullDataBadge,Dados Completos
+bestiary.openInBestiary,Bestiário
+bestiary.health,Saúde
+bestiary.bossTraits,Traços
+bestiary.activeEffects,Efeitos Ativos
+bestiary.noActiveEffects,Bestiário: No active spell or status effects.
+bestiary.researchTier,Bestiário: Research Tier {tier} / 4
+bestiary.studyPtsNext,Bestiário: {pts} / {next} Study Pts
+bestiary.studyPtsDone,Bestiário: {pts} Study Pts (Mastered)
+bestiary.stat.killed,Bestiário: Slain
+bestiary.stat.pacified,Bestiário: Pacified
+bestiary.stat.soulTrapped,Bestiário: Soul Trapped
+bestiary.stat.harvested,Bestiário: Harvested
+bestiary.stat.slainBy,Bestiário: Slain By
+bestiary.masteryActive,Bestiário: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,Bestiário: Tier 1 — Field Notes
+bestiary.field.minMetal,Bestiário: Min. Weapon Material
+bestiary.field.level,Bestiário: Base Level
+bestiary.field.hpRange,Bestiário: Health Range
+bestiary.field.armor,Bestiário: Armor Value
+bestiary.field.speed,Bestiário: Speed
+bestiary.field.language,Bestiário: Pacification Language
+bestiary.tier1Hint,"Bestiário: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,Bestiário: Tier 2 — Elements & Senses
+bestiary.sense.invis,Bestiário: Sees through invisibility
+bestiary.sense.doors,Bestiário: Can open doors
+bestiary.senses,Bestiário: Senses
+bestiary.tier2Hint,"Bestiário: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"Bestiário: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,Bestiário: Attack Damage
+bestiary.weaponBased,Bestiário: Weapon-based
+bestiary.field.soulPts,Bestiário: Soul Value
+bestiary.field.lootTable,Bestiário: Loot Table
+bestiary.field.spells,Bestiário: Known Spells
+bestiary.tier3Hint,"Bestiário: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,Bestiário: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,Bestiário: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,Bestiário: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,Bestiário: Sightings Across Tamriel ({n})
+bestiary.summary,Bestiário: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,Buscar...
+bestiary.filter.allGroups,Bestiário: All Groups
+bestiary.filter.allSources,Bestiário: All Sources
+bestiary.filter.allProgress,Bestiário: All Status
+bestiary.filter.discovered,Bestiário: Discovered
+bestiary.filter.mastered,Bestiário: Mastered
+bestiary.filter.unknown,Bestiário: Unknown
+bestiary.selectCreature,Bestiário: Select a creature to view its dossier.
+bestiary.unknownEntry,"Bestiário: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,Bestiário: No creatures match these filters.

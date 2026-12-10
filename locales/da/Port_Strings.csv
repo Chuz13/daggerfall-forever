@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,Ophøjet sover
 "spellbook.search.clear","Ryd søgning"
 features.dffSpellTomes.title,Tryllebøger
 features.dffSpellTomes.note,"Tilfældige tryllebøger kan falde fra fjender (især magikere), byttebunker, beholdere og minidungeons. Slås dette fra, falder der ikke nye bøger; eksisterende bøger og lærte besværgelser forbliver sikre."
+input.action.tacticalPause,Taktisk pause
+input.action.inspectTarget,Inspicer / Bestiarium
+features.dffFoeEffectIcons.title,Aktive effekter (HUD)
+features.dffFoeEffectIcons.note,"Bestiarium: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,Bestiarium
+features.dffBestiaryMode.note,"Bestiarium: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,Viden
+features.dffBestiaryMode.tier.full,Fuld data
+features.dffBestiaryMasteryBonus.title,Bestiarium (+5%)
+features.dffBestiaryMasteryBonus.note,Bestiarium: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,Inspicer
+foe.traitMeta,Egenskaber
+tacticalPause.resume,Genoptag
+tacticalPause.hint,Taktisk pause · Inspicer: {inspect} · Genoptag: {pause}
+tacticalPause.padHint,Taktisk pause · A · Y: Inspicer · B: Genoptag
+pause.tab.bestiary,Bestiarium
+inspect.title,Inspicer (Bestiarium)
+inspect.close,Luk
+foeFx.fortifyAttrVal,Bestiarium: Raises target {stat} by {n}.
+foeFx.fortifyAttr,Bestiarium: Raises target {stat}.
+foeFx.drainAttrVal,Bestiarium: Lowers target {stat} by {n}.
+foeFx.drainAttr,Bestiarium: Lowers target {stat}.
+foeFx.transferAttr,Bestiarium: Drains {stat} from the target.
+foeFx.contDmg,Bestiarium: Deals health damage every round.
+foeFx.contFat,Bestiarium: Drains fatigue every round.
+foeFx.contMp,Bestiarium: Drains magicka every round.
+foeFx.regen,Bestiarium: Restores target health every round.
+foeFx.paralyze,Bestiarium: Target cannot move or act.
+foeFx.shieldVal,Bestiarium: Absorbs {n} more damage.
+foeFx.shield,Bestiarium: Absorbs incoming damage.
+foeFx.elemResist,Bestiarium: Resists {elem}{chance}.
+foeFx.chameleon,Bestiarium: Target blends into surroundings.
+foeFx.invis,Bestiarium: Target is invisible.
+foeFx.shade,Bestiarium: Target is veiled in shadow.
+foeFx.freeAction,Bestiarium: Target cannot be paralyzed.
+foeFx.silenced,Bestiarium: Target cannot cast spells.
+foeFx.soulTrap,"Bestiarium: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,Bestiarium: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,Bestiarium: Reflects incoming spells.
+foeFx.moreTitle,Bestiarium: More effects
+foeFx.moreMeta,Bestiarium: Status
+foeFx.moreLine,Bestiarium: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,Bestiarium: Enemy Buff
+foeFx.metaDebuff,Bestiarium: Enemy Debuff
+foeFx.metaStatus,Bestiarium: Status
+foeFx.permanent,Bestiarium: Permanent
+foeFx.remaining,Bestiarium: Remaining: {time}
+foeFx.unnamedSpell,Bestiarium: Spell Effect
+foeFx.bleed.name,Bestiarium: Bleeding
+foeFx.bleed.desc,Bestiarium: Losing health every tick from deep wounds.
+foeFx.poison.name,Bestiarium: Poisoned
+foeFx.poison.desc,Bestiarium: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,Bestiarium: Diseased
+foeFx.disease.desc,Bestiarium: Afflicted by a debilitating disease.
+foeFx.staggered.name,Bestiarium: Staggered
+foeFx.staggered.desc,Bestiarium: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,Bestiarium: Pacified
+foeFx.pacified.desc,Bestiarium: Will not attack unless provoked.
+foeFx.wrathful.name,Bestiarium: Wrathful
+foeFx.wrathful.desc,Bestiarium: Enraged: deals {mult}x damage.
+foeFx.aegis.name,Bestiarium: Aegis
+foeFx.aegis.desc,Bestiarium: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,Bestiarium: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,Bestiarium: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,Bestiarium: Any (Iron / Unarmed)
+bestiary.metal.iron,Bestiarium: Iron+
+bestiary.metal.steel,Bestiarium: Steel+
+bestiary.metal.silver,Bestiarium: Silver+
+bestiary.metal.elven,Bestiarium: Elven+
+bestiary.metal.dwarven,Bestiarium: Dwarven+
+bestiary.metal.mithril,Bestiarium: Mithril+
+bestiary.metal.adamantium,Bestiarium: Adamantium+
+bestiary.metal.ebony,Bestiarium: Ebony+
+bestiary.metal.orcish,Bestiarium: Orcish+
+bestiary.metal.daedric,Bestiarium: Daedric
+bestiary.group.animal,Bestiarium: Animal
+bestiary.group.humanoid,Bestiarium: Humanoid
+bestiary.group.undead,Bestiarium: Undead
+bestiary.group.daedra,Bestiarium: Daedra
+bestiary.group.construct,Bestiarium: Construct
+bestiary.group.class,Bestiarium: Class / Mortal
+bestiary.group.other,Bestiarium: Creature
+bestiary.behav.flying,Bestiarium: Flying
+bestiary.behav.aquatic,Bestiarium: Aquatic
+bestiary.behav.spectral,Bestiarium: Spectral
+bestiary.behav.guard,Bestiarium: Guard
+bestiary.behav.general,Bestiarium: Terrestrial
+bestiary.tol.immune,Bestiarium: Immune
+bestiary.tol.resistant,Bestiarium: Resistant
+bestiary.tol.weak,Bestiarium: Weak
+bestiary.tol.normal,Bestiarium: Normal
+bestiary.none,Ingen
+bestiary.elem.fire,Bestiarium: Fire
+bestiary.elem.frost,Bestiarium: Frost
+bestiary.elem.poison,Bestiarium: Poison
+bestiary.elem.shock,Bestiarium: Shock
+bestiary.elem.magic,Bestiarium: Magic
+bestiary.elem.paralysis,Bestiarium: Paralysis
+bestiary.elem.disease,Bestiarium: Disease
+bestiary.scalesWithPlayer,Bestiarium: Scales with player
+bestiary.gearBased,Bestiarium: Equipped Armor
+bestiary.hp.uninjured,Bestiarium: Uninjured
+bestiary.hp.lightlyWounded,Bestiarium: Lightly Wounded
+bestiary.hp.wounded,Bestiarium: Wounded
+bestiary.hp.nearDeath,Bestiarium: Near Death
+bestiary.disp.ally,Bestiarium: Allied
+bestiary.disp.pacified,Bestiarium: Pacified
+bestiary.disp.hostile,Bestiarium: Hostile
+bestiary.tierSealed,Bestiarium: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"Bestiarium: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,Mestret
+bestiary.fullDataBadge,Fuld data
+bestiary.openInBestiary,Bestiarium
+bestiary.health,Helbred
+bestiary.bossTraits,Egenskaber
+bestiary.activeEffects,Aktive effekter
+bestiary.noActiveEffects,Bestiarium: No active spell or status effects.
+bestiary.researchTier,Bestiarium: Research Tier {tier} / 4
+bestiary.studyPtsNext,Bestiarium: {pts} / {next} Study Pts
+bestiary.studyPtsDone,Bestiarium: {pts} Study Pts (Mastered)
+bestiary.stat.killed,Bestiarium: Slain
+bestiary.stat.pacified,Bestiarium: Pacified
+bestiary.stat.soulTrapped,Bestiarium: Soul Trapped
+bestiary.stat.harvested,Bestiarium: Harvested
+bestiary.stat.slainBy,Bestiarium: Slain By
+bestiary.masteryActive,Bestiarium: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,Bestiarium: Tier 1 — Field Notes
+bestiary.field.minMetal,Bestiarium: Min. Weapon Material
+bestiary.field.level,Bestiarium: Base Level
+bestiary.field.hpRange,Bestiarium: Health Range
+bestiary.field.armor,Bestiarium: Armor Value
+bestiary.field.speed,Bestiarium: Speed
+bestiary.field.language,Bestiarium: Pacification Language
+bestiary.tier1Hint,"Bestiarium: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,Bestiarium: Tier 2 — Elements & Senses
+bestiary.sense.invis,Bestiarium: Sees through invisibility
+bestiary.sense.doors,Bestiarium: Can open doors
+bestiary.senses,Bestiarium: Senses
+bestiary.tier2Hint,"Bestiarium: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"Bestiarium: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,Bestiarium: Attack Damage
+bestiary.weaponBased,Bestiarium: Weapon-based
+bestiary.field.soulPts,Bestiarium: Soul Value
+bestiary.field.lootTable,Bestiarium: Loot Table
+bestiary.field.spells,Bestiarium: Known Spells
+bestiary.tier3Hint,"Bestiarium: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,Bestiarium: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,Bestiarium: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,Bestiarium: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,Bestiarium: Sightings Across Tamriel ({n})
+bestiary.summary,Bestiarium: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,Søg...
+bestiary.filter.allGroups,Bestiarium: All Groups
+bestiary.filter.allSources,Bestiarium: All Sources
+bestiary.filter.allProgress,Bestiarium: All Status
+bestiary.filter.discovered,Bestiarium: Discovered
+bestiary.filter.mastered,Bestiarium: Mastered
+bestiary.filter.unknown,Bestiarium: Unknown
+bestiary.selectCreature,Bestiarium: Select a creature to view its dossier.
+bestiary.unknownEntry,"Bestiarium: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,Bestiarium: No creatures match these filters.

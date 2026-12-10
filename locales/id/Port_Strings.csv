@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,Penidur Terangkat
 "spellbook.search.clear","Hapus pencarian"
 features.dffSpellTomes.title,Kitab Mantra
 features.dffSpellTomes.note,"Kitab Mantra acak dapat jatuh dari musuh (terutama penyihir), tumpukan jarahan, wadah, dan mini-dungeon. Mematikannya menghentikan jatuhan baru; kitab yang sudah ada dan mantra yang dipelajari tetap aman."
+input.action.tacticalPause,Jeda Taktis
+input.action.inspectTarget,Periksa / Bestiari
+features.dffFoeEffectIcons.title,Efek Aktif (HUD)
+features.dffFoeEffectIcons.note,"Bestiari: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,Bestiari
+features.dffBestiaryMode.note,"Bestiari: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,Pengetahuan
+features.dffBestiaryMode.tier.full,Data Penuh
+features.dffBestiaryMasteryBonus.title,Bestiari (+5%)
+features.dffBestiaryMasteryBonus.note,Bestiari: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,Periksa
+foe.traitMeta,Sifat
+tacticalPause.resume,Lanjutkan
+tacticalPause.hint,Jeda Taktis · Periksa: {inspect} · Lanjutkan: {pause}
+tacticalPause.padHint,Jeda Taktis · A · Y: Periksa · B: Lanjutkan
+pause.tab.bestiary,Bestiari
+inspect.title,Periksa (Bestiari)
+inspect.close,Tutup
+foeFx.fortifyAttrVal,Bestiari: Raises target {stat} by {n}.
+foeFx.fortifyAttr,Bestiari: Raises target {stat}.
+foeFx.drainAttrVal,Bestiari: Lowers target {stat} by {n}.
+foeFx.drainAttr,Bestiari: Lowers target {stat}.
+foeFx.transferAttr,Bestiari: Drains {stat} from the target.
+foeFx.contDmg,Bestiari: Deals health damage every round.
+foeFx.contFat,Bestiari: Drains fatigue every round.
+foeFx.contMp,Bestiari: Drains magicka every round.
+foeFx.regen,Bestiari: Restores target health every round.
+foeFx.paralyze,Bestiari: Target cannot move or act.
+foeFx.shieldVal,Bestiari: Absorbs {n} more damage.
+foeFx.shield,Bestiari: Absorbs incoming damage.
+foeFx.elemResist,Bestiari: Resists {elem}{chance}.
+foeFx.chameleon,Bestiari: Target blends into surroundings.
+foeFx.invis,Bestiari: Target is invisible.
+foeFx.shade,Bestiari: Target is veiled in shadow.
+foeFx.freeAction,Bestiari: Target cannot be paralyzed.
+foeFx.silenced,Bestiari: Target cannot cast spells.
+foeFx.soulTrap,"Bestiari: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,Bestiari: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,Bestiari: Reflects incoming spells.
+foeFx.moreTitle,Bestiari: More effects
+foeFx.moreMeta,Bestiari: Status
+foeFx.moreLine,Bestiari: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,Bestiari: Enemy Buff
+foeFx.metaDebuff,Bestiari: Enemy Debuff
+foeFx.metaStatus,Bestiari: Status
+foeFx.permanent,Bestiari: Permanent
+foeFx.remaining,Bestiari: Remaining: {time}
+foeFx.unnamedSpell,Bestiari: Spell Effect
+foeFx.bleed.name,Bestiari: Bleeding
+foeFx.bleed.desc,Bestiari: Losing health every tick from deep wounds.
+foeFx.poison.name,Bestiari: Poisoned
+foeFx.poison.desc,Bestiari: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,Bestiari: Diseased
+foeFx.disease.desc,Bestiari: Afflicted by a debilitating disease.
+foeFx.staggered.name,Bestiari: Staggered
+foeFx.staggered.desc,Bestiari: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,Bestiari: Pacified
+foeFx.pacified.desc,Bestiari: Will not attack unless provoked.
+foeFx.wrathful.name,Bestiari: Wrathful
+foeFx.wrathful.desc,Bestiari: Enraged: deals {mult}x damage.
+foeFx.aegis.name,Bestiari: Aegis
+foeFx.aegis.desc,Bestiari: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,Bestiari: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,Bestiari: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,Bestiari: Any (Iron / Unarmed)
+bestiary.metal.iron,Bestiari: Iron+
+bestiary.metal.steel,Bestiari: Steel+
+bestiary.metal.silver,Bestiari: Silver+
+bestiary.metal.elven,Bestiari: Elven+
+bestiary.metal.dwarven,Bestiari: Dwarven+
+bestiary.metal.mithril,Bestiari: Mithril+
+bestiary.metal.adamantium,Bestiari: Adamantium+
+bestiary.metal.ebony,Bestiari: Ebony+
+bestiary.metal.orcish,Bestiari: Orcish+
+bestiary.metal.daedric,Bestiari: Daedric
+bestiary.group.animal,Bestiari: Animal
+bestiary.group.humanoid,Bestiari: Humanoid
+bestiary.group.undead,Bestiari: Undead
+bestiary.group.daedra,Bestiari: Daedra
+bestiary.group.construct,Bestiari: Construct
+bestiary.group.class,Bestiari: Class / Mortal
+bestiary.group.other,Bestiari: Creature
+bestiary.behav.flying,Bestiari: Flying
+bestiary.behav.aquatic,Bestiari: Aquatic
+bestiary.behav.spectral,Bestiari: Spectral
+bestiary.behav.guard,Bestiari: Guard
+bestiary.behav.general,Bestiari: Terrestrial
+bestiary.tol.immune,Bestiari: Immune
+bestiary.tol.resistant,Bestiari: Resistant
+bestiary.tol.weak,Bestiari: Weak
+bestiary.tol.normal,Bestiari: Normal
+bestiary.none,Tidak ada
+bestiary.elem.fire,Bestiari: Fire
+bestiary.elem.frost,Bestiari: Frost
+bestiary.elem.poison,Bestiari: Poison
+bestiary.elem.shock,Bestiari: Shock
+bestiary.elem.magic,Bestiari: Magic
+bestiary.elem.paralysis,Bestiari: Paralysis
+bestiary.elem.disease,Bestiari: Disease
+bestiary.scalesWithPlayer,Bestiari: Scales with player
+bestiary.gearBased,Bestiari: Equipped Armor
+bestiary.hp.uninjured,Bestiari: Uninjured
+bestiary.hp.lightlyWounded,Bestiari: Lightly Wounded
+bestiary.hp.wounded,Bestiari: Wounded
+bestiary.hp.nearDeath,Bestiari: Near Death
+bestiary.disp.ally,Bestiari: Allied
+bestiary.disp.pacified,Bestiari: Pacified
+bestiary.disp.hostile,Bestiari: Hostile
+bestiary.tierSealed,Bestiari: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"Bestiari: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,Dikuasai
+bestiary.fullDataBadge,Data Penuh
+bestiary.openInBestiary,Bestiari
+bestiary.health,Kesehatan
+bestiary.bossTraits,Sifat
+bestiary.activeEffects,Efek Aktif
+bestiary.noActiveEffects,Bestiari: No active spell or status effects.
+bestiary.researchTier,Bestiari: Research Tier {tier} / 4
+bestiary.studyPtsNext,Bestiari: {pts} / {next} Study Pts
+bestiary.studyPtsDone,Bestiari: {pts} Study Pts (Mastered)
+bestiary.stat.killed,Bestiari: Slain
+bestiary.stat.pacified,Bestiari: Pacified
+bestiary.stat.soulTrapped,Bestiari: Soul Trapped
+bestiary.stat.harvested,Bestiari: Harvested
+bestiary.stat.slainBy,Bestiari: Slain By
+bestiary.masteryActive,Bestiari: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,Bestiari: Tier 1 — Field Notes
+bestiary.field.minMetal,Bestiari: Min. Weapon Material
+bestiary.field.level,Bestiari: Base Level
+bestiary.field.hpRange,Bestiari: Health Range
+bestiary.field.armor,Bestiari: Armor Value
+bestiary.field.speed,Bestiari: Speed
+bestiary.field.language,Bestiari: Pacification Language
+bestiary.tier1Hint,"Bestiari: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,Bestiari: Tier 2 — Elements & Senses
+bestiary.sense.invis,Bestiari: Sees through invisibility
+bestiary.sense.doors,Bestiari: Can open doors
+bestiary.senses,Bestiari: Senses
+bestiary.tier2Hint,"Bestiari: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"Bestiari: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,Bestiari: Attack Damage
+bestiary.weaponBased,Bestiari: Weapon-based
+bestiary.field.soulPts,Bestiari: Soul Value
+bestiary.field.lootTable,Bestiari: Loot Table
+bestiary.field.spells,Bestiari: Known Spells
+bestiary.tier3Hint,"Bestiari: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,Bestiari: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,Bestiari: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,Bestiari: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,Bestiari: Sightings Across Tamriel ({n})
+bestiary.summary,Bestiari: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,Cari...
+bestiary.filter.allGroups,Bestiari: All Groups
+bestiary.filter.allSources,Bestiari: All Sources
+bestiary.filter.allProgress,Bestiari: All Status
+bestiary.filter.discovered,Bestiari: Discovered
+bestiary.filter.mastered,Bestiari: Mastered
+bestiary.filter.unknown,Bestiari: Unknown
+bestiary.selectCreature,Bestiari: Select a creature to view its dossier.
+bestiary.unknownEntry,"Bestiari: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,Bestiari: No creatures match these filters.

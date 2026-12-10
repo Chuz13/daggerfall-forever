@@ -107,6 +107,7 @@ import { drawTutorialsPane, releaseTutorialsPane } from '../tutorialsPane.js';  
 import { drawApotheosisPane, releaseApotheosisPane } from '../apotheosisPane.js';   // APOTHEOSIS: Fate Weight, Artifact Sacrifice & Portfolios
 import { drawLichdomPane, releaseLichdomPane, lichdomTabShown } from '../lichdomPane.js';   // Lichdom & Archlich progression pane
 import { drawGameLogPane, releaseGameLogPane } from '../gameLogPane.js';
+import { drawBestiaryPane, releaseBestiaryPane } from '../bestiary/bestiaryPane.js';
 import { drawShotsPane, releaseShotsPane } from '../shotsPane.js';   // LOAD1: the Screenshots pane - the gallery the PrintScreen key keeps
 import { TEST_PRESETS, TEST_RIDE, TEST_SEA, TEST_LOOT, TEST_GOD, TEST_ASCENSION, TEST_RACE_PREFIX, TEST_RACE_LEVELS } from '../../systems/testRoom.js';   // TR3: the one home the pane shows; TSR4: the ride; LR3: the loot ladder
 import { RACE_TEMPLATES } from '../../systems/races.js';
@@ -5327,7 +5328,7 @@ let footObs = /** @type {ResizeObserver|null} */ (null);
 // GROWTH1 (2026-10-17, the owner: "give the firmament, level up page, and specializations its own tab within the pause
 // menu"): how a character grows - the Ascension, the specialisations' guide, the Firmament and the captain's stars, the
 // skies drawn in the tab (pauseGrowth, below; ui/growth/growthTab.js), after the Stats it grew out of.
-const PAUSE_TABS = Object.freeze([['quests', 'Quests'], ['stats', 'Stats'], ['growth', 'Growth'], ['holdings', 'Holdings'], ['family', 'Family'], ['apotheosis', 'Apotheosis'], ['lichdom', 'Lichdom'], ['log', 'Log'], ['tutorials', 'Tutorials'], ['system', 'System']]);
+const PAUSE_TABS = Object.freeze([['quests', 'Quests'], ['stats', 'Stats'], ['growth', 'Growth'], ['bestiary', 'Bestiary'], ['holdings', 'Holdings'], ['family', 'Family'], ['apotheosis', 'Apotheosis'], ['lichdom', 'Lichdom'], ['log', 'Log'], ['tutorials', 'Tutorials'], ['system', 'System']]);
 /** HOLDINGS: every tab a landing may name (mountEnhancedMenu's `at`). */
 export const PAUSE_TAB_IDS = Object.freeze(PAUSE_TABS.map(([id]) => id));
 /** LEGACY3: a tab drawn now - the Family tab while the game is played with Project Legacy (FAMILY-TAB: the mod on AND a
@@ -5339,6 +5340,7 @@ const PAUSE_TEXT = Object.freeze({
   quests: () => t('pause.tab.quests', 'Quests'),
   stats: () => t('pause.tab.stats', 'Stats'),
   growth: () => t('pause.tab.growth', 'Growth'),
+  bestiary: () => t('pause.tab.bestiary', 'Bestiary'),
   holdings: () => t('pause.tab.holdings', 'Holdings'),
   family: () => t('pause.tab.family', 'Family'),
   apotheosis: () => t('pause.tab.apotheosis', 'Apotheosis'),
@@ -5367,13 +5369,13 @@ function pauseWindow() {
   for (const [id, label] of PAUSE_TABS.filter(([id]) => pauseTabShown(id))) {
     const b = el('button', id === pauseTab ? 'on' : null);
     b.append(el('span', 'px-c', '\u25c6'), document.createTextNode(pauseLabel(id, label)), el('span', 'px-c', '\u25c6'));
-    b.onclick = () => { if (pauseTab === 'growth' && id !== 'growth' && growthAsks()) return; if (id !== 'system') discardControlsStaging(); disarmFamilyPages(); disarmCollectionsPage(); if (id !== 'growth') releaseGrowthTab(); if (id !== 'log') releaseGameLogPane(); pauseTab = id; render(); };   // AUDIT CARDS-5 D5: and the Collections page's - GROWTH3: and a face on the Growth stage
+    b.onclick = () => { if (pauseTab === 'growth' && id !== 'growth' && growthAsks()) return; if (id !== 'system') discardControlsStaging(); disarmFamilyPages(); disarmCollectionsPage(); if (id !== 'growth') releaseGrowthTab(); if (id !== 'bestiary') releaseBestiaryPane(); if (id !== 'log') releaseGameLogPane(); pauseTab = id; render(); };   // AUDIT CARDS-5 D5: and the Collections page's - GROWTH3: and a face on the Growth stage
     tabs.append(b);
   }
   win.append(tabs);
 
   const body = el('div', 'px-body');
-  ({ quests: pauseQuests, stats: pauseStats, growth: pauseGrowth, holdings: pauseHoldings, family: pauseFamily, apotheosis: (b) => drawApotheosisPane(b, { closePause: () => onAction('continue') }), lichdom: drawLichdomPane, log: drawGameLogPane, tutorials: drawTutorialsPane, system: pauseSystem })[pauseTab](body);   // TUT1 - GROWTH1
+  ({ quests: pauseQuests, stats: pauseStats, growth: pauseGrowth, bestiary: (b) => drawBestiaryPane(b, { entity: playerEntity, fetchBytes: hooks.fetchBytes ?? null }), holdings: pauseHoldings, family: pauseFamily, apotheosis: (b) => drawApotheosisPane(b, { closePause: () => onAction('continue') }), lichdom: drawLichdomPane, log: drawGameLogPane, tutorials: drawTutorialsPane, system: pauseSystem })[pauseTab](body);   // TUT1 - GROWTH1
   if (pauseTab === 'growth') win.classList.add('px-win-growth');   // GROWTH-BOOK: one size for every page of the tab (was GROWTH3's px-win-wide, a face up only)
   win.append(body);
   return win;
@@ -7173,6 +7175,7 @@ export function mountEnhancedMenu(host, {
       releaseTutorialsPane();   // TUT1: the next visit opens on the first page
       releaseApotheosisPane();   // APOTHEOSIS: reset subtab/modal state on menu close
       releaseLichdomPane();
+      releaseBestiaryPane();
       releaseGameLogPane();
       stopSeason();   // SEASON-BOOK: and the season window's
       stopShop();   // SHOP: and the shop's

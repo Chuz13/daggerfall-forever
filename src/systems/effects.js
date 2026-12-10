@@ -61,6 +61,7 @@ import { localizedText, localizedTable } from './textManager.js';   // L10N3d: D
 import { HEAL_SPELL_POINTS_KEY } from './potionRecipes.js';   // PROF12: Heal-SpellPoints' key, beside the one recipe that names it
 import { isClassEnemyId } from '../characters/enemy/enemyBasics.js';   // DEX1: DFU's class test (DaggerfallEntity.IsClassEnemyId) - a mod's monster past 255 is no class
 import { emitModEvent } from './mods/modEventBus.js';
+import { bestiaryMasteryDamageMult, bestiaryMasteryPacifyBonus } from './bestiary/bestiaryStore.js';
 
 export { breakNormalPowerConcealment, handleAttackFromSource, NORMAL_POWER_CONCEALMENTS } from './concealment.js';
 
@@ -1301,6 +1302,10 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       if (n > 0 && spell.element === 0 && Number.isFinite(tgtProf?.weaknessFire)) {
         n = Math.max(1, Math.round(n * tgtProf.weaknessFire));
       }
+      if (n > 0 && !target?.isPlayer) {
+        const bm = bestiaryMasteryDamageMult(caster?.entity ?? caster, target);
+        if (bm !== 1) n = Math.max(1, Math.round(n * bm));
+      }
       out.damage += n;
       if (n > 0 && sinks.hurt) sinks.hurt(n, { element: spell.element ?? null });   // BOSS-TRAITS: the spell's element (a resistance reads it - systems/bossTraits.js)
       // DamageHealthFromSource runs HandleAttackFromSource whatever the
@@ -1347,7 +1352,8 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
     // does not run. The difference is unobservable: the only entity it
     // could re-hostile is one that is dying in the same call.
     if (isDisintegrate(e)) {
-      if (!dice100(chanceValue(e, casterLevel), rolls())) { out.chanceFailed = (out.chanceFailed ?? 0) + 1; continue; }
+      const pacBonus = bestiaryMasteryPacifyBonus(caster?.entity ?? caster, target).spellPct;
+      if (!dice100(Math.min(100, chanceValue(e, casterLevel) + pacBonus), rolls())) { out.chanceFailed = (out.chanceFailed ?? 0) + 1; continue; }
       // The no-magnitude save (SupportMagnitude is never set on this
       // class), skipped for a CasterOnly cast exactly as X2's arms are.
       if (assignSave && savingThrow(saveElement(e), saveFlag(e), target, 0, rolls) === 0) {
@@ -1651,7 +1657,8 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       continue;
     }
     if (e.type === 47 && classicSub(e) === 255) {
-      if (!dice100(chanceValue(e, casterLevel), rolls())) { out.chanceFailed = (out.chanceFailed ?? 0) + 1; continue; }
+      const pacBonus = bestiaryMasteryPacifyBonus(caster?.entity ?? caster, target).spellPct;
+      if (!dice100(Math.min(100, chanceValue(e, casterLevel) + pacBonus), rolls())) { out.chanceFailed = (out.chanceFailed ?? 0) + 1; continue; }
       if (ctx.animateDead) {
         ctx.animateDead(e, target);
         breakMortalDisguise(caster?.entity ?? target, { say: sinks?.say });
@@ -2370,7 +2377,8 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
         ? isClassEnemyId(mt)                    // IsClassEnemyId - Charm is enemy CLASSES only
         : enemyGroupOf(mt) === PACIFY_GROUP[classicSub(e)];
       if (!matches) continue;                   // a mismatch is silent, exactly as DFU's `if` is
-      if (!dice100(chanceValue(e, casterLevel), rolls())) { out.chanceFailed = (out.chanceFailed ?? 0) + 1; continue; }
+      const pacBonus = bestiaryMasteryPacifyBonus(caster?.entity ?? caster, target).spellPct;
+      if (!dice100(Math.min(100, chanceValue(e, casterLevel) + pacBonus), rolls())) { out.chanceFailed = (out.chanceFailed ?? 0) + 1; continue; }
       // AUDIT 26 F072/F073: the no-magnitude saving throw (EEM:565-580).
       // PacifyEffect (:60-63) and CharmEffect (:33-44) declare
       // SupportMagnitude false and no bypass, so on a non-CasterOnly

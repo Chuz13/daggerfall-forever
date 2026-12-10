@@ -71,6 +71,7 @@ import { localizedStrings, localizedText } from './textManager.js'; // L10N3d: D
 import { DISH_STAMINA_KIND } from './cookItems.js'; // AUDIT PROF-541 K6: the Orchard Tart's stamina, a dish the player may end as the others
 import { DWARVEN_DRAGON_ID } from '../characters/dwarvenDragonId.js'; // DWARVEN-DRAGON: a clockwork has no soul to trap
 import { computeEntityMods } from './entityMods.js';
+import { recordBestiarySoulTrap } from './bestiary/bestiaryStore.js';
 
 /** The ten, with the classic key DFU registers and which of the three
  *  cost axes each supports. `chance` and `duration` cost pairs are
@@ -554,7 +555,7 @@ export const SOUL_TRAP_TEXT = localizedStrings({
  *  than the entity, so the door that knows the foe supplies it.
  *  `roll01` is the engine PRNG slot; `items` is the PLAYER's pack -
  *  the soul goes to the player who cast it, never to the corpse. */
-export function attemptSoulTrap(target, soulType, items, roll01, { azurasStarOnly = false } = {}) {
+export function attemptSoulTrap(target, soulType, items, roll01, { azurasStarOnly = false, player = null } = {}) {
   const trap = (target?.activeEffects ?? []).find((a) => a.kind === 'soulTrap' && !a.ended);
   if (!trap || soulType === DWARVEN_DRAGON_ID) return { allowDeath: true, alert: null, filled: null }; // DWARVEN-DRAGON: no soul to hold it
   // Dice100.SuccessRoll, the port's convention throughout.
@@ -562,7 +563,10 @@ export function attemptSoulTrap(target, soulType, items, roll01, { azurasStarOnl
     return { allowDeath: true, alert: 'trapFail', filled: null };
   }
   const filled = fillEmptyTrap(items, soulType, { azurasStarOnly });
-  if (filled) return { allowDeath: true, alert: 'trapSuccess', filled };
+  if (filled) {
+    if (player) recordBestiarySoulTrap(player, { ...(target ?? {}), mobileType: soulType });
+    return { allowDeath: true, alert: 'trapSuccess', filled };
+  }
   return { allowDeath: false, alert: 'trapNoneEmpty', filled: null };
 }
 

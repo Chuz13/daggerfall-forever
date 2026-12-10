@@ -12180,3 +12180,164 @@ enemy.mw.ascendedSleeper,Wyniesiony Śniący
 "spellbook.search.clear","Wyczyść wyszukiwanie"
 features.dffSpellTomes.title,Księgi zaklęć
 features.dffSpellTomes.note,"Losowe księgi zaklęć mogą wypadać z wrogów (zwłaszcza magów), stosów łupów, pojemników i mini-lochów. Wyłączenie zatrzymuje nowe dropy; posiadane księgi i poznane zaklęcia pozostają bezpieczne."
+input.action.tacticalPause,Pauza taktyczna
+input.action.inspectTarget,Zbadaj / Bestiariusz
+features.dffFoeEffectIcons.title,Aktywne efekty (HUD)
+features.dffFoeEffectIcons.note,"Bestiariusz: Shows active spell, bleed, poison, and status icons beneath the target enemy health bar."
+features.dffBestiaryMode.title,Bestiariusz
+features.dffBestiaryMode.note,"Bestiariusz: Knowledge reveals creature stats, resistances, and spells as you defeat, pacify, soul-trap, or harvest them. Full Data shows every dossier immediately."
+features.dffBestiaryMode.tier.knowledge,Wiedza
+features.dffBestiaryMode.tier.full,Pełne dane
+features.dffBestiaryMasteryBonus.title,Bestiariusz (+5%)
+features.dffBestiaryMasteryBonus.note,Bestiariusz: Grants +5% damage and +5% pacification chance against species studied to Tier 4 Mastery through combat or pacification.
+foe.inspectBtn,Zbadaj
+foe.traitMeta,Cechy
+tacticalPause.resume,Wznów
+tacticalPause.hint,Pauza taktyczna · Zbadaj: {inspect} · Wznów: {pause}
+tacticalPause.padHint,Pauza taktyczna · A · Y: Zbadaj · B: Wznów
+pause.tab.bestiary,Bestiariusz
+inspect.title,Zbadaj (Bestiariusz)
+inspect.close,Zamknij
+foeFx.fortifyAttrVal,Bestiariusz: Raises target {stat} by {n}.
+foeFx.fortifyAttr,Bestiariusz: Raises target {stat}.
+foeFx.drainAttrVal,Bestiariusz: Lowers target {stat} by {n}.
+foeFx.drainAttr,Bestiariusz: Lowers target {stat}.
+foeFx.transferAttr,Bestiariusz: Drains {stat} from the target.
+foeFx.contDmg,Bestiariusz: Deals health damage every round.
+foeFx.contFat,Bestiariusz: Drains fatigue every round.
+foeFx.contMp,Bestiariusz: Drains magicka every round.
+foeFx.regen,Bestiariusz: Restores target health every round.
+foeFx.paralyze,Bestiariusz: Target cannot move or act.
+foeFx.shieldVal,Bestiariusz: Absorbs {n} more damage.
+foeFx.shield,Bestiariusz: Absorbs incoming damage.
+foeFx.elemResist,Bestiariusz: Resists {elem}{chance}.
+foeFx.chameleon,Bestiariusz: Target blends into surroundings.
+foeFx.invis,Bestiariusz: Target is invisible.
+foeFx.shade,Bestiariusz: Target is veiled in shadow.
+foeFx.freeAction,Bestiariusz: Target cannot be paralyzed.
+foeFx.silenced,Bestiariusz: Target cannot cast spells.
+foeFx.soulTrap,"Bestiariusz: If slain while active, captures soul into an empty soul gem."
+foeFx.reflectChance,Bestiariusz: Reflects incoming spells ({chance}% chance).
+foeFx.reflect,Bestiariusz: Reflects incoming spells.
+foeFx.moreTitle,Bestiariusz: More effects
+foeFx.moreMeta,Bestiariusz: Status
+foeFx.moreLine,Bestiariusz: Open Unit Inspect to view all active effects on this target.
+foeFx.metaBuff,Bestiariusz: Enemy Buff
+foeFx.metaDebuff,Bestiariusz: Enemy Debuff
+foeFx.metaStatus,Bestiariusz: Status
+foeFx.permanent,Bestiariusz: Permanent
+foeFx.remaining,Bestiariusz: Remaining: {time}
+foeFx.unnamedSpell,Bestiariusz: Spell Effect
+foeFx.bleed.name,Bestiariusz: Bleeding
+foeFx.bleed.desc,Bestiariusz: Losing health every tick from deep wounds.
+foeFx.poison.name,Bestiariusz: Poisoned
+foeFx.poison.desc,Bestiariusz: Suffering ongoing poison damage and attribute drain.
+foeFx.disease.name,Bestiariusz: Diseased
+foeFx.disease.desc,Bestiariusz: Afflicted by a debilitating disease.
+foeFx.staggered.name,Bestiariusz: Staggered
+foeFx.staggered.desc,Bestiariusz: Off balance: vulnerable to incoming attacks and unable to strike.
+foeFx.pacified.name,Bestiariusz: Pacified
+foeFx.pacified.desc,Bestiariusz: Will not attack unless provoked.
+foeFx.wrathful.name,Bestiariusz: Wrathful
+foeFx.wrathful.desc,Bestiariusz: Enraged: deals {mult}x damage.
+foeFx.aegis.name,Bestiariusz: Aegis
+foeFx.aegis.desc,Bestiariusz: Temporarily invulnerable to all damage.
+bestiary.toast.mastered,Bestiariusz: Bestiary Mastery unlocked: {name} (Tier 4)!
+bestiary.toast.tierUp,Bestiariusz: Bestiary updated: {name} reached Tier {tier}.
+bestiary.metal.any,Bestiariusz: Any (Iron / Unarmed)
+bestiary.metal.iron,Bestiariusz: Iron+
+bestiary.metal.steel,Bestiariusz: Steel+
+bestiary.metal.silver,Bestiariusz: Silver+
+bestiary.metal.elven,Bestiariusz: Elven+
+bestiary.metal.dwarven,Bestiariusz: Dwarven+
+bestiary.metal.mithril,Bestiariusz: Mithril+
+bestiary.metal.adamantium,Bestiariusz: Adamantium+
+bestiary.metal.ebony,Bestiariusz: Ebony+
+bestiary.metal.orcish,Bestiariusz: Orcish+
+bestiary.metal.daedric,Bestiariusz: Daedric
+bestiary.group.animal,Bestiariusz: Animal
+bestiary.group.humanoid,Bestiariusz: Humanoid
+bestiary.group.undead,Bestiariusz: Undead
+bestiary.group.daedra,Bestiariusz: Daedra
+bestiary.group.construct,Bestiariusz: Construct
+bestiary.group.class,Bestiariusz: Class / Mortal
+bestiary.group.other,Bestiariusz: Creature
+bestiary.behav.flying,Bestiariusz: Flying
+bestiary.behav.aquatic,Bestiariusz: Aquatic
+bestiary.behav.spectral,Bestiariusz: Spectral
+bestiary.behav.guard,Bestiariusz: Guard
+bestiary.behav.general,Bestiariusz: Terrestrial
+bestiary.tol.immune,Bestiariusz: Immune
+bestiary.tol.resistant,Bestiariusz: Resistant
+bestiary.tol.weak,Bestiariusz: Weak
+bestiary.tol.normal,Bestiariusz: Normal
+bestiary.none,Brak
+bestiary.elem.fire,Bestiariusz: Fire
+bestiary.elem.frost,Bestiariusz: Frost
+bestiary.elem.poison,Bestiariusz: Poison
+bestiary.elem.shock,Bestiariusz: Shock
+bestiary.elem.magic,Bestiariusz: Magic
+bestiary.elem.paralysis,Bestiariusz: Paralysis
+bestiary.elem.disease,Bestiariusz: Disease
+bestiary.scalesWithPlayer,Bestiariusz: Scales with player
+bestiary.gearBased,Bestiariusz: Equipped Armor
+bestiary.hp.uninjured,Bestiariusz: Uninjured
+bestiary.hp.lightlyWounded,Bestiariusz: Lightly Wounded
+bestiary.hp.wounded,Bestiariusz: Wounded
+bestiary.hp.nearDeath,Bestiariusz: Near Death
+bestiary.disp.ally,Bestiariusz: Allied
+bestiary.disp.pacified,Bestiariusz: Pacified
+bestiary.disp.hostile,Bestiariusz: Hostile
+bestiary.tierSealed,Bestiariusz: Tier {tier} — Sealed Knowledge
+bestiary.studyMore,"Bestiariusz: Earn {n} more study point(s) by defeating, pacifying, soul-trapping, or harvesting this species."
+bestiary.masteredBadge,Opanowane
+bestiary.fullDataBadge,Pełne dane
+bestiary.openInBestiary,Bestiariusz
+bestiary.health,Zdrowie
+bestiary.bossTraits,Cechy
+bestiary.activeEffects,Aktywne efekty
+bestiary.noActiveEffects,Bestiariusz: No active spell or status effects.
+bestiary.researchTier,Bestiariusz: Research Tier {tier} / 4
+bestiary.studyPtsNext,Bestiariusz: {pts} / {next} Study Pts
+bestiary.studyPtsDone,Bestiariusz: {pts} Study Pts (Mastered)
+bestiary.stat.killed,Bestiariusz: Slain
+bestiary.stat.pacified,Bestiariusz: Pacified
+bestiary.stat.soulTrapped,Bestiariusz: Soul Trapped
+bestiary.stat.harvested,Bestiariusz: Harvested
+bestiary.stat.slainBy,Bestiariusz: Slain By
+bestiary.masteryActive,Bestiariusz: Mastery Bonus Active: +5% damage & +5% pacification chance against this species.
+bestiary.tier1Title,Bestiariusz: Tier 1 — Field Notes
+bestiary.field.minMetal,Bestiariusz: Min. Weapon Material
+bestiary.field.level,Bestiariusz: Base Level
+bestiary.field.hpRange,Bestiariusz: Health Range
+bestiary.field.armor,Bestiariusz: Armor Value
+bestiary.field.speed,Bestiariusz: Speed
+bestiary.field.language,Bestiariusz: Pacification Language
+bestiary.tier1Hint,"Bestiariusz: Reveals weapon material requirements, level, armor, speed, and pacification language."
+bestiary.tier2Title,Bestiariusz: Tier 2 — Elements & Senses
+bestiary.sense.invis,Bestiariusz: Sees through invisibility
+bestiary.sense.doors,Bestiariusz: Can open doors
+bestiary.senses,Bestiariusz: Senses
+bestiary.tier2Hint,"Bestiariusz: Reveals all 7 elemental/status immunities, resistances, weaknesses, and senses."
+bestiary.tier3Title,"Bestiariusz: Tier 3 — Combat, Magic & Spoils"
+bestiary.field.attacks,Bestiariusz: Attack Damage
+bestiary.weaponBased,Bestiariusz: Weapon-based
+bestiary.field.soulPts,Bestiariusz: Soul Value
+bestiary.field.lootTable,Bestiariusz: Loot Table
+bestiary.field.spells,Bestiariusz: Known Spells
+bestiary.tier3Hint,"Bestiariusz: Reveals attack damage spans, spellbook, soul gem value, and loot tier."
+bestiary.tier4Title,Bestiariusz: Tier 4 — Mastery & Attributes
+bestiary.noCareerAttrs,Bestiariusz: Base attributes scale dynamically with encounter level.
+bestiary.tier4Hint,Bestiariusz: Reveals full 8-attribute profile and unlocks the +5% Mastery combat & pacification bonus.
+bestiary.regionsSeen,Bestiariusz: Sightings Across Tamriel ({n})
+bestiary.summary,Bestiariusz: Discovered {found}/{total} · Mastered {master}/{total}
+bestiary.searchPlaceholder,Szukaj...
+bestiary.filter.allGroups,Bestiariusz: All Groups
+bestiary.filter.allSources,Bestiariusz: All Sources
+bestiary.filter.allProgress,Bestiariusz: All Status
+bestiary.filter.discovered,Bestiariusz: Discovered
+bestiary.filter.mastered,Bestiariusz: Mastered
+bestiary.filter.unknown,Bestiariusz: Unknown
+bestiary.selectCreature,Bestiariusz: Select a creature to view its dossier.
+bestiary.unknownEntry,"Bestiariusz: {name} has not been encountered yet. Encounter, inspect, slay, or pacify it in Tamriel to begin its dossier."
+bestiary.noMatches,Bestiariusz: No creatures match these filters.

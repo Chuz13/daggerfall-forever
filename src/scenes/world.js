@@ -44,6 +44,9 @@ import { DEVOTED } from '../systems/revenant/revenantFeud.js';   // RVN11 (Feud-
 import { SKY_CLEAR } from '../render/renderer.js'; import { centreFromFeet } from '../characters/enemy/enemyAnchor.js';   // REVIEW 2026-09-05: one line, so the cites below it hold
 import { Arch3dFile } from '../formats/arch3dFile.js';
 import { requestLook, releaseLook, makeLookGate, bindCursorToggle, setCursorActive, cursorActive } from '../player/pointerLock.js';   // U45: bindCursorToggle is PlayerMouseLook.cursorActive; releaseLook: the chat's open (AUDIT CHAT C2); HERB-CURSOR: an act's free cursor
+import { isTacticalPaused } from '../player/tacticalPause.js';
+import { createBestiaryInspectHost } from './bestiaryInspectHost.js';
+import { setBestiaryFetchBytes } from '../ui/bestiary/bestiaryPane.js';
 import { attachTouch } from '../ui/touch/touch.js';
 import { attachGamepad, GLASS_PAD_ZOOM } from '../ui/gamepadInput.js';   // GP1: the pad speaks the same hooks - AUDIT CAPTAIN'S SEA S3: the glass's magnifying click
 import { BlocksFile } from '../formats/blocksFile.js';
@@ -7373,7 +7376,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   };
   let relayCfgLink = null, relayCfgTab = null;   // SCALE5b: the hub's link a relay setting goes down, and the tab that asked
   let findTab = null;   // SCALE5c: the tab a `/find` was typed in - the hub's answer lands there
-  const gamePaused = () => staffTeleportHeld || townTalk.overlayActive || (modes?.overlayHeld ?? false);
+  const gamePaused = () => staffTeleportHeld || isTacticalPaused() || townTalk.overlayActive || (modes?.overlayHeld ?? false);
   _dwOverlayUp = () => gamePaused();   // DW-E2: the Deep Waters runtime's IsPlayingGame, now that the slot exists - AUDIT DW-F: every stack over the frame (a building's or a dungeon's window too), as IsPlayingGame asks of every window
   const _deferredArt = [];
   const _deferSecondaryArt = _fastOfflineBoot && !!bootLoadPick;
@@ -19463,6 +19466,25 @@ export async function bootWorld(canvas, renderer, params, status) {
   // VIEW-TOGGLE (from VOICE1, which is reverted): the mouse's side buttons are the bindings' in the world - never the browser's Back/Forward
   for (const kind of ['mousedown', 'mouseup']) addEventListener(kind, (e) => { if (e.button === 3 || e.button === 4) e.preventDefault(); });
   addEventListener('mouseup', (e) => { const wasSwing = (swingDownBtn >= 0 && e.button === swingDownBtn) || isSwingButton(e.button); if (wasSwing) { swingDownBtn = -1; rightHeld = false; } const mc = mouseCode(e.button); if (mc) { keys.delete(mc); noteKeyUp(latch.edge, mc); } if (wasSwing && walkMode && modeNow() === 'exterior') weaponRig.attackInput(0, 0, false); if (wasSwing) navalRelease(); });   // the RELEASE is never gated - a window opened mid-swing must still let go; NAV-H: let go at the helm, the broadside fires (a window over it puts the aim down unfired)
+  setBestiaryFetchBytes(fetchBytes);
+  const bestiaryHost = createBestiaryInspectHost({
+    canvas,
+    playerEntity,
+    fetchBytes,
+    isBlocked: () => staffTeleportHeld || townTalk.overlayActive || (modes?.overlayHeld ?? false) || !!travelView?.active,
+    isOnline: () => !!online,
+    openBestiaryTab: () => hudCtx.togglePause({ at: 'bestiary' }),
+    getEye: () => cam.pos,
+    getLookDir: () => [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)],
+    getProjView: () => ({ proj: _lastProj, view: _lastView }),
+    getViewportRect: () => renderer.worldViewportRect,
+    getFoes: () => [...(cityGuards?.guards ?? []), ...(exteriorFoes?.foes ?? []), ...(modes?.liveFoes?.() ?? [])],
+    getCollider: () => (_mode() === 'exterior' ? null : (modes?.collider?.() ?? null)),
+    getRegionIndex: () => _questLoc()?.regionIndex ?? playerEntity?.regionIndex ?? null,
+    say: (msg) => townTalk.say?.(msg) ?? setMidScreenText?.(msg),
+  });
+  globalThis.__bestiaryInspect = bestiaryHost;
+  bestiaryHost.bind();
   const inputHooks = {   // GP1: one hooks object for the finger AND the pad   // mobile: stick synthesizes WASD; the right half is classified (TI1)
     look: (dx, dy) => {
       lookFilter.add(dx * lookScale() * glassLookScale(spyglass.lens), -dy * lookScale() * lookInvert() * glassLookScale(spyglass.lens));   // AUDIT 28 W7: through the look filter (HANDEDNESS, mat4's law) - SPYGLASS: slowed by the glass
@@ -19511,6 +19533,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     // PAD-BINDS (FIELD BUGS 2026-10-04e): a d-pad choice whose action is on no key - the Overworld ships unbound
     // MODE-WHEEL: the four mode actions ship unbound too - the pad's NextMode lands here, at the host's ChangeInteractionMode
     padAction: (act) => {
+      if (bestiaryHost.handlePadAction(act)) return true;
       if (MODE_ACTIONS[act]) return townTalk.pickMode(MODE_ACTIONS[act]);
       if (act === 'Spyglass') { glassDoorPress = true; return true; }   // AUDIT CAPTAIN'S SEA S2: the glass's own door - never K, the road's follow too
       if (act !== 'TravelView' || townTalk.overlayActive) return false;
@@ -24820,7 +24843,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     // WBX7: a soul trap of mine still on him as he fell - the port's own kill roll (EnemyEntity.AttemptSoulTrap), his soul
     // into an empty gem of my pack, its words; the tether's arm is not his (the relay has already killed him)
     soulTrap: ({ chance, mobile }) => {
-      const r = attemptSoulTrap({ activeEffects: [{ kind: 'soulTrap', chance }] }, mobile, playerEntity.items ?? [], Math.random());
+      const r = attemptSoulTrap({ activeEffects: [{ kind: 'soulTrap', chance }] }, mobile, playerEntity.items ?? [], Math.random(), { player: playerEntity });
       if (r.alert && SOUL_TRAP_TEXT[r.alert]) setMidScreenText(SOUL_TRAP_TEXT[r.alert]);
       if (r.filled) surfacePlayer();
     },
@@ -37637,6 +37660,9 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       drawHud(renderer, canvas, hudArt, playerEntity,
         ((Math.atan2(_hfw[0], _hfw[1]) / (Math.PI * 2)) % 1 + 1) % 1, dt,
         { font: townTalk.font, cursorActive: gamePaused(), reticleHidden: !!tvf,   // AUDIT DEEP T1-9
+          tacticalPaused: isTacticalPaused(),
+          onInspectTarget: (foe) => bestiaryHost.inspectFoe(foe),
+          onResumeTacticalPause: () => bestiaryHost.resume(),
           // AUDIT 64 F35 (review round): the PAINT's gate is not the
           // pause. DFU paints the whole small HUD under every
           // `DaggerfallUI.MessageBox` box, whose previousWindow is the
