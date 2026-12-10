@@ -26,7 +26,9 @@ import { tickPlayerTorch } from '../../src/systems/playerTorch.js';
 import { isHeldLight } from '../../src/systems/handheldTorches.js';
 import { isLitTorch } from '../../src/combat/weapon/weaponRig.js';
 import { dfWeaponShape, dfWeaponToMw, pickWeaponRecord } from '../../src/formats/morrowind/mwFirstPerson.js';
-import { fpWeaponKey } from '../../src/combat/fpArm.js';
+import { fpWeaponKey, createFpArm } from '../../src/combat/fpArm.js';
+import { meshGlow, glowSpec } from '../../src/systems/weaponGlow.js';
+import { fixtureBodyDeps, countingRenderer } from '../fixtures/mw/bodyRig.mjs';
 import { WEAPONS } from '../../src/characters/weapons.js';
 import {
   scanInventoryArtifactsForApotheosis,
@@ -1344,4 +1346,75 @@ test('ES Relics 0.7.7 release: zero mojibake, White Phial capitalized draught, a
   const restored = makePlayer();
   restorePlayer(restored, snap);
   assert.deepEqual(restored.apotheosis.sacrificedEsRelics, asc.apotheosis.sacrificedEsRelics);
+});
+
+test('ES Relics Dawnfang & Duskfang: 3D fpArm glowKey & offGlowKey stay synced across save load, day/night transitions, and unload', async () => {
+  let clock = 720; // 12:00 PM (day)
+  setEsRelicClock(() => clock);
+  setPref('weaponGlow', true);
+  try {
+    const player = makePlayer({ level: 20 });
+    const dawnfang = mintEsRelic('dawnfang-duskfang');
+    const dawnfangOff = mintEsRelic('dawnfang-duskfang');
+    player.items.push(dawnfang, dawnfangOff);
+    equipItem(player, dawnfang);
+
+    const cam = () => ({ pos: [0, 0, 0], yaw: 0, pitch: 0, move: { forward: 0, speed: 0, grounded: true } });
+    const rig = createFpArm();
+    rig.attach(countingRenderer(), cam);
+    assert.equal((await rig.build({ race: 'fprace', deps: fixtureBodyDeps(), weapon: dawnfang })).ok, true);
+    const run = () => { for (let i = 0; i < 200; i += 1) rig.update(0.05); };
+
+    const fireSpec = glowSpec('fire', 3);
+    const frostSpec = glowSpec('frost', 3);
+
+    // 1. Freshly minted/loaded item before syncDawnfangVisuals (no overrides yet)
+    rig.setSheathed(false);
+    run();
+    rig.setWeaponGlow(meshGlow(dawnfang), dawnfang);
+    assert.equal(rig.weaponGlow(), fireSpec, 'initial fire3 glow before day overrides');
+
+    // 2. Day sync applies Dwarven/longsword overrides in place
+    computeEntityMods(player);
+    await rig.setWeapon(dawnfang);
+    run();
+    rig.setWeaponGlow(meshGlow(dawnfang), dawnfang);
+    assert.equal(rig.weaponGlow(), fireSpec, 'fire3 glow stays synced after day overrides');
+
+    // 3. Night transition (01:00 AM) mutates the same item in place to Ebony/saber + frost3
+    clock = 60;
+    computeEntityMods(player);
+    const swap = rig.setWeapon(dawnfang);
+    rig.setWeaponGlow(meshGlow(dawnfang), dawnfang);
+    assert.equal(rig.weaponGlow(), null, 'mid-swap glow suppressed while old mesh is still bound');
+    await swap;
+    run();
+    assert.equal(rig.weaponGlow(), frostSpec, 'frost3 glow appears once Duskfang mesh is bound');
+
+    // 4. Dual-wield off-hand: same in-place override sync (reset clock to day first)
+    clock = 720;
+    computeEntityMods(player);
+    rig.setHands({ mode: 'dual', lead: 'R' });
+    await rig.setOffWeapon(dawnfangOff);
+    run();
+    rig.setOffWeaponGlow(meshGlow(dawnfangOff), dawnfangOff);
+    assert.equal(rig.offWeaponGlow(), fireSpec, 'initial off-hand fire3 glow');
+    Object.defineProperty(dawnfangOff, 'glowSet', { value: 'frost3', writable: true, configurable: true, enumerable: true });
+    Object.defineProperty(dawnfangOff, 'mwMaterialOverride', { value: 'Ebony', writable: true, configurable: true, enumerable: false });
+    Object.defineProperty(dawnfangOff, 'mwShapeOverride', { value: 'saber', writable: true, configurable: true, enumerable: false });
+    await rig.setOffWeapon(dawnfangOff);
+    run();
+    rig.setOffWeaponGlow(meshGlow(dawnfangOff), dawnfangOff);
+    assert.equal(rig.offWeaponGlow(), frostSpec, 'off-hand frost3 glow stays synced after in-place overrides');
+
+    // 5. Unload + rebuild clears cached glowItem/glowKey cleanly
+    rig.unload();
+    assert.equal((await rig.build({ race: 'fprace', deps: fixtureBodyDeps(), weapon: dawnfang })).ok, true);
+    rig.setSheathed(false);
+    run();
+    rig.setWeaponGlow(meshGlow(dawnfang), dawnfang);
+    assert.equal(rig.weaponGlow(), fireSpec, 'glow works cleanly after unload and rebuild');
+  } finally {
+    setEsRelicClock(null);
+  }
 });

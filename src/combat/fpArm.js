@@ -3711,13 +3711,13 @@ export function createFpArm() {
   // while the mesh holds that weapon (`wornWeaponKey`) - a swap waits on its archives, and the arm still drawing the
   // last weapon must not wear the next one's glow; NET-2: and only while the weapon is in hand (a sheathed blade's
   // glow drew nothing, but it still grew a third-person picture's window).
-  let weaponGlowSpec = null, glowItem = null, glowKey = null, wornWeaponKey = null;
+  let weaponGlowSpec = null, glowItem = null, glowKey = null, glowMatOv = null, glowShapeOv = null, wornWeaponKey = null;
   // TWO-HANDS AUDIT 2: and never on the stone, where both rigs hide the blade (the body's picture was padded for it)
   const glowShown = () => (climbHands ? null : weaponGlowSpec && glowKey === wornWeaponKey && weaponInHand() ? weaponGlowSpec : null);
   // TWO-HANDS: A PAIR'S LEFT BLADE GLOWS WITH ITS OWN ELEMENT - the same law for the second hand: the spec is the left
   // item's it was asked of (`offGlowKey`), laid on the 'offweapon' ranges only while that blade is the one bound
   // (`offKey`, setOffWeapon's) and the pair is drawn (the renderer lights each slot with its own - _drawWeaponGlows)
-  let offGlowSpec = null, offGlowItem = null, offGlowKey = null;
+  let offGlowSpec = null, offGlowItem = null, offGlowKey = null, offGlowMatOv = null, offGlowShapeOv = null;
   const offGlowShown = () => (offGlowSpec && offGlowKey != null && offGlowKey === offKey && !climbHands && handsMode === 'dual' && weaponInHand() ? offGlowSpec : null);
   // HAND-WRAPS (bible/05-Combat/Hand-Wraps.md): THE FISTS GLOW WITH THE WRAPS' - laid on the hands' ranges (renderer.js
   // _drawWeaponGlows 'hands') while the fists are up: drawn, empty (AUDIT C4: a swap done, no sheet held up before the
@@ -5390,6 +5390,8 @@ export function createFpArm() {
       castFxGen += 1; releaseCastFx();   // MW-SPELLFX1: the casting hands' glow goes with the rig, and one still loading lands dead
       releaseMesh(); built = null; packed = null;
       offKey = null; pendingOff = undefined; strikeSides.clear(); mirrorCarry.first = {}; mirrorCarry.third = {};   // TWO-HANDS
+      glowItem = null; glowKey = null; glowMatOv = null; glowShapeOv = null;
+      offGlowItem = null; offGlowKey = null; offGlowMatOv = null; offGlowShapeOv = null;
       held = null; heldMemo = null; lastFrame = null; drewLast = false;   // MAP3: the sheet goes with the rig
       releaseThirdMesh(); thirdBuilt = null; thirdPacked = null; viewMode = 'first';
       movementState = null; movementGroup = null; movementSource = null; movementBase = null;
@@ -6081,7 +6083,14 @@ export function createFpArm() {
     setWeaponGlow(spec, item = null) {
       item = drawnPiece(item);   // APPEARANCES: the weapon it is OF is the one the hand holds - its look (one copy a look, so the key below is asked once)
       weaponGlowSpec = spec ?? null;
-      if (item !== glowItem) { glowItem = item; glowKey = fpWeaponKey(item, false); }   // AUDIT WEAPON-GLOW NET-1: the weapon it is OF
+      const matOv = item?.mwMaterialOverride ?? null;
+      const shapeOv = item?.mwShapeOverride ?? null;
+      if (item !== glowItem || matOv !== glowMatOv || shapeOv !== glowShapeOv) {
+        glowItem = item;
+        glowMatOv = matOv;
+        glowShapeOv = shapeOv;
+        glowKey = fpWeaponKey(item, false);
+      }   // AUDIT WEAPON-GLOW NET-1: the weapon it is OF (incl. dynamic shape/material overrides like Dawnfang/Duskfang)
     },
     /** WEAPON-GLOW1: the glow the next draw lays on the weapon, for a pin. */
     weaponGlow() { return glowShown(); },
@@ -6089,7 +6098,14 @@ export function createFpArm() {
     setOffWeaponGlow(spec, item = null) {
       item = drawnPiece(item);   // APPEARANCES: setWeaponGlow's
       offGlowSpec = item ? spec ?? null : null;
-      if (item !== offGlowItem) { offGlowItem = item; offGlowKey = item ? fpWeaponKey(item, false) : null; }
+      const matOv = item?.mwMaterialOverride ?? null;
+      const shapeOv = item?.mwShapeOverride ?? null;
+      if (item !== offGlowItem || matOv !== offGlowMatOv || shapeOv !== offGlowShapeOv) {
+        offGlowItem = item;
+        offGlowMatOv = matOv;
+        offGlowShapeOv = shapeOv;
+        offGlowKey = item ? fpWeaponKey(item, false) : null;
+      }
     },
     /** TWO-HANDS: the glow the next draw lays on the left blade, for a pin. */
     offWeaponGlow() { return offGlowShown(); },
