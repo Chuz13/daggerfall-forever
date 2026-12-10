@@ -3922,6 +3922,7 @@ export function createLivingSceneHost(deps) {
                 res.resolution === NEMESIS_RESOLUTION.LUCK_SAVED
               ) {
                 setSiteHostile(s, false);
+                s.nemesisDefeated = true;
                 if (res.resolution === NEMESIS_RESOLUTION.PACIFIED && player) {
                   recordNemesisDefeated(player);
                   queueEventNotice(
@@ -3951,11 +3952,13 @@ export function createLivingSceneHost(deps) {
                 const bribeCost = Number(res.bribeGold || Math.max(50, (nemesis.level || 1) * 40));
                 player.goldPieces = Math.max(0, Number(player.goldPieces ?? 0) - bribeCost);
                 setSiteHostile(s, false);
+                s.nemesisDefeated = true;
               } else if (
                 res.resolution === NEMESIS_RESOLUTION.INTIMIDATED ||
                 res.resolution === NEMESIS_RESOLUTION.LUCK_SAVED
               ) {
                 setSiteHostile(s, false);
+                s.nemesisDefeated = true;
                 if (res.resolution === NEMESIS_RESOLUTION.INTIMIDATED && player) {
                   recordNemesisDefeated(player);
                   queueEventNotice(

@@ -261,7 +261,7 @@ export function activeConjurationSummons(entity = playerEntity) {
  * @param {number} subType
  * @param {{ nowMinutes?: number, rounds?: number }} [opts]
  */
-export function summonConjurationAlly(entity, subType, { nowMinutes = 0, rounds = 12 } = {}) {
+export function summonConjurationAlly(entity, subType, { nowMinutes = 0, rounds = 12, castCost = null } = {}) {
   if (!entity || !conjurationEnabled()) return null;
   const spec = SUMMON_CREATURE_SUBTYPES[subType];
   if (!spec) return null;
@@ -302,6 +302,7 @@ export function summonConjurationAlly(entity, subType, { nowMinutes = 0, rounds 
     damageScale: Number((spec.damageScale * scale).toFixed(2)),
     expiresAtMinute: now + dur,
     initialMinutes: dur,
+    castCost: castCost != null && Number.isFinite(Number(castCost)) && Number(castCost) >= 0 ? Number(castCost) : null,
     dead: false,
     expired: false,
   };
@@ -339,16 +340,25 @@ export function dismissAllConjurationSummons(entity, nowMinutes = 0) {
   if (!Array.isArray(list) || !list.length) return { dismissed: [], manaRefund: 0 };
   const now = Math.max(0, Math.floor(Number(nowMinutes) || 0));
   const dismissed = [];
-  let totalRem = 0;
+  let totalRefund = 0;
+  let allUncapped = true;
   for (const s of list) {
     if (!s || s.dead || s.expired) continue;
     s.expired = true;
     dismissed.push(s);
     const rem = Math.max(0, (s.expiresAtMinute ?? now) - now);
-    totalRem += rem;
+    const timeRefund = Math.round(rem * 3.5);
+    if (Number.isFinite(s.castCost) && s.castCost >= 0) {
+      allUncapped = false;
+      totalRefund += Math.min(timeRefund, Math.floor(s.castCost * 0.5));
+    } else {
+      totalRefund += timeRefund;
+    }
   }
   entity.conjuration.summons = [];
-  const manaRefund = dismissed.length > 0 ? Math.min(120, Math.max(6, Math.round(totalRem * 3.5))) : 0;
+  const manaRefund = dismissed.length > 0
+    ? Math.min(120, allUncapped ? Math.max(6, totalRefund) : Math.max(0, totalRefund))
+    : 0;
   return { dismissed, manaRefund };
 }
 
@@ -1105,13 +1115,24 @@ export function registerBuiltinConjuration() {
       const state = entity?.conjuration;
       if (!state?.boundWeaponUid) return;
       const slots = equipTableOf(entity);
-      if (slots[EQUIP_SLOTS.RightHand]?.uid === state.boundWeaponUid) return;
+      if (
+        slots[EQUIP_SLOTS.RightHand]?.uid === state.boundWeaponUid ||
+        slots[EQUIP_SLOTS.LeftHand]?.uid === state.boundWeaponUid
+      ) {
+        return;
+      }
 
       const orphaned = (entity.items ?? []).find(
         (it) => it?.boundConjured && it.templateIndex !== WEAPONS.Arrow && it.uid === state.boundWeaponUid,
       );
       if (orphaned?._expiring) return;
       if (orphaned) {
+        _equipGuard = true;
+        try {
+          unequipItem(entity, orphaned);
+        } finally {
+          _equipGuard = false;
+        }
         removeBoundItemFromList(entity, orphaned);
       }
       state.boundWeaponUid = null;

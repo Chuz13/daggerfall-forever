@@ -74,8 +74,8 @@ export function stockTravelingMerchantTrunk({
   playerEntity = null,
   rng = Math.random,
 } = {}) {
-  // 1. Base general store shelf stock (quality 12 for reliable quality road wares)
-  const baseItems = stockShopShelf({ buildingType: 1, quality: 12 }, playerEntity);
+  // 1. Base general store shelf stock (buildingType 9 = GeneralStore, quality 12)
+  const baseItems = stockShopShelf({ buildingType: 9, quality: 12 }, playerEntity);
   const items = Array.isArray(baseItems) ? [...baseItems] : [];
 
   // 2. Guaranteed traveler essentials

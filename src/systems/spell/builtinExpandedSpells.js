@@ -1367,17 +1367,26 @@ export function registerBuiltinExpandedSpells() {
       if (!expandedSpellsEnabled()) return;
       const alreadyActive = hasActiveEffect(target, 'dffFortifyMagicka');
       const gain = Math.max(10, Math.min(200, Math.round(magnitude)));
-      helpers.pushActive({ roundsRemaining: Math.max(1, duration), magnitude: gain });
+      let bonusGranted = 0;
+      const entry = { roundsRemaining: Math.max(1, duration), magnitude: gain, bonusGranted: 0 };
+      helpers.pushActive(entry);
       computeEntityMods(target);
       if (!alreadyActive && Number.isFinite(target?.magicka)) {
         const cap = Number.isFinite(target.maxMagicka) ? target.maxMagicka : target.magicka + gain;
-        target.magicka = Math.min(cap, target.magicka + gain);
+        const prev = target.magicka;
+        target.magicka = Math.min(cap, prev + gain);
+        bonusGranted = Math.max(0, target.magicka - prev);
+        entry.bonusGranted = bonusGranted;
       }
     },
-    onExpire: ({ target }) => {
+    onExpire: ({ target, entry }) => {
       computeEntityMods(target);
-      if (Number.isFinite(target?.magicka) && Number.isFinite(target?.maxMagicka)) {
-        target.magicka = Math.min(target.magicka, target.maxMagicka);
+      if (Number.isFinite(target?.magicka)) {
+        const granted = Number(entry?.bonusGranted) || 0;
+        if (granted > 0) target.magicka = Math.max(0, target.magicka - granted);
+        if (Number.isFinite(target?.maxMagicka)) {
+          target.magicka = Math.min(target.magicka, target.maxMagicka);
+        }
       }
     },
   });

@@ -1112,8 +1112,9 @@ export function createPlayerMagic({
       const nowMin = Math.floor(typeof now === 'function' ? now() : worldMinutes());
       const feet3 = chronoVec3(_doorFeet);
       let didFx = false;
+      const castCost = Number.isFinite(Number(r.castCost)) ? Number(r.castCost) : (lastCastCost > 0 ? lastCastCost : null);
       for (const sm of r.conjureSummons) {
-        const res = summonConjurationAlly(playerEntity, sm.subType, { nowMinutes: nowMin, rounds: sm.rounds });
+        const res = summonConjurationAlly(playerEntity, sm.subType, { nowMinutes: nowMin, rounds: sm.rounds, castCost });
         if (res?.summon) {
           if (!didFx && feet3) { landFx('magic', feet3, { radius: 1.2, minR: 0.4, heard: 28 }); didFx = true; }
           if (res.dismissed?.length) {
@@ -1158,9 +1159,12 @@ export function createPlayerMagic({
         }
         const skill = skillValue(playerEntity, CONJURATION_SKILL);
         const wardPool = 25 + Math.floor(skill * 0.4);
-        playerEntity.activeEffects = playerEntity.activeEffects || [];
+        playerEntity.activeEffects = (playerEntity.activeEffects || []).filter(
+          (a) => !(a && a.kind === 'shield' && a.source === 'voidSwap'),
+        );
         playerEntity.activeEffects.push({
           kind: 'shield',
+          source: 'voidSwap',
           roundsRemaining: 2,
           magnitude: wardPool,
           startingShield: wardPool,

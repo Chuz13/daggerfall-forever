@@ -165,7 +165,7 @@ import { createWorldPorts, portIdOf, portIdOfLocation, COMPASS_WAYS } from '../w
 import { rumareSeaPixel } from '../world/rumareWaters.js';   // RUMARE-WATER: the Imperial City's lake the sea's - its ports' shore, its voyages' water
 import { createWorldLanes, onWorldSea, bayLaneWater } from './naval/worldLanes.js';   // The Bay's packet lanes and the sea's past it, one book
 import { createKernelSea } from '../world/water/kernelSea.js';   // the lanes' and raiders' sea the ground the game builds
-import { stockShopShelf } from '../systems/shopStock.js';   // LW11: a caravan's counter, the shops' own roll
+import { stockShopShelf, shopBuysItem } from '../systems/shopStock.js';   // LW11: a caravan's counter, the shops' own roll
 import { townTrips as tripsOfTown, partyAt as livingPartyAt } from '../systems/livingWorld/trips.js';   // LW11: a merchant's trip, and where a party is
 import { createRoadFights, LIVE_M } from './roadFights.js';   // LW4b: a beset party's fight, stood live
 import { createRoadStands, FIGHT_NEAR_M } from './roadStands.js';   // LW7b: the armed beyond the walls - a hostile drawing, a friend at the player's side
@@ -4049,21 +4049,21 @@ export async function bootWorld(canvas, renderer, params, status) {
     const openTrade = (tradeMode) => {
       ensureShelf();
       const b = {
-        buildingType: 1, // General Store
+        buildingType: 9, // General Store
         quality: 6, // Low-medium merchant quality
         roadDiscount: 0.40, // 40% discount: buys cheaply from player on the road
         name: 'Wayfaring Merchant',
         buildingKey: null,
         regionIndex: _musicLoc?.regionIndex ?? _questRegionIndex() ?? 0,
-        // Buys EVERYTHING player carries that is not a quest item
-        accepts: (it) => !it?.isQuestItem && !it?.questItem,
+        // Buys legal non-quest items accepted by a General Store
+        accepts: (it) => !it?.isQuestItem && !it?.questItem && shopBuysItem(it, 9),
       };
       if (modes?.openRoadTrade) {
         modes.openRoadTrade({
           shelf: foe._merchantShelf,
           b,
           mode: tradeMode,
-          allow: () => true, // Unlimited shop gold like vanilla DFO
+          allow: (m, _staged, price) => ((m === 'Sell' || m === 'SellMagic') ? (foe._merchantShelf?.coin ?? 0) >= price : true),
           done: (m, staged, price) => {
             if (m === 'Sell' || m === 'SellMagic') {
               executeRoadsideFenceSale(staged, price, foe._merchantShelf);
@@ -4438,7 +4438,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       travelOptions?.messages?.pauseTravel?.();
       return messageBox(rows, opts);
     },
-    openLivingActor: (rec) => openLivingSiteActor(rec),
+    openLivingActor: (rec, mode) => openLivingSiteActor(rec, mode),
     playSound: (id) => audio?.playOneShot?.(id, 0.75),
     myId: () => (online?.id ?? 'player'),
     spawnNavalSquadron: (squad) => spawnNavalSquadronShips({
