@@ -33,7 +33,7 @@ import { iilActive, iilInteriorLights, iilDungeonLights, iilTorch, iilSyncLane }
 import { resurrectionSpell } from '../systems/resurrect.js';   // RESURRECT1
 import { sharedCartographySpell } from '../systems/party/partyMap.js';   // PARTY-MAP
 import { builtinChainSpells } from '../systems/spell/chainSpell.js';
-import { isTacticalPaused, exitTacticalPause } from '../player/tacticalPause.js';
+import { isTacticalPaused, isTacticalSimPaused, exitTacticalPause } from '../player/tacticalPause.js';
 import { chronomancyEnabled, builtinChronomancySpells } from '../systems/skills/builtinChronomancy.js';
 import { conjurationEnabled, builtinConjurationSpells } from '../systems/skills/builtinConjuration.js';
 import { expandedSpellsEnabled, builtinExpandedSpells } from '../systems/spell/builtinExpandedSpells.js';
@@ -2724,7 +2724,7 @@ export function createWorldModes(host) {
    *  (UserInterfaceWindow.cs:141), so DaggerfallHUD's opt-out stays
    *  true of both terms. Once `reconcile` has run, the latch alone
    *  answers and it answers for the whole DEPTH. */
-  const interiorPaused = () => isTacticalPaused() || interiorWindows.paused() || pauseWhileOpen(interiorOverlay);
+  const interiorPaused = () => isTacticalSimPaused() || interiorWindows.paused() || pauseWhileOpen(interiorOverlay);
   /** AUDIT 64 F35 (review round): the HUD's paint gate, shaped exactly
    *  like `overlayHeld`'s mode half above and asked of the same two
    *  stacks. A window being up is not enough to blank the HUD - DFU
@@ -10959,12 +10959,12 @@ export function createWorldModes(host) {
     // window this host draws over) and either the interior stack here
     // or the dungeon context's own. Each term is that host's
     // `paused()`; none of them is re-derived here.
-    const overlayHeld = !!host.staffTeleportHeld?.() || !!townTalk?.overlayActive ||
+    const overlayHeld = !!host.staffTeleportHeld?.() || isTacticalSimPaused() || !!townTalk?.overlayActive ||
       (mode === 'interior' && interiorPaused()) ||
       (mode === 'dungeon' && !!dungeonCtx?.uiOverlayActive);
     // QUEST-POPUP-PAUSE (2026-09-26, Mac: "Pause them offline"): the interior pools keep WINFOE1's clock under a
     // window - except, offline, under a quest box on top (the host's own read, world.js _questBoxHoldsFoes).
-    const foeDt = (host.questBoxHoldsFoes?.() ? 0 : dt) * combatSimScale();
+    const foeDt = ((host.questBoxHoldsFoes?.() || isTacticalSimPaused()) ? 0 : dt) * combatSimScale();
     if (mode === 'interior') interiorLootFrame(interiorCtx, _intShared, { now: performance.now(), open: (w) => interiorWindows.containsWindow(w) });   // WORLD6a: a container's window gone (the stack reconciled above) is the close's word; OUTDOOR-LOOT: and the cupboards' claims, lapse and re-ask
     seatHallsFrame(performance.now());   // AUDIT SEATS-2 C1: the seat halls, known late
     decorTool.frame({ dt, cam, overlayUp: overlayHeld, interior: mode === 'interior' });   // DECOR1d: the button, the panel's scan, the free camera
@@ -11027,7 +11027,7 @@ export function createWorldModes(host) {
     // ("no movers, no motor").
     if (chairSeat && !overlayHeld && leavesSeat(mv, jumpHeld || !!player.toggleAutorun || swingKey)) standFromChair();   // SIT1: whatever stands you up from the cards stands you up from a chair
     if (cardSeat && !overlayHeld && leavesSeat(mv, jumpHeld || !!player.toggleAutorun || swingKey)) standFromCardTable();   // CARDS2: a step, a jump, the stick or the autorun latch stands you up - so a seated body has nothing to walk with
-    playerBlowFrame({ motor: player, entity: playerEntity, shake: (k) => betterAmbience.weaponKick(k), hurt: (n) => { hurtPlayer(playerEntity, n); flashPlayerDamage(n); surfacePlayer(); } });   // TELL6e: a landing's push, rattle, knockdown and bleed; AUDIT TELL L6: under a window too, as the street's hosts run it - a building's foes keep their clock there (WINFOE1), and a bleed its ticks, never all at once on the close
+    if (!overlayHeld) playerBlowFrame({ motor: player, entity: playerEntity, shake: (k) => betterAmbience.weaponKick(k), hurt: (n) => { hurtPlayer(playerEntity, n); flashPlayerDamage(n); surfacePlayer(); } });   // TELL6e: a landing's push, rattle, knockdown and bleed; AUDIT TELL L6: under a window too, as the street's hosts run it - a building's foes keep their clock there (WINFOE1), and a bleed its ticks, never all at once on the close
     if (!overlayHeld) {
       // Audit F3: crouch stays live while paralyzed (DFU gates movement/jump only)
       // AUDIT 39r: and so does the SPEED-ADJUSTMENT capture. DFU zeroes the
@@ -11819,7 +11819,7 @@ export function createWorldModes(host) {
       // M2: the armed click's cast + missile flight, on the interior's
       // own collider (the engine's mode-aware raycast reads it).
       magic.firePending([...cam.pos], eyeDir(), overlayHeld);   // AUDIT SPELL-HAND L4-6: a kept press never leaves under a window
-      magic.update(dt * combatSimScale(), player.pos, eyeDir(), player.height, player.feetAt());   // X11: the candle hangs off the look direction; DISC13-A off the render feet
+      magic.update(overlayHeld ? 0 : dt * combatSimScale(), player.pos, eyeDir(), player.height, player.feetAt());   // X11: the candle hangs off the look direction; DISC13-A off the render feet
       if (magic.batches().length) renderer.drawBillboards(magic.batches(), camRight, UP_Y);
     }
     // LM1: the transformed move-sound loop, in this host's INTERIOR

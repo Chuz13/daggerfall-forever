@@ -6,10 +6,15 @@ import { foeEffectTip } from '../../../src/ui/hud/statusTips.js';
 import { pinFoeTarget, foeTargetRecord, clearFoeTarget } from '../../../src/ui/hud/hudFoeTarget.js';
 import {
   isTacticalPaused,
+  isTacticalSimPaused,
+  setInspectPauseHold,
   enterTacticalPause,
   exitTacticalPause,
   toggleTacticalPause,
+  pickFoeAlongRay,
+  pickFoeAtScreenPoint,
 } from '../../../src/player/tacticalPause.js';
+import { perspective, mirrorProjectionX, lookAt } from '../../../src/world/mat4.js';
 
 test('collectEnemyEffects gathers spell bundles, bleed, poison, stagger, pacified, wrathful, and aegis', () => {
   const entity = {
@@ -75,4 +80,62 @@ test('pinFoeTarget pins unit on target bar and tacticalPause toggles cleanly', (
   assert.equal(exitTacticalPause({ relock: false }), true);
   assert.equal(isTacticalPaused(), false);
   clearFoeTarget();
+});
+
+test('pickFoeAlongRay and pickFoeAtScreenPoint work safely with collider: null and real projection', () => {
+  const eye = [0, 1.7, 0];
+  const targetFoe = {
+    dead: false,
+    ai: { feet: [0, 0, -5], height: 1.8 },
+    entity: { name: 'Skeleton', mobileType: 1 },
+  };
+  const rayHit = pickFoeAlongRay({
+    eye,
+    dir: [0, 0, -1],
+    foes: [targetFoe],
+    collider: null,
+  });
+  assert.ok(rayHit, 'expected ray hit with null collider');
+  assert.equal(rayHit.foe, targetFoe);
+
+  const proj = mirrorProjectionX(perspective(Math.PI / 3, 16 / 9, 0.1, 200));
+  const view = lookAt(eye, [0, 1.7, -5], [0, 1, 0]);
+  const canvas = {
+    clientWidth: 1280,
+    clientHeight: 720,
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 1280, height: 720 }),
+  };
+  const screenHit = pickFoeAtScreenPoint(640, 360, {
+    canvas,
+    proj,
+    view,
+    viewportRect: null,
+    eye,
+    foes: [targetFoe],
+    collider: null,
+  });
+  assert.ok(screenHit, 'expected screen pick hit at canvas center');
+  assert.equal(screenHit.foe, targetFoe);
+});
+
+test('isTacticalSimPaused stays continuously true across Tactical Pause -> Inspect -> Tactical Pause', () => {
+  setInspectPauseHold(false);
+  exitTacticalPause({ relock: false });
+  assert.equal(isTacticalSimPaused(), false);
+
+  enterTacticalPause({ online: false });
+  assert.equal(isTacticalSimPaused(), true);
+
+  setInspectPauseHold(true);
+  exitTacticalPause({ relock: false });
+  assert.equal(isTacticalPaused(), false);
+  assert.equal(isTacticalSimPaused(), true);
+
+  enterTacticalPause({ online: false });
+  setInspectPauseHold(false);
+  assert.equal(isTacticalPaused(), true);
+  assert.equal(isTacticalSimPaused(), true);
+
+  exitTacticalPause({ relock: false });
+  assert.equal(isTacticalSimPaused(), false);
 });

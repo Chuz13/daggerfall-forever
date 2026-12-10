@@ -5,7 +5,7 @@
 import { injectEnhancedStyle, injectEnhancedFonts } from '../enhanced/enhancedStyle.js';
 import { registerOverlay } from '../enhanced/enhancedOverlays.js';
 import { holdCursor, requestLook } from '../../player/pointerLock.js';
-import { exitTacticalPause, enterTacticalPause, isTacticalPaused } from '../../player/tacticalPause.js';
+import { exitTacticalPause, enterTacticalPause, isTacticalPaused, setInspectPauseHold } from '../../player/tacticalPause.js';
 import { eventMeans } from '../input.js';
 import { renderBestiaryCard } from './bestiaryCard.js';
 import { recordBestiarySighting } from '../../systems/bestiary/bestiaryStore.js';
@@ -22,8 +22,12 @@ export function closeUnitInspect({ restorePause = true, relock = true } = {}) {
   cur.cleanup();
   if (restorePause && cur.returnToTacticalPause) {
     enterTacticalPause();
-  } else if (relock && cur.canvas) {
-    requestLook(cur.canvas);
+    setInspectPauseHold(false);
+  } else {
+    setInspectPauseHold(false);
+    if (relock && cur.canvas) {
+      requestLook(cur.canvas);
+    }
   }
   cur.onClose?.();
   return true;
@@ -63,6 +67,7 @@ export function openUnitInspect(opts) {
   if (!Number.isInteger(mt)) return null;
 
   if (_activeInspect) closeUnitInspect({ restorePause: false, relock: false });
+  setInspectPauseHold(true);
   if (isTacticalPaused()) exitTacticalPause({ relock: false });
 
   recordBestiarySighting(playerEntity, foe ?? ent, { regionIndex, day });
@@ -116,10 +121,10 @@ export function openUnitInspect(opts) {
   const relHold = holdCursor();
   const unreg = registerOverlay(() => closeUnitInspect());
   const onKey = (e) => {
-    if (eventMeans(e, 'InspectTarget')) {
+    if (eventMeans(e, 'Escape') || eventMeans(e, 'InspectTarget')) {
       e.preventDefault();
-      e.stopPropagation();
-      closeUnitInspect();
+      e.stopImmediatePropagation();
+      if (!e.repeat) closeUnitInspect();
     }
   };
   addEventListener('keydown', onKey, true);

@@ -9,10 +9,14 @@ import { rayDirFromScreen } from './tapRay.js';
 import { liveFoeTargets, liveFoeFor, pickActivatableHit } from './activate.js';
 
 let _active = false;
+let _inspectOpen = false;
 let _releaseCursor = null;
 const _listeners = new Set();
+const NO_WALL_COLLIDER = Object.freeze({ raycast: () => Infinity });
 
 export const isTacticalPaused = () => _active;
+export function setInspectPauseHold(open) { _inspectOpen = !!open; }
+export const isTacticalSimPaused = () => _active || _inspectOpen;
 
 export function onTacticalPauseChange(fn) {
   if (typeof fn !== 'function') return () => {};
@@ -79,7 +83,7 @@ export function bindTacticalPauseKeys({
       onInspect();
       return;
     }
-    if (_active && eventMeans(e, 'Escape')) {
+    if (_active && !_inspectOpen && eventMeans(e, 'Escape')) {
       e.preventDefault();
       e.stopPropagation();
       exitTacticalPause({ relock: true, canvas });
@@ -111,7 +115,7 @@ export function pickFoeAlongRay({
     if (t) resolvedTargets.push({ ...t, distance: maxDistance, reach: maxDistance, _foe: f });
   }
   if (!resolvedTargets.length) return null;
-  const hit = pickActivatableHit(eye, dir, resolvedTargets, collider);
+  const hit = pickActivatableHit(eye, dir, resolvedTargets, collider?.raycast ? collider : NO_WALL_COLLIDER);
   if (!hit) return null;
   const match = resolvedTargets.find((t) => t.key === hit.key);
   const foe = match?._foe ?? liveFoeFor(foes, hit.key, 'tp_foe');
@@ -129,8 +133,14 @@ export function pickFoeAtScreenPoint(clientX, clientY, {
   maxDistance = 45,
 } = {}) {
   if (!canvas || !proj || !view || !eye) return null;
-  const rect = viewportRect ?? { x: 0, y: 0, w: canvas.clientWidth || canvas.width, h: canvas.clientHeight || canvas.height };
-  const dir = rayDirFromScreen(clientX, clientY, canvas, proj, view, rect);
+  const cr = typeof canvas.getBoundingClientRect === 'function'
+    ? canvas.getBoundingClientRect()
+    : { left: 0, top: 0, width: canvas.clientWidth || canvas.width, height: canvas.clientHeight || canvas.height };
+  const w = cr.width || canvas.clientWidth || canvas.width;
+  const h = cr.height || canvas.clientHeight || canvas.height;
+  const sx = clientX - cr.left;
+  const sy = clientY - cr.top;
+  const dir = rayDirFromScreen(sx, sy, w, h, proj, view, eye, viewportRect ?? null);
   if (!dir) return null;
   return pickFoeAlongRay({ eye, dir, foes, collider, maxDistance });
 }
