@@ -2694,8 +2694,14 @@ export class Renderer {
     lane = lane ?? null;
     if (lane === this._lane) return;
     if (lane) {
-      if (!this._laneSet || this._laneSet.key !== lane.key) this._laneSet = this._buildWorldSet(lane);
-      this._installWorldSet(this._laneSet);
+      this._laneSets ??= new Map();
+      let set = this._laneSets.get(lane.key);
+      if (!set) {
+        set = this._buildWorldSet(lane);
+        this._laneSets.set(lane.key, set);
+      }
+      this._laneSet = set;
+      this._installWorldSet(set);
     } else {
       this._installWorldSet(this._classicSet);
     }

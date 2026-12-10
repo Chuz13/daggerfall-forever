@@ -49,7 +49,7 @@ import { registerModSaveData } from '../systems/modSaveData.js';
 import { REALM_ACT_TRANSIENT } from '../systems/realmSaves.js';   // REZ-BLOODLINE AUDIT R1: a Resurrect's ask the realm never heard
 import { t } from '../systems/textManager.js';   // REZ-BLOODLINE AUDIT R1: the fallen told in their own language (L10N4)
 import { repairItemLists } from '../systems/save/save.js';   // ITEM-WALK B: the load's item repairs, on what leaves the line's record
-import { rollStats, rollSkills, spendPoolLowest, STAT_KEYS_ORDER } from '../systems/chargen.js';
+import { rollStats, rollSkills, spendPoolLowest, spendSkillPoolLowest, STAT_KEYS_ORDER } from '../systems/chargen.js';
 import { LEVELING_CLASSIC } from '../systems/oblivionLeveling.js';
 import { pickHeirloom, markHeirloom, mintRemainsItem, isRemainsItem, isHeirloom, attuneHeirloom, blessingOf, blessedIn, remainsGoldOf, REMAINS_LIST, BLESSING_POINTS } from '../systems/legacy/heirloom.js';
 import { SKILL_NAMES } from '../systems/skills.js';
@@ -1104,15 +1104,15 @@ export function createLegacyHost(deps) {
     if (!career) return null;
     const { stats, bonusPool } = rollStats(career, rng);
     spendPoolLowest(stats, STAT_KEYS_ORDER, bonusPool);
-    const { skills, groupPools } = rollSkills(career, rng);
-    spendPoolLowest(skills, career.primarySkills, groupPools.primary);
-    spendPoolLowest(skills, career.majorSkills, groupPools.major);
-    spendPoolLowest(skills, career.minorSkills, groupPools.minor);
+    const { skills, customSkills, groupPools } = rollSkills(career, rng);
+    spendSkillPoolLowest(skills, customSkills, career.primarySkills, groupPools.primary);
+    spendSkillPoolLowest(skills, customSkills, career.majorSkills, groupPools.major);
+    spendSkillPoolLowest(skills, customSkills, career.minorSkills, groupPools.minor);
     const values = bornValues(p, { stats, skills });
     const parent = p.parents.length ? personOf(family, p.parents[0]) : null;
     return {
       name: fullNameOf(p.given, p.surname), gender: p.gender, race: p.race, raceId: p.raceId, faceIndex: p.face,
-      careerIndex: p.careerIndex, career, stats: values.stats, skills: values.skills, isCustom: custom, customReps: null,
+      careerIndex: p.careerIndex, career, stats: values.stats, skills: values.skills, customSkills, isCustom: custom, customReps: null,
       biographyEffects: [], reflexes: BORN_REFLEXES, factionDict,
       backStory: [`${parent ? `Child of ${fullNameOf(parent.given, parent.surname)}, of` : 'Of'} the house${houseWord(family.surname) ? ` of ${houseWord(family.surname)}` : ''}.`],   // LEGACY-NAME
       levelingSystem: p.leveling ?? LEVELING_CLASSIC,

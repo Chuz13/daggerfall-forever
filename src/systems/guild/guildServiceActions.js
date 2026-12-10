@@ -243,7 +243,12 @@ export function donate(entity, store, divineFactionId, amount, rolls = Math.rand
   const rep = Math.abs(getReputation(store, divineFactionId));
   const chance = Math.trunc((2 * amount) / Math.max(rep, 1)) + 1;
   const raised = Math.floor(rolls() * 100) < chance;
-  if (raised) changeReputation(store, divineFactionId, 1, false);
+  if (raised) {
+    changeReputation(store, divineFactionId, 1, false);
+    if (divineFactionId !== 240 && getReputation(store, 240) < 0) {
+      changeReputation(store, 240, 1, false);
+    }
+  }
   notifyApotheosisEvent('templeDonation', { entity, divineFactionId, amount });
   return { kind: 'thanks', textId: DONATION_THANKS_ID, amount, chance, raised };
 }

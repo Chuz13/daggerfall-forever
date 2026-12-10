@@ -122,7 +122,7 @@ import { EnemySoundSource, acuteHearingMultiplier } from '../characters/enemy/en
 import { flashPlayerDamage } from '../ui/damageFlash.js';   // AUDIT 24 (wave 39): ShowPlayerDamage   // AUDIT 24 (wave 38): EnemyDeath's one home
 import { bloodAtlas } from '../combat/blood/bloodArt.js';
 import { onPlayerMeleeSwing, onPlayerDamagedFrom, onFoeBackstabSwing, takePlayerHitMeta } from '../combat/combatFeel.js';
-import { resolveIncomingBlock, performShove, resolveFoeTelegraphGlint } from '../combat/activeBlock.js';
+import { resolveIncomingBlock, willParryIncoming, performShove, resolveFoeTelegraphGlint } from '../combat/activeBlock.js';
 import { EQUIP_SLOTS } from '../systems/equip.js';
 import { mwViewThirdPerson } from '../player/mwView.js';
 import { puppetLead } from './puppetLead.js';   // DESYNC-ZERO: a moving puppet leads its last word
@@ -1454,38 +1454,27 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     const mid = [f.ai.feet[0], f.ai.feet[1] + 0.9, f.ai.feet[2]];
     if (blowConnects(f.ai, meleeHitConnects(f.ai._dist, f.ai.inSight, withinYaw(f.ai.yaw, hdx, hdz, MELEE_HIT_YAW_DEG)))) {   // TACT4: a telegraphed blow's shape decides, not the reach
       tallySkill(playerEntity, SKILLS.Dodging, 1);
-      const dmg = blowScaled(f.ai, partyHit(calculateAttackDamage(f.entity, playerEntity, {
-        weapon: wpn,
-        // AUDIT 24 (wave 30): THE SPECIAL-ATTACK RIDER, which this
-        // pool never passed. FormulaHelper's monster branch calls
-        // OnMonsterHit on every hit that lands damage
-        // (FormulaHelper.cs:660-662), and it is the ONLY door to
-        // rat/bat/zombie/mummy disease, spider and giant scorpion
-        // paralysis, and the nymph/lamia fatigue drain. The
-        // dungeon host has passed it since S18; above ground the
-        // whole table was inert, so no exterior encounter could
-        // infect, paralyse or drain the player - the encounter
-        // tables mint rats, giant bats, spiders, scorpions,
-        // zombies, mummies, nymphs and lamias by day and by
-        // night. (The arrow and city-watch paths correctly do NOT
-        // pass it: DFU calls it only in the weaponless MONSTER
-        // arm, never for a weapon hit or an EnemyClass attacker.)
-        onMonsterHit: (att, tgt, hit) => onMonsterHit(att, tgt, hit, {
-          currentDay: Math.floor(currentMinute() / MINUTES_PER_DAY), sinks: playerSinks, rolls,
-          regionIndex: regionIndex(),   // DISC10-D V3: the clan is the region's, read at the turn from where the bite was taken
-          readySpell: (index) => {   // S19: SetReadySpell(spell, true) - the spider/scorpion's classic spell 66; DEX4b: a mod's riders' spells
-            const sp = spellsByIndex?.()?.get(index);
-            if (sp) castSpellFrom(f, sp, playerFeet, true);
-          },
-        }),
-        onInflictPoison: (att, tgt, pt) => inflictPoison(playerEntity, pt, false, { currentMinute: Math.floor(currentMinute()) }),
-        say,
-      }), f));   // PSCALE1: harder for the party beside me; TACT4: a telegraphed blow's weight
-      // AUDIT 24 (wave 39): EnemyAttack.cs:406 -
-      // `PlayerObject.SendMessage("RemoveHealth", damage)` - which
-      // is ShowPlayerDamage.Flash's trigger. An enemy's BLOW
-      // flashes the screen; the poison it carries does not.
-      // PSCALE1: `dmg` is the blow already weighed for the party beside me (partyHit, where it is declared above).
+      const deferredMonsterHits = [];
+      const deferredPoisons = [];
+      const _willParry = willParryIncoming({
+        attackerPos: f.ai.feet,
+        playerPos: playerFeet,
+        playerYaw: viewYaw(),
+        playerEntity,
+      });
+      const prevSpareGear = playerEntity.spareGear;
+      if (_willParry) playerEntity.spareGear = true;
+      let dmg = 0;
+      try {
+        dmg = blowScaled(f.ai, partyHit(calculateAttackDamage(f.entity, playerEntity, {
+          weapon: wpn,
+          onMonsterHit: (att, tgt, hit) => deferredMonsterHits.push([att, tgt, hit]),
+          onInflictPoison: (att, tgt, pt) => deferredPoisons.push(pt),
+          say,
+        }), f));   // PSCALE1: harder for the party beside me; TACT4: a telegraphed blow's weight
+      } finally {
+        if (_willParry) playerEntity.spareGear = prevSpareGear;
+      }
       const hp0 = playerEntity.health;   // AUDIT TELL L8: what the blow did is what reached health
       const blk = resolveIncomingBlock({
         damage: dmg,
@@ -1503,20 +1492,38 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         say,
         shake,
       });
+      if (blk.outcome !== 'parry') {
+        for (const [att, tgt, hit] of deferredMonsterHits) {
+          onMonsterHit(att, tgt, hit, {
+            currentDay: Math.floor(currentMinute() / MINUTES_PER_DAY), sinks: playerSinks, rolls,
+            regionIndex: regionIndex(),
+            readySpell: (index) => {
+              const sp = spellsByIndex?.()?.get(index);
+              if (sp) castSpellFrom(f, sp, playerFeet, true);
+            },
+          });
+        }
+        for (const pt of deferredPoisons) {
+          inflictPoison(playerEntity, pt, false, { currentMinute: Math.floor(currentMinute()) });
+        }
+      }
       const finalDmg = blk.damage;
+      const appliedDmg = f._isSparring
+        ? Math.min(finalDmg, Math.max(0, (playerEntity.health ?? 1) - 1))
+        : finalDmg;
       if (blk.outcome === 'parry') {
         // Timed parry: 0 damage, foe staggered
       } else if (blk.outcome === 'block') {
-        if (finalDmg > 0) {
-          onPlayerHurt?.(finalDmg, wpn);
-          flashPlayerDamage(finalDmg);
-          onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: finalDmg, maxHealth: playerEntity.maxHealth });
+        if (appliedDmg > 0) {
+          onPlayerHurt?.(appliedDmg, wpn);
+          flashPlayerDamage(appliedDmg);
+          onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: appliedDmg, maxHealth: playerEntity.maxHealth });
         }
       } else {
-        if (finalDmg > 0) {
-          onPlayerHurt?.(finalDmg, wpn);
-          flashPlayerDamage(finalDmg);
-          onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: finalDmg, maxHealth: playerEntity.maxHealth });
+        if (appliedDmg > 0) {
+          onPlayerHurt?.(appliedDmg, wpn);
+          flashPlayerDamage(appliedDmg);
+          onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: appliedDmg, maxHealth: playerEntity.maxHealth });
         }
         // C2-slice (combat-9): a connected attack that LOST the
         // roll rings the miss sound (ApplyDamageToPlayer's else)
@@ -1958,6 +1965,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       f.questBehaviour?.update();
       if (f._keptTag || f.questBehaviour) keptKillTick(f);   // KEPT-KILL: and a foe kept on a partner's word says its fall; DESYNC-ZERO: and my quest's own
       if (f.dead) continue;
+      const _chronoScale = chronoTimeScale(f.entity);
       if (!f.puppet && f.entity.bossWrathFrom != null && bossTraitsTick(f.entity, _bossS) === 'wrath') say?.(bossWrathLine(foeTitle(f.entity, enemyDisplayName(f.mobileType)) ?? ''));   // AUDIT WORLD-EVENTS L2-5: a wrath come due turns on its own clock, struck or not
       // WORLD6b: a PUPPET - posed by its owner's stream (the feet eased toward the streamed feet, a far jump snapped, the
       // yaw set), the walk while the streamed feet move, the hurt one-shot after a health drop, the strike edge once
@@ -2092,7 +2100,6 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       // action at all (EnemyMotor.cs:464-466 + :267-269,
       // EnemyAttack.cs:59-61), not merely no anim intent.
       const _fPaused = !!(f.mobile?.isPlayingOneShot() && f.mobile.oneShotPauseActionsWhilePlaying());
-      const _chronoScale = chronoTimeScale(f.entity);
       if (groundStands && !groundStands(f.ai.feet[0], f.ai.feet[2])) f.ai.holdFrame(); else f.ai.update(foeFrameDt(dt) * _chronoScale, playerFeet, _armed(f, senses), _fParalyzed, _fPaused);   // FALL-HOLD: no ground built under it - held, not stepped; FOE-CATCHUP: three steps a frame at most
       if (f.entity?.apotheosisAvatar && !f.dead && f.ai) {
         const avNowMs = Date.now();

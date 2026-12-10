@@ -584,6 +584,7 @@ import { gateLandingFor, courtRing, courtArena, courtArenaAt, courtToDungeon, co
 import { isMainStoryDungeon } from '../world/dungeon/dungeonTextures.js';   // SPAWNED-DUNGEONS1: the main story's own dungeons are never cloned
 import { nearestSafeLocation, nearestSafeLocationAnywhere, respawnFlavorText, reviveForPlay, undergroundWakeSpot, undergroundWakeText, rollOfflineRespawnHours, timePassedText, offlineRespawnOn, liftZeroedStats } from '../systems/deathRespawn.js';   // D-ONLINE1: online, a death respawns instead of ending the run   // X-slice; the rest refusal raises the alert and asks the RESTING variant, the townsfolk idle the STRICT one; the catch-up loop's watch arm
 import { restorePlayer, resolvePendingSpells, restoreSessionState, dungeonPixelFor, registerPlayerRestoreHook } from '../systems/save/save.js';   // P-slice: the above-ground quicksave; B4: the ONE quest+talk composer
+import { setCorpseClockReader } from './corpseMarker.js';
 import { OFFLINE_BOOT_PIXEL_STUB, shouldSkipBootStartBuild, needsArenaTraceForSave, saveNeedsCsaPreload, fastOfflineBootOn } from '../systems/save/offlineLoadFast.js';
 import { createBootProfiler, recordQuickLoadProfile, formatBootProfile, recordIndexPhases, recordInitPhases, recordTeleportProfile, setProfileTag, getProfileTag } from '../systems/save/bootProfiler.js';
 import { loadSlot, quickLoadSlot, lastSaveKey, mostRecentRestorable, QUICK_SAVE_NAME, capturePendingScreenshot, exitAutosaveNames, enumerateSaves, onSlotSaved, onSlotLoaded, slotLoaded } from '../systems/save/saveSlots.js';   // SAV4: the quicksave is a SLOT named QuickSave (SaveLoadManager.QuickSave/QuickLoad); SS1: the shot arms at save and lands at frame end   // ONLINE-AUTOSAVE1: saveKeysOfCharacter/saveInfoOf - every slot this character already has, kept in sync on an online exit too
@@ -7069,6 +7070,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   });
 
   setForceDeathHook(forcePlayerDeath);
+  setCorpseClockReader(() => Math.floor(worldMinutes()));
   registerPlayerRestoreHook(() => { cancelTacticalConsume(); resetActiveBlock(); });
 
   let _lichRespawning = false;
@@ -13227,7 +13229,7 @@ export async function bootWorld(canvas, renderer, params, status) {
    *  them, and so does the broker fan-out below - one set of doors per
    *  entity, exactly as one EntityEffectManager per entity. */
   const foeSinks = (g, fromPlayer = true) => ({   // AUDIT WORLD6b-iii(a) B2: the provenance the engine hands (AUDIT WORLD2 B7: a foe's spell is not the player's blow) - this host ignored it, so an enemy blast over a puppet went to its owner as MY hit
-    hurt: (n, o) => { const fp = o?.fromPlayer ?? fromPlayer; if (n > 0) { if (fp && (typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.isCriminalTarget(g)) { setCrimeCommitted(playerEntity, CRIMES.Assault); _crimeResponse(); } (g._encounter ? exteriorFoes.damageFoe(g, n, player.pos, null, { fromPlayer: fp, kind: 'spell', whole: !!o?.whole, round: !!o?.round, element: o?.element ?? null }) : cityGuards.hurtGuard(g, n, player.pos, null, { fromPlayer: fp, kind: 'spell', round: !!o?.round })); } },   // RVN3: a landing's element (its weakness's weight)   // AUDIT 68 review: a round's tick says whose it is (effects.js runEffectRound), as the dungeon's sink reads it   // X-slice: route by pool
+    hurt: (n, o) => { const fp = o?.fromPlayer ?? fromPlayer; if (n > 0) { if (fp && (typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.isCriminalTarget(g)) { if (!playerEntity.crimeCommitted) setCrimeCommitted(playerEntity, CRIMES.Assault); _crimeResponse(); } (g._encounter ? exteriorFoes.damageFoe(g, n, player.pos, null, { fromPlayer: fp, kind: 'spell', whole: !!o?.whole, round: !!o?.round, element: o?.element ?? null }) : cityGuards.hurtGuard(g, n, player.pos, null, { fromPlayer: fp, kind: 'spell', round: !!o?.round })); } },   // RVN3: a landing's element (its weakness's weight)   // AUDIT 68 review: a round's tick says whose it is (effects.js runEffectRound), as the dungeon's sink reads it   // X-slice: route by pool
     heal: (n) => { if (!(n > 0)) return; if (g._encounter) exteriorFoes.healFoe(g, n); else g.entity.health = Math.min(g.entity.maxHealth ?? Infinity, g.entity.health + n); },   // AUDIT PSCALE1 DOORS-5: an encounter foe's heal through its pool, weighed as its damage is
     drainMagicka: (n) => { if (n > 0) g.entity.magicka = Math.max(0, (g.entity.magicka ?? 0) - n); },
     restoreMagicka: (n) => { if (n > 0) g.entity.magicka = Math.min(g.entity.maxMagicka ?? Infinity, (g.entity.magicka ?? 0) + n); },
@@ -37505,15 +37507,18 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
           onInflictPoison: (att, tgt, pt) => inflictPoison(playerEntity, pt, false, { currentMinute: Math.floor(playerTicker.ownMinutes) }),
           say: (l) => townTalk.say(l),
         }), shooter) : 0;   // PSCALE1: a shared archer's arrow, harder for the party beside me
-        if (dmg > 0) {
-          hurtPlayer(playerEntity, dmg);
+        const appliedArrowDmg = shooter?._isSparring
+          ? Math.min(dmg, Math.max(0, (playerEntity.health ?? 1) - 1))
+          : dmg;
+        if (appliedArrowDmg > 0) {
+          hurtPlayer(playerEntity, appliedArrowDmg);
           audio.playOneShot(hitSoundFor(m.weapon), PLAYER_HIT_VOLUME);   // AUDIT 58: PlayerFootsteps.cs:330-344 - the blow that lands ON the player is volumeScale 1, not EnemySounds' 1.1
           // AUDIT 24 (wave 46): an arrow reaches the player through
           // BowDamage -> ApplyDamageToPlayer -> SendDamageToPlayer,
           // the same door as a blow, so it owes the flash and the cry
           // too. This site had the sound and neither of the others.
-          flashPlayerDamage(dmg);   // BA1: RemoveHealth carries the amount
-          playPlayerVoice(audio, playerPainVoice(playerEntity, dmg));
+          flashPlayerDamage(appliedArrowDmg);   // BA1: RemoveHealth carries the amount
+          playPlayerVoice(audio, playerPainVoice(playerEntity, appliedArrowDmg));
           surfacePlayer();
         } else playerBlowCameToNothing(playerEntity);   // AUDIT FINAL F10: an arrow weighed to nothing for the party is the door's word too
         addItem(playerEntity.items, bowDamageArrow());   // BowDamage: the arrow is recoverable from the target; MAC-N1: minted, not a bare literal
@@ -37626,7 +37631,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
         // response; wandering guard NPC -> Assault + conversion with
         // the swing carried onto the fresh foe).
         const lookFwd = [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)];
-        const guardHitSound = (g) => { if ((typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.isCriminalTarget(g)) { setCrimeCommitted(playerEntity, CRIMES.Assault); _crimeResponse(); } audio.play3d(hitSoundFor(weaponRig.playerWeapon.strikingWeapon), g.ai.feet, ENEMY_HIT_VOLUME, { maxDistance: 16 }); };   // DISC10-E: PlayHitSound(currentRightHandWeapon) (WeaponManager.cs:563-566) - the hand's item, never the claws marker
+        const guardHitSound = (g) => { if ((typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.isCriminalTarget(g)) { if (!playerEntity.crimeCommitted) setCrimeCommitted(playerEntity, CRIMES.Assault); _crimeResponse(); } audio.play3d(hitSoundFor(weaponRig.playerWeapon.strikingWeapon), g.ai.feet, ENEMY_HIT_VOLUME, { maxDistance: 16 }); };   // DISC10-E: PlayHitSound(currentRightHandWeapon) (WeaponManager.cs:563-566) - the hand's item, never the claws marker
         // AUDIT 23 (combat-4): the host-side double tallies are gone -
         // resolvePlayerHit runs DFU's tally arm itself.
         // DISC19-F / FB0929: under friendly protection the watch's pool
