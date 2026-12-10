@@ -6996,6 +6996,14 @@ export function createLivingSceneHost(deps) {
       pendingNotice = null;
       checkTimer = 0;
     },
+
+    /** Resets companion tracking across in-process save/load transitions. */
+    resetCompanionState() {
+      companionFoe = null;
+      companionId = null;
+      companionSpawning = false;
+      companionDisplayName = 'Adventurer';
+    },
   };
 }
 

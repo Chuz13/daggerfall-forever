@@ -35,6 +35,7 @@ import { sharedCartographySpell } from '../systems/party/partyMap.js';   // PART
 import { builtinChainSpells } from '../systems/spell/chainSpell.js';
 import { isTacticalPaused, isTacticalSimPaused, exitTacticalPause } from '../player/tacticalPause.js';
 import { closeUnitInspect } from '../ui/bestiary/inspectModal.js';
+import { clearAllCorpses } from '../systems/necromancy/corpseRegistry.js';
 import { chronomancyEnabled, builtinChronomancySpells } from '../systems/skills/builtinChronomancy.js';
 import { conjurationEnabled, builtinConjurationSpells } from '../systems/skills/builtinConjuration.js';
 import { expandedSpellsEnabled, builtinExpandedSpells } from '../systems/spell/builtinExpandedSpells.js';
@@ -8645,6 +8646,7 @@ export function createWorldModes(host) {
   async function enterInteriorCore(hit, entries, restore = null, entry = null) {   // INSTANCES: `entry` - the door's answer (enterBuildingDoor)
     closeUnitInspect({ restorePause: false, relock: false });
     exitTacticalPause({ relock: false });
+    clearAllCorpses();
     cancelTacticalConsume();
     const link = host.linkedBankCabin?.();
     if (!hit.sailingCabin && !restore && link && SHIP_INTERIOR_MAP_IDS[link.type] === questSceneCtx?.()?.mapId) return host.enterLinkedBankCabin?.() ?? false;
@@ -9524,6 +9526,7 @@ export function createWorldModes(host) {
   function exitInteriorNow(landing = null) {
     closeUnitInspect({ restorePause: false, relock: false });
     exitTacticalPause({ relock: false });
+    clearAllCorpses();
     const leavingMiniDungeon = interiorMiniDungeon;
     const leavingMdDoor = exteriorDoor;
     const caravanOut = isCaravanRoom(interiorCabin);   // WAGONS1: out of the caravan's door, onto the ground behind it
@@ -10013,6 +10016,7 @@ export function createWorldModes(host) {
   async function tryEnterDungeon(hit, entries, { preferEnterMarker = false, fromLoad = false, holdOpen = false, entry = null, recorded = undefined } = {}) {
     closeUnitInspect({ restorePause: false, relock: false });
     exitTacticalPause({ relock: false });
+    clearAllCorpses();
     // INSTANCES (bible/11-Multiplayer/Instances.md): THE ENTRY IS DECIDED, NEVER ASKED HERE (the audit: a popup asked from
     // here answered "not entered" to a quest's transfer, which then stood the player at dungeon coordinates outside) - a
     // player's door hands its popup's answer (enterDungeonDoor); every other way in takes the door's rule
@@ -10800,6 +10804,7 @@ export function createWorldModes(host) {
   function exitDungeonNow() {
     closeUnitInspect({ restorePause: false, relock: false });
     exitTacticalPause({ relock: false });
+    clearAllCorpses();
     const wasApotheosisOrrery = isApotheosisOrrery(dungeonLoc);
     unleveledLootPreTransition();   // UL1: OnPreTransition (TransitionDungeonExterior) - and NO OnTransitionExterior here, bug for bug
     // PositionPlayerToDungeonExit, but for its height (TALL-DOOR, player/enterExit.js dungeonExitFeet); the camera faces the normal.
@@ -13558,7 +13563,7 @@ export function createWorldModes(host) {
    *  (SerializableEnemy.cs:205-218) - listed in `interiorFoeStands`
    *  so a later hot re-mount sees it exactly as
    *  Resources.FindObjectsOfTypeAll would. */
-  function restoreInteriorPools(saved, fromNative, yOffset = 0) {
+  async function restoreInteriorPools(saved, fromNative, yOffset = 0) {
     if (mode !== 'interior' || !saved) return;
     // AUDIT 63r F24: the arm itself is questFoeHost's, the ONE home
     // both hosts share (the exterior pool's load runs the same lines);
@@ -13568,8 +13573,10 @@ export function createWorldModes(host) {
       if (b) interiorFoeStands.push(b);
       return b;
     };
-    interiorFoes?.restoreWorld(saved.foes, fromNative, yOffset, { reviveQuestBehaviour, restandQuestFoe: (b, feet) => restandMendedQuestFoe(questBridge?.machine ?? null, interiorCtx, b, feet, INTERIOR_MARKER_FEET_LIFT) });   // SEALED-SAVE (FIELD BUGS 2026-10-05c)
-    interiorGuards?.restoreWorld(saved.guards, fromNative, yOffset);
+    await Promise.all([
+      interiorFoes?.restoreWorld(saved.foes, fromNative, yOffset, { reviveQuestBehaviour, restandQuestFoe: (b, feet) => restandMendedQuestFoe(questBridge?.machine ?? null, interiorCtx, b, feet, INTERIOR_MARKER_FEET_LIFT) }),
+      interiorGuards?.restoreWorld(saved.guards, fromNative, yOffset),
+    ]);
   }
   /** U43-ii: the quest machine's popup, in EVERY modal mode. The
    *  dungeon arm was missing, so world.js's showQuestBox fell through
@@ -14227,6 +14234,7 @@ export function createWorldModes(host) {
     forceExitToExterior({ cacheScene = true, load = false } = {}) {
       closeUnitInspect({ restorePause: false, relock: false });
       exitTacticalPause({ relock: false });
+      if (mode !== 'exterior') clearAllCorpses();
       transitionGate.abort();   // AUDIT 68 X3-transition-build-race: a door build still in flight is abandoned, never published over this exit
       const wasInside = mode !== 'exterior';
       // JAN1: the pair the live rig holds, read before either teardown (a load overwrites it a moment later with the save's own)
@@ -14885,7 +14893,7 @@ export function createWorldModes(host) {
           _enemyRestoreInProgress = false;
         }
         if (mode === 'interior' && hasEnemyRecord && fromNative) {
-          restoreInteriorPools(saved, fromNative, yOffset);
+          await restoreInteriorPools(saved, fromNative, yOffset);
           if (interiorMiniDungeon?.site) {
             const siteId = interiorMiniDungeon.instanceId;
             const typeId = interiorMiniDungeon.typeId;
@@ -14929,7 +14937,7 @@ export function createWorldModes(host) {
           _enemyRestoreInProgress = false;
         }
         if (mode === 'interior' && hasEnemyRecord && fromNative) {
-          restoreInteriorPools(saved, fromNative, yOffset);
+          await restoreInteriorPools(saved, fromNative, yOffset);
           reattachCultInteriorGuardians(playerEntity, interiorBuilding, homeTownOf(interiorBuilding), interiorFoes, { say, nowMinutes: Math.floor(worldMinutes()) });
         }
         return mode === 'interior';

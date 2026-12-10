@@ -74,10 +74,12 @@ const NEGATIVE_REBIRTH_EFFECT_KINDS = new Set([
   'drainAttribute',
   'drainSkill',
   'paralyze',
-  'silence',
+  'silenced',
   'continuousDamage',
   'continuousDamageSpellPoints',
   'continuousDamageFatigue',
+  'transferHealth',
+  'transferAttribute',
 ]);
 
 let _activePlayerRef = null;
@@ -512,6 +514,13 @@ export function reconstituteAscendedGod(entity, options = {}) {
     for (const eff of entity.activeEffects) {
       if (eff && NEGATIVE_REBIRTH_EFFECT_KINDS.has(eff.kind)) {
         eff.ended = true;
+      }
+    }
+  }
+  if (entity.stats && typeof entity.stats === 'object') {
+    for (const k of Object.keys(entity.stats)) {
+      if (typeof entity.stats[k] === 'number' && entity.stats[k] <= 0) {
+        entity.stats[k] = 1;
       }
     }
   }

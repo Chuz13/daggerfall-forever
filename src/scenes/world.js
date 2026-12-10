@@ -39,7 +39,8 @@ import { rollHoldFoes } from '../world/worldOfDaggerfall/wodPrivateersHold.js'; 
 import { rollLootRarity, pileSource, dungeonRarityTier, stampWonWeapons } from '../systems/loot/lootRarity.js';   // WOD3: LR1 over the camps' piles; SIGIL1: their weapons' sigils
 import { revenantToReturn, revenantSpawnOptions, revenantPresence, takeRevenantNotice, revenantSay, releaseRevenantStand, revenantRecord, revenantMomentEvent, revenantRumor, revenantMapMarks, revenantHuntEntries, revenantTakes, revenantFelled, revenantFelledEvent, revenantRoutSweep, revenantRoutedEvent, revenantWarnEvent, revenantBetrayEvent, forgetLastSlew, killerOf as revenantKillerOf, inheritRevenant } from '../systems/revenant/revenant.js';   // REVENANT: who comes back, and what the player is told
 import { endPlayerFights, playerHarmMark, playerHarmedWithin } from '../systems/harmMark.js';   // RVN10 (bible/12-Enhanced-AI/Feud-Arc.md 21.2): a respawn's jump is no flight
-import { isTacticalConsuming, stepTacticalConsume, TACTICAL_CONSUME_HARM_TAIL_MS } from '../combat/tacticalConsume.js';
+import { isTacticalConsuming, stepTacticalConsume, cancelTacticalConsume, TACTICAL_CONSUME_HARM_TAIL_MS } from '../combat/tacticalConsume.js';
+import { resetActiveBlock } from '../combat/activeBlock.js';
 import { DEVOTED } from '../systems/revenant/revenantFeud.js';   // RVN11 (Feud-Arc.md 22.1): a Devoted one's wait between warnings
 import { SKY_CLEAR } from '../render/renderer.js'; import { centreFromFeet } from '../characters/enemy/enemyAnchor.js';   // REVIEW 2026-09-05: one line, so the cites below it hold
 import { Arch3dFile } from '../formats/arch3dFile.js';
@@ -111,7 +112,15 @@ import { SeasonHelper } from '../systems/seasonsIliacBay.js';   // SIB1: Seasons
 import { loadSeasonsTextures, seasonsInstalled } from '../systems/seasonsIliacBayAssets.js';   // SIB1: its textures, from the player's own copy of the mod
 import { createSeasonReskin } from '../world/seasonReskin.js';
 import { farFlatVisibleAt } from '../world/flatDistance.js';   // MAC1: the far rings draw the trees and the flats that move, and nothing small   // ROAD-H H3: which pixels a season re-skin rebuilds - RefreshLoadedNatureBatches' per-batch decision, per KEY
-import { updateCityGate } from '../world/city/cityGate.js';   // AUDIT 64 F14: DaggerfallCityGate
+import { updateCityGate, CITY_GATE_CLOSED_MODEL_ID } from '../world/city/cityGate.js';   // AUDIT 64 F14: DaggerfallCityGate
+import {
+  isCityGateQuarantined,
+  getQuarantineReliefPostInfo,
+  resolveQuarantineGateCheck,
+  grantQuarantinePass,
+  hasQuarantinePass,
+  clearQuarantinePasses,
+} from '../systems/living/quarantineGate.js';
 import { targetAimPoint, missileAimDirection, isLocalPlayerTarget, PLAYER_TARGET } from '../characters/enemy/enemyTargets.js';   // AUDIT WORLD6b-iii(a) C3: the ONE aim law for an enemy missile (the peer's transform, mine otherwise); HCC: CollectThreats' `senses.Target == player`
 import { setupExteriorQuestStaticNpcs } from '../characters/exteriorNpcs.js';   // C2 / AUDIT 26: RMBLayout's street StaticNPCs; E3: their quest pass
 import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
@@ -451,6 +460,7 @@ import {
   getActiveWarForRegion,
   shouldInterruptFastTravelForWar,
   shouldTriggerChampionHunt,
+  clearApotheosisChampions,
 } from '../systems/apotheosis/apotheosisCore.js';
 import {
   conjurationEnabled,
@@ -572,8 +582,8 @@ import { withIndoorFloor, indoorSceneY, keepIndoorFloor } from '../net/peer/indo
 import { createPeerRange, peerRangeOf } from '../net/peer/peerRange.js';   // PEER-RANGE: the others drawn out to the distance on the Other players card
 import { gateLandingFor, courtRing, courtArena, courtArenaAt, courtToDungeon, courtBraziers, COURT_TEXT, COURT_FOG, LAVA_Y } from '../world/gate/gateArena.js';   // WB3b: the Burning Court's way home, its ring and its words   // WB2: the gate's countdown over the screen, near it
 import { isMainStoryDungeon } from '../world/dungeon/dungeonTextures.js';   // SPAWNED-DUNGEONS1: the main story's own dungeons are never cloned
-import { nearestSafeLocation, nearestSafeLocationAnywhere, respawnFlavorText, reviveForPlay, undergroundWakeSpot, undergroundWakeText, rollOfflineRespawnHours, timePassedText, offlineRespawnOn } from '../systems/deathRespawn.js';   // D-ONLINE1: online, a death respawns instead of ending the run   // X-slice; the rest refusal raises the alert and asks the RESTING variant, the townsfolk idle the STRICT one; the catch-up loop's watch arm
-import { restorePlayer, resolvePendingSpells, restoreSessionState, dungeonPixelFor } from '../systems/save/save.js';   // P-slice: the above-ground quicksave; B4: the ONE quest+talk composer
+import { nearestSafeLocation, nearestSafeLocationAnywhere, respawnFlavorText, reviveForPlay, undergroundWakeSpot, undergroundWakeText, rollOfflineRespawnHours, timePassedText, offlineRespawnOn, liftZeroedStats } from '../systems/deathRespawn.js';   // D-ONLINE1: online, a death respawns instead of ending the run   // X-slice; the rest refusal raises the alert and asks the RESTING variant, the townsfolk idle the STRICT one; the catch-up loop's watch arm
+import { restorePlayer, resolvePendingSpells, restoreSessionState, dungeonPixelFor, registerPlayerRestoreHook } from '../systems/save/save.js';   // P-slice: the above-ground quicksave; B4: the ONE quest+talk composer
 import { OFFLINE_BOOT_PIXEL_STUB, shouldSkipBootStartBuild, needsArenaTraceForSave, saveNeedsCsaPreload, fastOfflineBootOn } from '../systems/save/offlineLoadFast.js';
 import { createBootProfiler, recordQuickLoadProfile, formatBootProfile, recordIndexPhases, recordInitPhases, recordTeleportProfile, setProfileTag, getProfileTag } from '../systems/save/bootProfiler.js';
 import { loadSlot, quickLoadSlot, lastSaveKey, mostRecentRestorable, QUICK_SAVE_NAME, capturePendingScreenshot, exitAutosaveNames, enumerateSaves, onSlotSaved, onSlotLoaded, slotLoaded } from '../systems/save/saveSlots.js';   // SAV4: the quicksave is a SLOT named QuickSave (SaveLoadManager.QuickSave/QuickLoad); SS1: the shot arms at save and lands at frame end   // ONLINE-AUTOSAVE1: saveKeysOfCharacter/saveInfoOf - every slot this character already has, kept in sync on an online exit too
@@ -3976,15 +3986,20 @@ export async function bootWorld(canvas, renderer, params, status) {
   };
   setLivingQuestSitesProvider(() => {
     const out = [];
-    for (const q of questBridge?.machine?.quests?.() ?? []) {
-      if (!q || q.questSuccess || q.isComplete) continue;
-      for (const p of Object.values(q.places ?? {})) {
-        if (p?.mapId != null) {
+    const qMap = questBridge?.machine?.quests;
+    const quests = qMap instanceof Map ? qMap.values() : (typeof qMap === 'function' ? qMap() : []);
+    for (const q of quests ?? []) {
+      if (!q || q.questSuccess || q.questComplete) continue;
+      const isMainQuest = Boolean(q.isMainStory || String(q.questName || '').startsWith('S0000'));
+      const resIter = q.resources instanceof Map ? q.resources.values() : Object.values(q.resources ?? {});
+      for (const r of resIter) {
+        const sd = r?.isPlace ? r.siteDetails : r;
+        if (sd?.mapId != null) {
           out.push({
-            mapId: p.mapId,
-            locationId: p.mapId,
-            regionIndex: p.regionIndex ?? (_musicLoc?.regionIndex ?? 0),
-            isMainQuest: Boolean(q.isMainStory || String(q.questName || '').startsWith('S0000')),
+            mapId: sd.mapId,
+            locationId: sd.mapId,
+            regionIndex: sd.regionIndex ?? (_musicLoc?.regionIndex ?? 0),
+            isMainQuest,
           });
         }
       }
@@ -5125,10 +5140,12 @@ export async function bootWorld(canvas, renderer, params, status) {
   }
   const tickCityGates = (minute) => {
     const night = isNight(minute);
+    const nowMin = Math.floor(playerTicker.ownMinutes);
     for (const p of built.values()) {
       const gateRegion = maps?.getRegionIndexAt ? (maps.getRegionIndexAt(p.px, p.py) ?? null) : null;
+      const quarantinePass = gateRegion != null && hasQuarantinePass(gateRegion, nowMin);
       for (const g of p.cityGates ?? []) {
-        if (!updateCityGate(g.gate, night, { region: gateRegion })) continue;
+        if (!updateCityGate(g.gate, night, { region: gateRegion, quarantinePass })) continue;
         const m = g.meshes.get(g.gate.modelId);
         if (!m) continue;
         g.entry.gpu = m.gpu;
@@ -7052,8 +7069,14 @@ export async function bootWorld(canvas, renderer, params, status) {
   });
 
   setForceDeathHook(forcePlayerDeath);
+  registerPlayerRestoreHook(() => { cancelTacticalConsume(); resetActiveBlock(); });
 
+  let _lichRespawning = false;
   setLichCemeteryRespawnHook((entity) => {
+    if (_lichRespawning) return null;
+    _lichRespawning = true;
+    computeEntityMods(entity);
+    liftZeroedStats(entity);
     endPlayerFights();
     player.stopAutorun();
     wagonRiders?.leave();
@@ -7072,6 +7095,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     const atPixel = playerTravelPixel();
     const cemetery = findNearestCemetery(atPixel, maps, worldPlaces);
     if (!cemetery) {
+      _lichRespawning = false;
       console.warn('[necro] no cemetery found; lich reconstituted at current position');
       return null;
     }
@@ -7090,6 +7114,8 @@ export async function bootWorld(canvas, renderer, params, status) {
         townTalk.say(t('necro.respawnAtCemetery', 'A month has passed. Your undead essence reconstitutes in a nearby cemetery.'));
       } catch (err) {
         console.error('[necro] teleport error on lich cemetery respawn:', err);
+      } finally {
+        _lichRespawning = false;
       }
     }, 0);
 
@@ -7131,7 +7157,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     direnniSiege?.onModeOrWorldChange?.();
     if (exteriorFoes?.foes) {
       for (const f of [...exteriorFoes.foes]) {
-        if (f && !f.dead && !f._gone && !f.companion && !f.allied && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
+        if (f && !f.dead && !f._gone && !f.companion && !f.allied && !f.questBehaviour && !f.isQuestFoe && !f.entity?.apotheosisAvatar && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
           exteriorFoes.removeFoe?.(f);
         }
       }
@@ -7139,7 +7165,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     const iFoes = modes?.interiorFoes;
     if (iFoes?.foes) {
       for (const f of [...iFoes.foes]) {
-        if (f && !f.dead && !f._gone && !f.companion && !f.allied && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
+        if (f && !f.dead && !f._gone && !f.companion && !f.allied && !f.questBehaviour && !f.isQuestFoe && !f.entity?.apotheosisAvatar && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
           iFoes.removeFoe?.(f);
         }
       }
@@ -7147,7 +7173,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     const dCtx = modes?.dungeonCtx;
     if (dCtx?.foes) {
       for (const f of [...dCtx.foes]) {
-        if (f && !f.dead && !f._gone && !f.companion && !f.allied && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
+        if (f && !f.dead && !f._gone && !f.companion && !f.allied && !f.questBehaviour && !f.isQuestFoe && !f.entity?.apotheosisAvatar && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
           dCtx.removeFoe?.(f);
         }
       }
@@ -17095,7 +17121,12 @@ export async function bootWorld(canvas, renderer, params, status) {
       // above), and DFU's load path deregisters rather than
       // serializes it (:464).
       if ((modes?.mode ?? 'exterior') !== 'exterior') modes?.forceExitToExterior({ cacheScene: false, load: true });   // AUDIT REST II H1: a load, said - a Recall out of a dungeon passes cacheScene false too
+      _livingSceneHost?.resetCompanionState?.();
       _livingSceneHost?.clear();
+      clearApotheosisChampions();
+      clearQuarantinePasses();
+      cancelTacticalConsume();
+      resetActiveBlock();
       dismissAllMinions();
       clearAllUndeadMinions();
       _undeadMinionFoes.clear();
@@ -30909,7 +30940,19 @@ export async function bootWorld(canvas, renderer, params, status) {
     // CSA-J (the audit): the same-dungeon load's three doors - SaveLoadManager's OnStartLoad AHEAD of the save's player
     // (:1378, before the restore at :1497: Come Sail Away's StopSailing hands a lent ship back, and after the restore it
     // took the loaded character's own), the records, and OnLoad once the load has landed (:1554 - the boats' visibility)
-    modStartLoad: () => { crewAshore.clear(); clearSworn(); if (csaRuntime) csaCall(() => csaRuntime.OnStartLoad()); },   // AUDIT WK-P4: a same-dungeon load lifts the party first too, as worldQuickLoad does (AUDIT CC-A8)
+    modStartLoad: () => {
+      crewAshore.clear();
+      clearSworn();
+      clearApotheosisChampions();
+      clearQuarantinePasses();
+      cancelTacticalConsume();
+      resetActiveBlock();
+      dismissAllMinions();
+      clearAllUndeadMinions();
+      _undeadMinionFoes.clear();
+      clearAllCorpses();
+      if (csaRuntime) csaCall(() => csaRuntime.OnStartLoad());
+    },   // AUDIT WK-P4: a same-dungeon load lifts the party first too, as worldQuickLoad does (AUDIT CC-A8)
     modSaveLoad: (modData) => {
       restoreModSaveRecords(modData, csaModLoadFailed);
       if (FORK_FLAGS.ENABLE_MODS) {
@@ -35576,6 +35619,75 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
               // rather than a specific clicked headstone.
               if (!opened && getInteractionMode() === 'info' && _musicLocationType() === LOCATION_TYPES.Graveyard) {
                 townTalk.say(randomEpitaph());
+              }
+              if (!opened) {
+                const nowMin = Math.floor(playerTicker.ownMinutes);
+                const pf = walkMode ? player.pos : cam.pos;
+                let nearGateRegion = null;
+                for (const p of built.values()) {
+                  const reg = maps?.getRegionIndexAt ? (maps.getRegionIndexAt(p.px, p.py) ?? null) : null;
+                  if (reg == null || !isCityGateQuarantined(reg) || hasQuarantinePass(reg, nowMin)) continue;
+                  for (const g of p.cityGates ?? []) {
+                    if (g.gate?.modelId !== CITY_GATE_CLOSED_MODEL_ID) continue;
+                    const gt = g.translation?.();
+                    if (!gt) continue;
+                    const gx = gt[0] + (g.local?.[12] ?? 0);
+                    const gy = gt[1] + (g.local?.[13] ?? 0);
+                    const gz = gt[2] + (g.local?.[14] ?? 0);
+                    if (Math.hypot(pf[0] - gx, pf[1] - gy, pf[2] - gz) <= 7.5) {
+                      nearGateRegion = reg;
+                      break;
+                    }
+                  }
+                  if (nearGateRegion != null) break;
+                }
+                if (nearGateRegion != null) {
+                  const relief = getQuarantineReliefPostInfo(nearGateRegion, playerEntity);
+                  const grantPass = (msg) => {
+                    grantQuarantinePass(nearGateRegion, nowMin + 1440);
+                    tickCityGates(minuteNow());
+                    townTalk.say(msg);
+                  };
+                  const tryCheck = (method) => {
+                    const res = resolveQuarantineGateCheck({ playerEntity, method, regionIndex: nearGateRegion });
+                    if (res.cleanSuccess || res.luckSaved) {
+                      grantPass('The gate watch accepts your plea and unbars the quarantine gate for 24 hours.');
+                    } else {
+                      townTalk.say('The quarantine watch refuses entry.');
+                    }
+                  };
+                  const opts = [
+                    { code: 'Digit1', label: '1. Medical credentials (Medical)', action: () => tryCheck('medical') },
+                    { code: 'Digit2', label: '2. Magistrate appeal (Etiquette)', action: () => tryCheck('etiquette') },
+                    { code: 'Digit3', label: '3. Bribe watchman (150g)', action: () => {
+                      if ((playerEntity.goldPieces ?? 0) < 150) {
+                        townTalk.say('You do not have enough gold.');
+                        return;
+                      }
+                      playerEntity.goldPieces = Math.max(0, (playerEntity.goldPieces ?? 0) - 150);
+                      grantPass('The watchman pockets the gold and opens the quarantine gate.');
+                    } },
+                    { code: 'Digit4', label: '4. Slip past cordon (Stealth)', action: () => tryCheck('stealth') },
+                  ];
+                  if (relief) {
+                    opts.push({ code: 'Digit5', label: `5. Field healer cure (${relief.cureCostGold}g)`, action: () => {
+                      if ((playerEntity.goldPieces ?? 0) < relief.cureCostGold) {
+                        townTalk.say('You do not have enough gold.');
+                        return;
+                      }
+                      playerEntity.goldPieces = Math.max(0, (playerEntity.goldPieces ?? 0) - relief.cureCostGold);
+                      for (const a of playerEntity.activeEffects ?? []) {
+                        if (a && (a.kind === 'disease' || a.kind === 'poison')) a.ended = true;
+                      }
+                      computeEntityMods(playerEntity);
+                      townTalk.say('The field healer treats your ailments.');
+                    } });
+                  }
+                  townTalk.showOverlay(new ChoiceWindow({
+                    lines: ['The city is under plague quarantine. The gates are sealed by decree of the magistrate.'],
+                    options: opts,
+                  }));
+                }
               }
             }).catch((e) => console.error(e));
             }   // HT1: the torch arm's else

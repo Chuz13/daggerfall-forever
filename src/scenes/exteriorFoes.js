@@ -2944,6 +2944,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     entity.bossWardShown = undefined;
   }
   function restoreWorld(saved, fromNative, yOffset = 0, { reviveQuestBehaviour = null, restandQuestFoe = null } = {}) {
+    const pending = [];
     for (const sf of saved ?? []) {
       if (isRiteSite(sf.site)) continue;   // AUDIT WB12d (C5): a breach's faithful are never a save's - its circle stands its survivors again (scenes/riteHost.js)
       const [lx, lz] = fromNative(sf.nativeX, sf.nativeZ);
@@ -2957,7 +2958,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         ? (reviveQuestBehaviour(sf.questResource) ?? null) : null;
       // SEALED-SAVE (FIELD BUGS 2026-10-05c): a quest foe the host stands elsewhere (its marker moved since the save)
       const feet = (questBehaviour && restandQuestFoe?.(questBehaviour, [lx, sf.y + yOffset, lz])) || [lx, sf.y + yOffset, lz];
-      spawnFoe(sf.mobileType, feet, { gender: sf.gender, feetGiven: true, questBehaviour, placed: !!sf.placed, eliteFoe: sf.eliteFoe === true, champion: sf.champion ? championIndex(sf.champion) : null }).then((f) => {   // REVIEW 2026-09-05: the snapshot holds FEET - a flyer must not take the centre drop twice
+      pending.push(spawnFoe(sf.mobileType, feet, { gender: sf.gender, feetGiven: true, questBehaviour, placed: !!sf.placed, eliteFoe: sf.eliteFoe === true, champion: sf.champion ? championIndex(sf.champion) : null }).then((f) => {   // REVIEW 2026-09-05: the snapshot holds FEET - a flyer must not take the centre drop twice
         if (!restoredSummon(f, sf)) return;   // AUDIT RPT1026 F4: and loaded one - bare, its death's finds emptied (foeLootCap.js restoredSummon)
         if (typeof sf.site === 'string') f.site = sf.site;   // WOD7: a shared camp's foe keeps riding for its site
         if (sf.questMarker === true) f._questMarker = true;   // AUDIT (pre-merge) F1
@@ -2992,8 +2993,9 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         // :208-224). ai.flies needs no fixup - the pool re-reads
         // basics.behaviour every tick, DFU's live CanFly read.
         if (sf.specialTransformationCompleted && f.mobile) f.mobile.setSpecialTransformationCompleted();
-      }).catch((e) => console.error('[encounter] restore failed:', e?.message ?? e));
+      }).catch((e) => console.error('[encounter] restore failed:', e?.message ?? e)));
     }
+    return Promise.all(pending);
   }
   /** AR1: BowDamage's non-player arm (EnemyAttack.cs:134-148 with
    *  :303's bowAttack=true) - the host's arrow update calls this when

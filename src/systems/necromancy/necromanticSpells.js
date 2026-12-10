@@ -7,6 +7,11 @@
 
 import { FORK_FLAGS } from '../../config/forkFlags.js';
 import { getCorpse, consumeCorpse, corpsesNear, CORPSE_STATE, isHumanoidCorpse } from './corpseRegistry.js';
+
+const hasQuestLoot = (c) =>
+  typeof c?.hasQuestItem === 'function'
+    ? c.hasQuestItem()
+    : Array.isArray(c?.lootItems) && c.lootItems.some((it) => it?.questItem === true || it?.isQuestItem === true);
 import { canAffordUndead, removeUndeadMinion, calculateUndeadCapacity, usedUndeadPoints } from './undeadCapacity.js';
 import { spawnMinion, allSpawnedMinions, detonateMinion } from './minionController.js';
 import { skillValue, displaySkillValue, realSkillValue, SKILLS } from '../skills.js';
@@ -716,7 +721,7 @@ export function castAnimateDead(caster, targetCorpse, options = {}) {
       toVec3(targetCorpse);
     if (pos) {
       const near = corpsesNear(pos, 8);
-      corpse = near.find((c) => isHumanoidCorpse(c)) ?? null;
+      corpse = near.find((c) => isHumanoidCorpse(c) && !hasQuestLoot(c)) ?? near.find((c) => isHumanoidCorpse(c)) ?? null;
       if (!corpse && near.length > 0) sawNonHumanoid = true;
     }
     if (!corpse) {
@@ -727,7 +732,7 @@ export function castAnimateDead(caster, targetCorpse, options = {}) {
         toVec3(globalThis.__sceneContext?.getPlayerPos?.());
       if (casterPos) {
         const nearCaster = corpsesNear(casterPos, 10);
-        corpse = nearCaster.find((c) => isHumanoidCorpse(c)) ?? null;
+        corpse = nearCaster.find((c) => isHumanoidCorpse(c) && !hasQuestLoot(c)) ?? nearCaster.find((c) => isHumanoidCorpse(c)) ?? null;
         if (!corpse && nearCaster.length > 0) sawNonHumanoid = true;
       }
     }
@@ -889,7 +894,8 @@ export function castCorpseExplosion(caster, targetCorpse, options = {}) {
   // Strictly corpses: Find nearest viable unconsumed corpse within 2 meters from impact/search origin
   const corpseSearchRadius = Number(opts?.corpseSearchRadius) > 0 ? Number(opts.corpseSearchRadius) : 2.0;
   if ((!corpse || corpse.consumed) && searchOrigin) {
-    corpse = corpsesNear(searchOrigin, corpseSearchRadius)[0] ?? null;
+    const near = corpsesNear(searchOrigin, corpseSearchRadius);
+    corpse = near.find((c) => !hasQuestLoot(c)) ?? near[0] ?? null;
   }
 
   if (!corpse || corpse.consumed) {
@@ -1282,7 +1288,11 @@ export function castSutureCadaver(caster, targetCorpse = null, options = {}) {
     toVec3(globalThis.__sceneContext?.getPlayerPos?.()) ||
     [0, 0, 0];
 
-  const viable = corpsesNear(searchPos, radius);
+  const allViable = corpsesNear(searchPos, radius);
+  const viable = [
+    ...allViable.filter((c) => !hasQuestLoot(c)),
+    ...allViable.filter((c) => hasQuestLoot(c)),
+  ];
 
   if (viable.length < 3) {
     return {
@@ -1398,7 +1408,11 @@ export function castMassAnimateDead(caster, targetOrigin = null, options = {}) {
   }
 
   const nearby = corpsesNear(searchPos, radius).filter((c) => c && !c.consumed && c.corpseState);
-  const candidates = nearby.filter((c) => isHumanoidCorpse(c));
+  const hum = nearby.filter((c) => isHumanoidCorpse(c));
+  const candidates = [
+    ...hum.filter((c) => !hasQuestLoot(c)),
+    ...hum.filter((c) => hasQuestLoot(c)),
+  ];
   const raised = [];
   let failedChanceCount = 0;
   let stoppedByCapacity = false;

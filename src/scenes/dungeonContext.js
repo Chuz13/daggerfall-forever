@@ -1281,7 +1281,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
   let _restingSpots = null;
   const _dungeonId = dfLocation?.mapTableData?.mapId ?? dfLocation?.dungeon?.recordElement?.header?.locationId;
   const _dungeonRegion = dfLocation?.regionIndex ?? null;
-  const _isProtectedDungeon = Boolean(dfLocation?.name && isMainStoryDungeon(dfLocation.name));
+  const _isProtectedDungeon = Boolean(_dungeonId != null && isMainStoryDungeon(_dungeonId));
   const _livingCooldown = (_dungeonId && !_isProtectedDungeon) ? isDungeonInCooldown(_dungeonId, _dungeonRegion) : false;
   const _rawEnemies = dfLocation?.elite || _superTier || _direnniHard   // SD4a: a Super dungeon stands the Elite's three at every marker
     ? expandEliteEnemies(_layoutEnemies, {

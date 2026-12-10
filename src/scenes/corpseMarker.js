@@ -71,6 +71,7 @@ import { silverFindAt } from '../systems/silverFinds.js'; // SILVER-FINDS: a bod
 import { registerCorpse, getCorpse, canHarvestCorpseWithInventory, classifyCorpseEntityType } from '../systems/necromancy/corpseRegistry.js';
 import { hideOfFoe } from '../net/professionLaw.js';
 import { FORK_FLAGS } from '../config/forkFlags.js';
+import { worldMinutes } from '../systems/worldTick.js';
 
 /** ItemTemplates Arrow - the auto-pickup arm keys on it. */
 export const ARROW_TEMPLATE_INDEX = 131;
@@ -216,16 +217,24 @@ export function registerNecroCorpse(entity, opts = {}) {
     maxHealth: maxHp,
     position: [pos[0] ?? 0, pos[1] ?? 0, pos[2] ?? 0],
     sceneKey: opts?.sceneKey ?? 'world',
-    deathTimestamp: Date.now() / 1000,
+    deathTimestamp: Math.floor(worldMinutes()),
     lootItems: entity.items ?? [],
   });
   if (rec && entity) {
     entity._necroCorpseId = rec.id;
     entity._necroEntityType = entityType;
     if (opts?.foe) opts.foe._necroCorpseId = rec.id;
+    rec.hasQuestItem = () => Array.isArray(entity.items) && entity.items.some((it) => it?.questItem === true || it?.isQuestItem === true);
     rec.destroyCorpse = () => {
+      if (Array.isArray(entity.items)) {
+        const questItems = entity.items.filter((it) => it?.questItem === true || it?.isQuestItem === true);
+        if (questItems.length > 0) {
+          entity.items = questItems;
+          return;
+        }
+        entity.items.length = 0;
+      }
       entity.corpseDisabled = true;
-      if (Array.isArray(entity.items)) entity.items.length = 0;
       if (opts?.foe) {
         opts.foe.corpseDisabled = true;
         opts.foe.corpse = false;
