@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Gezginin Dinçliği
 spell.dff.weakness.applied,"Hedef {el} türüne zayıflatıldı (-%{mag} direnç, +%{mag} hasar)."
 spell.dff.markedForDeath.applied,"Hedef ölüm için işaretlendi (-{ar} zırh, +%{pct} fiziksel hasar)."
 spell.dff.resisted,Hedef büyüye direndi.
+features.dffMwBestiary.title,Morrowind Yaratık Külliyatı
+features.dffMwBestiary.note,"Zindanlara, Tamriel biyomlarına, mini zindanlara ve dünya olaylarına renk tonlu 2D sprite’lar ve yerel 3D modellerle 29 klasik Elder Scrolls yaratığı ekler."
+enemy.mw.clannfear,Clannfear
+enemy.mw.goldenSaint,Altın Aziz
+enemy.mw.bonelord,Kemik Lordu
+enemy.mw.dwarvenSpectre,Dwemer Hayaleti
+enemy.mw.draugrLord,Draugr Lordu
+enemy.mw.bonewolf,Kemik Kurdu
+enemy.mw.plagueWolf,Veba Kurdu
+enemy.mw.snowBear,Kar Ayısı
+enemy.mw.plagueBear,Veba Ayısı
+enemy.mw.centurionSpider,Centurion Örümceği
+enemy.mw.goblinOfficer,Goblin Subayı
+enemy.mw.goblinWarchief,Goblin Savaş Şefi
+enemy.mw.wildDurzog,Vahşi Durzog
+enemy.mw.warDurzog,Savaş Durzog’u
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Hircine’in Güç Sureti
+enemy.mw.hircineSpeed,Hircine’in Hız Sureti
+enemy.mw.hunger,Açlık
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Haşere Fabrikant
+enemy.mw.hulkingFabricant,Dev Fabrikant
+enemy.mw.imperfect,Kusurlu
+enemy.mw.hircineGuile,Hircine’in Kurnazlık Sureti
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Corprus Avcısı
+enemy.mw.ashZombie,Kül Zombisi
+enemy.mw.ashGhoul,Kül Hortlağı
+enemy.mw.ascendedSleeper,Yükselmiş Uyuyan

@@ -50,6 +50,8 @@ import {
   registerExternalMiniLocation,
 } from './miniDungeons/miniDungeonCatalog.js';
 import { MOBILE_TYPES } from '../characters/mobile/mobileTypes.js';
+import { customEnemyIds } from '../characters/enemy/customEnemies.js';
+import { enemyDisplayName } from '../characters/enemy/enemyBasics.js';
 import { worldMinutes, setWorldMinutes, advanceOwnMinutes } from './worldTick.js';
 import { setSyntheticTimeIncrease } from './effectBroker.js';
 import { dateFromClassicMinutes, dateTimeString, dayOfMonth, monthName, seasonName } from './gameDate.js';
@@ -708,9 +710,11 @@ export function resolveMobileType(arg) {
     if (entry) return { id: num, name: entry[0] };
     if (num >= 0 && num <= 42) return { id: num, name: `Monster_${num}` };
     if (num >= 128 && num <= 146) return { id: num, name: `Class_${num}` };
+    const customName = enemyDisplayName(num);
+    if (customName) return { id: num, name: customName };
     return null;
   }
-  const clean = String(arg).toLowerCase().replace(/[\s_-]/g, '');
+  const clean = String(arg).toLowerCase().replace(/[\s_'-]/g, '');
   if (clean === 'skeleton') return { id: 15, name: 'SkeletalWarrior' };
   if (clean === 'bear') return { id: 4, name: 'GrizzlyBear' };
   if (clean === 'bat') return { id: 3, name: 'GiantBat' };
@@ -718,7 +722,13 @@ export function resolveMobileType(arg) {
   if (clean === 'scorpion') return { id: 20, name: 'GiantScorpion' };
   if (clean === 'guard') return { id: 146, name: 'Knight_CityWatch' };
   for (const [name, id] of Object.entries(MOBILE_TYPES)) {
-    if (name.toLowerCase().replace(/[\s_-]/g, '') === clean) {
+    if (name.toLowerCase().replace(/[\s_'-]/g, '') === clean) {
+      return { id, name };
+    }
+  }
+  for (const id of customEnemyIds()) {
+    const name = enemyDisplayName(id);
+    if (name && name.toLowerCase().replace(/[\s_'-]/g, '') === clean) {
       return { id, name };
     }
   }
@@ -785,11 +795,16 @@ registerCommand(
   () => {
     const monsters = [];
     const classes = [];
+    const custom = [];
     for (const [name, id] of Object.entries(MOBILE_TYPES)) {
       if (id <= 42) monsters.push(`${id}: ${name}`);
       else if (id >= 128 && id <= 146) classes.push(`${id}: ${name}`);
     }
-    return `<b>Monsters (0..42):</b>\n${monsters.join(', ')}\n\n<b>Classes (128..146):</b>\n${classes.join(', ')}`;
+    for (const id of customEnemyIds()) {
+      const name = enemyDisplayName(id);
+      if (name) custom.push(`${id}: ${name}`);
+    }
+    return `<b>Monsters (0..42):</b>\n${monsters.join(', ')}\n\n<b>Classes (128..146):</b>\n${classes.join(', ')}${custom.length ? `\n\n<b>Custom (256+):</b>\n${custom.join(', ')}` : ''}`;
   }
 );
 

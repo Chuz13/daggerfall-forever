@@ -2,7 +2,9 @@
 // Stage 2: Cohesive faction-group encounter roller (level & climate scaled).
 
 import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
+import { enemyDisplayName } from '../../characters/enemy/enemyBasics.js';
 import { CLIMATE_BASES, sanitizeClimateBase } from '../../world/miniDungeons/miniDungeonBlueprint.js';
+import { mwBestiaryMiniDungeonExtras } from '../mwBestiary/mwBestiarySpawns.js';
 
 const CLIMATE_NAME_BY_BASE = Object.freeze({
   [CLIMATE_BASES.Desert]: 'Desert',
@@ -172,7 +174,11 @@ export function rollMiniDungeonEncounter(bp, {
     return { hostile: false, groupId: null, hasLeader: false, leaderName: null, roster: [] };
   }
 
-  const pool = filterPoolEntries(poolRaw, lvl, climateName);
+  const extras = mwBestiaryMiniDungeonExtras(groupId, climateName, lvl);
+  const minionExtras = extras.filter((e) => !e.isLeader);
+  const leaderExtras = extras.filter((e) => e.isLeader && lvl >= (Number(e.minLevel) || 1));
+  const mergedRaw = minionExtras.length ? [...poolRaw, ...minionExtras] : poolRaw;
+  const pool = filterPoolEntries(mergedRaw, lvl, climateName);
   const range = Array.isArray(countRange) ? countRange : [1, 3];
   const minCount = Math.max(1, Math.trunc(Number(range[0]) || 1));
   const maxCount = Math.max(minCount, Math.trunc(Number(range[1]) || minCount));
@@ -188,22 +194,36 @@ export function rollMiniDungeonEncounter(bp, {
   const roster = [];
   for (let i = 0; i < count; i++) {
     const picked = weightedPick(pool, entryWeight, rng);
-    const name = String(picked?.mobile ?? 'Rogue');
+    const mobile = picked?.mobile ?? picked?.mobileType ?? 'Rogue';
+    const mobileType = resolveMobileType(mobile);
+    const name = typeof mobile === 'string' ? mobile : (picked?.name ?? enemyDisplayName(mobileType) ?? String(mobileType));
     roster.push({
-      mobileType: resolveMobileType(picked?.mobile),
+      mobileType,
       name,
     });
   }
 
   let leaderSpawned = null;
-  if (leaderSpec && leaderSpec.mobile && lvl >= (Number(leaderSpec.minLevel) || 1)) {
-    const chance = Math.max(0, Math.min(1, Number(leaderSpec.chance ?? 0.45)));
+  const hasBaseLeader = leaderSpec && leaderSpec.mobile && lvl >= (Number(leaderSpec.minLevel) || 1);
+  if (hasBaseLeader || leaderExtras.length > 0) {
+    const chance = Math.max(0, Math.min(1, Number(leaderSpec?.chance ?? 0.45)));
     if (rng() < chance) {
-      leaderSpawned = {
-        mobileType: resolveMobileType(leaderSpec.mobile),
-        name: String(leaderSpec.mobile),
-        isLeader: true,
-      };
+      const useExtra = leaderExtras.length > 0 && (!hasBaseLeader || rng() < 0.35);
+      if (useExtra) {
+        const pickedLeader = weightedPick(leaderExtras, entryWeight, rng);
+        const mType = resolveMobileType(pickedLeader.mobileType);
+        leaderSpawned = {
+          mobileType: mType,
+          name: pickedLeader.name ?? enemyDisplayName(mType) ?? String(mType),
+          isLeader: true,
+        };
+      } else {
+        leaderSpawned = {
+          mobileType: resolveMobileType(leaderSpec.mobile),
+          name: String(leaderSpec.mobile),
+          isLeader: true,
+        };
+      }
       if (roster.length > 0) roster[roster.length - 1] = leaderSpawned;
       else roster.push(leaderSpawned);
     }

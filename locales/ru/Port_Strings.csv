@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Бодрость путника
 spell.dff.weakness.applied,"Цель уязвима к стихии: {el} (-{mag}% сопр., +{mag}% урона)."
 spell.dff.markedForDeath.applied,"Цель отмечена смертью (-{ar} брони, +{pct}% физ. урона)."
 spell.dff.resisted,Цель сопротивлялась заклинанию.
+features.dffMwBestiary.title,Бестиарий Морровинда
+features.dffMwBestiary.note,"Добавляет 29 существ Elder Scrolls в подземелья, биомы Тамриэля, мини-подземелья и мировые события (тонированные 2D-спрайты и нативные 3D-модели)."
+enemy.mw.clannfear,Кланфир
+enemy.mw.goldenSaint,Золотой Святой
+enemy.mw.bonelord,Костяной лорд
+enemy.mw.dwarvenSpectre,Двемерский призрак
+enemy.mw.draugrLord,Лорд Драугр
+enemy.mw.bonewolf,Костяной волк
+enemy.mw.plagueWolf,Чумной волк
+enemy.mw.snowBear,Снежный медведь
+enemy.mw.plagueBear,Чумной медведь
+enemy.mw.centurionSpider,Паук-центурион
+enemy.mw.goblinOfficer,Гоблин-офицер
+enemy.mw.goblinWarchief,Гоблин-вождь
+enemy.mw.wildDurzog,Дикий дурзог
+enemy.mw.warDurzog,Боевой дурзог
+enemy.mw.udyrfrykte,Удурфрукт
+enemy.mw.hircineStrength,Аспект Силы Хирсина
+enemy.mw.hircineSpeed,Аспект Скорости Хирсина
+enemy.mw.hunger,Алчущий
+enemy.mw.riekling,Риклинг
+enemy.mw.verminousFabricant,Чумной фабрикант
+enemy.mw.hulkingFabricant,Громадный фабрикант
+enemy.mw.imperfect,Несовершенство
+enemy.mw.hircineGuile,Аспект Коварства Хирсина
+enemy.mw.kagouti,Кагути
+enemy.mw.shalk,Шалк
+enemy.mw.corprusStalker,Ловчий корпруса
+enemy.mw.ashZombie,Пепельный зомби
+enemy.mw.ashGhoul,Пепельный упырь
+enemy.mw.ascendedSleeper,Поднявшийся спящий

@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Reisendes styrke
 spell.dff.weakness.applied,"Målet svekket mot {el} (-{mag}% motstand, +{mag}% skade)."
 spell.dff.markedForDeath.applied,"Målet merket for døden (-{ar} rustning, +{pct}% fys. skade)."
 spell.dff.resisted,Målet motsto trolldommen.
+features.dffMwBestiary.title,Morrowind-bestiarium
+features.dffMwBestiary.note,"Legger til 29 Elder Scrolls-vesener i fangehull, Tamriel-biomer, minifangehull og verdenshendelser med tonede 2D-sprites og native 3D-modeller."
+enemy.mw.clannfear,Clannfear
+enemy.mw.goldenSaint,Gyllen helgen
+enemy.mw.bonelord,Beinherre
+enemy.mw.dwarvenSpectre,Dwemer-gjenferd
+enemy.mw.draugrLord,Draugr-fyrste
+enemy.mw.bonewolf,Beinulv
+enemy.mw.plagueWolf,Pestulv
+enemy.mw.snowBear,Snøbjørn
+enemy.mw.plagueBear,Pestbjørn
+enemy.mw.centurionSpider,Centurion-edderkopp
+enemy.mw.goblinOfficer,Goblin-offiser
+enemy.mw.goblinWarchief,Goblin-høvding
+enemy.mw.wildDurzog,Vill durzog
+enemy.mw.warDurzog,Krigs-durzog
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Hircines styrkeaspekt
+enemy.mw.hircineSpeed,Hircines hurtighetsaspekt
+enemy.mw.hunger,Hunger
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Skadedyr-fabrikant
+enemy.mw.hulkingFabricant,Kjempe-fabrikant
+enemy.mw.imperfect,Ufullkommen
+enemy.mw.hircineGuile,Hircines listighetsaspekt
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Corprus-sniker
+enemy.mw.ashZombie,Aske-zombie
+enemy.mw.ashGhoul,Aske-ghoul
+enemy.mw.ascendedSleeper,Opphøyet sover

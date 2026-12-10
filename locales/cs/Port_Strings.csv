@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Elán poutníka
 spell.dff.weakness.applied,"Cíl oslaben vůči {el} (-{mag}% odolnosti, +{mag}% poškození)."
 spell.dff.markedForDeath.applied,"Cíl označen pro smrt (-{ar} zbroje, +{pct}% fyz. poškození)."
 spell.dff.resisted,Cíl kouzlu odolal.
+features.dffMwBestiary.title,Bestiář Morrowindu
+features.dffMwBestiary.note,"Přidává 29 tvorů ze světa Elder Scrolls do kobek, biomů Tamrielu, mini-kobek a událostí světa s tónovanými 2D sprity a nativními 3D modely."
+enemy.mw.clannfear,Clannfear
+enemy.mw.goldenSaint,Zlatý světec
+enemy.mw.bonelord,Kostěný pán
+enemy.mw.dwarvenSpectre,Dwemerský přízrak
+enemy.mw.draugrLord,Pán draugrů
+enemy.mw.bonewolf,Kostěný vlk
+enemy.mw.plagueWolf,Morový vlk
+enemy.mw.snowBear,Sněžný medvěd
+enemy.mw.plagueBear,Morový medvěd
+enemy.mw.centurionSpider,Pavouk centurion
+enemy.mw.goblinOfficer,Skřetí důstojník
+enemy.mw.goblinWarchief,Skřetí náčelník
+enemy.mw.wildDurzog,Divoký durzog
+enemy.mw.warDurzog,Válečný durzog
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Hircinův aspekt síly
+enemy.mw.hircineSpeed,Hircinův aspekt rychlosti
+enemy.mw.hunger,Hladovec
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Škodlivý fabrikant
+enemy.mw.hulkingFabricant,Mohutný fabrikant
+enemy.mw.imperfect,Nedokonalý
+enemy.mw.hircineGuile,Hircinův aspekt lstivosti
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Lovec corprusu
+enemy.mw.ashZombie,Popelavá zombie
+enemy.mw.ashGhoul,Popelavý ghúl
+enemy.mw.ascendedSleeper,Vzestoupený spáč

@@ -113,6 +113,7 @@ import { installImmersiveTravel } from '../systems/immersiveTravel.js';   // IT1
 import { installPortStandIns } from '../world/townStandIns.js';   // AUDIT SHIP-REFIT: DET's pieces and archive 1210/1230's items, at every boot
 import { installRoleplayRealism } from '../systems/roleplayRealism/rrInstall.js';   // RR1: Roleplay & Realism's InitMod - after Items', as DFU loads them (Items is the one it looks up)   // RRI1: the templates, the patches, the art - the same seam, the same reason   // DW3: its icons, on the replacement door - here and not at worldTick's module scope, where the mod's law sits in an import cycle (a TDZ)
 import { installEnemyExpansion } from '../systems/enemyExpansion/dexInstall.js';   // DEX1: Daggerfall Enemy Expansion's fifty enemies, their careers and the classic edits, once at boot
+import { installMorrowindBestiary } from '../systems/mwBestiary/mwBestiaryInstall.js';
 import { installDwarvenDragon } from '../characters/dwarvenDragon.js';   // DWARVEN-DRAGON: the staff's clockwork dragon, its row and pictures
 import { getBool, getInt, getFloat } from '../systems/settings/settings.js';   // M-FM: Audio/AlternateMusic, read once for all three hosts; MAC-O4: Controls/WeaponSwingMode, the drag route's own missing term; NIGHT-FOG: Enhancements/NightAmbientLightScale, the night air's
 import { SongManager, musicEnvironment, holdEnvironment } from '../systems/song/songManager.js';
@@ -1523,6 +1524,7 @@ export function ensureAudio(fetch = fetchBytes) {
   installRoleplayRealismItems();
   installRoleplayRealism();   // RR1: the formula overrides, the guild classes, the hooks - once, in InitMod's order   // RRI1: the fourteen rows and the twenty patches before anything mints, the 280 sprites on the door
   installEnemyExpansion();   // DEX1: BestiaryMod.Start - after every Init above (RR's enemy appearance among them), as DFU runs a MonoBehaviour's Start
+  installMorrowindBestiary();
   // AUDIT VE R2: the texture store's ONE registration (dataSource.js registerTextureStore) - the loose pack, Seasons of
   // the Iliac Bay (SIB1), Weapon Widget (WW1), Diverse Weapons (DW1) and every attached .dfmod from its stored index
   // (DFMOD1/DFMOD2), the shipped mods first (VE4), before the first archive loads (the hosts await it), warmed. This

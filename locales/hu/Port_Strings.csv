@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Az utazó ereje
 spell.dff.weakness.applied,"Célpont gyengítve ({el}: -{mag}% ellenállás, +{mag}% sebzés)."
 spell.dff.markedForDeath.applied,"Célpont halálra jelölve (-{ar} páncél, +{pct}% fiz. sebzés)."
 spell.dff.resisted,A célpont ellenállt a varázslatnak.
+features.dffMwBestiary.title,Morrowind bestiárium
+features.dffMwBestiary.note,"29 klasszikus Elder Scrolls-lényt ad hozzá a kazamatákhoz, Tamriel biomjaihoz, minikazamatákhoz és világeseményekhez színezett 2D sprite-okkal és natív 3D modellekkel."
+enemy.mw.clannfear,Clannfear
+enemy.mw.goldenSaint,Arany Szent
+enemy.mw.bonelord,Csontúr
+enemy.mw.dwarvenSpectre,Dwemer kísértet
+enemy.mw.draugrLord,Draugr nagyúr
+enemy.mw.bonewolf,Csontfarkas
+enemy.mw.plagueWolf,Pestisfarkas
+enemy.mw.snowBear,Hómedve
+enemy.mw.plagueBear,Pestismedve
+enemy.mw.centurionSpider,Centurió pók
+enemy.mw.goblinOfficer,Kobold tiszt
+enemy.mw.goblinWarchief,Kobold hadúr
+enemy.mw.wildDurzog,Vad durzog
+enemy.mw.warDurzog,Harci durzog
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Hircine erejének aspektusa
+enemy.mw.hircineSpeed,Hircine gyorsaságának aspektusa
+enemy.mw.hunger,Éhség
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Kártevő fabrikáns
+enemy.mw.hulkingFabricant,Hatalmas fabrikáns
+enemy.mw.imperfect,Tökéletlen
+enemy.mw.hircineGuile,Hircine ravaszságának aspektusa
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Corprus-lopakodó
+enemy.mw.ashZombie,Hamuzombi
+enemy.mw.ashGhoul,Hamughoul
+enemy.mw.ascendedSleeper,Felemelkedett alvó

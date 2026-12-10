@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Vigueur du voyageur
 spell.dff.weakness.applied,"Cible affaiblie contre {el} (-{mag}% rés., +{mag}% dégâts)."
 spell.dff.markedForDeath.applied,"Cible marquée pour la mort (-{ar} armure, +{pct}% dégâts phys.)."
 spell.dff.resisted,La cible a résisté au sort.
+features.dffMwBestiary.title,Bestiaire de Morrowind
+features.dffMwBestiary.note,"Ajoute 29 créatures classiques d’Elder Scrolls dans les donjons, biomes de Tamriel, mini-donjons et événements mondiaux avec sprites 2D teintés et modèles 3D natifs."
+enemy.mw.clannfear,Faucheclan
+enemy.mw.goldenSaint,Sainte Dorée
+enemy.mw.bonelord,Seigneur d’os
+enemy.mw.dwarvenSpectre,Spectre Dwemer
+enemy.mw.draugrLord,Seigneur Draugr
+enemy.mw.bonewolf,Loup d’os
+enemy.mw.plagueWolf,Loup pestiféré
+enemy.mw.snowBear,Ours des neiges
+enemy.mw.plagueBear,Ours pestiféré
+enemy.mw.centurionSpider,Araignée centurion
+enemy.mw.goblinOfficer,Officier gobelin
+enemy.mw.goblinWarchief,Chef gobelin
+enemy.mw.wildDurzog,Durzog sauvage
+enemy.mw.warDurzog,Durzog de guerre
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Aspect de Force d’Hircine
+enemy.mw.hircineSpeed,Aspect de Vitesse d’Hircine
+enemy.mw.hunger,Galopin affamé
+enemy.mw.riekling,Rieklin
+enemy.mw.verminousFabricant,Sauroïde vermineux
+enemy.mw.hulkingFabricant,Sauroïde colossal
+enemy.mw.imperfect,Imparfait
+enemy.mw.hircineGuile,Aspect de Ruse d’Hircine
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Traqueur de Peste
+enemy.mw.ashZombie,Zombie des cendres
+enemy.mw.ashGhoul,Goule des cendres
+enemy.mw.ascendedSleeper,Dormeur élevé

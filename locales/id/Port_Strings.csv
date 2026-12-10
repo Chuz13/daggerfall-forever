@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Semangat Pengelana
 spell.dff.weakness.applied,"Target melemah terhadap {el} (-{mag}% tahan, +{mag}% kerusakan)."
 spell.dff.markedForDeath.applied,"Target ditandai mati (-{ar} zirah, +{pct}% kerusakan fisik)."
 spell.dff.resisted,Target menahan mantra.
+features.dffMwBestiary.title,Bestiari Morrowind
+features.dffMwBestiary.note,"Menambahkan 29 makhluk klasik Elder Scrolls ke ruang bawah tanah, bioma Tamriel, mini-dungeon, dan peristiwa dunia dengan sprite 2D berwarna dan model 3D asli."
+enemy.mw.clannfear,Clannfear
+enemy.mw.goldenSaint,Santo Emas
+enemy.mw.bonelord,Raja Tulang
+enemy.mw.dwarvenSpectre,Arwah Dwemer
+enemy.mw.draugrLord,Raja Draugr
+enemy.mw.bonewolf,Serigala Tulang
+enemy.mw.plagueWolf,Serigala Wabah
+enemy.mw.snowBear,Beruang Salju
+enemy.mw.plagueBear,Beruang Wabah
+enemy.mw.centurionSpider,Laba-laba Centurion
+enemy.mw.goblinOfficer,Perwira Goblin
+enemy.mw.goblinWarchief,Panglima Goblin
+enemy.mw.wildDurzog,Durzog Liar
+enemy.mw.warDurzog,Durzog Perang
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Aspek Kekuatan Hircine
+enemy.mw.hircineSpeed,Aspek Kecepatan Hircine
+enemy.mw.hunger,Kelaparan
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Fabrikant Hama
+enemy.mw.hulkingFabricant,Fabrikant Raksasa
+enemy.mw.imperfect,Tak Sempurna
+enemy.mw.hircineGuile,Aspek Kelicikan Hircine
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Penguntit Corprus
+enemy.mw.ashZombie,Zombi Abu
+enemy.mw.ashGhoul,Ghoul Abu
+enemy.mw.ascendedSleeper,Penidur Terangkat

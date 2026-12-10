@@ -13,6 +13,7 @@ import { NECRO_REAGENT_IDX, groupForTemplateIndex } from '../necromancy/necroDro
 import { hasReadGrimoire, mintNecroGrimoire } from '../necromancy/necroGrimoire.js';
 import { esRelicFoundIds, mintEsRelic } from '../esRelics/esRelicsStore.js';
 import { PRESENCE, LIVING_ENCOUNTER_SCALE, getLivingEncounterScale } from './livingConfig.js';
+import { MW_BESTIARY_IDS, mwBestiaryOn } from '../mwBestiary/mwBestiaryData.js';
 
 export const UNDEAD_HORDE_EVENT_ID = 'EVT_UNDEAD_HORDE_INVASION';
 export const UNDEAD_HORDE_BASE_COUNT = 15;
@@ -111,6 +112,11 @@ export function buildUndeadHordeRoster(
   }
   if (lvl >= 11) {
     specialistPool.push(MOBILE_TYPES.Wraith, MOBILE_TYPES.FleshAtronach);
+  }
+  if (mwBestiaryOn()) {
+    if (lvl >= 8) specialistPool.push(MW_BESTIARY_IDS.Bonewolf);
+    if (lvl >= 11) specialistPool.push(MW_BESTIARY_IDS.Bonelord, MW_BESTIARY_IDS.DwarvenSpectre);
+    if (lvl >= 14) specialistPool.push(MW_BESTIARY_IDS.DraugrLord);
   }
   if (lvl >= 16) {
     specialistPool.push(MOBILE_TYPES.Vampire, MOBILE_TYPES.Lich);

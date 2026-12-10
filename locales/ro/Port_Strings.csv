@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Vigoarea călătorului
 spell.dff.weakness.applied,"Țintă slăbită la {el} (-{mag}% rez., +{mag}% daune)."
 spell.dff.markedForDeath.applied,"Țintă marcată pentru moarte (-{ar} armură, +{pct}% daune fiz.)."
 spell.dff.resisted,Ținta a rezistat vrăjii.
+features.dffMwBestiary.title,Bestiar Morrowind
+features.dffMwBestiary.note,"Adaugă 29 de creaturi clasice Elder Scrolls în temnițe, biomuri din Tamriel, mini-temnițe și evenimente globale, cu sprite-uri 2D nuanțate și modele 3D native."
+enemy.mw.clannfear,Clannfear
+enemy.mw.goldenSaint,Sfânt Aurit
+enemy.mw.bonelord,Senior al Oaselor
+enemy.mw.dwarvenSpectre,Spectru Dwemer
+enemy.mw.draugrLord,Senior Draugr
+enemy.mw.bonewolf,Lup de Oase
+enemy.mw.plagueWolf,Lup al Ciumei
+enemy.mw.snowBear,Urs de Zăpadă
+enemy.mw.plagueBear,Urs al Ciumei
+enemy.mw.centurionSpider,Păianjen Centurion
+enemy.mw.goblinOfficer,Ofițer Goblin
+enemy.mw.goblinWarchief,Căpetenie Goblin
+enemy.mw.wildDurzog,Durzog Sălbatic
+enemy.mw.warDurzog,Durzog de Război
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Aspectul Forței al lui Hircine
+enemy.mw.hircineSpeed,Aspectul Vitezei al lui Hircine
+enemy.mw.hunger,Foamete
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Fabricant Dăunător
+enemy.mw.hulkingFabricant,Fabricant Colosal
+enemy.mw.imperfect,Imperfect
+enemy.mw.hircineGuile,Aspectul Vicleniei al lui Hircine
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Urmăritor Corprus
+enemy.mw.ashZombie,Zombi de Cenușă
+enemy.mw.ashGhoul,Ghouli de Cenușă
+enemy.mw.ascendedSleeper,Adormit Înălțat

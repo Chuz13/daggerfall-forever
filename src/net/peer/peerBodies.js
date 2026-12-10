@@ -340,7 +340,8 @@ function wolfLookKey(look) {
  *  equip table tore the standing wolf down and built it again ten seconds on (a second refusal and warning, where it
  *  was refused). */
 export function peerBodyKey(look, shown = null, glyphs = null) {
-  if (look?.creature) return `crea|${look.creature}${look.flies ? '|flies' : ''}`; // MWNPC9: a creature is its record - every one of a kind one body, never a person's; AUDIT MW-NPC II K5: one asked to fly another
+  if (look?.creature)
+    return `crea|${look.creature}${look.flies ? '|flies' : ''}${look.scale && look.scale !== 1 ? `|s=${look.scale}` : ''}`; // MWNPC9: a creature is its record - every one of a kind one body, never a person's; AUDIT MW-NPC II K5: one asked to fly another
   if (look?.vampire && !peerIsWolf(shown)) return `vamp|${bodyLookKey(look)}`; // MWNPC14: a vampire's face is its own body - never a living look's spare
   return peerIsWolf(shown) ? `wolf|${wolfLookKey(look)}|${werewolfSkinOf(glyphs) ?? ''}` : bodyLookKey(look); // SHADOW-FANG: and the wolf's skin; MWNPC17: and an NPC's own picks (bodyLookKey) - two people in one outfit are two bodies
 }
@@ -380,7 +381,13 @@ export const outfitKeyOf = (look) => {
 };
 
 export function peerBuildOpts(look, shown = null, glyphs = null) {
-  if (look?.creature) return { creature: look.creature, reachSweep: false, ...(look.flies ? { flies: true } : {}) }; // MWNPC9: its CREA record (fpArm buildCreatureBody) - nothing worn or held; AUDIT MW-NPC II K5: a flyer's must fly
+  if (look?.creature)
+    return {
+      creature: look.creature,
+      reachSweep: false,
+      ...(look.flies ? { flies: true } : {}),
+      ...(look.scale && look.scale !== 1 ? { creatureScale: look.scale } : {}),
+    }; // MWNPC9: its CREA record (fpArm buildCreatureBody) - nothing worn or held; AUDIT MW-NPC II K5: a flyer's must fly
   const stub = peerStubEntity(look);
   const wolf = peerIsWolf(shown);
   const skin = wolf ? werewolfSkinOf(glyphs) : null; // SHADOW-FANG: the glyphs the relay read off the peer's own token

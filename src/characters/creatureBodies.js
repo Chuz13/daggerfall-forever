@@ -13,7 +13,7 @@ import { BaseImageFile } from '../formats/baseImageFile.js'; // MWNPC13: the spe
 /** The match: mobile type -> `{ creature: [CREA ids, first carried wins] }` or `{ miss: reason }`. Every creature
  *  mobile is named - the table is the census. MWNPC13: `veil` a spectral's - its body drawn translucent (SPECTRAL_VEIL).
  *  AUDIT MW-NPC II K5: `flies` a flyer's - stood only in a record that flies.
- *  @type {Readonly<Record<number, { creature?: string[], miss?: string, veil?: boolean, flies?: boolean }>>} */
+ *  @type {Readonly<Record<number, { creature?: string[], miss?: string, veil?: boolean, flies?: boolean, scale?: number }>>} */
 export const CREATURE_MATCH = Object.freeze({
   [M.Rat]: { creature: ['rat'] },
   // AUDIT MW-NPC D4: Daggerfall's imp FLIES (its behaviour, its hover at the gate) and Morrowind's scamp walks - stood,
@@ -57,7 +57,7 @@ export const CREATURE_MATCH = Object.freeze({
   [M.VampireAncient]: { miss: 'a vampire is a person' },
   [M.DaedraLord]: { creature: ['dremora_lord'] },
   [M.Lich]: { creature: ['lich'] }, // Tribunal's
-  [M.AncientLich]: { creature: ['lich'] },
+  [M.AncientLich]: { creature: ['lich_barilzar', 'lich'] },
   [M.Dragonling]: { miss: 'no dragon' },
   [M.FireAtronach]: { creature: ['atronach_flame'] },
   [M.IronAtronach]: { creature: ['atronach_storm'] }, // the stone atronach for the iron one
@@ -81,6 +81,7 @@ const lookOf = (m) =>
     creature: Object.freeze([...m.creature]),
     ...(m.veil ? { veil: SPECTRAL_VEIL } : {}),
     ...(m.flies ? { flies: true } : {}),
+    ...(m.scale != null && m.scale !== 1 ? { scale: m.scale } : {}),
   });
 /** The looks, one a mobile type. */
 const LOOKS = new Map(
@@ -95,7 +96,7 @@ const LOOKS = new Map(
  *  census of DFU's own; a mod names only its own mobiles. A row is refused where the classic table's audits would refuse
  *  it: a match or a miss, never both; ids as the reader keeps them; and a creature that flies or swims in Daggerfall
  *  never stood in one that walks (AUDIT MW-NPC D4/D5 - a flyer's row says `flies`, a swimmer has none).
- *  @type {Map<number, Readonly<{ creature?: string[], miss?: string, veil?: boolean, flies?: boolean }>>} */
+ *  @type {Map<number, Readonly<{ creature?: string[], miss?: string, veil?: boolean, flies?: boolean, scale?: number }>>} */
 const _modMatch = new Map();
 /** Register a mod's rows: `[mobileType, row]` pairs, each mobile once. */
 export function registerCreatureMatches(rows) {
@@ -117,6 +118,8 @@ export function registerCreatureMatches(rows) {
     )
       throw new Error(`registerCreatureMatches: mobile ${t}'s ids as the reader keeps them (lower case, trimmed)`);
     if (m.miss && !(String(m.miss).length > 4)) throw new Error(`registerCreatureMatches: mobile ${t}'s miss says why`);
+    if (m.scale != null && !(Number.isFinite(m.scale) && m.scale > 0))
+      throw new Error(`registerCreatureMatches: mobile ${t}'s scale must be a positive finite number`);
     const b = ENEMY_BASICS[t]?.behaviour ?? 'General';
     if (m.creature && (b === 'Aquatic' || (b === 'Flying' && !m.flies)))
       throw new Error(`registerCreatureMatches: mobile ${t} (${b}) needs a Morrowind creature that moves as it does`);

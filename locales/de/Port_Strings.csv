@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Kraft des Reisenden
 spell.dff.weakness.applied,"Ziel geschwächt gegen {el} (-{mag}% Resistenz, +{mag}% Schaden)."
 spell.dff.markedForDeath.applied,"Ziel für den Tod gezeichnet (-{ar} Rüstung, +{pct}% phys. Schaden)."
 spell.dff.resisted,Ziel hat dem Zauber widerstanden.
+features.dffMwBestiary.title,Morrowind-Bestiarium
+features.dffMwBestiary.note,"Fügt 29 Elder-Scrolls-Kreaturen in Dungeons, Tamriel-Biomen, Mini-Dungeons und Weltereignissen mit getönten 2D-Sprites und nativen 3D-Modellen hinzu."
+enemy.mw.clannfear,Clannbann
+enemy.mw.goldenSaint,Goldene Heilige
+enemy.mw.bonelord,Knochenfürst
+enemy.mw.dwarvenSpectre,Dwemer-Gespenst
+enemy.mw.draugrLord,Draugrfürst
+enemy.mw.bonewolf,Knochenwolf
+enemy.mw.plagueWolf,Seuchenwolf
+enemy.mw.snowBear,Schneebär
+enemy.mw.plagueBear,Seuchenbär
+enemy.mw.centurionSpider,Zenturio-Spinne
+enemy.mw.goblinOfficer,Goblin-Offizier
+enemy.mw.goblinWarchief,Goblin-Kriegshäuptling
+enemy.mw.wildDurzog,Wilder Durzog
+enemy.mw.warDurzog,Kriegs-Durzog
+enemy.mw.udyrfrykte,Udyrfrykte
+enemy.mw.hircineStrength,Hircines Aspekt der Stärke
+enemy.mw.hircineSpeed,Hircines Aspekt der Schnelligkeit
+enemy.mw.hunger,Hunger
+enemy.mw.riekling,Riekling
+enemy.mw.verminousFabricant,Ungeziefer-Fabrikant
+enemy.mw.hulkingFabricant,Kolossaler Fabrikant
+enemy.mw.imperfect,Unvollkommener
+enemy.mw.hircineGuile,Hircines Aspekt der List
+enemy.mw.kagouti,Kagouti
+enemy.mw.shalk,Shalk
+enemy.mw.corprusStalker,Corprus-Schleicher
+enemy.mw.ashZombie,Aschenzombie
+enemy.mw.ashGhoul,Aschenghul
+enemy.mw.ascendedSleeper,Erleuchteter Schläfer

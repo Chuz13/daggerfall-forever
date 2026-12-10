@@ -12133,3 +12133,34 @@ spell.dff.travelersVigor,Бадьорість мандрівника
 spell.dff.weakness.applied,"Ціль ослаблена до стихії: {el} (-{mag}% опору, +{mag}% шкоди)."
 spell.dff.markedForDeath.applied,"Ціль позначено смертю (-{ar} броні, +{pct}% фіз. шкоди)."
 spell.dff.resisted,Ціль чинила опір заклинанню.
+features.dffMwBestiary.title,Бестіарій Морровінду
+features.dffMwBestiary.note,"Додає 29 істот Elder Scrolls до підземель, біомів Тамріелю, міні-підземель та світових подій (тоновані 2D-спрайти та нативні 3D-моделі)."
+enemy.mw.clannfear,Кланфір
+enemy.mw.goldenSaint,Золотий Святий
+enemy.mw.bonelord,Кістяний лорд
+enemy.mw.dwarvenSpectre,Двемерський привид
+enemy.mw.draugrLord,Лорд Драугр
+enemy.mw.bonewolf,Кістяний вовк
+enemy.mw.plagueWolf,Чумний вовк
+enemy.mw.snowBear,Сніговий ведмідь
+enemy.mw.plagueBear,Чумний ведмідь
+enemy.mw.centurionSpider,Павук-центуріон
+enemy.mw.goblinOfficer,Гоблін-офіцер
+enemy.mw.goblinWarchief,Гоблін-вождь
+enemy.mw.wildDurzog,Дикий дурзог
+enemy.mw.warDurzog,Бойовий дурзог
+enemy.mw.udyrfrykte,Удурфрукт
+enemy.mw.hircineStrength,Аспект Сили Хірсіна
+enemy.mw.hircineSpeed,Аспект Швидкості Хірсіна
+enemy.mw.hunger,Жадібний
+enemy.mw.riekling,Ріклінг
+enemy.mw.verminousFabricant,Паразитний фабрикант
+enemy.mw.hulkingFabricant,Велетенський фабрикант
+enemy.mw.imperfect,Недосконалий
+enemy.mw.hircineGuile,Аспект Підступності Хірсіна
+enemy.mw.kagouti,Кагуті
+enemy.mw.shalk,Шалк
+enemy.mw.corprusStalker,Ловець корпрусу
+enemy.mw.ashZombie,Попільний зомбі
+enemy.mw.ashGhoul,Попільний упир
+enemy.mw.ascendedSleeper,Піднесений сплячий

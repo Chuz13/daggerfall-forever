@@ -73,22 +73,27 @@ export const NON_REANIMATABLE_HUMANOID_MOBILE_TYPES = Object.freeze(new Set([1, 
 export const KNOWN_HUMANOID_MONSTER_MOBILE_TYPES = Object.freeze(new Set([
   7, 8, 9, 10, 12, 13, 14, 16, 21, 24, 41, 42,
   256, 258, 259, 261, 268, 269, 272, 279, 282,
+  310, 311, 314, 318, 325, 326, 327, 328,
 ]));
 export const KNOWN_UNDEAD_MOBILE_TYPES = Object.freeze(new Set([
   15, 17, 18, 19, 23, 28, 30, 32, 33,
   266, 273, 274, 275, 277, 287,
+  302, 303, 304, 305,
 ]));
 export const KNOWN_DAEDRA_MOBILE_TYPES = Object.freeze(new Set([
   1, 25, 26, 27, 29, 31,
   264, 276, 285, 288,
+  300, 301, 315, 316, 317, 322,
 ]));
 export const KNOWN_BEAST_MOBILE_TYPES = Object.freeze(new Set([
   0, 3, 4, 5, 6, 11, 20, 34, 39, 40,
   260, 262, 263, 267, 271, 278, 280, 281,
+  306, 307, 308, 312, 313, 323, 324,
 ]));
 export const KNOWN_CONSTRUCT_MOBILE_TYPES = Object.freeze(new Set([
   35, 36, 37, 38,
   270, 283, 284, 286, 289, 290,
+  309, 319, 320, 321,
 ]));
 
 /**
