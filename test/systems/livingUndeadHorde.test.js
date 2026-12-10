@@ -31,9 +31,12 @@ import {
 import { planUrbanSkirmish } from '../../src/systems/living/urbanDirector.js';
 import {
   LIVING_SITE_KINDS,
+  LIVING_MODELS,
   createLivingSceneHost,
   executeLivingConsoleCommand,
 } from '../../src/systems/living/livingWorldSpawner.js';
+import { Collider } from '../../src/player/collider.js';
+import { lodgedIn, bodyFits } from '../../src/characters/foeSpacing.js';
 
 function makeMockPlayer({ level = 12, restoration = 80, mysticism = 80 } = {}) {
   return {
@@ -310,5 +313,115 @@ test('Undead Horde: Urban Choice 2 & Wilderness Choice 3 grant reagent to player
   wildChoice.options[2].action();
   assert.equal(totalItems(), 2, 'Wilderness Choice 3 grants 1 reagent item without crashing');
   assert.equal(wild.host.getActiveSite().skirmishStance, 'peace');
+  resetLivingConfig();
+});
+
+function buildClosedBoxMesh(x0, y0, z0, x1, y1, z1) {
+  const pos = [];
+  const idx = [];
+  const quad = (a, b, c, d) => {
+    const base = pos.length / 3;
+    pos.push(...a, ...b, ...c, ...d);
+    idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+  };
+  quad([x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]); // +X
+  quad([x0, y0, z1], [x0, y1, z1], [x0, y1, z0], [x0, y0, z0]); // -X
+  quad([x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [x0, y0, z1]); // +Z
+  quad([x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0]); // -Z
+  quad([x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]); // +Y
+  quad([x0, y0, z1], [x0, y0, z0], [x1, y0, z0], [x1, y0, z1]); // -Y
+  return { positions: new Float32Array(pos), indices: new Uint32Array(idx) };
+}
+
+test('Undead Horde: async obelisk mesh load frees vanguard fighters from inside pillar & stepped base', async () => {
+  resetLivingConfig();
+  LivingTamrielConfig.encounterScale = LIVING_ENCOUNTER_SCALE.LOW;
+  const player = makeMockPlayer({ level: 10 });
+  const collider = new Collider(() => 0);
+  const cpuModels = new Map();
+  const obeliskCpu = buildClosedBoxMesh(-1.0, 0, -1.0, 1.0, 6.3, 1.0);
+  let resolveObelisk;
+  const obeliskPromise = new Promise((r) => {
+    resolveObelisk = r;
+  });
+
+  const pool = [];
+  const host = createLivingSceneHost({
+    feet: () => [0, 0, 0],
+    ready: () => true,
+    clock: () => 10000,
+    regionIndex: () => 17,
+    locationRecord: () => ({ mapTableData: { mapId: 1700, locationType: LOCATION_TYPES.TownCity }, name: 'Chesterwark' }),
+    inLocationRect: () => true,
+    onRoad: () => true,
+    afloat: () => false,
+    heightAt: () => 0,
+    collider,
+    raycastHit: (o, d, m) => collider.raycastHit(o, d, m),
+    lodgedIn: (feet) => lodgedIn(collider, feet),
+    playerEntity: () => player,
+    meshes: {
+      cpuModels,
+      getGpuMesh: (id) => {
+        if (id === LIVING_MODELS.OBELISK) return obeliskPromise;
+        return Promise.resolve({ bounds: { min: [-0.5, 0, -0.5], max: [0.5, 1, 0.5] } });
+      },
+    },
+    spawn: async (mobileType, feet, opts) => {
+      const rec = {
+        mobileType,
+        feet: [...feet],
+        dead: false,
+        entity: { currentHealth: 100, maxHealth: 100, items: [] },
+        ai: { feet: [...feet], height: 1.8, lastGroundedY: feet[1], isHostile: false, detected: false, target: null, targetSenses: null },
+        opts,
+      };
+      pool.push(rec);
+      return rec;
+    },
+    remove: (f) => {
+      const idx = pool.indexOf(f);
+      if (idx >= 0) pool.splice(idx, 1);
+    },
+    inPool: (f) => pool.includes(f),
+    say: () => {},
+    openChoice: () => {},
+  });
+
+  executeLivingConsoleCommand(['spawn', 'urban', UNDEAD_HORDE_EVENT_ID], {
+    playerEntity: player,
+    playerFeet: [0, 0, 0],
+    heightAt: () => 0,
+    regionIndex: 17,
+    sceneHost: host,
+  });
+  await new Promise((r) => setTimeout(r, 20));
+
+  const site = host.getActiveSite();
+  assert.ok(site);
+  const obeliskProp = site.blueprint.meshes.find((m) => m.modelId === LIVING_MODELS.OBELISK);
+  assert.ok(obeliskProp, 'Obelisk prop exists at site center');
+  const fighters = site.foes.filter((f) => f.isHordeMinion);
+  assert.ok(fighters.length >= 2);
+
+  // 1. Before async getGpuMesh resolves, no fighter spawned inside the Obelisk footprint
+  for (const f of fighters) {
+    const dist = Math.hypot(f.ai.feet[0] - obeliskProp.feet[0], f.ai.feet[2] - obeliskProp.feet[2]);
+    assert.ok(dist >= 1.2, `vanguard fighter spawned clear of uncached obelisk (dist=${dist.toFixed(2)})`);
+  }
+
+  // 2. Simulate one fighter walking into the center & one into the stepped-edge zone right as mesh loads
+  fighters[0].ai.feet = [obeliskProp.feet[0], 0, obeliskProp.feet[2]];
+  fighters[1].ai.feet = [obeliskProp.feet[0] - 0.85, 0, obeliskProp.feet[2]];
+
+  cpuModels.set(LIVING_MODELS.OBELISK, obeliskCpu);
+  resolveObelisk({ bounds: { min: [-1, 0, -1], max: [1, 6.3, 1] } });
+  await new Promise((r) => setTimeout(r, 20));
+
+  for (const f of [fighters[0], fighters[1]]) {
+    assert.equal(lodgedIn(collider, f.ai.feet), false, 'fighter freed from obelisk lodged state');
+    assert.equal(bodyFits(collider, f.ai.feet, f.ai.height), true, 'fighter capsule fits outside obelisk');
+    assert.equal(f.ai.lastGroundedY, f.ai.feet[1], 'lastGroundedY synced after unstick');
+  }
   resetLivingConfig();
 });
