@@ -1748,6 +1748,7 @@ export class Renderer {
     this._csLoc = {};   // EE5 / VC4: the cloud shadow map's uniforms, one pair per program that lights by the sun (the water pair joins below)
     this._lane = null;       // the installed lane, or null for classic
     this._laneSet = null;    // the lane's compiled set, kept across a swap back and forth
+    this._laneSets = new Map();
     this._exposure = 1;      // the lane's exposure (EL1); inert on the classic set
     this._shadows = null;    // EL2: the ShadowPass while a lane that asks for shadows is installed
     this._shadowPass = null; // ...built once and kept across swaps, like the lane's programs

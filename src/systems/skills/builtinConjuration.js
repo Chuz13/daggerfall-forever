@@ -259,7 +259,7 @@ export function activeConjurationSummons(entity = playerEntity) {
  * Exceeding cap automatically dismisses the oldest active summon.
  * @param {any} entity
  * @param {number} subType
- * @param {{ nowMinutes?: number, rounds?: number }} [opts]
+ * @param {{ nowMinutes?: number, rounds?: number, castCost?: number | null }} [opts]
  */
 export function summonConjurationAlly(entity, subType, { nowMinutes = 0, rounds = 12, castCost = null } = {}) {
   if (!entity || !conjurationEnabled()) return null;

@@ -475,7 +475,10 @@ function isRearAttack(attackerPos, playerPos, playerYaw) {
   return dot < -0.15;
 }
 
-/** Predicate: would a melee strike from `attackerPos` trigger a Timed Parry right now? */
+/**
+ * Predicate: would a melee strike from `attackerPos` trigger a Timed Parry right now?
+ * @param {{ attackerPos?: any, playerPos?: any, playerYaw?: number, playerEntity?: any }} [opts]
+ */
 export function willParryIncoming({ attackerPos, playerPos, playerYaw, playerEntity } = {}) {
   if (!activeBlockOn() || !_state.active || !_state.profile || _state.parryRemaining <= 0) return false;
   if (!playerEntity || (Number(playerEntity.fatigue) || 0) <= 0) return false;

@@ -14,6 +14,7 @@ import { openUnitInspect, isInspectModalOpen, closeUnitInspect } from '../ui/bes
 import { setBestiaryFocusSpecies } from '../ui/bestiary/bestiaryPane.js';
 import { setBestiaryTierUpListener } from '../systems/bestiary/bestiaryStore.js';
 import { t } from '../systems/textManager.js';
+import { overlayOpen } from '../ui/enhanced/enhancedOverlays.js';
 
 export function createBestiaryInspectHost({
   canvas = null,
