@@ -30,6 +30,8 @@ import {
 import { FEATURES, checkFeatures } from '../../src/systems/features.js';
 import { whereIs } from '../../src/ui/settings/settingsMap.js';
 import { getPref, setPref } from '../../src/systems/uiPrefs.js';
+import { MW_BESTIARY_PREF, bindBestiaryPrefReader } from '../../src/systems/mwBestiary/mwBestiaryData.js';
+import { mwBestiaryMiniDungeonExtras } from '../../src/systems/mwBestiary/mwBestiarySpawns.js';
 
 function makeSeededRng(seed = 12345) {
   let s = seed >>> 0;
@@ -479,44 +481,64 @@ test('all 26 locales define miniDungeons.dir.* and miniDungeons.travelInterrupt.
 });
 
 test('Stage 2 cohesive encounterGroups never mix factions and scale by level and climate', () => {
+  bindBestiaryPrefReader(getPref);
+  const prevMw = getPref(MW_BESTIARY_PREF);
   const cellar = getMiniLocationBlueprint('ruined_cellar');
-  for (let seed = 1; seed <= 20; seed++) {
-    const enc = rollMiniDungeonEncounter(cellar, { enemyChance: 1, playerLevel: 3, forcedHostile: true, rng: makeSeededRng(seed) });
-    assert.ok(enc.groupId);
-    const grp = cellar.encounters.groups.find((g) => g.id === enc.groupId);
-    assert.ok(grp);
-    const allowed = new Set(grp.pool.map((e) => e.mobile));
-    for (const r of enc.roster) {
-      assert.ok(allowed.has(r.name), `mob ${r.name} must belong to group ${enc.groupId}`);
+  try {
+    setPref(MW_BESTIARY_PREF, false);
+    for (let seed = 1; seed <= 20; seed++) {
+      const enc = rollMiniDungeonEncounter(cellar, { enemyChance: 1, playerLevel: 3, forcedHostile: true, rng: makeSeededRng(seed) });
+      assert.ok(enc.groupId);
+      const grp = cellar.encounters.groups.find((g) => g.id === enc.groupId);
+      assert.ok(grp);
+      const allowed = new Set(grp.pool.map((e) => e.mobile));
+      for (const r of enc.roster) {
+        assert.ok(allowed.has(r.name), `mob ${r.name} must belong to group ${enc.groupId}`);
+      }
     }
+
+    // Level 12 vermin in ruined_cellar drops maxLevel:4 Rat in favor of GiantScorpion
+    const highVermin = rollMiniDungeonEncounter(cellar, {
+      enemyChance: 1,
+      playerLevel: 12,
+      forcedHostile: true,
+      forcedGroupId: 'vermin',
+      rng: makeSeededRng(42),
+    });
+    assert.equal(highVermin.groupId, 'vermin');
+    assert.ok(highVermin.roster.every((r) => r.name === 'GiantScorpion'));
+
+    // Level 1 hillside_beast_cave does not roll minLevel:3 GrizzlyBear or minLevel:7 Werewolf
+    const cave = getMiniLocationBlueprint('hillside_beast_cave');
+    for (let seed = 1; seed <= 15; seed++) {
+      const lowCave = rollMiniDungeonEncounter(cave, { enemyChance: 1, playerLevel: 1, climateBase: 300, forcedHostile: true, rng: makeSeededRng(seed) });
+      assert.ok(lowCave.roster.every((r) => r.name !== 'GrizzlyBear' && r.name !== 'Werewolf'));
+    }
+
+    // forcedGroupId persists through director.forceSpawn + snapshot/restore
+    const dir = createMiniDungeonDirector();
+    const site = dir.forceSpawn({ px: 15, py: 25, typeId: 'ruined_watchtower', climateBase: 100, playerLevel: 6, forcedHostile: true, forcedGroupId: 'orc_warband', rng: makeSeededRng(9) });
+    assert.equal(site.encounterGroupId, 'orc_warband');
+    assert.ok(site.roster.every((r) => r.name.startsWith('Orc')));
+    const dir2 = createMiniDungeonDirector();
+    dir2.restoreActive(dir.snapshotActive());
+    assert.equal(dir2.getSite(site.id).encounterGroupId, 'orc_warband');
+
+    // With Morrowind Bestiary enabled, extras merge cohesively per group without cross-faction mixing
+    setPref(MW_BESTIARY_PREF, true);
+    for (let seed = 1; seed <= 20; seed++) {
+      const enc = rollMiniDungeonEncounter(cellar, { enemyChance: 1, playerLevel: 3, forcedHostile: true, rng: makeSeededRng(seed) });
+      const grp = cellar.encounters.groups.find((g) => g.id === enc.groupId);
+      assert.ok(grp);
+      const extras = mwBestiaryMiniDungeonExtras(enc.groupId, 'Temperate', 3);
+      const allowed = new Set([...grp.pool.map((e) => e.mobile), ...extras.map((e) => e.name)]);
+      for (const r of enc.roster) {
+        assert.ok(allowed.has(r.name), `mob ${r.name} must belong to group ${enc.groupId} (with MW Bestiary)`);
+      }
+    }
+  } finally {
+    setPref(MW_BESTIARY_PREF, prevMw);
   }
-
-  // Level 12 vermin in ruined_cellar drops maxLevel:4 Rat in favor of GiantScorpion
-  const highVermin = rollMiniDungeonEncounter(cellar, {
-    enemyChance: 1,
-    playerLevel: 12,
-    forcedHostile: true,
-    forcedGroupId: 'vermin',
-    rng: makeSeededRng(42),
-  });
-  assert.equal(highVermin.groupId, 'vermin');
-  assert.ok(highVermin.roster.every((r) => r.name === 'GiantScorpion'));
-
-  // Level 1 hillside_beast_cave does not roll minLevel:3 GrizzlyBear or minLevel:7 Werewolf
-  const cave = getMiniLocationBlueprint('hillside_beast_cave');
-  for (let seed = 1; seed <= 15; seed++) {
-    const lowCave = rollMiniDungeonEncounter(cave, { enemyChance: 1, playerLevel: 1, climateBase: 300, forcedHostile: true, rng: makeSeededRng(seed) });
-    assert.ok(lowCave.roster.every((r) => r.name !== 'GrizzlyBear' && r.name !== 'Werewolf'));
-  }
-
-  // forcedGroupId persists through director.forceSpawn + snapshot/restore
-  const dir = createMiniDungeonDirector();
-  const site = dir.forceSpawn({ px: 15, py: 25, typeId: 'ruined_watchtower', climateBase: 100, playerLevel: 6, forcedHostile: true, forcedGroupId: 'orc_warband', rng: makeSeededRng(9) });
-  assert.equal(site.encounterGroupId, 'orc_warband');
-  assert.ok(site.roster.every((r) => r.name.startsWith('Orc')));
-  const dir2 = createMiniDungeonDirector();
-  dir2.restoreActive(dir.snapshotActive());
-  assert.equal(dir2.getSite(site.id).encounterGroupId, 'orc_warband');
 });
 
 test('Stage 2 climate picks and natural swamp_witch_circle piles + 4 new underground interiors', () => {
@@ -537,42 +559,76 @@ test('Stage 2 climate picks and natural swamp_witch_circle piles + 4 new undergr
 });
 
 test('Leader minibosses spawn at appropriate levels and persist across snapshot/restore', () => {
+  bindBestiaryPrefReader(getPref);
+  const prevMw = getPref(MW_BESTIARY_PREF);
   const stronghold = getMiniLocationBlueprint('orc_stronghold');
   const stones = getMiniLocationBlueprint('standing_stones');
   assert.equal(stones.natural, true);
   assert.ok(stones.containers.every((c) => c.visual === 'pile'));
 
-  // Low rng() triggers leader spawn at playerLevel >= leader.minLevel
-  const enc = rollMiniDungeonEncounter(stronghold, {
-    enemyChance: 1,
-    playerLevel: 10,
-    climateBase: 100,
-    forcedHostile: true,
-    forcedGroupId: 'orc_warband',
-    rng: () => 0.01,
-  });
-  assert.equal(enc.hasLeader, true);
-  assert.equal(enc.leaderName, 'OrcWarlord');
-  assert.ok(enc.roster.some((r) => r.isLeader && r.name === 'OrcWarlord'));
+  try {
+    setPref(MW_BESTIARY_PREF, false);
+    // Low rng() triggers leader spawn at playerLevel >= leader.minLevel
+    const enc = rollMiniDungeonEncounter(stronghold, {
+      enemyChance: 1,
+      playerLevel: 10,
+      climateBase: 100,
+      forcedHostile: true,
+      forcedGroupId: 'orc_warband',
+      rng: () => 0.01,
+    });
+    assert.equal(enc.hasLeader, true);
+    assert.equal(enc.leaderName, 'OrcWarlord');
+    assert.ok(enc.roster.some((r) => r.isLeader && r.name === 'OrcWarlord'));
 
-  const dir = createMiniDungeonDirector();
-  const site = dir.forceSpawn({
-    px: 70,
-    py: 70,
-    typeId: 'orc_stronghold',
-    climateBase: 100,
-    playerLevel: 10,
-    forcedHostile: true,
-    forcedGroupId: 'orc_warband',
-    rng: () => 0.01,
-  });
-  assert.equal(site.hasLeader, true);
-  assert.equal(site.leaderName, 'OrcWarlord');
-  const dir2 = createMiniDungeonDirector();
-  dir2.restoreActive(dir.snapshotActive());
-  const restored = dir2.getSite(site.id);
-  assert.equal(restored.hasLeader, true);
-  assert.equal(restored.leaderName, 'OrcWarlord');
+    const dir = createMiniDungeonDirector();
+    const site = dir.forceSpawn({
+      px: 70,
+      py: 70,
+      typeId: 'orc_stronghold',
+      climateBase: 100,
+      playerLevel: 10,
+      forcedHostile: true,
+      forcedGroupId: 'orc_warband',
+      rng: () => 0.01,
+    });
+    assert.equal(site.hasLeader, true);
+    assert.equal(site.leaderName, 'OrcWarlord');
+    const dir2 = createMiniDungeonDirector();
+    dir2.restoreActive(dir.snapshotActive());
+    const restored = dir2.getSite(site.id);
+    assert.equal(restored.hasLeader, true);
+    assert.equal(restored.leaderName, 'OrcWarlord');
+
+    // With Morrowind Bestiary enabled, elite leaders from mwBestiaryMiniDungeonExtras may also lead and persist
+    setPref(MW_BESTIARY_PREF, true);
+    const allowedLeaders = new Set([
+      'OrcWarlord',
+      ...mwBestiaryMiniDungeonExtras('orc_warband', 'Mountain', 10)
+        .filter((e) => e.isLeader)
+        .map((e) => e.name),
+    ]);
+    const dirMw = createMiniDungeonDirector();
+    const siteMw = dirMw.forceSpawn({
+      px: 71,
+      py: 71,
+      typeId: 'orc_stronghold',
+      climateBase: 100,
+      playerLevel: 10,
+      forcedHostile: true,
+      forcedGroupId: 'orc_warband',
+      rng: () => 0.01,
+    });
+    assert.equal(siteMw.hasLeader, true);
+    assert.ok(allowedLeaders.has(siteMw.leaderName), `unexpected leader ${siteMw.leaderName}`);
+    const dirMw2 = createMiniDungeonDirector();
+    dirMw2.restoreActive(dirMw.snapshotActive());
+    const restoredMw = dirMw2.getSite(siteMw.id);
+    assert.equal(restoredMw.hasLeader, true);
+    assert.equal(restoredMw.leaderName, siteMw.leaderName);
+  } finally {
+    setPref(MW_BESTIARY_PREF, prevMw);
+  }
 });
 
 test('Sea islands spawn on seaY with deck foes, and locked main chests require unlock before loot', async () => {
