@@ -660,8 +660,8 @@ export function createBetterAmbience({
   settings = readBetterAmbienceSettings,
   random = Math.random,
   fetchClip = defaultFetchClip,
-  weather = heardWeather,
-  rainLevel = heardRainGain,
+  weather = (...a) => heardWeather(...a),
+  rainLevel = (...a) => heardRainGain(...a),
   snowFree = isSnowFreeClimate,
 } = {}) {
   let s = null;

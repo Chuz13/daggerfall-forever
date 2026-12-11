@@ -452,6 +452,16 @@ export function resolveNemesisConfrontation(
         ? Math.min(0.65, computeRoleplayBribeMultiplier(player, SKILLS.Streetwise))
         : computeRoleplayBribeMultiplier(player, SKILLS.Streetwise);
       const bribeGold = Math.max(50, Math.floor(baseBribe * discountMult));
+      if (typeof player?.goldPieces === 'number' && player.goldPieces < bribeGold) {
+        recordNemesisMemory(nemesis, NEMESIS_RESOLUTION.DUEL);
+        return {
+          resolution: NEMESIS_RESOLUTION.DUEL,
+          degree: rollRes.degree,
+          rollResult: rollRes,
+          bribeGold,
+          message: `${nemesis.name} scoffs at your empty purse ("${bribeGold} gold, or steel!").`,
+        };
+      }
       recordNemesisMemory(nemesis, NEMESIS_RESOLUTION.BRIBED);
       return {
         resolution: NEMESIS_RESOLUTION.BRIBED,

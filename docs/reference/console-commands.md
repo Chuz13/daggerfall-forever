@@ -48,7 +48,7 @@ This is the complete reference for all console commands currently implemented in
 | `tp` | `/tp` | `tp <x> <y>` \| `tp <locationName>` | Teleports to map pixel `(x, y)` or named location (folded exact/prefix/substring match). |
 | `spawnfoe` | `spawn` | `spawnfoe <id\|name> [count]` | Spawns `1..20` (default `1`) foes near player. Exact ID/name or short alias (`skeleton`, `bear`, `bat`, `tiger`, `scorpion`, `guard`). |
 | `testtrait` | - | `testtrait <trait> [mob]` | Spawns an elite foe (default `warrior`) with a specific `BOSS_TRAITS` trait (`warded`, `flameproof`, `frostproof`, `venomproof`, `stormproof`, `spellproof`, `bladeturning`, `stoneskin`, `curbing`, `wrathful`, `thorned`). |
-| `spawnlist` | - | `spawnlist` | Lists all monster (`0..42`) and class (`128..146`) IDs and names. |
+| `spawnlist` | - | `spawnlist` | Lists all monster (`0..42`), class (`128..146`), and Morrowind Bestiary (`300..328`) IDs and names. |
 | `difficulty` | - | `difficulty [status\|classic\|balanced\|veteran\|hardcore]` | Inspects or applies a modular difficulty preset across all 7 combat balance rows. |
 | `lethality` | - | `lethality [status\|easy\|classic\|sharp\|lethal\|brutal]` | Inspects or sets offline Combat Lethality preset and prints active Hero Threat multipliers. |
 | `risk` | - | `risk [status\|off\|standard\|harsh\|<regionIndex>]` | Inspects or sets Regional Risk Zones mode, or prints the threat tier and multipliers for any region (`0..70`). |
@@ -113,6 +113,10 @@ This is the complete reference for all console commands currently implemented in
 | `give_chrono_spells` | `chrono_spells` | `give_chrono_spells [force]` | Grants all 8 built-in [Chronomancy](/custom-skills/#_4-chronomancy-dff-chronomancy) spells to your spellbook (`force` also enables `dffChronomancy` if OFF). *(When the bundled `blood-magic` mod is enabled, `bloodspells` and `bloodstatus` are also registered.)* |
 | `give_conjuration_spells` | `conjure_spells` | `give_conjuration_spells [force]` | Grants all 12 built-in [Conjuration](/custom-skills/#_5-conjuration-dff-conjuration) spells to your spellbook (`force` also enables `dffConjuration` if OFF). |
 | `conjure_status` | - | `conjure_status` | Prints live Conjuration skill, summon cap, active summons, and bound weapon/snapshot UIDs. |
+| `give_expanded_spells` | `expanded_spells` | `give_expanded_spells [force]` | Grants all 24 [Expanded Lore Spell Effects](/custom-skills/#_7-expanded-lore-spell-effects-all-6-classic-schools) spells to your spellbook (`force` also enables `dffExpandedSpells` if OFF). |
+| `spelltome` | `tome`, `give_tome`, `addtome` | `spelltome <give [count] [spell] \| use [spell] \| chance [spell\|table] [int] \| pool [filter] \| loot [mage\|sorcerer\|spellsword\|monster\|bandit\|pile\|pile_magic] [trials]>` | Spawns, uses, inspects Intelligence study chances/pools, or simulates loot rolls for [Spell Tomes](/custom-skills/#_8-spell-tomes-multi-field-spell-search). |
+| `bestiary` | - | `bestiary <status \| unlock <mobileType\|all> \| study <mobileType> <points> \| reset>` | Inspects discovery/mastery counts, unlocks Tier 4 Mastery, sets species study points, or resets Progressive Bestiary progress. |
+| `skillbooks` | - | `skillbooks <status \| give <tier1\|tier2\|tier3\|all\|skillName> \| study <bookId> \| reset>` | Inspects studied count, spawns [Skill Books](/custom-skills/#_9-skill-books-scholarly-study-all-40-skills) by tier or skill, studies a book by ID, or resets Skill Book progress. |
 | `dumplog` / `dumpcombat` / `dumpspawns` / `dumpall` | - | `dumpall [reason]` | Dumps diagnostic telemetry logs to disk with optional `[reason]`. |
 
 ### `living` Subcommands (World Mode)

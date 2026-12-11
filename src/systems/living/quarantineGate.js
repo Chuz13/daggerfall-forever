@@ -10,6 +10,28 @@ import { isRegionInQuarantine } from './regionState.js';
 import { SKILLS } from '../skills.js';
 import { resolveLivingRoll, computeRoleplayBribeMultiplier } from './livingRolls.js';
 
+export function grantQuarantinePass(regionIndex, expiresAtMinute = Infinity) {
+  if (!Number.isInteger(regionIndex)) return;
+  _quarantinePasses.set(regionIndex, Number.isFinite(expiresAtMinute) ? expiresAtMinute : Infinity);
+}
+
+export function hasQuarantinePass(regionIndex, nowMinutes = 0) {
+  if (!Number.isInteger(regionIndex)) return false;
+  const exp = _quarantinePasses.get(regionIndex);
+  if (exp == null) return false;
+  if (nowMinutes >= exp) {
+    _quarantinePasses.delete(regionIndex);
+    return false;
+  }
+  return true;
+}
+
+export function clearQuarantinePasses() {
+  _quarantinePasses.clear();
+}
+
+const _quarantinePasses = new Map();
+
 export const QUARANTINE_WARNING_TEXT = 'Quarantine in effect: City gates are sealed by decree of the magistrate.';
 
 /**

@@ -14,6 +14,7 @@ import { openUnitInspect, isInspectModalOpen, closeUnitInspect } from '../ui/bes
 import { setBestiaryFocusSpecies } from '../ui/bestiary/bestiaryPane.js';
 import { setBestiaryTierUpListener } from '../systems/bestiary/bestiaryStore.js';
 import { t } from '../systems/textManager.js';
+import { overlayOpen } from '../ui/enhanced/enhancedOverlays.js';
 
 export function createBestiaryInspectHost({
   canvas = null,
@@ -147,7 +148,7 @@ export function createBestiaryInspectHost({
 
   const handlePadAction = (act) => {
     if (act === 'TacticalPause') {
-      if (isBlocked() && !isTacticalPaused()) return false;
+      if ((overlayOpen() || isBlocked()) && !isTacticalPaused()) return false;
       toggleTacticalPause({ online: !!isOnline(), relock: true, canvas });
       return true;
     }
@@ -156,7 +157,7 @@ export function createBestiaryInspectHost({
         closeUnitInspect();
         return true;
       }
-      if (isBlocked() && !isTacticalPaused()) return false;
+      if (overlayOpen() || (isBlocked() && !isTacticalPaused())) return false;
       inspectCrosshairOrBestiary();
       return true;
     }

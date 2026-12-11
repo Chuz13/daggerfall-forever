@@ -1,6 +1,6 @@
 # Settings Added Outside the DFF Tab
 
-While major frameworks (**Races & Character** / [Racial Overhaul](/racial-overhaul/), **Custom Skills** — **Conjuration** (`On` by default), **Armor Skills** & **Chronomancy** (`Off` by default) — see [Custom Skills & Magic Schools](/custom-skills/), **Living Tamriel (Beta)**, **Dark Arts & Necromancy (Beta)**, **Apotheosis: Path of CHIM**, and **[Mini-Dungeons](/mini-dungeons/)**) live under the bottom **DFF** tab in the Enhanced Settings menu (while **Blood Magic** is toggled separately as an external mod under **Main Menu → Mods** with its own Mini-MCM **⚙ Settings**), many DFF features and granular toggles are placed directly in their natural vanilla/DFO categories or the Profile / Look selector.
+While major frameworks (**Races & Character** / [Racial Overhaul](/racial-overhaul/), **Custom Skills** — **Conjuration** (`On`), **Expanded Lore Spell Effects** (`On`), **Spell Tomes** (`On`), **Skill Books** (`Balanced`), **Skill Book Hints** (`Show Skill & Tier`), **Armor Skills** & **Chronomancy** (`Off`) — see [Custom Skills & Magic Schools](/custom-skills/), **Living Tamriel (Beta)**, **Dark Arts & Necromancy (Beta)**, **Apotheosis: Path of CHIM**, and **[Mini-Dungeons](/mini-dungeons/)**) live under the bottom **DFF** tab in the Enhanced Settings menu (while **Blood Magic** is toggled separately as an external mod under **Main Menu → Mods** with its own Mini-MCM **⚙ Settings**), many DFF features and granular toggles are placed directly in their natural vanilla/DFO categories or the Profile / Look selector.
 
 ---
 
@@ -65,6 +65,9 @@ See [Combat Balance & Difficulty](/balance/) for full formulas, preset tables, a
 | **Tactical Stagger & Tells** | `feat:tactical-stagger` (`tacticalStagger`) | `Tactical (Lv.5+, Hard)` | 2-tier selector (`Classic (Lv.10+, Soft)` \| `Tactical (Lv.5+, Hard)`) enabling Lv.5+ telegraphed blows, hard player stagger interrupts, and iron knockdowns. |
 | **Tactical Enemy Packs** | `feat:tactical-packs` (`tacticalPacks`) | `On` | Composes camps, forts, checkpoints, Nemesis squads, and skirmishes with mixed tanks, archers, casters, and commanders. |
 | **Reflexes** | `port:reflexes` (`playerEntity.reflexes`) | `Average (2)` | 5-tier selector (`Very High` `0` to `Very Low` `4`). Adjusts enemy attack speed, telegraphed wind-up (`0.88x`–`1.12x`), cooldown (`0.84x`–`1.16x`), and skill advancement rate mid-playthrough. |
+| **Morrowind Bestiary** | `feat:dff-mw-bestiary` (`dffMwBestiary`) | `On` | Adds 29 classic Elder Scrolls creatures across dungeons, Tamriel biomes, mini-dungeons, and world events with tinted 2D sprites and native 3D models. |
+| **Bestiary Mode** | `feat:dff-bestiary-mode` (`dffBestiaryMode`) | `Knowledge` | 2-tier selector (`Knowledge` \| `Full Data`). Reveals creature stats, resistances, and spells progressively via field study, or shows every dossier immediately. |
+| **Bestiary Mastery Bonus** | `feat:dff-bestiary-mastery-bonus` (`dffBestiaryMasteryBonus`) | `On` | Grants `+5%` damage and `+5%` pacification chance against species studied to Tier 4 Mastery through combat or pacification. |
 
 ---
 
@@ -132,6 +135,7 @@ See [Combat Balance & Difficulty](/balance/) for full formulas, preset tables, a
 | Setting | Key / Pref | Default | Effect |
 | :--- | :--- | :---: | :--- |
 | **Status bars display** | `port:hudVitalsMode` (`hudVitalsMode`) | `Percentage` | 3-tier selector (`Percentage` \| `Current / Max` \| `Combo`) for Health, Magicka, and Fatigue on the enhanced HUD. |
+| **Enemy Effect Icons** | `feat:dff-foe-effect-icons` (`dffFoeEffectIcons`) | `On` | Shows active spell, bleed, poison, stagger, and boss status icons with hover tooltips beneath the target enemy health bar. |
 | **Renown bar** | `port:showRenownBar` (`showRenownBar`) | `Off` | Shows or hides the Renown level and progress bar beneath the HUD vitals. |
 
 ---

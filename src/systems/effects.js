@@ -433,6 +433,20 @@ export function registerCustomEffectRuntime(key, def) {
   return rt;
 }
 
+export function fireCustomEffectExpire(entity, entry, sinks = {}, rolls = Math.random) {
+  if (!entry || entry._expireFired) return;
+  if (!(entry.customEffectKey || _customEffectByKind.has(entry.kind))) return;
+  entry._expireFired = true;
+  const rt = _customEffectRuntimes.get(entry.customEffectKey) ?? _customEffectByKind.get(entry.kind);
+  if (rt?.onExpire) {
+    try {
+      rt.onExpire({ entry, target: entity, caster: entry.caster ?? null, sinks, rolls });
+    } catch (err) {
+      console.warn(`[Effects] Custom onExpire error for '${rt.key}':`, err?.message ?? err);
+    }
+  }
+}
+
 export function unregisterCustomEffectRuntime(key) {
   const prev = _customEffectRuntimes.get(key);
   if (!prev) return false;
@@ -2784,17 +2798,7 @@ export function tickActiveEffects(entity, sinks, rolls = Math.random) {
       continue;
     }
     if (a.roundsRemaining <= 0) {
-      if (!a._expireFired && (a.customEffectKey || _customEffectByKind.has(a.kind))) {
-        a._expireFired = true;
-        const rt = _customEffectRuntimes.get(a.customEffectKey) ?? _customEffectByKind.get(a.kind);
-        if (rt?.onExpire) {
-          try {
-            rt.onExpire({ entry: a, target: entity, caster: a.caster ?? null, sinks, rolls });
-          } catch (err) {
-            console.warn(`[Effects] Custom onExpire error for '${rt.key}':`, err?.message ?? err);
-          }
-        }
-      }
+      fireCustomEffectExpire(entity, a, sinks, rolls);
       continue;   // End(): expired last pass
     }
     runEffectRound(a, entity, sinks, rolls);

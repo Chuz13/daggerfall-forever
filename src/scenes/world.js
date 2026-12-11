@@ -39,12 +39,14 @@ import { rollHoldFoes } from '../world/worldOfDaggerfall/wodPrivateersHold.js'; 
 import { rollLootRarity, pileSource, dungeonRarityTier, stampWonWeapons } from '../systems/loot/lootRarity.js';   // WOD3: LR1 over the camps' piles; SIGIL1: their weapons' sigils
 import { revenantToReturn, revenantSpawnOptions, revenantPresence, takeRevenantNotice, revenantSay, releaseRevenantStand, revenantRecord, revenantMomentEvent, revenantRumor, revenantMapMarks, revenantHuntEntries, revenantTakes, revenantFelled, revenantFelledEvent, revenantRoutSweep, revenantRoutedEvent, revenantWarnEvent, revenantBetrayEvent, forgetLastSlew, killerOf as revenantKillerOf, inheritRevenant } from '../systems/revenant/revenant.js';   // REVENANT: who comes back, and what the player is told
 import { endPlayerFights, playerHarmMark, playerHarmedWithin } from '../systems/harmMark.js';   // RVN10 (bible/12-Enhanced-AI/Feud-Arc.md 21.2): a respawn's jump is no flight
-import { isTacticalConsuming, stepTacticalConsume, TACTICAL_CONSUME_HARM_TAIL_MS } from '../combat/tacticalConsume.js';
+import { isTacticalConsuming, stepTacticalConsume, cancelTacticalConsume, TACTICAL_CONSUME_HARM_TAIL_MS } from '../combat/tacticalConsume.js';
+import { resetActiveBlock } from '../combat/activeBlock.js';
 import { DEVOTED } from '../systems/revenant/revenantFeud.js';   // RVN11 (Feud-Arc.md 22.1): a Devoted one's wait between warnings
 import { SKY_CLEAR } from '../render/renderer.js'; import { centreFromFeet } from '../characters/enemy/enemyAnchor.js';   // REVIEW 2026-09-05: one line, so the cites below it hold
 import { Arch3dFile } from '../formats/arch3dFile.js';
 import { requestLook, releaseLook, makeLookGate, bindCursorToggle, setCursorActive, cursorActive } from '../player/pointerLock.js';   // U45: bindCursorToggle is PlayerMouseLook.cursorActive; releaseLook: the chat's open (AUDIT CHAT C2); HERB-CURSOR: an act's free cursor
-import { isTacticalPaused, isTacticalSimPaused } from '../player/tacticalPause.js';
+import { isTacticalPaused, isTacticalSimPaused, exitTacticalPause } from '../player/tacticalPause.js';
+import { closeUnitInspect } from '../ui/bestiary/inspectModal.js';
 import { createBestiaryInspectHost } from './bestiaryInspectHost.js';
 import { setBestiaryFetchBytes } from '../ui/bestiary/bestiaryPane.js';
 import { attachTouch } from '../ui/touch/touch.js';
@@ -110,7 +112,15 @@ import { SeasonHelper } from '../systems/seasonsIliacBay.js';   // SIB1: Seasons
 import { loadSeasonsTextures, seasonsInstalled } from '../systems/seasonsIliacBayAssets.js';   // SIB1: its textures, from the player's own copy of the mod
 import { createSeasonReskin } from '../world/seasonReskin.js';
 import { farFlatVisibleAt } from '../world/flatDistance.js';   // MAC1: the far rings draw the trees and the flats that move, and nothing small   // ROAD-H H3: which pixels a season re-skin rebuilds - RefreshLoadedNatureBatches' per-batch decision, per KEY
-import { updateCityGate } from '../world/city/cityGate.js';   // AUDIT 64 F14: DaggerfallCityGate
+import { updateCityGate, CITY_GATE_CLOSED_MODEL_ID } from '../world/city/cityGate.js';   // AUDIT 64 F14: DaggerfallCityGate
+import {
+  isCityGateQuarantined,
+  getQuarantineReliefPostInfo,
+  resolveQuarantineGateCheck,
+  grantQuarantinePass,
+  hasQuarantinePass,
+  clearQuarantinePasses,
+} from '../systems/living/quarantineGate.js';
 import { targetAimPoint, missileAimDirection, isLocalPlayerTarget, PLAYER_TARGET } from '../characters/enemy/enemyTargets.js';   // AUDIT WORLD6b-iii(a) C3: the ONE aim law for an enemy missile (the peer's transform, mine otherwise); HCC: CollectThreats' `senses.Target == player`
 import { setupExteriorQuestStaticNpcs } from '../characters/exteriorNpcs.js';   // C2 / AUDIT 26: RMBLayout's street StaticNPCs; E3: their quest pass
 import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
@@ -155,7 +165,7 @@ import { createWorldPorts, portIdOf, portIdOfLocation, COMPASS_WAYS } from '../w
 import { rumareSeaPixel } from '../world/rumareWaters.js';   // RUMARE-WATER: the Imperial City's lake the sea's - its ports' shore, its voyages' water
 import { createWorldLanes, onWorldSea, bayLaneWater } from './naval/worldLanes.js';   // The Bay's packet lanes and the sea's past it, one book
 import { createKernelSea } from '../world/water/kernelSea.js';   // the lanes' and raiders' sea the ground the game builds
-import { stockShopShelf } from '../systems/shopStock.js';   // LW11: a caravan's counter, the shops' own roll
+import { stockShopShelf, shopBuysItem } from '../systems/shopStock.js';   // LW11: a caravan's counter, the shops' own roll
 import { townTrips as tripsOfTown, partyAt as livingPartyAt } from '../systems/livingWorld/trips.js';   // LW11: a merchant's trip, and where a party is
 import { createRoadFights, LIVE_M } from './roadFights.js';   // LW4b: a beset party's fight, stood live
 import { createRoadStands, FIGHT_NEAR_M } from './roadStands.js';   // LW7b: the armed beyond the walls - a hostile drawing, a friend at the player's side
@@ -450,6 +460,7 @@ import {
   getActiveWarForRegion,
   shouldInterruptFastTravelForWar,
   shouldTriggerChampionHunt,
+  clearApotheosisChampions,
 } from '../systems/apotheosis/apotheosisCore.js';
 import {
   conjurationEnabled,
@@ -571,8 +582,9 @@ import { withIndoorFloor, indoorSceneY, keepIndoorFloor } from '../net/peer/indo
 import { createPeerRange, peerRangeOf } from '../net/peer/peerRange.js';   // PEER-RANGE: the others drawn out to the distance on the Other players card
 import { gateLandingFor, courtRing, courtArena, courtArenaAt, courtToDungeon, courtBraziers, COURT_TEXT, COURT_FOG, LAVA_Y } from '../world/gate/gateArena.js';   // WB3b: the Burning Court's way home, its ring and its words   // WB2: the gate's countdown over the screen, near it
 import { isMainStoryDungeon } from '../world/dungeon/dungeonTextures.js';   // SPAWNED-DUNGEONS1: the main story's own dungeons are never cloned
-import { nearestSafeLocation, nearestSafeLocationAnywhere, respawnFlavorText, reviveForPlay, undergroundWakeSpot, undergroundWakeText, rollOfflineRespawnHours, timePassedText, offlineRespawnOn } from '../systems/deathRespawn.js';   // D-ONLINE1: online, a death respawns instead of ending the run   // X-slice; the rest refusal raises the alert and asks the RESTING variant, the townsfolk idle the STRICT one; the catch-up loop's watch arm
-import { restorePlayer, resolvePendingSpells, restoreSessionState, dungeonPixelFor } from '../systems/save/save.js';   // P-slice: the above-ground quicksave; B4: the ONE quest+talk composer
+import { nearestSafeLocation, nearestSafeLocationAnywhere, respawnFlavorText, reviveForPlay, undergroundWakeSpot, undergroundWakeText, rollOfflineRespawnHours, timePassedText, offlineRespawnOn, liftZeroedStats } from '../systems/deathRespawn.js';   // D-ONLINE1: online, a death respawns instead of ending the run   // X-slice; the rest refusal raises the alert and asks the RESTING variant, the townsfolk idle the STRICT one; the catch-up loop's watch arm
+import { restorePlayer, resolvePendingSpells, restoreSessionState, dungeonPixelFor, registerPlayerRestoreHook } from '../systems/save/save.js';   // P-slice: the above-ground quicksave; B4: the ONE quest+talk composer
+import { setCorpseClockReader } from './corpseMarker.js';
 import { OFFLINE_BOOT_PIXEL_STUB, shouldSkipBootStartBuild, needsArenaTraceForSave, saveNeedsCsaPreload, fastOfflineBootOn } from '../systems/save/offlineLoadFast.js';
 import { createBootProfiler, recordQuickLoadProfile, formatBootProfile, recordIndexPhases, recordInitPhases, recordTeleportProfile, setProfileTag, getProfileTag } from '../systems/save/bootProfiler.js';
 import { loadSlot, quickLoadSlot, lastSaveKey, mostRecentRestorable, QUICK_SAVE_NAME, capturePendingScreenshot, exitAutosaveNames, enumerateSaves, onSlotSaved, onSlotLoaded, slotLoaded } from '../systems/save/saveSlots.js';   // SAV4: the quicksave is a SLOT named QuickSave (SaveLoadManager.QuickSave/QuickLoad); SS1: the shot arms at save and lands at frame end   // ONLINE-AUTOSAVE1: saveKeysOfCharacter/saveInfoOf - every slot this character already has, kept in sync on an online exit too
@@ -3975,15 +3987,20 @@ export async function bootWorld(canvas, renderer, params, status) {
   };
   setLivingQuestSitesProvider(() => {
     const out = [];
-    for (const q of questBridge?.machine?.quests?.() ?? []) {
-      if (!q || q.questSuccess || q.isComplete) continue;
-      for (const p of Object.values(q.places ?? {})) {
-        if (p?.mapId != null) {
+    const qMap = questBridge?.machine?.quests;
+    const quests = qMap instanceof Map ? qMap.values() : (typeof qMap === 'function' ? qMap() : []);
+    for (const q of quests ?? []) {
+      if (!q || q.questSuccess || q.questComplete) continue;
+      const isMainQuest = Boolean(q.isMainStory || String(q.questName || '').startsWith('S0000'));
+      const resIter = q.resources instanceof Map ? q.resources.values() : Object.values(q.resources ?? {});
+      for (const r of resIter) {
+        const sd = r?.isPlace ? r.siteDetails : r;
+        if (sd?.mapId != null) {
           out.push({
-            mapId: p.mapId,
-            locationId: p.mapId,
-            regionIndex: p.regionIndex ?? (_musicLoc?.regionIndex ?? 0),
-            isMainQuest: Boolean(q.isMainStory || String(q.questName || '').startsWith('S0000')),
+            mapId: sd.mapId,
+            locationId: sd.mapId,
+            regionIndex: sd.regionIndex ?? (_musicLoc?.regionIndex ?? 0),
+            isMainQuest,
           });
         }
       }
@@ -4033,21 +4050,21 @@ export async function bootWorld(canvas, renderer, params, status) {
     const openTrade = (tradeMode) => {
       ensureShelf();
       const b = {
-        buildingType: 1, // General Store
+        buildingType: 9, // General Store
         quality: 6, // Low-medium merchant quality
         roadDiscount: 0.40, // 40% discount: buys cheaply from player on the road
         name: 'Wayfaring Merchant',
         buildingKey: null,
         regionIndex: _musicLoc?.regionIndex ?? _questRegionIndex() ?? 0,
-        // Buys EVERYTHING player carries that is not a quest item
-        accepts: (it) => !it?.isQuestItem && !it?.questItem,
+        // Buys legal non-quest items accepted by a General Store
+        accepts: (it) => !it?.isQuestItem && !it?.questItem && shopBuysItem(it, 9),
       };
       if (modes?.openRoadTrade) {
         modes.openRoadTrade({
           shelf: foe._merchantShelf,
           b,
           mode: tradeMode,
-          allow: () => true, // Unlimited shop gold like vanilla DFO
+          allow: (m, _staged, price) => ((m === 'Sell' || m === 'SellMagic') ? (foe._merchantShelf?.coin ?? 0) >= price : true),
           done: (m, staged, price) => {
             if (m === 'Sell' || m === 'SellMagic') {
               executeRoadsideFenceSale(staged, price, foe._merchantShelf);
@@ -4422,7 +4439,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       travelOptions?.messages?.pauseTravel?.();
       return messageBox(rows, opts);
     },
-    openLivingActor: (rec) => openLivingSiteActor(rec),
+    openLivingActor: (rec, mode) => openLivingSiteActor(rec, mode),
     playSound: (id) => audio?.playOneShot?.(id, 0.75),
     myId: () => (online?.id ?? 'player'),
     spawnNavalSquadron: (squad) => spawnNavalSquadronShips({
@@ -5124,10 +5141,12 @@ export async function bootWorld(canvas, renderer, params, status) {
   }
   const tickCityGates = (minute) => {
     const night = isNight(minute);
+    const nowMin = Math.floor(playerTicker.ownMinutes);
     for (const p of built.values()) {
       const gateRegion = maps?.getRegionIndexAt ? (maps.getRegionIndexAt(p.px, p.py) ?? null) : null;
+      const quarantinePass = gateRegion != null && hasQuarantinePass(gateRegion, nowMin);
       for (const g of p.cityGates ?? []) {
-        if (!updateCityGate(g.gate, night, { region: gateRegion })) continue;
+        if (!updateCityGate(g.gate, night, { region: gateRegion, quarantinePass })) continue;
         const m = g.meshes.get(g.gate.modelId);
         if (!m) continue;
         g.entry.gpu = m.gpu;
@@ -7002,6 +7021,8 @@ export async function bootWorld(canvas, renderer, params, status) {
   // door in playerEntity.js; the door calls this. Registered here rather than
   // passed down four call chains, because there is one player and one death.
   setDeathPresenter(() => {
+    closeUnitInspect({ restorePause: false, relock: false });
+    exitTacticalPause({ relock: false });
     poiEditorLeave?.('back');   // AUDIT POI E14: a death ends the POI editor - the eye back in the body the sequence sinks from, the motor its own again
     if (csaRuntime) csaCall(() => csaRuntime.OnPlayerDeath());   // CSA-D: PlayerEntity.OnDeath -> ComeSailAway.OnPlayerDeath
     // DC1: the sequence starts from the LIVE eye and capsule, the way
@@ -7049,8 +7070,15 @@ export async function bootWorld(canvas, renderer, params, status) {
   });
 
   setForceDeathHook(forcePlayerDeath);
+  setCorpseClockReader(() => Math.floor(worldMinutes()));
+  registerPlayerRestoreHook(() => { cancelTacticalConsume(); resetActiveBlock(); });
 
+  let _lichRespawning = false;
   setLichCemeteryRespawnHook((entity) => {
+    if (_lichRespawning) return null;
+    _lichRespawning = true;
+    computeEntityMods(entity);
+    liftZeroedStats(entity);
     endPlayerFights();
     player.stopAutorun();
     wagonRiders?.leave();
@@ -7069,6 +7097,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     const atPixel = playerTravelPixel();
     const cemetery = findNearestCemetery(atPixel, maps, worldPlaces);
     if (!cemetery) {
+      _lichRespawning = false;
       console.warn('[necro] no cemetery found; lich reconstituted at current position');
       return null;
     }
@@ -7087,6 +7116,8 @@ export async function bootWorld(canvas, renderer, params, status) {
         townTalk.say(t('necro.respawnAtCemetery', 'A month has passed. Your undead essence reconstitutes in a nearby cemetery.'));
       } catch (err) {
         console.error('[necro] teleport error on lich cemetery respawn:', err);
+      } finally {
+        _lichRespawning = false;
       }
     }, 0);
 
@@ -7128,7 +7159,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     direnniSiege?.onModeOrWorldChange?.();
     if (exteriorFoes?.foes) {
       for (const f of [...exteriorFoes.foes]) {
-        if (f && !f.dead && !f._gone && !f.companion && !f.allied && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
+        if (f && !f.dead && !f._gone && !f.companion && !f.allied && !f.questBehaviour && !f.isQuestFoe && !f.entity?.apotheosisAvatar && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
           exteriorFoes.removeFoe?.(f);
         }
       }
@@ -7136,7 +7167,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     const iFoes = modes?.interiorFoes;
     if (iFoes?.foes) {
       for (const f of [...iFoes.foes]) {
-        if (f && !f.dead && !f._gone && !f.companion && !f.allied && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
+        if (f && !f.dead && !f._gone && !f.companion && !f.allied && !f.questBehaviour && !f.isQuestFoe && !f.entity?.apotheosisAvatar && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
           iFoes.removeFoe?.(f);
         }
       }
@@ -7144,7 +7175,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     const dCtx = modes?.dungeonCtx;
     if (dCtx?.foes) {
       for (const f of [...dCtx.foes]) {
-        if (f && !f.dead && !f._gone && !f.companion && !f.allied && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
+        if (f && !f.dead && !f._gone && !f.companion && !f.allied && !f.questBehaviour && !f.isQuestFoe && !f.entity?.apotheosisAvatar && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
           dCtx.removeFoe?.(f);
         }
       }
@@ -13198,7 +13229,7 @@ export async function bootWorld(canvas, renderer, params, status) {
    *  them, and so does the broker fan-out below - one set of doors per
    *  entity, exactly as one EntityEffectManager per entity. */
   const foeSinks = (g, fromPlayer = true) => ({   // AUDIT WORLD6b-iii(a) B2: the provenance the engine hands (AUDIT WORLD2 B7: a foe's spell is not the player's blow) - this host ignored it, so an enemy blast over a puppet went to its owner as MY hit
-    hurt: (n, o) => { const fp = o?.fromPlayer ?? fromPlayer; if (n > 0) { if (fp && (typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.isCriminalTarget(g)) { setCrimeCommitted(playerEntity, CRIMES.Assault); _crimeResponse(); } (g._encounter ? exteriorFoes.damageFoe(g, n, player.pos, null, { fromPlayer: fp, kind: 'spell', whole: !!o?.whole, round: !!o?.round, element: o?.element ?? null }) : cityGuards.hurtGuard(g, n, player.pos, null, { fromPlayer: fp, kind: 'spell', round: !!o?.round })); } },   // RVN3: a landing's element (its weakness's weight)   // AUDIT 68 review: a round's tick says whose it is (effects.js runEffectRound), as the dungeon's sink reads it   // X-slice: route by pool
+    hurt: (n, o) => { const fp = o?.fromPlayer ?? fromPlayer; if (n > 0) { if (fp && (typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.isCriminalTarget(g)) { if (!playerEntity.crimeCommitted) setCrimeCommitted(playerEntity, CRIMES.Assault); _crimeResponse(); } (g._encounter ? exteriorFoes.damageFoe(g, n, player.pos, null, { fromPlayer: fp, kind: 'spell', whole: !!o?.whole, round: !!o?.round, element: o?.element ?? null }) : cityGuards.hurtGuard(g, n, player.pos, null, { fromPlayer: fp, kind: 'spell', round: !!o?.round })); } },   // RVN3: a landing's element (its weakness's weight)   // AUDIT 68 review: a round's tick says whose it is (effects.js runEffectRound), as the dungeon's sink reads it   // X-slice: route by pool
     heal: (n) => { if (!(n > 0)) return; if (g._encounter) exteriorFoes.healFoe(g, n); else g.entity.health = Math.min(g.entity.maxHealth ?? Infinity, g.entity.health + n); },   // AUDIT PSCALE1 DOORS-5: an encounter foe's heal through its pool, weighed as its damage is
     drainMagicka: (n) => { if (n > 0) g.entity.magicka = Math.max(0, (g.entity.magicka ?? 0) - n); },
     restoreMagicka: (n) => { if (n > 0) g.entity.magicka = Math.min(g.entity.maxMagicka ?? Infinity, (g.entity.magicka ?? 0) + n); },
@@ -15856,6 +15887,8 @@ export async function bootWorld(canvas, renderer, params, status) {
    *  (forceExitToExterior's); a load reaches those only from the pause, which opens over none. Bounded: a close that
    *  keeps opening a successor stops at 16. */
   function closeWindowsForLoad() {
+    closeUnitInspect({ restorePause: false, relock: false });
+    exitTacticalPause({ relock: false });
     for (let n = 0; n < 16 && townTalk.overlay && !(townTalk.overlay instanceof DeathScreen); n++) townTalk.closeOverlay();
     // AUDIT DUPE-LOAD: and what waits BENEATH the death screen - a window a box covered when the death took the top, a
     // box pushed while it stands (holdsTop) - goes uncalled: closeDeathScreen uncovered it over the loaded game. The
@@ -17090,7 +17123,12 @@ export async function bootWorld(canvas, renderer, params, status) {
       // above), and DFU's load path deregisters rather than
       // serializes it (:464).
       if ((modes?.mode ?? 'exterior') !== 'exterior') modes?.forceExitToExterior({ cacheScene: false, load: true });   // AUDIT REST II H1: a load, said - a Recall out of a dungeon passes cacheScene false too
+      _livingSceneHost?.resetCompanionState?.();
       _livingSceneHost?.clear();
+      clearApotheosisChampions();
+      clearQuarantinePasses();
+      cancelTacticalConsume();
+      resetActiveBlock();
       dismissAllMinions();
       clearAllUndeadMinions();
       _undeadMinionFoes.clear();
@@ -19001,7 +19039,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       // (the view's own refusal, said on the notice line), not silent. AUDIT DEEP2 A5: an auto-repeat is nothing - a
       // held key flipped the view up and down thirty times a second.
       if (!townTalk.overlayActive && act === 'TravelView') { if (e.repeat) return true; travelViewKey(); return true; }
-      if (!townTalk.overlayActive && (modes?.mode ?? 'exterior') === 'exterior') {
+      if (!townTalk.overlayActive && !isTacticalSimPaused() && (modes?.mode ?? 'exterior') === 'exterior') {
         // AUDIT DISC28 UI-7: THE PRESS EDGE FOR EVERY ARM OF THIS LADDER, as routeKey's own routeKeyAction has it (a
         // repeat of an action is swallowed before any door). AUDIT KB1 put this ladder's guard at the TAIL, below the
         // arms written inline above it, so a held F9 still quicksaved on every repeat (the tail's own note says it
@@ -19484,7 +19522,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // Unity/DOM middle-button crossover; the RELEASE is unconditional.
   registerWeaponSheathedReader(() => !naval?.atGuns && !dragonMounted() && !!(modes?.liveArm?.()?.rig ?? weaponRig)?.playerWeapon?.sheathed);
   let swingDownBtn = -1;
-  addEventListener('mousedown', (e) => { if (isSwingButton(e.button)) { swingDownBtn = e.button; rightHeld = true; } const mc = mouseCode(e.button); if (mc) { keys.add(mc); noteKeyDown(latch.edge, mc); } if (isSwingButton(e.button) && !townTalk.overlayActive && walkMode && modeNow() === 'exterior') { if (gatherHost?.acting()) return; if (magic.interceptAttack(true)) return; if (naval?.attackInput(true)) return; weaponRig.attackInput(0, 0, true); } });   // PROF1: an act's press is the act's   // M2; FIX-F: the swing's button is the registry's (Mouse1 -> SwingWeapon by default); NAV-H: held at a helm with guns, they are laid
+  addEventListener('mousedown', (e) => { if (isSwingButton(e.button)) { swingDownBtn = e.button; rightHeld = true; } const mc = mouseCode(e.button); if (mc) { keys.add(mc); noteKeyDown(latch.edge, mc); } if (isSwingButton(e.button) && !townTalk.overlayActive && !isTacticalSimPaused() && walkMode && modeNow() === 'exterior') { if (gatherHost?.acting()) return; if (magic.interceptAttack(true)) return; if (naval?.attackInput(true)) return; weaponRig.attackInput(0, 0, true); } });   // PROF1: an act's press is the act's   // M2; FIX-F: the swing's button is the registry's (Mouse1 -> SwingWeapon by default); NAV-H: held at a helm with guns, they are laid
   // VIEW-TOGGLE (from VOICE1, which is reverted): the mouse's side buttons are the bindings' in the world - never the browser's Back/Forward
   for (const kind of ['mousedown', 'mouseup']) addEventListener(kind, (e) => { if (e.button === 3 || e.button === 4) e.preventDefault(); });
   addEventListener('mouseup', (e) => { const wasSwing = (swingDownBtn >= 0 && e.button === swingDownBtn) || isSwingButton(e.button); if (wasSwing) { swingDownBtn = -1; rightHeld = false; } const mc = mouseCode(e.button); if (mc) { keys.delete(mc); noteKeyUp(latch.edge, mc); } if (wasSwing && walkMode && modeNow() === 'exterior') weaponRig.attackInput(0, 0, false); if (wasSwing) navalRelease(); });   // the RELEASE is never gated - a window opened mid-swing must still let go; NAV-H: let go at the helm, the broadside fires (a window over it puts the aim down unfired)
@@ -19495,12 +19533,12 @@ export async function bootWorld(canvas, renderer, params, status) {
     fetchBytes,
     isBlocked: () => staffTeleportHeld || townTalk.overlayActive || (modes?.overlayHeld ?? false) || !!travelView?.active,
     isOnline: () => !!online,
-    openBestiaryTab: () => hudCtx.togglePause({ at: 'bestiary' }),
+    openBestiaryTab: () => { if (!modes?.openPauseAt?.('bestiary')) hudCtx.togglePause({ at: 'bestiary' }); },
     getEye: () => cam.pos,
     getLookDir: () => [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)],
     getProjView: () => ({ proj: _lastProj, view: _lastView }),
     getViewportRect: () => worldViewportRect(canvas.clientWidth, canvas.clientHeight),
-    getFoes: () => [...(cityGuards?.guards ?? []), ...(exteriorFoes?.foes ?? []), ...(modes?.liveFoes?.() ?? [])],
+    getFoes: () => ((modes?.mode ?? 'exterior') === 'exterior' ? [...(cityGuards?.guards ?? []), ...(exteriorFoes?.foes ?? [])] : (modes?.liveFoes?.() ?? [])),
     getCollider: () => player.collider ?? null,
     getRegionIndex: () => _questLoc()?.regionIndex ?? playerEntity?.regionIndex ?? null,
     say: (msg) => townTalk.say?.(msg) ?? setMidScreenText?.(msg),
@@ -30888,6 +30926,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     horseCart: hccRuntimeOn,   // HCC: the runtime's transition handlers and storage-access word, when the mod is on
     onPreTransition: () => { const n = handOverFoes(); if (n) console.info(`[foes] handed ${n} foe(s) at the door`); doorToken.entering(); },   // AUDIT PSCALE1 NET-3: a door out of the open country hands my foes to the players outside   // DOOR-TOKEN: and the room behind it has its token minted while the place builds
     horseCartSave: () => hccRuntime.getSaveData(),   // AUDIT HCC H3: the record a dungeon save carries (DFU's per-mod slot, whatever the switch says)
+    getConjurationSummonBodies: () => conjurationAshore.bodies(),
     deepCleared: (loc, stops, entry) => livingDeepCleared(loc, stops, entry),   // LW14: the stops a company left, at a dungeon's build
     openLivingDiver: (rec) => (
     rec?.livingRole === 'recruited_companion'
@@ -30903,7 +30942,19 @@ export async function bootWorld(canvas, renderer, params, status) {
     // CSA-J (the audit): the same-dungeon load's three doors - SaveLoadManager's OnStartLoad AHEAD of the save's player
     // (:1378, before the restore at :1497: Come Sail Away's StopSailing hands a lent ship back, and after the restore it
     // took the loaded character's own), the records, and OnLoad once the load has landed (:1554 - the boats' visibility)
-    modStartLoad: () => { crewAshore.clear(); clearSworn(); if (csaRuntime) csaCall(() => csaRuntime.OnStartLoad()); },   // AUDIT WK-P4: a same-dungeon load lifts the party first too, as worldQuickLoad does (AUDIT CC-A8)
+    modStartLoad: () => {
+      crewAshore.clear();
+      clearSworn();
+      clearApotheosisChampions();
+      clearQuarantinePasses();
+      cancelTacticalConsume();
+      resetActiveBlock();
+      dismissAllMinions();
+      clearAllUndeadMinions();
+      _undeadMinionFoes.clear();
+      clearAllCorpses();
+      if (csaRuntime) csaCall(() => csaRuntime.OnStartLoad());
+    },   // AUDIT WK-P4: a same-dungeon load lifts the party first too, as worldQuickLoad does (AUDIT CC-A8)
     modSaveLoad: (modData) => {
       restoreModSaveRecords(modData, csaModLoadFailed);
       if (FORK_FLAGS.ENABLE_MODS) {
@@ -35571,6 +35622,75 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
               if (!opened && getInteractionMode() === 'info' && _musicLocationType() === LOCATION_TYPES.Graveyard) {
                 townTalk.say(randomEpitaph());
               }
+              if (!opened) {
+                const nowMin = Math.floor(playerTicker.ownMinutes);
+                const pf = walkMode ? player.pos : cam.pos;
+                let nearGateRegion = null;
+                for (const p of built.values()) {
+                  const reg = maps?.getRegionIndexAt ? (maps.getRegionIndexAt(p.px, p.py) ?? null) : null;
+                  if (reg == null || !isCityGateQuarantined(reg) || hasQuarantinePass(reg, nowMin)) continue;
+                  for (const g of p.cityGates ?? []) {
+                    if (g.gate?.modelId !== CITY_GATE_CLOSED_MODEL_ID) continue;
+                    const gt = g.translation?.();
+                    if (!gt) continue;
+                    const gx = gt[0] + (g.local?.[12] ?? 0);
+                    const gy = gt[1] + (g.local?.[13] ?? 0);
+                    const gz = gt[2] + (g.local?.[14] ?? 0);
+                    if (Math.hypot(pf[0] - gx, pf[1] - gy, pf[2] - gz) <= 7.5) {
+                      nearGateRegion = reg;
+                      break;
+                    }
+                  }
+                  if (nearGateRegion != null) break;
+                }
+                if (nearGateRegion != null) {
+                  const relief = getQuarantineReliefPostInfo(nearGateRegion, playerEntity);
+                  const grantPass = (msg) => {
+                    grantQuarantinePass(nearGateRegion, nowMin + 1440);
+                    tickCityGates(minuteNow());
+                    townTalk.say(msg);
+                  };
+                  const tryCheck = (method) => {
+                    const res = resolveQuarantineGateCheck({ playerEntity, method, regionIndex: nearGateRegion });
+                    if (res.cleanSuccess || res.luckSaved) {
+                      grantPass('The gate watch accepts your plea and unbars the quarantine gate for 24 hours.');
+                    } else {
+                      townTalk.say('The quarantine watch refuses entry.');
+                    }
+                  };
+                  const opts = [
+                    { code: 'Digit1', label: '1. Medical credentials (Medical)', action: () => tryCheck('medical') },
+                    { code: 'Digit2', label: '2. Magistrate appeal (Etiquette)', action: () => tryCheck('etiquette') },
+                    { code: 'Digit3', label: '3. Bribe watchman (150g)', action: () => {
+                      if ((playerEntity.goldPieces ?? 0) < 150) {
+                        townTalk.say('You do not have enough gold.');
+                        return;
+                      }
+                      playerEntity.goldPieces = Math.max(0, (playerEntity.goldPieces ?? 0) - 150);
+                      grantPass('The watchman pockets the gold and opens the quarantine gate.');
+                    } },
+                    { code: 'Digit4', label: '4. Slip past cordon (Stealth)', action: () => tryCheck('stealth') },
+                  ];
+                  if (relief) {
+                    opts.push({ code: 'Digit5', label: `5. Field healer cure (${relief.cureCostGold}g)`, action: () => {
+                      if ((playerEntity.goldPieces ?? 0) < relief.cureCostGold) {
+                        townTalk.say('You do not have enough gold.');
+                        return;
+                      }
+                      playerEntity.goldPieces = Math.max(0, (playerEntity.goldPieces ?? 0) - relief.cureCostGold);
+                      for (const a of playerEntity.activeEffects ?? []) {
+                        if (a && (a.kind === 'disease' || a.kind === 'poison')) a.ended = true;
+                      }
+                      computeEntityMods(playerEntity);
+                      townTalk.say('The field healer treats your ailments.');
+                    } });
+                  }
+                  townTalk.showOverlay(new ChoiceWindow({
+                    lines: ['The city is under plague quarantine. The gates are sealed by decree of the magistrate.'],
+                    options: opts,
+                  }));
+                }
+              }
             }).catch((e) => console.error(e));
             }   // HT1: the torch arm's else
           }
@@ -37387,15 +37507,18 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
           onInflictPoison: (att, tgt, pt) => inflictPoison(playerEntity, pt, false, { currentMinute: Math.floor(playerTicker.ownMinutes) }),
           say: (l) => townTalk.say(l),
         }), shooter) : 0;   // PSCALE1: a shared archer's arrow, harder for the party beside me
-        if (dmg > 0) {
-          hurtPlayer(playerEntity, dmg);
+        const appliedArrowDmg = shooter?._isSparring
+          ? Math.min(dmg, Math.max(0, (playerEntity.health ?? 1) - 1))
+          : dmg;
+        if (appliedArrowDmg > 0) {
+          hurtPlayer(playerEntity, appliedArrowDmg);
           audio.playOneShot(hitSoundFor(m.weapon), PLAYER_HIT_VOLUME);   // AUDIT 58: PlayerFootsteps.cs:330-344 - the blow that lands ON the player is volumeScale 1, not EnemySounds' 1.1
           // AUDIT 24 (wave 46): an arrow reaches the player through
           // BowDamage -> ApplyDamageToPlayer -> SendDamageToPlayer,
           // the same door as a blow, so it owes the flash and the cry
           // too. This site had the sound and neither of the others.
-          flashPlayerDamage(dmg);   // BA1: RemoveHealth carries the amount
-          playPlayerVoice(audio, playerPainVoice(playerEntity, dmg));
+          flashPlayerDamage(appliedArrowDmg);   // BA1: RemoveHealth carries the amount
+          playPlayerVoice(audio, playerPainVoice(playerEntity, appliedArrowDmg));
           surfacePlayer();
         } else playerBlowCameToNothing(playerEntity);   // AUDIT FINAL F10: an arrow weighed to nothing for the party is the door's word too
         addItem(playerEntity.items, bowDamageArrow());   // BowDamage: the arrow is recoverable from the target; MAC-N1: minted, not a bare literal
@@ -37508,7 +37631,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
         // response; wandering guard NPC -> Assault + conversion with
         // the swing carried onto the fresh foe).
         const lookFwd = [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)];
-        const guardHitSound = (g) => { if ((typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.isCriminalTarget(g)) { setCrimeCommitted(playerEntity, CRIMES.Assault); _crimeResponse(); } audio.play3d(hitSoundFor(weaponRig.playerWeapon.strikingWeapon), g.ai.feet, ENEMY_HIT_VOLUME, { maxDistance: 16 }); };   // DISC10-E: PlayHitSound(currentRightHandWeapon) (WeaponManager.cs:563-566) - the hand's item, never the claws marker
+        const guardHitSound = (g) => { if ((typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.isCriminalTarget(g)) { if (!playerEntity.crimeCommitted) setCrimeCommitted(playerEntity, CRIMES.Assault); _crimeResponse(); } audio.play3d(hitSoundFor(weaponRig.playerWeapon.strikingWeapon), g.ai.feet, ENEMY_HIT_VOLUME, { maxDistance: 16 }); };   // DISC10-E: PlayHitSound(currentRightHandWeapon) (WeaponManager.cs:563-566) - the hand's item, never the claws marker
         // AUDIT 23 (combat-4): the host-side double tallies are gone -
         // resolvePlayerHit runs DFU's tally arm itself.
         // DISC19-F / FB0929: under friendly protection the watch's pool

@@ -46,6 +46,7 @@ import { sharedClockOn } from '../../systems/worldTick.js'; // the one predicate
 import { isCity247Active } from '../../systems/buildingLocks.js';
 import { isCityGateQuarantined } from '../../systems/living/quarantineGate.js';
 import { CITY_GATE_OPEN_MODEL_ID, CITY_GATE_CLOSED_MODEL_ID } from '../rmbLayout.js';
+export { CITY_GATE_CLOSED_MODEL_ID };
 
 /**
  * A freshly stood gate: `isOpen` true (DaggerfallCityGate.cs:19) and the
@@ -65,10 +66,10 @@ export function makeCityGate(placedModelId) {
  * @param {boolean} night - WorldTime.Now.IsNight
  *   (DaggerfallDateTime.cs:171-174: Hour < DawnHour || Hour >= DuskHour).
  */
-export function updateCityGate(gate, night, { online = sharedClockOn(), region = null } = {}) {
+export function updateCityGate(gate, night, { online = sharedClockOn(), region = null, quarantinePass = false } = {}) {
   // Living Tamriel: Peak quarantine (PLAGUE.MID) enforces closed gates 24/7,
   // overriding 24/7 city infrastructure and keeping the gate sealed shut (447).
-  if (isCityGateQuarantined(region)) {
+  if (isCityGateQuarantined(region) && !quarantinePass) {
     if (!gate.isOpen && gate.modelId === CITY_GATE_CLOSED_MODEL_ID) return false;
     gate.isOpen = false;
     gate.modelId = CITY_GATE_CLOSED_MODEL_ID;

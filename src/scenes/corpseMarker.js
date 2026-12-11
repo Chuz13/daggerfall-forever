@@ -72,6 +72,11 @@ import { registerCorpse, getCorpse, canHarvestCorpseWithInventory, classifyCorps
 import { hideOfFoe } from '../net/professionLaw.js';
 import { FORK_FLAGS } from '../config/forkFlags.js';
 
+let _corpseClockReader = () => 0;
+export function setCorpseClockReader(fn) {
+  if (typeof fn === 'function') _corpseClockReader = fn;
+}
+
 /** ItemTemplates Arrow - the auto-pickup arm keys on it. */
 export const ARROW_TEMPLATE_INDEX = 131;
 
@@ -172,13 +177,16 @@ export function tickCorpseMarkers(markers, dt) {
 // UL1: EnemyDeath.OnEnemyDeath (EnemyDeath.cs:29, raised at :139 after
 // the corpse container took the entity's items at :123). The pools
 // raise it at the kill; a vendored mod registers a handler by name.
-const _deathHandlers = new Map();
+var _deathHandlers;
+function deathHandlersMap() {
+  return (_deathHandlers ??= new Map());
+}
 export function registerEnemyDeathHandler(name, fn) {
-  if (fn) _deathHandlers.set(name, fn);
-  else _deathHandlers.delete(name);
+  if (fn) deathHandlersMap().set(name, fn);
+  else deathHandlersMap().delete(name);
 }
 export function raiseEnemyDeath(entity, opts = {}) {
-  for (const fn of _deathHandlers.values()) {
+  for (const fn of deathHandlersMap().values()) {
     try {
       fn(entity, opts);
     } catch (e) {
@@ -216,16 +224,24 @@ export function registerNecroCorpse(entity, opts = {}) {
     maxHealth: maxHp,
     position: [pos[0] ?? 0, pos[1] ?? 0, pos[2] ?? 0],
     sceneKey: opts?.sceneKey ?? 'world',
-    deathTimestamp: Date.now() / 1000,
+    deathTimestamp: Math.floor(Number.isFinite(opts?.nowMinutes) ? opts.nowMinutes : _corpseClockReader()),
     lootItems: entity.items ?? [],
   });
   if (rec && entity) {
     entity._necroCorpseId = rec.id;
     entity._necroEntityType = entityType;
     if (opts?.foe) opts.foe._necroCorpseId = rec.id;
+    rec.hasQuestItem = () => Array.isArray(entity.items) && entity.items.some((it) => it?.questItem === true || it?.isQuestItem === true);
     rec.destroyCorpse = () => {
+      if (Array.isArray(entity.items)) {
+        const questItems = entity.items.filter((it) => it?.questItem === true || it?.isQuestItem === true);
+        if (questItems.length > 0) {
+          entity.items = questItems;
+          return;
+        }
+        entity.items.length = 0;
+      }
       entity.corpseDisabled = true;
-      if (Array.isArray(entity.items)) entity.items.length = 0;
       if (opts?.foe) {
         opts.foe.corpseDisabled = true;
         opts.foe.corpse = false;

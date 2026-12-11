@@ -163,6 +163,10 @@ const restoreMembershipBook = (book) => {
 };
 
 export const SAVE_VERSION = 1;
+const _playerRestoreHooks = new Set();
+export function registerPlayerRestoreHook(fn) {
+  if (typeof fn === 'function') _playerRestoreHooks.add(fn);
+}
 export const QUICKSAVE_KEY = 'dagger.quicksave';   // the retired single-key quicksave - AUDIT 68 S31-save-dead-legacy-api: read only by saveSlots.migrateLegacyQuicksave
 
 const ENTITY_FIELDS = [
@@ -461,6 +465,8 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
   snap.masterSkillsAsked = !!entity.masterSkillsAsked;   // SOFTCAP3: the one-time offline offer, made
   snap.masterSkillsInfoSeen = !!entity.masterSkillsInfoSeen;   // SOFTCAP3: the one-time online explanation, shown
   snap.conjuration = entity.conjuration && typeof entity.conjuration === 'object' ? structuredClone(entity.conjuration) : null;
+  snap.unlockedPerks = Array.isArray(entity.unlockedPerks) ? [...entity.unlockedPerks] : [];
+  snap.maxHealthLimiter = Number.isFinite(entity.maxHealthLimiter) ? entity.maxHealthLimiter : null;
   snap.masterPracticeHeld = normalPracticeHeld(entity.masterPracticeHeld);   // AUDIT RPT1026 F1: the tough-foe practice held while the switch is off
   snap.lefayTribute = normalTribute(entity.lefayTribute);   // LEFAY1: the flowers laid at Julian LeFay's monument - how many, and the newest where they lay
   snap.stewartTribute = normalTribute(entity.stewartTribute);   // STEWART-MONUMENT: and at Patrick Stewart's
@@ -581,7 +587,9 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
         : {}),
     }
     : null;
-  entity.conjuration = snap.conjuration && typeof snap.conjuration === 'object' ? structuredClone(snap.conjuration) : null;
+  snap.conjuration = entity.conjuration && typeof entity.conjuration === 'object' ? structuredClone(entity.conjuration) : null;
+  snap.unlockedPerks = Array.isArray(entity.unlockedPerks) ? [...entity.unlockedPerks] : [];
+  snap.maxHealthLimiter = Number.isFinite(entity.maxHealthLimiter) ? entity.maxHealthLimiter : null;
   // S1: a STOCK spell travels as its SPELLS.STD index (the compact
   // shape every pre-S1 save carries); a MADE spell has no file index,
   // so its whole record rides instead. The restore tells them apart
@@ -694,7 +702,6 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
       ? { mortal: copyMembershipBook(entity.guildMemberships.mortal), vampire: copyMembershipBook(entity.guildMemberships.vampire) }
       : copyMembershipBook(entity.guildMemberships))
     : null;
-  entity.conjuration = snap.conjuration && typeof snap.conjuration === 'object' ? structuredClone(snap.conjuration) : null;
   // T4: the building-discovery store (PlayerGPS discoveredLocations -
   // DFU serialises it in SaveData_v1). Module-level world state, so
   // the snapshot reads the store, not the entity.
@@ -1002,13 +1009,23 @@ export function restorePlayer(entity, snap, spellsByIndex = null, { dryRun = fal
   setRenownLayer(entity, null);
   entity.spireHp = 0;
   entity.maxMagickaModifier = 0;
+  entity.maxHealthLimiter = Number.isFinite(snap.maxHealthLimiter) ? snap.maxHealthLimiter : null;
+  entity.unlockedPerks = Array.isArray(snap.unlockedPerks) ? [...snap.unlockedPerks] : [];
+  entity.isDisguised = false;
+  entity.isHooded = false;
+  entity.phylacteryAnchor = null;
   for (const k of ENTITY_FIELDS) entity[k] = snap[k];
   if (snap.NecroGrimoireRead || snap.necroGrimoireRead) {
     entity.NecroGrimoireRead = true;
     entity.necroGrimoireRead = true;
   }
   resetBlowEffects(entity);   // AUDIT TELL L2: the last game's landings - a bleed, a knockdown, a push queued - are nobody's in this one
-  if (!dryRun) clearGameLog();
+  if (!dryRun) {
+    clearGameLog();
+    for (const fn of _playerRestoreHooks) {
+      try { fn(entity); } catch {}
+    }
+  }
   entity.oghmaLevelUp = false;   // AUDIT FB1026d II C2: the Oghma Infinium's latch is never saved - a load ends it, as a fresh entity's; restored in place, the last game's turned this game's next level into the book's thirty points, the book back in the pack
   releaseCapLatch(entity);   // LEVEL-45 (AUDIT FB1026d C1): a level owed past the cap, saved before it, is no window to open
   // CHARID1: A LEGACY SAVE IS ADOPTED HERE. An envelope written before

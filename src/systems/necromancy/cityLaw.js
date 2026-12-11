@@ -91,7 +91,10 @@ export function checkSettlementInfraction(
   // 1. Check Lich status (suppressed while Mortal Disguise spell/enchantment or hood is active)
   if (isAnyLich(playerEntity) && !effectiveDisguised) {
     const crime = isHammerfell ? CRIMES.High_Treason : CRIMES.Treason;
-    setCrimeCommitted(playerEntity, crime);
+    const curCrime = Number(playerEntity.crimeCommitted) || 0;
+    if (!curCrime || (REPUTATION_LOSS_PER_CRIME[crime] ?? 0) > (REPUTATION_LOSS_PER_CRIME[curCrime] ?? 0)) {
+      setCrimeCommitted(playerEntity, crime);
+    }
     const alertText = isHammerfell
       ? 'Defiler of ancestors! By Tu\'whacca, strike the unholy fiend down!'
       : 'A foul Lich walks our streets! Guards, sound the alarm!';
@@ -112,7 +115,10 @@ export function checkSettlementInfraction(
 
   if (visibleMinions.length > 0) {
     const crime = isHammerfell ? CRIMES.High_Treason : CRIMES.Criminal_Conspiracy;
-    setCrimeCommitted(playerEntity, crime);
+    const curCrime = Number(playerEntity.crimeCommitted) || 0;
+    if (!curCrime || (REPUTATION_LOSS_PER_CRIME[crime] ?? 0) > (REPUTATION_LOSS_PER_CRIME[curCrime] ?? 0)) {
+      setCrimeCommitted(playerEntity, crime);
+    }
     const alertText = isHammerfell
       ? 'Desecration! A necromancer and their walking corpses defile our city!'
       : 'Guards! Necromancy in the city square! Slay the abominations!';

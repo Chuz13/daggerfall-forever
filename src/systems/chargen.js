@@ -267,7 +267,7 @@ export function spendPoolLowest(values, keysOrIds, pool) {
  * (mutates in place so every consumer sees it). Idempotent via
  * entity.chargenDone.
  */
-function spendSkillPoolLowest(skills, customSkills, ids, pool) {
+export function spendSkillPoolLowest(skills, customSkills, ids, pool) {
   const val = (k) => (typeof k === 'string' ? (customSkills?.[k] ?? 0) : skills[k]);
   let p = pool;
   while (p > 0) {

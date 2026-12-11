@@ -111,7 +111,7 @@ import { bloodCentre } from './hitEffects.js';   // AUDIT 24 (wave 39): EnemyBlo
 import { bloodHit, LETHAL_HIT } from '../combat/blood/bloodDecals.js';   // BLOOD1b: the blow, in the shape the mark's ladder reads
 import { bloodAtlas } from '../combat/blood/bloodArt.js';
 import { onPlayerMeleeSwing, onPlayerDamagedFrom, onFoeBackstabSwing, takePlayerHitMeta } from '../combat/combatFeel.js';
-import { resolveIncomingBlock, performShove, resolveFoeTelegraphGlint } from '../combat/activeBlock.js';
+import { resolveIncomingBlock, willParryIncoming, performShove, resolveFoeTelegraphGlint } from '../combat/activeBlock.js';
 import { EQUIP_SLOTS } from '../systems/equip.js';
 import { mwViewThirdPerson } from '../player/mwView.js';
 import { EnemySoundSource, acuteHearingMultiplier, WatchVoice, ATTRACT_RADIUS, OCCLUDED_VOLUME_SCALE } from '../characters/enemy/enemySounds.js';   // AUDIT 24 (wave 41): EnemySounds.cs, one home; HALT-ONE: the watch's one voice
@@ -1433,11 +1433,25 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
           // InflictPoison seam the dungeon host already passes -
           // guard weapon poison was ROLLED at spawn and could never
           // be inflicted, because the exterior call dropped the hook.
-          const dmg = blowScaled(g.ai, calculateAttackDamage(g.entity, playerEntity, {   // TACT4: a telegraphed blow's weight
-            weapon: wpn,   // AUDIT 18: target group derived from the entity (isPlayer -> Humanoid)
-            onInflictPoison: (att, tgt, pt) => inflictPoison(playerEntity, pt, false, { currentMinute: Math.floor(currentMinute()) }),
-            say,   // C-slice: equipment breaks speak
-          }));
+          const deferredPoisons = [];
+          const _willParry = willParryIncoming({
+            attackerPos: g.ai.feet,
+            playerPos: playerFeet,
+            playerYaw: viewYaw(),
+            playerEntity,
+          });
+          const prevSpareGear = playerEntity.spareGear;
+          if (_willParry) playerEntity.spareGear = true;
+          let dmg = 0;
+          try {
+            dmg = blowScaled(g.ai, calculateAttackDamage(g.entity, playerEntity, {   // TACT4: a telegraphed blow's weight
+              weapon: wpn,   // AUDIT 18: target group derived from the entity (isPlayer -> Humanoid)
+              onInflictPoison: (att, tgt, pt) => deferredPoisons.push(pt),
+              say,   // C-slice: equipment breaks speak
+            }));
+          } finally {
+            if (_willParry) playerEntity.spareGear = prevSpareGear;
+          }
           // AUDIT 24 (wave 39): EnemyAttack.cs:406 -
           // `PlayerObject.SendMessage("RemoveHealth", damage)` - which
           // is ShowPlayerDamage.Flash's trigger. An enemy's BLOW
@@ -1459,6 +1473,11 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
             say,
             shake,
           });
+          if (blk.outcome !== 'parry') {
+            for (const pt of deferredPoisons) {
+              inflictPoison(playerEntity, pt, false, { currentMinute: Math.floor(currentMinute()) });
+            }
+          }
           const finalDmg = blk.damage;
           if (blk.outcome === 'parry') {
             // Timed parry: 0 damage, watchman staggered

@@ -323,7 +323,7 @@ import { orbArchiveFor, ORB_RECORD, noteOrbColour, ORB_SCALE } from '../characte
 import { bloodHit } from '../combat/blood/bloodDecals.js';   // BLOOD1b: the blow, in the shape the mark's ladder reads
 import { bloodAtlas } from '../combat/blood/bloodArt.js';
 import { onPlayerMeleeSwing, onPlayerDamagedFrom, onFoeBackstabSwing, takePlayerHitMeta, combatSimScale } from '../combat/combatFeel.js';
-import { resolveIncomingBlock, performShove, resolveFoeTelegraphGlint } from '../combat/activeBlock.js';
+import { resolveIncomingBlock, willParryIncoming, performShove, resolveFoeTelegraphGlint } from '../combat/activeBlock.js';
 import { mwViewThirdPerson } from '../player/mwView.js';
 import { createDroppedTorches } from './droppedTorches.js';
 import { createDelveHost } from './delve/delveHost.js';   // DELVE II (DLV2, bible/03-World/Delve-II.md): the dungeon's encounters, in a module of their own
@@ -1281,7 +1281,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
   let _restingSpots = null;
   const _dungeonId = dfLocation?.mapTableData?.mapId ?? dfLocation?.dungeon?.recordElement?.header?.locationId;
   const _dungeonRegion = dfLocation?.regionIndex ?? null;
-  const _isProtectedDungeon = Boolean(dfLocation?.name && isMainStoryDungeon(dfLocation.name));
+  const _isProtectedDungeon = Boolean(_dungeonId != null && isMainStoryDungeon(_dungeonId));
   const _livingCooldown = (_dungeonId && !_isProtectedDungeon) ? isDungeonInCooldown(_dungeonId, _dungeonRegion) : false;
   const _rawEnemies = dfLocation?.elite || _superTier || _direnniHard   // SD4a: a Super dungeon stands the Elite's three at every marker
     ? expandEliteEnemies(_layoutEnemies, {
@@ -3865,6 +3865,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     allyMarks: opts.allyMarks ? (sp) => opts.allyMarks(sp) : null,   // SPELL-GIFT: the spell rides, for the strangers its list may reach
     peerBodies: opts.peers ? () => opts.peers() : null,   // SPELLFX1: every player's body, where a peer's drawn missile stops
     companionBodies: opts.companionBodies ? () => opts.companionBodies() : null,   // COMPANION-KIT: my companions here (the dungeon's own records)
+    getConjurationSummonBodies: opts.getConjurationSummonBodies ? () => opts.getConjurationSummonBodies() : null,
     // QG1: the ready-spell doors - this host's own cast engine raises
     // into the same machine the world lane's does (opts.questBridge is
     // handed down by world.js/worldModes; the standalone ?dungeon
@@ -6463,7 +6464,6 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
   // the room knows nothing of it and the memory carries nothing for it, which is what "the memory carries emptied,
   // not contents" asked for. The moment anyone OPENS one it becomes the ROOM's: its contents are published, everyone
   // adopts them in place, and every later take is published on the window's close - the same moment DFU's own law
-  // frees an emptied pile's flat. From then on the room's memory carries that container, and only that container.
   // AUDIT WORLD4 C1: in place EXCEPT under an open window - a container you have open is yours until you close it.
   // WORLD4 said "a window already open updates under the reader's hands"; the default skin's pack binds each loot
   // row to the item OBJECT and never repaints, so that landing orphaned every row and the next click took the item
@@ -7559,21 +7559,27 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     tallySkill(foeDeps.playerEntity, SKILLS.Dodging, 1);
     // S18: the special-attack rider seam - monster weaponless hits
     // run OnMonsterHit per hit (disease/paralysis/fatigue)
-    const dmg = blowScaled(f.ai, _weighHit(f, foeDeps.calculateAttackDamage(f.entity, foeDeps.playerEntity, {   // TACT4: a telegraphed blow's weight
-      weapon: wpn,   // AUDIT 18: target group derived from the entity (isPlayer -> Humanoid)
-      onMonsterHit: (att, tgt, hit) => onMonsterHit(att, tgt, hit, {
-        currentDay: Math.floor(classicMinutesRef.value / MINUTES_PER_DAY), sinks: playerSinks,
-        regionIndex: dfLocation?.regionIndex ?? -1,   // DISC10-D V3: PlayerGPS.CurrentRegionIndex underground is the dungeon's own region (VampirismInfection.cs:91)
-        readySpell: (index) => {   // S19: SetReadySpell(spell, true) - the spider/scorpion's Spider Touch (66); DEX4b: a mod's riders' spells
-          const sp = spellsByIndex?.get(index);
-          if (sp) castEnemySpell(f, sp, true);
-        },
-      }),
-      // S19b: a damaging poisoned-weapon hit infects (and the
-      // formulas clear the weapon's poison)
-      onInflictPoison: (att, tgt, pt) => inflictPoison(foeDeps.playerEntity, pt, false, { currentMinute: Math.floor(classicMinutesRef.value) }),
-      say: (l) => hudText.add(l),   // C-slice: equipment breaks speak
-    })));   // PSCALE1: harder for the players fighting it - weighed once, so the flash and the cry below read what I took (AUDIT PSCALE1 DOORS-3)
+    const deferredMonsterHits = [];
+    const deferredPoisons = [];
+    const _willParry = willParryIncoming({
+      attackerPos: f.ai.feet,
+      playerPos: playerFeet,
+      playerYaw: _fpYaw,
+      playerEntity: foeDeps.playerEntity,
+    });
+    const prevSpareGear = foeDeps.playerEntity.spareGear;
+    if (_willParry) foeDeps.playerEntity.spareGear = true;
+    let dmg = 0;
+    try {
+      dmg = blowScaled(f.ai, _weighHit(f, foeDeps.calculateAttackDamage(f.entity, foeDeps.playerEntity, {   // TACT4: a telegraphed blow's weight
+        weapon: wpn,   // AUDIT 18: target group derived from the entity (isPlayer -> Humanoid)
+        onMonsterHit: (att, tgt, hit) => deferredMonsterHits.push([att, tgt, hit]),
+        onInflictPoison: (att, tgt, pt) => deferredPoisons.push(pt),
+        say: (l) => hudText.add(l),   // C-slice: equipment breaks speak
+      })));   // PSCALE1: harder for the players fighting it - weighed once, so the flash and the cry below read what I took (AUDIT PSCALE1 DOORS-3)
+    } finally {
+      if (_willParry) foeDeps.playerEntity.spareGear = prevSpareGear;
+    }
     const blk = resolveIncomingBlock({
       damage: dmg,
       attackerPos: f.ai.feet,
@@ -7591,24 +7597,42 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       say: (l) => hudText.add(l),
       shake: (k) => { shakePlayerDamage(k); opts.shakeCamera?.(k); },
     });
+    if (blk.outcome !== 'parry') {
+      for (const [att, tgt, hit] of deferredMonsterHits) {
+        onMonsterHit(att, tgt, hit, {
+          currentDay: Math.floor(classicMinutesRef.value / MINUTES_PER_DAY), sinks: playerSinks,
+          regionIndex: dfLocation?.regionIndex ?? -1,
+          readySpell: (index) => {
+            const sp = spellsByIndex?.get(index);
+            if (sp) castEnemySpell(f, sp, true);
+          },
+        });
+      }
+      for (const pt of deferredPoisons) {
+        inflictPoison(foeDeps.playerEntity, pt, false, { currentMinute: Math.floor(classicMinutesRef.value) });
+      }
+    }
     const blockedDmg = blk.damage;
+    const appliedDmg = f._isSparring
+      ? Math.min(blockedDmg, Math.max(0, (playerEntity.health ?? 1) - 1))
+      : blockedDmg;
     if (blk.outcome === 'parry') {
       // Timed parry: 0 damage, foe staggered, no bleed/knockdown
     } else if (blk.outcome === 'block') {
-      if (blockedDmg > 0) {
-        onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: _fpYaw, damage: blockedDmg, maxHealth: playerEntity.maxHealth });
-        hurtPlayer(blockedDmg);
+      if (appliedDmg > 0) {
+        onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: _fpYaw, damage: appliedDmg, maxHealth: playerEntity.maxHealth });
+        hurtPlayer(appliedDmg);
       }
     } else {
-      if (blockedDmg > 0) {
+      if (appliedDmg > 0) {
         audio.playOneShot(hitSoundFor(wpn), PLAYER_HIT_VOLUME);   // AUDIT 58: PlayerFootsteps.cs:330-344 - the blow that lands ON the player is volumeScale 1, not EnemySounds' 1.1
-        onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: _fpYaw, damage: blockedDmg, maxHealth: playerEntity.maxHealth });
+        onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: _fpYaw, damage: appliedDmg, maxHealth: playerEntity.maxHealth });
       }
       // C2-slice (combat-9): a connected attack that LOST the roll
       // rings the miss sound too (ApplyDamageToPlayer's else arm).
       else audio.play3d(enemyMissSound(wpn), [f.ai.feet[0], f.ai.feet[1] + 0.9, f.ai.feet[2]], 1, { maxDistance: 16 });
       const hp0 = playerEntity.health;   // AUDIT TELL L8: what the blow did is what reached health
-      hurtPlayer(blockedDmg);
+      hurtPlayer(appliedDmg);
       landBlowEffect(f, hp0 - playerEntity.health, playerFeet);   // TELL6e: what a telegraphed blow's landing does (its word spent, landed or not); AUDIT TELL L8: one withheld or absorbed does nothing more
     }
     if (f._isSparring) {
@@ -7630,9 +7654,9 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // drives ShowPlayerDamage's flash AND PlayerFootsteps' 40% cry.
     // Guarded on a LANDED blow: SendDamageToPlayer is only reached
     // from the hit arm.
-    if (dmg > 0) {
-      flashPlayerDamage(dmg);   // BA1: RemoveHealth carries the amount
-      playPlayerVoice(audio, playerPainVoice(playerEntity, dmg));
+    if (blockedDmg > 0) {
+      flashPlayerDamage(blockedDmg);   // BA1: RemoveHealth carries the amount
+      playPlayerVoice(audio, playerPainVoice(playerEntity, blockedDmg));
     }
     foeAttackVoice(f);   // C2-slice (combat-17): after the fork, hit or miss
   }
@@ -10618,6 +10642,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // painted. ROAD-tail: that is what the stack's own pause LATCH
     // answers, so the question is asked once, in `dungeonPaused`.
     get uiOverlayActive() { return dungeonPaused(); },
+    get hasModalWindow() { return dungeonWindows.paused() || pauseWhileOpen(activeOverlay); },
     /** AUDIT DW-F: the swimmer UnderwaterPresentationEffects.UpdateSwimSfx reads in a dungeon (it has no IsPlayerInside
      *  test) - the capsule the last frame carried, PlayerEnterExit.IsPlayerSwimming, the water walker; null before one. */
     swimmer() {

@@ -70,7 +70,7 @@ export function bindTacticalPauseKeys({
   const onKey = (e) => {
     if (e.repeat || isTextEntryTarget(e.target)) return;
     if (eventMeans(e, 'TacticalPause')) {
-      if (isBlocked() && !_active) return;
+      if ((overlayOpen() || isBlocked()) && !_active) return;
       e.preventDefault();
       e.stopPropagation();
       toggleTacticalPause({ online: !!isOnline(), relock: true, canvas });

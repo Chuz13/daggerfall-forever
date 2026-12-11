@@ -544,7 +544,7 @@ export function createMiniDungeonsHost(deps) {
 
     const heightAt = (wx, wz) => col.heightAt(wx, wz);
 
-    const baseLocal = trs(site.lx, 0, site.lz, 0, site.yaw, 0);
+    const baseLocal = trs(site.lx, 0, site.lz, 0, site.yaw * (180 / Math.PI), 0);
     const tr0 = () => deps.pixelTranslation(site.px, site.py);
     const colTr = deps.floatingFrame ? onFloatingFrame(deps.floatingFrame(), tr0) : tr0;
     const bucket = `${BUCKET_PREFIX}${site.id}`;
@@ -582,7 +582,7 @@ export function createMiniDungeonsHost(deps) {
         await deps.prepare(islandGpu, pixel);
       }
       if (stands.get(site.id) !== stand || stand.gen !== myGen) return;
-      const islandLocal = trs(site.lx, seaWaterY - tVec[1], site.lz, 0, site.yaw, 0);
+      const islandLocal = trs(site.lx, seaWaterY - tVec[1], site.lz, 0, site.yaw * (180 / Math.PI), 0);
       if (islandGpu) {
         stand.meshes.push({ gpu: islandGpu, local: islandLocal, matrix: new Float32Array(16), ownedGpu: true });
       }
@@ -684,7 +684,7 @@ export function createMiniDungeonsHost(deps) {
         );
       }
       const ly = wy - curT[1];
-      const localMat = trs(lx, ly, lz, 0, yawRad, 0);
+      const localMat = trs(lx, ly, lz, 0, yawRad * (180 / Math.PI), 0);
 
       stand.meshes.push({ gpu, local: localMat, matrix: new Float32Array(16) });
       if (cpu.positions && cpu.indices) {
@@ -1211,7 +1211,7 @@ export function createMiniDungeonsHost(deps) {
         await deps.prepare(gpu, pixel);
       }
       if (owModels.get(site.id) !== e) return;
-      const local = trs(site.lx ?? 409.6, 0, site.lz ?? 409.6, 0, site.yaw, 0);
+      const local = trs(site.lx ?? 409.6, 0, site.lz ?? 409.6, 0, site.yaw * (180 / Math.PI), 0);
       const box = transformedAabb(deps.archAabb?.(modelId, cpu.positions) ?? [-2, 0, -2, 2, 4, 2], local);
       const h = Math.max(0.5, box[4] - Math.max(0, box[1]));
       Object.assign(e, { ready: true, gpu, local, box, h, texRemap: pixel?.texRemap ?? e.texRemap });

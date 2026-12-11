@@ -28,6 +28,10 @@ Daggerfall Forever introduces the **Custom Skills Framework (CSF)** — an exten
 | **Armor Skills** (`Light`, `Medium`, `Heavy`) | Built-in CSF (`dffArmorSkills`) | **Off** | **Settings → DFF → Custom Skills** *(live-toggleable)* |
 | **Chronomancy** (`dff:chronomancy`) | Built-in CSF (`dffChronomancy`) | **Off** | **Settings → DFF → Custom Skills** *(live-toggleable)* |
 | **Conjuration** (`dff:conjuration`) | Built-in CSF (`dffConjuration`) | **On** | **Settings → DFF → Custom Skills** *(live-toggleable)* |
+| **Expanded Lore Spell Effects** | 6 Classic Schools (`dffExpandedSpells`) | **On** | **Settings → DFF → Custom Skills** *(live-toggleable)* |
+| **Spell Tomes** | Collectible Spell Scrolls/Tomes (`dffSpellTomes`) | **On** | **Settings → DFF → Custom Skills** *(live-toggleable)* |
+| **Skill Books** | Scholarly Study (`dffSkillBooks`) | **Balanced** | **Settings → DFF → Custom Skills** *(live-toggleable)* |
+| **Skill Book Hints** | Tooltip/Shelf Discipline Tags (`dffSkillBookHints`) | **Show Skill & Tier** | **Settings → DFF → Custom Skills** *(live-toggleable)* |
 | **Blood Magic / Hemomancy** (`blood-magic:hemomancy`) | **Bundled External Mod** (`mods/examples/blood-magic/`) | **Disabled** | **Main Menu → Mods** (`Blood Magic` + **⚙ Settings**) |
 
 > [!NOTE]
@@ -204,3 +208,37 @@ When **Armor Skills** (`dffArmorSkills`) is enabled under **Settings → DFF →
 | `nonLivingMult` | Number | `0 – 1.0` (step `0.25`) | `0.5` | Damage multiplier for Hemomancy effects against Undead and Constructs (`0` = immune). |
 | `pactHpRatio` | Number | `0.5 – 2.0` (step `0.25`) | `1` | Health-per-missing-SP ratio while **Sanguine Pact** is active. |
 | `grantStarterSpell` | Boolean | `true / false` | `false` | Automatically grants **Bloodletting** (`9201`) when initializing the mod. |
+
+---
+
+## 7. Expanded Lore Spell Effects (All 6 Classic Schools)
+
+**Expanded Lore Spell Effects** (`dffExpandedSpells`, **ON** by default under **Settings → DFF → Custom Skills**) enriches all 6 classic magic schools with **16 new lore-faithful effects** (20 Spellmaker keys) and **24 ready-made spells** sold by Mages Guilds and Temples (or granted for testing via `give_expanded_spells [force]`):
+
+* **Destruction:** `Weakness to Element / Magic` (Fire, Frost, Shock, Poison, Magic), `Elemental Weapon` (with matching 2D/3D weapon glow), and `Marked for Death` (armor sunder & physical vulnerability).
+* **Alteration:** `Mage Armor` (*Oakflesh* / *Ebonyflesh*), `Feather` (carry weight relief), and `Climate Ward` (*Hearth's Embrace* — Climates & Calories cold/heat/dry/fatigue protection).
+* **Thaumaturgy:** `Elemental Cloak` (*Flame Cloak* / *Frost Cloak* — resistance + melee aura retaliation) and `Arcane Surge` (cast speed, spell power, and spell pierce).
+* **Mysticism:** `Force Push` (*Telekinetic Wave* — knockback + stagger) and `Arcane Harvest` (Magicka restored on killing a marked target).
+* **Restoration:** `Turn Undead`, `Fortify Skill` (4 non-magic disciplines: Martial, Stealth, Speech, Athletics), `Fortify Magicka`, and `Purge Afflictions`.
+* **Illusion:** `Night Eye` (darkness vision without a revealing light), `Sanctuary` (physical damage mitigation + Agility), and `Demoralize` (living-foe fear).
+
+---
+
+## 8. Spell Tomes & Multi-Field Spell Search
+
+### Collectible Spell Tomes (`dffSpellTomes`, **ON** by default)
+* **Mystery Tomes & Intelligence Rolls:** Spell Tomes drop across Tamriel — most frequently from mages and spellcasters, as well as dungeon loot piles, containers, and mini-dungeons. Each tome remains a mystery until first studied, picking an eligible spell from `SPELLS.STD`, enabled DFF spell packs, and active mod spells (strictly excluding Necromancy, curse, and internal spells).
+* **Risk & Persistence:** Studying resolves an **Intelligence roll** (`5%–100%`) scaled against the spell's SP cost. Success teaches the spell and consumes the tome; already-known spells leave the tome intact; failure locks the tome to that spell (preventing rerolls) and deducts `34` durability (~3 attempts before crumbling). Disabling `dffSpellTomes` stops new drops while keeping existing tomes and learned spells save-safe.
+
+### Instant Spellbook & Spell Shop Search
+* Both your **Spellbook** (Enhanced, Enhanced Plus, Grimoire, and Classic `/` or `Ctrl+F`) and **Guild / Temple Spell Shops** feature live multi-field search matching spell names, effect names, magic schools, target types, and elements simultaneously.
+
+---
+
+## 9. Skill Books (Scholarly Study — All 40 Skills)
+
+**Skill Books** (`dffSkillBooks`, default **Balanced** under **Settings → DFF → Custom Skills**) adds scholarly progression across all **35 classic skills** and **5 built-in CSF skills** (`Conjuration`, `Light/Medium/Heavy Armor`, `Chronomancy`), introducing **76 new manuals** alongside classic/port books:
+
+* **Three Tiers & Hybrid Gains:** Each skill spans **Tier I Primer** (up to `45`), **Tier II Treatise** (up to `75`), and **Tier III Master Codex** (up to `95`). Studying a unique book once grants practical insight (or direct points for the 9 Languages) plus a permanent learning-speed bonus (`+5%/book` below `100`, `+2%/book` for `100–200` overcap, `+15%/book` for Languages) that carries excess insight across rests.
+* **Comprehension Gates & Study Discounts:** Higher tiers require matching Intelligence or skill thresholds, consume `1–3` hours and Fatigue (discounted in owned homes, libraries/guilds/temples, and when completing lore series), and block study while poisoned or near enemies.
+* **Settings:** Choose `Balanced (Insight + Rate)`, `Passive Rate Only`, `Classic Study Only`, or `Off` (`dffSkillBooks`), and toggle `Show Skill & Tier` vs. `Hide Until Opened` (`dffSkillBookHints`) for shelves and shops.

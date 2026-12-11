@@ -1858,7 +1858,7 @@ export function createApotheosisCultHost(deps = {}) {
       teleportNearCultTarget(tpKind);
     }
     if (_activeSiegeBattles.get(site.siteKey)?.resolved === false) {
-      _activeSiegeBattles.delete(site.siteKey);
+      dismissCultSiegeBattle(site.siteKey);
     }
     site.siege.spawned = false;
     spawnCultSiegeBattle(site.siteKey);
@@ -2213,7 +2213,8 @@ export function createApotheosisCultHost(deps = {}) {
     const cDist = 14.5;
     const cx = anchor[0] + Math.sin(yaw) * cDist;
     const cz = anchor[2] + Math.cos(yaw) * cDist;
-    const cy = typeof groundAt === 'function' ? (groundAt(cx, cz) ?? anchor[1]) : anchor[1];
+    const gChamp = typeof groundAt === 'function' ? groundAt(cx, cz) : anchor[1];
+    const cy = Number.isFinite(gChamp) ? gChamp : anchor[1];
     const champPos = [cx, cy, cz];
 
     const champFoe = await Promise.resolve(spawnExteriorFoe(squad.champion.mobile, champPos, {
@@ -2257,7 +2258,8 @@ export function createApotheosisCultHost(deps = {}) {
       const dist = 11.5 + (i % 3) * 2.5;
       const ax = anchor[0] + Math.sin(yaw + spread) * dist;
       const az = anchor[2] + Math.cos(yaw + spread) * dist;
-      const ay = typeof groundAt === 'function' ? (groundAt(ax, az) ?? anchor[1]) : anchor[1];
+      const gAc = typeof groundAt === 'function' ? groundAt(ax, az) : anchor[1];
+      const ay = Number.isFinite(gAc) ? gAc : anchor[1];
       Promise.resolve(spawnExteriorFoe(ac.mobile, [ax, ay, az], {
         yaw: Math.atan2(anchor[0] - ax, anchor[2] - az),
         level: ac.level,
@@ -2369,7 +2371,8 @@ export function createApotheosisCultHost(deps = {}) {
       const dist = 16.5 + (i % 3) * 2.4;
       const ax = anchor[0] + Math.sin(yaw + spread) * dist;
       const az = anchor[2] + Math.cos(yaw + spread) * dist;
-      const ay = typeof groundAt === 'function' ? (groundAt(ax, az) ?? anchor[1]) : anchor[1];
+      const gAv = typeof groundAt === 'function' ? groundAt(ax, az) : anchor[1];
+      const ay = Number.isFinite(gAv) ? gAv : anchor[1];
 
       const f = await Promise.resolve(spawnExteriorFoe(av.mobile, [ax, ay, az], {
         yaw: Math.atan2(anchor[0] - ax, anchor[2] - az),
@@ -2409,6 +2412,10 @@ export function createApotheosisCultHost(deps = {}) {
           f.ai.giveUpTimer = 99999;
         }
         spawnedNames.push(av.name);
+      } else if (playerEntity?.apotheosis?.endgame?.activeTrial?.remainingIds) {
+        const rem = playerEntity.apotheosis.endgame.activeTrial.remainingIds;
+        const idx = rem.indexOf(av.id);
+        if (idx >= 0) rem.splice(idx, 1);
       }
     }
 

@@ -62,6 +62,7 @@ export function createStandingWatch({
     // AUDIT REP F7: an invisible criminal is nobody's face either - the witness arm's own gate (town.gate's isInvisible,
     // DFU's S19); guardSeesPlayer measures a line and a cone, not a spell, and the watch stopped a player it cannot see
     if (isInvisible(playerEntity)) return false;
+    if (blocked()) return false;
     const region = regionIndex();
 
     // Necromancy & Lichdom settlement infraction check (runs even if crimeCommitted or nearby foes exist)

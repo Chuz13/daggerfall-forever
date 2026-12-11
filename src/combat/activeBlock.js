@@ -23,10 +23,13 @@ registerModernMouseReader(() => getPref('modernMouseCombat') === true);
 
 export const activeBlockOn = () => getPref('activeBlock') !== false;
 
-const _parryListeners = new Map();
+var _parryListeners;
+function parryListenersMap() {
+  return (_parryListeners ??= new Map());
+}
 export function registerBlockParryListener(name, fn) {
-  if (typeof fn === 'function') _parryListeners.set(name, fn);
-  else _parryListeners.delete(name);
+  if (typeof fn === 'function') parryListenersMap().set(name, fn);
+  else parryListenersMap().delete(name);
 }
 export function combatParryGlintMode() {
   const v = getPref('combatParryGlint');
@@ -161,6 +164,8 @@ const _state = {
   prevInputHeld: false,
   prevAttackHeld: false,
   shieldEquipped: false,
+  parryRearmCooldown: 0,
+  parriedThisBlock: false,
   /** @type {any} */
   profile: BLOCK_PROFILES.oneHanded,
 };
@@ -212,6 +217,7 @@ export function stepActiveBlock(dt, {
   if (_state.shovePulse > 0) _state.shovePulse = Math.max(0, _state.shovePulse - stepDt * 4.5);
   if (_state.shoveCooldown > 0) _state.shoveCooldown = Math.max(0, _state.shoveCooldown - stepDt);
   if (_state.riposteRemaining > 0) _state.riposteRemaining = Math.max(0, _state.riposteRemaining - stepDt);
+  if (_state.parryRearmCooldown > 0) _state.parryRearmCooldown = Math.max(0, _state.parryRearmCooldown - stepDt);
   if (_state.flashTimer > 0) _state.flashTimer = Math.max(0, _state.flashTimer - stepDt);
   else if (_state.flashTimer < 0) _state.flashTimer = Math.min(0, _state.flashTimer + stepDt);
 
@@ -231,8 +237,10 @@ export function stepActiveBlock(dt, {
   let shoveTriggered = false;
 
   if (!enabled || paused || !profile) {
+    if (_state.active && !_state.parriedThisBlock) _state.parryRearmCooldown = 0.5;
     _state.active = false;
     _state.parryRemaining = 0;
+    _state.parriedThisBlock = false;
   } else {
     const fat = Number(entity?.fatigue ?? 1);
     const canRaise = !(attacking && !_state.active) && fat > 0;
@@ -240,7 +248,12 @@ export function stepActiveBlock(dt, {
       if (!_state.active && (freshPress || !attacking)) {
         _state.active = true;
         _state.blockElapsed = 0;
-        _state.parryRemaining = profile.parryWindow;
+        _state.parriedThisBlock = false;
+        _state.parryRemaining = _state.parryRearmCooldown <= 0 ? profile.parryWindow : 0;
+        if (entity && typeof entity.fatigue === 'number') {
+          const raiseCost = Math.max(1, Math.round(entityMaxFatigue(entity) * 0.02));
+          entity.fatigue = Math.max(0, entity.fatigue - raiseCost);
+        }
       }
       if (_state.active) {
         _state.blockElapsed += stepDt;
@@ -261,8 +274,10 @@ export function stepActiveBlock(dt, {
         }
       }
     } else {
+      if (_state.active && !_state.parriedThisBlock) _state.parryRearmCooldown = 0.5;
       _state.active = false;
       _state.parryRemaining = 0;
+      _state.parriedThisBlock = false;
     }
   }
 
@@ -461,6 +476,16 @@ function isRearAttack(attackerPos, playerPos, playerYaw) {
 }
 
 /**
+ * Predicate: would a melee strike from `attackerPos` trigger a Timed Parry right now?
+ * @param {{ attackerPos?: any, playerPos?: any, playerYaw?: number, playerEntity?: any }} [opts]
+ */
+export function willParryIncoming({ attackerPos, playerPos, playerYaw, playerEntity } = {}) {
+  if (!activeBlockOn() || !_state.active || !_state.profile || _state.parryRemaining <= 0) return false;
+  if (!playerEntity || (Number(playerEntity.fatigue) || 0) <= 0) return false;
+  return !isRearAttack(attackerPos, playerPos, playerYaw);
+}
+
+/**
  * Intercepts an incoming melee blow against the player when Active Block is raised.
  * Returns `{ handled, damage, outcome, staggered, guardBroken }`.
  */
@@ -496,6 +521,8 @@ export function resolveIncomingBlock({
   // Timed Parry (frontal arc only, inside parry window)
   if (!rear && _state.parryRemaining > 0) {
     _state.parryRemaining = 0;
+    _state.parriedThisBlock = true;
+    _state.parryRearmCooldown = 0;
     _state.riposteRemaining = RIPOSTE_WINDOW_S;
     _state.recoil = 0.85;
     _state.flashTimer = 0.35;
@@ -522,7 +549,7 @@ export function resolveIncomingBlock({
     triggerSlowMo({ durationS: 0.18, scale: 0.45 });
     kickFx({ pitch: -1.1, roll: 0.85 }, { y: 0.014 }, 1);
 
-    for (const fn of _parryListeners.values()) {
+    for (const fn of parryListenersMap().values()) {
       try {
         fn({ playerEntity, foeEntity, foeAi, damage, hitPos: fxAt });
       } catch {

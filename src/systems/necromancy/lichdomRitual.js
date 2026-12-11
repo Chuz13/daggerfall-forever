@@ -30,8 +30,13 @@ export const ELIXIR_LICHDOM_MYSTICISM = 100;
 export const ELIXIR_LICHDOM_MIN_STAT = 100;
 
 let _forceDeathHook = null;
+let _lichModSyncHook = null;
+let _lichFellInHurt = false;
 export function setForceDeathHook(fn) {
   _forceDeathHook = typeof fn === 'function' ? fn : null;
+}
+export function setLichModSyncHook(fn) {
+  _lichModSyncHook = typeof fn === 'function' ? fn : null;
 }
 
 /**
@@ -42,6 +47,9 @@ export function setForceDeathHook(fn) {
 function dealRitualFailureDamage(entity, { isLich = false, hurtPlayer: hurtPlayerOpt = null, sinks = null, forceDeath = null } = {}) {
   const target = entity || playerEntity;
   const lethalDmg = Math.max(99999, (target?.maxHealth ?? 100) * 20);
+  const prevFaith = target?.apotheosis?.faith ?? 0;
+  const prevRebirths = target?.apotheosis?.rebirthCount ?? 0;
+  _lichFellInHurt = false;
 
   const hurtFn = hurtPlayerOpt ?? sinks?.hurt;
   if (typeof hurtFn === 'function') {
@@ -59,18 +67,20 @@ function dealRitualFailureDamage(entity, { isLich = false, hurtPlayer: hurtPlaye
   }
 
   if (!isLich) {
-    if (target && typeof target.health === 'number') {
-      target.health = 0;
-      if (typeof target.currentHealth === 'number') target.currentHealth = 0;
+    const godRebirthed = (target?.apotheosis?.rebirthCount ?? 0) > prevRebirths || (target?.apotheosis?.faith ?? 0) < prevFaith;
+    const avoidSaved = target && target.maxHealth > 0 && target.health === Math.trunc(target.maxHealth * 0.1);
+    if (!godRebirthed && !avoidSaved && target && (target.health ?? 0) > 0) {
+      const killer = forceDeath || _forceDeathHook || forcePlayerDeath;
+      if (typeof killer === 'function') {
+        try { killer(target); } catch {}
+      }
+      if (typeof target.health === 'number' && target.health > 0) {
+        target.health = 0;
+        if (typeof target.currentHealth === 'number') target.currentHealth = 0;
+      }
     }
-    const killer = forceDeath || _forceDeathHook || forcePlayerDeath;
-    if (typeof killer === 'function' && target) {
-      try { killer(target); } catch {}
-    }
-  } else {
-    if (target) {
-      handleLichMortalFall(target);
-    }
+  } else if (!_lichFellInHurt && target) {
+    handleLichMortalFall(target);
   }
 }
 
@@ -384,6 +394,7 @@ export function handleLichMortalFall(playerEntity, options = {}) {
   if (!isAnyLich(playerEntity)) {
     return { reconstituted: false, reason: 'Not a Lich' };
   }
+  _lichFellInHurt = true;
 
   // 1. Full vitals restored:
   const maxHp = playerEntity.maxHealth ?? 100;
@@ -396,11 +407,34 @@ export function handleLichMortalFall(playerEntity, options = {}) {
   playerEntity.fatigue = maxFat;
 
   if (Array.isArray(playerEntity.activeEffects)) {
+    const LICH_CLEAR_KINDS = new Set([
+      'poison',
+      'disease',
+      'drainAttribute',
+      'drainSkill',
+      'paralyze',
+      'silenced',
+      'continuousDamage',
+      'continuousDamageFatigue',
+      'continuousDamageSpellPoints',
+      'transferHealth',
+      'transferAttribute',
+    ]);
     for (const a of playerEntity.activeEffects) {
-      if (a && (a.kind === 'poison' || a.kind === 'disease' || a.kind === 'drainAttribute')) {
+      if (a && LICH_CLEAR_KINDS.has(a.kind)) {
         a.ended = true;
       }
     }
+  }
+  if (playerEntity.stats && typeof playerEntity.stats === 'object') {
+    for (const k of Object.keys(playerEntity.stats)) {
+      if (typeof playerEntity.stats[k] === 'number' && playerEntity.stats[k] <= 0) {
+        playerEntity.stats[k] = 1;
+      }
+    }
+  }
+  if (typeof _lichModSyncHook === 'function') {
+    try { _lichModSyncHook(playerEntity); } catch {}
   }
 
   const respawnPosition = options?.anchorPosition ? [...options.anchorPosition] : null;

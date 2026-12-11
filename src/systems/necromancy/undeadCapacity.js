@@ -262,6 +262,8 @@ export const undeadParty = {
       .filter((m) => !m.dead)
       .map((m) => {
         m.key = m.key || m.id;
+        m.title = m.title || m.name;
+        m.name = m.id;
         m.boat = 'undead';
         m.team = 'PlayerAlly';
         m.mobileTeam = 'PlayerAlly';
@@ -274,20 +276,34 @@ export const undeadParty = {
   wake: () => {},
   isAshore: (boat, name) => {
     return _activeMinions.some(
-      (m) => (m.name === name || m.id === name || m.key === name) && !m.dead
+      (m) => !m.dead && (m.id === name || m.key === name || m.name === name),
     );
   },
   knock: (boat, name) => {
-    const minion = _activeMinions.find((m) => m.name === name || m.id === name || m.key === name);
-    if (minion) minion.dead = true;
+    const idx = _activeMinions.findIndex((m) => !m.dead && (m.id === name || m.key === name))
+      >= 0
+      ? _activeMinions.findIndex((m) => !m.dead && (m.id === name || m.key === name))
+      : _activeMinions.findIndex((m) => !m.dead && m.name === name);
+    if (idx >= 0) {
+      const minion = _activeMinions[idx];
+      minion.dead = true;
+      _activeMinions.splice(idx, 1);
+    }
     return true;
   },
   hurt: (boat, name, hp, maxHp) => {
-    const minion = _activeMinions.find((m) => m.name === name || m.id === name || m.key === name);
-    if (minion) {
+    const idx = _activeMinions.findIndex((m) => !m.dead && (m.id === name || m.key === name))
+      >= 0
+      ? _activeMinions.findIndex((m) => !m.dead && (m.id === name || m.key === name))
+      : _activeMinions.findIndex((m) => !m.dead && m.name === name);
+    if (idx >= 0) {
+      const minion = _activeMinions[idx];
       minion.health = hp;
       minion.maxHealth = maxHp;
-      if (hp <= 0) minion.dead = true;
+      if (hp <= 0) {
+        minion.dead = true;
+        _activeMinions.splice(idx, 1);
+      }
     }
   },
 };
