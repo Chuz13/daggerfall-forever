@@ -26,7 +26,7 @@ import { undeadParty, addUndeadMinion, _resetUndeadCapacityForTests } from '../.
 import { checkSettlementInfraction } from '../../src/systems/necromancy/cityLaw.js';
 import { CRIMES, setCrimeCommitted } from '../../src/systems/court.js';
 import { donate } from '../../src/systems/guild/guildServiceActions.js';
-import { getReputation } from '../../src/systems/faction/factionRep.js';
+import { getReputation, GENERIC_TEMPLE } from '../../src/systems/faction/factionRep.js';
 import { spendSkillPoolLowest } from '../../src/systems/chargen.js';
 import { handleLichMortalFall } from '../../src/systems/necromancy/lichdomRitual.js';
 import { applyLichdom, cureLichdom } from '../../src/systems/necromancy/lichdomStatus.js';
@@ -253,12 +253,13 @@ test('#26: Necro cityLaw does not downgrade Murder to Criminal Conspiracy', () =
   _resetUndeadCapacityForTests();
 });
 
-test('#27: Temple donate raises GENERIC_TEMPLE (240) when negative', () => {
-  const store = { dict: new Map([[240, { rep: -25 }], [36, { rep: 0 }]]) };
+test('#27: Temple donate raises GENERIC_TEMPLE (450) when negative', () => {
+  assert.equal(GENERIC_TEMPLE, 450);
+  const store = { dict: new Map([[GENERIC_TEMPLE, { rep: -25 }], [36, { rep: 0 }]]) };
   const ent = { goldPieces: 1000, items: [], deductGold: (n) => { ent.goldPieces -= n; return n; }, totalGold: () => ent.goldPieces };
   const res = donate(ent, store, 36, 500, () => 0.01);
   assert.equal(res.raised, true);
-  assert.equal(getReputation(store, 240), -24);
+  assert.equal(getReputation(store, GENERIC_TEMPLE), -24);
 });
 
 test('#30: spendSkillPoolLowest handles CSF string keys without NaN', () => {

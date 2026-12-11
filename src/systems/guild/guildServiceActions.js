@@ -25,7 +25,7 @@ import { FATIGUE_LOSS, liveStat } from '../statMods.js';
 // spend through DeductGoldAmount, which deductGold already mirrors. Gating
 // on coins refused a purchase the payment could have made.
 import { totalGoldAmount, deductGold } from '../court.js';
-import { getReputation, changeReputation } from '../faction/factionRep.js';
+import { getReputation, changeReputation, GENERIC_TEMPLE } from '../faction/factionRep.js';
 import { curableDiseaseCount } from '../diseases.js';
 import { cureDiseasesInfectionsLast } from '../effects.js';
 import { calculateCost, calculateTradePrice, essentialPrice } from '../shopStock.js'; // ESSENTIALS-HALF: online, a cure costs half
@@ -245,8 +245,8 @@ export function donate(entity, store, divineFactionId, amount, rolls = Math.rand
   const raised = Math.floor(rolls() * 100) < chance;
   if (raised) {
     changeReputation(store, divineFactionId, 1, false);
-    if (divineFactionId !== 240 && getReputation(store, 240) < 0) {
-      changeReputation(store, 240, 1, false);
+    if (divineFactionId !== GENERIC_TEMPLE && getReputation(store, GENERIC_TEMPLE) < 0) {
+      changeReputation(store, GENERIC_TEMPLE, 1, false);
     }
   }
   notifyApotheosisEvent('templeDonation', { entity, divineFactionId, amount });
