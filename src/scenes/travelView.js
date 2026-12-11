@@ -234,7 +234,7 @@ export function travelViewLine({ place = null, near = null, region = '' } = {}) 
  * @param {(x:number, y:number, key:string|null, e?:any) => void} [deps.onContext] - WAYPOINTS: a right click (viewport
  *   pixels, and the pickable mark under it or null)
  * @param {(x:number, y:number) => void} [deps.onPing] - PARTY-PING: the middle button, a point for the party
- * @param {() => Array<{key:string, at:number[], label?:string, sub?:string, kind?:string, pick?:boolean, edge?:boolean, badge?:any, color?:string, kin?:string|null, lv?:number|null, dist?:number, hub?:boolean, tip?:(() => any)|null, wpKind?:string, followed?:boolean}>} [deps.marks] - TV2/TV3/TV5: the
+ * @param {() => Array<{key:string, at:number[], label?:string, sub?:string, kind?:string, pick?:boolean, edge?:boolean, badge?:any, color?:string, prio?:number, kin?:string|null, lv?:number|null, dist?:number, hub?:boolean, tip?:(() => any)|null, wpKind?:string, followed?:boolean}>} [deps.marks] - TV2/TV3/TV5: the
  *   keyed marks the readout draws, at WORLD points (projected here, through the frame's own matrices)
  * @param {() => number[][]} [deps.route] - TV2: the journey's way, world points from the feet on
  * @param {() => string} [deps.trip] - TV2: the journey in words
@@ -794,6 +794,7 @@ export function createTravelView(deps) {
         pick: !!m.pick,
         edge: !!m.edge,
         ...(m.color ? { color: m.color } : {}),
+        ...(Number.isFinite(m.prio) ? { prio: m.prio } : {}),
         badge: m.badge ?? null,
         ...(m.kin ? { kin: m.kin } : {}),
         ...(m.lv != null ? { lv: m.lv } : {}),
@@ -812,6 +813,7 @@ export function createTravelView(deps) {
       where: deps.where?.() ?? '',
       touch: !!deps.touch,
       fade: t,
+      camHeight: camera?.height ?? null,
       marks,
       keys: hintKeys,
       route: routeWorld.map(proj),
@@ -845,6 +847,9 @@ export function createTravelView(deps) {
     },
     get camera() {
       return camera;
+    },
+    get height() {
+      return camera?.height ?? null;
     },
     get blend() {
       return t;

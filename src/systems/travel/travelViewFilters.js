@@ -28,13 +28,14 @@
 import { appStorage } from '../appStorage.js';
 import { FRIEND_CSS } from '../../net/social.js'; // OW-KIN: the friends' blue is the chat's own
 
-export const TV_FILTER_GROUPS = Object.freeze(['towns', 'distant', 'dungeons', 'enemies', 'travellers', 'gathering']);
+export const TV_FILTER_GROUPS = Object.freeze(['towns', 'buildings', 'distant', 'dungeons', 'enemies', 'travellers', 'gathering']);
 export const TV_FILTER_STORE_KEY = 'dfjs.overworld.filters';
 
 /** The switches' words. */
 export const TV_FILTER_TEXT = Object.freeze({
   title: 'Show',
   towns: 'Towns',
+  buildings: 'Buildings',
   distant: 'Distant',
   dungeons: 'Dungeons',
   enemies: 'Enemies',
@@ -53,6 +54,7 @@ export function markGroup(kind = '') {
   if (words.includes('chase')) return null; // a threat coming at me stays on the screen
   if (k === 'place' && words.includes('dungeon')) return 'dungeons'; // OW-DUNGEON-DOT: a found dungeon's plate within the grid
   if (k === 'place' || k === 'yard') return 'towns'; // YARDS-FOUND: a town's yards go with its plate
+  if (k === 'building') return 'buildings';
   if (k === 'far') return words.includes('dungeon') ? 'dungeons' : 'distant';
   if (k === 'lair') return 'dungeons';
   if (k === 'band' || k === 'camp' || k === 'raider') return 'enemies';

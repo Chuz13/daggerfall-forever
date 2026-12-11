@@ -53,6 +53,8 @@ import { closeWaypointMenu } from '../waypointMenu.js';   // WAYPOINTS: the Over
 import { appStorage } from '../../systems/appStorage.js';   // WAYPOINTS: the filter block's folded state, kept on the device
 import { QUEST_MARK_CSS } from '../quest/questMarks.js';
 import { skullSrc } from '../pvpSkull.js';   // PVP-SKULL: a flagged player's skull over their Overworld name   // OW-QUEST: the journal's gold, the held map's diamond
+import { declutterBuildingMarks } from '../../systems/travel/overworldBuildings.js';
+import { t } from '../../systems/textManager.js';
 
 export const TRAVEL_VIEW_HUD_ID = 'travel-view';
 /** The name on the screen (the code's is TRAVEL VIEW: "overworld" is the streaming world's own word in the tree). */
@@ -305,7 +307,7 @@ function build(doc, hooks) {
     b.type = 'button';
     b.dataset && (b.dataset.group = g);
     const dot = el('span', `tview-fdot tview-fdot-${g}`);
-    const word = el('span', 'tview-fword', TV_FILTER_TEXT[g]);
+    const word = el('span', 'tview-fword', g === 'buildings' ? t('travelView.filter.buildings', TV_FILTER_TEXT[g]) : TV_FILTER_TEXT[g]);
     const num = el('span', 'tview-fnum', '0');
     b.append(dot, word, num);
     b.onclick = (e) => { e.preventDefault(); toggleTravelViewFilter(g); };
@@ -1098,6 +1100,7 @@ const lookOf = (m) => {
   if (k === 'waypoint') return k;   // WAYPOINTS: a flag
   if (k === 'stranger') return k;   // WILD3: another player in the open zone - an enemy
   if (k === 'yard') return k;   // YARDS-FOUND: a town's Stable or Wagon Yard
+  if (k === 'building') return k;
   if (k === 'quest') return k;   // OW-QUEST: a quest's place
   return k === 'place' || k === 'far' || k === 'dest' || k === 'target' || k === 'party' || k === 'lair' || k === 'band' || k === 'raider' || k === 'camp' ? k : 'traveller';
 };
@@ -1117,20 +1120,21 @@ let plateFill = /** @type {string} */ (TRAVEL_VIEW_MARK_COLORS.plate);
 export const TV_PLUS_SHEET_ID = 'enhanced-plus-style';
 let plusFace = false;
 /** A label's image, made once (its shadow or its plate baked in) and kept by what it shows. */
-function labelSprite(doc, text, look, size, journey, hover, dpr, hub = false) {
-  const key = `${plusFace ? 'px' : 'cl'}|${look}|${size}|${journey ? 1 : 0}|${hover ? 1 : 0}|${hub ? 1 : 0}|${dpr}|${text}`;   // OW-HUBS: a carriage town's plate is its own
+function labelSprite(doc, text, look, size, journey, hover, dpr, hub = false, color = '') {
+  const key = `${plusFace ? 'px' : 'cl'}|${look}|${size}|${journey ? 1 : 0}|${hover ? 1 : 0}|${hub ? 1 : 0}|${color}|${dpr}|${text}`;   // OW-HUBS: a carriage town's plate is its own
   let sp = sprites.get(key);
   if (sp) { sprites.delete(key); sprites.set(key, sp); return sp; }   // AUDIT DEEP2 E12: the newest at the back - the oldest goes first
   const c = doc.createElement('canvas');
   const x = c.getContext?.('2d');
   if (!x) return null;
   const plate = look === 'place' || look === 'far';
+  const bld = look === 'building';
   const font = plusFace ? `${size}px ${PIXEL_STACK}`   // OW-PLUS-FACE
     : plate ? `${size}px ${TRAVEL_VIEW_PLATE_FONT}` : `${size}px ${TRAVEL_VIEW_LABEL_FONT}`;   // `sub`: a plate's second line (TV5's distance)
   x.font = font;
   const tw = x.measureText(text).width;
   const aw = journey ? x.measureText(' →').width : 0;
-  const padX = plate ? 7 : 4, padY = plate ? 3 : 3;
+  const padX = plate ? 7 : bld ? (hover ? 5 : 3) : 4, padY = plate ? 3 : bld ? 2 : 3;
   const w = Math.ceil(tw + aw + padX * 2), h = Math.ceil(size + padY * 2 + 2);
   c.width = Math.ceil(w * dpr); c.height = Math.ceil(h * dpr);
   x.scale(dpr, dpr);
@@ -1141,6 +1145,23 @@ function labelSprite(doc, text, look, size, journey, hover, dpr, hub = false) {
     x.strokeStyle = hover || hub ? C.brass : C.plateEdge; x.lineWidth = hub ? 1.5 : 1; x.strokeRect(0.5, 0.5, w - 1, h - 1);   // OW-HUBS: a carriage town's plate edged in brass
     x.fillStyle = hover || look === 'far' ? C.brass : C.bone;
     if (plusFace) { x.shadowColor = '#050608'; x.shadowBlur = 0; x.shadowOffsetX = 1; x.shadowOffsetY = 1; }   // OW-PLUS-FACE: the kit's cut shadow
+  } else if (bld) {
+    if (hover) {
+      x.fillStyle = plateFill; x.fillRect(0.5, 0.5, w - 1, h - 1);
+      x.strokeStyle = C.brass; x.lineWidth = 1; x.strokeRect(0.5, 0.5, w - 1, h - 1);
+      x.shadowColor = '#050608'; x.shadowBlur = plusFace ? 0 : 2; x.shadowOffsetX = 1; x.shadowOffsetY = 1;
+      x.fillStyle = '#ffffff';
+    } else {
+      x.shadowColor = plusFace ? '#050608' : '#000';
+      x.shadowBlur = plusFace ? 0 : 3;
+      x.shadowOffsetX = plusFace ? 1 : 0;
+      x.shadowOffsetY = 1;
+      x.lineJoin = 'round';
+      x.lineWidth = 2.5;
+      x.strokeStyle = 'rgba(0,0,0,0.9)';
+      x.strokeText(text, padX, padY + 1);
+      x.fillStyle = color || C.bone;
+    }
   } else if (plusFace) {
     x.shadowColor = '#050608'; x.shadowBlur = 0; x.shadowOffsetX = 1; x.shadowOffsetY = 1;   // OW-PLUS-FACE
     x.fillStyle = TV_KIN_COLORS[look.slice(4)] && look.startsWith('kin-') ? TV_KIN_COLORS[look.slice(4)] : look === 'dest' ? C.brass : look === 'sub' ? 'rgba(233,228,217,0.8)' : look === 'raider' ? C.raider : look === 'stranger' ? C.stranger : look === 'quest' ? QUEST_MARK_CSS : C.bone;   // OW-KIN
@@ -1339,6 +1360,32 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
     if (q.side === 2) q.y = Math.round(Math.max(TV_EDGE_MARGIN, d));
     else q.y = Math.round(vh - Math.max(TV_EDGE_MARGIN, d));
   }
+  let hasBld = false;
+  for (let i = placed.length - 1; i >= 0; i--) {
+    const q = placed[i];
+    if (q.look !== 'building') continue;
+    if (q.x < -320 || q.x > vw + 320 || q.y < -64 || q.y > vh + 64) {
+      placed.splice(i, 1);
+      continue;
+    }
+    q.sp = labelSprite(doc, q.m.label ?? '', 'building', 12, false, false, dpr, false, q.m.color ?? '');
+    const w = q.sp?.w ?? Math.max(24, 7 * (q.m.label?.length ?? 0) + 8);
+    const h = q.sp?.h ?? 16;
+    const x0 = Math.round(q.x - w / 2);
+    const y0 = Math.round(q.y - h / 2);
+    if (x0 + w < 0 || x0 > vw || y0 + h < 0 || y0 > vh) {
+      placed.splice(i, 1);
+      continue;
+    }
+    hasBld = true;
+    q.bx0 = x0; q.bx1 = x0 + w; q.by0 = y0; q.by1 = y0 + h;
+  }
+  if (hasBld) {
+    const keptBld = declutterBuildingMarks(placed, []);
+    for (let i = placed.length - 1; i >= 0; i--) {
+      if (placed[i].look === 'building' && !keptBld.has(placed[i])) placed.splice(i, 1);
+    }
+  }
   // OW-EDGES (2026-09-29, the player: "i hope the floating pois marker dont float into that compass"): a mark IN the picture
   // whose box meets the HUD's compass or its hotbar and bars (a notch) is drawn faint - it is where its place is, and still
   // takes its click, but it never lies over the compass's letters or the slots; clear of them, whole again
@@ -1424,24 +1471,29 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
         g.beginPath(); g.rect(x - r - 1, y - r + 1, r * 2 + 2, r * 1.4); g.fill(); g.stroke();
         for (const wx of [x - r * 0.55, x + r * 0.55]) { g.beginPath(); g.arc(wx, y + r * 0.6, r * 0.42, 0, Math.PI * 2); g.fill(); g.stroke(); }
       } else packGlyph(g, x, y);   // OW-GLYPHS: pilgrims, a pedlar - their pack (LW3's square)
+    } else if (look === 'building') {
+      // text-only building label over roof/gate (no dot)
     } else {
       const r = look === 'dest' || /\bcrowd\b/.test(m.kind ?? '') ? 7 : look === 'place' || look === 'far' ? 4 : 5;   // OW-CROWD: a crowd's dot the larger
       g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke();
     }
     if (!m.label) continue;
     const plate = look === 'place' || look === 'far';
+    const bld = look === 'building';
     if (m.badge && !q.sp) unmade = true;
-    const sp = q.sp   // OVERWORLD NAMES: a player, named as in play
-      ?? labelSprite(doc, m.label, look === 'traveller' && m.kin ? `kin-${m.kin}` : look, held && !plate ? 11 : plate ? 13 : 12, /\bjourney\b/.test(m.kind ?? ''), m.key === hover, dpr, plate && !!m.hub);   // OW-KIN; OW-HUBS
+    const sp = bld
+      ? (m.key === hover ? labelSprite(doc, m.label, 'building', 12, false, true, dpr, false, m.color ?? '') : (q.sp ?? labelSprite(doc, m.label, 'building', 12, false, false, dpr, false, m.color ?? '')))
+      : (q.sp   // OVERWORLD NAMES: a player, named as in play
+        ?? labelSprite(doc, m.label, look === 'traveller' && m.kin ? `kin-${m.kin}` : look, held && !plate ? 11 : plate ? 13 : 12, /\bjourney\b/.test(m.kind ?? ''), m.key === hover, dpr, plate && !!m.hub));   // OW-KIN; OW-HUBS
     if (!sp) continue;
     const sb = m.sub ? labelSprite(doc, m.sub, 'sub', 11, false, false, dpr) : null;   // TV5: a far place's distance, under its plate
     // held at the foot, the label stands ABOVE its arrow - under it is the bar (EDGE-FURNITURE)
     // in the picture, a plate with a second line stands higher by it - the distance never across its own dot (AUDIT DEEP2 E9)
     // AUDIT NAMES N1-7: a player in the picture wears their name ABOVE their head, as in play (NAME1: never over it) -
     // under the point it lay across the body it named
-    let ly = q.side === 3 ? y - 10 - sp.h - (sb ? sb.h : 0) : plate && !held ? y - 24 - sp.h / 2 - (sb ? sb.h : 0) : m.badge && !held ? y - (isShipKind(m) ? SHIP_MARK_RISE + 2 : NAME_ABOVE) - sp.h : y + (held ? 10 : 7);   // OWS1: over a ship, over its sail
+    let ly = bld ? Math.round(y - sp.h / 2) : q.side === 3 ? y - 10 - sp.h - (sb ? sb.h : 0) : plate && !held ? y - 24 - sp.h / 2 - (sb ? sb.h : 0) : m.badge && !held ? y - (isShipKind(m) ? SHIP_MARK_RISE + 2 : NAME_ABOVE) - sp.h : y + (held ? 10 : 7);   // OWS1: over a ship, over its sail
     if (m.badge && !held) ly = clearOfNames(names, inScreen(x - sp.w / 2, sp.w, vw), ly, sp.w, sp.h);
-    g.drawImage(sp.c, inScreen(x - sp.w / 2, sp.w, vw), ly, sp.w, sp.h);   // a long name held at a side edge stays on the screen
+    g.drawImage(sp.c, bld ? Math.round(x - sp.w / 2) : inScreen(x - sp.w / 2, sp.w, vw), ly, sp.w, sp.h);   // a long name held at a side edge stays on the screen
     const sk = m.skull ? skullImage(m.skull) : null;   // PVP-SKULL: over the name, as in play
     if (sk && !sk.complete) unmade = true;   // drawn the frame after it loads
     else if (sk) g.drawImage(sk, inScreen(x - SKULL_PX / 2, SKULL_PX, vw), ly - SKULL_PX - 1, SKULL_PX, SKULL_PX);
@@ -1813,6 +1865,13 @@ function pickBox(q, vw) {
   return markBox(q, vw);
 }
 function markBox(q, vw) {
+  if (q.look === 'building') {
+    const w = q.sp?.w ?? Math.max(24, 7 * (q.m.label?.length ?? 0) + 8);
+    const h = q.sp?.h ?? 16;
+    const x0 = Math.round(q.x - w / 2);
+    const y0 = Math.round(q.y - h / 2);
+    return { x0: x0 - 2, x1: x0 + w + 2, y0: y0 - 2, y1: y0 + h + 2 };
+  }
   const plate = q.look === 'place' || q.look === 'far';
   const w = markWidth(q), h = plate ? 24 : 20;
   const x0 = inScreen(q.x - w / 2, w, vw);
@@ -1829,7 +1888,7 @@ function sayPlaces(placed) {
   const list = parts?.said;
   if (!list) return;
   let text = '', names = '';
-  for (const q of placed) if (q.m.pick && q.m.label) { text += `${q.m.label}${q.m.sub ? `, ${q.m.sub}` : ''}\n`; names += `${q.m.label}\n`; }
+  for (const q of placed) if (q.m.pick && q.m.label && q.look !== 'building') { text += `${q.m.label}${q.m.sub ? `, ${q.m.sub}` : ''}\n`; names += `${q.m.label}\n`; }
   if (last.said === text) return;
   // AUDIT DEEP2 E15's own law, kept: written when the SET changes - the same places with new distances wait their turn
   const at = typeof performance !== 'undefined' ? performance.now() : Date.now();

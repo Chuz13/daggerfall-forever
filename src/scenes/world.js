@@ -267,12 +267,21 @@ import { prepareQuestShare, prepareShareData, shareSignature, receiveSharedQuest
 import { careerSunAverse } from '../systems/passiveSpecials.js';   // AUDIT 64 F20: Career.DamageFromSunlight, the arrival clamp's second arm - HOOD-CAREER: under a bare head
 import { buildMapDict, locationSummaryAt as travelLocationSummaryAt } from '../systems/map/mapDirectory.js';   // W1: ContentReader's map dict; TO1: the junction map's own reads
 import { dilateCoastalClimate, smoothLocationNeighbourhood, undilatedClimateIndex } from '../world/terrain/terrainHelper.js';   // AUDIT 58 F4; the lanes' sea the file's own climate
-import { registerExteriorAutomapConsoleCommands } from '../ui/exteriorAutomapWindow.js';   // D5: the quest-residence plate name; E3: ExteriorAutoMapConsoleCommands
+import { registerExteriorAutomapConsoleCommands, stampResidenceQuestNames, isRevealUndiscoveredBuildingsOn } from '../ui/exteriorAutomapWindow.js';   // D5: the quest-residence plate name; E3: ExteriorAutoMapConsoleCommands
 // EM4: the skin fork. The classic skin keeps DFU's rotating town map
 // whole; the enhanced one gets the held sheet with the town's plan
 // traced onto it and its names in the Iliac Bay's own hand.
 import { buildingSummaries } from '../world/buildingSummaries.js';   // ROAD-C c2/S10: the plate anchor's Position-bearing walk
-import { townTierOn, townBuildingLocal } from '../systems/quest/questGuidance.js';   // GUIDE8's Town tier (AUDIT DELVE): the building a quest's journal names, in its town
+import { townTierOn, townBuildingLocal, townQuestBuildings } from '../systems/quest/questGuidance.js';   // GUIDE8's Town tier (AUDIT DELVE): the building a quest's journal names, in its town
+import { arenaTownLandmark } from '../world/arena/arenaCity.js';
+import { townHomeRows } from '../ui/town/townMapMarks.js';
+import {
+  resolveTownBuildingLabels,
+  OW_BUILDING_MAX_HEIGHT_M,
+  OW_BUILDING_MAX_DIST_M,
+  OW_BUILDING_ROOF_LIFT_M,
+  OW_GATE_LIFT_M,
+} from '../systems/travel/overworldBuildings.js';
 import { hasCustomLocationPosition } from '../world/locationLayout.js';   // ROAD-C c2/S10: the marker's custom-location offsets
 import { FootstepMachine, pickFootstepSet, pickFootstepKind } from '../systems/footsteps.js';   // FS-slice; PEER-FS1: pickFootstepKind for the pose's own `fk`
 import { immersiveFootsteps, reportModCompatibilityIssues } from '../systems/immersiveFootsteps.js';
@@ -643,7 +652,7 @@ import { drawWildMarks, WILD_MARK_RANGE } from '../ui/wild/wildMarks.js';   // W
 import { playerOnPathAt, pathsDataPoint, dataPoint } from '../systems/travel/travelPaths.js';   // RATE-LAW: the traveller on a road's lane or off it; BAY-LEFT-MAPS: the junction map's bytes, past the Bay its roads'
 import { threatCap, foeRate } from '../systems/travel/travelThreat.js';   // OW6: the journey slows as enemies close; ENEMY-PACE's floor, fixed (RATE-LAW) - TIME-DILATION: x1 inside a hostile ship's hold
 import { farPlaces, farDistanceText, PIXEL_KM, TV_FAR_RANGE } from '../systems/travel/travelFarPlaces.js';   // TV5: the far places, held at the view's edge
-import { nearDungeons, dungeonApproach, pixelBox, lastLegStart, dungeonToFind, dungeonFoundText, NATIVE_PER_M } from '../systems/travel/travelDungeons.js';   // TV6: the dungeons, discovered on approach; AUDIT OW3 D1/D3: off the map rows, and the spawns with them; AUDIT OW4 D4/D6: the far found spawns, the last leg's start
+import { nearDungeons, dungeonApproach, pixelBox, lastLegStart, dungeonToFind, dungeonFoundText, NATIVE_PER_M, TV_DUNGEON_TYPES } from '../systems/travel/travelDungeons.js';   // TV6: the dungeons, discovered on approach; AUDIT OW3 D1/D3: off the map rows, and the spawns with them; AUDIT OW4 D4/D6: the far found spawns, the last leg's start
 import { routeGround, joinPoint, routeDrawPoints, TV_MOUNTAIN_CLIMATE, setSeaLegKernel } from '../systems/travel/travelRoute.js';   // OW-MOUNTAINS, OW-ROADSIDE; AUDIT OW3 J4: the drawn route's points; AUDIT OW4 J3: the ground read once
 import { drawRouteRuns, drawOwnRun } from '../systems/travel/roadLine.js';   // ROAD-FOLLOW: the drawn route on the roads' curves past the Bay
 import { bandsNear, wanderAt, bandSight, bandChaseStep, bandMakeSeed, bandSizeOf, bandLevelOf, bandStandBearing, BAND_LIFE_MS, BAND_CONTACT_M, BAND_CHASE_MPS, BAND_STAND_M, BAND_STAND_MIN_M, BAND_STAND_RETRY_MS, BAND_STAND_TRIES } from '../systems/travel/travelBands.js';   // TV7: the roaming bands; OW6: their number and their level
@@ -724,7 +733,7 @@ import { testEntryById, testRoomOnlineRefused, TEST_ROOM_OFFLINE_TEXT, TEST_SEA,
 import { publishBootParams, refuseOnlinePowerFlags, BOOT_DOOR_KEYS } from '../systems/online/onlineLane.js';   // AUDIT SET D4: a refused Test Room boot drops `online` from the URL the lane reads; REALM P0.1: the URL's powers stay offline
 import { preloadChargenArt } from '../ui/chargenArt.js';   // U10
 import { preloadMessageBoxArt } from '../ui/messageBox.js';   // U11
-import { buildingDataForDoor, locationBuildings, BUILDING_KEY_0, blockBuildingCount } from '../systems/talk/talkTopics.js';   // E2: the shop identity   // H2: every building, with its key   // AUDIT 58: BuildingDirectory.buildingKey0, the key both ship interiors are filed under
+import { buildingDataForDoor, locationBuildings, BUILDING_KEY_0, blockBuildingCount, makeBuildingKey } from '../systems/talk/talkTopics.js';   // E2: the shop identity   // H2: every building, with its key   // AUDIT 58: BuildingDirectory.buildingKey0, the key both ship interiors are filed under
 import { hitSoundFor, swingSoundFor, ENEMY_HIT_VOLUME, PLAYER_HIT_VOLUME } from '../systems/soundClips.js';   // AUDIT 58: DFU's two hit volumes
 import { isInvisible, entityIsParalyzed, concealBits } from '../systems/effects.js';   // AUDIT 39: the S19 gate is host-agnostic in DFU
 import { concealmentFlags } from '../systems/effects.js';   // INVIS-SWING: the traveller's concealment, the wild gate's notice
@@ -32708,7 +32717,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
   /** OWS2: `water` - the click landed on the sea: a spot on it, sailed to. `roads`: as travelViewRouteTo's (TO-ROADS x OW-PATH). */
   /** OW-TOWN-ROUND: `outside` - a click on the ground: a spot in a town (not its middle, pickNearPlaceMiddle) is put out
    *  on the town's ring unless the traveller stands in the town already (travelOptions.js spotOffTownFor). */
-  function travelViewWalkTo(point, pix, { door = null, water = false, roads = false, outside = false } = {}) {
+  function travelViewWalkTo(point, pix, { door = null, water = false, roads = false, outside = false, label = '' } = {}) {
     return planJourney(() => {   // PLAN-SLICES: as travelViewRouteTo's
     let n = outside && !water ? spotOffTownFor(state.worldCoords(point), tvTownRects(pix.x, pix.y), state.worldCoords(player.pos)) : state.worldCoords(point);
     if (!door && !water && !dragonMounted() && tvRouteGround().peakAt(pix.x, pix.y)) { tvSay(TRAVEL_VIEW_TEXT.mountains); return false; }   // OW-MOUNTAINS; OW-WOD-PATH: a World of Daggerfall massif's pixel too
@@ -32734,7 +32743,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     // traveller. One sea leg to the spot (its arrival the sea spot's square)
     if (!legs.length && seaAsk?.goal === 'sea') { legs = [{ x: pix.x, y: pix.y, kind: 'sea' }]; plan = { ...plan, kinds: ['sea'] }; }
     if (door) n = dungeonApproach(door, lastLegStart(legs, state.worldCoords(player.pos), tvLegMid), undefined, pixelBox(pix.x, pix.y));   // AUDIT OW4 D6; AUDIT OW5 J4: inside the walk's own pixel
-    const ok = travelOptions.beginTravelAlongRoute({ legs, point: { pixel: pix, x: n.x, z: n.z, door }, name: TRAVEL_VIEW_TEXT.spot }, tvCautious(), { quiet: tvQuiet });   // AUDIT OW5b D3: its door with it
+    const ok = travelOptions.beginTravelAlongRoute({ legs, point: { pixel: pix, x: n.x, z: n.z, door }, name: label || TRAVEL_VIEW_TEXT.spot }, tvCautious(), { quiet: tvQuiet });   // AUDIT OW5b D3: its door with it
     if (!ok) return false;
     partyWalkBegin({ pixel: pix, point: { x: n.x, z: n.z } });   // TV8
     travelGovernor.reset();   // AUDIT DEEP T2-8: a new journey - the ceiling the last one learned is forgotten
@@ -32743,8 +32752,8 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     // AUDIT OW3 J4: the line the walk WALKS - one point a leg, as the place's (it was [traveller, spot], straight, and the
     // routed walk left it at its first bend)
     tvTrip.natives = routeDrawPoints(state.worldCoords(player.pos), legs, { x: n.x, z: n.z }, tvLegMid);
-    tvTrip.end = { x: n.x, z: n.z, label: '', kind: 'target' };
-    tvTrip.line = travelTripLine({ spot: true, sea: !!plan && crossesWater(plan.kinds) });
+    tvTrip.end = { x: n.x, z: n.z, label, kind: 'target' };
+    tvTrip.line = label ? t('travelView.toBuilding', 'To {name}', { name: label }) : travelTripLine({ spot: true, sea: !!plan && crossesWater(plan.kinds) });
     return true;
     });
   }
@@ -33179,6 +33188,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     // AUDIT DEEP2 B-1: the journey's own flag - its place again, from where the traveller stands (a stop's resume)
     if (key.startsWith('bounty:')) { travelViewBountyWalk(key.slice(7)); return; }   // BOUNTY-SNAP: a bounty's ring - a walk to its hunt
     if (key.startsWith('wp:')) { travelViewWaypointWalk(key.slice(3)); return; }   // WAYPOINTS: a flag - a walk to it
+    if (key.startsWith('bld:')) { travelViewBuildingWalk(key); return; }
     if (key === 'dest') { const summary = tvTripLive() ? tvTrip.plan?.summary : null; if (summary && travelViewCanGo()) travelViewRouteTo(summary); return; }
     if (key.startsWith('spawn:')) { travelViewSpawnWalk(key); return; }   // AUDIT OW3 D1: a spawn's plate - a walk to its door
     const qp = /^quest:(-?\d+),(-?\d+)$/.exec(key);   // OW-QUEST: a quest's diamond - its place, by the roads, wherever on the map it lies (BAY-LEFT-MAPS: west and north of the Bay's corner too, the place the quest names)
@@ -33187,6 +33197,162 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
   }
   /** The known places whose pixels lie in the view's reach (the grid's own radius), rebuilt when the traveller's pixel
    *  changes; their plates stand over the town's middle. */
+  const _tvBldCache = new WeakMap();
+  const _tvBldTargets = new Map();
+  function travelViewBuildingWalk(markKey) {
+    const target = _tvBldTargets.get(markKey);
+    if (!target || !travelViewCanGo()) return false;
+    const tr = state.pixelTranslation(target.px, target.py);
+    const pt = [
+      target.walkLocal[0] + target.locOrigin[0] + tr[0],
+      target.walkLocal[1] + target.locOrigin[1] + tr[1],
+      target.walkLocal[2] + target.locOrigin[2] + tr[2],
+    ];
+    if (!pt.every(Number.isFinite)) return false;
+    return travelViewWalkTo(pt, { x: target.px, y: target.py }, { outside: false, label: target.label });
+  }
+  function travelViewBuildings() {
+    if (!travelView?.active) return [];
+    if (Number.isFinite(travelView.height) && travelView.height > OW_BUILDING_MAX_HEIGHT_M) return [];
+    const focus = walkMode ? player.pos : cam.pos;
+    if (!focus || !Number.isFinite(focus[0]) || !Number.isFinite(focus[2])) return [];
+    const mePx = playerTravelPixel();
+    const revealAll = isRevealUndiscoveredBuildingsOn();
+    const qIds = activeQuestIds();
+    const hasQuests = qIds.length > 0;
+    const qIdsKey = hasQuests ? qIds.join(',') : '';
+    const trackedId = questTracker.tracked()?.id ?? null;
+    const out = [];
+    _tvBldTargets.clear();
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const px = mePx.x + dx, py = mePx.y + dy;
+        const key = `${px},${py}`;
+        const dfLoc = locationIndex.get(key);
+        const b = built.get(key);
+        if (!dfLoc || !b?.locBlocks || !b.locOrigin || dfLoc.spawned || dfLoc.wildHall || TV_DUNGEON_TYPES.has(dfLoc.mapTableData?.locationType)) continue;
+        const tr = state.pixelTranslation(px, py);
+        let cached = _tvBldCache.get(b);
+        if (!cached) {
+          const shownLocation = getLocalizedLocationName(dfLoc.mapTableData?.mapId, dfLoc.name);
+          const summaries = buildingSummaries(dfLoc.exterior?.buildings ?? [], b.locBlocks, {
+            locationName: dfLoc.name,
+            regionName: maps.getRegionName(dfLoc.regionIndex),
+            locationIndex: dfLoc.locationIndex ?? 0,
+            shownLocationName: shownLocation,
+            shownRegionName: getLocalizedRegionName(dfLoc.regionIndex, (i) => maps.getRegionName(i)),
+          });
+          const localPos = new Map();
+          for (const s of summaries) {
+            const xz = townBuildingLocal(s, RMB_SIDE);
+            if (!xz) continue;
+            const sx = xz[0] + b.locOrigin[0] + tr[0];
+            const sz = xz[1] + b.locOrigin[2] + tr[2];
+            const gY = tvGroundAt(sx, sz, false);
+            const relY = Number.isFinite(gY) ? gY - tr[1] - b.locOrigin[1] : 0;
+            localPos.set(s.buildingKey, [xz[0], relY + OW_BUILDING_ROOF_LIFT_M, xz[1]]);
+          }
+          const gates = [];
+          (b.cityGates ?? []).forEach((g, idx) => {
+            if (!g?.local) return;
+            const gx = g.local[12] - b.locOrigin[0];
+            const gy = g.local[13] - b.locOrigin[1];
+            const gz = g.local[14] - b.locOrigin[2];
+            gates.push({ id: idx, local: [gx, gy + OW_GATE_LIFT_M, gz], walkLocal: [gx, gy, gz] });
+          });
+          const landmarks = [];
+          for (const bl of b.locBlocks) {
+            const lm = arenaTownLandmark(bl.dfBlock);
+            if (!lm?.name) continue;
+            const lx = (bl.x + 0.5) * RMB_SIDE;
+            const lz = (bl.y + 0.5) * RMB_SIDE;
+            const sx = lx + b.locOrigin[0] + tr[0];
+            const sz = lz + b.locOrigin[2] + tr[2];
+            const gY = tvGroundAt(sx, sz, false);
+            const relY = Number.isFinite(gY) ? gY - tr[1] - b.locOrigin[1] : 0;
+            landmarks.push({ id: `${bl.x},${bl.y}`, name: lm.name, local: [lx, relY + OW_BUILDING_ROOF_LIFT_M, lz], walkLocal: [lx, relY, lz] });
+          }
+          cached = { summaries, localPos, gates, landmarks, doorGen: -1, doorByKey: new Map(), questSig: null };
+          _tvBldCache.set(b, cached);
+        }
+        if (cached.doorGen !== doorGeneration) {
+          cached.doorGen = doorGeneration;
+          cached.doorByKey.clear();
+          for (const d of buildingDoors) {
+            if (d.pixelKey !== key || !d.door?.matrix) continue;
+            let bx = d.blockX, by = d.blockY;
+            if (bx == null || by == null) {
+              const bl = b.locBlocks.find((blk) => blk.dfBlock === d.dfBlock);
+              if (!bl) continue;
+              bx = bl.x; by = bl.y;
+            }
+            const bk = makeBuildingKey(bx, by, d.recordIndex);
+            if (!cached.doorByKey.has(bk)) {
+              cached.doorByKey.set(bk, [
+                d.door.matrix[12] - b.locOrigin[0],
+                d.door.matrix[13] - b.locOrigin[1],
+                d.door.matrix[14] - b.locOrigin[2],
+              ]);
+            }
+          }
+        }
+        const mapId = dfLoc.mapTableData?.mapId ?? 0;
+        const disc = discoveredBuildings(townBookOf(dfLoc));
+        const questSig = `${qIdsKey}|${disc.length}`;
+        if (cached.questSig !== questSig) {
+          cached.questSig = questSig;
+          for (const s of cached.summaries) { s.questMarked = false; s.questName = ''; }
+          if (hasQuests) {
+            stampResidenceQuestNames(cached.summaries, disc, {
+              getAllActiveQuestIds: activeQuestIds,
+              getQuest: (questID) => questBridge?.machine.getQuest(questID) ?? null,
+              isBuildingQuestResource: (mID, bk) => topicTree.isBuildingQuestResource(mID, bk),
+            }, mapId);
+          }
+        }
+        const qList = townTierOn() ? townQuestBuildings(questTracker.views, mapId, trackedId) : [];
+        const questKeys = qList.length ? new Set(qList.map((q) => q.buildingKey)) : null;
+        const ownHomes = townHomeRows({
+          buildings: cached.summaries,
+          mapId,
+          regionIndex: dfLoc.regionIndex,
+          houses: playerEntity.houses ?? null,
+          homeAt: activeHomes ? (m, bk) => activeHomes.homeAt(m, bk) : null,
+        });
+        const items = resolveTownBuildingLabels({
+          summaries: cached.summaries,
+          discovered: disc,
+          revealAll,
+          questKeys,
+          ownHomes,
+          gates: cached.gates,
+          landmarks: cached.landmarks,
+        });
+        for (const item of items) {
+          const local = item.local ?? cached.localPos.get(item.buildingKey);
+          if (!local) continue;
+          const sx = local[0] + b.locOrigin[0] + tr[0];
+          const sy = local[1] + b.locOrigin[1] + tr[1];
+          const sz = local[2] + b.locOrigin[2] + tr[2];
+          if (!Number.isFinite(sx) || !Number.isFinite(sy) || !Number.isFinite(sz)) continue;
+          if (Math.hypot(sx - focus[0], sz - focus[2]) > OW_BUILDING_MAX_DIST_M) continue;
+          const walkLocal = (item.buildingKey != null ? cached.doorByKey.get(item.buildingKey) : null) ?? item.walkLocal ?? [local[0], local[1] - OW_BUILDING_ROOF_LIFT_M, local[2]];
+          const markKey = `bld:${key}:${item.id}`;
+          _tvBldTargets.set(markKey, { px, py, walkLocal, locOrigin: b.locOrigin, label: item.label });
+          out.push({
+            key: markKey,
+            at: [sx, sy, sz],
+            label: item.label,
+            kind: `building ${item.category}`,
+            color: item.color,
+            prio: item.prio,
+            pick: true,
+          });
+        }
+      }
+    }
+    return out;
+  }
   function travelViewPlaces() {
     const at = playerTravelPixel();
     const dg = tvKnownGen();   // AUDIT DEEP2 B-3: a place found while standing on one pixel gets its plate now, not a pixel later (AUDIT ETHER-OW C2-2: or charted)
@@ -33672,6 +33838,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     _tvLodeHold, _tvPartyHold, _tvVendorHold, _tvWaypointHold, _veils, _wildStrangerIds, bandMake, bandNowMs,
     bandPlace, cam, carriageTown, csaOn, exteriorFoes, livingHideoutsHostOf, lodeSense, lodeWords, motherlodeBook,
     myGuildTag, owForecast, params, player, playerTravelPixel, questPixel, seaRaidPeerChase, townEcon, state, travelViewBands,
+    travelViewBuildings,
     travelViewCamps, travelViewDungeons, travelViewFarPlaces, travelViewPlaces, travelViewRaiders, travellerBook, tvPlaceRect, tvPlaceSummary,
     tvRaid, tvSceneKept, tvTrip, tvTripLive, walkMode, wildCampKeys, wildHidesPlayer,
     get _sharedOffsetMs() { return _sharedOffsetMs; },

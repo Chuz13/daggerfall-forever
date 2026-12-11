@@ -175,6 +175,7 @@ import { processGrammar } from '../systems/textManager.js'; // L10N3g: a plate's
 // component's flag, set by the console with no window open and read by
 // the next one that opens.
 let _revealUndiscoveredBuildings = false; // map_revealbuildings / map_hidebuildings (:1796-1830)
+export const isRevealUndiscoveredBuildingsOn = () => _revealUndiscoveredBuildings;
 
 export const BLOCK_PX = 64; // blockSizeWidth/Height (ExteriorAutomap.cs:153-154)
 // WORLD_PER_PX has ONE HOME in ui/nameplateLayout.js (EM4) - it is imported above
