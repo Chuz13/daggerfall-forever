@@ -16,7 +16,7 @@
 // rep deltas landed with S25's systems/faction/factionRep.js (changeReputation
 // :116, propagateReputationChange :165) and are driven by court.js
 // :181, quest/quest.js:"this.hooks?.changeReputation?.(this.factionId, repChange, true)"'s QuestSuccessRep/FailureRep, quest/
-// actions.js:"static typeName = 'ChangeReputeWith';" and guildServiceActions.js:"if (raised) changeReputation". The save arc carries
+// actions.js:"static typeName = 'ChangeReputeWith';" and guildServiceActions.js:"changeReputation(store, divineFactionId, 1, false)". The save arc carries
 // them: save.js:"(DaggerfallGuildServiceCureDisease.cs:58)" snapshotFactionRep writes and :379
 // restoreFactionRep reads back INTO the store the loader rebuilt from
 // FACTION.TXT (the AUDIT 20 note at save.js:"E2: re-instantiate"). The live FactionFile
