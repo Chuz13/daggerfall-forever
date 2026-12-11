@@ -294,6 +294,8 @@ export function itemFindings(v, opts = {}) {
   if ((has(item, 'kitMetal') || item.fieldKit === true) && item.templateIndex !== REPAIR_KIT_TEMPLATE) out.add('crafted');
   if (has(item, 'hand') && !(item.group === 'Jewellery' && has(item, 'provenance'))) out.add('crafted');
   if (has(item, 'potent') && !(item.templateIndex === GLASS_BOTTLE_TEMPLATE && POTENT_SHARES.includes(item.potent))) out.add('crafted');
+  if (has(item, 'alch') && item.templateIndex !== GLASS_BOTTLE_TEMPLATE) out.add('crafted');
+  if (has(item, 'alchPoison') && (item.group !== 'Weapons' || isAmmunition(item.templateIndex))) out.add('poison');
   if ((has(item, 'tomeSpellIndex') || has(item, 'tomeSpellName')) && item.templateIndex !== 587) out.add('crafted');
   if (has(item, 'card') && !(item.templateIndex === ILIAC_CARD_TEMPLATE && cardById(item.card))) out.add('card');
   if (has(item, 'decks') && !(item.templateIndex === CARD_BINDER_TEMPLATE && Array.isArray(item.decks) && item.decks.length <= BINDER_DECKS_MAX

@@ -37,6 +37,9 @@ import { INGREDIENT_KEYS, ingredientKeys, PLANT_GROUPS, professionName } from '.
 import { potionMakerDoor } from '../ui/professions/profPages.js';
 import { t } from '../systems/textManager.js';
 import { recordTimelineEvent } from '../systems/diagnostics/eventTimeline.js';
+import { resolveSkyrimMix, mintAlchemyBottle, inspectIngredient } from '../systems/alchemy/alchemyEngine.js';
+import { grantOfflineAlchemyXp } from '../systems/offlineProfessions.js';
+import { isEnchanted } from '../systems/inventory.js';
 
 /** The words a classic mix says online - why it earned nothing (L10N4: read when said). */
 export const POTION_DOOR_WORDS = Object.freeze({
@@ -189,6 +192,81 @@ export function potionMakerHooks({ player, surface = () => {}, icons, onClose, d
     /** AUDIT 26 F201: MakePotionService (:670-686) scans pack AND wagon for any ingredient (BAG1: and the bag) - and at an
      *  alchemy station, POTION-DOOR, the Stores' ingredients count as well. */
     stocked: () => carried().some(isIngredient) || storeItems().length > 0,
+    atStation: () => !!station(),
+    mixSkyrim: (cauldron) => {
+      const atSt = !!station();
+      const res = resolveSkyrimMix(
+        (cauldron ?? []).map((it) => it.templateIndex),
+        { playerEntity: player, atStation: atSt },
+      );
+      if (res.kind === 'recipe') {
+        const bottle = createPotion(res.key);
+        bottle.name = res.recipe.name;
+        bottle.value = res.recipe.price;
+        addItem(player.items, bottle);
+        grantOfflineAlchemyXp(atSt ? 25 : 12);
+        recordTimelineEvent({
+          cat: 'economy',
+          event: 'POTION_BREWED',
+          sev: 'info',
+          data: { recipeName: res.recipe?.name, recipeKey: res.key, value: res.recipe?.price },
+        });
+        surface();
+        return { ok: true, text: '' };
+      }
+      if (res.kind !== 'mixed') return { ok: false, failed: true };
+      for (let i = 0; i < res.count; i++) {
+        addItem(player.items, mintAlchemyBottle(res));
+      }
+      const xp = (atSt ? 25 : 12) + (res.newlyDiscovered || 0) * 35;
+      grantOfflineAlchemyXp(xp);
+      recordTimelineEvent({
+        cat: 'economy',
+        event: 'POTION_BREWED',
+        sev: 'info',
+        data: { recipeName: res.name, recipeKey: 0, value: res.value, count: res.count },
+      });
+      surface();
+      const text =
+        res.count > 1
+          ? t('alch.brewedMany', 'Brewed {count}x {name}.', { count: res.count, name: res.name })
+          : t('alch.brewedOne', 'Brewed {name}.', { name: res.name });
+      return { ok: true, result: res, text };
+    },
+    inspectItem: (item) => {
+      if (!item) return { ok: false, text: '' };
+      const lists = [player.items ?? [], player.wagonItems ?? [], player.bagItems ?? []];
+      let target = null;
+      let targetList = null;
+      for (const list of lists) {
+        const found = list.find(
+          (it) =>
+            it &&
+            it.templateIndex === item.templateIndex &&
+            !isEnchanted(it) &&
+            !it.locked &&
+            !it.questItem &&
+            (it.stackCount ?? 1) > 0,
+        );
+        if (found) {
+          target = found;
+          targetList = list;
+          break;
+        }
+      }
+      if (!target || !targetList) {
+        return {
+          ok: false,
+          text: t('alch.inspect.protected', 'Protected or enchanted reagents cannot be inspected.'),
+        };
+      }
+      const res = inspectIngredient(target, targetList, { playerEntity: player });
+      if (res.ok) {
+        grantOfflineAlchemyXp(35);
+        surface();
+      }
+      return res;
+    },
     icons,
     entity: player,
     onClose,

@@ -1219,7 +1219,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
     // but DFU spells the bundle-type test on each of the three and
     // absorption is not gated on it - so the whole block takes the
     // test, which is DFU's shape line for line.
-    if (caster && !heldItem) {
+    if (caster && !heldItem && spell?.bundleType !== 'poison') {
       // E1: IsAbsorbingSpells (:1196) is LIVE - the AbsorbsSpells
       // enchantment's constant fold on the target. The caller's own
       // ctx.absorbing (probe surface) still wins when set.

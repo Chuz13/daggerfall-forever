@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Étudié {0} : {1} au-dessus du seuil ({2}), vitesse
 skillbooks.ui.aboveCap,Compétence {0} ≥ seuil {1} (vitesse seule)
 skillbooks.ui.gainUses,+{0}% progrès (repos pour monter)
 skillbooks.card.aboveCap,Compétence {0} ≥ seuil {1} · Bonus de vitesse seul
+settings.sec.alchemy,Alchimie
+features.skyrimAlchemy.title,Alchimie par effets
+features.skyrimAlchemy.note,"Donne à chaque réactif quatre effets à découvrir, permet de mélanger 2–3 réactifs en potions et poisons temporaires pour armes, et d’examiner les réactifs ou d’étudier les parchemins de recettes."
+alch.potent,Puissant
+alch.poisonMixedName,Venin : {effect}
+alch.poisonName,Poison : {effect}
+alch.elixirName,Élixir : {effect}
+alch.potionName,Potion : {effect}
+alch.inspect.protected,Les réactifs protégés ou enchantés ne peuvent pas être examinés.
+alch.inspect.invalid,Cet objet n’a aucune propriété alchimique.
+alch.inspect.allKnown,Vous connaissez déjà les quatre propriétés de ce réactif.
+alch.inspect.rankCap,Votre niveau d’alchimie est trop bas pour déceler d’autres propriétés.
+alch.inspect.discovered,Propriété découverte : {effect}.
+alch.poison.expired,{poison} s’est dissipé.
+alch.poison.noWeapon,Équipez d’abord une arme ou un arc empoisonnable.
+alch.poison.applied,{weapon} enduit de {poison} ({sec} s).
+alch.hand.right,Main droite
+alch.hand.left,Main gauche
+alch.recipe.studied,"{recipe} étudié : {count} {count, plural, one {propriété révélée} other {propriétés révélées}}."
+alch.recipe.alreadyKnown,Vous connaissez déjà toutes les propriétés décrites par cette recette.
+alch.kind.poison,Poison d’arme ({sec} s)
+alch.kind.potion,Potion
+alch.sideEffect,Polarité mixte (effet secondaire)
+alch.coatedLine,Enduit : {name} ({sec} s)
+alch.brewedMany,Préparé {count}x {name}.
+alch.brewedOne,Préparé : {name}.
+alch.inv.applyPoison,Appliquer poison
+alch.inv.inspect,Examiner
+alch.inv.studyRecipe,Étudier recette
+alch.ui.title,Alchimie & Préparation
+alch.ui.modeMix,Mélange (3)
+alch.ui.modeRecipes,Recettes (8)
+alch.ui.takeOut,Retirer
+alch.ui.recipesSub,Recettes classiques et spéciales
+alch.ui.stationSub,"Table d’alchimie (+10% Puiss., 100% XP)"
+alch.ui.mortarSub,Mortier et pilon portatifs
+alch.ui.gold,Or
+alch.ui.rank,Rang d’alchimie
+alch.ui.discovered,Découvert
+alch.ui.cauldron,Chaudron
+alch.ui.search,Filtrer les réactifs...
+alch.ui.filterAll,Tous
+alch.ui.filterPotions,Potions
+alch.ui.filterPoisons,Poisons
+alch.ui.yourIngredients,Vos ingrédients
+alch.ui.noIngredients,Vous ne portez aucun ingrédient.
+alch.ui.emptyPot,Le chaudron est vide.
+alch.ui.inPot,Dans le pot
+alch.ui.match,Compatible
+alch.ui.triedFail,Sans effet
+alch.ui.previewHead,Aperçu
+alch.ui.previewEmpty,Ajoutez 2 ou 3 réactifs différents.
+alch.ui.previewOne,Ajoutez 1 ou 2 autres réactifs.
+alch.ui.previewUnknown,Aucun effet commun connu — Mélangez pour expérimenter !
+alch.ui.poisonDur,Enduit d’arme : {sec} s
+alch.ui.potentOdds,Chance Puissant : {pct}%
+alch.ui.purified,Pureté : effets secondaires retirés
+alch.ui.inspectBtn,Examiner
+alch.ui.clearBtn,Vider
+alch.ui.recipesBtn,Recettes
+alch.ui.mixBtn,Mélanger
+alch.ui.exit,Quitter
+alch.eff.restoreHealth,Restauration de santé
+alch.eff.restoreFatigue,Restauration d’endurance
+alch.eff.restoreMagicka,Restauration de magie
+alch.eff.regenerate,Régénération de santé
+alch.eff.fortifyStrength,Renfort de force
+alch.eff.fortifyIntelligence,Renfort d’intelligence
+alch.eff.fortifyWillpower,Renfort de volonté
+alch.eff.fortifyAgility,Renfort d’agilité
+alch.eff.fortifyEndurance,Renfort d’endurance
+alch.eff.fortifySpeed,Renfort de rapidité
+alch.eff.resistFire,Résistance au feu
+alch.eff.resistFrost,Résistance au froid
+alch.eff.resistShock,Résistance à la foudre
+alch.eff.resistPoison,Résistance au poison
+alch.eff.cureDisease,Guérison des maladies
+alch.eff.curePoison,Guérison du poison
+alch.eff.freeAction,Action libre
+alch.eff.waterBreathing,Respiration aquatique
+alch.eff.waterWalking,Marche sur l’eau
+alch.eff.levitation,Lévitation
+alch.eff.slowFalling,Chute lente
+alch.eff.invisibility,Invisibilité
+alch.eff.chameleon,Caméléon
+alch.eff.shield,Bouclier
+alch.eff.spellAbsorption,Absorption de sorts
+alch.eff.light,Lumière
+alch.eff.damageHealth,Dégâts de santé
+alch.eff.lingeringPoison,Poison persistant
+alch.eff.damageFatigue,Dégâts d’endurance
+alch.eff.damageMagicka,Dégâts de magie
+alch.eff.drainStrength,Drain de force
+alch.eff.drainAgility,Drain d’agilité
+alch.eff.drainSpeed,Drain de rapidité
+alch.eff.paralyze,Paralysie
+alch.eff.silence,Silence
+alch.card.effect,Effet
+alch.card.warning,Avertissement
+alch.card.type,Type
+alch.poison.chooseTitle,Appliquer le poison sur quelle arme ?
+alch.hud.dualPoison,Double poison
+alch.hud.meta,Poison d'arme
+alch.hud.remaining,{t} restant(s)

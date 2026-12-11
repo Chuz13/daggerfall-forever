@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Studeret {0}: {1} over grænsen ({2}), læringshasti
 skillbooks.ui.aboveCap,Færdighed {0} ≥ grænse {1} (kun hastighed)
 skillbooks.ui.gainUses,+{0}% fremgang (hvil for at stige)
 skillbooks.card.aboveCap,Færdighed {0} ≥ grænse {1} · Kun hastighedsbonus
+settings.sec.alchemy,Alkymi
+features.skyrimAlchemy.title,Effektbaseret alkymi
+features.skyrimAlchemy.note,"Giver hver ingrediens fire opdagelige effekter, lader dig blande 2–3 ingredienser til eliksirer og tidsbestemte våbengifte samt undersøge ingredienser eller studere opskriftsruller."
+alch.potent,Kraftig
+alch.poisonMixedName,Gift: {effect}
+alch.poisonName,Gift: {effect}
+alch.elixirName,Eliksir: {effect}
+alch.potionName,Eliksir: {effect}
+alch.inspect.protected,Beskyttede eller fortryllede ingredienser kan ikke undersøges.
+alch.inspect.invalid,Denne genstand har ingen alkymistiske egenskaber.
+alch.inspect.allKnown,Du kender allerede alle fire egenskaber ved denne ingrediens.
+alch.inspect.rankCap,Din alkymifærdighed er for lav til at opdage flere egenskaber.
+alch.inspect.discovered,Opdaget egenskab: {effect}.
+alch.poison.expired,{poison} er aftaget.
+alch.poison.noWeapon,"Udstyr først et våben eller en bue, der kan påføres gift."
+alch.poison.applied,{weapon} belagt med {poison} ({sec}s).
+alch.hand.right,Højre hånd
+alch.hand.left,Venstre hånd
+alch.recipe.studied,"Studeret {recipe}: afsløret {count} {count, plural, one {egenskab} other {egenskaber}}."
+alch.recipe.alreadyKnown,Du kender allerede alle egenskaber i denne opskrift.
+alch.kind.poison,Våbengift ({sec}s)
+alch.kind.potion,Eliksir
+alch.sideEffect,Blandet polaritet (bivirkning)
+alch.coatedLine,Belagt: {name} ({sec}s)
+alch.brewedMany,Brygget {count}x {name}.
+alch.brewedOne,Brygget {name}.
+alch.inv.applyPoison,Påfør gift
+alch.inv.inspect,Undersøg
+alch.inv.studyRecipe,Studer opskrift
+alch.ui.title,Alkymi & Eliksirer
+alch.ui.modeMix,Blanding (3)
+alch.ui.modeRecipes,Opskrifter (8)
+alch.ui.takeOut,Tag ud
+alch.ui.recipesSub,Klassiske og særlige opskrifter
+alch.ui.stationSub,"Alkymibord (+10% Kraft, 100% XP)"
+alch.ui.mortarSub,Bærbar morter
+alch.ui.gold,Guld
+alch.ui.rank,Alkymirang
+alch.ui.discovered,Opdaget
+alch.ui.cauldron,Kedel
+alch.ui.search,Filtrer ingredienser...
+alch.ui.filterAll,Alle
+alch.ui.filterPotions,Eliksirer
+alch.ui.filterPoisons,Gifte
+alch.ui.yourIngredients,Dine ingredienser
+alch.ui.noIngredients,Du har ingen ingredienser.
+alch.ui.emptyPot,Kedlen er tom.
+alch.ui.inPot,I kedel
+alch.ui.match,Matcher
+alch.ui.triedFail,Ingen effekt
+alch.ui.previewHead,Forhåndsvisning
+alch.ui.previewEmpty,Tilføj 2 eller 3 forskellige ingredienser.
+alch.ui.previewOne,Tilføj 1 eller 2 ingredienser mere.
+alch.ui.previewUnknown,Ingen kendte fælles effekter endnu — Bland for at eksperimentere!
+alch.ui.poisonDur,Våbenbelægning: {sec}s
+alch.ui.potentOdds,Kraftig-chance: {pct}%
+alch.ui.purified,Renhed: bivirkninger fjernet
+alch.ui.inspectBtn,Undersøg
+alch.ui.clearBtn,Ryd
+alch.ui.recipesBtn,Opskrifter
+alch.ui.mixBtn,Bland
+alch.ui.exit,Afslut
+alch.eff.restoreHealth,Gendan helbred
+alch.eff.restoreFatigue,Gendan udholdenhed
+alch.eff.restoreMagicka,Gendan magicka
+alch.eff.regenerate,Regenerer helbred
+alch.eff.fortifyStrength,Styrk styrke
+alch.eff.fortifyIntelligence,Styrk intelligens
+alch.eff.fortifyWillpower,Styrk viljestyrke
+alch.eff.fortifyAgility,Styrk smidighed
+alch.eff.fortifyEndurance,Styrk udholdenhed
+alch.eff.fortifySpeed,Styrk hastighed
+alch.eff.resistFire,Ildresistens
+alch.eff.resistFrost,Frostresistens
+alch.eff.resistShock,Lynresistens
+alch.eff.resistPoison,Giftresistens
+alch.eff.cureDisease,Helbred sygdom
+alch.eff.curePoison,Helbred gift
+alch.eff.freeAction,Fri handling
+alch.eff.waterBreathing,Vandånding
+alch.eff.waterWalking,Vandgang
+alch.eff.levitation,Levitation
+alch.eff.slowFalling,Langsomt fald
+alch.eff.invisibility,Usynlighed
+alch.eff.chameleon,Kamæleon
+alch.eff.shield,Skjold
+alch.eff.spellAbsorption,Besværgelsesabsorption
+alch.eff.light,Lys
+alch.eff.damageHealth,Skade på helbred
+alch.eff.lingeringPoison,Vedvarende gift
+alch.eff.damageFatigue,Skade på udholdenhed
+alch.eff.damageMagicka,Skade på magicka
+alch.eff.drainStrength,Dræn styrke
+alch.eff.drainAgility,Dræn smidighed
+alch.eff.drainSpeed,Dræn hastighed
+alch.eff.paralyze,Lammelse
+alch.eff.silence,Stilhed
+alch.card.effect,Effekt
+alch.card.warning,Advarsel
+alch.card.type,Type
+alch.poison.chooseTitle,Påfør gift på hvilket våben?
+alch.hud.dualPoison,Dobbelt gift
+alch.hud.meta,Våbengift
+alch.hud.remaining,{t} tilbage

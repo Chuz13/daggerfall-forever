@@ -2891,6 +2891,20 @@ export const FEATURES = Object.freeze([
       ]),
     }),
   }),
+  Object.freeze({
+    id: 'skyrim-alchemy',
+    group: 'character',
+    get title() { return t('features.skyrimAlchemy.title', 'Effect-Based Alchemy'); },
+    get note() { return t('features.skyrimAlchemy.note', 'Gives every reagent four discoverable effects, lets you mix 2-3 reagents into custom potions and timed weapon poisons, and lets you inspect reagents or study recipe scrolls.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced', 'classic']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'skyrimAlchemy',
+      initial: true,
+      online: 'player',
+    }),
+  }),
 ]);
 
 // ── RF4: the lanes, and what the stores derive ────────────────────

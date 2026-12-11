@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Mempelajari {0}: {1} di atas batas ({2}), kecepatan 
 skillbooks.ui.aboveCap,Keahlian {0} ≥ batas {1} (hanya kecepatan)
 skillbooks.ui.gainUses,+{0}% progres (istirahat untuk naik)
 skillbooks.card.aboveCap,Keahlian {0} ≥ batas {1} · Hanya bonus kecepatan
+settings.sec.alchemy,Alkimia
+features.skyrimAlchemy.title,Alkimia Berbasis Efek
+features.skyrimAlchemy.note,"Memberi setiap bahan empat efek yang dapat ditemukan, memungkinkan Anda mencampur 2–3 bahan menjadi ramuan dan racun senjata berwaktu, serta memeriksa bahan atau mempelajari gulungan resep."
+alch.potent,Kuat
+alch.poisonMixedName,Bisa {effect}
+alch.poisonName,Racun {effect}
+alch.elixirName,Eliksir {effect}
+alch.potionName,Ramuan {effect}
+alch.inspect.protected,Bahan yang dilindungi atau tersihir tidak dapat diperiksa.
+alch.inspect.invalid,Item ini tidak memiliki sifat alkimia.
+alch.inspect.allKnown,Anda sudah mengetahui keempat sifat bahan ini.
+alch.inspect.rankCap,Keterampilan alkimia Anda terlalu rendah untuk mengenali sifat lainnya.
+alch.inspect.discovered,Sifat ditemukan: {effect}.
+alch.poison.expired,{poison} telah memudar.
+alch.poison.noWeapon,Pasang senjata atau busur yang dapat diberi racun terlebih dahulu.
+alch.poison.applied,{weapon} dilapisi {poison} ({sec} dtk).
+alch.hand.right,Tangan Kanan
+alch.hand.left,Tangan Kiri
+alch.recipe.studied,"Mempelajari {recipe}: mengungkap {count} {count, plural, one {sifat} other {sifat}} bahan."
+alch.recipe.alreadyKnown,Anda sudah mengetahui semua sifat yang dijelaskan resep ini.
+alch.kind.poison,Racun Senjata ({sec} dtk)
+alch.kind.potion,Ramuan
+alch.sideEffect,Polaritas campuran (efek samping)
+alch.coatedLine,Dilapisi: {name} ({sec} dtk)
+alch.brewedMany,Meracik {count}x {name}.
+alch.brewedOne,Meracik {name}.
+alch.inv.applyPoison,Oleskan Racun
+alch.inv.inspect,Periksa
+alch.inv.studyRecipe,Pelajari Resep
+alch.ui.title,Alkimia & Ramuan
+alch.ui.modeMix,Campur (3)
+alch.ui.modeRecipes,Resep (8)
+alch.ui.takeOut,Keluarkan
+alch.ui.recipesSub,Resep klasik dan khusus
+alch.ui.stationSub,"Meja Alkimia (+10% Kuat, 100% XP)"
+alch.ui.mortarSub,Lumpang Portabel
+alch.ui.gold,Emas
+alch.ui.rank,Peringkat Alkimia
+alch.ui.discovered,Ditemukan
+alch.ui.cauldron,Kuali
+alch.ui.search,Saring bahan...
+alch.ui.filterAll,Semua
+alch.ui.filterPotions,Ramuan
+alch.ui.filterPoisons,Racun
+alch.ui.yourIngredients,Bahan Anda
+alch.ui.noIngredients,Anda tidak membawa bahan.
+alch.ui.emptyPot,Kuali kosong.
+alch.ui.inPot,Di kuali
+alch.ui.match,Cocok
+alch.ui.triedFail,Tidak cocok
+alch.ui.previewHead,Pratinjau
+alch.ui.previewEmpty,Tambahkan 2 atau 3 bahan berbeda.
+alch.ui.previewOne,Tambahkan 1 atau 2 bahan lagi.
+alch.ui.previewUnknown,Belum ada efek bersama yang diketahui — Campur untuk bereksperimen!
+alch.ui.poisonDur,Lapisan senjata: {sec} dtk
+alch.ui.potentOdds,Peluang Kuat: {pct}%
+alch.ui.purified,Kemurnian: efek samping dihapus
+alch.ui.inspectBtn,Periksa
+alch.ui.clearBtn,Kosongkan
+alch.ui.recipesBtn,Resep
+alch.ui.mixBtn,Campur
+alch.ui.exit,Keluar
+alch.eff.restoreHealth,Pulihkan Kesehatan
+alch.eff.restoreFatigue,Pulihkan Stamina
+alch.eff.restoreMagicka,Pulihkan Magicka
+alch.eff.regenerate,Regenerasi Kesehatan
+alch.eff.fortifyStrength,Perkuat Kekuatan
+alch.eff.fortifyIntelligence,Perkuat Kecerdasan
+alch.eff.fortifyWillpower,Perkuat Tekad
+alch.eff.fortifyAgility,Perkuat Kelincahan
+alch.eff.fortifyEndurance,Perkuat Daya Tahan
+alch.eff.fortifySpeed,Perkuat Kecepatan
+alch.eff.resistFire,Tahan Api
+alch.eff.resistFrost,Tahan Es
+alch.eff.resistShock,Tahan Listrik
+alch.eff.resistPoison,Tahan Racun
+alch.eff.cureDisease,Sembuhkan Penyakit
+alch.eff.curePoison,Sembuhkan Racun
+alch.eff.freeAction,Gerak Bebas
+alch.eff.waterBreathing,Bernapas di Air
+alch.eff.waterWalking,Berjalan di Air
+alch.eff.levitation,Levitasi
+alch.eff.slowFalling,Jatuh Lambat
+alch.eff.invisibility,Tak Terlihat
+alch.eff.chameleon,Bunglon
+alch.eff.shield,Perisai
+alch.eff.spellAbsorption,Serap Sihir
+alch.eff.light,Cahaya
+alch.eff.damageHealth,Lukai Kesehatan
+alch.eff.lingeringPoison,Racun Berkelanjutan
+alch.eff.damageFatigue,Lukai Stamina
+alch.eff.damageMagicka,Lukai Magicka
+alch.eff.drainStrength,Sedot Kekuatan
+alch.eff.drainAgility,Sedot Kelincahan
+alch.eff.drainSpeed,Sedot Kecepatan
+alch.eff.paralyze,Lumpuhkan
+alch.eff.silence,Bungkam
+alch.card.effect,Efek
+alch.card.warning,Peringatan
+alch.card.type,Jenis
+alch.poison.chooseTitle,Oleskan racun ke senjata mana?
+alch.hud.dualPoison,Racun Ganda
+alch.hud.meta,Racun Senjata
+alch.hud.remaining,Tersisa {t}

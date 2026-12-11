@@ -6,7 +6,7 @@
 
 import { getPref } from '../systems/uiPrefs.js';
 import { t } from '../systems/textManager.js';
-import { potionBundle } from '../systems/potions.js';
+import { potionBundleForItem } from '../systems/potions.js';
 import { ELIXIR_OF_UNLIFE_KEY, HEAL_SPELL_POINTS_KEY } from '../systems/potionRecipes.js';
 import { isPotion } from '../systems/item/itemKinds.js';
 import { isFood, isWaterskin, waterIn, DRINK_KG, foodStage, FOOD_STAGE } from '../systems/survival/food.js';
@@ -37,6 +37,7 @@ const COL_BUFF = Object.freeze([0.76, 0.48, 0.92]);
 const COL_FOOD = Object.freeze([0.92, 0.64, 0.24]);
 const COL_DRINK = Object.freeze([0.28, 0.72, 0.94]);
 const COL_BANDAGE = Object.freeze([0.92, 0.88, 0.82]);
+const COL_POISON = Object.freeze([0.32, 0.86, 0.24]);
 
 const _bgCol = [0.06, 0.06, 0.08, 0.78];
 const _borderCol = [0.78, 0.75, 0.68, 0.85];
@@ -113,7 +114,10 @@ export function classifyTacticalConsumable(item, { potionRefused = false } = {})
   if (isPotion(item)) {
     if (item.potionRecipeKey === ELIXIR_OF_UNLIFE_KEY) return null;
     if (potionRefused) return null;
-    const effects = potionBundle(item.potionRecipeKey ?? 0)?.effects ?? [];
+    if (item.alch?.kind === 'poison') {
+      return { kind: 'potion', sub: 'poison', color: COL_POISON };
+    }
+    const effects = potionBundleForItem(item)?.effects ?? [];
     const primary = effects[0];
     let sub = 'buff';
     let color = COL_BUFF;

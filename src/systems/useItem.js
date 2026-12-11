@@ -40,7 +40,11 @@ import { survivalRules } from './survival/switch.js';   // SURV-TIERS: a meal's 
 import { SURVIVAL_RULES } from './survival/difficulty.js';   // AUDIT SURV-TIERS: and with the arc off, Casual's - none
 import { setLightSource } from './lightSource.js';   // DISC7: the light in hand's one door
 import { localizedStrings, t } from './textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
-import { ELIXIR_OF_UNLIFE_KEY, ELIXIR_OF_UNLIFE_RECIPE, makePotion } from './potions.js';
+import { ELIXIR_OF_UNLIFE_KEY, ELIXIR_OF_UNLIFE_RECIPE, makePotion, isIngredient } from './potions.js';
+import { isSkyrimAlchemyOn, canInspectIngredient, inspectIngredient } from './alchemy/alchemyEngine.js';
+import { learnFromRecipeScroll } from './alchemy/alchemyStore.js';
+import { pickPoisonTargetWeapon, equippedPoisonableWeapons, applyPoisonToWeapon } from './alchemy/weaponPoison.js';
+import { buildAlchemyEffectEntry } from './alchemy/alchemyEffects.js';
 import { drinkElixirOfUnlife } from './necromancy/lichdomRitual.js';
 import { isNecroGrimoire, readNecroGrimoire } from './necromancy/necroGrimoire.js';
 import './spell/spellTome.js';
@@ -133,6 +137,8 @@ export function usableItem(item) {
   const handler = itemUseHandler(item.templateIndex);
   if (handler && (handler.usable?.(item) ?? true)) return true;
   if (isSurvivalItem(item) || isBook(item) || isPotion(item) || isMap(item) || isSpellbook(item) || isDrug(item) || isLightSource(item)) return true;
+  if (isSkyrimAlchemyOn() && isIngredient(item) && !item.locked && !item.questItem && !hasEnchantments(item)) return true;
+  if (isSkyrimAlchemyOn() && isPotionRecipe(item)) return true;
   if (item.group === 'UselessItems2' && item.templateIndex === TEMPLATES.Oil) return true;
   if (hasEnchantments(item)) return true;
   return VARIANT_CHANGEABLE.has(item.templateIndex) && (templateByIndex(item.templateIndex)?.variants ?? 0) > 1;
@@ -330,7 +336,8 @@ export function useItem(item, collection, {
   // handler for the template runs ahead of the ladder, and a true answer
   // RETURNS - past the ladder and past the Used-payload tail alike.
   if (!skipTacticalConsume) {
-    const potionRefused = isPotion(item) && !!(sandPotionRefusal() || pvpPotionRefusal(item) || flightBottleRefusal(item));
+    const noPoisonTarget = isPotion(item) && item.alch?.kind === 'poison' && !pickPoisonTargetWeapon(entity);
+    const potionRefused = isPotion(item) && !!(noPoisonTarget || sandPotionRefusal() || pvpPotionRefusal(item) || flightBottleRefusal(item));
     const staged = tryStartTacticalConsume(item, collection, {
       hostOverride: tacticalHost,
       name: nameOf?.(item) ?? item.shortName ?? item.name ?? '',
@@ -375,33 +382,68 @@ export function useItem(item, collection, {
   else if (isPotion(item) && flightBottleRefusal(item)) out = { kind: 'refused', refused: true, text: flightBottleRefusal(item) };
 
   else if (isPotion(item)) {
-    // DrinkPotion + RemoveOne. AUDIT 22 F5: RemoveOne takes THIS
-    // record off the stack - removing the first item that merely
-    // shares a template index would drink someone else's potion,
-    // since every potion is the same Glass_Bottle template and only
-    // its recipe differs.
-    if (collection) removeOneRecord(collection, item);
-    if (item.potionRecipeKey === ELIXIR_OF_UNLIFE_KEY) {
-      const res = drinkElixirOfUnlife(entity, { nowMinutes: nowMinute });
-      const text = res.lichdom
-        ? t('necro.lich.success', 'The mortal spark is snuffed. You rise as an immortal Lich of the Iliac Bay.')
-        : (res.alreadyLich || res.alreadyAncient)
-          ? (res.message || res.reason)
-          : (res.reason
-              ? `Your body rejects the Elixir of Unlife! ${res.reason}`
-              : t('necro.lich.fail', 'Your body rejects the Elixir of Unlife! Lethal poison courses through your veins (Requires Level 20, 100 Mysticism, 100 Intelligence and 100 Willpower).'));
-      out = { kind: 'potion', potion: 'Elixir of Unlife', lichdom: res.lichdom, text };
+    if (item.alch?.kind === 'poison') {
+      const candidates = equippedPoisonableWeapons(entity);
+      if (candidates.length === 0) {
+        out = {
+          kind: 'refused',
+          refused: true,
+          text: t('alch.poison.noWeapon', 'Equip a poisonable weapon or bow first.'),
+        };
+      } else if (chooseTarget && !target && candidates.length > 1) {
+        return {
+          kind: 'chooseTarget',
+          item,
+          title: t('alch.poison.chooseTitle', 'Apply poison to which weapon?'),
+          targets: candidates.map((c) => c.item),
+          labels: candidates.map(
+            (c) => `${c.slot === 'right' ? t('alch.hand.right', 'Right Hand') : t('alch.hand.left', 'Left Hand')}: ${c.item.name ?? 'Weapon'}`,
+          ),
+        };
+      } else {
+        const chosen = pickPoisonTargetWeapon(entity, { explicitTarget: target });
+        if (chosen && applyPoisonToWeapon(chosen, item)) {
+          if (collection) removeOneRecord(collection, item);
+          const sec = chosen.alchPoison?.remainingS ?? 45;
+          out = {
+            kind: 'poisonApplied',
+            weapon: chosen,
+            text: t('alch.poison.applied', 'Coated {weapon} with {poison} ({sec}s).', {
+              weapon: chosen.name ?? 'weapon',
+              poison: item.alch.name ?? 'Poison',
+              sec,
+            }),
+          };
+        } else {
+          out = {
+            kind: 'refused',
+            refused: true,
+            text: t('alch.poison.noWeapon', 'Equip a poisonable weapon or bow first.'),
+          };
+        }
+      }
     } else {
-      // U44: and then it actually DOES something. The arm consumed the
-      // bottle and answered `pending`, which printed "You drink the
-      // potion." over an entity nothing had touched - the game claiming
-      // an outcome it had not produced, for the whole of the item arc.
-      // DrinkPotion's own guard is `PotionRecipeKey == 0` (:906), so a
-      // bottle naming no recipe is drunk and does nothing, exactly as
-      // here.
-      const drank = drinkPotion ? drinkPotion(item.potionRecipeKey ?? 0, Number.isInteger(item.potent) ? item.potent : 0) : null;   // PROF12: a Potent potion's share
-      pvpPotionDrunk(item);   // PVP-POTIONS: its kind's 15 s start (POTION-CLOCK: in an Elite Breach too)
-      out = drank ? { kind: 'potion', potion: drank } : { kind: 'potion', pending: true };
+      // DrinkPotion + RemoveOne. AUDIT 22 F5: RemoveOne takes THIS
+      // record off the stack - removing the first item that merely
+      // shares a template index would drink someone else's potion,
+      // since every potion is the same Glass_Bottle template and only
+      // its recipe differs.
+      if (collection) removeOneRecord(collection, item);
+      if (item.potionRecipeKey === ELIXIR_OF_UNLIFE_KEY) {
+        const res = drinkElixirOfUnlife(entity, { nowMinutes: nowMinute });
+        const text = res.lichdom
+          ? t('necro.lich.success', 'The mortal spark is snuffed. You rise as an immortal Lich of the Iliac Bay.')
+          : (res.alreadyLich || res.alreadyAncient)
+            ? (res.message || res.reason)
+            : (res.reason
+                ? `Your body rejects the Elixir of Unlife! ${res.reason}`
+                : t('necro.lich.fail', 'Your body rejects the Elixir of Unlife! Lethal poison courses through your veins (Requires Level 20, 100 Mysticism, 100 Intelligence and 100 Willpower).'));
+        out = { kind: 'potion', potion: 'Elixir of Unlife', lichdom: res.lichdom, text };
+      } else {
+        const drank = drinkPotion ? drinkPotion(item.potionRecipeKey ?? 0, Number.isInteger(item.potent) ? item.potent : 0, item) : null;   // PROF12: a Potent potion's share
+        pvpPotionDrunk(item);   // PVP-POTIONS: its kind's 15 s start (POTION-CLOCK: in an Elite Breach too)
+        out = drank ? { kind: 'potion', potion: drank } : { kind: 'potion', pending: true };
+      }
     }
   }
 
@@ -446,7 +488,57 @@ export function useItem(item, collection, {
     }
   }
 
-  else if (isPotionRecipe(item)) out = { kind: 'potionRecipe', text: named('cannotUseThis') };
+  else if (isPotionRecipe(item)) {
+    if (isSkyrimAlchemyOn()) {
+      const res = learnFromRecipeScroll(item.potionRecipeKey ?? 0);
+      out = res && res.learnedCount > 0
+        ? {
+            kind: 'potionRecipe',
+            learned: res.learnedCount,
+            text: t('alch.recipe.studied', 'Studied {recipe}: revealed {count} reagent {count, plural, one {property} other {properties}}.', {
+              recipe: res.recipeName,
+              count: res.learnedCount,
+            }),
+          }
+        : {
+            kind: 'potionRecipe',
+            learned: 0,
+            text: t('alch.recipe.alreadyKnown', 'You already know all properties described by this recipe.'),
+          };
+    } else {
+      out = { kind: 'potionRecipe', text: named('cannotUseThis') };
+    }
+  }
+
+  else if (isIngredient(item) && isSkyrimAlchemyOn() && collection) {
+    if (!canInspectIngredient(item, entity)) {
+      const res = inspectIngredient(item, collection, { playerEntity: entity });
+      out = { kind: 'inspectIngredient', ok: false, text: res.text };
+    } else {
+      const res = inspectIngredient(item, collection, {
+        playerEntity: entity,
+        applySelfEffect: (def, mag, dur) => {
+          if (drinkPotion) {
+            drinkPotion(0, 0, {
+              alch: {
+                kind: def.polarity === 'negative' ? 'poison' : 'potion',
+                name: def.name,
+                effects: [{ id: def.id, mag, dur }],
+              },
+              _syntheticBundle: {
+                name: def.name,
+                rangeType: 0,
+                element: def.polarity === 'negative' ? 2 : 4,
+                bundleType: 'potion',
+                effects: [buildAlchemyEffectEntry(def, mag, dur)],
+              },
+            });
+          }
+        },
+      });
+      out = { kind: 'inspectIngredient', ok: res.ok, effectId: res.effectId, text: res.text };
+    }
+  }
 
   else if (isMap(item) && collection) {
     // RecordLocationFromMap (:1819-1846). DiscoverRandomLocation, then

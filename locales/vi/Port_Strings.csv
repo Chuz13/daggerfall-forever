@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Đã học {0}: {1} vượt ngưỡng ({2}), tốc �
 skillbooks.ui.aboveCap,Kỹ năng {0} ≥ ngưỡng {1} (chỉ tốc độ)
 skillbooks.ui.gainUses,+{0}% tiến độ (nghỉ để tăng cấp)
 skillbooks.card.aboveCap,Kỹ năng {0} ≥ ngưỡng {1} · Chỉ tăng tốc độ học
+settings.sec.alchemy,Giả kim thuật
+features.skyrimAlchemy.title,Giả kim theo hiệu ứng
+features.skyrimAlchemy.note,"Cung cấp cho mỗi nguyên liệu bốn hiệu ứng có thể khám phá, cho phép pha 2–3 nguyên liệu thành thuốc và độc vũ khí theo thời gian, cũng như kiểm tra nguyên liệu hoặc học cuộn công thức."
+alch.potent,Mạnh
+alch.poisonMixedName,Độc tố {effect}
+alch.poisonName,Độc {effect}
+alch.elixirName,Linh dược {effect}
+alch.potionName,Thuốc {effect}
+alch.inspect.protected,Không thể kiểm tra nguyên liệu được bảo vệ hoặc phù phép.
+alch.inspect.invalid,Vật phẩm này không có tính chất giả kim.
+alch.inspect.allKnown,Bạn đã biết cả bốn tính chất của nguyên liệu này.
+alch.inspect.rankCap,Kỹ năng giả kim của bạn quá thấp để nhận biết thêm tính chất.
+alch.inspect.discovered,Đã khám phá tính chất: {effect}.
+alch.poison.expired,{poison} đã hết tác dụng.
+alch.poison.noWeapon,Hãy trang bị vũ khí hoặc cung có thể tẩm độc trước.
+alch.poison.applied,Đã tẩm {poison} lên {weapon} ({sec} giây).
+alch.hand.right,Tay phải
+alch.hand.left,Tay trái
+alch.recipe.studied,"Đã học {recipe}: mở khóa {count} {count, plural, one {tính chất} other {tính chất}}."
+alch.recipe.alreadyKnown,Bạn đã biết mọi tính chất được mô tả trong công thức này.
+alch.kind.poison,Độc vũ khí ({sec} giây)
+alch.kind.potion,Thuốc
+alch.sideEffect,Hỗn hợp đối nghịch (tác dụng phụ)
+alch.coatedLine,Đã tẩm: {name} ({sec} giây)
+alch.brewedMany,Đã pha {count}x {name}.
+alch.brewedOne,Đã pha {name}.
+alch.inv.applyPoison,Tẩm độc
+alch.inv.inspect,Kiểm tra
+alch.inv.studyRecipe,Học công thức
+alch.ui.title,Giả kim & Pha chế
+alch.ui.modeMix,Pha chế (3)
+alch.ui.modeRecipes,Công thức (8)
+alch.ui.takeOut,Lấy ra
+alch.ui.recipesSub,Công thức cổ điển và đặc biệt
+alch.ui.stationSub,"Bàn giả kim (+10% Mạnh, 100% XP)"
+alch.ui.mortarSub,Cối giã cầm tay
+alch.ui.gold,Vàng
+alch.ui.rank,Bậc giả kim
+alch.ui.discovered,Đã khám phá
+alch.ui.cauldron,Vạc
+alch.ui.search,Lọc nguyên liệu...
+alch.ui.filterAll,Tất cả
+alch.ui.filterPotions,Thuốc
+alch.ui.filterPoisons,Độc dược
+alch.ui.yourIngredients,Nguyên liệu của bạn
+alch.ui.noIngredients,Bạn không mang nguyên liệu nào.
+alch.ui.emptyPot,Vạc đang trống.
+alch.ui.inPot,Trong vạc
+alch.ui.match,Khớp
+alch.ui.triedFail,Không khớp
+alch.ui.previewHead,Xem trước
+alch.ui.previewEmpty,Thêm 2 hoặc 3 nguyên liệu khác nhau.
+alch.ui.previewOne,Thêm 1 hoặc 2 nguyên liệu nữa.
+alch.ui.previewUnknown,Chưa rõ hiệu ứng chung — Hãy Pha để thử nghiệm!
+alch.ui.poisonDur,Phủ vũ khí: {sec} giây
+alch.ui.potentOdds,Tỉ lệ Mạnh: {pct}%
+alch.ui.purified,Thuần khiết: đã loại bỏ tác dụng phụ
+alch.ui.inspectBtn,Kiểm tra
+alch.ui.clearBtn,Xóa
+alch.ui.recipesBtn,Công thức
+alch.ui.mixBtn,Pha
+alch.ui.exit,Thoát
+alch.eff.restoreHealth,Hồi máu
+alch.eff.restoreFatigue,Hồi thể lực
+alch.eff.restoreMagicka,Hồi ma lực
+alch.eff.regenerate,Tái tạo máu
+alch.eff.fortifyStrength,Tăng sức mạnh
+alch.eff.fortifyIntelligence,Tăng trí tuệ
+alch.eff.fortifyWillpower,Tăng ý chí
+alch.eff.fortifyAgility,Tăng nhanh nhẹn
+alch.eff.fortifyEndurance,Tăng sức bền
+alch.eff.fortifySpeed,Tăng tốc độ
+alch.eff.resistFire,Kháng lửa
+alch.eff.resistFrost,Kháng băng
+alch.eff.resistShock,Kháng sét
+alch.eff.resistPoison,Kháng độc
+alch.eff.cureDisease,Chữa bệnh
+alch.eff.curePoison,Giải độc
+alch.eff.freeAction,Tự do hành động
+alch.eff.waterBreathing,Thở dưới nước
+alch.eff.waterWalking,Đi trên mặt nước
+alch.eff.levitation,Bay lơ lửng
+alch.eff.slowFalling,Rơi chậm
+alch.eff.invisibility,Tàng hình
+alch.eff.chameleon,Ngụy trang
+alch.eff.shield,Khiên chắn
+alch.eff.spellAbsorption,Hấp thụ phép
+alch.eff.light,Ánh sáng
+alch.eff.damageHealth,Sát thương máu
+alch.eff.lingeringPoison,Độc kéo dài
+alch.eff.damageFatigue,Sát thương thể lực
+alch.eff.damageMagicka,Sát thương ma lực
+alch.eff.drainStrength,Hút sức mạnh
+alch.eff.drainAgility,Hút nhanh nhẹn
+alch.eff.drainSpeed,Hút tốc độ
+alch.eff.paralyze,Tê liệt
+alch.eff.silence,Câm lặng
+alch.card.effect,Hiệu ứng
+alch.card.warning,Cảnh báo
+alch.card.type,Loại
+alch.poison.chooseTitle,Bôi độc lên vũ khí nào?
+alch.hud.dualPoison,Độc kép
+alch.hud.meta,Độc vũ khí
+alch.hud.remaining,Còn lại {t}

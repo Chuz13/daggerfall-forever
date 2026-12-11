@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Μελετήθηκε {0}: {1} πάνω από το �
 skillbooks.ui.aboveCap,Δεξιότητα {0} ≥ όριο {1} (μόνο ταχύτητα)
 skillbooks.ui.gainUses,+{0}% πρόοδος (ξεκουραστείτε για άνοδο)
 skillbooks.card.aboveCap,Δεξιότητα {0} ≥ όριο {1} · Μόνο μπόνους ταχύτητας
+settings.sec.alchemy,Αλχημεία
+features.skyrimAlchemy.title,Αλχημεία βάσει επιδράσεων
+features.skyrimAlchemy.note,"Δίνει σε κάθε συστατικό τέσσερις ανακαλύψιμες επιδράσεις, επιτρέπει την ανάμειξη 2–3 συστατικών σε φίλτρα και χρονικά δηλητήρια όπλων, καθώς και την εξέταση συστατικών ή τη μελέτη περγαμηνών συνταγών."
+alch.potent,Ισχυρό
+alch.poisonMixedName,Δηλητήριο: {effect}
+alch.poisonName,Δηλητήριο: {effect}
+alch.elixirName,Ελιξίριο: {effect}
+alch.potionName,Φίλτρο: {effect}
+alch.inspect.protected,Προστατευμένα ή μαγεμένα συστατικά δεν μπορούν να εξεταστούν.
+alch.inspect.invalid,Αυτό το αντικείμενο δεν έχει αλχημικές ιδιότητες.
+alch.inspect.allKnown,Γνωρίζετε ήδη και τις τέσσερις ιδιότητες αυτού του συστατικού.
+alch.inspect.rankCap,Η δεξιότητά σας στην αλχημεία είναι πολύ χαμηλή για να ανακαλύψετε περισσότερες ιδιότητες.
+alch.inspect.discovered,Ανακαλύφθηκε ιδιότητα: {effect}.
+alch.poison.expired,Η επίδραση του {poison} έληξε.
+alch.poison.noWeapon,Εξοπλίστε πρώτα ένα όπλο ή τόξο που δέχεται δηλητήριο.
+alch.poison.applied,Επάλειψη του {weapon} με {poison} ({sec} δ.).
+alch.hand.right,Δεξί χέρι
+alch.hand.left,Αριστερό χέρι
+alch.recipe.studied,"Μελετήθηκε {recipe}: αποκαλύφθηκαν {count} {count, plural, one {ιδιότητα} other {ιδιότητες}}."
+alch.recipe.alreadyKnown,Γνωρίζετε ήδη όλες τις ιδιότητες που περιγράφει αυτή η συνταγή.
+alch.kind.poison,Δηλητήριο όπλου ({sec} δ.)
+alch.kind.potion,Φίλτρο
+alch.sideEffect,Μεικτή πολικότητα (παρενέργεια)
+alch.coatedLine,Επάλειψη: {name} ({sec} δ.)
+alch.brewedMany,Παρασκευάστηκαν {count}x {name}.
+alch.brewedOne,Παρασκευάστηκε {name}.
+alch.inv.applyPoison,Επάλειψη δηλητηρίου
+alch.inv.inspect,Εξέταση
+alch.inv.studyRecipe,Μελέτη συνταγής
+alch.ui.title,Αλχημεία & Φίλτρα
+alch.ui.modeMix,Ανάμειξη (3)
+alch.ui.modeRecipes,Συνταγές (8)
+alch.ui.takeOut,Αφαίρεση
+alch.ui.recipesSub,Κλασικές και ειδικές συνταγές
+alch.ui.stationSub,"Τράπεζα αλχημείας (+10% Ισχύς, 100% XP)"
+alch.ui.mortarSub,Φορητό γουδί
+alch.ui.gold,Χρυσός
+alch.ui.rank,Βαθμίδα αλχημείας
+alch.ui.discovered,Ανακαλύφθηκαν
+alch.ui.cauldron,Καζάνι
+alch.ui.search,Φιλτράρισμα συστατικών...
+alch.ui.filterAll,Όλα
+alch.ui.filterPotions,Φίλτρα
+alch.ui.filterPoisons,Δηλητήρια
+alch.ui.yourIngredients,Τα συστατικά σας
+alch.ui.noIngredients,Δεν έχετε συστατικά.
+alch.ui.emptyPot,Το καζάνι είναι άδειο.
+alch.ui.inPot,Στο καζάνι
+alch.ui.match,Ταιριάζει
+alch.ui.triedFail,Χωρίς αποτέλεσμα
+alch.ui.previewHead,Προεπισκόπηση
+alch.ui.previewEmpty,Προσθέστε 2 ή 3 διαφορετικά συστατικά.
+alch.ui.previewOne,Προσθέστε 1 ή 2 επιπλέον συστατικά.
+alch.ui.previewUnknown,Δεν υπάρχουν γνωστές κοινές επιδράσεις ακόμη — Αναμείξτε για πειραματισμό!
+alch.ui.poisonDur,Επάλειψη όπλου: {sec} δ.
+alch.ui.potentOdds,Πιθανότητα Ισχυρού: {pct}%
+alch.ui.purified,Καθαρότητα: οι παρενέργειες αφαιρέθηκαν
+alch.ui.inspectBtn,Εξέταση
+alch.ui.clearBtn,Καθαρισμός
+alch.ui.recipesBtn,Συνταγές
+alch.ui.mixBtn,Ανάμειξη
+alch.ui.exit,Έξοδος
+alch.eff.restoreHealth,Αποκατάσταση υγείας
+alch.eff.restoreFatigue,Αποκατάσταση αντοχής
+alch.eff.restoreMagicka,Αποκατάσταση μαγείας
+alch.eff.regenerate,Αναγέννηση υγείας
+alch.eff.fortifyStrength,Ενίσχυση δύναμης
+alch.eff.fortifyIntelligence,Ενίσχυση ευφυΐας
+alch.eff.fortifyWillpower,Ενίσχυση θέλησης
+alch.eff.fortifyAgility,Ενίσχυση ευκινησίας
+alch.eff.fortifyEndurance,Ενίσχυση αντοχής
+alch.eff.fortifySpeed,Ενίσχυση ταχύτητας
+alch.eff.resistFire,Αντοχή στη φωτιά
+alch.eff.resistFrost,Αντοχή στον πάγο
+alch.eff.resistShock,Αντοχή στον κεραυνό
+alch.eff.resistPoison,Αντοχή στο δηλητήριο
+alch.eff.cureDisease,Θεραπεία ασθένειας
+alch.eff.curePoison,Θεραπεία δηλητηρίου
+alch.eff.freeAction,Ελεύθερη δράση
+alch.eff.waterBreathing,Αναπνοή στο νερό
+alch.eff.waterWalking,Βάδιση στο νερό
+alch.eff.levitation,Αιώρηση
+alch.eff.slowFalling,Αργή πτώση
+alch.eff.invisibility,Αορατότητα
+alch.eff.chameleon,Χαμαιλέοντας
+alch.eff.shield,Ασπίδα
+alch.eff.spellAbsorption,Απορρόφηση μαγείας
+alch.eff.light,Φως
+alch.eff.damageHealth,Ζημιά υγείας
+alch.eff.lingeringPoison,Παρατεταμένο δηλητήριο
+alch.eff.damageFatigue,Ζημιά αντοχής
+alch.eff.damageMagicka,Ζημιά μαγείας
+alch.eff.drainStrength,Αποστράγγιση δύναμης
+alch.eff.drainAgility,Αποστράγγιση ευκινησίας
+alch.eff.drainSpeed,Αποστράγγιση ταχύτητας
+alch.eff.paralyze,Παράλυση
+alch.eff.silence,Σιωπή
+alch.card.effect,Επίδραση
+alch.card.warning,Προειδοποίηση
+alch.card.type,Τύπος
+alch.poison.chooseTitle,Σε ποιο όπλο να εφαρμοστεί το δηλητήριο;
+alch.hud.dualPoison,Διπλό δηλητήριο
+alch.hud.meta,Δηλητήριο όπλου
+alch.hud.remaining,Απομένουν {t}

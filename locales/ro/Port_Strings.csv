@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Studiat {0}: {1} peste limită ({2}), viteza de înv
 skillbooks.ui.aboveCap,Abilitate {0} ≥ limită {1} (doar viteză)
 skillbooks.ui.gainUses,+{0}% progres (odihnește-te pentru avans)
 skillbooks.card.aboveCap,Abilitate {0} ≥ limită {1} · Doar bonus de viteză
+settings.sec.alchemy,Alchimie
+features.skyrimAlchemy.title,Alchimie bazată pe efecte
+features.skyrimAlchemy.note,"Oferă fiecărui reactiv patru efecte de descoperit, permite combinarea a 2–3 reactivi în poțiuni și otrăvuri temporare pentru arme, precum și inspectarea reactivilor sau studierea pergamentelor."
+alch.potent,Puternic
+alch.poisonMixedName,Venin: {effect}
+alch.poisonName,Otravă: {effect}
+alch.elixirName,Elixir: {effect}
+alch.potionName,Poțiune: {effect}
+alch.inspect.protected,Reactivii protejați sau fermecați nu pot fi inspectați.
+alch.inspect.invalid,Acest obiect nu are proprietăți alchimice.
+alch.inspect.allKnown,Cunoști deja toate cele patru proprietăți ale acestui reactiv.
+alch.inspect.rankCap,Nivelul tău de alchimie este prea mic pentru a descoperi alte proprietăți.
+alch.inspect.discovered,Proprietate descoperită: {effect}.
+alch.poison.expired,{poison} s-a risipit.
+alch.poison.noWeapon,Echipează mai întâi o armă sau un arc pe care se poate aplica otravă.
+alch.poison.applied,{weapon} a fost unsă cu {poison} ({sec}s).
+alch.hand.right,Mâna dreaptă
+alch.hand.left,Mâna stângă
+alch.recipe.studied,"Studiată {recipe}: dezvăluit {count} {count, plural, one {proprietate} other {proprietăți}}."
+alch.recipe.alreadyKnown,Cunoști deja toate proprietățile descrise de această rețetă.
+alch.kind.poison,Otravă de armă ({sec}s)
+alch.kind.potion,Poțiune
+alch.sideEffect,Polaritate mixtă (efect secundar)
+alch.coatedLine,Unsă: {name} ({sec}s)
+alch.brewedMany,Preparat {count}x {name}.
+alch.brewedOne,Preparat: {name}.
+alch.inv.applyPoison,Aplică otravă
+alch.inv.inspect,Inspectează
+alch.inv.studyRecipe,Studiază rețeta
+alch.ui.title,Alchimie & Poțiuni
+alch.ui.modeMix,Amestecare (3)
+alch.ui.modeRecipes,Rețete (8)
+alch.ui.takeOut,Scoate
+alch.ui.recipesSub,Rețete clasice și speciale
+alch.ui.stationSub,"Masă de alchimie (+10% Put., 100% XP)"
+alch.ui.mortarSub,Mojar și pistil portabile
+alch.ui.gold,Aur
+alch.ui.rank,Rang alchimie
+alch.ui.discovered,Descoperite
+alch.ui.cauldron,Cazan
+alch.ui.search,Filtrează reactivii...
+alch.ui.filterAll,Toate
+alch.ui.filterPotions,Poțiuni
+alch.ui.filterPoisons,Otrăvuri
+alch.ui.yourIngredients,Ingredientele tale
+alch.ui.noIngredients,Nu ai ingrediente.
+alch.ui.emptyPot,Cazanul este gol.
+alch.ui.inPot,În cazan
+alch.ui.match,Potrivit
+alch.ui.triedFail,Fără efect
+alch.ui.previewHead,Previzualizare
+alch.ui.previewEmpty,Adaugă 2 sau 3 reactivi diferiți.
+alch.ui.previewOne,Adaugă încă 1 sau 2 reactivi.
+alch.ui.previewUnknown,Niciun efect comun cunoscut încă — Amestecă pentru a experimenta!
+alch.ui.poisonDur,Durată pe armă: {sec}s
+alch.ui.potentOdds,Șansă Puternic: {pct}%
+alch.ui.purified,Puritate: efecte secundare eliminate
+alch.ui.inspectBtn,Inspectează
+alch.ui.clearBtn,Golește
+alch.ui.recipesBtn,Rețete
+alch.ui.mixBtn,Amestecă
+alch.ui.exit,Ieșire
+alch.eff.restoreHealth,Restabilire viață
+alch.eff.restoreFatigue,Restabilire rezistență
+alch.eff.restoreMagicka,Restabilire magicka
+alch.eff.regenerate,Regenerare viață
+alch.eff.fortifyStrength,Întărire forță
+alch.eff.fortifyIntelligence,Întărire inteligență
+alch.eff.fortifyWillpower,Întărire voință
+alch.eff.fortifyAgility,Întărire agilitate
+alch.eff.fortifyEndurance,Întărire rezistență
+alch.eff.fortifySpeed,Întărire viteză
+alch.eff.resistFire,Rezistență la foc
+alch.eff.resistFrost,Rezistență la ger
+alch.eff.resistShock,Rezistență la șoc
+alch.eff.resistPoison,Rezistență la otravă
+alch.eff.cureDisease,Vindecare boală
+alch.eff.curePoison,Vindecare otravă
+alch.eff.freeAction,Acțiune liberă
+alch.eff.waterBreathing,Respirație subacvatică
+alch.eff.waterWalking,Mers pe apă
+alch.eff.levitation,Levitație
+alch.eff.slowFalling,Cădere lentă
+alch.eff.invisibility,Invizibilitate
+alch.eff.chameleon,Cameleon
+alch.eff.shield,Scut
+alch.eff.spellAbsorption,Absorbție vrăji
+alch.eff.light,Lumină
+alch.eff.damageHealth,Daune viață
+alch.eff.lingeringPoison,Otravă persistentă
+alch.eff.damageFatigue,Daune rezistență
+alch.eff.damageMagicka,Daune magicka
+alch.eff.drainStrength,Scurgere forță
+alch.eff.drainAgility,Scurgere agilitate
+alch.eff.drainSpeed,Scurgere viteză
+alch.eff.paralyze,Paralizie
+alch.eff.silence,Tăcere
+alch.card.effect,Efect
+alch.card.warning,Avertisment
+alch.card.type,Tip
+alch.poison.chooseTitle,Pe ce armă aplici otrava?
+alch.hud.dualPoison,Otravă dublă
+alch.hud.meta,Otravă de armă
+alch.hud.remaining,Mai sunt {t}

@@ -332,7 +332,7 @@ test('U44: every host that opens an inventory can DRINK from it', () => {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
   for (const rel of ['src/scenes/world.js', 'src/scenes/exterior.js', 'src/scenes/dungeonContext.js']) {
     const src = readFileSync(join(root, rel), 'utf8');
-    assert.match(src, /drinkPotion: \(key, potent\) => magic\.drinkPotion\(key, potent\)/,   // PIN MOVED (PROF12): a Potent potion's share handed on
+    assert.match(src, /drinkPotion: \(key, potent, item\) => magic\.drinkPotion\(key, potent, item\)/,   // PIN MOVED (PROF12/SKYRIM-ALCHEMY): a Potent potion's share and custom item handed on
       `${rel} hands the drink through its cast engine`);
   }
   // U53: ONE builder per host, so the count is ONE and the loot-pile
@@ -340,7 +340,7 @@ test('U44: every host that opens an inventory can DRINK from it', () => {
   // through a copy of it that someone has to remember to update. The
   // law is unchanged and is now structural.
   const world = readFileSync(join(root, 'src/scenes/world.js'), 'utf8');
-  assert.equal((world.match(/drinkPotion: \(key, potent\)/g) ?? []).length, 1,   // PIN MOVED (PROF12)
+  assert.equal((world.match(/drinkPotion: \(key, potent, item\)/g) ?? []).length, 1,   // PIN MOVED (PROF12/SKYRIM-ALCHEMY)
     'exactly one drink hook, in the one builder');
   assert.match(world, /const w = makeInventoryWindow\(\{\n/,   // DISC10-E L3 re-aim: built first (the door may refuse, null), mounted only when it is a window
     'and the loot-pile window is built BY that builder, so it drinks too');

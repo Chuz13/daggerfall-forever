@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Studerte {0}: {1} over grensen ({2}), læringsfart e
 skillbooks.ui.aboveCap,Ferdighet {0} ≥ grense {1} (kun fart)
 skillbooks.ui.gainUses,+{0}% fremgang (hvil for å øke)
 skillbooks.card.aboveCap,Ferdighet {0} ≥ grense {1} · Kun fartsbonus
+settings.sec.alchemy,Alkymi
+features.skyrimAlchemy.title,Effektbasert alkymi
+features.skyrimAlchemy.note,"Gir hver ingrediens fire oppdagbare effekter, lar deg blande 2–3 ingredienser til eliksirer og tidsbestemte våpengifter, og lar deg undersøke ingredienser eller studere oppskriftsruller."
+alch.potent,Kraftig
+alch.poisonMixedName,Gift: {effect}
+alch.poisonName,Gift: {effect}
+alch.elixirName,Eliksir: {effect}
+alch.potionName,Drikk: {effect}
+alch.inspect.protected,Beskyttede eller fortryllede ingredienser kan ikke undersøkes.
+alch.inspect.invalid,Denne gjenstanden har ingen alkymistiske egenskaper.
+alch.inspect.allKnown,Du kjenner allerede alle fire egenskapene til denne ingrediensen.
+alch.inspect.rankCap,Alkymiferdigheten din er for lav til å oppdage flere egenskaper.
+alch.inspect.discovered,Oppdaget egenskap: {effect}.
+alch.poison.expired,{poison} har avtatt.
+alch.poison.noWeapon,Utstyr først et våpen eller en bue som kan forgiftes.
+alch.poison.applied,{weapon} belagt med {poison} ({sec}s).
+alch.hand.right,Høyre hånd
+alch.hand.left,Venstre hånd
+alch.recipe.studied,"Studert {recipe}: avslørt {count} {count, plural, one {egenskap} other {egenskaper}}."
+alch.recipe.alreadyKnown,Du kjenner allerede alle egenskapene i denne oppskriften.
+alch.kind.poison,Våpengift ({sec}s)
+alch.kind.potion,Drikk
+alch.sideEffect,Blandet polaritet (bivirkning)
+alch.coatedLine,Belagt: {name} ({sec}s)
+alch.brewedMany,Brygget {count}x {name}.
+alch.brewedOne,Brygget {name}.
+alch.inv.applyPoison,Påfør gift
+alch.inv.inspect,Undersøk
+alch.inv.studyRecipe,Studer oppskrift
+alch.ui.title,Alkymi & Eliksirer
+alch.ui.modeMix,Blanding (3)
+alch.ui.modeRecipes,Oppskrifter (8)
+alch.ui.takeOut,Ta ut
+alch.ui.recipesSub,Klassiske og spesielle oppskrifter
+alch.ui.stationSub,"Alkymibord (+10% Kraft, 100% XP)"
+alch.ui.mortarSub,Bærbar morter
+alch.ui.gold,Gull
+alch.ui.rank,Alkymirang
+alch.ui.discovered,Oppdaget
+alch.ui.cauldron,Gryte
+alch.ui.search,Filtrer ingredienser...
+alch.ui.filterAll,Alle
+alch.ui.filterPotions,Drikker
+alch.ui.filterPoisons,Gifter
+alch.ui.yourIngredients,Dine ingredienser
+alch.ui.noIngredients,Du bærer ingen ingredienser.
+alch.ui.emptyPot,Gryten er tom.
+alch.ui.inPot,I gryte
+alch.ui.match,Passer
+alch.ui.triedFail,Ingen effekt
+alch.ui.previewHead,Forhåndsvisning
+alch.ui.previewEmpty,Legg til 2 eller 3 ulike ingredienser.
+alch.ui.previewOne,Legg til 1 eller 2 ingredienser til.
+alch.ui.previewUnknown,Ingen kjente felles effekter ennå — Bland for å eksperimentere!
+alch.ui.poisonDur,Våpenbelegg: {sec}s
+alch.ui.potentOdds,Kraftig-sjanse: {pct}%
+alch.ui.purified,Renhet: bivirkninger fjernet
+alch.ui.inspectBtn,Undersøk
+alch.ui.clearBtn,Tøm
+alch.ui.recipesBtn,Oppskrifter
+alch.ui.mixBtn,Bland
+alch.ui.exit,Avslutt
+alch.eff.restoreHealth,Gjenopprett helse
+alch.eff.restoreFatigue,Gjenopprett utholdenhet
+alch.eff.restoreMagicka,Gjenopprett magicka
+alch.eff.regenerate,Regenerer helse
+alch.eff.fortifyStrength,Forsterk styrke
+alch.eff.fortifyIntelligence,Forsterk intelligens
+alch.eff.fortifyWillpower,Forsterk viljestyrke
+alch.eff.fortifyAgility,Forsterk smidighet
+alch.eff.fortifyEndurance,Forsterk utholdenhet
+alch.eff.fortifySpeed,Forsterk hastighet
+alch.eff.resistFire,Ildmotstand
+alch.eff.resistFrost,Frostmotstand
+alch.eff.resistShock,Lynmotstand
+alch.eff.resistPoison,Giftmotstand
+alch.eff.cureDisease,Kurer sykdom
+alch.eff.curePoison,Kurer gift
+alch.eff.freeAction,Fri handling
+alch.eff.waterBreathing,Vannpusting
+alch.eff.waterWalking,Vanngange
+alch.eff.levitation,Levitasjon
+alch.eff.slowFalling,Sakte fall
+alch.eff.invisibility,Usynlighet
+alch.eff.chameleon,Kameleon
+alch.eff.shield,Skjold
+alch.eff.spellAbsorption,Formelabsorpsjon
+alch.eff.light,Lys
+alch.eff.damageHealth,Skade på helse
+alch.eff.lingeringPoison,Vedvarende gift
+alch.eff.damageFatigue,Skade på utholdenhet
+alch.eff.damageMagicka,Skade på magicka
+alch.eff.drainStrength,Tapp styrke
+alch.eff.drainAgility,Tapp smidighet
+alch.eff.drainSpeed,Tapp hastighet
+alch.eff.paralyze,Lammelse
+alch.eff.silence,Stillhet
+alch.card.effect,Effekt
+alch.card.warning,Advarsel
+alch.card.type,Type
+alch.poison.chooseTitle,Påfør gift på hvilket våpen?
+alch.hud.dualPoison,Dobbel gift
+alch.hud.meta,Våpengift
+alch.hud.remaining,{t} gjenstår

@@ -74,6 +74,53 @@ export const validBinderDeck = (d) =>
   d.cards.length <= 40 &&
   d.cards.every((c) => typeof c === 'string' && c.length > 0 && c.length <= 40);
 
+/** SKYRIM-ALCHEMY: compact effect entry inside `alch` / `alchPoison` (depth <= 3 for LOOT_DEPTH_MAX). */
+export const validAlchEffect = (e) =>
+  !!e &&
+  typeof e === 'object' &&
+  !Array.isArray(e) &&
+  typeof e.id === 'string' &&
+  e.id.length > 0 &&
+  e.id.length <= 64 &&
+  Number.isInteger(e.mag) &&
+  Number.isInteger(e.dur);
+
+export const validAlchemyBottle = (a) =>
+  !!a &&
+  typeof a === 'object' &&
+  !Array.isArray(a) &&
+  typeof a.sig === 'string' &&
+  a.sig.length > 0 &&
+  a.sig.length <= ITEM_STR_MAX &&
+  (a.kind === 'potion' || a.kind === 'poison') &&
+  typeof a.name === 'string' &&
+  a.name.length > 0 &&
+  a.name.length <= ITEM_STR_MAX &&
+  Array.isArray(a.effects) &&
+  a.effects.length > 0 &&
+  a.effects.length <= 8 &&
+  a.effects.every(validAlchEffect) &&
+  (a.durationS === undefined || (Number.isInteger(a.durationS) && a.durationS > 0)) &&
+  (a.potent === undefined || (Number.isInteger(a.potent) && a.potent >= 0));
+
+export const validWeaponPoison = (p) =>
+  !!p &&
+  typeof p === 'object' &&
+  !Array.isArray(p) &&
+  typeof p.name === 'string' &&
+  p.name.length > 0 &&
+  p.name.length <= ITEM_STR_MAX &&
+  typeof p.remainingS === 'number' &&
+  Number.isFinite(p.remainingS) &&
+  p.remainingS >= 0 &&
+  typeof p.maxS === 'number' &&
+  Number.isFinite(p.maxS) &&
+  p.maxS > 0 &&
+  Array.isArray(p.effects) &&
+  p.effects.length > 0 &&
+  p.effects.length <= 8 &&
+  p.effects.every(validAlchEffect);
+
 /** The declared fields, by name. Frozen: a new field is a new line here, not a reader's private knowledge. */
 export const ITEM_FIELDS = Object.freeze({
   // identity (DaggerfallUnityItem's, minted by every factory)
@@ -188,6 +235,9 @@ export const ITEM_FIELDS = Object.freeze({
   // PROF12: a Potent potion, brewed at an alchemy station (net/alchemyLaw.js) - its share of magnitude, 25 (a Master
   // Alchemist's 40), or absent
   potent: int({ min: 25, max: 40 }),
+  // SKYRIM-ALCHEMY: custom brewed potion/poison bottle payload (#83) and timed weapon poison coating (Weapons)
+  alch: rec(validAlchemyBottle),
+  alchPoison: rec(validWeaponPoison),
   // AUDIT LW-II-2 S1: a piece an NPC counter sold online (systems/tradeModes.js markCounterBought) - true, or absent: no
   // town's patron takes it (net/patronLaw.js patronTakes, PATRON_COUNTER_MARK). Never a receiver's mark: it rides the wire
   // and the market's listing with the piece

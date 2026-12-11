@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"{0} incelendi: {1} sınırın ({2}) üzerinde, öğr
 skillbooks.ui.aboveCap,Yetenek {0} ≥ sınır {1} (yalnızca hız)
 skillbooks.ui.gainUses,+{0}% ilerleme (yükselmek için dinlen)
 skillbooks.card.aboveCap,Yetenek {0} ≥ sınır {1} · Yalnızca hız bonusu
+settings.sec.alchemy,Simya
+features.skyrimAlchemy.title,Etki Tabanlı Simya
+features.skyrimAlchemy.note,"Her malzemeye keşfedilebilir dört etki verir, 2–3 malzemeyi iksirlere ve süreli silah zehirlerine karıştırmanızı, malzemeleri incelemenizi ve tarif parşömenlerini okumanızı sağlar."
+alch.potent,Güçlü
+alch.poisonMixedName,Zehir: {effect}
+alch.poisonName,Zehir: {effect}
+alch.elixirName,İksir: {effect}
+alch.potionName,İksir: {effect}
+alch.inspect.protected,Korumalı veya büyülü malzemeler incelenemez.
+alch.inspect.invalid,Bu eşyanın simyasal özelliği yok.
+alch.inspect.allKnown,Bu malzemenin dört özelliğini de zaten biliyorsunuz.
+alch.inspect.rankCap,Daha fazla özellik keşfetmek için simya beceriniz çok düşük.
+alch.inspect.discovered,Keşfedilen özellik: {effect}.
+alch.poison.expired,{poison} etkisini yitirdi.
+alch.poison.noWeapon,Önce zehir sürülebilen bir silah veya yay kuşanın.
+alch.poison.applied,{weapon} üzerine {poison} sürüldü ({sec} sn).
+alch.hand.right,Sağ El
+alch.hand.left,Sol El
+alch.recipe.studied,"{recipe} incelendi: {count} {count, plural, one {özellik} other {özellik}} açığa çıktı."
+alch.recipe.alreadyKnown,Bu tarifte anlatılan tüm özellikleri zaten biliyorsunuz.
+alch.kind.poison,Silah Zehri ({sec} sn)
+alch.kind.potion,İksir
+alch.sideEffect,Karışık kutupluluk (yan etki)
+alch.coatedLine,Sürülü: {name} ({sec} sn)
+alch.brewedMany,{count}x {name} demlendi.
+alch.brewedOne,{name} demlendi.
+alch.inv.applyPoison,Zehir Sür
+alch.inv.inspect,İncele
+alch.inv.studyRecipe,Tarifi Oku
+alch.ui.title,Simya ve İksirler
+alch.ui.modeMix,Karıştırma (3)
+alch.ui.modeRecipes,Tarifler (8)
+alch.ui.takeOut,Çıkar
+alch.ui.recipesSub,Klasik ve özel tarifler
+alch.ui.stationSub,"Simya Masası (+%10 Güçlü, %100 DP)"
+alch.ui.mortarSub,Taşınabilir Havan
+alch.ui.gold,Altın
+alch.ui.rank,Simya Rütbesi
+alch.ui.discovered,Keşfedilen
+alch.ui.cauldron,Kazan
+alch.ui.search,Malzemeleri filtrele...
+alch.ui.filterAll,Tümü
+alch.ui.filterPotions,İksirler
+alch.ui.filterPoisons,Zehirler
+alch.ui.yourIngredients,Malzemeleriniz
+alch.ui.noIngredients,Hiç malzemeniz yok.
+alch.ui.emptyPot,Kazan boş.
+alch.ui.inPot,Kazanda
+alch.ui.match,Uyumlu
+alch.ui.triedFail,Uyumsuz
+alch.ui.previewHead,Önizleme
+alch.ui.previewEmpty,Karıştırmak için 2 veya 3 farklı malzeme ekleyin.
+alch.ui.previewOne,Eşleşen etkiler için 1 veya 2 malzeme daha ekleyin.
+alch.ui.previewUnknown,Henüz bilinen ortak etki yok — Denemek için Karıştırın!
+alch.ui.poisonDur,Silah kaplaması: {sec} sn
+alch.ui.potentOdds,Güçlü şansı: %{pct}
+alch.ui.purified,Saflık: yan etkiler kaldırıldı
+alch.ui.inspectBtn,İncele
+alch.ui.clearBtn,Temizle
+alch.ui.recipesBtn,Tarifler
+alch.ui.mixBtn,Karıştır
+alch.ui.exit,Çıkış
+alch.eff.restoreHealth,Can Yenileme
+alch.eff.restoreFatigue,Yorgunluk Giderme
+alch.eff.restoreMagicka,Magicka Yenileme
+alch.eff.regenerate,Can Yenilenmesi
+alch.eff.fortifyStrength,Güç Artışı
+alch.eff.fortifyIntelligence,Zeka Artışı
+alch.eff.fortifyWillpower,İrade Artışı
+alch.eff.fortifyAgility,Çeviklik Artışı
+alch.eff.fortifyEndurance,Dayanıklılık Artışı
+alch.eff.fortifySpeed,Hız Artışı
+alch.eff.resistFire,Ateş Direnci
+alch.eff.resistFrost,Buz Direnci
+alch.eff.resistShock,Şok Direnci
+alch.eff.resistPoison,Zehir Direnci
+alch.eff.cureDisease,Hastalık İyileştirme
+alch.eff.curePoison,Zehir İyileştirme
+alch.eff.freeAction,Özgür Hareket
+alch.eff.waterBreathing,Sualtı Nefesi
+alch.eff.waterWalking,Suda Yürüme
+alch.eff.levitation,Havada Süzülme
+alch.eff.slowFalling,Yavaş Düşüş
+alch.eff.invisibility,Görünmezlik
+alch.eff.chameleon,Bukalemun
+alch.eff.shield,Kalkan
+alch.eff.spellAbsorption,Büyü Emilimi
+alch.eff.light,Işık
+alch.eff.damageHealth,Can Hasarı
+alch.eff.lingeringPoison,Sürekli Zehir
+alch.eff.damageFatigue,Yorgunluk Hasarı
+alch.eff.damageMagicka,Magicka Hasarı
+alch.eff.drainStrength,Güç Emme
+alch.eff.drainAgility,Çeviklik Emme
+alch.eff.drainSpeed,Hız Emme
+alch.eff.paralyze,Felç
+alch.eff.silence,Sessizlik
+alch.card.effect,Etki
+alch.card.warning,Uyarı
+alch.card.type,Tür
+alch.poison.chooseTitle,Zehir hangi silaha sürülsün?
+alch.hud.dualPoison,Çift Zehir
+alch.hud.meta,Silah Zehri
+alch.hud.remaining,{t} kaldı

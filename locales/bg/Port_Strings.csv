@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Изучена {0}: {1} над прага ({2}), с�
 skillbooks.ui.aboveCap,Умение {0} ≥ праг {1} (само скорост)
 skillbooks.ui.gainUses,+{0}% прогрес (отдохнете за ниво)
 skillbooks.card.aboveCap,Умение {0} ≥ праг {1} · Само бонус скорост
+settings.sec.alchemy,Алхимия
+features.skyrimAlchemy.title,Алхимия на база ефекти
+features.skyrimAlchemy.note,"Дава на всеки реагент четири откриваеми ефекта, позволява смесване на 2–3 реагента в отвари и временни отрови за оръжия, както и изследване на реагенти и изучаване на свитъци с рецепти."
+alch.potent,Мощен
+alch.poisonMixedName,Отрова: {effect}
+alch.poisonName,Отрова: {effect}
+alch.elixirName,Еликсир: {effect}
+alch.potionName,Отвара: {effect}
+alch.inspect.protected,Защитени или омагьосани реагенти не могат да се изследват.
+alch.inspect.invalid,Този предмет няма алхимични свойства.
+alch.inspect.allKnown,Вече знаете и четирите свойства на този реагент.
+alch.inspect.rankCap,"Умението ви по алхимия е твърде ниско, за да откриете още свойства."
+alch.inspect.discovered,Открито свойство: {effect}.
+alch.poison.expired,{poison} отмина.
+alch.poison.noWeapon,"Първо екипирайте оръжие или лък, което може да бъде отровено."
+alch.poison.applied,{weapon} е намазано с {poison} ({sec} сек).
+alch.hand.right,Дясна ръка
+alch.hand.left,Лява ръка
+alch.recipe.studied,"Изучена {recipe}: разкрито {count} {count, plural, one {свойство} other {свойства}}."
+alch.recipe.alreadyKnown,"Вече знаете всички свойства, описани в тази рецепта."
+alch.kind.poison,Отрова за оръжие ({sec} сек)
+alch.kind.potion,Отвара
+alch.sideEffect,Смесена полярност (страничен ефект)
+alch.coatedLine,Намазано: {name} ({sec} сек)
+alch.brewedMany,Сварено {count}x {name}.
+alch.brewedOne,Сварено: {name}.
+alch.inv.applyPoison,Нанеси отрова
+alch.inv.inspect,Изследвай
+alch.inv.studyRecipe,Изучи рецепта
+alch.ui.title,Алхимия и отвари
+alch.ui.modeMix,Смесване (3)
+alch.ui.modeRecipes,Рецепти (8)
+alch.ui.takeOut,Извади
+alch.ui.recipesSub,Класически и специални рецепти
+alch.ui.stationSub,"Алхимична маса (+10% Мощ, 100% опит)"
+alch.ui.mortarSub,Преносимо хаванче
+alch.ui.gold,Злато
+alch.ui.rank,Ранг алхимия
+alch.ui.discovered,Открити
+alch.ui.cauldron,Котел
+alch.ui.search,Филтрирай реагенти...
+alch.ui.filterAll,Всички
+alch.ui.filterPotions,Отвари
+alch.ui.filterPoisons,Отрови
+alch.ui.yourIngredients,Вашите съставки
+alch.ui.noIngredients,Нямате съставки.
+alch.ui.emptyPot,Котелът е празен.
+alch.ui.inPot,В котела
+alch.ui.match,Съвпада
+alch.ui.triedFail,Без ефект
+alch.ui.previewHead,Преглед
+alch.ui.previewEmpty,Добавете 2 или 3 различни реагента.
+alch.ui.previewOne,Добавете още 1 или 2 реагента.
+alch.ui.previewUnknown,Няма известни общи ефекти — Смесете за експеримент!
+alch.ui.poisonDur,Трайност на оръжие: {sec} сек
+alch.ui.potentOdds,Шанс за Мощен: {pct}%
+alch.ui.purified,Чистота: страничните ефекти са премахнати
+alch.ui.inspectBtn,Изследвай
+alch.ui.clearBtn,Изчисти
+alch.ui.recipesBtn,Рецепти
+alch.ui.mixBtn,Смеси
+alch.ui.exit,Изход
+alch.eff.restoreHealth,Възстановяване на здраве
+alch.eff.restoreFatigue,Възстановяване на издръжливост
+alch.eff.restoreMagicka,Възстановяване на магия
+alch.eff.regenerate,Регенерация на здраве
+alch.eff.fortifyStrength,Подсилване на сила
+alch.eff.fortifyIntelligence,Подсилване на интелект
+alch.eff.fortifyWillpower,Подсилване на воля
+alch.eff.fortifyAgility,Подсилване на ловкост
+alch.eff.fortifyEndurance,Подсилване на издръжливост
+alch.eff.fortifySpeed,Подсилване на скорост
+alch.eff.resistFire,Устойчивост на огън
+alch.eff.resistFrost,Устойчивост на студ
+alch.eff.resistShock,Устойчивост на мълнии
+alch.eff.resistPoison,Устойчивост на отрова
+alch.eff.cureDisease,Лекуване на болест
+alch.eff.curePoison,Лекуване на отрова
+alch.eff.freeAction,Свободно действие
+alch.eff.waterBreathing,Дишане под вода
+alch.eff.waterWalking,Ходене по вода
+alch.eff.levitation,Левитация
+alch.eff.slowFalling,Бавно падане
+alch.eff.invisibility,Невидимост
+alch.eff.chameleon,Хамелеон
+alch.eff.shield,Щит
+alch.eff.spellAbsorption,Поглъщане на магия
+alch.eff.light,Светлина
+alch.eff.damageHealth,Щета на здравето
+alch.eff.lingeringPoison,Продължителна отрова
+alch.eff.damageFatigue,Щета на издръжливостта
+alch.eff.damageMagicka,Щета на магията
+alch.eff.drainStrength,Изтощаване на сила
+alch.eff.drainAgility,Изтощаване на ловкост
+alch.eff.drainSpeed,Изтощаване на скорост
+alch.eff.paralyze,Парализа
+alch.eff.silence,Тишина
+alch.card.effect,Ефект
+alch.card.warning,Предупреждение
+alch.card.type,Тип
+alch.poison.chooseTitle,На кое оръжие да се нанесе отровата?
+alch.hud.dualPoison,Двойна отрова
+alch.hud.meta,Отрова за оръжие
+alch.hud.remaining,Остават {t}

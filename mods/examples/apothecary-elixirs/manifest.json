@@ -6,6 +6,7 @@
   "description": "Introduces new high-potency alchemical brews: Pure Vigor Elixir and Frostward Cordial.",
   "enabled": true,
   "data": {
-    "potions": "potions.json"
+    "potions": "potions.json",
+    "ingredients": "ingredients.json"
   }
 }

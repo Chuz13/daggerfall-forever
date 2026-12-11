@@ -255,8 +255,8 @@ const MODE_BUTTONS = Object.freeze({
 });
 const SPELLBOOK_TEMPLATE = 132;    // MiscItems.Spellbook
 
-// DFU ItemTemplates.txt isIngredient - exactly indices 0..77
-export const isIngredientTemplate = (i) => i >= 0 && i <= 77;
+// DFU ItemTemplates.txt isIngredient - indices 0..77 plus modded ingredients (isIngredient: true)
+export const isIngredientTemplate = (i) => (i >= 0 && i <= 77) || !!templateByIndex(i)?.isIngredient;
 
 // ── CM5: TransferItem's SPLIT popup (:1515-1539) ──
 //

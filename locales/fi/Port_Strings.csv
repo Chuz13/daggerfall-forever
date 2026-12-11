@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Opiskeltu {0}: {1} yli rajan ({2}), oppimisnopeus on
 skillbooks.ui.aboveCap,Taito {0} ≥ raja {1} (vain nopeus)
 skillbooks.ui.gainUses,+{0}% edistyminen (lepää noustaksesi)
 skillbooks.card.aboveCap,Taito {0} ≥ raja {1} · Vain nopeusbonus
+settings.sec.alchemy,Alkemia
+features.skyrimAlchemy.title,Vaikutuspohjainen alkemia
+features.skyrimAlchemy.note,"Antaa jokaiselle ainesosalle neljä löydettävää vaikutusta, sallii 2–3 ainesosan sekoittamisen juomiksi ja ajastetuiksi asemyrkyiksi sekä ainesosien tutkimisen ja reseptikääröjen opiskelun."
+alch.potent,Voimakas
+alch.poisonMixedName,Myrkky: {effect}
+alch.poisonName,Myrkky: {effect}
+alch.elixirName,Eliksiiri: {effect}
+alch.potionName,Juoma: {effect}
+alch.inspect.protected,Suojattuja tai lumottuja ainesosia ei voi tutkia.
+alch.inspect.invalid,Tällä esineellä ei ole alkemistisia ominaisuuksia.
+alch.inspect.allKnown,Tunnet jo kaikki neljä tämän ainesosan ominaisuutta.
+alch.inspect.rankCap,Alkemian taitosi on liian matala uusien ominaisuuksien tunnistamiseen.
+alch.inspect.discovered,Löydetty ominaisuus: {effect}.
+alch.poison.expired,{poison} on haihtunut.
+alch.poison.noWeapon,Varusta ensin myrkytettävä ase tai jousi.
+alch.poison.applied,{weapon} sivelty myrkyllä {poison} ({sec} s).
+alch.hand.right,Oikea käsi
+alch.hand.left,Vasen käsi
+alch.recipe.studied,"Opiskeltu {recipe}: paljastettu {count} {count, plural, one {ominaisuus} other {ominaisuutta}}."
+alch.recipe.alreadyKnown,Tunnet jo kaikki tämän reseptin kuvaamat ominaisuudet.
+alch.kind.poison,Asemyrkky ({sec} s)
+alch.kind.potion,Juoma
+alch.sideEffect,Sekoitettu polariteetti (sivuvaikutus)
+alch.coatedLine,Sivelty: {name} ({sec} s)
+alch.brewedMany,Keitetty {count}x {name}.
+alch.brewedOne,Keitetty: {name}.
+alch.inv.applyPoison,Sivele myrkky
+alch.inv.inspect,Tutki
+alch.inv.studyRecipe,Opiskele resepti
+alch.ui.title,Alkemia & Juomat
+alch.ui.modeMix,Sekoitus (3)
+alch.ui.modeRecipes,Reseptit (8)
+alch.ui.takeOut,Poista
+alch.ui.recipesSub,Klassiset ja erikoisreseptit
+alch.ui.stationSub,"Alkemian pöytä (+10% Voima, 100% XP)"
+alch.ui.mortarSub,Kannettava huhmare
+alch.ui.gold,Kulta
+alch.ui.rank,Alkemian arvo
+alch.ui.discovered,Löydetty
+alch.ui.cauldron,Pata
+alch.ui.search,Suodata ainesosia...
+alch.ui.filterAll,Kaikki
+alch.ui.filterPotions,Juomat
+alch.ui.filterPoisons,Myrkyt
+alch.ui.yourIngredients,Ainesosasi
+alch.ui.noIngredients,Sinulla ei ole ainesosia.
+alch.ui.emptyPot,Pata on tyhjä.
+alch.ui.inPot,Padassa
+alch.ui.match,Sopii
+alch.ui.triedFail,Ei osumaa
+alch.ui.previewHead,Esikatselu
+alch.ui.previewEmpty,Lisää 2 tai 3 eri ainesosaa.
+alch.ui.previewOne,Lisää vielä 1 tai 2 ainesosaa.
+alch.ui.previewUnknown,Ei vielä tunnettuja yhteisiä vaikutuksia — Sekoita kokeillaksesi!
+alch.ui.poisonDur,Asepinnoite: {sec} s
+alch.ui.potentOdds,Voimakas-mahd.: {pct}%
+alch.ui.purified,Puhtaus: sivuvaikutukset poistettu
+alch.ui.inspectBtn,Tutki
+alch.ui.clearBtn,Tyhjennä
+alch.ui.recipesBtn,Reseptit
+alch.ui.mixBtn,Sekoita
+alch.ui.exit,Poistu
+alch.eff.restoreHealth,Palauta terveys
+alch.eff.restoreFatigue,Palauta kestävyys
+alch.eff.restoreMagicka,Palauta magicka
+alch.eff.regenerate,Elpyvä terveys
+alch.eff.fortifyStrength,Vahvista voimaa
+alch.eff.fortifyIntelligence,Vahvista älykkyyttä
+alch.eff.fortifyWillpower,Vahvista tahdonvoimaa
+alch.eff.fortifyAgility,Vahvista ketteryyttä
+alch.eff.fortifyEndurance,Vahvista kestävyyttä
+alch.eff.fortifySpeed,Vahvista nopeutta
+alch.eff.resistFire,Tulen kesto
+alch.eff.resistFrost,Pakkasen kesto
+alch.eff.resistShock,Sähkön kesto
+alch.eff.resistPoison,Myrkyn kesto
+alch.eff.cureDisease,Paranna tauti
+alch.eff.curePoison,Paranna myrkky
+alch.eff.freeAction,Vapaa liike
+alch.eff.waterBreathing,Veden alla hengitys
+alch.eff.waterWalking,Veden päällä kävely
+alch.eff.levitation,Leijunta
+alch.eff.slowFalling,Hidas putoaminen
+alch.eff.invisibility,Näkymättömyys
+alch.eff.chameleon,Kameleontti
+alch.eff.shield,Kilpi
+alch.eff.spellAbsorption,Loitsun imeytys
+alch.eff.light,Valo
+alch.eff.damageHealth,Vahingoita terveyttä
+alch.eff.lingeringPoison,Jatkuva myrkky
+alch.eff.damageFatigue,Vahingoita kestävyyttä
+alch.eff.damageMagicka,Vahingoita magickaa
+alch.eff.drainStrength,Imeytä voimaa
+alch.eff.drainAgility,Imeytä ketteryyttä
+alch.eff.drainSpeed,Imeytä nopeutta
+alch.eff.paralyze,Halvaannus
+alch.eff.silence,Hiljaisuus
+alch.card.effect,Vaikutus
+alch.card.warning,Varoitus
+alch.card.type,Tyyppi
+alch.poison.chooseTitle,Mihin aseeseen myrkky levitetään?
+alch.hud.dualPoison,Kaksoismyrkky
+alch.hud.meta,Asemyrkky
+alch.hud.remaining,{t} jäljellä

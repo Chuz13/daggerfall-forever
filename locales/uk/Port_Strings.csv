@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Вивчено {0}: «{1}» вище порога ({
 skillbooks.ui.aboveCap,Навичка {0} ≥ порога {1} (лише швидкість)
 skillbooks.ui.gainUses,+{0}% прогресу (відпочинок для росту)
 skillbooks.card.aboveCap,Навичка {0} ≥ порога {1} · Лише бонус швидкості
+settings.sec.alchemy,Алхімія
+features.skyrimAlchemy.title,Алхімія на основі ефектів
+features.skyrimAlchemy.note,"Надає кожному інгредієнту 4 ефекти, дозволяє змішувати 2–3 реагенти в зілля та отрути для зброї, а також досліджувати реагенти й вивчати сувої рецептів."
+alch.potent,Потужний
+alch.poisonMixedName,Отрута: {effect}
+alch.poisonName,Отрута: {effect}
+alch.elixirName,Еліксир: {effect}
+alch.potionName,Зілля: {effect}
+alch.inspect.protected,Захищені або зачаровані реагенти не можна досліджувати.
+alch.inspect.invalid,Цей предмет не має алхімічних властивостей.
+alch.inspect.allKnown,Ви вже знаєте всі чотири властивості цього реагента.
+alch.inspect.rankCap,Ваш навик алхімії занадто низький для відкриття нових властивостей.
+alch.inspect.discovered,Відкрито властивість: {effect}.
+alch.poison.expired,Дія отрути «{poison}» закінчилася.
+alch.poison.noWeapon,"Спочатку спорядьте зброю або лук, на який можна нанести отруту."
+alch.poison.applied,На {weapon} нанесено отруту «{poison}» ({sec} с).
+alch.hand.right,Права рука
+alch.hand.left,Ліва рука
+alch.recipe.studied,"Вивчено рецепт «{recipe}»: відкрито {count} {count, plural, one {властивість} few {властивості} many {властивостей} other {властивостей}} реагентів."
+alch.recipe.alreadyKnown,"Ви вже знаєте всі властивості, зазначені в цьому рецепті."
+alch.kind.poison,Отрута для зброї ({sec} с)
+alch.kind.potion,Зілля
+alch.sideEffect,Змішана полярність (побічний ефект)
+alch.coatedLine,Отрута: {name} ({sec} с)
+alch.brewedMany,Зварено {count}x {name}.
+alch.brewedOne,Зварено: {name}.
+alch.inv.applyPoison,Нанести отруту
+alch.inv.inspect,Дослідити
+alch.inv.studyRecipe,Вивчити рецепт
+alch.ui.title,Алхімія та зіллєваріння
+alch.ui.modeMix,Змішування (3)
+alch.ui.modeRecipes,Рецепти (8)
+alch.ui.takeOut,Прибрати
+alch.ui.recipesSub,Класичні та особливі рецепти
+alch.ui.stationSub,"Алхімічний стіл (+10% Потужн., 100% досвіду)"
+alch.ui.mortarSub,Переносна ступка з товкачиком
+alch.ui.gold,Золото
+alch.ui.rank,Ранг алхімії
+alch.ui.discovered,Відкрито
+alch.ui.cauldron,Казан
+alch.ui.search,Пошук реагентів...
+alch.ui.filterAll,Усі
+alch.ui.filterPotions,Зілля
+alch.ui.filterPoisons,Отрути
+alch.ui.yourIngredients,Ваші інгредієнти
+alch.ui.noIngredients,У вас немає інгредієнтів.
+alch.ui.emptyPot,Казан порожній.
+alch.ui.inPot,У казані
+alch.ui.match,Збіг
+alch.ui.triedFail,Порожньо
+alch.ui.previewHead,Попередній перегляд
+alch.ui.previewEmpty,Додайте 2 або 3 різних реагенти.
+alch.ui.previewOne,Додайте ще 1 або 2 реагенти для пошуку спільних ефектів.
+alch.ui.previewUnknown,Відомих збігів поки немає — натисніть «Змішати» для експерименту!
+alch.ui.poisonDur,Змазка зброї: {sec} с
+alch.ui.potentOdds,Шанс «Потужний»: {pct}%
+alch.ui.purified,Чистота: побічні ефекти прибрано
+alch.ui.inspectBtn,Дослідити
+alch.ui.clearBtn,Очистити
+alch.ui.recipesBtn,Рецепти
+alch.ui.mixBtn,Змішати
+alch.ui.exit,Вихід
+alch.eff.restoreHealth,Відновлення здоров’я
+alch.eff.restoreFatigue,Відновлення сил
+alch.eff.restoreMagicka,Відновлення магії
+alch.eff.regenerate,Регенерація здоров’я
+alch.eff.fortifyStrength,Зміцнення сили
+alch.eff.fortifyIntelligence,Зміцнення інтелекту
+alch.eff.fortifyWillpower,Зміцнення сили волі
+alch.eff.fortifyAgility,Зміцнення спритності
+alch.eff.fortifyEndurance,Зміцнення витривалості
+alch.eff.fortifySpeed,Зміцнення швидкості
+alch.eff.resistFire,Опір вогню
+alch.eff.resistFrost,Опір холоду
+alch.eff.resistShock,Опір блискавці
+alch.eff.resistPoison,Опір отруті
+alch.eff.cureDisease,Зцілення хвороб
+alch.eff.curePoison,Протиотрута
+alch.eff.freeAction,Вільна дія
+alch.eff.waterBreathing,Водне дихання
+alch.eff.waterWalking,Ходіння по воді
+alch.eff.levitation,Левітація
+alch.eff.slowFalling,Повільне падіння
+alch.eff.invisibility,Невидимість
+alch.eff.chameleon,Хамелеон
+alch.eff.shield,Щит
+alch.eff.spellAbsorption,Поглинання заклять
+alch.eff.light,Світло
+alch.eff.damageHealth,Шкода здоров’ю
+alch.eff.lingeringPoison,Тривала отрута
+alch.eff.damageFatigue,Шкода силам
+alch.eff.damageMagicka,Шкода магії
+alch.eff.drainStrength,Виснаження сили
+alch.eff.drainAgility,Виснаження спритності
+alch.eff.drainSpeed,Виснаження швидкості
+alch.eff.paralyze,Параліч
+alch.eff.silence,Мовчання
+alch.card.effect,Ефект
+alch.card.warning,Попередження
+alch.card.type,Тип
+alch.poison.chooseTitle,На яку зброю нанести отруту?
+alch.hud.dualPoison,Подвійна отрута
+alch.hud.meta,Отрута для зброї
+alch.hud.remaining,Залишилось {t}

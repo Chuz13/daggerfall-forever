@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Prostudováno {0}: {1} nad limitem ({2}), rychlost u
 skillbooks.ui.aboveCap,Dovednost {0} ≥ limit {1} (jen rychlost)
 skillbooks.ui.gainUses,+{0}% pokrok (odpočiňte si pro postup)
 skillbooks.card.aboveCap,Dovednost {0} ≥ limit {1} · Jen bonus k rychlosti
+settings.sec.alchemy,Alchymie
+features.skyrimAlchemy.title,Alchymie založená na účincích
+features.skyrimAlchemy.note,"Dává každé přísadě čtyři objevitelné účinky, umožňuje míchat 2–3 přísady do lektvarů a časovaných jedů na zbraně a zkoumat přísady či studovat svitky receptů."
+alch.potent,Silný
+alch.poisonMixedName,Jed: {effect}
+alch.poisonName,Jed: {effect}
+alch.elixirName,Elixír: {effect}
+alch.potionName,Lektvar: {effect}
+alch.inspect.protected,Chráněné ani očarované přísady nelze zkoumat.
+alch.inspect.invalid,Tento předmět nemá žádné alchymistické vlastnosti.
+alch.inspect.allKnown,Již znáte všechny čtyři vlastnosti této přísady.
+alch.inspect.rankCap,Vaše dovednost alchymie je příliš nízká na odhalení dalších vlastností.
+alch.inspect.discovered,Objevena vlastnost: {effect}.
+alch.poison.expired,{poison} vyprchal.
+alch.poison.noWeapon,"Nejprve si vybavte zbraň nebo luk, na který lze nanést jed."
+alch.poison.applied,{weapon} potřena jedem {poison} ({sec} s).
+alch.hand.right,Pravá ruka
+alch.hand.left,Levá ruka
+alch.recipe.studied,"Prostudován {recipe}: odhalena {count} {count, plural, one {vlastnost} few {vlastnosti} other {vlastností}}."
+alch.recipe.alreadyKnown,Všechny vlastnosti popsané v tomto receptu již znáte.
+alch.kind.poison,Jed na zbraň ({sec} s)
+alch.kind.potion,Lektvar
+alch.sideEffect,Smíšená polarita (vedlejší účinek)
+alch.coatedLine,Potřeno: {name} ({sec} s)
+alch.brewedMany,Uvařeno {count}x {name}.
+alch.brewedOne,Uvařeno: {name}.
+alch.inv.applyPoison,Nanést jed
+alch.inv.inspect,Prozkoumat
+alch.inv.studyRecipe,Studovat recept
+alch.ui.title,Alchymie a Lektvary
+alch.ui.modeMix,Míchání (3)
+alch.ui.modeRecipes,Recepty (8)
+alch.ui.takeOut,Vyjmout
+alch.ui.recipesSub,Klasické a zvláštní recepty
+alch.ui.stationSub,"Alchymistický stůl (+10% Silný, 100% ZK)"
+alch.ui.mortarSub,Přenosný hmoždíř a tlouček
+alch.ui.gold,Zlato
+alch.ui.rank,Úroveň alchymie
+alch.ui.discovered,Objeveno
+alch.ui.cauldron,Kotel
+alch.ui.search,Filtrovat přísady...
+alch.ui.filterAll,Vše
+alch.ui.filterPotions,Lektvary
+alch.ui.filterPoisons,Jedy
+alch.ui.yourIngredients,Vaše přísady
+alch.ui.noIngredients,Nemáte žádné přísady.
+alch.ui.emptyPot,Kotel je prázdný.
+alch.ui.inPot,V kotli
+alch.ui.match,Shoda
+alch.ui.triedFail,Bez účinku
+alch.ui.previewHead,Náhled
+alch.ui.previewEmpty,Přidejte 2 nebo 3 různé přísady.
+alch.ui.previewOne,Přidejte ještě 1 nebo 2 přísady.
+alch.ui.previewUnknown,Zatím žádné známé společné účinky — Smíchejte pro experiment!
+alch.ui.poisonDur,Trvání na zbrani: {sec} s
+alch.ui.potentOdds,Šance na Silný: {pct}%
+alch.ui.purified,Čistota: vedlejší účinky odstraněny
+alch.ui.inspectBtn,Prozkoumat
+alch.ui.clearBtn,Vyčistit
+alch.ui.recipesBtn,Recepty
+alch.ui.mixBtn,Smíchat
+alch.ui.exit,Zavřít
+alch.eff.restoreHealth,Obnovení zdraví
+alch.eff.restoreFatigue,Obnovení výdrže
+alch.eff.restoreMagicka,Obnovení magicky
+alch.eff.regenerate,Regenerace zdraví
+alch.eff.fortifyStrength,Posílení síly
+alch.eff.fortifyIntelligence,Posílení inteligence
+alch.eff.fortifyWillpower,Posílení vůle
+alch.eff.fortifyAgility,Posílení hbitosti
+alch.eff.fortifyEndurance,Posílení odolnosti
+alch.eff.fortifySpeed,Posílení rychlosti
+alch.eff.resistFire,Odolnost vůči ohni
+alch.eff.resistFrost,Odolnost vůči mrazu
+alch.eff.resistShock,Odolnost vůči bleskům
+alch.eff.resistPoison,Odolnost vůči jedům
+alch.eff.cureDisease,Vyléčení nemoci
+alch.eff.curePoison,Vyléčení jedu
+alch.eff.freeAction,Volnost pohybu
+alch.eff.waterBreathing,Dýchání pod vodou
+alch.eff.waterWalking,Chůze po vodě
+alch.eff.levitation,Levitace
+alch.eff.slowFalling,Pomalý pád
+alch.eff.invisibility,Neviditelnost
+alch.eff.chameleon,Chameleon
+alch.eff.shield,Štít
+alch.eff.spellAbsorption,Pohlcení kouzel
+alch.eff.light,Světlo
+alch.eff.damageHealth,Poškození zdraví
+alch.eff.lingeringPoison,Přetrvávající jed
+alch.eff.damageFatigue,Poškození výdrže
+alch.eff.damageMagicka,Poškození magicky
+alch.eff.drainStrength,Odčerpání síly
+alch.eff.drainAgility,Odčerpání hbitosti
+alch.eff.drainSpeed,Odčerpání rychlosti
+alch.eff.paralyze,Paralýza
+alch.eff.silence,Ticho
+alch.card.effect,Účinek
+alch.card.warning,Varování
+alch.card.type,Typ
+alch.poison.chooseTitle,Na kterou zbraň nanést jed?
+alch.hud.dualPoison,Dvojitý jed
+alch.hud.meta,Jed na zbraň
+alch.hud.remaining,Zbývá {t}

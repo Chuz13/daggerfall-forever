@@ -147,7 +147,9 @@ import { sortInPlace, SORT_STORE_KINDS } from '../packSort.js';   // PACK-SORT: 
 import { entityMaxEncumbrance } from '../../combat/formulas.js';   // AUDIT 26: PlayerEntity.MaxEncumbrance, enchantment allowance and all
 import { liveStat } from '../../systems/statMods.js';
 import { conditionWord, conditionPercentage, itemNameParts, itemLongName, itemDamageLine, itemArmourLine, itemArmorTypeLine, itemHandsLine, weaponMaterialTraitText, itemQualityText } from '../../systems/item/itemInfo.js';   // RF6: the long name's two parts, ResolveItemLongName's arms once
-import { survivalInfoTokens, potionMacroName, potionRecipeIngredientNames } from '../../systems/item/itemInfo.js'; import { isPortalStone } from '../../systems/gate/gateSpoils.js';   // AUDIT SURV C: the survival items' tokens on this skin's card too
+import { survivalInfoTokens, potionMacroName, potionRecipeIngredientNames, alchemyBottleLines, weaponPoisonLines, ingredientAlchemyLines } from '../../systems/item/itemInfo.js'; import { isPortalStone } from '../../systems/gate/gateSpoils.js';   // AUDIT SURV C: the survival items' tokens on this skin's card too
+import { isSkyrimAlchemyOn } from '../../systems/alchemy/alchemyEngine.js';
+import { isIngredient } from '../../systems/potions.js';
 import { isStarglass } from '../../systems/starfall/starglass.js';   // AUDIT STAR I2: Starfall Glass's lines on this skin's card
 import { isLockpick } from '../../systems/lockpick/lockpickItem.js';   // AUDIT LOCKPICK B2: the Lockpick's lines on this skin's card
 import { isFestivalFace } from '../../systems/festival/soulCake.js';   // AUDIT STAR: and the festival's two items'
@@ -488,6 +490,9 @@ export function itemLine(item, identity = undefined) {
     ...(isEsRelic(item) && itemIsIdentified(item) ? { survival: esRelicCardLines(item) } : {}),
     ...(isSpellTome(item) ? { survival: spellTomeCardLines(item, deps.entity ?? playerEntity) } : {}),
     ...(item?.group === 'Books' && skillBooksEnabled() ? { survival: skillBookCardLines(item, deps.entity ?? playerEntity) } : {}),
+    ...(item?.alch ? { alchemy: alchemyBottleLines(item) } : {}),
+    ...(item?.alchPoison ? { alchemy: weaponPoisonLines(item) } : {}),
+    ...(isSkyrimAlchemyOn() && isIngredient(item) ? { alchemy: ingredientAlchemyLines(item) } : {}),
     // MAPLOOT1 (Discord: "Potion recipe's can't be read at all"): a recipe is READ, not used - DFU's use arm
     // is cannotUseThis (DaggerfallInventoryWindow.cs:1732-1740) and the knowledge is ShowInfoPopup's
     // (:1602-1609): "Recipe for Potion of %po" and the chained PotionRecipeIngredients box. This skin has no
@@ -3628,6 +3633,13 @@ function infoCard(picked, side, ready = render, { body = false, own = true } = {
     if (i > 0) pair(t.slice(0, i), t.slice(i + 2));
     else pair(/^Nourishes/.test(t) ? 'Food' : /^Raw/.test(t) ? 'Raw' : /uses left/.test(t) ? 'Uses' : /of fuel$/.test(t) ? 'Fuel' : /skillet/i.test(t) ? 'Cooking' : 'Note', t);
   }
+  for (const row of line.alchemy ?? []) {
+    const i = row.indexOf(': ');
+    if (i > 0) pair(row.slice(0, i), row.slice(i + 2));
+    else if (row.startsWith('• ')) pair(t('alch.card.effect', 'Effect'), row.slice(2));
+    else if (row.startsWith('⚠ ')) pair(t('alch.card.warning', 'Warning'), row);
+    else pair(t('alch.card.type', 'Type'), row);
+  }
   if (line.recipe) {   // MAPLOOT1: the recipe's own two boxes, as rows
     pair('Recipe for', line.recipe.potion);
     pair('Ingredients', line.recipe.ingredients.join(', ') || '(none)');
@@ -3747,7 +3759,15 @@ function itemActs(picked, side, { qty = true } = {}) {
     d.onclick = () => drape(picked);
     acts.append(d);
   }
-  const u = el('button', 'act', 'Use');
+  const useBtnLabel =
+    picked?.alch?.kind === 'poison'
+      ? t('alch.inv.applyPoison', 'Apply Poison')
+      : isSkyrimAlchemyOn() && isIngredient(picked)
+        ? t('alch.inv.inspect', 'Inspect')
+        : isSkyrimAlchemyOn() && isPotionRecipe(picked)
+          ? t('alch.inv.studyRecipe', 'Study Recipe')
+          : 'Use';
+  const u = el('button', 'act', useBtnLabel);
   // THE COLLECTION IS THE LIVE LIST, not the model's. `useItem`
   // CONSUMES out of what it is handed (:2048-2051 - a potion drunk
   // from a corpse must leave the corpse), and `remoteModel.items` is a
