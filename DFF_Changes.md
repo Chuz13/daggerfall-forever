@@ -236,7 +236,7 @@
 
 ---
 
-## 20. Built-In Conjuration Magic School (`dff:conjuration`)
+## 21. Built-In Conjuration Magic School (`dff:conjuration`)
 - **Essence & Intent:** Add an Intelligence-governed built-in Conjuration school (ON by default under `Options › DFF › Custom Skills`, `dffConjuration`) on top of the Custom Skills Framework, blending Skyrim/Morrowind Bound Weapons, Bound Arrows, and Daedric/Atronach summons with active tactical synergies.
 - **What Changed:**
   - **Bound Weapons & Bound Arrows (`64,0..11`, `65,255`):** Weightless, unbreakable, Oblivion-glowing (`edge2`) weapons (with 1H & 2H Spell Maker effects across weapon skills) scaling from Silver to Daedric (with `100+` **Planar Overcharge**), instant auto-equip and unsheathe without swap delay, smart 1H/2H+shield snapshotting with automatic restoration on expiry or dismissal (including across save/load), plus **Bound Bow** / **Bound Quiver** arrows with **Planar Volley** immunity piercing.
@@ -245,7 +245,7 @@
 
 ---
 
-## 21. Morrowind Bestiary (29 New Creatures & Ancient Lich 3D Upgrade)
+## 22. Morrowind Bestiary (29 New Creatures & Ancient Lich 3D Upgrade)
 - **Essence & Intent:** Expand the Tamriel-wide monster roster by 29 classic Elder Scrolls creatures (`IDs 300..328`) using native Morrowind/Tribunal/Bloodmoon 3D `CREA` rigs paired with runtime-tinted ARENA2/DEX 2D sprite fallbacks (zero new PNG art shipped), plus visually distinguish `Ancient Lich (33)` in 3D via `lich_barilzar`.
 - **What Changed:**
   - **29 Curated Creatures (`300..328`):** Includes `Clannfear`, `Golden Saint`, `Bonelord`, `Dwarven Spectre`, `Draugr Lord`, `Bonewolf`, `Plague Wolf`, `Snow Bear`, `Plague Bear`, `Centurion Spider`, `Goblin Officer`, `Goblin Warchief`, `Wild Durzog`, `War Durzog`, `Udyrfrykte`, `Hircine's Aspects (Strength/Speed/Guile)`, `Hunger`, `Riekling`, `Verminous/Hulking Fabricant`, `Imperfect`, `Kagouti`, `Shalk`, `Corprus Stalker`, `Ash Zombie`, `Ash Ghoul`, and `Ascended Sleeper` — with Morrowind-calibrated stats, resists, spellbooks, `OnHit` effects, skeletal/ghost tags, and 26-language localization.
@@ -254,7 +254,7 @@
 
 ---
 
-## 22. Spell Tomes & Multi-Field Spellbook / Spell Shop Search
+## 23. Spell Tomes & Multi-Field Spellbook / Spell Shop Search
 - **Essence & Intent:** Add collectible, single-use arcane Spell Tomes across Tamriel (rewarding Intelligence builds and mage hunting without bypassing Necromancy's dedicated Grimoire progression) alongside instant multi-field search in both the player's Spellbook and Guild Spell Shops.
 - **What Changed:**
   - **Spell Tomes (`#587`, `MiscItems`, `spellTome.js`):** Minted with random verified `TEXTURE.209` book sprites (`0..4`). Remains a mystery tome until first study; on use, selects a random eligible spell from `SPELLS.STD`, enabled DFF spell packs, and active mod spells (strictly excluding all necromancy spells including `Mortal Disguise`, `!`-internal spells, curse spells, and path signatures). Resolves a non-binary **Intelligence roll** (`5..100%`) scaled against the spell's canonical SP cost: success teaches the spell and destroys the tome; already-known spells leave the tome intact; failed rolls latch the spell identity (`tomeSpellIndex`/`tomeSpellName`, preventing rerolls) and deduct `34` durability (~3 attempts before crumbling). Drops Tamriel-wide across enemies (with high `25%`/`16%` rates on mages and casters vs `2%` standard), dungeon piles, house containers, and mini-dungeons (`feat:dff-spell-tomes` / `dffSpellTomes` under `Settings › DFF › Custom Skills`, ON by default; turning OFF stops new drops while keeping existing tomes and learned spells save-safe), with `spelltome` / `give_tome` / `addtome` QA console commands and Event Log entries.
@@ -263,17 +263,7 @@
 
 ---
 
-## 23. Enemy Effect Icons, Tactical Pause, Unit Inspect & Progressive Bestiary
-- **Essence & Intent:** Give players clear combat visibility into enemy buffs/debuffs, a rebindable Tactical Pause (`F1`) for hovering HUD tooltips and picking targets, and a lore-friendly Progressive Bestiary with live Unit Inspection (`F6`) and optional `Full Data` mode.
-- **What Changed:**
-  - **Enemy Effect Icons (`feat:dff-foe-effect-icons`, ON by default):** Displays active spell bundles, bleed, poison, disease, stagger, pacified state, boss wrath, and avatar Aegis chips beneath `.hud-foe`, with third-person hover tooltips (`hudTip`) and hoverable boss trait badges.
-  - **Tactical Pause (`TacticalPause`, default `F1`, rebindable + gamepad):** Freezes world simulation/AI/clocks and camera look while freeing the cursor and keeping the HUD interactive so players can read player/enemy effect tooltips, LMB-pin any visible 3D unit to `.hud-foe`, or RMB/double-click/click `Inspect` to inspect it.
-  - **Unit Inspect (`InspectTarget`, default `F6`, rebindable + gamepad) & Progressive Bestiary (`Bestiary` Pause tab):** Raycasts up to `45m` -> live enemy -> pinned target fallback -> `Bestiary` tab fallback. Live Inspect always shows active effects, statuses, and boss traits even at Tier 0 (showing `%` HP + condition in `Knowledge` mode until Tier 1+, or exact stats immediately in `Full Data` mode via `feat:dff-bestiary-mode`). Tracks ~140 species across Classic, DEX, and Morrowind Bestiary (Tiers 0–4, adaptive rarity thresholds, 71-region Tamriel sightings, anti-farmed study XP from Sighting, Kill, Pacify, Soul Trap, and Corpse Harvest/Skinning, excluding allied summons/companions), with Tier 4 Mastery (`feat:dff-bestiary-mastery-bonus`, ON by default) granting `+5%` damage and `+5%` pacification chance against genuinely mastered species.
-- **Key Modules:** `src/ui/hud/enemyEffectsView.js`, `src/ui/hud/statusTips.js`, `src/ui/hud/hudFoeTarget.js`, `src/ui/enhanced/enhancedHud.js`, `src/player/tacticalPause.js`, `src/systems/bestiary/bestiaryStore.js`, `src/systems/bestiary/bestiaryCatalog.js`, `src/ui/bestiary/` (`bestiaryCard.js`, `inspectModal.js`, `bestiaryPane.js`), `src/scenes/bestiaryInspectHost.js`, `src/systems/inputActions.js`, `src/ui/plus/plusPadBinds.js`, `src/systems/features.js`, `src/ui/settings/settingsMap.js`.
-
----
-
-## 23. Enemy Effect Icons, Tactical Pause, Unit Inspect & Progressive Bestiary
+## 24. Enemy Effect Icons, Tactical Pause, Unit Inspect & Progressive Bestiary
 - **Essence & Intent:** Let players inspect live buffs, debuffs, statuses, and boss affixes directly on enemy units, pause combat tactically with a free cursor to hover tooltips and pick 3D targets, and discover Tamriel's ~140 creature species through progressive field research rather than opaque stat sheets (with an optional `Full Data` mode).
 - **What Changed:**
   - **Enemy Effect Icons (`feat:dff-foe-effect-icons`, ON by default):** Displays active spell bundles, bleed, poison, disease, stagger, pacification, boss wrathful state, and avatar Aegis beneath `.hud-foe` alongside hoverable boss trait badges and third-person tooltips (`statusTips.js`).
@@ -283,9 +273,7 @@
 
 ---
 
----
-
-## 24. Skill Books (Scholarly Study — All 35 Classic + 5 CSF Skills)
+## 25. Skill Books (Scholarly Study — All 35 Classic + 5 CSF Skills)
 - **Essence & Intent:** Reward reading and book hunting across Tamriel with anti-hoarding, lore-authentic skill progression across all 35 classic skills and 5 built-in CSF skills (`Conjuration`, `Light/Medium/Heavy Armor`, `Chronomancy`) while preserving `Master Skills (100–200)` real-use rules and existing book/bookshelf invariants.
 - **What Changed:**
   - **Hybrid Progression (`skillBooks.js`, `skillBooksData.js`, `skillBookRate.js`):** Each skill has 3 tiers (**Tier I Primer** up to `45`, **Tier II Treatise** up to `75`, **Tier III Master Codex** up to `95`), combining classic/port books with 76 compact UTF-8 manuals (`430..505`). Studying a unique book once grants practical insight (or direct points for the 9 Languages) plus a permanent learning-speed bonus (`+5%/book` below `100`, `+2%/book` overcap `100–200`, `+15%/book` for Languages) that carries excess insight across rests (`pendingBookInsight`).
