@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"{0} bestudeerd: {1} boven limiet ({2}), leersnelheid
 skillbooks.ui.aboveCap,Vaardigheid {0} ≥ limiet {1} (alleen snelheid)
 skillbooks.ui.gainUses,+{0}% voortgang (rust om te stijgen)
 skillbooks.card.aboveCap,Vaardigheid {0} ≥ limiet {1} · Alleen snelheidsbonus
+settings.sec.alchemy,Alchemie
+features.skyrimAlchemy.title,Effectgebaseerde alchemie
+features.skyrimAlchemy.note,"Geeft elk ingrediënt vier ontdekbare effecten, laat je 2–3 ingrediënten mengen tot drankjes en tijdelijke wapengiffen, en laat je ingrediënten onderzoeken of receptrollen bestuderen."
+alch.potent,Krachtig
+alch.poisonMixedName,Gif: {effect}
+alch.poisonName,Gif: {effect}
+alch.elixirName,Elixer: {effect}
+alch.potionName,Drankje: {effect}
+alch.inspect.protected,Beschermde of betoverde ingrediënten kunnen niet worden onderzocht.
+alch.inspect.invalid,Dit voorwerp heeft geen alchemistische eigenschappen.
+alch.inspect.allKnown,Je kent alle vier de eigenschappen van dit ingrediënt al.
+alch.inspect.rankCap,Je alchemievaardigheid is te laag om verdere eigenschappen te ontdekken.
+alch.inspect.discovered,Ontdekte eigenschap: {effect}.
+alch.poison.expired,{poison} is uitgewerkt.
+alch.poison.noWeapon,Rust eerst een vergiftigbaar wapen of boog uit.
+alch.poison.applied,{weapon} ingesmeerd met {poison} ({sec}s).
+alch.hand.right,Rechterhand
+alch.hand.left,Linkerhand
+alch.recipe.studied,"{recipe} bestudeerd: {count} {count, plural, one {eigenschap} other {eigenschappen}} ontdekt."
+alch.recipe.alreadyKnown,Je kent alle eigenschappen in dit recept al.
+alch.kind.poison,Wapengif ({sec}s)
+alch.kind.potion,Drankje
+alch.sideEffect,Gemengde polariteit (bijwerking)
+alch.coatedLine,Ingesmeerd: {name} ({sec}s)
+alch.brewedMany,{count}x {name} gebrouwen.
+alch.brewedOne,{name} gebrouwen.
+alch.inv.applyPoison,Gif aanbrengen
+alch.inv.inspect,Onderzoeken
+alch.inv.studyRecipe,Recept bestuderen
+alch.ui.title,Alchemie & Dranken
+alch.ui.modeMix,Mengen (3)
+alch.ui.modeRecipes,Recepten (8)
+alch.ui.takeOut,Verwijder
+alch.ui.recipesSub,Klassieke en speciale recepten
+alch.ui.stationSub,"Alchemietafel (+10% Kracht, 100% XP)"
+alch.ui.mortarSub,Draagbare vijzel
+alch.ui.gold,Goud
+alch.ui.rank,Alchemierang
+alch.ui.discovered,Ontdekt
+alch.ui.cauldron,Ketel
+alch.ui.search,Ingrediënten filteren...
+alch.ui.filterAll,Alle
+alch.ui.filterPotions,Drankjes
+alch.ui.filterPoisons,Giffen
+alch.ui.yourIngredients,Jouw ingrediënten
+alch.ui.noIngredients,Je hebt geen ingrediënten.
+alch.ui.emptyPot,De ketel is leeg.
+alch.ui.inPot,In ketel
+alch.ui.match,Match
+alch.ui.triedFail,Geen match
+alch.ui.previewHead,Voorbeeld
+alch.ui.previewEmpty,Voeg 2 of 3 verschillende ingrediënten toe.
+alch.ui.previewOne,Voeg nog 1 of 2 ingrediënten toe.
+alch.ui.previewUnknown,Nog geen bekende gedeelde effecten — Meng om te experimenteren!
+alch.ui.poisonDur,Wapenlaag: {sec}s
+alch.ui.potentOdds,Kans op Krachtig: {pct}%
+alch.ui.purified,Zuiverheid: bijwerkingen verwijderd
+alch.ui.inspectBtn,Onderzoeken
+alch.ui.clearBtn,Legen
+alch.ui.recipesBtn,Recepten
+alch.ui.mixBtn,Mengen
+alch.ui.exit,Sluiten
+alch.eff.restoreHealth,Gezondheid herstellen
+alch.eff.restoreFatigue,Uithoudingsvermogen herstellen
+alch.eff.restoreMagicka,Magicka herstellen
+alch.eff.regenerate,Gezondheid regenereren
+alch.eff.fortifyStrength,Kracht versterken
+alch.eff.fortifyIntelligence,Intelligentie versterken
+alch.eff.fortifyWillpower,Wilskracht versterken
+alch.eff.fortifyAgility,Behendigheid versterken
+alch.eff.fortifyEndurance,Uithoudingsvermogen versterken
+alch.eff.fortifySpeed,Snelheid versterken
+alch.eff.resistFire,Vuurweerstand
+alch.eff.resistFrost,Vorstweerstand
+alch.eff.resistShock,Schokweerstand
+alch.eff.resistPoison,Gifweerstand
+alch.eff.cureDisease,Ziekte genezen
+alch.eff.curePoison,Gif genezen
+alch.eff.freeAction,Vrije actie
+alch.eff.waterBreathing,Onderwaterademen
+alch.eff.waterWalking,Op water lopen
+alch.eff.levitation,Levitatie
+alch.eff.slowFalling,Langzaam vallen
+alch.eff.invisibility,Onzichtbaarheid
+alch.eff.chameleon,Kameleon
+alch.eff.shield,Schild
+alch.eff.spellAbsorption,Spreukabsorptie
+alch.eff.light,Licht
+alch.eff.damageHealth,Gezondheid schaden
+alch.eff.lingeringPoison,Aanhoudend gif
+alch.eff.damageFatigue,Uithouding schaden
+alch.eff.damageMagicka,Magicka schaden
+alch.eff.drainStrength,Kracht onttrekken
+alch.eff.drainAgility,Behendigheid onttrekken
+alch.eff.drainSpeed,Snelheid onttrekken
+alch.eff.paralyze,Verlamming
+alch.eff.silence,Stilte
+alch.card.effect,Effect
+alch.card.warning,Waarschuwing
+alch.card.type,Type
+alch.poison.chooseTitle,Gif op welk wapen aanbrengen?
+alch.hud.dualPoison,Dubbel gif
+alch.hud.meta,Wapengif
+alch.hud.remaining,Nog {t}

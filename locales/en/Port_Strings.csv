@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Studied {0}: {1} above cap ({2}), learning speed is 
 skillbooks.ui.aboveCap,Skill {0} ≥ Cap {1} (speed only)
 skillbooks.ui.gainUses,+{0}% progress (rest to advance)
 skillbooks.card.aboveCap,Skill {0} ≥ Cap {1} · Speed bonus only
+settings.sec.alchemy,Alchemy
+features.skyrimAlchemy.title,Effect-Based Alchemy
+features.skyrimAlchemy.note,"Gives every reagent four discoverable effects, lets you mix 2–3 reagents into custom potions and timed weapon poisons, and lets you inspect reagents or study recipe scrolls."
+alch.potent,Potent
+alch.poisonMixedName,Venom of {effect}
+alch.poisonName,Poison of {effect}
+alch.elixirName,Elixir of {effect}
+alch.potionName,Potion of {effect}
+alch.inspect.protected,Protected or enchanted reagents cannot be inspected.
+alch.inspect.invalid,This item has no alchemical properties.
+alch.inspect.allKnown,You already know all four properties of this reagent.
+alch.inspect.rankCap,Your alchemy skill is too low to discern further properties.
+alch.inspect.discovered,Discovered property: {effect}.
+alch.poison.expired,{poison} has worn off.
+alch.poison.noWeapon,Equip a poisonable weapon or bow first.
+alch.poison.applied,Coated {weapon} with {poison} ({sec}s).
+alch.hand.right,Right Hand
+alch.hand.left,Left Hand
+alch.recipe.studied,"Studied {recipe}: revealed {count} reagent {count, plural, one {property} other {properties}}."
+alch.recipe.alreadyKnown,You already know all properties described by this recipe.
+alch.kind.poison,Weapon Poison ({sec}s)
+alch.kind.potion,Potion
+alch.sideEffect,Mixed polarity (side effect)
+alch.coatedLine,Coated: {name} ({sec}s)
+alch.brewedMany,Brewed {count}x {name}.
+alch.brewedOne,Brewed {name}.
+alch.inv.applyPoison,Apply Poison
+alch.inv.inspect,Inspect
+alch.inv.studyRecipe,Study Recipe
+alch.ui.title,Alchemy & Potion Maker
+alch.ui.modeMix,Mixing (3)
+alch.ui.modeRecipes,Recipes (8)
+alch.ui.takeOut,Take out
+alch.ui.recipesSub,Classic and special recipes
+alch.ui.stationSub,"Alchemy Station (+10% Potent, 100% XP)"
+alch.ui.mortarSub,Portable Mortar & Pestle
+alch.ui.gold,Gold
+alch.ui.rank,Alchemy Rank
+alch.ui.discovered,Discovered
+alch.ui.cauldron,Cauldron
+alch.ui.search,Filter reagents...
+alch.ui.filterAll,All
+alch.ui.filterPotions,Potions
+alch.ui.filterPoisons,Poisons
+alch.ui.yourIngredients,Your ingredients
+alch.ui.noIngredients,You carry no ingredients.
+alch.ui.emptyPot,The cauldron is empty.
+alch.ui.inPot,In pot
+alch.ui.match,Match
+alch.ui.triedFail,No match
+alch.ui.previewHead,Brew Preview
+alch.ui.previewEmpty,Add 2 or 3 different reagents to brew.
+alch.ui.previewOne,Add 1 or 2 more reagents to find matching effects.
+alch.ui.previewUnknown,No known shared effects yet — Mix to experiment!
+alch.ui.poisonDur,Weapon coating: {sec}s
+alch.ui.potentOdds,Potent chance: {pct}%
+alch.ui.purified,Purity: side effects removed
+alch.ui.inspectBtn,Inspect
+alch.ui.clearBtn,Clear
+alch.ui.recipesBtn,Recipes
+alch.ui.mixBtn,Mix
+alch.ui.exit,Exit
+alch.eff.restoreHealth,Restore Health
+alch.eff.restoreFatigue,Restore Fatigue
+alch.eff.restoreMagicka,Restore Magicka
+alch.eff.regenerate,Regenerate Health
+alch.eff.fortifyStrength,Fortify Strength
+alch.eff.fortifyIntelligence,Fortify Intelligence
+alch.eff.fortifyWillpower,Fortify Willpower
+alch.eff.fortifyAgility,Fortify Agility
+alch.eff.fortifyEndurance,Fortify Endurance
+alch.eff.fortifySpeed,Fortify Speed
+alch.eff.resistFire,Resist Fire
+alch.eff.resistFrost,Resist Frost
+alch.eff.resistShock,Resist Shock
+alch.eff.resistPoison,Resist Poison
+alch.eff.cureDisease,Cure Disease
+alch.eff.curePoison,Cure Poison
+alch.eff.freeAction,Free Action
+alch.eff.waterBreathing,Water Breathing
+alch.eff.waterWalking,Water Walking
+alch.eff.levitation,Levitation
+alch.eff.slowFalling,Slow Falling
+alch.eff.invisibility,Invisibility
+alch.eff.chameleon,Chameleon
+alch.eff.shield,Shield
+alch.eff.spellAbsorption,Spell Absorption
+alch.eff.light,Light
+alch.eff.damageHealth,Damage Health
+alch.eff.lingeringPoison,Lingering Poison
+alch.eff.damageFatigue,Damage Fatigue
+alch.eff.damageMagicka,Damage Magicka
+alch.eff.drainStrength,Drain Strength
+alch.eff.drainAgility,Drain Agility
+alch.eff.drainSpeed,Drain Speed
+alch.eff.paralyze,Paralyze
+alch.eff.silence,Silence
+alch.card.effect,Effect
+alch.card.warning,Warning
+alch.card.type,Type
+alch.poison.chooseTitle,Apply poison to which weapon?
+alch.hud.dualPoison,Dual Poison
+alch.hud.meta,Weapon Poison
+alch.hud.remaining,{t} remaining

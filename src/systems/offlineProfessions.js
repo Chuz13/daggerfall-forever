@@ -13,6 +13,7 @@ import { characterIdOf } from './characterId.js';
 import { registerModSaveData } from './modSaveData.js';
 import { createProfBook } from '../net/profBook.js';
 import { createLocalProfDoor } from './professions/localProfDoor.js';
+import { rankOfXp } from '../net/professionLaw.js';
 
 export const OFFLINE_PROFESSIONS_VENDOR = 'professions';
 export const OFFLINE_PROF_STORAGE_PREFIX = 'prof1.offline.';
@@ -117,6 +118,23 @@ export function setActiveOfflineRecord(record) {
  */
 export function getActiveOfflineRecord() {
   return _activeRecord;
+}
+
+/**
+ * Grant Provisioning/Alchemy XP in offline mode (used by Skyrim alchemy mixing and Inspect).
+ * @param {number} amount
+ */
+export function grantOfflineAlchemyXp(amount) {
+  if (!isOfflineProfessionsActive() || !(amount > 0)) return 0;
+  if (!_activeRecord) _activeRecord = loadOfflineRecord(_activeCharId);
+  const rec = _activeRecord;
+  rec.tracks ??= {};
+  const t = (rec.tracks.provisioning ??= { profession: 'provisioning', xp: 0, rank: 0, specs: { 50: null, 100: null } });
+  t.xp = Math.max(0, (t.xp | 0) + Math.round(amount));
+  t.rank = rankOfXp(t.xp);
+  if (_activeCharId) saveOfflineRecord(_activeCharId, rec);
+  _activeProfBook?.refresh?.({ force: true })?.catch(() => {});
+  return t.rank;
 }
 
 /**

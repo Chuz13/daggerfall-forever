@@ -27,7 +27,7 @@
 //                   the effects engine's bursts (o.ambient: the breaths' own cap) - each whether it began - and the eye
 // }
 
-/** @type {null | { foes: () => any[], feet: () => number[]|null, hurtFoe: (f: any, n: number) => void, castOnPlayer: (b: any, o?: { power?: boolean }) => void, player?: () => any, clear?: (a: number[], b: number[]) => boolean, say?: (line: string) => void, sfx?: (id: number, at: number[]) => void, lairHere?: (at?: { x: number, y: number }) => any, isPuppet?: (f: any) => boolean, fx?: (recipe: string, at: number[], o?: any) => void, killFx?: (look: string, at: number[], o?: any) => boolean, burst?: (recipe: string, at: number[], o?: any) => boolean, eye?: () => number[]|null }} */
+/** @type {null | { foes: () => any[], feet: () => number[]|null, hurtFoe: (f: any, n: number) => void, castOnPlayer: (b: any, o?: { power?: boolean }) => void, castOnFoe?: (t: any, b: any, o?: { poisonSave?: boolean }) => void, player?: () => any, clear?: (a: number[], b: number[]) => boolean, say?: (line: string) => void, sfx?: (id: number, at: number[]) => void, lairHere?: (at?: { x: number, y: number }) => any, isPuppet?: (f: any) => boolean, fx?: (recipe: string, at: number[], o?: any) => void, killFx?: (look: string, at: number[], o?: any) => boolean, burst?: (recipe: string, at: number[], o?: any) => boolean, eye?: () => number[]|null }} */
 let _door = null;
 /** The running host's word: this is the scene now. `null` takes it down. */
 export function setPlayerDoor(door) {

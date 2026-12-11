@@ -338,6 +338,12 @@ import { survivalOf, heartyMeal, DRINK_CATEGORIES, DRINK_BUFF_MINUTES, activeDri
 import { createSurvivalItem, TEMPLATE } from './survival/items.js';
 import { rollOfflinePreApotheosisSpoils, mintOfflineGun, noteRelicFind } from './offlineRelicLoot.js';
 import { createInfiniteArrow, INFINITE_ARROW_TEMPLATE } from './infiniteArrow.js';
+import { createMortarAndPestle } from './mortarAndPestle.js';
+import { getModCustomItemMeta, isModDataSynced, syncModData } from './mods/modDataSync.js';
+import { isSkyrimAlchemyOn, getAlchemySkillContext } from './alchemy/alchemyEngine.js';
+import { allAlchemyIngredientIds } from './alchemy/alchemyIngredients.js';
+import { revealAllAlchemyEffects, resetAlchemyKnowledge, alchemyDiscoveryStats } from './alchemy/alchemyStore.js';
+import { equippedPoisonableWeapons } from './alchemy/weaponPoison.js';
 import {
   ES_RELIC_RECORDS,
   ES_RELIC_BY_ID,
@@ -2724,6 +2730,54 @@ registerCommand(
 );
 registerCommand('esart', 'Alias for esrelic command', 'esart <subcommand>', handleEsRelicCommand);
 registerCommand('esrelics', 'Alias for esrelic command', 'esrelics <subcommand>', handleEsRelicCommand);
+
+function handleAlchemyCommand(args = []) {
+  const sub = String(args[0] || 'stats').toLowerCase();
+  if (sub === 'give') {
+    if (!isModDataSynced()) syncModData();
+    const baseSample = [16, 42, 62, 14, 22, 41, 43, 47, 53, 3];
+    const modIds = allAlchemyIngredientIds().filter((id) => id >= 9000);
+    const sample = [...new Set([...baseSample, ...modIds])];
+    const allIds = new Set(allAlchemyIngredientIds());
+    let added = 0;
+    const modNames = [];
+    for (const id of sample) {
+      if (!allIds.has(id)) continue;
+      const t = templateByIndex(id);
+      if (!t) continue;
+      const group = TEMPLATE_TO_GROUP.get(id) ?? getModCustomItemMeta(id)?.group ?? customItemGroupOf(id) ?? 'PlantIngredients1';
+      addItem(
+        playerEntity.items,
+        mintCondition(setItemFields({ group, templateIndex: id, stackCount: 5 })),
+      );
+      added++;
+      if (id >= 9000 && t.name) modNames.push(t.name);
+    }
+    addItem(playerEntity.items, createMortarAndPestle());
+    surfacePlayer?.();
+    const modNote = modNames.length ? ` (Modded: ${modNames.join(', ')})` : '';
+    return `Granted ${added} reagent stacks (x5) and a Mortar and Pestle.${modNote}`;
+  }
+  if (sub === 'reveal') {
+    const n = revealAllAlchemyEffects();
+    return `Revealed all 4 effects on ${n} reagents.`;
+  }
+  if (sub === 'reset') {
+    resetAlchemyKnowledge();
+    return 'Reset all alchemy reagent discoveries.';
+  }
+  if (sub === 'stats') {
+    const ctx = getAlchemySkillContext(playerEntity);
+    const st = alchemyDiscoveryStats();
+    const coated = equippedPoisonableWeapons(playerEntity)
+      .filter((w) => w.item.alchPoison)
+      .map((w) => `${w.slot}:${w.item.alchPoison.name}(${Math.ceil(w.item.alchPoison.remainingS)}s)`)
+      .join(', ') || 'none';
+    return `SkyrimAlchemy=${isSkyrimAlchemyOn()} | Rank=${ctx.rank} (${ctx.source}) | Power=${ctx.skillPower.toFixed(2)} | Purity=${ctx.purity} | Discovered=${st.discoveredSlots}/${st.totalSlots} (${st.fullyKnown}/${st.totalIngredients} full) | Coated=${coated}`;
+  }
+  return 'Usage: alch <give|reveal|reset|stats>';
+}
+registerCommand('alch', 'QA Skyrim Alchemy: alch <give|reveal|reset|stats>', 'alch <subcommand>', handleAlchemyCommand);
 
 function handleHousingCommand(args = []) {
   const sub = String(args[0] || 'list').toLowerCase();

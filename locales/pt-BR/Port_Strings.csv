@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Estudado {0}: {1} acima do limite ({2}), velocidade 
 skillbooks.ui.aboveCap,Perícia {0} ≥ limite {1} (só velocidade)
 skillbooks.ui.gainUses,+{0}% progresso (descanse para subir)
 skillbooks.card.aboveCap,Perícia {0} ≥ limite {1} · Apenas bônus de velocidade
+settings.sec.alchemy,Alquimia
+features.skyrimAlchemy.title,Alquimia baseada em efeitos
+features.skyrimAlchemy.note,"Dá a cada reagente quatro efeitos descobríveis, permite misturar 2–3 reagentes em poções e venenos temporários para armas, e inspecionar reagentes ou estudar pergaminhos de receitas."
+alch.potent,Potente
+alch.poisonMixedName,Veneno de {effect}
+alch.poisonName,Veneno de {effect}
+alch.elixirName,Elixir de {effect}
+alch.potionName,Poção de {effect}
+alch.inspect.protected,Reagentes protegidos ou encantados não podem ser inspecionados.
+alch.inspect.invalid,Este item não possui propriedades alquímicas.
+alch.inspect.allKnown,Você já conhece todas as quatro propriedades deste reagente.
+alch.inspect.rankCap,Sua perícia em alquimia é baixa demais para discernir mais propriedades.
+alch.inspect.discovered,Propriedade descoberta: {effect}.
+alch.poison.expired,{poison} perdeu o efeito.
+alch.poison.noWeapon,Equipe primeiro uma arma ou arco envenenável.
+alch.poison.applied,{weapon} revestida com {poison} ({sec}s).
+alch.hand.right,Mão direita
+alch.hand.left,Mão esquerda
+alch.recipe.studied,"Estudada {recipe}: revelada {count} {count, plural, one {propriedade} other {propriedades}}."
+alch.recipe.alreadyKnown,Você já conhece todas as propriedades descritas nesta receita.
+alch.kind.poison,Veneno de arma ({sec}s)
+alch.kind.potion,Poção
+alch.sideEffect,Polaridade mista (efeito colateral)
+alch.coatedLine,Envenenada: {name} ({sec}s)
+alch.brewedMany,Preparado {count}x {name}.
+alch.brewedOne,Preparado: {name}.
+alch.inv.applyPoison,Aplicar veneno
+alch.inv.inspect,Inspecionar
+alch.inv.studyRecipe,Estudar receita
+alch.ui.title,Alquimia & Poções
+alch.ui.modeMix,Mistura (3)
+alch.ui.modeRecipes,Receitas (8)
+alch.ui.takeOut,Remover
+alch.ui.recipesSub,Receitas clássicas e especiais
+alch.ui.stationSub,"Mesa de alquimia (+10% Pot., 100% XP)"
+alch.ui.mortarSub,Pilão e almofariz portáteis
+alch.ui.gold,Ouro
+alch.ui.rank,Nível de alquimia
+alch.ui.discovered,Descoberto
+alch.ui.cauldron,Caldeirão
+alch.ui.search,Filtrar reagentes...
+alch.ui.filterAll,Todos
+alch.ui.filterPotions,Poções
+alch.ui.filterPoisons,Venenos
+alch.ui.yourIngredients,Seus ingredientes
+alch.ui.noIngredients,Você não carrega ingredientes.
+alch.ui.emptyPot,O caldeirão está vazio.
+alch.ui.inPot,No caldeirão
+alch.ui.match,Combina
+alch.ui.triedFail,Sem efeito
+alch.ui.previewHead,Pré-visualização
+alch.ui.previewEmpty,Adicione 2 ou 3 reagentes diferentes.
+alch.ui.previewOne,Adicione mais 1 ou 2 reagentes.
+alch.ui.previewUnknown,Sem efeitos conhecidos em comum — Misture para experimentar!
+alch.ui.poisonDur,Revestimento: {sec}s
+alch.ui.potentOdds,Chance Potente: {pct}%
+alch.ui.purified,Pureza: efeitos colaterais removidos
+alch.ui.inspectBtn,Inspecionar
+alch.ui.clearBtn,Limpar
+alch.ui.recipesBtn,Receitas
+alch.ui.mixBtn,Misturar
+alch.ui.exit,Sair
+alch.eff.restoreHealth,Restaurar Saúde
+alch.eff.restoreFatigue,Restaurar Vigor
+alch.eff.restoreMagicka,Restaurar Magicka
+alch.eff.regenerate,Regenerar Saúde
+alch.eff.fortifyStrength,Fortalecer Força
+alch.eff.fortifyIntelligence,Fortalecer Inteligência
+alch.eff.fortifyWillpower,Fortalecer Força de Vontade
+alch.eff.fortifyAgility,Fortalecer Agilidade
+alch.eff.fortifyEndurance,Fortalecer Resistência
+alch.eff.fortifySpeed,Fortalecer Velocidade
+alch.eff.resistFire,Resistir a Fogo
+alch.eff.resistFrost,Resistir a Gelo
+alch.eff.resistShock,Resistir a Choque
+alch.eff.resistPoison,Resistir a Veneno
+alch.eff.cureDisease,Curar Doença
+alch.eff.curePoison,Curar Veneno
+alch.eff.freeAction,Ação Livre
+alch.eff.waterBreathing,Respiração Aquática
+alch.eff.waterWalking,Andar na Água
+alch.eff.levitation,Levitação
+alch.eff.slowFalling,Queda Lenta
+alch.eff.invisibility,Invisibilidade
+alch.eff.chameleon,Camaleão
+alch.eff.shield,Escudo
+alch.eff.spellAbsorption,Absorção de Magia
+alch.eff.light,Luz
+alch.eff.damageHealth,Dano à Saúde
+alch.eff.lingeringPoison,Veneno Prolongado
+alch.eff.damageFatigue,Dano ao Vigor
+alch.eff.damageMagicka,Dano à Magicka
+alch.eff.drainStrength,Drenar Força
+alch.eff.drainAgility,Drenar Agilidade
+alch.eff.drainSpeed,Drenar Velocidade
+alch.eff.paralyze,Paralisia
+alch.eff.silence,Silêncio
+alch.card.effect,Efeito
+alch.card.warning,Aviso
+alch.card.type,Tipo
+alch.poison.chooseTitle,Aplicar veneno em qual arma?
+alch.hud.dualPoison,Veneno Duplo
+alch.hud.meta,Veneno de Arma
+alch.hud.remaining,{t} restante(s)

@@ -80,6 +80,7 @@ import { FORK_FLAGS } from '../config/forkFlags.js';
 import { playerEntity } from '../characters/playerEntity.js';
 import { getEffectiveTradeTaint, applyTaintDisposition } from './necromancy/necroTaint.js';
 import { getReputationPriceModifier, isSoulGemPurchaseAllowed } from './living/reputationConsequences.js';
+import { getModShopIngredients } from './mods/modDataSync.js';
 
 // ItemGroups ids used by the shelf tables (DaggerfallUnityEnums).
 const GROUP_NAMES = Object.freeze({
@@ -710,6 +711,19 @@ export function stockShopShelf(
   // AUDIT ECON P1: on the shop's FIRST shelf alone, the one its counter sells from (worldModes.js openMerchantSell) -
   // every shelf model is its own container, stocked whole, so a shop of five shelves stocked five days' worth
   if (shelfIndex === 0) for (let n = healingShelfCount(buildingType, quality); n > 0; n--) add(mintHealingPotion());
+  if (shelfIndex === 0) {
+    const shopTag =
+      buildingType === BUILDING_TYPES.Alchemist
+        ? 'Alchemist'
+        : buildingType === BUILDING_TYPES.GeneralStore
+          ? 'GeneralStore'
+          : null;
+    if (shopTag) {
+      for (const m of getModShopIngredients(shopTag)) {
+        add({ group: m.group, templateIndex: m.templateIndex, stackCount: m.stackCount });
+      }
+    }
+  }
   return items;
 }
 

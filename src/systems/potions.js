@@ -37,6 +37,7 @@
 //    refuses. The ingredients are consumed either way.
 
 import { templateByIndex } from './item/itemTemplates.js';
+import { alchemyEffectById, buildAlchemyEffectEntry } from './alchemy/alchemyEffects.js';
 // PROF12 (bible/06-Systems/Professions-Arc.md 9.3, 37): THE TWENTY
 // RECIPES AND THEIR KEY moved, verbatim, to a leaf of their own
 // (systems/potionRecipes.js) - the account service runs DFU's own
@@ -168,6 +169,31 @@ export function potionBundle(recipeKey) {
   };
 }
 
+/**
+ * Resolve the EffectBundle for any potion item — either a Skyrim-brewed
+ * `item.alch` bottle or a classic `item.potionRecipeKey` bottle.
+ * @param {any} item
+ */
+export function potionBundleForItem(item) {
+  if (item?.alch && Array.isArray(item.alch.effects) && item.alch.effects.length > 0) {
+    const effects = [];
+    for (const e of item.alch.effects) {
+      const def = alchemyEffectById(e.id);
+      if (!def) continue;
+      effects.push(buildAlchemyEffectEntry(def, e.mag, e.dur));
+    }
+    if (effects.length === 0) return null;
+    return {
+      name: item.alch.name || 'Potion',
+      rangeType: 0,
+      element: item.alch.kind === 'poison' ? 2 : 4,
+      bundleType: 'potion',
+      effects,
+    };
+  }
+  return potionBundle(item?.potionRecipeKey ?? 0);
+}
+
 /** DefaultEffectSettings (EntityEffect.cs:946-968): all eleven at 1.
  *  A recipe's `settings` names only what differs. */
 const BLANK_EFFECT_SETTINGS = Object.freeze({
@@ -286,9 +312,9 @@ export function gatherRecipe(recipe, availableTemplateIndices) {
 // BOTH OF THE SLICES THIS FILE WAITED ON HAVE LANDED:
 //  - the potion's EFFECT when drunk is the recipe->effect map, and it
 //    is potionBundle above (:138) - DrinkPotion's EffectBundleSettings
-//    (:903-947). U44 mounted it: scenes/hostMagic.js:"drinkPotion(recipeKey, potent = 0)" builds the
-//    bundle, all three hosts hand `drinkPotion` down (world.js:"drinkPotion: (key, potent)",
-//    dungeonContext.js:"drinkPotion: (key, potent)", exterior.js:"drinkPotion: (key, potent)") and useItem.js:"const drank = drinkPotion"
+//    (:903-947). U44 mounted it: scenes/hostMagic.js:"drinkPotion(recipeKey, potent = 0, item = null)" builds the
+//    bundle, all three hosts hand `drinkPotion` down (world.js:"drinkPotion: (key, potent, item)",
+//    dungeonContext.js:"drinkPotion: (key, potent, item)", exterior.js:"drinkPotion: (key, potent, item)") and useItem.js:"const drank = drinkPotion"
 //    routes the bottle into it.
 //  - RandomlyAddPotionRecipe(25) is live in shopStock.js:"carries value = its"
 //    (AUDIT 26 F129, DaggerfallLoot.cs:165 - the Alchemist arm), so a

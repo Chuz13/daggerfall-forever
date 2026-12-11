@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,已研讀 {0}：{1} 已達上限（{2}），學習速
 skillbooks.ui.aboveCap,技能 {0} ≥ 上限 {1}（僅加速）
 skillbooks.ui.gainUses,+{0}% 進度（休息後提升）
 skillbooks.card.aboveCap,技能 {0} ≥ 上限 {1} · 僅提供學習加速
+settings.sec.alchemy,煉金術
+features.skyrimAlchemy.title,基於效果的煉金術
+features.skyrimAlchemy.note,為每種材料提供四個可發掘的效果，允許混合 2–3 種材料製作自訂藥水與限時武器毒藥，並支援檢視材料與研讀配方卷軸。
+alch.potent,強效
+alch.poisonMixedName,{effect}劇毒
+alch.poisonName,{effect}毒藥
+alch.elixirName,{effect}靈藥
+alch.potionName,{effect}藥水
+alch.inspect.protected,受保護或已附魔的材料無法檢視。
+alch.inspect.invalid,該物品沒有煉金屬性。
+alch.inspect.allKnown,你已知曉該材料的全部四種屬性。
+alch.inspect.rankCap,你的煉金技能過低，無法辨識更多屬性。
+alch.inspect.discovered,發現屬性：{effect}。
+alch.poison.expired,{poison}已消退。
+alch.poison.noWeapon,請先裝備可塗毒的武器或弓。
+alch.poison.applied,已為{weapon}塗上{poison}（{sec}秒）。
+alch.hand.right,右手
+alch.hand.left,左手
+alch.recipe.studied,"已研讀{recipe}：揭曉了 {count} {count, plural, other {項}}材料屬性。"
+alch.recipe.alreadyKnown,你已知曉該配方所載的全部屬性。
+alch.kind.poison,武器毒藥（{sec}秒）
+alch.kind.potion,藥水
+alch.sideEffect,混合極性（含副作用）
+alch.coatedLine,已塗毒：{name}（{sec}秒）
+alch.brewedMany,已煉製 {count}x {name}。
+alch.brewedOne,已煉製{name}。
+alch.inv.applyPoison,塗毒
+alch.inv.inspect,檢視
+alch.inv.studyRecipe,研讀配方
+alch.ui.title,煉金術與藥水調配
+alch.ui.modeMix,調配 (3)
+alch.ui.modeRecipes,配方 (8)
+alch.ui.takeOut,取出
+alch.ui.recipesSub,經典與特殊配方
+alch.ui.stationSub,煉金台（強效+10%，100% 經驗）
+alch.ui.mortarSub,便攜研缽
+alch.ui.gold,金幣
+alch.ui.rank,煉金等級
+alch.ui.discovered,已發掘
+alch.ui.cauldron,煉金鍋
+alch.ui.search,篩選材料...
+alch.ui.filterAll,全部
+alch.ui.filterPotions,藥水
+alch.ui.filterPoisons,毒藥
+alch.ui.yourIngredients,你的材料
+alch.ui.noIngredients,你沒有攜帶任何材料。
+alch.ui.emptyPot,煉金鍋是空的。
+alch.ui.inPot,已在鍋中
+alch.ui.match,匹配
+alch.ui.triedFail,無匹配
+alch.ui.previewHead,煉製預覽
+alch.ui.previewEmpty,加入 2 或 3 種不同材料即可煉製。
+alch.ui.previewOne,再加入 1 或 2 種材料以匹配效果。
+alch.ui.previewUnknown,暫無已知共有效果——點擊煉製來嘗試！
+alch.ui.poisonDur,武器塗層：{sec}秒
+alch.ui.potentOdds,強效概率：{pct}%
+alch.ui.purified,純淨：已移除副作用
+alch.ui.inspectBtn,檢視
+alch.ui.clearBtn,清空
+alch.ui.recipesBtn,配方
+alch.ui.mixBtn,煉製
+alch.ui.exit,退出
+alch.eff.restoreHealth,恢復生命
+alch.eff.restoreFatigue,恢復耐力
+alch.eff.restoreMagicka,恢復法力
+alch.eff.regenerate,生命再生
+alch.eff.fortifyStrength,強化力量
+alch.eff.fortifyIntelligence,強化智力
+alch.eff.fortifyWillpower,強化意志
+alch.eff.fortifyAgility,強化敏捷
+alch.eff.fortifyEndurance,強化耐力
+alch.eff.fortifySpeed,強化速度
+alch.eff.resistFire,抗火
+alch.eff.resistFrost,抗寒
+alch.eff.resistShock,抗電
+alch.eff.resistPoison,抗毒
+alch.eff.cureDisease,治療疾病
+alch.eff.curePoison,解毒
+alch.eff.freeAction,行動自如
+alch.eff.waterBreathing,水下呼吸
+alch.eff.waterWalking,水上行走
+alch.eff.levitation,懸浮術
+alch.eff.slowFalling,緩落術
+alch.eff.invisibility,隱身術
+alch.eff.chameleon,變色龍
+alch.eff.shield,護盾
+alch.eff.spellAbsorption,法術吸收
+alch.eff.light,照明
+alch.eff.damageHealth,傷害生命
+alch.eff.lingeringPoison,持續毒素
+alch.eff.damageFatigue,傷害耐力
+alch.eff.damageMagicka,傷害法力
+alch.eff.drainStrength,吸取力量
+alch.eff.drainAgility,吸取敏捷
+alch.eff.drainSpeed,吸取速度
+alch.eff.paralyze,麻痺
+alch.eff.silence,沉默
+alch.card.effect,效果
+alch.card.warning,警告
+alch.card.type,類型
+alch.poison.chooseTitle,將毒素塗抹在哪件武器上？
+alch.hud.dualPoison,雙持毒素
+alch.hud.meta,武器毒素
+alch.hud.remaining,剩餘 {t}

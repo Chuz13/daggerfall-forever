@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Изучена {0}: «{1}» выше порога ({
 skillbooks.ui.aboveCap,Навык {0} ≥ порога {1} (только скорость)
 skillbooks.ui.gainUses,+{0}% прогресса (отдых для роста)
 skillbooks.card.aboveCap,Навык {0} ≥ порога {1} · Только бонус скорости
+settings.sec.alchemy,Алхимия
+features.skyrimAlchemy.title,Алхимия на основе эффектов
+features.skyrimAlchemy.note,"Даёт каждому ингредиенту 4 открываемых эффекта, позволяет смешивать 2–3 реагента в зелья и яды для оружия, а также исследовать реагенты и изучать свитки рецептов."
+alch.potent,Мощный
+alch.poisonMixedName,Яд: {effect}
+alch.poisonName,Яд: {effect}
+alch.elixirName,Эликсир: {effect}
+alch.potionName,Зелье: {effect}
+alch.inspect.protected,Защищённые или зачарованные реагенты нельзя исследовать.
+alch.inspect.invalid,У этого предмета нет алхимических свойств.
+alch.inspect.allKnown,Вы уже знаете все четыре свойства этого реагента.
+alch.inspect.rankCap,Ваш навык алхимии слишком низок для открытия новых свойств.
+alch.inspect.discovered,Открыто свойство: {effect}.
+alch.poison.expired,Действие яда «{poison}» закончилось.
+alch.poison.noWeapon,"Сначала экипируйте оружие или лук, на который можно нанести яд."
+alch.poison.applied,На {weapon} нанесён яд «{poison}» ({sec} с).
+alch.hand.right,Правая рука
+alch.hand.left,Левая рука
+alch.recipe.studied,"Изучен рецепт «{recipe}»: открыто {count} {count, plural, one {свойство} few {свойства} many {свойств} other {свойств}} реагентов."
+alch.recipe.alreadyKnown,"Вы уже знаете все свойства, указанные в этом рецепте."
+alch.kind.poison,Яд для оружия ({sec} с)
+alch.kind.potion,Зелье
+alch.sideEffect,Смешанная полярность (побочный эффект)
+alch.coatedLine,Яд: {name} ({sec} с)
+alch.brewedMany,Сварено {count}x {name}.
+alch.brewedOne,Сварено: {name}.
+alch.inv.applyPoison,Нанести яд
+alch.inv.inspect,Исследовать
+alch.inv.studyRecipe,Изучить рецепт
+alch.ui.title,Алхимия и зельеварение
+alch.ui.modeMix,Смешивание (3)
+alch.ui.modeRecipes,Рецепты (8)
+alch.ui.takeOut,Убрать
+alch.ui.recipesSub,Классические и особые рецепты
+alch.ui.stationSub,"Алхимический стол (+10% Мощн., 100% опыта)"
+alch.ui.mortarSub,Переносная ступка и пестик
+alch.ui.gold,Золото
+alch.ui.rank,Ранг алхимии
+alch.ui.discovered,Открыто
+alch.ui.cauldron,Котёл
+alch.ui.search,Поиск реагентов...
+alch.ui.filterAll,Все
+alch.ui.filterPotions,Зелья
+alch.ui.filterPoisons,Яды
+alch.ui.yourIngredients,Ваши ингредиенты
+alch.ui.noIngredients,У вас нет ингредиентов.
+alch.ui.emptyPot,Котёл пуст.
+alch.ui.inPot,В котле
+alch.ui.match,Совпад.
+alch.ui.triedFail,Пусто
+alch.ui.previewHead,Предпросмотр
+alch.ui.previewEmpty,Добавьте 2 или 3 разных реагента.
+alch.ui.previewOne,Добавьте ещё 1 или 2 реагента для поиска общих эффектов.
+alch.ui.previewUnknown,Известных совпадений пока нет — нажмите «Смешать» для эксперимента!
+alch.ui.poisonDur,Смазка оружия: {sec} с
+alch.ui.potentOdds,Шанс «Мощный»: {pct}%
+alch.ui.purified,Чистота: побочные эффекты убраны
+alch.ui.inspectBtn,Исследовать
+alch.ui.clearBtn,Очистить
+alch.ui.recipesBtn,Рецепты
+alch.ui.mixBtn,Смешать
+alch.ui.exit,Выход
+alch.eff.restoreHealth,Восстановление здоровья
+alch.eff.restoreFatigue,Восстановление сил
+alch.eff.restoreMagicka,Восстановление магии
+alch.eff.regenerate,Регенерация здоровья
+alch.eff.fortifyStrength,Увеличение силы
+alch.eff.fortifyIntelligence,Увеличение интеллекта
+alch.eff.fortifyWillpower,Увеличение силы воли
+alch.eff.fortifyAgility,Увеличение ловкости
+alch.eff.fortifyEndurance,Увеличение выносливости
+alch.eff.fortifySpeed,Увеличение скорости
+alch.eff.resistFire,Сопротивление огню
+alch.eff.resistFrost,Сопротивление холоду
+alch.eff.resistShock,Сопротивление электричеству
+alch.eff.resistPoison,Сопротивление яду
+alch.eff.cureDisease,Исцеление болезней
+alch.eff.curePoison,Противоядие
+alch.eff.freeAction,Свобода движений
+alch.eff.waterBreathing,Водное дыхание
+alch.eff.waterWalking,Хождение по воде
+alch.eff.levitation,Левитация
+alch.eff.slowFalling,Плавное падение
+alch.eff.invisibility,Невидимость
+alch.eff.chameleon,Хамелеон
+alch.eff.shield,Щит
+alch.eff.spellAbsorption,Поглощение заклинаний
+alch.eff.light,Свет
+alch.eff.damageHealth,Урон здоровью
+alch.eff.lingeringPoison,Затяжной яд
+alch.eff.damageFatigue,Урон силам
+alch.eff.damageMagicka,Урон магии
+alch.eff.drainStrength,Истощение силы
+alch.eff.drainAgility,Истощение ловкости
+alch.eff.drainSpeed,Истощение скорости
+alch.eff.paralyze,Паралич
+alch.eff.silence,Безмолвие
+alch.card.effect,Эффект
+alch.card.warning,Предупреждение
+alch.card.type,Тип
+alch.poison.chooseTitle,На какое оружие нанести яд?
+alch.hud.dualPoison,Двойной яд
+alch.hud.meta,Оружейный яд
+alch.hud.remaining,Осталось {t}

@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,{0}を研究：{1}は上限({2})超過のため学習
 skillbooks.ui.aboveCap,スキル {0} ≥ 上限 {1}（速度のみ）
 skillbooks.ui.gainUses,+{0}% 進捗（休息で上昇）
 skillbooks.card.aboveCap,スキル {0} ≥ 上限 {1} · 学習速度ボーナスのみ
+settings.sec.alchemy,錬金術
+features.skyrimAlchemy.title,効果ベースの錬金術
+features.skyrimAlchemy.note,各素材に4つの発見可能な効果を与え、2〜3個の素材を調合してカスタムポーションや時間制の武器毒を作り、素材の調査やレシピの巻物の学習を可能にします。
+alch.potent,強力
+alch.poisonMixedName,{effect}の猛毒
+alch.poisonName,{effect}の毒
+alch.elixirName,{effect}の霊薬
+alch.potionName,{effect}の薬
+alch.inspect.protected,保護された素材や付呪された素材は調査できません。
+alch.inspect.invalid,このアイテムには錬金効果がありません。
+alch.inspect.allKnown,この素材の4つの効果はすべて判明しています。
+alch.inspect.rankCap,錬金術スキルが不足しており、これ以上の効果を見抜けません。
+alch.inspect.discovered,効果を発見: {effect}
+alch.poison.expired,{poison}の効果が切れました。
+alch.poison.noWeapon,毒を塗れる武器または弓を先に装備してください。
+alch.poison.applied,{weapon}に{poison}を塗りました（{sec}秒）。
+alch.hand.right,右手
+alch.hand.left,左手
+alch.recipe.studied,"{recipe}を学習：{count}個の素材{count, plural, other {効果}}が判明しました。"
+alch.recipe.alreadyKnown,このレシピに記された効果はすべて判明しています。
+alch.kind.poison,武器毒（{sec}秒）
+alch.kind.potion,ポーション
+alch.sideEffect,複合効果（副作用あり）
+alch.coatedLine,塗布済み: {name}（{sec}秒）
+alch.brewedMany,{name}を{count}個調合しました。
+alch.brewedOne,{name}を調合しました。
+alch.inv.applyPoison,毒を塗る
+alch.inv.inspect,調査
+alch.inv.studyRecipe,レシピを学ぶ
+alch.ui.title,錬金術とポーション調合
+alch.ui.modeMix,調合 (3)
+alch.ui.modeRecipes,レシピ (8)
+alch.ui.takeOut,取り出す
+alch.ui.recipesSub,古典・特殊レシピ
+alch.ui.stationSub,錬金台（強力+10%、経験値100%）
+alch.ui.mortarSub,携帯用乳鉢
+alch.ui.gold,ゴールド
+alch.ui.rank,錬金ランク
+alch.ui.discovered,発見済み
+alch.ui.cauldron,大釜
+alch.ui.search,素材を検索...
+alch.ui.filterAll,すべて
+alch.ui.filterPotions,ポーション
+alch.ui.filterPoisons,毒
+alch.ui.yourIngredients,所持素材
+alch.ui.noIngredients,素材を持っていません。
+alch.ui.emptyPot,大釜は空です。
+alch.ui.inPot,投入済み
+alch.ui.match,一致
+alch.ui.triedFail,効果なし
+alch.ui.previewHead,調合プレビュー
+alch.ui.previewEmpty,調合するには2〜3種類の素材を入れてください。
+alch.ui.previewOne,あと1〜2個の素材を追加してください。
+alch.ui.previewUnknown,既知の一致効果はありません — 調合して実験しましょう！
+alch.ui.poisonDur,武器塗布時間: {sec}秒
+alch.ui.potentOdds,強力確率: {pct}%
+alch.ui.purified,純粋：副作用を除去
+alch.ui.inspectBtn,調査
+alch.ui.clearBtn,クリア
+alch.ui.recipesBtn,レシピ
+alch.ui.mixBtn,調合
+alch.ui.exit,閉じる
+alch.eff.restoreHealth,体力回復
+alch.eff.restoreFatigue,スタミナ回復
+alch.eff.restoreMagicka,マジカ回復
+alch.eff.regenerate,体力持続回復
+alch.eff.fortifyStrength,腕力強化
+alch.eff.fortifyIntelligence,知力強化
+alch.eff.fortifyWillpower,気力強化
+alch.eff.fortifyAgility,俊敏強化
+alch.eff.fortifyEndurance,持久強化
+alch.eff.fortifySpeed,速度強化
+alch.eff.resistFire,炎耐性
+alch.eff.resistFrost,冷気耐性
+alch.eff.resistShock,雷撃耐性
+alch.eff.resistPoison,毒耐性
+alch.eff.cureDisease,疾病治療
+alch.eff.curePoison,毒治療
+alch.eff.freeAction,行動の自由
+alch.eff.waterBreathing,水中呼吸
+alch.eff.waterWalking,水上歩行
+alch.eff.levitation,浮遊
+alch.eff.slowFalling,落下軽減
+alch.eff.invisibility,透明化
+alch.eff.chameleon,カメレオン
+alch.eff.shield,シールド
+alch.eff.spellAbsorption,魔法吸収
+alch.eff.light,光
+alch.eff.damageHealth,体力減退
+alch.eff.lingeringPoison,遅効毒
+alch.eff.damageFatigue,スタミナ減退
+alch.eff.damageMagicka,マジカ減退
+alch.eff.drainStrength,腕力減衰
+alch.eff.drainAgility,俊敏減衰
+alch.eff.drainSpeed,速度減衰
+alch.eff.paralyze,麻痺
+alch.eff.silence,沈黙
+alch.card.effect,効果
+alch.card.warning,警告
+alch.card.type,種類
+alch.poison.chooseTitle,どの武器に毒を塗りますか？
+alch.hud.dualPoison,二刀毒
+alch.hud.meta,武器の毒
+alch.hud.remaining,残り {t}

@@ -61,6 +61,7 @@ import {
 } from '../systems/potions.js';
 import { localizedText } from '../systems/textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language
 import { notifyApotheosisEvent, getActiveApotheosisPlayer } from '../systems/apotheosis/apotheosisLive.js';
+import { isSkyrimAlchemyOn, SKYRIM_CAULDRON_LIMIT } from '../systems/alchemy/alchemyEngine.js';
 
 /** MASK00I0 is a full-screen background (:75-76), so the rects are
  *  screen-absolute rather than panel-relative. */
@@ -170,6 +171,10 @@ export class PotionMakerWindow {
     this.nameLabel = '';
     this.box = null;
     this.picker = null;
+    this._alchemyMode = 'mix';
+    this._alchemyFilter = 'all';
+    this._alchemySearch = '';
+    this._selectedInspectId = null;
     this._icon = makeIconDrawer(hooks.icons, () => hooks.entity);
     this._tip = makeSlotToolTip(); // D7: the window's shared ToolTip (:340)
   }
@@ -256,10 +261,20 @@ export class PotionMakerWindow {
     return out;
   }
 
+  _skyrimMixMode() {
+    return isSkyrimAlchemyOn() && typeof this.hooks.mixSkyrim === 'function' && this._alchemyMode !== 'recipes';
+  }
+
   /** AddToCauldron (:251-264) - a full pot simply refuses, with no
    *  message, and the name label clears on every change. */
   _addToCauldron(item) {
-    if (!cauldronAccepts(this.cauldron) || this._brewing) return; // POTION-DOOR: the pot the service is brewing is not touched
+    if (this._brewing) return; // POTION-DOOR: the pot the service is brewing is not touched
+    if (this._skyrimMixMode()) {
+      if (this.cauldron.length >= SKYRIM_CAULDRON_LIMIT) return;
+      if (this.cauldron.some((c) => c.templateIndex === item?.templateIndex)) return;
+    } else if (!cauldronAccepts(this.cauldron)) {
+      return;
+    }
     this.nameLabel = '';
     // SplitStack(item, 1) (:257-258): the pot holds ONE unit; the
     // remainder stays in the grid through ingredients()'s subtraction.
@@ -291,6 +306,25 @@ export class PotionMakerWindow {
   _mix() {
     audio.playOneShot(SOUND.ButtonClick, 1);
     if (this.cauldron.length === 0 || this._brewing) return;
+    if (this._skyrimMixMode() && !this.cauldron.some((it) => typeof it?.stores === 'string')) {
+      const sRes = this.hooks.mixSkyrim(this.cauldron);
+      if (sRes?.ok) {
+        notifyApotheosisEvent('magicCraft', {
+          entity: this.hooks?.player ?? this.hooks?.entity ?? getActiveApotheosisPlayer(),
+          craftKind: 'alchemy',
+        });
+        this.box = this._mixedBox(sRes.text ?? '');
+        audio.playOneShot(SOUND.MakePotion, 1);
+      } else {
+        this.box = this._failedBox();
+      }
+      const spend = consumeCauldron(this.cauldron, {
+        takeFromPack: (t, g) => !!this.hooks.takeOne?.(t, 'pack', g),
+        takeFromWagon: (t, g) => !!this.hooks.takeOne?.(t, 'wagon', g),
+      });
+      if (spend.kind === 'spent') this.cauldron = [];
+      return;
+    }
     const result = mixCauldron(this.cauldron.map((it) => it.templateIndex));
     const door = this.hooks.brew?.(result, this.cauldron) ?? null;
     if (door && !door.classic) {
@@ -399,6 +433,7 @@ export class PotionMakerWindow {
    *  (:302-308). */
   _fillFrom(recipe) {
     if (this._brewing) return; // POTION-DOOR: nor refilled while it brews
+    this._alchemyMode = 'recipes';
     const avail = this.ingredients();
     const { found, missing } = gatherRecipe(
       recipe,

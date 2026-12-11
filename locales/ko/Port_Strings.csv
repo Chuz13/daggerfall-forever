@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,{0} 학습: {1}이(가) 상한({2}) 이상이므로 �
 skillbooks.ui.aboveCap,기술 {0} ≥ 상한 {1} (속도만)
 skillbooks.ui.gainUses,+{0}% 진행도 (휴식 시 상승)
 skillbooks.card.aboveCap,기술 {0} ≥ 상한 {1} · 속도 보너스만 적용
+settings.sec.alchemy,연금술
+features.skyrimAlchemy.title,효과 기반 연금술
+features.skyrimAlchemy.note,"모든 재료에 발견 가능한 4가지 효과를 부여하고, 2~3개의 재료를 조합해 물약과 시간제 무기 독을 만들며 재료 조사 및 레시피 두루마리 학습을 지원합니다."
+alch.potent,강력한
+alch.poisonMixedName,{effect} 맹독
+alch.poisonName,{effect} 독
+alch.elixirName,{effect} 영약
+alch.potionName,{effect} 물약
+alch.inspect.protected,보호되거나 마법 부여된 재료는 조사할 수 없습니다.
+alch.inspect.invalid,이 아이템에는 연금술 특성이 없습니다.
+alch.inspect.allKnown,이 재료의 네 가지 특성을 모두 이미 알고 있습니다.
+alch.inspect.rankCap,연금술 숙련도가 낮아 추가 특성을 파악할 수 없습니다.
+alch.inspect.discovered,특성 발견: {effect}.
+alch.poison.expired,{poison} 효과가 사라졌습니다.
+alch.poison.noWeapon,먼저 독을 바를 수 있는 무기나 활을 장착하세요.
+alch.poison.applied,{weapon}에 {poison}을(를) 발랐습니다 ({sec}초).
+alch.hand.right,오른손
+alch.hand.left,왼손
+alch.recipe.studied,"{recipe} 학습: 재료 특성 {count}{count, plural, other {개}}가 밝혀졌습니다."
+alch.recipe.alreadyKnown,이 레시피에 적힌 특성을 이미 모두 알고 있습니다.
+alch.kind.poison,무기 독 ({sec}초)
+alch.kind.potion,물약
+alch.sideEffect,혼합 극성 (부작용 있음)
+alch.coatedLine,독 도포: {name} ({sec}초)
+alch.brewedMany,{name} {count}개를 제조했습니다.
+alch.brewedOne,{name}을(를) 제조했습니다.
+alch.inv.applyPoison,독 바르기
+alch.inv.inspect,조사
+alch.inv.studyRecipe,레시피 학습
+alch.ui.title,연금술 및 물약 제조
+alch.ui.modeMix,조합 (3)
+alch.ui.modeRecipes,레시피 (8)
+alch.ui.takeOut,빼기
+alch.ui.recipesSub,고전 및 특수 레시피
+alch.ui.stationSub,"연금술 실험대 (강력+10%, 경험치 100%)"
+alch.ui.mortarSub,휴대용 막자사발
+alch.ui.gold,골드
+alch.ui.rank,연금술 등급
+alch.ui.discovered,발견됨
+alch.ui.cauldron,가마솥
+alch.ui.search,재료 필터...
+alch.ui.filterAll,전체
+alch.ui.filterPotions,물약
+alch.ui.filterPoisons,독
+alch.ui.yourIngredients,보유 재료
+alch.ui.noIngredients,보유한 재료가 없습니다.
+alch.ui.emptyPot,가마솥이 비어 있습니다.
+alch.ui.inPot,투입됨
+alch.ui.match,일치
+alch.ui.triedFail,불일치
+alch.ui.previewHead,제조 미리보기
+alch.ui.previewEmpty,제조하려면 서로 다른 재료 2~3개를 넣으세요.
+alch.ui.previewOne,일치하는 효과를 찾으려면 재료를 1~2개 더 추가하세요.
+alch.ui.previewUnknown,아직 알려진 공통 효과가 없습니다 — 조합하여 실험해 보세요!
+alch.ui.poisonDur,무기 도포 시간: {sec}초
+alch.ui.potentOdds,강력 확률: {pct}%
+alch.ui.purified,순수성: 부작용 제거됨
+alch.ui.inspectBtn,조사
+alch.ui.clearBtn,비우기
+alch.ui.recipesBtn,레시피
+alch.ui.mixBtn,제조
+alch.ui.exit,닫기
+alch.eff.restoreHealth,체력 회복
+alch.eff.restoreFatigue,피로 회복
+alch.eff.restoreMagicka,매지카 회복
+alch.eff.regenerate,체력 재생
+alch.eff.fortifyStrength,힘 강화
+alch.eff.fortifyIntelligence,지능 강화
+alch.eff.fortifyWillpower,의지력 강화
+alch.eff.fortifyAgility,민첩 강화
+alch.eff.fortifyEndurance,지구력 강화
+alch.eff.fortifySpeed,속도 강화
+alch.eff.resistFire,화염 저항
+alch.eff.resistFrost,냉기 저항
+alch.eff.resistShock,전격 저항
+alch.eff.resistPoison,독 저항
+alch.eff.cureDisease,질병 치료
+alch.eff.curePoison,독 치료
+alch.eff.freeAction,자유 행동
+alch.eff.waterBreathing,수중 호흡
+alch.eff.waterWalking,수상 보행
+alch.eff.levitation,공중 부양
+alch.eff.slowFalling,느린 낙하
+alch.eff.invisibility,투명화
+alch.eff.chameleon,카멜레온
+alch.eff.shield,방어막
+alch.eff.spellAbsorption,주문 흡수
+alch.eff.light,빛
+alch.eff.damageHealth,체력 피해
+alch.eff.lingeringPoison,지속 독
+alch.eff.damageFatigue,피로 피해
+alch.eff.damageMagicka,매지카 피해
+alch.eff.drainStrength,힘 흡수
+alch.eff.drainAgility,민첩 흡수
+alch.eff.drainSpeed,속도 흡수
+alch.eff.paralyze,마비
+alch.eff.silence,침묵
+alch.card.effect,효과
+alch.card.warning,경고
+alch.card.type,유형
+alch.poison.chooseTitle,어느 무기에 독을 바르시겠습니까?
+alch.hud.dualPoison,쌍수 독
+alch.hud.meta,무기 독
+alch.hud.remaining,{t} 남음

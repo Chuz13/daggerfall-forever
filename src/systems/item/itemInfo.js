@@ -42,6 +42,9 @@ import { srand, rand, randomRangeInclusive } from '../../formats/dfRandom.js';  
 import { fullName } from '../../characters/nameHelper.js';   // %an: NameHelper.FullName(race, gender)
 import { soulTrapNameSuffix } from '../mysticism.js';   // F077: ResolveItemLongName's soul arm
 import { potionRecipeByKey } from '../potions.js';   // IM1: %po's producer (GetPotionRecipe)
+import { alchemyEffectById, alchemyEffectName } from '../alchemy/alchemyEffects.js';
+import { ingredientEffectsOf } from '../alchemy/alchemyIngredients.js';
+import { isEffectKnown } from '../alchemy/alchemyStore.js';
 import { bookTitle } from '../books.js';   // IM1: GetBookTitle's legacy-data arm
 import { skillBooksEnabled, skillBookCardLines } from '../skillBooks.js';
 import { dfRandPick } from '../../formats/textRsc.js';   // ROAD-A7: GetRandomTokens' dfRand draw
@@ -550,8 +553,57 @@ export function paintingMacros(info, readVariant) {
  *  at all and the caller falls back to the item's own name. */
 export function potionMacroName(item) {
   if (!isPotion(item) && !isPotionRecipe(item)) return null;
+  if (isPotion(item) && item?.alch?.name) return item.alch.name;
   const name = potionRecipeByKey(item?.potionRecipeKey)?.displayName ?? localizedText('unknownPowers', 'Unknown Powers');
   return isPotionRecipe(item) ? name : localizedText('potionOf', 'Potion of %po').replaceAll('%po', () => name);
+}
+
+/** Format a single compact alchemy effect entry `{ id, mag, dur }` for item cards/tooltips. */
+export function formatAlchemyEffectLine(e) {
+  const def = alchemyEffectById(e.id);
+  const name = alchemyEffectName(e.id);
+  if (!def) return name;
+  const parts = [];
+  if (e.mag > 0) parts.push(`${e.mag}`);
+  if (e.dur > 0) parts.push(`${e.dur}r`);
+  return parts.length ? `${name} (${parts.join(', ')})` : name;
+}
+
+/** Info lines for custom Skyrim-brewed potion/poison bottles (`item.alch`). */
+export function alchemyBottleLines(item) {
+  const a = item?.alch;
+  if (!a || !Array.isArray(a.effects)) return [];
+  const out = [];
+  const kindLabel = a.kind === 'poison'
+    ? t('alch.kind.poison', 'Weapon Poison ({sec}s)', { sec: a.durationS ?? 45 })
+    : t('alch.kind.potion', 'Potion');
+  out.push(kindLabel);
+  for (const e of a.effects) out.push(`• ${formatAlchemyEffectLine(e)}`);
+  const primaryPol = alchemyEffectById(a.effects[0]?.id)?.polarity;
+  if (primaryPol && a.effects.some((e) => {
+    const p = alchemyEffectById(e.id)?.polarity;
+    return p && p !== primaryPol;
+  })) {
+    out.push(`⚠ ${t('alch.sideEffect', 'Mixed polarity (side effect)')}`);
+  }
+  return out;
+}
+
+/** Info lines for coated weapons (`item.alchPoison`). */
+export function weaponPoisonLines(item) {
+  const p = item?.alchPoison;
+  if (!p) return [];
+  const sec = Math.max(1, Math.ceil(Number(p.remainingS) || 0));
+  const out = [t('alch.coatedLine', 'Coated: {name} ({sec}s)', { name: p.name, sec })];
+  for (const e of p.effects ?? []) out.push(`• ${formatAlchemyEffectLine(e)}`);
+  return out;
+}
+
+/** Info lines for ingredient cards (4 effect slots: known name or ???). */
+export function ingredientAlchemyLines(item) {
+  const slots = ingredientEffectsOf(item?.templateIndex);
+  if (!slots) return [];
+  return slots.map((id, i) => (isEffectKnown(item.templateIndex, i) ? `• ${alchemyEffectName(id)}` : '• ???'));
 }
 
 /** MacroHelper's PotionRecipeIngredients (DaggerfallUnityItemMCP.cs:245-260) - the second box
@@ -749,8 +801,8 @@ function namePartsOf(item, { getQuest = null, differentiatePlantIngredients = tr
     return { name: base, material };
   }
   if (differentiatePlantIngredients) {
-    if (item?.group === 'PlantIngredients1' && item.templateIndex < 18) return { name: formatText(localizedText('ingredientFormatString', '{0} {1}'), base, localizedText('northern', '(northern)')), material: '' };
-    if (item?.group === 'PlantIngredients2' && item.templateIndex < 18) return { name: formatText(localizedText('ingredientFormatString', '{0} {1}'), base, localizedText('southern', '(southern)')), material: '' };
+    if (item?.group === 'PlantIngredients1' && item.templateIndex >= 8 && item.templateIndex < 18) return { name: formatText(localizedText('ingredientFormatString', '{0} {1}'), base, localizedText('northern', '(northern)')), material: '' };
+    if (item?.group === 'PlantIngredients2' && item.templateIndex >= 8 && item.templateIndex < 18) return { name: formatText(localizedText('ingredientFormatString', '{0} {1}'), base, localizedText('southern', '(southern)')), material: '' };
   }
   let material = gearMaterialText(item);
   // PROF3: a Masterwork's name is its maker's mark (bible/06-Systems/Professions-Arc.md 9.2) - "Silverthorn's Mithril

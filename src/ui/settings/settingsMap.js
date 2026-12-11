@@ -566,6 +566,9 @@ export const CATEGORIES = Object.freeze([
       'feat:dff-skill-books',
       'feat:dff-skill-book-hints',
     ]),
+    sec('alchemy', () => t('settings.sec.alchemy', 'Alchemy'), [
+      'feat:skyrim-alchemy',
+    ]),
   ]),
 ]);
 

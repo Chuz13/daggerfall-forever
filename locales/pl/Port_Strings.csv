@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Przestudiowano {0}: {1} powyżej limitu ({2}), tempo
 skillbooks.ui.aboveCap,Umiejętność {0} ≥ limit {1} (tylko tempo)
 skillbooks.ui.gainUses,"+{0}% postępu (odpocznij, by awansować)"
 skillbooks.card.aboveCap,Umiejętność {0} ≥ limit {1} · Tylko premia tempa
+settings.sec.alchemy,Alchemia
+features.skyrimAlchemy.title,Alchemia oparta na efektach
+features.skyrimAlchemy.note,"Nadaje każdemu składnikowi cztery odkrywane efekty, pozwala mieszać 2–3 składniki w mikstury i czasowe trucizny na broń oraz badać składniki i studiować zwoje receptur."
+alch.potent,Silny
+alch.poisonMixedName,Jad: {effect}
+alch.poisonName,Trucizna: {effect}
+alch.elixirName,Eliksir: {effect}
+alch.potionName,Mikstura: {effect}
+alch.inspect.protected,Chronionych ani zaklętych składników nie można badać.
+alch.inspect.invalid,Ten przedmiot nie ma właściwości alchemicznych.
+alch.inspect.allKnown,Znasz już wszystkie cztery właściwości tego składnika.
+alch.inspect.rankCap,"Twój poziom alchemii jest zbyt niski, by odkryć kolejne właściwości."
+alch.inspect.discovered,Odkryto właściwość: {effect}.
+alch.poison.expired,Działanie trucizny {poison} wygasło.
+alch.poison.noWeapon,"Najpierw załóż broń lub łuk, które można zatruć."
+alch.poison.applied,Nałożono {poison} na {weapon} ({sec} s).
+alch.hand.right,Prawa ręka
+alch.hand.left,Lewa ręka
+alch.recipe.studied,"Przestudiowano {recipe}: odkryto {count} {count, plural, one {właściwość} few {właściwości} many {właściwości} other {właściwości}}."
+alch.recipe.alreadyKnown,Znasz już wszystkie właściwości opisane w tej recepturze.
+alch.kind.poison,Trucizna na broń ({sec} s)
+alch.kind.potion,Mikstura
+alch.sideEffect,Mieszana polarność (efekt uboczny)
+alch.coatedLine,Zatruto: {name} ({sec} s)
+alch.brewedMany,Uwarzono {count}x {name}.
+alch.brewedOne,Uwarzono: {name}.
+alch.inv.applyPoison,Nałóż truciznę
+alch.inv.inspect,Zbadaj
+alch.inv.studyRecipe,Studiuj recepturę
+alch.ui.title,Alchemia i Mikstury
+alch.ui.modeMix,Mieszanie (3)
+alch.ui.modeRecipes,Receptury (8)
+alch.ui.takeOut,Wyjmij
+alch.ui.recipesSub,Klasyczne i specjalne receptury
+alch.ui.stationSub,"Stół alchemiczny (+10% Silny, 100% PD)"
+alch.ui.mortarSub,Przenośny moździerz
+alch.ui.gold,Złoto
+alch.ui.rank,Ranga alchemii
+alch.ui.discovered,Odkryto
+alch.ui.cauldron,Kocioł
+alch.ui.search,Filtruj składniki...
+alch.ui.filterAll,Wszystkie
+alch.ui.filterPotions,Mikstury
+alch.ui.filterPoisons,Trucizny
+alch.ui.yourIngredients,Twoje składniki
+alch.ui.noIngredients,Nie masz składników.
+alch.ui.emptyPot,Kocioł jest pusty.
+alch.ui.inPot,W kotle
+alch.ui.match,Pasuje
+alch.ui.triedFail,Brak efektu
+alch.ui.previewHead,Podgląd
+alch.ui.previewEmpty,Dodaj 2 lub 3 różne składniki.
+alch.ui.previewOne,Dodaj jeszcze 1 lub 2 składniki.
+alch.ui.previewUnknown,"Brak znanych wspólnych efektów — Zmieszaj, aby poeksperymentować!"
+alch.ui.poisonDur,Czas na broni: {sec} s
+alch.ui.potentOdds,Szansa Silny: {pct}%
+alch.ui.purified,Czystość: usunięto efekty uboczne
+alch.ui.inspectBtn,Zbadaj
+alch.ui.clearBtn,Wyczyść
+alch.ui.recipesBtn,Receptury
+alch.ui.mixBtn,Mieszaj
+alch.ui.exit,Wyjdź
+alch.eff.restoreHealth,Przywrócenie zdrowia
+alch.eff.restoreFatigue,Przywrócenie kondycji
+alch.eff.restoreMagicka,Przywrócenie magii
+alch.eff.regenerate,Regeneracja zdrowia
+alch.eff.fortifyStrength,Wzmocnienie siły
+alch.eff.fortifyIntelligence,Wzmocnienie inteligencji
+alch.eff.fortifyWillpower,Wzmocnienie siły woli
+alch.eff.fortifyAgility,Wzmocnienie zręczności
+alch.eff.fortifyEndurance,Wzmocnienie wytrzymałości
+alch.eff.fortifySpeed,Wzmocnienie szybkości
+alch.eff.resistFire,Odporność na ogień
+alch.eff.resistFrost,Odporność na mróz
+alch.eff.resistShock,Odporność na porażenie
+alch.eff.resistPoison,Odporność na trucizny
+alch.eff.cureDisease,Leczenie chorób
+alch.eff.curePoison,Leczenie trucizn
+alch.eff.freeAction,Swoboda ruchu
+alch.eff.waterBreathing,Oddychanie pod wodą
+alch.eff.waterWalking,Chodzenie po wodzie
+alch.eff.levitation,Lewitacja
+alch.eff.slowFalling,Powolny opad
+alch.eff.invisibility,Niewidzialność
+alch.eff.chameleon,Kameleon
+alch.eff.shield,Tarcza
+alch.eff.spellAbsorption,Pochłanianie zaklęć
+alch.eff.light,Światło
+alch.eff.damageHealth,Obrażenia zdrowia
+alch.eff.lingeringPoison,Długotrwała trucizna
+alch.eff.damageFatigue,Obrażenia kondycji
+alch.eff.damageMagicka,Obrażenia magii
+alch.eff.drainStrength,Wyssanie siły
+alch.eff.drainAgility,Wyssanie zręczności
+alch.eff.drainSpeed,Wyssanie szybkości
+alch.eff.paralyze,Paraliż
+alch.eff.silence,Cisza
+alch.card.effect,Efekt
+alch.card.warning,Ostrzeżenie
+alch.card.type,Typ
+alch.poison.chooseTitle,Na którą broń nałożyć truciznę?
+alch.hud.dualPoison,Podwójna trucizna
+alch.hud.meta,Trucizna na broń
+alch.hud.remaining,Pozostało {t}

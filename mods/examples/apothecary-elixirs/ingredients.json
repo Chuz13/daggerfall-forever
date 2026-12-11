@@ -1,0 +1,59 @@
+[
+  {
+    "index": 9101,
+    "name": "Moonshadow Blossom",
+    "group": "PlantIngredients1",
+    "baseWeight": 0.1,
+    "basePrice": 45,
+    "rarity": 6,
+    "powerMult": 1.25,
+    "effects": ["invisibility", "restoreMagicka", "chameleon", "silence"],
+    "shops": ["Alchemist"],
+    "stockCount": 3,
+    "iconTint": {
+      "srcArchive": 254,
+      "srcRecord": 28,
+      "tint": [176, 84, 240],
+      "strength": 0.65,
+      "bright": 1.08
+    }
+  },
+  {
+    "index": 9102,
+    "name": "Embercap Shroom",
+    "group": "PlantIngredients1",
+    "baseWeight": 0.15,
+    "basePrice": 35,
+    "rarity": 5,
+    "powerMult": 1.2,
+    "effects": ["resistFire", "damageHealth", "fortifyStrength", "lingeringPoison"],
+    "shops": ["Alchemist"],
+    "stockCount": 3,
+    "iconTint": {
+      "srcArchive": 254,
+      "srcRecord": 17,
+      "tint": [248, 112, 36],
+      "strength": 0.68,
+      "bright": 1.06
+    }
+  },
+  {
+    "index": 9103,
+    "name": "Frostglass Salt",
+    "group": "PlantIngredients1",
+    "baseWeight": 0.2,
+    "basePrice": 55,
+    "rarity": 7,
+    "powerMult": 1.25,
+    "effects": ["resistFrost", "restoreHealth", "paralyze", "spellAbsorption"],
+    "shops": ["Alchemist"],
+    "stockCount": 3,
+    "iconTint": {
+      "srcArchive": 254,
+      "srcRecord": 3,
+      "tint": [92, 224, 255],
+      "strength": 0.65,
+      "bright": 1.1
+    }
+  }
+]

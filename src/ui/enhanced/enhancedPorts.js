@@ -41,6 +41,22 @@ import { SPELLBOOK_RECTS, spellPointCost, spellEffects } from '../spellbookWindo
 import { effectWords, spellFrame } from './enhancedSpellbook.js';        // ...and says a spell in the enhanced book's own words
 import { totalGoldAmount } from '../../systems/court.js';
 import { SPELL_ICON_COUNT } from '../spell/spellIcons.js';
+import {
+  isSkyrimAlchemyOn,
+  SKYRIM_CAULDRON_LIMIT,
+  getAlchemySkillContext,
+  evaluateSkyrimMix,
+  canInspectIngredient,
+} from '../../systems/alchemy/alchemyEngine.js';
+import { alchemyEffectById, alchemyEffectName } from '../../systems/alchemy/alchemyEffects.js';
+import { ingredientEffectsOf } from '../../systems/alchemy/alchemyIngredients.js';
+import {
+  isEffectKnown,
+  knownEffectsOf,
+  hasFailedPair,
+  alchemyDiscoveryStats,
+} from '../../systems/alchemy/alchemyStore.js';
+import { formatAlchemyEffectLine } from '../../systems/item/itemInfo.js';
 
 /** Press the classic window at a rect's centre (panel-relative rects take their panel's origin). */
 const at = (win, rect, ox = 0, oy = 0) => () => { const [x, y] = centreOf(rect, ox, oy); win.click(x, y); };
@@ -221,23 +237,281 @@ const tile = (item, act, extra = {}) => ({
 const potionMaker = {
   kind: 'potion',
   view(w) {
+    const skyrimOn = isSkyrimAlchemyOn() && typeof w.hooks.mixSkyrim === 'function';
     const pot = w.cauldron ?? [];
-    const cauldron = pot.map((it, i) => tile(it, () => w._removeFromCauldron(i), { sub: 'Take out' }));
-    return {
-      title: 'Potion Maker', sub: w.nameLabel ? `Recipe: ${w.nameLabel}` : 'Choose ingredients, or a known recipe', size: 'wide',
-      blocks: [
-        { type: 'stats', items: [['Gold', String(w.hooks.gold?.() ?? 0)], ['In the cauldron', `${pot.length} / 8`]] },
-        { type: 'cols', template: 'minmax(0, 3fr) minmax(0, 2fr)', cols: [
-          [{ type: 'tiles', title: 'Your ingredients', key: 'ingr', maxHeight: 300, empty: 'You carry no ingredients.',
-            items: w.ingredients().map((it) => tile(it, () => w._addToCauldron(it), { disabled: pot.length >= 8 })) }],
-          [{ type: 'tiles', title: 'Cauldron', key: 'pot', maxHeight: 300, empty: 'The cauldron is empty.', items: cauldron },
-            { type: 'actions', layout: 'row', items: [
-              { label: 'Recipes', key: 'R', act: at(w, POTION_RECTS.recipes) },
-              { label: 'Mix', key: 'M', primary: true, disabled: !pot.length, act: at(w, POTION_RECTS.mix) },
-            ] }],
-        ] },
+    if (!skyrimOn) {
+      const cauldron = pot.map((it, i) => tile(it, () => w._removeFromCauldron(i), { sub: 'Take out' }));
+      return {
+        title: 'Potion Maker', sub: w.nameLabel ? `Recipe: ${w.nameLabel}` : 'Choose ingredients, or a known recipe', size: 'wide',
+        blocks: [
+          { type: 'stats', items: [['Gold', String(w.hooks.gold?.() ?? 0)], ['In the cauldron', `${pot.length} / 8`]] },
+          { type: 'cols', template: 'minmax(0, 3fr) minmax(0, 2fr)', cols: [
+            [{ type: 'tiles', title: 'Your ingredients', key: 'ingr', maxHeight: 300, empty: 'You carry no ingredients.',
+              items: w.ingredients().map((it) => tile(it, () => w._addToCauldron(it), { disabled: pot.length >= 8 })) }],
+            [{ type: 'tiles', title: 'Cauldron', key: 'pot', maxHeight: 300, empty: 'The cauldron is empty.', items: cauldron },
+              { type: 'actions', layout: 'row', items: [
+                { label: 'Recipes', key: 'R', act: at(w, POTION_RECTS.recipes) },
+                { label: 'Mix', key: 'M', primary: true, disabled: !pot.length, act: at(w, POTION_RECTS.mix) },
+              ] }],
+          ] },
+        ],
+        foot: [{ label: 'Exit', act: at(w, POTION_RECTS.exit) }],
+      };
+    }
+
+    const mode = w._alchemyMode === 'recipes' ? 'recipes' : 'mix';
+    const modeChips = {
+      type: 'chips',
+      items: [
+        {
+          label: t('alch.ui.modeMix', 'Mixing (3)'),
+          on: mode === 'mix',
+          act: () => {
+            w._alchemyMode = 'mix';
+            if ((w.cauldron?.length ?? 0) > SKYRIM_CAULDRON_LIMIT) w.cauldron = w.cauldron.slice(0, SKYRIM_CAULDRON_LIMIT);
+          },
+        },
+        {
+          label: t('alch.ui.modeRecipes', 'Recipes (8)'),
+          on: mode === 'recipes',
+          act: () => {
+            w._alchemyMode = 'recipes';
+          },
+        },
       ],
-      foot: [{ label: 'Exit', act: at(w, POTION_RECTS.exit) }],
+    };
+
+    if (mode === 'recipes') {
+      const cauldron = pot.map((it, i) =>
+      tile(
+        it,
+        () => {
+          w._selectedInspectId = it.templateIndex;
+          w._removeFromCauldron(i);
+        },
+        { sub: t('alch.ui.takeOut', 'Take out') },
+      ),
+    );
+      return {
+        title: t('alch.ui.title', 'Alchemy & Potion Maker'),
+        sub: w.nameLabel ? `Recipe: ${w.nameLabel}` : t('alch.ui.recipesSub', 'Classic and special recipes'),
+        size: 'wide',
+        blocks: [
+          modeChips,
+          { type: 'stats', items: [[t('alch.ui.gold', 'Gold'), String(w.hooks.gold?.() ?? 0)], [t('alch.ui.cauldron', 'Cauldron'), `${pot.length} / 8`]] },
+          { type: 'cols', template: 'minmax(0, 3fr) minmax(0, 2fr)', cols: [
+            [{ type: 'tiles', title: t('alch.ui.yourIngredients', 'Your ingredients'), key: 'ingr', maxHeight: 280, empty: t('alch.ui.noIngredients', 'You carry no ingredients.'),
+              items: w.ingredients().map((it) => tile(it, () => w._addToCauldron(it), { disabled: pot.length >= 8 })) }],
+            [{ type: 'tiles', title: t('alch.ui.cauldron', 'Cauldron'), key: 'pot', maxHeight: 280, empty: t('alch.ui.emptyPot', 'The cauldron is empty.'), items: cauldron },
+              { type: 'actions', layout: 'row', items: [
+                { label: t('alch.ui.recipesBtn', 'Recipes'), key: 'R', act: at(w, POTION_RECTS.recipes) },
+                { label: t('alch.ui.mixBtn', 'Mix'), key: 'M', primary: true, disabled: !pot.length, act: at(w, POTION_RECTS.mix) },
+              ] }],
+          ] },
+        ],
+        foot: [{ label: t('alch.ui.exit', 'Exit'), act: at(w, POTION_RECTS.exit) }],
+      };
+    }
+
+    // ── Skyrim Mixing Mode ───────────────────────────────────────────
+    const ctx = getAlchemySkillContext(w.hooks.entity);
+    const dStats = alchemyDiscoveryStats();
+    const atStation = !!w.hooks.atStation?.();
+    const allIngs = w.ingredients();
+    const potIds = pot.map((c) => c.templateIndex);
+
+    // Build discovered effect filter chips from currently held ingredients
+    const knownFilterIds = new Set();
+    for (const it of allIngs) {
+      for (const eid of knownEffectsOf(it.templateIndex)) knownFilterIds.add(eid);
+    }
+    const filter = w._alchemyFilter ?? 'all';
+    const filterChips = [
+      { label: t('alch.ui.filterAll', 'All'), on: filter === 'all', act: () => { w._alchemyFilter = 'all'; } },
+      { label: t('alch.ui.filterPotions', 'Potions'), on: filter === 'potions', act: () => { w._alchemyFilter = 'potions'; } },
+      { label: t('alch.ui.filterPoisons', 'Poisons'), on: filter === 'poisons', act: () => { w._alchemyFilter = 'poisons'; } },
+      ...[...knownFilterIds].slice(0, 12).map((eid) => ({
+        label: alchemyEffectName(eid),
+        on: filter === eid,
+        act: () => { w._alchemyFilter = eid; },
+      })),
+    ];
+
+    const query = (w._alchemySearch ?? '').trim().toLowerCase();
+    const filteredIngs = allIngs.filter((it) => {
+      const name = itemName(it).toLowerCase();
+      if (query && !name.includes(query)) return false;
+      const known = knownEffectsOf(it.templateIndex);
+      if (filter === 'potions') return known.some((eid) => alchemyEffectById(eid)?.polarity === 'positive');
+      if (filter === 'poisons') return known.some((eid) => alchemyEffectById(eid)?.polarity === 'negative');
+      if (filter !== 'all') return known.includes(filter);
+      return true;
+    });
+
+    const ingRows = filteredIngs.map((it) => {
+      const slots = ingredientEffectsOf(it.templateIndex) ?? [];
+      const slotLabels = slots.map((eid, i) => (isEffectKnown(it.templateIndex, i) ? alchemyEffectName(eid) : '???'));
+      const inPot = potIds.includes(it.templateIndex);
+      const knownHere = new Set(knownEffectsOf(it.templateIndex));
+      const compatKnown = potIds.some((pid) => knownEffectsOf(pid).some((eid) => knownHere.has(eid)));
+      const allTriedFailed = potIds.length > 0 && potIds.every((pid) => hasFailedPair(it.templateIndex, pid));
+      const qty = it.stackCount ?? 1;
+      const statusBadge = inPot
+        ? t('alch.ui.inPot', 'In pot')
+        : compatKnown
+          ? `★ ${t('alch.ui.match', 'Match')}`
+          : allTriedFailed
+            ? t('alch.ui.triedFail', 'No match')
+            : null;
+      return {
+        label: `${itemName(it)}${qty > 1 ? ` (${qty})` : ''}`,
+        sub: slotLabels.join(' · '),
+        value: statusBadge,
+        hint: statusBadge ?? `${qty}x`,
+        on: w._selectedInspectId === it.templateIndex,
+        muted: inPot || allTriedFailed,
+        act: () => {
+          w._selectedInspectId = it.templateIndex;
+          if (!inPot && pot.length < SKYRIM_CAULDRON_LIMIT) w._addToCauldron(it);
+        },
+      };
+    });
+
+    const selectedItem =
+      w._selectedInspectId != null
+        ? (filteredIngs.find((it) => it.templateIndex === w._selectedInspectId) ??
+          allIngs.find((it) => it.templateIndex === w._selectedInspectId) ??
+          pot.find((it) => it.templateIndex === w._selectedInspectId) ??
+          null)
+        : null;
+    const inspectTarget =
+      selectedItem ??
+      pot[pot.length - 1] ??
+      filteredIngs.find((it) => canInspectIngredient(it, w.hooks.entity)) ??
+      allIngs.find((it) => canInspectIngredient(it, w.hooks.entity)) ??
+      filteredIngs[0] ??
+      allIngs[0] ??
+      null;
+
+    const preview = evaluateSkyrimMix(potIds, {
+      playerEntity: w.hooks.entity,
+      atStation,
+      onlyKnown: true,
+    });
+    const previewRows = [];
+    if (pot.length === 0) {
+      previewRows.push({ text: t('alch.ui.previewEmpty', 'Add 2 or 3 different reagents to brew.') });
+    } else if (pot.length === 1) {
+      previewRows.push({ text: t('alch.ui.previewOne', 'Add 1 or 2 more reagents to find matching effects.') });
+    } else if (preview.kind === 'recipe') {
+      previewRows.push({ text: `${preview.recipe.displayName} (${preview.recipe.price}g)` });
+    } else if (preview.kind === 'mixed') {
+      previewRows.push({ text: `${preview.name} · ${preview.count}x · ${preview.value}g` });
+      for (const e of preview.effects) previewRows.push({ text: `• ${formatAlchemyEffectLine(e)}` });
+      if (preview.durationS > 0) {
+        previewRows.push({ text: t('alch.ui.poisonDur', 'Weapon coating: {sec}s', { sec: preview.durationS }) });
+      }
+      if (preview.potentOdds > 0) {
+        previewRows.push({ text: t('alch.ui.potentOdds', 'Potent chance: {pct}%', { pct: preview.potentOdds }) });
+      }
+      if (preview.impure) {
+        previewRows.push({ text: `⚠ ${t('alch.sideEffect', 'Mixed polarity (side effect)')}` });
+      }
+      if (preview.purified) {
+        previewRows.push({ text: `✓ ${t('alch.ui.purified', 'Purity: side effects removed')}` });
+      }
+    } else {
+      previewRows.push({ text: t('alch.ui.previewUnknown', 'No known shared effects yet — Mix to experiment!') });
+    }
+
+    const cauldron = pot.map((it, i) =>
+      tile(
+        it,
+        () => {
+          w._selectedInspectId = it.templateIndex;
+          w._removeFromCauldron(i);
+        },
+        { sub: t('alch.ui.takeOut', 'Take out') },
+      ),
+    );
+    return {
+      title: t('alch.ui.title', 'Alchemy & Potion Maker'),
+      sub: atStation ? t('alch.ui.stationSub', 'Alchemy Station (+10% Potent, 100% XP)') : t('alch.ui.mortarSub', 'Portable Mortar & Pestle'),
+      size: 'wide',
+      blocks: [
+        modeChips,
+        {
+          type: 'stats',
+          items: [
+            [t('alch.ui.gold', 'Gold'), String(w.hooks.gold?.() ?? 0)],
+            [t('alch.ui.rank', 'Alchemy Rank'), String(ctx.rank)],
+            [t('alch.ui.discovered', 'Discovered'), `${dStats.discoveredSlots} / ${dStats.totalSlots}`],
+            [t('alch.ui.cauldron', 'Cauldron'), `${pot.length} / ${SKYRIM_CAULDRON_LIMIT}`],
+          ],
+        },
+        {
+          type: 'search',
+          value: w._alchemySearch ?? '',
+          placeholder: t('alch.ui.search', 'Filter reagents...'),
+          onInput: (val) => { w._alchemySearch = val; },
+          onClear: () => { w._alchemySearch = ''; },
+        },
+        { type: 'chips', items: filterChips },
+        {
+          type: 'cols',
+          template: 'minmax(0, 3fr) minmax(0, 2fr)',
+          cols: [
+            [
+              {
+                type: 'rows',
+                title: t('alch.ui.yourIngredients', 'Your ingredients'),
+                maxHeight: 240,
+                empty: t('alch.ui.noIngredients', 'You carry no ingredients.'),
+                items: ingRows,
+              },
+            ],
+            [
+              {
+                type: 'tiles',
+                title: t('alch.ui.cauldron', 'Cauldron'),
+                maxHeight: 110,
+                empty: t('alch.ui.emptyPot', 'The cauldron is empty.'),
+                items: cauldron,
+              },
+              {
+                type: 'group',
+                blocks: [
+                  { type: 'heading', text: t('alch.ui.previewHead', 'Brew Preview') },
+                  { type: 'text', rows: previewRows },
+                ],
+              },
+              {
+                type: 'actions',
+                layout: 'row',
+                items: [
+                  {
+                    label: inspectTarget ? `${t('alch.ui.inspectBtn', 'Inspect')}: ${itemName(inspectTarget)}` : t('alch.ui.inspectBtn', 'Inspect'),
+                    disabled: !inspectTarget || typeof w.hooks.inspectItem !== 'function',
+                    act: () => {
+                      if (!inspectTarget || typeof w.hooks.inspectItem !== 'function') return;
+                      const res = w.hooks.inspectItem(inspectTarget);
+                      if (res?.text) w.box = { rows: [{ text: res.text, center: true }] };
+                    },
+                  },
+                  {
+                    label: t('alch.ui.clearBtn', 'Clear'),
+                    disabled: !pot.length,
+                    act: () => { w.cauldron = []; w.nameLabel = ''; },
+                  },
+                  { label: t('alch.ui.recipesBtn', 'Recipes'), key: 'R', act: at(w, POTION_RECTS.recipes) },
+                  { label: t('alch.ui.mixBtn', 'Mix'), key: 'M', primary: true, disabled: pot.length < 2, act: at(w, POTION_RECTS.mix) },
+                ],
+              },
+            ],
+          ],
+        },
+      ],
+      foot: [{ label: t('alch.ui.exit', 'Exit'), act: at(w, POTION_RECTS.exit) }],
     };
   },
 };

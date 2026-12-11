@@ -126,6 +126,7 @@ import { statusTip, foeEffectTip, madeRulesTile } from '../hud/statusTips.js';
 import { getModStatusChips, getModStatusChipsVersion } from '../../systems/mods/modPluginApi.js';
 import { esRelicHudChips } from '../../systems/esRelics/esRelics.js';
 import { conjurationHudChips } from '../../systems/skills/builtinConjuration.js';
+import { weaponPoisonHudChips } from '../../systems/alchemy/weaponPoison.js';
 import { mentorHudTile } from '../../systems/mentorText.js';   // MENTOR2: mentoring's tile, read off the entity
 import { madeLevelHere } from '../../systems/madeLevel.js';   // EVENT-RULES: the made level under the player - its rules' tile
 import { regenPausedMs } from '../../systems/courtRules.js';
@@ -1644,7 +1645,8 @@ function drawStatus(vitals, opts, live = null) {
   }
   const relicChips = esRelicHudChips(vitals, Math.floor(ownMinutes()));
   const conjChips = conjurationHudChips(vitals, Math.floor(ownMinutes()));
-  const modChips = [...relicChips, ...conjChips, ...getModStatusChips()];
+  const poisonChips = weaponPoisonHudChips(vitals);
+  const modChips = [...relicChips, ...conjChips, ...poisonChips, ...getModStatusChips()];
   if (modChips.length) {
     all.unshift(...statusTiles({ modChips }));
   }

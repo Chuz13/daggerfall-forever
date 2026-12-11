@@ -13,6 +13,9 @@ import { isPlate, isChain, isLeather, plateMetal, registerMaterialArmorResolver,
 import { ENEMY_GROUPS, enemyEntityGroup } from '../../combat/enemyGroups.js';
 import { setModLocaleStrings, clearModLocaleStrings, t } from '../textManager.js';
 import { registerSpellRecordsAsset, unregisterSpellRecordsAsset, spellRecordFromJson } from '../spell/standardSpells.js';
+import { registerModAlchemyEffects, clearModAlchemyEffects } from '../alchemy/alchemyEffects.js';
+import { registerModIngredients, clearModIngredients } from '../alchemy/alchemyIngredients.js';
+import { registerModAlchemyTint } from '../alchemy/alchemyArt.js';
 
 export const MOD_ITEM_TEMPLATE_MIN = 9000;
 
@@ -21,6 +24,15 @@ var _legendaryBridge;
 
 export function registerModItemBridge(bridge) {
   _itemBridge = bridge;
+  if (bridge && _modItemsByIndex && _modItemsByIndex.size > 0) {
+    bridge.registerCustomTemplates?.([..._modItemsByIndex.values()], { allowOverride: true });
+    for (const row of _modItemsByIndex.values()) {
+      if (row.loreKey || row.lore) {
+        const lore = row.loreKey ? t(row.loreKey, row.lore || '') : String(row.lore);
+        if (lore) bridge.registerTemplateLore?.(row.index, lore);
+      }
+    }
+  }
 }
 
 export function registerModLegendaryBridge(bridge) {
@@ -28,13 +40,15 @@ export function registerModLegendaryBridge(bridge) {
 }
 
 const _modCustomItemIndices = new Set();
-const _modItemsByIndex = new Map();
+var _modItemsByIndex = new Map();
 const _modSpellSources = new Set();
 const _modSpellsByIndex = new Map();
 const _modOfferedSpells = [];
 const _runtimeOfferedSpells = new Map();
 const _modLegendaryIds = new Set();
 const _modLegendariesById = new Map();
+/** @type {Array<{ templateIndex: number, group: string, shops: string[], stackCount: number }>} */
+const _modShopIngredients = [];
 
 function clearModContentRegistrations() {
   if (_modCustomItemIndices.size > 0) {
@@ -56,7 +70,13 @@ function clearModContentRegistrations() {
   }
   _modLegendaryIds.clear();
   _modLegendariesById.clear();
+  _modShopIngredients.length = 0;
+  clearModAlchemyEffects();
+  clearModIngredients();
 }
+
+export const getModShopIngredients = (buildingName) =>
+  _modShopIngredients.filter((e) => e.shops.includes(buildingName));
 
 export const getModCustomItemMeta = (index) => _modItemsByIndex.get(index) ?? null;
 export const getModSpellRecord = (index) => _modSpellsByIndex.get(index) ?? null;
@@ -229,6 +249,13 @@ export function syncModData() {
                   ? deepMerge([{ ...vanilla, displayName: vanilla.displayName }], [entry])[0]
                   : structuredClone(entry);
               if (merged && Array.isArray(merged.ingredients)) {
+                if (merged.iconTint && typeof merged.iconTint === 'object') {
+                  const art = registerModAlchemyTint(`potion:${mod.id}:${merged.name || merged.ingredients.join('_')}`, merged.iconTint);
+                  if (art) {
+                    merged.textureArchive = art.archive;
+                    merged.textureRecord = art.record;
+                  }
+                }
                 modPotionsByKey.set(potionRecipeKey(merged.ingredients), merged);
                 customPotionsAdded = true;
               }
@@ -246,6 +273,90 @@ export function syncModData() {
   } else {
     overrideModPotionRecipes(null);
   }
+
+  // 2b. Sync Mod Alchemy Effects (data.alchemyEffects)
+  const modAlchEffects = [];
+  for (const mod of activeMods) {
+    const fxFile = mod.manifest?.data?.alchemyEffects;
+    if (!fxFile) continue;
+    const raw = readModFile(mod.id, fxFile);
+    if (!raw) continue;
+    try {
+      const parsed = JSON.parse(raw);
+      const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.effects) ? parsed.effects : []);
+      modAlchEffects.push(...list);
+    } catch (e) {
+      console.error(`[ModDataSync] Failed to parse alchemyEffects data in mod ${mod.id}:`, e);
+    }
+  }
+  if (modAlchEffects.length > 0) registerModAlchemyEffects(modAlchEffects);
+
+  // 2c. Sync Mod Ingredients (data.ingredients)
+  const modIngSpecs = [];
+  for (const mod of activeMods) {
+    const ingFile = mod.manifest?.data?.ingredients;
+    if (!ingFile) continue;
+    const raw = readModFile(mod.id, ingFile);
+    if (!raw) continue;
+    try {
+      const parsed = JSON.parse(raw);
+      const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.ingredients) ? parsed.ingredients : []);
+      for (const row of list) {
+        if (!Number.isInteger(row?.index) || row.index < MOD_ITEM_TEMPLATE_MIN) {
+          console.warn(`[ModDataSync] Skipping ingredient in '${mod.id}': index must be an integer >= ${MOD_ITEM_TEMPLATE_MIN}`);
+          continue;
+        }
+        const name = row.nameKey ? t(row.nameKey, row.name || `Mod Ingredient ${row.index}`) : (row.name || `Mod Ingredient ${row.index}`);
+        let texArchive = Number.isInteger(row.worldTextureArchive) ? row.worldTextureArchive : 254;
+        let texRecord = Number.isInteger(row.worldTextureRecord) ? row.worldTextureRecord : 17;
+        if (row.iconTint && typeof row.iconTint === 'object') {
+          const art = registerModAlchemyTint(`ing:${mod.id}:${row.index}`, row.iconTint);
+          if (art) {
+            texArchive = art.archive;
+            texRecord = art.record;
+          }
+        }
+        const group = row.group || 'PlantIngredients1';
+        const normalizedRow = {
+          baseWeight: 0.15,
+          hitPoints: 10,
+          basePrice: 25,
+          rarity: 4,
+          isIngredient: true,
+          stackable: true,
+          ...row,
+          worldTextureArchive: texArchive,
+          worldTextureRecord: texRecord,
+          name,
+        };
+        _itemBridge?.registerCustomTemplates?.([normalizedRow], { allowOverride: true });
+        if (row.loreKey || row.lore) {
+          const lore = row.loreKey ? t(row.loreKey, row.lore || '') : String(row.lore);
+          if (lore) _itemBridge?.registerTemplateLore?.(row.index, lore);
+        }
+        _modCustomItemIndices.add(row.index);
+        _modItemsByIndex.set(row.index, {
+          ...normalizedRow,
+          modId: mod.id,
+          group,
+        });
+        if (Array.isArray(row.effects) && row.effects.length === 4) {
+          modIngSpecs.push({ index: row.index, effects: row.effects, powerMult: row.powerMult });
+        }
+        if (Array.isArray(row.shops) && row.shops.length > 0) {
+          _modShopIngredients.push({
+            templateIndex: row.index,
+            group,
+            shops: row.shops.map(String),
+            stackCount: Number.isInteger(row.stockCount) && row.stockCount > 0 ? row.stockCount : 3,
+          });
+        }
+      }
+    } catch (e) {
+      console.error(`[ModDataSync] Failed to parse ingredients data in mod ${mod.id}:`, e);
+    }
+  }
+  if (modIngSpecs.length > 0) registerModIngredients(modIngSpecs);
 
   // 3. Sync Materials Overrides
   for (const mod of activeMods) {

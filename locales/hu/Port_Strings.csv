@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Tanulmányozva {0}: {1} a korlát ({2}) felett, tanu
 skillbooks.ui.aboveCap,Képzettség {0} ≥ korlát {1} (csak sebesség)
 skillbooks.ui.gainUses,+{0}% haladás (pihenj a fejlődéshez)
 skillbooks.card.aboveCap,Képzettség {0} ≥ korlát {1} · Csak sebességbónusz
+settings.sec.alchemy,Alkímia
+features.skyrimAlchemy.title,Hatásalapú alkímia
+features.skyrimAlchemy.note,"Minden alapanyagnak négy felfedezhető hatást ad, lehetővé teszi 2–3 alapanyag főzését italokká és időzített fegyvermérgekké, valamint az alapanyagok vizsgálatát és a recepttekercsek tanulmányozását."
+alch.potent,Erős
+alch.poisonMixedName,Méreg: {effect}
+alch.poisonName,Méreg: {effect}
+alch.elixirName,Elixír: {effect}
+alch.potionName,Ital: {effect}
+alch.inspect.protected,Védett vagy elvarázsolt alapanyagok nem vizsgálhatók.
+alch.inspect.invalid,Ennek a tárgynak nincsenek alkímiai tulajdonságai.
+alch.inspect.allKnown,Már ismered ennek az alapanyagnak mind a négy tulajdonságát.
+alch.inspect.rankCap,Az alkímia jártasságod túl alacsony további tulajdonságok felismeréséhez.
+alch.inspect.discovered,Felfedezett tulajdonság: {effect}.
+alch.poison.expired,A(z) {poison} hatása elmúlt.
+alch.poison.noWeapon,Előbb szerelj fel egy mérgezhető fegyvert vagy íjat.
+alch.poison.applied,{weapon} bevonva: {poison} ({sec} mp).
+alch.hand.right,Jobb kéz
+alch.hand.left,Bal kéz
+alch.recipe.studied,"Tanulmányozva ({recipe}): {count} {count, plural, one {tulajdonság} other {tulajdonság}} feltárva."
+alch.recipe.alreadyKnown,Már ismered a receptben szereplő összes tulajdonságot.
+alch.kind.poison,Fegyverméreg ({sec} mp)
+alch.kind.potion,Ital
+alch.sideEffect,Vegyes polaritás (mellékhatás)
+alch.coatedLine,Mérgezve: {name} ({sec} mp)
+alch.brewedMany,Főzve: {count}x {name}.
+alch.brewedOne,Főzve: {name}.
+alch.inv.applyPoison,Méreg felvitele
+alch.inv.inspect,Vizsgálat
+alch.inv.studyRecipe,Recept tanulása
+alch.ui.title,Alkímia és Főzetek
+alch.ui.modeMix,Keverés (3)
+alch.ui.modeRecipes,Receptek (8)
+alch.ui.takeOut,Kivesz
+alch.ui.recipesSub,Klasszikus és különleges receptek
+alch.ui.stationSub,"Alkímia asztal (+10% Erős, 100% XP)"
+alch.ui.mortarSub,Hordozható mozsár
+alch.ui.gold,Arany
+alch.ui.rank,Alkímia rang
+alch.ui.discovered,Felfedezve
+alch.ui.cauldron,Üst
+alch.ui.search,Alapanyagok szűrése...
+alch.ui.filterAll,Mind
+alch.ui.filterPotions,Italok
+alch.ui.filterPoisons,Mérgek
+alch.ui.yourIngredients,Alapanyagaid
+alch.ui.noIngredients,Nincs nálad alapanyag.
+alch.ui.emptyPot,Az üst üres.
+alch.ui.inPot,Üstben
+alch.ui.match,Egyezik
+alch.ui.triedFail,Nincs hatás
+alch.ui.previewHead,Előnézet
+alch.ui.previewEmpty,Adj hozzá 2 vagy 3 különböző alapanyagot.
+alch.ui.previewOne,Adj hozzá még 1 vagy 2 alapanyagot.
+alch.ui.previewUnknown,Még nincs ismert közös hatás — Keverd meg kísérletként!
+alch.ui.poisonDur,Fegyver bevonat: {sec} mp
+alch.ui.potentOdds,Erős esély: {pct}%
+alch.ui.purified,Tisztaság: mellékhatások eltávolítva
+alch.ui.inspectBtn,Vizsgálat
+alch.ui.clearBtn,Ürítés
+alch.ui.recipesBtn,Receptek
+alch.ui.mixBtn,Keverés
+alch.ui.exit,Kilépés
+alch.eff.restoreHealth,Életerő-visszaállítás
+alch.eff.restoreFatigue,Állóképesség-visszaállítás
+alch.eff.restoreMagicka,Mágia-visszaállítás
+alch.eff.regenerate,Életerő-regeneráció
+alch.eff.fortifyStrength,Erő növelése
+alch.eff.fortifyIntelligence,Intelligencia növelése
+alch.eff.fortifyWillpower,Akaraterő növelése
+alch.eff.fortifyAgility,Ügyesség növelése
+alch.eff.fortifyEndurance,Kitartás növelése
+alch.eff.fortifySpeed,Sebesség növelése
+alch.eff.resistFire,Tűzellenállás
+alch.eff.resistFrost,Fagyellenállás
+alch.eff.resistShock,Villámellenállás
+alch.eff.resistPoison,Méregellenállás
+alch.eff.cureDisease,Betegség gyógyítása
+alch.eff.curePoison,Méreg gyógyítása
+alch.eff.freeAction,Szabad mozgás
+alch.eff.waterBreathing,Víz alatti légzés
+alch.eff.waterWalking,Vízen járás
+alch.eff.levitation,Levitáció
+alch.eff.slowFalling,Lassú esés
+alch.eff.invisibility,Láthatatlanság
+alch.eff.chameleon,Kaméleon
+alch.eff.shield,Pajzs
+alch.eff.spellAbsorption,Varázslat-elnyelés
+alch.eff.light,Fény
+alch.eff.damageHealth,Életerő sebzése
+alch.eff.lingeringPoison,Elhúzódó méreg
+alch.eff.damageFatigue,Állóképesség sebzése
+alch.eff.damageMagicka,Mágia sebzése
+alch.eff.drainStrength,Erő elvonása
+alch.eff.drainAgility,Ügyesség elvonása
+alch.eff.drainSpeed,Sebesség elvonása
+alch.eff.paralyze,Bénítás
+alch.eff.silence,Csend
+alch.card.effect,Hatás
+alch.card.warning,Figyelmeztetés
+alch.card.type,Típus
+alch.poison.chooseTitle,Melyik fegyverre kenjük a mérget?
+alch.hud.dualPoison,Kettős méreg
+alch.hud.meta,Fegyverméreg
+alch.hud.remaining,{t} van hátra

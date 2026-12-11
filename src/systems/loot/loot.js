@@ -1348,6 +1348,7 @@ export function createPotion(recipeKey) {
     // (:352-355), which this mint always is and the MiscItems-4 recipe
     // sheet in randomlyAddPotionRecipe never is.
     worldTextureRecord: recipe.textureRecord ?? POTION_DEFAULT_TEXTURE_RECORD,
+    ...(Number.isInteger(recipe.textureArchive) ? { worldTextureArchive: recipe.textureArchive } : {}),
   });
 }
 

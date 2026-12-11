@@ -247,6 +247,8 @@ export function stacksWith(a, b) {
     (a.material ?? 0) === (b.material ?? 0) &&
     (a.message ?? 0) === (b.message ?? 0) &&
     (a.potionRecipeKey ?? 0) === (b.potionRecipeKey ?? 0) &&
+    // SKYRIM-ALCHEMY: custom brewed potions/poisons stack only with matching sig
+    (a.alch?.sig ?? '') === (b.alch?.sig ?? '') &&
     // PROF12 (the port's own field, Ledger A): a Potent potion stacks only with one of its own share - a Potent Healing and
     // a plain one are two potions
     (a.potent ?? 0) === (b.potent ?? 0) &&

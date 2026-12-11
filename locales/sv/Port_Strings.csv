@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"Studerade {0}: {1} över gränsen ({2}), inlärnings
 skillbooks.ui.aboveCap,Färdighet {0} ≥ gräns {1} (endast hastighet)
 skillbooks.ui.gainUses,+{0}% framsteg (vila för att öka)
 skillbooks.card.aboveCap,Färdighet {0} ≥ gräns {1} · Endast hastighetsbonus
+settings.sec.alchemy,Alkemi
+features.skyrimAlchemy.title,Effektbaserad alkemi
+features.skyrimAlchemy.note,"Ger varje ingrediens fyra upptäckbara effekter, låter dig blanda 2–3 ingredienser till drycker och tidsbegränsade vapengifter samt undersöka ingredienser eller studera receptrullar."
+alch.potent,Kraftfull
+alch.poisonMixedName,Gift: {effect}
+alch.poisonName,Gift: {effect}
+alch.elixirName,Elixir: {effect}
+alch.potionName,Dryck: {effect}
+alch.inspect.protected,Skyddade eller förtrollade ingredienser kan inte undersökas.
+alch.inspect.invalid,Detta föremål har inga alkemiska egenskaper.
+alch.inspect.allKnown,Du känner redan till alla fyra egenskaperna hos denna ingrediens.
+alch.inspect.rankCap,Din alkemifärdighet är för låg för att urskilja fler egenskaper.
+alch.inspect.discovered,Upptäckt egenskap: {effect}.
+alch.poison.expired,{poison} har avtagit.
+alch.poison.noWeapon,Utrusta först ett vapen eller en båge som kan förgiftas.
+alch.poison.applied,{weapon} belagd med {poison} ({sec}s).
+alch.hand.right,Höger hand
+alch.hand.left,Vänster hand
+alch.recipe.studied,"Studerade {recipe}: avslöjade {count} {count, plural, one {egenskap} other {egenskaper}}."
+alch.recipe.alreadyKnown,Du känner redan till alla egenskaper i detta recept.
+alch.kind.poison,Vapengift ({sec}s)
+alch.kind.potion,Dryck
+alch.sideEffect,Blandad polaritet (bieffekt)
+alch.coatedLine,Belagd: {name} ({sec}s)
+alch.brewedMany,Bryggt {count}x {name}.
+alch.brewedOne,Bryggt {name}.
+alch.inv.applyPoison,Applicera gift
+alch.inv.inspect,Undersök
+alch.inv.studyRecipe,Studera recept
+alch.ui.title,Alkemi & Drycker
+alch.ui.modeMix,Blandning (3)
+alch.ui.modeRecipes,Recept (8)
+alch.ui.takeOut,Ta ut
+alch.ui.recipesSub,Klassiska och särskilda recept
+alch.ui.stationSub,"Alkemibord (+10% Kraft, 100% XP)"
+alch.ui.mortarSub,Bärbar mortel
+alch.ui.gold,Guld
+alch.ui.rank,Alkemirang
+alch.ui.discovered,Upptäckt
+alch.ui.cauldron,Kittel
+alch.ui.search,Filtrera ingredienser...
+alch.ui.filterAll,Alla
+alch.ui.filterPotions,Drycker
+alch.ui.filterPoisons,Gifter
+alch.ui.yourIngredients,Dina ingredienser
+alch.ui.noIngredients,Du bär inga ingredienser.
+alch.ui.emptyPot,Kitteln är tom.
+alch.ui.inPot,I kittel
+alch.ui.match,Matchar
+alch.ui.triedFail,Ingen träff
+alch.ui.previewHead,Förhandsvisning
+alch.ui.previewEmpty,Lägg till 2 eller 3 olika ingredienser.
+alch.ui.previewOne,Lägg till 1 eller 2 ingredienser till.
+alch.ui.previewUnknown,Inga kända gemensamma effekter än — Blanda för att experimentera!
+alch.ui.poisonDur,Vapenbeläggning: {sec}s
+alch.ui.potentOdds,Kraftfull chans: {pct}%
+alch.ui.purified,Renhet: bieffekter borttagna
+alch.ui.inspectBtn,Undersök
+alch.ui.clearBtn,Rensa
+alch.ui.recipesBtn,Recept
+alch.ui.mixBtn,Blanda
+alch.ui.exit,Avsluta
+alch.eff.restoreHealth,Återställ hälsa
+alch.eff.restoreFatigue,Återställ uthållighet
+alch.eff.restoreMagicka,Återställ magicka
+alch.eff.regenerate,Återhämta hälsa
+alch.eff.fortifyStrength,Förstärk styrka
+alch.eff.fortifyIntelligence,Förstärk intelligens
+alch.eff.fortifyWillpower,Förstärk viljestyrka
+alch.eff.fortifyAgility,Förstärk smidighet
+alch.eff.fortifyEndurance,Förstärk uthållighet
+alch.eff.fortifySpeed,Förstärk snabbhet
+alch.eff.resistFire,Eldmotstånd
+alch.eff.resistFrost,Frostmotstånd
+alch.eff.resistShock,Blixtmotstånd
+alch.eff.resistPoison,Giftmotstånd
+alch.eff.cureDisease,Bota sjukdom
+alch.eff.curePoison,Bota gift
+alch.eff.freeAction,Fri rörelse
+alch.eff.waterBreathing,Vattenandning
+alch.eff.waterWalking,Vattengång
+alch.eff.levitation,Levitation
+alch.eff.slowFalling,Långsamt fall
+alch.eff.invisibility,Osynlighet
+alch.eff.chameleon,Kameleont
+alch.eff.shield,Sköld
+alch.eff.spellAbsorption,Besvärjelseabsorption
+alch.eff.light,Ljus
+alch.eff.damageHealth,Skada hälsa
+alch.eff.lingeringPoison,Kvardröjande gift
+alch.eff.damageFatigue,Skada uthållighet
+alch.eff.damageMagicka,Skada magicka
+alch.eff.drainStrength,Sug styrka
+alch.eff.drainAgility,Sug smidighet
+alch.eff.drainSpeed,Sug snabbhet
+alch.eff.paralyze,Förlamning
+alch.eff.silence,Tystnad
+alch.card.effect,Effekt
+alch.card.warning,Varning
+alch.card.type,Typ
+alch.poison.chooseTitle,Applicera gift på vilket vapen?
+alch.hud.dualPoison,Dubbelt gift
+alch.hud.meta,Vapengift
+alch.hud.remaining,{t} kvar

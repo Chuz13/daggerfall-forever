@@ -12386,3 +12386,107 @@ skillbooks.studiedAboveCap,"{0} studiert: {1} über dem Limit ({2}), Lerntempo b
 skillbooks.ui.aboveCap,Fertigkeit {0} ≥ Limit {1} (nur Tempo)
 skillbooks.ui.gainUses,+{0}% Fortschritt (zum Steigern ruhen)
 skillbooks.card.aboveCap,Fertigkeit {0} ≥ Limit {1} · Nur Tempobonus
+settings.sec.alchemy,Alchemie
+features.skyrimAlchemy.title,Effektbasierte Alchemie
+features.skyrimAlchemy.note,"Verleiht jeder Zutat vier entdeckbare Effekte, lässt dich 2–3 Zutaten zu Tränken und zeitbasierten Waffengiften mischen sowie Zutaten untersuchen und Rezeptrollen studieren."
+alch.potent,Stark
+alch.poisonMixedName,Gift ({effect})
+alch.poisonName,Gift ({effect})
+alch.elixirName,Elixier ({effect})
+alch.potionName,Trank ({effect})
+alch.inspect.protected,Geschützte oder verzauberte Zutaten können nicht untersucht werden.
+alch.inspect.invalid,Dieser Gegenstand hat keine alchemistischen Eigenschaften.
+alch.inspect.allKnown,Du kennst bereits alle vier Eigenschaften dieser Zutat.
+alch.inspect.rankCap,"Deine Alchemiefertigkeit ist zu niedrig, um weitere Eigenschaften zu erkennen."
+alch.inspect.discovered,Eigenschaft entdeckt: {effect}.
+alch.poison.expired,{poison} ist abgeklungen.
+alch.poison.noWeapon,Rüste zuerst eine vergiftbare Waffe oder einen Bogen aus.
+alch.poison.applied,{weapon} mit {poison} bestrichen ({sec}s).
+alch.hand.right,Rechte Hand
+alch.hand.left,Linke Hand
+alch.recipe.studied,"{recipe} studiert: {count} {count, plural, one {Zutaten-Eigenschaft} other {Zutaten-Eigenschaften}} entdeckt."
+alch.recipe.alreadyKnown,Du kennst bereits alle in diesem Rezept beschriebenen Eigenschaften.
+alch.kind.poison,Waffengift ({sec}s)
+alch.kind.potion,Trank
+alch.sideEffect,Gemischte Polarität (Nebeneffekt)
+alch.coatedLine,Vergiftet: {name} ({sec}s)
+alch.brewedMany,{count}x {name} gebraut.
+alch.brewedOne,{name} gebraut.
+alch.inv.applyPoison,Gift auftragen
+alch.inv.inspect,Untersuchen
+alch.inv.studyRecipe,Rezept studieren
+alch.ui.title,Alchemie & Trankbrauer
+alch.ui.modeMix,Mischen (3)
+alch.ui.modeRecipes,Rezepte (8)
+alch.ui.takeOut,Entfernen
+alch.ui.recipesSub,Klassische und besondere Rezepte
+alch.ui.stationSub,"Alchemietisch (+10% Stark, 100% EP)"
+alch.ui.mortarSub,Tragbarer Mörser & Stößel
+alch.ui.gold,Gold
+alch.ui.rank,Alchemierang
+alch.ui.discovered,Entdeckt
+alch.ui.cauldron,Kessel
+alch.ui.search,Zutaten filtern...
+alch.ui.filterAll,Alle
+alch.ui.filterPotions,Tränke
+alch.ui.filterPoisons,Gifte
+alch.ui.yourIngredients,Deine Zutaten
+alch.ui.noIngredients,Du trägst keine Zutaten.
+alch.ui.emptyPot,Der Kessel ist leer.
+alch.ui.inPot,Im Kessel
+alch.ui.match,Passt
+alch.ui.triedFail,Kein Effekt
+alch.ui.previewHead,Vorschau
+alch.ui.previewEmpty,Füge 2 oder 3 verschiedene Zutaten hinzu.
+alch.ui.previewOne,Füge 1 oder 2 weitere Zutaten hinzu.
+alch.ui.previewUnknown,Noch keine bekannten gemeinsamen Effekte — Mischen zum Experimentieren!
+alch.ui.poisonDur,Waffenbelag: {sec}s
+alch.ui.potentOdds,Stark-Chance: {pct}%
+alch.ui.purified,Reinheit: Nebeneffekte entfernt
+alch.ui.inspectBtn,Untersuchen
+alch.ui.clearBtn,Leeren
+alch.ui.recipesBtn,Rezepte
+alch.ui.mixBtn,Mischen
+alch.ui.exit,Schließen
+alch.eff.restoreHealth,Gesundheit wiederherstellen
+alch.eff.restoreFatigue,Ausdauer wiederherstellen
+alch.eff.restoreMagicka,Magicka wiederherstellen
+alch.eff.regenerate,Gesundheit regenerieren
+alch.eff.fortifyStrength,Stärke festigen
+alch.eff.fortifyIntelligence,Intelligenz festigen
+alch.eff.fortifyWillpower,Willenskraft festigen
+alch.eff.fortifyAgility,Geschicklichkeit festigen
+alch.eff.fortifyEndurance,Konstitution festigen
+alch.eff.fortifySpeed,Schnelligkeit festigen
+alch.eff.resistFire,Feuerresistenz
+alch.eff.resistFrost,Frostresistenz
+alch.eff.resistShock,Schockresistenz
+alch.eff.resistPoison,Giftresistenz
+alch.eff.cureDisease,Krankheit heilen
+alch.eff.curePoison,Gift heilen
+alch.eff.freeAction,Freie Aktion
+alch.eff.waterBreathing,Wasseratmung
+alch.eff.waterWalking,Wasserwandeln
+alch.eff.levitation,Levitation
+alch.eff.slowFalling,Langsamer Fall
+alch.eff.invisibility,Unsichtbarkeit
+alch.eff.chameleon,Chamäleon
+alch.eff.shield,Schild
+alch.eff.spellAbsorption,Zauberabsorption
+alch.eff.light,Licht
+alch.eff.damageHealth,Gesundheit schaden
+alch.eff.lingeringPoison,Anhaltendes Gift
+alch.eff.damageFatigue,Ausdauer schaden
+alch.eff.damageMagicka,Magicka schaden
+alch.eff.drainStrength,Stärke entziehen
+alch.eff.drainAgility,Geschicklichkeit entziehen
+alch.eff.drainSpeed,Schnelligkeit entziehen
+alch.eff.paralyze,Lähmung
+alch.eff.silence,Stille
+alch.card.effect,Wirkung
+alch.card.warning,Warnung
+alch.card.type,Typ
+alch.poison.chooseTitle,Gift auf welche Waffe auftragen?
+alch.hud.dualPoison,Doppelgift
+alch.hud.meta,Waffengift
+alch.hud.remaining,Noch {t}

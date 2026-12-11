@@ -6,6 +6,13 @@
     "effect": "10,9",
     "displayName": "Pure Vigor Elixir",
     "textureRecord": 11,
+    "iconTint": {
+      "srcArchive": 205,
+      "srcRecord": 11,
+      "tint": [248, 196, 64],
+      "strength": 0.65,
+      "bright": 1.08
+    },
     "settings": {
       "magnitudeBaseLow": 40,
       "magnitudeBaseHigh": 80
@@ -18,6 +25,13 @@
     "effect": "8,1",
     "displayName": "Frostward Cordial",
     "textureRecord": 34,
+    "iconTint": {
+      "srcArchive": 205,
+      "srcRecord": 34,
+      "tint": [88, 196, 255],
+      "strength": 0.68,
+      "bright": 1.08
+    },
     "settings": {
       "chanceBase": 100
     }

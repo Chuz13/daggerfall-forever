@@ -70,6 +70,11 @@ import {
 import {
   potionById,
   brewSpends,
+  brewCount,
+  potentChance,
+  potentPct,
+  potentAble,
+  DISTILLER,
 } from '../../net/alchemyLaw.js';
 
 /** Generate 16-hex-digit provenance ID. */
@@ -720,13 +725,17 @@ export function createLocalProfDoor(playerEntity, deps) {
       saveRecord(rec);
       saveSoon?.changed?.();
       const touchedStores = (keys ?? []).map((k) => rec.stores[k] ?? { material: k, own: 0, bought: 0 });
+      const specs = t.specs ?? {};
+      const count = brewCount(t.rank ?? 0, specs[50] ?? null, p);
+      const pChance = potentAble(p) ? potentChance(t.rank ?? 0, { distiller: specs[50] === DISTILLER }) : 0;
+      const potent = pChance > 0 && Math.random() * 100 < pChance ? potentPct(specs[100] ?? null) : 0;
       return {
         ok: true,
         data: {
           potion,
           keys: keys ?? [],
-          count: 1,
-          potent: 0,
+          count,
+          potent,
           unbruised: 0,
           steps: 0,
           xp: gainedXp,

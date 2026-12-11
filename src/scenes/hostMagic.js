@@ -81,7 +81,8 @@ import { skillValue } from '../systems/skills.js';
 import { computeEntityMods } from '../systems/entityMods.js';
 import { isOnlinePage } from '../systems/online/onlineLane.js';
 import { advanceOwnMinutes, worldMinutes } from '../systems/worldTick.js';
-import { potionBundle } from '../systems/potions.js';   // U44: DrinkPotion's bundle
+import { potionBundle, potionBundleForItem } from '../systems/potions.js';   // U44: DrinkPotion's bundle
+import { tickWeaponPoisons } from '../systems/alchemy/weaponPoison.js';
 import { pvpPotionBundle } from '../combat/pvpPotions.js';   // PVP-POTIONS
 import { potentEffect } from '../net/alchemyLaw.js';   // PROF12: a Potent potion's magnitudes
 import { SPELL_CAST_SOUND } from '../systems/enemySpells.js';
@@ -391,6 +392,22 @@ export function createPlayerMagic({
     feet: () => _doorFeet,
     hurtFoe: (t, n) => { if (t && !t.dead && n > 0) foeSinks(t, true)?.hurt?.(Math.round(n), { fromPlayer: true }); },
     castOnPlayer: (bundle, { power = false } = {}) => { if (bundle) applySpellToPlayer(bundle, castingLevel(playerEntity) ?? 1, null, { bypassSavingThrows: true, bypassChance: true, ...(power ? { powerCast: true } : {}) }); },   // AUDIT SCHOOLS: `power` - a path's rider: a merge with it takes the larger pool or chance (effects.js powerCast)
+    castOnFoe: (targetEntity, bundle, { poisonSave = false } = {}) => {
+      if (!targetEntity || !bundle) return null;
+      const f = playerTargets().find((t) => t && !t.dead && t.entity === targetEntity) ?? null;
+      const sinks = f ? foeSinks(f, true) : {};
+      const res = applySpell(
+        bundle,
+        castingLevel(playerEntity) ?? 1,
+        targetEntity,
+        sinks,
+        rolls,
+        { entity: playerEntity, sinks: playerSinks },
+        { bypassSavingThrows: !poisonSave, bypassChance: !poisonSave },
+      );
+      computeEntityMods(targetEntity);
+      return res;
+    },
     player: () => playerEntity,
     clear: (a, b) => burstClear(collider, a, b),   // AUDIT SET M4
     say: (line) => say?.(line),   // RVN3: a line the scene's HUD speaks (a revenant's weakness found, on the classic skin)
@@ -2024,6 +2041,7 @@ export function createPlayerMagic({
     _doorFeet = playerFeet ?? null;
     setPlayerDoor(_door);
     if (!_chronoPaused && dt > 0) {
+      tickWeaponPoisons(playerEntity, dt, now ? now() : null, say);
       chronoClockS += dt;
       chronoRewind.sample(playerEntity, chronoClockS);
       const anch = chronoAnchor.active(chronoClockS);
@@ -2367,8 +2385,8 @@ export function createPlayerMagic({
      *  and keys on ElementTypes.Magic. Answers the potion's display
      *  name, or null for a bottle whose recipe key names nothing -
      *  DFU's `PotionRecipeKey == 0` guard (:906). */
-    drinkPotion(recipeKey, potent = 0) {
-      const plain = potionBundle(recipeKey);
+    drinkPotion(recipeKey, potent = 0, item = null) {
+      const plain = item?._syntheticBundle ?? (item?.alch ? potionBundleForItem(item) : potionBundle(recipeKey));
       if (!plain) return null;
       // PROF12: a Potent potion (an alchemy station's brew) lays its share on every magnitude (alchemyLaw potentEffect) -
       // AUDIT PROF12 A3: on its duration (and chance) where its magnitude is DFU's default, at the drinker's level
