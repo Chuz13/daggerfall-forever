@@ -325,6 +325,7 @@ export function syncModData() {
           isIngredient: true,
           stackable: true,
           ...row,
+          group,
           worldTextureArchive: texArchive,
           worldTextureRecord: texRecord,
           name,
@@ -450,6 +451,7 @@ export function syncModData() {
           worldTextureArchive: 205,
           worldTextureRecord: 0,
           ...row,
+          group: row.group || 'MiscItems',
           name,
         };
         _itemBridge?.registerCustomTemplates?.([normalizedRow], { allowOverride: true });

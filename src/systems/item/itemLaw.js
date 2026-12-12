@@ -171,7 +171,11 @@ const CUSTOM_GROUP_OF = new Map(Object.entries(CUSTOM_TEMPLATE_GROUPS).flatMap((
 /** The groups a template may be minted in. */
 export function templateGroups(/** @type {number} */ i) {
   if (i < ITEM_TEMPLATES.length) return CLASSIC_GROUPS.get(i) ?? [];
-  return [CUSTOM_GROUP_OF.get(i) ?? 'UselessItems2'];
+  const custom = CUSTOM_GROUP_OF.get(i);
+  if (custom) return [custom];
+  const row = /** @type {any} */ (templateByIndex(i));
+  if (row?.custom && typeof row.group === 'string' && row.group) return [row.group];
+  return ['UselessItems2'];
 }
 
 /** The armour materials a piece may carry: leather, chain (and the classic second chain), the ten plates. */
