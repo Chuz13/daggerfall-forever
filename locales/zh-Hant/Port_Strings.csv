@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,將毒素塗抹在哪件武器上？
 alch.hud.dualPoison,雙持毒素
 alch.hud.meta,武器毒素
 alch.hud.remaining,剩餘 {t}
+features.alchemyProgression.title,煉金成長方式
+features.alchemyProgression.note,選擇基於效果的煉金術是隨內建煉金技能（CSF）成長，還是隨離線專業（草藥學 + 補給製作）成長。
+features.alchemyProgression.csf,煉金技能 (CSF)
+features.alchemyProgression.professions,專業 (Herbalism + Provisioning)
+skill.dff.alchemy,煉金術
+skill.desc.dff.alchemy,掌握試劑、自製藥劑與武器毒藥。提升藥效強度、持續時間、檢視深度、材料節省率及強效煉製機率。
+tooltip.skill.alchemy.stats,藥效 {power}x · 檢視 {slots}/4 · 節省 {save}% · 強效 +{potent}%
+alch.ui.skill,煉金技能
+alch.ui.profRanks,製作 {prov} · 草藥 {herb}
+alch.ui.powerLine,藥效：{power}x · 節省材料：{save}%
+alch.ui.tripleBonus,濃縮 (3x)：+25% 藥效
+alch.reagentSaved,節省了 1 個 {reagent}！

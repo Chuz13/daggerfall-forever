@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,На какое оружие нанести яд?
 alch.hud.dualPoison,Двойной яд
 alch.hud.meta,Оружейный яд
 alch.hud.remaining,Осталось {t}
+features.alchemyProgression.title,Прогрессия алхимии
+features.alchemyProgression.note,Выбирает источник роста алхимии эффектов: встроенный навык Алхимии (CSF) или офлайн-профессии (Травничество + Кулинария и зельеварение).
+features.alchemyProgression.csf,Навык Алхимии (CSF)
+features.alchemyProgression.professions,Профессии (Herbalism + Provisioning)
+skill.dff.alchemy,Алхимия
+skill.desc.dff.alchemy,"Мастерство реагентов, особых зелий и ядов для оружия. Повышает силу, длительность, глубину изучения, шанс сохранить реагент и шанс Мощной варки."
+tooltip.skill.alchemy.stats,Сила {power}x · Изучение {slots}/4 · Экономия {save}% · Мощное +{potent}%
+alch.ui.skill,Навык алхимии
+alch.ui.profRanks,Пров {prov} · Трав {herb}
+alch.ui.powerLine,Сила: {power}x · Экономия реагента: {save}%
+alch.ui.tripleBonus,Концентрат (3x): +25% к силе
+alch.reagentSaved,Сохранён 1x {reagent}!

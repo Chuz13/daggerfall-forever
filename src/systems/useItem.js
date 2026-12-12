@@ -41,7 +41,7 @@ import { SURVIVAL_RULES } from './survival/difficulty.js';   // AUDIT SURV-TIERS
 import { setLightSource } from './lightSource.js';   // DISC7: the light in hand's one door
 import { localizedStrings, t } from './textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
 import { ELIXIR_OF_UNLIFE_KEY, ELIXIR_OF_UNLIFE_RECIPE, makePotion, isIngredient } from './potions.js';
-import { isSkyrimAlchemyOn, canInspectIngredient, inspectIngredient } from './alchemy/alchemyEngine.js';
+import { isSkyrimAlchemyOn, canInspectIngredient, inspectIngredient, awardAlchemyProgression } from './alchemy/alchemyEngine.js';
 import { learnFromRecipeScroll } from './alchemy/alchemyStore.js';
 import { pickPoisonTargetWeapon, equippedPoisonableWeapons, applyPoisonToWeapon } from './alchemy/weaponPoison.js';
 import { buildAlchemyEffectEntry } from './alchemy/alchemyEffects.js';
@@ -337,17 +337,21 @@ export function useItem(item, collection, {
   // RETURNS - past the ladder and past the Used-payload tail alike.
   if (!skipTacticalConsume) {
     const noPoisonTarget = isPotion(item) && item.alch?.kind === 'poison' && !pickPoisonTargetWeapon(entity);
+    const needsPoisonTargetChoice =
+      isPotion(item) && item.alch?.kind === 'poison' && chooseTarget && !target && equippedPoisonableWeapons(entity).length > 1;
     const potionRefused = isPotion(item) && !!(noPoisonTarget || sandPotionRefusal() || pvpPotionRefusal(item) || flightBottleRefusal(item));
-    const staged = tryStartTacticalConsume(item, collection, {
-      hostOverride: tacticalHost,
-      name: nameOf?.(item) ?? item.shortName ?? item.name ?? '',
-      potionRefused,
-      commit: () => useItem(item, collection, {
-        entity, rolls, nowMinute, localItems: bag, spellCount, isEnchanted,
-        drinkPotion, revealMap, getQuest, nameOf, target, chooseTarget,
-        skipTacticalConsume: true,
-      }),
-    });
+    const staged = needsPoisonTargetChoice
+      ? null
+      : tryStartTacticalConsume(item, collection, {
+          hostOverride: tacticalHost,
+          name: nameOf?.(item) ?? item.alch?.name ?? item.shortName ?? item.name ?? '',
+          potionRefused,
+          commit: () => useItem(item, collection, {
+            entity, rolls, nowMinute, localItems: bag, spellCount, isEnchanted,
+            drinkPotion, revealMap, getQuest, nameOf, target, chooseTarget,
+            skipTacticalConsume: true,
+          }),
+        });
     if (staged) return staged;
   }
 
@@ -536,6 +540,7 @@ export function useItem(item, collection, {
           }
         },
       });
+      if (res.ok) awardAlchemyProgression(entity, { action: 'inspect' });
       out = { kind: 'inspectIngredient', ok: res.ok, effectId: res.effectId, text: res.text };
     }
   }

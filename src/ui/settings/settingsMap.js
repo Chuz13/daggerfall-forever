@@ -568,6 +568,7 @@ export const CATEGORIES = Object.freeze([
     ]),
     sec('alchemy', () => t('settings.sec.alchemy', 'Alchemy'), [
       'feat:skyrim-alchemy',
+      'feat:alchemy-progression',
     ]),
   ]),
 ]);

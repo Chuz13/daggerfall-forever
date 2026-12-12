@@ -297,6 +297,31 @@ export class PotionMakerWindow {
     this.cauldron.splice(slot, 1);
   }
 
+  /** Trim any non-store cauldron entries whose carried stock dropped (e.g. after Inspect). */
+  reconcileCauldron() {
+    if (!Array.isArray(this.cauldron) || this.cauldron.length === 0) return;
+    const avail = new Map();
+    for (const it of [...(this.hooks.packItems?.() ?? []), ...(this.hooks.wagonItems?.() ?? [])]) {
+      if (!isIngredient(it) || isEnchanted(it)) continue;
+      avail.set(it.templateIndex, (avail.get(it.templateIndex) ?? 0) + (it.stackCount ?? 1));
+    }
+    const kept = [];
+    for (const c of this.cauldron) {
+      if (typeof c?.stores === 'string') {
+        kept.push(c);
+        continue;
+      }
+      const left = avail.get(c.templateIndex) ?? 0;
+      if (left > 0) {
+        avail.set(c.templateIndex, left - 1);
+        kept.push(c);
+      }
+    }
+    if (kept.length !== this.cauldron.length) {
+      this.cauldron = kept;
+    }
+  }
+
   /** MixCauldron (:311-345), through the law. AUDIT 26 F173: the
    *  button plays its click and mixes only `if (cauldron.Count > 0)`
    *  (:393-398) - an empty pot used to hash to no recipe and pop the
@@ -307,6 +332,7 @@ export class PotionMakerWindow {
     audio.playOneShot(SOUND.ButtonClick, 1);
     if (this.cauldron.length === 0 || this._brewing) return;
     if (this._skyrimMixMode() && !this.cauldron.some((it) => typeof it?.stores === 'string')) {
+      if (this.cauldron.length < 2) return;
       const sRes = this.hooks.mixSkyrim(this.cauldron);
       if (sRes?.ok) {
         notifyApotheosisEvent('magicCraft', {
@@ -318,11 +344,17 @@ export class PotionMakerWindow {
       } else {
         this.box = this._failedBox();
       }
-      const spend = consumeCauldron(this.cauldron, {
-        takeFromPack: (t, g) => !!this.hooks.takeOne?.(t, 'pack', g),
-        takeFromWagon: (t, g) => !!this.hooks.takeOne?.(t, 'wagon', g),
-      });
-      if (spend.kind === 'spent') this.cauldron = [];
+      if (sRes?.ok || sRes?.failed === true) {
+        const toSpend =
+          sRes?.ok && Number.isInteger(sRes.savedIndex) && sRes.savedIndex >= 0 && sRes.savedIndex < this.cauldron.length
+            ? this.cauldron.filter((_, idx) => idx !== sRes.savedIndex)
+            : this.cauldron;
+        const spend = consumeCauldron(toSpend, {
+          takeFromPack: (t, g) => !!this.hooks.takeOne?.(t, 'pack', g),
+          takeFromWagon: (t, g) => !!this.hooks.takeOne?.(t, 'wagon', g),
+        });
+        if (spend.kind === 'spent') this.cauldron = [];
+      }
       return;
     }
     const result = mixCauldron(this.cauldron.map((it) => it.templateIndex));
@@ -433,7 +465,6 @@ export class PotionMakerWindow {
    *  (:302-308). */
   _fillFrom(recipe) {
     if (this._brewing) return; // POTION-DOOR: nor refilled while it brews
-    this._alchemyMode = 'recipes';
     const avail = this.ingredients();
     const { found, missing } = gatherRecipe(
       recipe,
@@ -443,6 +474,7 @@ export class PotionMakerWindow {
       this.box = { rows: [{ text: localizedText('reqIngredients', REQ_INGREDIENTS), center: true }] };
       return;
     }
+    this._alchemyMode = 'recipes';
     // ClearCauldron() (:304) - leftovers go back to the list, they
     // are not mixed in under the recipe
     this.cauldron = [];

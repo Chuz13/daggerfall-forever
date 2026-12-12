@@ -566,6 +566,7 @@ export function formatAlchemyEffectLine(e) {
   const parts = [];
   if (e.mag > 0) parts.push(`${e.mag}`);
   if (e.dur > 0) parts.push(`${e.dur}r`);
+  if (Number.isInteger(e.chance) && e.chance < 100) parts.push(`${e.chance}%`);
   return parts.length ? `${name} (${parts.join(', ')})` : name;
 }
 

@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Melyik fegyverre kenjük a mérget?
 alch.hud.dualPoison,Kettős méreg
 alch.hud.meta,Fegyverméreg
 alch.hud.remaining,{t} van hátra
+features.alchemyProgression.title,Alkímia fejlődés
+features.alchemyProgression.note,"Kiválasztja, hogy a hatásalapú alkímia a beépített Alkímia jártassággal (CSF) vagy offline foglalkozásokkal (Gyógynövénytan + Ellátás) skálázódjon."
+features.alchemyProgression.csf,Alkímia jártasság (CSF)
+features.alchemyProgression.professions,Foglalkozások (Herbalism + Provisioning)
+skill.dff.alchemy,Alkímia
+skill.desc.dff.alchemy,"Reagensek, egyedi bájitalok és fegyvermérgek mestersége. Növeli az erőt, időtartamot, vizsgálati mélységet, reagens-megtakarítást és az Erőteljes főzet esélyét."
+tooltip.skill.alchemy.stats,Erő {power}x · Vizsgálat {slots}/4 · Megtakarítás {save}% · Erőteljes +{potent}%
+alch.ui.skill,Alkímia jártasság
+alch.ui.profRanks,Ell {prov} · Gyógy {herb}
+alch.ui.powerLine,Erő: {power}x · Reagens-megtakarítás: {save}%
+alch.ui.tripleBonus,Koncentrált (3x): +25% erő
+alch.reagentSaved,Megtakarítva 1x {reagent}!

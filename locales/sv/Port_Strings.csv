@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Applicera gift på vilket vapen?
 alch.hud.dualPoison,Dubbelt gift
 alch.hud.meta,Vapengift
 alch.hud.remaining,{t} kvar
+features.alchemyProgression.title,Alkemiprogression
+features.alchemyProgression.note,Väljer om effektbaserad alkemi skalar med den inbyggda färdigheten Alkemi (CSF) eller med offline-yrken (Örtkunskap + Proviant).
+features.alchemyProgression.csf,Alkemifärdighet (CSF)
+features.alchemyProgression.professions,Yrken (Herbalism + Provisioning)
+skill.dff.alchemy,Alkemi
+skill.desc.dff.alchemy,"Mästerskap över reagenser, egna drycker och vapengifter. Ökar styrka, varaktighet, inspektionsdjup, reagensbesparing och chans för Kraftfull brygd."
+tooltip.skill.alchemy.stats,Styrka {power}x · Inspektera {slots}/4 · Spara {save}% · Kraftfull +{potent}%
+alch.ui.skill,Alkemifärdighet
+alch.ui.profRanks,Prov {prov} · Ört {herb}
+alch.ui.powerLine,Styrka: {power}x · Spara reagens: {save}%
+alch.ui.tripleBonus,Koncentrerad (3x): +25% styrka
+alch.reagentSaved,Sparade 1x {reagent}!

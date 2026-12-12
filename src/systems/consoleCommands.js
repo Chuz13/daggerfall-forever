@@ -341,7 +341,8 @@ import { createInfiniteArrow, INFINITE_ARROW_TEMPLATE } from './infiniteArrow.js
 import { createMortarAndPestle } from './mortarAndPestle.js';
 import { getModCustomItemMeta, isModDataSynced, syncModData } from './mods/modDataSync.js';
 import { discoverMods, isModsInitialized } from './mods/modRegistry.js';
-import { isSkyrimAlchemyOn, getAlchemySkillContext } from './alchemy/alchemyEngine.js';
+import { isSkyrimAlchemyOn, getAlchemySkillContext, computeAlchemyPotentChance } from './alchemy/alchemyEngine.js';
+import { setOfflineProfessionRank } from './offlineProfessions.js';
 import { allAlchemyIngredientIds } from './alchemy/alchemyIngredients.js';
 import { revealAllAlchemyEffects, resetAlchemyKnowledge, alchemyDiscoveryStats } from './alchemy/alchemyStore.js';
 import { equippedPoisonableWeapons } from './alchemy/weaponPoison.js';
@@ -2794,17 +2795,28 @@ function handleAlchemyCommand(args = []) {
     return 'Reset all alchemy reagent discoveries.';
   }
   if (sub === 'stats') {
-    const ctx = getAlchemySkillContext(playerEntity);
+    const actor = getDebugSceneContext()?.playerEntity ?? playerEntity;
+    const ctx = getAlchemySkillContext(actor);
+    const potentOdds = computeAlchemyPotentChance(ctx, { atStation: false });
     const st = alchemyDiscoveryStats();
-    const coated = equippedPoisonableWeapons(playerEntity)
+    const coated = equippedPoisonableWeapons(actor)
       .filter((w) => w.item.alchPoison)
       .map((w) => `${w.slot}:${w.item.alchPoison.name}(${Math.ceil(w.item.alchPoison.remainingS)}s)`)
       .join(', ') || 'none';
-    return `SkyrimAlchemy=${isSkyrimAlchemyOn()} | Rank=${ctx.rank} (${ctx.source}) | Power=${ctx.skillPower.toFixed(2)} | Purity=${ctx.purity} | Discovered=${st.discoveredSlots}/${st.totalSlots} (${st.fullyKnown}/${st.totalIngredients} full) | Coated=${coated}`;
+    return `SkyrimAlchemy=${isSkyrimAlchemyOn()} | Mode=${ctx.mode} (${ctx.source}) | BrewRank=${ctx.brewRank} HerbRank=${ctx.herbRank} | Power=${ctx.skillPower.toFixed(2)}x | SaveChance=${ctx.reagentSaveChance}% | PotentChance=${potentOdds}% | Purity=${ctx.purity} | Discovered=${st.discoveredSlots}/${st.totalSlots} (${st.fullyKnown}/${st.totalIngredients} full) | Coated=${coated}`;
   }
-  return 'Usage: alch <give|reveal|reset|stats>';
+  if (sub === 'prof') {
+    const track = String(args[1] || '').toLowerCase();
+    const rank = parseInt(args[2], 10);
+    if ((track !== 'provisioning' && track !== 'herbalism') || Number.isNaN(rank)) {
+      return 'Usage: alch prof <provisioning|herbalism> <0..100>';
+    }
+    const setRank = setOfflineProfessionRank(track, rank);
+    return `Offline profession "${track}" rank set to ${setRank}.`;
+  }
+  return 'Usage: alch <give|reveal|reset|stats|prof <provisioning|herbalism> <rank>>';
 }
-registerCommand('alch', 'QA Skyrim Alchemy: alch <give|reveal|reset|stats>', 'alch <subcommand>', handleAlchemyCommand);
+registerCommand('alch', 'QA Skyrim Alchemy: alch <give|reveal|reset|stats|prof>', 'alch <subcommand>', handleAlchemyCommand);
 
 function handleHousingCommand(args = []) {
   const sub = String(args[0] || 'list').toLowerCase();

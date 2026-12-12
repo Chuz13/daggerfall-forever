@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Gif op welk wapen aanbrengen?
 alch.hud.dualPoison,Dubbel gif
 alch.hud.meta,Wapengif
 alch.hud.remaining,Nog {t}
+features.alchemyProgression.title,Alchemie-voortgang
+features.alchemyProgression.note,Kiest of effect-gebaseerde alchemie meeschaalt met de ingebouwde vaardigheid Alchemie (CSF) of met offline beroepen (Kruidkunde + Proviand).
+features.alchemyProgression.csf,Alchemie-vaardigheid (CSF)
+features.alchemyProgression.professions,Beroepen (Herbalism + Provisioning)
+skill.dff.alchemy,Alchemie
+skill.desc.dff.alchemy,"Meesterschap over ingrediënten, eigen drankjes en wapengiften. Verhoogt kracht, duur, inspectiediepte, behoud van ingrediënten en kans op Krachtig brouwen."
+tooltip.skill.alchemy.stats,Kracht {power}x · Inspectie {slots}/4 · Bespaar {save}% · Krachtig +{potent}%
+alch.ui.skill,Alchemie-vaardigheid
+alch.ui.profRanks,Prov {prov} · Kruid {herb}
+alch.ui.powerLine,Kracht: {power}x · Ingrediënt sparen: {save}%
+alch.ui.tripleBonus,Geconcentreerd (3x): +25% kracht
+alch.reagentSaved,1x {reagent} bespaard!

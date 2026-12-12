@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Påfør gift på hvilket våben?
 alch.hud.dualPoison,Dobbelt gift
 alch.hud.meta,Våbengift
 alch.hud.remaining,{t} tilbage
+features.alchemyProgression.title,Alkemiprogression
+features.alchemyProgression.note,Vælger om effektbaseret alkymi skalerer med den indbyggede færdighed Alkymi (CSF) eller med offline erhverv (Urtekundskab + Proviant).
+features.alchemyProgression.csf,Alkemifærdighed (CSF)
+features.alchemyProgression.professions,Erhverv (Herbalism + Provisioning)
+skill.dff.alchemy,Alkymi
+skill.desc.dff.alchemy,"Mestring af reagenser, egne eliksirer og våbengifte. Øger styrke, varighed, inspektionsdybde, reagensbesparelse og chance for Kraftfuld bryg."
+tooltip.skill.alchemy.stats,Styrke {power}x · Inspicer {slots}/4 · Spar {save}% · Kraftfuld +{potent}%
+alch.ui.skill,Alkemifærdighed
+alch.ui.profRanks,Prov {prov} · Urt {herb}
+alch.ui.powerLine,Styrke: {power}x · Reagensbesparelse: {save}%
+alch.ui.tripleBonus,Koncentreret (3x): +25% styrke
+alch.reagentSaved,Sparede 1x {reagent}!

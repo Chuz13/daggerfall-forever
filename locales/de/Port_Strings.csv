@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Gift auf welche Waffe auftragen?
 alch.hud.dualPoison,Doppelgift
 alch.hud.meta,Waffengift
 alch.hud.remaining,Noch {t}
+features.alchemyProgression.title,Alchemie-Fortschritt
+features.alchemyProgression.note,"Legt fest, ob effektbasierte Alchemie mit der eingebauten Fertigkeit Alchemie (CSF) oder mit Offline-Berufen (Kräuterkunde + Versorgung) skaliert."
+features.alchemyProgression.csf,Alchemie-Fertigkeit (CSF)
+features.alchemyProgression.professions,Berufe (Herbalism + Provisioning)
+skill.dff.alchemy,Alchemie
+skill.desc.dff.alchemy,"Meisterschaft über Reagenzien, eigene Tränke und Waffengifte. Erhöht Stärke, Dauer, Prüftiefe, Zutatenerhalt und Chance auf mächtige Gebräue."
+tooltip.skill.alchemy.stats,Stärke {power}x · Prüfen {slots}/4 · Zutat sparen {save}% · Mächtig +{potent}%
+alch.ui.skill,Alchemie-Fertigkeit
+alch.ui.profRanks,Vers {prov} · Kräut {herb}
+alch.ui.powerLine,Stärke: {power}x · Zutat sparen: {save}%
+alch.ui.tripleBonus,Konzentriert (3x): +25% Stärke
+alch.reagentSaved,1x {reagent} gespart!

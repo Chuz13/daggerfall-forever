@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,На яку зброю нанести отруту?
 alch.hud.dualPoison,Подвійна отрута
 alch.hud.meta,Отрута для зброї
 alch.hud.remaining,Залишилось {t}
+features.alchemyProgression.title,Прогресія алхімії
+features.alchemyProgression.note,Обирає джерело зростання алхімії ефектів: вбудована навичка Алхімії (CSF) або офлайн-професії (Травництво + Провізія).
+features.alchemyProgression.csf,Навичка Алхімії (CSF)
+features.alchemyProgression.professions,Професії (Herbalism + Provisioning)
+skill.dff.alchemy,Алхімія
+skill.desc.dff.alchemy,"Майстерність реагентів, особливих зілль та отрут для зброї. Підвищує силу, тривалість, глибину огляду, шанс зберегти реагент і шанс Потужного варіння."
+tooltip.skill.alchemy.stats,Сила {power}x · Огляд {slots}/4 · Економія {save}% · Потужне +{potent}%
+alch.ui.skill,Навичка алхімії
+alch.ui.profRanks,Пров {prov} · Трав {herb}
+alch.ui.powerLine,Сила: {power}x · Економія реагенту: {save}%
+alch.ui.tripleBonus,Концентрат (3x): +25% до сили
+alch.reagentSaved,Збережено 1x {reagent}!

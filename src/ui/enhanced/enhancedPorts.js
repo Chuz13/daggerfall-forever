@@ -268,7 +268,16 @@ const potionMaker = {
           on: mode === 'mix',
           act: () => {
             w._alchemyMode = 'mix';
-            if ((w.cauldron?.length ?? 0) > SKYRIM_CAULDRON_LIMIT) w.cauldron = w.cauldron.slice(0, SKYRIM_CAULDRON_LIMIT);
+            if (Array.isArray(w.cauldron)) {
+              const seenIds = new Set();
+              w.cauldron = w.cauldron
+                .filter((c) => {
+                  if (!c || seenIds.has(c.templateIndex)) return false;
+                  seenIds.add(c.templateIndex);
+                  return true;
+                })
+                .slice(0, SKYRIM_CAULDRON_LIMIT);
+            }
           },
         },
         {
@@ -398,7 +407,14 @@ const potionMaker = {
       atStation,
       onlyKnown: true,
     });
-    const previewRows = [];
+    const previewRows = [
+      {
+        text: t('alch.ui.powerLine', 'Potency: {power}x · Save reagent: {save}%', {
+          power: ctx.skillPower.toFixed(2),
+          save: ctx.reagentSaveChance,
+        }),
+      },
+    ];
     if (pot.length === 0) {
       previewRows.push({ text: t('alch.ui.previewEmpty', 'Add 2 or 3 different reagents to brew.') });
     } else if (pot.length === 1) {
@@ -408,6 +424,9 @@ const potionMaker = {
     } else if (preview.kind === 'mixed') {
       previewRows.push({ text: `${preview.name} · ${preview.count}x · ${preview.value}g` });
       for (const e of preview.effects) previewRows.push({ text: `• ${formatAlchemyEffectLine(e)}` });
+      if (preview.hasConcentrated) {
+        previewRows.push({ text: `★ ${t('alch.ui.tripleBonus', 'Concentrated (3x): +25% potency')}` });
+      }
       if (preview.durationS > 0) {
         previewRows.push({ text: t('alch.ui.poisonDur', 'Weapon coating: {sec}s', { sec: preview.durationS }) });
       }
@@ -444,7 +463,15 @@ const potionMaker = {
           type: 'stats',
           items: [
             [t('alch.ui.gold', 'Gold'), String(w.hooks.gold?.() ?? 0)],
-            [t('alch.ui.rank', 'Alchemy Rank'), String(ctx.rank)],
+            ctx.source === 'professions'
+              ? [
+                  t('alch.ui.rank', 'Alchemy Rank'),
+                  t('alch.ui.profRanks', 'Prov {prov} · Herb {herb}', { prov: ctx.brewRank, herb: ctx.herbRank }),
+                ]
+              : [
+                  ctx.source === 'csf' ? t('alch.ui.skill', 'Alchemy Skill') : t('alch.ui.rank', 'Alchemy Rank'),
+                  String(ctx.rank),
+                ],
             [t('alch.ui.discovered', 'Discovered'), `${dStats.discoveredSlots} / ${dStats.totalSlots}`],
             [t('alch.ui.cauldron', 'Cauldron'), `${pot.length} / ${SKYRIM_CAULDRON_LIMIT}`],
           ],
@@ -495,6 +522,7 @@ const potionMaker = {
                     act: () => {
                       if (!inspectTarget || typeof w.hooks.inspectItem !== 'function') return;
                       const res = w.hooks.inspectItem(inspectTarget);
+                      if (res?.ok) w.reconcileCauldron?.();
                       if (res?.text) w.box = { rows: [{ text: res.text, center: true }] };
                     },
                   },

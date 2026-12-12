@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Applicare il veleno a quale arma?
 alch.hud.dualPoison,Doppio veleno
 alch.hud.meta,Veleno per arma
 alch.hud.remaining,{t} rimanenti
+features.alchemyProgression.title,Progressione Alchimia
+features.alchemyProgression.note,Sceglie se l’alchimia basata sugli effetti scala con l’abilità integrata Alchimia (CSF) o con le professioni offline (Erboristeria + Approvvigionamento).
+features.alchemyProgression.csf,Abilità Alchimia (CSF)
+features.alchemyProgression.professions,Professioni (Herbalism + Provisioning)
+skill.dff.alchemy,Alchimia
+skill.desc.dff.alchemy,"Padronanza di reagenti, pozioni personalizzate e veleni per armi. Aumenta potenza, durata, profondità d’ispezione, risparmio reagenti e probabilità Potente."
+tooltip.skill.alchemy.stats,Potenza {power}x · Ispezione {slots}/4 · Risparmio {save}% · Potente +{potent}%
+alch.ui.skill,Abilità Alchimia
+alch.ui.profRanks,Appr {prov} · Erb {herb}
+alch.ui.powerLine,Potenza: {power}x · Risparmio: {save}%
+alch.ui.tripleBonus,Concentrato (3x): +25% potenza
+alch.reagentSaved,Risparmiato 1x {reagent}!

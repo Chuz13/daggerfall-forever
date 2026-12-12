@@ -7,10 +7,21 @@
 // ═══════════════════════════════════════════════════════════════════
 
 import { getPref } from '../uiPrefs.js';
-import { SKILLS, skillValue } from '../skills.js';
+import { SKILLS, skillValue, ensureCustomSkillEntry, tallySkill } from '../skills.js';
 import { liveStat } from '../statMods.js';
-import { isOfflineProfessionsActive, getActiveOfflineRecord } from '../offlineProfessions.js';
-import { brewCount, potentChance, potentPct, DISTILLER, MASTER_ALCHEMIST } from '../../net/alchemyLaw.js';
+import {
+  isOfflineProfessionsActive,
+  getActiveOfflineRecord,
+  grantOfflineAlchemyXp,
+  grantOfflineHerbalismXp,
+} from '../offlineProfessions.js';
+import { brewCount, DISTILLER, MASTER_ALCHEMIST } from '../../net/alchemyLaw.js';
+import {
+  ALCHEMY_SKILL,
+  alchemyBasePowerCurve,
+  alchemyReagentSaveChance,
+  alchemyBasePotentChance,
+} from '../skills/builtinAlchemy.js';
 import { ELIXIR_OF_UNLIFE_KEY, potionKeyFromCauldron, potionRecipeByKey } from '../potions.js';
 import { CLASSIC_RECIPE_KEYS } from '../loot/loot.js';
 import { setItemFields, mintCondition } from '../item/itemTemplates.js';
@@ -34,52 +45,91 @@ export const ALCHEMY_MIN_PRICE = 15;
 /** Live toggle read: Skyrim-like alchemy ON by default. */
 export const isSkyrimAlchemyOn = () => getPref('skyrimAlchemy') !== false;
 
+/** Live progression mode: `'csf'` (built-in Alchemy skill, default) or `'professions'` (Herbalism + Provisioning). */
+export const alchemyProgressionMode = () => (getPref('alchemyProgression') === 'professions' ? 'professions' : 'csf');
+
 /**
- * Derive current alchemy rank (0..100), specs, and skillPower multiplier.
- * Uses Provisioning/Alchemy offline track when active, else (Medical + INT) / 2.
+ * Derive current alchemy ranks (0..100/200), specs, skillPower multiplier, and reagent save chance.
  * @param {any} playerEntity
  */
 export function getAlchemySkillContext(playerEntity) {
   const intel = playerEntity ? liveStat(playerEntity, 'intelligence') : 50;
   const safeInt = Number.isFinite(intel) ? Math.max(10, Math.min(200, intel)) : 50;
+  const mode = alchemyProgressionMode();
 
-  let rank = 0;
+  let brewRank = 0;
+  let herbRank = 0;
   let brewer = false;
   let distiller = false;
   let masterAlchemist = false;
   let source = 'classic';
 
-  if (isOfflineProfessionsActive()) {
-    const rec = getActiveOfflineRecord();
-    const track = rec?.tracks?.provisioning ?? rec?.tracks?.alchemy ?? null;
-    if (track && Number.isFinite(track.rank)) {
-      rank = Math.max(0, Math.min(100, Math.trunc(track.rank)));
-      const specs = track.specs ?? {};
-      brewer = specs[50] === 'brewer';
-      distiller = specs[50] === DISTILLER;
-      masterAlchemist = specs[100] === MASTER_ALCHEMIST;
-      source = 'professions';
+  if (mode === 'csf') {
+    if (playerEntity) {
+      ensureCustomSkillEntry(playerEntity, ALCHEMY_SKILL);
+      brewRank = Math.max(0, Math.min(200, Math.trunc(skillValue(playerEntity, ALCHEMY_SKILL) || 0)));
+    } else {
+      brewRank = 5;
     }
+    herbRank = brewRank;
+    masterAlchemist = brewRank >= 100;
+    source = 'csf';
+  } else if (isOfflineProfessionsActive()) {
+    const rec = getActiveOfflineRecord();
+    const prov = rec?.tracks?.provisioning ?? rec?.tracks?.alchemy ?? null;
+    const herb = rec?.tracks?.herbalism ?? null;
+    brewRank = prov && Number.isFinite(prov.rank) ? Math.max(0, Math.min(100, Math.trunc(prov.rank))) : 0;
+    herbRank = herb && Number.isFinite(herb.rank) ? Math.max(0, Math.min(100, Math.trunc(herb.rank))) : 0;
+    const specs = prov?.specs ?? {};
+    brewer = specs[50] === 'brewer';
+    distiller = specs[50] === DISTILLER;
+    masterAlchemist = specs[100] === MASTER_ALCHEMIST;
+    source = 'professions';
   }
 
   if (source === 'classic' && playerEntity) {
     const med = skillValue(playerEntity, SKILLS.Medical) || 0;
-    rank = Math.max(0, Math.min(100, Math.round((med + safeInt) / 2)));
+    brewRank = Math.max(0, Math.min(100, Math.round((med + safeInt) / 2)));
+    herbRank = brewRank;
   }
 
-  const skillPower = 0.75 + (rank / 100) * 1.15 + ((safeInt - 50) / 100) * 0.2;
-  const purity = rank >= 75 || masterAlchemist;
+  const baseCurve = alchemyBasePowerCurve(brewRank);
+  const intBonus = ((safeInt - 50) / 100) * 0.35;
+  const herbPurityMult = source === 'professions' ? 1 + (Math.min(100, herbRank) / 100) * 0.2 : 1.0;
+  const skillPower = Math.max(0.5, (baseCurve + intBonus) * herbPurityMult);
+  const purity = brewRank >= 75 || masterAlchemist;
+  const reagentSaveChance = alchemyReagentSaveChance(herbRank);
+  const inspectSlots = inspectSlotsForRank(herbRank);
 
   return {
-    rank,
+    mode,
+    source,
+    rank: brewRank,
+    brewRank,
+    herbRank,
     intel: safeInt,
     brewer,
     distiller,
     masterAlchemist,
     purity,
-    skillPower: Math.max(0.5, skillPower),
-    source,
+    skillPower,
+    herbPurityMult,
+    reagentSaveChance,
+    inspectSlots,
   };
+}
+
+/**
+ * Progressive Potent brew chance (%) across all progression modes.
+ * @param {ReturnType<typeof getAlchemySkillContext>} ctx
+ * @param {{ atStation?: boolean }} [opts]
+ */
+export function computeAlchemyPotentChance(ctx, { atStation = false } = {}) {
+  const base = alchemyBasePotentChance(ctx?.rank ?? 0);
+  const stationBonus = atStation ? 10 : 0;
+  const distillerBonus = ctx?.distiller ? 10 : 0;
+  const herbBonus = ctx?.source === 'professions' ? Math.floor((Math.min(100, ctx.herbRank ?? 0) / 100) * 10) : 0;
+  return Math.max(0, Math.min(100, base + stationBonus + distillerBonus + herbBonus));
 }
 
 /** Max ingredient effect slot (1..4) unlockable via Inspect at `rank`. */
@@ -130,7 +180,9 @@ function matchExactRecipe(templateIndices, allowClassicRecipes = false) {
 
 function buildCompactSig(kind, effects, durationS, potent) {
   const prefix = kind === 'poison' ? 'x' : 'p';
-  const body = effects.map((e) => `${e.id}:${e.mag}:${e.dur}`).join('|');
+  const body = effects
+    .map((e) => `${e.id}:${e.mag}:${e.dur}${Number.isInteger(e.chance) ? `:c${e.chance}` : ''}`)
+    .join('|');
   const tail = `${durationS ? `:d${durationS}` : ''}${potent ? `:t${potent}` : ''}`;
   const full = `${prefix}:${body}${tail}`;
   if (full.length <= 120) return full;
@@ -229,16 +281,26 @@ export function evaluateSkyrimMix(
     .map(([id, info]) => {
       const def = alchemyEffectById(id);
       if (!def) return null;
-      const mult = ctx.skillPower * info.maxMult * potentScale;
+      const concentrated = info.count >= 3;
+      const tripleMult = concentrated ? 1.25 : 1.0;
+      const mult = ctx.skillPower * info.maxMult * tripleMult * potentScale;
       const mag = def.baseMag > 0 ? Math.max(1, Math.round(def.baseMag * mult)) : 0;
-      let dur = def.baseDur > 0 ? Math.max(1, Math.round(def.baseDur * (0.8 + ctx.rank * 0.008) * potentScale)) : 0;
+      let dur = def.baseDur > 0 ? Math.max(1, Math.round(def.baseDur * (0.8 + Math.min(120, ctx.rank) * 0.008) * potentScale)) : 0;
       if (Number.isFinite(def.maxDur)) dur = Math.min(def.maxDur, dur);
-      const score = def.baseValue * info.maxMult * (info.count >= 3 ? 1.15 : 1.0);
+      let chance;
+      if (Number.isFinite(def.chanceMin) && Number.isFinite(def.chanceMax)) {
+        const tNorm = Math.min(100, Math.max(0, ctx.rank)) / 100;
+        const rawChance = def.chanceMin + (def.chanceMax - def.chanceMin) * tNorm;
+        chance = Math.max(1, Math.min(100, Math.round(rawChance * potentScale)));
+      }
+      const score = def.baseValue * info.maxMult * (concentrated ? 1.15 : 1.0);
       return {
         id: def.id,
         def,
         mag,
         dur,
+        chance,
+        concentrated,
         score,
         polarity: def.polarity,
         participants: info.participants,
@@ -258,14 +320,19 @@ export function evaluateSkyrimMix(
 
   const impure = resolved.some((e) => e.polarity !== primaryPolarity);
   const bottleKind = primaryPolarity === 'negative' ? 'poison' : 'potion';
-  const compactEffects = resolved.map((e) => ({ id: e.id, mag: e.mag, dur: e.dur }));
+  const compactEffects = resolved.map((e) => ({
+    id: e.id,
+    mag: e.mag,
+    dur: e.dur,
+    ...(Number.isInteger(e.chance) ? { chance: e.chance } : {}),
+  }));
   const durationS = bottleKind === 'poison' ? computePoisonDurationS(ctx.rank, { brewer: ctx.brewer, potent }) : 0;
   const value = computeAntiExploitPrice(compactEffects, ctx.rank, potent);
-  const count = brewCount(ctx.rank, ctx.brewer ? 'brewer' : null, null);
-  const potentOdds = potentChance(ctx.rank, {
-    distiller: ctx.distiller,
-    steps: atStation ? 1 : 0,
-  });
+  const count =
+    ctx.source === 'csf'
+      ? (ctx.rank >= 75 ? 3 : 2)
+      : brewCount(ctx.rank, ctx.brewer ? 'brewer' : null, null);
+  const potentOdds = computeAlchemyPotentChance(ctx, { atStation });
   const art = alchemyBottleArt(primary.def.tint);
   const name = formatBottleName(bottleKind, primary.def, compactEffects.length, potent);
   const sig = buildCompactSig(bottleKind, compactEffects, durationS, potent);
@@ -284,6 +351,8 @@ export function evaluateSkyrimMix(
     value,
     purified,
     impure,
+    hasConcentrated: resolved.some((e) => e.concentrated),
+    reagentSaveChance: ctx.reagentSaveChance,
     art,
     ctx,
   };
@@ -306,16 +375,23 @@ export function resolveSkyrimMix(templateIndices, { playerEntity = null, atStati
 
   // Roll Potent chance
   const isPotent = pre.potentOdds > 0 && rolls() * 100 < pre.potentOdds;
+  const potentBonusPct = pre.ctx.masterAlchemist || (pre.ctx.source === 'csf' && pre.ctx.rank >= 100) ? 40 : 25;
   const finalResult = isPotent
     ? evaluateSkyrimMix(templateIndices, {
         playerEntity,
         atStation,
         onlyKnown: false,
-        potentPctOverride: potentPct(pre.ctx.masterAlchemist ? MASTER_ALCHEMIST : null),
+        potentPctOverride: potentBonusPct,
       })
     : pre;
 
   if (finalResult.kind !== 'mixed') return finalResult;
+
+  // Roll reagent conservation (Herbalism in Professions mode, Alchemy skill in CSF mode)
+  let savedIndex = -1;
+  if (finalResult.reagentSaveChance > 0 && templateIndices.length > 0 && rolls() * 100 < finalResult.reagentSaveChance) {
+    savedIndex = Math.max(0, Math.min(templateIndices.length - 1, Math.floor(rolls() * templateIndices.length)));
+  }
 
   // Discover shared effects on participating ingredients
   let newlyDiscovered = 0;
@@ -327,6 +403,7 @@ export function resolveSkyrimMix(templateIndices, { playerEntity = null, atStati
 
   return {
     ...finalResult,
+    savedIndex,
     newlyDiscovered,
   };
 }
@@ -344,6 +421,7 @@ export function mintAlchemyBottle(mixResult) {
       id: String(e.id),
       mag: Math.trunc(Number(e.mag) || 0),
       dur: Math.trunc(Number(e.dur) || 0),
+      ...(Number.isInteger(e.chance) ? { chance: e.chance } : {}),
     })),
     ...(mixResult.durationS > 0 ? { durationS: Math.trunc(mixResult.durationS) } : {}),
     ...(mixResult.potent > 0 ? { potent: Math.trunc(mixResult.potent) } : {}),
@@ -372,8 +450,8 @@ export function canInspectIngredient(item, playerEntity) {
   if (!item || item.questItem || item.locked || isEnchanted(item)) return false;
   const slots = ingredientEffectsOf(item.templateIndex);
   if (!slots) return false;
-  const { rank } = getAlchemySkillContext(playerEntity);
-  const maxSlots = inspectSlotsForRank(rank);
+  const { herbRank } = getAlchemySkillContext(playerEntity);
+  const maxSlots = inspectSlotsForRank(herbRank);
   const mask = knownMask(item.templateIndex);
   for (let i = 0; i < maxSlots; i++) {
     if ((mask & (1 << i)) === 0) return true;
@@ -404,8 +482,8 @@ export function inspectIngredient(item, collection, { playerEntity, applySelfEff
       text: t('alch.inspect.invalid', 'This item has no alchemical properties.'),
     };
   }
-  const { rank } = getAlchemySkillContext(playerEntity);
-  const maxSlots = inspectSlotsForRank(rank);
+  const { herbRank } = getAlchemySkillContext(playerEntity);
+  const maxSlots = inspectSlotsForRank(herbRank);
   const mask = knownMask(item.templateIndex);
   let targetSlot = -1;
   for (let i = 0; i < maxSlots; i++) {
@@ -456,4 +534,23 @@ export function inspectIngredient(item, collection, { playerEntity, applySelfEff
     effectName: effName,
     text: t('alch.inspect.discovered', 'Discovered property: {effect}.', { effect: effName }),
   };
+}
+
+/**
+ * Award alchemy progression (CSF Alchemy skill uses or Herbalism + Provisioning XP).
+ * @param {any} playerEntity
+ * @param {{ action?: 'brew'|'inspect', atStation?: boolean, newlyDiscovered?: number }} [opts]
+ */
+export function awardAlchemyProgression(playerEntity, { action = 'brew', atStation = false, newlyDiscovered = 0 } = {}) {
+  if (alchemyProgressionMode() === 'csf') {
+    const uses = action === 'inspect' ? 3 : (atStation ? 4 : 2) + Math.max(0, newlyDiscovered | 0) * 3;
+    if (playerEntity) tallySkill(playerEntity, ALCHEMY_SKILL, uses);
+    return;
+  }
+  if (action === 'inspect') {
+    grantOfflineHerbalismXp(35);
+    return;
+  }
+  grantOfflineAlchemyXp((atStation ? 25 : 12) + Math.max(0, newlyDiscovered | 0) * 35);
+  grantOfflineHerbalismXp(atStation ? 10 : 6);
 }

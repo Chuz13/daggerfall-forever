@@ -2,7 +2,7 @@
 import '../modsOff.js';
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,8 +24,19 @@ import {
   inspectSlotsForRank,
   computePoisonDurationS,
   isSkyrimAlchemyOn,
+  alchemyProgressionMode,
+  getAlchemySkillContext,
+  computeAlchemyPotentChance,
+  awardAlchemyProgression,
   ALCHEMY_MAX_PRICE,
 } from '../../src/systems/alchemy/alchemyEngine.js';
+import {
+  ALCHEMY_SKILL,
+  alchemySkillEnabled,
+  alchemyBasePowerCurve,
+  alchemyReagentSaveChance,
+  alchemyBasePotentChance,
+} from '../../src/systems/skills/builtinAlchemy.js';
 import {
   knownMask,
   knownEffectsOf,
@@ -54,7 +65,14 @@ import { applySpell } from '../../src/systems/effects.js';
 import { PORT_SPECS } from '../../src/ui/enhanced/enhancedPorts.js';
 import { PotionMakerWindow } from '../../src/ui/potionMakerWindow.js';
 import { useItem } from '../../src/systems/useItem.js';
-import { classifyTacticalConsumable } from '../../src/combat/tacticalConsume.js';
+import {
+  classifyTacticalConsumable,
+  setTacticalConsumeHost,
+  stepTacticalConsume,
+  cancelTacticalConsume,
+  tacticalConsumeDebugState,
+} from '../../src/combat/tacticalConsume.js';
+import { snapshotPlayer } from '../../src/systems/save/save.js';
 import { ELIXIR_OF_UNLIFE_RECIPE, POTION_RECIPES, potionRecipeKey } from '../../src/systems/potions.js';
 import { EQUIP_SLOTS } from '../../src/systems/equip.js';
 import { HAND_WRAPS_TEMPLATE } from '../../src/characters/handWrapsIds.js';
@@ -68,7 +86,12 @@ import { isIngredientTemplate } from '../../src/ui/native/nativeInventory.js';
 import { whereIs } from '../../src/ui/settings/settingsMap.js';
 import { FEATURES, checkFeature } from '../../src/systems/features.js';
 import { setPref, _resetForTests } from '../../src/systems/uiPrefs.js';
-import { setActiveOfflineRecord, _resetOfflineProfessionsForTests } from '../../src/systems/offlineProfessions.js';
+import {
+  setActiveOfflineRecord,
+  getActiveOfflineRecord,
+  setOfflineProfessionRank,
+  _resetOfflineProfessionsForTests,
+} from '../../src/systems/offlineProfessions.js';
 import { modSaveRecords, restoreModSaveRecords } from '../../src/systems/modSaveData.js';
 import { executeConsoleCommand } from '../../src/systems/consoleCommands.js';
 import { playerEntity } from '../../src/characters/playerEntity.js';
@@ -130,6 +153,7 @@ test('mixing 2-3 ingredients discovers shared effects, enforces Purity at 75+, c
   // Purity passive at rank >= 75 strips opposite-polarity side effects
   // 41 Spider's Venom (freeAction+, paralyze-, lingeringPoison-, damageHealth-) + 47 Giant Scorpion Stinger (curePoison+, damageHealth-, paralyze-, lingeringPoison-)
   // Also 65 Mercury (restoreHealth+, fortifySpeed+, damageHealth-, lingeringPoison-) + 23 Red Poppy (restoreHealth+, fortifyStrength+, damageFatigue-, lingeringPoison-)
+  setPref('alchemyProgression', 'professions');
   setActiveOfflineRecord({
     tracks: { provisioning: { profession: 'provisioning', xp: 60000, rank: 80, specs: { 50: 'brewer', 100: null } } },
     stores: {},
@@ -137,6 +161,7 @@ test('mixing 2-3 ingredients discovers shared effects, enforces Purity at 75+, c
     made: { crafts: [], works: [], brews: [] },
   });
   const pureRes = evaluateSkyrimMix([65, 23], { playerEntity: player });
+  setPref('alchemyProgression', 'csf');
   assert.equal(pureRes.kind, 'mixed');
   assert.equal(pureRes.purified, true);
   assert.equal(pureRes.impure, false);
@@ -388,8 +413,8 @@ test('Mod API v2: apothecary-elixirs loads tinted modded ingredients, stocks Alc
   });
   syncModData();
 
-  assert.equal(isIngredientTemplate(9101), true);
-  assert.deepEqual(ingredientEffectsOf(9101), ['invisibility', 'restoreMagicka', 'chameleon', 'silence']);
+  assert.equal(isIngredientTemplate(9301), true);
+  assert.deepEqual(ingredientEffectsOf(9301), ['invisibility', 'restoreMagicka', 'chameleon', 'silence']);
 
   srand(42);
   const modStock = stockShopShelf(
@@ -402,15 +427,15 @@ test('Mod API v2: apothecary-elixirs loads tinted modded ingredients, stocks Alc
     assert.equal(modStock[i].templateIndex, baseStock[i].templateIndex, 'no PRNG drift on existing shelf items');
   }
 
-  // Brew using modded ingredient 9101 + vanilla 39 Ectoplasm (share invisibility & restoreMagicka)
-  const modMix = resolveSkyrimMix([9101, 39], { playerEntity: { stats: { intelligence: 50 }, skills: new Array(35).fill(30) } });
+  // Brew using modded ingredient 9301 + vanilla 39 Ectoplasm (share invisibility & restoreMagicka)
+  const modMix = resolveSkyrimMix([9301, 39], { playerEntity: { stats: { intelligence: 50 }, skills: new Array(35).fill(30) } });
   assert.equal(modMix.kind, 'mixed');
   const bottle = mintAlchemyBottle(modMix);
 
   // Disable mod and verify bottle does not crash
   setModEnabled('apothecary-elixirs', false);
   syncModData();
-  assert.equal(isIngredientTemplate(9101), false);
+  assert.equal(isIngredientTemplate(9301), false);
   assert.equal(potionMacroName(bottle), modMix.name);
 });
 
@@ -532,7 +557,7 @@ test('QA regression fixes: basics.affinity immunity, paralyze ICD on miss, poiso
   registerModItemBridge({
     registerCustomTemplates: (rows) => replayed.push(...rows),
   });
-  assert.ok(replayed.some((r) => r.index === 9101 && r.name === 'Moonshadow Blossom'));
+  assert.ok(replayed.some((r) => r.index === 9301 && r.name === 'Moonshadow Blossom'));
 
   // 6. potionMaker Inspect target follows clicked ingredient (_selectedInspectId)
   const pack = [
@@ -562,14 +587,14 @@ test('QA regression fixes: basics.affinity immunity, paralyze ICD on miss, poiso
   assert.equal(inspectedIdx, 16);
 });
 
-test('modded ingredient 9101 (Moonshadow Blossom) passes itemLaw and alch give / additem', () => {
+test('modded ingredient 9301 (Moonshadow Blossom) passes itemLaw and alch give / additem', () => {
   const manifest = JSON.parse(readFileSync(join(root, 'mods/examples/apothecary-elixirs/manifest.json'), 'utf8'));
   const ingredientsJson = readFileSync(join(root, 'mods/examples/apothecary-elixirs/ingredients.json'), 'utf8');
   registerVirtualMod(manifest, { 'ingredients.json': ingredientsJson });
   registerModItemBridge({ registerCustomTemplates });
   syncModData();
 
-  const moon = mintCondition(setItemFields({ group: 'PlantIngredients1', templateIndex: 9101, stackCount: 5 }));
+  const moon = mintCondition(setItemFields({ group: 'PlantIngredients1', templateIndex: 9301, stackCount: 5 }));
   assert.deepEqual(itemFindings(moon), []);
   assert.ok(validLootItem(moon) !== null);
 
@@ -578,7 +603,7 @@ test('modded ingredient 9101 (Moonshadow Blossom) passes itemLaw and alch give /
     playerEntity.items.length = 0;
     const out = executeConsoleCommand('alch', ['give']);
     assert.ok(out.includes('Moonshadow Blossom'), `Expected Moonshadow Blossom in: ${out}`);
-    assert.ok(playerEntity.items.some((it) => it.templateIndex === 9101));
+    assert.ok(playerEntity.items.some((it) => it.templateIndex === 9301));
 
     const searchWin = new PotionMakerWindow({
       packItems: () => playerEntity.items,
@@ -594,10 +619,285 @@ test('modded ingredient 9101 (Moonshadow Blossom) passes itemLaw and alch give /
     assert.ok(listCol.items.some((it) => it.label.includes('Moonshadow Blossom')));
 
     playerEntity.items.length = 0;
-    const addOut = executeConsoleCommand('additem', ['9101', '3']);
+    const addOut = executeConsoleCommand('additem', ['9301', '3']);
     assert.ok(addOut.includes('Moonshadow Blossom'), `Expected Moonshadow Blossom in: ${addOut}`);
-    const granted = playerEntity.items.find((it) => it.templateIndex === 9101);
+    const granted = playerEntity.items.find((it) => it.templateIndex === 9301);
     assert.equal(granted?.stackCount, 3);
+
+    playerEntity.items.length = 0;
+    const addByNameOut = executeConsoleCommand('additem', ['moonshadow', '3']);
+    assert.ok(addByNameOut.includes('Moonshadow Blossom'), `Expected Moonshadow Blossom in: ${addByNameOut}`);
+    const grantedByName = playerEntity.items.find((it) => it.templateIndex === 9301);
+    assert.equal(grantedByName?.stackCount, 3);
+  } finally {
+    playerEntity.items.length = 0;
+    playerEntity.items.push(...savedItems);
+  }
+});
+
+test('feat:alchemy-progression, CSF dff:alchemy skill, quadratic scaling, triple-reagent +25%, and dynamic chanceBase', () => {
+  const entry = FEATURES.find((f) => f.id === 'alchemy-progression');
+  assert.ok(entry);
+  assert.deepEqual(checkFeature(entry), []);
+  const loc = whereIs('feat:alchemy-progression');
+  assert.equal(loc?.tab?.id, 'dff');
+  assert.equal(loc?.section?.id, 'alchemy');
+
+  // Default is CSF mode
+  assert.equal(alchemyProgressionMode(), 'csf');
+  assert.equal(alchemySkillEnabled(), true);
+
+  setPref('alchemyProgression', 'professions');
+  assert.equal(alchemyProgressionMode(), 'professions');
+  assert.equal(alchemySkillEnabled(), false);
+  setPref('alchemyProgression', 'csf');
+  assert.equal(alchemySkillEnabled(), true);
+
+  // Curve checkpoints
+  assert.ok(Math.abs(alchemyBasePowerCurve(0) - 0.65) < 1e-6);
+  assert.ok(Math.abs(alchemyBasePowerCurve(50) - 1.75) < 1e-6);
+  assert.ok(Math.abs(alchemyBasePowerCurve(100) - 3.5) < 1e-6);
+  assert.equal(alchemyReagentSaveChance(0), 0);
+  assert.equal(alchemyReagentSaveChance(100), 25);
+  assert.equal(alchemyBasePotentChance(0), 0);
+  assert.equal(alchemyBasePotentChance(25), 5);
+  assert.equal(alchemyBasePotentChance(50), 10);
+  assert.equal(alchemyBasePotentChance(75), 18);
+  assert.equal(alchemyBasePotentChance(100), 28);
+
+  // Compare novice (1) vs grandmaster (100) CSF alchemy
+  const novice = { stats: { intelligence: 50 }, customSkills: { [ALCHEMY_SKILL]: { value: 1, uses: 0 } } };
+  const master = { stats: { intelligence: 100 }, customSkills: { [ALCHEMY_SKILL]: { value: 100, uses: 0 } } };
+
+  // 16 Red Berries + 42 Troll's Blood -> restoreHealth (2x)
+  const novMix = evaluateSkyrimMix([16, 42], { playerEntity: novice });
+  const masMix = evaluateSkyrimMix([16, 42], { playerEntity: master });
+  assert.equal(novMix.kind, 'mixed');
+  assert.equal(masMix.kind, 'mixed');
+  assert.ok(masMix.effects[0].mag > novMix.effects[0].mag * 4, '100 Alchemy + 100 INT should vastly outscale rank 1');
+  assert.equal(novMix.count, 2);
+  assert.equal(masMix.count, 3);
+
+  // Triple-reagent concentration (+25%): 16 Red Berries + 42 Troll's Blood + 65 Mercury all share restoreHealth
+  const triMix = evaluateSkyrimMix([16, 42, 65], { playerEntity: master });
+  assert.equal(triMix.kind, 'mixed');
+  assert.equal(triMix.hasConcentrated, true);
+  const masRh = masMix.effects.find((e) => e.id === 'restoreHealth')?.mag ?? 0;
+  const triRh = triMix.effects.find((e) => e.id === 'restoreHealth')?.mag ?? 0;
+  assert.ok(triRh > masRh, '3-reagent match should boost magnitude by +25%');
+
+  // Dynamic chanceBase on Paralyze (41 Spider's Venom + 47 Giant Scorpion Stinger)
+  const novPoison = evaluateSkyrimMix([41, 47], { playerEntity: novice });
+  const masPoison = evaluateSkyrimMix([41, 47], { playerEntity: master });
+  const novParalyze = novPoison.effects.find((e) => e.id === 'paralyze');
+  const masParalyze = masPoison.effects.find((e) => e.id === 'paralyze');
+  assert.ok(novParalyze && masParalyze);
+  assert.ok(masParalyze.chance > novParalyze.chance);
+  assert.equal(masParalyze.chance, 100);
+
+  // awardAlchemyProgression tallies CSF skill uses in CSF mode
+  const prevUses = novice.customSkills[ALCHEMY_SKILL].uses;
+  awardAlchemyProgression(novice, { action: 'brew', atStation: true, newlyDiscovered: 1 });
+  assert.ok(novice.customSkills[ALCHEMY_SKILL].uses > prevUses);
+
+  // setskill alchemy console command updates CSF skill
+  const prevVal = playerEntity.customSkills?.[ALCHEMY_SKILL]?.value ?? 5;
+  try {
+    const cmdOut = executeConsoleCommand('setskill', ['alchemy', '80']);
+    assert.ok(cmdOut.includes('80'), cmdOut);
+    assert.equal(getAlchemySkillContext(playerEntity).rank, 80);
+  } finally {
+    executeConsoleCommand('setskill', ['alchemy', String(prevVal)]);
+  }
+});
+
+test('Variant A Professions mode: Herbalism governs Inspect/save/purity bonus, Provisioning governs brewing', () => {
+  setPref('alchemyProgression', 'professions');
+  setActiveOfflineRecord({
+    tracks: {
+      provisioning: { profession: 'provisioning', xp: 1000, rank: 10, specs: { 50: null, 100: null } },
+      herbalism: { profession: 'herbalism', xp: 64000, rank: 80, specs: { 50: null, 100: null } },
+    },
+    stores: {},
+    carried: {},
+    made: { crafts: [], works: [], brews: [] },
+  });
+
+  const player = { stats: { intelligence: 50 }, skills: new Array(35).fill(0), health: 100 };
+  const ctx = getAlchemySkillContext(player);
+  assert.equal(ctx.source, 'professions');
+  assert.equal(ctx.brewRank, 10);
+  assert.equal(ctx.herbRank, 80);
+  assert.equal(ctx.inspectSlots, 4);
+  assert.equal(ctx.reagentSaveChance, 20);
+  assert.ok(ctx.herbPurityMult > 1.15);
+  assert.equal(computeAlchemyPotentChance(ctx, { atStation: false }), 8);
+
+  // Inspect can unlock slot 1+ even when Provisioning is 10, because Herbalism is 80
+  const pack = [{ group: 'PlantIngredients1', templateIndex: 16, stackCount: 5 }];
+  assert.equal(inspectIngredient(pack[0], pack, { playerEntity: player }).ok, true);
+  assert.equal(inspectIngredient(pack[0], pack, { playerEntity: player }).ok, true);
+
+  // Reagent conservation triggers when roll is below reagentSaveChance (20%)
+  const savedMix = resolveSkyrimMix([16, 42], { playerEntity: player, rolls: () => 0.05 });
+  assert.equal(savedMix.kind, 'mixed');
+  assert.ok(savedMix.savedIndex >= 0 && savedMix.savedIndex < 2);
+
+  // awardAlchemyProgression routes Inspect -> Herbalism XP, Brew -> Provisioning + Herbalism XP
+  const beforeProv = getActiveOfflineRecord().tracks.provisioning.xp;
+  const beforeHerb = getActiveOfflineRecord().tracks.herbalism.xp;
+  awardAlchemyProgression(player, { action: 'inspect' });
+  assert.ok(getActiveOfflineRecord().tracks.herbalism.xp > beforeHerb);
+  assert.equal(getActiveOfflineRecord().tracks.provisioning.xp, beforeProv);
+  awardAlchemyProgression(player, { action: 'brew', atStation: true, newlyDiscovered: 1 });
+  assert.ok(getActiveOfflineRecord().tracks.provisioning.xp > beforeProv);
+
+  // Console command `alch prof` sets rank
+  assert.equal(setOfflineProfessionRank('herbalism', 95), 95);
+  const profOut = executeConsoleCommand('alch', ['prof', 'provisioning', '75']);
+  assert.ok(profOut.includes('75'));
+  assert.equal(getAlchemySkillContext(player).brewRank, 75);
+});
+
+test('Audit regression fixes: arrow refusal, Dual Wield tactical poison chooseTarget, cauldron reconcile/dedup, snapshotPlayer deep-clone, DrainAttribute dur=0', () => {
+  // 1. Arrows (ammunition) cannot be poisoned
+  assert.equal(isPoisonableWeapon({ group: 'Weapons', templateIndex: 131, name: 'Arrow' }), false);
+
+  // 2. DrainAttribute effects have dur === 0 (permanent until healed, not phantom 6r)
+  const drainMix = evaluateSkyrimMix([41, 70], { playerEntity: { stats: { intelligence: 50 }, customSkills: { 'dff:alchemy': { value: 50, uses: 0 } } } });
+  const drainEff = drainMix.effects?.find((e) => e.id === 'drainSpeed' || e.id === 'drainStrength' || e.id === 'drainAgility');
+  if (drainEff) assert.equal(drainEff.dur, 0);
+  const directDrain = alchemyEffectById('drainSpeed');
+  assert.equal(directDrain?.baseDur, 0);
+
+  // 3. Dual Wield + tacticalConsumables in combat: chooseTarget prompts BEFORE starting 1.3s channel, then uses brewed name
+  setPref('tacticalConsumables', true);
+  const tacticalMsgs = [];
+  setTacticalConsumeHost({ inCombat: () => true, say: (m) => tacticalMsgs.push(m) });
+  try {
+    const right = { group: 'Weapons', templateIndex: 120, name: 'Iron Longsword', equipSlot: EQUIP_SLOTS.RightHand };
+    const left = { group: 'Weapons', templateIndex: 113, name: 'Iron Dagger', equipSlot: EQUIP_SLOTS.LeftHand };
+    const poison = {
+      group: 'UselessItems1',
+      templateIndex: 83,
+      name: 'Glass Bottle',
+      stackCount: 1,
+      alch: { kind: 'poison', name: 'Venom of Paralyze', durationS: 60, effects: [{ id: 'damageHealth', mag: 30, dur: 0 }] },
+    };
+    const ent = {
+      health: 100,
+      items: [right, left, poison],
+      equip: { slots: { [EQUIP_SLOTS.RightHand]: right, [EQUIP_SLOTS.LeftHand]: left } },
+    };
+    const rPick = useItem(poison, ent.items, { entity: ent, chooseTarget: true });
+    assert.equal(rPick.kind, 'chooseTarget');
+    const rChannel = useItem(poison, ent.items, { entity: ent, target: left, chooseTarget: true });
+    assert.equal(rChannel.kind, 'consuming');
+    assert.equal(tacticalConsumeDebugState().sub, 'poison');
+    for (let i = 0; i < 15; i++) stepTacticalConsume(0.1, { entity: ent, inCombat: () => true });
+    assert.equal(left.alchPoison?.name, 'Venom of Paralyze');
+    assert.ok(tacticalMsgs.some((m) => m.includes('Venom of Paralyze')));
+  } finally {
+    cancelTacticalConsume();
+    setTacticalConsumeHost(null);
+    setPref('tacticalConsumables', false);
+  }
+
+  // 4. PotionMakerWindow reconcileCauldron + Mixing mode deduplication
+  const pack = [
+    { group: 'PlantIngredients1', templateIndex: 16, name: 'Red Berries', stackCount: 1 },
+    { group: 'PlantIngredients1', templateIndex: 42, name: "Troll's Blood", stackCount: 2 },
+  ];
+  const win = new PotionMakerWindow({
+    packItems: () => pack,
+    wagonItems: () => [],
+    gold: () => 100,
+    entity: { stats: { intelligence: 50 }, customSkills: { 'dff:alchemy': { value: 50, uses: 0 } } },
+    mixSkyrim: () => ({ ok: false }),
+    inspectItem: () => {
+      pack.splice(0, 1); // Inspect consumed last Red Berries
+      return { ok: true, text: 'Discovered' };
+    },
+  });
+  win.cauldron.push({ ...pack[0], stackCount: 1 }, { ...pack[0], stackCount: 1 }, { ...pack[1], stackCount: 1 });
+  win._alchemyMode = 'recipes';
+  const viewRec = PORT_SPECS.potionMaker.view(win);
+  const modeChips = viewRec.blocks.find((b) => b.type === 'chips');
+  modeChips.items[0].act(); // Switch to Mixing (3) -> must deduplicate 16
+  assert.equal(win.cauldron.filter((c) => c.templateIndex === 16).length, 1);
+
+  const viewMix = PORT_SPECS.potionMaker.view(win);
+  const actionsBlock = viewMix.blocks.find((b) => b.type === 'cols').cols[1][2];
+  actionsBlock.items[0].act(); // Inspect Red Berries (removes last unit from pack)
+  assert.equal(win.cauldron.some((c) => c.templateIndex === 16), false, 'reconcileCauldron removes consumed reagent from cauldron');
+
+  // 5. snapshotPlayer deep-clones alchPoison so subsequent ticking does not mutate snapshot
+  const sword = {
+    group: 'Weapons',
+    templateIndex: 120,
+    name: 'Iron Longsword',
+    equipSlot: EQUIP_SLOTS.RightHand,
+    alchPoison: { name: 'Venom', remainingS: 60, maxS: 60, effects: [{ id: 'damageHealth', mag: 25, dur: 0 }] },
+  };
+  const snapEnt = {
+    name: 'Hero',
+    level: 1,
+    stats: { strength: 50, intelligence: 50, willpower: 50, agility: 50, endurance: 50, personality: 50, speed: 50, luck: 50 },
+    skills: new Array(35).fill(30),
+    skillUses: new Array(35).fill(0),
+    items: [sword],
+    equip: { slots: { [EQUIP_SLOTS.RightHand]: sword } },
+  };
+  const snap = snapshotPlayer(snapEnt);
+  tickWeaponPoisons(snapEnt, 10);
+  assert.equal(sword.alchPoison.remainingS, 50);
+  assert.equal(snap.items[0].alchPoison.remainingS, 60);
+});
+
+test('bundled example mods have zero item/ingredient template index collisions and load together cleanly', () => {
+  const examplesRoot = join(root, 'mods/examples');
+  const seen = new Map();
+  for (const modDir of readdirSync(examplesRoot)) {
+    for (const file of ['items.json', 'ingredients.json']) {
+      const fp = join(examplesRoot, modDir, file);
+      if (!existsSync(fp)) continue;
+      const parsed = JSON.parse(readFileSync(fp, 'utf8'));
+      const list = Array.isArray(parsed) ? parsed : (parsed.items ?? parsed.ingredients ?? []);
+      for (const row of list) {
+        assert.ok(Number.isInteger(row.index), `${modDir}/${file} entry missing integer index`);
+        assert.equal(
+          seen.has(row.index),
+          false,
+          `Duplicate template index ${row.index} across bundled mods: ${seen.get(row.index)} vs ${modDir}/${file}`,
+        );
+        seen.set(row.index, `${modDir}/${file} (${row.name})`);
+      }
+    }
+  }
+
+  const apothecaryManifest = JSON.parse(readFileSync(join(examplesRoot, 'apothecary-elixirs/manifest.json'), 'utf8'));
+  const ingredientsJson = readFileSync(join(examplesRoot, 'apothecary-elixirs/ingredients.json'), 'utf8');
+  const wayfarersManifest = JSON.parse(readFileSync(join(examplesRoot, 'wayfarers-kit/manifest.json'), 'utf8'));
+  const wayfarersItemsJson = readFileSync(join(examplesRoot, 'wayfarers-kit/items.json'), 'utf8');
+
+  registerVirtualMod(apothecaryManifest, { 'ingredients.json': ingredientsJson });
+  registerVirtualMod(wayfarersManifest, { 'items.json': wayfarersItemsJson });
+  registerModItemBridge({ registerCustomTemplates });
+  syncModData();
+
+  const savedItems = playerEntity.items.slice();
+  try {
+    playerEntity.items.length = 0;
+    const out = executeConsoleCommand('alch', ['give']);
+    assert.ok(out.includes('Moonshadow Blossom'), `Expected Moonshadow Blossom in: ${out}`);
+    assert.equal(out.includes("Wayfarer's Tonic"), false, `Unexpected Wayfarer's Tonic in alch give: ${out}`);
+
+    const moonItem = playerEntity.items.find((it) => it.templateIndex === 9301);
+    assert.ok(moonItem && moonItem.group === 'PlantIngredients1');
+    const tonicOut = executeConsoleCommand('additem', ['9101', '2']);
+    assert.ok(tonicOut.includes("Wayfarer's Tonic"), `Expected Wayfarer's Tonic in: ${tonicOut}`);
+    const tonicItem = playerEntity.items.find((it) => it.templateIndex === 9101);
+    assert.ok(tonicItem && tonicItem.group === 'MiscItems');
   } finally {
     playerEntity.items.length = 0;
     playerEntity.items.push(...savedItems);
