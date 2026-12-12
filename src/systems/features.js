@@ -192,6 +192,11 @@ const LT_ADVENTURER_LOOT_TIERS = Object.freeze([
   tier('full', () => t('features.livingAdventurerLoot.full', 'Full Gear')),
 ]);
 
+const ALCHEMY_PROGRESSION_TIERS = Object.freeze([
+  tier('csf', () => t('features.alchemyProgression.csf', 'Alchemy Skill (CSF)')),
+  tier('professions', () => t('features.alchemyProgression.professions', 'Professions (Herbalism + Provisioning)')),
+]);
+
 const LT_LOCATION_COOLDOWN_TIERS = Object.freeze([
   tier(120, () => t('features.ltLocationCooldown.2h', '2 Hours')),
   tier(480, () => t('features.ltLocationCooldown.8h', '8 Hours')),
@@ -2903,6 +2908,21 @@ export const FEATURES = Object.freeze([
       key: 'skyrimAlchemy',
       initial: true,
       online: 'player',
+    }),
+  }),
+  Object.freeze({
+    id: 'alchemy-progression',
+    group: 'character',
+    get title() { return t('features.alchemyProgression.title', 'Alchemy Progression'); },
+    get note() { return t('features.alchemyProgression.note', 'Chooses whether effect-based alchemy scales with the built-in Alchemy skill (CSF) or with offline Professions (Herbalism + Provisioning).'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced', 'classic']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'alchemyProgression',
+      initial: 'csf',
+      online: 'player',
+      tiers: ALCHEMY_PROGRESSION_TIERS,
     }),
   }),
 ]);

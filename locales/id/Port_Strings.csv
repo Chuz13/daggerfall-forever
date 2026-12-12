@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Oleskan racun ke senjata mana?
 alch.hud.dualPoison,Racun Ganda
 alch.hud.meta,Racun Senjata
 alch.hud.remaining,Tersisa {t}
+features.alchemyProgression.title,Progresi Alkimia
+features.alchemyProgression.note,Memilih apakah alkimia berbasis efek berskala dengan keahlian bawaan Alkimia (CSF) atau profesi luring (Herbalisme + Perbekalan).
+features.alchemyProgression.csf,Keahlian Alkimia (CSF)
+features.alchemyProgression.professions,Profesi (Herbalism + Provisioning)
+skill.dff.alchemy,Alkimia
+skill.desc.dff.alchemy,"Penguasaan bahan, ramuan khusus, dan racun senjata. Meningkatkan kekuatan, durasi, kedalaman inspeksi, penghematan bahan, dan peluang racikan Poten."
+tooltip.skill.alchemy.stats,Kekuatan {power}x · Inspeksi {slots}/4 · Hemat {save}% · Poten +{potent}%
+alch.ui.skill,Keahlian Alkimia
+alch.ui.profRanks,Bekal {prov} · Herb {herb}
+alch.ui.powerLine,Kekuatan: {power}x · Hemat bahan: {save}%
+alch.ui.tripleBonus,Terkonsentrasi (3x): +25% kekuatan
+alch.reagentSaved,Menghemat 1x {reagent}!

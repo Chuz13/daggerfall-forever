@@ -180,7 +180,7 @@ export function potionBundleForItem(item) {
     for (const e of item.alch.effects) {
       const def = alchemyEffectById(e.id);
       if (!def) continue;
-      effects.push(buildAlchemyEffectEntry(def, e.mag, e.dur));
+      effects.push(buildAlchemyEffectEntry(def, e.mag, e.dur, e.chance));
     }
     if (effects.length === 0) return null;
     return {

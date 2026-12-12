@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,¿Aplicar veneno a qué arma?
 alch.hud.dualPoison,Veneno doble
 alch.hud.meta,Veneno de arma
 alch.hud.remaining,Quedan {t}
+features.alchemyProgression.title,Progresión de alquimia
+features.alchemyProgression.note,Elige si la alquimia por efectos escala con la habilidad integrada Alquimia (CSF) o con profesiones sin conexión (Herboristería + Provisiones).
+features.alchemyProgression.csf,Habilidad Alquimia (CSF)
+features.alchemyProgression.professions,Profesiones (Herbalism + Provisioning)
+skill.dff.alchemy,Alquimia
+skill.desc.dff.alchemy,"Maestría en reactivos, pociones propias y venenos para armas. Aumenta potencia, duración, profundidad de inspección, ahorro de reactivos y probabilidad potente."
+tooltip.skill.alchemy.stats,Potencia {power}x · Inspección {slots}/4 · Ahorro {save}% · Potente +{potent}%
+alch.ui.skill,Habilidad Alquimia
+alch.ui.profRanks,Prov {prov} · Herb {herb}
+alch.ui.powerLine,Potencia: {power}x · Ahorro: {save}%
+alch.ui.tripleBonus,Concentrado (3x): +25% potencia
+alch.reagentSaved,¡Ahorrado 1x {reagent}!

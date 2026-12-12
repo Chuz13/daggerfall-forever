@@ -49,7 +49,7 @@ export function isPoisonableWeapon(item) {
   if (!item || typeof item !== 'object') return false;
   if (item.group !== 'Weapons') return false;
   if (isHandWraps(item)) return false;
-  if (isAmmunition(item.templateIndex)) return false;
+  if (isAmmunition(item)) return false;
   if (isGunTemplate(item.templateIndex)) return false;
   return true;
 }
@@ -110,6 +110,7 @@ export function applyPoisonToWeapon(weapon, poisonBottle) {
       id: String(e.id),
       mag: Math.trunc(Number(e.mag) || 0),
       dur: Math.trunc(Number(e.dur) || 0),
+      ...(Number.isInteger(e.chance) ? { chance: e.chance } : {}),
     })),
   };
   return true;
@@ -246,7 +247,7 @@ export function triggerWeaponPoisonStrike(attacker, target, weapon, { nowMs = Da
     if (def.id === 'paralyze' && target.staffBoss) continue;
     const readyAt = icdMap.get(def.id) ?? 0;
     if (nowMs < readyAt) continue;
-    readyEffects.push(buildAlchemyEffectEntry(def, e.mag, e.dur));
+    readyEffects.push(buildAlchemyEffectEntry(def, e.mag, e.dur, e.chance));
     if (def.icdS && def.icdS > 0) {
       triggeredIds.push({ id: def.id, ms: def.icdS * 1000 });
     }

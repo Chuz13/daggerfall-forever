@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Na kterou zbraň nanést jed?
 alch.hud.dualPoison,Dvojitý jed
 alch.hud.meta,Jed na zbraň
 alch.hud.remaining,Zbývá {t}
+features.alchemyProgression.title,Postup alchymie
+features.alchemyProgression.note,"Určuje, zda alchymie založená na efektech škáluje s vestavěnou dovedností Alchymie (CSF), nebo s offline profesemi (Bylinkářství + Zásobování)."
+features.alchemyProgression.csf,Dovednost Alchymie (CSF)
+features.alchemyProgression.professions,Profese (Herbalism + Provisioning)
+skill.dff.alchemy,Alchymie
+skill.desc.dff.alchemy,"Mistrovství přísad, vlastních lektvarů a jedů na zbraně. Zvyšuje sílu, trvání, hloubku zkoumání, úsporu přísad a šanci na Mocný nápoj."
+tooltip.skill.alchemy.stats,Síla {power}x · Zkoumání {slots}/4 · Úspora {save}% · Mocný +{potent}%
+alch.ui.skill,Dovednost Alchymie
+alch.ui.profRanks,Zás {prov} · Byl {herb}
+alch.ui.powerLine,Síla: {power}x · Úspora přísady: {save}%
+alch.ui.tripleBonus,Koncentrované (3x): +25% síla
+alch.reagentSaved,Ušetřeno 1x {reagent}!

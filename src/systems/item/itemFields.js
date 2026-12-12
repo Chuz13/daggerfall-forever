@@ -83,7 +83,8 @@ export const validAlchEffect = (e) =>
   e.id.length > 0 &&
   e.id.length <= 64 &&
   Number.isInteger(e.mag) &&
-  Number.isInteger(e.dur);
+  Number.isInteger(e.dur) &&
+  (e.chance === undefined || (Number.isInteger(e.chance) && e.chance >= 1 && e.chance <= 100));
 
 export const validAlchemyBottle = (a) =>
   !!a &&

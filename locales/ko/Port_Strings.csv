@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,어느 무기에 독을 바르시겠습니까?
 alch.hud.dualPoison,쌍수 독
 alch.hud.meta,무기 독
 alch.hud.remaining,{t} 남음
+features.alchemyProgression.title,연금술 성장 방식
+features.alchemyProgression.note,"효과 기반 연금술이 내장 연금술 기술(CSF)로 성장할지, 오프라인 직업(약초 채집 + 보급/조제)으로 성장할지 선택합니다."
+features.alchemyProgression.csf,연금술 기술 (CSF)
+features.alchemyProgression.professions,직업 (Herbalism + Provisioning)
+skill.dff.alchemy,연금술
+skill.desc.dff.alchemy,"재료, 맞춤 물약, 무기 독 숙련도입니다. 위력, 지속 시간, 조사 깊이, 재료 절약 확률 및 강력한 제조 확률을 높입니다."
+tooltip.skill.alchemy.stats,위력 {power}x · 조사 {slots}/4 · 절약 {save}% · 강력 +{potent}%
+alch.ui.skill,연금술 기술
+alch.ui.profRanks,조제 {prov} · 약초 {herb}
+alch.ui.powerLine,위력: {power}x · 재료 절약: {save}%
+alch.ui.tripleBonus,농축 (3x): 위력 +25%
+alch.reagentSaved,{reagent} 1개 절약!

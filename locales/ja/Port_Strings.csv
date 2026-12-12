@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,どの武器に毒を塗りますか？
 alch.hud.dualPoison,二刀毒
 alch.hud.meta,武器の毒
 alch.hud.remaining,残り {t}
+features.alchemyProgression.title,錬金術の成長方式
+features.alchemyProgression.note,効果ベース錬金術を内蔵スキル「錬金術 (CSF)」とオフライン職業（採集・調合）のどちらで成長・補正するか選びます。
+features.alchemyProgression.csf,錬金術スキル (CSF)
+features.alchemyProgression.professions,職業 (Herbalism + Provisioning)
+skill.dff.alchemy,錬金術
+skill.desc.dff.alchemy,素材・自作ポーション・武器毒の熟練度。効力、持続時間、調査段階、素材節約率、強力調合率を上昇させます。
+tooltip.skill.alchemy.stats,効力 {power}x · 調査 {slots}/4 · 節約 {save}% · 強力 +{potent}%
+alch.ui.skill,錬金術スキル
+alch.ui.profRanks,調合 {prov} · 薬草 {herb}
+alch.ui.powerLine,効力: {power}x · 素材節約: {save}%
+alch.ui.tripleBonus,濃縮 (3x): 効力 +25%
+alch.reagentSaved,{reagent} を1個節約！

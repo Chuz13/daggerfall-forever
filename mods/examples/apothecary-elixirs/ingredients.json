@@ -1,6 +1,6 @@
 [
   {
-    "index": 9101,
+    "index": 9301,
     "name": "Moonshadow Blossom",
     "group": "PlantIngredients1",
     "baseWeight": 0.1,
@@ -19,7 +19,7 @@
     }
   },
   {
-    "index": 9102,
+    "index": 9302,
     "name": "Embercap Shroom",
     "group": "PlantIngredients1",
     "baseWeight": 0.15,
@@ -38,7 +38,7 @@
     }
   },
   {
-    "index": 9103,
+    "index": 9303,
     "name": "Frostglass Salt",
     "group": "PlantIngredients1",
     "baseWeight": 0.2,

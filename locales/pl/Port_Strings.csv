@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Na którą broń nałożyć truciznę?
 alch.hud.dualPoison,Podwójna trucizna
 alch.hud.meta,Trucizna na broń
 alch.hud.remaining,Pozostało {t}
+features.alchemyProgression.title,Progresja alchemii
+features.alchemyProgression.note,"Wybiera, czy alchemia oparta na efektach skaluje się z wbudowaną umiejętnością Alchemia (CSF), czy z profesjami offline (Zielarstwo + Zaopatrzenie)."
+features.alchemyProgression.csf,Umiejętność Alchemia (CSF)
+features.alchemyProgression.professions,Profesje (Herbalism + Provisioning)
+skill.dff.alchemy,Alchemia
+skill.desc.dff.alchemy,"Mistrzostwo reagentów, własnych mikstur i trucizn na broń. Zwiększa moc, czas trwania, głębokość badania, oszczędność składników i szansę na Potężne warzenie."
+tooltip.skill.alchemy.stats,Moc {power}x · Badanie {slots}/4 · Oszczędność {save}% · Potężne +{potent}%
+alch.ui.skill,Umiejętność Alchemia
+alch.ui.profRanks,Zaop {prov} · Ziel {herb}
+alch.ui.powerLine,Moc: {power}x · Oszczędność: {save}%
+alch.ui.tripleBonus,Skoncentrowane (3x): +25% mocy
+alch.reagentSaved,Oszczędzono 1x {reagent}!

@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Bôi độc lên vũ khí nào?
 alch.hud.dualPoison,Độc kép
 alch.hud.meta,Độc vũ khí
 alch.hud.remaining,Còn lại {t}
+features.alchemyProgression.title,Tiến trình Giả kim
+features.alchemyProgression.note,Chọn giả kim theo hiệu ứng tăng tiến theo kỹ năng Giả kim tích hợp (CSF) hay theo nghề ngoại tuyến (Thảo dược + Chế biến).
+features.alchemyProgression.csf,Kỹ năng Giả kim (CSF)
+features.alchemyProgression.professions,Nghề (Herbalism + Provisioning)
+skill.dff.alchemy,Giả kim
+skill.desc.dff.alchemy,"Tinh thông nguyên liệu, thuốc tự chế và độc vũ khí. Tăng hiệu lực, thời gian, độ sâu kiểm tra, tỉ lệ giữ nguyên liệu và tỉ lệ chế tạo Mạnh."
+tooltip.skill.alchemy.stats,Hiệu lực {power}x · Kiểm tra {slots}/4 · Tiết kiệm {save}% · Mạnh +{potent}%
+alch.ui.skill,Kỹ năng Giả kim
+alch.ui.profRanks,Chế {prov} · Thảo {herb}
+alch.ui.powerLine,Hiệu lực: {power}x · Tiết kiệm: {save}%
+alch.ui.tripleBonus,Cô đặc (3x): +25% hiệu lực
+alch.reagentSaved,Đã giữ lại 1x {reagent}!

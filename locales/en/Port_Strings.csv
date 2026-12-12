@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Apply poison to which weapon?
 alch.hud.dualPoison,Dual Poison
 alch.hud.meta,Weapon Poison
 alch.hud.remaining,{t} remaining
+features.alchemyProgression.title,Alchemy Progression
+features.alchemyProgression.note,Chooses whether effect-based alchemy scales with the built-in Alchemy skill (CSF) or with offline Professions (Herbalism + Provisioning).
+features.alchemyProgression.csf,Alchemy Skill (CSF)
+features.alchemyProgression.professions,Professions (Herbalism + Provisioning)
+skill.dff.alchemy,Alchemy
+skill.desc.dff.alchemy,"Mastery of reagents, custom potions, and weapon poisons. Increases potency, duration, Inspect depth, reagent conservation, and Potent brew chance."
+tooltip.skill.alchemy.stats,Potency {power}x · Inspect {slots}/4 · Save reagent {save}% · Potent +{potent}%
+alch.ui.skill,Alchemy Skill
+alch.ui.profRanks,Prov {prov} · Herb {herb}
+alch.ui.powerLine,Potency: {power}x · Save reagent: {save}%
+alch.ui.tripleBonus,Concentrated (3x): +25% potency
+alch.reagentSaved,Saved 1x {reagent}!

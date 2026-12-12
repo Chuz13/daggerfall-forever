@@ -3,8 +3,7 @@
 // SKYRIM-LIKE ALCHEMY — DISCOVERY STORE (Daggerfall Forever)
 //
 // Stores per-character ingredient effect discovery (4-bit masks) and
-// failed mixing pairs via registerModSaveData('skyrimAlchemy', ...)
-// plus registerPlayerRestoreHook for clean in-process QuickLoad resets.
+// failed mixing pairs via registerModSaveData('skyrimAlchemy', ...).
 // ═══════════════════════════════════════════════════════════════════
 
 import { registerModSaveData } from '../modSaveData.js';

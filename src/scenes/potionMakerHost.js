@@ -37,8 +37,7 @@ import { INGREDIENT_KEYS, ingredientKeys, PLANT_GROUPS, professionName } from '.
 import { potionMakerDoor } from '../ui/professions/profPages.js';
 import { t } from '../systems/textManager.js';
 import { recordTimelineEvent } from '../systems/diagnostics/eventTimeline.js';
-import { resolveSkyrimMix, mintAlchemyBottle, inspectIngredient } from '../systems/alchemy/alchemyEngine.js';
-import { grantOfflineAlchemyXp } from '../systems/offlineProfessions.js';
+import { resolveSkyrimMix, mintAlchemyBottle, inspectIngredient, awardAlchemyProgression } from '../systems/alchemy/alchemyEngine.js';
 import { isEnchanted } from '../systems/inventory.js';
 
 /** The words a classic mix says online - why it earned nothing (L10N4: read when said). */
@@ -204,7 +203,7 @@ export function potionMakerHooks({ player, surface = () => {}, icons, onClose, d
         bottle.name = res.recipe.name;
         bottle.value = res.recipe.price;
         addItem(player.items, bottle);
-        grantOfflineAlchemyXp(atSt ? 25 : 12);
+        awardAlchemyProgression(player, { action: 'brew', atStation: atSt });
         recordTimelineEvent({
           cat: 'economy',
           event: 'POTION_BREWED',
@@ -218,8 +217,11 @@ export function potionMakerHooks({ player, surface = () => {}, icons, onClose, d
       for (let i = 0; i < res.count; i++) {
         addItem(player.items, mintAlchemyBottle(res));
       }
-      const xp = (atSt ? 25 : 12) + (res.newlyDiscovered || 0) * 35;
-      grantOfflineAlchemyXp(xp);
+      awardAlchemyProgression(player, {
+        action: 'brew',
+        atStation: atSt,
+        newlyDiscovered: res.newlyDiscovered || 0,
+      });
       recordTimelineEvent({
         cat: 'economy',
         event: 'POTION_BREWED',
@@ -227,11 +229,17 @@ export function potionMakerHooks({ player, surface = () => {}, icons, onClose, d
         data: { recipeName: res.name, recipeKey: 0, value: res.value, count: res.count },
       });
       surface();
-      const text =
+      let text =
         res.count > 1
           ? t('alch.brewedMany', 'Brewed {count}x {name}.', { count: res.count, name: res.name })
           : t('alch.brewedOne', 'Brewed {name}.', { name: res.name });
-      return { ok: true, result: res, text };
+      const savedIdx = Number.isInteger(res.savedIndex) && res.savedIndex >= 0 && res.savedIndex < cauldron.length
+        ? res.savedIndex
+        : -1;
+      if (savedIdx >= 0) {
+        text += ` ${t('alch.reagentSaved', 'Saved 1x {reagent}!', { reagent: cauldron[savedIdx]?.name ?? 'reagent' })}`;
+      }
+      return { ok: true, result: res, savedIndex: savedIdx, text };
     },
     inspectItem: (item) => {
       if (!item) return { ok: false, text: '' };
@@ -262,7 +270,7 @@ export function potionMakerHooks({ player, surface = () => {}, icons, onClose, d
       }
       const res = inspectIngredient(target, targetList, { playerEntity: player });
       if (res.ok) {
-        grantOfflineAlchemyXp(35);
+        awardAlchemyProgression(player, { action: 'inspect' });
         surface();
       }
       return res;

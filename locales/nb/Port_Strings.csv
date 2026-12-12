@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Påfør gift på hvilket våpen?
 alch.hud.dualPoison,Dobbel gift
 alch.hud.meta,Våpengift
 alch.hud.remaining,{t} gjenstår
+features.alchemyProgression.title,Alkemiprogresjon
+features.alchemyProgression.note,Velger om effektbasert alkemi skalerer med den innebygde ferdigheten Alkemi (CSF) eller med frakoblede yrker (Urtekunst + Proviant).
+features.alchemyProgression.csf,Alkemiferdighet (CSF)
+features.alchemyProgression.professions,Yrker (Herbalism + Provisioning)
+skill.dff.alchemy,Alkemi
+skill.desc.dff.alchemy,"Mestring av reagenser, egne eliksirer og våpengifter. Øker styrke, varighet, inspeksjonsdybde, reagenssparing og sjanse for Kraftig brygg."
+tooltip.skill.alchemy.stats,Styrke {power}x · Inspiser {slots}/4 · Spar {save}% · Kraftig +{potent}%
+alch.ui.skill,Alkemiferdighet
+alch.ui.profRanks,Prov {prov} · Urt {herb}
+alch.ui.powerLine,Styrke: {power}x · Reagenssparing: {save}%
+alch.ui.tripleBonus,Konsentrert (3x): +25% styrke
+alch.reagentSaved,Sparte 1x {reagent}!

@@ -50,6 +50,7 @@ import { skillValue, displaySkillValue, tallySkill, tallyMovementSkill, SKILLS, 
 import '../systems/skills/builtinArmorSkills.js'; // CSF Phase 3: opt-in Light/Medium/Heavy Armor skills (off by default)
 import '../systems/skills/builtinChronomancy.js'; // Chronomancy magic school (opt-in, off by default)
 import '../systems/skills/builtinConjuration.js'; // Conjuration magic school (built-in, on by default)
+import '../systems/skills/builtinAlchemy.js'; // Skyrim-like Alchemy skill (built-in, on by default)
 import '../systems/spell/builtinExpandedSpells.js'; // Expanded lore spell effects (built-in, on by default)
 import { expandRowValues } from '../systems/quest/questMacros.js';   // MACRO-3: the mastery box's %pcn and %ski
 // LV2: the level-up notification's seams. The CLASSIC lane's line and

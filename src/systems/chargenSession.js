@@ -27,6 +27,7 @@ import { computeEntityMods } from './entityMods.js';
 import './skills/builtinArmorSkills.js'; // CSF Phase 3: opt-in Light/Medium/Heavy Armor skills (off by default)
 import './skills/builtinChronomancy.js'; // Chronomancy magic school (opt-in, off by default)
 import './skills/builtinConjuration.js'; // Conjuration magic school (built-in, on by default)
+import './skills/builtinAlchemy.js'; // Skyrim-like Alchemy skill (built-in, on by default)
 import './spell/builtinExpandedSpells.js'; // Expanded lore spell effects (built-in, on by default)
 import { applyDressStanding } from './clothingStanding.js';
 import { maxFatigue } from './statMods.js';

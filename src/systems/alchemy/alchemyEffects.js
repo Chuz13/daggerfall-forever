@@ -25,6 +25,8 @@ import { HEAL_SPELL_POINTS_KEY } from '../potionRecipes.js';
  *   baseValue: number,
  *   tint: string,
  *   chanceBase?: number,
+ *   chanceMin?: number,
+ *   chanceMax?: number,
  *   maxDur?: number,
  *   icdS?: number,
  * }} AlchemyEffectDef
@@ -56,7 +58,7 @@ const BASE_EFFECTS = /** @type {const} */ ([
   { id: 'invisibility', name: 'Invisibility', polarity: 'positive', kind: 'duration', effectKey: '13,0', baseMag: 0, baseDur: 8, baseValue: 70, tint: 'illusion' },
   { id: 'chameleon', name: 'Chameleon', polarity: 'positive', kind: 'duration', effectKey: '23,0', baseMag: 0, baseDur: 10, baseValue: 55, tint: 'illusion' },
   { id: 'shield', name: 'Shield', polarity: 'positive', kind: 'duration', effectKey: '35,255', baseMag: 20, baseDur: 8, baseValue: 52, tint: 'arcane' },
-  { id: 'spellAbsorption', name: 'Spell Absorption', polarity: 'positive', kind: 'duration', effectKey: '20,255', baseMag: 0, baseDur: 8, baseValue: 68, tint: 'arcane', chanceBase: 65 },
+  { id: 'spellAbsorption', name: 'Spell Absorption', polarity: 'positive', kind: 'duration', effectKey: '20,255', baseMag: 0, baseDur: 8, baseValue: 68, tint: 'arcane', chanceBase: 65, chanceMin: 45, chanceMax: 95 },
   { id: 'light', name: 'Light', polarity: 'positive', kind: 'duration', effectKey: '15,255', baseMag: 0, baseDur: 14, baseValue: 25, tint: 'gold' },
 
   // ── Negative / Poison Effects (9) ─────────────────────────────────
@@ -64,11 +66,11 @@ const BASE_EFFECTS = /** @type {const} */ ([
   { id: 'lingeringPoison', name: 'Lingering Poison', polarity: 'negative', kind: 'dot', effectKey: '1,0', baseMag: 8, baseDur: 5, baseValue: 40, tint: 'poison' },
   { id: 'damageFatigue', name: 'Damage Fatigue', polarity: 'negative', kind: 'instant', effectKey: '4,1', baseMag: 26, baseDur: 0, baseValue: 24, tint: 'poison', icdS: 2.5 },
   { id: 'damageMagicka', name: 'Damage Magicka', polarity: 'negative', kind: 'instant', effectKey: '4,2', baseMag: 24, baseDur: 0, baseValue: 30, tint: 'poisonArcane', icdS: 2.5 },
-  { id: 'drainStrength', name: 'Drain Strength', polarity: 'negative', kind: 'duration', effectKey: '7,0', baseMag: 10, baseDur: 6, baseValue: 36, tint: 'poison' },
-  { id: 'drainAgility', name: 'Drain Agility', polarity: 'negative', kind: 'duration', effectKey: '7,3', baseMag: 10, baseDur: 6, baseValue: 36, tint: 'poison' },
-  { id: 'drainSpeed', name: 'Drain Speed', polarity: 'negative', kind: 'duration', effectKey: '7,6', baseMag: 10, baseDur: 6, baseValue: 38, tint: 'poison' },
-  { id: 'paralyze', name: 'Paralyze', polarity: 'negative', kind: 'duration', effectKey: '0,255', baseMag: 0, baseDur: 2, maxDur: 5, baseValue: 65, tint: 'poison', chanceBase: 85, icdS: 10.0 },
-  { id: 'silence', name: 'Silence', polarity: 'negative', kind: 'duration', effectKey: '19,255', baseMag: 0, baseDur: 5, baseValue: 48, tint: 'poisonArcane', chanceBase: 90 },
+  { id: 'drainStrength', name: 'Drain Strength', polarity: 'negative', kind: 'instant', effectKey: '7,0', baseMag: 10, baseDur: 0, baseValue: 36, tint: 'poison' },
+  { id: 'drainAgility', name: 'Drain Agility', polarity: 'negative', kind: 'instant', effectKey: '7,3', baseMag: 10, baseDur: 0, baseValue: 36, tint: 'poison' },
+  { id: 'drainSpeed', name: 'Drain Speed', polarity: 'negative', kind: 'instant', effectKey: '7,6', baseMag: 10, baseDur: 0, baseValue: 38, tint: 'poison' },
+  { id: 'paralyze', name: 'Paralyze', polarity: 'negative', kind: 'duration', effectKey: '0,255', baseMag: 0, baseDur: 2, maxDur: 5, baseValue: 65, tint: 'poison', chanceBase: 85, chanceMin: 65, chanceMax: 100, icdS: 10.0 },
+  { id: 'silence', name: 'Silence', polarity: 'negative', kind: 'duration', effectKey: '19,255', baseMag: 0, baseDur: 5, baseValue: 48, tint: 'poisonArcane', chanceBase: 90, chanceMin: 65, chanceMax: 100 },
 ]);
 
 export const ALCHEMY_EFFECTS = Object.freeze(BASE_EFFECTS.map((e) => Object.freeze({ ...e })));
@@ -137,10 +139,14 @@ export function alchemyEffectName(id) {
  * @param {AlchemyEffectDef} def
  * @param {number} mag
  * @param {number} dur
+ * @param {number|null} [chance]
  */
-export function buildAlchemyEffectEntry(def, mag, dur) {
+export function buildAlchemyEffectEntry(def, mag, dur, chance = null) {
   const m = Math.max(1, Math.round(Number(mag) || 1));
   const d = Math.max(1, Math.round(Number(dur) || 1));
+  const c = Number.isFinite(chance)
+    ? Math.max(1, Math.min(100, Math.round(Number(chance))))
+    : (Number.isFinite(def.chanceBase) ? def.chanceBase : 100);
   const pair = /^\d+,\d+$/.test(def.effectKey) ? def.effectKey.split(',').map(Number) : null;
   const base = pair
     ? { type: pair[0], subType: pair[1] }
@@ -151,7 +157,7 @@ export function buildAlchemyEffectEntry(def, mag, dur) {
     durationBase: def.kind === 'instant' || def.kind === 'cure' ? 1 : d,
     durationMod: 0,
     durationPerLevel: 1,
-    chanceBase: Number.isFinite(def.chanceBase) ? def.chanceBase : 100,
+    chanceBase: c,
     chanceMod: 0,
     chancePerLevel: 1,
     magnitudeBaseLow: def.baseMag > 0 ? m : 1,

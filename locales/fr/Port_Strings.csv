@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Appliquer le poison sur quelle arme ?
 alch.hud.dualPoison,Double poison
 alch.hud.meta,Poison d'arme
 alch.hud.remaining,{t} restant(s)
+features.alchemyProgression.title,Progression d’alchimie
+features.alchemyProgression.note,Choisit si l’alchimie par effets évolue avec la compétence intégrée Alchimie (CSF) ou avec les métiers hors ligne (Herboristerie + Intendance).
+features.alchemyProgression.csf,Compétence Alchimie (CSF)
+features.alchemyProgression.professions,Métiers (Herbalism + Provisioning)
+skill.dff.alchemy,Alchimie
+skill.desc.dff.alchemy,"Maîtrise des réactifs, potions personnalisées et poisons d’arme. Augmente puissance, durée, profondeur d’examen, économie de réactifs et chance de cuvée puissante."
+tooltip.skill.alchemy.stats,Puissance {power}x · Examen {slots}/4 · Économie {save}% · Puissant +{potent}%
+alch.ui.skill,Compétence Alchimie
+alch.ui.profRanks,Int {prov} · Herb {herb}
+alch.ui.powerLine,Puissance : {power}x · Économie : {save}%
+alch.ui.tripleBonus,Concentré (3x) : +25% puissance
+alch.reagentSaved,1x {reagent} économisé !

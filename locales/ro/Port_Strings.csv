@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Pe ce armă aplici otrava?
 alch.hud.dualPoison,Otravă dublă
 alch.hud.meta,Otravă de armă
 alch.hud.remaining,Mai sunt {t}
+features.alchemyProgression.title,Progresie alchimie
+features.alchemyProgression.note,Alege dacă alchimia bazată pe efecte scalează cu abilitatea integrată Alchimie (CSF) sau cu profesiile offline (Herboristerie + Provizii).
+features.alchemyProgression.csf,Abilitate Alchimie (CSF)
+features.alchemyProgression.professions,Profesii (Herbalism + Provisioning)
+skill.dff.alchemy,Alchimie
+skill.desc.dff.alchemy,"Măiestria reactivilor, poțiunilor proprii și otrăvurilor de arme. Crește puterea, durata, adâncimea inspectării, economia de reactivi și șansa de preparare Potentă."
+tooltip.skill.alchemy.stats,Putere {power}x · Inspectare {slots}/4 · Economie {save}% · Potent +{potent}%
+alch.ui.skill,Abilitate Alchimie
+alch.ui.profRanks,Prov {prov} · Herb {herb}
+alch.ui.powerLine,Putere: {power}x · Economie: {save}%
+alch.ui.tripleBonus,Concentrat (3x): +25% putere
+alch.reagentSaved,1x {reagent} salvat!

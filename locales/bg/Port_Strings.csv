@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,На кое оръжие да се нанесе отро
 alch.hud.dualPoison,Двойна отрова
 alch.hud.meta,Отрова за оръжие
 alch.hud.remaining,Остават {t}
+features.alchemyProgression.title,Прогресия на алхимията
+features.alchemyProgression.note,Избира дали алхимията с ефекти се мащабира с вграденото умение Алхимия (CSF) или с офлайн професиите (Билкарство + Провизии).
+features.alchemyProgression.csf,Умение Алхимия (CSF)
+features.alchemyProgression.professions,Професии (Herbalism + Provisioning)
+skill.dff.alchemy,Алхимия
+skill.desc.dff.alchemy,"Майсторство на реагенти, отвари и отрови за оръжия. Увеличава силата, трайността, дълбочината на огледа, спестяването на реагенти и шанса за Мощна варка."
+tooltip.skill.alchemy.stats,Сила {power}x · Оглед {slots}/4 · Спестяване {save}% · Мощна +{potent}%
+alch.ui.skill,Умение Алхимия
+alch.ui.profRanks,Пров {prov} · Бил {herb}
+alch.ui.powerLine,Сила: {power}x · Спестяване: {save}%
+alch.ui.tripleBonus,Концентрирано (3x): +25% сила
+alch.reagentSaved,Спестен 1x {reagent}!

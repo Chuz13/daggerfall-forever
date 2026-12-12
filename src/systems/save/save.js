@@ -345,6 +345,25 @@ export function bagTakesSaved(raw) {
   return out;
 }
 
+function cloneAlchemyItem(it) {
+  if (!it || typeof it !== 'object') return it;
+  if (!it.alch && !it.alchPoison) return { ...it };
+  const copy = { ...it };
+  if (it.alch && typeof it.alch === 'object') {
+    copy.alch = {
+      ...it.alch,
+      ...(Array.isArray(it.alch.effects) ? { effects: it.alch.effects.map((e) => ({ ...e })) } : {}),
+    };
+  }
+  if (it.alchPoison && typeof it.alchPoison === 'object') {
+    copy.alchPoison = {
+      ...it.alchPoison,
+      ...(Array.isArray(it.alchPoison.effects) ? { effects: it.alchPoison.effects.map((e) => ({ ...e })) } : {}),
+    };
+  }
+  return copy;
+}
+
 /** A plain-object snapshot of the player + scene extras. */
 export function snapshotPlayer(entity, { position = null, pose = null, classicMinutes = 0, readiedSpellIndex = null, world = null, locationKey = null, quest = null, talk = null, interior = null, dungeon = null, travelMap = null, escortingFaces = null, quickslots = null, spawns = null, smallerDungeonsState = 0, modData = null } = {}) {
   // Q4-v: `quest` is the bridge's whole envelope (machine + notebook +
@@ -491,7 +510,7 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
   }
   // RPT1026-ITEMS HELD-OUT (systems/item/heldOut.js): and the goods a counter holds out of the pack while it stands - an
   // Identify's lot, a sale's - at the pack's end; a save written under the window lost them for good
-  snap.items = [...(entity.items ?? []), ...heldOutOf(entity)].map((it) => ({ ...it }));
+  snap.items = [...(entity.items ?? []), ...heldOutOf(entity)].map(cloneAlchemyItem);
   // E4: `data.playerEntity.goldPieces = entity.GoldPieces`
   // (SerializablePlayer.cs:133). Gold left the item list when it
   // became the counter DFU keeps it in, so the envelope carries it
@@ -499,7 +518,7 @@ export function snapshotPlayer(entity, { position = null, pose = null, classicMi
   snap.goldPieces = entity.goldPieces ?? 0;
   // W-slice: the cart's own 750kg collection (PlayerEntity.WagonItems
   // - SerializablePlayer carries wagonItems beside items).
-  snap.wagonItems = (entity.wagonItems ?? []).map((it) => ({ ...it }));
+  snap.wagonItems = (entity.wagonItems ?? []).map(cloneAlchemyItem);
   // BAG1: the Materials Bag's own list (systems/materialsBag.js), beside the wagon's
   snap.bagItems = (entity.bagItems ?? []).map((it) => ({ ...it }));
   // AUDIT2 BAG1 K3/K7/H2: the deposits whose items left the bag and the pack - each its id, material and units - so a page
@@ -1092,8 +1111,8 @@ export function restorePlayer(entity, snap, spellsByIndex = null, { dryRun = fal
   entity._pupilFrac = null;
   entity.career = snap.career ? { ...snap.career } : entity.career;
   if (snap.career) { delete entity.career.martialMirror; delete entity.career.arcaneMirror; }   // AUDIT MARTIAL L3 F1: a mirror is the save's, never the live career's
-  entity.items = snap.items.map((it) => setItemFields(it));   // JAN1: SetItem's two writes on every item in (a copy, as before)
-  entity.wagonItems = (snap.wagonItems ?? []).map((it) => setItemFields(it));   // W-slice (pre-W saves restore empty); JAN1: set on the way in
+  entity.items = snap.items.map((it) => setItemFields(cloneAlchemyItem(it)));   // JAN1: SetItem's two writes on every item in (a copy, as before)
+  entity.wagonItems = (snap.wagonItems ?? []).map((it) => setItemFields(cloneAlchemyItem(it)));   // W-slice (pre-W saves restore empty); JAN1: set on the way in
   entity.bagItems = (snap.bagItems ?? []).map((it) => setItemFields(it));   // BAG1: a save written before holds none
   entity.bagTakes = bagTakesSaved(snap.bagTakes);   // AUDIT2 BAG1: the deposits' stamps - a save written before holds none
   entity.furnishings = (snap.furnishings ?? []).map((it) => setItemFields(it));   // DECOR2b: a save written before holds none

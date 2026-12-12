@@ -138,6 +138,42 @@ export function grantOfflineAlchemyXp(amount) {
 }
 
 /**
+ * Grant Herbalism XP in offline mode (used by reagent Inspect and Skyrim alchemy mixing).
+ * @param {number} amount
+ */
+export function grantOfflineHerbalismXp(amount) {
+  if (!isOfflineProfessionsActive() || !(amount > 0)) return 0;
+  if (!_activeRecord) _activeRecord = loadOfflineRecord(_activeCharId);
+  const rec = _activeRecord;
+  rec.tracks ??= {};
+  const t = (rec.tracks.herbalism ??= { profession: 'herbalism', xp: 0, rank: 0, specs: { 50: null, 100: null } });
+  t.xp = Math.max(0, (t.xp | 0) + Math.round(amount));
+  t.rank = rankOfXp(t.xp);
+  if (_activeCharId) saveOfflineRecord(_activeCharId, rec);
+  _activeProfBook?.refresh?.({ force: true })?.catch(() => {});
+  return t.rank;
+}
+
+/**
+ * Set an offline profession track rank directly (`0..100`) for QA/console testing.
+ * @param {'provisioning'|'herbalism'} trackKey
+ * @param {number} rank
+ */
+export function setOfflineProfessionRank(trackKey, rank) {
+  if (trackKey !== 'provisioning' && trackKey !== 'herbalism') return null;
+  if (!_activeRecord) _activeRecord = loadOfflineRecord(_activeCharId);
+  const rec = _activeRecord;
+  rec.tracks ??= {};
+  const r = Math.max(0, Math.min(100, Math.trunc(Number(rank) || 0)));
+  const t = (rec.tracks[trackKey] ??= { profession: trackKey, xp: 0, rank: 0, specs: { 50: null, 100: null } });
+  t.xp = r * r * 10;
+  t.rank = r;
+  if (_activeCharId) saveOfflineRecord(_activeCharId, rec);
+  _activeProfBook?.refresh?.({ force: true })?.catch(() => {});
+  return r;
+}
+
+/**
  * Create a ProfBook for offline play.
  * @param {{
  *   playerEntity: any,

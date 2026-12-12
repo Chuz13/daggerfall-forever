@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Σε ποιο όπλο να εφαρμοστεί το δ
 alch.hud.dualPoison,Διπλό δηλητήριο
 alch.hud.meta,Δηλητήριο όπλου
 alch.hud.remaining,Απομένουν {t}
+features.alchemyProgression.title,Πρόοδος Αλχημείας
+features.alchemyProgression.note,Επιλέγει αν η αλχημεία εφέ κλιμακώνεται με την ενσωματωμένη δεξιότητα Αλχημεία (CSF) ή με τα offline επαγγέλματα (Βοτανολογία + Προμήθειες).
+features.alchemyProgression.csf,Δεξιότητα Αλχημείας (CSF)
+features.alchemyProgression.professions,Επαγγέλματα (Herbalism + Provisioning)
+skill.dff.alchemy,Αλχημεία
+skill.desc.dff.alchemy,"Μαεστρία αντιδραστηρίων, φίλτρων και δηλητηρίων όπλων. Αυξάνει ισχύ, διάρκεια, βάθος εξέτασης, εξοικονόμηση υλικών και πιθανότητα Ισχυρής παρασκευής."
+tooltip.skill.alchemy.stats,Ισχύς {power}x · Εξέταση {slots}/4 · Εξοικονόμηση {save}% · Ισχυρό +{potent}%
+alch.ui.skill,Δεξιότητα Αλχημείας
+alch.ui.profRanks,Προμ {prov} · Βοτ {herb}
+alch.ui.powerLine,Ισχύς: {power}x · Εξοικονόμηση: {save}%
+alch.ui.tripleBonus,Συμπυκνωμένο (3x): +25% ισχύς
+alch.reagentSaved,Εξοικονομήθηκε 1x {reagent}!

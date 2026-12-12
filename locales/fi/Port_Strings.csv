@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Mihin aseeseen myrkky levitetään?
 alch.hud.dualPoison,Kaksoismyrkky
 alch.hud.meta,Asemyrkky
 alch.hud.remaining,{t} jäljellä
+features.alchemyProgression.title,Alkemian eteneminen
+features.alchemyProgression.note,Valitsee skaalautuuko efektipohjainen alkemia sisäänrakennetulla Alkemia-taidolla (CSF) vai offline-ammateilla (Yrttitietous + Muonitus).
+features.alchemyProgression.csf,Alkemia-taito (CSF)
+features.alchemyProgression.professions,Ammatit (Herbalism + Provisioning)
+skill.dff.alchemy,Alkemia
+skill.desc.dff.alchemy,"Reagenssien, omien juomien ja asemyrkkyjen hallinta. Kasvattaa tehoa, kestoa, tutkimissyvyyttä, reagenssisäästöä ja Voimakkaan keiton mahdollisuutta."
+tooltip.skill.alchemy.stats,Teho {power}x · Tutki {slots}/4 · Säästö {save}% · Voimakas +{potent}%
+alch.ui.skill,Alkemia-taito
+alch.ui.profRanks,Muon {prov} · Yrtt {herb}
+alch.ui.powerLine,Teho: {power}x · Reagenssisäästö: {save}%
+alch.ui.tripleBonus,Tiivistetty (3x): +25% teho
+alch.reagentSaved,Säästetty 1x {reagent}!

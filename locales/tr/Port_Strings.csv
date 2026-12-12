@@ -12493,3 +12493,15 @@ alch.poison.chooseTitle,Zehir hangi silaha sürülsün?
 alch.hud.dualPoison,Çift Zehir
 alch.hud.meta,Silah Zehri
 alch.hud.remaining,{t} kaldı
+features.alchemyProgression.title,Simya İlerlemesi
+features.alchemyProgression.note,Etki tabanlı simyanın yerleşik Simya becerisiyle (CSF) mi yoksa çevrimdışı Mesleklerle (Bitkicilik + İkmal) mi ölçekleneceğini seçer.
+features.alchemyProgression.csf,Simya Becerisi (CSF)
+features.alchemyProgression.professions,Meslekler (Herbalism + Provisioning)
+skill.dff.alchemy,Simya
+skill.desc.dff.alchemy,"Malzeme, özel iksir ve silah zehri ustalığı. Gücü, süreyi, inceleme derinliğini, malzeme koruma oranını ve Güçlü iksir şansını artırır."
+tooltip.skill.alchemy.stats,Güç {power}x · İnceleme {slots}/4 · Tasarruf {save}% · Güçlü +{potent}%
+alch.ui.skill,Simya Becerisi
+alch.ui.profRanks,İkm {prov} · Bitk {herb}
+alch.ui.powerLine,Güç: {power}x · Malzeme tasarrufu: {save}%
+alch.ui.tripleBonus,Yoğun (3x): +25% güç
+alch.reagentSaved,1x {reagent} korundu!
