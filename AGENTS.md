@@ -27,6 +27,7 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
    - Any change touching settings, `src/systems/features.js`, `src/systems/uiPrefs.js`, `src/ui/settings/settingsMap.js`, `locales/`, settings rows in `src/ui/enhanced/enhancedMenu.js`, or tracked docs MUST run `npm run gates` (covers `org2_options.test.js` + `brand.test.js` BR1/BR5).
    - Before any merge to `main` or release bump/tag, MUST run `npm run gates:release` (mirrors the exact 9-file `DFF Core & System tests` suite in `.github/workflows/release-desktop.yml`).
    - Full `npm test` is strictly reserved for explicit requests from "13" — never run `npm test` on your own.
+   - **NO PLAYWRIGHT WITHOUT DIRECT COMMAND**: Never run Playwright (`tools/*Probe.mjs`, `tools/screenshot.mjs`, `tools/lib/liveE2e.mjs`, or headless Chromium) without an explicit direct command from "13".
    - Always ensure `npm run build` succeeds cleanly before concluding a functional change.
 5. **EXECUTION AUTONOMY**: When the user requests direct execution without prompting, proceed autonomously with high engineering precision, safe atomic edits, and clean verification — EXCEPT when a change triggers the **Performance Impact Gate** (Rule 15: `Medium` or `High` impact), which requires presenting the impact estimate and getting the lead's go-ahead first, or **Rule Evolution Proposals** (Rule 26).
 6. **CODE STYLE & MODULE CONVENTIONS**:
@@ -85,7 +86,7 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
 21. **PLAYER-FIRST REPORTING**:
     - Lead every completion report with 2–4 concise plain-language bullets stating **what changed in the game for the player** and the **verification verdict**. Keep file paths and code-level details brief below or on request.
 22. **VISUAL BEFORE/AFTER VERIFICATION**:
-    - For changes affecting rendering, shaders, 3D meshes, lighting, or noticeable UI layout, capture fixed-view `before` and `after` screenshots (via `tools/screenshot.mjs`, `tools/lib/liveE2e.mjs`, or the relevant probe with `ARENA2_PATH`), inspect both images via `read_file` (with final visual review by the planning model), and present them to "13" on significant visual changes. Skip only for purely textual/trivial tweaks or non-visual logic, and note if skipped.
+    - Only when explicitly authorized by "13" to run Playwright, for changes affecting rendering, shaders, 3D meshes, lighting, or noticeable UI layout, capture fixed-view `before` and `after` screenshots (via `tools/screenshot.mjs`, `tools/lib/liveE2e.mjs`, or the relevant probe with `ARENA2_PATH`), inspect both images via `read_file` (with final visual review by the planning model), and present them to "13" on significant visual changes. Otherwise skip browser probes and note if skipped.
 23. **FEATURE REGISTRY & IDEAS DISCIPLINE (`DFF_Changes.md` & `IDEAS.md`)**:
     - Read root `DFF_Changes.md` at the start of every session and before modifying any DFF subsystem or triaging failing tests so all intentional DFF mechanics and design decisions stay in context.
     - Update `DFF_Changes.md` whenever a completed, cohesive feature, gameplay mechanic, or systemic improvement is finished/merged (high-level only: essence, design intent, key modules — no intermediate bugfixes or drafts).

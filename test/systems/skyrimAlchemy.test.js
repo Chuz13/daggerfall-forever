@@ -70,6 +70,9 @@ import { FEATURES, checkFeature } from '../../src/systems/features.js';
 import { setPref, _resetForTests } from '../../src/systems/uiPrefs.js';
 import { setActiveOfflineRecord, _resetOfflineProfessionsForTests } from '../../src/systems/offlineProfessions.js';
 import { modSaveRecords, restoreModSaveRecords } from '../../src/systems/modSaveData.js';
+import { executeConsoleCommand } from '../../src/systems/consoleCommands.js';
+import { playerEntity } from '../../src/characters/playerEntity.js';
+import { setItemFields, mintCondition, registerCustomTemplates } from '../../src/systems/item/itemTemplates.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -557,4 +560,46 @@ test('QA regression fixes: basics.affinity immunity, paralyze ICD on miss, poiso
   assert.ok(inspectBtn.label.includes('Red Berries'));
   inspectBtn.act();
   assert.equal(inspectedIdx, 16);
+});
+
+test('modded ingredient 9101 (Moonshadow Blossom) passes itemLaw and alch give / additem', () => {
+  const manifest = JSON.parse(readFileSync(join(root, 'mods/examples/apothecary-elixirs/manifest.json'), 'utf8'));
+  const ingredientsJson = readFileSync(join(root, 'mods/examples/apothecary-elixirs/ingredients.json'), 'utf8');
+  registerVirtualMod(manifest, { 'ingredients.json': ingredientsJson });
+  registerModItemBridge({ registerCustomTemplates });
+  syncModData();
+
+  const moon = mintCondition(setItemFields({ group: 'PlantIngredients1', templateIndex: 9101, stackCount: 5 }));
+  assert.deepEqual(itemFindings(moon), []);
+  assert.ok(validLootItem(moon) !== null);
+
+  const savedItems = playerEntity.items.slice();
+  try {
+    playerEntity.items.length = 0;
+    const out = executeConsoleCommand('alch', ['give']);
+    assert.ok(out.includes('Moonshadow Blossom'), `Expected Moonshadow Blossom in: ${out}`);
+    assert.ok(playerEntity.items.some((it) => it.templateIndex === 9101));
+
+    const searchWin = new PotionMakerWindow({
+      packItems: () => playerEntity.items,
+      wagonItems: () => [],
+      gold: () => 100,
+      entity: playerEntity,
+      mixSkyrim: () => ({ ok: false }),
+      inspectItem: () => ({ ok: true, text: '' }),
+    });
+    searchWin._alchemySearch = 'moons';
+    const searchView = PORT_SPECS.potionMaker.view(searchWin);
+    const listCol = searchView.blocks.find((b) => b.type === 'cols').cols[0][0];
+    assert.ok(listCol.items.some((it) => it.label.includes('Moonshadow Blossom')));
+
+    playerEntity.items.length = 0;
+    const addOut = executeConsoleCommand('additem', ['9101', '3']);
+    assert.ok(addOut.includes('Moonshadow Blossom'), `Expected Moonshadow Blossom in: ${addOut}`);
+    const granted = playerEntity.items.find((it) => it.templateIndex === 9101);
+    assert.equal(granted?.stackCount, 3);
+  } finally {
+    playerEntity.items.length = 0;
+    playerEntity.items.push(...savedItems);
+  }
 });

@@ -57,7 +57,7 @@ import { setSyntheticTimeIncrease } from './effectBroker.js';
 import { dateFromClassicMinutes, dateTimeString, dayOfMonth, monthName, seasonName } from './gameDate.js';
 import { HOLIDAYS, getHolidayId, holidayDayOfYear, MINUTES_PER_YEAR } from './holidays.js';
 import { setWeather, setDivineWeatherOverride, currentWeather } from './weather/weatherSim.js';
-import { templateByIndex, setItemFields, mintCondition, GROUP_TEMPLATE_INDICES, customTemplateRows, customItemGroupOf } from './item/itemTemplates.js';
+import { templateByIndex, setItemFields, mintCondition, GROUP_TEMPLATE_INDICES, customTemplateRows, customItemGroupOf, registerCustomTemplates } from './item/itemTemplates.js';
 import { HAND_WRAPS_TEMPLATE, createHandWraps } from './handWraps.js';
 import { ELIXIR_OF_UNLIFE_KEY, ELIXIR_OF_UNLIFE_RECIPE, POTION_RECIPES, potionRecipeKey, makePotion } from './potions.js';
 import { BANDAGE_TEMPLATE } from './roleplayRealismItems/rriRealism.js';
@@ -340,6 +340,7 @@ import { rollOfflinePreApotheosisSpoils, mintOfflineGun, noteRelicFind } from '.
 import { createInfiniteArrow, INFINITE_ARROW_TEMPLATE } from './infiniteArrow.js';
 import { createMortarAndPestle } from './mortarAndPestle.js';
 import { getModCustomItemMeta, isModDataSynced, syncModData } from './mods/modDataSync.js';
+import { discoverMods, isModsInitialized } from './mods/modRegistry.js';
 import { isSkyrimAlchemyOn, getAlchemySkillContext } from './alchemy/alchemyEngine.js';
 import { allAlchemyIngredientIds } from './alchemy/alchemyIngredients.js';
 import { revealAllAlchemyEffects, resetAlchemyKnowledge, alchemyDiscoveryStats } from './alchemy/alchemyStore.js';
@@ -1451,7 +1452,12 @@ function handleAddItemCommand(args = []) {
 
   // 4. Query is the remaining tokens
   const query = rawTokens.join(' ');
-  const match = findItemTemplate(query);
+  let match = findItemTemplate(query);
+  if (!match) {
+    if (!isModsInitialized()) discoverMods();
+    if (!isModDataSynced()) syncModData();
+    match = findItemTemplate(query);
+  }
   if (!match) return `Item template "${query || args[0]}" not found.`;
   if (match.index === INFINITE_ARROW_TEMPLATE) return handleGiveInfiniteArrowCommand();
 
@@ -1460,7 +1466,7 @@ function handleAddItemCommand(args = []) {
   }
 
   const t = match.template;
-  const group = TEMPLATE_TO_GROUP.get(match.index) ?? customItemGroupOf(match.index);
+  const group = TEMPLATE_TO_GROUP.get(match.index) ?? getModCustomItemMeta(match.index)?.group ?? customItemGroupOf(match.index);
   let item;
   let matIndex = typeof material === 'number' ? material : null;
   if (typeof material === 'string' && MATERIAL_ALIASES.has(material.toLowerCase())) {
@@ -1510,9 +1516,10 @@ function handleAddItemCommand(args = []) {
     });
   }
 
-  if (!playerEntity.items) playerEntity.items = [];
-  addItem(playerEntity.items, item);
-  computeEntityMods(playerEntity);
+  const actor = getDebugSceneContext()?.playerEntity ?? playerEntity;
+  if (!actor.items) actor.items = [];
+  addItem(actor.items, item);
+  computeEntityMods(actor);
   surfacePlayer?.();
 
   const itemDisplay = (matName && material !== null) ? `${matName} ${t.name}` : t.name;
@@ -2733,30 +2740,50 @@ registerCommand('esrelics', 'Alias for esrelic command', 'esrelics <subcommand>'
 
 function handleAlchemyCommand(args = []) {
   const sub = String(args[0] || 'stats').toLowerCase();
+  const actor = getDebugSceneContext()?.playerEntity ?? playerEntity;
   if (sub === 'give') {
+    if (!isModsInitialized()) discoverMods();
     if (!isModDataSynced()) syncModData();
     const baseSample = [16, 42, 62, 14, 22, 41, 43, 47, 53, 3];
-    const modIds = allAlchemyIngredientIds().filter((id) => id >= 9000);
+    let modIds = allAlchemyIngredientIds().filter((id) => id >= 9000);
+    if (modIds.some((id) => !templateByIndex(id))) {
+      syncModData();
+      modIds = allAlchemyIngredientIds().filter((id) => id >= 9000);
+    }
     const sample = [...new Set([...baseSample, ...modIds])];
     const allIds = new Set(allAlchemyIngredientIds());
     let added = 0;
     const modNames = [];
+    const skipped = [];
     for (const id of sample) {
       if (!allIds.has(id)) continue;
-      const t = templateByIndex(id);
-      if (!t) continue;
+      let t = templateByIndex(id);
+      if (!t && id >= 9000) {
+        const meta = getModCustomItemMeta(id);
+        if (meta) {
+          registerCustomTemplates([meta], { allowOverride: true });
+          t = templateByIndex(id);
+        }
+      }
+      if (!t) {
+        skipped.push(id);
+        continue;
+      }
       const group = TEMPLATE_TO_GROUP.get(id) ?? getModCustomItemMeta(id)?.group ?? customItemGroupOf(id) ?? 'PlantIngredients1';
       addItem(
-        playerEntity.items,
+        actor.items,
         mintCondition(setItemFields({ group, templateIndex: id, stackCount: 5 })),
       );
       added++;
       if (id >= 9000 && t.name) modNames.push(t.name);
     }
-    addItem(playerEntity.items, createMortarAndPestle());
+    addItem(actor.items, createMortarAndPestle());
     surfacePlayer?.();
-    const modNote = modNames.length ? ` (Modded: ${modNames.join(', ')})` : '';
-    return `Granted ${added} reagent stacks (x5) and a Mortar and Pestle.${modNote}`;
+    const modNote = modNames.length
+      ? ` (Modded: ${modNames.join(', ')})`
+      : (modIds.length === 0 ? ' (No modded reagents active)' : '');
+    const skipNote = skipped.length ? ` [Skipped missing templates: ${skipped.join(', ')}]` : '';
+    return `Granted ${added} reagent stacks (x5) and a Mortar and Pestle.${modNote}${skipNote}`;
   }
   if (sub === 'reveal') {
     const n = revealAllAlchemyEffects();
@@ -3574,7 +3601,7 @@ registerCommand(
       const match = findItemTemplate(query);
       if (!match) return `[RCF] Item template "${query}" not found.`;
       const t = match.template;
-      const group = TEMPLATE_TO_GROUP.get(match.index) ?? customItemGroupOf(match.index);
+      const group = TEMPLATE_TO_GROUP.get(match.index) ?? getModCustomItemMeta(match.index)?.group ?? customItemGroupOf(match.index);
       let item;
       if (match.index === HAND_WRAPS_TEMPLATE) {
         item = createHandWraps();
