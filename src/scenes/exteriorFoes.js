@@ -15,6 +15,7 @@
 
 import { ENEMY_BASICS, enemyEntityType, isClassEnemyId } from '../characters/enemy/enemyBasics.js';
 import { drainFoeFatigue, restoreFoeFatigue } from '../characters/enemy/foeFatigue.js';   // an empty foe staggers
+import { noteOwnerMark } from '../systems/foeStrength.js';
 import { t } from '../systems/textManager.js';
 import { registerNecroCorpse } from './corpseMarker.js';
 import { setupFoeLook } from '../characters/enemy/foeLook.js';   // DEX2: SetupDemoEnemy.cs:129-151, the mobile's renderer
@@ -3509,7 +3510,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       // are judged here, on my copy (ai/puppetBlows.js - each client its own feet), and my copy is a puppet, which never
       // took PVPGIANT's four times (that arm is its owner's stand alone) - so to everyone but the one who stood it, the
       // Greater Giant struck as an ordinary giant of the zone. Its blows are its owner's: four times over, once.
-      if (!f.entity._ggBlows) { f.entity._ggBlows = true; f.entity.damageScale = (Number.isFinite(f.entity.damageScale) && f.entity.damageScale > 0 ? f.entity.damageScale : 1) * WILD_GIANT_DAMAGE_MULT; }
+      if (!f.entity._ggBlows) { f.entity._ggBlows = true; f.entity.damageScale = (Number.isFinite(f.entity.damageScale) && f.entity.damageScale > 0 ? f.entity.damageScale : 1) * WILD_GIANT_DAMAGE_MULT; noteOwnerMark(f.entity, { health: WILD_GIANT_HEALTH_MULT }); }
     }   // GREATER-GIANT: its owner's word - its size and its name, the same for everyone   // AUDIT WORLD6b-iii(a) B6: a drop against the last STREAMED health - a self-heal cast here made every record after it a hurt
     // AUDIT WORLD6b-iii(a) A3: the blow's and the cast's RECIPIENT ride with their counts (b, u); an older record without
     // them falls back on the live hunt (g), the slice's law

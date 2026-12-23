@@ -28,6 +28,7 @@ import { t } from '../textManager.js';
 import { isLetterOfCredit } from '../peerWord.js'; // BURNT-SAID: the letters a death took, by their worth
 import { CYRODIIL_REGION } from '../../formats/mapsTables.js'; // WW-C2: the zone's region, one home
 import { WILD_STORE_LOCK_MS, noteWildBlow, wildStoreRefusal, storeLockedText } from './wildStoreLock.js'; // AUDIT PVP-EASE L2-1: the combat lock
+import { noteOwnerMark } from '../foeStrength.js';
 
 /** WW-C2: Cyrodiil - the Imperial Province's region past the Bay (formats/mapsTables.js CYRODIIL_REGION); the
  *  Wrothgarian Mountains' 16 retired. */
@@ -1006,7 +1007,7 @@ export function applyWildFoe(entity, { own = true, ring = WILD_RINGS } = {}) {
     entity.maxHealth = Math.max(1, Math.round((entity.maxHealth || 1) * WILD_FOE_HEALTH_MULT * tier));
     entity.health = entity.maxHealth;
     entity.healthMult = (entity.healthMult ?? 1) * WILD_FOE_HEALTH_MULT * tier; // TELL1: what was stood on the kind's own health (its poise)
-  }
+  } else noteOwnerMark(entity, { health: WILD_FOE_HEALTH_MULT * tier });
   const prior = Number.isFinite(entity.damageScale) && entity.damageScale > 0 ? entity.damageScale : 1;
   entity.damageScale = prior * WILD_FOE_DAMAGE_MULT * tier;
   return true;

@@ -1,5 +1,6 @@
 // @ts-check
 import { getPref } from './uiPrefs.js';
+import { notePlayerScale } from './foeStrength.js';
 
 export const COMBAT_LETHALITY_PREF = 'combatLethality';
 export const COMBAT_LETHALITY_ORDER = Object.freeze(['easy', 'classic', 'sharp', 'lethal', 'brutal']);
@@ -36,6 +37,9 @@ export function applyCombatLethality(entity, { online = false } = {}) {
   if (s.damage !== 1) {
     entity.damageScale =
       (Number.isFinite(entity.damageScale) && entity.damageScale > 0 ? entity.damageScale : 1) * s.damage;
+  }
+  if (s.health !== 1 || s.damage !== 1) {
+    notePlayerScale(entity, { health: s.health, blows: s.damage });
   }
   entity.combatLethality = s.id;
   return s;
