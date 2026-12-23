@@ -406,6 +406,7 @@ import { dungeonIdentity } from './dungeonIdentity.js';   // AUDIT TAMRIEL-WIDE 
 import { standAurumCache } from './aurumCacheHost.js';   // AURUM-CACHES: today's Aurum coffer, where this dungeon holds one
 import { FORK_FLAGS } from '../config/forkFlags.js';
 import { bowShotAim, bowShotExtra } from '../ui/bowBloomRing.js';   // BOW-BLOOM: the player's bow shot inside its circle; BOW-FAST: its stacks
+import { madeOnOlderLand } from '../world/tamriel/landCarry.js';   // a save from an older land is carried by the world's load
 
 
 
@@ -10431,7 +10432,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       // travel-on-load pends there alone).
       // AUDIT OH-F B2: and a load the drowned dungeon stands in (the abyss shares its template's key) - DFU REBUILDS on
       // every load (PlayerEnterExit.cs:453-457); a patch in place cannot undo a flooding, a rename, a destroyed light
-      if (opts.worldLoad && snap.locationKey != null && (snap.locationKey !== _locationKey || opts.loadRebuilds?.(snap))) {
+      if (opts.worldLoad && snap.locationKey != null && (snap.locationKey !== _locationKey || opts.loadRebuilds?.(snap) || madeOnOlderLand(snap))) {   // a save from an older land too: only the world's load carries it onto today's land
         const k = key;
         Promise.resolve().then(() => opts.worldLoad(k));
         return;

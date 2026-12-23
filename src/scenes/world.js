@@ -796,6 +796,8 @@ import { recordWorldEvent } from '../systems/gameLog.js';
 import { EVENT_SOON_MS } from '../systems/eventBoard.js';   // AUDIT EVENTS1 A4: the board's horizon, the raids' look ahead
 import { localWhenText, gateEventId as gateLineId } from '../systems/eventTimers.js';   // AUDIT MINE-PERKS: a Motherlode's hour as the timers say a moment - this machine's clock, its weekday where it is not today
 import { takeFeastGift } from '../systems/cookItems.js';   // PROF9: a feast shared with the party at the table
+import { landCarried, landCarriedText } from './landCarryHost.js';   // a save from an older land past the Bay wakes in a town of today's
+import { carryPastLand } from '../world/tamriel/landCarry.js';   // and is carried before the character reads it
 import { packSavedFires, CAMP_TEXT } from '../systems/survival/camp.js';   // PROF9: C&C's Skillet widens the pan's window; AUDIT REST II H5: a dungeon save's fires carried out
 import { allyCastFrame } from '../systems/allyCast.js';   // PROF9: a feast reaches a party mate as ALLY-CAST's gift
 import { questActionsExtensionTemplates } from '../systems/quest/questActionsExtension.js';   // FORAGE1: QAE's four actions, which Foraging's quests say
@@ -17182,6 +17184,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     HCC_VENDOR, _spawnLedger, cam, campToRecord, camps, cityGuards, droppedLoot, droppedTorches, exteriorFoes,
     groundFrameHeight, groundFrameNative, hccRuntime, player, playerTicker, playerTravelPixel, state,
     townTalk, walkMode, weaponRig,
+    get _questLoc() { return _questLoc; },   // the place a save names (world/tamriel/landCarry.js placeOfSave)
     get magic() { return magic; },   // the seam's law: a name the host's scope writes (a shadow's spelling) is read live
     get _traveling() { return _traveling; },
     get direnniSiege() { return direnniSiege; },
@@ -17541,6 +17544,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       const _qlRestoreAt = performance.now();
       closeWindowsForLoad();   // AUDIT DUPE-LOAD: and once more after the last await - a window opened while the load waited (a door's build, the spell table) goes too
       if (csaRuntime) csaCall(() => csaRuntime.OnStartLoad());   // CSA-D: ComeSailAway.OnStartLoad - the riders dropped, the helm left; CSA-J (the audit): AHEAD of the save's player (SaveLoadManager.cs:1378, the restore at :1497) - its StopSailing hands a lent ship back, and after restorePlayer it took the loaded character's own
+      const landCarry = carryPastLand(snap);   // a save from an older land lets its records past the Bay go before the character reads them
       const extras = restorePlayer(playerEntity, snap, spellsByIndex);
       if (!extras) { townTalk.say('Save version mismatch.'); return; }
       autoBuildArms(playerEntity);   // MWA1: the loaded character's arms (a boot into ?load has no chargenDone until here)
@@ -17594,7 +17598,13 @@ export async function bootWorld(canvas, renderer, params, status) {
       await applyLayoutPins(extras);   // WD3: the save's towns in the layouts its things were made in, before its place is built
       _qlStep('applyLayoutPins', _qlPinsAt);
       let csaElsewhere = false;   // CSA-J (the audit): the load did not land where its save stood
-      if (extras.locationKey === 'world' && extras.world?.pixel) {
+      const carried = landCarried(landCarry, { worldPlaces, nearestTownOf, quests: questBridge?.machine ?? null, entity: playerEntity, say: (line) => townTalk.say(line) });   // the land past the Bay changed under the save, and its quests there with it
+      if (carried) {
+        await _teleportToPixel(carried.x, carried.y, null, { modEvent: 'load', reposition: REPOSITION.RandomStartMarker });
+        townTalk.say(landCarriedText(carried.name));
+        csaElsewhere = true;   // the helm let go, and the team called to the player
+        (playerEntity.items ??= []).push(...packSavedFires(extras.world?.camps));   // the camps it left stood on other ground
+      } else if (extras.locationKey === 'world' && extras.world?.pixel) {
         const w = extras.world;
         _wodInside = !!extras.interior;   // WOD6: an inside save lands inside
         const _qlTpAt = performance.now();
@@ -18195,6 +18205,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     townTalk, playerEntity, mode: _mode, house: () => modes?.portalBookHere?.() ?? null, pixel: () => playerTravelPixel(),
     townName: (px) => portalGates.destOf(px.x, px.y)?.name ?? null, campToWire: (p) => campToWire(p),
     openToSpot: (spot) => openToSpot(spot), saved: () => saveSoon.changed(),
+    places: worldPlaces,   // each kept spot follows its town past the Bay
   });
 
   // ── TO1: TRAVEL OPTIONS ────────────────────────────────────────────
