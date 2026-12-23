@@ -370,7 +370,9 @@ function handOn(ai, s, now) {
     bd.waiting.set(ai, now);
   }
 }
-/** STAGGERED for `duration` seconds - melee poise-break/overreach uses TELL.STAGGER_S and TELL.STAGGER_IMMUNE. */
+/** STAGGERED for `duration` seconds - melee poise-break/overreach uses TELL.STAGGER_S and TELL.STAGGER_IMMUNE.
+ *  @param {any} ai @param {any} s @param {any} ent @param {number} weight @param {number} now
+ *  @param {number} [duration] @param {number} [staggerImmune] */
 function stagger(ai, s, ent, weight, now, duration = staggerSeconds(weight), staggerImmune = TELL.STAGGER_IMMUNE) {
   s.state = 'staggered';
   s.staggerFrom = now; // the target bar's countdown reads its length (staggerLeft)
