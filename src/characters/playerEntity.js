@@ -26,6 +26,7 @@ import { isLich, isAnyLich } from '../systems/necromancy/lichdomStatus.js';
 import { reconstituteLich } from '../systems/necromancy/lichdomRitual.js';
 import { isAscendedGod, reconstituteAscendedGod, setActiveApotheosisPlayer } from '../systems/apotheosis/apotheosisLive.js';
 import { FORK_FLAGS } from '../config/forkFlags.js';
+import { foeThornsLanding } from '../systems/foeThorns.js';
 
 export const playerEntity = {
   isPlayer: true,
@@ -457,6 +458,13 @@ export function hurtPlayer(entity, dmg, { bypassShield = false, spare = null } =
     surfacePlayer();
     try { spare(entity); } catch { /* the duel's word is not the blow's problem */ }
     return false;
+  }
+  // A foe's thorns never take the last point: the player's own thorns never kill a foe (systems/playerDoor.js paidBack),
+  // and a striker with no way to see the death coming is owed the same. Held here and not only where the thorns are
+  // counted, since a price a power pays raises a hurt on its way through the modifiers above.
+  if (portSays && wasAlive && entity.health - dmg < 1 && foeThornsLanding()) {
+    dmg = entity.health - 1;
+    if (!(dmg > 0)) return false;
   }
   // FULL-GUARD (FIELD BUGS 2026-10-11b, YeetMaster64: "I get one hit killed several times a day"; Mac: "No kill from full
   // health"): a foe's one blow never takes a player at full health to dead - it leaves them at 1, told as what it took,
