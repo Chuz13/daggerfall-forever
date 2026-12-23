@@ -41,6 +41,8 @@
 // :51-53) - the console is refused when the setting is off.
 
 import { getBool } from './settings/settings.js';
+import { skillAdvanceProgress } from './advancement.js';
+import { masterSkillsActive, isMasteredSkill } from './masterSkills.js';
 import { lockpicks, LOCKPICK_TEMPLATE } from './lockpick/lockpickItem.js';
 import { staffPowers, setStaffPowers, staffNoclip, playerEntity, surfacePlayer, forcePlayerDeath } from '../characters/playerEntity.js';
 import { addGoldPieces, addItem, letterOfCredit } from './inventory.js';
@@ -1907,6 +1909,34 @@ registerCommand('setlevel', 'Set player character level: setlevel <level>', 'set
 registerCommand('level', 'Set player character level: level <level>', 'level <level>', handleLevelCommand);
 registerCommand('setskill', 'Set player skill value: setskill <name> <value>', 'setskill <skillName> <value>', (args = []) => getConsoleCommand('set_skill').callback(args));
 registerCommand('skill', 'Set player skill value: skill <name> <value>', 'skill <skillName> <value>', (args = []) => getConsoleCommand('set_skill').callback(args));
+
+function handleSkillDebugCommand(args = []) {
+  const query = args.join(' ').trim();
+  if (!query) return 'Usage: skill_debug <skillName>';
+  const resolved = resolveSkillId(query);
+  if (!resolved) return `Unknown skill "${query}". Example: LongBlade, Destruction, Stealth, Medical.`;
+  const id = resolved.id;
+  const val = resolved.isCustom
+    ? (playerEntity.customSkills?.[id]?.value ?? 0)
+    : (Array.isArray(playerEntity.skills) ? (playerEntity.skills[id] ?? 0) : 0);
+  const uses = resolved.isCustom
+    ? (playerEntity.customSkills?.[id]?.uses ?? 0)
+    : (Array.isArray(playerEntity.skillUses) ? (playerEntity.skillUses[id] ?? 0) : 0);
+  const frac = resolved.isCustom
+    ? (playerEntity.customSkillUseFrac?.[id] ?? 0)
+    : (Array.isArray(playerEntity.skillUseFrac) ? (playerEntity.skillUseFrac[id] ?? 0) : 0);
+  const prog = skillAdvanceProgress(playerEntity, id);
+  const pct = prog.need > 0 ? Math.min(100, (prog.have / prog.need) * 100).toFixed(1) : '0.0';
+  const masterActive = masterSkillsActive(playerEntity);
+  const mastered = isMasteredSkill(playerEntity, id);
+  const ch = playerEntity._skillChallenge;
+  const challengeText = ch
+    ? `tier=${ch.tier.toFixed(1)} (r=${(ch.tier / Math.max(1, val)).toFixed(2)}, age=${Math.round((Date.now() - ch.at) / 1000)}s)`
+    : 'none';
+  return `Skill ${resolved.name} (id=${id}): value=${val}, masterActive=${masterActive}, mastered=${mastered}, uses=${uses} (+${frac.toFixed(2)} frac), progress=${prog.have}/${prog.need} (${pct}%), lastChallenge=${challengeText}`;
+}
+registerCommand('skill_debug', 'Inspect skill progress and last foe challenge tier: skill_debug <skillName>', 'skill_debug <skillName>', handleSkillDebugCommand);
+registerCommand('skilldebug', 'Alias for skill_debug', 'skilldebug <skillName>', handleSkillDebugCommand);
 
 function handleGiveChainSpells() {
   playerEntity.spells = playerEntity.spells || [];

@@ -1575,7 +1575,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     }
   }
   function applyEliteScaling(entity, e) {
-    if (e?.eliteFoe && entity && promoteEliteFoe(entity, { eliteDungeon: !!e.elite, superDungeon: !!e.superTier, checkLevel: false })) { if (e.elite) entity.elite = true; eliteTraits(entity, e.eliteSeed); return; }   // BOSS-TRAITS: its trait off the pick's own seed - every client the same   // ELITE-FLOOR: the pick's own (by the kind's level, every client alike)   // ELITE FOES: 5x health, 3x damage - 7x / 4x in an Elite Dungeon, in place of its doubling
+    if (e?.eliteFoe && entity && promoteEliteFoe(entity, { eliteDungeon: !!e.elite, superDungeon: !!e.superTier, checkLevel: false })) { if (e.elite) entity.elite = true; if (Array.isArray(e.forcedBossTraits) && e.forcedBossTraits.length) giveBossTraits(entity, e.forcedBossTraits, { own: true }); else eliteTraits(entity, e.eliteSeed); return; }   // BOSS-TRAITS: its trait off the pick's own seed - every client the same   // ELITE-FLOOR: the pick's own (by the kind's level, every client alike)   // ELITE FOES: 5x health, 3x damage - 7x / 4x in an Elite Dungeon, in place of its doubling
     if (e?.superTier && entity) { scaleSuperFoe(entity); return void applyChampion(entity, e.champion); }   // SD4a: a Super dungeon's - x4 health, x2.5 damage, an Elite dungeon's marks at the least
     if (!e?.elite || !entity) return void applyChampion(entity, e?.champion);   // LOOT7: a plain dungeon's champion (its loot reads the mark, so before it)
     entity.maxHealth = Math.max(1, Math.round(entity.maxHealth * ELITE_HEALTH_SCALE));
@@ -10139,8 +10139,8 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // intercept lives inside it, so a probe that killed a foe any
     // other way would be testing a path the game never takes.
     damageFoe,
-    spawnFoe: async (mobileType, pos, { gender = 'unspecified' } = {}) => {
-      return await buildFoeAt({ x: pos[0], y: pos[1], z: pos[2], mobileType, gender }, true, { feetGiven: true });
+    spawnFoe: async (mobileType, pos, { gender = 'unspecified', eliteFoe = false, forcedBossTraits = null, traits = undefined, level = undefined, champion = undefined } = {}) => {
+      return await buildFoeAt({ x: pos[0], y: pos[1], z: pos[2], mobileType, gender, eliteFoe: !!eliteFoe, forcedBossTraits, traits, level, champion }, true, { feetGiven: true });
     },
     // C10: the rig's clickAttack carries the sheathed gate the inline
     // version missed - a touch tap while sheathed no longer swings

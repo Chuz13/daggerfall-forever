@@ -62,7 +62,12 @@ export const TELL = Object.freeze({
   STAGGER_KNOCK: 1.5, // the breaking blow's withheld knockback, written at this
   STAGGER_TAKEN: 1.1, // every blow a staggered foe takes
   STAGGER_IMMUNE: 6, // no new stagger for this long after one ends
-  SECOND_WIND: 15, // an elite or stronger foe its empty fatigue staggered takes no such stagger for this long after
+  // Exhaustion stagger (fatigue spells): dedicated timings decoupled from melee Balance Block 3 poise-break,
+  // scaled by Tactical Spellcasting mode (tactics.js reads prefs.tacticalSpellcasting dynamically).
+  EXHAUST_STAGGER_S: Object.freeze({ light: 2.6, medium: 2.2, heavy: 1.8, massive: 1.4 }),
+  EXHAUST_CAST_MULT: Object.freeze({ dfu: 0.85, standard: 1.0, light: 1.25, hard: 1.55 }),
+  EXHAUST_IMMUNE: 4, // ordinary foe cooldown after an exhaustion stagger ends
+  SECOND_WIND: 9, // elite/champion/boss cooldown after an exhaustion stagger ends
   // The tell - the glint on the body, the cues in the ear, the ground near the player
   GLINT_PULSE: 0.9, // the glint's flare as the wind-up begins...
   GLINT_PULSE_S: 0.15, // ...falling to the steady rim over this long
@@ -155,6 +160,13 @@ export function poiseOf(entity, weight) {
 
 /** How long a foe of `weight` stays staggered (seconds). */
 export const staggerSeconds = (weight) => TELL.STAGGER_S[weightClass(weight)];
+
+/** How long a foe of `weight` stays staggered from empty fatigue under `castMode` ('dfu'|'standard'|'light'|'hard'). */
+export function exhaustStaggerSeconds(weight, castMode = 'standard') {
+  const base = TELL.EXHAUST_STAGGER_S[weightClass(weight)];
+  const mult = TELL.EXHAUST_CAST_MULT[castMode] ?? TELL.EXHAUST_CAST_MULT.standard;
+  return base * mult;
+}
 
 /**
  * K: a blow's weight by its kind and its weapon. `kind` the door's ('melee', 'arrow', 'spell'); `weapon` the striking

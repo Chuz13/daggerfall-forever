@@ -59,6 +59,7 @@ import {
   TELL,
   poiseOf,
   staggerSeconds,
+  exhaustStaggerSeconds,
   glintStrength,
   blowGuard,
   punishSeconds,
@@ -324,24 +325,26 @@ export function windupStruck(ai, ent, weight, v) {
   return stagger(ai, s, ent, weight, now);
 }
 /**
- * A foe's fatigue ran out: a drain left it with none (characters/enemy/foeFatigue.js). It is STAGGERED for its weight's
- * `STAGGER_S` as a broken wind-up is, and what it was doing breaks: a wind-up's mark shatters, a charge or a chain is
- * spent, an overreach's window shuts. Nothing comes of it inside `STAGGER_IMMUNE` of its last stagger's end, and an
- * elite or stronger foe (catchesSecondWind) takes no such stagger for `SECOND_WIND` after this one ends. A staff event's
- * mini boss, an Apotheosis avatar, a puppet (its owner's word) and the switch off: never. `ent` its entity, `weight` DFU's in classic units.
+ * A foe's fatigue ran out: a drain left it with none (characters/enemy/foeFatigue.js). It is STAGGERED using dedicated
+ * exhaustion durations scaled by the active Tactical Spellcasting mode (`prefs.tacticalSpellcasting`), and what it was
+ * doing breaks: a wind-up's mark shatters, a charge or a chain is spent, an overreach's window shuts. Melee Balance
+ * Block 3 poise-break timings remain untouched. Ordinary foes wait `EXHAUST_IMMUNE` before another exhaustion stagger;
+ * elites, champions, and bosses (`catchesSecondWind`) wait `SECOND_WIND`. A staff event's mini boss, an Apotheosis
+ * avatar, a puppet (its owner's word) and the switch off: never. `ent` its entity, `weight` DFU's in classic units.
  * Answers whether it staggered.
  */
 export function exhaustionStagger(ai, ent, weight) {
   const s = ai?._tac;
   if (!s || s.puppet || ent?.staffBoss || ent?.apotheosisAvatar || !tacticsSwitchOn()) return false;
   const now = clock();
-  if (now < (s.staggerReady ?? -Infinity) || now < (s.secondWindUntil ?? -Infinity)) return false;
+  if ((s.state === 'staggered' && now < (s.until ?? 0)) || now < (s.exhaustReady ?? -Infinity)) return false;
+  const castMode = String(getPref('tacticalSpellcasting') ?? 'standard').toLowerCase();
   if (s.state === 'windup' && s.blow) shatterWindup(ai, s, ent, now);
   else if (s.state === 'overreach') endOverreach(ai);
   else breakWindup(ai); // a charge's run or a chain's gap; nothing when it has neither
   standDown(ai, s, now);
-  stagger(ai, s, ent, weight, now);
-  if (catchesSecondWind(ent)) s.secondWindUntil = s.until + TELL.SECOND_WIND;
+  stagger(ai, s, ent, weight, now, exhaustStaggerSeconds(weight, castMode), 2);
+  s.exhaustReady = s.until + (catchesSecondWind(ent) ? TELL.SECOND_WIND : TELL.EXHAUST_IMMUNE);
   return true;
 }
 /** A wind-up broken: its mark shatters, its blow's cooldown begins and its held swing drops. */
@@ -367,12 +370,12 @@ function handOn(ai, s, now) {
     bd.waiting.set(ai, now);
   }
 }
-/** STAGGERED for its weight's length - one law for a broken wind-up and an overreach answered. */
-function stagger(ai, s, ent, weight, now) {
+/** STAGGERED for `duration` seconds - melee poise-break/overreach uses TELL.STAGGER_S and TELL.STAGGER_IMMUNE. */
+function stagger(ai, s, ent, weight, now, duration = staggerSeconds(weight), staggerImmune = TELL.STAGGER_IMMUNE) {
   s.state = 'staggered';
   s.staggerFrom = now; // the target bar's countdown reads its length (staggerLeft)
-  s.until = now + staggerSeconds(weight);
-  s.staggerReady = s.until + TELL.STAGGER_IMMUNE;
+  s.until = now + duration;
+  s.staggerReady = s.until + staggerImmune;
   ai.staggerUntil = s.until; // the motor's hold (characters/enemy/enemyMotor.js _step)
   if (ent) ent.staggerUntil = s.until; // ...and what every blow at it reads (the fold below)
   return 'stagger';

@@ -704,13 +704,14 @@ export async function bootDungeon(canvas, renderer, params, status) {
       }
       return count;
     },
-    spawnFoe: async (mobileType, count = 1) => {
+    spawnFoe: async (mobileType, count = 1, extraOpts = null) => {
       const p = player?.pos ? [...player.pos] : [0, 0, 0];
       const yaw = cam?.yaw ?? 0;
       const fwdX = Math.sin(yaw);
       const fwdZ = Math.cos(yaw);
       const rightX = Math.cos(yaw);
       const rightZ = -Math.sin(yaw);
+      const extra = extraOpts && typeof extraOpts === 'object' ? extraOpts : {};
       let spawned = 0;
       for (let i = 0; i < count; i++) {
         const offsetDist = 2.5 + Math.floor(i / 3) * 1.5;
@@ -721,7 +722,7 @@ export async function bootDungeon(canvas, renderer, params, status) {
           p[2] + fwdZ * offsetDist + rightZ * offsetSide,
         ];
         if (ctx?.spawnFoe) {
-          await ctx.spawnFoe(mobileType, pos, { yaw: yaw + Math.PI });
+          await ctx.spawnFoe(mobileType, pos, { yaw: yaw + Math.PI, ...extra });
           spawned++;
         }
       }
