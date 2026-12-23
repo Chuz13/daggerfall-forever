@@ -150,7 +150,8 @@ import { createHostFoeBodies, foeBodiesOn } from '../characters/npcBodies.js';  
 import { isBodyFoe, foeActor, foeFx, foeWireLook, applyWireLook, kitWire } from '../characters/foeBodies.js';   // WATCH-PROTECTS: a townsperson's one blow
 import { raidLeaderNameOf } from '../systems/raidKinds.js';   // RAID5: a raid's leader, by its party's word
 import { huntMarkSeen } from '../systems/hunt/namedMark.js';   // HUNTERS-MARK-II: a hunter's named mark, read off its record
-import { elitesAllowed, promoteEliteFoe, promoteRaidLeader, rollOverworldElite, grantEliteLoot, eliteLoot, eliteGlow, setBatchEliteGlow, eliteSize, isEliteCorpse, markEliteCorpseBatch, isStaffBoss, promoteStaffBoss, STAFF_BOSS_SPELL_TAKEN, staffBossHit, STAFF_BOSS_FIGHTERS_MAX } from '../systems/eliteFoes.js';   // ELITE FOES: 5% of the wilds' foes   // HITFLASH1
+import { drawSpecialFoe } from './specialFoeLook.js';   // an Unquiet foe's or a champion's name, once, and every glow's pulse
+import { elitesAllowed, promoteEliteFoe, promoteRaidLeader, rollOverworldElite, grantEliteLoot, eliteLoot, refusesInstantDeath, setBatchEliteGlow, eliteSize, glowsAfterDeath, glowsYellow, markEliteCorpseBatch, promoteStaffBoss, STAFF_BOSS_SPELL_TAKEN, staffBossHit, STAFF_BOSS_FIGHTERS_MAX } from '../systems/eliteFoes.js';   // ELITE FOES: 5% of the wilds' foes   // HITFLASH1
 import { grantKindOf, grantElite } from '../net/grantLaw.js';   // GRANT3-GRANT4: a stand's grant - its kind, its member's elite (bible/11-Multiplayer/Spawn-Grants.md)
 
 // The port's allocation-owner guards (classic self-limits through the
@@ -797,7 +798,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     sizeScale: eliteSize(f.entity) * wildGiantSize(f.entity),   // ELITE FOES: the body as large as the elite was (WILD3: and a giant of the open zone its four)
   }).then((c) => {
     if (!c) return;
-    if (isEliteCorpse(f.entity)) { c.elite = true; c.elitePhase = Math.random(); c.boss = isStaffBoss(f.entity); markEliteCorpseBatch(c.batch, c.elitePhase, c.boss); }   // ELITE FOES: the blue outline stays and pulses, the embers stop
+    if (glowsAfterDeath(f.entity)) { c.elite = true; c.elitePhase = Math.random(); c.yellow = glowsYellow(f.entity); markEliteCorpseBatch(c.batch, c.elitePhase, c.yellow); }   // ELITE FOES: the outline stays and pulses, blue or yellow, the embers stop
     // AUDIT-39r: the sweep took this pool's world while the marker
     // was still loading its art. Its pixelKey would be the
     // departure pixel, which the teleport has already torn down -
@@ -1046,7 +1047,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         }
       }
     }
-    if (f.yielded || f.executing || f.sparing || f.leaving || f.roaring) return;   // REVENANT-FATE: a beaten revenant takes no blow - its fate is the player's choice (RVN3: nor one tearing away; RVN4: nor one roaring)
+    if (f.yielded || f.executing || f.sparing || f.leaving || f.roaring || refusesInstantDeath(f.entity, { kind, whole })) return;   // REVENANT-FATE: a beaten revenant takes no blow - its fate is the player's choice (RVN3: nor one tearing away; RVN4: nor one roaring); a hard foe takes no instant death
     // AUDIT PSCALE1 DOORS-1: a KILL is not a blow - a Disintegrate, a stat drained to zero (the sinks' `whole`), the
     // Razor's whole-health strike (its mark on the foe) - and no fighters' toughness divides it, here or at the owner
     // BOSS-SPELL-WARD: a staff event's mini boss takes a tenth of every spell, where its health is (a puppet's goes to its
@@ -2673,7 +2674,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       if (ecv.kind === 'hidden') continue;
       f.batch.conceal = ecv.kind === 'conceal' ? ecv.visual : null;
       setBatchHitFlash(f.batch, foeHitFlash(f, performance.now() / 1000));   // HITFLASH1: a foe struck flashes red - any blow, mine, a peer's, or its owner's stream
-      setBatchEliteGlow(f.batch, eliteGlow(f.entity, performance.now() / 1000, (f.seq * 1.7) % 6.28), performance.now() / 1000);   // ELITE FOES: the pulse
+      drawSpecialFoe(f, performance.now() / 1000, (f.seq * 1.7) % 6.28, playerEntity);   // an Unquiet foe or a champion named where it stands, then its glow's pulse
       const _dv = f.executing || f.sparing || f.portalFx ? fateDissolve(f, Date.now()) : f._pupExec ? fateDissolve({ executing: { at: f._pupExec } }, Date.now()) : f._pupSpare ? fateDissolve({ sparing: { at: f._pupSpare } }, Date.now()) : null;   // REVENANT-FATE / COMPANION-PORTAL: burning away (its owner's too), or through a portal
       if (!_dv && f.portalFx && f.portalFx.dir === 'in') f.portalFx = null;   // through: whole
       setBatchDissolve(f.batch, _dv ? _dv[0] : 0, _dv ? _dv.slice(1) : undefined);
@@ -2839,7 +2840,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       renderer.destroyBatch(c.batch);
       c.batch = renderer.createBillboardBatch(c.archive, c.record, c.size, [c.pos]);
       c.batch.frame = c.anim?.frame ?? 0;   // FA1 slice 3: a REBUILT batch is a new object - it needs the frame too (AUDIT DEX B3: its clock's)
-      if (c.elite) markEliteCorpseBatch(c.batch, c.elitePhase, c.boss);   // ELITE FOES: ...and its outline, in step with itself
+      if (c.elite) markEliteCorpseBatch(c.batch, c.elitePhase, c.yellow);   // ELITE FOES: ...and its outline, in step with itself
     }
     for (const f of foes) {
       if (f.feignMarker) {
@@ -2879,7 +2880,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       renderer.destroyBatch(c.batch);
       c.batch = renderer.createBillboardBatch(c.archive, c.record, c.size, [c.pos]);
       c.batch.frame = c.anim?.frame ?? 0;   // FA1 slice 3: a REBUILT batch is a new object - it needs the frame too (AUDIT DEX B3: its clock's)
-      if (c.elite) markEliteCorpseBatch(c.batch, c.elitePhase, c.boss);   // ELITE FOES: ...and its outline, in step with itself
+      if (c.elite) markEliteCorpseBatch(c.batch, c.elitePhase, c.yellow);   // ELITE FOES: ...and its outline, in step with itself
     }
   }
 
