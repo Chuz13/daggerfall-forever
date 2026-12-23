@@ -101,6 +101,7 @@ import { isPrivateersHold } from '../../systems/startDungeon.js';
 import { isArenaFloor } from '../../world/arena/arenaFloor.js';
 import { chooseRandomEnemy, resolveEncounterTableIndex } from '../../systems/encounters.js';
 import { encounterTableChoices } from '../../characters/encounterTableDoor.js';
+import { pickFoeKin } from '../../characters/foeKin.js';
 import { dungeonPlace } from '../../characters/dungeonEnemies.js';
 import { effectiveLevel } from '../../systems/mentorMode.js';
 import { elitesAllowed } from '../../systems/eliteFoes.js';
@@ -330,6 +331,7 @@ export function createDelveHost({
     remove: (f) => api.removeLooseFoe(f),
     pick: () =>
       chooseRandomEnemy({ ...place, dungeonType: location?.mapTableData?.dungeonType, playerLevel: lv(), local: true }),
+    kin: (type) => pickFoeKin(type, lv()), // a group's foes past its first: of the first one's team, mixed
     elites: () => elitesAllowed({ inRoom: online() }),
     alive: () => !dead,
     foes: () => api.foes ?? [],

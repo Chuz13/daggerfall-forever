@@ -236,8 +236,7 @@ export function updatePoisons(entity, currentMinute, sinks, rolls = Math.random,
  * level 1. Element 2 = DiseaseOrPoison.
  */
 export function inflictPoison(target, poisonType, bypassResistance, { rolls = Math.random, currentMinute = 0 } = {}) {
-  if (careerTolerance(target.career ?? {}, EFFECT_FLAGS.Poison) === 'Immune') {
-    if (target.isPlayer) recordPoisonEvent({ poisonType, inflicted: false, resisted: true });
+  if (!target.isPlayer && careerTolerance(target.career ?? {}, EFFECT_FLAGS.Poison) === 'Immune') {
     return null;
   }
   if (target.isPlayer) {

@@ -43,6 +43,7 @@ import { eliteHash, eliteRng } from './eliteFoes.js'; // the seeded draw every c
 import { setTraitTitleFormat } from './foeTitle.js'; // AUDIT WORLD-EVENTS L5-12: the title's word composed in the player's language (a leaf)
 import { isHandWraps } from '../characters/handWrapsIds.js'; // HAND-WRAPS
 import { LivingTamrielConfig, PRESENCE } from './living/livingConfig.js';
+import { landFoeThorns } from './foeThorns.js'; // what the thorns may take of the striker
 
 /** Every trait, in the mask's bit order (append only: the mask is on the wire). */
 export const BOSS_TRAITS = Object.freeze([
@@ -371,7 +372,7 @@ export const bossWrathLine = (name) => t('bossTraits.say.wrath', '{name} flies i
  */
 export function bossStrikeAt(entity, damage, kind, weapon, element, whole, thorns) {
   const s = bossStrike(entity, damage, { kind, weapon, element, whole });
-  if (s.thorns > 0) thorns?.(s.thorns);
+  if (s.thorns > 0 && thorns) landFoeThorns(entity, s.thorns, thorns);
   return s.damage;
 }
 /**

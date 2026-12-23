@@ -504,10 +504,14 @@ export function applyCustomEffectDirect(target, key, { caster = null, casterLeve
 // see isEntityImmuneToParalysis below (L2-slice, magic-10).
 export const isImmuneToParalysis = (entity) => hasActiveEffect(entity, 'freeAction') || !!entity?.staffBoss;   // BOSS-UNSHAKEN: a staff event's mini boss is never held - a departure from DFU, which has no such foe
 
+/** Whether a foe's career is Immune to `flag`. A player's class Immunity never makes it immune: it adds to the save
+ *  (spellcast.js savingChance), so the class pick cannot shut a danger out. @param {any} entity @param {number} flag */
+const classImmune = (entity, flag) => !entity.isPlayer && careerTolerance(entity.career ?? {}, flag) === 'Immune';
+
 /** EntityEffectManager.IsEntityImmuneToParalysis (:644-660, L2-slice
  *  AUDIT 23 magic-10) - the HARD-immunity gate AssignBundle tests
  *  before an incoming Paralyze even starts:
- *  1. career Paralysis tolerance Immune, or the FreeAction flag;
+ *  1. a foe's career Paralysis Immune (a player's adds 50 to the save), or FreeAction;
  *  2. the PLAYER's racial immunity bit - unless the career overrides
  *     with LowTolerance or CriticalWeakness;
  *  3. otherwise not hard-immune (the saving throw still applies).
@@ -515,7 +519,7 @@ export const isImmuneToParalysis = (entity) => hasActiveEffect(entity, 'freeActi
  *  reads Resistant BEFORE Immune, so a career flagged both is merely
  *  Resistant here and falls through to the save. */
 export function isEntityImmuneToParalysis(entity) {
-  if (careerTolerance(entity.career ?? {}, EFFECT_FLAGS.Paralysis) === 'Immune' || isImmuneToParalysis(entity)) return true;
+  if (classImmune(entity, EFFECT_FLAGS.Paralysis) || isImmuneToParalysis(entity)) return true;
   // V2b: the vampire's compound race carries Paralysis immunity
   // (VampirismEffect.CreateCompoundRace + ConstantEffect's
   // IsImmuneToParalysis) - the curse entry is the race now
@@ -555,7 +559,7 @@ export function isEntityImmuneToParalysis(entity) {
  *  where DFU drops the effect outright. */
 export function isEntityImmuneToDisease(entity) {
   if (!entity) return false;
-  if (careerTolerance(entity.career ?? {}, EFFECT_FLAGS.Disease) === 'Immune') return true;
+  if (classImmune(entity, EFFECT_FLAGS.Disease)) return true;
   if ((entity.racialOverride && !entity.racialOverride.ended) || entity.racialOverridePending) return true;
   if (entity.isPlayer) {
     const rt = entity.raceTemplate ?? effectiveRaceTemplate(entity) ?? raceById(entity.raceId) ?? raceByKey(entity.race) ?? null;

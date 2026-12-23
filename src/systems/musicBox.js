@@ -22,9 +22,8 @@ import {
 export const MUSIC_BOX_VENDOR = 'musicBox';
 /** The station that makes a piece a music box. */
 export const MUSIC_STATION = 'music';
-/** A kill's chance to drop a sheet, and the share of sheets that are a tune not yet held while any is left. */
+/** A kill's chance to drop a sheet, while a tune is left that the character neither knows nor holds a sheet of. */
 export const MUSIC_SHEET_CHANCE = 1 / 40;
-export const MUSIC_SHEET_NEW_SHARE = 0.75;
 /** The most boxes a character keeps a pick for; the oldest pick goes first. */
 export const MUSIC_BOX_PICKS_MAX = 32;
 
@@ -177,11 +176,36 @@ export function mintSheet(/** @type {string} */ key) {
     name: t('music.sheet.item', 'Sheet music: {tune}', { tune: tuneName(key) }),
   }));
 }
-/** Which tune a found sheet is: one not yet held MUSIC_SHEET_NEW_SHARE of the time while any is left, else any. */
-export function sheetFind(/** @type {() => number} */ rolls = Math.random) {
-  const fresh = MUSIC_TUNES.filter((x) => !Object.hasOwn(box.tunes, x.key));
-  const pool = fresh.length && rolls() < MUSIC_SHEET_NEW_SHARE ? fresh : MUSIC_TUNES;
-  return pool[Math.min(pool.length - 1, Math.floor(rolls() * pool.length))].key;
+/**
+ * The tunes of the sheets in `itemLists`, the lists of pieces a character holds.
+ * @param {ReadonlyArray<unknown>} itemLists
+ * @returns {Set<string>}
+ */
+export function sheetTunesIn(itemLists) {
+  const tunes = new Set();
+  for (const list of itemLists) {
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      const tune = sheetTuneOf(item);
+      if (tune) tunes.add(tune);
+    }
+  }
+  return tunes;
+}
+
+/**
+ * Which tune a found sheet is: one picked evenly from the tunes the box `learnedTunes` (`{ key: day }`) does not hold
+ * and no sheet in `heldSheetTunes` names. Null when none is left, so a kill never drops a sheet the character has.
+ * @param {Record<string, unknown>} learnedTunes
+ * @param {ReadonlySet<string>} heldSheetTunes
+ * @param {() => number} rolls
+ * @returns {string | null}
+ */
+export function sheetFindOf(learnedTunes, heldSheetTunes, rolls) {
+  const learned = learnedTunes ?? {};
+  const unheld = MUSIC_TUNES.filter((tune) => !Object.hasOwn(learned, tune.key) && !heldSheetTunes.has(tune.key));
+  if (!unheld.length) return null;
+  return unheld[Math.min(unheld.length - 1, Math.floor(rolls() * unheld.length))].key;
 }
 export const MUSIC_SHEET_TEXT = Object.freeze({
   found: (/** @type {string} */ tune) => t('music.sheet.found', 'You found sheet music: {tune}.', { tune }),
@@ -206,7 +230,10 @@ export function sheetForKill(/** @type {any} */ entity, /** @type {any} */ door 
   _rolled.add(entity);
   const me = door?.player?.();
   if (!me || rolls() >= MUSIC_SHEET_CHANCE) return null;
-  const sheet = mintSheet(sheetFind(rolls));
+  // the page's own lists: with no home here, there is no save to read the rooms' chests from
+  const heldSheetTunes = sheetTunesIn([me.items, me.wagonItems, me.bagItems]);
+  const tune = sheetFindOf(box.tunes, heldSheetTunes, rolls);
+  const sheet = tune ? mintSheet(tune) : null;
   if (!sheet) return null;
   addItem((me.items ??= []), sheet);
   door.say?.(MUSIC_SHEET_TEXT.found(tuneName(/** @type {string} */ (sheetTuneOf(sheet)))));

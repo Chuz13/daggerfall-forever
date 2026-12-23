@@ -159,7 +159,7 @@ describe('Racial Overhaul', () => {
     const nord = makePlayer(RACES.Nord, 10);
     const frostOn = savingChance(ELEMENTS.Frost, EFFECT_FLAGS.Frost, nord);
     const shockOn = savingChance(ELEMENTS.Shock, EFFECT_FLAGS.Shock, nord);
-    assert.deepEqual(frostOn, { immune: false, chance: 95 }); // 50 + 30 + 20 + 5 = 105 -> clamped to 95 (not hard immune)
+    assert.deepEqual(frostOn, { immune: false, chance: 95, scale: 1 }); // 50 + 30 + 20 + 5 = 105 -> clamped to 95 (not hard immune)
     assert.equal(shockOn.chance, 85); // 50 + 30 + 5 (willpower 50/10)
 
     const highElf = makePlayer(RACES.HighElf, 10);
@@ -168,7 +168,7 @@ describe('Racial Overhaul', () => {
 
     const argonian = makePlayer(RACES.Argonian, 10);
     assert.equal(inflictPoison(argonian, POISONS.Arsenic, false), null);
-    assert.deepEqual(savingChance(ELEMENTS.DiseaseOrPoison, EFFECT_FLAGS.Disease, argonian), { immune: false, chance: 95 }); // 50 + 30 + 20 + 5 -> 95 (not hard immune)
+    assert.deepEqual(savingChance(ELEMENTS.DiseaseOrPoison, EFFECT_FLAGS.Disease, argonian), { immune: false, chance: 95, scale: 1 }); // 50 + 30 + 20 + 5 -> 95 (not hard immune)
 
     withRacialOverhaulState(false, () => {
       computeEntityMods(nord);

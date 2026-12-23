@@ -25,6 +25,10 @@ export function setTraitTitleFormat(fn) {
   if (typeof fn === 'function') _traitTitle = fn;
 }
 
+/** The name its kind and place drew an Unquiet foe or a champion (scenes/specialFoeLook.js), or null.
+ *  @param {any} entity @returns {string | null} */
+const loreNameOf = (entity) => (typeof entity?.loreName === 'string' && entity.loreName ? entity.loreName : null);
+
 /** @param {any} entity @param {string | null | undefined} base the foe's own name (its kind's, or its career's)
  *  @param {{ traits?: boolean }} [o] `traits` false: no trait's word (AUDIT WORLD-EVENTS L5-12 - the enhanced target frame
  *  names the traits on their own line under the name, and said them twice) */
@@ -36,9 +40,13 @@ export function foeTitle(entity, base, { traits = true } = {}) {
   const band = entity?.bandName; // RVN6 (bible/12-Enhanced-AI/Feud-Arc.md 17): a revenant's follower, by its band - "Orc of Grushnak's Warband"
   if (typeof band === 'string' && band) return `${base} of ${band}`;
   const c = entity?.champion;
-  const named = typeof c === 'string' && c ? `${c.charAt(0).toUpperCase()}${c.slice(1)} ${base}` : base;
+  const lore = loreNameOf(entity);
+  const own = lore ?? base;
+  const named = typeof c === 'string' && c ? `${c.charAt(0).toUpperCase()}${c.slice(1)} ${own}` : own;
   const lead = typeof entity?.raidLeader?.name === 'string' && entity.raidLeader.name ? entity.raidLeader.name : null; // RAID5: a raid's leader, by its party's word (systems/eliteFoes.js promoteRaidLeader)
-  const special = entity?.staffBoss ? `Mighty ${named}` : (lead ?? (entity?.eliteFoe ? `Elite ${named}` : named)); // STAFF-EVENT: a staff event's mini boss (systems/eliteFoes.js promoteStaffBoss)
+  const special = entity?.staffBoss
+    ? `Mighty ${named}`
+    : (lead ?? (entity?.eliteFoe && !lore ? `Elite ${named}` : named)); // STAFF-EVENT: a staff event's mini boss (systems/eliteFoes.js promoteStaffBoss)
   const traited =
     traits && typeof entity?.bossTitle === 'string' && entity.bossTitle
       ? _traitTitle(entity.bossTitle, special)
