@@ -12940,3 +12940,9 @@ menu.mods.requires,必須
 menu.mods.sharedAssets,共有アセット
 travelView.bandAvoided,放浪する敵の一団を回避した。
 travelView.ok,OK
+ketch.arrivedWest,"スカイケッチが{city}の上空に到着した。錨リフトが街の西の野に降りている。"
+ketch.sightedWest,"スカイケッチが{city}の西に現れた。"
+ketch.sky.sightedWest,"西の空に出現"
+world.landCarry.nearest,"イリアック湾の向こうの土地は、前回訪れたときから変わっています。最寄りの町で目を覚まします。"
+world.landCarry.questsEnded,"イリアック湾の向こうの土地は変わりました。そこにあった場所が失われたクエストは、立場を損なうことなく終了しました。"
+world.landCarry.town,"イリアック湾の向こうの土地は、前回訪れたときから変わっています。{town}で目を覚まします。"

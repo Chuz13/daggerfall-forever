@@ -12940,3 +12940,9 @@ menu.mods.requires,필수
 menu.mods.sharedAssets,공유 에셋
 travelView.bandAvoided,떠도는 적 무리를 피했습니다.
 travelView.ok,확인
+ketch.arrivedWest,"하늘 케치가 {city} 상공에 도착했습니다. 닻 승강기가 도시 서쪽 들판에 내려와 있습니다."
+ketch.sightedWest,"{city} 서쪽에서 하늘 케치가 목격되었습니다."
+ketch.sky.sightedWest,"서쪽 하늘에 출현"
+world.landCarry.nearest,"일리악 만 너머의 땅이 당신이 마지막으로 머문 뒤로 바뀌었습니다. 가장 가까운 마을에서 깨어납니다."
+world.landCarry.questsEnded,"일리악 만 너머의 땅이 바뀌었습니다. 그곳의 장소가 사라진 퀘스트는 평판 손실 없이 종료되었습니다."
+world.landCarry.town,"일리악 만 너머의 땅이 당신이 마지막으로 머문 뒤로 바뀌었습니다. {town}에서 깨어납니다."

@@ -12940,3 +12940,9 @@ menu.mods.requires,Gerektirir
 menu.mods.sharedAssets,Paylaşılan Varlıklar
 travelView.bandAvoided,Gezgin bir düşman grubundan kaçındınız.
 travelView.ok,Tamam
+ketch.arrivedWest,"Gök Gemisi {city} üzerine geldi. Çapa asansörü şehrin batısındaki tarlalara indi."
+ketch.sightedWest,"Gök Gemisi, {city} şehrinin batısında görüldü."
+ketch.sky.sightedWest,"Batıda göründü"
+world.landCarry.nearest,"Iliac Körfezi’nin ötesindeki topraklar, en son orada bulunduğunuzdan beri değişti. En yakın şehirde uyanıyorsunuz."
+world.landCarry.questsEnded,"Iliac Körfezi’nin ötesindeki topraklar değişti. Oradaki yerleri artık olmayan görevleriniz, itibar kaybı olmadan sona erdi."
+world.landCarry.town,"Iliac Körfezi’nin ötesindeki topraklar, en son orada bulunduğunuzdan beri değişti. {town} şehrinde uyanıyorsunuz."

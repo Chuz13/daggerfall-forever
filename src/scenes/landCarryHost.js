@@ -6,6 +6,7 @@
 // (scenes/tamrielPlacesHost.js nearestTownOf).
 import { carriedTown, siteOnMovedGround } from '../world/tamriel/landCarry.js';
 import { pixelMadeId } from '../net/landWitnessLaw.js';
+import { isProvinceRegion } from '../formats/mapsTables.js';
 import { t } from '../systems/textManager.js';
 
 /**
@@ -34,7 +35,7 @@ export function landCarried(carry, { worldPlaces, nearestTownOf, quests = null, 
     const byName = new Map();
     for (const p of worldPlaces.all()) if (p?.name && Number.isSafeInteger(p.mapId)) byName.set(String(p.name).toLowerCase(), p.mapId >>> 0);
     for (const site of Object.values(sites)) {
-      if (!site || typeof site !== 'object' || !(site.regionIndex >= 62) || !pixelMadeId(site.mapId)) continue;
+      if (!site || typeof site !== 'object' || !isProvinceRegion(site.regionIndex) || !pixelMadeId(site.mapId)) continue;
       const mapped = site.locationName ? byName.get(String(site.locationName).toLowerCase()) : undefined;
       if (mapped != null) site.mapId = mapped;
     }

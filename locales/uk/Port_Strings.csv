@@ -12940,3 +12940,9 @@ menu.mods.requires,Потребує
 menu.mods.sharedAssets,Спільні ресурси
 travelView.bandAvoided,Ви уникнули зустрічі з бродячим загоном ворогів.
 travelView.ok,ОК
+ketch.arrivedWest,"Небесна шхуна вже над {city}. Якірний підйомник опущено в полях на захід від міста."
+ketch.sightedWest,"Небесну шхуну помічено на захід від {city}."
+ketch.sky.sightedWest,"Помічена на заході"
+world.landCarry.nearest,"Землі за затокою Iliac змінилися відтоді, як ви були там востаннє. Ви прокидаєтеся в найближчому місті."
+world.landCarry.questsEnded,"Землі за затокою Iliac змінилися. Ваші завдання, місця яких там зникли, завершено без втрати репутації."
+world.landCarry.town,"Землі за затокою Iliac змінилися відтоді, як ви були там востаннє. Ви прокидаєтеся в місті {town}."

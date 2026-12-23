@@ -12940,3 +12940,9 @@ menu.mods.requires,Kräver
 menu.mods.sharedAssets,Delade resurser
 travelView.bandAvoided,Du undvek en kringströvande fiendegrupp.
 travelView.ok,OK
+ketch.arrivedWest,"Himmelsketchen har anlänt över {city}. Ankarhissen är nere på fälten väster om staden."
+ketch.sightedWest,"Himmelsketchen har siktats väster om {city}."
+ketch.sky.sightedWest,"Siktad i väster"
+world.landCarry.nearest,"Landet bortom Iliac Bay har förändrats sedan du senast var där. Du vaknar i närmaste stad."
+world.landCarry.questsEnded,"Landet bortom Iliac Bay har förändrats. Dina uppdrag vars platser där har försvunnit har avslutats utan att din ställning har påverkats."
+world.landCarry.town,"Landet bortom Iliac Bay har förändrats sedan du senast var där. Du vaknar i {town}."

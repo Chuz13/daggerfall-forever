@@ -12940,3 +12940,9 @@ menu.mods.requires,Vyžaduje
 menu.mods.sharedAssets,Sdílené zdroje
 travelView.bandAvoided,Vyhnul ses potulné skupině nepřátel.
 travelView.ok,OK
+ketch.arrivedWest,"Nebeská keč dorazila nad město {city}. Kotevní výtah je spuštěný na polích západně od města."
+ketch.sightedWest,"Nebeská keč byla spatřena západně od města {city}."
+ketch.sky.sightedWest,"Spatřena na západě"
+world.landCarry.nearest,"Země za Iliackým zálivem se od tvé poslední návštěvy změnila. Probouzíš se v nejbližším městě."
+world.landCarry.questsEnded,"Země za Iliackým zálivem se změnila. Tvé úkoly, jejichž místa tam už nejsou, skončily bez ztráty pověsti."
+world.landCarry.town,"Země za Iliackým zálivem se od tvé poslední návštěvy změnila. Probouzíš se ve městě {town}."

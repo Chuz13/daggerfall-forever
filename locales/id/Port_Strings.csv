@@ -12940,3 +12940,9 @@ menu.mods.requires,Membutuhkan
 menu.mods.sharedAssets,Aset Bersama
 travelView.bandAvoided,Anda berhasil menghindari sekelompok musuh yang berkelana.
 travelView.ok,OK
+ketch.arrivedWest,"Kapal Langit telah tiba di atas {city}. Lift jangkarnya sudah turun di ladang sebelah barat kota."
+ketch.sightedWest,"Kapal Langit terlihat di sebelah barat {city}."
+ketch.sky.sightedWest,"Terlihat di barat"
+world.landCarry.nearest,"Daratan di seberang Iliac Bay telah berubah sejak terakhir kali kamu berada di sana. Kamu terbangun di kota terdekat."
+world.landCarry.questsEnded,"Daratan di seberang Iliac Bay telah berubah. Misimu yang tempatnya di sana sudah tiada telah berakhir, tanpa kehilangan reputasi."
+world.landCarry.town,"Daratan di seberang Iliac Bay telah berubah sejak terakhir kali kamu berada di sana. Kamu terbangun di {town}."

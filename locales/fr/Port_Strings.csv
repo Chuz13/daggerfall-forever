@@ -12940,3 +12940,9 @@ menu.mods.requires,Requiert
 menu.mods.sharedAssets,Ressources partagées
 travelView.bandAvoided,Vous avez évité une bande d'ennemis itinérante.
 travelView.ok,OK
+ketch.arrivedWest,"Le Ketch céleste est arrivé au-dessus de {city}. Sa nacelle d’ancre est descendue dans les champs à l’ouest de la ville."
+ketch.sightedWest,"Le Ketch céleste a été aperçu à l’ouest de {city}."
+ketch.sky.sightedWest,"En vue à l’ouest"
+world.landCarry.nearest,"Les terres au-delà de la baie d’Iliac ont changé depuis votre dernier passage. Vous vous réveillez dans la ville la plus proche."
+world.landCarry.questsEnded,"Les terres au-delà de la baie d’Iliac ont changé. Vos quêtes dont les lieux y ont disparu ont pris fin, sans perte de réputation."
+world.landCarry.town,"Les terres au-delà de la baie d’Iliac ont changé depuis votre dernier passage. Vous vous réveillez à {town}."

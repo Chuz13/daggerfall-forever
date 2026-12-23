@@ -12940,3 +12940,9 @@ menu.mods.requires,Benötigt
 menu.mods.sharedAssets,Geteilte Ressourcen
 travelView.bandAvoided,Du bist einer umherziehenden Feindesgruppe ausgewichen.
 travelView.ok,OK
+ketch.arrivedWest,"Die Himmelsketsch ist über {city} eingetroffen. Der Ankeraufzug ist unten auf den Feldern westlich der Stadt."
+ketch.sightedWest,"Die Himmelsketsch wurde westlich von {city} gesichtet."
+ketch.sky.sightedWest,"Im Westen gesichtet"
+world.landCarry.nearest,"Das Land jenseits der Iliac-Bucht hat sich verändert, seit du zuletzt dort warst. Du erwachst in der nächsten Stadt."
+world.landCarry.questsEnded,"Das Land jenseits der Iliac-Bucht hat sich verändert. Deine Quests, deren Orte dort verschwunden sind, wurden ohne Verlust an Ansehen beendet."
+world.landCarry.town,"Das Land jenseits der Iliac-Bucht hat sich verändert, seit du zuletzt dort warst. Du erwachst in {town}."

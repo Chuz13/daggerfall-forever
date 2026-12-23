@@ -8,4 +8,5 @@ export const ARENA_PLACE_SALT = 0xa7;
 export const ARENA_PLACE_BASE = 500000;
 /** Is a map id a place's of this lane? @param {unknown} id */
 export const isArenaPlaceId = (id) =>
+  // BAY-OWN: Arena place ids live above the Bay's 0..499999 pixel-id range in lane 0xa7.
   ((Number(id) >>> 20) & 0xfff) === ARENA_PLACE_SALT && ((Number(id) >>> 0) & 0xfffff) >= ARENA_PLACE_BASE;

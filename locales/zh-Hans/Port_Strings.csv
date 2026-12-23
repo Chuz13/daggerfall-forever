@@ -12940,3 +12940,9 @@ menu.mods.requires,需要
 menu.mods.sharedAssets,共享资源
 travelView.bandAvoided,你避开了一伙游荡的敌人。
 travelView.ok,确定
+ketch.arrivedWest,"天空帆船已抵达 {city} 上空。锚升降台已降到城西的田野上。"
+ketch.sightedWest,"{city} 以西出现了天空帆船。"
+ketch.sky.sightedWest,"出现在西方"
+world.landCarry.nearest,"自你上次到过那里以来，Iliac 湾以外的土地已经改变。你在最近的城镇醒来。"
+world.landCarry.questsEnded,"Iliac 湾以外的土地已经改变。你那些地点已不复存在的任务已经结束，声望不受影响。"
+world.landCarry.town,"自你上次到过那里以来，Iliac 湾以外的土地已经改变。你在{town}醒来。"
