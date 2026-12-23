@@ -59,6 +59,7 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
     - **Before adding or editing any setting or menu row, read the `dff-settings-contract` skill (`.agents/skills/dff-settings-contract/SKILL.md`).**
 13. **TAMRIEL-WIDE REGIONAL PARITY**:
     - All new features, world events, encounters, dungeons, travel mechanics, settlement/tavern/harbour hooks, UI integrations, and modifications MUST immediately maintain full parity between regions inside the Iliac Bay and the rest of Tamriel (all 71 regions), unless explicitly restricted by classic lore/quests.
+    - **First-Person Accelerated Travel Scale**: Design dynamic world encounters, risk hotspots, and POIs for first-person accelerated travel density within the player's current region / local travel sector (~40x40 map-pixel corridor, e.g., Privateer's Hold to Daggerfall city) rather than spreading thin global counts across all 71 regions; evaluate dynamic spawns lazily for the active region/sector only.
 14. **LOCAL ARENA2 & MORROWIND RESOURCE PATHS**:
     - The lead's local classic Daggerfall `ARENA2` folder for inspecting binary assets and running live probes (`ARENA2_PATH=...`) is `D:\Games\DFO\DaggerfallGameFiles\arena2`.
     - The lead's local Morrowind `Data Files` folder for 3D Morrowind probes and asset inspection (`MORROWIND_PATH=...`) is `D:\Steam\steamapps\common\Morrowind\Data Files`.
