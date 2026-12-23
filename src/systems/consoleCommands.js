@@ -2240,16 +2240,44 @@ const aoeFireballDotSpell = () => ({
   ],
 });
 
+const fatigueDrainSpell = () => ({
+  index: -1104,
+  name: 'Exhaust Foe',
+  icon: 0,
+  rangeType: 2, // TargetAtRange
+  element: 4,   // Magic
+  custom: true,
+  effects: [
+    {
+      type: 4,
+      subType: 1, // Damage Fatigue
+      durationBase: 0,
+      durationMod: 0,
+      durationPerLevel: 1,
+      chanceBase: 100,
+      chanceMod: 0,
+      chancePerLevel: 1,
+      magnitudeBaseLow: 150,
+      magnitudeBaseHigh: 150,
+      magnitudeLevelBase: 0,
+      magnitudeLevelHigh: 0,
+      magnitudePerLevel: 1,
+    },
+  ],
+});
+
 registerCommand(
   'addspell',
-  'Add spell(s) to player spellbook: addspell <fireball|firestorm|fireball_dot|animate_dead|mass_animate_dead|corpse_explosion|life_tap|bone_armor|suture_cadaver|finger_of_death|arch_lichdom|paralyzing_touch|dark_flight|control_undead|disguise|all_necro>',
-  'addspell <fireball|firestorm|fireball_dot|animate_dead|mass_animate_dead|corpse_explosion|life_tap|bone_armor|suture_cadaver|finger_of_death|arch_lichdom|paralyzing_touch|dark_flight|control_undead|disguise|all_necro>',
+  'Add spell(s) to player spellbook: addspell <fireball|firestorm|fireball_dot|fatigue_drain|animate_dead|mass_animate_dead|corpse_explosion|life_tap|bone_armor|suture_cadaver|finger_of_death|arch_lichdom|paralyzing_touch|dark_flight|control_undead|disguise|all_necro>',
+  'addspell <fireball|firestorm|fireball_dot|fatigue_drain|animate_dead|mass_animate_dead|corpse_explosion|life_tap|bone_armor|suture_cadaver|finger_of_death|arch_lichdom|paralyzing_touch|dark_flight|control_undead|disguise|all_necro>',
   (args = []) => {
     const key = String(args[0] || 'all_necro').toLowerCase().replace(/[\s_-]/g, '');
     const map = {
       fireball: aoeFireballSpell,
       firestorm: aoeFirestormSpell,
       fireballdot: aoeFireballDotSpell,
+      fatiguedrain: fatigueDrainSpell,
+      exhaust: fatigueDrainSpell,
       animatedead: animateDeadSpell,
       massanimatedead: massAnimateDeadSpell,
       massraisedead: massAnimateDeadSpell,
@@ -2302,7 +2330,7 @@ registerCommand(
       surfacePlayer?.();
       return `Added spell "${name}" to spellbook.`;
     }
-    return 'Usage: addspell <fireball | firestorm | fireball_dot | animate_dead | corpse_explosion | life_tap | bone_armor | arch_lichdom | paralyzing_touch | dark_flight | control_undead | disguise | all_necro>';
+    return 'Usage: addspell <fireball | firestorm | fireball_dot | fatigue_drain | animate_dead | corpse_explosion | life_tap | bone_armor | arch_lichdom | paralyzing_touch | dark_flight | control_undead | disguise | all_necro>';
   }
 );
 

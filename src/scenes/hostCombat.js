@@ -16,7 +16,7 @@ import { vampireAttackVoice } from '../systems/vampirism.js';   // V5: GetCustom
 import { liveLycanthropy } from '../systems/lycanthropy.js';   // AUDIT 39: SuppressOptionalCombatVoices, the racial override's own gate
 import {
   ENEMY_GROUPS, dice100,
-  enemyKnockbackApplies, weaponKnockbackSpeed, enemyWeightClassicUnits,   // MT-ii: ApplyDamageToNonPlayer's knockback
+  enemyKnockbackApplies, weaponKnockbackSpeed, enemyEntityWeight,   // MT-ii: ApplyDamageToNonPlayer's knockback
 } from '../combat/formulas.js';
 import { combatVoicesEnabled, ATTACK_VOICE_CHANCE, PAIN_VOICE_CHANCE, combatVoice, playerVoice, rollVoiceRace, isHeavyDamage } from '../combat/combatVoices.js';   // C2-slice; playerVoice AUDIT 24 (wave 46)
 import { RACES } from '../systems/races.js';   // C2-slice: the player grunt's race
@@ -753,7 +753,7 @@ export function applyDamageToNonPlayer(attacker, target, {
     if (target.ai && !tEnt?.staffBoss && !windupHolds(target.ai) && enemyKnockbackApplies(target.ai.knockbackSpeed ?? 0, aEnt?.isClass,
       tEnt?.basics?.weight)) {
       // EW1: the TARGET's kit, not the attacker's
-      const w = enemyWeightClassicUnits(tEnt?.isClass, tEnt?.gender, tEnt?.basics?.weight, tEnt?.items);
+      const w = enemyEntityWeight(tEnt);
       if (w > 0) {
         target.ai.knockbackSpeed = weaponKnockbackSpeed(damage, w);
         target.ai.knockbackDir = direction ?? target.ai.knockbackDir;
