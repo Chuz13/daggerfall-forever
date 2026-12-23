@@ -12940,3 +12940,9 @@ menu.mods.requires,Wymaga
 menu.mods.sharedAssets,Współdzielone zasoby
 travelView.bandAvoided,Uniknąłeś wędrownej bandy wrogów.
 travelView.ok,OK
+ketch.arrivedWest,"Podniebny Kecz przybył nad {city}. Jego winda kotwiczna stoi na polach na zachód od miasta."
+ketch.sightedWest,"Dostrzeżono Podniebny Kecz na zachód od {city}."
+ketch.sky.sightedWest,"Dostrzeżony na zachodzie"
+world.landCarry.nearest,"Ziemie za Zatoką Iliacką zmieniły się od twojej ostatniej wizyty. Budzisz się w najbliższym mieście."
+world.landCarry.questsEnded,"Ziemie za Zatoką Iliacką się zmieniły. Twoje zadania, których miejsc już tam nie ma, zakończyły się bez utraty pozycji."
+world.landCarry.town,"Ziemie za Zatoką Iliacką zmieniły się od twojej ostatniej wizyty. Budzisz się w mieście {town}."

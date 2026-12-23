@@ -52,8 +52,8 @@
 import { mapPixelToLongitudeLatitude, LOCATION_TYPES } from '../formats/mapsFile.js';
 import { hash32, BLOCK_M } from './spawnedDungeons.js';
 import { capitalCastleDungeon, CASTLE_DUNGEON_TYPE } from './capitalCastles.js';   // WW7-4
-import { pictureToBay, tamrielFit, inBay } from './tamriel/tamrielFrame.js';
-import { provinceKeyBeyondBay, tamrielLandVersion, canalAt } from './tamriel/tamrielLand.js';   // NIBEN-SEA: the Waterfront's canal
+import { pictureToBay, bayToPicture, tamrielFit, inBay } from './tamriel/tamrielFrame.js';
+import { provinceKeyBeyondBay, tamrielLandVersion, canalAt, tamrielTrace, harbourWaterAt } from './tamriel/tamrielLand.js';   // NIBEN-SEA: the Waterfront's canal
 import { CITIES } from './tamriel/tamrielGeography.js';   // AUDIT TESA II C15: a capital's point TAMRIEL1's city's, one home
 import { tamrielHeightByte } from './tamriel/tamrielGround.js';   // AUDIT TESA II (lane R's R2): a gate the roads can reach
 import { WATER_BYTE } from './roadsProducer.js';
@@ -313,8 +313,25 @@ const isSeaSlice = (cap, s) => (capitalDims(cap).sea ?? []).includes(s);
 export const CAPITAL_REACH = 320;
 /** A pixel of the Bay itself, to the capitals' search: no province's land past the Bay, and not its sea. */
 const IN_THE_BAY = '';
+/** Water past the Bay that no ship reaches (a pond, an inlet behind a narrow mouth): neither land nor the sea, so a
+ *  shore capital's harbour never faces it. */
+const STILL_WATER = '~';
 /**
- * What a pixel's centre stands on, for one capital's search: each pixel is read once.
+ * Is the water under a pixel's centre water a ship reaches (world/tamriel/tamrielLand.js harbourWaterAt)? With no trace
+ * set, the authored shape's sea is all of it.
+ * @param {number} bx
+ * @param {number} by
+ */
+function shipWaterAt(bx, by) {
+  const trace = tamrielTrace();
+  if (!trace) return true;
+  const [px, py] = bayToPicture(bx + 0.5, by + 0.5);
+  return harbourWaterAt(trace, px, py);
+}
+/**
+ * What a pixel's centre stands on, for one capital's search: its province's key past the Bay, null at the sea a ship
+ * reaches (world/tamriel/tamrielLand.js: the trace's land, or the authored shape's where none is set), STILL_WATER at
+ * water none reaches, IN_THE_BAY inside the Bay. Each pixel is read once.
  * @returns {(bx: number, by: number) => string|null}
  */
 function pixelGroundReader() {
@@ -323,7 +340,7 @@ function pixelGroundReader() {
     const pixelKey = worldPixelKey(bx, by);
     let ground = groundByPixel.get(pixelKey);
     if (ground === undefined) {
-      ground = inBay(bx, by) ? IN_THE_BAY : provinceKeyBeyondBay(bx, by);
+      ground = inBay(bx, by) ? IN_THE_BAY : (provinceKeyBeyondBay(bx, by) ?? (shipWaterAt(bx, by) ? null : STILL_WATER));
       groundByPixel.set(pixelKey, ground);
     }
     return ground;

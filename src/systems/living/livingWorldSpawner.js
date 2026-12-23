@@ -842,39 +842,48 @@ export function findSafeSiteCenter(deps, originFeet, preferredDist = 16, preferr
     preferredAngle - Math.PI * 0.75,
     preferredAngle + Math.PI,
   ];
-  for (const ang of angles) {
-    const dx = Math.sin(ang);
-    const dz = Math.cos(ang);
-    let dist = preferredDist;
+  const dists = deps?.isWaterAt ? [preferredDist, preferredDist * 1.8] : [preferredDist];
+  for (const ringDist of dists) {
+    for (const ang of angles) {
+      const dx = Math.sin(ang);
+      const dz = Math.cos(ang);
+      let dist = ringDist;
 
-    if (deps?.raycastHit) {
-      const eyeY = p[1] + 1.2;
-      const hit = deps.raycastHit([p[0], eyeY, p[2]], [dx, 0, dz], dist + radius);
-      if (hit && Number.isFinite(hit.dist) && hit.back !== true && hit.dist < dist + radius) {
-        if (hit.dist >= radius * 2.0) {
-          dist = Math.max(radius * 1.5, hit.dist - radius);
-        } else {
-          continue; // Blocked by wall/building in this direction
+      if (deps?.raycastHit) {
+        const eyeY = p[1] + 1.2;
+        const hit = deps.raycastHit([p[0], eyeY, p[2]], [dx, 0, dz], dist + radius);
+        if (hit && Number.isFinite(hit.dist) && hit.back !== true && hit.dist < dist + radius) {
+          if (hit.dist >= radius * 2.0) {
+            dist = Math.max(radius * 1.5, hit.dist - radius);
+          } else {
+            continue; // Blocked by wall/building in this direction
+          }
         }
       }
-    }
 
-    const cx = p[0] + dx * dist;
-    const cz = p[2] + dz * dist;
-    const slope = checkCampFootprintSlope(deps?.heightAt, cx, cz, radius);
-    if (!slope.suitable) continue;
-    const cy = slope.centerHeight;
-    const centerSpot = [cx, cy, cz];
-    if (deps?.lodgedIn?.(centerSpot) || (deps?.collider && lodgedIn(deps.collider, centerSpot))) {
-      continue; // Inside a building box
+      const cx = p[0] + dx * dist;
+      const cz = p[2] + dz * dist;
+      if (deps?.isWaterAt?.(cx, cz, radius)) continue;
+      const slope = checkCampFootprintSlope(deps?.heightAt, cx, cz, radius);
+      if (!slope.suitable) continue;
+      const cy = slope.centerHeight;
+      const centerSpot = [cx, cy, cz];
+      if (deps?.lodgedIn?.(centerSpot) || (deps?.collider && lodgedIn(deps.collider, centerSpot))) {
+        continue; // Inside a building box
+      }
+      return { x: cx, z: cz, suitable: true };
     }
-    return { x: cx, z: cz, suitable: true };
   }
 
   // Fallback
+  const fbX = p[0] + Math.sin(preferredAngle) * preferredDist;
+  const fbZ = p[2] + Math.cos(preferredAngle) * preferredDist;
+  if (deps?.isWaterAt?.(fbX, fbZ, radius)) {
+    return { x: p[0], z: p[2], suitable: false, inWater: true };
+  }
   return {
-    x: p[0] + Math.sin(preferredAngle) * preferredDist,
-    z: p[2] + Math.cos(preferredAngle) * preferredDist,
+    x: fbX,
+    z: fbZ,
     suitable: false,
   };
 }

@@ -12940,3 +12940,9 @@ menu.mods.requires,Изисква
 menu.mods.sharedAssets,Споделени ресурси
 travelView.bandAvoided,Избегнахте скитаща група врагове.
 travelView.ok,ОК
+ketch.arrivedWest,"Небесната шхуна пристигна над {city}. Котвеният подемник е спуснат в полята на запад от града."
+ketch.sightedWest,"Небесната шхуна е забелязана на запад от {city}."
+ketch.sky.sightedWest,"Забелязана на запад"
+world.landCarry.nearest,"Земите отвъд Iliac Bay са се променили, откакто бяхте там за последен път. Събуждате се в най-близкия град."
+world.landCarry.questsEnded,"Земите отвъд Iliac Bay са се променили. Задачите ви, чиито места там вече ги няма, приключиха без загуба на репутация."
+world.landCarry.town,"Земите отвъд Iliac Bay са се променили, откакто бяхте там за последен път. Събуждате се в {town}."

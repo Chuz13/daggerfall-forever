@@ -12940,3 +12940,9 @@ menu.mods.requires,Szükséges
 menu.mods.sharedAssets,Megosztott erőforrások
 travelView.bandAvoided,Elkerültél egy vándorló ellenséges csapatot.
 travelView.ok,OK
+ketch.arrivedWest,"Az Égi Bárka megérkezett {city} városa fölé. A horgonyfelvonója leereszkedett a várostól nyugatra lévő mezőkre."
+ketch.sightedWest,"Feltűnt az Égi Bárka {city} városától nyugatra."
+ketch.sky.sightedWest,"Feltűnt nyugaton"
+world.landCarry.nearest,"Az Iliac Bay túloldalán fekvő föld megváltozott, mióta utoljára ott jártál. A legközelebbi városban ébredsz."
+world.landCarry.questsEnded,"Az Iliac Bay túloldalán fekvő föld megváltozott. Azok a küldetéseid, amelyek helyszínei ott már nincsenek meg, véget értek, az állásod nem romlott."
+world.landCarry.town,"Az Iliac Bay túloldalán fekvő föld megváltozott, mióta utoljára ott jártál. {town} városában ébredsz."

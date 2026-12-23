@@ -12940,3 +12940,9 @@ menu.mods.requires,Vaatii
 menu.mods.sharedAssets,Jaetut resurssit
 travelView.bandAvoided,Vältit vaeltavan vihollisjoukon.
 travelView.ok,OK
+ketch.arrivedWest,"Taivasketsi on saapunut {city}-kaupungin ylle. Sen ankkurihissi on laskettu pelloille kaupungin länsipuolelle."
+ketch.sightedWest,"Taivasketsi on havaittu {city}-kaupungin länsipuolella."
+ketch.sky.sightedWest,"Näkyvissä lännessä"
+world.landCarry.nearest,"Maa Iliac Bayn tuolla puolen on muuttunut viime käyntisi jälkeen. Heräät lähimmässä kaupungissa."
+world.landCarry.questsEnded,"Maa Iliac Bayn tuolla puolen on muuttunut. Tehtäväsi, joiden paikkoja siellä ei enää ole, ovat päättyneet ilman että asemasi kärsi."
+world.landCarry.town,"Maa Iliac Bayn tuolla puolen on muuttunut viime käyntisi jälkeen. Heräät kaupungissa {town}."

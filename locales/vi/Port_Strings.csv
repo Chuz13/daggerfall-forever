@@ -12940,3 +12940,9 @@ menu.mods.requires,Yêu cầu
 menu.mods.sharedAssets,Tài nguyên dùng chung
 travelView.bandAvoided,Bạn đã tránh được một toán kẻ thù lang thang.
 travelView.ok,OK
+ketch.arrivedWest,"Thuyền Trời đã tới trên bầu trời {city}. Thang neo đã hạ xuống cánh đồng phía tây thành phố."
+ketch.sightedWest,"Đã trông thấy Thuyền Trời ở phía tây {city}."
+ketch.sky.sightedWest,"Xuất hiện ở phía tây"
+world.landCarry.nearest,"Vùng đất bên kia Vịnh Iliac đã thay đổi kể từ lần cuối bạn đứng ở đó. Bạn tỉnh dậy ở thị trấn gần nhất."
+world.landCarry.questsEnded,"Vùng đất bên kia Vịnh Iliac đã thay đổi. Các nhiệm vụ có địa điểm ở đó không còn nữa đã kết thúc, không làm giảm danh tiếng của bạn."
+world.landCarry.town,"Vùng đất bên kia Vịnh Iliac đã thay đổi kể từ lần cuối bạn đứng ở đó. Bạn tỉnh dậy ở {town}."

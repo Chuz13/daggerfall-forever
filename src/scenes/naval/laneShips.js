@@ -53,13 +53,15 @@ export function createLaneShips({
   let making = /** @type {{ net: number, list: any[]|null, lane: number }|null} */ (null);
   /** @type {WeakMap<object, { laid: number[], out: number[][], home: number[][] }>} */
   const sceneLegs = new WeakMap();
-  /** @type {WeakMap<object, { key: string, name: any }>} */
-  const portNames = new WeakMap();
+  // Kept by the port's id: each list of lanes holds its own copy of a port, so one that ends a lane past the Bay and
+  // a lane across its edge comes as two objects.
+  /** @type {Map<number, { key: string, name: any }>} */
+  const portNames = new Map();
   /** Her harbour's key and name, as the naval host knows a harbour (navalHarbourNear's). */
   const portOf = (/** @type {any} */ port) => {
     if (!port) return null;
-    let named = portNames.get(port);
-    if (!named) portNames.set(port, (named = { key: `port:${port.id}`, name: port.name }));
+    let named = portNames.get(port.id);
+    if (!named) portNames.set(port.id, (named = { key: `port:${port.id}`, name: port.name }));
     return named;
   };
   /** A way's legs in the scene, out and home: made again only where the scene's frame moved. */

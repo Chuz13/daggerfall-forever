@@ -12940,3 +12940,9 @@ menu.mods.requires,Richiede
 menu.mods.sharedAssets,Risorse condivise
 travelView.bandAvoided,Hai evitato una banda errante di nemici.
 travelView.ok,OK
+ketch.arrivedWest,"Il Ketch celeste è arrivato sopra {city}. Il suo elevatore dell’ancora è sceso nei campi a ovest della città."
+ketch.sightedWest,"Il Ketch celeste è stato avvistato a ovest di {city}."
+ketch.sky.sightedWest,"Avvistato a ovest"
+world.landCarry.nearest,"Le terre oltre la Baia Iliaca sono cambiate dalla tua ultima visita. Ti risvegli nella città più vicina."
+world.landCarry.questsEnded,"Le terre oltre la Baia Iliaca sono cambiate. Le tue missioni i cui luoghi lì non esistono più sono terminate, senza perdita di reputazione."
+world.landCarry.town,"Le terre oltre la Baia Iliaca sono cambiate dalla tua ultima visita. Ti risvegli a {town}."

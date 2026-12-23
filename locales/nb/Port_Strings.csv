@@ -12940,3 +12940,9 @@ menu.mods.requires,Krever
 menu.mods.sharedAssets,Delte ressurser
 travelView.bandAvoided,Du unngikk en omstreifende fiendegruppe.
 travelView.ok,OK
+ketch.arrivedWest,"Himmelketsjen har kommet over {city}. Ankerheisen er nede på markene vest for byen."
+ketch.sightedWest,"Himmelketsjen er i sikte vest for {city}."
+ketch.sky.sightedWest,"I sikte i vest"
+world.landCarry.nearest,"Landet bortenfor Iliac Bay har endret seg siden du sist var der. Du våkner i nærmeste by."
+world.landCarry.questsEnded,"Landet bortenfor Iliac Bay har endret seg. Oppdragene dine med steder som ikke lenger finnes der, er avsluttet uten tap av anseelse."
+world.landCarry.town,"Landet bortenfor Iliac Bay har endret seg siden du sist var der. Du våkner i {town}."

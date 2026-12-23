@@ -112,7 +112,8 @@
 - **What Changed:**
   - Relocated 32 continental cities and 3 mountain spines to lore-accurate Elder Scrolls positions; reshaped Auridon's coast and smoothed Vvardenfell/Summerset/Auridon island rings on the intro map.
   - Added curved-road `Follow Paths` outside the Bay, real on-map province dungeons for adventurers, province-specific tavern menus/breakfasts, harbours, and live ARENA2 paperdoll context backgrounds across all 71 regions.
-- **Key Modules:** `src/world/tamriel/tamrielGeography.js`, `src/ui/introTamriel.js`, `src/world/travelPaths.js`, `src/systems/living/provinceDungeonPool.js`, `src/ui/tavernMenu.js`.
+  - **Tamriel World Map 2.0 (Wave 3):** `2560×2048` (`16×`) Transbot9 elevation relief and ESO-aligned coastlines outside the Iliac Bay (preserving `WOODS.WLD` 1:1 inside the Bay), `117` named outer cities (omitting anachronistic Raven Rock), `4` new islands, `22` map landmarks, and `37` carved lakes/rivers (`+20` waterways) with seam-free lake beds, water exclusion for dungeons/mini-dungeons/overworld squads/gather nodes, stabilized river surface swimming, and automatic pre-update save/Portal Book/offline-homes/Apotheosis migration (`landCarry`).
+- **Key Modules:** `src/world/tamriel/tamrielGeography.js`, `src/ui/introTamriel.js`, `src/world/travelPaths.js`, `src/systems/living/provinceDungeonPool.js`, `src/ui/tavernMenu.js`, `src/world/tamriel/loreLandData.js`, `src/world/tamriel/loreTrace.js`, `src/world/tamriel/tamrielWaters.js`, `src/world/tamriel/tamrielLandmarks.js`, `src/world/tamriel/landCarry.js`, `src/scenes/landCarryHost.js`.
 
 ---
 

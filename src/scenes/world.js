@@ -86,7 +86,8 @@ import { settlementsOf, loadModRoads, retryModRoads, basicRoadsPathsPoint, WATER
 import { modSetting, modSettingsOf, modSettingsGeneration, MOD_SETTINGS, latchModLoaded } from '../systems/modSettings.js';   // ROADS 24; HCC: the mod's eight switches; CSA-D: a mod's title for the load's failure line; AUDIT PRE-MERGE 0928 S4: the next-load mods latched at mount
 import { hasPortFor, hasPort, setSeatHarbours, setWorldPorts, PORT_LOCATION_IDS } from '../systems/travel/travelPorts.js';   // AUDIT-RR2 G22: Travel Options' port list for RR's ship gate; SEAT2b part two: a members' Harbour among them (hasPortFor)
 import { WoodsFile, MAP_WIDTH, MAP_HEIGHT } from '../formats/woodsFile.js';
-import { buildTerrainIndices, isOutdoorWaterTile, TERRAIN_TILE_DIM, surfaceHeightAt, surfaceNormalAt, terrainSampleHeightAt, walkGroundAt } from '../world/terrain/terrainSurface.js';   // GRASS-LIT2: the ground's normal under a blade; SNOWFALL1: and a pixel's that keeps none; FLORA-GROUND: the ground's one law
+import { buildTerrainIndices, isOutdoorWaterTile, TERRAIN_TILE_DIM, surfaceHeightAt, surfaceNormalAt, terrainSampleHeightAt, walkGroundAt, convertTile } from '../world/terrain/terrainSurface.js';   // GRASS-LIT2: the ground's normal under a blade; SNOWFALL1: and a pixel's that keeps none; FLORA-GROUND: the ground's one law
+import { waterAt } from '../world/tamriel/tamrielWaters.js';   // CYRODIIL-WATERS: carved rivers and lakes past the Bay for spawn/band water checks
 import { waterUniforms, buildWaterIndices, waterSwitchOn } from '../render/waterSurface.js';   // WATER1: the enhanced water surface over the pixel's own grid; WATER-AUDIT: its own index set
 import { bedFields, sheetDepthsOf } from '../world/water/waterBed.js';   // WATER-NEXT 2: the bed under the water, carved for the eye alone (AUDIT WATER-NEXT H1: the cap's re-carve asks its depths)
 import { createRipples, createRippleStir, RIPPLE_SPAN, RIPPLE_CELLS, BOAT_STIR, BOAT_WAKE_SPEED } from '../world/water/waterRipples.js';   // WATER-NEXT 4: the rings and wakes
@@ -341,9 +342,8 @@ import { createGrassGroundHost } from './grassGroundHost.js';   // the ground th
 import { createGroundSets } from './groundSets.js';   // OW-HITCH: a ground set made and uploaded a breath at a time (HOST-SPLIT)   // PRECIP4: the snow the ground keeps, about the player
 import { realForestsOn, roadVergesOn, climateBlendOn, jungleOn, jungleHazeOn } from './shared.js';   // FOREST1: the Real forests switch, and the places the woods hide; VERGE1: the clear roadsides' switch; ECOTONE1: the blended climates'
 import { landformsOn, tamrielLandOn, tamrielTraceOn, etherSeaOn, etherCrossOutOn, arenaPlacesOn } from './shared.js';   // LANDFORM1-3: the Landforms switch; TAMRIEL2: the land beyond the Bay's; TAMRIEL3: the trace's door; ETHER-SEA: the Eltheric Ocean's
-import { preloadTamrielTrace } from '../ui/tamrielTrace.js';   // TAMRIEL3: Daggerfall's own map of Tamriel, off the player's two files
+import { preloadLoreTrace, bayOfReads } from '../world/tamriel/loreTrace.js';   // the continent: the lore land seamed to the player's own Bay
 import { tamrielLandVersion } from '../world/tamriel/tamrielLand.js';   // WW2: which picture a theatre's gate scan read
-import { keptBayFit } from '../world/tamriel/bayFitKept.js';   // TAMRIEL3: where the Bay stands on it; FIRST-VISIT: kept across launches
 import { arenaPlaces, arenaPixels, setArenaStanding, pastBayLakeAt } from '../world/arenaPlaces.js';   // TESA1: the places on it (TESA12: the port's own); TESA2: the pixels they stand on
 import { arenaRoadsLayer, setArenaRoads } from '../world/arenaRoads.js';   // TESA4: the roads past the Bay's layer
 import { arenaTemplates, ARENA_LOAD_WAIT_MS } from '../world/arenaLocations.js';   // TESA2: the places stood, each a Daggerfall town or dungeon cloned
@@ -797,6 +797,8 @@ import { recordWorldEvent } from '../systems/gameLog.js';
 import { EVENT_SOON_MS } from '../systems/eventBoard.js';   // AUDIT EVENTS1 A4: the board's horizon, the raids' look ahead
 import { localWhenText, gateEventId as gateLineId } from '../systems/eventTimers.js';   // AUDIT MINE-PERKS: a Motherlode's hour as the timers say a moment - this machine's clock, its weekday where it is not today
 import { takeFeastGift } from '../systems/cookItems.js';   // PROF9: a feast shared with the party at the table
+import { landCarried, landCarriedText } from './landCarryHost.js';   // a save from an older land past the Bay wakes in a town of today's
+import { carryPastLand } from '../world/tamriel/landCarry.js';   // and is carried before the character reads it
 import { packSavedFires, CAMP_TEXT } from '../systems/survival/camp.js';   // PROF9: C&C's Skillet widens the pan's window; AUDIT REST II H5: a dungeon save's fires carried out
 import { allyCastFrame } from '../systems/allyCast.js';   // PROF9: a feast reaches a party mate as ALLY-CAST's gift
 import { questActionsExtensionTemplates } from '../systems/quest/questActionsExtension.js';   // FORAGE1: QAE's four actions, which Foraging's quests say
@@ -4503,6 +4505,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     afloat: () => (!!csaRuntime?.isSailing?.() || !!csaAboard?.aboard?.boat || !!naval?.aboard?.()) && !_musicInLocationRect(),
     heightAt: (x, z) => collider.heightAt?.(x, z) ?? 0,
+    isWaterAt: (x, z, r = 0) => _inExteriorWater(x, z, r),
     collider,
     raycastHit: (o, d, m) => collider?.raycastHit?.(o, d, m),
     lodgedIn: (feet) => (collider ? lodgedIn(collider, feet) : false),
@@ -4646,6 +4649,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         mapId: _musicLoc?.mapTableData?.mapId ?? null,
         playerFeet: walkMode && playerSpawned ? player.feetAt() : cam.pos,
         heightAt: (x, z) => collider.heightAt?.(x, z) ?? 0,
+    isWaterAt: (x, z, r = 0) => _inExteriorWater(x, z, r),
     collider,
     raycastHit: (o, d, m) => collider?.raycastHit?.(o, d, m),
     lodgedIn: (feet) => (collider ? lodgedIn(collider, feet) : false),
@@ -6152,6 +6156,22 @@ export async function bootWorld(canvas, renderer, params, status) {
    *  suppression reads (0.25) - where a land camp does not stand: the chunk roll asked only the PLAYER's feet, and the
    *  anchor's ground answered the carved seabed. */
   const _overDeepWater = (x, z) => { const c = dwPlayer?.rawColumnAt?.(x, z); return !!c && c.depth >= 0.25; };
+  // Keep land placements (mini-dungeons, bounty farms/forts, Living Tamriel squads) out of both Deep Waters and carved river/lake tiles.
+  const _isWetXZ = (wx, wz) => {
+    if (_overDeepWater(wx, wz)) return true;
+    const g = groundSampleAt([wx, 0, wz]);
+    if (g) return WATER_DRAW_MASK_TABLE[convertTile(g.tile)] !== 0;
+    const wc = state.worldCoords([wx, 0, wz]);
+    const px = Math.floor(wc.x / 32768), py = 499 - Math.floor(wc.z / 32768);
+    return !!(tamrielLand && !inBay(px, py) && waterAt(wc.x / 32768, 499 - wc.z / 32768));
+  };
+  const _inExteriorWater = (x, z, r = 0) => {
+    if (_isWetXZ(x, z)) return true;
+    if (r > 0) {
+      if (_isWetXZ(x + r, z) || _isWetXZ(x - r, z) || _isWetXZ(x, z + r) || _isWetXZ(x, z - r)) return true;
+    }
+    return false;
+  };
   // BOUNTY-ROCK (FIELD BUGS 2026-10-03, Flylight: "Bounty packs can spawn inside rocks"): a spot on the terrain's floor
   // that stands INSIDE a World of Daggerfall rock or mountain (the collider's own point-in-solid, half a metre up off the
   // ground) - where a pack, a camp or a band was pitched, the ring law and the terrain both blind to it
@@ -7597,12 +7617,9 @@ export async function bootWorld(canvas, renderer, params, status) {
   };
   if (_deferSecondaryArt) _deferredArt.push(_warmArtB); else _warmArtB();
   preloadMessageBoxArt({ renderer, fetchBytes, palette });   // U11: SPOP/BUTTONS warm at boot
-  // TAMRIEL3 (Mac: "It doesnt look like the map thats in daggerfall"): THE CONTINENT OFF THE PLAYER'S OWN PICTURE.
-  // TMAP00I0 and TAMRIEL2 traced to a land and a province mask (ui/tamrielTrace.js), the Bay's place and scale on the
-  // picture FIT by laying its own land over the picture's (world/tamriel/tamrielLand.js fitBayToPicture), and both installed in
-  // the land module and the frame for every reader - the held map's ink, the ground beyond the Bay on this thread and
-  // on the worker (terrainGen.setTamriel), the stream's frame. Until it lands the authored shape stands; a missing
-  // file leaves it standing and says so. `?tamrieltrace=off` the door.
+  // THE CONTINENT: the lore land seamed to the player's own Bay (world/tamriel/loreTrace.js), installed for every reader
+  // here and on the workers (terrainGen.setTamriel), and the stream's frame. Until it lands the authored shape stands.
+  // `?tamrieltrace=off` the door.
   // TESA1 (bible/03-World/Arena-Provinces.md): THE PLACES PAST THE BAY - TESA12: the port's own (world/tamrielPlaces.js),
   // made on the trace as soon as it lands (~60 ms, once a trace) so the map's first open does not pay for it. Before the
   // trace, and without one, the authored cities stand. `?arenaplaces=off` the door. The store a copy of Arena was once
@@ -7615,15 +7632,12 @@ export async function bootWorld(canvas, renderer, params, status) {
   let arenaTraceAsked = false;
   if (tamrielTraceOn()) {
     arenaTraceAsked = true;
-    preloadTamrielTrace({ fetchBytes, palette }).then(async (trace) => {
-      if (!trace) { console.warn('[tamriel] the picture traced to nothing; the authored continent stands'); return; }
-      const fit = await keptBayFit({ bayLand: (x, y) => !isWaterPixel(filedClimate(x, y, maps.getClimateIndex(x, y)), filedHeight(x, y, woods.getHeightMapValue(x, y))), trace });   // AUDIT FOUNDATION II L1: the Bay as it came
-      const fitPx = fit ? { ox: fit.ox * fit.ppu, oy: fit.oy * fit.ppu, ppu: fit.ppu } : null;
-      terrainGen.setTamriel({ trace, fit: fitPx });
+    const filedWoods = (x, y) => filedHeight(x, y, woods.getHeightMapValue(x, y));   // the Bay as its files came, as the game server reads it
+    preloadLoreTrace(bayOfReads({ landAt: (x, y) => !isWaterPixel(filedClimate(x, y, maps.getClimateIndex(x, y)), filedWoods(x, y)), heightAt: filedWoods, regionAt: (x, y) => maps.getRegionIndexAt(x, y) })).then(({ trace, fit }) => {
+      terrainGen.setTamriel({ trace, fit });
       StreamingWorldState.frame = tamrielLand ? tamrielFrameInBay() : null;
-      console.log(`[tamriel] the picture traced: ${trace.land.reduce((n, v) => n + v, 0)} land pixels; the Bay fitted at picture (${fit?.ox}, ${fit?.oy}) x${fit?.ppu}, ${fit ? Math.round((100 * fit.score) / fit.cells) : 0}% of its cells and ${fit ? Math.round((100 * fit.seam) / fit.edge) : 0}% of its edge agreeing`);   // TAMRIEL4: the seam the fit is made for
       arenaWarm();   // TESA1: the places onto the trace that just landed
-    }).catch((e) => console.warn('[tamriel] TMAP00I0/TAMRIEL2 unavailable; the authored continent stands:', e?.message ?? e))
+    }).catch((e) => console.warn('[tamriel] the lore land did not load; the authored continent stands:', e?.message ?? e))
       .finally(() => arenaTraceLanded());   // TESA2: landed, or never will
   }
   if (!arenaTraceAsked) arenaTraceLanded();   // TESA2: the door shut - no trace to wait for
@@ -14181,7 +14195,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       (a, r) => applyClimate(a, r, c, p.season), pipeline, c),   // AUDIT PRECIP HOST-7: kept in the table's recipe - a re-skin asks it again
     spotOk: (x, z, r) => {
       const y = collider.heightAt?.(x, z) ?? 0;
-      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_overDeepWater(x, z)
+      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_inExteriorWater(x, z, r)
         && !_inRock(x, y, z);   // BOUNTY-ROCK: no farmstead raised inside a rock
     },
     feet: () => (walkMode && playerSpawned ? player.feetAt() : cam.pos),
@@ -14198,7 +14212,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       (a, r) => applyClimate(a, r, c, p.season), pipeline, c),
     spotOk: (x, z, r) => {
       const y = collider.heightAt?.(x, z) ?? 0;
-      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_overDeepWater(x, z)
+      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_inExteriorWater(x, z, r)
         && !_inRock(x, y, z) && !(bountyFarms?.occupied?.(x, z, r) ?? false);
     },
     feet: () => (walkMode && playerSpawned ? player.feetAt() : cam.pos),
@@ -15346,7 +15360,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   /** SHIP-DECK: a collider bucket of a boat's or a sea ship's hull (csaSyncColliders' keys). */
   const isDeckBucket = (key) => typeof key === 'string' && key.startsWith('csaBoat:');
   const exteriorSurfaceNow = () => {
-    const cy = player.pos[1] + player.height / 2;   // transform.position on a CharacterController
+    const cy = player.pos[1] + Math.max(CAPSULE_RADIUS, player.height / 2);   // transform.position on a CharacterController (clamped sphere centre when sunk)
     const rayDistance = rayDistanceFor(isOnFoot(player.transportMode));
     const _ground = playerGroundSample();
     const _down = collider.raycastHit([player.pos[0], cy, player.pos[2]], _SURFACE_DOWN, rayDistance * 2);
@@ -17189,6 +17203,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     HCC_VENDOR, _spawnLedger, cam, campToRecord, camps, cityGuards, droppedLoot, droppedTorches, exteriorFoes,
     groundFrameHeight, groundFrameNative, hccRuntime, player, playerTicker, playerTravelPixel, state,
     townTalk, walkMode, weaponRig,
+    get _questLoc() { return _questLoc; },   // the place a save names (world/tamriel/landCarry.js placeOfSave)
     get magic() { return magic; },   // the seam's law: a name the host's scope writes (a shadow's spelling) is read live
     get _traveling() { return _traveling; },
     get direnniSiege() { return direnniSiege; },
@@ -17548,6 +17563,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       const _qlRestoreAt = performance.now();
       closeWindowsForLoad();   // AUDIT DUPE-LOAD: and once more after the last await - a window opened while the load waited (a door's build, the spell table) goes too
       if (csaRuntime) csaCall(() => csaRuntime.OnStartLoad());   // CSA-D: ComeSailAway.OnStartLoad - the riders dropped, the helm left; CSA-J (the audit): AHEAD of the save's player (SaveLoadManager.cs:1378, the restore at :1497) - its StopSailing hands a lent ship back, and after restorePlayer it took the loaded character's own
+      const landCarry = carryPastLand(snap);   // a save from an older land lets its records past the Bay go before the character reads them
       const extras = restorePlayer(playerEntity, snap, spellsByIndex);
       if (!extras) { townTalk.say('Save version mismatch.'); return; }
       autoBuildArms(playerEntity);   // MWA1: the loaded character's arms (a boot into ?load has no chargenDone until here)
@@ -17601,7 +17617,13 @@ export async function bootWorld(canvas, renderer, params, status) {
       await applyLayoutPins(extras);   // WD3: the save's towns in the layouts its things were made in, before its place is built
       _qlStep('applyLayoutPins', _qlPinsAt);
       let csaElsewhere = false;   // CSA-J (the audit): the load did not land where its save stood
-      if (extras.locationKey === 'world' && extras.world?.pixel) {
+      const carried = landCarried(landCarry, { worldPlaces, nearestTownOf, quests: questBridge?.machine ?? null, entity: playerEntity, say: (line) => townTalk.say(line) });   // the land past the Bay changed under the save, and its quests there with it
+      if (carried) {
+        await _teleportToPixel(carried.x, carried.y, null, { modEvent: 'load', reposition: REPOSITION.RandomStartMarker });
+        townTalk.say(landCarriedText(carried.name));
+        csaElsewhere = true;   // the helm let go, and the team called to the player
+        (playerEntity.items ??= []).push(...packSavedFires(extras.world?.camps));   // the camps it left stood on other ground
+      } else if (extras.locationKey === 'world' && extras.world?.pixel) {
         const w = extras.world;
         _wodInside = !!extras.interior;   // WOD6: an inside save lands inside
         const _qlTpAt = performance.now();
@@ -18202,6 +18224,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     townTalk, playerEntity, mode: _mode, house: () => modes?.portalBookHere?.() ?? null, pixel: () => playerTravelPixel(),
     townName: (px) => portalGates.destOf(px.x, px.y)?.name ?? null, campToWire: (p) => campToWire(p),
     openToSpot: (spot) => openToSpot(spot), saved: () => saveSoon.changed(),
+    places: worldPlaces,   // each kept spot follows its town past the Bay
   });
 
   // ── TO1: TRAVEL OPTIONS ────────────────────────────────────────────
@@ -30821,7 +30844,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       (a, r) => applyClimate(a, r, c, p.season), pipeline, c),
     spotOk: (x, z, r) => {
       const y = collider.heightAt?.(x, z) ?? 0;
-      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_overDeepWater(x, z)
+      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_inExteriorWater(x, z, r)
         && !_inRock(x, y, z) && !(bountyFarms?.occupied?.(x, z, r) ?? false) && !(bountyForts?.occupied?.(x, z, r) ?? false);
     },
     worldMinutes,
@@ -34480,6 +34503,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
    *  II F6: and the land past the Bay (systems/tamrielFauna.js bandGroundPastBay - its zone's wild, off its places). */
   const bandOk = (x, z) => {
     const px = Math.floor(x / 32768), py = 499 - Math.floor(z / 32768);
+    if (tamrielLand && !inBay(px, py) && waterAt(x / 32768, 499 - z / 32768)) return false;
     return (onBayOrEther(px, py) || (tamrielLand && bandGroundPastBay(px, py, tamrielPlaceName))) && !tvWater(px, py) && !_bandPlacePixels.has(`${px},${py}`) && !etherPlaceIsle(px, py);   // AUDIT OW4 B2; AUDIT TESA II F6: and the land past the Bay, off its places
   };
   function travelViewBands() {

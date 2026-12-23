@@ -117,6 +117,16 @@ SOFTWARE.
 
 ----------------------------------------------------------------------
 
+Tamriel Lore Geography (Beyond the Iliac Bay)
+
+The lore land heightmap data in src/world/tamriel/loreLandData.js is derived
+from Transbot9's All Tamriel Heightmap. Province borders and city placements
+beyond the Iliac Bay follow Lady Nerevar's Tamriel Map Complete (as presented
+by The Imperial Library) and ESO 2023 coastlines. Neither source map image is
+included in this repository.
+
+----------------------------------------------------------------------
+
 The Elder Scrolls II: Daggerfall is the property of Bethesda Softworks. This
 port contains none of its data; the game's files are supplied by the player
 at runtime and never enter this repository. The same holds for The Elder

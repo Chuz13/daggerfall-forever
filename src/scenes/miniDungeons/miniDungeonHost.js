@@ -484,10 +484,30 @@ export function createMiniDungeonsHost(deps) {
 
     if (!bestSpot && fallbackNearPlayer) {
       const pPos = deps.playerPos?.() ?? [tVec[0] + 409.6, tVec[1], tVec[2] + 409.6];
-      const candX = Math.max(32, Math.min(PIXEL_SIDE - 32, (pPos[0] - tVec[0]) + 12));
-      const candZ = Math.max(32, Math.min(PIXEL_SIDE - 32, (pPos[2] - tVec[2]) + 12));
-      const gy = heightAt(tVec[0] + candX, tVec[2] + candZ);
-      bestSpot = [candX, (Number.isFinite(gy) ? gy : tVec[1]) - tVec[1], candZ];
+      const baseX = pPos[0] - tVec[0];
+      const baseZ = pPos[2] - tVec[2];
+      if (typeof deps.spotOk === 'function') {
+        const dists = [12, 24];
+        const angles = [0, Math.PI * 0.25, Math.PI * 0.5, Math.PI * 0.75, Math.PI, -Math.PI * 0.75, -Math.PI * 0.5, -Math.PI * 0.25];
+        outer: for (const d of dists) {
+          for (const ang of angles) {
+            const candX = Math.max(32, Math.min(PIXEL_SIDE - 32, baseX + Math.sin(ang) * d));
+            const candZ = Math.max(32, Math.min(PIXEL_SIDE - 32, baseZ + Math.cos(ang) * d));
+            const wx = tVec[0] + candX;
+            const wz = tVec[2] + candZ;
+            if (!deps.spotOk(wx, wz, radius + 3)) continue;
+            const gy = heightAt(wx, wz);
+            if (!Number.isFinite(gy)) continue;
+            bestSpot = [candX, gy - tVec[1], candZ];
+            break outer;
+          }
+        }
+      } else {
+        const candX = Math.max(32, Math.min(PIXEL_SIDE - 32, baseX + 12));
+        const candZ = Math.max(32, Math.min(PIXEL_SIDE - 32, baseZ + 12));
+        const gy = heightAt(tVec[0] + candX, tVec[2] + candZ);
+        bestSpot = [candX, (Number.isFinite(gy) ? gy : tVec[1]) - tVec[1], candZ];
+      }
     }
 
     if (!bestSpot) return false;
