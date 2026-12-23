@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import {
   MUSIC_TUNES, MUSIC_STATION, MUSIC_BOX_PICKS_MAX, tuneOfSong, tuneName, readMusicBox, noteTuneHeard, tunesHeard,
   tuneCount, tunesHeld, boxPick, setBoxPick, createMusicBoxScore, _resetMusicBoxForTests, MUSIC_SHEET_TEMPLATE, MUSIC_SHEET_CHANCE,
-  mintSheet, sheetTuneOf, sheetFind, readSheet, sheetForKill, MUSIC_SHEET_TEXT,
+  mintSheet, sheetTuneOf, sheetTunesIn, sheetFindOf, readSheet, sheetForKill, MUSIC_SHEET_TEXT,
 } from '../../src/systems/musicBox.js';
 import { templateByIndex, itemUseHandler } from '../../src/systems/item/itemTemplates.js';
 import { reportPlayerKill } from '../../src/systems/playerKills.js';
@@ -153,26 +153,30 @@ test('MUSIC-BOX the sheet: an item of its own (1830, DFU\'s Parchment\'s picture
   assert.deepEqual(pack2, [again], 'kept to sell');
 });
 
-test('MUSIC-BOX the find: a kill of my blow drops a sheet into my pack MUSIC_SHEET_CHANCE of the time, once a body, said on the HUD; a tune not yet held three times in four (mutants: the chance unread; a body rolled twice; the new share unread)', () => {
+test('MUSIC-BOX the find: a kill of my blow drops a sheet into my pack MUSIC_SHEET_CHANCE of the time, once a body, said on the HUD; only a tune not learned and not held as a sheet (mutants: the chance unread; a body rolled twice; duplicates dropped)', () => {
   assert.equal(MUSIC_SHEET_CHANCE, 1 / 40);
-  _resetMusicBoxForTests({ tunes: Object.fromEntries(MUSIC_TUNES.slice(1).map((x) => [x.key, 1])) });
+  const allButFirst = Object.fromEntries(MUSIC_TUNES.slice(1).map((x) => [x.key, 1]));
+  _resetMusicBoxForTests({ tunes: allButFirst });
   const seq = (...v) => { let i = 0; return () => v[i++ % v.length]; };
-  assert.equal(sheetFind(seq(0.5, 0.99)), MUSIC_TUNES[0].key, 'the one not held');
-  assert.equal(sheetFind(seq(0.8, 0.99)), MUSIC_TUNES.at(-1).key, 'past the share: any tune');
+  assert.equal(sheetFindOf(allButFirst, new Set(), seq(0.5)), MUSIC_TUNES[0].key, 'the one not learned');
+  assert.equal(sheetFindOf(allButFirst, new Set([MUSIC_TUNES[0].key]), seq(0.5)), null, 'already held as a sheet: none');
   const me = { items: [] }, said = [];
   const door = { player: () => me, say: (l) => said.push(l) };
   assert.equal(sheetForKill({}, door, seq(MUSIC_SHEET_CHANCE)), null, 'at the chance: none');
-  assert.equal(sheetForKill({}, door, seq(0, 0.5, 0)), me.items[0]);
+  assert.equal(sheetForKill({}, door, seq(0, 0.5)), me.items[0]);
   assert.equal(sheetTuneOf(me.items[0]), MUSIC_TUNES[0].key);
+  assert.deepEqual([...sheetTunesIn([me.items])], [MUSIC_TUNES[0].key]);
   assert.deepEqual(said, [MUSIC_SHEET_TEXT.found(tuneName(MUSIC_TUNES[0].key))]);
+  assert.equal(sheetForKill({}, door, seq(0, 0.5)), null, 'holding the last unlearned sheet: drops no duplicate');
   const body = {};
   sheetForKill(body, door, seq(0.5));
   assert.equal(sheetForKill(body, door, seq(0, 0, 0)), null, 'once a body');
+  me.items = []; // drop the held sheet so the kill listener can roll the unlearned tune
   setPlayerDoor(door);
   const was = Math.random;
   try {
     Math.random = () => 0;
     reportPlayerKill({}, { kind: 'melee' });
   } finally { Math.random = was; setPlayerDoor(null); }
-  assert.equal(me.items.length, 2, 'the kill listener is registered');
+  assert.equal(me.items.length, 1, 'the kill listener is registered');
 });
