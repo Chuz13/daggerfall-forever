@@ -59,6 +59,7 @@ import {
   TELL,
   poiseOf,
   staggerSeconds,
+  exhaustStaggerSeconds,
   glintStrength,
   blowGuard,
   punishSeconds,
@@ -72,6 +73,7 @@ import {
   feintChance,
   trackShare,
   chainMax,
+  catchesSecondWind,
 } from './tells.js'; // Poise and the stagger; TELL3: a blow's guard; TELL4: the punish window; TELL5: patterns; TELL7: the cooldowns
 import { registerBlowTakenMod } from '../systems/blowTaken.js'; // A staggered foe takes more - the leaf the formulas read
 import { noteFeud } from '../systems/feudLedger.js'; // A blow of its I dodged, in its fight's ledger (a leaf - the brain brings no revenant system)
@@ -314,20 +316,51 @@ export function windupStruck(ai, ent, weight, v) {
   if (!Number.isFinite(b.poise)) b.poise = poiseOf(ent, weight);
   b.taken = (b.taken ?? 0) + (v > 0 ? v : 0);
   if (b.taken < b.poise) return 'hold';
+  shatterWindup(ai, s, ent, now);
+  standDown(ai, s, now);
+  if (now < (s.staggerReady ?? -Infinity)) {
+    s.state = 'wait';
+    return 'break';
+  } // no stunlock: a stagger, then STAGGER_IMMUNE of none
+  return stagger(ai, s, ent, weight, now);
+}
+/**
+ * A foe's fatigue ran out: a drain left it with none (characters/enemy/foeFatigue.js). It is STAGGERED using dedicated
+ * exhaustion durations scaled by the active Tactical Spellcasting mode (`prefs.tacticalSpellcasting`), and what it was
+ * doing breaks: a wind-up's mark shatters, a charge or a chain is spent, an overreach's window shuts. Melee Balance
+ * Block 3 poise-break timings remain untouched. Ordinary foes wait `EXHAUST_IMMUNE` before another exhaustion stagger;
+ * elites, champions, and bosses (`catchesSecondWind`) wait `SECOND_WIND`. A staff event's mini boss, an Apotheosis
+ * avatar, a puppet (its owner's word) and the switch off: never. `ent` its entity, `weight` DFU's in classic units.
+ * Answers whether it staggered.
+ */
+export function exhaustionStagger(ai, ent, weight) {
+  const s = ai?._tac;
+  if (!s || s.puppet || ent?.staffBoss || ent?.apotheosisAvatar || !tacticsSwitchOn()) return false;
+  const now = clock();
+  if ((s.state === 'staggered' && now < (s.until ?? 0)) || now < (s.exhaustReady ?? -Infinity)) return false;
+  const castMode = String(getPref('tacticalSpellcasting') ?? 'standard').toLowerCase();
+  if (s.state === 'windup' && s.blow) shatterWindup(ai, s, ent, now);
+  else if (s.state === 'overreach') endOverreach(ai);
+  else breakWindup(ai); // a charge's run or a chain's gap; nothing when it has neither
+  standDown(ai, s, now);
+  stagger(ai, s, ent, weight, now, exhaustStaggerSeconds(weight, castMode), 2);
+  s.exhaustReady = s.until + (catchesSecondWind(ent) ? TELL.SECOND_WIND : TELL.EXHAUST_IMMUNE);
+  return true;
+}
+/** A wind-up broken: its mark shatters, its blow's cooldown begins and its held swing drops. */
+function shatterWindup(ai, s, ent, now) {
   shatterBlow(ai, now);
   s.blow = null; // AUDIT TELL (3.2): its mark shatters
   s.blowReady = now + blowCooldown(ent, Math.random(), liveReflexes()); // By its tier
   clearBlowState(ai);
   dropSwing(ai);
+}
+/** It hands its melee token on and does nothing more this step. */
+function standDown(ai, s, now) {
   handOn(ai, s, now);
   ai._tacStrike = false;
   ai._tacShoot = false;
   ai.moving = false;
-  if (now < (s.staggerReady ?? -Infinity)) {
-    s.state = 'wait';
-    return 'break';
-  } // no stunlock: a stagger, then 3 s of none
-  return stagger(ai, s, ent, weight, now);
 }
 /** Its melee token goes on to whoever waited longest. */
 function handOn(ai, s, now) {
@@ -337,11 +370,14 @@ function handOn(ai, s, now) {
     bd.waiting.set(ai, now);
   }
 }
-/** STAGGERED for its weight's length - one law for a broken wind-up and an overreach answered. */
-function stagger(ai, s, ent, weight, now) {
+/** STAGGERED for `duration` seconds - melee poise-break/overreach uses TELL.STAGGER_S and TELL.STAGGER_IMMUNE.
+ *  @param {any} ai @param {any} s @param {any} ent @param {number} weight @param {number} now
+ *  @param {number} [duration] @param {number} [staggerImmune] */
+function stagger(ai, s, ent, weight, now, duration = staggerSeconds(weight), staggerImmune = TELL.STAGGER_IMMUNE) {
   s.state = 'staggered';
-  s.until = now + staggerSeconds(weight);
-  s.staggerReady = s.until + TELL.STAGGER_IMMUNE;
+  s.staggerFrom = now; // the target bar's countdown reads its length (staggerLeft)
+  s.until = now + duration;
+  s.staggerReady = s.until + staggerImmune;
   ai.staggerUntil = s.until; // the motor's hold (characters/enemy/enemyMotor.js _step)
   if (ent) ent.staggerUntil = s.until; // ...and what every blow at it reads (the fold below)
   return 'stagger';
@@ -362,6 +398,7 @@ export function forceStaggerFoe(ai, ent = null, durationS = 1.15) {
   const s = ai._tac;
   if (s) {
     s.state = 'staggered';
+    s.staggerFrom = now;
     s.until = until;
     s.staggerReady = until + TELL.STAGGER_IMMUNE;
     handOn(ai, s, now);
@@ -387,23 +424,32 @@ export function foeGlint(ai, now = clock(), reduced = false) {
 }
 const _glint = [0, 0, 0, 0];
 /**
- * What the target bar's POISE TRACK shows for `ai` - null for a foe with no brain or with the
- * switch off (no track at all: the classic motor's fight), else `{ state, fill, word }`: 'empty' outside a wind-up;
- * 'windup' amber, `fill` the meter's share of its poise (0 before the first blow sets it); 'iron' red and full, "Iron";
- * 'staggered' white and full, "Staggered"; 'open' through an overreach, "Open". A feint reads as any wind-up (the bar
- * tells no more than the ground) and a cut one is gone; a charge's run is its landing, empty (AUDIT TELL: it holds no
- * poise - the doors' law; it was read as its wind-up).
+ * What the target bar's POISE TRACK shows for `ai`: null for a foe with no brain or with the switch off (no track at
+ * all: the classic motor's fight), else `{ state, fill, word }`. 'empty' outside a wind-up; 'windup' amber, `fill` the
+ * meter's share of its poise (0 before the first blow sets it); 'iron' red and full, "Iron"; 'staggered' white, `fill`
+ * the stagger's share left, "Staggered"; 'open' through an overreach, "Open". A feint reads as any wind-up (the bar
+ * tells no more than the ground) and a cut one is gone; a charge's run is its landing, empty: it holds no poise.
  */
 export function poiseTrack(ai) {
   const s = ai?._tac;
   if (!s || !tacticsSwitchOn()) return null;
-  if (unseen(s, clock())) return { state: 'empty', fill: 0, word: '' }; // AUDIT TELL B1: a state nobody is stepping
-  if (s.state === 'staggered') return { state: 'staggered', fill: 1, word: 'Staggered' };
+  const now = clock();
+  // The motor holds a staggered foe, so its brain goes unasked: the stagger's own end keeps the track, not a step
+  const staggerLive = s.state === 'staggered' && (now < (s.until ?? 0) || !unseen(s, now));
+  if (staggerLive) return { state: 'staggered', fill: staggerLeft(s, now), word: 'Staggered' };
+  if (unseen(s, now)) return { state: 'empty', fill: 0, word: '' }; // AUDIT TELL B1: a state nobody is stepping
   if (s.state === 'overreach') return { state: 'open', fill: 0, word: 'Open' };
   const b = s.state === 'windup' ? s.blow : null; // AUDIT TELL: a charge's run is its landing - its poise is spent (a blow on it is DFU's)
   if (!b) return { state: 'empty', fill: 0, word: '' };
   if (b.guard === 'iron') return { state: 'iron', fill: 1, word: 'Iron' };
   return { state: 'windup', fill: b.poise > 0 ? Math.min(1, (b.taken ?? 0) / b.poise) : 0, word: '' };
+}
+/** The share of its stagger a foe has left, 1 as it begins and 0 at its end, so the target bar's track counts it
+ *  down. A stagger of unknown length reads full. */
+function staggerLeft(s, now) {
+  const length = (s.until ?? 0) - (s.staggerFrom ?? Infinity);
+  if (!(length > 0)) return 1;
+  return Math.max(0, Math.min(1, (s.until - now) / length));
 }
 /** Is this entity staggered now (on the brain's clock)? */
 export const staggeredNow = (ent, now = clock()) => Number.isFinite(ent?.staggerUntil) && now < ent.staggerUntil;

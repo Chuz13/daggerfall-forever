@@ -41,6 +41,8 @@
 // :51-53) - the console is refused when the setting is off.
 
 import { getBool } from './settings/settings.js';
+import { skillAdvanceProgress } from './advancement.js';
+import { masterSkillsActive, isMasteredSkill } from './masterSkills.js';
 import { lockpicks, LOCKPICK_TEMPLATE } from './lockpick/lockpickItem.js';
 import { staffPowers, setStaffPowers, staffNoclip, playerEntity, surfacePlayer, forcePlayerDeath } from '../characters/playerEntity.js';
 import { addGoldPieces, addItem, letterOfCredit } from './inventory.js';
@@ -1908,6 +1910,34 @@ registerCommand('level', 'Set player character level: level <level>', 'level <le
 registerCommand('setskill', 'Set player skill value: setskill <name> <value>', 'setskill <skillName> <value>', (args = []) => getConsoleCommand('set_skill').callback(args));
 registerCommand('skill', 'Set player skill value: skill <name> <value>', 'skill <skillName> <value>', (args = []) => getConsoleCommand('set_skill').callback(args));
 
+function handleSkillDebugCommand(args = []) {
+  const query = args.join(' ').trim();
+  if (!query) return 'Usage: skill_debug <skillName>';
+  const resolved = resolveSkillId(query);
+  if (!resolved) return `Unknown skill "${query}". Example: LongBlade, Destruction, Stealth, Medical.`;
+  const id = resolved.id;
+  const val = resolved.isCustom
+    ? (playerEntity.customSkills?.[id]?.value ?? 0)
+    : (Array.isArray(playerEntity.skills) ? (playerEntity.skills[id] ?? 0) : 0);
+  const uses = resolved.isCustom
+    ? (playerEntity.customSkills?.[id]?.uses ?? 0)
+    : (Array.isArray(playerEntity.skillUses) ? (playerEntity.skillUses[id] ?? 0) : 0);
+  const frac = resolved.isCustom
+    ? (playerEntity.customSkillUseFrac?.[id] ?? 0)
+    : (Array.isArray(playerEntity.skillUseFrac) ? (playerEntity.skillUseFrac[id] ?? 0) : 0);
+  const prog = skillAdvanceProgress(playerEntity, id);
+  const pct = prog.need > 0 ? Math.min(100, (prog.have / prog.need) * 100).toFixed(1) : '0.0';
+  const masterActive = masterSkillsActive(playerEntity);
+  const mastered = isMasteredSkill(playerEntity, id);
+  const ch = playerEntity._skillChallenge;
+  const challengeText = ch
+    ? `tier=${ch.tier.toFixed(1)} (r=${(ch.tier / Math.max(1, val)).toFixed(2)}, age=${Math.round((Date.now() - ch.at) / 1000)}s)`
+    : 'none';
+  return `Skill ${resolved.name} (id=${id}): value=${val}, masterActive=${masterActive}, mastered=${mastered}, uses=${uses} (+${frac.toFixed(2)} frac), progress=${prog.have}/${prog.need} (${pct}%), lastChallenge=${challengeText}`;
+}
+registerCommand('skill_debug', 'Inspect skill progress and last foe challenge tier: skill_debug <skillName>', 'skill_debug <skillName>', handleSkillDebugCommand);
+registerCommand('skilldebug', 'Alias for skill_debug', 'skilldebug <skillName>', handleSkillDebugCommand);
+
 function handleGiveChainSpells() {
   playerEntity.spells = playerEntity.spells || [];
   let added = 0;
@@ -2240,16 +2270,44 @@ const aoeFireballDotSpell = () => ({
   ],
 });
 
+const fatigueDrainSpell = () => ({
+  index: -1104,
+  name: 'Exhaust Foe',
+  icon: 0,
+  rangeType: 2, // TargetAtRange
+  element: 4,   // Magic
+  custom: true,
+  effects: [
+    {
+      type: 4,
+      subType: 1, // Damage Fatigue
+      durationBase: 0,
+      durationMod: 0,
+      durationPerLevel: 1,
+      chanceBase: 100,
+      chanceMod: 0,
+      chancePerLevel: 1,
+      magnitudeBaseLow: 150,
+      magnitudeBaseHigh: 150,
+      magnitudeLevelBase: 0,
+      magnitudeLevelHigh: 0,
+      magnitudePerLevel: 1,
+    },
+  ],
+});
+
 registerCommand(
   'addspell',
-  'Add spell(s) to player spellbook: addspell <fireball|firestorm|fireball_dot|animate_dead|mass_animate_dead|corpse_explosion|life_tap|bone_armor|suture_cadaver|finger_of_death|arch_lichdom|paralyzing_touch|dark_flight|control_undead|disguise|all_necro>',
-  'addspell <fireball|firestorm|fireball_dot|animate_dead|mass_animate_dead|corpse_explosion|life_tap|bone_armor|suture_cadaver|finger_of_death|arch_lichdom|paralyzing_touch|dark_flight|control_undead|disguise|all_necro>',
+  'Add spell(s) to player spellbook: addspell <fireball|firestorm|fireball_dot|fatigue_drain|animate_dead|mass_animate_dead|corpse_explosion|life_tap|bone_armor|suture_cadaver|finger_of_death|arch_lichdom|paralyzing_touch|dark_flight|control_undead|disguise|all_necro>',
+  'addspell <fireball|firestorm|fireball_dot|fatigue_drain|animate_dead|mass_animate_dead|corpse_explosion|life_tap|bone_armor|suture_cadaver|finger_of_death|arch_lichdom|paralyzing_touch|dark_flight|control_undead|disguise|all_necro>',
   (args = []) => {
     const key = String(args[0] || 'all_necro').toLowerCase().replace(/[\s_-]/g, '');
     const map = {
       fireball: aoeFireballSpell,
       firestorm: aoeFirestormSpell,
       fireballdot: aoeFireballDotSpell,
+      fatiguedrain: fatigueDrainSpell,
+      exhaust: fatigueDrainSpell,
       animatedead: animateDeadSpell,
       massanimatedead: massAnimateDeadSpell,
       massraisedead: massAnimateDeadSpell,
@@ -2302,7 +2360,7 @@ registerCommand(
       surfacePlayer?.();
       return `Added spell "${name}" to spellbook.`;
     }
-    return 'Usage: addspell <fireball | firestorm | fireball_dot | animate_dead | corpse_explosion | life_tap | bone_armor | arch_lichdom | paralyzing_touch | dark_flight | control_undead | disguise | all_necro>';
+    return 'Usage: addspell <fireball | firestorm | fireball_dot | fatigue_drain | animate_dead | corpse_explosion | life_tap | bone_armor | arch_lichdom | paralyzing_touch | dark_flight | control_undead | disguise | all_necro>';
   }
 );
 

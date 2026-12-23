@@ -131,6 +131,7 @@ import { setMidScreenText, midScreenText } from '../ui/midScreenText.js';   // A
 // were static elsewhere already, so the lazy block's gate never saved
 // their bytes; this one module is ~16 KB of source.
 import { EnhancedEnemyAI, makeNavWorld } from '../ai/enhancedMotor.js';
+import { drainFoeFatigue, restoreFoeFatigue } from '../characters/enemy/foeFatigue.js';   // an empty foe staggers
 import { navGoalOn } from './interiorNav.js';   // INDOOR-WATCH AUDIT: the motor's off-mesh goal over the dungeon's own bake
 import { foeFrameDt } from '../characters/enemy/enemyMotor.js';   // FOE-CATCHUP: the one cap every pool hands its foes
 import { ownerFoes } from './ownerCatchUp.js';   // HOST-CLOCK: the foes' step through the page's one catch-up (OWNER-CLOCK's parity)
@@ -1574,7 +1575,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     }
   }
   function applyEliteScaling(entity, e) {
-    if (e?.eliteFoe && entity && promoteEliteFoe(entity, { eliteDungeon: !!e.elite, superDungeon: !!e.superTier, checkLevel: false })) { if (e.elite) entity.elite = true; eliteTraits(entity, e.eliteSeed); return; }   // BOSS-TRAITS: its trait off the pick's own seed - every client the same   // ELITE-FLOOR: the pick's own (by the kind's level, every client alike)   // ELITE FOES: 5x health, 3x damage - 7x / 4x in an Elite Dungeon, in place of its doubling
+    if (e?.eliteFoe && entity && promoteEliteFoe(entity, { eliteDungeon: !!e.elite, superDungeon: !!e.superTier, checkLevel: false })) { if (e.elite) entity.elite = true; if (Array.isArray(e.forcedBossTraits) && e.forcedBossTraits.length) giveBossTraits(entity, e.forcedBossTraits, { own: true }); else eliteTraits(entity, e.eliteSeed); return; }   // BOSS-TRAITS: its trait off the pick's own seed - every client the same   // ELITE-FLOOR: the pick's own (by the kind's level, every client alike)   // ELITE FOES: 5x health, 3x damage - 7x / 4x in an Elite Dungeon, in place of its doubling
     if (e?.superTier && entity) { scaleSuperFoe(entity); return void applyChampion(entity, e.champion); }   // SD4a: a Super dungeon's - x4 health, x2.5 damage, an Elite dungeon's marks at the least
     if (!e?.elite || !entity) return void applyChampion(entity, e?.champion);   // LOOT7: a plain dungeon's champion (its loot reads the mark, so before it)
     entity.maxHealth = Math.max(1, Math.round(entity.maxHealth * ELITE_HEALTH_SCALE));
@@ -3705,8 +3706,8 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     heal: (n) => healFoe(f, n),   // AUDIT PSCALE1 DOORS-5: a heal on a shared foe is a heal of the bigger pool
     drainMagicka: foeDrainMagicka(f.entity),
     restoreMagicka: (n) => { if (n > 0) f.entity.magicka = Math.min(f.entity.maxMagicka ?? Infinity, (f.entity.magicka ?? 0) + n); },
-    drainFatigue: (n) => { if (n > 0) f.entity.fatigue = Math.max(0, (f.entity.fatigue ?? 0) - n); },
-    restoreFatigue: (n) => { if (n > 0) f.entity.fatigue = Math.min(maxFatigue(f.entity), (f.entity.fatigue ?? 0) + n); },
+    drainFatigue: (n) => drainFoeFatigue(f, n),
+    restoreFatigue: (n) => restoreFoeFatigue(f, n),
   });
   // M3: THE ONE CAST ENGINE. dungeonContext's audited player-cast stack
   // moved to scenes/hostMagic.js (M1) and every host now consumes the
@@ -10138,8 +10139,8 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // intercept lives inside it, so a probe that killed a foe any
     // other way would be testing a path the game never takes.
     damageFoe,
-    spawnFoe: async (mobileType, pos, { gender = 'unspecified' } = {}) => {
-      return await buildFoeAt({ x: pos[0], y: pos[1], z: pos[2], mobileType, gender }, true, { feetGiven: true });
+    spawnFoe: async (mobileType, pos, { gender = 'unspecified', eliteFoe = false, forcedBossTraits = null, traits = undefined, level = undefined, champion = undefined } = {}) => {
+      return await buildFoeAt({ x: pos[0], y: pos[1], z: pos[2], mobileType, gender, eliteFoe: !!eliteFoe, forcedBossTraits, traits, level, champion }, true, { feetGiven: true });
     },
     // C10: the rig's clickAttack carries the sheathed gate the inline
     // version missed - a touch tap while sheathed no longer swings

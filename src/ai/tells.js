@@ -62,6 +62,12 @@ export const TELL = Object.freeze({
   STAGGER_KNOCK: 1.5, // the breaking blow's withheld knockback, written at this
   STAGGER_TAKEN: 1.1, // every blow a staggered foe takes
   STAGGER_IMMUNE: 6, // no new stagger for this long after one ends
+  // Exhaustion stagger (fatigue spells): dedicated timings decoupled from melee Balance Block 3 poise-break,
+  // scaled by Tactical Spellcasting mode (tactics.js reads prefs.tacticalSpellcasting dynamically).
+  EXHAUST_STAGGER_S: Object.freeze({ light: 2.6, medium: 2.2, heavy: 1.8, massive: 1.4 }),
+  EXHAUST_CAST_MULT: Object.freeze({ dfu: 0.85, standard: 1.0, light: 1.25, hard: 1.55 }),
+  EXHAUST_IMMUNE: 4, // ordinary foe cooldown after an exhaustion stagger ends
+  SECOND_WIND: 9, // elite/champion/boss cooldown after an exhaustion stagger ends
   // The tell - the glint on the body, the cues in the ear, the ground near the player
   GLINT_PULSE: 0.9, // the glint's flare as the wind-up begins...
   GLINT_PULSE_S: 0.15, // ...falling to the steady rim over this long
@@ -154,6 +160,13 @@ export function poiseOf(entity, weight) {
 
 /** How long a foe of `weight` stays staggered (seconds). */
 export const staggerSeconds = (weight) => TELL.STAGGER_S[weightClass(weight)];
+
+/** How long a foe of `weight` stays staggered from empty fatigue under `castMode` ('dfu'|'standard'|'light'|'hard'). */
+export function exhaustStaggerSeconds(weight, castMode = 'standard') {
+  const base = TELL.EXHAUST_STAGGER_S[weightClass(weight)];
+  const mult = TELL.EXHAUST_CAST_MULT[castMode] ?? TELL.EXHAUST_CAST_MULT.standard;
+  return base * mult;
+}
 
 /**
  * K: a blow's weight by its kind and its weapon. `kind` the door's ('melee', 'arrow', 'spell'); `weapon` the striking
@@ -261,6 +274,10 @@ export { isElite };
 export const revenantRank = (ent) => (Number.isFinite(ent?.revenant?.rank) ? ent.revenant.rank : 0);
 /** The higher tier (7.3): an elite, a champion, a revenant of rank 2 or more - never an ordinary level-10 foe. */
 export const higherTier = (ent) => isElite(ent) || !!ent?.champion || revenantRank(ent) >= 2;
+/** Does this foe catch a second wind after its empty fatigue staggers it: an elite, a champion, a revenant of any rank,
+ *  a world boss, or a DFF story boss/avatar? Its fights are meant to be hard, so a fatigue spell may not stagger it every round. */
+export const catchesSecondWind = (ent) =>
+  wholeSet(ent) || !!ent?.worldBoss || ent?.noInstakill === true || !!ent?.apotheosisAvatar || !!ent?.apotheosisAspectBoss;
 
 /** Live reflexes wind-up multiplier: 0.88 at Very High (0), 1.0 at Average (2), 1.12 at Very Low (4). */
 export function reflexesWindupMult(reflexes = 2) {
