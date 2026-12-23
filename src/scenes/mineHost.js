@@ -35,6 +35,8 @@ import { veins, boulders, nodeKey, VEIN_TABLES, dungeonVeins, dveinKey } from '.
 import { tierOpen, TIER_RANKS, PROF_RANK_MAX, pickAxeBand, minedMaterial, storesFullIn, goneIn, fullWordsIn, GROUND_WHERE, GROUND_WHERE_WORDS, SURVEYOR } from '../net/professionLaw.js';
 import { natureStandsAt, groundAt, insideRocks } from '../world/terrain/terrainNature.js';   // NODE-CLEAR: the rock check's one home
 import { WORLD_MAP_TILE_DIM } from '../world/terrain/terrainTiles.js';
+import { convertTile } from '../world/terrain/terrainSurface.js';
+import { WATER_DRAW_MASK_TABLE } from '../world/water/waterCorners.js';
 import { TERRAIN_SIZE } from '../world/terrain/terrainSampler.js';
 import { inBay } from '../world/tamriel/tamrielFrame.js';   // STONE-HEAPS: the ground World of Daggerfall's rock fields stand on
 import { createMineAct } from '../systems/mineAct.js';
@@ -233,6 +235,11 @@ export function standMineNodes({ px, py, day, climate, region = null, confirmed 
       for (const [tx, tz] of footTargets(pieces[i], x, z)) {
         const foot = rockFoot(pieces[i], tx, tz);
         if (!onPixel(foot[0], foot[1]) || insideRocks(solid, foot[0], foot[1])) continue;   // FOOT-IN; ROCK-NEAR
+        if (tilemap) {
+          const tx = Math.min(WORLD_MAP_TILE_DIM - 1, Math.max(0, Math.floor(foot[0] / TILE_M)));
+          const ty = Math.min(WORLD_MAP_TILE_DIM - 1, Math.max(0, Math.floor(foot[1] / TILE_M)));
+          if (WATER_DRAW_MASK_TABLE[convertTile(tilemap[ty * WORLD_MAP_TILE_DIM + tx])] !== 0) continue;
+        }
         if (taken.some((t) => Math.hypot(t[0] - foot[0], t[1] - foot[1]) < NODE_SPACING_M)) continue;
         taken.push(foot);
         return { rock: pieces[i], foot };

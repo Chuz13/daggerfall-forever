@@ -86,7 +86,8 @@ import { settlementsOf, loadModRoads, retryModRoads, basicRoadsPathsPoint, WATER
 import { modSetting, modSettingsOf, modSettingsGeneration, MOD_SETTINGS, latchModLoaded } from '../systems/modSettings.js';   // ROADS 24; HCC: the mod's eight switches; CSA-D: a mod's title for the load's failure line; AUDIT PRE-MERGE 0928 S4: the next-load mods latched at mount
 import { hasPortFor, hasPort, setSeatHarbours, setWorldPorts, PORT_LOCATION_IDS } from '../systems/travel/travelPorts.js';   // AUDIT-RR2 G22: Travel Options' port list for RR's ship gate; SEAT2b part two: a members' Harbour among them (hasPortFor)
 import { WoodsFile, MAP_WIDTH, MAP_HEIGHT } from '../formats/woodsFile.js';
-import { buildTerrainIndices, isOutdoorWaterTile, TERRAIN_TILE_DIM, surfaceHeightAt, surfaceNormalAt, terrainSampleHeightAt, walkGroundAt } from '../world/terrain/terrainSurface.js';   // GRASS-LIT2: the ground's normal under a blade; SNOWFALL1: and a pixel's that keeps none; FLORA-GROUND: the ground's one law
+import { buildTerrainIndices, isOutdoorWaterTile, TERRAIN_TILE_DIM, surfaceHeightAt, surfaceNormalAt, terrainSampleHeightAt, walkGroundAt, convertTile } from '../world/terrain/terrainSurface.js';   // GRASS-LIT2: the ground's normal under a blade; SNOWFALL1: and a pixel's that keeps none; FLORA-GROUND: the ground's one law
+import { waterAt } from '../world/tamriel/tamrielWaters.js';   // CYRODIIL-WATERS: carved rivers and lakes past the Bay for spawn/band water checks
 import { waterUniforms, buildWaterIndices, waterSwitchOn } from '../render/waterSurface.js';   // WATER1: the enhanced water surface over the pixel's own grid; WATER-AUDIT: its own index set
 import { bedFields, sheetDepthsOf } from '../world/water/waterBed.js';   // WATER-NEXT 2: the bed under the water, carved for the eye alone (AUDIT WATER-NEXT H1: the cap's re-carve asks its depths)
 import { createRipples, createRippleStir, RIPPLE_SPAN, RIPPLE_CELLS, BOAT_STIR, BOAT_WAKE_SPEED } from '../world/water/waterRipples.js';   // WATER-NEXT 4: the rings and wakes
@@ -4504,6 +4505,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     afloat: () => (!!csaRuntime?.isSailing?.() || !!csaAboard?.aboard?.boat || !!naval?.aboard?.()) && !_musicInLocationRect(),
     heightAt: (x, z) => collider.heightAt?.(x, z) ?? 0,
+    isWaterAt: (x, z, r = 0) => _inExteriorWater(x, z, r),
     collider,
     raycastHit: (o, d, m) => collider?.raycastHit?.(o, d, m),
     lodgedIn: (feet) => (collider ? lodgedIn(collider, feet) : false),
@@ -4647,6 +4649,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         mapId: _musicLoc?.mapTableData?.mapId ?? null,
         playerFeet: walkMode && playerSpawned ? player.feetAt() : cam.pos,
         heightAt: (x, z) => collider.heightAt?.(x, z) ?? 0,
+    isWaterAt: (x, z, r = 0) => _inExteriorWater(x, z, r),
     collider,
     raycastHit: (o, d, m) => collider?.raycastHit?.(o, d, m),
     lodgedIn: (feet) => (collider ? lodgedIn(collider, feet) : false),
@@ -6153,6 +6156,22 @@ export async function bootWorld(canvas, renderer, params, status) {
    *  suppression reads (0.25) - where a land camp does not stand: the chunk roll asked only the PLAYER's feet, and the
    *  anchor's ground answered the carved seabed. */
   const _overDeepWater = (x, z) => { const c = dwPlayer?.rawColumnAt?.(x, z); return !!c && c.depth >= 0.25; };
+  // Keep land placements (mini-dungeons, bounty farms/forts, Living Tamriel squads) out of both Deep Waters and carved river/lake tiles.
+  const _isWetXZ = (wx, wz) => {
+    if (_overDeepWater(wx, wz)) return true;
+    const g = groundSampleAt([wx, 0, wz]);
+    if (g) return WATER_DRAW_MASK_TABLE[convertTile(g.tile)] !== 0;
+    const wc = state.worldCoords([wx, 0, wz]);
+    const px = Math.floor(wc.x / 32768), py = 499 - Math.floor(wc.z / 32768);
+    return !!(tamrielLand && !inBay(px, py) && waterAt(wc.x / 32768, 499 - wc.z / 32768));
+  };
+  const _inExteriorWater = (x, z, r = 0) => {
+    if (_isWetXZ(x, z)) return true;
+    if (r > 0) {
+      if (_isWetXZ(x + r, z) || _isWetXZ(x - r, z) || _isWetXZ(x, z + r) || _isWetXZ(x, z - r)) return true;
+    }
+    return false;
+  };
   // BOUNTY-ROCK (FIELD BUGS 2026-10-03, Flylight: "Bounty packs can spawn inside rocks"): a spot on the terrain's floor
   // that stands INSIDE a World of Daggerfall rock or mountain (the collider's own point-in-solid, half a metre up off the
   // ground) - where a pack, a camp or a band was pitched, the ring law and the terrain both blind to it
@@ -14176,7 +14195,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       (a, r) => applyClimate(a, r, c, p.season), pipeline, c),   // AUDIT PRECIP HOST-7: kept in the table's recipe - a re-skin asks it again
     spotOk: (x, z, r) => {
       const y = collider.heightAt?.(x, z) ?? 0;
-      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_overDeepWater(x, z)
+      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_inExteriorWater(x, z, r)
         && !_inRock(x, y, z);   // BOUNTY-ROCK: no farmstead raised inside a rock
     },
     feet: () => (walkMode && playerSpawned ? player.feetAt() : cam.pos),
@@ -14193,7 +14212,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       (a, r) => applyClimate(a, r, c, p.season), pipeline, c),
     spotOk: (x, z, r) => {
       const y = collider.heightAt?.(x, z) ?? 0;
-      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_overDeepWater(x, z)
+      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_inExteriorWater(x, z, r)
         && !_inRock(x, y, z) && !(bountyFarms?.occupied?.(x, z, r) ?? false);
     },
     feet: () => (walkMode && playerSpawned ? player.feetAt() : cam.pos),
@@ -15341,7 +15360,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   /** SHIP-DECK: a collider bucket of a boat's or a sea ship's hull (csaSyncColliders' keys). */
   const isDeckBucket = (key) => typeof key === 'string' && key.startsWith('csaBoat:');
   const exteriorSurfaceNow = () => {
-    const cy = player.pos[1] + player.height / 2;   // transform.position on a CharacterController
+    const cy = player.pos[1] + Math.max(CAPSULE_RADIUS, player.height / 2);   // transform.position on a CharacterController (clamped sphere centre when sunk)
     const rayDistance = rayDistanceFor(isOnFoot(player.transportMode));
     const _ground = playerGroundSample();
     const _down = collider.raycastHit([player.pos[0], cy, player.pos[2]], _SURFACE_DOWN, rayDistance * 2);
@@ -30825,7 +30844,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       (a, r) => applyClimate(a, r, c, p.season), pipeline, c),
     spotOk: (x, z, r) => {
       const y = collider.heightAt?.(x, z) ?? 0;
-      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_overDeepWater(x, z)
+      return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_inExteriorWater(x, z, r)
         && !_inRock(x, y, z) && !(bountyFarms?.occupied?.(x, z, r) ?? false) && !(bountyForts?.occupied?.(x, z, r) ?? false);
     },
     worldMinutes,
@@ -34484,6 +34503,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
    *  II F6: and the land past the Bay (systems/tamrielFauna.js bandGroundPastBay - its zone's wild, off its places). */
   const bandOk = (x, z) => {
     const px = Math.floor(x / 32768), py = 499 - Math.floor(z / 32768);
+    if (tamrielLand && !inBay(px, py) && waterAt(x / 32768, 499 - z / 32768)) return false;
     return (onBayOrEther(px, py) || (tamrielLand && bandGroundPastBay(px, py, tamrielPlaceName))) && !tvWater(px, py) && !_bandPlacePixels.has(`${px},${py}`) && !etherPlaceIsle(px, py);   // AUDIT OW4 B2; AUDIT TESA II F6: and the land past the Bay, off its places
   };
   function travelViewBands() {

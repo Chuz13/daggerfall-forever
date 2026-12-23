@@ -65,6 +65,9 @@ import { utcDayOfMs, pixelKey, parseNodeKey } from '../net/nodeLaw.js';
 import { t } from '../systems/textManager.js';   // AUDIT LOCKPICK C14: the gone spot's line, in the player's language
 import { tamrielBiomeAt } from '../world/tamriel/tamrielBiomes.js';   // AUDIT TESA II J5: a pixel past the Bay's jungle zone
 import { TERRAIN_SIZE } from '../world/terrain/terrainSampler.js';
+import { WORLD_MAP_TILE_DIM } from '../world/terrain/terrainTiles.js';
+import { convertTile } from '../world/terrain/terrainSurface.js';
+import { WATER_DRAW_MASK_TABLE } from '../world/water/waterCorners.js';
 /** A map pixel's side in the scene (metres). */
 const PIXEL_M = TERRAIN_SIZE;
 import { rankName, professionName, DEEP_UNCONFIRMED_PER_DAY } from '../net/professionLaw.js';
@@ -599,6 +602,14 @@ export function createGatherHost(deps) {
     if (confirmed && (fact.climate !== info.climate || fact.region !== info.region || (fact.jungle === true) !== (info.jungle === true))) { bare(); return; }
     const ctx = { entry, px: entry.px, py: entry.py, day, info, confirmed, specs, book, near: nearRocks(entry) };   // ROCK-NEAR
     rec.nodes = kinds.flatMap((k) => k.nodesOf(ctx).map((n) => ({ ...n, kind: k.id })));
+    // Keep ground gathering nodes (herbs, veins, boulders, trees) off carved river/lake and sea water tiles (never fishing schools).
+    const tileM = TERRAIN_SIZE / WORLD_MAP_TILE_DIM;
+    rec.nodes = rec.nodes.filter((n) => {
+      if (n.kind === 'haul' || n.kind === 'fish' || !kindOf(n)?.where || !n.local) return true;
+      const tx = Math.min(WORLD_MAP_TILE_DIM - 1, Math.max(0, Math.floor(n.local[0] / tileM)));
+      const ty = Math.min(WORLD_MAP_TILE_DIM - 1, Math.max(0, Math.floor(n.local[2] / tileM)));
+      return WATER_DRAW_MASK_TABLE[convertTile(entry.tilemap[ty * WORLD_MAP_TILE_DIM + tx])] === 0;
+    });
     // SETTLE-STAND (FIELD BUGS 2026-10-01): a node of the ground on a settlement's ground is never worked there - its act
     // refuses it, and SETTLE-SAID's prompt said why - so it stands nowhere: no picture, no glow, no compass mark
     if (deps.settled) {

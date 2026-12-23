@@ -1136,7 +1136,7 @@ export async function bootExterior(canvas, renderer, params, status) {
    *  water, whatever tile is painted under the building. */
   const _SURFACE_DOWN = [0, -1, 0];
   const exteriorSurfaceNow = () => {
-    const cy = player.pos[1] + player.height / 2;   // transform.position on a CharacterController
+    const cy = player.pos[1] + Math.max(CAPSULE_RADIUS, player.height / 2);   // transform.position on a CharacterController (clamped sphere centre when sunk)
     const rayDistance = rayDistanceFor(isOnFoot(player.transportMode));
     const _ground = playerGroundSampleRaw();
     return exteriorSurfaces({
