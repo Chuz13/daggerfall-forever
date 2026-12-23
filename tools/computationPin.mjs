@@ -255,10 +255,6 @@ export const FIRST_VISIT_COMPUTATIONS = Object.freeze({
     ],
     skip: ['src/world/ships/standInsKept.js', ...KEPT],
   },
-  bayFit: {
-    roots: [['src/world/tamriel/tamrielLand.js', 'fitBayToPicture']],
-    skip: ['src/world/tamriel/bayFitKept.js', ...KEPT],
-  },
   dwRects: {
     roots: [
       ['src/world/deepWater/deepWatersClient.js', 'deepWatersLocationRects'],
