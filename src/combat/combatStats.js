@@ -46,6 +46,7 @@ import {
   pcaaoRacialModifiers,
   pcaaoWeaponToHit,
   pcaaoAdrenalineRushToHit,
+  pcaaoBonusToHit,
   pcaaoStatDiffsToHit,
   pcaaoAdjustmentsToHit,
   pcaaoAlterDamageBasedOnWepCondition,
@@ -223,6 +224,7 @@ function hitModel(ctx, swing, foe) {
       (weapon ? pcaaoWeaponToHit(weapon) : 0);
     other =
       pcaaoAdrenalineRushToHit(entity, foe) +
+      pcaaoBonusToHit(entity, foe) +
       enchantChanceToHitMod(entity) +
       pcaaoStatDiffsToHit(entity, foe) -
       int(dodge / 2) +

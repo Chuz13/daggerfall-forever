@@ -96,6 +96,7 @@ import { localizedText, localizedTable } from './textManager.js';   // L10N3d: D
 import { cloakState } from './survival/temperature.js';   // VAMP-HOOD: the ONE "is the hood up" - the felt temperature's, never a second list
 import { isEnhanced } from './uiSkin.js';   // HOOD-SAID: the hint names the skin's own button
 import { playerInSunlight, careerSunAverse } from './passiveSpecials.js';   // FIELD BUGS 2026-10-01b: the day's -20 is the SUN's - IsPlayerInSunlight, the one seam every host registers; HOOD-CAREER: the career's hooded rung
+import { mentoredStat } from './mentorMode.js';
 
 /** VampirismEffect.VampirismCurseKey (:33). */
 export const VAMPIRISM_CURSE_KEY = 'Vampirism-Curse';
@@ -103,25 +104,19 @@ export const VAMPIRISM_CURSE_KEY = 'Vampirism-Curse';
 /** ApplyVampireAdvantages (:274-297), verbatim: +20 on SEVEN stats -
  *  every stat but Intelligence, which only the Anthotis add - and
  *  +30 on six skills (no Swimming: the dead do not float better). */
-export const VAMPIRE_STAT_MOD = 20;
-/** VAMP-DAY: the curse's stat mod at a clock minute - DFU's +20 out of the sun, the same 20 DOWN in it (06:00-18:00,
- *  outside).
- *  FIELD BUGS 2026-10-01b (Mac: "Sunlight debuff applies in interior (Should be buffed in interiors) (Vampires)"): THE
- *  DAY'S -20 IS THE SUN'S, NEVER THE HOUR'S ALONE. It read isDayFromMinutes - "the hour, never the sky or a roof" - so
- *  at noon a vampire in a tavern, a guild hall or a crypt was 20 down where DFU gives him 20 up. The -20 took the
- *  burn's place, and the burn was DamageFromSunlight (PassiveSpecialsEffect.cs:149-172), which strikes only
- *  `if (GameManager.Instance.PlayerEnterExit.IsPlayerInSunlight)` (:168) - `IsDay && !IsPlayerInside &&
- *  !PlayerEntity.InPrison` (PlayerEnterExit.cs:371), IsPlayerInside raised by a building's EnableInteriorParent (:1086)
- *  and a dungeon's EnableDungeonParent (:1110). So the penalty asks that same flag through the seam every host
- *  registers (passiveSpecials.js playerInSunlight: worldModes for the street and its buildings, dungeonContext for a
- *  dungeon), and out of the sun - indoors, underground, in a cell, or by night - the vampire has what DFU gives him at
- *  every hour: ApplyVampireAdvantages' +20 (VampirismEffect.cs:349-359). No bonus past it.
- *  BAL6 (bible/05-Combat/Balance-Arc.md section 12; asked, "Hood only shields"): THE HOOD SHIELDS, IT DOES NOT MAKE IT
- *  NIGHT. HOOD-SUN gave a raised hood in the street by day the full +20 - the night's bonus at noon, so with a hood the
- *  curse stood +20 at every hour and everywhere (the measurement's x1.67-2.07 a mortal's damage a second, x0.80-0.89 of
- *  what it takes). Under a hood in the sun the vampire is neither burned nor blessed: 0. Out of the sun (indoors,
- *  underground, in a cell, by night) DFU's +20 stands, as Mac asked of the interiors. */
-export const vampireStatMod = (clockMinutes, sunAverse = true) => (playerInSunlight(clockMinutes) ? (sunAverse ? -VAMPIRE_STAT_MOD : 0) : VAMPIRE_STAT_MOD);   // HOOD-SUN: a raised hood (racialSunAverse false) keeps the sun off; BAL6: and gives no bonus in it
+/** ApplyVampireAdvantages (:274-297) moves SEVEN stats - every stat but Intelligence, which only the Anthotis add - and
+ *  gives +30 on six skills (no Swimming: the dead do not float better).
+ *  The stats move by a share of each, a departure from DFU's flat 20. Under the 100 cap a flat 20 gave a strong
+ *  character little by night, while the day took all 20. The night's gain lifts the cap by as much (statMaxMods). */
+export const VAMPIRE_STAT_SHARE = 0.25;
+/** What the curse moves `stat` by: its share of the character's own stat, never of a spell's, an item's or a drain's,
+ *  so the amount holds still. Mentor mode's overlay is the stat then. */
+export const vampireStatAmount = (entity, stat) =>
+  Math.round(Math.max(0, mentoredStat(entity, stat, entity?.stats?.[stat] ?? 0)) * VAMPIRE_STAT_SHARE);
+/** Which way the curse moves the stats at a clock minute. In sunlight (playerInSunlight: day, outside, not in prison)
+ *  down (-1), or not at all under a raised hood (`sunAverse` false): the hood shields, it does not make it night. Out of
+ *  the sun (indoors, underground, in a cell or by night) up (+1), as ApplyVampireAdvantages has it. */
+export const vampireStatSign = (clockMinutes, sunAverse = true) => (playerInSunlight(clockMinutes) ? (sunAverse ? -1 : 0) : 1);
 export const VAMPIRE_SKILL_MOD = 30;
 export const VAMPIRE_STATS = Object.freeze(['strength', 'willpower', 'agility', 'endurance', 'personality', 'speed', 'luck']);
 export const VAMPIRE_SKILLS = Object.freeze([
@@ -266,10 +261,15 @@ export function consumeVampirismPending(entity, { now = 0 } = {}) {
 export function vampirismMagicRound(entity, { nowMinutes = 0, skyMinutes = nowMinutes } = {}) {
   const entry = liveVampirism(entity);
   if (!entry) return;
-  const mod = vampireStatMod(skyMinutes, racialSunAverse(entity));   // HOOD-SUN: the hood's law; LIVED1: VAMP-DAY's day and night are the world's sky; the thirst below is the character's own clock
+  const sign = vampireStatSign(skyMinutes, racialSunAverse(entity));
+  const stats = entry.clan === VAMPIRE_CLANS.Anthotis ? [...VAMPIRE_STATS, 'intelligence'] : VAMPIRE_STATS;
   entry.statMods = {};
-  for (const stat of VAMPIRE_STATS) entry.statMods[stat] = mod;
-  if (entry.clan === VAMPIRE_CLANS.Anthotis) entry.statMods.intelligence = mod;
+  entry.statMaxMods = {};
+  for (const stat of stats) {
+    const amount = vampireStatAmount(entity, stat);
+    entry.statMods[stat] = sign * amount || 0;
+    if (sign > 0) entry.statMaxMods[stat] = amount;
+  }
   entry.skillMods = {};
   for (const skill of VAMPIRE_SKILLS) entry.skillMods[skill] = VAMPIRE_SKILL_MOD;
   entity.minMetalToHit = WEAPON_MATERIALS.Silver;
@@ -412,7 +412,7 @@ export function liveRaceTemplate(entity) {
       ...base,
       name: overrideRaceName(vamp.raceNameOverride ?? 'Vampire'),
       immunityFlags: (base.immunityFlags ?? 0) | EFFECT_BITS.toParalysis | EFFECT_BITS.toDisease,
-      specialAbilities: (base.specialAbilities ?? 0) | SPECIAL_ABILITY_BITS.holyDamage,   // VAMP-DAY: the sun no longer burns, so the sheet no longer says it does
+      specialAbilities: (base.specialAbilities ?? 0) | SPECIAL_ABILITY_BITS.sunDamage | SPECIAL_ABILITY_BITS.holyDamage,
     });
   }
   return Object.freeze({
