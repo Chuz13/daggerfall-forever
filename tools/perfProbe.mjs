@@ -60,9 +60,33 @@ const server = await createServer({
 });
 await server.listen();
 const browser = await chromium.launch(
-  HEADED ? { headless: false } : { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
+  HEADED ? { headless: false } : { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--window-position=-32000,-32000'] },
 );
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+if (!HEADED) {
+  await page.addInitScript(() => {
+    let lockedEl = null;
+    try {
+      Object.defineProperty(Document.prototype, 'pointerLockElement', {
+        configurable: true,
+        get() { return lockedEl; },
+      });
+      const fire = () => document.dispatchEvent(new Event('pointerlockchange'));
+      Element.prototype.requestPointerLock = function () {
+        lockedEl = this;
+        queueMicrotask(fire);
+        return Promise.resolve();
+      };
+      Document.prototype.exitPointerLock = function () {
+        if (!lockedEl) return;
+        lockedEl = null;
+        queueMicrotask(fire);
+      };
+    } catch {
+      /* non-configurable prototype fallback */
+    }
+  });
+}
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 

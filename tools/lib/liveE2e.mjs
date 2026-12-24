@@ -243,13 +243,15 @@ export async function maybeShot(page, shotsDir, filename) {
 }
 
 async function launchBrowserWithWebGL({ headed = false, userDataDir = null, viewport = { width: 1280, height: 800 } } = {}) {
+  const offscreenArgs = headed ? [] : ['--window-position=-32000,-32000'];
   const swiftArgs = [
     '--use-gl=angle',
     '--use-angle=swiftshader',
     '--enable-unsafe-swiftshader',
     '--autoplay-policy=no-user-gesture-required',
+    ...offscreenArgs,
   ];
-  const nativeArgs = ['--autoplay-policy=no-user-gesture-required'];
+  const nativeArgs = ['--autoplay-policy=no-user-gesture-required', ...offscreenArgs];
   const attempts = [
     { name: 'Chrome (native GPU)', opts: { channel: 'chrome', headless: !headed, args: nativeArgs } },
     { name: 'Chrome (SwiftShader)', opts: { channel: 'chrome', headless: !headed, args: swiftArgs } },
@@ -367,6 +369,29 @@ export async function startLiveSession({
     }
   };
 
+  const virtualPointerLockInitScript = () => {
+    let lockedEl = null;
+    try {
+      Object.defineProperty(Document.prototype, 'pointerLockElement', {
+        configurable: true,
+        get() { return lockedEl; },
+      });
+      const fire = () => document.dispatchEvent(new Event('pointerlockchange'));
+      Element.prototype.requestPointerLock = function () {
+        lockedEl = this;
+        queueMicrotask(fire);
+        return Promise.resolve();
+      };
+      Document.prototype.exitPointerLock = function () {
+        if (!lockedEl) return;
+        lockedEl = null;
+        queueMicrotask(fire);
+      };
+    } catch {
+      /* non-configurable prototype fallback */
+    }
+  };
+
   const openPage = async ({
     viewport = { width: 1280, height: 800 },
     cleanProfile = true,
@@ -382,6 +407,9 @@ export async function startLiveSession({
       const page = await persistentContext.newPage();
       pages.add(page);
       await page.setViewportSize(viewport).catch(() => {});
+      if (!headed) {
+        await page.addInitScript(virtualPointerLockInitScript);
+      }
       if (cleanProfile || quietWorld || prefs) {
         await page.addInitScript(prefsInitScript, initArgs);
       }
@@ -390,6 +418,9 @@ export async function startLiveSession({
     }
     const context = await browser.newContext({ viewport });
     contexts.add(context);
+    if (!headed) {
+      await context.addInitScript(virtualPointerLockInitScript);
+    }
     if (cleanProfile || quietWorld || prefs) {
       await context.addInitScript(prefsInitScript, initArgs);
     }
