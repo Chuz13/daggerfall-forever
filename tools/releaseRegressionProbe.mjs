@@ -24,7 +24,8 @@ export async function runReleaseRegressionProbe({ port = 5231, shotsDir = proces
     await p1.evaluate(async () => {
       const { playerEntity } = await import('/src/characters/playerEntity.js');
       const { conjureBoundWeapon } = await import('/src/systems/skills/builtinConjuration.js');
-      conjureBoundWeapon(playerEntity, 1, { nowMinutes: 100, rounds: 10 });
+      const { worldMinutes } = await import('/src/systems/worldTick.js');
+      conjureBoundWeapon(playerEntity, 1, { nowMinutes: worldMinutes(), rounds: 10 });
     });
     await waitFrames(p1, 2);
 

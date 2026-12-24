@@ -3708,7 +3708,7 @@ ${paceControlsCss('tview')}
   box-shadow: 0 0 0 1px #050608; }
 .hfe-pic { width: 18px; height: 18px; image-rendering: pixelated; object-fit: contain; pointer-events: none; }
 .hfe-foot { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); padding: 0 3px;
-  font-size: 10px; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fffaf0;
+  font-size: 11px; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fffaf0;
   background: rgba(5,6,8,0.92); text-shadow: 1px 1px 0 #050608; pointer-events: none; }
 .hfe-chip.blink .hfe-pic { animation: hst-blink 0.5s steps(1, end) infinite; }
 .hud-foe.inspectable .hfe-chip { pointer-events: auto; cursor: help; }
