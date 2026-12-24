@@ -16,7 +16,8 @@ import { isInteriorGlassArchive, interiorGlassMask, interiorWindowOf } from '../
 import { isEmissive, FIRE_WALLS_ARCHIVE, FIRE_WALL_COLOR, FIRE_WALL_SCALE } from '../world/emissiveTextures.js';   // TextureReader's auto-emissive table (lit lanterns, fireplaces, fire daedra)
 import { dfMeshToModel } from '../world/meshReader.js'; import { patchSeams } from '../world/arch3dSeams.js';   // DUNGEON-SEAMS (one line: the cites below stand)
 import { fetchBytes, texName } from './shared.js';
-import { decodedTexture, preloadTextureArchive, isVendorArchive, vendorTextureStandIn, setTextureDeriveContext, textureTierEpoch, textureTiersSettled, vendorCutout } from '../systems/textureReplacement.js';   // M-TEX: user-supplied textures override the classic ones; AUDIT VE R1: the tiers' epoch
+import { decodedTexture, hasPlayerReplacement, hasTextureReplacement, preloadTextureArchive, isVendorArchive, vendorTextureStandIn, setTextureDeriveContext, textureTierEpoch, textureTiersSettled, vendorCutout, textureSourceId } from '../systems/textureReplacement.js';   // M-TEX: user-supplied textures override the classic ones; AUDIT VE R1: the tiers' epoch
+import { onReplacementsChange } from '../systems/replacements/replacementStore.js';
 import { classicRecordRgba } from '../formats/derivedTexture.js';   // WD2: a mod sprite rebuilt from the player's own record
 import { setDfLookPalette } from '../world/dfLook.js';   // DF-LOOK: the port's own painted pictures in this palette's colours
 import { customModelBuilt, customAliasFor, aliasSubMeshes, customModelNeeds } from '../world/customModels.js';   // DS1: models no ARCH3D carries; WD3: a classic model with its pictures swapped
@@ -74,9 +75,29 @@ export function createDataPipeline({ renderer, arch, palette, fetch = fetchBytes
     if (!refreshing.has(archive)) {
       const epoch = textureTierEpoch();   // read before the decode: a change while it runs is asked again
       refreshing.set(archive, preloadTextureArchive(archive).catch(() => {})
-        .then(() => { preloadedAt.set(archive, epoch); refreshing.delete(archive); }));
+        .then(() => {
+          preloadedAt.set(archive, epoch);
+          refreshing.delete(archive);
+          for (const [tk, recipe] of remakes) {
+            if (recipe[0] !== archive) continue;
+            const nextSrc = textureSourceId(recipe[0], recipe[1], recipe[3] ?? 0, 'Albedo', recipe[2]?.dye ?? null);
+            if (uploadedSrc.has(tk) && uploadedSrc.get(tk) === nextSrc) continue;
+            const key = tk.slice(2);
+            uploadedSrc.delete(tk);
+            renderer?.evictTexture?.(key);
+            const emisKey = recipe[3] === undefined ? `${recipe[0]}_${recipe[1]}` : `${recipe[0]}_${recipe[1]}#${recipe[3]}`;
+            renderer?.evictEmissionTexture?.(emisKey);
+          }
+        }));
     }
     return refreshing.get(archive);
+  };
+  const refreshLoadedArchives = () => {
+    const tasks = [];
+    for (const archive of textureFiles.keys()) {
+      if (preloadedAt.get(archive) !== textureTierEpoch()) tasks.push(refresh(archive));
+    }
+    return Promise.all(tasks);
   };
   /** AUDIT VE R1: a synchronous upload of an archive behind the tiers starts its pictures' refresh - the records it
    *  uploads after that find them (what it uploads now stands as it is, as anything already drawn does). */
@@ -316,7 +337,10 @@ export function createDataPipeline({ renderer, arch, palette, fetch = fetchBytes
     // DEX2: A FRAME'S OWN EMISSION MAP - TextureReplacement.GetMobileBillboardMaterial imports a frame's `_Emission`
     // beside its albedo and lights it white (a mod's glowing enemy: Daggerfall Enemy Expansion's Will-o'-wisp, 1610, and
     // Hell Hound, 1614). Only beside an imported frame, as there: a classic frame has no map to import.
-    const lit = swapFrame ? decodedTexture(archive, record, frame, 'Emission') : null;
+    // A frame the player replaced (the Replacements pane) leaves the mod's map, painted for the mod's picture, and glows
+    // from the player's own where the mod lit it - as DFU lights a frame with no map of its own.
+    const own = !!swapFrame && hasPlayerReplacement(archive, record, frame);
+    const lit = !swapFrame ? null : own ? (hasTextureReplacement(archive, record, frame, 'Emission') ? color32 : null) : decodedTexture(archive, record, frame, 'Emission');
     // F49: the auto-emissive arm follows the FRAME - DFU builds a
     // material per frame, and a torch's every frame is self-lit. The
     // billboard path looks the mask up under this same composite key.
@@ -351,7 +375,11 @@ export function createDataPipeline({ renderer, arch, palette, fetch = fetchBytes
         gpu.vao = null;
         return true;
       },
-      tex: (k) => (k[0] === 'e' ? renderer.evictEmissionTexture?.(k.slice(2)) : renderer.evictTexture?.(k.slice(2))),
+      tex: (k) => {
+        if (k[0] === 'e') return renderer.evictEmissionTexture?.(k.slice(2));
+        uploadedSrc.delete(k);
+        return renderer.evictTexture?.(k.slice(2));
+      },
       tile: (archive) => renderer.releaseTileArray?.(archive),
     },
   });
@@ -366,16 +394,30 @@ export function createDataPipeline({ renderer, arch, palette, fetch = fetchBytes
    *  (renderer._textureMissed): a foe outdoors drawing a frame a dungeon uploaded, after the dungeon was dropped. One
    *  remake a key; the remade picture is pinned (whoever drew it holds it through no place). */
   const remakes = new Map();   // 't:' key -> [archive, record, opts, frame]
-  const learnRemake = (keys, recipe) => { for (const k of keys) if (k[0] === 't') remakes.set(k, recipe); };
+  const uploadedSrc = new Map();   // 't:' key -> source id (or null for classic) that was uploaded
+  const remaking = new Set();   // re-entrancy guard while textureMiss re-uploads a key
+  const learnRemake = (keys, recipe) => {
+    const src = textureSourceId(recipe[0], recipe[1], recipe[3] ?? 0, 'Albedo', recipe[2]?.dye ?? null);
+    for (const k of keys) {
+      if (k[0] !== 't') continue;
+      remakes.set(k, recipe);
+      if (!uploadedSrc.has(k)) uploadedSrc.set(k, src);
+    }
+  };
   const missedBefore = renderer.textureMiss;
   renderer.textureMiss = (key) => {
     const r = remakes.get(`t:${key}`);
-    if (r) {
-      remakes.delete(`t:${key}`);
+    if (r && !remaking.has(key)) {
+      remaking.add(key);
       try {
         const { keys } = uploadsOf(() => (r[3] === undefined ? uploadRecord(r[0], r[1], r[2]) : uploadRecordFrame(r[0], r[1], r[3])));
-        for (const k of keys) holds.pin('tex', k);
+        const src = textureSourceId(r[0], r[1], r[3] ?? 0, 'Albedo', r[2]?.dye ?? null);
+        for (const k of keys) {
+          holds.pin('tex', k);
+          if (k[0] === 't') uploadedSrc.set(k, src);
+        }
       } catch (e) { console.warn(`[place-lru] ${key} could not be made again:`, e?.message ?? e); }
+      finally { remaking.delete(key); }
       const tex = renderer.textures?.get?.(key);
       if (tex) return tex;
     }
@@ -557,11 +599,13 @@ export function createDataPipeline({ renderer, arch, palette, fetch = fetchBytes
   const pinnedUpload = (archive, record, opts) => {
     const { value, keys } = uploadsOf(() => uploadRecord(archive, record, opts));
     for (const k of keys) holds.pin('tex', k);
+    learnRemake(keys, [archive, record, opts]);
     return value;   // DW3: the icon's variant, as uploadRecord answers it
   };
   const pinnedUploadFrame = (archive, record, frame) => {
     const { keys } = uploadsOf(() => uploadRecordFrame(archive, record, frame));
     for (const k of keys) holds.pin('tex', k);
+    learnRemake(keys, [archive, record, undefined, frame]);
   };
   const pinnedGpuMesh = (modelIdNum, breathe = null) => { holds.pin('mesh', modelIdNum); return getGpuMesh(modelIdNum, breathe); };
   /** PLACE-LRU: A PLACE'S HOLD - a streamed pixel's (scenes/world.js buildPixelNow), a building's or a dungeon's
@@ -592,10 +636,12 @@ export function createDataPipeline({ renderer, arch, palette, fetch = fetchBytes
   }
 
   loadFlats();   // warm it with the scene; the getters answer null until it lands
+  onReplacementsChange(() => { if (renderer?.evictTexture && textureFiles.size) void refreshLoadedArchives(); });
   // DISC22-D: the icon doors' per-record decode is the drawer's own (ui/item/itemScroller.js preloadIconRecord) - the
   // handout this bag once carried was taken by no scene, which is how the Steel Light Flail drew nothing.
   return { textureFiles, getTexture, getTextureSize, uploadRecord: pinnedUpload, uploadRecordFrame: pinnedUploadFrame, getGpuMesh: pinnedGpuMesh, getWindmillMeshes, getMachineryParts, gpuMeshes, cpuModels, palette,
     markClassicArt, isClassicArt,   // AUDIT GN2-PF5
     holdPlace, keepPlaces: (kind, n) => holds.keep(kind, n), placeStats: () => holds.stats(),   // FIELD BUGS 2026-10-04d PLACE-LRU
+    refreshLoadedArchives,
     loadFlats, flatCaption, flatFaceIndex, flatsFile: () => flats };
 }

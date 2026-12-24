@@ -26,7 +26,7 @@ import { craftedJewelPoints } from '../../systems/enchanting.js';   // AUDIT PRO
 import { bookTitle } from '../../systems/books.js';         // D7: GetBookTitle, the Books arm
 import { ToolTip } from '../toolTip.js';                  // D7: itemButtons[i].ToolTip = toolTip (:340)
 import { isSummoned } from '../../systems/inventory.js';    // AUDIT 64 F53: IsSummoned, the handler's third arm
-import { preloadTextureRecord } from '../../systems/textureReplacement.js';   // DISC22-D: the record's decode, owned by the door that draws it
+import { preloadTextureRecord, textureTierEpoch } from '../../systems/textureReplacement.js';   // DISC22-D: the record's decode, owned by the door that draws it
 
 export const LIST_SLOTS = 4;
 export const CELL_X = 9;         // itemListPanelRect.x - the buttons' column
@@ -290,7 +290,10 @@ export function makeIconDrawer(icons, identityOf = null) {
   const warm = new Set();
   const sizes = new Map();
   const glKeys = new Map();   // DW3: warm key -> the GL texture key the upload answered
+  let tierEpoch = textureTierEpoch();
   const drawer = (renderer, m, it, rect, slot) => {
+    const curEpoch = textureTierEpoch();
+    if (curEpoch !== tierEpoch) { tierEpoch = curEpoch; warm.clear(); glKeys.clear(); }
     // AUDIT 17e F9: the lists used to draw the WORLD texture for every
     // item. DFU's GetItemImage draws the PLAYER (inventory) texture
     // for everything except UselessItems1 / ingredients / arrows /

@@ -234,6 +234,7 @@ import { STAR_VIOLET_CSS } from './starfall/starMapMark.js';   // STAR6: a falle
 import { STAR_CARD_TEXT } from '../systems/starfall/starWords.js';   // STAR6: its legend's word
 import { readFissureMarksIn, fissureMarksKey, FISSURE_BRASS_CSS, fissureLegendText } from './fissureMapMark.js';   // STOREFRONT: the season's Brass Fissures
 import { capturePointer } from './pointerCapture.js';   // RPT1026-CLIENT: a pad's synthetic pointer is refused a capture, never thrown
+import { playerPictureUrl, HELD_MAP_PICTURE } from '../systems/replacements/playerPictures.js';
 import { t } from '../systems/textManager.js';
 import { isAscendedGod, getActiveApotheosisPlayer, getRegionInfluence, getPantheonDeity } from '../systems/apotheosis/apotheosisCore.js';
 import { tamrielTrace } from '../world/tamriel/tamrielLand.js';
@@ -4058,7 +4059,7 @@ export class HeldMapWindow {
     stage.append(sheet, ink, hands);
     // the handler BEFORE the source, so a cached picture cannot land first
     sprite.onload = () => { this._paintSheet(sprite, sheet); this._keyHands(sprite, hands); };
-    sprite.src = HELD_MAP_URL;
+    sprite.src = playerPictureUrl(HELD_MAP_PICTURE) ?? HELD_MAP_URL;   // the player's own painting (the Replacements pane)
 
     const top = el('div', 'hmtop');
     const label = el('div', 'hmlabel', '');
