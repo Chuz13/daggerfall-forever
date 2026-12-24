@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"Tarikan berat busur ini melipatgandakan kerusakan setia
 stats.shot.pace,"Kerusakan penuh"
 stats.shot.paceTip,"Tembakan yang lebih cepat dari ini setelah tembakan terakhirmu kehilangan 20%, dan 20% lagi untuk setiap tembakan cepat berturut-turut, hingga 80%. Cincin di bidikan terisi sampai tembakan berikutmu memberi kerusakan penuh."
 stats.shot.paceValue,"satu tembakan tiap {seconds} dtk"
+features.dffRiskHotspots.title,Titik Bahaya
+features.dffRiskHotspots.note,"Menambahkan area berbahaya, pusat krisis, Kolosus Bioma, dan Aula Elit di seluruh Tamriel. Mode Imersif mengungkapkannya lewat penjelajahan, kedai, papan pengumuman, dan kabar jalan."
+features.dffRiskHotspots.effect,Langsung berlaku.
+features.dffRiskHotspots.off,Mati
+features.dffRiskHotspots.immersive,Imersif
+features.dffRiskHotspots.always,Selalu Tampil
+features.dffHotspotStrength.title,Kekuatan Titik
+features.dffHotspotStrength.note,"Mengatur darah, kerusakan, dan bonus ancaman musuh di dalam Titik Bahaya aktif dan Aula Elitnya."
+features.dffHotspotStrength.mild,Ringan (+0.5 / +1)
+features.dffHotspotStrength.standard,Standar (+1 / +2)
+features.dffHotspotStrength.brutal,Brutal (+2 / +3)
+features.dffHotspotDensity.title,Kepadatan Titik
+features.dffHotspotDensity.note,Berapa banyak titik dinamis muncul per sektor lokal 40x40 piksel peta di wilayahmu saat ini.
+features.dffHotspotDensity.sparse,Jarang (1-2 / sektor)
+features.dffHotspotDensity.balanced,Seimbang (2-4 / sektor)
+features.dffHotspotDensity.dense,Padat (4-6 / sektor)
+features.dffHotspotRotation.title,Rotasi Titik
+features.dffHotspotRotation.note,Berapa hari permainan titik dinamis masa damai bertahan sebelum berpindah di wilayahmu.
+features.dffHotspotRotation.d3,3 hari
+features.dffHotspotRotation.d7,7 hari
+features.dffHotspotRotation.d14,14 hari
+features.dffHotspotRotation.d30,30 hari
+features.dffHotspotRotation.d90,90 hari
+hotspots.hud.foot,Tingkat {roman}
+hotspots.hud.crisisFoot,Krisis · Tingkat {roman}
+hotspots.hud.aria,"Titik Bahaya: {name}, Tingkat {roman}"
+hotspots.map.toggle,Titik (R)
+hotspots.map.tip,Tampilkan atau sembunyikan Titik Bahaya yang ditemukan di peta
+hotspots.map.keyTitle,Bahaya
+hotspots.talk.topicLabel,Tanah Berbahaya
+hotspots.talk.reply,Para pelancong memperingatkan soal {name} di arah {dir} — Tingkat {roman}. Sudah kutandai di petamu.
+hotspots.board.title,Peringatan Pengintai: {name}
+hotspots.board.body,"Pengintai melaporkan bahaya meningkat di {name} ({dir}, Tingkat {roman}). Bepergianlah dengan senjata."
+hotspots.board.from,Penjaga Lokal
+hotspots.discover.log,Area berbahaya ditemukan: {name} (Tingkat {roman})
+hotspots.hall.name,Aula Elit: {name}
+hotspots.hall.cleared,Aula Elit dibersihkan: {name}!
+hotspots.colossus.spawned,Kolosus Bioma bergerak di dekat sini: {name}!
+hotspots.colossus.defeated,Kolosus Bioma dikalahkan: {name}!

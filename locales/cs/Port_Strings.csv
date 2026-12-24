@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"Těžký nátah tohoto luku násobí poškození každ�
 stats.shot.pace,"Plné poškození"
 stats.shot.paceTip,"Výstřel dříve než takto po tom předchozím ztrácí 20 % a dalších 20 % za každý rychlý výstřel v řadě, až 80 %. Kruh u zaměřovače se plní, dokud tvůj další výstřel nezpůsobí plné poškození."
 stats.shot.paceValue,"výstřel každých {seconds} s"
+features.dffRiskHotspots.title,Ohniska nebezpečí
+features.dffRiskHotspots.note,"Přidává nebezpečné oblasti, epicentra krizí, biomové Kolosy a elitní Sály napříč Tamrielem. Imerzivní režim je odhaluje průzkumem, v hostincích, na vývěskách a z cestovních zvěstí."
+features.dffRiskHotspots.effect,Projeví se okamžitě.
+features.dffRiskHotspots.off,Vypnuto
+features.dffRiskHotspots.immersive,Imerzivní
+features.dffRiskHotspots.always,Vždy zobrazeno
+features.dffHotspotStrength.title,Síla ohnisek
+features.dffHotspotStrength.note,"Ovlivňuje zdraví, poškození a bonus hrozby nepřátel v aktivních ohniscích a jejich elitních Sálech."
+features.dffHotspotStrength.mild,Mírná (+0.5 / +1)
+features.dffHotspotStrength.standard,Standardní (+1 / +2)
+features.dffHotspotStrength.brutal,Brutální (+2 / +3)
+features.dffHotspotDensity.title,Hustota ohnisek
+features.dffHotspotDensity.note,Kolik dynamických ohnisek vzniká v každém lokálním sektoru 40x40 pixelů mapy aktuálního regionu.
+features.dffHotspotDensity.sparse,Řídká (1-2 / sektor)
+features.dffHotspotDensity.balanced,Vyvážená (2-4 / sektor)
+features.dffHotspotDensity.dense,Hustá (4-6 / sektor)
+features.dffHotspotRotation.title,Rotace ohnisek
+features.dffHotspotRotation.note,"Kolik herních dní zůstanou mírová dynamická ohniska na místě, než se v regionu přesunou."
+features.dffHotspotRotation.d3,3 dny
+features.dffHotspotRotation.d7,7 dní
+features.dffHotspotRotation.d14,14 dní
+features.dffHotspotRotation.d30,30 dní
+features.dffHotspotRotation.d90,90 dní
+hotspots.hud.foot,Úroveň {roman}
+hotspots.hud.crisisFoot,Krize · Úroveň {roman}
+hotspots.hud.aria,"Ohnisko nebezpečí: {name}, úroveň {roman}"
+hotspots.map.toggle,Ohniska (R)
+hotspots.map.tip,Zobrazit nebo skrýt objevená ohniska nebezpečí na mapě
+hotspots.map.keyTitle,Nebezpečí
+hotspots.talk.topicLabel,Nebezpečné kraje
+hotspots.talk.reply,Poutníci varují před {name} směrem {dir} — úroveň {roman}. Označil jsem to na mapě.
+hotspots.board.title,Varování zvědů: {name}
+hotspots.board.body,"Zvědové hlásí zvýšené nebezpečí u {name} ({dir}, úroveň {roman}). Cestujte ozbrojeni."
+hotspots.board.from,Místní hlídka
+hotspots.discover.log,Objeveno ohnisko nebezpečí: {name} (úroveň {roman})
+hotspots.hall.name,Elitní sál: {name}
+hotspots.hall.cleared,Elitní sál vyčištěn: {name}!
+hotspots.colossus.spawned,Poblíž se probouzí biomový Kolos: {name}!
+hotspots.colossus.defeated,Biomový Kolos poražen: {name}!

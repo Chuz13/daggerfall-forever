@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"この弓の強い張力が、一射ごとのダメー�
 stats.shot.pace,"全ダメージ"
 stats.shot.paceTip,"前の射撃からこれより早く撃つと20%減り、連続した速射ごとにさらに20%、最大80%減ります。照準のリングが満ちると、次の射撃は全ダメージを与えます。"
 stats.shot.paceValue,"{seconds}秒ごとに1射"
+features.dffRiskHotspots.title,危険地帯
+features.dffRiskHotspots.note,タムリエル各地に危険な領域、危機の中心地、バイオームの巨神、精鋭の広間を追加します。没入モードでは探索・酒場・掲示板・旅の噂で判明します。
+features.dffRiskHotspots.effect,即座に反映されます。
+features.dffRiskHotspots.off,オフ
+features.dffRiskHotspots.immersive,没入
+features.dffRiskHotspots.always,常に表示
+features.dffHotspotStrength.title,危険地帯の強さ
+features.dffHotspotStrength.note,活動中の危険地帯および精鋭の広間内の敵の体力・攻撃力・脅威ボーナスを調整します。
+features.dffHotspotStrength.mild,穏やか (+0.5 / +1)
+features.dffHotspotStrength.standard,標準 (+1 / +2)
+features.dffHotspotStrength.brutal,苛烈 (+2 / +3)
+features.dffHotspotDensity.title,危険地帯の密度
+features.dffHotspotDensity.note,現在地域の40x40マップピクセル区画ごとに出現する動的危険地帯の数を調整します。
+features.dffHotspotDensity.sparse,少なめ (1-2 / 区画)
+features.dffHotspotDensity.balanced,標準 (2-4 / 区画)
+features.dffHotspotDensity.dense,多め (4-6 / 区画)
+features.dffHotspotRotation.title,危険地帯のローテーション
+features.dffHotspotRotation.note,平時の動的危険地帯が現在地域で位置を変えるまでのゲーム内日数を設定します。
+features.dffHotspotRotation.d3,3日
+features.dffHotspotRotation.d7,7日
+features.dffHotspotRotation.d14,14日
+features.dffHotspotRotation.d30,30日
+features.dffHotspotRotation.d90,90日
+hotspots.hud.foot,段階 {roman}
+hotspots.hud.crisisFoot,危機 · 段階 {roman}
+hotspots.hud.aria,危険地帯：{name}（段階 {roman}）
+hotspots.map.toggle,危険地帯 (R)
+hotspots.map.tip,発見済みの危険地帯を地図に表示または非表示にする
+hotspots.map.keyTitle,危険
+hotspots.talk.topicLabel,危険な土地
+hotspots.talk.reply,旅人たちが{dir}の方角にある{name}（段階 {roman}）を警戒しています。地図に印を付けておきました。
+hotspots.board.title,斥候の警告：{name}
+hotspots.board.body,斥候より報告。{name}（{dir}、段階 {roman}）で危険が高まっています。武装して向かうか避けてください。
+hotspots.board.from,地元の衛兵
+hotspots.discover.log,危険地帯を発見：{name}（段階 {roman}）
+hotspots.hall.name,精鋭の広間：{name}
+hotspots.hall.cleared,精鋭の広間を制圧：{name}！
+hotspots.colossus.spawned,近くでバイオームの巨神が目を覚ます：{name}！
+hotspots.colossus.defeated,バイオームの巨神を討伐：{name}！

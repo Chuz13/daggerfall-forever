@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"Тежкият опън на този лък умнож
 stats.shot.pace,"Пълни щети"
 stats.shot.paceTip,"Изстрел по-рано от това след предишния губи 20%, и още 20% за всеки бърз изстрел подред, до 80%. Кръгът при мерника се пълни, докато следващият ви изстрел нанесе пълни щети."
 stats.shot.paceValue,"по един изстрел на {seconds} с"
+features.dffRiskHotspots.title,Огнища на опасност
+features.dffRiskHotspots.note,"Добавя опасни зони, епицентри на кризи, биомни Колоси и елитни Зали из целия Тамриел. Потапящият режим ги разкрива чрез изследване, таверни, табла и пътни вести."
+features.dffRiskHotspots.effect,Влиза в сила веднага.
+features.dffRiskHotspots.off,Изкл.
+features.dffRiskHotspots.immersive,Потапящ
+features.dffRiskHotspots.always,Винаги видими
+features.dffHotspotStrength.title,Сила на огнищата
+features.dffHotspotStrength.note,"Определя здравето, щетите и бонуса заплаха на враговете в активните огнища и елитните Зали."
+features.dffHotspotStrength.mild,Лека (+0.5 / +1)
+features.dffHotspotStrength.standard,Стандартна (+1 / +2)
+features.dffHotspotStrength.brutal,Брутална (+2 / +3)
+features.dffHotspotDensity.title,Плътност на огнищата
+features.dffHotspotDensity.note,Колко динамични огнища се появяват във всеки локален сектор 40x40 пиксела от картата в текущия регион.
+features.dffHotspotDensity.sparse,Рядко (1-2 / сектор)
+features.dffHotspotDensity.balanced,Балансирано (2-4 / сектор)
+features.dffHotspotDensity.dense,Гъсто (4-6 / сектор)
+features.dffHotspotRotation.title,Ротация на огнищата
+features.dffHotspotRotation.note,Колко игрови дни мирните динамични огнища остават преди да се преместят в текущия регион.
+features.dffHotspotRotation.d3,3 дни
+features.dffHotspotRotation.d7,7 дни
+features.dffHotspotRotation.d14,14 дни
+features.dffHotspotRotation.d30,30 дни
+features.dffHotspotRotation.d90,90 дни
+hotspots.hud.foot,Ниво {roman}
+hotspots.hud.crisisFoot,Криза · Ниво {roman}
+hotspots.hud.aria,"Огнище на опасност: {name}, ниво {roman}"
+hotspots.map.toggle,Огнища (R)
+hotspots.map.tip,Показване или скриване на откритите огнища на картата
+hotspots.map.keyTitle,Опасност
+hotspots.talk.topicLabel,Опасни земи
+hotspots.talk.reply,Пътници предупреждават за {name} на {dir} — ниво {roman}. Отбелязах го на картата.
+hotspots.board.title,Предупреждение от разузнавачи: {name}
+hotspots.board.body,"Разузнавачите съобщават за опасност при {name} ({dir}, ниво {roman}). Пътувайте въоръжени."
+hotspots.board.from,Местна стража
+hotspots.discover.log,Открито огнище на опасност: {name} (ниво {roman})
+hotspots.hall.name,Елитна зала: {name}
+hotspots.hall.cleared,Елитната зала е прочистена: {name}!
+hotspots.colossus.spawned,Наблизо се пробужда биомен Колос: {name}!
+hotspots.colossus.defeated,Биомният Колос е победен: {name}!

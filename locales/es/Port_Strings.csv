@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"La fuerte tensión de este arco multiplica el daño de 
 stats.shot.pace,"Daño completo"
 stats.shot.paceTip,"Un disparo antes de este tiempo tras el anterior pierde un 20 %, y un 20 % más por cada disparo rápido seguido, hasta un 80 %. El anillo de la mira se llena hasta que tu siguiente disparo haga daño completo."
 stats.shot.paceValue,"un disparo cada {seconds} s"
+features.dffRiskHotspots.title,Focos de peligro
+features.dffRiskHotspots.note,"Añade enclaves peligrosos, epicentros de crisis, Colosos de bioma y Salas de élite en Tamriel. El modo Inmersivo los revela explorando, en tabernas, tablones y con rumores de camino."
+features.dffRiskHotspots.effect,Tiene efecto de inmediato.
+features.dffRiskHotspots.off,Desactivado
+features.dffRiskHotspots.immersive,Inmersivo
+features.dffRiskHotspots.always,Siempre visibles
+features.dffHotspotStrength.title,Fuerza de los focos
+features.dffHotspotStrength.note,"Controla la salud, el daño y el nivel de amenaza de los enemigos en los focos activos y sus Salas de élite."
+features.dffHotspotStrength.mild,Leve (+0.5 / +1)
+features.dffHotspotStrength.standard,Estándar (+1 / +2)
+features.dffHotspotStrength.brutal,Brutal (+2 / +3)
+features.dffHotspotDensity.title,Densidad de focos
+features.dffHotspotDensity.note,Cuántos focos dinámicos aparecen por sector local de 40x40 píxeles de mapa en tu región actual.
+features.dffHotspotDensity.sparse,Escasa (1-2 / sector)
+features.dffHotspotDensity.balanced,Equilibrada (2-4 / sector)
+features.dffHotspotDensity.dense,Densa (4-6 / sector)
+features.dffHotspotRotation.title,Rotación de focos
+features.dffHotspotRotation.note,Cuántos días de juego permanecen los focos dinámicos en tiempos de paz antes de cambiar de lugar.
+features.dffHotspotRotation.d3,3 días
+features.dffHotspotRotation.d7,7 días
+features.dffHotspotRotation.d14,14 días
+features.dffHotspotRotation.d30,30 días
+features.dffHotspotRotation.d90,90 días
+hotspots.hud.foot,Nivel {roman}
+hotspots.hud.crisisFoot,Crisis · Nivel {roman}
+hotspots.hud.aria,"Foco de peligro: {name}, nivel {roman}"
+hotspots.map.toggle,Focos (R)
+hotspots.map.tip,Mostrar u ocultar los focos de peligro descubiertos en el mapa
+hotspots.map.keyTitle,Peligro
+hotspots.talk.topicLabel,Tierras peligrosas
+hotspots.talk.reply,Los viajeros advierten sobre {name} hacia el {dir} — nivel {roman}. Lo he marcado en tu mapa.
+hotspots.board.title,Aviso de explorador: {name}
+hotspots.board.body,"Los exploradores informan de grave peligro en {name} ({dir}, nivel {roman}). Viaja armado."
+hotspots.board.from,Guardia local
+hotspots.discover.log,Zona peligrosa descubierta: {name} (nivel {roman})
+hotspots.hall.name,Sala de élite: {name}
+hotspots.hall.cleared,¡Sala de élite despejada: {name}!
+hotspots.colossus.spawned,¡Un Coloso de bioma se agita cerca: {name}!
+hotspots.colossus.defeated,¡Coloso de bioma derrotado: {name}!

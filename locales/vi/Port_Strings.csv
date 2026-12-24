@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"Lực kéo nặng của cây cung này nhân sát thư�
 stats.shot.pace,"Sát thương đầy đủ"
 stats.shot.paceTip,"Phát bắn sớm hơn mức này sau phát trước mất 20%, và thêm 20% cho mỗi phát bắn nhanh liên tiếp, tối đa 80%. Vòng ở tâm ngắm đầy dần cho đến khi phát bắn kế tiếp của bạn gây sát thương đầy đủ."
 stats.shot.paceValue,"một phát mỗi {seconds} giây"
+features.dffRiskHotspots.title,Điểm nóng nguy hiểm
+features.dffRiskHotspots.note,"Thêm vùng nguy hiểm, tâm điểm khủng hoảng, Khổng lồ sinh cảnh và Đại sảnh Tinh nhuệ khắp Tamriel. Chế độ Nhập vai hé lộ chúng qua khám phá, quán rượu, bảng thông báo và tin đường."
+features.dffRiskHotspots.effect,Có hiệu lực ngay.
+features.dffRiskHotspots.off,Tắt
+features.dffRiskHotspots.immersive,Nhập vai
+features.dffRiskHotspots.always,Luôn hiển thị
+features.dffHotspotStrength.title,Sức mạnh điểm nóng
+features.dffHotspotStrength.note,"Điều chỉnh máu, sát thương và mức đe dọa của kẻ địch trong các điểm nóng hoạt động và Đại sảnh Tinh nhuệ."
+features.dffHotspotStrength.mild,Nhẹ (+0.5 / +1)
+features.dffHotspotStrength.standard,Chuẩn (+1 / +2)
+features.dffHotspotStrength.brutal,Khắc nghiệt (+2 / +3)
+features.dffHotspotDensity.title,Mật độ điểm nóng
+features.dffHotspotDensity.note,Số điểm nóng động xuất hiện trong mỗi khu vực 40x40 pixel bản đồ cục bộ ở vùng hiện tại.
+features.dffHotspotDensity.sparse,Thưa (1-2 / khu)
+features.dffHotspotDensity.balanced,Cân bằng (2-4 / khu)
+features.dffHotspotDensity.dense,Dày (4-6 / khu)
+features.dffHotspotRotation.title,Chu kỳ xoay vòng
+features.dffHotspotRotation.note,Số ngày trong game mà điểm nóng động thời bình tồn tại trước khi đổi vị trí trong vùng hiện tại.
+features.dffHotspotRotation.d3,3 ngày
+features.dffHotspotRotation.d7,7 ngày
+features.dffHotspotRotation.d14,14 ngày
+features.dffHotspotRotation.d30,30 ngày
+features.dffHotspotRotation.d90,90 ngày
+hotspots.hud.foot,Bậc {roman}
+hotspots.hud.crisisFoot,Khủng hoảng · Bậc {roman}
+hotspots.hud.aria,"Điểm nóng nguy hiểm: {name}, bậc {roman}"
+hotspots.map.toggle,Điểm nóng (R)
+hotspots.map.tip,Hiện hoặc ẩn các điểm nóng nguy hiểm đã khám phá trên bản đồ
+hotspots.map.keyTitle,Nguy hiểm
+hotspots.talk.topicLabel,Vùng đất nguy hiểm
+hotspots.talk.reply,Lữ khách cảnh báo về {name} ở hướng {dir} — bậc {roman}. Tôi đã đánh dấu trên bản đồ của bạn.
+hotspots.board.title,Cảnh báo trinh sát: {name}
+hotspots.board.body,"Trinh sát báo nguy hiểm gia tăng tại {name} ({dir}, bậc {roman}). Hãy mang theo vũ khí."
+hotspots.board.from,Lính gác địa phương
+hotspots.discover.log,Đã phát hiện điểm nóng nguy hiểm: {name} (bậc {roman})
+hotspots.hall.name,Đại sảnh Tinh nhuệ: {name}
+hotspots.hall.cleared,Đã dọn sạch Đại sảnh Tinh nhuệ: {name}!
+hotspots.colossus.spawned,Một Khổng lồ sinh cảnh đang thức giấc gần đây: {name}!
+hotspots.colossus.defeated,Đã hạ gục Khổng lồ sinh cảnh: {name}!

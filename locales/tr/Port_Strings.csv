@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"Bu yayın ağır çekişi her atışın hasarını katl
 stats.shot.pace,"Tam hasar"
 stats.shot.paceTip,"Bir öncekinden sonra bundan erken yapılan atış %20 kaybeder, art arda her hızlı atış için %20 daha, en çok %80. Nişangâhtaki halka, sonraki atışınız tam hasar verene dek dolar."
 stats.shot.paceValue,"{seconds} sn'de bir atış"
+features.dffRiskHotspots.title,Risk Odakları
+features.dffRiskHotspots.note,"Tamriel genelinde tehlikeli lore bölgeleri, kriz merkezleri, Biyom Devleri ve Elit Salonlar ekler. Sürükleyici mod bunları keşif, hanlar, ilan panoları ve yol haberleriyle açığa çıkarır."
+features.dffRiskHotspots.effect,Hemen uygulanır.
+features.dffRiskHotspots.off,Kapalı
+features.dffRiskHotspots.immersive,Sürükleyici
+features.dffRiskHotspots.always,Her Zaman Görünür
+features.dffHotspotStrength.title,Odak Gücü
+features.dffHotspotStrength.note,"Aktif Risk Odakları ve Elit Salonlar içindeki düşman can, hasar ve tehdit bonusunu belirler."
+features.dffHotspotStrength.mild,Hafif (+0.5 / +1)
+features.dffHotspotStrength.standard,Standart (+1 / +2)
+features.dffHotspotStrength.brutal,Acımasız (+2 / +3)
+features.dffHotspotDensity.title,Odak Yoğunluğu
+features.dffHotspotDensity.note,Mevcut bölgenizde her yerel 40x40 harita pikseli sektöründe kaç dinamik odak çıkacağını belirler.
+features.dffHotspotDensity.sparse,Seyrek (1-2 / sektör)
+features.dffHotspotDensity.balanced,Dengeli (2-4 / sektör)
+features.dffHotspotDensity.dense,Yoğun (4-6 / sektör)
+features.dffHotspotRotation.title,Odak Rotasyonu
+features.dffHotspotRotation.note,Barış zamanı dinamik odaklarının mevcut bölgenizde yer değiştirmeden önce kaç oyun günü kalacağı.
+features.dffHotspotRotation.d3,3 gün
+features.dffHotspotRotation.d7,7 gün
+features.dffHotspotRotation.d14,14 gün
+features.dffHotspotRotation.d30,30 gün
+features.dffHotspotRotation.d90,90 gün
+hotspots.hud.foot,Kademe {roman}
+hotspots.hud.crisisFoot,Kriz · Kademe {roman}
+hotspots.hud.aria,"Risk Odağı: {name}, Kademe {roman}"
+hotspots.map.toggle,Odaklar (R)
+hotspots.map.tip,Keşfedilen Risk Odaklarını haritada göster veya gizle
+hotspots.map.keyTitle,Tehlike
+hotspots.talk.topicLabel,Tehlikeli Topraklar
+hotspots.talk.reply,Yolcular {dir} yönündeki {name} hakkında uyarıyor — Kademe {roman}. Haritanıza işaretledim.
+hotspots.board.title,Gözcü Uyarısı: {name}
+hotspots.board.body,"Gözcüler {name} ({dir}, Kademe {roman}) bölgesinde yüksek tehlike bildiriyor. Silahlı yolculuk edin."
+hotspots.board.from,Yerel Muhafız
+hotspots.discover.log,Tehlike bölgesi keşfedildi: {name} (Kademe {roman})
+hotspots.hall.name,Elit Salon: {name}
+hotspots.hall.cleared,Elit Salon temizlendi: {name}!
+hotspots.colossus.spawned,Yakınlarda bir Biyom Devi uyanıyor: {name}!
+hotspots.colossus.defeated,Biyom Devi alt edildi: {name}!

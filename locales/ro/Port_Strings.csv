@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"Tensiunea mare a acestui arc înmulțește daunele fiec
 stats.shot.pace,"Daune complete"
 stats.shot.paceTip,"O lovitură trasă mai devreme de atât după cea dinainte pierde 20%, și încă 20% pentru fiecare lovitură rapidă la rând, până la 80%. Inelul de la cătare se umple până când următoarea ta lovitură dă daune complete."
 stats.shot.paceValue,"o lovitură la fiecare {seconds} s"
+features.dffRiskHotspots.title,Focare de risc
+features.dffRiskHotspots.note,"Adaugă zone periculoase, epicentre de criză, Coloși de biom și Săli de elită în Tamriel. Modul imersiv le dezvăluie prin explorare, taverne, panouri și vești de pe drum."
+features.dffRiskHotspots.effect,Are efect imediat.
+features.dffRiskHotspots.off,Oprit
+features.dffRiskHotspots.immersive,Imersiv
+features.dffRiskHotspots.always,Mereu vizibile
+features.dffHotspotStrength.title,Puterea focarelor
+features.dffHotspotStrength.note,"Controlează viața, daunele și bonusul de amenințare al inamicilor din focarele active și Sălile de elită."
+features.dffHotspotStrength.mild,Ușoară (+0.5 / +1)
+features.dffHotspotStrength.standard,Standard (+1 / +2)
+features.dffHotspotStrength.brutal,Brutală (+2 / +3)
+features.dffHotspotDensity.title,Densitatea focarelor
+features.dffHotspotDensity.note,Câte focare dinamice apar per sector local de 40x40 pixeli de hartă din regiunea curentă.
+features.dffHotspotDensity.sparse,Rară (1-2 / sector)
+features.dffHotspotDensity.balanced,Echilibrată (2-4 / sector)
+features.dffHotspotDensity.dense,Densă (4-6 / sector)
+features.dffHotspotRotation.title,Rotația focarelor
+features.dffHotspotRotation.note,Câte zile din joc rămân focarele dinamice pe timp de pace înainte să se mute în regiunea curentă.
+features.dffHotspotRotation.d3,3 zile
+features.dffHotspotRotation.d7,7 zile
+features.dffHotspotRotation.d14,14 zile
+features.dffHotspotRotation.d30,30 zile
+features.dffHotspotRotation.d90,90 zile
+hotspots.hud.foot,Nivel {roman}
+hotspots.hud.crisisFoot,Criză · Nivel {roman}
+hotspots.hud.aria,"Focar de risc: {name}, nivel {roman}"
+hotspots.map.toggle,Focare (R)
+hotspots.map.tip,Afișează sau ascunde focarele de risc descoperite pe hartă
+hotspots.map.keyTitle,Pericol
+hotspots.talk.topicLabel,Ținuturi periculoase
+hotspots.talk.reply,Călătorii avertizează asupra zonei {name} spre {dir} — nivel {roman}. Am marcat-o pe hartă.
+hotspots.board.title,Avertisment cercetaș: {name}
+hotspots.board.body,"Cercetașii raportează pericol crescut la {name} ({dir}, nivel {roman}). Călătoriți înarmați."
+hotspots.board.from,Garda locală
+hotspots.discover.log,Zonă periculoasă descoperită: {name} (nivel {roman})
+hotspots.hall.name,Sală de elită: {name}
+hotspots.hall.cleared,Sală de elită curățată: {name}!
+hotspots.colossus.spawned,Un Colos de biom se agită în apropiere: {name}!
+hotspots.colossus.defeated,Colos de biom învins: {name}!

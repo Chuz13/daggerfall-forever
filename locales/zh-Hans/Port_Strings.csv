@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"这把弓的强大拉力会倍增每一箭的伤害。"
 stats.shot.pace,"全额伤害"
 stats.shot.paceTip,"距上一箭不足此时间就射出，伤害减少20%，连续每多一次快射再减20%，最多80%。准星处的圆环填满后，你的下一箭造成全额伤害。"
 stats.shot.paceValue,"每{seconds}秒一箭"
+features.dffRiskHotspots.title,风险热点
+features.dffRiskHotspots.note,在泰姆瑞尔各地加入危险传闻区域、危机震中、群系巨像与精英大厅。沉浸模式下需通过探索、酒馆、公告板与道路情报逐步揭露。
+features.dffRiskHotspots.effect,立即生效。
+features.dffRiskHotspots.off,关闭
+features.dffRiskHotspots.immersive,沉浸
+features.dffRiskHotspots.always,始终显示
+features.dffHotspotStrength.title,热点强度
+features.dffHotspotStrength.note,调整活跃风险热点及其精英大厅内敌人的生命、伤害与威胁加成。
+features.dffHotspotStrength.mild,温和 (+0.5 / +1)
+features.dffHotspotStrength.standard,标准 (+1 / +2)
+features.dffHotspotStrength.brutal,残酷 (+2 / +3)
+features.dffHotspotDensity.title,热点密度
+features.dffHotspotDensity.note,决定当前区域内每个 40x40 地图像素扇区生成的动态热点数量。
+features.dffHotspotDensity.sparse,稀疏 (1-2 / 扇区)
+features.dffHotspotDensity.balanced,均衡 (2-4 / 扇区)
+features.dffHotspotDensity.dense,密集 (4-6 / 扇区)
+features.dffHotspotRotation.title,热点轮换
+features.dffHotspotRotation.note,和平时期动态热点在当前区域更换位置前保持的游戏天数。
+features.dffHotspotRotation.d3,3天
+features.dffHotspotRotation.d7,7天
+features.dffHotspotRotation.d14,14天
+features.dffHotspotRotation.d30,30天
+features.dffHotspotRotation.d90,90天
+hotspots.hud.foot,层级 {roman}
+hotspots.hud.crisisFoot,危机 · 层级 {roman}
+hotspots.hud.aria,风险热点：{name}，层级 {roman}
+hotspots.map.toggle,热点 (R)
+hotspots.map.tip,在地图上显示或隐藏已发现的风险热点
+hotspots.map.keyTitle,危险
+hotspots.talk.topicLabel,危险之地
+hotspots.talk.reply,旅人警告称 {dir} 方向的 {name} 颇为危险——层级 {roman}。我已为你标记在地图上。
+hotspots.board.title,斥候警告：{name}
+hotspots.board.body,斥候报告 {name}（{dir}，层级 {roman}）危险加剧。请武装前往或绕行。
+hotspots.board.from,当地守卫
+hotspots.discover.log,发现危险区域：{name}（层级 {roman}）
+hotspots.hall.name,精英大厅：{name}
+hotspots.hall.cleared,精英大厅已肃清：{name}！
+hotspots.colossus.spawned,附近有群系巨像苏醒：{name}！
+hotspots.colossus.defeated,已击败群系巨像：{name}！

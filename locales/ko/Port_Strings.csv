@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"이 활의 강한 장력이 매 사격의 피해를 배
 stats.shot.pace,"최대 피해"
 stats.shot.paceTip,"이전 사격 후 이보다 빨리 쏘면 20%를 잃고, 연속된 속사마다 20%씩 더 잃어 최대 80%까지 잃습니다. 조준점의 고리가 다 차면 다음 사격이 최대 피해를 줍니다."
 stats.shot.paceValue,"{seconds}초마다 한 발"
+features.dffRiskHotspots.title,위험 지대
+features.dffRiskHotspots.note,"탐리엘 전역에 위험한 전승 지역, 위기 진원지, 바이옴 거신, 정예 전당을 추가합니다. 몰입 모드에서는 탐험, 선술집, 게시판, 길 위 소식으로 발견됩니다."
+features.dffRiskHotspots.effect,즉시 적용됩니다.
+features.dffRiskHotspots.off,끄기
+features.dffRiskHotspots.immersive,몰입
+features.dffRiskHotspots.always,항상 표시
+features.dffHotspotStrength.title,위험 지대 강도
+features.dffHotspotStrength.note,"활성 위험 지대와 정예 전당 내부 적의 생명력, 피해량, 위협 보너스를 조절합니다."
+features.dffHotspotStrength.mild,약함 (+0.5 / +1)
+features.dffHotspotStrength.standard,표준 (+1 / +2)
+features.dffHotspotStrength.brutal,혹독함 (+2 / +3)
+features.dffHotspotDensity.title,위험 지대 밀도
+features.dffHotspotDensity.note,현재 지역의 40x40 지도 픽셀 구역마다 생성되는 동적 위험 지대 수를 조절합니다.
+features.dffHotspotDensity.sparse,드묾 (1-2 / 구역)
+features.dffHotspotDensity.balanced,균형 (2-4 / 구역)
+features.dffHotspotDensity.dense,빽빽함 (4-6 / 구역)
+features.dffHotspotRotation.title,위험 지대 순환
+features.dffHotspotRotation.note,평시 동적 위험 지대가 현재 지역에서 위치를 옮기기까지 유지되는 게임 내 일수입니다.
+features.dffHotspotRotation.d3,3일
+features.dffHotspotRotation.d7,7일
+features.dffHotspotRotation.d14,14일
+features.dffHotspotRotation.d30,30일
+features.dffHotspotRotation.d90,90일
+hotspots.hud.foot,등급 {roman}
+hotspots.hud.crisisFoot,위기 · 등급 {roman}
+hotspots.hud.aria,"위험 지대: {name}, 등급 {roman}"
+hotspots.map.toggle,위험 지대 (R)
+hotspots.map.tip,발견한 위험 지대를 지도에 표시하거나 숨깁니다
+hotspots.map.keyTitle,위험
+hotspots.talk.topicLabel,위험한 땅
+hotspots.talk.reply,여행자들이 {dir} 쪽의 {name}(등급 {roman})을 경고합니다. 지도에 표시해 두었습니다.
+hotspots.board.title,정찰병 경고: {name}
+hotspots.board.body,"정찰병이 {name}({dir}, 등급 {roman})의 위험 증가를 보고했습니다. 무장하고 이동하십시오."
+hotspots.board.from,지역 경비대
+hotspots.discover.log,위험 지대 발견: {name} (등급 {roman})
+hotspots.hall.name,정예 전당: {name}
+hotspots.hall.cleared,정예 전당 소탕 완료: {name}!
+hotspots.colossus.spawned,근처에서 바이옴 거신이 깨어납니다: {name}!
+hotspots.colossus.defeated,바이옴 거신 처치: {name}!

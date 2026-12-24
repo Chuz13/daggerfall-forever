@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"Тугое натяжение этого лука ум�
 stats.shot.pace,"Полный урон"
 stats.shot.paceTip,"Выстрел раньше этого срока после предыдущего теряет 20%, и ещё 20% за каждый быстрый выстрел подряд, до 80%. Кольцо у прицела заполняется, пока ваш следующий выстрел не нанесёт полный урон."
 stats.shot.paceValue,"выстрел раз в {seconds} с"
+features.dffRiskHotspots.title,Очаги опасности
+features.dffRiskHotspots.note,"Добавляет опасные лорные зоны, эпицентры кризисов, биомных Колоссов и элитные Залы по всему Тамриэлю. Режим «Погружение» открывает их через разведку, таверны, Доски объявлений и вести с дорог."
+features.dffRiskHotspots.effect,Вступает в силу сразу.
+features.dffRiskHotspots.off,Выкл
+features.dffRiskHotspots.immersive,Погружение
+features.dffRiskHotspots.always,Всегда видны
+features.dffHotspotStrength.title,Сила очагов
+features.dffHotspotStrength.note,"Задаёт здоровье, урон и бонус угрозы врагов внутри активных очагов опасности и их элитных Залов."
+features.dffHotspotStrength.mild,Слабая (+0.5 / +1)
+features.dffHotspotStrength.standard,Обычная (+1 / +2)
+features.dffHotspotStrength.brutal,Жестокая (+2 / +3)
+features.dffHotspotDensity.title,Плотность очагов
+features.dffHotspotDensity.note,Сколько динамических очагов появляется в каждом локальном секторе 40x40 пикселей карты текущего региона.
+features.dffHotspotDensity.sparse,Редко (1-2 / сектор)
+features.dffHotspotDensity.balanced,Сбалансированно (2-4 / сектор)
+features.dffHotspotDensity.dense,Густо (4-6 / сектор)
+features.dffHotspotRotation.title,Ротация очагов
+features.dffHotspotRotation.note,Сколько игровых дней мирные динамические очаги держатся на месте перед сменой позиций в текущем регионе.
+features.dffHotspotRotation.d3,3 дня
+features.dffHotspotRotation.d7,7 дней
+features.dffHotspotRotation.d14,14 дней
+features.dffHotspotRotation.d30,30 дней
+features.dffHotspotRotation.d90,90 дней
+hotspots.hud.foot,Тир {roman}
+hotspots.hud.crisisFoot,Кризис · Тир {roman}
+hotspots.hud.aria,"Очаг опасности: {name}, тир {roman}"
+hotspots.map.toggle,Очаги (R)
+hotspots.map.tip,Показать или скрыть открытые очаги опасности на карте
+hotspots.map.keyTitle,Опасность
+hotspots.talk.topicLabel,Опасные земли
+hotspots.talk.reply,Путники предупреждают о месте {name} на направлении {dir} — тир {roman}. Я отметил его на вашей карте.
+hotspots.board.title,Предупреждение разведки: {name}
+hotspots.board.body,"Разведчики сообщают о повышенной опасности в районе {name} ({dir}, тир {roman}). Идите туда лишь во всеоружии."
+hotspots.board.from,Местная стража
+hotspots.discover.log,Обнаружен очаг опасности: {name} (тир {roman})
+hotspots.hall.name,Элитный зал: {name}
+hotspots.hall.cleared,Элитный зал зачищен: {name}!
+hotspots.colossus.spawned,Поблизости пробуждается биомный Колосс: {name}!
+hotspots.colossus.defeated,Биомный Колосс повержен: {name}!

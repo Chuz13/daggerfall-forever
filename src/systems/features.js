@@ -225,6 +225,32 @@ const REGION_RISK_TIERS_UI = Object.freeze([
   tier('harsh', () => t('features.regionalRiskZones.harsh', 'Harsh')),
 ]);
 
+const RISK_HOTSPOTS_TIERS_UI = Object.freeze([
+  tier('off', () => t('features.dffRiskHotspots.off', 'Off')),
+  tier('immersive', () => t('features.dffRiskHotspots.immersive', 'Immersive')),
+  tier('always', () => t('features.dffRiskHotspots.always', 'Always Shown')),
+]);
+
+const HOTSPOT_STRENGTH_TIERS_UI = Object.freeze([
+  tier('mild', () => t('features.dffHotspotStrength.mild', 'Mild (+0.5 / +1)')),
+  tier('standard', () => t('features.dffHotspotStrength.standard', 'Standard (+1 / +2)')),
+  tier('brutal', () => t('features.dffHotspotStrength.brutal', 'Brutal (+2 / +3)')),
+]);
+
+const HOTSPOT_DENSITY_TIERS_UI = Object.freeze([
+  tier('sparse', () => t('features.dffHotspotDensity.sparse', 'Sparse (1-2 / sector)')),
+  tier('balanced', () => t('features.dffHotspotDensity.balanced', 'Balanced (2-4 / sector)')),
+  tier('dense', () => t('features.dffHotspotDensity.dense', 'Dense (4-6 / sector)')),
+]);
+
+const HOTSPOT_ROTATION_TIERS_UI = Object.freeze([
+  tier('3', () => t('features.dffHotspotRotation.d3', '3 days')),
+  tier('7', () => t('features.dffHotspotRotation.d7', '7 days')),
+  tier('14', () => t('features.dffHotspotRotation.d14', '14 days')),
+  tier('30', () => t('features.dffHotspotRotation.d30', '30 days')),
+  tier('90', () => t('features.dffHotspotRotation.d90', '90 days')),
+]);
+
 const HERO_THREAT_TIERS_UI = Object.freeze([
   tier('off', () => t('features.heroThreatScaling.off', 'Off (Vanilla)')),
   tier('classic', () => t('features.heroThreatScaling.classic', 'Classic (Lv.10+)')),
@@ -2889,6 +2915,42 @@ export const FEATURES = Object.freeze([
     get effect() { return t('features.combatLethality.effect', 'Takes effect for newly spawned enemies.'); },
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({ store: 'prefs', key: 'regionalRiskZones', initial: 'standard', online: 'player', tiers: REGION_RISK_TIERS_UI }),
+  }),
+  Object.freeze({
+    id: 'dff-risk-hotspots',
+    group: 'combat',
+    get title() { return t('features.dffRiskHotspots.title', 'Risk Hotspots'); },
+    get note() { return t('features.dffRiskHotspots.note', 'Adds dangerous lore pockets, crisis epicenters, Biome Colossi, and Elite Halls across Tamriel. Immersive mode reveals them via exploration, taverns, Notice Boards, and Road Intel.'); },
+    get effect() { return t('features.dffRiskHotspots.effect', 'Takes effect immediately.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'dffRiskHotspots', initial: 'immersive', online: 'player', tiers: RISK_HOTSPOTS_TIERS_UI }),
+  }),
+  Object.freeze({
+    id: 'dff-hotspot-strength',
+    group: 'combat',
+    get title() { return t('features.dffHotspotStrength.title', 'Hotspot Strength'); },
+    get note() { return t('features.dffHotspotStrength.note', 'Controls enemy health, damage, and threat bonus inside active Risk Hotspots and their Elite Halls.'); },
+    get effect() { return t('features.combatLethality.effect', 'Takes effect for newly spawned enemies.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'dffHotspotStrength', initial: 'standard', online: 'player', tiers: HOTSPOT_STRENGTH_TIERS_UI }),
+  }),
+  Object.freeze({
+    id: 'dff-hotspot-density',
+    group: 'combat',
+    get title() { return t('features.dffHotspotDensity.title', 'Hotspot Density'); },
+    get note() { return t('features.dffHotspotDensity.note', 'Controls how many dynamic hotspots spawn per local 40x40 map-pixel travel sector in your current region.'); },
+    get effect() { return t('features.dffRiskHotspots.effect', 'Takes effect immediately.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'dffHotspotDensity', initial: 'balanced', online: 'player', tiers: HOTSPOT_DENSITY_TIERS_UI }),
+  }),
+  Object.freeze({
+    id: 'dff-hotspot-rotation',
+    group: 'combat',
+    get title() { return t('features.dffHotspotRotation.title', 'Hotspot Rotation'); },
+    get note() { return t('features.dffHotspotRotation.note', 'How many in-game days peacetime dynamic hotspots remain before shifting to new locations in your current region.'); },
+    get effect() { return t('features.dffRiskHotspots.effect', 'Takes effect immediately.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'dffHotspotRotation', initial: '14', online: 'player', tiers: HOTSPOT_ROTATION_TIERS_UI }),
   }),
   Object.freeze({
     id: 'hero-threat-scaling',

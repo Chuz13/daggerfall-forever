@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"Ciężki naciąg tego łuku mnoży obrażenia każdego 
 stats.shot.pace,"Pełne obrażenia"
 stats.shot.paceTip,"Strzał oddany szybciej niż to po poprzednim traci 20%, a kolejne 20% za każdy szybki strzał z rzędu, do 80%. Pierścień przy celowniku napełnia się, aż twój następny strzał zada pełne obrażenia."
 stats.shot.paceValue,"strzał co {seconds} s"
+features.dffRiskHotspots.title,Ogniska zagrożenia
+features.dffRiskHotspots.note,"Dodaje niebezpieczne obszary, epicentra kryzysów, Kolosy biomów i Elitarne Sale w całym Tamriel. Tryb immersyjny odkrywa je przez eksplorację, karczmy, tablice ogłoszeń i wieści z dróg."
+features.dffRiskHotspots.effect,Działa natychmiast.
+features.dffRiskHotspots.off,Wył.
+features.dffRiskHotspots.immersive,Immersyjny
+features.dffRiskHotspots.always,Zawsze widoczne
+features.dffHotspotStrength.title,Siła ognisk
+features.dffHotspotStrength.note,"Określa zdrowie, obrażenia i premię zagrożenia wrogów w aktywnych ogniskach oraz ich Elitarnych Salach."
+features.dffHotspotStrength.mild,Łagodna (+0.5 / +1)
+features.dffHotspotStrength.standard,Standardowa (+1 / +2)
+features.dffHotspotStrength.brutal,Brutalna (+2 / +3)
+features.dffHotspotDensity.title,Gęstość ognisk
+features.dffHotspotDensity.note,Ile dynamicznych ognisk pojawia się w każdym lokalnym sektorze 40x40 pikseli mapy w bieżącym regionie.
+features.dffHotspotDensity.sparse,Rzadko (1-2 / sektor)
+features.dffHotspotDensity.balanced,Zbalansowana (2-4 / sektor)
+features.dffHotspotDensity.dense,Gęsto (4-6 / sektor)
+features.dffHotspotRotation.title,Rotacja ognisk
+features.dffHotspotRotation.note,Przez ile dni w grze pokojowe ogniska dynamiczne utrzymują się przed zmianą położenia w regionie.
+features.dffHotspotRotation.d3,3 dni
+features.dffHotspotRotation.d7,7 dni
+features.dffHotspotRotation.d14,14 dni
+features.dffHotspotRotation.d30,30 dni
+features.dffHotspotRotation.d90,90 dni
+hotspots.hud.foot,Poziom {roman}
+hotspots.hud.crisisFoot,Kryzys · Poziom {roman}
+hotspots.hud.aria,"Ognisko zagrożenia: {name}, poziom {roman}"
+hotspots.map.toggle,Ogniska (R)
+hotspots.map.tip,Pokaż lub ukryj odkryte ogniska zagrożenia na mapie
+hotspots.map.keyTitle,Zagrożenie
+hotspots.talk.topicLabel,Niebezpieczne ziemie
+hotspots.talk.reply,Podróżni ostrzegają przed {name} na kierunku {dir} — poziom {roman}. Zaznaczyłem to na mapie.
+hotspots.board.title,Ostrzeżenie zwiadowców: {name}
+hotspots.board.body,"Zwiadowcy donoszą o zagrożeniu w {name} ({dir}, poziom {roman}). Podróżuj uzbrojony."
+hotspots.board.from,Miejscowa straż
+hotspots.discover.log,Odkryto ognisko zagrożenia: {name} (poziom {roman})
+hotspots.hall.name,Elitarna Sala: {name}
+hotspots.hall.cleared,Elitarna Sala oczyszczona: {name}!
+hotspots.colossus.spawned,W pobliżu budzi się Kolos biomu: {name}!
+hotspots.colossus.defeated,Kolos biomu pokonany: {name}!

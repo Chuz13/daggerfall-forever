@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"Denne bues tunge træk ganger skaden fra hvert skud."
 stats.shot.pace,"Fuld skade"
 stats.shot.paceTip,"Et skud tidligere end dette efter dit sidste mister 20 %, og 20 % mere for hvert hurtigt skud i træk, op til 80 %. Ringen ved sigtekornet fyldes, til dit næste skud gør fuld skade."
 stats.shot.paceValue,"ét skud pr. {seconds} s"
+features.dffRiskHotspots.title,Farezoner
+features.dffRiskHotspots.note,"Tilføjer farlige områder, krisecentre, biomkolosser og elitehaller i hele Tamriel. Fordybelsestilstand afslører dem via udforskning, kroer, opslagstavler og vejrygter."
+features.dffRiskHotspots.effect,Træder i kraft med det samme.
+features.dffRiskHotspots.off,Fra
+features.dffRiskHotspots.immersive,Fordybende
+features.dffRiskHotspots.always,Altid vist
+features.dffHotspotStrength.title,Zonestyrke
+features.dffHotspotStrength.note,"Styrer fjenders helbred, skade og trusselsbonus i aktive farezoner og elitehaller."
+features.dffHotspotStrength.mild,Mild (+0.5 / +1)
+features.dffHotspotStrength.standard,Standard (+1 / +2)
+features.dffHotspotStrength.brutal,Brutal (+2 / +3)
+features.dffHotspotDensity.title,Zonetæthed
+features.dffHotspotDensity.note,Hvor mange dynamiske farezoner der opstår pr. lokal 40x40 kortpixelsektor i din nuværende region.
+features.dffHotspotDensity.sparse,Sparsom (1-2 / sektor)
+features.dffHotspotDensity.balanced,Afbalanceret (2-4 / sektor)
+features.dffHotspotDensity.dense,Tæt (4-6 / sektor)
+features.dffHotspotRotation.title,Zonerotation
+features.dffHotspotRotation.note,Hvor mange spildage fredelige dynamiske zoner forbliver før de flytter sig i din nuværende region.
+features.dffHotspotRotation.d3,3 dage
+features.dffHotspotRotation.d7,7 dage
+features.dffHotspotRotation.d14,14 dage
+features.dffHotspotRotation.d30,30 dage
+features.dffHotspotRotation.d90,90 dage
+hotspots.hud.foot,Niveau {roman}
+hotspots.hud.crisisFoot,Krise · Niveau {roman}
+hotspots.hud.aria,"Farezone: {name}, niveau {roman}"
+hotspots.map.toggle,Zoner (R)
+hotspots.map.tip,Vis eller skjul opdagede farezoner på kortet
+hotspots.map.keyTitle,Fare
+hotspots.talk.topicLabel,Farlige egne
+hotspots.talk.reply,Rejsende advarer om {name} mod {dir} — niveau {roman}. Jeg har markeret det på kortet.
+hotspots.board.title,Spejderadvarsel: {name}
+hotspots.board.body,"Spejdere melder om øget fare ved {name} ({dir}, niveau {roman}). Rejs bevæbnet."
+hotspots.board.from,Lokal vagt
+hotspots.discover.log,Opdaget farezone: {name} (niveau {roman})
+hotspots.hall.name,Elitehal: {name}
+hotspots.hall.cleared,Elitehal ryddet: {name}!
+hotspots.colossus.spawned,En biomkolos rører på sig nær: {name}!
+hotspots.colossus.defeated,Biomkolos besejret: {name}!

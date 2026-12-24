@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"Den här bågens tunga dragkraft mångdubblar skadan fr
 stats.shot.pace,"Full skada"
 stats.shot.paceTip,"Ett skott tidigare än så efter ditt förra förlorar 20 %, och 20 % till för varje snabbt skott i rad, upp till 80 %. Ringen vid siktet fylls tills ditt nästa skott gör full skada."
 stats.shot.paceValue,"ett skott per {seconds} s"
+features.dffRiskHotspots.title,Riskzoner
+features.dffRiskHotspots.note,"Lägger till farliga områden, krishärdar, biomkolosser och elithallar i hela Tamriel. Inlevelseläget avslöjar dem via utforskning, värdshus, anslagstavlor och vägnyheter."
+features.dffRiskHotspots.effect,Träder i kraft omedelbart.
+features.dffRiskHotspots.off,Av
+features.dffRiskHotspots.immersive,Inlevelse
+features.dffRiskHotspots.always,Alltid synliga
+features.dffHotspotStrength.title,Zonstyrka
+features.dffHotspotStrength.note,"Styr fienders hälsa, skada och hotbonus i aktiva riskzoner och deras elithallar."
+features.dffHotspotStrength.mild,Mild (+0.5 / +1)
+features.dffHotspotStrength.standard,Standard (+1 / +2)
+features.dffHotspotStrength.brutal,Brutal (+2 / +3)
+features.dffHotspotDensity.title,Zontäthet
+features.dffHotspotDensity.note,Hur många dynamiska riskzoner som skapas per lokal 40x40 kartpixelsektor i din nuvarande region.
+features.dffHotspotDensity.sparse,Gles (1-2 / sektor)
+features.dffHotspotDensity.balanced,Balanserad (2-4 / sektor)
+features.dffHotspotDensity.dense,Tät (4-6 / sektor)
+features.dffHotspotRotation.title,Zonrotation
+features.dffHotspotRotation.note,Hur många speldagar fredliga dynamiska zoner stannar innan de flyttar sig i din nuvarande region.
+features.dffHotspotRotation.d3,3 dagar
+features.dffHotspotRotation.d7,7 dagar
+features.dffHotspotRotation.d14,14 dagar
+features.dffHotspotRotation.d30,30 dagar
+features.dffHotspotRotation.d90,90 dagar
+hotspots.hud.foot,Nivå {roman}
+hotspots.hud.crisisFoot,Kris · Nivå {roman}
+hotspots.hud.aria,"Riskzon: {name}, nivå {roman}"
+hotspots.map.toggle,Zoner (R)
+hotspots.map.tip,Visa eller dölj upptäckta riskzoner på kartan
+hotspots.map.keyTitle,Fara
+hotspots.talk.topicLabel,Farliga marker
+hotspots.talk.reply,Resenärer varnar för {name} åt {dir} — nivå {roman}. Jag har markerat det på kartan.
+hotspots.board.title,Spejarvarning: {name}
+hotspots.board.body,"Spejare rapporterar ökad fara vid {name} ({dir}, nivå {roman}). Färdas beväpnad."
+hotspots.board.from,Lokal vakt
+hotspots.discover.log,Upptäckt riskzon: {name} (nivå {roman})
+hotspots.hall.name,Elithall: {name}
+hotspots.hall.cleared,Elithall rensad: {name}!
+hotspots.colossus.spawned,En biomkoloss rör sig i närheten: {name}!
+hotspots.colossus.defeated,Biomkoloss besegrad: {name}!

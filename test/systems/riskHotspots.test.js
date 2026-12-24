@@ -36,6 +36,8 @@ import {
 import { bindBestiaryPrefReader, MW_BESTIARY_IDS } from '../../src/systems/mwBestiary/mwBestiaryData.js';
 import { MOBILE_TYPES } from '../../src/characters/mobile/mobileTypes.js';
 import { ENEMY_BASICS } from '../../src/characters/enemy/enemyBasics.js';
+import { FEATURES, checkFeature } from '../../src/systems/features.js';
+import { whereIs } from '../../src/ui/settings/settingsMap.js';
 
 function withPrefs(overrides, fn) {
   const keys = [HOTSPOT_PREF_MODE, HOTSPOT_PREF_STRENGTH, HOTSPOT_PREF_DENSITY, HOTSPOT_PREF_ROTATION];
@@ -255,4 +257,17 @@ test('pref readers dynamically reflect live changes', () => {
     assert.equal(hotspotRotationDays(), 7);
     assert.equal(isHotspotDiscovered('perm:never_visited'), true);
   });
+});
+
+test('dff-settings-contract: all 4 hotspot settings are registered in combat/enemies and pass checkFeature', () => {
+  const ids = ['dff-risk-hotspots', 'dff-hotspot-strength', 'dff-hotspot-density', 'dff-hotspot-rotation'];
+  for (const id of ids) {
+    const entry = FEATURES.find((f) => f.id === id);
+    assert.ok(entry, `FEATURES missing ${id}`);
+    assert.deepEqual(checkFeature(entry), [], `checkFeature failed for ${id}`);
+    const loc = whereIs(`feat:${id}`);
+    assert.ok(loc, `settingsMap missing feat:${id}`);
+    assert.equal(loc.tab.id, 'combat');
+    assert.equal(loc.section.id, 'enemies');
+  }
 });

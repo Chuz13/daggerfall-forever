@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"這把弓的強大拉力會倍增每一箭的傷害。"
 stats.shot.pace,"全額傷害"
 stats.shot.paceTip,"距上一箭不足此時間就射出，傷害減少20%，連續每多一次快射再減20%，最多80%。準星處的圓環填滿後，你的下一箭造成全額傷害。"
 stats.shot.paceValue,"每{seconds}秒一箭"
+features.dffRiskHotspots.title,風險熱點
+features.dffRiskHotspots.note,在泰姆瑞爾各地加入危險傳聞區域、危機震央、群系巨像與菁英大廳。沉浸模式下需透過探索、酒館、公告欄與道路情報逐步揭露。
+features.dffRiskHotspots.effect,立即生效。
+features.dffRiskHotspots.off,關閉
+features.dffRiskHotspots.immersive,沉浸
+features.dffRiskHotspots.always,始終顯示
+features.dffHotspotStrength.title,熱點強度
+features.dffHotspotStrength.note,調整活躍風險熱點及其菁英大廳內敵人的生命、傷害與威脅加成。
+features.dffHotspotStrength.mild,溫和 (+0.5 / +1)
+features.dffHotspotStrength.standard,標準 (+1 / +2)
+features.dffHotspotStrength.brutal,殘酷 (+2 / +3)
+features.dffHotspotDensity.title,熱點密度
+features.dffHotspotDensity.note,決定目前區域內每個 40x40 地圖像素扇區產生的動態熱點數量。
+features.dffHotspotDensity.sparse,稀疏 (1-2 / 扇區)
+features.dffHotspotDensity.balanced,均衡 (2-4 / 扇區)
+features.dffHotspotDensity.dense,密集 (4-6 / 扇區)
+features.dffHotspotRotation.title,熱點輪換
+features.dffHotspotRotation.note,和平時期動態熱點在目前區域更換位置前維持的遊戲天數。
+features.dffHotspotRotation.d3,3天
+features.dffHotspotRotation.d7,7天
+features.dffHotspotRotation.d14,14天
+features.dffHotspotRotation.d30,30天
+features.dffHotspotRotation.d90,90天
+hotspots.hud.foot,層級 {roman}
+hotspots.hud.crisisFoot,危機 · 層級 {roman}
+hotspots.hud.aria,風險熱點：{name}，層級 {roman}
+hotspots.map.toggle,熱點 (R)
+hotspots.map.tip,在地圖上顯示或隱藏已發現的風險熱點
+hotspots.map.keyTitle,危險
+hotspots.talk.topicLabel,危險之地
+hotspots.talk.reply,旅人警告稱 {dir} 方向的 {name} 頗為危險——層級 {roman}。我已為你標記在地圖上。
+hotspots.board.title,斥候警告：{name}
+hotspots.board.body,斥候報告 {name}（{dir}，層級 {roman}）危險加劇。請武裝前往或繞行。
+hotspots.board.from,當地守衛
+hotspots.discover.log,發現危險區域：{name}（層級 {roman}）
+hotspots.hall.name,菁英大廳：{name}
+hotspots.hall.cleared,菁英大廳已肅清：{name}！
+hotspots.colossus.spawned,附近有群系巨像甦醒：{name}！
+hotspots.colossus.defeated,已擊敗群系巨像：{name}！

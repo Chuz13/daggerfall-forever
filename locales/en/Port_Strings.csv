@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"This bow’s heavy draw multiplies the damage of each s
 stats.shot.pace,"Full damage"
 stats.shot.paceTip,"A shot sooner than this after your last loses 20%, and 20% more for each quick shot in a row, up to 80%. The ring at the crosshair fills until your next shot does full damage."
 stats.shot.paceValue,"a shot every {seconds} s"
+features.dffRiskHotspots.title,Risk Hotspots
+features.dffRiskHotspots.note,"Adds dangerous lore pockets, crisis epicenters, Biome Colossi, and Elite Halls across Tamriel. Immersive mode reveals them via exploration, taverns, Notice Boards, and Road Intel."
+features.dffRiskHotspots.effect,Takes effect immediately.
+features.dffRiskHotspots.off,Off
+features.dffRiskHotspots.immersive,Immersive
+features.dffRiskHotspots.always,Always Shown
+features.dffHotspotStrength.title,Hotspot Strength
+features.dffHotspotStrength.note,"Controls enemy health, damage, and threat bonus inside active Risk Hotspots and their Elite Halls."
+features.dffHotspotStrength.mild,Mild (+0.5 / +1)
+features.dffHotspotStrength.standard,Standard (+1 / +2)
+features.dffHotspotStrength.brutal,Brutal (+2 / +3)
+features.dffHotspotDensity.title,Hotspot Density
+features.dffHotspotDensity.note,Controls how many dynamic hotspots spawn per local 40x40 map-pixel travel sector in your current region.
+features.dffHotspotDensity.sparse,Sparse (1-2 / sector)
+features.dffHotspotDensity.balanced,Balanced (2-4 / sector)
+features.dffHotspotDensity.dense,Dense (4-6 / sector)
+features.dffHotspotRotation.title,Hotspot Rotation
+features.dffHotspotRotation.note,How many in-game days peacetime dynamic hotspots remain before shifting to new locations in your current region.
+features.dffHotspotRotation.d3,3 days
+features.dffHotspotRotation.d7,7 days
+features.dffHotspotRotation.d14,14 days
+features.dffHotspotRotation.d30,30 days
+features.dffHotspotRotation.d90,90 days
+hotspots.hud.foot,Tier {roman}
+hotspots.hud.crisisFoot,Crisis · Tier {roman}
+hotspots.hud.aria,"Risk Hotspot: {name}, Tier {roman}"
+hotspots.map.toggle,Hotspots (R)
+hotspots.map.tip,Show or hide discovered Risk Hotspots on the map
+hotspots.map.keyTitle,Danger
+hotspots.talk.topicLabel,Dangerous Lands
+hotspots.talk.reply,Travelers warn of {name} to the {dir} — Tier {roman}. I have marked it on your map.
+hotspots.board.title,Scout Warning: {name}
+hotspots.board.body,"Scouts report heightened danger at {name} ({dir}, Tier {roman}). Travel armed or stay clear."
+hotspots.board.from,Local Watch
+hotspots.discover.log,Discovered danger zone: {name} (Tier {roman})
+hotspots.hall.name,Elite Hall: {name}
+hotspots.hall.cleared,Elite Hall cleared: {name}!
+hotspots.colossus.spawned,A Biome Colossus stirs nearby: {name}!
+hotspots.colossus.defeated,Biome Colossus slain: {name}!

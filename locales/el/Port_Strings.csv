@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"Το βαρύ τέντωμα αυτού του τόξο
 stats.shot.pace,"Πλήρης ζημιά"
 stats.shot.paceTip,"Μια βολή νωρίτερα από αυτό μετά την προηγούμενη χάνει 20%, και 20% ακόμη για κάθε γρήγορη βολή στη σειρά, έως 80%. Ο δακτύλιος στο σταυρόνημα γεμίζει μέχρι η επόμενη βολή σας να κάνει πλήρη ζημιά."
 stats.shot.paceValue,"μία βολή κάθε {seconds} δευτ."
+features.dffRiskHotspots.title,Εστίες κινδύνου
+features.dffRiskHotspots.note,"Προσθέτει επικίνδυνες περιοχές, επίκεντρα κρίσεων, Κολοσσούς βιώματος και Ελίτ Αίθουσες σε όλη την Tamriel. Η καθηλωτική λειτουργία τις αποκαλύπτει μέσω εξερεύνησης, ταβερνών, πινάκων και φημών δρόμου."
+features.dffRiskHotspots.effect,Εφαρμόζεται άμεσα.
+features.dffRiskHotspots.off,Απενεργ.
+features.dffRiskHotspots.immersive,Καθηλωτικό
+features.dffRiskHotspots.always,Πάντα ορατές
+features.dffHotspotStrength.title,Ισχύς εστιών
+features.dffHotspotStrength.note,"Ρυθμίζει υγεία, ζημιά και μπόνους απειλής εχθρών μέσα στις ενεργές εστίες και τις Ελίτ Αίθουσες."
+features.dffHotspotStrength.mild,Ήπια (+0.5 / +1)
+features.dffHotspotStrength.standard,Κανονική (+1 / +2)
+features.dffHotspotStrength.brutal,Βάναυση (+2 / +3)
+features.dffHotspotDensity.title,Πυκνότητα εστιών
+features.dffHotspotDensity.note,Πόσες δυναμικές εστίες εμφανίζονται ανά τοπικό τομέα 40x40 εικονοστοιχείων χάρτη στην τρέχουσα περιοχή.
+features.dffHotspotDensity.sparse,Αραιή (1-2 / τομέας)
+features.dffHotspotDensity.balanced,Ισορροπημένη (2-4 / τομέας)
+features.dffHotspotDensity.dense,Πυκνή (4-6 / τομέας)
+features.dffHotspotRotation.title,Εναλλαγή εστιών
+features.dffHotspotRotation.note,Πόσες ημέρες παιχνιδιού παραμένουν οι ειρηνικές δυναμικές εστίες πριν μετακινηθούν στην περιοχή.
+features.dffHotspotRotation.d3,3 ημέρες
+features.dffHotspotRotation.d7,7 ημέρες
+features.dffHotspotRotation.d14,14 ημέρες
+features.dffHotspotRotation.d30,30 ημέρες
+features.dffHotspotRotation.d90,90 ημέρες
+hotspots.hud.foot,Βαθμίδα {roman}
+hotspots.hud.crisisFoot,Κρίση · Βαθμίδα {roman}
+hotspots.hud.aria,"Εστία κινδύνου: {name}, βαθμίδα {roman}"
+hotspots.map.toggle,Εστίες (R)
+hotspots.map.tip,Εμφάνιση ή απόκρυψη ανακαλυμμένων εστιών κινδύνου στον χάρτη
+hotspots.map.keyTitle,Κίνδυνος
+hotspots.talk.topicLabel,Επικίνδυνα εδάφη
+hotspots.talk.reply,Ταξιδιώτες προειδοποιούν για το {name} προς {dir} — βαθμίδα {roman}. Το σημείωσα στον χάρτη.
+hotspots.board.title,Προειδοποίηση ανιχνευτή: {name}
+hotspots.board.body,"Ανιχνευτές αναφέρουν κίνδυνο στο {name} ({dir}, βαθμίδα {roman}). Ταξιδέψτε οπλισμένοι."
+hotspots.board.from,Τοπική φρουρά
+hotspots.discover.log,Ανακαλύφθηκε εστία κινδύνου: {name} (βαθμίδα {roman})
+hotspots.hall.name,Ελίτ Αίθουσα: {name}
+hotspots.hall.cleared,Η Ελίτ Αίθουσα εκκαθαρίστηκε: {name}!
+hotspots.colossus.spawned,Ένας Κολοσσός βιώματος ξυπνά κοντά: {name}!
+hotspots.colossus.defeated,Ο Κολοσσός βιώματος ηττήθηκε: {name}!

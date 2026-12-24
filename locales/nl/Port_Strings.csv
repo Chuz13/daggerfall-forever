@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"De zware trekkracht van deze boog vermenigvuldigt de sc
 stats.shot.pace,"Volle schade"
 stats.shot.paceTip,"Een schot dat eerder volgt dan dit na je vorige verliest 20%, en 20% meer voor elk snel schot op rij, tot 80%. De ring bij het vizier vult zich tot je volgende schot volle schade doet."
 stats.shot.paceValue,"een schot per {seconds} s"
+features.dffRiskHotspots.title,Risicohaarden
+features.dffRiskHotspots.note,"Voegt gevaarlijke gebieden, crisishaarden, bioomkolossen en elitezalen toe in heel Tamriel. De meeslepende modus onthult ze via verkenning, herbergen, mededelingenborden en wegnieuws."
+features.dffRiskHotspots.effect,Direct van kracht.
+features.dffRiskHotspots.off,Uit
+features.dffRiskHotspots.immersive,Meeslepend
+features.dffRiskHotspots.always,Altijd zichtbaar
+features.dffHotspotStrength.title,Haardsterkte
+features.dffHotspotStrength.note,"Regelt gezondheid, schade en dreigingsbonus van vijanden in actieve risicohaarden en elitezalen."
+features.dffHotspotStrength.mild,Mild (+0.5 / +1)
+features.dffHotspotStrength.standard,Standaard (+1 / +2)
+features.dffHotspotStrength.brutal,Brutaal (+2 / +3)
+features.dffHotspotDensity.title,Haarddichtheid
+features.dffHotspotDensity.note,Hoeveel dynamische haarden ontstaan per lokale 40x40 kaartpixelsector in je huidige regio.
+features.dffHotspotDensity.sparse,Schaars (1-2 / sector)
+features.dffHotspotDensity.balanced,Gebalanceerd (2-4 / sector)
+features.dffHotspotDensity.dense,Dicht (4-6 / sector)
+features.dffHotspotRotation.title,Haardrotatie
+features.dffHotspotRotation.note,Hoeveel speldagen dynamische haarden in vredestijd blijven voordat ze verplaatsen in je regio.
+features.dffHotspotRotation.d3,3 dagen
+features.dffHotspotRotation.d7,7 dagen
+features.dffHotspotRotation.d14,14 dagen
+features.dffHotspotRotation.d30,30 dagen
+features.dffHotspotRotation.d90,90 dagen
+hotspots.hud.foot,Niveau {roman}
+hotspots.hud.crisisFoot,Crisis · Niveau {roman}
+hotspots.hud.aria,"Risicohaard: {name}, niveau {roman}"
+hotspots.map.toggle,Haarden (R)
+hotspots.map.tip,Toon of verberg ontdekte risicohaarden op de kaart
+hotspots.map.keyTitle,Gevaar
+hotspots.talk.topicLabel,Gevaarlijke streken
+hotspots.talk.reply,Reizigers waarschuwen voor {name} in het {dir} — niveau {roman}. Ik heb het op je kaart gemarkeerd.
+hotspots.board.title,Verkennerswaarschuwing: {name}
+hotspots.board.body,"Verkenners melden verhoogd gevaar bij {name} ({dir}, niveau {roman}). Reis gewapend."
+hotspots.board.from,Lokale wacht
+hotspots.discover.log,Risicohaard ontdekt: {name} (niveau {roman})
+hotspots.hall.name,Elitezaal: {name}
+hotspots.hall.cleared,Elitezaal gezuiverd: {name}!
+hotspots.colossus.spawned,Een bioomkolos ontwaakt dichtbij: {name}!
+hotspots.colossus.defeated,Bioomkolos verslagen: {name}!

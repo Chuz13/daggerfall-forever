@@ -12955,3 +12955,42 @@ stats.breakdown.drawTip,"La forte trazione di quest’arco moltiplica il danno d
 stats.shot.pace,"Danno pieno"
 stats.shot.paceTip,"Un tiro scoccato prima di così dopo l’ultimo perde il 20%, e un altro 20% per ogni tiro rapido di fila, fino all’80%. L’anello sul mirino si riempie finché il tuo prossimo tiro non fa danno pieno."
 stats.shot.paceValue,"un tiro ogni {seconds} s"
+features.dffRiskHotspots.title,Focolai di rischio
+features.dffRiskHotspots.note,"Aggiunge zone pericolose, epicentri di crisi, Colossi del bioma e Sale d’élite in Tamriel. La modalità Immersiva li rivela esplorando, nelle taverne, sulle bacheche e con le notizie di strada."
+features.dffRiskHotspots.effect,Ha effetto immediato.
+features.dffRiskHotspots.off,Disattivato
+features.dffRiskHotspots.immersive,Immersivo
+features.dffRiskHotspots.always,Sempre visibili
+features.dffHotspotStrength.title,Forza dei focolai
+features.dffHotspotStrength.note,"Regola salute, danni e bonus minaccia dei nemici nei focolai attivi e nelle loro Sale d’élite."
+features.dffHotspotStrength.mild,Lieve (+0.5 / +1)
+features.dffHotspotStrength.standard,Standard (+1 / +2)
+features.dffHotspotStrength.brutal,Brutale (+2 / +3)
+features.dffHotspotDensity.title,Densità dei focolai
+features.dffHotspotDensity.note,Quanti focolai dinamici compaiono per settore locale di 40x40 pixel nella tua regione attuale.
+features.dffHotspotDensity.sparse,Rada (1-2 / settore)
+features.dffHotspotDensity.balanced,Bilanciata (2-4 / settore)
+features.dffHotspotDensity.dense,Densa (4-6 / settore)
+features.dffHotspotRotation.title,Rotazione dei focolai
+features.dffHotspotRotation.note,Per quanti giorni di gioco restano i focolai dinamici in tempo di pace prima di spostarsi.
+features.dffHotspotRotation.d3,3 giorni
+features.dffHotspotRotation.d7,7 giorni
+features.dffHotspotRotation.d14,14 giorni
+features.dffHotspotRotation.d30,30 giorni
+features.dffHotspotRotation.d90,90 giorni
+hotspots.hud.foot,Grado {roman}
+hotspots.hud.crisisFoot,Crisi · Grado {roman}
+hotspots.hud.aria,"Focolaio di rischio: {name}, grado {roman}"
+hotspots.map.toggle,Focolai (R)
+hotspots.map.tip,Mostra o nascondi i focolai di rischio scoperti sulla mappa
+hotspots.map.keyTitle,Pericolo
+hotspots.talk.topicLabel,Terre pericolose
+hotspots.talk.reply,I viaggiatori avvertono di {name} a {dir} — grado {roman}. L’ho segnato sulla mappa.
+hotspots.board.title,Avviso degli esploratori: {name}
+hotspots.board.body,"Gli esploratori segnalano pericolo a {name} ({dir}, grado {roman}). Viaggiate armati."
+hotspots.board.from,Guardia locale
+hotspots.discover.log,Zona pericolosa scoperta: {name} (grado {roman})
+hotspots.hall.name,Sala d’élite: {name}
+hotspots.hall.cleared,Sala d’élite ripulita: {name}!
+hotspots.colossus.spawned,Un Colosso del bioma si desta nei pressi: {name}!
+hotspots.colossus.defeated,Colosso del bioma sconfitto: {name}!
