@@ -456,7 +456,7 @@ export function createLocalProfDoor(playerEntity, deps) {
           qty = foodYield({ roll: rollRange(lo, hi), step: basketStep(finds) }, Math.random());
         }
       } else if (n.kind === 'vein') {
-        const found = vein({ x: n.x, y: n.y, day: n.day, slot: n.slot, climate, region, confirmed: true });
+        const found = vein({ x: n.x, y: n.y, day: n.day, slot: n.slot, climate, region, confirmed: true, surveyed: specs[100] === SURVEYOR });
         material = found ? found.material : 'metal:iron';
         tier = found ? found.tier : 1;
         clean = body.act?.clean === true;

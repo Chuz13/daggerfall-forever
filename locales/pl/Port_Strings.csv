@@ -9588,8 +9588,8 @@ prof.page.how.herbalism,"Naciśnij klawisz użycia przy kępie ziół w dziczy. 
 prof.page.how.hunting,"Z Nożem do skórowania w plecaku możesz oskórować zabite przez siebie stworzenie. Przytrzymaj klawisz użycia na początku linii i prowadź nóż wzdłuż niej. Gdy używasz noża z paska lub szybkiego miejsca, nóż jest trzymany za ciebie: wodź wzrokiem po linii. Lista ciała pozwala też je przeszukać."
 prof.page.how.logging,"Naciśnij klawisz użycia przy drzewie w dziczy. Wymaga Siekiery w plecaku. Każdego dnia w każdej okolicy można ściąć tylko niektóre drzewa. Działa też z paska lub szybkiego miejsca. Użyte z plecaka narzędzie tylko mówi, gdzie działa."
 prof.page.how.mining,"Naciśnij klawisz użycia przy żyle rudy lub głazie w dziczy albo przy żyle w lochu. Wymaga Kilofa w plecaku. Działa też z paska lub szybkiego miejsca. Użyte z plecaka narzędzie tylko mówi, gdzie działa."
-prof.page.how.miningGround,"Żyły dają najwyżej Srebro, dopóki na tej ziemi nie zbierze trzech różnych graczy, każdy z kontem mającym co najmniej tydzień. Wtedy mogą się pojawić Złoto, Platyna i Mithril w górach oraz ruda właściwa dla regionu. Głębokie żyły w lochach mogą dawać w każdym lochu dowolną ze swoich rud, w tym Krasnoludzki złom i Adamant; tylko Kamień księżycowy leśnego lochu czeka, aż zbierze w nim trzech graczy. Wskaż pusty teren na mapie świata, by zobaczyć, co kryją jego żyły i czy jest już poświadczony."
-prof.page.how.miningSurveyor,"As a {name}, you need no witnesses: your veins can give any ore the land holds. A region's own ore still needs the other players."
+prof.page.how.miningGround,"Żyły dają wszędzie metale swojego klimatu. Rzadkie rudy pojawiają się tylko w krainach z nich znanych. Głębokie żyły w lochach mogą dawać dowolną ze swoich rud. Wskaż teren na mapie świata, by zobaczyć jego rudy."
+prof.page.how.miningSurveyor,Jako {name} dwa razy częściej znajdujesz rzadkie rudy w swoich żyłach.
 prof.page.how.outfitting,"Krawiectwo wymaga krosien: mają je Sklepy odzieżowe i twój dom. Krosna garbują skóry, tkają Len z Wąsów korzeni i przędą Wełnę z futer. Robią skórzane zbroje, ubrania, dywany i gobeliny. Tkacze też sprzedają Len i Wełnę."
 prof.page.how.smithing,"Smith at a forge: Weaponsmiths, Armorers and your home have one. It smelts ore into ingots; its anvil makes weapons, armor and tools, even from raw ore. Jewelry needs a jeweler's bench, in Pawn Shops, Gem Stores and your home."
 prof.page.jewel,"Stół jubilerski"
@@ -9754,7 +9754,7 @@ prof.page.unlocks.carpentry6,"Ironwood, Ghostwood: staves and bows"
 prof.page.unlocks.cooking1,"Hunter's Stew, Fisherman's Supper"
 prof.page.unlocks.cooking2,"Orchard Tart"
 prof.page.unlocks.cooking6,"Feast of the Hearth"
-prof.page.unlocks.fishing1,"Raw Fish in any water; extra fish from a school; a Pearl or a Slaughterfish at sea on witnessed ground; a trophy"
+prof.page.unlocks.fishing1,Surowa ryba w każdej wodzie; dodatkowa ryba z ławicy; Czarna Perła lub Slaughterfish w morzu; trofeum
 prof.page.unlocks.herbalism1,"Common herbs, and the Basket's food"
 prof.page.unlocks.herbalism2,"Uncommon herbs"
 prof.page.unlocks.herbalism3,"Rare herbs"
@@ -13208,3 +13208,6 @@ features.dffOuterDungeonRerolls.d30,Co 30 dni
 dungeon.richness.rich,W kurzu przed tobą pobłyskują zapomniane monety i nietknięte skrzynie.
 dungeon.richness.poor,"Zarysowane płyty i splądrowane nisze sugerują, że grabieżcy już oczyścili te sale."
 dungeon.lair.recallShifted,"Tutejsze korytarze przesunęły się, odkąd postawiłeś swój znak; trafiasz do wejścia."
+ore.tip.mainSource,Główne źródło: {ores}
+ore.tip.rare,Rzadkie żyły: {ores}
+ore.tip.rich,{land}: {n}× więcej żył

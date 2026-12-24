@@ -545,7 +545,7 @@ const UNLOCKS = Object.freeze({
     [t('prof.page.unlocks.outfitting5', 'Hardened Leather armor; Standard-bearer\'s Silk clothing (its silk comes with the sieges)'), 5]],
   // PROF8: every haul is Raw Fish - the rank sets its XP (a haul is worked at the rank's own tier); the sea's finds need
   // the ground the witnesses confirmed, and no rank
-  fishing: () => [[t('prof.page.unlocks.fishing1', 'Raw Fish in any water; extra fish from a school; a Pearl or a Slaughterfish at sea on witnessed ground; a trophy'), 1]],
+  fishing: () => [[t('prof.page.unlocks.fishing1', 'Raw Fish in any water; extra fish from a school; a Black Pearl or a Slaughterfish at sea; a trophy'), 1]],
   // PROF11: the bench's two works by their ranks - the cut Rough Stone's (tier 1), the mix Mortar's (tier 2); the
   // Sculptor's stone decor comes with its card at 100
   masonry: () => [[t('prof.page.unlocks.masonry1', 'Cut Stone, from Rough Stone'), 1], [t('prof.page.unlocks.masonry2', 'Mortar, from Sulphur, Lead and Rough Stone'), 2]],
@@ -590,12 +590,11 @@ const gatherHow = (id) => (id === 'herbalism' ? t('prof.page.how.herbalism', GAT
  *  ORE-MAP: and where to read it for a place - the world map's ore card (ui/oreMapTip.js). DEEP-OPEN (bible/06-Systems/
  *  Professions-Arc.md section 53): a dungeon's deep veins draw their whole table on anyone's word (nodeLaw.js
  *  dungeonVein) - only the woods' Moonstone waits (deepClimateOres) - where this line had said "Silver anywhere". */
-export const MINING_GROUND_LINE = 'Veins hold Silver at most until three different players, each with an account at least a week old, have gathered on that ground. Then Gold, Platinum and Mithril in the mountains, and the region\'s own ore, can appear. Deep veins in dungeons can hold any of their ores, Dwarven Scrap and Adamantium among them, in any dungeon; only a woodland dungeon\'s Moonstone waits for three players to gather in it. Point at open ground on the world map to see what its veins hold and whether it has been witnessed yet.';
+export const MINING_GROUND_LINE = 'Veins hold their climate\'s metals everywhere. Rare ores appear only in the lands known for them. Deep veins in dungeons hold any of their ores. Point at ground on the world map to see its ores.';
 /** L10N4: MINING_GROUND_LINE in the player's language. */
 const miningGroundLine = () => t('prof.page.how.miningGround', MINING_GROUND_LINE);
-/** AUDIT MINE-PERKS (the cold pass, 8): what the line above means for a Surveyor - the Mining page told them "Silver at
- *  most" while their own word witnesses the ground (net/nodeLaw.js vein `surveyed`). Said under it, theirs alone. */
-export const MINING_SURVEYOR_LINE = 'As a {name}, you need no witnesses: your veins can give any ore the land holds. A region\'s own ore still needs the other players.';
+/** What the line above means for a Surveyor (net/nodeLaw.js vein `surveyed`). */
+export const MINING_SURVEYOR_LINE = 'As a {name}, you find rare ores twice as often in your veins.';
 const miningSurveyorLine = () => t('prof.page.how.miningSurveyor', MINING_SURVEYOR_LINE, { name: specOf('mining', 100, SURVEYOR)?.name ?? '' });
 /** TOOL-SAID: the empty Stores say where their goods come from - a node's act (TOOL-USE: the key's, or the tool's Use
  *  there), never a tool used from the pack. */

@@ -9588,8 +9588,8 @@ prof.page.how.herbalism,"Press the use key at a patch of herbs in the wilderness
 prof.page.how.hunting,"With a Skinning Knife in your pack, you can skin a creature you killed. Hold the use key at the start of the line and drag the knife along it. Used from your hotbar or a quick slot, the knife is held for you: follow the line with your eyes. The carcass's list also lets you search it."
 prof.page.how.logging,"Press the use key at a tree in the wilderness. You need a Wood-Axe in your pack. Only some trees in each place can be felled each day. The axe can also be used from your hotbar or quick slots. Used from your pack, a tool only tells you where it can be used."
 prof.page.how.mining,"Press the use key at a vein of ore or a boulder in the wilderness, or at a vein in a dungeon. You need a Pick-Axe in your pack. The pick can also be used from your hotbar or quick slots. Used from your pack, a tool only tells you where it can be used."
-prof.page.how.miningGround,"Mạch quặng chỉ cho nhiều nhất là Bạc cho đến khi ba người chơi khác nhau, mỗi người có tài khoản ít nhất một tuần, đã thu thập trên vùng đất đó. Sau đó Vàng, Bạch kim và Mithril có thể xuất hiện trên núi, cùng với quặng riêng của vùng. Mạch sâu trong hầm ngục có thể cho bất kỳ loại quặng nào của chúng, trong đó có Phế liệu Người lùn và Adamantium, ở bất kỳ hầm ngục nào; chỉ Đá mặt trăng của hầm ngục trong rừng phải chờ ba người chơi thu thập trong đó. Hãy chỉ vào đất trống trên bản đồ thế giới để xem mạch quặng ở đó cho gì và nơi đó đã được chứng thực chưa."
-prof.page.how.miningSurveyor,"As a {name}, you need no witnesses: your veins can give any ore the land holds. A region's own ore still needs the other players."
+prof.page.how.miningGround,Mạch quặng ở đâu cũng cho kim loại của khí hậu nơi đó. Quặng hiếm chỉ xuất hiện ở những vùng đất nổi tiếng về chúng. Mạch sâu trong hầm ngục có thể cho bất kỳ loại quặng nào của chúng. Hãy chỉ vào đất trên bản đồ thế giới để xem quặng ở đó.
+prof.page.how.miningSurveyor,"Với tư cách là {name}, bạn tìm thấy quặng hiếm trong mạch khoáng thường xuyên gấp đôi."
 prof.page.how.outfitting,"Nghề may cần một khung cửi: các Tiệm Quần Áo và nhà bạn đều có. Nó thuộc da sống thành da thuộc, dệt Rễ Tua thành Vải Lanh và kéo lông thú thành Len. Nó làm giáp da, quần áo, thảm và thảm treo tường. Phường Thợ Dệt cũng bán Vải Lanh và Len."
 prof.page.how.smithing,"Smith at a forge: Weaponsmiths, Armorers and your home have one. It smelts ore into ingots; its anvil makes weapons, armor and tools, even from raw ore. Jewelry needs a jeweler's bench, in Pawn Shops, Gem Stores and your home."
 prof.page.jewel,"The Jeweler's Bench"
@@ -9754,7 +9754,7 @@ prof.page.unlocks.carpentry6,"Ironwood, Ghostwood: staves and bows"
 prof.page.unlocks.cooking1,"Hunter's Stew, Fisherman's Supper"
 prof.page.unlocks.cooking2,"Orchard Tart"
 prof.page.unlocks.cooking6,"Feast of the Hearth"
-prof.page.unlocks.fishing1,"Raw Fish in any water; extra fish from a school; a Pearl or a Slaughterfish at sea on witnessed ground; a trophy"
+prof.page.unlocks.fishing1,Cá sống ở mọi vùng nước; thêm cá từ đàn cá; Ngọc Trai Đen hoặc Slaughterfish ngoài biển; chiến lợi phẩm
 prof.page.unlocks.herbalism1,"Common herbs, and the Basket's food"
 prof.page.unlocks.herbalism2,"Uncommon herbs"
 prof.page.unlocks.herbalism3,"Rare herbs"
@@ -13208,3 +13208,6 @@ features.dffOuterDungeonRerolls.d30,Mỗi 30 ngày
 dungeon.richness.rich,Ánh đồng xu bị lãng quên và những rương còn nguyên vẹn lấp lánh trong bụi phía trước.
 dungeon.richness.poor,Những phiến đá trầy xước và hốc tường bị lục lọi cho thấy kẻ cướp đã vơ vét sạch nơi này.
 dungeon.lair.recallShifted,Các lối đi ở đây đã thay đổi kể từ khi bạn đặt dấu ấn; bạn xuất hiện ở lối vào.
+ore.tip.mainSource,Nguồn chính của {ores}
+ore.tip.rare,Mạch hiếm: {ores}
+ore.tip.rich,{land}: nhiều gấp {n}× mạch khoáng

@@ -9588,8 +9588,8 @@ prof.page.how.herbalism,"Stiskni klávesu použití u porostu bylin v divočině
 prof.page.how.hunting,"S nožem na stahování v batohu můžeš stáhnout tvora, kterého jsi zabil. Drž klávesu použití na začátku čáry a táhni nůž podél ní. Když nůž použiješ z lišty nebo rychlého slotu, drží se sám: sleduj čáru pohledem. Seznam těla ti také umožní ho prohledat."
 prof.page.how.logging,"Stiskni klávesu použití u stromu v divočině. Vyžaduje sekeru na dřevo v batohu. V každé oblasti lze denně pokácet jen některé stromy. Funguje i z lišty nebo rychlého slotu. Použitý z batohu ti nástroj jen řekne, kde funguje."
 prof.page.how.mining,"Stiskni klávesu použití u rudné žíly nebo balvanu v divočině, nebo u žíly v kobce. Vyžaduje krumpáč v batohu. Funguje i z lišty nebo rychlého slotu. Použitý z batohu ti nástroj jen řekne, kde funguje."
-prof.page.how.miningGround,"Žíly skrývají nanejvýš Stříbro, dokud na té půdě nebudou sbírat tři různí hráči, každý s účtem starým alespoň týden. Pak se mohou objevit Zlato, Platina a Mithril v horách a vlastní ruda regionu. Hluboké žíly v kobkách mohou v jakékoli kobce skrývat kteroukoli ze svých rud, mezi nimi Trpasličí šrot a Adamantium; jen Měsíční kámen lesní kobky čeká, až v ní budou sbírat tři hráči. Ukaž na holou zem na mapě světa a uvidíš, co její žíly skrývají a zda je už dosvědčena."
-prof.page.how.miningSurveyor,"Jako {name} nepotřebuješ svědky: tvé žíly mohou dát jakoukoli rudu, kterou země skrývá. Vlastní ruda regionu stále potřebuje ostatní hráče."
+prof.page.how.miningGround,"Žíly všude skrývají kovy svého podnebí. Vzácné rudy se objevují jen v zemích, které jsou jimi známé. Hluboké žíly v kobkách skrývají kteroukoli ze svých rud. Ukaž na mapě světa na půdu a uvidíš její rudy."
+prof.page.how.miningSurveyor,Jako {name} nacházíš ve svých žilách vzácné rudy dvakrát častěji.
 prof.page.how.outfitting,"Krejčovství potřebuje stav: mají ho Obchody s oděvy a tvůj domov. Vydělává kůže na usně, tká z Kořenových úponků Len a spřádá kožešiny na Vlnu. Dělá koženou zbroj, oděvy, koberce a tapiserie. Len a Vlnu prodávají i Tkalci."
 prof.page.how.smithing,"Kovej u výhně: mají ji Zbrojíři, Platnéři a tvůj domov. Taví rudu na ingoty; její kovadlina dělá zbraně, zbroje a nástroje, i ze surové rudy. Šperky potřebují klenotnický stůl, v Zastavárnách, Obchodech s drahokamy a ve tvém domově."
 prof.page.jewel,"Klenotnický stůl"
@@ -9754,7 +9754,7 @@ prof.page.unlocks.carpentry6,"Železné dřevo, Přízračné dřevo: hole a luk
 prof.page.unlocks.cooking1,"Lovcův guláš, Rybářova večeře"
 prof.page.unlocks.cooking2,"Sadový koláč"
 prof.page.unlocks.cooking6,"Hostina u krbu"
-prof.page.unlocks.fishing1,"Syrová ryba v jakékoli vodě; ryba navíc z hejna; Perla nebo Vražedná ryba na moři na potvrzené půdě; trofej"
+prof.page.unlocks.fishing1,Syrová ryba v jakékoli vodě; ryba navíc z hejna; Černá perla nebo Vražedná ryba na moři; trofej
 prof.page.unlocks.herbalism1,"Běžné byliny a jídlo z Košíku"
 prof.page.unlocks.herbalism2,"Neobvyklé byliny"
 prof.page.unlocks.herbalism3,"Vzácné byliny"
@@ -13208,3 +13208,6 @@ features.dffOuterDungeonRerolls.d30,Každých 30 dní
 dungeon.richness.rich,V prachu vpředu se třpytí zapomenuté mince a nedotčené truhly.
 dungeon.richness.poor,"Odřené dlaždice a vypleněné výklenky napovídají, že tyto síně už vybrali mrchožrouti."
 dungeon.lair.recallShifted,"Chodby se tu od doby, kdy jsi položil svou značku, posunuly; přicházíš ke vchodu."
+ore.tip.mainSource,Hlavní zdroj: {ores}
+ore.tip.rare,Vzácné žíly: {ores}
+ore.tip.rich,{land}: {n}× více žil

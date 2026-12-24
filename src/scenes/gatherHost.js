@@ -314,7 +314,7 @@ export function aimAt(eyePos, at, view) {
  *   step?: (n: number) => boolean, settled?: (pos: number[]) => boolean,
  *   pointer?: (want: 'cursor'|'look') => ((() => void) | null), haul?: (entries: any[]) => boolean,
  *   marks?: { findLine: (found: any, kind: string) => (string|null) } | null,
- *   audio?: any, ear?: any, feel?: (kind: string, clean: boolean) => any, rand?: () => number,
+ *   audio?: any, ear?: any, feel?: (kind: string, clean: boolean) => any, rand?: () => number, online?: boolean,
  * }} deps `active` - the streaming world's exterior, walking, nothing over it (the host's); `activeDungeon` - a dungeon
  *   entered, walking, nothing over it; `activeInterior` - INDOOR-SKIN: a building entered, walking, nothing over it (its
  *   loose nodes alone); `nowMs` the shared clock. PROF-MENU: `plaque` - the loot plaque stands (it names
@@ -330,7 +330,7 @@ export function aimAt(eyePos, at, view) {
  *   pins' seam); `rand` - VEIN-CRACKS: the shed chunks' dice (Math.random bare)
  */
 export function createGatherHost(deps) {
-  const { book, hud, kinds } = deps;
+  const { book, hud, kinds, online = true } = deps;
   const kindOf = (node) => kinds.find((k) => k.id === node.kind) ?? null;
   const kindOfProfession = (p) => kinds.find((k) => k.professions.includes(p)) ?? null;
   /** pixel key -> { entry, info, nodes, batches } */
@@ -596,10 +596,10 @@ export function createGatherHost(deps) {
     // its forest whole: the day's turn under a shut switch left yesterday's felled tree sunk, and its herbs standing
     const bare = () => { unstand(entry); stood.set(key, rec); pixelsAt = 0; for (const k of kinds) k.stood?.(entry, []); };
     if (!info) { bare(); return; }
-    const fact = book.pixel(entry.px, entry.py);
-    const confirmed = fact?.state === 'confirmed' || fact?.state === 'disputed';
+    const fact = online ? book.pixel(entry.px, entry.py) : null;
+    const confirmed = online ? (fact?.state === 'confirmed' || fact?.state === 'disputed') : true;
     // a pixel the witnesses confirmed as something else stands nothing: nothing here could be gathered
-    if (confirmed && (fact.climate !== info.climate || fact.region !== info.region || (fact.jungle === true) !== (info.jungle === true))) { bare(); return; }
+    if (online && confirmed && (fact.climate !== info.climate || fact.region !== info.region || (fact.jungle === true) !== (info.jungle === true))) { bare(); return; }
     const ctx = { entry, px: entry.px, py: entry.py, day, info, confirmed, specs, book, near: nearRocks(entry) };   // ROCK-NEAR
     rec.nodes = kinds.flatMap((k) => k.nodesOf(ctx).map((n) => ({ ...n, kind: k.id })));
     // Keep ground gathering nodes (herbs, veins, boulders, trees) off carved river/lake and sea water tiles (never fishing schools).
@@ -675,9 +675,9 @@ export function createGatherHost(deps) {
     d.nodes = [];
     d.pictures = new Map();   // NODE-OUTLINE: each deep vein's own batches
     if (book.state.open !== true) return;
-    const fact = book.dungeon(d.id);
-    const confirmed = fact?.state === 'confirmed' || fact?.state === 'disputed';
-    if (confirmed && (fact.climate !== d.info.climate || fact.region !== d.info.region)) return;
+    const fact = online ? book.dungeon(d.id) : null;
+    const confirmed = online ? (fact?.state === 'confirmed' || fact?.state === 'disputed') : true;
+    if (online && confirmed && (fact.climate !== d.info.climate || fact.region !== d.info.region)) return;
     const ctx = { dungeon: d.id, day, info: d.info, confirmed, specs, book, wall: d.wall };
     const nodes = kinds.flatMap((k) => (k.dungeonNodesOf?.(ctx) ?? []).map((n) => ({ ...n, kind: k.id })));
     d.nodes = nodes;
@@ -820,7 +820,7 @@ export function createGatherHost(deps) {
     const where = plan?.ready ? (kindOf(t.node)?.where?.(t.node) ?? null) : null;   // SETTLE-SAID
     if (where) return { ...plan, ready: false, rest: where };
     if (!plan?.ready || typeof book.closed !== 'function') return plan;
-    if (t.node.what === 'dvein' && book.closed('deep')) {
+    if (online && t.node.what === 'dvein' && book.closed('deep')) {
       const fact = t.dungeon && dungeon ? book.dungeon(dungeon.id) : null;
       if (fact?.state !== 'confirmed' && fact?.state !== 'disputed') return { ...plan, ready: false, rest: `${DEEP_UNCONFIRMED_PER_DAY} veins today in dungeons nobody has vouched for` };
     }
@@ -1277,7 +1277,7 @@ export function createGatherHost(deps) {
         hud.setPrompt(null); hud.setMeter(null); hud.setChip(null); hud.frame(dt); return;
       }
       // the streamed pixels' witnessed states - a pixel that changed stands again
-      if (now >= pixelsAt) {
+      if (online && now >= pixelsAt) {
         const want = [];
         for (const s of stood.values()) {
           const px = s.entry.px, py = s.entry.py;

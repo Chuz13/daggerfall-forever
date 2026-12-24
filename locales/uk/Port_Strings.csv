@@ -9588,8 +9588,8 @@ prof.page.how.herbalism,"Press the use key at a patch of herbs in the wilderness
 prof.page.how.hunting,"With a Skinning Knife in your pack, you can skin a creature you killed. Hold the use key at the start of the line and drag the knife along it. Used from your hotbar or a quick slot, the knife is held for you: follow the line with your eyes. The carcass's list also lets you search it."
 prof.page.how.logging,"Press the use key at a tree in the wilderness. You need a Wood-Axe in your pack. Only some trees in each place can be felled each day. The axe can also be used from your hotbar or quick slots. Used from your pack, a tool only tells you where it can be used."
 prof.page.how.mining,"Press the use key at a vein of ore or a boulder in the wilderness, or at a vein in a dungeon. You need a Pick-Axe in your pack. The pick can also be used from your hotbar or quick slots. Used from your pack, a tool only tells you where it can be used."
-prof.page.how.miningGround,"Жили дають щонайбільше Срібло, доки на цій землі не добудуть троє різних гравців, у кожного з яких обліковий запис не молодший за тиждень. Тоді можуть з'явитися Золото, Платина й Мітрил у горах, а також власна руда регіону. Глибокі жили в підземеллях можуть дати в будь-якому підземеллі будь-яку зі своїх руд, зокрема Двемерський брухт і Адамантій; лише Місячний камінь лісового підземелля чекає, доки в ньому добудуть троє гравців. Наведіть на порожню землю на мапі світу, щоб побачити, що дають її жили і чи засвідчена вона вже."
-prof.page.how.miningSurveyor,"As a {name}, you need no witnesses: your veins can give any ore the land holds. A region's own ore still needs the other players."
+prof.page.how.miningGround,"Жили всюди дають метали свого клімату. Рідкісні руди трапляються лише в землях, якими вони славляться. Глибокі жили в підземеллях можуть дати будь-яку зі своїх руд. Наведіть на землю на мапі світу, щоб побачити її руди."
+prof.page.how.miningSurveyor,"Як {name}, ви знаходите рідкісні руди у своїх жилах удвічі частіше."
 prof.page.how.outfitting,"Для Кравецтва потрібен ткацький верстат: він є в крамницях одягу та у вашому домі. Він вичиняє шкури на шкіру, тче з Кореневих вусиків Льон і пряде з хутра Вовну. Він робить шкіряні обладунки, одяг, килими й гобелени. Ткачі теж продають Льон і Вовну."
 prof.page.how.smithing,"Smith at a forge: Weaponsmiths, Armorers and your home have one. It smelts ore into ingots; its anvil makes weapons, armor and tools, even from raw ore. Jewelry needs a jeweler's bench, in Pawn Shops, Gem Stores and your home."
 prof.page.jewel,"The Jeweler's Bench"
@@ -9754,7 +9754,7 @@ prof.page.unlocks.carpentry6,"Ironwood, Ghostwood: staves and bows"
 prof.page.unlocks.cooking1,"Hunter's Stew, Fisherman's Supper"
 prof.page.unlocks.cooking2,"Orchard Tart"
 prof.page.unlocks.cooking6,"Feast of the Hearth"
-prof.page.unlocks.fishing1,"Raw Fish in any water; extra fish from a school; a Pearl or a Slaughterfish at sea on witnessed ground; a trophy"
+prof.page.unlocks.fishing1,Сира риба в будь-якій воді; додаткова риба з косяка; чорна перлина або риба-вбивця в морі; трофей
 prof.page.unlocks.herbalism1,"Common herbs, and the Basket's food"
 prof.page.unlocks.herbalism2,"Uncommon herbs"
 prof.page.unlocks.herbalism3,"Rare herbs"
@@ -13208,3 +13208,6 @@ features.dffOuterDungeonRerolls.d30,Кожні 30 днів
 dungeon.richness.rich,У пилу попереду виблискують забуті монети й неторкані скрині.
 dungeon.richness.poor,"Потерті плити й розграбовані ніші свідчать, що мародери вже обчистили ці зали."
 dungeon.lair.recallShifted,"Тутешні проходи змінилися відтоді, як ви залишили мітку; ви опиняєтеся біля входу."
+ore.tip.mainSource,Головне джерело: {ores}
+ore.tip.rare,Рідкісні жили: {ores}
+ore.tip.rich,{land}: у {n}× більше жил

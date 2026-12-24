@@ -6660,6 +6660,11 @@ export function registerOuterLairRuntime(rt) {
   _outerLairRt = rt || null;
 }
 
+let _gatherAuditRt = null;
+export function registerGatherAuditRuntime(rt) {
+  _gatherAuditRt = rt || null;
+}
+
 registerCommand(
   'hotspots',
   'List active Regional Risk Hotspots in the current region/local sector: hotspots',
@@ -6726,6 +6731,16 @@ registerCommand(
     const filter = String(args[0] ?? 'any').trim().toLowerCase() || 'any';
     if (!['any', 'huge', 'rich', 'poor'].includes(filter)) return 'Usage: lair_tp [any|huge|rich|poor]';
     return await _outerLairRt.teleport(filter);
+  },
+);
+
+registerCommand(
+  'gather_audit',
+  'Show regional gathering tables, ore card, Surveyor status, and current-pixel veins/trees/herbs: gather_audit',
+  'gather_audit',
+  () => {
+    if (!_gatherAuditRt?.audit) return 'Gathering audit runtime unavailable (load into world first).';
+    return _gatherAuditRt.audit();
   },
 );
 
