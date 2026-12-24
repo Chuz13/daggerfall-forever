@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Afvist: billedet er {width} x {height}. Det skal være {siz
 menu.repl.zipKind,"Zip-fil"
 menu.repl.zipTooBig,"Afvist: et billede i denne zip er for stort."
 menu.repl.zipTooMuch,"Afvist: denne zip er for stor. Importér højst 1 GB og 20.000 filer ad gangen."
+features.dffOuterDungeonRerolls.title,Omrulning af fangehuller uden for bugten
+features.dffOuterDungeonRerolls.note,"Ændrer løbende type, opbygning, navn, størrelse (inklusive sjældne Enorme) og skatteigdom for huler uden for Iliacbugten. Aktive opgaver, gemte spil, Tilbagekaldelsesankre og arvingers rester låser planen. Klassiske mindre fangehuller har stadig forrang."
+features.dffOuterDungeonRerolls.effect,Træder i kraft straks for ikke-indlæste huler og ved næste rotation.
+features.dffOuterDungeonRerolls.off,Fra
+features.dffOuterDungeonRerolls.d1,Hver dag
+features.dffOuterDungeonRerolls.d7,Hver 7. dag
+features.dffOuterDungeonRerolls.d14,Hver 14. dag
+features.dffOuterDungeonRerolls.d30,Hver 30. dag
+dungeon.richness.rich,Glimt af glemte mønter og urørte kister hviler i støvet forude.
+dungeon.richness.poor,"Slidte fliser og plyndrede nicher tyder på, at ådselsædere allerede har tømt disse haller."
+dungeon.lair.recallShifted,"Gangene her har flyttet sig, siden du satte dit mærke; du ankommer ved indgangen."

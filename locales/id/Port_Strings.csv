@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Ditolak: gambar ini berukuran {width} x {height}. Harus {si
 menu.repl.zipKind,"Berkas zip"
 menu.repl.zipTooBig,"Ditolak: ada gambar dalam zip ini yang terlalu besar."
 menu.repl.zipTooMuch,"Ditolak: zip ini terlalu besar. Impor paling banyak 1 GB dan 20.000 berkas sekaligus."
+features.dffOuterDungeonRerolls.title,Pengacakan Ulang Ruang Bawah Tanah Luar
+features.dffOuterDungeonRerolls.note,"Secara berkala mengacak ulang jenis, tata letak, nama, ukuran (termasuk ukuran Raksasa yang langka), dan kekayaan harta sarang di luar Teluk Iliac. Misi aktif, simpanan, jangkar Recall, dan sisa pewaris mengunci tata letak. Ruang bawah tanah kecil klasik tetap diprioritaskan."
+features.dffOuterDungeonRerolls.effect,Berlaku segera untuk sarang yang belum dimuat dan pada rotasi berikutnya.
+features.dffOuterDungeonRerolls.off,Mati
+features.dffOuterDungeonRerolls.d1,Setiap hari
+features.dffOuterDungeonRerolls.d7,Setiap 7 hari
+features.dffOuterDungeonRerolls.d14,Setiap 14 hari
+features.dffOuterDungeonRerolls.d30,Setiap 30 hari
+dungeon.richness.rich,Kilauan koin terlupakan dan peti yang belum tersentuh tampak di balik debu.
+dungeon.richness.poor,Ubin tergores dan relung yang dijarah menandakan pemulung telah menguras aula ini.
+dungeon.lair.recallShifted,Lorong-lorong di sini telah bergeser sejak kau menaruh tandamu; kau tiba di pintu masuk.

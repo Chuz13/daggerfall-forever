@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Відхилено: розмір зображення {widt
 menu.repl.zipKind,"Файл zip"
 menu.repl.zipTooBig,"Відхилено: зображення в цьому zip завелике."
 menu.repl.zipTooMuch,"Відхилено: цей zip завеликий. Імпортуйте за раз не більше 1 ГБ і 20 000 файлів."
+features.dffOuterDungeonRerolls.title,Перерол підземель зовнішнього Тамріелю
+features.dffOuterDungeonRerolls.note,"Періодично змінює тип, планування, назву, розмір (включно з рідкісними Величезними) та багатство скарбів лігвищ за межами Іліакської затоки. Активні квести, збереження, мітки Повернення та останки спадкоємців фіксують планування. Класичний режим Smaller Dungeons має пріоритет."
+features.dffOuterDungeonRerolls.effect,Діє одразу для незавантажених лігвищ та під час наступної ротації.
+features.dffOuterDungeonRerolls.off,Вимк
+features.dffOuterDungeonRerolls.d1,Щодня
+features.dffOuterDungeonRerolls.d7,Кожні 7 днів
+features.dffOuterDungeonRerolls.d14,Кожні 14 днів
+features.dffOuterDungeonRerolls.d30,Кожні 30 днів
+dungeon.richness.rich,У пилу попереду виблискують забуті монети й неторкані скрині.
+dungeon.richness.poor,"Потерті плити й розграбовані ніші свідчать, що мародери вже обчистили ці зали."
+dungeon.lair.recallShifted,"Тутешні проходи змінилися відтоді, як ви залишили мітку; ви опиняєтеся біля входу."

@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Elutasítva: ez a kép {width} x {height} méretű. {sizes}
 menu.repl.zipKind,"Zip-fájl"
 menu.repl.zipTooBig,"Elutasítva: egy kép ebben a zipben túl nagy."
 menu.repl.zipTooMuch,"Elutasítva: ez a zip túl nagy. Egyszerre legfeljebb 1 GB-ot és 20 000 fájlt importálj."
+features.dffOuterDungeonRerolls.title,Külső-Tamriel kazamatáinak újradobása
+features.dffOuterDungeonRerolls.note,"Időszakosan újrasorsolja az Iliac-öblön túli barlangok típusát, elrendezését, nevét, méretét (köztük ritka Hatalmasakat) és kincsbőségét. Az aktív küldetések, mentések, Visszahívási horgonyok és örökösmaradványok zárolják az elrendezést. A klasszikus kisebb kazamaták továbbra is elsőbbséget élveznek."
+features.dffOuterDungeonRerolls.effect,Azonnal érvényes a be nem töltött barlangokra és a következő váltáskor.
+features.dffOuterDungeonRerolls.off,Ki
+features.dffOuterDungeonRerolls.d1,Naponta
+features.dffOuterDungeonRerolls.d7,7 naponta
+features.dffOuterDungeonRerolls.d14,14 naponta
+features.dffOuterDungeonRerolls.d30,30 naponta
+dungeon.richness.rich,A porban előtted elfeledett érmék csillannak és érintetlen ládák várnak.
+dungeon.richness.poor,A karcos kövek és kifosztott fülkék alapján fosztogatók már kisöpörték ezeket a termeket.
+dungeon.lair.recallShifted,"Az itteni járatok elmozdultak, mióta leraktad a jeledet; a bejárathoz érkezel."

@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"使用不可：この画像は {width} x {height} です。
 menu.repl.zipKind,"Zip ファイル"
 menu.repl.zipTooBig,"使用不可：この zip の画像が大きすぎます。"
 menu.repl.zipTooMuch,"使用不可：この zip は大きすぎます。一度にインポートできるのは 1 GB、20,000 ファイルまでです。"
+features.dffOuterDungeonRerolls.title,外部タムリエルのダンジョン再抽選
+features.dffOuterDungeonRerolls.note,イリアック湾外の巣窟の種類・構造・名称・規模（希少な巨大サイズ含む）・財宝の豊かさを周期的に再抽選します。進行中のクエスト、セーブ、リコール地点、遺骸はその構造を固定します。クラシックの小規模ダンジョン設定が有効な場合はそちらを優先します。
+features.dffOuterDungeonRerolls.effect,未読み込みの巣窟と次回の周期から即時反映されます。
+features.dffOuterDungeonRerolls.off,オフ
+features.dffOuterDungeonRerolls.d1,毎日
+features.dffOuterDungeonRerolls.d7,7日ごと
+features.dffOuterDungeonRerolls.d14,14日ごと
+features.dffOuterDungeonRerolls.d30,30日ごと
+dungeon.richness.rich,前方の埃の中に、忘れられた硬貨と手つかずの宝箱の輝きが残っている。
+dungeon.richness.poor,擦り減った石畳と荒らされた窪みは、すでに盗掘者が漁った跡のように見える。
+dungeon.lair.recallShifted,印を刻んだときから通路が変わっている。あなたは入口にたどり着いた。

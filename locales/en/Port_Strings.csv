@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Rejected: this picture is {width} x {height}. It must be {s
 menu.repl.zipKind,"Zip file"
 menu.repl.zipTooBig,"Rejected: a picture in this zip is too big."
 menu.repl.zipTooMuch,"Rejected: this zip is too big. Import at most 1 GB and 20,000 files at a time."
+features.dffOuterDungeonRerolls.title,Outer-Tamriel Dungeon Rerolls
+features.dffOuterDungeonRerolls.note,"Periodically rerolls dungeon type, layout, name, size (including rare Huge layouts), and treasure richness for lairs beyond the Iliac Bay. Active quests, saves, Recall anchors, and fallen heir remains lock their layout. Classic Smaller Dungeons still takes priority when enabled."
+features.dffOuterDungeonRerolls.effect,Takes effect immediately for unloaded lairs and on the next rotation.
+features.dffOuterDungeonRerolls.off,Off
+features.dffOuterDungeonRerolls.d1,Every day
+features.dffOuterDungeonRerolls.d7,Every 7 days
+features.dffOuterDungeonRerolls.d14,Every 14 days
+features.dffOuterDungeonRerolls.d30,Every 30 days
+dungeon.richness.rich,Glints of forgotten coin and untouched coffers linger in the dust ahead.
+dungeon.richness.poor,Scuffed flagstones and ransacked alcoves suggest scavengers have already picked these halls clean.
+dungeon.lair.recallShifted,The passages here have shifted since you set your mark; you arrive at the entrance.

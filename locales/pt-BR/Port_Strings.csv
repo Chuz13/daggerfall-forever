@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Recusado: esta imagem tem {width} x {height}. Ela deve ter 
 menu.repl.zipKind,"Arquivo zip"
 menu.repl.zipTooBig,"Recusado: uma imagem neste zip é grande demais."
 menu.repl.zipTooMuch,"Recusado: este zip é grande demais. Importe no máximo 1 GB e 20.000 arquivos de cada vez."
+features.dffOuterDungeonRerolls.title,Resortear masmorras externas
+features.dffOuterDungeonRerolls.note,"Resorteará periodicamente o tipo, planta, nome, tamanho (incluindo os raros Enormes) e riqueza dos tesouros de covis além da Baía de Iliac. Missões ativas, saves, âncoras de Retorno e restos de herdeiros travam a planta. Masmorras menores clássicas ainda têm prioridade."
+features.dffOuterDungeonRerolls.effect,Entra em vigor imediatamente para covis não carregados e na próxima rotação.
+features.dffOuterDungeonRerolls.off,Desativado
+features.dffOuterDungeonRerolls.d1,Todo dia
+features.dffOuterDungeonRerolls.d7,A cada 7 dias
+features.dffOuterDungeonRerolls.d14,A cada 14 dias
+features.dffOuterDungeonRerolls.d30,A cada 30 dias
+dungeon.richness.rich,Brilhos de moedas esquecidas e baús intactos repousam na poeira à frente.
+dungeon.richness.poor,Lajes riscadas e alcovas saqueadas sugerem que saqueadores já limparam estes salões.
+dungeon.lair.recallShifted,As passagens aqui mudaram desde que você deixou sua marca; você chega à entrada.

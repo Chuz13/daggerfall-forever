@@ -9,6 +9,8 @@
 // which is exactly the dungeon convention already on record.
 
 import { DecisionBoxWindow } from '../ui/decisionBox.js';   // REST-WARN2: the Plus decision box
+import { dayRollOf, sameDayRoll } from '../world/dungeon/dungeonDayRoll.js';
+import { richnessOf, richerGold } from '../world/dungeon/dungeonRichness.js';
 import { restAilmentLines } from '../systems/rest/restWarning.js';   // REST-WARN
 import { isShopShelfModel } from '../systems/shopStock.js';   // AUDIT-SEATS: a castle's shelf-set models, a crown's Hall of Records
 import { IIL_LIGHT_ARCHIVE } from '../systems/improvedInteriorLighting.js';   // IIL1
@@ -4342,11 +4344,14 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
   // and gender, their Luck, their Renown, their finders, Math.random), the room's for a room's shared base (roomPileBase)
   function rollPileItems({ rolls = Math.random, level = effectiveLevel(playerEntity), gender = playerEntity.gender, luck = liveStat(playerEntity, 'luck'), quarters = undefined, find = undefined } = {}) {
     const elite = !!dfLocation?.elite;   // ELITE: the piles get the same +20% drops and +20% quality as the foes
-    const items = generateLootItems(lootKey, { level, gender }, rolls, _superTier ? { itemChanceScale: SUPER_LOOT_DROP_MULT } : elite ? { itemChanceScale: ELITE_LOOT_DROP_MULT } : {});   // SD4a: a Super dungeon's +50%
+    const richness = richnessOf(dfLocation);   // Wave 6A: rolled outer-Tamriel lair pile richness (0.5 / 1 / 1.5)
+    const baseScale = _superTier ? SUPER_LOOT_DROP_MULT : elite ? ELITE_LOOT_DROP_MULT : 1;
+    const dropScale = baseScale * richness;
+    const items = generateLootItems(lootKey, { level, gender }, rolls, dropScale !== 1 ? { itemChanceScale: dropScale } : {});   // SD4a: a Super dungeon's +50%
     addPileLootExtras(items, lootKey, rolls, { locationIndex: dfLocation.mapTableData.dungeonType, luck, level, where: 'dungeon', quarters });   // FORAGE3: OnLootSpawned at the dungeon type's index; REALM P0.4: online, the level's gold divided back; AUDIT OH-F B3: the dungeon's own
     rollLootRarity(items, { ...pileSource(dungeonRarityTier(dfLocation.mapTableData.dungeonType)), qualityMult: _superTier ? SUPER_LOOT_QUALITY_MULT : elite ? ELITE_LOOT_QUALITY_MULT : 1, family: dungeonFamily(dfLocation.mapTableData.dungeonType) }, { luck, rolls, find, level });   // LOOT-GATE: the roll's own level
     stampWonWeapons(items, 1, { rolls });   // SIGIL1: a pile found online, its weapons' sigils rolled at the mint
-    return items;
+    return richness !== 1 ? richerGold(items, richness) : items;
   }
   {
     for (const [bi, b] of dungeon.blocks.entries()) {   // the PLACED blocks (layout + origins) - NOT the BlocksFile reader parameter (the S2 black-screen bug: 't is not iterable' at boot with real data)
@@ -6783,7 +6788,8 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     const mt = dfLocation?.mapTableData;
     if (!mt || !Number.isFinite(mt.longitude) || !Number.isFinite(mt.latitude)) return null;
     const p = longitudeLatitudeToMapPixel(mt.longitude, mt.latitude);
-    return { pixel: { x: p.x, y: p.y }, mapId: mt.mapId ?? null, ...(opts.placeRecord?.() ?? {}) };   // INSTANCES (the audit): and the instance it was entered as (`ins`) - a load re-enters it
+    const dayRoll = dayRollOf(dfLocation);
+    return { pixel: { x: p.x, y: p.y }, mapId: mt.mapId ?? null, ...(dayRoll ? { dayRoll } : {}), ...(opts.placeRecord?.() ?? {}) };   // INSTANCES (the audit): and the instance it was entered as (`ins`) - a load re-enters it
   };
   function collectWorld() {
     return {
@@ -10449,7 +10455,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       // travel-on-load pends there alone).
       // AUDIT OH-F B2: and a load the drowned dungeon stands in (the abyss shares its template's key) - DFU REBUILDS on
       // every load (PlayerEnterExit.cs:453-457); a patch in place cannot undo a flooding, a rename, a destroyed light
-      if (opts.worldLoad && snap.locationKey != null && (snap.locationKey !== _locationKey || opts.loadRebuilds?.(snap) || madeOnOlderLand(snap))) {   // a save from an older land too: only the world's load carries it onto today's land
+      if (opts.worldLoad && snap.locationKey != null && (snap.locationKey !== _locationKey || opts.loadRebuilds?.(snap) || madeOnOlderLand(snap) || !sameDayRoll(snap.dungeon?.dayRoll ?? null, dayRollOf(dfLocation)))) {   // a save from an older land or another lair epoch too: only the world's load carries it onto today's layout
         const k = key;
         Promise.resolve().then(() => opts.worldLoad(k));
         return;

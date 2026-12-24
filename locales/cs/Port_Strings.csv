@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Odmítnuto: tento obrázek má {width} x {height}. Musí m�
 menu.repl.zipKind,"Soubor zip"
 menu.repl.zipTooBig,"Odmítnuto: obrázek v tomto zipu je příliš velký."
 menu.repl.zipTooMuch,"Odmítnuto: tento zip je příliš velký. Importujte najednou nejvýše 1 GB a 20 000 souborů."
+features.dffOuterDungeonRerolls.title,Přegenerování kobek vnějšího Tamrielu
+features.dffOuterDungeonRerolls.note,"Pravidelně mění typ, rozložení, název, velikost (včetně vzácných Obřích) a bohatství pokladů doupat za Iliackým zálivem. Aktivní úkoly, uložené pozice, kotvy Návratu a ostatky dědiců rozložení uzamknou. Klasické menší kobky mají přednost."
+features.dffOuterDungeonRerolls.effect,Platí ihned pro nenačtená doupata a při příští rotaci.
+features.dffOuterDungeonRerolls.off,Vypnuto
+features.dffOuterDungeonRerolls.d1,Každý den
+features.dffOuterDungeonRerolls.d7,Každých 7 dní
+features.dffOuterDungeonRerolls.d14,Každých 14 dní
+features.dffOuterDungeonRerolls.d30,Každých 30 dní
+dungeon.richness.rich,V prachu vpředu se třpytí zapomenuté mince a nedotčené truhly.
+dungeon.richness.poor,"Odřené dlaždice a vypleněné výklenky napovídají, že tyto síně už vybrali mrchožrouti."
+dungeon.lair.recallShifted,"Chodby se tu od doby, kdy jsi položil svou značku, posunuly; přicházíš ke vchodu."

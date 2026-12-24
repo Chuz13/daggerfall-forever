@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Отклонено: размер изображения {wi
 menu.repl.zipKind,"Файл zip"
 menu.repl.zipTooBig,"Отклонено: изображение в этом zip слишком большое."
 menu.repl.zipTooMuch,"Отклонено: этот zip слишком велик. Импортируйте за раз не больше 1 ГБ и 20 000 файлов."
+features.dffOuterDungeonRerolls.title,Переролл подземелий внешнего Тамриэля
+features.dffOuterDungeonRerolls.note,"Периодически меняет тип, планировку, название, размер (включая редкие Огромные) и богатство сокровищ логов за пределами Илиакского залива. Активные квесты, сейвы, метки Возврата и останки наследников фиксируют планировку. Классический режим Smaller Dungeons по-прежнему имеет приоритет."
+features.dffOuterDungeonRerolls.effect,Действует сразу для незагруженных логов и при следующей ротации.
+features.dffOuterDungeonRerolls.off,Выкл
+features.dffOuterDungeonRerolls.d1,Каждый день
+features.dffOuterDungeonRerolls.d7,Каждые 7 дней
+features.dffOuterDungeonRerolls.d14,Каждые 14 дней
+features.dffOuterDungeonRerolls.d30,Каждые 30 дней
+dungeon.richness.rich,В пыли впереди поблёскивают забытые монеты и нетронутые сундуки.
+dungeon.richness.poor,"Истёртые плиты и разграбленные ниши выдают, что мародёры уже прошлись по этим залам."
+dungeon.lair.recallShifted,"Здешние проходы изменились с тех пор, как вы оставили метку; вы оказываетесь у входа."

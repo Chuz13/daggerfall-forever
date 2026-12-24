@@ -58,11 +58,17 @@ export function lairSite(c) {
 /** A cell's map id, and its location index. */
 export const lairPlaceId = (c) => ((LAIR_LANE << 20) | 0x80000 | c) >>> 0;
 export const lairLocationIndex = (c) => -(LAIR_INDEX_BASE + c);
-/** FIND-FOUND: a lair's map id read back to its pixel (lairPlaceId's inverse, its cell's site); null for any other id. */
-export function lairPixelOfId(id) {
+/** A lair's cell index read back from its map id; null for any other id. */
+export function lairCellOfId(id) {
   const v = Number(id) >>> 0;
   if (((v >>> 20) & 0xfff) !== LAIR_LANE || (v & 0x80000) === 0) return null;
-  const s = lairSite(v & 0x7ffff);
+  return v & 0x7ffff;
+}
+/** FIND-FOUND: a lair's map id read back to its pixel (lairPlaceId's inverse, its cell's site); null for any other id. */
+export function lairPixelOfId(id) {
+  const c = lairCellOfId(id);
+  if (c === null) return null;
+  const s = lairSite(c);
   return { x: s.px, y: s.py };
 }
 
@@ -205,6 +211,55 @@ export function lairLayout(pool, count, seed) {
   }
 }
 
+/** Wave 6A (upstream #1897): the rare huge size rolled for outer-Tamriel lairs. */
+export const HUGE_DAY_SIZE = 'huge';
+/** Interior blocks for small and medium rolled lairs; full keeps its template's count. */
+export const LAIR_INTERIOR_OF_SIZE = Object.freeze({ small: 1, medium: 2 });
+/** Interior blocks for a huge rolled lair (cemeteries stay at 1 because their pool is tiny). */
+export const HUGE_INTERIOR_BLOCKS = Object.freeze({ least: 6, most: 8 });
+/** Salts mixed with layoutSeed for huge block count and template pick. */
+export const DAY_HUGE_SALT = 0x5c3e;
+export const DAY_TEMPLATE_SALT = 0x2b71;
+
+/**
+ * Interior block count for a rolled lair of `template`.
+ * @param {any} template
+ * @param {{ size: string, layoutSeed: number }} roll
+ * @returns {number}
+ */
+export function interiorBlocksOfRoll(template, { size, layoutSeed }) {
+  const ownBlocks = lairBlockCount(template);
+  if (size === HUGE_DAY_SIZE && template.mapTableData?.dungeonType !== DUNGEON_TYPES.Cemetery) {
+    const { least, most } = HUGE_INTERIOR_BLOCKS;
+    return least + (hash32(DAY_HUGE_SALT, layoutSeed) % (most - least + 1));
+  }
+  return Math.min(LAIR_INTERIOR_OF_SIZE[/** @type {'small'|'medium'} */ (size)] ?? Infinity, ownBlocks);
+}
+
+/**
+ * Build the block plan for a rolled lair from its dungeon type's pool.
+ * @param {any} template
+ * @param {{ size: string, layoutSeed: number }} roll
+ * @param {Map<number, { interior: any[], start: any[], border: any[] }>} pools
+ * @returns {?any[]}
+ */
+export const planOfDayRoll = (template, roll, pools) =>
+  lairLayout(pools.get(template.mapTableData?.dungeonType), interiorBlocksOfRoll(template, roll), roll.layoutSeed);
+
+/**
+ * Pick a template matching the roll's kind & dungeon type and build its plan.
+ * @param {{ kind: number, dungeonType: number, size: string, layoutSeed: number }} roll
+ * @param {{ templates: Map<number, any[]>, pools: Map<number, { interior: any[], start: any[], border: any[] }> }} sources
+ * @returns {?{ pick: { type: number, template: any }, dungeonType: number, blocks: any[] }}
+ */
+export function lairOfDayRoll(roll, { templates, pools }) {
+  const matching = (templates.get(roll.kind) ?? []).filter((template) => template.mapTableData?.dungeonType === roll.dungeonType);
+  if (!matching.length) return null;
+  const template = matching[hash32(DAY_TEMPLATE_SALT, roll.layoutSeed) % matching.length];
+  const blocks = planOfDayRoll(template, roll, pools);
+  return blocks ? { pick: { type: roll.kind, template }, dungeonType: roll.dungeonType, blocks } : null;
+}
+
 /** The stems: %s the province's people's surname-like stem (tamrielCountry.js's), %w a woman's first name, %m a monster
  *  bank's name (the frame's bank). */
 const M_ORC = BANK_TYPES.Monster1, M_DAEDRA = BANK_TYPES.Monster2, M_LORD = BANK_TYPES.Monster3;
@@ -275,7 +330,7 @@ export const lairNameSeed = (c) => hash32(LAIR_SALT, c % LAIR_COLS, Math.floor(c
  * the host says, its own location index, no harbour, its own plan (`blocks`; the header's count with it), and `country`
  * (its pixel, kind, template and cell - the countryside's flag: nothing clones a place it made).
  * @param {any} template
- * @param {{ c: number, px: number, py: number, type: number, name: string, blocks: any[] }} place
+ * @param {{ c: number, px: number, py: number, type: number, name: string, blocks: any[], dayRoll?: ?{ day: number, roll: any } }} place
  * @param {{ regionIndex?: number, regionName?: string, politic?: number, climate?: any }} [where]
  */
 export function synthesizeLairLocation(template, place, where = {}) {
@@ -301,6 +356,6 @@ export function synthesizeLairLocation(template, place, where = {}) {
       recordElement: { ...template.dungeon?.recordElement, header: { ...template.dungeon?.recordElement?.header, locationId: mapId } },
       blocks: place.blocks,
     },
-    country: Object.freeze({ px: place.px, py: place.py, type: place.type, template: idOf(template), cell: place.c, dungeon: true }),
+    country: Object.freeze({ px: place.px, py: place.py, type: place.type, template: idOf(template), cell: place.c, dungeon: true, dayRoll: place.dayRoll ?? null }),
   };
 }

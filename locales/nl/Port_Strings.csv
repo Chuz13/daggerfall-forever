@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Geweigerd: deze afbeelding is {width} x {height} en moet {s
 menu.repl.zipKind,"Zip-bestand"
 menu.repl.zipTooBig,"Geweigerd: een afbeelding in deze zip is te groot."
 menu.repl.zipTooMuch,"Geweigerd: deze zip is te groot. Importeer maximaal 1 GB en 20.000 bestanden tegelijk."
+features.dffOuterDungeonRerolls.title,Kerkers buiten de Baai opnieuw loten
+features.dffOuterDungeonRerolls.note,"Loot periodiek type, indeling, naam, grootte (inclusief zeldzame Enorme) en schatrijkdom opnieuw voor holen buiten de Iliac-baai. Actieve opdrachten, opslagen, Terugroepankers en stoffelijke resten vergrendelen de indeling. Klassieke kleinere kerkers blijven voorrang houden."
+features.dffOuterDungeonRerolls.effect,Geldt direct voor niet-geladen holen en bij de volgende wissel.
+features.dffOuterDungeonRerolls.off,Uit
+features.dffOuterDungeonRerolls.d1,Elke dag
+features.dffOuterDungeonRerolls.d7,Elke 7 dagen
+features.dffOuterDungeonRerolls.d14,Elke 14 dagen
+features.dffOuterDungeonRerolls.d30,Elke 30 dagen
+dungeon.richness.rich,Glinsteringen van vergeten munten en onaangeroerde kisten rusten in het stof voor je.
+dungeon.richness.poor,Bekraste tegels en geplunderde nissen wijzen erop dat plunderaars deze zalen al hebben leeggehaald.
+dungeon.lair.recallShifted,De gangen hier zijn verschoven sinds je je merkteken plaatste; je komt aan bij de ingang.

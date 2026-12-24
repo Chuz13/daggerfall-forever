@@ -43,6 +43,7 @@ import { boundWorldDataBlocks } from '../../formats/worldData/worldDataReplaceme
 import { startOfSiteId } from '../starts/starts.js';   // START2: a start's own site, named by the world
 import '../starts/startPlaces.js';   // START2: ...and its row in Quests-Places, laid before any Place reads the table
 import { inBay } from '../../world/tamriel/tamrielFrame.js';   // START3: a site off the Bay's table
+import { dayRollOf } from '../../world/dungeon/dungeonDayRoll.js';
 
 /** QUEST-AUDIT III MARKERLESS-DRAW: how many dungeons of a remote draw's pool are walked before it gives up. */
 const REMOTE_DUNGEON_DRAWS = 6;
@@ -63,8 +64,12 @@ export function siteWorldPixel(location) {
   const p = longitudeLatitudeToMapPixel(t.longitude, t.latitude);
   return inBay(p.x, p.y) ? null : p;
 }
-/** START3: the field a site built off `location` adds - `{ worldPixel }` past the Bay, nothing on it. */
-const pastBaySite = (location) => { const p = siteWorldPixel(location); return p ? { worldPixel: p } : {}; };
+/** START3: the field a site built off `location` adds - `{ worldPixel }` past the Bay, plus `dayRoll` for rolled lairs. */
+const pastBaySite = (location) => {
+  const p = siteWorldPixel(location);
+  const roll = dayRollOf(location);
+  return { ...(p ? { worldPixel: p } : {}), ...(roll ? { dayRoll: roll } : {}) };
+};
 
 /** MarkerTypes (DaggerfallUnityEnums.cs:624) - the enum VALUES are the
  *  editor flat records themselves. */

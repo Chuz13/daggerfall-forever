@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"已拒絕：此圖片為 {width} x {height}。必須為 {si
 menu.repl.zipKind,"Zip 檔案"
 menu.repl.zipTooBig,"已拒絕：此 zip 中有圖片太大。"
 menu.repl.zipTooMuch,"已拒絕：此 zip 太大。每次最多匯入 1 GB 和 20,000 個檔案。"
+features.dffOuterDungeonRerolls.title,外域泰姆瑞爾地城重骰
+features.dffOuterDungeonRerolls.note,定期重新隨機生成伊利亞克灣之外巢穴的地城類型、布局、名稱、規模（含罕見的巨型布局）與寶藏豐度。進行中的任務、存檔、召回錨點與後裔遺骸會鎖定布局。經典小型地城選項開啟時仍優先。
+features.dffOuterDungeonRerolls.effect,對未載入的巢穴立即生效，並在下次輪換時更新。
+features.dffOuterDungeonRerolls.off,關閉
+features.dffOuterDungeonRerolls.d1,每天
+features.dffOuterDungeonRerolls.d7,每7天
+features.dffOuterDungeonRerolls.d14,每14天
+features.dffOuterDungeonRerolls.d30,每30天
+dungeon.richness.rich,前方的塵土中隱約閃爍著遺落的金幣與未曾開啟的寶箱。
+dungeon.richness.poor,磨損的石板與被翻空的壁龕表明，這裡早已被掠奪者洗劫一空。
+dungeon.lair.recallShifted,自你設下印記以來，這裡的通道已然移位；你來到了入口處。

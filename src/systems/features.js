@@ -2953,6 +2953,27 @@ export const FEATURES = Object.freeze([
     control: Object.freeze({ store: 'prefs', key: 'dffHotspotRotation', initial: '14', online: 'player', tiers: HOTSPOT_ROTATION_TIERS_UI }),
   }),
   Object.freeze({
+    id: 'dff-outer-dungeon-rerolls',
+    group: 'world',
+    get title() { return t('features.dffOuterDungeonRerolls.title', 'Outer-Tamriel Dungeon Rerolls'); },
+    get note() { return t('features.dffOuterDungeonRerolls.note', 'Periodically rerolls dungeon type, layout, name, size (including rare Huge layouts), and treasure richness for lairs beyond the Iliac Bay. Active quests, saves, Recall anchors, and fallen heir remains lock their layout. Classic Smaller Dungeons still takes priority when enabled.'); },
+    get effect() { return t('features.dffOuterDungeonRerolls.effect', 'Takes effect immediately for unloaded lairs and on the next rotation.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'dffOuterDungeonRerolls',
+      initial: '14',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('off', () => t('features.dffOuterDungeonRerolls.off', 'Off')),
+        tier('1', () => t('features.dffOuterDungeonRerolls.d1', 'Every day')),
+        tier('7', () => t('features.dffOuterDungeonRerolls.d7', 'Every 7 days')),
+        tier('14', () => t('features.dffOuterDungeonRerolls.d14', 'Every 14 days')),
+        tier('30', () => t('features.dffOuterDungeonRerolls.d30', 'Every 30 days')),
+      ]),
+    }),
+  }),
+  Object.freeze({
     id: 'hero-threat-scaling',
     group: 'combat',
     get title() { return t('features.heroThreatScaling.title', 'Hero Threat Scaling'); },

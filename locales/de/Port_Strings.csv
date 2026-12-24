@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Abgelehnt: Dieses Bild ist {width} x {height} groß. Es mus
 menu.repl.zipKind,"ZIP-Datei"
 menu.repl.zipTooBig,"Abgelehnt: Ein Bild in diesem ZIP ist zu groß."
 menu.repl.zipTooMuch,"Abgelehnt: Dieses ZIP ist zu groß. Importiere höchstens 1 GB und 20.000 Dateien auf einmal."
+features.dffOuterDungeonRerolls.title,Neuauswürfeln äußerer Verliese
+features.dffOuterDungeonRerolls.note,"Würfelt Typ, Aufbau, Name, Größe (einschließlich seltener Riesiger Verliese) und Schatzreichtum für Höhlen außerhalb der Iliac-Bucht regelmäßig neu. Aktive Quests, Spielstände, Rückrufanker und Überreste von Erben sperren den Aufbau. Klassische kleinere Verliese haben weiter Vorrang."
+features.dffOuterDungeonRerolls.effect,Wirkt sofort für ungeladene Verliese und beim nächsten Wechsel.
+features.dffOuterDungeonRerolls.off,Aus
+features.dffOuterDungeonRerolls.d1,Täglich
+features.dffOuterDungeonRerolls.d7,Alle 7 Tage
+features.dffOuterDungeonRerolls.d14,Alle 14 Tage
+features.dffOuterDungeonRerolls.d30,Alle 30 Tage
+dungeon.richness.rich,Im Staub voraus glitzern vergessene Münzen und unberührte Truhen.
+dungeon.richness.poor,"Abgewetzte Platten und geplünderte Nischen deuten darauf hin, dass Plünderer diese Hallen bereits geleert haben."
+dungeon.lair.recallShifted,"Die Gänge hier haben sich verschoben, seit Ihr Euer Zeichen gesetzt habt; Ihr erreicht den Eingang."

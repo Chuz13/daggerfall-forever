@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Reddedildi: bu resim {width} x {height}. {sizes} ya da ayn�
 menu.repl.zipKind,"Zip dosyası"
 menu.repl.zipTooBig,"Reddedildi: bu zip içindeki bir resim çok büyük."
 menu.repl.zipTooMuch,"Reddedildi: bu zip çok büyük. Bir seferde en fazla 1 GB ve 20.000 dosya içe aktar."
+features.dffOuterDungeonRerolls.title,Dış Tamriel Zindan Yenilemesi
+features.dffOuterDungeonRerolls.note,"Iliac Körfezi dışındaki inlerin türünü, düzenini, adını, boyutunu (nadir Devasa düzenler dahil) ve hazine zenginliğini düzenli olarak yeniden belirler. Etkin görevler, kayıtlar, Geri Dönüş çapaları ve varis kalıntıları düzeni kilitler. Klasik küçük zindan ayarı yine önceliklidir."
+features.dffOuterDungeonRerolls.effect,Yüklü olmayan inler için hemen ve bir sonraki dönüşümde etkili olur.
+features.dffOuterDungeonRerolls.off,Kapalı
+features.dffOuterDungeonRerolls.d1,Her gün
+features.dffOuterDungeonRerolls.d7,Her 7 günde
+features.dffOuterDungeonRerolls.d14,Her 14 günde
+features.dffOuterDungeonRerolls.d30,Her 30 günde
+dungeon.richness.rich,İlerideki tozun içinde unutulmuş sikkeler ve dokunulmamış sandıklar parıldıyor.
+dungeon.richness.poor,"Çizilmiş taşlar ve yağmalanmış nişler, talancıların bu salonları çoktan boşalttığını gösteriyor."
+dungeon.lair.recallShifted,İşaretini koyduğundan beri buradaki geçitler değişmiş; girişe ulaşıyorsun.

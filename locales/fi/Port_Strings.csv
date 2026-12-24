@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Hylätty: kuva on {width} x {height}. Sen on oltava {sizes}
 menu.repl.zipKind,"Zip-tiedosto"
 menu.repl.zipTooBig,"Hylätty: zipin kuva on liian suuri."
 menu.repl.zipTooMuch,"Hylätty: zip on liian suuri. Tuo kerralla enintään 1 Gt ja 20 000 tiedostoa."
+features.dffOuterDungeonRerolls.title,Ulkomaiden luolastojen uudelleenarpominen
+features.dffOuterDungeonRerolls.note,"Arpoo ajoittain uudelleen Iliacinlahden ulkopuolisten luolien tyypin, pohjaratkaisun, nimen, koon (mukaan lukien harvinaiset Valtavat) ja aarteiden runsauden. Aktiiviset tehtävät, tallennukset, Paluu-ankkurit ja perillisten jäännökset lukitsevat pohjan. Klassiset pienemmät luolastot menevät yhä edelle."
+features.dffOuterDungeonRerolls.effect,Astuu voimaan heti lataamattomille luolille ja seuraavassa kierrossa.
+features.dffOuterDungeonRerolls.off,Pois
+features.dffOuterDungeonRerolls.d1,Päivittäin
+features.dffOuterDungeonRerolls.d7,7 päivän välein
+features.dffOuterDungeonRerolls.d14,14 päivän välein
+features.dffOuterDungeonRerolls.d30,30 päivän välein
+dungeon.richness.rich,Edessä pölyssä kimmeltävät unohdetut kolikot ja koskemattomat arkut.
+dungeon.richness.poor,"Kuluneet laatat ja ryöstetyt syvennykset vihjaavat, että haaskalinnut ovat jo tyhjentäneet nämä salit."
+dungeon.lair.recallShifted,"Käytävät täällä ovat siirtyneet sen jälkeen, kun asetit merkkisi; saavut sisäänkäynnille."

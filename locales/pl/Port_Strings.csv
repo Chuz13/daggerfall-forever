@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Odrzucono: ten obrazek ma {width} x {height}. Musi mieć {s
 menu.repl.zipKind,"Plik zip"
 menu.repl.zipTooBig,"Odrzucono: obrazek w tym pliku zip jest za duży."
 menu.repl.zipTooMuch,"Odrzucono: ten plik zip jest za duży. Importuj naraz najwyżej 1 GB i 20 000 plików."
+features.dffOuterDungeonRerolls.title,Losowanie lochów zewnętrznego Tamriel
+features.dffOuterDungeonRerolls.note,"Okresowo losuje na nowo typ, układ, nazwę, rozmiar (w tym rzadkie Ogromne) oraz zasobność skarbów kryjówek poza Zatoką Iliac. Aktywne zadania, zapisy, kotwice Powrotu i szczątki dziedziców blokują układ. Klasyczne mniejsze lochy wciąż mają pierwszeństwo."
+features.dffOuterDungeonRerolls.effect,Działa od razu dla niezaładowanych kryjówek i przy kolejnej rotacji.
+features.dffOuterDungeonRerolls.off,Wył.
+features.dffOuterDungeonRerolls.d1,Codziennie
+features.dffOuterDungeonRerolls.d7,Co 7 dni
+features.dffOuterDungeonRerolls.d14,Co 14 dni
+features.dffOuterDungeonRerolls.d30,Co 30 dni
+dungeon.richness.rich,W kurzu przed tobą pobłyskują zapomniane monety i nietknięte skrzynie.
+dungeon.richness.poor,"Zarysowane płyty i splądrowane nisze sugerują, że grabieżcy już oczyścili te sale."
+dungeon.lair.recallShifted,"Tutejsze korytarze przesunęły się, odkąd postawiłeś swój znak; trafiasz do wejścia."
