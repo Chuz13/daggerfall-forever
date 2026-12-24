@@ -76,6 +76,7 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
     - Every new or modified string MUST be genuinely translated into each of the 26 target languages with exact ICU `{placeholder}` parity — never copy-paste English text into non-English locale files.
     - Never add or modify unnecessary strings in localization files.
     - **Append-Only CSV Diffs**: Never sort, re-serialize, or rewrite untouched lines in `locales/<lang>/Port_Strings.csv` (files are not globally sorted). Append new `key,value` rows directly to raw EOF preserving original EOLs/trailing newline, quote values only when containing `,`, `"`, or newlines, and verify with `git diff --shortstat locales/` (`0 deletions` for pure additions).
+    - **In-World Immersive Copy**: All player-facing world alerts, NPC dialogue, rumours, notice board cards, map labels, and HUD notifications MUST use atmospheric Elder Scrolls prose — never MMO/meta jargon ("Tier IV", "danger zone", "Elite Hall", "Biome Colossus"); reserve technical numbers/tiers for Options, tooltips, and console output.
 17. **REUSE EXISTING ENGINE CODE & LIVE WIRING**:
     - When developing new gameplay mechanics and features, always use existing engine logic, methods, and math first. If genuinely new logic or systems are required, explicitly specify this to the user.
     - When implementing gameplay systems, always ensure new functions are actually wired up and called at runtime so the player can interact with the new systems (no dead/unwired code).
