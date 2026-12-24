@@ -9588,8 +9588,8 @@ prof.page.how.herbalism,"Press the use key at a patch of herbs in the wilderness
 prof.page.how.hunting,"With a Skinning Knife in your pack, you can skin a creature you killed. Hold the use key at the start of the line and drag the knife along it. Used from your hotbar or a quick slot, the knife is held for you: follow the line with your eyes. The carcass's list also lets you search it."
 prof.page.how.logging,"Press the use key at a tree in the wilderness. You need a Wood-Axe in your pack. Only some trees in each place can be felled each day. The axe can also be used from your hotbar or quick slots. Used from your pack, a tool only tells you where it can be used."
 prof.page.how.mining,"Press the use key at a vein of ore or a boulder in the wilderness, or at a vein in a dungeon. You need a Pick-Axe in your pack. The pick can also be used from your hotbar or quick slots. Used from your pack, a tool only tells you where it can be used."
-prof.page.how.miningGround,"Aders bevatten hoogstens Zilver tot drie verschillende spelers, elk met een account van minstens een week oud, op die grond hebben verzameld. Daarna kunnen Goud, Platina en Mithril in de bergen verschijnen, en het eigen erts van de regio. Diepe aders in kerkers kunnen in elke kerker elk van hun ertsen bevatten, waaronder Dwergenschroot en Adamantium; alleen de Maansteen van een boskerker wacht tot drie spelers erin verzamelen. Wijs open grond aan op de wereldkaart om te zien wat de aders er bevatten en of de grond al betuigd is."
-prof.page.how.miningSurveyor,"As a {name}, you need no witnesses: your veins can give any ore the land holds. A region's own ore still needs the other players."
+prof.page.how.miningGround,Aders bevatten overal de metalen van hun klimaat. Zeldzame ertsen verschijnen alleen in de landen die erom bekendstaan. Diepe aders in kerkers kunnen elk van hun ertsen bevatten. Wijs grond aan op de wereldkaart om de ertsen ervan te zien.
+prof.page.how.miningSurveyor,Als {name} vind je twee keer zo vaak zeldzame ertsen in je aders.
 prof.page.how.outfitting,"Kleermakerij heeft een weefgetouw nodig: Kledingwinkels en je huis hebben er een. Het looit huiden tot leer, weeft Wortelranken tot Linnen en spint vachten tot Wol. Het maakt leren harnassen, kleding, kleden en wandtapijten. De Wevers verkopen ook Linnen en Wol."
 prof.page.how.smithing,"Smith at a forge: Weaponsmiths, Armorers and your home have one. It smelts ore into ingots; its anvil makes weapons, armor and tools, even from raw ore. Jewelry needs a jeweler's bench, in Pawn Shops, Gem Stores and your home."
 prof.page.jewel,"The Jeweler's Bench"
@@ -9754,7 +9754,7 @@ prof.page.unlocks.carpentry6,"Ironwood, Ghostwood: staves and bows"
 prof.page.unlocks.cooking1,"Hunter's Stew, Fisherman's Supper"
 prof.page.unlocks.cooking2,"Orchard Tart"
 prof.page.unlocks.cooking6,"Feast of the Hearth"
-prof.page.unlocks.fishing1,"Raw Fish in any water; extra fish from a school; a Pearl or a Slaughterfish at sea on witnessed ground; a trophy"
+prof.page.unlocks.fishing1,Rauwe vis in elk water; extra vis uit een school; een Zwarte Parel of Slaughterfish op zee; een trofee
 prof.page.unlocks.herbalism1,"Common herbs, and the Basket's food"
 prof.page.unlocks.herbalism2,"Uncommon herbs"
 prof.page.unlocks.herbalism3,"Rare herbs"
@@ -13208,3 +13208,6 @@ features.dffOuterDungeonRerolls.d30,Elke 30 dagen
 dungeon.richness.rich,Glinsteringen van vergeten munten en onaangeroerde kisten rusten in het stof voor je.
 dungeon.richness.poor,Bekraste tegels en geplunderde nissen wijzen erop dat plunderaars deze zalen al hebben leeggehaald.
 dungeon.lair.recallShifted,De gangen hier zijn verschoven sinds je je merkteken plaatste; je komt aan bij de ingang.
+ore.tip.mainSource,Belangrijkste bron van {ores}
+ore.tip.rare,Zeldzame aders: {ores}
+ore.tip.rich,{land}: {n}× zoveel aders

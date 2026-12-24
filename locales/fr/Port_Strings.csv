@@ -9588,8 +9588,8 @@ prof.page.how.herbalism,"Appuyez sur la touche d’utilisation devant une touffe
 prof.page.how.hunting,"Avec un Couteau à dépecer dans votre sac, vous pouvez dépecer une créature que vous avez tuée. Maintenez la touche d’utilisation au début de la ligne et faites glisser le couteau le long de celle-ci. Utilisé depuis votre barre de raccourcis ou un emplacement rapide, le couteau est tenu pour vous : suivez la ligne du regard. La liste de la carcasse permet aussi de la fouiller."
 prof.page.how.logging,"Appuyez sur la touche d’utilisation devant un arbre en pleine nature. Nécessite une Hache de bûcheron dans votre sac. Seuls certains arbres de chaque zone peuvent être abattus chaque jour. Fonctionne aussi depuis votre barre de raccourcis ou un emplacement rapide. Utilisé depuis votre sac, un outil indique simplement où il fonctionne."
 prof.page.how.mining,"Appuyez sur la touche d’utilisation devant un filon ou un rocher en pleine nature, ou un filon dans un donjon. Nécessite une Pioche dans votre sac. Fonctionne aussi depuis votre barre de raccourcis ou un emplacement rapide. Utilisé depuis votre sac, un outil indique simplement où il fonctionne."
-prof.page.how.miningGround,"Les filons ne contiennent au mieux que de l’Argent tant que trois joueurs différents, chacun avec un compte d’au moins une semaine, n’ont pas récolté sur ce terrain. Ensuite, l’Or, le Platine et le Mithril dans les montagnes, ainsi que le minerai propre à la région, peuvent apparaître. Les filons profonds des donjons peuvent contenir n’importe lequel de leurs minerais, dont les Débris dwemer et l’Adamantium, dans n’importe quel donjon ; seule la Pierre de lune d’un donjon forestier attend que trois joueurs y récoltent. Pointez un terrain nu sur la carte du monde pour voir ce que contiennent ses filons et s’il a déjà été attesté."
-prof.page.how.miningSurveyor,"En tant que {name}, vous n’avez pas besoin de témoins : vos filons peuvent donner n’importe quel minerai que recèle la terre. Le minerai propre à une région a toujours besoin des autres joueurs."
+prof.page.how.miningGround,Les filons contiennent partout les métaux de leur climat. Les minerais rares n’apparaissent que dans les terres connues pour eux. Les filons profonds des donjons contiennent n’importe lequel de leurs minerais. Pointez un terrain sur la carte du monde pour voir ses minerais.
+prof.page.how.miningSurveyor,"En tant que {name}, vous trouvez deux fois plus souvent des minerais rares dans vos filons."
 prof.page.how.outfitting,"L’habillement demande un métier à tisser : les Boutiques de vêtements et votre demeure en ont un. Il tanne les peaux en cuir, tisse les Vrilles de racine en Lin et file les fourrures en Laine. Il fabrique armures de cuir, vêtements, tapis et tapisseries. Les Tisserands vendent aussi du Lin et de la Laine."
 prof.page.how.smithing,"Forgez à une forge : les Fabricants d’armes, les Armuriers et votre demeure en ont une. Elle fond le minerai en lingots ; son enclume fabrique armes, armures et outils, même à partir de minerai brut. Les bijoux demandent un établi de joaillier, chez les Prêteurs sur gages, dans les Bijouteries et dans votre demeure."
 prof.page.jewel,"L’établi du joaillier"
@@ -9754,7 +9754,7 @@ prof.page.unlocks.carpentry6,"Bois de fer, Bois spectral : bâtons et arcs"
 prof.page.unlocks.cooking1,"Ragoût du chasseur, Souper du pêcheur"
 prof.page.unlocks.cooking2,"Tarte du verger"
 prof.page.unlocks.cooking6,"Festin du foyer"
-prof.page.unlocks.fishing1,"Poisson cru dans toute eau ; du poisson en plus d’un banc ; une Perle ou un Poisson-tueur en mer sur un terrain confirmé ; un trophée"
+prof.page.unlocks.fishing1,Poisson cru dans toute eau ; du poisson en plus d’un banc ; une Perle Noire ou un Poisson-tueur en mer ; un trophée
 prof.page.unlocks.herbalism1,"Herbes communes, et la nourriture du Panier"
 prof.page.unlocks.herbalism2,"Herbes peu communes"
 prof.page.unlocks.herbalism3,"Herbes rares"
@@ -13208,3 +13208,6 @@ features.dffOuterDungeonRerolls.d30,Tous les 30 jours
 dungeon.richness.rich,Des éclats de pièces oubliées et des coffres intacts reposent dans la poussière devant vous.
 dungeon.richness.poor,Les dalles rayées et les alcôves pillées laissent penser que des pilleurs ont déjà vidé ces salles.
 dungeon.lair.recallShifted,Les passages ici ont changé depuis que vous avez posé votre marque ; vous arrivez à l'entrée.
+ore.tip.mainSource,Source principale de {ores}
+ore.tip.rare,Filons rares : {ores}
+ore.tip.rich,{land} : {n} fois plus de filons

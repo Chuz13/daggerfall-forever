@@ -9588,8 +9588,8 @@ prof.page.how.herbalism,"Press the use key at a patch of herbs in the wilderness
 prof.page.how.hunting,"With a Skinning Knife in your pack, you can skin a creature you killed. Hold the use key at the start of the line and drag the knife along it. Used from your hotbar or a quick slot, the knife is held for you: follow the line with your eyes. The carcass's list also lets you search it."
 prof.page.how.logging,"Press the use key at a tree in the wilderness. You need a Wood-Axe in your pack. Only some trees in each place can be felled each day. The axe can also be used from your hotbar or quick slots. Used from your pack, a tool only tells you where it can be used."
 prof.page.how.mining,"Press the use key at a vein of ore or a boulder in the wilderness, or at a vein in a dungeon. You need a Pick-Axe in your pack. The pick can also be used from your hotbar or quick slots. Used from your pack, a tool only tells you where it can be used."
-prof.page.how.miningGround,"在三名不同的玩家（各自账号至少一周）于该土地采集之前，矿脉最多只出银。之后山区会出现金、铂和秘银，以及该地区特有的矿石。地下城的深层矿脉在任何地下城都可能出它们的任何一种矿石，其中包括矮人废料和精金；只有森林地下城的月长石要等三名玩家在其中采集。在世界地图上指向空地，即可查看其矿脉有什么、是否已获确认。"
-prof.page.how.miningSurveyor,"As a {name}, you need no witnesses: your veins can give any ore the land holds. A region's own ore still needs the other players."
+prof.page.how.miningGround,矿脉在各处都出其气候的金属。稀有矿石只出现在以其闻名的土地上。地下城的深层矿脉可能出它们的任何一种矿石。在世界地图上指向土地，即可查看其矿石。
+prof.page.how.miningSurveyor,作为{name}，你在矿脉中发现稀有矿石的几率翻倍。
 prof.page.how.outfitting,"制衣需要织布机：服装店和你的家里都有。它把生皮鞣成皮革，把根须织成亚麻，把毛皮纺成羊毛。它能制作皮甲、衣物、地毯和挂毯。织工也出售亚麻和羊毛。"
 prof.page.how.smithing,"Smith at a forge: Weaponsmiths, Armorers and your home have one. It smelts ore into ingots; its anvil makes weapons, armor and tools, even from raw ore. Jewelry needs a jeweler's bench, in Pawn Shops, Gem Stores and your home."
 prof.page.jewel,"The Jeweler's Bench"
@@ -9754,7 +9754,7 @@ prof.page.unlocks.carpentry6,"Ironwood, Ghostwood: staves and bows"
 prof.page.unlocks.cooking1,"Hunter's Stew, Fisherman's Supper"
 prof.page.unlocks.cooking2,"Orchard Tart"
 prof.page.unlocks.cooking6,"Feast of the Hearth"
-prof.page.unlocks.fishing1,"Raw Fish in any water; extra fish from a school; a Pearl or a Slaughterfish at sea on witnessed ground; a trophy"
+prof.page.unlocks.fishing1,任何水域中的生鱼；鱼群中的额外鱼类；海中的黑珍珠或食人鱼；战利品
 prof.page.unlocks.herbalism1,"Common herbs, and the Basket's food"
 prof.page.unlocks.herbalism2,"Uncommon herbs"
 prof.page.unlocks.herbalism3,"Rare herbs"
@@ -13208,3 +13208,6 @@ features.dffOuterDungeonRerolls.d30,每30天
 dungeon.richness.rich,前方的尘土中隐约闪烁着遗落的金币与未曾开启的宝箱。
 dungeon.richness.poor,磨损的石板与被翻空的壁龛表明，这里早已被掠夺者洗劫一空。
 dungeon.lair.recallShifted,自你设下印记以来，这里的通道已然移位；你来到了入口处。
+ore.tip.mainSource,{ores}的主要产地
+ore.tip.rare,稀有矿脉：{ores}
+ore.tip.rich,{land}：矿脉数量为{n}倍

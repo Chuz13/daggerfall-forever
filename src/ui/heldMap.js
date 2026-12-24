@@ -117,7 +117,7 @@ import { WITNESS_SWATCH_CSS, witnessLegendText, witnessKeyText, witnessTipText, 
 import { POI_RING_CSS, POI_MARKS_MAX, poiLegendText } from './poi/poiMapMark.js';   // POI-2: the approved POIs' marks, read by the bounty's reader
 import { readBountyMarksIn, bountyMarksKey, BOUNTY_RING_CSS, BOUNTY_LEGEND_TEXT, BOUNTY_LEGEND_RIM_CSS, REVENANT_RING_CSS, REVENANT_LEGEND_TEXT } from './bounty/bountyMapMark.js';   // BOUNTY1: held bounties' black circles, read as the gate's ring is
 import { readSeaSiteMarksIn, seaSiteMarksKey, SEA_CACHE_CSS, seaSiteLegendText } from './naval/seaSiteMarks.js';
-import { readRaidMarksIn, raidMarksKey, placeTip, tipKey, readTip, RAID_MARK_CSS, RAID_LEGEND_TEXT, RAID_HIT_PX, SEAT_TIP_TEXT_MAX, TOWN_TIP_LINES_MAX } from './eventMapMarks.js';   // EVENT-TIP: the raided towns, and the card a world event answers a hover with
+import { readRaidMarksIn, raidMarksKey, placeTip, tipKey, readTip, RAID_MARK_CSS, RAID_LEGEND_TEXT, RAID_HIT_PX, SEAT_TIP_TEXT_MAX, TOWN_TIP_LINES_MAX, ORE_TIP_LINES_MAX } from './eventMapMarks.js';   // EVENT-TIP: the raided towns, and the card a world event answers a hover with
 import { vendorMarkKey, VENDOR_MARK_CSS, VENDOR_RIM_CSS, VENDOR_LEGEND_TEXT, readVendorMarkIn } from './vendor/vendorMapMark.js';   // HOME-VENDOR: the trader's waypoint
 import { readQuestMarks, questMarksKey, QUEST_MARK_CSS, QUEST_LEGEND_TEXT, QUEST_HIT_PX, QUEST_MARK_LIFT, QUEST_RAID_LIFT, QUEST_FOLLOWED_TEXT } from './quest/questMarks.js';   // GUIDE5: where the quests point
 import {
@@ -4615,7 +4615,7 @@ export class HeldMapWindow {
       if (!past) return null;
       // AUDIT TESA II M8: bare land past the Bay answers with its ore card, as the Bay's own ground below - the host's
       // card off its maps, which read the province's climate and region past the Bay (world/tamriel/tamrielGround.js groundMaps)
-      const ore = past.on === 'land' ? readTip(this.deps.oreAt?.(px, py, () => this._refreshTip()) ?? null) : null;
+      const ore = past.on === 'land' ? readTip(this.deps.oreAt?.(px, py, () => this._refreshTip()) ?? null, { linesMax: ORE_TIP_LINES_MAX }) : null;
       // WW7-6: a seat past the Bay answers with its card, as the Bay's (SEAT-TIP)
       const seat = past.city?.mapId != null ? this.deps.seatAt?.({ mapId: past.city.mapId }) ?? null : null;
       let tip = null;
@@ -4657,7 +4657,7 @@ export class HeldMapWindow {
     const region = politic - 128;
     // ORE-MAP (ui/oreMapTip.js): bare ground answers with its ore card where the host has one - online, the professions
     // open (deps.oreAt) - and the card is asked again when the ground's witnessed state arrives
-    const rawOre = readTip(this.deps.oreAt?.(px, py, () => this._refreshTip()) ?? null);
+    const rawOre = readTip(this.deps.oreAt?.(px, py, () => this._refreshTip()) ?? null, { linesMax: ORE_TIP_LINES_MAX });
     const { regionValid, tip: groundTip } = this._regionGroundTip(region, rawOre);
     return {
       label: regionValid ? (REGION_NAMES[region] ?? '') : '',

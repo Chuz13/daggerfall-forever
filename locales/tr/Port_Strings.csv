@@ -9588,8 +9588,8 @@ prof.page.how.herbalism,"Press the use key at a patch of herbs in the wilderness
 prof.page.how.hunting,"With a Skinning Knife in your pack, you can skin a creature you killed. Hold the use key at the start of the line and drag the knife along it. Used from your hotbar or a quick slot, the knife is held for you: follow the line with your eyes. The carcass's list also lets you search it."
 prof.page.how.logging,"Press the use key at a tree in the wilderness. You need a Wood-Axe in your pack. Only some trees in each place can be felled each day. The axe can also be used from your hotbar or quick slots. Used from your pack, a tool only tells you where it can be used."
 prof.page.how.mining,"Press the use key at a vein of ore or a boulder in the wilderness, or at a vein in a dungeon. You need a Pick-Axe in your pack. The pick can also be used from your hotbar or quick slots. Used from your pack, a tool only tells you where it can be used."
-prof.page.how.miningGround,"Damarlar, hesabı en az bir haftalık üç farklı oyuncu o toprakta toplayana kadar en fazla Gümüş verir. Sonra dağlarda Altın, Platin ve Mithril ile bölgenin kendi cevheri çıkabilir. Zindanlardaki derin damarlar her zindanda, aralarında Cüce Hurdası ve Adamantium da olmak üzere cevherlerinden herhangi birini verebilir; yalnızca bir orman zindanının Ay Taşı, içinde üç oyuncunun toplamasını bekler. Bir toprağın damarlarının ne verdiğini ve tanıklı olup olmadığını görmek için dünya haritasında açık bir toprağı göster."
-prof.page.how.miningSurveyor,"As a {name}, you need no witnesses: your veins can give any ore the land holds. A region's own ore still needs the other players."
+prof.page.how.miningGround,Damarlar her yerde iklimlerinin metallerini verir. Nadir cevherler yalnızca onlarla bilinen topraklarda çıkar. Zindanlardaki derin damarlar cevherlerinden herhangi birini verebilir. Bir toprağın cevherlerini görmek için dünya haritasında onu göster.
+prof.page.how.miningSurveyor,Bir {name} olarak damarlarında nadir cevherleri iki kat daha sık bulursun.
 prof.page.how.outfitting,"Terzilik için bir dokuma tezgâhı gerekir: Giyim Mağazaları'nda ve evinde bir tane vardır. Tezgâh postları deriye tabaklar, Kök Sülüklerini Keten olarak dokur ve kürkleri Yün olarak eğirir. Deri zırh, giysi, kilim ve duvar halısı yapar. Dokumacılar da Keten ve Yün satar."
 prof.page.how.smithing,"Smith at a forge: Weaponsmiths, Armorers and your home have one. It smelts ore into ingots; its anvil makes weapons, armor and tools, even from raw ore. Jewelry needs a jeweler's bench, in Pawn Shops, Gem Stores and your home."
 prof.page.jewel,"The Jeweler's Bench"
@@ -9754,7 +9754,7 @@ prof.page.unlocks.carpentry6,"Ironwood, Ghostwood: staves and bows"
 prof.page.unlocks.cooking1,"Hunter's Stew, Fisherman's Supper"
 prof.page.unlocks.cooking2,"Orchard Tart"
 prof.page.unlocks.cooking6,"Feast of the Hearth"
-prof.page.unlocks.fishing1,"Raw Fish in any water; extra fish from a school; a Pearl or a Slaughterfish at sea on witnessed ground; a trophy"
+prof.page.unlocks.fishing1,Her suda Çiğ Balık; sürüden fazladan balık; denizde Siyah İnci veya Slaughterfish; bir ganimet
 prof.page.unlocks.herbalism1,"Common herbs, and the Basket's food"
 prof.page.unlocks.herbalism2,"Uncommon herbs"
 prof.page.unlocks.herbalism3,"Rare herbs"
@@ -13208,3 +13208,6 @@ features.dffOuterDungeonRerolls.d30,Her 30 günde
 dungeon.richness.rich,İlerideki tozun içinde unutulmuş sikkeler ve dokunulmamış sandıklar parıldıyor.
 dungeon.richness.poor,"Çizilmiş taşlar ve yağmalanmış nişler, talancıların bu salonları çoktan boşalttığını gösteriyor."
 dungeon.lair.recallShifted,İşaretini koyduğundan beri buradaki geçitler değişmiş; girişe ulaşıyorsun.
+ore.tip.mainSource,{ores} ana kaynağı
+ore.tip.rare,Nadir damarlar: {ores}
+ore.tip.rich,{land}: {n}× daha fazla damar

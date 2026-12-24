@@ -9588,8 +9588,8 @@ prof.page.how.herbalism,"Tekan tombol pakai di petak herba di alam liar. Herba b
 prof.page.how.hunting,"Dengan Pisau Kuliti di ranselmu, kamu bisa menguliti makhluk yang kamu bunuh. Tahan tombol pakai di awal garis dan seret pisau di sepanjang garis itu. Jika dipakai dari bilah pintas atau slot cepat, pisau ditahankan untukmu: ikuti garisnya dengan pandanganmu. Daftar bangkai itu juga memungkinkanmu menggeledahnya."
 prof.page.how.logging,"Tekan tombol pakai di pohon di alam liar. Memerlukan Kapak Kayu di ranselmu. Hanya sebagian pohon di setiap area yang bisa ditebang setiap hari. Juga berfungsi dari bilah pintas atau slot cepat. Jika dipakai dari ransel, alat hanya memberitahumu di mana ia bekerja."
 prof.page.how.mining,"Tekan tombol pakai di urat bijih atau bongkahan batu di alam liar, atau urat di ruang bawah tanah. Memerlukan Beliung di ranselmu. Juga berfungsi dari bilah pintas atau slot cepat. Jika dipakai dari ransel, alat hanya memberitahumu di mana ia bekerja."
-prof.page.how.miningGround,"Urat paling banyak menyimpan Perak sampai tiga pemain berbeda, masing-masing dengan akun berumur paling sedikit seminggu, sudah mengumpulkan di tanah itu. Setelah itu, Emas, Platina, dan Mithril di pegunungan, serta bijih khas wilayah itu, bisa muncul. Urat dalam di ruang bawah tanah bisa menyimpan bijih mana pun miliknya, di antaranya Rongsokan Kurcaci dan Adamantium, di ruang bawah tanah mana saja; hanya Batu Bulan di ruang bawah tanah hutan yang menunggu tiga pemain mengumpulkan di sana. Arahkan ke tanah kosong di peta dunia untuk melihat isi uratnya dan apakah tanah itu sudah disaksikan."
-prof.page.how.miningSurveyor,"Sebagai {name}, kamu tidak perlu saksi: uratmu bisa memberi bijih apa pun yang ada di tanah itu. Bijih khas sebuah wilayah tetap membutuhkan pemain lain."
+prof.page.how.miningGround,Urat menyimpan logam iklimnya di mana saja. Bijih langka hanya muncul di negeri yang terkenal karenanya. Urat dalam di ruang bawah tanah menyimpan bijih mana pun miliknya. Tunjuk tanah di peta dunia untuk melihat bijihnya.
+prof.page.how.miningSurveyor,"Sebagai {name}, kamu menemukan bijih langka di uratmu dua kali lebih sering."
 prof.page.how.outfitting,"Penjahitan memerlukan alat tenun: Toko Pakaian dan rumahmu punya satu. Alat tenun menyamak kulit hewan menjadi kulit samak, menenun Sulur Akar menjadi Linen, dan memintal bulu menjadi Wol. Alat tenun membuat zirah kulit, pakaian, permadani, dan tapestri. Penenun juga menjual Linen dan Wol."
 prof.page.how.smithing,"Menempalah di tungku tempa: Pandai Senjata, Pandai Zirah, dan rumahmu punya satu. Tungku melebur bijih menjadi batangan; landasannya membuat senjata, zirah, dan perkakas, bahkan dari bijih mentah. Perhiasan memerlukan meja perhiasan, di Rumah Gadai, Toko Permata, dan rumahmu."
 prof.page.jewel,"Meja Perhiasan"
@@ -9754,7 +9754,7 @@ prof.page.unlocks.carpentry6,"Kayu Besi, Kayu Hantu: tongkat dan busur"
 prof.page.unlocks.cooking1,"Semur Pemburu, Santap Malam Nelayan"
 prof.page.unlocks.cooking2,"Tar Kebun Buah"
 prof.page.unlocks.cooking6,"Pesta Perapian"
-prof.page.unlocks.fishing1,"Ikan Mentah di perairan mana pun; ikan tambahan dari kawanan; Mutiara atau Slaughterfish di laut pada tanah yang disaksikan; trofi"
+prof.page.unlocks.fishing1,Ikan Mentah di perairan mana pun; ikan tambahan dari kawanan; Mutiara Hitam atau Slaughterfish di laut; trofi
 prof.page.unlocks.herbalism1,"Herba biasa, dan makanan dari Keranjang"
 prof.page.unlocks.herbalism2,"Herba tidak biasa"
 prof.page.unlocks.herbalism3,"Herba langka"
@@ -13208,3 +13208,6 @@ features.dffOuterDungeonRerolls.d30,Setiap 30 hari
 dungeon.richness.rich,Kilauan koin terlupakan dan peti yang belum tersentuh tampak di balik debu.
 dungeon.richness.poor,Ubin tergores dan relung yang dijarah menandakan pemulung telah menguras aula ini.
 dungeon.lair.recallShifted,Lorong-lorong di sini telah bergeser sejak kau menaruh tandamu; kau tiba di pintu masuk.
+ore.tip.mainSource,Sumber utama {ores}
+ore.tip.rare,Urat langka: {ores}
+ore.tip.rich,{land}: urat {n} kali lipat

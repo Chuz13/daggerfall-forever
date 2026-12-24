@@ -128,7 +128,9 @@ import {
 } from '../systems/living/quarantineGate.js';
 import { targetAimPoint, missileAimDirection, isLocalPlayerTarget, PLAYER_TARGET } from '../characters/enemy/enemyTargets.js';   // AUDIT WORLD6b-iii(a) C3: the ONE aim law for an enemy missile (the peer's transform, mine otherwise); HCC: CollectThreats' `senses.Target == player`
 import { setupExteriorQuestStaticNpcs } from '../characters/exteriorNpcs.js';   // C2 / AUDIT 26: RMBLayout's street StaticNPCs; E3: their quest pass
-import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime, registerHotspotRuntime, registerOuterLairRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
+import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime, registerHotspotRuntime, registerOuterLairRuntime, registerGatherAuditRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
+import { veins as rolledVeins, trees as rolledTrees, herbPatches as rolledHerbs } from '../net/nodeLaw.js';
+import { regionalDraws, homeHerbDraws } from '../net/regionalNodes.js';
 import { createDungeonDayLocks } from './dungeonDayLocks.js';
 import { dayRollOf, sameDayRoll, lairEpochOf, outerDungeonRerollDays, OUTER_DUNGEON_REROLL_PREF } from '../world/dungeon/dungeonDayRoll.js';
 import { richnessKeyOf } from '../world/dungeon/dungeonRichness.js';
@@ -3599,6 +3601,33 @@ export async function bootWorld(canvas, renderer, params, status) {
       return ok
         ? `Teleported to ${found.loc.name} (${found.px},${found.py}) | size=${r?.size ?? 'static'} (${found.loc.dungeon?.blocks?.length ?? 0} blocks), richness=${richnessKeyOf(found.loc)}, epoch=${dayRollOf(found.loc)?.day ?? 'static'}.`
         : `Teleport busy or refused for ${found.loc.name} (${found.px},${found.py}).`;
+    },
+  });
+  registerGatherAuditRuntime({
+    audit: () => {
+      const px = playerTravelPixel();
+      const climate = (() => { try { return maps.getClimateIndex(px.x, px.y); } catch { return -1; } })();
+      const region = (() => { try { return maps.getRegionIndexAt(px.x, px.y); } catch { return -1; } })();
+      const regionName = REGION_NAMES[region] ?? `Region ${region}`;
+      const surveyed = profBook?.state?.open === true && profBook.track('mining').specs?.[100] === SURVEYOR;
+      const day = Math.floor(worldMinutes() / 1440);
+      const tip = oreMapTip({ climate, region });
+      const rareOres = regionalDraws('vein', climate, region, surveyed).map((d) => `${d.material} (${(d.chance * 100).toFixed(1)}%)`);
+      const rareWoods = regionalDraws('tree', climate, region, false).map((d) => `${d.material} (${(d.chance * 100).toFixed(1)}%)`);
+      const rareHerbs = homeHerbDraws(climate, region).map((d) => `plant:${d.herb} (${(d.chance * 100).toFixed(1)}%)`);
+      const vList = rolledVeins({ x: px.x, y: px.y, day, climate, region, confirmed: true, surveyed }).map((v) => v.regional ? `${v.material}*` : v.material);
+      const tList = rolledTrees({ x: px.x, y: px.y, day, climate, region, confirmed: true }).map((t) => t.rare ? `${t.material}*` : t.material);
+      const hList = rolledHerbs({ x: px.x, y: px.y, day, climate, region, confirmed: true }).map((h) => `plant:${h.herb}(T${h.tier})`);
+      return [
+        `gather_audit @ (${px.x},${px.y}) | ${regionName} (#${region}) | climate=${climate} | day=${day} | surveyor=${surveyed ? 'ON (2x rare ore)' : 'off'}`,
+        `Card: ${tip ? tip.lines.join(' | ') : 'none (water/no veins)'}`,
+        `Regional ores: ${rareOres.length ? rareOres.join(', ') : 'none'}`,
+        `Regional woods: ${rareWoods.length ? rareWoods.join(', ') : 'none'}`,
+        `Regional herbs: ${rareHerbs.length ? rareHerbs.join(', ') : 'none'}`,
+        `Today veins (${vList.length}): ${vList.length ? vList.join(', ') : 'none'}`,
+        `Today trees (${tList.length}): ${tList.length ? tList.join(', ') : 'none'}`,
+        `Today herbs (${hList.length}): ${hList.length ? hList.join(', ') : 'none'}`,
+      ].join('\n');
     },
   });
   registerRoadIntelHotspotHook((regIdx) => { revealNearbyHotspot('roadIntel', regIdx); });
@@ -14115,6 +14144,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
   });
   createProfessionsHost({   // HOST-SPLIT: src/scenes/professionsHost.js
+    isOnlinePage: params.has('online'),
     BAG_DEPOSIT_KEPT_TEXT, actKeyWord, built, cam, canvas, collider, cookFireHere, craftStation, csaRuntime,
     deepWaters, exteriorFoes, gamePaused, getTexture, heightAt, locationIndex, maps, marksBook, motherlodeBook,
     pieceKept, player, playerTravelPixel, profBook, profChoose, profMint, profMintCraft, realmSession, renderer,
@@ -19170,23 +19200,7 @@ export async function bootWorld(canvas, renderer, params, status) {
    *  gathering host (gatherHost.askPixels - a pixel it stands is stood again on the answer, as its own ask does), and
    *  the card asked again (`again`) when the word comes. A pixel asked is never asked again on this page: a refused or
    *  silent ask leaves the card saying the rule, not a loop. */
-  const ORE_ASK_MS = 400;
-  const _oreAsked = new Set();
-  let _oreAskTimer = null;
-  const oreMapAt = (px, py, again) => {
-    const fact = profBook?.state?.open === true ? profBook.pixel(px, py) : null;
-    const k = `${px},${py}`;
-    if (!fact && profBook?.state?.open === true && gatherHost && !_oreAsked.has(k)) {
-      clearTimeout(_oreAskTimer);
-      _oreAskTimer = setTimeout(() => {
-        if (_oreAsked.has(k)) return;
-        _oreAsked.add(k);
-        gatherHost?.askPixels([[px, py]]).then(() => again?.(), () => {});
-      }, ORE_ASK_MS);
-    }
-    const surveyed = profBook?.state?.open === true && profBook.track('mining').specs?.[100] === SURVEYOR;   // MINE-PERKS
-    return oreMapTip({ climate: maps.getClimateIndex(px, py), region: maps.getRegionIndexAt(px, py), fact, surveyed });
-  };
+  const oreMapAt = (px, py) => oreMapTip({ climate: maps.getClimateIndex(px, py), region: maps.getRegionIndexAt(px, py) });
   /** ONE construction for the map, because G5 gave it a second opener
    *  and the dependency list is long enough that two copies would
    *  drift (the ONE CONSTRUCTION SEAM rule). U61: the DOOR now forks
@@ -19267,7 +19281,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       // MINE-PERKS (Professions-Arc 43): a Motherlode Sense's day's Motherlodes - each on its pixel from the day's start,
       // its ore and its hour (ui/lodeMapMark.js); none without the Sense, nor with the professions shut
       lodes: () => lodeMapMarksNow(),
-      witnessed: profBook ? witnessMapReader(profBook) : null,   // the witnessed tiles in view, online with the professions open; tiles, never a region at a time
+      witnessed: params.has('online') && profBook ? witnessMapReader(profBook) : null,   // the witnessed tiles in view, online with the professions open; tiles, never a region at a time
       pois: () => poiMapMarks(poiHost?.marks() ?? []),   // POI-2: the approved POIs that ask to be marked
       seaSites: () => seaSitesToMapMarks(harbourOffice.sites()),
       // HOME-VENDOR: the trader's waypoint - its town's pixel, the house's owner and the town, on both maps (ui/vendor/vendorMapMark.js)

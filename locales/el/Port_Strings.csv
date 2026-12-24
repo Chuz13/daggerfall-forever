@@ -9588,8 +9588,8 @@ prof.page.how.herbalism,"Press the use key at a patch of herbs in the wilderness
 prof.page.how.hunting,"With a Skinning Knife in your pack, you can skin a creature you killed. Hold the use key at the start of the line and drag the knife along it. Used from your hotbar or a quick slot, the knife is held for you: follow the line with your eyes. The carcass's list also lets you search it."
 prof.page.how.logging,"Press the use key at a tree in the wilderness. You need a Wood-Axe in your pack. Only some trees in each place can be felled each day. The axe can also be used from your hotbar or quick slots. Used from your pack, a tool only tells you where it can be used."
 prof.page.how.mining,"Press the use key at a vein of ore or a boulder in the wilderness, or at a vein in a dungeon. You need a Pick-Axe in your pack. The pick can also be used from your hotbar or quick slots. Used from your pack, a tool only tells you where it can be used."
-prof.page.how.miningGround,"Οι φλέβες δίνουν το πολύ Ασήμι μέχρι να μαζέψουν σε αυτό το έδαφος τρεις διαφορετικοί παίκτες, ο καθένας με λογαριασμό τουλάχιστον μίας εβδομάδας. Τότε μπορούν να εμφανιστούν Χρυσός, Πλατίνα και Μίθριλ στα βουνά, καθώς και το δικό μετάλλευμα της περιοχής. Οι βαθιές φλέβες στα μπουντρούμια μπορούν να δώσουν οποιοδήποτε από τα μεταλλεύματά τους, ανάμεσά τους Νάνικα Θραύσματα και Αδαμάντιο, σε κάθε μπουντρούμι· μόνο η Σεληνόπετρα ενός δασικού μπουντρουμιού περιμένει να μαζέψουν μέσα του τρεις παίκτες. Δείξτε ελεύθερο έδαφος στον παγκόσμιο χάρτη για να δείτε τι δίνουν οι φλέβες του και αν έχει ήδη επιβεβαιωθεί."
-prof.page.how.miningSurveyor,"As a {name}, you need no witnesses: your veins can give any ore the land holds. A region's own ore still needs the other players."
+prof.page.how.miningGround,Οι φλέβες δίνουν παντού τα μέταλλα του κλίματός τους. Τα σπάνια μεταλλεύματα εμφανίζονται μόνο στις περιοχές που φημίζονται γι' αυτά. Οι βαθιές φλέβες στα μπουντρούμια δίνουν οποιοδήποτε από τα μεταλλεύματά τους. Δείξτε έδαφος στον παγκόσμιο χάρτη για να δείτε τα μεταλλεύματά του.
+prof.page.how.miningSurveyor,"Ως {name}, βρίσκεις σπάνια μεταλλεύματα δύο φορές πιο συχνά στις φλέβες σου."
 prof.page.how.outfitting,"Η Ενδυμασία χρειάζεται αργαλειό: τα Καταστήματα Ρούχων και το σπίτι σου έχουν έναν. Κατεργάζεται τα τομάρια σε δέρμα, υφαίνει Ριζικούς έλικες σε Λινό και γνέθει γούνες σε Μαλλί. Φτιάχνει δερμάτινες πανοπλίες, ρούχα, χαλιά και ταπισερί. Οι Υφαντές πουλούν επίσης Λινό και Μαλλί."
 prof.page.how.smithing,"Smith at a forge: Weaponsmiths, Armorers and your home have one. It smelts ore into ingots; its anvil makes weapons, armor and tools, even from raw ore. Jewelry needs a jeweler's bench, in Pawn Shops, Gem Stores and your home."
 prof.page.jewel,"The Jeweler's Bench"
@@ -9754,7 +9754,7 @@ prof.page.unlocks.carpentry6,"Ironwood, Ghostwood: staves and bows"
 prof.page.unlocks.cooking1,"Hunter's Stew, Fisherman's Supper"
 prof.page.unlocks.cooking2,"Orchard Tart"
 prof.page.unlocks.cooking6,"Feast of the Hearth"
-prof.page.unlocks.fishing1,"Raw Fish in any water; extra fish from a school; a Pearl or a Slaughterfish at sea on witnessed ground; a trophy"
+prof.page.unlocks.fishing1,Ωμό ψάρι σε οποιοδήποτε νερό· επιπλέον ψάρι από κοπάδι· Μαύρο Μαργαριτάρι ή Slaughterfish στη θάλασσα· τρόπαιο
 prof.page.unlocks.herbalism1,"Common herbs, and the Basket's food"
 prof.page.unlocks.herbalism2,"Uncommon herbs"
 prof.page.unlocks.herbalism3,"Rare herbs"
@@ -13208,3 +13208,6 @@ features.dffOuterDungeonRerolls.d30,Κάθε 30 ημέρες
 dungeon.richness.rich,Λαμπυρίσματα ξεχασμένων νομισμάτων και ανέγγιχτα σεντούκια κρύβονται στη σκόνη μπροστά.
 dungeon.richness.poor,Φθαρμένες πλάκες και λεηλατημένες εσοχές δείχνουν πως τυμβωρύχοι έχουν ήδη αδειάσει αυτές τις αίθουσες.
 dungeon.lair.recallShifted,Τα περάσματα εδώ έχουν μετατοπιστεί από τότε που έθεσες το σημάδι σου· φτάνεις στην είσοδο.
+ore.tip.mainSource,Κύρια πηγή για {ores}
+ore.tip.rare,Σπάνιες φλέβες: {ores}
+ore.tip.rich,{land}: {n}× περισσότερες φλέβες
