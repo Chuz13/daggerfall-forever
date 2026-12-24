@@ -1106,13 +1106,19 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
             },
           }] : [];
           const hotspotRow = (() => {
-            const topic = hotspotIntelTopic?.();
+            const topic = hotspotIntelTopic?.({
+              npcSeed,
+              socialGroup: 0,
+              reactionTier: tierNow(),
+              isInnkeeper: /inn|tavern/i.test(String(_talkNpc?.buildingName ?? _talkNpc?.role ?? '')),
+              tone,
+            });
             if (!topic) return [];
             return [{
               topic: 'dff:dangerousLands',
               label: topic.label ?? t('hotspots.talk.topicLabel', 'Dangerous Lands'),
               legacy: {
-                hearsTone: false,
+                hearsTone: true,
                 question: () => topic.question ?? t('hotspots.talk.topicLabel', 'Dangerous Lands'),
                 answer: () => topic.answer?.() ?? '',
               },

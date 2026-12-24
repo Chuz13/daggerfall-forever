@@ -12994,3 +12994,30 @@ hotspots.hall.name,Elithall: {name}
 hotspots.hall.cleared,Elithall rensad: {name}!
 hotspots.colossus.spawned,En biomkoloss rör sig i närheten: {name}!
 hotspots.colossus.defeated,Biomkoloss besegrad: {name}!
+hotspots.threat.1,ryktet säger att vägarna där är värre än vanligt här i trakten
+hotspots.threat.2,till och med beväpnade karavaner tvekar innan de korsar den marken
+hotspots.threat.3,få resenärer återvänder från de trakterna utan ärr
+hotspots.threat.4,det är den dödligaste mark jag någonsin hört talas om
+hotspots.threat.crisis,hela bygden vilar under en mörk skugga där
+hotspots.enter.1,Luften tätnar nära {name}. Håll handen nära stålet.
+hotspots.enter.2,Du stiger in i {name}. Sägner varnar att värre än stråtrövare vandrar här.
+hotspots.enter.3,En kyla sänker sig över {name}. Bara de modiga eller desperata stannar länge.
+hotspots.enter.4,Du trampar på förbannad mark vid {name}. Döden lurar i varje skugga.
+hotspots.enter.crisis,En tung oro vilar över {name}. Olycka har drabbat detta land.
+hotspots.hud.t1,Oroliga marker
+hotspots.hud.t2,Farlig mark
+hotspots.hud.t3,Fruktat område
+hotspots.hud.t4,Förbannad mark
+hotspots.hud.crisis,Hemsökt land
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Ser jag ut som en spejare? Håll koll på vägarna själv.
+hotspots.npc.refuse.neutral,Jag har inte hört något anmärkningsvärt utanför murarna på sistone.
+hotspots.npc.refuse.polite,"Tyvärr har jag inga säkra rykten om fara i vildmarken, vän. Fråga en värdshusvärd."
+hotspots.npc.mark,Folk viskar om {name} åt {dir} — {threat}. Låt mig märka ut det på din karta.
+hotspots.npc.rumor,"Om du rider åt {dir}, akta dig nära {name} — {threat}. Jag kan inte peka ut det på pergament."
+hotspots.board.immersiveBody,Resenärer och spejare varnar för {name} åt {dir} — {threat}. Håll klingan redo.
+hotspots.discover.immersiveLog,Din karta har fått ett nytt märke: {name}.
+hotspots.hall.immersiveName,Djupa helgedomen i {name}
+hotspots.hall.immersiveCleared,Mörkret i {name} har brutits!
+hotspots.colossus.immersiveSpawned,Marken skälver — {colossus} stryker kring {name}!
+hotspots.colossus.immersiveDefeated,Väktaren av {name} har fällts!

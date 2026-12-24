@@ -27,6 +27,7 @@ import { getActiveCrises, CRISIS_TYPE } from './living/regionState.js';
 import { mwBestiaryOn, MW_BESTIARY_BY_ID } from './mwBestiary/mwBestiaryData.js';
 import { ENEMY_BASICS, isClassEnemyId } from '../characters/enemy/enemyBasics.js';
 import { wildHallFoes, wildHallKeeps } from './wild/wildDungeons.js';
+import { npcKnowsAboutItem, CHANCE_TO_REVEAL_LOCATION_ON_MAP } from './talk/talkTopics.js';
 import {
   HOTSPOT_SECTOR_PX,
   HOTSPOT_ROTATION_OPTIONS,
@@ -473,7 +474,7 @@ function materializePermanent(def, ctx = null) {
     hasColossus: def.hasColossus,
     biomeHint: def.biomeHint,
     name,
-    hallName: t('hotspots.hall.name', 'Elite Hall: {name}', { name }),
+    hallName: t('hotspots.hall.immersiveName', 'Deep Sanctum of {name}', { name }),
     seed: hash32(def.x | 0, def.y | 0, def.regionIndex, 42),
     discovered: isHotspotDiscovered(def.id),
     cleared: isHotspotHallCleared(def.id),
@@ -600,7 +601,7 @@ export function getActiveHotspotsFor(px, py, regionIndex, ctx = null) {
             hasColossus,
             biomeHint,
             name,
-            hallName: t('hotspots.hall.name', 'Elite Hall: {name}', { name }),
+            hallName: t('hotspots.hall.immersiveName', 'Deep Sanctum of {name}', { name }),
             seed,
             discovered: false,
             cleared: false,
@@ -785,6 +786,118 @@ export function pickBiomeColossus(hotspot, climateIndex = null) {
   };
 }
 
+// ── In-World Immersive Copy & Classic NPC Knowledge Roll ─────────────────────
+
+/**
+ * In-world atmospheric description of a hotspot's danger (never MMO tier labels).
+ * @param {number} effectiveTier
+ * @param {boolean} [isCrisis=false]
+ */
+export function immersiveThreatPhrase(effectiveTier, isCrisis = false) {
+  if (isCrisis) {
+    return t('hotspots.threat.crisis', 'the whole countryside lies under a dark shadow there');
+  }
+  const lvl = Math.max(1, Math.min(4, Math.round(effectiveTier || 1)));
+  if (lvl === 1) return t('hotspots.threat.1', 'word is the roads there are rougher than most hereabouts');
+  if (lvl === 2) return t('hotspots.threat.2', 'even armed caravans think twice before crossing that ground');
+  if (lvl === 3) return t('hotspots.threat.3', 'few travelers return from those parts without scars to tell of');
+  return t('hotspots.threat.4', 'it is the deadliest stretch of ground I have ever heard tell of');
+}
+
+/**
+ * Atmospheric notification line spoken when crossing into a hotspot.
+ * @param {ActiveHotspot} hs
+ */
+export function immersiveEntryLine(hs) {
+  if (hs.isCrisis) {
+    return t('hotspots.enter.crisis', 'A heavy dread hangs over {name}. Trouble grips these lands.', { name: hs.name });
+  }
+  const lvl = Math.max(1, Math.min(4, Math.round(hs.effectiveTier || 1)));
+  if (lvl === 1) return t('hotspots.enter.1', 'The air grows tense near {name}. Keep a hand near your steel.', { name: hs.name });
+  if (lvl === 2) return t('hotspots.enter.2', 'You enter {name}. Tales warn that worse things than bandits walk here.', { name: hs.name });
+  if (lvl === 3) return t('hotspots.enter.3', 'A chill settles over {name}. Only the bold or the desperate linger long.', { name: hs.name });
+  return t('hotspots.enter.4', 'You tread the cursed ground of {name}. Death watches from every shadow.', { name: hs.name });
+}
+
+/**
+ * Deterministic classic-style NPC conversation resolver for `"Dangerous Lands"`.
+ * Mirrors `whereIsAnswer` / `npcKnowsAboutItem` / `CHANCE_TO_REVEAL_LOCATION_ON_MAP`:
+ *  - Each NPC is deterministically bound to a single hotspot (spamming never farms the region).
+ *  - If `!knows`: refuses in-world by reaction tier (0=rude, 1=neutral, 2=polite).
+ *  - If `knows`: rolls against reveal chance (innkeepers/polite NPCs higher);
+ *    either marks the player's map OR gives a direction-only rumor.
+ *
+ * @param {{
+ *   npcSeed: number,
+ *   socialGroup?: number,
+ *   reactionTier?: number,
+ *   isInnkeeper?: boolean,
+ *   px: number,
+ *   py: number,
+ *   regionIndex: number,
+ *   ctx?: any,
+ *   nowMinutes?: number,
+ * }} args
+ */
+export function resolveNpcHotspotTalk({
+  npcSeed,
+  socialGroup = 0,
+  reactionTier = 1,
+  isInnkeeper = false,
+  px,
+  py,
+  regionIndex,
+  ctx = null,
+  nowMinutes = 0,
+}) {
+  const list = getActiveHotspotsFor(px, py, regionIndex, ctx);
+  if (!list.length) {
+    return { knows: false, revealed: false, hotspot: null, reply: t('hotspots.npc.refuse.neutral', "I've heard nothing of note beyond the walls lately.") };
+  }
+  const undiscovered = list.filter((h) => !_state.discovered[h.id]);
+  const pool = undiscovered.length ? undiscovered : list;
+  const pickIdx = hash32(npcSeed >>> 0, regionIndex, pool.length, 73) % pool.length;
+  const hs = pool[pickIdx];
+
+  const knows = isInnkeeper || npcKnowsAboutItem(npcSeed >>> 0, hs.seed >>> 0, socialGroup | 0, 0);
+  if (!knows) {
+    const rt = Math.max(0, Math.min(2, reactionTier | 0));
+    if (rt === 0) return { knows: false, revealed: false, hotspot: hs, reply: t('hotspots.npc.refuse.rude', "Do I look like a scout to you? Watch the roads yourself.") };
+    if (rt === 2) return { knows: false, revealed: false, hotspot: hs, reply: t('hotspots.npc.refuse.polite', "I'm afraid I've heard no reliable word of danger in the wilds, friend. Perhaps try an innkeeper.") };
+    return { knows: false, revealed: false, hotspot: hs, reply: t('hotspots.npc.refuse.neutral', "I've heard nothing of note beyond the walls lately.") };
+  }
+
+  const dir = cardinalDirection(px, py, hs.x, hs.y);
+  const threat = immersiveThreatPhrase(hs.effectiveTier, hs.isCrisis);
+  const revealChance = isInnkeeper ? 0.65 : reactionTier >= 2 ? 0.55 : CHANCE_TO_REVEAL_LOCATION_ON_MAP;
+  const roll = (hash32(npcSeed >>> 0, hs.seed >>> 0, 19, 91) % 1000) / 1000;
+  const shouldReveal = roll <= revealChance;
+
+  if (shouldReveal) {
+    discoverHotspot(hs, 'tavern', nowMinutes);
+    return {
+      knows: true,
+      revealed: true,
+      hotspot: hs,
+      reply: t('hotspots.npc.mark', 'Folk speak in hushed tones of {name} to the {dir} — {threat}. Here, let me mark it on your map.', {
+        name: hs.name,
+        dir,
+        threat,
+      }),
+    };
+  }
+  return {
+    knows: true,
+    revealed: false,
+    hotspot: hs,
+    reply: t('hotspots.npc.rumor', 'If you ride {dir}, mind yourself near {name} — {threat}. I cannot point to it on parchment, only tell you the road.', {
+      name: hs.name,
+      dir,
+      threat,
+    }),
+  };
+}
+
 // ── HUD Chip Helper ──────────────────────────────────────────────────────────
 
 /** @param {ActiveHotspot | null} hs */
@@ -797,25 +910,31 @@ export function getActiveHotspotHud() {
 }
 
 /**
- * Builds a lightweight HUD buff-chip descriptor while the player stands inside
- * an active hotspot (zero GPU/shader cost).
+ * Builds a lightweight HUD danger chip while the player stands inside
+ * an active hotspot (zero GPU/shader cost, in-world wording only).
  * @param {ActiveHotspot | null} [hs=_activeHudHotspot]
  */
 export function buildHotspotHudChip(hs = _activeHudHotspot) {
   if (!hs || riskHotspotsMode() === 'off') return null;
-  const roman = ['', 'I', 'II', 'III', 'IV'][hs.effectiveTier] ?? 'I';
   const name = hs.name;
+  const lvl = Math.max(1, Math.min(4, Math.round(hs.effectiveTier || 1)));
   const foot = hs.isCrisis
-    ? t('hotspots.hud.crisisFoot', 'Crisis · Tier {roman}', { roman })
-    : t('hotspots.hud.foot', 'Tier {roman}', { roman });
+    ? t('hotspots.hud.crisis', 'Stricken Ground')
+    : lvl === 1
+      ? t('hotspots.hud.t1', 'Unsettled Wilds')
+      : lvl === 2
+        ? t('hotspots.hud.t2', 'Perilous Ground')
+        : lvl === 3
+          ? t('hotspots.hud.t3', 'Dread Territory')
+          : t('hotspots.hud.t4', 'Forsaken Ground');
   return {
     active: true,
     id: hs.id,
     name,
     foot,
-    blink: Boolean(hs.isCrisis),
+    blink: Boolean(hs.isCrisis) || lvl >= 4,
     isCrisis: Boolean(hs.isCrisis),
-    tier: hs.effectiveTier,
-    say: t('hotspots.hud.aria', 'Risk Hotspot: {name}, Tier {roman}', { name, roman }),
+    tier: lvl,
+    say: t('hotspots.hud.immersiveAria', '{name} — {label}', { name, label: foot }),
   };
 }

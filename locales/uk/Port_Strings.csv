@@ -12994,3 +12994,30 @@ hotspots.hall.name,Елітна зала: {name}
 hotspots.hall.cleared,Елітну залу очищено: {name}!
 hotspots.colossus.spawned,Поблизу прокидається біомний Колос: {name}!
 hotspots.colossus.defeated,Біомного Колоса подолано: {name}!
+hotspots.threat.1,"кажуть, дороги там куди неспокійніші, ніж зазвичай в околицях"
+hotspots.threat.2,"навіть озброєні каравани тричі подумають, перш ніж ступити туди"
+hotspots.threat.3,рідкісний мандрівник повертається звідти без шрамів
+hotspots.threat.4,"це найзгубніше місце, про яке мені доводилося чути"
+hotspots.threat.crisis,уся округа там поринула в темну тінь
+hotspots.enter.1,Повітря біля {name} стає тривожним. Тримайте руку біля клинка.
+hotspots.enter.2,"Ви ступаєте в {name}. Подейкують, тут бродить дещо гірше за розбійників."
+hotspots.enter.3,Холод огортає {name}. Лише сміливці або відчайдухи затримуються тут надовго.
+hotspots.enter.4,Ви ступаєте на прокляту землю {name}. Смерть чатує в кожній тіні.
+hotspots.enter.crisis,Над {name} висить важке передчуття. Лихо скувало ці краї.
+hotspots.hud.t1,Неспокійні краї
+hotspots.hud.t2,Небезпечна земля
+hotspots.hud.t3,Грізні межі
+hotspots.hud.t4,Проклята земля
+hotspots.hud.crisis,Охоплені лихом
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,"Я тобі що, розвідник? Сам пильнуй дороги."
+hotspots.npc.refuse.neutral,Нічого вартого уваги з-поза стін я останнім часом не чув.
+hotspots.npc.refuse.polite,"Боюся, я не чув певної звістки про небезпеку в дикій місцевості, друже. Запитай корчмаря."
+hotspots.npc.mark,Люди пошепки говорять про {name} у напрямку {dir} — {threat}. Дай-но позначу на твоїй карті.
+hotspots.npc.rumor,"Якщо їхатимеш на {dir}, стережися біля {name} — {threat}. На пергаменті не покажу, знаю лише дорогу."
+hotspots.board.immersiveBody,Мандрівники й вартові попереджають про {name} у напрямку {dir} — {threat}. Тримай меч напоготові.
+hotspots.discover.immersiveLog,На вашій карті з’явилася нова позначка: {name}.
+hotspots.hall.immersiveName,Глибока святиня: {name}
+hotspots.hall.immersiveCleared,Темряву в глибинах {name} розвіяно!
+hotspots.colossus.immersiveSpawned,Земля тремтить — {colossus} нишпорить біля {name}!
+hotspots.colossus.immersiveDefeated,Охоронця {name} подолано!

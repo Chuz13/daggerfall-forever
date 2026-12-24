@@ -12994,3 +12994,30 @@ hotspots.hall.name,Elitezaal: {name}
 hotspots.hall.cleared,Elitezaal gezuiverd: {name}!
 hotspots.colossus.spawned,Een bioomkolos ontwaakt dichtbij: {name}!
 hotspots.colossus.defeated,Bioomkolos verslagen: {name}!
+hotspots.threat.1,men zegt dat de wegen daar ruiger zijn dan elders in de streek
+hotspots.threat.2,zelfs gewapende karavanen twijfelen voordat ze daar oversteken
+hotspots.threat.3,weinig reizigers keren zonder littekens uit die streken terug
+hotspots.threat.4,het is de dodelijkste streek waarover ik ooit heb gehoord
+hotspots.threat.crisis,het hele landschap ligt daar onder een duistere schaduw
+hotspots.enter.1,De lucht wordt gespannen bij {name}. Houd je hand bij het staal.
+hotspots.enter.2,Je betreedt {name}. Verhalen waarschuwen dat hier ergere dingen dan rovers ronddwalen.
+hotspots.enter.3,Een kou daalt neer over {name}. Alleen dapperen of wanhopigen blijven lang.
+hotspots.enter.4,Je betreedt de vervloekte grond van {name}. De dood loert in elke schaduw.
+hotspots.enter.crisis,Een zwaar onheil hangt over {name}. Ellende grijpt deze landen aan.
+hotspots.hud.t1,Onrustige wildernis
+hotspots.hud.t2,Gevaarlijke grond
+hotspots.hud.t3,Gevreesd gebied
+hotspots.hud.t4,Vervloekte grond
+hotspots.hud.crisis,Geteisterd land
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Lijk ik soms op een verkenner? Let zelf op de wegen.
+hotspots.npc.refuse.neutral,Ik heb de laatste tijd niets bijzonders van buiten de muren gehoord.
+hotspots.npc.refuse.polite,"Ik vrees dat ik geen betrouwbaar nieuws over gevaar in de wildernis heb, vriend. Vraag het een herbergier."
+hotspots.npc.mark,De mensen fluisteren over {name} in het {dir} — {threat}. Laat me het op je kaart aanstrepen.
+hotspots.npc.rumor,"Als je naar het {dir} rijdt, pas dan op bij {name} — {threat}. Ik kan het niet op perkament aanwijzen."
+hotspots.board.immersiveBody,Reizigers en verkenners waarschuwen voor {name} in het {dir} — {threat}. Houd je kling gereed.
+hotspots.discover.immersiveLog,Je kaart draagt een nieuw teken: {name}.
+hotspots.hall.immersiveName,Diep heiligdom van {name}
+hotspots.hall.immersiveCleared,De duisternis in {name} is gebroken!
+hotspots.colossus.immersiveSpawned,De aarde beeft — {colossus} sluipt door {name}!
+hotspots.colossus.immersiveDefeated,De wachter van {name} is geveld!

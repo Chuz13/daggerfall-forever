@@ -84,10 +84,9 @@ export function paintRiskHotspotsOverlay(ctx, view, hotspots, opts = {}) {
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    // Label when zoomed in enough
+    // Label when zoomed in enough (in-world name only — no MMO tier numbers)
     if (!far && view.scale >= 1.25 && h.name) {
-      const roman = ['', 'I', 'II', 'III', 'IV'][h.effectiveTier] ?? 'I';
-      const label = `${h.name} (${roman})`;
+      const label = h.name;
       ctx.font = 'bold 11px Georgia, serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';

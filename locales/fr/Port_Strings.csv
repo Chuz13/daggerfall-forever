@@ -12994,3 +12994,30 @@ hotspots.hall.name,Salle d’élite : {name}
 hotspots.hall.cleared,Salle d’élite nettoyée : {name} !
 hotspots.colossus.spawned,Un Colosse de biome s’éveille tout près : {name} !
 hotspots.colossus.defeated,Colosse de biome vaincu : {name} !
+hotspots.threat.1,on dit que les routes y sont plus rudes qu’ailleurs dans le coin
+hotspots.threat.2,même les caravanes armées hésitent à traverser ces terres
+hotspots.threat.3,rares sont les voyageurs qui en reviennent sans cicatrices
+hotspots.threat.4,c’est l’endroit le plus meurtrier dont j’aie jamais entendu parler
+hotspots.threat.crisis,toute la région y ploie sous une sombre menace
+hotspots.enter.1,L’air se tend près de {name}. Gardez la main proche de votre acier.
+hotspots.enter.2,Vous pénétrez dans {name}. On raconte que pire que des bandits y rôde.
+hotspots.enter.3,Un frisson couvre {name}. Seuls les braves ou les désespérés s’y attardent.
+hotspots.enter.4,Vous foulez la terre maudite de {name}. La mort guette dans chaque ombre.
+hotspots.enter.crisis,Une lourde angoisse pèse sur {name}. Le malheur frappe ces terres.
+hotspots.hud.t1,Terres agitées
+hotspots.hud.t2,Sol périlleux
+hotspots.hud.t3,Contrée redoutable
+hotspots.hud.t4,Terre maudite
+hotspots.hud.crisis,Terre éprouvée
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Est-ce que j’ai l’air d’un éclaireur ? Surveillez les routes vous-même.
+hotspots.npc.refuse.neutral,Je n’ai rien entendu de notable au-delà des remparts ces derniers temps.
+hotspots.npc.refuse.polite,"Je crains de n’avoir aucune nouvelle fiable de danger dehors, l’ami. Demandez donc à un aubergiste."
+hotspots.npc.mark,Les gens parlent à voix basse de {name} au {dir} — {threat}. Laissez-moi le marquer sur votre carte.
+hotspots.npc.rumor,"Si vous chevauchez vers {dir}, prenez garde près de {name} — {threat}. Je ne saurais le tracer sur parchemin."
+hotspots.board.immersiveBody,Voyageurs et guetteurs avertissent au sujet de {name} au {dir} — {threat}. Gardez votre lame à portée.
+hotspots.discover.immersiveLog,Votre carte porte une nouvelle marque : {name}.
+hotspots.hall.immersiveName,Sanctuaire profond de {name}
+hotspots.hall.immersiveCleared,Les ténèbres de {name} ont été brisées !
+hotspots.colossus.immersiveSpawned,La terre tremble — {colossus} hante {name} !
+hotspots.colossus.immersiveDefeated,Le gardien de {name} a été terrassé !

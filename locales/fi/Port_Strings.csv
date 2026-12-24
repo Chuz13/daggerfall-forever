@@ -12994,3 +12994,30 @@ hotspots.hall.name,Eliittisali: {name}
 hotspots.hall.cleared,Eliittisali puhdistettu: {name}!
 hotspots.colossus.spawned,Biomikolossi liikehtii lähistöllä: {name}!
 hotspots.colossus.defeated,Biomikolossi surmattu: {name}!
+hotspots.threat.1,"puhutaan, että tiet siellä ovat tavallista karumpia"
+hotspots.threat.2,jopa aseistetut karavaanit epäröivät ylittää tuota seutua
+hotspots.threat.3,harva matkaaja palaa noilta mailta ilman arpia
+hotspots.threat.4,"se on vaarallisin seutu, josta olen koskaan kuullut"
+hotspots.threat.crisis,koko seutu makaa synkän varjon alla
+hotspots.enter.1,Ilma käy kireäksi lähellä paikkaa {name}. Pidä käsi lähellä terää.
+hotspots.enter.2,"Astut alueelle {name}. Tarinat varoittavat, että täällä liikkuu rosvoja pahempaa."
+hotspots.enter.3,Kylmyys laskeutuu paikan {name} ylle. Vain rohkeat tai epätoivoiset viipyvät täällä.
+hotspots.enter.4,Astut paikan {name} kirotulle maalle. Kuolema vaanii jokaisesta varjosta.
+hotspots.enter.crisis,Raskas pelko leijuu paikan {name} yllä. Onnettomuus vaivaa näitä maita.
+hotspots.hud.t1,Levoton erämaa
+hotspots.hud.t2,Vaarallinen maa
+hotspots.hud.t3,Pelätty alue
+hotspots.hud.t4,Kirottu maa
+hotspots.hud.crisis,Kärsivä seutu
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Näytänkö muka tiedustelijalta? Vahdi teitä itse.
+hotspots.npc.refuse.neutral,En ole kuullut muurien ulkopuolelta mitään mainittavaa.
+hotspots.npc.refuse.polite,"Valitettavasti en ole kuullut luotettavia uutisia erämaan vaaroista, ystävä. Kysy majatalonpitäjältä."
+hotspots.npc.mark,Kansa kuiskii paikasta {name} suunnassa {dir} — {threat}. Annahan kun merkitsen sen kartallesi.
+hotspots.npc.rumor,"Jos ratsastat suuntaan {dir}, varo paikkaa {name} — {threat}. En osaa osoittaa sitä pergamentilta."
+hotspots.board.immersiveBody,Matkaajat ja tiedustelijat varoittavat paikasta {name} suunnassa {dir} — {threat}. Pidä miekka valmiina.
+hotspots.discover.immersiveLog,Kartallasi on uusi merkintä: {name}.
+hotspots.hall.immersiveName,Syvä pyhättö: {name}
+hotspots.hall.immersiveCleared,Pimeys paikan {name} sisällä on murrettu!
+hotspots.colossus.immersiveSpawned,Maa järisee — {colossus} vaanii paikassa {name}!
+hotspots.colossus.immersiveDefeated,Paikan {name} vartija on kaadettu!

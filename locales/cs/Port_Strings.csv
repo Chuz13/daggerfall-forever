@@ -12994,3 +12994,30 @@ hotspots.hall.name,Elitní sál: {name}
 hotspots.hall.cleared,Elitní sál vyčištěn: {name}!
 hotspots.colossus.spawned,Poblíž se probouzí biomový Kolos: {name}!
 hotspots.colossus.defeated,Biomový Kolos poražen: {name}!
+hotspots.threat.1,"říká se, že cesty tam jsou drsnější než jinde v okolí"
+hotspots.threat.2,"i ozbrojené karavany si dvakrát rozmyslí, než tudy projedou"
+hotspots.threat.3,jen málokterý pocestný se odtamtud vrátí bez jizev
+hotspots.threat.4,"je to nejnebezpečnější končina, o jaké jsem kdy slyšel"
+hotspots.threat.crisis,celý kraj tam leží pod temným stínem
+hotspots.enter.1,Vzduch kolem {name} houstne. Měj ruku blízko oceli.
+hotspots.enter.2,"Vstupuješ do {name}. Zvěsti varují, že tu chodí něco horšího než bandité."
+hotspots.enter.3,Chlad se snáší na {name}. Jen odvážní či zoufalí tu zůstanou dlouho.
+hotspots.enter.4,Kráčíš po prokleté půdě {name}. Smrt číhá v každém stínu.
+hotspots.enter.crisis,Nad {name} visí těžká předtucha. Zkáza svírá tyto kraje.
+hotspots.hud.t1,Neklidná divočina
+hotspots.hud.t2,Nebezpečná půda
+hotspots.hud.t3,Obávané území
+hotspots.hud.t4,Prokletá země
+hotspots.hud.crisis,Sužovaný kraj
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Vypadám snad jako zvěd? Hlídkej si cesty sám.
+hotspots.npc.refuse.neutral,V poslední době jsem za hradbami neslyšel nic zvláštního.
+hotspots.npc.refuse.polite,"Obávám se, že o nebezpečí v divočině nic spolehlivého nevím, příteli. Zkus hostinského."
+hotspots.npc.mark,Lidé šeptem mluví o {name} směrem {dir} — {threat}. Nech mě to označit na tvé mapě.
+hotspots.npc.rumor,"Pokud pojedeš na {dir}, dej si pozor u {name} — {threat}. Na pergamenu to neukážu."
+hotspots.board.immersiveBody,Pocestní i zvědové varují před {name} směrem {dir} — {threat}. Měj čepel připravenou.
+hotspots.discover.immersiveLog,Na tvé mapě přibyla nová značka: {name}.
+hotspots.hall.immersiveName,Hluboká svatyně: {name}
+hotspots.hall.immersiveCleared,Temnota v {name} byla zlomena!
+hotspots.colossus.immersiveSpawned,Země se chvěje — {colossus} obchází {name}!
+hotspots.colossus.immersiveDefeated,Strážce {name} byl sražen k zemi!

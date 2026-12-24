@@ -12994,3 +12994,30 @@ hotspots.hall.name,Đại sảnh Tinh nhuệ: {name}
 hotspots.hall.cleared,Đã dọn sạch Đại sảnh Tinh nhuệ: {name}!
 hotspots.colossus.spawned,Một Khổng lồ sinh cảnh đang thức giấc gần đây: {name}!
 hotspots.colossus.defeated,Đã hạ gục Khổng lồ sinh cảnh: {name}!
+hotspots.threat.1,nghe nói đường sá ngoài đó gian nan hơn thường lệ quanh đây nhiều
+hotspots.threat.2,ngay cả đoàn buôn có vũ trang cũng phải dè chừng khi băng qua
+hotspots.threat.3,hiếm lữ khách nào trở về từ chốn đó mà không mang vết sẹo
+hotspots.threat.4,đó là vùng đất chết chóc nhất mà ta từng nghe kể
+hotspots.threat.crisis,cả vùng đất nơi ấy đang chìm trong bóng tối nặng nề
+hotspots.enter.1,Không khí quanh {name} trở nên căng thẳng. Hãy giữ tay gần chuôi kiếm.
+hotspots.enter.2,Bạn bước vào {name}. Lời đồn cảnh báo còn thứ đáng sợ hơn thảo khấu lảng vảng nơi đây.
+hotspots.enter.3,Cái lạnh bao trùm lấy {name}. Chỉ kẻ gan dạ hoặc tuyệt vọng mới nán lại lâu.
+hotspots.enter.4,Bạn đặt chân lên vùng đất bị nguyền rủa của {name}. Thần chết rình rập từ mọi bóng râm.
+hotspots.enter.crisis,Nỗi kinh hoàng đè nặng lên {name}. Tai ương đang bủa vây mảnh đất này.
+hotspots.hud.t1,Miền hoang bất ổn
+hotspots.hud.t2,Vùng đất hiểm nguy
+hotspots.hud.t3,Miền kinh hoàng
+hotspots.hud.t4,Đất bị nguyền rủa
+hotspots.hud.crisis,Vùng đất tang thương
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Trông ta giống trinh sát lắm à? Tự mà canh đường đi.
+hotspots.npc.refuse.neutral,Dạo này ta chẳng nghe tin gì đáng chú ý bên ngoài tường thành cả.
+hotspots.npc.refuse.polite,"E là ta không có tin chắc chắn nào về hiểm nguy ngoài hoang dã đâu, bạn hiền. Thử hỏi chủ quán trọ xem."
+hotspots.npc.mark,Người ta thì thầm về {name} ở hướng {dir} — {threat}. Để ta đánh dấu lên bản đồ cho ngươi.
+hotspots.npc.rumor,"Nếu cưỡi ngựa về hướng {dir}, hãy cẩn thận gần {name} — {threat}. Ta không chỉ được trên giấy da đâu."
+hotspots.board.immersiveBody,Lữ khách và trinh sát cảnh báo về {name} ở hướng {dir} — {threat}. Hãy sẵn sàng lưỡi kiếm.
+hotspots.discover.immersiveLog,Bản đồ của bạn có thêm một dấu mới: {name}.
+hotspots.hall.immersiveName,Thánh điện sâu của {name}
+hotspots.hall.immersiveCleared,Bóng tối bên trong {name} đã bị phá tan!
+hotspots.colossus.immersiveSpawned,Mặt đất rung chuyển — {colossus} đang rình rập {name}!
+hotspots.colossus.immersiveDefeated,Kẻ canh giữ {name} đã bị hạ gục!

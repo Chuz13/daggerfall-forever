@@ -32,7 +32,12 @@ import {
   isColossusOnCooldown,
   markHotspotHallCleared,
   isHotspotHallCleared,
+  immersiveThreatPhrase,
+  immersiveEntryLine,
+  buildHotspotHudChip,
+  resolveNpcHotspotTalk,
 } from '../../src/systems/riskHotspots.js';
+import { formatRumourInput } from '../../src/ui/noticeWindow.js';
 import { bindBestiaryPrefReader, MW_BESTIARY_IDS } from '../../src/systems/mwBestiary/mwBestiaryData.js';
 import { MOBILE_TYPES } from '../../src/characters/mobile/mobileTypes.js';
 import { ENEMY_BASICS } from '../../src/characters/enemy/enemyBasics.js';
@@ -270,4 +275,48 @@ test('dff-settings-contract: all 4 hotspot settings are registered in combat/ene
     assert.equal(loc.tab.id, 'combat');
     assert.equal(loc.section.id, 'enemies');
   }
+});
+
+test('resolveNpcHotspotTalk is deterministic per NPC (no spam-farming) and uses in-world prose', () => {
+  resetHotspotState();
+  const ctx = {
+    gameDay: 5,
+    climateAt: () => CLIMATES.Woodlands,
+    regionAt: () => 17,
+    isWater: () => false,
+    isDry: () => true,
+    isNearTown: () => false,
+    activeCrises: [],
+  };
+  withPrefs({ mode: 'immersive', density: 'dense', rotation: '14' }, () => {
+    const r1 = resolveNpcHotspotTalk({ npcSeed: 123456, socialGroup: 0, reactionTier: 1, isInnkeeper: false, px: 180, py: 250, regionIndex: 17, ctx, nowMinutes: 100 });
+    const r2 = resolveNpcHotspotTalk({ npcSeed: 123456, socialGroup: 0, reactionTier: 1, isInnkeeper: false, px: 180, py: 250, regionIndex: 17, ctx, nowMinutes: 105 });
+    assert.equal(r1.knows, r2.knows);
+    assert.equal(r1.hotspot?.id, r2.hotspot?.id, 'same NPC must stay bound to the same hotspot');
+    assert.ok(!/Tier\s+[IVX0-9]|danger zone|Biome Colossus/i.test(r1.reply), `MMO jargon leaked into NPC reply: ${r1.reply}`);
+
+    // Verify innkeeper & refusal paths never leak MMO jargon
+    const inn = resolveNpcHotspotTalk({ npcSeed: 999111, socialGroup: 0, reactionTier: 2, isInnkeeper: true, px: 180, py: 250, regionIndex: 17, ctx, nowMinutes: 110 });
+    assert.equal(inn.knows, true);
+    assert.ok(!/Tier\s+[IVX0-9]|danger zone|Biome Colossus/i.test(inn.reply));
+  });
+});
+
+test('immersive copy contains zero MMO tier jargon and formatRumourInput parses RSC tokens', () => {
+  for (const lvl of [1, 2, 3, 4]) {
+    const phrase = immersiveThreatPhrase(lvl, false);
+    assert.ok(!/Tier\s+[IVX0-9]|danger zone|Elite Hall|Biome Colossus/i.test(phrase), phrase);
+    const chip = buildHotspotHudChip({ id: 'perm:test', name: 'Gloamwatch Barrow', effectiveTier: lvl, isCrisis: false });
+    assert.ok(chip && !/Tier\s+[IVX0-9]|danger zone/i.test(`${chip.foot} ${chip.say}`), JSON.stringify(chip));
+    const enter = immersiveEntryLine({ name: 'Gloamwatch Barrow', effectiveTier: lvl, isCrisis: false });
+    assert.ok(!/Tier\s+[IVX0-9]|danger zone|Elite Hall|Biome Colossus/i.test(enter), enter);
+  }
+
+  const parsed = formatRumourInput([
+    { type: 'text', text: 'A plague strikes Daggerfall.' },
+    { type: 'newLine' },
+    { type: 'text', text: 'Healers urge caution.' },
+  ]);
+  assert.deepEqual(parsed, ['A plague strikes Daggerfall.', 'Healers urge caution.']);
+  assert.ok(!parsed.join(' ').includes('[object Object]'));
 });

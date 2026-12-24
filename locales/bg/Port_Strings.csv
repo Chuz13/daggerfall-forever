@@ -12994,3 +12994,30 @@ hotspots.hall.name,Елитна зала: {name}
 hotspots.hall.cleared,Елитната зала е прочистена: {name}!
 hotspots.colossus.spawned,Наблизо се пробужда биомен Колос: {name}!
 hotspots.colossus.defeated,Биомният Колос е победен: {name}!
+hotspots.threat.1,"казват, че пътищата там са по-сурови от обичайното наоколо"
+hotspots.threat.2,"дори въоръжените кервани се замислят два пъти, преди да минат оттам"
+hotspots.threat.3,малко пътници се връщат от тези земи без белези
+hotspots.threat.4,"това е най-смъртоносното място, за което съм чувал"
+hotspots.threat.crisis,цялата околност там лежи под тъмна сянка
+hotspots.enter.1,Въздухът край {name} натежава. Дръж ръката си близо до стоманата.
+hotspots.enter.2,"Влизаш в {name}. Разказите предупреждават, че тук бродят по-страшни неща от разбойници."
+hotspots.enter.3,Студ обгръща {name}. Само смелите или отчаяните се задържат дълго.
+hotspots.enter.4,Стъпваш по прокълнатата земя на {name}. Смъртта дебне от всяка сянка.
+hotspots.enter.crisis,Тежко предчувствие тегне над {name}. Беда е обхванала тези земи.
+hotspots.hud.t1,Неспокойни пущинаци
+hotspots.hud.t2,Опасна земя
+hotspots.hud.t3,Страшна област
+hotspots.hud.t4,Прокълната земя
+hotspots.hud.crisis,Поразена земя
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Да не ти приличам на разузнавач? Пази си сам пътищата.
+hotspots.npc.refuse.neutral,Напоследък не съм чул нищо особено отвъд стените.
+hotspots.npc.refuse.polite,"Боя се, че нямам сигурни вести за опасности из пущинаците, приятелю. Питай ханджията."
+hotspots.npc.mark,Хората шепнат за {name} на {dir} — {threat}. Нека го отбележа на картата ти.
+hotspots.npc.rumor,"Ако тръгнеш на {dir}, пази се край {name} — {threat}. Не мога да го посоча на пергамент."
+hotspots.board.immersiveBody,Пътници и съгледвачи предупреждават за {name} на {dir} — {threat}. Дръж меча си готов.
+hotspots.discover.immersiveLog,На картата ти се появи нов знак: {name}.
+hotspots.hall.immersiveName,Дълбоко светилище: {name}
+hotspots.hall.immersiveCleared,Мракът в {name} бе разбит!
+hotspots.colossus.immersiveSpawned,Земята трепери — {colossus} дебне край {name}!
+hotspots.colossus.immersiveDefeated,Пазителят на {name} бе повален!

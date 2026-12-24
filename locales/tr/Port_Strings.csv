@@ -12994,3 +12994,30 @@ hotspots.hall.name,Elit Salon: {name}
 hotspots.hall.cleared,Elit Salon temizlendi: {name}!
 hotspots.colossus.spawned,Yakınlarda bir Biyom Devi uyanıyor: {name}!
 hotspots.colossus.defeated,Biyom Devi alt edildi: {name}!
+hotspots.threat.1,oralarda yolların buralardan çok daha çetin olduğu söyleniyor
+hotspots.threat.2,silahlı kervanlar bile oradan geçmeden önce iki kez düşünür
+hotspots.threat.3,o diyarlardan yarasız dönen yolcu pek azdır
+hotspots.threat.4,duyduğum en ölümcül toprak parçasıdır
+hotspots.threat.crisis,orada bütün kır karanlık bir gölge altında yatıyor
+hotspots.enter.1,{name} yakınında hava ağırlaşıyor. Eliniz kılıcınıza yakın dursun.
+hotspots.enter.2,{name} topraklarına giriyorsunuz. Efsaneler burada haydutlardan daha kötü şeylerin dolaştığını söyler.
+hotspots.enter.3,{name} üzerine bir ürperti çöküyor. Yalnızca cesurlar ya da çaresizler burada uzun kalır.
+hotspots.enter.4,{name} topraklarının lanetli zeminine basıyorsunuz. Ölüm her gölgeden gözetliyor.
+hotspots.enter.crisis,{name} üzerinde ağır bir korku var. Bu toprakları bela sarmış.
+hotspots.hud.t1,Huzursuz Yaban
+hotspots.hud.t2,Tehlikeli Toprak
+hotspots.hud.t3,Korkulu Bölge
+hotspots.hud.t4,Lanetli Toprak
+hotspots.hud.crisis,Vurulmuş Toprak
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Gözcüye mi benziyorum? Yolları kendin kolla.
+hotspots.npc.refuse.neutral,Son zamanlarda surların dışından kayda değer bir şey duymadım.
+hotspots.npc.refuse.polite,"Korkarım yabandaki tehlikelere dair güvenilir bir haberim yok, dostum. Bir hancıya sor."
+hotspots.npc.mark,Halk {dir} yönündeki {name} hakkında fısıldaşıyor — {threat}. Dur haritana işaretleyeyim.
+hotspots.npc.rumor,{dir} yönüne sürersen {name} yakınında dikkatli ol — {threat}. Parşömende gösteremem.
+hotspots.board.immersiveBody,Yolcular ve gözcüler {dir} yönündeki {name} için uyarıyor — {threat}. Kılıcını hazır tut.
+hotspots.discover.immersiveLog,Haritanızda yeni bir işaret belirdi: {name}.
+hotspots.hall.immersiveName,{name} Derin Mabedi
+hotspots.hall.immersiveCleared,{name} içindeki karanlık kırıldı!
+hotspots.colossus.immersiveSpawned,"Yer sarsılıyor — {colossus}, {name} civarında kol geziyor!"
+hotspots.colossus.immersiveDefeated,{name} muhafızı yere serildi!

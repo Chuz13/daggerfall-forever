@@ -12994,3 +12994,30 @@ hotspots.hall.name,정예 전당: {name}
 hotspots.hall.cleared,정예 전당 소탕 완료: {name}!
 hotspots.colossus.spawned,근처에서 바이옴 거신이 깨어납니다: {name}!
 hotspots.colossus.defeated,바이옴 거신 처치: {name}!
+hotspots.threat.1,그쪽 길은 이 근방보다 훨씬 험하다는 소문이 있소
+hotspots.threat.2,무장한 대상들조차 그 땅을 건너길 망설인다오
+hotspots.threat.3,흉터 없이 돌아오는 여행자가 드문 곳이지
+hotspots.threat.4,내가 들어본 곳 중 가장 목숨을 잃기 쉬운 땅이라오
+hotspots.threat.crisis,그 일대 전체가 어두운 그림자 아래 놓여 있소
+hotspots.enter.1,{name} 근처의 공기가 팽팽해집니다. 검에서 손을 떼지 마십시오.
+hotspots.enter.2,{name}에 들어섰습니다. 산적보다 더 끔찍한 것들이 배회한다고 전해집니다.
+hotspots.enter.3,한기가 {name}을 감쌉니다. 대담하거나 절박한 자만이 오래 머뭅니다.
+hotspots.enter.4,저주받은 땅 {name}을 밟고 있습니다. 모든 그림자에서 죽음이 지켜봅니다.
+hotspots.enter.crisis,무거운 불길함이 {name}을 덮고 있습니다. 재앙이 이 땅을 옭아맵니다.
+hotspots.hud.t1,불안한 황야
+hotspots.hud.t2,위험한 땅
+hotspots.hud.t3,두려운 지대
+hotspots.hud.t4,저주받은 땅
+hotspots.hud.crisis,피폐한 땅
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,내가 정찰병처럼 보이오? 길은 직접 살피시오.
+hotspots.npc.refuse.neutral,요즘 성벽 밖에서 들려온 별다른 소식은 없소.
+hotspots.npc.refuse.polite,미안하지만 황야의 위험에 대한 확실한 소식은 듣지 못했소. 여관 주인에게 물어보구려.
+hotspots.npc.mark,사람들이 {dir} 쪽의 {name}을 두고 수군거린다오 — {threat}. 지도에 표시해 주겠소.
+hotspots.npc.rumor,{dir} 쪽으로 간다면 {name} 근처를 조심하시오 — {threat}. 양피지 위로는 가리키지 못하오.
+hotspots.board.immersiveBody,여행자와 정찰병들이 {dir} 쪽의 {name}을 경고합니다 — {threat}. 칼을 가까이 두십시오.
+hotspots.discover.immersiveLog,지도에 새로운 표식이 새겨졌습니다: {name}.
+hotspots.hall.immersiveName,{name}의 깊은 성소
+hotspots.hall.immersiveCleared,{name}의 어둠이 무너졌습니다!
+hotspots.colossus.immersiveSpawned,대지가 흔들립니다 — {colossus}가 {name}을 배회합니다!
+hotspots.colossus.immersiveDefeated,{name}의 수호자가 쓰러졌습니다!

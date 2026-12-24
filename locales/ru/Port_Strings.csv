@@ -12994,3 +12994,30 @@ hotspots.hall.name,Элитный зал: {name}
 hotspots.hall.cleared,Элитный зал зачищен: {name}!
 hotspots.colossus.spawned,Поблизости пробуждается биомный Колосс: {name}!
 hotspots.colossus.defeated,Биомный Колосс повержен: {name}!
+hotspots.threat.1,"говорят, дороги там куда неспокойнее, чем обычно в округе"
+hotspots.threat.2,"даже вооружённые караваны трижды подумают, прежде чем ступить туда"
+hotspots.threat.3,редкий путник возвращается из тех мест без шрамов
+hotspots.threat.4,"это самое гиблое место, о котором мне доводилось слышать"
+hotspots.threat.crisis,вся округа там погрузилась в тяжёлую тень
+hotspots.enter.1,Воздух у {name} становится тревожным. Держите руку ближе к клинку.
+hotspots.enter.2,"Вы вступаете в {name}. Говорят, здесь бродит кое-что похуже разбойников."
+hotspots.enter.3,Холод спускается на {name}. Лишь смельчаки да отчаянные задерживаются здесь надолго.
+hotspots.enter.4,Вы ступаете на проклятую землю {name}. Смерть следит из каждой тени.
+hotspots.enter.crisis,Над {name} висит мрачное предчувствие. Беда охватила эти края.
+hotspots.hud.t1,Неспокойные земли
+hotspots.hud.t2,Опасный край
+hotspots.hud.t3,Грозные пределы
+hotspots.hud.t4,Проклятая земля
+hotspots.hud.crisis,Мрачная беда
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,"Я тебе что, разведчик? Сам за дорогами гляди."
+hotspots.npc.refuse.neutral,Ничего стоящего из-за стен я в последнее время не слышал.
+hotspots.npc.refuse.polite,"Боюсь, у меня нет верных вестей об опасности в округе, друг. Попробуй спросить трактирщика."
+hotspots.npc.mark,Люди вполголоса говорят о {name} на направлении {dir} — {threat}. Дай-ка отмечу это на твоей карте.
+hotspots.npc.rumor,"Поедешь на {dir} — поберегись у {name}: {threat}. На пергаменте не покажу, знаю лишь дорогу."
+hotspots.board.immersiveBody,Путники и дозорные предупреждают о {name} на направлении {dir} — {threat}. Держи клинок наготове.
+hotspots.discover.immersiveLog,На вашей карте появилась новая отметка: {name}.
+hotspots.hall.immersiveName,Глубокое святилище: {name}
+hotspots.hall.immersiveCleared,Тьма в недрах {name} повержена!
+hotspots.colossus.immersiveSpawned,Земля содрогается — {colossus} рыщет у {name}!
+hotspots.colossus.immersiveDefeated,Страж {name} повержен!

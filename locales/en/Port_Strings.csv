@@ -12994,3 +12994,30 @@ hotspots.hall.name,Elite Hall: {name}
 hotspots.hall.cleared,Elite Hall cleared: {name}!
 hotspots.colossus.spawned,A Biome Colossus stirs nearby: {name}!
 hotspots.colossus.defeated,Biome Colossus slain: {name}!
+hotspots.threat.1,word is the roads there are rougher than most hereabouts
+hotspots.threat.2,even armed caravans think twice before crossing that ground
+hotspots.threat.3,few travelers return from those parts without scars to tell of
+hotspots.threat.4,it is the deadliest stretch of ground I have ever heard tell of
+hotspots.threat.crisis,the whole countryside lies under a dark shadow there
+hotspots.enter.1,The air grows tense near {name}. Keep a hand near your steel.
+hotspots.enter.2,You enter {name}. Tales warn that worse things than bandits walk here.
+hotspots.enter.3,A chill settles over {name}. Only the bold or the desperate linger long.
+hotspots.enter.4,You tread the cursed ground of {name}. Death watches from every shadow.
+hotspots.enter.crisis,A heavy dread hangs over {name}. Trouble grips these lands.
+hotspots.hud.t1,Unsettled Wilds
+hotspots.hud.t2,Perilous Ground
+hotspots.hud.t3,Dread Territory
+hotspots.hud.t4,Forsaken Ground
+hotspots.hud.crisis,Stricken Ground
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Do I look like a scout to you? Watch the roads yourself.
+hotspots.npc.refuse.neutral,I've heard nothing of note beyond the walls lately.
+hotspots.npc.refuse.polite,"I'm afraid I've heard no reliable word of danger in the wilds, friend. Perhaps try an innkeeper."
+hotspots.npc.mark,"Folk speak in hushed tones of {name} to the {dir} — {threat}. Here, let me mark it on your map."
+hotspots.npc.rumor,"If you ride {dir}, mind yourself near {name} — {threat}. I cannot point to it on parchment, only tell you the road."
+hotspots.board.immersiveBody,Travelers and scouts warn of {name} to the {dir} — {threat}. Keep your blade close if you ride that way.
+hotspots.discover.immersiveLog,Your map bears a new mark: {name}.
+hotspots.hall.immersiveName,Deep Sanctum of {name}
+hotspots.hall.immersiveCleared,The darkness within {name} has been broken!
+hotspots.colossus.immersiveSpawned,The earth trembles — {colossus} stalks {name}!
+hotspots.colossus.immersiveDefeated,The guardian of {name} has been laid low!

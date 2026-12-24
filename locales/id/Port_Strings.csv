@@ -12994,3 +12994,30 @@ hotspots.hall.name,Aula Elit: {name}
 hotspots.hall.cleared,Aula Elit dibersihkan: {name}!
 hotspots.colossus.spawned,Kolosus Bioma bergerak di dekat sini: {name}!
 hotspots.colossus.defeated,Kolosus Bioma dikalahkan: {name}!
+hotspots.threat.1,kabarnya jalanan di sana jauh lebih keras daripada biasanya di sekitar sini
+hotspots.threat.2,bahkan kafilah bersenjata pun berpikir dua kali sebelum melintas
+hotspots.threat.3,jarang ada pengelana kembali dari sana tanpa bekas luka
+hotspots.threat.4,itu adalah tempat paling mematikan yang pernah kudengar
+hotspots.threat.crisis,seluruh daerah di sana diselimuti bayangan gelap
+hotspots.enter.1,Udara terasa tegang di dekat {name}. Dekatkan tanganmu pada baja.
+hotspots.enter.2,Kamu memasuki {name}. Kisah memperingatkan ada hal yang lebih buruk dari bandit di sini.
+hotspots.enter.3,Hawa dingin menyelimuti {name}. Hanya yang berani atau nekat bertahan lama.
+hotspots.enter.4,Kamu menjejak tanah terkutuk {name}. Kematian mengintai dari setiap bayangan.
+hotspots.enter.crisis,Rasa takut berat menggantung di atas {name}. Bencana mencengkeram tanah ini.
+hotspots.hud.t1,Rimba Gelisah
+hotspots.hud.t2,Tanah Berbahaya
+hotspots.hud.t3,Wilayah Mencekam
+hotspots.hud.t4,Tanah Terkutuk
+hotspots.hud.crisis,Tanah Terlanda
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Apakah aku tampak seperti pengintai? Awasi jalanan sendiri.
+hotspots.npc.refuse.neutral,Aku tak mendengar kabar berarti dari balik tembok akhir-akhir ini.
+hotspots.npc.refuse.polite,"Maaf, aku tak punya kabar pasti tentang bahaya di alam liar, kawan. Coba tanya pemilik penginapan."
+hotspots.npc.mark,Orang-orang berbisik soal {name} di arah {dir} — {threat}. Biar kutandai di petamu.
+hotspots.npc.rumor,"Jika berkuda ke {dir}, hati-hati di dekat {name} — {threat}. Aku tak bisa menunjukkannya di perkamen."
+hotspots.board.immersiveBody,Pengelana dan pengintai memperingatkan tentang {name} di arah {dir} — {threat}. Siapkan pedangmu.
+hotspots.discover.immersiveLog,Petamu kini memiliki tanda baru: {name}.
+hotspots.hall.immersiveName,Tempat Suci Dalam {name}
+hotspots.hall.immersiveCleared,Kegelapan di dalam {name} telah dipatahkan!
+hotspots.colossus.immersiveSpawned,Tanah bergetar — {colossus} mengintai {name}!
+hotspots.colossus.immersiveDefeated,Penjaga {name} telah ditumbangkan!

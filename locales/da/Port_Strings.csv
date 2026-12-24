@@ -12994,3 +12994,30 @@ hotspots.hall.name,Elitehal: {name}
 hotspots.hall.cleared,Elitehal ryddet: {name}!
 hotspots.colossus.spawned,En biomkolos rører på sig nær: {name}!
 hotspots.colossus.defeated,Biomkolos besejret: {name}!
+hotspots.threat.1,"folk siger, at vejene der er mere barske end normalt heromkring"
+hotspots.threat.2,"selv bevæbnede karavaner tænker sig om to gange, før de krydser der"
+hotspots.threat.3,få rejsende vender tilbage fra de egne uden ar
+hotspots.threat.4,"det er den mest dødbringende strækning, jeg nogensinde har hørt om"
+hotspots.threat.crisis,hele egnen ligger under en mørk skygge der
+hotspots.enter.1,Luften bliver anspændt nær {name}. Hold hånden tæt på stålet.
+hotspots.enter.2,"Du træder ind i {name}. Historier advarer om, at værre end banditter går her."
+hotspots.enter.3,En kulde lægger sig over {name}. Kun de modige eller desperate bliver længe.
+hotspots.enter.4,Du betræder {name}s forbandede jord. Døden lurer i enhver skygge.
+hotspots.enter.crisis,En tung uro hviler over {name}. Ulykke har ramt disse egne.
+hotspots.hud.t1,Uroligt vildnis
+hotspots.hud.t2,Farlig grund
+hotspots.hud.t3,Frygtet område
+hotspots.hud.t4,Forbandet jord
+hotspots.hud.crisis,Plaget land
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Ligner jeg en spejder? Hold selv øje med vejene.
+hotspots.npc.refuse.neutral,Jeg har ikke hørt noget nævneværdigt uden for murene på det seneste.
+hotspots.npc.refuse.polite,"Jeg er bange for, at jeg ikke har pålidelige nyheder om fare derude, ven. Prøv en kroejer."
+hotspots.npc.mark,Folk hvisker om {name} mod {dir} — {threat}. Lad mig sætte et mærke på dit kort.
+hotspots.npc.rumor,"Hvis du rider mod {dir}, så pas på nær {name} — {threat}. Jeg kan ikke pege på det på pergament."
+hotspots.board.immersiveBody,Rejsende og spejdere advarer om {name} mod {dir} — {threat}. Hold klingen klar.
+hotspots.discover.immersiveLog,Dit kort har fået et nyt mærke: {name}.
+hotspots.hall.immersiveName,Dybe helligdom i {name}
+hotspots.hall.immersiveCleared,Mørket i {name} er blevet brudt!
+hotspots.colossus.immersiveSpawned,Jorden skælver — {colossus} hærger {name}!
+hotspots.colossus.immersiveDefeated,Vogteren af {name} er blevet fældet!

@@ -12994,3 +12994,30 @@ hotspots.hall.name,Elite-Halle: {name}
 hotspots.hall.cleared,Elite-Halle gesäubert: {name}!
 hotspots.colossus.spawned,Ein Biom-Koloss regt sich in der Nähe: {name}!
 hotspots.colossus.defeated,Biom-Koloss erschlagen: {name}!
+hotspots.threat.1,"es heißt, die Straßen dort seien rauer als sonst hier in der Gegend"
+hotspots.threat.2,"selbst bewaffnete Karawanen überlegen zweimal, bevor sie dorthin ziehen"
+hotspots.threat.3,nur wenige Reisende kehren ohne Narben von dort zurück
+hotspots.threat.4,"es ist der tödlichste Landstrich, von dem ich je gehört habe"
+hotspots.threat.crisis,das ganze Umland liegt dort unter einem dunklen Schatten
+hotspots.enter.1,Die Luft bei {name} wird schwer. Haltet die Hand nahe am Stahl.
+hotspots.enter.2,"Ihr betretet {name}. Geschichten warnen, dass hier Schlimmeres als Banditen umgeht."
+hotspots.enter.3,Kälte legt sich über {name}. Nur Mutige oder Verzweifelte verweilen hier lange.
+hotspots.enter.4,Ihr betretet den verfluchten Boden von {name}. Der Tod lauert in jedem Schatten.
+hotspots.enter.crisis,Ein dunkles Omen liegt über {name}. Unheil sucht diese Lande heim.
+hotspots.hud.t1,Unruhige Wildnis
+hotspots.hud.t2,Gefährliches Land
+hotspots.hud.t3,Schreckensgebiet
+hotspots.hud.t4,Verlassener Boden
+hotspots.hud.crisis,Heimgesuchtes Land
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Sehe ich aus wie ein Späher? Passt selbst auf den Straßen auf.
+hotspots.npc.refuse.neutral,Ich habe in letzter Zeit nichts Bemerkenswertes jenseits der Mauern gehört.
+hotspots.npc.refuse.polite,"Ich fürchte, ich habe keine verlässliche Kunde von Gefahren in der Wildnis, Freund. Fragt vielleicht einen Wirt."
+hotspots.npc.mark,Die Leute flüstern von {name} im {dir} — {threat}. Lasst es mich auf Eurer Karte markieren.
+hotspots.npc.rumor,"Wenn Ihr nach {dir} reitet, gebt nahe {name} acht — {threat}. Auf Pergament kann ich es Euch nicht zeigen."
+hotspots.board.immersiveBody,Reisende und Späher warnen vor {name} im {dir} — {threat}. Haltet Eure Klinge bereit.
+hotspots.discover.immersiveLog,Eure Karte trägt eine neue Markierung: {name}.
+hotspots.hall.immersiveName,Tiefes Heiligtum von {name}
+hotspots.hall.immersiveCleared,Die Finsternis in {name} wurde gebrochen!
+hotspots.colossus.immersiveSpawned,Die Erde bebt — {colossus} streift durch {name}!
+hotspots.colossus.immersiveDefeated,Der Wächter von {name} wurde bezwungen!

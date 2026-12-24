@@ -12994,3 +12994,30 @@ hotspots.hall.name,Ελίτ Αίθουσα: {name}
 hotspots.hall.cleared,Η Ελίτ Αίθουσα εκκαθαρίστηκε: {name}!
 hotspots.colossus.spawned,Ένας Κολοσσός βιώματος ξυπνά κοντά: {name}!
 hotspots.colossus.defeated,Ο Κολοσσός βιώματος ηττήθηκε: {name}!
+hotspots.threat.1,"λένε πως οι δρόμοι εκεί είναι πιο άγριοι από ό,τι συνήθως στην περιοχή"
+hotspots.threat.2,ακόμη και τα ένοπλα καραβάνια το σκέφτονται διπλά πριν περάσουν
+hotspots.threat.3,λίγοι ταξιδιώτες επιστρέφουν από εκείνα τα μέρη χωρίς ουλές
+hotspots.threat.4,είναι η πιο θανατηφόρα περιοχή που έχω ακούσει ποτέ
+hotspots.threat.crisis,ολόκληρη η ύπαιθρος εκεί κείτεται κάτω από σκοτεινή σκιά
+hotspots.enter.1,Ο αέρας βαραίνει κοντά στο {name}. Κράτα το χέρι κοντά στο ατσάλι.
+hotspots.enter.2,Μπαίνεις στο {name}. Οι θρύλοι προειδοποιούν πως εδώ τριγυρνούν χειρότερα από ληστές.
+hotspots.enter.3,Ένα ρίγος σκεπάζει το {name}. Μόνο οι γενναίοι ή απελπισμένοι μένουν πολύ.
+hotspots.enter.4,Πατάς το καταραμένο χώμα του {name}. Ο θάνατος παραφυλά σε κάθε σκιά.
+hotspots.enter.crisis,Βαρύς φόβος πλανάται πάνω από το {name}. Συμφορά πλήττει αυτά τα εδάφη.
+hotspots.hud.t1,Ανήσυχη ερημιά
+hotspots.hud.t2,Επικίνδυνο έδαφος
+hotspots.hud.t3,Φοβερή περιοχή
+hotspots.hud.t4,Καταραμένο έδαφος
+hotspots.hud.crisis,Πληγωμένη γη
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Σου μοιάζω για ανιχνευτής; Πρόσεχε μόνος σου τους δρόμους.
+hotspots.npc.refuse.neutral,Δεν άκουσα τίποτα αξιοσημείωτο πέρα από τα τείχη τελευταία.
+hotspots.npc.refuse.polite,"Φοβάμαι πως δεν έχω έγκυρα νέα για κινδύνους στην ερημιά, φίλε. Ρώτα έναν πανδοχέα."
+hotspots.npc.mark,Ο κόσμος ψιθυρίζει για το {name} προς {dir} — {threat}. Άσε με να το σημειώσω στον χάρτη σου.
+hotspots.npc.rumor,"Αν πας προς {dir}, πρόσεχε κοντά στο {name} — {threat}. Δεν μπορώ να το δείξω σε περγαμηνή."
+hotspots.board.immersiveBody,Ταξιδιώτες και ανιχνευτές προειδοποιούν για το {name} προς {dir} — {threat}. Κράτα το ξίφος έτοιμο.
+hotspots.discover.immersiveLog,Ο χάρτης σου φέρει ένα νέο σημάδι: {name}.
+hotspots.hall.immersiveName,Βαθύ ιερό του {name}
+hotspots.hall.immersiveCleared,Το σκοτάδι μέσα στο {name} έσπασε!
+hotspots.colossus.immersiveSpawned,Η γη τρέμει — {colossus} παραμονεύει στο {name}!
+hotspots.colossus.immersiveDefeated,Ο φρουρός του {name} έπεσε!

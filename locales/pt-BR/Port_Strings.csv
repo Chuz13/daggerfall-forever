@@ -12994,3 +12994,30 @@ hotspots.hall.name,Salão de elite: {name}
 hotspots.hall.cleared,Salão de elite limpo: {name}!
 hotspots.colossus.spawned,Um Colosso de bioma se ergue por perto: {name}!
 hotspots.colossus.defeated,Colosso de bioma derrotado: {name}!
+hotspots.threat.1,dizem que as estradas lá são mais ásperas que o comum por aqui
+hotspots.threat.2,até caravanas armadas pensam duas vezes antes de cruzar aquelas terras
+hotspots.threat.3,poucos viajantes voltam de lá sem cicatrizes para contar história
+hotspots.threat.4,é o trecho mais mortal de que já ouvi falar
+hotspots.threat.crisis,toda a região jaz sob uma sombra escura ali
+hotspots.enter.1,O ar fica tenso perto de {name}. Mantenha a mão perto do aço.
+hotspots.enter.2,Você entra em {name}. Dizem que coisas piores que bandidos rondam aqui.
+hotspots.enter.3,Um calafrio toma {name}. Só os corajosos ou desesperados ficam por perto.
+hotspots.enter.4,Você pisa no solo amaldiçoado de {name}. A morte espreita em cada sombra.
+hotspots.enter.crisis,Um presságio sombrio paira sobre {name}. O infortúnio assola estas terras.
+hotspots.hud.t1,Terras inquietas
+hotspots.hud.t2,Solo perigoso
+hotspots.hud.t3,Território temido
+hotspots.hud.t4,Terra amaldiçoada
+hotspots.hud.crisis,Terra assolada
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Eu pareço algum batedor? Vigie as estradas você mesmo.
+hotspots.npc.refuse.neutral,Não ouvi nada digno de nota além das muralhas ultimamente.
+hotspots.npc.refuse.polite,"Receio não ter notícias confiáveis de perigos nos ermos, amigo. Tente um estalajadeiro."
+hotspots.npc.mark,O povo sussurra sobre {name} ao {dir} — {threat}. Deixe-me marcar no seu mapa.
+hotspots.npc.rumor,"Se seguir ao {dir}, tenha cuidado perto de {name} — {threat}. Não sei apontar no pergaminho."
+hotspots.board.immersiveBody,Viajantes e batedores alertam sobre {name} ao {dir} — {threat}. Mantenha a lâmina pronta.
+hotspots.discover.immersiveLog,Seu mapa recebeu uma nova marca: {name}.
+hotspots.hall.immersiveName,Santuário profundo de {name}
+hotspots.hall.immersiveCleared,A escuridão em {name} foi quebrada!
+hotspots.colossus.immersiveSpawned,A terra treme — {colossus} ronda {name}!
+hotspots.colossus.immersiveDefeated,O guardião de {name} foi abatido!

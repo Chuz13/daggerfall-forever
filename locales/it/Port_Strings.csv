@@ -12994,3 +12994,30 @@ hotspots.hall.name,Sala d’élite: {name}
 hotspots.hall.cleared,Sala d’élite ripulita: {name}!
 hotspots.colossus.spawned,Un Colosso del bioma si desta nei pressi: {name}!
 hotspots.colossus.defeated,Colosso del bioma sconfitto: {name}!
+hotspots.threat.1,si dice che le strade laggiù siano più aspre che altrove nei dintorni
+hotspots.threat.2,perfino le carovane armate ci pensano due volte prima di passare di lì
+hotspots.threat.3,pochi viandanti tornano da quelle terre senza cicatrici
+hotspots.threat.4,è il luogo più letale di cui io abbia mai sentito parlare
+hotspots.threat.crisis,tutta la regione giace sotto un’ombra oscura
+hotspots.enter.1,L’aria si fa tesa vicino a {name}. Tieni la mano pronta sull’acciaio.
+hotspots.enter.2,Entri in {name}. Si racconta che qui si aggiri ben peggio dei banditi.
+hotspots.enter.3,Un brivido avvolge {name}. Solo gli audaci o i disperati vi si trattengono.
+hotspots.enter.4,Calpesti il suolo maledetto di {name}. La morte veglia da ogni ombra.
+hotspots.enter.crisis,Un cupo presagio grava su {name}. La sventura stringe queste terre.
+hotspots.hud.t1,Terre inquiete
+hotspots.hud.t2,Suolo insidioso
+hotspots.hud.t3,Territorio temuto
+hotspots.hud.t4,Terra maledetta
+hotspots.hud.crisis,Terra colpita
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Ti sembro forse uno scout? Controlla tu le strade.
+hotspots.npc.refuse.neutral,Non ho sentito nulla di rilevante oltre le mura di recente.
+hotspots.npc.refuse.polite,"Temo di non avere voci affidabili su pericoli nelle terre selvagge, amico. Prova con un oste."
+hotspots.npc.mark,La gente sussurra di {name} a {dir} — {threat}. Lascia che te lo segni sulla mappa.
+hotspots.npc.rumor,"Se cavalchi verso {dir}, fa’ attenzione vicino a {name} — {threat}. Non saprei indicarlo su pergamena."
+hotspots.board.immersiveBody,Viandanti ed esploratori avvertono di {name} a {dir} — {threat}. Tieni stretta la lama.
+hotspots.discover.immersiveLog,La tua mappa reca un nuovo segno: {name}.
+hotspots.hall.immersiveName,Santuario profondo di {name}
+hotspots.hall.immersiveCleared,Le tenebre di {name} sono state spezzate!
+hotspots.colossus.immersiveSpawned,La terra trema — {colossus} si aggira presso {name}!
+hotspots.colossus.immersiveDefeated,Il guardiano di {name} è stato abbattuto!

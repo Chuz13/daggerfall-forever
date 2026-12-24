@@ -12994,3 +12994,30 @@ hotspots.hall.name,Elitarna Sala: {name}
 hotspots.hall.cleared,Elitarna Sala oczyszczona: {name}!
 hotspots.colossus.spawned,W pobliżu budzi się Kolos biomu: {name}!
 hotspots.colossus.defeated,Kolos biomu pokonany: {name}!
+hotspots.threat.1,"mówią, że drogi tam są bardziej niebezpieczne niż zwykle w okolicy"
+hotspots.threat.2,"nawet uzbrojone karawany wahają się, zanim tamtędy przejadą"
+hotspots.threat.3,mało który wędrowiec wraca stamtąd bez blizn
+hotspots.threat.4,"to najbardziej zabójcze miejsce, o jakim kiedykolwiek słyszałem"
+hotspots.threat.crisis,cała okolica pogrążyła się tam w mrocznym cieniu
+hotspots.enter.1,Powietrze wokół {name} gęstnieje. Trzymaj dłoń blisko stali.
+hotspots.enter.2,"Wkraczasz do {name}. Opowieści ostrzegają, że krąży tu coś gorszego niż bandyci."
+hotspots.enter.3,Chłód spowija {name}. Tylko śmiałkowie lub zdesperowani zostają tu na długo.
+hotspots.enter.4,Stąpasz po przeklętej ziemi {name}. Śmierć czai się w każdym cieniu.
+hotspots.enter.crisis,Nad {name} wisi ciężkie fatum. Niedola ogarnęła te ziemie.
+hotspots.hud.t1,Niespokojne ostępy
+hotspots.hud.t2,Niebezpieczny grunt
+hotspots.hud.t3,Groźne ziemie
+hotspots.hud.t4,Przeklęta ziemia
+hotspots.hud.crisis,Dotknięte klęską
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Wyglądam na zwiadowcę? Sam pilnuj dróg.
+hotspots.npc.refuse.neutral,Ostatnio nie słyszałem nic wartego uwagi za murami.
+hotspots.npc.refuse.polite,"Obawiam się, że nie mam pewnych wieści o zagrożeniach w dziczy, przyjacielu. Zapytaj karczmarza."
+hotspots.npc.mark,"Ludzie szepczą o {name} na kierunku {dir} — {threat}. Pozwól, że zaznaczę to na twojej mapie."
+hotspots.npc.rumor,"Jeśli pojedziesz na {dir}, uważaj w pobliżu {name} — {threat}. Nie wskażę tego na pergaminie."
+hotspots.board.immersiveBody,Wędrowcy i zwiadowcy ostrzegają przed {name} na kierunku {dir} — {threat}. Miej broń w pogotowiu.
+hotspots.discover.immersiveLog,Na twojej mapie pojawił się nowy znak: {name}.
+hotspots.hall.immersiveName,Głębokie sanktuarium: {name}
+hotspots.hall.immersiveCleared,Mrok w {name} został złamany!
+hotspots.colossus.immersiveSpawned,Ziemia drży — {colossus} krąży wokół {name}!
+hotspots.colossus.immersiveDefeated,Strażnik {name} został powalony!
