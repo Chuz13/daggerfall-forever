@@ -1648,7 +1648,11 @@ export function mountNoticeBoard(host, deps) {
     if (c.isNew) foot.append(el('span', 'notice-new', 'new'));
     li.append(foot, el('span', 'notice-seal', ''));
     const open = () => {
-      try { c.onOpen?.(); } catch { /* optional card open hook */ }
+      try {
+        c.onOpen?.();
+      } catch {
+        /* optional card open hook */
+      }
       reading = c;
       view = 'read';
       word = null;
@@ -1760,7 +1764,11 @@ export function mountNoticeBoard(host, deps) {
     li.append(el('h4', null, `<${n.guild.tag}> ${n.guild.name}`), el('p', 'notice-snippet', n.subject));
     li.append(el('div', 'notice-foot', `- ${n.from}`), el('span', 'notice-seal', ''));
     const open = () => {
-      try { c.onOpen?.(); } catch { /* optional card open hook */ }
+      try {
+        c.onOpen?.();
+      } catch {
+        /* optional card open hook */
+      }
       reading = c;
       view = 'read';
       word = null;

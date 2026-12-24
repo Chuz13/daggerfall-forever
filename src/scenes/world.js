@@ -371,7 +371,8 @@ import { freePull } from '../systems/travel/freePull.js';   // OW-FREE-STRAIGHT,
 import { createGrantHost } from './grantHost.js';   // GRANT2-GRANT4: the spawn grants - my stands' and my reading of others' (bible/11-Multiplayer/Spawn-Grants.md)
 import { wireOwnerClock } from './ownerCatchUp.js';   // OWNER-CLOCK: my foes' steps on the clock their frames carry, and the street's kept to my frame's pace while anyone else is in my room
 import { createBootStart } from './bootStartHost.js';   // HOST-SPLIT: the boot's start, moved out of bootWorld
-import { isProvinceRegion, BAY_REGION_COUNT, theatreOfRegion } from '../formats/mapsTables.js';   // BAY-LEFT-B: a province's region the quest layer's table (the talk's Regional rows)
+import { isProvinceRegion, BAY_REGION_COUNT, theatreOfRegion, regionOfTheatre } from '../formats/mapsTables.js';   // BAY-LEFT-B: a province's region the quest layer's table (the talk's Regional rows)
+import { theatreAt } from '../world/worldWide/worldGrid.js';
 import { createCraftWritHost } from './craftWritHost.js';   // CRAFT-WRITS: the Work tab's crafting writs, handed over from the pack
 import { createSeasonBook } from './seasonBookHost.js';   // SEASON-BOOK: the laurel's boards, asked while its window is open
 import { rollNoticeDoors } from './rollNoticeHost.js';   // SEAT-WORDS / STANDING-WORDS: what the Roll's tracker says
@@ -3296,7 +3297,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     const now = Date.now();
     if (now - _hotspotFrameAt < 500) return;
     _hotspotFrameAt = now;
-    if (modes?.mode !== 'exterior' || inLocation()) {
+    if (modes?.mode !== 'exterior' || _musicInLocationRect()) {
       if (_lastHotspotHudId !== null) { _lastHotspotHudId = null; setActiveHotspotHud(null); }
       return;
     }
@@ -3354,7 +3355,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       }
       if (!exteriorFoes.foes.includes(f)) _activeHotspotColossi.delete(id);
     }
-    if (modes?.mode !== 'exterior' || inLocation() || playerEntity.health <= 0) return;
+    if (modes?.mode !== 'exterior' || _musicInLocationRect() || playerEntity.health <= 0) return;
     const orig = playerTravelOrigin();
     if (!orig) return;
     const reg = _questRegionIndex();
@@ -3437,7 +3438,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     spawnColossus: async () => {
       if (params.has('online') || riskHotspotsMode() === 'off') return 'Risk Hotspots are off or online.';
-      if (modes?.mode !== 'exterior' || inLocation()) return 'Step outdoors first to spawn a Biome Colossus.';
+      if (modes?.mode !== 'exterior' || _musicInLocationRect()) return 'Step outdoors first to spawn a Biome Colossus.';
       const orig = playerTravelOrigin();
       if (!orig) return 'No player position.';
       const reg = _questRegionIndex();
