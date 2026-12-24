@@ -336,3 +336,20 @@ test('immersive copy contains zero MMO tier jargon and formatRumourInput parses 
   assert.deepEqual(parsed, ['A plague strikes Daggerfall.', 'Healers urge caution.']);
   assert.ok(!parsed.join(' ').includes('[object Object]'));
 });
+
+test('hotspot_tp routes asynchronously through teleportTo and _teleportToPixel exits travelView and guards finite pos', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { hostText } = await import('../hostText.mjs');
+  const cmdSrc = readFileSync(new URL('../../src/systems/consoleCommands.js', import.meta.url), 'utf8');
+  assert.match(cmdSrc, /'hotspot_tp',[\s\S]*?async \(args = \[\]\) => \{[\s\S]*?return await _hotspotRt\.teleport\(target\);/);
+
+  const w = hostText('src/scenes/world.js');
+  const tpBlock = w.match(/registerHotspotRuntime\(\{[\s\S]*?teleport:\s*async \(target\) => \{[\s\S]*?spawnColossus:/);
+  assert.ok(tpBlock, 'hotspot runtime teleport must be async');
+  assert.match(tpBlock[0], /await teleportTo\(pick, \{ zoneFree: true \}\)/);
+  assert.doesNotMatch(tpBlock[0], /_teleportToPixel\?\.\(/);
+
+  assert.match(w, /if \(travelView && \(travelView\.active \|\| travelView\.state !== 'off'\)\) \{\s*travelView\.exit\('door', true\);\s*setFlatLean\(0\);\s*\}/);
+  assert.match(w, /if \(!pos \|\| !Number\.isFinite\(pos\[0\]\) \|\| !Number\.isFinite\(pos\[1\]\) \|\| !Number\.isFinite\(pos\[2\]\)\)/);
+  assert.match(w, /cam\.pos = walkMode \? \[\.\.\.player\.eyeAt\(\)\] : \[pos\[0\], pos\[1\] \+ 40, pos\[2\]\];/);
+});

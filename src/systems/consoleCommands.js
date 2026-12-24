@@ -6694,11 +6694,11 @@ registerCommand(
   'hotspot_tp',
   'Teleport to an active Risk Hotspot by index or id/slug: hotspot_tp <index|slug>',
   'hotspot_tp <index|slug>',
-  (args = []) => {
+  async (args = []) => {
     if (!_hotspotRt?.teleport) return 'Risk Hotspots runtime unavailable (load into world first).';
     const target = String(args[0] ?? '').trim();
     if (!target) return 'Usage: hotspot_tp <index|slug>';
-    return _hotspotRt.teleport(target);
+    return await _hotspotRt.teleport(target);
   },
 );
 

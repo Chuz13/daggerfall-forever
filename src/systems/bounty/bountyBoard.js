@@ -589,6 +589,67 @@ export function questBoardIndices(boards) {
   return out;
 }
 
+/**
+ * Pairs Bounty Boards and Notice Boards per city gate so every gate with two boards
+ * always offers one Bounty Board and one Notice Board (regardless of block order,
+ * rotation AABB jitter, or opposite-gate X alignment). Falls back to
+ * `questBoardIndices(boards)` when no valid gates are provided; any gate with a
+ * single board joins the unattached pool, which is split deterministically by
+ * `(box[0], box[2], box[1])`.
+ * @param {Array<{box:number[]}>} boards pixel-local boxes, [minX, minY, minZ, maxX, maxY, maxZ]
+ * @param {Array<{entry?:{_box?:number[]}, box?:number[], local?:number[]}>} [gates]
+ * @param {number} [maxGateDist]
+ * @returns {Set<number>} the indices into `boards` that are bounty boards
+ */
+export function pairedGateBountyIndices(boards, gates = [], maxGateDist = 90) {
+  const out = new Set();
+  if (!Array.isArray(boards) || boards.length < 2) return out;
+  /** @type {Array<[number, number]>} */
+  const gateCenters = [];
+  for (const g of Array.isArray(gates) ? gates : []) {
+    const box = g?.entry?._box ?? g?.box;
+    if (Array.isArray(box) && box.length >= 6 && Number.isFinite(box[0]) && Number.isFinite(box[2]) && Number.isFinite(box[3]) && Number.isFinite(box[5])) {
+      gateCenters.push([(box[0] + box[3]) / 2, (box[2] + box[5]) / 2]);
+    } else if (g?.local && g.local.length >= 15 && Number.isFinite(g.local[12]) && Number.isFinite(g.local[14])) {
+      gateCenters.push([g.local[12], g.local[14]]);
+    }
+  }
+  if (!gateCenters.length) return questBoardIndices(boards);
+  const buckets = gateCenters.map(() => /** @type {Array<[number[], number]>} */ ([]));
+  /** @type {Array<[number[], number]>} */
+  const unattached = [];
+  for (let i = 0; i < boards.length; i++) {
+    const box = boards[i]?.box;
+    if (!Array.isArray(box) || box.length < 6 || !Number.isFinite(box[0]) || !Number.isFinite(box[2]) || !Number.isFinite(box[3]) || !Number.isFinite(box[5])) continue;
+    const bx = (box[0] + box[3]) / 2;
+    const bz = (box[2] + box[5]) / 2;
+    let bestG = -1;
+    let bestD = Infinity;
+    for (let g = 0; g < gateCenters.length; g++) {
+      const d = Math.hypot(bx - gateCenters[g][0], bz - gateCenters[g][1]);
+      if (d < bestD) { bestD = d; bestG = g; }
+    }
+    if (bestG >= 0 && bestD <= maxGateDist) buckets[bestG].push([box, i]);
+    else unattached.push([box, i]);
+  }
+  const sortBucket = (list) => list.sort(([a], [b]) => (a[0] - b[0]) || (a[2] - b[2]) || (a[1] - b[1]));
+  const takeHalf = (list) => {
+    sortBucket(list);
+    const want = Math.floor(list.length / 2);
+    let taken = 0;
+    for (let k = 0; k < list.length && taken < want; k += 2) {
+      out.add(list[k][1]);
+      taken++;
+    }
+  };
+  for (const b of buckets) {
+    if (b.length >= 2) takeHalf(b);
+    else if (b.length === 1) unattached.push(b[0]);
+  }
+  if (unattached.length > 1) takeHalf(unattached);
+  return out;
+}
+
 /** THE RUMOUR BOARD NEAREST THE TOWN'S MIDDLE: of the boards questBoardIndices left, the one nearest `centre` (the
  *  town's middle on the ground, [x, z]), the first by position on a tie or with no centre - the board the siege field
  *  takes for its Market (systems/siegeField.js). ONE-BOARD (2026-10-06) made it the town's one Notice Board online;

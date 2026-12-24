@@ -3298,7 +3298,17 @@ export async function bootWorld(canvas, renderer, params, status) {
     const px = orig?.x ?? 0;
     const py = orig?.y ?? 0;
     const reg = _questRegionIndex();
-    const list = getAllMapHotspots(px, py, reg, hotspotWorldCtx());
+    const ctx = hotspotWorldCtx();
+    const curCycle = hotspotCycleOf(ctx.gameDay);
+    if (curCycle !== _lastHotspotCycle) {
+      _lastHotspotCycle = curCycle;
+      const active = getActiveHotspotsFor(px, py, reg, ctx);
+      const activeDyn = new Set(active.filter((h) => h.isDynamic).map((h) => h.id));
+      pruneHotspotState(activeDyn, _insideHotspotHallId, worldMinutes());
+      const activeKeys = new Set(active.filter((h) => h.hasHall).map((h) => `${h.x},${h.y}`));
+      hotspotHalls.evictStale(activeKeys, _insideHotspotHallKey);
+    }
+    const list = getAllMapHotspots(px, py, reg, ctx);
     const digest = list.map((h) => `${h.id}@${h.x},${h.y}:${h.discovered ? 1 : 0}${h.cleared ? 1 : 0}`).join(';');
     return { list, sig: `${riskHotspotsMode()}|${digest}` };
   };
@@ -3307,40 +3317,44 @@ export async function bootWorld(canvas, renderer, params, status) {
       if (_lastHotspotHudId !== null) { _lastHotspotHudId = null; setActiveHotspotHud(null); }
       return;
     }
+    if (worldMoveBusy()) return;
     const now = Date.now();
     if (now - _hotspotFrameAt < 500) return;
     _hotspotFrameAt = now;
-    if (modes?.mode !== 'exterior' || _isPlayerInTownStrict()) {
-      if (_lastHotspotHudId !== null) { _lastHotspotHudId = null; setActiveHotspotHud(null); }
-      return;
-    }
     const orig = playerTravelOrigin();
     if (!orig) return;
     const reg = _questRegionIndex();
     const ctx = hotspotWorldCtx();
+    const curCycle = hotspotCycleOf(ctx.gameDay);
+    if (curCycle !== _lastHotspotCycle) {
+      _lastHotspotCycle = curCycle;
+      const active = getActiveHotspotsFor(orig.x, orig.y, reg, ctx);
+      const activeDyn = new Set(active.filter((h) => h.isDynamic).map((h) => h.id));
+      pruneHotspotState(activeDyn, _insideHotspotHallId, worldMinutes());
+      const activeKeys = new Set(active.filter((h) => h.hasHall).map((h) => `${h.x},${h.y}`));
+      hotspotHalls.evictStale(activeKeys, _insideHotspotHallKey);
+    }
+    if (modes?.mode !== 'exterior' || _isPlayerInTownStrict()) {
+      if (_lastHotspotHudId !== null) { _lastHotspotHudId = null; setActiveHotspotHud(null); }
+      return;
+    }
     const hs = hotspotAtPixel(orig.x, orig.y, reg, ctx);
     const nextId = hs?.id ?? null;
-    const curCycle = hotspotCycleOf(ctx.gameDay);
-    if (nextId !== _lastHotspotHudId || curCycle !== _lastHotspotCycle) {
-      const idChanged = nextId !== _lastHotspotHudId;
+    if (nextId !== _lastHotspotHudId) {
       _lastHotspotHudId = nextId;
-      _lastHotspotCycle = curCycle;
       setActiveHotspotHud(hs);
-      if (hs && idChanged) {
+      if (hs) {
         const isNew = discoverHotspot(hs, 'enter', worldMinutes());
         const msg = immersiveEntryLine(hs);
         townTalk?.say?.(msg);
         setMidScreenText?.(msg, 5);
         if (isNew) saveSoon?.changed?.();
       }
-      const activeDyn = new Set(getActiveHotspotsFor(orig.x, orig.y, reg, ctx).filter((h) => h.isDynamic).map((h) => h.id));
-      pruneHotspotState(activeDyn, _insideHotspotHallId, worldMinutes());
-      const activeKeys = new Set(getActiveHotspotsFor(orig.x, orig.y, reg, ctx).filter((h) => h.hasHall).map((h) => `${h.x},${h.y}`));
-      hotspotHalls.evictStale(activeKeys, _insideHotspotHallKey);
     }
   };
   const hotspotColossiFrame = () => {
     if (params.has('online') || riskHotspotsMode() === 'off') return;
+    if (worldMoveBusy()) return;
     const now = Date.now();
     if (now - _hotspotColossiAt < 500) return;
     _hotspotColossiAt = now;
@@ -3436,7 +3450,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       const hs = revealNearbyHotspot('console', reg);
       return hs ? `Revealed: ${hs.name} (${hs.x},${hs.y}) Tier ${hs.effectiveTier}` : 'No undiscovered hotspots in current region/sector.';
     },
-    teleport: (target) => {
+    teleport: async (target) => {
       const orig = playerTravelOrigin();
       const px = orig?.x ?? 0;
       const py = orig?.y ?? 0;
@@ -3446,15 +3460,24 @@ export async function bootWorld(canvas, renderer, params, status) {
       const hs = idx >= 0
         ? list[idx]
         : list.find((h) => h.id === target || h.slug === target || h.id.includes(target) || h.name.toLowerCase().includes(target.toLowerCase()));
+      let tx, ty, label, suffix = '';
       if (hs) {
-        _teleportToPixel?.(hs.x, hs.y);
-        return `Teleported to ${hs.name} (${hs.x},${hs.y}) Tier ${hs.effectiveTier}.`;
+        tx = hs.x; ty = hs.y; label = hs.name; suffix = ` Tier ${hs.effectiveTier}`;
+      } else {
+        const perm = PERMANENT_HOTSPOTS.find((p) => p.id === target || p.slug === target || p.slug.includes(target) || p.fallbackName.toLowerCase().includes(target.toLowerCase()));
+        if (!perm) return `Hotspot "${target}" not found. Run 'hotspots' to list active entries.`;
+        const raw = permanentRawCoords(perm);
+        tx = Math.round(raw.x); ty = Math.round(raw.y); label = perm.fallbackName;
       }
-      const perm = PERMANENT_HOTSPOTS.find((p) => p.id === target || p.slug === target || p.slug.includes(target) || p.fallbackName.toLowerCase().includes(target.toLowerCase()));
-      if (!perm) return `Hotspot "${target}" not found. Run 'hotspots' to list active entries.`;
-      const raw = permanentRawCoords(perm);
-      _teleportToPixel?.(Math.round(raw.x), Math.round(raw.y));
-      return `Teleported to ${perm.fallbackName} (${Math.round(raw.x)},${Math.round(raw.y)}).`;
+      const pick = { pixel: { x: tx, y: ty }, name: label };
+      hudFade.smashHUDToBlack();
+      let ok = false;
+      try {
+        ok = await teleportTo(pick, { zoneFree: true });
+      } finally {
+        if (!ok) hudFade.clearFade();
+      }
+      return ok ? `Teleported to ${label} (${tx},${ty})${suffix}.` : `Teleport busy or refused for ${label} (${tx},${ty}).`;
     },
     spawnColossus: async () => {
       if (params.has('online') || riskHotspotsMode() === 'off') return 'Risk Hotspots are off or online.';
@@ -3465,7 +3488,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       const list = getActiveHotspotsFor(orig.x, orig.y, reg, hotspotWorldCtx());
       const hs = list.find((h) => h.hasColossus) ?? list[0] ?? { id: 'console:colossus', name: 'Test Colossus', effectiveTier: 3, regionIndex: reg, biomeHint: 'mountain' };
       const feet = player.feetAt();
-      const fwd = player.forward ? player.forward() : [0, 0, 1];
+      const fwd = [Math.sin(cam.yaw), 0, Math.cos(cam.yaw)];
       const tx = feet[0] + (fwd[0] || 0) * 25;
       const tz = feet[2] + (fwd[2] || 1) * 25;
       const ty = Number.isFinite(heightAt(tx, tz)) ? heightAt(tx, tz) : feet[1];
@@ -3483,17 +3506,20 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
   });
   registerModSaveData(HOTSPOT_SAVE_VENDOR, {
-    newSaveData: () => { resetHotspotState(); _lastHotspotHudId = null; return getHotspotSaveData(); },
+    newSaveData: () => { resetHotspotState(); _lastHotspotHudId = null; _lastHotspotCycle = -1; _hotspotFrameAt = 0; _hotspotColossiAt = 0; hotspotHalls.evictStale(null, null); return getHotspotSaveData(); },
     getSaveData: () => getHotspotSaveData(),
-    restoreSaveData: (r) => { restoreHotspotSaveData(r); _lastHotspotHudId = null; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; },
-    newGame: () => { resetHotspotState(); _lastHotspotHudId = null; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; },
+    restoreSaveData: (r) => { restoreHotspotSaveData(r); _lastHotspotHudId = null; _lastHotspotCycle = -1; _hotspotFrameAt = 0; _hotspotColossiAt = 0; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; hotspotHalls.evictStale(null, null); },
+    newGame: () => { resetHotspotState(); _lastHotspotHudId = null; _lastHotspotCycle = -1; _hotspotFrameAt = 0; _hotspotColossiAt = 0; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; hotspotHalls.evictStale(null, null); },
   });
-  registerPlayerRestoreHook(() => { clearRuntimeHotspotRefs(); _lastHotspotHudId = null; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; });
+  registerPlayerRestoreHook(() => { clearRuntimeHotspotRefs(); _lastHotspotHudId = null; _lastHotspotCycle = -1; _hotspotFrameAt = 0; _hotspotColossiAt = 0; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; hotspotHalls.evictStale(null, null); });
   registerRoadIntelHotspotHook((regIdx) => { revealNearbyHotspot('roadIntel', regIdx); });
   for (const _hpKey of [HOTSPOT_PREF_MODE, HOTSPOT_PREF_DENSITY, HOTSPOT_PREF_ROTATION]) {
     addPrefListener(_hpKey, () => {
       clearHotspotCaches();
       _lastHotspotHudId = null;
+      _lastHotspotCycle = -1;
+      _hotspotFrameAt = 0;
+      _hotspotColossiAt = 0;
       if (riskHotspotsMode() === 'off') { setActiveHotspotHud(null); hotspotHalls.evictStale(null, _insideHotspotHallKey); }
     });
   }
@@ -15856,6 +15882,10 @@ export async function bootWorld(canvas, renderer, params, status) {
     // landing to the new place.
     cameraRecoiler.reset();
     climbFeel.reset();   // AUDIT CLIMB-ARC F6: no climb's turn or cue rides a teleport
+    if (travelView && (travelView.active || travelView.state !== 'off')) {
+      travelView.exit('door', true);
+      setFlatLean(0);
+    }
     // AUDIT CAPTAIN'S SEA G2/P7: a pixel this game does not stream lands where the world stands - before the helm's word
     const unstreamed = _streamedLanding(px, py);
     if (unstreamed) { px = unstreamed.px; py = unstreamed.py; localPos = null; resolveArrival = null; }
@@ -16001,8 +16031,9 @@ export async function bootWorld(canvas, renderer, params, status) {
     // coordinates, and the respawn, Recall, a quest's teleport and the cemetery all leave a dungeon for here
     const eye = walkMode ? player.pos : cam.pos;
     if (!(eye[0] >= 0 && eye[0] < TERRAIN_SIZE && eye[2] >= 0 && eye[2] < TERRAIN_SIZE)) {
-      if (walkMode) player.spawn(TERRAIN_SIZE / 2, player.pos[1], TERRAIN_SIZE / 2);
-      cam.pos = walkMode ? player.eyeAt() : [TERRAIN_SIZE / 2, cam.pos[1], TERRAIN_SIZE / 2];
+      const safeY = Number.isFinite(player.pos[1]) ? player.pos[1] : 0;
+      if (walkMode) player.spawn(TERRAIN_SIZE / 2, safeY, TERRAIN_SIZE / 2);
+      cam.pos = walkMode ? [...player.eyeAt()] : [TERRAIN_SIZE / 2, Number.isFinite(cam.pos[1]) ? cam.pos[1] : 0, TERRAIN_SIZE / 2];
     }
     _loadingDest = { x: px, y: py }; setLoadingPlace(placeAtPixel(px, py));   // LOAD1: the loading screen's place, named before the build is waited on
     const first = queue.shift();
@@ -16081,8 +16112,12 @@ export async function bootWorld(canvas, renderer, params, status) {
     // landing is committed. A missing hull must not expose the seabed fallback.
     const resolved = resolveArrival ? await resolveArrival(pos) : null;
     if (resolved) pos = resolved.pos;
+    if (!pos || !Number.isFinite(pos[0]) || !Number.isFinite(pos[1]) || !Number.isFinite(pos[2])) {
+      const fallbackY = (Number.isFinite(dest?.centerHeight) ? dest.centerHeight : 0) + (Number.isFinite(state.compensation?.[1]) ? state.compensation[1] : 0) + 2;
+      pos = [TERRAIN_SIZE / 2, fallbackY, TERRAIN_SIZE / 2];
+    }
     if (walkMode) { player.spawn(pos[0], pos[1], pos[2]); playerSpawned = true; }
-    cam.pos = [pos[0], pos[1] + (walkMode ? 0 : 40), pos[2]];
+    cam.pos = walkMode ? [...player.eyeAt()] : [pos[0], pos[1] + 40, pos[2]];
     // PositionPlayerToLocation sets the facing itself, through
     // PlayerMouseLook.SetFacing (:1552-1584), so the yaw lands with the
     // position rather than being left to the caller.
@@ -32534,8 +32569,12 @@ export async function bootWorld(canvas, renderer, params, status) {
     if (!hit) return `Location "${name}" not found.`;
     const pick = { pixel: { x: hit.px, y: hit.py }, name: hit.name };
     hudFade.smashHUDToBlack();
-    const ok = await teleportTo(pick, { zoneFree: true });
-    if (!ok) hudFade.clearFade();
+    let ok = false;
+    try {
+      ok = await teleportTo(pick, { zoneFree: true });
+    } finally {
+      if (!ok) hudFade.clearFade();
+    }
     return ok ? `Teleported to ${hit.name} (${hit.px}, ${hit.py})` : `Failed to teleport to ${hit.name}`;
   };
   if (!params.has('online')) installConsoleProbe();
@@ -33241,8 +33280,12 @@ export async function bootWorld(canvas, renderer, params, status) {
       const name = locationIndex.get(`${x},${y}`)?.name ?? `${x}, ${y}`;
       const pick = { pixel: { x, y }, name };
       hudFade.smashHUDToBlack();
-      const ok = await teleportTo(pick, { zoneFree: true });
-      if (!ok) hudFade.clearFade();
+      let ok = false;
+      try {
+        ok = await teleportTo(pick, { zoneFree: true });
+      } finally {
+        if (!ok) hudFade.clearFade();
+      }
       return ok ? `Teleported to ${name} (${x}, ${y})` : `Failed to teleport to (${x}, ${y})`;
     },
     tele2crisis: async (filterType = null) => {

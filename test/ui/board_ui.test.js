@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { byClass } from '../chargenDom.mjs';
-import { questBoardIndices, noticeBoardIndex } from '../../src/systems/bounty/bountyBoard.js';
+import { questBoardIndices, noticeBoardIndex, pairedGateBountyIndices } from '../../src/systems/bounty/bountyBoard.js';
 import { mountNoticeBoard, BOARD_WORDS, GUILD_BOARD_EMPTY } from '../../src/ui/noticeWindow.js';
 import { createMarketTab, MARKET_VIEW_GROUPS, MARKET_WORDS } from '../../src/ui/marketTab.js';
 import { seatGuide, SEAT_PANELS, SEAT_TAB_WORDS } from '../../src/ui/seatTab.js';
@@ -250,4 +250,49 @@ test('BOARD-UI the sheet: the cards stand straight and as tall as their own word
   assert.match(NOTICE_CSS, /\n\.notice-head \{ flex: none;/);
   assert.match(NOTICE_CSS, /\n\.notice-panel \{[^}]*background: rgba\(12,10,8,0\.8\);/);
   assert.match(PROF_CSS, /\n\.market-field > \* \{ flex: 0 0 auto; \}/);
+});
+
+test('pairedGateBountyIndices pairs one bounty board and one notice board at every gate', () => {
+  const mkBoard = (x, z) => ({ box: [x - 0.5, 0, z - 0.5, x + 0.5, 2, z + 0.5] });
+  const mkGate = (x, z) => ({ entry: { _box: [x - 2, 0, z - 2, x + 2, 6, z + 2] } });
+
+  // 4-gate walled city where North and South gates share the exact same X coordinates
+  // (raw questBoardIndices would mispair both North boards as Notice and both South boards as Bounty).
+  const gates = [
+    mkGate(243.2, 89.6),   // North
+    mkGate(729.6, 268.8),  // East
+    mkGate(89.6, 652.8),   // West
+    mkGate(243.2, 729.6),  // South
+  ];
+  const boards = [
+    mkBoard(243.2, 95), mkBoard(243.2, 99), // North gate (same X as South)
+    mkBoard(724, 268.8), mkBoard(720, 268.8), // East gate
+    mkBoard(95, 652.8), mkBoard(99, 652.8), // West gate
+    mkBoard(243.2, 724), mkBoard(243.2, 720), // South gate
+  ];
+  const bounty = pairedGateBountyIndices(boards, gates);
+  assert.equal(bounty.size, 4, 'four gates -> four bounty boards');
+  for (let g = 0; g < gates.length; g++) {
+    const i0 = g * 2;
+    const i1 = g * 2 + 1;
+    const pairCount = (bounty.has(i0) ? 1 : 0) + (bounty.has(i1) ? 1 : 0);
+    assert.equal(pairCount, 1, `gate ${g} must have exactly one bounty and one notice board`);
+  }
+
+  // Unwalled village: 0 boards or 1 lone board keeps it for notices
+  assert.equal(pairedGateBountyIndices([], []).size, 0);
+  assert.equal(pairedGateBountyIndices([mkBoard(10, 10)], []).size, 0);
+
+  // Mixed gate + street boards: unattached pair still splits 1 bounty + 1 notice
+  const mixed = [
+    mkBoard(243.2, 95), mkBoard(250, 95), // near gate 0
+    mkBoard(400, 400), mkBoard(410, 400), // unattached street boards
+  ];
+  const mixedBounty = pairedGateBountyIndices(mixed, [mkGate(243.2, 89.6)]);
+  assert.equal((mixedBounty.has(0) ? 1 : 0) + (mixedBounty.has(1) ? 1 : 0), 1);
+  assert.equal((mixedBounty.has(2) ? 1 : 0) + (mixedBounty.has(3) ? 1 : 0), 1);
+
+  // pixelBuild wires pairedGateBountyIndices for both seat and non-seat towns
+  const b = src('src/scenes/pixelBuild.js');
+  assert.match(b, /const pixelBounty = pixelBoards\.length > 1 \? pairedGateBountyIndices\(pixelBoards, pixelGates\) : new Set\(\);/);
 });
