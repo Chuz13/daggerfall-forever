@@ -1044,6 +1044,7 @@ import {
   immersiveEntryLine,
   resolveNpcHotspotTalk,
   permanentRawCoords,
+  hotspotCycleOf,
 } from '../systems/riskHotspots.js';
 import { PERMANENT_HOTSPOTS } from '../systems/riskHotspotsData.js';
 import { registerRoadIntelHotspotHook } from '../systems/living/travelDirector.js';
@@ -3185,6 +3186,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   let _hotspotFrameAt = 0;
   let _hotspotColossiAt = 0;
   let _lastHotspotHudId = null;
+  let _lastHotspotCycle = -1;
   /** @type {Map<string, { foe: any, hs: any, at: number }>} */
   const _activeHotspotColossi = new Map();
   const hotspotWorldCtx = () => ({
@@ -3236,18 +3238,26 @@ export async function bootWorld(canvas, renderer, params, status) {
       label: t('hotspots.talk.topicLabel', 'Dangerous Lands'),
       question: t('hotspots.talk.topicLabel', 'Dangerous Lands'),
       answer: () => {
+        const inTavern = Boolean(info?.isInnkeeper) || (Boolean(info?.isStatic) && modes?.mode === 'interior');
         const res = resolveNpcHotspotTalk({
           npcSeed: Number(info?.npcSeed) || 0,
           socialGroup: Number(info?.socialGroup) || 0,
           reactionTier: Number.isInteger(info?.reactionTier) ? info.reactionTier : 1,
-          isInnkeeper: Boolean(info?.isInnkeeper),
+          isInnkeeper: inTavern,
           px: orig.x,
           py: orig.y,
           regionIndex: reg,
           ctx: hotspotWorldCtx(),
           nowMinutes: worldMinutes(),
         });
-        if (res.revealed) saveSoon?.changed?.();
+        if (res.newlyMarked && res.hotspot) {
+          const markMsg = t('hotspots.discover.immersiveLog', 'Your map bears a new mark: {name}.', { name: res.hotspot.name });
+          setMidScreenText?.(markMsg, 4);
+          townTalk?.say?.(markMsg);
+          saveSoon?.changed?.();
+        } else if (res.revealed) {
+          saveSoon?.changed?.();
+        }
         return res.reply;
       },
     };
@@ -3310,10 +3320,13 @@ export async function bootWorld(canvas, renderer, params, status) {
     const ctx = hotspotWorldCtx();
     const hs = hotspotAtPixel(orig.x, orig.y, reg, ctx);
     const nextId = hs?.id ?? null;
-    if (nextId !== _lastHotspotHudId) {
+    const curCycle = hotspotCycleOf(ctx.gameDay);
+    if (nextId !== _lastHotspotHudId || curCycle !== _lastHotspotCycle) {
+      const idChanged = nextId !== _lastHotspotHudId;
       _lastHotspotHudId = nextId;
+      _lastHotspotCycle = curCycle;
       setActiveHotspotHud(hs);
-      if (hs) {
+      if (hs && idChanged) {
         const isNew = discoverHotspot(hs, 'enter', worldMinutes());
         const msg = immersiveEntryLine(hs);
         townTalk?.say?.(msg);
@@ -3401,6 +3414,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         strength: getPref('dffHotspotStrength') ?? 'standard',
         density: getPref('dffHotspotDensity') ?? 'balanced',
         rotation: getPref('dffHotspotRotation') ?? '14',
+        cycle: hotspotCycleOf(Math.floor(worldMinutes() / 1440)),
         regionIndex: reg,
         px,
         py,

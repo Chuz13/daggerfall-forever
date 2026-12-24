@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,Dybe helligdom i {name}
 hotspots.hall.immersiveCleared,Mørket i {name} er blevet brudt!
 hotspots.colossus.immersiveSpawned,Jorden skælver — {colossus} hærger {name}!
 hotspots.colossus.immersiveDefeated,Vogteren af {name} er blevet fældet!
+hotspots.npc.allKnown,"Det lyder som om, du allerede kender hver en mørk krog af disse egne, rejsende."

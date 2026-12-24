@@ -560,10 +560,14 @@ export function getActiveHotspotsFor(px, py, regionIndex, ctx = null) {
           const resReg = regionAt(resolved.x, resolved.y);
           if (resReg >= 0 && resReg !== regionIndex) continue;
 
-          // Keep spacing from existing hotspots (both perm and dyn)
+          const isCrisis = isCenter && crises.length > 0 && slot === 0;
+          const candidateRadius = isCrisis ? 9 : 7;
+
+          // Keep non-overlapping spacing from existing hotspots (both perm and dyn)
           let tooClose = false;
           for (const existing of list) {
-            if (Math.hypot(existing.x - resolved.x, existing.y - resolved.y) < HOTSPOT_DYNAMIC_SPACING_PX) {
+            const minSpacing = Math.max(HOTSPOT_DYNAMIC_SPACING_PX, (existing.radiusPx || 8) + candidateRadius + 4);
+            if (Math.hypot(existing.x - resolved.x, existing.y - resolved.y) < minSpacing) {
               tooClose = true;
               break;
             }
@@ -572,7 +576,6 @@ export function getActiveHotspotsFor(px, py, regionIndex, ctx = null) {
 
           const id = `dyn:${regionIndex}:${nsx}_${nsy}:${cycle}:${slot}`;
           const seed = hash32(regionIndex, nsx * 97 + slot, nsy * 131 + cycle, 7);
-          const isCrisis = isCenter && crises.length > 0 && slot === 0;
           const crisisType = isCrisis ? crises[0] : null;
           const baseBiome = biomeFromClimate(climateAt(resolved.x, resolved.y));
           const biomeHint = /** @type {keyof typeof BIOME_COLOSSUS_TABLE} */ (
@@ -852,32 +855,37 @@ export function resolveNpcHotspotTalk({
 }) {
   const list = getActiveHotspotsFor(px, py, regionIndex, ctx);
   if (!list.length) {
-    return { knows: false, revealed: false, hotspot: null, reply: t('hotspots.npc.refuse.neutral', "I've heard nothing of note beyond the walls lately.") };
+    return { knows: false, revealed: false, newlyMarked: false, hotspot: null, reply: t('hotspots.npc.refuse.neutral', "I've heard nothing of note beyond the walls lately.") };
   }
   const undiscovered = list.filter((h) => !_state.discovered[h.id]);
-  const pool = undiscovered.length ? undiscovered : list;
-  const pickIdx = hash32(npcSeed >>> 0, regionIndex, pool.length, 73) % pool.length;
-  const hs = pool[pickIdx];
+  if (!undiscovered.length) {
+    return { knows: false, revealed: false, newlyMarked: false, hotspot: null, reply: t('hotspots.npc.allKnown', 'Sounds like you already know every dark corner of these lands, traveler.') };
+  }
+  undiscovered.sort((a, b) => Math.hypot(a.x - px, a.y - py) - Math.hypot(b.x - px, b.y - py));
+  const nearPool = undiscovered.slice(0, 3);
+  const pickIdx = hash32(npcSeed >>> 0, regionIndex, 73, nearPool.length) % nearPool.length;
+  const hs = nearPool[pickIdx];
 
   const knows = isInnkeeper || npcKnowsAboutItem(npcSeed >>> 0, hs.seed >>> 0, socialGroup | 0, 0);
   if (!knows) {
     const rt = Math.max(0, Math.min(2, reactionTier | 0));
-    if (rt === 0) return { knows: false, revealed: false, hotspot: hs, reply: t('hotspots.npc.refuse.rude', "Do I look like a scout to you? Watch the roads yourself.") };
-    if (rt === 2) return { knows: false, revealed: false, hotspot: hs, reply: t('hotspots.npc.refuse.polite', "I'm afraid I've heard no reliable word of danger in the wilds, friend. Perhaps try an innkeeper.") };
-    return { knows: false, revealed: false, hotspot: hs, reply: t('hotspots.npc.refuse.neutral', "I've heard nothing of note beyond the walls lately.") };
+    if (rt === 0) return { knows: false, revealed: false, newlyMarked: false, hotspot: hs, reply: t('hotspots.npc.refuse.rude', "Do I look like a scout to you? Watch the roads yourself.") };
+    if (rt === 2) return { knows: false, revealed: false, newlyMarked: false, hotspot: hs, reply: t('hotspots.npc.refuse.polite', "I'm afraid I've heard no reliable word of danger in the wilds, friend. Perhaps try an innkeeper.") };
+    return { knows: false, revealed: false, newlyMarked: false, hotspot: hs, reply: t('hotspots.npc.refuse.neutral', "I've heard nothing of note beyond the walls lately.") };
   }
 
   const dir = cardinalDirection(px, py, hs.x, hs.y);
   const threat = immersiveThreatPhrase(hs.effectiveTier, hs.isCrisis);
-  const revealChance = isInnkeeper ? 0.65 : reactionTier >= 2 ? 0.55 : CHANCE_TO_REVEAL_LOCATION_ON_MAP;
+  const revealChance = isInnkeeper ? 0.85 : reactionTier >= 2 ? 0.65 : Math.max(0.45, CHANCE_TO_REVEAL_LOCATION_ON_MAP);
   const roll = (hash32(npcSeed >>> 0, hs.seed >>> 0, 19, 91) % 1000) / 1000;
   const shouldReveal = roll <= revealChance;
 
   if (shouldReveal) {
-    discoverHotspot(hs, 'tavern', nowMinutes);
+    const newlyMarked = discoverHotspot(hs, 'tavern', nowMinutes);
     return {
       knows: true,
       revealed: true,
+      newlyMarked,
       hotspot: hs,
       reply: t('hotspots.npc.mark', 'Folk speak in hushed tones of {name} to the {dir} — {threat}. Here, let me mark it on your map.', {
         name: hs.name,
@@ -889,6 +897,7 @@ export function resolveNpcHotspotTalk({
   return {
     knows: true,
     revealed: false,
+    newlyMarked: false,
     hotspot: hs,
     reply: t('hotspots.npc.rumor', 'If you ride {dir}, mind yourself near {name} — {threat}. I cannot point to it on parchment, only tell you the road.', {
       name: hs.name,

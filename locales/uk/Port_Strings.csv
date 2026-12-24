@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,Глибока святиня: {name}
 hotspots.hall.immersiveCleared,Темряву в глибинах {name} розвіяно!
 hotspots.colossus.immersiveSpawned,Земля тремтить — {colossus} нишпорить біля {name}!
 hotspots.colossus.immersiveDefeated,Охоронця {name} подолано!
+hotspots.npc.allKnown,"Схоже, ти вже знаєш кожен темний куточок цих земель, мандрівнику."

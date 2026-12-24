@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,Sanctuaire profond de {name}
 hotspots.hall.immersiveCleared,Les ténèbres de {name} ont été brisées !
 hotspots.colossus.immersiveSpawned,La terre tremble — {colossus} hante {name} !
 hotspots.colossus.immersiveDefeated,Le gardien de {name} a été terrassé !
+hotspots.npc.allKnown,"On dirait que vous connaissez déjà chaque recoin sombre de ces terres, voyageur."

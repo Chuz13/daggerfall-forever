@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,{name} Derin Mabedi
 hotspots.hall.immersiveCleared,{name} içindeki karanlık kırıldı!
 hotspots.colossus.immersiveSpawned,"Yer sarsılıyor — {colossus}, {name} civarında kol geziyor!"
 hotspots.colossus.immersiveDefeated,{name} muhafızı yere serildi!
+hotspots.npc.allKnown,"Görünüşe göre bu toprakların her karanlık köşesini zaten biliyorsun, yolcu."

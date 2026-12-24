@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,{name} mély szentélye
 hotspots.hall.immersiveCleared,Megtört a sötétség {name} mélyén!
 hotspots.colossus.immersiveSpawned,Megremeg a föld — {colossus} járja {name} vidékét!
 hotspots.colossus.immersiveDefeated,{name} őrzője elesett!
+hotspots.npc.allKnown,"Úgy tűnik, már minden sötét zugát ismered e vidéknek, utazó."

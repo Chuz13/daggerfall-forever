@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,Глубокое святилище: {name}
 hotspots.hall.immersiveCleared,Тьма в недрах {name} повержена!
 hotspots.colossus.immersiveSpawned,Земля содрогается — {colossus} рыщет у {name}!
 hotspots.colossus.immersiveDefeated,Страж {name} повержен!
+hotspots.npc.allKnown,"Похоже, ты уже знаешь каждый тёмный уголок этих земель, путник."

@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,Dyp helligdom i {name}
 hotspots.hall.immersiveCleared,Mørket i {name} er brutt!
 hotspots.colossus.immersiveSpawned,Jorden skjelver — {colossus} lusker rundt {name}!
 hotspots.colossus.immersiveDefeated,Vokteren av {name} er felt!
+hotspots.npc.allKnown,"Det høres ut som om du allerede kjenner hver mørk krok av disse traktene, reisende."

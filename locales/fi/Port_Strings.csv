@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,Syvä pyhättö: {name}
 hotspots.hall.immersiveCleared,Pimeys paikan {name} sisällä on murrettu!
 hotspots.colossus.immersiveSpawned,Maa järisee — {colossus} vaanii paikassa {name}!
 hotspots.colossus.immersiveDefeated,Paikan {name} vartija on kaadettu!
+hotspots.npc.allKnown,"Kuulostaa siltä, että tunnet jo jokaisen pimeän kolkan näillä mailla, matkaaja."

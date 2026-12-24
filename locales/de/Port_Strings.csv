@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,Tiefes Heiligtum von {name}
 hotspots.hall.immersiveCleared,Die Finsternis in {name} wurde gebrochen!
 hotspots.colossus.immersiveSpawned,Die Erde bebt — {colossus} streift durch {name}!
 hotspots.colossus.immersiveDefeated,Der Wächter von {name} wurde bezwungen!
+hotspots.npc.allKnown,"Es klingt, als kenntet Ihr bereits jeden dunklen Winkel dieser Lande, Reisender."

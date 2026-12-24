@@ -6663,11 +6663,11 @@ registerCommand(
     if (!_hotspotRt?.list) return 'Risk Hotspots runtime unavailable (load into world first).';
     const info = _hotspotRt.list();
     if (!info) return 'Risk Hotspots unavailable.';
-    const head = `Hotspots settings: mode=${info.mode}, strength=${info.strength}, density=${info.density}, rotation=${info.rotation}d | Region ${info.regionIndex} @ (${info.px},${info.py})`;
+    const head = `Hotspots settings: mode=${info.mode}, strength=${info.strength}, density=${info.density}, rotation=${info.rotation}d, cycle=${info.cycle ?? '?'} | Region ${info.regionIndex} @ (${info.px},${info.py})`;
     if (!info.list.length) return `${head}\n(none active)`;
     const rows = info.list.map((h, i) => {
       const tags = [
-        h.isDynamic ? 'dyn' : 'perm',
+        h.isDynamic ? 'DYNAMIC' : 'PERMANENT',
         h.isCrisis ? `CRISIS:${h.crisisType}` : null,
         h.hasHall ? 'Hall' : null,
         h.hasColossus ? 'Colossus' : null,

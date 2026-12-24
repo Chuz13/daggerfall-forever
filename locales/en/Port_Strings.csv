@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,Deep Sanctum of {name}
 hotspots.hall.immersiveCleared,The darkness within {name} has been broken!
 hotspots.colossus.immersiveSpawned,The earth trembles — {colossus} stalks {name}!
 hotspots.colossus.immersiveDefeated,The guardian of {name} has been laid low!
+hotspots.npc.allKnown,"Sounds like you already know every dark corner of these lands, traveler."

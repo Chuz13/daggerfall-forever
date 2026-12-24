@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,Djupa helgedomen i {name}
 hotspots.hall.immersiveCleared,Mörkret i {name} har brutits!
 hotspots.colossus.immersiveSpawned,Marken skälver — {colossus} stryker kring {name}!
 hotspots.colossus.immersiveDefeated,Väktaren av {name} har fällts!
+hotspots.npc.allKnown,"Det låter som att du redan känner till varenda mörk vrå i dessa marker, resenär."

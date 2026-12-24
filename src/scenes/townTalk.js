@@ -1110,7 +1110,8 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
               npcSeed,
               socialGroup: 0,
               reactionTier: tierNow(),
-              isInnkeeper: /inn|tavern/i.test(String(_talkNpc?.buildingName ?? _talkNpc?.role ?? '')),
+              isStatic: resolvedIsStatic,
+              isInnkeeper: resolvedIsStatic && /inn|tavern|keeper|publican|host/i.test(String(npcName || _talkNpc?.buildingName || _talkNpc?.role || '')),
               tone,
             });
             if (!topic) return [];

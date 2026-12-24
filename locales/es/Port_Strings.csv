@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,Santuario profundo de {name}
 hotspots.hall.immersiveCleared,¡La oscuridad de {name} ha sido quebrada!
 hotspots.colossus.immersiveSpawned,¡La tierra tiembla — {colossus} acecha en {name}!
 hotspots.colossus.immersiveDefeated,¡El guardián de {name} ha caído!
+hotspots.npc.allKnown,"Parece que ya conoces cada rincón oscuro de estas tierras, viajero."

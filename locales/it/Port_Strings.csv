@@ -13021,3 +13021,4 @@ hotspots.hall.immersiveName,Santuario profondo di {name}
 hotspots.hall.immersiveCleared,Le tenebre di {name} sono state spezzate!
 hotspots.colossus.immersiveSpawned,La terra trema — {colossus} si aggira presso {name}!
 hotspots.colossus.immersiveDefeated,Il guardiano di {name} è stato abbattuto!
+hotspots.npc.allKnown,"Sembra che tu conosca già ogni angolo oscuro di queste terre, viandante."

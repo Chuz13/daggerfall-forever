@@ -298,7 +298,23 @@ test('resolveNpcHotspotTalk is deterministic per NPC (no spam-farming) and uses 
     // Verify innkeeper & refusal paths never leak MMO jargon
     const inn = resolveNpcHotspotTalk({ npcSeed: 999111, socialGroup: 0, reactionTier: 2, isInnkeeper: true, px: 180, py: 250, regionIndex: 17, ctx, nowMinutes: 110 });
     assert.equal(inn.knows, true);
-    assert.ok(!/Tier\s+[IVX0-9]|danger zone|Biome Colossus/i.test(inn.reply));
+    assert.ok(!/Tier\s+[IVX0-9]|danger zone|Biome Colossus|Deep Sanctum/i.test(inn.reply));
+
+    // Verify no two active hotspots overlap circles
+    const active = getActiveHotspotsFor(180, 250, 17, ctx);
+    for (let i = 0; i < active.length; i++) {
+      for (let j = i + 1; j < active.length; j++) {
+        const d = Math.hypot(active[i].x - active[j].x, active[i].y - active[j].y);
+        assert.ok(d >= active[i].radiusPx + active[j].radiusPx, `overlapping hotspots: ${active[i].id} & ${active[j].id} dist=${d}`);
+      }
+    }
+
+    // Once all hotspots are discovered, NPC returns allKnown (never promises a map mark)
+    for (const h of active) discoverHotspot(h, 'console', 200);
+    const done = resolveNpcHotspotTalk({ npcSeed: 777222, socialGroup: 0, reactionTier: 2, isInnkeeper: true, px: 180, py: 250, regionIndex: 17, ctx, nowMinutes: 210 });
+    assert.equal(done.revealed, false);
+    assert.equal(done.newlyMarked, false);
+    assert.match(done.reply, /already know/i);
   });
 });
 
