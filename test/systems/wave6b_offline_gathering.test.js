@@ -91,3 +91,13 @@ test('wave 6B motherlodeOre, regionWritTable, and craftHall GATHER_TOPS use regi
   assert.equal(GATHER_TOPS.mining, 6);
   assert.equal(GATHER_TOPS.logging, 6);
 });
+
+test('wave 6B TDZ guard: createProfessionsHost avoids eager host.online read before bootWorld declares online', () => {
+  const profHostSrc = fs.readFileSync('src/scenes/professionsHost.js', 'utf8');
+  assert.match(profHostSrc, /createGatherHost\(\{\s*online:\s*!!host\.isOnlinePage,/);
+  assert.doesNotMatch(profHostSrc, /createGatherHost\(\{\s*online:\s*!!host\.online,/);
+
+  const worldSrc = fs.readFileSync('src/scenes/world.js', 'utf8');
+  assert.match(worldSrc, /createProfessionsHost\(\{[\s\S]{0,120}isOnlinePage:\s*params\.has\('online'\),/);
+  assert.match(worldSrc, /witnessed:\s*params\.has\('online'\)\s*&&\s*profBook\s*\?\s*witnessMapReader\(profBook\)\s*:\s*null,/);
+});
