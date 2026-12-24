@@ -396,16 +396,14 @@ export const pcaaoWeaponToHit = (weapon) => materialModifier(weapon) * 2 + 2;
 /** CalculateArmorToHit: the struck part's ArmorValues entry, then the
  *  PLAYER reads `100 - Increased - Decreased` whatever the part, and a
  *  CLASS enemy reads a flat 60. A monster keeps its part's value.
- *  AUDIT SET P-M1: the port's points on the struck part (an armour affix, a set's armour - RF1) are PROTECTION here as in
- *  the stock core: the term read `100 - entityArmorMod`, and that channel is `Increased + Decreased - points`, so every
- *  point came back as a point EASIER to hit under this core, the default one - Orc-Hide's armour and every armour affix
- *  exposed the player they were meant to cover. The mod's own two channels keep the mod's own sign. */
+ *  The player's port armour points (affixes, sets, heirlooms, Firmament, Racial Overhaul, Apotheosis, ES Relics, Armor
+ *  Skills, Stoneskin) are applied in pcaaoArmorPointsReduction instead of here; enemies keep `result -= entityArmorPoints`
+ *  so debuffs like Marked for Death continue to make them easier to hit under PCAAO. */
 export function pcaaoArmorToHit(target, struckBodyPart) {
   let result = 0;
   const values = target.armorValues ?? [];
   if (struckBodyPart <= values.length) result = values[struckBodyPart] ?? 0;
-  if (isPlayer(target))
-    result = 100 - entityEnchantArmorMod(target) - entityArmorPoints(target, struckBodyPart); // RF1 + AUDIT SET P-M1
+  if (isPlayer(target)) result = 100 - entityEnchantArmorMod(target);
   else {
     if (isClassEnemy(target)) result = 60;
     result -= entityArmorPoints(target, struckBodyPart);
@@ -1662,6 +1660,29 @@ export function pcaaoNaturalDamageResistance(target) {
   return n;
 }
 
+/** The armour points that would halve a blow: `points` take points / (points + this) off it, so each more takes a
+ *  little less and none ever takes a blow whole. */
+export const ARMOR_POINTS_TO_HALVE = 100;
+/**
+ * A blow after the port's armour points on the part it struck (affixes, sets, heirlooms, Firmament, Racial Overhaul,
+ * Apotheosis, ES Relics, Armor Skills, Stoneskin). Positive points cut damage by `points / (points + 100)` with
+ * probabilistic rounding and a floor of 1. Negative points (e.g. Moon Reiver's plate penalty) symmetrically raise
+ * incoming damage up to +100%.
+ * @param {any} target @param {number} struckBodyPart @param {number} damage @param {() => number} rolls
+ * @returns {number}
+ */
+export function pcaaoArmorPointsReduction(target, struckBodyPart, damage, rolls = Math.random) {
+  const points = isPlayer(target) ? entityArmorPoints(target, struckBodyPart) : 0;
+  if (!points || !(damage > 0)) return damage;
+  if (points > 0) {
+    const kept = (damage * ARMOR_POINTS_TO_HALVE) / (ARMOR_POINTS_TO_HALVE + points);
+    return Math.max(1, Math.floor(kept + rolls()));
+  }
+  const penalty = Math.min(ARMOR_POINTS_TO_HALVE, -points);
+  const raised = (damage * (ARMOR_POINTS_TO_HALVE + penalty)) / ARMOR_POINTS_TO_HALVE;
+  return Math.max(1, Math.floor(raised + rolls()));
+}
+
 // ── CalculateAttackDamage, the overhaul ───────────────────────────
 /**
  * The mod's CalculateAttackDamage(attacker, target, enemyAnimStateRecord,
@@ -1955,6 +1976,7 @@ export function pcaaoAttackDamage(
       modules,
     );
   }
+  damage = pcaaoArmorPointsReduction(target, struckBodyPart, damage, rolls);
   const postArmor = damage;
   if (notes?.diag?.damage) {
     notes.diag.damage.rawDamage = preArmor;

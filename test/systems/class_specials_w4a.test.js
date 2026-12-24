@@ -74,18 +74,20 @@ test('Athleticism stride, forbidden fists, and unbacked magery disadvantages', (
   assert.equal(cannotAdd({ primary: 'lightPoweredMagery', secondary: '' }, [], []), true);
 });
 
-test('class Immunity adds to save (not hard immune for player); Critical Weakness doubles elemental damage and cuts status save', () => {
+test('class Immunity: whole for Paralysis and Poison, +50 to save (95% cap) for other harms; Critical Weakness doubles elemental damage and cuts status save', () => {
   const immunePlayer = {
     isPlayer: true,
     raceId: 1,
     stats: { willpower: 50 },
-    career: { immunityFlags: EFFECT_FLAGS.Fire | EFFECT_FLAGS.Paralysis | EFFECT_FLAGS.Disease },
+    career: { immunityFlags: EFFECT_FLAGS.Fire | EFFECT_FLAGS.Paralysis | EFFECT_FLAGS.Poison | EFFECT_FLAGS.Disease },
     activeEffects: [],
   };
   const sc = savingChance(ELEMENTS.Fire, EFFECT_FLAGS.Fire, immunePlayer);
   assert.equal(sc.immune, false);
   assert.equal(sc.chance, 95);
-  assert.equal(isEntityImmuneToParalysis(immunePlayer), false);
+  assert.equal(savingChance(ELEMENTS.Magic, EFFECT_FLAGS.Paralysis, immunePlayer).immune, true);
+  assert.equal(savingChance(ELEMENTS.DiseaseOrPoison, EFFECT_FLAGS.Poison, immunePlayer).immune, true);
+  assert.equal(isEntityImmuneToParalysis(immunePlayer), true);
   assert.equal(isEntityImmuneToDisease(immunePlayer), false);
 
   const weakPlayer = {

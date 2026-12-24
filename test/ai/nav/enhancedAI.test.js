@@ -24,8 +24,9 @@ test('ENHANCED AI 1: the navmesh body is project-final\u2019s, byte for byte fro
   // stacked-floor changes + AUDIT 68's collider index under surfH/surfHNear (S02-surfh-linear-scan)
   // + FIELD BUGS 2026-10-16b INDOOR-WATCH AUDIT W2's packed index under it (a landed bake's boxes are
   // indexed packed, never unpacked on the main thread), made HERE FIRST and owed to project-final.
+  // + upstream DFO #1972 (edge-indexed mergeRegionPolys + chunked base64 mask encoder bytesToBase64).
   const sum = createHash('sha256').update(ours.slice(bodyStart)).digest('hex');
-  assert.equal(sum, '018c7c043e090957d1b51bc8a7a4d81d3cee998802058c4586327317d8f9b3b4',
+  assert.equal(sum, '616b21e35ba697caca413c1511931c0257f75f58926e0e7bfd262f16a77f3a2c',
     'THE BODY CHANGED: make the change in project-final too, say it in both repos, then re-pin this digest with the commit');
 });
 

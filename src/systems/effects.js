@@ -30,7 +30,7 @@
 // counter did - a stale sentence propagates, because the next reader
 // finds it twice and believes it.
 
-import { savingThrow, rollMagnitude, EFFECT_FLAGS, careerTolerance, isDamageHealthEffect } from './spellcast.js';   // BAL9: the damage-health pair a pierce reads
+import { savingThrow, rollMagnitude, EFFECT_FLAGS, careerTolerance, careerImmuneTo, isDamageHealthEffect } from './spellcast.js';   // BAL9: the damage-health pair a pierce reads
 import { mentorDamageTakenMult } from './mentorMode.js';   // SOFTCAP2: a leaf
 import { spellPowerMult, spellPierce, schoolMult } from './spell/spellPower.js';   // BAL9: my damage spell's power and pierce (a leaf); SCHOOLS2: every school past 100
 import { castSchool } from './spellcost.js';   // SCHOOLS3: the school an effect is cast in (a signature spell's path's)
@@ -506,7 +506,7 @@ export const isImmuneToParalysis = (entity) => hasActiveEffect(entity, 'freeActi
 
 /** Whether a foe's career is Immune to `flag`. A player's class Immunity never makes it immune: it adds to the save
  *  (spellcast.js savingChance), so the class pick cannot shut a danger out. @param {any} entity @param {number} flag */
-const classImmune = (entity, flag) => !entity.isPlayer && careerTolerance(entity.career ?? {}, flag) === 'Immune';
+const foeImmuneToDisease = (entity) => !entity.isPlayer && careerImmuneTo(entity, EFFECT_FLAGS.Disease);
 
 /** EntityEffectManager.IsEntityImmuneToParalysis (:644-660, L2-slice
  *  AUDIT 23 magic-10) - the HARD-immunity gate AssignBundle tests
@@ -519,7 +519,7 @@ const classImmune = (entity, flag) => !entity.isPlayer && careerTolerance(entity
  *  reads Resistant BEFORE Immune, so a career flagged both is merely
  *  Resistant here and falls through to the save. */
 export function isEntityImmuneToParalysis(entity) {
-  if (classImmune(entity, EFFECT_FLAGS.Paralysis) || isImmuneToParalysis(entity)) return true;
+  if (careerImmuneTo(entity, EFFECT_FLAGS.Paralysis) || isImmuneToParalysis(entity)) return true;
   // V2b: the vampire's compound race carries Paralysis immunity
   // (VampirismEffect.CreateCompoundRace + ConstantEffect's
   // IsImmuneToParalysis) - the curse entry is the race now
@@ -559,7 +559,7 @@ export function isEntityImmuneToParalysis(entity) {
  *  where DFU drops the effect outright. */
 export function isEntityImmuneToDisease(entity) {
   if (!entity) return false;
-  if (classImmune(entity, EFFECT_FLAGS.Disease)) return true;
+  if (foeImmuneToDisease(entity)) return true;
   if ((entity.racialOverride && !entity.racialOverride.ended) || entity.racialOverridePending) return true;
   if (entity.isPlayer) {
     const rt = entity.raceTemplate ?? effectiveRaceTemplate(entity) ?? raceById(entity.raceId) ?? raceByKey(entity.race) ?? null;
@@ -1605,17 +1605,20 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       const chanceOk = ctx.bypassChance === true || dice100(chanceValue(e, casterLevel), rolls());   // E2: AssignBundleFlags.BypassChance (CastWhenUsed's CasterOnly arm)
       if (!chanceOk) out.chanceFailed = (out.chanceFailed ?? 0) + 1;   // "Spell effect failed."/"Save versus spell made."
       if (rounds > 0) {
-        const inc = findInc((a) => a.kind === 'paralyze');
-        if (inc) {
-          renewRounds(inc, rounds - 1);
+        const incumbent = findInc((active) => active.kind === 'paralyze');
+        if (incumbent && !target.isPlayer) {
+          renewRounds(incumbent, rounds - 1);
           if (isNonDisguiseNecroSpell(spell)) breakMortalDisguise(caster?.entity, { say: caster?.sinks?.say ?? sinks?.say });
         } else if (chanceOk) {
-          if (!assignSave || savingThrow(spell.element, EFFECT_FLAGS.Paralysis | flag, target, 0, rolls) !== 0) {
+          if (assignSave && savingThrow(spell.element, EFFECT_FLAGS.Paralysis | flag, target, 0, rolls) === 0) {
+            out.saved = (out.saved ?? 0) + 1;           // "Save versus spell made."
+          } else if (incumbent) {
+            renewRounds(incumbent, rounds - 1);
+            if (isNonDisguiseNecroSpell(spell)) breakMortalDisguise(caster?.entity, { say: caster?.sinks?.say ?? sinks?.say });
+          } else {
             pushActive(target, { kind: 'paralyze', roundsRemaining: rounds }, sinks, rolls);
             out.paralyzed = (out.paralyzed ?? 0) + 1;   // "You are paralyzed." rides this (player hosts, once per instance)
             if (isNonDisguiseNecroSpell(spell)) breakMortalDisguise(caster?.entity, { say: caster?.sinks?.say ?? sinks?.say });
-          } else {
-            out.saved = (out.saved ?? 0) + 1;           // "Save versus spell made."
           }
         }
       }

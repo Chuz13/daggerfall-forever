@@ -69,6 +69,17 @@ export function careerTolerance(career, flag) {
   return 'Normal';
 }
 
+/** The harms a class's Immunity shuts out whole for a player as for a foe, as DFU's does. A hold and
+ *  a poison's dose have no part to land, so a save made by a little would still let either in whole. A player's class
+ *  Immunity to any other harm adds to the save instead (savingChance). */
+const WHOLE_CLASS_IMMUNITIES = Object.freeze([EFFECT_FLAGS.Paralysis, EFFECT_FLAGS.Poison]);
+/** Whether an entity's career is Immune to `flag`, a player's class as much as a foe's.
+ *  @param {any} entity @param {number} flag an EFFECT_FLAGS bit */
+export const careerImmuneTo = (entity, flag) => careerTolerance(entity.career ?? {}, flag) === 'Immune';
+/** Whether an entity's career shuts out whole a harm of these flags. @param {any} entity @param {number} effectFlags */
+const careerShutsOut = (entity, effectFlags) =>
+  WHOLE_CLASS_IMMUNITIES.some((flag) => (effectFlags & flag) !== 0 && careerImmuneTo(entity, flag));
+
 /** FormulaHelper.SpellHasFlags, verbatim (FormulaHelper.cs:1549-1557
  *  - all six clauses). Two carry teeth: the DiseaseOrPoison clause
  *  ANDs the check flags with the SPELL's own flags before masking
@@ -141,7 +152,8 @@ const WEAK_ELEMENT_FLAGS = Object.freeze([
 const WEAK_STATUS_FLAGS = Object.freeze([EFFECT_FLAGS.Paralysis, EFFECT_FLAGS.Disease, EFFECT_FLAGS.Poison]);
 
 /** The saving throw's chance before its roll: `{ immune, chance, scale }`. The chance is 5..95, or 100 when immune
- *  (a player is only by race or curse). The scale is what a Critical Weakness multiplies a landed share by. It is the
+ *  (a player is only by race, curse, or class Immunity to WHOLE_CLASS_IMMUNITIES). The scale is what a Critical Weakness
+ *  multiplies a landed share by. It is the
  *  whole of savingThrow's law but the dice, so the Stats page and the throw never disagree. The Elemental Resistance
  *  effects' own chance (elementalResistanceChance) is tested ahead of it, apart. */
 export function savingChance(element, effectFlags, target, modifier = 0, pierce = 0) {
@@ -149,6 +161,10 @@ export function savingChance(element, effectFlags, target, modifier = 0, pierce 
   let biographyMod = 0;
   let raceImmune = false;
   const career = target.career ?? {};
+  // Player-only early veto: enemies stay on the post-modifier `saving >= 100 && !target.isPlayer` check below so
+  // Expanded Spells' Weakness to Poison can break enemy poison immunity via negative entityResistMod.
+  if (target.isPlayer && careerShutsOut(target, effectFlags))
+    return { immune: true, chance: 100, scale: 1 };
   // Player racial flags (gated on `target == playerEntity`): note
   // IMMUNITY ASSIGNS 100 rather than adding, which the >= 100 return
   // below turns into flat immunity.
@@ -205,8 +221,8 @@ export function savingChance(element, effectFlags, target, modifier = 0, pierce 
     target,
     RESIST_NAMES.filter(([flag]) => effectFlags & flag).map(([, name]) => name),
   );
-  // A player is wholly immune only by its race or curse. A class's Immunity and worn resistance add to the save and
-  // stay under its 95 cap, so a spell of that element still lands now and then. DFU makes either one immune at 100.
+  // A player is wholly immune only by its race, curse, or class Immunity to WHOLE_CLASS_IMMUNITIES. Any other class
+  // Immunity and worn resistance add to the save and stay under its 95 cap, so that harm still lands now and then.
   if (saving >= 100 && (raceImmune || !target.isPlayer)) return { immune: true, chance: 100, scale: 1 };
   // MagicResist = floor(LIVE willpower / 10) - fortify-aware (audit F9).
   // U10: through the FormulaHelper home, not a fourth inline copy.

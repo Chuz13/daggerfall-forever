@@ -90,14 +90,14 @@ test('PCO1: DamageModifier is ten points a point, and the weapon\'s hit bonus is
 test('PCO1: the hit\'s helpers - armour, adrenaline, stat diffs, skills, adjustments; AUDIT SET P-M1 the port\'s armour points protect (mutants: AUDIT-SET-the-points-as-exposure)', () => {
   const p = mkPlayer(); const mon = monster(0); const cls = classEnemy(17);
   assert.equal(pcaaoArmorToHit(p, 3), 100, 'the player: 100 less the enchantment channels, whatever the part');
-  // AUDIT SET P-M1: the port's points on the struck part - an armour affix's, a set's - protect under this core as under the
-  // stock one (formulas.js: armour value + Increased + Decreased - points); DFU's channels keep the mod's own sign
+  // Player port armour points (affixes, sets, Firmament, etc.) now cut damage in pcaaoArmorPointsReduction instead of
+  // shifting pcaaoArmorToHit; the mod's own enchantment channels keep their sign in pcaaoArmorToHit.
   const armoured = mkPlayer();
   armoured._mods = { ...newMods(), armorParts: [0, 0, 0, 4, 0, 0, 0] };
-  assert.equal(pcaaoArmorToHit(armoured, 3), 96, 'four points on the chest: four harder to hit there');
+  assert.equal(pcaaoArmorToHit(armoured, 3), 100, 'player armour points do not alter hit chance under PCAAO');
   assert.equal(pcaaoArmorToHit(armoured, 2), 100, 'none on the other parts');
   armoured._enchantMods = { increasedArmorMod: -5, decreasedArmorMod: 0 };
-  assert.equal(pcaaoArmorToHit(armoured, 3), 101, 'a Strengthens item: the mod\'s own 100 - Increased - Decreased, verbatim, beside the points');
+  assert.equal(pcaaoArmorToHit(armoured, 3), 105, 'a Strengthens item: the mod\'s own 100 - Increased - Decreased, verbatim');
   assert.equal(pcaaoArmorToHit(cls, 3), 60, 'a class enemy: a flat 60');
   mon.armorValues = [10, 20, 30, 40, 50, 60, 70];
   assert.equal(pcaaoArmorToHit(mon, 4), 50, 'a monster: its part');

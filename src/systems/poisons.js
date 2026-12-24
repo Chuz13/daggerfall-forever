@@ -39,7 +39,7 @@
 // inflicts on a damaging hit and CLEARS the weapon's poison (the
 // onInflictPoison seam in formulas.js).
 
-import { savingThrow, careerTolerance, EFFECT_FLAGS } from './spellcast.js';
+import { savingThrow, careerTolerance, careerImmuneTo, EFFECT_FLAGS } from './spellcast.js';
 import { effectiveRaceTemplate } from './racialOverhaulData.js';
 import { FATIGUE_MULTIPLIER } from './statMods.js';
 import { dice100 } from '../combat/formulas.js';
@@ -236,7 +236,8 @@ export function updatePoisons(entity, currentMinute, sinks, rolls = Math.random,
  * level 1. Element 2 = DiseaseOrPoison.
  */
 export function inflictPoison(target, poisonType, bypassResistance, { rolls = Math.random, currentMinute = 0 } = {}) {
-  if (!target.isPlayer && careerTolerance(target.career ?? {}, EFFECT_FLAGS.Poison) === 'Immune') {
+  if (careerImmuneTo(target, EFFECT_FLAGS.Poison)) {
+    if (target.isPlayer) recordPoisonEvent({ poisonType, inflicted: false, resisted: true });
     return null;
   }
   if (target.isPlayer) {
