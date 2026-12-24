@@ -763,4 +763,18 @@ describe('Racial Overhaul Stage-3 regression fixes', () => {
     assert.equal(matrix.total, 9);
     assert.equal(matrix.passed, 9, JSON.stringify(matrix.results.filter((r) => !r.ok).map((r) => ({ race: r.race, anomalies: r.anomalies }))));
   });
+
+  it('verifyRacialSaveRoundTrip handles clothed Orc and Breton from Test Room without false save_roundtrip_reaction_stack', () => {
+    for (const [raceId, raceKey, expectedMods] of [
+      [RACES.Orc, 'Orc', [1, -10, 0, -16, 0]],
+      [RACES.Breton, 'Breton', [6, 0, 10, 4, 0]],
+    ]) {
+      const entity = makePlayer(raceId, 1, { race: raceKey, gender: 'male' });
+      seedTestRaceQuickStart(entity, { level: 1 });
+      const rt = verifyRacialSaveRoundTrip(entity);
+      assert.equal(rt.ok, true, `${raceKey} anomalies: ${rt.anomalies.join(',')}`);
+      assert.deepEqual(rt.anomalies, []);
+      assert.deepEqual(rt.tripleLoadReactionMods.slice(0, 5), expectedMods);
+    }
+  });
 });

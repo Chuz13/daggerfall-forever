@@ -171,10 +171,10 @@ export function auditRacialOverhaulState(entity) {
     if (overhaulEnabled && entity.raceId === RACES.Redguard && maxFat <= baseFat) {
       anomalies.push('fatigue_mult_mismatch');
     }
-    if (overhaulEnabled && entity.raceId === RACES.Breton && standingBreakdown.racialGroups[2] !== 10 && standingBreakdown.racialGroups[3] !== 10) {
+    if (overhaulEnabled && entity.raceId === RACES.Breton && (standingBreakdown.racialGroups?.[2] !== 10 || standingBreakdown.racialGroups?.[3] !== 10)) {
       anomalies.push('reaction_mods_drift');
     }
-    if (overhaulEnabled && entity.raceId === RACES.Orc && (standingBreakdown.racialGroups?.[1] !== -10 || standingBreakdown.racialGroups?.[3] !== -10)) {
+    if (overhaulEnabled && entity.raceId === RACES.Orc && (standingBreakdown.racialGroups?.[0] !== -5 || standingBreakdown.racialGroups?.[1] !== -10 || standingBreakdown.racialGroups?.[3] !== -10)) {
       anomalies.push('reaction_mods_drift');
     }
     // Verify Nord Frost / Argonian Disease / Dark Elf Fire cap at <=95% and do not falsely report immune: true.
@@ -320,14 +320,22 @@ export function verifyRacialSaveRoundTrip(entity) {
   withRacialOverhaulState(true, () => {
     const tOn = cloneEntityForCheck(copy);
     restorePlayer(tOn, snap, null, { dryRun: true });
+    const firstReactionMods = tOn.reactionMods ? [...tOn.reactionMods] : [];
     restorePlayer(tOn, snap, null, { dryRun: true });
     restorePlayer(tOn, snap, null, { dryRun: true });
     onVitals = { hp: tOn.health, maxHp: tOn.maxHealth, mp: tOn.magicka, maxMp: tOn.maxMagicka };
     tripleLoadReactionMods = tOn.reactionMods ? [...tOn.reactionMods] : [];
-    if (copy.raceId === RACES.Breton && (tOn.reactionMods?.[2] !== 10 || tOn.reactionMods?.[3] !== 10)) {
-      anomalies.push('save_roundtrip_reaction_stack');
-    }
-    if (copy.raceId === RACES.Orc && (tOn.reactionMods?.[0] !== -5 || tOn.reactionMods?.[1] !== -10 || tOn.reactionMods?.[3] !== -10)) {
+    const expectedStanding = dressStandingBreakdown(tOn);
+    const reactionStacked = expectedStanding.groups.some(
+      (expected, g) => (tOn.reactionMods?.[g] ?? 0) !== expected || (tOn.reactionMods?.[g] ?? 0) !== (firstReactionMods[g] ?? 0),
+    );
+    const bretonRacialBad = copy.raceId === RACES.Breton && (
+      expectedStanding.racialGroups?.[2] !== 10 || expectedStanding.racialGroups?.[3] !== 10
+    );
+    const orcRacialBad = copy.raceId === RACES.Orc && (
+      expectedStanding.racialGroups?.[0] !== -5 || expectedStanding.racialGroups?.[1] !== -10 || expectedStanding.racialGroups?.[3] !== -10
+    );
+    if (reactionStacked || bretonRacialBad || orcRacialBad) {
       anomalies.push('save_roundtrip_reaction_stack');
     }
     if (Math.abs((tOn.maxHealth ?? 0) - (copy.maxHealth ?? 0)) > 1 || Math.abs((tOn.maxMagicka ?? 0) - (copy.maxMagicka ?? 0)) > 1) {
