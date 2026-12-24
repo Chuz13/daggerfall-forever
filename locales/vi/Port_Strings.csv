@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Bạn thuộc về một dân tộc kỷ luật v�
 chargen.race.imperial.gifts,"Người Đế Quốc chiến đấu với kỷ luật kiếm khiên nhuần nhuyễn, xuất sắc trong thương mại và thuyết phục, và được trọng vọng khắp các vùng đất văn minh."
 chargen.race.imperial.ask,Nhân vật của bạn sẽ là người Đế Quốc chứ?
 race.overhaul.desc.Imperial,"Vũ khí sở trường: Trường kiếm & Vũ khí cùn (Chính xác & Sát thương theo cấp). +10 Cá tính, +5 May mắn. +10 Thương mại & Nghi thức, +5 Khôn lỏi đường phố, +10 uy tín Thương nhân & Quý tộc / +5 Dân thường. Kỷ luật Quân đoàn (khi cầm khiên): +6 Giáp mọi bộ phận, -25% mệt mỏi khi đỡ & đẩy, -25% thời gian choáng."
+item.appa.mortar.journeyman,Cối và chày (Thợ lành nghề)
+item.appa.mortar.master,Cối và chày (Bậc thầy)
+item.appa.mortar.grandmaster,Cối và chày (Đại bậc thầy)
+item.appa.mortar.secretMaster,Cối và chày (Bí sư)
+item.appa.alembic.apprentice,Bình chưng cất (Học việc)
+item.appa.alembic.journeyman,Bình chưng cất (Thợ lành nghề)
+item.appa.alembic.master,Bình chưng cất (Bậc thầy)
+item.appa.alembic.grandmaster,Bình chưng cất (Đại bậc thầy)
+item.appa.alembic.secretMaster,Bình chưng cất (Bí sư)
+item.appa.retort.apprentice,Bình cổ cong (Học việc)
+item.appa.retort.journeyman,Bình cổ cong (Thợ lành nghề)
+item.appa.retort.master,Bình cổ cong (Bậc thầy)
+item.appa.retort.grandmaster,Bình cổ cong (Đại bậc thầy)
+item.appa.retort.secretMaster,Bình cổ cong (Bí sư)
+item.appa.calcinator.apprentice,Lò nung (Học việc)
+item.appa.calcinator.journeyman,Lò nung (Thợ lành nghề)
+item.appa.calcinator.master,Lò nung (Bậc thầy)
+item.appa.calcinator.grandmaster,Lò nung (Đại bậc thầy)
+item.appa.calcinator.secretMaster,Lò nung (Bí sư)
+alch.appa.tier.apprentice,Học việc
+alch.appa.tier.journeyman,Thợ lành nghề
+alch.appa.tier.master,Bậc thầy
+alch.appa.tier.grandmaster,Đại bậc thầy
+alch.appa.tier.secretMaster,Bí sư
+alch.appa.kind.mortar,Cối
+alch.appa.kind.alembic,Bình chưng cất
+alch.appa.kind.retort,Bình cổ cong
+alch.appa.kind.calcinator,Lò nung
+alch.appa.quality,Chất lượng {q}
+alch.appa.station,Trạm
+alch.appa.none,Không
+alch.appa.stat.mortar,Mọi thuốc +{p}% · Mạnh +{c}%
+alch.appa.stat.mortarUse,Mở bàn chế thuốc di động
+alch.appa.stat.alembicCut,Tác dụng phụ -{p}%
+alch.appa.stat.alembicPoison,Thời lượng độc +{p}%
+alch.appa.stat.alembicSave,Tinh khiết: giữ nguyên liệu +{p}%
+alch.appa.stat.retort,Hiệu ứng có lợi +{p}%
+alch.appa.stat.calcinator,Mọi hiệu ứng +{p}%
+alch.appa.short.potency,Hiệu lực
+alch.appa.short.sideEffects,Tác dụng phụ
+alch.appa.short.poisonDur,Thời lượng độc
+broker.coven.secretAppa,Dụng cụ Bí sư
+broker.coven.secretAppaSub,10 Than hồng + 2 Kính Sao → Dụng cụ chưa tìm thấy
+broker.coven.secretAppaDone,Đã có đủ {n}/{n} — đổi lấy bản sao ngẫu nhiên
+broker.coven.gotSecretAppa,Hội phù thủy bí mật trao cho bạn: {name}.
+features.alchemyApparatus.title,Dụng cụ giả kim
+features.alchemyApparatus.note,"Thêm 5 cấp cối chày, bình chưng cất, bình cổ cong và lò nung (đến dụng cụ huyền thoại Bí sư). Dùng món tốt nhất trong túi hoặc xe kéo."

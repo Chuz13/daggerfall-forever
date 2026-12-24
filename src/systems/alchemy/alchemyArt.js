@@ -10,6 +10,25 @@
 import { addVendorTextures } from '../textureReplacement.js';
 
 export const ALCHEMY_ART_ARCHIVE = 38391;
+export const APPARATUS_ART_BASE_RECORD = 40;
+
+const APPARATUS_SOURCES = Object.freeze({
+  mortar: { srcArchive: 218, srcRecord: 0 },     // Clay Jar (25x21)
+  alembic: { srcArchive: 208, srcRecord: 2 },    // Flask on Burner (31x51)
+  retort: { srcArchive: 253, srcRecord: 41 },    // Bent-Neck Flask (31x35)
+  calcinator: { srcArchive: 205, srcRecord: 41 }, // Covered Pot (19x20)
+});
+
+const APPARATUS_TIER_TINTS = Object.freeze({
+  apprentice: { tint: [198, 134, 92], strength: 0.36, bright: 1.0 },
+  journeyman: { tint: [184, 198, 214], strength: 0.48, bright: 1.04 },
+  master: { tint: [238, 196, 78], strength: 0.56, bright: 1.06 },
+  grandmaster: { tint: [218, 66, 84], strength: 0.60, bright: 1.06 },
+  secretMaster: { tint: [176, 108, 246], strength: 0.66, bright: 1.12 },
+});
+
+const APPARATUS_KIND_ORDER = Object.freeze(['mortar', 'alembic', 'retort', 'calcinator']);
+const APPARATUS_TIER_ORDER = Object.freeze(['apprentice', 'journeyman', 'master', 'grandmaster', 'secretMaster']);
 
 const BOTTLE_PRESETS = Object.freeze({
   health: { record: 0, srcRecord: 15, tint: [220, 48, 56], strength: 0.55, bright: 1.05 },
@@ -71,7 +90,42 @@ export function registerAlchemyArt() {
       return tintRgba(src, cfg);
     },
   }));
+  for (let ki = 0; ki < APPARATUS_KIND_ORDER.length; ki++) {
+    const kind = APPARATUS_KIND_ORDER[ki];
+    const srcCfg = APPARATUS_SOURCES[kind];
+    for (let ti = 0; ti < APPARATUS_TIER_ORDER.length; ti++) {
+      const tier = APPARATUS_TIER_ORDER[ti];
+      const tintCfg = APPARATUS_TIER_TINTS[tier];
+      const record = APPARATUS_ART_BASE_RECORD + ki * APPARATUS_TIER_ORDER.length + ti;
+      entries.push({
+        archive: ALCHEMY_ART_ARCHIVE,
+        record,
+        frame: 0,
+        map: 'Albedo',
+        standIn: true,
+        fileName: `alchemy_appa_${kind}_${tier}`,
+        build: async (ctx) => {
+          const src = await ctx.classicRgba(srcCfg.srcArchive, srcCfg.srcRecord, 0);
+          if (!src?.width) return null;
+          return tintRgba(src, tintCfg);
+        },
+      });
+    }
+  }
   addVendorTextures(entries);
+}
+
+/**
+ * Return `{ archive, record }` for a built-in apparatus icon (records 40..59).
+ * @param {'mortar'|'alembic'|'retort'|'calcinator'} kind
+ * @param {'apprentice'|'journeyman'|'master'|'grandmaster'|'secretMaster'} tier
+ * @returns {{ archive: number, record: number }}
+ */
+export function apparatusArtOf(kind, tier) {
+  registerAlchemyArt();
+  const ki = Math.max(0, APPARATUS_KIND_ORDER.indexOf(kind));
+  const ti = Math.max(0, APPARATUS_TIER_ORDER.indexOf(tier));
+  return { archive: ALCHEMY_ART_ARCHIVE, record: APPARATUS_ART_BASE_RECORD + ki * APPARATUS_TIER_ORDER.length + ti };
 }
 
 /**

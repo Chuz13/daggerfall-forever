@@ -60,6 +60,8 @@ export const DEFAULT_COLLECTION_NAMES = Object.freeze({
   Port: 'Port_Strings',
 });
 
+import { apparatusByTemplate } from './alchemy/alchemyApparatusData.js';
+
 /** TextManager.cs:45 - what an unfound, unexcepted lookup answers. */
 export const LOCALIZED_TEXT_LOOKUP_ERROR = '<LocaleText-NotFound>';
 
@@ -368,7 +370,10 @@ export const getLocalizedItemName = (id, fallback) =>
     ? t('item.mortarAndPestle', fallback || 'Mortar and Pestle')
     : id === 587
       ? t('item.spellTome.name', fallback || 'Spell Tome')
-      : fallback);
+      : (() => {
+          const appa = apparatusByTemplate(id);
+          return appa ? t(appa.l10nKey, fallback || appa.name) : fallback;
+        })());
 
 /** GetLocalizedMagicItemName (TextManager.cs:534-541): by magic item template index, else `fallback`. */
 export const getLocalizedMagicItemName = (id, fallback) =>

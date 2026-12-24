@@ -22,6 +22,7 @@
 // default. The final `default:` arm catches potions (a filled glass
 // bottle) before falling back to the misc record.
 import { wagonItemName } from '../wagon/wagonKinds.js';   // WAGONS1: the Open Wagon's and the Caravan's names
+import { apparatusCardLines } from '../alchemy/alchemyApparatus.js';
 import { horseBornStats, bondTier, STEED_STATS, STEED_STAT_TEXT } from '../steedCare.js';   // STEED1: a horse's nature on its card
 import { isOatsItem, isWagonKitItem } from '../upkeep/upkeepItemRows.js';   // STEED1/WAGONS4: what the two are for
 import { KIT_MEND, WAGON_KIT_CEILING } from '../wagon/wagonUpkeep.js';
@@ -608,6 +609,11 @@ export function ingredientAlchemyLines(item) {
   const slots = ingredientEffectsOf(item?.templateIndex);
   if (!slots) return [];
   return slots.map((id, i) => (isEffectKnown(item.templateIndex, i) ? `• ${alchemyEffectName(id)}` : '• ???'));
+}
+
+/** Info lines for alchemy apparatus cards (kind, tier, quality, bonuses). */
+export function apparatusInfoLines(item) {
+  return apparatusCardLines(item);
 }
 
 /** MacroHelper's PotionRecipeIngredients (DaggerfallUnityItemMCP.cs:245-260) - the second box

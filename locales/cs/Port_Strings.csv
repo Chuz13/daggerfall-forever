@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Patříte k ukázněnému, výřečnému národu p
 chargen.race.imperial.gifts,"Císařští bojují s osvědčenou kázní meče a štítu, vynikají v obchodě i přesvědčování a těší se široké přízni v civilizovaných zemích."
 chargen.race.imperial.ask,Má být vaše postava Císařský?
 race.overhaul.desc.Imperial,"Oblíbené zbraně: Dlouhá čepel a tupé zbraně (zásah a poškození podle úrovně). +10 Osobnost, +5 Štěstí. +10 Obchodnictví a Etiketa, +5 Znalost ulice, +10 přízeň Obchodníků a Šlechty / +5 Prostého lidu. Kázeň legie (se štítem): +6 Zbroj na všechny části, -25% spotřeba únavy na blok a odstrčení, -25% trvání otřesení."
+item.appa.mortar.journeyman,Hmoždíř a tlouček (Tovaryš)
+item.appa.mortar.master,Hmoždíř a tlouček (Mistr)
+item.appa.mortar.grandmaster,Hmoždíř a tlouček (Velmistr)
+item.appa.mortar.secretMaster,Hmoždíř a tlouček (Tajný mistr)
+item.appa.alembic.apprentice,Alembik (Učeň)
+item.appa.alembic.journeyman,Alembik (Tovaryš)
+item.appa.alembic.master,Alembik (Mistr)
+item.appa.alembic.grandmaster,Alembik (Velmistr)
+item.appa.alembic.secretMaster,Alembik (Tajný mistr)
+item.appa.retort.apprentice,Retorta (Učeň)
+item.appa.retort.journeyman,Retorta (Tovaryš)
+item.appa.retort.master,Retorta (Mistr)
+item.appa.retort.grandmaster,Retorta (Velmistr)
+item.appa.retort.secretMaster,Retorta (Tajný mistr)
+item.appa.calcinator.apprentice,Kalcinátor (Učeň)
+item.appa.calcinator.journeyman,Kalcinátor (Tovaryš)
+item.appa.calcinator.master,Kalcinátor (Mistr)
+item.appa.calcinator.grandmaster,Kalcinátor (Velmistr)
+item.appa.calcinator.secretMaster,Kalcinátor (Tajný mistr)
+alch.appa.tier.apprentice,Učeň
+alch.appa.tier.journeyman,Tovaryš
+alch.appa.tier.master,Mistr
+alch.appa.tier.grandmaster,Velmistr
+alch.appa.tier.secretMaster,Tajný mistr
+alch.appa.kind.mortar,Hmoždíř
+alch.appa.kind.alembic,Alembik
+alch.appa.kind.retort,Retorta
+alch.appa.kind.calcinator,Kalcinátor
+alch.appa.quality,Kvalita {q}
+alch.appa.station,Stanice
+alch.appa.none,Žádný
+alch.appa.stat.mortar,Všechny lektvary +{p}% · Silný +{c}%
+alch.appa.stat.mortarUse,Otevře přenosný alchymista
+alch.appa.stat.alembicCut,Vedlejší účinky -{p}%
+alch.appa.stat.alembicPoison,Trvání jedu +{p}%
+alch.appa.stat.alembicSave,Čistota: úspora přísady +{p}%
+alch.appa.stat.retort,Pozitivní účinky +{p}%
+alch.appa.stat.calcinator,Všechny účinky +{p}%
+alch.appa.short.potency,Síla
+alch.appa.short.sideEffects,Vedlejší
+alch.appa.short.poisonDur,Trvání jedu
+broker.coven.secretAppa,Přístroje Tajného mistra
+broker.coven.secretAppaSub,10 Žárů + 2 Hvězdné sklo → Nenalezený nástroj
+broker.coven.secretAppaDone,Nalezeny všechny {n}/{n} — výměna dá náhodný duplikát
+broker.coven.gotSecretAppa,Sabat vám tajně předá: {name}.
+features.alchemyApparatus.title,Alchymistické přístroje
+features.alchemyApparatus.note,"Přidává 5 stupňů hmoždíře, alembiku, retorty a kalcinátoru (až po legendární nástroje). Používá nejlepší z batohu nebo vozu."

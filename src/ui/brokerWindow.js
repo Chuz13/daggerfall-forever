@@ -51,6 +51,8 @@ import { paintTitle, titleBadge } from './playerBadge.js'; // WB9g: the Gatebrea
 import { EG_SINK_EMBERS, EG_PANOPLY_IDS } from '../net/eliteGates/egPay.js'; // EG-E1: the Panoply sink's price and its nine pieces
 import { t } from '../systems/textManager.js';
 import { DAEDRIC_RELIQUARY_IDS, esRelicFoundIds } from '../systems/esRelics/esRelicsStore.js'; // ARMORY: the Dagonfire pieces' words, in the player's language
+import { SECRET_MASTER_APPARATUS_IDS } from '../systems/alchemy/alchemyApparatusData.js';
+import { foundApparatusIds } from '../systems/alchemy/alchemyStore.js';
 import { ARMORY_LOOK, armorySlotName } from './armoryText.js';
 import { armoryKitOf } from '../net/armoryLaw.js';
 import { loadAuraPreview } from './enhanced/enhancedShop.js'; // ARMORY: a piece shown on its stage, as the shop shows one
@@ -281,7 +283,7 @@ const armoryKept = () =>
  *   wearInsignia?: ((row: any) => Promise<{ ok: boolean, text?: string|null }>) | null, insigniaBusy?: (() => boolean) | null, preview?: ((canvas: HTMLCanvasElement, aura: string|null, kit?: string|null) => Promise<{ stop: () => void }|null>) | null,
  *   panoply?: { offline?: boolean, sub?: string | null, rows: () => Array<{ id: string, name: string, kind?: string, bought: boolean, spent: boolean }>,
  *     buy: (id: string) => Promise<{ ok: boolean, text?: string|null }>, load?: (() => Promise<void>) | null, busy?: (() => boolean) | null } | null,
- *   covenExchange?: { starglassCount?: () => number, aetherics?: () => any[], glassToEmbers?: () => any, glassToWitch?: () => any, daedricReliquary?: () => any, emberToPellets?: () => any, tradeAetheric?: (item: any) => any } | null,
+ *   covenExchange?: { starglassCount?: () => number, aetherics?: () => any[], glassToEmbers?: () => any, glassToWitch?: () => any, daedricReliquary?: () => any, secretMasterApparatus?: () => any, emberToPellets?: () => any, tradeAetheric?: (item: any) => any } | null,
  * }} deps
  *   WB9g: `insignia` the Broker's insignia as the account holds them (net/insignia.js - the host's rows, the service's word),
  *   `insigniaLoad` asked once as the window opens (the account's wardrobe), `buyInsignia` and `wearInsignia` the account's
@@ -708,6 +710,25 @@ export function mountBrokerWindow(host, deps) {
           haveCount: haveMats,
           btnText: t('broker.coven.tradeBtn', 'Trade'),
           act: () => cx.daedricReliquary(),
+        });
+      }
+      if (cx.secretMasterApparatus) {
+        const haveMats = embersHave >= 10 && glassHave >= 2 ? 1 : 0;
+        const foundSet = new Set(foundApparatusIds());
+        const smFound = SECRET_MASTER_APPARATUS_IDS.filter((id) => foundSet.has(id)).length;
+        const smTotal = SECRET_MASTER_APPARATUS_IDS.length;
+        addExchangeRow({
+          code: 'SM',
+          titleText: `${t('broker.coven.secretAppa', "Secret Master's Apparatus")} (${smFound}/${smTotal})`,
+          subText:
+            smFound >= smTotal
+              ? t('broker.coven.secretAppaDone', 'All {n}/{n} found — trades yield a random duplicate', { n: smTotal })
+              : t('broker.coven.secretAppaSub', "10 Embers + 2 Starfall Glass → Unfound Secret Master's tool"),
+          priceText: t('broker.coven.reliquaryPrice', '{e} Embers + {g} Glass', { e: 10, g: 2 }),
+          needCount: 1,
+          haveCount: haveMats,
+          btnText: t('broker.coven.tradeBtn', 'Trade'),
+          act: () => cx.secretMasterApparatus(),
         });
       }
       const tradeables = cx.aetherics?.() ?? [];

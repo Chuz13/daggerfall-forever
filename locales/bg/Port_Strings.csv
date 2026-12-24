@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Вие сте част от дисциплинир
 chargen.race.imperial.gifts,"Имперците се бият с изпитан ред с меч и щит, блестят в търговията и убеждението и се радват на благоразположение в цивилизованите земи."
 chargen.race.imperial.ask,Да бъде ли вашият герой имперец?
 race.overhaul.desc.Imperial,"Предпочитани оръжия: Дълги остриета и тъпо оръжие (попадения и щети според нивото). +10 Харизма, +5 Късмет. +10 Търговия и Етикет, +5 Улична мъдрост, +10 репутация сред Търговци и Аристокрация / +5 сред Обикновените хора. Дисциплина на легиона (с щит): +6 Броня на всички части, -25% разход на издръжливост за блок и отблъскване, -25% времетраене на зашеметяване."
+item.appa.mortar.journeyman,Хаван и чукало (Калфа)
+item.appa.mortar.master,Хаван и чукало (Майстор)
+item.appa.mortar.grandmaster,Хаван и чукало (Гросмайстор)
+item.appa.mortar.secretMaster,Хаван и чукало (Таен майстор)
+item.appa.alembic.apprentice,Аламбик (Чирак)
+item.appa.alembic.journeyman,Аламбик (Калфа)
+item.appa.alembic.master,Аламбик (Майстор)
+item.appa.alembic.grandmaster,Аламбик (Гросмайстор)
+item.appa.alembic.secretMaster,Аламбик (Таен майстор)
+item.appa.retort.apprentice,Реторта (Чирак)
+item.appa.retort.journeyman,Реторта (Калфа)
+item.appa.retort.master,Реторта (Майстор)
+item.appa.retort.grandmaster,Реторта (Гросмайстор)
+item.appa.retort.secretMaster,Реторта (Таен майстор)
+item.appa.calcinator.apprentice,Калцинатор (Чирак)
+item.appa.calcinator.journeyman,Калцинатор (Калфа)
+item.appa.calcinator.master,Калцинатор (Майстор)
+item.appa.calcinator.grandmaster,Калцинатор (Гросмайстор)
+item.appa.calcinator.secretMaster,Калцинатор (Таен майстор)
+alch.appa.tier.apprentice,Чирак
+alch.appa.tier.journeyman,Калфа
+alch.appa.tier.master,Майстор
+alch.appa.tier.grandmaster,Гросмайстор
+alch.appa.tier.secretMaster,Таен майстор
+alch.appa.kind.mortar,Хаван
+alch.appa.kind.alembic,Аламбик
+alch.appa.kind.retort,Реторта
+alch.appa.kind.calcinator,Калцинатор
+alch.appa.quality,Качество {q}
+alch.appa.station,Станция
+alch.appa.none,Няма
+alch.appa.stat.mortar,Всички отвари +{p}% · Мощно +{c}%
+alch.appa.stat.mortarUse,Отваря преносим алхимик
+alch.appa.stat.alembicCut,Странични ефекти -{p}%
+alch.appa.stat.alembicPoison,Трайност на отровата +{p}%
+alch.appa.stat.alembicSave,Чистота: пести реагент +{p}%
+alch.appa.stat.retort,Полезни ефекти +{p}%
+alch.appa.stat.calcinator,Всички ефекти +{p}%
+alch.appa.short.potency,Сила
+alch.appa.short.sideEffects,Странични
+alch.appa.short.poisonDur,Трайност яд
+broker.coven.secretAppa,Апаратура на Тайния майстор
+broker.coven.secretAppaSub,10 въглена + 2 звездно стъкло → Ненамерен уред на Тайния майстор
+broker.coven.secretAppaDone,Всички {n}/{n} намерени — размяната дава случаен дубликат
+broker.coven.gotSecretAppa,Ковенът тайно ви дава: {name}.
+features.alchemyApparatus.title,Алхимична апаратура
+features.alchemyApparatus.note,"Добавя 5 нива на хаван и чукало, аламбик, реторта и калцинатор (до легендарни уреди на Тайния майстор). Използва най-добрите от раницата или каруцата."

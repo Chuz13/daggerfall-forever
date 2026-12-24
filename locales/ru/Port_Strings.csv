@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Вы принадлежите к дисципли�
 chargen.race.imperial.gifts,"Имперцы сражаются с отточенной выучкой меча и щита, преуспевают в торговле и убеждении и пользуются широким расположением в цивилизованных землях."
 chargen.race.imperial.ask,Будет ли ваш персонаж имперцем?
 race.overhaul.desc.Imperial,"Любимое оружие: Длинные клинки и Дробящее (меткость и урон от уровня). +10 Обаяние, +5 Удача. +10 Торговля и Этикет, +5 Знание улиц, +10 отношение Торговцев и Знати / +5 Простолюдинов. Строй Легиона (со щитом): +6 к броне на все части тела, -25% расхода выносливости на блок и толчок, -25% длительности ошеломления."
+item.appa.mortar.journeyman,Ступка и пестик (Подмастерье)
+item.appa.mortar.master,Ступка и пестик (Мастер)
+item.appa.mortar.grandmaster,Ступка и пестик (Грандмастер)
+item.appa.mortar.secretMaster,Ступка и пестик (Тайный мастер)
+item.appa.alembic.apprentice,Аламбик (Ученик)
+item.appa.alembic.journeyman,Аламбик (Подмастерье)
+item.appa.alembic.master,Аламбик (Мастер)
+item.appa.alembic.grandmaster,Аламбик (Грандмастер)
+item.appa.alembic.secretMaster,Аламбик (Тайный мастер)
+item.appa.retort.apprentice,Реторта (Ученик)
+item.appa.retort.journeyman,Реторта (Подмастерье)
+item.appa.retort.master,Реторта (Мастер)
+item.appa.retort.grandmaster,Реторта (Грандмастер)
+item.appa.retort.secretMaster,Реторта (Тайный мастер)
+item.appa.calcinator.apprentice,Кальцинатор (Ученик)
+item.appa.calcinator.journeyman,Кальцинатор (Подмастерье)
+item.appa.calcinator.master,Кальцинатор (Мастер)
+item.appa.calcinator.grandmaster,Кальцинатор (Грандмастер)
+item.appa.calcinator.secretMaster,Кальцинатор (Тайный мастер)
+alch.appa.tier.apprentice,Ученик
+alch.appa.tier.journeyman,Подмастерье
+alch.appa.tier.master,Мастер
+alch.appa.tier.grandmaster,Грандмастер
+alch.appa.tier.secretMaster,Тайный мастер
+alch.appa.kind.mortar,Ступка
+alch.appa.kind.alembic,Аламбик
+alch.appa.kind.retort,Реторта
+alch.appa.kind.calcinator,Кальцинатор
+alch.appa.quality,Качество {q}
+alch.appa.station,Станция
+alch.appa.none,Нет
+alch.appa.stat.mortar,Все варки +{p}% · Сильное +{c}%
+alch.appa.stat.mortarUse,Открывает переносную алхимию
+alch.appa.stat.alembicCut,Побочные эффекты -{p}%
+alch.appa.stat.alembicPoison,Длительность яда +{p}%
+alch.appa.stat.alembicSave,Чистота: экономия реагента +{p}%
+alch.appa.stat.retort,Полезные эффекты +{p}%
+alch.appa.stat.calcinator,Все эффекты +{p}%
+alch.appa.short.potency,Сила
+alch.appa.short.sideEffects,Побочки
+alch.appa.short.poisonDur,Длит. яда
+broker.coven.secretAppa,Аппаратура Тайного мастера
+broker.coven.secretAppaSub,10 углей + 2 звёздных стекла → Ненайденный прибор Тайного мастера
+broker.coven.secretAppaDone,Найдены все {n}/{n} — обмен даёт случайный дубликат
+broker.coven.gotSecretAppa,Ковен тайно передаёт вам: {name}.
+features.alchemyApparatus.title,Алхимическая аппаратура
+features.alchemyApparatus.note,"Добавляет 5 уровней ступки и пестика, аламбика, реторты и кальцинатора (до легендарных приборов Тайного мастера). Алхимик использует лучшие из вашего рюкзака или телеги."

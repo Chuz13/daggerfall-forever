@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Fegyelmezett, ékes szólású nép tagja vagy, am
 chargen.race.imperial.gifts,"A birodalmiak gyakorlott kard-és-pajzs fegyelemmel harcolnak, jeleskednek a kereskedelemben és a meggyőzésben, és széles körű megbecsülést élveznek a civilizált földeken."
 chargen.race.imperial.ask,Birodalmi legyen a karaktered?
 race.overhaul.desc.Imperial,"Kedvelt fegyverek: Hosszú penge és tompa fegyver (szintarányos találat és sebzés). +10 Személyiség, +5 Szerencse. +10 Kereskedés és Etikett, +5 Utcai rafinéria, +10 megítélés Kereskedőknél és Nemességnél / +5 Köznépnél. Légiós fegyelem (pajzzsal): +6 Páncél minden testrészre, -25% hárítási és lökési fáradtság, -25% megtántorodás."
+item.appa.mortar.journeyman,Mozsár és törő (Segéd)
+item.appa.mortar.master,Mozsár és törő (Mester)
+item.appa.mortar.grandmaster,Mozsár és törő (Nagymester)
+item.appa.mortar.secretMaster,Mozsár és törő (Titkos mester)
+item.appa.alembic.apprentice,Lombik (Tanonc)
+item.appa.alembic.journeyman,Lombik (Segéd)
+item.appa.alembic.master,Lombik (Mester)
+item.appa.alembic.grandmaster,Lombik (Nagymester)
+item.appa.alembic.secretMaster,Lombik (Titkos mester)
+item.appa.retort.apprentice,Retorta (Tanonc)
+item.appa.retort.journeyman,Retorta (Segéd)
+item.appa.retort.master,Retorta (Mester)
+item.appa.retort.grandmaster,Retorta (Nagymester)
+item.appa.retort.secretMaster,Retorta (Titkos mester)
+item.appa.calcinator.apprentice,Kalcinátor (Tanonc)
+item.appa.calcinator.journeyman,Kalcinátor (Segéd)
+item.appa.calcinator.master,Kalcinátor (Mester)
+item.appa.calcinator.grandmaster,Kalcinátor (Nagymester)
+item.appa.calcinator.secretMaster,Kalcinátor (Titkos mester)
+alch.appa.tier.apprentice,Tanonc
+alch.appa.tier.journeyman,Segéd
+alch.appa.tier.master,Mester
+alch.appa.tier.grandmaster,Nagymester
+alch.appa.tier.secretMaster,Titkos mester
+alch.appa.kind.mortar,Mozsár
+alch.appa.kind.alembic,Lombik
+alch.appa.kind.retort,Retorta
+alch.appa.kind.calcinator,Kalcinátor
+alch.appa.quality,Minőség {q}
+alch.appa.station,Állomás
+alch.appa.none,Nincs
+alch.appa.stat.mortar,Minden főzet +{p}% · Erős +{c}%
+alch.appa.stat.mortarUse,Hordozható alkímia megnyitása
+alch.appa.stat.alembicCut,Mellékhatások -{p}%
+alch.appa.stat.alembicPoison,Méreg időtartam +{p}%
+alch.appa.stat.alembicSave,Tisztaság: alapanyag megtakarítás +{p}%
+alch.appa.stat.retort,Pozitív hatások +{p}%
+alch.appa.stat.calcinator,Minden hatás +{p}%
+alch.appa.short.potency,Erősség
+alch.appa.short.sideEffects,Mellékhatás
+alch.appa.short.poisonDur,Méreg idő
+broker.coven.secretAppa,Titkos mester eszközei
+broker.coven.secretAppaSub,10 parázs + 2 csillagüveg → Nem talált eszköz
+broker.coven.secretAppaDone,Mind a {n}/{n} megvan — véletlen másolatot ad
+broker.coven.gotSecretAppa,A rend titokban átadja: {name}.
+features.alchemyApparatus.title,Alkímiai eszközök
+features.alchemyApparatus.note,"5 szintű mozsarat, lombikot, retortát és kalcinátort ad hozzá (legendás eszközökig). A hátizsákban vagy szekéren lévő legjobbat használja."

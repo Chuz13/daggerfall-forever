@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Du tilhører et disiplinert og veltalende folk, kj
 chargen.race.imperial.gifts,"Keiserlige kjemper med innøvd sverd-og-skjold-disiplin, utmerker seg i handel og overtalelse og nyter bred velvilje i siviliserte land."
 chargen.race.imperial.ask,Skal figuren din være keiserlig?
 race.overhaul.desc.Imperial,"Foretrukne våpen: Langklinge og stumpvåpen (nivåskalert treff og skade). +10 Personlighet, +5 Hell. +10 Handel og Etikette, +5 Gategløgghet, +10 anseelse hos Kjøpmenn og Adel / +5 Vanlige folk. Legionens disiplin (med skjold): +6 Rustning på alle deler, -25% blokk- og dytt-utmattelse, -25% varighet på svimmelhet."
+item.appa.mortar.journeyman,Morter og støter (Svenn)
+item.appa.mortar.master,Morter og støter (Mester)
+item.appa.mortar.grandmaster,Morter og støter (Stormester)
+item.appa.mortar.secretMaster,Morter og støter (Hemmelig Mester)
+item.appa.alembic.apprentice,Alembik (Lærling)
+item.appa.alembic.journeyman,Alembik (Svenn)
+item.appa.alembic.master,Alembik (Mester)
+item.appa.alembic.grandmaster,Alembik (Stormester)
+item.appa.alembic.secretMaster,Alembik (Hemmelig Mester)
+item.appa.retort.apprentice,Retort (Lærling)
+item.appa.retort.journeyman,Retort (Svenn)
+item.appa.retort.master,Retort (Mester)
+item.appa.retort.grandmaster,Retort (Stormester)
+item.appa.retort.secretMaster,Retort (Hemmelig Mester)
+item.appa.calcinator.apprentice,Kalsinator (Lærling)
+item.appa.calcinator.journeyman,Kalsinator (Svenn)
+item.appa.calcinator.master,Kalsinator (Mester)
+item.appa.calcinator.grandmaster,Kalsinator (Stormester)
+item.appa.calcinator.secretMaster,Kalsinator (Hemmelig Mester)
+alch.appa.tier.apprentice,Lærling
+alch.appa.tier.journeyman,Svenn
+alch.appa.tier.master,Mester
+alch.appa.tier.grandmaster,Stormester
+alch.appa.tier.secretMaster,Hemmelig Mester
+alch.appa.kind.mortar,Morter
+alch.appa.kind.alembic,Alembik
+alch.appa.kind.retort,Retort
+alch.appa.kind.calcinator,Kalsinator
+alch.appa.quality,Kvalitet {q}
+alch.appa.station,Stasjon
+alch.appa.none,Ingen
+alch.appa.stat.mortar,Alle brygg +{p}% · Kraftig +{c}%
+alch.appa.stat.mortarUse,Åpner bærbar eliksirmaker
+alch.appa.stat.alembicCut,Bivirkninger -{p}%
+alch.appa.stat.alembicPoison,Giftvarighet +{p}%
+alch.appa.stat.alembicSave,Renhet: spar ingrediens +{p}%
+alch.appa.stat.retort,Positive effekter +{p}%
+alch.appa.stat.calcinator,Alle effekter +{p}%
+alch.appa.short.potency,Styrke
+alch.appa.short.sideEffects,Bivirkninger
+alch.appa.short.poisonDur,Giftvarighet
+broker.coven.secretAppa,Hemmelig Mesters Utstyr
+broker.coven.secretAppaSub,10 Glør + 2 Stjerneglass → Ufunnet verktøy
+broker.coven.secretAppaDone,Alle {n}/{n} funnet — gir en tilfeldig duplikat
+broker.coven.gotSecretAppa,Sirkelen smugler til deg: {name}.
+features.alchemyApparatus.title,Alkymiutstyr
+features.alchemyApparatus.note,"Legger til 5 nivåer av morter, alembik, retort og kalsinator (opp til legendariske verktøy). Bruker det beste av hver type i sekk eller vogn."

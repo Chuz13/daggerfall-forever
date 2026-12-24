@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Ανήκετε σε έναν πειθαρχημέ�
 chargen.race.imperial.gifts,"Οι Αυτοκρατορικοί πολεμούν με ασκημένη πειθαρχία ξίφους και ασπίδας, διαπρέπουν στο εμπόριο και την πειθώ και χαίρουν ευρείας εύνοιας στις πολιτισμένες χώρες."
 chargen.race.imperial.ask,Θέλετε ο χαρακτήρας σας να είναι Αυτοκρατορικός;
 race.overhaul.desc.Imperial,"Αγαπημένα όπλα: Μακριές λεπίδες & αμβλέα όπλα (ευστοχία & ζημιά ανά επίπεδο). +10 Προσωπικότητα, +5 Τύχη. +10 Εμπορία & Εθιμοτυπία, +5 Εξυπνάδα του δρόμου, +10 φήμη σε Εμπόρους & Ευγενείς / +5 στον Κοινό λαό. Πειθαρχία Λεγεώνας (με ασπίδα): +6 Πανοπλία παντού, -25% κόπωση αποκρούσεων & ώθησης, -25% διάρκεια ζάλης."
+item.appa.mortar.journeyman,Γουδί και γουδοχέρι (Τεχνίτης)
+item.appa.mortar.master,Γουδί και γουδοχέρι (Δάσκαλος)
+item.appa.mortar.grandmaster,Γουδί και γουδοχέρι (Μέγας Δάσκαλος)
+item.appa.mortar.secretMaster,Γουδί και γουδοχέρι (Μυστικός Δάσκαλος)
+item.appa.alembic.apprentice,Άμβυκας (Μαθητευόμενος)
+item.appa.alembic.journeyman,Άμβυκας (Τεχνίτης)
+item.appa.alembic.master,Άμβυκας (Δάσκαλος)
+item.appa.alembic.grandmaster,Άμβυκας (Μέγας Δάσκαλος)
+item.appa.alembic.secretMaster,Άμβυκας (Μυστικός Δάσκαλος)
+item.appa.retort.apprentice,Κέρατο (Μαθητευόμενος)
+item.appa.retort.journeyman,Κέρατο (Τεχνίτης)
+item.appa.retort.master,Κέρατο (Δάσκαλος)
+item.appa.retort.grandmaster,Κέρατο (Μέγας Δάσκαλος)
+item.appa.retort.secretMaster,Κέρατο (Μυστικός Δάσκαλος)
+item.appa.calcinator.apprentice,Ασβεστοκάμινος (Μαθητευόμενος)
+item.appa.calcinator.journeyman,Ασβεστοκάμινος (Τεχνίτης)
+item.appa.calcinator.master,Ασβεστοκάμινος (Δάσκαλος)
+item.appa.calcinator.grandmaster,Ασβεστοκάμινος (Μέγας Δάσκαλος)
+item.appa.calcinator.secretMaster,Ασβεστοκάμινος (Μυστικός Δάσκαλος)
+alch.appa.tier.apprentice,Μαθητευόμενος
+alch.appa.tier.journeyman,Τεχνίτης
+alch.appa.tier.master,Δάσκαλος
+alch.appa.tier.grandmaster,Μέγας Δάσκαλος
+alch.appa.tier.secretMaster,Μυστικός Δάσκαλος
+alch.appa.kind.mortar,Γουδί
+alch.appa.kind.alembic,Άμβυκας
+alch.appa.kind.retort,Κέρατο
+alch.appa.kind.calcinator,Ασβεστοκάμινος
+alch.appa.quality,Ποιότητα {q}
+alch.appa.station,Σταθμός
+alch.appa.none,Κανένα
+alch.appa.stat.mortar,Όλα τα φίλτρα +{p}% · Ισχυρό +{c}%
+alch.appa.stat.mortarUse,Ανοίγει φορητό παρασκευαστή
+alch.appa.stat.alembicCut,Παρενέργειες -{p}%
+alch.appa.stat.alembicPoison,Διάρκεια δηλητηρίου +{p}%
+alch.appa.stat.alembicSave,Καθαρότητα: εξοικονόμηση +{p}%
+alch.appa.stat.retort,Θετικές επιδράσεις +{p}%
+alch.appa.stat.calcinator,Όλες οι επιδράσεις +{p}%
+alch.appa.short.potency,Ισχύς
+alch.appa.short.sideEffects,Παρενέργειες
+alch.appa.short.poisonDur,Διάρκεια δηλ.
+broker.coven.secretAppa,Εξοπλισμός Μυστικού Δασκάλου
+broker.coven.secretAppaSub,10 Κάρβουνα + 2 Αστρόγυαλο → Εργαλείο που λείπει
+broker.coven.secretAppaDone,Βρέθηκαν και τα {n}/{n} — δίνει τυχαίο αντίγραφο
+broker.coven.gotSecretAppa,Η σύναξη σου δίνει κρυφά: {name}.
+features.alchemyApparatus.title,Αλχημικός εξοπλισμός
+features.alchemyApparatus.note,"Προσθέτει 5 βαθμίδες γουδιού, άμβυκα, κέρατου και ασβεστοκαμίνου (έως θρυλικά εργαλεία). Χρησιμοποιεί τα καλύτερα από το σάκο ή το κάρο."

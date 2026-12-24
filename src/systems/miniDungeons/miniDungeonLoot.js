@@ -13,6 +13,14 @@ import {
 import { mintCondition, setItemFields } from '../item/itemTemplates.js';
 import { isEsRelic, rollEsRelicForContext } from '../esRelics/esRelicsStore.js';
 import { rollMiniDungeonSpellTome } from '../spell/spellTome.js';
+import {
+  isAlchemyApparatusOn,
+  createApparatus,
+  MASTER_APPARATUS_IDS,
+  GRANDMASTER_APPARATUS_IDS,
+  SECRET_MASTER_APPARATUS_IDS,
+} from '../alchemy/alchemyApparatus.js';
+import { foundApparatusIds, noteApparatusFind } from '../alchemy/alchemyStore.js';
 
 let _nextUid = 900000;
 function ensureValidItem(item, rng) {
@@ -134,6 +142,26 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
   }
 
   rollMiniDungeonSpellTome(items, isMain, rng);
+
+  if (isMain && isAlchemyApparatusOn()) {
+    const pickAppa = (pool, bias) => {
+      const found = new Set(foundApparatusIds());
+      const src = bias > 0 && rng() < bias ? pool.filter((id) => !found.has(id)) : [];
+      const from = src.length ? src : pool;
+      return from[Math.min(from.length - 1, Math.floor(rng() * from.length))];
+    };
+    let appaId = null;
+    if (lvl >= 18 && rng() < 0.012) appaId = pickAppa(SECRET_MASTER_APPARATUS_IDS, 0.85);
+    else if (lvl >= 14 && rng() < 0.025) appaId = pickAppa(GRANDMASTER_APPARATUS_IDS, 0.7);
+    else if (lvl >= 10 && rng() < 0.05) appaId = pickAppa(MASTER_APPARATUS_IDS, 0);
+    if (appaId != null) {
+      const appa = createApparatus(appaId);
+      if (appa) {
+        noteApparatusFind(appaId);
+        items.push(appa);
+      }
+    }
+  }
 
   return items;
 }

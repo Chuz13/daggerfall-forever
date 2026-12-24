@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Vous appartenez à un peuple discipliné et à la 
 chargen.race.imperial.gifts,"Les Impériaux combattent avec une discipline éprouvée à l’épée et au bouclier, excellent dans le négoce et la persuasion et jouissent d’une large faveur en terres civilisées."
 chargen.race.imperial.ask,Votre personnage sera-t-il un Impérial ?
 race.overhaul.desc.Imperial,"Armes de prédilection : Lame longue et Arme contondante (précision et dégâts selon le niveau). +10 Personnalité, +5 Chance. +10 Marchandage et Étiquette, +5 Connaissance de la rue, +10 estime Marchands et Noblesse / +5 Roturiers. Discipline de la Légion (avec un bouclier) : +6 Armure partout, -25% Fatigue de parade et de poussée, -25% durée d’étourdissement."
+item.appa.mortar.journeyman,Mortier et pilon (Compagnon)
+item.appa.mortar.master,Mortier et pilon (Maître)
+item.appa.mortar.grandmaster,Mortier et pilon (Grand maître)
+item.appa.mortar.secretMaster,Mortier et pilon (Maître secret)
+item.appa.alembic.apprentice,Alambic (Apprenti)
+item.appa.alembic.journeyman,Alambic (Compagnon)
+item.appa.alembic.master,Alambic (Maître)
+item.appa.alembic.grandmaster,Alambic (Grand maître)
+item.appa.alembic.secretMaster,Alambic (Maître secret)
+item.appa.retort.apprentice,Cornue (Apprenti)
+item.appa.retort.journeyman,Cornue (Compagnon)
+item.appa.retort.master,Cornue (Maître)
+item.appa.retort.grandmaster,Cornue (Grand maître)
+item.appa.retort.secretMaster,Cornue (Maître secret)
+item.appa.calcinator.apprentice,Calcinateur (Apprenti)
+item.appa.calcinator.journeyman,Calcinateur (Compagnon)
+item.appa.calcinator.master,Calcinateur (Maître)
+item.appa.calcinator.grandmaster,Calcinateur (Grand maître)
+item.appa.calcinator.secretMaster,Calcinateur (Maître secret)
+alch.appa.tier.apprentice,Apprenti
+alch.appa.tier.journeyman,Compagnon
+alch.appa.tier.master,Maître
+alch.appa.tier.grandmaster,Grand maître
+alch.appa.tier.secretMaster,Maître secret
+alch.appa.kind.mortar,Mortier
+alch.appa.kind.alembic,Alambic
+alch.appa.kind.retort,Cornue
+alch.appa.kind.calcinator,Calcinateur
+alch.appa.quality,Qualité {q}
+alch.appa.station,Station
+alch.appa.none,Aucun
+alch.appa.stat.mortar,Toutes potions +{p}% · Puissant +{c}%
+alch.appa.stat.mortarUse,Ouvre le laboratoire portable
+alch.appa.stat.alembicCut,Effets secondaires -{p}%
+alch.appa.stat.alembicPoison,Durée du poison +{p}%
+alch.appa.stat.alembicSave,Pureté : réactif économisé +{p}%
+alch.appa.stat.retort,Effets positifs +{p}%
+alch.appa.stat.calcinator,Tous effets +{p}%
+alch.appa.short.potency,Puissance
+alch.appa.short.sideEffects,Effets sec.
+alch.appa.short.poisonDur,Durée poison
+broker.coven.secretAppa,Appareils du Maître secret
+broker.coven.secretAppaSub,10 Braises + 2 Verre stellaire → Outil du Maître secret inconnu
+broker.coven.secretAppaDone,Tous {n}/{n} trouvés — donne un doublon aléatoire
+broker.coven.gotSecretAppa,Le coven vous fournit secrètement : {name}.
+features.alchemyApparatus.title,Appareils d'alchimie
+features.alchemyApparatus.note,"Ajoute 5 rangs de mortier, alambic, cornue et calcinateur (jusqu’aux outils légendaires du Maître secret). Utilise le meilleur de chaque type dans votre sac ou chariot."

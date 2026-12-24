@@ -6543,7 +6543,9 @@ export function createWorldModes(host) {
       const sellsSoulGems = canAccessService(guild, membership, 'BuySoulgems');
       const gemTier = !ownTemple && !isSoulGemPurchaseAllowed(playerEntity, 0).allowed ? 0 : (ownTemple || isSoulGemPurchaseAllowed(playerEntity, 250).allowed) ? 2 : 1;
       const playerLevel = playerEntity.level ?? 1, gender = playerEntity.gender ?? 0;
-      const shelf = guildShelf(`BuyMagicItems|${sellsSoulGems ? 1 : 0}|${gemTier}|${playerLevel}|${gender}`, () => stockGuildMagicItems({   // GUILD-SHELF: the day's, as the soul gems'
+      const magesGuildRank = route?.guildGroup === GUILD_GROUPS.MagesGuild ? (kept?.rank ?? -1) : -1;
+      const mgTag = magesGuildRank >= 4 ? `|mg${magesGuildRank}` : '';
+      const shelf = guildShelf(`BuyMagicItems|${sellsSoulGems ? 1 : 0}|${gemTier}|${playerLevel}|${gender}${mgTag}`, () => stockGuildMagicItems({   // GUILD-SHELF: the day's, as the soul gems'
         quality: shelfQuality(),   // CHAP3c: the chapter's band on the shelf
         gameMinutes: Math.floor(worldMinutes()),
         sellsSoulGems,
@@ -6552,6 +6554,7 @@ export function createWorldModes(host) {
         playerLevel,
         gender,
         soulPointsOf: (t) => ENEMY_BASICS[t]?.soulPts ?? 0,
+        magesGuildRank,
       }));
       flow = openTradeWindow(shelf, b ?? {}, 'Buy', { guildFactionId: guild?.factionId ?? null, freeTrade: ownTemple });
       return flow ?? DOOR_REFUSED;   // DISC10-E L3

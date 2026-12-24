@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Je behoort tot een gedisciplineerd, welbespraakt v
 chargen.race.imperial.gifts,"Keizerlijken vechten met geoefende zwaard-en-schilddiscipline, blinken uit in handel en overreding en genieten brede gunst in beschaafde landen."
 chargen.race.imperial.ask,Wordt jouw personage een Keizerlijke?
 race.overhaul.desc.Imperial,"Favoriete wapens: Lang zwaard & slagwapen (treffer & schade naar niveau). +10 Persoonlijkheid, +5 Geluk. +10 Handel & Etiquette, +5 Straatwijsheid, +10 aanzien bij Kooplieden & Adel / +5 Burgers. Legioendiscipline (met schild): +6 Pantser op alle delen, -25% blok- & duwvermoeidheid, -25% wankelduur."
+item.appa.mortar.journeyman,Vijzel en stamper (Gezel)
+item.appa.mortar.master,Vijzel en stamper (Meester)
+item.appa.mortar.grandmaster,Vijzel en stamper (Grootmeester)
+item.appa.mortar.secretMaster,Vijzel en stamper (Geheime Meester)
+item.appa.alembic.apprentice,Alembiek (Leerling)
+item.appa.alembic.journeyman,Alembiek (Gezel)
+item.appa.alembic.master,Alembiek (Meester)
+item.appa.alembic.grandmaster,Alembiek (Grootmeester)
+item.appa.alembic.secretMaster,Alembiek (Geheime Meester)
+item.appa.retort.apprentice,Retort (Leerling)
+item.appa.retort.journeyman,Retort (Gezel)
+item.appa.retort.master,Retort (Meester)
+item.appa.retort.grandmaster,Retort (Grootmeester)
+item.appa.retort.secretMaster,Retort (Geheime Meester)
+item.appa.calcinator.apprentice,Calcinator (Leerling)
+item.appa.calcinator.journeyman,Calcinator (Gezel)
+item.appa.calcinator.master,Calcinator (Meester)
+item.appa.calcinator.grandmaster,Calcinator (Grootmeester)
+item.appa.calcinator.secretMaster,Calcinator (Geheime Meester)
+alch.appa.tier.apprentice,Leerling
+alch.appa.tier.journeyman,Gezel
+alch.appa.tier.master,Meester
+alch.appa.tier.grandmaster,Grootmeester
+alch.appa.tier.secretMaster,Geheime Meester
+alch.appa.kind.mortar,Vijzel
+alch.appa.kind.alembic,Alembiek
+alch.appa.kind.retort,Retort
+alch.appa.kind.calcinator,Calcinator
+alch.appa.quality,Kwaliteit {q}
+alch.appa.station,Station
+alch.appa.none,Geen
+alch.appa.stat.mortar,Alle brouwsels +{p}% · Krachtig +{c}%
+alch.appa.stat.mortarUse,Opent draagbare alchemie
+alch.appa.stat.alembicCut,Bijwerkingen -{p}%
+alch.appa.stat.alembicPoison,Gifduur +{p}%
+alch.appa.stat.alembicSave,Zuiverheid: spaar ingrediënt +{p}%
+alch.appa.stat.retort,Positieve effecten +{p}%
+alch.appa.stat.calcinator,Alle effecten +{p}%
+alch.appa.short.potency,Kracht
+alch.appa.short.sideEffects,Bijwerkingen
+alch.appa.short.poisonDur,Gifduur
+broker.coven.secretAppa,Uitrusting van de Geheime Meester
+broker.coven.secretAppaSub,10 Sintels + 2 Sterrenglas → Ongevonden gereedschap
+broker.coven.secretAppaDone,Alle {n}/{n} gevonden — ruil geeft een willekeurig duplicaat
+broker.coven.gotSecretAppa,De heksenkring smokkelt je: {name}.
+features.alchemyApparatus.title,Alchemie-apparatuur
+features.alchemyApparatus.note,"Voegt 5 rangen vijzel, alembiek, retort en calcinator toe (tot legendarische stukken). Gebruikt de beste van elk type in je tas of kar."

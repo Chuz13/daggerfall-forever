@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"You are part of a disciplined, silver-tongued peop
 chargen.race.imperial.gifts,"Imperials fight with practiced sword-and-shield discipline, excel in trade and persuasion, and enjoy broad favor across civilized lands."
 chargen.race.imperial.ask,Is your character to be an Imperial?
 race.overhaul.desc.Imperial,"Favored weapons: Long Blade & Blunt Weapon (level-scaled Hit & Damage). +10 Personality, +5 Luck. +10 Mercantile & Etiquette, +5 Streetwise, +10 Merchants & Nobility / +5 Commoners standing. Legion Discipline (with a shield): +6 Armor on all parts, -25% block & shove Fatigue cost, -25% stagger duration."
+item.appa.mortar.journeyman,Journeyman Mortar and Pestle
+item.appa.mortar.master,Master Mortar and Pestle
+item.appa.mortar.grandmaster,Grandmaster Mortar and Pestle
+item.appa.mortar.secretMaster,Secret Master's Mortar and Pestle
+item.appa.alembic.apprentice,Apprentice Alembic
+item.appa.alembic.journeyman,Journeyman Alembic
+item.appa.alembic.master,Master Alembic
+item.appa.alembic.grandmaster,Grandmaster Alembic
+item.appa.alembic.secretMaster,Secret Master's Alembic
+item.appa.retort.apprentice,Apprentice Retort
+item.appa.retort.journeyman,Journeyman Retort
+item.appa.retort.master,Master Retort
+item.appa.retort.grandmaster,Grandmaster Retort
+item.appa.retort.secretMaster,Secret Master's Retort
+item.appa.calcinator.apprentice,Apprentice Calcinator
+item.appa.calcinator.journeyman,Journeyman Calcinator
+item.appa.calcinator.master,Master Calcinator
+item.appa.calcinator.grandmaster,Grandmaster Calcinator
+item.appa.calcinator.secretMaster,Secret Master's Calcinator
+alch.appa.tier.apprentice,Apprentice
+alch.appa.tier.journeyman,Journeyman
+alch.appa.tier.master,Master
+alch.appa.tier.grandmaster,Grandmaster
+alch.appa.tier.secretMaster,Secret Master
+alch.appa.kind.mortar,Mortar
+alch.appa.kind.alembic,Alembic
+alch.appa.kind.retort,Retort
+alch.appa.kind.calcinator,Calcinator
+alch.appa.quality,Quality {q}
+alch.appa.station,Station
+alch.appa.none,None
+alch.appa.stat.mortar,All brews +{p}% · Potent +{c}%
+alch.appa.stat.mortarUse,Opens portable Potion Maker
+alch.appa.stat.alembicCut,Side-effects -{p}%
+alch.appa.stat.alembicPoison,Poison duration +{p}%
+alch.appa.stat.alembicSave,Purity: Save reagent +{p}%
+alch.appa.stat.retort,Positive effects +{p}%
+alch.appa.stat.calcinator,All effects +{p}%
+alch.appa.short.potency,Potency
+alch.appa.short.sideEffects,Side-effects
+alch.appa.short.poisonDur,Poison dur
+broker.coven.secretAppa,Secret Master's Apparatus
+broker.coven.secretAppaSub,10 Embers + 2 Starfall Glass → Unfound Secret Master's tool
+broker.coven.secretAppaDone,All {n}/{n} found — trades yield a random duplicate
+broker.coven.gotSecretAppa,The coven smuggles you {name}.
+features.alchemyApparatus.title,Alchemy Apparatus
+features.alchemyApparatus.note,"Adds 5 tiers of Mortar and Pestle, Alembic, Retort, and Calcinator (up to legendary Secret Master tools). The Potion Maker uses the best of each kind in your pack or wagon."

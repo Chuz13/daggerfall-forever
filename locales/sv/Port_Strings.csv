@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Du tillhör ett disciplinerat och vältaligt folk,
 chargen.race.imperial.gifts,"Kejserliga strider med inövad svärd-och-sköld-disciplin, utmärker sig i handel och övertalning och åtnjuter bred välvilja i civiliserade länder."
 chargen.race.imperial.ask,Ska din figur vara en Kejserlig?
 race.overhaul.desc.Imperial,"Favoritvapen: Långsvärd och trubbigt vapen (nivåskalad träff och skada). +10 Personlighet, +5 Tur. +10 Handel och Etikett, +5 Gatuvana, +10 anseende hos Köpmän och Adel / +5 Vanligt folk. Legionens disciplin (med sköld): +6 Rustning på alla delar, -25% block- och knuff-utmattning, -25% varaktighet på vacklande."
+item.appa.mortar.journeyman,Mortel och stöt (Gesäll)
+item.appa.mortar.master,Mortel och stöt (Mästare)
+item.appa.mortar.grandmaster,Mortel och stöt (Stormästare)
+item.appa.mortar.secretMaster,Mortel och stöt (Hemlig Mästare)
+item.appa.alembic.apprentice,Alembik (Lärling)
+item.appa.alembic.journeyman,Alembik (Gesäll)
+item.appa.alembic.master,Alembik (Mästare)
+item.appa.alembic.grandmaster,Alembik (Stormästare)
+item.appa.alembic.secretMaster,Alembik (Hemlig Mästare)
+item.appa.retort.apprentice,Retort (Lärling)
+item.appa.retort.journeyman,Retort (Gesäll)
+item.appa.retort.master,Retort (Mästare)
+item.appa.retort.grandmaster,Retort (Stormästare)
+item.appa.retort.secretMaster,Retort (Hemlig Mästare)
+item.appa.calcinator.apprentice,Kalcinator (Lärling)
+item.appa.calcinator.journeyman,Kalcinator (Gesäll)
+item.appa.calcinator.master,Kalcinator (Mästare)
+item.appa.calcinator.grandmaster,Kalcinator (Stormästare)
+item.appa.calcinator.secretMaster,Kalcinator (Hemlig Mästare)
+alch.appa.tier.apprentice,Lärling
+alch.appa.tier.journeyman,Gesäll
+alch.appa.tier.master,Mästare
+alch.appa.tier.grandmaster,Stormästare
+alch.appa.tier.secretMaster,Hemlig Mästare
+alch.appa.kind.mortar,Mortel
+alch.appa.kind.alembic,Alembik
+alch.appa.kind.retort,Retort
+alch.appa.kind.calcinator,Kalcinator
+alch.appa.quality,Kvalitet {q}
+alch.appa.station,Station
+alch.appa.none,Ingen
+alch.appa.stat.mortar,Alla brygder +{p}% · Kraftfull +{c}%
+alch.appa.stat.mortarUse,Öppnar bärbar bryggare
+alch.appa.stat.alembicCut,Biverkningar -{p}%
+alch.appa.stat.alembicPoison,Giftlängd +{p}%
+alch.appa.stat.alembicSave,Renhet: spara ingrediens +{p}%
+alch.appa.stat.retort,Positiva effekter +{p}%
+alch.appa.stat.calcinator,Alla effekter +{p}%
+alch.appa.short.potency,Styrka
+alch.appa.short.sideEffects,Biverkningar
+alch.appa.short.poisonDur,Giftlängd
+broker.coven.secretAppa,Hemliga Mästarens Utrustning
+broker.coven.secretAppaSub,10 Glöd + 2 Stjärnglas → Ofunnet verktyg
+broker.coven.secretAppaDone,Alla {n}/{n} funna — bytet ger en slumpvis dubblett
+broker.coven.gotSecretAppa,Sällskapet smugglar till dig: {name}.
+features.alchemyApparatus.title,Alkemisk utrustning
+features.alchemyApparatus.note,"Lägger till 5 grader av mortel, alembik, retort och kalcinator (upp till legendariska verktyg). Använder det bästa av varje sort i packning eller vagn."

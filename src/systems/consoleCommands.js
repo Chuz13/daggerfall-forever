@@ -404,6 +404,16 @@ import { createMortarAndPestle } from './mortarAndPestle.js';
 import { getModCustomItemMeta, isModDataSynced, syncModData } from './mods/modDataSync.js';
 import { discoverMods, isModsInitialized } from './mods/modRegistry.js';
 import { isSkyrimAlchemyOn, getAlchemySkillContext, computeAlchemyPotentChance } from './alchemy/alchemyEngine.js';
+import {
+  ALCHEMY_APPARATUS,
+  APPRENTICE_APPARATUS_IDS,
+  JOURNEYMAN_APPARATUS_IDS,
+  MASTER_APPARATUS_IDS,
+  GRANDMASTER_APPARATUS_IDS,
+  SECRET_MASTER_APPARATUS_IDS,
+  createApparatus,
+  resolveActiveApparatus,
+} from './alchemy/alchemyApparatus.js';
 import { setOfflineProfessionRank, creditOfflineStore } from './offlineProfessions.js';
 import { allAlchemyIngredientIds } from './alchemy/alchemyIngredients.js';
 import { revealAllAlchemyEffects, resetAlchemyKnowledge, alchemyDiscoveryStats } from './alchemy/alchemyStore.js';
@@ -2980,16 +2990,48 @@ function handleAlchemyCommand(args = []) {
     resetAlchemyKnowledge();
     return 'Reset all alchemy reagent discoveries.';
   }
+  if (sub === 'tools') {
+    const actor = getDebugSceneContext()?.playerEntity ?? playerEntity;
+    actor.items = actor.items ?? [];
+    const tier = String(args[1] || 'all').toLowerCase();
+    const map = {
+      apprentice: APPRENTICE_APPARATUS_IDS,
+      journeyman: JOURNEYMAN_APPARATUS_IDS,
+      master: MASTER_APPARATUS_IDS,
+      grandmaster: GRANDMASTER_APPARATUS_IDS,
+      secret: SECRET_MASTER_APPARATUS_IDS,
+      secretmaster: SECRET_MASTER_APPARATUS_IDS,
+      all: ALCHEMY_APPARATUS.map((a) => a.templateIndex),
+    };
+    const ids = map[tier];
+    if (!ids) {
+      return 'Usage: alch tools [apprentice|journeyman|master|grandmaster|secret|all]';
+    }
+    let added = 0;
+    for (const id of ids) {
+      const it = createApparatus(id);
+      if (it) {
+        addItem(actor.items, it);
+        added++;
+      }
+    }
+    surfacePlayer?.();
+    return `Granted ${added} alchemy apparatus (${tier}).`;
+  }
   if (sub === 'stats') {
     const actor = getDebugSceneContext()?.playerEntity ?? playerEntity;
     const ctx = getAlchemySkillContext(actor);
-    const potentOdds = computeAlchemyPotentChance(ctx, { atStation: false });
+    const appa = resolveActiveApparatus(actor, { atStation: false });
+    const potentOdds = computeAlchemyPotentChance(ctx, { atStation: false, apparatus: appa });
     const st = alchemyDiscoveryStats();
     const coated = equippedPoisonableWeapons(actor)
       .filter((w) => w.item.alchPoison)
       .map((w) => `${w.slot}:${w.item.alchPoison.name}(${Math.ceil(w.item.alchPoison.remainingS)}s)`)
       .join(', ') || 'none';
-    return `SkyrimAlchemy=${isSkyrimAlchemyOn()} | Mode=${ctx.mode} (${ctx.source}) | BrewRank=${ctx.brewRank} HerbRank=${ctx.herbRank} | Power=${ctx.skillPower.toFixed(2)}x | SaveChance=${ctx.reagentSaveChance}% | PotentChance=${potentOdds}% | Purity=${ctx.purity} | Discovered=${st.discoveredSlots}/${st.totalSlots} (${st.fullyKnown}/${st.totalIngredients} full) | Coated=${coated}`;
+    const appaStr = appa.enabled
+      ? ['mortar', 'alembic', 'retort', 'calcinator'].map((k) => `${k}:${appa[k]?.tier ?? 'none'}`).join(',')
+      : 'disabled';
+    return `SkyrimAlchemy=${isSkyrimAlchemyOn()} | Mode=${ctx.mode} (${ctx.source}) | BrewRank=${ctx.brewRank} HerbRank=${ctx.herbRank} | Power=${ctx.skillPower.toFixed(2)}x | SaveChance=${ctx.reagentSaveChance}% | PotentChance=${potentOdds}% | Purity=${ctx.purity} | Tools=[${appaStr}] | Discovered=${st.discoveredSlots}/${st.totalSlots} (${st.fullyKnown}/${st.totalIngredients} full) | Coated=${coated}`;
   }
   if (sub === 'prof') {
     const track = String(args[1] || '').toLowerCase();
@@ -3000,9 +3042,9 @@ function handleAlchemyCommand(args = []) {
     const setRank = setOfflineProfessionRank(track, rank);
     return `Offline profession "${track}" rank set to ${setRank}.`;
   }
-  return 'Usage: alch <give|reveal|reset|stats|prof <provisioning|herbalism> <rank>>';
+  return 'Usage: alch <give|tools|reveal|reset|stats|prof <provisioning|herbalism> <rank>>';
 }
-registerCommand('alch', 'QA Skyrim Alchemy: alch <give|reveal|reset|stats|prof>', 'alch <subcommand>', handleAlchemyCommand);
+registerCommand('alch', 'QA Skyrim Alchemy: alch <give|tools|reveal|reset|stats|prof>', 'alch <subcommand>', handleAlchemyCommand);
 
 function handleHousingCommand(args = []) {
   const sub = String(args[0] || 'list').toLowerCase();

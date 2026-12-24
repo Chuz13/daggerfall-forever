@@ -42,8 +42,16 @@ import {
   noteEsRelicFind,
   registerDaedricReliquaryExchanger,
 } from '../esRelics/esRelicsStore.js';
+import {
+  SECRET_MASTER_APPARATUS_IDS,
+  createApparatus,
+  apparatusLocalizedName,
+} from '../alchemy/alchemyApparatus.js';
+import { foundApparatusIds, noteApparatusFind } from '../alchemy/alchemyStore.js';
 
 export { DAEDRIC_RELIQUARY_EMBERS, DAEDRIC_RELIQUARY_STARGLASS };
+export const SECRET_MASTER_EMBERS = 10;
+export const SECRET_MASTER_STARGLASS = 2;
 
 export const OFFLINE_PANOPLY_SAVE_VENDOR = 'OfflinePanoplyBroker';
 
@@ -336,6 +344,47 @@ export function exchangeDaedricReliquary({ items, canCarry = () => true, rolls =
   };
 }
 registerDaedricReliquaryExchanger(exchangeDaedricReliquary);
+
+/**
+ * Exchange 10 Deadlands Embers + 2 Starfall Glass for 1 unfound Secret Master's alchemy apparatus.
+ * @param {{ items: any[], canCarry?: (item: any, rest: any[]) => boolean, rolls?: () => number }} ctx
+ */
+export function exchangeSecretMasterApparatus({ items, canCarry = () => true, rolls = Math.random }) {
+  if (!Array.isArray(items)) return { ok: false, reason: 'missing' };
+  const emberPlan = restAfterStackSpend(
+    items,
+    (it) => isLocked(it) === false && spendableStonesIn([it]).length > 0,
+    SECRET_MASTER_EMBERS,
+  );
+  if (!emberPlan) return { ok: false, reason: 'stones' };
+  const glassPlan = restAfterStackSpend(
+    emberPlan.rest,
+    (it) => isStarglass(it) && !isLocked(it),
+    SECRET_MASTER_STARGLASS,
+  );
+  if (!glassPlan) return { ok: false, reason: 'starglass' };
+
+  const found = new Set(foundApparatusIds());
+  const unfound = SECRET_MASTER_APPARATUS_IDS.filter((id) => !found.has(id));
+  const pool = unfound.length ? unfound : SECRET_MASTER_APPARATUS_IDS;
+  const chosenId = pool[Math.min(pool.length - 1, Math.floor(rolls() * pool.length))];
+  const item = createApparatus(chosenId);
+  if (!item) return { ok: false, reason: 'piece' };
+  if (!canCarry(item, glassPlan.rest)) return { ok: false, reason: 'heavy' };
+
+  if (!spendStones(items, SECRET_MASTER_EMBERS)) return { ok: false, reason: 'stones' };
+  const liveGlass = restAfterStackSpend(items, (it) => isStarglass(it) && !isLocked(it), SECRET_MASTER_STARGLASS);
+  if (liveGlass) applyStackTake(items, liveGlass.take);
+  addItem(items, item);
+  noteApparatusFind(chosenId);
+  return {
+    ok: true,
+    item,
+    text: t('broker.coven.gotSecretAppa', "The coven smuggles you {name}.", {
+      name: apparatusLocalizedName(chosenId) ?? item.name,
+    }),
+  };
+}
 
 export function _resetOfflineBrokerForTests() {
   _offlinePanoply = NO_PANOPLY_RECORD();

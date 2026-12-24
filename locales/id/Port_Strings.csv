@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Anda adalah bagian dari bangsa yang disiplin dan p
 chargen.race.imperial.gifts,"Kaum Imperial bertarung dengan disiplin pedang dan perisai yang terlatih, unggul dalam dagang dan persuasi, serta disukai di negeri-negeri beradab."
 chargen.race.imperial.ask,Apakah karakter Anda seorang Imperial?
 race.overhaul.desc.Imperial,"Senjata favorit: Pedang Panjang & Senjata Tumpul (Hit & Damage mengikuti level). +10 Kepribadian, +5 Keberuntungan. +10 Dagang & Etiket, +5 Kecerdikan Jalanan, reputasi +10 Pedagang & Bangsawan / +5 Rakyat Jelata. Disiplin Legiun (dengan perisai): +6 Armor di semua bagian, -25% biaya Fatigue tangkisan & dorongan, -25% durasi terhuyung."
+item.appa.mortar.journeyman,Lesung dan alu Pekerja
+item.appa.mortar.master,Lesung dan alu Ahli
+item.appa.mortar.grandmaster,Lesung dan alu Maha Ahli
+item.appa.mortar.secretMaster,Lesung dan alu Ahli Rahasia
+item.appa.alembic.apprentice,Alembik Magang
+item.appa.alembic.journeyman,Alembik Pekerja
+item.appa.alembic.master,Alembik Ahli
+item.appa.alembic.grandmaster,Alembik Maha Ahli
+item.appa.alembic.secretMaster,Alembik Ahli Rahasia
+item.appa.retort.apprentice,Retort Magang
+item.appa.retort.journeyman,Retort Pekerja
+item.appa.retort.master,Retort Ahli
+item.appa.retort.grandmaster,Retort Maha Ahli
+item.appa.retort.secretMaster,Retort Ahli Rahasia
+item.appa.calcinator.apprentice,Kalsinator Magang
+item.appa.calcinator.journeyman,Kalsinator Pekerja
+item.appa.calcinator.master,Kalsinator Ahli
+item.appa.calcinator.grandmaster,Kalsinator Maha Ahli
+item.appa.calcinator.secretMaster,Kalsinator Ahli Rahasia
+alch.appa.tier.apprentice,Magang
+alch.appa.tier.journeyman,Pekerja
+alch.appa.tier.master,Ahli
+alch.appa.tier.grandmaster,Maha Ahli
+alch.appa.tier.secretMaster,Ahli Rahasia
+alch.appa.kind.mortar,Lesung
+alch.appa.kind.alembic,Alembik
+alch.appa.kind.retort,Retort
+alch.appa.kind.calcinator,Kalsinator
+alch.appa.quality,Kualitas {q}
+alch.appa.station,Stasiun
+alch.appa.none,Tidak ada
+alch.appa.stat.mortar,Semua ramuan +{p}% · Kuat +{c}%
+alch.appa.stat.mortarUse,Membuka peracik portabel
+alch.appa.stat.alembicCut,Efek samping -{p}%
+alch.appa.stat.alembicPoison,Durasi racun +{p}%
+alch.appa.stat.alembicSave,Kemurnian: hemat bahan +{p}%
+alch.appa.stat.retort,Efek positif +{p}%
+alch.appa.stat.calcinator,Semua efek +{p}%
+alch.appa.short.potency,Kekuatan
+alch.appa.short.sideEffects,Efek samping
+alch.appa.short.poisonDur,Durasi racun
+broker.coven.secretAppa,Alat Ahli Rahasia
+broker.coven.secretAppaSub,10 Bara + 2 Kaca Bintang → Alat yang belum ditemukan
+broker.coven.secretAppaDone,Semua {n}/{n} ditemukan — memberi salinan acak
+broker.coven.gotSecretAppa,Perkumpulan menyelundupkan {name} untukmu.
+features.alchemyApparatus.title,Peralatan Alkimia
+features.alchemyApparatus.note,"Menambahkan 5 tingkat lesung, alembik, retort, dan kalsinator (hingga alat legendaris Ahli Rahasia). Menggunakan yang terbaik di tas atau gerobak."

@@ -18,11 +18,13 @@ function freshState() {
   return {
     known: /** @type {Record<string, number>} */ ({}),
     tried: /** @type {string[]} */ ([]),
+    foundApparatus: /** @type {number[]} */ ([]),
   };
 }
 
 let _state = freshState();
 let _triedSet = new Set();
+let _foundApparatusSet = new Set();
 
 function sanitizeState(raw) {
   const out = freshState();
@@ -41,6 +43,15 @@ function sanitizeState(raw) {
         }
       }
     }
+    if (Array.isArray(raw.foundApparatus)) {
+      const seen = new Set();
+      for (const id of raw.foundApparatus) {
+        if (Number.isInteger(id) && id > 0 && !seen.has(id)) {
+          seen.add(id);
+          out.foundApparatus.push(id);
+        }
+      }
+    }
   }
   return out;
 }
@@ -48,6 +59,7 @@ function sanitizeState(raw) {
 function setState(next) {
   _state = sanitizeState(next);
   _triedSet = new Set(_state.tried);
+  _foundApparatusSet = new Set(_state.foundApparatus);
 }
 
 registerModSaveData(SKYRIM_ALCHEMY_SAVE_KEY, {
@@ -55,6 +67,7 @@ registerModSaveData(SKYRIM_ALCHEMY_SAVE_KEY, {
   getSaveData: () => ({
     known: { ..._state.known },
     tried: [..._state.tried],
+    foundApparatus: [..._state.foundApparatus],
   }),
   restoreSaveData: (data) => {
     setState(data);
@@ -63,6 +76,20 @@ registerModSaveData(SKYRIM_ALCHEMY_SAVE_KEY, {
     setState(freshState());
   },
 });
+
+/** Record a found high-tier alchemy apparatus templateIndex for unfound-biased drops/trades. @param {number} templateIndex */
+export function noteApparatusFind(templateIndex) {
+  if (!Number.isInteger(templateIndex) || templateIndex <= 0) return false;
+  if (_foundApparatusSet.has(templateIndex)) return false;
+  _foundApparatusSet.add(templateIndex);
+  _state.foundApparatus.push(templateIndex);
+  return true;
+}
+
+/** Return array of discovered/obtained apparatus templateIndices. @returns {number[]} */
+export function foundApparatusIds() {
+  return [..._state.foundApparatus];
+}
 
 /** @param {number} templateIndex */
 export function knownMask(templateIndex) {

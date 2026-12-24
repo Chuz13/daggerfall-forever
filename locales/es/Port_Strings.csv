@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Perteneces a un pueblo disciplinado y de lengua h�
 chargen.race.imperial.gifts,"Los imperiales luchan con disciplinado dominio de espada y escudo, destacan en el comercio y la persuasión y gozan de amplio favor en las tierras civilizadas."
 chargen.race.imperial.ask,¿Será tu personaje un Imperial?
 race.overhaul.desc.Imperial,"Armas predilectas: Hoja larga y Arma contundente (impacto y daño según nivel). +10 Personalidad, +5 Suerte. +10 Comercio y Etiqueta, +5 Callejeo, +10 trato con Mercaderes y Nobleza / +5 con Plebeyos. Disciplina de la Legión (con escudo): +6 Armadura en todas las partes, -25% fatiga al bloquear y empujar, -25% duración del aturdimiento."
+item.appa.mortar.journeyman,Mortero y maja (Oficial)
+item.appa.mortar.master,Mortero y maja (Maestro)
+item.appa.mortar.grandmaster,Mortero y maja (Gran maestro)
+item.appa.mortar.secretMaster,Mortero y maja (Maestro secreto)
+item.appa.alembic.apprentice,Alambique (Aprendiz)
+item.appa.alembic.journeyman,Alambique (Oficial)
+item.appa.alembic.master,Alambique (Maestro)
+item.appa.alembic.grandmaster,Alambique (Gran maestro)
+item.appa.alembic.secretMaster,Alambique (Maestro secreto)
+item.appa.retort.apprentice,Retorta (Aprendiz)
+item.appa.retort.journeyman,Retorta (Oficial)
+item.appa.retort.master,Retorta (Maestro)
+item.appa.retort.grandmaster,Retorta (Gran maestro)
+item.appa.retort.secretMaster,Retorta (Maestro secreto)
+item.appa.calcinator.apprentice,Calcinador (Aprendiz)
+item.appa.calcinator.journeyman,Calcinador (Oficial)
+item.appa.calcinator.master,Calcinador (Maestro)
+item.appa.calcinator.grandmaster,Calcinador (Gran maestro)
+item.appa.calcinator.secretMaster,Calcinador (Maestro secreto)
+alch.appa.tier.apprentice,Aprendiz
+alch.appa.tier.journeyman,Oficial
+alch.appa.tier.master,Maestro
+alch.appa.tier.grandmaster,Gran maestro
+alch.appa.tier.secretMaster,Maestro secreto
+alch.appa.kind.mortar,Mortero
+alch.appa.kind.alembic,Alambique
+alch.appa.kind.retort,Retorta
+alch.appa.kind.calcinator,Calcinador
+alch.appa.quality,Calidad {q}
+alch.appa.station,Estación
+alch.appa.none,Ninguno
+alch.appa.stat.mortar,Todas mezclas +{p}% · Potente +{c}%
+alch.appa.stat.mortarUse,Abre el alquimista portátil
+alch.appa.stat.alembicCut,Efectos secundarios -{p}%
+alch.appa.stat.alembicPoison,Duración del veneno +{p}%
+alch.appa.stat.alembicSave,Pureza: ahorra reactivo +{p}%
+alch.appa.stat.retort,Efectos positivos +{p}%
+alch.appa.stat.calcinator,Todos efectos +{p}%
+alch.appa.short.potency,Potencia
+alch.appa.short.sideEffects,Secundarios
+alch.appa.short.poisonDur,Dur. veneno
+broker.coven.secretAppa,Aparatos del Maestro secreto
+broker.coven.secretAppaSub,10 Brasas + 2 Cristal estelar → Herramienta del Maestro secreto
+broker.coven.secretAppaDone,Todos {n}/{n} encontrados — da un duplicado al azar
+broker.coven.gotSecretAppa,El aquelarre te consigue en secreto: {name}.
+features.alchemyApparatus.title,Aparatos de alquimia
+features.alchemyApparatus.note,"Añade 5 niveles de mortero, alambique, retorta y calcinador (hasta herramientas legendarias). Usa el mejor de cada tipo en tu mochila o carreta."

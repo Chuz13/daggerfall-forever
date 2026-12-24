@@ -28,8 +28,8 @@ test('Mortar and Pestle: item definition and minting', () => {
   assert.equal(tmpl.name, 'Mortar and Pestle');
   assert.equal(tmpl.baseWeight, 1.5);
   assert.equal(tmpl.basePrice, 120);
-  assert.equal(tmpl.worldTextureArchive, 0, 'no texture archive - renders letters in enhanced inventory');
-  assert.equal(tmpl.worldTextureRecord, 0);
+  assert.equal(tmpl.worldTextureArchive, 38391, 'tinted classic ARENA2 icon in ALCHEMY_ART_ARCHIVE');
+  assert.equal(tmpl.worldTextureRecord, 40);
 
   const item = createMortarAndPestle();
   assert.ok(isMortarAndPestle(item));

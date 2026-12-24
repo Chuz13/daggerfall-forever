@@ -7,11 +7,13 @@ import {
   registerItemUseHandler,
 } from './item/itemTemplates.js';
 import { t } from './textManager.js';
+import { apparatusArtOf } from './alchemy/alchemyArt.js';
 
 export const MORTAR_AND_PESTLE_TEMPLATE = 586;
 export const MORTAR_AND_PESTLE_NAME = 'Mortar and Pestle';
 export const mortarAndPestleName = () => t('item.mortarAndPestle', 'Mortar and Pestle');
 
+const MORTAR_ART = apparatusArtOf('mortar', 'apprentice');
 
 export const MORTAR_AND_PESTLE_ROW = Object.freeze({
   index: MORTAR_AND_PESTLE_TEMPLATE,
@@ -20,8 +22,8 @@ export const MORTAR_AND_PESTLE_ROW = Object.freeze({
   hitPoints: 100,
   basePrice: 120,
   rarity: 5,
-  worldTextureArchive: 0,
-  worldTextureRecord: 0,
+  worldTextureArchive: MORTAR_ART.archive,
+  worldTextureRecord: MORTAR_ART.record,
   playerTextureArchive: 0,
   playerTextureRecord: 0,
   stackable: false,

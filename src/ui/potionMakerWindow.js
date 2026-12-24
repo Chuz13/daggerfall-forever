@@ -175,6 +175,7 @@ export class PotionMakerWindow {
     this._alchemyFilter = 'all';
     this._alchemySearch = '';
     this._selectedInspectId = null;
+    this._apparatusOverrides = {};
     this._icon = makeIconDrawer(hooks.icons, () => hooks.entity);
     this._tip = makeSlotToolTip(); // D7: the window's shared ToolTip (:340)
   }
@@ -333,7 +334,7 @@ export class PotionMakerWindow {
     if (this.cauldron.length === 0 || this._brewing) return;
     if (this._skyrimMixMode() && !this.cauldron.some((it) => typeof it?.stores === 'string')) {
       if (this.cauldron.length < 2) return;
-      const sRes = this.hooks.mixSkyrim(this.cauldron);
+      const sRes = this.hooks.mixSkyrim(this.cauldron, this._apparatusOverrides);
       if (sRes?.ok) {
         notifyApotheosisEvent('magicCraft', {
           entity: this.hooks?.player ?? this.hooks?.entity ?? getActiveApotheosisPlayer(),
