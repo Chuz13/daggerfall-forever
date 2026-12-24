@@ -141,9 +141,9 @@ export function hotspotCycleOf(gameDay) {
  */
 function defaultClimateAt(x, y) {
   try {
-    return inBay(x, y) ? CLIMATES.Temperate : tamrielClimateAt(x, y);
+    return inBay(x, y) ? CLIMATES.Woodlands : tamrielClimateAt(x, y);
   } catch {
-    return CLIMATES.Temperate;
+    return CLIMATES.Woodlands;
   }
 }
 

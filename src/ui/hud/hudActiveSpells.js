@@ -57,6 +57,7 @@ import { shownSpellName } from '../../systems/loot/loot.js'; // L10N3e: the bund
 import { getString } from '../../systems/settings/settings.js';
 import { nativeMetrics, pointToNative } from '../native/nativePanel.js';
 import { buildRoadIntelHudChip } from '../../systems/living/travelDirector.js';
+import { buildHotspotHudChip } from '../../systems/riskHotspots.js';
 import { skyMinutes } from '../../systems/worldTick.js';
 
 /** blinkInterval (:28) - four times a second. */
@@ -204,6 +205,19 @@ export function activeSpellIcons(entity) {
         displayName: `${riChip.name} (${riChip.foot})`,
         poolIndex: poolIndex++,
         expiring: riChip.blink,
+        isItem: false,
+        bundleId: null,
+        endable: false,
+      });
+    }
+    const hsChip = buildHotspotHudChip();
+    if (hsChip) {
+      other.unshift({
+        iconIndex: BLEED_ICON,
+        glyph: WILD_GLYPH,
+        displayName: `${hsChip.name} (${hsChip.foot})`,
+        poolIndex: poolIndex++,
+        expiring: hsChip.blink,
         isItem: false,
         bundleId: null,
         endable: false,

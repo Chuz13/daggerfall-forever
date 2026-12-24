@@ -252,6 +252,8 @@ import {
   apotheosisMapCultLegend,
   formatRegionInfluenceLine,
 } from './apotheosisMapOverlay.js';
+import { paintRiskHotspotsOverlay } from './riskHotspotsMapOverlay.js';
+import { riskHotspotsMode } from '../systems/riskHotspots.js';
 
 export const HELD_MAP_URL = new URL('art/held-map.png', APP_ROOT ?? globalThis.document?.baseURI ?? 'https://invalid.invalid/').href;
 /** Its own pixels, and the stage's aspect. */
@@ -768,6 +770,7 @@ export class HeldMapWindow {
     this._washLayer = null;
     this._washCanvas = null;
     this._apoMapMode = 'off';
+    this._hotspotLayerOn = true;
     this._apoSnap = null;
     this._apoBayCanvas = null;
     this._apoBayLayer = null;
@@ -972,6 +975,24 @@ export class HeldMapWindow {
         e?.preventDefault?.();
         return;
       }
+    }
+    if (
+      code === 'KeyR'
+      && !this._panel
+      && !this._panelState?.confirm
+      && !this._top
+      && !this._info
+      && !this._zoneMap
+      && (!this._sheets || this._sheet === this._sheets.get('world'))
+      && !this._zoneLaws()
+      && riskHotspotsMode() !== 'off'
+    ) {
+      this._hotspotLayerOn = !this._hotspotLayerOn;
+      this._dirty = true;
+      this._keySig = '';
+      this._renderKey();
+      e?.preventDefault?.();
+      return;
     }
     if (this._to) {
       if (code === 'KeyI' && this._selected && (!this._selected.coords || this._selected.place || this._selected.pastBay)) { this._displayLocationInfo(); return; }
@@ -1392,7 +1413,10 @@ export class HeldMapWindow {
       // AUDIT FB1031 W2: the kept layer's key is the marks' and the witnessed ground's read - the marks' bake reads its own
       staticKey: () => {
         const apoSig = this._apoMapMode !== 'off' ? (this._readApotheosisSnap()?.sig ?? '') : '';
-        return `${sheet.marksKey()}|${this._witnessKey}|${this._apoMapMode}|${apoSig}`;
+        const hsSig = !this._zoneLaws() && this._hotspotLayerOn && riskHotspotsMode() !== 'off'
+          ? (this.deps.hotspotMapState?.()?.sig ?? '')
+          : '';
+        return `${sheet.marksKey()}|${this._witnessKey}|${this._apoMapMode}|${apoSig}|${this._hotspotLayerOn ? 1 : 0}|${hsSig}`;
       },
       marksKey: () => [
         this._marksVersion, this._portsShown() ? 1 : 0, this.markedMapId,
@@ -1501,6 +1525,18 @@ export class HeldMapWindow {
           const zoneMask = this._zoneMap ? this.deps.wildMask?.() ?? null : null;
           if (continentOn) paintTamrielInk(ctx, env.view, ink, { ...tamOpts, part: 'over', under: paintZone, nameless: zoneMask ? (c) => wildInside(zoneMask, c.x, c.y) : null });
           if (!zoneDone) paintZone();
+          // Wave 4C: Regional Risk Hotspots overlay (Bay + Outer Tamriel)
+          if (!this._zoneMap && !this._zoneLaws() && this._hotspotLayerOn && riskHotspotsMode() !== 'off') {
+            const hsState = this.deps.hotspotMapState?.() ?? null;
+            if (hsState?.list?.length) {
+              paintRiskHotspotsOverlay(ctx, env.view, hsState.list, {
+                paperW: env.paperW,
+                paperH: env.paperH,
+                far: env.band === 'far',
+                showAll: riskHotspotsMode() === 'always',
+              });
+            }
+          }
           // WILD2: on the zone map the rest of the bay sinks under its wash, over its marks, and the zone's places are named
           const zone = this._zoneMap ? this._zoneInk() : null;
           if (zone) paintZoneMapStatic(ctx, env.view, zone, { paperW: env.paperW, paperH: env.paperH, part: 'over', places: this._zoneNames === false ? [] : this._zonePlaces(), zoom: this._zoneZoom() });
@@ -2626,7 +2662,9 @@ export class HeldMapWindow {
       this._trav.length ? 1 : 0, playersOnMaps() ? 1 : 0, ...TV_WHO_GROUPS.map((g) => (who[g] ? 1 : 0)), who.renown,
       ...WAYPOINT_KINDS.map((k) => `${wpShown[k] ? 1 : 0}:${wpAll.filter((w) => w.kind === k).length}`), this.deps.wildMask?.() ? 1 : 0, this._zoneLaws() ? 1 : 0,
       (this._zoneLaws() && this.deps.witnessed?.open?.()) ? 1 : 0, this.filters.witnessed ? 1 : 0,
-      this._apoMapMode, this._apoMapMode !== 'off' ? (this._readApotheosisSnap()?.sig ?? '') : ''].join('|');   // OW-WHO: and the players' row; WAYPOINTS: and theirs; WILD1: and the open zone's; AUDIT TESA II M5: and whether its laws hold; WITNESS-MAP: and the witnessed ground's switch; APOTHEOSIS 4.3: Faith overlay mode & snap
+      this._apoMapMode, this._apoMapMode !== 'off' ? (this._readApotheosisSnap()?.sig ?? '') : '',
+      !this._zoneLaws() ? riskHotspotsMode() : '', this._hotspotLayerOn ? 1 : 0,
+      (!this._zoneLaws() && riskHotspotsMode() !== 'off') ? (this.deps.hotspotMapState?.()?.sig ?? '') : ''].join('|');   // OW-WHO: and the players' row; WAYPOINTS: and theirs; WILD1: and the open zone's; AUDIT TESA II M5: and whether its laws hold; WITNESS-MAP: and the witnessed ground's switch; APOTHEOSIS 4.3: Faith overlay mode & snap; Wave 4C: Risk Hotspots
     if (sig === this._keySig) return;
     this._keySig = sig;
     if (typeof box.replaceChildren === 'function') box.replaceChildren(); else box.innerHTML = '';
@@ -2751,6 +2789,28 @@ export class HeldMapWindow {
       box.append(row);
     }
     this._renderApotheosisLegend(apoSnap);
+    // Wave 4C: Risk Hotspots toggle (`R`) in offline single-player
+    if (!this._zoneLaws() && riskHotspotsMode() !== 'off') {
+      const row = el('div', 'hmkeyrow');
+      row.append(el('span', 'hmkeywho', t('hotspots.map.keyTitle', 'Danger')));
+      const btns = el('div', 'hmkeykinds');
+      const b = el('button', `act hmkeyflt${this._hotspotLayerOn ? ' on' : ''}`, t('hotspots.map.toggle', 'Hotspots (R)'));
+      b.type = 'button'; b.tabIndex = -1;
+      b.onpointerdown = (ev) => ev.preventDefault?.();
+      b.dataset.filter = 'hotspots';
+      b.title = t('hotspots.map.tip', 'Show or hide discovered Risk Hotspots on the map');
+      b.setAttribute?.('aria-pressed', this._hotspotLayerOn ? 'true' : 'false');
+      b.onclick = () => {
+        if (this._top || this._info || this._phase !== 'map') return;
+        this._hotspotLayerOn = !this._hotspotLayerOn;
+        this._dirty = true;
+        this._keySig = '';
+        this._renderKey();
+      };
+      btns.append(b);
+      row.append(btns);
+      box.append(row);
+    }
     // WILD1: THE OPEN ZONE'S ROW - its own swatch (the fog and the red line, as the sheet inks them) and its name, while
     // the zone is inked (online); nothing to switch: a danger is never hidden
     if (this._wildInk()) {

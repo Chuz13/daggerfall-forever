@@ -396,6 +396,7 @@ function injectSkin(doc = document) {
  *   offline?: boolean,
  *   rumour?: string[], bountyLine?: boolean, gate?: () => ({subject:string, body:string}|null),
  *   sd?: () => ({subject:string, body:string}|null),
+ *   hotspotWarning?: () => any,
  *   book: any,
  *   answer?: (note: any) => ({ ok: boolean, text?: string } | void),
  *   character?: () => (string|null),
@@ -1647,6 +1648,7 @@ export function mountNoticeBoard(host, deps) {
     if (c.isNew) foot.append(el('span', 'notice-new', 'new'));
     li.append(foot, el('span', 'notice-seal', ''));
     const open = () => {
+      try { c.onOpen?.(); } catch { /* optional card open hook */ }
       reading = c;
       view = 'read';
       word = null;
@@ -1686,6 +1688,8 @@ export function mountNoticeBoard(host, deps) {
       board,
       seenAt: seenAtOpen,
     }); // SD2c: a found Super dungeon's card among the news, as the gate's
+    const hsWarn = deps.hotspotWarning?.() ?? null;
+    if (hsWarn) cards.push(hsWarn);
     const news = cards.filter((c) => !c.note),
       notes = cards.filter((c) => c.note);
     if (news.length) body.append(sectionHead(BOARD_WORDS.news), gridOf(news));
@@ -1756,6 +1760,7 @@ export function mountNoticeBoard(host, deps) {
     li.append(el('h4', null, `<${n.guild.tag}> ${n.guild.name}`), el('p', 'notice-snippet', n.subject));
     li.append(el('div', 'notice-foot', `- ${n.from}`), el('span', 'notice-seal', ''));
     const open = () => {
+      try { c.onOpen?.(); } catch { /* optional card open hook */ }
       reading = c;
       view = 'read';
       word = null;

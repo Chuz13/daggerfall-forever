@@ -77,7 +77,7 @@ test('30/30 permanent lore hotspots exist with unique IDs and span Iliac Bay + a
     assert.ok(Number.isFinite(raw.x) && Number.isFinite(raw.y));
     const townAt = { x: Math.round(raw.x), y: Math.round(raw.y) };
     const resolved = resolveHotspotPixel(raw.x, raw.y, def.regionIndex, {
-      climateAt: () => CLIMATES.Temperate,
+      climateAt: () => CLIMATES.Woodlands,
       regionAt: () => def.regionIndex,
       isWater: (x, y) => x === townAt.x + 1 && y === townAt.y,
       isDry: () => true,
@@ -95,7 +95,7 @@ test('3x3 local-sector neighborhood eliminates seam pop-in and never leaks outsi
     // Region 70 (Cyrodiil) on left half; region 65 (Morrowind) on right half past x = 800
     const ctx = {
       gameDay: 10,
-      climateAt: () => CLIMATES.Temperate,
+      climateAt: () => CLIMATES.Woodlands,
       regionAt: (x) => (x < 800 ? 70 : 65),
       isWater: () => false,
       isDry: () => true,
@@ -126,7 +126,7 @@ test('rotation periods 3/7/14/30/90 change dynamic IDs and pruneHotspotState kee
 
   const ctxAt = (gameDay) => ({
     gameDay,
-    climateAt: () => CLIMATES.Temperate,
+    climateAt: () => CLIMATES.Woodlands,
     regionAt: () => 64,
     isWater: () => false,
     isDry: () => true,

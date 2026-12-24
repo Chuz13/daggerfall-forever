@@ -1015,6 +1015,27 @@ import { createFirmamentBook, setFirmamentBook } from '../net/firmament/firmamen
 import { setFirmamentTree, setFirmamentOnline, setFirmamentOffline } from '../systems/firmamentLive.js';   // FIRM1: the tree in force, online alone
 import { isOfflineFirmamentActive, createOfflineFirmamentBook, initOfflineRenown, onOfflineFoeKilled, onOfflineQuestEnded, getActiveOfflineRecord, addOfflineRenownXp } from '../systems/offlineFirmament.js';
 import { recordQuestCompleted } from '../systems/apotheosis/apotheosisCore.js';
+import {
+  HOTSPOT_SAVE_VENDOR,
+  HOTSPOT_PREF_MODE,
+  HOTSPOT_PREF_DENSITY,
+  HOTSPOT_PREF_ROTATION,
+  riskHotspotsMode,
+  getActiveHotspotsFor,
+  getAllMapHotspots,
+  hotspotAtPixel,
+  pickUndiscoveredHotspot,
+  discoverHotspot,
+  cardinalDirection,
+  pruneHotspotState,
+  getHotspotSaveData,
+  restoreHotspotSaveData,
+  resetHotspotState,
+  clearRuntimeHotspotRefs,
+  setActiveHotspotHud,
+  clearHotspotCaches,
+} from '../systems/riskHotspots.js';
+import { registerRoadIntelHotspotHook } from '../systems/living/travelDirector.js';
 import { isOfflineProfessionsActive, createOfflineProfBook, grantOfflineTrackXp } from '../systems/offlineProfessions.js';
 import { isOfflineChaptersActive, createOfflineNoticeBook, createOfflineChapterSheet, backOfflineChapterSide, onOfflineChaptersReset, onOfflineChaptersChanged, recordOfflineDuty, offlineGameDay, OFFLINE_PATRON_GUILD_ID, offlineSeatRankHere, setOfflineChapterFocus, sponsorOfflineChapterPatron, claimOfflineChapterStipend, offlineHallOfRecordsData, offlineSupplierUnitGold, buyOfflineSupplierStock, offlineRegionCommissions, deliverOfflineCommission, getOfflineMyChaptersOverview, setOfflineChapterHeraldry, witnessOfflineRegionHalls } from '../systems/offlineChapters.js';
 import { awardAlchemyProgression, alchemyProgressionMode } from '../systems/alchemy/alchemyEngine.js';
@@ -3133,6 +3154,168 @@ export async function bootWorld(canvas, renderer, params, status) {
     getSaveData: () => rollKept,
     restoreSaveData: (rec) => { rollKept = rollKeptOf(rec); },
   });
+  // Wave 4C: Regional Risk Hotspots state & save/restore hooks
+  let _insideHotspotHallKey = null;
+  let _insideHotspotHallId = null;
+  let _hotspotFrameAt = 0;
+  let _lastHotspotHudId = null;
+  const hotspotWorldCtx = () => ({
+    online: params.has('online'),
+    gameDay: offlineGameDay(worldMinutes()),
+    placesGen: worldPlaces?.generation?.() ?? 0,
+    climateAt: (x, y) => {
+      try { return inBay(x, y) ? maps.getClimateIndex(x, y) : tamrielClimateAt(x, y); } catch { return CLIMATES.Woodlands; }
+    },
+    regionAt: (x, y) => {
+      try { return inBay(x, y) ? maps.getRegionIndexAt(x, y) : regionOfTheatre(theatreAt(x, y)); } catch { return -1; }
+    },
+    isWater: (x, y) => {
+      try { return Boolean(tvWater(x, y)); } catch { return false; }
+    },
+    isNearTown: (x, y, buf) => {
+      if (!worldPlaces?.at) return false;
+      for (let dy = -buf; dy <= buf; dy++) {
+        for (let dx = -buf; dx <= buf; dx++) {
+          if (dx * dx + dy * dy < buf * buf && worldPlaces.at(x + dx, y + dy)) return true;
+        }
+      }
+      return false;
+    },
+  });
+  const revealNearbyHotspot = (via, regOverride = null) => {
+    if (params.has('online') || riskHotspotsMode() === 'off') return null;
+    const orig = playerTravelOrigin();
+    if (!orig) return null;
+    const reg = Number.isInteger(regOverride) ? regOverride : _questRegionIndex();
+    const hs = pickUndiscoveredHotspot(orig.x, orig.y, reg, hotspotWorldCtx());
+    if (!hs) return null;
+    if (discoverHotspot(hs, via, worldMinutes())) {
+      const roman = ['', 'I', 'II', 'III', 'IV'][hs.effectiveTier] ?? 'I';
+      const msg = t('hotspots.discover.log', 'Discovered danger zone: {name} (Tier {roman})', { name: hs.name, roman });
+      townTalk?.say?.(msg);
+      setMidScreenText?.(msg, 4);
+      saveSoon?.changed?.();
+    }
+    return hs;
+  };
+  const buildHotspotTalkTopic = () => {
+    if (params.has('online') || riskHotspotsMode() === 'off') return null;
+    const orig = playerTravelOrigin();
+    if (!orig) return null;
+    const reg = _questRegionIndex();
+    const hs = pickUndiscoveredHotspot(orig.x, orig.y, reg, hotspotWorldCtx());
+    if (!hs) return null;
+    return {
+      label: t('hotspots.talk.topicLabel', 'Dangerous Lands'),
+      question: t('hotspots.talk.topicLabel', 'Dangerous Lands'),
+      answer: () => {
+        discoverHotspot(hs, 'tavern', worldMinutes());
+        const dir = cardinalDirection(orig.x, orig.y, hs.x, hs.y);
+        const roman = ['', 'I', 'II', 'III', 'IV'][hs.effectiveTier] ?? 'I';
+        saveSoon?.changed?.();
+        return t('hotspots.talk.reply', 'Travelers warn of {name} to the {dir} — Tier {roman}. I have marked it on your map.', {
+          name: hs.name,
+          dir,
+          roman,
+        });
+      },
+    };
+  };
+  const buildHotspotNoticeCard = (town, region) => {
+    if (params.has('online') || riskHotspotsMode() === 'off') return null;
+    const px = town?.px ?? playerTravelOrigin()?.x;
+    const py = town?.py ?? playerTravelOrigin()?.y;
+    const reg = Number.isInteger(region) ? region : _questRegionIndex();
+    if (!Number.isFinite(px) || !Number.isFinite(py)) return null;
+    const hs = pickUndiscoveredHotspot(px, py, reg, hotspotWorldCtx());
+    if (!hs) return null;
+    const dir = cardinalDirection(px, py, hs.x, hs.y);
+    const roman = ['', 'I', 'II', 'III', 'IV'][hs.effectiveTier] ?? 'I';
+    return {
+      key: `hotspot:${hs.id}`,
+      seal: 'town',
+      subject: t('hotspots.board.title', 'Scout Warning: {name}', { name: hs.name }),
+      body: t('hotspots.board.body', 'Scouts report heightened danger at {name} ({dir}, Tier {roman}). Travel armed or stay clear.', {
+        name: hs.name,
+        dir,
+        roman,
+      }),
+      from: t('hotspots.board.from', 'Local Watch'),
+      isNew: true,
+      onOpen: () => {
+        if (discoverHotspot(hs, 'board', worldMinutes())) {
+          const msg = t('hotspots.discover.log', 'Discovered danger zone: {name} (Tier {roman})', { name: hs.name, roman });
+          townTalk?.say?.(msg);
+          saveSoon?.changed?.();
+        }
+      },
+    };
+  };
+  const buildHotspotMapState = () => {
+    if (params.has('online') || riskHotspotsMode() === 'off') return { list: [], sig: '' };
+    const orig = playerTravelOrigin();
+    const px = orig?.x ?? 0;
+    const py = orig?.y ?? 0;
+    const reg = _questRegionIndex();
+    const list = getAllMapHotspots(px, py, reg, hotspotWorldCtx());
+    let discCount = 0;
+    let clrCount = 0;
+    for (const h of list) {
+      if (h.discovered) discCount++;
+      if (h.cleared) clrCount++;
+    }
+    return { list, sig: `${list.length}:${discCount}:${clrCount}:${riskHotspotsMode()}` };
+  };
+  const hotspotEntryFrame = () => {
+    if (params.has('online') || riskHotspotsMode() === 'off') {
+      if (_lastHotspotHudId !== null) { _lastHotspotHudId = null; setActiveHotspotHud(null); }
+      return;
+    }
+    const now = Date.now();
+    if (now - _hotspotFrameAt < 500) return;
+    _hotspotFrameAt = now;
+    if (modes?.mode !== 'exterior' || inLocation()) {
+      if (_lastHotspotHudId !== null) { _lastHotspotHudId = null; setActiveHotspotHud(null); }
+      return;
+    }
+    const orig = playerTravelOrigin();
+    if (!orig) return;
+    const reg = _questRegionIndex();
+    const ctx = hotspotWorldCtx();
+    const hs = hotspotAtPixel(orig.x, orig.y, reg, ctx);
+    const nextId = hs?.id ?? null;
+    if (nextId !== _lastHotspotHudId) {
+      _lastHotspotHudId = nextId;
+      setActiveHotspotHud(hs);
+      if (hs) {
+        const isNew = discoverHotspot(hs, 'enter', worldMinutes());
+        const roman = ['', 'I', 'II', 'III', 'IV'][hs.effectiveTier] ?? 'I';
+        if (isNew) {
+          const msg = t('hotspots.discover.log', 'Discovered danger zone: {name} (Tier {roman})', { name: hs.name, roman });
+          townTalk?.say?.(msg);
+          setMidScreenText?.(msg, 4);
+          saveSoon?.changed?.();
+        }
+      }
+      const activeDyn = new Set(getActiveHotspotsFor(orig.x, orig.y, reg, ctx).filter((h) => h.isDynamic).map((h) => h.id));
+      pruneHotspotState(activeDyn, _insideHotspotHallId, worldMinutes());
+    }
+  };
+  registerModSaveData(HOTSPOT_SAVE_VENDOR, {
+    newSaveData: () => { resetHotspotState(); _lastHotspotHudId = null; return getHotspotSaveData(); },
+    getSaveData: () => getHotspotSaveData(),
+    restoreSaveData: (r) => { restoreHotspotSaveData(r); _lastHotspotHudId = null; _insideHotspotHallKey = null; _insideHotspotHallId = null; },
+    newGame: () => { resetHotspotState(); _lastHotspotHudId = null; _insideHotspotHallKey = null; _insideHotspotHallId = null; },
+  });
+  registerPlayerRestoreHook(() => { clearRuntimeHotspotRefs(); _lastHotspotHudId = null; _insideHotspotHallKey = null; _insideHotspotHallId = null; });
+  registerRoadIntelHotspotHook((regIdx) => { revealNearbyHotspot('roadIntel', regIdx); });
+  for (const _hpKey of [HOTSPOT_PREF_MODE, HOTSPOT_PREF_DENSITY, HOTSPOT_PREF_ROTATION]) {
+    addPrefListener(_hpKey, () => {
+      clearHotspotCaches();
+      _lastHotspotHudId = null;
+      if (riskHotspotsMode() === 'off') setActiveHotspotHud(null);
+    });
+  }
   registerModSaveData(LIVING_WORLD_VENDOR, {
     newSaveData: () => null,
     // AUDIT LW-II-2 C3: the caravan host's counters written first - what left a shelf reached the record only at its next
@@ -7467,6 +7650,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     // time, which is what makes it live in the first place.
     regionIndex: () => _questRegionIndex(),
     nowMinutes: () => Math.floor(playerTicker.ownMinutes),
+    hotspotIntelTopic: () => buildHotspotTalkTopic(),
     nameBank: () => provinceBankHere(),   // TESA3: past the Bay the province's people
     onCrime: () => _crimeResponse(),   // G1: late-bound - the guards mount below
     // QP1: GetBuildingList's questor half lands in the pool. Late-bound
@@ -18710,6 +18894,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     return createTravelMapWindow({
       maps, mapDict, woods,
       apotheosisInfluence: () => buildApotheosisMapSnapshot(playerEntity),
+      hotspotMapState: () => buildHotspotMapState(),
       roads: () => terrainGen.roads(),   // ROADS 7: the map draws the network
       tamrielPlacesIn: tamrielLand ? (x0, y0, x1, y1) => knownPastBayIn(x0, y0, x1, y1) : null,   // TESA13: the countryside and the lairs past the Bay, in the view - TESA15: the ones the roads' regions laid - AUDIT TAMRIEL-WIDE D2: the known ones
       tamrielPlaceName: tamrielLand ? tamrielPlaceName : null,   // TESA15: and a mark's name, as the hover asks
@@ -24658,6 +24843,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     setPaceZoneCap(wildHere() && wildZoneKind() !== ETHER_KIND ? WILD_PACE_CAP : null);   // WILD3: "max 20x in the wilds and 40x on the roads" - ETHER-WILD: never at sea, whose leagues are its own price
     wildStrangersFrame();
     try { wildGiantsFrame(); } catch (e) { console.warn('[giants]', e?.message ?? e); }   // ZONE-GIANTS
+    try { hotspotEntryFrame(); } catch (e) { console.warn('[hotspots]', e?.message ?? e); }   // Wave 4C
     try { giantLeashFrame(); } catch (e) { console.warn('[giants] leash', e?.message ?? e); }   // GIANT-LEASH
     try { hallArrivalWatch(); } catch (e) { console.warn('[halls] arrival', e?.message ?? e); }   // HALL-ARRIVE2
     try { giantNoticeFrame(); } catch (e) { console.warn('[giants] notice', e?.message ?? e); }   // GIANT-FALL
@@ -29006,6 +29192,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     return showNoticeWindow({
       town: { name: town.name, mapId: town.mapId }, rumour: rumour ?? [], bountyLine: !!town.bountyLine,
       offline: isOffChap,
+      hotspotWarning: () => buildHotspotNoticeCard(town, region),
       gate: () => noticeGateCard(), sd: () => noticeSdCard(), answer: (note) => answerNote(note),
       work: work ? { ...work, offline: isOffChap } : null,
       suppliers: isOffChap && profBook?.state?.open === true
