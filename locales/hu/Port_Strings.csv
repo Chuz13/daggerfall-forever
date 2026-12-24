@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"Ennek az íjnak a nagy húzóereje megsokszorozza minde
 stats.shot.pace,"Teljes sebzés"
 stats.shot.paceTip,"Az előző után ennél hamarabb leadott lövés 20%-ot veszít, és még 20%-ot minden egymást követő gyors lövésért, legfeljebb 80%-ot. A célkereszt körüli gyűrű addig telik, amíg a következő lövésed teljes sebzést nem okoz."
 stats.shot.paceValue,"egy lövés {seconds} mp-enként"
+features.dffRiskHotspots.title,Veszélygócok
+features.dffRiskHotspots.note,"Veszélyes területeket, válságközpontokat, biomkolosszusokat és elit csarnokokat ad Tamrielhez. Az immerzív mód felfedezéssel, fogadókban, hirdetőtáblákon és úti hírekben fedi fel őket."
+features.dffRiskHotspots.effect,Azonnal érvénybe lép.
+features.dffRiskHotspots.off,Ki
+features.dffRiskHotspots.immersive,Immerzív
+features.dffRiskHotspots.always,Mindig látható
+features.dffHotspotStrength.title,Gócok ereje
+features.dffHotspotStrength.note,"Beállítja az ellenségek életerejét, sebzését és fenyegetésbónuszát az aktív veszélygócokban és elit csarnokokban."
+features.dffHotspotStrength.mild,Enyhe (+0.5 / +1)
+features.dffHotspotStrength.standard,Normál (+1 / +2)
+features.dffHotspotStrength.brutal,Brutális (+2 / +3)
+features.dffHotspotDensity.title,Gócok sűrűsége
+features.dffHotspotDensity.note,Hány dinamikus veszélygóc jelenik meg az aktuális régió minden 40x40 térképpixeles helyi szektorában.
+features.dffHotspotDensity.sparse,Ritka (1-2 / szektor)
+features.dffHotspotDensity.balanced,Kiegyensúlyozott (2-4 / szektor)
+features.dffHotspotDensity.dense,Sűrű (4-6 / szektor)
+features.dffHotspotRotation.title,Gócok váltása
+features.dffHotspotRotation.note,"Hány játéknapig maradnak a békeidős dinamikus gócok, mielőtt új helyre költöznek a régióban."
+features.dffHotspotRotation.d3,3 nap
+features.dffHotspotRotation.d7,7 nap
+features.dffHotspotRotation.d14,14 nap
+features.dffHotspotRotation.d30,30 nap
+features.dffHotspotRotation.d90,90 nap
+hotspots.hud.foot,Szint {roman}
+hotspots.hud.crisisFoot,Válság · Szint {roman}
+hotspots.hud.aria,"Veszélygóc: {name}, szint {roman}"
+hotspots.map.toggle,Gócok (R)
+hotspots.map.tip,Felfedezett veszélygócok megjelenítése vagy elrejtése a térképen
+hotspots.map.keyTitle,Veszély
+hotspots.talk.topicLabel,Veszélyes vidékek
+hotspots.talk.reply,Az utazók óvnak {name} környékétől {dir} irányban — szint {roman}. Megjelöltem a térképeden.
+hotspots.board.title,Felderítői figyelmeztetés: {name}
+hotspots.board.body,"A felderítők veszélyt jelentenek {name} térségéből ({dir}, szint {roman}). Utazz felfegyverkezve."
+hotspots.board.from,Helyi őrség
+hotspots.discover.log,Veszélygóc felfedezve: {name} (szint {roman})
+hotspots.hall.name,Elit csarnok: {name}
+hotspots.hall.cleared,Elit csarnok megtisztítva: {name}!
+hotspots.colossus.spawned,Biomkolosszus mocorog a közelben: {name}!
+hotspots.colossus.defeated,Biomkolosszus legyőzve: {name}!
+hotspots.threat.1,"azt beszélik, arrafelé jóval zordabbak az utak a megszokottnál"
+hotspots.threat.2,"még a felfegyverzett karavánok is meggondolják, hogy átkeljenek ott"
+hotspots.threat.3,kevés utazó tér vissza onnan sebek nélkül
+hotspots.threat.4,"ez a legveszedelmesebb vidék, amiről valaha hallottam"
+hotspots.threat.crisis,az egész környék sötét árnyékban fekszik ott
+hotspots.enter.1,Megfeszül a levegő {name} közelében. Tartsd a kezed az acélon.
+hotspots.enter.2,Beléptél ide: {name}. A legendák szerint banditáknál rosszabb lények járnak itt.
+hotspots.enter.3,Hideg száll {name} fölé. Csak a bátrak vagy a kétségbeesettek maradnak sokáig.
+hotspots.enter.4,{name} átkozott földjére léptél. A halál minden árnyékból figyel.
+hotspots.enter.crisis,Súlyos baljós érzés ül {name} fölött. Baj sújtja ezt a vidéket.
+hotspots.hud.t1,Nyugtalan vadon
+hotspots.hud.t2,Veszélyes föld
+hotspots.hud.t3,Rettegett vidék
+hotspots.hud.t4,Átkozott föld
+hotspots.hud.crisis,Sújtott vidék
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Felderítőnek nézel? Figyeld magad az utakat.
+hotspots.npc.refuse.neutral,Nem hallottam semmi említésre méltót a falakon túlról mostanában.
+hotspots.npc.refuse.polite,"Attól tartok, nincs megbízható hírem a vadon veszélyeiről, barátom. Kérdezz meg egy fogadóst."
+hotspots.npc.mark,Az emberek suttogva emlegetik {name} vidékét {dir} felé — {threat}. Hadd jelöljem be a térképeden.
+hotspots.npc.rumor,"Ha {dir} felé lovagolsz, vigyázz {name} közelében — {threat}. Pergamenen nem tudom megmutatni."
+hotspots.board.immersiveBody,Az utazók és felderítők óva intenek {name} környékétől ({dir}) — {threat}. Tartsd készen a pengéd.
+hotspots.discover.immersiveLog,Új jelölés került a térképedre: {name}.
+hotspots.hall.immersiveName,{name} mély szentélye
+hotspots.hall.immersiveCleared,Megtört a sötétség {name} mélyén!
+hotspots.colossus.immersiveSpawned,Megremeg a föld — {colossus} járja {name} vidékét!
+hotspots.colossus.immersiveDefeated,{name} őrzője elesett!
+hotspots.npc.allKnown,"Úgy tűnik, már minden sötét zugát ismered e vidéknek, utazó."

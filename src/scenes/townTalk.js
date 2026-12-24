@@ -180,7 +180,7 @@ export function rayPersonDistance(camPos, fwd, feet) {
   return t / fl * Math.hypot(fwd[0], fwd[1], fwd[2]);
 }
 
-export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, regionIndex, nameBank = null, onCrime = null, topics = null, palette = null, rolls = Math.random, talkEngine = null, onBuildingList = null, otherOverlayActive = null, otherHudCovered = null, keysLive = null, questBuildingSource = null, livingTalk = null, livingTone = null, legacyTopics = null, nowMinutes = null }) {   // LW2: `livingTalk` the living world's doors - { refuses(person) -> text|null, talked(person), caught(person) } (bible/06-Systems/Living-World.md); LEGACY-HOME: `kin(person, talk)` true when one of the player's line took the activation (`talk` the conversation, should they ask for it); LW7: `livingTone(person, taste)` a question's tone, as they took it (TONE-TASTE)   // AUDIT ENH-NOTICE3 C2: `otherHudCovered` is the mode host's previousWindow-chain answer (modes.hudCovered), for the toasts   // AUDIT 63 F49: PlayerGPS.DiscoverBuilding's quest name-override seam ({ currentMapID, isBuildingQuestResource }), null in a host with no topic tree
+export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, regionIndex, nameBank = null, onCrime = null, topics = null, palette = null, rolls = Math.random, talkEngine = null, onBuildingList = null, otherOverlayActive = null, otherHudCovered = null, keysLive = null, questBuildingSource = null, livingTalk = null, livingTone = null, legacyTopics = null, nowMinutes = null, hotspotIntelTopic = null }) {   // LW2: `livingTalk` the living world's doors - { refuses(person) -> text|null, talked(person), caught(person) } (bible/06-Systems/Living-World.md); LEGACY-HOME: `kin(person, talk)` true when one of the player's line took the activation (`talk` the conversation, should they ask for it); LW7: `livingTone(person, taste)` a question's tone, as they took it (TONE-TASTE)   // AUDIT ENH-NOTICE3 C2: `otherHudCovered` is the mode host's previousWindow-chain answer (modes.hudCovered), for the toasts   // AUDIT 63 F49: PlayerGPS.DiscoverBuilding's quest name-override seam ({ currentMapID, isBuildingQuestResource }), null in a host with no topic tree
   // RP1 - THE REGION IS READ LIVE, NOT CAPTURED AT BOOT.
   //
   // This took a plain number, and the world host had no choice but to
@@ -1105,8 +1105,30 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
               },
             },
           }] : [];
+          const hotspotRow = (() => {
+            const topic = hotspotIntelTopic?.({
+              npcSeed,
+              socialGroup: 0,
+              reactionTier: tierNow(),
+              isStatic: resolvedIsStatic,
+              isInnkeeper: resolvedIsStatic && /inn|tavern|keeper|publican|host/i.test(String(npcName || _talkNpc?.buildingName || _talkNpc?.role || '')),
+              tone,
+            });
+            if (!topic) return [];
+            return [{
+              topic: 'dff:dangerousLands',
+              label: topic.label ?? t('hotspots.talk.topicLabel', 'Dangerous Lands'),
+              legacy: {
+                hearsTone: true,
+                question: () => topic.question ?? t('hotspots.talk.topicLabel', 'Dangerous Lands'),
+                answer: () => topic.answer?.() ?? '',
+              },
+            }];
+          })();
           const tree = treeFlatTopics(engine()?.tree?.listTopicTellMeAbout);
-          return (own.length || preachRow.length) ? [...preachRow, ...own, ...(tree ?? [])] : tree;
+          return (own.length || preachRow.length || hotspotRow.length)
+            ? [...preachRow, ...hotspotRow, ...own, ...(tree ?? [])]
+            : tree;
         },
         peopleTopics: () => treeFlatTopics(engine()?.tree?.listTopicPerson),
         thingsTopics: () => treeFlatTopics(engine()?.tree?.listTopicThing),

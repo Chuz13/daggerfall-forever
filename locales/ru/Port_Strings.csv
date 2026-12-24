@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"Тугое натяжение этого лука ум�
 stats.shot.pace,"Полный урон"
 stats.shot.paceTip,"Выстрел раньше этого срока после предыдущего теряет 20%, и ещё 20% за каждый быстрый выстрел подряд, до 80%. Кольцо у прицела заполняется, пока ваш следующий выстрел не нанесёт полный урон."
 stats.shot.paceValue,"выстрел раз в {seconds} с"
+features.dffRiskHotspots.title,Очаги опасности
+features.dffRiskHotspots.note,"Добавляет опасные лорные зоны, эпицентры кризисов, биомных Колоссов и элитные Залы по всему Тамриэлю. Режим «Погружение» открывает их через разведку, таверны, Доски объявлений и вести с дорог."
+features.dffRiskHotspots.effect,Вступает в силу сразу.
+features.dffRiskHotspots.off,Выкл
+features.dffRiskHotspots.immersive,Погружение
+features.dffRiskHotspots.always,Всегда видны
+features.dffHotspotStrength.title,Сила очагов
+features.dffHotspotStrength.note,"Задаёт здоровье, урон и бонус угрозы врагов внутри активных очагов опасности и их элитных Залов."
+features.dffHotspotStrength.mild,Слабая (+0.5 / +1)
+features.dffHotspotStrength.standard,Обычная (+1 / +2)
+features.dffHotspotStrength.brutal,Жестокая (+2 / +3)
+features.dffHotspotDensity.title,Плотность очагов
+features.dffHotspotDensity.note,Сколько динамических очагов появляется в каждом локальном секторе 40x40 пикселей карты текущего региона.
+features.dffHotspotDensity.sparse,Редко (1-2 / сектор)
+features.dffHotspotDensity.balanced,Сбалансированно (2-4 / сектор)
+features.dffHotspotDensity.dense,Густо (4-6 / сектор)
+features.dffHotspotRotation.title,Ротация очагов
+features.dffHotspotRotation.note,Сколько игровых дней мирные динамические очаги держатся на месте перед сменой позиций в текущем регионе.
+features.dffHotspotRotation.d3,3 дня
+features.dffHotspotRotation.d7,7 дней
+features.dffHotspotRotation.d14,14 дней
+features.dffHotspotRotation.d30,30 дней
+features.dffHotspotRotation.d90,90 дней
+hotspots.hud.foot,Тир {roman}
+hotspots.hud.crisisFoot,Кризис · Тир {roman}
+hotspots.hud.aria,"Очаг опасности: {name}, тир {roman}"
+hotspots.map.toggle,Очаги (R)
+hotspots.map.tip,Показать или скрыть открытые очаги опасности на карте
+hotspots.map.keyTitle,Опасность
+hotspots.talk.topicLabel,Опасные земли
+hotspots.talk.reply,Путники предупреждают о месте {name} на направлении {dir} — тир {roman}. Я отметил его на вашей карте.
+hotspots.board.title,Предупреждение разведки: {name}
+hotspots.board.body,"Разведчики сообщают о повышенной опасности в районе {name} ({dir}, тир {roman}). Идите туда лишь во всеоружии."
+hotspots.board.from,Местная стража
+hotspots.discover.log,Обнаружен очаг опасности: {name} (тир {roman})
+hotspots.hall.name,Элитный зал: {name}
+hotspots.hall.cleared,Элитный зал зачищен: {name}!
+hotspots.colossus.spawned,Поблизости пробуждается биомный Колосс: {name}!
+hotspots.colossus.defeated,Биомный Колосс повержен: {name}!
+hotspots.threat.1,"говорят, дороги там куда неспокойнее, чем обычно в округе"
+hotspots.threat.2,"даже вооружённые караваны трижды подумают, прежде чем ступить туда"
+hotspots.threat.3,редкий путник возвращается из тех мест без шрамов
+hotspots.threat.4,"это самое гиблое место, о котором мне доводилось слышать"
+hotspots.threat.crisis,вся округа там погрузилась в тяжёлую тень
+hotspots.enter.1,Воздух у {name} становится тревожным. Держите руку ближе к клинку.
+hotspots.enter.2,"Вы вступаете в {name}. Говорят, здесь бродит кое-что похуже разбойников."
+hotspots.enter.3,Холод спускается на {name}. Лишь смельчаки да отчаянные задерживаются здесь надолго.
+hotspots.enter.4,Вы ступаете на проклятую землю {name}. Смерть следит из каждой тени.
+hotspots.enter.crisis,Над {name} висит мрачное предчувствие. Беда охватила эти края.
+hotspots.hud.t1,Неспокойные земли
+hotspots.hud.t2,Опасный край
+hotspots.hud.t3,Грозные пределы
+hotspots.hud.t4,Проклятая земля
+hotspots.hud.crisis,Мрачная беда
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,"Я тебе что, разведчик? Сам за дорогами гляди."
+hotspots.npc.refuse.neutral,Ничего стоящего из-за стен я в последнее время не слышал.
+hotspots.npc.refuse.polite,"Боюсь, у меня нет верных вестей об опасности в округе, друг. Попробуй спросить трактирщика."
+hotspots.npc.mark,Люди вполголоса говорят о {name} на направлении {dir} — {threat}. Дай-ка отмечу это на твоей карте.
+hotspots.npc.rumor,"Поедешь на {dir} — поберегись у {name}: {threat}. На пергаменте не покажу, знаю лишь дорогу."
+hotspots.board.immersiveBody,Путники и дозорные предупреждают о {name} на направлении {dir} — {threat}. Держи клинок наготове.
+hotspots.discover.immersiveLog,На вашей карте появилась новая отметка: {name}.
+hotspots.hall.immersiveName,Глубокое святилище: {name}
+hotspots.hall.immersiveCleared,Тьма в недрах {name} повержена!
+hotspots.colossus.immersiveSpawned,Земля содрогается — {colossus} рыщет у {name}!
+hotspots.colossus.immersiveDefeated,Страж {name} повержен!
+hotspots.npc.allKnown,"Похоже, ты уже знаешь каждый тёмный уголок этих земель, путник."

@@ -54,6 +54,7 @@ import { combatStanding, foeShare, progressionScaling, wildernessShare, placeVet
 import { heroThreatOf } from '../systems/heroThreat.js';   // BAL11: the hero's threat
 import { applyCombatLethality } from '../systems/combatLethality.js';
 import { regionRiskProfile, applyRegionRiskToFoe } from '../systems/regionRisk.js';
+import { applyHotspotRiskToFoe, getActiveHotspotHud } from '../systems/riskHotspots.js';
 import { isNight } from '../world/worldClock.js';   // SOFTCAP5: the wilds' night share   // AUDIT WATCH1 A1: the watch's own puppet allowance
 import { MobileUnit, MOBILE_DAEDRA_SEDUCER, SeducerTransformBehaviour } from '../characters/mobile/mobileUnit.js';   // A5: the Seducer transform pair + its trigger
 import { spawnEnemyLoot, hasBowAttack, backstabChanceOf, zeroDamageHitSound, enemyMissSound, enemyAttackVoice, enemyPainVoice, playEnemyVoiceClip, playerAttackGrunt, tickEnemySound, playEnemyClip, tryLanguagePacification, applyDamageToNonPlayer, windupDoor, tellCues, takeAimedShot, aimedDirection, aimedArrowMeta, landBlowEffect } from './hostCombat.js';   // C2-slice (combat-9/17); MT-ii: the foe-vs-foe payload; TELL1: the poise door
@@ -472,7 +473,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
   // CENTRE, and `hitDist` what AlignControllerToGround's ray found below
   // it (null: nothing within 3); the drop needs the capsule the sprite
   // sizes, so it lands once the sprite has.
-  async function spawnFoe(mobileType, pos, { gender: forcedGender = null, yaw = null, questBehaviour = null, allied = false, feetGiven = false, replacing = false, puppet = null, seq = null, level = null, placed = false, groundAlign = null, site = null, loose = false, transformY = null, team = null, transient = false, managed = false, questMarker = false, champion = undefined, revenant = null, eliteFoe = undefined, turned = false, band = true, zoneGiant = null, grantKind = null, eventFoe = false, traits = null, allowThreatScaling = false, allowEliteRoll = false, allowChampionRoll = false, eliteChance = null, forcedBossTraits = null, hpMult = 1, damageMult = 1 } = {}) {   // LOOT7: `champion` - a puppet's owner's word or a save's trait (null none); unsaid, an encounter's own roll
+  async function spawnFoe(mobileType, pos, { gender: forcedGender = null, yaw = null, questBehaviour = null, allied = false, feetGiven = false, replacing = false, puppet = null, seq = null, level = null, placed = false, groundAlign = null, site = null, loose = false, transformY = null, team = null, transient = false, managed = false, questMarker = false, champion = undefined, revenant = null, eliteFoe = undefined, turned = false, band = true, zoneGiant = null, grantKind = null, eventFoe = false, traits = null, allowThreatScaling = false, allowEliteRoll = false, allowChampionRoll = false, eliteChance = null, forcedBossTraits = null, hpMult = 1, damageMult = 1, hotspot = null, hotspotColossus = null } = {}) {   // LOOT7: `champion` - a puppet's owner's word or a save's trait (null none); unsaid, an encounter's own roll
     // WORLD6b: a puppet is not this cap's. AUDIT 68 review (R-scenes-loose-foe-squad-capped): nor is a `loose` stand -
     // CreateFoeSpawner's (a summoning punishment, RR's expulsion squad, a Rose's Daedroth) stands however many it is
     // told in one loop, and DFU caps none of them; the cap is the encounter rolls'
@@ -569,6 +570,16 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         }
         applyCombatLethality(entity, { online: _online });
         applyRegionRiskToFoe(entity, _regIdx, { online: _online });
+        const _activeHs = hotspot ?? (!inLocation() ? getActiveHotspotHud() : null);
+        if (_activeHs && !questBehaviour) applyHotspotRiskToFoe(entity, _activeHs, { online: _online });
+        if (hotspotColossus) {
+          entity.hotspotColossus = true;
+          entity.hotspotId = hotspotColossus.id;
+          entity.sizeScale = Number.isFinite(hotspotColossus.sizeScale) ? hotspotColossus.sizeScale : 1.85;
+          if (hotspotColossus.title) entity.displayNameOverride = hotspotColossus.title;
+          promoteEliteFoe(entity, { eliteDungeon: true, checkLevel: false });
+          if (!bossTraitsOf(entity).length) eliteTraits(entity);
+        }
       }
       recordEntityPlacement(entity, { pos, team: entity.team, allied, questBehaviour, site, placed, loose, eliteFoe: entity.eliteFoe, champion: entity.championTrait, revenant, zoneGiant, grantKind, eventFoe, puppet });
       if (revenant && !puppet) applyRevenant(entity, revenant, { turned });   // REVENANT: its name and its rank - over its trait or its glow, before its loot; RVN11c: a betrayer's turning is no return
@@ -599,6 +610,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         // grantEliteLoot calls, and that door gives an ELITE its drop, once - a Greater Giant is no elite, so both returned at
         // once and the giant fell with an ordinary giant's purse. Its two drops are laid on it here, the elite's own table.
         if (entity.wildGiant) { entity.items = entity.items ?? []; entity.items.push(...eliteLoot(builtLevel), ...eliteLoot(builtLevel)); }
+        if (entity.hotspotColossus) { entity.items = entity.items ?? []; entity.items.push(...eliteLoot(builtLevel), ...eliteLoot(builtLevel)); }
         if (entity.revenant) grantRevenantLoot(entity, builtLevel);   // REVENANT: its own drop, by its rank
       }
       // NT2 (F210): GetTextureArchive's gender arm - a DFRandom draw off

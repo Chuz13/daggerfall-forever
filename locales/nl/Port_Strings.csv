@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"De zware trekkracht van deze boog vermenigvuldigt de sc
 stats.shot.pace,"Volle schade"
 stats.shot.paceTip,"Een schot dat eerder volgt dan dit na je vorige verliest 20%, en 20% meer voor elk snel schot op rij, tot 80%. De ring bij het vizier vult zich tot je volgende schot volle schade doet."
 stats.shot.paceValue,"een schot per {seconds} s"
+features.dffRiskHotspots.title,Risicohaarden
+features.dffRiskHotspots.note,"Voegt gevaarlijke gebieden, crisishaarden, bioomkolossen en elitezalen toe in heel Tamriel. De meeslepende modus onthult ze via verkenning, herbergen, mededelingenborden en wegnieuws."
+features.dffRiskHotspots.effect,Direct van kracht.
+features.dffRiskHotspots.off,Uit
+features.dffRiskHotspots.immersive,Meeslepend
+features.dffRiskHotspots.always,Altijd zichtbaar
+features.dffHotspotStrength.title,Haardsterkte
+features.dffHotspotStrength.note,"Regelt gezondheid, schade en dreigingsbonus van vijanden in actieve risicohaarden en elitezalen."
+features.dffHotspotStrength.mild,Mild (+0.5 / +1)
+features.dffHotspotStrength.standard,Standaard (+1 / +2)
+features.dffHotspotStrength.brutal,Brutaal (+2 / +3)
+features.dffHotspotDensity.title,Haarddichtheid
+features.dffHotspotDensity.note,Hoeveel dynamische haarden ontstaan per lokale 40x40 kaartpixelsector in je huidige regio.
+features.dffHotspotDensity.sparse,Schaars (1-2 / sector)
+features.dffHotspotDensity.balanced,Gebalanceerd (2-4 / sector)
+features.dffHotspotDensity.dense,Dicht (4-6 / sector)
+features.dffHotspotRotation.title,Haardrotatie
+features.dffHotspotRotation.note,Hoeveel speldagen dynamische haarden in vredestijd blijven voordat ze verplaatsen in je regio.
+features.dffHotspotRotation.d3,3 dagen
+features.dffHotspotRotation.d7,7 dagen
+features.dffHotspotRotation.d14,14 dagen
+features.dffHotspotRotation.d30,30 dagen
+features.dffHotspotRotation.d90,90 dagen
+hotspots.hud.foot,Niveau {roman}
+hotspots.hud.crisisFoot,Crisis · Niveau {roman}
+hotspots.hud.aria,"Risicohaard: {name}, niveau {roman}"
+hotspots.map.toggle,Haarden (R)
+hotspots.map.tip,Toon of verberg ontdekte risicohaarden op de kaart
+hotspots.map.keyTitle,Gevaar
+hotspots.talk.topicLabel,Gevaarlijke streken
+hotspots.talk.reply,Reizigers waarschuwen voor {name} in het {dir} — niveau {roman}. Ik heb het op je kaart gemarkeerd.
+hotspots.board.title,Verkennerswaarschuwing: {name}
+hotspots.board.body,"Verkenners melden verhoogd gevaar bij {name} ({dir}, niveau {roman}). Reis gewapend."
+hotspots.board.from,Lokale wacht
+hotspots.discover.log,Risicohaard ontdekt: {name} (niveau {roman})
+hotspots.hall.name,Elitezaal: {name}
+hotspots.hall.cleared,Elitezaal gezuiverd: {name}!
+hotspots.colossus.spawned,Een bioomkolos ontwaakt dichtbij: {name}!
+hotspots.colossus.defeated,Bioomkolos verslagen: {name}!
+hotspots.threat.1,men zegt dat de wegen daar ruiger zijn dan elders in de streek
+hotspots.threat.2,zelfs gewapende karavanen twijfelen voordat ze daar oversteken
+hotspots.threat.3,weinig reizigers keren zonder littekens uit die streken terug
+hotspots.threat.4,het is de dodelijkste streek waarover ik ooit heb gehoord
+hotspots.threat.crisis,het hele landschap ligt daar onder een duistere schaduw
+hotspots.enter.1,De lucht wordt gespannen bij {name}. Houd je hand bij het staal.
+hotspots.enter.2,Je betreedt {name}. Verhalen waarschuwen dat hier ergere dingen dan rovers ronddwalen.
+hotspots.enter.3,Een kou daalt neer over {name}. Alleen dapperen of wanhopigen blijven lang.
+hotspots.enter.4,Je betreedt de vervloekte grond van {name}. De dood loert in elke schaduw.
+hotspots.enter.crisis,Een zwaar onheil hangt over {name}. Ellende grijpt deze landen aan.
+hotspots.hud.t1,Onrustige wildernis
+hotspots.hud.t2,Gevaarlijke grond
+hotspots.hud.t3,Gevreesd gebied
+hotspots.hud.t4,Vervloekte grond
+hotspots.hud.crisis,Geteisterd land
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Lijk ik soms op een verkenner? Let zelf op de wegen.
+hotspots.npc.refuse.neutral,Ik heb de laatste tijd niets bijzonders van buiten de muren gehoord.
+hotspots.npc.refuse.polite,"Ik vrees dat ik geen betrouwbaar nieuws over gevaar in de wildernis heb, vriend. Vraag het een herbergier."
+hotspots.npc.mark,De mensen fluisteren over {name} in het {dir} — {threat}. Laat me het op je kaart aanstrepen.
+hotspots.npc.rumor,"Als je naar het {dir} rijdt, pas dan op bij {name} — {threat}. Ik kan het niet op perkament aanwijzen."
+hotspots.board.immersiveBody,Reizigers en verkenners waarschuwen voor {name} in het {dir} — {threat}. Houd je kling gereed.
+hotspots.discover.immersiveLog,Je kaart draagt een nieuw teken: {name}.
+hotspots.hall.immersiveName,Diep heiligdom van {name}
+hotspots.hall.immersiveCleared,De duisternis in {name} is gebroken!
+hotspots.colossus.immersiveSpawned,De aarde beeft — {colossus} sluipt door {name}!
+hotspots.colossus.immersiveDefeated,De wachter van {name} is geveld!
+hotspots.npc.allKnown,"Het klinkt alsof je elke donkere hoek van deze landen al kent, reiziger."

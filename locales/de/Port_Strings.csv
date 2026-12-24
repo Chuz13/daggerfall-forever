@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"Die hohe Zugkraft dieses Bogens vervielfacht den Schade
 stats.shot.pace,"Voller Schaden"
 stats.shot.paceTip,"Ein Schuss, der schneller als dies auf deinen letzten folgt, verliert 20 %, und 20 % mehr für jeden schnellen Schuss in Folge, bis zu 80 %. Der Ring am Fadenkreuz füllt sich, bis dein nächster Schuss vollen Schaden macht."
 stats.shot.paceValue,"ein Schuss alle {seconds} s"
+features.dffRiskHotspots.title,Gefahrenherde
+features.dffRiskHotspots.note,"Fügt gefährliche Regionen, Krisenherde, Biom-Kolosse und Elite-Hallen in ganz Tamriel hinzu. Im immersiven Modus werden sie durch Erkundung, Tavernen, Anschlagtafeln und Wegkunde enthüllt."
+features.dffRiskHotspots.effect,Wirkt sofort.
+features.dffRiskHotspots.off,Aus
+features.dffRiskHotspots.immersive,Immersiv
+features.dffRiskHotspots.always,Immer sichtbar
+features.dffHotspotStrength.title,Stärke der Herde
+features.dffHotspotStrength.note,"Bestimmt Lebenspunkte, Schaden und Gefahrenbonus der Gegner in aktiven Gefahrenherden und Elite-Hallen."
+features.dffHotspotStrength.mild,Mild (+0.5 / +1)
+features.dffHotspotStrength.standard,Standard (+1 / +2)
+features.dffHotspotStrength.brutal,Brutal (+2 / +3)
+features.dffHotspotDensity.title,Dichte der Herde
+features.dffHotspotDensity.note,Wie viele dynamische Herde pro lokalem 40x40-Kartenpixel-Sektor deiner aktuellen Region entstehen.
+features.dffHotspotDensity.sparse,Selten (1-2 / Sektor)
+features.dffHotspotDensity.balanced,Ausgewogen (2-4 / Sektor)
+features.dffHotspotDensity.dense,Dicht (4-6 / Sektor)
+features.dffHotspotRotation.title,Rotation der Herde
+features.dffHotspotRotation.note,"Wie viele Spieltage friedliche dynamische Herde bestehen bleiben, bevor sie sich in deiner Region verlagern."
+features.dffHotspotRotation.d3,3 Tage
+features.dffHotspotRotation.d7,7 Tage
+features.dffHotspotRotation.d14,14 Tage
+features.dffHotspotRotation.d30,30 Tage
+features.dffHotspotRotation.d90,90 Tage
+hotspots.hud.foot,Stufe {roman}
+hotspots.hud.crisisFoot,Krise · Stufe {roman}
+hotspots.hud.aria,"Gefahrenherd: {name}, Stufe {roman}"
+hotspots.map.toggle,Herde (R)
+hotspots.map.tip,Entdeckte Gefahrenherde auf der Karte ein- oder ausblenden
+hotspots.map.keyTitle,Gefahr
+hotspots.talk.topicLabel,Gefährliche Lande
+hotspots.talk.reply,Reisende warnen vor {name} im {dir} — Stufe {roman}. Ich habe es auf Eurer Karte markiert.
+hotspots.board.title,Späherwarnung: {name}
+hotspots.board.body,"Späher melden erhöhte Gefahr bei {name} ({dir}, Stufe {roman}). Reist bewaffnet oder meidet den Ort."
+hotspots.board.from,Stadtwache
+hotspots.discover.log,Gefahrenherd entdeckt: {name} (Stufe {roman})
+hotspots.hall.name,Elite-Halle: {name}
+hotspots.hall.cleared,Elite-Halle gesäubert: {name}!
+hotspots.colossus.spawned,Ein Biom-Koloss regt sich in der Nähe: {name}!
+hotspots.colossus.defeated,Biom-Koloss erschlagen: {name}!
+hotspots.threat.1,"es heißt, die Straßen dort seien rauer als sonst hier in der Gegend"
+hotspots.threat.2,"selbst bewaffnete Karawanen überlegen zweimal, bevor sie dorthin ziehen"
+hotspots.threat.3,nur wenige Reisende kehren ohne Narben von dort zurück
+hotspots.threat.4,"es ist der tödlichste Landstrich, von dem ich je gehört habe"
+hotspots.threat.crisis,das ganze Umland liegt dort unter einem dunklen Schatten
+hotspots.enter.1,Die Luft bei {name} wird schwer. Haltet die Hand nahe am Stahl.
+hotspots.enter.2,"Ihr betretet {name}. Geschichten warnen, dass hier Schlimmeres als Banditen umgeht."
+hotspots.enter.3,Kälte legt sich über {name}. Nur Mutige oder Verzweifelte verweilen hier lange.
+hotspots.enter.4,Ihr betretet den verfluchten Boden von {name}. Der Tod lauert in jedem Schatten.
+hotspots.enter.crisis,Ein dunkles Omen liegt über {name}. Unheil sucht diese Lande heim.
+hotspots.hud.t1,Unruhige Wildnis
+hotspots.hud.t2,Gefährliches Land
+hotspots.hud.t3,Schreckensgebiet
+hotspots.hud.t4,Verlassener Boden
+hotspots.hud.crisis,Heimgesuchtes Land
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Sehe ich aus wie ein Späher? Passt selbst auf den Straßen auf.
+hotspots.npc.refuse.neutral,Ich habe in letzter Zeit nichts Bemerkenswertes jenseits der Mauern gehört.
+hotspots.npc.refuse.polite,"Ich fürchte, ich habe keine verlässliche Kunde von Gefahren in der Wildnis, Freund. Fragt vielleicht einen Wirt."
+hotspots.npc.mark,Die Leute flüstern von {name} im {dir} — {threat}. Lasst es mich auf Eurer Karte markieren.
+hotspots.npc.rumor,"Wenn Ihr nach {dir} reitet, gebt nahe {name} acht — {threat}. Auf Pergament kann ich es Euch nicht zeigen."
+hotspots.board.immersiveBody,Reisende und Späher warnen vor {name} im {dir} — {threat}. Haltet Eure Klinge bereit.
+hotspots.discover.immersiveLog,Eure Karte trägt eine neue Markierung: {name}.
+hotspots.hall.immersiveName,Tiefes Heiligtum von {name}
+hotspots.hall.immersiveCleared,Die Finsternis in {name} wurde gebrochen!
+hotspots.colossus.immersiveSpawned,Die Erde bebt — {colossus} streift durch {name}!
+hotspots.colossus.immersiveDefeated,Der Wächter von {name} wurde bezwungen!
+hotspots.npc.allKnown,"Es klingt, als kenntet Ihr bereits jeden dunklen Winkel dieser Lande, Reisender."

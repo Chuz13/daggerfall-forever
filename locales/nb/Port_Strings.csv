@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"Denne buens tunge trekk ganger skaden fra hvert skudd."
 stats.shot.pace,"Full skade"
 stats.shot.paceTip,"Et skudd tidligere enn dette etter det forrige mister 20 %, og 20 % mer for hvert raske skudd på rad, opptil 80 %. Ringen ved siktet fylles til ditt neste skudd gjør full skade."
 stats.shot.paceValue,"ett skudd per {seconds} s"
+features.dffRiskHotspots.title,Faresoner
+features.dffRiskHotspots.note,"Legger til farlige områder, krisesentre, biomkolosser og elitehaller i hele Tamriel. Innlevelsesmodus avslører dem via utforsking, vertshus, oppslagstavler og veinytt."
+features.dffRiskHotspots.effect,Trer i kraft med en gang.
+features.dffRiskHotspots.off,Av
+features.dffRiskHotspots.immersive,Innlevelse
+features.dffRiskHotspots.always,Alltid synlig
+features.dffHotspotStrength.title,Sonestyrke
+features.dffHotspotStrength.note,"Styrer fienders helse, skade og trusselbonus i aktive faresoner og elitehaller."
+features.dffHotspotStrength.mild,Mild (+0.5 / +1)
+features.dffHotspotStrength.standard,Standard (+1 / +2)
+features.dffHotspotStrength.brutal,Brutal (+2 / +3)
+features.dffHotspotDensity.title,Sonetetthet
+features.dffHotspotDensity.note,Hvor mange dynamiske faresoner som oppstår per lokal 40x40 kartpikselsektor i regionen din.
+features.dffHotspotDensity.sparse,Sparsom (1-2 / sektor)
+features.dffHotspotDensity.balanced,Balansert (2-4 / sektor)
+features.dffHotspotDensity.dense,Tett (4-6 / sektor)
+features.dffHotspotRotation.title,Sonerotasjon
+features.dffHotspotRotation.note,Hvor mange spilldager fredelige dynamiske soner blir før de flytter seg i regionen din.
+features.dffHotspotRotation.d3,3 dager
+features.dffHotspotRotation.d7,7 dager
+features.dffHotspotRotation.d14,14 dager
+features.dffHotspotRotation.d30,30 dager
+features.dffHotspotRotation.d90,90 dager
+hotspots.hud.foot,Nivå {roman}
+hotspots.hud.crisisFoot,Krise · Nivå {roman}
+hotspots.hud.aria,"Faresone: {name}, nivå {roman}"
+hotspots.map.toggle,Soner (R)
+hotspots.map.tip,Vis eller skjul oppdagede faresoner på kartet
+hotspots.map.keyTitle,Fare
+hotspots.talk.topicLabel,Farlige trakter
+hotspots.talk.reply,Reisende advarer om {name} mot {dir} — nivå {roman}. Jeg har merket det på kartet.
+hotspots.board.title,Speidervarsel: {name}
+hotspots.board.body,"Speidere melder om økt fare ved {name} ({dir}, nivå {roman}). Reis bevæpnet."
+hotspots.board.from,Lokal vakt
+hotspots.discover.log,Oppdaget faresone: {name} (nivå {roman})
+hotspots.hall.name,Elitehall: {name}
+hotspots.hall.cleared,Elitehall ryddet: {name}!
+hotspots.colossus.spawned,En biomkoloss våkner i nærheten: {name}!
+hotspots.colossus.defeated,Biomkoloss beseiret: {name}!
+hotspots.threat.1,folk sier veiene der er mer barske enn vanlig her omkring
+hotspots.threat.2,selv væpnede karavaner tenker seg om to ganger før de krysser der
+hotspots.threat.3,få reisende kommer tilbake fra de traktene uten arr
+hotspots.threat.4,det er den farligste strekningen jeg noen gang har hørt om
+hotspots.threat.crisis,hele egnen ligger under en mørk skygge der
+hotspots.enter.1,Luften blir spent nær {name}. Hold hånden nær stålet.
+hotspots.enter.2,Du går inn i {name}. Fortellinger advarer om at verre enn banditter vandrer her.
+hotspots.enter.3,En kulde legger seg over {name}. Bare de modige eller desperate blir lenge.
+hotspots.enter.4,Du trår på forbannet jord i {name}. Døden lurer i hver skygge.
+hotspots.enter.crisis,En tung uro hviler over {name}. Ulykke har grepet dette landet.
+hotspots.hud.t1,Urolig villmark
+hotspots.hud.t2,Farlig grunn
+hotspots.hud.t3,Fryktet område
+hotspots.hud.t4,Forbannet jord
+hotspots.hud.crisis,Rammet land
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Ser jeg ut som en speider? Følg med på veiene selv.
+hotspots.npc.refuse.neutral,Jeg har ikke hørt noe spesielt utenfor murene i det siste.
+hotspots.npc.refuse.polite,"Jeg er redd jeg ikke har sikre rykter om fare i villmarken, venn. Spør en vertshusholder."
+hotspots.npc.mark,Folk hvisker om {name} mot {dir} — {threat}. La meg merke det av på kartet ditt.
+hotspots.npc.rumor,"Rir du mot {dir}, vær forsiktig nær {name} — {threat}. Jeg kan ikke peke det ut på pergament."
+hotspots.board.immersiveBody,Reisende og speidere advarer om {name} mot {dir} — {threat}. Hold bladet klart.
+hotspots.discover.immersiveLog,Kartet ditt har fått et nytt merke: {name}.
+hotspots.hall.immersiveName,Dyp helligdom i {name}
+hotspots.hall.immersiveCleared,Mørket i {name} er brutt!
+hotspots.colossus.immersiveSpawned,Jorden skjelver — {colossus} lusker rundt {name}!
+hotspots.colossus.immersiveDefeated,Vokteren av {name} er felt!
+hotspots.npc.allKnown,"Det høres ut som om du allerede kjenner hver mørk krok av disse traktene, reisende."

@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"Тугий натяг цього лука множит�
 stats.shot.pace,"Повна шкода"
 stats.shot.paceTip,"Постріл раніше за цей час після попереднього втрачає 20%, і ще 20% за кожен швидкий постріл поспіль, до 80%. Кільце біля приціла заповнюється, доки ваш наступний постріл не завдасть повної шкоди."
 stats.shot.paceValue,"постріл раз на {seconds} с"
+features.dffRiskHotspots.title,Осередки небезпеки
+features.dffRiskHotspots.note,"Додає небезпечні лорні зони, епіцентри криз, біомних Колось і елітні Зали по всьому Тамріелю. Режим «Занурення» відкриває їх через дослідження, таверни, Дошки оголошень і вісті з доріг."
+features.dffRiskHotspots.effect,Набуває чинності одразу.
+features.dffRiskHotspots.off,Вимк
+features.dffRiskHotspots.immersive,Занурення
+features.dffRiskHotspots.always,Завжди видно
+features.dffHotspotStrength.title,Сила осередків
+features.dffHotspotStrength.note,"Задає здоров’я, шкоду та бонус загрози ворогів в активних осередках небезпеки й елітних Залах."
+features.dffHotspotStrength.mild,Слабка (+0.5 / +1)
+features.dffHotspotStrength.standard,Звичайна (+1 / +2)
+features.dffHotspotStrength.brutal,Жорстока (+2 / +3)
+features.dffHotspotDensity.title,Щільність осередків
+features.dffHotspotDensity.note,Скільки динамічних осередків з’являється в кожному локальному секторі 40x40 пікселів карти поточного регіону.
+features.dffHotspotDensity.sparse,Рідко (1-2 / сектор)
+features.dffHotspotDensity.balanced,Збалансовано (2-4 / сектор)
+features.dffHotspotDensity.dense,Густо (4-6 / сектор)
+features.dffHotspotRotation.title,Ротація осередків
+features.dffHotspotRotation.note,Скільки ігрових днів мирні динамічні осередки залишаються на місці перед зміною позицій у регіоні.
+features.dffHotspotRotation.d3,3 дні
+features.dffHotspotRotation.d7,7 днів
+features.dffHotspotRotation.d14,14 днів
+features.dffHotspotRotation.d30,30 днів
+features.dffHotspotRotation.d90,90 днів
+hotspots.hud.foot,Тир {roman}
+hotspots.hud.crisisFoot,Криза · Тир {roman}
+hotspots.hud.aria,"Осередок небезпеки: {name}, тир {roman}"
+hotspots.map.toggle,Осередки (R)
+hotspots.map.tip,Показати або приховати відкриті осередки небезпеки на карті
+hotspots.map.keyTitle,Небезпека
+hotspots.talk.topicLabel,Небезпечні землі
+hotspots.talk.reply,Подорожні попереджають про {name} у напрямку {dir} — тир {roman}. Я позначив це місце на карті.
+hotspots.board.title,Попередження розвідки: {name}
+hotspots.board.body,"Розвідники повідомляють про небезпеку біля {name} ({dir}, тир {roman}). Вирушайте лише добре озброєними."
+hotspots.board.from,Місцева варта
+hotspots.discover.log,Виявлено осередок небезпеки: {name} (тир {roman})
+hotspots.hall.name,Елітна зала: {name}
+hotspots.hall.cleared,Елітну залу очищено: {name}!
+hotspots.colossus.spawned,Поблизу прокидається біомний Колос: {name}!
+hotspots.colossus.defeated,Біомного Колоса подолано: {name}!
+hotspots.threat.1,"кажуть, дороги там куди неспокійніші, ніж зазвичай в околицях"
+hotspots.threat.2,"навіть озброєні каравани тричі подумають, перш ніж ступити туди"
+hotspots.threat.3,рідкісний мандрівник повертається звідти без шрамів
+hotspots.threat.4,"це найзгубніше місце, про яке мені доводилося чути"
+hotspots.threat.crisis,уся округа там поринула в темну тінь
+hotspots.enter.1,Повітря біля {name} стає тривожним. Тримайте руку біля клинка.
+hotspots.enter.2,"Ви ступаєте в {name}. Подейкують, тут бродить дещо гірше за розбійників."
+hotspots.enter.3,Холод огортає {name}. Лише сміливці або відчайдухи затримуються тут надовго.
+hotspots.enter.4,Ви ступаєте на прокляту землю {name}. Смерть чатує в кожній тіні.
+hotspots.enter.crisis,Над {name} висить важке передчуття. Лихо скувало ці краї.
+hotspots.hud.t1,Неспокійні краї
+hotspots.hud.t2,Небезпечна земля
+hotspots.hud.t3,Грізні межі
+hotspots.hud.t4,Проклята земля
+hotspots.hud.crisis,Охоплені лихом
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,"Я тобі що, розвідник? Сам пильнуй дороги."
+hotspots.npc.refuse.neutral,Нічого вартого уваги з-поза стін я останнім часом не чув.
+hotspots.npc.refuse.polite,"Боюся, я не чув певної звістки про небезпеку в дикій місцевості, друже. Запитай корчмаря."
+hotspots.npc.mark,Люди пошепки говорять про {name} у напрямку {dir} — {threat}. Дай-но позначу на твоїй карті.
+hotspots.npc.rumor,"Якщо їхатимеш на {dir}, стережися біля {name} — {threat}. На пергаменті не покажу, знаю лише дорогу."
+hotspots.board.immersiveBody,Мандрівники й вартові попереджають про {name} у напрямку {dir} — {threat}. Тримай меч напоготові.
+hotspots.discover.immersiveLog,На вашій карті з’явилася нова позначка: {name}.
+hotspots.hall.immersiveName,Глибока святиня: {name}
+hotspots.hall.immersiveCleared,Темряву в глибинах {name} розвіяно!
+hotspots.colossus.immersiveSpawned,Земля тремтить — {colossus} нишпорить біля {name}!
+hotspots.colossus.immersiveDefeated,Охоронця {name} подолано!
+hotspots.npc.allKnown,"Схоже, ти вже знаєш кожен темний куточок цих земель, мандрівнику."

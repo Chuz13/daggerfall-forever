@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"Tämän jousen raskas veto moninkertaistaa jokaisen lau
 stats.shot.pace,"Täysi vahinko"
 stats.shot.paceTip,"Tätä aiemmin edellisen jälkeen ammuttu laukaus menettää 20 %, ja 20 % lisää jokaisesta peräkkäisestä nopeasta laukauksesta, enintään 80 %. Tähtäimen rengas täyttyy, kunnes seuraava laukauksesi tekee täyden vahingon."
 stats.shot.paceValue,"laukaus {seconds} s välein"
+features.dffRiskHotspots.title,Vaarapesäkkeet
+features.dffRiskHotspots.note,"Lisää vaarallisia alueita, kriisikeskuksia, biomikolosseja ja eliittisaleja ympäri Tamrielia. Eläytyvä tila paljastaa ne tutkimalla, majataloista, ilmoitustauluilta ja tiehuhuista."
+features.dffRiskHotspots.effect,Astuu voimaan heti.
+features.dffRiskHotspots.off,Pois
+features.dffRiskHotspots.immersive,Eläytyvä
+features.dffRiskHotspots.always,Aina näkyvissä
+features.dffHotspotStrength.title,Pesäkkeiden voima
+features.dffHotspotStrength.note,"Säätää vihollisten terveyttä, vahinkoa ja uhkabonusta aktiivisissa vaarapesäkkeissä ja eliittisaleissa."
+features.dffHotspotStrength.mild,Lievä (+0.5 / +1)
+features.dffHotspotStrength.standard,Normaali (+1 / +2)
+features.dffHotspotStrength.brutal,Brutaali (+2 / +3)
+features.dffHotspotDensity.title,Pesäkkeiden tiheys
+features.dffHotspotDensity.note,Kuinka monta dynaamista pesäkettä syntyy kuhunkin nykyisen alueen 40x40 karttapikselin sektoriin.
+features.dffHotspotDensity.sparse,Harva (1-2 / sektori)
+features.dffHotspotDensity.balanced,Tasapainoinen (2-4 / sektori)
+features.dffHotspotDensity.dense,Tiheä (4-6 / sektori)
+features.dffHotspotRotation.title,Pesäkkeiden kierto
+features.dffHotspotRotation.note,Kuinka monta pelipäivää rauhanajan dynaamiset pesäkkeet pysyvät paikoillaan ennen siirtymistä.
+features.dffHotspotRotation.d3,3 päivää
+features.dffHotspotRotation.d7,7 päivää
+features.dffHotspotRotation.d14,14 päivää
+features.dffHotspotRotation.d30,30 päivää
+features.dffHotspotRotation.d90,90 päivää
+hotspots.hud.foot,Taso {roman}
+hotspots.hud.crisisFoot,Kriisi · Taso {roman}
+hotspots.hud.aria,"Vaarapesäke: {name}, taso {roman}"
+hotspots.map.toggle,Pesäkkeet (R)
+hotspots.map.tip,Näytä tai piilota löydetyt vaarapesäkkeet kartalla
+hotspots.map.keyTitle,Vaara
+hotspots.talk.topicLabel,Vaaralliset maat
+hotspots.talk.reply,Matkaajat varoittavat paikasta {name} suunnassa {dir} — taso {roman}. Merkitsin sen kartallesi.
+hotspots.board.title,Tiedustelijan varoitus: {name}
+hotspots.board.body,"Tiedustelijat raportoivat vaarasta kohteessa {name} ({dir}, taso {roman}). Kulje aseistettuna."
+hotspots.board.from,Paikallinen vartiosto
+hotspots.discover.log,Löydetty vaarapesäke: {name} (taso {roman})
+hotspots.hall.name,Eliittisali: {name}
+hotspots.hall.cleared,Eliittisali puhdistettu: {name}!
+hotspots.colossus.spawned,Biomikolossi liikehtii lähistöllä: {name}!
+hotspots.colossus.defeated,Biomikolossi surmattu: {name}!
+hotspots.threat.1,"puhutaan, että tiet siellä ovat tavallista karumpia"
+hotspots.threat.2,jopa aseistetut karavaanit epäröivät ylittää tuota seutua
+hotspots.threat.3,harva matkaaja palaa noilta mailta ilman arpia
+hotspots.threat.4,"se on vaarallisin seutu, josta olen koskaan kuullut"
+hotspots.threat.crisis,koko seutu makaa synkän varjon alla
+hotspots.enter.1,Ilma käy kireäksi lähellä paikkaa {name}. Pidä käsi lähellä terää.
+hotspots.enter.2,"Astut alueelle {name}. Tarinat varoittavat, että täällä liikkuu rosvoja pahempaa."
+hotspots.enter.3,Kylmyys laskeutuu paikan {name} ylle. Vain rohkeat tai epätoivoiset viipyvät täällä.
+hotspots.enter.4,Astut paikan {name} kirotulle maalle. Kuolema vaanii jokaisesta varjosta.
+hotspots.enter.crisis,Raskas pelko leijuu paikan {name} yllä. Onnettomuus vaivaa näitä maita.
+hotspots.hud.t1,Levoton erämaa
+hotspots.hud.t2,Vaarallinen maa
+hotspots.hud.t3,Pelätty alue
+hotspots.hud.t4,Kirottu maa
+hotspots.hud.crisis,Kärsivä seutu
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Näytänkö muka tiedustelijalta? Vahdi teitä itse.
+hotspots.npc.refuse.neutral,En ole kuullut muurien ulkopuolelta mitään mainittavaa.
+hotspots.npc.refuse.polite,"Valitettavasti en ole kuullut luotettavia uutisia erämaan vaaroista, ystävä. Kysy majatalonpitäjältä."
+hotspots.npc.mark,Kansa kuiskii paikasta {name} suunnassa {dir} — {threat}. Annahan kun merkitsen sen kartallesi.
+hotspots.npc.rumor,"Jos ratsastat suuntaan {dir}, varo paikkaa {name} — {threat}. En osaa osoittaa sitä pergamentilta."
+hotspots.board.immersiveBody,Matkaajat ja tiedustelijat varoittavat paikasta {name} suunnassa {dir} — {threat}. Pidä miekka valmiina.
+hotspots.discover.immersiveLog,Kartallasi on uusi merkintä: {name}.
+hotspots.hall.immersiveName,Syvä pyhättö: {name}
+hotspots.hall.immersiveCleared,Pimeys paikan {name} sisällä on murrettu!
+hotspots.colossus.immersiveSpawned,Maa järisee — {colossus} vaanii paikassa {name}!
+hotspots.colossus.immersiveDefeated,Paikan {name} vartija on kaadettu!
+hotspots.npc.allKnown,"Kuulostaa siltä, että tunnet jo jokaisen pimeän kolkan näillä mailla, matkaaja."

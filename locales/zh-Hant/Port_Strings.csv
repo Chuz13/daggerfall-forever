@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"這把弓的強大拉力會倍增每一箭的傷害。"
 stats.shot.pace,"全額傷害"
 stats.shot.paceTip,"距上一箭不足此時間就射出，傷害減少20%，連續每多一次快射再減20%，最多80%。準星處的圓環填滿後，你的下一箭造成全額傷害。"
 stats.shot.paceValue,"每{seconds}秒一箭"
+features.dffRiskHotspots.title,風險熱點
+features.dffRiskHotspots.note,在泰姆瑞爾各地加入危險傳聞區域、危機震央、群系巨像與菁英大廳。沉浸模式下需透過探索、酒館、公告欄與道路情報逐步揭露。
+features.dffRiskHotspots.effect,立即生效。
+features.dffRiskHotspots.off,關閉
+features.dffRiskHotspots.immersive,沉浸
+features.dffRiskHotspots.always,始終顯示
+features.dffHotspotStrength.title,熱點強度
+features.dffHotspotStrength.note,調整活躍風險熱點及其菁英大廳內敵人的生命、傷害與威脅加成。
+features.dffHotspotStrength.mild,溫和 (+0.5 / +1)
+features.dffHotspotStrength.standard,標準 (+1 / +2)
+features.dffHotspotStrength.brutal,殘酷 (+2 / +3)
+features.dffHotspotDensity.title,熱點密度
+features.dffHotspotDensity.note,決定目前區域內每個 40x40 地圖像素扇區產生的動態熱點數量。
+features.dffHotspotDensity.sparse,稀疏 (1-2 / 扇區)
+features.dffHotspotDensity.balanced,均衡 (2-4 / 扇區)
+features.dffHotspotDensity.dense,密集 (4-6 / 扇區)
+features.dffHotspotRotation.title,熱點輪換
+features.dffHotspotRotation.note,和平時期動態熱點在目前區域更換位置前維持的遊戲天數。
+features.dffHotspotRotation.d3,3天
+features.dffHotspotRotation.d7,7天
+features.dffHotspotRotation.d14,14天
+features.dffHotspotRotation.d30,30天
+features.dffHotspotRotation.d90,90天
+hotspots.hud.foot,層級 {roman}
+hotspots.hud.crisisFoot,危機 · 層級 {roman}
+hotspots.hud.aria,風險熱點：{name}，層級 {roman}
+hotspots.map.toggle,熱點 (R)
+hotspots.map.tip,在地圖上顯示或隱藏已發現的風險熱點
+hotspots.map.keyTitle,危險
+hotspots.talk.topicLabel,危險之地
+hotspots.talk.reply,旅人警告稱 {dir} 方向的 {name} 頗為危險——層級 {roman}。我已為你標記在地圖上。
+hotspots.board.title,斥候警告：{name}
+hotspots.board.body,斥候報告 {name}（{dir}，層級 {roman}）危險加劇。請武裝前往或繞行。
+hotspots.board.from,當地守衛
+hotspots.discover.log,發現危險區域：{name}（層級 {roman}）
+hotspots.hall.name,菁英大廳：{name}
+hotspots.hall.cleared,菁英大廳已肅清：{name}！
+hotspots.colossus.spawned,附近有群系巨像甦醒：{name}！
+hotspots.colossus.defeated,已擊敗群系巨像：{name}！
+hotspots.threat.1,聽說那邊的路比這附近平日裡難走多了
+hotspots.threat.2,就連武裝商隊經過那片地方也要三思
+hotspots.threat.3,很少有旅人能不帶傷痕地從那裡回來
+hotspots.threat.4,那是我聽過最要命的地方
+hotspots.threat.crisis,那一帶整個都籠罩在黑暗的陰影之下
+hotspots.enter.1,{name}附近的空氣變得緊張。手別離劍柄太遠。
+hotspots.enter.2,你踏入了{name}。傳說這裡遊蕩著比強盜更可怕的東西。
+hotspots.enter.3,寒意籠罩了{name}。只有勇者或絕望之人才會久留。
+hotspots.enter.4,你正踏在{name}受詛咒的土地上。死亡在每道陰影裡窺視。
+hotspots.enter.crisis,沉重的不祥籠罩著{name}。災禍正吞噬這片土地。
+hotspots.hud.t1,動盪荒野
+hotspots.hud.t2,險惡之地
+hotspots.hud.t3,可怖領域
+hotspots.hud.t4,詛咒之地
+hotspots.hud.crisis,受難之土
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,我看上去像斥候嗎？路自己看著走。
+hotspots.npc.refuse.neutral,近來我沒聽說城牆外有什麼特別的事。
+hotspots.npc.refuse.polite,恐怕我沒有關於荒野危險的確切消息，朋友。不妨問問旅店老闆。
+hotspots.npc.mark,人們壓低聲音談起{dir}方向的{name}——{threat}。來，我幫你標在地圖上。
+hotspots.npc.rumor,若往{dir}去，在{name}附近多加小心——{threat}。我沒法在羊皮紙上指給你看。
+hotspots.board.immersiveBody,旅人與斥候警告稱{dir}方向的{name}頗為凶險——{threat}。騎行時把刀握緊。
+hotspots.discover.immersiveLog,你的地圖上多了一處新標記：{name}。
+hotspots.hall.immersiveName,{name}深處聖所
+hotspots.hall.immersiveCleared,{name}中的黑暗已被打破！
+hotspots.colossus.immersiveSpawned,大地顫動——{colossus}正盤踞在{name}！
+hotspots.colossus.immersiveDefeated,{name}的守護者已被擊倒！
+hotspots.npc.allKnown,聽起來你早已熟知這片土地的每個陰暗角落了，旅人。

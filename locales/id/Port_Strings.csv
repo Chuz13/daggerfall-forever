@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"Tarikan berat busur ini melipatgandakan kerusakan setia
 stats.shot.pace,"Kerusakan penuh"
 stats.shot.paceTip,"Tembakan yang lebih cepat dari ini setelah tembakan terakhirmu kehilangan 20%, dan 20% lagi untuk setiap tembakan cepat berturut-turut, hingga 80%. Cincin di bidikan terisi sampai tembakan berikutmu memberi kerusakan penuh."
 stats.shot.paceValue,"satu tembakan tiap {seconds} dtk"
+features.dffRiskHotspots.title,Titik Bahaya
+features.dffRiskHotspots.note,"Menambahkan area berbahaya, pusat krisis, Kolosus Bioma, dan Aula Elit di seluruh Tamriel. Mode Imersif mengungkapkannya lewat penjelajahan, kedai, papan pengumuman, dan kabar jalan."
+features.dffRiskHotspots.effect,Langsung berlaku.
+features.dffRiskHotspots.off,Mati
+features.dffRiskHotspots.immersive,Imersif
+features.dffRiskHotspots.always,Selalu Tampil
+features.dffHotspotStrength.title,Kekuatan Titik
+features.dffHotspotStrength.note,"Mengatur darah, kerusakan, dan bonus ancaman musuh di dalam Titik Bahaya aktif dan Aula Elitnya."
+features.dffHotspotStrength.mild,Ringan (+0.5 / +1)
+features.dffHotspotStrength.standard,Standar (+1 / +2)
+features.dffHotspotStrength.brutal,Brutal (+2 / +3)
+features.dffHotspotDensity.title,Kepadatan Titik
+features.dffHotspotDensity.note,Berapa banyak titik dinamis muncul per sektor lokal 40x40 piksel peta di wilayahmu saat ini.
+features.dffHotspotDensity.sparse,Jarang (1-2 / sektor)
+features.dffHotspotDensity.balanced,Seimbang (2-4 / sektor)
+features.dffHotspotDensity.dense,Padat (4-6 / sektor)
+features.dffHotspotRotation.title,Rotasi Titik
+features.dffHotspotRotation.note,Berapa hari permainan titik dinamis masa damai bertahan sebelum berpindah di wilayahmu.
+features.dffHotspotRotation.d3,3 hari
+features.dffHotspotRotation.d7,7 hari
+features.dffHotspotRotation.d14,14 hari
+features.dffHotspotRotation.d30,30 hari
+features.dffHotspotRotation.d90,90 hari
+hotspots.hud.foot,Tingkat {roman}
+hotspots.hud.crisisFoot,Krisis · Tingkat {roman}
+hotspots.hud.aria,"Titik Bahaya: {name}, Tingkat {roman}"
+hotspots.map.toggle,Titik (R)
+hotspots.map.tip,Tampilkan atau sembunyikan Titik Bahaya yang ditemukan di peta
+hotspots.map.keyTitle,Bahaya
+hotspots.talk.topicLabel,Tanah Berbahaya
+hotspots.talk.reply,Para pelancong memperingatkan soal {name} di arah {dir} — Tingkat {roman}. Sudah kutandai di petamu.
+hotspots.board.title,Peringatan Pengintai: {name}
+hotspots.board.body,"Pengintai melaporkan bahaya meningkat di {name} ({dir}, Tingkat {roman}). Bepergianlah dengan senjata."
+hotspots.board.from,Penjaga Lokal
+hotspots.discover.log,Area berbahaya ditemukan: {name} (Tingkat {roman})
+hotspots.hall.name,Aula Elit: {name}
+hotspots.hall.cleared,Aula Elit dibersihkan: {name}!
+hotspots.colossus.spawned,Kolosus Bioma bergerak di dekat sini: {name}!
+hotspots.colossus.defeated,Kolosus Bioma dikalahkan: {name}!
+hotspots.threat.1,kabarnya jalanan di sana jauh lebih keras daripada biasanya di sekitar sini
+hotspots.threat.2,bahkan kafilah bersenjata pun berpikir dua kali sebelum melintas
+hotspots.threat.3,jarang ada pengelana kembali dari sana tanpa bekas luka
+hotspots.threat.4,itu adalah tempat paling mematikan yang pernah kudengar
+hotspots.threat.crisis,seluruh daerah di sana diselimuti bayangan gelap
+hotspots.enter.1,Udara terasa tegang di dekat {name}. Dekatkan tanganmu pada baja.
+hotspots.enter.2,Kamu memasuki {name}. Kisah memperingatkan ada hal yang lebih buruk dari bandit di sini.
+hotspots.enter.3,Hawa dingin menyelimuti {name}. Hanya yang berani atau nekat bertahan lama.
+hotspots.enter.4,Kamu menjejak tanah terkutuk {name}. Kematian mengintai dari setiap bayangan.
+hotspots.enter.crisis,Rasa takut berat menggantung di atas {name}. Bencana mencengkeram tanah ini.
+hotspots.hud.t1,Rimba Gelisah
+hotspots.hud.t2,Tanah Berbahaya
+hotspots.hud.t3,Wilayah Mencekam
+hotspots.hud.t4,Tanah Terkutuk
+hotspots.hud.crisis,Tanah Terlanda
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Apakah aku tampak seperti pengintai? Awasi jalanan sendiri.
+hotspots.npc.refuse.neutral,Aku tak mendengar kabar berarti dari balik tembok akhir-akhir ini.
+hotspots.npc.refuse.polite,"Maaf, aku tak punya kabar pasti tentang bahaya di alam liar, kawan. Coba tanya pemilik penginapan."
+hotspots.npc.mark,Orang-orang berbisik soal {name} di arah {dir} — {threat}. Biar kutandai di petamu.
+hotspots.npc.rumor,"Jika berkuda ke {dir}, hati-hati di dekat {name} — {threat}. Aku tak bisa menunjukkannya di perkamen."
+hotspots.board.immersiveBody,Pengelana dan pengintai memperingatkan tentang {name} di arah {dir} — {threat}. Siapkan pedangmu.
+hotspots.discover.immersiveLog,Petamu kini memiliki tanda baru: {name}.
+hotspots.hall.immersiveName,Tempat Suci Dalam {name}
+hotspots.hall.immersiveCleared,Kegelapan di dalam {name} telah dipatahkan!
+hotspots.colossus.immersiveSpawned,Tanah bergetar — {colossus} mengintai {name}!
+hotspots.colossus.immersiveDefeated,Penjaga {name} telah ditumbangkan!
+hotspots.npc.allKnown,"Sepertinya kamu sudah mengenal setiap sudut gelap tanah ini, pengelana."

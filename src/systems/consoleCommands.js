@@ -6650,6 +6650,68 @@ export function registerMiniDungeonRuntime(rt) {
   _miniDungeonRt = rt || null;
 }
 
+let _hotspotRt = null;
+export function registerHotspotRuntime(rt) {
+  _hotspotRt = rt || null;
+}
+
+registerCommand(
+  'hotspots',
+  'List active Regional Risk Hotspots in the current region/local sector: hotspots',
+  'hotspots',
+  () => {
+    if (!_hotspotRt?.list) return 'Risk Hotspots runtime unavailable (load into world first).';
+    const info = _hotspotRt.list();
+    if (!info) return 'Risk Hotspots unavailable.';
+    const head = `Hotspots settings: mode=${info.mode}, strength=${info.strength}, density=${info.density}, rotation=${info.rotation}d, cycle=${info.cycle ?? '?'} | Region ${info.regionIndex} @ (${info.px},${info.py})`;
+    if (!info.list.length) return `${head}\n(none active)`;
+    const rows = info.list.map((h, i) => {
+      const tags = [
+        h.isDynamic ? 'DYNAMIC' : 'PERMANENT',
+        h.isCrisis ? `CRISIS:${h.crisisType}` : null,
+        h.hasHall ? 'Hall' : null,
+        h.hasColossus ? 'Colossus' : null,
+        h.discovered ? 'disc' : 'hidden',
+        h.cleared ? 'CLEARED' : null,
+      ].filter(Boolean).join(',');
+      return `  [${i}] ${h.name} (${h.x},${h.y}) T${h.effectiveTier} [${tags}] id=${h.id}`;
+    });
+    return `${head}\n${rows.join('\n')}`;
+  },
+);
+
+registerCommand(
+  'hotspot_reveal',
+  'Reveal nearest undiscovered Risk Hotspot (or all active in region): hotspot_reveal [all]',
+  'hotspot_reveal [all]',
+  (args = []) => {
+    if (!_hotspotRt?.reveal) return 'Risk Hotspots runtime unavailable (load into world first).';
+    return _hotspotRt.reveal(String(args[0] ?? '').toLowerCase() === 'all');
+  },
+);
+
+registerCommand(
+  'hotspot_tp',
+  'Teleport to an active Risk Hotspot by index or id/slug: hotspot_tp <index|slug>',
+  'hotspot_tp <index|slug>',
+  async (args = []) => {
+    if (!_hotspotRt?.teleport) return 'Risk Hotspots runtime unavailable (load into world first).';
+    const target = String(args[0] ?? '').trim();
+    if (!target) return 'Usage: hotspot_tp <index|slug>';
+    return await _hotspotRt.teleport(target);
+  },
+);
+
+registerCommand(
+  'hotspot_colossus',
+  'Spawn the nearest/current hotspot Biome Colossus ~25m ahead: hotspot_colossus',
+  'hotspot_colossus',
+  async () => {
+    if (!_hotspotRt?.spawnColossus) return 'Risk Hotspots runtime unavailable (load into world first).';
+    return _hotspotRt.spawnColossus();
+  },
+);
+
 registerCommand(
   'md_list',
   'List mini-location blueprints and active instances: md_list',

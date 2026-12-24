@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"Le tirage lourd de cet arc multiplie les dégâts de ch
 stats.shot.pace,"Dégâts complets"
 stats.shot.paceTip,"Un tir plus tôt que cela après le précédent perd 20 %, et 20 % de plus pour chaque tir rapide d’affilée, jusqu’à 80 %. L’anneau du réticule se remplit jusqu’à ce que votre prochain tir fasse des dégâts complets."
 stats.shot.paceValue,"un tir toutes les {seconds} s"
+features.dffRiskHotspots.title,Foyers de danger
+features.dffRiskHotspots.note,"Ajoute des zones périlleuses, épicentres de crise, Colosses de biome et Salles d’élite en Tamriel. Le mode Immersif les révèle par l’exploration, les tavernes, les tableaux et les rumeurs de route."
+features.dffRiskHotspots.effect,Prend effet immédiatement.
+features.dffRiskHotspots.off,Désactivé
+features.dffRiskHotspots.immersive,Immersif
+features.dffRiskHotspots.always,Toujours visibles
+features.dffHotspotStrength.title,Force des foyers
+features.dffHotspotStrength.note,"Ajuste la santé, les dégâts et le bonus de menace des ennemis dans les foyers actifs et leurs Salles d’élite."
+features.dffHotspotStrength.mild,Douce (+0.5 / +1)
+features.dffHotspotStrength.standard,Standard (+1 / +2)
+features.dffHotspotStrength.brutal,Brutale (+2 / +3)
+features.dffHotspotDensity.title,Densité des foyers
+features.dffHotspotDensity.note,Nombre de foyers dynamiques générés par secteur local de 40x40 pixels dans votre région actuelle.
+features.dffHotspotDensity.sparse,Faible (1-2 / secteur)
+features.dffHotspotDensity.balanced,Équilibrée (2-4 / secteur)
+features.dffHotspotDensity.dense,Dense (4-6 / secteur)
+features.dffHotspotRotation.title,Rotation des foyers
+features.dffHotspotRotation.note,Nombre de jours en jeu durant lesquels les foyers dynamiques en temps de paix restent avant de se déplacer.
+features.dffHotspotRotation.d3,3 jours
+features.dffHotspotRotation.d7,7 jours
+features.dffHotspotRotation.d14,14 jours
+features.dffHotspotRotation.d30,30 jours
+features.dffHotspotRotation.d90,90 jours
+hotspots.hud.foot,Palier {roman}
+hotspots.hud.crisisFoot,Crise · Palier {roman}
+hotspots.hud.aria,"Foyer de danger : {name}, palier {roman}"
+hotspots.map.toggle,Foyers (R)
+hotspots.map.tip,Afficher ou masquer les foyers de danger découverts sur la carte
+hotspots.map.keyTitle,Danger
+hotspots.talk.topicLabel,Terres dangereuses
+hotspots.talk.reply,Les voyageurs mettent en garde contre {name} au {dir} — palier {roman}. Je l’ai marqué sur votre carte.
+hotspots.board.title,Alerte d’éclaireur : {name}
+hotspots.board.body,"Les éclaireurs signalent un danger accru près de {name} ({dir}, palier {roman}). Voyagez armé."
+hotspots.board.from,Garde locale
+hotspots.discover.log,Zone dangereuse découverte : {name} (palier {roman})
+hotspots.hall.name,Salle d’élite : {name}
+hotspots.hall.cleared,Salle d’élite nettoyée : {name} !
+hotspots.colossus.spawned,Un Colosse de biome s’éveille tout près : {name} !
+hotspots.colossus.defeated,Colosse de biome vaincu : {name} !
+hotspots.threat.1,on dit que les routes y sont plus rudes qu’ailleurs dans le coin
+hotspots.threat.2,même les caravanes armées hésitent à traverser ces terres
+hotspots.threat.3,rares sont les voyageurs qui en reviennent sans cicatrices
+hotspots.threat.4,c’est l’endroit le plus meurtrier dont j’aie jamais entendu parler
+hotspots.threat.crisis,toute la région y ploie sous une sombre menace
+hotspots.enter.1,L’air se tend près de {name}. Gardez la main proche de votre acier.
+hotspots.enter.2,Vous pénétrez dans {name}. On raconte que pire que des bandits y rôde.
+hotspots.enter.3,Un frisson couvre {name}. Seuls les braves ou les désespérés s’y attardent.
+hotspots.enter.4,Vous foulez la terre maudite de {name}. La mort guette dans chaque ombre.
+hotspots.enter.crisis,Une lourde angoisse pèse sur {name}. Le malheur frappe ces terres.
+hotspots.hud.t1,Terres agitées
+hotspots.hud.t2,Sol périlleux
+hotspots.hud.t3,Contrée redoutable
+hotspots.hud.t4,Terre maudite
+hotspots.hud.crisis,Terre éprouvée
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Est-ce que j’ai l’air d’un éclaireur ? Surveillez les routes vous-même.
+hotspots.npc.refuse.neutral,Je n’ai rien entendu de notable au-delà des remparts ces derniers temps.
+hotspots.npc.refuse.polite,"Je crains de n’avoir aucune nouvelle fiable de danger dehors, l’ami. Demandez donc à un aubergiste."
+hotspots.npc.mark,Les gens parlent à voix basse de {name} au {dir} — {threat}. Laissez-moi le marquer sur votre carte.
+hotspots.npc.rumor,"Si vous chevauchez vers {dir}, prenez garde près de {name} — {threat}. Je ne saurais le tracer sur parchemin."
+hotspots.board.immersiveBody,Voyageurs et guetteurs avertissent au sujet de {name} au {dir} — {threat}. Gardez votre lame à portée.
+hotspots.discover.immersiveLog,Votre carte porte une nouvelle marque : {name}.
+hotspots.hall.immersiveName,Sanctuaire profond de {name}
+hotspots.hall.immersiveCleared,Les ténèbres de {name} ont été brisées !
+hotspots.colossus.immersiveSpawned,La terre tremble — {colossus} hante {name} !
+hotspots.colossus.immersiveDefeated,Le gardien de {name} a été terrassé !
+hotspots.npc.allKnown,"On dirait que vous connaissez déjà chaque recoin sombre de ces terres, voyageur."

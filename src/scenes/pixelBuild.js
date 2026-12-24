@@ -49,7 +49,7 @@ import { townFabricFor, fabricWalkShut, fabricLift } from '../world/urban/townFa
 import { getNameBankOfRegion } from '../characters/nameHelper.js';
 import { getStaticDoors } from '../world/staticDoors.js';
 import { getWorldClimateSettings, LOCATION_TYPES } from '../formats/mapsFile.js';
-import { questBoardIndices } from '../systems/bounty/bountyBoard.js';   // BOUNTY1: which boards' places are the bounty half - the siege field's Market is a rumour board's
+import { questBoardIndices, pairedGateBountyIndices } from '../systems/bounty/bountyBoard.js';   // BOUNTY1: which boards' places are the bounty half - the siege field's Market is a rumour board's
 import { isOfflineChaptersActive, isOnlinePage } from '../systems/offlineChapters.js';
 import { groundOffPlane, lowestGroundUnder, surfaceHeightAt, walkGroundAt, TERRAIN_SKIRT_DEPTH, TERRAIN_TILE_DIM } from '../world/terrain/terrainSurface.js';   // FLORA-GROUND: walkGroundAt, the ground's one law
 import { hasPortFor } from '../systems/travel/travelPorts.js';
@@ -1485,7 +1485,7 @@ export function createPixelBuild(host) {
 
     // BOUNTY-BOARDS / OFFLINE-CHAPTERS: bounty boards always stand; notice boards stand when offline chapters or online mode is active
     const pixelBoardSplit = dfLocation && locBlocks && seatAtMapId(townSeats, dfLocation.mapTableData?.mapId) ? questBoardIndices(pixelBoards) : null;
-    const pixelBounty = pixelBoardSplit ?? (pixelBoards.length > 1 ? new Set([1]) : new Set());
+    const pixelBounty = pixelBoards.length > 1 ? pairedGateBountyIndices(pixelBoards, pixelGates) : new Set();
     const showNoticeBoards = isOfflineChaptersActive() || isOnlinePage();
     for (const b of boardDeferred) {
       if (pixelBounty.has(b.boardIndex) || showNoticeBoards) {

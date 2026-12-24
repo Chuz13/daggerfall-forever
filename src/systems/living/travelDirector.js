@@ -26,6 +26,14 @@ export const TRAVEL_EVENT_TYPE = Object.freeze({
 export const TRAVEL_INTERRUPT_COOLDOWN_MINUTES = 720; // 12 game hours
 export const ROAD_INTEL_DURATION_MINUTES = 1440; // 24 game hours
 
+/** @type {((regionIndex: number | null, nowMinutes: number) => void) | null} */
+let _onRoadIntelHotspot = null;
+
+/** Registers an optional callback invoked whenever the player receives Road Intel. */
+export function registerRoadIntelHotspotHook(fn) {
+  _onRoadIntelHotspot = typeof fn === 'function' ? fn : null;
+}
+
 /**
  * Grants a temporary "Road Intel" travel safety buff (24 in-game hours by default)
  * after exchanging road news and warnings with a wandering adventurer.
@@ -54,6 +62,7 @@ export function grantRoadIntelBuff(
   const safeRegion = Number.isInteger(regionIndex) ? regionIndex : null;
   root.subsystems.travel.roadIntelUntilMinute = untilMinute;
   root.subsystems.travel.roadIntelRegion = safeRegion;
+  try { _onRoadIntelHotspot?.(safeRegion, baseNow); } catch { /* hotspot hook optional */ }
   return {
     untilMinute,
     regionIndex: safeRegion,

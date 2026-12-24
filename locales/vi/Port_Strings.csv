@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"Lực kéo nặng của cây cung này nhân sát thư�
 stats.shot.pace,"Sát thương đầy đủ"
 stats.shot.paceTip,"Phát bắn sớm hơn mức này sau phát trước mất 20%, và thêm 20% cho mỗi phát bắn nhanh liên tiếp, tối đa 80%. Vòng ở tâm ngắm đầy dần cho đến khi phát bắn kế tiếp của bạn gây sát thương đầy đủ."
 stats.shot.paceValue,"một phát mỗi {seconds} giây"
+features.dffRiskHotspots.title,Điểm nóng nguy hiểm
+features.dffRiskHotspots.note,"Thêm vùng nguy hiểm, tâm điểm khủng hoảng, Khổng lồ sinh cảnh và Đại sảnh Tinh nhuệ khắp Tamriel. Chế độ Nhập vai hé lộ chúng qua khám phá, quán rượu, bảng thông báo và tin đường."
+features.dffRiskHotspots.effect,Có hiệu lực ngay.
+features.dffRiskHotspots.off,Tắt
+features.dffRiskHotspots.immersive,Nhập vai
+features.dffRiskHotspots.always,Luôn hiển thị
+features.dffHotspotStrength.title,Sức mạnh điểm nóng
+features.dffHotspotStrength.note,"Điều chỉnh máu, sát thương và mức đe dọa của kẻ địch trong các điểm nóng hoạt động và Đại sảnh Tinh nhuệ."
+features.dffHotspotStrength.mild,Nhẹ (+0.5 / +1)
+features.dffHotspotStrength.standard,Chuẩn (+1 / +2)
+features.dffHotspotStrength.brutal,Khắc nghiệt (+2 / +3)
+features.dffHotspotDensity.title,Mật độ điểm nóng
+features.dffHotspotDensity.note,Số điểm nóng động xuất hiện trong mỗi khu vực 40x40 pixel bản đồ cục bộ ở vùng hiện tại.
+features.dffHotspotDensity.sparse,Thưa (1-2 / khu)
+features.dffHotspotDensity.balanced,Cân bằng (2-4 / khu)
+features.dffHotspotDensity.dense,Dày (4-6 / khu)
+features.dffHotspotRotation.title,Chu kỳ xoay vòng
+features.dffHotspotRotation.note,Số ngày trong game mà điểm nóng động thời bình tồn tại trước khi đổi vị trí trong vùng hiện tại.
+features.dffHotspotRotation.d3,3 ngày
+features.dffHotspotRotation.d7,7 ngày
+features.dffHotspotRotation.d14,14 ngày
+features.dffHotspotRotation.d30,30 ngày
+features.dffHotspotRotation.d90,90 ngày
+hotspots.hud.foot,Bậc {roman}
+hotspots.hud.crisisFoot,Khủng hoảng · Bậc {roman}
+hotspots.hud.aria,"Điểm nóng nguy hiểm: {name}, bậc {roman}"
+hotspots.map.toggle,Điểm nóng (R)
+hotspots.map.tip,Hiện hoặc ẩn các điểm nóng nguy hiểm đã khám phá trên bản đồ
+hotspots.map.keyTitle,Nguy hiểm
+hotspots.talk.topicLabel,Vùng đất nguy hiểm
+hotspots.talk.reply,Lữ khách cảnh báo về {name} ở hướng {dir} — bậc {roman}. Tôi đã đánh dấu trên bản đồ của bạn.
+hotspots.board.title,Cảnh báo trinh sát: {name}
+hotspots.board.body,"Trinh sát báo nguy hiểm gia tăng tại {name} ({dir}, bậc {roman}). Hãy mang theo vũ khí."
+hotspots.board.from,Lính gác địa phương
+hotspots.discover.log,Đã phát hiện điểm nóng nguy hiểm: {name} (bậc {roman})
+hotspots.hall.name,Đại sảnh Tinh nhuệ: {name}
+hotspots.hall.cleared,Đã dọn sạch Đại sảnh Tinh nhuệ: {name}!
+hotspots.colossus.spawned,Một Khổng lồ sinh cảnh đang thức giấc gần đây: {name}!
+hotspots.colossus.defeated,Đã hạ gục Khổng lồ sinh cảnh: {name}!
+hotspots.threat.1,nghe nói đường sá ngoài đó gian nan hơn thường lệ quanh đây nhiều
+hotspots.threat.2,ngay cả đoàn buôn có vũ trang cũng phải dè chừng khi băng qua
+hotspots.threat.3,hiếm lữ khách nào trở về từ chốn đó mà không mang vết sẹo
+hotspots.threat.4,đó là vùng đất chết chóc nhất mà ta từng nghe kể
+hotspots.threat.crisis,cả vùng đất nơi ấy đang chìm trong bóng tối nặng nề
+hotspots.enter.1,Không khí quanh {name} trở nên căng thẳng. Hãy giữ tay gần chuôi kiếm.
+hotspots.enter.2,Bạn bước vào {name}. Lời đồn cảnh báo còn thứ đáng sợ hơn thảo khấu lảng vảng nơi đây.
+hotspots.enter.3,Cái lạnh bao trùm lấy {name}. Chỉ kẻ gan dạ hoặc tuyệt vọng mới nán lại lâu.
+hotspots.enter.4,Bạn đặt chân lên vùng đất bị nguyền rủa của {name}. Thần chết rình rập từ mọi bóng râm.
+hotspots.enter.crisis,Nỗi kinh hoàng đè nặng lên {name}. Tai ương đang bủa vây mảnh đất này.
+hotspots.hud.t1,Miền hoang bất ổn
+hotspots.hud.t2,Vùng đất hiểm nguy
+hotspots.hud.t3,Miền kinh hoàng
+hotspots.hud.t4,Đất bị nguyền rủa
+hotspots.hud.crisis,Vùng đất tang thương
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Trông ta giống trinh sát lắm à? Tự mà canh đường đi.
+hotspots.npc.refuse.neutral,Dạo này ta chẳng nghe tin gì đáng chú ý bên ngoài tường thành cả.
+hotspots.npc.refuse.polite,"E là ta không có tin chắc chắn nào về hiểm nguy ngoài hoang dã đâu, bạn hiền. Thử hỏi chủ quán trọ xem."
+hotspots.npc.mark,Người ta thì thầm về {name} ở hướng {dir} — {threat}. Để ta đánh dấu lên bản đồ cho ngươi.
+hotspots.npc.rumor,"Nếu cưỡi ngựa về hướng {dir}, hãy cẩn thận gần {name} — {threat}. Ta không chỉ được trên giấy da đâu."
+hotspots.board.immersiveBody,Lữ khách và trinh sát cảnh báo về {name} ở hướng {dir} — {threat}. Hãy sẵn sàng lưỡi kiếm.
+hotspots.discover.immersiveLog,Bản đồ của bạn có thêm một dấu mới: {name}.
+hotspots.hall.immersiveName,Thánh điện sâu của {name}
+hotspots.hall.immersiveCleared,Bóng tối bên trong {name} đã bị phá tan!
+hotspots.colossus.immersiveSpawned,Mặt đất rung chuyển — {colossus} đang rình rập {name}!
+hotspots.colossus.immersiveDefeated,Kẻ canh giữ {name} đã bị hạ gục!
+hotspots.npc.allKnown,"Nghe có vẻ ngươi đã biết rõ mọi góc tối của vùng đất này rồi, lữ khách."

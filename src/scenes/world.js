@@ -13,6 +13,7 @@ import { DecisionBoxWindow } from '../ui/decisionBox.js';   // REST-WARN2: the P
 import { wildGiantsAt, WILD_GIANT_STAND_M, WILD_GIANT_RESPAWN_MS, giantGroundBlocked } from '../systems/wild/wildGiants.js';   // ZONE-GIANTS
 import { cyrodiilMask } from '../systems/wild/cyrodiilZone.js';   // WW-C2: the open zone is Cyrodiil's
 import { createZoneHalls } from './zoneHallsHost.js';   // WW-C2: the zone's halls and their ground, out of bootWorld   // ZONE-GIANTS
+import { createHotspotHalls } from './hotspotHallsHost.js';   // Wave 4C: offline Risk Hotspot Elite Halls
 import { pixelKeyText } from '../world/pixelKeys.js';   // PIXEL-KEYS: a built pixel's key text made once
 import { FORK_FLAGS } from '../config/forkFlags.js';
 import { discoverMods } from '../systems/mods/modRegistry.js';
@@ -127,7 +128,7 @@ import {
 } from '../systems/living/quarantineGate.js';
 import { targetAimPoint, missileAimDirection, isLocalPlayerTarget, PLAYER_TARGET } from '../characters/enemy/enemyTargets.js';   // AUDIT WORLD6b-iii(a) C3: the ONE aim law for an enemy missile (the peer's transform, mine otherwise); HCC: CollectThreats' `senses.Target == player`
 import { setupExteriorQuestStaticNpcs } from '../characters/exteriorNpcs.js';   // C2 / AUDIT 26: RMBLayout's street StaticNPCs; E3: their quest pass
-import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
+import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime, registerHotspotRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
 import { registerTravelMapConsoleCommands } from '../ui/travel/travelMapWindow.js';   // E3: TravelMapConsoleCommands
 // E3: ...and the person HOST the quest machine's away arm writes through.
 // It is not interior law - it is the StaticNPC GameObject's one act,
@@ -370,7 +371,8 @@ import { freePull } from '../systems/travel/freePull.js';   // OW-FREE-STRAIGHT,
 import { createGrantHost } from './grantHost.js';   // GRANT2-GRANT4: the spawn grants - my stands' and my reading of others' (bible/11-Multiplayer/Spawn-Grants.md)
 import { wireOwnerClock } from './ownerCatchUp.js';   // OWNER-CLOCK: my foes' steps on the clock their frames carry, and the street's kept to my frame's pace while anyone else is in my room
 import { createBootStart } from './bootStartHost.js';   // HOST-SPLIT: the boot's start, moved out of bootWorld
-import { isProvinceRegion, BAY_REGION_COUNT, theatreOfRegion } from '../formats/mapsTables.js';   // BAY-LEFT-B: a province's region the quest layer's table (the talk's Regional rows)
+import { isProvinceRegion, BAY_REGION_COUNT, theatreOfRegion, regionOfTheatre } from '../formats/mapsTables.js';   // BAY-LEFT-B: a province's region the quest layer's table (the talk's Regional rows)
+import { theatreAt } from '../world/worldWide/worldGrid.js';
 import { createCraftWritHost } from './craftWritHost.js';   // CRAFT-WRITS: the Work tab's crafting writs, handed over from the pack
 import { createSeasonBook } from './seasonBookHost.js';   // SEASON-BOOK: the laurel's boards, asked while its window is open
 import { rollNoticeDoors } from './rollNoticeHost.js';   // SEAT-WORDS / STANDING-WORDS: what the Roll's tracker says
@@ -1015,6 +1017,37 @@ import { createFirmamentBook, setFirmamentBook } from '../net/firmament/firmamen
 import { setFirmamentTree, setFirmamentOnline, setFirmamentOffline } from '../systems/firmamentLive.js';   // FIRM1: the tree in force, online alone
 import { isOfflineFirmamentActive, createOfflineFirmamentBook, initOfflineRenown, onOfflineFoeKilled, onOfflineQuestEnded, getActiveOfflineRecord, addOfflineRenownXp } from '../systems/offlineFirmament.js';
 import { recordQuestCompleted } from '../systems/apotheosis/apotheosisCore.js';
+import {
+  HOTSPOT_SAVE_VENDOR,
+  HOTSPOT_PREF_MODE,
+  HOTSPOT_PREF_DENSITY,
+  HOTSPOT_PREF_ROTATION,
+  riskHotspotsMode,
+  getActiveHotspotsFor,
+  getAllMapHotspots,
+  hotspotAtPixel,
+  pickUndiscoveredHotspot,
+  discoverHotspot,
+  cardinalDirection,
+  pruneHotspotState,
+  getHotspotSaveData,
+  restoreHotspotSaveData,
+  resetHotspotState,
+  clearRuntimeHotspotRefs,
+  setActiveHotspotHud,
+  clearHotspotCaches,
+  markColossusDefeated,
+  isColossusOnCooldown,
+  markHotspotHallCleared,
+  pickBiomeColossus,
+  immersiveThreatPhrase,
+  immersiveEntryLine,
+  resolveNpcHotspotTalk,
+  permanentRawCoords,
+  hotspotCycleOf,
+} from '../systems/riskHotspots.js';
+import { PERMANENT_HOTSPOTS } from '../systems/riskHotspotsData.js';
+import { registerRoadIntelHotspotHook } from '../systems/living/travelDirector.js';
 import { isOfflineProfessionsActive, createOfflineProfBook, grantOfflineTrackXp } from '../systems/offlineProfessions.js';
 import { isOfflineChaptersActive, createOfflineNoticeBook, createOfflineChapterSheet, backOfflineChapterSide, onOfflineChaptersReset, onOfflineChaptersChanged, recordOfflineDuty, offlineGameDay, OFFLINE_PATRON_GUILD_ID, offlineSeatRankHere, setOfflineChapterFocus, sponsorOfflineChapterPatron, claimOfflineChapterStipend, offlineHallOfRecordsData, offlineSupplierUnitGold, buyOfflineSupplierStock, offlineRegionCommissions, deliverOfflineCommission, getOfflineMyChaptersOverview, setOfflineChapterHeraldry, witnessOfflineRegionHalls } from '../systems/offlineChapters.js';
 import { awardAlchemyProgression, alchemyProgressionMode } from '../systems/alchemy/alchemyEngine.js';
@@ -2804,9 +2837,23 @@ export async function bootWorld(canvas, renderer, params, status) {
   /** WW-C2: THE ZONE'S HALLS (scenes/zoneHallsHost.js) - Cyrodiil's, their ground the continent's own whatever the land
    *  switch, a place's pixels the registry's; the giants walk the same ground. */
   const zoneHalls = createZoneHalls({ maps, woods, places: worldPlaces, locationIndex, isMainStory: isMainStoryDungeon, dayNow: wdunDayNow, indexMoved: () => { _locIndexGen += 1; } });
+  const hotspotHalls = createHotspotHalls({
+    maps,
+    locationIndex,
+    isMainStory: isMainStoryDungeon,
+    getActiveHotspots: (px, py) => {
+      try {
+        const reg = inBay(px, py) ? maps.getRegionIndexAt(px, py) : regionOfTheatre(theatreAt(px, py));
+        return getActiveHotspotsFor(px, py, reg, hotspotWorldCtx());
+      } catch {
+        return [];
+      }
+    },
+    indexMoved: () => { _locIndexGen += 1; },
+  });
   const { _locationToBuild } = createSpawnStand({   // HOST-SPLIT: src/scenes/spawnStandHost.js
     _arenaTemplates, _capitalBase, _countryTemplates, _insideSpawn, _spawnGround, _spawnLedger, _spawnSalt,
-    _spawnUnroaded, etherPlaceAt, etherSea, locationIndex, maps, params, terrainGen, zoneHalls,
+    _spawnUnroaded, etherPlaceAt, etherSea, locationIndex, maps, params, terrainGen, zoneHalls, hotspotHalls,
     get _locIndexGen() { return _locIndexGen; }, set _locIndexGen(v) { _locIndexGen = v; },
     get _spawnClock() { return _spawnClock; },
     get _spawnCloneAt() { return _spawnCloneAt; },
@@ -3133,6 +3180,349 @@ export async function bootWorld(canvas, renderer, params, status) {
     getSaveData: () => rollKept,
     restoreSaveData: (rec) => { rollKept = rollKeptOf(rec); },
   });
+  // Wave 4C: Regional Risk Hotspots state & save/restore hooks
+  let _insideHotspotHallKey = null;
+  let _insideHotspotHallId = null;
+  let _hotspotFrameAt = 0;
+  let _hotspotColossiAt = 0;
+  let _lastHotspotHudId = null;
+  let _lastHotspotCycle = -1;
+  /** @type {Map<string, { foe: any, hs: any, at: number }>} */
+  const _activeHotspotColossi = new Map();
+  const hotspotWorldCtx = () => ({
+    online: params.has('online'),
+    gameDay: Math.floor(worldMinutes() / 1440),
+    placesGen: worldPlaces?.generation?.() ?? 0,
+    climateAt: (x, y) => {
+      try { return inBay(x, y) ? maps.getClimateIndex(x, y) : tamrielClimateAt(x, y); } catch { return CLIMATES.Woodlands; }
+    },
+    regionAt: (x, y) => {
+      try { return inBay(x, y) ? maps.getRegionIndexAt(x, y) : regionOfTheatre(theatreAt(x, y)); } catch { return -1; }
+    },
+    isWater: (x, y) => {
+      try { return Boolean(tvWater(x, y)); } catch { return false; }
+    },
+    isNearTown: (x, y, buf) => {
+      if (!worldPlaces?.at) return false;
+      for (let dy = -buf; dy <= buf; dy++) {
+        for (let dx = -buf; dx <= buf; dx++) {
+          if (dx * dx + dy * dy < buf * buf && worldPlaces.at(x + dx, y + dy)) return true;
+        }
+      }
+      return false;
+    },
+  });
+  const revealNearbyHotspot = (via, regOverride = null) => {
+    if (params.has('online') || riskHotspotsMode() === 'off') return null;
+    const orig = playerTravelOrigin();
+    if (!orig) return null;
+    const reg = Number.isInteger(regOverride) ? regOverride : _questRegionIndex();
+    const hs = pickUndiscoveredHotspot(orig.x, orig.y, reg, hotspotWorldCtx());
+    if (!hs) return null;
+    if (discoverHotspot(hs, via, worldMinutes())) {
+      const msg = immersiveEntryLine(hs);
+      townTalk?.say?.(msg);
+      setMidScreenText?.(msg, 4);
+      saveSoon?.changed?.();
+    }
+    return hs;
+  };
+  const buildHotspotTalkTopic = (info = null) => {
+    if (params.has('online') || riskHotspotsMode() === 'off') return null;
+    const orig = playerTravelOrigin();
+    if (!orig) return null;
+    const reg = _questRegionIndex();
+    const list = getActiveHotspotsFor(orig.x, orig.y, reg, hotspotWorldCtx());
+    if (!list.length) return null;
+    return {
+      label: t('hotspots.talk.topicLabel', 'Dangerous Lands'),
+      question: t('hotspots.talk.topicLabel', 'Dangerous Lands'),
+      answer: () => {
+        const inTavern = Boolean(info?.isInnkeeper) || (Boolean(info?.isStatic) && modes?.mode === 'interior');
+        const res = resolveNpcHotspotTalk({
+          npcSeed: Number(info?.npcSeed) || 0,
+          socialGroup: Number(info?.socialGroup) || 0,
+          reactionTier: Number.isInteger(info?.reactionTier) ? info.reactionTier : 1,
+          isInnkeeper: inTavern,
+          px: orig.x,
+          py: orig.y,
+          regionIndex: reg,
+          ctx: hotspotWorldCtx(),
+          nowMinutes: worldMinutes(),
+        });
+        if (res.newlyMarked && res.hotspot) {
+          const markMsg = t('hotspots.discover.immersiveLog', 'Your map bears a new mark: {name}.', { name: res.hotspot.name });
+          setMidScreenText?.(markMsg, 4);
+          townTalk?.say?.(markMsg);
+          saveSoon?.changed?.();
+        } else if (res.revealed) {
+          saveSoon?.changed?.();
+        }
+        return res.reply;
+      },
+    };
+  };
+  const buildHotspotNoticeCard = (town, region) => {
+    if (params.has('online') || riskHotspotsMode() === 'off') return null;
+    const px = town?.px ?? playerTravelOrigin()?.x;
+    const py = town?.py ?? playerTravelOrigin()?.y;
+    const reg = Number.isInteger(region) ? region : _questRegionIndex();
+    if (!Number.isFinite(px) || !Number.isFinite(py)) return null;
+    const hs = pickUndiscoveredHotspot(px, py, reg, hotspotWorldCtx());
+    if (!hs) return null;
+    const dir = cardinalDirection(px, py, hs.x, hs.y);
+    const threat = immersiveThreatPhrase(hs.effectiveTier, hs.isCrisis);
+    return {
+      key: `hotspot:${hs.id}`,
+      seal: 'town',
+      subject: t('hotspots.board.title', 'Scout Warning: {name}', { name: hs.name }),
+      body: t('hotspots.board.immersiveBody', 'Travelers and scouts warn of {name} to the {dir} — {threat}. Keep your blade close if you ride that way.', {
+        name: hs.name,
+        dir,
+        threat,
+      }),
+      from: t('hotspots.board.from', 'Local Watch'),
+      isNew: true,
+      onOpen: () => {
+        if (discoverHotspot(hs, 'board', worldMinutes())) {
+          const msg = t('hotspots.discover.immersiveLog', 'Your map bears a new mark: {name}.', { name: hs.name });
+          townTalk?.say?.(msg);
+          saveSoon?.changed?.();
+        }
+      },
+    };
+  };
+  const buildHotspotMapState = () => {
+    if (params.has('online') || riskHotspotsMode() === 'off') return { list: [], sig: '' };
+    const orig = playerTravelOrigin();
+    const px = orig?.x ?? 0;
+    const py = orig?.y ?? 0;
+    const reg = _questRegionIndex();
+    const ctx = hotspotWorldCtx();
+    const curCycle = hotspotCycleOf(ctx.gameDay);
+    if (curCycle !== _lastHotspotCycle) {
+      _lastHotspotCycle = curCycle;
+      const active = getActiveHotspotsFor(px, py, reg, ctx);
+      const activeDyn = new Set(active.filter((h) => h.isDynamic).map((h) => h.id));
+      pruneHotspotState(activeDyn, _insideHotspotHallId, worldMinutes());
+      const activeKeys = new Set(active.filter((h) => h.hasHall).map((h) => `${h.x},${h.y}`));
+      hotspotHalls.evictStale(activeKeys, _insideHotspotHallKey);
+    }
+    const list = getAllMapHotspots(px, py, reg, ctx);
+    const digest = list.map((h) => `${h.id}@${h.x},${h.y}:${h.discovered ? 1 : 0}${h.cleared ? 1 : 0}`).join(';');
+    return { list, sig: `${riskHotspotsMode()}|${digest}` };
+  };
+  const hotspotEntryFrame = () => {
+    if (params.has('online') || riskHotspotsMode() === 'off') {
+      if (_lastHotspotHudId !== null) { _lastHotspotHudId = null; setActiveHotspotHud(null); }
+      return;
+    }
+    if (worldMoveBusy()) return;
+    const now = Date.now();
+    if (now - _hotspotFrameAt < 500) return;
+    _hotspotFrameAt = now;
+    const orig = playerTravelOrigin();
+    if (!orig) return;
+    const reg = _questRegionIndex();
+    const ctx = hotspotWorldCtx();
+    const curCycle = hotspotCycleOf(ctx.gameDay);
+    if (curCycle !== _lastHotspotCycle) {
+      _lastHotspotCycle = curCycle;
+      const active = getActiveHotspotsFor(orig.x, orig.y, reg, ctx);
+      const activeDyn = new Set(active.filter((h) => h.isDynamic).map((h) => h.id));
+      pruneHotspotState(activeDyn, _insideHotspotHallId, worldMinutes());
+      const activeKeys = new Set(active.filter((h) => h.hasHall).map((h) => `${h.x},${h.y}`));
+      hotspotHalls.evictStale(activeKeys, _insideHotspotHallKey);
+    }
+    if (modes?.mode !== 'exterior' || _isPlayerInTownStrict()) {
+      if (_lastHotspotHudId !== null) { _lastHotspotHudId = null; setActiveHotspotHud(null); }
+      return;
+    }
+    const hs = hotspotAtPixel(orig.x, orig.y, reg, ctx);
+    const nextId = hs?.id ?? null;
+    if (nextId !== _lastHotspotHudId) {
+      _lastHotspotHudId = nextId;
+      setActiveHotspotHud(hs);
+      if (hs) {
+        const isNew = discoverHotspot(hs, 'enter', worldMinutes());
+        const msg = immersiveEntryLine(hs);
+        townTalk?.say?.(msg);
+        setMidScreenText?.(msg, 5);
+        if (isNew) saveSoon?.changed?.();
+      }
+    }
+  };
+  const hotspotColossiFrame = () => {
+    if (params.has('online') || riskHotspotsMode() === 'off') return;
+    if (worldMoveBusy()) return;
+    const now = Date.now();
+    if (now - _hotspotColossiAt < 500) return;
+    _hotspotColossiAt = now;
+    const wm = worldMinutes();
+    for (const [id, rec] of [..._activeHotspotColossi]) {
+      const f = rec.foe;
+      if (!f) { if (now - rec.at > 15_000) _activeHotspotColossi.delete(id); continue; }
+      if (f.entity?.health <= 0) {
+        _activeHotspotColossi.delete(id);
+        markColossusDefeated(id, wm);
+        const msg = t('hotspots.colossus.immersiveDefeated', 'The guardian of {name} has been laid low!', { name: rec.hs.name });
+        setMidScreenText?.(msg, 5);
+        townTalk?.say?.(msg);
+        recordOfflineDuty({
+          kind: 'bounty',
+          id: `hotspot:colossus:${id}:${offlineGameDay(wm)}`,
+          region: rec.hs.regionIndex,
+          worldMinutes: wm,
+          playerEntity,
+          maps,
+          meritMultiplier: 2,
+        });
+        saveSoon?.changed?.();
+        continue;
+      }
+      if (!exteriorFoes.foes.includes(f)) _activeHotspotColossi.delete(id);
+    }
+    if (modes?.mode !== 'exterior' || _isPlayerInTownStrict() || playerEntity.health <= 0) return;
+    const orig = playerTravelOrigin();
+    if (!orig) return;
+    const reg = _questRegionIndex();
+    const list = getActiveHotspotsFor(orig.x, orig.y, reg, hotspotWorldCtx());
+    const feet = player.feetAt();
+    for (const hs of list) {
+      if (!hs.hasColossus || _activeHotspotColossi.has(hs.id) || isColossusOnCooldown(hs.id, wm)) continue;
+      const near = tvSceneOf(hs.x * 32768, (500 - hs.y) * 32768, 0);
+      if (!near || !Number.isFinite(near[1])) continue;
+      if (Math.hypot(near[0] - feet[0], near[2] - feet[2]) > WILD_GIANT_STAND_M) continue;
+      const spot = giantFieldSpot(near);
+      if (!spot) continue;
+      const climate = inBay(hs.x, hs.y) ? maps.getClimateIndex(hs.x, hs.y) : tamrielClimateAt(hs.x, hs.y);
+      const col = pickBiomeColossus(hs, climate);
+      const rec = { foe: null, hs, at: now };
+      _activeHotspotColossi.set(hs.id, rec);
+      const yaw = Math.atan2(feet[0] - spot[0], feet[2] - spot[2]);
+      exteriorFoes.spawnFoe(col.mobileType, [spot[0], spot[1], spot[2]], {
+        yaw,
+        hotspot: hs,
+        hotspotColossus: { id: hs.id, sizeScale: col.sizeScale, title: col.title },
+        transient: true,
+      }).then((f) => {
+        if (f) {
+          rec.foe = f;
+          const msg = t('hotspots.colossus.immersiveSpawned', 'The earth trembles — {colossus} stalks {name}!', { colossus: col.title, name: hs.name });
+          setMidScreenText?.(msg, 4);
+          townTalk?.say?.(msg);
+        } else {
+          _activeHotspotColossi.delete(hs.id);
+        }
+      }).catch(() => { _activeHotspotColossi.delete(hs.id); });
+    }
+  };
+  registerHotspotRuntime({
+    list: () => {
+      const orig = playerTravelOrigin();
+      const px = orig?.x ?? 0;
+      const py = orig?.y ?? 0;
+      const reg = _questRegionIndex();
+      return {
+        mode: riskHotspotsMode(),
+        strength: getPref('dffHotspotStrength') ?? 'standard',
+        density: getPref('dffHotspotDensity') ?? 'balanced',
+        rotation: getPref('dffHotspotRotation') ?? '14',
+        cycle: hotspotCycleOf(Math.floor(worldMinutes() / 1440)),
+        regionIndex: reg,
+        px,
+        py,
+        list: getActiveHotspotsFor(px, py, reg, hotspotWorldCtx()),
+      };
+    },
+    reveal: (all) => {
+      if (params.has('online') || riskHotspotsMode() === 'off') return 'Risk Hotspots are off or online.';
+      const orig = playerTravelOrigin();
+      if (!orig) return 'No player position.';
+      const reg = _questRegionIndex();
+      const list = getActiveHotspotsFor(orig.x, orig.y, reg, hotspotWorldCtx());
+      if (all) {
+        let count = 0;
+        for (const hs of list) if (discoverHotspot(hs, 'console', worldMinutes())) count++;
+        saveSoon?.changed?.();
+        return `Revealed ${count} hotspot(s) in region ${reg} (${list.length} active).`;
+      }
+      const hs = revealNearbyHotspot('console', reg);
+      return hs ? `Revealed: ${hs.name} (${hs.x},${hs.y}) Tier ${hs.effectiveTier}` : 'No undiscovered hotspots in current region/sector.';
+    },
+    teleport: async (target) => {
+      const orig = playerTravelOrigin();
+      const px = orig?.x ?? 0;
+      const py = orig?.y ?? 0;
+      const reg = _questRegionIndex();
+      const list = getActiveHotspotsFor(px, py, reg, hotspotWorldCtx());
+      const idx = /^\d+$/.test(target) ? Number(target) : -1;
+      const hs = idx >= 0
+        ? list[idx]
+        : list.find((h) => h.id === target || h.slug === target || h.id.includes(target) || h.name.toLowerCase().includes(target.toLowerCase()));
+      let tx, ty, label, suffix = '';
+      if (hs) {
+        tx = hs.x; ty = hs.y; label = hs.name; suffix = ` Tier ${hs.effectiveTier}`;
+      } else {
+        const perm = PERMANENT_HOTSPOTS.find((p) => p.id === target || p.slug === target || p.slug.includes(target) || p.fallbackName.toLowerCase().includes(target.toLowerCase()));
+        if (!perm) return `Hotspot "${target}" not found. Run 'hotspots' to list active entries.`;
+        const raw = permanentRawCoords(perm);
+        tx = Math.round(raw.x); ty = Math.round(raw.y); label = perm.fallbackName;
+      }
+      const pick = { pixel: { x: tx, y: ty }, name: label };
+      hudFade.smashHUDToBlack();
+      let ok = false;
+      try {
+        ok = await teleportTo(pick, { zoneFree: true });
+      } finally {
+        if (!ok) hudFade.clearFade();
+      }
+      return ok ? `Teleported to ${label} (${tx},${ty})${suffix}.` : `Teleport busy or refused for ${label} (${tx},${ty}).`;
+    },
+    spawnColossus: async () => {
+      if (params.has('online') || riskHotspotsMode() === 'off') return 'Risk Hotspots are off or online.';
+      if (modes?.mode !== 'exterior') return 'Step outdoors first to spawn a Biome Colossus.';
+      const orig = playerTravelOrigin();
+      if (!orig) return 'No player position.';
+      const reg = _questRegionIndex();
+      const list = getActiveHotspotsFor(orig.x, orig.y, reg, hotspotWorldCtx());
+      const hs = list.find((h) => h.hasColossus) ?? list[0] ?? { id: 'console:colossus', name: 'Test Colossus', effectiveTier: 3, regionIndex: reg, biomeHint: 'mountain' };
+      const feet = player.feetAt();
+      const fwd = [Math.sin(cam.yaw), 0, Math.cos(cam.yaw)];
+      const tx = feet[0] + (fwd[0] || 0) * 25;
+      const tz = feet[2] + (fwd[2] || 1) * 25;
+      const ty = Number.isFinite(heightAt(tx, tz)) ? heightAt(tx, tz) : feet[1];
+      const climate = inBay(orig.x, orig.y) ? maps.getClimateIndex(orig.x, orig.y) : tamrielClimateAt(orig.x, orig.y);
+      const col = pickBiomeColossus(hs, climate);
+      const f = await exteriorFoes.spawnFoe(col.mobileType, [tx, ty, tz], {
+        yaw: Math.atan2(feet[0] - tx, feet[2] - tz),
+        hotspot: hs,
+        hotspotColossus: { id: hs.id, sizeScale: col.sizeScale, title: col.title },
+        transient: true,
+      });
+      if (!f) return 'Failed to spawn Biome Colossus (encounter cap or invalid spot).';
+      _activeHotspotColossi.set(hs.id, { foe: f, hs, at: Date.now() });
+      return `Spawned ${col.title} (mobileType=${col.mobileType}, scale=${col.sizeScale}) for ${hs.name}.`;
+    },
+  });
+  registerModSaveData(HOTSPOT_SAVE_VENDOR, {
+    newSaveData: () => { resetHotspotState(); _lastHotspotHudId = null; _lastHotspotCycle = -1; _hotspotFrameAt = 0; _hotspotColossiAt = 0; hotspotHalls.evictStale(null, null); return getHotspotSaveData(); },
+    getSaveData: () => getHotspotSaveData(),
+    restoreSaveData: (r) => { restoreHotspotSaveData(r); _lastHotspotHudId = null; _lastHotspotCycle = -1; _hotspotFrameAt = 0; _hotspotColossiAt = 0; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; hotspotHalls.evictStale(null, null); },
+    newGame: () => { resetHotspotState(); _lastHotspotHudId = null; _lastHotspotCycle = -1; _hotspotFrameAt = 0; _hotspotColossiAt = 0; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; hotspotHalls.evictStale(null, null); },
+  });
+  registerPlayerRestoreHook(() => { clearRuntimeHotspotRefs(); _lastHotspotHudId = null; _lastHotspotCycle = -1; _hotspotFrameAt = 0; _hotspotColossiAt = 0; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; hotspotHalls.evictStale(null, null); });
+  registerRoadIntelHotspotHook((regIdx) => { revealNearbyHotspot('roadIntel', regIdx); });
+  for (const _hpKey of [HOTSPOT_PREF_MODE, HOTSPOT_PREF_DENSITY, HOTSPOT_PREF_ROTATION]) {
+    addPrefListener(_hpKey, () => {
+      clearHotspotCaches();
+      _lastHotspotHudId = null;
+      _lastHotspotCycle = -1;
+      _hotspotFrameAt = 0;
+      _hotspotColossiAt = 0;
+      if (riskHotspotsMode() === 'off') { setActiveHotspotHud(null); hotspotHalls.evictStale(null, _insideHotspotHallKey); }
+    });
+  }
   registerModSaveData(LIVING_WORLD_VENDOR, {
     newSaveData: () => null,
     // AUDIT LW-II-2 C3: the caravan host's counters written first - what left a shelf reached the record only at its next
@@ -7467,6 +7857,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     // time, which is what makes it live in the first place.
     regionIndex: () => _questRegionIndex(),
     nowMinutes: () => Math.floor(playerTicker.ownMinutes),
+    hotspotIntelTopic: (info) => buildHotspotTalkTopic(info),
     nameBank: () => provinceBankHere(),   // TESA3: past the Bay the province's people
     onCrime: () => _crimeResponse(),   // G1: late-bound - the guards mount below
     // QP1: GetBuildingList's questor half lands in the pool. Late-bound
@@ -15491,6 +15882,10 @@ export async function bootWorld(canvas, renderer, params, status) {
     // landing to the new place.
     cameraRecoiler.reset();
     climbFeel.reset();   // AUDIT CLIMB-ARC F6: no climb's turn or cue rides a teleport
+    if (travelView && (travelView.active || travelView.state !== 'off')) {
+      travelView.exit('door', true);
+      setFlatLean(0);
+    }
     // AUDIT CAPTAIN'S SEA G2/P7: a pixel this game does not stream lands where the world stands - before the helm's word
     const unstreamed = _streamedLanding(px, py);
     if (unstreamed) { px = unstreamed.px; py = unstreamed.py; localPos = null; resolveArrival = null; }
@@ -15636,8 +16031,9 @@ export async function bootWorld(canvas, renderer, params, status) {
     // coordinates, and the respawn, Recall, a quest's teleport and the cemetery all leave a dungeon for here
     const eye = walkMode ? player.pos : cam.pos;
     if (!(eye[0] >= 0 && eye[0] < TERRAIN_SIZE && eye[2] >= 0 && eye[2] < TERRAIN_SIZE)) {
-      if (walkMode) player.spawn(TERRAIN_SIZE / 2, player.pos[1], TERRAIN_SIZE / 2);
-      cam.pos = walkMode ? player.eyeAt() : [TERRAIN_SIZE / 2, cam.pos[1], TERRAIN_SIZE / 2];
+      const safeY = Number.isFinite(player.pos[1]) ? player.pos[1] : 0;
+      if (walkMode) player.spawn(TERRAIN_SIZE / 2, safeY, TERRAIN_SIZE / 2);
+      cam.pos = walkMode ? [...player.eyeAt()] : [TERRAIN_SIZE / 2, Number.isFinite(cam.pos[1]) ? cam.pos[1] : 0, TERRAIN_SIZE / 2];
     }
     _loadingDest = { x: px, y: py }; setLoadingPlace(placeAtPixel(px, py));   // LOAD1: the loading screen's place, named before the build is waited on
     const first = queue.shift();
@@ -15716,8 +16112,12 @@ export async function bootWorld(canvas, renderer, params, status) {
     // landing is committed. A missing hull must not expose the seabed fallback.
     const resolved = resolveArrival ? await resolveArrival(pos) : null;
     if (resolved) pos = resolved.pos;
+    if (!pos || !Number.isFinite(pos[0]) || !Number.isFinite(pos[1]) || !Number.isFinite(pos[2])) {
+      const fallbackY = (Number.isFinite(dest?.centerHeight) ? dest.centerHeight : 0) + (Number.isFinite(state.compensation?.[1]) ? state.compensation[1] : 0) + 2;
+      pos = [TERRAIN_SIZE / 2, fallbackY, TERRAIN_SIZE / 2];
+    }
     if (walkMode) { player.spawn(pos[0], pos[1], pos[2]); playerSpawned = true; }
-    cam.pos = [pos[0], pos[1] + (walkMode ? 0 : 40), pos[2]];
+    cam.pos = walkMode ? [...player.eyeAt()] : [pos[0], pos[1] + 40, pos[2]];
     // PositionPlayerToLocation sets the facing itself, through
     // PlayerMouseLook.SetFacing (:1552-1584), so the yaw lands with the
     // position rather than being left to the caller.
@@ -18710,6 +19110,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     return createTravelMapWindow({
       maps, mapDict, woods,
       apotheosisInfluence: () => buildApotheosisMapSnapshot(playerEntity),
+      hotspotMapState: () => buildHotspotMapState(),
       roads: () => terrainGen.roads(),   // ROADS 7: the map draws the network
       tamrielPlacesIn: tamrielLand ? (x0, y0, x1, y1) => knownPastBayIn(x0, y0, x1, y1) : null,   // TESA13: the countryside and the lairs past the Bay, in the view - TESA15: the ones the roads' regions laid - AUDIT TAMRIEL-WIDE D2: the known ones
       tamrielPlaceName: tamrielLand ? tamrielPlaceName : null,   // TESA15: and a mark's name, as the hover asks
@@ -29006,6 +29407,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     return showNoticeWindow({
       town: { name: town.name, mapId: town.mapId }, rumour: rumour ?? [], bountyLine: !!town.bountyLine,
       offline: isOffChap,
+      hotspotWarning: () => buildHotspotNoticeCard(town, region),
       gate: () => noticeGateCard(), sd: () => noticeSdCard(), answer: (note) => answerNote(note),
       work: work ? { ...work, offline: isOffChap } : null,
       suppliers: isOffChap && profBook?.state?.open === true
@@ -31175,9 +31577,17 @@ export async function bootWorld(canvas, renderer, params, status) {
     onDungeonLeave: () => { if (_wdunInside) wdunLeft(false); const n = handOverRoomFoes(); if (n) console.info(`[foes] handed ${n} quest foe(s) at the dungeon's door`); doorToken.leaving(); gatherHost?.leaveDungeon(); worldPublish(performance.now(), true); },   // WORLD1: the room's memory goes out while the dungeon still stands; QUEST-PARTY phase 3c: my shared quest's foes to the party who stay   // DOOR-TOKEN: the cell outside's token, if the walk to the door did not mint it
     // OH-D: the four DFU events There's a Hole in the Bottom of the Ocean subscribes to (its Install), raised by the doors
     onSetDungeon: (ctx) => ohAbyss?.onDungeonSet(ohDungeonOf(ctx)),   // DaggerfallDungeon.OnSetDungeon
-    onTransitionDungeonInterior: (ctx) => { navalStow(); ohAbyss?.onDungeonEntered(ohDungeonOf(ctx)); csaOnTransition(); dungeonTierSay(); navalTransition(); },   // PlayerEnterExit.OnTransitionDungeonInterior (CSA-C: Come Sail Away's OnTransition after OceanHoles' - the mods' load order); TIER1: the tier said, online
+    onTransitionDungeonInterior: (ctx) => {
+      const _hh = ctx?.dfLocation?.hotspotHall ?? _questLoc()?.hotspotHall ?? null;
+      if (_hh?.id) {
+        _insideHotspotHallId = _hh.id;
+        const _orig = playerTravelOrigin();
+        _insideHotspotHallKey = _orig ? `${_orig.x},${_orig.y}` : null;
+      }
+      navalStow(); ohAbyss?.onDungeonEntered(ohDungeonOf(ctx)); csaOnTransition(); dungeonTierSay(); navalTransition();
+    },   // PlayerEnterExit.OnTransitionDungeonInterior (CSA-C: Come Sail Away's OnTransition after OceanHoles' - the mods' load order); TIER1: the tier said, online
     onFailedTransition: () => { ohAbyss?.onTransitionFailed(); },   // PlayerEnterExit.OnFailedTransition
-    onTransitionDungeonExterior: () => { navalStow(); ohAbyss?.onDungeonExited(); csaOnTransition(); navalTransition(); },   // PlayerEnterExit.OnTransitionDungeonExterior (and Come Sail Away's)
+    onTransitionDungeonExterior: () => { _insideHotspotHallKey = null; _insideHotspotHallId = null; navalStow(); ohAbyss?.onDungeonExited(); csaOnTransition(); navalTransition(); },   // PlayerEnterExit.OnTransitionDungeonExterior (and Come Sail Away's)
     onEnemySpawn: (rec) => { const d = ohDungeonOf(modes?.dungeonCtx); if (d) ohAbyss?.onEnemySpawned(d, d.foeView(rec)); },   // OH-E: GameManager.OnEnemySpawn
     // OH-E: OceanHoles.LateUpdate's presentation over the bound abyss, or null - off the dungeon's own water fog and
     // PlayerAmbientLight's DungeonAmbientLight (the component the port always has), DungeonAmbientLightScale on top
@@ -31634,6 +32044,25 @@ export async function bootWorld(canvas, renderer, params, status) {
       clearAllCorpses();
       if (csaRuntime) csaCall(() => csaRuntime.OnStartLoad());
     },   // AUDIT WK-P4: a same-dungeon load lifts the party first too, as worldQuickLoad does (AUDIT CC-A8)
+    onHotspotHallCleared: (hall) => {
+      if (!hall?.id) return;
+      const wm = worldMinutes();
+      if (markHotspotHallCleared(hall.id, wm)) {
+        const msg = t('hotspots.hall.immersiveCleared', 'The darkness within {name} has been broken!', { name: hall.name });
+        setMidScreenText?.(msg, 5);
+        townTalk?.say?.(msg);
+        recordOfflineDuty({
+          kind: 'raid',
+          id: `hotspot:hall:${hall.id}:${offlineGameDay(wm)}`,
+          region: hall.regionIndex,
+          worldMinutes: wm,
+          playerEntity,
+          maps,
+          meritMultiplier: 2,
+        });
+        saveSoon?.changed?.();
+      }
+    },
     modSaveLoad: (modData) => {
       restoreModSaveRecords(modData, csaModLoadFailed);
       if (FORK_FLAGS.ENABLE_MODS) {
@@ -32140,8 +32569,12 @@ export async function bootWorld(canvas, renderer, params, status) {
     if (!hit) return `Location "${name}" not found.`;
     const pick = { pixel: { x: hit.px, y: hit.py }, name: hit.name };
     hudFade.smashHUDToBlack();
-    const ok = await teleportTo(pick, { zoneFree: true });
-    if (!ok) hudFade.clearFade();
+    let ok = false;
+    try {
+      ok = await teleportTo(pick, { zoneFree: true });
+    } finally {
+      if (!ok) hudFade.clearFade();
+    }
     return ok ? `Teleported to ${hit.name} (${hit.px}, ${hit.py})` : `Failed to teleport to ${hit.name}`;
   };
   if (!params.has('online')) installConsoleProbe();
@@ -32847,8 +33280,12 @@ export async function bootWorld(canvas, renderer, params, status) {
       const name = locationIndex.get(`${x},${y}`)?.name ?? `${x}, ${y}`;
       const pick = { pixel: { x, y }, name };
       hudFade.smashHUDToBlack();
-      const ok = await teleportTo(pick, { zoneFree: true });
-      if (!ok) hudFade.clearFade();
+      let ok = false;
+      try {
+        ok = await teleportTo(pick, { zoneFree: true });
+      } finally {
+        if (!ok) hudFade.clearFade();
+      }
       return ok ? `Teleported to ${name} (${x}, ${y})` : `Failed to teleport to (${x}, ${y})`;
     },
     tele2crisis: async (filterType = null) => {
@@ -35410,6 +35847,10 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     spoilsRecoverFrame();   // WB5: a boss's spoils no save holds, back to their character as it stands up - before it can save, online or not
     if (onlineOn && playerSpawned) { if (!online) onlineStart(); onlineFrame(now, dt); } else { if (_peerCandleLights.length) peerCandlesFrame([], dt);   /* PEERLIGHT2: offline, no one's candle stays lit */ serpentAway(!onlineOn); /* SERPENT1: its bar put away - offline, my ship let go of its coil */ dragonSky?.away(!onlineOn); /* DRAGON3: and the dragon's */ sdFightAway(); /* SD8c: and the Remnant's */ if (!onlineOn && modes?.gateArenaDay?.() != null) { ejectFromCourt(COURT_TEXT.collapse); gateCourt?.leave(); /* AUDIT SS: and its floor into the pack - online, the frame's own court does it */ } if (player.arena) player.arena = modes?.gateArenaDay?.() != null ? courtRing() : null; if (!player.arena) player.arena = arenaBouts.ring(); /* ARENA2: my bout's ring on the arena's sand */ siegeHud?.hide(); /* AUDIT-SEATS C1: no online frame (a load, a spawn), no battle's tick - its HUD hidden, never frozen; the next tick draws it again */ }   // DUEL1: no online frame, no duel's law to hold the body - the ring is the live duel's alone; WB3b: the court's is its floor's, and offline there is no court   // ONLINE1: the pose out, the peers in - after the look is paid, before the camera is read and any mode draws
     deadlandsAirFrame();   // WB6b: after the court's ways out have run, online or not - the frame it is gone is the frame its air falls silent
+    if (!onlineOn && playerSpawned) {
+      try { hotspotEntryFrame(); } catch (e) { console.warn('[hotspots]', e?.message ?? e); }
+      try { hotspotColossiFrame(); } catch (e) { console.warn('[hotspots] colossi', e?.message ?? e); }
+    }
     sdAirFrame();   // SD14b: and the Hour's, the same way
     if (onlineOn && playerSpawned && (seatOut() || townTalk.overlay instanceof DeathScreen || modes?.deathUp?.())) { siegeHud?.hide(); siegeNpcs?.leave(); }   // AUDIT SEATS-2 C4: the dead and a tab out of the seat draw no battle - the online frame returns before its tick
     arenaFrame(dt);   // ARENA2: the bout on the city's floor or the instance's - before the modal return, so the instance's runs too

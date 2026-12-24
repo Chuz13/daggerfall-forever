@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"Tensiunea mare a acestui arc înmulțește daunele fiec
 stats.shot.pace,"Daune complete"
 stats.shot.paceTip,"O lovitură trasă mai devreme de atât după cea dinainte pierde 20%, și încă 20% pentru fiecare lovitură rapidă la rând, până la 80%. Inelul de la cătare se umple până când următoarea ta lovitură dă daune complete."
 stats.shot.paceValue,"o lovitură la fiecare {seconds} s"
+features.dffRiskHotspots.title,Focare de risc
+features.dffRiskHotspots.note,"Adaugă zone periculoase, epicentre de criză, Coloși de biom și Săli de elită în Tamriel. Modul imersiv le dezvăluie prin explorare, taverne, panouri și vești de pe drum."
+features.dffRiskHotspots.effect,Are efect imediat.
+features.dffRiskHotspots.off,Oprit
+features.dffRiskHotspots.immersive,Imersiv
+features.dffRiskHotspots.always,Mereu vizibile
+features.dffHotspotStrength.title,Puterea focarelor
+features.dffHotspotStrength.note,"Controlează viața, daunele și bonusul de amenințare al inamicilor din focarele active și Sălile de elită."
+features.dffHotspotStrength.mild,Ușoară (+0.5 / +1)
+features.dffHotspotStrength.standard,Standard (+1 / +2)
+features.dffHotspotStrength.brutal,Brutală (+2 / +3)
+features.dffHotspotDensity.title,Densitatea focarelor
+features.dffHotspotDensity.note,Câte focare dinamice apar per sector local de 40x40 pixeli de hartă din regiunea curentă.
+features.dffHotspotDensity.sparse,Rară (1-2 / sector)
+features.dffHotspotDensity.balanced,Echilibrată (2-4 / sector)
+features.dffHotspotDensity.dense,Densă (4-6 / sector)
+features.dffHotspotRotation.title,Rotația focarelor
+features.dffHotspotRotation.note,Câte zile din joc rămân focarele dinamice pe timp de pace înainte să se mute în regiunea curentă.
+features.dffHotspotRotation.d3,3 zile
+features.dffHotspotRotation.d7,7 zile
+features.dffHotspotRotation.d14,14 zile
+features.dffHotspotRotation.d30,30 zile
+features.dffHotspotRotation.d90,90 zile
+hotspots.hud.foot,Nivel {roman}
+hotspots.hud.crisisFoot,Criză · Nivel {roman}
+hotspots.hud.aria,"Focar de risc: {name}, nivel {roman}"
+hotspots.map.toggle,Focare (R)
+hotspots.map.tip,Afișează sau ascunde focarele de risc descoperite pe hartă
+hotspots.map.keyTitle,Pericol
+hotspots.talk.topicLabel,Ținuturi periculoase
+hotspots.talk.reply,Călătorii avertizează asupra zonei {name} spre {dir} — nivel {roman}. Am marcat-o pe hartă.
+hotspots.board.title,Avertisment cercetaș: {name}
+hotspots.board.body,"Cercetașii raportează pericol crescut la {name} ({dir}, nivel {roman}). Călătoriți înarmați."
+hotspots.board.from,Garda locală
+hotspots.discover.log,Zonă periculoasă descoperită: {name} (nivel {roman})
+hotspots.hall.name,Sală de elită: {name}
+hotspots.hall.cleared,Sală de elită curățată: {name}!
+hotspots.colossus.spawned,Un Colos de biom se agită în apropiere: {name}!
+hotspots.colossus.defeated,Colos de biom învins: {name}!
+hotspots.threat.1,se spune că drumurile pe acolo sunt mai aspre decât de obicei prin partea locului
+hotspots.threat.2,până și caravanele înarmate stau pe gânduri înainte să treacă
+hotspots.threat.3,puțini călători se întorc din acele locuri fără cicatrici
+hotspots.threat.4,este cel mai ucigător ținut de care am auzit vreodată
+hotspots.threat.crisis,întreaga regiune zace sub o umbră neagră acolo
+hotspots.enter.1,Aerul devine apăsător lângă {name}. Ține mâna aproape de oțel.
+hotspots.enter.2,Intri în {name}. Poveștile spun că aici umblă lucruri mai rele decât tâlharii.
+hotspots.enter.3,Un fior se așterne peste {name}. Doar cei curajoși sau disperați zăbovesc aici.
+hotspots.enter.4,Calci pe pământul blestemat al {name}. Moartea pândește din fiecare umbră.
+hotspots.enter.crisis,O groază grea apasă peste {name}. Nenorocirea a cuprins aceste meleaguri.
+hotspots.hud.t1,Sălbăticie neliniștită
+hotspots.hud.t2,Pământ primejdios
+hotspots.hud.t3,Ținut temut
+hotspots.hud.t4,Pământ blestemat
+hotspots.hud.crisis,Ținut lovit de urgie
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Îți par eu cercetaș? Păzește-ți singur drumurile.
+hotspots.npc.refuse.neutral,N-am auzit nimic demn de seamă dincolo de ziduri în ultima vreme.
+hotspots.npc.refuse.polite,"Mă tem că n-am vești sigure despre primejdii în sălbăticie, prietene. Încearcă la un hangiul."
+hotspots.npc.mark,Lumea șoptește despre {name} spre {dir} — {threat}. Lasă-mă să ți-l marchez pe hartă.
+hotspots.npc.rumor,"Dacă mergi spre {dir}, ferește-te de {name} — {threat}. Nu știu să-l arăt pe pergament."
+hotspots.board.immersiveBody,Călătorii și cercetașii avertizează despre {name} spre {dir} — {threat}. Ține lama la îndemână.
+hotspots.discover.immersiveLog,Harta ta poartă un nou semn: {name}.
+hotspots.hall.immersiveName,Sanctuarul adânc al {name}
+hotspots.hall.immersiveCleared,Întunericul din {name} a fost risipit!
+hotspots.colossus.immersiveSpawned,Pământul se cutremură — {colossus} cutreieră {name}!
+hotspots.colossus.immersiveDefeated,Străjerul {name} a fost răpus!
+hotspots.npc.allKnown,"Se pare că știi deja fiecare colț întunecat al acestor ținuturi, călătorule."

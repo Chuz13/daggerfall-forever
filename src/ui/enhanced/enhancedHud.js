@@ -71,6 +71,7 @@ import { getPref } from '../../systems/uiPrefs.js';   // PX30c: the port's own p
 import { t } from '../../systems/textManager.js';
 import { getRoadBlessingInfo } from '../../systems/apotheosis/apotheosisStage33.js';
 import { buildRoadIntelHudChip } from '../../systems/living/travelDirector.js';
+import { buildHotspotHudChip } from '../../systems/riskHotspots.js';
 import { getSanctumCommunionInfo } from '../../systems/apotheosis/apotheosisCult.js';
 import { getApotheosisApostasyInfo } from '../../systems/apotheosis/apotheosisStage2.js';
 import { hudRenown } from '../hud/hudRenown.js';   // RENOWN4: my own Renown, under the vitals
@@ -1786,7 +1787,17 @@ function drawStatus(vitals, opts, live = null) {
   const relicChips = esRelicHudChips(vitals, Math.floor(ownMinutes()));
   const conjChips = conjurationHudChips(vitals, Math.floor(ownMinutes()));
   const poisonChips = weaponPoisonHudChips(vitals);
-  const modChips = [...relicChips, ...conjChips, ...poisonChips, ...getModStatusChips()];
+  const hotspotChip = buildHotspotHudChip();
+  const hotspotModChip = hotspotChip ? [{
+    key: 'dff-risk-hotspot',
+    kind: hotspotChip.isCrisis ? 'danger' : 'warn',
+    name: hotspotChip.name,
+    foot: hotspotChip.foot,
+    blink: hotspotChip.blink,
+    say: hotspotChip.say,
+    glyph: 'blessing',
+  }] : [];
+  const modChips = [...hotspotModChip, ...relicChips, ...conjChips, ...poisonChips, ...getModStatusChips()];
   if (modChips.length) {
     all.unshift(...statusTiles({ modChips }));
   }

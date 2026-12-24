@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"Těžký nátah tohoto luku násobí poškození každ�
 stats.shot.pace,"Plné poškození"
 stats.shot.paceTip,"Výstřel dříve než takto po tom předchozím ztrácí 20 % a dalších 20 % za každý rychlý výstřel v řadě, až 80 %. Kruh u zaměřovače se plní, dokud tvůj další výstřel nezpůsobí plné poškození."
 stats.shot.paceValue,"výstřel každých {seconds} s"
+features.dffRiskHotspots.title,Ohniska nebezpečí
+features.dffRiskHotspots.note,"Přidává nebezpečné oblasti, epicentra krizí, biomové Kolosy a elitní Sály napříč Tamrielem. Imerzivní režim je odhaluje průzkumem, v hostincích, na vývěskách a z cestovních zvěstí."
+features.dffRiskHotspots.effect,Projeví se okamžitě.
+features.dffRiskHotspots.off,Vypnuto
+features.dffRiskHotspots.immersive,Imerzivní
+features.dffRiskHotspots.always,Vždy zobrazeno
+features.dffHotspotStrength.title,Síla ohnisek
+features.dffHotspotStrength.note,"Ovlivňuje zdraví, poškození a bonus hrozby nepřátel v aktivních ohniscích a jejich elitních Sálech."
+features.dffHotspotStrength.mild,Mírná (+0.5 / +1)
+features.dffHotspotStrength.standard,Standardní (+1 / +2)
+features.dffHotspotStrength.brutal,Brutální (+2 / +3)
+features.dffHotspotDensity.title,Hustota ohnisek
+features.dffHotspotDensity.note,Kolik dynamických ohnisek vzniká v každém lokálním sektoru 40x40 pixelů mapy aktuálního regionu.
+features.dffHotspotDensity.sparse,Řídká (1-2 / sektor)
+features.dffHotspotDensity.balanced,Vyvážená (2-4 / sektor)
+features.dffHotspotDensity.dense,Hustá (4-6 / sektor)
+features.dffHotspotRotation.title,Rotace ohnisek
+features.dffHotspotRotation.note,"Kolik herních dní zůstanou mírová dynamická ohniska na místě, než se v regionu přesunou."
+features.dffHotspotRotation.d3,3 dny
+features.dffHotspotRotation.d7,7 dní
+features.dffHotspotRotation.d14,14 dní
+features.dffHotspotRotation.d30,30 dní
+features.dffHotspotRotation.d90,90 dní
+hotspots.hud.foot,Úroveň {roman}
+hotspots.hud.crisisFoot,Krize · Úroveň {roman}
+hotspots.hud.aria,"Ohnisko nebezpečí: {name}, úroveň {roman}"
+hotspots.map.toggle,Ohniska (R)
+hotspots.map.tip,Zobrazit nebo skrýt objevená ohniska nebezpečí na mapě
+hotspots.map.keyTitle,Nebezpečí
+hotspots.talk.topicLabel,Nebezpečné kraje
+hotspots.talk.reply,Poutníci varují před {name} směrem {dir} — úroveň {roman}. Označil jsem to na mapě.
+hotspots.board.title,Varování zvědů: {name}
+hotspots.board.body,"Zvědové hlásí zvýšené nebezpečí u {name} ({dir}, úroveň {roman}). Cestujte ozbrojeni."
+hotspots.board.from,Místní hlídka
+hotspots.discover.log,Objeveno ohnisko nebezpečí: {name} (úroveň {roman})
+hotspots.hall.name,Elitní sál: {name}
+hotspots.hall.cleared,Elitní sál vyčištěn: {name}!
+hotspots.colossus.spawned,Poblíž se probouzí biomový Kolos: {name}!
+hotspots.colossus.defeated,Biomový Kolos poražen: {name}!
+hotspots.threat.1,"říká se, že cesty tam jsou drsnější než jinde v okolí"
+hotspots.threat.2,"i ozbrojené karavany si dvakrát rozmyslí, než tudy projedou"
+hotspots.threat.3,jen málokterý pocestný se odtamtud vrátí bez jizev
+hotspots.threat.4,"je to nejnebezpečnější končina, o jaké jsem kdy slyšel"
+hotspots.threat.crisis,celý kraj tam leží pod temným stínem
+hotspots.enter.1,Vzduch kolem {name} houstne. Měj ruku blízko oceli.
+hotspots.enter.2,"Vstupuješ do {name}. Zvěsti varují, že tu chodí něco horšího než bandité."
+hotspots.enter.3,Chlad se snáší na {name}. Jen odvážní či zoufalí tu zůstanou dlouho.
+hotspots.enter.4,Kráčíš po prokleté půdě {name}. Smrt číhá v každém stínu.
+hotspots.enter.crisis,Nad {name} visí těžká předtucha. Zkáza svírá tyto kraje.
+hotspots.hud.t1,Neklidná divočina
+hotspots.hud.t2,Nebezpečná půda
+hotspots.hud.t3,Obávané území
+hotspots.hud.t4,Prokletá země
+hotspots.hud.crisis,Sužovaný kraj
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Vypadám snad jako zvěd? Hlídkej si cesty sám.
+hotspots.npc.refuse.neutral,V poslední době jsem za hradbami neslyšel nic zvláštního.
+hotspots.npc.refuse.polite,"Obávám se, že o nebezpečí v divočině nic spolehlivého nevím, příteli. Zkus hostinského."
+hotspots.npc.mark,Lidé šeptem mluví o {name} směrem {dir} — {threat}. Nech mě to označit na tvé mapě.
+hotspots.npc.rumor,"Pokud pojedeš na {dir}, dej si pozor u {name} — {threat}. Na pergamenu to neukážu."
+hotspots.board.immersiveBody,Pocestní i zvědové varují před {name} směrem {dir} — {threat}. Měj čepel připravenou.
+hotspots.discover.immersiveLog,Na tvé mapě přibyla nová značka: {name}.
+hotspots.hall.immersiveName,Hluboká svatyně: {name}
+hotspots.hall.immersiveCleared,Temnota v {name} byla zlomena!
+hotspots.colossus.immersiveSpawned,Země se chvěje — {colossus} obchází {name}!
+hotspots.colossus.immersiveDefeated,Strážce {name} byl sražen k zemi!
+hotspots.npc.allKnown,"Zdá se, že už znáš každý temný kout těchto krajů, pocestný."

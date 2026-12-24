@@ -325,8 +325,41 @@ export function chapterGuide({ offline = false } = {}) {
 }
 
 /**
+ * Normalizes plain strings and RSC token objects (`{ type, text }`) into readable board paragraphs.
+ * @param {any} raw
+ * @returns {string[]}
+ */
+export function formatRumourInput(raw) {
+  if (!Array.isArray(raw) || !raw.length) return [];
+  const out = [];
+  let buf = '';
+  const flush = () => {
+    const s = buf.trim();
+    if (s) out.push(s);
+    buf = '';
+  };
+  for (const item of raw) {
+    if (typeof item === 'string') {
+      flush();
+      const s = item.trim();
+      if (s) out.push(s);
+      continue;
+    }
+    if (item && typeof item === 'object') {
+      if (typeof item.text === 'string') {
+        buf += item.text;
+      } else if (item.type === 'newLine' || item.type === 'newLineOffset' || item.type === 'justifyCenter') {
+        flush();
+      }
+    }
+  }
+  flush();
+  return out;
+}
+
+/**
  * The cards of a board, in the order they hang (the header's four arms, above). Pure over what the window is handed.
- * @param {{ town:{name:string}, rumour?:string[], bountyLine?:boolean, gate?:({subject:string, body:string}|null),
+ * @param {{ town:{name:string}, rumour?:any[], bountyLine?:boolean, gate?:({subject:string, body:string}|null),
  *   sd?:({subject:string, body:string}|null), board?:any, seenAt?:number|null }} o
  */
 export function noticeCards({
@@ -339,7 +372,7 @@ export function noticeCards({
   seenAt = null,
 }) {
   const cards = [];
-  const lines = (rumour ?? []).map((l) => String(l ?? '').trim()).filter(Boolean);
+  const lines = formatRumourInput(rumour);
   if (lines.length)
     cards.push({ key: 'rumour', seal: 'town', subject: `News of ${town.name || 'the town'}`, body: lines.join('\n') });
   if (bountyLine) cards.push({ key: 'bounty', seal: 'bounty', subject: 'Bounties', body: BOUNTY_BOARD_LINE });
@@ -396,6 +429,7 @@ function injectSkin(doc = document) {
  *   offline?: boolean,
  *   rumour?: string[], bountyLine?: boolean, gate?: () => ({subject:string, body:string}|null),
  *   sd?: () => ({subject:string, body:string}|null),
+ *   hotspotWarning?: () => any,
  *   book: any,
  *   answer?: (note: any) => ({ ok: boolean, text?: string } | void),
  *   character?: () => (string|null),
@@ -1647,6 +1681,11 @@ export function mountNoticeBoard(host, deps) {
     if (c.isNew) foot.append(el('span', 'notice-new', 'new'));
     li.append(foot, el('span', 'notice-seal', ''));
     const open = () => {
+      try {
+        c.onOpen?.();
+      } catch {
+        /* optional card open hook */
+      }
       reading = c;
       view = 'read';
       word = null;
@@ -1686,6 +1725,8 @@ export function mountNoticeBoard(host, deps) {
       board,
       seenAt: seenAtOpen,
     }); // SD2c: a found Super dungeon's card among the news, as the gate's
+    const hsWarn = deps.hotspotWarning?.() ?? null;
+    if (hsWarn) cards.push(hsWarn);
     const news = cards.filter((c) => !c.note),
       notes = cards.filter((c) => c.note);
     if (news.length) body.append(sectionHead(BOARD_WORDS.news), gridOf(news));
@@ -1756,6 +1797,11 @@ export function mountNoticeBoard(host, deps) {
     li.append(el('h4', null, `<${n.guild.tag}> ${n.guild.name}`), el('p', 'notice-snippet', n.subject));
     li.append(el('div', 'notice-foot', `- ${n.from}`), el('span', 'notice-seal', ''));
     const open = () => {
+      try {
+        c.onOpen?.();
+      } catch {
+        /* optional card open hook */
+      }
       reading = c;
       view = 'read';
       word = null;

@@ -12955,3 +12955,70 @@ stats.breakdown.drawTip,"Denne bues tunge træk ganger skaden fra hvert skud."
 stats.shot.pace,"Fuld skade"
 stats.shot.paceTip,"Et skud tidligere end dette efter dit sidste mister 20 %, og 20 % mere for hvert hurtigt skud i træk, op til 80 %. Ringen ved sigtekornet fyldes, til dit næste skud gør fuld skade."
 stats.shot.paceValue,"ét skud pr. {seconds} s"
+features.dffRiskHotspots.title,Farezoner
+features.dffRiskHotspots.note,"Tilføjer farlige områder, krisecentre, biomkolosser og elitehaller i hele Tamriel. Fordybelsestilstand afslører dem via udforskning, kroer, opslagstavler og vejrygter."
+features.dffRiskHotspots.effect,Træder i kraft med det samme.
+features.dffRiskHotspots.off,Fra
+features.dffRiskHotspots.immersive,Fordybende
+features.dffRiskHotspots.always,Altid vist
+features.dffHotspotStrength.title,Zonestyrke
+features.dffHotspotStrength.note,"Styrer fjenders helbred, skade og trusselsbonus i aktive farezoner og elitehaller."
+features.dffHotspotStrength.mild,Mild (+0.5 / +1)
+features.dffHotspotStrength.standard,Standard (+1 / +2)
+features.dffHotspotStrength.brutal,Brutal (+2 / +3)
+features.dffHotspotDensity.title,Zonetæthed
+features.dffHotspotDensity.note,Hvor mange dynamiske farezoner der opstår pr. lokal 40x40 kortpixelsektor i din nuværende region.
+features.dffHotspotDensity.sparse,Sparsom (1-2 / sektor)
+features.dffHotspotDensity.balanced,Afbalanceret (2-4 / sektor)
+features.dffHotspotDensity.dense,Tæt (4-6 / sektor)
+features.dffHotspotRotation.title,Zonerotation
+features.dffHotspotRotation.note,Hvor mange spildage fredelige dynamiske zoner forbliver før de flytter sig i din nuværende region.
+features.dffHotspotRotation.d3,3 dage
+features.dffHotspotRotation.d7,7 dage
+features.dffHotspotRotation.d14,14 dage
+features.dffHotspotRotation.d30,30 dage
+features.dffHotspotRotation.d90,90 dage
+hotspots.hud.foot,Niveau {roman}
+hotspots.hud.crisisFoot,Krise · Niveau {roman}
+hotspots.hud.aria,"Farezone: {name}, niveau {roman}"
+hotspots.map.toggle,Zoner (R)
+hotspots.map.tip,Vis eller skjul opdagede farezoner på kortet
+hotspots.map.keyTitle,Fare
+hotspots.talk.topicLabel,Farlige egne
+hotspots.talk.reply,Rejsende advarer om {name} mod {dir} — niveau {roman}. Jeg har markeret det på kortet.
+hotspots.board.title,Spejderadvarsel: {name}
+hotspots.board.body,"Spejdere melder om øget fare ved {name} ({dir}, niveau {roman}). Rejs bevæbnet."
+hotspots.board.from,Lokal vagt
+hotspots.discover.log,Opdaget farezone: {name} (niveau {roman})
+hotspots.hall.name,Elitehal: {name}
+hotspots.hall.cleared,Elitehal ryddet: {name}!
+hotspots.colossus.spawned,En biomkolos rører på sig nær: {name}!
+hotspots.colossus.defeated,Biomkolos besejret: {name}!
+hotspots.threat.1,"folk siger, at vejene der er mere barske end normalt heromkring"
+hotspots.threat.2,"selv bevæbnede karavaner tænker sig om to gange, før de krydser der"
+hotspots.threat.3,få rejsende vender tilbage fra de egne uden ar
+hotspots.threat.4,"det er den mest dødbringende strækning, jeg nogensinde har hørt om"
+hotspots.threat.crisis,hele egnen ligger under en mørk skygge der
+hotspots.enter.1,Luften bliver anspændt nær {name}. Hold hånden tæt på stålet.
+hotspots.enter.2,"Du træder ind i {name}. Historier advarer om, at værre end banditter går her."
+hotspots.enter.3,En kulde lægger sig over {name}. Kun de modige eller desperate bliver længe.
+hotspots.enter.4,Du betræder {name}s forbandede jord. Døden lurer i enhver skygge.
+hotspots.enter.crisis,En tung uro hviler over {name}. Ulykke har ramt disse egne.
+hotspots.hud.t1,Uroligt vildnis
+hotspots.hud.t2,Farlig grund
+hotspots.hud.t3,Frygtet område
+hotspots.hud.t4,Forbandet jord
+hotspots.hud.crisis,Plaget land
+hotspots.hud.immersiveAria,{name} — {label}
+hotspots.npc.refuse.rude,Ligner jeg en spejder? Hold selv øje med vejene.
+hotspots.npc.refuse.neutral,Jeg har ikke hørt noget nævneværdigt uden for murene på det seneste.
+hotspots.npc.refuse.polite,"Jeg er bange for, at jeg ikke har pålidelige nyheder om fare derude, ven. Prøv en kroejer."
+hotspots.npc.mark,Folk hvisker om {name} mod {dir} — {threat}. Lad mig sætte et mærke på dit kort.
+hotspots.npc.rumor,"Hvis du rider mod {dir}, så pas på nær {name} — {threat}. Jeg kan ikke pege på det på pergament."
+hotspots.board.immersiveBody,Rejsende og spejdere advarer om {name} mod {dir} — {threat}. Hold klingen klar.
+hotspots.discover.immersiveLog,Dit kort har fået et nyt mærke: {name}.
+hotspots.hall.immersiveName,Dybe helligdom i {name}
+hotspots.hall.immersiveCleared,Mørket i {name} er blevet brudt!
+hotspots.colossus.immersiveSpawned,Jorden skælver — {colossus} hærger {name}!
+hotspots.colossus.immersiveDefeated,Vogteren af {name} er blevet fældet!
+hotspots.npc.allKnown,"Det lyder som om, du allerede kender hver en mørk krog af disse egne, rejsende."
