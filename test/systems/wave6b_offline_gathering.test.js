@@ -16,6 +16,7 @@ import { motherlodeOre } from '../../src/net/motherlodeLaw.js';
 import { oreMapTip } from '../../src/ui/oreMapTip.js';
 import { MINING_GROUND_LINE, MINING_SURVEYOR_LINE } from '../../src/ui/professions/profPages.js';
 import { GATHER_TOPS } from '../../src/ui/professions/craftHall.js';
+import { SURVEYOR, specOf } from '../../src/net/professionLaw.js';
 
 const MORROWIND = regionOfTheatre(4);
 const HIGH_ROCK = regionOfTheatre(1);
@@ -79,6 +80,9 @@ test('wave 6B oreMapTip & profPages have zero online/witness/player text', () =>
 
   assert.doesNotMatch(MINING_GROUND_LINE, /witness|player|account/i);
   assert.doesNotMatch(MINING_SURVEYOR_LINE, /witness|player|account/i);
+  const specText = specOf('mining', 100, SURVEYOR)?.text ?? '';
+  assert.match(specText, /twice as often/i);
+  assert.doesNotMatch(specText, /witness|other players/i);
 });
 
 test('wave 6B motherlodeOre, regionWritTable, and craftHall GATHER_TOPS use regional tables', () => {
