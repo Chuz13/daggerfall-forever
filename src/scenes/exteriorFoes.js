@@ -54,7 +54,7 @@ import { combatStanding, foeShare, progressionScaling, wildernessShare, placeVet
 import { heroThreatOf } from '../systems/heroThreat.js';   // BAL11: the hero's threat
 import { applyCombatLethality } from '../systems/combatLethality.js';
 import { regionRiskProfile, applyRegionRiskToFoe } from '../systems/regionRisk.js';
-import { applyHotspotRiskToFoe } from '../systems/riskHotspots.js';
+import { applyHotspotRiskToFoe, getActiveHotspotHud } from '../systems/riskHotspots.js';
 import { isNight } from '../world/worldClock.js';   // SOFTCAP5: the wilds' night share   // AUDIT WATCH1 A1: the watch's own puppet allowance
 import { MobileUnit, MOBILE_DAEDRA_SEDUCER, SeducerTransformBehaviour } from '../characters/mobile/mobileUnit.js';   // A5: the Seducer transform pair + its trigger
 import { spawnEnemyLoot, hasBowAttack, backstabChanceOf, zeroDamageHitSound, enemyMissSound, enemyAttackVoice, enemyPainVoice, playEnemyVoiceClip, playerAttackGrunt, tickEnemySound, playEnemyClip, tryLanguagePacification, applyDamageToNonPlayer, windupDoor, tellCues, takeAimedShot, aimedDirection, aimedArrowMeta, landBlowEffect } from './hostCombat.js';   // C2-slice (combat-9/17); MT-ii: the foe-vs-foe payload; TELL1: the poise door
@@ -570,7 +570,8 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         }
         applyCombatLethality(entity, { online: _online });
         applyRegionRiskToFoe(entity, _regIdx, { online: _online });
-        if (hotspot && !questBehaviour) applyHotspotRiskToFoe(entity, hotspot, { online: _online });
+        const _activeHs = hotspot ?? (!inLocation() ? getActiveHotspotHud() : null);
+        if (_activeHs && !questBehaviour) applyHotspotRiskToFoe(entity, _activeHs, { online: _online });
         if (hotspotColossus) {
           entity.hotspotColossus = true;
           entity.hotspotId = hotspotColossus.id;
