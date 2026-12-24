@@ -259,6 +259,7 @@ const BANK_BY_RACE = Object.freeze({
   WoodElf: BANK_TYPES.WoodElf,
   Khajiit: BANK_TYPES.Khajiit,
   Argonian: BANK_TYPES.Imperial,
+  Imperial: BANK_TYPES.Imperial,
 });
 export const getNameBank = (raceKey) => BANK_BY_RACE[raceKey] ?? BANK_TYPES.Breton;
 

@@ -13,6 +13,7 @@ import { showWord } from '../ui/hitNumbers.js';
 import { t } from '../systems/textManager.js';
 import { triggerHitstop, triggerSlowMo } from './combatFeel.js';
 import { maxFatigue } from '../systems/statMods.js';
+import { racialBlockFatigueMult } from '../systems/racialOverhaulData.js';
 import { isTacticalConsuming } from './tacticalConsume.js';
 import { crosshairCentreY } from '../ui/hud/hudCrosshair.js';
 import { multiply } from '../world/mat4.js';
@@ -262,7 +263,7 @@ export function stepActiveBlock(dt, {
 
         if (freshAttack && _state.shoveCooldown <= 0 && entity) {
           const maxF = entityMaxFatigue(entity);
-          const cost = Math.max(1, Math.round(maxF * profile.shoveShare));
+          const cost = Math.max(1, Math.round(maxF * profile.shoveShare * racialBlockFatigueMult(entity)));
           if ((Number(entity.fatigue) || 0) >= cost * 0.5) {
             entity.fatigue = Math.max(0, (Number(entity.fatigue) || 0) - cost);
             _state.shoveCooldown = SHOVE_COOLDOWN_S;
@@ -568,7 +569,7 @@ export function resolveIncomingBlock({
   const maxF = entityMaxFatigue(playerEntity);
   const maxHp = Math.max(15, Number(playerEntity.maxHealth) || 60);
   const dmgRatio = Math.min(1.5, Math.max(0.12, damage / maxHp));
-  const fatigueCost = Math.max(1, Math.round(maxF * profile.fatigueScale * (0.65 + dmgRatio) * (rear ? 2 : 1)));
+  const fatigueCost = Math.max(1, Math.round(maxF * profile.fatigueScale * (0.65 + dmgRatio) * (rear ? 2 : 1) * racialBlockFatigueMult(playerEntity)));
   const currentFat = Number(playerEntity.fatigue) || 0;
 
   if (currentFat <= fatigueCost) {

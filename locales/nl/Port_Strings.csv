@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,De gangen hier zijn verschoven sinds je je merkteken 
 ore.tip.mainSource,Belangrijkste bron van {ores}
 ore.tip.rare,Zeldzame aders: {ores}
 ore.tip.rich,{land}: {n}× zoveel aders
+race.imperial.name,Keizerlijke
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Keizerlijken komen uit Cyrodiil, het kosmopolitische hart van het Tamrielische Keizerrijk."
+chargen.race.imperial.people,"Je behoort tot een gedisciplineerd, welbespraakt volk dat bekendstaat om scherpzinnige diplomaten, rijke kooplieden en standvastige soldaten van het Keizerlijk Legioen."
+chargen.race.imperial.gifts,"Keizerlijken vechten met geoefende zwaard-en-schilddiscipline, blinken uit in handel en overreding en genieten brede gunst in beschaafde landen."
+chargen.race.imperial.ask,Wordt jouw personage een Keizerlijke?
+race.overhaul.desc.Imperial,"Favoriete wapens: Lang zwaard & slagwapen (treffer & schade naar niveau). +10 Persoonlijkheid, +5 Geluk. +10 Handel & Etiquette, +5 Straatwijsheid, +10 aanzien bij Kooplieden & Adel / +5 Burgers. Legioendiscipline (met schild): +6 Pantser op alle delen, -25% blok- & duwvermoeidheid, -25% wankelduur."

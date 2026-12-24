@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,自你设下印记以来，这里的通道已然移�
 ore.tip.mainSource,{ores}的主要产地
 ore.tip.rare,稀有矿脉：{ores}
 ore.tip.rich,{land}：矿脉数量为{n}倍
+race.imperial.name,帝国人
+race.imperial.home,赛瑞迪尔
+chargen.race.imperial.home,帝国人来自赛瑞迪尔——泰姆瑞尔帝国四海汇聚的心脏地带。
+chargen.race.imperial.people,你属于一个严明而善辩的民族，以精明的外交官、富有的商人和帝国军团坚毅的士兵闻名。
+chargen.race.imperial.gifts,帝国人擅长娴熟的剑盾纪律作战，精于贸易与游说，在文明之地广受青睐。
+chargen.race.imperial.ask,你的角色要成为帝国人吗？
+race.overhaul.desc.Imperial,擅长武器：长刃与钝器（命中与伤害随等级提升）。魅力+10、幸运+5。经商与礼仪+10、街头常识+5、商人及贵族声望+10／平民+5。军团纪律（持盾时）：全部位护甲+6、格挡与推击耐力消耗-25%、硬直时间-25%。

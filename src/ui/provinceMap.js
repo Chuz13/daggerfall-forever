@@ -349,15 +349,17 @@ export function traceProvinces(bmp, { picture = null, palette = null } = {}) {
     });
   }
 
-  // The Imperial Province, INERT: it is not a homeland and cannot be
-  // chosen, and a map that omitted it would show a continent with a
-  // hole in the middle. Absent the painting it is simply not there -
-  // one region short is honest; an invented coastline is not.
+  // The Imperial Province, now a playable homeland (Cyrodiil). Absent the
+  // painting it is simply not there - one region short is honest; an invented
+  // coastline is not.
   const inland = inlandRemainder(data, w, h, picture, palette);
-  if (inland) {
+  if (inland && !out.some((r) => r.key === 'Imperial')) {
     const [lx, ly, clearance] = labelPoint(inland.mask, w, h);
     out.unshift({
-      ...INERT_REGION,
+      id: RACES.Imperial,
+      key: 'Imperial',
+      name: PROVINCE_NAMES.Imperial,
+      people: raceDisplayName('Imperial'),
       d: traceMask(inland.mask, w, h),
       label: [lx, ly],
       clearance,

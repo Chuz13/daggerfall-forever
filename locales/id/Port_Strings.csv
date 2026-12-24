@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,Lorong-lorong di sini telah bergeser sejak kau menaru
 ore.tip.mainSource,Sumber utama {ores}
 ore.tip.rare,Urat langka: {ores}
 ore.tip.rich,{land}: urat {n} kali lipat
+race.imperial.name,Imperial
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Kaum Imperial berasal dari Cyrodiil, jantung kosmopolitan Kekaisaran Tamriel."
+chargen.race.imperial.people,"Anda adalah bagian dari bangsa yang disiplin dan pandai berbicara, terkenal sebagai diplomat ulung, pedagang kaya, dan prajurit tangguh Legiun Kekaisaran."
+chargen.race.imperial.gifts,"Kaum Imperial bertarung dengan disiplin pedang dan perisai yang terlatih, unggul dalam dagang dan persuasi, serta disukai di negeri-negeri beradab."
+chargen.race.imperial.ask,Apakah karakter Anda seorang Imperial?
+race.overhaul.desc.Imperial,"Senjata favorit: Pedang Panjang & Senjata Tumpul (Hit & Damage mengikuti level). +10 Kepribadian, +5 Keberuntungan. +10 Dagang & Etiket, +5 Kecerdikan Jalanan, reputasi +10 Pedagang & Bangsawan / +5 Rakyat Jelata. Disiplin Legiun (dengan perisai): +6 Armor di semua bagian, -25% biaya Fatigue tangkisan & dorongan, -25% durasi terhuyung."

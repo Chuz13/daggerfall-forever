@@ -338,6 +338,15 @@ export function pcaaoRacialModifiers(attacker, weapon, player) {
           mods.toHitMod = int(S('strength') / 25) + int(S('endurance') / 33) + int(S('luck') / 33);
         }
         break;
+      case RACES.Imperial:
+        if (ws === SKILLS.LongBlade) {
+          mods.damageMod = int(S('agility') / 33) + int(S('strength') / 50);
+          mods.toHitMod = int(S('agility') / 33) + int(S('strength') / 50) + int(S('luck') / 33);
+        } else if (ws === SKILLS.BluntWeapon) {
+          mods.damageMod = int(S('strength') / 25) + int(S('endurance') / 33);
+          mods.toHitMod = int(S('strength') / 33) + int(S('endurance') / 33) + int(S('luck') / 33);
+        }
+        break;
       case RACES.Redguard:
         if (ws === SKILLS.LongBlade) {
           mods.damageMod = int(S('agility') / 33) + int(S('strength') / 50);

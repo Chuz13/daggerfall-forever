@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,印を刻んだときから通路が変わってい�
 ore.tip.mainSource,{ores}の主な産地
 ore.tip.rare,希少な鉱脈：{ores}
 ore.tip.rich,{land}：鉱脈が{n}倍
+race.imperial.name,インペリアル
+race.imperial.home,シロディール
+chargen.race.imperial.home,インペリアルはタムリエル帝国の国際都市が集う中心地、シロディールの出身です。
+chargen.race.imperial.people,あなたは規律正しく弁の立つ民族の一員であり、抜け目のない外交官、裕福な商人、そして帝国軍団の頼もしい兵士として知られています。
+chargen.race.imperial.gifts,インペリアルは鍛えられた剣と盾の戦術に長け、商才と話術に優れ、文明圏で幅広い好意を得ています。
+chargen.race.imperial.ask,キャラクターをインペリアルにしますか？
+race.overhaul.desc.Imperial,得意武器：長剣と鈍器（レベルに応じた命中・ダメージ）。魅力+10、運+5。商才・礼儀作法+10、裏社会知識+5、商人・貴族の評判+10／平民+5。軍団の規律（盾装備時）：全部位防御+6、防御・押し返しの疲労消費-25%、よろめき時間-25%。

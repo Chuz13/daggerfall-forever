@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,"Gangene her har flyttet sig, siden du satte dit mær
 ore.tip.mainSource,Hovedkilde til {ores}
 ore.tip.rare,Sjældne årer: {ores}
 ore.tip.rich,{land}: {n} gange så mange årer
+race.imperial.name,Kejserlig
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Kejserlige stammer fra Cyrodiil, det kosmopolitiske hjerte i det tamrielske kejserrige."
+chargen.race.imperial.people,"Du tilhører et disciplineret, veltalende folk, kendt som skarpe diplomater, velhavende købmænd og standhaftige soldater i den kejserlige legion."
+chargen.race.imperial.gifts,"Kejserlige kæmper med øvet sværd-og-skjold-disciplin, udmærker sig i handel og overtalelse og nyder bred velvilje i civiliserede lande."
+chargen.race.imperial.ask,Skal din figur være en Kejserlig?
+race.overhaul.desc.Imperial,"Foretrukne våben: Langt sværd & stumpvåben (niveau-skaleret træf & skade). +10 Personlighed, +5 Held. +10 Handel & Etikette, +5 Gadesmarthed, +10 Købmænd & Adel / +5 Almue-anseelse. Legionens disciplin (med skjold): +6 Rustning på alle kropsdele, -25% blok- & skub-udmattelse, -25% rystelsesvarighed."

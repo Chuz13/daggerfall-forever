@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,自你設下印記以來，這裡的通道已然移�
 ore.tip.mainSource,{ores}的主要產地
 ore.tip.rare,稀有礦脈：{ores}
 ore.tip.rich,{land}：礦脈數量為{n}倍
+race.imperial.name,帝國人
+race.imperial.home,賽瑞迪爾
+chargen.race.imperial.home,帝國人來自賽瑞迪爾——泰姆瑞爾帝國四海匯聚的心臟地帶。
+chargen.race.imperial.people,你屬於一個嚴明而善辯的民族，以精明的外交官、富有的商人和帝國軍團堅毅的士兵聞名。
+chargen.race.imperial.gifts,帝國人擅長嫻熟的劍盾紀律作戰，精於貿易與遊說，在文明之地廣受青睞。
+chargen.race.imperial.ask,你的角色要成為帝國人嗎？
+race.overhaul.desc.Imperial,擅長武器：長刃與鈍器（命中與傷害隨等級提升）。魅力+10、幸運+5。經商與禮儀+10、街頭常識+5、商人及貴族聲望+10／平民+5。軍團紀律（持盾時）：全部位護甲+6、格擋與推擊耐力消耗-25%、硬直時間-25%。

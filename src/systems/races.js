@@ -41,6 +41,7 @@ export const RACES = Object.freeze({
   Khajiit: 7,
   Argonian: 8,
   Orc: 12,
+  Imperial: 13,
 });
 
 /** The races Daggerfall itself offers, in its own order: every table
@@ -68,6 +69,7 @@ const MORPHOLOGY_OF = Object.freeze({
   Khajiit: 'Khajiit',
   Argonian: 'Argonian',
   Orc: 'Human',
+  Imperial: 'Human',
 });
 
 export const FACES_PER_RACE = 10; // records in each FACE*.CIF
@@ -86,6 +88,7 @@ const DESCRIPTION_ID = Object.freeze({
   Khajiit: 2001,
   Argonian: 2004,
   Orc: null,
+  Imperial: null,
 });
 const CLIP_ID = Object.freeze({
   Breton: 209,
@@ -97,6 +100,7 @@ const CLIP_ID = Object.freeze({
   Khajiit: 215,
   Argonian: 216,
   Orc: null,
+  Imperial: null,
 });
 
 /** AUDIT 18: the four RACIAL EFFECT-FLAG fields (RaceTemplate.cs:38-42)
@@ -129,6 +133,14 @@ const RACE_EFFECT_FLAGS = Object.freeze({
  *  builds them under the scheme's names) before the Orsinium backdrop. */
 const ART_OVERRIDES = Object.freeze({
   Orc: { background: 'SCBG02I0.IMG', vampireHeads: 'VAMP08I0.CIF' },
+  Imperial: {
+    background: 'SCBG00I0.IMG',
+    bodyMale: Object.freeze(['BODY00I0.IMG', 'BODY00I1.IMG']),
+    bodyFemale: Object.freeze(['BODY10I0.IMG', 'BODY10I1.IMG']),
+    headsMale: 'FACE00I0.CIF',
+    headsFemale: 'FACE10I0.CIF',
+    vampireHeads: 'VAMP00I0.CIF',
+  },
 });
 
 /** Daggerfall's vampire heads: one file, a head for each race and gender. */
@@ -136,11 +148,12 @@ const VAMPIRE_HEADS = 'VAMP00I0.CIF';
 
 /** The Daggerfall race whose voice and per-race classic records (pain cries, the vampire's head) a race Daggerfall
  *  lacks borrows. */
-const CLASSIC_STAND_IN = Object.freeze({ Orc: 'Redguard' });
+const CLASSIC_STAND_IN = Object.freeze({ Orc: 'Redguard', Imperial: 'Breton' });
 
 const two = (n) => String(n).padStart(2, '0');
-const build = (key, artIndex) =>
-  Object.freeze({
+const build = (key, artIndex) => {
+  const override = ART_OVERRIDES[key];
+  return Object.freeze({
     key,
     name: key.replace(/([a-z])([A-Z])/g, '$1 $2'), // DarkElf -> "Dark Elf"
     id: RACES[key],
@@ -150,12 +163,12 @@ const build = (key, artIndex) =>
     clipId: CLIP_ID[key],
     morphology: MORPHOLOGY_OF[key],
     morphologyIndex: BODY_MORPHOLOGY[MORPHOLOGY_OF[key]],
-    background: ART_OVERRIDES[key]?.background ?? `SCBG${two(artIndex)}I0.IMG`,
-    bodyMale: Object.freeze([`BODY${two(artIndex)}I0.IMG`, `BODY${two(artIndex)}I1.IMG`]),
-    bodyFemale: Object.freeze([`BODY1${artIndex}I0.IMG`, `BODY1${artIndex}I1.IMG`]),
-    headsMale: `FACE${two(artIndex)}I0.CIF`,
-    headsFemale: `FACE1${artIndex}I0.CIF`,
-    vampireHeads: ART_OVERRIDES[key]?.vampireHeads ?? VAMPIRE_HEADS,
+    background: override?.background ?? `SCBG${two(artIndex)}I0.IMG`,
+    bodyMale: override?.bodyMale ?? Object.freeze([`BODY${two(artIndex)}I0.IMG`, `BODY${two(artIndex)}I1.IMG`]),
+    bodyFemale: override?.bodyFemale ?? Object.freeze([`BODY1${artIndex}I0.IMG`, `BODY1${artIndex}I1.IMG`]),
+    headsMale: override?.headsMale ?? `FACE${two(artIndex)}I0.CIF`,
+    headsFemale: override?.headsFemale ?? `FACE1${artIndex}I0.CIF`,
+    vampireHeads: override?.vampireHeads ?? VAMPIRE_HEADS,
     resistanceFlags: 0,
     immunityFlags: 0,
     lowToleranceFlags: 0,
@@ -163,6 +176,7 @@ const build = (key, artIndex) =>
     specialAbilities: 0,
     ...RACE_EFFECT_FLAGS[key],
   });
+};
 
 export const RACE_TEMPLATES = Object.freeze(Object.keys(RACES).map((key, i) => build(key, i)));
 

@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,"Käytävät täällä ovat siirtyneet sen jälkeen, 
 ore.tip.mainSource,Pääasiallinen lähde: {ores}
 ore.tip.rare,Harvinaiset suonet: {ores}
 ore.tip.rich,{land}: {n}× enemmän suonia
+race.imperial.name,Keisarillinen
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Keisarilliset ovat kotoisin Cyrodiilista, Tamrielin keisarikunnan kosmopoliittisesta sydänmaasta."
+chargen.race.imperial.people,"Kuulut kurinalaiseen ja sanavalmiiseen kansaan, joka tunnetaan ovelina diplomaatteina, varakkaina kauppiaina ja Keisarillisen legioonan lujina sotilaina."
+chargen.race.imperial.gifts,"Keisarilliset taistelevat harjaantuneella miekka- ja kilpikurilla, loistavat kaupankäynnissä ja suostuttelussa ja nauttivat laajaa suosiota sivistyneillä mailla."
+chargen.race.imperial.ask,Tuleeko hahmostasi keisarillinen?
+race.overhaul.desc.Imperial,"Suosiaseet: Pitkä terä ja tylpät aseet (tason mukaan skaalautuva osuma ja vahinko). +10 Persoonallisuus, +5 Onni. +10 Kaupankäynti ja Etiketti, +5 Katutaito, +10 maine Kauppiailla ja Aatelilla / +5 Tavallisella kansalla. Legioonan kuri (kilven kanssa): +6 Panssari joka osaan, -25% torjunta- ja työntöväsymys, -25% horjumisen kesto."

@@ -19,6 +19,8 @@ import {
   racialRestSpMult,
   racialNightVisionBoost,
   racialStaggerDurationMult,
+  racialBlockFatigueMult,
+  isImperialShieldStance,
 } from '../racialOverhaulData.js';
 import { isSpellswordStance, recalcEntityForRacialToggle } from '../racialOverhaul.js';
 import { savingChance, ELEMENTS, EFFECT_FLAGS } from '../spellcast.js';
@@ -124,6 +126,8 @@ export function auditRacialOverhaulState(entity) {
     restSpRate: spellPointRecoveryRate(entity),
     nightVisionBoost: racialNightVisionBoost(entity),
     staggerDurationMult: racialStaggerDurationMult(entity),
+    blockFatigueMult: racialBlockFatigueMult(entity),
+    imperialShieldStance: isImperialShieldStance(entity),
     spellswordStance: isSpellswordStance(entity),
     spellPowerDestr: spellPowerMult(entity, { isPlayer: false }, { school: SKILLS.Destruction }),
     castRate: castRate(entity),
@@ -175,6 +179,9 @@ export function auditRacialOverhaulState(entity) {
       anomalies.push('reaction_mods_drift');
     }
     if (overhaulEnabled && entity.raceId === RACES.Orc && (standingBreakdown.racialGroups?.[0] !== -5 || standingBreakdown.racialGroups?.[1] !== -10 || standingBreakdown.racialGroups?.[3] !== -10)) {
+      anomalies.push('reaction_mods_drift');
+    }
+    if (overhaulEnabled && entity.raceId === RACES.Imperial && (standingBreakdown.racialGroups?.[0] !== 5 || standingBreakdown.racialGroups?.[1] !== 10 || standingBreakdown.racialGroups?.[3] !== 10)) {
       anomalies.push('reaction_mods_drift');
     }
     // Verify Nord Frost / Argonian Disease / Dark Elf Fire cap at <=95% and do not falsely report immune: true.
@@ -335,7 +342,10 @@ export function verifyRacialSaveRoundTrip(entity) {
     const orcRacialBad = copy.raceId === RACES.Orc && (
       expectedStanding.racialGroups?.[0] !== -5 || expectedStanding.racialGroups?.[1] !== -10 || expectedStanding.racialGroups?.[3] !== -10
     );
-    if (reactionStacked || bretonRacialBad || orcRacialBad) {
+    const imperialRacialBad = copy.raceId === RACES.Imperial && (
+      expectedStanding.racialGroups?.[0] !== 5 || expectedStanding.racialGroups?.[1] !== 10 || expectedStanding.racialGroups?.[3] !== 10
+    );
+    if (reactionStacked || bretonRacialBad || orcRacialBad || imperialRacialBad) {
       anomalies.push('save_roundtrip_reaction_stack');
     }
     if (Math.abs((tOn.maxHealth ?? 0) - (copy.maxHealth ?? 0)) > 1 || Math.abs((tOn.maxMagicka ?? 0) - (copy.maxMagicka ?? 0)) > 1) {

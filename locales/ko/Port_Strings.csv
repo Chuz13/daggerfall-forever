@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,표식을 남긴 이후로 이곳의 통로가 달라
 ore.tip.mainSource,{ores}의 주산지
 ore.tip.rare,희귀 광맥: {ores}
 ore.tip.rich,{land}: 광맥 {n}배
+race.imperial.name,임페리얼
+race.imperial.home,시로딜
+chargen.race.imperial.home,임페리얼은 탐리엘 제국의 개방적인 중심지 시로딜 출신입니다.
+chargen.race.imperial.people,"당신은 절제되고 언변이 뛰어난 민족의 일원으로, 노련한 외교관과 부유한 상인, 제국 군단의 든든한 병사들로 이름나 있습니다."
+chargen.race.imperial.gifts,"임페리얼은 숙련된 검과 방패의 전술로 싸우며, 거래와 설득에 뛰어나고 문명화된 땅 어디서나 폭넓은 호의를 얻습니다."
+chargen.race.imperial.ask,임페리얼로 캐릭터를 생성하시겠습니까?
+race.overhaul.desc.Imperial,"선호 무기: 장검 및 둔기(레벨 비례 명중 및 피해). 매력 +10, 운 +5. 상술·예절 +10, 뒷골목 지식 +5, 상인·귀족 평판 +10 / 평민 +5. 군단의 규율(방패 착용 시): 모든 부위 방어도 +6, 방어·밀치기 피로 소모 -25%, 경직 시간 -25%."

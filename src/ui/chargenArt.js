@@ -39,7 +39,7 @@ import { DFPalette } from '../formats/dfPalette.js';   // U18: CHGN00I0's own pa
 import { TextRsc } from '../formats/textRsc.js';   // U11: the race description
 import { generateBackstory } from '../systems/biography.js';   // U13
 import { raceDescriptionRows } from '../systems/raceDescription.js';
-import { MAP_W, MAP_H, ORSINIUM_LABEL, pointInOrsinium } from './provinceMap.js';
+import { MAP_W, MAP_H, ORSINIUM_LABEL, pointInOrsinium, inlandRemainder } from './provinceMap.js';
 import { raceByKey } from '../systems/races.js';
 import { bitmapToColor32, toScreenOrder } from '../formats/color32Order.js';   // PORTRAIT3D: toScreenOrder - a head's picture is top-down
 import { drawImg, drawRect, shadowText, DEFAULT_TEXT_COLOR, DEFAULT_SHADOW_COLOR, SCREEN_DIM } from './native/nativePanel.js';
@@ -438,7 +438,12 @@ export async function preloadChargenArt(deps) {
     let smallFont = null;
     try { smallFont = makeFont(deps.renderer, new FntFile().load(await deps.fetchBytes('FONT0002.FNT')), 'FONT0002'); }
     catch (e) { console.warn('[chargen] FONT0002.FNT unavailable; the advantages window falls back to the default font', e); }
-    _art = { imgs, picker, textRsc, questions, smallFont };
+    const tmapBmp = imgs.get('TMAP00I0.IMG')?.bmp ?? null;
+    const palFn = deps.palette ? (i) => { const c = deps.palette.get(i); return [c.r, c.g, c.b]; } : null;
+    const imperialMask = tmapBmp && picker
+      ? (inlandRemainder(picker.data, picker.width, picker.height, tmapBmp, palFn)?.mask ?? null)
+      : null;
+    _art = { imgs, picker, imperialMask, textRsc, questions, smallFont };
     _deps = deps;
   } catch (e) { console.warn('[chargen] CHAR0*/PICK00/TMAP00 art unavailable; the interim text panels stand in', e); }
 }
@@ -452,18 +457,19 @@ export const chargenPickerBitmap = () => _art?.picker ?? null;
 
 /** TAMRIEL2's index at a native point -> the race there, or null
  *  (CreateCharRaceSelect.cs:93-102 verbatim). */
-export const raceAtProvince = (vx, vy) => raceAtPickerPoint(_art?.picker ?? null, vx, vy);
+export const raceAtProvince = (vx, vy) => raceAtPickerPoint(_art?.picker ?? null, vx, vy, _art?.imperialMask ?? null);
 
 /** The law itself, over any DFBitmap ({ width, height, data }) - the
  *  shape ImgFile.getDFBitmap mints. Split out so it is testable
  *  without a GL renderer; the probe covers the real bitmap. */
-export function raceAtPickerPoint(bmp, vx, vy) {
+export function raceAtPickerPoint(bmp, vx, vy, imperialMask = null) {
   if (!bmp) return null;
   if (bmp.width === MAP_W && bmp.height === MAP_H && pointInOrsinium(vx, vy)) return raceByKey('Orc');
   const x = Math.floor(vx), y = Math.floor(vy);
   if (x < 0 || y < 0 || x >= bmp.width) return null;
   const off = y * bmp.width + x;
   if (off < 0 || off >= bmp.data.length) return null;
+  if (bmp.data[off] === 0 && imperialMask && imperialMask[off]) return raceByKey('Imperial');
   return raceById(bmp.data[off]);
 }
 
