@@ -20,6 +20,7 @@ import { effectiveLevel } from '../systems/mentorMode.js';   // SOFTCAP1
 import { heroThreatOf } from '../systems/heroThreat.js';   // BAL11: the hero's threat
 import { applyCombatLethality } from '../systems/combatLethality.js';
 import { applyRegionRiskToFoe } from '../systems/regionRisk.js';
+import { hotspotHallFoes, applyHotspotRiskToFoe } from '../systems/riskHotspots.js';
 import { quickslotHand } from '../ui/quickslotTags.js';   // DISC21-C: an empty quickslot press reads the hand   // PX30
 import { lycanthropeAttackVoice, lycanthropeMoveSound } from '../systems/lycanthropy.js';   // V4: the beast's attack voice; LM1: the 4-20s move-sound loop; DISC10-E L3: the inventory refusal moved INTO the window door
 import { layoutDungeon, isDungeonExitDoor } from '../world/dungeon/dungeonLayout.js';
@@ -1225,7 +1226,11 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
   if (dfLocation?.wildRing > 0) {
     const swapped = wildHallFoes(_layoutEnemies, dfLocation.wildRing, dfLocation.dungeon.recordElement.header.locationId >>> 0);
     for (let i = 0; i < swapped.length; i++) _layoutEnemies[i] = swapped[i];
+  } else if (dfLocation?.hotspotHall) {
+    const swapped = hotspotHallFoes(_layoutEnemies, dfLocation.hotspotHall.tier, dfLocation.dungeon.recordElement.header.locationId >>> 0);
+    for (let i = 0; i < swapped.length; i++) _layoutEnemies[i] = swapped[i];
   }
+  let _hotspotHallClearedNotified = false;
   let _zeroStonePos = null;
   let _direnniReinforcer = null;
   let _apoShadowSpawned = false;
@@ -1572,6 +1577,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       const online = (typeof isOnlinePage === 'function' ? isOnlinePage() : false) || (typeof opts !== 'undefined' && opts?.selfId?.() != null);
       applyCombatLethality(entity, { online });
       applyRegionRiskToFoe(entity, dfLocation?.regionIndex ?? null, { online });
+      if (dfLocation?.hotspotHall) applyHotspotRiskToFoe(entity, dfLocation.hotspotHall, { online });
     }
   }
   function applyEliteScaling(entity, e) {
@@ -7427,6 +7433,13 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       if (!peer) sayEnemyDied((l) => hudText.add(l), foe.mobileType, foe.entity);
       if (foe.entity?.revenant) scatterDungeonBand(foe);   // RVN7d: it dies - its band breaks
       if (foe.entity?.revenant) { const nr = revenantSlain(playerEntity, foe.entity); if (nr && !peer) revenantSay(revenantSlainEvent(nr, playerEntity?.name, { archive: foe.mobileArchive }), (l) => hudText.add(l)); }   // REVENANT-DUNGEON: one that killed me here and stood, slain at last
+      if (!peer && dfLocation?.hotspotHall && !_hotspotHallClearedNotified) {
+        const remainingHostile = foes.some((f) => f && !f.dead && f !== foe && !f.allied && f.entity?.team !== 'PlayerAlly' && f.livingRole !== 'recruited_companion' && !f.entity?.questBehaviour);
+        if (foe.entity?.eliteFoe || !remainingHostile) {
+          _hotspotHallClearedNotified = true;
+          try { opts.onHotspotHallCleared?.(dfLocation.hotspotHall); } catch { /* optional */ }
+        }
+      }
       // PARTY-LOOT: a room's body is the room's base - its kit's ladder, its sigils and its death's subscribers are
       // rolled inside it, on the room's dice (roomBodyBase, from spawnCorpse); this copy rolls none of them on its own
       const _suppressCompLoot = foe.livingRole === 'recruited_companion' || foe._suppressLoot;

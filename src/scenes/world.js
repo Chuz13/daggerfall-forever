@@ -13,6 +13,7 @@ import { DecisionBoxWindow } from '../ui/decisionBox.js';   // REST-WARN2: the P
 import { wildGiantsAt, WILD_GIANT_STAND_M, WILD_GIANT_RESPAWN_MS, giantGroundBlocked } from '../systems/wild/wildGiants.js';   // ZONE-GIANTS
 import { cyrodiilMask } from '../systems/wild/cyrodiilZone.js';   // WW-C2: the open zone is Cyrodiil's
 import { createZoneHalls } from './zoneHallsHost.js';   // WW-C2: the zone's halls and their ground, out of bootWorld   // ZONE-GIANTS
+import { createHotspotHalls } from './hotspotHallsHost.js';   // Wave 4C: offline Risk Hotspot Elite Halls
 import { pixelKeyText } from '../world/pixelKeys.js';   // PIXEL-KEYS: a built pixel's key text made once
 import { FORK_FLAGS } from '../config/forkFlags.js';
 import { discoverMods } from '../systems/mods/modRegistry.js';
@@ -1034,6 +1035,10 @@ import {
   clearRuntimeHotspotRefs,
   setActiveHotspotHud,
   clearHotspotCaches,
+  markColossusDefeated,
+  isColossusOnCooldown,
+  markHotspotHallCleared,
+  pickBiomeColossus,
 } from '../systems/riskHotspots.js';
 import { registerRoadIntelHotspotHook } from '../systems/living/travelDirector.js';
 import { isOfflineProfessionsActive, createOfflineProfBook, grantOfflineTrackXp } from '../systems/offlineProfessions.js';
@@ -2825,9 +2830,23 @@ export async function bootWorld(canvas, renderer, params, status) {
   /** WW-C2: THE ZONE'S HALLS (scenes/zoneHallsHost.js) - Cyrodiil's, their ground the continent's own whatever the land
    *  switch, a place's pixels the registry's; the giants walk the same ground. */
   const zoneHalls = createZoneHalls({ maps, woods, places: worldPlaces, locationIndex, isMainStory: isMainStoryDungeon, dayNow: wdunDayNow, indexMoved: () => { _locIndexGen += 1; } });
+  const hotspotHalls = createHotspotHalls({
+    maps,
+    locationIndex,
+    isMainStory: isMainStoryDungeon,
+    getActiveHotspots: (px, py) => {
+      try {
+        const reg = inBay(px, py) ? maps.getRegionIndexAt(px, py) : regionOfTheatre(theatreAt(px, py));
+        return getActiveHotspotsFor(px, py, reg, hotspotWorldCtx());
+      } catch {
+        return [];
+      }
+    },
+    indexMoved: () => { _locIndexGen += 1; },
+  });
   const { _locationToBuild } = createSpawnStand({   // HOST-SPLIT: src/scenes/spawnStandHost.js
     _arenaTemplates, _capitalBase, _countryTemplates, _insideSpawn, _spawnGround, _spawnLedger, _spawnSalt,
-    _spawnUnroaded, etherPlaceAt, etherSea, locationIndex, maps, params, terrainGen, zoneHalls,
+    _spawnUnroaded, etherPlaceAt, etherSea, locationIndex, maps, params, terrainGen, zoneHalls, hotspotHalls,
     get _locIndexGen() { return _locIndexGen; }, set _locIndexGen(v) { _locIndexGen = v; },
     get _spawnClock() { return _spawnClock; },
     get _spawnCloneAt() { return _spawnCloneAt; },
@@ -3158,7 +3177,10 @@ export async function bootWorld(canvas, renderer, params, status) {
   let _insideHotspotHallKey = null;
   let _insideHotspotHallId = null;
   let _hotspotFrameAt = 0;
+  let _hotspotColossiAt = 0;
   let _lastHotspotHudId = null;
+  /** @type {Map<string, { foe: any, hs: any, at: number }>} */
+  const _activeHotspotColossi = new Map();
   const hotspotWorldCtx = () => ({
     online: params.has('online'),
     gameDay: offlineGameDay(worldMinutes()),
@@ -3299,21 +3321,87 @@ export async function bootWorld(canvas, renderer, params, status) {
       }
       const activeDyn = new Set(getActiveHotspotsFor(orig.x, orig.y, reg, ctx).filter((h) => h.isDynamic).map((h) => h.id));
       pruneHotspotState(activeDyn, _insideHotspotHallId, worldMinutes());
+      const activeKeys = new Set(getActiveHotspotsFor(orig.x, orig.y, reg, ctx).filter((h) => h.hasHall).map((h) => `${h.x},${h.y}`));
+      hotspotHalls.evictStale(activeKeys, _insideHotspotHallKey);
+    }
+  };
+  const hotspotColossiFrame = () => {
+    if (params.has('online') || riskHotspotsMode() === 'off') return;
+    const now = Date.now();
+    if (now - _hotspotColossiAt < 500) return;
+    _hotspotColossiAt = now;
+    const wm = worldMinutes();
+    for (const [id, rec] of [..._activeHotspotColossi]) {
+      const f = rec.foe;
+      if (!f) { if (now - rec.at > 15_000) _activeHotspotColossi.delete(id); continue; }
+      if (f.entity?.health <= 0) {
+        _activeHotspotColossi.delete(id);
+        markColossusDefeated(id, wm);
+        const msg = t('hotspots.colossus.defeated', 'Biome Colossus slain: {name}!', { name: rec.hs.name });
+        setMidScreenText?.(msg, 5);
+        townTalk?.say?.(msg);
+        recordOfflineDuty({
+          kind: 'bounty',
+          id: `hotspot:colossus:${id}:${offlineGameDay(wm)}`,
+          region: rec.hs.regionIndex,
+          worldMinutes: wm,
+          playerEntity,
+          maps,
+          meritMultiplier: 2,
+        });
+        saveSoon?.changed?.();
+        continue;
+      }
+      if (!exteriorFoes.foes.includes(f)) _activeHotspotColossi.delete(id);
+    }
+    if (modes?.mode !== 'exterior' || inLocation() || playerEntity.health <= 0) return;
+    const orig = playerTravelOrigin();
+    if (!orig) return;
+    const reg = _questRegionIndex();
+    const list = getActiveHotspotsFor(orig.x, orig.y, reg, hotspotWorldCtx());
+    const feet = player.feetAt();
+    for (const hs of list) {
+      if (!hs.hasColossus || _activeHotspotColossi.has(hs.id) || isColossusOnCooldown(hs.id, wm)) continue;
+      const near = tvSceneOf(hs.x * 32768, (500 - hs.y) * 32768, 0);
+      if (!near || !Number.isFinite(near[1])) continue;
+      if (Math.hypot(near[0] - feet[0], near[2] - feet[2]) > WILD_GIANT_STAND_M) continue;
+      const spot = giantFieldSpot(near);
+      if (!spot) continue;
+      const climate = inBay(hs.x, hs.y) ? maps.getClimateIndex(hs.x, hs.y) : tamrielClimateAt(hs.x, hs.y);
+      const col = pickBiomeColossus(hs, climate);
+      const rec = { foe: null, hs, at: now };
+      _activeHotspotColossi.set(hs.id, rec);
+      const yaw = Math.atan2(feet[0] - spot[0], feet[2] - spot[2]);
+      exteriorFoes.spawnFoe(col.mobileType, [spot[0], spot[1], spot[2]], {
+        yaw,
+        hotspot: hs,
+        hotspotColossus: { id: hs.id, sizeScale: col.sizeScale, title: col.title },
+        transient: true,
+      }).then((f) => {
+        if (f) {
+          rec.foe = f;
+          const msg = t('hotspots.colossus.spawned', 'A Biome Colossus stirs nearby: {name}!', { name: hs.name });
+          setMidScreenText?.(msg, 4);
+          townTalk?.say?.(msg);
+        } else {
+          _activeHotspotColossi.delete(hs.id);
+        }
+      }).catch(() => { _activeHotspotColossi.delete(hs.id); });
     }
   };
   registerModSaveData(HOTSPOT_SAVE_VENDOR, {
     newSaveData: () => { resetHotspotState(); _lastHotspotHudId = null; return getHotspotSaveData(); },
     getSaveData: () => getHotspotSaveData(),
-    restoreSaveData: (r) => { restoreHotspotSaveData(r); _lastHotspotHudId = null; _insideHotspotHallKey = null; _insideHotspotHallId = null; },
-    newGame: () => { resetHotspotState(); _lastHotspotHudId = null; _insideHotspotHallKey = null; _insideHotspotHallId = null; },
+    restoreSaveData: (r) => { restoreHotspotSaveData(r); _lastHotspotHudId = null; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; },
+    newGame: () => { resetHotspotState(); _lastHotspotHudId = null; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; },
   });
-  registerPlayerRestoreHook(() => { clearRuntimeHotspotRefs(); _lastHotspotHudId = null; _insideHotspotHallKey = null; _insideHotspotHallId = null; });
+  registerPlayerRestoreHook(() => { clearRuntimeHotspotRefs(); _lastHotspotHudId = null; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; });
   registerRoadIntelHotspotHook((regIdx) => { revealNearbyHotspot('roadIntel', regIdx); });
   for (const _hpKey of [HOTSPOT_PREF_MODE, HOTSPOT_PREF_DENSITY, HOTSPOT_PREF_ROTATION]) {
     addPrefListener(_hpKey, () => {
       clearHotspotCaches();
       _lastHotspotHudId = null;
-      if (riskHotspotsMode() === 'off') setActiveHotspotHud(null);
+      if (riskHotspotsMode() === 'off') { setActiveHotspotHud(null); hotspotHalls.evictStale(null, _insideHotspotHallKey); }
     });
   }
   registerModSaveData(LIVING_WORLD_VENDOR, {
@@ -24844,6 +24932,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     wildStrangersFrame();
     try { wildGiantsFrame(); } catch (e) { console.warn('[giants]', e?.message ?? e); }   // ZONE-GIANTS
     try { hotspotEntryFrame(); } catch (e) { console.warn('[hotspots]', e?.message ?? e); }   // Wave 4C
+    try { hotspotColossiFrame(); } catch (e) { console.warn('[hotspots] colossi', e?.message ?? e); }   // Wave 4C
     try { giantLeashFrame(); } catch (e) { console.warn('[giants] leash', e?.message ?? e); }   // GIANT-LEASH
     try { hallArrivalWatch(); } catch (e) { console.warn('[halls] arrival', e?.message ?? e); }   // HALL-ARRIVE2
     try { giantNoticeFrame(); } catch (e) { console.warn('[giants] notice', e?.message ?? e); }   // GIANT-FALL
@@ -31364,7 +31453,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     onSetDungeon: (ctx) => ohAbyss?.onDungeonSet(ohDungeonOf(ctx)),   // DaggerfallDungeon.OnSetDungeon
     onTransitionDungeonInterior: (ctx) => { navalStow(); ohAbyss?.onDungeonEntered(ohDungeonOf(ctx)); csaOnTransition(); dungeonTierSay(); navalTransition(); },   // PlayerEnterExit.OnTransitionDungeonInterior (CSA-C: Come Sail Away's OnTransition after OceanHoles' - the mods' load order); TIER1: the tier said, online
     onFailedTransition: () => { ohAbyss?.onTransitionFailed(); },   // PlayerEnterExit.OnFailedTransition
-    onTransitionDungeonExterior: () => { navalStow(); ohAbyss?.onDungeonExited(); csaOnTransition(); navalTransition(); },   // PlayerEnterExit.OnTransitionDungeonExterior (and Come Sail Away's)
+    onTransitionDungeonExterior: () => { _insideHotspotHallKey = null; _insideHotspotHallId = null; navalStow(); ohAbyss?.onDungeonExited(); csaOnTransition(); navalTransition(); },   // PlayerEnterExit.OnTransitionDungeonExterior (and Come Sail Away's)
     onEnemySpawn: (rec) => { const d = ohDungeonOf(modes?.dungeonCtx); if (d) ohAbyss?.onEnemySpawned(d, d.foeView(rec)); },   // OH-E: GameManager.OnEnemySpawn
     // OH-E: OceanHoles.LateUpdate's presentation over the bound abyss, or null - off the dungeon's own water fog and
     // PlayerAmbientLight's DungeonAmbientLight (the component the port always has), DungeonAmbientLightScale on top
@@ -31821,6 +31910,25 @@ export async function bootWorld(canvas, renderer, params, status) {
       clearAllCorpses();
       if (csaRuntime) csaCall(() => csaRuntime.OnStartLoad());
     },   // AUDIT WK-P4: a same-dungeon load lifts the party first too, as worldQuickLoad does (AUDIT CC-A8)
+    onHotspotHallCleared: (hall) => {
+      if (!hall?.id) return;
+      const wm = worldMinutes();
+      if (markHotspotHallCleared(hall.id, wm)) {
+        const msg = t('hotspots.hall.cleared', 'Elite Hall cleared: {name}!', { name: hall.name });
+        setMidScreenText?.(msg, 5);
+        townTalk?.say?.(msg);
+        recordOfflineDuty({
+          kind: 'raid',
+          id: `hotspot:hall:${hall.id}:${offlineGameDay(wm)}`,
+          region: hall.regionIndex,
+          worldMinutes: wm,
+          playerEntity,
+          maps,
+          meritMultiplier: 2,
+        });
+        saveSoon?.changed?.();
+      }
+    },
     modSaveLoad: (modData) => {
       restoreModSaveRecords(modData, csaModLoadFailed);
       if (FORK_FLAGS.ENABLE_MODS) {
