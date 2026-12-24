@@ -128,7 +128,7 @@ import {
 } from '../systems/living/quarantineGate.js';
 import { targetAimPoint, missileAimDirection, isLocalPlayerTarget, PLAYER_TARGET } from '../characters/enemy/enemyTargets.js';   // AUDIT WORLD6b-iii(a) C3: the ONE aim law for an enemy missile (the peer's transform, mine otherwise); HCC: CollectThreats' `senses.Target == player`
 import { setupExteriorQuestStaticNpcs } from '../characters/exteriorNpcs.js';   // C2 / AUDIT 26: RMBLayout's street StaticNPCs; E3: their quest pass
-import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
+import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime, registerHotspotRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
 import { registerTravelMapConsoleCommands } from '../ui/travel/travelMapWindow.js';   // E3: TravelMapConsoleCommands
 // E3: ...and the person HOST the quest machine's away arm writes through.
 // It is not interior law - it is the StaticNPC GameObject's one act,
@@ -3389,6 +3389,78 @@ export async function bootWorld(canvas, renderer, params, status) {
       }).catch(() => { _activeHotspotColossi.delete(hs.id); });
     }
   };
+  registerHotspotRuntime({
+    list: () => {
+      const orig = playerTravelOrigin();
+      const px = orig?.x ?? 0;
+      const py = orig?.y ?? 0;
+      const reg = _questRegionIndex();
+      return {
+        mode: riskHotspotsMode(),
+        strength: getPref('dffHotspotStrength') ?? 'standard',
+        density: getPref('dffHotspotDensity') ?? 'balanced',
+        rotation: getPref('dffHotspotRotation') ?? '14',
+        regionIndex: reg,
+        px,
+        py,
+        list: getActiveHotspotsFor(px, py, reg, hotspotWorldCtx()),
+      };
+    },
+    reveal: (all) => {
+      if (params.has('online') || riskHotspotsMode() === 'off') return 'Risk Hotspots are off or online.';
+      const orig = playerTravelOrigin();
+      if (!orig) return 'No player position.';
+      const reg = _questRegionIndex();
+      const list = getActiveHotspotsFor(orig.x, orig.y, reg, hotspotWorldCtx());
+      if (all) {
+        let count = 0;
+        for (const hs of list) if (discoverHotspot(hs, 'console', worldMinutes())) count++;
+        saveSoon?.changed?.();
+        return `Revealed ${count} hotspot(s) in region ${reg} (${list.length} active).`;
+      }
+      const hs = revealNearbyHotspot('console', reg);
+      return hs ? `Revealed: ${hs.name} (${hs.x},${hs.y}) Tier ${hs.effectiveTier}` : 'No undiscovered hotspots in current region/sector.';
+    },
+    teleport: (target) => {
+      const orig = playerTravelOrigin();
+      const px = orig?.x ?? 0;
+      const py = orig?.y ?? 0;
+      const reg = _questRegionIndex();
+      const list = getActiveHotspotsFor(px, py, reg, hotspotWorldCtx());
+      const idx = /^\d+$/.test(target) ? Number(target) : -1;
+      const hs = idx >= 0
+        ? list[idx]
+        : list.find((h) => h.id === target || h.slug === target || h.id.includes(target) || h.name.toLowerCase().includes(target.toLowerCase()));
+      if (!hs) return `Hotspot "${target}" not found. Run 'hotspots' to list active entries.`;
+      _teleportToPixel?.(hs.x, hs.y);
+      return `Teleported to ${hs.name} (${hs.x},${hs.y}) Tier ${hs.effectiveTier}.`;
+    },
+    spawnColossus: async () => {
+      if (params.has('online') || riskHotspotsMode() === 'off') return 'Risk Hotspots are off or online.';
+      if (modes?.mode !== 'exterior' || inLocation()) return 'Step outdoors first to spawn a Biome Colossus.';
+      const orig = playerTravelOrigin();
+      if (!orig) return 'No player position.';
+      const reg = _questRegionIndex();
+      const list = getActiveHotspotsFor(orig.x, orig.y, reg, hotspotWorldCtx());
+      const hs = list.find((h) => h.hasColossus) ?? list[0] ?? { id: 'console:colossus', name: 'Test Colossus', effectiveTier: 3, regionIndex: reg, biomeHint: 'mountain' };
+      const feet = player.feetAt();
+      const fwd = player.forward ? player.forward() : [0, 0, 1];
+      const tx = feet[0] + (fwd[0] || 0) * 25;
+      const tz = feet[2] + (fwd[2] || 1) * 25;
+      const ty = Number.isFinite(heightAt(tx, tz)) ? heightAt(tx, tz) : feet[1];
+      const climate = inBay(orig.x, orig.y) ? maps.getClimateIndex(orig.x, orig.y) : tamrielClimateAt(orig.x, orig.y);
+      const col = pickBiomeColossus(hs, climate);
+      const f = await exteriorFoes.spawnFoe(col.mobileType, [tx, ty, tz], {
+        yaw: Math.atan2(feet[0] - tx, feet[2] - tz),
+        hotspot: hs,
+        hotspotColossus: { id: hs.id, sizeScale: col.sizeScale, title: col.title },
+        transient: true,
+      });
+      if (!f) return 'Failed to spawn Biome Colossus (encounter cap or invalid spot).';
+      _activeHotspotColossi.set(hs.id, { foe: f, hs, at: Date.now() });
+      return `Spawned ${col.title} (mobileType=${col.mobileType}, scale=${col.sizeScale}) for ${hs.name}.`;
+    },
+  });
   registerModSaveData(HOTSPOT_SAVE_VENDOR, {
     newSaveData: () => { resetHotspotState(); _lastHotspotHudId = null; return getHotspotSaveData(); },
     getSaveData: () => getHotspotSaveData(),
