@@ -84,6 +84,15 @@ import { isOnlinePage } from './online/onlineLane.js'; // REALM P0.4: online, a 
 import { isOfflineProfessionsActive } from './offlineProfessions.js';
 import { BAG_TEMPLATE, isBagItem } from '../net/bagLaw.js'; // BAG1: the Materials Bag, at every General Store online
 import { MORTAR_AND_PESTLE_TEMPLATE } from './mortarAndPestle.js';
+import {
+  isAlchemyApparatus,
+  isAlchemyApparatusOn,
+  createApparatus,
+  JOURNEYMAN_APPARATUS_IDS,
+  MASTER_APPARATUS_IDS,
+  GRANDMASTER_APPARATUS_IDS,
+  SECRET_MASTER_APPARATUS_IDS,
+} from './alchemy/alchemyApparatus.js';
 import { BOAT_PARTS_TEMPLATE, BOAT_DEED_TEMPLATE } from './comeSailAway/comeSailAwayItems.js'; // SHIPYARDS: a ship's parts and deed, which no shop buys - a port's shipyard does
 import { FORK_FLAGS } from '../config/forkFlags.js';
 import { playerEntity } from '../characters/playerEntity.js';
@@ -267,7 +276,7 @@ export const SHOP_BUYS_GROUPS = Object.freeze({
 });
 export const shopBuysItem = (buildingType, item) =>
   ((SHOP_BUYS_GROUPS[buildingType] ?? []).includes(item.group) ||
-    (item?.templateIndex === MORTAR_AND_PESTLE_TEMPLATE &&
+    ((item?.templateIndex === MORTAR_AND_PESTLE_TEMPLATE || isAlchemyApparatus(item)) &&
       (buildingType === BUILDING_TYPES.GeneralStore ||
         buildingType === BUILDING_TYPES.Alchemist ||
         buildingType === BUILDING_TYPES.PawnShop))) &&
@@ -754,6 +763,25 @@ export function stockShopShelf(
   // every shelf model is its own container, stocked whole, so a shop of five shelves stocked five days' worth
   if (shelfIndex === 0) for (let n = healingShelfCount(buildingType, quality); n > 0; n--) add(mintHealingPotion());
   if (shelfIndex === 0) {
+    if (buildingType === BUILDING_TYPES.Alchemist && isAlchemyApparatusOn()) {
+      // Apprentice Alembic, Retort, Calcinator (Mortar #586 is already stocked on counter above)
+      for (const id of [744, 749, 754]) {
+        const it = createApparatus(id);
+        if (it) add(it);
+      }
+      if (quality >= 10) {
+        for (const id of JOURNEYMAN_APPARATUS_IDS) {
+          const it = createApparatus(id);
+          if (it) add(it);
+        }
+      }
+      if (quality >= 16) {
+        for (const id of MASTER_APPARATUS_IDS) {
+          const it = createApparatus(id);
+          if (it) add(it);
+        }
+      }
+    }
     const shopTag =
       buildingType === BUILDING_TYPES.Alchemist
         ? 'Alchemist'
@@ -1424,7 +1452,7 @@ export function createEmptySoulTrap() {
  */
 export function stockGuildMagicItems(
   { quality = 0, gameMinutes = 0, sellsSoulGems = false, onlySoulGems = false } = {},
-  { magicItemTemplates = null, playerLevel = 1, gender = 0, soulPointsOf = null } = {},
+  { magicItemTemplates = null, playerLevel = 1, gender = 0, soulPointsOf = null, magesGuildRank = -1 } = {},
 ) {
   const rolls = dailyStockRolls(stockDayIndex(gameMinutes));
   const numOfItems = Math.trunc(quality / 2) + 1;
@@ -1468,6 +1496,18 @@ export function stockGuildMagicItems(
         }
       }
     }
+  }
+  if (!onlySoulGems && magesGuildRank >= 4 && isAlchemyApparatusOn()) {
+    const aRoll = dailyStockRolls((stockDayIndex(gameMinutes) ^ 0x51a7c3) >>> 0);
+    const pool =
+      magesGuildRank >= 8
+        ? SECRET_MASTER_APPARATUS_IDS
+        : magesGuildRank >= 6
+          ? GRANDMASTER_APPARATUS_IDS
+          : MASTER_APPARATUS_IDS;
+    const pickId = pool[Math.min(pool.length - 1, Math.floor(aRoll() * pool.length))];
+    const tool = createApparatus(pickId);
+    if (tool) out.push(tool);
   }
   return out;
 }

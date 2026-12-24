@@ -194,11 +194,11 @@ export function potionMakerHooks({ player, surface = () => {}, icons, onClose, d
      *  alchemy station, POTION-DOOR, the Stores' ingredients count as well. */
     stocked: () => carried().some(isIngredient) || storeItems().length > 0,
     atStation: () => !!station(),
-    mixSkyrim: (cauldron) => {
+    mixSkyrim: (cauldron, apparatusOverrides = null) => {
       const atSt = !!station();
       const res = resolveSkyrimMix(
         (cauldron ?? []).map((it) => it.templateIndex),
-        { playerEntity: player, atStation: atSt },
+        { playerEntity: player, atStation: atSt, apparatusOverrides },
       );
       if (res.kind === 'recipe') {
         const bottle = createPotion(res.key);

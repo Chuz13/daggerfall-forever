@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,你属于一个严明而善辩的民族，以精明
 chargen.race.imperial.gifts,帝国人擅长娴熟的剑盾纪律作战，精于贸易与游说，在文明之地广受青睐。
 chargen.race.imperial.ask,你的角色要成为帝国人吗？
 race.overhaul.desc.Imperial,擅长武器：长刃与钝器（命中与伤害随等级提升）。魅力+10、幸运+5。经商与礼仪+10、街头常识+5、商人及贵族声望+10／平民+5。军团纪律（持盾时）：全部位护甲+6、格挡与推击耐力消耗-25%、硬直时间-25%。
+item.appa.mortar.journeyman,熟练研钵和杵
+item.appa.mortar.master,大师研钵和杵
+item.appa.mortar.grandmaster,宗师研钵和杵
+item.appa.mortar.secretMaster,秘传大师研钵和杵
+item.appa.alembic.apprentice,学徒蒸馏器
+item.appa.alembic.journeyman,熟练蒸馏器
+item.appa.alembic.master,大师蒸馏器
+item.appa.alembic.grandmaster,宗师蒸馏器
+item.appa.alembic.secretMaster,秘传大师蒸馏器
+item.appa.retort.apprentice,学徒曲颈瓶
+item.appa.retort.journeyman,熟练曲颈瓶
+item.appa.retort.master,大师曲颈瓶
+item.appa.retort.grandmaster,宗师曲颈瓶
+item.appa.retort.secretMaster,秘传大师曲颈瓶
+item.appa.calcinator.apprentice,学徒煅烧炉
+item.appa.calcinator.journeyman,熟练煅烧炉
+item.appa.calcinator.master,大师煅烧炉
+item.appa.calcinator.grandmaster,宗师煅烧炉
+item.appa.calcinator.secretMaster,秘传大师煅烧炉
+alch.appa.tier.apprentice,学徒
+alch.appa.tier.journeyman,熟练
+alch.appa.tier.master,大师
+alch.appa.tier.grandmaster,宗师
+alch.appa.tier.secretMaster,秘传大师
+alch.appa.kind.mortar,研钵
+alch.appa.kind.alembic,蒸馏器
+alch.appa.kind.retort,曲颈瓶
+alch.appa.kind.calcinator,煅烧炉
+alch.appa.quality,品质 {q}
+alch.appa.station,工作台
+alch.appa.none,无
+alch.appa.stat.mortar,所有炼制 +{p}% · 强效 +{c}%
+alch.appa.stat.mortarUse,打开便携炼金
+alch.appa.stat.alembicCut,副作用 -{p}%
+alch.appa.stat.alembicPoison,毒药时长 +{p}%
+alch.appa.stat.alembicSave,提纯：节省材料 +{p}%
+alch.appa.stat.retort,正面效果 +{p}%
+alch.appa.stat.calcinator,所有效果 +{p}%
+alch.appa.short.potency,效用
+alch.appa.short.sideEffects,副作用
+alch.appa.short.poisonDur,毒药时长
+broker.coven.secretAppa,秘传大师器具
+broker.coven.secretAppaSub,10 余烬 + 2 星陨玻璃 → 未获得的秘传器具
+broker.coven.secretAppaDone,已收集全部 {n}/{n} — 兑换随机重复器具
+broker.coven.gotSecretAppa,集会暗中交给你：{name}。
+features.alchemyApparatus.title,炼金器具
+features.alchemyApparatus.note,增加5个等级的研钵和杵、蒸馏器、曲颈瓶与煅烧炉（最高至传说秘传大师）。自动使用背包或马车中最好的同类器具。

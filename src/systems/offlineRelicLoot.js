@@ -37,6 +37,13 @@ import { ENEMY_BASICS } from '../characters/enemy/enemyBasics.js';
 import { registerLootSupply, titledFoe } from './foeLootCap.js';
 import { createInfiniteArrow, INFINITE_ARROW_ID, isInfiniteArrow } from './infiniteArrow.js';
 import { rollEsRelicForContext, noteEsRelicFind, isEsRelic } from './esRelics/esRelicsStore.js';
+import {
+  isAlchemyApparatusOn,
+  createApparatus,
+  GRANDMASTER_APPARATUS_IDS,
+  SECRET_MASTER_APPARATUS_IDS,
+} from './alchemy/alchemyApparatus.js';
+import { foundApparatusIds, noteApparatusFind } from './alchemy/alchemyStore.js';
 
 /** @type {(kind: string, id: string) => number | null} */
 let _foundDay = () => null;
@@ -129,6 +136,35 @@ const STARFLIGHT_DUNGEONS = new Set([
   DUNGEON_TYPES.DragonsDen,
   DUNGEON_TYPES.HumanStronghold,
 ]);
+
+/** @type {Set<number>} */
+const ALCHEMY_RUIN_DUNGEONS = new Set([
+  DUNGEON_TYPES.Laboratory,
+  DUNGEON_TYPES.Coven,
+  DUNGEON_TYPES.VolcanicCaves,
+  DUNGEON_TYPES.DesecratedTemple,
+  DUNGEON_TYPES.DragonsDen,
+  DUNGEON_TYPES.VampireHaunt,
+  DUNGEON_TYPES.RuinedCastle,
+  DUNGEON_TYPES.Crypt,
+]);
+
+/** @type {Set<number>} */
+const SECRET_MASTER_BOSS_MOBILES = new Set([
+  MOBILE_TYPES.Lich,
+  MOBILE_TYPES.AncientLich,
+  MOBILE_TYPES.DaedraLord,
+  MOBILE_TYPES.Mage,
+]);
+
+function pickUnfoundApparatus(pool, biasChance, rolls) {
+  const found = new Set(foundApparatusIds());
+  if (rolls() < biasChance) {
+    const unfound = pool.filter((id) => !found.has(id));
+    if (unfound.length) return pick(unfound, rolls);
+  }
+  return pick(pool, rolls);
+}
 
 /** Pre-Apotheosis thematic Aetheric sets per dungeon type (all unlock at Lv 12+). */
 export const DUNGEON_AETHERIC_SETS = Object.freeze({
@@ -463,6 +499,45 @@ export function rollOfflinePreApotheosisSpoils(ctx = { source: 'foe' }, rolls = 
 
   // ── 6. Lv 10+: Elder Scrolls Relics (Wave 1) ────────────────────────
   out.push(...rollEsRelicForContext({ source, level, dungeonType, titled, boss: isBoss, eliteDungeon: ctx.eliteDungeon }, rolls));
+
+  // ── 7. Lv 14+/18+: Grandmaster & Secret Master's Alchemy Apparatus ──
+  if (isAlchemyApparatusOn()) {
+    const isAlchRuin = ALCHEMY_RUIN_DUNGEONS.has(dungeonType);
+    const isAlchCaster =
+      WITCH_FOE_MOBILES.has(mobileType) || HIGH_UNDEAD_MOBILES.has(mobileType) || DAEDRA_MOBILES.has(mobileType);
+
+    if (level >= 18) {
+      const smChance =
+        source === 'foe' && (titled || isBoss) && (isAlchRuin || SECRET_MASTER_BOSS_MOBILES.has(mobileType))
+          ? 0.025 * eliteMult
+          : source === 'pile' && ctx.eliteDungeon && isAlchRuin
+            ? 0.012
+            : 0;
+      if (smChance > 0 && rolls() < smChance) {
+        const id = pickUnfoundApparatus(SECRET_MASTER_APPARATUS_IDS, 0.85, rolls);
+        const item = id != null ? createApparatus(id) : null;
+        if (item) {
+          noteApparatusFind(id);
+          out.push(item);
+        }
+      }
+    } else if (level >= 14) {
+      const gmChance =
+        source === 'foe' && (titled || isBoss) && (isAlchCaster || isAlchRuin)
+          ? 0.03 * eliteMult
+          : source === 'pile' && isAlchRuin
+            ? 0.015 * eliteMult
+            : 0;
+      if (gmChance > 0 && rolls() < gmChance) {
+        const id = pickUnfoundApparatus(GRANDMASTER_APPARATUS_IDS, 0.7, rolls);
+        const item = id != null ? createApparatus(id) : null;
+        if (item) {
+          noteApparatusFind(id);
+          out.push(item);
+        }
+      }
+    }
+  }
 
   return out;
 }

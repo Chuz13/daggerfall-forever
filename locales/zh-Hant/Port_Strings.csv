@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,你屬於一個嚴明而善辯的民族，以精明
 chargen.race.imperial.gifts,帝國人擅長嫻熟的劍盾紀律作戰，精於貿易與遊說，在文明之地廣受青睞。
 chargen.race.imperial.ask,你的角色要成為帝國人嗎？
 race.overhaul.desc.Imperial,擅長武器：長刃與鈍器（命中與傷害隨等級提升）。魅力+10、幸運+5。經商與禮儀+10、街頭常識+5、商人及貴族聲望+10／平民+5。軍團紀律（持盾時）：全部位護甲+6、格擋與推擊耐力消耗-25%、硬直時間-25%。
+item.appa.mortar.journeyman,熟練研缽和杵
+item.appa.mortar.master,大師研缽和杵
+item.appa.mortar.grandmaster,宗師研缽和杵
+item.appa.mortar.secretMaster,秘傳大師研缽和杵
+item.appa.alembic.apprentice,學徒蒸餾器
+item.appa.alembic.journeyman,熟練蒸餾器
+item.appa.alembic.master,大師蒸餾器
+item.appa.alembic.grandmaster,宗師蒸餾器
+item.appa.alembic.secretMaster,秘傳大師蒸餾器
+item.appa.retort.apprentice,學徒曲頸瓶
+item.appa.retort.journeyman,熟練曲頸瓶
+item.appa.retort.master,大師曲頸瓶
+item.appa.retort.grandmaster,宗師曲頸瓶
+item.appa.retort.secretMaster,秘傳大師曲頸瓶
+item.appa.calcinator.apprentice,學徒煆燒爐
+item.appa.calcinator.journeyman,熟練煆燒爐
+item.appa.calcinator.master,大師煆燒爐
+item.appa.calcinator.grandmaster,宗師煆燒爐
+item.appa.calcinator.secretMaster,秘傳大師煆燒爐
+alch.appa.tier.apprentice,學徒
+alch.appa.tier.journeyman,熟練
+alch.appa.tier.master,大師
+alch.appa.tier.grandmaster,宗師
+alch.appa.tier.secretMaster,秘傳大師
+alch.appa.kind.mortar,研缽
+alch.appa.kind.alembic,蒸餾器
+alch.appa.kind.retort,曲頸瓶
+alch.appa.kind.calcinator,煆燒爐
+alch.appa.quality,品質 {q}
+alch.appa.station,工作台
+alch.appa.none,無
+alch.appa.stat.mortar,所有煉製 +{p}% · 強效 +{c}%
+alch.appa.stat.mortarUse,開啟可攜煉金
+alch.appa.stat.alembicCut,副作用 -{p}%
+alch.appa.stat.alembicPoison,毒藥時長 +{p}%
+alch.appa.stat.alembicSave,提純：節省材料 +{p}%
+alch.appa.stat.retort,正面效果 +{p}%
+alch.appa.stat.calcinator,所有效果 +{p}%
+alch.appa.short.potency,效用
+alch.appa.short.sideEffects,副作用
+alch.appa.short.poisonDur,毒藥時長
+broker.coven.secretAppa,秘傳大師器具
+broker.coven.secretAppaSub,10 餘燼 + 2 星隕玻璃 → 未獲得的秘傳器具
+broker.coven.secretAppaDone,已收集全部 {n}/{n} — 兌換隨機重複器具
+broker.coven.gotSecretAppa,集會暗中交給你：{name}。
+features.alchemyApparatus.title,煉金器具
+features.alchemyApparatus.note,增加5個等級的研缽和杵、蒸餾器、曲頸瓶與煆燒爐（最高至傳說秘傳大師）。自動使用背包或馬車中最好的同類器具。

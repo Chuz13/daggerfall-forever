@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,あなたは規律正しく弁の立つ民族の一
 chargen.race.imperial.gifts,インペリアルは鍛えられた剣と盾の戦術に長け、商才と話術に優れ、文明圏で幅広い好意を得ています。
 chargen.race.imperial.ask,キャラクターをインペリアルにしますか？
 race.overhaul.desc.Imperial,得意武器：長剣と鈍器（レベルに応じた命中・ダメージ）。魅力+10、運+5。商才・礼儀作法+10、裏社会知識+5、商人・貴族の評判+10／平民+5。軍団の規律（盾装備時）：全部位防御+6、防御・押し返しの疲労消費-25%、よろめき時間-25%。
+item.appa.mortar.journeyman,熟練のすり鉢とすりこぎ
+item.appa.mortar.master,達人のすり鉢とすりこぎ
+item.appa.mortar.grandmaster,名人のすり鉢とすりこぎ
+item.appa.mortar.secretMaster,秘伝の達人のすり鉢とすりこぎ
+item.appa.alembic.apprentice,見習いの蒸留器
+item.appa.alembic.journeyman,熟練の蒸留器
+item.appa.alembic.master,達人の蒸留器
+item.appa.alembic.grandmaster,名人の蒸留器
+item.appa.alembic.secretMaster,秘伝の達人の蒸留器
+item.appa.retort.apprentice,見習いのレトルト
+item.appa.retort.journeyman,熟練のレトルト
+item.appa.retort.master,達人のレトルト
+item.appa.retort.grandmaster,名人のレトルト
+item.appa.retort.secretMaster,秘伝の達人のレトルト
+item.appa.calcinator.apprentice,見習いの焼成器
+item.appa.calcinator.journeyman,熟練の焼成器
+item.appa.calcinator.master,達人の焼成器
+item.appa.calcinator.grandmaster,名人の焼成器
+item.appa.calcinator.secretMaster,秘伝の達人の焼成器
+alch.appa.tier.apprentice,見習い
+alch.appa.tier.journeyman,熟練
+alch.appa.tier.master,達人
+alch.appa.tier.grandmaster,名人
+alch.appa.tier.secretMaster,秘伝の達人
+alch.appa.kind.mortar,すり鉢
+alch.appa.kind.alembic,蒸留器
+alch.appa.kind.retort,レトルト
+alch.appa.kind.calcinator,焼成器
+alch.appa.quality,品質 {q}
+alch.appa.station,調合台
+alch.appa.none,なし
+alch.appa.stat.mortar,全調合 +{p}% · 強力 +{c}%
+alch.appa.stat.mortarUse,携帯調合画面を開く
+alch.appa.stat.alembicCut,副作用 -{p}%
+alch.appa.stat.alembicPoison,毒持続 +{p}%
+alch.appa.stat.alembicSave,純化: 材料節約 +{p}%
+alch.appa.stat.retort,良い効果 +{p}%
+alch.appa.stat.calcinator,全効果 +{p}%
+alch.appa.short.potency,効力
+alch.appa.short.sideEffects,副作用
+alch.appa.short.poisonDur,毒時間
+broker.coven.secretAppa,秘伝の達人の器具
+broker.coven.secretAppaSub,熾火10 + 星硝子2 → 未発見の秘伝器具
+broker.coven.secretAppaDone,{n}/{n}すべて発見済み — ランダムな複製を獲得
+broker.coven.gotSecretAppa,結社が密かに {name} を譲り渡した。
+features.alchemyApparatus.title,錬金術の器具
+features.alchemyApparatus.note,すり鉢・蒸留器・レトルト・焼成器を5段階（伝説の秘伝器具まで）追加します。荷物や荷馬車にある最上の器具を自動で使用します。

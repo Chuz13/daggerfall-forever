@@ -3256,6 +3256,20 @@ export const FEATURES = Object.freeze([
     }),
   }),
   Object.freeze({
+    id: 'alchemy-apparatus',
+    group: 'character',
+    get title() { return t('features.alchemyApparatus.title', 'Alchemy Apparatus'); },
+    get note() { return t('features.alchemyApparatus.note', 'Adds 5 tiers of Mortar and Pestle, Alembic, Retort, and Calcinator (up to legendary Secret Master tools). The Potion Maker uses the best of each kind in your pack or wagon.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced', 'classic']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'alchemyApparatus',
+      initial: true,
+      online: 'player',
+    }),
+  }),
+  Object.freeze({
     id: 'dff-offline-chapters',
     group: 'character',
     get title() { return t('features.dffOfflineChapters.title', 'Guild Chapters & Notice Boards'); },

@@ -8,10 +8,25 @@ import { LOCKPICK_TEMPLATE } from '../../systems/lockpick/lockpickRow.js';
 import { GEM_IDS, GEM_GRADE_TEMPLATES } from '../../systems/loot/gemGrades.js';
 import { correctIconPath } from './mwTexture.js';
 import { MW_CLOTHING_TYPE } from './mwItemMap.js';
+import { apparatusByTemplate } from '../../systems/alchemy/alchemyApparatusData.js';
 
 const MORTAR_PESTLE_TEMPLATE = 586;
 const NECRO_GRIMOIRE_TEMPLATE = 585;
 const SPELL_TOME_TEMPLATE = 587;
+
+const APPA_TYPE_BY_KIND = Object.freeze({
+  mortar: 0,
+  alembic: 1,
+  calcinator: 2,
+  retort: 3,
+});
+
+const APPA_FALLBACK_IDS = Object.freeze({
+  mortar: ['apparatus_a_mortar_01'],
+  alembic: ['apparatus_a_alembic_01'],
+  calcinator: ['apparatus_a_calcinator_01'],
+  retort: ['apparatus_a_retort_01'],
+});
 
 const POTION_CANDIDATE_IDS = Object.freeze([
   'p_restore_health_s',
@@ -157,6 +172,9 @@ function getIndex(cat) {
   const potions = [];
   const locks = [];
   const mortars = [];
+  const alembics = [];
+  const calcinators = [];
+  const retorts = [];
   for (const r of items) {
     if (!r || !r.id) continue;
     byId.set(r.id, r);
@@ -170,8 +188,11 @@ function getIndex(cat) {
       potions.push(r);
     } else if (r.kind === 'LOCK') {
       locks.push(r);
-    } else if (r.kind === 'APPA' && r.appaType === 0) {
-      mortars.push(r);
+    } else if (r.kind === 'APPA') {
+      if (r.appaType === 0) mortars.push(r);
+      else if (r.appaType === 1) alembics.push(r);
+      else if (r.appaType === 2) calcinators.push(r);
+      else if (r.appaType === 3) retorts.push(r);
     }
   }
   const byIdSort = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
@@ -182,6 +203,9 @@ function getIndex(cat) {
     potions: potions.sort(byIdSort),
     locks: locks.sort(byIdSort),
     mortars: mortars.sort(byIdSort),
+    alembics: alembics.sort(byIdSort),
+    calcinators: calcinators.sort(byIdSort),
+    retorts: retorts.sort(byIdSort),
   };
   _indexCache.set(items, idx);
   return idx;
@@ -339,9 +363,22 @@ export function mwCatalogItemRecord(cat, item, { has = null, needIcon = false } 
     return pickFromMap(idx.byId, [soulGemKey(item), 'misc_soulgem_common', 'misc_soulgem_petty'], opts);
   }
 
-  // 6. Lockpick (584) & Mortar and Pestle (586)
+  // 6. Lockpick (584) & Alchemy Apparatus (586, 740..758)
   if (t === LOCKPICK_TEMPLATE) {
     return pickFromMap(idx.byId, ['pick_apprentice_01'], opts) ?? pickDeterministic(idx.locks, 0, opts);
+  }
+  const appa = apparatusByTemplate(t);
+  if (appa) {
+    const pool =
+      appa.kind === 'mortar'
+        ? idx.mortars
+        : appa.kind === 'alembic'
+          ? idx.alembics
+          : appa.kind === 'calcinator'
+            ? idx.calcinators
+            : idx.retorts;
+    const candidates = [appa.mwId, ...(APPA_FALLBACK_IDS[appa.kind] ?? [])];
+    return pickFromMap(idx.byId, candidates, opts) ?? pickDeterministic(pool, APPA_TYPE_BY_KIND[appa.kind] ?? 0, opts);
   }
   if (t === MORTAR_PESTLE_TEMPLATE) {
     return pickFromMap(idx.byId, ['apparatus_a_mortar_01'], opts) ?? pickDeterministic(idx.mortars, 0, opts);

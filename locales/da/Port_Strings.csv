@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Du tilhører et disciplineret, veltalende folk, ke
 chargen.race.imperial.gifts,"Kejserlige kæmper med øvet sværd-og-skjold-disciplin, udmærker sig i handel og overtalelse og nyder bred velvilje i civiliserede lande."
 chargen.race.imperial.ask,Skal din figur være en Kejserlig?
 race.overhaul.desc.Imperial,"Foretrukne våben: Langt sværd & stumpvåben (niveau-skaleret træf & skade). +10 Personlighed, +5 Held. +10 Handel & Etikette, +5 Gadesmarthed, +10 Købmænd & Adel / +5 Almue-anseelse. Legionens disciplin (med skjold): +6 Rustning på alle kropsdele, -25% blok- & skub-udmattelse, -25% rystelsesvarighed."
+item.appa.mortar.journeyman,Morter og støder (Svend)
+item.appa.mortar.master,Morter og støder (Mester)
+item.appa.mortar.grandmaster,Morter og støder (Stormester)
+item.appa.mortar.secretMaster,Morter og støder (Hemmelig Mester)
+item.appa.alembic.apprentice,Alembik (Lærling)
+item.appa.alembic.journeyman,Alembik (Svend)
+item.appa.alembic.master,Alembik (Mester)
+item.appa.alembic.grandmaster,Alembik (Stormester)
+item.appa.alembic.secretMaster,Alembik (Hemmelig Mester)
+item.appa.retort.apprentice,Retort (Lærling)
+item.appa.retort.journeyman,Retort (Svend)
+item.appa.retort.master,Retort (Mester)
+item.appa.retort.grandmaster,Retort (Stormester)
+item.appa.retort.secretMaster,Retort (Hemmelig Mester)
+item.appa.calcinator.apprentice,Kalcinator (Lærling)
+item.appa.calcinator.journeyman,Kalcinator (Svend)
+item.appa.calcinator.master,Kalcinator (Mester)
+item.appa.calcinator.grandmaster,Kalcinator (Stormester)
+item.appa.calcinator.secretMaster,Kalcinator (Hemmelig Mester)
+alch.appa.tier.apprentice,Lærling
+alch.appa.tier.journeyman,Svend
+alch.appa.tier.master,Mester
+alch.appa.tier.grandmaster,Stormester
+alch.appa.tier.secretMaster,Hemmelig Mester
+alch.appa.kind.mortar,Morter
+alch.appa.kind.alembic,Alembik
+alch.appa.kind.retort,Retort
+alch.appa.kind.calcinator,Kalcinator
+alch.appa.quality,Kvalitet {q}
+alch.appa.station,Station
+alch.appa.none,Ingen
+alch.appa.stat.mortar,Alle bryg +{p}% · Kraftig +{c}%
+alch.appa.stat.mortarUse,Åbner bærbar eliksirmager
+alch.appa.stat.alembicCut,Bivirkninger -{p}%
+alch.appa.stat.alembicPoison,Giftvarighed +{p}%
+alch.appa.stat.alembicSave,Renhed: spar ingrediens +{p}%
+alch.appa.stat.retort,Positive effekter +{p}%
+alch.appa.stat.calcinator,Alle effekter +{p}%
+alch.appa.short.potency,Styrke
+alch.appa.short.sideEffects,Bivirkninger
+alch.appa.short.poisonDur,Giftvarighed
+broker.coven.secretAppa,Hemmelig Mesters Udstyr
+broker.coven.secretAppaSub,10 Gløder + 2 Stjerneglas → Ukendt værktøj
+broker.coven.secretAppaDone,Alle {n}/{n} fundet — giver en tilfældig dublet
+broker.coven.gotSecretAppa,Pagten smugler dig: {name}.
+features.alchemyApparatus.title,Alkymiudstyr
+features.alchemyApparatus.note,"Tilføjer 5 niveauer af morter, alembik, retort og kalcinator (op til legendariske redskaber). Bruger det bedste af hver slags i oppakning eller vogn."

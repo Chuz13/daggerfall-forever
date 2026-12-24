@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Kurnaz diplomatları, zengin tüccarları ve İmpa
 chargen.race.imperial.gifts,"İmparatorluklular eğitimli kılıç-kalkan disipliniyle dövüşür, ticaret ve iknada öne çıkar ve medeni topraklarda geniş bir itibara sahiptir."
 chargen.race.imperial.ask,Karakteriniz bir İmparatorluklu mu olsun?
 race.overhaul.desc.Imperial,"Sevilen silahlar: Uzun Kılıç ve Ezici Silah (seviyeye bağlı İsabet ve Hasar). +10 Kişilik, +5 Şans. +10 Ticaret ve Görgü, +5 Sokak Bilgisi, +10 Tüccar ve Soylu / +5 Halk itibarı. Lejyon Disiplini (kalkanla): tüm bölgelere +6 Zırh, -25% blok ve itme Yorgunluğu, -25% sersemleme süresi."
+item.appa.mortar.journeyman,Kalfa Havan ve tokmak
+item.appa.mortar.master,Usta Havan ve tokmak
+item.appa.mortar.grandmaster,Büyükusta Havan ve tokmak
+item.appa.mortar.secretMaster,Gizli Usta Havan ve tokmak
+item.appa.alembic.apprentice,Çırak İmbik
+item.appa.alembic.journeyman,Kalfa İmbik
+item.appa.alembic.master,Usta İmbik
+item.appa.alembic.grandmaster,Büyükusta İmbik
+item.appa.alembic.secretMaster,Gizli Usta İmbik
+item.appa.retort.apprentice,Çırak Retort
+item.appa.retort.journeyman,Kalfa Retort
+item.appa.retort.master,Usta Retort
+item.appa.retort.grandmaster,Büyükusta Retort
+item.appa.retort.secretMaster,Gizli Usta Retort
+item.appa.calcinator.apprentice,Çırak Kalsinatör
+item.appa.calcinator.journeyman,Kalfa Kalsinatör
+item.appa.calcinator.master,Usta Kalsinatör
+item.appa.calcinator.grandmaster,Büyükusta Kalsinatör
+item.appa.calcinator.secretMaster,Gizli Usta Kalsinatör
+alch.appa.tier.apprentice,Çırak
+alch.appa.tier.journeyman,Kalfa
+alch.appa.tier.master,Usta
+alch.appa.tier.grandmaster,Büyükusta
+alch.appa.tier.secretMaster,Gizli Usta
+alch.appa.kind.mortar,Havan
+alch.appa.kind.alembic,İmbik
+alch.appa.kind.retort,Retort
+alch.appa.kind.calcinator,Kalsinatör
+alch.appa.quality,Kalite {q}
+alch.appa.station,İstasyon
+alch.appa.none,Yok
+alch.appa.stat.mortar,Tüm iksirler +{p}% · Güçlü +{c}%
+alch.appa.stat.mortarUse,Taşınabilir iksir yapıcıyı açar
+alch.appa.stat.alembicCut,Yan etkiler -{p}%
+alch.appa.stat.alembicPoison,Zehir süresi +{p}%
+alch.appa.stat.alembicSave,Saflık: malzeme koruma +{p}%
+alch.appa.stat.retort,Olumlu etkiler +{p}%
+alch.appa.stat.calcinator,Tüm etkiler +{p}%
+alch.appa.short.potency,Güç
+alch.appa.short.sideEffects,Yan etki
+alch.appa.short.poisonDur,Zehir süresi
+broker.coven.secretAppa,Gizli Usta Aletleri
+broker.coven.secretAppaSub,10 Kor + 2 Yıldız Camı → Bulunmamış Gizli Usta aleti
+broker.coven.secretAppaDone,{n}/{n} tamamı bulundu — rastgele bir kopya verir
+broker.coven.gotSecretAppa,Meclis size gizlice {name} ulaştırır.
+features.alchemyApparatus.title,Simya Aletleri
+features.alchemyApparatus.note,"5 kademe havan, imbik, retort ve kalsinatör ekler (efsanevi Gizli Usta aletlerine kadar). Çantanızdaki veya arabanızdaki en iyilerini kullanır."

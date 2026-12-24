@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Ihr gehört einem disziplinierten, wortgewandten V
 chargen.race.imperial.gifts,"Kaiserliche kämpfen mit geübter Schwert-und-Schild-Disziplin, glänzen in Handel und Überredung und genießen in zivilisierten Landen hohes Ansehen."
 chargen.race.imperial.ask,Soll Euer Charakter ein Kaiserlicher sein?
 race.overhaul.desc.Imperial,"Bevorzugte Waffen: Langklinge & Stumpfe Waffe (stufenskalierter Treffer & Schaden). +10 Persönlichkeit, +5 Glück. +10 Feilschen & Etikette, +5 Gassenwissen, +10 Ansehen bei Händlern & Adel / +5 bei Bürgern. Legionsdisziplin (mit Schild): +6 Rüstung auf alle Teile, -25% Ausdauerkosten für Block & Stoß, -25% Taumeldauer."
+item.appa.mortar.journeyman,Mörser und Stößel (Geselle)
+item.appa.mortar.master,Mörser und Stößel (Meister)
+item.appa.mortar.grandmaster,Mörser und Stößel (Großmeister)
+item.appa.mortar.secretMaster,Mörser und Stößel (Geheimer Meister)
+item.appa.alembic.apprentice,Alambik (Lehrling)
+item.appa.alembic.journeyman,Alambik (Geselle)
+item.appa.alembic.master,Alambik (Meister)
+item.appa.alembic.grandmaster,Alambik (Großmeister)
+item.appa.alembic.secretMaster,Alambik (Geheimer Meister)
+item.appa.retort.apprentice,Retorte (Lehrling)
+item.appa.retort.journeyman,Retorte (Geselle)
+item.appa.retort.master,Retorte (Meister)
+item.appa.retort.grandmaster,Retorte (Großmeister)
+item.appa.retort.secretMaster,Retorte (Geheimer Meister)
+item.appa.calcinator.apprentice,Kalzinator (Lehrling)
+item.appa.calcinator.journeyman,Kalzinator (Geselle)
+item.appa.calcinator.master,Kalzinator (Meister)
+item.appa.calcinator.grandmaster,Kalzinator (Großmeister)
+item.appa.calcinator.secretMaster,Kalzinator (Geheimer Meister)
+alch.appa.tier.apprentice,Lehrling
+alch.appa.tier.journeyman,Geselle
+alch.appa.tier.master,Meister
+alch.appa.tier.grandmaster,Großmeister
+alch.appa.tier.secretMaster,Geheimer Meister
+alch.appa.kind.mortar,Mörser
+alch.appa.kind.alembic,Alambik
+alch.appa.kind.retort,Retorte
+alch.appa.kind.calcinator,Kalzinator
+alch.appa.quality,Qualität {q}
+alch.appa.station,Station
+alch.appa.none,Keine
+alch.appa.stat.mortar,Alle Tränke +{p}% · Mächtig +{c}%
+alch.appa.stat.mortarUse,Öffnet tragbaren Trankmischer
+alch.appa.stat.alembicCut,Nebeneffekte -{p}%
+alch.appa.stat.alembicPoison,Giftdauer +{p}%
+alch.appa.stat.alembicSave,Reinheit: Reagenz sparen +{p}%
+alch.appa.stat.retort,Positive Effekte +{p}%
+alch.appa.stat.calcinator,Alle Effekte +{p}%
+alch.appa.short.potency,Stärke
+alch.appa.short.sideEffects,Nebeneffekte
+alch.appa.short.poisonDur,Giftdauer
+broker.coven.secretAppa,Ausrüstung des Geheimen Meisters
+broker.coven.secretAppaSub,10 Gluten + 2 Sternenglas → Unentdecktes Meisterwerkzeug
+broker.coven.secretAppaDone,Alle {n}/{n} gefunden — Tausch ergibt zufälliges Duplikat
+broker.coven.gotSecretAppa,Der Zirkel schmuggelt euch {name}.
+features.alchemyApparatus.title,Alchemie-Ausrüstung
+features.alchemyApparatus.note,"Fügt 5 Stufen von Mörser und Stößel, Alambik, Retorte und Kalzinator hinzu (bis zu legendären Werkzeugen). Der Trankmischer nutzt das beste jeder Art."

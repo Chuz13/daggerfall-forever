@@ -49,6 +49,13 @@ import {
   evaluateSkyrimMix,
   canInspectIngredient,
 } from '../../systems/alchemy/alchemyEngine.js';
+import {
+  APPARATUS_KINDS,
+  resolveActiveApparatus,
+  apparatusKindLabel,
+  apparatusTierLabel,
+  isAlchemyApparatusOn,
+} from '../../systems/alchemy/alchemyApparatus.js';
 import { alchemyEffectById, alchemyEffectName } from '../../systems/alchemy/alchemyEffects.js';
 import { ingredientEffectsOf } from '../../systems/alchemy/alchemyIngredients.js';
 import {
@@ -406,19 +413,70 @@ const potionMaker = {
       allIngs[0] ??
       null;
 
+    const apparatusOverrides = (w._apparatusOverrides ??= {});
+    const activeAppa = resolveActiveApparatus(w.hooks.entity, { atStation, overrides: apparatusOverrides });
+    const apparatusChips = isAlchemyApparatusOn()
+      ? APPARATUS_KINDS.map((kind) => {
+          const list = activeAppa.available[kind] ?? [];
+          const cur = activeAppa[kind];
+          const isStationLent = kind === 'mortar' && activeAppa.stationLentMortar;
+          const tierTxt = cur
+            ? (isStationLent ? t('alch.appa.station', 'Station') : apparatusTierLabel(cur.tier))
+            : t('alch.appa.none', 'None');
+          const hasChoices = list.length > 0;
+          return {
+            label: `${apparatusKindLabel(kind)}: ${tierTxt}`,
+            on: !!cur,
+            disabled: !hasChoices && !isStationLent,
+            act: () => {
+              if (!hasChoices) return;
+              const ov = apparatusOverrides[kind];
+              if (ov === 0) {
+                delete apparatusOverrides[kind];
+                return;
+              }
+              const curIdx = cur ? list.findIndex((d) => d.templateIndex === cur.templateIndex) : -1;
+              if (curIdx >= 0 && curIdx + 1 < list.length) {
+                apparatusOverrides[kind] = list[curIdx + 1].templateIndex;
+              } else {
+                apparatusOverrides[kind] = 0;
+              }
+            },
+          };
+        })
+      : [];
+
     const preview = evaluateSkyrimMix(potIds, {
       playerEntity: w.hooks.entity,
       atStation,
       onlyKnown: true,
+      apparatusOverrides,
     });
+    const effSaveChance = preview.kind === 'mixed' ? preview.reagentSaveChance : ctx.reagentSaveChance;
     const previewRows = [
       {
         text: t('alch.ui.powerLine', 'Potency: {power}x · Save reagent: {save}%', {
           power: ctx.skillPower.toFixed(2),
-          save: ctx.reagentSaveChance,
+          save: effSaveChance,
         }),
       },
     ];
+    if (activeAppa.enabled) {
+      const aParts = [];
+      const potBonus = Math.round(
+        ((activeAppa.mortar?.powerBonus ?? 0) + (activeAppa.retort?.positiveBonus ?? 0) + (activeAppa.calcinator?.allBonus ?? 0)) * 100,
+      );
+      if (potBonus > 0) aParts.push(`+${potBonus}% ${t('alch.appa.short.potency', 'Potency')}`);
+      if ((activeAppa.alembic?.sideEffectCut ?? 0) > 0) {
+        aParts.push(`-${Math.round(activeAppa.alembic.sideEffectCut * 100)}% ${t('alch.appa.short.sideEffects', 'Side-effects')}`);
+      }
+      if ((activeAppa.alembic?.poisonDurBonus ?? 0) > 0) {
+        aParts.push(`+${Math.round(activeAppa.alembic.poisonDurBonus * 100)}% ${t('alch.appa.short.poisonDur', 'Poison dur')}`);
+      }
+      if (aParts.length > 0) {
+        previewRows.push({ text: aParts.join(' · ') });
+      }
+    }
     if (pot.length === 0) {
       previewRows.push({ text: t('alch.ui.previewEmpty', 'Add 2 or 3 different reagents to brew.') });
     } else if (pot.length === 1) {
@@ -488,6 +546,7 @@ const potionMaker = {
           onClear: () => { w._alchemySearch = ''; },
         },
         { type: 'chips', items: filterChips },
+        ...(apparatusChips.length ? [{ type: 'chips', items: apparatusChips }] : []),
         {
           type: 'cols',
           template: 'minmax(0, 3fr) minmax(0, 2fr)',

@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Faci parte dintr-un popor disciplinat și iscusit 
 chargen.race.imperial.gifts,"Imperialii luptă cu o disciplină exersată a sabiei și scutului, excelează în comerț și convingere și se bucură de bunăvoință în ținuturile civilizate."
 chargen.race.imperial.ask,Personajul tău să fie Imperial?
 race.overhaul.desc.Imperial,"Arme preferate: Lamă lungă și armă contondentă (lovitură și daune scalate cu nivelul). +10 Personalitate, +5 Noroc. +10 Comerț și Etichetă, +5 Iscusință de stradă, +10 prestigiu la Negustori și Nobilime / +5 la Oamenii de rând. Disciplina Legiunii (cu scut): +6 Armură peste tot, -25% oboseală la blocare și împingere, -25% durata dezechilibrării."
+item.appa.mortar.journeyman,Mojar și pistil (Calfă)
+item.appa.mortar.master,Mojar și pistil (Maestru)
+item.appa.mortar.grandmaster,Mojar și pistil (Mare Maestru)
+item.appa.mortar.secretMaster,Mojar și pistil (Maestru Secret)
+item.appa.alembic.apprentice,Alambic (Ucenic)
+item.appa.alembic.journeyman,Alambic (Calfă)
+item.appa.alembic.master,Alambic (Maestru)
+item.appa.alembic.grandmaster,Alambic (Mare Maestru)
+item.appa.alembic.secretMaster,Alambic (Maestru Secret)
+item.appa.retort.apprentice,Retortă (Ucenic)
+item.appa.retort.journeyman,Retortă (Calfă)
+item.appa.retort.master,Retortă (Maestru)
+item.appa.retort.grandmaster,Retortă (Mare Maestru)
+item.appa.retort.secretMaster,Retortă (Maestru Secret)
+item.appa.calcinator.apprentice,Calcinator (Ucenic)
+item.appa.calcinator.journeyman,Calcinator (Calfă)
+item.appa.calcinator.master,Calcinator (Maestru)
+item.appa.calcinator.grandmaster,Calcinator (Mare Maestru)
+item.appa.calcinator.secretMaster,Calcinator (Maestru Secret)
+alch.appa.tier.apprentice,Ucenic
+alch.appa.tier.journeyman,Calfă
+alch.appa.tier.master,Maestru
+alch.appa.tier.grandmaster,Mare Maestru
+alch.appa.tier.secretMaster,Maestru Secret
+alch.appa.kind.mortar,Mojar
+alch.appa.kind.alembic,Alambic
+alch.appa.kind.retort,Retortă
+alch.appa.kind.calcinator,Calcinator
+alch.appa.quality,Calitate {q}
+alch.appa.station,Stație
+alch.appa.none,Niciunul
+alch.appa.stat.mortar,Toate poțiunile +{p}% · Puternic +{c}%
+alch.appa.stat.mortarUse,Deschide alchimia portabilă
+alch.appa.stat.alembicCut,Efecte secundare -{p}%
+alch.appa.stat.alembicPoison,Durata otrăvii +{p}%
+alch.appa.stat.alembicSave,Puritate: păstrează ingredient +{p}%
+alch.appa.stat.retort,Efecte pozitive +{p}%
+alch.appa.stat.calcinator,Toate efectele +{p}%
+alch.appa.short.potency,Putere
+alch.appa.short.sideEffects,Secundare
+alch.appa.short.poisonDur,Durată otravă
+broker.coven.secretAppa,Aparatură de Maestru Secret
+broker.coven.secretAppaSub,10 Jaruri + 2 Sticlă stelară → Unealtă negăsită
+broker.coven.secretAppaDone,Toate {n}/{n} găsite — oferă un duplicat aleator
+broker.coven.gotSecretAppa,Covenul îți strecoară în secret: {name}.
+features.alchemyApparatus.title,Aparatură alchimică
+features.alchemyApparatus.note,"Adaugă 5 niveluri de mojar, alambic, retortă și calcinator (până la unelte legendare). Folosește cele mai bune din rucsac sau căruță."

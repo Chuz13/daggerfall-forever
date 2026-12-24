@@ -30,6 +30,7 @@ import { t } from '../textManager.js';
 import { alchemyEffectById, alchemyEffectName } from './alchemyEffects.js';
 import { ingredientEffectsOf, ingredientPowerMult } from './alchemyIngredients.js';
 import { alchemyBottleArt } from './alchemyArt.js';
+import { resolveActiveApparatus } from './alchemyApparatus.js';
 import {
   knownEffectsOf,
   knownMask,
@@ -122,14 +123,15 @@ export function getAlchemySkillContext(playerEntity) {
 /**
  * Progressive Potent brew chance (%) across all progression modes.
  * @param {ReturnType<typeof getAlchemySkillContext>} ctx
- * @param {{ atStation?: boolean }} [opts]
+ * @param {{ atStation?: boolean, apparatus?: any }} [opts]
  */
-export function computeAlchemyPotentChance(ctx, { atStation = false } = {}) {
+export function computeAlchemyPotentChance(ctx, { atStation = false, apparatus = null } = {}) {
   const base = alchemyBasePotentChance(ctx?.rank ?? 0);
   const stationBonus = atStation ? 10 : 0;
   const distillerBonus = ctx?.distiller ? 10 : 0;
   const herbBonus = ctx?.source === 'professions' ? Math.floor((Math.min(100, ctx.herbRank ?? 0) / 100) * 10) : 0;
-  return Math.max(0, Math.min(100, base + stationBonus + distillerBonus + herbBonus));
+  const mortarPotent = apparatus?.mortar?.potentBonus ?? 0;
+  return Math.max(0, Math.min(100, base + stationBonus + distillerBonus + herbBonus + mortarPotent));
 }
 
 /** Max ingredient effect slot (1..4) unlockable via Inspect at `rank`. */
@@ -225,11 +227,11 @@ function formatBottleName(kind, primaryDef, effectCount, potent) {
 /**
  * Preview or resolve a Skyrim-style mix from 2–3 distinct ingredients.
  * @param {number[]} templateIndices
- * @param {{ playerEntity?: any, atStation?: boolean, onlyKnown?: boolean, allowClassicRecipes?: boolean, potentPctOverride?: number }} [opts]
+ * @param {{ playerEntity?: any, atStation?: boolean, onlyKnown?: boolean, allowClassicRecipes?: boolean, potentPctOverride?: number, apparatusOverrides?: Record<string, number> | null }} [opts]
  */
 export function evaluateSkyrimMix(
   templateIndices,
-  { playerEntity = null, atStation = false, onlyKnown = false, allowClassicRecipes = false, potentPctOverride = 0 } = {},
+  { playerEntity = null, atStation = false, onlyKnown = false, allowClassicRecipes = false, potentPctOverride = 0, apparatusOverrides = null } = {},
 ) {
   const raw = (templateIndices ?? []).filter(Number.isInteger);
   if (raw.length === 0) return { kind: 'empty' };
@@ -274,51 +276,84 @@ export function evaluateSkyrimMix(
   }
 
   const ctx = getAlchemySkillContext(playerEntity);
+  const apparatus = resolveActiveApparatus(playerEntity, { atStation, overrides: apparatusOverrides });
+  const mortarBonus = apparatus.mortar?.powerBonus ?? 0;
+  const retortBonus = apparatus.retort?.positiveBonus ?? 0;
+  const calcBonus = apparatus.calcinator?.allBonus ?? 0;
+  const alembicCut = apparatus.alembic?.sideEffectCut ?? 0;
+  const alembicPoisonDur = apparatus.alembic?.poisonDurBonus ?? 0;
+  const alembicPuritySave = ctx.purity ? (apparatus.alembic?.puritySaveBonus ?? 0) : 0;
+
   const potent = potentPctOverride > 0 ? potentPctOverride : 0;
   const potentScale = potent > 0 ? (100 + potent) / 100 : 1.0;
 
-  let resolved = shared
+  // Step 1: Determine canonical primary polarity from base scores before applying apparatus.
+  const scored = shared
     .map(([id, info]) => {
       const def = alchemyEffectById(id);
       if (!def) return null;
       const concentrated = info.count >= 3;
-      const tripleMult = concentrated ? 1.25 : 1.0;
-      const mult = ctx.skillPower * info.maxMult * tripleMult * potentScale;
-      const mag = def.baseMag > 0 ? Math.max(1, Math.round(def.baseMag * mult)) : 0;
-      let dur = def.baseDur > 0 ? Math.max(1, Math.round(def.baseDur * (0.8 + Math.min(120, ctx.rank) * 0.008) * potentScale)) : 0;
-      if (Number.isFinite(def.maxDur)) dur = Math.min(def.maxDur, dur);
-      let chance;
-      if (Number.isFinite(def.chanceMin) && Number.isFinite(def.chanceMax)) {
-        const tNorm = Math.min(100, Math.max(0, ctx.rank)) / 100;
-        const rawChance = def.chanceMin + (def.chanceMax - def.chanceMin) * tNorm;
-        chance = Math.max(1, Math.min(100, Math.round(rawChance * potentScale)));
-      }
       const score = def.baseValue * info.maxMult * (concentrated ? 1.15 : 1.0);
-      return {
-        id: def.id,
-        def,
-        mag,
-        dur,
-        chance,
-        concentrated,
-        score,
-        polarity: def.polarity,
-        participants: info.participants,
-      };
+      return { id: def.id, def, info, concentrated, score, polarity: def.polarity };
     })
     .filter(Boolean)
     .sort((a, b) => b.score - a.score);
 
-  if (resolved.length === 0) {
+  if (scored.length === 0) {
     return { kind: 'failed', reason: 'noMatch' };
   }
-  const primary = resolved[0];
+  const primary = scored[0];
   const primaryPolarity = primary.polarity;
   let purified = false;
+  let sideEffectsReduced = false;
 
-  if (ctx.purity && resolved.some((e) => e.polarity !== primaryPolarity)) {
-    resolved = resolved.filter((e) => e.polarity === primaryPolarity);
-    purified = true;
+  // Step 2: Apply apparatus scaling & Alembic side-effect filtering per polarity.
+  const resolved = [];
+  for (const row of scored) {
+    const { def, info, concentrated } = row;
+    const isOffPolarity = def.polarity !== primaryPolarity;
+    if (isOffPolarity && (ctx.purity || alembicCut >= 1)) {
+      purified = true;
+      continue;
+    }
+
+    const tripleMult = concentrated ? 1.25 : 1.0;
+    const appMult = isOffPolarity
+      ? Math.max(0.05, 1 - alembicCut)
+      : (primaryPolarity === 'positive'
+          ? 1 + mortarBonus + retortBonus + calcBonus
+          : 1 + mortarBonus + calcBonus); // Alembic NEVER nerfs poison potency
+    if (isOffPolarity && alembicCut > 0) sideEffectsReduced = true;
+
+    const mult = ctx.skillPower * info.maxMult * tripleMult * potentScale * appMult;
+    const mag = def.baseMag > 0 ? Math.max(1, Math.round(def.baseMag * mult)) : 0;
+    const durAppMult = isOffPolarity ? Math.max(0.05, 1 - alembicCut) : appMult;
+    let dur = def.baseDur > 0
+      ? Math.max(1, Math.round(def.baseDur * (0.8 + Math.min(120, ctx.rank) * 0.008) * potentScale * durAppMult))
+      : 0;
+    if (Number.isFinite(def.maxDur)) dur = Math.min(def.maxDur, dur);
+    let chance;
+    if (Number.isFinite(def.chanceMin) && Number.isFinite(def.chanceMax)) {
+      const tNorm = Math.min(100, Math.max(0, ctx.rank)) / 100;
+      const rawChance = def.chanceMin + (def.chanceMax - def.chanceMin) * tNorm;
+      const chanceMult = isOffPolarity ? Math.max(0.05, 1 - alembicCut) : 1.0;
+      chance = Math.max(1, Math.min(100, Math.round(rawChance * potentScale * chanceMult)));
+    }
+    resolved.push({
+      id: def.id,
+      def,
+      mag,
+      dur,
+      chance,
+      concentrated,
+      score: row.score,
+      polarity: def.polarity,
+      participants: info.participants,
+    });
+  }
+
+  if (resolved.length === 0) {
+    return { kind: 'failed', reason: 'noMatch' };
   }
 
   const impure = resolved.some((e) => e.polarity !== primaryPolarity);
@@ -329,13 +364,15 @@ export function evaluateSkyrimMix(
     dur: e.dur,
     ...(Number.isInteger(e.chance) ? { chance: e.chance } : {}),
   }));
-  const durationS = bottleKind === 'poison' ? computePoisonDurationS(ctx.rank, { brewer: ctx.brewer, potent }) : 0;
+  const baseDurS = bottleKind === 'poison' ? computePoisonDurationS(ctx.rank, { brewer: ctx.brewer, potent }) : 0;
+  const durationS = bottleKind === 'poison' ? Math.round(baseDurS * (1 + alembicPoisonDur)) : 0;
   const value = computeAntiExploitPrice(compactEffects, ctx.rank, potent);
   const count =
     ctx.source === 'csf'
       ? (ctx.rank >= 75 ? 3 : 2)
       : brewCount(ctx.rank, ctx.brewer ? 'brewer' : null, null);
-  const potentOdds = computeAlchemyPotentChance(ctx, { atStation });
+  const potentOdds = computeAlchemyPotentChance(ctx, { atStation, apparatus });
+  const reagentSaveChance = Math.min(40, ctx.reagentSaveChance + alembicPuritySave);
   const art = alchemyBottleArt(primary.def.tint);
   const name = formatBottleName(bottleKind, primary.def, compactEffects.length, potent);
   const sig = buildCompactSig(bottleKind, compactEffects, durationS, potent);
@@ -353,9 +390,11 @@ export function evaluateSkyrimMix(
     count,
     value,
     purified,
+    sideEffectsReduced,
     impure,
     hasConcentrated: resolved.some((e) => e.concentrated),
-    reagentSaveChance: ctx.reagentSaveChance,
+    reagentSaveChance,
+    apparatus,
     art,
     ctx,
   };
@@ -365,10 +404,13 @@ export function evaluateSkyrimMix(
  * Execute a Skyrim mix: rolls Potent, discovers all shared effects on participating
  * ingredients (or records failed pairs), and returns the final result + minted bottles.
  * @param {number[]} templateIndices
- * @param {{ playerEntity?: any, atStation?: boolean, rolls?: () => number }} [opts]
+ * @param {{ playerEntity?: any, atStation?: boolean, rolls?: () => number, apparatusOverrides?: Record<string, number> | null }} [opts]
  */
-export function resolveSkyrimMix(templateIndices, { playerEntity = null, atStation = false, rolls = Math.random } = {}) {
-  const pre = evaluateSkyrimMix(templateIndices, { playerEntity, atStation, onlyKnown: false });
+export function resolveSkyrimMix(
+  templateIndices,
+  { playerEntity = null, atStation = false, rolls = Math.random, apparatusOverrides = null } = {},
+) {
+  const pre = evaluateSkyrimMix(templateIndices, { playerEntity, atStation, onlyKnown: false, apparatusOverrides });
   if (pre.kind !== 'mixed') {
     if (pre.kind === 'failed' && pre.reason === 'noMatch') {
       recordFailedPairs(templateIndices);
@@ -385,6 +427,7 @@ export function resolveSkyrimMix(templateIndices, { playerEntity = null, atStati
         atStation,
         onlyKnown: false,
         potentPctOverride: potentBonusPct,
+        apparatusOverrides,
       })
     : pre;
 

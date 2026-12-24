@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Należysz do zdyscyplinowanego, wygadanego ludu s�
 chargen.race.imperial.gifts,"Cesarscy walczą z wyćwiczoną dyscypliną miecza i tarczy, przodują w handlu i perswazji oraz cieszą się przychylnością w cywilizowanych krainach."
 chargen.race.imperial.ask,Czy twoja postać ma być Cesarskim?
 race.overhaul.desc.Imperial,"Ulubiona broń: Długie ostrze i broń obuchowa (trafienie i obrażenia skalowane z poziomem). +10 Osobowość, +5 Szczęście. +10 Handel i Etykieta, +5 Znajomość ulicy, +10 reputacja u Kupców i Szlachty / +5 u Plebsu. Dyscyplina Legionu (z tarczą): +6 Pancerza na wszystkie części, -25% koszt zmęczenia bloku i odepchnięcia, -25% czasu zachwiania."
+item.appa.mortar.journeyman,Moździerz i tłuczek (Rzemieślnik)
+item.appa.mortar.master,Moździerz i tłuczek (Mistrz)
+item.appa.mortar.grandmaster,Moździerz i tłuczek (Arcymistrz)
+item.appa.mortar.secretMaster,Moździerz i tłuczek (Tajny Mistrz)
+item.appa.alembic.apprentice,Alembik (Czeladnik)
+item.appa.alembic.journeyman,Alembik (Rzemieślnik)
+item.appa.alembic.master,Alembik (Mistrz)
+item.appa.alembic.grandmaster,Alembik (Arcymistrz)
+item.appa.alembic.secretMaster,Alembik (Tajny Mistrz)
+item.appa.retort.apprentice,Retorta (Czeladnik)
+item.appa.retort.journeyman,Retorta (Rzemieślnik)
+item.appa.retort.master,Retorta (Mistrz)
+item.appa.retort.grandmaster,Retorta (Arcymistrz)
+item.appa.retort.secretMaster,Retorta (Tajny Mistrz)
+item.appa.calcinator.apprentice,Kalcynator (Czeladnik)
+item.appa.calcinator.journeyman,Kalcynator (Rzemieślnik)
+item.appa.calcinator.master,Kalcynator (Mistrz)
+item.appa.calcinator.grandmaster,Kalcynator (Arcymistrz)
+item.appa.calcinator.secretMaster,Kalcynator (Tajny Mistrz)
+alch.appa.tier.apprentice,Czeladnik
+alch.appa.tier.journeyman,Rzemieślnik
+alch.appa.tier.master,Mistrz
+alch.appa.tier.grandmaster,Arcymistrz
+alch.appa.tier.secretMaster,Tajny Mistrz
+alch.appa.kind.mortar,Moździerz
+alch.appa.kind.alembic,Alembik
+alch.appa.kind.retort,Retorta
+alch.appa.kind.calcinator,Kalcynator
+alch.appa.quality,Jakość {q}
+alch.appa.station,Stanowisko
+alch.appa.none,Brak
+alch.appa.stat.mortar,Wszystkie mikstury +{p}% · Silna +{c}%
+alch.appa.stat.mortarUse,Otwiera przenośny warsztat
+alch.appa.stat.alembicCut,Skutki uboczne -{p}%
+alch.appa.stat.alembicPoison,Czas trucizny +{p}%
+alch.appa.stat.alembicSave,Czystość: zachowaj składnik +{p}%
+alch.appa.stat.retort,Efekty pozytywne +{p}%
+alch.appa.stat.calcinator,Wszystkie efekty +{p}%
+alch.appa.short.potency,Moc
+alch.appa.short.sideEffects,Uboczne
+alch.appa.short.poisonDur,Czas trucizny
+broker.coven.secretAppa,Aparatura Tajnego Mistrza
+broker.coven.secretAppaSub,10 Żarów + 2 Gwiezdne Szkło → Nieodnalezione narzędzie
+broker.coven.secretAppaDone,Znaleziono wszystkie {n}/{n} — wymiana daje duplikat
+broker.coven.gotSecretAppa,Kowen potajemnie przekazuje ci: {name}.
+features.alchemyApparatus.title,Aparatura alchemiczna
+features.alchemyApparatus.note,"Dodaje 5 poziomów moździerza, alembika, retorty i kalcynatora (aż po legendarne narzędzia Tajnego Mistrza). Używa najlepszych z plecaka lub wozu."

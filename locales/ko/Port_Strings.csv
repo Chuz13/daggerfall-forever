@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"당신은 절제되고 언변이 뛰어난 민족�
 chargen.race.imperial.gifts,"임페리얼은 숙련된 검과 방패의 전술로 싸우며, 거래와 설득에 뛰어나고 문명화된 땅 어디서나 폭넓은 호의를 얻습니다."
 chargen.race.imperial.ask,임페리얼로 캐릭터를 생성하시겠습니까?
 race.overhaul.desc.Imperial,"선호 무기: 장검 및 둔기(레벨 비례 명중 및 피해). 매력 +10, 운 +5. 상술·예절 +10, 뒷골목 지식 +5, 상인·귀족 평판 +10 / 평민 +5. 군단의 규율(방패 착용 시): 모든 부위 방어도 +6, 방어·밀치기 피로 소모 -25%, 경직 시간 -25%."
+item.appa.mortar.journeyman,숙련의 막자사발과 막자
+item.appa.mortar.master,장인의 막자사발과 막자
+item.appa.mortar.grandmaster,거장의 막자사발과 막자
+item.appa.mortar.secretMaster,비밀의 거장의 막자사발과 막자
+item.appa.alembic.apprentice,수습의 증류기
+item.appa.alembic.journeyman,숙련의 증류기
+item.appa.alembic.master,장인의 증류기
+item.appa.alembic.grandmaster,거장의 증류기
+item.appa.alembic.secretMaster,비밀의 거장의 증류기
+item.appa.retort.apprentice,수습의 레토르트
+item.appa.retort.journeyman,숙련의 레토르트
+item.appa.retort.master,장인의 레토르트
+item.appa.retort.grandmaster,거장의 레토르트
+item.appa.retort.secretMaster,비밀의 거장의 레토르트
+item.appa.calcinator.apprentice,수습의 소성기
+item.appa.calcinator.journeyman,숙련의 소성기
+item.appa.calcinator.master,장인의 소성기
+item.appa.calcinator.grandmaster,거장의 소성기
+item.appa.calcinator.secretMaster,비밀의 거장의 소성기
+alch.appa.tier.apprentice,수습
+alch.appa.tier.journeyman,숙련
+alch.appa.tier.master,장인
+alch.appa.tier.grandmaster,거장
+alch.appa.tier.secretMaster,비밀의 거장
+alch.appa.kind.mortar,막자사발
+alch.appa.kind.alembic,증류기
+alch.appa.kind.retort,레토르트
+alch.appa.kind.calcinator,소성기
+alch.appa.quality,품질 {q}
+alch.appa.station,작업대
+alch.appa.none,없음
+alch.appa.stat.mortar,모든 조합 +{p}% · 강력 +{c}%
+alch.appa.stat.mortarUse,휴대용 조합창 열기
+alch.appa.stat.alembicCut,부작용 -{p}%
+alch.appa.stat.alembicPoison,독 지속 +{p}%
+alch.appa.stat.alembicSave,순수: 재료 보존 +{p}%
+alch.appa.stat.retort,긍정 효과 +{p}%
+alch.appa.stat.calcinator,모든 효과 +{p}%
+alch.appa.short.potency,효력
+alch.appa.short.sideEffects,부작용
+alch.appa.short.poisonDur,독 지속
+broker.coven.secretAppa,비밀의 거장 기구
+broker.coven.secretAppaSub,불씨 10 + 별유리 2 → 미발견 기구
+broker.coven.secretAppaDone,{n}/{n} 모두 발견 — 무작위 중복 획득
+broker.coven.gotSecretAppa,마녀단이 은밀히 {name}을(를) 건넸습니다.
+features.alchemyApparatus.title,연금술 기구
+features.alchemyApparatus.note,"막자사발, 증류기, 레토르트, 소성기 5등급(전설의 비밀의 거장까지)을 추가합니다. 가방이나 마차의 최고 등급 기구를 자동 사용합니다."

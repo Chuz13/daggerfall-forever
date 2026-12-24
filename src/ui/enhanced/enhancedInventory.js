@@ -148,7 +148,8 @@ import { sortInPlace, SORT_STORE_KINDS, PACK_SORT_MODES } from '../packSort.js';
 import { entityMaxEncumbrance } from '../../combat/formulas.js';   // AUDIT 26: PlayerEntity.MaxEncumbrance, enchantment allowance and all
 import { liveStat } from '../../systems/statMods.js';
 import { conditionWord, conditionPercentage, itemNameParts, itemLongName, itemDamageLine, itemArmourLine, itemArmorTypeLine, itemHandsLine, weaponMaterialTraitText, itemQualityText } from '../../systems/item/itemInfo.js';   // RF6: the long name's two parts, ResolveItemLongName's arms once
-import { survivalInfoTokens, potionMacroName, potionRecipeIngredientNames, alchemyBottleLines, weaponPoisonLines, ingredientAlchemyLines } from '../../systems/item/itemInfo.js'; import { isPortalStone } from '../../systems/gate/gateSpoils.js';   // AUDIT SURV C: the survival items' tokens on this skin's card too
+import { survivalInfoTokens, potionMacroName, potionRecipeIngredientNames, alchemyBottleLines, weaponPoisonLines, ingredientAlchemyLines, apparatusInfoLines } from '../../systems/item/itemInfo.js'; import { isPortalStone } from '../../systems/gate/gateSpoils.js';   // AUDIT SURV C: the survival items' tokens on this skin's card too
+import { isAlchemyApparatus } from '../../systems/alchemy/alchemyApparatus.js';
 import { isSkyrimAlchemyOn } from '../../systems/alchemy/alchemyEngine.js';
 import { isIngredient } from '../../systems/potions.js';
 import { isStarglass } from '../../systems/starfall/starglass.js';   // AUDIT STAR I2: Starfall Glass's lines on this skin's card
@@ -494,6 +495,7 @@ export function itemLine(item, identity = undefined) {
     ...(item?.alch ? { alchemy: alchemyBottleLines(item) } : {}),
     ...(item?.alchPoison ? { alchemy: weaponPoisonLines(item) } : {}),
     ...(isSkyrimAlchemyOn() && isIngredient(item) ? { alchemy: ingredientAlchemyLines(item) } : {}),
+    ...(isAlchemyApparatus(item) ? { alchemy: apparatusInfoLines(item) } : {}),
     // MAPLOOT1 (Discord: "Potion recipe's can't be read at all"): a recipe is READ, not used - DFU's use arm
     // is cannotUseThis (DaggerfallInventoryWindow.cs:1732-1740) and the knowledge is ShowInfoPopup's
     // (:1602-1609): "Recipe for Potion of %po" and the chained PotionRecipeIngredients box. This skin has no

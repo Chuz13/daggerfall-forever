@@ -535,7 +535,7 @@ import { brokerStock, brokerDay, brokerBought, makeBrokerSale, spendableStonesIn
 import {
   offlinePanoplyRows, buyOfflinePanoply, starglassCount, spendableStarglassIn,
   tradeableAethericsIn, exchangeStarglassForEmbers, exchangeStarglassForWitchPiece,
-  exchangeAethericForEmbers, exchangeEmberForPellets, exchangeDaedricReliquary,
+  exchangeAethericForEmbers, exchangeEmberForPellets, exchangeDaedricReliquary, exchangeSecretMasterApparatus,
 } from '../systems/sigil/offlineBroker.js';
 import { rollOfflinePreApotheosisSpoils } from '../systems/offlineRelicLoot.js';
 import { drawGateBanner } from '../ui/gate/gateBanner.js';
@@ -27330,6 +27330,17 @@ export async function bootWorld(canvas, renderer, params, status) {
     daedricReliquary: () => {
       playerEntity.items = playerEntity.items || [];
       const r = exchangeDaedricReliquary({
+        items: playerEntity.items,
+        canCarry: (item, rest) => planTake(item, { bag: rest, entity: playerEntity, dryRun: true }).ok,
+      });
+      if (!r.ok) return r.reason === 'heavy' ? { ...r, text: cannotCarryText() } : r;
+      audio.playOneShot(SOUND.GoldPieces, 1);
+      surfacePlayer();
+      return r;
+    },
+    secretMasterApparatus: () => {
+      playerEntity.items = playerEntity.items || [];
+      const r = exchangeSecretMasterApparatus({
         items: playerEntity.items,
         canCarry: (item, rest) => planTake(item, { bag: rest, entity: playerEntity, dryRun: true }).ok,
       });

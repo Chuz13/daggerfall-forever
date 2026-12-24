@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Kuulut kurinalaiseen ja sanavalmiiseen kansaan, jo
 chargen.race.imperial.gifts,"Keisarilliset taistelevat harjaantuneella miekka- ja kilpikurilla, loistavat kaupankäynnissä ja suostuttelussa ja nauttivat laajaa suosiota sivistyneillä mailla."
 chargen.race.imperial.ask,Tuleeko hahmostasi keisarillinen?
 race.overhaul.desc.Imperial,"Suosiaseet: Pitkä terä ja tylpät aseet (tason mukaan skaalautuva osuma ja vahinko). +10 Persoonallisuus, +5 Onni. +10 Kaupankäynti ja Etiketti, +5 Katutaito, +10 maine Kauppiailla ja Aatelilla / +5 Tavallisella kansalla. Legioonan kuri (kilven kanssa): +6 Panssari joka osaan, -25% torjunta- ja työntöväsymys, -25% horjumisen kesto."
+item.appa.mortar.journeyman,Huhmare ja survin (Kisälli)
+item.appa.mortar.master,Huhmare ja survin (Mestari)
+item.appa.mortar.grandmaster,Huhmare ja survin (Suurmestari)
+item.appa.mortar.secretMaster,Huhmare ja survin (Salainen mestari)
+item.appa.alembic.apprentice,Tislauskolvi (Oppipoika)
+item.appa.alembic.journeyman,Tislauskolvi (Kisälli)
+item.appa.alembic.master,Tislauskolvi (Mestari)
+item.appa.alembic.grandmaster,Tislauskolvi (Suurmestari)
+item.appa.alembic.secretMaster,Tislauskolvi (Salainen mestari)
+item.appa.retort.apprentice,Retortti (Oppipoika)
+item.appa.retort.journeyman,Retortti (Kisälli)
+item.appa.retort.master,Retortti (Mestari)
+item.appa.retort.grandmaster,Retortti (Suurmestari)
+item.appa.retort.secretMaster,Retortti (Salainen mestari)
+item.appa.calcinator.apprentice,Kalsinaattori (Oppipoika)
+item.appa.calcinator.journeyman,Kalsinaattori (Kisälli)
+item.appa.calcinator.master,Kalsinaattori (Mestari)
+item.appa.calcinator.grandmaster,Kalsinaattori (Suurmestari)
+item.appa.calcinator.secretMaster,Kalsinaattori (Salainen mestari)
+alch.appa.tier.apprentice,Oppipoika
+alch.appa.tier.journeyman,Kisälli
+alch.appa.tier.master,Mestari
+alch.appa.tier.grandmaster,Suurmestari
+alch.appa.tier.secretMaster,Salainen mestari
+alch.appa.kind.mortar,Huhmare
+alch.appa.kind.alembic,Tislauskolvi
+alch.appa.kind.retort,Retortti
+alch.appa.kind.calcinator,Kalsinaattori
+alch.appa.quality,Laatu {q}
+alch.appa.station,Asema
+alch.appa.none,Ei ole
+alch.appa.stat.mortar,Kaikki juomat +{p}% · Väkevä +{c}%
+alch.appa.stat.mortarUse,Avaa kannettavan alkemian
+alch.appa.stat.alembicCut,Haittavaikutukset -{p}%
+alch.appa.stat.alembicPoison,Myrkyn kesto +{p}%
+alch.appa.stat.alembicSave,Puhtaus: säästä ainesosa +{p}%
+alch.appa.stat.retort,Hyvät vaikutukset +{p}%
+alch.appa.stat.calcinator,Kaikki vaikutukset +{p}%
+alch.appa.short.potency,Teho
+alch.appa.short.sideEffects,Haitat
+alch.appa.short.poisonDur,Myrkyn kesto
+broker.coven.secretAppa,Salaisen mestarin välineet
+broker.coven.secretAppaSub,10 hiiltä + 2 tähtilasia → Löytämätön työkalu
+broker.coven.secretAppaDone,Kaikki {n}/{n} löydetty — vaihto antaa kaksoiskappaleen
+broker.coven.gotSecretAppa,Noitapiiri salakuljettaa sinulle: {name}.
+features.alchemyApparatus.title,Alkemiavälineet
+features.alchemyApparatus.note,"Lisää 5 tasoa huhmareesta, tislauskolvista, retortista ja kalsinaattorista (legendaarisiin välineisiin asti). Käyttää parasta lajistaan repussa tai vaunuissa."

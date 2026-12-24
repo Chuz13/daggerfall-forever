@@ -13218,3 +13218,50 @@ chargen.race.imperial.people,"Appartieni a un popolo disciplinato e dalla parola
 chargen.race.imperial.gifts,"Gli Imperiali combattono con consumata disciplina di spada e scudo, eccellono nel commercio e nella persuasione e godono di ampio favore nelle terre civilizzate."
 chargen.race.imperial.ask,Il tuo personaggio sarà un Imperiale?
 race.overhaul.desc.Imperial,"Armi preferite: Lama lunga e Arma contundente (colpo e danni scalati col livello). +10 Personalità, +5 Fortuna. +10 Commercio ed Etichetta, +5 Malizia cittadina, +10 stima Mercanti e Nobiltà / +5 Popolani. Disciplina della Legione (con scudo): +6 Armatura ovunque, -25% fatica di parata e spinta, -25% durata dello stordimento."
+item.appa.mortar.journeyman,Mortaio e pestello (Qualificato)
+item.appa.mortar.master,Mortaio e pestello (Maestro)
+item.appa.mortar.grandmaster,Mortaio e pestello (Gran Maestro)
+item.appa.mortar.secretMaster,Mortaio e pestello (Maestro Segreto)
+item.appa.alembic.apprentice,Alambicco (Apprendista)
+item.appa.alembic.journeyman,Alambicco (Qualificato)
+item.appa.alembic.master,Alambicco (Maestro)
+item.appa.alembic.grandmaster,Alambicco (Gran Maestro)
+item.appa.alembic.secretMaster,Alambicco (Maestro Segreto)
+item.appa.retort.apprentice,Storta (Apprendista)
+item.appa.retort.journeyman,Storta (Qualificato)
+item.appa.retort.master,Storta (Maestro)
+item.appa.retort.grandmaster,Storta (Gran Maestro)
+item.appa.retort.secretMaster,Storta (Maestro Segreto)
+item.appa.calcinator.apprentice,Calcinatore (Apprendista)
+item.appa.calcinator.journeyman,Calcinatore (Qualificato)
+item.appa.calcinator.master,Calcinatore (Maestro)
+item.appa.calcinator.grandmaster,Calcinatore (Gran Maestro)
+item.appa.calcinator.secretMaster,Calcinatore (Maestro Segreto)
+alch.appa.tier.apprentice,Apprendista
+alch.appa.tier.journeyman,Qualificato
+alch.appa.tier.master,Maestro
+alch.appa.tier.grandmaster,Gran Maestro
+alch.appa.tier.secretMaster,Maestro Segreto
+alch.appa.kind.mortar,Mortaio
+alch.appa.kind.alembic,Alambicco
+alch.appa.kind.retort,Storta
+alch.appa.kind.calcinator,Calcinatore
+alch.appa.quality,Qualità {q}
+alch.appa.station,Stazione
+alch.appa.none,Nessuno
+alch.appa.stat.mortar,Tutte pozioni +{p}% · Potente +{c}%
+alch.appa.stat.mortarUse,Apre il laboratorio portatile
+alch.appa.stat.alembicCut,Effetti collaterali -{p}%
+alch.appa.stat.alembicPoison,Durata veleno +{p}%
+alch.appa.stat.alembicSave,Purezza: risparmia reagente +{p}%
+alch.appa.stat.retort,Effetti positivi +{p}%
+alch.appa.stat.calcinator,Tutti gli effetti +{p}%
+alch.appa.short.potency,Potenza
+alch.appa.short.sideEffects,Collaterali
+alch.appa.short.poisonDur,Dur. veleno
+broker.coven.secretAppa,Strumenti del Maestro Segreto
+broker.coven.secretAppaSub,10 Braci + 2 Vetro stellare → Strumento non trovato
+broker.coven.secretAppaDone,Tutti {n}/{n} trovati — lo scambio dà un duplicato
+broker.coven.gotSecretAppa,La congrega ti procura in segreto: {name}.
+features.alchemyApparatus.title,Apparecchi alchemici
+features.alchemyApparatus.note,"Aggiunge 5 gradi di mortaio, alambicco, storta e calcinatore (fino agli strumenti leggendari). Usa il migliore di ogni tipo nello zaino o nel carro."
