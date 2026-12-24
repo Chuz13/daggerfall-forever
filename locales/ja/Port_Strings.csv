@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,{name}の闇は打ち砕かれた！
 hotspots.colossus.immersiveSpawned,大地が震える——{colossus}が{name}に迫る！
 hotspots.colossus.immersiveDefeated,{name}の守護者は討ち倒された！
 hotspots.npc.allKnown,旅人よ、この地の暗い隅々まで既によくご存じのようだな。
+race.orc.name,オーク
+race.orc.home,オルシニウム
+chargen.race.orc.home,オークはハイロックのロスガー山脈にあるオルシニウムの出身です。
+chargen.race.orc.people,あなたは強靭な緑の肌を持つ民の一員であり、恐れ知らずの戦士とタムリエル最高の鍛冶師として知られています。
+chargen.race.orc.gifts,オークは斧とメイスで強烈な一撃を放ち、毒や病気に強く、山の寒さにも耐えます。
+chargen.race.orc.ask,キャラクターをオークにしますか？
+race.overhaul.desc.Orc,得意武器：斧＆鈍器（レベルに応じて命中・ダメージ上昇）。腕力・持久力+10、魅力-10、気力-5。毒・疾病耐性+30%、耐寒+10°、全部位防具+8、よろめき時間-50%（鉄の構え）、鍛冶品質+5、庶民評価-5／商人・貴族評価-10。

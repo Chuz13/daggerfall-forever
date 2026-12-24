@@ -43,7 +43,9 @@ import {
   racialNightVisionBoost,
   isGreenPactProtected,
   racialOverhaulInfo,
+  racialStaggerDurationMult,
 } from '../../src/systems/racialOverhaulData.js';
+import { applyPlayerStagger, clearPlayerStagger, playerStaggerState } from '../../src/systems/blowEffects.js';
 import {
   installRacialOverhaul,
   recalcEntityForRacialToggle,
@@ -454,8 +456,8 @@ describe('Racial Overhaul', () => {
   it('passes runAllRacesMatrixAudit(10) and integrates with session, combat, timeline loggers, and raceaudit console command', () => {
     const matrix = runAllRacesMatrixAudit(10);
     assert.equal(matrix.ok, true);
-    assert.equal(matrix.passed, 8);
-    assert.equal(matrix.total, 8);
+    assert.equal(matrix.passed, 9);
+    assert.equal(matrix.total, 9);
 
     clearTimeline();
     const prevSnapshotRace = { race: playerEntity.race, raceId: playerEntity.raceId, level: playerEntity.level, health: playerEntity.health, maxHealth: playerEntity.maxHealth, magicka: playerEntity.magicka, maxMagicka: playerEntity.maxMagicka, fatigue: playerEntity.fatigue };
@@ -501,7 +503,7 @@ describe('Racial Overhaul', () => {
       assert.ok(events.includes('RACIAL_SAVE_RESTORED'));
 
       const cmdAll = executeConsoleLine('raceaudit all 10');
-      assert.match(cmdAll, /8\/8 PASS/);
+      assert.match(cmdAll, /9\/9 PASS/);
     } finally {
       Object.assign(playerEntity, prevSnapshotRace);
     }
@@ -712,5 +714,53 @@ describe('Racial Overhaul Stage-3 regression fixes', () => {
     assert.doesNotMatch(slSrc, /addEventListener\(['"](beforeunload|pagehide)['"]/);
     assert.match(dmSrc, /_exitFlushed/);
     assert.match(dmSrc, /playerEntity\?\.chargenDone/);
+  });
+
+  it('Orc integrates into Racial Overhaul with stat/social penalties, Iron Poise stagger reduction, armor, and quick start', () => {
+    const orc = makePlayer(RACES.Orc, 10, { race: 'Orc' });
+    computeEntityMods(orc);
+    assert.equal(liveStat(orc, 'strength'), 70);
+    assert.equal(liveStat(orc, 'endurance'), 70);
+    assert.equal(liveStat(orc, 'personality'), 40);
+    assert.equal(liveStat(orc, 'willpower'), 45);
+    assert.deepEqual(orc._mods.armorParts, [8, 8, 8, 8, 8, 8, 8]);
+    assert.equal(orc._mods.coldDegrees, 10);
+
+    // Low-stat floor guard: penalties never drop Personality/Willpower below 5
+    const lowOrc = makePlayer(RACES.Orc, 1, {
+      race: 'Orc',
+      stats: { strength: 50, intelligence: 50, willpower: 7, agility: 50, endurance: 50, personality: 8, speed: 50, luck: 50 },
+    });
+    computeEntityMods(lowOrc);
+    assert.equal(liveStat(lowOrc, 'personality'), 5);
+    assert.equal(liveStat(lowOrc, 'willpower'), 5);
+
+    // Social penalty & dressStanding breakdown
+    const bd = dressStandingBreakdown(orc);
+    assert.deepEqual(bd.racialGroups, [-5, -10, 0, -10, 0]);
+
+    // Favored weapons: Axe & BluntWeapon only
+    assert.ok(overhaulRacialCombatMods(orc, {}, SKILLS.Axe).damageMod > 0);
+    assert.ok(overhaulRacialCombatMods(orc, {}, SKILLS.BluntWeapon).toHitMod > 0);
+    assert.equal(overhaulRacialCombatMods(orc, {}, SKILLS.LongBlade).damageMod, 0);
+
+    // Iron Poise: 0.5x hard player stagger duration
+    assert.equal(racialStaggerDurationMult(orc), 0.5);
+    clearPlayerStagger(orc);
+    applyPlayerStagger({ entity: orc, now: 100, bypassGuard: true, skipShake: true, lockSeconds: 0.6 });
+    const stOrc = playerStaggerState(100);
+    assert.ok(Math.abs(stOrc.lockRemaining - 0.3) < 1e-6, `expected 0.3s lock, got ${stOrc.lockRemaining}`);
+    clearPlayerStagger(orc);
+
+    // Test Room dropdown preset parses cleanly
+    const p1 = parseTestRaceId('race-Orc-1');
+    const p10 = parseTestRaceId('race-Orc-10');
+    assert.equal(p1?.tpl?.key, 'Orc');
+    assert.equal(p10?.level, 10);
+
+    // Full 9-race matrix audit
+    const matrix = runAllRacesMatrixAudit(10);
+    assert.equal(matrix.total, 9);
+    assert.equal(matrix.passed, 9, JSON.stringify(matrix.results.filter((r) => !r.ok).map((r) => ({ race: r.race, anomalies: r.anomalies }))));
   });
 });

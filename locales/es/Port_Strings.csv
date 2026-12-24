@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,¡La oscuridad de {name} ha sido quebrada!
 hotspots.colossus.immersiveSpawned,¡La tierra tiembla — {colossus} acecha en {name}!
 hotspots.colossus.immersiveDefeated,¡El guardián de {name} ha caído!
 hotspots.npc.allKnown,"Parece que ya conoces cada rincón oscuro de estas tierras, viajero."
+race.orc.name,Orco
+race.orc.home,Orsinium
+chargen.race.orc.home,"Los orcos provienen de Orsinium, en las montañas Wrothgarian de Roca Alta."
+chargen.race.orc.people,"Formas parte de un pueblo fuerte de piel verde, célebre por sus guerreros intrépidos y los mejores herreros de Tamriel."
+chargen.race.orc.gifts,"Los orcos golpean con fuerza con hachas y mazas, resisten venenos y enfermedades y soportan el frío de la montaña."
+chargen.race.orc.ask,¿Será tu personaje un orco?
+race.overhaul.desc.Orc,"Armas favoritas: Hacha y Contundente (acierto y daño según nivel). +10 Fuerza y Resistencia, -10 Personalidad, -5 Voluntad. +30% resistencia a veneno y enfermedad, +10° tolerancia al frío, +8 armadura en todas las partes, -50% duración de aturdimiento (Temple de hierro), +5 margen de calidad en herrería, -5 con el vulgo / -10 con mercaderes y nobleza."

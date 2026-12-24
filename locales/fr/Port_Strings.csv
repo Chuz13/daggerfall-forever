@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,Les ténèbres de {name} ont été brisées !
 hotspots.colossus.immersiveSpawned,La terre tremble — {colossus} hante {name} !
 hotspots.colossus.immersiveDefeated,Le gardien de {name} a été terrassé !
 hotspots.npc.allKnown,"On dirait que vous connaissez déjà chaque recoin sombre de ces terres, voyageur."
+race.orc.name,Orque
+race.orc.home,Orsinium
+chargen.race.orc.home,"Les Orques sont originaires d’Orsinium, dans les montagnes de Wrothgar en Hauteroche."
+chargen.race.orc.people,"Vous appartenez à un peuple robuste à la peau verte, réputé pour ses guerriers intrépides et les meilleurs forgerons de Tamriel."
+chargen.race.orc.gifts,"Les Orques frappent fort à la hache et à la masse, résistent aux poisons et aux maladies et supportent le froid des montagnes."
+chargen.race.orc.ask,Votre personnage sera-t-il un Orque ?
+race.overhaul.desc.Orc,"Armes de prédilection : Hache & Contondant (toucher et dégâts selon le niveau). +10 Force & Endurance, -10 Personnalité, -5 Volonté. +30 % résistance au poison et aux maladies, +10° tolérance au froid, +8 armure partout, -50 % durée de déséquilibre (Posture de fer), +5 marge de qualité en forge, -5 auprès du peuple / -10 auprès des marchands et nobles."

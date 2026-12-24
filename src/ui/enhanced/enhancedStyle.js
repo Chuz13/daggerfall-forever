@@ -1692,6 +1692,9 @@ ${badgeCss()}
 .prov.inert { fill: #141922; stroke: #252c35; cursor: default; }
 .provlabel.inert { fill: #4a4740; }
 .prov.on { fill: rgba(192, 138, 62, 0.22); stroke: var(--brass); stroke-width: 0.9; }
+.prov[data-prov="Orc"] { fill: #1f2b20; stroke: #4b6b4d; stroke-width: 0.8; }
+.prov[data-prov="Orc"]:hover, .prov[data-prov="Orc"].hot { fill: #2c402e; stroke: #8fb88f; }
+.prov[data-prov="Orc"].on { fill: rgba(105, 168, 92, 0.30); stroke: var(--brass); stroke-width: 1.0; }
 .provlabel {
   fill: var(--dim); font-family: var(--data); font-size: 6px;
   letter-spacing: 0.06em; pointer-events: none; user-select: none;

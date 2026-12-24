@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,De duisternis in {name} is gebroken!
 hotspots.colossus.immersiveSpawned,De aarde beeft — {colossus} sluipt door {name}!
 hotspots.colossus.immersiveDefeated,De wachter van {name} is geveld!
 hotspots.npc.allKnown,"Het klinkt alsof je elke donkere hoek van deze landen al kent, reiziger."
+race.orc.name,Ork
+race.orc.home,Orsinium
+chargen.race.orc.home,"Orken komen uit Orsinium, in het Wrothgarian-gebergte van High Rock."
+chargen.race.orc.people,"Je behoort tot een sterk, groenhuidig volk, beroemd om zijn onbevreesde krijgers en de beste smeden van Tamriel."
+chargen.race.orc.gifts,"Orken slaan hard met bijlen en knknotsen, weerstaan gif en ziekten en verdragen de bergkoude."
+chargen.race.orc.ask,Wordt je personage een ork?
+race.overhaul.desc.Orc,"Favoriete wapens: Bijl & Stomp wapen (treffer en schade naar niveau). +10 Kracht & Uithoudingsvermogen, -10 Persoonlijkheid, -5 Wilskracht. +30% gif- & ziekteweerstand, +10° koudetolerantie, +8 pantser op alle delen, -50% wankelduur (IJzeren Houding), +5 smeedkwaliteit, -5 gewone volk / -10 kooplieden & adel."

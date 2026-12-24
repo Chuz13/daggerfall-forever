@@ -1535,11 +1535,28 @@ export function keepOnlyInMemory(name, u8) { mem.set(name, u8); readAgain.delete
 export function forgetBytes(name) { const key = normalizeName(name); if (readAgain.delete(key)) mem.delete(key); }
 export const heldBytes = (name) => mem.has(normalizeName(name));
 
+/** The names the Orc's built art takes: a paperdoll face, body or vampire head. Only these load its builder, so the
+ *  builder and the race table it reads stay off the boot path. */
+const MAY_BE_ORC_ART = /^(?:FACE|BODY|VAMP)\d/;
+/** The Orc's art builder, loaded the first time a paperdoll file is asked for. A failed load answers null and is tried
+ *  again at the next ask, so another race's file is still read. */
+let orcArtBuilder = null;
+const loadOrcArtBuilder = () =>
+  (orcArtBuilder ??= import('../characters/paperdoll/orcPaperdollArt.js').catch(() => {
+    orcArtBuilder = null;
+    return null;
+  }));
+
 /** The single data seam every reader goes through (via fetchBytes). */
 export async function getBytes(name) {
   const key = normalizeName(name);
   const hit = mem.get(key);
   if (hit) return hit;
+  // the Orc's art is no file of Daggerfall's: it is made from the player's own Redguard files, as often as it is let go
+  if (MAY_BE_ORC_ART.test(key)) {
+    const builder = await loadOrcArtBuilder();
+    if (builder?.isOrcArtFile(key)) return keepReadBytes(key, (await builder.buildOrcArtFile(key, getBytes)).buffer);
+  }
   try {
     const stored = await idbRead(key);
     if (stored) return keepReadBytes(key, stored);

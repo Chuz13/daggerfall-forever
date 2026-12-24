@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,Mørket i {name} er blevet brudt!
 hotspots.colossus.immersiveSpawned,Jorden skælver — {colossus} hærger {name}!
 hotspots.colossus.immersiveDefeated,Vogteren af {name} er blevet fældet!
 hotspots.npc.allKnown,"Det lyder som om, du allerede kender hver en mørk krog af disse egne, rejsende."
+race.orc.name,Ork
+race.orc.home,Orsinium
+chargen.race.orc.home,Orkerne stammer fra Orsinium i Wrothgarian-bjergene i High Rock.
+chargen.race.orc.people,"Du tilhører et stærkt, grønhudet folk, berømt som frygtløse krigere og de dygtigste smede i Tamriel."
+chargen.race.orc.gifts,"Orker slår hårdt med økser og køller, modstår gift og sygdom og tåler bjergekulden."
+chargen.race.orc.ask,Skal din karakter være en ork?
+race.overhaul.desc.Orc,"Foretrukne våben: Økse & Slagvåben (træfsikkerhed og skade efter niveau). +10 Styrke & Udholdenhed, -10 Personlighed, -5 Viljestyrke. +30% gift- & sygdomsmodstand, +10° kuldetolerance, +8 rustning på alle dele, -50% varighed af rystelse (Jernholdning), +5 smedjekvalitet, -5 hos almuen / -10 hos købmænd & adel."

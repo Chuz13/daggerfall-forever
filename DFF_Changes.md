@@ -88,13 +88,14 @@
 
 ---
 
-## 7. Racial Overhaul (All 8 Playable Races)
+## 7. Racial Overhaul (All 9 Playable Races — incl. Orc)
 - **Essence & Intent:** Give every playable race a distinct combat identity and lore-faithful passives while remaining 100% live-toggleable (`On` by default) and safe to switch mid-playthrough.
 - **What Changed:**
-  - DPS-homogenized level-scaled favored weapon Hit & Damage bonuses for 6 races (applied in both classic formulas and PCAAO).
-  - Updated elemental/status profiles and signature passives across all 8 races (Breton magic resist/absorption/school discount, Redguard fatigue mastery, Nord frost/shock + `<35%` HP berserk, Dark Elf `+50%` fire + **Spellsword Resonance**, High Elf paralysis immunity + spell power/speed, Wood Elf stealth/ambush + **Green Pact**, Khajiit fall reduction + automatic **Night Vision**, Argonian poison immunity + swim speed + **Hist Regen**).
-  - Proportional `ON ↔ OFF` vital rescaling (`keepFraction`), compound template compatibility (Vampire/Lycanthrope), 8-race UI summaries across 26 locales, Test Room 8-Race Quick Start, and `raceaudit` console command.
-- **Key Modules:** `src/systems/racialOverhaul.js`, `src/systems/racialOverhaulData.js`.
+  - DPS-homogenized level-scaled favored weapon Hit & Damage bonuses for 7 races (applied in both classic formulas and PCAAO).
+  - Updated elemental/status profiles and signature passives across all 9 races (Breton magic resist/absorption/school discount, Redguard fatigue mastery, Nord frost/shock + `<35%` HP berserk, Dark Elf `+50%` fire + **Spellsword Resonance**, High Elf paralysis immunity + spell power/speed, Wood Elf stealth/ambush + **Green Pact**, Khajiit fall reduction + automatic **Night Vision**, Argonian poison immunity + swim speed + **Hist Regen**, **Orc [Wave 5A]** `+10 STR/+10 END`, `-10 PER/-5 WIL` floored safely at `5`, `+30%` Poison & Disease resist, `+10°` cold tolerance, `+8` Armor on all parts, **Iron Poise** `-50%` stagger duration, `+5` Smithing quality margin, `-5 Commoners / -10 Merchants & Nobility` standing).
+  - **Playable Orc (`id: 12`, Wave 5A):** Procedural 2D Redguard→Orc paperdoll & vampire heads (`orcPaperdollArt.js`, lazy-loaded in `dataSource.js`), native 3D Morrowind Orc rig (`mwRaceId('Orc') === 'orc'`), Orsinium enclave added directly to the vector Tamriel race map (`provinceMap.js`, `chargenArt.js`), Race Quick Start dropdown support (`race-Orc-1` / `race-Orc-10`), and genuine 26-language translations.
+  - Proportional `ON ↔ OFF` vital rescaling (`keepFraction`), compound template compatibility (Vampire/Lycanthrope), 9-race UI summaries across 26 locales, Test Room Race Quick Start dropdown, and `raceaudit` console command.
+- **Key Modules:** `src/systems/racialOverhaul.js`, `src/systems/racialOverhaulData.js`, `src/systems/races.js`, `src/characters/paperdoll/orcPaperdollArt.js`, `src/systems/raceDescription.js`, `src/ui/provinceMap.js`.
 
 ---
 

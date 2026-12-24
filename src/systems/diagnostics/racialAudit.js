@@ -18,6 +18,7 @@ import {
   racialSwimSpeedMult,
   racialRestSpMult,
   racialNightVisionBoost,
+  racialStaggerDurationMult,
 } from '../racialOverhaulData.js';
 import { isSpellswordStance, recalcEntityForRacialToggle } from '../racialOverhaul.js';
 import { savingChance, ELEMENTS, EFFECT_FLAGS } from '../spellcast.js';
@@ -122,6 +123,7 @@ export function auditRacialOverhaulState(entity) {
     restSpMult: racialRestSpMult(entity),
     restSpRate: spellPointRecoveryRate(entity),
     nightVisionBoost: racialNightVisionBoost(entity),
+    staggerDurationMult: racialStaggerDurationMult(entity),
     spellswordStance: isSpellswordStance(entity),
     spellPowerDestr: spellPowerMult(entity, { isPlayer: false }, { school: SKILLS.Destruction }),
     castRate: castRate(entity),
@@ -170,6 +172,9 @@ export function auditRacialOverhaulState(entity) {
       anomalies.push('fatigue_mult_mismatch');
     }
     if (overhaulEnabled && entity.raceId === RACES.Breton && standingBreakdown.racialGroups[2] !== 10 && standingBreakdown.racialGroups[3] !== 10) {
+      anomalies.push('reaction_mods_drift');
+    }
+    if (overhaulEnabled && entity.raceId === RACES.Orc && (standingBreakdown.racialGroups?.[1] !== -10 || standingBreakdown.racialGroups?.[3] !== -10)) {
       anomalies.push('reaction_mods_drift');
     }
     // Verify Nord Frost / Argonian Disease / Dark Elf Fire cap at <=95% and do not falsely report immune: true.
@@ -322,6 +327,9 @@ export function verifyRacialSaveRoundTrip(entity) {
     if (copy.raceId === RACES.Breton && (tOn.reactionMods?.[2] !== 10 || tOn.reactionMods?.[3] !== 10)) {
       anomalies.push('save_roundtrip_reaction_stack');
     }
+    if (copy.raceId === RACES.Orc && (tOn.reactionMods?.[0] !== -5 || tOn.reactionMods?.[1] !== -10 || tOn.reactionMods?.[3] !== -10)) {
+      anomalies.push('save_roundtrip_reaction_stack');
+    }
     if (Math.abs((tOn.maxHealth ?? 0) - (copy.maxHealth ?? 0)) > 1 || Math.abs((tOn.maxMagicka ?? 0) - (copy.maxMagicka ?? 0)) > 1) {
       anomalies.push('save_roundtrip_mp_drift');
     }
@@ -338,7 +346,7 @@ export function verifyRacialSaveRoundTrip(entity) {
 }
 
 /**
- * Audits all 8 playable races at `level` across live invariants, toggle ON<->OFF, and save/load round-trips.
+ * Audits all playable races at `level` across live invariants, toggle ON<->OFF, and save/load round-trips.
  */
 export function runAllRacesMatrixAudit(level = 10) {
   const lvl = Math.max(1, Math.min(35, Math.trunc(Number(level) || 10)));

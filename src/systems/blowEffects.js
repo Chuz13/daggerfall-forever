@@ -16,6 +16,7 @@ import { tacticsNow } from '../ai/tacticsClock.js';
 import { isTacticalStaggerOn } from '../ai/foeBlows.js';
 import { markPlayerHarm, HARM_MARK_STRUCK_MS } from './harmMark.js';
 import { registerBlowTakenMod } from './blowTaken.js';
+import { racialStaggerDurationMult } from './racialOverhaulData.js';
 
 const CLASSIC_KNOCKDOWN = Object.freeze(['slam', 'ring', 'charge']);
 
@@ -96,12 +97,15 @@ export function playerStaggerState(now = tacticsNow()) {
 export function applyPlayerStagger({ motor = null, entity = null, shake = null, now = tacticsNow(), bypassGuard = false, skipShake = false, lockSeconds = /** @type {number} */ (BLOW_EFFECT.STAGGER_LOCK_S) } = {}) {
   if (entity && !(entity.health > 0)) return false;
   if (!bypassGuard && now < _staggerGuardUntil) return false;
-  const lockS = Math.max(BLOW_EFFECT.STAGGER_LOCK_S, Number(lockSeconds) || BLOW_EFFECT.STAGGER_LOCK_S);
+  const mult = entity ? racialStaggerDurationMult(entity) : 1;
+  const rawLock = Math.max(BLOW_EFFECT.STAGGER_LOCK_S, Number(lockSeconds) || BLOW_EFFECT.STAGGER_LOCK_S);
+  const lockS = rawLock * mult;
+  const vulnS = Math.max(BLOW_EFFECT.STAGGER_VULN_S * mult, lockS);
   _staggerLockUntil = now + lockS;
-  _staggerUntil = now + Math.max(BLOW_EFFECT.STAGGER_VULN_S, lockS);
+  _staggerUntil = now + vulnS;
   _staggerGuardUntil = _staggerUntil + BLOW_EFFECT.STAGGER_GUARD;
   if (entity) entity.playerStaggerUntil = _staggerUntil;
-  if (!motor?.riding) motor?.blowRattle?.(BLOW_EFFECT.STAGGER_SLOW_S, BLOW_EFFECT.STAGGER_SLOW_WALK);
+  if (!motor?.riding) motor?.blowRattle?.(BLOW_EFFECT.STAGGER_SLOW_S * mult, BLOW_EFFECT.STAGGER_SLOW_WALK);
   if (!skipShake) shake?.(BLOW_EFFECT.STAGGER_SHAKE);
   return true;
 }

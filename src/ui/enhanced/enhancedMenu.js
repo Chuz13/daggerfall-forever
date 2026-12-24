@@ -3235,7 +3235,7 @@ function raceQuickStartRow() {
   const row = el('div', 'row');
   const main = el('div', 'row-main');
   main.append(el('div', 'row-name', t('menu.test.raceName', 'Quick start by race (Gothway Garden)')));
-  main.append(el('div', 'row-note', t('menu.test.raceNote', 'Pick any of the 8 races and spawn outdoors in Gothway Garden with the test armory and starter spells.')));
+  main.append(el('div', 'row-note', t('menu.test.raceNote', 'Pick any playable race and spawn outdoors in Gothway Garden with the test armory and starter spells.')));
   const ctl = el('div', 'ctl');
   const raceSel = el('select', 'act');
   for (const r of RACE_TEMPLATES) {

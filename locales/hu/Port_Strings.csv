@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,Megtört a sötétség {name} mélyén!
 hotspots.colossus.immersiveSpawned,Megremeg a föld — {colossus} járja {name} vidékét!
 hotspots.colossus.immersiveDefeated,{name} őrzője elesett!
 hotspots.npc.allKnown,"Úgy tűnik, már minden sötét zugát ismered e vidéknek, utazó."
+race.orc.name,Ork
+race.orc.home,Orsinium
+chargen.race.orc.home,"Az orkok Orsiniumból származnak, High Rock Wrothgarian-hegységéből."
+chargen.race.orc.people,"Egy erős, zöld bőrű néphez tartozol, amely rettenthetetlen harcosairól és Tamriel legjobb kovácsairól híres."
+chargen.race.orc.gifts,"Az orkok hatalmasat csapnak fejszével és buzogánnyal, ellenállnak a mérgeknek és betegségeknek, és bírják a hegyi hideget."
+chargen.race.orc.ask,Ork lesz a karaktered?
+race.overhaul.desc.Orc,"Kedvelt fegyverek: Fejsze és Tompa fegyver (találat és sebzés szint szerint). +10 Erő és Állóképesség, -10 Személyiség, -5 Akaraterő. +30% méreg- és betegségellenállás, +10° hidegtűrés, +8 páncél minden testrészre, -50% megtántorodás időtartam (Vastartás), +5 kovácsolási minőség, -5 köznép / -10 kereskedők és nemesség megítélés."

@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,Pimeys paikan {name} sisällä on murrettu!
 hotspots.colossus.immersiveSpawned,Maa järisee — {colossus} vaanii paikassa {name}!
 hotspots.colossus.immersiveDefeated,Paikan {name} vartija on kaadettu!
 hotspots.npc.allKnown,"Kuulostaa siltä, että tunnet jo jokaisen pimeän kolkan näillä mailla, matkaaja."
+race.orc.name,Örkki
+race.orc.home,Orsinium
+chargen.race.orc.home,"Örkit ovat kotoisin Orsiniumista, High Rockin Wrothgarian vuorilta."
+chargen.race.orc.people,"Kuulut vahvaan, vihreäihoiseen kansaan, joka tunnetaan pelottomina sotureina ja Tamrielin parhaina seppinä."
+chargen.race.orc.gifts,"Örkit lyövät kovaa kirveillä ja nuijilla, sietävät myrkkyä ja tauteja sekä kestävät vuorten kylmyyttä."
+chargen.race.orc.ask,Tuleeko hahmostasi örkki?
+race.overhaul.desc.Orc,"Suosiaseet: Kirves & Tylppä ase (osuma & vahinko tason mukaan). +10 Voima & Kestävyys, -10 Persoonallisuus, -5 Tahdonvoima. +30% myrkky- & tautivastus, +10° kylmänsieto, +8 panssari kaikkiin osiin, -50% horjahduksen kesto (Rautaryhti), +5 seppälaatu, -5 maine rahvaassa / -10 kauppiaissa & aatelissa."

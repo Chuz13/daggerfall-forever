@@ -41,7 +41,7 @@ export function withRacialOverhaulState(enabled, fn) {
 export function isOverhaulPlayer(entity) {
   if (!entity || entity.isPlayer === false || entity.isEnemy || entity.isPeer) return false;
   const id = entity.raceId;
-  return Number.isInteger(id) && id >= 1 && id <= 8;
+  return Number.isInteger(id) && raceById(id) !== null;
 }
 
 /** Favored weapon skill IDs per raceId. Breton & HighElf have no favored weapon bonuses. */
@@ -54,6 +54,7 @@ export const FAVORED_WEAPON_SKILLS = Object.freeze({
   [RACES.WoodElf]: Object.freeze([SKILLS.Archery, SKILLS.ShortBlade]),
   [RACES.Khajiit]: Object.freeze([SKILLS.HandToHand, SKILLS.ShortBlade]),
   [RACES.Argonian]: Object.freeze([SKILLS.BluntWeapon, SKILLS.Archery]),
+  [RACES.Orc]: Object.freeze([SKILLS.Axe, SKILLS.BluntWeapon]),
 });
 
 const ZERO_MODS = Object.freeze({ damageMod: 0, toHitMod: 0 });
@@ -95,6 +96,7 @@ const OVERHAUL_FLAG_OVERLAYS = Object.freeze({
   [RACES.WoodElf]: Object.freeze({ resistanceFlags: EF_DISEASE | EF_POISON, immunityFlags: 0, lowToleranceFlags: 0 }),
   [RACES.Khajiit]: Object.freeze({ resistanceFlags: 0, immunityFlags: 0, lowToleranceFlags: 0 }),
   [RACES.Argonian]: Object.freeze({ resistanceFlags: EF_DISEASE, immunityFlags: EF_POISON, lowToleranceFlags: 0 }),
+  [RACES.Orc]: Object.freeze({ resistanceFlags: EF_POISON | EF_DISEASE, immunityFlags: 0, lowToleranceFlags: 0 }),
 });
 
 const _overhaulTemplates = new Map();
@@ -137,10 +139,18 @@ export function racialFatigueMult(entity) {
   return 1.15;
 }
 
-/** Breton: +10 standing with Scholars (2) & Nobility (3), outside gear standing cap. */
+/** Breton: +10 Scholars & Nobility. Orc: -5 Commoners, -10 Merchants & Nobility (outside gear standing cap). */
 export function racialStandingBonus(entity) {
-  if (!isRacialOverhaulEnabled() || !isOverhaulPlayer(entity) || entity.raceId !== RACES.Breton) return null;
-  return { 2: 10, 3: 10 };
+  if (!isRacialOverhaulEnabled() || !isOverhaulPlayer(entity)) return null;
+  if (entity.raceId === RACES.Breton) return { 2: 10, 3: 10 };
+  if (entity.raceId === RACES.Orc) return { 0: -5, 1: -10, 3: -10 };
+  return null;
+}
+
+/** Orc Iron Poise: 0.5x hard player stagger duration (-50%). */
+export function racialStaggerDurationMult(entity) {
+  if (!isRacialOverhaulEnabled() || !isOverhaulPlayer(entity) || entity.raceId !== RACES.Orc) return 1;
+  return 0.5;
 }
 
 /** Redguard: 0.70x swing fatigue cost (-30%). */
@@ -184,6 +194,7 @@ const FALLBACK_DESC = Object.freeze({
   WoodElf: 'Favored weapons: Archery & Short Blade (level-scaled Hit & Damage). +30% Disease & Poison Resistance, +10 Stealth, +10% bow reload speed, +25% damage vs unaware foes. Green Pact: wild animals ignore you unless provoked.',
   Khajiit: 'Favored weapons: Hand-to-Hand & Short Blade (level-scaled Hit & Damage). +5 Speed & Agility, +10 Stealth, Pickpocket & Critical Strike, -50% fall damage, Night Vision in darkness.',
   Argonian: 'Favored weapons: Blunt Weapon & Archery (level-scaled Hit & Damage). Poison Immunity, +50% Disease Resistance, +15 Swimming, +40% swim speed, +5 Armor on all parts, passive Health & Fatigue regen in water or rain.',
+  Orc: 'Favored weapons: Axe & Blunt Weapon (level-scaled Hit & Damage). +10 Strength & Endurance, -10 Personality, -5 Willpower. +30% Poison & Disease Resistance, +10° cold tolerance, +8 Armor on all parts, -50% stagger duration (Iron Poise), +5 Smithing quality margin, -5 Commoners / -10 Merchants & Nobility standing.',
 });
 
 /**

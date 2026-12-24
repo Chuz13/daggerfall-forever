@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,Întunericul din {name} a fost risipit!
 hotspots.colossus.immersiveSpawned,Pământul se cutremură — {colossus} cutreieră {name}!
 hotspots.colossus.immersiveDefeated,Străjerul {name} a fost răpus!
 hotspots.npc.allKnown,"Se pare că știi deja fiecare colț întunecat al acestor ținuturi, călătorule."
+race.orc.name,Orc
+race.orc.home,Orsinium
+chargen.race.orc.home,"Orcii provin din Orsinium, în Munții Wrothgarian din High Rock."
+chargen.race.orc.people,"Faci parte dintr-un popor puternic, cu pielea verde, vestit pentru războinicii neînfricați și cei mai buni fierari din Tamriel."
+chargen.race.orc.gifts,"Orcii lovesc puternic cu topoare și buzdugane, rezistă la otrăvuri și boli și îndură frigul muntelui."
+chargen.race.orc.ask,Va fi personajul tău un orc?
+race.overhaul.desc.Orc,"Arme preferate: Topor și Armă contondentă (lovire și daune după nivel). +10 Forță și Rezistență, -10 Personalitate, -5 Voință. +30% rezistență la otravă și boli, +10° toleranță la frig, +8 armură peste tot, -50% durată dezechilibrare (Postură de Fier), +5 marjă de calitate în fierărie, -5 oameni de rând / -10 negustori și nobili."

@@ -692,7 +692,8 @@ export function createLocalProfDoor(playerEntity, deps) {
       const updatedTrack = addXp(rec, prof, gainedXp);
       const pid = mintProvenance();
       const qSteps = qualitySteps(r, { clean: clean === true, heartwood: heartwood === true });
-      const finalQuality = Math.min(5, Math.max(1, 2 + qSteps));
+      const orcAnvilBonus = playerEntity?.race === 'Orc' && prof === 'smithing' && Math.random() < 0.25 ? 1 : 0;
+      const finalQuality = Math.min(5, Math.max(1, 2 + qSteps + orcAnvilBonus));
       saveRecord(rec);
       saveSoon?.changed?.();
       const spentStores = inputs.map((inp) => rec.stores[inp.key] ?? { material: inp.key, own: 0, bought: 0 });

@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,A escuridão em {name} foi quebrada!
 hotspots.colossus.immersiveSpawned,A terra treme — {colossus} ronda {name}!
 hotspots.colossus.immersiveDefeated,O guardião de {name} foi abatido!
 hotspots.npc.allKnown,"Parece que você já conhece cada canto sombrio destas terras, viajante."
+race.orc.name,Orc
+race.orc.home,Orsinium
+chargen.race.orc.home,"Os Orcs vêm de Orsinium, nas Montanhas Wrothgarian de High Rock."
+chargen.race.orc.people,"Você faz parte de um povo forte de pele verde, famoso por seus guerreiros destemidos e os melhores ferreiros de Tamriel."
+chargen.race.orc.gifts,"Orcs golpeiam com força usando machados e maças, resistem a venenos e doenças e suportam o frio das montanhas."
+chargen.race.orc.ask,Seu personagem será um Orc?
+race.overhaul.desc.Orc,"Armas favoritas: Machado e Contundente (acerto e dano por nível). +10 Força e Resistência, -10 Personalidade, -5 Vontade. +30% resistência a veneno e doença, +10° tolerância ao frio, +8 armadura em todas as partes, -50% duração de atordoamento (Postura de Ferro), +5 margem de qualidade em ferraria, -5 plebe / -10 mercadores e nobreza."
