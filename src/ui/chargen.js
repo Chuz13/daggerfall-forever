@@ -29,7 +29,8 @@ import { ADVANTAGE_KEYS, DISADVANTAGE_KEYS, ONLY_ONE_KEYS, MAX_ITEMS, secondaryL
 import { HP_MIN, HP_MAX, HP_DEFAULT, DIFFICULTY_MIN, DIFFICULTY_MAX, FREE_EDIT_MIN, FREE_EDIT_MAX, STAT_DEFAULT, difficultyPoints, availableSkills, buildCustomCareer, classAffinityIndex, repClick, repStep, repPointsToDistribute, HELP_TOPICS, parseCustomClassDoc } from '../systems/customClass.js';   // U20a; UXB1-H: the class document
 import { damageModifier, maxEncumbrance, magicResist, toHitModifier, hitPointsModifier, healingRateModifier } from '../combat/formulas.js';   // U10: the derived block
 import { tagEffect, biographySkillBonuses, digestRepChanges } from '../systems/biography.js';   // S3e
-import { fullName, getNameBank, GENDERS } from '../characters/nameHelper.js';   // U15
+import { GENDERS } from '../characters/nameHelper.js';
+import { raceFullName } from '../characters/personNames.js';   // U15
 import { srand } from '../formats/dfRandom.js';   // AUDIT 17j F1: the name screen's reseed
 import { buildBackstory, repBoxRows, bonusPointsRows } from './chargenArt.js';   // U13 / U16
 import { RACE_TEMPLATES, FACES_PER_RACE } from '../systems/races.js';   // S3c/U9
@@ -2102,7 +2103,9 @@ export class ChargenFlow {
    *  (DaggerfallAudioSource.PlayOneShot(uint), :232-238) rather than a
    *  private getRecordIndex here - ONE DFU MEMBER, ONE EXPORT. */
   _playRaceClip() {
-    audio.playOneShotId(RACE_TEMPLATES[this.raceIndex]?.clipId, 1);
+    if (RACE_TEMPLATES[this.raceIndex]?.clipId != null) {
+      audio.playOneShotId(RACE_TEMPLATES[this.raceIndex]?.clipId, 1);
+    }
   }
 
   applyHit(hit) {
@@ -2267,7 +2270,7 @@ export class ChargenFlow {
       // U15: NameHelper.FullName over the race's bank
       // (CreateCharNameSelect.cs:166-171). The classic wizard order
       // means the race and gender are both already chosen.
-      this.name = fullName(getNameBank(this.race.key), this.gender === 'female' ? GENDERS.Female : GENDERS.Male);
+      this.name = raceFullName(this.race.key, this.gender === 'female' ? GENDERS.Female : GENDERS.Male);
       return true;
     }
     return false;

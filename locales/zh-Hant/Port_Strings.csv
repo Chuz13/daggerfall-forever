@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,{name}中的黑暗已被打破！
 hotspots.colossus.immersiveSpawned,大地顫動——{colossus}正盤踞在{name}！
 hotspots.colossus.immersiveDefeated,{name}的守護者已被擊倒！
 hotspots.npc.allKnown,聽起來你早已熟知這片土地的每個陰暗角落了，旅人。
+race.orc.name,獸人
+race.orc.home,奧辛紐姆
+chargen.race.orc.home,獸人來自高岩省沃斯加山脈的奧辛紐姆。
+chargen.race.orc.people,你屬於一個強壯的綠皮民族，以無畏的戰士和泰姆瑞爾最精湛的鐵匠而聞名。
+chargen.race.orc.gifts,獸人揮舞戰斧和重錘威力驚人，能抵禦毒素與疾病，並忍耐山中嚴寒。
+chargen.race.orc.ask,你的角色要成為一名獸人嗎？
+race.overhaul.desc.Orc,擅長武器：斧與鈍器（命中與傷害隨等級提升）。力量與耐力+10，魅力-10，意志力-5。毒素與疾病抗性+30%，耐寒+10°，全身體位護甲+8，硬直時長-50%（鐵壁姿態），鍛造品質餘量+5，平民聲望-5／商人與貴族聲望-10。

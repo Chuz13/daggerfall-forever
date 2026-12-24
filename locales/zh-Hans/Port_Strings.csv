@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,{name}中的黑暗已被打破！
 hotspots.colossus.immersiveSpawned,大地颤动——{colossus}正盘踞在{name}！
 hotspots.colossus.immersiveDefeated,{name}的守护者已被击倒！
 hotspots.npc.allKnown,听起来你早已熟知这片土地的每个阴暗角落了，旅人。
+race.orc.name,兽人
+race.orc.home,奥辛纽姆
+chargen.race.orc.home,兽人来自高岩省沃斯加山脉的奥辛纽姆。
+chargen.race.orc.people,你属于一个强壮的绿皮民族，以无畏的战士和泰姆瑞尔最精湛的铁匠而闻名。
+chargen.race.orc.gifts,兽人挥舞战斧和重锤威力惊人，能抵御毒素与疾病，并忍耐山中严寒。
+chargen.race.orc.ask,你的角色要成为一名兽人吗？
+race.overhaul.desc.Orc,擅长武器：斧与钝器（命中与伤害随等级提升）。力量与耐力+10，魅力-10，意志力-5。毒素与疾病抗性+30%，耐寒+10°，全身体位护甲+8，硬直时长-50%（铁壁姿态），锻造品质余量+5，平民声望-5／商人与贵族声望-10。

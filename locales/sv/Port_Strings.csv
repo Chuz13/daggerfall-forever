@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,Mörkret i {name} har brutits!
 hotspots.colossus.immersiveSpawned,Marken skälver — {colossus} stryker kring {name}!
 hotspots.colossus.immersiveDefeated,Väktaren av {name} har fällts!
 hotspots.npc.allKnown,"Det låter som att du redan känner till varenda mörk vrå i dessa marker, resenär."
+race.orc.name,Orch
+race.orc.home,Orsinium
+chargen.race.orc.home,Orcher härstammar från Orsinium i Wrothgarianbergen i High Rock.
+chargen.race.orc.people,"Du tillhör ett starkt, grönhudat folk, känt som orädda krigare och Tamriels främsta smeder."
+chargen.race.orc.gifts,"Orcher slår hårt med yxor och klubbor, står emot gift och sjukdom och tål bergskylan."
+chargen.race.orc.ask,Ska din karaktär vara en orch?
+race.overhaul.desc.Orc,"Favoritvapen: Yxa & Trubbigt vapen (träff och skada efter nivå). +10 Styrka & Uthållighet, -10 Personlighet, -5 Viljestyrka. +30% gift- & sjukdomsmotstånd, +10° köldtålighet, +8 rustning på alla delar, -50% varaktighet på vacklande (Järnhållning), +5 smideskvalitet, -5 allmoge / -10 köpmän & adel."

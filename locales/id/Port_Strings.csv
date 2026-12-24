@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,Kegelapan di dalam {name} telah dipatahkan!
 hotspots.colossus.immersiveSpawned,Tanah bergetar — {colossus} mengintai {name}!
 hotspots.colossus.immersiveDefeated,Penjaga {name} telah ditumbangkan!
 hotspots.npc.allKnown,"Sepertinya kamu sudah mengenal setiap sudut gelap tanah ini, pengelana."
+race.orc.name,Orc
+race.orc.home,Orsinium
+chargen.race.orc.home,"Bangsa Orc berasal dari Orsinium, di Pegunungan Wrothgarian, High Rock."
+chargen.race.orc.people,"Engkau bagian dari kaum kuat berkulit hijau, terkenal sebagai pejuang tak kenal takut dan pandai besi terbaik di Tamriel."
+chargen.race.orc.gifts,"Orc menghantam keras dengan kapak dan gada, kebal terhadap sebagian racun dan penyakit, serta tahan dingin pegunungan."
+chargen.race.orc.ask,Apakah karaktermu akan menjadi seorang Orc?
+race.overhaul.desc.Orc,"Senjata pilihan: Kapak & Tumpul (akurasi & kerusakan sesuai level). +10 Kekuatan & Daya Tahan, -10 Kepribadian, -5 Tekad. +30% ketahanan racun & penyakit, +10° toleransi dingin, +8 zirah di semua bagian, -50% durasi goyah (Sikap Besi), +5 kualitas tempa, -5 rakyat jelata / -10 pedagang & bangsawan."

@@ -56,6 +56,7 @@ import { statTooltip, skillTooltip, advDisTooltip, advDisCost, advDisCostRange }
 import { labelFor } from '../../systems/specialAdvantages.js';           // AUDIT 39: DFU's own words for an advantage key
 import { NAME_MAX_CHARACTERS as NAME_MAX } from '../chargen.js';
 import { traceProvinces, MAP_W, MAP_H, PROVINCE_NAMES } from '../provinceMap.js';
+import { raceDescriptionRows } from '../../systems/raceDescription.js';
 import { injectEnhancedStyle, injectEnhancedFonts } from './enhancedStyle.js';
 import { repaintKeepingScroll } from '../domRepaint.js';
 // PX13: the wizard stands on the same living sky as every other
@@ -1790,7 +1791,7 @@ function paintInto() {
  */
 export function attachChargenText(f, textRsc) {
   if (!textRsc) return f;
-  f.describeRace = (race) => (race ? textRsc.linesById(race.descriptionId) : []);
+  f.describeRace = (race) => raceDescriptionRows(race, textRsc);
   f.describeClass = (i) => reviseClassDescription(i, textRsc.linesById(CLASS_DESCRIPTION_TEXT_ID + i));
   f.describeText = (id) => textRsc.linesById(id);
   // THE BIOGRAPHY'S TWO TEXT SOURCES, and they are not decoration. The

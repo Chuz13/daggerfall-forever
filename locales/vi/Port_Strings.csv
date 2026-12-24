@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,Bóng tối bên trong {name} đã bị phá tan!
 hotspots.colossus.immersiveSpawned,Mặt đất rung chuyển — {colossus} đang rình rập {name}!
 hotspots.colossus.immersiveDefeated,Kẻ canh giữ {name} đã bị hạ gục!
 hotspots.npc.allKnown,"Nghe có vẻ ngươi đã biết rõ mọi góc tối của vùng đất này rồi, lữ khách."
+race.orc.name,Orc
+race.orc.home,Orsinium
+chargen.race.orc.home,"Tộc Orc xuất thân từ Orsinium, trên dãy núi Wrothgarian của High Rock."
+chargen.race.orc.people,"Ngươi thuộc về một dân tộc da xanh hùng mạnh, nổi tiếng là những chiến binh không biết sợ và những thợ rèn giỏi nhất Tamriel."
+chargen.race.orc.gifts,"Orc giáng đòn mạnh bằng rìu và chùy, kháng độc và bệnh tật, đồng thời chịu được cái lạnh vùng núi."
+chargen.race.orc.ask,Nhân vật của ngươi sẽ là một Orc chứ?
+race.overhaul.desc.Orc,"Vũ khí sở trường: Rìu & Vũ khí cùn (chính xác & sát thương theo cấp). +10 Sức mạnh & Sức bền, -10 Cá tính, -5 Ý chí. +30% kháng độc & bệnh, +10° chịu lạnh, +8 giáp mọi bộ phận, -50% thời gian choáng (Thế Sắt), +5 biên chất lượng rèn, -5 dân thường / -10 thương nhân & quý tộc."

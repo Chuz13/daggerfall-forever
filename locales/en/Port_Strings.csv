@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,The darkness within {name} has been broken!
 hotspots.colossus.immersiveSpawned,The earth trembles — {colossus} stalks {name}!
 hotspots.colossus.immersiveDefeated,The guardian of {name} has been laid low!
 hotspots.npc.allKnown,"Sounds like you already know every dark corner of these lands, traveler."
+race.orc.name,Orc
+race.orc.home,Orsinium
+chargen.race.orc.home,"Orcs hail from Orsinium, in the Wrothgarian Mountains of High Rock."
+chargen.race.orc.people,"You are part of a strong, green-skinned people, famed as fearless warriors and the finest smiths in Tamriel."
+chargen.race.orc.gifts,"Orcs strike hard with axes and maces, shrug off poison and disease, and bear the mountain cold."
+chargen.race.orc.ask,Is your character to be an Orc?
+race.overhaul.desc.Orc,"Favored weapons: Axe & Blunt Weapon (level-scaled Hit & Damage). +10 Strength & Endurance, -10 Personality, -5 Willpower. +30% Poison & Disease Resistance, +10° cold tolerance, +8 Armor on all parts, -50% stagger duration (Iron Poise), +5 Smithing quality margin, -5 Commoners / -10 Merchants & Nobility standing."

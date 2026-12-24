@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,Temnota v {name} byla zlomena!
 hotspots.colossus.immersiveSpawned,Země se chvěje — {colossus} obchází {name}!
 hotspots.colossus.immersiveDefeated,Strážce {name} byl sražen k zemi!
 hotspots.npc.allKnown,"Zdá se, že už znáš každý temný kout těchto krajů, pocestný."
+race.orc.name,Ork
+race.orc.home,Orsinium
+chargen.race.orc.home,Orkové pocházejí z Orsinia v Wrothgariánských horách v High Rocku.
+chargen.race.orc.people,"Patříte k silnému, zelenokůže mu lidu, proslulému nebojácnými válečníky a nejlepšími kováři v Tamrielu."
+chargen.race.orc.gifts,"Orkové drtivě útočí sekerami a palcáty, odolávají jedům a nemocem a snášejí horský chlad."
+chargen.race.orc.ask,Bude vaše postava ork?
+race.overhaul.desc.Orc,"Oblíbené zbraně: Sekera a Tupá zbraň (zásah a poškození podle úrovně). +10 Síla a Odolnost, -10 Osobnost, -5 Síla vůle. +30% odolnost vůči jedu a nemoci, +10° odolnost vůči chladu, +8 zbroj na všech částech, -50% trvání omráčení (Železný postoj), +5 kvalita kovářství, -5 pověst u prostých / -10 u obchodníků a šlechty."

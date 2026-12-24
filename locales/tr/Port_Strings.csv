@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,{name} içindeki karanlık kırıldı!
 hotspots.colossus.immersiveSpawned,"Yer sarsılıyor — {colossus}, {name} civarında kol geziyor!"
 hotspots.colossus.immersiveDefeated,{name} muhafızı yere serildi!
 hotspots.npc.allKnown,"Görünüşe göre bu toprakların her karanlık köşesini zaten biliyorsun, yolcu."
+race.orc.name,Ork
+race.orc.home,Orsinium
+chargen.race.orc.home,"Orklar, High Rock’taki Wrothgarian Dağları’nda bulunan Orsinium’dan gelir."
+chargen.race.orc.people,"Korkusuz savaşçıları ve Tamriel’in en iyi demircileriyle ünlü, güçlü ve yeşil tenli bir halkın parçasısınız."
+chargen.race.orc.gifts,"Orklar balta ve gürzlerle sert vurur, zehir ve hastalığa direnir ve dağ soğuğuna katlanır."
+chargen.race.orc.ask,Karakteriniz bir Ork mu olsun?
+race.overhaul.desc.Orc,"Tercih edilen silahlar: Balta ve Ezici Silah (seviyeye bağlı isabet ve hasar). +10 Güç ve Dayanıklılık, -10 Kişilik, -5 İrade. +%30 zehir ve hastalık direnci, +10° soğuk direnci, tüm parçalarda +8 zırh, -%50 sersemleme süresi (Demir Duruş), +5 demircilik kalite payı, -5 halk / -10 tüccarlar ve soylular itibarı."

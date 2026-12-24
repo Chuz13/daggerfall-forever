@@ -23,6 +23,7 @@
 //
 // Pure and browser-safe by design. No node imports.
 // ═══════════════════════════════════════════════════════════════════
+import { paletteLuma } from '../../formats/dfPalette.js';
 
 import { buildNeutralBody, WRIST_JUNCTION_Y, ARM_X, NECK_PIVOT_Y } from '../neutralBody.js';
 import {
@@ -168,10 +169,7 @@ export function buildPaperdollPayload(pal, img, cif) {
   const haveData = !!(pal && img);
   if (!pal) pal = ourPalette();
   const { width: W, data } = haveData ? img.getDFBitmap() : { width: 0, data: [] };
-  const lum = (i) => {
-    const c = pal.get(i);
-    return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
-  };
+  const lum = (i) => paletteLuma(pal, i);
   const rampOf = (r0, r1, keep) => {
     const m = new Map();
     for (let y = r0; y <= r1; y++)

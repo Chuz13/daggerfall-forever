@@ -46,8 +46,9 @@
 // this draws at the stepped outline reads as a woodcut rather than as
 // an artefact - which is the right register for a map of Tamriel
 // anyway. Any smoothing here would be an invented geography.
-import { RACE_TEMPLATES } from '../systems/races.js';
+import { RACE_TEMPLATES, RACES } from '../systems/races.js';
 import { raceDisplayName } from '../systems/talk/talkSession.js'; // L10N3d: RaceTemplate.Name, read in the player's language
+import { t } from '../systems/textManager.js';
 
 /** The picker's own dimensions. Named MAP_ and not PICKER_: the
  *  one-home sweep caught PICKER_W already declared in ui/listPicker.js
@@ -102,7 +103,34 @@ export const PROVINCE_NAMES = Object.freeze({
   Khajiit: 'Elsweyr',
   Argonian: 'Black Marsh',
   Imperial: 'Imperial Province',
+  Orc: 'Orsinium',
 });
+
+/** Orsinium enclave polygon in TAMRIEL2 (320x200) coordinates, sitting on the Wrothgarian border between High Rock and Skyrim. */
+export const ORSINIUM_POLYGON = Object.freeze([
+  Object.freeze([106, 46]),
+  Object.freeze([111, 40]),
+  Object.freeze([118, 41]),
+  Object.freeze([122, 47]),
+  Object.freeze([119, 53]),
+  Object.freeze([111, 53]),
+]);
+export const ORSINIUM_LABEL = Object.freeze([114, 47]);
+export const ORSINIUM_PATH = 'M106 46L111 40L118 41L122 47L119 53L111 53Z';
+
+/** Ray-casting point-in-polygon check for the Orsinium enclave on the 320x200 province map. */
+export function pointInOrsinium(vx, vy) {
+  if (!Number.isFinite(vx) || !Number.isFinite(vy)) return false;
+  let inside = false;
+  const pts = ORSINIUM_POLYGON;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i];
+    const [xj, yj] = pts[j];
+    const hit = (yi > vy) !== (yj > vy) && vx < ((xj - xi) * (vy - yi)) / (yj - yi) + xi;
+    if (hit) inside = !inside;
+  }
+  return inside;
+}
 
 const key = (x, y) => `${x},${y}`;
 
@@ -334,6 +362,21 @@ export function traceProvinces(bmp, { picture = null, palette = null } = {}) {
       label: [lx, ly],
       clearance,
       pixels: inland.pixels,
+    });
+  }
+  // Orsinium enclave (Orc homeland) on the 320x200 province map, drawn on top of High Rock & Skyrim
+  // so hover/click resolves cleanly. Synthetic pickers stay untouched.
+  if (w === MAP_W && h === MAP_H && !out.some((r) => r.key === 'Orc')) {
+    out.push({
+      id: RACES.Orc,
+      key: 'Orc',
+      name: t('race.orc.home', PROVINCE_NAMES.Orc),
+      people: raceDisplayName('Orc'),
+      d: ORSINIUM_PATH,
+      label: [...ORSINIUM_LABEL],
+      clearance: 6,
+      pixels: 140,
+      enclave: true,
     });
   }
   return out;

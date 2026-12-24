@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,Le tenebre di {name} sono state spezzate!
 hotspots.colossus.immersiveSpawned,La terra trema — {colossus} si aggira presso {name}!
 hotspots.colossus.immersiveDefeated,Il guardiano di {name} è stato abbattuto!
 hotspots.npc.allKnown,"Sembra che tu conosca già ogni angolo oscuro di queste terre, viandante."
+race.orc.name,Orco
+race.orc.home,Orsinium
+chargen.race.orc.home,"Gli Orchi provengono da Orsinium, sui Monti Wrothgarian di High Rock."
+chargen.race.orc.people,"Appartieni a un popolo forte dalla pelle verde, celebre per i suoi guerrieri impavidi e i migliori fabbri di Tamriel."
+chargen.race.orc.gifts,"Gli Orchi colpiscono duro con asce e mazze, resistono a veleni e malattie e sopportano il freddo di montagna."
+chargen.race.orc.ask,Il tuo personaggio sarà un Orco?
+race.overhaul.desc.Orc,"Armi preferite: Ascia e Contundente (precisione e danno scalati col livello). +10 Forza e Resistenza, -10 Personalità, -5 Volontà. +30% resistenza a veleno e malattia, +10° tolleranza al freddo, +8 armatura ovunque, -50% durata stordimento (Posa Ferrea), +5 margine qualità forgiatura, -5 popolani / -10 mercanti e nobiltà."

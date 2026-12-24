@@ -105,6 +105,16 @@ function racialFold(entity) {
         skills: { [SKILLS.Swimming]: 15 },
         armorParts: [5, 5, 5, 5, 5, 5, 5],
       };
+    case RACES.Orc: {
+      const perPen = -Math.min(10, Math.max(0, (entity.stats?.personality ?? 50) - 5));
+      const wilPen = -Math.min(5, Math.max(0, (entity.stats?.willpower ?? 50) - 5));
+      return {
+        coldDegrees: 10,
+        stats: { strength: 10, endurance: 10, personality: perPen, willpower: wilPen },
+        statMax: { strength: 10, endurance: 10 },
+        armorParts: [8, 8, 8, 8, 8, 8, 8],
+      };
+    }
     default:
       return null;
   }

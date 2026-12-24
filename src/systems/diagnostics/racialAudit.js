@@ -18,6 +18,7 @@ import {
   racialSwimSpeedMult,
   racialRestSpMult,
   racialNightVisionBoost,
+  racialStaggerDurationMult,
 } from '../racialOverhaulData.js';
 import { isSpellswordStance, recalcEntityForRacialToggle } from '../racialOverhaul.js';
 import { savingChance, ELEMENTS, EFFECT_FLAGS } from '../spellcast.js';
@@ -122,6 +123,7 @@ export function auditRacialOverhaulState(entity) {
     restSpMult: racialRestSpMult(entity),
     restSpRate: spellPointRecoveryRate(entity),
     nightVisionBoost: racialNightVisionBoost(entity),
+    staggerDurationMult: racialStaggerDurationMult(entity),
     spellswordStance: isSpellswordStance(entity),
     spellPowerDestr: spellPowerMult(entity, { isPlayer: false }, { school: SKILLS.Destruction }),
     castRate: castRate(entity),
@@ -169,7 +171,10 @@ export function auditRacialOverhaulState(entity) {
     if (overhaulEnabled && entity.raceId === RACES.Redguard && maxFat <= baseFat) {
       anomalies.push('fatigue_mult_mismatch');
     }
-    if (overhaulEnabled && entity.raceId === RACES.Breton && standingBreakdown.racialGroups[2] !== 10 && standingBreakdown.racialGroups[3] !== 10) {
+    if (overhaulEnabled && entity.raceId === RACES.Breton && (standingBreakdown.racialGroups?.[2] !== 10 || standingBreakdown.racialGroups?.[3] !== 10)) {
+      anomalies.push('reaction_mods_drift');
+    }
+    if (overhaulEnabled && entity.raceId === RACES.Orc && (standingBreakdown.racialGroups?.[0] !== -5 || standingBreakdown.racialGroups?.[1] !== -10 || standingBreakdown.racialGroups?.[3] !== -10)) {
       anomalies.push('reaction_mods_drift');
     }
     // Verify Nord Frost / Argonian Disease / Dark Elf Fire cap at <=95% and do not falsely report immune: true.
@@ -315,11 +320,22 @@ export function verifyRacialSaveRoundTrip(entity) {
   withRacialOverhaulState(true, () => {
     const tOn = cloneEntityForCheck(copy);
     restorePlayer(tOn, snap, null, { dryRun: true });
+    const firstReactionMods = tOn.reactionMods ? [...tOn.reactionMods] : [];
     restorePlayer(tOn, snap, null, { dryRun: true });
     restorePlayer(tOn, snap, null, { dryRun: true });
     onVitals = { hp: tOn.health, maxHp: tOn.maxHealth, mp: tOn.magicka, maxMp: tOn.maxMagicka };
     tripleLoadReactionMods = tOn.reactionMods ? [...tOn.reactionMods] : [];
-    if (copy.raceId === RACES.Breton && (tOn.reactionMods?.[2] !== 10 || tOn.reactionMods?.[3] !== 10)) {
+    const expectedStanding = dressStandingBreakdown(tOn);
+    const reactionStacked = expectedStanding.groups.some(
+      (expected, g) => (tOn.reactionMods?.[g] ?? 0) !== expected || (tOn.reactionMods?.[g] ?? 0) !== (firstReactionMods[g] ?? 0),
+    );
+    const bretonRacialBad = copy.raceId === RACES.Breton && (
+      expectedStanding.racialGroups?.[2] !== 10 || expectedStanding.racialGroups?.[3] !== 10
+    );
+    const orcRacialBad = copy.raceId === RACES.Orc && (
+      expectedStanding.racialGroups?.[0] !== -5 || expectedStanding.racialGroups?.[1] !== -10 || expectedStanding.racialGroups?.[3] !== -10
+    );
+    if (reactionStacked || bretonRacialBad || orcRacialBad) {
       anomalies.push('save_roundtrip_reaction_stack');
     }
     if (Math.abs((tOn.maxHealth ?? 0) - (copy.maxHealth ?? 0)) > 1 || Math.abs((tOn.maxMagicka ?? 0) - (copy.maxMagicka ?? 0)) > 1) {
@@ -338,7 +354,7 @@ export function verifyRacialSaveRoundTrip(entity) {
 }
 
 /**
- * Audits all 8 playable races at `level` across live invariants, toggle ON<->OFF, and save/load round-trips.
+ * Audits all playable races at `level` across live invariants, toggle ON<->OFF, and save/load round-trips.
  */
 export function runAllRacesMatrixAudit(level = 10) {
   const lvl = Math.max(1, Math.min(35, Math.trunc(Number(level) || 10)));

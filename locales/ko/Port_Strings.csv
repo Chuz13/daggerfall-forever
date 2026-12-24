@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,{name}의 어둠이 무너졌습니다!
 hotspots.colossus.immersiveSpawned,대지가 흔들립니다 — {colossus}가 {name}을 배회합니다!
 hotspots.colossus.immersiveDefeated,{name}의 수호자가 쓰러졌습니다!
 hotspots.npc.allKnown,"여행자여, 이 땅의 어두운 구석구석을 이미 다 아는 듯하구려."
+race.orc.name,오크
+race.orc.home,오르시니움
+chargen.race.orc.home,오크는 하이 록의 로스가리아 산맥에 있는 오르시니움 출신입니다.
+chargen.race.orc.people,당신은 두려움을 모르는 전사이자 탐리엘 최고의 대장장이로 이름난 강인한 녹색 피부 민족의 일원입니다.
+chargen.race.orc.gifts,"오크는 도끼와 철퇴로 강력한 일격을 가하며, 독과 질병에 강하고 산악의 추위를 잘 견딥니다."
+chargen.race.orc.ask,캐릭터를 오크로 선택하시겠습니까?
+race.overhaul.desc.Orc,"주무기: 도끼 & 둔기(레벨에 비례한 명중/피해). 힘/지구력 +10, 매력 -10, 의지력 -5. 독/질병 저항 +30%, 추위 내성 +10°, 전 부위 방어구 +8, 경직 지속 -50%(강철 태세), 대장간 품질 +5, 평민 평판 -5 / 상인·귀족 -10."

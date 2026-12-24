@@ -38,6 +38,9 @@ import { FlcPlayer } from './flcPlayer.js';
 import { DFPalette } from '../formats/dfPalette.js';   // U18: CHGN00I0's own palette
 import { TextRsc } from '../formats/textRsc.js';   // U11: the race description
 import { generateBackstory } from '../systems/biography.js';   // U13
+import { raceDescriptionRows } from '../systems/raceDescription.js';
+import { MAP_W, MAP_H, ORSINIUM_LABEL, pointInOrsinium } from './provinceMap.js';
+import { raceByKey } from '../systems/races.js';
 import { bitmapToColor32, toScreenOrder } from '../formats/color32Order.js';   // PORTRAIT3D: toScreenOrder - a head's picture is top-down
 import { drawImg, drawRect, shadowText, DEFAULT_TEXT_COLOR, DEFAULT_SHADOW_COLOR, SCREEN_DIM } from './native/nativePanel.js';
 import { thumbSpan, drawScrollThumb } from './verticalScrollBar.js';   // ROAD-D2: the list picker's thumb, DFU's own slices
@@ -456,6 +459,7 @@ export const raceAtProvince = (vx, vy) => raceAtPickerPoint(_art?.picker ?? null
  *  without a GL renderer; the probe covers the real bitmap. */
 export function raceAtPickerPoint(bmp, vx, vy) {
   if (!bmp) return null;
+  if (bmp.width === MAP_W && bmp.height === MAP_H && pointInOrsinium(vx, vy)) return raceByKey('Orc');
   const x = Math.floor(vx), y = Math.floor(vy);
   if (x < 0 || y < 0 || x >= bmp.width) return null;
   const off = y * bmp.width + x;
@@ -514,11 +518,12 @@ export const faceSetLoaded = () => !!_faces;
  *  (CreateCharRaceSelect.cs:104-106). */
 export function raceDescriptionLines(race) {
   const t = _art?.textRsc;
-  if (!t || !race) return [];
+  if (!race) return [];
   // AUDIT 17g F2: the ROWS, with the record's own per-row alignment -
   // mapping them to bare strings threw away the JustifyCenter flag the
   // box needs.
-  const rows = [...t.linesById(race.descriptionId)];
+  const rows = [...raceDescriptionRows(race, t).map((r) => ({ ...r, align: r.center ? 1 : (r.align ?? 0) }))];
+  if (!rows.length) return [];
   const info = racialOverhaulInfo(race.key);
   if (info) {
     rows.push({ text: '', align: 0 }, { text: info.header, align: 0 });
@@ -724,6 +729,10 @@ function drawRace(renderer, m, font, flow) {
   // seam has to be legible without a click (phone + probe drive it by
   // key). Under the prompt, not over the banner at the map's foot.
   shadowText(renderer, font, raceDisplayName(flow.race.key), m, 0, 26, { align: 'center', w: 320, color: SELECTED_TEXT });
+  // Orsinium mountain enclave marker on the classic TMAP00I0 map (clickable via raceAtPickerPoint).
+  shadowText(renderer, font, 'Orsinium', m, ORSINIUM_LABEL[0] - 24, ORSINIUM_LABEL[1] - 3, {
+    align: 'center', w: 48, color: flow.race.key === 'Orc' ? SELECTED_TEXT : DEFAULT_TEXT_COLOR,
+  });
   // U11: a province click opens the race's DESCRIPTION in a Yes/No
   // box (CreateCharRaceSelect.cs:100-112) - Yes accepts the race and
   // leaves the screen, No returns to the map.

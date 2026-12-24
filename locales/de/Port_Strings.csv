@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,Die Finsternis in {name} wurde gebrochen!
 hotspots.colossus.immersiveSpawned,Die Erde bebt — {colossus} streift durch {name}!
 hotspots.colossus.immersiveDefeated,Der Wächter von {name} wurde bezwungen!
 hotspots.npc.allKnown,"Es klingt, als kenntet Ihr bereits jeden dunklen Winkel dieser Lande, Reisender."
+race.orc.name,Ork
+race.orc.home,Orsinium
+chargen.race.orc.home,Die Orks stammen aus Orsinium in den Wrothgarian-Bergen von Hochfels.
+chargen.race.orc.people,"Ihr gehört zu einem starken, grünhäutigen Volk, das als furchtlose Krieger und beste Schmiede Tamriels berühmt ist."
+chargen.race.orc.gifts,"Orks schlagen hart mit Äxten und Streitkolben zu, widerstehen Gift und Krankheit und ertragen die Bergkälte."
+chargen.race.orc.ask,Soll Euer Charakter ein Ork sein?
+race.overhaul.desc.Orc,"Bevorzugte Waffen: Axt & Stumpfe Waffe (Treffer & Schaden nach Stufe). +10 Stärke & Konstitution, -10 Persönlichkeit, -5 Willenskraft. +30% Gift- & Krankheitsresistenz, +10° Kältetoleranz, +8 Rüstung an allen Teilen, -50% Taumeldauer (Eiserne Haltung), +5 Schmiedequalität, -5 Ansehen beim Volk / -10 bei Händlern & Adel."

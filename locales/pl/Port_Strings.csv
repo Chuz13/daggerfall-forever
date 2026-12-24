@@ -13022,3 +13022,10 @@ hotspots.hall.immersiveCleared,Mrok w {name} został złamany!
 hotspots.colossus.immersiveSpawned,Ziemia drży — {colossus} krąży wokół {name}!
 hotspots.colossus.immersiveDefeated,Strażnik {name} został powalony!
 hotspots.npc.allKnown,"Wygląda na to, że znasz już każdy mroczny zakątek tych ziem, wędrowcze."
+race.orc.name,Ork
+race.orc.home,Orsinium
+chargen.race.orc.home,Orkowie pochodzą z Orsinium w Górach Wrothgariańskich w High Rock.
+chargen.race.orc.people,"Należysz do silnego, zielonoskórego ludu, słynącego z nieustraszonych wojowników i najlepszych kowali w Tamriel."
+chargen.race.orc.gifts,"Orkowie zadają potężne ciosy toporami i buławami, są odporni na trucizny i choroby oraz znoszą górski chłód."
+chargen.race.orc.ask,Czy twoja postać ma być orkiem?
+race.overhaul.desc.Orc,"Ulubiona broń: Topór i Broń obuchowa (trafienie i obrażenia od poziomu). +10 Siła i Wytrzymałość, -10 Osobowość, -5 Siła woli. +30% odporności na truciznę i choroby, +10° odporności na zimno, +8 pancerza na wszystkich częściach, -50% czasu ogłuszenia (Żelazna Postawa), +5 margines jakości kowalstwa, -5 u pospólstwa / -10 u kupców i szlachty."

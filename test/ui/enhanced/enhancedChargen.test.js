@@ -444,12 +444,15 @@ test('keys are captured, so the host never sees one the wizard used', () => {
 });
 
 // ── THE REAL CORPUS ──────────────────────────────────────────────
-test('the real TAMRIEL2 traces to nine regions', { skip: skipReal }, () => {
+test('the real TAMRIEL2 traces to nine homeland regions (incl. Orsinium)', { skip: skipReal }, () => {
   const data = new Uint8Array(readFileSync(join(arena2, 'TAMRIEL2.IMG')));
   assert.equal(data.length, MAP_W * MAP_H, 'the picker is a raw 320x200 with no header');
   const out = traceProvinces({ width: MAP_W, height: MAP_H, data });
-  assert.equal(out.length, 8, 'eight homelands from the picker alone');
-  for (const r of out) assert.ok(r.pixels > 500, `${r.key} traced only ${r.pixels} pixels`);
+  assert.equal(out.length, 9, 'eight homelands from the picker plus the Orsinium enclave');
+  for (const r of out) {
+    const minPx = r.key === 'Orc' ? 20 : 500;
+    assert.ok(r.pixels > minPx, `${r.key} traced only ${r.pixels} pixels`);
+  }
 });
 
 // ── A REPAINT MUST NOT MOVE THE PAGE UNDER THE PLAYER ────────────
