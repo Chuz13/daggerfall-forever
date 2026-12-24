@@ -325,8 +325,41 @@ export function chapterGuide({ offline = false } = {}) {
 }
 
 /**
+ * Normalizes plain strings and RSC token objects (`{ type, text }`) into readable board paragraphs.
+ * @param {any} raw
+ * @returns {string[]}
+ */
+export function formatRumourInput(raw) {
+  if (!Array.isArray(raw) || !raw.length) return [];
+  const out = [];
+  let buf = '';
+  const flush = () => {
+    const s = buf.trim();
+    if (s) out.push(s);
+    buf = '';
+  };
+  for (const item of raw) {
+    if (typeof item === 'string') {
+      flush();
+      const s = item.trim();
+      if (s) out.push(s);
+      continue;
+    }
+    if (item && typeof item === 'object') {
+      if (typeof item.text === 'string') {
+        buf += item.text;
+      } else if (item.type === 'newLine' || item.type === 'newLineOffset' || item.type === 'justifyCenter') {
+        flush();
+      }
+    }
+  }
+  flush();
+  return out;
+}
+
+/**
  * The cards of a board, in the order they hang (the header's four arms, above). Pure over what the window is handed.
- * @param {{ town:{name:string}, rumour?:string[], bountyLine?:boolean, gate?:({subject:string, body:string}|null),
+ * @param {{ town:{name:string}, rumour?:any[], bountyLine?:boolean, gate?:({subject:string, body:string}|null),
  *   sd?:({subject:string, body:string}|null), board?:any, seenAt?:number|null }} o
  */
 export function noticeCards({
@@ -339,7 +372,7 @@ export function noticeCards({
   seenAt = null,
 }) {
   const cards = [];
-  const lines = (rumour ?? []).map((l) => String(l ?? '').trim()).filter(Boolean);
+  const lines = formatRumourInput(rumour);
   if (lines.length)
     cards.push({ key: 'rumour', seal: 'town', subject: `News of ${town.name || 'the town'}`, body: lines.join('\n') });
   if (bountyLine) cards.push({ key: 'bounty', seal: 'bounty', subject: 'Bounties', body: BOUNTY_BOARD_LINE });
