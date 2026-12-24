@@ -233,6 +233,7 @@ test('console commands pref and mw2d toggle and restore Morrowind 2D/3D prefs cl
   const { executeConsoleLine } = await import('../../src/systems/consoleCommands.js');
   const { getPref, setPref } = await import('../../src/systems/uiPrefs.js');
   setPref('mwPlayerFp', '3d');
+  setPref('mwPlayerTp', '3d');
   setPref('mwInventoryBody', '3d');
   setPref('mwItemIcons', '3d-all');
   setPref('mwFoeBodies', 'all');
@@ -241,17 +242,20 @@ test('console commands pref and mw2d toggle and restore Morrowind 2D/3D prefs cl
   const onOut = executeConsoleLine('mw2d on');
   assert.match(onOut, /mw2d ON/);
   assert.equal(getPref('mwPlayerFp'), '2d');
-  assert.equal(getPref('mwInventoryBody'), '2d');
+  assert.equal(getPref('mwPlayerTp'), '2d');
+  assert.equal(getPref('mwInventoryBody'), 'paperdoll');
   assert.equal(getPref('mwItemIcons'), 'off');
   assert.equal(getPref('mwFoeBodies'), 'off');
   assert.equal(getPref('mwNpcBodies'), 'off');
 
   const statusOut = executeConsoleLine('mw2d status');
   assert.match(statusOut, /mwPlayerFp=2d/);
+  assert.match(statusOut, /mwInventoryBody=paperdoll/);
 
   const offOut = executeConsoleLine('mw2d off');
   assert.match(offOut, /mw2d OFF/);
   assert.equal(getPref('mwPlayerFp'), '3d');
+  assert.equal(getPref('mwPlayerTp'), '3d');
   assert.equal(getPref('mwInventoryBody'), '3d');
   assert.equal(getPref('mwItemIcons'), '3d-all');
   assert.equal(getPref('mwFoeBodies'), 'all');
@@ -262,4 +266,30 @@ test('console commands pref and mw2d toggle and restore Morrowind 2D/3D prefs cl
   assert.equal(getPref('mwPlayerFp'), '2d');
   assert.match(executeConsoleLine('pref mwPlayerFp'), /"2d"/);
   setPref('mwPlayerFp', '3d');
+});
+
+test('dfmodGroundLayers invalidates cached ground set when player replacements are cleared', async () => {
+  const { dfmodGroundLayers, _resetDfmodForTests } = await import('../../src/systems/dfmodTextures.js');
+  const tex = {
+    recordCount: 2,
+    getDFBitmap: (r) => ({ width: 1, height: 1, data: new Uint8Array([r]) }),
+    getColor32: (b) => ({ width: 1, height: 1, colors: new Uint8ClampedArray([10 + b.data[0], 20, 30, 255]) }),
+  };
+  const decode = async (bytes) => {
+    const b = new Uint8Array(bytes);
+    return { width: 1, height: 1, data: new Uint8ClampedArray([b[0], b[1], b[2], 255]) };
+  };
+  try {
+    _resetDfmodForTests();
+    setPlayerReplacements([{ archive: 302, record: 0, frame: 0, stamp: 1, load: async () => new Uint8Array([255, 0, 255, 255]) }]);
+    const replaced = await dfmodGroundLayers(302, tex, { decode });
+    assert.equal(replaced[0].colors[0], 255, 'replaced ground tile active');
+
+    setPlayerReplacements([]);
+    const cleared = await dfmodGroundLayers(302, tex, { decode });
+    assert.equal(cleared, null, 'clearing player ground tiles invalidates stale cached layers');
+  } finally {
+    setPlayerReplacements([]);
+    _resetDfmodForTests();
+  }
 });

@@ -74,7 +74,17 @@ export function createDataPipeline({ renderer, arch, palette, fetch = fetchBytes
     if (!refreshing.has(archive)) {
       const epoch = textureTierEpoch();   // read before the decode: a change while it runs is asked again
       refreshing.set(archive, preloadTextureArchive(archive).catch(() => {})
-        .then(() => { preloadedAt.set(archive, epoch); refreshing.delete(archive); }));
+        .then(() => {
+          preloadedAt.set(archive, epoch);
+          refreshing.delete(archive);
+          const prefix = `${archive}_`;
+          if (renderer?.evictTexture && renderer.textures) {
+            for (const k of [...renderer.textures.keys()]) if (k.startsWith(prefix)) renderer.evictTexture(k);
+          }
+          if (renderer?.evictEmissionTexture && renderer.emissionTextures) {
+            for (const k of [...renderer.emissionTextures.keys()]) if (k.startsWith(prefix)) renderer.evictEmissionTexture(k);
+          }
+        }));
     }
     return refreshing.get(archive);
   };

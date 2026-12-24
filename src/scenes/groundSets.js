@@ -21,6 +21,7 @@
 // What it makes is what it made; TESA-LANDS' `lands:<zone>:<archive>` key dresses it (bible/03-World/Tamriel-Lands.md).
 // ═══════════════════════════════════════════════════════════════════
 import { dfmodGroundLayers } from '../systems/dfmodTextures.js';   // GROUND1: an attached mod's terrain tile set
+import { textureTierEpoch } from '../systems/textureReplacement.js';
 import { grassRecordsOf, floorRecordsOf, tileMeanColour } from '../render/labGrass.js';
 import { markPuddleWaterSteps, carryPuddleMaskSteps, stepsBreathing } from '../world/puddleMask.js';   // WATER-PUDDLE: the puddle is the art's
 import { twinKey, twinLayers } from './snowCoverHost.js';   // PRECIP4
@@ -32,6 +33,7 @@ import { LANDS, parseGroundSetKey } from '../world/tamriel/tamrielLands.js';
  *  renderer's tile arrays do: a dressed key an earlier scene uploaded reads its grass's colours here, never a mod door that
  *  knows no zone's key (its Number() is NaN, and the classic means came back). */
 const DRESSED_MEANS = new Map();
+const _tileArrayEpochs = new WeakMap();
 
 /**
  * @param {{ renderer: any, getTexture: (archive: number) => Promise<any>, labGrass: any, breathe: () => Promise<void>,
@@ -85,7 +87,15 @@ export function createGroundSets({ renderer, getTexture: archiveTexture, labGras
     // AUDIT PRECIP GROUND-2: on the snow lane a set that wears a winter IS its twin - one array, its summer records then its
     // winter ones (scenes/snowCoverHost.js twinLayers), held and uploaded once: never the two sets and a copy of both
     const key = winter == null ? groundArchive : twinKey(groundArchive);
+    let epochs = _tileArrayEpochs.get(renderer);
+    if (!epochs) { epochs = new Map(); _tileArrayEpochs.set(renderer, epochs); }
+    const epoch = textureTierEpoch();
     hold.tileArray(key); const groundTex = await getTexture(groundArchive);   // FIELD BUGS 2026-10-04d PLACE-LRU: held BEFORE the cache is asked, so no sweep in the await frees what this pixel will draw
+    if (renderer.tileArrays.has(key) && epochs.has(key) && epochs.get(key) !== epoch) {
+      renderer.releaseTileArray?.(key);
+      groundDrawnMeans.delete(groundArchive);
+      DRESSED_MEANS.delete(groundArchive);
+    }
     if (!renderer.tileArrays.has(key)) {
       let loading = _loading.get(key);
       if (!loading) {
@@ -93,10 +103,13 @@ export function createGroundSets({ renderer, getTexture: archiveTexture, labGras
         _loading.set(key, loading);
       }
       await loading;
+      epochs.set(key, epoch);
       // TESA-LANDS' second audit (lane C): asked again once it stands - a place dropped while its set was on its way (a
       // dress queued on the worker is seconds of it) had it swept before it was there to free, and it landed held by no
       // one for good; a dropped place's ask leaves it loose for the next sweep (scenes/placeHolds.js `hold`)
       hold.tileArray(key);
+    } else if (!epochs.has(key)) {
+      epochs.set(key, epoch);
     }
     renderer.applyGroundSharpness();   // GRAIN AUDIT 1: the ground-sharpness tier lands on THIS load, on every cached archive - the cache outlives the scene
     // GR1: which of this archive's records are GRASS, from its own texels -

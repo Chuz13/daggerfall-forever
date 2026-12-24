@@ -927,7 +927,7 @@ export function dfmodGroundLayers(archive, tex, { decode = decodePng } = {}) {
     if (record < n && !studio.includes(record)) studio.push(record);
   const modRecs = n ? modTextureRecordsOf(archive).filter((r) => r < n) : [];
   if (!n || (!textureReplacementEnabled() && !studio.length && !modRecs.length)) return Promise.resolve(null);
-  const id = `${Number(archive)}:${n}:${looseTextureGeneration()}${modRecs.length ? `:m${modTextureGeneration()}` : ''}${studio.length ? `:${textureTierEpoch()}` : ''}`;
+  const id = `${Number(archive)}:${n}:${looseTextureGeneration()}${modRecs.length ? `:m${modTextureGeneration()}` : ''}:${textureTierEpoch()}`;
   const hit = _groundCache.get(id);
   _groundCache.delete(id); // AUDIT VE P2: re-entered last - the Map's order is the cache's recency
   if (hit) {

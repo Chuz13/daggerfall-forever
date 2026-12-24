@@ -7829,13 +7829,15 @@ registerCommand(
 
 const MW_2D_DEFAULTS = Object.freeze({
   mwPlayerFp: '2d',
-  mwInventoryBody: '2d',
+  mwPlayerTp: '2d',
+  mwInventoryBody: 'paperdoll',
   mwItemIcons: 'off',
   mwFoeBodies: 'off',
   mwNpcBodies: 'off',
 });
 const MW_3D_FALLBACK = Object.freeze({
   mwPlayerFp: '3d',
+  mwPlayerTp: '3d',
   mwInventoryBody: 'follow',
   mwItemIcons: '3d-equip',
   mwFoeBodies: 'near',

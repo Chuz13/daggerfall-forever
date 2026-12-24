@@ -1198,7 +1198,7 @@ export const OWN_GREEN = 'rgb(112, 214, 110)';
 export const REPLACEMENTS_CSS = `
 .repl { display: flex; flex-direction: column; gap: 10px; min-height: 100%; }
 .repl .repl-wait { color: var(--dim, #9c937d); }
-.repl-top { display: flex; align-items: center; gap: 10px; border-bottom: 2px solid rgba(125,116,96,0.45); padding: 0 0 6px; }
+.repl-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-bottom: 2px solid rgba(125,116,96,0.45); padding: 0 0 6px; }
 .repl-tabs { display: flex; flex-wrap: wrap; gap: 2px; flex: 1; min-width: 0; }
 .repl-tools { display: flex; flex-direction: row; align-items: center; gap: 6px; flex: none; }
 .repl-top .repl-load { padding: 4px 14px; min-height: 40px; font-size: 14px; }
