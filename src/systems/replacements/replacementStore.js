@@ -135,6 +135,7 @@ export function setReplacementBackend(replacementBackend) {
   backendInUse = replacementBackend ?? null;
 }
 
+let lastSavedAt = 0;
 const listeners = new Set();
 /** Hear every change to the kept pictures. Answers the function that stops listening. */
 export function onReplacementsChange(listener) {
@@ -169,7 +170,7 @@ function namedBy({ kind, archive, record = 0, frame = 0, dye = null, name, file 
  *   blob: Blob }[]} pictures
  */
 export async function saveReplacements(pictures) {
-  const savedAt = Date.now();
+  const savedAt = (lastSavedAt = Math.max(Date.now(), lastSavedAt + 1));
   const kept = pictures.map((picture) => {
     const { kind = 'texture', width = 0, height = 0, fileName = '', blob } = picture;
     return {

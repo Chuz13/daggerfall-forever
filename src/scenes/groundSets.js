@@ -21,7 +21,8 @@
 // What it makes is what it made; TESA-LANDS' `lands:<zone>:<archive>` key dresses it (bible/03-World/Tamriel-Lands.md).
 // ═══════════════════════════════════════════════════════════════════
 import { dfmodGroundLayers } from '../systems/dfmodTextures.js';   // GROUND1: an attached mod's terrain tile set
-import { textureTierEpoch } from '../systems/textureReplacement.js';
+import { textureTierEpoch, textureSourceId } from '../systems/textureReplacement.js';
+import { onReplacementsChange } from '../systems/replacements/replacementStore.js';
 import { grassRecordsOf, floorRecordsOf, tileMeanColour } from '../render/labGrass.js';
 import { markPuddleWaterSteps, carryPuddleMaskSteps, stepsBreathing } from '../world/puddleMask.js';   // WATER-PUDDLE: the puddle is the art's
 import { twinKey, twinLayers } from './snowCoverHost.js';   // PRECIP4
@@ -39,11 +40,12 @@ const _tileArrayEpochs = new WeakMap();
  * @param {{ renderer: any, getTexture: (archive: number) => Promise<any>, labGrass: any, breathe: () => Promise<void>,
  *   grassRecords: Map<number|string, any>, floorRecords: Map<number|string, any>, groundPuddles: Map<number|string, any>,
  *   groundMeanColour: Map<number|string, any>, groundDrawnMeans: Map<number|string, any>,
- *   dresser?: () => { dress: (layers: any[], dress: any, exposure: number, breathe: () => Promise<void>) => Promise<any[]> } }} deps
+ *   dresser?: () => { dress: (layers: any[], dress: any, exposure: number, breathe: () => Promise<void>) => Promise<any[]> },
+ *   onGroundRefresh?: (() => void) | null }} deps
  *   `breathe` the stream's breather; the five maps the grass and the water read, by a set's key (an archive, or a zone's
  *   dress of one), written as the build learns them; `dresser` the dress's client (groundDressClient.js)
  */
-export function createGroundSets({ renderer, getTexture: archiveTexture, labGrass, breathe, grassRecords, floorRecords, groundPuddles, groundMeanColour, groundDrawnMeans, dresser = dressClient }) {
+export function createGroundSets({ renderer, getTexture: archiveTexture, labGrass, breathe, grassRecords, floorRecords, groundPuddles, groundMeanColour, groundDrawnMeans, dresser = dressClient, onGroundRefresh = null }) {
   /** TESA-LANDS: a set key's archive (a zone's dress's own, or the key itself), its zone's land and dress (null for an
    *  archive's own), its texture file (the archive's) and its classic records */
   const fileOf = (key) => parseGroundSetKey(key)?.archive ?? key;
@@ -64,8 +66,20 @@ export function createGroundSets({ renderer, getTexture: archiveTexture, labGras
   };
   /** OW-HITCH: the sets on their way, by tile-array key - one load a set. */
   const _loading = new Map();
-  /** A set's layers made and uploaded (its twin's, `winter`, with it), its grass means kept - once a key. */
-  const makeSet = async (key, groundArchive, groundTex, winter) => {
+  /** @type {Map<any, { groundArchive: any, winter: any }>} */
+  const loadedArgs = new Map();
+  /** @type {Map<any, string>} */
+  const signatures = new Map();
+  const archiveSig = (archive) => {
+    const a = fileOf(archive);
+    let s = `${a}:`;
+    for (let r = 0; r < 56; r++) s += `${textureSourceId(a, r, 0, 'Albedo', null) ?? ''}|`;
+    return s;
+  };
+  const groundSignature = (groundArchive, winter) =>
+    winter == null ? archiveSig(groundArchive) : `${archiveSig(groundArchive)};${archiveSig(winter)}`;
+  /** Build a set's layers (and its winter twin if any), updating dress means. */
+  const buildSetLayers = async (groundArchive, groundTex, winter) => {
     const own = await groundLayersOf(fileOf(groundArchive), groundTex);
     // TESA-LANDS: a zone's dress over the layers as they are drawn, at the pack's exposure against the classic records, on
     // the dress's worker (else a band of a record a breath) - and the set drawn is the dress (its grass's colours are its
@@ -76,42 +90,31 @@ export function createGroundSets({ renderer, getTexture: archiveTexture, labGras
       own.modLayers = own.layers;
       DRESSED_MEANS.set(groundArchive, own.layers.map(tileMeanColour));
     }
-    const layers = winter == null ? own.layers : twinLayers(own.layers, (await groundLayersOf(winter, await getTexture(winter))).layers);
-    await stepsBreathing(renderer.uploadTileArraySteps(key, layers), breathe);   // OW-HITCH: a few layers a breath
+    return { own, dress };
+  };
+  const recordSetMeans = (key, groundArchive, winter, own, dress) => {
+    loadedArgs.set(key, { groundArchive, winter });
+    signatures.set(key, groundSignature(groundArchive, winter));
     // AUDIT GRASS-LIT2 B2: the grass's colours off THESE layers - the ones drawn - and not a second ask of the mod
     // door, whose cache a mod indexed mid-session empties (another decode, maybe another mod's tiles than these)
     if (dress) groundDrawnMeans.set(groundArchive, DRESSED_MEANS.get(groundArchive));   // TESA-LANDS: a dress's colours are its own whatever the grass - and no mod door is asked of a key that names none (the second audit: the means taken once, above, never again off the same layers)
     else if (labGrass) groundDrawnMeans.set(groundArchive, own.modLayers ? own.modLayers.map(tileMeanColour) : null);
   };
-  const loadGroundSet = async (groundArchive, hold, winter = null) => {
-    // AUDIT PRECIP GROUND-2: on the snow lane a set that wears a winter IS its twin - one array, its summer records then its
-    // winter ones (scenes/snowCoverHost.js twinLayers), held and uploaded once: never the two sets and a copy of both
-    const key = winter == null ? groundArchive : twinKey(groundArchive);
-    let epochs = _tileArrayEpochs.get(renderer);
-    if (!epochs) { epochs = new Map(); _tileArrayEpochs.set(renderer, epochs); }
-    const epoch = textureTierEpoch();
-    hold.tileArray(key); const groundTex = await getTexture(groundArchive);   // FIELD BUGS 2026-10-04d PLACE-LRU: held BEFORE the cache is asked, so no sweep in the await frees what this pixel will draw
-    if (renderer.tileArrays.has(key) && epochs.has(key) && epochs.get(key) !== epoch) {
-      renderer.releaseTileArray?.(key);
-      groundDrawnMeans.delete(groundArchive);
-      DRESSED_MEANS.delete(groundArchive);
-    }
-    if (!renderer.tileArrays.has(key)) {
-      let loading = _loading.get(key);
-      if (!loading) {
-        loading = makeSet(key, groundArchive, groundTex, winter).finally(() => _loading.delete(key));
-        _loading.set(key, loading);
-      }
-      await loading;
-      epochs.set(key, epoch);
-      // TESA-LANDS' second audit (lane C): asked again once it stands - a place dropped while its set was on its way (a
-      // dress queued on the worker is seconds of it) had it swept before it was there to free, and it landed held by no
-      // one for good; a dropped place's ask leaves it loose for the next sweep (scenes/placeHolds.js `hold`)
-      hold.tileArray(key);
-    } else if (!epochs.has(key)) {
-      epochs.set(key, epoch);
-    }
-    renderer.applyGroundSharpness();   // GRAIN AUDIT 1: the ground-sharpness tier lands on THIS load, on every cached archive - the cache outlives the scene
+  /** A set's layers made and uploaded (its twin's, `winter`, with it), its grass means kept - once a key. */
+  const makeSet = async (key, groundArchive, groundTex, winter) => {
+    const { own, dress } = await buildSetLayers(groundArchive, groundTex, winter);
+    const layers = winter == null ? own.layers : twinLayers(own.layers, (await groundLayersOf(winter, await getTexture(winter))).layers);
+    await stepsBreathing(renderer.uploadTileArraySteps(key, layers), breathe);   // OW-HITCH: a few layers a breath
+    recordSetMeans(key, groundArchive, winter, own, dress);
+  };
+  /** Atomically replace an already-uploaded tile array in place without a black flash. */
+  const replaceSet = async (key, groundArchive, groundTex, winter) => {
+    const { own, dress } = await buildSetLayers(groundArchive, groundTex, winter);
+    const layers = winter == null ? own.layers : twinLayers(own.layers, (await groundLayersOf(winter, await getTexture(winter))).layers);
+    await stepsBreathing(renderer.uploadTileArraySteps(key, layers, { replace: true }), breathe);
+    recordSetMeans(key, groundArchive, winter, own, dress);
+  };
+  const populateGrassTables = async (groundArchive, groundTex) => {
     // GR1: which of this archive's records are GRASS, from its own texels -
     // roads excluded by record, and a winter archive has no green base so
     // it yields none. AUDIT 49 F3: learned whenever MISSING, not only on a
@@ -153,5 +156,84 @@ export function createGroundSets({ renderer, getTexture: archiveTexture, labGras
       groundMeanColour.set(groundArchive, drawnMeans ?? layers.map(tileMeanColour));
     }
   };
-  return { groundLayersOf, loadGroundSet, get loading() { return _loading.size; } };
+  const epochsOf = () => {
+    let epochs = _tileArrayEpochs.get(renderer);
+    if (!epochs) { epochs = new Map(); _tileArrayEpochs.set(renderer, epochs); }
+    return epochs;
+  };
+  const reloadGroundSet = async (key, groundArchive, groundTex, winter, epoch) => {
+    const inflight = _loading.get(key);
+    if (inflight) await inflight.catch(() => {});
+    const prevTex = renderer.tileArrays.get(key);
+    groundDrawnMeans.delete(groundArchive);
+    DRESSED_MEANS.delete(groundArchive);
+    grassRecords.delete(groundArchive);
+    floorRecords.delete(groundArchive);
+    groundMeanColour.delete(groundArchive);
+    let loading = replaceSet(key, groundArchive, groundTex, winter).finally(() => _loading.delete(key));
+    _loading.set(key, loading);
+    await loading;
+    if (prevTex !== undefined && renderer.tileArrays.get(key) === prevTex && renderer.releaseTileArray) {
+      renderer.releaseTileArray(key);
+      loading = replaceSet(key, groundArchive, groundTex, winter).finally(() => _loading.delete(key));
+      _loading.set(key, loading);
+      await loading;
+    }
+    epochsOf().set(key, epoch);
+    renderer.applyGroundSharpness?.();
+    await populateGrassTables(groundArchive, groundTex);
+    onGroundRefresh?.();
+  };
+  const loadGroundSet = async (groundArchive, hold, winter = null) => {
+    // AUDIT PRECIP GROUND-2: on the snow lane a set that wears a winter IS its twin - one array, its summer records then its
+    // winter ones (scenes/snowCoverHost.js twinLayers), held and uploaded once: never the two sets and a copy of both
+    const key = winter == null ? groundArchive : twinKey(groundArchive);
+    const epochs = epochsOf();
+    const epoch = textureTierEpoch();
+    hold.tileArray(key); const groundTex = await getTexture(groundArchive);   // FIELD BUGS 2026-10-04d PLACE-LRU: held BEFORE the cache is asked, so no sweep in the await frees what this pixel will draw
+    if (!renderer.tileArrays.has(key)) {
+      let loading = _loading.get(key);
+      if (!loading) {
+        loading = makeSet(key, groundArchive, groundTex, winter).finally(() => _loading.delete(key));
+        _loading.set(key, loading);
+      }
+      await loading;
+      epochs.set(key, epoch);
+      // TESA-LANDS' second audit (lane C): asked again once it stands - a place dropped while its set was on its way (a
+      // dress queued on the worker is seconds of it) had it swept before it was there to free, and it landed held by no
+      // one for good; a dropped place's ask leaves it loose for the next sweep (scenes/placeHolds.js `hold`)
+      hold.tileArray(key);
+    } else if (epochs.has(key) && epochs.get(key) !== epoch) {
+      await reloadGroundSet(key, groundArchive, groundTex, winter, epoch);
+    } else if (!epochs.has(key)) {
+      epochs.set(key, epoch);
+      loadedArgs.set(key, { groundArchive, winter });
+      signatures.set(key, groundSignature(groundArchive, winter));
+    }
+    renderer.applyGroundSharpness();   // GRAIN AUDIT 1: the ground-sharpness tier lands on THIS load, on every cached archive - the cache outlives the scene
+    await populateGrassTables(groundArchive, groundTex);
+  };
+  const refreshLoadedGroundSets = async () => {
+    const epochs = epochsOf();
+    for (const [key, { groundArchive, winter }] of [...loadedArgs]) {
+      if (!renderer.tileArrays.has(key)) {
+        loadedArgs.delete(key);
+        signatures.delete(key);
+        continue;
+      }
+      const epoch = textureTierEpoch();
+      const nextSig = groundSignature(groundArchive, winter);
+      if (signatures.get(key) === nextSig) {
+        epochs.set(key, epoch);
+        continue;
+      }
+      const groundTex = await getTexture(groundArchive);
+      await reloadGroundSet(key, groundArchive, groundTex, winter, epoch);
+    }
+  };
+  onReplacementsChange(() => {
+    if (!loadedArgs.size) return;
+    void refreshLoadedGroundSets().catch((e) => console.warn('[ground] live refresh failed:', e?.message ?? e));
+  });
+  return { groundLayersOf, loadGroundSet, refreshLoadedGroundSets, get loading() { return _loading.size; } };
 }

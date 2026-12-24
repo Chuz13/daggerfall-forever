@@ -1069,6 +1069,19 @@ function tierChanged() {
  *  again, as the Texture Overhaul card says). */
 export const textureTierEpoch = () => `${_tierGen}:${textureReplacementEnabled() ? 1 : 0}`;
 
+/** The source identity that currently answers (archive, record, frame, map, dye), or null for classic art. */
+export function textureSourceId(archive, record, frame = 0, map = 'Albedo', dye = null) {
+  dye = standInDye(archive, record, frame, map, dye);
+  const key = textureKey(archive, record, frame, map, dye);
+  const own = playerOf(key);
+  if (own) return srcOf(own);
+  if (_modTier.size > 0 && _modTier.has(key)) return srcOf(liveEntry(key));
+  const v = vendorOf(key);
+  if (v) return !v.gate || v.gate() === true ? srcOf(liveEntry(key)) : null;
+  if (!textureReplacementEnabled()) return null;
+  return srcOf(liveEntry(key));
+}
+
 /** Synchronous, and for the same reason music's is: the upload path
  *  has to know which branch it is on before it can proceed. */
 export function hasTextureReplacement(archive, record, frame = 0, map = 'Albedo', dye = null) {

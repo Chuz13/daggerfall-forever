@@ -12,6 +12,8 @@ import { walkModeOn, bindWalkMode } from '../player/walkMode.js';   // PADWALK: 
 import { YesNoBoxWindow } from '../ui/yesNoBox.js';   // SOFTCAP3: the Master Skills offer
 import { effectiveLevel } from '../systems/mentorMode.js';   // SOFTCAP2: mentor mode - the level the world is built around
 import { dfmodGroundLayers } from '../systems/dfmodTextures.js';   // GROUND1: an attached mod's terrain tile set
+import { textureSourceId } from '../systems/textureReplacement.js';
+import { onReplacementsChange } from '../systems/replacements/replacementStore.js';
 import { getFloat } from '../systems/settings/settings.js';   // AUDIT 28 W1: NightAmbientLightScale
 import { markPuddleWater, carryPuddleMask } from '../world/puddleMask.js';   // WATER-PUDDLE: the puddle is the art's
 import { dilateCoastalClimate } from '../world/terrain/terrainHelper.js';   // AUDIT C&C (lens T): ReadyCheck's coastal repair, as the streaming host runs it
@@ -1027,6 +1029,26 @@ export async function bootExterior(canvas, renderer, params, status) {
     renderer.uploadTileArray(groundArchive, modLayers ? layers : markPuddleWater(layers));   // WATER-PUDDLE: a puddle record's water in its layer's alpha
   }
   renderer.applyGroundSharpness();   // GRAIN AUDIT 1: the tier lands on this load, cached archive or not
+  const exteriorGroundSig = () => {
+    let s = `${groundArchive}:`;
+    for (let r = 0; r < 56; r++) s += `${textureSourceId(groundArchive, r, 0, 'Albedo', null) ?? ''}|`;
+    return s;
+  };
+  let _lastGroundSig = exteriorGroundSig();
+  onReplacementsChange(() => {
+    const nextSig = exteriorGroundSig();
+    if (nextSig === _lastGroundSig) return;
+    _lastGroundSig = nextSig;
+    void (async () => {
+      const groundTex = textureFiles.get(groundArchive) ?? await getTexture(groundArchive);
+      const modLayers = await dfmodGroundLayers(groundArchive, groundTex);
+      const classic = [];
+      for (let r = 0; r < groundTex.recordCount; r++) classic.push(groundTex.getColor32(groundTex.getDFBitmap(r, 0), 0));
+      const layers = modLayers ? carryPuddleMask(modLayers, markPuddleWater(classic)) : classic;
+      renderer.uploadTileArray(groundArchive, modLayers ? layers : markPuddleWater(layers), { replace: true });
+      renderer.applyGroundSharpness();
+    })().catch((e) => console.warn('[ground] exterior live refresh failed:', e?.message ?? e));
+  });
   const tilemapBytes = convertTilemap(locationTilemap);
   const tilemapTex = renderer.uploadTilemapTexture(tilemapBytes, tilemapDim);
   // WATER1: the water surface - enhanced skin, its own switch, `?water=off`
