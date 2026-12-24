@@ -7827,6 +7827,68 @@ registerCommand(
   },
 );
 
+const MW_2D_DEFAULTS = Object.freeze({
+  mwPlayerFp: '2d',
+  mwInventoryBody: '2d',
+  mwItemIcons: 'off',
+  mwFoeBodies: 'off',
+  mwNpcBodies: 'off',
+});
+const MW_3D_FALLBACK = Object.freeze({
+  mwPlayerFp: '3d',
+  mwInventoryBody: 'follow',
+  mwItemIcons: '3d-equip',
+  mwFoeBodies: 'near',
+  mwNpcBodies: 'near',
+});
+let _mw2dSnapshot = null;
+
+function handlePrefCommand(args = []) {
+  const key = String(args[0] ?? '').trim();
+  if (!key) return 'Usage: pref <key> [value]';
+  const cur = getPref(key);
+  if (args.length < 2) return `pref ${key} = ${JSON.stringify(cur)}`;
+  const raw = args.slice(1).join(' ');
+  let next;
+  if (raw === 'true') next = true;
+  else if (raw === 'false') next = false;
+  else if (typeof cur === 'number' && raw !== '' && Number.isFinite(Number(raw))) next = Number(raw);
+  else if (/^-?\d+(\.\d+)?$/.test(raw)) next = Number(raw);
+  else next = raw;
+  setPref(key, next);
+  return `pref ${key}: ${JSON.stringify(cur)} -> ${JSON.stringify(getPref(key))}`;
+}
+
+registerCommand('pref', 'Read or set a uiPrefs key: pref <key> [value]', 'pref <key> [value]', handlePrefCommand);
+registerCommand('set_pref', 'Alias for pref', 'set_pref <key> [value]', handlePrefCommand);
+registerCommand('setpref', 'Alias for pref', 'setpref <key> [value]', handlePrefCommand);
+
+registerCommand(
+  'mw2d',
+  'Toggle all 5 Morrowind 2D/3D display prefs for sprite QA: mw2d [on|off|status]',
+  'mw2d [on|off|status]',
+  (args = []) => {
+    const sub = String(args[0] ?? 'status').toLowerCase();
+    const keys = Object.keys(MW_2D_DEFAULTS);
+    if (sub === 'on') {
+      if (!_mw2dSnapshot) {
+        _mw2dSnapshot = {};
+        for (const k of keys) _mw2dSnapshot[k] = getPref(k);
+      }
+      for (const k of keys) setPref(k, MW_2D_DEFAULTS[k]);
+      return `mw2d ON (classic 2D active): ${keys.map((k) => `${k}=${getPref(k)}`).join(', ')}`;
+    }
+    if (sub === 'off') {
+      const restore = _mw2dSnapshot ?? MW_3D_FALLBACK;
+      for (const k of keys) setPref(k, restore[k]);
+      _mw2dSnapshot = null;
+      return `mw2d OFF (restored): ${keys.map((k) => `${k}=${getPref(k)}`).join(', ')}`;
+    }
+    if (sub !== 'status') return 'Usage: mw2d [on|off|status]';
+    return `mw2d status: ${keys.map((k) => `${k}=${getPref(k)}`).join(', ')}`;
+  },
+);
+
 /** THE PORT'S DOOR (the departure above). ConsoleUI.ToggleConsole
  *  refuses to open at all when `LypyL_GameConsole` is off (:51-53), so
  *  the seam answers the same way rather than running the command. */

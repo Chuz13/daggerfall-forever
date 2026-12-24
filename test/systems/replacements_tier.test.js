@@ -228,3 +228,38 @@ test('replacements: Player tier outranks native mod (_modTier) and falls back cl
     _resetModTextures();
   }
 });
+
+test('console commands pref and mw2d toggle and restore Morrowind 2D/3D prefs cleanly', async () => {
+  const { executeConsoleLine } = await import('../../src/systems/consoleCommands.js');
+  const { getPref, setPref } = await import('../../src/systems/uiPrefs.js');
+  setPref('mwPlayerFp', '3d');
+  setPref('mwInventoryBody', '3d');
+  setPref('mwItemIcons', '3d-all');
+  setPref('mwFoeBodies', 'all');
+  setPref('mwNpcBodies', 'near');
+
+  const onOut = executeConsoleLine('mw2d on');
+  assert.match(onOut, /mw2d ON/);
+  assert.equal(getPref('mwPlayerFp'), '2d');
+  assert.equal(getPref('mwInventoryBody'), '2d');
+  assert.equal(getPref('mwItemIcons'), 'off');
+  assert.equal(getPref('mwFoeBodies'), 'off');
+  assert.equal(getPref('mwNpcBodies'), 'off');
+
+  const statusOut = executeConsoleLine('mw2d status');
+  assert.match(statusOut, /mwPlayerFp=2d/);
+
+  const offOut = executeConsoleLine('mw2d off');
+  assert.match(offOut, /mw2d OFF/);
+  assert.equal(getPref('mwPlayerFp'), '3d');
+  assert.equal(getPref('mwInventoryBody'), '3d');
+  assert.equal(getPref('mwItemIcons'), '3d-all');
+  assert.equal(getPref('mwFoeBodies'), 'all');
+  assert.equal(getPref('mwNpcBodies'), 'near');
+
+  const prefSet = executeConsoleLine('pref mwPlayerFp 2d');
+  assert.match(prefSet, /-> "2d"/);
+  assert.equal(getPref('mwPlayerFp'), '2d');
+  assert.match(executeConsoleLine('pref mwPlayerFp'), /"2d"/);
+  setPref('mwPlayerFp', '3d');
+});
