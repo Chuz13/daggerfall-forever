@@ -10,7 +10,8 @@ import { createTamrielRoadsHost } from './tamrielRoadsHost.js';
 import { getNameBankOfRegion } from '../characters/nameHelper.js';
 import { getWorldClimateSettings, REGION_NAMES, LOCATION_TYPES } from '../formats/mapsFile.js';
 import { isWaterPixel } from '../ui/overworldModel.js';
-import { LAIR_TYPES, lairBlockCount, lairCellOf, lairLayout, lairMayStandAt, lairName, lairNameSeed, lairPlaceId, lairSite, lairStandsAt, synthesizeLairLocation } from '../world/tamrielDungeons.js';
+import { LAIR_TYPES, lairBlockCount, lairCellOf, lairLayout, lairMayStandAt, lairName, lairNameSeed, lairOfDayRoll, lairPlaceId, lairSite, lairStandsAt, synthesizeLairLocation } from '../world/tamrielDungeons.js';
+import { dayRollOf, sameDayRoll } from '../world/dungeon/dungeonDayRoll.js';
 import { provinceKeyBeyondBay, tamrielLandVersion, PROVINCE_OF_ID } from '../world/tamriel/tamrielLand.js';
 import { regionOfTheatre } from '../formats/mapsTables.js';
 import { THEATRE_KEYS } from '../world/worldWide/worldGrid.js';   // AUDIT FOUNDATION A1: a capital's province's theatre
@@ -139,13 +140,34 @@ export function createTamrielPlaces(host) {
   const lairBlocksOf = (at) => lairLayout(_lairPools.get(at.dungeonType), lairBlockCount(at.pick.template), lairPlaceId(at.c));
   /** TESA8: THE LAIR A PIXEL PAST THE BAY STANDS that neither Arena nor the countryside takes - its roll (lairRollAt) laid
    *  out to its plan (lairBlocksOf) and cloned under its own id, name and index - stood in the index once, and again when
-   *  what the pixel stands moves. */
+   *  what the pixel stands moves. Wave 6A: when rerolls are active (or locked), lays the epoch's rolled layout & name. */
   function lairLocationAt(px, py) {
     const key = `${px},${py}`, had = locationIndex.get(key), at = lairRollAt(px, py);
-    const same = !!had?.country?.dungeon && !!at && had.country.cell === at.c && had.country.template === at.pick.template.mapTableData?.mapId && had.name === at.name;
+    const dayEntry = at ? (host.lairDayEntry?.(lairPlaceId(at.c)) ?? null) : null;
+    const rolled = at && dayEntry?.roll ? lairOfDayRoll(dayEntry.roll, { templates: _lairTemplates, pools: _lairPools }) : null;
+    const expectedName = at && rolled
+      ? lairName(rolled.pick.type, rolled.dungeonType, provinceNameBank(provinceKeyBeyondBay(px, py)) ?? getNameBankOfRegion(at.regionIndex), dayEntry.roll.nameSeed)
+      : at?.name ?? '';
+    const same =
+      !!had?.country?.dungeon &&
+      !!at &&
+      had.country.cell === at.c &&
+      had.name === expectedName &&
+      (dayEntry?.roll || had.country.dayRoll?.roll
+        ? sameDayRoll(dayRollOf(had), dayEntry)
+        : had.country.template === at.pick.template.mapTableData?.mapId);
     if (same) return had;
-    if (had?.country?.dungeon) { host._locIndexGen += 1; locationIndex.delete(key); }   // its cell's roll moved (the trace landing, a road): out
-    const loc = at ? lairCloneOf(at, px, py) : null;
+    if (had?.country?.dungeon) { host._locIndexGen += 1; locationIndex.delete(key); }   // its cell's roll moved (the trace landing, a road, epoch): out
+    let loc = null;
+    if (at && rolled) {
+      loc = synthesizeLairLocation(
+        rolled.pick.template,
+        { c: at.c, px, py, type: rolled.pick.type, name: expectedName, blocks: rolled.blocks, dayRoll: dayEntry },
+        { regionIndex: at.regionIndex, regionName: REGION_NAMES[at.regionIndex], politic: 128 + at.regionIndex, climate: getWorldClimateSettings(maps.getClimateIndex(px, py)) },
+      );
+    } else if (at) {
+      loc = lairCloneOf(at, px, py);
+    }
     if (!loc) return null;
     host._locIndexGen += 1;
     locationIndex.set(key, loc);
@@ -197,7 +219,17 @@ export function createTamrielPlaces(host) {
   // paints no roads (no terrain generator) hands none: the template's gates, as before
   setTownWallPaths(terrainGen ? townWallPathsReader({ bay: () => terrainGen.roads(), landedIn: _tamrielRoads ? (x0, y0, x1, y1) => _tamrielRoads.landedIn(x0, y0, x1, y1) : null }) : null);
   /** TESA15 (world/pastBayPlaces.js): a place's name the held map's hover says - the places are the roads' regions'. */
-  const tamrielPlaceName = (px, py) => countryRollAt(px, py)?.name ?? lairRollAt(px, py)?.name ?? '';
+  const tamrielPlaceName = (px, py) => {
+    const country = countryRollAt(px, py)?.name;
+    if (country) return country;
+    const at = lairRollAt(px, py);
+    if (!at) return '';
+    const dayEntry = host.lairDayEntry?.(lairPlaceId(at.c)) ?? null;
+    if (dayEntry?.roll) {
+      return lairName(dayEntry.roll.kind, dayEntry.roll.dungeonType, provinceNameBank(provinceKeyBeyondBay(px, py)) ?? getNameBankOfRegion(at.regionIndex), dayEntry.roll.nameSeed) || at.name;
+    }
+    return at.name;
+  };
   /** TESA10 (world/tamrielCapitals.js): THE CAPITAL A PIXEL PAST THE BAY STANDS - its own, laid out by its plan (its
    *  districts of the game's city blocks round the port's own landmarks), the region and climate the pixel's, and where
    *  Arena's place of its name stands on it (world/arenaPlaces.js standArenaPixels' pin) that place's slot (the Arena

@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Respins: această imagine are {width} x {height}. Trebuie s
 menu.repl.zipKind,"Fișier zip"
 menu.repl.zipTooBig,"Respins: o imagine din acest zip este prea mare."
 menu.repl.zipTooMuch,"Respins: acest zip este prea mare. Importă cel mult 1 GB și 20.000 de fișiere odată."
+features.dffOuterDungeonRerolls.title,Reextrageri temnițe din Tamrielul exterior
+features.dffOuterDungeonRerolls.note,"Reașază periodic tipul, planul, numele, dimensiunea (inclusiv rarele Uriașe) și bogăția comorilor pentru bârlogurile de dincolo de Golful Iliac. Misiunile active, salvările, ancorele de Întoarcere și rămășițele blochează planul. Temnițele mici clasice au în continuare prioritate."
+features.dffOuterDungeonRerolls.effect,Are efect imediat pentru bârlogurile neîncărcate și la următoarea rotație.
+features.dffOuterDungeonRerolls.off,Oprit
+features.dffOuterDungeonRerolls.d1,În fiecare zi
+features.dffOuterDungeonRerolls.d7,La fiecare 7 zile
+features.dffOuterDungeonRerolls.d14,La fiecare 14 zile
+features.dffOuterDungeonRerolls.d30,La fiecare 30 de zile
+dungeon.richness.rich,Sclipiri de monede uitate și cufere neatinse se zăresc în praful din față.
+dungeon.richness.poor,Lespezile zgâriate și nișele jefuite arată că prădătorii au golit deja aceste săli.
+dungeon.lair.recallShifted,Pasajele de aici s-au schimbat de când ți-ai pus semnul; sosești la intrare.

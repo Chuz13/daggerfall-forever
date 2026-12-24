@@ -25,6 +25,7 @@ import { isSdRealm, isApotheosisOrrery } from '../superDungeon/sdRealm.js'; // S
 import { isEgHall } from '../eliteGates/egHall.js'; // KETCH: an Elite Breach's hall, a made place
 import { isKetchShip } from '../ketch/ketchShip.js'; // KETCH: the Sky-Ketch, a made place
 import { dungeonTier, DUNGEON_TIER_TEXT, DUNGEON_SIZE_TEXT } from '../../systems/dungeon/dungeonTier.js';
+import { dayRollOf, HUGE_DAY_SIZE } from './dungeonDayRoll.js';
 
 /** Is this a place the port made, standing in the dungeon host - no dungeon to tier? */
 export const madeDungeon = (loc) =>
@@ -35,12 +36,13 @@ export const madeDungeon = (loc) =>
   isEgHall(loc) ||
   isKetchShip(loc);
 
-/** A BUILT dungeon's size class by its block count: 'small' (five or fewer), 'medium' (eight or fewer), 'large' - or
- *  null when it carries no blocks (a summary row, not a built location). */
+/** A BUILT dungeon's size class by its block count: 'small' (five or fewer), 'medium' (eight or fewer), 'large', or
+ *  'huge' for a Wave 6A rolled huge outer-Tamriel lair - or null when it carries no blocks (a summary row). */
 export function dungeonSizeClass(built) {
   const n = built?.dungeon?.blocks?.length ?? 0;
   if (!n) return null;
   if (n <= SMALLER_DUNGEON_THRESHOLD) return 'small';
+  if (dayRollOf(built)?.roll?.size === HUGE_DAY_SIZE && n > MEDIUM_DUNGEON_THRESHOLD) return HUGE_DAY_SIZE;
   return n <= MEDIUM_DUNGEON_THRESHOLD ? 'medium' : 'large';
 }
 

@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Avvist: bildet er {width} x {height}. Det må være {sizes}
 menu.repl.zipKind,"Zip-fil"
 menu.repl.zipTooBig,"Avvist: et bilde i denne zip-filen er for stort."
 menu.repl.zipTooMuch,"Avvist: denne zip-filen er for stor. Importer høyst 1 GB og 20 000 filer om gangen."
+features.dffOuterDungeonRerolls.title,Omtrekking av huler utenfor bukten
+features.dffOuterDungeonRerolls.note,"Trekker jevnlig type, planløsning, navn, størrelse (inkludert sjeldne Enorme) og skattrikdom på nytt for huler utenfor Iliacbukten. Aktive oppdrag, lagringer, Tilbakekallingsankre og levninger låser planen. Klassiske mindre fangehull har fortsatt prioritet."
+features.dffOuterDungeonRerolls.effect,Trer i kraft straks for ikke-innlastede huler og ved neste rotasjon.
+features.dffOuterDungeonRerolls.off,Av
+features.dffOuterDungeonRerolls.d1,Hver dag
+features.dffOuterDungeonRerolls.d7,Hver 7. dag
+features.dffOuterDungeonRerolls.d14,Hver 14. dag
+features.dffOuterDungeonRerolls.d30,Hver 30. dag
+dungeon.richness.rich,Glimt av glemte mynter og urørte kister hviler i støvet foran deg.
+dungeon.richness.poor,Oppskrapte heller og plyndrede nisjer tyder på at plyndrere allerede har tømt disse hallene.
+dungeon.lair.recallShifted,Gangene her har forskjøvet seg siden du satte merket ditt; du ankommer ved inngangen.

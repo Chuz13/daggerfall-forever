@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Отхвърлено: тази картина е {width} x 
 menu.repl.zipKind,"Zip файл"
 menu.repl.zipTooBig,"Отхвърлено: картина в този zip е твърде голяма."
 menu.repl.zipTooMuch,"Отхвърлено: този zip е твърде голям. Импортирай най-много 1 GB и 20 000 файла наведнъж."
+features.dffOuterDungeonRerolls.title,Прехвърляне на подземия извън залива
+features.dffOuterDungeonRerolls.note,"Периодично сменя типа, плана, името, размера (включително редки Огромни) и богатството на съкровищата в леговищата извън Илиакския залив. Активните куестове, запазвания, котви за Връщане и тленни останки заключват плана. Класическите по-малки подземия имат предимство."
+features.dffOuterDungeonRerolls.effect,Влиза в сила веднага за незаредените леговища и при следващата ротация.
+features.dffOuterDungeonRerolls.off,Изкл.
+features.dffOuterDungeonRerolls.d1,Всеки ден
+features.dffOuterDungeonRerolls.d7,На всеки 7 дни
+features.dffOuterDungeonRerolls.d14,На всеки 14 дни
+features.dffOuterDungeonRerolls.d30,На всеки 30 дни
+dungeon.richness.rich,В праха напред проблясват забравени монети и непокътнати сандъци.
+dungeon.richness.poor,"Изтърканите плочи и разграбените ниши подсказват, че плячкаджии вече са минали оттук."
+dungeon.lair.recallShifted,"Проходите тук са се изменили, откакто остави белега си; пристигаш на входа."

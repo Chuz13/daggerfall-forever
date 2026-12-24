@@ -57,6 +57,8 @@ import { startRestGroundedCheck, TELEPORT_FREEZE_S, motionBagOf, afloatMessageSt
 import { signalAutomapReset } from '../ui/automap/automapWindow.js';   // ROAD-C c2/S9: the M window inside a building
 import { createAutomapWindow, preloadAutomapArt, automapDoorReady } from '../ui/automap/automapDoor.js';   // EM3: the skin fork
 import { automapKeyOf, getDungeonAutomap } from '../systems/automap/automap.js';   // ROAD-C c2/S9: Automap.cs:2362-2379's read of the dungeon dictionary
+import { dayRollOf } from '../world/dungeon/dungeonDayRoll.js';
+import { richnessKeyOf } from '../world/dungeon/dungeonRichness.js';
 import { INTERIOR_MARKER } from '../world/interior/interiorLayout.js';
 import { frameMark } from '../systems/frameClock.js';   // AUDIT-WH P1: the frame in flight, so one answer serves every reader in it
 import { pickActivatable, pickActivatableHit, worldAabb, activationTargets, liveFoeTargets, liveFoeFor, peacefulFoePass, doorDistanceOf, pickQuestFoe, pickFoe, rayAabb, presentNpcInfoText, tooFarAwayText, DOOR_ACTIVATION_DISTANCE, TREASURE_ACTIVATION_DISTANCE } from '../player/activate.js';   // QG1: the foe-click door; AUDIT 58: PresentNPCInfo's one line; AUDIT 62 F16/F28: TI1's lock pick
@@ -10041,6 +10043,7 @@ export function createWorldModes(host) {
       // was built from wherever the world had moved to; a second press now waits its turn instead of racing the first)
       if (host.wildDungeonGate && !(await host.wildDungeonGate(hit, fromLoad))) return false;
       if (!live()) return false;   // the world moved during the hub's word: no build at all
+      host.onDungeonDayEnter?.(hit);
       return dungeonTransition(hit, entries, preferEnterMarker, live, fromLoad, place);
     });
   }
@@ -10572,6 +10575,11 @@ export function createWorldModes(host) {
       npcSession?.onEnterDungeonInterior();   // TK-v: OnTransitionToDungeonInterior (:3611-3614)
       _hccLanded = true; host.horseCart?.()?.handleSuccessfulInteriorTransition({ type: 'ToDungeonInterior', dungeonId: dfLocation?.mapTableData?.mapId ?? null });   // HCC: OnTransitionDungeonInterior [IL_99ac] - the access id is this dungeon's
       host.onTransitionDungeonInterior?.(ctx);   // OH-D: the same event (:958, :1016), raised after the quest resources are added - the mods' handlers after TalkManager's
+      if (!fromLoad) {
+        const richKey = richnessKeyOf(dfLocation);
+        if (richKey === 'rich') say(t('dungeon.richness.rich', 'Glints of forgotten coin and untouched coffers linger in the dust ahead.'));
+        else if (richKey === 'poor') say(t('dungeon.richness.poor', 'Scuffed flagstones and ransacked alcoves suggest scavengers have already picked these halls clean.'));
+      }
       console.log(`dungeon: ${ctx.drawList.length} draws, ${ctx.exitDoors.length} exit doors, ` +
         `${ctx.lights.length} lights, ${ctx.waterQuads.length} water, ${ctx.colliderTris} tris, ${ctx.enemies.length} enemies`);
     } finally {
@@ -10828,6 +10836,7 @@ export function createWorldModes(host) {
     const carried = dungeonCtx.camps?.packOwnFires?.({ quiet: true }) ?? 0;   // AUDIT REST-PARTY B3: before the room's memory goes - AUDIT REST II H4: said outside, below
     const pose = dungeonPose();
     host.onDungeonLeave?.();   // WORLD1: the room's memory goes out while the dungeon still stands
+    host.onDungeonDayLeave?.();
     teardownDungeonQuestFlats();   // B2: OnDestroy for the quest stands, before the batch teardown
     dungeonCtx.destroy();
     resetTacticalConsume(); resetTacticalCast();
@@ -14863,7 +14872,8 @@ export function createWorldModes(host) {
         };
       }
       if (mode === 'dungeon') {
-        return { worldContext: WORLD_CONTEXT.Dungeon, local: [...player.pos], buildingKey: 0, interior: null, dungeon: { ...(placeInstance ? { ins: instanceWord(placeInstance) } : {}), whole: dungeonRoomSize(dungeonLoc) === 'full' } };   // INSTANCES (the audit): the room and the layout the position stands in
+        const dayRoll = dayRollOf(dungeonLoc);
+        return { worldContext: WORLD_CONTEXT.Dungeon, local: [...player.pos], buildingKey: 0, interior: null, dungeon: { ...(placeInstance ? { ins: instanceWord(placeInstance) } : {}), whole: dungeonRoomSize(dungeonLoc) === 'full', ...(dayRoll ? { dayRoll } : {}) } };   // INSTANCES (the audit): the room and the layout the position stands in
       }
       return { worldContext: WORLD_CONTEXT.Exterior, local: null, buildingKey: 0, interior: null };
     },
@@ -14885,6 +14895,7 @@ export function createWorldModes(host) {
         insideDungeon: mode === 'dungeon',
         buildingKey: mode === 'interior' ? (interiorBuilding?.buildingKey ?? 0) : 0,
         dungeonType: mode === 'dungeon' ? (host.currentLocation?.()?.mapTableData?.dungeonType ?? 255) : 255,
+        dungeonDayRoll: mode === 'dungeon' ? dayRollOf(dungeonLoc) : null,
       };
     },
     /** IS1 - the load re-entry (the Respawner's building arm,

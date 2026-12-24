@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Rifiutato: questa immagine misura {width} x {height}. Deve 
 menu.repl.zipKind,"File zip"
 menu.repl.zipTooBig,"Rifiutato: un’immagine in questo zip è troppo grande."
 menu.repl.zipTooMuch,"Rifiutato: questo zip è troppo grande. Importa al massimo 1 GB e 20.000 file alla volta."
+features.dffOuterDungeonRerolls.title,Rimescolamento dungeon esterni
+features.dffOuterDungeonRerolls.note,"Riestrae periodicamente tipo, pianta, nome, dimensione (incluse le rare Enormi) e ricchezza dei tesori dei covi oltre la Baia di Iliac. Missioni attive, salvataggi, ancore di Richiamo e resti degli eredi bloccano la pianta. I dungeon piccoli classici hanno comunque priorità."
+features.dffOuterDungeonRerolls.effect,Ha effetto subito per i covi non caricati e alla prossima rotazione.
+features.dffOuterDungeonRerolls.off,Disattivato
+features.dffOuterDungeonRerolls.d1,Ogni giorno
+features.dffOuterDungeonRerolls.d7,Ogni 7 giorni
+features.dffOuterDungeonRerolls.d14,Ogni 14 giorni
+features.dffOuterDungeonRerolls.d30,Ogni 30 giorni
+dungeon.richness.rich,Bagliori di monete dimenticate e forzieri intatti attendono nella polvere davanti a te.
+dungeon.richness.poor,Lastre graffiate e alcove saccheggiate suggeriscono che degli sciacalli abbiano già svuotato queste sale.
+dungeon.lair.recallShifted,I passaggi qui sono cambiati da quando hai posto il tuo segno; arrivi all'ingresso.

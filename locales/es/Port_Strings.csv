@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Rechazado: esta imagen mide {width} x {height}. Debe medir 
 menu.repl.zipKind,"Archivo zip"
 menu.repl.zipTooBig,"Rechazado: una imagen de este zip es demasiado grande."
 menu.repl.zipTooMuch,"Rechazado: este zip es demasiado grande. Importa como máximo 1 GB y 20 000 archivos a la vez."
+features.dffOuterDungeonRerolls.title,Regeneración de mazmorras exteriores
+features.dffOuterDungeonRerolls.note,"Vuelve a sortear periódicamente el tipo, plano, nombre, tamaño (incluidos los raros Enormes) y riqueza de tesoros de las guaridas más allá de la Bahía de Iliac. Misiones activas, partidas guardadas, anclas de Regreso y restos de herederos bloquean su plano. Las mazmorras pequeñas clásicas siguen teniendo prioridad."
+features.dffOuterDungeonRerolls.effect,Surte efecto de inmediato para guaridas no cargadas y en la siguiente rotación.
+features.dffOuterDungeonRerolls.off,No
+features.dffOuterDungeonRerolls.d1,Cada día
+features.dffOuterDungeonRerolls.d7,Cada 7 días
+features.dffOuterDungeonRerolls.d14,Cada 14 días
+features.dffOuterDungeonRerolls.d30,Cada 30 días
+dungeon.richness.rich,Destellos de monedas olvidadas y cofres intactos esperan entre el polvo.
+dungeon.richness.poor,Losas rozadas y nichos saqueados sugieren que los carroñeros ya vaciaron estas salas.
+dungeon.lair.recallShifted,Los pasajes aquí han cambiado desde que pusiste tu marca; llegas a la entrada.

@@ -59,6 +59,7 @@
 
 import { stampLayout, layoutStampOfPixel } from './layoutPins.js'; // WD3: an anchor set inside keeps its town's layout
 import { instanceOfWord } from '../net/instanceRoom.js'; // INSTANCES (the audit): a dungeon anchor's room
+import { sameDayRoll } from '../world/dungeon/dungeonDayRoll.js';
 
 /** WorldContext (DaggerfallUnityEnums.cs:582-588), whole. The anchor
  *  carries one, and the interior arm of the compensation restore
@@ -153,7 +154,11 @@ export function makeAnchor({
     interior: insideBuilding ? interior : null,
     dungeon:
       insideDungeon && dungeon
-        ? { ...(instanceOfWord(dungeon.ins) ? { ins: dungeon.ins } : {}), whole: dungeon.whole === true }
+        ? {
+            ...(instanceOfWord(dungeon.ins) ? { ins: dungeon.ins } : {}),
+            whole: dungeon.whole === true,
+            ...(dungeon.dayRoll !== undefined ? { dayRoll: dungeon.dayRoll } : {}),
+          }
         : null, // INSTANCES (the audit)
   };
   // WD3: an anchor inside a building re-enters it by its door, and a door names a building only in the layout its town
@@ -197,7 +202,11 @@ export function isSameInterior(anchor, here = {}) {
   }
   if (here.insideDungeon && ctx === WORLD_CONTEXT.Dungeon) {
     // "only one dungeon per map pixel allowed" (:211).
-    return anchor.pixel?.x === here.pixel?.x && anchor.pixel?.y === here.pixel?.y;
+    if (anchor.pixel?.x !== here.pixel?.x || anchor.pixel?.y !== here.pixel?.y) return false;
+    if (anchor.dungeon?.dayRoll !== undefined || here.dungeonDayRoll !== undefined) {
+      return sameDayRoll(anchor.dungeon?.dayRoll ?? null, here.dungeonDayRoll ?? null);
+    }
+    return true;
   }
   // A building anchor from inside a dungeon (or the reverse) is NOT
   // the same interior, and must take the cross-context arm.

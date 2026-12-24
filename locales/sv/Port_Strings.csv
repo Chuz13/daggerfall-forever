@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Avvisad: bilden är {width} x {height}. Den måste vara {si
 menu.repl.zipKind,"Zip-fil"
 menu.repl.zipTooBig,"Avvisad: en bild i denna zip är för stor."
 menu.repl.zipTooMuch,"Avvisad: denna zip är för stor. Importera högst 1 GB och 20 000 filer åt gången."
+features.dffOuterDungeonRerolls.title,Omlottning av yttre fängelsehålor
+features.dffOuterDungeonRerolls.note,"Lottar regelbundet om typ, planlösning, namn, storlek (inklusive sällsynta Enorma) och skattrikedom för hålor utanför Iliacviken. Aktiva uppdrag, sparfiler, Återkallelseankare och arvingars kvarlevor låser planen. Klassiska mindre fängelsehålor har fortfarande förtur."
+features.dffOuterDungeonRerolls.effect,Gäller direkt för oladdade hålor och vid nästa rotation.
+features.dffOuterDungeonRerolls.off,Av
+features.dffOuterDungeonRerolls.d1,Varje dag
+features.dffOuterDungeonRerolls.d7,Var 7:e dag
+features.dffOuterDungeonRerolls.d14,Var 14:e dag
+features.dffOuterDungeonRerolls.d30,Var 30:e dag
+dungeon.richness.rich,Glimtar av glömda mynt och orörda kistor vilar i dammet framför dig.
+dungeon.richness.poor,Repade stenplattor och länsade nischer tyder på att plundrare redan tömt dessa salar.
+dungeon.lair.recallShifted,Gångarna här har förskjutits sedan du satte ditt märke; du anländer vid ingången.

@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"거부됨: 이 그림은 {width} x {height}입니다. {size
 menu.repl.zipKind,"Zip 파일"
 menu.repl.zipTooBig,"거부됨: 이 zip의 그림이 너무 큽니다."
 menu.repl.zipTooMuch,"거부됨: 이 zip은 너무 큽니다. 한 번에 최대 1GB, 파일 20,000개까지 가져오세요."
+features.dffOuterDungeonRerolls.title,외부 탐리엘 던전 재추첨
+features.dffOuterDungeonRerolls.note,"일리아크 만 바깥 소굴의 유형, 구조, 이름, 크기(희귀한 거대 크기 포함), 보물 풍부도를 주기적으로 다시 추첨합니다. 진행 중인 퀘스트, 저장 데이터, 귀환 앵커, 후계자의 유해는 구조를 고정합니다. 클래식 소형 던전 설정이 켜져 있으면 여전히 우선합니다."
+features.dffOuterDungeonRerolls.effect,불러오지 않은 소굴과 다음 교체 시점에 즉시 적용됩니다.
+features.dffOuterDungeonRerolls.off,끄기
+features.dffOuterDungeonRerolls.d1,매일
+features.dffOuterDungeonRerolls.d7,7일마다
+features.dffOuterDungeonRerolls.d14,14일마다
+features.dffOuterDungeonRerolls.d30,30일마다
+dungeon.richness.rich,앞쪽 먼지 속에 잊혀진 동전과 손대지 않은 상자의 반짝임이 남아 있습니다.
+dungeon.richness.poor,긁힌 바닥돌과 털린 벽감으로 보아 약탈자들이 이미 이곳을 쓸어간 듯합니다.
+dungeon.lair.recallShifted,표식을 남긴 이후로 이곳의 통로가 달라졌습니다. 입구에 도착합니다.

@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Refusé : cette image fait {width} x {height}. Elle doit f
 menu.repl.zipKind,"Fichier zip"
 menu.repl.zipTooBig,"Refusé : une image de ce zip est trop grande."
 menu.repl.zipTooMuch,"Refusé : ce zip est trop gros. Importez au plus 1 Go et 20 000 fichiers à la fois."
+features.dffOuterDungeonRerolls.title,Renouvellement des donjons extérieurs
+features.dffOuterDungeonRerolls.note,"Tire périodiquement au sort le type, le plan, le nom, la taille (dont les rares Énormes) et la richesse des trésors des repaires au-delà de la baie d’Iliac. Quêtes actives, sauvegardes, ancres de Rappel et restes d’héritiers verrouillent le plan. Les petits donjons classiques restent prioritaires."
+features.dffOuterDungeonRerolls.effect,S’applique aussitôt aux repaires non chargés et à la prochaine rotation.
+features.dffOuterDungeonRerolls.off,Désactivé
+features.dffOuterDungeonRerolls.d1,Chaque jour
+features.dffOuterDungeonRerolls.d7,Tous les 7 jours
+features.dffOuterDungeonRerolls.d14,Tous les 14 jours
+features.dffOuterDungeonRerolls.d30,Tous les 30 jours
+dungeon.richness.rich,Des éclats de pièces oubliées et des coffres intacts reposent dans la poussière devant vous.
+dungeon.richness.poor,Les dalles rayées et les alcôves pillées laissent penser que des pilleurs ont déjà vidé ces salles.
+dungeon.lair.recallShifted,Les passages ici ont changé depuis que vous avez posé votre marque ; vous arrivez à l'entrée.

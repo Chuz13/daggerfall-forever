@@ -118,6 +118,7 @@
 // records the one thing it cannot reproduce.
 
 import { getInt } from '../settings/settings.js';
+import { rolledDayOf } from '../../world/dungeon/dungeonDayRoll.js';
 import { MINUTES_PER_DAY } from '../gameDate.js';
 import { buildAutomapModel, restoreMatchesLayout, AABB_TOLERANCE } from './automapModel.js';
 import { registerCommand } from '../consoleCommands.js';   // E3: the console command database
@@ -151,9 +152,13 @@ export const automapDungeonKey = (regionIndex, name) => `${regionIndex}/${name}`
  *  (world/tamrielDungeons.js), whose names repeat in the clamp's region its whole length, takes its own map id after it.
  *  AUDIT-TESA A1-1: an Arena place's key names it by its map id alone - Arena's name never rides the party's shared map
  *  (the wire) nor a save (the realm): nothing of Arena crosses the wire. */
-export const automapKeyOf = (loc, name = loc?.name ?? '') => (loc?.arena && !loc.capital
-  ? automapDungeonKey(loc.regionIndex ?? -1, `arena#${(loc.mapTableData?.mapId ?? 0) >>> 0}`)
-  : `${automapDungeonKey(loc?.regionIndex ?? -1, name)}${loc?.country ? `#${(loc.mapTableData?.mapId ?? 0) >>> 0}` : ''}`);
+export const automapKeyOf = (loc, name = loc?.name ?? '') => {
+  const base = loc?.arena && !loc.capital
+    ? automapDungeonKey(loc.regionIndex ?? -1, `arena#${(loc.mapTableData?.mapId ?? 0) >>> 0}`)
+    : `${automapDungeonKey(loc?.regionIndex ?? -1, name)}${loc?.country ? `#${(loc.mapTableData?.mapId ?? 0) >>> 0}` : ''}`;
+  const day = rolledDayOf(loc);
+  return day ? `${base}@${day}` : base;
+};
 
 /** Enter a dungeon: fetch-or-create its record, and on a REAL entry
  *  stamp the visit clock, reset visitedThisRun and prune. The LOAD

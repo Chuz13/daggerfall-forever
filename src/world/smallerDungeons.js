@@ -33,6 +33,7 @@ import { seededFirst } from '../systems/wind/wind.js'; // SD-ONLINE: the port's 
 import { dungeonTier } from '../systems/dungeon/dungeonTier.js'; // AUDIT SD: a Hollow, by the one tier law
 import { curatedLocation, curatedSlot } from './dungeon/curatedSplice.js'; // DELVE II (AUDIT DLV5-6 H1): the curated block, in the location as built
 import { CURATED_RECORDS } from './dungeon/curatedRecords.js';
+import { dayRollOf } from './dungeon/dungeonDayRoll.js';
 
 /** QuestSmallerDungeonsState (DaggerfallUnityEnums.cs:758-763) -
  *  NotSet, DISABLED, ENABLED, in that order. F-B3 (self-audit 2): the
@@ -242,6 +243,7 @@ export function dungeonSizeFor(
     if (quest && quest.smallerDungeonsState === SMALLER_DUNGEONS_STATE.Disabled) return 'full';
   }
   if (setting) return 'small';
+  if (dayRollOf(dfLocation)?.roll) return 'full';   // Wave 6A: keep rolled outer-Tamriel lair size unless classic SmallerDungeons wins
   if (world) return onlineDungeonSize(dfLocation); // SD-ONLINE: offline, the world's sizes asked for
   return medium ? 'medium' : 'full';
 }

@@ -128,7 +128,11 @@ import {
 } from '../systems/living/quarantineGate.js';
 import { targetAimPoint, missileAimDirection, isLocalPlayerTarget, PLAYER_TARGET } from '../characters/enemy/enemyTargets.js';   // AUDIT WORLD6b-iii(a) C3: the ONE aim law for an enemy missile (the peer's transform, mine otherwise); HCC: CollectThreats' `senses.Target == player`
 import { setupExteriorQuestStaticNpcs } from '../characters/exteriorNpcs.js';   // C2 / AUDIT 26: RMBLayout's street StaticNPCs; E3: their quest pass
-import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime, registerHotspotRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
+import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime, registerHotspotRuntime, registerOuterLairRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
+import { createDungeonDayLocks } from './dungeonDayLocks.js';
+import { dayRollOf, sameDayRoll, lairEpochOf, outerDungeonRerollDays, OUTER_DUNGEON_REROLL_PREF } from '../world/dungeon/dungeonDayRoll.js';
+import { richnessKeyOf } from '../world/dungeon/dungeonRichness.js';
+import { lairCellOfId, lairPlaceId } from '../world/tamrielDungeons.js';
 import { registerTravelMapConsoleCommands } from '../ui/travel/travelMapWindow.js';   // E3: TravelMapConsoleCommands
 // E3: ...and the person HOST the quest machine's away arm writes through.
 // It is not interior law - it is the StaticNPC GameObject's one act,
@@ -2879,10 +2883,32 @@ export async function bootWorld(canvas, renderer, params, status) {
     locationIndex.set(key, loc);
     return loc;
   }
+  const dungeonDayLocks = createDungeonDayLocks({
+    currentMinutes: () => worldMinutes(),
+    questMachine: () => questBridge?.machine ?? null,
+    remains: () => legacyHost?.remainsWhere?.() ?? [],
+  });
+  const rebuildLoadedLairs = () => {
+    for (const [k, p] of built) {
+      if (!p?.location?.country?.dungeon) continue;
+      lairLocationAt(p.location.country.px, p.location.country.py);
+      _reskin.mark(k);
+    }
+    const curPx = typeof playerTravelPixel === 'function' ? playerTravelPixel() : null;
+    if (curPx && locationIndex.get(`${curPx.x},${curPx.y}`)?.country?.dungeon) {
+      lairLocationAt(curPx.x, curPx.y);
+    }
+  };
+  let _lastLairEpoch = lairEpochOf(0);
+  addPrefListener(OUTER_DUNGEON_REROLL_PREF, () => {
+    _lastLairEpoch = lairEpochOf(worldMinutes());
+    rebuildLoadedLairs();
+  });
   const { _tamrielRoads, arenaLocationAt, arenaWarm, capitalLocationAt, countryLocationAt, lairLocationAt, nearestTownOf, provinceQuestPlaces, tamrielPlaceName } = createTamrielPlaces({   // HOST-SPLIT: src/scenes/tamrielPlacesHost.js; WW7: arenaWarm registers TESA's places
     _arenaTemplates, _capitalBase, _capitalNames, _countryCounts, _countryTemplates, _lairCounts, _lairPools,
     _lairTemplates, arenaJoinLand, arenaRoadsLanded, arenaStands, blocks, locationIndex, maps, tamrielLand, terrainGen,
     townSeats, woodsBytes, worldPlaces, zoneHalls,   // AUDIT TESA II P7: the places past the Bay on the world's registry; Z7: the rolls the zone's halls keep off
+    lairDayEntry: (id) => dungeonDayLocks.effectiveEntry(id),
     get _locIndexGen() { return _locIndexGen; }, set _locIndexGen(v) { _locIndexGen = v; },
     get woods() { return woods; },
   });
@@ -3321,6 +3347,11 @@ export async function bootWorld(canvas, renderer, params, status) {
     const now = Date.now();
     if (now - _hotspotFrameAt < 500) return;
     _hotspotFrameAt = now;
+    const _curLairEpoch = lairEpochOf(worldMinutes());
+    if (_curLairEpoch !== _lastLairEpoch) {
+      _lastLairEpoch = _curLairEpoch;
+      if (modes?.mode !== 'dungeon') rebuildLoadedLairs();
+    }
     const orig = playerTravelOrigin();
     if (!orig) return;
     const reg = _questRegionIndex();
@@ -3511,7 +3542,65 @@ export async function bootWorld(canvas, renderer, params, status) {
     restoreSaveData: (r) => { restoreHotspotSaveData(r); _lastHotspotHudId = null; _lastHotspotCycle = -1; _hotspotFrameAt = 0; _hotspotColossiAt = 0; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; hotspotHalls.evictStale(null, null); },
     newGame: () => { resetHotspotState(); _lastHotspotHudId = null; _lastHotspotCycle = -1; _hotspotFrameAt = 0; _hotspotColossiAt = 0; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; hotspotHalls.evictStale(null, null); },
   });
-  registerPlayerRestoreHook(() => { clearRuntimeHotspotRefs(); _lastHotspotHudId = null; _lastHotspotCycle = -1; _hotspotFrameAt = 0; _hotspotColossiAt = 0; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; hotspotHalls.evictStale(null, null); });
+  registerPlayerRestoreHook(() => { dungeonDayLocks.resetTransient(); clearRuntimeHotspotRefs(); _lastHotspotHudId = null; _lastHotspotCycle = -1; _hotspotFrameAt = 0; _hotspotColossiAt = 0; _activeHotspotColossi.clear(); _insideHotspotHallKey = null; _insideHotspotHallId = null; hotspotHalls.evictStale(null, null); });
+  registerOuterLairRuntime({
+    info: () => {
+      const curEpoch = lairEpochOf(worldMinutes());
+      if (curEpoch !== _lastLairEpoch && modes?.mode !== 'dungeon') {
+        _lastLairEpoch = curEpoch;
+        rebuildLoadedLairs();
+      }
+      const period = outerDungeonRerollDays();
+      const loc = modes?.mode === 'dungeon' ? modes?.dungeonLocation : locationIndex.get(`${playerTravelPixel().x},${playerTravelPixel().y}`);
+      if (!loc?.country?.dungeon) {
+        return `Outer-Tamriel lair rerolls: period=${period > 0 ? `${period}d` : 'off'}, epoch=${curEpoch}. Stand at or inside an outer-Tamriel lair for details (try: lair_tp huge|rich|poor|any).`;
+      }
+      const mapId = loc.mapTableData?.mapId ?? 0;
+      const roll = dayRollOf(loc);
+      const rich = richnessKeyOf(loc);
+      const lock = dungeonDayLocks.lockStateOf(mapId);
+      const blocks = loc.dungeon?.blocks?.length ?? 0;
+      const size = roll?.roll?.size ?? (blocks <= 5 ? 'small' : blocks <= 8 ? 'medium' : 'full');
+      return `${loc.name} | mapId=${mapId} @ (${loc.country.px},${loc.country.py}) | kind=${loc.mapTableData?.locationType}, type=${loc.mapTableData?.dungeonType}, size=${size} (${blocks} blocks), richness=${rich}, epoch=${roll?.day ?? 'static'}, lock=${lock}, setting=${period > 0 ? `${period}d` : 'off'}`;
+    },
+    teleport: async (filter = 'any') => {
+      if (params.has('online')) return 'lair_tp is for offline outer-Tamriel lairs.';
+      const orig = playerTravelOrigin();
+      const base = orig && !inBay(orig.x, orig.y) ? { x: orig.x, y: orig.y } : { x: 1390, y: 550 };
+      let found = null;
+      for (let r = 0; r <= 24 && !found; r++) {
+        for (let dy = -r; dy <= r && !found; dy++) {
+          for (let dx = -r; dx <= r && !found; dx++) {
+            if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
+            const px = Math.round(base.x) + dx * LAIR_CELL;
+            const py = Math.round(base.y) + dy * LAIR_CELL;
+            const c = lairCellOf(px, py);
+            if (c < 0) continue;
+            const site = lairSite(c);
+            if (inBay(site.px, site.py)) continue;
+            if (capitalLocationAt(site.px, site.py) || (_arenaTemplates && arenaLocationAt(site.px, site.py)) || countryLocationAt(site.px, site.py)) continue;
+            const loc = lairLocationAt(site.px, site.py);
+            if (!loc?.country?.dungeon) continue;
+            const roll = dayRollOf(loc)?.roll;
+            if (filter === 'huge' && roll?.size !== 'huge') continue;
+            if (filter === 'rich' && roll?.richness !== 'rich') continue;
+            if (filter === 'poor' && roll?.richness !== 'poor') continue;
+            found = { loc, px: site.px, py: site.py };
+          }
+        }
+      }
+      if (!found) return `No matching outer-Tamriel lair (${filter}) found nearby (setting=${outerDungeonRerollDays() > 0 ? `${outerDungeonRerollDays()}d` : 'off'}).`;
+      if (travelView?.active) travelView.exit?.();
+      const pick = { pixel: { x: found.px, y: found.py }, name: found.loc.name };
+      hudFade.smashHUDToBlack();
+      let ok = false;
+      try { ok = await teleportTo(pick, { zoneFree: true }); } finally { if (!ok) hudFade.clearFade(); }
+      const r = dayRollOf(found.loc)?.roll;
+      return ok
+        ? `Teleported to ${found.loc.name} (${found.px},${found.py}) | size=${r?.size ?? 'static'} (${found.loc.dungeon?.blocks?.length ?? 0} blocks), richness=${richnessKeyOf(found.loc)}, epoch=${dayRollOf(found.loc)?.day ?? 'static'}.`
+        : `Teleport busy or refused for ${found.loc.name} (${found.px},${found.py}).`;
+    },
+  });
   registerRoadIntelHotspotHook((regIdx) => { revealNearbyHotspot('roadIntel', regIdx); });
   for (const _hpKey of [HOTSPOT_PREF_MODE, HOTSPOT_PREF_DENSITY, HOTSPOT_PREF_ROTATION]) {
     addPrefListener(_hpKey, () => {
@@ -16464,6 +16553,12 @@ export async function bootWorld(canvas, renderer, params, status) {
         modes?.forceExitToExterior({ cacheScene: plan.cacheScene === 'building' });
       }
       const a = plan.anchor;
+      if (plan.arrive === 'dungeon' && !onTheBay(a.pixel.x, a.pixel.y)) {
+        const c = lairCellOf(a.pixel.x, a.pixel.y);
+        if (c >= 0 && lairSite(c).px === a.pixel.x && lairSite(c).py === a.pixel.y) {
+          dungeonDayLocks.holdSaved(lairPlaceId(c), a.dungeon?.dayRoll ?? null);
+        }
+      }
       _wodInside = plan.arrive === 'dungeon' || plan.arrive === 'building';   // WOD6: an arrival that lands inside
       await _teleportToPixel(a.pixel.x, a.pixel.y);
       // RestorePositionHelper's three arms (PlayerEnterExit.cs
@@ -16477,9 +16572,9 @@ export async function bootWorld(canvas, renderer, params, status) {
         // after it, which is the respawner's RestorePosition (:242).
         landed = !!(await modes?.startInDungeon?.({ recorded: a.dungeon ?? {} }));   // INSTANCES (the audit): the room and layout the anchor was set in - an anchor from before records the public room
         if (landed) {
-          // `landed` implies modes existed, but the wave-37 law is the
-          // GUARD ON THE OBJECT above its declaration - hold the shape.
-          modes?.setPlayerLocalPosition(anchorLanding(a));
+          const sameEpoch = a.dungeon?.dayRoll === undefined || sameDayRoll(dayRollOf(modes?.dungeonLocation), a.dungeon?.dayRoll ?? null);
+          if (sameEpoch) modes?.setPlayerLocalPosition(anchorLanding(a));
+          else townTalk.say(t('dungeon.lair.recallShifted', 'The passages here have shifted since you set your mark; you arrive at the entrance.'));
         } else {
           // No entrance at the anchor's pixel: DFU's "all else fails"
           // exterior landing (:645-655), the same fallback the quest
@@ -17876,6 +17971,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   async function worldQuickLoad({ mostRecent = false, key = null, snap: picked = null } = {}) {
     if (_loading) return;
     if (worldMoveBusy()) { townTalk.say('Loading is disabled while traveling.'); return; }   // AUDIT 68 S22: never a second teleport beside one in flight
+    dungeonDayLocks.resetTransient();
     // ONLINE-LOAD1 (world/exterior + building interior, which routes
     // straight to this same function - see worldModes.js's `quickLoad:
     // host.quickLoad`): guarded HERE, at the source, not only in the
@@ -18171,6 +18267,9 @@ export async function bootWorld(canvas, renderer, params, status) {
           standOuterCamps(); carrySavedFires();   // AUDIT REST II H5 + H6: woken outside - my fires come with me
         } else {
           _wodInside = true;   // WOD6: a dungeon save lands inside - no marker hears this load
+          if (lairCellOfId(extras.dungeon?.mapId) !== null) {
+            dungeonDayLocks.holdSaved(extras.dungeon.mapId, extras.dungeon?.dayRoll ?? null);
+          }
           const _qlTpAt = performance.now();
           await _teleportToPixel(pixel.x, pixel.y, null, { modEvent: 'load' });   // SIB2: SaveLoadManager.OnLoad
           _qlStep('teleportToPixel', _qlTpAt);
@@ -28986,6 +29085,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       // shares its region's row, the Arena's Undercroft its city's - and the size it was built at (Smaller Dungeons: another
       // size is another layout, where the fallen's floor position is some other room or none)
       dungeon: dl ? { regionIndex: dl.regionIndex, locationIndex: dl.locationIndex, key: modes?.dungeonCtx?.locationKey?.() ?? null, size: dungeonRoomSize(modes?.dungeonLocation) } : null,
+      ...(mode === 'dungeon' && dayRollOf(modes?.dungeonLocation) ? { dayRoll: dayRollOf(modes?.dungeonLocation) } : {}),
       pos: mode === 'dungeon' ? pos : null,
       // FB1013d: and the height they stood at - the body stands there (a roof, a bridge): a record's, so in DFU's frame
       // (AUDIT LANDFORMS C1) on the ground it was measured on (TERRAIN-SCALE1), as the Recall anchor keeps its own.
@@ -31575,6 +31675,23 @@ export async function bootWorld(canvas, renderer, params, status) {
     wildHallEpoch: () => { const h = wildHallHere(); return h ? (_wdunEpoch.get(h.key) ?? 0) : 0; },   // PVPDUNGEONS: its reset's epoch
     wildNoBank: () => { if (zoneBankOpen(wildHere(), playerTravelPixel(), _locationToBuild)) return false; townTalk.say(ZONE_SAFE_TEXT.bank); return true; },   // ZONE-BANK (systems/wild/zoneSafe.js): a settlement's bank serves
     onDungeonLeave: () => { if (_wdunInside) wdunLeft(false); const n = handOverRoomFoes(); if (n) console.info(`[foes] handed ${n} quest foe(s) at the dungeon's door`); doorToken.leaving(); gatherHost?.leaveDungeon(); worldPublish(performance.now(), true); },   // WORLD1: the room's memory goes out while the dungeon still stands; QUEST-PARTY phase 3c: my shared quest's foes to the party who stay   // DOOR-TOKEN: the cell outside's token, if the walk to the door did not mint it
+    onDungeonDayEnter: (hit) => {
+      const id = hit?.dfLocation?.mapTableData?.mapId;
+      if (lairCellOfId(id) === null) return;
+      const entry = dungeonDayLocks.effectiveEntry(id);
+      dungeonDayLocks.holdInside(id, entry);
+      const px = hit?.dfLocation?.country?.px;
+      const py = hit?.dfLocation?.country?.py;
+      if (Number.isInteger(px) && Number.isInteger(py)) {
+        const fresh = lairLocationAt(px, py);
+        if (fresh && fresh.mapTableData?.mapId === id) hit.dfLocation = fresh;
+      }
+    },
+    onDungeonDayLeave: () => {
+      dungeonDayLocks.releaseInside();
+      const curEpoch = lairEpochOf(worldMinutes());
+      if (curEpoch !== _lastLairEpoch) { _lastLairEpoch = curEpoch; rebuildLoadedLairs(); }
+    },
     // OH-D: the four DFU events There's a Hole in the Bottom of the Ocean subscribes to (its Install), raised by the doors
     onSetDungeon: (ctx) => ohAbyss?.onDungeonSet(ohDungeonOf(ctx)),   // DaggerfallDungeon.OnSetDungeon
     onTransitionDungeonInterior: (ctx) => {
@@ -32796,6 +32913,11 @@ export async function bootWorld(canvas, renderer, params, status) {
       setSyntheticTimeIncrease(true);
       playerTicker.advance(minutes);
       _lastEncMinutes = Math.floor(playerTicker.ownMinutes);
+      const _curLairEpoch = lairEpochOf(worldMinutes());
+      if (_curLairEpoch !== _lastLairEpoch) {
+        _lastLairEpoch = _curLairEpoch;
+        if (modes?.mode !== 'dungeon') rebuildLoadedLairs();
+      }
       return playerTicker.classicMinutes;
     },
     getActiveFamily: () => legacyHost?.family ?? null,

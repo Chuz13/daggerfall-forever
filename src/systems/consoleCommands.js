@@ -6655,6 +6655,11 @@ export function registerHotspotRuntime(rt) {
   _hotspotRt = rt || null;
 }
 
+let _outerLairRt = null;
+export function registerOuterLairRuntime(rt) {
+  _outerLairRt = rt || null;
+}
+
 registerCommand(
   'hotspots',
   'List active Regional Risk Hotspots in the current region/local sector: hotspots',
@@ -6699,6 +6704,28 @@ registerCommand(
     const target = String(args[0] ?? '').trim();
     if (!target) return 'Usage: hotspot_tp <index|slug>';
     return await _hotspotRt.teleport(target);
+  },
+);
+
+registerCommand(
+  'lair_info',
+  'Show outer-Tamriel lair reroll state for current/nearest dungeon: lair_info',
+  'lair_info',
+  () => {
+    if (!_outerLairRt?.info) return 'Outer-Tamriel lair runtime unavailable (load into world first).';
+    return _outerLairRt.info();
+  },
+);
+
+registerCommand(
+  'lair_tp',
+  'Teleport to an outer-Tamriel lair matching [any|huge|rich|poor]: lair_tp [any|huge|rich|poor]',
+  'lair_tp [any|huge|rich|poor]',
+  async (args = []) => {
+    if (!_outerLairRt?.teleport) return 'Outer-Tamriel lair runtime unavailable (load into world first).';
+    const filter = String(args[0] ?? 'any').trim().toLowerCase() || 'any';
+    if (!['any', 'huge', 'rich', 'poor'].includes(filter)) return 'Usage: lair_tp [any|huge|rich|poor]';
+    return await _outerLairRt.teleport(filter);
   },
 );
 

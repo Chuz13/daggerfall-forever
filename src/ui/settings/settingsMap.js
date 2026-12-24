@@ -179,6 +179,7 @@ export const CATEGORIES = Object.freeze([
       'Experimental/SmallerDungeons',
       'feat:medium-dungeons',
       'feat:world-dungeon-sizes',
+      'feat:dff-outer-dungeon-rerolls',
       'feat:dungeon-encounters',
       'feat:varied-dungeon-monsters',
       'Enhancements/AlternateRandomEnemySelection',

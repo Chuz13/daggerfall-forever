@@ -13197,3 +13197,14 @@ menu.repl.wrongSize,"Απορρίφθηκε: αυτή η εικόνα είναι
 menu.repl.zipKind,"Αρχείο zip"
 menu.repl.zipTooBig,"Απορρίφθηκε: μια εικόνα σε αυτό το zip είναι πολύ μεγάλη."
 menu.repl.zipTooMuch,"Απορρίφθηκε: αυτό το zip είναι πολύ μεγάλο. Κάνε εισαγωγή έως 1 GB και 20.000 αρχεία κάθε φορά."
+features.dffOuterDungeonRerolls.title,Επαναδημιουργία μπουντρουμιών εκτός Κόλπου
+features.dffOuterDungeonRerolls.note,"Ανανεώνει περιοδικά τον τύπο, τη διάταξη, το όνομα, το μέγεθος (μαζί με σπάνια Τεράστια) και τον πλούτο θησαυρών για τα άντρα πέρα από τον Κόλπο του Ίλιακ. Ενεργές αποστολές, αποθηκεύσεις, άγκυρες Επιστροφής και λείψανα κληρονόμων κλειδώνουν τη διάταξη. Τα κλασικά μικρότερα μπουντρούμια υπερισχύουν."
+features.dffOuterDungeonRerolls.effect,Ισχύει αμέσως για μη φορτωμένα άντρα και στην επόμενη εναλλαγή.
+features.dffOuterDungeonRerolls.off,Ανενεργό
+features.dffOuterDungeonRerolls.d1,Κάθε μέρα
+features.dffOuterDungeonRerolls.d7,Κάθε 7 ημέρες
+features.dffOuterDungeonRerolls.d14,Κάθε 14 ημέρες
+features.dffOuterDungeonRerolls.d30,Κάθε 30 ημέρες
+dungeon.richness.rich,Λαμπυρίσματα ξεχασμένων νομισμάτων και ανέγγιχτα σεντούκια κρύβονται στη σκόνη μπροστά.
+dungeon.richness.poor,Φθαρμένες πλάκες και λεηλατημένες εσοχές δείχνουν πως τυμβωρύχοι έχουν ήδη αδειάσει αυτές τις αίθουσες.
+dungeon.lair.recallShifted,Τα περάσματα εδώ έχουν μετατοπιστεί από τότε που έθεσες το σημάδι σου· φτάνεις στην είσοδο.
