@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,The passages here have shifted since you set your mar
 ore.tip.mainSource,Main source of {ores}
 ore.tip.rare,Rare veins: {ores}
 ore.tip.rich,{land}: {n}x the veins
+race.imperial.name,Imperial
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Imperials hail from Cyrodiil, the cosmopolitan heartland of the Tamrielic Empire."
+chargen.race.imperial.people,"You are part of a disciplined, silver-tongued people, renowned as shrewd diplomats, wealthy merchants, and stalwart soldiers of the Imperial Legion."
+chargen.race.imperial.gifts,"Imperials fight with practiced sword-and-shield discipline, excel in trade and persuasion, and enjoy broad favor across civilized lands."
+chargen.race.imperial.ask,Is your character to be an Imperial?
+race.overhaul.desc.Imperial,"Favored weapons: Long Blade & Blunt Weapon (level-scaled Hit & Damage). +10 Personality, +5 Luck. +10 Mercantile & Etiquette, +5 Streetwise, +10 Merchants & Nobility / +5 Commoners standing. Legion Discipline (with a shield): +6 Armor on all parts, -25% block & shove Fatigue cost, -25% stagger duration."

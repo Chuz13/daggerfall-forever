@@ -21,8 +21,24 @@ function orcDescriptionRows() {
   ];
 }
 
+/** The Imperial's description in the records' shape. @returns {Array<{ text: string, center: boolean }>} */
+function imperialDescriptionRows() {
+  const story = [
+    t('chargen.race.imperial.home', 'Imperials hail from Cyrodiil, the cosmopolitan heartland of the Tamrielic Empire.'),
+    t('chargen.race.imperial.people', 'You are part of a disciplined, silver-tongued people, renowned as shrewd diplomats, wealthy merchants, and stalwart soldiers of the Imperial Legion.'),
+    t('chargen.race.imperial.gifts', 'Imperials fight with practiced sword-and-shield discipline, excel in trade and persuasion, and enjoy broad favor across civilized lands.'),
+  ].join(' ');
+  return [
+    ...wrapTutorialText(story, DESCRIPTION_ROW_CHARACTERS).map((text) => ({ text, center: true })),
+    { text: t('chargen.race.imperial.ask', 'Is your character to be an Imperial?'), center: true },
+  ];
+}
+
 /** The races whose description is the game's own, by races.js key. */
-const OWN_DESCRIPTIONS = Object.freeze({ Orc: orcDescriptionRows });
+const OWN_DESCRIPTIONS = Object.freeze({
+  Orc: orcDescriptionRows,
+  Imperial: imperialDescriptionRows,
+});
 
 /**
  * A race's description rows: its TEXT.RSC record, or the game's own words for a race Daggerfall lacks.

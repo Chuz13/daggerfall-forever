@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,İşaretini koyduğundan beri buradaki geçitler değ
 ore.tip.mainSource,{ores} ana kaynağı
 ore.tip.rare,Nadir damarlar: {ores}
 ore.tip.rich,{land}: {n}× daha fazla damar
+race.imperial.name,İmparatorluklu
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"İmparatorluklular, Tamriel İmparatorluğu’nun kozmopolit kalbi Cyrodiil’dendir."
+chargen.race.imperial.people,"Kurnaz diplomatları, zengin tüccarları ve İmparatorluk Lejyonu’nun metanetli askerleriyle tanınan disiplinli ve tatlı dilli bir halkın üyesisiniz."
+chargen.race.imperial.gifts,"İmparatorluklular eğitimli kılıç-kalkan disipliniyle dövüşür, ticaret ve iknada öne çıkar ve medeni topraklarda geniş bir itibara sahiptir."
+chargen.race.imperial.ask,Karakteriniz bir İmparatorluklu mu olsun?
+race.overhaul.desc.Imperial,"Sevilen silahlar: Uzun Kılıç ve Ezici Silah (seviyeye bağlı İsabet ve Hasar). +10 Kişilik, +5 Şans. +10 Ticaret ve Görgü, +5 Sokak Bilgisi, +10 Tüccar ve Soylu / +5 Halk itibarı. Lejyon Disiplini (kalkanla): tüm bölgelere +6 Zırh, -25% blok ve itme Yorgunluğu, -25% sersemleme süresi."

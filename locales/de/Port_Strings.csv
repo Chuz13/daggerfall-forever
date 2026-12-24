@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,"Die Gänge hier haben sich verschoben, seit Ihr Euer
 ore.tip.mainSource,Hauptquelle für {ores}
 ore.tip.rare,Seltene Adern: {ores}
 ore.tip.rich,{land}: {n}-mal so viele Adern
+race.imperial.name,Kaiserlicher
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Kaiserliche stammen aus Cyrodiil, dem weltoffenen Herzen des tamrielischen Kaiserreichs."
+chargen.race.imperial.people,"Ihr gehört einem disziplinierten, wortgewandten Volk an, das für kluge Diplomaten, wohlhabende Händler und standhafte Soldaten der Kaiserlichen Legion bekannt ist."
+chargen.race.imperial.gifts,"Kaiserliche kämpfen mit geübter Schwert-und-Schild-Disziplin, glänzen in Handel und Überredung und genießen in zivilisierten Landen hohes Ansehen."
+chargen.race.imperial.ask,Soll Euer Charakter ein Kaiserlicher sein?
+race.overhaul.desc.Imperial,"Bevorzugte Waffen: Langklinge & Stumpfe Waffe (stufenskalierter Treffer & Schaden). +10 Persönlichkeit, +5 Glück. +10 Feilschen & Etikette, +5 Gassenwissen, +10 Ansehen bei Händlern & Adel / +5 bei Bürgern. Legionsdisziplin (mit Schild): +6 Rüstung auf alle Teile, -25% Ausdauerkosten für Block & Stoß, -25% Taumeldauer."

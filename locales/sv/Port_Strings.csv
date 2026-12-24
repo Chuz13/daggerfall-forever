@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,Gångarna här har förskjutits sedan du satte ditt m
 ore.tip.mainSource,Huvudkälla för {ores}
 ore.tip.rare,Sällsynta ådror: {ores}
 ore.tip.rich,{land}: {n}× fler ådror
+race.imperial.name,Kejserlig
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Kejserliga kommer från Cyrodiil, det kosmopolitiska hjärtat i det tamrielska kejsardömet."
+chargen.race.imperial.people,"Du tillhör ett disciplinerat och vältaligt folk, känt för skarpsinniga diplomater, välbärgade köpmän och ståndaktiga soldater i den kejserliga legionen."
+chargen.race.imperial.gifts,"Kejserliga strider med inövad svärd-och-sköld-disciplin, utmärker sig i handel och övertalning och åtnjuter bred välvilja i civiliserade länder."
+chargen.race.imperial.ask,Ska din figur vara en Kejserlig?
+race.overhaul.desc.Imperial,"Favoritvapen: Långsvärd och trubbigt vapen (nivåskalad träff och skada). +10 Personlighet, +5 Tur. +10 Handel och Etikett, +5 Gatuvana, +10 anseende hos Köpmän och Adel / +5 Vanligt folk. Legionens disciplin (med sköld): +6 Rustning på alla delar, -25% block- och knuff-utmattning, -25% varaktighet på vacklande."

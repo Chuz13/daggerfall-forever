@@ -312,6 +312,8 @@ export function proficiencyModifiers(attacker, weapon) {
  *  famed for, so an Orc gains less than a Redguard with any other weapon. */
 const ORC_MIGHT_SKILLS = Object.freeze([SKILLS.Axe, SKILLS.BluntWeapon]);
 const ORC_MIGHT_LEVEL_DIVISOR = 3;
+const IMPERIAL_DISCIPLINE_SKILLS = Object.freeze([SKILLS.LongBlade, SKILLS.BluntWeapon]);
+const IMPERIAL_DISCIPLINE_LEVEL_DIVISOR = 4;
 
 export function racialModifiers(attacker, weapon) {
   const mods = { damageMod: 0, toHitMod: 0 };
@@ -324,6 +326,8 @@ export function racialModifiers(attacker, weapon) {
   } else if (attacker.raceId === RACES.Redguard) set(Math.trunc(attacker.level / 3));
   else if (attacker.raceId === RACES.Orc && ORC_MIGHT_SKILLS.includes(weaponSkill)) {
     set(Math.trunc(attacker.level / ORC_MIGHT_LEVEL_DIVISOR));
+  } else if (attacker.raceId === RACES.Imperial && IMPERIAL_DISCIPLINE_SKILLS.includes(weaponSkill)) {
+    set(Math.trunc(attacker.level / IMPERIAL_DISCIPLINE_LEVEL_DIVISOR));
   }
   return mods;
 }

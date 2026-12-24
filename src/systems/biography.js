@@ -293,7 +293,10 @@ const HOME_PROVINCE = localizedTable({
   WoodElf: ['valenwood', 'Valenwood'],
 });
 /** The homes of the races Daggerfall lacks, in the game's own words. */
-const OWN_HOME_PROVINCE = Object.freeze({ Orc: () => t('race.orc.home', 'Orsinium') });
+const OWN_HOME_PROVINCE = Object.freeze({
+  Orc: () => t('race.orc.home', 'Orsinium'),
+  Imperial: () => t('race.imperial.home', 'Cyrodiil'),
+});
 /**
  * A race's home province as the backstory names it (%hpn), in the player's language, or null.
  * @param {string} raceKey @returns {string | null}
@@ -311,6 +314,7 @@ const GEOGRAPHICAL_FEATURE = localizedTable({
   Redguard: ['desertLand', 'desertland'],
   WoodElf: ['forests', 'forests'],
   Orc: ['mountains', 'mountains'],
+  Imperial: ['forests', 'forests'],
 });
 /** ImperialName (:618-624) - the literal table, NOT SaveVars'
  *  emperorSonNames, despite %imp reading those elsewhere. */

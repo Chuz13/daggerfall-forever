@@ -10,6 +10,7 @@ import {
   racialMpBonus,
   racialFatigueMult,
   racialNightVisionBoost,
+  isImperialShieldStance,
 } from './racialOverhaulData.js';
 import { RACES } from './races.js';
 import { SKILLS } from './skills.js';
@@ -115,6 +116,13 @@ function racialFold(entity) {
         armorParts: [8, 8, 8, 8, 8, 8, 8],
       };
     }
+    case RACES.Imperial:
+      return {
+        stats: { personality: 10, luck: 5 },
+        statMax: { personality: 10, luck: 5 },
+        skills: { [SKILLS.Mercantile]: 10, [SKILLS.Etiquette]: 10, [SKILLS.Streetwise]: 5 },
+        ...(isImperialShieldStance(entity) ? { armorParts: [6, 6, 6, 6, 6, 6, 6] } : {}),
+      };
     default:
       return null;
   }

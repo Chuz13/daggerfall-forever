@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,Gangene her har forskjøvet seg siden du satte merket
 ore.tip.mainSource,Hovedkilde for {ores}
 ore.tip.rare,Sjeldne årer: {ores}
 ore.tip.rich,{land}: {n} ganger så mange årer
+race.imperial.name,Keiserlig
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Keiserlige stammer fra Cyrodiil, det kosmopolitiske hjertet av det tamrielske keiserriket."
+chargen.race.imperial.people,"Du tilhører et disiplinert og veltalende folk, kjent som skarpe diplomater, velstående kjøpmenn og standhaftige soldater i den keiserlige legionen."
+chargen.race.imperial.gifts,"Keiserlige kjemper med innøvd sverd-og-skjold-disiplin, utmerker seg i handel og overtalelse og nyter bred velvilje i siviliserte land."
+chargen.race.imperial.ask,Skal figuren din være keiserlig?
+race.overhaul.desc.Imperial,"Foretrukne våpen: Langklinge og stumpvåpen (nivåskalert treff og skade). +10 Personlighet, +5 Hell. +10 Handel og Etikette, +5 Gategløgghet, +10 anseelse hos Kjøpmenn og Adel / +5 Vanlige folk. Legionens disiplin (med skjold): +6 Rustning på alle deler, -25% blokk- og dytt-utmattelse, -25% varighet på svimmelhet."

@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,"Az itteni járatok elmozdultak, mióta leraktad a je
 ore.tip.mainSource,Fő forrás: {ores}
 ore.tip.rare,Ritka erek: {ores}
 ore.tip.rich,{land}: {n}× több ér
+race.imperial.name,Birodalmi
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"A birodalmiak Cyrodiilból, a tamrieli birodalom kozmopolita szívéből származnak."
+chargen.race.imperial.people,"Fegyelmezett, ékes szólású nép tagja vagy, amely ravasz diplomatáiról, jómódú kereskedőiről és a Birodalmi Légió rendíthetetlen katonáiról híres."
+chargen.race.imperial.gifts,"A birodalmiak gyakorlott kard-és-pajzs fegyelemmel harcolnak, jeleskednek a kereskedelemben és a meggyőzésben, és széles körű megbecsülést élveznek a civilizált földeken."
+chargen.race.imperial.ask,Birodalmi legyen a karaktered?
+race.overhaul.desc.Imperial,"Kedvelt fegyverek: Hosszú penge és tompa fegyver (szintarányos találat és sebzés). +10 Személyiség, +5 Szerencse. +10 Kereskedés és Etikett, +5 Utcai rafinéria, +10 megítélés Kereskedőknél és Nemességnél / +5 Köznépnél. Légiós fegyelem (pajzzsal): +6 Páncél minden testrészre, -25% hárítási és lökési fáradtság, -25% megtántorodás."

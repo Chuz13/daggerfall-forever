@@ -6,8 +6,10 @@ import { getPref } from './uiPrefs.js';
 import { t } from './textManager.js';
 import { RACES, RACE_TEMPLATES, raceById, raceByKey } from './races.js';
 import { SKILLS } from './skills.js';
+import { isShieldTemplate } from './armorMaterials.js';
 
 export const RACIAL_OVERHAUL_PREF = 'racialOverhaul';
+const LEFT_HAND_SLOT = 21; // EQUIP_SLOTS.LeftHand
 
 // Exact DFCareer.EffectFlags bit values (spellcast.js EFFECT_FLAGS / races.js).
 const EF_PARALYSIS = 1;
@@ -44,6 +46,20 @@ export function isOverhaulPlayer(entity) {
   return Number.isInteger(id) && raceById(id) !== null;
 }
 
+/** True when `entity` has a shield equipped in LeftHand (canonical equip table or legacy mock). */
+export function isShieldEquipped(entity) {
+  const left = entity?.equip?.slots?.[LEFT_HAND_SLOT] ?? entity?.equipTable?.[LEFT_HAND_SLOT] ?? null;
+  if (!left) return false;
+  if (left.isShield === true) return true;
+  const isArmorOrMock = left.group === 'Armor' || left.group === 2 || left.group == null;
+  return isArmorOrMock && isShieldTemplate(left.templateIndex);
+}
+
+/** Imperial Legion Discipline: active when Racial Overhaul is ON for an Imperial player holding a shield. */
+export function isImperialShieldStance(entity) {
+  return isRacialOverhaulEnabled() && isOverhaulPlayer(entity) && entity.raceId === RACES.Imperial && isShieldEquipped(entity);
+}
+
 /** Favored weapon skill IDs per raceId. Breton & HighElf have no favored weapon bonuses. */
 export const FAVORED_WEAPON_SKILLS = Object.freeze({
   [RACES.Breton]: Object.freeze([]),
@@ -55,6 +71,7 @@ export const FAVORED_WEAPON_SKILLS = Object.freeze({
   [RACES.Khajiit]: Object.freeze([SKILLS.HandToHand, SKILLS.ShortBlade]),
   [RACES.Argonian]: Object.freeze([SKILLS.BluntWeapon, SKILLS.Archery]),
   [RACES.Orc]: Object.freeze([SKILLS.Axe, SKILLS.BluntWeapon]),
+  [RACES.Imperial]: Object.freeze([SKILLS.LongBlade, SKILLS.BluntWeapon]),
 });
 
 const ZERO_MODS = Object.freeze({ damageMod: 0, toHitMod: 0 });
@@ -97,6 +114,7 @@ const OVERHAUL_FLAG_OVERLAYS = Object.freeze({
   [RACES.Khajiit]: Object.freeze({ resistanceFlags: 0, immunityFlags: 0, lowToleranceFlags: 0 }),
   [RACES.Argonian]: Object.freeze({ resistanceFlags: EF_DISEASE, immunityFlags: EF_POISON, lowToleranceFlags: 0 }),
   [RACES.Orc]: Object.freeze({ resistanceFlags: EF_POISON | EF_DISEASE, immunityFlags: 0, lowToleranceFlags: 0 }),
+  [RACES.Imperial]: Object.freeze({ resistanceFlags: 0, immunityFlags: 0, lowToleranceFlags: 0 }),
 });
 
 const _overhaulTemplates = new Map();
@@ -139,18 +157,26 @@ export function racialFatigueMult(entity) {
   return 1.15;
 }
 
-/** Breton: +10 Scholars & Nobility. Orc: -5 Commoners, -10 Merchants & Nobility (outside gear standing cap). */
+/** Breton: +10 Scholars & Nobility. Orc: -5 Commoners, -10 Merchants & Nobility. Imperial: +5 Commoners, +10 Merchants & Nobility. */
 export function racialStandingBonus(entity) {
   if (!isRacialOverhaulEnabled() || !isOverhaulPlayer(entity)) return null;
   if (entity.raceId === RACES.Breton) return { 2: 10, 3: 10 };
   if (entity.raceId === RACES.Orc) return { 0: -5, 1: -10, 3: -10 };
+  if (entity.raceId === RACES.Imperial) return { 0: 5, 1: 10, 3: 10 };
   return null;
 }
 
-/** Orc Iron Poise: 0.5x hard player stagger duration (-50%). */
+/** Orc Iron Poise: 0.5x hard player stagger duration (-50%). Imperial Legion Discipline (shield): 0.75x (-25%). */
 export function racialStaggerDurationMult(entity) {
-  if (!isRacialOverhaulEnabled() || !isOverhaulPlayer(entity) || entity.raceId !== RACES.Orc) return 1;
-  return 0.5;
+  if (!isRacialOverhaulEnabled() || !isOverhaulPlayer(entity)) return 1;
+  if (entity.raceId === RACES.Orc) return 0.5;
+  if (isImperialShieldStance(entity)) return 0.75;
+  return 1;
+}
+
+/** Imperial Legion Discipline (shield): 0.75x active block & shove Fatigue cost (-25%). */
+export function racialBlockFatigueMult(entity) {
+  return isImperialShieldStance(entity) ? 0.75 : 1;
 }
 
 /** Redguard: 0.70x swing fatigue cost (-30%). */
@@ -195,6 +221,7 @@ const FALLBACK_DESC = Object.freeze({
   Khajiit: 'Favored weapons: Hand-to-Hand & Short Blade (level-scaled Hit & Damage). +5 Speed & Agility, +10 Stealth, Pickpocket & Critical Strike, -50% fall damage, Night Vision in darkness.',
   Argonian: 'Favored weapons: Blunt Weapon & Archery (level-scaled Hit & Damage). Poison Immunity, +50% Disease Resistance, +15 Swimming, +40% swim speed, +5 Armor on all parts, passive Health & Fatigue regen in water or rain.',
   Orc: 'Favored weapons: Axe & Blunt Weapon (level-scaled Hit & Damage). +10 Strength & Endurance, -10 Personality, -5 Willpower. +30% Poison & Disease Resistance, +10° cold tolerance, +8 Armor on all parts, -50% stagger duration (Iron Poise), +5 Smithing quality margin, -5 Commoners / -10 Merchants & Nobility standing.',
+  Imperial: 'Favored weapons: Long Blade & Blunt Weapon (level-scaled Hit & Damage). +10 Personality, +5 Luck. +10 Mercantile & Etiquette, +5 Streetwise, +10 Merchants & Nobility / +5 Commoners standing. Legion Discipline (with a shield): +6 Armor on all parts, -25% block & shove Fatigue cost, -25% stagger duration.',
 });
 
 /**

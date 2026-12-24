@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,"Chodby se tu od doby, kdy jsi položil svou značku,
 ore.tip.mainSource,Hlavní zdroj: {ores}
 ore.tip.rare,Vzácné žíly: {ores}
 ore.tip.rich,{land}: {n}× více žil
+race.imperial.name,Císařský
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Císařští pocházejí z Cyrodiilu, kosmopolitního srdce Tamrielského císařství."
+chargen.race.imperial.people,"Patříte k ukázněnému, výřečnému národu proslulému prozíravými diplomaty, zámožnými obchodníky a neochvějnými vojáky Císařské legie."
+chargen.race.imperial.gifts,"Císařští bojují s osvědčenou kázní meče a štítu, vynikají v obchodě i přesvědčování a těší se široké přízni v civilizovaných zemích."
+chargen.race.imperial.ask,Má být vaše postava Císařský?
+race.overhaul.desc.Imperial,"Oblíbené zbraně: Dlouhá čepel a tupé zbraně (zásah a poškození podle úrovně). +10 Osobnost, +5 Štěstí. +10 Obchodnictví a Etiketa, +5 Znalost ulice, +10 přízeň Obchodníků a Šlechty / +5 Prostého lidu. Kázeň legie (se štítem): +6 Zbroj na všechny části, -25% spotřeba únavy na blok a odstrčení, -25% trvání otřesení."

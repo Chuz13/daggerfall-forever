@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,As passagens aqui mudaram desde que você deixou sua 
 ore.tip.mainSource,Fonte principal de {ores}
 ore.tip.rare,Veios raros: {ores}
 ore.tip.rich,{land}: {n} vezes mais veios
+race.imperial.name,Imperial
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Os imperiais vêm de Cyrodiil, o coração cosmopolita do Império de Tamriel."
+chargen.race.imperial.people,"Você faz parte de um povo disciplinado e eloquente, célebre por diplomatas astutos, mercadores ricos e soldados firmes da Legião Imperial."
+chargen.race.imperial.gifts,"Os imperiais lutam com disciplinado domínio de espada e escudo, destacam-se no comércio e na persuasão e desfrutam de amplo favor em terras civilizadas."
+chargen.race.imperial.ask,Seu personagem será um Imperial?
+race.overhaul.desc.Imperial,"Armas favoritas: Lâmina Longa e Arma Contundente (acerto e dano por nível). +10 Personalidade, +5 Sorte. +10 Comércio e Etiqueta, +5 Malícia Urbana, +10 reputação com Mercadores e Nobreza / +5 com Plebeus. Disciplina da Legião (com escudo): +6 Armadura em todas as partes, -25% fadiga ao bloquear e empurrar, -25% duração de atordoamento."

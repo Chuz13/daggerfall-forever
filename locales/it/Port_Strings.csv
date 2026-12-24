@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,I passaggi qui sono cambiati da quando hai posto il t
 ore.tip.mainSource,Fonte principale di {ores}
 ore.tip.rare,Vene rare: {ores}
 ore.tip.rich,{land}: {n} volte le vene
+race.imperial.name,Imperiale
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Gli Imperiali provengono da Cyrodiil, il cuore cosmopolita dell’Impero di Tamriel."
+chargen.race.imperial.people,"Appartieni a un popolo disciplinato e dalla parola suadente, rinomato per abili diplomatici, ricchi mercanti e saldi soldati della Legione Imperiale."
+chargen.race.imperial.gifts,"Gli Imperiali combattono con consumata disciplina di spada e scudo, eccellono nel commercio e nella persuasione e godono di ampio favore nelle terre civilizzate."
+chargen.race.imperial.ask,Il tuo personaggio sarà un Imperiale?
+race.overhaul.desc.Imperial,"Armi preferite: Lama lunga e Arma contundente (colpo e danni scalati col livello). +10 Personalità, +5 Fortuna. +10 Commercio ed Etichetta, +5 Malizia cittadina, +10 stima Mercanti e Nobiltà / +5 Popolani. Disciplina della Legione (con scudo): +6 Armatura ovunque, -25% fatica di parata e spinta, -25% durata dello stordimento."

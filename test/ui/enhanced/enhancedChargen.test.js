@@ -14,7 +14,8 @@ import { traceProvinces, PROVINCE_NAMES, INERT_REGION, MAP_W, MAP_H } from '../.
 import { STAGE_RAIL, muteConstellation } from '../../../src/ui/enhanced/enhancedChargen.js';
 import { ChargenFlow } from '../../../src/ui/chargen.js';
 import { STAT_KEYS_ORDER } from '../../../src/systems/chargen.js';
-import { RACE_TEMPLATES } from '../../../src/systems/races.js';
+import { RACE_TEMPLATES, RACES } from '../../../src/systems/races.js';
+import { raceAtPickerPoint } from '../../../src/ui/chargenArt.js';
 
 const arena2 = process.env.ARENA2_PATH;
 const skipReal = !arena2 || !existsSync(join(arena2, 'TAMRIEL2.IMG'));
@@ -22,7 +23,7 @@ const skipReal = !arena2 || !existsSync(join(arena2, 'TAMRIEL2.IMG'));
 /** A picker with one square region per race, laid out in a row, and a
  *  gap between two of them that the row does NOT enclose. Synthetic on
  *  purpose: the trace has to be provable without game data. */
-function fakePicker({ w = 40, h = 12 } = {}) {
+function fakePicker({ w = 44, h = 12 } = {}) {
   const data = new Uint8Array(w * h);
   RACE_TEMPLATES.forEach((race, i) => {
     const x0 = 1 + i * 4;
@@ -85,12 +86,12 @@ test('an empty or missing picker traces NOTHING rather than throwing', () => {
 // ── THE NINTH PROVINCE ───────────────────────────────────────────
 test('the Imperial Province needs BOTH files, and says nothing without the painting', () => {
   const p = fakePicker();
-  assert.ok(!traceProvinces(p).some((r) => r.inert),
-    'the picker alone cannot name a province it has no index for');
-  assert.ok(!traceProvinces(p, { picture: null, palette: () => [0, 0, 0] }).some((r) => r.inert));
+  assert.ok(!traceProvinces(p).some((r) => r.key === 'Imperial' && r.pixels !== 18),
+    'the picker alone cannot trace Cyrodiil without the painting');
+  assert.ok(!traceProvinces(p, { picture: null, palette: () => [0, 0, 0] }).some((r) => r.key === 'Imperial' && r.pixels !== 18));
 });
 
-test('the inland remainder is found, and the surround is discarded by the EDGE clause', () => {
+test('the inland remainder is found as playable Imperial Province, and the surround is discarded by the EDGE clause', () => {
   const w = 20; const h = 12;
   const data = new Uint8Array(w * h);
   const a = RACE_TEMPLATES[0].id; const b = RACE_TEMPLATES[1].id;
@@ -107,11 +108,24 @@ test('the inland remainder is found, and the surround is discarded by the EDGE c
   const palette = (i) => (i === 2 ? [0, 0, 200] : [80, 80, 40]);
   const out = traceProvinces({ width: w, height: h, data },
     { picture: { width: w, height: h, data: pic }, palette });
-  const inert = out.find((r) => r.inert);
-  assert.ok(inert, 'the gap between the homelands is a region');
-  assert.equal(inert.key, INERT_REGION.key);
-  assert.equal(inert.pixels, 4 * 7, 'the columns between the two homelands');
+  const imp = out.find((r) => r.key === 'Imperial');
+  assert.ok(imp, 'the gap between the homelands is a region');
+  assert.equal(imp.key, INERT_REGION.key);
+  assert.equal(imp.id, RACES.Imperial);
+  assert.ok(!imp.inert, 'Imperial Province is now playable');
+  assert.equal(imp.pixels, 4 * 7, 'the columns between the two homelands');
   assert.equal(out[0].key, INERT_REGION.key, 'and it is drawn FIRST, under nothing');
+});
+
+test('raceAtPickerPoint resolves unclaimed Cyrodiil mask pixels to Imperial', () => {
+  const w = 10; const h = 10;
+  const data = new Uint8Array(w * h);
+  data[2 * w + 2] = RACES.Breton;
+  const mask = new Uint8Array(w * h);
+  mask[5 * w + 5] = 1;
+  assert.equal(raceAtPickerPoint({ width: w, height: h, data }, 5.2, 5.2, mask)?.key, 'Imperial');
+  assert.equal(raceAtPickerPoint({ width: w, height: h, data }, 2.2, 2.2, mask)?.key, 'Breton');
+  assert.equal(raceAtPickerPoint({ width: w, height: h, data }, 1.2, 1.2, mask), null);
 });
 
 test('the edge clause is what does the discarding - remove the sea and it takes the surround', () => {
@@ -124,7 +138,7 @@ test('the edge clause is what does the discarding - remove the sea and it takes 
   const pic = new Uint8Array(w * h).fill(1);
   const out = traceProvinces({ width: w, height: h, data },
     { picture: { width: w, height: h, data: pic }, palette: () => [80, 80, 40] });
-  assert.ok(!out.some((r) => r.inert),
+  assert.ok(!out.some((r) => r.key === 'Imperial'),
     'without the edge clause this would have returned the whole parchment');
 });
 

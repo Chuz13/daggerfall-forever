@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,"Tutejsze korytarze przesunęły się, odkąd postawi
 ore.tip.mainSource,Główne źródło: {ores}
 ore.tip.rare,Rzadkie żyły: {ores}
 ore.tip.rich,{land}: {n}× więcej żył
+race.imperial.name,Cesarski
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Cesarscy pochodzą z Cyrodiil, kosmopolitycznego serca Cesarstwa Tamriel."
+chargen.race.imperial.people,"Należysz do zdyscyplinowanego, wygadanego ludu słynącego z przenikliwych dyplomatów, zamożnych kupców i nieugiętych żołnierzy Legionu Cesarskiego."
+chargen.race.imperial.gifts,"Cesarscy walczą z wyćwiczoną dyscypliną miecza i tarczy, przodują w handlu i perswazji oraz cieszą się przychylnością w cywilizowanych krainach."
+chargen.race.imperial.ask,Czy twoja postać ma być Cesarskim?
+race.overhaul.desc.Imperial,"Ulubiona broń: Długie ostrze i broń obuchowa (trafienie i obrażenia skalowane z poziomem). +10 Osobowość, +5 Szczęście. +10 Handel i Etykieta, +5 Znajomość ulicy, +10 reputacja u Kupców i Szlachty / +5 u Plebsu. Dyscyplina Legionu (z tarczą): +6 Pancerza na wszystkie części, -25% koszt zmęczenia bloku i odepchnięcia, -25% czasu zachwiania."

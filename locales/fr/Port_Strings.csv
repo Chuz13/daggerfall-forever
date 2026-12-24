@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,Les passages ici ont changé depuis que vous avez pos
 ore.tip.mainSource,Source principale de {ores}
 ore.tip.rare,Filons rares : {ores}
 ore.tip.rich,{land} : {n} fois plus de filons
+race.imperial.name,Impérial
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Les Impériaux sont originaires de Cyrodiil, le cœur cosmopolite de l’Empire de Tamriel."
+chargen.race.imperial.people,"Vous appartenez à un peuple discipliné et à la langue affûtée, réputé pour ses diplomates avisés, ses riches marchands et ses soldats inébranlables de la Légion impériale."
+chargen.race.imperial.gifts,"Les Impériaux combattent avec une discipline éprouvée à l’épée et au bouclier, excellent dans le négoce et la persuasion et jouissent d’une large faveur en terres civilisées."
+chargen.race.imperial.ask,Votre personnage sera-t-il un Impérial ?
+race.overhaul.desc.Imperial,"Armes de prédilection : Lame longue et Arme contondante (précision et dégâts selon le niveau). +10 Personnalité, +5 Chance. +10 Marchandage et Étiquette, +5 Connaissance de la rue, +10 estime Marchands et Noblesse / +5 Roturiers. Discipline de la Légion (avec un bouclier) : +6 Armure partout, -25% Fatigue de parade et de poussée, -25% durée d’étourdissement."

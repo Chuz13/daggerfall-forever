@@ -86,7 +86,10 @@ export const RACE_DISPLAY_NAME = localizedTable({
   Argonian: ['argonian', 'Argonian'],
 });
 /** The names of the races Daggerfall lacks, in the game's own words. */
-const OWN_RACE_DISPLAY_NAME = Object.freeze({ Orc: () => t('race.orc.name', 'Orc') });
+const OWN_RACE_DISPLAY_NAME = Object.freeze({
+  Orc: () => t('race.orc.name', 'Orc'),
+  Imperial: () => t('race.imperial.name', 'Imperial'),
+});
 /**
  * A race's display name, by its key or a stored name ('Dark Elf').
  * @param {string | null | undefined} race @returns {string}

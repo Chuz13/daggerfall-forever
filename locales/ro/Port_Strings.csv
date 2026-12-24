@@ -13211,3 +13211,10 @@ dungeon.lair.recallShifted,Pasajele de aici s-au schimbat de când ți-ai pus se
 ore.tip.mainSource,Sursa principală de {ores}
 ore.tip.rare,Filoane rare: {ores}
 ore.tip.rich,{land}: de {n} ori mai multe filoane
+race.imperial.name,Imperial
+race.imperial.home,Cyrodiil
+chargen.race.imperial.home,"Imperialii provin din Cyrodiil, inima cosmopolită a Imperiului din Tamriel."
+chargen.race.imperial.people,"Faci parte dintr-un popor disciplinat și iscusit la vorbă, renumit pentru diplomați ageri, negustori înstăriți și soldați neclintiți ai Legiunii Imperiale."
+chargen.race.imperial.gifts,"Imperialii luptă cu o disciplină exersată a sabiei și scutului, excelează în comerț și convingere și se bucură de bunăvoință în ținuturile civilizate."
+chargen.race.imperial.ask,Personajul tău să fie Imperial?
+race.overhaul.desc.Imperial,"Arme preferate: Lamă lungă și armă contondentă (lovitură și daune scalate cu nivelul). +10 Personalitate, +5 Noroc. +10 Comerț și Etichetă, +5 Iscusință de stradă, +10 prestigiu la Negustori și Nobilime / +5 la Oamenii de rând. Disciplina Legiunii (cu scut): +6 Armură peste tot, -25% oboseală la blocare și împingere, -25% durata dezechilibrării."
