@@ -15033,9 +15033,13 @@ export async function bootWorld(canvas, renderer, params, status) {
   // townspeople on the street, none of the watch, each a body at their world feet that a hostile monster fighting hand to
   // hand may hunt (characters/enemy/enemyTargets.js huntsCivilians); struck, killed by another hand (livingTown.js killed)
   const _quarryOf = new WeakMap();
+  let _foeTickId = 0, _quarryTick = -1;
+  const _quarryCache = [];
   const livingQuarry = () => {
     if (!livingWorldOn() || _mode() !== 'exterior') return [];
-    const out = [];
+    if (_quarryTick === _foeTickId) return _quarryCache;
+    _quarryTick = _foeTickId;
+    _quarryCache.length = 0;
     for (const seat of _livePersons) {
       const p = seat.person, living = p?.living;
       if (!living?.town || p.guard) continue;
@@ -15043,9 +15047,9 @@ export async function bootWorld(canvas, renderer, params, status) {
       if (!q || q.living !== living) { q = makeQuarry(p, (body) => body.living.town.killed(body.person)); _quarryOf.set(p, q); }   // a row dressed anew: another body
       if (q.entity.health <= 0) continue;
       q.ai.feet[0] = seat.pos[0]; q.ai.feet[1] = seat.pos[1]; q.ai.feet[2] = seat.pos[2]; q.ai.yaw = p.yaw;
-      out.push(q);
+      _quarryCache.push(q);
     }
-    return out;
+    return _quarryCache;
   };
   // WATCH-PROTECTS: the monsters a town's people run from (livingTown.js PANIC_M) - this host's foes, alive, hostile, and
   // neither the player's ally nor a companion, at their feet in the location frame of the town at px, py
@@ -15063,7 +15067,10 @@ export async function bootWorld(canvas, renderer, params, status) {
    *  read the player's Stealth as 0, tallied it never, and - because
    *  gameMinutes defaulted to 0 - froze each foe's detection on its
    *  first roll for the rest of its life. */
-  const _foeSenses = () => sensesContext(playerEntity, playerTicker.ownMinutes, {
+  const _foeSenses = () => {
+    _foeTickId++;
+    let _candsMemo = null;
+    const _s = sensesContext(playerEntity, playerTicker.ownMinutes, {
     movingLessThanHalfSpeed: player.movingLessThanHalfSpeed ?? true, playerHeight: player.height, playerCrouching: !!player.crouching,   // AUDIT 62 F23: playerHeight is the LIVE capsule (crouch 0.9, ride 2.6, swim), not the standing constant   // ROAD-H H1b: PlayerMotor.IsCrouching, the LATCHED state an enemy archer's dip reads (DaggerfallMissile.cs:584) - a swimming player is 0.9 tall too and takes none
     // MT-ii: THE SHARED CANDIDATE LIST - DFU's
     // ActiveGameObjectDatabase.GetActiveEnemyBehaviours (EnemySenses
@@ -15079,7 +15086,11 @@ export async function bootWorld(canvas, renderer, params, status) {
     candidates: () => [...cityGuards.guards, ...exteriorFoes.foes, ...livingQuarry(), ...(starfall?.wards() ?? [])].filter((f) => !f.dead && !f.puppet),   // STAR5: a fallen star, its own coven's quarry   // AUDIT WORLD6b B8: a puppet is nobody's target here - it lands no blow and takes none of mine (a foe hunting a peer is 6b-ii's)
     playerEntity,
     wildUnaware: (f) => wildGated(f),   // WILD-ALERT: a wilderness foe that has not noticed a fast traveller leaves them off its list
-  });
+    });
+    const _rawCands = _s.candidates;
+    _s.candidates = () => (_candsMemo ??= _rawCands());
+    return _s;
+  };
   // U32: ONE construction for the world inventory and spellbook - F6
   // and Backspace open them, and so do the character sheet's buttons.
   // G6: the `extra` bag is the CHOOSE-ONE seam (and whatever a
@@ -20703,12 +20714,15 @@ export async function bootWorld(canvas, renderer, params, status) {
   // AUDIT TACT C4: THE STREET'S DOORWAYS, ONCE A GENERATION. Mapping every streamed door through shiftedDoor each frame
   // was the WORLD-HOVER cost all over again (0.1-1.1 ms a frame); the world spots move only when a door arrives or leaves
   // or the origin moves - each of which bumps doorGeneration - so they are mapped then, and a frame only filters them.
-  let _tactDoorGen = -1, _tactDoorWorld = [];
+  let _tactDoorGen = -1, _tactDoorWorld = [], _tactDoorOut = [], _tactDoorX = NaN, _tactDoorZ = NaN, _tactDoorR = -1;
   const _tactDoorSpots = (near, range = 40) => {
-    if (_tactDoorGen !== doorGeneration) { _tactDoorGen = doorGeneration; _tactDoorWorld = doorSpotsNear(buildingDoors, null, Infinity, shiftedDoor); }
-    const out = [];
-    for (const d of _tactDoorWorld) if (Math.hypot(d.pos[0] - near[0], d.pos[2] - near[2]) <= range) out.push(d);
-    return out;
+    const genChanged = _tactDoorGen !== doorGeneration;
+    if (genChanged) { _tactDoorGen = doorGeneration; _tactDoorWorld = doorSpotsNear(buildingDoors, null, Infinity, shiftedDoor); }
+    if (!genChanged && _tactDoorR === range && Math.hypot(near[0] - _tactDoorX, near[2] - _tactDoorZ) < 2.0) return _tactDoorOut;
+    _tactDoorX = near[0]; _tactDoorZ = near[2]; _tactDoorR = range;
+    _tactDoorOut.length = 0;
+    for (const d of _tactDoorWorld) if (Math.hypot(d.pos[0] - near[0], d.pos[2] - near[2]) <= range) _tactDoorOut.push(d);
+    return _tactDoorOut;
   };
   const shiftedDoor = (entry) => {
     const [px, py] = entry.pixelKey.split(',').map(Number);

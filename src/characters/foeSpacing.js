@@ -179,20 +179,33 @@ export function keepFoesOffBodies(foes, collider, skip = spacingSkips) {
  *  edge rule; pairs within one pool are left to that pool. Answers how many moved.
  *  @param pools    arrays of the pools' records, all on `collider`
  *  @param skip     (f) => true for a body that neither pushes nor is pushed */
+const _acrossBodies = [];
+const _acrossGroup = [];
+let _acrossPush = new Float64Array(64);
+
 export function spaceAcross(pools, collider, dt, skip = spacingSkips) {
   if (!(dt > 0) || !collider?.move || !pools || pools.length < 2) return 0;
-  const bodies = [],
-    group = [];
-  pools.forEach((pool, g) => {
-    for (const f of pool ?? [])
+  _acrossBodies.length = 0;
+  _acrossGroup.length = 0;
+  for (let g = 0; g < pools.length; g++) {
+    const pool = pools[g];
+    if (!pool) continue;
+    for (let k = 0; k < pool.length; k++) {
+      const f = pool[k];
       if (!skip(f)) {
-        bodies.push(f);
-        group.push(g);
+        _acrossBodies.push(f);
+        _acrossGroup.push(g);
       }
-  });
+    }
+  }
+  const bodies = _acrossBodies;
+  const group = _acrossGroup;
   const n = bodies.length;
   if (n < 2) return 0;
-  const push = new Float64Array(n * 2);
+  const need = n * 2;
+  if (_acrossPush.length < need) _acrossPush = new Float64Array(Math.max(need, _acrossPush.length * 2));
+  const push = _acrossPush;
+  push.fill(0, 0, need);
   let touched = false;
   for (let i = 0; i < n; i++) {
     const a = bodies[i].ai.feet,
@@ -333,9 +346,21 @@ export function doorSpotsNear(doors, near, range = 40, doorOf = (e) => e) {
  *  each door's CLOSED pose (its base matrix), its box's centre, the normal across its thin axis. `objects` an
  *  ActionSystem's (kind 'door'); within `range` of `near`. */
 const _doorBoxes = new WeakMap();
+const _actionDoorCache = new WeakMap();
 export function actionDoorSpots(objects, near, range = 30) {
+  if (!objects) return [];
+  const size = typeof objects.size === 'number' ? objects.size : objects.length;
+  let cache = _actionDoorCache.get(objects);
+  if (
+    cache &&
+    cache.size === size &&
+    cache.range === range &&
+    ((!near && !cache.hasNear) ||
+      (near && cache.hasNear && Math.hypot(near[0] - cache.x, near[2] - cache.z) < 2.0))
+  ) {
+    return cache.out;
+  }
   const out = [];
-  if (!objects) return out;
   for (const o of objects.values()) {
     if (o?.kind !== 'door' || !o.cpu?.positions || !o.base) continue;
     let box = _doorBoxes.get(o); // the closed pose never moves: its box once, not a vertex walk a frame
@@ -351,6 +376,17 @@ export function actionDoorSpots(objects, near, range = 30) {
     const ex = box.max[0] - box.min[0],
       ez = box.max[2] - box.min[2];
     out.push({ pos: [cx, cy, cz], normal: ex < ez ? [1, 0, 0] : [0, 0, 1] }); // a door is thin across its doorway
+  }
+  if (!cache) {
+    cache = { size, range, hasNear: !!near, x: near ? near[0] : 0, z: near ? near[2] : 0, out };
+    _actionDoorCache.set(objects, cache);
+  } else {
+    cache.size = size;
+    cache.range = range;
+    cache.hasNear = !!near;
+    cache.x = near ? near[0] : 0;
+    cache.z = near ? near[2] : 0;
+    cache.out = out;
   }
   return out;
 }

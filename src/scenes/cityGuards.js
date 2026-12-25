@@ -1552,7 +1552,8 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
       if (!renderer.textures.has(`${g.archive}_${rkey}`)) uploadRecordFrame(g.archive, o.record, o.frame);
       const sz = mobileBillboardSize(g.tex, o.record);   // AUDIT MM1: a mobile unit
       g.batch.record = rkey;
-      g.batch.size = { w: o.flip ? -sz.w : sz.w, h: sz.h };
+      const _gw = o.flip ? -sz.w : sz.w;
+      if (g.batch.size) { g.batch.size.w = _gw; g.batch.size.h = sz.h; } else g.batch.size = { w: _gw, h: sz.h };
       g.batch.origin = g.ai.feet;
       setBatchGlint(g.batch, resolveFoeTelegraphGlint(g, foeGlint(g.ai, undefined, prefersReducedMotion()), null, prefersReducedMotion(), g.batch.origin, sz.h));
       g.batch.castOnly = false;   // MWNPC6: drawn until drawBodies says his body stands
@@ -1590,9 +1591,9 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
     }
     for (let i = guards.length - 1; i >= 0; i--) if (guards[i].dead && !guards[i].corpse) guards.splice(i, 1);
     // MWNPC6: the dead watch from the kill until the corpse is collected, the corpse flat casting alone under the body
-    for (const c of corpseBatches) c.batch.castOnly = false;
+    for (const c of corpseBatches) { c.batch.castOnly = false; out.push(c.batch); }
     if (npcLane) for (const g of guards) if (g.dead && g.corpse && isClassFoe(g) && g.ai) { npcLane.stand('watch', foeActor(g, g.id), null, 0, foeFx(g, g.corpseMarker?.batch)); _npcStood.push(g); }
-    return [...out, ...corpseBatches.map((c) => c.batch)];
+    return out;
   }
 
   // MWNPC6: the watch's lane, the watchmen offered to it this frame, and whether update() offered since the last draw

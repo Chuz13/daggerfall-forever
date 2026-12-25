@@ -1534,7 +1534,9 @@ export class SpellImpactFx {
       p.age += d;
       if (p.age < 0) continue;
       if (p.age >= p.life) {
-        P.splice(i, 1);
+        const last = P.length - 1;
+        if (i < last) P[i] = P[last];
+        P.pop();
         continue;
       }
       if (p.rest) continue;
@@ -1569,14 +1571,20 @@ export class SpellImpactFx {
     for (const L of [this.decals, this.lights]) {
       for (let i = L.length - 1; i >= 0; i--) {
         L[i].age += d;
-        if (L[i].age >= L[i].life) L.splice(i, 1);
+        if (L[i].age >= L[i].life) {
+          const last = L.length - 1;
+          if (i < last) L[i] = L[last];
+          L.pop();
+        }
       }
     }
     for (let i = this.bolts.length - 1; i >= 0; i--) {
       const b = this.bolts[i];
       b.age += d;
       if (b.age >= b.life) {
-        this.bolts.splice(i, 1);
+        const last = this.bolts.length - 1;
+        if (i < last) this.bolts[i] = this.bolts[last];
+        this.bolts.pop();
         continue;
       }
       if (b.age >= 0 && b.age >= b.next) {
@@ -1681,15 +1689,15 @@ export class SpellImpactFx {
     const B = this.buf,
       max = FX_MAX_INSTANCES;
     let n = 0;
-    const put = (a, b, w, c, I, shape, nn = UP) => {
+    const putS = (ax, ay, az, bx, by, bz, w, c, I, shape, nn = UP) => {
       if (n >= max || !(I > 0.002) || !(w > 0)) return;
       const o = n * FX_FLOATS;
-      B[o] = a[0];
-      B[o + 1] = a[1];
-      B[o + 2] = a[2];
-      B[o + 3] = b[0];
-      B[o + 4] = b[1];
-      B[o + 5] = b[2];
+      B[o] = ax;
+      B[o + 1] = ay;
+      B[o + 2] = az;
+      B[o + 3] = bx;
+      B[o + 4] = by;
+      B[o + 5] = bz;
       B[o + 6] = w;
       B[o + 7] = c[0];
       B[o + 8] = c[1];
@@ -1701,6 +1709,7 @@ export class SpellImpactFx {
       B[o + 14] = nn[2];
       n++;
     };
+    const put = (a, b, w, c, I, shape, nn = UP) => putS(a[0], a[1], a[2], b[0], b[1], b[2], w, c, I, shape, nn);
     // the floor's first, so the sparks lie over their glow
     for (const q of this.decals) {
       if (q.age < 0) continue;
@@ -1713,9 +1722,9 @@ export class SpellImpactFx {
       if (q.shape === FX_SHAPE.ring) {
         const th = q.band * Math.max(0.5, R * 0.5),
           Q = Math.max(R + 2.5 * th, 0.05);
-        put(q.at, [R / Q, th / Q, 0], Q, c, I, FX_SHAPE.ring, q.n);
+        putS(q.at[0], q.at[1], q.at[2], R / Q, th / Q, 0, Q, c, I, FX_SHAPE.ring, q.n);
       } else {
-        put(q.at, [0, 0, 0], Math.max(R, 0.05), c, I * 0.8, FX_SHAPE.pool, q.n);
+        putS(q.at[0], q.at[1], q.at[2], 0, 0, 0, Math.max(R, 0.05), c, I * 0.8, FX_SHAPE.pool, q.n);
       }
     }
     for (const p of this.parts) {
@@ -1727,7 +1736,9 @@ export class SpellImpactFx {
       if (p.flick) I *= 1 - p.flick * 0.55 * (0.5 + 0.5 * Math.sin(p.age * 38 + p.seed * 7));
       const w = p.w * (1 + (p.w1 - 1) * u);
       const c = rampColour(p.look, uc);
-      const head = p.rest ? [p.p[0], p.p[1] + w * 0.6, p.p[2]] : p.p;
+      const hx = p.p[0],
+        hy = p.rest ? p.p[1] + w * 0.6 : p.p[1],
+        hz = p.p[2];
       if (p.shape === FX_SHAPE.spark && !p.rest && p.streak > 0) {
         let tx = p.v[0] * p.streak,
           ty = p.v[1] * p.streak,
@@ -1739,9 +1750,9 @@ export class SpellImpactFx {
           ty *= k;
           tz *= k;
         }
-        put([head[0] - tx, head[1] - ty, head[2] - tz], head, w, c, I, FX_SHAPE.spark);
+        putS(hx - tx, hy - ty, hz - tz, hx, hy, hz, w, c, I, FX_SHAPE.spark);
       } else {
-        put(head, head, w, c, I, p.shape);
+        putS(hx, hy, hz, hx, hy, hz, w, c, I, p.shape);
       }
     }
     for (const b of this.bolts) {

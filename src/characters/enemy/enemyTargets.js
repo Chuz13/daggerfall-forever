@@ -233,9 +233,13 @@ export function getTargets(self, candidates, playerFeet, {
   // AUDIT WORLD6b-ii A5: DFU appends the player LAST (:748) so the player loses priority ties to foes; a caller that
   // carries PEERS names the player's slot by putting PLAYER_TARGET in the list itself, so the peers walk AFTER the
   // local player and a peer never beats me on a tie (the recorded order: foes, me, the peers)
-  const walk = (candidates ?? []).includes(PLAYER_TARGET) ? [...candidates] : [...(candidates ?? []), PLAYER_TARGET];
-  for (const c of walk) {
+  const list = candidates ?? [];
+  const hasPlayer = list.includes(PLAYER_TARGET);
+  const walkLen = hasPlayer ? list.length : list.length + 1;
+  for (let _wi = 0; _wi < walkLen; _wi++) {
+    const c = _wi < list.length ? list[_wi] : PLAYER_TARGET;
     const isPlayer = isPlayerTarget(c);
+    if (!isPlayer && c.dead) continue;
     const targetEntity = isPlayer ? null : c.entity;
     const targetAi = isPlayer ? null : c.ai;
     // Can't target self (:768)
