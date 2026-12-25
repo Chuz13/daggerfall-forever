@@ -620,13 +620,17 @@ vec3 winLit(vec3 wp, vec3 n, float isFlat, float flatSun) {
     float g = kind == 0 ? ${atten} : ${shadow === 'flat' ? '(kind == 1 ? flatSun : 1.0)' : shadow ? '(kind == 1 ? (isFlat > 0.5 ? flatSun : sunShadowAt(wp, n)) : 1.0)' : '1.0'};
     acc += c5.rgb * (m * ndl * g);
   }
-  // LIGHT-REACH: the far rows, in their own band of the grid
-  highp uvec2 fcell = texelFetch(uClusterGrid, ivec2(tc.x + tc.y * ${CLUSTER_X}, zc + ${WL_FAR_GRID_ROW}), 0).rg;
-  int fcnt = int(fcell.y);
-  for (int j = 0; j < ${WL_FAR_MAX}; j++) {
-    if (j >= fcnt) break;
-    highp int at = ${WL_FAR_LIST_BASE} + int(fcell.x) + j;
-    acc += winRow(int(texelFetch(uClusterList, ivec2(at & ${CLUSTER_LIST_W - 1}, at >> ${Math.log2(CLUSTER_LIST_W)}), 0).r), wp, n, isFlat);
+  // LIGHT-REACH: the far rows, in their own band of the grid (skip inside the near fade-in radius)
+  float wlNearCut = max(0.0, uWinFrame[0].w * ${f(WL_FADE_FROM)} - ${f(WL_LAMP_RANGE)});
+  vec3 wlEyeRel = wp - uWinFrame[0].xyz;
+  if (dot(wlEyeRel, wlEyeRel) >= wlNearCut * wlNearCut) {
+    highp uvec2 fcell = texelFetch(uClusterGrid, ivec2(tc.x + tc.y * ${CLUSTER_X}, zc + ${WL_FAR_GRID_ROW}), 0).rg;
+    int fcnt = int(fcell.y);
+    for (int j = 0; j < ${WL_FAR_MAX}; j++) {
+      if (j >= fcnt) break;
+      highp int at = ${WL_FAR_LIST_BASE} + int(fcell.x) + j;
+      acc += winRow(int(texelFetch(uClusterList, ivec2(at & ${CLUSTER_LIST_W - 1}, at >> ${Math.log2(CLUSTER_LIST_W)}), 0).r), wp, n, isFlat);
+    }
   }
   return acc;
 }

@@ -9553,6 +9553,7 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     if (mesh.wl && this._wlKind && !wire) this._wl.note(mesh, modelMatrix, texRemap, this._wlKind, this._wlNow);   // WL1: a window drawn is a window that lights
     if (!wire && !noShadow && this._casting) this._shadows.recordMesh(mesh, modelMatrix, texRemap, 1 - (this._dissolve ?? 1));   // EL2; AUDIT BAY A12: a fading ship's share of her shadow; AUDIT WAGON-HITCH B2: never a grown mesh's
     this._bindVao(wire ? wireMesh.vao : mesh.vao);
+    let _anyEmis = false, _emisDirty = mesh._evEmisGen !== this._texGen, _emisSubs = null;
     for (let smi = 0; smi < mesh.subMeshes.length; smi++) {
       const sm = mesh.subMeshes[smi];
       // EV2: the resolved textures cache on the sub-mesh, stamped with
@@ -9591,9 +9592,14 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
           if (sm._evCut) mesh._evAnyCut = true;   // the shadow replay draws this mesh's sub-meshes one by one, the cut ones cut
           sm._evGen = this._texGen;
           sm._evRemap = texRemap;
+          _emisDirty = true;
         }
       }
       if (!tex) continue;
+      if (_emisDirty && sm._evEmis && sm._evEmis !== this._blackTex && sm._evWin !== GLASS_INTERIOR) {
+        _anyEmis = true;
+        (_emisSubs ??= []).push(smi);
+      }
       // F49: an auto-emissive record's mask is its own albedo and wears
       // Color.white; only a window mask wears the window style.
       const emisColor = sm._evEmisWhite ? EMISSION_WHITE : this._windowEmission;
@@ -9612,6 +9618,11 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
         gl.drawElements(gl.TRIANGLES, sm.primitiveCount * 3, gl.UNSIGNED_INT, sm.startIndex * 4);
         this.stats.draws++;
       }
+    }
+    if (_emisDirty) {
+      mesh._evAnyEmis = _anyEmis;
+      mesh._evEmisSubs = _anyEmis ? _emisSubs : null;
+      mesh._evEmisGen = this._texGen;
     }
     if (this._rwModeUp > 0 || this._rwCutUp > 0) this._rwRest();   // RW1: no other draw on the mesh program inherits a window mode or a cutout
     // EV6: no trailing unbind - the sorted drawLists mean the next

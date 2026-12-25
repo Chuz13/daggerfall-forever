@@ -69,6 +69,13 @@ vec2 texelUV(vec2 wuv) {
   vec2 px = floor(uRect.xy + wuv * uRect.zw) + 0.5;
   return (px - uRect.xy) / uRect.zw;
 }
+vec3 worldFromDepth(vec2 uvIn, float d) {
+  vec2 uv = texelUV(uvIn);
+  float z = d * 2.0 - 1.0;
+  float vz = -uProjInfo.w / (z + uProjInfo.z);
+  vec2 ndc = uv * 2.0 - 1.0;
+  return uCamPos + uViewRot * vec3(ndc.x * (-vz) / uProjInfo.x, ndc.y * (-vz) / uProjInfo.y, vz);
+}
 vec3 viewAt(vec2 uvIn) {
   vec2 uv = texelUV(uvIn);
   float z = depthAt(uv) * 2.0 - 1.0;
@@ -103,20 +110,12 @@ float pudNoise(vec2 lt, int cell, uint salt) {
 vec3 sampleBlur(vec2 hitUV, float along) {
   vec2 base = (uRect.xy + hitUV * uRect.zw) / uCanvas;
   float rad = mix(${asF(WET_PROXY_BLUR0)}, ${asF(WET_PROXY_BLUR1)}, smoothstep(2.0, 22.0, along));
-  vec2 px = rad / vec2(textureSize(uFrame, 0));
-  vec3 c = texture(uFrame, base).rgb * 0.30;
-  c += texture(uFrame, base + vec2(px.x, 0.0)).rgb * 0.12;
-  c += texture(uFrame, base - vec2(px.x, 0.0)).rgb * 0.12;
-  c += texture(uFrame, base + vec2(0.0, px.y)).rgb * 0.12;
-  c += texture(uFrame, base - vec2(0.0, px.y)).rgb * 0.12;
-  c += texture(uFrame, base + px * 1.6).rgb * 0.055;
-  c += texture(uFrame, base - px * 1.6).rgb * 0.055;
-  c += texture(uFrame, base + vec2(px.x, -px.y) * 1.6).rgb * 0.055;
-  c += texture(uFrame, base + vec2(-px.x, px.y) * 1.6).rgb * 0.055;
-  c += texture(uFrame, base + vec2(px.x * 2.2, 0.0)).rgb * 0.025;
-  c += texture(uFrame, base - vec2(px.x * 2.2, 0.0)).rgb * 0.025;
-  c += texture(uFrame, base + vec2(0.0, px.y * 2.2)).rgb * 0.025;
-  c += texture(uFrame, base - vec2(0.0, px.y * 2.2)).rgb * 0.025;
+  vec2 px = (rad * 1.25) / vec2(textureSize(uFrame, 0));
+  vec3 c = texture(uFrame, base).rgb * 0.36;
+  c += texture(uFrame, base + px).rgb * 0.16;
+  c += texture(uFrame, base - px).rgb * 0.16;
+  c += texture(uFrame, base + vec2(px.x, -px.y)).rgb * 0.16;
+  c += texture(uFrame, base + vec2(-px.x, px.y)).rgb * 0.16;
   return c;
 }
 void main() {
@@ -125,7 +124,7 @@ void main() {
   if (wuv.x < 0.0 || wuv.x > 1.0 || wuv.y < 0.0 || wuv.y > 1.0) { outColor = vec4(0.0); return; }
   float d01 = depthAt(wuv);
   if (d01 >= 0.999) { outColor = vec4(0.0); return; }
-  vec3 wp = worldAt(wuv);
+  vec3 wp = worldFromDepth(wuv, d01);
   if (wp.y > uCamPos.y - ${asF(WET_PROXY_BELOW_EYE_M)}) { outColor = vec4(0.0); return; }
   float dist = length(uCamPos - wp);
   float distFade = smoothstep(${asF(WET_PROXY_FAR_M)}, ${asF(WET_PROXY_NEAR_M)}, dist);
@@ -164,8 +163,9 @@ void main() {
     vec2 uv = project(rayP);
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) continue;
     if (uv.y < wuv.y) continue;
-    if (depthAt(uv) >= 0.999) continue;
-    vec3 sceneW = worldAt(uv);
+    float sd = depthAt(uv);
+    if (sd >= 0.999) continue;
+    vec3 sceneW = worldFromDepth(uv, sd);
     if (sceneW.y < wp.y + ${asF(WET_PROXY_MIN_HIT_Y)}) continue;
     float err = length(sceneW - rayP);
     float conf = exp((-err * err) / max(2.0 * thick * thick, 1e-4));

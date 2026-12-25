@@ -2318,8 +2318,40 @@ export class AirPass {
     const L = f.pointLights,
       n = L ? L.length >> 2 : 0;
     const on = !!P.vol && this.volOn && n > 0 && f.scatter > 0 && !!sp;
-    this.stats.vol = on;
-    if (!on) {
+    let volN = 0;
+    if (on) {
+      const C = f.pointColors ?? this._ones;
+      const planes = spherePlanes(this._vp, this._volPlanes ?? (this._volPlanes = new Float32Array(24)));
+      if (!this._volLights || this._volLights.length < n * 4) this._volLights = new Float32Array(Math.max(48, n) * 4);
+      if (!this._volColors || this._volColors.length < n * 3) this._volColors = new Float32Array(Math.max(48, n) * 3);
+      if (!this._volCasterOf || this._volCasterOf.length < 48) this._volCasterOf = new Int32Array(48);
+      const vl = this._volLights, vc = this._volColors, vco = this._volCasterOf;
+      const srcCo = sp.casterOf;
+      vco.fill(-1);
+      for (let i = 0; i < n; i++) {
+        const lx = L[i * 4], ly = L[i * 4 + 1], lz = L[i * 4 + 2], lr = L[i * 4 + 3];
+        if (!(lr > 0)) continue;
+        let out = false;
+        for (let p = 0; p < 24; p += 4) {
+          if (planes[p] * lx + planes[p + 1] * ly + planes[p + 2] * lz + planes[p + 3] < -lr) {
+            out = true;
+            break;
+          }
+        }
+        if (out) continue;
+        vl[volN * 4] = lx;
+        vl[volN * 4 + 1] = ly;
+        vl[volN * 4 + 2] = lz;
+        vl[volN * 4 + 3] = lr;
+        vc[volN * 3] = C[i * 3];
+        vc[volN * 3 + 1] = C[i * 3 + 1];
+        vc[volN * 3 + 2] = C[i * 3 + 2];
+        if (srcCo && i < srcCo.length && volN < vco.length) vco[volN] = srcCo[i];
+        volN++;
+      }
+    }
+    this.stats.vol = on && volN > 0;
+    if (!this.stats.vol) {
       quad(P.box, T.volOut);
       gl.clearColor(0, 0, 0, 1);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -2341,9 +2373,9 @@ export class AirPass {
     R[7] = v[6];
     R[8] = v[10];
     gl.uniformMatrix3fv(P.vol.uViewRot, false, R);
-    gl.uniform4fv(P.vol.uPointLights, L);
-    gl.uniform3fv(P.vol.uPointColors, f.pointColors ?? this._ones.subarray(0, n * 3));
-    gl.uniform1i(P.vol.uPointCount, n);
+    gl.uniform4fv(P.vol.uPointLights, this._volLights.subarray(0, volN * 4));
+    gl.uniform3fv(P.vol.uPointColors, this._volColors.subarray(0, volN * 3));
+    gl.uniform1i(P.vol.uPointCount, volN);
     gl.uniform1f(P.vol.uScatter, f.scatter);
     gl.uniform1f(P.vol.uExposure, f.exposure ?? 1);
     if (P.vol.uTonemap) gl.uniform1f(P.vol.uTonemap, this.filmicGrading ? 1 : 0);
@@ -2352,6 +2384,7 @@ export class AirPass {
     gl.uniform1i(P.vol.uAdapt, 1); // the eye, a frame old (as the world shaders read it)
     gl.activeTexture(gl.TEXTURE0);
     sp.upload(P.vol.shadow); // the cube maps and the caster table, on their own units
+    if (P.vol.shadow?.casterOf) gl.uniform1iv(P.vol.shadow.casterOf, this._volCasterOf);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     // the blur: the jitter spread the steps over the ordered tile; the tile's average, by depth, gathers it (into volB)
     quad(P.volBlur, T.volB);
@@ -2391,8 +2424,12 @@ export class AirPass {
       if (r.kind === 0) {
         const mesh = r.mesh;
         if (!mesh?.vao || mesh._dead || !mesh.subMeshes?.length) continue;
+        if (mesh._evAnyEmis === false) continue;
         let vaoBound = false;
-        for (let k = 0; k < mesh.subMeshes.length; k++) {
+        const emisSubs = mesh._evEmisSubs;
+        const subLen = emisSubs ? emisSubs.length : mesh.subMeshes.length;
+        for (let _si = 0; _si < subLen; _si++) {
+          const k = emisSubs ? emisSubs[_si] : _si;
           const sm = mesh.subMeshes[k];
           const emis = sm._evEmis;
           if (!emis || emis === f.blackTex) continue; // nothing to bloom: the main pass resolved no mask, or the black one
