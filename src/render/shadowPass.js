@@ -555,6 +555,29 @@ const CUBE_FACES = Object.freeze([
   [[0, 0, 1], [0, -1, 0]], [[0, 0, -1], [0, -1, 0]],
 ]);
 
+const SQRT1_2 = Math.SQRT1_2;
+/** 6-bit mask of cube faces (+X -X +Y -Y +Z -Z) intersected by sphere (cx,cy,cz,r) relative to light (lx,ly,lz). */
+export function sphereFaceMask(cx, cy, cz, r, lx, ly, lz) {
+  const dx = cx - lx, dy = cy - ly, dz = cz - lz;
+  if (!(r >= 0) || dx * dx + dy * dy + dz * dz <= r * r) return FACES_ALL;
+  let mask = 0;
+  if (dx + r >= 0 && (dx - dy) * SQRT1_2 + r >= 0 && (dx + dy) * SQRT1_2 + r >= 0 && (dx - dz) * SQRT1_2 + r >= 0 && (dx + dz) * SQRT1_2 + r >= 0) mask |= 1;
+  if (-dx + r >= 0 && (-dx - dy) * SQRT1_2 + r >= 0 && (-dx + dy) * SQRT1_2 + r >= 0 && (-dx - dz) * SQRT1_2 + r >= 0 && (-dx + dz) * SQRT1_2 + r >= 0) mask |= 2;
+  if (dy + r >= 0 && (dy - dx) * SQRT1_2 + r >= 0 && (dy + dx) * SQRT1_2 + r >= 0 && (dy - dz) * SQRT1_2 + r >= 0 && (dy + dz) * SQRT1_2 + r >= 0) mask |= 4;
+  if (-dy + r >= 0 && (-dy - dx) * SQRT1_2 + r >= 0 && (-dy + dx) * SQRT1_2 + r >= 0 && (-dy - dz) * SQRT1_2 + r >= 0 && (-dy + dz) * SQRT1_2 + r >= 0) mask |= 8;
+  if (dz + r >= 0 && (dz - dx) * SQRT1_2 + r >= 0 && (dz + dx) * SQRT1_2 + r >= 0 && (dz - dy) * SQRT1_2 + r >= 0 && (dz + dy) * SQRT1_2 + r >= 0) mask |= 16;
+  if (-dz + r >= 0 && (-dz - dx) * SQRT1_2 + r >= 0 && (-dz + dx) * SQRT1_2 + r >= 0 && (-dz - dy) * SQRT1_2 + r >= 0 && (-dz + dy) * SQRT1_2 + r >= 0) mask |= 32;
+  return mask;
+}
+const PLAYER_LO_SNAP_EPS = 0.03;
+function samePlaceEps(a, ao, b, bo, eps) {
+  return Math.abs(a[ao] - b[bo]) <= eps && Math.abs(a[ao + 1] - b[bo + 1]) <= eps && Math.abs(a[ao + 2] - b[bo + 2]) <= eps;
+}
+const _bbKeyCmp = (a, b) => {
+  const ka = billboardKey(a), kb = billboardKey(b);
+  return ka < kb ? -1 : ka > kb ? 1 : 0;
+};
+
 /** The six face view-projections of a point light at `pos` reaching `far`.
  *  `out` is six Float32Array(16). */
 export function pointFaceMatrices(pos, far, out) {
@@ -1126,6 +1149,9 @@ export class ShadowPass {
     this._slotBodySig = new Int32Array(2 * SHADOW_POINT_CASTERS);  // AUDIT MWNPC16-18 A2: per slot, the bodies its live layers hold - (hash, count); count -1 when anything else was drawn
     this._bodySig = new Int32Array(2);                            // AUDIT MWNPC16-18 A2: _dynamicNear's answer for the bodies in a slot's reach
     this._faceDyn = new Uint8Array(6 * SHADOW_POINT_CASTERS).fill(1);   // PERF-FACE: per live face, 0 = it holds the cache and nothing else
+    this._slotDynMask = new Uint8Array(SHADOW_POINT_CASTERS);
+    this._dynFaceMask = 0;
+    this._bbSortBuf = [];
     this._slotSelf = new Uint8Array(SHADOW_POINT_CASTERS);        // DISC24-C: the live layers carry the player's own card
     // DISC15: THE LO TIER - allocated on the first room that asks (_ensureLo), grown by SHADOW_LO_STEP. Until then a
     // one-texel array stands on SHADOW_LO_UNIT: every lane program declares the sampler, and a shadow sampler must
@@ -1197,7 +1223,7 @@ export class ShadowPass {
     // cube (indices, in record order) and, of a billboard list, the flats that can (`bb`, a list a candidate) - with the
     // lanterns' (x, y, z, far, slack), per lantern the slot the record in hand holds in its list (-1: none yet), and
     // per lantern 1 while its lists hold a placed batch its quads have not been asked of (_candidateQuads)
-    this._cands = Array.from({ length: SHADOW_POINT_CASTERS }, () => ({ n: 0, hw: 0, rec: new Int32Array(64), bb: [] }));   // AUDIT 637 B4: `hw` the most slots filled since discard
+    this._cands = Array.from({ length: SHADOW_POINT_CASTERS }, () => ({ n: 0, hw: 0, rec: new Int32Array(64), bb: [], dynIdx: new Int32Array(32), dynN: 0 }));   // AUDIT 637 B4: `hw` the most slots filled since discard
     this._candOf = new Array(SHADOW_POINT_CASTERS).fill(null);
     this._candLim = new Float64Array(5 * SHADOW_POINT_CASTERS);
     this._playerCands = null;
@@ -1388,8 +1414,12 @@ export class ShadowPass {
       for (const b of r.batches) {
         if (!b) continue;
         const c = batchSphere(b, sp);
+        const wl = b._place ? Math.hypot(r.flatWind[0], r.flatWind[1]) : 0;
+        const law = b._place ? windfallLawOn(r.windfall) : false;
+        const rad = b._place ? quadRadius(r, wl, law, b) : 0;
         for (let k = 0; k < nC; k++) {
           if (!out[k] || (c && !cubeKeeps(lim, k, c[0], c[1], c[2], c[3]))) continue;
+          if (b._place && !placementsInCube(b, rad, lim[k * 5], lim[k * 5 + 1], lim[k * 5 + 2], lim[k * 5 + 3] + lim[k * 5 + 4])) continue;
           let j = open[k];
           if (j < 0) { j = add(k, i); open[k] = j; const bb = out[k].bb; if (bb[j]) bb[j].length = 0; else bb[j] = []; }
           out[k].bb[j].push(b);
@@ -1431,7 +1461,7 @@ export class ShadowPass {
       const o = j * 4;
       pos[0] = L[i * 4]; pos[1] = L[i * 4 + 1]; pos[2] = L[i * 4 + 2];
       const id = idOf(i);
-      const same = this._loBuilt[j] === 1 && (id !== NO_LIGHT_ID ? sid[j] === id : true) && samePlace(sl, o, pos, 0);
+      const same = this._loBuilt[j] === 1 && (id !== NO_LIGHT_ID ? sid[j] === id : true) && samePlaceEps(sl, o, pos, 0, PLAYER_LO_SNAP_EPS);
       farOf[p] = same ? heldShadowFar(sl[o + 3], L[i * 4 + 3]) : shadowFarFor(L[i * 4 + 3]);
     }
     const cands = count <= 4 ? this._playerLoCandidates(L, playerLo, farOf) : null;
@@ -1441,14 +1471,20 @@ export class ShadowPass {
       const o = j * 4;
       pos[0] = L[i * 4]; pos[1] = L[i * 4 + 1]; pos[2] = L[i * 4 + 2];
       const id = idOf(i);
-      const same = this._loBuilt[j] === 1 && (id !== NO_LIGHT_ID ? sid[j] === id : true) && samePlace(sl, o, pos, 0);
+      const same = this._loBuilt[j] === 1 && (id !== NO_LIGHT_ID ? sid[j] === id : true) && samePlaceEps(sl, o, pos, 0, PLAYER_LO_SNAP_EPS);
       const far = farOf[p];
       const cand = cands ? cands[p] : null;
-      const sig = this._staticSignature(pos, far);
-      const staticChanged = !same || sl[o + 3] !== far || this._loSlotSig[j * 2] !== sig[0] || this._loSlotSig[j * 2 + 1] !== sig[1];
-      const dynActive = anyDyn && this._dynamicNear(pos, far, f.isSpectral, false, cand) !== DYN_NONE;
-      if (staticChanged || dynActive) {
+      const farChanged = !same || sl[o + 3] !== far;
+      const sig = farChanged ? null : this._staticSignature(pos, far);
+      const sigUnprimed = !farChanged && this._loSlotSig[j * 2 + 1] === -1;
+      if (sigUnprimed) {
         this._loSlotSig[j * 2] = sig[0]; this._loSlotSig[j * 2 + 1] = sig[1];
+      }
+      const staticChanged = farChanged || (!sigUnprimed && (this._loSlotSig[j * 2] !== sig[0] || this._loSlotSig[j * 2 + 1] !== sig[1]));
+      const dynActive = !staticChanged && anyDyn && this._dynamicNear(pos, far, f.isSpectral, false, cand) !== DYN_NONE;
+      if (staticChanged || dynActive) {
+        if (sig) { this._loSlotSig[j * 2] = sig[0]; this._loSlotSig[j * 2 + 1] = sig[1]; }
+        else { this._loSlotSig[j * 2] = 0; this._loSlotSig[j * 2 + 1] = -1; }
         pointFaceMatrices(pos, far, this.faceVP);
         for (let face = 0; face < 6; face++) {
           gl.bindFramebuffer(gl.FRAMEBUFFER, this._loFbos[j * 6 + face]);
@@ -1940,7 +1976,7 @@ export class ShadowPass {
         return;
       }
       this.sunParams[3] = 0; this.pointParams.fill(0); this.shadowIndex.fill(-1); this.casterOf.fill(-1); this.casters = 0;
-      this.kind = null; this._hadMaps = false; this._slotLight.fill(NaN); this._slotId.fill(NO_LIGHT_ID); this._sunDrawn.fill(0); return;   // AUDIT 68 S17-far-cascade-shift: no sun map is held past a run that drew none
+      this.kind = null; this._hadMaps = false; this._slotLight.fill(NaN); this._slotId.fill(NO_LIGHT_ID); this._slotDynMask.fill(0); this._sunDrawn.fill(0); return;   // AUDIT 68 S17-far-cascade-shift: no sun map is held past a run that drew none
     }
     this._emptyRun = 0; this._hadMaps = true;
     if (this._bodyWanted) this._ensureBodyPrograms();   // MWNPC16: before the first replay binds its own
@@ -2110,7 +2146,7 @@ export class ShadowPass {
           if (mover) this.stats.moverFaces += 6;   // LIGHT-ID
           this._slotSelf[k] = selfWant;
         }
-        this._slotCached[k] = 0; this._slotLiveDyn[k] = 0; this._faceDyn.fill(1, k * 6, k * 6 + 6);   // PERF-FACE: no cache to be equal to
+        this._slotCached[k] = 0; this._slotLiveDyn[k] = 0; this._slotDynMask[k] = 0; this._faceDyn.fill(1, k * 6, k * 6 + 6);   // PERF-FACE: no cache to be equal to
         this._slotBodySig[k * 2 + 1] = -1;   // LIGHT-ID: the live layers hold everything in reach, never the bodies alone
       } else {
         // SC1: the static cache, drawn only when the light or the static set in its reach changed
@@ -2138,22 +2174,34 @@ export class ShadowPass {
         if (dynNear && (dueDyn || staticStale || !this._slotLiveDyn[k] || selfMoved)) {
           const cand = this._candFor(rank, L, casters, farOf);
           if (cand) this._candidateQuads(rank);   // PERF-SHADOW1 (a no-op when the static faces asked it above)
-          this._blitSlot(k, f.bindVao, staticStale ? FACES_ALL : this._dirtyFaces(k));   // CACHE-COPY: by a draw; PERF-FACE: only the faces that hold more than the cache
+          const newMask = this._dynFaceMask & FACES_ALL;
+          const prevMask = (staticStale || !this._slotLiveDyn[k] || selfMoved) ? FACES_ALL : this._slotDynMask[k];
+          const dirtyMask = prevMask | newMask;
+          this._blitSlot(k, f.bindVao, staticStale ? FACES_ALL : dirtyMask);   // CACHE-COPY: only faces that hold or held dynamics
           if (!matrices) pointFaceMatrices(pos, far, this.faceVP);
+          let dynFaceCount = 0;
           for (let face = 0; face < 6; face++) {
+            const bit = 1 << face;
+            if (!(newMask & bit)) {
+              if (dirtyMask & bit) this._faceDyn[k * 6 + face] = 0;
+              continue;
+            }
             gl.bindFramebuffer(gl.FRAMEBUFFER, this.pointFbos[k * 6 + face]);
             gl.viewport(0, 0, SHADOW_POINT_SIZE, SHADOW_POINT_SIZE);
             const drew = this.replay(f, this.faceVP[face], pos, false, 0, 0, REPLAY_DYNAMIC, selfCast, cand);
             this.stats.pointDraws += drew;
             this._faceDyn[k * 6 + face] = drew > 0 ? 1 : 0;   // PERF-FACE: a face no dynamic drew into is the cache again
+            dynFaceCount++;
           }
-          this.stats.facesDrawn += 6; this.stats.dynFaces += 6;
+          this.stats.facesDrawn += dynFaceCount; this.stats.dynFaces += dynFaceCount;
+          this._slotDynMask[k] = newMask;
           this._slotLiveDyn[k] = 1; this._slotSelf[k] = selfWant;
           this._slotBodySig[k * 2] = this._bodySig[0]; this._slotBodySig[k * 2 + 1] = dynNear === DYN_BODY ? this._bodySig[1] : -1;   // AUDIT MWNPC16-18 A2: what the live layers hold - a mover's never held
         } else if (staticStale || (!dynNear && this._slotLiveDyn[k])) {
           // a fresh cache, or the last walker gone: the live layers are the cache again
           this._blitSlot(k, f.bindVao, staticStale ? FACES_ALL : this._dirtyFaces(k));   // PERF-FACE: a face that holds the cache already is left
           this._faceDyn.fill(0, k * 6, k * 6 + 6);
+          this._slotDynMask[k] = 0;
           this._slotLiveDyn[k] = 0; this._slotSelf[k] = 0;
         }
       }
@@ -2163,7 +2211,7 @@ export class ShadowPass {
       this.shadowIndex[k] = i;
       if (i < SHADOW_CASTER_TABLE) this.casterOf[i] = k;
     }
-    for (let k = 0; k < SHADOW_POINT_CASTERS; k++) if (!taken[k]) { this._slotLight[k * 4] = NaN; this._slotId[k] = NO_LIGHT_ID; this._slotCached[k] = 0; this._slotLiveDyn[k] = 0; this._slotSelf[k] = 0; this._faceDyn.fill(1, k * 6, k * 6 + 6); }   // an emptied slot is drawn afresh when it is filled
+    for (let k = 0; k < SHADOW_POINT_CASTERS; k++) if (!taken[k]) { this._slotLight[k * 4] = NaN; this._slotId[k] = NO_LIGHT_ID; this._slotCached[k] = 0; this._slotLiveDyn[k] = 0; this._slotDynMask[k] = 0; this._slotSelf[k] = 0; this._faceDyn.fill(1, k * 6, k * 6 + 6); }   // an emptied slot is drawn afresh when it is filled
     this._selfHeld.set(this._selfNext); this._selfHeldN = selfN;   // AUDIT FLICKER P2
     this.stats.selfLamps = selfN;   // STEADY-BALANCE: how many lamps the card cast into, for the debug log
     const playerLo = this._playerLoIdx;
@@ -2348,7 +2396,7 @@ export class ShadowPass {
       const ok = SHADOW_TUNING.facePrepass !== false && Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z) && Number.isFinite(far);
       out[k] = ok ? this._cands[k] : null;
       quads[k] = 0;
-      if (ok) { this._cands[k].n = 0; live++; }
+      if (ok) { this._cands[k].n = 0; this._cands[k].dynN = 0; live++; }
     }
     for (let k = nC; k < out.length; k++) out[k] = null;
     if (!live) return out;
@@ -2361,7 +2409,12 @@ export class ShadowPass {
           const ck = out[k];
           if (ck && (!r.bounded || cubeKeeps(lim, k, sx, sy, sz, sr))) {
             if (ck.n === ck.rec.length) { const g = new Int32Array(ck.rec.length * 2); g.set(ck.rec); ck.rec = g; }
-            ck.rec[ck.n++] = i;
+            const j = ck.n++;
+            ck.rec[j] = i;
+            if (r.dynamic) {
+              if (ck.dynN === ck.dynIdx.length) { const g = new Int32Array(ck.dynIdx.length * 2); g.set(ck.dynIdx); ck.dynIdx = g; }
+              ck.dynIdx[ck.dynN++] = j;
+            }
           }
         }
         continue;
@@ -2382,6 +2435,10 @@ export class ShadowPass {
             if (ck.n === ck.rec.length) { const g = new Int32Array(ck.rec.length * 2); g.set(ck.rec); ck.rec = g; }
             j = ck.n++;
             ck.rec[j] = i;
+            if (r.dynamic) {
+              if (ck.dynN === ck.dynIdx.length) { const g = new Int32Array(ck.dynIdx.length * 2); g.set(ck.dynIdx); ck.dynIdx = g; }
+              ck.dynIdx[ck.dynN++] = j;
+            }
             open[k] = j;
             const bb = ck.bb;
             if (bb[j]) bb[j].length = 0; else bb[j] = [];
@@ -2443,6 +2500,14 @@ export class ShadowPass {
       w++;
     }
     cand.n = w;
+    let dn = 0;
+    for (let j = 0; j < w; j++) {
+      if (this.records[rec[j]].dynamic) {
+        if (dn === cand.dynIdx.length) { const g = new Int32Array(cand.dynIdx.length * 2); g.set(cand.dynIdx); cand.dynIdx = g; }
+        cand.dynIdx[dn++] = j;
+      }
+    }
+    cand.dynN = dn;
   }
   /** SC1: is any dynamic caster in the lantern's reach.
    *  AUDIT SC1: a dynamic the replay would not DRAW is no reason to replay - the first cut counted a moving flame
@@ -2450,6 +2515,7 @@ export class ShadowPass {
    *  faces at the cadence to draw nothing; the skips are the replay's own (its point-light arm, texel 0). */
   _dynamicNear(pos, far, isSpectral, self = true, cand = null) {
     let near = DYN_NONE;   // AUDIT REACH: a swaying flat alone is DYN_SWAY - the slow cadence; any mover is DYN_MOVER
+    this._dynFaceMask = 0;
     const bs = this._bodySig;   // AUDIT MWNPC16-18 A2: the bodies in reach, (hash, count)
     let bodies = 0;
     bs[0] = 0; bs[1] = 0;
@@ -2466,16 +2532,13 @@ export class ShadowPass {
           if (!b?._shDyn || !b.vao || b._dead || b.noShadow || b.castOnly || b.conceal) continue;   // MWNPC16: its body is the mover, its own record
           if (b.selfCard && !self) continue;   // DISC24-C: the player's own card is no reason to redraw a map it will not be drawn into
           if (b.archive === SHADOW_LIGHT_FLATS || SHADOW_NO_CAST_ARCHIVES.has(b.archive) || (b.size && b.size.h < SHADOW_FLAT_MIN_HEIGHT) || isSpectral(b.archive) || b.ghost) continue;
-          if (b._shSway && near === DYN_SWAY) continue;
+          if (b._shSway && near === DYN_SWAY && this._dynFaceMask === FACES_ALL) continue;
           const c = batchSphere(b, this._bSphere);   // AUDIT 68 S16-batch-sphere-dup
           if (c && !spheresTouch(c[0], c[1], c[2], c[3], pos[0], pos[1], pos[2], far)) continue;
-          // PERF-EXT1: a pixel-wide wood's sphere touches every lantern in its pixel, so it held every one on the sway's
-          // beat (six faces blitted and replayed every fourth frame) - asked of its trees, it holds only a lantern
-          // one of them stands by. The CUBE, not the far sphere: a face draws into its corners (pins: a quad at
-          // 22.3 of a 20 far, 17 along +X, still redraws the slot).
           if (b._place && !placementsInCube(b, quadRadius(r, wl, law, b), pos[0], pos[1], pos[2], far)) continue;
-          if (!b._shSway) return DYN_MOVER;
-          near = DYN_SWAY;
+          this._dynFaceMask |= (b._place || !c) ? FACES_ALL : sphereFaceMask(c[0], c[1], c[2], c[3], pos[0], pos[1], pos[2]);
+          if (!b._shSway) near = DYN_MOVER;
+          else if (near === DYN_NONE) near = DYN_SWAY;
         }
         continue;
       }
@@ -2483,7 +2546,8 @@ export class ShadowPass {
       const m = r.kind === REC_TERRAIN ? r.surface : r.mesh;
       if (!m?.vao || m._dead) continue;
       if (r.bounded && !spheresTouch(r.sphere[0], r.sphere[1], r.sphere[2], r.sphere[3], pos[0], pos[1], pos[2], far)) continue;
-      if (r.kind !== REC_CHAR || !r.body) return DYN_MOVER;   // a mesh, a voxel rig (EL7) - movers as ever
+      this._dynFaceMask |= r.bounded ? sphereFaceMask(r.sphere[0], r.sphere[1], r.sphere[2], r.sphere[3], pos[0], pos[1], pos[2]) : FACES_ALL;
+      if (r.kind !== REC_CHAR || !r.body) { near = DYN_MOVER; continue; }   // a mesh, a voxel rig (EL7) - movers as ever
       // AUDIT MWNPC16-18 A2: a Morrowind body - folded by its look, the answer DYN_BODY while nothing else moves
       bs[0] = foldSignature(bs[0], r.look); bodies++;
     }
@@ -2639,8 +2703,10 @@ export class ShadowPass {
     const use = (prog) => { if (bound !== prog) { gl.useProgram(prog.p); gl.uniformMatrix4fv(prog.proj, false, vp); gl.uniformMatrix4fv(prog.view, false, this._identityView); bound = prog; } };
     // PERF-SHADOW1: a lantern's face walks its candidates (_casterCandidates) - every record, and every flat of a list,
     // that this face could take, in their own order - and asks each the questions below exactly as before
-    const nRec = cand ? cand.n : this.count;
-    for (let j = 0; j < nRec; j++) {
+    const useDynIdx = filter === REPLAY_DYNAMIC && cand && cand.dynN != null;
+    const nRec = useDynIdx ? cand.dynN : cand ? cand.n : this.count;
+    for (let _step = 0; _step < nRec; _step++) {
+      const j = useDynIdx ? cand.dynIdx[_step] : _step;
       const r = this.records[cand ? cand.rec[j] : j];
       if (filter !== REPLAY_ALL && r.kind !== REC_BB && (filter === REPLAY_STATIC || filter === REPLAY_LO) === r.dynamic && !(filter === REPLAY_LO && r.kind === REC_CHAR && r.anchored)) continue;   // SC1: the static replay skips the movers, the dynamic one the still (DISC29-E: the lo tier's is a static one; AUDIT MWNPC16-18 A3: and a body that never walks, as a flat animating in place)
       if (r.kind !== REC_BB && !recordVisible(planes, r)) { this.stats.culled++; continue; }
@@ -2783,7 +2849,16 @@ export class ShadowPass {
         // Reset per record, beside the sway's and the texture's.
         let lastW = NaN, lastH = NaN, lastOx = NaN, lastOy = NaN, lastOz = NaN;
         const wl = Math.hypot(r.flatWind[0], r.flatWind[1]), law = windfallLawOn(r.windfall);   // PERF-EXT1: the record's wind, for its quads' lean; WINDFALL1: and whose law
-        for (const b of (cand ? cand.bb[j] : r.batches)) {
+        const rawBatches = cand ? cand.bb[j] : r.batches;
+        let walkBatches = rawBatches;
+        if (rawBatches.length > 4) {
+          const buf = this._bbSortBuf;
+          buf.length = rawBatches.length;
+          for (let bi = 0; bi < rawBatches.length; bi++) buf[bi] = rawBatches[bi];
+          buf.sort(_bbKeyCmp);
+          walkBatches = buf;
+        }
+        for (const b of walkBatches) {
           if (!b?.vao || b._dead || b.conceal || f.isSpectral(b.archive) || b.ghost) continue;   // a concealed foe and a ghost cast nothing (DEX2: a Spectral row's, foeLook.js)
           if (filter === REPLAY_LO ? (b._shDyn && !b._shAnim) : (filter !== REPLAY_ALL && (filter === REPLAY_STATIC) === !!b._shDyn)) continue;   // SC1: by the batch's own word; DISC29-E: the lo tier takes a flat that animates in place
           if (lightPos && b.archive === SHADOW_LIGHT_FLATS) continue;   // EL6: a flame is the lantern, not its occluder

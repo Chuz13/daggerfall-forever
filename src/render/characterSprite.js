@@ -225,7 +225,7 @@ const CROP_CORNERS = new Float64Array(24);
  * @returns {{ proj: Float32Array, pw: number, ph: number, texel: number, ndc: [number, number, number, number] } | null}
  */
 const CROP_MAT = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
-export function cropPicture(proj, view, { center, halfW, halfH }, texel, [W, H], padOf = () => 0, cap = Infinity) {
+export function cropPicture(proj, view, { center, halfW, halfH }, texel, [W, H], padOf = (_rows) => 0, cap = Infinity) {
   const pv = multiply(proj, view, CROP_PV);   // a frame's crowd measures every body: the scratch, not a matrix a body
   const near = proj[14] / (proj[10] - 1);   // a perspective's clip w is the distance ahead: the near plane is w = near
   const clip = CROP_CORNERS;   // the corners in clip space - x, y, w each, linear in the world, so an edge's crossing is too
@@ -270,7 +270,7 @@ export function cropPicture(proj, view, { center, halfW, halfH }, texel, [W, H],
   const sx = 2 / (nx1 - nx0), sy = 2 / (ny1 - ny0);
   CROP_MAT[0] = sx; CROP_MAT[5] = sy;
   CROP_MAT[12] = -(nx1 + nx0) / (nx1 - nx0); CROP_MAT[13] = -(ny1 + ny0) / (ny1 - ny0);
-  return { proj: multiply(CROP_MAT, proj), pw, ph, texel: t, ndc: [nx0, ny0, nx1, ny1] };
+  return { proj: multiply(CROP_MAT, proj), pw, ph, texel: t, ndc: /** @type {[number, number, number, number]} */ ([nx0, ny0, nx1, ny1]) };
 }
 
 /** BODY-CROP: the quad a cropped picture is laid on - the window's own rectangle of the screen, stood on the plane square
