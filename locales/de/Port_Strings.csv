@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Alle {n}/{n} gefunden — Tausch ergibt zufälliges 
 broker.coven.gotSecretAppa,Der Zirkel schmuggelt euch {name}.
 features.alchemyApparatus.title,Alchemie-Ausrüstung
 features.alchemyApparatus.note,"Fügt 5 Stufen von Mörser und Stößel, Alambik, Retorte und Kalzinator hinzu (bis zu legendären Werkzeugen). Der Trankmischer nutzt das beste jeder Art."
+features.dffOfflineMarket.title,Offline-Markt am Anschlagbrett
+features.dffOfflineMarket.note,"Simuliert Beute regionaler Abenteurer, Funde von Reisenden und Waren lokaler Handwerker gegen Gold mit Kurierlieferung in Spielzeit."
+features.dffOfflineMarket.off,Aus
+features.dffOfflineMarket.standard,Standard
+features.dffOfflineMarket.abundant,Reichlich
+features.dffOfflineMarketReach.title,Kurierreichweite des Marktes
+features.dffOfflineMarketReach.note,Ob Offline-Anschlagbretter nur Waren der aktuellen Region oder auch aus Nachbarregionen per Kurier anzeigen.
+features.dffOfflineMarketReach.region,Nur aktuelle Region
+features.dffOfflineMarketReach.neighbors,Region & Nachbarn
+notice.tab.market,Markt
+market.offline.wayfarerOrigin,Durchreisender
+market.offline.courierArrived,Ein Kurier hat {name} geliefert.
+market.offline.gone,Dieses Angebot hängt nicht mehr am Brett.
+market.offline.noGold,Ihr habt nicht genug Gold für diesen Kauf und die Kuriergebühr.
+market.offline.here,hier
+market.offline.etaHours,"{hours, number} Std."
+market.offline.etaDays,"{days, number} Tg."
+market.offline.endingSoon,endet bald
+market.offline.daysLeft,"noch {days, number} Tg."
+market.offline.boughtHere,{name} für {total} gekauft.
+market.offline.boughtCourier,{name} für {total} gekauft. Kurier trifft in {eta} ein.
+market.offline.reachHere,Aktuelle Region
+market.offline.reachNeighbors,"Region & {count, number} Nachbarn"
+market.offline.wallet,Euer Gold (Beutel & Bank): {gold}
+market.offline.viewGoods,Waren
+market.offline.viewCrafted,Handwerk
+market.offline.viewMaterials,Materialien
+market.offline.viewHistory,Verlauf
+market.offline.onTheRoad,Unterwegs
+market.offline.arriving,trifft gleich ein
+market.offline.inTransitEta,noch {eta}
+market.offline.search,Suchen
+market.offline.buy,Kaufen
+market.offline.regional,regionale Spezialität
+market.offline.mastersWork,Meisterarbeit
+market.offline.noHistory,Noch keine Marktpreise verzeichnet.
+market.offline.recentTrades,Letzte Käufe
+market.offline.empty,Keine Waren entsprechen Euren Filtern an diesem Brett.

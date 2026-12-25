@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,已收集全部 {n}/{n} — 兑换随机重复器具
 broker.coven.gotSecretAppa,集会暗中交给你：{name}。
 features.alchemyApparatus.title,炼金器具
 features.alchemyApparatus.note,增加5个等级的研钵和杵、蒸馏器、曲颈瓶与煅烧炉（最高至传说秘传大师）。自动使用背包或马车中最好的同类器具。
+features.dffOfflineMarket.title,离线布告栏集市
+features.dffOfflineMarket.note,以金币模拟区域冒险者战利品、旅人收获与本地工匠货物，并提供按游戏时间计算的信使送达。
+features.dffOfflineMarket.off,关闭
+features.dffOfflineMarket.standard,标准
+features.dffOfflineMarket.abundant,充裕
+features.dffOfflineMarketReach.title,集市信使范围
+features.dffOfflineMarketReach.note,决定离线布告栏仅显示当前区域的货物，还是同时包含由信使送达的邻近区域货物。
+features.dffOfflineMarketReach.region,仅当前区域
+features.dffOfflineMarketReach.neighbors,区域及邻近区域
+notice.tab.market,集市
+market.offline.wayfarerOrigin,过路旅人
+market.offline.courierArrived,信使已送达 {name}。
+market.offline.gone,该挂单已从布告栏撤下。
+market.offline.noGold,你的金币不足以支付此次购买与信使费用。
+market.offline.here,本地
+market.offline.etaHours,"{hours, number}小时"
+market.offline.etaDays,"{days, number}天"
+market.offline.endingSoon,即将下架
+market.offline.daysLeft,"剩余{days, number}天"
+market.offline.boughtHere,已花费 {total} 购入 {name}。
+market.offline.boughtCourier,已花费 {total} 购入 {name}。信使将在 {eta} 后送达。
+market.offline.reachHere,当前区域
+market.offline.reachNeighbors,"区域及 {count, number} 个邻区"
+market.offline.wallet,你的金币（随身与银行）：{gold}
+market.offline.viewGoods,战利品
+market.offline.viewCrafted,打造
+market.offline.viewMaterials,材料
+market.offline.viewHistory,历史
+market.offline.onTheRoad,运送中
+market.offline.arriving,即将送达
+market.offline.inTransitEta,剩余 {eta}
+market.offline.search,搜索
+market.offline.buy,购买
+market.offline.regional,本地特产
+market.offline.mastersWork,大师杰作
+market.offline.noHistory,暂无记录的集市价格。
+market.offline.recentTrades,最近购买
+market.offline.empty,布告栏上没有符合筛选条件的货物。

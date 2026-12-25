@@ -568,6 +568,21 @@ export function runMagicRounds({ entity, fromMinute, toMinute, sinks, rolls = Ma
  *  the world's clock and the character's are one; online the WORLD's half over the world's window and the character's
  *  OWN over theirs. */
 export const DAY_ARMS = Object.freeze({ all: 'all', world: 'world', own: 'own' });
+let _minuteTickHooks = null;
+
+/**
+ * Registers a lightweight callback invoked on each classic game-minute tick.
+ * Callers should guard heavy work with an O(1) fast-path check.
+ * @param {(gameMinute: number) => void} fn
+ * @returns {() => void} unsubscribe callback
+ */
+export function registerMinuteTickHook(fn) {
+  if (typeof fn !== 'function') return () => {};
+  if (!_minuteTickHooks) _minuteTickHooks = new Set();
+  _minuteTickHooks.add(fn);
+  return () => { _minuteTickHooks?.delete(fn); };
+}
+
 export function runDayChange({ entity, lastMinutes, nowMinutes, rolls = Math.random, say = () => {}, arms = DAY_ARMS.all } = {}) {
   const none = { daysPast: 0, loanReminders: [], loanDefaults: [] };
   if (!entity) return none;
@@ -968,6 +983,12 @@ function tickPlayerMinutesOnce({
     // the fatigue line above), which is the point: sleeping through
     // your conjured armour's expiry has to lose you the armour.
     removeExpiredItems(entity, Math.floor(next));
+    if (_minuteTickHooks && _minuteTickHooks.size > 0) {
+      const m = Math.floor(next);
+      for (const hook of _minuteTickHooks) {
+        try { hook(m); } catch { /* minute hooks must never break worldTick */ }
+      }
+    }
   }
 
   // T1 - EnablePlayerTorch.Update, and it sits OUTSIDE the per-minute

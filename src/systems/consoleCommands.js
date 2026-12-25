@@ -111,6 +111,21 @@ import {
 import { isNonDisguiseNecroSpell } from './necromancy/necromanticSpells.js';
 import { ENEMY_BASICS } from '../characters/enemy/enemyBasics.js';
 import {
+  OFFLINE_MARKET_TUNING,
+  setOfflineMarketTuning,
+  resetOfflineMarketTuning,
+} from './offlineMarket/offlineMarketConfig.js';
+import {
+  ensureRegionMarketPopulated,
+  getOfflineMarketStatus,
+  simulateOfflineMarketDays,
+  clearOfflineMarketListings,
+  forceDeliverAllOfflineMarket,
+} from './offlineMarket/offlineMarketStore.js';
+import { rarityOf } from './loot/lootRarity.js';
+import { itemMetalTier } from './offlineMarket/offlineMarketPricing.js';
+import { isMasterWork } from '../net/masterLaw.js';
+import {
   APOTHEOSIS_QUEST_STEPS,
   APOTHEOSIS_SOURCES,
   APOTHEOSIS_STAGES,
@@ -3141,6 +3156,7 @@ registerCommand(
   'chapters <status|turn|season|set|merit|event|shut|duty|seat|focus|patron|heraldry|stipend|buy|commissions|overview|give|raid|history>',
   (args = []) => {
     const sub = String(args[0] || 'status').toLowerCase();
+    const ctx = getDebugSceneContext();
     const wm = worldMinutes();
     const curReg = defaultRegion();
     const regName = (r) => REGION_NAMES[r] ?? `Region ${r}`;
@@ -3450,6 +3466,127 @@ registerCommand(
   },
 );
 registerCommand('profession', 'Manage offline professions: profession <list|set|addxp>', 'profession <subcommand>', handleProfCommand);
+
+registerCommand(
+  'market',
+  'Offline Notice Board Market: market <status|list|sim|restock|tune|deliver|clear>',
+  'market <status|list|sim|restock|tune|deliver|clear>',
+  (args = []) => {
+    const sub = String(args[0] || 'status').toLowerCase();
+    const ctx = getDebugSceneContext();
+    const wm = worldMinutes();
+    const curReg = defaultRegion();
+    const regName = (r) => REGION_NAMES[r] ?? `Region ${r}`;
+    const parseReg = (v) => {
+      if (v == null || v === '') return curReg;
+      const n = parseInt(v, 10);
+      return Number.isInteger(n) && n >= 0 && n <= 70 ? n : curReg;
+    };
+
+    if (sub === 'status') {
+      const r = parseReg(args[1]);
+      ensureRegionMarketPopulated(r, wm, { maps: ctx?.maps ?? null });
+      const st = getOfflineMarketStatus(r, wm);
+      return [
+        `<b>Offline Market Status (${regName(r)} #${r})</b>`,
+        `Active: ${st.active ? 'YES' : 'NO'} | Reach: ${st.reach} (${st.regions.length} regions) | Density: ${st.density}x`,
+        `Goods: ${st.counts.goods} (Daedric: ${st.counts.daedric}, Legendary: ${st.counts.legendary}, Exalted: ${st.counts.exalted})`,
+        `Crafted: ${st.counts.crafted} (Master's Work: ${st.counts.mastersWork}, Cook: ${st.counts.cooks}, Mason: ${st.counts.masons})`,
+        `Materials: ${st.counts.materials} | In-transit couriers: ${st.counts.inTransit}`,
+      ].join('\n');
+    }
+
+    if (sub === 'list') {
+      const kind = String(args[1] || 'goods').toLowerCase();
+      const r = parseReg(args[2]);
+      ensureRegionMarketPopulated(r, wm, { maps: ctx?.maps ?? null });
+      const st = getOfflineMarketStatus(r, wm);
+      const rows = kind === 'crafted' ? st.crafted : kind === 'materials' ? st.materials : st.goods;
+      if (!rows.length) return `No ${kind} listed in ${regName(r)} (+ neighbors).`;
+      return rows
+        .slice()
+        .sort((a, b) => b.price - a.price)
+        .slice(0, 15)
+        .map((l) => {
+          const days = Math.max(0, Math.ceil((l.expiresAtMin - wm) / 1440));
+          if (l.kind === 'material') {
+            return `[${regName(l.region)}] ${l.material} x${l.units} — ${l.price}g ea (${l.sellerName}, ${days}d)`;
+          }
+          const tag = isMasterWork(l.item) ? "Master's Work" : rarityOf(l.item);
+          const metal = itemMetalTier(l.item);
+          return `[${regName(l.region)}] ${l.item?.name || l.recipeId} (${tag}${metal >= 9 ? '/Daedric' : ''}) — ${l.price.toLocaleString('en-US')}g (${l.sellerName}, ${days}d)`;
+        })
+        .join('\n');
+    }
+
+    if (sub === 'sim') {
+      const days = Math.max(1, Math.min(365, parseInt(args[1], 10) || 30));
+      const r = parseReg(args[2]);
+      const res = simulateOfflineMarketDays(days, r, wm, { maps: ctx?.maps ?? null, playerEntity });
+      const lines = [
+        `<b>Simulated ${res.days} days for ${regName(r)} (${res.regions.length} regions)</b>`,
+        `Goods: ${res.counts.goods} (Daedric: ${res.counts.daedric}, Legendary: ${res.counts.legendary}, Exalted: ${res.counts.exalted})`,
+        `Crafted: ${res.counts.crafted} (Master's Work: ${res.counts.mastersWork}, Cook: ${res.counts.cooks}, Mason: ${res.counts.masons})`,
+        `Materials: ${res.counts.materials}`,
+        `Gear prices: min ${res.prices.min.toLocaleString('en-US')}g | median ${res.prices.median.toLocaleString('en-US')}g | max ${res.prices.max.toLocaleString('en-US')}g`,
+      ];
+      if (res.top5.length) {
+        lines.push('<b>Top 5 listings:</b>');
+        for (const t5 of res.top5) {
+          lines.push(`- ${t5.name} [${t5.kind}/${t5.rarity}] — ${t5.price.toLocaleString('en-US')}g (${t5.seller})`);
+        }
+      }
+      return lines.join('\n');
+    }
+
+    if (sub === 'restock') {
+      const r = parseReg(args[1]);
+      const st = getOfflineMarketStatus(r, wm);
+      for (const reg of st.regions) {
+        ensureRegionMarketPopulated(reg, wm, { maps: ctx?.maps ?? null, force: true });
+      }
+      return `Restocked ${st.regions.length} region(s) around ${regName(r)}.`;
+    }
+
+    if (sub === 'tune') {
+      const key = args[1];
+      if (!key) {
+        return Object.entries(OFFLINE_MARKET_TUNING)
+          .map(([k, v]) => `${k} = ${v}`)
+          .join('\n');
+      }
+      if (key === 'reset') {
+        resetOfflineMarketTuning();
+        return 'Offline market tuning reset to defaults.';
+      }
+      if (args[2] == null) {
+        return Object.hasOwn(OFFLINE_MARKET_TUNING, key)
+          ? `${key} = ${OFFLINE_MARKET_TUNING[key]}`
+          : `Unknown tuning key "${key}".`;
+      }
+      const res = setOfflineMarketTuning(key, Number(args[2]));
+      return res.ok ? `Set ${res.key} = ${res.value}` : res.error;
+    }
+
+    if (sub === 'deliver') {
+      const n = forceDeliverAllOfflineMarket(wm, {
+        playerEntity,
+        creditStore: creditOfflineStore,
+        say: (msg) => ctx?.say?.(msg),
+        saveSoon: ctx?.saveSoon ?? null,
+      });
+      return `Delivered ${n} in-transit courier order(s).`;
+    }
+
+    if (sub === 'clear') {
+      const r = args[1] != null ? parseReg(args[1]) : null;
+      clearOfflineMarketListings(r);
+      return r == null ? 'Cleared all offline market listings.' : `Cleared listings in ${regName(r)}.`;
+    }
+
+    return 'Usage: market <status|list|sim|restock|tune|deliver|clear>';
+  },
+);
 
 registerCommand(
   'addmats',

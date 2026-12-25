@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Kaikki {n}/{n} löydetty — vaihto antaa kaksoiskap
 broker.coven.gotSecretAppa,Noitapiiri salakuljettaa sinulle: {name}.
 features.alchemyApparatus.title,Alkemiavälineet
 features.alchemyApparatus.note,"Lisää 5 tasoa huhmareesta, tislauskolvista, retortista ja kalsinaattorista (legendaarisiin välineisiin asti). Käyttää parasta lajistaan repussa tai vaunuissa."
+features.dffOfflineMarket.title,Offline-ilmoitustaulumarkkinat
+features.dffOfflineMarket.note,"Simuloi alueellisten seikkailijoiden saalista, kulkijoiden löytöjä ja paikallisten käsityöläisten tuotteita kullasta peliajan kuriiritoimituksella."
+features.dffOfflineMarket.off,Pois
+features.dffOfflineMarket.standard,Normaali
+features.dffOfflineMarket.abundant,Runsas
+features.dffOfflineMarketReach.title,Kuriirien toimitusmatka
+features.dffOfflineMarketReach.note,Näyttävätkö offline-ilmoitustaulut vain nykyisen alueen vai myös naapurialueiden kuriirilla toimitettavia tavaroita.
+features.dffOfflineMarketReach.region,Vain nykyinen alue
+features.dffOfflineMarketReach.neighbors,Alue ja naapurit
+notice.tab.market,Markkinat
+market.offline.wayfarerOrigin,Ohikulkija
+market.offline.courierArrived,Kuriiri toimitti kohteen {name}.
+market.offline.gone,Tätä ilmoitusta ei ole enää taululla.
+market.offline.noGold,Kultasi ei riitä ostokseen ja kuriirimaksuun.
+market.offline.here,täällä
+market.offline.etaHours,"{hours, number} t"
+market.offline.etaDays,"{days, number} pv"
+market.offline.endingSoon,päättyy pian
+market.offline.daysLeft,"{days, number} pv jäljellä"
+market.offline.boughtHere,Ostettu {name} hintaan {total}.
+market.offline.boughtCourier,Ostettu {name} hintaan {total}. Kuriiri saapuu ajassa {eta}.
+market.offline.reachHere,Nykyinen alue
+market.offline.reachNeighbors,"Alue ja {count, number} naapuria"
+market.offline.wallet,Kultasi (kukkaro ja pankki): {gold}
+market.offline.viewGoods,Tavarat
+market.offline.viewCrafted,Käsityöt
+market.offline.viewMaterials,Materiaalit
+market.offline.viewHistory,Historia
+market.offline.onTheRoad,Matkalla
+market.offline.arriving,saapuu nyt
+market.offline.inTransitEta,{eta} jäljellä
+market.offline.search,Haku
+market.offline.buy,Osta
+market.offline.regional,paikallinen erikoisuus
+market.offline.mastersWork,Mestarin työ
+market.offline.noHistory,Markkinahintoja ei ole vielä kirjattu.
+market.offline.recentTrades,Viimeisimmät ostokset
+market.offline.empty,Mikään tavara ei vastaa suodattimiasi.

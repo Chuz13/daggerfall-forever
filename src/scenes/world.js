@@ -1054,8 +1054,10 @@ import {
 } from '../systems/riskHotspots.js';
 import { PERMANENT_HOTSPOTS } from '../systems/riskHotspotsData.js';
 import { registerRoadIntelHotspotHook } from '../systems/living/travelDirector.js';
-import { isOfflineProfessionsActive, createOfflineProfBook, grantOfflineTrackXp } from '../systems/offlineProfessions.js';
+import { isOfflineProfessionsActive, createOfflineProfBook, grantOfflineTrackXp, creditOfflineStore } from '../systems/offlineProfessions.js';
 import { isOfflineChaptersActive, createOfflineNoticeBook, createOfflineChapterSheet, backOfflineChapterSide, onOfflineChaptersReset, onOfflineChaptersChanged, recordOfflineDuty, offlineGameDay, OFFLINE_PATRON_GUILD_ID, offlineSeatRankHere, setOfflineChapterFocus, sponsorOfflineChapterPatron, claimOfflineChapterStipend, offlineHallOfRecordsData, offlineSupplierUnitGold, buyOfflineSupplierStock, offlineRegionCommissions, deliverOfflineCommission, getOfflineMyChaptersOverview, setOfflineChapterHeraldry, witnessOfflineRegionHalls } from '../systems/offlineChapters.js';
+import { isOfflineMarketActive } from '../systems/offlineMarket/offlineMarketConfig.js';
+import { bindOfflineMarketRuntime, pollOfflineMarketDeliveries, hasInTransitOfflineDeliveries, getOfflineMarketStatus } from '../systems/offlineMarket/offlineMarketStore.js';
 import { awardAlchemyProgression, alchemyProgressionMode } from '../systems/alchemy/alchemyEngine.js';
 import { starsFor } from '../net/firmament/firmamentLaw.js';   // FIRM1: the Stars a Renown level brings, said with it
 import { withoutFirmament } from '../systems/firmamentPowers.js';   // FIRM1: a strike or a spell at a player - a duel's, a siege's, the Wrothgarian zone's - is rolled with the sky off
@@ -19408,6 +19410,14 @@ export async function bootWorld(canvas, renderer, params, status) {
         townTalk.say(stip.message);
         saveSoon?.changed?.();
       }
+      if (hasInTransitOfflineDeliveries()) {
+        pollOfflineMarketDeliveries(worldMinutes(), {
+          playerEntity,
+          creditStore: creditOfflineStore,
+          say: (text) => chatNotice(text),
+          saveSoon,
+        });
+      }
     }
     const px = playerTravelPixel();
     const key = `${px.x},${px.y}`;
@@ -29426,6 +29436,14 @@ export async function bootWorld(canvas, renderer, params, status) {
   // settles it is asked (the town's board is read on arrival anyway, for the count over it).
   // CRAFT-WRITS (bible/06-Systems/Professions-Arc.md section 49): the Work tab's crafting writs, their goods out of the pack and the record
   onOfflineChaptersReset(() => profBook?.forgetWrits?.());
+  if (!params.has('online')) {
+    bindOfflineMarketRuntime({
+      playerEntity,
+      creditStore: creditOfflineStore,
+      say: (text) => chatNotice(text),
+      saveSoon,
+    });
+  }
   onOfflineChaptersChanged(() => {
     profBook?.forgetWrits?.();
     chapterBanners?.invalidate?.();
@@ -29569,6 +29587,35 @@ export async function bootWorld(canvas, renderer, params, status) {
           }
         : null,
       market: isOffChap ? null : market,
+      offlineMarket: isOffChap && isOfflineMarketActive() && Number.isInteger(region)
+        ? {
+            region,
+            regionName: REGION_NAMES[region] ?? 'the region',
+            townName: town.name ?? '',
+            townPixel: Number.isFinite(town.px) && Number.isFinite(town.py) ? [town.px, town.py] : null,
+            hubs: marketHubs(),
+            worldMinutes: () => worldMinutes(),
+            playerEntity,
+            wallet: (r) => {
+              playerEntity.bankAccounts ??= createBankAccounts(BANK_REGION_COUNT);
+              const account = playerEntity.bankAccounts[goldRegion(playerEntity.bankAccounts, r)] ?? null;
+              return {
+                gold: () => totalGoldAmount(playerEntity) + Math.max(0, account?.accountGold ?? 0),
+                pay: (n) => payUndoable(playerEntity, n, account),
+              };
+            },
+            creditStore: creditOfflineStore,
+            name: (k) => materialLabel(k),
+            countName: materialCountLabel,
+            regionNameOf: (r) => REGION_NAMES[r] ?? 'another region',
+            picture: (k, wake) => materialPicture(k, { onReady: wake }),
+            itemPicture: (it, wake, box) => itemPicture(it, { onReady: wake, box }),
+            maps,
+            saveSoon,
+            say: (text) => chatNotice(text),
+            inTransitCount: () => getOfflineMarketStatus(region, worldMinutes()).counts.inTransit,
+          }
+        : null,
       vendors: isOffChap ? null : (market ? vendorBoardHost(region) : null),   // HOME-VENDOR: the region's traders, searched, a waypoint set on one
       guilds: isOffChap ? false : true,   // GUILD1e: the Guilds tab - the town's recruitment posters, and the reader's own guild's board
       seatBattle: (st, f) => siegeEnter(st, f), seatRoyal: (st, r, w) => royalEnter(st, r, w), seatRecords: (st) => openRecordsFromBoard(st), seat: isOffChap ? null : (seatAt ? { seat: seatAt, book: seatBook, nameOf: (k) => seatAtMapId(townSeats, k)?.name ?? null, port: coastalAt(town.px, town.py, seaPixel, csaIsPortTown(town.px, town.py)), countName: materialCountLabel } : null),   // SEAT1b: a seat town's standings   // SEAT2a part four: the battle's door

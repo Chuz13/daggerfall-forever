@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Todos {n}/{n} encontrados — gera uma duplicata ale
 broker.coven.gotSecretAppa,O coven contrabandeia para você: {name}.
 features.alchemyApparatus.title,Aparatos de Alquimia
 features.alchemyApparatus.note,"Adiciona 5 níveis de almofariz, alambique, retorta e calcinador (até ferramentas lendárias). Usa o melhor de cada tipo na mochila ou carroça."
+features.dffOfflineMarket.title,Mercado do quadro offline
+features.dffOfflineMarket.note,"Simula espólios de aventureiros regionais, achados de viajantes e mercadorias de artesãos locais por ouro, com entrega por mensageiro em tempo de jogo."
+features.dffOfflineMarket.off,Desligado
+features.dffOfflineMarket.standard,Padrão
+features.dffOfflineMarket.abundant,Abundante
+features.dffOfflineMarketReach.title,Alcance dos mensageiros
+features.dffOfflineMarketReach.note,Define se os quadros offline listam itens apenas da região atual ou também de regiões vizinhas entregues por mensageiro.
+features.dffOfflineMarketReach.region,Apenas região atual
+features.dffOfflineMarketReach.neighbors,Região e vizinhas
+notice.tab.market,Mercado
+market.offline.wayfarerOrigin,Viajante de passagem
+market.offline.courierArrived,Um mensageiro entregou {name}.
+market.offline.gone,Esse anúncio não está mais no quadro.
+market.offline.noGold,Você não tem ouro suficiente para esta compra e a taxa do mensageiro.
+market.offline.here,aqui
+market.offline.etaHours,"{hours, number} h"
+market.offline.etaDays,"{days, number} d"
+market.offline.endingSoon,acabando
+market.offline.daysLeft,"{days, number} d rest."
+market.offline.boughtHere,Comprou {name} por {total}.
+market.offline.boughtCourier,Comprou {name} por {total}. O mensageiro chega em {eta}.
+market.offline.reachHere,Região atual
+market.offline.reachNeighbors,"Região e {count, number} vizinhas"
+market.offline.wallet,Seu ouro (bolsa e banco): {gold}
+market.offline.viewGoods,Bens
+market.offline.viewCrafted,Artesanato
+market.offline.viewMaterials,Materiais
+market.offline.viewHistory,Histórico
+market.offline.onTheRoad,A caminho
+market.offline.arriving,chegando agora
+market.offline.inTransitEta,{eta} rest.
+market.offline.search,Buscar
+market.offline.buy,Comprar
+market.offline.regional,especialidade local
+market.offline.mastersWork,Obra do mestre
+market.offline.noHistory,Nenhum preço registrado ainda.
+market.offline.recentTrades,Compras recentes
+market.offline.empty,Nenhuma mercadoria corresponde aos seus filtros.

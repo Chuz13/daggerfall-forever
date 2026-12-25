@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Nalezeny všechny {n}/{n} — výměna dá náhodný
 broker.coven.gotSecretAppa,Sabat vám tajně předá: {name}.
 features.alchemyApparatus.title,Alchymistické přístroje
 features.alchemyApparatus.note,"Přidává 5 stupňů hmoždíře, alembiku, retorty a kalcinátoru (až po legendární nástroje). Používá nejlepší z batohu nebo vozu."
+features.dffOfflineMarket.title,Offline trh na vývěsce
+features.dffOfflineMarket.note,"Simuluje kořist regionálních dobrodruhů, nálezy poutníků a zboží místních řemeslníků za zlato s doručením kurýrem v herním čase."
+features.dffOfflineMarket.off,Vyp.
+features.dffOfflineMarket.standard,Standardní
+features.dffOfflineMarket.abundant,Hojný
+features.dffOfflineMarketReach.title,Dosah kurýrů trhu
+features.dffOfflineMarketReach.note,"Zda offline vývěsky nabízejí zboží jen z aktuálního regionu, nebo i ze sousedních regionů s doručením kurýrem."
+features.dffOfflineMarketReach.region,Pouze aktuální region
+features.dffOfflineMarketReach.neighbors,Region a sousedé
+notice.tab.market,Trh
+market.offline.wayfarerOrigin,Projíždějící poutník
+market.offline.courierArrived,Kurýr doručil {name}.
+market.offline.gone,Tato nabídka již na vývěsce není.
+market.offline.noGold,Nemáte dostatek zlata na nákup a poplatek za kurýra.
+market.offline.here,zde
+market.offline.etaHours,"{hours, number} h"
+market.offline.etaDays,"{days, number} d"
+market.offline.endingSoon,brzy končí
+market.offline.daysLeft,"zbývá {days, number} d"
+market.offline.boughtHere,Zakoupeno {name} za {total}.
+market.offline.boughtCourier,Zakoupeno {name} za {total}. Kurýr dorazí za {eta}.
+market.offline.reachHere,Aktuální region
+market.offline.reachNeighbors,"Region a {count, number} sousedé"
+market.offline.wallet,Vaše zlato (měšec a banka): {gold}
+market.offline.viewGoods,Zboží
+market.offline.viewCrafted,Výrobky
+market.offline.viewMaterials,Materiály
+market.offline.viewHistory,Historie
+market.offline.onTheRoad,Na cestě
+market.offline.arriving,právě doráží
+market.offline.inTransitEta,zbývá {eta}
+market.offline.search,Hledat
+market.offline.buy,Koupit
+market.offline.regional,místní specialita
+market.offline.mastersWork,Mistrovské dílo
+market.offline.noHistory,Zatím nebyly zaznamenány žádné ceny.
+market.offline.recentTrades,Nedávné nákupy
+market.offline.empty,Vašim filtrům na této vývěsce neodpovídá žádné zboží.

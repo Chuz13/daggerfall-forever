@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Toate {n}/{n} găsite — oferă un duplicat aleator
 broker.coven.gotSecretAppa,Covenul îți strecoară în secret: {name}.
 features.alchemyApparatus.title,Aparatură alchimică
 features.alchemyApparatus.note,"Adaugă 5 niveluri de mojar, alambic, retortă și calcinator (până la unelte legendare). Folosește cele mai bune din rucsac sau căruță."
+features.dffOfflineMarket.title,Piața panoului offline
+features.dffOfflineMarket.note,"Simulează prada aventurierilor regionali, găselnițele călătorilor și bunurile meșteșugarilor locali pe aur, cu livrare prin curier în timp de joc."
+features.dffOfflineMarket.off,Oprit
+features.dffOfflineMarket.standard,Standard
+features.dffOfflineMarket.abundant,Abundent
+features.dffOfflineMarketReach.title,Raza curierilor pieței
+features.dffOfflineMarketReach.note,Dacă panourile offline afișează mărfuri doar din regiunea curentă sau și din regiunile învecinate livrate prin curier.
+features.dffOfflineMarketReach.region,Doar regiunea curentă
+features.dffOfflineMarketReach.neighbors,Regiune și vecini
+notice.tab.market,Piață
+market.offline.wayfarerOrigin,Călător în trecere
+market.offline.courierArrived,Un curier a livrat {name}.
+market.offline.gone,Acest anunț nu mai este pe panou.
+market.offline.noGold,Nu ai suficient aur pentru această achiziție și taxa de curier.
+market.offline.here,aici
+market.offline.etaHours,"{hours, number} h"
+market.offline.etaDays,"{days, number} z"
+market.offline.endingSoon,expiră curând
+market.offline.daysLeft,"{days, number} z răm."
+market.offline.boughtHere,Cumpărat {name} pentru {total}.
+market.offline.boughtCourier,Cumpărat {name} pentru {total}. Curierul sosește în {eta}.
+market.offline.reachHere,Regiunea curentă
+market.offline.reachNeighbors,"Regiune și {count, number} vecini"
+market.offline.wallet,Aurul tău (pungă și bancă): {gold}
+market.offline.viewGoods,Bunuri
+market.offline.viewCrafted,Meșteșug
+market.offline.viewMaterials,Materiale
+market.offline.viewHistory,Istoric
+market.offline.onTheRoad,Pe drum
+market.offline.arriving,sosește acum
+market.offline.inTransitEta,{eta} răm.
+market.offline.search,Caută
+market.offline.buy,Cumpără
+market.offline.regional,specialitate locală
+market.offline.mastersWork,Opera maestrului
+market.offline.noHistory,Nu există încă prețuri înregistrate.
+market.offline.recentTrades,Achiziții recente
+market.offline.empty,Nicio marfă nu corespunde filtrelor tale.

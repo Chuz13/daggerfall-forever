@@ -204,6 +204,17 @@ const CHAPTER_SEASON_LENGTH_TIERS = Object.freeze([
   tier('year', () => t('features.dffChapterSeasonLength.year', '1 year (48 weeks)')),
 ]);
 
+const OFFLINE_MARKET_TIERS = Object.freeze([
+  tier('off', () => t('features.dffOfflineMarket.off', 'Off')),
+  tier('standard', () => t('features.dffOfflineMarket.standard', 'Standard')),
+  tier('abundant', () => t('features.dffOfflineMarket.abundant', 'Abundant')),
+]);
+
+const OFFLINE_MARKET_REACH_TIERS = Object.freeze([
+  tier('region', () => t('features.dffOfflineMarketReach.region', 'Current region only')),
+  tier('neighbors', () => t('features.dffOfflineMarketReach.neighbors', 'Region & neighbors')),
+]);
+
 const LT_LOCATION_COOLDOWN_TIERS = Object.freeze([
   tier(120, () => t('features.ltLocationCooldown.2h', '2 Hours')),
   tier(480, () => t('features.ltLocationCooldown.8h', '8 Hours')),
@@ -3296,6 +3307,36 @@ export const FEATURES = Object.freeze([
       initial: 'month',
       online: 'player',
       tiers: CHAPTER_SEASON_LENGTH_TIERS,
+    }),
+  }),
+  Object.freeze({
+    id: 'dff-offline-market',
+    group: 'character',
+    get title() { return t('features.dffOfflineMarket.title', 'Offline Notice Board Market'); },
+    get note() { return t('features.dffOfflineMarket.note', 'Simulates regional adventurer loot, wayfarer finds, and local artisan wares on offline notice boards for gold, with in-game courier delivery.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced', 'classic']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'offlineMarket',
+      initial: 'standard',
+      online: 'player',
+      tiers: OFFLINE_MARKET_TIERS,
+    }),
+  }),
+  Object.freeze({
+    id: 'dff-offline-market-reach',
+    group: 'character',
+    get title() { return t('features.dffOfflineMarketReach.title', 'Market Courier Reach'); },
+    get note() { return t('features.dffOfflineMarketReach.note', 'Whether offline notice boards list wares from the current region only or also from neighboring regions delivered by courier.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced', 'classic']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'offlineMarketReach',
+      initial: 'neighbors',
+      online: 'player',
+      tiers: OFFLINE_MARKET_REACH_TIERS,
     }),
   }),
   Object.freeze({

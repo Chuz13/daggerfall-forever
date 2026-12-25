@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Alla {n}/{n} funna — bytet ger en slumpvis dubblet
 broker.coven.gotSecretAppa,Sällskapet smugglar till dig: {name}.
 features.alchemyApparatus.title,Alkemisk utrustning
 features.alchemyApparatus.note,"Lägger till 5 grader av mortel, alembik, retort och kalcinator (upp till legendariska verktyg). Använder det bästa av varje sort i packning eller vagn."
+features.dffOfflineMarket.title,Offline anslagstavlemarknad
+features.dffOfflineMarket.note,"Simulerar byte från regionala äventyrare, resenärers fynd och lokala hantverkares varor för guld med kurirleverans i speltid."
+features.dffOfflineMarket.off,Av
+features.dffOfflineMarket.standard,Standard
+features.dffOfflineMarket.abundant,Riklig
+features.dffOfflineMarketReach.title,Marknadens kurirräckvidd
+features.dffOfflineMarketReach.note,Om offline anslagstavlor bara visar varor från nuvarande region eller även från grannregioner via kurir.
+features.dffOfflineMarketReach.region,Endast nuvarande region
+features.dffOfflineMarketReach.neighbors,Region och grannar
+notice.tab.market,Marknad
+market.offline.wayfarerOrigin,Förbipasserande resenär
+market.offline.courierArrived,En kurir har levererat {name}.
+market.offline.gone,Detta anslag finns inte längre kvar.
+market.offline.noGold,Du har inte tillräckligt med guld för köpet och kuriravgiften.
+market.offline.here,här
+market.offline.etaHours,"{hours, number} t"
+market.offline.etaDays,"{days, number} d"
+market.offline.endingSoon,slutar snart
+market.offline.daysLeft,"{days, number} d kvar"
+market.offline.boughtHere,Köpte {name} för {total}.
+market.offline.boughtCourier,Köpte {name} för {total}. Kuriren anländer om {eta}.
+market.offline.reachHere,Nuvarande region
+market.offline.reachNeighbors,"Region och {count, number} grannar"
+market.offline.wallet,Ditt guld (pung och bank): {gold}
+market.offline.viewGoods,Varor
+market.offline.viewCrafted,Hantverk
+market.offline.viewMaterials,Material
+market.offline.viewHistory,Historik
+market.offline.onTheRoad,På väg
+market.offline.arriving,anländer nu
+market.offline.inTransitEta,{eta} kvar
+market.offline.search,Sök
+market.offline.buy,Köp
+market.offline.regional,lokal specialitet
+market.offline.mastersWork,Mästerverk
+market.offline.noHistory,Inga marknadspriser registrerade ännu.
+market.offline.recentTrades,Senaste köp
+market.offline.empty,Inga varor matchar dina filter på denna tavla.

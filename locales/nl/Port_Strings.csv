@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Alle {n}/{n} gevonden — ruil geeft een willekeurig
 broker.coven.gotSecretAppa,De heksenkring smokkelt je: {name}.
 features.alchemyApparatus.title,Alchemie-apparatuur
 features.alchemyApparatus.note,"Voegt 5 rangen vijzel, alembiek, retort en calcinator toe (tot legendarische stukken). Gebruikt de beste van elk type in je tas of kar."
+features.dffOfflineMarket.title,Offline prikbordmarkt
+features.dffOfflineMarket.note,"Simuleert buit van regionale avonturiers, vondsten van reizigers en waren van lokale ambachtslieden voor goud, met koeriersbezorging in speltijd."
+features.dffOfflineMarket.off,Uit
+features.dffOfflineMarket.standard,Standaard
+features.dffOfflineMarket.abundant,Overvloedig
+features.dffOfflineMarketReach.title,Koeriersbereik markt
+features.dffOfflineMarketReach.note,Of offline prikborden alleen waren uit de huidige regio tonen of ook uit aangrenzende regio’s per koerier.
+features.dffOfflineMarketReach.region,Alleen huidige regio
+features.dffOfflineMarketReach.neighbors,Regio en buren
+notice.tab.market,Markt
+market.offline.wayfarerOrigin,Passerende reiziger
+market.offline.courierArrived,Een koerier heeft {name} bezorgd.
+market.offline.gone,Deze advertentie staat niet meer op het bord.
+market.offline.noGold,Je hebt niet genoeg goud voor deze aankoop en de koerierskosten.
+market.offline.here,hier
+market.offline.etaHours,"{hours, number} u"
+market.offline.etaDays,"{days, number} d"
+market.offline.endingSoon,verloopt binnenkort
+market.offline.daysLeft,"nog {days, number} d"
+market.offline.boughtHere,{name} gekocht voor {total}.
+market.offline.boughtCourier,{name} gekocht voor {total}. Koerier arriveert over {eta}.
+market.offline.reachHere,Huidige regio
+market.offline.reachNeighbors,"Regio en {count, number} buren"
+market.offline.wallet,Jouw goud (beurs en bank): {gold}
+market.offline.viewGoods,Goederen
+market.offline.viewCrafted,Ambacht
+market.offline.viewMaterials,Materialen
+market.offline.viewHistory,Geschiedenis
+market.offline.onTheRoad,Onderweg
+market.offline.arriving,arriveert nu
+market.offline.inTransitEta,nog {eta}
+market.offline.search,Zoeken
+market.offline.buy,Kopen
+market.offline.regional,streekspecialiteit
+market.offline.mastersWork,Meesterwerk
+market.offline.noHistory,Nog geen marktprijzen vastgelegd.
+market.offline.recentTrades,Recente aankopen
+market.offline.empty,Geen waren komen overeen met je filters.

@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,已收集全部 {n}/{n} — 兌換隨機重複器具
 broker.coven.gotSecretAppa,集會暗中交給你：{name}。
 features.alchemyApparatus.title,煉金器具
 features.alchemyApparatus.note,增加5個等級的研缽和杵、蒸餾器、曲頸瓶與煆燒爐（最高至傳說秘傳大師）。自動使用背包或馬車中最好的同類器具。
+features.dffOfflineMarket.title,離線佈告欄市集
+features.dffOfflineMarket.note,以金幣模擬區域冒險者戰利品、旅人收穫與本地工匠貨物，並提供依遊戲時間計算的信差送達。
+features.dffOfflineMarket.off,關閉
+features.dffOfflineMarket.standard,標準
+features.dffOfflineMarket.abundant,充裕
+features.dffOfflineMarketReach.title,市集信差範圍
+features.dffOfflineMarketReach.note,決定離線佈告欄僅顯示目前區域的貨物，或同時包含由信差送達的鄰近區域貨物。
+features.dffOfflineMarketReach.region,僅目前區域
+features.dffOfflineMarketReach.neighbors,區域及鄰近區域
+notice.tab.market,市集
+market.offline.wayfarerOrigin,過路旅人
+market.offline.courierArrived,信差已送達 {name}。
+market.offline.gone,該掛單已從佈告欄撤下。
+market.offline.noGold,你的金幣不足以支付此次購買與信差費用。
+market.offline.here,本地
+market.offline.etaHours,"{hours, number}小時"
+market.offline.etaDays,"{days, number}天"
+market.offline.endingSoon,即將下架
+market.offline.daysLeft,"剩餘{days, number}天"
+market.offline.boughtHere,已花費 {total} 購入 {name}。
+market.offline.boughtCourier,已花費 {total} 購入 {name}。信差將在 {eta} 後送達。
+market.offline.reachHere,目前區域
+market.offline.reachNeighbors,"區域及 {count, number} 個鄰區"
+market.offline.wallet,你的金幣（隨身與銀行）：{gold}
+market.offline.viewGoods,戰利品
+market.offline.viewCrafted,打造
+market.offline.viewMaterials,材料
+market.offline.viewHistory,歷史
+market.offline.onTheRoad,運送中
+market.offline.arriving,即將送達
+market.offline.inTransitEta,剩餘 {eta}
+market.offline.search,搜尋
+market.offline.buy,購買
+market.offline.regional,本地特產
+market.offline.mastersWork,大師傑作
+market.offline.noHistory,尚無記錄的市集價格。
+market.offline.recentTrades,最近購買
+market.offline.empty,佈告欄上沒有符合篩選條件的貨物。

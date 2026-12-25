@@ -116,6 +116,7 @@ import { professionName } from '../net/professionLaw.js';
 import { offlineWeeksPerSeason } from '../systems/offlineChapters.js';
 import { movedFirstText } from '../net/bagLaw.js'; // AUDIT2 BAG1 K8: what went into the Stores before a refusal
 import { createMarketTab } from './marketTab.js'; // PROF5: the Market tab
+import { createOfflineMarketTab } from './offlineMarketTab.js'; // DFF Phase 1: offline regional market
 import {
   craftNeedText,
   craftMadeText,
@@ -443,6 +444,7 @@ function injectSkin(doc = document) {
  *   suppliers?: ({ weavers: readonly any[], apothecaries: readonly any[], smiths?: readonly any[], stores: () => any, gold: () => number, name: (k: string) => string, countName: (k: string, n: number) => string, unitGold: (k: string) => (number|null), buy: (k: string, n: number) => Promise<any> } | null),
  *   chaptersOverview?: ({ get: () => any, claimStipend: () => any, setHeraldry: (f: string, b: string, d: string) => any, openRecords?: (() => void) | null } | null),
  *   market?: (any | null),
+ *   offlineMarket?: (any | null),
  *   guilds?: boolean,
  *   guildOnly?: ({ name: string } | null),
  *   seat?: ({ seat: any, book: any, nameOf?: (key: number) => (string|null) } | null), seatBattle?: (seat: any, fight: any) => boolean,
@@ -530,12 +532,13 @@ export function mountNoticeBoard(host, deps) {
   const sift = work?.book?.state ? (work.book.state.workSift ??= freshSift()) : freshSift();
   // PROF5: the Market tab - its own state and views, the window's one-at-a-time door and its status line
   const marketHost = deps.market ?? null;
+  const offlineMarketHost = deps.offlineMarket ?? null;
   // MARKET-AUDIT U4: a market that shuts while its tab is read stays the tab, its shut word said (AUDIT 30 U11) - it vanished.
   // AUDIT 657 B5: and a Market the board showed as it opened stays for this opening - the board's own read of the market
   // (BOARD-UI's prefetch) can hear it is shut before the tab is pressed, and the tab went with no word; pressed, it says why
   const marketAtOpen = !!marketHost && marketHost.book?.state?.open !== false;
   const marketShown = () =>
-    !!marketHost && (marketAtOpen || marketHost.book?.state?.open !== false || tab === 'market');
+    !!offlineMarketHost || (!!marketHost && (marketAtOpen || marketHost.book?.state?.open !== false || tab === 'market'));
   // AUDIT 30 U12: the market's door is its own - a board read under way never greys Buy, and a market act never the board
   let marketBusy = false;
   const market = marketHost
@@ -565,7 +568,33 @@ export function mountNoticeBoard(host, deps) {
         nowS,
         alive: () => alive,
       })
-    : null;
+    : offlineMarketHost
+      ? createOfflineMarketTab(offlineMarketHost, {
+          busy: () => marketBusy,
+          run: async (start) => {
+            if (marketBusy) return;
+            marketBusy = true;
+            render();
+            let r = null;
+            try {
+              r = await start();
+            } catch (e) {
+              console.warn('[board] offline market act', e);
+              r = { ok: false, text: e?.message ?? 'Error' };
+            } finally {
+              marketBusy = false;
+            }
+            if (!alive) return;
+            word = { ok: !!r?.ok, text: r?.text ?? '' };
+            render();
+          },
+          rerender: () => render(),
+          hush: () => {
+            word = null;
+          },
+          alive: () => alive,
+        })
+      : null;
   let marketOpened = false;
   // HOME-VENDOR: the Vendors tab (a town's board: the region's traders) or the stall (traderOnly) - its own door, as the market's
   const vendorHost = guildOnly ? null : (deps.vendors ?? null);
@@ -926,6 +955,8 @@ export function mountNoticeBoard(host, deps) {
   const tabCount = (id) => {
     if (id === 'notices')
       return noticeCards({ town: deps.town, board, seenAt: seenAtOpen }).filter((c) => c.isNew).length || null;
+    if (id === 'market' && offlineMarketHost)
+      return offlineMarketHost.inTransitCount?.() || null;
     if (id === 'work' && writs)
       return (
         (writs.writs ?? []).filter((w) => w.state === 'open').length +
@@ -948,7 +979,7 @@ export function mountNoticeBoard(host, deps) {
         : [
             ['notices', 'Notices'],
             ...(workShown() ? [['work', 'Work']] : []),
-            ...(marketShown() ? [['market', 'Market']] : []),
+            ...(marketShown() ? [['market', t('notice.tab.market', 'Market')]] : []),
             ...(vendorTab ? [['vendors', 'Vendors']] : []),
             ...(guildsShown() ? [['guilds', 'Guilds']] : []),
             ...(seatShown() ? [['seat', 'Seat']] : []),

@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Всички {n}/{n} намерени — размя
 broker.coven.gotSecretAppa,Ковенът тайно ви дава: {name}.
 features.alchemyApparatus.title,Алхимична апаратура
 features.alchemyApparatus.note,"Добавя 5 нива на хаван и чукало, аламбик, реторта и калцинатор (до легендарни уреди на Тайния майстор). Използва най-добрите от раницата или каруцата."
+features.dffOfflineMarket.title,Офлайн пазар на таблото
+features.dffOfflineMarket.note,"Симулира плячка на регионални приключенци, находки на пътници и стоки на местни занаятчии срещу злато с доставка от куриер по игрово време."
+features.dffOfflineMarket.off,Изкл.
+features.dffOfflineMarket.standard,Стандартен
+features.dffOfflineMarket.abundant,Изобилен
+features.dffOfflineMarketReach.title,Обхват на пазарните куриери
+features.dffOfflineMarketReach.note,Дали офлайн таблата показват стоки само от текущия регион или и от съседни региони чрез куриер.
+features.dffOfflineMarketReach.region,Само текущият регион
+features.dffOfflineMarketReach.neighbors,Регион и съседи
+notice.tab.market,Пазар
+market.offline.wayfarerOrigin,Минаващ пътник
+market.offline.courierArrived,Куриер достави {name}.
+market.offline.gone,Тази обява вече не е на таблото.
+market.offline.noGold,Нямате достатъчно злато за покупката и куриера.
+market.offline.here,тук
+market.offline.etaHours,"{hours, number} ч"
+market.offline.etaDays,"{days, number} д"
+market.offline.endingSoon,изтича скоро
+market.offline.daysLeft,"ост. {days, number} д"
+market.offline.boughtHere,Купено: {name} за {total}.
+market.offline.boughtCourier,Купено: {name} за {total}. Куриерът пристига след {eta}.
+market.offline.reachHere,Текущ регион
+market.offline.reachNeighbors,"Регион и {count, number} съседни"
+market.offline.wallet,Вашето злато (кесия и банка): {gold}
+market.offline.viewGoods,Стоки
+market.offline.viewCrafted,Изработки
+market.offline.viewMaterials,Материали
+market.offline.viewHistory,История
+market.offline.onTheRoad,На път
+market.offline.arriving,пристига сега
+market.offline.inTransitEta,ост. {eta}
+market.offline.search,Търсене
+market.offline.buy,Купи
+market.offline.regional,местен специалитет
+market.offline.mastersWork,Майсторска работа
+market.offline.noHistory,Все още няма записани цени.
+market.offline.recentTrades,Последни покупки
+market.offline.empty,Няма стоки по избраните филтри.

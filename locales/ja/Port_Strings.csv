@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,{n}/{n}すべて発見済み — ランダムな複�
 broker.coven.gotSecretAppa,結社が密かに {name} を譲り渡した。
 features.alchemyApparatus.title,錬金術の器具
 features.alchemyApparatus.note,すり鉢・蒸留器・レトルト・焼成器を5段階（伝説の秘伝器具まで）追加します。荷物や荷馬車にある最上の器具を自動で使用します。
+features.dffOfflineMarket.title,オフライン掲示板市場
+features.dffOfflineMarket.note,地域の冒険者の戦利品、旅人の掘り出し物、地元職人の品をゲーム内時間の配達便付きでゴールド取引します。
+features.dffOfflineMarket.off,オフ
+features.dffOfflineMarket.standard,標準
+features.dffOfflineMarket.abundant,豊富
+features.dffOfflineMarketReach.title,市場配達便の範囲
+features.dffOfflineMarketReach.note,オフライン掲示板に現在の地域のみの品を表示するか、近隣地域からの配達便を含めるかを選びます。
+features.dffOfflineMarketReach.region,現在の地域のみ
+features.dffOfflineMarketReach.neighbors,地域と近隣地域
+notice.tab.market,市場
+market.offline.wayfarerOrigin,通りすがりの旅人
+market.offline.courierArrived,配達便が {name} を届けました。
+market.offline.gone,その出品はすでに掲示板から消えています。
+market.offline.noGold,購入代金と配達料を支払うゴールドが足りません。
+market.offline.here,ここ
+market.offline.etaHours,"{hours, number}時間"
+market.offline.etaDays,"{days, number}日"
+market.offline.endingSoon,まもなく終了
+market.offline.daysLeft,"残り{days, number}日"
+market.offline.boughtHere,{name} を {total} で購入しました。
+market.offline.boughtCourier,{name} を {total} で購入しました。配達便は {eta} 後に到着します。
+market.offline.reachHere,現在の地域
+market.offline.reachNeighbors,"地域と近隣 {count, number} 地域"
+market.offline.wallet,所持ゴールド（財布と銀行）: {gold}
+market.offline.viewGoods,戦利品
+market.offline.viewCrafted,製作物
+market.offline.viewMaterials,素材
+market.offline.viewHistory,履歴
+market.offline.onTheRoad,輸送中
+market.offline.arriving,まもなく到着
+market.offline.inTransitEta,残り {eta}
+market.offline.search,検索
+market.offline.buy,購入
+market.offline.regional,地域特産
+market.offline.mastersWork,名匠の逸品
+market.offline.noHistory,市場価格はまだ記録されていません。
+market.offline.recentTrades,最近の購入
+market.offline.empty,条件に一致する出品がありません。

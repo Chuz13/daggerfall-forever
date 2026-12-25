@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Đã có đủ {n}/{n} — đổi lấy bản sao ng
 broker.coven.gotSecretAppa,Hội phù thủy bí mật trao cho bạn: {name}.
 features.alchemyApparatus.title,Dụng cụ giả kim
 features.alchemyApparatus.note,"Thêm 5 cấp cối chày, bình chưng cất, bình cổ cong và lò nung (đến dụng cụ huyền thoại Bí sư). Dùng món tốt nhất trong túi hoặc xe kéo."
+features.dffOfflineMarket.title,Chợ bảng tin ngoại tuyến
+features.dffOfflineMarket.note,"Mô phỏng chiến lợi phẩm của mạo hiểm giả vùng, đồ khách lữ hành tìm được và hàng thủ công địa phương bằng vàng, kèm giao hàng bằng người đưa thư theo thời gian trong game."
+features.dffOfflineMarket.off,Tắt
+features.dffOfflineMarket.standard,Tiêu chuẩn
+features.dffOfflineMarket.abundant,Dồi dào
+features.dffOfflineMarketReach.title,Phạm vi giao hàng chợ
+features.dffOfflineMarketReach.note,Chọn xem bảng tin ngoại tuyến chỉ hiển thị hàng trong vùng hiện tại hay cả các vùng lân cận qua người đưa thư.
+features.dffOfflineMarketReach.region,Chỉ vùng hiện tại
+features.dffOfflineMarketReach.neighbors,Vùng & vùng lân cận
+notice.tab.market,Chợ
+market.offline.wayfarerOrigin,Khách lữ hành đi qua
+market.offline.courierArrived,Người đưa thư đã giao {name}.
+market.offline.gone,Tin đăng đó không còn trên bảng nữa.
+market.offline.noGold,Bạn không đủ vàng cho giao dịch này và phí đưa thư.
+market.offline.here,tại đây
+market.offline.etaHours,"{hours, number}g"
+market.offline.etaDays,"{days, number}n"
+market.offline.endingSoon,sắp hết hạn
+market.offline.daysLeft,"còn {days, number}n"
+market.offline.boughtHere,Đã mua {name} với giá {total}.
+market.offline.boughtCourier,Đã mua {name} với giá {total}. Người đưa thư tới sau {eta}.
+market.offline.reachHere,Vùng hiện tại
+market.offline.reachNeighbors,"Vùng & {count, number} vùng kế bên"
+market.offline.wallet,Vàng của bạn (túi & ngân hàng): {gold}
+market.offline.viewGoods,Hàng hóa
+market.offline.viewCrafted,Chế tác
+market.offline.viewMaterials,Nguyên liệu
+market.offline.viewHistory,Lịch sử
+market.offline.onTheRoad,Đang giao
+market.offline.arriving,sắp tới nơi
+market.offline.inTransitEta,còn {eta}
+market.offline.search,Tìm kiếm
+market.offline.buy,Mua
+market.offline.regional,đặc sản địa phương
+market.offline.mastersWork,Tác phẩm bậc thầy
+market.offline.noHistory,Chưa ghi nhận giá thị trường nào.
+market.offline.recentTrades,Mua sắm gần đây
+market.offline.empty,Không có món hàng nào khớp bộ lọc của bạn.

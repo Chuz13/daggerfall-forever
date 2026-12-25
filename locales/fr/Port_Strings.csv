@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Tous {n}/{n} trouvés — donne un doublon aléatoir
 broker.coven.gotSecretAppa,Le coven vous fournit secrètement : {name}.
 features.alchemyApparatus.title,Appareils d'alchimie
 features.alchemyApparatus.note,"Ajoute 5 rangs de mortier, alambic, cornue et calcinateur (jusqu’aux outils légendaires du Maître secret). Utilise le meilleur de chaque type dans votre sac ou chariot."
+features.dffOfflineMarket.title,Marché du panneau hors ligne
+features.dffOfflineMarket.note,"Simule le butin d’aventuriers régionaux, les trouvailles de voyageurs et les œuvres d’artisans locaux contre de l’or, avec livraison par courrier en temps de jeu."
+features.dffOfflineMarket.off,Désactivé
+features.dffOfflineMarket.standard,Standard
+features.dffOfflineMarket.abundant,Abondant
+features.dffOfflineMarketReach.title,Portée des courriers
+features.dffOfflineMarketReach.note,Indique si les panneaux hors ligne affichent uniquement les marchandises de la région actuelle ou aussi des régions voisines livrées par courrier.
+features.dffOfflineMarketReach.region,Région actuelle seulement
+features.dffOfflineMarketReach.neighbors,Région et voisines
+notice.tab.market,Marché
+market.offline.wayfarerOrigin,Voyageur de passage
+market.offline.courierArrived,Un courrier a livré {name}.
+market.offline.gone,Cette annonce n’est plus affichée.
+market.offline.noGold,Vous n’avez pas assez d’or pour cet achat et les frais de courrier.
+market.offline.here,ici
+market.offline.etaHours,"{hours, number} h"
+market.offline.etaDays,"{days, number} j"
+market.offline.endingSoon,expire bientôt
+market.offline.daysLeft,"{days, number} j rest."
+market.offline.boughtHere,{name} acheté pour {total}.
+market.offline.boughtCourier,{name} acheté pour {total}. Le courrier arrive dans {eta}.
+market.offline.reachHere,Région actuelle
+market.offline.reachNeighbors,"Région et {count, number} voisines"
+market.offline.wallet,Votre or (bourse et banque) : {gold}
+market.offline.viewGoods,Biens
+market.offline.viewCrafted,Artisanat
+market.offline.viewMaterials,Matériaux
+market.offline.viewHistory,Historique
+market.offline.onTheRoad,En route
+market.offline.arriving,arrivée imminente
+market.offline.inTransitEta,{eta} rest.
+market.offline.search,Rechercher
+market.offline.buy,Acheter
+market.offline.regional,spécialité locale
+market.offline.mastersWork,Œuvre de maître
+market.offline.noHistory,Aucun prix enregistré pour le moment.
+market.offline.recentTrades,Achats récents
+market.offline.empty,Aucune marchandise ne correspond à vos filtres.

@@ -445,6 +445,7 @@ export function registerCultSiteAsOfflineHome(site) {
       buildingKey: Math.trunc(Number(site.buildingKey) || 0),
       region: clampReg(site.regionIndex),
       price: 0,
+      cultSite: true,
     });
   } catch {
     return false;

@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Alle {n}/{n} funnet — gir en tilfeldig duplikat
 broker.coven.gotSecretAppa,Sirkelen smugler til deg: {name}.
 features.alchemyApparatus.title,Alkymiutstyr
 features.alchemyApparatus.note,"Legger til 5 nivåer av morter, alembik, retort og kalsinator (opp til legendariske verktøy). Bruker det beste av hver type i sekk eller vogn."
+features.dffOfflineMarket.title,Offline oppslagstavlemarked
+features.dffOfflineMarket.note,"Simulerer bytte fra regionale eventyrere, reisendes funn og lokale håndverkeres varer for gull med budlevering i spilltid."
+features.dffOfflineMarket.off,Av
+features.dffOfflineMarket.standard,Standard
+features.dffOfflineMarket.abundant,Rikelig
+features.dffOfflineMarketReach.title,Markedets budrekkevidde
+features.dffOfflineMarketReach.note,Om offline oppslagstavler bare viser varer fra gjeldende region eller også fra naboregioner levert med bud.
+features.dffOfflineMarketReach.region,Kun gjeldende region
+features.dffOfflineMarketReach.neighbors,Region og naboer
+notice.tab.market,Marked
+market.offline.wayfarerOrigin,Forbipasserende reisende
+market.offline.courierArrived,Et bud har levert {name}.
+market.offline.gone,Dette oppslaget er ikke lenger på tavlen.
+market.offline.noGold,Du har ikke nok gull til kjøpet og budgebyret.
+market.offline.here,her
+market.offline.etaHours,"{hours, number} t"
+market.offline.etaDays,"{days, number} d"
+market.offline.endingSoon,utløper snart
+market.offline.daysLeft,"{days, number} d igjen"
+market.offline.boughtHere,Kjøpte {name} for {total}.
+market.offline.boughtCourier,Kjøpte {name} for {total}. Budet ankommer om {eta}.
+market.offline.reachHere,Gjeldende region
+market.offline.reachNeighbors,"Region og {count, number} naboer"
+market.offline.wallet,Ditt gull (pung og bank): {gold}
+market.offline.viewGoods,Varer
+market.offline.viewCrafted,Håndverk
+market.offline.viewMaterials,Materialer
+market.offline.viewHistory,Historikk
+market.offline.onTheRoad,Underveis
+market.offline.arriving,ankommer nå
+market.offline.inTransitEta,{eta} igjen
+market.offline.search,Søk
+market.offline.buy,Kjøp
+market.offline.regional,lokal spesialitet
+market.offline.mastersWork,Mesterverk
+market.offline.noHistory,Ingen markedspriser registrert ennå.
+market.offline.recentTrades,Nylige kjøp
+market.offline.empty,Ingen varer passer filtrene dine på denne tavlen.

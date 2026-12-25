@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Alle {n}/{n} fundet — giver en tilfældig dublet
 broker.coven.gotSecretAppa,Pagten smugler dig: {name}.
 features.alchemyApparatus.title,Alkymiudstyr
 features.alchemyApparatus.note,"Tilføjer 5 niveauer af morter, alembik, retort og kalcinator (op til legendariske redskaber). Bruger det bedste af hver slags i oppakning eller vogn."
+features.dffOfflineMarket.title,Offline opslagstavlemarked
+features.dffOfflineMarket.note,"Simulerer bytte fra regionale eventyrere, rejsendes fund og lokale håndværkeres varer for guld med kurérlevering i spiltid."
+features.dffOfflineMarket.off,Fra
+features.dffOfflineMarket.standard,Standard
+features.dffOfflineMarket.abundant,Rigeligt
+features.dffOfflineMarketReach.title,Markedets kurérrækkevidde
+features.dffOfflineMarketReach.note,Om offline opslagstavler kun viser varer fra den nuværende region eller også fra naboregioner med kurér.
+features.dffOfflineMarketReach.region,Kun nuværende region
+features.dffOfflineMarketReach.neighbors,Region og naboer
+notice.tab.market,Marked
+market.offline.wayfarerOrigin,Forbipasserende rejsende
+market.offline.courierArrived,En kurér har leveret {name}.
+market.offline.gone,Dette opslag er ikke længere på tavlen.
+market.offline.noGold,Du har ikke nok guld til købet og kurérgebyret.
+market.offline.here,her
+market.offline.etaHours,"{hours, number} t"
+market.offline.etaDays,"{days, number} d"
+market.offline.endingSoon,udløber snart
+market.offline.daysLeft,"{days, number} d tilbage"
+market.offline.boughtHere,Købte {name} for {total}.
+market.offline.boughtCourier,Købte {name} for {total}. Kuréren ankommer om {eta}.
+market.offline.reachHere,Nuværende region
+market.offline.reachNeighbors,"Region og {count, number} naboer"
+market.offline.wallet,Dit guld (pung og bank): {gold}
+market.offline.viewGoods,Varer
+market.offline.viewCrafted,Håndværk
+market.offline.viewMaterials,Materialer
+market.offline.viewHistory,Historik
+market.offline.onTheRoad,På vej
+market.offline.arriving,ankommer nu
+market.offline.inTransitEta,{eta} tilbage
+market.offline.search,Søg
+market.offline.buy,Køb
+market.offline.regional,lokal specialitet
+market.offline.mastersWork,Mesterværk
+market.offline.noHistory,Ingen markedspriser registreret endnu.
+market.offline.recentTrades,Seneste køb
+market.offline.empty,Ingen varer matcher dine filtre på denne tavle.

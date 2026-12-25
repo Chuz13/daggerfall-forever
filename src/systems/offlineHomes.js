@@ -30,10 +30,20 @@ export function offlineHomeStands(mapId, buildingKey) {
   return _ownedHomes.has(homeKey(mapId, buildingKey));
 }
 
-/** All offline homes owned by the player in `region`. */
+/** Whether an offline home entry is an Apotheosis temple or underground sanctuary (not a residential house). */
+export function isCultSiteHome(h) {
+  return !!h && (h.cultSite === true || Number(h.buildingKey) < 0);
+}
+
+/** Whether an offline home entry counts as a residential house toward HOME_CAP. */
+export function isResidentialOfflineHome(h) {
+  return !!h && !isCultSiteHome(h);
+}
+
+/** All residential offline homes owned by the player in `region` (excludes Apotheosis cult sites). */
 export function offlineHomesInRegion(region) {
   const r = Number(region) || 0;
-  return Array.from(_ownedHomes.values()).filter((h) => h.region === r);
+  return Array.from(_ownedHomes.values()).filter((h) => h.region === r && isResidentialOfflineHome(h));
 }
 
 /** All offline homes. */
@@ -43,12 +53,18 @@ export function allOfflineHomes() {
 
 /**
  * Grants/inherits an offline home into player ownership (for Project Legacy heir inheritance).
- * @param {{ mapId: number, buildingKey: number, region?: number, price?: number, entry?: string, boughtAt?: number, look?: any, decor?: any[], yardDecor?: any[], hidden?: any[], useModes?: any, chests?: any, rev?: number, yardRev?: number }} homeData
+ * @param {{ mapId: number, buildingKey: number, region?: number, price?: number, entry?: string, boughtAt?: number, look?: any, decor?: any[], yardDecor?: any[], hidden?: any[], useModes?: any, chests?: any, rev?: number, yardRev?: number, cultSite?: boolean }} homeData
  */
 export function inheritOfflineHome(homeData) {
   if (!homeData || !Number.isFinite(homeData.mapId) || !Number.isFinite(homeData.buildingKey)) return false;
   const id = Number(homeData.mapId) >>> 0;
   const key = Number(homeData.buildingKey);
+  const hk = homeKey(id, key);
+  const existing = _ownedHomes.get(hk);
+  if (homeData.cultSite && existing) {
+    existing.cultSite = true;
+    return true;
+  }
   const home = {
     mapId: id,
     buildingKey: key,
@@ -64,8 +80,9 @@ export function inheritOfflineHome(homeData) {
     chests: (homeData.chests && typeof homeData.chests === 'object') ? JSON.parse(JSON.stringify(homeData.chests)) : {},
     rev: Number(homeData.rev) || 1,
     yardRev: Number(homeData.yardRev) || 1,
+    cultSite: Boolean(homeData.cultSite),
   };
-  _ownedHomes.set(homeKey(id, key), home);
+  _ownedHomes.set(hk, home);
   return true;
 }
 
@@ -93,6 +110,7 @@ registerModSaveData(OFFLINE_HOMES_VENDOR, {
       chests: h.chests ? JSON.parse(JSON.stringify(h.chests)) : {},
       rev: Number(h.rev) || 1,
       yardRev: Number(h.yardRev) || 1,
+      ...(h.cultSite ? { cultSite: true } : {}),
     })),
   }),
   restoreSaveData: (data) => {
@@ -117,6 +135,7 @@ registerModSaveData(OFFLINE_HOMES_VENDOR, {
         chests: (h.chests && typeof h.chests === 'object') ? JSON.parse(JSON.stringify(h.chests)) : {},
         rev: Number(h.rev) || 1,
         yardRev: Number(h.yardRev) || 1,
+        cultSite: Boolean(h.cultSite),
       });
     }
   },

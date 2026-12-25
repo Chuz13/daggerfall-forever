@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Todos {n}/{n} encontrados — da un duplicado al aza
 broker.coven.gotSecretAppa,El aquelarre te consigue en secreto: {name}.
 features.alchemyApparatus.title,Aparatos de alquimia
 features.alchemyApparatus.note,"Añade 5 niveles de mortero, alambique, retorta y calcinador (hasta herramientas legendarias). Usa el mejor de cada tipo en tu mochila o carreta."
+features.dffOfflineMarket.title,Mercado del tablón sin conexión
+features.dffOfflineMarket.note,"Simula botín de aventureros regionales, hallazgos de viajeros y mercancías de artesanos locales por oro, con entrega por mensajero en tiempo de juego."
+features.dffOfflineMarket.off,Desactivado
+features.dffOfflineMarket.standard,Estándar
+features.dffOfflineMarket.abundant,Abundante
+features.dffOfflineMarketReach.title,Alcance de mensajeros
+features.dffOfflineMarketReach.note,Define si los tablones sin conexión muestran mercancías solo de la región actual o también de regiones vecinas enviadas por mensajero.
+features.dffOfflineMarketReach.region,Solo región actual
+features.dffOfflineMarketReach.neighbors,Región y vecinas
+notice.tab.market,Mercado
+market.offline.wayfarerOrigin,Viajero de paso
+market.offline.courierArrived,Un mensajero ha entregado {name}.
+market.offline.gone,Ese anuncio ya no está en el tablón.
+market.offline.noGold,No tienes suficiente oro para esta compra y la tarifa del mensajero.
+market.offline.here,aquí
+market.offline.etaHours,"{hours, number} h"
+market.offline.etaDays,"{days, number} d"
+market.offline.endingSoon,termina pronto
+market.offline.daysLeft,"{days, number} d rest."
+market.offline.boughtHere,Comprado {name} por {total}.
+market.offline.boughtCourier,Comprado {name} por {total}. El mensajero llega en {eta}.
+market.offline.reachHere,Región actual
+market.offline.reachNeighbors,"Región y {count, number} vecinas"
+market.offline.wallet,Tu oro (bolsa y banco): {gold}
+market.offline.viewGoods,Botín
+market.offline.viewCrafted,Artesanía
+market.offline.viewMaterials,Materiales
+market.offline.viewHistory,Historial
+market.offline.onTheRoad,En camino
+market.offline.arriving,llegando ahora
+market.offline.inTransitEta,{eta} rest.
+market.offline.search,Buscar
+market.offline.buy,Comprar
+market.offline.regional,especialidad local
+market.offline.mastersWork,Obra maestra
+market.offline.noHistory,Aún no hay precios registrados.
+market.offline.recentTrades,Compras recientes
+market.offline.empty,Ninguna mercancía coincide con tus filtros.

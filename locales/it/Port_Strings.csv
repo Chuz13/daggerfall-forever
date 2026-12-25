@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Tutti {n}/{n} trovati — lo scambio dà un duplicat
 broker.coven.gotSecretAppa,La congrega ti procura in segreto: {name}.
 features.alchemyApparatus.title,Apparecchi alchemici
 features.alchemyApparatus.note,"Aggiunge 5 gradi di mortaio, alambicco, storta e calcinatore (fino agli strumenti leggendari). Usa il migliore di ogni tipo nello zaino o nel carro."
+features.dffOfflineMarket.title,Mercato bacheca offline
+features.dffOfflineMarket.note,"Simula il bottino degli avventurieri regionali, i ritrovamenti dei viandanti e i beni degli artigiani locali per oro, con consegna tramite corriere in tempo di gioco."
+features.dffOfflineMarket.off,Off
+features.dffOfflineMarket.standard,Standard
+features.dffOfflineMarket.abundant,Abbondante
+features.dffOfflineMarketReach.title,Portata dei corrieri
+features.dffOfflineMarketReach.note,Scegli se le bacheche offline mostrano merci solo della regione attuale o anche delle regioni vicine tramite corriere.
+features.dffOfflineMarketReach.region,Solo regione attuale
+features.dffOfflineMarketReach.neighbors,Regione e vicine
+notice.tab.market,Mercato
+market.offline.wayfarerOrigin,Viandante di passaggio
+market.offline.courierArrived,Un corriere ha consegnato {name}.
+market.offline.gone,Questo annuncio non è più sulla bacheca.
+market.offline.noGold,Non hai abbastanza oro per l’acquisto e la tariffa del corriere.
+market.offline.here,qui
+market.offline.etaHours,"{hours, number} h"
+market.offline.etaDays,"{days, number} g"
+market.offline.endingSoon,in scadenza
+market.offline.daysLeft,"{days, number} g rim."
+market.offline.boughtHere,Acquistato {name} per {total}.
+market.offline.boughtCourier,Acquistato {name} per {total}. Il corriere arriva in {eta}.
+market.offline.reachHere,Regione attuale
+market.offline.reachNeighbors,"Regione e {count, number} vicine"
+market.offline.wallet,Il tuo oro (borsa e banca): {gold}
+market.offline.viewGoods,Merci
+market.offline.viewCrafted,Artigianato
+market.offline.viewMaterials,Materiali
+market.offline.viewHistory,Storico
+market.offline.onTheRoad,In viaggio
+market.offline.arriving,in arrivo
+market.offline.inTransitEta,{eta} rim.
+market.offline.search,Cerca
+market.offline.buy,Acquista
+market.offline.regional,specialità locale
+market.offline.mastersWork,Opera del maestro
+market.offline.noHistory,Nessun prezzo registrato finora.
+market.offline.recentTrades,Acquisti recenti
+market.offline.empty,Nessuna merce corrisponde ai filtri.

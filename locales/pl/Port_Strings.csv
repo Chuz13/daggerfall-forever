@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Znaleziono wszystkie {n}/{n} — wymiana daje duplik
 broker.coven.gotSecretAppa,Kowen potajemnie przekazuje ci: {name}.
 features.alchemyApparatus.title,Aparatura alchemiczna
 features.alchemyApparatus.note,"Dodaje 5 poziomów moździerza, alembika, retorty i kalcynatora (aż po legendarne narzędzia Tajnego Mistrza). Używa najlepszych z plecaka lub wozu."
+features.dffOfflineMarket.title,Rynek tablicy offline
+features.dffOfflineMarket.note,"Symuluje łupy regionalnych poszukiwaczy przygód, znaleziska wędrowców i towary miejscowych rzemieślników za złoto, z dostawą kurierską w czasie gry."
+features.dffOfflineMarket.off,Wył.
+features.dffOfflineMarket.standard,Standardowy
+features.dffOfflineMarket.abundant,Obfity
+features.dffOfflineMarketReach.title,Zasięg kurierów rynku
+features.dffOfflineMarketReach.note,"Czy tablice offline pokazują towary wyłącznie z bieżącego regionu, czy także z sąsiednich regionów z dostawą kurierską."
+features.dffOfflineMarketReach.region,Tylko bieżący region
+features.dffOfflineMarketReach.neighbors,Region i sąsiedzi
+notice.tab.market,Rynek
+market.offline.wayfarerOrigin,Przejezdny wędrowiec
+market.offline.courierArrived,Kurier dostarczył: {name}.
+market.offline.gone,To ogłoszenie nie jest już na tablicy.
+market.offline.noGold,Nie masz dość złota na zakup i opłatę za kuriera.
+market.offline.here,tutaj
+market.offline.etaHours,"{hours, number} godz."
+market.offline.etaDays,"{days, number} dn."
+market.offline.endingSoon,wkrótce wygasa
+market.offline.daysLeft,"zost. {days, number} dn."
+market.offline.boughtHere,Kupiono {name} za {total}.
+market.offline.boughtCourier,Kupiono {name} za {total}. Kurier dotrze za {eta}.
+market.offline.reachHere,Bieżący region
+market.offline.reachNeighbors,"Region i {count, number} sąs."
+market.offline.wallet,Twoje złoto (sakiewka i bank): {gold}
+market.offline.viewGoods,Towary
+market.offline.viewCrafted,Rzemiosło
+market.offline.viewMaterials,Materiały
+market.offline.viewHistory,Historia
+market.offline.onTheRoad,W drodze
+market.offline.arriving,właśnie dociera
+market.offline.inTransitEta,zost. {eta}
+market.offline.search,Szukaj
+market.offline.buy,Kup
+market.offline.regional,lokalna specjalność
+market.offline.mastersWork,Dzieło mistrza
+market.offline.noHistory,Nie zapisano jeszcze żadnych cen rynkowych.
+market.offline.recentTrades,Ostatnie zakupy
+market.offline.empty,Żadne towary nie pasują do wybranych filtrów.
