@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,{n}/{n} 모두 발견 — 무작위 중복 획득
 broker.coven.gotSecretAppa,마녀단이 은밀히 {name}을(를) 건넸습니다.
 features.alchemyApparatus.title,연금술 기구
 features.alchemyApparatus.note,"막자사발, 증류기, 레토르트, 소성기 5등급(전설의 비밀의 거장까지)을 추가합니다. 가방이나 마차의 최고 등급 기구를 자동 사용합니다."
+features.dffOfflineMarket.title,오프라인 게시판 시장
+features.dffOfflineMarket.note,"지역 모험가의 전리품, 나그네의 발견품, 지역 장인의 물품을 게임 내 시간 배달부와 함께 골드로 거래합니다."
+features.dffOfflineMarket.off,끔
+features.dffOfflineMarket.standard,표준
+features.dffOfflineMarket.abundant,풍부
+features.dffOfflineMarketReach.title,시장 배달부 범위
+features.dffOfflineMarketReach.note,"오프라인 게시판에 현재 지역 물품만 표시할지, 인접 지역의 배달 가능 물품도 포함할지 설정합니다."
+features.dffOfflineMarketReach.region,현재 지역만
+features.dffOfflineMarketReach.neighbors,지역 및 인접 지역
+notice.tab.market,시장
+market.offline.wayfarerOrigin,지나가는 나그네
+market.offline.courierArrived,배달부가 {name}을(를) 전달했습니다.
+market.offline.gone,해당 매물은 더 이상 게시판에 없습니다.
+market.offline.noGold,구매 비용과 배달료를 지불할 골드가 부족합니다.
+market.offline.here,여기
+market.offline.etaHours,"{hours, number}시간"
+market.offline.etaDays,"{days, number}일"
+market.offline.endingSoon,곧 종료
+market.offline.daysLeft,"{days, number}일 남음"
+market.offline.boughtHere,{name}을(를) {total}에 구매했습니다.
+market.offline.boughtCourier,{name}을(를) {total}에 구매했습니다. 배달부는 {eta} 후 도착합니다.
+market.offline.reachHere,현재 지역
+market.offline.reachNeighbors,"지역 및 인접 {count, number}곳"
+market.offline.wallet,보유 골드(지갑 및 은행): {gold}
+market.offline.viewGoods,물품
+market.offline.viewCrafted,제작품
+market.offline.viewMaterials,재료
+market.offline.viewHistory,기록
+market.offline.onTheRoad,배송 중
+market.offline.arriving,곧 도착
+market.offline.inTransitEta,{eta} 남음
+market.offline.search,검색
+market.offline.buy,구매
+market.offline.regional,지역 특산
+market.offline.mastersWork,장인의 걸작
+market.offline.noHistory,아직 기록된 시장 가격이 없습니다.
+market.offline.recentTrades,최근 구매
+market.offline.empty,필터와 일치하는 매물이 없습니다.

@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Знайдено всі {n}/{n} — обмін да�
 broker.coven.gotSecretAppa,Ковен таємно передає вам: {name}.
 features.alchemyApparatus.title,Алхімічна апаратура
 features.alchemyApparatus.note,"Додає 5 рівнів ступки і товкача, аламбіка, реторти та кальцинатора (до легендарних приладів Таємного майстра). Алхімік використовує найкращі з наплічника чи воза."
+features.dffOfflineMarket.title,Офлайн-ринок на дошці оголошень
+features.dffOfflineMarket.note,"Симулює здобич регіональних шукачів пригод, знахідки мандрівників і товари місцевих ремісників за золото з кур’єрською доставкою за ігровим часом."
+features.dffOfflineMarket.off,Вимк.
+features.dffOfflineMarket.standard,Стандартний
+features.dffOfflineMarket.abundant,Багатий
+features.dffOfflineMarketReach.title,Дальність кур’єрів ринку
+features.dffOfflineMarketReach.note,Показувати на офлайн-дошках товари лише поточного регіону або також сусідніх регіонів із доставкою кур’єром.
+features.dffOfflineMarketReach.region,Лише поточний регіон
+features.dffOfflineMarketReach.neighbors,Регіон і сусіди
+notice.tab.market,Ринок
+market.offline.wayfarerOrigin,Перехожий мандрівник
+market.offline.courierArrived,Кур’єр доставив: {name}.
+market.offline.gone,Цього оголошення вже немає на дошці.
+market.offline.noGold,Недостатньо золота для покупки та оплати кур’єра.
+market.offline.here,тут
+market.offline.etaHours,"{hours, number} год"
+market.offline.etaDays,"{days, number} дн."
+market.offline.endingSoon,скоро зникне
+market.offline.daysLeft,"зал. {days, number} дн."
+market.offline.boughtHere,Придбано: {name} за {total}.
+market.offline.boughtCourier,Придбано: {name} за {total}. Кур’єр прибуде через {eta}.
+market.offline.reachHere,Поточний регіон
+market.offline.reachNeighbors,"Регіон і {count, number} сус."
+market.offline.wallet,Ваше золото (гаманець і банк): {gold}
+market.offline.viewGoods,Товари
+market.offline.viewCrafted,Ремесло
+market.offline.viewMaterials,Матеріали
+market.offline.viewHistory,Історія
+market.offline.onTheRoad,У дорозі
+market.offline.arriving,прибуває
+market.offline.inTransitEta,зал. {eta}
+market.offline.search,Пошук
+market.offline.buy,Купити
+market.offline.regional,місцева спеціалізація
+market.offline.mastersWork,Робота майстра
+market.offline.noHistory,Ринкові ціни ще не записано.
+market.offline.recentTrades,Останні покупки
+market.offline.empty,На цій дошці немає товарів за вибраними фільтрами.

@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Βρέθηκαν και τα {n}/{n} — δίνει 
 broker.coven.gotSecretAppa,Η σύναξη σου δίνει κρυφά: {name}.
 features.alchemyApparatus.title,Αλχημικός εξοπλισμός
 features.alchemyApparatus.note,"Προσθέτει 5 βαθμίδες γουδιού, άμβυκα, κέρατου και ασβεστοκαμίνου (έως θρυλικά εργαλεία). Χρησιμοποιεί τα καλύτερα από το σάκο ή το κάρο."
+features.dffOfflineMarket.title,Αγορά πίνακα εκτός σύνδεσης
+features.dffOfflineMarket.note,"Προσομοιώνει λάφυρα περιφερειακών τυχοδιωκτών, ευρήματα ταξιδιωτών και αγαθά ντόπιων τεχνιτών για χρυσό με παράδοση αγγελιαφόρου σε χρόνο παιχνιδιού."
+features.dffOfflineMarket.off,Ανενεργό
+features.dffOfflineMarket.standard,Κανονικό
+features.dffOfflineMarket.abundant,Άφθονο
+features.dffOfflineMarketReach.title,Εμβέλεια αγγελιαφόρων αγοράς
+features.dffOfflineMarketReach.note,Αν οι πίνακες εκτός σύνδεσης εμφανίζουν αγαθά μόνο από την τρέχουσα περιοχή ή και από γειτονικές περιοχές με αγγελιαφόρο.
+features.dffOfflineMarketReach.region,Μόνο τρέχουσα περιοχή
+features.dffOfflineMarketReach.neighbors,Περιοχή και γείτονες
+notice.tab.market,Αγορά
+market.offline.wayfarerOrigin,Περαστικός ταξιδιώτης
+market.offline.courierArrived,Ένας αγγελιαφόρος παρέδωσε: {name}.
+market.offline.gone,Αυτή η αγγελία δεν υπάρχει πια στον πίνακα.
+market.offline.noGold,Δεν έχετε αρκετό χρυσό για την αγορά και τα έξοδα αγγελιαφόρου.
+market.offline.here,εδώ
+market.offline.etaHours,"{hours, number} ω"
+market.offline.etaDays,"{days, number} ημ"
+market.offline.endingSoon,λήγει σύντομα
+market.offline.daysLeft,"{days, number} ημ ακόμη"
+market.offline.boughtHere,Αγοράσατε {name} για {total}.
+market.offline.boughtCourier,Αγοράσατε {name} για {total}. Ο αγγελιαφόρος φτάνει σε {eta}.
+market.offline.reachHere,Τρέχουσα περιοχή
+market.offline.reachNeighbors,"Περιοχή και {count, number} γειτονικές"
+market.offline.wallet,Ο χρυσός σας (πουγκί και τράπεζα): {gold}
+market.offline.viewGoods,Αγαθά
+market.offline.viewCrafted,Χειροτεχνίες
+market.offline.viewMaterials,Υλικά
+market.offline.viewHistory,Ιστορικό
+market.offline.onTheRoad,Καθ’ οδόν
+market.offline.arriving,φτάνει τώρα
+market.offline.inTransitEta,μένουν {eta}
+market.offline.search,Αναζήτηση
+market.offline.buy,Αγορά
+market.offline.regional,τοπική σπεσιαλιτέ
+market.offline.mastersWork,Έργο δασκάλου
+market.offline.noHistory,Δεν έχουν καταγραφεί ακόμη τιμές αγοράς.
+market.offline.recentTrades,Πρόσφατες αγορές
+market.offline.empty,Κανένα αγαθό δεν ταιριάζει στα φίλτρα σας.

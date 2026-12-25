@@ -11,6 +11,7 @@ import {
   isOfflineHouseOwned,
   offlineHomeStands,
   offlineHomesInRegion,
+  inheritOfflineHome,
   _resetForTests,
   OFFLINE_HOMES_VENDOR,
 } from '../../src/systems/offlineHomes.js';
@@ -530,4 +531,46 @@ test('OFFLINE-HOUSING: NPC suppression in player-owned homes', async () => {
 
   setPref('offlineHousing', true);
   assert.equal(isOfflineHouseOwned(800, 50), true);
+});
+
+test('OFFLINE-HOUSING: Apotheosis sanctuaries and consecrated temples do not count toward HOME_CAP', async () => {
+  const homes = createOfflineHomes();
+  const decor = createOfflineDecor();
+  const region = 17;
+
+  // Negative-key underground sanctuaries (even without cultSite flag, matching legacy saves like SAVE2)
+  assert.equal(inheritOfflineHome({ mapId: 206728581, buildingKey: -1028581, region, price: 0 }), true);
+  assert.equal(inheritOfflineHome({ mapId: 206728581, buildingKey: -428581, region, price: 0 }), true);
+  assert.equal(inheritOfflineHome({ mapId: 187853213, buildingKey: -1153213, region, price: 0 }), true);
+
+  // Positive-key consecrated temple marked with cultSite: true
+  assert.equal(inheritOfflineHome({ mapId: 206728581, buildingKey: 555001, region, price: 0, cultSite: true }), true);
+
+  assert.equal(offlineHomesInRegion(region).length, 0);
+
+  // All 3 residential claims must still succeed
+  assert.equal((await homes.claim({ mapId: 206728581, buildingKey: 131593, region, price: 175900 })).ok, true);
+  assert.equal((await homes.claim({ mapId: 206728581, buildingKey: 131594, region, price: 120000 })).ok, true);
+  assert.equal((await homes.claim({ mapId: 206728581, buildingKey: 131595, region, price: 110000 })).ok, true);
+  assert.equal(offlineHomesInRegion(region).length, HOME_CAP);
+
+  // 4th residential house is still rejected
+  const fourth = await homes.claim({ mapId: 206728581, buildingKey: 131596, region, price: 90000 });
+  assert.equal(fourth.ok, false);
+  assert.equal(fourth.error, 'home-cap');
+
+  // Decor still works inside the cult sanctuary
+  const placeRes = await decor.place({
+    mapId: 206728581,
+    buildingKey: -1028581,
+    piece: { id: 'altar_tbl', model: 41100, pos: [1, 0, 2], rot: [0, 0, 0] },
+  });
+  assert.equal(placeRes.ok, true);
+  const listRes = await decor.list(206728581, -1028581);
+  assert.equal(listRes.data.pieces.length, 1);
+
+  // Re-registering the cult site preserves placed decor and sets cultSite flag
+  assert.equal(inheritOfflineHome({ mapId: 206728581, buildingKey: -1028581, region, price: 0, cultSite: true }), true);
+  const listAfter = await decor.list(206728581, -1028581);
+  assert.equal(listAfter.data.pieces.length, 1);
 });

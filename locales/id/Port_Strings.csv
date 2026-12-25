@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Semua {n}/{n} ditemukan — memberi salinan acak
 broker.coven.gotSecretAppa,Perkumpulan menyelundupkan {name} untukmu.
 features.alchemyApparatus.title,Peralatan Alkimia
 features.alchemyApparatus.note,"Menambahkan 5 tingkat lesung, alembik, retort, dan kalsinator (hingga alat legendaris Ahli Rahasia). Menggunakan yang terbaik di tas atau gerobak."
+features.dffOfflineMarket.title,Pasar Papan Pengumuman Luring
+features.dffOfflineMarket.note,"Mensimulasikan jarahan petualang wilayah, temuan pengembara, dan barang perajin lokal dengan emas serta pengiriman kurir berbasis waktu gim."
+features.dffOfflineMarket.off,Mati
+features.dffOfflineMarket.standard,Standar
+features.dffOfflineMarket.abundant,Melimpah
+features.dffOfflineMarketReach.title,Jangkauan Kurir Pasar
+features.dffOfflineMarketReach.note,Apakah papan pengumuman luring hanya menampilkan barang dari wilayah saat ini atau juga dari wilayah tetangga melalui kurir.
+features.dffOfflineMarketReach.region,Wilayah saat ini saja
+features.dffOfflineMarketReach.neighbors,Wilayah & tetangga
+notice.tab.market,Pasar
+market.offline.wayfarerOrigin,Pengembara lewat
+market.offline.courierArrived,Seorang kurir telah mengantar {name}.
+market.offline.gone,Daftar tersebut sudah tidak ada di papan.
+market.offline.noGold,Emasmu tidak cukup untuk pembelian ini dan biaya kurir.
+market.offline.here,di sini
+market.offline.etaHours,"{hours, number}j"
+market.offline.etaDays,"{days, number}h"
+market.offline.endingSoon,segera berakhir
+market.offline.daysLeft,"sisa {days, number}h"
+market.offline.boughtHere,Membeli {name} seharga {total}.
+market.offline.boughtCourier,Membeli {name} seharga {total}. Kurir tiba dalam {eta}.
+market.offline.reachHere,Wilayah saat ini
+market.offline.reachNeighbors,"Wilayah & {count, number} tetangga"
+market.offline.wallet,Emasmu (kantong & bank): {gold}
+market.offline.viewGoods,Barang
+market.offline.viewCrafted,Kerajinan
+market.offline.viewMaterials,Material
+market.offline.viewHistory,Riwayat
+market.offline.onTheRoad,Dalam perjalanan
+market.offline.arriving,segera tiba
+market.offline.inTransitEta,sisa {eta}
+market.offline.search,Cari
+market.offline.buy,Beli
+market.offline.regional,spesialisasi lokal
+market.offline.mastersWork,Karya Master
+market.offline.noHistory,Belum ada harga pasar yang tercatat.
+market.offline.recentTrades,Pembelian terakhirmu
+market.offline.empty,Tidak ada barang yang cocok dengan filtermu.

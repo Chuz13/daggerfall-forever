@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Найдены все {n}/{n} — обмен даё�
 broker.coven.gotSecretAppa,Ковен тайно передаёт вам: {name}.
 features.alchemyApparatus.title,Алхимическая аппаратура
 features.alchemyApparatus.note,"Добавляет 5 уровней ступки и пестика, аламбика, реторты и кальцинатора (до легендарных приборов Тайного мастера). Алхимик использует лучшие из вашего рюкзака или телеги."
+features.dffOfflineMarket.title,Офлайн-рынок на доске объявлений
+features.dffOfflineMarket.note,"Симулирует добычу региональных искателей приключений, находки путников и товары местных ремесленников за золото с доставкой курьером по игровому времени."
+features.dffOfflineMarket.off,Выкл.
+features.dffOfflineMarket.standard,Обычный
+features.dffOfflineMarket.abundant,Обильный
+features.dffOfflineMarketReach.title,Дальность курьеров рынка
+features.dffOfflineMarketReach.note,Показывать на офлайн-досках товары только текущего региона или также соседних регионов с доставкой курьером.
+features.dffOfflineMarketReach.region,Только текущий регион
+features.dffOfflineMarketReach.neighbors,Регион и соседи
+notice.tab.market,Рынок
+market.offline.wayfarerOrigin,Проезжий путник
+market.offline.courierArrived,Курьер доставил: {name}.
+market.offline.gone,Этого объявления больше нет на доске.
+market.offline.noGold,Недостаточно золота для покупки и оплаты курьера.
+market.offline.here,здесь
+market.offline.etaHours,"{hours, number} ч"
+market.offline.etaDays,"{days, number} дн."
+market.offline.endingSoon,скоро снимется
+market.offline.daysLeft,"ост. {days, number} дн."
+market.offline.boughtHere,Куплено: {name} за {total}.
+market.offline.boughtCourier,Куплено: {name} за {total}. Курьер прибудет через {eta}.
+market.offline.reachHere,Текущий регион
+market.offline.reachNeighbors,"Регион и {count, number} сос."
+market.offline.wallet,Ваше золото (кошелёк и банк): {gold}
+market.offline.viewGoods,Трофеи
+market.offline.viewCrafted,Ремесло
+market.offline.viewMaterials,Ресурсы
+market.offline.viewHistory,История
+market.offline.onTheRoad,В пути
+market.offline.arriving,прибывает
+market.offline.inTransitEta,ост. {eta}
+market.offline.search,Поиск
+market.offline.buy,Купить
+market.offline.regional,местный товар
+market.offline.mastersWork,Работа мастера
+market.offline.noHistory,Цены рынка пока не записаны.
+market.offline.recentTrades,Недавние покупки
+market.offline.empty,На этой доске нет товаров по вашим фильтрам.

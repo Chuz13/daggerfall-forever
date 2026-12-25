@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,{n}/{n} tamamı bulundu — rastgele bir kopya verir
 broker.coven.gotSecretAppa,Meclis size gizlice {name} ulaştırır.
 features.alchemyApparatus.title,Simya Aletleri
 features.alchemyApparatus.note,"5 kademe havan, imbik, retort ve kalsinatör ekler (efsanevi Gizli Usta aletlerine kadar). Çantanızdaki veya arabanızdaki en iyilerini kullanır."
+features.dffOfflineMarket.title,Çevrimdışı İlan Panosu Pazarı
+features.dffOfflineMarket.note,"Bölgesel maceracı ganimetlerini, gezgin buluntularını ve yerel zanaatkâr mallarını oyun içi zamanlı kurye teslimatıyla altın karşılığı simüle eder."
+features.dffOfflineMarket.off,Kapalı
+features.dffOfflineMarket.standard,Standart
+features.dffOfflineMarket.abundant,Bol
+features.dffOfflineMarketReach.title,Pazar Kurye Menzili
+features.dffOfflineMarketReach.note,Çevrimdışı panoların yalnızca mevcut bölgedeki malları mı yoksa kuryeyle gelen komşu bölge mallarını da mı göstereceğini belirler.
+features.dffOfflineMarketReach.region,Yalnızca mevcut bölge
+features.dffOfflineMarketReach.neighbors,Bölge ve komşular
+notice.tab.market,Pazar
+market.offline.wayfarerOrigin,Yoldan geçen gezgin
+market.offline.courierArrived,Bir kurye {name} teslim etti.
+market.offline.gone,Bu ilan artık panoda değil.
+market.offline.noGold,Bu satın alım ve kurye ücreti için yeterli altının yok.
+market.offline.here,burada
+market.offline.etaHours,"{hours, number} sa"
+market.offline.etaDays,"{days, number} g"
+market.offline.endingSoon,yakında bitiyor
+market.offline.daysLeft,"{days, number} g kaldı"
+market.offline.boughtHere,"{name}, {total} karşılığında satın alındı."
+market.offline.boughtCourier,"{name}, {total} karşılığında satın alındı. Kurye {eta} içinde ulaşır."
+market.offline.reachHere,Mevcut bölge
+market.offline.reachNeighbors,"Bölge ve {count, number} komşu"
+market.offline.wallet,Altının (kese ve banka): {gold}
+market.offline.viewGoods,Mallar
+market.offline.viewCrafted,El İşi
+market.offline.viewMaterials,Malzemeler
+market.offline.viewHistory,Geçmiş
+market.offline.onTheRoad,Yolda
+market.offline.arriving,ulaşmak üzere
+market.offline.inTransitEta,{eta} kaldı
+market.offline.search,Ara
+market.offline.buy,Satın Al
+market.offline.regional,yerel özel ürün
+market.offline.mastersWork,Usta İşi
+market.offline.noHistory,Henüz kayıtlı pazar fiyatı yok.
+market.offline.recentTrades,Son satın alımlar
+market.offline.empty,Filtrelerine uyan mal bulunamadı.

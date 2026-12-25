@@ -603,6 +603,8 @@ export const CATEGORIES = Object.freeze([
     sec('offlineGuilds', () => t('settings.sec.offlineGuilds', 'Offline Guilds'), [
       'feat:dff-offline-chapters',
       'feat:dff-chapter-season-length',
+      'feat:dff-offline-market',
+      'feat:dff-offline-market-reach',
     ]),
   ]),
 ]);

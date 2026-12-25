@@ -2098,6 +2098,11 @@ button.packpick-tile[data-rarity]:hover { border-color: var(--rar); background-c
 .packpick-bigpic { width: 48px; height: 48px; }
 .packpick-img { image-rendering: pixelated; }
 .packpick-nopic { display: inline-block; background: rgba(5,6,8,0.5); box-shadow: inset 0 0 0 1px rgba(192,138,62,0.18); }
+.market-pic-glyph { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; color: #c9bba1; }
+.market-pic-glyph::before { margin-right: 0; width: 14px; height: 14px; }
+.packpick-nopic.market-bigglyph { display: inline-flex; align-items: center; justify-content: center; color: #c9bba1; }
+.packpick-nopic.market-bigglyph::before { margin-right: 0; width: 28px; height: 28px; }
+.market-furn-note { margin: 2px 0 0; font-size: 12px; color: #c9bba1; font-style: italic; }
 .packpick-words { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .packpick-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; color: #f3ead8; }
 .packpick-sub { font-size: 11px; color: #c9bba1; }

@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,Mind a {n}/{n} megvan — véletlen másolatot ad
 broker.coven.gotSecretAppa,A rend titokban átadja: {name}.
 features.alchemyApparatus.title,Alkímiai eszközök
 features.alchemyApparatus.note,"5 szintű mozsarat, lombikot, retortát és kalcinátort ad hozzá (legendás eszközökig). A hátizsákban vagy szekéren lévő legjobbat használja."
+features.dffOfflineMarket.title,Offline hirdetőtábla-piac
+features.dffOfflineMarket.note,"A regionális kalandozók zsákmányát, vándorok leleteit és helyi mesteremberek portékáit szimulálja aranyért, játékidős futárszállítással."
+features.dffOfflineMarket.off,Ki
+features.dffOfflineMarket.standard,Normál
+features.dffOfflineMarket.abundant,Bőséges
+features.dffOfflineMarketReach.title,Piaci futárok hatótávja
+features.dffOfflineMarketReach.note,"Csak az aktuális régió portékáit jelenítse meg a tábla, vagy a szomszédos régiók futárral szállított áruit is."
+features.dffOfflineMarketReach.region,Csak aktuális régió
+features.dffOfflineMarketReach.neighbors,Régió és szomszédok
+notice.tab.market,Piac
+market.offline.wayfarerOrigin,Átutazó vándor
+market.offline.courierArrived,Egy futár kézbesítette: {name}.
+market.offline.gone,Ez a hirdetés már nincs a táblán.
+market.offline.noGold,Nincs elég aranyad a vásárláshoz és a futárdíjhoz.
+market.offline.here,itt
+market.offline.etaHours,"{hours, number} ó"
+market.offline.etaDays,"{days, number} n"
+market.offline.endingSoon,hamarosan lejár
+market.offline.daysLeft,"{days, number} n hátra"
+market.offline.boughtHere,"Megvásárolva: {name}, ár: {total}."
+market.offline.boughtCourier,"Megvásárolva: {name}, ár: {total}. A futár érkezése: {eta}."
+market.offline.reachHere,Aktuális régió
+market.offline.reachNeighbors,"Régió és {count, number} szomszéd"
+market.offline.wallet,Aranyad (erszény és bank): {gold}
+market.offline.viewGoods,Zsákmány
+market.offline.viewCrafted,Kézműves
+market.offline.viewMaterials,Anyagok
+market.offline.viewHistory,Előzmények
+market.offline.onTheRoad,Úton van
+market.offline.arriving,most érkezik
+market.offline.inTransitEta,{eta} hátra
+market.offline.search,Keresés
+market.offline.buy,Vásárlás
+market.offline.regional,helyi különlegesség
+market.offline.mastersWork,Mester remeke
+market.offline.noHistory,Még nincsenek piaci árak rögzítve.
+market.offline.recentTrades,Legutóbbi vásárlások
+market.offline.empty,Nincs a szűrőknek megfelelő áru ezen a táblán.

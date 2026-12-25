@@ -13265,3 +13265,41 @@ broker.coven.secretAppaDone,All {n}/{n} found — trades yield a random duplicat
 broker.coven.gotSecretAppa,The coven smuggles you {name}.
 features.alchemyApparatus.title,Alchemy Apparatus
 features.alchemyApparatus.note,"Adds 5 tiers of Mortar and Pestle, Alembic, Retort, and Calcinator (up to legendary Secret Master tools). The Potion Maker uses the best of each kind in your pack or wagon."
+features.dffOfflineMarket.title,Offline Notice Board Market
+features.dffOfflineMarket.note,"Simulates regional adventurer loot, wayfarer finds, and local artisan wares on offline notice boards for gold, with in-game courier delivery."
+features.dffOfflineMarket.off,Off
+features.dffOfflineMarket.standard,Standard
+features.dffOfflineMarket.abundant,Abundant
+features.dffOfflineMarketReach.title,Market Courier Reach
+features.dffOfflineMarketReach.note,Whether offline notice boards list wares from the current region only or also from neighboring regions delivered by courier.
+features.dffOfflineMarketReach.region,Current region only
+features.dffOfflineMarketReach.neighbors,Region & neighbors
+notice.tab.market,Market
+market.offline.wayfarerOrigin,Passing traveler
+market.offline.courierArrived,A courier has delivered {name}.
+market.offline.gone,That listing is no longer on the board.
+market.offline.noGold,You do not have enough gold for this purchase and courier fee.
+market.offline.here,here
+market.offline.etaHours,"{hours, number}h"
+market.offline.etaDays,"{days, number}d"
+market.offline.endingSoon,ending soon
+market.offline.daysLeft,"{days, number}d left"
+market.offline.boughtHere,Purchased {name} for {total}.
+market.offline.boughtCourier,Purchased {name} for {total}. Courier arrives in {eta}.
+market.offline.reachHere,Current region
+market.offline.reachNeighbors,"Region & {count, number} neighbors"
+market.offline.wallet,Your gold (purse & bank): {gold}
+market.offline.viewGoods,Goods
+market.offline.viewCrafted,Crafted
+market.offline.viewMaterials,Materials
+market.offline.viewHistory,History
+market.offline.onTheRoad,On the road
+market.offline.arriving,arriving now
+market.offline.inTransitEta,{eta} left
+market.offline.search,Search
+market.offline.buy,Buy
+market.offline.regional,local specialty
+market.offline.mastersWork,Master's Work
+market.offline.noHistory,No market prices recorded yet.
+market.offline.recentTrades,Your recent purchases
+market.offline.empty,No wares match your filters on this board.

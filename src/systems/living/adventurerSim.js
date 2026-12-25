@@ -305,6 +305,21 @@ export const REGIONAL_DUNGEON_NAMES = Object.freeze([
   { suffix: 'Vault', type: 'Ruin' },
 ]);
 
+let _delveListeners = null;
+
+/**
+ * Registers a callback invoked whenever a virtual adventurer successfully clears a dungeon.
+ * Listeners MUST NOT mutate the passed payload or consume the simulation's RNG stream.
+ * @param {(info: { adv: any, regionIndex: number, locId: string|number|null, dungeonName: string, dungeonType: string, leveledUp: boolean, tierUp: boolean, simDay: number }) => void} fn
+ * @returns {() => void} unsubscribe callback
+ */
+export function registerAdventurerDelveListener(fn) {
+  if (typeof fn !== 'function') return () => {};
+  if (!_delveListeners) _delveListeners = new Set();
+  _delveListeners.add(fn);
+  return () => { _delveListeners?.delete(fn); };
+}
+
 let _regionalDungeonProvider = null;
 
 /**
@@ -684,6 +699,8 @@ export function tickAdventurerSimulation({
         adv.daysRemainingInAction = 0;
 
         let lvlMsg = '';
+        const prevLevel = adv.level;
+        const prevTier = adv.gearTier;
         if (adv.delveLevelProgress >= getDelvesRequiredForLevel(adv.level) && adv.level < LEVEL_CAP) {
           adv.delveLevelProgress = 0;
           const wasElite = adv.level >= REGIONAL_ELITE_LEVEL;
@@ -695,6 +712,28 @@ export function tickAdventurerSimulation({
           lvlMsg = ` (Leveled up to ${adv.level}!)`;
         }
         events.push(`${adv.name} (${adv.className}) cleared ${dungName}${lvlMsg}`);
+        if (_delveListeners && _delveListeners.size > 0) {
+          const delvePayload = {
+            adv: {
+              id: adv.id,
+              name: adv.name,
+              className: adv.className,
+              trait: adv.trait,
+              level: adv.level,
+              gearTier: adv.gearTier,
+            },
+            regionIndex: adv.currentRegion,
+            locId: locId ?? null,
+            dungeonName: dungName,
+            dungeonType,
+            leveledUp: adv.level > prevLevel,
+            tierUp: adv.gearTier > prevTier,
+            simDay: Number(reg.simDay || 0),
+          };
+          for (const listener of _delveListeners) {
+            try { listener(delvePayload); } catch { /* listener errors must not break LT sim */ }
+          }
+        }
 
         // Apply dungeon clear cooldown (3..5 days)
         if (locId) {
