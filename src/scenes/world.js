@@ -39455,25 +39455,25 @@ const _grassEyeScratch = new Float32Array(3);
             const _hcBase = collider;
             let _hcHitCached = false, _hcHitDist = -1, _hcHitVal = null;
             let _hcRayCached = false, _hcRayDist = -1, _hcRayVal = Infinity;
-            const _hc = _hcBase ? {
-              ..._hcBase,
-              raycastHit: _hcBase.raycastHit ? (e, d, maxD) => {
+            const _hc = _hcBase ? Object.create(_hcBase) : _hcBase;
+            if (_hc) {
+              if (_hcBase.raycastHit) _hc.raycastHit = (e, d, maxD) => {
                 if (_hcHitCached && maxD <= _hcHitDist) {
                   if (!_hcHitVal || _hcHitVal.dist == null || !Number.isFinite(_hcHitVal.dist) || _hcHitVal.dist <= maxD) return _hcHitVal;
                 }
                 const res = _hcBase.raycastHit(e, d, maxD);
                 if (!_hcHitCached || maxD > _hcHitDist) { _hcHitCached = true; _hcHitDist = maxD; _hcHitVal = res; }
                 return res;
-              } : undefined,
-              raycast: _hcBase.raycast ? (e, d, maxD) => {
+              };
+              if (_hcBase.raycast) _hc.raycast = (e, d, maxD) => {
                 if (_hcRayCached && maxD <= _hcRayDist) {
                   if (!Number.isFinite(_hcRayVal) || _hcRayVal <= maxD) return _hcRayVal;
                 }
                 const res = _hcBase.raycast(e, d, maxD);
                 if (!_hcRayCached || maxD > _hcRayDist) { _hcRayCached = true; _hcRayDist = maxD; _hcRayVal = res; }
                 return res;
-              } : undefined,
-            } : _hcBase;
+              };
+            }
             const _cLoot = cityGuards.lootTargets();
             const _fLoot = exteriorFoes.lootTargets();
             const _dwLoot = dwLootTargets();

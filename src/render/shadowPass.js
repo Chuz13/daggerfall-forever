@@ -2553,7 +2553,7 @@ export class ShadowPass {
     }
     bs[1] = bodies;
     if (bodies === 0) return near;
-    return near === DYN_SWAY ? DYN_MOVER : DYN_BODY;   // a body beside a swaying wood: a mover's cadence, as it always had
+    return near !== DYN_NONE ? DYN_MOVER : DYN_BODY;   // a body beside a mover or swaying wood: a mover's cadence, as it always had
   }
   /**
    * SC1: the cache's six layers into the live ones.

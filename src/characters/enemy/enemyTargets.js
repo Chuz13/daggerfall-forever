@@ -239,7 +239,7 @@ export function getTargets(self, candidates, playerFeet, {
   for (let _wi = 0; _wi < walkLen; _wi++) {
     const c = _wi < list.length ? list[_wi] : PLAYER_TARGET;
     const isPlayer = isPlayerTarget(c);
-    if (!isPlayer && c.dead) continue;
+    if (!isPlayer && (c.dead || (c.civilian && c.entity?.health <= 0))) continue;
     const targetEntity = isPlayer ? null : c.entity;
     const targetAi = isPlayer ? null : c.ai;
     // Can't target self (:768)

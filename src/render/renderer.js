@@ -9592,7 +9592,7 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     if (mesh.wl && this._wlKind && !wire) this._wl.note(mesh, modelMatrix, texRemap, this._wlKind, this._wlNow);   // WL1: a window drawn is a window that lights
     if (!wire && !noShadow && this._casting) this._shadows.recordMesh(mesh, modelMatrix, texRemap, 1 - (this._dissolve ?? 1));   // EL2; AUDIT BAY A12: a fading ship's share of her shadow; AUDIT WAGON-HITCH B2: never a grown mesh's
     this._bindVao(wire ? wireMesh.vao : mesh.vao);
-    let _anyEmis = false, _emisDirty = mesh._evEmisGen !== this._texGen, _emisSubs = null;
+    let _anyEmis = false, _anyMiss = false, _emisDirty = mesh._evEmisGen !== this._texGen || mesh._evEmisRemap !== texRemap, _emisSubs = null;
     for (let smi = 0; smi < mesh.subMeshes.length; smi++) {
       const sm = mesh.subMeshes[smi];
       // EV2: the resolved textures cache on the sub-mesh, stamped with
@@ -9634,7 +9634,7 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
           _emisDirty = true;
         }
       }
-      if (!tex) continue;
+      if (!tex) { _anyMiss = true; continue; }
       if (_emisDirty && sm._evEmis && sm._evEmis !== this._blackTex && sm._evWin !== GLASS_INTERIOR) {
         _anyEmis = true;
         (_emisSubs ??= []).push(smi);
@@ -9659,9 +9659,15 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
       }
     }
     if (_emisDirty) {
-      mesh._evAnyEmis = _anyEmis;
-      mesh._evEmisSubs = _anyEmis ? _emisSubs : null;
-      mesh._evEmisGen = this._texGen;
+      if (_anyMiss) {
+        mesh._evAnyEmis = undefined;
+        mesh._evEmisSubs = null;
+      } else {
+        mesh._evAnyEmis = _anyEmis;
+        mesh._evEmisSubs = _anyEmis ? _emisSubs : null;
+        mesh._evEmisGen = this._texGen;
+        mesh._evEmisRemap = texRemap;
+      }
     }
     if (this._rwModeUp > 0 || this._rwCutUp > 0) this._rwRest();   // RW1: no other draw on the mesh program inherits a window mode or a cutout
     // EV6: no trailing unbind - the sorted drawLists mean the next

@@ -621,7 +621,7 @@ vec3 winLit(vec3 wp, vec3 n, float isFlat, float flatSun) {
     acc += c5.rgb * (m * ndl * g);
   }
   // LIGHT-REACH: the far rows, in their own band of the grid (skip inside the near fade-in radius)
-  float wlNearCut = max(0.0, uWinFrame[0].w * ${f(WL_FADE_FROM)} - ${f(WL_LAMP_RANGE)});
+  float wlNearCut = max(0.0, uWinFrame[0].w * ${f(WL_FADE_FROM)} - ${f(WL_LAMP_RANGE + WL_LAMP_DEPTH + WL_LAMP_LIFT + 2)});
   vec3 wlEyeRel = wp - uWinFrame[0].xyz;
   if (dot(wlEyeRel, wlEyeRel) >= wlNearCut * wlNearCut) {
     highp uvec2 fcell = texelFetch(uClusterGrid, ivec2(tc.x + tc.y * ${CLUSTER_X}, zc + ${WL_FAR_GRID_ROW}), 0).rg;

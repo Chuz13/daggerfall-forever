@@ -720,13 +720,13 @@ export function drawEnhancedHotbar(entity, opts = {}) {
     liveOpts = opts;
     liveEntity = entity ?? null;
   }
-  paint();
+  paint(true);
 }
 
 /** Where the bar is and whether it shows - then the slots, when they
  *  changed. Called by the frame and by every act that changes a slot, so
  *  a window that pauses the frame still sees its drop land at once. */
-function paint() {
+function paint(fromFrame = false) {
   if (!bar) return;
   // PAD-ARRANGE: the mouse or the keyboard took the hands back - the pad's hand and its raised bar go with the pad
   if ((hand || arranging) && !padInHand()) {
@@ -864,7 +864,7 @@ function paint() {
   const mwIconPref = `${getPref('mwItemIcons') ?? ''}|${getPref('mwArtifactModels') ?? ''}`;
   const hbRev = hotbarRevision();
   const scanKey = `${hbRev}|${entity?.items?.length ?? 0}|${entity?.spells?.length ?? 0}|${Math.floor(entity?.magicka ?? 0)}|${Math.floor(entity?.health ?? 0)}|${readiedIndex ?? ''}|${entity?.activeEffects?.length ?? 0}|${dropping ? 1 : 0}|${fit.box}x${fit.dpr}|${curPage}|${botPage}|${topPage}|${chordMode}|${pvp ? 1 : 0}|${mwIconPref}`;
-  if (lastSig !== null && lastScanKey === scanKey && lastScanEntity === entity && !pvp) {
+  if (fromFrame && lastSig !== null && lastScanKey === scanKey && lastScanEntity === entity && !pvp) {
     if (++hbScanTick < 10) return;
   }
   hbScanTick = 0;

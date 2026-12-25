@@ -1238,6 +1238,7 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
   const scale = enhancedHudScale();
   if (last.scale !== scale) {
     last.scale = scale;
+    last.statDirty = true;
     host.style.setProperty('--hud-scale', String(scale));
     // HN1: the damage numbers read the same scale, on their own layer.
     document.getElementById('enhanced-hitnums')?.style.setProperty('--hud-scale', String(scale));
