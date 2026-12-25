@@ -224,6 +224,7 @@ const CROP_CORNERS = new Float64Array(24);
  * @param {number} [cap]
  * @returns {{ proj: Float32Array, pw: number, ph: number, texel: number, ndc: [number, number, number, number] } | null}
  */
+const CROP_MAT = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
 export function cropPicture(proj, view, { center, halfW, halfH }, texel, [W, H], padOf = () => 0, cap = Infinity) {
   const pv = multiply(proj, view, CROP_PV);   // a frame's crowd measures every body: the scratch, not a matrix a body
   const near = proj[14] / (proj[10] - 1);   // a perspective's clip w is the distance ahead: the near plane is w = near
@@ -247,23 +248,29 @@ export function cropPicture(proj, view, { center, halfW, halfH }, texel, [W, H],
       take(clip[a] + t * (clip[b] - clip[a]), clip[a + 1] + t * (clip[b + 1] - clip[a + 1]), near);
     }
   }
-  const px = [(x0 + 1) / 2 * W, (y0 + 1) / 2 * H, (x1 + 1) / 2 * W, (y1 + 1) / 2 * H];
-  if (!(px[2] > 0 && px[3] > 0 && px[0] < W && px[1] < H)) return null;   // off the image - or nothing taken (the bounds still infinite)
+  const px0 = (x0 + 1) / 2 * W, py0 = (y0 + 1) / 2 * H, px1 = (x1 + 1) / 2 * W, py1 = (y1 + 1) / 2 * H;
+  if (!(px1 > 0 && py1 > 0 && px0 < W && py0 < H)) return null;   // off the image - or nothing taken (the bounds still infinite)
   // the window on the grid: the first column and row, and the count - its last texel may hang past the image's edge,
   // which the frame's viewport cuts
-  const grid = (t, pad) => {
-    const k0 = Math.max(0, Math.floor(px[0] / t) - pad), r0 = Math.max(0, Math.floor(px[1] / t) - pad);
-    return { t, k0, r0, pw: Math.min(Math.ceil(W / t), Math.ceil(px[2] / t) + pad) - k0, ph: Math.min(Math.ceil(H / t), Math.ceil(px[3] / t) + pad) - r0 };
-  };
-  const padded = (t) => grid(t, padOf(grid(t, 0).ph));
-  let g = padded(Math.max(1, Math.round(texel)));
-  while (g.pw > cap || g.ph > cap) g = padded(Math.max(g.t + 1, Math.ceil(g.t * Math.max(g.pw, g.ph) / cap)));
-  const nx0 = (2 * g.k0 * g.t) / W - 1, nx1 = (2 * (g.k0 + g.pw) * g.t) / W - 1;
-  const ny0 = (2 * g.r0 * g.t) / H - 1, ny1 = (2 * (g.r0 + g.ph) * g.t) / H - 1;
+  let t = Math.max(1, Math.round(texel));
+  let k0, r0, pw, ph;
+  for (;;) {
+    const rawH = Math.min(Math.ceil(H / t), Math.ceil(py1 / t)) - Math.max(0, Math.floor(py0 / t));
+    const pad = padOf(rawH);
+    k0 = Math.max(0, Math.floor(px0 / t) - pad);
+    r0 = Math.max(0, Math.floor(py0 / t) - pad);
+    pw = Math.min(Math.ceil(W / t), Math.ceil(px1 / t) + pad) - k0;
+    ph = Math.min(Math.ceil(H / t), Math.ceil(py1 / t) + pad) - r0;
+    if (pw <= cap && ph <= cap) break;
+    t = Math.max(t + 1, Math.ceil(t * Math.max(pw, ph) / cap));
+  }
+  const nx0 = (2 * k0 * t) / W - 1, nx1 = (2 * (k0 + pw) * t) / W - 1;
+  const ny0 = (2 * r0 * t) / H - 1, ny1 = (2 * (r0 + ph) * t) / H - 1;
   // the crop: the window's x and y stretched over the whole of NDC, in clip space (x' = sx x + tx w); z and w untouched
   const sx = 2 / (nx1 - nx0), sy = 2 / (ny1 - ny0);
-  const crop = new Float32Array([sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, 1, 0, -(nx1 + nx0) / (nx1 - nx0), -(ny1 + ny0) / (ny1 - ny0), 0, 1]);
-  return { proj: multiply(crop, proj), pw: g.pw, ph: g.ph, texel: g.t, ndc: [nx0, ny0, nx1, ny1] };
+  CROP_MAT[0] = sx; CROP_MAT[5] = sy;
+  CROP_MAT[12] = -(nx1 + nx0) / (nx1 - nx0); CROP_MAT[13] = -(ny1 + ny0) / (ny1 - ny0);
+  return { proj: multiply(CROP_MAT, proj), pw, ph, texel: t, ndc: [nx0, ny0, nx1, ny1] };
 }
 
 /** BODY-CROP: the quad a cropped picture is laid on - the window's own rectangle of the screen, stood on the plane square
@@ -274,18 +281,26 @@ export function cropPicture(proj, view, { center, halfW, halfH }, texel, [W, H],
  *  own - a weapon glow's ring and an ember (GLOW_DEPTH_FLOOR) - and the fog is read on it, as it was on the card. Pure.
  *  @returns {{ at: number[], halfW: number, halfH: number, right: number[], up: number[] }} */
 export function cropQuad(proj, view, [nx0, ny0, nx1, ny1], at) {
-  const r = [view[0], view[4], view[8]], u = [view[1], view[5], view[9]], b = [view[2], view[6], view[10]];
-  const eye = [0, 1, 2].map((k) => -(r[k] * view[12] + u[k] * view[13] + b[k] * view[14]));
+  const rx = view[0], ry = view[4], rz = view[8];
+  const ux = view[1], uy = view[5], uz = view[9];
+  const bx = view[2], by = view[6], bz = view[10];
+  const tx = view[12], ty = view[13], tz = view[14];
+  const ex = -(rx * tx + ux * ty + bx * tz);
+  const ey = -(ry * tx + uy * ty + by * tz);
+  const ez = -(rz * tx + uz * ty + bz * tz);
   const near = proj[14] / (proj[10] - 1), far = proj[14] / (proj[10] + 1);
-  const ahead = -(b[0] * (at[0] - eye[0]) + b[1] * (at[1] - eye[1]) + b[2] * (at[2] - eye[2]));
+  const ahead = -(bx * (at[0] - ex) + by * (at[1] - ey) + bz * (at[2] - ez));
   const d = Math.min(Math.max(ahead, 2 * near), 0.99 * far);
   // the view's x and y on the plane for a window's NDC x and y (x_ndc = (P0 x + P8 z + P12) / -z at z = -d)
-  const vx = (n) => (d * (n + proj[8]) - proj[12]) / proj[0], vy = (n) => (d * (n + proj[9]) - proj[13]) / proj[5];
-  const xc = (vx(nx0) + vx(nx1)) / 2, yc = (vy(ny0) + vy(ny1)) / 2, w = vx(nx1) - vx(nx0), h = vy(ny1) - vy(ny0);
+  const p0 = proj[0], p5 = proj[5], p8 = proj[8], p9 = proj[9], p12 = proj[12], p13 = proj[13];
+  const vx0 = (d * (nx0 + p8) - p12) / p0, vx1 = (d * (nx1 + p8) - p12) / p0;
+  const vy0 = (d * (ny0 + p9) - p13) / p5, vy1 = (d * (ny1 + p9) - p13) / p5;
+  const xc = (vx0 + vx1) / 2, yc = (vy0 + vy1) / 2, w = vx1 - vx0, h = vy1 - vy0;
+  const sw = Math.sign(w), sh = Math.sign(h);
   return {
-    at: [0, 1, 2].map((k) => eye[k] + r[k] * xc + u[k] * yc - b[k] * d),
+    at: [ex + rx * xc + ux * yc - bx * d, ey + ry * xc + uy * yc - by * d, ez + rz * xc + uz * yc - bz * d],
     halfW: Math.abs(w) / 2, halfH: Math.abs(h) / 2,
-    right: r.map((v) => v * Math.sign(w)), up: u.map((v) => v * Math.sign(h)),
+    right: [rx * sw, ry * sw, rz * sw], up: [ux * sh, uy * sh, uz * sh],
   };
 }
 

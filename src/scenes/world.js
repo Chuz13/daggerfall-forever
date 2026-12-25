@@ -38477,9 +38477,12 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     portBodies(mwv.eye, dt);   // SHIPYARDS: the shipmasters, crewmasters, sailors, shipwrights and lightkeepers, standing people as the yards' keepers are
     offerCrews(mwv.eye, townTalk.overlayActive ? 0 : dt, _peopleOn);   // STAND-FLAT: the boats' crews, standing people (their flats ride livePersonBatches)
     if (merchantYards && _mode() === 'exterior') merchantYards.offerBodies(offerStreetPerson, mwv.eye, townTalk.overlayActive ? 0 : dt);   // AUDIT MW-NPC II P1: the Stables' and the Wagon Yards' keepers, standing people (their flats ride livePersonBatches)
-    streetPeople.draw(canvas, proj, view, mwv.eye, townTalk.overlayActive ? 0 : dt);   // MWNPC8b: the standing people's bodies - before the flats draw
-    standingHorsesFrame(canvas, proj, view, mwv.eye, dt);   // STAND-HORSE: the standing horses in 3D, their billboards drawing nothing - before the flats draw
-    siegeNpcs?.drawBodies(canvas, proj, view, mwv.eye, dt);   // MWNPC10: and the siege's fighters' (their batches ride the flats)
+    renderer.beginCharacterSpriteBatch();
+    try {
+      streetPeople.draw(canvas, proj, view, mwv.eye, townTalk.overlayActive ? 0 : dt);   // MWNPC8b: the standing people's bodies - before the flats draw
+      standingHorsesFrame(canvas, proj, view, mwv.eye, dt);   // STAND-HORSE: the standing horses in 3D, their billboards drawing nothing - before the flats draw
+      siegeNpcs?.drawBodies(canvas, proj, view, mwv.eye, dt);   // MWNPC10: and the siege's fighters' (their batches ride the flats)
+    } finally { renderer.flushCharacterSpriteBatch(); }
     // SNOWFALL1 (AUDIT ENVIRONS G7): THE SNOW BEFORE THE GROUND UNDER IT - GROUND-LAST's own law a layer up: an opaque
     // surface over the ground (SNOW_LAYER keeps it over whichever is drawn first), so a ground fragment under the snow
     // fails the depth test before its shader runs, and the picture is the same. By the ground's own program, the
@@ -38764,16 +38767,19 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     framePopulation();
     // AUDIT LEGACY III W4: held under a talk window, as the street is (the member met walked on the spot behind their card)
     if (familyStreet) { familyStreet.end(townTalk.overlayActive ? 0 : dt, cam.pos); livePersonBatches.push(...familyStreet.batches()); }
-    folkStreet.draw(canvas, proj, view, mwv.eye, townTalk.overlayActive ? 0 : dt);   // MWNPC7: the walkers' bodies - held under a talk, as the street is
-    // LW3: THE ROADS - the living world's parties near, in file by day and about their fires by night (scenes/
-    // livingRoads.js), on the ground and grown under the Overworld; the planner asked a few ways a frame
-    livingWays.frame(); livingMemoFresh();   // LW3: a new network, new ways (AUDIT-B8: and the memo's bound)
-    livingTurnsFresh();   // LW4: a turn of fate made, or a save loaded - the books made again
-    if (livingWorldOn() && _mode() === 'exterior') {
-      livingRoadsOf().frame(townTalk.overlayActive ? 0 : dt, cam.pos, { overworld: tvf ? { grow: tvf.grow, blend: tvf.blend } : null });
-      livePersonBatches.push(...livingRoads.batches());
-      livingRoads.drawBodies(canvas, proj, view, mwv.eye, townTalk.overlayActive ? 0 : dt);   // MWNPC10c: the road's people in their bodies - before the person billboards draw
-    } else if (livingRoads) livingRoads.clear();
+    renderer.beginCharacterSpriteBatch();
+    try {
+      folkStreet.draw(canvas, proj, view, mwv.eye, townTalk.overlayActive ? 0 : dt);   // MWNPC7: the walkers' bodies - held under a talk, as the street is
+      // LW3: THE ROADS - the living world's parties near, in file by day and about their fires by night (scenes/
+      // livingRoads.js), on the ground and grown under the Overworld; the planner asked a few ways a frame
+      livingWays.frame(); livingMemoFresh();   // LW3: a new network, new ways (AUDIT-B8: and the memo's bound)
+      livingTurnsFresh();   // LW4: a turn of fate made, or a save loaded - the books made again
+      if (livingWorldOn() && _mode() === 'exterior') {
+        livingRoadsOf().frame(townTalk.overlayActive ? 0 : dt, cam.pos, { overworld: tvf ? { grow: tvf.grow, blend: tvf.blend } : null });
+        livePersonBatches.push(...livingRoads.batches());
+        livingRoads.drawBodies(canvas, proj, view, mwv.eye, townTalk.overlayActive ? 0 : dt);   // MWNPC10c: the road's people in their bodies - before the person billboards draw
+      } else if (livingRoads) livingRoads.clear();
+    } finally { renderer.flushCharacterSpriteBatch(); }
     caravanStep(dt);   // LW11: the hold-ups, the reports carried in, the escort - anywhere (a report lands, an escort ends, indoors too)
     if (livingWorldOn() && _mode() === 'exterior' && !tvf) { livingHideoutsHostOf().frame(dt); livePersonBatches.push(...livingHideoutsHostOf().batches()); }   // LW12: a band's hideout near, stood
     else _livingHideoutsHost?.clear();
@@ -38871,9 +38877,12 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       }
       livePersonBatches.length = keep;
     }
-    navalCrew.drawBodies(canvas, proj, view, mwv.eye, foeDt);   // MWNPC10: the crews' hands on their decks
-    cityGuards.drawBodies(canvas, proj, view, mwv.eye, foeDt);   // MWNPC6: and the watch's, the same way
-    exteriorFoes.drawBodies(canvas, proj, view, mwv.eye, foeDt);   // MWNPC5c: the foes in their bodies - what batches() offered this frame, before the billboards draw (cast-only where a body stands)
+    renderer.beginCharacterSpriteBatch();
+    try {
+      navalCrew.drawBodies(canvas, proj, view, mwv.eye, foeDt);   // MWNPC10: the crews' hands on their decks
+      cityGuards.drawBodies(canvas, proj, view, mwv.eye, foeDt);   // MWNPC6: and the watch's, the same way
+      exteriorFoes.drawBodies(canvas, proj, view, mwv.eye, foeDt);   // MWNPC5c: the foes in their bodies - what batches() offered this frame, before the billboards draw (cast-only where a body stands)
+    } finally { renderer.flushCharacterSpriteBatch(); }
     if (deepWaters && livePersonBatches.length) dwFlagColumnFlats(livePersonBatches);   // DW-F: the foes, the corpses and the piles in a carved sea take the column's share
     renderer.holdBlended(livePersonBatches);   // GRASS-PORTAL (FIELD BUGS 2026-10-12b): the blended flats write no depth - drawn after the grass (drawHeld)
     if (livePersonBatches.length) renderer.drawBillboards(livePersonBatches, camRight, bbUp);
@@ -39078,13 +39087,16 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     poiHost?.drawTranslucent(renderer, mwv.eye, yardCull);   // POI-2: a POI's glass and its like, after every opaque thing and the sea's top, the farthest first; AUDIT POI R4: and after the grass, the banners, the Windfall and the haze, which write depth its glass does not (RAIN-OVER-GRASS's law) - and R14: the farthest from the view's own eye
     if (poiEditor?.drawLines(proj, view)) renderer.markForeignPass();   // POI-3: the editor's boxes where the models stand, then its handles over everything (AUDIT POI R4: over the glass too, moved with it)
     drawFalling();   // RAIN-OVER-GRASS: after the grass and the banners, before the translucent bodies and the fires
-    exteriorFoes.drawVeiledBodies();   // MWNPC5c: the concealed foes' bodies, beside the peers'
-    cityGuards.drawVeiledBodies();   // MWNPC6: and the watch's
-    navalCrew.drawVeiledBodies();   // MWNPC10: and a concealed owner's crew
-    livingRoads?.drawVeiledBodies();   // MWNPC13: and a road's ghosts
-    folkStreet.drawVeiled();   // MWNPC7: and the walkers'
-    drawVeiledPeerBodies();   // INVIS-LOOK: the concealed peers' bodies, translucent - after the opaque world, the flats and the grass
-    hcc.drawVeiled3d();   // AUDIT COATS3D A5: and a concealed owner's 3D horses beside them
+    renderer.beginCharacterSpriteBatch();
+    try {
+      exteriorFoes.drawVeiledBodies();   // MWNPC5c: the concealed foes' bodies, beside the peers'
+      cityGuards.drawVeiledBodies();   // MWNPC6: and the watch's
+      navalCrew.drawVeiledBodies();   // MWNPC10: and a concealed owner's crew
+      livingRoads?.drawVeiledBodies();   // MWNPC13: and a road's ghosts
+      folkStreet.drawVeiled();   // MWNPC7: and the walkers'
+      drawVeiledPeerBodies();   // INVIS-LOOK: the concealed peers' bodies, translucent - after the opaque world, the flats and the grass
+      hcc.drawVeiled3d();   // AUDIT COATS3D A5: and a concealed owner's 3D horses beside them
+    } finally { renderer.flushCharacterSpriteBatch(); }
     if (!tvf && ambientLife.drawLights(renderer, proj, view)) renderer.markForeignPass();   // AMBIENT-LIFE (AUDIT B7): the fireflies' light, added once the blended flats and the veiled bodies stand, which would paint over it
     // DUEL1: THE RINGS' WALLS - my own duel's, rising in and dying away, and every duel the cells around me say stands
     // (each once: both duellists say it). After the grass, from the view's own eye (mwv.eye, the bolts' law), fogged as

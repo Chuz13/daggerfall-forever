@@ -111,18 +111,39 @@ export function createMwMagicFx({
 
   /** One visual, spawned: a handle whose `state()` is pending until its assets land, then live, ended or failed. */
   let clearGen = 0;
+  let texCacheGen = null;
+  const texCache = new Map();
+  const effectPool = [];
+  const drawList = [];
+  function flushTexCache() {
+    for (const tex of texCache.values()) {
+      if (tex) renderer.releaseCharacterTexture?.(tex);
+    }
+    texCache.clear();
+  }
+  function flushEffectPool() {
+    for (const e of effectPool) {
+      e.tex = null;
+      renderer.releaseParticleEffect?.(e);
+    }
+    effectPool.length = 0;
+  }
   function spawn(visual, place, { loop = false, alpha = 1 } = {}) {
     const cat = catalogNow();
     let state = cat && visual ? 'pending' : 'failed';
     const handle = { state: () => state, end() { if (state === 'pending' || state === 'live') state = 'ended'; } };
     if (state === 'failed') return handle;
+    if (texCacheGen !== null && texCacheGen !== cat.gen) flushTexCache();
+    texCacheGen = cat.gen;
     const myGen = clearGen;
+    const myCatGen = cat.gen;
     load(cat, visual).then((a) => {
       if (state !== 'pending') return;
       if (myGen !== clearGen) { state = 'ended'; return; }
       if (!a || dead) { state = 'failed'; return; }
       state = 'live';
-      live.push({ visual, fx: createVfx(a.desc, { textureOverride: visual.texture, loop }), place, gpu: createVfxGpu(renderer, a.textures, vfxCapacity(a.desc)), handle, alpha });   // EG-ZG: its share of itself
+      const gpuOpts = texCacheGen === myCatGen ? { texCache, texGen: myCatGen, effectPool } : { effectPool };
+      live.push({ visual, fx: createVfx(a.desc, { textureOverride: visual.texture, loop }), place, gpu: createVfxGpu(renderer, a.textures, vfxCapacity(a.desc), gpuOpts), handle, alpha });   // EG-ZG: its share of itself
     });
     return handle;
   }
@@ -213,9 +234,17 @@ export function createMwMagicFx({
     /** The world pass's draw - after the hosts' billboards, with the impact pass. Answers whether it drew. */
     draw() {
       if (dead || !live.length || !drawable() || !renderer._proj || !renderer._view) return false;
-      const list = live.flatMap((e) => e.gpu.effects()).filter((g) => !g.hidden && g.count);
-      if (!list.length) return false;
-      renderer.drawWorldParticleEffects(list);
+      drawList.length = 0;
+      for (let i = 0; i < live.length; i++) {
+        const g = live[i].gpu;
+        if (g.pushVisible) g.pushVisible(drawList);
+        else {
+          const effs = g.effects();
+          for (let j = 0; j < effs.length; j++) if (!effs[j].hidden && effs[j].count) drawList.push(effs[j]);
+        }
+      }
+      if (!drawList.length) return false;
+      renderer.drawWorldParticleEffects(drawList);
       return true;
     },
     /** A load, a teleport: every effect in the old place goes. */
@@ -224,7 +253,7 @@ export function createMwMagicFx({
       for (const e of live) { e.handle.end(); e.gpu.release(); }
       live.length = 0;
     },
-    destroy() { this.clear(); dead = true; },
+    destroy() { this.clear(); flushTexCache(); flushEffectPool(); dead = true; },
     /** The effects running, for a pin and the console. */
     count: () => live.length,
   };

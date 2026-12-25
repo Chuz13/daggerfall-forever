@@ -4111,8 +4111,10 @@ export class Renderer {
       this.stats.texBinds++; this.stats.draws++;
     }
     if (glow) this._drawWeaponGlows(mesh, modelMatrix, skin, true);
-    gl.bindTexture(gl.TEXTURE_2D, null);
-    this._tex0Bound = null;   // PERF-TEX3: this path owns unit 0 - the shadow may not speak for it
+    if (!this._inCharBatch) {
+      gl.bindTexture(gl.TEXTURE_2D, null);
+      this._tex0Bound = null;   // PERF-TEX3: this path owns unit 0 - the shadow may not speak for it
+    }
     gl.uniform1f(c.useTex, 0);
     gl.uniform1f(c.alphaCut, 0);
     if (skin) {
@@ -4123,12 +4125,15 @@ export class Renderer {
       this._skinUnitHolds = this._skinIdentity;
     }
     this._activeTexture(gl.TEXTURE0);
-    this._bindVao(null);
+    if (!this._inCharBatch) this._bindVao(null);
     // MAC-Q: the rig's particle effects, over the body, in the same pass -
     // never recorded for the shadows (a flame casts none in the reference
     // either: osgParticle draws in the transparent bin)
-    if (mesh.effects && mesh.effects.length) this._drawParticleEffects(mesh, modelMatrix);
-    gl.enable(gl.CULL_FACE);
+    if (mesh.effects && mesh.effects.length) {
+      if (this._inCharBatch) this._bindVao(null);
+      this._drawParticleEffects(mesh, modelMatrix);
+    }
+    if (!this._inCharBatch) gl.enable(gl.CULL_FACE);
   }
 
   /**
@@ -4429,7 +4434,6 @@ export class Renderer {
     // rigs uploaded is forgotten on the way in, and this one on the way out (the finally). Only the character
     // program draws in here, and the borrows are all put back, so the other three blocks stand.
     this._cFrameStamp = -1;
-    this._charQuadVerts = null;
     // AUDIT 65 RS-2: EVERY borrow above is returned in ONE finally, the
     // GL state first and the JS caches after. drawCharacter dereferences
     // the mesh (`mesh.vao`, `mesh.ranges`), so it can throw, and the
@@ -4461,7 +4465,6 @@ export class Renderer {
       this._proj = sp; this._view = sv; this._fogMode = sf; this._dwFog[0] = sw; this._haze[4] = sh;
       this._spriteDepth--;   // AUDIT-EL F2
       this._cFrameStamp = -1;
-    this._charQuadVerts = null;   // LA-COST1: the sprite's block is no world rig's
       if (sd) { this._cloudShadow = sd; this._csStamp++; }
     }
     return cs.tex;
@@ -4528,10 +4531,42 @@ export class Renderer {
         const n = packSpriteTiles(items, at, S);
         const tex = this._renderCharacterSpriteTiles(items, at, at + n);
         binds++;
-        for (let i = at; i < at + n; i++) {
-          const it = items[i], q = it.quad;
-          this.drawCharacterSpriteQuad(tex, q.at, q.halfW, q.halfH, q.right, it.pw / S, it.ph / S,
-            q.hitFlash, q.conceal, q.up, [it.tx / S, it.ty / S], q.fx, q.depth);   // MWNPC5: and its tells; BODY-DEPTH: and where its texels stand
+        const gl = this.gl;
+        let hoisted = false;
+        try {
+          if (gl && n > 1 && this._ensureCharQuadProgram) {
+            this._close2D();
+            this._ensureCharQuadProgram();
+          }
+          if (gl && n > 1 && this._charQuad && this._charQuadVAO) {
+            this._use(this.charQuadProgram);
+            const c = this._charQuad;
+            gl.uniformMatrix4fv(c.proj, false, this._proj);
+            gl.uniformMatrix4fv(c.view, false, this._view);
+            this._bindTex0(tex);
+            this.stats.texBinds++;
+            gl.uniform1i(c.tex, 0);
+            this._uploadFog(this._charQuad);
+            const dtex = this._csRT?.depth ?? null;
+            if (dtex) { this._bindEmission(dtex); this._depthOnUnit1 = true; }
+            gl.uniform1i(c.depthTex, 1);
+            this._bindVao(this._charQuadVAO);
+            gl.bindBuffer(gl.ARRAY_BUFFER, this._charQuadVBO);
+            gl.disable(gl.CULL_FACE);
+            this._charQuadBatchActive = true;
+            hoisted = true;
+          }
+          for (let i = at; i < at + n; i++) {
+            const it = items[i], q = it.quad;
+            this.drawCharacterSpriteQuad(tex, q.at, q.halfW, q.halfH, q.right, it.pw / S, it.ph / S,
+              q.hitFlash, q.conceal, q.up, [it.tx / S, it.ty / S], q.fx, q.depth);   // MWNPC5: and its tells; BODY-DEPTH: and where its texels stand
+          }
+        } finally {
+          if (hoisted) {
+            this._charQuadBatchActive = false;
+            gl.enable(gl.CULL_FACE);
+            this._bindVao(null);
+          }
         }
         at += n;
       }
@@ -4554,8 +4589,8 @@ export class Renderer {
     const sw = this._dwFog[0], sh = this._haze[4];   // BANTHA1: the haze borrowed off with the fogs
     this._fogMode = 0; this._dwFog[0] = 0; this._haze[4] = 0;
     this._cFrameStamp = -1;
-    this._charQuadVerts = null;   // LA-COST1: the first tile uploads the frame's character block once for the batch
     this._spriteDepth++;
+    this._inCharBatch = true;
     try {
       const c = this._char;
       for (let i = from; i < to; i++) {
@@ -4575,13 +4610,17 @@ export class Renderer {
         if (it.also) for (const o of it.also) this.drawCharacter(o.mesh, o.model);   // COATS3D: a rider's horse, in the rider's picture
       }
     } finally {
+      this._inCharBatch = false;
+      gl.bindTexture(gl.TEXTURE_2D, null);
+      this._tex0Bound = null;
+      this._bindVao(null);
+      gl.enable(gl.CULL_FACE);
       gl.disable(gl.SCISSOR_TEST);
       gl.bindFramebuffer(gl.FRAMEBUFFER, this._frameFbo ?? null);
       this._restoreWorldViewport();
       this._proj = sp; this._view = sv; this._fogMode = sf; this._dwFog[0] = sw; this._haze[4] = sh;
       this._spriteDepth--;
       this._cFrameStamp = -1;
-    this._charQuadVerts = null;
     }
     return cs.tex;
   }
@@ -4676,9 +4715,12 @@ export class Renderer {
    *  picture taken through the frame's own lens (characterSprite.js cropPicture), whose depth texel IS the frame's depth,
    *  written as it stands. */
   drawCharacterSpriteQuad(tex, center, halfW, halfH, right, u1 = 1, v1 = 1, hitFlash = 0, conceal = null, up = null, origin = null, fx = null, depth = null) {
-    this._close2D();   // PERF-2D: the baseline back, before anything that needs it
+    const hoisted = !!this._charQuadBatchActive;
     const gl = this.gl;
-    this._ensureCharQuadProgram();
+    if (!hoisted) {
+      this._close2D();   // PERF-2D: the baseline back, before anything that needs it
+      this._ensureCharQuadProgram();
+    }
     const [cx, cy, cz] = center, [rx, ry, rz] = right;   // BODY-CROP: a cropped picture's right is the view's own, which may tilt; every card's is level
     const ux = up ? up[0] * halfH : 0, uy = up ? up[1] * halfH : halfH, uz = up ? up[2] * halfH : 0;
     const v = (this._charQuadVerts ??= new Float32Array(20));
@@ -4686,14 +4728,16 @@ export class Renderer {
     v[5] = cx - rx * halfW + ux; v[6] = cy - ry * halfW + uy; v[7] = cz - rz * halfW + uz; v[8] = 0; v[9] = v1;
     v[10] = cx + rx * halfW + ux; v[11] = cy + ry * halfW + uy; v[12] = cz + rz * halfW + uz; v[13] = u1; v[14] = v1;
     v[15] = cx + rx * halfW - ux; v[16] = cy + ry * halfW - uy; v[17] = cz + rz * halfW - uz; v[18] = u1; v[19] = 0;
-    this._use(this.charQuadProgram);
     const c = this._charQuad;
-    gl.uniformMatrix4fv(c.proj, false, this._proj);
-    gl.uniformMatrix4fv(c.view, false, this._view);
-    this._bindTex0(tex);   // PERF-TEX3
-    gl.uniform1i(c.tex, 0);
+    if (!hoisted) {
+      this._use(this.charQuadProgram);
+      gl.uniformMatrix4fv(c.proj, false, this._proj);
+      gl.uniformMatrix4fv(c.view, false, this._view);
+      this._bindTex0(tex);   // PERF-TEX3
+      gl.uniform1i(c.tex, 0);
+    }
     gl.uniform1f(c.hitFlash, hitFlash > 0 ? hitFlash : 0);   // HITFLASH1: a struck Morrowind body's red (0 for every other sprite)
-    this._uploadFog(this._charQuad);
+    if (!hoisted) this._uploadFog(this._charQuad);
     gl.uniform4f(c.conceal, conceal ? conceal.mode : 0, conceal ? conceal.alpha : 0, conceal ? conceal.t : 0, conceal ? conceal.phase : 0);   // INVIS-LOOK: plain unless a concealed body says otherwise
     gl.uniform2f(c.span, u1, v1);   // INVIS-LOOK: the RT's sub-rect, so the ripple is the sprite's own
     gl.uniform2f(c.origin, origin ? origin[0] : 0, origin ? origin[1] : 0);   // MWNPC2: and where it starts
@@ -4704,21 +4748,28 @@ export class Renderer {
     // BODY-DEPTH: the target's depth on unit 1 whenever the target stands (unit 1's one door and its shadow - the sampler
     // never reads a texture the frame is drawing into), read only when this picture says where its texels stand
     const dtex = this._csRT?.depth ?? null;
-    if (dtex) { this._bindEmission(dtex); this._depthOnUnit1 = true; }   // let go before the target is drawn into (_charSpriteRT)
-    gl.uniform1i(c.depthTex, 1);
+    if (!hoisted) {
+      if (dtex) { this._bindEmission(dtex); this._depthOnUnit1 = true; }   // let go before the target is drawn into (_charSpriteRT)
+      gl.uniform1i(c.depthTex, 1);
+    }
     const dp = dtex && depth ? depth : null, ray = dp && !dp.window ? dp : null;   // BODY-CROP: a window's depth is read as it stands, along no ray
     gl.uniform4f(c.depthK, ray ? ray.near : 0, ray ? ray.range : 0, ray ? ray.base : 0, dp ? (dp.window ? 2 : 1) : 0);
     gl.uniform3f(c.depthDir, ray ? ray.dir[0] : 0, ray ? ray.dir[1] : 0, ray ? ray.dir[2] : 0);
-    this._bindVao(this._charQuadVAO);
-    gl.bindBuffer(gl.ARRAY_BUFFER, this._charQuadVBO);
+    if (!hoisted) {
+      this._bindVao(this._charQuadVAO);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this._charQuadVBO);
+    }
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, v);
-    gl.disable(gl.CULL_FACE);
+    if (!hoisted) gl.disable(gl.CULL_FACE);
     if (conceal) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }   // INVIS-LOOK: the billboards' blended phase, its state
     gl.drawArrays(gl.TRIANGLE_FAN, 0, 4);
     if (conceal) { gl.depthMask(true); gl.disable(gl.BLEND); }
-    this.stats.texBinds++; this.stats.draws++;
-    gl.enable(gl.CULL_FACE);
-    this._bindVao(null);
+    if (!hoisted) this.stats.texBinds++;
+    this.stats.draws++;
+    if (!hoisted) {
+      gl.enable(gl.CULL_FACE);
+      this._bindVao(null);
+    }
   }
 
   /** PERF-WARM: build the character-sprite quad's program and VAO -
