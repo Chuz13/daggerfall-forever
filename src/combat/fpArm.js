@@ -3622,6 +3622,7 @@ export function gpuSkinOn(renderer, search) {
   return !!(renderer && typeof renderer.createSkinnedCharacterMesh === 'function') && pageParam('gpuskin', search) !== 'off';
 }
 
+const _mwArgPool = {};
 export function createFpArm({ allowModAnimations = false } = {}) {
   let lastModAnimVer = getModAnimationVersion();
   const modLayerMasks = new WeakMap();
@@ -6686,11 +6687,14 @@ export function createFpArm({ allowModAnimations = false } = {}) {
       aimFactor = aimingFactor(aimFactor, accurateAiming(upper), dt);
       // BODY-MOTION: its clocks, after the clips so a blow reads this frame's section (a frame that does not pose still walks)
       // the word the layer reads, a line for each of what it says: the body, its blow, its hands (AUDIT BODY-MOTION RIG-10)
-      motion.step(dt, motionWord({
-        cam, third: viewMode === 'third', rig: thirdBuilt, built, dead, hit: !!hitState && !actionState, climb: climbWorld.w, upper: UPPER_BODY_NAME[upper],
-        attackType, reversed: attackReversed, hand: attackHand, progress: actionState ? clipCompletion(actionState) : 0, strength: attackStrength,
-        shown: weaponInHand(), hands: handsMode, torch: torchVisible(), spell: spellStance(), spellHand: spellHand && spellInHand, rifle: rifle.w, guard: pairDip(),
-      }));
+      const _mwArgScratch = _mwArgPool;
+      _mwArgScratch.cam = cam; _mwArgScratch.third = viewMode === 'third'; _mwArgScratch.rig = thirdBuilt; _mwArgScratch.built = built; _mwArgScratch.dead = dead;
+      _mwArgScratch.hit = !!hitState && !actionState; _mwArgScratch.climb = climbWorld.w; _mwArgScratch.upper = UPPER_BODY_NAME[upper];
+      _mwArgScratch.attackType = attackType; _mwArgScratch.reversed = attackReversed; _mwArgScratch.hand = attackHand;
+      _mwArgScratch.progress = actionState ? clipCompletion(actionState) : 0; _mwArgScratch.strength = attackStrength;
+      _mwArgScratch.shown = weaponInHand(); _mwArgScratch.hands = handsMode; _mwArgScratch.torch = torchVisible();
+      _mwArgScratch.spell = spellStance(); _mwArgScratch.spellHand = spellHand && spellInHand; _mwArgScratch.rifle = rifle.w; _mwArgScratch.guard = pairDip();
+      motion.step(dt, motionWord(_mwArgScratch));
       const modOv = allowModAnimations && !nonBiped() && !deathState && hasActiveModOverlays()
         ? stepAndSelectModOverlay(viewMode === 'third' ? 'thirdPerson' : 'firstPerson', dt, rig()?.arm?.skeleton, rig()?.sources)
         : null;

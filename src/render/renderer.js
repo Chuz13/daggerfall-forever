@@ -1866,6 +1866,14 @@ export class Renderer {
     this._wl = new WindowLightPass(gl, { activeTexture: (u) => this._activeTexture(u) });
     this._wlGlass = (k) => (this.windowMasks?.has(k) ? 'window' : this.glassMasks?.has(k) || this._cutoutKeys.has(k) ? 'glass' : null);   // a resolved key's glass
     this._wlKind = null; this._wlLive = false; this._wlSun = null; this._wlNow = 0; this._wlViewport = null;
+    this._wlEyeScratch = [0, 0, 0];
+    this._wlDecOut = [0, 0, 0];
+    this._wlFrameOpts = { kind: '', eye: this._wlEyeScratch, view: null, proj: null, now: 0, lamp: null, shadows: false, glass: null, decode: null, dayOnly: false };
+    this._wlDecodeFn = (c) => this._lane.decode3(c, this._wlDecOut);
+    this._wlUploads = [
+      { sp: null, row: WL_GRID_ROW, base: WL_LIST_BASE },
+      { sp: null, row: WL_FAR_GRID_ROW, base: WL_FAR_LIST_BASE },
+    ];
     this._rwMode = 'off';   // the Real windows row as a host last said it (setWindowRooms, captureOutsideLight)
     this._cutoutKeys = new Set();
     /** @type {((archive: number, record: number) => boolean) | null} */
@@ -2933,21 +2941,52 @@ export class Renderer {
     return wlKindFor(e && e[0] + e[1] + e[2] > 0 ? 'street' : 'inside', light, wlDayShare(this._wl?.outside) > 0);   // AUDIT FB1031 L1: Day only while the day has a share - the frame fades by it
   }
 
+  /** Static prop batch helper: skips per-prop CULL_FACE and VAO teardown/rebind inside drawCharacter. */
+  beginStaticCharBatch() {
+    if (this._inCharBatch) return false;
+    this._inCharBatch = true;
+    return true;
+  }
+  endStaticCharBatch() {
+    if (!this._inCharBatch) return;
+    this._inCharBatch = false;
+    const gl = this.gl;
+    if (gl) {
+      gl.bindTexture(gl.TEXTURE_2D, null);
+      this._tex0Bound = null;
+      this._bindVao(null);
+      gl.enable(gl.CULL_FACE);
+    }
+  }
+
   /** WL1: THE FRAME'S WINDOW LIGHTS (render/windowLight.js WindowLightPass.frame), their band of LC1's grid up and its
    *  frame set for the viewport this frame draws into (the view out's own target). Answers whether any light stands. */
   _wlFrame(kind, proj, view) {
     const now = this._wlNow, v = view;
-    const eye = [-(v[0] * v[12] + v[1] * v[13] + v[2] * v[14]), -(v[4] * v[12] + v[5] * v[13] + v[6] * v[14]), -(v[8] * v[12] + v[9] * v[13] + v[10] * v[14])];
+    const eye = this._wlEyeScratch;
+    eye[0] = -(v[0] * v[12] + v[1] * v[13] + v[2] * v[14]);
+    eye[1] = -(v[4] * v[12] + v[5] * v[13] + v[6] * v[14]);
+    eye[2] = -(v[8] * v[12] + v[9] * v[13] + v[10] * v[14]);
     const room = kind === 'street' ? roomLightFor(this._windowEmission, this._ambient) : null;
-    const n = this._wl.frame({
-      kind, eye, view, proj, now, lamp: room?.night ? room.lamp : null, shadows: !!this._wlSun,
-      glass: this._wlGlass,
-      decode: this._lane ? (c) => this._lane.decode3(c, [0, 0, 0]) : null,
-      dayOnly: windowLightMode() === 'day',   // AUDIT FB1031 L1: Day only fades the light by the day's share
-    });
+    const wlFrameOpts = this._wlFrameOpts;
+    wlFrameOpts.kind = kind;
+    wlFrameOpts.eye = eye;
+    wlFrameOpts.view = view;
+    wlFrameOpts.proj = proj;
+    wlFrameOpts.now = now;
+    wlFrameOpts.lamp = room?.night ? room.lamp : null;
+    wlFrameOpts.shadows = !!this._wlSun;
+    wlFrameOpts.glass = this._wlGlass;
+    wlFrameOpts.decode = this._lane ? this._wlDecodeFn : null;
+    wlFrameOpts.dayOnly = windowLightMode() === 'day';
+    const n = this._wl.frame(wlFrameOpts);
     if (!n) return false;
     const gl = this.gl;
-    for (const { sp, row, base } of [{ sp: this._wl.space, row: WL_GRID_ROW, base: WL_LIST_BASE }, { sp: this._wl.farSpace, row: WL_FAR_GRID_ROW, base: WL_FAR_LIST_BASE }]) {   // LIGHT-REACH: and the far rows' band
+    const wlUploads = this._wlUploads;
+    wlUploads[0].sp = this._wl.space;
+    wlUploads[1].sp = this._wl.farSpace;
+    for (let ui = 0; ui < 2; ui++) {   // LIGHT-REACH: and the far rows' band
+      const { sp, row, base } = wlUploads[ui];
       this._activeTexture(gl.TEXTURE0 + CLUSTER_GRID_UNIT);
       gl.bindTexture(gl.TEXTURE_2D, this._clusterTex.grid);
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, row, CLUSTER_GRID_W, CLUSTER_GRID_H, gl.RG_INTEGER, gl.UNSIGNED_SHORT, sp.grid);

@@ -5,6 +5,7 @@
 // - Shares 1 GPU VBO + texture handles per unique NIF across the renderer, sorted by NIF at draw time.
 
 import { getPref } from '../systems/uiPrefs.js';
+import { sphereInPlanes } from '../render/bounds.js';
 import { isEnhanced } from '../systems/uiSkin.js';
 import {
   loadMorrowindArchives,
@@ -427,7 +428,7 @@ export function createMwPropsLayer(renderer, { getCache = cacheFor, getBudget = 
       _selValid = false;
     },
 
-    draw(eye) {
+    draw(eye, planes = null) {
       if (_destroyed || !renderer || !placements.length) return 0;
       const modOn = hasModPropSpecs();
       const rawBudget = getBudget();
@@ -548,13 +549,23 @@ export function createMwPropsLayer(renderer, { getCache = cacheFor, getBudget = 
       }
 
       let drawn = 0;
-      for (let i = 0; i < _activeDraw.length; i++) {
-        const p = _activeDraw[i];
-        if (!p.active || p.batch?._dead || p.isHidden?.()) continue;
-        const tpl = cache.templates.get(p.spec.nif);
-        if (!tpl || tpl.status !== 'ready' || !tpl.mesh) continue;
-        renderer.drawCharacter(tpl.mesh, p.modelMatrix, { shadow: false });
-        drawn++;
+      const batched = renderer.beginStaticCharBatch?.() ?? false;
+      try {
+        for (let i = 0; i < _activeDraw.length; i++) {
+          const p = _activeDraw[i];
+          if (!p.active || p.batch?._dead || p.isHidden?.()) continue;
+          const tpl = cache.templates.get(p.spec.nif);
+          if (!tpl || tpl.status !== 'ready' || !tpl.mesh) continue;
+          if (planes) {
+            const h = Math.max(0.5, (p.size?.h ?? 1.5));
+            const r = Math.max(0.5, Math.hypot(p.size?.w ?? 1.0, h) * 0.6);
+            if (!sphereInPlanes(planes, p.base[0], p.base[1] + h * 0.5, p.base[2], r)) continue;
+          }
+          renderer.drawCharacter(tpl.mesh, p.modelMatrix, { shadow: false });
+          drawn++;
+        }
+      } finally {
+        if (batched) renderer.endStaticCharBatch?.();
       }
       return drawn;
     },

@@ -33907,6 +33907,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   let skyInside = false;   // DS1 (AUDIT 61): PlayerEnterExit's transition edge, for the mod's listener and flash
   let _lastPlayerPos = null, _playerStill = false;   // T2: the politeness still-tracker
 const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first - a scratch, refilled when the order moves
+const _grassEyeScratch = new Float32Array(3);
   const nearestFirstInto = createNearestFirstWalk();
   const _camRight = new Float32Array(3);   // EV2: the billboard right axis, refilled per frame
   const _waterRows = [];   // PERF-EXT13: the frame's water pixels, one reused row each, handed to drawWaterSurfaces
@@ -38438,6 +38439,12 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       // a pixel seen or in a shadow's reach (PERF-ORDER: ahead of each batch's own box, the cheaper test first)
       if (pixelVisible || pixelCasts) for (const b of p.batches) {
         if (!farFlatVisibleAt(ring, b.farH ?? b.size?.h ?? 0, b.frame != null)) continue;   // MAC1 (a far flat the rule drops casts nothing either); PERF-EXT12: positional, no object a batch a frame (flatDistance.js); PERF-ORDER (2026-10-11): asked FIRST - three compares, where the box and the reach were asked of every batch it then dropped (Knightstale by night: 655 of the 1,361 a frame); each test only skips, so the batches kept are the same
+        // Better Town Performance: tiny static flats in neighbouring 819 m ring-1 pixels past 160 m are sub-pixel noise
+        if (ring === 1 && b.frame == null && (b.farH ?? b.size?.h ?? 0) < 1.8 && b._box) {
+          const bcx = (b._box[0] + b._box[3]) * 0.5 + t[0] - mwv.eye[0];
+          const bcz = (b._box[2] + b._box[5]) * 0.5 + t[2] - mwv.eye[2];
+          if (bcx * bcx + bcz * bcz > 160 * 160) continue;
+        }
         const off = !pixelVisible || (cullOn && aabbOutside(_planes, b._box, t[0], t[1], t[2]));   // EV3
         if (off && !renderer.shadowReach(b._box, t[0], t[1], t[2])) continue;   // SHADOW-REACH: off screen and out of every shadow's reach
         b.origin = t;
@@ -38449,7 +38456,8 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
         if (!pn.standBatch) continue;
         const f = pn._mwFeet ??= [0, 0, 0];
         f[0] = pn.x + t[0]; f[1] = pn.y + t[1]; f[2] = pn.z + t[2];
-        const look = _peopleOn && ring <= 1 ? streetLook(pn, f) : null;
+        const dxN = f[0] - mwv.eye[0], dzN = f[2] - mwv.eye[2];
+        const look = _peopleOn && ring <= 1 && (dxN * dxN + dzN * dzN <= 72 * 72) ? streetLook(pn, f) : null;
         if (!look) { pn.standBatch.castOnly = false; continue; }
         streetPeople.offer(personActor(pn, look, f, mwv.eye, dt), pn.standBatch);
         npcMarks.consider(pn, streetMarkCtx);   // NPC-MARKS
@@ -38465,7 +38473,8 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
         }
         const f = sf._mwFeet ??= [0, 0, 0];
         f[0] = sf.x + t[0]; f[1] = sf.y + t[1]; f[2] = sf.z + t[2];
-        const look = _peopleOn ? figureLook(sf, yardFigureCtx, f) : null;
+        const dxS = f[0] - mwv.eye[0], dzS = f[2] - mwv.eye[2];
+        const look = _peopleOn && (dxS * dxS + dzS * dzS <= 72 * 72) ? figureLook(sf, yardFigureCtx, f) : null;
         if (!look) { sf.batch.castOnly = false; continue; }
         streetPeople.offer(personActor(sf, look, f, mwv.eye, dt), sf.batch);
       }
@@ -39010,8 +39019,14 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       // windDrive.js) - the grass, the rain, the wisps and the flats read
       // the same numbers by construction.
       meterFor(renderer.gl)?.mark('grass');   // GRASS2
-      renderer.snapshotAoDepth();   // GRASS-LIT: the AO reads the world without the field (render/airPass.js snapshotAoDepth)
-      labGrass.draw(proj, view, new Float32Array(cam.pos), windClock,
+      const _grassEye = _grassEyeScratch;
+      _grassEye[0] = cam.pos[0]; _grassEye[1] = cam.pos[1]; _grassEye[2] = cam.pos[2];
+      const _grassVis = !labGrass.prepareVisible || labGrass.prepareVisible(proj, view, _grassEye, LAB_GRASS.range);
+      const _jungleR = jungleFloor?.renderer ?? null;
+      const _jungleVis = !!(_jungleR && (!_jungleR.prepareVisible || _jungleR.prepareVisible(proj, view, _grassEye, LAB_GRASS.range)));
+      if (_grassVis || _jungleVis) {
+        renderer.snapshotAoDepth();   // GRASS-LIT: the AO reads the world without the field (render/airPass.js snapshotAoDepth)
+        labGrass.draw(proj, view, _grassEye, windClock,
         // WIND4 (Mac: "grass doesnt get darker at night"): the WHOLE of
         // the scene's light, not three of its five terms - the sun's
         // SCALE is what sets with the sun, and the moon is what is left
@@ -39031,7 +39046,8 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
           points: renderer._pointLights, pointColors: renderer._pointColorData(renderer._pointLights.length >> 2, true) },
         { dir: wd.dir, speed: wd.slider * wd.gust, windV: wd.windV, sway: floraSwayOn() && wd.on },   // AUDIT MEADOW1: the trees' sway switch - the meadow sways while they do
         LAB_GRASS.range, getPref('grassStyle'));   // GRASS-PX: the row's word, read live - the style is a uniform, so it flips without a reload
-      jungleFloor?.drawBeside(labGrass);   // BANTHA2: the jungle's floor, under the meadow's light and wind
+        jungleFloor?.drawBeside(labGrass);   // BANTHA2: the jungle's floor, under the meadow's light and wind
+      }
       // GRASS2: the field had been inside the WORLD's span, which is the
       // one number that cannot say whether the grass is worth what it
       // costs. It marks its own now, and hands the frame straight back.
@@ -39436,24 +39452,61 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
           pick: () => {
             const _groundHover = modes.exteriorActivationHit(cam.pos, _hd);
             const _groundDist = _groundHover?.distance ?? Infinity;
+            const _hcBase = collider;
+            let _hcHitCached = false, _hcHitDist = -1, _hcHitVal = null;
+            let _hcRayCached = false, _hcRayDist = -1, _hcRayVal = Infinity;
+            const _hc = _hcBase ? {
+              ..._hcBase,
+              raycastHit: _hcBase.raycastHit ? (e, d, maxD) => {
+                if (_hcHitCached && maxD <= _hcHitDist) {
+                  if (!_hcHitVal || _hcHitVal.dist == null || !Number.isFinite(_hcHitVal.dist) || _hcHitVal.dist <= maxD) return _hcHitVal;
+                }
+                const res = _hcBase.raycastHit(e, d, maxD);
+                if (!_hcHitCached || maxD > _hcHitDist) { _hcHitCached = true; _hcHitDist = maxD; _hcHitVal = res; }
+                return res;
+              } : undefined,
+              raycast: _hcBase.raycast ? (e, d, maxD) => {
+                if (_hcRayCached && maxD <= _hcRayDist) {
+                  if (!Number.isFinite(_hcRayVal) || _hcRayVal <= maxD) return _hcRayVal;
+                }
+                const res = _hcBase.raycast(e, d, maxD);
+                if (!_hcRayCached || maxD > _hcRayDist) { _hcRayCached = true; _hcRayDist = maxD; _hcRayVal = res; }
+                return res;
+              } : undefined,
+            } : _hcBase;
+            const _cLoot = cityGuards.lootTargets();
+            const _fLoot = exteriorFoes.lootTargets();
+            const _dwLoot = dwLootTargets();
+            const _torches = droppedTorches.targets();
+            const _wagons = mwViewWagonTargets(RAY_DISTANCE);
+            const _hccT = hcc.targets();
+            const _dragonT = dragonSky ? dragonSky.keepTargets() : null;
+            const _campT = camps.targets();
+            const _yardT = yards?.targets();
+            const _springT = springTargets();
+            const _gateT = gatePool ? gatePool.targets() : null;
+            const _riteT = gatePool ? riteHost?.targets() : null;
+            const _brokerT = sigilBroker ? sigilBroker.targets() : null;
+            const _extLive = exteriorFoes.liveTargets();
+            const _grdLive = cityGuards.liveTargets();
             return profHoverOver(modes.exteriorHoverPick(cam.pos, _hd, {
               groundHit: _groundHover,
-              corpse: pickActivatableHit(cam.pos, _hd, [...cityGuards.lootTargets(), ...exteriorFoes.lootTargets()], collider),
-              pile: pickActivatableHit(cam.pos, _hd, dwLootTargets(), collider),
-              torch: pickActivatableHit(cam.pos, _hd, droppedTorches.targets(), collider),
-              wagon: pickActivatableHit(cam.pos, _hd, mwViewWagonTargets(RAY_DISTANCE), collider),
-              horseCart: pickActivatableHit(cam.pos, _hd, hcc.targets(), collider),   // HCC
-              dragon: dragonSky ? pickActivatableHit(cam.pos, _hd, dragonSky.keepTargets(), collider) : null,   // DRAGON5b
-              camp: pickActivatableHit(cam.pos, _hd, [...camps.targets(), ...(yards?.targets() ?? [])], collider),
-              water: pickActivatableHit(cam.pos, _hd, springTargets(), collider),
-              gate: gatePool ? pickActivatableHit(cam.pos, _hd, [...gatePool.targets(), ...(riteHost?.targets() ?? [])], collider) : null,   // WB2; WB12d: the casket
-              broker: sigilBroker ? pickActivatableHit(cam.pos, _hd, sigilBroker.targets(), collider) : null,   // SET7
+              corpse: (_cLoot.length || _fLoot.length) ? pickActivatableHit(cam.pos, _hd, _cLoot.length ? (_fLoot.length ? [..._cLoot, ..._fLoot] : _cLoot) : _fLoot, _hc) : null,
+              pile: _dwLoot.length ? pickActivatableHit(cam.pos, _hd, _dwLoot, _hc) : null,
+              torch: _torches.length ? pickActivatableHit(cam.pos, _hd, _torches, _hc) : null,
+              wagon: _wagons.length ? pickActivatableHit(cam.pos, _hd, _wagons, _hc) : null,
+              horseCart: _hccT.length ? pickActivatableHit(cam.pos, _hd, _hccT, _hc) : null,   // HCC
+              dragon: _dragonT?.length ? pickActivatableHit(cam.pos, _hd, _dragonT, _hc) : null,   // DRAGON5b
+              camp: (_campT.length || _yardT?.length) ? pickActivatableHit(cam.pos, _hd, _yardT?.length ? (_campT.length ? [..._campT, ..._yardT] : _yardT) : _campT, _hc) : null,
+              water: _springT.length ? pickActivatableHit(cam.pos, _hd, _springT, _hc) : null,
+              gate: (_gateT?.length || _riteT?.length) ? pickActivatableHit(cam.pos, _hd, _riteT?.length ? (_gateT?.length ? [..._gateT, ..._riteT] : _riteT) : _gateT, _hc) : null,   // WB2; WB12d: the casket
+              broker: _brokerT?.length ? pickActivatableHit(cam.pos, _hd, _brokerT, _hc) : null,   // SET7
               boat: csaActivationPick(cam.pos, _hd),   // CSA-D
               // WORLD-HOVER H2: the two the PRESS races in its own arms
               // above raceActivation - a live foe and a walking
               // townsperson. Without them the plaque named the shopfront
               // behind whoever was standing in front of it.
-              foe: ((ft) => peacefulFoePass(pickActivatableHit(cam.pos, _hd, ft, collider), ft, _groundDist, getInteractionMode()))([...exteriorFoes.liveTargets(), ...cityGuards.liveTargets()]),   // TACT3d: a peaceful guard in front of a door is no hit
+              foe: (_extLive.length || _grdLive.length) ? ((ft) => peacefulFoePass(pickActivatableHit(cam.pos, _hd, ft, _hc), ft, _groundDist, getInteractionMode()))(_extLive.length ? (_grdLive.length ? [..._extLive, ..._grdLive] : _extLive) : _grdLive) : null,   // TACT3d: a peaceful guard in front of a door is no hit
               person: _hoverPersonPick(cam.pos, _hd),
               peer: _hoverPeerPick(cam.pos, _hd),   // PEER-PLAQUE1: another player, raced as the F key picks them
             }));
