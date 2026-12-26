@@ -2085,7 +2085,11 @@ export function createPlayerMagic({
         say(t('spell.conjurationDisabled', 'Conjuration is disabled in Settings.'));
         return false;
       }
-      if (realEffects.length > 0 && realEffects.every((e) => e.type >= 47 && e.type <= 55) && !isNecroActive()) {
+      const isNecroSpell =
+        sp?.necro === true ||
+        (Array.isArray(sp?.tags) && sp.tags.includes('necro')) ||
+        (realEffects.length > 0 && realEffects.every((e) => e.type >= 47 && e.type <= 56));
+      if (isNecroSpell && !isNecroActive()) {
         readiedSpell = null;
         readiedCost = 0;
         readiedPayment = null;

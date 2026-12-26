@@ -146,6 +146,32 @@ test('COH-W1a: isNecroActive gates cityLaw while existing Lich keeps lichdomTabS
   assert.equal(lichdomTabShown({ booksRead: [585] }), false, 'non-Lich hides tab when necro disabled');
 });
 
+test('COH-W1a: hostMagic readySpell blocks tagged necro spells (Dark Flight, Finger of Death, Mass Animate Dead) when necroEnabled=false', async () => {
+  const { createPlayerMagic } = await import('../../../src/scenes/hostMagic.js');
+  const { necroLevitateSpell, fingerOfDeathSpell, massAnimateDeadSpell } = await import('../../../src/systems/necromancy/necromanticSpells.js');
+  const said = [];
+  const player = { isPlayer: true, level: 20, health: 200, maxHealth: 200, magicka: 200, maxMagicka: 200, activeEffects: [], stats: { intelligence: 80, willpower: 80 } };
+  const engine = createPlayerMagic({
+    playerEntity: player,
+    say: (msg) => said.push(msg),
+    renderer: {},
+    audio: null,
+    collider: {},
+    playerSinks: {},
+    surfacePlayer: () => {},
+    foes: () => [],
+    foeSinks: () => ({}),
+    absorbCtx: () => ({ inside: false, day: true }),
+  });
+
+  setPref('necroEnabled', false);
+  for (const sp of [necroLevitateSpell(), fingerOfDeathSpell(), massAnimateDeadSpell()]) {
+    assert.equal(engine.readySpell(sp), false, `${sp.name} must be refused when necroEnabled=false`);
+    assert.equal(player.magicka, 200, `${sp.name} must not spend SP`);
+  }
+  assert.equal(said.length, 3);
+});
+
 test('COH-W1a: cityLaw covers Hammerfell/Ephesus and MILD mode is non-lethal', () => {
   assert.ok(HAMMERFELL_REGIONS.has('Hammerfell'));
   assert.ok(HAMMERFELL_REGIONS.has('Ephesus'));
