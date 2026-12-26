@@ -158,8 +158,13 @@ ${G} .apo-pane .apo-qrail-group-hdr, ${G} .glog-pane .glog-rail-hdr {
 
 /* 3. Bestiary & Unit Inspect (F6): Solid Brown Rules, Breathable Grids, Red Ink Highlights */
 ${G} .bst-pane {
+  display: flex !important; flex-direction: row !important;
   flex: 1; height: 100%; min-height: 0; overflow: hidden; gap: 0 !important;
   filter: drop-shadow(${px(1)} ${px(2)} 0 rgba(0,0,0,0.5)) drop-shadow(0 4px 10px rgba(0,0,0,0.35));
+}
+@media (max-width: 720px) {
+  ${G} .bst-pane { flex-direction: column !important; }
+  ${G} .bst-pane > .bst-rail { width: auto !important; max-width: none !important; height: auto !important; max-height: 36% !important; }
 }
 ${G} .bst-pane > .bst-rail {
   ${bookPage('left')}

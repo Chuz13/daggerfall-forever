@@ -921,6 +921,8 @@ ${at(R.window)}, ${at(R.windowGround)} {
 ${G}[data-grim-pages="scroll"] :is(${list(R.window)}), ${G}[data-grim-pages="scroll"] :is(${list(R.windowGround)}) { background: ${SCROLL}; }
 ${G}[data-grim-pages="scroll"] { --grim-ink-soft: #3a2310; --grim-ink-faint: #4b2f17; --grim-red: #6a0f08; --grim-red-hi: #80140b; }
 ${G}[data-grim-pages="scroll"] :is(.px-journal > .px-qrail, .px-journal > .px-qdetail, .px-journal > .apo-main-col, .px-journal > .lich-main-col, .px-journal > .glog-main-col, .bst-pane > .bst-rail, .bst-pane > .bst-detail, .dfchat-box, .wplaque, .wplaque-stats, .statflip-btn, .wornac-total, .worntemp-total, .hud-renowntrack, .px-home .px-menu, .wizard .dcard, .wizard .bigchoice .bigbtn) { background: ${SCROLL} !important; }
+${G}[data-grim-pages="scroll"] :is(.px-journal > .px-qrail, .bst-pane > .bst-rail) { border-image-slice: ${BT} ${BG} ${BB} ${BO} !important; }
+${G}[data-grim-pages="scroll"] :is(.px-journal > .px-qdetail, .px-journal > .apo-main-col, .px-journal > .lich-main-col, .px-journal > .glog-main-col, .bst-pane > .bst-detail) { border-image-slice: ${BT} ${BO} ${BB} ${BG} !important; }
 ${G}[data-grim-pages="scroll"] :is([data-grim="ink"], .px-journal, .dfchat-box, .wplaque, .wplaque-stats) :is(.meta, .sub, .hint, .status, .px-mcount, .px-qmeta, .dfchat-time, .dfchat-tag) { color: #3a2310 !important; }
 ${G}[data-grim-pages="scroll"] :is(.talk-entry.q, .talk-entry.q *) { color: #162e6e !important; text-shadow: none !important; }
 ${G}[data-grim-pages="scroll"] :is(.talk-entry.a, .talk-entry.a *) { color: #4d2f00 !important; text-shadow: none !important; }
@@ -1206,7 +1208,8 @@ ${G} .lv-sky { background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 30%
 ${G} .ld { background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.62) 100%),
   url("${grimoireImg('BIOG00I0')}") 50% 100% / ${px(320, 'gc')} ${px(200, 'gc')} no-repeat, ${T.woodDark}; image-rendering: auto; }
 ${G} .wizard, ${G}[data-grim-backdrop="map"] .ld, ${G}[data-grim-backdrop="map"] .shell:not(.wizard):not(.px-setwrap *) {
-  background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0.18) 25%, rgba(0,0,0,0.68) 100%), url("${grimoireImg('TMAP00I0')}") 50% 50% / ${px(320, 'gc')} ${px(200, 'gc')} no-repeat, ${T.woodDark}; }
+  background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0.18) 25%, rgba(0,0,0,0.68) 100%), url("${grimoireImg('TMAP00I0')}") 50% 50% / ${px(320, 'gc')} ${px(200, 'gc')} no-repeat, ${T.woodDark} !important; }
+${G}[data-grim-backdrop="map"] .shell:not(.wizard):not(.px-setwrap *) :is(.pane, .panes, .list) { background: transparent !important; }
 /* Plus's diamond marks beside a word go; the pack marks nothing that way */
 ${G} .px-c, ${G} .port-rowmark, ${G} .pick-mark, ${G} .px-qmark, ${G} .worntile, ${G} .px-profilegem, ${G} .px-gem,
 ${G} .px-divider i, ${G} .px-term { visibility: hidden !important; }

@@ -421,6 +421,11 @@ test('GRIM-PARITY 9: live playtest visual fixes — DFF book pages, Settings pan
   markGrimoireSurfaces(root);
   assert.equal(selectEl.dataset.grimOn, undefined, '<select class="act langsel"> must not receive data-grim-on');
   assert.match(kit, /select\.act\.langsel[\s\S]*?background:\s*#efe1be\s*!important;/);
-  // 4. Backdrop "The map" visibly repaints the main menu .shell:not(.wizard) screen.
+  // 4. Backdrop "The map" visibly repaints the main menu .shell:not(.wizard) screen and keeps inner panes transparent.
   assert.match(kit, /\[data-grim-backdrop="map"\] \.shell:not\(\.wizard\)[\s\S]*?TMAP00I0/);
+  assert.match(kit, /\[data-grim-backdrop="map"\] \.shell:not\(\.wizard\):not\(\.px-setwrap \*\) :is\(\.pane, \.panes, \.list\)\s*\{\s*background:\s*transparent\s*!important;/);
+  // 5. Bestiary uses flex row (not grid vs width:31% collision) and scroll mode drops border-image fill so SCROLL shows.
+  assert.match(kit, /\.bst-pane\s*\{\s*display:\s*flex\s*!important;\s*flex-direction:\s*row\s*!important;/);
+  assert.match(kit, /\[data-grim-pages="scroll"\] :is\(\.px-journal > \.px-qrail, \.bst-pane > \.bst-rail\)\s*\{\s*border-image-slice:/);
+  assert.match(kit, /\[data-grim-pages="scroll"\] :is\(\.px-journal > \.px-qdetail, \.px-journal > \.apo-main-col, \.px-journal > \.lich-main-col, \.px-journal > \.glog-main-col, \.bst-pane > \.bst-detail\)\s*\{\s*border-image-slice:/);
 });
