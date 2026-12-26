@@ -3347,13 +3347,18 @@ export class PlayerMotor {
     // mid air" - and running beats sneaking.
     if (this.grounded) {
       // TR1: CanRunUnlessRiding (:137-140) - a mount does not sprint.
-      this.isRunning = this._runMode && canRunUnlessRiding(this.transportMode);
+      const sprintAllowed = isRiding(this.transportMode) || !_canSprint || _canSprint();
+      this.isRunning = this._runMode && canRunUnlessRiding(this.transportMode) && sprintAllowed;
+      if (!sprintAllowed) this._toggleRun = false;
       // CROUCH-SNEAK (a recorded departure, Port-Ledger A): CROUCHED IS SNEAKING. DFU keeps the two apart - a height
       // (PlayerHeightChanger) and a slow walk (PlayerSpeedChanger's sneakingMode) - and the player asked for one key
       // that does both, Morrowind's way. So the crouch toggle carries the sneak arm with it: the crouched-sneak speed
       // below (the crouch base halved, less one classic unit) and with it the P13 stealth half-speed gate. The Sneak
       // action still answers for a player who binds it (it ships unbound); running still beats both.
       this.isSneaking = !this.isRunning && (this._sneakMode || this.crouching);
+    } else if (this.isRunning && !isRiding(this.transportMode) && _canSprint && !_canSprint()) {
+      this.isRunning = false;
+      this._toggleRun = false;
     }
     // F-C3 (self-audit 3, ApplyInputSpeedAdjustment :121-125): running
     // CLEARS sneakingMode - "switch sneaking off if was previously

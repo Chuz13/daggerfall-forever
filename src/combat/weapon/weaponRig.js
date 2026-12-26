@@ -116,6 +116,7 @@ import '../../systems/martialPowers.js';   // MARTIAL3/4 (bible/05-Combat/Martia
 import { techniqueHands } from '../technique/techniqueFx.js';   // TECH-FX: a technique's push of the first-person layer
 import { tacticalConsumeHandsDip } from '../tacticalConsume.js';
 import { isDfuCastMode, isTacticalCasting, tacticalCastElement, tacticalCastFrameIndex, cancelTacticalCast, takeTacticalReleaseOpts } from '../tacticalCast.js';
+import { isStaminaWinded } from '../combatStamina.js';
 import { combatSimScale, onPlayerEnvHit } from '../combatFeel.js';
 import { playerHarmedWithin } from '../../systems/harmMark.js';   // RIFLE-STANCE: a foe's harm on the player - the fight a long gun's aim reads
 import { RIFLE_EASE } from '../gun/rifleStance.js';
@@ -2027,7 +2028,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
       stepTechnique(dt, _techCtx);
       // STAGE 3: Active Block, Parry, and Shove
       const blkInputHeld = blockHeld ? !!blockHeld() : !!actionDown?.('BlockParry');
-      if (blkInputHeld && isTacticalCasting()) cancelTacticalCast();
+      if (blkInputHeld && !isStaminaWinded() && isTacticalCasting()) cancelTacticalCast();
       const blk = stepActiveBlock(dt, {
         inputHeld: blkInputHeld,
         attackHeld: _held,

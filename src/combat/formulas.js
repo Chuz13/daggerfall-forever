@@ -42,6 +42,15 @@ import { equipTableOf, lowerCondition, dfuBlowWear, slotForBodyPart, EQUIP_SLOTS
 import { SHIELD_PARTS } from '../systems/armorMaterials.js';
 import { isHandWraps } from '../characters/handWrapsIds.js';   // HAND-WRAPS: the fists' weapon (a leaf)
 import { clawMetalDamage } from './clawMetal.js';   // BAL6-GAUNTLETS: the beast's claws take its gauntlets' metal
+let _exhaustedDamageMult = null;
+/**
+ * Leaf/cycle-free registration for Combat Stamina's exhausted damage multiplier (0.65 / 0.80 / 1.0).
+ * @param {((entity: any) => number) | null} fn
+ */
+export function registerExhaustedDamageMult(fn) {
+  _exhaustedDamageMult = typeof fn === 'function' ? fn : null;
+}
+
 import { totalWeight } from '../systems/inventory.js';   // EW1: ItemCollection.GetWeight, the one home for a stack's kg
 import { bestiaryMasteryDamageMult } from '../systems/bestiary/bestiaryStore.js';
 import { liveVampirism, liveUndeadCurse } from '../systems/racialLive.js';   // VU1: an import-free LEAF - vampirism.js cycles back here through loot.js
@@ -1007,6 +1016,13 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   if (damage > 0 && attacker.isPlayer && !attacker.peer) {
     const k = mentorGearScale(attacker);
     if (k < 1) damage = Math.max(1, Math.round(damage * k));
+    if (_exhaustedDamageMult) {
+      const ex = _exhaustedDamageMult(attacker);
+      if (Number.isFinite(ex) && ex > 0 && ex < 1) {
+        damage = Math.max(1, Math.round(damage * ex));
+        if (notes.diag?.damage) notes.diag.damage.exhaustedMult = ex;
+      }
+    }
   }
   if (damage > 0 && target?.isPlayer && !target.peer && !attacker.isPlayer) {
     const m = mentorDamageTakenMult(target);

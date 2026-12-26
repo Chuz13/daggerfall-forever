@@ -22,6 +22,7 @@ import { getItemHands, ITEM_HANDS } from '../characters/equipTable.js';
 import { EQUIP_SLOTS } from '../systems/equip.js';
 import { WEAPON_TYPES, weaponTypeForItem } from './fpsWeapon.js';
 import { registerExhaustedSwingMult } from '../characters/weaponStates.js';
+import { registerExhaustedDamageMult } from './formulas.js';
 import { registerCanSprint } from '../player/motor.js';
 import { hasSpecialAbility, SPECIAL_ABILITY } from '../systems/rest/rest.js';
 import { entityImprovedAthleticism } from '../systems/enchantments.js';
@@ -338,12 +339,21 @@ export function staminaSkillDiscount(skillVal) {
 
 /**
  * Reads the effective skill (0..200) for discount calculation without mutating entity.
+ * Supports both vanilla integer skill IDs (0..34) and CSF string skill IDs (e.g. 'dff:heavy_armor').
  * @param {any} entity
- * @param {number} skillId
+ * @param {number | string} skillId
  * @returns {number}
  */
 function effectiveSkillForDiscount(entity, skillId) {
-  if (!entity || !Number.isInteger(skillId) || skillId < 0) return 0;
+  if (!entity) return 0;
+  if (typeof skillId === 'string') {
+    try {
+      return Math.max(0, Math.min(200, Number(skillValue(entity, /** @type {any} */ (skillId))) || 0));
+    } catch {
+      return 0;
+    }
+  }
+  if (!Number.isInteger(skillId) || skillId < 0) return 0;
   try {
     const o = entity.skillOverrides;
     if (o && o[skillId] != null) return Math.max(0, Math.min(200, Number(o[skillId]) || 0));
@@ -822,6 +832,7 @@ export function currentRegenPctPerSec(entity, opts = undefined) {
  *   inCombat?: boolean,
  *   blocking?: boolean,
  *   sprinting?: boolean,
+ *   standing?: boolean,
  *   climbing?: boolean,
  *   swimming?: boolean,
  *   waterWalking?: boolean,
@@ -909,7 +920,7 @@ export function stepCombatStamina(realDt, ctx) {
       const swimSkill = effectiveSkillForDiscount(entity, SKILLS.Swimming);
       _st.swimFailed = Math.random() * 100 >= Math.min(99, swimSkill);
     }
-    const moving = !!ctx.sprinting || !blocking;
+    const moving = ctx.standing !== undefined ? !ctx.standing : !!ctx.sprinting;
     const baseSwimFp = _st.swimFailed
       ? COMBAT_STAMINA_CONST.SWIM_FAIL_FP_S
       : (moving ? COMBAT_STAMINA_CONST.SWIM_MOVE_FP_S : COMBAT_STAMINA_CONST.SWIM_TREAD_FP_S);
@@ -1041,6 +1052,7 @@ export function getCombatStaminaHudState(entity, nowMin = undefined) {
 // ── Registrations (leaf callbacks + mid-game mode switch hygiene) ────────────────────────────────────────────────────
 
 registerExhaustedSwingMult(exhaustedSwingSpeedMult);
+registerExhaustedDamageMult(exhaustedDamageMult);
 registerCanSprint(staminaAllowsSprint);
 addPrefListener((key) => {
   if (key === FATIGUE_MODE_PREF) resetCombatStamina();
