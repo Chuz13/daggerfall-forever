@@ -127,7 +127,7 @@ test('pricing never mutates item.value, scales with items-quality, and reaches h
   assert.ok(pOff >= 380_000, `Daedric Legendary must be expensive (got ${pOff})`);
   assert.ok(pOff <= 980_000, `Price stays within soft cap (got ${pOff})`);
 
-  sword.quality = 4; // Masterwork
+  sword.itemQuality = 4; // Masterwork
   const pQualityOn = computeGoodMarketPrice(sword, { regionIndex: 17, sellerTrait: 'MERCENARY', qualityEnabled: true, rng: () => 0.5 });
   const pQualityOff = computeGoodMarketPrice(sword, { regionIndex: 17, sellerTrait: 'MERCENARY', qualityEnabled: false, rng: () => 0.5 });
   assert.ok(pQualityOn > pQualityOff, `items-quality Masterwork must increase market price (${pQualityOn} vs ${pQualityOff})`);

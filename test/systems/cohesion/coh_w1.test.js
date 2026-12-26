@@ -210,3 +210,63 @@ test('COH-W1a: livingConfig keeps uninitialized default false and recovers after
   setPref('livingBounties', PRESENCE.MID);
   assert.equal(isLivingBountyScalingEnabled(), true, 're-enabling via setPref restores scaling');
 });
+
+test('COH-W1b: itemQualityOf isolates items-quality from DFO crafted item.quality and migrates all 4 containers losslessly', async () => {
+  const { itemQualityOf } = await import('../../../src/systems/mods/modDataSync.js');
+  const { setItemFields } = await import('../../../src/systems/item/itemTemplates.js');
+  const { savedItemLists, repairItemLists } = await import('../../../src/systems/save/save.js');
+
+  assert.equal(itemQualityOf({ itemQuality: 3 }), 3);
+  assert.equal(itemQualityOf({ quality: 4, provenance: 'p_123' }), null, 'crafted item.quality ignored by items-quality');
+
+  const crafted = setItemFields({ group: 'Weapons', templateIndex: 120, material: 1, quality: 4, provenance: 'p_123' });
+  assert.equal(crafted.quality, 4);
+  assert.equal(crafted.itemQuality, undefined, 'setItemFields does not stamp itemQuality on crafted items');
+
+  const makeLegacy = (q, extra = {}) => ({ group: 'Weapons', templateIndex: 120, material: 1, quality: q, value: 100, ...extra });
+  const snap = {
+    items: [makeLegacy(0), makeLegacy(1), makeLegacy(4)],
+    wagonItems: [],
+    bagItems: [],
+    furnishings: [],
+    otherItems: [],
+    dragonKeep: { bags: [makeLegacy(2)] },
+    modData: {
+      offlineHomes: { homes: [{ mapId: 1, buildingKey: 2, chests: { c1: [makeLegacy(3)] } }] },
+      offlineMarket: {
+        listingsByRegion: { 17: [{ id: 'l1', item: makeLegacy(4) }] },
+        deliveries: [{ id: 'd1', item: makeLegacy(0) }],
+      },
+      miniDungeons: [{ id: 'md1', containers: [{ id: 'k1', items: [makeLegacy(4, { provenance: 'p_keep' })] }] }],
+    },
+  };
+
+  const lists = savedItemLists(snap, snap);
+  repairItemLists(lists);
+  // Idempotent second pass
+  repairItemLists(lists);
+
+  // q=0, 1, 4 without provenance migrate cleanly & delete quality
+  assert.equal(snap.items[0].itemQuality, 0);
+  assert.equal(snap.items[0].quality, undefined);
+  assert.equal(snap.items[1].itemQuality, 1);
+  assert.equal(snap.items[1].quality, undefined);
+  assert.equal(snap.items[2].itemQuality, 4);
+  assert.equal(snap.items[2].quality, undefined);
+
+  // q=2, 3 without provenance preserve BOTH fields losslessly
+  assert.equal(snap.dragonKeep.bags[0].itemQuality, 2);
+  assert.equal(snap.dragonKeep.bags[0].quality, 2);
+  assert.equal(snap.modData.offlineHomes.homes[0].chests.c1[0].itemQuality, 3);
+  assert.equal(snap.modData.offlineHomes.homes[0].chests.c1[0].quality, 3);
+
+  // offlineMarket listing & delivery covered
+  assert.equal(snap.modData.offlineMarket.listingsByRegion[17][0].item.itemQuality, 4);
+  assert.equal(snap.modData.offlineMarket.listingsByRegion[17][0].item.quality, undefined);
+  assert.equal(snap.modData.offlineMarket.deliveries[0].item.itemQuality, 0);
+  assert.equal(snap.modData.offlineMarket.deliveries[0].item.quality, undefined);
+
+  // miniDungeons crafted item keeps quality: 4 and never gets itemQuality
+  assert.equal(snap.modData.miniDungeons[0].containers[0].items[0].quality, 4);
+  assert.equal(snap.modData.miniDungeons[0].containers[0].items[0].itemQuality, undefined);
+});

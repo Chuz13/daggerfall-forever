@@ -13299,7 +13299,7 @@ market.offline.inTransitEta,nog {eta}
 market.offline.search,Zoeken
 market.offline.buy,Kopen
 market.offline.regional,streekspecialiteit
-market.offline.mastersWork,Meesterwerk
+market.offline.mastersWork,Werk van de meester
 market.offline.noHistory,Nog geen marktprijzen vastgelegd.
 market.offline.recentTrades,Recente aankopen
 market.offline.empty,Geen waren komen overeen met je filters.

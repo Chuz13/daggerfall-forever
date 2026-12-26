@@ -13299,7 +13299,7 @@ market.offline.inTransitEta,{eta} kaldı
 market.offline.search,Ara
 market.offline.buy,Satın Al
 market.offline.regional,yerel özel ürün
-market.offline.mastersWork,Usta İşi
+market.offline.mastersWork,Ustanın eseri
 market.offline.noHistory,Henüz kayıtlı pazar fiyatı yok.
 market.offline.recentTrades,Son satın alımlar
 market.offline.empty,Filtrelerine uyan mal bulunamadı.

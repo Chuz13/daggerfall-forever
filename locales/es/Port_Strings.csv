@@ -13299,7 +13299,7 @@ market.offline.inTransitEta,{eta} rest.
 market.offline.search,Buscar
 market.offline.buy,Comprar
 market.offline.regional,especialidad local
-market.offline.mastersWork,Obra maestra
+market.offline.mastersWork,Trabajo del maestro
 market.offline.noHistory,Aún no hay precios registrados.
 market.offline.recentTrades,Compras recientes
 market.offline.empty,Ninguna mercancía coincide con tus filtros.

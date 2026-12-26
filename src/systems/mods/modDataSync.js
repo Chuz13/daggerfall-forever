@@ -1115,6 +1115,19 @@ export function getQualityConfig(quality) {
 }
 
 /**
+ * Reads an item's `items-quality` tier (0..4) from `item.itemQuality`, returning null if unset.
+ * Deliberately ignores DFO Crafting/Tempering `item.quality` so the two systems stay separated.
+ * @param {any} item
+ * @returns {number|null}
+ */
+export function itemQualityOf(item) {
+  if (!item || typeof item !== 'object') return null;
+  return Number.isInteger(item.itemQuality) && item.itemQuality >= 0 && item.itemQuality <= 4
+    ? item.itemQuality
+    : null;
+}
+
+/**
  * Get damage modifier for an item's quality.
  * @param {number|undefined|null} quality
  * @returns {number}

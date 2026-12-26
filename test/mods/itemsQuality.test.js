@@ -71,7 +71,7 @@ test('items-quality: zero changes when mod is disabled (exact vanilla baseline)'
   assert.equal(materialArmorValue(ARMOR_MATERIAL.Daedric), 21);
 
   // Tooltips show NO quality line when mod is off
-  const sword = { group: 'Weapons', templateIndex: WEAPONS_ENUM.Longsword, material: 1, quality: 4 };
+  const sword = { group: 'Weapons', templateIndex: WEAPONS_ENUM.Longsword, material: 1, itemQuality: 4 };
   assert.equal(itemQualityText(sword), null);
   const rows = itemStatRows(sword);
   assert.equal(rows.some((r) => r.label === 'Quality'), false);
@@ -155,7 +155,7 @@ test('items-quality: active mod data sync and calculations', () => {
   assert.equal(materialArmorValue(ARMOR_MATERIAL.Daedric), 14);
 
   // Tooltip with active mod
-  const mwSword = { group: 'Weapons', templateIndex: WEAPONS_ENUM.Longsword, material: 1, quality: 4 };
+  const mwSword = { group: 'Weapons', templateIndex: WEAPONS_ENUM.Longsword, material: 1, itemQuality: 4 };
   assert.equal(itemQualityText(mwSword), 'Masterwork');
   const rows = itemStatRows(mwSword);
   const qRow = rows.find((r) => r.label === 'Quality');
@@ -167,13 +167,13 @@ test('items-quality: active mod data sync and calculations', () => {
 });
 
 test('items-quality: item law and save compatibility', () => {
-  // Items with quality 0..4 are lawful without provenance
+  // Items with itemQuality 0..4 (and legacy/tempered quality 0..4) are lawful without provenance
   for (let q = 0; q <= 4; q++) {
     const sword = {
       group: 'Weapons',
       templateIndex: WEAPONS_ENUM.Longsword,
       material: 1, // Steel
-      quality: q,
+      itemQuality: q,
       currentCondition: 100,
       maxCondition: 100,
       value: 100,
@@ -181,17 +181,20 @@ test('items-quality: item law and save compatibility', () => {
       flags: 0,
     };
     const findings = itemFindings(sword);
-    assert.deepEqual(findings, [], `Quality ${q} sword must be lawful`);
+    assert.deepEqual(findings, [], `itemQuality ${q} sword must be lawful`);
+    const legacySword = { ...sword, quality: q };
+    delete legacySword.itemQuality;
+    assert.deepEqual(itemFindings(legacySword), [], `Legacy/tempered quality ${q} sword must remain lawful`);
   }
 
-  // setItemFields defaults missing quality to 1 (Standard)
+  // setItemFields defaults missing itemQuality to 1 (Standard)
   const legacyItem = {
     group: 'Weapons',
     templateIndex: WEAPONS_ENUM.Broadsword,
     material: 0,
   };
   const filled = setItemFields(legacyItem);
-  assert.equal(filled.quality, 1, 'Legacy weapon must default to Standard (1)');
+  assert.equal(filled.itemQuality, 1, 'Legacy weapon must default to Standard (1) on itemQuality');
 });
 
 test('items-quality: value and condition scaling with active mod', () => {
@@ -214,9 +217,9 @@ test('items-quality: value and condition scaling with active mod', () => {
   syncModData();
 
   const baseBroadsword = { group: 'Weapons', templateIndex: WEAPONS_ENUM.Broadsword, material: 1 };
-  const standardSword = setItemFields({ ...baseBroadsword, quality: 1 });
-  const masterworkSword = setItemFields({ ...baseBroadsword, quality: 4 });
-  const crudeSword = setItemFields({ ...baseBroadsword, quality: 0 });
+  const standardSword = setItemFields({ ...baseBroadsword, itemQuality: 1 });
+  const masterworkSword = setItemFields({ ...baseBroadsword, itemQuality: 4 });
+  const crudeSword = setItemFields({ ...baseBroadsword, itemQuality: 0 });
 
   assert.ok(masterworkSword.value > standardSword.value, 'Masterwork should cost more than standard');
   assert.ok(crudeSword.value < standardSword.value, 'Crude should cost less than standard');
@@ -250,9 +253,9 @@ test('items-quality: armor value with quality tiers when active', () => {
   });
   syncModData();
 
-  const stdCuirass = { group: 'Armor', templateIndex: 102, material: ARMOR_MATERIAL.Iron, quality: 1 };
-  const mwCuirass = { group: 'Armor', templateIndex: 102, material: ARMOR_MATERIAL.Iron, quality: 4 };
-  const crudeCuirass = { group: 'Armor', templateIndex: 102, material: ARMOR_MATERIAL.Iron, quality: 0 };
+  const stdCuirass = { group: 'Armor', templateIndex: 102, material: ARMOR_MATERIAL.Iron, itemQuality: 1 };
+  const mwCuirass = { group: 'Armor', templateIndex: 102, material: ARMOR_MATERIAL.Iron, itemQuality: 4 };
+  const crudeCuirass = { group: 'Armor', templateIndex: 102, material: ARMOR_MATERIAL.Iron, itemQuality: 0 };
 
   const baseIronVal = materialArmorValue(ARMOR_MATERIAL.Iron);
   assert.equal(itemArmorValue(stdCuirass), baseIronVal);
@@ -311,7 +314,7 @@ test('items-quality: roll shop quality distribution and shelf stocking', () => {
   const vanillaArmorOrWeapons = vanillaStock.filter((it) => it.group === 'Armor' || it.group === 'Weapons');
   assert.ok(vanillaArmorOrWeapons.length > 0, 'Shop stocked armor or weapons');
   for (const it of vanillaArmorOrWeapons) {
-    assert.equal(it.quality, 1, 'Without mod, shelf item quality is standard (1)');
+    assert.equal(it.itemQuality, 1, 'Without mod, shelf item itemQuality is standard (1)');
     const line = itemLine(it);
     assert.equal(line.quality, null, 'Without mod, itemLine quality is null');
   }
@@ -364,8 +367,8 @@ test('items-quality: roll shop quality distribution and shelf stocking', () => {
   const modEquip = modStock.filter((it) => (it.group === 'Armor' || it.group === 'Weapons') && it.name !== 'Arrow' && it.name !== 'Hand Wraps');
   assert.ok(modEquip.length > 0, 'High-end shop stocked items');
   for (const it of modEquip) {
-    assert.ok(it.quality >= 1 && it.quality <= 4, `Quality is valid tier, got ${it.quality}`);
-    assert.notEqual(it.quality, 0, 'Quality 20 shop never rolls Crude (tier 0)');
+    assert.ok(it.itemQuality >= 1 && it.itemQuality <= 4, `itemQuality is valid tier, got ${it.itemQuality}`);
+    assert.notEqual(it.itemQuality, 0, 'Quality 20 shop never rolls Crude (tier 0)');
     const line = itemLine(it);
     assert.ok(line.quality != null, 'itemLine has quality label');
   }

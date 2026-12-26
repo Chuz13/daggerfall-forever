@@ -551,7 +551,7 @@ export function createRandomArmor(playerLevel, rolls = Math.random) {
   // AUDIT-RR F6: the class ctor names the item from its template BEFORE SetVariant prefixes it (ItemJerkin.cs:29-46), and
   // ApplyArmorMaterial prices it before the fold - both are SetItem's own order, so the mint goes through it
   const quality = rollItemQuality(playerLevel, rolls);
-  return setItemFields({ group: 'Armor', templateIndex: piece, material: randomArmorMaterial(playerLevel, rolls), quality });
+  return setItemFields({ group: 'Armor', templateIndex: piece, material: randomArmorMaterial(playerLevel, rolls), itemQuality: quality });
 }
 
 const pick = (list, rolls) => list[Math.floor(rolls() * list.length)];

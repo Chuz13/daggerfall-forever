@@ -135,8 +135,8 @@ export function itemArmorValue(item) {
   if (styleAc != null) {
     let result = styleAc;
     if (item?.artifact && item?.group === 'Armor') result = Math.trunc(result / 2);
-    if (item?.quality != null && item?.group === 'Armor' && _qualityArmorModifierResolver) {
-      result = Math.max(1, result + _qualityArmorModifierResolver(item.quality));
+    if (item?.itemQuality != null && item?.group === 'Armor' && _qualityArmorModifierResolver) {
+      result = Math.max(1, result + _qualityArmorModifierResolver(item.itemQuality));
     }
     return result;
   }
@@ -144,8 +144,8 @@ export function itemArmorValue(item) {
   if (custom != null) return custom;
   let result = materialArmorValue(item?.material ?? ARMOR_MATERIAL.Leather);
   if (item?.artifact && item?.group === 'Armor') result = Math.trunc(result / 2); // :1054-1056
-  if (item?.quality != null && item?.group === 'Armor' && _qualityArmorModifierResolver) {
-    result = Math.max(1, result + _qualityArmorModifierResolver(item.quality));
+  if (item?.itemQuality != null && item?.group === 'Armor' && _qualityArmorModifierResolver) {
+    result = Math.max(1, result + _qualityArmorModifierResolver(item.itemQuality));
   }
   return result;
 }

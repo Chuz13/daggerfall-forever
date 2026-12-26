@@ -11,7 +11,7 @@
 import { rriNativeMaterialValue } from '../roleplayRealismItems/rriItems.js';
 import { familyOfNative, MATERIAL_FAMILY } from '../armorMaterials.js';
 import { rarityOf, isPerfect, isCursed, isDamned, socketsOf } from '../loot/lootRarity.js';
-import { isQualityEnabled, getQualityPriceMultiplier } from '../mods/modDataSync.js';
+import { isQualityEnabled, getQualityPriceMultiplier, itemQualityOf } from '../mods/modDataSync.js';
 import { getRegionEconomyMultipliers } from '../living/regionEconomy.js';
 import { getRegionState, CRISIS_TYPE } from '../living/regionState.js';
 import { isMasterWork } from '../../net/masterLaw.js';
@@ -146,7 +146,7 @@ export function computeGoodMarketPrice(
   if (isCursed(item)) price *= isDamned(item) ? 0.95 : 0.88;
 
   // Optional `items-quality` mod scaling
-  price *= marketQualityMultiplier(item?.quality, qualityEnabled);
+  price *= marketQualityMultiplier(itemQualityOf(item), qualityEnabled);
 
   // Regional crisis economy
   const eco = getRegionEconomyMultipliers(regionIndex);

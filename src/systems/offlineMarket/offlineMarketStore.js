@@ -179,7 +179,7 @@ function expiryMinutesFor(kind, item, rng) {
   } else if (item) {
     const tier = rarityOf(item);
     const metal = itemMetalTier(item);
-    if (tier === 'legendary' || isMasterWork(item) || (tier === 'rare' && metal >= 9) || Number(item.quality) >= 4) {
+    if (tier === 'legendary' || isMasterWork(item) || (tier === 'rare' && metal >= 9) || Number(item.quality) >= 4 || Number(item.itemQuality) >= 4) {
       minD = OFFLINE_MARKET_TUNING.topExpiryMinDays;
       maxD = OFFLINE_MARKET_TUNING.topExpiryMaxDays;
     }

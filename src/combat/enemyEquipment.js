@@ -189,7 +189,7 @@ export function createWeapon(templateIndex, material, rolls = Math.random, quali
  *  multiplier lands on it, because `value *= 3 * mult` (:649) is a write
  *  to a stored field - itemBaseValue's ammunition floor is the arrow
  *  ARM's, not this pair's. */
-export function weaponOfMaterial(templateIndex, material, quality = null) {
+export function weaponOfMaterial(templateIndex, material, itemQuality = null) {
   if (templateIndex === HAND_WRAPS_TEMPLATE) material = 0; // HAND-WRAPS: cloth - no metal, whatever the roll (systems/handWraps.js)
   const t = templateByIndex(templateIndex);
   const name = WEAPON_BY_INDEX[templateIndex] ?? t?.name; // AUDIT-RR2 G12: SetItem's `shortName = itemTemplate.name` (DaggerfallUnityItem.cs:551) - the class enum has no 513/514
@@ -201,20 +201,20 @@ export function weaponOfMaterial(templateIndex, material, quality = null) {
     flags: 0,
     minDamage: weaponMinDamage(templateIndex),
     maxDamage: weaponMaxDamage(templateIndex),
-    ...(quality != null ? { quality } : {}),
+    ...(itemQuality != null ? { itemQuality } : {}),
   })); // AUDIT 23 (items-5): the condition mints with the item
 }
 
 /** CreateArmor (ItemBuilder.cs:428-436): CreateItem then ApplyArmorSettings - SetItem's fresh piece at the material,
  *  its variant given (UpgradeLoot's re-mint keeps the piece's own) or left to the mint. The corpse's pieces and There's a
  *  Hole in the Bottom of the Ocean's UpgradeLoot mint through it. */
-export const armorOfMaterial = (templateIndex, material, variant = null, quality = null) =>
+export const armorOfMaterial = (templateIndex, material, variant = null, itemQuality = null) =>
   mintCondition(setItemFields({
     group: 'Armor',
     templateIndex,
     material,
     ...(variant != null ? { variant } : {}),
-    ...(quality != null ? { quality } : {}),
+    ...(itemQuality != null ? { itemQuality } : {}),
   }));
 
 /** Weapons.Arrow's template index - ItemBuilder.CreateWeapon's one
@@ -256,8 +256,8 @@ export function rollEnemyEquipment(entity, variant, playerLevel, rolls = Math.ra
     const shield = range(ARMOR_ENUM.Buckler, ARMOR_ENUM.Round_Shield);
     if (dice100(chance, rolls())) {
       const q = rollItemQuality(itemLevel, rolls);
-      leftHand = { templateIndex: shield, shield: true, quality: q };
-      armorPieces.push({ piece: shield, material: randomArmorMaterial(itemLevel, rolls), shield: true, quality: q });
+      leftHand = { templateIndex: shield, shield: true, itemQuality: q };
+      armorPieces.push({ piece: shield, material: randomArmorMaterial(itemLevel, rolls), shield: true, itemQuality: q });
     } else if (dice100(chance, rolls())) {
       leftHand = createWeapon(range(WEAPONS_ENUM.Dagger, WEAPONS_ENUM.Shortsword), randomMaterial(itemLevel, rolls), rolls, rollItemQuality(itemLevel, rolls));
     }
@@ -279,7 +279,7 @@ export function rollEnemyEquipment(entity, variant, playerLevel, rolls = Math.ra
     ARMOR_ENUM.Greaves,
     ARMOR_ENUM.Boots,
   ]) {
-    if (dice100(chance, rolls())) armorPieces.push({ piece, material: randomArmorMaterial(itemLevel, rolls), quality: rollItemQuality(itemLevel, rolls) });
+    if (dice100(chance, rolls())) armorPieces.push({ piece, material: randomArmorMaterial(itemLevel, rolls), itemQuality: rollItemQuality(itemLevel, rolls) });
   }
   // poisoned-weapon chance pends the poison system (Systems arc)
   return { rightHand, leftHand, armorPieces };
@@ -322,11 +322,12 @@ export function enemyArmorValues(entity, armorPieces) {
       // Items.AddItem gives it.
       const part = pieceBodyPart(a.piece);
       if (part == null || part === BODY_PARTS.Feet) continue; // RRI2: the Feet bound holds for a custom piece worn there (the Sollerets, the leather Boots) exactly as for the classic Boots
-      const qMod = a.quality != null ? getQualityArmorModifier(a.quality) : 0;
+      const iq = a.itemQuality ?? a.quality;
+      const qMod = iq != null ? getQualityArmorModifier(iq) : 0;
       const pieceVal = a.item
         ? itemArmorValue(a.item)
         : a.mwStyle
-          ? itemArmorValue({ group: 'Armor', templateIndex: a.piece, material: a.material, mwStyle: a.mwStyle, quality: a.quality })
+          ? itemArmorValue({ group: 'Armor', templateIndex: a.piece, material: a.material, mwStyle: a.mwStyle, itemQuality: iq })
           : Math.max(1, materialArmorValue(a.material) + qMod);
       armorValues[part] -= pieceVal * 5;
     }
@@ -389,7 +390,7 @@ export function equipmentItems(eq) {
   // neither, so staging it at an armorer summed the lot to NaN and the
   // smith offered 0 for everything in the deal. Through the one export.
   for (const a of eq.armorPieces) {
-    const it = armorOfMaterial(a.piece, a.material, null, a.quality);
+    const it = armorOfMaterial(a.piece, a.material, null, a.itemQuality ?? a.quality);
     if (a.mwStyle) {
       it.mwStyle = a.mwStyle;
       if (a.dye != null) it.dye = a.dye;

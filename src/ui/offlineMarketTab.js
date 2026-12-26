@@ -24,7 +24,7 @@ import {
 import { QUALITY_NAMES, MASTERWORK, recipeById } from '../net/recipeLaw.js';
 import { isMasterWork } from '../net/masterLaw.js';
 import { RARITIES, rarityOf, rarityRank } from '../systems/loot/lootRarity.js';
-import { itemLongName } from '../systems/item/itemInfo.js';
+import { itemLongName, itemQualityText } from '../systems/item/itemInfo.js';
 import { itemLookRows } from '../systems/item/itemLook.js';
 import { isCraftedFurniture } from '../systems/smithItems.js';
 import { t } from '../systems/textManager.js';
@@ -556,7 +556,7 @@ export function createOfflineMarketTab(m, ui) {
         ? [row.sellerName, row.isHomeRegional ? t('market.offline.regional', 'local specialty') : null, left.text]
         : [
             row.sellerName,
-            row.provenanceText ?? (row.item && Number.isInteger(row.item.quality) ? QUALITY_NAMES[row.item.quality] : null),
+            row.provenanceText ?? (row.kind === 'good' ? itemQualityText(row.item) : (row.item && Number.isInteger(row.item.quality) ? QUALITY_NAMES[row.item.quality] : null)),
             row.kind === 'good' ? wearText(wearOf(row.item)) : (isMasterWork(row.item) ? t('market.offline.mastersWork', "Master's Work") : null),
             left.text,
           ];

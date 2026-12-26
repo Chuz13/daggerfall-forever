@@ -13299,7 +13299,7 @@ market.offline.inTransitEta,zbývá {eta}
 market.offline.search,Hledat
 market.offline.buy,Koupit
 market.offline.regional,místní specialita
-market.offline.mastersWork,Mistrovské dílo
+market.offline.mastersWork,Práce mistra
 market.offline.noHistory,Zatím nebyly zaznamenány žádné ceny.
 market.offline.recentTrades,Nedávné nákupy
 market.offline.empty,Vašim filtrům na této vývěsce neodpovídá žádné zboží.

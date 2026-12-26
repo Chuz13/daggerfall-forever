@@ -647,7 +647,7 @@ export function stockShopShelf(
           const chance = prov === 'bay' ? 0.15 : 0.30;
           if (rolls() < chance) {
             const wStyle = pickRegionalWeaponStyle({ regionIndex: playerEntity?.regionIndex, level, templateIndex, rolls });
-            const styled = wStyle ? createMwStyledWeapon(wStyle, templateIndex, { quality: itemQuality }) : null;
+            const styled = wStyle ? createMwStyledWeapon(wStyle, templateIndex, { itemQuality }) : null;
             if (styled) {
               addItem(items, styled);
               continue;
@@ -666,7 +666,7 @@ export function stockShopShelf(
           const chance = prov === 'bay' ? 0.15 : 0.30;
           if (rolls() < chance) {
             const aStyle = pickRegionalArmorStyle({ regionIndex: playerEntity?.regionIndex, level, templateIndex, rolls });
-            const styled = aStyle ? createMwStyledArmor(aStyle, templateIndex, { quality: itemQuality, rolls }) : null;
+            const styled = aStyle ? createMwStyledArmor(aStyle, templateIndex, { itemQuality, rolls }) : null;
             if (styled) {
               addItem(items, styled);
               continue;
@@ -678,7 +678,7 @@ export function stockShopShelf(
           templateIndex,
           material,
           variant: randomizeArmorVariant(templateIndex, material, rolls),
-          quality: itemQuality,
+          itemQuality,
         });
       } else if (group === 'MensClothing' || group === 'WomensClothing') {
         // CreateMensClothing/CreateWomensClothing roll the VARIANT
@@ -723,8 +723,8 @@ export function stockShopShelf(
         const stockChance = Math.trunc((customChanceMod * 5 * (21 - t.rarity)) / 100);
         if (!dice100(stockChance, rolls())) continue;
         const itemQuality = rollShopItemQuality(quality, rolls);
-        if (group === 'Weapons') add({ group, templateIndex, material: randomMaterial(level, rolls), flags: 0, quality: itemQuality });
-        else if (group === 'Armor') add({ group, templateIndex, material: randomArmorMaterial(level, rolls), quality: itemQuality });
+        if (group === 'Weapons') add({ group, templateIndex, material: randomMaterial(level, rolls), flags: 0, itemQuality });
+        else if (group === 'Armor') add({ group, templateIndex, material: randomArmorMaterial(level, rolls), itemQuality });
         else add({ group, templateIndex });
       }
     }

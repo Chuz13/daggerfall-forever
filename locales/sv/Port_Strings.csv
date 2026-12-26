@@ -13299,7 +13299,7 @@ market.offline.inTransitEta,{eta} kvar
 market.offline.search,Sök
 market.offline.buy,Köp
 market.offline.regional,lokal specialitet
-market.offline.mastersWork,Mästerverk
+market.offline.mastersWork,Mästares verk
 market.offline.noHistory,Inga marknadspriser registrerade ännu.
 market.offline.recentTrades,Senaste köp
 market.offline.empty,Inga varor matchar dina filter på denna tavla.

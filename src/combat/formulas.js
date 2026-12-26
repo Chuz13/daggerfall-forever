@@ -545,7 +545,7 @@ export function weaponAttackDamage(attacker, target, damageMod, weapon, rolls = 
   }
   damage += damageModifier(liveStat(attacker, 'strength'));
   damage += getEffectiveWeaponMaterialModifier(weapon.material);   // half of the in-game display, per the source comment
-  damage += getQualityDamageModifier(weapon.quality);
+  damage += getQualityDamageModifier(weapon.itemQuality);
   if (damage < 1) damage = 0;
   damage += bonusOrPenaltyByEnemyType(attacker, target);
   damage = Math.round(damage * getMaterialDamageMultiplier(weapon?.material, target));
@@ -646,7 +646,7 @@ export function damageEquipment(attacker, target, damage, weapon, struckBodyPart
     let amount = Math.trunc((10 * damage + 50) / 100);
     if (amount === 0 && dice100(20, rolls())) amount = 1;
     let lossMult = item?.group === 'Weapons' && item.material !== undefined ? getMaterialConditionLossMultiplier(item.material) : 1.0;
-    if (item?.quality != null) lossMult *= getQualityConditionLossMultiplier(item.quality);
+    if (item?.itemQuality != null) lossMult *= getQualityConditionLossMultiplier(item.itemQuality);
     lowerCondition(item, dfuBlowWear(Math.round(amount * lossMult), rolls), owner, say);   // BALANCE1: DFU's amount, on the port's wear scale; WEAR-TWICE: twice it, WEAR-ONE: once again
   };
   hit(weapon, attacker);
@@ -916,7 +916,7 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
     if (attacker.isPlayer) notes.diag.damage.strMod = damageModifier(liveStat(attacker, 'strength'));
     if (weapon) {
       notes.diag.damage.matDamageMod = getEffectiveWeaponMaterialModifier(weapon.material);
-      notes.diag.damage.qualityDamageMod = getQualityDamageModifier(weapon.quality);
+      notes.diag.damage.qualityDamageMod = getQualityDamageModifier(weapon.itemQuality);
     }
     notes.diag.damage.enemyTypeMod = bonusOrPenaltyByEnemyType(attacker, target);
     notes.diag.damage.backstabApplied = Boolean(notes.backstab);

@@ -13299,7 +13299,7 @@ market.offline.inTransitEta,{eta} igjen
 market.offline.search,Søk
 market.offline.buy,Kjøp
 market.offline.regional,lokal spesialitet
-market.offline.mastersWork,Mesterverk
+market.offline.mastersWork,Mesters arbeid
 market.offline.noHistory,Ingen markedspriser registrert ennå.
 market.offline.recentTrades,Nylige kjøp
 market.offline.empty,Ingen varer passer filtrene dine på denne tavlen.

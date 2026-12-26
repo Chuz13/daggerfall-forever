@@ -653,7 +653,7 @@ export function pcaaoWeaponAttackDamage(
       ? pcaaoDamageModifier(stat(attacker, 'strength')) * 2
       : pcaaoDamageModifier(stat(attacker, 'strength'));
   damage += materialModifier(weapon);
-  damage += getQualityDamageModifier(weapon?.quality);
+  damage += getQualityDamageModifier(weapon?.itemQuality);
   if (damage < 1) damage = 0;
   if (damage >= 1) damage += pcaaoBonusOrPenaltyByEnemyType(attacker, target, rolls, damage);
   damage = Math.round(damage * getMaterialDamageMultiplier(weapon?.material, target));
