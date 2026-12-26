@@ -12,10 +12,10 @@ import { racialSuppressCrime } from '../lycanthropy.js';
 import { t } from '../textManager.js';
 import { isLich, isAnyLich, isPlayerDisguised } from './lichdomStatus.js';
 import { allSpawnedMinions, MINION_STANCES } from './minionController.js';
-import { FORK_FLAGS } from '../../config/forkFlags.js';
-import { NecroConfig, SOCIAL_LAW_MODES } from './necroConfig.js';
+import { NecroConfig, SOCIAL_LAW_MODES, isNecroActive } from './necroConfig.js';
 
 export const HAMMERFELL_REGIONS = Object.freeze(new Set([
+  'Hammerfell',
   'Sentinel',
   'Alik\'r Desert',
   'Dragontail Mountains',
@@ -25,7 +25,7 @@ export const HAMMERFELL_REGIONS = Object.freeze(new Set([
   'Lainlyn',
   'Santaki',
   'Totambu',
-  'Ephes',
+  'Ephesus',
   'Rihad',
   'Taneth',
 ]));
@@ -43,7 +43,7 @@ export function hasOpenNecroViolation(
   playerEntity,
   { isInsideSettlement = true, isDisguised = false } = {},
 ) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY || !isInsideSettlement || !playerEntity) {
+  if (!isNecroActive() || !isInsideSettlement || !playerEntity) {
     return false;
   }
   if (NecroConfig.socialLaw === SOCIAL_LAW_MODES.OFF) {
@@ -77,34 +77,38 @@ export function checkSettlementInfraction(
     crimeSeveritySink = null,
   } = {},
 ) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY || !isInsideSettlement || !playerEntity) {
+  if (!isNecroActive() || !isInsideSettlement || !playerEntity) {
     return { infraction: false, crime: CRIMES.None, alertText: null, isHostile: false };
   }
 
-  if (NecroConfig.socialLaw === SOCIAL_LAW_MODES.OFF) {
+  const lawMode = NecroConfig.socialLaw;
+  if (lawMode === SOCIAL_LAW_MODES.OFF) {
     return { infraction: false, crime: CRIMES.None, alertText: null, isHostile: false };
   }
 
+  const isMild = lawMode === SOCIAL_LAW_MODES.MILD;
   const isHammerfell = HAMMERFELL_REGIONS.has(regionName);
   const effectiveDisguised = isDisguised || isPlayerDisguised(playerEntity);
 
   // 1. Check Lich status (suppressed while Mortal Disguise spell/enchantment or hood is active)
   if (isAnyLich(playerEntity) && !effectiveDisguised) {
-    const crime = isHammerfell ? CRIMES.High_Treason : CRIMES.Treason;
+    const crime = isMild ? CRIMES.Vagrancy : (isHammerfell ? CRIMES.High_Treason : CRIMES.Treason);
     const curCrime = Number(playerEntity.crimeCommitted) || 0;
     if (!curCrime || (REPUTATION_LOSS_PER_CRIME[crime] ?? 0) > (REPUTATION_LOSS_PER_CRIME[curCrime] ?? 0)) {
       setCrimeCommitted(playerEntity, crime);
     }
-    const alertText = isHammerfell
-      ? 'Defiler of ancestors! By Tu\'whacca, strike the unholy fiend down!'
-      : 'A foul Lich walks our streets! Guards, sound the alarm!';
+    const alertText = isMild
+      ? t('necro.law.mildLich', 'Citizens recoil in fear at your unnatural visage and whisper for the watch.')
+      : (isHammerfell
+        ? t('necro.law.lichHammerfell', "Defiler of ancestors! By Tu'whacca, strike the unholy fiend down!")
+        : t('necro.law.lichStreet', 'A foul Lich walks our streets! Guards, sound the alarm!'));
     if (typeof crimeAlertSink === 'function') crimeAlertSink(alertText);
     if (typeof crimeSeveritySink === 'function') crimeSeveritySink(crime);
     return {
       infraction: true,
       crime,
       alertText,
-      isHostile: true,
+      isHostile: !isMild,
     };
   }
 
@@ -114,21 +118,23 @@ export function checkSettlementInfraction(
   );
 
   if (visibleMinions.length > 0) {
-    const crime = isHammerfell ? CRIMES.High_Treason : CRIMES.Criminal_Conspiracy;
+    const crime = isMild ? CRIMES.Vagrancy : (isHammerfell ? CRIMES.High_Treason : CRIMES.Criminal_Conspiracy);
     const curCrime = Number(playerEntity.crimeCommitted) || 0;
     if (!curCrime || (REPUTATION_LOSS_PER_CRIME[crime] ?? 0) > (REPUTATION_LOSS_PER_CRIME[curCrime] ?? 0)) {
       setCrimeCommitted(playerEntity, crime);
     }
-    const alertText = isHammerfell
-      ? 'Desecration! A necromancer and their walking corpses defile our city!'
-      : 'Guards! Necromancy in the city square! Slay the abominations!';
+    const alertText = isMild
+      ? t('necro.law.mildMinions', 'Townsfolk bar their doors at your walking dead and warn you to move on.')
+      : (isHammerfell
+        ? t('necro.law.minionsHammerfell', 'Desecration! A necromancer and their walking corpses defile our city!')
+        : t('necro.law.minionsStreet', 'Guards! Necromancy in the city square! Slay the abominations!'));
     if (typeof crimeAlertSink === 'function') crimeAlertSink(alertText);
     if (typeof crimeSeveritySink === 'function') crimeSeveritySink(crime);
     return {
       infraction: true,
       crime,
       alertText,
-      isHostile: true,
+      isHostile: !isMild,
     };
   }
 
@@ -156,10 +162,11 @@ export function reportCorpseHarvestCrime(
     say = null,
   } = {},
 ) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY || !playerEntity) {
+  if (!isNecroActive() || !playerEntity) {
     return { crimeCommitted: false, crime: CRIMES.None };
   }
-  if (NecroConfig.socialLaw === SOCIAL_LAW_MODES.OFF) {
+  const lawMode = NecroConfig.socialLaw;
+  if (lawMode === SOCIAL_LAW_MODES.OFF) {
     return { crimeCommitted: false, crime: CRIMES.None };
   }
   if (isInsideDungeon || (!isInsideSettlement && !isInsideBuilding)) {
@@ -169,7 +176,7 @@ export function reportCorpseHarvestCrime(
     return { crimeCommitted: false, crime: CRIMES.None };
   }
 
-  const harvestCrime = CRIMES.Assault;
+  const harvestCrime = lawMode === SOCIAL_LAW_MODES.MILD ? CRIMES.Vagrancy : CRIMES.Assault;
   const currentCrime = Number(playerEntity.crimeCommitted) || 0;
   const currentWeight = REPUTATION_LOSS_PER_CRIME[currentCrime] ?? 0;
   const newWeight = REPUTATION_LOSS_PER_CRIME[harvestCrime] ?? 0;
@@ -178,7 +185,7 @@ export function reportCorpseHarvestCrime(
     setCrimeCommitted(playerEntity, harvestCrime);
   }
 
-  if (typeof spawnWitnessGuards === 'function') {
+  if (lawMode !== SOCIAL_LAW_MODES.MILD && typeof spawnWitnessGuards === 'function') {
     spawnWitnessGuards();
   }
   if (typeof say === 'function') {

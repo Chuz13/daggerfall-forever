@@ -13303,3 +13303,13 @@ market.offline.mastersWork,名匠の逸品
 market.offline.noHistory,市場価格はまだ記録されていません。
 market.offline.recentTrades,最近の購入
 market.offline.empty,条件に一致する出品がありません。
+necro.law.lichHammerfell,先祖を冒涜する者め！トゥワッカの名の下に、その不浄な悪鬼を討て！
+necro.law.lichStreet,忌まわしきリッチが我らの通りを歩いている！衛兵よ、警報を鳴らせ！
+necro.law.minionsHammerfell,冒涜だ！死霊術師と歩く屍が我らの街を汚している！
+necro.law.minionsStreet,衛兵！広場で死霊術が使われている！あの忌むべき者たちを討て！
+necro.law.mildLich,市民はあなたの不自然な姿に恐怖して後ずさりし、ひそかに衛兵を呼び合っている。
+necro.law.mildMinions,町の人々はあなたの歩く死者を前に戸を閉ざし、立ち去るよう警告している。
+lichdom.disabledNotice,死霊術は現在、設定で無効になっています。既存のリッチ状態と魂匣の保護は有効のままです。
+spell.chronomancyDisabled,時間魔法は設定で無効になっています。
+spell.conjurationDisabled,召喚魔法は設定で無効になっています。
+spell.necromancyDisabled,死霊術は設定で無効になっています。

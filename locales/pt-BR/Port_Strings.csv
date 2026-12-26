@@ -13303,3 +13303,13 @@ market.offline.mastersWork,Obra do mestre
 market.offline.noHistory,Nenhum preço registrado ainda.
 market.offline.recentTrades,Compras recentes
 market.offline.empty,Nenhuma mercadoria corresponde aos seus filtros.
+necro.law.lichHammerfell,"Profanador de ancestrais! Por Tu'whacca, derrubem essa criatura ímpia!"
+necro.law.lichStreet,"Um vil Lich caminha por nossas ruas! Guardas, soem o alarme!"
+necro.law.minionsHammerfell,Profanação! Um necromante e seus cadáveres ambulantes mancham nossa cidade!
+necro.law.minionsStreet,Guardas! Necromancia na praça da cidade! Eliminem as abominações!
+necro.law.mildLich,Os cidadãos recuam temerosos diante de sua aparência antinatural e sussurram chamando a guarda.
+necro.law.mildMinions,Os moradores trancam as portas diante dos seus mortos-vivos e avisam para você seguir seu caminho.
+lichdom.disabledNotice,A Necromancia está desativada nas Configurações. O status atual de Lich e a proteção da filactéria permanecem ativos.
+spell.chronomancyDisabled,A Cronomancia está desativada nas Configurações.
+spell.conjurationDisabled,A Conjuração está desativada nas Configurações.
+spell.necromancyDisabled,A Necromancia está desativada nas Configurações.

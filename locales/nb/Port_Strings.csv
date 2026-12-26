@@ -13303,3 +13303,13 @@ market.offline.mastersWork,Mesterverk
 market.offline.noHistory,Ingen markedspriser registrert ennå.
 market.offline.recentTrades,Nylige kjøp
 market.offline.empty,Ingen varer passer filtrene dine på denne tavlen.
+necro.law.lichHammerfell,"Forfedrenes vanhelliger! Ved Tu'whacca, fell det vanhellige uhyret!"
+necro.law.lichStreet,"En avskyelig Lich vandrer i gatene våre! Vakter, slå alarm!"
+necro.law.minionsHammerfell,Vanhelligelse! En nekromantiker og de vandrende likene hans besudler byen vår!
+necro.law.minionsStreet,Vakter! Nekromanti på torget! Drep vederstyggelighetene!
+necro.law.mildLich,Borgerne rygger tilbake i frykt for ditt unaturlige utseende og hvisker etter vakten.
+necro.law.mildMinions,Byfolket stenger dørene for dine vandrende døde og advarer deg om å gå videre.
+lichdom.disabledNotice,Nekromanti er for øyeblikket slått av i Innstillinger. Eksisterende Lich-status og fylakteriebeskyttelse forblir aktive.
+spell.chronomancyDisabled,Kronomanti er slått av i Innstillinger.
+spell.conjurationDisabled,Besvergelse er slått av i Innstillinger.
+spell.necromancyDisabled,Nekromanti er slått av i Innstillinger.

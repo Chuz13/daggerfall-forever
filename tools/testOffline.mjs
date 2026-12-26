@@ -51,6 +51,7 @@ runStep('Probe: World Boot Integrity & Coordinate Mapping', process.execPath, ['
 const testFiles = [
   'test/systems/dff_design_invariants.test.js',
   'test/systems/dff_cross_mechanics_audit.test.js',
+  'test/systems/cohesion/coh_w1.test.js',
   'test/systems/reputationConsequences.test.js',
   'test/systems/necromancy_integration.test.js',
   'test/systems/necromancy_phase5.test.js',

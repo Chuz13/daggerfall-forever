@@ -13303,3 +13303,13 @@ market.offline.mastersWork,장인의 걸작
 market.offline.noHistory,아직 기록된 시장 가격이 없습니다.
 market.offline.recentTrades,최근 구매
 market.offline.empty,필터와 일치하는 매물이 없습니다.
+necro.law.lichHammerfell,조상을 모독하는 자여! 투와카의 이름으로 저 불경한 괴물을 쳐부수라!
+necro.law.lichStreet,"흉악한 리치가 우리 거리를 활보한다! 경비병, 경보를 울려라!"
+necro.law.minionsHammerfell,신성모독이다! 강령술사와 걸어 다니는 시체들이 우리 도시를 더럽힌다!
+necro.law.minionsStreet,경비병! 광장에서 강령술이 벌어지고 있다! 저 흉물들을 처단하라!
+necro.law.mildLich,시민들이 당신의 부자연스러운 모습에 겁에 질려 물러서며 속삭여 경비병을 부릅니다.
+necro.law.mildMinions,주민들이 당신의 살아 있는 시체들을 보고 문을 걸어 잠그며 떠나라고 경고합니다.
+lichdom.disabledNotice,강령술이 현재 설정에서 비활성화되어 있습니다. 기존 리치 상태와 성구함 보호는 유지됩니다.
+spell.chronomancyDisabled,시간마법이 설정에서 비활성화되어 있습니다.
+spell.conjurationDisabled,소환마법이 설정에서 비활성화되어 있습니다.
+spell.necromancyDisabled,강령술이 설정에서 비활성화되어 있습니다.

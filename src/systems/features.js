@@ -2925,7 +2925,7 @@ export const FEATURES = Object.freeze([
     get note() { return t('features.regionalRiskZones.note', 'Scales enemy power and elite odds by region tier from safe heartlands to wild frontiers and perilous provinces.'); },
     get effect() { return t('features.combatLethality.effect', 'Takes effect for newly spawned enemies.'); },
     kinds: Object.freeze(['enhanced']),
-    control: Object.freeze({ store: 'prefs', key: 'regionalRiskZones', initial: 'standard', online: 'player', tiers: REGION_RISK_TIERS_UI }),
+    control: Object.freeze({ store: 'prefs', key: 'regionalRiskZones', initial: 'standard', classic: 'off', online: 'player', tiers: REGION_RISK_TIERS_UI }),
   }),
   Object.freeze({
     id: 'dff-risk-hotspots',
@@ -2991,7 +2991,7 @@ export const FEATURES = Object.freeze([
     get note() { return t('features.heroThreatScaling.note', 'Scales enemies against high-level heroes from level 5 (Early), level 10 (Classic), or disables hero scaling.'); },
     get effect() { return t('features.combatLethality.effect', 'Takes effect for newly spawned enemies.'); },
     kinds: Object.freeze(['enhanced']),
-    control: Object.freeze({ store: 'prefs', key: 'heroThreatMode', initial: 'early', online: 'player', tiers: HERO_THREAT_TIERS_UI }),
+    control: Object.freeze({ store: 'prefs', key: 'heroThreatMode', initial: 'early', classic: 'off', online: 'player', tiers: HERO_THREAT_TIERS_UI }),
   }),
   Object.freeze({
     id: 'tactical-stagger',

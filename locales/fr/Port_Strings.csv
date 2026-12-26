@@ -13303,3 +13303,13 @@ market.offline.mastersWork,Œuvre de maître
 market.offline.noHistory,Aucun prix enregistré pour le moment.
 market.offline.recentTrades,Achats récents
 market.offline.empty,Aucune marchandise ne correspond à vos filtres.
+necro.law.lichHammerfell,"Profanateur des ancêtres ! Par Tu'whacca, abattez cette créature impie !"
+necro.law.lichStreet,"Une ignoble Liche arpente nos rues ! Gardes, sonnez l'alarme !"
+necro.law.minionsHammerfell,Sacrilège ! Un nécromancien et ses cadavres ambulants souillent notre cité !
+necro.law.minionsStreet,Gardes ! Nécromancie sur la place de la ville ! Tuez ces abominations !
+necro.law.mildLich,Les citoyens reculent d'effroi devant votre allure contre nature et murmurent en appelant la garde.
+necro.law.mildMinions,Les habitants barricadent leurs portes devant vos morts-vivants et vous enjoignent de passer votre chemin.
+lichdom.disabledNotice,La Nécromancie est actuellement désactivée dans les Paramètres. Le statut de Liche existant et la protection du phylactère restent actifs.
+spell.chronomancyDisabled,La Chronomancie est désactivée dans les Paramètres.
+spell.conjurationDisabled,La Conjuration est désactivée dans les Paramètres.
+spell.necromancyDisabled,La Nécromancie est désactivée dans les Paramètres.

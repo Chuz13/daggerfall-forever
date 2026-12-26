@@ -13303,3 +13303,13 @@ market.offline.mastersWork,Master's Work
 market.offline.noHistory,No market prices recorded yet.
 market.offline.recentTrades,Your recent purchases
 market.offline.empty,No wares match your filters on this board.
+necro.law.lichHammerfell,"Defiler of ancestors! By Tu'whacca, strike the unholy fiend down!"
+necro.law.lichStreet,"A foul Lich walks our streets! Guards, sound the alarm!"
+necro.law.minionsHammerfell,Desecration! A necromancer and their walking corpses defile our city!
+necro.law.minionsStreet,Guards! Necromancy in the city square! Slay the abominations!
+necro.law.mildLich,Citizens recoil in fear at your unnatural visage and whisper for the watch.
+necro.law.mildMinions,Townsfolk bar their doors at your walking dead and warn you to move on.
+lichdom.disabledNotice,Necromancy is currently disabled in Settings. Existing Lich status and phylactery protection remain active.
+spell.chronomancyDisabled,Chronomancy is disabled in Settings.
+spell.conjurationDisabled,Conjuration is disabled in Settings.
+spell.necromancyDisabled,Necromancy is disabled in Settings.

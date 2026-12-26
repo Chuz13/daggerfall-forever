@@ -13303,3 +13303,13 @@ market.offline.mastersWork,Meesterwerk
 market.offline.noHistory,Nog geen marktprijzen vastgelegd.
 market.offline.recentTrades,Recente aankopen
 market.offline.empty,Geen waren komen overeen met je filters.
+necro.law.lichHammerfell,"Ontheiliger van de voorouders! Bij Tu'whacca, sla dat onheilige gedrocht neer!"
+necro.law.lichStreet,"Een walgelijke Lich loopt door onze straten! Wachters, sla alarm!"
+necro.law.minionsHammerfell,Heiligschennis! Een necromancer en zijn wandelende lijken bezoedelen onze stad!
+necro.law.minionsStreet,Wachters! Necromantie op het stadsplein! Dood de gruwelen!
+necro.law.mildLich,Burgers deinzen angstig terug voor je onnatuurlijke aanblik en fluisteren om de wacht.
+necro.law.mildMinions,Stedelingen vergrendelen hun deuren voor je wandelende doden en waarschuwen je door te lopen.
+lichdom.disabledNotice,Necromantie staat momenteel uit in Instellingen. Bestaande Lich-status en fylacteriebescherming blijven actief.
+spell.chronomancyDisabled,Chronomantie staat uit in Instellingen.
+spell.conjurationDisabled,Bezwering staat uit in Instellingen.
+spell.necromancyDisabled,Necromantie staat uit in Instellingen.

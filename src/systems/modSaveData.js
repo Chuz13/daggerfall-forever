@@ -12,18 +12,53 @@
 // The record rides `snapshotPlayer`'s `modData` under the mod's vendor
 // name - the same slot HCC's does.
 
+const EXTERNAL_MOD_DATA_KEYS = new Set(['horse-cart-and-cargo', 'miniDungeons']);
+
 const _mods = new Map();   // vendor -> { newSaveData, getSaveData, restoreSaveData }
+const _dormantModData = new Map();   // vendor -> deep-cloned payload for installed-but-disabled mods
+let _isInstalledMod = null;
+
+function cloneModPayload(value) {
+  if (value === undefined || value === null || typeof value !== 'object') return value;
+  try {
+    return typeof structuredClone === 'function' ? structuredClone(value) : JSON.parse(JSON.stringify(value));
+  } catch {
+    return JSON.parse(JSON.stringify(value));
+  }
+}
+
+/** Inject a predicate checking whether a vendor id belongs to an installed (discovered) mod. */
+export function setInstalledModCheck(fn) {
+  _isInstalledMod = typeof fn === 'function' ? fn : null;
+}
 
 /** Register a mod's three members; a second registration for the vendor replaces the first. CSA-J: `newGame`, where
  *  a mod has one, is what a new game does with it in place of its NewSaveData restored. */
 export function registerModSaveData(vendor, { newSaveData, getSaveData, restoreSaveData, newGame = null }) {
   _mods.set(vendor, { newSaveData, getSaveData, restoreSaveData, newGame });
+  if (_dormantModData.has(vendor)) {
+    const pending = _dormantModData.get(vendor);
+    _dormantModData.delete(vendor);
+    try {
+      restoreSaveData?.(pending);
+    } catch (e) {
+      console.error(`Failed to load dormant mod data for \`${vendor}\`. Exception: ${e?.message ?? e}`);
+    }
+  }
 }
 
 /** Every registered mod's record, by vendor - what a save writes (GetSaveData, whatever the mod's switch says). */
 export function modSaveRecords() {
   const out = {};
-  for (const [vendor, m] of _mods) out[vendor] = m.getSaveData();
+  for (const [vendor, payload] of _dormantModData) {
+    if (!_mods.has(vendor) && !EXTERNAL_MOD_DATA_KEYS.has(vendor) && payload !== undefined) {
+      out[vendor] = cloneModPayload(payload);
+    }
+  }
+  for (const [vendor, m] of _mods) {
+    const rec = m.getSaveData();
+    if (rec !== undefined) out[vendor] = rec;
+  }
   return out;
 }
 
@@ -34,6 +69,7 @@ export function modSaveRecords() {
  * `onError(vendor, error)` is the host's HUD; with none, the log alone.
  */
 export function restoreModSaveRecords(modData, onError = null) {
+  _dormantModData.clear();
   for (const [vendor, m] of _mods) {
     const rec = modData?.[vendor];
     try {
@@ -41,6 +77,18 @@ export function restoreModSaveRecords(modData, onError = null) {
     } catch (e) {
       console.error(`Failed to load mod data for \`${vendor}\`. Exception: ${e?.message ?? e}`);
       onError?.(vendor, e);
+    }
+  }
+  if (modData && typeof modData === 'object' && typeof _isInstalledMod === 'function') {
+    for (const [vendor, payload] of Object.entries(modData)) {
+      if (_mods.has(vendor) || EXTERNAL_MOD_DATA_KEYS.has(vendor) || payload === undefined || payload === null) continue;
+      if (_isInstalledMod(vendor) === true) {
+        try {
+          _dormantModData.set(vendor, cloneModPayload(payload));
+        } catch {
+          // ignore uncloneable dormant payload
+        }
+      }
     }
   }
 }
@@ -54,6 +102,7 @@ export function restoreModSaveRecords(modData, onError = null) {
  * The port's host is built per game and hands a new character a clean record.
  */
 export function newGameModSaveRecords() {
+  _dormantModData.clear();
   for (const m of _mods.values()) {
     if (m.newGame) m.newGame();
     else m.restoreSaveData(m.newSaveData());
@@ -62,4 +111,8 @@ export function newGameModSaveRecords() {
 
 export const registeredModSaveVendors = () => [..._mods.keys()];
 /** Test seam. */
-export function _resetModSaveData() { _mods.clear(); }
+export function _resetModSaveData() {
+  _mods.clear();
+  _dormantModData.clear();
+  _isInstalledMod = null;
+}

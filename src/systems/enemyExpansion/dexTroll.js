@@ -200,6 +200,18 @@ export function restoreTrollSaveData(rec) {
 }
 
 let _installed = false;
+let _dormantCarrier = null;
+/** Registers a passive pass-through save carrier when DEX is inactive so existing troll corpse timers are preserved. */
+export function registerDexTrollDormantCarrier(vendor) {
+  if (_installed || !vendor) return false;
+  registerModSaveData(vendor, {
+    newSaveData: () => ({ activeCorpses: [] }),
+    getSaveData: () => (_dormantCarrier === null ? undefined : _dormantCarrier),
+    restoreSaveData: (rec) => { _dormantCarrier = rec ?? null; },
+    newGame: () => { _dormantCarrier = null; },
+  });
+  return true;
+}
 /** While the mod is loaded, once: the prefab on the door and the record on DFU's mod save slot. */
 export function installDexTroll(vendor) {
   if (_installed) return false;
@@ -211,6 +223,10 @@ export function installDexTroll(vendor) {
     getSaveData: trollSaveData,
     restoreSaveData: restoreTrollSaveData,
   });
+  if (_dormantCarrier !== null) {
+    restoreTrollSaveData(_dormantCarrier);
+    _dormantCarrier = null;
+  }
   return true;
 }
 /** The test seam. */
@@ -219,4 +235,5 @@ export function _resetDexTroll() {
   _pending.clear();
   _vendor = null;
   _installed = false;
+  _dormantCarrier = null;
 }

@@ -7,8 +7,7 @@
 
 import { getPlayerTaint, TAINT_TIERS, getTaintTier } from './necroTaint.js';
 import { WEAPON_MATERIALS } from '../../characters/weapons.js';
-import { FORK_FLAGS } from '../../config/forkFlags.js';
-import { NecroConfig, WITCH_HUNTER_MODES } from './necroConfig.js';
+import { NecroConfig, WITCH_HUNTER_MODES, isNecroActive } from './necroConfig.js';
 
 export const HUNTER_TYPES = Object.freeze({
   TEMPLAR: 'arkay_templar',
@@ -66,7 +65,7 @@ export function generatePurifierParty(tier) {
  * @returns {{ ambush: boolean, party: Array<object>, message?: string }}
  */
 export function checkWitchHunterAmbush(playerEntity, { isResting = true, rolls = Math.random } = {}) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) return { ambush: false, party: [] };
+  if (!isNecroActive()) return { ambush: false, party: [] };
   if (NecroConfig.witchHunterFrequency === WITCH_HUNTER_MODES.OFF) return { ambush: false, party: [] };
 
   const taint = getPlayerTaint(playerEntity);

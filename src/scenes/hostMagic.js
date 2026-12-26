@@ -61,6 +61,7 @@ import '../systems/arcanePowers.js';   // AUDIT SCHOOLS L2 F8: what the paths DO
 import '../systems/firmamentPowers.js';   // FIRM1: what the Firmament DOES, registered with the one cast engine every page builds, as the paths' are
 import { applySpell, spellReflectedText, hasActiveEffect, isSoulTrapEffect, spellSways, getCustomEffectRuntime, entityIsParalyzed } from '../systems/effects.js';   // WBX7: a soul trap meets the court's boss too
 import { castCorpseExplosion } from '../systems/necromancy/necromanticSpells.js';
+import { isNecroActive } from '../systems/necromancy/necroConfig.js';
 import { corpsesNear } from '../systems/necromancy/corpseRegistry.js';
 import { spellToFoeOwner } from '../systems/enchantments.js';   // RPT1026-FIGHTS (TRAP-TO-OWNER): the session's door to a foe another player runs
 import { localizedText, t } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
@@ -2070,6 +2071,27 @@ export function createPlayerMagic({
     if (castInProgress || isTacticalCasting()) return false;
     if (!free && Array.isArray(sp?.effects)) {
       const realEffects = sp.effects.filter(isRealEffect);
+      if (realEffects.length > 0 && realEffects.every((e) => e.type >= 57 && e.type <= 62) && getPref('dffChronomancy') !== true) {
+        readiedSpell = null;
+        readiedCost = 0;
+        readiedPayment = null;
+        say(t('spell.chronomancyDisabled', 'Chronomancy is disabled in Settings.'));
+        return false;
+      }
+      if (realEffects.length > 0 && realEffects.every((e) => e.type >= 63 && e.type <= 66) && getPref('dffConjuration') === false) {
+        readiedSpell = null;
+        readiedCost = 0;
+        readiedPayment = null;
+        say(t('spell.conjurationDisabled', 'Conjuration is disabled in Settings.'));
+        return false;
+      }
+      if (realEffects.length > 0 && realEffects.every((e) => e.type >= 47 && e.type <= 55) && !isNecroActive()) {
+        readiedSpell = null;
+        readiedCost = 0;
+        readiedPayment = null;
+        say(t('spell.necromancyDisabled', 'Necromancy is disabled in Settings.'));
+        return false;
+      }
       if (
         realEffects.length > 0 &&
         realEffects.every((e) => {

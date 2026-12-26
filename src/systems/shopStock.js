@@ -97,6 +97,7 @@ import { BOAT_PARTS_TEMPLATE, BOAT_DEED_TEMPLATE } from './comeSailAway/comeSail
 import { FORK_FLAGS } from '../config/forkFlags.js';
 import { playerEntity } from '../characters/playerEntity.js';
 import { getEffectiveTradeTaint, applyTaintDisposition } from './necromancy/necroTaint.js';
+import { isNecroActive } from './necromancy/necroConfig.js';
 import { getReputationPriceModifier, isSoulGemPurchaseAllowed } from './living/reputationConsequences.js';
 import { getModShopIngredients } from './mods/modDataSync.js';
 
@@ -1288,7 +1289,7 @@ export function calculateTradePrice(
 ) {
   const tradeEntity = entity ?? playerEntity;
   if (
-    FORK_FLAGS.ENABLE_NECROMANCY &&
+    isNecroActive() &&
     !(mercantile === ONLINE_HAGGLE_MAX && personality === ONLINE_HAGGLE_MAX) &&
     getEffectiveTradeTaint(tradeEntity) > 0
   ) {

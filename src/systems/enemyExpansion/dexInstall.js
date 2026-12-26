@@ -59,7 +59,7 @@ import {
   registerEnemyLanguage,
 } from '../../combat/formulas.js';
 import { registerForcedGender } from '../../characters/mobile/mobileUnit.js';
-import { installDexTroll } from './dexTroll.js'; // DEX5: the troll's corpse prefab and its save record
+import { installDexTroll, registerDexTrollDormantCarrier } from './dexTroll.js'; // DEX5: the troll's corpse prefab and its save record
 import { createDexEquipmentAssigner } from './dexEquipment.js'; // DEX6: its copy of RRI's class arm
 import { setEnemyEquipmentAssigner, enemyEquipmentAssigner } from '../../combat/enemyEquipment.js';
 
@@ -254,6 +254,8 @@ export function installEnemyExpansion({
     onPlayerGpsEvents(encounters.gps);
     // QuestMachine.FoesTable.AddIntoTable (:1344): the new names the Foes table lacks, when it loads
     addIntoQuestTables({ foes: read.questFoes.map(([id, name]) => ({ line: `${id}, ${name}`, unlessKey: name })) }); // `if (!FoesTable.HasValue(questName))` - asked of the table as it stands when the rows land
+  } else {
+    registerDexTrollDormantCarrier(DEX_VENDOR);
   }
   return { loaded, mudex, enemies: read.enemies.size };
 }

@@ -36,6 +36,9 @@ import { builtinChainSpells } from '../systems/spell/chainSpell.js';
 import { isTacticalPaused, isTacticalSimPaused, exitTacticalPause } from '../player/tacticalPause.js';
 import { closeUnitInspect } from '../ui/bestiary/inspectModal.js';
 import { clearAllCorpses } from '../systems/necromancy/corpseRegistry.js';
+import { hasOpenNecroViolation, checkSettlementInfraction } from '../systems/necromancy/cityLaw.js';
+import { racialSuppressCrime } from '../systems/lycanthropy.js';
+import { isInvisible } from '../systems/effects.js';
 import { chronomancyEnabled, builtinChronomancySpells } from '../systems/skills/builtinChronomancy.js';
 import { conjurationEnabled, builtinConjurationSpells } from '../systems/skills/builtinConjuration.js';
 import { expandedSpellsEnabled, builtinExpandedSpells } from '../systems/spell/builtinExpandedSpells.js';
@@ -2638,6 +2641,8 @@ export function createWorldModes(host) {
   let interiorCabin = null;   // SAILING-CABINS: this boat's private room, never the bank's scene - WAGONS1: or the caravan's (systems/caravanRoom.js; isCaravanRoom tells them apart)
   let interiorCultSanctuary = null;
   let interiorMiniDungeon = null;
+let _nextInteriorNecroLawMs = 0;
+let _lastInteriorNecroAlertMs = 0;
   /** WAGONS1: the private room's scene-cache name - a ship cabin's by its boat, the caravan's one a character. */
   const privateRoomSceneName = (room) => (isCaravanRoom(room) ? CARAVAN_SCENE_NAME : cabinSceneName(room.uid));
   /** GetNameBankOfCurrentRegion (PlayerGPS.cs:421-427) - F016. An
@@ -9605,6 +9610,8 @@ export function createWorldModes(host) {
     interiorCabin = null;
     interiorCultSanctuary = null;
     interiorMiniDungeon = null;
+    _nextInteriorNecroLawMs = 0;
+    _lastInteriorNecroAlertMs = 0;
     interiorHome = null;   // HOME1: and the visit's home with it
     interiorSeatHall = null;   // SEAT-HALL
     _seatHallVisit = false;   // AUDIT SEATS-3 C2: and the visit's latch
@@ -11864,6 +11871,56 @@ export function createWorldModes(host) {
     if (interiorGuards && interiorCtx) {
       const _guardBatches = interiorGuards.update(foeDt, player.pos, cam.pos,   // WINFOE1: the watch keeps its clock under a window too (QUEST-POPUP-PAUSE: not under a quest box offline)
         _interiorSenses(), { canvas, proj, view, eye: mwv.eye });
+      if (!overlayHeld && mode === 'interior' && interiorBuilding) {
+        const nowMs = performance.now();
+        if (nowMs >= _nextInteriorNecroLawMs) {
+          _nextInteriorNecroLawMs = nowMs + 1000;
+          const privateSpace =
+            !!interiorHome ||
+            !!interiorCabin ||
+            !!interiorMiniDungeon ||
+            !!interiorCultSanctuary ||
+            houseOwnedAt(interiorBuilding, interiorBuilding.buildingKey);
+          const hasWitness =
+            Array.isArray(interiorCtx.people) &&
+            interiorCtx.people.some((pn) => pn && !pn.dead && !pn.hostile);
+          if (
+            !privateSpace &&
+            hasWitness &&
+            !playerEntity.arrested &&
+            !host.arrestFlow?.inCourt?.() &&
+            (playerEntity.health ?? 0) > 0 &&
+            !racialSuppressCrime(playerEntity) &&
+            !isInvisible(playerEntity) &&
+            hasOpenNecroViolation(playerEntity, { isInsideSettlement: true })
+          ) {
+            const prevCrime = playerEntity.crimeCommitted || 0;
+            let alertMsg = null;
+            const regName = REGION_NAMES[interiorBuilding.regionIndex] ?? 'Daggerfall';
+            const necroInf = checkSettlementInfraction(playerEntity, {
+              isInsideSettlement: true,
+              regionName: regName,
+              crimeAlertSink: (msg) => { alertMsg = msg; },
+            });
+            if (necroInf.infraction) {
+              if (alertMsg && (!prevCrime || prevCrime !== necroInf.crime || nowMs - _lastInteriorNecroAlertMs >= 15000)) {
+                _lastInteriorNecroAlertMs = nowMs;
+                say(alertMsg);
+              }
+              if (necroInf.isHostile && !interiorGuards.anyWatchStanding?.()) {
+                const b = interiorBuilding;
+                const eligible = !!b && (!!b.insideOpenShop || b.buildingType === BUILDING_TYPES.Tavern || isResidence(b.buildingType));
+                interiorGuards.spawnCityGuards(true, {
+                  playerFeet: [...player.pos],
+                  playerFwd: [Math.sin(cam.yaw), 0, Math.cos(cam.yaw)],
+                  pool: [],
+                  interior: { doors: interiorCtx.doors, origin: interiorCtx.parentPt(0, 0, 0), eligible },
+                }).catch((e) => console.error('[guards]', e));
+              }
+            }
+          }
+        }
+      }
       // AUDIT 63 F42: the foe pool's arm, beside the drive that owns
       // it - Knight_CityWatch is a CanOpenDoors mobile
       // (EnemyBasics.cs), so a watchman chasing the player through a

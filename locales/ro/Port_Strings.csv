@@ -13303,3 +13303,13 @@ market.offline.mastersWork,Opera maestrului
 market.offline.noHistory,Nu există încă prețuri înregistrate.
 market.offline.recentTrades,Achiziții recente
 market.offline.empty,Nicio marfă nu corespunde filtrelor tale.
+necro.law.lichHammerfell,"Pângâritor al străbunilor! Pe Tu'whacca, doborâți această arătare necurată!"
+necro.law.lichStreet,"Un Lich spurcat pășește pe străzile noastre! Gărzi, dați alarma!"
+necro.law.minionsHammerfell,Profanare! Un necromant și cadavrele lui umblătoare pângăresc orașul nostru!
+necro.law.minionsStreet,Gărzi! Necromanție în piața orașului! Ucideți urâciunile!
+necro.law.mildLich,Cetățenii se dau înapoi cu teamă din fața înfățișării tale nefirești și șoptesc chemând garda.
+necro.law.mildMinions,Localnicii își zăvorăsc ușile în fața morților tăi umblători și te avertizează să pleci.
+lichdom.disabledNotice,Necromanția este dezactivată momentan în Setări. Statutul actual de Lich și protecția filacteriei rămân active.
+spell.chronomancyDisabled,Cronomanția este dezactivată în Setări.
+spell.conjurationDisabled,Invocarea este dezactivată în Setări.
+spell.necromancyDisabled,Necromanția este dezactivată în Setări.

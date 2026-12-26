@@ -13303,3 +13303,13 @@ market.offline.mastersWork,Usta İşi
 market.offline.noHistory,Henüz kayıtlı pazar fiyatı yok.
 market.offline.recentTrades,Son satın alımlar
 market.offline.empty,Filtrelerine uyan mal bulunamadı.
+necro.law.lichHammerfell,"Ataların kirleticisi! Tu'whacca aşkına, bu murdar iblisi yere serin!"
+necro.law.lichStreet,"Pis bir Lich sokaklarımızda dolaşıyor! Muhafızlar, alarm verin!"
+necro.law.minionsHammerfell,Saygısızlık! Bir nekromanser ve yürüyen cesetleri şehrimizi kirletiyor!
+necro.law.minionsStreet,Muhafızlar! Şehir meydanında nekromansi var! Bu ucubeleri öldürün!
+necro.law.mildLich,Halk doğal olmayan görünüşünüzden korkuyla geri çekilip fısıltıyla muhafızları çağırıyor.
+necro.law.mildMinions,Kasabalılar yürüyen ölülerinizin önünde kapılarını sürgüleyip yolunuza gitmenizi söylüyor.
+lichdom.disabledNotice,Nekromansi şu anda Ayarlar'da devre dışı. Mevcut Lich durumu ve filakteri koruması etkin kalır.
+spell.chronomancyDisabled,Kronomansi Ayarlar'da devre dışı.
+spell.conjurationDisabled,Çağırma büyüsü Ayarlar'da devre dışı.
+spell.necromancyDisabled,Nekromansi Ayarlar'da devre dışı.

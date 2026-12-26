@@ -13303,3 +13303,13 @@ market.offline.mastersWork,大师杰作
 market.offline.noHistory,暂无记录的集市价格。
 market.offline.recentTrades,最近购买
 market.offline.empty,布告栏上没有符合筛选条件的货物。
+necro.law.lichHammerfell,亵渎先祖之徒！以图瓦卡之名，斩杀这不洁的妖孽！
+necro.law.lichStreet,一只污秽的巫妖正行走在我们的街道上！卫兵，拉响警报！
+necro.law.minionsHammerfell,亵渎神明！一名死灵法师和他行走的尸骸正玷污我们的城市！
+necro.law.minionsStreet,卫兵！市镇广场上竟有死灵术！斩杀这些怪物！
+necro.law.mildLich,市民们恐惧地躲避你那违背常理的容貌，低声呼唤着卫兵。
+necro.law.mildMinions,镇民们在你的行尸面前紧闭门户，警告你赶快离开。
+lichdom.disabledNotice,死灵术目前已在设置中禁用。现有的巫妖状态与命匣保护依然有效。
+spell.chronomancyDisabled,时间魔法已在设置中禁用。
+spell.conjurationDisabled,召唤魔法已在设置中禁用。
+spell.necromancyDisabled,死灵术目前已在设置中禁用。

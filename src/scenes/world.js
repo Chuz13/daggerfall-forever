@@ -16,7 +16,7 @@ import { createZoneHalls } from './zoneHallsHost.js';   // WW-C2: the zone's hal
 import { createHotspotHalls } from './hotspotHallsHost.js';   // Wave 4C: offline Risk Hotspot Elite Halls
 import { pixelKeyText } from '../world/pixelKeys.js';   // PIXEL-KEYS: a built pixel's key text made once
 import { FORK_FLAGS } from '../config/forkFlags.js';
-import { discoverMods } from '../systems/mods/modRegistry.js';
+import { discoverMods, getMod } from '../systems/mods/modRegistry.js';
 import { syncModData } from '../systems/mods/modDataSync.js';
 import { loadActiveModPlugins, reloadActiveModPlugins } from '../systems/mods/modPluginLoader.js';
 import { setModApiContext } from '../systems/mods/modPluginApi.js';
@@ -901,7 +901,7 @@ import { createLaneShips } from './naval/laneShips.js';   // the lanes' packets 
 import { raidersNear, raiderAt, raiderSight, chaseStep as raiderChaseStep, pixelOfNative, NATIVE_PIXEL as RAID_NATIVE_PIXEL, RAIDER_CONTACT_M, RAIDER_CONTACT_PLAY_M, RAIDER_CHASE_MPS, RAIDERS_WIRE_MAX, RAIDER_WORD_MS, raiderWordOf, validRaiderWord, raiderLifeOf, raiderNearMe, RAIDER_LIFE_MS } from '../systems/seaRaiders.js';   // OWS3: Warm Ashes' raiders on the Overworld's sea
 import { RAIDER_LEAD_S } from '../systems/naval/navalRaiders.js';   // NAV-R: a raider ship steers its seeded course this far on
 import { raidFrame as raidingPartiesFrame, raidState, raidActive, raidingPartiesOn, raidTimerList, raidRegionNow, raidDefendingHere, raidWireWord, raidObjWord, raidWasHeld, raidOffsetAll, raidPeerWord, raidRelayWord, raidTownsFor, raidPoolCleared, raidRelayState } from '../systems/raidingParties.js';   // RAID1: World Events - Raiding Parties, the towns' raids
-import { modSaveRecords, restoreModSaveRecords, newGameModSaveRecords, registerModSaveData } from '../systems/modSaveData.js';   // WA1: DFU's per-mod save slot, for the mods after HCC; OH-D: Ocean Holes' OceanHoleSaveData
+import { modSaveRecords, restoreModSaveRecords, newGameModSaveRecords, registerModSaveData, setInstalledModCheck } from '../systems/modSaveData.js';   // WA1: DFU's per-mod save slot, for the mods after HCC; OH-D: Ocean Holes' OceanHoleSaveData
 import { applyDeathPenalty, deathPenaltyText, stateDeathLoss, statedDeathLoss } from '../systems/deathPenalty.js';   // DEATH-PENALTY: an online death costs a tenth of the purse
 import { createLegacyHost, LEGACY_TEXT, REMAINS_FLAT } from './legacyHost.js';   // LEGACY1: Project Legacy's family - the record, the deaths, the births
 import { createRemainsStand } from './legacyRemainsStand.js';   // FB1013d REMAINS-STAND: the house's fallen, seen where they lie
@@ -1548,6 +1548,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     try {
       setModApiContext({ player: playerEntity });
       discoverMods();
+      setInstalledModCheck((id) => Boolean(getMod(id)));
       syncModData();
       await loadActiveModPlugins();
     } catch (e) {
@@ -6015,6 +6016,15 @@ export async function bootWorld(canvas, renderer, params, status) {
     nowSeconds: () => _ohTime,
   }) : null;
   if (ohAbyss) registerModSaveData(OCEAN_HOLES_VENDOR, ohAbyss);   // IHasModSaveData: NewSaveData, GetSaveData, RestoreSaveData
+  else {
+    let _ohDormant = null;
+    registerModSaveData(OCEAN_HOLES_VENDOR, {
+      newSaveData: () => null,
+      getSaveData: () => (_ohDormant === null ? undefined : _ohDormant),
+      restoreSaveData: (r) => { _ohDormant = r ?? null; },
+      newGame: () => { _ohDormant = null; },
+    });
+  }
   // OH-E: OnTableLootSpawned / OnEnemyLootSpawned - a pile or a corpse rolled while the abyss is being built, is the
   // player's bound abyss, or is the Recall back to it: AddBonusMagicLoot off the key's MI, then UpgradeLoot
   _ohLootOff?.();
@@ -15655,7 +15665,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     restPoint: () => (_restFromBed ? { kind: 'bed', where: null } : camps.restPointAt(walkMode && playerSpawned ? player.pos : cam.pos)),   // REST6: a fire, or the Bedroll laid
     onNightSlept: () => {
       camps.spendNightNear(walkMode && playerSpawned ? player.pos : cam.pos);
-      if (FORK_FLAGS.ENABLE_NECROMANCY && NecroConfig.witchHunters !== 'off') {
+      if (FORK_FLAGS.ENABLE_NECROMANCY && NecroConfig.enabled && NecroConfig.witchHunters !== 'off') {
         const restAmbush = checkRestWitchHunterAmbush(playerEntity, 8);
         if (restAmbush.ambush) {
           const party = generatePurifierParty(getTaintTier(playerEntity) || 'tainted');
@@ -17441,7 +17451,7 @@ export async function bootWorld(canvas, renderer, params, status) {
                 townTalk.say(t('survival.travel.weatherHazard', 'Fierce weather blocks the road ahead!'));
               }
             }
-          } else if (!sailingTrip && landSpot && FORK_FLAGS.ENABLE_NECROMANCY && NecroConfig.witchHunters !== 'off') {
+          } else if (!sailingTrip && landSpot && FORK_FLAGS.ENABLE_NECROMANCY && NecroConfig.enabled && NecroConfig.witchHunters !== 'off') {
             const tripHours = Math.max(1, (computed?.minutes ?? 60) / 60);
             const witchAmbush = checkTravelWitchHunterAmbush(playerEntity, tripHours);
             if (witchAmbush.ambush) {
@@ -19908,7 +19918,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     if (isTextEntryTarget(e.target)) return;
 
     // NECROMANCY: Quick Minion Commands & Undead Command Nexus Menu
-    if (FORK_FLAGS.ENABLE_NECROMANCY && !townTalk.overlayActive) {
+    if (FORK_FLAGS.ENABLE_NECROMANCY && NecroConfig.enabled && !townTalk.overlayActive) {
       const act = actionOf(e.code);
       const isNum = (digit) => e.code === `Numpad${digit}` || e.code === `Keypad${digit}` || (e.location === 3 && (e.key === String(digit) || e.code.includes(String(digit))));
       if (act === 'UndeadNexus' || isNum(6)) {

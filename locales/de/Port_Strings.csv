@@ -13303,3 +13303,13 @@ market.offline.mastersWork,Meisterarbeit
 market.offline.noHistory,Noch keine Marktpreise verzeichnet.
 market.offline.recentTrades,Letzte Käufe
 market.offline.empty,Keine Waren entsprechen Euren Filtern an diesem Brett.
+necro.law.lichHammerfell,"Schänder der Ahnen! Bei Tu'whacca, streckt den unheiligen Unhold nieder!"
+necro.law.lichStreet,"Ein widerwärtiger Lich wandelt durch unsere Straßen! Wachen, schlagt Alarm!"
+necro.law.minionsHammerfell,Entweihung! Ein Totenbeschwörer und seine wandelnden Leichen besudeln unsere Stadt!
+necro.law.minionsStreet,Wachen! Totenbeschwörung auf dem Stadtplatz! Erschlagt die Abscheulichkeiten!
+necro.law.mildLich,Die Bürger weichen entsetzt vor Eurem unnatürlichen Anblick zurück und flüstern nach der Wache.
+necro.law.mildMinions,Die Stadtbewohner verriegeln ihre Türen vor Euren wandelnden Toten und heißen Euch weiterzugehen.
+lichdom.disabledNotice,Totenbeschwörung ist derzeit in den Einstellungen deaktiviert. Bestehender Lich-Status und Phylakterion-Schutz bleiben aktiv.
+spell.chronomancyDisabled,Chronomantie ist in den Einstellungen deaktiviert.
+spell.conjurationDisabled,Beschwörung ist in den Einstellungen deaktiviert.
+spell.necromancyDisabled,Totenbeschwörung ist in den Einstellungen deaktiviert.

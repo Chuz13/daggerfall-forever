@@ -11,7 +11,7 @@
 import { applyLichdom, applyAncientLichdom, isLich, isAncientLich, isAnyLich, liveLichdom } from './lichdomStatus.js';
 import { skillValue, displaySkillValue, realSkillValue, SKILLS } from '../skills.js';
 import { liveStat, maxFatigue } from '../statMods.js';
-import { FORK_FLAGS } from '../../config/forkFlags.js';
+import { isNecroActive } from './necroConfig.js';
 import { t } from '../textManager.js';
 import { hurtPlayer, forcePlayerDeath, playerEntity } from '../../characters/playerEntity.js';
 
@@ -95,7 +95,7 @@ function dealRitualFailureDamage(entity, { isLich = false, hurtPlayer: hurtPlaye
  * @returns {{ eligible: boolean, alreadyLich?: boolean, reason?: string }}
  */
 export function canDrinkElixirOfUnlife(playerEntity) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) {
+  if (!isNecroActive()) {
     return { eligible: false, reason: 'Necromancy is disabled.' };
   }
   if (!playerEntity) {
@@ -299,7 +299,7 @@ export function createPhylactery({
 export function validateRitualPrerequisites(playerEntity, phylactery = null) {
   const reasons = [];
 
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) {
+  if (!isNecroActive()) {
     reasons.push('Necromancy system is disabled.');
   }
 
@@ -476,7 +476,7 @@ export const ARCH_LICH_MIN_WILLPOWER = 115;
  * @returns {{ eligible: boolean, isMortal: boolean, reasons: string[] }}
  */
 export function canAscendToArchLichdom(caster) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) {
+  if (!isNecroActive()) {
     return { eligible: false, isMortal: false, alreadyAncient: false, reasons: ['Necromancy is disabled.'] };
   }
   if (!caster) {

@@ -154,7 +154,7 @@ export const LivingTamrielConfig = {
 
   get bounties() { return readTierPref('livingBounties', PRESENCE.MID); },
   set bounties(v) {
-    _bountyScalingEnabled = Number(v) > PRESENCE.OFF;
+    if (Number(v) > PRESENCE.OFF) _bountyScalingEnabled = true;
     setPref('livingBounties', Number(v));
   },
 

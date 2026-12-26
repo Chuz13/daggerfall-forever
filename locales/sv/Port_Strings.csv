@@ -13303,3 +13303,13 @@ market.offline.mastersWork,Mästerverk
 market.offline.noHistory,Inga marknadspriser registrerade ännu.
 market.offline.recentTrades,Senaste köp
 market.offline.empty,Inga varor matchar dina filter på denna tavla.
+necro.law.lichHammerfell,"Förfädernas skändare! Vid Tu'whacca, hugg ner det oheliga odjuret!"
+necro.law.lichStreet,"En vidrig Lich går på våra gator! Vakter, slå larm!"
+necro.law.minionsHammerfell,Vanhelgande! En nekromantiker och deras vandrande lik orenar vår stad!
+necro.law.minionsStreet,Vakter! Nekromanti på torget! Dräp styggelserna!
+necro.law.mildLich,Medborgarna ryggar tillbaka i skräck för din onaturliga uppsyn och viskar efter vakten.
+necro.law.mildMinions,Stadsborna reglar sina dörrar för dina vandrande döda och varnar dig att gå vidare.
+lichdom.disabledNotice,Nekromanti är för närvarande avstängt i Inställningar. Befintlig Lich-status och fylakterieskydd förblir aktiva.
+spell.chronomancyDisabled,Kronomanti är avstängt i Inställningar.
+spell.conjurationDisabled,Besvärjelse är avstängt i Inställningar.
+spell.necromancyDisabled,Nekromanti är avstängt i Inställningar.

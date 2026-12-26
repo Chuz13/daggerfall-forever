@@ -157,3 +157,32 @@ test('DFF-INV 14: Apotheosis _APOTHEO quest is protected and Dominion Map suppor
   assert.ok(overlay.includes('syncBayInfluenceLayer'));
   assert.ok(overlay.includes('syncContinentInfluenceLayer'));
 });
+
+test('DFF-INV 15: Ascended God intentionally stacks with Lich/Vampire/Werewolf while curses stay mutually exclusive via racialOverride', async () => {
+  const { applyLichdom, isAnyLich } = await import('../../src/systems/necromancy/lichdomStatus.js');
+  const { isAscendedGod } = await import('../../src/systems/apotheosis/apotheosisCore.js');
+  const prevNecro = getPref('necroEnabled');
+  try {
+    setPref('necroEnabled', true);
+    const ent = {
+      level: 30,
+      health: 500,
+      maxHealth: 500,
+      magicka: 500,
+      maxMagicka: 500,
+      activeEffects: [],
+      spells: [],
+      items: [],
+      stats: { intelligence: 100, willpower: 100, personality: 50 },
+    };
+    const lichEntry = applyLichdom(ent, { nowMinutes: 1000 });
+    assert.ok(lichEntry, 'Lichdom applies on clean vessel');
+    assert.equal(isAnyLich(ent), true);
+    assert.equal(applyLichdom(ent, { nowMinutes: 1001 }), null, 'second racialOverride rejected');
+    ent.apotheosis = { ascended: true, tier: 4, rank: 4, faith: 500, active: true };
+    assert.equal(isAnyLich(ent), true, 'Lichdom preserved alongside Ascended God');
+    assert.equal(isAscendedGod(ent), true, 'Ascended God stacks with Lichdom by design');
+  } finally {
+    setPref('necroEnabled', prevNecro);
+  }
+});

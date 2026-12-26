@@ -2046,11 +2046,16 @@ function itemText(item, pool) {
   return '';
 }
 const normWords = (s) => String(s).toLowerCase().replace(/[\u2018\u2019]/g, "'");
+function isHiddenOption(item) {
+  if (!FORK_FLAGS.ENABLE_ARMORY && item === 'feat:armory-others') return true;
+  if (!FORK_FLAGS.ENABLE_SHOP && item === 'port:shopHidden') return true;
+  if (!FORK_FLAGS.ENABLE_ONLINE_PLAY && (item === 'card:peerSprites' || item === 'feat:killfx-others' || item === 'port:peerSpellShake')) return true;
+  if (!FORK_FLAGS.ENABLE_DFO_RAIDING_PARTIES && item === 'feat:mod-world-events-raiding-parties') return true;
+  return false;
+}
 /** ORG2: every word of the query in the item's text. */
 function itemMatches(item, pool, q) {
-  if (!FORK_FLAGS.ENABLE_ARMORY && item === 'feat:armory-others') return false;
-  if (!FORK_FLAGS.ENABLE_ONLINE_PLAY && item === 'card:peerSprites') return false;
-  if (!FORK_FLAGS.ENABLE_DFO_RAIDING_PARTIES && item === 'feat:mod-world-events-raiding-parties') return false;
+  if (isHiddenOption(item)) return false;
   const text = normWords(itemText(item, pool));
   return normWords(q).split(/\s+/).filter(Boolean).every((w) => text.includes(w));
 }
@@ -2061,9 +2066,7 @@ const drawsHere = (key, pause) => (pause ? tierOf(key) === 'live' : drawsFlat(ke
 /** ORG2: AN ITEM AS THE NODES IT DRAWS - none for a key a Features row owns (FT13), a key that folds (`fold`
  *  collects it), a port row this device does not have, or a row the filter leaves out. */
 function itemNodes(item, ctx) {
-  if (!FORK_FLAGS.ENABLE_ARMORY && item === 'feat:armory-others') return [];
-  if (!FORK_FLAGS.ENABLE_ONLINE_PLAY && item === 'card:peerSprites') return [];
-  if (!FORK_FLAGS.ENABLE_DFO_RAIDING_PARTIES && item === 'feat:mod-world-events-raiding-parties') return [];
+  if (isHiddenOption(item)) return [];
   const { pool, pause, fold = null, any = false } = ctx;
   if (optFilter !== 'all') {
     if (optFilter === 'changed' ? !itemChanged(item, pool) : !itemKinds(item).includes(optFilter)) return [];
@@ -2130,9 +2133,9 @@ function tabCount(tab, ctx) {
   for (const s of tab.sections) {
     for (const item of s.items) {
       if (isSettingItem(item)) { if (!featureForControl('settings', item) && drawsHere(item, ctx.pause)) n++; }
-      else if (item.startsWith('feat:')) { if (FORK_FLAGS.ENABLE_ARMORY || item !== 'feat:armory-others') n++; }
-      else if (item.startsWith('port:')) { const r = ctx.pool.get(item.slice(5)); if (r && r.dataset.live !== '0') n++; }   // QREPAIR: a row greyed here is not one that works here
-      else if (item === 'mods-index') n += FEATURES.filter((f) => f.kinds.includes('mod')).length;   // every mod has a row in the list
+      else if (item.startsWith('feat:')) { if (!isHiddenOption(item)) n++; }
+      else if (item.startsWith('port:')) { if (!isHiddenOption(item)) { const r = ctx.pool.get(item.slice(5)); if (r && r.dataset.live !== '0') n++; } }   // QREPAIR: a row greyed here is not one that works here
+      else if (item === 'mods-index') n += FEATURES.filter((f) => f.kinds.includes('mod') && !isHiddenOption(`feat:${f.id}`)).length;   // every mod has a row in the list
       else if (item === 'preset:graphics' || item === 'preset:difficulty' || item === 'preset:combat-feel') n++;   // the preset is a choice of its own; the Overhauls door is not
     }
   }
@@ -2222,7 +2225,7 @@ function optionsToolbar(body, { pause = false } = {}) {
   bar.append(search);
   const chips = el('div', 'opt-filters');
   const pool = portPool({ pause });
-  const changed = CATEGORIES.reduce((n, t) => n + t.sections.reduce((m, s) => m + s.items.filter((i) => (FORK_FLAGS.ENABLE_ARMORY || i !== 'feat:armory-others') && !(isSettingItem(i) && featureForControl('settings', i)) && itemChanged(i, pool)).length, 0), 0);
+  const changed = CATEGORIES.reduce((n, t) => n + t.sections.reduce((m, s) => m + s.items.filter((i) => !isHiddenOption(i) && !(isSettingItem(i) && featureForControl('settings', i)) && itemChanged(i, pool)).length, 0), 0);
   for (const [id, label] of OPT_FILTERS) {
     const b = el('button', `chip${optFilter === id ? ' on' : ''}${id === 'all' || id === 'changed' ? '' : ` ${id}`}`, label);
     b.type = 'button';
@@ -2252,6 +2255,19 @@ const resetAllAsk = () => t('menu.settings.resetBody', RESET_ALL_ASK);
 function resetEverything() {
   resetToDefaults(); _eff = null;
   featuresDefaults();
+  const pool = portPool();
+  const keptPrefs = new Set(['uiSkin', 'fontSize', 'textSize', 'hudScale', 'mapScale', 'language', 'translationPack']);
+  for (const tab of CATEGORIES) {
+    for (const s of tab.sections) {
+      for (const item of s.items) {
+        if (!item.startsWith('port:')) continue;
+        const pref = pool.get(item.slice(5))?.dataset?.pref;
+        if (!pref || keptPrefs.has(pref)) continue;
+        if (pref === MIDI_OUT_PREF) setMidiOut(PREF_DEFAULTS[pref]);
+        else if (Object.hasOwn(PREF_DEFAULTS, pref) && onlineForcedPref(pref) === undefined) setPref(pref, PREF_DEFAULTS[pref]);
+      }
+    }
+  }
 }
 
 /** ORG2: one tab back to how the game ships it - its DFU keys, its Features rows (with their parts and a mod's modules
@@ -2561,7 +2577,7 @@ function overhaulsLinkRow() {
 /** ORG2: EVERY MOD, ONE LIST - each mod the game carries, where its options live, and its switch. A press on its name
  *  takes you to its row on its own tab. */
 function modsIndexRows() {
-  return FEATURES.filter((f) => f.kinds.includes('mod')).sort((a, b) => a.title.localeCompare(b.title)).map((f) => {
+  return FEATURES.filter((f) => f.kinds.includes('mod') && !isHiddenOption(`feat:${f.id}`)).sort((a, b) => a.title.localeCompare(b.title)).map((f) => {
     const st = tileStates(f);
     const row = el('div', 'row opt-modrow');
     const main = el('button', 'row-main');
@@ -4152,10 +4168,12 @@ export function tileStates(f) {   // FT18: exported for the All off pins, which 
       const fallback = Math.max(0, c.tiers.findIndex(([v]) => String(v) === String(c.default ?? c.initial)));
       const found = c.tiers.findIndex(([v]) => String(v) === cur);
       const at = found >= 0 ? found : fallback;
-      return { labels: c.tiers.map(([, l]) => l), at, locked,
+      return { labels: c.tiers.map(([, l]) => l), values: c.tiers.map(([v]) => String(v)), shown: c.tiers.map(([, l]) => l),
+        off: c.tiers.findIndex(([v, l]) => v === false || String(v).toLowerCase() === 'off' || (v === 0 && (l === OFF_LABEL || l === localizedText('off', 'Off'))) || l === OFF_LABEL),
+        at, locked,
         set: (i) => { (c.write ?? ((v) => setPref(c.key, v)))(c.tiers[i][0]); TILE_AFTER[c.key]?.(); } };   // MW-STEEL1: a choice's after-step too (the Steel Helm)
     }
-    return { labels: ['Off', 'On'], shown: toggleWords(), at: getPref(c.key) ? 1 : 0, locked,
+    return { labels: ['Off', 'On'], values: ['Off', 'On'], shown: toggleWords(), at: getPref(c.key) ? 1 : 0, locked,
       set: (i) => { setPref(c.key, i === 1); TILE_AFTER[c.key]?.(); } };
   }
   if (c.store === 'settings') {
@@ -4163,7 +4181,7 @@ export function tileStates(f) {   // FT18: exported for the All off pins, which 
     const raw = effective()[sec]?.[k];
     const w = widgetFor(c.key);
     if (w === 'switch') {
-      return { labels: ['Off', 'On'], shown: toggleWords(), at: raw === 'True' ? 1 : 0, locked: false,
+      return { labels: ['Off', 'On'], values: ['Off', 'On'], shown: toggleWords(), at: raw === 'True' ? 1 : 0, locked: false,
         set: (i) => write(c.key, i === 1 ? 'True' : 'False') };
     }
     if (w === 'enum' && ENUM_LAW[c.key]?.encode === 'index') {
@@ -4171,14 +4189,14 @@ export function tileStates(f) {   // FT18: exported for the All off pins, which 
       const i = parseInt(raw, 10);
       // L10N3d: `labels` stay the law's words (All off and the switch reading find Off by them); the bar SHOWS DFU's
       // words for them in the player's language (enumWords, DaggerfallAdvancedSettingsWindow.cs:248)
-      return { labels: vals, shown: enumWords(c.key), at: Number.isInteger(i) && i >= 0 && i < vals.length ? i : 0, locked: false,
+      return { labels: vals, values: vals, shown: enumWords(c.key), at: Number.isInteger(i) && i >= 0 && i < vals.length ? i : 0, locked: false,
         set: (n) => write(c.key, String(n)) };
     }
     return null;
   }
   // a vendored mod's Enabled - the player's online too (MODS-ONLINE-2), but for the road switches the room's ground depends on
   const on = modSetting(c.vendor, c.key) === true || modSetting(c.vendor, c.key) === 'True';
-  return { labels: ['Off', 'On'], shown: toggleWords(), at: on ? 1 : 0,
+  return { labels: ['Off', 'On'], values: ['Off', 'On'], shown: toggleWords(), at: on ? 1 : 0,
     locked: onlineForcedModSetting(c.vendor, c.key) !== undefined,
     set: (i) => setModSetting(c.vendor, c.key, i === 1) };
 }
@@ -4198,6 +4216,7 @@ export function classicSegment(f, st) {
     const i = c.store === 'settings' ? c.classic : (c.tiers ?? []).findIndex(([v]) => String(v) === String(c.classic));
     return i >= 0 && i < st.labels.length ? i : -1;
   }
+  if (typeof st.off === 'number' && st.off >= 0 && st.off < st.labels.length) return st.off;
   return st.labels.indexOf(OFF_LABEL);
 }
 
@@ -4236,7 +4255,7 @@ const TILE_AFTER = Object.freeze({
  * @returns {{off: number, switch: boolean, on: boolean}}
  */
 export function barReading(st) {
-  const off = st.labels.indexOf(OFF_LABEL);
+  const off = typeof st.off === 'number' ? st.off : st.labels.indexOf(OFF_LABEL);
   return { off, switch: off >= 0, on: off < 0 || st.at !== off };
 }
 
@@ -4404,7 +4423,7 @@ export function featuresAllOff(list = FEATURES) {
   const plan = allOffPlan(list);
   const saved = getPref(FEATURES_RESTORE_PREF);
   const keep = saved && typeof saved === 'object' ? { ...saved } : {};
-  for (const { f, st } of plan) if (!Object.hasOwn(keep, f.id)) keep[f.id] = st.labels[st.at];
+  for (const { f, st } of plan) if (!Object.hasOwn(keep, f.id)) keep[f.id] = st.values ? st.values[st.at] : st.labels[st.at];
   for (const { st, to } of plan) st.set(to);
   if (Object.keys(keep).length) setPref(FEATURES_RESTORE_PREF, keep);
   return plan.length;
@@ -4418,7 +4437,10 @@ export function featuresRestore(list = FEATURES) {
       if (!Object.hasOwn(keep, f.id)) continue;
       const st = tileStates(f);
       if (!st || st.locked) continue;
-      const i = st.labels.indexOf(keep[f.id]);
+      const savedVal = keep[f.id];
+      let i = st.values ? st.values.indexOf(String(savedVal)) : -1;
+      if (i < 0) i = st.labels.indexOf(savedVal);
+      if (i < 0 && st.shown) i = st.shown.indexOf(savedVal);
       if (i >= 0 && i !== st.at) { st.set(i); n++; }
     }
   }
@@ -5312,6 +5334,7 @@ function appendPxFoot(home) {
     // UI-CALM: the two-question door's Settings and Overhauls, first in the box (HOME_LINKS)
     if (twoQuestionDoor()) {
       for (const label of HOME_LINKS) {
+        if (idOf(label) === 'mods' && !FORK_FLAGS.ENABLE_MODS) continue;
         const b = el('button', `px-about px-homelink door-${idOf(label)}`, railLabel(label));
         b.onclick = () => go(idOf(label));
         right.append(b);
@@ -6876,6 +6899,7 @@ function renderInto() {
   rail.append(homeRow);
   for (const label of sections) {
     if (label === 'Online' && !FORK_FLAGS.ENABLE_ONLINE_PLAY) continue;
+    if (label === 'Mods' && !FORK_FLAGS.ENABLE_MODS) continue;
     const id = idOf(label);
     // UI-CALM: on the enhanced front door's rail Offline's doors stand under their word, as they do on the door
     if (FORK_FLAGS.ENABLE_ONLINE_PLAY && sections === SECTIONS_BOOT && label === HOME_OFFLINE[0]) rail.append(el('span', 'railgroup', t('menu.home.offline', 'Offline')));

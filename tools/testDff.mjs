@@ -6,6 +6,7 @@ const DFF_TESTS = [
   // Core DFF design-intent invariants (DFF_Changes.md & Rule 24)
   'test/systems/dff_design_invariants.test.js',
   'test/systems/dff_cross_mechanics_audit.test.js',
+  'test/systems/cohesion/coh_w1.test.js',
   // Balance Blocks 1-7
   'test/systems/living/balanceBlock1LivingNemesis.test.js',
   'test/systems/balanceBlock2Lethality.test.js',

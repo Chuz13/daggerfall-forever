@@ -85,9 +85,11 @@ export function createStandingWatch({
           if (alertMsg && (!prevCrime || prevCrime !== necroInf.crime)) {
             townTalk?.say?.(alertMsg, 5);
           }
-          cityGuards.makeNpcGuardsIntoEnemies?.({ pool, playerFeet: feet })?.catch?.((e) => console.error('[guards]', e));
-          if (!prevCrime || prevCrime !== necroInf.crime || seesPlayer || hasDefender || !cityGuards.anyWatchStanding?.()) {
-            crimeResponse();
+          if (necroInf.isHostile) {
+            cityGuards.makeNpcGuardsIntoEnemies?.({ pool, playerFeet: feet })?.catch?.((e) => console.error('[guards]', e));
+            if (!prevCrime || prevCrime !== necroInf.crime || seesPlayer || hasDefender || !cityGuards.anyWatchStanding?.()) {
+              crimeResponse();
+            }
           }
           return true;
         }

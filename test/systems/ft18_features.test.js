@@ -198,14 +198,15 @@ test('FT18: All off - every switch to Off, a row with no Off to Daggerfall\'s ow
     assert.equal(label('enhanced-environments'), 'Off', 'the outdoors bar says Off now, so All off can find it');
     assert.deepEqual(BLOOD_PARTS.map((k) => getPref(k)), [false, false, false]);
     const keep = getPref(FEATURES_RESTORE_PREF);
-    assert.equal(keep.blood, 'Heavy');
-    assert.equal(keep['quick-slots'], 'Hotbar');
-    assert.equal(keep['render-scale'], '50%');
+    // PIN MOVED (COH-W1a): keep stores canonical segment values instead of translated labels
+    assert.equal(keep.blood, 'heavy');
+    assert.equal(keep['quick-slots'], 'hotbar');
+    assert.equal(keep['render-scale'], '0.5');
 
     // a second press keeps the FIRST press's values - even for a tile turned back on in between
     tileStates(row('blood')).set(1);
     featuresAllOff();
-    assert.equal(getPref(FEATURES_RESTORE_PREF).blood, 'Heavy', 'not the Light pressed between the two');
+    assert.equal(getPref(FEATURES_RESTORE_PREF).blood, 'heavy', 'not the Light pressed between the two');
     assert.equal(label('blood'), 'Off');
 
     featuresRestore();
@@ -284,7 +285,8 @@ test('FEATURES-DEFAULTS (issue #399): online the room\'s rows stay as the room h
   const bar = menu.slice(menu.indexOf('function optionsToolbar('), menu.indexOf('\n}', menu.indexOf('function optionsToolbar(')));
   // PIN MOVED (L10N4): the button's words said through t(), their English as FEATURES-DEFAULTS left them
   assert.match(bar, /\{ label: t\('menu\.settings\.reset', 'Reset everything to defaults'\), onClick: \(\) => ask\(t\('menu\.settings\.resetTitle', 'Reset Everything'\), resetAllAsk\(\), t\('menu\.settings\.resetYes', 'Reset'\), \(\) => \{ resetEverything\(\); \}\) \}/, 'Defaults is asked first');
-  assert.match(menu, /function resetEverything\(\) \{\s*\n\s*resetToDefaults\(\); _eff = null;\s*\n\s*featuresDefaults\(\);\s*\n\}/, 'and puts every tile back');
+  // PIN MOVED (COH-W1a): resetEverything also resets port:* prefs while keeping skin/text-size prefs
+  assert.match(menu, /function resetEverything\(\) \{\s*\n\s*resetToDefaults\(\); _eff = null;\s*\n\s*featuresDefaults\(\);/, 'and puts every tile back');
 });
 
 test('FT18: the outdoors bar is a switch - its Off says Off - so its tile reads off and takes the Off fill (mutant: the long label back)', () => {
