@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,時間魔法は設定で無効になっています。
 spell.conjurationDisabled,召喚魔法は設定で無効になっています。
 spell.necromancyDisabled,死霊術は設定で無効になっています。
 banking.unified.repayLoansFirst,統合銀行を無効にする前に、未返済の銀行ローンを完済してください。
+menu.dep.needMorrowind,Morrowind Data Filesが必要です
+menu.dep.needLighting,拡張ライティングが必要です
+menu.dep.needAi,拡張AIが必要です
+menu.dep.needEnhancedUi,拡張UIが必要です
+menu.settings.searchStored,無効／保存のみの設定 ({n})
+prof.page.stores.uncountedOffline,戦利品や店で購入した素材は保管庫にバラ資材として入り、クラフト台で使用できます。

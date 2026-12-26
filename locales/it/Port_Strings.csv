@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,La Cronomanzia è disattivata nelle Impostazioni.
 spell.conjurationDisabled,L'Evocazione è disattivata nelle Impostazioni.
 spell.necromancyDisabled,La Negromanzia è disattivata nelle Impostazioni.
 banking.unified.repayLoansFirst,Estingui i tuoi prestiti bancari attivi prima di disattivare la Banca unificata.
+menu.dep.needMorrowind,Richiede i file Morrowind Data Files
+menu.dep.needLighting,Richiede illuminazione migliorata
+menu.dep.needAi,Richiede IA migliorata
+menu.dep.needEnhancedUi,Richiede interfaccia migliorata
+menu.settings.searchStored,Impostazioni inattive / solo salvate ({n})
+prof.page.stores.uncountedOffline,I materiali raccolti o acquistati nei negozi vanno nei tuoi Depositi come scorte sfuse e possono essere usati alle stazioni di creazione.

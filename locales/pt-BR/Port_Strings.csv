@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,A Cronomancia está desativada nas Configurações.
 spell.conjurationDisabled,A Conjuração está desativada nas Configurações.
 spell.necromancyDisabled,A Necromancia está desativada nas Configurações.
 banking.unified.repayLoansFirst,Quite seus empréstimos bancários ativos antes de desativar o Banco Unificado.
+menu.dep.needMorrowind,Requer Morrowind Data Files
+menu.dep.needLighting,Requer iluminação aprimorada
+menu.dep.needAi,Requer IA aprimorada
+menu.dep.needEnhancedUi,Requer interface aprimorada
+menu.settings.searchStored,Configurações inativas / apenas salvas ({n})
+prof.page.stores.uncountedOffline,Materiais saqueados ou comprados em lojas vão para seu Depósito como estoque avulso e podem ser usados em estações de artesanato.

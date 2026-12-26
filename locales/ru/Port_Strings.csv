@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Хрономантия выключена в наст�
 spell.conjurationDisabled,Колдовство выключено в настройках.
 spell.necromancyDisabled,Некромантия выключена в настройках.
 banking.unified.repayLoansFirst,"Погасите действующие банковские займы, прежде чем отключать Единый банк."
+menu.dep.needMorrowind,Требуются файлы Morrowind Data Files
+menu.dep.needLighting,Требуется улучшенное освещение
+menu.dep.needAi,Требуется улучшенный ИИ
+menu.dep.needEnhancedUi,Требуется улучшенный интерфейс
+menu.settings.searchStored,Неактивные / только сохранённые настройки ({n})
+prof.page.stores.uncountedOffline,Материалы из трофеев или лавок попадают в Хранилище как свободные запасы и подходят для ремесленных станций.

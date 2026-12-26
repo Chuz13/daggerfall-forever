@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Chronomancja jest wyłączona w Ustawieniach.
 spell.conjurationDisabled,Przywoływanie jest wyłączone w Ustawieniach.
 spell.necromancyDisabled,Nekromancja jest wyłączona w Ustawieniach.
 banking.unified.repayLoansFirst,Spłać aktywne pożyczki bankowe przed wyłączeniem Zunifikowanego banku.
+menu.dep.needMorrowind,Wymaga plików Morrowind Data Files
+menu.dep.needLighting,Wymaga ulepszonego oświetlenia
+menu.dep.needAi,Wymaga ulepszonej SI
+menu.dep.needEnhancedUi,Wymaga ulepszonego interfejsu
+menu.settings.searchStored,Nieaktywne / tylko zapisane ustawienia ({n})
+prof.page.stores.uncountedOffline,Materiały zdobyte jako łup lub kupione w sklepie trafiają do Magazynu jako luźne zapasy i można ich używać przy stanowiskach rzemieślniczych.

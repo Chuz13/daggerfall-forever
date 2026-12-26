@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Chronomancy is disabled in Settings.
 spell.conjurationDisabled,Conjuration is disabled in Settings.
 spell.necromancyDisabled,Necromancy is disabled in Settings.
 banking.unified.repayLoansFirst,Repay your active bank loans before disabling Unified Bank.
+menu.dep.needMorrowind,Requires Morrowind Data Files
+menu.dep.needLighting,Requires Enhanced lighting
+menu.dep.needAi,Requires Enhanced AI
+menu.dep.needEnhancedUi,Requires Enhanced UI
+menu.settings.searchStored,Inactive / saved-only settings ({n})
+prof.page.stores.uncountedOffline,Materials you loot or buy at a shop go into your Stores as loose goods and can be used at crafting stations.

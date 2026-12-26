@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Η Χρονομαντεία είναι απενεργ�
 spell.conjurationDisabled,Η Επίκληση είναι απενεργοποιημένη στις Ρυθμίσεις.
 spell.necromancyDisabled,Η Νεκρομαντεία είναι απενεργοποιημένη στις Ρυθμίσεις.
 banking.unified.repayLoansFirst,Εξοφλήστε τα ενεργά τραπεζικά σας δάνεια πριν απενεργοποιήσετε την Ενιαία Τράπεζα.
+menu.dep.needMorrowind,Απαιτεί τα αρχεία Morrowind Data Files
+menu.dep.needLighting,Απαιτεί βελτιωμένο φωτισμό
+menu.dep.needAi,Απαιτεί βελτιωμένη ΤΝ
+menu.dep.needEnhancedUi,Απαιτεί βελτιωμένη διεπαφή
+menu.settings.searchStored,Ανενεργές / μόνο αποθηκευμένες ρυθμίσεις ({n})
+prof.page.stores.uncountedOffline,Τα υλικά από λάφυρα ή καταστήματα αποθηκεύονται ως ελεύθερα αποθέματα και μπορούν να χρησιμοποιηθούν σε σταθμούς χειροτεχνίας.

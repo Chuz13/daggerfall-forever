@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Хрономантію вимкнено в налаш�
 spell.conjurationDisabled,Чаклунство вимкнено в налаштуваннях.
 spell.necromancyDisabled,Некромантію вимкнено в налаштуваннях.
 banking.unified.repayLoansFirst,"Погасіть чинні банківські позики, перш ніж вимикати Єдиний банк."
+menu.dep.needMorrowind,Потрібні файли Morrowind Data Files
+menu.dep.needLighting,Потрібне покращене освітлення
+menu.dep.needAi,Потрібен покращений ШІ
+menu.dep.needEnhancedUi,Потрібен покращений інтерфейс
+menu.settings.searchStored,Неактивні / лише збережені налаштування ({n})
+prof.page.stores.uncountedOffline,Матеріали зі здобичі чи крамниць потрапляють до Сховища як вільні запаси й підходять для ремісничих станцій.

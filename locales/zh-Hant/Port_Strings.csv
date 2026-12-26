@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,時間魔法已在設定中停用。
 spell.conjurationDisabled,召喚魔法已在設定中停用。
 spell.necromancyDisabled,死靈術目前已在設定中停用。
 banking.unified.repayLoansFirst,停用統一銀行前，請先還清目前的銀行貸款。
+menu.dep.needMorrowind,需要 Morrowind Data Files
+menu.dep.needLighting,需要增強光照
+menu.dep.needAi,需要增強 AI
+menu.dep.needEnhancedUi,需要增強介面
+menu.settings.searchStored,未啟用／僅儲存的設定 ({n})
+prof.page.stores.uncountedOffline,你從戰利品或商店獲得的材料會作為散裝物資存入倉庫，並可在製作台使用。

@@ -2151,15 +2151,31 @@ function paintOptionsBody(body, { pause = false } = {}) {
   const ctx = { pool, pause };
   body.replaceChildren();
   const q = optQuery.trim();
+  const foldedSearch = [];
   if (q) {
     let found = 0;
     for (const tab of CATEGORIES) {
       for (const s of tab.sections) {
-        const nodes = s.items.filter((item) => item !== 'mods-index' && itemMatches(item, pool, q)).flatMap((item) => itemNodes(item, { ...ctx, any: true }));
+        const matched = s.items.filter((item) => item !== 'mods-index' && itemMatches(item, pool, q));
+        const activeItems = [];
+        for (const item of matched) {
+          if (isSettingItem(item) && !featureForControl('settings', item) && (tierOf(item) === 'stored' || tierOf(item) === 'unavailable')) {
+            foldedSearch.push(...itemNodes(item, { ...ctx, any: true }));
+          } else {
+            activeItems.push(item);
+          }
+        }
+        const nodes = activeItems.flatMap((item) => itemNodes(item, { ...ctx, any: true }));
         if (!nodes.length) continue;
         body.append(sectionHead(tab, s, nodes.filter(isOptionNode).length, { path: true }), ...nodes);
         found += nodes.length;
       }
+    }
+    if (foldedSearch.length) {
+      const det = el('details', 'opt-search-stored');
+      det.append(el('summary', 'opt-search-stored-head', t('menu.settings.searchStored', 'Inactive / saved-only settings ({n})', { n: foldedSearch.length })), ...foldedSearch);
+      body.append(det);
+      found += foldedSearch.length;
     }
     if (!found) body.append(empty('No matches'));
     return;
@@ -4307,6 +4323,29 @@ let featureOpen = null;
 /** FT14: one feature. ORG2: AS A ROW of the one Settings screen - its name and labels on the left (a press picks it for
  *  the help pane, which carries its words), its bar on the right, and its drawer beneath. (Exported for
  *  DISC23-C's pins, which press its bar against a fake document.) */
+const MW_DEP_FEATURE_IDS = new Set(['mod-weapon-sheathing', 'steel-helm', 'beast-helmets', 'dff-mw-bestiary']);
+const LIGHTING_DEP_FEATURE_IDS = new Set([
+  'colored-ao', 'player-light-shadows', 'surface-detail',
+  'dual-kawase-bloom', 'sun-contact-shadows', 'modded-lighting', 'first-person-lighting',
+]);
+const AI_DEP_FEATURE_IDS = new Set(['enemy-infighting']);
+export function featureDependencyHint(f) {
+  if (!f) return null;
+  if ((f.id.startsWith('mw-') || MW_DEP_FEATURE_IDS.has(f.id)) && morrowindDataCounted() && morrowindDataCount() === 0) {
+    return t('menu.dep.needMorrowind', 'Requires Morrowind Data Files');
+  }
+  if (LIGHTING_DEP_FEATURE_IDS.has(f.id) && !getPref('enhancedLighting')) {
+    return t('menu.dep.needLighting', 'Requires Enhanced lighting');
+  }
+  if (AI_DEP_FEATURE_IDS.has(f.id) && !getPref('enhancedAI')) {
+    return t('menu.dep.needAi', 'Requires Enhanced AI');
+  }
+  if (uiSkin() === 'classic' && Array.isArray(f.kinds) && f.kinds.includes('enhanced') && !f.kinds.includes('classic')) {
+    return t('menu.dep.needEnhancedUi', 'Requires Enhanced UI');
+  }
+  return null;
+}
+
 export function featureTile(f) {
   const c = resolveControl(f);
   const st = tileStates(f);
@@ -4315,6 +4354,11 @@ export function featureTile(f) {
   tile.dataset.fid = f.id;   // FT18: the search hides tiles by it
   tile.dataset.on = st && barReading(st).on ? '1' : '0';
   if (st?.locked) tile.dataset.locked = '1';
+  const depHint = featureDependencyHint(f);
+  if (depHint) {
+    tile.classList.add('ft-tile-dep-off');
+    tile.dataset.depOff = '1';
+  }
 
   const main = el('button', 'ft-tile-main');
   main.type = 'button';
@@ -4322,6 +4366,7 @@ export function featureTile(f) {
   const meta = el('div', 'ft-tile-meta');
   for (const k of KIND_ORDER) if (f.kinds.includes(k)) meta.append(el('span', `kind ${k}`, KINDS[k].label));
   if (st?.locked) meta.append(el('span', 'ft-tile-lock', t('menu.features.onlineLock', 'online')));
+  if (depHint) meta.append(el('span', 'ft-tile-dep', depHint));
   main.append(meta);
   main.onclick = () => { pickedFeature = f.id; pickedKey = null; sheetOpen = true; render(); };
   tile.append(main);

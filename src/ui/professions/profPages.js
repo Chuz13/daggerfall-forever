@@ -879,6 +879,7 @@ export function drawProfessionsPage(detail, rerender, kit) {
     const trial = !!chosen && specTrialShown(tr, r, nowS);   // PERK-TRIAL: the choice's day of trial
     const lock = Number(tr.lock ?? 0) > nowS ? Number(tr.lock) : null;   // PERK-TRIAL: the week after a paid change
     for (const s of SPECIALISATIONS[_sel][r]) {
+      if (!isOnlinePage() && s.later) continue;
       const card = el('button', `prof-spec${chosen === s.id ? ' on' : ''}${tr.respec?.to === s.id && tr.respec?.rank === r ? ' coming' : ''}`);
       card.type = 'button';
       card.append(el('b', null, s.name), el('span', null, s.text));
@@ -1425,7 +1426,11 @@ function drawCarryStores(detail, rerender, kit) {
       const why = [pick.total > 0 && room < 1 ? BAG_WORDS.noRoom : null, pick.carried + (pick.uncounted | 0) > 0 && inMost < 1 ? BAG_PAGE_WORDS.storesFull : null].filter(Boolean);
       if (why.length) detail.append(el('p', 'px-note prof-why', why.join(' ')));
     }
-    if (pick.uncounted > 0) detail.append(el('p', 'px-note prof-why', BAG_PAGE_WORDS.uncounted));   // UNCOUNTED: what Put in makes of them (LOOT-LOOSE)
+    if (pick.uncounted > 0) {
+      detail.append(el('p', 'px-note prof-why', isOnlinePage()
+        ? BAG_PAGE_WORDS.uncounted
+        : t('prof.page.stores.uncountedOffline', 'Materials you loot or buy at a shop go into your Stores as loose goods and can be used at crafting stations.')));
+    }   // UNCOUNTED: what Put in makes of them (LOOT-LOOSE)
     detail.append(el('p', 'px-note', withdrawable(pick.material) ? BAG_PAGE_WORDS.takenNote
       : staysLine(pick)));
     if ((pick.gold | 0) > 0) detail.append(el('p', 'px-note', goldGoodsLine(pick.material)));

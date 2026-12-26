@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,La Chronomancie est désactivée dans les Paramètres.
 spell.conjurationDisabled,La Conjuration est désactivée dans les Paramètres.
 spell.necromancyDisabled,La Nécromancie est désactivée dans les Paramètres.
 banking.unified.repayLoansFirst,Remboursez vos prêts bancaires actifs avant de désactiver la Banque unifiée.
+menu.dep.needMorrowind,Nécessite les fichiers Morrowind Data Files
+menu.dep.needLighting,Nécessite l'éclairage amélioré
+menu.dep.needAi,Nécessite l'IA améliorée
+menu.dep.needEnhancedUi,Nécessite l'interface améliorée
+menu.settings.searchStored,Paramètres inactifs / enregistrés uniquement ({n})
+prof.page.stores.uncountedOffline,Les matériaux pillés ou achetés en boutique vont dans vos Réserves en vrac et peuvent être utilisés aux ateliers d'artisanat.

@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Kronomanti er slått av i Innstillinger.
 spell.conjurationDisabled,Besvergelse er slått av i Innstillinger.
 spell.necromancyDisabled,Nekromanti er slått av i Innstillinger.
 banking.unified.repayLoansFirst,Betal ned dine aktive banklån før du deaktiverer Samlet bank.
+menu.dep.needMorrowind,Krever Morrowind Data Files
+menu.dep.needLighting,Krever forbedret belysning
+menu.dep.needAi,Krever forbedret AI
+menu.dep.needEnhancedUi,Krever forbedret grensesnitt
+menu.settings.searchStored,Inaktive / kun lagrede innstillinger ({n})
+prof.page.stores.uncountedOffline,Materialer du plyndrer eller kjøper i butikk legges på Lageret som løsvarer og kan brukes ved håndverksstasjoner.

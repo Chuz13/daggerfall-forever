@@ -6277,6 +6277,10 @@ ${tierMarkCss({ wash: (k) => TIER_MARKS[k], washAlpha: 0.2, edge: '#0b0805', sel
 .ft-tile-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 5px; }
 .ft-tile-meta .kind { font-size: 11px; padding: 1px 5px; }
 .ft-tile-lock { font-family: var(--data); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); }
+.ft-tile-dep-off { opacity: 0.62; }
+.ft-tile-dep { font-family: var(--data); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-dim, #a69c89); }
+.opt-search-stored { margin-top: 14px; border-top: 1px solid var(--rule, rgba(255,255,255,0.12)); padding-top: 8px; }
+.opt-search-stored-head { cursor: pointer; font-family: var(--data); font-size: 12px; color: var(--ink-dim, #a69c89); margin-bottom: 6px; }
 .ft-tile-ctl { grid-column: 2; justify-self: end; max-width: 440px; }
 .ft-tile-more, .ft-tile-drawer { grid-column: 1 / -1; }
 

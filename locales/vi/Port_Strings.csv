@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Thời không thuật đang tắt trong Cài đặt.
 spell.conjurationDisabled,Triệu hồi đang tắt trong Cài đặt.
 spell.necromancyDisabled,Tử linh thuật đang tắt trong Cài đặt.
 banking.unified.repayLoansFirst,Hãy trả hết các khoản vay ngân hàng đang có trước khi tắt Ngân hàng hợp nhất.
+menu.dep.needMorrowind,Yêu cầu tệp Morrowind Data Files
+menu.dep.needLighting,Yêu cầu ánh sáng nâng cao
+menu.dep.needAi,Yêu cầu AI nâng cao
+menu.dep.needEnhancedUi,Yêu cầu giao diện nâng cao
+menu.settings.searchStored,Cài đặt không hoạt động / chỉ lưu ({n})
+prof.page.stores.uncountedOffline,Nguyên liệu bạn nhặt được hoặc mua ở cửa hàng sẽ vào Kho dưới dạng hàng rời và có thể dùng tại các bàn chế tác.

@@ -255,3 +255,36 @@ test('COH-W7b: graphics presets Option 3A toggle 8 GPU-heavy Stage 1-4 rows and 
     resetSettings();
   }
 });
+
+test('COH-W7c: featureDependencyHint, updated settings copy, and lazy-skipped online hosts', async () => {
+  const { featureDependencyHint } = await import('../../../src/ui/enhanced/enhancedMenu.js');
+  const { INSTEAD } = await import('../../../src/ui/settings/settingsCopy.js');
+
+  resetPrefs();
+  try {
+    setPref('skin', 'enhanced');
+    setPref('enhancedLighting', false);
+    assert.ok(featureDependencyHint(FEATURES.find((f) => f.id === 'dual-kawase-bloom')));
+    setPref('enhancedLighting', true);
+    assert.equal(featureDependencyHint(FEATURES.find((f) => f.id === 'dual-kawase-bloom')), null);
+
+    setPref('enhancedAI', false);
+    assert.ok(featureDependencyHint(FEATURES.find((f) => f.id === 'enemy-infighting')));
+    setPref('enhancedAI', true);
+    assert.equal(featureDependencyHint(FEATURES.find((f) => f.id === 'enemy-infighting')), null);
+
+    setPref('skin', 'classic');
+    assert.ok(featureDependencyHint(FEATURES.find((f) => f.id === 'dual-kawase-bloom')));
+
+    assert.match(INSTEAD['Enhancements/EnhancedCombatAI'], /Enhanced AI/);
+    assert.match(INSTEAD['Enhancements/EnhancedCombatAI'], /^[\x20-\x7E]+$/);
+
+    const worldSrc = readFileSync(new URL('../../../src/scenes/world.js', import.meta.url), 'utf8');
+    assert.ok(worldSrc.includes("arenaOnline = params.has('online') ? createArenaOnline("));
+    assert.ok(worldSrc.includes("partyPing = params.has('online') ? createWorldPartyPing("));
+    assert.ok(worldSrc.includes("const mentorHost = params.has('online') ? createMentorHost("));
+    assert.ok(worldSrc.includes("const newEra = params.has('online') ? createNewEraHost("));
+  } finally {
+    resetPrefs();
+  }
+});

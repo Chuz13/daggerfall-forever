@@ -325,11 +325,11 @@ export const READOUT = Object.freeze({
 /** The sentence that says what you get INSTEAD - shown in the detail
  *  dialog. Every unavailable key has one. */
 export const INSTEAD = Object.freeze({
-  'Enhancements/EnhancedCombatAI': "You get the original game's enemy behavior.",
+  'Enhancements/EnhancedCombatAI': 'Use the Enhanced AI setting under Combat to switch between classic and enhanced enemy behavior.',
   'Enhancements/AdvancedClimbing': "You get the original game's climbing.",
-  'Enhancements/LypyL_ModSystem': 'Nothing to add yet. Add-ons will be listed on this page when they arrive.',
-  'Enhancements/CompressModdedTextures': 'Nothing to add yet. Add-ons will be listed on this page when they arrive.',
-  'Experimental/CustomBooksImport': 'Nothing to add yet. Add-ons will be listed on this page when they arrive.',
+  'Enhancements/LypyL_ModSystem': 'Manage built-in mods and custom plugins on the Mods tab instead.',
+  'Enhancements/CompressModdedTextures': 'Texture packs and asset overrides are managed in Overhauls and Replacements.',
+  'Experimental/CustomBooksImport': 'Custom lore books and skill tomes are managed on the Mods and World tabs.',
   'Daggerfall/MyDaggerfallPath': 'The game reads the files you chose, straight from this browser.',
   'Daggerfall/MyDaggerfallUnitySavePath': 'Saves live in this browser and survive a reload.',
   'Daggerfall/MyDaggerfallUnityScreenshotsPath': 'Pictures go wherever your browser puts downloads.',

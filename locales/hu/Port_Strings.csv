@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,A Kronomancia ki van kapcsolva a Beállításokban.
 spell.conjurationDisabled,A Megidézés ki van kapcsolva a Beállításokban.
 spell.necromancyDisabled,A Nekromancia ki van kapcsolva a Beállításokban.
 banking.unified.repayLoansFirst,"Fizesd vissza az aktív banki kölcsöneidet, mielőtt kikapcsolod az Egységes bankot."
+menu.dep.needMorrowind,Morrowind Data Files fájlokat igényel
+menu.dep.needLighting,Továbbfejlesztett világítást igényel
+menu.dep.needAi,Továbbfejlesztett MI-t igényel
+menu.dep.needEnhancedUi,Továbbfejlesztett felületet igényel
+menu.settings.searchStored,Inaktív / csak mentett beállítások ({n})
+prof.page.stores.uncountedOffline,"A zsákmányolt vagy boltban vett anyagok szabad készletként kerülnek a Raktárba, és felhasználhatók a kézműves állomásokon."

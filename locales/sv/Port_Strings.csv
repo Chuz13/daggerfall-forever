@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Kronomanti är avstängt i Inställningar.
 spell.conjurationDisabled,Besvärjelse är avstängt i Inställningar.
 spell.necromancyDisabled,Nekromanti är avstängt i Inställningar.
 banking.unified.repayLoansFirst,Betala tillbaka dina aktiva banklån innan du inaktiverar Samlad bank.
+menu.dep.needMorrowind,Kräver Morrowind Data Files
+menu.dep.needLighting,Kräver förbättrad belysning
+menu.dep.needAi,Kräver förbättrad AI
+menu.dep.needEnhancedUi,Kräver förbättrat gränssnitt
+menu.settings.searchStored,Inaktiva / endast sparade inställningar ({n})
+prof.page.stores.uncountedOffline,Material du hittar eller köper i butik hamnar i ditt Förråd som lösgods och kan användas vid hantverksstationer.

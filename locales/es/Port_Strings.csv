@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,La Cronomancia está desactivada en Ajustes.
 spell.conjurationDisabled,La Conjuración está desactivada en Ajustes.
 spell.necromancyDisabled,La Nigromancia está desactivada en Ajustes.
 banking.unified.repayLoansFirst,Salda tus préstamos bancarios activos antes de desactivar el Banco unificado.
+menu.dep.needMorrowind,Requiere los archivos Morrowind Data Files
+menu.dep.needLighting,Requiere iluminación mejorada
+menu.dep.needAi,Requiere IA mejorada
+menu.dep.needEnhancedUi,Requiere interfaz mejorada
+menu.settings.searchStored,Ajustes inactivos / solo guardados ({n})
+prof.page.stores.uncountedOffline,Los materiales obtenidos en botín o tiendas pasan a tu Almacén como existencias sueltas y sirven en las estaciones de artesanía.

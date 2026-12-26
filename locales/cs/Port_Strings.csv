@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Chronomancie je v Nastavení vypnuta.
 spell.conjurationDisabled,Vyvolávání je v Nastavení vypnuto.
 spell.necromancyDisabled,Nekromancie je v Nastavení vypnuta.
 banking.unified.repayLoansFirst,Před vypnutím Jednotné banky splaťte své aktivní bankovní půjčky.
+menu.dep.needMorrowind,Vyžaduje soubory Morrowind Data Files
+menu.dep.needLighting,Vyžaduje vylepšené osvětlení
+menu.dep.needAi,Vyžaduje vylepšenou AI
+menu.dep.needEnhancedUi,Vyžaduje vylepšené rozhraní
+menu.settings.searchStored,Neaktivní / pouze uložená nastavení ({n})
+prof.page.stores.uncountedOffline,Materiály z kořisti nebo obchodů se ukládají do Skladu jako volné zásoby a lze je použít na řemeslných stanicích.

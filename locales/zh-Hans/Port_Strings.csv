@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,时间魔法已在设置中禁用。
 spell.conjurationDisabled,召唤魔法已在设置中禁用。
 spell.necromancyDisabled,死灵术目前已在设置中禁用。
 banking.unified.repayLoansFirst,禁用统一银行前，请先还清当前银行贷款。
+menu.dep.needMorrowind,需要 Morrowind Data Files
+menu.dep.needLighting,需要增强光照
+menu.dep.needAi,需要增强 AI
+menu.dep.needEnhancedUi,需要增强界面
+menu.settings.searchStored,未启用／仅保存的设置 ({n})
+prof.page.stores.uncountedOffline,你从战利品或商店获得的材料会作为散装物资存入仓库，并可在制作台使用。

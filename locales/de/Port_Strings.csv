@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Chronomantie ist in den Einstellungen deaktiviert.
 spell.conjurationDisabled,Beschwörung ist in den Einstellungen deaktiviert.
 spell.necromancyDisabled,Totenbeschwörung ist in den Einstellungen deaktiviert.
 banking.unified.repayLoansFirst,"Zahle deine aktiven Bankkredite zurück, bevor du die Einheitliche Bank deaktivierst."
+menu.dep.needMorrowind,Erfordert Morrowind Data Files
+menu.dep.needLighting,Erfordert verbesserte Beleuchtung
+menu.dep.needAi,Erfordert verbesserte KI
+menu.dep.needEnhancedUi,Erfordert verbesserte Oberfläche
+menu.settings.searchStored,Inaktive / nur gespeicherte Einstellungen ({n})
+prof.page.stores.uncountedOffline,Materialien aus Beute oder Läden landen als lose Waren im Lager und können an Handwerksstationen genutzt werden.

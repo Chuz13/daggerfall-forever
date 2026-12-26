@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Cronomanția este dezactivată în Setări.
 spell.conjurationDisabled,Invocarea este dezactivată în Setări.
 spell.necromancyDisabled,Necromanția este dezactivată în Setări.
 banking.unified.repayLoansFirst,Achită împrumuturile bancare active înainte de a dezactiva Banca unificată.
+menu.dep.needMorrowind,Necesită fișierele Morrowind Data Files
+menu.dep.needLighting,Necesită iluminare îmbunătățită
+menu.dep.needAi,Necesită AI îmbunătățit
+menu.dep.needEnhancedUi,Necesită interfață îmbunătățită
+menu.settings.searchStored,Setări inactive / doar salvate ({n})
+prof.page.stores.uncountedOffline,Materialele prădate sau cumpărate din magazine intră în Depozit ca stocuri libere și pot fi folosite la stațiile de meșteșug.

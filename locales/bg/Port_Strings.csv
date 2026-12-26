@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Хрономантията е изключена в Н
 spell.conjurationDisabled,Призоваването е изключено в Настройки.
 spell.necromancyDisabled,Некромантията е изключена в Настройки.
 banking.unified.repayLoansFirst,"Погасете активните си банкови заеми, преди да изключите Единната банка."
+menu.dep.needMorrowind,Изисква файловете Morrowind Data Files
+menu.dep.needLighting,Изисква подобрено осветление
+menu.dep.needAi,Изисква подобрен ИИ
+menu.dep.needEnhancedUi,Изисква подобрен интерфейс
+menu.settings.searchStored,Неактивни / само запазени настройки ({n})
+prof.page.stores.uncountedOffline,Материалите от плячка или магазини влизат в Склада като свободни запаси и могат да се ползват на занаятчийските станции.

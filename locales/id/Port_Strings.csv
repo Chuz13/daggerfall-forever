@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Kronomansi dinonaktifkan di Pengaturan.
 spell.conjurationDisabled,Konjurasi dinonaktifkan di Pengaturan.
 spell.necromancyDisabled,Nekromansi dinonaktifkan di Pengaturan.
 banking.unified.repayLoansFirst,Lunasi pinjaman bank aktif Anda sebelum menonaktifkan Bank Terpadu.
+menu.dep.needMorrowind,Memerlukan Morrowind Data Files
+menu.dep.needLighting,Memerlukan pencahayaan yang ditingkatkan
+menu.dep.needAi,Memerlukan AI yang ditingkatkan
+menu.dep.needEnhancedUi,Memerlukan UI yang ditingkatkan
+menu.settings.searchStored,Pengaturan tidak aktif / hanya tersimpan ({n})
+prof.page.stores.uncountedOffline,Bahan yang Anda jarah atau beli di toko masuk ke Gudang sebagai barang lepas dan dapat digunakan di stasiun kerajinan.

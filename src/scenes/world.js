@@ -23389,7 +23389,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       // EVERY link, not the hub's alone - a close that marks the Region link (this tab's id taken in its channel) left
       // it shut for the page's life, with no Play online here to open it again
       link.onSuperseded = () => seatLostNow();
-      if (tab.room === SOCIAL_ROOM) link.onEvent = (ev, o) => { dread.set(ev, o); sunbaby.set(ev, o); rocket.set(ev, o); newEra.set(ev, o); };   // SUNBABY1: and the sun baby; ROCKET1: and the rocket   // EVENT1: the hub - the one room every online player holds - says the live event
+      if (tab.room === SOCIAL_ROOM) link.onEvent = (ev, o) => { dread.set(ev, o); sunbaby.set(ev, o); rocket.set(ev, o); newEra?.set(ev, o); };   // SUNBABY1: and the sun baby; ROCKET1: and the rocket  // EVENT1: the hub - the one room every online player holds - says the live event
       if (tab.room === SOCIAL_ROOM) link.onHome = (words) => { onlineHomes?.hearHome(words); };   // QUEST-HOME: and a home that moved since the boot's read, every page told
     }
     // SRV-N: the PRESENCE session hears the relay too, and it is usually
@@ -25669,7 +25669,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // ═══ ARENA4 (2026-10-02, Mac: "choose to matchmake for a real opponent to take on in real time"; "view your ranking
   // and even player leaderboards"): THE ARENA ONLINE ON THIS SCREEN (scenes/arena/arenaOnline.js) - the hall's own socket, a
   // relay's bout on the floor's instance (its room the presence session's), the boards and the receipts. ═══════════════
-  arenaOnline = createArenaOnline({
+  arenaOnline = params.has('online') ? createArenaOnline({
     now: () => performance.now(),
     session: () => online, lane: () => onlineOn, nowS: () => relayNowS() ?? Date.now() / 1000,   // FIELD BUGS 2026-10-16b ARENA-WAIT: a realm character waits for the relay's word; the realm's season by the clock
     // the hall's socket: a presence-less session of my own id, minting its token as every link does
@@ -25711,7 +25711,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       if (a.announce !== null) renownRose(a.announce);   // FIRM1: said as a level is
     },
     verdictHeard: () => arenaGate.settle(),   // ARENA4b: an exhibition's verdict asked of its room settles the book as it comes
-  });
+  }) : null;
   /** AUDIT 625 P2: A BOUT BETWEEN PLAYERS IS A DUEL. While I fight in one on a relay's sand (its call to its end), the
    *  duel's word stands (duelFrame: systems/sigil/sigil.js setSigilDueling) and every power that sleeps in a duel sleeps - the
    *  sets, the loot's powers, the weapon's sigil. My opponent is a Daedra Lord's stand-in for the formulas (below), no
@@ -26740,7 +26740,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   /** ROCKET1: THE ROCKET (scenes/rocketHost.js) - the hub's third live event word: mounds round the traveller on the world's
    *  own grid, their poop, the horses farting across the sky and the diarrhea frenzy, on the shared clock. Offline nothing sets it. */
   const rocket = createRocketHost(renderer, sunbabyGround, state);
-  const newEra = createNewEraHost(renderer, sunbabyGround, state);   // the New Era (scenes/newEraHost.js): the hub's fourth live event word, beside the Rocket
+  const newEra = params.has('online') ? createNewEraHost(renderer, sunbabyGround, state) : null;   // the New Era (scenes/newEraHost.js): the hub's fourth live event word, beside the Rocket
   /** SD2b: THE HOLLOW IN THE WORLD (scenes/superDungeon/sdHost.js) - online alone: the hub's record of the Super dungeon (its hub link's
    *  onSd), the Hollow it names found over this client's own map files (the gate's scan, the game's own rows) and stood in
    *  the index at its pixel while its phase stands - built there as a spawned dungeon is, its pixel built again when it
@@ -30041,7 +30041,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // when I am in no party - PARTY-LOOT's party level (a room container's base is minted at the group's reference level,
   // systems/roomLoot.js roomBaseLevel). MENTOR2: mentoring reads the members beside me instead (scenes/mentorHost.js)
   const partyMateLevels = () => (social?.party ? social.others().filter((m) => m.online !== false && Number.isInteger(m.p?.cl)).map((m) => m.p.cl) : []);
-  partyPing = createWorldPartyPing({
+  partyPing = params.has('online') ? createWorldPartyPing({
     now: () => social?.now?.() ?? Date.now(),
     pressed: () => pressed(latch.edge, keys, 'PartyPing'),
     blocked: () => gamePaused() || !playerSpawned,
@@ -30068,16 +30068,16 @@ export async function bootWorld(canvas, renderer, params, status) {
     travel: () => !!travelView?.active,
     author: () => (typeof playerEntity?.name === 'string' ? playerEntity.name : ''),
     mateName: (acct) => social?.party?.members?.find((m) => m.acct === acct)?.name ?? '',
-  });
+  }) : null;
   // MENTOR2 (bible/06-Systems/Mentor-Mode.md): mentoring beside the party members drawn in my room, steadied
-  const mentorHost = createMentorHost({
+  const mentorHost = params.has('online') ? createMentorHost({
     player: () => playerEntity, social: () => social, near: () => partyNear(),
     outdoors: () => _mode() === 'exterior', feet: () => player.feetAt?.() ?? player.pos,
     fighting: () => areEnemiesNearby(enchantFoes()), chat: () => chatLog,
-  });
+  }) : null;
   const partyFrame = (nowMs) => {
     playerEntity._online = isOnlinePage();   // SOFTCAP3: Master Skills is in force only online (systems/masterSkills.js)
-    mentorHost.frame(nowMs);   // MENTOR2: the partners beside me, every frame - leaving the party hands my real character back the same frame
+    mentorHost?.frame(nowMs);   // MENTOR2: the partners beside me, every frame - leaving the party hands my real character back the same frame
     if (!social) return;
     // AUDIT SOC B7: the HUB LINK's clock - its welcome carries the relay's `now` (AUDIT SOC B7, server side), and it is
     // the link whose stamps (last seen, an invite's lapse) the picture reads; the presence session's stands in for a
@@ -30105,7 +30105,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     // PARTY-PING: `urgent` skips that floor for the one pose that carries a new point.
     if (socialLink()?.sendParty(_partyPose, { urgent: pingNow })) {
       partyTravel?.sent(_partyPose);
-      if (pingNow) partyPing.sent();
+      if (pingNow) partyPing?.sent();
     }
   };
   // SRV-N (Mac: "a server restart notice whenever we push server
@@ -38074,7 +38074,7 @@ const _grassEyeScratch = new Float32Array(3);
     if (jump) sunbabyRain.reset();
     for (const fb of sunbabyRain.tick({ sharedMs: Date.now() + _sharedOffsetMs, eye: tvStand, fire: sunbaby.on && sunbabyFace.fire, ground: sunbabyGround })) magic.skyFire(fb);
     rocket.frame(dt, Date.now() + _sharedOffsetMs, tvStand, townTalk);   // ROCKET1: the rocket's weight, its line owed, its mounds round the traveller and its sounds
-    newEra.frame(dt, Date.now() + _sharedOffsetMs, tvStand, townTalk);   // the New Era's weight, its line owed, its sounds, the shake and the white canvas
+    newEra?.frame(dt, Date.now() + _sharedOffsetMs, tvStand, townTalk);   // the New Era's weight, its line owed, its sounds, the shake and the white canvas
     // WBX8: THE GATE'S RED STORM - the same strikes' law on a schedule of its own, round the gate's site (so its
     // lightning shows where the gate stands), its thunder from each strike's distance to the ear; ticked every frame,
     // at nothing when no gate burns, so a gate coming into reach fires no backlog
@@ -39237,7 +39237,7 @@ const _grassEyeScratch = new Float32Array(3);
     // STAR4: THE STARFALL'S SKY - the omens, the falls, the flashes and their rings, the beacons - the same eye and fog
     if (starfall?.showing() && starfall.drawSky(proj, view, wxEye32, now / 1000)) renderer.markForeignPass();
     rocket.draw(proj, view, mwv.eye);   // ROCKET1: the rocket - its brown sky, mounds, poop, horses and their clouds, the same eye and fog
-    newEra.draw(proj, view, mwv.eye);   // the New Era - its burning, cracking sky, the gunship, its bombs, their clouds and the cracked ground
+    newEra?.draw(proj, view, mwv.eye);   // the New Era - its burning, cracking sky, the gunship, its bombs, their clouds and the cracked ground
     // LOOT11 (the Loot arc): THE LINES OF LIGHT over my bodies and the street's piles holding a Rare or better - after the
     // gate's fire, the same eye and fog (scenes/lootLines.js: the nearest eight within 40 m)
     if (lootLines.draw(() => [...exteriorFoes.lootFinds(), ...droppedLoot.lootFinds()], proj, view, wxEye32, now / 1000,

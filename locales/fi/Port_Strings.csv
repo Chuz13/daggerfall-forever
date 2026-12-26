@@ -13314,3 +13314,9 @@ spell.chronomancyDisabled,Kronomantia on pois päältä asetuksissa.
 spell.conjurationDisabled,Kutsu- ja liittolaistaikuus on pois päältä asetuksissa.
 spell.necromancyDisabled,Nekromantia on pois päältä asetuksissa.
 banking.unified.repayLoansFirst,Maksa aktiiviset pankkilainasi takaisin ennen Yhtenäisen pankin poistamista käytöstä.
+menu.dep.needMorrowind,Vaatii Morrowind Data Files -tiedostot
+menu.dep.needLighting,Vaatii parannetun valaistuksen
+menu.dep.needAi,Vaatii parannetun tekoälyn
+menu.dep.needEnhancedUi,Vaatii parannetun käyttöliittymän
+menu.settings.searchStored,Passiiviset / vain tallennetut asetukset ({n})
+prof.page.stores.uncountedOffline,Saaliista tai kaupoista saadut materiaalit menevät Varastoosi irtotavarana ja niitä voi käyttää käsityöpisteillä.
