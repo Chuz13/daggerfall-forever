@@ -1,6 +1,6 @@
 ---
 name: dff-cohesion-and-toggles
-description: Cross-system cohesion, dual-core combat/magic parity (formulas vs PCAAO, RRI, CSF, isRealEffect), toggle-safety, companion/encounter contracts, asset/audio precedence, and wave-based non-regression verification protocol for Daggerfall Forever.
+description: Cross-system cohesion, dual-core combat/magic parity (formulas vs PCAAO, RRI, CSF, isRealEffect), toggle-safety, companion/encounter contracts, asset/audio precedence, pre-co-op world.js thin-wiring discipline, and wave-based non-regression verification protocol for Daggerfall Forever.
 ---
 
 # Cross-System Cohesion, Toggle-Safety & Non-Regression Protocol
@@ -54,3 +54,11 @@ Follow every rule below whenever modifying shared combat/magic pipelines, live t
   - **Tier A (every wave, ~15–25s)**: wave unit tests + `dff_cohesion_contracts.test.js` + scoped legacy tests touching edited files + `npm run gates` + `npm run lint` + `npm run types` + `npm run build`.
   - **Tier B (every 2 waves & final, ~30s)**: `npm run test:dff` + `npm run test:offline` + `node --test test/render/boot2.test.js`.
   - **Tier C (manual, 3–5 min/wave)**: targeted copy-paste console QA scripts verified against `src/systems/consoleCommands.js` (no full-game replay between waves; Playwright only on explicit approval from "13").
+
+---
+
+## 7. Pre-Co-op `world.js` Discipline & Refactoring Gate
+- **Thin Wiring Only (Soft-Freeze `world.js` Growth)**: Implement new DFF features in dedicated modules (`src/systems/...` or `src/scenes/*Host.js`) and wire them into `src/scenes/world.js` with minimal call sites (target 3–10 lines). Avoid adding new local `let` closure sprawl inside `bootWorld()` or eager `HOST-SPLIT` boot getters (TDZ hazard).
+- **Legacy Standalone Hosts Frozen**: Real gameplay and future co-op execute exclusively inside `world.js` (+ `worldModes.js`, `interiorContext.js`, `dungeonContext.js`). Do not port new DFF gameplay features into legacy URL-param dev hosts (`exterior.js`, `interior.js`, `dungeon.js`); only touch them for shared render, camera, or probe fixes.
+- **Co-op Readiness Classification**: For every new DFF feature added prior to local co-op (`app/lib/privateHost.mjs`), explicitly document its expected `online === true` behavior (`client-local`, `disabled in co-op`, or `requires relay sync`) and preserve dormant `online` branches (`~975` refs in `world.js`) so upstream DFO improvements remain portable.
+- **Deferred `world.js` Refactoring Gate (`Post-Co-op v0.1`)**: Do **not** launch a broad structural refactor of `world.js` before `app/lib/privateHost.mjs` Co-op v0.1 runs locally with 2+ clients (refactoring blind while `ENABLE_ONLINE_PLAY: false` risks silent netcode/TDZ breakage and wrong host/client authority splits). Once Co-op v0.1 is live, refactor incrementally (Strangler Fig) in upstream-compatible `HOST-SPLIT` style: explicit `WorldContext` + unified `onSessionReset` QuickLoad registry + 6–8 phase controllers (`boot`, `input/pause`, `frameLoop`, `transitions`, `saveLoad`, `combat`, `netBridge`, `dffLifecycleHooks`), verifying both offline and co-op on each step.

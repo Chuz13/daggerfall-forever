@@ -77,8 +77,8 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
     - Never add or modify unnecessary strings in localization files.
     - **Append-Only CSV Diffs**: Never sort, re-serialize, or rewrite untouched lines in `locales/<lang>/Port_Strings.csv` (files are not globally sorted). Append new `key,value` rows directly to raw EOF preserving original EOLs/trailing newline, quote values only when containing `,`, `"`, or newlines, and verify with `git diff --shortstat locales/` (`0 deletions` for pure additions).
     - **In-World Immersive Copy**: All player-facing world alerts, NPC dialogue, rumours, notice board cards, map labels, and HUD notifications MUST use atmospheric Elder Scrolls prose — never MMO/meta jargon ("Tier IV", "danger zone", "Elite Hall", "Biome Colossus"); reserve technical numbers/tiers for Options, tooltips, and console output.
-17. **REUSE EXISTING ENGINE CODE & LIVE WIRING**:
-    - Reuse existing engine logic, methods, and math first; flag genuinely new systems. Ensure new functions are wired at runtime (no dead code). Consult `.agents/skills/dff-cohesion-and-toggles/SKILL.md` for cross-system hooks, toggles, or mods.
+17. **REUSE EXISTING ENGINE CODE, LIVE WIRING & `world.js` DISCIPLINE**:
+    - Reuse existing engine logic/math first; wire new functions at runtime (no dead code). Keep `world.js` edits to thin hooks (3–10 lines), freeze legacy dev hosts (`exterior.js`/`interior.js`/`dungeon.js`) for new DFF features, note co-op behavior, and defer structural `world.js` refactoring until `privateHost.mjs` Co-op v0.1 is live (`.agents/skills/dff-cohesion-and-toggles/SKILL.md`).
 18. **HYPOTHESIS != FACT**:
     - When a bug or performance cause is stated as a hypothesis or suspicion (even by "13"), verify it against the actual code before editing. If the real root cause differs, report the finding and propose fixing the real cause instead of blindly patching the assumed symptom.
 19. **STOP ON UNRELATED TEST FAILURE**:
