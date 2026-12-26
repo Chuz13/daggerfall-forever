@@ -101,6 +101,11 @@ export function mountPixelDial(hostEl, { entries = [], onClose = () => {} } = {}
     if (!DIRS[entry.dir] || byDir[entry.dir]) continue;   // one arm per direction, no dead arms
     byDir[entry.dir] = entry;
     const arm = el('button', `px-arm px-${entry.dir}`);
+    if (entry.id != null) {
+      arm.dataset.grimIcon = entry.id;
+      arm.dataset.dialId = entry.id;
+    }
+    if (entry.label) arm.dataset.dialLabel = entry.label;
     arm.append(el('span', 'px-term', '\u25c7'));   // the terminal at the rule's far end
     arm.append(el('span', 'px-c', '\u25c6'), document.createTextNode(entry.label));
     arm.onmouseenter = () => select(entry.dir);
