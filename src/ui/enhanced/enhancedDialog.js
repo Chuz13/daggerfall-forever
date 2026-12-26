@@ -88,6 +88,7 @@ function build(doc, box) {
     const btn = el(doc, 'button', `dlg-btn${PRIMARY_BUTTONS.has(b.button) ? ' primary' : ''}`);
     btn.type = 'button';
     btn.tabIndex = -1;   // the keys are the game's; a focused button would eat Enter/Space
+    if (b.button === 1 || b.button === 2 || b.button === 4) btn.dataset.grimRole = 'cancel';
     const key = BUTTON_KEYS[b.button];
     if (key) btn.append(el(doc, 'span', 'dlg-key', key));
     btn.append(el(doc, 'span', 'dlg-label', BUTTON_LABELS[b.button]));
@@ -242,6 +243,7 @@ export function drawEnhancedChoice(owner, lines, options, doc = globalThis.docum
         const btn = el(doc, 'button', `dlg-btn${isPrimary ? ' primary' : ''}`);
         btn.type = 'button';
         btn.tabIndex = -1;
+        if (o.code === 'Escape' || o.code === 'KeyN' || /^(cancel|close|exit|leave|no)$/i.test(label)) btn.dataset.grimRole = 'cancel';
         if (key) btn.append(el(doc, 'span', 'dlg-key', key));
         btn.append(el(doc, 'span', 'dlg-label', label));
         btn.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); });

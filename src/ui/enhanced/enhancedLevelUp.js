@@ -108,8 +108,9 @@ export { viewOnlyScreen } from '../levelUp/levelUpView.js';
  *  paint). Built here rather than imported because that one lives in
  *  the pause window's 3000-line chunk and this window must not pull it
  *  in to draw three bars. */
-function meterRow(label, now, max, fill) {
+function meterRow(label, now, max, fill, grimMeter = 'vital') {
   const row = el('div', 'px-mrow');
+  if (grimMeter) row.dataset.grimMeter = grimMeter;
   const top = el('div', 'px-mtop');
   top.append(el('span', 'k', label), el('span', 'v', `${now} / ${max}`));
   const meter = el('div', 'px-meter');
@@ -220,6 +221,7 @@ export function mountEnhancedLevelUp(hostEl, d = {}) {
   // ── THE FIGURE ───────────────────────────────────────────────
   const stage = el('div', 'lv-stage');
   const figure = el('div', 'lv-figure');
+  figure.dataset.grimHeading = t('grimoire.levelup.attributes', 'Attributes');
   const lines = svg('svg', 'lv-lines');
   lines.setAttribute('viewBox', `0 0 ${STAR_FIGURE.box.w} ${STAR_FIGURE.box.h}`);
   lines.setAttribute('preserveAspectRatio', 'none');
@@ -368,6 +370,7 @@ export function mountEnhancedLevelUp(hostEl, d = {}) {
 
   // ── THE RIBBON ───────────────────────────────────────────────
   const ribbonWrap = el('div', 'lv-ribbonwrap');
+  ribbonWrap.dataset.grimHeading = t('grimoire.levelup.skills', 'Skills');
   const ribbon = el('div', 'lv-ribbon');
   const ribbonRows = levelUpModel(entity, screen, refused).ribbon;
   const ribbonNodes = ribbonRows.map((row, i) => {
