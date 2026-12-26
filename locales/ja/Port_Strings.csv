@@ -13345,3 +13345,11 @@ grimoire.dial.skills,スキル
 grimoire.dial.items,アイテム
 grimoire.dial.map,地図
 grimoire.dial.magic,魔法
+features.fatigueMode.title,疲労・スタミナモデル
+features.fatigueMode.note,戦闘と移動における疲労の挙動を選択します。戦闘スタミナは武器・防御の固定消費、リアルタイム回復、陸上での気絶なしでのサバイバル上限を導入します。クラシック+は従来の0.75倍モデルを維持します。クラシックDFUは元のゲームの消費ルールを復元します。
+features.fatigueMode.classic,クラシック DFU
+features.fatigueMode.classicPlus,クラシック+
+features.fatigueMode.light,戦闘スタミナ（ライト）
+features.fatigueMode.combat,戦闘スタミナ
+combat.stamina.winded,息切れ
+combat.stamina.drained,消耗

@@ -13345,3 +13345,11 @@ grimoire.dial.skills,技能
 grimoire.dial.items,物品
 grimoire.dial.map,地图
 grimoire.dial.magic,魔法
+features.fatigueMode.title,疲劳与耐力模式
+features.fatigueMode.note,选择疲劳在战斗与移动中的表现方式。战斗耐力加入固定的武器与格挡消耗、实时恢复，以及不会在陆地上昏倒的生存上限机制。经典+保留先前的0.75倍消耗模型。经典DFU恢复原版规则。
+features.fatigueMode.classic,经典 DFU
+features.fatigueMode.classicPlus,经典+
+features.fatigueMode.light,战斗耐力（轻量）
+features.fatigueMode.combat,战斗耐力
+combat.stamina.winded,喘息
+combat.stamina.drained,枯竭

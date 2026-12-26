@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Kỹ năng
 grimoire.dial.items,Vật phẩm
 grimoire.dial.map,Bản đồ
 grimoire.dial.magic,Phép thuật
+features.fatigueMode.title,Mô hình mệt mỏi & thể lực
+features.fatigueMode.note,"Chọn cách Mệt mỏi hoạt động khi chiến đấu và di chuyển. Thể lực chiến đấu thêm chi phí vũ khí/đỡ cố định, hồi phục thời gian thực và giới hạn dự trữ sinh tồn không gục ngã trên cạn. Cổ điển+ giữ mô hình 0.75x trước đây. Cổ điển DFU khôi phục luật gốc."
+features.fatigueMode.classic,Cổ điển DFU
+features.fatigueMode.classicPlus,Cổ điển+
+features.fatigueMode.light,Thể lực chiến đấu (Nhẹ)
+features.fatigueMode.combat,Thể lực chiến đấu
+combat.stamina.winded,Hụt hơi
+combat.stamina.drained,Cạn kiệt

@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Képességek
 grimoire.dial.items,Tárgyak
 grimoire.dial.map,Térkép
 grimoire.dial.magic,Mágia
+features.fatigueMode.title,Fáradtság- és állóképesség-modell
+features.fatigueMode.note,"Válaszd ki, hogyan viselkedjen a Fáradtság harc és mozgás közben. A Harci állóképesség fix fegyver- és hárításköltségeket, valós idejű regenerációt és túlélési tartalékkorlátokat ad szárazföldi összeesés nélkül. A Klasszikus+ megtartja a korábbi 0.75x modellt. A Klasszikus DFU visszaállítja az eredeti szabályokat."
+features.fatigueMode.classic,Klasszikus DFU
+features.fatigueMode.classicPlus,Klasszikus+
+features.fatigueMode.light,Harci állóképesség (Könnyű)
+features.fatigueMode.combat,Harci állóképesség
+combat.stamina.winded,Kifulladva
+combat.stamina.drained,Kiszívva

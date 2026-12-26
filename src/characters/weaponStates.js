@@ -158,11 +158,31 @@ export function swingPacePct(ctx, w = null) {
   }
   return Math.min(SWING_PACE_MOST, pct);
 }
+/** @type {((entity: any) => number) | null} */
+let _exhaustedSwingMult = null;
+/**
+ * Leaf-safe registration for Combat Stamina's exhausted swing speed multiplier (0.75 / 0.85 / 1.0).
+ * Keeps `weaponStates.js` free of heavy imports (pasted verbatim by `tools/neutral/build-viewer.mjs`).
+ * @param {((entity: any) => number) | null} fn
+ */
+export function registerExhaustedSwingMult(fn) {
+  _exhaustedSwingMult = typeof fn === 'function' ? fn : null;
+}
 /** A frame's time `t`, paced (`w` the reader's answer the law already read, or null). */
 function paced(t, ctx, w) {
-  if (!ctx?.entity || _pace.length === 0 || !(t > 0)) return t;
-  const pct = swingPacePct(ctx, w);
-  return pct > 0 ? Math.max(SWING_FRAME_MIN, t / (1 + pct / 100)) : t;
+  if (!ctx?.entity || !(t > 0)) return t;
+  let out = t;
+  if (_pace.length > 0) {
+    const pct = swingPacePct(ctx, w);
+    if (pct > 0) out = Math.max(SWING_FRAME_MIN, out / (1 + pct / 100));
+  }
+  if (_exhaustedSwingMult && ctx.entity.isPlayer && !ctx.entity.peer) {
+    const m = _exhaustedSwingMult(ctx.entity);
+    if (Number.isFinite(m) && m > 0 && m < 1) {
+      out = Math.min(SWING_FRAME_MAX / m, out / m);
+    }
+  }
+  return out;
 }
 
 /** The weapon in the hand as the law reads it - `(ctx) => {weaponType, weight, strength, twoHanded, shortBlade, family}` or null - from a

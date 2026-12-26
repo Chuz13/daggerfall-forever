@@ -451,6 +451,16 @@ import { leapUnlessSteered } from './climb/leapSteer.js';
 import { PlayerMoveScanner } from './moveScanner.js';
 import { tacticalConsumeSpeedMult } from '../combat/tacticalConsume.js';
 import { tacticalCastSpeedMult } from '../combat/tacticalCastSpeed.js';
+
+/** @type {((entity?: any) => boolean) | null} */
+let _canSprint = null;
+/**
+ * Leaf-safe registration for Combat Stamina's sprint lock gate (winded / 0 FP / >100% overload).
+ * @param {((entity?: any) => boolean) | null} fn
+ */
+export function registerCanSprint(fn) {
+  _canSprint = typeof fn === 'function' ? fn : null;
+}
 import { getBool } from '../systems/settings/settings.js';   // AUDIT 28 W5: Controls/ToggleSneak (StartGameBehaviour :277)
 import { localizedText } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
 import { TRANSPORT_MODES, isRiding, rideBaseFor, canRunUnlessRiding, rideWalks } from '../systems/transport.js';   // TR1: the mount's speed, run and climb laws; HORSE-WALK: horse care's walk

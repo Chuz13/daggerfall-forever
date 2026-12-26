@@ -13345,3 +13345,11 @@ grimoire.dial.skills,기술
 grimoire.dial.items,아이템
 grimoire.dial.map,지도
 grimoire.dial.magic,마법
+features.fatigueMode.title,피로도 및 스태미나 모델
+features.fatigueMode.note,"전투와 이동 시 피로도 작동 방식을 선택합니다. 전투 스태미나는 고정 무기/방어 비용, 실시간 재생, 육지 기절 없는 생존 최대치 제한을 추가합니다. 클래식+는 기존 0.75배 모델을 유지합니다. 클래식 DFU는 원작 게임의 소모 규칙을 복원합니다."
+features.fatigueMode.classic,클래식 DFU
+features.fatigueMode.classicPlus,클래식+
+features.fatigueMode.light,전투 스태미나 (가벼움)
+features.fatigueMode.combat,전투 스태미나
+combat.stamina.winded,숨참
+combat.stamina.drained,흡수됨

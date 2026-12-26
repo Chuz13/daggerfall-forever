@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Навички
 grimoire.dial.items,Предмети
 grimoire.dial.map,Мапа
 grimoire.dial.magic,Магія
+features.fatigueMode.title,Модель утоми та витривалості
+features.fatigueMode.note,"Оберіть поведінку Утоми в бою та русі. Бойова витривалість додає фіксовану ціну ударів і блоку, відновлення в реальному часі та ліміт запасу від виживання без непритомності на суші. Класика+ зберігає попередню модель 0.75x. Класика DFU повертає вихідні правила."
+features.fatigueMode.classic,Класика DFU
+features.fatigueMode.classicPlus,Класика+
+features.fatigueMode.light,Бойова витривалість (Легка)
+features.fatigueMode.combat,Бойова витривалість
+combat.stamina.winded,Задишка
+combat.stamina.drained,Виснажений

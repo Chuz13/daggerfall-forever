@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Färdigheter
 grimoire.dial.items,Föremål
 grimoire.dial.map,Karta
 grimoire.dial.magic,Magi
+features.fatigueMode.title,Trötthets- och uthållighetsmodell
+features.fatigueMode.note,"Välj hur Trötthet fungerar i strid och rörelse. Stridsuthållighet ger fasta vapen- och blockkostnader, realtidsregenerering och överlevnadsgränser utan kollaps på land. Klassisk+ behåller den tidigare 0.75x-modellen. Klassisk DFU återställer de ursprungliga reglerna."
+features.fatigueMode.classic,Klassisk DFU
+features.fatigueMode.classicPlus,Klassisk+
+features.fatigueMode.light,Stridsuthållighet (Lätt)
+features.fatigueMode.combat,Stridsuthållighet
+combat.stamina.winded,Andfådd
+combat.stamina.drained,Tömd

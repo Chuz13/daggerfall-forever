@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Umiejętności
 grimoire.dial.items,Przedmioty
 grimoire.dial.map,Mapa
 grimoire.dial.magic,Magia
+features.fatigueMode.title,Model zmęczenia i wytrzymałości
+features.fatigueMode.note,"Wybierz zachowanie Zmęczenia w walce i ruchu. Wytrzymałość bojowa dodaje stałe koszty broni i bloku, regenerację w czasie rzeczywistym oraz limity rezerwy przetrwania bez omdlenia na lądzie. Klasyczny+ zachowuje poprzedni model 0.75x. Klasyczny DFU przywraca oryginalne zasady."
+features.fatigueMode.classic,Klasyczny DFU
+features.fatigueMode.classicPlus,Klasyczny+
+features.fatigueMode.light,Wytrzymałość bojowa (Lekka)
+features.fatigueMode.combat,Wytrzymałość bojowa
+combat.stamina.winded,Zadyszany
+combat.stamina.drained,Wyczerpany

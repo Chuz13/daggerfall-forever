@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Умения
 grimoire.dial.items,Предмети
 grimoire.dial.map,Карта
 grimoire.dial.magic,Магия
+features.fatigueMode.title,Модел на умора и издръжливост
+features.fatigueMode.note,"Изберете как се държи Умората в битка и движение. Бойната издръжливост добавя фиксирана цена за удари и блок, възстановяване в реално време и лимит от оцеляването без колапс на суша. Класически+ запазва предишния модел с 0.75x разход. Класически DFU възстановява оригиналните правила."
+features.fatigueMode.classic,Класически DFU
+features.fatigueMode.classicPlus,Класически+
+features.fatigueMode.light,Бойна издръжливост (Лека)
+features.fatigueMode.combat,Бойна издръжливост
+combat.stamina.winded,Задъхан
+combat.stamina.drained,Изтощен

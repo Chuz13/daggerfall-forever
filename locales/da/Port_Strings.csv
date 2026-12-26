@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Færdigheder
 grimoire.dial.items,Genstande
 grimoire.dial.map,Kort
 grimoire.dial.magic,Magi
+features.fatigueMode.title,Trætheds- og udholdenhedsmodel
+features.fatigueMode.note,"Vælg hvordan Træthed fungerer i kamp og bevægelse. Kampudholdenhed tilføjer faste omkostninger til slag og blokering, realtidsregenerering og overlevelsesgrænser uden kollaps på land. Klassisk+ bevarer den tidligere 0.75x-model. Klassisk DFU gendanner de oprindelige regler."
+features.fatigueMode.classic,Klassisk DFU
+features.fatigueMode.classicPlus,Klassisk+
+features.fatigueMode.light,Kampudholdenhed (Let)
+features.fatigueMode.combat,Kampudholdenhed
+combat.stamina.winded,Forpustet
+combat.stamina.drained,Drænet

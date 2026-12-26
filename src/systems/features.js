@@ -1215,6 +1215,27 @@ export const FEATURES = Object.freeze([
       ]),
     }),
   }),
+  Object.freeze({
+    id: 'fatigue-mode',
+    group: 'combat',
+    get title() { return t('features.fatigueMode.title', 'Fatigue & stamina model'); },
+    get note() { return t('features.fatigueMode.note', 'Choose how Fatigue behaves in combat and movement. Combat Stamina adds flat weapon/block costs, real-time regeneration, and survival reserve caps with no dry-land collapse. Classic+ keeps the prior 0.75x exertion model. Classic DFU restores the original game drain rules.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced', 'classic']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'fatigueMode',
+      initial: 'combat',
+      classic: 'classic',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('classic', () => t('features.fatigueMode.classic', 'Classic DFU')),
+        tier('classicPlus', () => t('features.fatigueMode.classicPlus', 'Classic+')),
+        tier('light', () => t('features.fatigueMode.light', 'Combat Stamina (Light)')),
+        tier('combat', () => t('features.fatigueMode.combat', 'Combat Stamina')),
+      ]),
+    }),
+  }),
   // WEAPON-GLOW1 (2026-10-16, Mac: "designed our own sort of animated outline for each element ... the same, more
   // detailed design for the morrowind weapons"): WHAT A WEAPON'S ELEMENT LOOKS LIKE IN THE HAND - systems/weaponGlow.js
   // the law, render/weaponGlowGlsl.js the drawing, bible/05-Combat/Weapon-Glow.md the page. A look, read every frame
