@@ -242,7 +242,7 @@ export const OVERHAUL_PANELS = Object.freeze([
       uiOption('dfo-grimoire', 'DFF Grimoire', 'enhanced', UI_PACK_NONE, {
         dress: 'grimoire',
         vendor: G.vendor,
-        by: `Daggerfall Forever, in ${G.author}'s GrimoireUI ${G.version}`,
+        by: `DFF, in ${G.author}'s GrimoireUI ${G.version}`,
         blurb:
           'GrimoireUI\u2019s parchment, wood and red-and-gold buttons on every window, with everything Enhanced Plus has: the hotbar, camps and tents, resting, the maps and trading. Your vitals show as glass vials.',
       }),
