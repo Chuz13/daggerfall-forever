@@ -121,6 +121,7 @@ const APOTHEOSIS_CSS = `
 .apo-sticky-head .apo-box { margin-bottom: 8px; padding: 9px 12px; }
 .apo-sticky-head .apo-notice { margin-bottom: 0; }
 .apo-pane .px-qdetail { flex: 1 1 0; min-height: 0; overflow-y: auto; padding-right: 8px; }
+.apo-note-sm { font-size: 12px; }
 .apo-btn.danger { border-color: rgba(226,100,100,0.75); color: #ffbaba; background: rgba(48,16,18,0.88); }
 .apo-btn.danger:hover:not(:disabled):not(.is-disabled) { border-color: #ff7a7a; color: #ffe5e5; background: rgba(74,20,22,0.92); }
 .apo-btn.is-disabled { opacity: 0.45; cursor: not-allowed; border-color: rgba(125,116,96,0.4); color: #9c9482; background: rgba(20,23,30,0.75); text-shadow: none; }
@@ -1400,9 +1401,8 @@ function renderWarContestedRegionsRow(container, entity, regionIndices, pacified
     const lbl = pac != null
       ? `${rName} (#${r}) · ${pac}/${WAR_SKIRMISH_PACIFY_GOAL}${isHere ? ' ★' : ''}`
       : `${rName} (#${r})${isHere ? ' ★' : ''}`;
-    const btn = el('button', `apo-btn${isHere ? ' primary' : ''}`, lbl);
+    const btn = el('button', `apo-btn apo-note-sm${isHere ? ' primary' : ''}`, lbl);
     btn.style.padding = '3px 8px';
-    btn.style.fontSize = '12px';
     btn.onclick = () => {
       pantheonSelectedRegion = r;
       activeSec = 'pantheon_regions';
@@ -1456,9 +1456,8 @@ function renderWarSkirmishControls(container, entity, warDesc, nowMin, repaint, 
     ['watch', t('apotheosis.war.stanceWatch', 'Observer')],
     ['reset', t('apotheosis.war.btnResetStance', 'Ask Again Next Clash')],
   ]) {
-    const sb = el('button', `apo-btn${(warDesc.playerStance ?? 'reset') === sVal ? ' primary' : ''}`, sLbl);
+    const sb = el('button', `apo-btn apo-note-sm${(warDesc.playerStance ?? 'reset') === sVal ? ' primary' : ''}`, sLbl);
     sb.style.padding = '4px 8px';
-    sb.style.fontSize = '12px';
     sb.disabled = (warDesc.playerStance ?? 'reset') === sVal;
     sb.onclick = () => {
       setWarPlayerStance(entity, warDesc, sVal);
@@ -1678,9 +1677,8 @@ function renderPantheonDeitiesView(detail, entity, pantheon, nowMin, repaint) {
       const diploBlock = getEndgameDiplomacyBlock(entity, d.id);
       const supFree = isSupremeGod(entity);
       const addAction = (label, disabled, onClick, tip = '') => {
-        const b = el('button', 'apo-btn', label);
+        const b = el('button', 'apo-btn apo-note-sm', label);
         b.style.padding = '4px 8px';
-        b.style.fontSize = '12px';
         b.disabled = disabled;
         if (tip) b.title = tip;
         b.onclick = onClick;
@@ -1844,9 +1842,8 @@ function renderPantheonRegionsView(detail, entity, nowMin, repaint) {
       const rA = Number(aStr);
       const rB = Number(bStr);
       if (!Number.isInteger(rA) || !Number.isInteger(rB)) continue;
-      const chip = el('button', 'apo-btn danger', `${regName(rA)} (#${rA}) vs ${regName(rB)} (#${rB})`);
+      const chip = el('button', 'apo-btn apo-note-sm danger', `${regName(rA)} (#${rA}) vs ${regName(rB)} (#${rB})`);
       chip.style.padding = '3px 8px';
-      chip.style.fontSize = '12px';
       chip.onclick = () => {
         pantheonGeoA = rA;
         pantheonGeoB = rB;
@@ -1869,15 +1866,13 @@ function renderPantheonRegionsView(detail, entity, nowMin, repaint) {
     ['bay', t('apotheosis.lens.bay', 'Iliac Bay (62)')],
     ['provinces', t('apotheosis.lens.prov', 'Provinces (9)')],
   ]) {
-    const b = el('button', `apo-btn${pantheonTheatreFilter === tid ? ' primary' : ''}`, tLabel);
+    const b = el('button', `apo-btn apo-note-sm${pantheonTheatreFilter === tid ? ' primary' : ''}`, tLabel);
     b.style.padding = '4px 10px';
-    b.style.fontSize = '12px';
     b.onclick = () => { pantheonTheatreFilter = tid; repaint(); };
     ctrlRow.append(b);
   }
-  const warsBtn = el('button', `apo-btn${pantheonLensMode === 'wars' ? ' primary' : ''}`, t('apotheosis.lens.modeWars', 'Wars & Crises'));
+  const warsBtn = el('button', `apo-btn apo-note-sm${pantheonLensMode === 'wars' ? ' primary' : ''}`, t('apotheosis.lens.modeWars', 'Wars & Crises'));
   warsBtn.style.padding = '4px 10px';
-  warsBtn.style.fontSize = '12px';
   warsBtn.onclick = () => {
     pantheonLensMode = pantheonLensMode === 'wars' ? 'all' : 'wars';
     repaint();
@@ -1910,19 +1905,19 @@ function renderPantheonRegionsView(detail, entity, nowMin, repaint) {
       inspectorEl.append(el('div', 'apo-card-prog', t('apotheosis.lens.flags', 'Active Conditions: {list}', { list: flagNames.join(', ') })));
     }
     const geoSetRow = el('div', 'apo-acts');
-    const bA = el('button', 'apo-btn', t('apotheosis.geo.setA', 'Set Geopolitics A'));
-    const bB = el('button', 'apo-btn', t('apotheosis.geo.setB', 'Set Geopolitics B'));
-    bA.style.padding = '4px 8px'; bA.style.fontSize = '12px';
-    bB.style.padding = '4px 8px'; bB.style.fontSize = '12px';
+    const bA = el('button', 'apo-btn apo-note-sm', t('apotheosis.geo.setA', 'Set Geopolitics A'));
+    const bB = el('button', 'apo-btn apo-note-sm', t('apotheosis.geo.setB', 'Set Geopolitics B'));
+    bA.style.padding = '4px 8px';
+    bB.style.padding = '4px 8px';
     bA.onclick = () => { pantheonGeoA = info.regionIndex; repaint(); };
     bB.onclick = () => { pantheonGeoB = info.regionIndex; repaint(); };
     const missionCost = isSupremeGod(entity) ? 0 : DIVINE_MISSION_FAITH_COST;
-    const missionBtn = el('button', 'apo-btn primary', t(
+    const missionBtn = el('button', 'apo-btn apo-note-sm primary', t(
       'apotheosis.endgame.btnMission',
       'Send Divine Mission (+18% · {cost} Faith)',
       { cost: missionCost },
     ));
-    missionBtn.style.padding = '4px 8px'; missionBtn.style.fontSize = '12px';
+    missionBtn.style.padding = '4px 8px';
     missionBtn.disabled = (ensureApotheosisState(entity).faith || 0) < missionCost;
     missionBtn.onclick = () => {
       const r = sendDivineMission(entity, info.regionIndex, { nowMinutes: nowMin });
@@ -2043,9 +2038,8 @@ function renderPantheonChronicleView(detail, entity) {
   };
 
   for (const [fid, fLabel] of filters) {
-    const b = el('button', `apo-btn${pantheonLogFilter === fid ? ' primary' : ''}`, fLabel);
+    const b = el('button', `apo-btn apo-note-sm${pantheonLogFilter === fid ? ' primary' : ''}`, fLabel);
     b.style.padding = '4px 10px';
-    b.style.fontSize = '12px';
     b.onclick = () => {
       pantheonLogFilter = fid;
       for (const [otherId, otherBtn] of filterBtns) {

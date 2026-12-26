@@ -36,6 +36,7 @@ import {
   WITCH_MOSS,
   WITCH_VIOLET,
 } from './playerBadge.js';
+import { inkPaintedWord } from './grimoireDress.js';
 import { profileIconNode, ICON_TEXT } from './profileIcons.js';
 import { iliacCardLines } from '../systems/iliac/iliacItems.js';
 import { SOUL_CAKE_TEXT } from '../systems/festival/soulCake.js';
@@ -256,6 +257,7 @@ function insigniaSign(/** @type {any} */ row, hero = false) {
   if (row.kind === 'title') {
     const word = el('span', hero ? 'insignia-word' : 'insignia-word mono', hero ? row.name : ([...row.name][0] ?? ''));
     paintTitle(word, titleBadge({ title: row.key }));
+    inkPaintedWord(word);
     sign.append(word);
   } else if (row.kind === 'aura') sign.append(el('span', ['aura-ring', `aura-${row.key}`].join(' ')));
   else {
