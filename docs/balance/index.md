@@ -62,6 +62,12 @@ All **71 regions** (62 Iliac Bay regions + 9 outer Tamriel provinces) are assign
 | **Tier III — Wilds** | Alik'r Desert, Dragontail & Wrothgarian Mountains, Orsinium Area, Skyrim, Valenwood, Elsweyr | `1.24x` dmg, `1.18x` HP, `+6%` elite, minLv `10` | `1.38x` dmg, `1.30x` HP, `+10%` elite, minLv `12` |
 | **Tier IV — Perilous** | Devilrock, Cybiades, Morrowind, Black Marsh | `1.36x` dmg, `1.28x` HP, `+10%` elite, minLv `14` | `1.55x` dmg, `1.45x` HP, `+15%` elite, minLv `16` |
 
+### 4b. Regional Risk Hotspots (`riskHotspots.js`, `hotspotHallsHost.js`)
+Layers **30 permanent lore hotspots** (15 Iliac Bay + 15 Outer Tamriel) and lazily generated local-sector **dynamic hotspots** (`3×3` `~40×40` map-pixel sectors clipped to your active region) on top of the 4-tier Regional Risk Zones:
+* **Settings (`Combat › Enemies`):** **Risk Hotspots** (`Off` / `Immersive` *(default)* / `Always Shown`), **Hotspot Strength** (`Mild` / `Standard` / `Brutal`), **Hotspot Density** (`Sparse` / `Balanced` / `Dense`), and **Hotspot Rotation** (`3 / 7 / 14 / 30 / 90` in-game days).
+* **Discovery & Held Map Layer:** Reveal hotspots through physical entry, tavern `"Dangerous Lands"` rumors, Notice Board Scout Warnings, or Road Intel. Toggle rendered overlays across both Iliac Bay and Outer Tamriel with **`R`** on the Held Map.
+* **Biome Colossi & Offline Elite Halls:** Hotspots spawn high-tier **Biome Colossi** (reusing Morrowind Bestiary 3D rigs with vanilla fallbacks) and offline **Elite Halls** (with mid-dungeon eviction locks and Offline Chapters `Merit` hooks).
+
 ---
 
 ## 5. Tactical Stagger, Level 5+ Tells & Live Reflexes (`blowEffects.js`, `tells.js`)
@@ -77,6 +83,8 @@ Under **`Tactical (Lv.5+, Hard)`** *(Default)*, Enhanced AI telegraphed combat e
   * **Iron Knockdowns:** Iron blows (`slam`, `ring`, `charge`, `lunge`, `sweep` from heavy/massive bodies or elites) knock the player down for `0.9s` with a `5s` knockdown guard.
 * **Rebalanced Enemy Poise & Stagger:** Breaking an enemy's wind-up poise staggers them for `0.9s` (light), `0.8s` (medium), `0.65s` (heavy), or `0.5s` (massive), followed by a `6s` stagger immunity guard. Staggered foes take `1.1x` damage (`1.12x` while overreached after a missed blow).
 * **Live Reflexes Scaling:** Adjusting **Reflexes** (`Very High` `0` to `Very Low` `4`) mid-playthrough under `Combat › Enemies` (or via `reflexes`) dynamically scales telegraphed blow wind-up (`0.88x`–`1.12x`) and cooldown (`0.84x`–`1.16x`).
+* **Exhaustion Stagger & Staggered Countdown (`foeFatigue.js`):** Draining a living enemy's Fatigue to `0` under Enhanced AI breaks wind-ups/overreaches/charges and staggers them (duration scaled by `Tactical Spellcasting` mode, `4s` ordinary / `9s` `SECOND_WIND` cooldown on elites, champions, and bosses). The HUD `Staggered` bar counts down remaining duration for every stagger source.
+* **Master Skill Foe-Strength Teaching (`foeStrength.js`, `skillSoftcap.js`):** Master Skills (`100–200`) scale teaching by foe strength (elites, champions, bosses, Greater Giants, and Regional Risk Zones III–IV) while keeping `Combat Lethality` decoupled so global difficulty presets do not inflate training.
 
 ---
 
@@ -98,9 +106,10 @@ Elites, Nemesis hunters, and trait-rolled regular mobs can carry up to 1–2 tra
 | **`stoneskin`** | Blunt weapons and fists deal `50%` damage; blades and arrows deal full damage. |
 | **`curbing`** | No single blow can deal more than `15%` max HP (`5%` for raid leaders). |
 | **`wrathful`** | Deals `1.6x` damage once below `45%` HP or after `25s` of combat (resets after `30s` out of combat). |
-| **`thorned`** | Reflects `20%` of landed melee and arrow damage back at the striker. |
+| **`thorned`** | Reflects `20%` of landed melee and arrow damage back at the striker (capped at `5%` max HP/s rolling budget and non-lethal at `1` HP). |
 
 * **Regular Mob Trait Odds:** Controlled by `Wilderness Mob Traits` and `Dungeon Mob Traits` (`Off` `0%`, `Light` `8% + 0.5%/lvl` cap `25%`, `Mid` `16% + 1%/lvl` cap `50%`, `High` `30% + 1.5%/lvl` cap `75%`; `High` at Lv `15+` has a `15%` chance for 2 traits).
+* **Instant-Death Wards, Mixed Waves & Class Specials:** Elites, champions, bosses, Greater Giants, and DFF story bosses are warded against instant-death effects; Delve and searchable waves mix faction kin; and Class Specials / armor math include PCAAO armor points reduction, `95%` class immunity cap, `2×` elemental / `-30` status critical weakness, `50%` career Spell Absorption, `1%`/`2%` HP regen, and Vampire `±25%` stat modifiers.
 
 ---
 
@@ -143,6 +152,11 @@ A player-only casting pace selector (**Settings → Combat → Rules & armour �
 | `difficulty` | `difficulty [status\|classic\|balanced\|veteran\|hardcore]` | Inspect or apply a modular difficulty preset. |
 | `lethality` | `lethality [status\|easy\|classic\|sharp\|lethal\|brutal]` | Inspect or set Combat Lethality and view Hero Threat multipliers. |
 | `risk` | `risk [status\|off\|standard\|harsh\|<regionIndex>]` | Inspect or set Regional Risk Zones, or check any region (`0..70`). |
+| `hotspots` | `hotspots` | List active Regional Risk Hotspots in the current region/local sector. |
+| `hotspot_reveal` | `hotspot_reveal [all]` | Reveal the nearest undiscovered Risk Hotspot (or all active in region). |
+| `hotspot_tp` | `hotspot_tp <index\|slug>` | Teleport to an active Risk Hotspot by index or slug. |
+| `hotspot_colossus` | `hotspot_colossus` | Spawn the nearest/current hotspot Biome Colossus ahead of the player. |
+| `skill_debug` | `skill_debug <skillName>` | Inspect skill progress and last foe challenge tier for Master Skill training. |
 | `reflexes` | `reflexes [status\|0..4\|veryhigh\|high\|average\|low\|verylow]` | Inspect or set player Reflexes live with wind-up/cooldown multipliers. |
 | `stagger` | `stagger [status\|me\|clear]` | Inspect, trigger, or clear hard player stagger state. |
 | `testtrait` | `testtrait <trait> [mob]` | Spawn an elite foe with a specific `BOSS_TRAITS` trait. |
