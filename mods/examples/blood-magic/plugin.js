@@ -380,10 +380,13 @@ export default function init(api) {
     return null;
   });
 
-  // 4. Optional starter spell on init
+  // 4. Optional starter spell on init & live setting toggle
   if (api.settings?.get?.('grantStarterSpell') === true) {
     api.spells.grant(9201);
   }
+  api.settings?.onChange?.('grantStarterSpell', (val) => {
+    if (val === true) api.spells.grant(9201);
+  });
 
   // 5. Console commands for testing
   api.console?.register?.(

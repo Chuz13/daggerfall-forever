@@ -70,7 +70,8 @@ export default function init(api) {
     if (charges >= maxCharges) {
       api.ui.showMidScreen(api.ui.t('ao.mid.free', '⚡ ARCANE OVERCHARGE!'), 1.5);
       api.ui.notify(
-        api.ui.t('ao.notify.ready', 'Arcane Overload x4: Next spell is FREE (+{power}% power)!', {
+        api.ui.t('ao.notify.ready', 'Arcane Overload x{max}: Next spell is FREE (+{power}% power)!', {
+          max: maxCharges,
           power: charges * getPowerPerStack(),
         }),
       );
@@ -79,8 +80,10 @@ export default function init(api) {
     const vitals = api.player.getVitals();
     if (charges >= 2 && vitals.maxMagicka > 0 && vitals.magicka / vitals.maxMagicka < 0.15) {
       const dmg = 3;
-      api.player.damageHealth(dmg);
-      api.ui.notify(api.ui.t('ao.notify.burn', 'Arcane Overload seared you for {dmg} HP!', { dmg }));
+      if (vitals.health > dmg) {
+        api.player.damageHealth(dmg);
+        api.ui.notify(api.ui.t('ao.notify.burn', 'Arcane Overload seared you for {dmg} HP!', { dmg }));
+      }
     }
 
     syncChip();

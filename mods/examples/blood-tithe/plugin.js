@@ -18,7 +18,7 @@ export default function init(api) {
       const fatAmt = Number(api.settings?.get?.('fatigueOnKill')) || 30;
       api.player.heal(healAmt);
       api.player.restoreFatigue(fatAmt);
-      api.ui.notify(`The enemy blood invigorates you! (+${healAmt} HP, +${fatAmt} SP)`);
+      api.ui.notify(`The enemy blood invigorates you! (+${healAmt} HP, +${fatAmt} FP)`);
       return;
     }
 

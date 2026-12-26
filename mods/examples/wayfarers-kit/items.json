@@ -10,6 +10,7 @@
     "basePrice": 85,
     "hitPoints": 100,
     "worldTextureArchive": 205,
-    "worldTextureRecord": 1
+    "worldTextureRecord": 1,
+    "stackable": true
   }
 ]

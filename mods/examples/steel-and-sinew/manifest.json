@@ -3,7 +3,7 @@
   "name": "Steel and Sinew",
   "version": "1.0.0",
   "author": "13",
-  "description": "Tactical combat pacing: reduces base attack speed by 15%, makes armor weight drain more stamina, and raises critical strike lethality.",
+  "description": "Tactical combat pacing: adjusts armor-class stamina drain multipliers (heavy +25%, medium +5%, light -15%).",
   "enabled": true,
   "data": {
     "combat": "combat.json"

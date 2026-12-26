@@ -14,6 +14,17 @@ import {
   onInteractionModeChange,
 } from '../../../src/player/interactionMode.js';
 import { peacefulFoePass } from '../../../src/player/activate.js';
+import { emitModEvent } from '../../../src/systems/mods/modEventBus.js';
+import initStealthAutoSteal from '../../../mods/examples/stealth-auto-steal/plugin.js';
+import initMagickaRegen from '../../../mods/examples/magicka-regeneration/plugin.js';
+import initStaminaRegen from '../../../mods/examples/stamina-regeneration/plugin.js';
+import initDuelistsFlow from '../../../mods/examples/duelists-flow/plugin.js';
+import { cleanupModResources } from '../../../src/systems/mods/modPluginApi.js';
+
+function loadClassicPlugin(relPath) {
+  const code = fs.readFileSync(relPath, 'utf8');
+  return new Function(`${code}\nreturn init;`)();
+}
 
 test('W3a: modPluginApi exposes lowerCondition, canRegenMagicka, isBlocking, effectiveMaxFatigue, climateWard, warmth, and api.data', () => {
   _resetModPluginApi();
@@ -153,4 +164,112 @@ test('W3a: hostMagic uses readiedRawSp/readiedFreeCast and .some() for disabled 
   assert.match(src, /realEffects\.some\(\(e\) => e\.type >= 57 && e\.type <= 62\)/);
   assert.match(src, /realEffects\.some\(\(e\) => e\.type >= 63 && e\.type <= 66\)/);
   assert.match(src, /resolveCastPayment\(playerEntity, sp, readiedRawSp, \{ free: false, isFreeCast: readiedFreeCast \}\)/);
+});
+
+test('W3b: stealth-auto-steal restores interaction mode on cleanup', () => {
+  _resetModPluginApi();
+  try {
+    setInteractionMode('grab', { source: 'player' });
+    const player = { isPlayer: true, health: 100, maxHealth: 100, fatigue: 6400, maxFatigue: 6400, magicka: 100, maxMagicka: 100, items: [], equip: { slots: {} } };
+    setModApiContext({ player, world: { gameMinutes: 0, isInterior: false, biome: 'temperate' } });
+    const api = createModApi('stealth-auto-steal');
+    initStealthAutoSteal(api);
+    emitModEvent('player:crouchChanged', { crouching: true, prev: false });
+    assert.equal(getInteractionMode(), 'steal');
+    cleanupModResources('stealth-auto-steal');
+    assert.equal(getInteractionMode(), 'grab', 'onCleanup restores previous interaction mode');
+  } finally {
+    _resetModPluginApi();
+    setInteractionMode('grab', { source: 'player' });
+  }
+});
+
+test('W3b: magicka-regeneration respects noRegenSpellPoints and stamina-regeneration caps at effectiveMaxFatigue', () => {
+  _resetModPluginApi();
+  try {
+    const player = {
+      isPlayer: true,
+      health: 100,
+      maxHealth: 100,
+      fatigue: 4992,
+      maxFatigue: 6400,
+      magicka: 10,
+      maxMagicka: 100,
+      stats: { willpower: 80 },
+      survival: { borrowed: { hunger: 1280 } },
+      career: { abilityFlagsAndSpellPointsBitfield: SPECIAL_ABILITY_BITS.noRegenSpellPoints },
+      items: [],
+      equip: { slots: {} },
+    };
+    setModApiContext({ player, world: { gameMinutes: 0, isInterior: false, biome: 'temperate' } });
+    initMagickaRegen(createModApi('magicka-regeneration'));
+    initStaminaRegen(createModApi('stamina-regeneration'));
+
+    emitModEvent('secondTick', { dt: 5 });
+    assert.equal(player.magicka, 10, 'Atronach does not passively regen magicka');
+    assert.equal(player.fatigue, 5120, 'stamina regen caps at C&C effectiveMaxFatigue (80 * 64 = 5120)');
+  } finally {
+    _resetModPluginApi();
+  }
+});
+
+test('W3b: desert-frost respects climateWard/warmth and deltaMinutes; weapons-reforged scales fatigue & skips undead', () => {
+  _resetModPluginApi();
+  try {
+    const player = {
+      isPlayer: true,
+      health: 100,
+      maxHealth: 100,
+      fatigue: 6400,
+      maxFatigue: 6400,
+      magicka: 100,
+      maxMagicka: 100,
+      activeEffects: [{ kind: 'dffClimateWard', customEffectKey: 'dff:climate_ward', ended: false }],
+      _mods: { warmth: 12 },
+      items: [],
+      equip: { slots: {} },
+    };
+    setModApiContext({ player, world: { gameMinutes: 22 * 60, isInterior: false, biome: 'desert' } });
+    loadClassicPlugin('mods/examples/desert-frost/plugin.js')(createModApi('desert-frost'));
+    loadClassicPlugin('mods/examples/weapons-reforged/plugin.js')(createModApi('weapons-reforged'));
+
+    emitModEvent('worldTick', { deltaMinutes: 10 });
+    assert.equal(player.fatigue, 6400, 'climateWard/warmth protects against desert frost');
+
+    // Ebony siphon skips undead skeleton, drains living target x64
+    const skeleton = { isPlayer: false, isClass: false, careerIndex: 15, fatigue: 6400, maxFatigue: 6400 };
+    emitModEvent('combatAttackResolved', { attacker: player, target: skeleton, weapon: { material: 7 }, damage: 10, hit: true });
+    assert.equal(skeleton.fatigue, 6400, 'ebony siphon does not drain undead');
+
+    const bandit = { isPlayer: false, isClass: true, careerIndex: 130, fatigue: 6400, maxFatigue: 6400 };
+    emitModEvent('combatAttackResolved', { attacker: player, target: bandit, weapon: { material: 7 }, damage: 10, hit: true });
+    assert.equal(bandit.fatigue, 6400 - 10 * 64, 'ebony siphon drains living target in 64x fatigue units');
+  } finally {
+    _resetModPluginApi();
+  }
+});
+
+test('W3b: duelists-flow uses pause-safe secondTick decay and wayfarers-kit/steel-and-sinew/blood-tithe hygiene', () => {
+  _resetModPluginApi();
+  try {
+    const player = { isPlayer: true, health: 100, maxHealth: 100, fatigue: 6400, maxFatigue: 6400, magicka: 100, maxMagicka: 100, items: [], equip: { slots: {} } };
+    setModApiContext({ player, world: { gameMinutes: 0, isInterior: false, biome: 'temperate' } });
+    initDuelistsFlow(createModApi('duelists-flow'));
+    emitModEvent('combatAttackResolved', { attacker: player, hit: true });
+    emitModEvent('secondTick', { dt: 2 });
+    const srcDf = fs.readFileSync('mods/examples/duelists-flow/plugin.js', 'utf8');
+    assert.doesNotMatch(srcDf, /Date\.now\(\)/, 'duelists-flow no longer uses wall-clock Date.now()');
+    assert.match(srcDf, /n >= getTranceThreshold\(\)/);
+
+    const wkItems = JSON.parse(fs.readFileSync('mods/examples/wayfarers-kit/items.json', 'utf8'));
+    assert.equal(wkItems[0].stackable, true);
+    const sasManifest = JSON.parse(fs.readFileSync('mods/examples/steel-and-sinew/manifest.json', 'utf8'));
+    assert.match(sasManifest.description, /armor-class stamina drain/i);
+    const btSrc = fs.readFileSync('mods/examples/blood-tithe/plugin.js', 'utf8');
+    assert.match(btSrc, /\+\$\{fatAmt\} FP/);
+    const bmSrc = fs.readFileSync('mods/examples/blood-magic/plugin.js', 'utf8');
+    assert.match(bmSrc, /onChange\?\.\('grantStarterSpell'/);
+  } finally {
+    _resetModPluginApi();
+  }
 });

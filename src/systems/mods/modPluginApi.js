@@ -1629,16 +1629,16 @@ export function createModApi(modId) {
         surfacePlayer?.();
         return item;
       },
-      /**
-       * Mint and give a specific legendary item (mod-defined or built-in) to the player.
-       * @param {string} legendaryId
-       * @param {{ templateIndex?: number, group?: string, material?: number }} [opts]
-       */
       lowerCondition: (item, amount, { owner = _playerRef, say = null } = {}) => {
         if (!item || !Number.isFinite(amount) || amount <= 0) return false;
         lowerCondition(item, Math.round(amount), owner, say);
         return true;
       },
+      /**
+       * Mint and give a specific legendary item (mod-defined or built-in) to the player.
+       * @param {string} legendaryId
+       * @param {{ templateIndex?: number, group?: string, material?: number }} [opts]
+       */
       giveLegendary: (legendaryId, { templateIndex, group, material } = {}) => {
         const rec = getModLegendaryRecord(legendaryId) ?? legendaryById(legendaryId);
         if (!_playerRef || !rec) return null;

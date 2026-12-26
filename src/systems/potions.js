@@ -120,6 +120,7 @@ export function overrideModPotionRecipes(rows) {
 export const potionRecipeByKey = (key) =>
   _modRecipeOverrides.get(key) ?? _recipeOverrides.get(key) ?? _byKey.get(key) ?? _customByKey.get(key) ?? null;
 
+/** @returns {any} */
 export function makePotion(recipeKey) {
   const recipe = potionRecipeByKey(recipeKey);
   return {

@@ -17,7 +17,7 @@ export default function init(api) {
 
   function syncChip() {
     const vitals = api.player.getVitals();
-    if (!isChipVisible() || vitals.maxMagicka <= 0 || vitals.magicka >= vitals.maxMagicka) {
+    if (!isChipVisible() || api.player.canRegenMagicka?.() === false || vitals.maxMagicka <= 0 || vitals.magicka >= vitals.maxMagicka) {
       api.ui.clearStatusChip?.('magicka_regen');
       return;
     }
@@ -43,6 +43,11 @@ export default function init(api) {
   }
 
   api.events.on('secondTick', ({ dt = 1 } = {}) => {
+    if (api.player.canRegenMagicka?.() === false) {
+      regenRemainder = 0;
+      api.ui.clearStatusChip?.('magicka_regen');
+      return;
+    }
     const vitals = api.player.getVitals();
     if (vitals.maxMagicka <= 0 || vitals.magicka >= vitals.maxMagicka) {
       regenRemainder = 0;

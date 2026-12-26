@@ -11,7 +11,8 @@ export default function init(api) {
 
   function syncChip(paused = false) {
     const vitals = api.player.getVitals();
-    if (!isChipVisible() || paused || vitals.maxFatigue <= 0 || vitals.fatigue >= vitals.maxFatigue) {
+    const effMax = vitals.effectiveMaxFatigue ?? vitals.maxFatigue;
+    if (!isChipVisible() || paused || effMax <= 0 || vitals.fatigue >= effMax) {
       api.ui.clearStatusChip?.('stamina_regen');
       return;
     }
@@ -34,12 +35,13 @@ export default function init(api) {
 
   api.events.on('secondTick', ({ dt = 1 } = {}) => {
     const vitals = api.player.getVitals();
-    if (vitals.maxFatigue <= 0 || vitals.fatigue >= vitals.maxFatigue) {
+    const effMax = vitals.effectiveMaxFatigue ?? vitals.maxFatigue;
+    if (effMax <= 0 || vitals.fatigue >= effMax) {
       regenRemainder = 0;
       api.ui.clearStatusChip?.('stamina_regen');
       return;
     }
-    if (shouldPauseRunning() && api.player.isRunning?.()) {
+    if (api.player.isBlocking?.() || (shouldPauseRunning() && api.player.isRunning?.())) {
       syncChip(true);
       return;
     }
@@ -48,7 +50,8 @@ export default function init(api) {
     const wholePoints = Math.floor(regenRemainder);
     if (wholePoints > 0) {
       regenRemainder -= wholePoints;
-      api.player.restoreFatigue(wholePoints);
+      const room = Math.max(0, Math.floor(effMax - vitals.fatigue));
+      if (room > 0) api.player.restoreFatigue(Math.min(wholePoints, room));
     }
     syncChip(false);
   });
