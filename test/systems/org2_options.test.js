@@ -28,7 +28,11 @@ const read = (p) => readFileSync(join(root, p), 'utf8');
 const fresh = () => { resetPrefs(); resetSettings(); _resetModSettings(); _resetRenderScaleDoor(); };
 const row = (id) => FEATURES.find((f) => f.id === id);
 /** A preset row's value as its bar stands - the tier under the bar's segment. */
-const valueOf = (id) => { const c = resolveControl(row(id)); return c.tiers[tileStates(row(id)).at][0]; };
+const valueOf = (id) => {
+  const c = resolveControl(row(id));
+  const st = tileStates(row(id));
+  return c.tiers ? c.tiers[st.at][0] : Boolean(st.at);
+};
 
 /** Just enough of a document for the port's row builders: elements that take children, classes, data and attributes. */
 function fakeDocument() {
@@ -150,8 +154,12 @@ test('ORG2: the graphics preset - High is how the game ships, every value is one
   assert.deepEqual(GRAPHICS_PRESETS.map((p) => p.id), ['low', 'medium', 'high', 'ultra']);
   for (const id of PRESET_ROWS) {
     const c = resolveControl(row(id));
-    assert.ok(c?.tiers, `${id} is a row with tiers`);
-    for (const p of GRAPHICS_PRESETS) assert.ok(c.tiers.some(([v]) => String(v) === String(p.values[id])), `${p.id}'s ${id} is one of the row's own values`);
+    assert.ok(c, `${id} has a control`);
+    if (c.tiers) {
+      for (const p of GRAPHICS_PRESETS) assert.ok(c.tiers.some(([v]) => String(v) === String(p.values[id])), `${p.id}'s ${id} is one of the row's own values`);
+    } else {
+      for (const p of GRAPHICS_PRESETS) assert.equal(typeof p.values[id], 'boolean', `${p.id}'s ${id} is boolean`);
+    }
   }
   const view = GRAPHICS_PRESETS.map((p) => p.values['land-view-distance']);
   assert.deepEqual([...view].sort((a, b) => a - b), view, 'the further the preset, the further you see');
@@ -191,7 +199,23 @@ test('ORG2: the graphics preset - High is how the game ships, every value is one
 
 test('AUDIT MEM-AUDIT G1-G6: the preset - every row and part in cost order; High and Ultra chosen off the enhanced outdoors too, and a lane row written whole; a part off its default wears Changed; the bar as drawn presses the preset the rows stand at; its search finds what its note names; it says when it takes effect (mutants: an order turned, the lane unread, a lane row skipped, a part unmarked, the bar\'s read, the words fixed)', () => {
   // G3: each row's values from Low to Ultra never cost less - each row's own order, cheapest first
-  const COST = { 'land-view-distance': [3, 4, 5, 6], grass: [0, 0.25, 0.5, 1], 'cloud-quality': ['lo', 'default', 'hi'], 'ground-sharpness': ['off', 'default', 'max'], 'water-quality': ['simple', 'full'], 'wet-world': ['off', 'wet', 'full'], 'real-windows': ['off', 'rooms', 'full'] };
+  const COST = {
+    'land-view-distance': [3, 4, 5, 6],
+    grass: [0, 0.25, 0.5, 1],
+    'cloud-quality': ['lo', 'default', 'hi'],
+    'ground-sharpness': ['off', 'default', 'max'],
+    'water-quality': ['simple', 'full'],
+    'wet-world': ['off', 'wet', 'full'],
+    'real-windows': ['off', 'rooms', 'full'],
+    'player-light-shadows': ['off', 'medium', 'high'],
+    'dual-kawase-bloom': [false, true],
+    'sun-contact-shadows': [false, true],
+    'surface-detail': [false, true],
+    'colored-ao': [false, true],
+    'atmospheric-fog': ['off', 'sun', 'full'],
+    'water-caustics': [false, true],
+    'foliage-backlight': [false, true],
+  };
   assert.deepEqual(Object.keys(COST).sort(), [...PRESET_ROWS].sort(), 'every row has its order here');
   for (const id of PRESET_ROWS) {
     const ranks = GRAPHICS_PRESETS.map((p) => COST[id].indexOf(p.values[id]));
@@ -277,7 +301,7 @@ test('ORG2 by source: one screen - the rail is the tabs and counts what each dra
   assert.match(menu, /paneSettings\(detail, \{ pause: true \}\);/);
   // the preset writes through the rows' own states, so a row the room decides is left as it is
   const apply = menu.slice(menu.indexOf('export function applyGraphicsPreset('), menu.indexOf('\n}\n', menu.indexOf('export function applyGraphicsPreset(')));
-  assert.match(apply, /if \(!st \|\| st\.locked \|\| !c\?\.tiers\) continue;/);
+  assert.match(apply, /if \(!st \|\| st\.locked \|\| !c\) continue;/);
   assert.match(apply, /if \(i >= 0 && \(i !== st\.at \|\| c\.write\)\) st\.set\(i\);/);   // PIN MOVED (AUDIT MEM-AUDIT G2): a lane's row written whole, whatever its bar reads
   // one tab's restore leaves what the room decides, and the All off keep for Restore
   const restore = menu.slice(menu.indexOf('export function restoreTabDefaults('), menu.indexOf('\n}\n', menu.indexOf('export function restoreTabDefaults(')));

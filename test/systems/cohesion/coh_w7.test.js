@@ -15,6 +15,14 @@ import {
 } from '../../../src/systems/wind/windAudio.js';
 import { createWindfallHost } from '../../../src/scenes/windfallHost.js';
 import { createSoundscapeHost } from '../../../src/scenes/soundscapeHost.js';
+import { GRAPHICS_PRESETS, PRESET_ROWS, presetNow } from '../../../src/systems/graphicsPresets.js';
+import { FEATURES, resolveControl } from '../../../src/systems/features.js';
+import { _resetForTests as resetPrefs } from '../../../src/systems/uiPrefs.js';
+import { _resetForTests as resetSettings } from '../../../src/systems/settings/settings.js';
+import { applyGraphicsPreset, tileStates } from '../../../src/ui/enhanced/enhancedMenu.js';
+import '../../../src/world/landView.js';
+import '../../../src/world/outdoors.js';
+import '../../../src/systems/featureLanes.js';
 
 test('COH-W7a: modelIconUrl yields to 2D player texture replacements (dye or null)', () => {
   const prevIcons = getPref('mwItemIcons');
@@ -191,5 +199,59 @@ test('COH-W7a: soundscapeHost edge-latches SEA_SCORE_SILENCE fadeOut calls', () 
   } finally {
     setPref('uiSkin', prevSkin);
     setPref('soundEnhancements', prevSounds);
+  }
+});
+
+test('COH-W7b: graphics presets Option 3A toggle 8 GPU-heavy Stage 1-4 rows and keep taste rows independent', () => {
+  const valueOf = (id) => {
+    const f = FEATURES.find((x) => x.id === id);
+    const c = resolveControl(f);
+    const st = tileStates(f);
+    return c.tiers ? c.tiers[st.at][0] : Boolean(st.at);
+  };
+  resetPrefs();
+  resetSettings();
+  try {
+    globalThis.location = { search: '' };
+    assert.equal(PRESET_ROWS.length, 15);
+    assert.equal(presetNow(valueOf, getPref)?.id, 'high');
+
+    // Customize taste rows — presets must never overwrite them
+    setPref('filmicGrading', false);
+    setPref('characterShading', false);
+
+    const low = GRAPHICS_PRESETS.find((p) => p.id === 'low');
+    const high = GRAPHICS_PRESETS.find((p) => p.id === 'high');
+    const ultra = GRAPHICS_PRESETS.find((p) => p.id === 'ultra');
+
+    applyGraphicsPreset(low);
+    assert.equal(getPref('playerLightShadows'), 'off');
+    assert.equal(getPref('dualKawaseBloom'), false);
+    assert.equal(getPref('sunContactShadows'), false);
+    assert.equal(getPref('surfaceDetail'), false);
+    assert.equal(getPref('coloredAo'), false);
+    assert.equal(getPref('atmosphericFog'), 'off');
+    assert.equal(getPref('waterCaustics'), false);
+    assert.equal(getPref('foliageBacklight'), false);
+    assert.equal(getPref('filmicGrading'), false, 'taste row must stay untouched');
+    assert.equal(getPref('characterShading'), false, 'taste row must stay untouched');
+
+    applyGraphicsPreset(ultra);
+    assert.equal(getPref('playerLightShadows'), 'high');
+    assert.equal(getPref('sunContactShadows'), true);
+    assert.equal(getPref('atmosphericFog'), 'full');
+    assert.equal(getPref('waterCaustics'), true);
+    assert.equal(getPref('foliageBacklight'), true);
+
+    applyGraphicsPreset(high);
+    assert.equal(getPref('playerLightShadows'), 'medium');
+    assert.equal(getPref('sunContactShadows'), false);
+    assert.equal(getPref('atmosphericFog'), 'full');
+    assert.equal(getPref('surfaceDetail'), true);
+    assert.equal(presetNow(valueOf, getPref)?.id, 'high');
+  } finally {
+    delete globalThis.location;
+    resetPrefs();
+    resetSettings();
   }
 });

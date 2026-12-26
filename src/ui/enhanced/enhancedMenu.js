@@ -2432,9 +2432,15 @@ export function applyGraphicsPreset(p) {
     const f = FEATURES.find((x) => x.id === id);
     const c = resolveControl(f);
     const st = f && tileStates(f);
-    if (!st || st.locked || !c?.tiers) continue;
-    const i = c.tiers.findIndex(([v]) => String(v) === String(p.values[id]));
-    if (i >= 0 && (i !== st.at || c.write)) st.set(i);   // AUDIT MEM-AUDIT G2: a lane's row written whole - its bar reads one store (land view off the enhanced outdoors: DFU's 1..4), and Low left the other at 5
+    if (!st || st.locked || !c) continue;
+    const targetVal = p.values[id];
+    if (c.tiers) {
+      const i = c.tiers.findIndex(([v]) => String(v) === String(targetVal));
+      if (i >= 0 && (i !== st.at || c.write)) st.set(i);   // AUDIT MEM-AUDIT G2: a lane's row written whole - its bar reads one store (land view off the enhanced outdoors: DFU's 1..4), and Low left the other at 5
+    } else {
+      const i = targetVal ? 1 : 0;
+      if (i !== st.at) st.set(i);
+    }
   }
   // MEM-AUDIT: and its parts, each written straight as its drawer writes it - one the room decides is left as it is
   for (const k of PRESET_PARTS) if (onlineForcedPref(k) === undefined && String(getPref(k)) !== String(p.parts[k])) setPref(k, p.parts[k]);
