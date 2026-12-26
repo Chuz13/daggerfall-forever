@@ -208,6 +208,11 @@ export function layGrimoireGrid(doc = globalThis.document) {
   if (!_gridOn) { _gridOn = lay; win.addEventListener?.('resize', lay); }
   return lay();
 }
+/** Remove the resize listener registered by layGrimoireGrid and forget it. */
+export function unlayGrimoireGrid(doc = globalThis.document) {
+  const win = doc?.defaultView;
+  if (_gridOn) { win?.removeEventListener?.('resize', _gridOn); _gridOn = null; }
+}
 
 // ---- the canvas half (browser only) ---------------------------------------------------------------------------------
 const canvas = (doc, w, h) => { const c = doc.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -636,20 +641,77 @@ function litPlate(doc, src) {
 }
 const urlOf = (c) => `url("${c.toDataURL('image/png')}")`;
 
+/** Crops skipped from root data URL output (unused or only intermediate inputs). */
+const SKIP_BUILD_CROPS = new Set(['desk', 'pick', 'rule', 'compBox', 'compass', 'spbk']);
+const SKIP_ROOT_VARS = new Set(['tear', 'book', 'scrollMid']);
+
 let _built = null;
+const _packBuilt = { spbk: null, dial: null };
+
+function canCanvas(doc) {
+  return !!(doc?.documentElement?.style && typeof doc.createElement === 'function' && doc.createElement('canvas').getContext?.('2d'));
+}
+
+/** Lazy-load optional pack art (`'spbk'` for GrimoireUI's own spellbook, `'dial'` for Grimoire dial paintings, or `'all'`). */
+export function ensureGrimoirePackArt(doc = globalThis.document, kind = 'all') {
+  const root = doc?.documentElement;
+  if (!canCanvas(doc)) return Promise.resolve([]);
+  const wantSpbk = kind === 'spbk' || kind === 'all';
+  const wantDial = kind === 'dial' || kind === 'all';
+  const jobs = [];
+  if (wantSpbk) {
+    _packBuilt.spbk ??= (async () => {
+      const c = GRIMOIRE_CROPS.spbk;
+      const img = await load(doc, grimoireImg(c.img));
+      const piece = wipeWith(doc, cut(doc, img, c.box), SPBK_WIPES);
+      root.style.setProperty(artVar('spbk'), urlOf(piece));
+      return ['spbk'];
+    })().catch((e) => { console.warn('[grimoire] spellbook pack art unavailable -', e?.message ?? e); _packBuilt.spbk = null; return []; });
+    jobs.push(_packBuilt.spbk);
+  }
+  if (wantDial) {
+    _packBuilt.dial ??= (async () => {
+      const dialImgs = [...new Set(Object.values(DIAL_ICONS).map((c) => c.img).filter(Boolean))];
+      const imgs = Object.fromEntries(await Promise.all(dialImgs.map(async (n) => [n, await load(doc, grimoireImg(n))])));
+      const dpr = Math.min(3, Math.max(1, doc.defaultView?.devicePixelRatio || 1));
+      const laid = [];
+      for (const name of Object.keys(DIAL_ICONS)) {
+        const [, , , bh] = dialIconBox(name), [, h] = dialIconSize(name);
+        const c = DIAL_ICONS[name];
+        const pic = c.file ? await load(doc, dialFileUrl(c.file, doc)).catch(() => null) : imgs[c.img];
+        if (!pic) continue;
+        const canvasOut = c.file ? resample(doc, cut(doc, pic, [0, 0, ...c.size]), Math.round((h * dpr * c.size[0]) / c.size[1]), Math.round(h * dpr))
+          : dialIcon(doc, pic, name, (h * dpr) / bh);
+        const varKey = dialArtName(name);
+        root.style.setProperty(artVar(varKey), urlOf(canvasOut));
+        laid.push(varKey);
+      }
+      return laid;
+    })().catch((e) => { console.warn('[grimoire] dial pack art unavailable -', e?.message ?? e); _packBuilt.dial = null; return []; });
+    jobs.push(_packBuilt.dial);
+  }
+  return Promise.all(jobs).then((parts) => parts.flat());
+}
+
 /** Cut every crop once and lay them on the root as `--grim-*` (a second call answers the first's promise), with the
  *  grid they are drawn on. Resolves to the names laid, or [] where the page has no canvas or a picture would not load
  *  - the flat tones stand then. */
 export function buildGrimoireArt(doc = globalThis.document) {
   if (_built) return _built;
   const root = doc?.documentElement;
-  if (!root?.style || typeof doc.createElement !== 'function' || !doc.createElement('canvas').getContext?.('2d')) return (_built = Promise.resolve([]));
+  if (!canCanvas(doc)) return (_built = Promise.resolve([]));
   layGrimoireGrid(doc);
   _built = (async () => {
-    const names = [...new Set([...Object.values(GRIMOIRE_CROPS), ...Object.values(DIAL_ICONS)].map((c) => c.img).filter(Boolean))];
-    const imgs = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await load(doc, grimoireImg(n))])));
+    const activeEntries = Object.entries(GRIMOIRE_CROPS).filter(([name]) => !SKIP_BUILD_CROPS.has(name));
+    const names = [...new Set(activeEntries.map(([, c]) => c.img).filter(Boolean))];
+    const [imgPairs, woodPic] = await Promise.all([
+      Promise.all(names.map(async (n) => [n, await load(doc, grimoireImg(n))])),
+      load(doc, dialFileUrl(GRIMOIRE_WOOD_FILE, doc)).catch(() => null),
+    ]);
+    const imgs = Object.fromEntries(imgPairs);
     const out = {};
-    for (const [name, c] of Object.entries(GRIMOIRE_CROPS)) {
+    for (const [name, c] of activeEntries) {
+      if (name === 'wood' && woodPic) continue;
       let piece = c.make === 'plate' || c.make === 'spbk' || c.make === 'pack' ? cut(doc, imgs[c.img], c.box) : toGameGrid(doc, cut(doc, imgs[c.img], c.box));
       if (name === 'desk') piece = wipeWith(doc, piece, DESK_WIPES);
       if (c.clarity) piece = clarify(doc, piece, c.clarity, c.contrast ?? 1);
@@ -673,7 +735,6 @@ export function buildGrimoireArt(doc = globalThis.document) {
     // WOOD-HD: the soft desk wood for every board - drawn at the screen's own device pixels (the grid's --gp: whole
     // device pixels to one of the game's), so the kit's pixelated drawing lays it one to one and it stays smooth; the
     // window frame's thin rim takes it at the game's own size, as the frame is built
-    const woodPic = await load(doc, dialFileUrl(GRIMOIRE_WOOD_FILE, doc)).catch(() => null);
     let frameWood = out.wood;
     if (woodPic) {
       const gpx = Math.max(2, Math.round(3 * (doc.defaultView?.devicePixelRatio || 1)));   // grimoireGrid's own gp
@@ -687,19 +748,9 @@ export function buildGrimoireArt(doc = globalThis.document) {
     out.rodR = strip(doc, out.sideScroll, out.sideScroll.width - rod, rod);
     out.bookL = strip(doc, out.book, 0, BOOK_SPINE_AT);
     out.bookR = strip(doc, out.book, BOOK_SPINE_AT, out.book.width - BOOK_SPINE_AT);
-    // GRIM4: the dial's symbols, at the screen's density (a phone or a 4K screen draws each at its own device pixels)
-    const dpr = Math.min(3, Math.max(1, doc.defaultView?.devicePixelRatio || 1));
-    for (const name of Object.keys(DIAL_ICONS)) {
-      const [, , , bh] = dialIconBox(name), [, h] = dialIconSize(name);
-      const c = DIAL_ICONS[name];
-      const pic = c.file ? await load(doc, dialFileUrl(c.file, doc)).catch(() => null) : imgs[c.img];
-      if (!pic) continue;   // its file not served: the door keeps its word
-      out[dialArtName(name)] = c.file ? resample(doc, cut(doc, pic, [0, 0, ...c.size]), Math.round((h * dpr * c.size[0]) / c.size[1]), Math.round(h * dpr))
-        : dialIcon(doc, pic, name, (h * dpr) / bh);   // (a `cells` symbol is its own size)
-    }
     const laid = [];
     for (const [name, c] of Object.entries(out)) {
-      if (name === 'tear') continue;
+      if (SKIP_ROOT_VARS.has(name)) continue;
       root.style.setProperty(artVar(name), urlOf(c));
       laid.push(name);
     }
@@ -710,4 +761,4 @@ export function buildGrimoireArt(doc = globalThis.document) {
   return _built;
 }
 /** Tests: forget the cut, so a fresh document cuts again. */
-export function _resetGrimoireArtForTests() { _built = null; _gridOn = null; }
+export function _resetGrimoireArtForTests() { _built = null; _gridOn = null; _packBuilt.spbk = null; _packBuilt.dial = null; }

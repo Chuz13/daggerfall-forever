@@ -29,9 +29,12 @@
 //                      the dark wood as the pack's own gold-on-wood labels do.
 // The pictures are the pack's, cut at run time (ui/grimoireArt.js) - nothing new is committed.
 import { FRAME_ROLES, FRAME_CSS } from './enhanced/enhancedFrame.js';
+import { GRIM_HUD_EXTRA_ROLES, grimoireHudParityCss } from './grimoire/grimoireHudCss.js';
+import { GRIM_CORE_EXTRA_ROLES, grimoireCoreParityCss } from './grimoire/grimoireCoreCss.js';
+import { GRIM_DFF_EXTRA_ROLES, grimoireDffParityCss } from './grimoire/grimoireDffCss.js';
 import { CHANNEL_COLOURS, NAME_COLOURS, PING_COLOURS, RP_COLOURS, channelRules, pipRules } from './chatColours.js';   // CHAT-COLOURS, NAME-INK, PING1: the chat's colours on the page
 import { tierMarkCss } from './lootTierMarks.js';   // LOOT-MARKS: the quick loot's tier gem and wash, on the page
-import { buildGrimoireArt, grimoireFontUrl, grimoireImg, artVar, FRAME_ART, nativeSize, BOOK_SLICE, PLATE_SLICE,
+import { buildGrimoireArt, ensureGrimoirePackArt, unlayGrimoireGrid, grimoireFontUrl, grimoireImg, artVar, FRAME_ART, nativeSize, BOOK_SLICE, PLATE_SLICE,
   VIAL_CUT, DIAL_ICONS, dialIconSize, dialArtName, grimoireDeskUrl } from './grimoireArt.js';
 import { getPref, setPref } from '../systems/uiPrefs.js';
 import { pageParam } from '../systems/pageQuery.js';
@@ -60,11 +63,11 @@ export const GRIMOIRE_VITALS = Object.freeze({ upright: 'Upright vials', row: 'V
 /** GRIM3 (a player: "Any chance you could work it in a way that it can (optionallly) rettain the look of the original
  *  GrimoireUI spellbook?"): the spellbook as the dress's book (the desk's painted book, like every other) or as
  *  GrimoireUI's own spellbook picture (SPBK00I0), every press of the enhanced book written on it. */
-export const GRIMOIRE_SPELLBOOKS = Object.freeze({ book: 'DFO book', pack: 'GrimoireUI\'s own' });
+export const GRIMOIRE_SPELLBOOKS = Object.freeze({ book: 'Grimoire book', pack: 'GrimoireUI\'s own' });
 /** DIAL-PACK (2026-10-12, Mac: "add the old Tab selector as optional to the overhaul option"): the Tab dial's doors in
  *  Daggerfall's own art (the face and the HUD bar's icons - ui/dialClassicArt.js, the default) or the pack's paintings
  *  (GRIM4's helm, book, chest and map). */
-export const GRIMOIRE_DIALS = Object.freeze({ classic: 'Daggerfall icons', pack: 'Grimoire paintings' });
+export const GRIMOIRE_DIALS = Object.freeze({ classic: 'Classic icons', pack: 'Grimoire paintings' });
 export const grimoireDial = () => (Object.hasOwn(GRIMOIRE_DIALS, getPref('grimoireDial')) ? getPref('grimoireDial') : 'classic');
 export const grimoireSpellbook = () => (Object.hasOwn(GRIMOIRE_SPELLBOOKS, getPref('grimoireSpellbook')) ? getPref('grimoireSpellbook') : 'book');
 export const grimoireVitals = () => (Object.hasOwn(GRIMOIRE_VITALS, getPref('grimoireVitals')) ? getPref('grimoireVitals') : 'upright');
@@ -119,6 +122,20 @@ export function parseColour(s) {
     const a = p[3] == null ? 1 : p[3].endsWith('%') ? parseFloat(p[3]) / 100 : parseFloat(p[3]);
     return ch.some(Number.isNaN) || Number.isNaN(a) ? null : [...ch, a];
   }
+  m = /^hsla?\(([^)]*)\)$/.exec(t);
+  if (m) {
+    const p = m[1].split(/[\s,/]+/).filter(Boolean);
+    if (p.length < 3) return null;
+    const hu = parseFloat(p[0]);
+    const h = Number.isNaN(hu) ? NaN : (((p[0].endsWith('rad') ? hu * 180 / Math.PI : p[0].endsWith('turn') ? hu * 360 : p[0].endsWith('grad') ? hu * 0.9 : hu) % 360) + 360) % 360;
+    const s = parseFloat(p[1]) / (p[1].endsWith('%') ? 100 : 1);
+    const l = parseFloat(p[2]) / (p[2].endsWith('%') ? 100 : 1);
+    const a = p[3] == null ? 1 : p[3].endsWith('%') ? parseFloat(p[3]) / 100 : parseFloat(p[3]);
+    if ([h, s, l, a].some(Number.isNaN)) return null;
+    const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), off = l - c / 2;
+    const [r1, g1, b1] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+    return [Math.round((r1 + off) * 255), Math.round((g1 + off) * 255), Math.round((b1 + off) * 255), a];
+  }
   return null;
 }
 function hsl([r, g, b]) {
@@ -142,6 +159,26 @@ export const YELLOW_EDGE = '1px 1px 0 #3a2400, 2px 2px 0 rgba(58,36,0,0.35)';
  *  size it smears. Every size the enhanced sheets set is moved to the nearest whole grid. */
 export const GRID_SIZES = Object.freeze([16, 32, 48]);
 export const snapSize = (px) => (px <= 20 ? 16 : px <= 40 ? 32 : 48);
+const NON_ALAGARD_LANGS = new Set(['ru', 'uk', 'bg', 'el', 'ja', 'ko', 'zh', 'zh-hans', 'zh-hant', 'vi']);
+/** True iff Alagard is the active text font and the active language is Latin-script supported by Alagard. */
+export function isGrimoireGridActive(doc = globalThis.document) {
+  const root = doc?.documentElement;
+  const font = root?.dataset?.textFont || getPref('textFont') || 'sans';
+  if (font !== 'game') return false;
+  const lang = String(root?.lang || '').trim().toLowerCase();
+  if (!lang) return true;
+  const prefix = lang.split('-')[0];
+  return !NON_ALAGARD_LANGS.has(lang) && !NON_ALAGARD_LANGS.has(prefix);
+}
+/** Set or remove `data-grim-grid="on"` on `<html>` according to the active font and language. */
+export function syncGrimoireGrid(doc = globalThis.document) {
+  const root = doc?.documentElement;
+  if (!root?.dataset) return false;
+  const on = isGrimoireGridActive(doc);
+  if (on) root.dataset.grimGrid = 'on';
+  else delete root.dataset.grimGrid;
+  return on;
+}
 /** How light a colour reads, 0..1 (Rec. 601 luma). */
 const luma = ([r, g, b]) => (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
@@ -234,7 +271,7 @@ export function lineColour(c, shadow = false) {
   if (L < 0.35) return hsla(26, 0.5, 0.17, shadow ? a * 0.45 : Math.min(1, a * 0.75));
   return hsla(30, 0.38, 0.42, a);
 }
-const COLOUR_TOKEN = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|\b(?:white|black)\b/g;
+const COLOUR_TOKEN = /#[0-9a-fA-F]{3,8}\b|(?:rgba?|hsla?)\([^)]*\)|\b(?:white|black)\b/g;
 /** INK-VARS (2026-10-11, the Social panel on the page: "those fonts need to be made readable"): THE COLOURS A SHEET
  *  NAMES FOR ITSELF. A var the enhanced root does not hold (the Arena window's `--mute`, the stat card's `--sf-dim`) is
  *  read as the one colour the sheets define it as - learned off every sheet before it is inked (learnSheetVars). A
@@ -255,7 +292,7 @@ export function learnSheetVars(css) {
     while (j < text.length && depth) { if (text[j] === '{') depth++; else if (text[j] === '}') depth--; j++; }
     const inner = text.slice(open + 1, j - 1);
     i = j;
-    if (/^@(media|supports)\b/.test(prelude)) { learnSheetVars(inner); continue; }
+    if (/^@(media|supports|container|layer)\b/.test(prelude)) { learnSheetVars(inner); continue; }
     if (prelude.startsWith('@') || /data-plus-theme|data-plus-dress/.test(prelude)) continue;
     for (const m of inner.matchAll(VAR_DEF)) {
       const name = m[1], val = m[2].toLowerCase().replace(/\s+/g, '');
@@ -294,7 +331,19 @@ export function mapColours(value, fn) {
 }
 
 // ── THE SCOPES ───────────────────────────────────────────────────────────────────────────────────────────────────────
-const R = FRAME_ROLES;
+const MERGED_ROLE_KEYS = ['window', 'panel', 'button', 'chip', 'input', 'tabs', 'well', 'header'];
+const R = (() => {
+  const out = { ...FRAME_ROLES };
+  for (const k of MERGED_ROLE_KEYS) {
+    out[k] = Object.freeze([...new Set([
+      ...(FRAME_ROLES[k] ?? []),
+      ...(GRIM_HUD_EXTRA_ROLES[k] ?? []),
+      ...(GRIM_CORE_EXTRA_ROLES[k] ?? []),
+      ...(GRIM_DFF_EXTRA_ROLES[k] ?? []),
+    ])]);
+  }
+  return Object.freeze(out);
+})();
 /** PARCHMENT: the surfaces that ARE a page - a window, a box inside it, a rail - and the full screens the enhanced skin
  *  writes on (the menus' shell, the chargen wizard). Words inside them are inked. */
 export const INK_ROOTS = Object.freeze([...new Set([...R.window, ...R.windowGround, ...R.panel, ...R.railRight, ...R.railLeft,
@@ -323,14 +372,14 @@ export const PRESS_ROOTS = Object.freeze(R.button.filter((s) => !/doorbtn|packta
 const PRESS_SEL = PRESS_ROOTS.join(', ');
 /** A press whose word is the way out of its window. */
 /** A press whose word takes you back out of a question (the pack writes it red, over a red rule). */
-export const CANCEL_WORDS = /^\s*(?:\S\s*)?(cancel|stop|back|no|never ?mind)\s*$/i;
+export const CANCEL_WORDS = /^\s*(?:(?:Esc|Tab|[A-Z0-9])\s*)?(cancel|stop|back|no|never ?mind)\s*$/i;
 /** The eight attributes' words (a sheet row whose word is one is an attribute's, drawn as a skill's bar). */
 export const ATTRIBUTE_WORD = /^\s*(strength|intelligence|willpower|agility|endurance|personality|speed|luck)\s*$/i;
 /** The three vitals' words (a sheet row whose word is one is drawn as the HUD's own vial). */
 export const VITAL_WORD = /^\s*(health|fatigue|magicka)\s*$/i;
 /** A dial door's word, and the symbol it is drawn as (ui/grimoireArt.js DIAL_ICONS). */
 export const DIAL_WORD = new RegExp(`\\b(${Object.keys(DIAL_ICONS).join('|')})\\b`, 'i');
-export const EXIT_WORDS = /^\s*(?:\S\s*)?(close|exit|done|leave)\s*$/i;   // a key's cap before the word ("E Leave") counts
+export const EXIT_WORDS = /^\s*(?:(?:Esc|Tab|[A-Z0-9])\s*)?(close|exit|done|leave)\s*$/i;   // a key's cap before the word ("E Leave") counts
 /** Stamp every role surface in `root` (and `root` itself): wood first, so a surface in both lists is wood. Answers how
  *  many it stamped. */
 export function markGrimoireSurfaces(root) {
@@ -352,8 +401,9 @@ export function markGrimoireSurfaces(root) {
     const on = p?.dataset?.grim === 'ink' ? 'page' : 'wood';
     if (el.dataset.grimOn !== on) { el.dataset.grimOn = on; n++; }
     // the way out of a window wears the pack's Exit, whatever its sheet calls it
-    if (EXIT_WORDS.test(el.textContent ?? '') && el.dataset.grimExit == null) { el.dataset.grimExit = ''; n++; }
-    if (CANCEL_WORDS.test(el.textContent ?? '') && el.dataset.grimCancel == null) { el.dataset.grimCancel = ''; n++; }
+    const role = el.dataset.grimRole;
+    if ((role === 'exit' || (!role && EXIT_WORDS.test(el.textContent ?? ''))) && el.dataset.grimExit == null) { el.dataset.grimExit = ''; n++; }
+    if ((role === 'cancel' || (!role && CANCEL_WORDS.test(el.textContent ?? ''))) && el.dataset.grimCancel == null) { el.dataset.grimCancel = ''; n++; }
   };
   if (root.matches?.(PRESS_SEL)) press(root);
   for (const el of root.querySelectorAll?.(PRESS_SEL) ?? []) press(el);
@@ -361,14 +411,17 @@ export function markGrimoireSurfaces(root) {
   // vital's (Health, Fatigue, Magicka) - drawn as the HUD's own vial
   const mrows = root.matches?.('.px-mrow') ? [root] : [...(root.querySelectorAll?.('.px-mrow') ?? [])];
   for (const r of mrows) {
+    if (r.dataset?.grimMeter === 'attr' || r.dataset?.grimMeter === 'vital') continue;
     const word = r.querySelector?.('.px-mtop .k')?.textContent ?? '';
     const kind = ATTRIBUTE_WORD.test(word) ? 'attr' : VITAL_WORD.test(word) ? 'vital' : null;
     if (kind && r.dataset && r.dataset.grimMeter !== kind) { r.dataset.grimMeter = kind; n++; }
   }
-  // GRIM4: each of the Tab dial's doors is its symbol, by the door's own word (whatever direction a host hangs it on)
+  // GRIM4: each of the Tab dial's doors is its symbol, by semantic attribute first or the door's own word
   const arms = root.matches?.('.px-dial .px-arm') ? [root] : [...(root.querySelectorAll?.('.px-dial .px-arm') ?? [])];
   for (const arm of arms) {
-    const k = DIAL_WORD.exec(arm.textContent ?? '')?.[1]?.toLowerCase();
+    const k = (arm.dataset?.dialId && Object.hasOwn(DIAL_ICONS, arm.dataset.dialId) ? arm.dataset.dialId : null)
+      ?? (arm.dataset?.grimIcon && Object.hasOwn(DIAL_ICONS, arm.dataset.grimIcon) ? arm.dataset.grimIcon : null)
+      ?? DIAL_WORD.exec(arm.textContent ?? '')?.[1]?.toLowerCase();
     if (k && arm.dataset && arm.dataset.grimIcon !== k) { arm.dataset.grimIcon = k; n++; }
   }
   return n;
@@ -403,6 +456,7 @@ export const BOOK_BEAT_MS = 250;
 export function bookSound(was, now, t = nowMs()) {
   const redrawn = was && was.kind === now.kind && was.goneAt != null && t - was.goneAt <= BOOK_BEAT_MS;
   if (!redrawn) return 'open';
+  if (was.tab === now.tab && !now.row) return null;
   return was.tab !== now.tab || was.row !== now.row ? 'turn' : null;
 }
 let _audio = null;
@@ -425,6 +479,7 @@ export function markGrimoireBook(root) {
     const sound = bookSound(_book, now);
     _book = now;
     if (now.spellbook && sound === 'open') playClip('OpenBook');
+    else if (now.spellbook && sound === 'turn') playClip('PageTurn');
   }
 }
 /** A book taken away and not drawn again inside the beat was closed: the spellbook shuts with its page-turn. */
@@ -547,7 +602,7 @@ function splice(sel, scope) {
 /** Selectors the ink never needs: another dress's or colour's, the root's own, and the HUD over the world (never on a
  *  page - leaving them out keeps the parchment's selectors off the HUD's per-frame restyles). */
 /** A selector naming a chosen, open or pointed-at state. */
-const STATE_SEL = /\.on\b|\.sel\b|\.active\b|\.open\b|:hover|:focus|\[aria-(pressed|selected|current)/;
+const STATE_SEL = /\.on\b|\.is-on\b|\.sel\b|\.active\b|\.open\b|:hover|:focus|\[aria-(pressed|selected|current)/;
 const SKIP_INK = /data-plus-theme|data-plus-dress|^:root\b|^html\b|^body$|(^|\s)\.(hud|hb|lv-sky|px-ground|ld)\b|\.hud-|\.hb-/;
 
 /** A declaration block split at its top-level semicolons (never inside a url() or a string). */
@@ -586,7 +641,7 @@ const bare = (v) => v.replace(/\s*!important\s*$/, '');
 /** One rule's declarations re-said: the FACE ones (for everywhere) and the INK ones (words, for a page) and the WASH
  *  ones (grounds and edges, for a page, never a surface's own). Each a declaration string, possibly empty. */
 export function sayRule(block, { state = false } = {}) {
-  const face = [], ink = [], wash = [], wood = [], woodGround = [];
+  const face = [], snap = [], ink = [], wash = [], wood = [], woodGround = [];
   let yellowEdge = null;
   for (const { prop, value } of decls(block)) {
     const imp = important(value), v = bare(value);
@@ -597,8 +652,8 @@ export function sayRule(block, { state = false } = {}) {
     } else if (prop === 'text-transform' && /uppercase/.test(v)) face.push(`text-transform: none${imp}`);
     else if (prop === 'font-size') {
       const m = /^([\d.]+)px$/.exec(v);
-      if (m) face.push(`font-size: ${snapSize(+m[1])}px${imp}`);
-    } else if (prop === 'font-weight' && (/bold/.test(v) || +v >= 500)) face.push(`font-weight: 400${imp}`);   // the pack's face has one weight; a made-up bold smears it
+      if (m) snap.push(`font-size: ${snapSize(+m[1])}px${imp}`);
+    } else if (prop === 'font-weight' && (/bold/.test(v) || +v >= 500)) snap.push(`font-weight: 400${imp}`);   // the pack's face has one weight; a made-up bold smears it
     // Plus's diamonds - beside a chosen tab, a chosen rail row, a step done - go: the pack marks a choice by its red
     else if (prop === 'content' && /^(['"])(?:\\25c[67]\s*|[\u25c6\u25c7]\s*)+\1$/i.test(v.trim())) face.push(`content: none${imp}`);
     else if (prop === 'letter-spacing') {
@@ -626,12 +681,12 @@ export function sayRule(block, { state = false } = {}) {
     }
   }
   if (yellowEdge) ink.push(yellowEdge);
-  return { face: face.join('; '), ink: ink.join('; '), wash: wash.join('; '), wood: wood.join('; '), woodGround: woodGround.join('; ') };
+  return { face: face.join('; '), snap: snap.join('; '), ink: ink.join('; '), wash: wash.join('; '), wood: wood.join('; '), woodGround: woodGround.join('; ') };
 }
 
 /** THE INK, for one sheet: every rule re-said under the dress's scope. Comments go, @keyframes and @font-face are left
- *  out (a keyframe's colour is a moment of an animation, never a page's), @media and @supports are kept round what they
- *  hold. */
+ *  out (a keyframe's colour is a moment of an animation, never a page's), @media, @supports, @container and @layer are
+ *  kept round what they hold. */
 export function inkCss(css) {
   const text = String(css).replace(/\/\*[\s\S]*?\*\//g, '');
   learnSheetVars(text);   // INK-VARS: a sheet's own colours are known before its words are re-said
@@ -644,15 +699,16 @@ export function inkCss(css) {
     while (j < text.length && depth) { if (text[j] === '{') depth++; else if (text[j] === '}') depth--; j++; }
     const inner = text.slice(open + 1, j - 1);
     i = j;
-    if (/^@(media|supports)\b/.test(prelude)) { const kept = inkCss(inner); if (kept) out += `${prelude} {\n${kept}}\n`; continue; }
+    if (/^@(media|supports|container|layer)\b/.test(prelude)) { const kept = inkCss(inner); if (kept) out += `${prelude} {\n${kept}}\n`; continue; }
     if (prelude.startsWith('@')) continue;
     const all = splitSelectors(prelude);
     const groups = [[all.filter((x) => !STATE_SEL.test(x)), false], [all.filter((x) => STATE_SEL.test(x)), true]];
     for (const [sels, state] of groups) {
       if (!sels.length) continue;
       const said = sayRule(inner, { state });
-      if (!said.face && !said.ink && !said.wash && !said.wood && !said.woodGround) continue;
+      if (!said.face && !said.snap && !said.ink && !said.wash && !said.wood && !said.woodGround) continue;
       if (said.face) out += `${sels.map((s) => (/^(:root|html)\b/.test(s) ? s.replace(/^(:root|html)/, G) : `${G} ${s}`)).join(',\n')} { ${said.face} }\n`;
+      if (said.snap) out += `${sels.map((s) => (/^(:root|html)\b/.test(s) ? s.replace(/^(:root|html)/, `${G}[data-grim-grid="on"]`) : `${G}[data-grim-grid="on"] ${s}`)).join(',\n')} { ${said.snap} }\n`;
       const paged = sels.filter((x) => !SKIP_INK.test(x));
       if (!paged.length) continue;
       if (said.ink) out += `${paged.map((s) => `${G} ${splice(s, `${IN_INK}${NOT_WOOD}`)}`).join(',\n')} { ${said.ink} }\n`;
@@ -667,10 +723,14 @@ export function inkCss(css) {
 }
 
 // ── THE FACE ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+const NON_GRID_FALLBACK_STACK = ["'Noto Serif'", 'Georgia', "'Segoe UI'", 'system-ui', 'sans-serif'].join(', ');
 export const faceCss = (url = grimoireFontUrl()) => `
 @font-face { font-family: '${GRIMOIRE_FAMILY}'; src: url("${url}") format('truetype'); font-display: swap; }
 ${G} { --display: ${GRIMOIRE_STACK}; --data: ${GRIMOIRE_STACK}; --brand: ${GRIMOIRE_STACK}; -webkit-font-smoothing: none; font-synthesis: none; }
-${G} body, ${G} .hud, ${G} #enhanced-menu, ${G} .shell, ${G} .px-win { font-family: ${GRIMOIRE_STACK}; }`;
+${G}:not([data-grim-grid="on"]) { -webkit-font-smoothing: auto; font-synthesis: weight style; }
+${G}[data-text-font="game"]:not([data-grim-grid="on"]) { --display: ${NON_GRID_FALLBACK_STACK}; --data: ${NON_GRID_FALLBACK_STACK}; --brand: ${NON_GRID_FALLBACK_STACK}; font-family: ${NON_GRID_FALLBACK_STACK}; }
+${G} body, ${G} .hud, ${G} #enhanced-menu, ${G} .shell, ${G} .px-win { font-family: ${GRIMOIRE_STACK}; }
+${G}[data-text-font="game"]:not([data-grim-grid="on"]) :is(body, .hud, #enhanced-menu, .shell, .px-win) { font-family: ${NON_GRID_FALLBACK_STACK}; }`;
 
 // ── THE KIT ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 const at = (sels, suffix = '') => sels.map((s) => `${G} ${s}${suffix}`).join(',\n');
@@ -753,7 +813,7 @@ ${q('.px-fill.thin')} { background: linear-gradient(180deg, #fff0a0 0 ${px(1, 'g
    the yellow ones"): a mastered skill's climb past 100 is the thin bar's groove in red, not a Fatigue vial */
 ${q('.px-meter.px-over')} { height: ${px(3, 'gq')} !important; background: rgba(40,22,8,0.55) !important; box-shadow: 0 0 0 ${px(1, 'gq')} ${T.outline} !important; }
 ${q('.px-fill.px-overfill')} { background: linear-gradient(180deg, #e8705c 0 ${px(1, 'gq')}, ${T.redHi} ${px(1, 'gq')} ${px(2, 'gq')}, ${T.redDeep} ${px(2, 'gq')}) !important; }
-${q('.px-meter.px-over .px-tick')} { display: none; }
+${q('.px-meter.px-over .px-tick')} { background: ${T.ink}; opacity: 0.75; }
 ${q('.px-skillmeter')} { gap: ${px(2, 'gq')} !important; }
 /* GRIM4 (Dudey: "the bars in the ascend and status screen also do not look like the player health/stam/mana bars"): a
    vital's row is the HUD's own vial; GRIM5 ("the vial bars are toooshort in the stat screen"): drawn out to the row's
@@ -856,6 +916,20 @@ ${at(R.window)}, ${at(R.windowGround)} {
   border-image: ${v('frame')} ${fb} / ${px(fb)} / ${px(fb - 4)} round;
   box-shadow: 6px 10px 26px rgba(0,0,0,0.6); outline: none; }
 ${G}[data-grim-pages="scroll"] :is(${list(R.window)}), ${G}[data-grim-pages="scroll"] :is(${list(R.windowGround)}) { background: ${SCROLL}; }
+${G}[data-grim-pages="scroll"] { --grim-ink-soft: #3a2310; --grim-ink-faint: #4b2f17; --grim-red: #6a0f08; --grim-red-hi: #80140b; }
+${G}[data-grim-pages="scroll"] :is(.px-journal > .px-qrail, .px-journal > .px-qdetail, .dfchat-box, .wplaque, .wplaque-stats, .statflip-btn, .wornac-total, .worntemp-total, .hud-renowntrack, .px-home .px-menu, .wizard .dcard, .wizard .bigchoice .bigbtn) { background: ${SCROLL} !important; }
+${G}[data-grim-pages="scroll"] :is([data-grim="ink"], .px-journal, .dfchat-box, .wplaque, .wplaque-stats) :is(.meta, .sub, .hint, .status, .px-mcount, .px-qmeta, .dfchat-time, .dfchat-tag) { color: #3a2310 !important; }
+${G}[data-grim-pages="scroll"] :is(.talk-entry.q, .talk-entry.q *) { color: #162e6e !important; text-shadow: none !important; }
+${G}[data-grim-pages="scroll"] :is(.talk-entry.a, .talk-entry.a *) { color: #4d2f00 !important; text-shadow: none !important; }
+${G}[data-grim-pages="scroll"] .card[data-rarity="magic"] > ul.rarity > li:first-child { color: #163b7a !important; }
+${G}[data-grim-pages="scroll"] .card[data-rarity="rare"] > ul.rarity > li:first-child { color: #473600 !important; }
+${G}[data-grim-pages="scroll"] .card[data-rarity="legendary"] > ul.rarity > li:first-child { color: #753008 !important; }
+${G}[data-grim-pages="scroll"] .card[data-rarity="aetheric"] > ul.rarity > li:first-child { color: #124d63 !important; }
+${G}[data-grim-pages="scroll"] .card[data-rarity="artifact"] > ul.rarity > li:first-child { color: #451c73 !important; }
+${G}[data-grim-pages="scroll"] .card[data-rarity="gilded"] > ul.rarity > li:first-child { color: #7a0a20 !important; }
+${G}[data-grim-pages="scroll"] .worntemp-total[data-side="cold"] .v { color: #163b7a !important; }
+${G}[data-grim-pages="scroll"] .worntemp-total[data-side="hot"] .v { color: #5c3700 !important; }
+${G}[data-grim-pages="scroll"] .worntemp-total[data-level="warn"] { border-color: #5c3e18 !important; }
 ${G}:not([data-grim-art="ready"]) :is(${list(R.window)}) { border-color: ${T.woodLit} ${T.woodDark} ${T.outline} ${T.woodMid}; border-image: none;
   box-shadow: 0 0 0 4px ${T.wood}, 0 0 0 5px ${T.outline}, 6px 10px 26px rgba(0,0,0,0.65); }
 ${at(R.window, ' .px-corner')} { display: none; }
@@ -896,6 +970,10 @@ ${G} [data-grim-on="page"].primary { color: ${T.red} !important; }
 ${at(PRESS_ROOTS, '[data-grim-on="page"].on:not(:hover):not(:focus-visible)')} { color: ${T.red} !important; }
 ${G} [data-grim-on="page"]:hover, ${G} [data-grim-on="page"]:focus-visible { color: ${T.redHi} !important; background: none !important;
   text-decoration: underline solid ${T.red}; text-underline-offset: 0.2em; outline: none; }
+${G} :is([data-grim-on="page"], .px-tabs button, .doorbtn, [data-grim-exit]):is(.pad-focus, .plus-pad-hover, :focus-visible) {
+  outline: 2px solid ${T.red} !important; outline-offset: 2px !important; }
+${G} :is([data-grim-on="wood"], .tile, .chip):is(.pad-focus, .plus-pad-hover, :focus-visible) {
+  outline: 2px solid ${T.yellow} !important; outline-offset: 2px !important; }
 /* CANCEL - the way back out of a question: the pack's red word over its red rule */
 ${G} [data-grim-cancel][data-grim-on="page"] { color: ${INK_RED} !important; padding-left: 18px !important; padding-right: 18px !important;
   background: linear-gradient(${T.red}, ${T.red}) center bottom / calc(100% - 24px) 3px no-repeat,
@@ -1126,7 +1204,7 @@ ${G} .ld { background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 30%, rg
 ${G} .wizard, ${G}[data-grim-backdrop="map"] .ld {
   background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.6) 100%), url("${grimoireImg('TMAP00I0')}") 50% 50% / ${px(320, 'gc')} ${px(200, 'gc')} no-repeat, ${T.woodDark}; }
 /* Plus's diamond marks beside a word go; the pack marks nothing that way */
-${G} .px-c, ${G} .port-rowmark, ${G} .pick-mark, ${G} .px-qmark, ${G} .px-qtimed, ${G} .worntile, ${G} .px-profilegem, ${G} .px-gem,
+${G} .px-c, ${G} .port-rowmark, ${G} .pick-mark, ${G} .px-qmark, ${G} .worntile, ${G} .px-profilegem, ${G} .px-gem,
 ${G} .px-divider i, ${G} .px-term { visibility: hidden !important; }
 ${G} body { background: ${T.woodDark}; }
 ${G} .px-vignette, ${G} .px-stars, ${G} .px-star { display: none !important; }
@@ -1145,7 +1223,6 @@ ${G} .hud-vital .hud-fill { background: ${tube('Health')}, var(--v-body); }
 ${G} .hud-magicka .hud-fill { background: ${tube('Magicka')}, var(--v-body); }
 ${G} .hud-fatigue .hud-fill { background: ${tube('Fatigue')}, var(--v-body); }
 ${G} .hud-vital .hud-fill::after { width: min(1px, 100%); opacity: 0.5; }
-${G} .hud-vital .hud-chunk { display: none !important; }
 ${G} .hud-vlabel { padding-left: ${px(VIAL_CUT.cork + 2, 'gq')}; color: #fff3cf; letter-spacing: 0; text-transform: none; font-size: 12px;
   text-shadow: -1px 0 0 #120804, 1px 0 0 #120804, 0 -1px 0 #120804, 0 1px 0 #120804, 1px 2px 0 rgba(0,0,0,0.6); }
 ${G} .hud-num { color: #fffbe6; font-size: 12px; text-shadow: -1px 0 0 #120804, 1px 0 0 #120804, 0 -1px 0 #120804, 0 1px 0 #120804, 1px 2px 0 rgba(0,0,0,0.6); }
@@ -1159,12 +1236,6 @@ ${G} .hud-foe .hud-track, ${G} .hud-breath .hud-track { height: ${VIAL_H}; borde
 ${G} .hud-foe .hud-foetrack { width: min(360px, 50vw); height: ${VIAL_H}; }
 ${G} .hud-foe .hud-track { background: ${tube('Health', true)}, #1a0a0a; }
 ${G} .hud-foe .hud-fill { background: ${tube('Health')}, #8a1c18; }
-${G} .hud-foe .hud-chunk { display: none !important; }
-/* the foe's bar is the player's own glass, as thick as the player's vials - whichever face the foe bar is set to (the
-   blade picture stood twice as thick: Dudey, "the enemy hp bar should be scaled the same as the players hp bar in
-   thickness") */
-${G} .hud-foe.blade .hud-foeblade { display: none !important; }
-${G} .hud-foe.blade .hud-foetrack { display: block !important; }
 /* GRIM3: WHAT A BAR LOSES DRAINS AWAY IN THE GLASS (Dudey, on the fuse it replaced: "we need a different fitting effect
    thats not too much"): what a blow, a spell or a sprint took stays a moment as the vial's own liquid gone dark - the
    same glass, the same tube, darkened and dulled - and drains back to the liquid at the game's own pace (the held strip
@@ -1369,10 +1440,6 @@ ${G} .pack-shell .packcarry .px-fill.blood { background: linear-gradient(180deg,
    The front door's settings jumped when a group was pressed: Plus's ground canvas (hidden under the dress, but still
    1200 pixels tall in a 960-pixel frame) let the press scroll the whole menu up - it is out of the page here. */
 ${G} .px-ground { display: none !important; }
-/* the held map's Find me press goes ON THE DUNGEON'S SHEET (Dudey: "remove the find me button in dungeon 3d handdrawn map")
-   - and stays on the world's and the town's, left of Close (FINDME-SHEET, Mac: "the worldmap is also missing the find me
-   button next to close"): the rule took it off every sheet, the world map's with the dungeon's */
-${G} .hmroot[data-hm-sheet="automap"] .hmfindme { display: none !important; }
 /* THE PACK'S DOLL (Dudey: "box fonts leaving the box ... this cant happening"): a slot's word and a piece's name are
    written INSIDE the shelf box - kept off its frame by the frame's own width - wrapping between words, never run over
    the wood or cut at the edge */
@@ -1605,11 +1672,10 @@ ${meterCss(['.lv-sky', '.lv-foot'])}
   ${G} .lv-plate > .lv-countk { grid-column: 1; grid-row: 1; justify-self: end; margin-right: 6px !important; }
   ${G} .lv-plate > :is(.lv-hint, .lv-refuse) { grid-column: 1 / 3; grid-row: 2; justify-self: end; max-width: none; }
   ${G} .lv-plate > * { position: static !important; margin: 0 !important; transform: none !important; inset: auto !important; }
-  ${G} .lv-plate .lv-howto, ${G} .lv-plate .lv-hint:empty, ${G} .lv-plate .lv-refuse:empty { display: none; }
+  ${G} .lv-plate .lv-hint:empty, ${G} .lv-plate .lv-refuse:empty { display: none; }
   ${G} .lv-plate .lv-hint, ${G} .lv-plate .lv-refuse { max-width: 200px; font-size: 16px; }
   ${G} .lv-plate .lv-countk { font-size: 16px; color: ${T.red} !important; }
   ${G} .lv-choice { grid-column: 2; grid-row: 5; align-self: start; justify-self: stretch; z-index: 1; margin: ${pxs(3)} ${pxs(BOOK_SLICE.gutter - 6)} 0 ${pxs(BOOK_SLICE.outer - 3)}; padding: 0; gap: 0; }
-  ${G} .lv-choice .lv-ask { display: none; }
   ${G} .lv-choice .lv-pick { width: 100%; justify-content: center; align-items: center; gap: 6px; }
   ${G} .lv-choice .lv-pickname { width: auto; min-width: 190px; flex: 0 1 auto; }
   ${G} .lv-choice .lv-pickname .n { font-size: 32px !important; }
@@ -1624,7 +1690,7 @@ ${meterCss(['.lv-sky', '.lv-foot'])}
     margin: ${pxs(4)} calc(-1 * ${pxs(4)}) ${pxs(3)} calc(-1 * ${pxs(7)}); padding: ${pxs(1)} ${pxs(1)} ${pxs(1)} 0 !important;
     display: flex; flex-direction: column; ${bookPage('right', 'gs').replace(/;/g, ' !important;')} box-shadow: none !important;
     filter: drop-shadow(${pxs(1)} ${pxs(2)} 0 rgba(0,0,0,0.5)) drop-shadow(0 6px 14px rgba(0,0,0,0.45)); }
-  ${G} .lv-ribbonwrap::before { content: 'Skills'; display: block; text-align: center; font-family: ${GRIMOIRE_STACK}; font-size: 32px; color: ${T.red};
+  ${G} .lv-ribbonwrap::before { content: attr(data-grim-heading); display: block; text-align: center; font-family: ${GRIMOIRE_STACK}; font-size: 32px; color: ${T.red};
     padding-bottom: 6px; margin-bottom: 8px; ${RULE_UNDER} }
   ${G} .lv-ribbon { flex: 1 1 auto; min-height: 0; display: grid !important; grid-template-columns: 1fr; grid-auto-rows: min-content; align-content: space-evenly;
     column-gap: 22px; overflow-x: hidden !important; overflow-y: auto !important; mask-image: none !important; -webkit-mask-image: none !important; padding: 0 !important; }
@@ -1662,7 +1728,7 @@ ${G} .lv-figure { width: 100% !important; height: auto !important; aspect-ratio:
     grid-template-rows: auto repeat(8, minmax(0, 1fr)); align-content: stretch; justify-content: stretch; }
   ${G} .lv-stage > .lv-figure > .lv-star { align-items: center !important; padding-top: 4px !important; padding-bottom: 4px !important; }
 }
-${G} .lv-figure::before { content: 'Attributes'; display: block; text-align: center; font-family: ${GRIMOIRE_STACK}; font-size: 32px; color: ${T.red};
+${G} .lv-figure::before { content: attr(data-grim-heading); display: block; text-align: center; font-family: ${GRIMOIRE_STACK}; font-size: 32px; color: ${T.red};
   padding-bottom: 6px; margin-bottom: 8px; ${RULE_UNDER} }
 ${G} .lv-star { position: relative !important; left: auto !important; top: auto !important; transform: none !important;
   display: grid !important; grid-template-columns: 1fr auto 2.2em; align-items: baseline; gap: 0 10px; width: 100%;
@@ -1819,7 +1885,8 @@ ${G} .wizard .bigchoice .bigbtn, ${G} .wizard .bigchoice .bigbtn[data-grim-on] {
 ${G} .wizard .bigchoice .bigbtn .bigk { color: ${T.ink} !important; font-size: 32px !important; text-shadow: none !important; }
 ${G} .wizard .bigchoice .bigbtn .bign { color: ${T.inkSoft} !important; font-size: 16px !important; text-shadow: none !important; }
 ${G} .wizard .bigchoice .bigbtn:hover, ${G} .wizard .bigchoice .bigbtn:focus-visible,
-${G} .wizard .bigchoice .bigbtn:hover .bigk, ${G} .wizard .bigchoice .bigbtn:focus-visible .bigk { color: ${T.red} !important; outline: none !important; }
+${G} .wizard .bigchoice .bigbtn:hover .bigk, ${G} .wizard .bigchoice .bigbtn:focus-visible .bigk { color: ${T.red} !important; }
+${G} .wizard .bigchoice .bigbtn:not(.pad-focus):not(.plus-pad-hover):not(:focus-visible) { outline: none !important; }
 ${G} .wizard .bigchoice .bigbtn.on, ${G} body .wizard .stagebody .bigchoice .bigbtn.bigbtn.on.on[data-grim-on]:not(:hover):not(:focus-visible) { color: ${T.red} !important; box-shadow: inset 0 0 0 3px rgba(142,26,16,0.7), 4px 6px 14px rgba(0,0,0,0.55) !important; }
 ${G} .wizard .bigchoice .bigbtn.on .bigk, ${G} body .wizard .stagebody .bigchoice .bigbtn.on .bigk.bigk { color: ${T.red} !important; }
 /* the presses on the walk - the bar's, a card's, a stage's own - are plates on the desk; on a card, the card's ink */
@@ -1829,7 +1896,8 @@ ${G} .wizard :is(.actionbar, .choose .acts, .skillpane .acts) .act, ${G} .wizard
   padding: 8px 22px !important; min-height: 40px !important; box-shadow: none !important; filter: none !important; translate: none !important; }
 ${G} .wizard :is(.actionbar, .choose .acts, .skillpane .acts) .act.primary { border-color: ${T.yellowDeep} !important; color: ${T.yellow} !important; }
 ${G} .wizard :is(.actionbar, .choose .acts, .skillpane .acts) .act:hover:not(:disabled), ${G} .wizard :is(.actionbar, .choose .acts, .skillpane .acts) .act:focus-visible {
-  background: rgba(70,42,18,0.85) !important; border-color: ${T.cream} !important; color: #fff6dc !important; outline: none !important; }
+  background: rgba(70,42,18,0.85) !important; border-color: ${T.cream} !important; color: #fff6dc !important; }
+${G} .wizard :is(.actionbar, .choose .acts, .skillpane .acts) .act:not(.pad-focus):not(.plus-pad-hover):not(:focus-visible) { outline: none !important; }
 ${G} .wizard :is(.actionbar, .choose .acts, .skillpane .acts) .act:disabled { opacity: 0.45 !important; }
 ${G} .wizard :is(.actionbar, .choose .acts, .skillpane .acts) .act.primary:disabled { opacity: 0.85 !important; }   /* AUDIT UICALM-FIRM1 L3 M5: a way on that waits reads ("18 left to spend") */
 ${G} .wizard .actionbar { background: rgba(20,12,5,0.72) !important; border-top: 2px solid rgba(239,220,174,0.16) !important; }
@@ -1837,7 +1905,8 @@ ${G} .wizard .dcard .acts .act, ${G} .wizard .dcard .acts .act[data-grim-on] { b
   border-image: none !important; color: ${T.ink} !important; text-decoration: none !important; text-shadow: none !important;
   font-size: 16px !important; padding: 6px 14px !important; min-height: 0 !important; box-shadow: none !important; filter: none !important; translate: none !important; }
 ${G} .wizard .dcard .acts .act.primary { border-color: ${T.red} !important; color: ${T.red} !important; }
-${G} .wizard .dcard .acts .act:hover, ${G} .wizard .dcard .acts .act:focus-visible { background: rgba(142,26,16,0.1) !important; color: ${T.redHi} !important; outline: none !important; }
+${G} .wizard .dcard .acts .act:hover, ${G} .wizard .dcard .acts .act:focus-visible { background: rgba(142,26,16,0.1) !important; color: ${T.redHi} !important; }
+${G} .wizard .dcard .acts .act:not(.pad-focus):not(.plus-pad-hover):not(:focus-visible) { outline: none !important; }
 ${G} .wizard .dcard p { text-shadow: none !important; }
 /* the name: a line of the page to write on, and Suggest one a plate under it */
 ${G} .wizard .choose .namebox { background: ${PAGE} !important; color: ${T.ink} !important; font-size: 32px !important; text-shadow: none !important;
@@ -1875,7 +1944,8 @@ ${G} .wizard .prov.on { fill: rgba(142,26,16,0.5); stroke: ${T.goldLeaf}; stroke
 ${G} .wizard .prov.inert { fill: rgba(0,0,0,0.28); stroke: rgba(239,220,174,0.2); }
 ${G} .wizard .maplabel { background: ${PAGE} !important; color: ${T.ink} !important; font-size: 16px !important; line-height: 18px !important;
   border: 1px solid ${T.outline} !important; text-shadow: none !important; text-decoration: none !important; box-shadow: 0 2px 0 rgba(0,0,0,0.5) !important; }
-${G} .wizard .maplabel.hot, ${G} .wizard .maplabel:hover, ${G} .wizard .maplabel:focus-visible { color: ${T.red} !important; outline: none !important; }
+${G} .wizard .maplabel.hot, ${G} .wizard .maplabel:hover, ${G} .wizard .maplabel:focus-visible { color: ${T.red} !important; }
+${G} .wizard .maplabel:not(.pad-focus):not(.plus-pad-hover):not(:focus-visible) { outline: none !important; }
 ${G} .wizard .maplabel.on { background: ${T.red} !important; color: ${T.cream} !important; }
 ${G} .wizard .maplabel.inert { background: none !important; border: 0 !important; box-shadow: none !important; color: rgba(239,220,174,0.55) !important; font-style: normal; }
 /* UI-CALM II: THE SETTINGS LIST ON THE DESK - every option one line of the wood, a Features row no longer a plate of
@@ -1960,10 +2030,10 @@ ${G} .px-home.px-title:not(.px-over) .px-menu:not([data-level="top"]) .doorbtn {
    painted book, each page a 9-slice of the painting (its corners as painted, its edges and the gutter's curve drawn
    along the page), so it keeps the painting's depth and never deforms, whatever the window holds: it is always
    exactly the board's room, and each page scrolls within itself. */
-${G} .px-win:has(> .px-body > .px-journal) { background: ${WOOD(0.14)} !important; border: 0 !important; border-image: none !important; outline: none !important;
+${G} .px-win:has(> .px-body .px-journal), ${G} .px-win:has(> .px-body .bst-pane) { background: ${WOOD(0.14)} !important; border: 0 !important; border-image: none !important; outline: none !important;
   box-shadow: 0 0 0 ${px(1)} #0c0603, inset ${px(1)} ${px(1)} 0 0 rgba(255,214,150,0.24), inset calc(-1 * ${px(1)}) calc(-1 * ${px(1)}) 0 0 rgba(0,0,0,0.55),
     inset 0 0 0 ${px(2)} rgba(0,0,0,0.12), 0 14px 30px rgba(0,0,0,0.6) !important; }
-${G} .px-win:has(> .px-body > .px-journal) > .px-body { padding: 0 ${px(4)} ${px(4)} !important; overflow: visible !important; background: none !important;
+${G} .px-win:has(> .px-body .px-journal) > .px-body, ${G} .px-win:has(> .px-body .bst-pane) > .px-body { padding: 0 ${px(4)} ${px(4)} !important; overflow: visible !important; background: none !important;
   display: flex; flex-direction: column; position: relative; z-index: 1; min-height: 0; border: 0 !important; box-shadow: none !important; }
 ${G} .px-journal { gap: 0; position: relative; flex: 1 1 auto; min-height: 0 !important; height: auto; background: none; border: 0; padding: 0;
   filter: drop-shadow(${px(1)} ${px(2)} 0 rgba(0,0,0,0.5)) drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
@@ -1981,13 +2051,15 @@ ${G} .px-journal .px-qrow { color: ${T.ink}; min-width: 0; }
 ${G} .px-journal .px-qrail .px-qrow { overflow-wrap: anywhere; } ${G} .px-journal .px-qrail .sb-cost { flex: 0 0 auto; padding-left: ${px(2)}; }
 ${G} .px-journal .px-qrow.on { color: ${T.red}; background: rgba(142,26,16,0.1); }
 /* the tabs: the pack's plates in a row across the top of the board */
-${G} .px-win:has(> .px-body > .px-journal) > .px-tabs { background: none !important; border: 0 !important; box-shadow: none !important;
-  padding: ${px(3)} ${px(4)} 0 !important; gap: ${px(1)} !important; justify-content: center; align-items: flex-end; flex-wrap: nowrap;
+${G} .px-win:has(> .px-body .px-journal) > .px-tabs, ${G} .px-win:has(> .px-body .bst-pane) > .px-tabs { background: none !important; border: 0 !important; box-shadow: none !important;
+  padding: ${px(3)} ${px(4)} 0 !important; gap: ${px(1)} !important; justify-content: flex-start; align-items: flex-end; flex-wrap: nowrap;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; max-width: 100%; box-sizing: border-box;
   position: relative; z-index: 2; margin-bottom: calc(-1 * ${px(2)}); }
-${G} .px-win:has(> .px-body > .px-journal) > .px-tabs button { min-height: 0; margin: 0; padding: ${px(1, 'gk')} ${px(10, 'gk')} 0 !important; flex: 0 1 ${px(46)};
+${G} .px-win:has(> .px-body .px-journal) > .px-tabs button, ${G} .px-win:has(> .px-body .bst-pane) > .px-tabs button { min-height: 0; margin: 0; padding: ${px(1, 'gk')} ${px(10, 'gk')} 0 !important; flex: 0 0 auto; white-space: nowrap;
   font-size: 16px; line-height: 20px; letter-spacing: 0; text-indent: 0; text-transform: none; justify-content: center; ${TAB_CSS} transition: none; }
-${G} .px-win:has(> .px-body > .px-journal) > .px-tabs button:hover:not(.on), ${G} .px-win:has(> .px-body > .px-journal) > .px-tabs button:focus-visible:not(.on) { ${TAB_HOVER} }
-${G} .px-win:has(> .px-body > .px-journal) > .px-tabs button.on { ${TAB_ON_CSS} }
+${G} .px-win:has(> .px-body .px-journal) > .px-tabs button:hover:not(.on), ${G} .px-win:has(> .px-body .px-journal) > .px-tabs button:focus-visible:not(.on),
+${G} .px-win:has(> .px-body .bst-pane) > .px-tabs button:hover:not(.on), ${G} .px-win:has(> .px-body .bst-pane) > .px-tabs button:focus-visible:not(.on) { ${TAB_HOVER} }
+${G} .px-win:has(> .px-body .px-journal) > .px-tabs button.on, ${G} .px-win:has(> .px-body .bst-pane) > .px-tabs button.on { ${TAB_ON_CSS} }
 @media (max-width: 480px) {
   ${G} .px-journal > .px-qrail { flex: 0 0 auto; max-height: 32%; }
 }
@@ -2208,18 +2280,17 @@ ${G}[data-grim-vitals="upright"] .hud-fatigue .hud-fill { background: ${v('vialF
 ${G}[data-grim-vitals="upright"] .hud-vlabel, ${G}[data-grim-vitals="upright"] .hud-num { display: none; }
 ${G}[data-grim-vitals="upright"] .hud-vital.low .hud-track { animation: grim-vlow-up 0.9s steps(1, end) infinite; }
 @keyframes grim-vlow-up { 0% { filter: drop-shadow(0 0 3px #ff2a14) drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)); } 50% { filter: drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)); } }
+@media (prefers-reduced-motion: reduce) {
+  ${G}[data-grim-vitals="upright"] .hud-vital.low .hud-track { animation: none; filter: drop-shadow(0 0 3px #ff2a14); }
+  ${G} [data-grim-unroll="open"], ${G} [data-grim-unroll="closing"], ${G} [data-grim-unroll="open"] > :not(.grim-rod), ${G} [data-grim-unroll="closing"] > :not(.grim-rod), ${G} .grim-rod { animation: none !important; }
+}
 /* the quick block (its caption, the mode word, and the status tiles) steps right of the vials */
 ${G}[data-grim-vitals="upright"] .hud-quick { left: calc(24px + 112px * var(--hud-scale, 1) + env(safe-area-inset-left, 0px)); }
 /* the Renown row keeps its place under the hotbar, the width of the hotbar now the vials have gone to the corner */
 ${G}[data-grim-vitals="upright"] .hud-renown { width: calc(2 * min(190px, 23vw) + 16px); }
 
-/* ── FOE-PLATE / VIAL-LONG (2026-10-11: "change the monster and bosses hp bar iam not sold that it look good enough yet
-   iam also not a fan of the animation when it loses hp (same for the other bars) ... and when i use alt + u and try to make
-   the bar smaller and larger and longer it bugs out") ──────────────────────────────────────────────────────────────────
-   NO DRAIN. What a blow takes is gone at once, as Daggerfall's own bars drop - the darkened liquid that held where the bar
-   was and drained after it is not drawn on any bar (yours, a foe's, a boss's); the low-health pulse stands. */
-${G} :is(.hud-vital, .hud-foe, .hud-breath) .hud-ghost, ${G} .hud-chunk, ${G} .wb-boss-ghost { display: none !important; }
-${G} .wb-boss-fill { transition: none !important; }
+/* ── FOE-PLATE / VIAL-LONG ────────────────────────────────────────────────────────────────────────────────────────────
+   barLoss enabled (Decision #5): damaged liquid drains away at the game's own pace across player, foe, and boss vials. */
 /* THE FOE'S BAR: nothing behind it (a board under it only hid the world - "nothing like this please"), no thicker than
    your own vials: the foe's name in Daggerfall's yellow over the pack's red vial DRAWN OUT - the vial's own head, its
    glass and its own foot at the track's end (longVial), so the bar is the vial at ANY length: the editor's length handle
@@ -2349,7 +2420,6 @@ ${G} .shell .detail > :is(.dcard, .card) code { display: inline-block; backgroun
    rows scrolled through 47 pixels. The sentence is the intro's own law, said in the card above it (enhancedControls.js
    ctl-intro-law), so the stuck head keeps what must stay in reach - Primary, Defaults and Confirm, and the line a
    Confirm owes when it owes one - and a question about a key (ctl-asking) still stands in it whole. */
-${G} .ctl-head:not(.ctl-asking) > p.meta { display: none !important; }
 ${G} .ctl-head:not(.ctl-asking) { padding: ${px(1)} ${px(3)} !important; }
 ${G} .ctl-head:not(.ctl-asking) .acts { flex-wrap: nowrap !important; justify-content: center; gap: ${px(4)} !important; margin: 0 !important; }
 ${G} .ctl-head:not(.ctl-asking) .acts .act { min-height: 0 !important; padding-top: 1px !important; padding-bottom: 1px !important; line-height: 20px; }
@@ -2374,13 +2444,50 @@ ${['Health', 'Magicka', 'Fatigue'].map((k) => { const sel = (x) => `${G}[data-gr
     return `${sel('.hud-track')} { width: calc(${px(86, 'gq')} * var(--hml-g, 1) * var(--hml-b, 1)) !important; container-type: inline-size;
   background: ${longUp(k, true)}, #120a06; }
 ${sel('.hud-fill')} { background: ${longUp(k)}, var(--v-body); }`; }).join('\n')}
+${(() => { const ctx = parityCtx(); return `${grimoireHudParityCss(ctx)}\n${grimoireCoreParityCss(ctx)}\n${grimoireDffParityCss(ctx)}`; })()}
 `;
 }
 
-/** The dress's whole static sheet: the face, the kit and the rosters. */
-export const grimoireKitCss = () => snapCss(`${faceCss()}\n${kitCss()}\n${rosterCss()}`);
-/** Every whole-pixel font size in a sheet moved to the face's grid (the kit's own, so it obeys its own law). */
+/** The dress's whole static sheet: the face, the kit, the rosters, and the modular parity extensions. */
+const parityCtx = () => ({ G, T, px, pxs, pk, v, SB, INK_MARK, WOOD_MARK });
+export const grimoireKitCss = () => {
+  const base = `${faceCss()}\n${kitCss()}\n${rosterCss()}`;
+  return `${base}\n${snapOverridesCss(base)}`;
+};
+/** Every whole-pixel font size in a sheet moved to the face's grid (for Alagard grid mode only). */
 export const snapCss = (css) => css.replace(/font-size:\s*([\d.]+)px/g, (m, n) => `font-size: ${snapSize(+n)}px`);
+/** Extract only font-size declarations whose snapped value differs, scoped to `[data-grim-grid="on"]`. */
+function snapOverridesCss(css) {
+  const text = String(css).replace(/\/\*[\s\S]*?\*\//g, '');
+  let out = '', i = 0;
+  while (i < text.length) {
+    const open = text.indexOf('{', i);
+    if (open < 0) break;
+    const prelude = text.slice(i, open).trim();
+    let depth = 1, j = open + 1;
+    while (j < text.length && depth) { if (text[j] === '{') depth++; else if (text[j] === '}') depth--; j++; }
+    const inner = text.slice(open + 1, j - 1);
+    i = j;
+    if (/^@(media|supports|container|layer)\b/.test(prelude)) {
+      const kept = snapOverridesCss(inner);
+      if (kept) out += `${prelude} {\n${kept}}\n`;
+      continue;
+    }
+    if (prelude.startsWith('@') || /data-grim-grid/.test(prelude)) continue;
+    const snaps = [];
+    for (const d of decls(inner)) {
+      if (d.prop !== 'font-size') continue;
+      const imp = important(d.value), m = /^([\d.]+)px$/.exec(bare(d.value));
+      if (!m) continue;
+      const s = snapSize(+m[1]);
+      if (s !== +m[1]) snaps.push(`font-size: ${s}px${imp}`);
+    }
+    if (!snaps.length) continue;
+    const sels = splitSelectors(prelude).map((s) => (s.startsWith(G) ? `${G}[data-grim-grid="on"]${s.slice(G.length)}` : `${G}[data-grim-grid="on"] ${s}`));
+    out += `${sels.join(', ')} { ${snaps.join('; ')} }\n`;
+  }
+  return out;
+}
 /** HUD-CLASS: the sheet evaluated once, as the dress lays it - the text the audit of the game's sheets reads
  *  (test/ui/naval/hudclass_sheets.test.js: a sheet whose selectors are built where it is laid is read only as an export). Pure:
  *  the card's choices are the root's attributes, never a rebuild. */
@@ -2396,11 +2503,37 @@ const readable = (style) => {
   if (t.includes(FRAME_CSS)) t = t.replace(FRAME_CSS, '');
   return t;
 };
-const _said = new WeakMap();   // a <style> -> { len, ink }
-let _observer = null, _poll = null;
+const TEXT_FONT_ID = 'dfo-text-font';
+const LIVE_HUD_SKIP = '.hud, #enhanced-hitnums, .dfnames, .wplaque, #fps-counter, .hudmid, .hudstatus, .etl-layer, .pickfeed, .lootbanner-stack, .qtrack, .qherald-live, .wb-boss-bar, .dfnaval-hud, .sg-hud, .dftouch-layer, #hud-layout-handles, .notice-stack, .inv-tip.hud-tip, .hb, .hb-droplayer, #travel-view, #c';
+const GRIM_ROOT_ATTRS = ['plusDress', 'grimPages', 'grimBackdrop', 'grimVitals', 'grimSpellbook', 'grimDial', 'grimDialArt', 'grimDialFace', 'grimArt', 'grimGp', 'grimGrid'];
+const GRIM_NODE_ATTRS = ['data-grim', 'data-grim-on', 'data-grim-desk', 'data-grim-exit', 'data-grim-cancel', 'data-grim-unroll'];
 
-/** Lay the dress's sheets on a page (idempotent): the face and kit, the ink of every enhanced sheet on it, and a watch
- *  that inks each sheet injected after (and keeps the dress's two sheets last). */
+function fnv1aHash(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+function isGrimStyleNode(el) {
+  return !!el && (el.id === GRIM_KIT_ID || el.id === GRIM_INK_ID || el.id === TEXT_FONT_ID || el.dataset?.grimInk != null);
+}
+function placeBeforeTextFont(head, nodes) {
+  const anchor = head.querySelector?.(`#${TEXT_FONT_ID}`) ?? null;
+  if (anchor) {
+    for (const n of nodes) if (n && n.nextElementSibling !== anchor) head.insertBefore(n, anchor);
+  } else {
+    for (const n of nodes) if (n && n.parentElement !== head) head.append(n);
+  }
+}
+
+const _said = new WeakMap();   // a <style> -> { hash, ink, el }
+let _inkSeq = 0;
+let _observer = null, _headObserver = null, _rootObserver = null;
+
+/** Lay the dress's sheets on a page (idempotent): the face and kit, the ink of every enhanced sheet on it, and watches
+ *  that ink each sheet injected/edited after (keeping Grimoire sheets before #dfo-text-font). */
 export function mountGrimoireDress(doc = globalThis.document) {
   if (!doc?.head) return false;
   const root = doc.documentElement;
@@ -2410,37 +2543,92 @@ export function mountGrimoireDress(doc = globalThis.document) {
   root.dataset.grimVitals = grimoireVitals();
   root.dataset.grimSpellbook = grimoireSpellbook();
   root.dataset.grimDial = grimoireDial();   // DIAL-PACK
+  syncGrimoireGrid(doc);
   let kit = doc.getElementById(GRIM_KIT_ID);
   if (!kit) { kit = doc.createElement('style'); kit.id = GRIM_KIT_ID; kit.textContent = GRIMOIRE_KIT_CSS; }
   let ink = doc.getElementById(GRIM_INK_ID);
   if (!ink) { ink = doc.createElement('style'); ink.id = GRIM_INK_ID; }
   const reink = () => {
-    let changed = false;
+    const styles = [...doc.querySelectorAll('style')].filter((s) => !isGrimStyleNode(s));
+    const liveKeys = new Set();
+    const coreChunks = [];
+    const dynEls = [];
+    let coreChanged = false;
     // INK-VARS: every sheet's own colours learned first, so a var one sheet defines and another names is read
-    for (const s of doc.querySelectorAll('style')) if (s !== kit && s !== ink && _said.get(s)?.len !== (s.textContent ?? '').length) learnSheetVars(readable(s));
-    for (const s of doc.querySelectorAll('style')) {
-      if (s === kit || s === ink) continue;
-      const len = (s.textContent ?? '').length;
-      const was = _said.get(s);
-      if (was && was.len === len) continue;
-      _said.set(s, { len, ink: inkCss(readable(s)) });
-      changed = true;
+    for (const s of styles) {
+      const txt = readable(s);
+      const hash = fnv1aHash(txt);
+      if (_said.get(s)?.hash !== hash) learnSheetVars(txt);
     }
-    if (changed || !ink.textContent) ink.textContent = [...doc.querySelectorAll('style')].map((s) => _said.get(s)?.ink ?? '').join('\n');
-    // the dress's two sheets stand last, so at equal weight they win
-    if (doc.head.lastElementChild !== ink || ink.previousElementSibling !== kit) doc.head.append(kit, ink);
+    for (const s of styles) {
+      const txt = readable(s);
+      const hash = fnv1aHash(txt);
+      const isCore = s.parentElement === doc.head && !s.dataset?.grimDyn;
+      let rec = _said.get(s);
+      if (!rec || rec.hash !== hash) {
+        const inked = inkCss(txt);
+        rec = { hash, ink: inked, el: rec?.el ?? null, key: rec?.key ?? String(++_inkSeq) };
+        if (!isCore) {
+          if (!rec.el) {
+            rec.el = doc.createElement('style');
+            rec.el.dataset.grimInk = rec.key;
+          }
+          rec.el.textContent = inked;
+        } else {
+          coreChanged = true;
+        }
+        _said.set(s, rec);
+      }
+      if (isCore) {
+        coreChunks.push(rec.ink);
+      } else if (rec.el) {
+        liveKeys.add(rec.key);
+        dynEls.push(rec.el);
+      }
+    }
+    for (const stale of doc.head.querySelectorAll?.('style[data-grim-ink]') ?? []) {
+      if (!liveKeys.has(stale.dataset.grimInk)) stale.remove();
+    }
+    if (coreChanged || !ink.textContent) ink.textContent = coreChunks.join('\n');
+    const ordered = [kit, ink, ...dynEls];
+    placeBeforeTextFont(doc.head, ordered);
+    // Keep kit/ink just before #dfo-text-font (or last when #dfo-text-font is absent)
+    const anchor = doc.head.querySelector?.(`#${TEXT_FONT_ID}`) ?? null;
+    if (!anchor && doc.head.lastElementChild !== ordered[ordered.length - 1]) {
+      doc.head.append(...ordered);
+    }
   };
   reink();
   if (doc.body) markGrimoireSurfaces(doc.body);
   const MO = doc.defaultView?.MutationObserver ?? globalThis.MutationObserver;
+  if (!_headObserver && typeof MO === 'function') {
+    _headObserver = new MO((recs) => {
+      let dirty = false;
+      for (const r of recs) {
+        if (r.type === 'characterData') {
+          const parent = r.target?.parentElement;
+          if (parent?.nodeName === 'STYLE' && !isGrimStyleNode(parent)) dirty = true;
+          continue;
+        }
+        for (const n of [...(r.addedNodes ?? []), ...(r.removedNodes ?? [])]) {
+          if (n?.nodeName === 'STYLE' && !isGrimStyleNode(n)) dirty = true;
+        }
+      }
+      if (dirty) reink();
+    });
+    _headObserver.observe(doc.head, { childList: true, subtree: true, characterData: true });
+  }
+  if (!_rootObserver && typeof MO === 'function' && root) {
+    _rootObserver = new MO(() => syncGrimoireGrid(doc));
+    _rootObserver.observe(root, { attributes: true, attributeFilter: ['lang', 'data-text-font'] });
+  }
   if (!_observer && typeof MO === 'function') {
     // THE MARKS ARE STAMPED AS A SURFACE LANDS, before it paints (an observer runs before the frame does): every overlay
-    // the page adds is watched whole - its own re-renders included - and the HUD alone is not, whose words change
-    // every frame and which holds no page.
+    // the page adds is watched whole - its own re-renders included - and live combat/HUD overlays are skipped.
     const watched = new WeakSet();
     const land = (n) => { markGrimoireSurfaces(n); markGrimoireUnroll(n); markGrimoireSpellbook(n); markGrimoireBook(n); };
     const watch = (n) => {
-      if (n.nodeType !== 1 || watched.has(n) || n.classList?.contains('hud')) return;
+      if (n.nodeType !== 1 || watched.has(n) || n.matches?.(LIVE_HUD_SKIP)) return;
       watched.add(n);
       land(n);
       _observer.observe(n, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
@@ -2455,30 +2643,55 @@ export function mountGrimoireDress(doc = globalThis.document) {
       if (!drawn) for (const [n, from] of gone) rollUpGrimoireScroll(n, doc, from);
       if (gone.length) bookClosedCheck();
       for (const r of recs) {
-        if (r.type === 'attributes') { if (r.target.nodeType === 1) { markGrimoireSurfaces(r.target); markGrimoireUnroll(r.target); } continue; }
+        if (r.type === 'attributes') {
+          if (r.target.nodeType === 1) {
+            if (r.target.matches?.('.px-setwrap .detail') && !r.target.classList?.contains('open')) {
+              delete r.target.dataset.grimUnroll;
+              for (const rod of r.target.querySelectorAll?.(':scope > .grim-rod') ?? []) rod.remove();
+            }
+            markGrimoireSurfaces(r.target);
+            markGrimoireUnroll(r.target);
+          }
+          continue;
+        }
         for (const n of r.addedNodes) {
-          if (n.nodeName === 'STYLE') { if (n !== kit && n !== ink) sheets = true; continue; }
+          if (n.nodeName === 'STYLE') { if (!isGrimStyleNode(n)) sheets = true; continue; }
           if (n.nodeType !== 1 || n.classList?.contains('grim-rod') || n.classList?.contains('grim-sbarrow')) continue;
           if (r.target === doc.body || r.target === doc.documentElement) watch(n); else land(n);
         }
       }
       if (sheets) reink();
     });
-    _observer.observe(doc.head, { childList: true });
     if (doc.body) { _observer.observe(doc.body, { childList: true }); for (const n of doc.body.children) watch(n); }
-    // a sheet whose text is rewritten in place (a few windows re-say theirs as they open) is caught on the next beat
-    _poll = setInterval(reink, 2000);
   }
   buildGrimoireArt(doc);
+  if (root.dataset.grimSpellbook === 'pack') ensureGrimoirePackArt(doc, 'spbk');
+  if (root.dataset.grimDial === 'pack') ensureGrimoirePackArt(doc, 'dial');
   return true;
 }
-/** Take the dress off a page (the Plus colours show again at once). */
+/** Take the dress off a page cleanly (every attribute, sheet, observer, stamped mark, and injected node removed). */
 export function unmountGrimoireDress(doc = globalThis.document) {
   const root = doc?.documentElement;
-  if (root?.dataset) { delete root.dataset.plusDress; delete root.dataset.grimPages; delete root.dataset.grimBackdrop; delete root.dataset.grimVitals; delete root.dataset.grimSpellbook; }
+  if (root?.dataset) {
+    for (const k of GRIM_ROOT_ATTRS) delete root.dataset[k];
+  }
   _observer?.disconnect(); _observer = null;
-  if (_poll) clearInterval(_poll); _poll = null;
-  doc?.getElementById?.(GRIM_KIT_ID)?.remove(); doc?.getElementById?.(GRIM_INK_ID)?.remove();
+  _headObserver?.disconnect(); _headObserver = null;
+  _rootObserver?.disconnect(); _rootObserver = null;
+  _scrollRO?.disconnect?.(); _scrollRO = null;
+  SHEET_VARS.clear();
+  _book = null;
+  unlayGrimoireGrid(doc);
+  doc?.getElementById?.(GRIM_KIT_ID)?.remove();
+  doc?.getElementById?.(GRIM_INK_ID)?.remove();
+  for (const s of [...(doc?.querySelectorAll?.('style[data-grim-ink]') ?? [])]) s.remove();
+  if (doc?.body) {
+    const attrSel = GRIM_NODE_ATTRS.map((a) => `[${a}]`).join(', ');
+    for (const el of doc.body.querySelectorAll?.(attrSel) ?? []) {
+      for (const a of GRIM_NODE_ATTRS) el.removeAttribute?.(a);
+    }
+    for (const n of doc.body.querySelectorAll?.('.grim-sbarrow, .grim-rod, [data-grim-ghost]') ?? []) n.remove();
+  }
 }
 /** Choose the dress ('grimoire' or 'none'): stored, and worn or taken off at once. */
 export function setPlusDress(id, doc = globalThis.document) {
@@ -2487,7 +2700,7 @@ export function setPlusDress(id, doc = globalThis.document) {
   if (doc?.documentElement) { if (want === GRIMOIRE_DRESS) mountGrimoireDress(doc); else unmountGrimoireDress(doc); }
   return want;
 }
-/** The card's two choices, worn at once. */
+/** The card's choices, worn at once. */
 export function setGrimoirePages(id, doc = globalThis.document) {
   if (!Object.hasOwn(GRIMOIRE_PAGES, id)) return false;
   setPref('grimoirePages', id);
@@ -2504,12 +2717,14 @@ export function setGrimoireDial(id, doc = globalThis.document) {
   if (!Object.hasOwn(GRIMOIRE_DIALS, id)) return false;
   setPref('grimoireDial', id);
   if (doc?.documentElement?.dataset) doc.documentElement.dataset.grimDial = id;
+  if (id === 'pack') ensureGrimoirePackArt(doc, 'dial');
   return true;
 }
 export function setGrimoireSpellbook(id, doc = globalThis.document) {
   if (!Object.hasOwn(GRIMOIRE_SPELLBOOKS, id)) return false;
   setPref('grimoireSpellbook', id);
   if (doc?.documentElement?.dataset) doc.documentElement.dataset.grimSpellbook = id;
+  if (id === 'pack') ensureGrimoirePackArt(doc, 'spbk');
   return true;
 }
 export function setGrimoireBackdrop(id, doc = globalThis.document) {
