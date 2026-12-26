@@ -382,7 +382,7 @@ test('CSA-J (the audit): OnPostFastTravel - the arrival puts the time scale back
   s.rt.OnPostFastTravel();
   assert.deepEqual(s.out.timeScales, [1]);
   assert.deepEqual(s.out.mid, [], 'ResetTimeScale(message: false)');
-  assert.match(src('scenes/world.js'), /if \(warmAshesOn\(\)\) warmAshesPostTravel\(\);[^\n]*\n\s+if \(csaRuntime\) csaCall\(\(\) => csaRuntime\.OnPostFastTravel\(\)\);/, 'the post-travel event, beside Warm Ashes\' subscriber');
+  assert.match(src('scenes/world.js'), /if \(warmAshesOn\(\) && !interruptedEventType\) warmAshesPostTravel\(\);[^\n]*\n\s+if \(csaRuntime\) csaCall\(\(\) => csaRuntime\.OnPostFastTravel\(\)\);/, 'the post-travel event, beside Warm Ashes\' subscriber');
 });
 
 test('CSA-J (the audit): the hosts - the Transport press leaves the helm before the street\'s window opens; a death or a collapse in a building or underground reaches OnPlayerDeath; the oars\' fatigue is the mode\'s own door; the helm\'s axes indoors are the mode\'s and never gated by paralysis', () => {

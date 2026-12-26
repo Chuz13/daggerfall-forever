@@ -512,7 +512,7 @@ export function reconstituteAscendedGod(entity, options = {}) {
 
   if (Array.isArray(entity.activeEffects)) {
     for (const eff of entity.activeEffects) {
-      if (eff && NEGATIVE_REBIRTH_EFFECT_KINDS.has(eff.kind)) {
+      if (eff && NEGATIVE_REBIRTH_EFFECT_KINDS.has(eff.kind) && !eff.infection) {
         eff.ended = true;
       }
     }
@@ -551,4 +551,106 @@ export function reconstituteAscendedGod(entity, options = {}) {
     faithRemaining: entity.apotheosis.faith,
     hostResult,
   };
+}
+
+/**
+ * Shifts all Apotheosis day/minute timestamps forward by `deltaMinutes` (default 43200 = 30 days)
+ * strictly BEFORE `playerTicker.advance(43200)` during God-Lich reconstitution so the 30-day
+ * slumber neither triggers retroactive Mythic Decay nor expires active edicts, sieges, truces,
+ * petitions, communion buffs, road blessings, or divine wars.
+ * Anchors null `lastFaithDecayDay` / `lastPantheonTickDay` to `beforeDay` before adding `deltaDays`.
+ * @param {any} entity
+ * @param {number} beforeMinutes
+ * @param {number} [deltaMinutes=43200]
+ * @returns {boolean}
+ */
+export function shiftApotheosisTimersForLichRespawn(entity, beforeMinutes, deltaMinutes = 43200) {
+  const apo = entity?.apotheosis;
+  if (!apo || typeof apo !== 'object') return false;
+  const mins = Number(deltaMinutes);
+  if (!Number.isFinite(mins) || mins <= 0) return false;
+  const beforeMin = Number.isFinite(Number(beforeMinutes)) ? Math.floor(Number(beforeMinutes)) : 0;
+  const beforeDay = Math.floor(beforeMin / 1440);
+  const deltaDays = Math.floor(mins / 1440);
+
+  /** @param {any} obj @param {string} key */
+  const shiftMin = (obj, key) => {
+    if (obj && typeof obj === 'object' && Number.isFinite(obj[key]) && obj[key] > 0) {
+      obj[key] += mins;
+    }
+  };
+  /** @param {any} obj @param {string} key @param {boolean} [anchorIfNull] */
+  const shiftDay = (obj, key, anchorIfNull = false) => {
+    if (!obj || typeof obj !== 'object') return;
+    if (Number.isFinite(obj[key])) {
+      obj[key] += deltaDays;
+    } else if (anchorIfNull && obj[key] == null) {
+      obj[key] = beforeDay + deltaDays;
+    }
+  };
+
+  // Top-level Apotheosis timestamps
+  shiftDay(apo, 'lastFaithDecayDay', true);
+  shiftDay(apo, 'lastFaithGainDay', false);
+  shiftDay(apo, 'witnessMiracleDay', false);
+  shiftDay(apo, 'donationFaithDay', false);
+  shiftMin(apo, 'lastPortfolioSwitchMinutes');
+
+  // Timed buffs
+  shiftMin(apo.communionBuff, 'startedAtMinutes');
+  shiftMin(apo.communionBuff, 'expiresAtMinutes');
+  shiftMin(apo.roadBlessing, 'grantedAtMinutes');
+  shiftMin(apo.roadBlessing, 'expiresAtMinutes');
+
+  // Pantheon diplomacy & wars
+  const pantheon = apo.pantheon;
+  if (pantheon && typeof pantheon === 'object') {
+    shiftDay(pantheon, 'lastPantheonTickDay', true);
+    if (pantheon.deities && typeof pantheon.deities === 'object') {
+      for (const entry of Object.values(pantheon.deities)) {
+        shiftMin(entry, 'graceUntilMinutes');
+        shiftMin(entry, 'truceUntilMinutes');
+        shiftDay(entry, 'lastOfferingDay', false);
+      }
+    }
+    if (Array.isArray(pantheon.activeGodWars)) {
+      for (const war of pantheon.activeGodWars) {
+        shiftDay(war, 'startedDay', false);
+        shiftDay(war, 'expiresDay', false);
+      }
+    }
+  }
+
+  // Cult sites, sieges, edicts, petitions & skirmish cooldowns
+  const cult = apo.cult;
+  if (cult && typeof cult === 'object') {
+    shiftDay(cult, 'lastSiegeStartedDay', false);
+    shiftDay(cult, 'preachDay', false);
+    shiftMin(cult, 'lastPetitionAtMinutes');
+    shiftMin(cult, 'lastChampionHuntMinutes');
+    shiftMin(cult, 'lastWarSkirmishMinutes');
+    if (cult.petition && typeof cult.petition === 'object') {
+      shiftMin(cult.petition, 'createdAtMinutes');
+      shiftMin(cult.petition, 'expiresAtMinutes');
+    }
+    if (cult.edicts && typeof cult.edicts === 'object') {
+      for (const edict of Object.values(cult.edicts)) {
+        shiftDay(edict, 'issuedDay', false);
+        shiftMin(edict, 'issuedAtMinutes');
+        shiftMin(edict, 'expiresAtMinutes');
+      }
+    }
+    if (cult.sites && typeof cult.sites === 'object') {
+      for (const site of Object.values(cult.sites)) {
+        if (!site || typeof site !== 'object') continue;
+        shiftMin(site, 'bashCooldownUntilMinutes');
+        shiftMin(site, 'branchCooldownUntilMinutes');
+        if (site.siege && typeof site.siege === 'object') {
+          shiftMin(site.siege, 'startedAtMinutes');
+          shiftMin(site.siege, 'expiresAtMinutes');
+        }
+      }
+    }
+  }
+  return true;
 }

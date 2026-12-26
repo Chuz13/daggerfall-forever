@@ -390,9 +390,28 @@ export function setLichCemeteryRespawnHook(fn) {
  * @param {object} [options]
  * @returns {{ reconstituted: boolean, minutesAdvanced?: number, daysAdvanced?: number, reason?: string, cemetery?: object }}
  */
+let _lichReconstitutionBlockedHook = null;
+
+/** Registers a host predicate that blocks Lich reconstitution (e.g. Mantellan Crux, Direnni Hard-Mode, Clockwork Orrery). */
+export function setLichReconstitutionBlockedHook(fn) {
+  _lichReconstitutionBlockedHook = typeof fn === 'function' ? fn : null;
+}
+
+/** Returns true when Lich reconstitution is blocked in the current realm/encounter. */
+export function isLichReconstitutionBlocked(entity) {
+  try {
+    return Boolean(_lichReconstitutionBlockedHook?.(entity));
+  } catch {
+    return false;
+  }
+}
+
 export function handleLichMortalFall(playerEntity, options = {}) {
   if (!isAnyLich(playerEntity)) {
     return { reconstituted: false, reason: 'Not a Lich' };
+  }
+  if (options?.reconstitutionBlocked || isLichReconstitutionBlocked(playerEntity)) {
+    return { reconstituted: false, blocked: true, reason: 'Reconstitution blocked in this realm' };
   }
   _lichFellInHurt = true;
 

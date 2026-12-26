@@ -491,9 +491,10 @@ import {
   applyConjurationSummonStrength,
   isPlanarMarked,
 } from '../systems/skills/builtinConjuration.js';
-import { isAscendedGod, setApotheosisRebirthHook, setApotheosisRebirthFailedHook, APOTHEOSIS_REBIRTH_MINUTES } from '../systems/apotheosis/apotheosisLive.js';
+import { isAscendedGod, setApotheosisRebirthHook, setApotheosisRebirthFailedHook, APOTHEOSIS_REBIRTH_MINUTES, shiftApotheosisTimersForLichRespawn } from '../systems/apotheosis/apotheosisLive.js';
 import {
   isDirenniTowerLocation,
+  isDirenniHardModeActive,
   isMantellanCruxLocation,
   handleMantellaCruxTouch,
   createDirenniSiegeController,
@@ -984,7 +985,7 @@ import { lateSolidsOf } from '../player/lateSolid.js';   // ROCK-CLEAR: the worl
 import { floorLanding, doorWorldPosition, dungeonEntranceLanding, repositionFeetY, openGroundNear, heldInSolid, safeGroundAt, safeGroundNear } from '../player/enterExit.js';   // FixStanding for the exterior arrivals (2026-08-27); SD2b: where a Hollow's mouth stands, to find it at
 import { jumpSpeedMultiplier, isEnhancedJumping, tallySkill, SKILLS } from '../systems/skills.js';   // TO1: the avoid-encounter roll reads skillValue live (imported above) Stealth   // AUDIT 64 F2: CheckAirControl's IsEnhancedJumping disjunct
 import { playerEntity, surfacePlayer, hurtPlayer, forcePlayerDeath, presentHeardDeath, playerBlowCameToNothing, setDeathPresenter, presentPlayerDeath, setDeathListener, setAvoidDeathHook, setStaffPowers, staffPowers, registerPlayerDamageMod, registerLevitateWard, registerFreeFlight } from '../characters/playerEntity.js';   // AUDIT-SEATS G5: a siege's ward on Levitate   // AUDIT-SEATS G4: a spectator's flight
-import { setLichCemeteryRespawnHook, setForceDeathHook, LICH_RESPAWN_MONTH_MINUTES } from '../systems/necromancy/lichdomRitual.js';
+import { setLichCemeteryRespawnHook, setLichReconstitutionBlockedHook, setForceDeathHook, LICH_RESPAWN_MONTH_MINUTES } from '../systems/necromancy/lichdomRitual.js';
 import { findNearestCemetery } from '../world/worldWide/worldCemetery.js';
 import { bodySayer } from '../net/bossBody.js';   // INT15: my body, said to a boss fight's room
 import { SOUND } from '../systems/soundClips.js';
@@ -7709,6 +7710,14 @@ export async function bootWorld(canvas, renderer, params, status) {
   registerPlayerRestoreHook(() => { resetTacticalConsume(); resetTacticalCast(); resetActiveBlock(); _resetWeaponPoisonForTests(); });
 
   let _lichRespawning = false;
+  setLichReconstitutionBlockedHook((entity) => {
+    if (modes?.isApotheosisOrrery?.()) return true;
+    if (modes?.mode === 'dungeon') {
+      if (isDirenniHardModeActive(modes?.dungeonLocation, entity)) return true;
+      if (entity?._inMantellanCrux || isMantellanCruxLocation(modes?.dungeonLocation)) return true;
+    }
+    return false;
+  });
   setLichCemeteryRespawnHook((entity) => {
     if (_lichRespawning) return null;
     _lichRespawning = true;
@@ -7719,6 +7728,10 @@ export async function bootWorld(canvas, renderer, params, status) {
     wagonRiders?.leave();
 
     try {
+      const beforeMin = Math.floor(ownMinutes());
+      if (isAscendedGod(entity)) {
+        shiftApotheosisTimersForLichRespawn(entity, beforeMin, LICH_RESPAWN_MONTH_MINUTES);
+      }
       setSyntheticTimeIncrease(true);
       if (sharedClockOn()) {
         advanceOwnMinutes(LICH_RESPAWN_MONTH_MINUTES);
@@ -15704,8 +15717,8 @@ export async function bootWorld(canvas, renderer, params, status) {
     restPoint: () => (_restFromBed ? { kind: 'bed', where: null } : camps.restPointAt(walkMode && playerSpawned ? player.pos : cam.pos)),   // REST6: a fire, or the Bedroll laid
     onNightSlept: () => {
       camps.spendNightNear(walkMode && playerSpawned ? player.pos : cam.pos);
-      if (FORK_FLAGS.ENABLE_NECROMANCY && NecroConfig.enabled && NecroConfig.witchHunters !== 'off') {
-        const restAmbush = checkRestWitchHunterAmbush(playerEntity, 8);
+      if (FORK_FLAGS.ENABLE_NECROMANCY && NecroConfig.enabled && NecroConfig.witchHunterFrequency !== 'off') {
+        const restAmbush = checkRestWitchHunterAmbush(playerEntity, 8, { nowMinutes: Math.floor(ownMinutes()) });
         if (restAmbush.ambush) {
           const party = generatePurifierParty(getTaintTier(playerEntity) || 'tainted');
           spawnPurifiers(party);
@@ -17490,9 +17503,9 @@ export async function bootWorld(canvas, renderer, params, status) {
                 townTalk.say(t('survival.travel.weatherHazard', 'Fierce weather blocks the road ahead!'));
               }
             }
-          } else if (!sailingTrip && landSpot && FORK_FLAGS.ENABLE_NECROMANCY && NecroConfig.enabled && NecroConfig.witchHunters !== 'off') {
-            const tripHours = Math.max(1, (computed?.minutes ?? 60) / 60);
-            const witchAmbush = checkTravelWitchHunterAmbush(playerEntity, tripHours);
+          } else if (!sailingTrip && landSpot && FORK_FLAGS.ENABLE_NECROMANCY && NecroConfig.enabled && NecroConfig.witchHunterFrequency !== 'off' && (computed?.minutes ?? 0) >= 180) {
+            const tripHours = (computed?.minutes ?? 0) / 60;
+            const witchAmbush = checkTravelWitchHunterAmbush(playerEntity, tripHours, { nowMinutes: Math.floor(ownMinutes()) });
             if (witchAmbush.ambush) {
               const landing = resolveInterruptLanding({
                 eventType: 'witch_hunter_ambush',
@@ -17696,7 +17709,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       // calendar's own arms), exactly as offline. [SUPERSEDES WORLD5's "no jump, no catch-up window" for the
       // character: only the world's half stands still.] The arrival clamp below stays the world's sky's.
       setSyntheticTimeIncrease(true); playerTicker.advance(interruptedEventType ? travelMinutes : computed.minutes);
-      if (upkeepWagonWent) upkeep.journey(travelDays(computed.minutes));   // WAGONS4: the road's days on the wagon that went - never to breaking (a journey always arrives)
+      if (upkeepWagonWent) upkeep.journey(travelDays(interruptedEventType ? travelMinutes : computed.minutes));   // WAGONS4: the road's days on the wagon that went - never to breaking (a journey always arrives)
       // W1 review: DFU fast travel never fires the respawner's direct
       // re-roll - TeleportToCoordinates raises OnInitWorld, whose
       // weather half applies the destination climate's ARRAY slot
@@ -17773,7 +17786,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       setCrimeCommitted(playerEntity, CRIMES.None);
       arrestFlow.crimeCleared();   // DISC28-B: a surrender box a guard raised as the journey committed asks about THIS crime - it goes with it
       townTalk.say(partyLanding.arrivalLine(pick, partyArrival, beside, `You arrive at ${getLocalizedLocationName(pick.mapId, pick.name)}.`));   // L10N3e: the place as shown, by its MapId - the pick keeps the canonical name the journey is keyed by
-      if (warmAshesOn()) warmAshesPostTravel();   // WA1: RaiseOnPostFastTravelEvent (:383) - Warm Ashes' CheckforEncounters arms its 0.05s coroutine
+      if (warmAshesOn() && !interruptedEventType) warmAshesPostTravel();   // WA1: RaiseOnPostFastTravelEvent (:383) - Warm Ashes' CheckforEncounters arms its 0.05s coroutine
       if (csaRuntime) csaCall(() => csaRuntime.OnPostFastTravel());   // CSA-J (the audit): ComeSailAway.OnPostFastTravel, the same event's - ResetTimeScale(false)
     } finally {
       try { if (hccPostDue) hccRuntimeOn()?.handlePostFastTravel(); }

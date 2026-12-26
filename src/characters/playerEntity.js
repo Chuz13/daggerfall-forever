@@ -496,6 +496,14 @@ export function hurtPlayer(entity, dmg, { bypassShield = false, spare = null } =
   // `instanceof DeathScreen` guard in its presenter, which made the guard
   // load-bearing and every future presenter's problem.
   if (wasAlive && entity.health === 0) {
+    // F117: `(int)(MaxHealth * 0.1f)` - SetHealth restores a tenth
+    // instead of raising OnDeath when a guild answers AvoidDeath.
+    // Free Stendarr save runs BEFORE paid God Rebirth and Lich reconstitution.
+    if (_avoidDeathHook?.(entity)) {
+      entity.health = Math.max(1, Math.trunc((entity.maxHealth ?? 0) * 0.1));
+      surfacePlayer();
+      return false;
+    }
     if (isAscendedGod(entity)) {
       const re = reconstituteAscendedGod(entity);
       if (re.reconstituted) {
@@ -509,15 +517,6 @@ export function hurtPlayer(entity, dmg, { bypassShield = false, spare = null } =
         surfacePlayer();
         return false;
       }
-    }
-    // F117: `(int)(MaxHealth * 0.1f)` - SetHealth restores a tenth
-    // instead of raising OnDeath when a guild answers AvoidDeath.
-    // Consulted on the TRANSITION only, like the presenter: once dead,
-    // further damage cannot resurrect the question.
-    if (_avoidDeathHook?.(entity)) {
-      entity.health = Math.trunc((entity.maxHealth ?? 0) * 0.1);
-      surfacePlayer();
-      return false;
     }
     hearDeath(entity);   // AUDIT LEGACY: OnDeath's subscribers, before the screen
     _deathPresenter?.(entity);

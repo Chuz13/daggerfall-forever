@@ -171,3 +171,203 @@ test('COH-W4a: orderLawful checks canonical regionData legalRep, crimeCommitted,
   lowRep.regionData[17].legalRep = 10;
   assert.equal(tickApotheosisMythicDecay(lowRep, 11 * 1440).orderBonus, 0);
 });
+
+import {
+  handleLichMortalFall,
+  setLichReconstitutionBlockedHook,
+  setLichCemeteryRespawnHook,
+} from '../../../src/systems/necromancy/lichdomRitual.js';
+import {
+  applyLichdom,
+  cureLichdom,
+} from '../../../src/systems/necromancy/lichdomStatus.js';
+import {
+  hurtPlayer,
+  setAvoidDeathHook,
+} from '../../../src/characters/playerEntity.js';
+import {
+  shiftApotheosisTimersForLichRespawn,
+} from '../../../src/systems/apotheosis/apotheosisLive.js';
+import {
+  checkTravelWitchHunterAmbush,
+  checkRestWitchHunterAmbush,
+  WITCH_HUNTER_COOLDOWN_MINUTES,
+} from '../../../src/systems/necromancy/witchHunters.js';
+import { NecroConfig, WITCH_HUNTER_MODES } from '../../../src/systems/necromancy/necroConfig.js';
+import {
+  IT_POPUP,
+  itPopUpDefaults,
+  itTogglePress,
+} from '../../../src/systems/immersiveTravel.js';
+
+test('COH-W4b: isLichReconstitutionBlocked stops handleLichMortalFall before healing or cemetery hook', () => {
+  const lich = {
+    isPlayer: true,
+    health: 0,
+    maxHealth: 200,
+    magicka: 0,
+    maxMagicka: 100,
+    fatigue: 0,
+    maxFatigue: 1000,
+    stats: { Intelligence: 80, Willpower: 80, Personality: 50 },
+    skills: {},
+    activeEffects: [],
+    racialOverride: null,
+  };
+  let respawnCalls = 0;
+  try {
+    applyLichdom(lich, { phylacteryId: 'w4b_test_urn' });
+    setLichReconstitutionBlockedHook(() => true);
+    setLichCemeteryRespawnHook(() => { respawnCalls++; return { name: 'Cemetery' }; });
+    const res = handleLichMortalFall(lich);
+    assert.equal(res.reconstituted, false);
+    assert.equal(res.blocked, true);
+    assert.equal(respawnCalls, 0, 'cemetery hook must not run when blocked');
+    assert.equal(lich.health, 0, 'vitals must not be restored when blocked');
+  } finally {
+    setLichReconstitutionBlockedHook(null);
+    setLichCemeteryRespawnHook(null);
+    cureLichdom(lich);
+  }
+});
+
+test('COH-W4b: Stendarr avoidDeath runs before paid God Rebirth and God Rebirth preserves infection effects', () => {
+  const god = {
+    isPlayer: true,
+    health: 50,
+    maxHealth: 500,
+    magicka: 200,
+    maxMagicka: 200,
+    fatigue: 1000,
+    maxFatigue: 1000,
+    stats: { strength: 50 },
+    activeEffects: [
+      { kind: 'disease', infection: true, ended: false },
+      { kind: 'poison', ended: false },
+    ],
+    apotheosis: {
+      ascended: true,
+      portfolio: 'war',
+      faith: 400,
+      cultFaithBonus: 0,
+      rebirthCount: 0,
+    },
+  };
+  try {
+    // 1. Stendarr saves for free before spending 150 Faith
+    let stendarrCalls = 0;
+    setAvoidDeathHook(() => { stendarrCalls++; return true; });
+    const dead1 = hurtPlayer(god, 999, { bypassShield: true });
+    assert.equal(dead1, false);
+    assert.equal(stendarrCalls, 1);
+    assert.equal(god.apotheosis.faith, 400, 'Faith must NOT be spent when Stendarr saves');
+    assert.equal(god.health, 50, '10% of 500 maxHealth');
+
+    // 2. Without Stendarr save, paid God Rebirth runs and keeps infection === true
+    setAvoidDeathHook(null);
+    const dead2 = hurtPlayer(god, 999, { bypassShield: true });
+    assert.equal(dead2, false);
+    assert.equal(god.apotheosis.faith, 250, '150 Faith spent');
+    assert.equal(god.activeEffects[0].ended, false, 'infection incubation preserved');
+    assert.equal(god.activeEffects[1].ended, true, 'ordinary poison cleared');
+  } finally {
+    setAvoidDeathHook(null);
+  }
+});
+
+test('COH-W4b: Decision B shifts all Apotheosis timers +30d before advance(43200)', () => {
+  const beforeDay = 10;
+  const beforeMin = beforeDay * 1440 + 120;
+  const delta = 43200; // 30 days
+  const god = {
+    isPlayer: true,
+    apotheosis: {
+      ascended: true,
+      portfolio: 'war',
+      faith: 100,
+      cultFaithBonus: 0,
+      lastFaithDecayDay: null, // tests null -> beforeDay + 30 anchoring
+      lastFaithGainDay: beforeDay,
+      witnessMiracleDay: beforeDay,
+      donationFaithDay: beforeDay,
+      lastPortfolioSwitchMinutes: beforeMin,
+      communionBuff: { startedAtMinutes: beforeMin, expiresAtMinutes: beforeMin + 1440 },
+      roadBlessing: { grantedAtMinutes: beforeMin, expiresAtMinutes: beforeMin + 720 },
+      pantheon: {
+        lastPantheonTickDay: null,
+        deities: {
+          akatosh: { graceUntilMinutes: beforeMin + 1000, truceUntilMinutes: beforeMin + 2000, lastOfferingDay: beforeDay },
+        },
+        activeGodWars: [{ startedDay: beforeDay, expiresDay: beforeDay + 10 }],
+      },
+      cult: {
+        lastSiegeStartedDay: beforeDay,
+        preachDay: beforeDay,
+        lastPetitionAtMinutes: beforeMin,
+        lastChampionHuntMinutes: beforeMin,
+        lastWarSkirmishMinutes: beforeMin,
+        petition: { createdAtMinutes: beforeMin, expiresAtMinutes: beforeMin + 10080 },
+        edicts: { 17: { edictId: 'shadow', issuedDay: beforeDay, issuedAtMinutes: beforeMin, expiresAtMinutes: beforeMin + 43200, daysRemaining: 30 } },
+        sites: {
+          s1: {
+            bashCooldownUntilMinutes: beforeMin + 60,
+            branchCooldownUntilMinutes: beforeMin + 10080,
+            siege: { startedAtMinutes: beforeMin, expiresAtMinutes: beforeMin + 4320 },
+          },
+        },
+      },
+    },
+  };
+
+  assert.equal(shiftApotheosisTimersForLichRespawn(god, beforeMin, delta), true);
+  const apo = god.apotheosis;
+  assert.equal(apo.lastFaithDecayDay, beforeDay + 30);
+  assert.equal(apo.pantheon.lastPantheonTickDay, beforeDay + 30);
+  assert.equal(apo.lastPortfolioSwitchMinutes, beforeMin + delta);
+  assert.equal(apo.communionBuff.expiresAtMinutes, beforeMin + 1440 + delta);
+  assert.equal(apo.roadBlessing.expiresAtMinutes, beforeMin + 720 + delta);
+  assert.equal(apo.pantheon.deities.akatosh.truceUntilMinutes, beforeMin + 2000 + delta);
+  assert.equal(apo.pantheon.activeGodWars[0].expiresDay, beforeDay + 40);
+  assert.equal(apo.cult.edicts[17].issuedDay, beforeDay + 30);
+  assert.equal(apo.cult.sites.s1.siege.expiresAtMinutes, beforeMin + 4320 + delta);
+
+  // Now simulate advancing 30 days -> ZERO Mythic Decay!
+  const tick = tickApotheosisMythicDecay(god, beforeMin + delta);
+  assert.equal(tick.decayedDays, 0);
+  assert.equal(god.apotheosis.faith, 100);
+});
+
+test('COH-W4b: witchHunters enforces <3h travel skip, cooldown, and off mode', () => {
+  const prevFreq = NecroConfig.witchHunterFrequency;
+  const defiler = {
+    isPlayer: true,
+    necromancy: { taint: 90 },
+    necroTaint: 90,
+  };
+  try {
+    NecroConfig.witchHunterFrequency = WITCH_HUNTER_MODES.FREQUENT;
+    assert.equal(checkTravelWitchHunterAmbush(defiler, 2, { nowMinutes: 1000, rolls: () => 0.001 }).ambush, false, '<3h skipped');
+    const first = checkTravelWitchHunterAmbush(defiler, 12, { nowMinutes: 1000, rolls: () => 0.001 });
+    assert.equal(first.ambush, true);
+    const second = checkRestWitchHunterAmbush(defiler, 8, { nowMinutes: 1200, rolls: () => 0.001 });
+    assert.equal(second.ambush, false, 'cooldown suppresses back-to-back ambush');
+    const afterCd = checkRestWitchHunterAmbush(defiler, 8, { nowMinutes: 1000 + WITCH_HUNTER_COOLDOWN_MINUTES + 1, rolls: () => 0.001 });
+    assert.equal(afterCd.ambush, true);
+    NecroConfig.witchHunterFrequency = WITCH_HUNTER_MODES.OFF;
+    assert.equal(checkRestWitchHunterAmbush(defiler, 8, { nowMinutes: 99999, rolls: () => 0.001 }).ambush, false);
+  } finally {
+    NecroConfig.witchHunterFrequency = prevFreq;
+  }
+});
+
+test('COH-W4b: immersiveTravel allows toggling ship ON when hasDockCaptains=false', () => {
+  const settings = { enabled: true, disableShipTravelOutsideDocks: true };
+  const def = itPopUpDefaults(IT_POPUP.carriage, settings, { hasDockCaptains: false });
+  assert.equal(def.travelShip, false, 'still defaults to false');
+  // Without dock captains, ship toggle succeeds instead of softlocking
+  assert.equal(itTogglePress(IT_POPUP.carriage, def, settings, 'transportClick', { ship: true, hasDockCaptains: false }), null);
+  assert.equal(def.travelShip, true);
+  // Default hasDockCaptains=true keeps IL-exact refusal
+  const defStrict = itPopUpDefaults(IT_POPUP.carriage, settings);
+  assert.equal(itTogglePress(IT_POPUP.carriage, defStrict, settings, 'transportClick', { ship: true }), 'mustFindShip');
+});

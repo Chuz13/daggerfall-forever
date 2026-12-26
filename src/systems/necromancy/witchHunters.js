@@ -56,17 +56,37 @@ export function generatePurifierParty(tier) {
   return party;
 }
 
+export const WITCH_HUNTER_MIN_TRAVEL_HOURS = 3;
+export const WITCH_HUNTER_COOLDOWN_MINUTES = 1440; // 1 in-game day (3 days on RARE)
+
 /**
  * Evaluates whether resting or travel is interrupted by an Arkay ambush.
  * @param {object} playerEntity
  * @param {object} [options]
  * @param {boolean} [options.isResting=true]
+ * @param {number|null} [options.durationHours=null]
+ * @param {number|null} [options.nowMinutes=null]
  * @param {() => number} [options.rolls=Math.random]
  * @returns {{ ambush: boolean, party: Array<object>, message?: string }}
  */
-export function checkWitchHunterAmbush(playerEntity, { isResting = true, rolls = Math.random } = {}) {
+export function checkWitchHunterAmbush(playerEntity, { isResting = true, durationHours = null, nowMinutes = null, rolls = Math.random } = {}) {
   if (!isNecroActive()) return { ambush: false, party: [] };
   if (NecroConfig.witchHunterFrequency === WITCH_HUNTER_MODES.OFF) return { ambush: false, party: [] };
+
+  // Short fast-travel hops (< 180 minutes / 3 hours) do not trigger purifier ambushes.
+  if (!isResting && Number.isFinite(durationHours) && durationHours < WITCH_HUNTER_MIN_TRAVEL_HOURS) {
+    return { ambush: false, party: [] };
+  }
+
+  // Cooldown gate prevents back-to-back purifier ambushes when world minutes are supplied.
+  if (Number.isFinite(nowMinutes) && Number.isFinite(playerEntity?._lastWitchHunterAmbushMinutes)) {
+    const cooldown = NecroConfig.witchHunterFrequency === WITCH_HUNTER_MODES.RARE
+      ? WITCH_HUNTER_COOLDOWN_MINUTES * 3
+      : WITCH_HUNTER_COOLDOWN_MINUTES;
+    if (nowMinutes - playerEntity._lastWitchHunterAmbushMinutes < cooldown) {
+      return { ambush: false, party: [] };
+    }
+  }
 
   const taint = getPlayerTaint(playerEntity);
   if (taint < 40) return { ambush: false, party: [] };
@@ -76,8 +96,16 @@ export function checkWitchHunterAmbush(playerEntity, { isResting = true, rolls =
   let chance = (taint - 30) * 0.005;
   if (isResting) chance *= 1.5;
   if (NecroConfig.witchHunterFrequency === WITCH_HUNTER_MODES.RARE) chance *= 0.5;
+  if (Number.isFinite(durationHours) && durationHours > 0) {
+    chance *= isResting
+      ? Math.min(2.0, Math.max(0.25, durationHours / 8))
+      : Math.min(2.0, Math.max(0.5, durationHours / 24));
+  }
 
   if (rolls() < chance) {
+    if (playerEntity && Number.isFinite(nowMinutes)) {
+      playerEntity._lastWitchHunterAmbushMinutes = nowMinutes;
+    }
     const party = generatePurifierParty(tier);
     return {
       ambush: true,
@@ -98,19 +126,21 @@ export function checkWitchHunterAmbush(playerEntity, { isResting = true, rolls =
  */
 export function checkRestWitchHunterAmbush(playerEntity, restHours = 8, options = {}) {
   const rolls = typeof options === 'function' ? options : (options?.rolls ?? Math.random);
-  return checkWitchHunterAmbush(playerEntity, { isResting: true, rolls });
+  const nowMinutes = typeof options === 'object' && Number.isFinite(options?.nowMinutes) ? options.nowMinutes : null;
+  return checkWitchHunterAmbush(playerEntity, { isResting: true, durationHours: restHours, nowMinutes, rolls });
 }
 
 /**
  * Evaluates whether fast-travel is interrupted by an Arkay ambush.
  * @param {object} playerEntity
- * @param {number} [tripHours=1]
+ * @param {number} [tripHours=24]
  * @param {object|(() => number)} [options]
  * @returns {{ ambush: boolean, party: Array<object>, message?: string }}
  */
-export function checkTravelWitchHunterAmbush(playerEntity, tripHours = 1, options = {}) {
+export function checkTravelWitchHunterAmbush(playerEntity, tripHours = 24, options = {}) {
   const rolls = typeof options === 'function' ? options : (options?.rolls ?? Math.random);
-  const result = checkWitchHunterAmbush(playerEntity, { isResting: false, rolls });
+  const nowMinutes = typeof options === 'object' && Number.isFinite(options?.nowMinutes) ? options.nowMinutes : null;
+  const result = checkWitchHunterAmbush(playerEntity, { isResting: false, durationHours: tripHours, nowMinutes, rolls });
   if (result.ambush) {
     result.message = 'Holy zealots bar your path! "In the name of Arkay, unholy defiler, face righteous judgment!"';
   }
