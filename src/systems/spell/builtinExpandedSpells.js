@@ -1680,7 +1680,7 @@ export function registerBuiltinExpandedSpells() {
         ai.knockbackSpeed = Math.max(Number(ai.knockbackSpeed) || 0, Math.min(11, 4.5 + magnitude * 0.12));
         ai.knockbackDir = [nx, 0, nz];
       }
-      forceStaggerFoe(ai, target, Math.min(2.2, 0.8 + magnitude * 0.025));
+      forceStaggerFoe(ai, target, Math.min(2.2, 0.8 + magnitude * 0.025), { source: 'push' });
     },
   });
 

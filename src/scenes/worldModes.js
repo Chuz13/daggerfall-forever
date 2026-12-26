@@ -2338,7 +2338,7 @@ export function createWorldModes(host) {
   function makeInteriorFoes(ctx) {
     return createExteriorFoes({
       renderer, collider: ctx.collider, nav: interiorNav, fetchBytes, getTexture, uploadRecordFrame,   // INDOOR-WATCH: the room's mesh
-      playerEntity, audio,
+      playerEntity, playerMotor: player, audio,
       // AUDIT 63 F42 (review round): ObstacleCheck's
       // GetComponent<DaggerfallActionDoor>() arm (EnemyMotor.cs:1158-1171),
       // which F36 wired in the dungeon and DEFERRED here on the open
@@ -2545,7 +2545,7 @@ export function createWorldModes(host) {
   function makeInteriorGuards(ctx) {
     return createCityGuards({
       renderer, collider: ctx.collider, nav: interiorNav, fetchBytes, getTexture, uploadRecordFrame,   // INDOOR-WATCH: the room's mesh
-      playerEntity, audio, shake: (k) => host.shakeCamera?.(k),   // AUDIT TELL H6: a watchman indoors staggered by my blow
+      playerEntity, playerMotor: player, audio, shake: (k) => host.shakeCamera?.(k),   // AUDIT TELL H6: a watchman indoors staggered by my blow
       // AUDIT 63 F42: makeInteriorFoes' dep, on the pool standing
       // beside it and over the same collider - ObstacleCheck is
       // EnemyMotor's, so it runs for a watchman in a shop exactly as

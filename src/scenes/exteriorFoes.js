@@ -284,7 +284,7 @@ export function carrySiteFoe(from, to) {
 }
 
 export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture, uploadRecordFrame,
-  playerEntity, audio, onPlayerHurt, currentMinute, say = null, rolls = Math.random,
+  playerEntity, playerMotor = null, audio, onPlayerHurt, currentMinute, say = null, rolls = Math.random,
   // MWNPC5c: the foes' Morrowind bodies - whether the lane is wanted (every host's gate, foeBodiesOn) and how one is
   // made (the hosts' own lane); a test hands its own
   wantNpcBodies = foeBodiesOn, makeNpcBodies = null,
@@ -1485,6 +1485,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       try {
         dmg = blowScaled(f.ai, partyHit(calculateAttackDamage(f.entity, playerEntity, {
           weapon: wpn,
+          parried: _willParry,
           onMonsterHit: (att, tgt, hit) => deferredMonsterHits.push([att, tgt, hit]),
           onInflictPoison: (att, tgt, pt) => deferredPoisons.push(pt),
           say,
@@ -1501,6 +1502,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         foeAi: f.ai,
         foeEntity: f.entity,
         playerEntity,
+        playerMotor,
         weapon: playerEntity.equip?.slots?.[EQUIP_SLOTS.RightHand] ?? null,
         shield: playerEntity.equip?.slots?.[EQUIP_SLOTS.LeftHand] ?? null,
         audio,
@@ -2491,7 +2493,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         const pain = enemyPainVoice(foe, damage);
         if (pain && pain.clip >= 0) playEnemyVoiceClip(audio, pain, [foe.ai.feet[0], foe.ai.feet[1] + 0.9, foe.ai.feet[2]], 1, { maxDistance: 16 });   // AUDIT 58: EnemySounds.cs:172-175
         damageFoe(foe, damage, playerFeet, lookDir, { weapon: playerWeapon.strikingWeapon });   // TELL1: the blow's weapon weighs it on a wind-up's poise
-        feelHits.push({ foe, damage, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, ineffective: !!hitMeta?.ineffective, kill: !!(foe.dead || (foe.entity?.health ?? 0) <= 0), staggered: !!foe.ai?.staggered, hitPos, bloodIndex: bi, dist: hDist });
+        feelHits.push({ foe, damage, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, riposte: !!hitMeta?.riposte, ineffective: !!hitMeta?.ineffective, kill: !!(foe.dead || (foe.entity?.health ?? 0) <= 0), staggered: !!foe.ai?.staggered, hitPos, bloodIndex: bi, dist: hDist });
       } else {
         const snd = zeroDamageHitSound({
           weapon: playerWeapon.strikingWeapon, arrowHit: false,   // DISC10-E: :611's strikingWeapon - the hand's item, null for the beast's claws
@@ -2507,7 +2509,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         // AUDIT WORLD6b B10: a PUPPET's zero-damage connect goes through the one door (AUDIT WORLD2 B13: a zero blow
         // is a blow, the owner's foe turns) - the local wake is a stream-driven body's
         attackFromPlayer(foe, playerFeet);
-        feelHits.push({ foe, damage: 0, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, ineffective: !!hitMeta?.ineffective, kill: false, staggered: false, hitPos, bloodIndex: bi, dist: hDist });
+        feelHits.push({ foe, damage: 0, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, riposte: !!hitMeta?.riposte, ineffective: !!hitMeta?.ineffective, kill: false, staggered: false, hitPos, bloodIndex: bi, dist: hDist });
       }
       playerWeaponHitEntity(playerEntity, foe.entity, { mobileType: foe.mobileType });   // DISC10-D H1: OnWeaponHitEntity, after DecreaseHealth and HandleAttackFromSource (WeaponManager.cs:627-635) - every connect, the zero-damage one too
     }

@@ -22,7 +22,7 @@ import { prefersReducedMotion } from '../systems/hitFlash.js';
 import { crosshairCentreY } from '../ui/hud/hudCrosshair.js';
 import { SOUND } from '../systems/soundClips.js';
 import { isTacticalConsuming } from './tacticalConsume.js';
-import { tacticalCastSpeedMult, setTacticalCastSpeedMult } from './tacticalCastSpeed.js';
+import { tacticalCastSpeedMult, setTacticalCastSpeedMult, setTacticalCastingFlag } from './tacticalCastSpeed.js';
 export { tacticalCastSpeedMult };
 
 export const TACTICAL_CAST_MODES = Object.freeze({
@@ -457,6 +457,7 @@ export function tryStartTacticalCast({ spell, entity = null, trigger = 'any', co
     say,
   };
   setTacticalCastSpeedMult(profile.moveSpeedMult);
+  setTacticalCastingFlag(true);
   playCastCue(audio, 'start');
   if (!prefersReducedMotion()) {
     const m = techniqueMotion();
@@ -472,6 +473,7 @@ export function cancelTacticalCast({ interrupted = false, say = null } = {}) {
   const sayFn = say ?? _active.say;
   _active = null;
   setTacticalCastSpeedMult(1);
+  setTacticalCastingFlag(false);
   if (interrupted) {
     playCastCue(audio, 'cancel');
     sayFn?.(t('tacticalCast.interrupted', 'Casting interrupted!'));
@@ -483,6 +485,7 @@ export function cancelTacticalCast({ interrupted = false, say = null } = {}) {
 export function resetTacticalCast({ clearReaders = false } = {}) {
   _active = null;
   setTacticalCastSpeedMult(1);
+  setTacticalCastingFlag(false);
   _flashAlpha = 0;
   _flashColor = ELEM_COLORS[4];
   _testHold = null;
@@ -534,6 +537,7 @@ export function stepTacticalCast(
     const act = _active;
     _active = null;
     setTacticalCastSpeedMult(1);
+    setTacticalCastingFlag(false);
     if (audio && !act.audio) act.audio = audio;
     const ok = act.commit?.(act);
     if (ok !== false) {

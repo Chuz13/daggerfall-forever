@@ -5,6 +5,8 @@ import { registerModernMouseReader } from '../ui/input.js';
 import { WEAPON_TYPES, isGunType, weaponTypeForItem } from './fpsWeapon.js';
 import { getItemHands } from '../systems/equip.js';
 import { ITEM_HANDS } from '../characters/equipTable.js';
+import { isShieldTemplate } from '../systems/armorMaterials.js';
+import { registerActiveBlockDoor } from './formulas.js';
 import { kickFx } from './technique/techniqueFx.js';
 import { forceStaggerFoe } from '../ai/tactics.js';
 import { applyPlayerStagger, playerStaggerLocked } from '../systems/blowEffects.js';
@@ -111,9 +113,14 @@ export const BLOCK_PROFILES = Object.freeze({
   }),
 });
 
+function isShieldItem(shield) {
+  if (!shield) return false;
+  return Boolean(shield.isShield || isShieldTemplate(shield.templateIndex));
+}
+
 function isTwoHandedMelee(weapon) {
   if (!weapon) return false;
-  if ((weapon.hands ?? 0) === 2 || weapon.twoHanded) return true;
+  if ((weapon.hands ?? 0) === ITEM_HANDS.Both || weapon.twoHanded) return true;
   try {
     if (getItemHands(weapon) === ITEM_HANDS.Both) return true;
   } catch { /* minimal mock item */ }
@@ -137,16 +144,16 @@ export function blockProfileFor(entity = null, weapon = null, shield = null, {
   staggerLocked = false,
 } = {}) {
   if (sheathed || casting || climbing || paralyzed || staggerLocked || playerStaggerLocked() || isTacticalConsuming()) return null;
-  if (weapon) {
-    const wt = weaponTypeForItem(weapon);
-    if (wt === WEAPON_TYPES.Bow || isGunType(wt)) return null;
-  }
-  if (shield?.isShield) {
+  if (entity?.isInBeastForm) return null;
+  if (isShieldItem(shield)) {
     const idx = Number(shield.templateIndex) | 0;
     if (idx === 109) return BLOCK_PROFILES.buckler;
     if (idx === 110) return BLOCK_PROFILES.round;
     return BLOCK_PROFILES.heavyShield;
   }
+  if (!weapon) return null;
+  const wt = weaponTypeForItem(weapon);
+  if (wt === WEAPON_TYPES.Bow || isGunType(wt)) return null;
   if (isTwoHandedMelee(weapon)) return BLOCK_PROFILES.twoHanded;
   return BLOCK_PROFILES.oneHanded;
 }
@@ -228,7 +235,7 @@ export function stepActiveBlock(dt, {
     : null;
 
   _state.profile = profile;
-  _state.shieldEquipped = !!(shield?.isShield);
+  _state.shieldEquipped = isShieldItem(shield);
 
   const freshPress = !!inputHeld && !_state.prevInputHeld;
   const freshAttack = !!attackHeld && !_state.prevAttackHeld;
@@ -306,6 +313,12 @@ export function consumeRiposteWindow() {
   _state.riposteRemaining = 0;
   return true;
 }
+
+registerActiveBlockDoor({
+  isBlocking: isPlayerBlocking,
+  isRiposteReady,
+  consumeRiposte: consumeRiposteWindow,
+});
 
 const _classicGlint = [1.0, 0.80, 0.34, 0];
 
@@ -529,7 +542,7 @@ export function resolveIncomingBlock({
     _state.flashTimer = 0.35;
     _state.hudFade = HUD_FADE_S;
 
-    forceStaggerFoe(foeAi, foeEntity, 1.35);
+    forceStaggerFoe(foeAi, foeEntity, 1.35, { source: 'parry' });
     if (foeAi && attackerPos && playerPos) {
       const dx = attackerPos[0] - playerPos[0];
       const dz = attackerPos[2] - playerPos[2];
@@ -644,7 +657,7 @@ export function performShove({
     hitCount++;
     f.ai.knockbackSpeed = Math.max(Number(f.ai.knockbackSpeed) || 0, p.shoveSpeed);
     f.ai.knockbackDir = [nx, 0, nz];
-    forceStaggerFoe(f.ai, f.entity, p.shoveStagger);
+    forceStaggerFoe(f.ai, f.entity, p.shoveStagger, { source: 'shove' });
     spawnMeleeFx?.('armorClang', [f.ai.feet[0], (f.ai.feet[1] ?? 0) + 1.0, f.ai.feet[2]]);
   }
 

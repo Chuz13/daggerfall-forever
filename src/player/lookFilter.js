@@ -22,6 +22,7 @@
 // to the TARGET as :142 does, so the camera never overshoots the range.
 
 import { getFloat, getInt } from '../systems/settings/settings.js'; // MAC-O2: Controls/WeaponSwingMode, the term the swing suppression was missing
+import { isTacticalCastingFlag } from '../combat/tacticalCastSpeed.js';
 import { PITCH_LIMIT } from './mwCamera.js';
 
 /** PlayerMouseLook.SmoothingMax (:45): the setter clamps to it. */
@@ -148,6 +149,7 @@ export function swingSuppressesLook({
   weaponIsBow = false,
   swingMode = getInt('Controls', 'WeaponSwingMode', 0, 2),
 } = {}) {
+  if (isTacticalCastingFlag()) return false;
   return !!swingHeld && swingMode === 0 && !weaponIsBow;
 }
 

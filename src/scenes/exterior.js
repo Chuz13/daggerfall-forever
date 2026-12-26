@@ -2097,7 +2097,7 @@ export async function bootExterior(canvas, renderer, params, status) {
     feet: detectFeet,
   });
   const cityGuards = createCityGuards({
-    renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, audio, hitEffects,
+    renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, playerMotor: player, audio, hitEffects,
     fx: (r, at, o) => magic.techniqueFx?.(r, at, o),
     viewYaw: () => cam.yaw,
     playerWeaponSheathed: () => !!weaponRig.playerWeapon.sheathed,   // AUDIT 24 (wave 42): pacification's drawn-weapon penalty
@@ -2170,7 +2170,7 @@ export async function bootExterior(canvas, renderer, params, status) {
    *  it (world.js:"runEncounterTick(playerFeet, isResting = false, { spawns = true } = {})") and is its own slice; this pool does not
    *  wait on it. */
   const exteriorFoes = createExteriorFoes({
-    renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, audio, hitEffects,
+    renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, playerMotor: player, audio, hitEffects,
     fx: (r, at, o) => magic.techniqueFx?.(r, at, o),
     viewYaw: () => cam.yaw,
     shake: (k) => betterAmbience.weaponKick(k),   // AUDIT TELL H6: the stagger's kick, as world.js's street pool has it

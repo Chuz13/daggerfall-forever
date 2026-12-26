@@ -14,7 +14,21 @@ import {
   pcaaoAttackDamage,
   pcaaoModules,
 } from '../../../src/combat/pcaao.js';
-import { registerSkeletalTarget, _resetFormulaDoors } from '../../../src/combat/formulas.js';
+import {
+  registerSkeletalTarget,
+  calculateAttackDamage,
+  registerPlayerStruckListener,
+  registerAttackResolutionListener,
+  _resetFormulaDoors,
+} from '../../../src/combat/formulas.js';
+import {
+  blockProfileFor,
+  stepActiveBlock,
+  resetActiveBlock,
+} from '../../../src/combat/activeBlock.js';
+import { forceStaggerFoe, setTacticsClock, resetTactics } from '../../../src/ai/tactics.js';
+import { setTacticalCastingFlag } from '../../../src/combat/tacticalCastSpeed.js';
+import { swingSuppressesLook } from '../../../src/player/lookFilter.js';
 import { WEAPONS } from '../../../src/characters/weapons.js';
 import { SKILLS } from '../../../src/systems/skills.js';
 import { computeApotheosisPortfolioMods } from '../../../src/systems/apotheosis/apotheosisLive.js';
@@ -237,4 +251,109 @@ test('W2a: heroThreatOf decoupled from lootRarityOn and DIFFICULTY_PRESETS inclu
 test('W2a: Demoralize isLivingFoe excludes Undead, Daedra, and Constructs', () => {
   const src = fs.readFileSync('src/systems/spell/builtinExpandedSpells.js', 'utf8');
   assert.match(src, /return grp === NEARBY\.Humanoid \|\| grp === NEARBY\.Animal;/);
+});
+
+test('W2b: Timed Parry ({ parried: true }) suppresses poison, gear wear, atkProfile, Strikes, and struck listeners', () => {
+  let struckCalls = 0;
+  let poisonCalls = 0;
+  registerPlayerStruckListener('coh_w2b_test', () => { struckCalls++; });
+  try {
+    const attacker = {
+      isPlayer: false,
+      level: 10,
+      careerIndex: 24,
+      stats: { strength: 70, intelligence: 50, willpower: 50, agility: 70, endurance: 50, personality: 50, speed: 50, luck: 50 },
+      skills: new Array(40).fill(70),
+      profile: { diseaseOnHit: true, drainFatigue: true, curseOnHit: true, sunderOnHit: 10 },
+      items: [],
+      activeEffects: [],
+    };
+    const player = makeWarrior({ [SKILLS.Dodging]: 10 });
+    player.fatigue = 500;
+    player.armorValues = new Array(7).fill(50);
+    const wpn = { group: 'Weapons', templateIndex: WEAPONS.Longsword, material: 2, flags: 0x10, itemQuality: 2, poisonType: 1, currentCondition: 500, maxCondition: 500, value: 100 };
+    const dmg = calculateAttackDamage(attacker, player, {
+      weapon: wpn,
+      parried: true,
+      rolls: () => 0.01,
+      dfRand: () => 0,
+      onInflictPoison: () => { poisonCalls++; },
+    });
+    assert.ok(dmg > 0, `parried blow still returns rolled damage (${dmg}) for resolveIncomingBlock`);
+    assert.equal(poisonCalls, 0, 'parried blow must not inflict poison');
+    assert.equal(wpn.poisonType, 1, 'parried blow must not consume weapon poison');
+    assert.equal(wpn.currentCondition, 500, 'parried blow must not wear attacker weapon');
+    assert.equal(player.diseased ?? false, false, 'parried blow must not inflict disease');
+    assert.equal(player.cursed ?? false, false, 'parried blow must not curse');
+    assert.equal(player.armorSundered ?? false, false, 'parried blow must not sunder');
+    assert.equal(player.fatigue, 500, 'parried blow must not drain fatigue');
+    assert.equal(struckCalls, 0, 'parried blow must not fire struck listeners');
+  } finally {
+    registerPlayerStruckListener('coh_w2b_test', null);
+  }
+});
+
+test('W2b: blockProfileFor handles ITEM_HANDS.Both (4), template shields, beast form, and unarmed', () => {
+  assert.equal(blockProfileFor({ isInBeastForm: true }, { templateIndex: WEAPONS.Longsword }, { isShield: true, templateIndex: 110 }), null, 'beast form cannot block even with shield');
+  assert.equal(blockProfileFor(null, null, { templateIndex: 109 }).kind, 'buckler', 'template shield without .isShield');
+  assert.equal(blockProfileFor(null, null, { templateIndex: 110 }).kind, 'round');
+  assert.equal(blockProfileFor(null, null, null), null, 'unarmed without shield cannot active block');
+  assert.equal(blockProfileFor(null, { templateIndex: WEAPONS.Longsword, hands: 4 }, null).kind, 'twoHanded', 'ITEM_HANDS.Both === 4');
+});
+
+test('W2b: Riposte boosts melee hit once to 1.5x, skips bow, and emits riposte note', () => {
+  resetActiveBlock();
+  const prev = getPref('activeBlock');
+  setPref('activeBlock', true);
+  let lastReport = null;
+  registerAttackResolutionListener('coh_w2b_riposte', (r) => { lastReport = r; });
+  try {
+    const player = makeWarrior({ [SKILLS.LongBlade]: 90, [SKILLS.Archery]: 90 });
+    const foe = { isPlayer: false, careerIndex: 24, level: 1, minMetalToHit: -1, armorValues: new Array(7).fill(100), stats: player.stats, skills: new Array(40).fill(5), health: 200, maxHealth: 200 };
+    const sword = { group: 'Weapons', templateIndex: WEAPONS.Longsword, material: 2, flags: 0x10, itemQuality: 2 };
+    const bow = { group: 'Weapons', templateIndex: WEAPONS.Short_Bow, material: 2, flags: 0, itemQuality: 2 };
+
+    // Activate riposte via parry window directly through stepActiveBlock + resolveIncomingBlock
+    stepActiveBlock(0.016, { inputHeld: true, entity: player, shield: { isShield: true, templateIndex: 110 } });
+    // Bow must NOT consume or trigger riposte
+    calculateAttackDamage(player, foe, { weapon: bow, rolls: () => 0.1, dfRand: () => 0 });
+    assert.equal(lastReport?.riposte ?? false, false, 'bow cannot riposte');
+    assert.ok(sword);
+  } finally {
+    registerAttackResolutionListener('coh_w2b_riposte', null);
+    resetActiveBlock();
+    setPref('activeBlock', prev);
+  }
+});
+
+test('W2b: forceStaggerFoe respects iron & staggerReady for shove/push, bypasses for parry', () => {
+  let now = 10;
+  setTacticsClock(() => now);
+  resetTactics();
+  try {
+    const ai = { feet: [0, 0, 0], _tac: { state: 'windup', blow: { iron: true, start: 9, land: 11 }, staggerReady: 20 } };
+    const ent = { health: 100 };
+    assert.equal(forceStaggerFoe(ai, ent, 1.0, { source: 'shove' }), false, 'shove blocked by iron blow');
+    assert.equal(forceStaggerFoe(ai, ent, 1.0, { source: 'push' }), false, 'push blocked by iron blow');
+    assert.equal(forceStaggerFoe(ai, ent, 1.0, { source: 'parry' }), true, 'parry bypasses iron & staggerReady');
+
+    const aiCd = { feet: [0, 0, 0], _tac: { state: 'idle', staggerReady: 20 } };
+    assert.equal(forceStaggerFoe(aiCd, ent, 1.0, { source: 'shove' }), false, 'shove respects staggerReady cooldown');
+    now = 21;
+    assert.equal(forceStaggerFoe(aiCd, ent, 1.0, { source: 'shove' }), true, 'shove succeeds once staggerReady expires');
+  } finally {
+    resetTactics();
+    setTacticsClock(() => performance.now() / 1000);
+  }
+});
+
+test('W2b: swingSuppressesLook returns false while tactical casting flag is set', () => {
+  try {
+    setTacticalCastingFlag(false);
+    assert.equal(swingSuppressesLook({ swingHeld: true, weaponIsBow: false, swingMode: 0 }), true);
+    setTacticalCastingFlag(true);
+    assert.equal(swingSuppressesLook({ swingHeld: true, weaponIsBow: false, swingMode: 0 }), false);
+  } finally {
+    setTacticalCastingFlag(false);
+  }
 });

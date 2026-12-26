@@ -13400,7 +13400,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   const _makeEnemiesHostile = () => makeEnemiesHostile(_liveEnemyDatabase());
   setCombatFeelOnline(params.has('online'));
   const cityGuards = createCityGuards({
-    renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, audio, hitEffects, groundStands: (x, z) => Number.isFinite(heightAt(x, z)),   // FALL-HOLD: a watchman over a pixel not built is held, not stepped
+    renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, playerMotor: player, audio, hitEffects, groundStands: (x, z) => Number.isFinite(heightAt(x, z)),   // FALL-HOLD: a watchman over a pixel not built is held, not stepped
     fx: (r, at, o) => magic.techniqueFx?.(r, at, o),
     playerWeaponSheathed: () => !!weaponRig.playerWeapon.sheathed,   // AUDIT 24 (wave 42): pacification's drawn-weapon penalty
     checkWitness: (victim, feet) => checkCrimeWitness(victim, feet),
@@ -13453,7 +13453,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     inLocation: () => _musicInLocationRect(),   // SOFTCAP5: only the wilderness scales its foes (towns and cities never)
     currentRegionIndex: () => _musicLoc?.regionIndex ?? _questRegionIndex() ?? playerEntity?.currentRegionIndex ?? null,
     skyMinute: () => Math.floor(skyMinutes()),   // TIME1: the wilds' night is the sky's
-    renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, audio, hitEffects, groundStands: (x, z) => Number.isFinite(heightAt(x, z)),   // FALL-HOLD: a foe over a pixel not built is held, not stepped
+    renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, playerMotor: player, audio, hitEffects, groundStands: (x, z) => Number.isFinite(heightAt(x, z)),   // FALL-HOLD: a foe over a pixel not built is held, not stepped
     fx: (r, at, o) => magic.techniqueFx?.(r, at, o),
     viewYaw: () => cam.yaw,
     // REVENANT-FATE: this host opens a beaten revenant's choice; an executed one's pile is the street's dropped loot

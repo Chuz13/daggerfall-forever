@@ -162,7 +162,7 @@ export const GUARD_PLACE_ATTEMPTS = 12;
  *  expression, for a different law). */
 export const GUARD_INDOOR_DOOR_OFFSET = CAPSULE_RADIUS + 0.1;   // 0.45
 
-export function createCityGuards({ renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, audio, onPlayerHurt, currentMinute, rand = Math.random, say = null,
+export function createCityGuards({ renderer, collider, fetchBytes, getTexture, uploadRecordFrame, playerEntity, playerMotor = null, audio, onPlayerHurt, currentMinute, rand = Math.random, say = null,
   hitEffects = null, groundStands = null,   // AUDIT 24 (wave 39): the host's one blood/effect pool; FALL-HOLD: exteriorFoes.js's ground law - the watch has no distance cull at all
   levelBonus = null,   // SEAT1d (Seats-Arc 7.6): CURFEW - () => the levels a watchman is posted stronger (at night in a Curfew town)
   guardScale = null,   // ZONE-WATCH: () => how many times as strong a watchman is posted (the open zone's towns: ten)
@@ -1447,6 +1447,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
           try {
             dmg = blowScaled(g.ai, calculateAttackDamage(g.entity, playerEntity, {   // TACT4: a telegraphed blow's weight
               weapon: wpn,   // AUDIT 18: target group derived from the entity (isPlayer -> Humanoid)
+              parried: _willParry,
               onInflictPoison: (att, tgt, pt) => deferredPoisons.push(pt),
               say,   // C-slice: equipment breaks speak
             }));
@@ -1466,6 +1467,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
             foeAi: g.ai,
             foeEntity: g.entity,
             playerEntity,
+            playerMotor,
             weapon: playerEntity.equip?.slots?.[EQUIP_SLOTS.RightHand] ?? null,
             shield: playerEntity.equip?.slots?.[EQUIP_SLOTS.LeftHand] ?? null,
             audio,
@@ -1718,7 +1720,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
         const pain = enemyPainVoice(foe, damage);
         if (pain && pain.clip >= 0) playEnemyVoiceClip(audio, pain, [foe.ai.feet[0], foe.ai.feet[1] + 0.9, foe.ai.feet[2]], 1, { maxDistance: 16 });   // AUDIT 58: EnemySounds.cs:172-175
         damageGuard(foe, damage, playerFeet, lookDir, { weapon: playerWeapon.strikingWeapon });   // TELL1: the blow's weapon weighs it on a wind-up's poise
-        feelHits.push({ foe, damage, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, ineffective: !!hitMeta?.ineffective, kill: !!(foe.dead || (foe.entity?.health ?? 0) <= 0), staggered: !!foe.ai?.staggered, hitPos, bloodIndex: bi, dist: hDist });
+        feelHits.push({ foe, damage, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, riposte: !!hitMeta?.riposte, ineffective: !!hitMeta?.ineffective, kill: !!(foe.dead || (foe.entity?.health ?? 0) <= 0), staggered: !!foe.ai?.staggered, hitPos, bloodIndex: bi, dist: hDist });
       } else {
         // WeaponManager.cs:609-615: a connecting swing that dealt
         // nothing still makes a noise. The exterior hosts played
@@ -1743,7 +1745,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
         // does, which is exactly why DFU's :630 sits outside the
         // `damage > 0` fork.
         damageGuard(foe, 0, playerFeet, null);
-        feelHits.push({ foe, damage: 0, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, ineffective: !!hitMeta?.ineffective, kill: false, staggered: false, hitPos, bloodIndex: bi, dist: hDist });
+        feelHits.push({ foe, damage: 0, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, riposte: !!hitMeta?.riposte, ineffective: !!hitMeta?.ineffective, kill: false, staggered: false, hitPos, bloodIndex: bi, dist: hDist });
       }
       playerWeaponHitEntity(playerEntity, foe.entity, { mobileType: GUARD_MOBILE_TYPE });   // DISC10-D H1: OnWeaponHitEntity, after DecreaseHealth and HandleAttackFromSource (WeaponManager.cs:627-635) - every connect, the zero-damage one too
     }

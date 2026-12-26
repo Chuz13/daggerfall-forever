@@ -120,6 +120,7 @@ import {
   damageEquipment, // WEAR-VANILLA: DFU's DamageEquipment, the core's wear while the wear module is off
   silverDoubles, // RVN2: a Silver-scarred revenant's double gone, in this core as in the stock's
   isSkeletalTarget, // DEX4b: a mod's skeletal enemy too
+  isActiveBlockRaised,
 } from './formulas.js';
 import { meanerMonstersOn } from './pcaaoMeanerMonsters.js';
 import {
@@ -1072,7 +1073,7 @@ export function pcaaoDamageEquipment(
   if (!modules.armorHitFormulaRedone) {
     const shield = leftHandShield(target);
     shieldBlockSuccess = false;
-    if (shield) {
+    if (shield && !(isPlayer(target) && isActiveBlockRaised())) {
       for (const part of SHIELD_PARTS.get(shield.templateIndex) ?? []) {
         if (shieldBlockSuccess) break;
         if (part === struckBodyPart) shieldBlockSuccess = true;
@@ -1725,6 +1726,7 @@ export function pcaaoAttackDamage(
     onStruck = null,
     blowShare = null,
     wraps = null,
+    parried = false,
     bypassMaterialImmunity = false,
   } = {},
 ) {
@@ -1896,7 +1898,7 @@ export function pcaaoAttackDamage(
       damage = pcaaoBackstabDamage(damage, backstab, rolls, say);
       backstabbed(before, damage);
     }
-    if (damage > 0 && (weapon.poisonType ?? -1) !== -1) {
+    if (damage > 0 && !parried && (weapon.poisonType ?? -1) !== -1) {
       if (onInflictPoison) onInflictPoison(attacker, target, weapon.poisonType);
       weapon.poisonType = -1;
     }
@@ -1913,7 +1915,7 @@ export function pcaaoAttackDamage(
   const shield = leftHandShield(target);
   let shieldStrongSpot = false;
   shieldBlockSuccess = false;
-  if (shield) {
+  if (shield && !(isPlayer(target) && isActiveBlockRaised())) {
     for (const part of SHIELD_PARTS.get(shield.templateIndex) ?? []) {
       if (shieldStrongSpot) break;
       if (part === struckBodyPart) shieldStrongSpot = true;
@@ -1946,7 +1948,7 @@ export function pcaaoAttackDamage(
   // (`notes.shared`), so the tail does not share it twice
   const shared = (d) => (blowShare && d > 0 ? blowShare(d) : d);
   if (blowShare && notes) notes.shared = true;
-  if (modules.equipmentDamageEnhanced)
+  if (modules.equipmentDamageEnhanced && !parried)
     pcaaoDamageEquipment(attacker, target, shared(damage), weapon, struckBodyPart, { rolls, say, modules });
   const preArmor = damage;
   if (AITarget && isMonster(AITarget)) {

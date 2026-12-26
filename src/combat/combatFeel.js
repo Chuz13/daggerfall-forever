@@ -105,6 +105,7 @@ registerAttackResolutionListener('combatFeel', (r) => {
   _hitMeta.set(r.target, {
     critical: !!r.critical,
     backstab: !!r.backstab,
+    riposte: !!r.riposte,
     ineffective: !!r.ineffective,
     hit: !!r.hit,
     damage: Number(r.damage) || 0,
@@ -392,7 +393,9 @@ export function onPlayerMeleeSwing({
     }
   }
 
-  const riposte = anyDamage && consumeRiposteWindow();
+  const anyRiposte = hits.some((h) => h.riposte && (Number(h.damage) || 0) > 0);
+  const anyMeleeDamage = hits.some((h) => (Number(h.damage) || 0) > 0 && h.kind !== 'arrow' && h.kind !== 'ranged');
+  const riposte = anyRiposte || (anyMeleeDamage && consumeRiposteWindow());
   if (riposte) {
     anyCrit = true;
     const first = hits[0];
