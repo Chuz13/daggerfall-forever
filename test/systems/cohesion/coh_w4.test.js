@@ -371,3 +371,38 @@ test('COH-W4b: immersiveTravel allows toggling ship ON when hasDockCaptains=fals
   const defStrict = itPopUpDefaults(IT_POPUP.carriage, settings);
   assert.equal(itTogglePress(IT_POPUP.carriage, defStrict, settings, 'transportClick', { ship: true }), 'mustFindShip');
 });
+
+import { spawnEnemyLoot } from '../../../src/scenes/hostCombat.js';
+
+test('COH-W4a-fix: spawnEnemyLoot with kitSeed produces deterministic equipment across doors and different rolls', () => {
+  const makeFoe = () => ({
+    careerIndex: 7, // Knight (class enemy)
+    isClass: true,
+    items: [],
+    equipTable: new Array(27).fill(null),
+    armorValues: new Array(7).fill(100),
+    stats: { strength: 50, intelligence: 50, willpower: 50, agility: 50, endurance: 50, personality: 50, speed: 50, luck: 50 },
+  });
+  const player = { level: 12, gender: 'male', regionIndex: 17, stats: { luck: 50 } };
+  const basics = { lootTableKey: '-' };
+
+  const ext = makeFoe();
+  const dun = makeFoe();
+  const seed = 0x1234abcd;
+  let r1 = 0.13;
+  let r2 = 0.87;
+  spawnEnemyLoot(ext, 135, basics, player, { kitSeed: seed, where: null, rolls: () => (r1 = (r1 + 0.17) % 1) });
+  spawnEnemyLoot(dun, 135, basics, player, { kitSeed: seed, where: 'dungeon', rolls: () => (r2 = (r2 + 0.31) % 1) });
+
+  assert.equal(ext.weapon?.templateIndex, dun.weapon?.templateIndex);
+  assert.equal(ext.weapon?.material, dun.weapon?.material);
+  assert.equal(ext.weapon?.mwStyle ?? null, dun.weapon?.mwStyle ?? null);
+  assert.deepEqual(ext.armorValues, dun.armorValues);
+  const eqSnap = (e) => e.equipTable.map((it) => (it ? [it.group, it.templateIndex, it.material, it.mwStyle ?? null] : null));
+  assert.deepEqual(eqSnap(ext), eqSnap(dun));
+
+  // Different kitSeed should vary independently
+  const other = makeFoe();
+  spawnEnemyLoot(other, 135, basics, player, { kitSeed: 0xdeadbeef, rolls: () => 0.5 });
+  assert.ok(other.weapon, 'other foe still gets equipped');
+});

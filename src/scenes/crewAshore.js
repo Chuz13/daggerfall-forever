@@ -66,7 +66,7 @@ export function companionPerson(c) {
 /**
  * @param {{
  *   party: () => (ReturnType<typeof import('../systems/naval/crewCompanions.js').createCompanions> | null),
- *   place: () => ({ key: any, spawn: (mobile: number, feet: number[], o: { yaw: number, gender: string }) => Promise<any>,
+ *   place: () => ({ key: any, spawn: (mobile: number, feet: number[], o: { yaw: number, gender: string, kitSeed?: number }) => Promise<any>,
  *     remove: (rec: any) => void, has?: (rec: any) => boolean, spot?: (from: number[], dx: number, dz: number) => number[],
  *     fx?: { arrive?: (rec: any) => void, leave?: (rec: any, done: () => void) => void, jump?: (rec: any, from: number[]) => void } } | null),
  *   leader: () => ({ feet: number[], yaw: number, grounded?: boolean } | null),
@@ -289,7 +289,7 @@ export function createCrewAshore(deps) {
       pending.add(k);
       const at = slotFeet(place, L, i, list.length),
         was = epoch;
-      Promise.resolve(place.spawn(c.mobile, at, { yaw: L.yaw, gender: c.gender }))
+      Promise.resolve(place.spawn(c.mobile, at, { yaw: L.yaw, gender: c.gender, kitSeed: companionPerson(c) }))
         .then((rec) => {
           pending.delete(k);
           if (!rec) return;
