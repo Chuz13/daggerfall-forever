@@ -8744,6 +8744,41 @@ export async function bootWorld(canvas, renderer, params, status) {
   /** WAGONS3: my seat on my driven wagon's bench this frame (hcc.driverSeat - the eye's and the camera's), and where the
    *  body is drawn on it (grown with the rig under the Overworld - the third-person body's seat) - null off a bench. */
   let _driverSeat = null, _driverBodySeat = null;
+  const _validFeet = (f) => Boolean(f && typeof f.length === 'number' && f.length >= 3 && Number.isFinite(f[0]) && Number.isFinite(f[1]) && Number.isFinite(f[2]));
+  const recruitedCompanionBodies = () => {
+    const out = [];
+    const ext = livingSceneHostOf?.()?.getCompanionFoe?.();
+    if (ext && !ext.dead && (ext.entity?.health ?? 1) > 0) out.push(ext);
+    const dun = modes?.dungeonCtx?.getLivingCompanionFoe?.();
+    if (dun && dun !== ext && !dun.dead && (dun.entity?.health ?? 1) > 0) out.push(dun);
+    return out;
+  };
+  const bodyCapsulesOf = (list) => {
+    const out = [];
+    for (const b of list ?? []) {
+      const feet = b?.ai?.feet ?? b?.pos;
+      if (!_validFeet(feet)) continue;
+      out.push({ feet, height: Number.isFinite(b?.ai?.height) ? b.ai.height : (Number.isFinite(b?.height) ? b.height : 1.8), radius: Number.isFinite(b?.ai?.radius) ? b.ai.radius : 0.45 });
+    }
+    return out;
+  };
+  const isUndeadFriendly = (f) =>
+    !f ||
+    f.isPlayer ||
+    f.allied ||
+    f.companion != null ||
+    f.shipmate ||
+    f._pacifiedByOrder ||
+    f.entity?.team === 'PlayerAlly' ||
+    f.entity?.mobileTeam === 'PlayerAlly' ||
+    f.livingRole === 'undead_minion' ||
+    f.livingRole === 'parley_companion' ||
+    f.livingRole === 'recruited_companion' ||
+    f.livingRole === 'apotheosis_champion' ||
+    f.livingRole === 'divine_champion' ||
+    f.puppet ||
+    isSparProtected(f) ||
+    isSparPeaceful(f);
   const hcc = createHorseCartPool({
     riders: { passengers: () => wagonRiders?.passengers() ?? [], go: () => wagonRiders?.go() ?? null, declined: () => wagonRiders?.declined() ?? [], acts: (o, k, kept) => wagonRiders?.acts(o, k, kept) ?? [], press: (o, id, d) => wagonRiders?.press(o, id, d) ?? false, sitsIn: (p, o, k) => wagonRiders?.sitsIn(p, o, k) ?? false },   // WAGONS1; FINAL AUDIT: a rider's own word seats them
     renderer, meshes: { getGpuMesh, cpuModels }, collider: () => collider, now: () => performance.now() / 1000,
@@ -8754,7 +8789,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     visit: { may: (t) => caravanVisitMay(t), enter: (t) => caravanVisitEnter(t) },   // WAGONS2-VISIT: another's caravan, open to me
     horses: () => horseCountOf(playerEntity.items ?? []),   // WAGONS3: my parked pair keeps its second horse while I own two
     playerCapsule: () => (walkMode && playerSpawned ? { feet: player.pos, height: player.height, radius: CAPSULE_RADIUS } : null),   // WAGONS3: my parked wagon's box never stands round me
-    bodyCapsules: () => [...crewAshore.capsules(), ...revenantAshore.capsules(), ...championAshore.capsules(), ...conjurationAshore.capsules(), ...parleyAshore.capsules()],   // FIELD BUGS 2026-10-18 WAGON-ALIGHT: nor round my companions (both layers stand below; the pool steps only once frames run)
+    bodyCapsules: () => [...crewAshore.capsules(), ...revenantAshore.capsules(), ...undeadAshore.capsules(), ...championAshore.capsules(), ...conjurationAshore.capsules(), ...parleyAshore.capsules(), ...bodyCapsulesOf(recruitedCompanionBodies())],   // FIELD BUGS 2026-10-18 WAGON-ALIGHT: nor round my companions (both layers stand below; the pool steps only once frames run)
     renderShift: () => { if (!walkMode || !playerSpawned) return null; const f = player.feetAt(); return [f[0] - player.pos[0], 0, f[2] - player.pos[2]]; },   // WAGONS3: my driven wagon drawn where I am drawn
     peerAnchor: (id) => { const sh = _peerMapPoses.get(id); return sh && (sh.rd | 0) === 2 ? onlineToScene(sh) : null; },   // AUDIT HCC O5: the change key in the wire frame (campToWire is the pose's law, declared with the stream below; read only once frames run); WAGON-HITCH: where another player's cart rider stands as drawn this frame (`rd` 2, the cart - the pose peerRiders stands them on, boat-adjusted; the online frame fills the map before the pool steps), so their trailing wagon hangs from the rider seen here rather than easing apart from it
   });
@@ -11850,14 +11885,18 @@ export async function bootWorld(canvas, renderer, params, status) {
           rec.entity.mobileTeam = 'PlayerAlly';
         }
         const curTgt = rec.ai?.target;
-        const validTgt = curTgt && !curTgt.dead && (curTgt.entity?.health ?? 1) > 0;
+        const validTgt = curTgt && !curTgt.dead && (curTgt.entity?.health ?? 1) > 0 && !isUndeadFriendly(curTgt);
+        if (curTgt && !validTgt && rec.ai) {
+          rec.ai.target = null;
+          rec.ai.secondaryTarget = null;
+        }
         if (!validTgt) {
           const pFeet = walkMode && playerSpawned ? player.pos : cam.pos;
           const activePoolFoes = (modes?.mode === 'dungeon' ? modes?.dungeonCtx?.foes : modes?.mode === 'interior' ? modes?.interiorFoes?.foes : exteriorFoes?.foes) ?? exteriorFoes?.foes ?? [];
           let nearest = null;
           let nearestDist = 45;
           for (const f of activePoolFoes) {
-            if (f && !f.dead && f !== rec && f.ai?.isHostile !== false && f.entity?.team !== 'PlayerAlly' && f.livingRole !== 'undead_minion' && f.livingRole !== 'parley_companion' && !f.puppet && !isSparProtected(f) && !isSparPeaceful(f)) {
+            if (f && !f.dead && f !== rec && f.ai?.isHostile !== false && !isUndeadFriendly(f)) {
               const ff = f.ai?.feet ?? f.pos;
               if (ff) {
                 const dist = Math.hypot(ff[0] - pFeet[0], ff[2] - pFeet[2]);
@@ -11900,7 +11939,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         if (rec.ai) {
           rec.ai.canAct = true;
           const curTgt = rec.ai.target;
-          if (curTgt && (curTgt.isPlayer || curTgt.dead || (curTgt.entity?.health ?? 1) <= 0 || curTgt.entity?.team === 'PlayerAlly' || curTgt.companion != null || isSparProtected(curTgt) || isSparPeaceful(curTgt))) {
+          if (curTgt && (curTgt.dead || (curTgt.entity?.health ?? 1) <= 0 || isUndeadFriendly(curTgt))) {
             rec.ai.target = null;
             rec.ai.secondaryTarget = null;
           }
@@ -14254,7 +14293,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     lairHere: createLairDoor({ maps, blocks, arch, locations: locationIndex, dungeons: _bountyDungeonPixels, regions: _dungeonRegionPixels, here: playerTravelPixel, pastBay: provinceQuestPlaces }),   // LAIR-WORLD: and the lairs past the Bay
     allyMarks: (sp) => allyMarksNear(sp),   // AID1 onto ALLY-CAST: the party mates' bodies, for a beneficial touch, missile or blast (declared beside allyTargetPick, below) - SPELL-GIFT: the spell rides, for the strangers its list may reach
     peerBodies: () => peersNear(),   // SPELLFX1: every player's body, where a peer's drawn missile stops (declared below this engine's build)
-    companionBodies: () => [...crewAshore.bodies(), ...revenantAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies(), ...parleyAshore.bodies()],   // COMPANION-KIT: my companions here - my healing and buffs reach them (REVENANT-COMPANION: the sworn too)
+    companionBodies: () => [...crewAshore.bodies(), ...revenantAshore.bodies(), ...undeadAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies(), ...parleyAshore.bodies(), ...recruitedCompanionBodies()],   // COMPANION-KIT: my companions here - my healing and buffs reach them (REVENANT-COMPANION: the sworn too)
     // DUEL1: my duel opponent's body, for my harmful spells alone, while we fight - and the door the blow leaves by
     duelMark: () => { if (!duelMgr.fighting) return siegeSpellMarks(); const b = duelBody(duelMgr.opponent); return b ? { ...b, name: peerName(b.id) ?? 'your opponent' } : null; },   // AUDIT-SEATS G5: outside a duel, a siege's foes (WILD1: and past them the open zone's fair players)
     castAtDuel: (id, sp) => duelSpellOut(id, sp),
@@ -31842,7 +31881,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     linkItem: (item) => linkItemInChat(item), canPostItem: () => canPostItemInChat(),   // CHAT-POST: the building's and the dungeon's packs link too
     partyNear: () => partyOnMaps(), professionMarks: (feet) => professionMarks(feet),   // DISC23-A: the party's bodies, for the dungeon's and the building's plans (AUDIT pre-merge I-E: those drawn here); NODE-MARKS: the dungeon's veins (and a body the knife may skin) on its compass, at its own feet
     allyMarks: (sp) => allyMarksNear(sp),   // AID1 onto ALLY-CAST: the dungeon's own cast engine gives to the same mates - SPELL-GIFT: and strangers, by the spell
-    companionBodies: () => [...crewAshore.bodies(), ...revenantAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies(), ...parleyAshore.bodies()],   // COMPANION-KIT: my companions underground, for the dungeon's own cast engine (REVENANT-COMPANION: the sworn too)
+    companionBodies: () => [...crewAshore.bodies(), ...revenantAshore.bodies(), ...undeadAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies(), ...parleyAshore.bodies(), ...recruitedCompanionBodies()],   // COMPANION-KIT: my companions underground, for the dungeon's own cast engine (REVENANT-COMPANION: the sworn too)
     openCompanionPack: (rec) => openCompanionPack(rec),   // COMPANION-KIT: a companion activated indoors or underground - his pack
     openRevenantFate: (rec) => openRevenantFate(rec),   // REVENANT-FATE: a beaten revenant indoors or underground - its choice
     openParley: (rec, ctx) => openParleyActor(rec, ctx),   // PARLEY: pacified interactions & active talk-down
@@ -32743,6 +32782,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   if (!_loadedGame) {
     dismissAllMinions();
     clearAllUndeadMinions();
+    clearApotheosisChampions();
     _undeadMinionFoes.clear();
     clearAllCorpses();
   }
@@ -33049,6 +33089,9 @@ export async function bootWorld(canvas, renderer, params, status) {
       const feet = walkMode && playerSpawned ? player.pos : cam.pos;
       cityGuards.makeNpcGuardsIntoEnemies({ pool: _guardPool(), playerFeet: [...feet] }).catch((e) => console.error('[guards]', e));
       _spawnGuards(true);
+    },
+    onBountyCleared: () => {
+      if (!arrestFlow.inCourt()) arrestFlow.crimeCleared();
     },
     spawnCorpse: async (pos, mobType = null) => {
       const p = (pos && (pos[0] !== 0 || pos[2] !== 0)) ? pos : (walkMode && playerSpawned ? player.pos : cam.pos);

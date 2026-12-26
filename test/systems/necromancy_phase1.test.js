@@ -182,12 +182,12 @@ test('UndeadCapacity: minion limits and companionSlots integration', () => {
   assert.equal(usedUndeadPoints(), 3);
   assert.equal(activeUndeadCount(), 2);
 
-  // companionSlots reflects the 2 undead minions!
-  assert.equal(companionsWithYou(), 2);
-  const roster = companionRoster();
+  // Undead minions do NOT occupy companionSlots (reserved exclusively for Crew & Revenants)
+  assert.equal(companionsWithYou(), 0);
+  const roster = activeUndeadRoster();
   assert.equal(roster.length, 2);
   assert.equal(roster[0].name, 'Rattles');
-  assert.equal(roster[0].kind, 'undead');
+  assert.equal(roster[0].type, 'skeleton');
 
   // Can still afford 1 skeleton (3 + 1 = 4 <= 4), but not another zombie (3 + 2 = 5 > 4)
   assert.equal(canAffordUndead(player, 'skeleton'), true);
@@ -196,7 +196,7 @@ test('UndeadCapacity: minion limits and companionSlots integration', () => {
   // Remove a minion
   removeUndeadMinion('skel_1');
   assert.equal(activeUndeadCount(), 1);
-  assert.equal(companionsWithYou(), 1);
+  assert.equal(companionsWithYou(), 0);
 });
 
 // =========================================================================

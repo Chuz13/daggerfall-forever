@@ -5,6 +5,7 @@
 import { t } from '../textManager.js';
 import { getPref } from '../uiPrefs.js';
 import { isOnlinePage } from '../online/onlineLane.js';
+import { registerModSaveData } from '../modSaveData.js';
 import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
 import {
   GROUP_TEMPLATE_INDICES,
@@ -966,7 +967,69 @@ export function getActiveApotheosisChampions() {
 export function clearApotheosisChampions() {
   for (const c of _activeChampions) c.expired = true;
   _activeChampions.length = 0;
+  _championIdCounter = 1;
 }
+
+function getChampionsSaveData() {
+  const champions = _activeChampions
+    .filter((c) => c && !c.dead && !c.expired)
+    .map((c) => ({
+      id: c.id,
+      key: c.key,
+      boat: c.boat || 'apochamp',
+      name: c.name || c.id,
+      roleId: c.roleId ?? null,
+      title: c.title ?? 'Divine Champion',
+      portfolio: c.portfolio ?? null,
+      isAlliedDeityChampion: Boolean(c.isAlliedDeityChampion),
+      alliedDeityId: c.alliedDeityId ?? null,
+      alliedDeityName: c.alliedDeityName ?? null,
+      isConvertedChampion: Boolean(c.isConvertedChampion),
+      convertedFromDeityId: c.convertedFromDeityId ?? null,
+      mobile: c.mobile ?? null,
+      gender: c.gender || 'male',
+      health: Number.isFinite(c.health) ? c.health : null,
+      maxHealth: Number.isFinite(c.maxHealth) ? c.maxHealth : null,
+      faithAtCast: Number.isFinite(c.faithAtCast) ? c.faithAtCast : null,
+      rank: Number.isFinite(c.rank) ? c.rank : 1,
+      romanRank: c.romanRank ?? 'I',
+      healthMult: Number.isFinite(c.healthMult) ? c.healthMult : 1,
+      damageScale: Number.isFinite(c.damageScale) ? c.damageScale : 1,
+      summonedAtMinutes: Number.isFinite(c.summonedAtMinutes) ? c.summonedAtMinutes : 0,
+      expiresAtMinutes: Number.isFinite(c.expiresAtMinutes) ? c.expiresAtMinutes : 0,
+      stance: c.stance || 'follow',
+    }));
+  return { counter: _championIdCounter, champions };
+}
+
+function restoreChampionsSaveData(data) {
+  clearApotheosisChampions();
+  let maxCounter = Math.max(1, Math.trunc(Number(data?.counter) || 1));
+  const list = data?.champions;
+  if (Array.isArray(list)) {
+    for (const c of list) {
+      if (!c || !c.id) continue;
+      const m = /_(\d+)$/.exec(String(c.id));
+      if (m) {
+        const n = Number(m[1]);
+        if (Number.isFinite(n) && n + 1 > maxCounter) maxCounter = n + 1;
+      }
+      _activeChampions.push({
+        ...c,
+        dead: false,
+        expired: false,
+      });
+    }
+  }
+  _championIdCounter = maxCounter;
+}
+
+registerModSaveData('dff-apotheosis-champions', {
+  newSaveData: () => ({ counter: 1, champions: [] }),
+  getSaveData: getChampionsSaveData,
+  restoreSaveData: restoreChampionsSaveData,
+  newGame: () => clearApotheosisChampions(),
+});
 
 /** Summons 1 (or 4 for a party) thematic Divine Champions scaled from Faith at cast time for 24h (1440m). */
 export function summonApotheosisChampions(playerEntity, count = 1, { faithAtCast = null, nowMinutes = null } = {}) {
@@ -1224,8 +1287,12 @@ export function tickApotheosisMythicDecay(entity, nowMinutes = 0, { daysOverride
   const faithBefore = apo.faith;
   const reg = Number.isInteger(entity?.currentRegionIndex) ? entity.currentRegionIndex : 17;
   const curBounty = Number(entity?.regionalBounties?.[reg] ?? 0) || 0;
-  const curLegalRep = Number(entity?.legalRep?.[reg] ?? 0) || 0;
-  const orderLawful = apo.portfolio === 'order' && curBounty === 0 && curLegalRep >= 15;
+  const curLegalRep = Number(entity?.regionData?.[reg]?.legalRep ?? entity?.legalRep?.[reg] ?? 0) || 0;
+  const activeCrime = (Number(entity?.crimeCommitted ?? 0) || 0) !== 0;
+  const rc = entity?.regionConditions?.[reg];
+  const banishedFlag = Boolean(rc && (Number(rc.severePunishmentFlags ?? 0) & 1) !== 0);
+  const isCurrentlyBanished = banishedFlag && (rc.banishedUntil == null || !Number.isFinite(nowMinutes) || nowMinutes < rc.banishedUntil);
+  const orderLawful = apo.portfolio === 'order' && !activeCrime && !isCurrentlyBanished && curBounty === 0 && curLegalRep >= 15;
 
   let startDay;
   let endDay;

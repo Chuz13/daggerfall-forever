@@ -6,11 +6,11 @@
 // 2. Control pool scales smoothly from player's Intelligence, Willpower, and Mysticism skill.
 // 3. Registers under kind 'undead' with companionSlots.js so other systems know how many walk at heel.
 
-import { registerCompanionCount, registerCompanionRoster } from '../companionSlots.js';
 import { liveStat } from '../statMods.js';
 import { skillValue, SKILLS } from '../skills.js';
 import { FORK_FLAGS } from '../../config/forkFlags.js';
 import { NecroConfig, CAP_MODES } from './necroConfig.js';
+import { registerModSaveData } from '../modSaveData.js';
 
 export const UNDEAD_SLOT_COST = Object.freeze({
   skeleton: 1,
@@ -309,13 +309,66 @@ export const undeadParty = {
 };
 
 /**
- * Registers this subsystem with DFF's unified companion slots engine.
+ * Adapter initializer (kept for caller compatibility).
+ * Undead minions deliberately do NOT register into companionSlots.js:
+ * COMPANION_SLOTS (3) belongs exclusively to Naval Crew and Sworn Revenants
+ * so revenantAshoreTick() never auto-evicts Revenants.
  */
 export function initUndeadCompanionAdapter() {
   if (!FORK_FLAGS.ENABLE_NECROMANCY) return;
-  registerCompanionCount('undead', () => activeUndeadCount());
-  registerCompanionRoster('undead', () => activeUndeadRoster());
 }
+
+/** Plain-whitelist serializer for undead minions (never includes sceneBody). */
+function getUndeadSaveData() {
+  const minions = _activeMinions
+    .filter((m) => m && !m.dead && !m.controlled)
+    .map((m) => ({
+      id: m.id,
+      type: m.type || 'skeleton',
+      name: m.name || `Raised ${m.type || 'Undead'}`,
+      title: m.title ?? null,
+      health: Number.isFinite(m.health) ? m.health : 50,
+      maxHealth: Number.isFinite(m.maxHealth) ? m.maxHealth : 50,
+      slotCost: Number.isFinite(m.slotCost) ? m.slotCost : (UNDEAD_SLOT_COST[m.type] ?? 1),
+      upkeep: m.upkeep ?? null,
+      stance: m.stance || 'follow',
+      mobile: m.mobile ?? null,
+      gender: m.gender ?? null,
+    }));
+  return { minions };
+}
+
+function restoreUndeadSaveData(data) {
+  clearAllUndeadMinions();
+  const list = data?.minions;
+  if (!Array.isArray(list)) return;
+  for (const m of list) {
+    if (!m || !m.id) continue;
+    addUndeadMinion({
+      id: m.id,
+      type: m.type || 'skeleton',
+      name: m.name || m.title || `Raised ${m.type || 'Undead'}`,
+      health: Number.isFinite(m.health) ? m.health : 50,
+      maxHealth: Number.isFinite(m.maxHealth) ? m.maxHealth : 50,
+      slotCost: Number.isFinite(m.slotCost) ? m.slotCost : (UNDEAD_SLOT_COST[m.type] ?? 1),
+      upkeep: m.upkeep ?? null,
+    });
+    const added = _activeMinions[_activeMinions.length - 1];
+    if (added) {
+      added.title = m.title ?? added.name;
+      added.stance = m.stance || 'follow';
+      if (m.mobile != null) added.mobile = m.mobile;
+      if (m.gender != null) added.gender = m.gender;
+    }
+  }
+}
+
+registerModSaveData('dff-undead-minions', {
+  newSaveData: () => ({ minions: [] }),
+  getSaveData: getUndeadSaveData,
+  restoreSaveData: restoreUndeadSaveData,
+  newGame: () => clearAllUndeadMinions(),
+});
 
 /**
  * Clears all active undead minions from the capacity tracker.

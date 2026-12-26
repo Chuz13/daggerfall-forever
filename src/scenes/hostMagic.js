@@ -560,7 +560,9 @@ export function createPlayerMagic({
     const out = [];
     for (const rec of list) {
       const f = rec?.ai?.feet;
-      if (!rec || rec.dead || rec._knockedOut || !rec.entity || rec.puppet || !Array.isArray(f) || f.length !== 3 || !f.every(Number.isFinite)) continue;
+      const validFeet = f && typeof f.length === 'number' && f.length >= 3
+        && Number.isFinite(f[0]) && Number.isFinite(f[1]) && Number.isFinite(f[2]);
+      if (!rec || rec.dead || rec._knockedOut || !rec.entity || rec.puppet || !validFeet) continue;
       out.push({ companion: true, rec, name: rec.entity.name || 'your companion', dead: false, ai: { feet: f, height: Number.isFinite(rec.ai.height) && rec.ai.height > 0 ? rec.ai.height : CAPSULE_HEIGHT } });
     }
     return out;
