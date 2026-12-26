@@ -19,6 +19,7 @@ Follow every rule below whenever adding, renaming, or modifying an in-game setti
 2. **Multi-tier options & live L10N getters**:
    - ALWAYS use the `tier(value, () => t(...))` helper (never `{ value, label }` objects), and ensure `initial` matches one of the tier values.
    - Define `title`, `note`, `effect`, and tier labels as getters calling `t(...)` so live language switching works.
+   - On any tiered row whose off-state label is not verbatim `'Off'`, explicitly declare `control.classic` (canonical tier value) so `All Off` / `Restore` work across all 26 locales without matching translated display strings.
 3. **Register `'feat:<id>'` in `CATEGORIES` (`src/ui/settings/settingsMap.js`)**:
    - Place it under the appropriate tab and section — the menu renders ONLY items present in `settingsMap.js`.
    - Any new tab/section titles must use `() => t(...)`.
@@ -30,9 +31,13 @@ Use `port:<key>` only for `stepRow` sliders, action buttons, direct entity state
 3. Ensure `row.dataset.opt = '<id>'` (and `row.dataset.pref = '<prefKey>'` for pref-backed rows) is set (`prefRow`, `stepRow`, and `choiceRow` set these automatically; custom DOM rows must set them explicitly or `portPool()` will silently drop the row).
 4. For in-game settings, do NOT hide the row behind `if (!pause)` and do NOT set `row.dataset.live = '0'`, or it will disappear from the in-game ESC pause menu.
 5. **Register `'port:<id>'` in `CATEGORIES` (`src/ui/settings/settingsMap.js`)**.
+6. When silencing a `FORK_FLAGS`-disabled option offline (`ENABLE_SHOP`, `ENABLE_ONLINE_PLAY`, `ENABLE_ARMORY`, `ENABLE_DFO_RAIDING_PARTIES`), hide it in `itemNodes`, `itemMatches`, `modsIndexRows`, and changed counters — NEVER remove it from `settingsMap.js` or `portPool()` (preserves `org2_options.test.js` bijection).
 
 ## 4. Live Runtime Reads
 - Gameplay code must read `getPref('<key>')` dynamically (or subscribe via `addPrefListener`) — never cache `getPref(...)` once at module load for in-game toggles.
+- Never cache `const door = isFeatureActive() ? createDoor() : null;` once in `bootWorld()` for live toggles; initialize lazily or subscribe via `addPrefListener`.
+- Avoid silent cross-system shutdown cascades: toggling one feature OFF must not invisibly disable unrelated systems without explicit UI disclosure.
+- When updating `GRAPHICS_PRESETS` (`src/systems/graphicsPresets.js`), respect `org2_options.test.js` pins: `PRESET_ROWS` accepts only tiered (`c.tiers`) rows mirrored in `COST`, `PRESET_PARTS` accepts only drawer `c.parts`, and `High` must equal every row's default.
 
 ## 5. Localization & Branding Hygiene
 - Add all new `t(...)` keys minimally across all 26 `locales/<lang>/Port_Strings.csv` files.

@@ -122,6 +122,7 @@ Upon ascending to Godhood:
   * Whenever an Ascended God would suffer lethal damage, death is unconditionally intercepted (bypassing normal respawn settings).
   * **Cost:** **`150 Faith`**. *(If you have `< 150` Faith, Divine Rebirth fails with a notice and mortal death occurs.)*
   * **Effect:** Deducts `150` Faith, restores **100% Health, Magicka, and Fatigue**, purges bleeding and negative effects (`poison`, `disease`, `drainAttribute`, `drainSkill`, `paralyze`, `silence`, continuous damage), plays a golden-white flash, advances the world clock **`+1` day (`+1,440` min)**, ends active combat/sieges, and despawns nearby hostiles without kill credit.
+* **Supernatural Compatibility (By Design):** Ascended Godhood (`entity.apotheosis`) intentionally stacks with **Vampirism**, **Lycanthropy**, and **Lichdom / Ancient Lichdom** (while those three curses remain mutually exclusive with one another).
 
 ---
 

@@ -26,6 +26,7 @@
 // zero, and the text stays the lab's.
 
 import { frustumPlanes, aabbOutside } from './frustum.js';   // PERF2: the field draws only the cells in view
+import { multiply } from '../world/mat4.js';
 import { smoothstep } from '../systems/mathf.js';   // GRASS2: the host's blade budget is a bound on the shader's fade, so the two must be the SAME curve
 import { buildTuftMips, buildTuftSheet, pixelGrass, PX_RAMP_STEPS, PX_TINT_BANDS, PX_BLADES_PER_TUFT } from './grassPixelArt.js';   // GRASS-PX: the tuft sheet and the pixel style's numbers
 import { meadowGrass, buildMeadowMips, meadowCardCorners, meadowCardIndices, MEADOW_SLOTS, MEADOW_CARDS, MEADOW_CARDS_FAR, MEADOW_NEAR_AT, MEADOW_BLADES_PER_TUFT, MEADOW_VARIANTS, MEADOW_LUSH, MEADOW_SHARES, MEADOW_PATCH_SCALE,
@@ -2246,8 +2247,8 @@ export class LabGrassRenderer {
     // frame. Drawn with culling on, every blade whose winding faced away
     // vanished, which is grass that "disappears" as the eye turns. Off
     // for the grass, back on after, as the renderer left it.
-    const culled = gl.isEnabled(gl.CULL_FACE);
-    if (culled) gl.disable(gl.CULL_FACE);
+    const culled = true;
+    gl.disable(gl.CULL_FACE);
     gl.uniformMatrix4fv(u.uVP, false, o);
     gl.uniform1f(u.uTime, timeSeconds);
     gl.uniform1f(u.uWind, wind.speed);
@@ -2379,6 +2380,35 @@ export class LabGrassRenderer {
     gl.bindVertexArray(null);
     gl.disable(gl.BLEND);
     if (culled) gl.enable(gl.CULL_FACE);
+  }
+
+  /** Check whether any grass slot survives range + frustum culling (reusing slot scratch buffers). */
+  prepareVisible(proj, view, eye, range = LAB_GRASS.range) {
+    if (!this.slotBox?.length) {
+      this.drawn.slots = 0;
+      this.drawn.blades = 0;
+      this.drawn.kept = 0;
+      return false;
+    }
+    const vp = this._prepVP ?? (this._prepVP = new Float32Array(16));
+    multiply(proj, view, vp);
+    const planes = frustumPlanes(vp, this._planes);
+    const S = this.slotBox.length;
+    const p = this.perCell;
+    const r2 = range * range;
+    for (let slot = 0; slot < S; slot++) {
+      const box = this.slotBox[slot];
+      if (!box) continue;
+      if ((this.slotCount ? this.slotCount[slot] : p) <= 0) continue;
+      const dx = Math.max(box[0] - eye[0], 0, eye[0] - box[3]);
+      const dz = Math.max(box[2] - eye[2], 0, eye[2] - box[5]);
+      if (dx * dx + dz * dz > r2) continue;
+      if (!aabbOutside(planes, box)) return true;
+    }
+    this.drawn.slots = 0;
+    this.drawn.blades = 0;
+    this.drawn.kept = 0;
+    return false;
   }
 
   /** PERF2: point the instance attributes at one slot's run. WebGL2

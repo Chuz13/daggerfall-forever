@@ -751,23 +751,24 @@ ${RW_MAIN_DERIVS}
 ${RW_MAIN_CUTOUT}
   vec3 ng = normalize(vNormal);
   vec3 n = ng;
-  vec3 sdDpx = dFdx(vWorldPos), sdDpy = dFdy(vWorldPos);
-  vec2 sdDux = dFdx(vUV), sdDuy = dFdy(vUV);
+  vec3 sdDpx = rwDp1, sdDpy = rwDp2;
+  vec2 sdDux = rwDuv1, sdDuy = rwDuv2;
   vec3 camVec = uCamPos - vWorldPos;
   float sdDist = length(camVec);
   vec3 wetV = camVec / max(sdDist, 1e-4);
   float sdRough = 0.72, sdCav = 1.0;
-  if (uSurfaceDetail > 0.5 && sdDist < 40.0 && amMode == 0) {
+  if (uSurfaceDetail > 0.5 && sdDist < 28.0 && amMode == 0) {
     vec2 ts = 1.0 / vec2(textureSize(uTex, 0));
     float fp = max(length(sdDux / ts), length(sdDuy / ts));
-    float fade = (1.0 - smoothstep(18.0, 40.0, sdDist)) * (1.0 - smoothstep(1.2, 3.6, fp));
+    float fade = (1.0 - smoothstep(14.0, 28.0, sdDist)) * (1.0 - smoothstep(1.2, 3.6, fp));
     vec3 luma = vec3(0.2126, 0.7152, 0.0722);
     float l0 = dot(tex.rgb, luma);
     if (fade > 0.001) {
-      float lR = dot(textureLod(uTex, vUV + vec2(ts.x, 0.0), 0.0).rgb, luma);
-      float lL = dot(textureLod(uTex, vUV - vec2(ts.x, 0.0), 0.0).rgb, luma);
-      float lU = dot(textureLod(uTex, vUV + vec2(0.0, ts.y), 0.0).rgb, luma);
-      float lD = dot(textureLod(uTex, vUV - vec2(0.0, ts.y), 0.0).rgb, luma);
+      float sdLod = max(0.0, log2(max(fp, 1.0)));
+      float lR = dot(textureLod(uTex, vUV + vec2(ts.x, 0.0), sdLod).rgb, luma);
+      float lL = dot(textureLod(uTex, vUV - vec2(ts.x, 0.0), sdLod).rgb, luma);
+      float lU = dot(textureLod(uTex, vUV + vec2(0.0, ts.y), sdLod).rgb, luma);
+      float lD = dot(textureLod(uTex, vUV - vec2(0.0, ts.y), sdLod).rgb, luma);
       vec2 dl = clamp(vec2(lR - lL, lU - lD) * 0.5, vec2(-0.35), vec2(0.35));
       float uvDet = sdDux.x * sdDuy.y - sdDuy.x * sdDux.y;
       if (abs(uvDet) > 1e-10 && dot(dl, dl) > 0.0) {
@@ -1297,15 +1298,16 @@ void main() {
   vec3 camVec = uCamPos - vWorldPos;
   float sdDist = length(camVec);
   vec3 wetV = camVec / max(sdDist, 1e-4);
-  if (uSurfaceDetail > 0.5 && sdDist < 38.0) {
-    float fade = (1.0 - smoothstep(16.0, 38.0, sdDist)) * (1.0 - smoothstep(0.035, 0.14, wetAt.y)) * (1.0 - 0.65 * snowC);
+  if (uSurfaceDetail > 0.5 && sdDist < 28.0) {
+    float fade = (1.0 - smoothstep(14.0, 28.0, sdDist)) * (1.0 - smoothstep(0.035, 0.14, wetAt.y)) * (1.0 - 0.65 * snowC);
     if (fade > 0.001) {
       vec2 ts = 1.0 / vec2(textureSize(uTileArr, 0).xy);
       vec3 luma = vec3(0.2126, 0.7152, 0.0722);
-      float lR = dot(textureLod(uTileArr, vec3(fract(tuv + vec2(ts.x, 0.0)), float(layer)), 0.0).rgb, luma);
-      float lL = dot(textureLod(uTileArr, vec3(fract(tuv - vec2(ts.x, 0.0)), float(layer)), 0.0).rgb, luma);
-      float lU = dot(textureLod(uTileArr, vec3(fract(tuv + vec2(0.0, ts.y)), float(layer)), 0.0).rgb, luma);
-      float lD = dot(textureLod(uTileArr, vec3(fract(tuv - vec2(0.0, ts.y)), float(layer)), 0.0).rgb, luma);
+      float sdLod = clamp(log2(max(sdDist * 0.125, 1.0)), 0.0, 3.0);
+      float lR = dot(textureLod(uTileArr, vec3(fract(tuv + vec2(ts.x, 0.0)), float(layer)), sdLod).rgb, luma);
+      float lL = dot(textureLod(uTileArr, vec3(fract(tuv - vec2(ts.x, 0.0)), float(layer)), sdLod).rgb, luma);
+      float lU = dot(textureLod(uTileArr, vec3(fract(tuv + vec2(0.0, ts.y)), float(layer)), sdLod).rgb, luma);
+      float lD = dot(textureLod(uTileArr, vec3(fract(tuv - vec2(0.0, ts.y)), float(layer)), sdLod).rgb, luma);
       vec2 dl = clamp(vec2(lR - lL, lU - lD) * 0.5, vec2(-0.35), vec2(0.35));
       sdBump = (transpose(ROT[t]) * dl) * (2.4 * fade);
     }

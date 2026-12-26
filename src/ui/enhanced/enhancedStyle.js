@@ -3628,7 +3628,7 @@ ${paceControlsCss('tview')}
   .travelpanel-junction { width: 108px; height: 108px; right: 12px; }
 }
 
-.hud-compass { position: relative; width: min(520px, 60vw); height: 26px;
+.hud-compass { position: relative; width: min(520px, 60vw); height: 26px; contain: layout style;
   border-bottom: 2px solid rgba(125,116,96,0.55); }
 .hud-strip { position: absolute; inset: 0; overflow: hidden; }
 .hud-point { position: absolute; top: 2px; transform: translateX(-50%);

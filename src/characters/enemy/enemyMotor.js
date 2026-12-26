@@ -232,12 +232,18 @@ export function blockedByIllusionEffect(seesThrough, { invisible = false, blendi
  *  collider's ray includes closed action doors (they are collider
  *  buckets), which DFU's static-only mask lets sound pass - a
  *  closed door muffles here. */
+const _rayCenter = [0, 0, 0];
+const _rayEye = [0, 0, 0];
+const _rayTEye = [0, 0, 0];
+const _rayDir = [0, 0, 0];
+
 export function canHearTarget(collider, feet, height, targetFeet, dist, centreOffset = height / 2, targetCentreOffset = CAPSULE_HEIGHT / 2) {
   if (dist >= HEARING_RADIUS) return false;
-  const center = [feet[0], feet[1] + centreOffset, feet[2]];   // EnemySenses.cs:942 casts from transform.position
-  const ex = targetFeet[0] - center[0], ey = targetFeet[1] + targetCentreOffset - center[1], ez = targetFeet[2] - center[2];   // ...toward the target's transform
+  _rayCenter[0] = feet[0]; _rayCenter[1] = feet[1] + centreOffset; _rayCenter[2] = feet[2];   // EnemySenses.cs:942 casts from transform.position
+  const ex = targetFeet[0] - _rayCenter[0], ey = targetFeet[1] + targetCentreOffset - _rayCenter[1], ez = targetFeet[2] - _rayCenter[2];   // ...toward the target's transform
   const el = Math.hypot(ex, ey, ez) || 1;
-  const hit = collider.raycast(center, [ex / el, ey / el, ez / el], el);
+  _rayDir[0] = ex / el; _rayDir[1] = ey / el; _rayDir[2] = ez / el;
+  const hit = collider.raycast(_rayCenter, _rayDir, el);
   return !Number.isFinite(hit) || hit >= el - 1e-3;
 }
 
@@ -274,24 +280,25 @@ export function canSeeTarget(collider, feet, yaw, height, targetFeet, targetHeig
   const radius = Number.isFinite(sightRadius) && sightRadius > 0 ? sightRadius : SIGHT_RADIUS;   // CAMP-SIGHT: a per-foe override (wilderness camps), else DFU's own. P13: the S8 half-sight chameleon interim retired - concealment is the illusion gate now
   if (dist >= radius) return false;
   if (!withinYaw(yaw, dx, dz, FIELD_OF_VIEW / 2)) return false;
-  const eye = [feet[0], feet[1] + height * EYE_FRAC, feet[2]];
-  const tEye = [targetFeet[0], targetFeet[1] + targetHeight * EYE_FRAC, targetFeet[2]];
-  const ex = tEye[0] - eye[0], ey = tEye[1] - eye[1], ez = tEye[2] - eye[2];
+  _rayEye[0] = feet[0]; _rayEye[1] = feet[1] + height * EYE_FRAC; _rayEye[2] = feet[2];
+  _rayTEye[0] = targetFeet[0]; _rayTEye[1] = targetFeet[1] + targetHeight * EYE_FRAC; _rayTEye[2] = targetFeet[2];
+  const ex = _rayTEye[0] - _rayEye[0], ey = _rayTEye[1] - _rayEye[1], ez = _rayTEye[2] - _rayEye[2];
   const el = Math.hypot(ex, ey, ez) || 1;
+  _rayDir[0] = ex / el; _rayDir[1] = ey / el; _rayDir[2] = ez / el;
   if (blockerOut && collider.raycastHit) {
-    const h = collider.raycastHit(eye, [ex / el, ey / el, ez / el], Math.min(radius, el));
+    const h = collider.raycastHit(_rayEye, _rayDir, Math.min(radius, el));
     const seen = !Number.isFinite(h.dist) || h.dist >= el - 1e-3;
     if (!seen) blockerOut.key = h.key;
-    return seen && !coveredSight(collider, eye, ex / el, ey / el, ez / el, el);
+    return seen && !coveredSight(collider, _rayEye, _rayDir, el);
   }
-  const hit = collider.raycast(eye, [ex / el, ey / el, ez / el], Math.min(radius, el));
-  return (!Number.isFinite(hit) || hit >= el - 1e-3) && !coveredSight(collider, eye, ex / el, ey / el, ez / el, el);
+  const hit = collider.raycast(_rayEye, _rayDir, Math.min(radius, el));
+  return (!Number.isFinite(hit) || hit >= el - 1e-3) && !coveredSight(collider, _rayEye, _rayDir, el);
 }
 
 /** TACT1: does cover (a tree, a crate, a statue - ai/cover.js) stand between the eye and a target `el` away along
- *  the unit (ux, uy, uz)? Never with the Enhanced AI switch off. A cover hit is no door, so `blockerOut` is left. */
-function coveredSight(collider, eye, ux, uy, uz, el) {
-  return coverDistance(collider, eye, [ux, uy, uz], el, true) < el - 1e-3;   // AUDIT TACT B2: a line of sight - one in a crown is seen in it
+ *  the unit dir? Never with the Enhanced AI switch off. A cover hit is no door, so `blockerOut` is left. */
+function coveredSight(collider, eye, dir, el) {
+  return coverDistance(collider, eye, dir, el, true) < el - 1e-3;   // AUDIT TACT B2: a line of sight - one in a crown is seen in it
 }
 
 // EnemyMotor.cs:34 - the maximum distance to open a door.
@@ -1617,11 +1624,13 @@ export class EnemyAI {
       return;
     }
     this._acc = (this._acc ?? 0) + Math.min(dt, MAX_FRAME_DT);
+    this._sensedThisUpdate = false;
     while (this._acc >= FIXED_DT) {
       this._acc -= FIXED_DT;
       this._step(FIXED_DT, playerFeet, senses, paralyzed, paused);
       this._heightAdjust(FIXED_DT);   // DOOR-JAM: FixedUpdate's last call (EnemyMotor.cs:176), after every Move of the step
     }
+    this._sensedThisUpdate = false;
   }
 
   /**
@@ -2050,8 +2059,11 @@ export class EnemyAI {
     if (targeting && targetFeet == null) {
       this.inSight = false;
       this.detected = false;
-    } else {
+      this._sensedThisUpdate = false;
+    } else if (!this._sensedThisUpdate || classicTicks > 0 || this._sensedTarget !== this.target) {
       this._senses(targetFeet, senses);
+      this._sensedThisUpdate = true;
+      this._sensedTarget = this.target;
     }
     // AUDIT 26 F014 (UpdateTimers, UNCONDITIONAL - EnemyMotor.cs runs
     // it every FixedUpdate at :170, after the CanAct writers and

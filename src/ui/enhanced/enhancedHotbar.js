@@ -172,6 +172,10 @@ let lastPaused = true; // AUDIT CONTRIB H1: a window or the freed cursor - the k
 const keysPaused = () => hostPaused() ?? lastPaused;
 let keysSig = ''; // KB1 + MULTI-HB: the bindings/layout signature the chips were named at
 let lastSig = null;
+let lastChromeSig = '';
+let lastScanKey = '';
+let lastScanEntity = null;
+let hbScanTick = 0;
 let keysBound = false;
 let unbindTips = () => {};
 let captionTimer = null;
@@ -634,6 +638,10 @@ function build() {
  *  vitals. Called from the enhanced HUD's build; safe to call again.
  *  DIAMOND-HB: `diamondEl` is the diamond's place - the quickslot block in the bottom-left corner. */
 export function mountHotbarDock(dockEl, diamondEl = null) {
+  lastChromeSig = '';
+  lastScanKey = '';
+  lastScanEntity = null;
+  hbScanTick = 0;
   if (typeof document === 'undefined') return;
   if (!bar) build();
   dock = dockEl;
@@ -712,13 +720,13 @@ export function drawEnhancedHotbar(entity, opts = {}) {
     liveOpts = opts;
     liveEntity = entity ?? null;
   }
-  paint();
+  paint(true);
 }
 
 /** Where the bar is and whether it shows - then the slots, when they
  *  changed. Called by the frame and by every act that changes a slot, so
  *  a window that pauses the frame still sees its drop land at once. */
-function paint() {
+function paint(fromFrame = false) {
   if (!bar) return;
   // PAD-ARRANGE: the mouse or the keyboard took the hands back - the pad's hand and its raised bar go with the pad
   if ((hand || arranging) && !padInHand()) {
@@ -748,15 +756,14 @@ function paint() {
       dropLayer = null;
     }
   }
-  bar.classList.toggle('on', shown);
-  bar.classList.toggle('dropping', dropping);
-  bar.classList.toggle('tuck', dropping && tuckUnderWindows()); // PADPLUS5
+  const tuck = dropping && tuckUnderWindows(); // PADPLUS5
   const xb = crossbarMode(); // PADPLUS1
   const shape = xb ? 'xb' : on && hotbarDiamond() ? 'quad' : 'row'; // DIAMOND-HB: and the diamond's four
   if (shape !== barShape) {
     barShape = shape;
     xbOn = xb;
     layout(shape);
+    lastChromeSig = '';
   }
   if (xb) paintBadges();
   // DIAMOND-HB: diamond sockets - the diamond's always, the row's when Diamonds is chosen
@@ -767,6 +774,7 @@ function paint() {
     bar.classList.toggle('hb-gemrow', gems === 'row');
     refit();
     lastSig = null;
+    lastChromeSig = '';
     for (let k = 0; k < iconKeys.length; k++) iconKeys[k] = null; // slot size changed: redraw icons
     for (let k = 0; k < topIconKeys.length; k++) topIconKeys[k] = null;
   }
@@ -777,9 +785,7 @@ function paint() {
   }
   const pvp = secondOn();
   if (second) raiseSync(); // PVP-SET: the menu's raise
-  bar.classList.toggle('hb-pvp', pvp);
   const label = pvp ? String(second.label?.() ?? '') : '';
-  if (pvpBtn && pvpBtn.textContent !== label) pvpBtn.textContent = label;
   const hintText =
     (pvp && dropping && second.hint?.()) ||
     (hand
@@ -793,7 +799,6 @@ function paint() {
           : editing
             ? HINT_EDIT
             : HINT_DROP); // PAD-ARRANGE; PVP-SET: the menu's own
-  if (hint && hint.textContent !== hintText) hint.textContent = hintText;
 
   // MULTI-HB: row assignment, stacked mode, and pager state
   const nBars = hotbarCount();
@@ -804,27 +809,37 @@ function paint() {
   const botPage = pvp ? 0 : stacked && nBars === 2 ? 0 : curPage;
   const topPage = stacked ? (nBars === 2 ? 1 : secPage) : -1;
   const chordMode = hotbarChordMode();
-  bar.classList.toggle('hb-stacked', stacked);
-  bar.classList.toggle('hb-multibar', shape === 'row' && !pvp && nBars > 1);
-  if (topRow) {
-    topRow.style.display = topPage >= 0 ? '' : 'none';
-    topRow.classList.toggle('hb-row-active', topPage === curPage);
-    topRow.classList.toggle('hb-row-sec', topPage >= 0 && topPage !== curPage);
+  const chromeSig = `${shown ? 1 : 0}|${dropping ? 1 : 0}|${tuck ? 1 : 0}|${pvp ? 1 : 0}|${shape}|${gems}|${stacked ? 1 : 0}|${nBars}|${curPage}|${botPage}|${topPage}|${label}|${hintText}`;
+  if (chromeSig !== lastChromeSig) {
+    lastChromeSig = chromeSig;
+    bar.classList.toggle('on', shown);
+    bar.classList.toggle('dropping', dropping);
+    bar.classList.toggle('tuck', tuck);
+    bar.classList.toggle('hb-pvp', pvp);
+    if (pvpBtn && pvpBtn.textContent !== label) pvpBtn.textContent = label;
+    if (hint && hint.textContent !== hintText) hint.textContent = hintText;
+    bar.classList.toggle('hb-stacked', stacked);
+    bar.classList.toggle('hb-multibar', shape === 'row' && !pvp && nBars > 1);
+    if (topRow) {
+      topRow.style.display = topPage >= 0 ? '' : 'none';
+      topRow.classList.toggle('hb-row-active', topPage === curPage);
+      topRow.classList.toggle('hb-row-sec', topPage >= 0 && topPage !== curPage);
+    }
+    if (mainRow) {
+      mainRow.classList.toggle('hb-row-active', !stacked || botPage === curPage);
+      mainRow.classList.toggle('hb-row-sec', stacked && botPage !== curPage);
+    }
+    if (pager) {
+      pager.style.display = shape === 'row' && !pvp && nBars > 1 ? 'flex' : 'none';
+      pagerBtns.forEach((btn, idx) => {
+        btn.style.display = idx < nBars ? '' : 'none';
+        btn.classList.toggle('on', idx === curPage);
+        btn.classList.toggle('sec', stacked && idx !== curPage && (idx === topPage || idx === botPage));
+      });
+    }
+    for (let i = 0; i < slots.length; i++) slots[i].node.dataset.page = String(botPage);
+    for (let i = 0; i < topSlots.length; i++) topSlots[i].node.dataset.page = String(topPage >= 0 ? topPage : 1);
   }
-  if (mainRow) {
-    mainRow.classList.toggle('hb-row-active', !stacked || botPage === curPage);
-    mainRow.classList.toggle('hb-row-sec', stacked && botPage !== curPage);
-  }
-  if (pager) {
-    pager.style.display = shape === 'row' && !pvp && nBars > 1 ? 'flex' : 'none';
-    pagerBtns.forEach((btn, idx) => {
-      btn.style.display = idx < nBars ? '' : 'none';
-      btn.classList.toggle('on', idx === curPage);
-      btn.classList.toggle('sec', stacked && idx !== curPage && (idx === topPage || idx === botPage));
-    });
-  }
-  for (let i = 0; i < slots.length; i++) slots[i].node.dataset.page = String(botPage);
-  for (let i = 0; i < topSlots.length; i++) topSlots[i].node.dataset.page = String(topPage >= 0 ? topPage : 1);
 
   if (!shown) return;
   const entity = dropping ? (dropEntity ?? liveEntity) : liveEntity;
@@ -846,6 +861,15 @@ function paint() {
       if (sl.key.textContent !== text) sl.key.textContent = text;
     });
   }
+  const mwIconPref = `${getPref('mwItemIcons') ?? ''}|${getPref('mwArtifactModels') ?? ''}`;
+  const hbRev = hotbarRevision();
+  const scanKey = `${hbRev}|${entity?.items?.length ?? 0}|${entity?.spells?.length ?? 0}|${Math.floor(entity?.magicka ?? 0)}|${Math.floor(entity?.health ?? 0)}|${readiedIndex ?? ''}|${entity?.activeEffects?.length ?? 0}|${dropping ? 1 : 0}|${fit.box}x${fit.dpr}|${curPage}|${botPage}|${topPage}|${chordMode}|${pvp ? 1 : 0}|${mwIconPref}`;
+  if (fromFrame && lastSig !== null && lastScanKey === scanKey && lastScanEntity === entity && !pvp) {
+    if (++hbScanTick < 10) return;
+  }
+  hbScanTick = 0;
+  lastScanKey = scanKey;
+  lastScanEntity = entity;
   const visiblePages = topPage >= 0 ? [botPage, topPage] : [botPage];
   const rowSize = shape === 'xb' ? HOTBAR_CAPACITY : HOTBAR_SIZE;
   const viewsMap = pvp
@@ -877,8 +901,7 @@ function paint() {
   const marks = botView.map((v) => (pvp ? slotMarks(v, entity) : null)); // PVP-SET
   const botPay = botView.map(payFor);
   const topPay = topView.map(payFor);
-  const mwIconPref = `${getPref('mwItemIcons') ?? ''}|${getPref('mwArtifactModels') ?? ''}`;
-  const sig = `${hotbarRevision()}|${dropping ? 1 : 0}|${fit.box}x${fit.dpr}|${curPage}|${botPage}|${topPage}|${chordMode}|${mwIconPref}|${viewSig(botView, marks, botPay)}||${viewSig(topView, null, topPay)}`;
+  const sig = `${hbRev}|${dropping ? 1 : 0}|${fit.box}x${fit.dpr}|${curPage}|${botPage}|${topPage}|${chordMode}|${mwIconPref}|${viewSig(botView, marks, botPay)}||${viewSig(topView, null, topPay)}`;
   if (sig === lastSig) return;
   lastSig = sig;
   botView.forEach((v, k) => paintSlot(slots[v.slot], v, entity, marks[k], botPay[k], iconKeys));
@@ -1819,6 +1842,10 @@ export function detachHotbarDock() {
   quadDock = null;
   liveOpts = {};
   liveEntity = null;
+  lastChromeSig = '';
+  lastScanKey = '';
+  lastScanEntity = null;
+  hbScanTick = 0;
   lastHidden = true;
   lastSig = null;
 }

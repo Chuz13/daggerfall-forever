@@ -78,8 +78,7 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
     - **Append-Only CSV Diffs**: Never sort, re-serialize, or rewrite untouched lines in `locales/<lang>/Port_Strings.csv` (files are not globally sorted). Append new `key,value` rows directly to raw EOF preserving original EOLs/trailing newline, quote values only when containing `,`, `"`, or newlines, and verify with `git diff --shortstat locales/` (`0 deletions` for pure additions).
     - **In-World Immersive Copy**: All player-facing world alerts, NPC dialogue, rumours, notice board cards, map labels, and HUD notifications MUST use atmospheric Elder Scrolls prose — never MMO/meta jargon ("Tier IV", "danger zone", "Elite Hall", "Biome Colossus"); reserve technical numbers/tiers for Options, tooltips, and console output.
 17. **REUSE EXISTING ENGINE CODE & LIVE WIRING**:
-    - When developing new gameplay mechanics and features, always use existing engine logic, methods, and math first. If genuinely new logic or systems are required, explicitly specify this to the user.
-    - When implementing gameplay systems, always ensure new functions are actually wired up and called at runtime so the player can interact with the new systems (no dead/unwired code).
+    - Reuse existing engine logic, methods, and math first; flag genuinely new systems. Ensure new functions are wired at runtime (no dead code). Consult `.agents/skills/dff-cohesion-and-toggles/SKILL.md` for cross-system hooks, toggles, or mods.
 18. **HYPOTHESIS != FACT**:
     - When a bug or performance cause is stated as a hypothesis or suspicion (even by "13"), verify it against the actual code before editing. If the real root cause differs, report the finding and propose fixing the real cause instead of blindly patching the assumed symptom.
 19. **STOP ON UNRELATED TEST FAILURE**:
@@ -136,10 +135,11 @@ Primary focus: Native desktop clients (Windows, macOS, Linux) prioritizing offli
 # 4. Rule Precedence & Modular Layout
 - **Owner Wins**: If anything in these rules contradicts what "13" instructs right now, the owner's instruction wins.
 - **Modular Map**:
-  - `AGENTS.md` (root, always-on): core rules, gates, and self-learning protocol.
-  - `.agents/rules/codebase-and-seams.md` (always-on): full architectural seams, playtest pitfalls, and 27 critical codebase facts.
-  - `.agents/skills/dff-settings-contract/SKILL.md` (on-demand): full in-game settings & menu contract checklist.
-  - `.agents/skills/dff-performance-gate/SKILL.md` (on-demand): full performance impact estimate template, hot-path guardrails, and probe verification protocol.
+  - `AGENTS.md`: core rules, gates, self-learning.
+  - `.agents/rules/codebase-and-seams.md`: seams, pitfalls, codebase facts.
+  - `.agents/skills/dff-settings-contract/SKILL.md`: settings & menu contract.
+  - `.agents/skills/dff-performance-gate/SKILL.md`: perf gate & guardrails.
+  - `.agents/skills/dff-cohesion-and-toggles/SKILL.md`: dual-core parity, toggle-safety, units, companions, precedence, wave verification.
 
 ---
 

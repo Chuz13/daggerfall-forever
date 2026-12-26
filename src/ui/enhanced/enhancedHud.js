@@ -1218,7 +1218,19 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
     last.hpSeen = null;   // PARTY-BUFFS: what a window restored (a rest, a level-up, a load, a rise) is no heal to float
     return;
   }
-  if (last.hidden !== false) { last.hidden = false; host.style.display = ''; }
+  if (last.hidden !== false) { last.hidden = false; host.style.display = ''; last.statDirty = true; }
+
+  // Measure the status widget band BEFORE this frame's DOM mutations to avoid read-after-write forced reflow.
+  const preVp = `${globalThis.innerWidth}x${globalThis.innerHeight}x${enhancedHudScale()}`;
+  const preEscort = Number.isFinite(opts.escortBottom) ? opts.escortBottom : -1;
+  const preOv = overlayOpen() ? 1 : 0;
+  if (last.statVp !== preVp || last.statEscort !== preEscort || last.statOv !== preOv || last.statDirty || ((last.statTick = ((last.statTick ?? -1) + 1) % STAT_MEASURE_EVERY) === 0)) {
+    last.statVp = preVp;
+    last.statEscort = preEscort;
+    last.statOv = preOv;
+    last.statDirty = false;
+    measureStatBand(opts);
+  }
 
   // PX30c: the scale, as a CSS variable the whole sheet reads - so one
   // write moves every bar, chip and letter together rather than
@@ -1226,6 +1238,7 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
   const scale = enhancedHudScale();
   if (last.scale !== scale) {
     last.scale = scale;
+    last.statDirty = true;
     host.style.setProperty('--hud-scale', String(scale));
     // HN1: the damage numbers read the same scale, on their own layer.
     document.getElementById('enhanced-hitnums')?.style.setProperty('--hud-scale', String(scale));
@@ -1248,11 +1261,11 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
   for (const m of parts.marks) {
     const at = compassPlace(Number(m.dataset.at), heading01);
     if (at === null) {
-      if (m.style.display !== 'none') m.style.display = 'none';
+      if (m._hudDisp !== 'none') { m._hudDisp = 'none'; m.style.display = 'none'; }
     } else {
-      if (m.style.display === 'none') m.style.display = '';
+      if (m._hudDisp !== '') { m._hudDisp = ''; m.style.display = ''; }
       const l = `${(at * 100).toFixed(1)}%`;
-      if (m.style.left !== l) m.style.left = l;
+      if (m._hudLeft !== l) { m._hudLeft = l; m.style.left = l; }
     }
   }
   // ...and the Detect markers over the same strip.
@@ -1678,7 +1691,7 @@ function drawTemp(vitals, live = null) {
 
 /** UI3: frames between two measures of the widget's band - a layout read is not free, and a band moves only when the
  *  chat, the escorts or the quickslot block do. */
-const STAT_MEASURE_EVERY = 30;
+const STAT_MEASURE_EVERY = 120;
 /** UI3: the band before it is measured (a first frame, a host with no layout): five rows. */
 const STAT_DEFAULT_ROOM = 5 * STAT_TILE + 4 * STAT_GAP;
 /** UI3: what may stand above the widget, measured where it stands (AUDIT UI C1/C4: offline nothing had bounded the band
@@ -1699,11 +1712,19 @@ const STAT_ABOVE = '.dfchat, .dfsocial[data-open="1"]:not([data-mode="guild"]), 
  * the names (statPlace) they go.
  */
 function drawStatus(vitals, opts, live = null) {
+  const prevStatEntity = last.statEntity;
   last.statEntity = vitals;   // BUFF-END: the entity a right-click ends a spell on is the one this frame drew
   // BUFF-END: the freed mouse (Enter, or FreeMouse) with no window up and no pad in hand - the hotbar's own mouse mode -
   // lets a spell the player may end take the pointer; the rest of the HUD stays pointer-transparent
   const ending = (cursorActive() && !overlayOpen() && !controllerLook()) || !!opts.tacticalPaused;
   if (last.statEnding !== ending) { last.statEnding = ending; parts.stat.classList.toggle('ending', ending); if (!ending && String(hudTipShowing() ?? '').startsWith('stat:')) hideHudTip(); }   // STATUS-TIPS: no pointer, no card
+  const modVer = getModStatusChipsVersion();
+  const statMin = Math.floor(ownMinutes());
+  const statFxLen = vitals?.activeEffects?.length ?? 0;
+  const statFastKey = `${statMin}|${statFxLen}|${modVer}|${ending ? 1 : 0}|${last.scale ?? 1}|${vitals?.chargenDone ? 1 : 0}`;
+  if (last.stat != null && prevStatEntity === vitals && last.statFastKey === statFastKey && ((last.statCollectTick = ((last.statCollectTick ?? 0) + 1) % 6) !== 0)) return;
+  last.statFastKey = statFastKey;
+  last.statCollectTick = 0;
   const spells = effectRows(vitals);
   const powers = setPowerChips(vitals);   // SET5: the set powers (the host's - setHudSetChips)
   powers.push(...techniqueChips(vitals));   // TECH1: and the weapon's technique beside them (the host's - setHudTechniqueChips)
@@ -1801,11 +1822,8 @@ function drawStatus(vitals, opts, live = null) {
   if (modChips.length) {
     all.unshift(...statusTiles({ modChips }));
   }
-  // a new window size or HUD scale is a new band at once (AUDIT UI C: a rotation left the old band for half a second)
-  const vp = `${globalThis.innerWidth}x${globalThis.innerHeight}x${last.scale ?? 1}`;
-  if (last.statVp !== vp) { last.statVp = vp; last.statTick = -1; }
-  last.statTick = ((last.statTick ?? -1) + 1) % STAT_MEASURE_EVERY;
-  if (last.statTick === 0) measureStatBand(opts);
+  const allLen = all.length;
+  if (last.statCount !== allLen) { last.statCount = allLen; last.statDirty = true; }
   const metrics = last.statShort ? STAT_METRICS.short : STAT_METRICS.full;   // a phone on its side: the smaller tiles
   const { side, rows, columns, tight, none } = statPlace({ room: last.statRoom ?? STAT_DEFAULT_ROOM, sideRoom: last.statSideRoom ?? 0, count: all.length, metrics,
     aboveWidth: last.statAboveWidth ?? Infinity, sideWidth: last.statSideWidth ?? Infinity });
@@ -1958,6 +1976,13 @@ function foeFxChip(c, dpr) {
 function drawFoeEffects(foeOrEntity, poise) {
   if (!parts?.foeFx) return;
   const enabled = getPref('dffFoeEffectIcons') !== false;
+  const fxLen = foeOrEntity?.entity?.activeEffects?.length ?? foeOrEntity?.activeEffects?.length ?? 0;
+  const pState = poise?.state ?? '';
+  const fastKey = `${enabled ? 1 : 0}|${fxLen}|${pState}|${last.scale ?? 1}`;
+  if (last.foeFxKey !== null && last.foeFxEntity === foeOrEntity && last.foeFxFastKey === fastKey && ((last.foeFxTick = ((last.foeFxTick ?? 0) + 1) % 6) !== 0)) return;
+  last.foeFxEntity = foeOrEntity;
+  last.foeFxFastKey = fastKey;
+  last.foeFxTick = 0;
   const raw = enabled && foeOrEntity ? collectEnemyEffects(foeOrEntity, { poise }) : [];
   const chips = raw.length > FOE_FX_MAX
     ? [...raw.slice(0, FOE_FX_MAX - 1), { key: 'more', kind: 'neutral', name: `+${raw.length - (FOE_FX_MAX - 1)}`, foot: `+${raw.length - (FOE_FX_MAX - 1)}` }]

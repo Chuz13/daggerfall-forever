@@ -44,14 +44,36 @@ export function vfxFade(packed, count, alpha, srcBlend, out) {
  * @param {Map<string, any> | null | undefined} textures
  * @param {Map<string, number> | null | undefined} capacity
  */
-export function createVfxGpu(renderer, textures, capacity) {
+const VFX_POOL_MAX = 32;
+function nextPow2(n) {
+  let v = 1;
+  while (v < n) v <<= 1;
+  return v;
+}
+
+export function createVfxGpu(renderer, textures, capacity, opts = null) {
   const effects = new Map(); // stream key -> the renderer's particle effect
-  const texs = new Map(); // `${file}|${clamp}` -> GL texture, owned here
+  const sharedTexCache = opts?.texCache ?? null;
+  const texGen = opts?.texGen ?? '';
+  const effectPool = opts?.effectPool ?? null;
+  const texs = new Map(); // `${file}|${clamp}` -> GL texture (owned here unless sharedTexCache is provided)
+  const liveKeys = new Set();
+  const syncOut = [];
   let released = false;
 
   function textureFor(file, clampMode) {
     if (!file) return null;
-    const key = `${file}|${clampMode}`;
+    const key = sharedTexCache ? `${texGen}|${file}|${clampMode}` : `${file}|${clampMode}`;
+    if (sharedTexCache) {
+      if (sharedTexCache.has(key)) return sharedTexCache.get(key);
+      const entry = textures?.get?.(file);
+      const tex =
+        entry && entry.image && entry.image.mips
+          ? renderer.createCharacterTexture(entry.image.mips, wrapModes(clampMode))
+          : null;
+      sharedTexCache.set(key, tex);
+      return tex;
+    }
     if (texs.has(key)) return texs.get(key);
     const entry = textures?.get?.(file);
     const tex =
@@ -62,19 +84,44 @@ export function createVfxGpu(renderer, textures, capacity) {
     return tex;
   }
 
+  function acquireEffect(minQuads, drawState) {
+    if (effectPool && effectPool.length) {
+      let bestIdx = -1;
+      let bestCap = Infinity;
+      for (let i = 0; i < effectPool.length; i++) {
+        const cap = effectPool[i]._poolQuads ?? 0;
+        if (cap >= minQuads && cap < bestCap) {
+          bestCap = cap;
+          bestIdx = i;
+        }
+      }
+      if (bestIdx >= 0) {
+        const e = effectPool[bestIdx];
+        const last = effectPool.length - 1;
+        if (bestIdx < last) effectPool[bestIdx] = effectPool[last];
+        effectPool.pop();
+        return e;
+      }
+    }
+    const allocQuads = effectPool ? nextPow2(Math.max(1, minQuads)) : minQuads;
+    const e = renderer.createParticleEffect(allocQuads, drawState);
+    if (effectPool && e) e._poolQuads = allocQuads;
+    return e;
+  }
+
   return {
     /** This frame's streams onto the GPU. Answers the live effects in stream order; a stream absent this frame is
      *  hidden, not freed - it comes back the frame its node is visible again. EG-ZG: `alpha` the effect's share of itself
      *  (an ally's during a Spire trial - vfxFade). */
     sync(streams, alpha = 1) {
       if (released) return [];
-      const live = new Set();
-      const out = [];
+      liveKeys.clear();
+      syncOut.length = 0;
       for (const s of streams ?? []) {
         let e = effects.get(s.key);
         if (!e) {
           const vertices = capacity?.get?.(s.key) ?? s.count;
-          e = renderer.createParticleEffect(Math.ceil(Math.max(vertices, s.count) / 6), s.drawState);
+          e = acquireEffect(Math.ceil(Math.max(vertices, s.count) / 6), s.drawState);
           effects.set(s.key, e);
         }
         e.tex = textureFor(s.texture, s.drawState?.clampMode ?? 3);
@@ -95,15 +142,21 @@ export function createVfxGpu(renderer, textures, capacity) {
           );
         } // EG-ZG
         else renderer.updateParticleEffect(e, s.packed, s.count);
-        live.add(s.key);
-        out.push(e);
+        liveKeys.add(s.key);
+        syncOut.push(e);
       }
-      for (const [key, e] of effects) if (!live.has(key)) e.hidden = true;
-      return out;
+      for (const [key, e] of effects) if (!liveKeys.has(key)) e.hidden = true;
+      return syncOut;
     },
     /** Every effect this holds, hidden or not - what a mesh's `effects` list carries. */
     effects() {
       return [...effects.values()];
+    },
+    /** Append visible non-empty effects into `dst` without allocating an intermediate array. */
+    pushVisible(dst) {
+      for (const e of effects.values()) {
+        if (!e.hidden && e.count) dst.push(e);
+      }
     },
     /** Frees the effects and the textures. The textures are this holder's, so each effect lets go of its own first:
      *  releaseParticleEffect deletes the texture an effect points at. */
@@ -112,10 +165,18 @@ export function createVfxGpu(renderer, textures, capacity) {
       released = true;
       for (const e of effects.values()) {
         e.tex = null;
-        renderer.releaseParticleEffect(e);
+        if (effectPool && effectPool.length < VFX_POOL_MAX) {
+          e.hidden = true;
+          e.count = 0;
+          effectPool.push(e);
+        } else {
+          renderer.releaseParticleEffect(e);
+        }
       }
       effects.clear();
-      for (const tex of texs.values()) if (tex) renderer.releaseCharacterTexture(tex);
+      if (!sharedTexCache) {
+        for (const tex of texs.values()) if (tex) renderer.releaseCharacterTexture(tex);
+      }
       texs.clear();
     },
     get released() {

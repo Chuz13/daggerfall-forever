@@ -2655,8 +2655,10 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
 
   /** Live sprite + corpse batches for the draw - the guard shape:
    *  record/size/origin mutate per frame, frames upload lazily. */
+  const _batchesOut = [];
   function batches() {
-    const out = [];
+    _batchesOut.length = 0;
+    const out = _batchesOut;
     const ecvOn = combatVisualsOn();   // ECV1: once per frame
     // MWNPC5c: the lane, this frame - none while it is not wanted (and the one standing let go)
     const npcLane = wantNpcBodies() ? (_npcLane ??= (makeNpcBodies ? makeNpcBodies() : createHostFoeBodies({ renderer, collider: () => collider }))) : null;
@@ -2704,7 +2706,8 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       // WAGONS2: a companion seated in my wagon's back is DRAWN where the wagon is drawn - grown with it under the
       // Overworld (scenes/crewAshore.js ai.seatDraw, the pool's seatDrawn); its body stays on the seat itself
       const _sd = f.ai?.seatDraw?.() ?? (f.puppet && _puppetSeatDraw ? _puppetSeatDraw(f) : null), _sg = _sd?.g > 1 ? _sd.g : 1;   // and a peer's, on their wagon as drawn here
-      f.batch.size = { w: (o.flip ? -sz.w : sz.w) * _sg, h: sz.h * _sg };
+      const _bw = (o.flip ? -sz.w : sz.w) * _sg, _bhSz = sz.h * _sg;
+      if (f.batch.size) { f.batch.size.w = _bw; f.batch.size.h = _bhSz; } else f.batch.size = { w: _bw, h: _bhSz };
       // WAGONS2 (AUDIT): grown, it casts no shadow - OW-BIG's law for every grown figure (a 16 m companion's shadow lay
       // over the view); the flag the grow set let go when it ends, unless the dissolve holds it (systems/dissolve.js [4])
       if (_sg > 1) { f.batch.noShadow = true; f._seatShadow = true; } else if (f._seatShadow) { f._seatShadow = false; if (!f.batch.dissolve?.[4]) f.batch.noShadow = undefined; }
@@ -2727,9 +2730,11 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       out.push(f.batch);
     }
     // MWNPC5c: the dead from the kill until the corpse is collected, the corpse flat casting alone under the body
-    for (const c of corpseBatches) c.batch.castOnly = false;
+    for (const c of corpseBatches) { c.batch.castOnly = false; out.push(c.batch); }
     if (npcLane) for (const f of foes) if (f.dead && f.corpse && !f.corpseDestroyed && isBodyFoe(f) && f.ai) { npcLane.stand('foe', foeActor(f, idOf(f), { scale: eliteSize(f.entity) * wildGiantSize(f.entity) }), null, 0, foeFx(f, f.corpseMarker?.batch)); _npcStood.push(f); }   // as large as its corpse (the marker's sizeScale)
-    return [...out, ...corpseBatches.map((c) => c.batch), ...portals.batches()];   // COMPANION-PORTAL: and the portals
+    const pb = portals.batches();
+    for (let i = 0; i < pb.length; i++) out.push(pb[i]);
+    return out;   // COMPANION-PORTAL: and the portals
   }
 
   /** CollectLooseObjects (StreamingWorld.cs:1040-1052), the corpse

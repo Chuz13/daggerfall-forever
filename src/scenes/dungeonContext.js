@@ -8176,6 +8176,14 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       // block read the music and the ambient take.
       insideDungeonCastle: lastPlayerFeet ? castleBlockAt(lastPlayerFeet[0], lastPlayerFeet[2]) : false,
     });
+    if (_senses.candidates) {
+      let _candBase = null;
+      _senses.candidates = (streamed = false, rec = null) => [
+        ...(_candBase ??= foes.filter((f) => !f.dead && f.ai)),
+        ...((_authority && streamed) || ownLoose(rec) ? peerCandidates() : (ownQuestTag(rec) ? peerCandidates().filter((c) => ownShare()?.peerMayHit?.(c.id, rec)) : [])),
+        ...delve.wards(),
+      ];
+    }
     // AUDIT 18: the PLAYER half of this tick moved to systems/worldTick.js
     // and is now called by every host - it used to run only here, so a
     // character who stayed above ground never aged an effect, never

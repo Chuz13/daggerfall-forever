@@ -1866,6 +1866,14 @@ export class Renderer {
     this._wl = new WindowLightPass(gl, { activeTexture: (u) => this._activeTexture(u) });
     this._wlGlass = (k) => (this.windowMasks?.has(k) ? 'window' : this.glassMasks?.has(k) || this._cutoutKeys.has(k) ? 'glass' : null);   // a resolved key's glass
     this._wlKind = null; this._wlLive = false; this._wlSun = null; this._wlNow = 0; this._wlViewport = null;
+    this._wlEyeScratch = [0, 0, 0];
+    this._wlDecOut = [0, 0, 0];
+    this._wlFrameOpts = { kind: '', eye: this._wlEyeScratch, view: null, proj: null, now: 0, lamp: null, shadows: false, glass: null, decode: null, dayOnly: false };
+    this._wlDecodeFn = (c) => this._lane.decode3(c, this._wlDecOut);
+    this._wlUploads = [
+      { sp: null, row: WL_GRID_ROW, base: WL_LIST_BASE },
+      { sp: null, row: WL_FAR_GRID_ROW, base: WL_FAR_LIST_BASE },
+    ];
     this._rwMode = 'off';   // the Real windows row as a host last said it (setWindowRooms, captureOutsideLight)
     this._cutoutKeys = new Set();
     /** @type {((archive: number, record: number) => boolean) | null} */
@@ -2933,21 +2941,52 @@ export class Renderer {
     return wlKindFor(e && e[0] + e[1] + e[2] > 0 ? 'street' : 'inside', light, wlDayShare(this._wl?.outside) > 0);   // AUDIT FB1031 L1: Day only while the day has a share - the frame fades by it
   }
 
+  /** Static prop batch helper: skips per-prop CULL_FACE and VAO teardown/rebind inside drawCharacter. */
+  beginStaticCharBatch() {
+    if (this._inCharBatch) return false;
+    this._inCharBatch = true;
+    return true;
+  }
+  endStaticCharBatch() {
+    if (!this._inCharBatch) return;
+    this._inCharBatch = false;
+    const gl = this.gl;
+    if (gl) {
+      gl.bindTexture(gl.TEXTURE_2D, null);
+      this._tex0Bound = null;
+      this._bindVao(null);
+      gl.enable(gl.CULL_FACE);
+    }
+  }
+
   /** WL1: THE FRAME'S WINDOW LIGHTS (render/windowLight.js WindowLightPass.frame), their band of LC1's grid up and its
    *  frame set for the viewport this frame draws into (the view out's own target). Answers whether any light stands. */
   _wlFrame(kind, proj, view) {
     const now = this._wlNow, v = view;
-    const eye = [-(v[0] * v[12] + v[1] * v[13] + v[2] * v[14]), -(v[4] * v[12] + v[5] * v[13] + v[6] * v[14]), -(v[8] * v[12] + v[9] * v[13] + v[10] * v[14])];
+    const eye = this._wlEyeScratch;
+    eye[0] = -(v[0] * v[12] + v[1] * v[13] + v[2] * v[14]);
+    eye[1] = -(v[4] * v[12] + v[5] * v[13] + v[6] * v[14]);
+    eye[2] = -(v[8] * v[12] + v[9] * v[13] + v[10] * v[14]);
     const room = kind === 'street' ? roomLightFor(this._windowEmission, this._ambient) : null;
-    const n = this._wl.frame({
-      kind, eye, view, proj, now, lamp: room?.night ? room.lamp : null, shadows: !!this._wlSun,
-      glass: this._wlGlass,
-      decode: this._lane ? (c) => this._lane.decode3(c, [0, 0, 0]) : null,
-      dayOnly: windowLightMode() === 'day',   // AUDIT FB1031 L1: Day only fades the light by the day's share
-    });
+    const wlFrameOpts = this._wlFrameOpts;
+    wlFrameOpts.kind = kind;
+    wlFrameOpts.eye = eye;
+    wlFrameOpts.view = view;
+    wlFrameOpts.proj = proj;
+    wlFrameOpts.now = now;
+    wlFrameOpts.lamp = room?.night ? room.lamp : null;
+    wlFrameOpts.shadows = !!this._wlSun;
+    wlFrameOpts.glass = this._wlGlass;
+    wlFrameOpts.decode = this._lane ? this._wlDecodeFn : null;
+    wlFrameOpts.dayOnly = windowLightMode() === 'day';
+    const n = this._wl.frame(wlFrameOpts);
     if (!n) return false;
     const gl = this.gl;
-    for (const { sp, row, base } of [{ sp: this._wl.space, row: WL_GRID_ROW, base: WL_LIST_BASE }, { sp: this._wl.farSpace, row: WL_FAR_GRID_ROW, base: WL_FAR_LIST_BASE }]) {   // LIGHT-REACH: and the far rows' band
+    const wlUploads = this._wlUploads;
+    wlUploads[0].sp = this._wl.space;
+    wlUploads[1].sp = this._wl.farSpace;
+    for (let ui = 0; ui < 2; ui++) {   // LIGHT-REACH: and the far rows' band
+      const { sp, row, base } = wlUploads[ui];
       this._activeTexture(gl.TEXTURE0 + CLUSTER_GRID_UNIT);
       gl.bindTexture(gl.TEXTURE_2D, this._clusterTex.grid);
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, row, CLUSTER_GRID_W, CLUSTER_GRID_H, gl.RG_INTEGER, gl.UNSIGNED_SHORT, sp.grid);
@@ -4111,8 +4150,10 @@ export class Renderer {
       this.stats.texBinds++; this.stats.draws++;
     }
     if (glow) this._drawWeaponGlows(mesh, modelMatrix, skin, true);
-    gl.bindTexture(gl.TEXTURE_2D, null);
-    this._tex0Bound = null;   // PERF-TEX3: this path owns unit 0 - the shadow may not speak for it
+    if (!this._inCharBatch) {
+      gl.bindTexture(gl.TEXTURE_2D, null);
+      this._tex0Bound = null;   // PERF-TEX3: this path owns unit 0 - the shadow may not speak for it
+    }
     gl.uniform1f(c.useTex, 0);
     gl.uniform1f(c.alphaCut, 0);
     if (skin) {
@@ -4123,12 +4164,15 @@ export class Renderer {
       this._skinUnitHolds = this._skinIdentity;
     }
     this._activeTexture(gl.TEXTURE0);
-    this._bindVao(null);
+    if (!this._inCharBatch) this._bindVao(null);
     // MAC-Q: the rig's particle effects, over the body, in the same pass -
     // never recorded for the shadows (a flame casts none in the reference
     // either: osgParticle draws in the transparent bin)
-    if (mesh.effects && mesh.effects.length) this._drawParticleEffects(mesh, modelMatrix);
-    gl.enable(gl.CULL_FACE);
+    if (mesh.effects && mesh.effects.length) {
+      if (this._inCharBatch) this._bindVao(null);
+      this._drawParticleEffects(mesh, modelMatrix);
+    }
+    if (!this._inCharBatch) gl.enable(gl.CULL_FACE);
   }
 
   /**
@@ -4429,7 +4473,6 @@ export class Renderer {
     // rigs uploaded is forgotten on the way in, and this one on the way out (the finally). Only the character
     // program draws in here, and the borrows are all put back, so the other three blocks stand.
     this._cFrameStamp = -1;
-    this._charQuadVerts = null;
     // AUDIT 65 RS-2: EVERY borrow above is returned in ONE finally, the
     // GL state first and the JS caches after. drawCharacter dereferences
     // the mesh (`mesh.vao`, `mesh.ranges`), so it can throw, and the
@@ -4461,7 +4504,6 @@ export class Renderer {
       this._proj = sp; this._view = sv; this._fogMode = sf; this._dwFog[0] = sw; this._haze[4] = sh;
       this._spriteDepth--;   // AUDIT-EL F2
       this._cFrameStamp = -1;
-    this._charQuadVerts = null;   // LA-COST1: the sprite's block is no world rig's
       if (sd) { this._cloudShadow = sd; this._csStamp++; }
     }
     return cs.tex;
@@ -4528,10 +4570,42 @@ export class Renderer {
         const n = packSpriteTiles(items, at, S);
         const tex = this._renderCharacterSpriteTiles(items, at, at + n);
         binds++;
-        for (let i = at; i < at + n; i++) {
-          const it = items[i], q = it.quad;
-          this.drawCharacterSpriteQuad(tex, q.at, q.halfW, q.halfH, q.right, it.pw / S, it.ph / S,
-            q.hitFlash, q.conceal, q.up, [it.tx / S, it.ty / S], q.fx, q.depth);   // MWNPC5: and its tells; BODY-DEPTH: and where its texels stand
+        const gl = this.gl;
+        let hoisted = false;
+        try {
+          if (gl && n > 1 && this._ensureCharQuadProgram) {
+            this._close2D();
+            this._ensureCharQuadProgram();
+          }
+          if (gl && n > 1 && this._charQuad && this._charQuadVAO) {
+            this._use(this.charQuadProgram);
+            const c = this._charQuad;
+            gl.uniformMatrix4fv(c.proj, false, this._proj);
+            gl.uniformMatrix4fv(c.view, false, this._view);
+            this._bindTex0(tex);
+            this.stats.texBinds++;
+            gl.uniform1i(c.tex, 0);
+            this._uploadFog(this._charQuad);
+            const dtex = this._csRT?.depth ?? null;
+            if (dtex) { this._bindEmission(dtex); this._depthOnUnit1 = true; }
+            gl.uniform1i(c.depthTex, 1);
+            this._bindVao(this._charQuadVAO);
+            gl.bindBuffer(gl.ARRAY_BUFFER, this._charQuadVBO);
+            gl.disable(gl.CULL_FACE);
+            this._charQuadBatchActive = true;
+            hoisted = true;
+          }
+          for (let i = at; i < at + n; i++) {
+            const it = items[i], q = it.quad;
+            this.drawCharacterSpriteQuad(tex, q.at, q.halfW, q.halfH, q.right, it.pw / S, it.ph / S,
+              q.hitFlash, q.conceal, q.up, [it.tx / S, it.ty / S], q.fx, q.depth);   // MWNPC5: and its tells; BODY-DEPTH: and where its texels stand
+          }
+        } finally {
+          if (hoisted) {
+            this._charQuadBatchActive = false;
+            gl.enable(gl.CULL_FACE);
+            this._bindVao(null);
+          }
         }
         at += n;
       }
@@ -4554,8 +4628,8 @@ export class Renderer {
     const sw = this._dwFog[0], sh = this._haze[4];   // BANTHA1: the haze borrowed off with the fogs
     this._fogMode = 0; this._dwFog[0] = 0; this._haze[4] = 0;
     this._cFrameStamp = -1;
-    this._charQuadVerts = null;   // LA-COST1: the first tile uploads the frame's character block once for the batch
     this._spriteDepth++;
+    this._inCharBatch = true;
     try {
       const c = this._char;
       for (let i = from; i < to; i++) {
@@ -4575,13 +4649,17 @@ export class Renderer {
         if (it.also) for (const o of it.also) this.drawCharacter(o.mesh, o.model);   // COATS3D: a rider's horse, in the rider's picture
       }
     } finally {
+      this._inCharBatch = false;
+      gl.bindTexture(gl.TEXTURE_2D, null);
+      this._tex0Bound = null;
+      this._bindVao(null);
+      gl.enable(gl.CULL_FACE);
       gl.disable(gl.SCISSOR_TEST);
       gl.bindFramebuffer(gl.FRAMEBUFFER, this._frameFbo ?? null);
       this._restoreWorldViewport();
       this._proj = sp; this._view = sv; this._fogMode = sf; this._dwFog[0] = sw; this._haze[4] = sh;
       this._spriteDepth--;
       this._cFrameStamp = -1;
-    this._charQuadVerts = null;
     }
     return cs.tex;
   }
@@ -4676,9 +4754,12 @@ export class Renderer {
    *  picture taken through the frame's own lens (characterSprite.js cropPicture), whose depth texel IS the frame's depth,
    *  written as it stands. */
   drawCharacterSpriteQuad(tex, center, halfW, halfH, right, u1 = 1, v1 = 1, hitFlash = 0, conceal = null, up = null, origin = null, fx = null, depth = null) {
-    this._close2D();   // PERF-2D: the baseline back, before anything that needs it
+    const hoisted = !!this._charQuadBatchActive;
     const gl = this.gl;
-    this._ensureCharQuadProgram();
+    if (!hoisted) {
+      this._close2D();   // PERF-2D: the baseline back, before anything that needs it
+      this._ensureCharQuadProgram();
+    }
     const [cx, cy, cz] = center, [rx, ry, rz] = right;   // BODY-CROP: a cropped picture's right is the view's own, which may tilt; every card's is level
     const ux = up ? up[0] * halfH : 0, uy = up ? up[1] * halfH : halfH, uz = up ? up[2] * halfH : 0;
     const v = (this._charQuadVerts ??= new Float32Array(20));
@@ -4686,14 +4767,16 @@ export class Renderer {
     v[5] = cx - rx * halfW + ux; v[6] = cy - ry * halfW + uy; v[7] = cz - rz * halfW + uz; v[8] = 0; v[9] = v1;
     v[10] = cx + rx * halfW + ux; v[11] = cy + ry * halfW + uy; v[12] = cz + rz * halfW + uz; v[13] = u1; v[14] = v1;
     v[15] = cx + rx * halfW - ux; v[16] = cy + ry * halfW - uy; v[17] = cz + rz * halfW - uz; v[18] = u1; v[19] = 0;
-    this._use(this.charQuadProgram);
     const c = this._charQuad;
-    gl.uniformMatrix4fv(c.proj, false, this._proj);
-    gl.uniformMatrix4fv(c.view, false, this._view);
-    this._bindTex0(tex);   // PERF-TEX3
-    gl.uniform1i(c.tex, 0);
+    if (!hoisted) {
+      this._use(this.charQuadProgram);
+      gl.uniformMatrix4fv(c.proj, false, this._proj);
+      gl.uniformMatrix4fv(c.view, false, this._view);
+      this._bindTex0(tex);   // PERF-TEX3
+      gl.uniform1i(c.tex, 0);
+    }
     gl.uniform1f(c.hitFlash, hitFlash > 0 ? hitFlash : 0);   // HITFLASH1: a struck Morrowind body's red (0 for every other sprite)
-    this._uploadFog(this._charQuad);
+    if (!hoisted) this._uploadFog(this._charQuad);
     gl.uniform4f(c.conceal, conceal ? conceal.mode : 0, conceal ? conceal.alpha : 0, conceal ? conceal.t : 0, conceal ? conceal.phase : 0);   // INVIS-LOOK: plain unless a concealed body says otherwise
     gl.uniform2f(c.span, u1, v1);   // INVIS-LOOK: the RT's sub-rect, so the ripple is the sprite's own
     gl.uniform2f(c.origin, origin ? origin[0] : 0, origin ? origin[1] : 0);   // MWNPC2: and where it starts
@@ -4704,21 +4787,28 @@ export class Renderer {
     // BODY-DEPTH: the target's depth on unit 1 whenever the target stands (unit 1's one door and its shadow - the sampler
     // never reads a texture the frame is drawing into), read only when this picture says where its texels stand
     const dtex = this._csRT?.depth ?? null;
-    if (dtex) { this._bindEmission(dtex); this._depthOnUnit1 = true; }   // let go before the target is drawn into (_charSpriteRT)
-    gl.uniform1i(c.depthTex, 1);
+    if (!hoisted) {
+      if (dtex) { this._bindEmission(dtex); this._depthOnUnit1 = true; }   // let go before the target is drawn into (_charSpriteRT)
+      gl.uniform1i(c.depthTex, 1);
+    }
     const dp = dtex && depth ? depth : null, ray = dp && !dp.window ? dp : null;   // BODY-CROP: a window's depth is read as it stands, along no ray
     gl.uniform4f(c.depthK, ray ? ray.near : 0, ray ? ray.range : 0, ray ? ray.base : 0, dp ? (dp.window ? 2 : 1) : 0);
     gl.uniform3f(c.depthDir, ray ? ray.dir[0] : 0, ray ? ray.dir[1] : 0, ray ? ray.dir[2] : 0);
-    this._bindVao(this._charQuadVAO);
-    gl.bindBuffer(gl.ARRAY_BUFFER, this._charQuadVBO);
+    if (!hoisted) {
+      this._bindVao(this._charQuadVAO);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this._charQuadVBO);
+    }
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, v);
-    gl.disable(gl.CULL_FACE);
+    if (!hoisted) gl.disable(gl.CULL_FACE);
     if (conceal) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }   // INVIS-LOOK: the billboards' blended phase, its state
     gl.drawArrays(gl.TRIANGLE_FAN, 0, 4);
     if (conceal) { gl.depthMask(true); gl.disable(gl.BLEND); }
-    this.stats.texBinds++; this.stats.draws++;
-    gl.enable(gl.CULL_FACE);
-    this._bindVao(null);
+    if (!hoisted) this.stats.texBinds++;
+    this.stats.draws++;
+    if (!hoisted) {
+      gl.enable(gl.CULL_FACE);
+      this._bindVao(null);
+    }
   }
 
   /** PERF-WARM: build the character-sprite quad's program and VAO -
@@ -9502,6 +9592,7 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
     if (mesh.wl && this._wlKind && !wire) this._wl.note(mesh, modelMatrix, texRemap, this._wlKind, this._wlNow);   // WL1: a window drawn is a window that lights
     if (!wire && !noShadow && this._casting) this._shadows.recordMesh(mesh, modelMatrix, texRemap, 1 - (this._dissolve ?? 1));   // EL2; AUDIT BAY A12: a fading ship's share of her shadow; AUDIT WAGON-HITCH B2: never a grown mesh's
     this._bindVao(wire ? wireMesh.vao : mesh.vao);
+    let _anyEmis = false, _anyMiss = false, _emisDirty = mesh._evEmisGen !== this._texGen || mesh._evEmisRemap !== texRemap, _emisSubs = null;
     for (let smi = 0; smi < mesh.subMeshes.length; smi++) {
       const sm = mesh.subMeshes[smi];
       // EV2: the resolved textures cache on the sub-mesh, stamped with
@@ -9540,9 +9631,14 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
           if (sm._evCut) mesh._evAnyCut = true;   // the shadow replay draws this mesh's sub-meshes one by one, the cut ones cut
           sm._evGen = this._texGen;
           sm._evRemap = texRemap;
+          _emisDirty = true;
         }
       }
-      if (!tex) continue;
+      if (!tex) { _anyMiss = true; continue; }
+      if (_emisDirty && sm._evEmis && sm._evEmis !== this._blackTex && sm._evWin !== GLASS_INTERIOR) {
+        _anyEmis = true;
+        (_emisSubs ??= []).push(smi);
+      }
       // F49: an auto-emissive record's mask is its own albedo and wears
       // Color.white; only a window mask wears the window style.
       const emisColor = sm._evEmisWhite ? EMISSION_WHITE : this._windowEmission;
@@ -9560,6 +9656,17 @@ void main() { vec4 t = texture(uTex, vUV); if (t.a < 0.5) discard; outColor = ve
       } else {
         gl.drawElements(gl.TRIANGLES, sm.primitiveCount * 3, gl.UNSIGNED_INT, sm.startIndex * 4);
         this.stats.draws++;
+      }
+    }
+    if (_emisDirty) {
+      if (_anyMiss) {
+        mesh._evAnyEmis = undefined;
+        mesh._evEmisSubs = null;
+      } else {
+        mesh._evAnyEmis = _anyEmis;
+        mesh._evEmisSubs = _anyEmis ? _emisSubs : null;
+        mesh._evEmisGen = this._texGen;
+        mesh._evEmisRemap = texRemap;
       }
     }
     if (this._rwModeUp > 0 || this._rwCutUp > 0) this._rwRest();   // RW1: no other draw on the mesh program inherits a window mode or a cutout
