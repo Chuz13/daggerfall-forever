@@ -13320,3 +13320,28 @@ menu.dep.needAi,Erfordert verbesserte KI
 menu.dep.needEnhancedUi,Erfordert verbesserte Oberfläche
 menu.settings.searchStored,Inaktive / nur gespeicherte Einstellungen ({n})
 prof.page.stores.uncountedOffline,Materialien aus Beute oder Läden landen als lose Waren im Lager und können an Handwerksstationen genutzt werden.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Verbesserte Oberfläche in Pergament, dunklem Holz, roten Siegeln und Glasphiolen."
+grimoire.opt.pages,Seiten
+grimoire.opt.pages.cream,Cremefarbene Seite
+grimoire.opt.pages.scroll,Hellbraune Schriftrolle
+grimoire.opt.backdrop,Hintergrund
+grimoire.opt.backdrop.desk,Der Schreibtisch
+grimoire.opt.backdrop.map,Die Karte
+grimoire.opt.vitals,Vitalwerte
+grimoire.opt.vitals.upright,Aufrechte Phiolen
+grimoire.opt.vitals.row,Phiolen in einer Reihe
+grimoire.opt.spellbook,Zauberbuch
+grimoire.opt.spellbook.book,Grimoire-Buch
+grimoire.opt.spellbook.pack,Eigenes aus GrimoireUI
+grimoire.opt.dial,Registerrad
+grimoire.opt.dial.classic,Klassische Symbole
+grimoire.opt.dial.pack,Grimoire-Gemälde
+grimoire.levelup.attributes,Attribute
+grimoire.levelup.skills,Fertigkeiten
+grimoire.spellbook.scrollUp,Zauber nach oben scrollen
+grimoire.spellbook.scrollDown,Zauber nach unten scrollen
+grimoire.dial.skills,Fertigkeiten
+grimoire.dial.items,Gegenstände
+grimoire.dial.map,Karte
+grimoire.dial.magic,Magie

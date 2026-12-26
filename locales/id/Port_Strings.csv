@@ -13320,3 +13320,28 @@ menu.dep.needAi,Memerlukan AI yang ditingkatkan
 menu.dep.needEnhancedUi,Memerlukan UI yang ditingkatkan
 menu.settings.searchStored,Pengaturan tidak aktif / hanya tersimpan ({n})
 prof.page.stores.uncountedOffline,Bahan yang Anda jarah atau beli di toko masuk ke Gudang sebagai barang lepas dan dapat digunakan di stasiun kerajinan.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Antarmuka yang disempurnakan dengan perkamen, kayu gelap, segel merah, dan botol kaca."
+grimoire.opt.pages,Halaman
+grimoire.opt.pages.cream,Halaman krem
+grimoire.opt.pages.scroll,Gulungan cokelat muda
+grimoire.opt.backdrop,Latar belakang
+grimoire.opt.backdrop.desk,Meja tulis
+grimoire.opt.backdrop.map,Peta
+grimoire.opt.vitals,Vital
+grimoire.opt.vitals.upright,Botol tegak
+grimoire.opt.vitals.row,Botol berjajar
+grimoire.opt.spellbook,Buku mantra
+grimoire.opt.spellbook.book,Buku grimoire
+grimoire.opt.spellbook.pack,Bawaan GrimoireUI
+grimoire.opt.dial,Tombol putar tab
+grimoire.opt.dial.classic,Ikon klasik
+grimoire.opt.dial.pack,Lukisan grimoire
+grimoire.levelup.attributes,Atribut
+grimoire.levelup.skills,Keahlian
+grimoire.spellbook.scrollUp,Gulir mantra ke atas
+grimoire.spellbook.scrollDown,Gulir mantra ke bawah
+grimoire.dial.skills,Keahlian
+grimoire.dial.items,Barang
+grimoire.dial.map,Peta
+grimoire.dial.magic,Sihir

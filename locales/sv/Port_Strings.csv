@@ -13320,3 +13320,28 @@ menu.dep.needAi,Kräver förbättrad AI
 menu.dep.needEnhancedUi,Kräver förbättrat gränssnitt
 menu.settings.searchStored,Inaktiva / endast sparade inställningar ({n})
 prof.page.stores.uncountedOffline,Material du hittar eller köper i butik hamnar i ditt Förråd som lösgods och kan användas vid hantverksstationer.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Förbättrat gränssnitt klätt i pergament, mörkt trä, röda sigill och glasampuller."
+grimoire.opt.pages,Sidor
+grimoire.opt.pages.cream,Krämfärgad sida
+grimoire.opt.pages.scroll,Ljusbrun skriftrulle
+grimoire.opt.backdrop,Bakgrund
+grimoire.opt.backdrop.desk,Skrivbordet
+grimoire.opt.backdrop.map,Kartan
+grimoire.opt.vitals,Livsvärden
+grimoire.opt.vitals.upright,Upprätta ampuller
+grimoire.opt.vitals.row,Ampuller i rad
+grimoire.opt.spellbook,Trollformelbok
+grimoire.opt.spellbook.book,Grimoire-bok
+grimoire.opt.spellbook.pack,GrimoireUI:s egen
+grimoire.opt.dial,Flikväljare
+grimoire.opt.dial.classic,Klassiska ikoner
+grimoire.opt.dial.pack,Grimoire-målningar
+grimoire.levelup.attributes,Egenskaper
+grimoire.levelup.skills,Färdigheter
+grimoire.spellbook.scrollUp,Rulla besvärjelserna uppåt
+grimoire.spellbook.scrollDown,Rulla besvärjelserna nedåt
+grimoire.dial.skills,Färdigheter
+grimoire.dial.items,Föremål
+grimoire.dial.map,Karta
+grimoire.dial.magic,Magi

@@ -13320,3 +13320,28 @@ menu.dep.needAi,拡張AIが必要です
 menu.dep.needEnhancedUi,拡張UIが必要です
 menu.settings.searchStored,無効／保存のみの設定 ({n})
 prof.page.stores.uncountedOffline,戦利品や店で購入した素材は保管庫にバラ資材として入り、クラフト台で使用できます。
+grimoire.overhaul.name,DFF グリモワール
+grimoire.overhaul.blurb,羊皮紙、濃い木材、赤い封蝋、ガラス瓶で装った強化インターフェース。
+grimoire.opt.pages,ページ
+grimoire.opt.pages.cream,クリーム色のページ
+grimoire.opt.pages.scroll,黄褐色の巻物
+grimoire.opt.backdrop,背景
+grimoire.opt.backdrop.desk,机
+grimoire.opt.backdrop.map,地図
+grimoire.opt.vitals,バイタル
+grimoire.opt.vitals.upright,縦置きの小瓶
+grimoire.opt.vitals.row,一列に並んだ小瓶
+grimoire.opt.spellbook,呪文書
+grimoire.opt.spellbook.book,グリモワールの本
+grimoire.opt.spellbook.pack,GrimoireUI独自
+grimoire.opt.dial,タブダイヤル
+grimoire.opt.dial.classic,クラシックアイコン
+grimoire.opt.dial.pack,グリモワールの絵画
+grimoire.levelup.attributes,能力値
+grimoire.levelup.skills,スキル
+grimoire.spellbook.scrollUp,呪文を上にスクロール
+grimoire.spellbook.scrollDown,呪文を下にスクロール
+grimoire.dial.skills,スキル
+grimoire.dial.items,アイテム
+grimoire.dial.map,地図
+grimoire.dial.magic,魔法

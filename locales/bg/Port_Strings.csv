@@ -13320,3 +13320,28 @@ menu.dep.needAi,Изисква подобрен ИИ
 menu.dep.needEnhancedUi,Изисква подобрен интерфейс
 menu.settings.searchStored,Неактивни / само запазени настройки ({n})
 prof.page.stores.uncountedOffline,Материалите от плячка или магазини влизат в Склада като свободни запаси и могат да се ползват на занаятчийските станции.
+grimoire.overhaul.name,DFF Гримоар
+grimoire.overhaul.blurb,"Подобрен интерфейс с пергамент, тъмно дърво, червени печати и стъклени флакони."
+grimoire.opt.pages,Страници
+grimoire.opt.pages.cream,Кремава страница
+grimoire.opt.pages.scroll,Бежов свитък
+grimoire.opt.backdrop,Фон
+grimoire.opt.backdrop.desk,Бюрото
+grimoire.opt.backdrop.map,Картата
+grimoire.opt.vitals,Показатели
+grimoire.opt.vitals.upright,Изправени флакони
+grimoire.opt.vitals.row,Флакони в редица
+grimoire.opt.spellbook,Книга със заклинания
+grimoire.opt.spellbook.book,Гримоарна книга
+grimoire.opt.spellbook.pack,Собствената на GrimoireUI
+grimoire.opt.dial,Диск на разделите
+grimoire.opt.dial.classic,Класически икони
+grimoire.opt.dial.pack,Гримоарни рисунки
+grimoire.levelup.attributes,Атрибути
+grimoire.levelup.skills,Умения
+grimoire.spellbook.scrollUp,Превърти заклинанията нагоре
+grimoire.spellbook.scrollDown,Превърти заклинанията надолу
+grimoire.dial.skills,Умения
+grimoire.dial.items,Предмети
+grimoire.dial.map,Карта
+grimoire.dial.magic,Магия

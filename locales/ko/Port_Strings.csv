@@ -13320,3 +13320,28 @@ menu.dep.needAi,향상된 AI가 필요합니다
 menu.dep.needEnhancedUi,향상된 UI가 필요합니다
 menu.settings.searchStored,비활성 / 저장 전용 설정 ({n})
 prof.page.stores.uncountedOffline,전리품이나 상점에서 얻은 재료는 보관함에 일반 재고로 들어가며 제작대에서 사용할 수 있습니다.
+grimoire.overhaul.name,DFF 그리모어
+grimoire.overhaul.blurb,"양피지, 어두운 나무, 붉은 봉인, 유리병으로 꾸민 향상된 인터페이스."
+grimoire.opt.pages,페이지
+grimoire.opt.pages.cream,크림색 페이지
+grimoire.opt.pages.scroll,황갈색 두루마리
+grimoire.opt.backdrop,배경
+grimoire.opt.backdrop.desk,책상
+grimoire.opt.backdrop.map,지도
+grimoire.opt.vitals,생명력 표시
+grimoire.opt.vitals.upright,세로 유리병
+grimoire.opt.vitals.row,한 줄 유리병
+grimoire.opt.spellbook,주문서
+grimoire.opt.spellbook.book,그리모어 책
+grimoire.opt.spellbook.pack,GrimoireUI 고유
+grimoire.opt.dial,탭 다이얼
+grimoire.opt.dial.classic,클래식 아이콘
+grimoire.opt.dial.pack,그리모어 그림
+grimoire.levelup.attributes,능력치
+grimoire.levelup.skills,기술
+grimoire.spellbook.scrollUp,주문을 위로 스크롤
+grimoire.spellbook.scrollDown,주문을 아래로 스크롤
+grimoire.dial.skills,기술
+grimoire.dial.items,아이템
+grimoire.dial.map,지도
+grimoire.dial.magic,마법

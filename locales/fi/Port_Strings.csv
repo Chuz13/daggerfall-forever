@@ -13320,3 +13320,28 @@ menu.dep.needAi,Vaatii parannetun tekoälyn
 menu.dep.needEnhancedUi,Vaatii parannetun käyttöliittymän
 menu.settings.searchStored,Passiiviset / vain tallennetut asetukset ({n})
 prof.page.stores.uncountedOffline,Saaliista tai kaupoista saadut materiaalit menevät Varastoosi irtotavarana ja niitä voi käyttää käsityöpisteillä.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Paranneltu käyttöliittymä, jossa on pergamenttia, tummaa puuta, punaisia sinettejä ja lasipulloja."
+grimoire.opt.pages,Sivut
+grimoire.opt.pages.cream,Kermanvärinen sivu
+grimoire.opt.pages.scroll,Kellertävänruskea käärö
+grimoire.opt.backdrop,Tausta
+grimoire.opt.backdrop.desk,Kirjoituspöytä
+grimoire.opt.backdrop.map,Kartta
+grimoire.opt.vitals,Elinarvot
+grimoire.opt.vitals.upright,Pystysuorat pullot
+grimoire.opt.vitals.row,Pullot rivissä
+grimoire.opt.spellbook,Loitsukirja
+grimoire.opt.spellbook.book,Grimoire-kirja
+grimoire.opt.spellbook.pack,GrimoireUI:n oma
+grimoire.opt.dial,Välilehtivalitsin
+grimoire.opt.dial.classic,Klassiset kuvakkeet
+grimoire.opt.dial.pack,Grimoire-maalaukset
+grimoire.levelup.attributes,Ominaisuudet
+grimoire.levelup.skills,Taidot
+grimoire.spellbook.scrollUp,Vieritä loitsuja ylös
+grimoire.spellbook.scrollDown,Vieritä loitsuja alas
+grimoire.dial.skills,Taidot
+grimoire.dial.items,Esineet
+grimoire.dial.map,Kartta
+grimoire.dial.magic,Taikuus

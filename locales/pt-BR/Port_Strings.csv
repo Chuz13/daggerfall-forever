@@ -13320,3 +13320,28 @@ menu.dep.needAi,Requer IA aprimorada
 menu.dep.needEnhancedUi,Requer interface aprimorada
 menu.settings.searchStored,Configurações inativas / apenas salvas ({n})
 prof.page.stores.uncountedOffline,Materiais saqueados ou comprados em lojas vão para seu Depósito como estoque avulso e podem ser usados em estações de artesanato.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Interface aprimorada vestida de pergaminho, madeira escura, selos vermelhos e frascos de vidro."
+grimoire.opt.pages,Páginas
+grimoire.opt.pages.cream,Página creme
+grimoire.opt.pages.scroll,Pergaminho castanho
+grimoire.opt.backdrop,Fundo
+grimoire.opt.backdrop.desk,A escrivaninha
+grimoire.opt.backdrop.map,O mapa
+grimoire.opt.vitals,Vitais
+grimoire.opt.vitals.upright,Frascos em pé
+grimoire.opt.vitals.row,Frascos em fila
+grimoire.opt.spellbook,Grimório de magias
+grimoire.opt.spellbook.book,Livro grimório
+grimoire.opt.spellbook.pack,Próprio do GrimoireUI
+grimoire.opt.dial,Mostrador de abas
+grimoire.opt.dial.classic,Ícones clássicos
+grimoire.opt.dial.pack,Pinturas de grimório
+grimoire.levelup.attributes,Atributos
+grimoire.levelup.skills,Habilidades
+grimoire.spellbook.scrollUp,Rolar as magias para cima
+grimoire.spellbook.scrollDown,Rolar as magias para baixo
+grimoire.dial.skills,Habilidades
+grimoire.dial.items,Itens
+grimoire.dial.map,Mapa
+grimoire.dial.magic,Magia

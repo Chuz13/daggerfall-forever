@@ -13320,3 +13320,28 @@ menu.dep.needAi,Richiede IA migliorata
 menu.dep.needEnhancedUi,Richiede interfaccia migliorata
 menu.settings.searchStored,Impostazioni inattive / solo salvate ({n})
 prof.page.stores.uncountedOffline,I materiali raccolti o acquistati nei negozi vanno nei tuoi Depositi come scorte sfuse e possono essere usati alle stazioni di creazione.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Interfaccia migliorata vestita di pergamena, legno scuro, sigilli rossi e fiale di vetro."
+grimoire.opt.pages,Pagine
+grimoire.opt.pages.cream,Pagina crema
+grimoire.opt.pages.scroll,Pergamena ambrata
+grimoire.opt.backdrop,Sfondo
+grimoire.opt.backdrop.desk,La scrivania
+grimoire.opt.backdrop.map,La mappa
+grimoire.opt.vitals,Parametri vitali
+grimoire.opt.vitals.upright,Fiale verticali
+grimoire.opt.vitals.row,Fiale in fila
+grimoire.opt.spellbook,Libro degli incantesimi
+grimoire.opt.spellbook.book,Libro grimorio
+grimoire.opt.spellbook.pack,Proprio di GrimoireUI
+grimoire.opt.dial,Quadrante schede
+grimoire.opt.dial.classic,Icone classiche
+grimoire.opt.dial.pack,Dipinti del grimorio
+grimoire.levelup.attributes,Attributi
+grimoire.levelup.skills,Abilità
+grimoire.spellbook.scrollUp,Scorri gli incantesimi verso l’alto
+grimoire.spellbook.scrollDown,Scorri gli incantesimi verso il basso
+grimoire.dial.skills,Abilità
+grimoire.dial.items,Oggetti
+grimoire.dial.map,Mappa
+grimoire.dial.magic,Magia

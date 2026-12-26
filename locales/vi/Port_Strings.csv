@@ -13320,3 +13320,28 @@ menu.dep.needAi,Yêu cầu AI nâng cao
 menu.dep.needEnhancedUi,Yêu cầu giao diện nâng cao
 menu.settings.searchStored,Cài đặt không hoạt động / chỉ lưu ({n})
 prof.page.stores.uncountedOffline,Nguyên liệu bạn nhặt được hoặc mua ở cửa hàng sẽ vào Kho dưới dạng hàng rời và có thể dùng tại các bàn chế tác.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Giao diện nâng cao khoác lên giấy da, gỗ tối màu, dấu sáp đỏ và lọ thủy tinh."
+grimoire.opt.pages,Trang
+grimoire.opt.pages.cream,Trang màu kem
+grimoire.opt.pages.scroll,Cuộn giấy nâu nhạt
+grimoire.opt.backdrop,Phông nền
+grimoire.opt.backdrop.desk,Bàn làm việc
+grimoire.opt.backdrop.map,Bản đồ
+grimoire.opt.vitals,Chỉ số sinh tồn
+grimoire.opt.vitals.upright,Lọ đứng
+grimoire.opt.vitals.row,Lọ xếp hàng
+grimoire.opt.spellbook,Sách phép
+grimoire.opt.spellbook.book,Sách ma pháp
+grimoire.opt.spellbook.pack,Nguyên bản của GrimoireUI
+grimoire.opt.dial,Vòng chọn thẻ
+grimoire.opt.dial.classic,Biểu tượng cổ điển
+grimoire.opt.dial.pack,Tranh vẽ ma pháp
+grimoire.levelup.attributes,Thuộc tính
+grimoire.levelup.skills,Kỹ năng
+grimoire.spellbook.scrollUp,Cuộn phép lên trên
+grimoire.spellbook.scrollDown,Cuộn phép xuống dưới
+grimoire.dial.skills,Kỹ năng
+grimoire.dial.items,Vật phẩm
+grimoire.dial.map,Bản đồ
+grimoire.dial.magic,Phép thuật

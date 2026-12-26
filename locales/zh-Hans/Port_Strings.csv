@@ -13320,3 +13320,28 @@ menu.dep.needAi,需要增强 AI
 menu.dep.needEnhancedUi,需要增强界面
 menu.settings.searchStored,未启用／仅保存的设置 ({n})
 prof.page.stores.uncountedOffline,你从战利品或商店获得的材料会作为散装物资存入仓库，并可在制作台使用。
+grimoire.overhaul.name,DFF 魔导书
+grimoire.overhaul.blurb,以羊皮纸、深色木质、红色火漆与玻璃药瓶装点的增强界面。
+grimoire.opt.pages,书页
+grimoire.opt.pages.cream,奶油色书页
+grimoire.opt.pages.scroll,棕褐色卷轴
+grimoire.opt.backdrop,背景
+grimoire.opt.backdrop.desk,书桌
+grimoire.opt.backdrop.map,地图
+grimoire.opt.vitals,状态条
+grimoire.opt.vitals.upright,竖置药瓶
+grimoire.opt.vitals.row,横排药瓶
+grimoire.opt.spellbook,法术书
+grimoire.opt.spellbook.book,魔导书样式
+grimoire.opt.spellbook.pack,GrimoireUI 原版
+grimoire.opt.dial,标签转盘
+grimoire.opt.dial.classic,经典图标
+grimoire.opt.dial.pack,魔导书绘像
+grimoire.levelup.attributes,属性
+grimoire.levelup.skills,技能
+grimoire.spellbook.scrollUp,向上滚动法术
+grimoire.spellbook.scrollDown,向下滚动法术
+grimoire.dial.skills,技能
+grimoire.dial.items,物品
+grimoire.dial.map,地图
+grimoire.dial.magic,魔法

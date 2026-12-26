@@ -13320,3 +13320,28 @@ menu.dep.needAi,Krever forbedret AI
 menu.dep.needEnhancedUi,Krever forbedret grensesnitt
 menu.settings.searchStored,Inaktive / kun lagrede innstillinger ({n})
 prof.page.stores.uncountedOffline,Materialer du plyndrer eller kjøper i butikk legges på Lageret som løsvarer og kan brukes ved håndverksstasjoner.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Forbedret grensesnitt kledd i pergament, mørkt tre, røde segl og glassampuller."
+grimoire.opt.pages,Sider
+grimoire.opt.pages.cream,Kremfarget side
+grimoire.opt.pages.scroll,Solbrun skriftrull
+grimoire.opt.backdrop,Bakgrunn
+grimoire.opt.backdrop.desk,Skrivebordet
+grimoire.opt.backdrop.map,Kartet
+grimoire.opt.vitals,Vitaler
+grimoire.opt.vitals.upright,Opprettstående ampuller
+grimoire.opt.vitals.row,Ampuller på rekke
+grimoire.opt.spellbook,Tryllebok
+grimoire.opt.spellbook.book,Grimoire-bok
+grimoire.opt.spellbook.pack,GrimoireUIs egen
+grimoire.opt.dial,Faneskive
+grimoire.opt.dial.classic,Klassiske ikoner
+grimoire.opt.dial.pack,Grimoire-malerier
+grimoire.levelup.attributes,Egenskaper
+grimoire.levelup.skills,Ferdigheter
+grimoire.spellbook.scrollUp,Rull formlene oppover
+grimoire.spellbook.scrollDown,Rull formlene nedover
+grimoire.dial.skills,Ferdigheter
+grimoire.dial.items,Gjenstander
+grimoire.dial.map,Kart
+grimoire.dial.magic,Magi

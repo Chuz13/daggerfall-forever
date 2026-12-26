@@ -13320,3 +13320,28 @@ menu.dep.needAi,需要增強 AI
 menu.dep.needEnhancedUi,需要增強介面
 menu.settings.searchStored,未啟用／僅儲存的設定 ({n})
 prof.page.stores.uncountedOffline,你從戰利品或商店獲得的材料會作為散裝物資存入倉庫，並可在製作台使用。
+grimoire.overhaul.name,DFF 魔導書
+grimoire.overhaul.blurb,以羊皮紙、深色木質、紅色火漆與玻璃藥瓶裝點的增強介面。
+grimoire.opt.pages,書頁
+grimoire.opt.pages.cream,奶油色書頁
+grimoire.opt.pages.scroll,棕褐色卷軸
+grimoire.opt.backdrop,背景
+grimoire.opt.backdrop.desk,書桌
+grimoire.opt.backdrop.map,地圖
+grimoire.opt.vitals,狀態條
+grimoire.opt.vitals.upright,直立藥瓶
+grimoire.opt.vitals.row,橫排藥瓶
+grimoire.opt.spellbook,法術書
+grimoire.opt.spellbook.book,魔導書樣式
+grimoire.opt.spellbook.pack,GrimoireUI 原版
+grimoire.opt.dial,標籤轉盤
+grimoire.opt.dial.classic,經典圖示
+grimoire.opt.dial.pack,魔導書繪像
+grimoire.levelup.attributes,屬性
+grimoire.levelup.skills,技能
+grimoire.spellbook.scrollUp,向上捲動法術
+grimoire.spellbook.scrollDown,向下捲動法術
+grimoire.dial.skills,技能
+grimoire.dial.items,物品
+grimoire.dial.map,地圖
+grimoire.dial.magic,魔法
