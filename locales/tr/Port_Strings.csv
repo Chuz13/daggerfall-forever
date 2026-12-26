@@ -13320,3 +13320,28 @@ menu.dep.needAi,Gelişmiş yapay zeka gerektirir
 menu.dep.needEnhancedUi,Gelişmiş arayüz gerektirir
 menu.settings.searchStored,Etkin olmayan / yalnızca kayıtlı ayarlar ({n})
 prof.page.stores.uncountedOffline,Ganimetten veya dükkânlardan alınan malzemeler Depoya serbest stok olarak girer ve zanaat istasyonlarında kullanılabilir.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Parşömen, koyu ahşap, kırmızı mühürler ve cam şişelerle bezeli geliştirilmiş arayüz."
+grimoire.opt.pages,Sayfalar
+grimoire.opt.pages.cream,Krem sayfa
+grimoire.opt.pages.scroll,Açık kahve parşömen
+grimoire.opt.backdrop,Arka plan
+grimoire.opt.backdrop.desk,Masa
+grimoire.opt.backdrop.map,Harita
+grimoire.opt.vitals,Yaşam göstergeleri
+grimoire.opt.vitals.upright,Dikey şişeler
+grimoire.opt.vitals.row,Sıralı şişeler
+grimoire.opt.spellbook,Büyü kitabı
+grimoire.opt.spellbook.book,Grimoire kitabı
+grimoire.opt.spellbook.pack,GrimoireUI’nin kendisi
+grimoire.opt.dial,Sekme kadranı
+grimoire.opt.dial.classic,Klasik simgeler
+grimoire.opt.dial.pack,Grimoire resimleri
+grimoire.levelup.attributes,Özellikler
+grimoire.levelup.skills,Beceriler
+grimoire.spellbook.scrollUp,Büyüleri yukarı kaydır
+grimoire.spellbook.scrollDown,Büyüleri aşağı kaydır
+grimoire.dial.skills,Beceriler
+grimoire.dial.items,Eşyalar
+grimoire.dial.map,Harita
+grimoire.dial.magic,Büyü

@@ -13320,3 +13320,28 @@ menu.dep.needAi,Απαιτεί βελτιωμένη ΤΝ
 menu.dep.needEnhancedUi,Απαιτεί βελτιωμένη διεπαφή
 menu.settings.searchStored,Ανενεργές / μόνο αποθηκευμένες ρυθμίσεις ({n})
 prof.page.stores.uncountedOffline,Τα υλικά από λάφυρα ή καταστήματα αποθηκεύονται ως ελεύθερα αποθέματα και μπορούν να χρησιμοποιηθούν σε σταθμούς χειροτεχνίας.
+grimoire.overhaul.name,DFF Γκριμουάρ
+grimoire.overhaul.blurb,"Βελτιωμένη διεπαφή ντυμένη με περγαμηνή, σκούρο ξύλο, κόκκινες σφραγίδες και γυάλινα φιαλίδια."
+grimoire.opt.pages,Σελίδες
+grimoire.opt.pages.cream,Κρεμ σελίδα
+grimoire.opt.pages.scroll,Μπεζ πάπυρος
+grimoire.opt.backdrop,Φόντο
+grimoire.opt.backdrop.desk,Το γραφείο
+grimoire.opt.backdrop.map,Ο χάρτης
+grimoire.opt.vitals,Ζωτικά στοιχεία
+grimoire.opt.vitals.upright,Όρθια φιαλίδια
+grimoire.opt.vitals.row,Φιαλίδια στη σειρά
+grimoire.opt.spellbook,Βιβλίο ξορκιών
+grimoire.opt.spellbook.book,Βιβλίο γκριμουάρ
+grimoire.opt.spellbook.pack,Του ίδιου του GrimoireUI
+grimoire.opt.dial,Επιλογέας καρτελών
+grimoire.opt.dial.classic,Κλασικά εικονίδια
+grimoire.opt.dial.pack,Ζωγραφιές γκριμουάρ
+grimoire.levelup.attributes,Χαρακτηριστικά
+grimoire.levelup.skills,Δεξιότητες
+grimoire.spellbook.scrollUp,Κύλιση των ξορκιών προς τα πάνω
+grimoire.spellbook.scrollDown,Κύλιση των ξορκιών προς τα κάτω
+grimoire.dial.skills,Δεξιότητες
+grimoire.dial.items,Αντικείμενα
+grimoire.dial.map,Χάρτης
+grimoire.dial.magic,Μαγεία

@@ -13320,3 +13320,28 @@ menu.dep.needAi,Vereist verbeterde AI
 menu.dep.needEnhancedUi,Vereist verbeterde interface
 menu.settings.searchStored,Inactieve / alleen opgeslagen instellingen ({n})
 prof.page.stores.uncountedOffline,Materialen die je buitmaakt of koopt komen als losse voorraad in je Opslag en kunnen bij werkbanken worden gebruikt.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Verbeterde interface gehuld in perkament, donker hout, rode zegels en glazen flesjes."
+grimoire.opt.pages,Pagina’s
+grimoire.opt.pages.cream,Crèmekleurige pagina
+grimoire.opt.pages.scroll,Lichtbruine rol
+grimoire.opt.backdrop,Achtergrond
+grimoire.opt.backdrop.desk,Het bureau
+grimoire.opt.backdrop.map,De kaart
+grimoire.opt.vitals,Levenswaarden
+grimoire.opt.vitals.upright,Staande flesjes
+grimoire.opt.vitals.row,Flesjes op een rij
+grimoire.opt.spellbook,Spreukenboek
+grimoire.opt.spellbook.book,Grimoire-boek
+grimoire.opt.spellbook.pack,Eigen van GrimoireUI
+grimoire.opt.dial,Tabbladwijzer
+grimoire.opt.dial.classic,Klassieke pictogrammen
+grimoire.opt.dial.pack,Grimoire-schilderijen
+grimoire.levelup.attributes,Attributen
+grimoire.levelup.skills,Vaardigheden
+grimoire.spellbook.scrollUp,Spreuken omhoog scrollen
+grimoire.spellbook.scrollDown,Spreuken omlaag scrollen
+grimoire.dial.skills,Vaardigheden
+grimoire.dial.items,Voorwerpen
+grimoire.dial.map,Kaart
+grimoire.dial.magic,Magie
