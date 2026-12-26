@@ -9672,7 +9672,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       isFemale: () => playerEntity.gender === 'female',
       carriedWeight: () => carriedWeight(playerEntity), maxEncumbrance: () => entityMaxEncumbrance(playerEntity),   // HOLD-WEIGHT: PlayerEntity.MaxEncumbrance - PackBoat makes no parts heavier
       wagonWeight: () => (!hccOn() || hccRuntime?.wagonWithPlayer?.() ? totalWeight(playerEntity.wagonItems ?? []) : 0),   // CARGO-ASHORE: the load aboard - a parked, stabled or following wagon stays ashore; with the mod off it goes where its owner goes
-      decreaseFatigue: (n) => { if (!modes?.drainPlayerFatigue?.(n)) playerTicker.sinks.drainFatigue(n); surfacePlayer(); },   // PlayerEntity.DecreaseFatigue: the one fatigue door, its collapse at 0 with it - CSA-J (the audit): the mode's own, so a collapse indoors is the mode's (its enemies, its rest)
+      decreaseFatigue: (n) => { if (!modes?.drainPlayerFatigue?.(n, { passive: true })) playerTicker.sinks.drainFatigue(n, { passive: true }); surfacePlayer(); },   // PlayerEntity.DecreaseFatigue: the one fatigue door, its collapse at 0 with it - CSA-J (the audit): the mode's own, so a collapse indoors is the mode's (its enemies, its rest)
     },
     cargoWeight: (items) => totalWeight(items ?? []),
     sphereCastAll: peerHullSweep(csaSphereCastAll, csa),   // HULL-PASS (Field-Bugs-2026-10-26d): peers' hulls dropped outside a PvP zone
@@ -37197,13 +37197,13 @@ const _grassEyeScratch = new Float32Array(3);
           paused: _overlayHeld || _seasonHeld || !!playerEntity.isResting || !!playerEntity.isLoitering,
           inCombat: areEnemiesNearby(exteriorFoePool()) || duelEnemyNear() || playerHarmedWithin(TACTICAL_CONSUME_HARM_TAIL_MS),
           blocking: isPlayerBlocking(),
-          sprinting: !!player.isRunning && !player.riding && !player.isStandingStill,
-          standing: !!player.isStandingStill,
+          sprinting: !!player.isRunning && !player.riding && !player.standing,
+          standing: !!player.standing,
           climbing: !!player.climb?.isClimbing,
           swimming: !!player.isPlayerSwimming,
           waterWalking: !!isEntityWaterWalking(playerEntity),
           riding: !!player.riding,
-          rowing: !!csaRuntime?.isRowing?.(),
+          isRaining: weather === 'Rain' || weather === 'Thunder',
           isWerewolf: playerEntity.racialOverride === 'werewolf' || playerEntity.racialOverride === 'wereboar',
           timeScale: worldTimeScale(),
           nowMin: minuteNow(),

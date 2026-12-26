@@ -28,6 +28,7 @@ import {
   clearStaminaDelay,
   resetCombatStamina,
   stepCombatStamina,
+  currentRegenPctPerSec,
   getCombatStaminaHudState,
 } from '../../src/combat/combatStamina.js';
 import { swingFatigueCost, SWING_WEAPON_FATIGUE_LOSS, SWING_FATIGUE_COST } from '../../src/scenes/hostCombat.js';
@@ -41,6 +42,7 @@ import {
   BLOCK_PROFILES,
 } from '../../src/combat/activeBlock.js';
 import { applyVitalsChange, createVitalsRig } from '../../src/ui/hud/hudVitals.js';
+import { VITALS_CSS } from '../../src/ui/enhanced/enhancedPlusStyle.js';
 import { checkMinionRebellion } from '../../src/systems/necromancy/minionController.js';
 import { DIFFICULTY_PRESETS, difficultyPresetNow } from '../../src/systems/difficultyPresets.js';
 import { FEATURES, resolveControl } from '../../src/systems/features.js';
@@ -384,4 +386,43 @@ test('stepCombatStamina regen, timeScale sprint exemption, swim pause, and Class
   assert.ok(rig.main.fatigue.amount > 0.5, 'Classic HUD main fatigue bar advances immediately');
   assert.equal(staminaAllowsSprint(p), true);
   assert.equal(isStaminaExhausted(p), false);
+
+  // Holding block regenerates at 0.30x (combat) and 0.50x (light) instead of freezing at 0
+  setPref('fatigueMode', 'combat');
+  const fullRateCombat = currentRegenPctPerSec(p, { inCombat: true, blocking: false });
+  const blockRateCombat = currentRegenPctPerSec(p, { inCombat: true, blocking: true });
+  assert.ok(Math.abs(blockRateCombat / fullRateCombat - 0.30) < 1e-6, 'combat block regen should be 0.30x');
+  p.fatigue = 3200;
+  clearStaminaDelay();
+  stepCombatStamina(0.1, { entity: p, inCombat: true, blocking: true });
+  assert.ok(p.fatigue > 3200, 'holding block still regenerates stamina');
+
+  setPref('fatigueMode', 'light');
+  const fullRateLight = currentRegenPctPerSec(p, { inCombat: true, blocking: false });
+  const blockRateLight = currentRegenPctPerSec(p, { inCombat: true, blocking: true });
+  assert.ok(Math.abs(blockRateLight / fullRateLight - 0.50) < 1e-6, 'light block regen should be 0.50x');
+
+  // stepCombatStamina clamps fatigue down to effectiveMaxFatigue when above C&C/disease cap
+  setPref('fatigueMode', 'combat');
+  setPref(SURVIVAL_PREF, 'veteran');
+  const capped = makePlayer({
+    fatigue: maxFatigue(p),
+    survival: {
+      lastAte: -2000,
+      thirst: 999,
+      sleepDebt: 0,
+      lastFelt: -25,
+      lastMinute: 1000,
+    },
+  });
+  const effCap = effectiveMaxFatigue(capped, 1000);
+  assert.ok(capped.fatigue > effCap);
+  stepCombatStamina(0.05, { entity: capped, nowMin: 1000 });
+  assert.equal(capped.fatigue, effCap, 'fatigue above reserve cap must clamp immediately');
+
+  // .hud-fatigue .hud-cap must sit under .hud-vlabel / .hud-num (z-index: 0, never 2)
+  const capRule = VITALS_CSS.match(/\.hud-fatigue\s+\.hud-cap\s*\{[^}]*\}/);
+  assert.ok(capRule, '.hud-fatigue .hud-cap rule must exist in VITALS_CSS');
+  assert.match(capRule[0], /z-index:\s*0\s*;/);
+  assert.doesNotMatch(capRule[0], /z-index:\s*2\s*;/);
 });

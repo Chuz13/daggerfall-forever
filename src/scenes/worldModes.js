@@ -11328,8 +11328,8 @@ let _lastInteriorNecroAlertMs = 0;
       paused: overlayHeld || !!playerEntity.isResting || !!playerEntity.isLoitering,
       inCombat: (mode === 'dungeon' ? !!dungeonCtx?.enemiesNearby?.() : interiorEnemiesNearby()) || playerHarmedWithin(TACTICAL_CONSUME_HARM_TAIL_MS),
       blocking: isPlayerBlocking(),
-      sprinting: !!player.isRunning && !player.riding,
-      standing: !!player.isStandingStill,
+      sprinting: !!player.isRunning && !player.riding && !player.standing,
+      standing: !!player.standing,
       climbing: !!player.climb?.isClimbing,
       swimming: !!(player?.swimming || player?.isPlayerSwimming),
       waterWalking: !!isEntityWaterWalking(playerEntity),
@@ -14562,9 +14562,9 @@ let _lastInteriorNecroAlertMs = 0;
     // question is asked (see its note at the stack's construction).
     get overlayHeld() { return (mode === 'interior' && interiorPaused()) || (mode === 'dungeon' && !!dungeonCtx?.uiOverlayActive); },
     /** CSA-J (the audit): PlayerEntity.DecreaseFatigue indoors - the mode's own door and its collapse (true: handled). */
-    drainPlayerFatigue: (n) => {
-      if (mode === 'dungeon' && dungeonCtx?.drainPlayerFatigue) { dungeonCtx.drainPlayerFatigue(n); return true; }
-      if (mode === 'interior') { drainInteriorFatigue(n); return true; }
+    drainPlayerFatigue: (n, meta = null) => {
+      if (mode === 'dungeon' && dungeonCtx?.drainPlayerFatigue) { dungeonCtx.drainPlayerFatigue(n, meta); return true; }
+      if (mode === 'interior') { drainInteriorFatigue(n, meta); return true; }
       return false;
     },
     /** AUDIT 64 F35 (review round): the same union, asked of the

@@ -105,6 +105,8 @@ export const COMBAT_STAMINA_CONST = Object.freeze({
   REGEN_OOC_PCT: 0.12,
   LIGHT_REGEN_COMBAT_PCT: 0.10,
   LIGHT_REGEN_OOC_PCT: 0.16,
+  BLOCK_HOLD_REGEN_MULT: 0.30,
+  LIGHT_BLOCK_HOLD_REGEN_MULT: 0.50,
   REGEN_FLOOR_MULT: 0.15,
   SPRINT_COMBAT_FP_S: 6.0,
   SPRINT_OOC_FP_S: 2.0,
@@ -797,7 +799,7 @@ export function activeHostileFatigueRegenMult(entity, env = undefined) {
 /**
  * Effective regen rate as a fraction of `maxFatigue` per second.
  * @param {any} entity
- * @param {{ inCombat?: boolean, nowMin?: number, inWater?: boolean, isRaining?: boolean }} [opts]
+ * @param {{ inCombat?: boolean, blocking?: boolean, nowMin?: number, inWater?: boolean, isRaining?: boolean }} [opts]
  * @returns {number}
  */
 export function currentRegenPctPerSec(entity, opts = undefined) {
@@ -812,12 +814,15 @@ export function currentRegenPctPerSec(entity, opts = undefined) {
   const survMod = survivalRegenModifier(entity, opts?.nowMin);
   const encPen = encumbranceStaminaMods(entity).regenPenalty;
   const fxMult = activeHostileFatigueRegenMult(entity, opts);
+  const blockMult = opts?.blocking
+    ? (light ? COMBAT_STAMINA_CONST.LIGHT_BLOCK_HOLD_REGEN_MULT : COMBAT_STAMINA_CONST.BLOCK_HOLD_REGEN_MULT)
+    : 1.0;
 
   const mult = Math.max(
     COMBAT_STAMINA_CONST.REGEN_FLOOR_MULT,
     (1 - armorPen) * (1 - encPen) * Math.max(0.25, 1 + survMod) * fxMult,
   );
-  return base * mult;
+  return base * mult * blockMult;
 }
 
 // ── Per-Frame Step (Zero-GC, Unscaled Real `dt <= 0.1s`) ─────────────────────────────────────────────────────────────
@@ -970,6 +975,11 @@ export function stepCombatStamina(realDt, ctx) {
 
   // 5. Passive Regeneration
   const cur = Number.isFinite(entity.fatigue) ? entity.fatigue : effMax;
+  if (cur > effMax) {
+    entity.fatigue = effMax;
+    _st.regenCarry = 0;
+    return;
+  }
   if (cur >= effMax) {
     _st.regenCarry = 0;
     return;
@@ -987,11 +997,12 @@ export function stepCombatStamina(realDt, ctx) {
     }
     return;
   }
-  if (spendingNow || blocking || climbing || rowing || _st.delay > 0 || _st.winded > 0) {
+  if (spendingNow || climbing || rowing || _st.delay > 0 || _st.winded > 0) {
     return;
   }
   const pctPerS = currentRegenPctPerSec(entity, {
     inCombat,
+    blocking,
     nowMin: ctx.nowMin,
     inWater: swimming,
     isRaining: ctx.isRaining,

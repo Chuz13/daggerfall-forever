@@ -1235,7 +1235,17 @@ ${G} .hud-vlabel { padding-left: ${px(VIAL_CUT.cork + 2, 'gq')}; color: #fff3cf;
 ${G} .hud-num { color: #fffbe6; font-size: 12px; text-shadow: -1px 0 0 #120804, 1px 0 0 #120804, 0 -1px 0 #120804, 0 1px 0 #120804, 1px 2px 0 rgba(0,0,0,0.6); }
 ${G} .hud-vital.low .hud-track { animation: grim-vlow 0.9s steps(1, end) infinite; }
 @keyframes grim-vlow { 0% { filter: drop-shadow(0 0 3px #ff2a14) drop-shadow(1px 2px 0 rgba(0,0,0,0.6)); } 50% { filter: drop-shadow(1px 2px 0 rgba(0,0,0,0.6)); } }
-@media (prefers-reduced-motion: reduce) { ${G} .hud-vital.low .hud-track { animation: none; filter: drop-shadow(0 0 3px #ff2a14); } }
+${G} .hud-fatigue.low .hud-track { animation: grim-slow 0.85s steps(1, end) infinite; }
+@keyframes grim-slow { 0% { filter: drop-shadow(0 0 3px #e6a84c) drop-shadow(1px 2px 0 rgba(0,0,0,0.6)); } 50% { filter: drop-shadow(1px 2px 0 rgba(0,0,0,0.6)); } }
+${G} .hud-fatigue.winded .hud-track { animation: grim-winded 0.55s ease-in-out infinite alternate; }
+@keyframes grim-winded { from { filter: drop-shadow(0 0 2px #b8823c) drop-shadow(1px 2px 0 rgba(0,0,0,0.6)); } to { filter: drop-shadow(0 0 5px #f0b65e) drop-shadow(1px 2px 0 rgba(0,0,0,0.6)); } }
+${G} .hud-fatigue.drained .hud-track { filter: drop-shadow(0 0 5px #c77dff) drop-shadow(1px 2px 0 rgba(0,0,0,0.6)) !important; }
+${G} .hud-fatigue.second-wind .hud-track { filter: drop-shadow(0 0 5px #6dd18f) drop-shadow(1px 2px 0 rgba(0,0,0,0.6)) !important; }
+@media (prefers-reduced-motion: reduce) {
+  ${G} .hud-vital.low .hud-track { animation: none; filter: drop-shadow(0 0 3px #ff2a14); }
+  ${G} .hud-fatigue.low .hud-track { animation: none; filter: drop-shadow(0 0 3px #e6a84c); }
+  ${G} .hud-fatigue.winded .hud-track { animation: none; filter: drop-shadow(0 0 4px #f0b65e); }
+}
 /* the foe's bar, the breath and the grip: the same glass - the red vial, the blue, the green */
 ${G} .hud-foe .hud-track, ${G} .hud-breath .hud-track { height: ${VIAL_H}; border-color: transparent; border-radius: 0;
   box-shadow: 0 0 0 ${px(1, 'gq')} ${T.outline}; filter: drop-shadow(${px(1, 'gq')} ${px(1, 'gq')} 0 rgba(0,0,0,0.55)); }
@@ -2287,8 +2297,16 @@ ${G}[data-grim-vitals="upright"] .hud-fatigue .hud-fill { background: ${v('vialF
 ${G}[data-grim-vitals="upright"] .hud-vlabel, ${G}[data-grim-vitals="upright"] .hud-num { display: none; }
 ${G}[data-grim-vitals="upright"] .hud-vital.low .hud-track { animation: grim-vlow-up 0.9s steps(1, end) infinite; }
 @keyframes grim-vlow-up { 0% { filter: drop-shadow(0 0 3px #ff2a14) drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)); } 50% { filter: drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)); } }
+${G}[data-grim-vitals="upright"] .hud-fatigue.low .hud-track { animation: grim-slow-up 0.85s steps(1, end) infinite; }
+@keyframes grim-slow-up { 0% { filter: drop-shadow(0 0 3px #e6a84c) drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)); } 50% { filter: drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)); } }
+${G}[data-grim-vitals="upright"] .hud-fatigue.winded .hud-track { animation: grim-winded-up 0.55s ease-in-out infinite alternate; }
+@keyframes grim-winded-up { from { filter: drop-shadow(0 0 2px #b8823c) drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)); } to { filter: drop-shadow(0 0 5px #f0b65e) drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)); } }
+${G}[data-grim-vitals="upright"] .hud-fatigue.drained .hud-track { filter: drop-shadow(0 0 5px #c77dff) drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)) !important; }
+${G}[data-grim-vitals="upright"] .hud-fatigue.second-wind .hud-track { filter: drop-shadow(0 0 5px #6dd18f) drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)) !important; }
 @media (prefers-reduced-motion: reduce) {
   ${G}[data-grim-vitals="upright"] .hud-vital.low .hud-track { animation: none; filter: drop-shadow(0 0 3px #ff2a14); }
+  ${G}[data-grim-vitals="upright"] .hud-fatigue.low .hud-track { animation: none; filter: drop-shadow(0 0 3px #e6a84c); }
+  ${G}[data-grim-vitals="upright"] .hud-fatigue.winded .hud-track { animation: none; filter: drop-shadow(0 0 4px #f0b65e); }
   ${G} [data-grim-unroll="open"], ${G} [data-grim-unroll="closing"], ${G} [data-grim-unroll="open"] > :not(.grim-rod), ${G} [data-grim-unroll="closing"] > :not(.grim-rod), ${G} .grim-rod { animation: none !important; }
 }
 /* the quick block (its caption, the mode word, and the status tiles) steps right of the vials */

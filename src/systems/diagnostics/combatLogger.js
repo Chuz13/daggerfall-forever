@@ -149,6 +149,7 @@ function extractModifiersAndHooks(diag, flags = {}) {
     if (d.shieldBlocked) mods.push({ mod: 'shieldBlocked', strongSpot: Boolean(d.shieldStrongSpot) });
     if (d.naturalResist && d.naturalResist !== 1) mods.push({ mod: 'naturalResist', multiplier: d.naturalResist });
     if (d.eliteScale && d.eliteScale !== 1) mods.push({ mod: 'eliteScale', multiplier: d.eliteScale });
+    if (d.exhaustedMult && d.exhaustedMult !== 1) mods.push({ mod: 'exhaustedMult', multiplier: d.exhaustedMult });
     if (d.staggered) mods.push({ mod: 'staggered', applied: true });
     if (d.backstabApplied) mods.push({ mod: 'backstabApplied', applied: true });
     if (flags.shadowResisted) mods.push({ mod: 'shadowResisted', applied: true });
@@ -163,6 +164,7 @@ function extractModifiersAndHooks(diag, flags = {}) {
     if (diag?.damage?.backstabApplied) hooks.push('backstab');
     if (diag?.damage?.staggered) hooks.push('stagger');
     if (diag?.damage?.critDamMulti && diag.damage.critDamMulti !== 1) hooks.push('criticalStrike');
+    if (diag?.damage?.exhaustedMult && diag.damage.exhaustedMult !== 1) hooks.push('exhaustedStamina');
     if (flags.parried) hooks.push('parry');
     if (flags.riposte) hooks.push('riposte');
     if (flags.shadowResisted) hooks.push('shadowResist');
@@ -293,6 +295,7 @@ function buildConfigMatrix() {
       difficulty: getPref('difficulty') ?? 'normal',
       difficultyPreset: diffPreset,
       combatFeelPreset: feelPreset,
+      fatigueMode: getPref('fatigueMode') ?? 'combat',
       activeBlock: getPref('activeBlock') ?? null,
       tacticalSpellcasting: getPref('tacticalSpellcasting') ?? null,
       tacticalConsumables: Boolean(getPref('tacticalConsumables')),

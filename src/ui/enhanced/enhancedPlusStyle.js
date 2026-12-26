@@ -150,9 +150,9 @@ export const VITALS_CSS = `
   .hud-vital.low .hud-track { animation: none; border-color: #e0584a #7a1d16 #5a130f #b83a2e; }
 }
 /* COMBAT STAMINA: Skyrim-style survival reserve cap, low/winded/drained/second-wind cues. */
-.hud-fatigue .hud-cap { position: absolute; right: 0; top: 0; bottom: 0; width: 0; z-index: 2; pointer-events: none;
-  background: repeating-linear-gradient(-45deg, rgba(18,12,12,0.82) 0 4px, rgba(92,28,28,0.68) 4px 8px);
-  border-left: 1px solid rgba(200,80,70,0.75); }
+.hud-fatigue .hud-cap { position: absolute; right: 0; top: 0; bottom: 0; width: 0; z-index: 0; pointer-events: none;
+  background: repeating-linear-gradient(-45deg, rgba(20,10,10,0.72) 0 4px, rgba(116,32,32,0.58) 4px 8px);
+  border-left: 1px solid rgba(220,96,84,0.85); }
 .hud-fatigue.low .hud-track { animation: hud-slow 0.85s steps(1, end) infinite; }
 @keyframes hud-slow {
   0% { border-color: #e6a84c #7a4e16 #5a380f #b87b2e; }
