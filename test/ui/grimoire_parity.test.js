@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   G,
+  INK_ROOTS,
   grimoireKitCss,
   inkCss,
   markGrimoireSurfaces,
@@ -379,4 +380,47 @@ test('8. 26-locale CSV integrity for all 25 grimoire.* keys (present, non-empty,
       assert.notEqual(map.get('grimoire.overhaul.blurb'), en.get('grimoire.overhaul.blurb'), `${lang} blurb must be translated`);
     }
   }
+});
+
+test('GRIM-PARITY 9: live playtest visual fixes — DFF book pages, Settings pane, select.act dropdowns, and map backdrop on main shell', () => {
+  // 1. DFF book pages registered in INK_ROOTS and painted with bookL/bookR 9-slices.
+  for (const sel of [
+    '.bst-pane > .bst-rail',
+    '.bst-pane > .bst-detail',
+    '.px-journal > .apo-main-col',
+    '.px-journal > .lich-main-col',
+    '.px-journal > .glog-main-col',
+  ]) {
+    assert.ok(INK_ROOTS.includes(sel), `INK_ROOTS missing ${sel}`);
+  }
+  const kit = grimoireKitCss();
+  assert.match(kit, /\.bst-pane > \.bst-rail[\s\S]*?--grim-bookL/);
+  assert.match(kit, /\.bst-pane > \.bst-detail[\s\S]*?--grim-bookR/);
+  assert.match(kit, /\.apo-main-col, \.lich-main-col, \.glog-main-col\)[\s\S]*?--grim-bookR/);
+  // 2. Settings inside Pause journal stays on parchment (not overwritten by .shell .list wood).
+  assert.match(kit, /\.px-journal :is\(\.pane, \.panes, \.list\)\s*\{\s*background:\s*none\s*!important;/);
+  // 3. <select class="act langsel"> is never stamped data-grim-on by markGrimoireSurfaces.
+  const selectEl = {
+    nodeType: 1,
+    tagName: 'SELECT',
+    dataset: {},
+    textContent: 'English',
+    parentElement: null,
+    matches: (sel) => sel.split(',').some((s) => s.trim() === '.act' || s.trim() === 'select.act.langsel'),
+    querySelectorAll: () => [],
+  };
+  const root = {
+    nodeType: 1,
+    tagName: 'DIV',
+    dataset: {},
+    textContent: '',
+    matches: () => false,
+    querySelectorAll: (sel) => (sel.split(',').some((s) => s.trim() === '.act') ? [selectEl] : []),
+  };
+  selectEl.parentElement = root;
+  markGrimoireSurfaces(root);
+  assert.equal(selectEl.dataset.grimOn, undefined, '<select class="act langsel"> must not receive data-grim-on');
+  assert.match(kit, /select\.act\.langsel[\s\S]*?background:\s*#efe1be\s*!important;/);
+  // 4. Backdrop "The map" visibly repaints the main menu .shell:not(.wizard) screen.
+  assert.match(kit, /\[data-grim-backdrop="map"\] \.shell:not\(\.wizard\)[\s\S]*?TMAP00I0/);
 });

@@ -347,7 +347,9 @@ const R = (() => {
 /** PARCHMENT: the surfaces that ARE a page - a window, a box inside it, a rail - and the full screens the enhanced skin
  *  writes on (the menus' shell, the chargen wizard). Words inside them are inked. */
 export const INK_ROOTS = Object.freeze([...new Set([...R.window, ...R.windowGround, ...R.panel, ...R.railRight, ...R.railLeft,
-  '.shell .detail'])]);
+  '.shell .detail',
+  '.bst-pane > .bst-rail', '.bst-pane > .bst-detail',
+  '.px-journal > .apo-main-col', '.px-journal > .lich-main-col', '.px-journal > .glog-main-col'])]);
 /** WOOD: the surfaces inside a page that are NOT page - a press, a shelf box, a band, a socket, a field, a tab. Words
  *  inside them keep Plus's light colours, which is what the pack writes on its wood. */
 export const WOOD_ROOTS = Object.freeze([...new Set([...R.button, ...R.primary, ...R.warn, ...R.tile, ...R.chip, ...R.well,
@@ -396,6 +398,7 @@ export function markGrimoireSurfaces(root) {
   for (const el of root.querySelectorAll?.(DESK_SEL) ?? []) desk(el);
   // a press is written on the ground it stands on - the nearest page or wood above it (a desk, or nothing, is wood)
   const press = (el) => {
+    if (el.tagName === 'SELECT') return;
     let p = el.parentElement;
     while (p && p.dataset && p.dataset.grim == null && p.dataset.grimDesk == null) p = p.parentElement;
     const on = p?.dataset?.grim === 'ink' ? 'page' : 'wood';
@@ -917,7 +920,7 @@ ${at(R.window)}, ${at(R.windowGround)} {
   box-shadow: 6px 10px 26px rgba(0,0,0,0.6); outline: none; }
 ${G}[data-grim-pages="scroll"] :is(${list(R.window)}), ${G}[data-grim-pages="scroll"] :is(${list(R.windowGround)}) { background: ${SCROLL}; }
 ${G}[data-grim-pages="scroll"] { --grim-ink-soft: #3a2310; --grim-ink-faint: #4b2f17; --grim-red: #6a0f08; --grim-red-hi: #80140b; }
-${G}[data-grim-pages="scroll"] :is(.px-journal > .px-qrail, .px-journal > .px-qdetail, .dfchat-box, .wplaque, .wplaque-stats, .statflip-btn, .wornac-total, .worntemp-total, .hud-renowntrack, .px-home .px-menu, .wizard .dcard, .wizard .bigchoice .bigbtn) { background: ${SCROLL} !important; }
+${G}[data-grim-pages="scroll"] :is(.px-journal > .px-qrail, .px-journal > .px-qdetail, .px-journal > .apo-main-col, .px-journal > .lich-main-col, .px-journal > .glog-main-col, .bst-pane > .bst-rail, .bst-pane > .bst-detail, .dfchat-box, .wplaque, .wplaque-stats, .statflip-btn, .wornac-total, .worntemp-total, .hud-renowntrack, .px-home .px-menu, .wizard .dcard, .wizard .bigchoice .bigbtn) { background: ${SCROLL} !important; }
 ${G}[data-grim-pages="scroll"] :is([data-grim="ink"], .px-journal, .dfchat-box, .wplaque, .wplaque-stats) :is(.meta, .sub, .hint, .status, .px-mcount, .px-qmeta, .dfchat-time, .dfchat-tag) { color: #3a2310 !important; }
 ${G}[data-grim-pages="scroll"] :is(.talk-entry.q, .talk-entry.q *) { color: #162e6e !important; text-shadow: none !important; }
 ${G}[data-grim-pages="scroll"] :is(.talk-entry.a, .talk-entry.a *) { color: #4d2f00 !important; text-shadow: none !important; }
@@ -955,6 +958,7 @@ ${at(R.railLeft)} { border-left-color: rgba(60,34,14,0.75); }
 /* THE MENUS' OWN SCREENS (Continue, Load Game, Settings, Overhauls): the rail is a page, the room beside it the desk the
    pack's cards and pages are laid on */
 ${G} .shell .pane, ${G} .shell .panes, ${G} .shell .list { background: ${WOOD(0.32)} !important; }
+${G} .px-journal :is(.pane, .panes, .list) { background: none !important; }
 
 /* PRESS - GrimoireUI presses nothing on a plate but its red Exit. What you can do on a page is WRITTEN on it, in ink,
    as its inventory writes Wagon, Info, Equip, Remove, Use and Gold down its parchment strip - red under the pointer,
@@ -1201,8 +1205,8 @@ ${G} .lv-sky { background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 30%
    stand over the map of Tamriel */
 ${G} .ld { background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.62) 100%),
   url("${grimoireImg('BIOG00I0')}") 50% 100% / ${px(320, 'gc')} ${px(200, 'gc')} no-repeat, ${T.woodDark}; image-rendering: auto; }
-${G} .wizard, ${G}[data-grim-backdrop="map"] .ld {
-  background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.6) 100%), url("${grimoireImg('TMAP00I0')}") 50% 50% / ${px(320, 'gc')} ${px(200, 'gc')} no-repeat, ${T.woodDark}; }
+${G} .wizard, ${G}[data-grim-backdrop="map"] .ld, ${G}[data-grim-backdrop="map"] .shell:not(.wizard):not(.px-setwrap *) {
+  background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0.18) 25%, rgba(0,0,0,0.68) 100%), url("${grimoireImg('TMAP00I0')}") 50% 50% / ${px(320, 'gc')} ${px(200, 'gc')} no-repeat, ${T.woodDark}; }
 /* Plus's diamond marks beside a word go; the pack marks nothing that way */
 ${G} .px-c, ${G} .port-rowmark, ${G} .pick-mark, ${G} .px-qmark, ${G} .worntile, ${G} .px-profilegem, ${G} .px-gem,
 ${G} .px-divider i, ${G} .px-term { visibility: hidden !important; }
@@ -2449,7 +2453,7 @@ ${(() => { const ctx = parityCtx(); return `${grimoireHudParityCss(ctx)}\n${grim
 }
 
 /** The dress's whole static sheet: the face, the kit, the rosters, and the modular parity extensions. */
-const parityCtx = () => ({ G, T, px, pxs, pk, v, SB, INK_MARK, WOOD_MARK });
+const parityCtx = () => ({ G, T, px, pxs, pk, v, SB, INK_MARK, WOOD_MARK, bookPage, BG, BO });
 export const grimoireKitCss = () => {
   const base = `${faceCss()}\n${kitCss()}\n${rosterCss()}`;
   return `${base}\n${snapOverridesCss(base)}`;

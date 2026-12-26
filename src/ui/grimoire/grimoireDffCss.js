@@ -10,7 +10,6 @@ export const GRIM_DFF_EXTRA_ROLES = Object.freeze({
     '.lich-pane .lich-box',
     '.lich-pane .lich-stat-cell',
     '.lich-pane .lich-reagent-card',
-    '.glog-pane .glog-row',
     '.glog-pane .glog-detail',
     '.notice-panel',
     '.dfdecor-access',
@@ -75,7 +74,7 @@ export const GRIM_DFF_EXTRA_ROLES = Object.freeze({
   header: ['.ins-win .ins-top', '.skinhead'],
 });
 
-export const grimoireDffParityCss = ({ G, T, px, pxs, pk, v, SB, INK_MARK, WOOD_MARK }) => `
+export const grimoireDffParityCss = ({ G, T, px, pxs, pk, v, SB, INK_MARK, WOOD_MARK, bookPage, BG, BO }) => `
 /* ── GRIM-PARITY (Wave 2): DFF Panes, Modals, Overlays & Inline-Rarity Ink ── */
 
 /* 1. Opaque Apotheosis Modals */
@@ -108,18 +107,40 @@ ${G} :is(.apo-pane, .lich-pane, .glog-pane) {
   display: flex; flex-direction: column; flex: 1; height: 100%; min-height: 0; overflow: hidden;
 }
 ${G} :is(.apo-pane, .lich-pane, .glog-pane) > .px-journal {
-  flex: 1; height: 100%; min-height: 0; overflow: hidden; gap: ${px(10)};
+  flex: 1; height: 100%; min-height: 0; overflow: hidden; gap: 0 !important;
 }
 ${G} :is(.apo-pane, .lich-pane, .glog-pane) .px-qrail {
   min-height: 0; overflow-y: auto; padding-right: ${px(6)};
-  border-right: ${px(1)} solid rgba(92, 56, 24, 0.35);
 }
 ${G} :is(.apo-main-col, .lich-main-col, .glog-main-col) {
-  flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
-  padding-left: ${px(8)};
+  flex: 1 1 0; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
+  ${bookPage('right')}
+  padding: ${px(2)} calc(${px(2)} + ${px(BG - BO)}) ${px(1)} ${px(2)} !important;
+  box-shadow: none;
 }
 ${G} :is(.apo-pane, .lich-pane) .px-qdetail {
   flex: 1 1 0; min-height: 0; overflow-y: auto; padding-right: ${px(6)};
+  background: none !important; border: 0 !important; border-image: none !important; box-shadow: none !important;
+}
+${G} .glog-pane .glog-row {
+  background: rgba(92, 56, 24, 0.05) !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(92, 56, 24, 0.25) !important;
+  color: ${T.ink} !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+${G} .glog-pane .glog-row:hover {
+  background: rgba(142, 26, 16, 0.09) !important;
+}
+${G} .glog-pane .glog-sticky-head,
+${G} .glog-pane .glog-sticky-head :is(button, span, div, label),
+${G} .glog-pane .glog-date-hdr {
+  color: ${T.ink} !important;
+  text-shadow: none !important;
+}
+${G} .glog-pane .glog-sticky-head button.on {
+  color: ${T.red} !important;
 }
 ${G} .apo-pane .apo-aurbis-log {
   background: rgba(92, 56, 24, 0.08) !important;
@@ -137,14 +158,19 @@ ${G} .apo-pane .apo-qrail-group-hdr, ${G} .glog-pane .glog-rail-hdr {
 
 /* 3. Bestiary & Unit Inspect (F6): Solid Brown Rules, Breathable Grids, Red Ink Highlights */
 ${G} .bst-pane {
-  flex: 1; height: 100%; min-height: 0; overflow: hidden; gap: ${px(10)};
+  flex: 1; height: 100%; min-height: 0; overflow: hidden; gap: 0 !important;
+  filter: drop-shadow(${px(1)} ${px(2)} 0 rgba(0,0,0,0.5)) drop-shadow(0 4px 10px rgba(0,0,0,0.35));
 }
-${G} .bst-pane .bst-rail {
-  border-right: ${px(1)} solid rgba(92, 56, 24, 0.4) !important;
-  padding-right: ${px(8)}; min-height: 0; height: 100%; overflow: hidden;
+${G} .bst-pane > .bst-rail {
+  ${bookPage('left')}
+  flex: 0 0 auto; width: 31%; min-width: min(${px(84)}, 44%); max-width: 44%;
+  display: flex; flex-direction: column; min-height: 0; height: 100%; overflow: hidden; box-shadow: none;
+  padding: ${px(3)} ${px(2)} ${px(1)} ${px(2)} !important; border-right-width: ${px(BG - 7)};
 }
-${G} .bst-pane .bst-detail {
-  min-height: 0; height: 100%; overflow-y: auto; padding-right: ${px(6)};
+${G} .bst-pane > .bst-detail {
+  ${bookPage('right')}
+  flex: 1 1 0; min-width: 0; min-height: 0; height: 100%; overflow-y: auto; overflow-x: hidden; box-shadow: none;
+  padding: ${px(3)} calc(${px(2)} + ${px(BG - BO)}) ${px(1)} ${px(2)} !important;
 }
 ${G} :is(.bst-pane, #enhanced-inspect) :is(.bst-summary, .bst-title, .bst-subhead, .bst-sec-head, .bst-attr-v, .bst-row.on, .bst-row-tier, .bst-locked-req, .bst-fx-dur, .ins-hdr) {
   color: ${T.red} !important;
@@ -203,7 +229,7 @@ ${G} .glog-pane .glog-prob-mark { background: ${T.red} !important; }
 
 /* 5. Tutorials: Book Layout & Emphasized Title Rows */
 ${G} .tut-pane { flex: 1; height: 100%; min-height: 0; }
-${G} .tut-pane .tut-journal { height: 100%; min-height: 0; gap: ${px(10)}; }
+${G} .tut-pane .tut-journal { height: 100%; min-height: 0; gap: 0 !important; }
 ${G} .tut-pane .tut-rail { min-height: 0; overflow: hidden; padding-right: ${px(6)}; border-right: ${px(1)} solid rgba(92, 56, 24, 0.35); }
 ${G} .tut-pane .tut-list { flex: 1; min-height: 0; overflow-y: auto; }
 ${G} .tut-pane .tut-detail { min-height: 0; overflow-y: auto; padding-left: ${px(6)}; }

@@ -536,5 +536,23 @@ ${G} .statcard-race-note {
   color: ${T.inkSoft} !important;
   text-shadow: none !important;
 }
+
+/* ── SELECT DROPDOWNS (Language, Sort, etc.) ──────────────────────────────── */
+${G} select.act,
+${G} select.act.langsel,
+${G} select.act.sortmode,
+${G} .px-setwrap select {
+  background: #efe1be !important;
+  color: ${T.ink} !important;
+  border: 2px solid ${T.woodMid} !important;
+  box-shadow: inset 1px 1px 0 rgba(255,245,220,0.6), 0 1px 2px rgba(0,0,0,0.35) !important;
+  text-shadow: none !important;
+  border-radius: 0 !important;
+}
+${G} select.act option,
+${G} .px-setwrap select option {
+  background: #efe1be;
+  color: ${T.ink};
+}
 `;
 };
