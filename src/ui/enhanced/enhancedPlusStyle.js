@@ -149,6 +149,34 @@ export const VITALS_CSS = `
 @media (prefers-reduced-motion: reduce) {
   .hud-vital.low .hud-track { animation: none; border-color: #e0584a #7a1d16 #5a130f #b83a2e; }
 }
+/* COMBAT STAMINA: Skyrim-style survival reserve cap, low/winded/drained/second-wind cues. */
+.hud-fatigue .hud-cap { position: absolute; right: 0; top: 0; bottom: 0; width: 0; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(-45deg, rgba(18,12,12,0.82) 0 4px, rgba(92,28,28,0.68) 4px 8px);
+  border-left: 1px solid rgba(200,80,70,0.75); }
+.hud-fatigue.low .hud-track { animation: hud-slow 0.85s steps(1, end) infinite; }
+@keyframes hud-slow {
+  0% { border-color: #e6a84c #7a4e16 #5a380f #b87b2e; }
+  50% { border-color: #9a9079 #3a352a #25221b #6e6755; }
+}
+.hud-fatigue.winded .hud-fill { filter: saturate(0.25) brightness(0.75); }
+.hud-fatigue.winded .hud-track { animation: hud-winded 0.55s ease-in-out infinite alternate; }
+@keyframes hud-winded {
+  from { border-color: #b8823c #5a3816 #3d240e #8a5c28; }
+  to { border-color: #f0b65e #8a5c28 #66421b #c79040; }
+}
+.hud-fatigue.drained .hud-track { border-color: #c77dff #5a189a #3c096c #9d4edd !important; box-shadow: 0 0 8px rgba(157,78,221,0.55); }
+.hud-fatigue.second-wind .hud-track { border-color: #9ef0b8 #3f9c60 #27683e #6dd18f !important; box-shadow: 0 0 8px rgba(95,194,124,0.45); }
+.hud-fatigue.locked { animation: hud-stamina-shake 0.28s linear 1; }
+@keyframes hud-stamina-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-fatigue.low .hud-track { animation: none; border-color: #e6a84c #7a4e16 #5a380f #b87b2e; }
+  .hud-fatigue.winded .hud-track { animation: none; border-color: #f0b65e #8a5c28 #66421b #c79040; }
+  .hud-fatigue.locked { animation: none; }
+}
 `;
 
 /** PLUS1: the Plus-only fixes that are not the kit's paint. */

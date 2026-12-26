@@ -53,6 +53,7 @@
 // the VALUES swapped are verbatim, only the read moment differs.
 
 import { getBool } from '../../systems/settings/settings.js';
+import { getPref } from '../../systems/uiPrefs.js';
 
 // HUDVitals.cs:41-46, Unity Color floats verbatim.
 export const HEALTH_LOSS_COLOR = Object.freeze([0, 0.22, 0]);
@@ -220,6 +221,17 @@ export function synchronizeImmediately(rig, cur, indicators = vitalsIndicatorsEn
 export function applyVitalsChange(rig, key, change, cur) {
   rig.gain[key].amount = ratioOf(cur, key);
   if (change.lost !== 0) {
+    if (key === 'fatigue' && change.lost < 0 && Math.abs(change.lostPercent) < 0.02) {
+      const fMode = getPref('fatigueMode');
+      if (fMode === undefined || fMode === 'combat' || fMode === 'light') {
+        const target = rig.gain[key].amount;
+        rig.main[key].amount = target;
+        rig.loss[key].amount = target;
+        rig.main[key].cycleTimer = false;
+        rig.loss[key].cycleTimer = false;
+        return;
+      }
+    }
     if (change.lost > 0) rig.main[key].amount = clamp01(rig.main[key].amount - change.lostPercent);
     else rig.loss[key].amount = clamp01(rig.loss[key].amount + -1 * change.lostPercent);
     const target = rig.gain[key].amount;

@@ -732,7 +732,7 @@ export function drawBlockHud(renderer, canvas, {
   scale = 1,
 } = {}) {
   if (!activeBlockOn() || cursorActive) return;
-  if (!_state.active && _state.hudFade <= 0 && !isRiposteReady()) return;
+  if (!_state.active && _state.hudFade <= 0 && !isRiposteReady() && (_state.windedBlockFlash ?? 0) <= 0) return;
   if (!renderer?.drawScreenQuad || !canvas) return;
 
   const w = Number(canvas.width) || 320;
@@ -742,7 +742,7 @@ export function drawBlockHud(renderer, canvas, {
   const maxF = entityMaxFatigue(entity);
   const fatRatio = entity ? Math.max(0, Math.min(1, (Number(entity.fatigue) || 0) / maxF)) : 1;
 
-  const alpha = _state.active ? 1 : Math.max(0, Math.min(1, _state.hudFade / HUD_FADE_S));
+  const alpha = _state.active ? 1 : Math.max(0, Math.min(1, Math.max(_state.hudFade / HUD_FADE_S, (_state.windedBlockFlash ?? 0) / 0.45)));
   const pipW = Math.round(13 * s);
   const pipH = Math.round(14 * s);
   const gap = Math.round(5 * s);
@@ -752,7 +752,7 @@ export function drawBlockHud(renderer, canvas, {
   const startX = Math.round(cx - totalW * 0.5);
 
   const parryHot = (_state.active && _state.parryRemaining > 0) || _state.flashTimer > 0 || isRiposteReady();
-  const brokenHot = _state.flashTimer < 0;
+  const brokenHot = _state.flashTimer < 0 || (_state.windedBlockFlash ?? 0) > 0;
   const borderCol = brokenHot ? _cBroken : parryHot ? _cParry : _cBorder;
   const fillCol = fatRatio < 0.28 ? _cFillLow : _cFillFull;
 
