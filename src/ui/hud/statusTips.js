@@ -587,8 +587,8 @@ export function hotbarSlotTip(viewEntry, entity = null) {
     let costMeta = null;
     if (viewEntry.spell && entity) {
       const spRes = calculateCastCost(viewEntry.spell, entity);
-      const spCost = spRes?.freeCast ? 0 : (Number.isFinite(spRes?.sp) ? spRes.sp : 0);
-      const pay = resolveCastPayment(entity, viewEntry.spell, spCost, { free: !!spRes?.freeCast, isFreeCast: !!spRes?.freeCast });
+      const spCost = Number.isFinite(spRes?.sp) ? spRes.sp : 0;
+      const pay = resolveCastPayment(entity, viewEntry.spell, spCost, { free: false, isFreeCast: !!spRes?.freeCast });
       costMeta = pay.health > 0 && pay.magicka === 0
         ? t('hud.hotbar.costHp', '{n} HP', { n: pay.health })
         : t('hud.hotbar.costSp', '{n} SP', { n: pay.magicka });

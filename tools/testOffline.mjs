@@ -53,6 +53,7 @@ const testFiles = [
   'test/systems/dff_cross_mechanics_audit.test.js',
   'test/systems/cohesion/coh_w1.test.js',
   'test/systems/cohesion/coh_w2.test.js',
+  'test/systems/cohesion/coh_w3.test.js',
   'test/systems/reputationConsequences.test.js',
   'test/systems/necromancy_integration.test.js',
   'test/systems/necromancy_phase5.test.js',

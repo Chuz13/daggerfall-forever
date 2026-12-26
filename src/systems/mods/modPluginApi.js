@@ -13,6 +13,9 @@ import { setMidScreenText } from '../../ui/midScreenText.js';
 import { t } from '../textManager.js';
 import { hurtPlayer, surfacePlayer } from '../../characters/playerEntity.js';
 import { FATIGUE_MULTIPLIER, maxFatigue, liveStat } from '../statMods.js';
+import { lowerCondition } from '../equip.js';
+import { SPECIAL_ABILITY_BITS } from '../specialAdvantages.js';
+import { isActiveBlockRaised } from '../../combat/formulas.js';
 import {
   skillValue,
   permanentSkillValue,
@@ -134,6 +137,9 @@ import {
   getModCustomItemMeta,
   getModSpellRecord,
   getModLegendaryRecord,
+  getMaterialConfig,
+  getModMaterialsConfig,
+  getModCombatConfig,
   registerRuntimeOfferedSpell,
   unregisterRuntimeOfferedSpells,
 } from './modDataSync.js';
@@ -744,14 +750,31 @@ export function createModApi(modId) {
             (e?.key === effectKey ||
               e?.name === effectKey ||
               e?.kind === effectKey ||
-              (effectKey === 'resistFrost' && e?.kind === 'elementalResistance' && e?.element === 1)),
+              (effectKey === 'resistFrost' && e?.kind === 'elementalResistance' && e?.element === 1) ||
+              (effectKey === 'climateWard' &&
+                (e?.kind === 'dffClimateWard' || e?.customEffectKey === 'dff:climate_ward' || e?.key === 'dff:climate_ward'))),
         );
       },
+      canRegenMagicka: () => {
+        if (!_playerRef || (_playerRef.health ?? 0) <= 0) return false;
+        const ab = _playerRef.career?.abilityFlagsAndSpellPointsBitfield ?? 0;
+        if ((ab & SPECIAL_ABILITY_BITS.noRegenSpellPoints) === SPECIAL_ABILITY_BITS.noRegenSpellPoints) {
+          return false;
+        }
+        return true;
+      },
+      isBlocking: () => isActiveBlockRaised(),
       getVitals: () => {
         const health = _playerRef?.health ?? 0;
         const maxHealth = _playerRef?.maxHealth ?? 100;
         const maxF = getPlayerMaxFatigue(_playerRef);
         const scale = maxF > 200 ? FATIGUE_MULTIPLIER : 1;
+        const borrowedRaw = Object.values(_playerRef?.survival?.borrowed ?? {}).reduce(
+          (acc, v) => acc + (Number(v) || 0),
+          0,
+        );
+        const rawEffectiveMaxFatigue = Math.max(0, maxF - borrowedRaw);
+        const effectiveMaxFatigue = Math.round(rawEffectiveMaxFatigue / scale);
         const fatigue = Math.round((_playerRef?.fatigue ?? 0) / scale);
         const maxFatigueDisplay = Math.round(maxF / scale);
         const magicka = _playerRef?.magicka ?? 0;
@@ -761,8 +784,10 @@ export function createModApi(modId) {
           maxHealth,
           fatigue,
           maxFatigue: maxFatigueDisplay,
+          effectiveMaxFatigue,
           rawFatigue: _playerRef?.fatigue ?? 0,
           rawMaxFatigue: maxF,
+          rawEffectiveMaxFatigue,
           magicka,
           maxMagicka,
         };
@@ -807,6 +832,7 @@ export function createModApi(modId) {
       },
       isInterior: () => !!_worldRef?.isInterior,
       getCurrentBiome: () => _worldRef?.biome ?? 'temperate',
+      getWarmth: () => (Number(_playerRef?._mods?.warmth) || 0) + (Number(_playerRef?._mods?.coldDegrees) || 0),
       getWeather: () => ({
         index: currentWeatherEnum(),
         name: currentWeather() ?? 'sunny',
@@ -1608,6 +1634,11 @@ export function createModApi(modId) {
        * @param {string} legendaryId
        * @param {{ templateIndex?: number, group?: string, material?: number }} [opts]
        */
+      lowerCondition: (item, amount, { owner = _playerRef, say = null } = {}) => {
+        if (!item || !Number.isFinite(amount) || amount <= 0) return false;
+        lowerCondition(item, Math.round(amount), owner, say);
+        return true;
+      },
       giveLegendary: (legendaryId, { templateIndex, group, material } = {}) => {
         const rec = getModLegendaryRecord(legendaryId) ?? legendaryById(legendaryId);
         if (!_playerRef || !rec) return null;
@@ -1625,6 +1656,12 @@ export function createModApi(modId) {
         surfacePlayer?.();
         return base;
       },
+    },
+
+    data: {
+      getMaterialConfig: (material) => getMaterialConfig(material),
+      getMaterialsConfig: () => getModMaterialsConfig(),
+      getCombatConfig: () => getModCombatConfig(),
     },
 
     spells: {

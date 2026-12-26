@@ -881,8 +881,8 @@ function paint(fromFrame = false) {
   const payFor = (v) => {
     if (v.empty || v.type !== 'spell' || v.ghost || !v.spell || !entity) return null;
     const spRes = calculateCastCost(v.spell, entity);
-    const spCost = spRes?.freeCast ? 0 : (Number.isFinite(spRes?.sp) ? spRes.sp : 0);
-    const pay = resolveCastPayment(entity, v.spell, spCost, { free: !!spRes?.freeCast, isFreeCast: !!spRes?.freeCast });
+    const spCost = Number.isFinite(spRes?.sp) ? spRes.sp : 0;
+    const pay = resolveCastPayment(entity, v.spell, spCost, { free: false, isFreeCast: !!spRes?.freeCast });
     const hpOnly = pay.health > 0 && pay.magicka === 0;
     return { cost: hpOnly ? pay.health : pay.magicka, hp: hpOnly, ok: !!pay.ok };
   };

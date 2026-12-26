@@ -8,6 +8,7 @@ const DFF_TESTS = [
   'test/systems/dff_cross_mechanics_audit.test.js',
   'test/systems/cohesion/coh_w1.test.js',
   'test/systems/cohesion/coh_w2.test.js',
+  'test/systems/cohesion/coh_w3.test.js',
   // Balance Blocks 1-7
   'test/systems/living/balanceBlock1LivingNemesis.test.js',
   'test/systems/balanceBlock2Lethality.test.js',

@@ -125,7 +125,7 @@ export const TONE_NAMES = ['Polite', 'Normal', 'Blunt'];   // T3f: TalkTone -> i
 // currentMode is GLOBAL - the dungeon door ladder reads it too);
 // townTalk keeps the keydown, the HUD line and these re-exports.
 export { MODES, nextInteractionMode } from '../player/interactionMode.js';
-import { MODES, MODE_ACTIONS, getInteractionMode, setInteractionMode, nextInteractionMode, interactionModeText, askInteractionMode } from '../player/interactionMode.js';
+import { MODES, MODE_ACTIONS, getInteractionMode, getInteractionModeSource, setInteractionMode, nextInteractionMode, interactionModeText, askInteractionMode } from '../player/interactionMode.js';
 import { modeWheel, MODE_WHEEL_ACTION } from '../ui/modeWheel.js';   // MODE-WHEEL: the held key's wheel
 import { getClassicQuestionIndex } from '../systems/answerPipeline.js';   // F042
 import { friendLine } from '../systems/livingWorld/friendWord.js';   // FIELD BUGS 2026-10-21d REGARD-OWN: a friend made, said
@@ -494,7 +494,10 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
 
   function setMode(m, ask = true) {
     if (ask) askInteractionMode(m);   // SENSE1: asked, changed or not (the dungeon's look round reads the count); AUDIT DELVE B6: a held key's repeats are no asks
-    if (m === getInteractionMode()) return;   // ChangeInteractionMode: no-op on the same mode
+    if (m === getInteractionMode()) {
+      if (getInteractionModeSource() === 'mod') setInteractionMode(m, { source: 'player' });
+      return;   // ChangeInteractionMode: no-op on the same mode
+    }
     setInteractionMode(m);
     // AUDIT 64 F34: PlayerActivate.cs:1424 ends ChangeInteractionMode
     // with `DaggerfallUI.SetMidScreenText(interactionIsNowInMode)` - the

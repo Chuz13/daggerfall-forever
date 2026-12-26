@@ -340,6 +340,14 @@ export function useSpellTome(item, collection, { entity = null, rolls = Math.ran
 
   const pool = getEligibleTomeSpells({ spellsByIndex });
   const latched = forcedSpell ?? resolveTomeSpell(item, pool);
+  if (!forcedSpell && !latched && (item?.tomeSpellIndex != null || item?.tomeSpellName)) {
+    return {
+      kind: 'text',
+      outcome: 'modUnavailable',
+      consumed: false,
+      text: t('spelltome.modUnavailable', 'The runes belong to an inactive mod or disabled school. Re-enable it to study this tome.'),
+    };
+  }
   const spell = latched ?? (pool.length ? pool[Math.floor(rolls() * pool.length)] : null);
   if (!spell) {
     return { kind: 'text', outcome: 'emptyPool', consumed: false, text: t('spelltome.emptyPool', 'The arcane runes are illegible right now.') };

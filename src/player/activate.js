@@ -12,6 +12,7 @@
 // imports it from. This file declared a second 0.025 - agreeing, as
 // duplicates do until they do not.
 import { GLOBAL_SCALE } from '../world/meshReader.js';
+import { getInteractionModeSource } from './interactionMode.js';
 import { isActionDoorObject } from '../world/actionSystem.js'; // MC-2: ActionDoorCheck's own classifier (PlayerActivate.cs:374 vs :380)
 import { noteBodyStack } from './lootStack.js'; // LOOT-STACK: the ray notes the pile of bodies its winner stands at the front of
 import { localizedText } from '../systems/textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language
@@ -352,7 +353,7 @@ export function doorDistanceOf(eye, dir, targets, collider) {
  *  answers behind him, as the press's `allyYields` does, in every mode. */
 export function peacefulFoePass(foeHit, targets, doorBehind, mode = null) {
   if (foeHit && targets.find((t) => t.key === foeHit.key)?.ally === true) return { ...foeHit, ally: true }; // FB1012d ALLY-YIELDS
-  if (!foeHit || mode === 'steal' || !(Number.isFinite(doorBehind) && doorBehind <= DOOR_ACTIVATION_DISTANCE))
+  if (!foeHit || (mode === 'steal' && getInteractionModeSource() !== 'mod') || !(Number.isFinite(doorBehind) && doorBehind <= DOOR_ACTIVATION_DISTANCE))
     return foeHit; // AUDIT TACT C5: a pickpocket is asked of him
   return targets.find((t) => t.key === foeHit.key)?.peaceful ? null : foeHit;
 }

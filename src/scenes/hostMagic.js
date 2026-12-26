@@ -480,7 +480,7 @@ export function createPlayerMagic({
     let why = null;
     try { why = castRefusal?.() ?? null; } catch { why = null; }
     if (!why) return false;
-    readiedSpell = null; readiedFree = false; readiedCost = 0; readiedPayment = null;
+    readiedSpell = null; readiedFree = false; readiedCost = 0; readiedRawSp = 0; readiedFreeCast = false; readiedPayment = null;
     say(why);
     return true;
   }
@@ -490,7 +490,7 @@ export function createPlayerMagic({
     let why = null;
     try { why = spellRefusal?.(sp) ?? sandSpellRefusal(sp) ?? pvpSpellRefusal(sp); } catch { why = null; }   // AUDIT ARENA-LADDER: and the sand's kit law, in every host (systems/arena/arenaKit.js); PVP-RULES: and the flag's (systems/wild/pvpRules.js)
     if (!why) return false;
-    readiedSpell = null; readiedFree = false; readiedCost = 0; readiedPayment = null;
+    readiedSpell = null; readiedFree = false; readiedCost = 0; readiedRawSp = 0; readiedFreeCast = false; readiedPayment = null;
     say(why);
     return true;
   }
@@ -731,6 +731,8 @@ export function createPlayerMagic({
   // the one quoted and gated at ready. Cleared wherever readiedSpell
   // is cleared, as DFU zeroes it at :342, :394, :2088 and :2141.
   let readiedCost = 0;
+  let readiedRawSp = 0;
+  let readiedFreeCast = false;
   let readiedPayment = null;
   // AUDIT 23 (magic-5): DFU's lastReadySpellCastingCost - set on every
   // player cast, read by the absorption refund cap when the player's
@@ -1754,7 +1756,7 @@ export function createPlayerMagic({
     const eye = lastAim ? lastAim.eye : p.eye;
     const dir = lastAim ? lastAim.dir : p.dir;
     // :2141 - readySpellDoesNotCostSpellPoints clears with the ready.
-    const done = (v) => { lastSpell = sp; onCastReadySpell?.(sp); if (v) tellPlayerCast(playerEntity, sp, cost); readiedSpell = null; readiedFree = false; readiedCost = 0; readiedPayment = null; return v; };   // :2136-2141 (lastSpell = readySpell, the raise, then the clear); EG15: a cast that left the hands told with its cost, beside the raise - every host builds this one engine
+    const done = (v) => { lastSpell = sp; onCastReadySpell?.(sp); if (v) tellPlayerCast(playerEntity, sp, cost); readiedSpell = null; readiedFree = false; readiedCost = 0; readiedRawSp = 0; readiedFreeCast = false; readiedPayment = null; return v; };   // :2136-2141 (lastSpell = readySpell, the raise, then the clear); EG15: a cast that left the hands told with its cost, beside the raise - every host builds this one engine
     // ALLY-CAST: THE PARTY MATE UNDER THE CROSSHAIR takes a beneficial CasterOnly, ByTouch or SingleTargetAtRange
     // cast - the port's own targeting (systems/allyCast.js, a recorded departure): a CasterOnly Heal read off a
     // friend is a touch on them, not on me. The spell is spent as any cast is (the magicka went at the cast, the
@@ -1906,13 +1908,14 @@ export function createPlayerMagic({
     if (silenceBlocksCast(playerEntity)) {
       readiedSpell = null;
       readiedCost = 0;
+      readiedRawSp = 0;
+      readiedFreeCast = false;
       readiedPayment = null;
       say(silencedText());
       return false;
     }
     if (castInProgress || castBusy()) return false;
-    const isFree = readiedCost === 0 && readiedPayment?.magicka === 0 && readiedPayment?.health === 0 && readiedPayment?.fatigue === 0;
-    const pay = resolveCastPayment(playerEntity, sp, readiedCost, { free: false, isFreeCast: isFree });
+    const pay = resolveCastPayment(playerEntity, sp, readiedRawSp, { free: false, isFreeCast: readiedFreeCast });
     if (!pay.ok) {
       say(pay.denyText || localizedText('youDontHaveTheSpellPoints', "You don't have the spell points."));
       return false;
@@ -1935,6 +1938,8 @@ export function createPlayerMagic({
     if (!readiedFree && silenceBlocksCast(playerEntity)) {
       readiedSpell = null;
       readiedCost = 0;
+      readiedRawSp = 0;
+      readiedFreeCast = false;
       readiedPayment = null;
       say(silencedText());
       return false;
@@ -1951,10 +1956,9 @@ export function createPlayerMagic({
         return false;
       }
     }
-    const isFree = readiedCost === 0 && readiedPayment?.magicka === 0 && readiedPayment?.health === 0 && readiedPayment?.fatigue === 0;
     const pay = readiedFree
       ? { ok: true, magicka: 0, health: 0, fatigue: 0 }
-      : resolveCastPayment(playerEntity, sp, readiedCost, { free: false, isFreeCast: isFree });
+      : resolveCastPayment(playerEntity, sp, readiedRawSp, { free: false, isFreeCast: readiedFreeCast });
     if (!pay.ok) {
       say(pay.denyText || localizedText('youDontHaveTheSpellPoints', "You don't have the spell points."));
       return false;
@@ -2071,16 +2075,20 @@ export function createPlayerMagic({
     if (castInProgress || isTacticalCasting()) return false;
     if (!free && Array.isArray(sp?.effects)) {
       const realEffects = sp.effects.filter(isRealEffect);
-      if (realEffects.length > 0 && realEffects.every((e) => e.type >= 57 && e.type <= 62) && getPref('dffChronomancy') !== true) {
+      if (realEffects.length > 0 && realEffects.some((e) => e.type >= 57 && e.type <= 62) && getPref('dffChronomancy') !== true) {
         readiedSpell = null;
         readiedCost = 0;
+        readiedRawSp = 0;
+        readiedFreeCast = false;
         readiedPayment = null;
         say(t('spell.chronomancyDisabled', 'Chronomancy is disabled in Settings.'));
         return false;
       }
-      if (realEffects.length > 0 && realEffects.every((e) => e.type >= 63 && e.type <= 66) && getPref('dffConjuration') === false) {
+      if (realEffects.length > 0 && realEffects.some((e) => e.type >= 63 && e.type <= 66) && getPref('dffConjuration') === false) {
         readiedSpell = null;
         readiedCost = 0;
+        readiedRawSp = 0;
+        readiedFreeCast = false;
         readiedPayment = null;
         say(t('spell.conjurationDisabled', 'Conjuration is disabled in Settings.'));
         return false;
@@ -2092,19 +2100,23 @@ export function createPlayerMagic({
       if (isNecroSpell && !isNecroActive()) {
         readiedSpell = null;
         readiedCost = 0;
+        readiedRawSp = 0;
+        readiedFreeCast = false;
         readiedPayment = null;
         say(t('spell.necromancyDisabled', 'Necromancy is disabled in Settings.'));
         return false;
       }
       if (
         realEffects.length > 0 &&
-        realEffects.every((e) => {
+        realEffects.some((e) => {
           const k = effectKeyOf(e);
           return isCustomStringEffectKey(k) && !getCustomEffectRuntime(k);
         })
       ) {
         readiedSpell = null;
         readiedCost = 0;
+        readiedRawSp = 0;
+        readiedFreeCast = false;
         readiedPayment = null;
         say(t('spell.modUnavailable', 'This spell requires an inactive mod.'));
         return false;
@@ -2118,12 +2130,16 @@ export function createPlayerMagic({
     if (!free && !payment.ok) {
       readiedSpell = null;
       readiedCost = 0;   // :341-342
+      readiedRawSp = 0;
+      readiedFreeCast = false;
       readiedPayment = null;
       say(payment.denyText || localizedText('youDontHaveTheSpellPoints', "You don't have the spell points."));   // :339
       return false;
     }
     readiedSpell = sp;
     readiedFree = free;
+    readiedRawSp = costRes.sp;
+    readiedFreeCast = !!costRes.freeCast;
     readiedCost = payment.magicka;
     readiedPayment = payment;
     mwFx.prepare(sp);   // MW-SPELLFX1: its visuals load while it waits, so the cast is not a frame late
@@ -2805,11 +2821,11 @@ export function createPlayerMagic({
     // click back outside) or destroyed with the dungeon's, the item's condition spent and no spell cast.
     handReadyTo(other) {
       if (!readiedSpell || !other?.takeReady) return false;
-      other.takeReady({ sp: readiedSpell, free: readiedFree, cost: readiedCost, payment: readiedPayment, pending: pendingClickCast });   // AUDIT SPELL-HAND L4-6: a press waiting on a blow crosses with its spell
-      readiedSpell = null; readiedFree = false; readiedCost = 0; readiedPayment = null; pendingClickCast = false;
+      other.takeReady({ sp: readiedSpell, free: readiedFree, cost: readiedCost, rawSp: readiedRawSp, freeCast: readiedFreeCast, payment: readiedPayment, pending: pendingClickCast });   // AUDIT SPELL-HAND L4-6: a press waiting on a blow crosses with its spell
+      readiedSpell = null; readiedFree = false; readiedCost = 0; readiedRawSp = 0; readiedFreeCast = false; readiedPayment = null; pendingClickCast = false;
       return true;
     },
-    takeReady({ sp = null, free = false, cost = 0, payment = null, pending = false } = {}) { readiedSpell = sp; readiedFree = !!sp && !!free; readiedCost = sp ? cost : 0; readiedPayment = sp ? payment : null; setPending(!!sp && !!pending); },
+    takeReady({ sp = null, free = false, cost = 0, rawSp = cost, freeCast = false, payment = null, pending = false } = {}) { readiedSpell = sp; readiedFree = !!sp && !!free; readiedCost = sp ? cost : 0; readiedRawSp = sp ? rawSp : 0; readiedFreeCast = !!sp && !!freeCast; readiedPayment = sp ? payment : null; setPending(!!sp && !!pending); },
     allyInReach,   // AUDIT ALLY-CAST A5: the plaque's question, answered by THIS engine's pick and collider
     setReadiedByIndex(index, spellsByIndex) {
       // S1: a MADE spell has no SPELLS.STD index (it carries a
@@ -2824,14 +2840,20 @@ export function createPlayerMagic({
       // too - readySpellCastingCost is set beside readySpell at
       // :327-328, so a restored ready is priced at restore time rather
       // than re-priced at the click.
-      readiedCost = readiedSpell ? calculateCastCost(readiedSpell, playerEntity).sp : 0;
-      readiedPayment = readiedSpell ? resolveCastPayment(playerEntity, readiedSpell, readiedCost) : null;
+      const cr = readiedSpell ? calculateCastCost(readiedSpell, playerEntity) : { sp: 0, freeCast: false };
+      readiedRawSp = cr.sp;
+      readiedFreeCast = !!cr.freeCast;
+      readiedPayment = readiedSpell ? resolveCastPayment(playerEntity, readiedSpell, cr.sp, { free: false, isFreeCast: !!cr.freeCast }) : null;
+      readiedCost = readiedPayment?.magicka ?? cr.sp;
     },
     setReadied(sp) {
       readiedSpell = sp ?? null;
       readiedFree = false;
-      readiedCost = readiedSpell ? calculateCastCost(readiedSpell, playerEntity).sp : 0;   // :327-328
-      readiedPayment = readiedSpell ? resolveCastPayment(playerEntity, readiedSpell, readiedCost) : null;
+      const cr = readiedSpell ? calculateCastCost(readiedSpell, playerEntity) : { sp: 0, freeCast: false };
+      readiedRawSp = cr.sp;
+      readiedFreeCast = !!cr.freeCast;
+      readiedPayment = readiedSpell ? resolveCastPayment(playerEntity, readiedSpell, cr.sp, { free: false, isFreeCast: !!cr.freeCast }) : null;
+      readiedCost = readiedPayment?.magicka ?? cr.sp;
     },
     /** SPELLFX1: another player's cast, DRAWN (the Unity co-op's RpcPlayPlayerSpellCastVisual): a ranged cast flies as
      *  a missile of its element from their eye along their aim, and a touch, self or area cast flashes where it went

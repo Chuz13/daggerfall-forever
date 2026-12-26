@@ -9,7 +9,8 @@ import { getActiveMods, readModFile, readModFileBytes, listModFiles } from './mo
 import { deepMerge } from './jsonMerge.js';
 import { POTION_RECIPES } from '../potionRecipes.js';
 import { overrideModPotionRecipes, potionRecipeKey } from '../potions.js';
-import { isPlate, isChain, isLeather, plateMetal, registerMaterialArmorResolver, registerQualityArmorModifierResolver } from '../armorMaterials.js';
+import { isPlate, isChain, isLeather, plateMetal, isShieldTemplate, registerMaterialArmorResolver, registerQualityArmorModifierResolver } from '../armorMaterials.js';
+import { rriNativeMaterialValue } from '../roleplayRealismItems/rriItems.js';
 import { ENEMY_GROUPS, enemyEntityGroup } from '../../combat/enemyGroups.js';
 import { setModLocaleStrings, clearModLocaleStrings, t } from '../textManager.js';
 import { registerSpellRecordsAsset, unregisterSpellRecordsAsset, spellRecordFromJson } from '../spell/standardSpells.js';
@@ -929,8 +930,9 @@ export function getEntityWornArmorClasses(entity) {
   let hasLight = false;
 
   for (const item of Object.values(slots)) {
-    if (!item || (item.group && item.group !== 'Armor') || item.material === undefined) continue;
-    const m = item.material;
+    if (!item || (item.group && item.group !== 'Armor')) continue;
+    if (item.isShield || isShieldTemplate(item.templateIndex)) continue;
+    const m = rriNativeMaterialValue(item);
     if (isPlate(m)) hasHeavy = true;
     else if (isChain(m)) hasMedium = true;
     else if (isLeather(m)) hasLight = true;

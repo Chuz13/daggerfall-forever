@@ -151,18 +151,23 @@ export function spellFrame(spell) {
 /** The rail's rows: name, cost, and whether the book may delete it.
  *  Pure - the whole model the window draws. */
 export function bookModel(spells, castCost) {
-  return (spells ?? []).map((sp, i) => ({
-    i,
-    name: shownSpellName(sp) ?? '',   // L10N3e: the Name the classic book shows (EntityEffectBroker.cs:877)
-    cost: spellPointCost(sp, castCost),
-    // The classic's own two refusals (:CANNOT_DELETE_VAMP / _WERE):
-    // a special spell is not the player's to throw away.
-    undeletable: sp?.tag === VAMPIRE_SPELL_TAG ? cannotDeleteVampText()
-      : sp?.tag === LYCANTHROPY_SPELL_TAG ? cannotDeleteWereText() : null,
-    effects: spellEffects(sp).map(effectWords).filter(Boolean),
-    frame: spellFrame(sp),
-    spell: sp,
-  }));
+  return (spells ?? []).map((sp, i) => {
+    const rawRes = typeof castCost === 'function' ? castCost(sp) : null;
+    const freeCast = !!(rawRes && typeof rawRes === 'object' && rawRes.freeCast);
+    return {
+      i,
+      name: shownSpellName(sp) ?? '',   // L10N3e: the Name the classic book shows (EntityEffectBroker.cs:877)
+      cost: spellPointCost(sp, castCost),
+      freeCast,
+      // The classic's own two refusals (:CANNOT_DELETE_VAMP / _WERE):
+      // a special spell is not the player's to throw away.
+      undeletable: sp?.tag === VAMPIRE_SPELL_TAG ? cannotDeleteVampText()
+        : sp?.tag === LYCANTHROPY_SPELL_TAG ? cannotDeleteWereText() : null,
+      effects: spellEffects(sp).map(effectWords).filter(Boolean),
+      frame: spellFrame(sp),
+      spell: sp,
+    };
+  });
 }
 
 /** The pause window's own divider (enhancedMenu.pxDivider) - a gem, the
@@ -214,7 +219,7 @@ function paintRailList(railList, rows, allCount) {
   }
   for (const r of rows) {
     if (hotbarAcceptsDrops()) spellIconPicture(r.spell?.icon, { box: SPELL_DRAG_BOX, mwIcon: r.spell?.mwIcon ?? null });   // UI2: warmed, so a drag starts with it
-    const rowPay = deps.entity ? resolveCastPayment(deps.entity, r.spell, r.cost) : null;
+    const rowPay = deps.entity ? resolveCastPayment(deps.entity, r.spell, r.cost, { free: false, isFreeCast: !!r.freeCast }) : null;
     const b = el('button', `px-qrow sb-row${r.i === picked ? ' on' : ''}`);
     b.append(el('span', 'px-c', '\u25c6'), document.createTextNode(r.name));
     b.append(el('span', 'sb-cost', rowPay?.custom ? rowPay.label : String(r.cost)));
@@ -261,7 +266,7 @@ function paintDetailColumn(detail, sel, magicka, allCount) {
   const meta = el('div', 'px-qmeta');
   // AFFORDABLE OR NOT, which is the question a player opens this book
   // with. The classic answers it only by failing at the cast.
-  const selPay = deps.entity ? resolveCastPayment(deps.entity, sel.spell, sel.cost) : null;
+  const selPay = deps.entity ? resolveCastPayment(deps.entity, sel.spell, sel.cost, { free: false, isFreeCast: !!sel.freeCast }) : null;
   if (selPay?.custom) {
     const short = !selPay.ok;
     meta.append(el('span', `px-qtimer${short ? ' urgent' : ''}`,

@@ -61,6 +61,7 @@ import { properName } from '../systems/champions.js'; // AUDIT WB12d (D2): a foe
 import { pickpocket } from '../systems/talk/talk.js';
 import { localizedText, getLocalizedEnemyName } from '../systems/textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language; L10N3e: and the enemy's name
 import { sparedByPlayer } from '../combat/friendlyFire.js'; // AUDIT NAV2 F54: the player's own hands - and a town's defenders - are no mark
+import { getInteractionModeSource } from './interactionMode.js';
 
 /** Internal_Strings.csv:23-24 - `youSeeAn,You see an %s.` and
  *  `youSeeA,You see a %s.`, picked by the vowel test at :817 over the
@@ -138,10 +139,11 @@ export function activateMobileEnemy(
     return true;
   }
   const entity = foe.entity ?? null;
+  const manualSteal = mode === 'steal' && getInteractionModeSource() !== 'mod';
   // COMPANION-KIT (2026-10-01, Mac: companions "act as storage"): my companion activated opens his pack - Steal from him
   // is the shipmate's silent break below
   if (
-    mode !== 'steal' &&
+    !manualSteal &&
     openCompanion &&
     foe.companion != null &&
     foe.shipmate === true &&
@@ -159,7 +161,7 @@ export function activateMobileEnemy(
   // LW14: one of a company of the living world beside the player - its door (join us, lead on, part ways)
   // AUDIT LW-II D11: at the treasure's reach, as his pack's (the HUD's one refusal past it), and never in Info ("You see")
   if (
-    mode !== 'steal' &&
+    !manualSteal &&
     mode !== 'info' &&
     openLiving &&
     ((foe.living?.res && foe.shipmate === true) ||
@@ -178,7 +180,7 @@ export function activateMobileEnemy(
     }
     if (openLiving(foe)) return true;
   }
-  if (mode !== 'steal' && mode !== 'info' && openParley) {
+  if (!manualSteal && mode !== 'info' && openParley) {
     if (openParley(foe, { distance, mode, makeEnemiesHostile, playerFeet, hud, midScreen })) return true;
   }
   if (mode !== 'steal') {
