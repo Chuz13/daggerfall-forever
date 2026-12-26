@@ -692,6 +692,8 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
     critical: false,
     backstab: false,
     riposte: false,
+    parried: Boolean(parried),
+    struckPart: -1,
     hit: false,
     ineffective: false,
     diag: {
@@ -734,6 +736,8 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   // at the tail is past the block the roll is made in.
   let struckPart = -1;
   const report = (damage) => {
+    notes.struckPart = struckPart;
+    notes.parried = Boolean(parried);
     if (damage > 0) {
       const bm = bestiaryMasteryDamageMult(attacker, target);
       if (bm !== 1) damage = Math.max(1, Math.round(damage * bm));

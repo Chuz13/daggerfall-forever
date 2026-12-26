@@ -50,6 +50,7 @@ import { isAzurasStarEquipped, registerFoeDoor } from '../systems/artifactEffect
 import { EnemyAttack } from '../characters/enemy/enemyAttack.js';
 import { makeEnemyEntity, loadEnemyCareer, KNIGHT_CITYWATCH_ID, applyProgressionScaling } from '../characters/enemy/enemyEntity.js';
 import { recordEntityPlacement } from '../systems/diagnostics/encounterLogger.js';
+import { emitModEvent } from '../systems/mods/modEventBus.js';
 import { combatStanding, foeShare, progressionScaling, wildernessShare, placeVeteran, wildernessThreat } from '../systems/skillSoftcap.js';   // SOFTCAP5: tougher foes in the wilds; BAL3: the wilds' own threat
 import { heroThreatOf } from '../systems/heroThreat.js';   // BAL11: the hero's threat
 import { applyCombatLethality } from '../systems/combatLethality.js';
@@ -505,7 +506,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       if (grantAsk && !gm && _net?.grants?.enforcing()) return null;   // GRANT6: while the law enforces, a stand stands on its grant or not at all
       if (gm && !revenant && eliteFoe === undefined) eliteFoe = grantElite(gm.gr, gm.i) && !allied && !questBehaviour && !replacing && !team && !inLocation() && elitesAllowed({ onlinePage: isOnlinePage(), inRoom: _net != null });
       if (gm && !revenant && champion === undefined && capped) champion = gm.gr.c[gm.i] >= 0 ? gm.gr.c[gm.i] : null;
-      const entity = makeEnemyEntity(mobileType, basics, await career, builtLevel, Math.random, { exactLevel: !!puppet });   // AUDIT WORLD6b-ii B2: a puppet at its OWNER's foe's level, not mine; AUDIT WATCH1 A5: EXACTLY that level (the City Watch bonus is the owner's roll, already in the word)
+      const entity = makeEnemyEntity(mobileType, basics, await career, builtLevel, Math.random, { exactLevel: !!puppet, originContext: { system: 'ExteriorFoes', reason: revenant ? 'Revenant companion' : allied ? 'Allied spawn' : site ? `Site encounter (${site})` : 'Exterior location / wilderness spawn' } });   // AUDIT WORLD6b-ii B2: a puppet at its OWNER's foe's level, not mine; AUDIT WATCH1 A5: EXACTLY that level (the City Watch bonus is the owner's roll, already in the word)
       // MT-ii: an ALLIED summon (Sanguine Rose / Skull of Corruption).
       // SetupDemoEnemy.cs:85-86 overwrites the MobileEnemy STRUCT COPY
       // before SetEnemy, and EnemyEntity.cs:316 seeds Entity.Team from
@@ -1511,6 +1512,9 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         say,
         shake,
       });
+      if (blk && blk.outcome && blk.outcome !== 'none') {
+        try { emitModEvent('combatBlockResolved', { attacker: f.entity, target: playerEntity, outcome: blk.outcome, originalDamage: dmg, finalDamage: blk.damage, staminaCost: blk.staminaCost ?? 0, guardBroken: blk.outcome === 'guardbreak' }); } catch { /* telemetry */ }
+      }
       if (blk.outcome !== 'parry') {
         for (const [att, tgt, hit] of deferredMonsterHits) {
           onMonsterHit(att, tgt, hit, {

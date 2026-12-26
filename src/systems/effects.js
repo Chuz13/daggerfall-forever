@@ -53,7 +53,7 @@ import { markPlayerHarm } from './harmMark.js';   // REVENANT-HARM: a lingering 
 import { castAnimateDead, castMassAnimateDead, castCorpseExplosion, castLifeTap, castBoneArmor, castControlUndead, castSutureCadaver, isNonDisguiseNecroSpell } from './necromancy/necromanticSpells.js';
 import { performArchLichdomRitual, performLichdomRitual } from './necromancy/lichdomRitual.js';
 import { lichdomMagicRound, breakMortalDisguise } from './necromancy/lichdomStatus.js';
-import { mitigateShadowDamage } from './apotheosis/apotheosisLive.js';
+import { mitigateShadowDamage, isShadowResistedSkill } from './apotheosis/apotheosisLive.js';
 import { SKILLS } from './skills.js';
 import { corpsesNear } from './necromancy/corpseRegistry.js';
 import { regenShare } from './courtRules.js';   // WBX6 / EVENT-RULES: a made level holds regeneration
@@ -2679,6 +2679,14 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
   if (out.buffs > 0) diag.effectKinds.push('buff');
   if (out.continuous > 0) diag.effectKinds.push('continuous');
   diag.targetHpAfter = target?.health ?? null;
+  if (target?.shadowBoss) {
+    const effs = Array.isArray(spell?.effects) ? spell.effects : [];
+    const resisted = effs.some((ef) => ef?.school != null && isShadowResistedSkill(target, ef.school));
+    if (resisted) {
+      diag.shadowResisted = true;
+      out.shadowResisted = true;
+    }
+  }
   try {
     emitModEvent('combatSpellResolved', { spell, casterLevel, target, caster, out, diag });
   } catch {

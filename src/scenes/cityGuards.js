@@ -80,6 +80,7 @@ import { TELL } from '../ai/tells.js';   // TELL1: the breaking blow's shove
 import { stampWonWeapons } from '../systems/loot/lootRarity.js';   // SIGIL1: a body's weapons won online
 import { EnemyAttack } from '../characters/enemy/enemyAttack.js';
 import { makeEnemyEntity } from '../characters/enemy/enemyEntity.js';
+import { emitModEvent } from '../systems/mods/modEventBus.js';
 import { ClassFile } from '../formats/classFile.js';
 import { inflictPoison } from '../systems/poisons.js';
 import {
@@ -340,7 +341,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
     const gen = epoch;   // AUDIT-39r: the world this guard is being posted to
     try {
       const career = await ensureCareer();
-      const entity = makeEnemyEntity(GUARD_MOBILE_TYPE, basics, career, level ?? effectiveLevel(playerEntity) + (levelBonus?.() ?? 0), Math.random, { exactLevel: level != null });   // SEAT1d: a Curfew's night watch   // AUDIT ALL A6: a quickload re-rolled every standing watchman's Range(3,7) bonus - a free difficulty re-roll, and online the streamed `l` moved and every reader tore its puppet down
+      const entity = makeEnemyEntity(GUARD_MOBILE_TYPE, basics, career, level ?? effectiveLevel(playerEntity) + (levelBonus?.() ?? 0), Math.random, { exactLevel: level != null, originContext: { system: 'CityGuards', reason: defender ? 'City watch defender' : mirror ? 'Bounty hunter mirror' : 'City watch patrol / crime response' } });   // SEAT1d: a Curfew's night watch   // AUDIT ALL A6: a quickload re-rolled every standing watchman's Range(3,7) bonus - a free difficulty re-roll, and online the streamed `l` moved and every reader tore its puppet down
       // RF2: SetEnemyCareer's whole loot chain, one seam
       // (hostCombat.spawnEnemyLoot) - the table on the PLAYER's gender
       // (AUDIT 18; Knight_CityWatch has NO LootTableKey in DFU, so the
@@ -1476,6 +1477,9 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
             say,
             shake,
           });
+          if (blk && blk.outcome && blk.outcome !== 'none') {
+            try { emitModEvent('combatBlockResolved', { attacker: g.entity, target: playerEntity, outcome: blk.outcome, originalDamage: dmg, finalDamage: blk.damage, staminaCost: blk.staminaCost ?? 0, guardBroken: blk.outcome === 'guardbreak' }); } catch { /* telemetry */ }
+          }
           if (blk.outcome !== 'parry') {
             for (const pt of deferredPoisons) {
               inflictPoison(playerEntity, pt, false, { currentMinute: Math.floor(currentMinute()) });

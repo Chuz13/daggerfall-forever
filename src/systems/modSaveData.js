@@ -110,6 +110,7 @@ export function newGameModSaveRecords() {
 }
 
 export const registeredModSaveVendors = () => [..._mods.keys()];
+export const dormantModSaveVendors = () => [..._dormantModData.keys()];
 /** Test seam. */
 export function _resetModSaveData() {
   _mods.clear();

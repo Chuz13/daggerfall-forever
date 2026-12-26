@@ -283,6 +283,64 @@ export function recordFortContractEvent(data) {
 }
 
 /**
+ * Record a regional crisis start, phase transition, resolution, or player impact.
+ * @param {{
+ *   regionIndex: number,
+ *   regionName?: string,
+ *   crisisType: string,
+ *   fromPhase?: string|null,
+ *   toPhase?: string|null,
+ *   daysRemaining?: number,
+ *   tension?: number,
+ *   source?: string,
+ *   note?: string
+ * }} data
+ */
+export function recordCrisisTransition(data) {
+  try {
+    const id = ++_livingSeq;
+    const nowIso = new Date().toISOString();
+    const record = {
+      id,
+      timestamp: nowIso,
+      type: 'crisis_transition',
+      regionIndex: data.regionIndex,
+      regionName: data.regionName || null,
+      crisisType: data.crisisType,
+      fromPhase: data.fromPhase ?? null,
+      toPhase: data.toPhase ?? null,
+      daysRemaining: data.daysRemaining ?? null,
+      tension: data.tension ?? null,
+      source: data.source || 'regionState',
+      note: data.note || null,
+    };
+
+    _livingEvents.push(record);
+    if (_livingEvents.length > MAX_LIVING_EVENTS) {
+      _livingEvents.shift();
+    }
+
+    recordTimelineEvent({
+      cat: 'living',
+      event: 'CRISIS_TRANSITION',
+      sev: 'info',
+      data: {
+        region: data.regionIndex,
+        crisis: data.crisisType,
+        from: data.fromPhase ?? null,
+        to: data.toPhase ?? null,
+        source: data.source || 'regionState',
+      },
+    });
+
+    return record;
+  } catch (err) {
+    console.warn('[LivingLogger] Failed to record crisis transition:', err);
+    return null;
+  }
+}
+
+/**
  * Returns recent Living Tamriel events.
  * @param {number} [limit=50]
  */
@@ -371,5 +429,6 @@ export function dumpLivingLog(triggerReason = 'manual') {
 // Global door for debugging and console probes
 if (typeof globalThis !== 'undefined') {
   globalThis.__dffRecordCrisisChoiceResolution = recordCrisisChoiceResolution;
+  globalThis.__dffRecordCrisisTransition = recordCrisisTransition;
   globalThis.__dffDumpLivingLog = dumpLivingLog;
 }

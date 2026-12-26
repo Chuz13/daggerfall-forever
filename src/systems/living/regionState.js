@@ -22,6 +22,7 @@ import { getEffectiveRegionTempleId } from '../region/regionPower.js';
 import { findFactionByTypeAndRegion } from '../talk/talk.js';
 import { LivingTamrielConfig, PRESENCE } from './livingConfig.js';
 import { getLivingDirectorState } from './livingDirector.js';
+import { recordCrisisTransition } from '../diagnostics/livingLogger.js';
 
 export const TOTAL_REGION_COUNT = REGION_NAMES.length;
 
@@ -248,9 +249,31 @@ export function syncRegionStateFromVanilla(regionIndex, state, condRecord) {
     };
   }
 
+  const prevCrises = state.crises && typeof state.crises === 'object' ? state.crises : {};
+  const wasSynced = Boolean(state._syncedOnce);
   state.crises = nextCrises;
   state.crisis = null;
   _syncPrimaryCrisis(state);
+  if (wasSynced) {
+    const allTypes = new Set([...Object.keys(prevCrises), ...Object.keys(nextCrises)]);
+    for (const cType of allTypes) {
+      const before = prevCrises[cType]?.phase ?? null;
+      const after = nextCrises[cType]?.phase ?? null;
+      if (before !== after) {
+        recordCrisisTransition({
+          regionIndex,
+          regionName: state.regionName,
+          crisisType: cType,
+          fromPhase: before,
+          toPhase: after,
+          daysRemaining: nextCrises[cType]?.phaseDaysRemaining ?? 0,
+          tension: state.tension,
+          source: 'syncRegionStateFromVanilla',
+        });
+      }
+    }
+  }
+  state._syncedOnce = true;
 
   // ── Calculate regional tension dynamically from vanilla faction state and flags ──
   const fRep = _boundFactionRep;
@@ -587,19 +610,46 @@ export function setRegionCrisis(regionIndex, crisisType, startPhase = CRISIS_PHA
     state.crises = {};
   }
   if (crisisType === CRISIS_TYPE.PEACE) {
+    const prevCrisis = state.crisis;
     state.crises = {};
     state.crisis = CRISIS_TYPE.PEACE;
     state.phase = CRISIS_PHASE.NONE;
     state.phaseDaysRemaining = 0;
     state.tension = Math.max(5, (state.tension || 10) - 20);
+    if (prevCrisis && prevCrisis !== CRISIS_TYPE.PEACE) {
+      recordCrisisTransition({
+        regionIndex,
+        regionName: state.regionName,
+        crisisType: CRISIS_TYPE.PEACE,
+        fromPhase: state.phase,
+        toPhase: CRISIS_PHASE.NONE,
+        daysRemaining: 0,
+        tension: state.tension,
+        source: 'setRegionCrisis',
+      });
+    }
     return;
   }
   if (startPhase === CRISIS_PHASE.NONE) {
+    const prevPhase = state.crises[crisisType]?.phase ?? null;
     delete state.crises[crisisType];
     if (state.crisis === crisisType) state.crisis = null;
     _syncPrimaryCrisis(state);
+    if (prevPhase) {
+      recordCrisisTransition({
+        regionIndex,
+        regionName: state.regionName,
+        crisisType,
+        fromPhase: prevPhase,
+        toPhase: CRISIS_PHASE.NONE,
+        daysRemaining: 0,
+        tension: state.tension,
+        source: 'setRegionCrisis',
+      });
+    }
     return;
   }
+  const prevPhase = state.crises[crisisType]?.phase ?? null;
   state.crises[crisisType] = {
     phase: startPhase,
     phaseDaysRemaining: days,
@@ -613,6 +663,18 @@ export function setRegionCrisis(regionIndex, crisisType, startPhase = CRISIS_PHA
     state.tension = Math.min(100, (state.tension || 10) + 20);
   } else if (crisisType === CRISIS_TYPE.FAMINE) {
     state.tension = Math.min(100, (state.tension || 10) + 15);
+  }
+  if (prevPhase !== startPhase) {
+    recordCrisisTransition({
+      regionIndex,
+      regionName: state.regionName,
+      crisisType,
+      fromPhase: prevPhase,
+      toPhase: startPhase,
+      daysRemaining: days,
+      tension: state.tension,
+      source: 'setRegionCrisis',
+    });
   }
 }
 
@@ -796,6 +858,17 @@ export function applyPlayerCrisisImpact(
       rec.phaseDaysRemaining = (rec.phaseDaysRemaining ?? 3) + 1;
     }
     _syncPrimaryCrisis(state);
+    recordCrisisTransition({
+      regionIndex,
+      regionName: state.regionName,
+      crisisType: category || state.crisis || CRISIS_TYPE.WAR,
+      fromPhase: rec.phase ?? null,
+      toPhase: state.crises[state.crisis]?.phase ?? CRISIS_PHASE.NONE,
+      daysRemaining: state.crises[state.crisis]?.phaseDaysRemaining ?? 0,
+      tension: state.tension,
+      source: 'applyPlayerCrisisImpact',
+      note: `${stance}:${degree}`,
+    });
   }
 
   return { flagId: targetFlagId, newValue, transitionedTo, powerDelta };
