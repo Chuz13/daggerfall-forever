@@ -79,7 +79,8 @@ import { TextRsc } from '../formats/textRsc.js';
 import { openPauseFlow, preloadPauseFlowArt, pauseDoorReady, pauseOpts } from '../ui/pauseDoor.js';
 import { releaseUnloadGuard } from '../systems/unloadGuard.js';   // AUDIT-MACL F3: the chargen Cancel is a door the game opened   // U51 picks the skin; MAC-L1: pauseOpts is the ONE reader of the door's options
 import { longitudeLatitudeToMapPixel } from '../formats/mapsFile.js';   // MAC6 #1: the save names the pixel the dungeon stands on
-import { openPixelDial } from '../ui/pixelDial.js';   // PX15b: the Tab compass rose
+import { openPixelDial, setDialOpenHook } from '../ui/pixelDial.js';   // PX15b: the Tab compass rose
+import { setClassicDialSource, refreshClassicDial } from '../ui/dialClassicArt.js';   // DIAL-CLASSIC: the dial's doors in Daggerfall's own art
 import { ActionTextBox, ActionInputBox } from '../ui/actionText.js';
 import { searchableKind, searchName, SEARCH_KINDS, SEARCH_FOES_PER_PLAYER, SEARCH_FOE_SPACING, SEARCH_DOOR_REACH_M, searchKey, searchCooldownLeft, markSearched, isPicked, markPicked, searchedText, searchReachFor, searchLockValue, rollSearchOutcome, pickSearchUndead, pickRosterFoe, rollSearchElite, searchMessage, mintSearchFind, setSearchClock } from '../systems/searchables.js';   // SEARCH1: coffins, shelves, headstones, chests and crates
 import { pickFoeKin } from '../characters/foeKin.js';   // a search's group: the named foe and its kin, mixed
@@ -523,6 +524,12 @@ export async function levelModelRemap(id, subMeshes, texRemap, remap, deps) {
 
 export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseType, opts = {}) {
   const { renderer, arch, getGpuMesh, cpuModels, getTexture, uploadRecord, uploadRecordFrame, palette, placeHold = null } = deps;   // FIELD BUGS 2026-10-04d PLACE-LRU: `placeHold` - the dungeon's hold on the shared caches (scenes/placeHolds.js), the three doors above its own; settled once built, released by destroy(). None from the standalone ?dungeon scene
+  if (palette) {
+    // DIAL-CLASSIC (ui/dialClassicArt.js): mirror world.js so Tab dial wears classic icons in dungeon host
+    setClassicDialSource({ fetchBytes, palette, entity: () => playerEntity });
+    setDialOpenHook(() => refreshClassicDial());
+    refreshClassicDial();
+  }
 
   // Layout needs synchronous models (doors/exit extraction); a unit-size
   // pre-pass mirrors the standalone scene.
