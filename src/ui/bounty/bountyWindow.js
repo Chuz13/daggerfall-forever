@@ -516,6 +516,8 @@ export function mountBountyNotice(host, deps) {
   box.append(el('span', 'bounty-gold', `+${n.reward.gold}`));
   const item = el('span', 'bounty-rewarditem', `+${n.reward.item}`);
   item.style.color = n.reward.colour;
+  const rKey = String(n.reward.tier ?? '').trim().toLowerCase().split(/\s+/)[0];
+  if (rKey && rKey !== 'common') item.dataset.grimRarity = rKey;
   box.append(item, el('span', 'bounty-itemhint', [n.reward.tier, n.reward.condition].filter(Boolean).join(' · ')));
   body.append(box);
   const acts = el('div', 'bounty-acts');

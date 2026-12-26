@@ -13320,3 +13320,28 @@ menu.dep.needAi,Továbbfejlesztett MI-t igényel
 menu.dep.needEnhancedUi,Továbbfejlesztett felületet igényel
 menu.settings.searchStored,Inaktív / csak mentett beállítások ({n})
 prof.page.stores.uncountedOffline,"A zsákmányolt vagy boltban vett anyagok szabad készletként kerülnek a Raktárba, és felhasználhatók a kézműves állomásokon."
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Továbbfejlesztett felület pergamenbe, sötét fába, vörös pecsétekbe és üvegfiolákba öltöztetve."
+grimoire.opt.pages,Oldalak
+grimoire.opt.pages.cream,Krémszínű oldal
+grimoire.opt.pages.scroll,Barnás tekercs
+grimoire.opt.backdrop,Háttér
+grimoire.opt.backdrop.desk,Az íróasztal
+grimoire.opt.backdrop.map,A térkép
+grimoire.opt.vitals,Életértékek
+grimoire.opt.vitals.upright,Álló fiolák
+grimoire.opt.vitals.row,Fiolák egy sorban
+grimoire.opt.spellbook,Varázskönyv
+grimoire.opt.spellbook.book,Grimoire-könyv
+grimoire.opt.spellbook.pack,A GrimoireUI sajátja
+grimoire.opt.dial,Laptárcsa
+grimoire.opt.dial.classic,Klasszikus ikonok
+grimoire.opt.dial.pack,Grimoire-festmények
+grimoire.levelup.attributes,Tulajdonságok
+grimoire.levelup.skills,Képességek
+grimoire.spellbook.scrollUp,Varázslatok görgetése felfelé
+grimoire.spellbook.scrollDown,Varázslatok görgetése lefelé
+grimoire.dial.skills,Képességek
+grimoire.dial.items,Tárgyak
+grimoire.dial.map,Térkép
+grimoire.dial.magic,Mágia

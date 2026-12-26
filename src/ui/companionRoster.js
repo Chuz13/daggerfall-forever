@@ -295,7 +295,10 @@ function gearSheet(el, r, rerender, kindName) {
       const broken = brokenPiece(it);
       const nm = el('span', `cmp-gname${broken ? ' is-broken' : ''}`, itemLongName(it));
       const c = tone(it);
-      if (c && nm.style) nm.style.color = c;
+      if (c && nm.style) {
+        nm.style.color = c;
+        nm.dataset.grimRarity = rarityOf(it);
+      }
       // AUDIT RVN G7: what it wears wears out - its condition, and a piece it holds off said so (broken; a shield with no
       // whole one-handed weapon beside it)
       const cur = Number(it.currentCondition),
@@ -374,7 +377,10 @@ function gearSheet(el, r, rerender, kindName) {
       t('rvn.roster.pick', '{item} - {slot}', { item: itemLongName(it), slot: gearLabel(gearKeyOf(it)) }),
     );
     const c = tone(it);
-    if (c && nm.style) nm.style.color = c;
+    if (c && nm.style) {
+      nm.style.color = c;
+      nm.dataset.grimRarity = rarityOf(it);
+    }
     const give = keyed(
       el('button', `act${why ? '' : ' primary'}`, t('rvn.roster.give', 'Give')),
       `cmp-${r.id}-give-${i}`,

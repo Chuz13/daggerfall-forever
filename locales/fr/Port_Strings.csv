@@ -13320,3 +13320,28 @@ menu.dep.needAi,Nécessite l'IA améliorée
 menu.dep.needEnhancedUi,Nécessite l'interface améliorée
 menu.settings.searchStored,Paramètres inactifs / enregistrés uniquement ({n})
 prof.page.stores.uncountedOffline,Les matériaux pillés ou achetés en boutique vont dans vos Réserves en vrac et peuvent être utilisés aux ateliers d'artisanat.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Interface améliorée parée de parchemin, de bois sombre, de sceaux rouges et de fioles en verre."
+grimoire.opt.pages,Pages
+grimoire.opt.pages.cream,Page crème
+grimoire.opt.pages.scroll,Parchemin hâlé
+grimoire.opt.backdrop,Arrière-plan
+grimoire.opt.backdrop.desk,Le bureau
+grimoire.opt.backdrop.map,La carte
+grimoire.opt.vitals,Jauges vitales
+grimoire.opt.vitals.upright,Fioles droites
+grimoire.opt.vitals.row,Fioles alignées
+grimoire.opt.spellbook,Grimoire de sorts
+grimoire.opt.spellbook.book,Livre grimoire
+grimoire.opt.spellbook.pack,Propre à GrimoireUI
+grimoire.opt.dial,Cadran d’onglets
+grimoire.opt.dial.classic,Icônes classiques
+grimoire.opt.dial.pack,Peintures du grimoire
+grimoire.levelup.attributes,Attributs
+grimoire.levelup.skills,Compétences
+grimoire.spellbook.scrollUp,Faire défiler les sorts vers le haut
+grimoire.spellbook.scrollDown,Faire défiler les sorts vers le bas
+grimoire.dial.skills,Compétences
+grimoire.dial.items,Objets
+grimoire.dial.map,Carte
+grimoire.dial.magic,Magie

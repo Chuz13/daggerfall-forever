@@ -418,6 +418,8 @@ export function showTravelViewHud(hooks = {}, doc = globalThis.document) {
   if (pf !== plateFill) { plateFill = pf; dropSprites(); canvasSig = []; }
   const pl = !!doc?.getElementById?.(TV_PLUS_SHEET_ID);   // OW-PLUS-FACE: read at each open, as the plate's stone is
   if (pl !== plusFace) { plusFace = pl; dropSprites(); canvasSig = []; }
+  const gr = isGrimoireDress(doc);
+  if (gr !== grimoireFace) { grimoireFace = gr; dropSprites(); canvasSig = []; }
   root.style.display = '';
   listenPointer(doc.defaultView, true);
   return true;
@@ -1120,9 +1122,13 @@ let plateFill = /** @type {string} */ (TRAVEL_VIEW_MARK_COLORS.plate);
  *  face (PIXEL_STACK - the names beside them already did) with its hard one-pixel shadow, not the serif and the blur. */
 export const TV_PLUS_SHEET_ID = 'enhanced-plus-style';
 let plusFace = false;
+const isGrimoireDress = (doc) => doc?.documentElement?.dataset?.plusDress === 'grimoire';
+const TRAVEL_VIEW_GRIMOIRE_FONT = "'DFO Alagard', 'Alagard', Georgia, serif";
+let grimoireFace = false;
 /** A label's image, made once (its shadow or its plate baked in) and kept by what it shows. */
 function labelSprite(doc, text, look, size, journey, hover, dpr, hub = false, color = '') {
-  const key = `${plusFace ? 'px' : 'cl'}|${look}|${size}|${journey ? 1 : 0}|${hover ? 1 : 0}|${hub ? 1 : 0}|${color}|${dpr}|${text}`;   // OW-HUBS: a carriage town's plate is its own
+  const grim = look === 'building' && isGrimoireDress(doc);
+  const key = `${grim ? 'gr' : plusFace ? 'px' : 'cl'}|${look}|${size}|${journey ? 1 : 0}|${hover ? 1 : 0}|${hub ? 1 : 0}|${color}|${dpr}|${text}`;   // OW-HUBS: a carriage town's plate is its own
   let sp = sprites.get(key);
   if (sp) { sprites.delete(key); sprites.set(key, sp); return sp; }   // AUDIT DEEP2 E12: the newest at the back - the oldest goes first
   const c = doc.createElement('canvas');
@@ -1130,8 +1136,9 @@ function labelSprite(doc, text, look, size, journey, hover, dpr, hub = false, co
   if (!x) return null;
   const plate = look === 'place' || look === 'far';
   const bld = look === 'building';
-  const font = plusFace ? `${size}px ${PIXEL_STACK}`   // OW-PLUS-FACE
-    : plate ? `${size}px ${TRAVEL_VIEW_PLATE_FONT}` : `${size}px ${TRAVEL_VIEW_LABEL_FONT}`;   // `sub`: a plate's second line (TV5's distance)
+  const font = grim ? `${size}px ${TRAVEL_VIEW_GRIMOIRE_FONT}`
+    : plusFace ? `${size}px ${PIXEL_STACK}`   // OW-PLUS-FACE
+      : plate ? `${size}px ${TRAVEL_VIEW_PLATE_FONT}` : `${size}px ${TRAVEL_VIEW_LABEL_FONT}`;   // `sub`: a plate's second line (TV5's distance)
   x.font = font;
   const tw = x.measureText(text).width;
   const aw = journey ? x.measureText(' →').width : 0;
@@ -1147,7 +1154,19 @@ function labelSprite(doc, text, look, size, journey, hover, dpr, hub = false, co
     x.fillStyle = hover || look === 'far' ? C.brass : C.bone;
     if (plusFace) { x.shadowColor = '#050608'; x.shadowBlur = 0; x.shadowOffsetX = 1; x.shadowOffsetY = 1; }   // OW-PLUS-FACE: the kit's cut shadow
   } else if (bld) {
-    if (hover) {
+    if (grim) {
+      // Grimoire dress: parchment & dark wood plate with warm brown ink (hover shifts to red ink).
+      x.fillStyle = hover ? 'rgba(239,220,174,0.96)' : 'rgba(227,201,149,0.88)';
+      x.fillRect(0.5, 0.5, w - 1, h - 1);
+      x.strokeStyle = hover ? '#8e1a10' : '#3a2414';
+      x.lineWidth = 1;
+      x.strokeRect(0.5, 0.5, w - 1, h - 1);
+      x.shadowColor = 'rgba(255,244,210,0.45)';
+      x.shadowBlur = 0;
+      x.shadowOffsetX = 0;
+      x.shadowOffsetY = 1;
+      x.fillStyle = hover ? '#8e1a10' : '#2b1a0c';
+    } else if (hover) {
       x.fillStyle = plateFill; x.fillRect(0.5, 0.5, w - 1, h - 1);
       x.strokeStyle = C.brass; x.lineWidth = 1; x.strokeRect(0.5, 0.5, w - 1, h - 1);
       x.shadowColor = '#050608'; x.shadowBlur = plusFace ? 0 : 2; x.shadowOffsetX = 1; x.shadowOffsetY = 1;

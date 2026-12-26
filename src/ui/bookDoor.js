@@ -185,15 +185,15 @@ function enhancedBookOverlay(model) {
     });
     const bookId = model?.book?._bookId ?? null;
     if (bookId != null && skillBooksEnabled() && skillBookMeta(bookId)) {
+      if (!document.getElementById('enhanced-book-study-bar-css')) {
+        const st = document.createElement('style');
+        st.id = 'enhanced-book-study-bar-css';
+        st.textContent = '.book-study-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:6px;background:rgba(24,18,13,0.92);border:1px solid rgba(196,162,96,0.55);color:#efe2c4;font-family:Georgia,serif;font-size:13px;box-shadow:0 6px 22px rgba(0,0,0,0.55);max-width:min(94vw,680px);pointer-events:auto}';
+        document.head.append(st);
+      }
       studyBar = document.createElement('div');
       studyBar.id = 'enhanced-book-study-bar';
-      studyBar.style.cssText = [
-        'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15',
-        'display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:6px',
-        'background:rgba(24,18,13,0.92);border:1px solid rgba(196,162,96,0.55)',
-        'color:#efe2c4;font-family:Georgia,serif;font-size:13px;box-shadow:0 6px 22px rgba(0,0,0,0.55)',
-        'max-width:min(94vw,680px);pointer-events:auto',
-      ].join(';');
+      studyBar.className = 'book-study-bar';
       studyInfo = document.createElement('span');
       studyInfo.style.cssText = 'flex:1;min-width:0;line-height:1.3';
       studyBtn = document.createElement('button');

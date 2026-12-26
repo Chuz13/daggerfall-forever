@@ -13320,3 +13320,28 @@ menu.dep.needAi,Vyžaduje vylepšenou AI
 menu.dep.needEnhancedUi,Vyžaduje vylepšené rozhraní
 menu.settings.searchStored,Neaktivní / pouze uložená nastavení ({n})
 prof.page.stores.uncountedOffline,Materiály z kořisti nebo obchodů se ukládají do Skladu jako volné zásoby a lze je použít na řemeslných stanicích.
+grimoire.overhaul.name,DFF Grimoár
+grimoire.overhaul.blurb,"Vylepšené rozhraní laděné do pergamenu, tmavého dřeva, červených pečetí a skleněných lahviček."
+grimoire.opt.pages,Stránky
+grimoire.opt.pages.cream,Krémová stránka
+grimoire.opt.pages.scroll,Světle hnědý svitek
+grimoire.opt.backdrop,Pozadí
+grimoire.opt.backdrop.desk,Stůl
+grimoire.opt.backdrop.map,Mapa
+grimoire.opt.vitals,Životní ukazatele
+grimoire.opt.vitals.upright,Svislé lahvičky
+grimoire.opt.vitals.row,Lahvičky v řadě
+grimoire.opt.spellbook,Kniha kouzel
+grimoire.opt.spellbook.book,Kniha grimoáru
+grimoire.opt.spellbook.pack,Vlastní z GrimoireUI
+grimoire.opt.dial,Ciferník záložek
+grimoire.opt.dial.classic,Klasické ikony
+grimoire.opt.dial.pack,Malby grimoáru
+grimoire.levelup.attributes,Atributy
+grimoire.levelup.skills,Dovednosti
+grimoire.spellbook.scrollUp,Posunout kouzla nahoru
+grimoire.spellbook.scrollDown,Posunout kouzla dolů
+grimoire.dial.skills,Dovednosti
+grimoire.dial.items,Předměty
+grimoire.dial.map,Mapa
+grimoire.dial.magic,Magie

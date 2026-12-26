@@ -153,6 +153,7 @@ function toggleDeathLogModal(root) {
   head.append(el('h2', null, t('death.viewLog', 'Combat Log')));
   const close = el('button', 'dth-log-close', t('death.closeLog', 'Close'));
   close.type = 'button';
+  close.dataset.grimRole = 'exit';
   close.onclick = () => closeDeathLogModal();
   head.append(close);
   const body = el('div', 'px-body');

@@ -94,6 +94,13 @@ const el = (t, cls, txt) => {
   if (txt != null) n.textContent = txt;
   return n;
 };
+function ensureChargenParityStyle() {
+  if (typeof document === 'undefined' || document.getElementById('dff-chargen-parity-css')) return;
+  const st = document.createElement('style');
+  st.id = 'dff-chargen-parity-css';
+  st.textContent = '.chargen-race-div{border-top:1px solid rgba(255,255,255,0.16)}.chargen-race-div--hover{border-top-color:rgba(255,255,255,0.14)}';
+  document.head.append(st);
+}
 const svg = (t, attrs = {}) => {
   const n = document.createElementNS('http://www.w3.org/2000/svg', t);
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
@@ -330,10 +337,10 @@ function raceStage() {
     flush();
     const rInfo = racialOverhaulInfo(flow.race?.key);
     if (rInfo) {
-      const box = el('div', 'race-overhaul-box');
+      ensureChargenParityStyle();
+      const box = el('div', 'race-overhaul-box chargen-race-div');
       box.style.marginTop = '10px';
       box.style.paddingTop = '8px';
-      box.style.borderTop = '1px solid rgba(255,255,255,0.16)';
       const h = el('h4', null, rInfo.header);
       h.style.margin = '0 0 4px 0';
       h.style.fontSize = '0.92em';
@@ -360,10 +367,10 @@ function raceStage() {
     const d = el('div', 'dcard');
     hoverTitle = el('h3', null, '');
     hoverBody = el('p', null, '');
-    hoverTraits = el('p', null, '');
+    ensureChargenParityStyle();
+    hoverTraits = el('p', 'chargen-race-div chargen-race-div--hover', '');
     hoverTraits.style.marginTop = '8px';
     hoverTraits.style.paddingTop = '8px';
-    hoverTraits.style.borderTop = '1px solid rgba(255,255,255,0.14)';
     hoverTraits.style.fontSize = '0.88em';
     hoverTraits.style.opacity = '0.9';
     hoverTraits.style.display = 'none';

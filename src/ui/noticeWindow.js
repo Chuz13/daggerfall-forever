@@ -2435,10 +2435,11 @@ export function mountNoticeBoard(host, deps) {
     controls.setAttribute('style', 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;');
 
     const makeSelect = (/** @type {string} */ labelText, /** @type {Array<{value:string,label:string}>} */ opts, /** @type {string} */ val, /** @type {(v: string) => void} */ onChange) => {
-      const wrap = el('label', '');
+      const wrap = el('label', 'notice-heraldry-label');
       wrap.setAttribute('style', 'display:inline-flex;gap:4px;align-items:center;font-size:12px;');
       wrap.append(el('span', '', labelText));
       const sel = /** @type {HTMLSelectElement} */ (document.createElement('select'));
+      sel.className = 'notice-select';
       sel.setAttribute('aria-label', labelText);
       for (const o of opts) {
         const opt = document.createElement('option');

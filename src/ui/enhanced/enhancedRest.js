@@ -300,7 +300,7 @@ export function mountEnhancedRest(hostEl, deps, ignoreAllocatedBed = false) {
     const clock = currentClockLine();
     if (clock) c.append(el('p', 'clock-line selection-clock', clock));
     const acts = el('div', 'acts selection-acts');
-    const btn = (label, onClick) => { const b = el('button', 'act', label); b.onclick = onClick; acts.append(b); };
+    const btn = (label, onClick) => { const b = el('button', 'act', label); if (label === 'Cancel') b.dataset.grimRole = 'cancel'; b.onclick = onClick; acts.append(b); };
     btn('Rest for a While', () => continueRest('while', false));
     btn('Rest Until Healed', () => continueRest('healed', false));
     btn('Short Rest (2h)', () => startFixed('short', 2));
@@ -340,6 +340,7 @@ export function mountEnhancedRest(hostEl, deps, ignoreAllocatedBed = false) {
       acts.append(loiter);
     }
     const ok = el('button', 'act', overlay._wildBlocked ? 'Back' : overlay._loiterOffer ? 'Cancel' : 'OK');
+    if (overlay._wildBlocked || overlay._loiterOffer) ok.dataset.grimRole = 'cancel';
     ok.onclick = () => {
       if (overlay._wildBlocked) { overlay._wildBlocked = false; home(); }
       else close();

@@ -13320,3 +13320,28 @@ menu.dep.needAi,Wymaga ulepszonej SI
 menu.dep.needEnhancedUi,Wymaga ulepszonego interfejsu
 menu.settings.searchStored,Nieaktywne / tylko zapisane ustawienia ({n})
 prof.page.stores.uncountedOffline,Materiały zdobyte jako łup lub kupione w sklepie trafiają do Magazynu jako luźne zapasy i można ich używać przy stanowiskach rzemieślniczych.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Ulepszony interfejs utrzymany w pergaminie, ciemnym drewnie, czerwonych pieczęciach i szklanych fiolkach."
+grimoire.opt.pages,Strony
+grimoire.opt.pages.cream,Kremowa strona
+grimoire.opt.pages.scroll,Jasnobrązowy zwój
+grimoire.opt.backdrop,Tło
+grimoire.opt.backdrop.desk,Biurko
+grimoire.opt.backdrop.map,Mapa
+grimoire.opt.vitals,Parametry życiowe
+grimoire.opt.vitals.upright,Pionowe fiolki
+grimoire.opt.vitals.row,Fiolki w rzędzie
+grimoire.opt.spellbook,Księga zaklęć
+grimoire.opt.spellbook.book,Księga grymuaru
+grimoire.opt.spellbook.pack,Własna z GrimoireUI
+grimoire.opt.dial,Tarcza zakładek
+grimoire.opt.dial.classic,Klasyczne ikony
+grimoire.opt.dial.pack,Malowidła grymuaru
+grimoire.levelup.attributes,Atrybuty
+grimoire.levelup.skills,Umiejętności
+grimoire.spellbook.scrollUp,Przewiń zaklęcia w górę
+grimoire.spellbook.scrollDown,Przewiń zaklęcia w dół
+grimoire.dial.skills,Umiejętności
+grimoire.dial.items,Przedmioty
+grimoire.dial.map,Mapa
+grimoire.dial.magic,Magia

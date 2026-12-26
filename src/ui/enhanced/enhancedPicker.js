@@ -75,6 +75,7 @@ function build(doc, picker, geo) {
     const cancel = el(doc, 'button', 'dlg-btn');
     cancel.type = 'button';
     cancel.tabIndex = -1;
+    cancel.dataset.grimRole = 'cancel';
     cancel.append(el(doc, 'span', 'dlg-key', 'Esc'), el(doc, 'span', 'dlg-label', 'Cancel'));
     cancel.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); });
     cancel.addEventListener('click', (e) => { e.stopPropagation(); if (!active || active.spent) return; active.spent = true; replayClick(active.canvas, active.m, 1, 1); closeEnhancedPicker(); });   // DROPS-AUDIT F2

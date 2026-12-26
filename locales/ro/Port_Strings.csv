@@ -13320,3 +13320,28 @@ menu.dep.needAi,Necesită AI îmbunătățit
 menu.dep.needEnhancedUi,Necesită interfață îmbunătățită
 menu.settings.searchStored,Setări inactive / doar salvate ({n})
 prof.page.stores.uncountedOffline,Materialele prădate sau cumpărate din magazine intră în Depozit ca stocuri libere și pot fi folosite la stațiile de meșteșug.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Interfață îmbunătățită îmbrăcată în pergament, lemn închis, sigilii roșii și fiole de sticlă."
+grimoire.opt.pages,Pagini
+grimoire.opt.pages.cream,Pagină crem
+grimoire.opt.pages.scroll,Pergament cafeniu
+grimoire.opt.backdrop,Fundal
+grimoire.opt.backdrop.desk,Biroul
+grimoire.opt.backdrop.map,Harta
+grimoire.opt.vitals,Semne vitale
+grimoire.opt.vitals.upright,Fiole verticale
+grimoire.opt.vitals.row,Fiole în rând
+grimoire.opt.spellbook,Carte de vrăji
+grimoire.opt.spellbook.book,Carte grimoar
+grimoire.opt.spellbook.pack,Propria GrimoireUI
+grimoire.opt.dial,Cadran de file
+grimoire.opt.dial.classic,Pictograme clasice
+grimoire.opt.dial.pack,Picturi grimoar
+grimoire.levelup.attributes,Atribute
+grimoire.levelup.skills,Abilități
+grimoire.spellbook.scrollUp,Derulează vrăjile în sus
+grimoire.spellbook.scrollDown,Derulează vrăjile în jos
+grimoire.dial.skills,Abilități
+grimoire.dial.items,Obiecte
+grimoire.dial.map,Hartă
+grimoire.dial.magic,Magie

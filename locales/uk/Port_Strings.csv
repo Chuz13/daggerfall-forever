@@ -13320,3 +13320,28 @@ menu.dep.needAi,Потрібен покращений ШІ
 menu.dep.needEnhancedUi,Потрібен покращений інтерфейс
 menu.settings.searchStored,Неактивні / лише збережені налаштування ({n})
 prof.page.stores.uncountedOffline,Матеріали зі здобичі чи крамниць потрапляють до Сховища як вільні запаси й підходять для ремісничих станцій.
+grimoire.overhaul.name,DFF Гримуар
+grimoire.overhaul.blurb,"Покращений інтерфейс, оформлений пергаментом, темним деревом, червоними печатками та скляними флаконами."
+grimoire.opt.pages,Сторінки
+grimoire.opt.pages.cream,Кремова сторінка
+grimoire.opt.pages.scroll,Бежевий сувій
+grimoire.opt.backdrop,Тло
+grimoire.opt.backdrop.desk,Письмовий стіл
+grimoire.opt.backdrop.map,Мапа
+grimoire.opt.vitals,Показники
+grimoire.opt.vitals.upright,Вертикальні флакони
+grimoire.opt.vitals.row,Флакони в ряд
+grimoire.opt.spellbook,Книга заклять
+grimoire.opt.spellbook.book,Книга-гримуар
+grimoire.opt.spellbook.pack,Власна з GrimoireUI
+grimoire.opt.dial,Диск вкладок
+grimoire.opt.dial.classic,Класичні значки
+grimoire.opt.dial.pack,Картини гримуара
+grimoire.levelup.attributes,Атрибути
+grimoire.levelup.skills,Навички
+grimoire.spellbook.scrollUp,Прокрутити закляття вгору
+grimoire.spellbook.scrollDown,Прокрутити закляття вниз
+grimoire.dial.skills,Навички
+grimoire.dial.items,Предмети
+grimoire.dial.map,Мапа
+grimoire.dial.magic,Магія

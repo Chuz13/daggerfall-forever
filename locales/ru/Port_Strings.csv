@@ -13320,3 +13320,28 @@ menu.dep.needAi,Требуется улучшенный ИИ
 menu.dep.needEnhancedUi,Требуется улучшенный интерфейс
 menu.settings.searchStored,Неактивные / только сохранённые настройки ({n})
 prof.page.stores.uncountedOffline,Материалы из трофеев или лавок попадают в Хранилище как свободные запасы и подходят для ремесленных станций.
+grimoire.overhaul.name,DFF Гримуар
+grimoire.overhaul.blurb,"Улучшенный интерфейс в стиле пергамента, тёмного дерева, красных печатей и стеклянных флаконов."
+grimoire.opt.pages,Страницы
+grimoire.opt.pages.cream,Кремовая страница
+grimoire.opt.pages.scroll,Бежевый свиток
+grimoire.opt.backdrop,Фон
+grimoire.opt.backdrop.desk,Письменный стол
+grimoire.opt.backdrop.map,Карта
+grimoire.opt.vitals,Показатели
+grimoire.opt.vitals.upright,Флаконы вертикально
+grimoire.opt.vitals.row,Флаконы в ряд
+grimoire.opt.spellbook,Книга заклинаний
+grimoire.opt.spellbook.book,Книга-гримуар
+grimoire.opt.spellbook.pack,Из самого GrimoireUI
+grimoire.opt.dial,Диск вкладок
+grimoire.opt.dial.classic,Классические значки
+grimoire.opt.dial.pack,Картины гримуара
+grimoire.levelup.attributes,Атрибуты
+grimoire.levelup.skills,Навыки
+grimoire.spellbook.scrollUp,Прокрутить заклинания вверх
+grimoire.spellbook.scrollDown,Прокрутить заклинания вниз
+grimoire.dial.skills,Навыки
+grimoire.dial.items,Предметы
+grimoire.dial.map,Карта
+grimoire.dial.magic,Магия

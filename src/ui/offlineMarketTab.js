@@ -550,7 +550,10 @@ export function createOfflineMarketTab(m, ui) {
     if (row.kind !== 'material' && row.item) {
       const tier = isMasterWork(row.item) ? 'legendary' : rarityOf(row.item);
       const col = RARITIES[tier]?.colour;
-      if (col && tier !== 'common') titleEl.style.color = col;
+      if (col && tier !== 'common') {
+        titleEl.style.color = col;
+        titleEl.dataset.grimRarity = tier;
+      }
     }
 
     const left = formatDaysLeft(row.expiresAtMin, wm);

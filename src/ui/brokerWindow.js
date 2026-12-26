@@ -48,6 +48,7 @@ import { frameCss, scopeRules } from './enhanced/enhancedFrame.js';
 import { isEnhancedPlus } from '../systems/uiSkin.js';
 import { isBound, BOUND_LINE } from '../systems/item/itemBound.js'; // SS4: the wares are bound, and the card says so
 import { paintTitle, titleBadge } from './playerBadge.js'; // WB9g: the Gatebreaker's word, in its own fire
+import { inkPaintedWord } from './grimoireDress.js';
 import { EG_SINK_EMBERS, EG_PANOPLY_IDS } from '../net/eliteGates/egPay.js'; // EG-E1: the Panoply sink's price and its nine pieces
 import { t } from '../systems/textManager.js';
 import { DAEDRIC_RELIQUARY_IDS, esRelicFoundIds } from '../systems/esRelics/esRelicsStore.js'; // ARMORY: the Dagonfire pieces' words, in the player's language
@@ -260,6 +261,7 @@ function insigniaSign(g, hero = false) {
   if (g.kind === 'title') {
     const word = el('span', hero ? 'insignia-word' : 'insignia-word mono', hero ? g.name : ([...g.name][0] ?? ''));
     paintTitle(word, titleBadge({ title: g.key }));
+    inkPaintedWord(word);
     sign.append(word);
   } else sign.append(el('span', `aura-ring aura-${g.kind === 'armory' ? (g.line ?? 'dagonfire') : g.key}`)); // ARMORY: a piece in its line's fire
   return sign;

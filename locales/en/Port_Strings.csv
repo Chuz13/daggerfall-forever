@@ -13320,3 +13320,28 @@ menu.dep.needAi,Requires Enhanced AI
 menu.dep.needEnhancedUi,Requires Enhanced UI
 menu.settings.searchStored,Inactive / saved-only settings ({n})
 prof.page.stores.uncountedOffline,Materials you loot or buy at a shop go into your Stores as loose goods and can be used at crafting stations.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Enhanced interface dressed in parchment, dark wood, red seals, and glass vials."
+grimoire.opt.pages,Pages
+grimoire.opt.pages.cream,Cream page
+grimoire.opt.pages.scroll,Tan scroll
+grimoire.opt.backdrop,Backdrop
+grimoire.opt.backdrop.desk,The desk
+grimoire.opt.backdrop.map,The map
+grimoire.opt.vitals,Vitals
+grimoire.opt.vitals.upright,Upright vials
+grimoire.opt.vitals.row,Vials in a row
+grimoire.opt.spellbook,Spellbook
+grimoire.opt.spellbook.book,Grimoire book
+grimoire.opt.spellbook.pack,GrimoireUI's own
+grimoire.opt.dial,Tab dial
+grimoire.opt.dial.classic,Classic icons
+grimoire.opt.dial.pack,Grimoire paintings
+grimoire.levelup.attributes,Attributes
+grimoire.levelup.skills,Skills
+grimoire.spellbook.scrollUp,Scroll the spells up
+grimoire.spellbook.scrollDown,Scroll the spells down
+grimoire.dial.skills,Skills
+grimoire.dial.items,Items
+grimoire.dial.map,Map
+grimoire.dial.magic,Magic

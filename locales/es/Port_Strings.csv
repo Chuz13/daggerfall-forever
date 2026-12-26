@@ -13320,3 +13320,28 @@ menu.dep.needAi,Requiere IA mejorada
 menu.dep.needEnhancedUi,Requiere interfaz mejorada
 menu.settings.searchStored,Ajustes inactivos / solo guardados ({n})
 prof.page.stores.uncountedOffline,Los materiales obtenidos en botín o tiendas pasan a tu Almacén como existencias sueltas y sirven en las estaciones de artesanía.
+grimoire.overhaul.name,DFF Grimoire
+grimoire.overhaul.blurb,"Interfaz mejorada vestida con pergamino, madera oscura, sellos rojos y viales de cristal."
+grimoire.opt.pages,Páginas
+grimoire.opt.pages.cream,Página crema
+grimoire.opt.pages.scroll,Pergamino tostado
+grimoire.opt.backdrop,Fondo
+grimoire.opt.backdrop.desk,El escritorio
+grimoire.opt.backdrop.map,El mapa
+grimoire.opt.vitals,Signos vitales
+grimoire.opt.vitals.upright,Viales verticales
+grimoire.opt.vitals.row,Viales en fila
+grimoire.opt.spellbook,Libro de hechizos
+grimoire.opt.spellbook.book,Libro grimorio
+grimoire.opt.spellbook.pack,Propio de GrimoireUI
+grimoire.opt.dial,Dial de pestañas
+grimoire.opt.dial.classic,Iconos clásicos
+grimoire.opt.dial.pack,Pinturas de grimorio
+grimoire.levelup.attributes,Atributos
+grimoire.levelup.skills,Habilidades
+grimoire.spellbook.scrollUp,Desplazar los hechizos hacia arriba
+grimoire.spellbook.scrollDown,Desplazar los hechizos hacia abajo
+grimoire.dial.skills,Habilidades
+grimoire.dial.items,Objetos
+grimoire.dial.map,Mapa
+grimoire.dial.magic,Magia
