@@ -25,11 +25,11 @@ beforeEach(() => _resetForTests());
 /** [r, g, b, a] of an `hsl(H S% L% / A)` the ink writes. */
 const hslOf = (s) => { const m = /hsl\((\d+) (\d+)% (\d+)%(?: \/ ([\d.]+))?\)/.exec(s); return m && { h: +m[1], s: +m[2] / 100, l: +m[3] / 100, a: m[4] == null ? 1 : +m[4] }; };
 
-test('GRIM1: DFO Grimoire is the UI panel\'s fourth look - the ENHANCED skin with the grimoire dress; wearing it lands both on the shelf and reloads, Enhanced Plus takes the dress off again, and each reads as the look in use only with its own dress (mutants: the dress not written; Enhanced Plus reading as in use under the dress)', () => {
+test('GRIM1: DFF Grimoire is the UI panel\'s fourth look - the ENHANCED skin with the grimoire dress; wearing it lands both on the shelf and reloads, Enhanced Plus takes the dress off again, and each reads as the look in use only with its own dress (mutants: the dress not written; Enhanced Plus reading as in use under the dress)', () => {
   const ui = OVERHAUL_PANELS.find((p) => p.id === 'ui');
   const grim = ui.options.find((o) => o.id === 'dfo-grimoire');
   const plusLook = ui.options.find((o) => o.id === 'enhanced-plus');
-  assert.equal(grim.name, 'DFO Grimoire');
+  assert.equal(grim.name, 'DFF Grimoire');
   assert.equal(grim.skin, 'enhanced');
   assert.equal(grim.dress, 'grimoire');
   assert.equal(grim.vendor, 'grimoire-ui', 'the art is GrimoireUI\'s: the credits reach the pack through the look');
@@ -301,7 +301,7 @@ test('GRIM6: the front door\'s desk is the pack\'s painting at its own resolutio
   const css = kitCss() + rosterCss();
   assert.match(css, /\.px-home:not\(\.px-over\):not\(\.lv-sky\):not\(\.px-title\)::before \{[^}]*BIOG00I0\.IMG\.png"\) var\(--gbx\) var\(--gby\) \/ var\(--gbw\) var\(--gbh\) no-repeat; image-rendering: auto; \}/);
   assert.match(css, /\.px-ground \{ display: none !important; \}/);
-  assert.match(css, /\.hmroot\[data-hm-sheet="automap"\] \.hmfindme \{ display: none !important; \}/, 'Find me goes on the dungeon\'s sheet alone (FINDME-SHEET)');
+  assert.doesNotMatch(css, /\.hmroot\[data-hm-sheet="automap"\] \.hmfindme \{ display: none !important; \}/, 'GRIM-PARITY: Automap Find me restored');
   assert.doesNotMatch(css, /[^\]] \.hmfindme \{ display: none/, 'never off the world map\'s and the town\'s');
   assert.match(readFileSync(new URL('../../src/ui/heldMap.js', import.meta.url), 'utf8'), /root\.dataset\.hmSheet = this\._slot\?\.live \?\? '';/, 'the map\'s root says which sheet is up');
   assert.match(css, /\.pack-shell \.equipped \.wornrow \{ padding: calc\(5 \* var\(--gq[^}]*overflow: hidden; \}/);
@@ -421,7 +421,7 @@ test('INK-VARS / INK-FIELDS (2026-10-11, the Social panel on the page: "those fo
 
 test('FOE-PLATE / VIAL-LONG (2026-10-11: the foe\'s and the boss\'s bars, the loss animation, Alt+U\'s sizes and lengths): no drain on any bar; the foe\'s and the boss\'s glass drawn out at any length with nothing behind it and no thicker; the upright vials lengthen as height; the editor\'s length handle measured, never assumed, and a size kept on the screen; the boss bar has a length (mutants: the ghost drawn; the plank laid; the vial stretched; the length forced across a stood bar)', async () => {
   const css = rosterCss();
-  assert.match(css, /:is\(\.hud-vital, \.hud-foe, \.hud-breath\) \.hud-ghost, [^{]*\.hud-chunk, [^{]*\.wb-boss-ghost \{ display: none !important; \}/, 'what a blow takes is gone at once');
+  assert.doesNotMatch(css, /:is\(\.hud-vital, \.hud-foe, \.hud-breath\) \.hud-ghost, [^{]*\.hud-chunk, [^{]*\.wb-boss-ghost \{ display: none !important; \}/, 'GRIM-PARITY: barLoss restored inside glass vials');
   assert.match(css, /\{ --grim-foe-h: clamp\(13px, 1\.75vh, 48px\); --grim-boss-h: clamp\(18px, 2\.45vh, 64px\);/, 'BAR-SCREEN: the two bars are the screen\'s size, not a pixel count');
   assert.match(css, /\.hud \.hud-foe \.hud-foetrack \{ width: var\(--grim-foe-w\); height: var\(--grim-foe-h\);/);
   assert.match(css, /\.hud \.hud-foe\[data-hm-len\] \.hud-foetrack \{ width: calc\(var\(--grim-foe-w\) \* var\(--hml, 1\)\) !important; \}/, 'the editor\'s length from the same base');
@@ -448,7 +448,7 @@ test('FOE-PLATE / VIAL-LONG (2026-10-11: the foe\'s and the boss\'s bars, the lo
 
 test('GRIM-FIELD (2026-10-11, the DFO Grimoire bug thread): the Controls head sticks as ONE line over the book\'s short scroll; a chosen chip says so over its shelf-box picture; a setting\'s words are a scroll BESIDE the book in game (out of the page column\'s clip, slid in only as far as the screen asks) and the held-out scroll in the front door\'s column; Find me off the dungeon\'s sheet alone (mutants: the head\'s sentence kept, the inset shadow trusted, the sheet left in the column)', () => {
   const css = rosterCss();
-  assert.match(css, /\.ctl-head:not\(\.ctl-asking\) > p\.meta \{ display: none !important; \}/, 'the head\'s sentence is the intro\'s own law - said there');
+  assert.doesNotMatch(css, /\.ctl-head:not\(\.ctl-asking\) > p\.meta \{ display: none !important; \}/, 'GRIM-PARITY: Controls save-law warning restored');
   assert.match(readFileSync(new URL('../../src/ui/enhanced/enhancedControls.js', import.meta.url), 'utf8'), /ctl-intro-law/, '...and the intro still says it');
   assert.match(css, /@media \(any-pointer: fine\) \{\n\s+:root\[data-plus-dress="grimoire"\] \.px-journal \.ctl-row \{ padding-top: 3px !important;/, 'a key\'s row a line where there is no thumb');
   assert.match(css, /\[aria-pressed="true"\][^{]*\{ color: #fff27a !important; outline: 2px solid #d8b04a !important; outline-offset: -3px;/, 'the chosen chip\'s mark stands OVER the picture');
