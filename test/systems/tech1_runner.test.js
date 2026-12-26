@@ -157,6 +157,7 @@ test('TECH1 THE SHAFT: a technique\'s arrow weighed at the impact every host sha
 
 test('TECH1 THE KEY - A SWING: a press starts the machine\'s own strike with the blow on it, pays the fatigue (the sheet\'s points, undrained by BALANCE1) and the cooldown; the blow goes when the swing is done; the cooldown ticks on the frame and says itself (mutants: the blow before the strike; the price; the cooldown\'s tick; the line)', () => {
   reset();
+  setPref('fatigueMode', 'classicPlus');
   const me = player();
   const sword = piece(() => createWeapon(120, 1), 'whirlwind', 20);
   const pw = weaponOf(sword);
@@ -167,6 +168,7 @@ test('TECH1 THE KEY - A SWING: a press starts the machine\'s own strike with the
   assert.equal(pw.techniqueBlow.reach, 3);
   assert.ok(Math.abs(pw.techniqueBlow.mult - 1.2) < 1e-12);
   assert.equal(me.fatigue, 6400 - 5 * FATIGUE_MULTIPLIER);
+  setPref('fatigueMode', 'combat');
   assert.equal(T.techniqueWait('whirlwind'), 10);
   T.stepTechnique(1 / 60, ctx(true));
   assert.equal(log.started.length, 1, 'held: one press, one strike');

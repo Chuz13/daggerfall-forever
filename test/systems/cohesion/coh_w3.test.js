@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { setPref, resetPrefs } from '../../../src/systems/uiPrefs.js';
 import { createModApi, setModApiContext, _resetModPluginApi } from '../../../src/systems/mods/modPluginApi.js';
 import { SPECIAL_ABILITY_BITS } from '../../../src/systems/specialAdvantages.js';
 import { makePotion, overrideModPotionRecipes, potionRecipeKeys } from '../../../src/systems/potions.js';
@@ -28,6 +29,7 @@ function loadClassicPlugin(relPath) {
 
 test('W3a: modPluginApi exposes lowerCondition, canRegenMagicka, isBlocking, effectiveMaxFatigue, climateWard, warmth, and api.data', () => {
   _resetModPluginApi();
+  setPref('fatigueMode', 'classicPlus');
   try {
     const player = {
       isPlayer: true,
@@ -186,6 +188,7 @@ test('W3b: stealth-auto-steal restores interaction mode on cleanup', () => {
 
 test('W3b: magicka-regeneration respects noRegenSpellPoints and stamina-regeneration caps at effectiveMaxFatigue', () => {
   _resetModPluginApi();
+  setPref('fatigueMode', 'classicPlus');
   try {
     const player = {
       isPlayer: true,
@@ -209,6 +212,7 @@ test('W3b: magicka-regeneration respects noRegenSpellPoints and stamina-regenera
     assert.equal(player.magicka, 10, 'Atronach does not passively regen magicka');
     assert.equal(player.fatigue, 5120, 'stamina regen caps at C&C effectiveMaxFatigue (80 * 64 = 5120)');
   } finally {
+    resetPrefs();
     _resetModPluginApi();
   }
 });

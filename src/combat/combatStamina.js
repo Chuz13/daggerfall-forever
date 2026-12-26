@@ -414,7 +414,7 @@ export function encumbranceStaminaMods(entity) {
   const wMult = entityWeightMult(entity);
   const maxEnc = wMult > 0 ? baseMax + Math.trunc(baseMax * wMult) : baseMax;
   if (!(maxEnc > 0)) return _encOut;
-  const ratio = carriedWeight(entity.items) / maxEnc;
+  const ratio = carriedWeight(entity) / maxEnc;
   _encOut.ratio = ratio;
   if (ratio <= 0.75) return _encOut;
 

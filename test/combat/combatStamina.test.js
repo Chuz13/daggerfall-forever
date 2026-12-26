@@ -1,0 +1,387 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { setPref, resetPrefs } from '../../src/systems/uiPrefs.js';
+import {
+  FATIGUE_MODES,
+  fatigueModeNow,
+  isCombatStaminaActive,
+  staminaSkillDiscount,
+  combatSwingCost,
+  combatBlockHitCost,
+  combatShoveCost,
+  combatParryRestore,
+  combatTechniqueCost,
+  combatJumpCost,
+  effectiveMaxFatigue,
+  fatigueReserveRatio,
+  armorRegenPenalty,
+  survivalRegenModifier,
+  encumbranceStaminaMods,
+  activeHostileFatigueRegenMult,
+  exhaustedSwingSpeedMult,
+  exhaustedDamageMult,
+  isStaminaWinded,
+  isStaminaExhausted,
+  staminaAllowsSprint,
+  noteStaminaSpend,
+  clearStaminaDelay,
+  resetCombatStamina,
+  stepCombatStamina,
+  getCombatStaminaHudState,
+} from '../../src/combat/combatStamina.js';
+import { swingFatigueCost, SWING_WEAPON_FATIGUE_LOSS, SWING_FATIGUE_COST } from '../../src/scenes/hostCombat.js';
+import { getMeleeWeaponAnimTime } from '../../src/characters/weaponStates.js';
+import { calculateAttackDamage } from '../../src/combat/formulas.js';
+import { installPcaao, uninstallPcaao } from '../../src/combat/pcaao.js';
+import {
+  stepActiveBlock,
+  resolveIncomingBlock,
+  resetActiveBlock,
+  BLOCK_PROFILES,
+} from '../../src/combat/activeBlock.js';
+import { applyVitalsChange, createVitalsRig } from '../../src/ui/hud/hudVitals.js';
+import { checkMinionRebellion } from '../../src/systems/necromancy/minionController.js';
+import { DIFFICULTY_PRESETS, difficultyPresetNow } from '../../src/systems/difficultyPresets.js';
+import { FEATURES, resolveControl } from '../../src/systems/features.js';
+import { WEAPONS, WEAPON_MATERIALS } from '../../src/characters/weapons.js';
+import { EQUIP_SLOTS } from '../../src/systems/equip.js';
+import { SKILLS } from '../../src/systems/skills.js';
+import { RACES } from '../../src/systems/races.js';
+import { FATIGUE_MULTIPLIER, maxFatigue } from '../../src/systems/statMods.js';
+import { DISEASES } from '../../src/systems/diseases.js';
+import { POISONS } from '../../src/systems/poisons.js';
+import { SURVIVAL_PREF } from '../../src/systems/survival/switch.js';
+
+function makePlayer(overrides = {}) {
+  const stats = {
+    strength: 50,
+    intelligence: 50,
+    willpower: 50,
+    agility: 50,
+    endurance: 50,
+    personality: 50,
+    speed: 50,
+    luck: 50,
+    ...(overrides.stats ?? {}),
+  };
+  const entity = {
+    isPlayer: true,
+    peer: false,
+    level: 10,
+    health: 100,
+    maxHealth: 100,
+    magicka: 50,
+    maxMagicka: 50,
+    fatigue: (stats.strength + stats.endurance) * FATIGUE_MULTIPLIER,
+    stats,
+    skills: new Array(35).fill(30),
+    raceId: RACES.Breton,
+    items: [],
+    activeEffects: [],
+    equip: { slots: new Array(27).fill(null) },
+    ...overrides,
+  };
+  entity.stats = stats;
+  return entity;
+}
+
+function makeWeapon(templateIndex, extra = {}) {
+  return { group: 'Weapons', templateIndex, material: WEAPON_MATERIALS.Steel, ...extra };
+}
+
+test.beforeEach(() => {
+  resetPrefs();
+  resetCombatStamina();
+  resetActiveBlock();
+});
+
+test('4-mode fatigueMode setting and difficulty preset linkage', () => {
+  assert.deepEqual(FATIGUE_MODES, ['classic', 'classicPlus', 'light', 'combat']);
+  assert.equal(fatigueModeNow(), 'combat', 'default mode is combat');
+  assert.equal(isCombatStaminaActive(), true);
+
+  const readRow = (id) => {
+    const f = FEATURES.find((x) => x.id === id);
+    const c = resolveControl(f);
+    return c?.initial;
+  };
+  assert.equal(difficultyPresetNow(readRow)?.id, 'balanced');
+  const classicPreset = DIFFICULTY_PRESETS.find((p) => p.id === 'classic');
+  assert.equal(classicPreset.values['fatigue-mode'], 'classic');
+  for (const id of ['balanced', 'veteran', 'hardcore']) {
+    assert.equal(DIFFICULTY_PRESETS.find((p) => p.id === id).values['fatigue-mode'], 'combat');
+  }
+
+  // Mid-combat mode switch clears winded immediately
+  const p = makePlayer({ fatigue: 0 });
+  noteStaminaSpend(p, 64, { inCombat: true, triggerWinded: true });
+  assert.equal(isStaminaWinded(), true);
+  setPref('fatigueMode', 'classic');
+  assert.equal(isStaminaWinded(), false);
+  assert.equal(isCombatStaminaActive(), false);
+});
+
+test('swingFatigueCost honors all 4 modes', () => {
+  const p = makePlayer();
+  const sword = makeWeapon(WEAPONS.Longsword);
+
+  setPref('fatigueMode', 'classic');
+  assert.equal(swingFatigueCost(sword, p), SWING_WEAPON_FATIGUE_LOSS);
+
+  setPref('fatigueMode', 'classicPlus');
+  assert.equal(swingFatigueCost(sword, p), SWING_FATIGUE_COST);
+
+  setPref('fatigueMode', 'light');
+  const lightCost = swingFatigueCost(sword, p);
+
+  setPref('fatigueMode', 'combat');
+  const combatCost = swingFatigueCost(sword, p);
+  assert.ok(combatCost > 250, `expected flat FP x64 combat cost, got ${combatCost}`);
+  assert.ok(Math.abs(lightCost / combatCost - 0.6) < 0.05, `light should be ~0.6x combat (${lightCost} vs ${combatCost})`);
+});
+
+test('piecewise weapon skill discount: 0%@0, -10%@50, -25%@100, -35%@200', () => {
+  assert.ok(Math.abs(staminaSkillDiscount(0) - 0) < 1e-9);
+  assert.ok(Math.abs(staminaSkillDiscount(50) - 0.10) < 1e-9);
+  assert.ok(Math.abs(staminaSkillDiscount(100) - 0.25) < 1e-9);
+  assert.ok(Math.abs(staminaSkillDiscount(200) - 0.35) < 1e-9);
+  assert.ok(Math.abs(staminaSkillDiscount(300) - 0.35) < 1e-9, 'clamped at 200');
+});
+
+test('weapon classes, Stendarr Hammer cap, Staff 1H, guns, werewolf, offhand, and races', () => {
+  setPref('fatigueMode', 'combat');
+  const p = makePlayer();
+  const unarmed = combatSwingCost(null, p);
+  const wraps = combatSwingCost({ group: 'Weapons', templateIndex: 563 }, p);
+  const wolf = combatSwingCost(null, p, { isWerewolf: true });
+  assert.equal(unarmed, wraps);
+  assert.equal(unarmed, wolf);
+
+  const dagger = combatSwingCost(makeWeapon(WEAPONS.Dagger), p);
+  const longsword = combatSwingCost(makeWeapon(WEAPONS.Longsword), p);
+  const claymore = combatSwingCost(makeWeapon(WEAPONS.Claymore), p);
+  const staff = combatSwingCost(makeWeapon(WEAPONS.Staff), p);
+  const bow = combatSwingCost(makeWeapon(WEAPONS.Long_Bow), p);
+  const stendarr = combatSwingCost(makeWeapon(WEAPONS.Warhammer, { weightInKg: 85 }), p);
+  const offhand = combatSwingCost(makeWeapon(WEAPONS.Longsword), p, { offHand: true });
+
+  assert.ok(unarmed < dagger && dagger < longsword && longsword < claymore);
+  assert.ok(staff < claymore, 'Staff uses 1H formula rather than heavy 2H');
+  assert.equal(Math.round(bow / FATIGUE_MULTIPLIER), 6);
+  assert.ok(stendarr < 20 * FATIGUE_MULTIPLIER, 'effWeight capped at 14 kg');
+  assert.ok(Math.abs(offhand / longsword - 0.75) < 0.02);
+
+  // Redguard swing discount (-30%) with no double-dip from movement fatigueLess
+  const rg = makePlayer({ raceId: RACES.Redguard, _mods: { fatigueLess: 25 } });
+  const br = makePlayer({ raceId: RACES.Breton });
+  const rgCost = combatSwingCost(makeWeapon(WEAPONS.Longsword), rg);
+  const brCost = combatSwingCost(makeWeapon(WEAPONS.Longsword), br);
+  assert.ok(Math.abs(rgCost / brCost - 0.70) < 0.02, 'Redguard should be 0.70x swing (no fatigueLess double-dip)');
+
+  // Imperial shield block/shove (-25%)
+  const imp = makePlayer({ raceId: RACES.Imperial });
+  imp.equip.slots[EQUIP_SLOTS.RightHand] = { group: 'Armor', templateIndex: 112, isShield: true };
+  assert.ok(combatBlockHitCost(BLOCK_PROFILES.heavyShield, 20, imp) <= combatBlockHitCost(BLOCK_PROFILES.heavyShield, 20, br));
+  assert.ok(combatShoveCost(BLOCK_PROFILES.heavyShield, imp) <= combatShoveCost(BLOCK_PROFILES.heavyShield, br));
+});
+
+test('Active Block pause safety, 0 FP raise, flat costs, +10% parry, and resetActiveBlock', () => {
+  setPref('fatigueMode', 'combat');
+  setPref('activeBlock', true);
+  const p = makePlayer();
+  const startFat = p.fatigue;
+  const shield = { group: 'Armor', templateIndex: 112, isShield: true };
+
+  // Raising block costs 0 FP in Combat Stamina
+  stepActiveBlock(0.016, { inputHeld: true, entity: p, shield });
+  assert.equal(p.fatigue, startFat, 'raising block costs 0 FP');
+
+  // Drop block -> parryRearmCooldown = 0.5s, must NOT tick down while paused
+  stepActiveBlock(0.016, { inputHeld: false, entity: p, shield });
+  stepActiveBlock(0.5, { inputHeld: false, entity: p, shield, paused: true });
+  stepActiveBlock(0.016, { inputHeld: true, entity: p, shield });
+  // Parry window should be 0 because paused did NOT drain parryRearmCooldown
+  const foe = { dead: false, health: 40, armorValues: new Array(7).fill(0) };
+  const blocked = resolveIncomingBlock({
+    damage: 20,
+    playerEntity: p,
+    foeEntity: foe,
+    foeAi: null,
+    rear: false,
+  });
+  assert.equal(blocked.outcome, 'block', 'paused must not reset parryRearmCooldown');
+
+  // Fresh timed parry restores +10% maxFatigue and clears delay/winded
+  resetActiveBlock();
+  p.fatigue = Math.round(maxFatigue(p) * 0.5);
+  noteStaminaSpend(p, 128, { inCombat: true, triggerWinded: false });
+  stepActiveBlock(0.016, { inputHeld: true, entity: p, shield });
+  const parry = resolveIncomingBlock({
+    damage: 20,
+    playerEntity: p,
+    foeEntity: foe,
+    foeAi: null,
+    rear: false,
+  });
+  assert.equal(parry.outcome, 'parry');
+  assert.equal(combatParryRestore(p), Math.round(maxFatigue(p) * 0.10));
+  assert.equal(getCombatStaminaHudState(p).delayLeft, 0);
+
+  // resetActiveBlock clears winded
+  p.fatigue = 0;
+  noteStaminaSpend(p, 64, { inCombat: true, triggerWinded: true });
+  assert.equal(isStaminaWinded(), true);
+  resetActiveBlock();
+  assert.equal(isStaminaWinded(), false);
+});
+
+test('0-stamina dry-land slowdown (weaponStates), damage penalty (formulas), and undefined fatigue guard', () => {
+  setPref('fatigueMode', 'combat');
+  const full = makePlayer();
+  const empty = makePlayer({ fatigue: 0 });
+  const noFatigueMock = makePlayer();
+  delete noFatigueMock.fatigue;
+  const enemy = { isPlayer: false, fatigue: 0, stats: { strength: 50, speed: 50 } };
+
+  // undefined fatigue & enemy MUST be unaffected
+  assert.equal(exhaustedSwingSpeedMult(noFatigueMock), 1);
+  assert.equal(exhaustedDamageMult(noFatigueMock), 1);
+  assert.equal(exhaustedSwingSpeedMult(enemy), 1);
+  assert.equal(exhaustedDamageMult(enemy), 1);
+
+  assert.equal(exhaustedSwingSpeedMult(empty), 0.75);
+  assert.equal(exhaustedDamageMult(empty), 0.65);
+
+  const tFull = getMeleeWeaponAnimTime(50, { entity: full, weaponType: 0 });
+  const tEmpty = getMeleeWeaponAnimTime(50, { entity: empty, weaponType: 0 });
+  assert.ok(tEmpty > tFull * 1.25, `exhausted swing should be noticeably slower (${tEmpty} vs ${tFull})`);
+
+  // Exhausted damage penalty applies in calculateAttackDamage (both classic formulas and PCAAO)
+  const weapon = makeWeapon(WEAPONS.Longsword);
+  const foeFull = { isPlayer: false, level: 5, health: 200, maxHealth: 200, armor: 0, armorValues: new Array(7).fill(0), stats: { strength: 40, agility: 40, luck: 40 }, skills: new Array(35).fill(20) };
+  const foeEmpty = { ...foeFull, health: 200, armorValues: new Array(7).fill(0) };
+  const hitSkills = new Array(35).fill(80);
+  const cFull = makePlayer({ skills: hitSkills });
+  const cEmpty = makePlayer({ fatigue: 0, skills: hitSkills });
+  const dFull = calculateAttackDamage(cFull, foeFull, { weapon, rolls: () => 0.05, dfRand: () => 5 });
+  const dEmpty = calculateAttackDamage(cEmpty, foeEmpty, { weapon, rolls: () => 0.05, dfRand: () => 5 });
+  assert.ok(dFull > 0 && dEmpty > 0, `expected classic hits to land (${dFull}, ${dEmpty})`);
+  assert.equal(dEmpty, Math.max(1, Math.round(dFull * 0.65)), `exhausted hit should deal 0.65x damage (${dEmpty} vs ${dFull})`);
+
+  // PCAAO dual-core parity: install PCAAO with armorHitFormulaRedone ON and verify shared post-core tail
+  installPcaao({
+    read: (k) => ({
+      Enabled: true,
+      equipmentDamageEnhanced: true,
+      armorHitFormulaRedone: true,
+      criticalStrikesIncreaseDamage: true,
+      conditionBasedEffectiveness: true,
+      softMaterialRequirements: true,
+      fixedStrengthDamageModifier: true,
+    })[k] ?? false,
+    other: () => undefined,
+  });
+  try {
+    const pFoeFull = { ...foeFull, health: 200, armorValues: new Array(7).fill(0) };
+    const pFoeEmpty = { ...foeFull, health: 200, armorValues: new Array(7).fill(0) };
+    const pdFull = calculateAttackDamage(cFull, pFoeFull, { weapon, rolls: () => 0.05, dfRand: () => 5 });
+    const pdEmpty = calculateAttackDamage(cEmpty, pFoeEmpty, { weapon, rolls: () => 0.05, dfRand: () => 5 });
+    assert.ok(pdFull > 0 && pdEmpty > 0, `expected PCAAO hits to land (${pdFull}, ${pdEmpty})`);
+    assert.equal(pdEmpty, Math.max(1, Math.round(pdFull * 0.65)), `PCAAO exhausted hit should deal 0.65x damage (${pdEmpty} vs ${pdFull})`);
+  } finally {
+    uninstallPcaao();
+  }
+});
+
+test('Skyrim reserve cap, armor penalty, poison/disease regen penalties, and minion rebellion guard', () => {
+  setPref('fatigueMode', 'combat');
+  setPref(SURVIVAL_PREF, 'veteran');
+  const p = makePlayer({
+    survival: {
+      lastAte: -2000, // starving
+      thirst: 999,    // dehydrated
+      sleepDebt: 0,
+      lastFelt: -25,
+      lastMinute: 1000,
+    },
+  });
+  const ratio = fatigueReserveRatio(p, 1000);
+  assert.ok(ratio < 0.85, `expected C&C reserve cap < 0.85, got ${ratio}`);
+  assert.equal(effectiveMaxFatigue(p, 1000), Math.trunc(maxFatigue(p) * ratio));
+  assert.ok(survivalRegenModifier(p, 1000) < 0);
+
+  // FAT=1 disease adds reserve cap & regen penalty
+  const sick = makePlayer({
+    activeEffects: [{ kind: 'disease', disease: DISEASES.Plague, incubationOver: true, ended: false }],
+  });
+  assert.ok(fatigueReserveRatio(sick) <= 0.86);
+  assert.ok(activeHostileFatigueRegenMult(sick) < 1);
+
+  // Somnalius poison suppresses regen -60%
+  const poisoned = makePlayer({
+    activeEffects: [{ kind: 'poison', poison: POISONS.Somnalius, ended: false }],
+  });
+  assert.ok(Math.abs(activeHostileFatigueRegenMult(poisoned) - 0.40) < 1e-6);
+
+  // Encumbrance >75% adds regen penalty
+  const heavy = makePlayer({
+    items: [{ group: 'MiscItems', templateIndex: 0, weightInKg: 70, stackCount: 1 }],
+  });
+  assert.ok(encumbranceStaminaMods(heavy).regenPenalty > 0);
+
+  // Heavy armor regen penalty mitigated by END 90
+  const plate = { group: 'Armor', templateIndex: 102, nativeMaterialValue: 0x0201 };
+  const lowEnd = makePlayer({ stats: { endurance: 50 } });
+  lowEnd.equip.slots[EQUIP_SLOTS.ChestArmor] = plate;
+  const highEnd = makePlayer({ stats: { endurance: 90 } });
+  highEnd.equip.slots[EQUIP_SLOTS.ChestArmor] = plate;
+  assert.ok(armorRegenPenalty(lowEnd) > 0);
+  assert.equal(armorRegenPenalty(highEnd), 0);
+
+  // Necromancy minions must NOT rebel on 0 combat stamina when Combat Stamina is active
+  const necro = makePlayer({ fatigue: 0, magicka: 50 });
+  const minion = { id: 'm1', dead: false, rebelled: false, controlled: false, stance: 'follow' };
+  assert.equal(checkMinionRebellion(necro, minion, { rolls: () => 0 }), false);
+});
+
+test('stepCombatStamina regen, timeScale sprint exemption, swim pause, and Classic HUD smoother fix', () => {
+  setPref('fatigueMode', 'combat');
+  const p = makePlayer();
+  p.fatigue = 3200; // 50%
+
+  // Out-of-combat regen after 0.75s delay -> fills smoothly
+  noteStaminaSpend(p, 64, { inCombat: false });
+  stepCombatStamina(0.05, { entity: p, inCombat: false });
+  assert.equal(p.fatigue, 3200, 'still inside 0.75s delay');
+  for (let i = 0; i < 20; i++) stepCombatStamina(0.05, { entity: p, inCombat: false });
+  assert.ok(p.fatigue > 3200, 'regen runs after delay expires');
+
+  // timeScale > 1 skips sprint drain
+  const before = p.fatigue;
+  stepCombatStamina(0.1, { entity: p, sprinting: true, timeScale: 20 });
+  assert.ok(p.fatigue >= before, 'accelerated travel must not drain sprint');
+
+  // Swimming pauses regen for non-Argonian
+  p.fatigue = 2000;
+  clearStaminaDelay();
+  stepCombatStamina(0.1, { entity: p, swimming: true, standing: false });
+  assert.ok(p.fatigue < 2000, 'swimming drains stamina instead of regenerating');
+
+  // Jump cost scales with Jumping skill
+  const jLow = combatJumpCost(makePlayer({ skills: new Array(35).fill(0) }));
+  const jHigh = combatJumpCost(makePlayer({ skills: new Array(35).fill(100) }));
+  assert.ok(jHigh < jLow);
+  assert.ok(combatTechniqueCost({ fatigue: 5 }) === 10 * FATIGUE_MULTIPLIER);
+
+  // Classic HUD smoother does not freeze on continuous regen deltas (<2%)
+  const rig = createVitalsRig();
+  rig.main.fatigue.amount = 0.5;
+  rig.gain.fatigue.amount = 0.5;
+  rig.loss.fatigue.amount = 0.5;
+  applyVitalsChange(rig, 'fatigue', { lost: -64, lostPercent: -0.01 }, { health: 100, maxHealth: 100, fatigue: 3264, maxFatigue: 6400, magicka: 50, maxMagicka: 50 });
+  assert.equal(rig.main.fatigue.cycleTimer, false, 'small continuous regen must not arm -0.25s delay');
+  assert.ok(rig.main.fatigue.amount > 0.5, 'Classic HUD main fatigue bar advances immediately');
+  assert.equal(staminaAllowsSprint(p), true);
+  assert.equal(isStaminaExhausted(p), false);
+});
