@@ -600,6 +600,9 @@ export function pcaaoHandToHandAttackDamage(attacker, target, damageModifier, pl
     damage += damageModifier;
     damage += pcaaoDamageModifier(stat(attacker, 'strength'));
     damage += clawMetalDamage(attacker);
+  } else if (isClassEnemy(attacker)) {
+    const h2h = skill(attacker, SKILLS.HandToHand);
+    damage = range(handToHandMinDamage(h2h), handToHandMaxDamage(h2h), rolls) + damageModifier;
   } else {
     damage += damageModifier;
   }

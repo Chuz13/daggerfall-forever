@@ -168,7 +168,7 @@ export function makeEnemyEntity(
   career,
   playerLevel,
   rollFn = Math.random,
-  { exactLevel = false, originContext = null } = {},
+  { exactLevel = false, originContext = null, allied = false } = {},
 ) {
   // DEX1: SetupDemoEnemy's entity type, not `>= 128` - a mod's monster (Enemy Expansion's 256-290) has the 128 bit clear
   // and is levelled by its row, a mod's class (384-398) by the player; a custom one of either takes DFU's same arm
@@ -282,7 +282,7 @@ export function makeEnemyEntity(
     affinity: basics.affinity,
     name: isClass ? career.name : undefined,
   };
-  recordEntityMint(entity, basics, career, playerLevel, originContext ? { originContext } : undefined);
+  recordEntityMint(entity, basics, career, playerLevel, (originContext || allied) ? { originContext, allied } : undefined);
   return entity;
 }
 

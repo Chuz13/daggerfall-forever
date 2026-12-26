@@ -294,30 +294,24 @@ test('RRI2 realisticEnemyEquipment: the armor ladder, the archer\'s quiver, the 
   assert.equal(equipmentItems(d), d.items, 'equipmentItems hands the minted list over as it is');
 });
 
-test('RRI2 realisticEnemyEquipment, AUDIT DEX E2: every piece the kit puts on goes through EquipItem\'s hand rules (ItemEquipTable.cs:94-154) - a shield after a Barbarian\'s big weapon takes it off the right hand (:125-132), and the foe fights bare-handed and rolls no poison; the left-hand weapon is carried (:573)', () => {
-  // PIN ADDED (AUDIT DEX E2): the arm filled the hands in order and took nothing off, so this Barbarian swung the
-  // Claymore beside its Buckler; DFU's table leaves the right hand empty. RRI's own behaviour, corrected - not DEX's.
+test('RRI2 realisticEnemyEquipment, DFF-INTENT (W8-fix): a rolled shield never unequips a Barbarian\'s two-handed primary weapon in variant 0 (preserves PRNG draw order and keeps 1H secondary weapon carried)', () => {
   reset();
   const player = { level: 5, gender: 'male', race: 'Breton' };
   const barb = () => ({ mobileType: MOBILE_TYPES.Barbarian, isClass: true, level: 5, careerIndex: 15, items: [] });
-  // rolls at 0: RandomBigWeapon the Claymore, the shield's Dice100 lands, RandomShield the Buckler
+  // rolls at 0: RandomBigWeapon the Claymore (2H), the shield's Dice100 lands — shield is skipped so Claymore stays equipped
   const arm = counted(() => 0);
   const eq = assignRriEnemyEquipment(barb(), 0, 5, { player, rolls: arm });
-  assert.equal(eq.rightHand, null, 'the Buckler (LeftOnly) took the two-handed Claymore off');
-  assert.equal(eq.leftHand?.templateIndex, 109, 'the Buckler in the left hand');
-  const claymore = eq.items.find((it) => it.templateIndex === WEAPONS.Claymore);
-  assert.ok(claymore && !eq.worn.includes(claymore), 'the Claymore stays in Items (the corpse\'s), not worn');
-  assert.ok(eq.armorPieces.some((a) => a.shield && a.piece === 109), 'the shield is worn');
-  // through the spawn: no weapon, the table as EquipItem left it, and no poison drawn (`mainWeapon != null`, :667-668) -
-  // the variant's Range(0, 2), the arm's draws and the humanoid cut's one per piece, and nothing else
+  assert.equal(eq.rightHand?.templateIndex, WEAPONS.Claymore, 'a two-handed Claymore stays equipped in RightHand');
+  assert.equal(eq.leftHand, null, 'no shield equipped alongside a two-handed weapon');
+  assert.ok(!eq.armorPieces.some((a) => a.shield), 'no shield added when primary is two-handed');
+  // through the spawn: Barbarian keeps the Claymore equipped in RightHand
   const foe = barb();
   const spawn = counted(() => 0);
   equipEnemy(foe, MOBILE_TYPES.Barbarian, 5, spawn, { player });
-  assert.equal(foe.weapon, null, 'bare-handed');
+  assert.equal(foe.weapon?.templateIndex, WEAPONS.Claymore, 'armed with Claymore');
   const slots = equipTableOf(foe);
-  assert.equal(slots[EQUIP_SLOTS.RightHand], null);
-  assert.equal(slots[EQUIP_SLOTS.LeftHand]?.templateIndex, 109);
-  assert.equal(spawn.calls, 1 + arm.calls + eq.items.length, 'no poison draw for an empty right hand');
+  assert.equal(slots[EQUIP_SLOTS.RightHand]?.templateIndex, WEAPONS.Claymore);
+  assert.equal(slots[EQUIP_SLOTS.LeftHand] ?? null, null);
   // a Knight (the coin blunt, the Mace): the shield's Dice100 at 60 fails, the left-hand weapon's at 0 lands - a Dagger, carried
   const knight = assignRriEnemyEquipment({ mobileType: MOBILE_TYPES.Knight, isClass: true, level: 5, careerIndex: 16 }, 0, 5, { player, rolls: seq(0, 0, 0, 0, 0.6, 0, 0, 0, 0, 0) });
   assert.equal(knight.rightHand.templateIndex, WEAPONS.Mace);

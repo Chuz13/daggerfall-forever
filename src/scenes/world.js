@@ -27579,7 +27579,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // stood on its pixel while the streamer holds it built: on the drawn ground, its colliders riding the pixel's floating
   // translation (one provider a pixel, as the streamed buckets'), drawn with the world and, translucent, after the water
   const _poiRides = new Map();
-  poiFeed = createPoiFeed({ base: () => serviceBase(appStorage()), cache: pagePoiCache() });
+  poiFeed = createPoiFeed({ base: () => (FORK_FLAGS.ENABLE_ONLINE_PLAY || params.has('online')) ? serviceBase(appStorage()) : null, cache: pagePoiCache() });
   poiFeed.start().catch((e) => console.warn('[poi] the kept feed', e?.message ?? e));
   poiHost = createPoiHost({
     renderer, feed: poiFeed, decodeImage: decodePoiImageSteps,   // AUDIT POI R8, R9: its readback a band a step, under the host's budget
@@ -36375,6 +36375,7 @@ const _grassEyeScratch = new Float32Array(3);
       hccTick(dt, now);   // AUDIT HCC H1: the runtime's LateUpdate indoors too - the hotkeys' "outdoors only", the settings, the switch
       townTalk.frame(dt);
       renderer.resolveFrame();   // AUDIT RETRO1 E5/C8: a frame that drew no screen quad (the enhanced skin, a sheathed weapon) is shown NOW, not at the next beginFrame
+    renderer.endUiRun?.();
       capturePendingScreenshot(canvas);   // SS1: a save armed from a modal mode still lands its shot
       deliverOwedShots();   // SHOT1: the PrintScreen shots owed to a drawn frame, read from this one (ui/screenshot.js)
       gateVeil?.frameDrawn();   // AUDIT WB D5: the step's fire holds shut on the frames the new place has drawn
@@ -37568,6 +37569,7 @@ const _grassEyeScratch = new Float32Array(3);
     spendRestrides();   // STREAM1: a promoted pixel's grid, one a frame, off the crossing's own frame
     const frameDwTerrainPass = () => {   // PERF-V8
     if (deepWaters) {
+      renderer.endUiRun?.();
       // DW-E1: StreamingWorld's terrain pass (OnUpdateTerrainsStart / End) is the stream's own busy spell here
       const _dwPass = !!(building || queue.length || inFlight.size);
       if (_dwPass !== _dwTerrainPass) { _dwTerrainPass = _dwPass; if (_dwPass) dwTerrainUpdateBegan(); else dwTerrainUpdateEnded(); }
@@ -39733,6 +39735,7 @@ const _grassEyeScratch = new Float32Array(3);
     framePace();
     townTalk.frame(dt);   // T3b: HUD lines + the talk overlay, above everything
     renderer.resolveFrame();   // AUDIT RETRO1 E5/C8: a frame that drew no screen quad (the enhanced skin, a sheathed weapon) is shown NOW, not at the next beginFrame
+    renderer.endUiRun?.();
     // SS1: the frame's LAST draw is behind us - deliver a pending save
     // screenshot while the buffer is still this task's to read
     // (preserveDrawingBuffer false clears it after compositing).

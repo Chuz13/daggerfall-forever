@@ -279,3 +279,43 @@ test('COH-W8: livingLogger records regional crisis transitions from setRegionCri
   assert.ok(dump2.eventsCount >= 1);
   assert.ok(dump2.events.some((e) => e.type === 'crisis_transition' && e.regionIndex === 6 && e.crisisType === CRISIS_TYPE.PLAGUE));
 });
+
+test('COH-W8-fix: RRI Barbarian keeps 2H weapon, PCAAO unarmed class enemy deals damage, questLens guards non-QBN messages, sessionLogger computes maxFaith & presets, makeEnemyEntity forwards allied', async () => {
+  const { quietTokens } = await import('../../../src/ui/quest/questLens.js');
+  const { makeEnemyEntity } = await import('../../../src/characters/enemy/enemyEntity.js');
+  const { pcaaoHandToHandAttackDamage } = await import('../../../src/combat/pcaao.js');
+  const { assignRriEnemyEquipment } = await import('../../../src/combat/rriEnemyEquipment.js');
+  const { MOBILE_TYPES } = await import('../../../src/characters/mobile/mobileTypes.js');
+  const { WEAPONS } = await import('../../../src/characters/weapons.js');
+  const { ENEMY_BASICS } = await import('../../../src/characters/enemy/enemyBasics.js');
+
+  // 1. RRI Barbarian keeps 2H Claymore when shield roll lands
+  const eq = assignRriEnemyEquipment(
+    { mobileType: MOBILE_TYPES.Barbarian, isClass: true, level: 10, careerIndex: 15, items: [] },
+    0,
+    10,
+    { player: { level: 10, gender: 'male', race: 'Breton' }, rolls: () => 0 },
+  );
+  assert.equal(eq.rightHand?.templateIndex, WEAPONS.Claymore);
+  assert.equal(eq.leftHand, null);
+
+  // 2. PCAAO unarmed class enemy rolls real H2H damage (> 0)
+  const clsFoe = { isPlayer: false, isClass: true, skills: new Array(35).fill(50), stats: { strength: 50, endurance: 50 } };
+  assert.ok(pcaaoHandToHandAttackDamage(clsFoe, { isPlayer: true }, 0, false, () => 0.5) > 0);
+
+  // 3. questLens.quietTokens guards non-QBN message without throwing
+  assert.equal(quietTokens({ id: undefined }), null);
+
+  // 4. sessionLogger reports real maxFaith > 0 and string presets
+  const snap = buildDiagnosticSnapshot('w8-fix-check');
+  assert.ok(snap.systems.apotheosis.maxFaith > 0);
+  assert.equal(typeof snap.systems.settingsSnapshot.difficultyPreset, 'string');
+  assert.equal(typeof snap.systems.settingsSnapshot.combatFeelPreset, 'string');
+
+  // 5. makeEnemyEntity forwards allied: true -> COMPANION_SPAWNED
+  clearTimeline();
+  makeEnemyEntity(MOBILE_TYPES.Knight, ENEMY_BASICS[MOBILE_TYPES.Knight], { name: 'Knight', speed: 50, hitPointsPerLevel: 8 }, 10, () => 0.5, { allied: true });
+  const evs = getRecentTimelineEvents(5);
+  assert.ok(evs.some((e) => e.event === 'COMPANION_SPAWNED'));
+  assert.ok(!evs.some((e) => e.event === 'ELITE_OR_ADVENTURER_SPAWNED'));
+});

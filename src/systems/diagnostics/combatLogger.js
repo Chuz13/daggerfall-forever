@@ -27,6 +27,9 @@ import { SKILLS } from '../skills.js';
 import { maxFatigue } from '../statMods.js';
 import { equipTableOf, EQUIP_SLOTS } from '../equip.js';
 import { worldMinutes } from '../worldTick.js';
+import { FEATURES, resolveControl } from '../features.js';
+import { difficultyPresetNow } from '../difficultyPresets.js';
+import { combatFeelPresetNow } from '../combatFeelPresets.js';
 
 const INACTIVITY_TIMEOUT_MS = 6000;
 const BLOCK_MATCH_WINDOW_MS = 500;
@@ -272,11 +275,24 @@ function buildConfigMatrix() {
     }
   }
 
+  const readFeatureValue = (id) => {
+    try {
+      const c = resolveControl(FEATURES.find((f) => f.id === id));
+      return c?.read ? c.read() : getPref(c?.key);
+    } catch {
+      return undefined;
+    }
+  };
+  let diffPreset = 'custom';
+  let feelPreset = 'custom';
+  try { diffPreset = difficultyPresetNow(readFeatureValue)?.id ?? 'custom'; } catch { /* ignore */ }
+  try { feelPreset = combatFeelPresetNow(readFeatureValue)?.id ?? 'custom'; } catch { /* ignore */ }
+
   return {
     gameplay: {
       difficulty: getPref('difficulty') ?? 'normal',
-      difficultyPreset: getPref('difficultyPreset') ?? null,
-      combatFeelPreset: getPref('combatFeelPreset') ?? null,
+      difficultyPreset: diffPreset,
+      combatFeelPreset: feelPreset,
       activeBlock: getPref('activeBlock') ?? null,
       tacticalSpellcasting: getPref('tacticalSpellcasting') ?? null,
       tacticalConsumables: Boolean(getPref('tacticalConsumables')),

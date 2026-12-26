@@ -24,6 +24,10 @@ import { auditRacialOverhaulState } from './racialAudit.js';
 import { maxFatigue } from '../statMods.js';
 import { esRelicDebugSnapshot } from '../esRelics/esRelics.js';
 import { isAscendedGod, isSupremeGod } from '../apotheosis/apotheosisLive.js';
+import { getFaithMax } from '../apotheosis/apotheosisStage2.js';
+import { FEATURES, resolveControl } from '../features.js';
+import { difficultyPresetNow } from '../difficultyPresets.js';
+import { combatFeelPresetNow } from '../combatFeelPresets.js';
 import { getAllCustomSkills } from '../skills.js';
 import { survivalOn } from '../survival/switch.js';
 import {
@@ -321,7 +325,7 @@ export function buildDiagnosticSnapshot(triggerReason = 'manual') {
       questStep: apo?.questStep ?? apo?.mainQuestStep ?? null,
       portfolio: apo?.portfolio ?? null,
       faith: apo?.faith ?? 0,
-      maxFaith: apo?.maxFaith ?? 0,
+      maxFaith: getFaithMax(p),
       apostasy: apo?.apostasy ?? 0,
       edictsCount: edicts.length,
       cultSitesCount: cultSites.length,
@@ -466,10 +470,22 @@ export function buildDiagnosticSnapshot(triggerReason = 'manual') {
     offlineMarket = null;
   }
 
+  const readFeatureValue = (id) => {
+    try {
+      const c = resolveControl(FEATURES.find((f) => f.id === id));
+      return c?.read ? c.read() : getPref(c?.key);
+    } catch {
+      return undefined;
+    }
+  };
+  let diffPreset = 'custom';
+  let feelPreset = 'custom';
+  try { diffPreset = difficultyPresetNow(readFeatureValue)?.id ?? 'custom'; } catch { /* ignore */ }
+  try { feelPreset = combatFeelPresetNow(readFeatureValue)?.id ?? 'custom'; } catch { /* ignore */ }
   // 17. Key Gameplay / Render / Morrowind Settings Snapshot
   const settingsSnapshot = {
-    difficultyPreset: getPref('difficultyPreset') ?? null,
-    combatFeelPreset: getPref('combatFeelPreset') ?? null,
+    difficultyPreset: diffPreset,
+    combatFeelPreset: feelPreset,
     activeBlock: getPref('activeBlock') ?? null,
     tacticalSpellcasting: getPref('tacticalSpellcasting') ?? null,
     tacticalConsumables: Boolean(getPref('tacticalConsumables')),

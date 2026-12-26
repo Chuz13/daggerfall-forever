@@ -41,9 +41,9 @@ import { MOBILE_TYPES } from '../characters/mobile/mobileTypes.js';
 import { DYE_COLORS } from '../characters/dyes.js';
 import { WEAPON_MATERIALS } from '../characters/weapons.js';
 import { ARMOR_MATERIAL as ARMOR_MATERIALS } from '../systems/armorMaterials.js';
-import { equipTableOf, getEquipSlot, wearLeavers, EQUIP_SLOTS } from '../systems/equip.js'; // AUDIT DEX E2: EquipItem's slot and what it takes off, one home
+import { equipTableOf, getEquipSlot, getItemHands, ITEM_HANDS, wearLeavers, EQUIP_SLOTS } from '../systems/equip.js'; // AUDIT DEX E2: EquipItem's slot and what it takes off, one home
 import { rollEnemyWeaponPoison } from '../systems/poisons.js'; // AUDIT DEX E3: ItemHelper's poison, rolled inside its arm
-import { MENS_PLAIN_ROBES, WOMENS_PLAIN_ROBES } from '../systems/createItem.js'; // MensClothing / WomensClothing.Plain_robes, one home
+import { MENS_PLAIN_ROBES, WOMENS_PLAIN_ROBES } from '../systems/createItemRows.js'; // MensClothing / WomensClothing.Plain_robes, zero-import leaf
 
 const M = MOBILE_TYPES;
 const W = WEAPONS_ENUM;
@@ -308,9 +308,12 @@ export function assignRriEnemyEquipment(
     case M.Warrior:
     case M.Rogue:
       if (variant === 0) {
-        add(mintWeapon(getCombatClassWeapon(cls, rolls), randomMaterial(itemLevel, rolls), rolls), true);
-        // Left hand shield?
-        if (dice100(chance, rolls())) add(mintArmor(randomShield(rolls), randomArmorMaterial(itemLevel, rolls)), true);
+        const primary = add(mintWeapon(getCombatClassWeapon(cls, rolls), randomMaterial(itemLevel, rolls), rolls), true);
+        const isTwoHanded = getItemHands(primary) === ITEM_HANDS.Both;
+        // Left hand shield? Never let a rolled shield unequip a freshly-minted two-handed primary weapon (e.g. Barbarian Claymore/Battle Axe/Warhammer).
+        if (dice100(chance, rolls())) {
+          if (!isTwoHanded) add(mintArmor(randomShield(rolls), randomArmorMaterial(itemLevel, rolls)), true);
+        }
         // left-hand weapon?
         else if (dice100(chance, rolls()))
           add(mintWeapon(secondaryWeapon(rolls), randomMaterial(itemLevel, rolls), rolls), read.equipsSecondary);
