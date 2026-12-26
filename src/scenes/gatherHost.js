@@ -350,6 +350,7 @@ export function createGatherHost(deps) {
   let clickHeld = false;      // CLICK-LIFT: the activation's button went down while an act played, and is not yet up
   let pointerAct = null, pointerOff = null;   // HERB-CURSOR: the act the mouse was last set for, and its release
   let standSpecs = undefined; // SEASONAL-EYE: the specs that change what stands, as the pixels were last stood
+  let prevOpen = book.state.open === true;
   let chipLeft = 0;
   let chipProfession = /** @type {string|null} */ (null);
   const _t = [0, 0, 0];
@@ -1264,6 +1265,11 @@ export function createGatherHost(deps) {
       // Seasonal Eye, the herbs out of season - stands the pixels again; the patches waited for the next state read or the
       // day's turn, and named another herb than the service rolled
       // MINE-PERKS: and Mining 100's Surveyor, whose veins on ground not witnessed stand their climate's whole table
+      const openNow = book.state.open === true;
+      if (openNow !== prevOpen) {
+        prevOpen = openNow;
+        restandAll();
+      }
       const eye = book.state.open === true ? `${specs('herbalism')[100] ?? ''}|${specs('mining')[100] ?? ''}` : standSpecs;
       if (eye !== standSpecs) { if (standSpecs !== undefined) restandAll(); standSpecs = eye; }
       if (bursts.length) stepBursts(dt);   // VEIN-CRACKS: the chunks fly, fall, lie and sink away - AUDIT GATHER-FEEL V2: shut or open (a vein's own answer can shut the professions: its chunks hung in the air, drawn, till the page went)

@@ -1085,7 +1085,7 @@ import { createTownSeatBook, parseSeatCommand, parseSiegeCommand } from '../net/
 import { seatArrivalLine, boardTithePct } from '../net/townSeatLaw.js';   // SEAT1a: the seat's arrival line; AUDIT SEATS-3 D3: a board's Tithe (SEAT-HALL's and CROWN-HALL's halls: scenes/seatHallHost.js)
 import { createSeatHallHost } from './seatHallHost.js';   // DOMAIN2 (HOST-SPLIT): a seat's halls and the guild's castle
 import { createOnlineHomes, moveArenaHomes, homeSceneName, homeTownBlocks, homeClaimLayout, checkpointLanded, HOME_RETRY_MS } from '../systems/online/onlineHomes.js';   // HOME1: the account service's homes, one town at a time; ARENA4b: the ones the arena displaced, moved; HOME-PRICE: a town's size; FIELD BUGS 2026-10-04d KNIGHT-HOUSE: a deed the realm gave, held
-import { createOfflineHomes, createOfflineDecor, isOfflineHouseOwned, allOfflineHomes, offlineHomesInRegion, inheritOfflineHome } from '../systems/offlineHomes.js';
+import { createOfflineHomes, createOfflineDecor, isOfflineHouseOwned, allOfflineHomes, offlineHomesInRegion, inheritOfflineHome, rescueOfflineHomeChests } from '../systems/offlineHomes.js';
 import { isOfflineHousingActive } from '../systems/uiPrefs.js';
 import { createHomesBoot } from './homesBootHost.js';   // KNIGHT-HOUSE's deed holds and ACCOUNT-HOMES' sweep, once a boot
 import { createTownPanelHost, panelTownOf, PANEL_TOWN_TYPES } from './townPanelHost.js';   // NOTICE-PANEL: the town panel under the compass - the boards' presses, in any settlement
@@ -2213,7 +2213,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     onHomes: () => { homesLearned(); legacyHost?.syncHouses?.(); },
     onWrote: () => { homesLearned(); legacyHost?.syncHouses?.(); },
   }) : null;
-  const activeHomes = onlineHomes || (isOfflineHousingActive() ? offlineHomes : null);
+  const activeHomes = onlineHomes || offlineHomes;
   const _offlineDecor = !homesApi ? createOfflineDecor() : null;
   /** LEGACY7 part five: ONLINE, THE LINE'S HOUSES ARE ITS MEMBERS' ONLINE HOMES (Legacy-Arc 10b) - ACCOUNT-HOMES
    *  (2026-10-06): a home is its account's, every member's, so they are the account's rows of /v1/homes/mine (its homes
@@ -2428,7 +2428,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // BOOT-TDZ (2026-11-05): made BEFORE carryHands and profBook - the offline professions book is built in the boot walk and
   // takes it; declared below them it read an uninitialised binding ("boot failed: Cannot access 'jo' before initialization").
   const saveSoon = createSaveSoon();
-  const carryOpts = (key) => ({ slowRot: key === 'food:meat' && profBook?.track('hunting')?.specs?.[100] === 'butcher', noRot: profBook?.track('cooking')?.specs?.[100] === 'provisioner' });
+  const carryOpts = (key) => ({ slowRot: key === 'food:meat' && profBook?.state?.open === true && profBook.track('hunting')?.specs?.[100] === 'butcher', noRot: profBook?.state?.open === true && profBook.track('cooking')?.specs?.[100] === 'provisioner' });
   const carryHands = {
     held: (key) => bagHeldOf(playerEntity, key, { counter: false }), heldAll: (key) => bagHeldOf(playerEntity, key),   // AUDIT TOWN-ECON 2 PRICE-2: a counter's pieces no service unit - a station's alone
     room: (key) => bagRoomFor(playerEntity, key),
@@ -2453,7 +2453,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   const profBook = params.has('online')
     ? createProfBook({ door: accountProf({ fetch: (u, i) => globalThis.fetch(u, i), storage: appStorage() }), storage: appStorage(),
       character: () => characterIdOf(playerEntity), now: () => Date.now() + _sharedOffsetMs, carry: carryHands, turnMs: dayTurnMs() })   // DAY-TURN: its day's reads turn at this page's moment past midnight
-    : (isOfflineProfessionsActive()
+    : (FORK_FLAGS.ENABLE_OFFLINE_PROFESSIONS
       ? createOfflineProfBook({
           playerEntity,
           carry: carryHands,
@@ -2479,7 +2479,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         const bank = playerEntity.bankAccounts[goldRegion(playerEntity.bankAccounts, region)] ?? null;   // EMPIRE-ACCOUNT
         return { gold: () => totalGoldAmount(playerEntity) + Math.max(0, bank?.accountGold ?? 0), pay: (n) => payUndoable(playerEntity, n, bank), credit: (n) => addGold(playerEntity, n), region: () => region };
       } })
-    : (isOfflineFirmamentActive() ? createOfflineFirmamentBook({ entity: playerEntity, wallet: () => {
+    : (FORK_FLAGS.ENABLE_OFFLINE_FIRMAMENT ? createOfflineFirmamentBook({ entity: playerEntity, wallet: () => {
         playerEntity.bankAccounts ??= createBankAccounts(BANK_REGION_COUNT);
         const region = _questRegionIndex() ?? 0;
         const bank = playerEntity.bankAccounts[goldRegion(playerEntity.bankAccounts, region)] ?? null;
@@ -12349,6 +12349,36 @@ export async function bootWorld(canvas, renderer, params, status) {
     }
   };
   addPrefListener(handleParleyOffRescue);
+  const handleOfflineToggleChanges = (k) => {
+    if (k === 'offlineProfessions') {
+      profBook?.refresh?.({ force: true })?.catch?.(() => {});
+    } else if (k === 'offlineFirmament' && !params.has('online')) {
+      setFirmamentOffline(isOfflineFirmamentActive());
+      firmBook?.refresh?.({ force: true })?.catch?.(() => {});
+      computeEntityMods(playerEntity);
+    } else if (k === 'offlineHousing' && !params.has('online')) {
+      const on = isOfflineHousingActive();
+      if (!on) _yardRows.length = 0;
+      if (_worldReady() && !on) {
+        if (modes?.inOfflineHome?.()) {
+          setPref('offlineHousing', true);
+          townTalk?.say?.(t('housing.offline.leaveFirst', 'Leave your home before disabling Player Housing (Offline).'));
+          return;
+        }
+        const res = rescueOfflineHomeChests(playerEntity);
+        if (res.rescuedCount > 0) {
+          townTalk?.say?.(t('housing.offline.chestsRescued', '{count} item(s) from your home chests were moved safely to your {dest}.', { count: res.rescuedCount, dest: res.toWagon ? 'wagon' : 'pack' }));
+        }
+      }
+      try { refreshHomeLooks(); } catch { /* safe */ }
+    } else if (k === 'offlineStarfall' && !params.has('online') && _worldReady() && getPref('offlineStarfall') === 'off') {
+      const qltfActive = [...(questBridge?.machine?.quests?.values?.() ?? [])].some((q) => /^QLTF0[1-4]$/i.test(String(q?.questName ?? '')) && !q.questComplete && !q.questTombstoned);
+      if (qltfActive) {
+        townTalk?.say?.(t('starfall.offline.pausedWarning', 'The fallen stars grow silent — Morwen\'s questline pauses while Starfall (Offline) is Off.'));
+      }
+    }
+  };
+  addPrefListener(handleOfflineToggleChanges);
 
   const _undeadMinionFoes = new Set();
 
@@ -14891,10 +14921,10 @@ export async function bootWorld(canvas, renderer, params, status) {
     look: { preview: (mapId, bk, look) => previewHomeLook(mapId, bk, look), season: () => season },   // HOME-LOOK
     heard: () => !homeLayoutsOnline || (_homeLayoutsApplied && !worldDataPacksMissing().length),   // WD3 (AUDIT WD3 R6, B1): the homes' towns' layouts, heard and standing
     now: () => Date.now(),
-  }) : (isOfflineHousingActive() && _offlineDecor && offlineHomes ? createHomeYards({
+  }) : (_offlineDecor && offlineHomes ? createHomeYards({
     api: _offlineDecor, homes: offlineHomes, built: () => built, translation: (px, py) => state.pixelTranslation(px, py),
     feet: () => (walkMode && playerSpawned ? player.feetAt() : null),
-    outside: () => _mode() === 'exterior' && playerSpawned && !player.riding,
+    outside: () => isOfflineHousingActive() && _mode() === 'exterior' && playerSpawned && !player.riding,
     eye: () => cam.pos,
     cull: (box) => yardCull(box),
     range: () => getPref('yardRange'),
@@ -36211,7 +36241,7 @@ const _grassEyeScratch = new Float32Array(3);
 
     // HOME-YARD: the yards in line, and the owner's decorator on their lot - above the modal gate, so a door walked
     // through stands it down (its own frame reads the mode)
-    yards?.frame({ dt, cam, overlayUp: !!townTalk.overlayActive });
+    if (yards && (onlineHomes || isOfflineHousingActive())) yards.frame({ dt, cam, overlayUp: !!townTalk.overlayActive });
     // AT2: AmbientTextMod.Update. ABOVE THE MODAL GATE, for the same
     // reason the holiday text is: it is a MonoBehaviour Update and DFU
     // does not suspend those when you walk through a door. One tick
@@ -38206,7 +38236,8 @@ const _grassEyeScratch = new Float32Array(3);
       // YARD-LIGHT: the yards' lamps - the town's own (homeYards.js yardLampOf: an outdoor lamp is the town's) - scene lights beside
       // the quays', never the player's extras; in the lanterns' hours and colour, each on the town's flicker at its slot (AUDIT
       // YARD-LIGHT L3: after the tick, as the street reads it) at its own reach, rows refilled in place (L4: PERF-LIGHTS' law)
-      if (yards) yardLampRows(yards.lamps(), _yardRows, worldLightAnimator.ranges, CITY_LIGHT_COLOR_F32, csaLit, lightingOn);   // CANDLE-DIM: a candle as a room's on the same lane
+      if (yards && (onlineHomes || isOfflineHousingActive())) yardLampRows(yards.lamps(), _yardRows, worldLightAnimator.ranges, CITY_LIGHT_COLOR_F32, csaLit, lightingOn);   // CANDLE-DIM: a candle as a room's on the same lane
+      else _yardRows.length = 0;
       // PERF-LIGHTS (2026-09-19): THE LANTERNS ARE A POOL, NOT A FRESH
       // LIST. This built an array and an object PER LANTERN every frame -
       // a town at night is hundreds of them, and the pixel translation
@@ -38293,7 +38324,7 @@ const _grassEyeScratch = new Float32Array(3);
     bountyFarms?.draw(renderer);   // BOUNTY-FARM: a held farm bounty's farmstead
     bountyForts?.draw(renderer);   // BOUNTY-FORT: a held fort bounty's fortification
     quays?.draw(renderer);   // QUAYS: the harbours' quays and the gangways to my ships made fast
-    yards?.draw(renderer);   // HOME-YARD: the pieces outside the town's homes, and the one being placed
+    if (yards && (onlineHomes || isOfflineHousingActive())) yards.draw(renderer);   // HOME-YARD: the pieces outside the town's homes, and the one being placed
     lefay?.draw(renderer);   // LEFAY1: the monuments
     merchantYards?.draw(renderer, yardCull);   // MERCHANT-YARDS: the yards' timber and the Wagon Yards' wagons on show; PERF-YARD (AUDIT 15): the street's view test
     poiHost?.draw(renderer, yardCull);   // POI-2: the approved POIs' opaque parts, by the street's view test
@@ -38684,7 +38715,7 @@ const _grassEyeScratch = new Float32Array(3);
     };
     frameWater();
     meterFor(renderer.gl)?.markCpu('flats');   // PERF-CPU: submitting the billboards - the draws themselves, from JS. ABOVE setFlatWind, not between it and the draw: WIND3 pins the two as ADJACENT, and the wind is part of this phase anyway.
-    yards?.drawDecals(renderer);   // HOME-YARD: the lot's marked edge while a piece is placed
+    if (yards && (onlineHomes || isOfflineHousingActive())) yards.drawDecals(renderer);   // HOME-YARD: the lot's marked edge while a piece is placed
     renderer.drawFoeTelegraphs?.(drawableBlows(tacticsNow(), walkMode && playerSpawned ? player.pos : cam.pos));   // TACT4: a foe's wind-up on the ground, under the bodies
     renderer.drawFoeTelegraphs?.(techniqueMarksNow());   // TECH1: and the player's own marks, after the foes' (bible/05-Combat/Weapon-Techniques.md)
     if (direnniSiege?.active) renderer.drawFoeTelegraphs?.(direnniSiege.getTelegraphDrawables());
@@ -39710,7 +39741,7 @@ const _grassEyeScratch = new Float32Array(3);
     // beginFrame: drawn amid the world pass, it left its camera and light in the mesh program for every world draw after
     // it (beginFrame alone uploads them) and resolved the lighting lane's image early, so the rest of the world drew with
     // no depth; and a shot taken after it held the picture. Each pass copies its rect out at once, so here costs nothing.
-    yards?.drawPreview();   // HOME-YARD: the decorator's panel, its pointed model turning in the preview box (and its tiles' models)
+    if (yards && (onlineHomes || isOfflineHousingActive())) yards.drawPreview();   // HOME-YARD: the decorator's panel, its pointed model turning in the preview box (and its tiles' models)
     shipPortraits.draw();   // MENU-ORDER: the shipmaster's cards' pictures, under his window
 
     if (shotMode) {

@@ -110,3 +110,62 @@ test('COH-W5a: foragingInstall professionToolLine follows offlineProfessions pre
     setForagingHost(null);
   }
 });
+
+import fs from 'node:fs';
+import {
+  inheritOfflineHome,
+  rescueOfflineHomeChests,
+  _resetForTests as resetOfflineHomes,
+} from '../../../src/systems/offlineHomes.js';
+
+test('COH-W5b: rescueOfflineHomeChests strips equipSlot, clears chests, and prefers wagonItems', () => {
+  resetOfflineHomes();
+  try {
+    inheritOfflineHome({
+      mapId: 12345,
+      buildingKey: 67890,
+      region: 17,
+      price: 5000,
+      chests: {
+        c1: [{ name: 'Iron Sword', templateIndex: 113, equipSlot: 0 }],
+        c2: [{ name: 'Ruby', templateIndex: 250 }],
+      },
+    });
+    const entityWithWagon = {
+      items: [{ name: 'Cart', group: 'Transportation', templateIndex: 1 }],
+      wagonItems: [],
+    };
+    const r1 = rescueOfflineHomeChests(entityWithWagon);
+    assert.deepEqual(r1, { rescuedCount: 2, toWagon: 2, toPack: 0 });
+    assert.equal(entityWithWagon.wagonItems.length, 2);
+    assert.equal('equipSlot' in entityWithWagon.wagonItems[0], false, 'stale equipSlot stripped');
+
+    // Second call rescues 0 (zero duplication on OFF -> ON)
+    const r2 = rescueOfflineHomeChests(entityWithWagon);
+    assert.deepEqual(r2, { rescuedCount: 0, toWagon: 0, toPack: 0 });
+
+    // Without wagon, rescues into items
+    inheritOfflineHome({
+      mapId: 12346,
+      buildingKey: 67891,
+      region: 17,
+      price: 5000,
+      chests: { c1: [{ name: 'Bread', templateIndex: 500 }] },
+    });
+    const noWagon = { items: [], wagonItems: [] };
+    const r3 = rescueOfflineHomeChests(noWagon);
+    assert.deepEqual(r3, { rescuedCount: 1, toWagon: 0, toPack: 1 });
+    assert.equal(noWagon.items.length, 1);
+  } finally {
+    resetOfflineHomes();
+  }
+});
+
+test('COH-W5b: gatherHost restands on open transition and world.js guards yardLampRows', () => {
+  const gh = fs.readFileSync('src/scenes/gatherHost.js', 'utf8');
+  assert.match(gh, /openNow !== prevOpen/);
+  const w = fs.readFileSync('src/scenes/world.js', 'utf8');
+  assert.match(w, /_yardRows\.length = 0/);
+  assert.match(w, /rescueOfflineHomeChests\(playerEntity\)/);
+  assert.match(w, /inOfflineHome\?\.\(\)/);
+});

@@ -419,7 +419,7 @@ import { hallPlaquePlan, PLAQUE_MODEL, PLAQUE_BARE_MODEL } from '../world/arena/
 import { bannerKeyOf } from './hallBanners.js';   // CROWN-HALL: the throne room's cloth, keyed as the street's
 import { HOME_ENTRIES, homePriceOk, homeOnlinePrice, rentCost, rentDaysLeft, HOME_PRICE_STEP, HOME_PRICE_MIN, HOME_PRICE_MAX } from '../net/homeLaw.js';   // HOME-PRICE: what a home costs online
 import { isOfflineHousingActive } from '../systems/uiPrefs.js';
-import { isOfflineHouseOwned } from '../systems/offlineHomes.js';
+import { isOfflineHouseOwned, offlineHomeStands } from '../systems/offlineHomes.js';
 import { getTempleCultDoorSubtitle, createSanctuaryInteriorEntry, spawnCultInteriorGuardians, reattachCultInteriorGuardians, isPlayerCultSiteOwned, interiorCultAltarTargets, interiorCultAltarHoverName, activateInteriorCultAltar } from './apotheosisCultHost.js';
 import { createMiniDungeonInteriorEntry, spawnMiniDungeonInteriorFoes, watchMiniDungeonInteriorFoes, mapMiniDungeonContainers } from './miniDungeons/miniDungeonInterior.js';
 import { getMiniLocationBlueprint } from '../systems/miniDungeons/miniDungeonCatalog.js';
@@ -14949,6 +14949,7 @@ let _lastInteriorNecroAlertMs = 0;
      *  a dungeon is loaded. THE FOUR HOSTS: this is the interior host's
      *  one seam, and both exterior hosts read it through here rather
      *  than reaching into the location themselves. */
+    inOfflineHome: () => mode === 'interior' && !online && Boolean(interiorBuilding && offlineHomeStands(homeTownOf(interiorBuilding), interiorBuilding.buildingKey)),
     insideContext() {
       return {
         insideBuilding: mode === 'interior',
