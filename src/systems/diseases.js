@@ -288,7 +288,7 @@ function incrementDailyDiseaseEffects(entry, sinks, rolls) {
   change('speed', data.SPD);
   change('luck', data.LUC);
   if (data.HEA && sinks.hurt) sinks.hurt(data.HEA * damageAmount);
-  if (data.FAT && sinks.drainFatigue) sinks.drainFatigue(data.FAT * damageAmount); // DecreaseFatigue WITHOUT the multiplier
+  if (data.FAT && sinks.drainFatigue) sinks.drainFatigue(data.FAT * damageAmount, { passive: true }); // DecreaseFatigue WITHOUT the multiplier
   if (data.SPL && sinks.drainMagicka) sinks.drainMagicka(data.SPL * damageAmount);
 }
 
@@ -365,7 +365,7 @@ export function inflictDisease(target, diseaseList, { rolls = Math.random, curre
  *  damage * 2 * 64), i.e. x64 STORED units unlike the disease FAT
  *  column. The 14-day collapse TODO is DFU's own, not ported. */
 export function fatigueDamage(target, damage, sinks) {
-  if (sinks?.drainFatigue) sinks.drainFatigue(damage * 2 * FATIGUE_MULTIPLIER);
+  if (sinks?.drainFatigue) sinks.drainFatigue(damage * 2 * FATIGUE_MULTIPLIER, { hostile: true });
 }
 
 /**

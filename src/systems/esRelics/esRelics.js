@@ -21,6 +21,7 @@ import { registerMagicRoundHook } from '../worldTick.js';
 import { playerInSunlight } from '../passiveSpecials.js';
 import { addLightSourceListener } from '../lightSource.js';
 import { registerBlockParryListener, activeBlockOn } from '../../combat/activeBlock.js';
+import { noteStaminaSpend, clearStaminaDelay } from '../../combat/combatStamina.js';
 import { playerDoor } from '../playerDoor.js';
 import { isNonDisguiseNecroSpell } from '../necromancy/necromanticSpells.js';
 import { cureAllPoisons, cureDiseasesInfectionsLast } from '../effects.js';
@@ -282,6 +283,7 @@ registerItemUseHandler(592, (item, _collection, /** @type {any} */ opts = {}) =>
     entity.magicka = entity.maxMagicka ?? entity.magicka;
   } else if (mode === 'fury') {
     restoreFatiguePoints(entity, 0, true);
+    clearStaminaDelay();
     state.buffs.phialFuryUntil = now + 10;
     computeEntityMods(entity);
   } else if (mode === 'ward') {
@@ -304,6 +306,7 @@ registerItemUseHandler(593, (_item, _collection, /** @type {any} */ opts = {}) =
   s.thirst = 0;
   s.exposure = 0;
   restoreFatiguePoints(entity, 20, false);
+  clearStaminaDelay();
   return {
     kind: 'text',
     text: t('esrelic.ewer.used', 'The Everflow Ewer quenches your thirst and cools the heat.'),
@@ -870,6 +873,7 @@ export function triggerSteamguardsParry(playerEntity, foeEntity = undefined) {
     targetFoe = live?.entity ?? null;
   }
   restoreFatiguePoints(playerEntity, 20, false);
+  clearStaminaDelay();
   const dealt = targetFoe ? applyRelicBonusDamage(targetFoe, 25) : 0;
   hudText(t('esrelic.rourken.parry', 'Rourken Steamguards: Steam Burst! (25 dmg, +20 Fatigue)'));
   return { ok: true, hitFoe: dealt > 0 || Boolean(targetFoe) };
@@ -885,7 +889,9 @@ registerPlayerDamageMod('esRelicsWave2', (entity, dmg) => {
   if (worn.has('esoteric-greaves')) {
     const mf = maxFatigue(entity);
     if (mf > 0 && (entity.fatigue ?? 0) > mf * 0.5) {
-      entity.fatigue = Math.max(0, (entity.fatigue ?? 0) - 10 * FATIGUE_MULTIPLIER);
+      const drain = 10 * FATIGUE_MULTIPLIER;
+      entity.fatigue = Math.max(0, (entity.fatigue ?? 0) - drain);
+      noteStaminaSpend(entity, drain, { inCombat: true, triggerWinded: false });
       out = Math.max(1, Math.round(out * 0.7));
       const nowMs = Date.now();
       if (nowMs - _lastEsotericToastMs >= 1500) {
@@ -916,7 +922,9 @@ registerPlayerStrikeListener('esRelicsWave1', (attacker, target, damage, weapon,
   const worn = wornEsRelicIds(attacker);
 
   if (esId === 'stendarrs-hammer') {
-    attacker.fatigue = Math.max(0, (attacker.fatigue ?? 0) - 15 * FATIGUE_MULTIPLIER);
+    const drain = 15 * FATIGUE_MULTIPLIER;
+    attacker.fatigue = Math.max(0, (attacker.fatigue ?? 0) - drain);
+    noteStaminaSpend(attacker, drain, { inCombat: true, triggerWinded: true });
   }
   if (damage > 0) {
     const mpLeech =

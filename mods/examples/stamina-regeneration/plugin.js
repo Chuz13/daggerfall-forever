@@ -35,6 +35,11 @@ export default function init(api) {
 
   api.events.on('secondTick', ({ dt = 1 } = {}) => {
     const vitals = api.player.getVitals();
+    if (vitals.combatStaminaActive) {
+      regenRemainder = 0;
+      api.ui.clearStatusChip?.('stamina_regen');
+      return;
+    }
     const effMax = vitals.effectiveMaxFatigue ?? vitals.maxFatigue;
     if (effMax <= 0 || vitals.fatigue >= effMax) {
       regenRemainder = 0;

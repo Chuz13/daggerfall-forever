@@ -13,6 +13,7 @@ import { setMidScreenText } from '../../ui/midScreenText.js';
 import { t } from '../textManager.js';
 import { hurtPlayer, surfacePlayer } from '../../characters/playerEntity.js';
 import { FATIGUE_MULTIPLIER, maxFatigue, liveStat } from '../statMods.js';
+import { isCombatStaminaActive, effectiveMaxFatigue as csEffectiveMaxFatigue } from '../../combat/combatStamina.js';
 import { lowerCondition } from '../equip.js';
 import { SPECIAL_ABILITY_BITS } from '../specialAdvantages.js';
 import { isActiveBlockRaised } from '../../combat/formulas.js';
@@ -769,11 +770,16 @@ export function createModApi(modId) {
         const maxHealth = _playerRef?.maxHealth ?? 100;
         const maxF = getPlayerMaxFatigue(_playerRef);
         const scale = maxF > 200 ? FATIGUE_MULTIPLIER : 1;
-        const borrowedRaw = Object.values(_playerRef?.survival?.borrowed ?? {}).reduce(
-          (acc, v) => acc + (Number(v) || 0),
-          0,
-        );
-        const rawEffectiveMaxFatigue = Math.max(0, maxF - borrowedRaw);
+        const csActive = isCombatStaminaActive();
+        const borrowedRaw = csActive
+          ? 0
+          : Object.values(_playerRef?.survival?.borrowed ?? {}).reduce(
+              (acc, v) => acc + (Number(v) || 0),
+              0,
+            );
+        const rawEffectiveMaxFatigue = csActive
+          ? csEffectiveMaxFatigue(_playerRef)
+          : Math.max(0, maxF - borrowedRaw);
         const effectiveMaxFatigue = Math.round(rawEffectiveMaxFatigue / scale);
         const fatigue = Math.round((_playerRef?.fatigue ?? 0) / scale);
         const maxFatigueDisplay = Math.round(maxF / scale);
@@ -788,6 +794,7 @@ export function createModApi(modId) {
           rawFatigue: _playerRef?.fatigue ?? 0,
           rawMaxFatigue: maxF,
           rawEffectiveMaxFatigue,
+          combatStaminaActive: csActive,
           magicka,
           maxMagicka,
         };

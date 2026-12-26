@@ -27,6 +27,7 @@ import { tickActiveEffects } from './effects.js';
 import { skillValue, tallyMovementSkill, SKILLS } from './skills.js';   // MOVE-REAL: the motion tallies' own door
 import { timeScale } from './timeScale.js';   // RPT1026-PROGRESS: a journey's acceleration, which trains at the real clock
 import { FATIGUE_LOSS, FATIGUE_DRAIN_SCALE, killIfAnyLiveStatZero } from './statMods.js';
+import { fatigueModeNow, isCombatStaminaActive, combatJumpCost, noteStaminaSpend } from '../combat/combatStamina.js';
 import { getModArmorFatigueScale } from './mods/modDataSync.js';
 import { emitModEvent } from './mods/modEventBus.js';
 import { setModApiContext } from './mods/modPluginApi.js';
@@ -885,9 +886,18 @@ function tickPlayerMinutesOnce({
   // fast travel trains nothing. Here a journey's run counts its REAL seconds and each jump 1/scale of a use, so a
   // journey trains as walking the same real minutes does; at x1 nothing changes. Port-Ledger A.
   const pace = Math.max(1, timeScale());
-  const effectiveDrainScale = FATIGUE_DRAIN_SCALE * getModArmorFatigueScale(entity);
+  const fMode = fatigueModeNow();
+  const csActive = fMode === 'combat' || fMode === 'light';
+  const modeDrainScale = fMode === 'classic' ? 1.0 : FATIGUE_DRAIN_SCALE;
+  const effectiveDrainScale = modeDrainScale * getModArmorFatigueScale(entity);
   if (activity.jumped) {
-    sinks.drainFatigue?.(Math.trunc(FATIGUE_LOSS.Jumping * fatigueMultiplier * effectiveDrainScale));   // BALANCE1: exertion's scale
+    if (csActive) {
+      const jCost = combatJumpCost(entity, fatigueMultiplier);
+      sinks.drainFatigue?.(jCost, { triggerWinded: false });
+      noteStaminaSpend(entity, jCost, { triggerWinded: false });
+    } else {
+      sinks.drainFatigue?.(Math.trunc(FATIGUE_LOSS.Jumping * fatigueMultiplier * effectiveDrainScale));   // BALANCE1: exertion's scale
+    }
     entity._jumpTallyAcc = (entity._jumpTallyAcc ?? 0) + 1 / pace;
     if (entity._jumpTallyAcc >= 1) { entity._jumpTallyAcc -= 1; tallyMovementSkill(entity, SKILLS.Jumping); }
   }
@@ -898,8 +908,14 @@ function tickPlayerMinutesOnce({
   // is billed twice. MOVE-REAL's odometer still weighs the tally past 100.
   // AUDIT CLIMB-ARC L13: a frame that began two moves (the motor's flag a list then) bills each
   for (const kind of [].concat(activity.parkoured || [])) {
-    const exertion = FATIGUE_LOSS.Jumping;   // priced as the jump it takes the place of
-    sinks.drainFatigue?.(Math.trunc(exertion * fatigueMultiplier * effectiveDrainScale));
+    if (csActive) {
+      const pCost = combatJumpCost(entity, fatigueMultiplier);
+      sinks.drainFatigue?.(pCost, { triggerWinded: false });
+      noteStaminaSpend(entity, pCost, { triggerWinded: false });
+    } else {
+      const exertion = FATIGUE_LOSS.Jumping;   // priced as the jump it takes the place of
+      sinks.drainFatigue?.(Math.trunc(exertion * fatigueMultiplier * effectiveDrainScale));
+    }
     tallyMovementSkill(entity, kind === 'vault' || kind === 'leap' ? SKILLS.Jumping : SKILLS.Climbing);   // CLIMB3: a leap is the Jumping skill's
   }
 
@@ -934,7 +950,7 @@ function tickPlayerMinutesOnce({
     // `standing` is the motor's IsStandingStill term (grounded, no move input - player/motor.js); the arms below still
     // price a climb and a swim, whose passed roll pays the walk (treading water is not standing on the ground).
     // Roleplay Realism's overload is its own round and keeps the mod's rule. A departure: Ledger A, FATIGUE-IDLE.
-    let loss = activity.standing && !activity.swimming ? 0 : FATIGUE_LOSS.Default;
+    let loss = (fMode !== 'classic' && activity.standing && !activity.swimming) ? 0 : FATIGUE_LOSS.Default;
     // AUDIT 26 F083: the CLIMBING arm heads DFU's band
     // (PlayerEntity.cs:405-408 - climbing, else running, else the
     // swimming arms; ClimbingFatigueLoss 22 at :110). The port tested
@@ -944,33 +960,13 @@ function tickPlayerMinutesOnce({
     else if (activity.running) loss = FATIGUE_LOSS.Running;
     else if (activity.swimming) {
       // AUDIT 21 F8: THE ARGONIAN EXEMPTION, and its short-circuit.
-      //     if (Race != Races.Argonian && Dice100.FailedRoll(...Swimming))
-      //         amount = (int)(SwimmingFatigueLoss * fatigueLossMultiplier);
-      // C#'s `&&` means an Argonian never pays the penalty AND never consumes
-      // the roll - the operand order is preserved here for the same reason
-      // the court's roll order was (AUDIT 21 F5): a roll drawn where DFU
-      // draws none shifts every later roll from the same generator.
-      //
-      // Without it, an Argonian with Swimming 20 paid 44 fatigue on ~80% of
-      // minutes instead of 11 - four times the drain, in the water, for the
-      // race built for it, ending in exhaustionOutcome's death arm in about a
-      // quarter of the time DFU allows. (P18 shipped this same line in
-      // the parallel Player lane the same day - two finders, one law.)
       if (entity.raceId !== RACES.Argonian
         && !dice100(skillValue(entity, SKILLS.Swimming), rolls())) loss = FATIGUE_LOSS.Swimming;
       tallyMovementSkill(entity, SKILLS.Swimming);  // the 20000 clamp is load-bearing; MOVE-REAL: past 100, treading water teaches nothing
     }
-    // S40 - PlayerEntity.cs:417-418, `if (!isResting) DecreaseFatigue`.
-    // The gate is on THIS drain only: the jumping one above is C#'s
-    // :427, outside the per-minute block and ungated, and the
-    // Swimming tally at :414 runs BEFORE the gate, so both stay where
-    // they are. Missing it cost 66 fatigue an hour through a rest -
-    // and a LOITER, which by DFU's own law calls no tickVitals, has
-    // nothing restoring it, so a long enough loiter drained the
-    // player to exhaustion. The dungeon host was accidentally exempt
-    // (its rest advance never routes through this tick); the three
-    // hosts S40 gave rest to were not.
-    if (!entity.isResting) sinks.drainFatigue?.(Math.trunc(loss * fatigueMultiplier * effectiveDrainScale));   // BALANCE1: exertion's scale
+    if (!entity.isResting && !isCombatStaminaActive()) {
+      sinks.drainFatigue?.(Math.trunc(loss * fatigueMultiplier * effectiveDrainScale));   // BALANCE1: exertion's scale
+    }
 
     // X11b - PlayerEntity.cs:420-421, the very next statement after
     // that fatigue drain and inside the same per-minute block:

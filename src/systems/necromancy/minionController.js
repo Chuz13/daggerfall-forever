@@ -18,6 +18,7 @@ import {
   releaseAllControlledUndeadFromCapacity,
 } from './undeadCapacity.js';
 import { liveStat } from '../statMods.js';
+import { getPref } from '../uiPrefs.js';
 import { NecroConfig } from './necroConfig.js';
 
 export const MINION_STANCES = Object.freeze({
@@ -366,8 +367,10 @@ export function checkMinionRebellion(playerEntity, minion, { rolls = Math.random
     playerEntity.stats?.Willpower ||
     50;
 
-  // Master is fully fit: leash holds firm
-  if (curFatigue > 0 && curMagicka > 0) return false;
+  // Master is fully fit: leash holds firm. In Combat Stamina mode, 0 combat stamina is routine and never breaks the leash.
+  const fMode = getPref('fatigueMode');
+  const csActive = fMode === undefined || fMode === 'combat' || fMode === 'light';
+  if (csActive ? curMagicka > 0 : (curFatigue > 0 && curMagicka > 0)) return false;
 
   // Exhaustion danger threshold
   const usedSlots = usedUndeadPoints();
