@@ -7653,7 +7653,7 @@ function ALL_SKILLS_AND_CUSTOM_MATCH(q) {
       for (const b of skillBooksForSkill(Number(id))) out.push(b.bookId);
     }
   }
-  for (const cid of ['dff:conjuration', 'dff:light_armor', 'dff:medium_armor', 'dff:heavy_armor', 'dff:chronomancy']) {
+  for (const cid of ['dff:conjuration', 'dff:light_armor', 'dff:medium_armor', 'dff:heavy_armor', 'dff:chronomancy', 'dff:alchemy']) {
     if (cid.includes(q)) {
       for (const b of skillBooksForSkill(cid)) out.push(b.bookId);
     }

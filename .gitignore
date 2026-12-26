@@ -48,6 +48,7 @@ ACD.EXE
 .claude/worktrees/
 .idea/
 .vscode/
+Reset_Antigravity_DFF.bat
 *.suo
 *.ntvs*
 *.njsproj

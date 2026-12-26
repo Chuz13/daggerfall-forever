@@ -83,7 +83,7 @@ function makePlayer(overrides = {}) {
   };
 }
 
-test('Skill Books catalog: covers all 35 classic + 5 CSF skills x 3 tiers, zero 112/113, zero low-byte collisions', () => {
+test('Skill Books catalog: covers all 35 classic + 6 CSF skills x 3 tiers, zero 112/113, zero low-byte collisions', () => {
   const expectedSkills = [
     ...Array.from({ length: SKILL_COUNT }, (_, i) => i),
     'dff:conjuration',
@@ -91,9 +91,10 @@ test('Skill Books catalog: covers all 35 classic + 5 CSF skills x 3 tiers, zero 
     'dff:medium_armor',
     'dff:heavy_armor',
     'dff:chronomancy',
+    'dff:alchemy',
   ];
-  assert.equal(Object.keys(SKILL_BOOK_SERIES).length, 40);
-  assert.equal(SKILL_BOOK_BY_ID.size, 120);
+  assert.equal(Object.keys(SKILL_BOOK_SERIES).length, 41);
+  assert.equal(SKILL_BOOK_BY_ID.size, 123);
 
   const seenIds = new Set();
   const classicLowBytes = new Set([...BOOK_ID_TITLES.keys()].map((id) => id & 0xff));

@@ -17,6 +17,7 @@ import {
 import { ARTIFACT_RECORDS } from '../item/itemLaw.js';
 import { GROUP_TEMPLATE_INDICES } from '../item/itemTemplates.js';
 import { SKILLS, SKILL_COUNT, realSkillValue } from '../skills.js';
+import { getAllCustomSkills } from '../skills/skillRegistry.js';
 import { pathOf } from '../arcanePaths.js';
 import { martialPathOf } from '../martialPaths.js';
 import { liveStat, maxFatigue, STAT_KEYS_ORDER } from '../statMods.js';
@@ -1166,7 +1167,8 @@ function countStatsAtOrAbove(entity, minVal = 100) {
 function highestSkillInList(entity, skillIds) {
   let best = 0;
   for (const id of skillIds) {
-    const val = Number(realSkillValue(entity, id) ?? entity?.skills?.[id] ?? 0);
+    const fallback = typeof id === 'string' ? entity?.customSkills?.[id]?.value : entity?.skills?.[id];
+    const val = Number(realSkillValue(entity, id) ?? fallback ?? 0);
     if (val > best) best = val;
   }
   return best;
@@ -1351,19 +1353,26 @@ export function evaluateFateWeight(entity) {
   const level = Math.max(1, Number(entity?.level ?? 1));
   const statsAt100 = countStatsAtOrAbove(entity, 100);
   const daedricSkill = Number(realSkillValue(entity, SKILLS.Daedric) ?? entity?.skills?.[SKILLS.Daedric] ?? 0);
+  const activeCustom = getAllCustomSkills({ activeOnly: true });
   const topMagic = highestSkillInList(entity, [
     SKILLS.Destruction, SKILLS.Restoration, SKILLS.Illusion,
     SKILLS.Alteration, SKILLS.Thaumaturgy, SKILLS.Mysticism,
+    ...activeCustom.filter((d) => d.isMagic || d.category === 'magic').map((d) => d.id),
   ]);
   const topMartial = highestSkillInList(entity, [
     SKILLS.ShortBlade, SKILLS.LongBlade, SKILLS.HandToHand,
     SKILLS.Axe, SKILLS.BluntWeapon, SKILLS.Archery, SKILLS.CriticalStrike,
+    ...activeCustom.filter((d) => d.category === 'combat' || d.category === 'armor' || d.isArmor).map((d) => d.id),
   ]);
   const topShadow = highestSkillInList(entity, [
     SKILLS.Backstabbing, SKILLS.Stealth, SKILLS.Pickpocket,
     SKILLS.Lockpicking, SKILLS.Dodging, SKILLS.CriticalStrike,
+    ...activeCustom.filter((d) => d.category === 'stealth').map((d) => d.id),
   ]);
-  const allSkillIds = Array.from({ length: SKILL_COUNT }, (_, id) => id);
+  const allSkillIds = [
+    ...Array.from({ length: SKILL_COUNT }, (_, id) => id),
+    ...activeCustom.map((d) => d.id),
+  ];
   const topAnySkill = highestSkillInList(entity, allSkillIds);
   const activeSpec = pathOf(entity) ?? martialPathOf(entity) ?? null;
   const maxHp = Math.max(0, Number(entity?.maxHealth ?? entity?.rawMaxHealth ?? 0));
@@ -1374,7 +1383,10 @@ export function evaluateFateWeight(entity) {
 
   const scan = scanInventoryArtifactsForApotheosis(entity);
   const topGuild = maxGuildRank(entity);
-  const topProf = maxProfessionRank(entity);
+  const topProf = Math.max(
+    maxProfessionRank(entity),
+    Math.trunc(Number(realSkillValue(entity, 'dff:alchemy') ?? entity?.customSkills?.['dff:alchemy']?.value ?? 0)),
+  );
   const discovered = countDiscoveryPlaces();
   const wealth = totalPlayerWealth(entity);
   const { homes, hasShip } = countPropertiesAndShips(entity);

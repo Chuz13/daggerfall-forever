@@ -74,7 +74,7 @@ const COMBAT_IDS = new Set([
 ]);
 const MAGIC_IDS = new Set([
   22, 23, 24, 25, 26, 27,
-  'dff:conjuration', 'dff:chronomancy',
+  'dff:conjuration', 'dff:chronomancy', 'dff:alchemy',
 ]);
 const SOCIAL_IDS = new Set([1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14]);
 
@@ -105,7 +105,7 @@ export function setMwSkillBookResolver(fn) {
 }
 
 /**
- * Custom UTF-8 skill manuals (IDs 430..505 -> low bytes 174..249).
+ * Custom UTF-8 skill manuals (IDs 430..508 -> low bytes 174..252).
  * Rendered via the LocalizedBook UTF-8 path so all 26 locales & punctuation render cleanly.
  * @type {ReadonlyMap<number, { title: string, author: string, price: number, body: string }>}
  */
@@ -186,6 +186,9 @@ export const SKILL_MANUAL_BOOKS = new Map([
   [503, { title: 'Sands of Akatosh: Chrono Primer', author: 'AdeptChronos', price: 590, body: 'Perceiving the subtle flow of temporal eddies and anchoring a single echo step.' }],
   [504, { title: 'Folded Hours: Temporal Treatise', author: 'Time-Scholar Selene', price: 1950, body: 'Dilating local time around foes while accelerating your own blade and cast cadence.' }],
   [505, { title: 'The Dragon Break Manuscript', author: 'Psijic Chronicler', price: 6400, body: 'Bending stasis, rewinding mortal wounds, and mastering the hourglass of Akatosh.' }],
+  [506, { title: 'Herbs & Alembics: An Alchemist Primer', author: 'Apothecary Lyra of Wayrest', price: 540, body: 'Clean mortars, crushed petals, and patient distillation separate a healing draught from bitter sludge. Taste only a pinch of any unfamiliar root.' }],
+  [507, { title: 'Distillation of Essences and Venoms', author: 'Master-Alchemist Sinderion', price: 1850, body: 'Pairing two reagents of matching resonance awakens hidden potencies; balancing a third stabilizes both elixir and blade-venom against rapid decay.' }],
+  [508, { title: 'The Grand Alembic: Opus of Purity', author: 'Arch-Apothecary Corvus', price: 5900, body: 'At true mastery, noxious side-effects are burned off in the retort, leaving pure restorative tinctures or concentrated venoms of unmatched clarity.' }],
 ]);
 
 /**
@@ -238,12 +241,13 @@ export const SKILL_BOOK_SERIES = Object.freeze({
   11: [486, 487, 488],  // Centaurian
   7:  [54, 489, 490],   // Dragonish
 
-  // Built-in CSF Skills (5)
+  // Built-in CSF Skills (6)
   'dff:conjuration':  [491, 492, 493],
   'dff:light_armor':  [494, 495, 496],
   'dff:medium_armor': [497, 498, 499],
   'dff:heavy_armor':  [500, 501, 502],
   'dff:chronomancy':  [503, 504, 505],
+  'dff:alchemy':      [506, 507, 508],
 });
 
 /** Reverse lookup: canonical bookId -> { bookId, skillId, tier, isLanguage, category } */

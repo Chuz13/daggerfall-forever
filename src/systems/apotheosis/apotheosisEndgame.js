@@ -936,6 +936,7 @@ export function forgeSovereignGodWeapon(entity, templateIndex, { nowMinutes = 0,
     minDamage: weaponMinDamage(spec.templateIndex),
     maxDamage: weaponMaxDamage(spec.templateIndex),
     quality: 4,
+    itemQuality: 4,
   }));
   if (!item) return { ok: false, reason: 'Could not build weapon template.' };
 
@@ -944,6 +945,9 @@ export function forgeSovereignGodWeapon(entity, templateIndex, { nowMinutes = 0,
   item.qlNamed = true;
   item.bound = true;
   item.weightInKg = 0;
+  item.rarity = 'gilded';
+  item.itemQuality = 4;
+  delete item.quality;
   item.apotheosisUnbreakable = true;
   item.apotheosisGodWeapon = true;
   item.maxCondition = Math.max(Number(item.maxCondition) || 1600, 99999);

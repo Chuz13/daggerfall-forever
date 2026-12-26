@@ -4,6 +4,7 @@
 // effects, and playerEntity consume god vitals and rebirth without ESM cycles.
 
 import { SKILLS, realSkillValue } from '../skills.js';
+import { getAllCustomSkills } from '../skills/skillRegistry.js';
 import { FATIGUE_MULTIPLIER, maxFatigue } from '../statMods.js';
 import { t } from '../textManager.js';
 
@@ -349,8 +350,17 @@ function topSkillsOver100OrMax(entity, candidates) {
  * if none exceed 100 in a category, falls back to the highest skill in that category.
  */
 export function computeShadowResistProfile(entity) {
-  const martialSkills = topSkillsOver100OrMax(entity, APOTHEOSIS_MARTIAL_SKILLS);
-  const magicSchools = topSkillsOver100OrMax(entity, APOTHEOSIS_MAGIC_SKILLS);
+  const activeCustom = getAllCustomSkills({ activeOnly: true });
+  const martialCandidates = [
+    ...APOTHEOSIS_MARTIAL_SKILLS,
+    ...activeCustom.filter((d) => d.category === 'combat').map((d) => d.id),
+  ];
+  const magicCandidates = [
+    ...APOTHEOSIS_MAGIC_SKILLS,
+    ...activeCustom.filter((d) => d.isMagic || d.category === 'magic').map((d) => d.id),
+  ];
+  const martialSkills = topSkillsOver100OrMax(entity, martialCandidates);
+  const magicSchools = topSkillsOver100OrMax(entity, magicCandidates);
   const allSkills = [...new Set([...martialSkills, ...magicSchools])];
   return {
     martialSkills,
@@ -370,10 +380,11 @@ export function isShadowResistedSkill(target, skillOrSchool) {
   if (!target?.shadowBoss || !Array.isArray(list) || !list.length || skillOrSchool == null) {
     return false;
   }
+  const isKey = (s) => Number.isInteger(s) || (typeof s === 'string' && s.length > 0);
   if (Array.isArray(skillOrSchool)) {
-    return skillOrSchool.some((s) => Number.isInteger(s) && list.includes(s));
+    return skillOrSchool.some((s) => isKey(s) && list.includes(s));
   }
-  return Number.isInteger(skillOrSchool) && list.includes(skillOrSchool);
+  return isKey(skillOrSchool) && list.includes(skillOrSchool);
 }
 
 /**

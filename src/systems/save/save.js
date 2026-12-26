@@ -998,6 +998,25 @@ export function repairItemLists(repairLists) {
     const n = repairLegacyItemQuality(list);
     if (n) console.info(`[save] ITEMS-QUALITY-MIG: migrated ${n} item(s) to itemQuality`);
   }
+  // W6 (#3b): migrate legacy Sovereign God Weapons to rarity: 'gilded' + itemQuality: 4
+  for (const list of repairLists) {
+    const n = repairSovereignGodWeapons(list);
+    if (n) console.info(`[save] GOD-WEAPON-MIG: migrated ${n} sovereign weapon(s) to gilded/itemQuality 4`);
+  }
+}
+
+function repairSovereignGodWeapons(list) {
+  if (!Array.isArray(list)) return 0;
+  let migrated = 0;
+  for (const it of list) {
+    if (!it || typeof it !== 'object' || it.apotheosisGodWeapon !== true) continue;
+    let changed = false;
+    if (it.rarity !== 'gilded') { it.rarity = 'gilded'; changed = true; }
+    if (it.itemQuality !== 4) { it.itemQuality = 4; changed = true; }
+    if (!it.provenance && it.quality !== undefined) { delete it.quality; changed = true; }
+    if (changed) migrated++;
+  }
+  return migrated;
 }
 
 function repairLegacyItemQuality(list) {
