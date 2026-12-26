@@ -28,6 +28,7 @@ import { FT, FORAGING_REFUSALS } from '../../src/systems/foraging/foragingLaw.js
 import { useItem, usableItem } from '../../src/systems/useItem.js';
 import * as qs from '../../src/systems/quickslots.js';
 import { useResultAction } from '../../src/ui/enhanced/enhancedInventory.js';
+import { getPref, setPref } from '../../src/systems/uiPrefs.js';
 import { registerPresenter } from '../../src/systems/notify.js';
 import { setModSetting, _resetModSettings } from '../../src/systems/modSettings.js';
 import { CLIMATES, LOCATION_TYPES } from '../../src/formats/mapsFile.js';
@@ -404,6 +405,8 @@ test('TOOL-USE: the open pack\'s Use - its window holds the world off - says the
 
 test('TOOL-USE keeps the lanes: offline, and online with the professions closed (a guest), the Wood-Axe is Foraging\'s 1:1 and the gathering host is never asked; online the Spade robs the grave, Foraging\'s alone', async () => {
   for (const o of [{ online: false, open: true }, { online: true, open: false }]) {
+    const prevOffProf = getPref('offlineProfessions');
+    if (!o.online) setPref('offlineProfessions', false);
     const s = await stage(o);
     try {
       s.face(s.nodes('tree')[0]);
@@ -417,7 +420,10 @@ test('TOOL-USE keeps the lanes: offline, and online with the professions closed 
       assert.equal(professionToolLine(FT.WoodAxe), null);
       setModSetting('foraging', 'Enabled', false);
       assert.equal(usableItem(s.tools[FT.WoodAxe]), false, `${JSON.stringify(o)}: the switch off, the tool is inert`);
-    } finally { s.done(); }
+    } finally {
+      s.done();
+      if (!o.online) setPref('offlineProfessions', prevOffProf);
+    }
   }
   const s = await stage({ world: { locationType: LOCATION_TYPES.Graveyard, inLocationRect: true } });
   try {

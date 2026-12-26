@@ -247,7 +247,7 @@ export const PROFESSION_TOOL_HOW = Object.freeze({
  *  Foraging's). */
 export function professionToolLine(templateIndex) {
   const how = PROFESSION_TOOL_HOW[templateIndex];
-  if (!how || !isOnlinePage() || _host?.professionsOpen?.() !== true) return null;
+  if (!how || (!isOnlinePage() && !isOfflineProfessionsActive()) || _host?.professionsOpen?.() !== true) return null;
   return how(_host.keyLabel?.('Interact') || 'E', _host.keyLabel?.('ActChoice') || 'the act choice key');
 }
 

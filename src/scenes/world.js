@@ -2579,7 +2579,7 @@ export async function bootWorld(canvas, renderer, params, status) {
    *  today's three as the service said them, warned of in the chat ten minutes ahead (a Motherlode Sense's thirty), the
    *  relay's Watch receipts kept for a strike, and a change of standing handed to the gathering host to stand its pixel
    *  again. Online, with the professions' book. */
-  const motherlodeDoor = profBook ? accountProf({ fetch: (u, i) => globalThis.fetch(u, i), storage: appStorage() }) : null;
+  const motherlodeDoor = params.has('online') && profBook ? accountProf({ fetch: (u, i) => globalThis.fetch(u, i), storage: appStorage() }) : null;
   const motherlodeBook = motherlodeDoor ? createMotherlodeBook({
     door: motherlodeDoor, character: () => characterIdOf(playerEntity), me: () => motherlodeDoor.account(),
     nowS: () => Math.floor((Date.now() + _sharedOffsetMs) / 1000),
