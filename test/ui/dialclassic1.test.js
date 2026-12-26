@@ -92,7 +92,7 @@ test('DIAL-PACK (Mac: "add the old Tab selector as optional to the overhaul opti
     assert.ok(css.includes(`${G} .px-dial .px-arm[data-grim-icon="${k}"] .px-c { width: calc(`) && css.includes(`background-image: var(--grim-${dialArtName(k)}, none);`), `${k}: the pack's painting, the base`);
     assert.ok(css.includes(`${G}:not([data-grim-dial="pack"]) .px-dial .px-arm[data-grim-icon="${k}"] .px-c { width: calc(var(--dial-classic-w-${k}, `), `${k}: Daggerfall's, off the pack's choice`);
   }
-  assert.match(src('src/ui/enhanced/enhancedMenu.js'), /card\.append\(choiceRow\('Tab dial', GRIMOIRE_DIALS, grimoireDial\(\), \(id\) => setGrimoireDial\(id\)\)\);/);
+  assert.match(src('src/ui/enhanced/enhancedMenu.js'), /card\.append\(choiceRow\(t\('grimoire\.opt\.dial', 'Tab dial'\), GRIMOIRE_DIALS, grimoireDial\(\), \(id\) => setGrimoireDial\(id\)\)\);/);
   assert.match(src('src/ui/grimoireDress.js'), /root\.dataset\.grimDial = grimoireDial\(\);/);
   _resetForTests();
 });
