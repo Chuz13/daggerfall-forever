@@ -2160,7 +2160,7 @@ function paintOptionsBody(body, { pause = false } = {}) {
         const activeItems = [];
         for (const item of matched) {
           if (isSettingItem(item) && !featureForControl('settings', item) && (tierOf(item) === 'stored' || tierOf(item) === 'unavailable')) {
-            foldedSearch.push(...itemNodes(item, { ...ctx, any: true }));
+            foldedSearch.push(...itemNodes(item, { ...ctx, pause: false, any: true }));
           } else {
             activeItems.push(item);
           }

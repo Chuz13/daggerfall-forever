@@ -279,6 +279,12 @@ test('COH-W7c: featureDependencyHint, updated settings copy, and lazy-skipped on
     assert.match(INSTEAD['Enhancements/EnhancedCombatAI'], /Enhanced AI/);
     assert.match(INSTEAD['Enhancements/EnhancedCombatAI'], /^[\x20-\x7E]+$/);
 
+    const menuSrc = readFileSync(new URL('../../../src/ui/enhanced/enhancedMenu.js', import.meta.url), 'utf8');
+    assert.ok(
+      menuSrc.includes('foldedSearch.push(...itemNodes(item, { ...ctx, pause: false, any: true }));'),
+      'paintOptionsBody must pass pause: false, any: true for foldedSearch so Pause -> Settings search shows stored/unavailable keys'
+    );
+
     const worldSrc = readFileSync(new URL('../../../src/scenes/world.js', import.meta.url), 'utf8');
     assert.ok(worldSrc.includes("arenaOnline = params.has('online') ? createArenaOnline("));
     assert.ok(worldSrc.includes("partyPing = params.has('online') ? createWorldPartyPing("));
