@@ -1,7 +1,7 @@
 // CHAT-POST (2026-10-27): A POSTED ITEM IN CHAT - coloured [Name] that opens the pack's own hover card.
 // One home for the panel (ui/chatPanel.js): the wire carries the record(s); the card is showItemHover's.
 import { showItemHover, hideItemHover, itemChatLabel } from './enhanced/enhancedInventory.js';
-import { rarityColour } from '../systems/loot/lootRarity.js';
+import { rarityColour, rarityOf } from '../systems/loot/lootRarity.js';
 import { validLootItem } from '../systems/loot/loot.js';
 import { isEquipped } from '../systems/equip.js';
 import { CHAT_ITEMS_MAX } from '../net/wire.js';
@@ -23,7 +23,11 @@ export function chatItemsOf(line) {
 export function chatItemLink(item, el) {
   const link = el('span', 'dfchat-item', `[${itemChatLabel(item)}]`);
   const colour = rarityColour(item);
-  if (colour) link.style.color = colour;
+  if (colour) {
+    link.style.color = colour;
+    const tier = rarityOf(item);
+    if (tier && tier !== 'common') link.dataset.grimRarity = tier;
+  }
   link.addEventListener('mouseenter', () => showItemHover(item, {}, link, 'shop'));
   link.addEventListener('mouseleave', () => hideItemHover());
   return link;
