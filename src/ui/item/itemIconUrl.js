@@ -22,13 +22,25 @@
 // entry its key outlived held the pixels and their PNG for the page's life
 import { itemIconMode, artifactModelsPrefOn } from '../../characters/npcBodies.js';
 import { mwArtifactKeyOf } from '../../formats/morrowind/mwArtifactMap.js';
+import { playerReplacementCount, hasPlayerReplacement } from '../../systems/textureReplacement.js';
+import { inventoryItemImage } from '../../systems/item/itemTemplates.js';
 
 const _iconUrls = new WeakMap();
 
-export function modelIconUrl(item, size, armMod) {
+export function modelIconUrl(item, size, armMod, identity = undefined) {
   const mode = itemIconMode();
   if (mode === 'off' || !armMod || typeof armMod.itemIcon !== 'function' || !item) return null;
   if ((item.esArtifact || item.artifact === true) && (!artifactModelsPrefOn() || !mwArtifactKeyOf(item))) return null;
+  if (playerReplacementCount() > 0) {
+    const rep = inventoryItemImage(item, identity);
+    if (
+      rep &&
+      (hasPlayerReplacement(rep.archive, rep.record, 0, rep.dye ?? null) ||
+        (rep.dye != null && hasPlayerReplacement(rep.archive, rep.record, 0, null)))
+    ) {
+      return null;
+    }
+  }
   let img = null;
   try {
     img = armMod.itemIcon(item, { size, mode });

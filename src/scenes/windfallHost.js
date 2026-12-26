@@ -11,6 +11,7 @@
 // `outside: false`, which is all the mod does there (WindEnvironmentEffects: the sources fade, the particles stop).
 
 import { audio as defaultAudio } from '../systems/audio.js';
+import { setWindfallAudioActive } from '../systems/wind/windAudio.js';
 import { modSettingsGeneration } from '../systems/modSettings.js';
 import { registerModSaveData } from '../systems/modSaveData.js';
 import { registerCommand, gateConsoleCommand } from '../systems/consoleCommands.js';
@@ -170,6 +171,7 @@ export function createWindfallHost({
     last = { wf, center, outside: !!f.outside };
     if (!wf.on) {
       // WindMod.Update's else: the strength and the gust 0, the presentation suppressed
+      setWindfallAudioActive(false);
       effects.suppress(dt, true);
       particles?.step(effects.flows, dt);
       return null;
@@ -197,6 +199,7 @@ export function createWindfallHost({
       dt,
       playerPos: center,
     });
+    setWindfallAudioActive(Boolean(f.outside && s.presentation.audioEnabled));
     if (f.outside) {
       if (s.presentation.audioEnabled) sound.load();
       loadPictures();
@@ -223,6 +226,7 @@ export function createWindfallHost({
         return tick(f);
       } catch (e) {
         broken = true;
+        setWindfallAudioActive(false);
         try {
           effects.suppress(1, true);
           sound.dispose();
@@ -257,6 +261,7 @@ export function createWindfallHost({
     command,
     /** EVERY ALLOCATION HAS AN OWNER: the particles' GL and the sources. */
     dispose() {
+      setWindfallAudioActive(false);
       particles?.dispose();
       sound.dispose();
     },

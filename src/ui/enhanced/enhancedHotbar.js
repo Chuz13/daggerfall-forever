@@ -1041,7 +1041,7 @@ function iconFor(s, i, item, entity, spellIcon = null, mwIcon = null, keyCache =
   };
   let pic = null;
   if (item) {
-    const mw = modelIconUrl(item, Math.round(fit.box * fit.dpr), fpArm);
+    const mw = modelIconUrl(item, Math.round(fit.box * fit.dpr), fpArm, entity ?? undefined);
     if (mw) pic = { src: mw, w: fit.box, h: fit.box, smooth: true };
     else {
       pic = image

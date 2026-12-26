@@ -2293,7 +2293,7 @@ function quickIcon(part, slot, item, name) {
   if (last[`${slot}Icon`] === key) return;
   last[`${slot}Icon`] = key;
   const image = item ? inventoryItemImage(item, liveEntity ?? undefined) : null;
-  const mw = item ? modelIconUrl(item, Math.round(box * dpr), fpArm) : null;
+  const mw = item ? modelIconUrl(item, Math.round(box * dpr), fpArm, liveEntity ?? undefined) : null;
   const pic = item
     ? (mw ? { src: mw, w: box, h: box, smooth: true }
       : (image ? requestFittedIcon(image.archive, image.record, { box, dpr, dye: image.dye, dyeTarget: image.dyeTarget, onReady: () => { last[`${slot}Icon`] = null; last.quick = null; } }) : null))

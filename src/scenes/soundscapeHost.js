@@ -169,7 +169,8 @@ export function createSoundscapeHost(deps) {
   const world = createWorldAir({ engine: deps.audio, rand: deps.rand });
   const score = createSeaScore();
   let songsMade = false,
-    held = false;
+    held = false,
+    silenced = false;
   // the way of a boat I ride (S4): her last place and her eased speed
   let rode = null,
     rodeAt = [0, 0, 0],
@@ -355,6 +356,7 @@ export function createSoundscapeHost(deps) {
     scoreFrame(now = Date.now()) {
       const want = score.want(sailing && enhancedSoundsOn() ? sailing : NOT_SAILING, now);
       if (want == null) {
+        silenced = false;
         if (held) {
           held = false;
           deps.music?.fadeOut?.();
@@ -367,8 +369,14 @@ export function createSoundscapeHost(deps) {
       }
       held = true;
       if (want === SEA_SCORE_SILENCE) {
-        if (deps.music?.current !== null) deps.music?.fadeOut?.();
-      } else deps.music?.playSong?.(want);
+        if (!silenced) {
+          silenced = true;
+          if (deps.music?.current !== null) deps.music?.fadeOut?.();
+        }
+      } else {
+        silenced = false;
+        deps.music?.playSong?.(want);
+      }
       return true;
     },
   };
