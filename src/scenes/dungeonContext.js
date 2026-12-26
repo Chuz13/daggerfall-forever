@@ -346,6 +346,7 @@ import { EnemySoundSource, acuteHearingMultiplier } from '../characters/enemy/en
 import { flashPlayerDamage, shakePlayerDamage } from '../ui/damageFlash.js';   // WB13d: the gate boss's elemental blows shake, unflashed
 import { knockedDown, playerStaggerLocked } from '../systems/blowEffects.js';   // TELL6e: knocked down, no swing
 import { isTacticalConsuming } from '../combat/tacticalConsume.js';
+import { noteStaminaSpend, isCombatStaminaActive } from '../combat/combatStamina.js';
 import { resetVitalsDetector } from '../ui/hud/hudVitals.js';   // BLOOD AUDIT 5: the load's detector reset   // AUDIT 24 (wave 39): ShowPlayerDamage
 import { activeMemberships } from '../systems/guild/guilds.js';   // F117
 import { avoidDeath, avoidDeathText } from '../systems/guild/guildServices.js';   // F117: Stendarr
@@ -3654,11 +3655,12 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
    *  enchantment. It has had one since E1 decoded ImprovesTalents. */
   const fatigueLossMultiplier = () => fatigueLossMultiplierFor(playerEntity);
   let _restFromBed = false;   // CSA-J (the audit): the rest press is a bed's - BedActivation's gate has no GiveOffer rung (RoleplayRealism.cs:487-525)
-  function drainFatigue(n) {
+  function drainFatigue(n, meta = null) {
     if (n <= 0) return;
     playerEntity.fatigue = clampFatigue(playerEntity, (playerEntity.fatigue ?? 0) - n);   // AUDIT C&C N5: SetFatigue's clamp, the ceiling too
+    noteStaminaSpend(playerEntity, n, meta);
     surfacePlayer();
-    if (playerEntity.fatigue <= 0 && playerEntity.health > 0 && !exhaustedShowing()) onExhausted();
+    if (playerEntity.fatigue <= 0 && playerEntity.health > 0 && !exhaustedShowing() && (!isCombatStaminaActive() || _activity.swimming)) onExhausted();
   }
   /** PlayerEntity's OnExhausted handler: no enemies nearby (a foe
    *  actively seeing the player, or one inside the classic spawn
@@ -3685,7 +3687,8 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // death screen, and never the hour of rest the other arm would raise mid-fight. The duel's own law (shared.js
     // drainFatigue, DUEL1 B3).
     const sandSpare = opts.playerSpare?.() ?? null;
-    if (sandSpare) { hurtEntity(playerEntity, playerEntity.health, { bypassShield: true, ...sandSpare }); playerEntity.fatigue = Math.max(playerEntity.fatigue ?? 0, 1); surfacePlayer(); return; }   // a breath of fatigue, as the duel leaves: the collapse is said once, not every frame   if (foeDeps?.playerBoutOf?.()) { playerEntity.fatigue = Math.max(playerEntity.fatigue ?? 0, 1); surfacePlayer(); return; }   // AUDIT ARENA-LADDER 2: in my bout before its fight or after it (no spare yet) - a breath, never an hour of rest in the Herald's call
+    if (sandSpare) { hurtEntity(playerEntity, playerEntity.health, { bypassShield: true, ...sandSpare }); playerEntity.fatigue = Math.max(playerEntity.fatigue ?? 0, 1); surfacePlayer(); return; }   // a breath of fatigue, as the duel leaves: the collapse is said once, not every frame
+    if (foeDeps?.playerBoutOf?.()) { playerEntity.fatigue = Math.max(playerEntity.fatigue ?? 0, 1); surfacePlayer(); return; }   // AUDIT ARENA-LADDER 2: in my bout before its fight or after it (no spare yet) - a breath, never an hour of rest in the Herald's call
     // SPENT-ASHORE (rest.js): on dry feet with foes about a share of the health and a line - no box, no death heard (the
     // sand's fall, above, is asked first: a bout keeps its own law)
     if (out.kind === 'spent') { hudText.add(out.line); hurtEntity(playerEntity, out.damage, { bypassShield: true }); surfacePlayer(); return; }
@@ -8314,7 +8317,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
           // fatigue whatever it hits, and a BOW always takes the tally
           // arm (`!hitEnemy && WeaponType != Bow` is false for a bow),
           // so Archery AND CriticalStrike count a use per loose.
-          drainFatigue(swingFatigueCost(playerWeapon.weapon, playerEntity));
+          if (!playerWeapon.techniqueBlow) drainFatigue(swingFatigueCost(playerWeapon.weapon, playerEntity, { offHand: !!playerWeapon.offStrike }));
           tallySwingSkills(playerEntity, playerWeapon.weapon, playerWeapon.blowWeight);
           continue;
         }
@@ -8323,7 +8326,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         // when the swing connected. swingWeaponFatigueLoss (11) was
         // ported as a constant and applied by nobody, and
         // CriticalStrike was tallied nowhere in the port at all.
-        drainFatigue(swingFatigueCost(playerWeapon.weapon, playerEntity));
+        if (!playerWeapon.techniqueBlow) drainFatigue(swingFatigueCost(playerWeapon.weapon, playerEntity, { offHand: !!playerWeapon.offStrike }));
         if (hitEnemy) tallySwingSkills(playerEntity, playerWeapon.weapon, playerWeapon.blowWeight);
         // AUDIT 23 (C9) - WeaponManager.cs:423-424: the swing sound
         // fires at the HIT FRAME of a swing that hit no enemy (never
@@ -10346,7 +10349,8 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // waterWalking flag lands its swimmer).
     playerLevitating: () => hasActiveEffect(playerEntity, 'levitate') && !levitateWarded() || staffFly(),   // STAFF1: /fly; AUDIT SD V (L1): the ward holds here too - the Hour is drawn by this arm, and SD7b's ward reached the street's flags alone, so a Levitate lifted a body over the Steps
     playerWaterWalking: () => isEntityWaterWalking(playerEntity),   // CSA-I: IsWaterWalking, either effect
-    drainPlayerFatigue: (n) => drainFatigue(n),   // CSA-J (the audit): PlayerEntity.DecreaseFatigue underground - the dungeon's own collapse
+    drainPlayerFatigue: (n, meta = null) => drainFatigue(n, meta),   // CSA-J (the audit): PlayerEntity.DecreaseFatigue underground - the dungeon's own collapse
+    onSwimExhausted: () => { if (_activity.swimming && playerEntity.fatigue <= 0 && playerEntity.health > 0 && !exhaustedShowing()) onExhausted(); },
     playerParalyzed: () => entityIsParalyzed(playerEntity),   // S19 gates + the S22 FreeAction fold
 
     // P11: per-frame activity feed - the splash on the swim edge, the

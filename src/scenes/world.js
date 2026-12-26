@@ -42,7 +42,8 @@ import { revenantToReturn, revenantSpawnOptions, revenantPresence, takeRevenantN
 import { endPlayerFights, playerHarmMark, playerHarmedWithin } from '../systems/harmMark.js';   // RVN10 (bible/12-Enhanced-AI/Feud-Arc.md 21.2): a respawn's jump is no flight
 import { isTacticalConsuming, stepTacticalConsume, resetTacticalConsume, TACTICAL_CONSUME_HARM_TAIL_MS } from '../combat/tacticalConsume.js';
 import { setTacticalCastHoldReaders, resetTacticalCast } from '../combat/tacticalCast.js';
-import { resetActiveBlock } from '../combat/activeBlock.js';
+import { resetActiveBlock, isPlayerBlocking } from '../combat/activeBlock.js';
+import { stepCombatStamina, noteStaminaSpend, resetCombatStamina, isCombatStaminaActive } from '../combat/combatStamina.js';
 import { closeDebugConsole } from '../ui/debugConsole.js';
 import { DEVOTED } from '../systems/revenant/revenantFeud.js';   // RVN11 (Feud-Arc.md 22.1): a Devoted one's wait between warnings
 import { SKY_CLEAR } from '../render/renderer.js'; import { centreFromFeet } from '../characters/enemy/enemyAnchor.js';   // REVIEW 2026-09-05: one line, so the cites below it hold
@@ -7559,11 +7560,12 @@ export async function bootWorld(canvas, renderer, params, status) {
       }
     } finally { _inExhaustion = false; }
   }
-  const drainExteriorFatigue = (n) => {
+  const drainExteriorFatigue = (n, meta = null) => {
     if (n <= 0) return;
     playerEntity.fatigue = clampFatigue(playerEntity, (playerEntity.fatigue ?? 0) - n);   // AUDIT C&C N5: SetFatigue's clamp, the ceiling too
+    noteStaminaSpend(playerEntity, n, meta);
     surfacePlayer();
-    if (playerEntity.fatigue <= 0 && playerEntity.health > 0) onExhaustedExterior();
+    if (playerEntity.fatigue <= 0 && playerEntity.health > 0 && (!isCombatStaminaActive() || !!player.isPlayerSwimming)) onExhaustedExterior();
   };
   // SURV7 - THE SURVIVAL ENV: where the player stands, for the minute
   // law (survival/env.js survivalFeed builds the body's half from the
@@ -7707,7 +7709,7 @@ export async function bootWorld(canvas, renderer, params, status) {
 
   setForceDeathHook(forcePlayerDeath);
   setCorpseClockReader(() => Math.floor(worldMinutes()));
-  registerPlayerRestoreHook(() => { resetTacticalConsume(); resetTacticalCast(); resetActiveBlock(); _resetWeaponPoisonForTests(); });
+  registerPlayerRestoreHook(() => { resetTacticalConsume(); resetTacticalCast(); resetActiveBlock(); resetCombatStamina(); _resetWeaponPoisonForTests(); });
 
   let _lichRespawning = false;
   setLichReconstitutionBlockedHook((entity) => {
@@ -37190,6 +37192,23 @@ const _grassEyeScratch = new Float32Array(3);
         if (_driverSeat && player.transportMode === TRANSPORT_MODES.Cart && !(townTalk.overlay instanceof DeathScreen)) cam.pos = [_driverSeat.feet[0], _driverSeat.feet[1] + SEATED_EYE_HEIGHT, _driverSeat.feet[2]];   // WAGONS3: on my bench (last frame's seat until the wagon steps) - the picks below aim from the eye on the screen
         staffFollow.eye(player, cam);   // STAFF-PANEL5-FOLLOW: a follow's camera - the target's eyes and their facing
         stepCombatTime(dt, { paused: _overlayHeld || _seasonHeld });
+        stepCombatStamina(dt, {
+          entity: playerEntity,
+          paused: _overlayHeld || _seasonHeld || !!playerEntity.isResting || !!playerEntity.isLoitering,
+          inCombat: areEnemiesNearby(exteriorFoePool()) || duelEnemyNear() || playerHarmedWithin(TACTICAL_CONSUME_HARM_TAIL_MS),
+          blocking: isPlayerBlocking(),
+          sprinting: !!player.isRunning && !player.riding && !player.isStandingStill,
+          standing: !!player.isStandingStill,
+          climbing: !!player.climb?.isClimbing,
+          swimming: !!player.isPlayerSwimming,
+          waterWalking: !!isEntityWaterWalking(playerEntity),
+          riding: !!player.riding,
+          rowing: !!csaRuntime?.isRowing?.(),
+          isWerewolf: playerEntity.racialOverride === 'werewolf' || playerEntity.racialOverride === 'wereboar',
+          timeScale: worldTimeScale(),
+          nowMin: minuteNow(),
+          onSwimExhausted: () => onExhaustedExterior(),
+        });
         stepTacticalConsume(dt, {
           paused: _overlayHeld || _seasonHeld,
           entity: playerEntity,
@@ -39393,15 +39412,15 @@ const _grassEyeScratch = new Float32Array(3);
           if (spendAmmoFor(playerEntity.items, weaponRig.playerWeapon.weapon, shot)) {
             // AUDIT 23 (C14): the swing fatigue + the FULL bow tally
             // arm (Archery AND CriticalStrike) - see exterior.js.
-            drainExteriorFatigue(swingFatigueCost(weaponRig.playerWeapon.weapon, playerEntity));
+            drainExteriorFatigue(swingFatigueCost(weaponRig.playerWeapon.weapon, playerEntity, { offHand: !!weaponRig.playerWeapon.offStrike }));
             tallySwingSkills(playerEntity, weaponRig.playerWeapon.weapon, weaponRig.playerWeapon.blowWeight);   // AUDIT PISTOLET A2: an off-hand shot counts as its blow weighs, as the other two hosts count it (THE FOUR HOSTS RULE)
             const fwd = [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)];
             arrows.fire(cam.pos, fwd, { fromPlayer: true, weapon: weaponRig.playerWeapon.weapon, muzzle: weaponRig.thunderlockMuzzle(fieldOfView()), summoned: shot.summoned }); weaponRig.noteShot?.(weaponRig.playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // #64: LastBowUsed rides the shaft - the impact prices off it   // ROAD-H H1c: ArrowFlight.fire applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
           }
           continue;
         }
-        // C14: the melee swing's fatigue, unconditional.
-        drainExteriorFatigue(swingFatigueCost(weaponRig.playerWeapon.weapon, playerEntity));
+        // C14: the melee swing's fatigue, unconditional (skipped if a Weapon Technique already paid its cost).
+        if (!weaponRig.playerWeapon.techniqueBlow) drainExteriorFatigue(swingFatigueCost(weaponRig.playerWeapon.weapon, playerEntity, { offHand: !!weaponRig.playerWeapon.offStrike }));
         // G1: melee swings resolve against live guards. G4: no guard
         // hit -> WANDERING townsfolk (civilian one-hit Murder +
         // response; wandering guard NPC -> Assault + conversion with
