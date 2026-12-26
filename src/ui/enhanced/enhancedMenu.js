@@ -211,6 +211,7 @@ import { wayBackQuestLine } from '../../systems/guild/guildServiceFlow.js';   //
 import { activeMemberships, guildOfFaction } from '../../systems/guild/guilds.js';   // WAY-BACK: the book the join reads, and GetGuild(factionId)
 import { resolveVariantGuild } from '../../systems/guild/guildVariants.js';   // WAY-BACK: ...a temple's or an order's
 import { playerEntity } from '../../characters/playerEntity.js';
+import { hasActiveBankLoan } from '../../systems/banking.js';
 // PX6: the Stats page's skill labels - the one home (systems/skills.js).
 import { SKILLS, SKILL_NAMES, skillName, displaySkillName, isSkillActive } from '../../systems/skills.js';
 import { getAllPerks, getUnlockedPerks } from '../../systems/perks/perkRegistry.js';
@@ -3580,7 +3581,19 @@ function portRowsGame({ pause = false } = {}) {
   rows.push(prefRow('offlineHousing', t('features.offlineHousing.title', 'Player Housing (Offline)'),
     t('features.offlineHousing.note', 'Buy and sell homes at the front door across all towns and hamlets, as in online DFO. Off restores classic bank housing.')));
   rows.push(prefRow('unifiedBank', t('features.unifiedBank.title', 'Unified Bank'),
-    t('features.unifiedBank.note', 'Access your deposited gold and bank accounts across all regional bank branches in Tamriel.')));
+    t('features.unifiedBank.note', 'Access your deposited gold and bank accounts across all regional bank branches in Tamriel.'), {
+      onChange: (on) => {
+        if (!on && hasActiveBankLoan(playerEntity)) {
+          setPref('unifiedBank', true);
+          ask(
+            t('features.unifiedBank.title', 'Unified Bank'),
+            t('banking.unified.repayLoansFirst', 'Repay your active bank loans before disabling Unified Bank.'),
+            t('menu.sheet.close', 'Close'),
+            () => {},
+          );
+        }
+      },
+    }));
   rows.push(prefRow('city247', t('features.city247.title', '24/7 City Infrastructure'),
     t('features.city247.note', 'Keeps city gates, shops, guild halls, banks, and libraries open at all hours.')));
 

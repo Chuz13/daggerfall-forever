@@ -527,7 +527,7 @@ export function mountNoticeBoard(host, deps) {
   const linesOf = () => (lineOffers === undefined ? (lineOffers = deps.questlines?.() ?? null) : lineOffers);
   let chapterGuideOpen = null; // PLAIN-UI: How chapters work unfolded - null until the reader folds or unfolds it
   const work = deps.work ?? null;
-  const workShown = () => !!work && work.book?.state?.open === true;
+  const workShown = () => !!work && (work.book?.state?.open === true || Boolean(work.setFocus || work.commissions || work.openRecords));
   // BOARD-SIFT: the Work tab's filter and order - the professions book's for the session, so a reopened board keeps them
   const sift = work?.book?.state ? (work.book.state.workSift ??= freshSift()) : freshSift();
   // PROF5: the Market tab - its own state and views, the window's one-at-a-time door and its status line

@@ -13,6 +13,7 @@
 import { gateHash } from '../net/gate/gateLaw.js';
 import { REGION_NAMES } from '../formats/mapsTables.js';
 import { getPref } from './uiPrefs.js';
+import { getActiveCrises } from './living/regionState.js';
 import {
   STRENGTH_START,
   STRENGTH_MIN,
@@ -224,16 +225,22 @@ export function npcWeeklyMerit(faction, region, week) {
   const h = gateHash(NPC_MERIT_SALT, week, faction, region);
   const bucket = h % 100;
   const jitter = (h >>> 8) % 100;
+  let base;
   if (bucket < 30) {
     // Quiet week: 0..40 Merit (chapters can slip downward if unsupported)
-    return Math.floor((jitter / 100) * 41);
-  }
-  if (bucket < 80) {
+    base = Math.floor((jitter / 100) * 41);
+  } else if (bucket < 80) {
     // Steady week: 60..120 Merit
-    return 60 + Math.floor((jitter / 100) * 61);
+    base = 60 + Math.floor((jitter / 100) * 61);
+  } else {
+    // Surge week: 130..210 Merit
+    base = 130 + Math.floor((jitter / 100) * 81);
   }
-  // Surge week: 130..210 Merit
-  return 130 + Math.floor((jitter / 100) * 81);
+  const crises = getActiveCrises(region);
+  if (Array.isArray(crises) && crises.length > 0) {
+    return Math.round(base * 0.85);
+  }
+  return base;
 }
 
 /**

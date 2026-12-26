@@ -169,3 +169,88 @@ test('COH-W5b: gatherHost restands on open transition and world.js guards yardLa
   assert.match(w, /rescueOfflineHomeChests\(playerEntity\)/);
   assert.match(w, /inOfflineHome\?\.\(\)/);
 });
+
+import { isOfflineChaptersActive, OFFLINE_SUPPLIER_STOCK } from '../../../src/systems/offlineChapters.js';
+import { isOfflineMarketActive } from '../../../src/systems/offlineMarket/offlineMarketConfig.js';
+import {
+  offlineMarketBuyerMultiplier,
+  offlineMarketEffectivePrice,
+} from '../../../src/systems/offlineMarket/offlineMarketPricing.js';
+import { npcWeeklyMerit } from '../../../src/systems/offlineChapterSim.js';
+import { getRegionState, setRegionCrisis, CRISIS_TYPE, CRISIS_PHASE } from '../../../src/systems/living/regionState.js';
+import { decorStationFee, DECOR_STATION_FEES } from '../../../src/net/decorLaw.js';
+import { decorDraftGold } from '../../../src/systems/decor/decorDraft.js';
+import { stationsOffered } from '../../../src/ui/decorPanel.js';
+import { getAlchemySkillContext, awardAlchemyProgression } from '../../../src/systems/alchemy/alchemyEngine.js';
+import { ALCHEMY_SKILL } from '../../../src/systems/skills/builtinAlchemy.js';
+import { hasActiveBankLoan } from '../../../src/systems/banking.js';
+
+test('COH-W5c: offlineChapters and offlineMarket stay active when offlineProfessions is off; OFFLINE_SUPPLIER_STOCK includes furnisher', () => {
+  const prevProf = getPref('offlineProfessions');
+  const prevChap = getPref('offlineChapters');
+  const prevMkt = getPref('offlineMarket');
+  try {
+    setPref('offlineProfessions', false);
+    setPref('offlineChapters', true);
+    setPref('offlineMarket', 'standard');
+    assert.equal(isOfflineChaptersActive(), true);
+    assert.equal(isOfflineMarketActive(), true);
+    assert.ok(OFFLINE_SUPPLIER_STOCK.some((s) => s.counter === 'furnisher'));
+  } finally {
+    setPref('offlineProfessions', prevProf);
+    setPref('offlineChapters', prevChap);
+    setPref('offlineMarket', prevMkt);
+  }
+});
+
+test('COH-W5c: alchemy falls back to CSF when alchemyProgression=professions and offlineProfessions=false', () => {
+  const prevMode = getPref('alchemyProgression');
+  const prevProf = getPref('offlineProfessions');
+  try {
+    setPref('alchemyProgression', 'professions');
+    setPref('offlineProfessions', false);
+    const e = { customSkills: { [ALCHEMY_SKILL]: { value: 40, uses: 0 } }, stats: { intelligence: 50 } };
+    const ctx = getAlchemySkillContext(e);
+    assert.equal(ctx.source, 'csf-fallback');
+    assert.equal(ctx.brewRank, 40);
+    awardAlchemyProgression(e, { action: 'brew', atStation: true });
+    assert.ok(e.customSkills[ALCHEMY_SKILL].uses > 0);
+  } finally {
+    setPref('alchemyProgression', prevMode);
+    setPref('offlineProfessions', prevProf);
+  }
+});
+
+test('COH-W5c: offlineMarketBuyerMultiplier clamps [0.75, 2.0] and enforces price floors', () => {
+  const neutral = { isPlayer: true, stats: {} };
+  const m = offlineMarketBuyerMultiplier(neutral);
+  assert.ok(m >= 0.75 && m <= 2.0);
+  assert.equal(offlineMarketEffectivePrice({ kind: 'material', price: 1 }, neutral), 15);
+  assert.equal(offlineMarketEffectivePrice({ kind: 'good', price: 10 }, neutral), 50);
+  assert.equal(hasActiveBankLoan({ bankAccounts: [{ loanTotal: 0 }] }), false);
+  assert.equal(hasActiveBankLoan({ bankAccounts: [{ loanTotal: 500 }] }), true);
+});
+
+test('COH-W5c: npcWeeklyMerit scales 0.85 during active regionState crisis', () => {
+  const reg = 17;
+  const st = getRegionState(reg);
+  try {
+    if (st) { st.crises = {}; st.crisis = CRISIS_TYPE.PEACE; st.phase = CRISIS_PHASE.NONE; }
+    const calm = npcWeeklyMerit(1, reg, 3);
+    setRegionCrisis(reg, CRISIS_TYPE.PLAGUE, CRISIS_PHASE.PEAK, 5);
+    const crisis = npcWeeklyMerit(1, reg, 3);
+    assert.equal(crisis, Math.round(calm * 0.85));
+  } finally {
+    if (st) { st.crises = {}; st.crisis = CRISIS_TYPE.PEACE; st.phase = CRISIS_PHASE.NONE; }
+  }
+});
+
+test('COH-W5c: decorStationFee offline is 25%, decorDraftGold forwards opts, stationsOffered hides vendor offline', () => {
+  const onlineFee = DECOR_STATION_FEES.alchemy;
+  assert.equal(decorStationFee('alchemy', { offline: false }), onlineFee);
+  assert.equal(decorStationFee('alchemy', { offline: true }), Math.round(onlineFee * 0.25));
+  const before = [{ id: 'p1', paid: 100, station: null }];
+  const after = [{ id: 'p1', paid: 100, station: 'alchemy' }];
+  assert.equal(decorDraftGold(before, after, { offline: true }), -Math.round(onlineFee * 0.25));
+  assert.equal(stationsOffered(true, { offline: true }).includes('vendor'), false);
+});

@@ -408,7 +408,13 @@ export function decorRescale(radiusMetres, paid, scale) {
  * paid (`ledger`, never a cost the client merely named). A station's licence is paid and never given back.
  * `delta` is what the record gains (negative: the purse pays). `ledger` is what records have now paid for it.
  */
-export function decorGoldMove(was, now, ledger = was?.paid) {
+/** Offline station fee is 25% of online MMO license fee. */
+export function decorStationFee(kind, { offline = false } = {}) {
+  const base = kind ? (DECOR_STATION_FEES[kind] ?? 0) : 0;
+  return offline ? Math.round(base * 0.25) : base;
+}
+
+export function decorGoldMove(was, now, ledger = was?.paid, { offline = false } = {}) {
   const paidWas = was ? Math.max(0, Number(was.paid) || 0) : 0;
   const own = Math.min(paidWas, Math.max(0, Number(ledger) || 0));
   if (!now) return { delta: decorRefund(own), ledger: 0 };
@@ -422,11 +428,11 @@ export function decorGoldMove(was, now, ledger = was?.paid) {
     delta = Math.trunc(base / 2);
     next = own - base;
   }
-  if (now.station && now.station !== (was?.station ?? null)) delta -= DECOR_STATION_FEES[now.station] ?? 0;
+  if (now.station && now.station !== (was?.station ?? null)) delta -= decorStationFee(now.station, { offline });
   return { delta, ledger: next };
 }
 /** The gold alone (decorGoldMove's `delta`). */
-export const decorGoldDelta = (was, now, ledger = was?.paid) => decorGoldMove(was, now, ledger).delta;
+export const decorGoldDelta = (was, now, ledger = was?.paid, opts = undefined) => decorGoldMove(was, now, ledger, opts).delta;
 
 /** A fresh piece id - twelve base-36 characters, the client's own (the save and the service key on it). */
 export function mintDecorId(rand = Math.random) {

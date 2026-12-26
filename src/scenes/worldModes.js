@@ -1928,6 +1928,7 @@ export function createWorldModes(host) {
     return null;
   }
   const decorTool = createDecorTool({
+    offline: !isOnlinePage(),
     doc: typeof document !== 'undefined' ? document : null, win: typeof window !== 'undefined' ? window : null,
     canvas, touch: isTouchDevice(), renderer, pool: interiorDecor, names: decorNames,
     room: () => decorRoomHere(), scanDeps: () => decorScanDepsHere(),
@@ -14949,7 +14950,7 @@ let _lastInteriorNecroAlertMs = 0;
      *  a dungeon is loaded. THE FOUR HOSTS: this is the interior host's
      *  one seam, and both exterior hosts read it through here rather
      *  than reaching into the location themselves. */
-    inOfflineHome: () => mode === 'interior' && !online && Boolean(interiorBuilding && offlineHomeStands(homeTownOf(interiorBuilding), interiorBuilding.buildingKey)),
+    inOfflineHome: () => mode === 'interior' && !isOnlinePage() && Boolean(interiorBuilding && offlineHomeStands(homeTownOf(interiorBuilding), interiorBuilding.buildingKey)),
     insideContext() {
       return {
         insideBuilding: mode === 'interior',

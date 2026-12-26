@@ -27383,11 +27383,12 @@ export async function bootWorld(canvas, renderer, params, status) {
     });
     if (win) townTalk.showOverlay(win);
   };
+  const _covenBrokerNow = () => (_onlineWorldSession() ? _brokerNow() : Math.floor(worldMinutes()) * 60_000);
   const covenBrokerBuy = (offer) => {
     playerEntity.items = playerEntity.items || [];
     const sale = makeBrokerSale(offer, {
       items: playerEntity.items,
-      day: brokerDay(_brokerNow()),
+      day: brokerDay(_covenBrokerNow()),
       canCarry: (item, rest) => planTake(item, { bag: rest, entity: playerEntity, dryRun: true }).ok,
     });
     if (!sale.ok) return sale.reason === 'heavy' ? { ...sale, text: cannotCarryText() } : sale;
@@ -27398,13 +27399,13 @@ export async function bootWorld(canvas, renderer, params, status) {
   const offlinePanoplyDeps = {
     offline: true,
     sub: t('broker.panoply.offlineSub', 'Pick any piece.'),
-    rows: () => offlinePanoplyRows(brokerDay(_brokerNow())),
+    rows: () => offlinePanoplyRows(brokerDay(_covenBrokerNow())),
     busy: () => false,
     buy: async (id) => {
       playerEntity.items = playerEntity.items || [];
       const r = buyOfflinePanoply(id, {
         items: playerEntity.items,
-        day: brokerDay(_brokerNow()),
+        day: brokerDay(_covenBrokerNow()),
         canCarry: (item, rest) => planTake(item, { bag: rest, entity: playerEntity, dryRun: true }).ok,
       });
       if (!r.ok) {
@@ -27490,11 +27491,11 @@ export async function bootWorld(canvas, renderer, params, status) {
     const onl = _onlineWorldSession();
     const win = createBrokerOverlay({
       stock: brokerStockNow,
-      day: () => brokerDay(_brokerNow()),
-      now: _brokerNow,
+      day: () => brokerDay(_covenBrokerNow()),
+      now: _covenBrokerNow,
       items: () => spendableStonesIn(playerEntity.items ?? []),
       locked: () => stoneCount(lockedStonesIn(playerEntity.items ?? [])),
-      bought: () => brokerBought(brokerDay(_brokerNow())),
+      bought: () => brokerBought(brokerDay(_covenBrokerNow())),
       buy: covenBrokerBuy,
       wearer: playerEntity,
       nameOf: (item) => itemLongName(item),
@@ -29570,7 +29571,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     const region = (() => { try { return maps.getRegionIndexAt(town.px, town.py); } catch { return null; } })();
     const seatAt = seatHere(town.mapId);   // SEAT1b (Seats-Arc 7.9): the Seat tab, at a seat town's board alone
     const isOffChap = !params.has('online') && isOfflineChaptersActive();
-    const work = profBook?.state.open === true && Number.isInteger(region) ? {
+    const work = (profBook?.state.open === true || isOffChap) && Number.isInteger(region) ? {
       book: profBook, region, regionName: REGION_NAMES[region] ?? 'the region', countName: materialCountLabel,
       onTaken: (r) => profWritTaken(r),
       crafts: craftWrits,   // CRAFT-WRITS

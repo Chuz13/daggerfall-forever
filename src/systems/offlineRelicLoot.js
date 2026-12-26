@@ -336,7 +336,7 @@ function addGildedForContext({ source, dungeonType, mobileType, out, rolls }) {
  * @returns {any[]}
  */
 export function rollOfflinePreApotheosisSpoils(ctx = { source: 'foe' }, rolls = Math.random) {
-  if (!lootRarityOn()) return [];
+  const rarityOn = lootRarityOn();
 
   const source = ctx.source ?? 'foe';
   const level = Math.max(1, Math.trunc(Number(ctx.level) || 1));
@@ -392,8 +392,8 @@ export function rollOfflinePreApotheosisSpoils(ctx = { source: 'foe' }, rolls = 
     }
   }
 
-  // ── 2. Lv 10+: Dwemer Pellets, Guns, and 16 Boss Cards ───────────────
-  if (level >= 10) {
+  // ── 2. Lv 10+: Dwemer Pellets, Guns, and 16 Boss Cards (gated on Loot Rarity) ──
+  if (rarityOn && level >= 10) {
     // Dwemer Pellets ammo supply from constructs & sea holds
     if (source === 'foe' && CONSTRUCT_MOBILES.has(mobileType) && rolls() < 0.35) {
       out.push(createPellets(4 + Math.floor(rolls() * 9)));
@@ -433,7 +433,7 @@ export function rollOfflinePreApotheosisSpoils(ctx = { source: 'foe' }, rolls = 
   }
 
   // ── 3. Lv 12+: All 10 Aetheric Sets (90 unique pieces) ───────────────
-  if (level >= 12) {
+  if (rarityOn && level >= 12) {
     const sets = resolveAethericSetsForContext({ source, dungeonType, mobileType });
     if (sets.length) {
       const setChance =
@@ -453,7 +453,7 @@ export function rollOfflinePreApotheosisSpoils(ctx = { source: 'foe' }, rolls = 
   }
 
   // ── 4. Lv 16+: 5 Gilded Weapons, Resonant Maul, 13 EG Lord Arms ──────
-  if (level >= 16) {
+  if (rarityOn && level >= 16) {
     const eliteCapable = source === 'sea' || (source === 'foe' && (titled || isBoss)) || (source === 'pile' && ctx.eliteDungeon);
     if (eliteCapable) {
       const gildedChance = source === 'sea' ? 0.025 / 3 : titled ? 0.01 : source === 'pile' ? 0.004 : 0.01 / 3;
@@ -475,7 +475,7 @@ export function rollOfflinePreApotheosisSpoils(ctx = { source: 'foe' }, rolls = 
   }
 
   // ── 5. Lv 10+: Starflight (legendary infinite bow arrow) ────────────
-  if (level >= 10 && _foundDay('legendary', INFINITE_ARROW_ID) == null) {
+  if (rarityOn && level >= 10 && _foundDay('legendary', INFINITE_ARROW_ID) == null) {
     const arrowChance =
       source === 'foe'
         ? titled

@@ -41,6 +41,7 @@ import {
   computeCraftedMarketPrice,
   computeMaterialUnitPrice,
   computeOfflineCourierQuote,
+  offlineMarketEffectivePrice,
   itemMetalTier,
 } from './offlineMarketPricing.js';
 import {
@@ -626,7 +627,8 @@ export function buyOfflineListing({
   }
 
   const qty = listing.kind === 'material' ? Math.max(1, Math.min(listing.units, Math.trunc(Number(units) || 1))) : 1;
-  const itemTotal = listing.price * qty;
+  const unitPrice = offlineMarketEffectivePrice(listing, playerEntity);
+  const itemTotal = unitPrice * qty;
   const courier = computeOfflineCourierQuote({
     originRegion: listing.region,
     originTown: listing.originTown,
