@@ -2,6 +2,7 @@
 import { FEATURES, resolveControl } from './features.js';
 
 export const DIFFICULTY_PRESET_ROWS = Object.freeze([
+  'enhanced-ai',
   'combat-lethality',
   'regional-risk-zones',
   'hero-threat-scaling',
@@ -16,6 +17,7 @@ export const DIFFICULTY_PRESETS = Object.freeze([
     id: 'classic',
     label: 'Classic DFU',
     values: Object.freeze({
+      'enhanced-ai': false,
       'combat-lethality': 'classic',
       'regional-risk-zones': 'off',
       'hero-threat-scaling': 'classic',
@@ -29,6 +31,7 @@ export const DIFFICULTY_PRESETS = Object.freeze([
     id: 'balanced',
     label: 'Balanced DFF',
     values: Object.freeze({
+      'enhanced-ai': true,
       'combat-lethality': 'classic',
       'regional-risk-zones': 'standard',
       'hero-threat-scaling': 'early',
@@ -42,6 +45,7 @@ export const DIFFICULTY_PRESETS = Object.freeze([
     id: 'veteran',
     label: 'Veteran',
     values: Object.freeze({
+      'enhanced-ai': true,
       'combat-lethality': 'sharp',
       'regional-risk-zones': 'standard',
       'hero-threat-scaling': 'early',
@@ -55,6 +59,7 @@ export const DIFFICULTY_PRESETS = Object.freeze([
     id: 'hardcore',
     label: 'Hardcore',
     values: Object.freeze({
+      'enhanced-ai': true,
       'combat-lethality': 'lethal',
       'regional-risk-zones': 'harsh',
       'hero-threat-scaling': 'early',

@@ -234,9 +234,9 @@ export function computeApotheosisPortfolioMods(entity) {
         luck: 20,
       },
       armorParts: [15, 15, 15, 15, 15, 15, 15],
-      fatigueLess: 0.25,
+      fatigueLess: 25,
       magicka: 250,
-      fallLess: 0.5,
+      fallLess: 50,
       skills,
       resist: { magic: 50, fire: 25, frost: 25, shock: 25, poison: 25 },
       standing: [25, 25, 25, 25, 25],
@@ -250,7 +250,7 @@ export function computeApotheosisPortfolioMods(entity) {
       stats: { strength: 15, endurance: 15 },
       statMax: { strength: 15, endurance: 15 },
       armorParts: [15, 15, 15, 15, 15, 15, 15],
-      fatigueLess: 0.25,
+      fatigueLess: 25,
     };
   }
 
@@ -278,7 +278,7 @@ export function computeApotheosisPortfolioMods(entity) {
         [SKILLS.Dodging]: 25,
         [SKILLS.CriticalStrike]: 25,
       },
-      fallLess: 0.5,
+      fallLess: 50,
     };
   }
 

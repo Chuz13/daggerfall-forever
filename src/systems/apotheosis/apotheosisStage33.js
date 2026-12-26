@@ -147,7 +147,7 @@ export function computeRoadBlessingMods(entity) {
     coldDegrees: deg,
     heatDegrees: deg * 2,
     dry: 25,
-    fatigueLess: 0.20,
+    fatigueLess: 20,
     resist: { frost: 10, fire: 10, shock: 10 },
   };
 }

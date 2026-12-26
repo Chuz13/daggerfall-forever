@@ -153,7 +153,8 @@ function isLivingFoe(target) {
   const mt = targetMobileId(target);
   if (mt == null) return false;
   if (target.isClass || isClassEnemyId(mt)) return true;
-  return enemyGroupOf(mt) !== NEARBY.Undead;
+  const grp = enemyGroupOf(mt);
+  return grp === NEARBY.Humanoid || grp === NEARBY.Animal;
 }
 
 function liveEffectsOfKind(entity, kind) {

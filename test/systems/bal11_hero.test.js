@@ -125,8 +125,9 @@ test('BAL11 the reader: the level the world is built around and the page\'s Reno
     const p = heroThreatOf({ level: 20 }, { puppet: true });
     close(p.damage, 2.7279, 'a puppet\'s blows at me: mine'); assert.equal(p.health, 1, 'a puppet\'s health: its owner\'s');
     ladder(false);
-    assert.equal(heroThreatOf({ level: 30 }), null, 'the ladder off: DFU\'s own foes');
+    assert.ok(heroThreatOf({ level: 30 }).damage > 1, 'W2a: heroThreatOf stays active when lootRarity is off');
     assert.equal(lootRarityOn(), false);
+    assert.equal(heroThreatOf({ level: 30 }, { mode: 'off' }), null, 'heroThreatScaling off disables hero threat');
   } finally { ladder(true); online(null); }
 });
 
@@ -170,8 +171,9 @@ test('BAL11 the wilds by execution: my foe stands at the place and my threat; an
     const at30 = await spawn(30);
     const h = heroThreat(30, null);
     const plain = await spawn(30, {}, { on: false });
-    assert.equal(plain.progression, undefined, 'the ladder off: nothing');
-    assert.equal(at30.maxHealth, Math.max(1, Math.round(plain.maxHealth * (1 + ENEMY_SCALING.veteran.health * p) * h.health)), 'the place x the hero');
+    assert.ok(plain.progression?.hero, 'W2a: the ladder off keeps hero threat');
+    assert.equal(plain.progression?.place, 0, 'the ladder off: no place veteran');
+    assert.equal(at30.maxHealth, Math.max(1, Math.round(plain.maxHealth * (1 + ENEMY_SCALING.veteran.health * p))), 'the place multiplies on top of the hero');
     close(at30.damageScale, (1 + ENEMY_SCALING.veteran.damage * p) * h.damage, 'the blows: the place x the hero');
     close(at30.progression.hero.damage, h.damage, 'recorded');
     // online, the Renown too
@@ -182,17 +184,18 @@ test('BAL11 the wilds by execution: my foe stands at the place and my threat; an
     // an elite (promoted first, x5 / x3) stands under the hero too
     const el = await spawn(30, { eliteFoe: true });
     assert.equal(el.eliteFoe, true);
-    assert.equal(el.maxHealth, Math.max(1, Math.round(Math.max(1, Math.round(plain.maxHealth * 5)) * (1 + ENEMY_SCALING.veteran.health * p) * h.health)), 'the elite\'s x5, then the place and the hero');
+    const baseRaw = Math.max(1, Math.round(plain.maxHealth / h.health));
+    assert.equal(el.maxHealth, Math.max(1, Math.round(Math.max(1, Math.round(baseRaw * 5)) * (1 + ENEMY_SCALING.veteran.health * p) * h.health)), 'the elite\'s x5, then the place and the hero');
     close(el.damageScale, 3 * (1 + ENEMY_SCALING.veteran.damage * p) * h.damage, 'the elite\'s x3, then the place and the hero');
     // never on a location's ground, never an ally
     const town = await spawn(30, {}, { inLocation: () => true });
-    assert.equal(town.progression, undefined, 'a location\'s ground: nothing'); assert.equal(town.maxHealth, plain.maxHealth);
+    assert.equal(town.progression, undefined, 'a location\'s ground: nothing'); assert.equal(town.maxHealth, baseRaw);
     const ally = await spawn(30, { allied: true });
-    assert.equal(ally.progression, undefined, 'an ally: nothing'); assert.equal(ally.maxHealth, plain.maxHealth);
+    assert.equal(ally.progression, undefined, 'an ally: nothing'); assert.equal(ally.maxHealth, baseRaw);
     // a peer's puppet: my threat's blows, its own (its owner's) health - and nothing of the place (BAL3 section 8)
     ladder(true);
     const pup = (await withRandom(0.5, () => wildsPool(30).spawnFoe(24, [10, 0, 10], { feetGiven: true, puppet: 'peer-1', seq: 7, level: 19, champion: null }))).entity;
-    assert.equal(pup.maxHealth, plain.maxHealth, 'a puppet\'s maximum is untouched here (its owner\'s `k` lands on it)');
+    assert.equal(pup.maxHealth, baseRaw, 'a puppet\'s maximum is untouched here (its owner\'s `k` lands on it)');
     close(pup.damageScale, h.damage, 'a puppet strikes me at my threat');
     const pup5 = (await withRandom(0.5, () => wildsPool(5).spawnFoe(24, [10, 0, 10], { feetGiven: true, puppet: 'peer-1', seq: 8, level: 19, champion: null }))).entity;
     assert.equal(pup5.progression, undefined, 'a puppet at level 5: nothing');
@@ -270,11 +273,11 @@ test('BAL11 the dungeon\'s seam by execution: my foe at the place and my threat,
     const floor = seam({ location: { arenaFloor: 'bout', dungeon: { recordElement: { header: { locationId: ARENA_FLOOR_LOCATION_ID } } } } });
     assert.equal(floor.stage, true, 'the arena\'s floor');
     assert.equal(cave.stage, false, 'a real dungeon is no stage');
-    // the ladder off: nothing
+    // the ladder off: hero threat stays active unless heroThreatScaling is off
     ladder(false);
     const off = monster(24); const ohp = off.maxHealth;
     cave.applyProgressionScalingTo(off, ENEMY_BASICS[24]);
-    assert.equal(off.maxHealth, ohp, 'the ladder off: DFU\'s own');
+    assert.ok(off.maxHealth > ohp, 'W2a: hero threat stays active when lootRarity is off');
     // level 5: nothing
     ladder(true);
     const low = monster(24); const lhp = low.maxHealth;

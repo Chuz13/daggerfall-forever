@@ -603,7 +603,7 @@ registerEntityFold('esRelicsWave1', (entity) => {
     mods.skills[SKILLS.HandToHand] = (mods.skills[SKILLS.HandToHand] ?? 0) + 15;
   }
   if (worn.has('boots-of-the-apostle')) {
-    mods.fallLess += 0.5;
+    mods.fallLess += 50;
     mods.stats.agility = (mods.stats.agility ?? 0) + 10;
     mods.statMax.agility = (mods.statMax.agility ?? 0) + 10;
   }

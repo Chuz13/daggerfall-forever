@@ -119,14 +119,18 @@ import {
   successfulBackstabText,
   damageEquipment, // WEAR-VANILLA: DFU's DamageEquipment, the core's wear while the wear module is off
   silverDoubles, // RVN2: a Silver-scarred revenant's double gone, in this core as in the stock's
+  isSkeletalTarget, // DEX4b: a mod's skeletal enemy too
 } from './formulas.js';
 import { meanerMonstersOn } from './pcaaoMeanerMonsters.js';
 import {
   getMaterialDamageMultiplier,
   getMaterialConditionLossMultiplier,
+  getQualityConditionLossMultiplier,
+  itemQualityOf,
   getEffectiveWeaponMaterialModifier,
   getQualityDamageModifier,
 } from '../systems/mods/modDataSync.js';
+import { getPerkBladeMasteryDamageMultiplier } from '../systems/perks/perkRegistry.js';
 import {
   RR_VENDOR,
   rrAdjustWeaponHitChanceMod,
@@ -638,7 +642,7 @@ export function pcaaoWeaponAttackDamage(
     ) + damageModifier;
   if (!isPlayer(target)) {
     const modMult = getMaterialDamageMultiplier(weapon?.material, target);
-    if (target.careerIndex === SKELETAL_WARRIOR) {
+    if (isSkeletalTarget(target)) {
       if (((weapon.flags ?? 0) & 0x10) === 0) damage = int(damage / 2);
       if (weapon.material === 2 && silverDoubles(target) && modMult === 1.0) damage *= 2; // RVN2: unless a veto keeps it plain (formulas.js)
     } else if (SILVER_DOUBLED_CAREERS.includes(target.careerIndex) && weapon.material === 2 && silverDoubles(target) && modMult === 1.0) {
@@ -657,6 +661,7 @@ export function pcaaoWeaponAttackDamage(
   if (damage < 1) damage = 0;
   if (damage >= 1) damage += pcaaoBonusOrPenaltyByEnemyType(attacker, target, rolls, damage);
   damage = Math.round(damage * getMaterialDamageMultiplier(weapon?.material, target));
+  damage = Math.round(damage * getPerkBladeMasteryDamageMultiplier(attacker, weapon));
   damage = weaponBlowMods(weapon, damage, attacker, target, info); // SET2: the stock's place for them (formulas.js weaponAttackDamage) - before the mod hook
   if (modules.rolePlayRealismArchery) damage = rrAdjustWeaponAttackDamage(damage, weaponAnimTime, weapon);
   return damage;
@@ -875,20 +880,23 @@ export function pcaaoApplyConditionDamageThroughWeaponDamage(
   say,
 ) {
   if (isArmorGroup(item)) {
-    wear(item, owner, isShield(item) ? damage : damage * 2, modules, say, rolls);
+    const qMult = getQualityConditionLossMultiplier(itemQualityOf(item));
+    wear(item, owner, Math.round((isShield(item) ? damage : damage * 2) * qMult), modules, say, rolls);
     return;
   }
   let amount = int((10 * damage) / 50);
   if (amount === 0 && dice100(40, rolls())) amount = 1;
   if (missileWep) amount = pcaaoSpecificWeaponConditionDamage(item, amount, wepEqualize);
   const lossMult = item?.group === 'Weapons' && item.material !== undefined ? getMaterialConditionLossMultiplier(item.material) : 1.0;
-  wear(item, owner, Math.round(amount * lossMult), modules, say, rolls);
+  const qMult = getQualityConditionLossMultiplier(itemQualityOf(item));
+  wear(item, owner, Math.round(amount * lossMult * qMult), modules, say, rolls);
 }
 /** ApplyConditionDamageThroughUnarmedDamage: a fist wears only
  *  armour - a shield half of it, a piece all of it. */
 export function pcaaoApplyConditionDamageThroughUnarmedDamage(item, owner, damage, modules, say, rolls = Math.random) {
   if (!isArmorGroup(item)) return;
-  wear(item, owner, isShield(item) ? int(damage / 2) : damage, modules, say, rolls);
+  const qMult = getQualityConditionLossMultiplier(itemQualityOf(item));
+  wear(item, owner, Math.round((isShield(item) ? int(damage / 2) : damage) * qMult), modules, say, rolls);
 }
 
 /** WarningMessagePlayerEquipmentCondition: the player's gear speaks
@@ -1717,6 +1725,7 @@ export function pcaaoAttackDamage(
     onStruck = null,
     blowShare = null,
     wraps = null,
+    bypassMaterialImmunity = false,
   } = {},
 ) {
   if (!attacker || !target) return 0;
@@ -1744,7 +1753,7 @@ export function pcaaoAttackDamage(
   const struckWith = weapon; // WEAR-VANILLA: the weapon the blow is struck with - never a monster's stand-in below
   if (weapon) {
     if (modules.softMaterialRequirements) {
-      if ((target.minMetalToHit ?? -1) > weapon.material) {
+      if (!bypassMaterialImmunity && (target.minMetalToHit ?? -1) > weapon.material) {
         let m = F((target.minMetalToHit ?? -1) - weapon.material);
         m = m <= 0 ? F(1) : F(F(Math.min(F(m * F(0.2)), F(0.9)) - 1) * -1);
         matReqDamMulti = m;
@@ -1752,7 +1761,7 @@ export function pcaaoAttackDamage(
       skillID = weaponSkillOf(weapon);
       if (skillID === SKILLS.BluntWeapon) bluntWep = true;
     } else {
-      if ((target.minMetalToHit ?? -1) > weapon.material) {
+      if (!bypassMaterialImmunity && (target.minMetalToHit ?? -1) > weapon.material) {
         if (isPlayer(attacker)) say?.(materialIneffectiveText());
         if (notes) notes.ineffective = true;
         return 0;
@@ -1819,7 +1828,7 @@ export function pcaaoAttackDamage(
     }
   }
   const backstabbed = (before, after) => {
-    if (notes && before > 0 && after === before * 3) notes.backstab = true;
+    if (notes && before > 0 && after >= before * 3) notes.backstab = true;
   };
   if (skillID === SKILLS.HandToHand) {
     unarmedAttack = true;

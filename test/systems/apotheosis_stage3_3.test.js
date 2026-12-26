@@ -93,7 +93,7 @@ test('Stage 3.3: Road Blessing grants Fatigue regen, Weather Resist mods, 12h ex
   assert.equal(ent._mods.coldDegrees, 7);
   assert.equal(ent._mods.heatDegrees, 14);
   assert.equal(ent._mods.dry, 25);
-  assert.equal(Number(ent._mods.fatigueLess.toFixed(2)), 0.45, '0.25 War + 0.20 Road Blessing');
+  assert.equal(ent._mods.fatigueLess, 45, '25 War + 20 Road Blessing');
   assert.equal(ent._mods.resist.frost, 10);
 
   // Minute-by-minute fatigue regen
