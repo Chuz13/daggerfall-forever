@@ -416,6 +416,10 @@ const NEVER_ON_GILDED = Object.freeze([
 export function validGildedMarks(item) {
   if (!item || typeof item !== 'object') return null;
   if (item.rarity !== GILDED && item.gilded == null) return item;
+  if (item.apotheosisGodWeapon === true && item.rarity === GILDED && item.gilded == null && item.group === 'Weapons') {
+    for (const k of NEVER_ON_GILDED) if (item[k] != null) return null;
+    return item;
+  }
   const r = gildedRecordOf(item); // AUDIT PISTOLET, GUNS-UNFOUND: the record it was minted to - an era's for an old gun
   if (
     !r ||

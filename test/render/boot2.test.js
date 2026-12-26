@@ -27,6 +27,7 @@ const rd = (p) => readFileSync(join(root, p), 'utf8');
 const STATIC = /^\s*(?:import\s[^'"]*?from\s*|import\s*|export\s[^'"]*?from\s*)['"]([^'"]+)['"]/gm;
 const resolveSpec = (from, spec) => { if (!spec.startsWith('.')) return null; const p = resolve(dirname(from), spec); for (const c of [p, p + '.js']) { try { if (statSync(c).isFile()) return c; } catch { /* next */ } } return null; };
 const walk = (d, out = []) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) walk(p, out); else if (/\.m?js$/.test(n)) out.push(p); } return out; };
+const rel = (f) => relative(root, f).replace(/\\/g, '/');
 function staticReach(entry) {
   const seen = new Set(); const q = [resolve(root, entry)];
   while (q.length) { const f = q.pop(); if (seen.has(f)) continue; seen.add(f); let s; try { s = readFileSync(f, 'utf8'); } catch { continue; } for (const m of s.matchAll(STATIC)) { const t = resolveSpec(f, m[1]); if (t && /\.m?js$/.test(t) && !seen.has(t)) q.push(t); } }
@@ -34,7 +35,7 @@ function staticReach(entry) {
 }
 
 test('BOOT2: bitmapToColor32 has ONE home, the formats leaf - nobody takes it from the HUD and the HUD hands it to nobody', () => {
-  const defs = walk(join(root, 'src')).filter((f) => /^export (?:function|const) bitmapToColor32\b/m.test(readFileSync(f, 'utf8'))).map((f) => relative(root, f));
+  const defs = walk(join(root, 'src')).filter((f) => /^export (?:function|const) bitmapToColor32\b/m.test(readFileSync(f, 'utf8'))).map(rel);
   assert.deepEqual(defs, ['src/formats/color32Order.js'], 'the definition is in exactly one place, and it is the leaf');
   const hud = rd('src/ui/hud/hud.js');
   assert.doesNotMatch(hud, /export\s*\{[^}]*\bbitmapToColor32\b/, 'hud.js re-exports it - the hub edge is back for whoever takes the shortcut');
@@ -42,7 +43,7 @@ test('BOOT2: bitmapToColor32 has ONE home, the formats leaf - nobody takes it fr
   const fromHud = [];
   for (const f of [...walk(join(root, 'src')), ...walk(join(root, 'test'))]) {
     const s = readFileSync(f, 'utf8');
-    if (/import\s*\{[^}]*\bbitmapToColor32\b[^}]*\}\s*from\s*'[^']*\/hud\.js'/.test(s)) fromHud.push(relative(root, f));
+    if (/import\s*\{[^}]*\bbitmapToColor32\b[^}]*\}\s*from\s*'[^']*\/hud\.js'/.test(s)) fromHud.push(rel(f));
   }
   assert.deepEqual(fromHud, [], 'these still import bitmapToColor32 from hud.js');
 });
@@ -56,7 +57,7 @@ test('BOOT2: the cursor is a leaf - formats in, nothing from ui/', () => {
 });
 
 test('BOOT2: the entry\'s static reach touches neither hub and stays under the ceiling the cut measured', () => {
-  const reach = new Set([...staticReach('src/main.js')].map((f) => relative(root, f)));
+  const reach = new Set([...staticReach('src/main.js')].map(rel));
   for (const hub of ['src/ui/hud/hud.js', 'src/systems/worldTick.js', 'src/ui/enhanced/enhancedHud.js']) {
     assert.ok(!reach.has(hub), `${hub} is on the entry's static graph again (${reach.size} files reached)`);
   }
@@ -156,5 +157,6 @@ test('BOOT2: the entry\'s static reach touches neither hub and stays under the c
     'WL1: the windows\' light reaches only the path\'s own modules, its apertures nothing');
   assert.deepEqual([importsOf('src/formats/resample.js'), importsOf('src/render/paintedOverride.js')], [[], []],
     'the picture fit and the painted seam are leaves');
-  assert.ok(reach.size <= 98, `the entry statically reaches ${reach.size} files - BOOT2 measured 43, PERF-URL 61, ECOTONE1 66, WINDFALL1 69, RW1 73, MWNPC1 74, FAR-SEA1 75, LOOT-MARKS 76 (ui/lootTierMarks.js, a leaf of no imports: the enhanced sheet's quick-loot tier marks), GATHER-FEEL II 77 (systems/veinCrack.js, a leaf of no imports: a worked vein's crack), POI-2 78 (render/meshAlpha.js, a leaf of no imports: the mesh programs' translucency and a texture's own sampler - PIN MOVED), HORSE-TIERS 79 (systems/upkeep/upkeepTiers.js, a leaf of no imports: what the two upkeep keys may hold), LIGHT-ID 80 (render/lightId.js, a leaf of no imports: the frame's light list's one seam), WEAPON-GLOW1 81 (render/weaponGlowGlsl.js, a leaf of no imports: a weapon's element drawn), BANTHA1 82 (render/hazeGlsl.js, a leaf of no imports: the jungle's haze law), PRECIP4 83 (render/snowCoverGlsl.js, a leaf of no imports: the ground's snow), BOOT-RECTS 84 (formats/worldData/worldDataDoor.js, a leaf of no imports: the world-data door's getter), TOWN-SHAPES 85 (world/townShape.js, a leaf of no imports: a town's own outline, terrainTiles.js's), MID-RING 86 (render/pixelFade.js, a leaf of no imports: a just-built pixel's tint eased out), PEAKS1 87 (render/snowCapGlsl.js, a leaf of no imports: the bare face), ROAD-LOOK 89 (render/roadEdgeGlsl.js and world/road/roadEdge.js, a road's edge blended, reaching only the path's own modules), FLORA-GROUND 90 at their merge (world/lowPolyTrees.js, the sky's light a tree's faces take - its matte trees; the module imports nothing), COAST-LOOK 92 (render/groundEdgeGlsl.js and world/terrain/groundEdge.js, the ground's kinds blended, reaching only the path's own modules), WL1 94 (render/windowLight.js and render/windowApertures.js, the windows' light, reaching only the path's own modules), WET1 96 (render/wetGlsl.js and render/puddleProxyGlsl.js, the wet ground and the puddle colour proxy), the picture fit and the painted seam 98 (formats/resample.js and render/paintedOverride.js, leaves of no imports), and holds the ceiling at 98`);   // PIN MOVED (GATHER-FEEL II): 76 -> 77; PIN MOVED (MID-RING): 85 -> 86; PIN MOVED (PEAKS1): 86 -> 87; PIN MOVED (ROAD-LOOK): 87 -> 89; PIN MOVED (FLORA-GROUND x ROAD-LOOK, at their merge into #1184): 89 -> 90; PIN MOVED (COAST-LOOK): 90 -> 92; PIN MOVED (WL1): 92 -> 94; PIN MOVED (WET1): 94 -> 96
+  assert.deepEqual(importsOf('src/systems/alchemy/alchemyApparatusData.js'), [], 'ALCH: alchemy apparatus data stays a leaf');
+  assert.ok(reach.size <= 99, `the entry statically reaches ${reach.size} files - BOOT2 measured 43, PERF-URL 61, ECOTONE1 66, WINDFALL1 69, RW1 73, MWNPC1 74, FAR-SEA1 75, LOOT-MARKS 76 (ui/lootTierMarks.js, a leaf of no imports: the enhanced sheet's quick-loot tier marks), GATHER-FEEL II 77 (systems/veinCrack.js, a leaf of no imports: a worked vein's crack), POI-2 78 (render/meshAlpha.js, a leaf of no imports: the mesh programs' translucency and a texture's own sampler - PIN MOVED), HORSE-TIERS 79 (systems/upkeep/upkeepTiers.js, a leaf of no imports: what the two upkeep keys may hold), LIGHT-ID 80 (render/lightId.js, a leaf of no imports: the frame's light list's one seam), WEAPON-GLOW1 81 (render/weaponGlowGlsl.js, a leaf of no imports: a weapon's element drawn), BANTHA1 82 (render/hazeGlsl.js, a leaf of no imports: the jungle's haze law), PRECIP4 83 (render/snowCoverGlsl.js, a leaf of no imports: the ground's snow), BOOT-RECTS 84 (formats/worldData/worldDataDoor.js, a leaf of no imports: the world-data door's getter), TOWN-SHAPES 85 (world/townShape.js, a leaf of no imports: a town's own outline, terrainTiles.js's), MID-RING 86 (render/pixelFade.js, a leaf of no imports: a just-built pixel's tint eased out), PEAKS1 87 (render/snowCapGlsl.js, a leaf of no imports: the bare face), ROAD-LOOK 89 (render/roadEdgeGlsl.js and world/road/roadEdge.js, a road's edge blended, reaching only the path's own modules), FLORA-GROUND 90 at their merge (world/lowPolyTrees.js, the sky's light a tree's faces take - its matte trees; the module imports nothing), COAST-LOOK 92 (render/groundEdgeGlsl.js and world/terrain/groundEdge.js, the ground's kinds blended, reaching only the path's own modules), WL1 94 (render/windowLight.js and render/windowApertures.js, the windows' light, reaching only the path's own modules), WET1 96 (render/wetGlsl.js and render/puddleProxyGlsl.js, the wet ground and the puddle colour proxy), the picture fit and the painted seam 98 (formats/resample.js and render/paintedOverride.js, leaves of no imports), ALCH 99 (systems/alchemy/alchemyApparatusData.js, imported by textManager.js, a leaf of no imports), and holds the ceiling at 99`);   // PIN MOVED (GATHER-FEEL II): 76 -> 77; PIN MOVED (MID-RING): 85 -> 86; PIN MOVED (PEAKS1): 86 -> 87; PIN MOVED (ROAD-LOOK): 87 -> 89; PIN MOVED (FLORA-GROUND x ROAD-LOOK, at their merge into #1184): 89 -> 90; PIN MOVED (COAST-LOOK): 90 -> 92; PIN MOVED (WL1): 92 -> 94; PIN MOVED (WET1): 94 -> 96; PIN MOVED (W0/ALCH): 98 -> 99
 });

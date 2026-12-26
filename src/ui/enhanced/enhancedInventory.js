@@ -2159,7 +2159,7 @@ function modelFigure() {
  *  frame drawHud makes. The rig it reads is still the one the host
  *  mounted this screen with - a page with no Morrowind data behind it
  *  draws the classic icon, exactly as before. */
-const modelIconUrl = (item, size) => modelIconUrlOf(item, size, deps.fpArm);
+const modelIconUrl = (item, size) => modelIconUrlOf(item, size, deps.fpArm, deps.entity ?? playerEntity);
 /** UI1: the Morrowind icon as a fitted picture - rendered at the box's device size, drawn at the box (a render, so
  *  smooth). Null where modelIconUrl is. */
 function modelPicture(item, box) {

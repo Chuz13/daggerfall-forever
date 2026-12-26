@@ -81,6 +81,16 @@ export default function init(api) {
   // Sync immediately if mod is toggled on while already crouched
   syncStealth(api.player.isCrouching() || api.player.isSneaking());
 
+  api.onCleanup(() => {
+    if (autoActive) {
+      if (api.settings?.get?.('restoreMode') !== false && savedMode && api.player.getInteractionMode() === 'steal') {
+        api.player.setInteractionMode(savedMode, { notify: false });
+      }
+      savedMode = null;
+      autoActive = false;
+    }
+  });
+
   api.console.register(
     'autosteal_status',
     'Show Stealth Auto-Steal state and current interaction mode',

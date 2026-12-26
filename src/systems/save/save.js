@@ -899,15 +899,32 @@ function heldItemLists(snap) {
   for (const p of arrayOf(line?.people)) out.push(...listsOf(p?.bequest));
   out.push(...listsOf(line?.pending?.bequest));
   for (const r of arrayOf(line?.remains)) out.push(...listsOf(r?.items, r?.first));
+  // W1b SS-1: offlineHomes chests, offlineMarket listings & deliveries, miniDungeons containers
+  for (const home of arrayOf(snap?.modData?.offlineHomes?.homes)) {
+    for (const chestItems of Object.values(home?.chests ?? {})) out.push(...listsOf(chestItems));
+  }
+  const om = snap?.modData?.offlineMarket;
+  if (om && typeof om === 'object') {
+    for (const list of Object.values(om.listingsByRegion ?? {})) {
+      for (const l of arrayOf(list)) if (l?.item && typeof l.item === 'object') out.push([l.item]);
+    }
+    for (const d of arrayOf(om.deliveries)) if (d?.item && typeof d.item === 'object') out.push([d.item]);
+  }
+  const md = snap?.modData?.miniDungeons;
+  const mdSites = Array.isArray(md) ? md : arrayOf(md?.sites ?? md?.active);
+  for (const site of mdSites) {
+    for (const cont of arrayOf(site?.containers)) out.push(...listsOf(cont?.items));
+  }
   return out;
 }
 /**
- * ITEM-WALK A: EVERY LIST OF ITEMS A SAVE HOLDS, ONE WALK - the character's own five (`own`'s: the pack, the wagon, the
- * Materials Bag, the furnisher's deliveries and the repairer's shelf), every list customs reads (stashedItemLists) and
- * every other (heldItemLists). The load passes the entity it restores as `own`: its copies are the ones the game plays.
+ * ITEM-WALK A: EVERY LIST OF ITEMS A SAVE HOLDS, ONE WALK - the character's own six (`own`'s: the pack, the wagon, the
+ * Materials Bag, the furnisher's deliveries, the repairer's shelf, and the dragon's saddlebags), every list customs
+ * reads (stashedItemLists) and every other (heldItemLists). The load passes the entity it restores as `own`: its copies
+ * are the ones the game plays.
  * @param {any} snap @param {any} [own]
  */
-export const savedItemLists = (snap, own = snap) => [...listsOf(own?.items, own?.wagonItems, own?.bagItems, own?.furnishings, own?.otherItems), ...stashedItemLists(snap), ...heldItemLists(snap)];
+export const savedItemLists = (snap, own = snap) => [...listsOf(own?.items, own?.wagonItems, own?.bagItems, own?.furnishings, own?.otherItems, own?.dragonKeep?.bags), ...stashedItemLists(snap), ...heldItemLists(snap)];
 
 /**
  * ITEM-WALK (2026-10-07, Mac: "Do them now within this PR"): THE LOAD'S ITEM REPAIRS, ONE RUNNER - each one-time repair a
@@ -976,6 +993,53 @@ export function repairItemLists(repairLists) {
     const n = repairBagTotemCollision(list);
     if (n) console.info(`[save] BAG-TOTEM-600: repaired ${n} item(s) affected by template 600 collision`);
   }
+  // W1b SS-2: lossless migration of items-quality from item.quality onto item.itemQuality
+  for (const list of repairLists) {
+    const n = repairLegacyItemQuality(list);
+    if (n) console.info(`[save] ITEMS-QUALITY-MIG: migrated ${n} item(s) to itemQuality`);
+  }
+  // W6 (#3b): migrate legacy Sovereign God Weapons to rarity: 'gilded' + itemQuality: 4
+  for (const list of repairLists) {
+    const n = repairSovereignGodWeapons(list);
+    if (n) console.info(`[save] GOD-WEAPON-MIG: migrated ${n} sovereign weapon(s) to gilded/itemQuality 4`);
+  }
+}
+
+function repairSovereignGodWeapons(list) {
+  if (!Array.isArray(list)) return 0;
+  let migrated = 0;
+  for (const it of list) {
+    if (!it || typeof it !== 'object' || it.apotheosisGodWeapon !== true) continue;
+    let changed = false;
+    if (it.rarity !== 'gilded') { it.rarity = 'gilded'; changed = true; }
+    if (it.itemQuality !== 4) { it.itemQuality = 4; changed = true; }
+    if (!it.provenance && it.quality !== undefined) { delete it.quality; changed = true; }
+    if (changed) migrated++;
+  }
+  return migrated;
+}
+
+function repairLegacyItemQuality(list) {
+  if (!Array.isArray(list)) return 0;
+  let migrated = 0;
+  for (const it of list) {
+    if (!it || typeof it !== 'object') continue;
+    if (it.group !== 'Weapons' && it.group !== 'Armor') continue;
+    if (it.provenance) continue; // DFO crafted item: keep item.quality, never set itemQuality
+    if (Number.isInteger(it.itemQuality)) continue; // Already migrated
+    if (!Number.isInteger(it.quality) || it.quality < 0 || it.quality > 4) continue;
+    const q = it.quality;
+    if (q === 0 || q === 1 || q === 4) {
+      it.itemQuality = q;
+      delete it.quality;
+      migrated++;
+    } else if (q === 2 || q === 3) {
+      // Could be items-quality Fine/Superior OR DFO Tempered Fine/Superior: preserve both losslessly
+      it.itemQuality = q;
+      migrated++;
+    }
+  }
+  return migrated;
 }
 
 function repairBagTotemCollision(list) {

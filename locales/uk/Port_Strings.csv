@@ -13303,3 +13303,20 @@ market.offline.mastersWork,Робота майстра
 market.offline.noHistory,Ринкові ціни ще не записано.
 market.offline.recentTrades,Останні покупки
 market.offline.empty,На цій дошці немає товарів за вибраними фільтрами.
+necro.law.lichHammerfell,"Осквернитель предків! В ім'я Ту'вакки, вразите нечестиве поріддя!"
+necro.law.lichStreet,"Мерзенний Ліч ходить нашими вулицями! Варто, бийте на сполох!"
+necro.law.minionsHammerfell,Святотатство! Некромант і його ходячі трупи оскверняють наше місто!
+necro.law.minionsStreet,Варто! Некромантія на міській площі! Знищте цих потвор!
+necro.law.mildLich,Городяни з жахом відсахуються від вашого неприродного вигляду й пошепки кличуть варту.
+necro.law.mildMinions,Мешканці зачиняють двері перед вашими мерцями й радять іти геть.
+lichdom.disabledNotice,Некромантію зараз вимкнено в налаштуваннях. Наявний статус Ліча та захист філактерії залишаються активними.
+spell.chronomancyDisabled,Хрономантію вимкнено в налаштуваннях.
+spell.conjurationDisabled,Чаклунство вимкнено в налаштуваннях.
+spell.necromancyDisabled,Некромантію вимкнено в налаштуваннях.
+banking.unified.repayLoansFirst,"Погасіть чинні банківські позики, перш ніж вимикати Єдиний банк."
+menu.dep.needMorrowind,Потрібні файли Morrowind Data Files
+menu.dep.needLighting,Потрібне покращене освітлення
+menu.dep.needAi,Потрібен покращений ШІ
+menu.dep.needEnhancedUi,Потрібен покращений інтерфейс
+menu.settings.searchStored,Неактивні / лише збережені налаштування ({n})
+prof.page.stores.uncountedOffline,Матеріали зі здобичі чи крамниць потрапляють до Сховища як вільні запаси й підходять для ремісничих станцій.

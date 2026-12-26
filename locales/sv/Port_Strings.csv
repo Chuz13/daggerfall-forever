@@ -13299,7 +13299,24 @@ market.offline.inTransitEta,{eta} kvar
 market.offline.search,Sök
 market.offline.buy,Köp
 market.offline.regional,lokal specialitet
-market.offline.mastersWork,Mästerverk
+market.offline.mastersWork,Mästares verk
 market.offline.noHistory,Inga marknadspriser registrerade ännu.
 market.offline.recentTrades,Senaste köp
 market.offline.empty,Inga varor matchar dina filter på denna tavla.
+necro.law.lichHammerfell,"Förfädernas skändare! Vid Tu'whacca, hugg ner det oheliga odjuret!"
+necro.law.lichStreet,"En vidrig Lich går på våra gator! Vakter, slå larm!"
+necro.law.minionsHammerfell,Vanhelgande! En nekromantiker och deras vandrande lik orenar vår stad!
+necro.law.minionsStreet,Vakter! Nekromanti på torget! Dräp styggelserna!
+necro.law.mildLich,Medborgarna ryggar tillbaka i skräck för din onaturliga uppsyn och viskar efter vakten.
+necro.law.mildMinions,Stadsborna reglar sina dörrar för dina vandrande döda och varnar dig att gå vidare.
+lichdom.disabledNotice,Nekromanti är för närvarande avstängt i Inställningar. Befintlig Lich-status och fylakterieskydd förblir aktiva.
+spell.chronomancyDisabled,Kronomanti är avstängt i Inställningar.
+spell.conjurationDisabled,Besvärjelse är avstängt i Inställningar.
+spell.necromancyDisabled,Nekromanti är avstängt i Inställningar.
+banking.unified.repayLoansFirst,Betala tillbaka dina aktiva banklån innan du inaktiverar Samlad bank.
+menu.dep.needMorrowind,Kräver Morrowind Data Files
+menu.dep.needLighting,Kräver förbättrad belysning
+menu.dep.needAi,Kräver förbättrad AI
+menu.dep.needEnhancedUi,Kräver förbättrat gränssnitt
+menu.settings.searchStored,Inaktiva / endast sparade inställningar ({n})
+prof.page.stores.uncountedOffline,Material du hittar eller köper i butik hamnar i ditt Förråd som lösgods och kan användas vid hantverksstationer.

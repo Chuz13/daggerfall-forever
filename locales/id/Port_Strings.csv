@@ -13303,3 +13303,20 @@ market.offline.mastersWork,Karya Master
 market.offline.noHistory,Belum ada harga pasar yang tercatat.
 market.offline.recentTrades,Pembelian terakhirmu
 market.offline.empty,Tidak ada barang yang cocok dengan filtermu.
+necro.law.lichHammerfell,"Penoda para leluhur! Demi Tu'whacca, tebas makhluk najis itu!"
+necro.law.lichStreet,"Lich keji berjalan di jalanan kita! Penjaga, bunyikan tanda bahaya!"
+necro.law.minionsHammerfell,Penistaan! Seorang nekromanser dan mayat berjalannya menodai kota kita!
+necro.law.minionsStreet,Penjaga! Nekromansi di alun-alun kota! Bantai kekejian itu!
+necro.law.mildLich,Warga mundur ketakutan melihat rupa tak wajarmu dan berbisik memanggil penjaga.
+necro.law.mildMinions,Penduduk mengunci pintu mereka di depan mayat hidupmu dan memperingatkanmu untuk segera pergi.
+lichdom.disabledNotice,Nekromansi saat ini dinonaktifkan di Pengaturan. Status Lich yang ada dan perlindungan filakteri tetap aktif.
+spell.chronomancyDisabled,Kronomansi dinonaktifkan di Pengaturan.
+spell.conjurationDisabled,Konjurasi dinonaktifkan di Pengaturan.
+spell.necromancyDisabled,Nekromansi dinonaktifkan di Pengaturan.
+banking.unified.repayLoansFirst,Lunasi pinjaman bank aktif Anda sebelum menonaktifkan Bank Terpadu.
+menu.dep.needMorrowind,Memerlukan Morrowind Data Files
+menu.dep.needLighting,Memerlukan pencahayaan yang ditingkatkan
+menu.dep.needAi,Memerlukan AI yang ditingkatkan
+menu.dep.needEnhancedUi,Memerlukan UI yang ditingkatkan
+menu.settings.searchStored,Pengaturan tidak aktif / hanya tersimpan ({n})
+prof.page.stores.uncountedOffline,Bahan yang Anda jarah atau beli di toko masuk ke Gudang sebagai barang lepas dan dapat digunakan di stasiun kerajinan.

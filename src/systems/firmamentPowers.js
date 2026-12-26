@@ -57,6 +57,7 @@ import {
 import { blowRoom, guardRoom } from './powerCeiling.js'; // POWER-CEILING: the blow's one product, the guards' one share
 import { registerSpellPowerMod, registerSpellPierceMod } from './spell/spellPower.js';
 import { registerSpellCostMod, effectSchool } from './spellcost.js';
+import { isRealEffect } from './spell/effectKeys.js';
 import { registerCastSpeedMod } from './castSpeed.js';
 import { registerPlayerDamageMod, registerPlayerBlowEvasion, playerEntity } from '../characters/playerEntity.js';
 import { registerPlayerKillListener } from './playerKills.js';
@@ -191,7 +192,7 @@ export function firmamentCastCost(entity, sp, spell = null) {
   const c = fight(entity);
   if (c === NONE) return sp;
   const schools = (spell?.effects ?? [])
-    .filter((e) => e && e.type > -1)
+    .filter(isRealEffect)
     .map((e) => SKILL_KEYS[effectSchool(e)])
     .filter(Boolean);
   const pct = castCostPct(c, schools);

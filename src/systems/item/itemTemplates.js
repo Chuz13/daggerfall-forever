@@ -202,8 +202,8 @@ export function itemBaseValue(item, lookup = templateByIndex) {
 export function setItemFields(item) {
   const named = { ...item, name: item.name ?? templateByIndex(item.templateIndex)?.name };
   if (named.templateIndex === HAND_WRAPS_TEMPLATE) named.material = 0; // HAND-WRAPS: cloth, no metal (a shelf mints at a random one)
-  if ((named.group === 'Weapons' || named.group === 'Armor') && named.quality == null) {
-    named.quality = 1; // Standard (guarantees safe default and migration)
+  if ((named.group === 'Weapons' || named.group === 'Armor') && !named.provenance && named.itemQuality == null && named.quality == null) {
+    named.itemQuality = 1; // Standard default for non-crafted loot (preserves legacy item.quality for repairItemLists migration)
   }
   // RRI1: a custom class's CurrentVariant setter runs ONCE at the mint
   // (ApplyArmorSettings -> SetVariant): the name's prefix, and for fur
@@ -214,8 +214,8 @@ export function setItemFields(item) {
   // read the derived leather half; the fold's stored number is written once on the way in
   const legacyWeight = named.rriVariant && !Number.isFinite(named.weightInKg) ? rriStoredWeight(named) : null;
   let val = itemValueOf(named);
-  if (!Number.isFinite(item?.value) && named.quality != null && (named.group === 'Weapons' || named.group === 'Armor')) {
-    val = Math.max(1, Math.round(val * getQualityPriceMultiplier(named.quality)));
+  if (!Number.isFinite(item?.value) && named.itemQuality != null && (named.group === 'Weapons' || named.group === 'Armor')) {
+    val = Math.max(1, Math.round(val * getQualityPriceMultiplier(named.itemQuality)));
   }
   return {
     ...named,
@@ -375,8 +375,8 @@ export function mintCondition(item) {
     else if (item.group === 'Armor' && isPlate(mat))
       max = Math.trunc((max * (conditionMultipliersByMaterial[plateMetal(mat)] ?? 4)) / 4); // BAL6-GAUNTLETS: the plate decode's one home (armorMaterials.js plateMetal)
   }
-  if (item.quality != null && (item.group === 'Weapons' || item.group === 'Armor')) {
-    max = Math.max(1, Math.round(max * getQualityConditionMaxMultiplier(item.quality)));
+  if (item.itemQuality != null && (item.group === 'Weapons' || item.group === 'Armor')) {
+    max = Math.max(1, Math.round(max * getQualityConditionMaxMultiplier(item.itemQuality)));
   }
   item.maxCondition = max;
   item.currentCondition = max;

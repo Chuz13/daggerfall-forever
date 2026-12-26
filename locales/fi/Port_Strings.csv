@@ -13303,3 +13303,20 @@ market.offline.mastersWork,Mestarin työ
 market.offline.noHistory,Markkinahintoja ei ole vielä kirjattu.
 market.offline.recentTrades,Viimeisimmät ostokset
 market.offline.empty,Mikään tavara ei vastaa suodattimiasi.
+necro.law.lichHammerfell,"Esi-isien häpäisijä! Tu'whaccan nimeen, lyökää epäpyhä hirviö maahan!"
+necro.law.lichStreet,"Iljettävä lich kulkee kaduillamme! Vartijat, hälyttäkää!"
+necro.law.minionsHammerfell,Häpäisy! Nekromantikko ja hänen kävelevät ruumiinsa saastuttavat kaupunkimme!
+necro.law.minionsStreet,Vartijat! Nekromantiaa torilla! Surmatkaa nuo kauhistukset!
+necro.law.mildLich,Kaupunkilaiset kavahtavat kauhuissaan luonnotonta olemustasi ja kuiskaavat vartijoista.
+necro.law.mildMinions,Asukkaat salpaavat ovensa kävelevien kuolleidesi edestä ja kehottavat sinua jatkamaan matkaasi.
+lichdom.disabledNotice,Nekromantia on tällä hetkellä pois päältä asetuksissa. Nykyinen lich-tila ja fylakteerin suoja pysyvät aktiivisina.
+spell.chronomancyDisabled,Kronomantia on pois päältä asetuksissa.
+spell.conjurationDisabled,Kutsu- ja liittolaistaikuus on pois päältä asetuksissa.
+spell.necromancyDisabled,Nekromantia on pois päältä asetuksissa.
+banking.unified.repayLoansFirst,Maksa aktiiviset pankkilainasi takaisin ennen Yhtenäisen pankin poistamista käytöstä.
+menu.dep.needMorrowind,Vaatii Morrowind Data Files -tiedostot
+menu.dep.needLighting,Vaatii parannetun valaistuksen
+menu.dep.needAi,Vaatii parannetun tekoälyn
+menu.dep.needEnhancedUi,Vaatii parannetun käyttöliittymän
+menu.settings.searchStored,Passiiviset / vain tallennetut asetukset ({n})
+prof.page.stores.uncountedOffline,Saaliista tai kaupoista saadut materiaalit menevät Varastoosi irtotavarana ja niitä voi käyttää käsityöpisteillä.

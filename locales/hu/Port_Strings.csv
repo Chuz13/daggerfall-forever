@@ -13303,3 +13303,20 @@ market.offline.mastersWork,Mester remeke
 market.offline.noHistory,Még nincsenek piaci árak rögzítve.
 market.offline.recentTrades,Legutóbbi vásárlások
 market.offline.empty,Nincs a szűrőknek megfelelő áru ezen a táblán.
+necro.law.lichHammerfell,"Ősök meggyalázója! Tu'whaccára, sújtsátok le a szentségtelen fenevadat!"
+necro.law.lichStreet,"Förtelmes Lich járja az utcáinkat! Őrök, riadó!"
+necro.law.minionsHammerfell,Szentségtörés! Egy nekromanta és járkáló hullái beszennyezik városunkat!
+necro.law.minionsStreet,Őrök! Nekromancia a főtéren! Végezzetek a förtelmekkel!
+necro.law.mildLich,"A polgárok rémülten húzódnak vissza természetellenes alakodtól, és suttogva az őrségért kiáltanak."
+necro.law.mildMinions,"A városlakók elreteszelik ajtaikat járkáló halottaid elől, és figyelmeztetnek, hogy állj tovább."
+lichdom.disabledNotice,A Nekromancia jelenleg ki van kapcsolva a Beállításokban. A meglévő Lich állapot és a filaktérium védelme aktív marad.
+spell.chronomancyDisabled,A Kronomancia ki van kapcsolva a Beállításokban.
+spell.conjurationDisabled,A Megidézés ki van kapcsolva a Beállításokban.
+spell.necromancyDisabled,A Nekromancia ki van kapcsolva a Beállításokban.
+banking.unified.repayLoansFirst,"Fizesd vissza az aktív banki kölcsöneidet, mielőtt kikapcsolod az Egységes bankot."
+menu.dep.needMorrowind,Morrowind Data Files fájlokat igényel
+menu.dep.needLighting,Továbbfejlesztett világítást igényel
+menu.dep.needAi,Továbbfejlesztett MI-t igényel
+menu.dep.needEnhancedUi,Továbbfejlesztett felületet igényel
+menu.settings.searchStored,Inaktív / csak mentett beállítások ({n})
+prof.page.stores.uncountedOffline,"A zsákmányolt vagy boltban vett anyagok szabad készletként kerülnek a Raktárba, és felhasználhatók a kézműves állomásokon."

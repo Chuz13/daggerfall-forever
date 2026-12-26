@@ -5,7 +5,7 @@
 // - Life Tap (49,255) -> Restoration
 // - Bone Armor (51,255) -> Alteration
 
-import { FORK_FLAGS } from '../../config/forkFlags.js';
+import { NecroConfig, CORPSE_REQ_MODES, isNecroActive } from './necroConfig.js';
 import { getCorpse, consumeCorpse, corpsesNear, CORPSE_STATE, isHumanoidCorpse } from './corpseRegistry.js';
 
 const hasQuestLoot = (c) =>
@@ -16,7 +16,6 @@ import { canAffordUndead, removeUndeadMinion, calculateUndeadCapacity, usedUndea
 import { spawnMinion, allSpawnedMinions, detonateMinion } from './minionController.js';
 import { skillValue, displaySkillValue, realSkillValue, SKILLS } from '../skills.js';
 import { liveStat } from '../statMods.js';
-import { NecroConfig, CORPSE_REQ_MODES } from './necroConfig.js';
 import { breakMortalDisguise } from './lichdomStatus.js';
 const dice100 = (chance, roll01 = Math.random()) => Math.floor(roll01 * 100) < chance;
 
@@ -654,7 +653,7 @@ export function massAnimateDeadSpell() {
  * @returns {{ success: boolean, minion?: object, reason?: string }}
  */
 export function castAnimateDead(caster, targetCorpse, options = {}) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) {
+  if (!isNecroActive()) {
     return { success: false, reason: 'Necromancy is disabled' };
   }
 
@@ -859,7 +858,7 @@ export function castAnimateDead(caster, targetCorpse, options = {}) {
  * @returns {{ success: boolean, hitCount: number, damage: number, reason?: string }}
  */
 export function castCorpseExplosion(caster, targetCorpse, options = {}) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) {
+  if (!isNecroActive()) {
     return { success: false, hitCount: 0, damage: 0, reason: 'Necromancy is disabled' };
   }
 
@@ -1160,7 +1159,7 @@ export function castControlUndead(
   target,
   { magnitude = 20, duration = 15, chance = 100, rolls = Math.random } = {},
 ) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) {
+  if (!isNecroActive()) {
     return { success: false, reason: 'Necromancy is disabled' };
   }
   if (!target || target.dead || target.entity?.dead) {
@@ -1262,7 +1261,7 @@ export function castControlUndead(
  * @returns {{ success: boolean, minion?: object, consumedCount: number, consumedCorpses?: Array<object>, reason?: string, reasonCode?: string }}
  */
 export function castSutureCadaver(caster, targetCorpse = null, options = {}) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) {
+  if (!isNecroActive()) {
     return { success: false, consumedCount: 0, reason: 'Necromancy is disabled', reasonCode: 'DISABLED' };
   }
 
@@ -1356,7 +1355,7 @@ export function castSutureCadaver(caster, targetCorpse = null, options = {}) {
  * @returns {{ success: boolean, raised: Array<object>, raisedCount: number, failedChanceCount: number, radius: number, stoppedByCapacity: boolean, reason?: string }}
  */
 export function castMassAnimateDead(caster, targetOrigin = null, options = {}) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) {
+  if (!isNecroActive()) {
     return {
       success: false,
       raised: [],

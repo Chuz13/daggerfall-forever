@@ -43,6 +43,7 @@ export function createNewRecord() {
     harvestedNodes: { day: 0, keys: [] },
     hunt: { hides: 0, high: 0 },
     hauls: 0,
+    master: { made: false, last: null, day: null },
   };
 }
 
@@ -72,6 +73,14 @@ export function sanitizeRecord(data) {
       high: Number.isSafeInteger(data.hunt?.high) ? data.hunt.high : 0,
     },
     hauls: Number.isSafeInteger(data.hauls) ? data.hauls : 0,
+    master:
+      data.master && typeof data.master === 'object'
+        ? {
+            made: Boolean(data.master.made),
+            last: data.master.last ?? null,
+            day: Number.isSafeInteger(data.master.day) ? data.master.day : null,
+          }
+        : { made: false, last: null, day: null },
   };
 }
 
@@ -258,6 +267,7 @@ export function createOfflineProfBook({
     maps,
     nowMinutes,
     saveSoon,
+    isOpen: () => isOfflineProfessionsActive(),
   });
 
   const book = createProfBook({

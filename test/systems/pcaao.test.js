@@ -578,13 +578,13 @@ test('AUDIT PCO1: the archery arm registers on the STOCK path too - InitMod regi
   assert.match(f, /weaponAttackDamage\(attacker, target, damageModifiers, weapon, rolls, weaponAnimTime, \{ unaware: !!unaware \}\)/, 'the stock core hands the draw down (SET2: and the host\'s word the foe had not noticed me)');
 });
 
-test('AUDIT PCO1: a CLASS enemy\'s bare fists deal nothing under the overhaul - CalculateHandToHandAttackDamage gives a non-player only its damageModifier, which is 0 for anyone but the player (bug for bug; a knight whose sword the wear broke fights for 0)', () => {
+test('DFF-INTENT (W8-fix): an unarmed CLASS enemy rolls real Hand-to-Hand damage under PCAAO (just like classic formulas.js), while monsters keep damageModifier passthrough', () => {
   const p = mkPlayer();
   const foe = classEnemy(17);   // a Knight, unarmed
-  assert.equal(pcaaoHandToHandAttackDamage(foe, p, 0, false, fixed(0.5)), 0, 'the helper: 0 + 0, floored to 0, no enemy-type term');
+  assert.ok(pcaaoHandToHandAttackDamage(foe, p, 0, false, fixed(0.5)) > 0, 'unarmed class enemy deals real H2H damage');
   let landed = 0;
   for (let i = 0; i < 20; i++) landed += pcaaoAttackDamage(foe, p, { weapon: null, rolls: fixed(0.01), dfRand: fixed(0), modules: M });
-  assert.equal(landed, 0, 'the whole blow: every hit lands for 0');
+  assert.ok(landed > 0, 'unarmed class enemy blows land for > 0 damage');
   // the player's fists still roll (the `player` arm), and a MONSTER's summed natural damage is its modifier
   assert.ok(pcaaoHandToHandAttackDamage(p, foe, 0, true, fixed(0.5)) > 0);
   assert.equal(pcaaoHandToHandAttackDamage(monster(0), p, 7, false, fixed(0.5)), 7, 'a monster: its summed damage, plus a 0 enemy-type term for a career with no bits');

@@ -103,7 +103,7 @@ function warnOnce(key, text) {
  * says so once.
  */
 export function quietTokens(message) {
-  if (!message) return null;
+  if (!message || typeof message.getTextTokens !== 'function') return null;
   const quest = message.parentQuest ?? null;
   try {
     return quietly(quest, () => message.getTextTokens(-1, QUIET_ROLL, true, false));
@@ -225,7 +225,7 @@ export function clocksNamed(message) {
  *  unexpanded, so nothing moves. Variant 0, the quiet read's. */
 function saidOf(message, symbolName) {
   const said = new Set();
-  if (!symbolName) return said;
+  if (!symbolName || typeof message?.getTextTokens !== 'function') return said;
   for (const token of message.getTextTokens(0, QUIET_ROLL, false)) {
     if (!token.text) continue;
     for (const word of token.text.split(' ')) {

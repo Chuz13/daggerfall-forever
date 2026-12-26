@@ -25,6 +25,7 @@ import { getItemHands, ITEM_HANDS } from './equip.js';
 import { registerEntityFold, registerWeaponBlowMod, computeEntityMods } from './entityMods.js';
 import { registerAbsorptionChance } from './absorption.js';
 import { registerSpellCostMod, castSchool } from './spellcost.js';
+import { isRealEffect } from './spell/effectKeys.js';
 import { registerSpellPowerMod } from './spell/spellPower.js';
 import { registerCastSpeedMod } from './castSpeed.js';
 import { registerSwingPaceMod } from '../characters/weaponStates.js';
@@ -155,7 +156,7 @@ function racialAbsorb(entity) {
 function spellSchools(entity, spell) {
   const out = [];
   for (const e of spell?.effects ?? []) {
-    if (e && e.type >= 0) out.push(castSchool(entity, spell, e));
+    if (isRealEffect(e)) out.push(castSchool(entity, spell, e));
   }
   return out;
 }

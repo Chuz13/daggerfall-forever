@@ -210,6 +210,8 @@ export const ITEM_FIELDS = Object.freeze({
   // PROF3: a crafted piece (systems/smithItems.js) - its quality (0 Crude .. 4 Masterwork), its provenance id (the
   // service's `products`), the maker's name at the moment of making; a Repair Kit's metal (DFU's material, 0..9)
   quality: int({ min: 0, max: 4 }),
+  // ITEMS-QUALITY: mod quality tier (0 Crude .. 4 Masterwork), separated from DFO Crafting/Tempering item.quality
+  itemQuality: int({ min: 0, max: 4 }),
   provenance: str(),
   maker: str(),
   kitMetal: int({ min: 0, max: 9 }),

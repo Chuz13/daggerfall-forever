@@ -386,16 +386,20 @@ function stagger(ai, s, ent, weight, now, duration = staggerSeconds(weight), sta
  * ACTIVE-BLOCK (Stage 3): force a direct stagger on `ai`/`ent` from a timed Parry or Shove.
  * Works both with Enhanced AI on and off (`enemyMotor.js` reads `staggerUntil` directly, and `registerBlowTakenMod('tell-stagger')` applies +25% damage).
  */
-export function forceStaggerFoe(ai, ent = null, durationS = 1.15) {
+export function forceStaggerFoe(ai, ent = null, durationS = 1.15, { source = 'parry' } = {}) {
   if (!ai || ent?.staffBoss || ent?.apotheosisAvatar) return false;
   const now = clock();
+  const s = ai._tac;
+  if (source === 'shove' || source === 'push') {
+    if (s?.state === 'windup' && s.blow?.iron) return false;
+    if (s && s.staggerReady > now) return false;
+  }
   const dur = Math.max(0.25, Number(durationS) || 1.15);
   const until = now + dur;
   breakWindup(ai);
   ai._tacStrike = false;
   ai._tacShoot = false;
   ai.moving = false;
-  const s = ai._tac;
   if (s) {
     s.state = 'staggered';
     s.staggerFrom = now;

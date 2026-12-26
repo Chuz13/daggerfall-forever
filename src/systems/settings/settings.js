@@ -303,9 +303,9 @@ export const LIVE = Object.freeze({
  *  player cannot find out about. */
 const NO_MOD_LOADER = 'there is no mod loader to set up';
 export const UNAVAILABLE = Object.freeze({
-  'Enhancements/EnhancedCombatAI': 'this game uses the classic enemy AI',
+  'Enhancements/EnhancedCombatAI': 'configured via the Enhanced AI row in Combat settings',
   'Enhancements/AdvancedClimbing': 'this game uses the classic climbing',
-  'Enhancements/LypyL_ModSystem': NO_MOD_LOADER,
+  'Enhancements/LypyL_ModSystem': 'configured via built-in Mods and custom plugins',
   'Enhancements/CompressModdedTextures': NO_MOD_LOADER,
   'Experimental/CustomBooksImport': NO_MOD_LOADER,
   'Daggerfall/MyDaggerfallPath': 'you choose a folder or zip in your browser instead of a path',

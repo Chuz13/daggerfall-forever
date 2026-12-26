@@ -3,6 +3,7 @@
 // Registers `dff:alchemy`, dynamic potency/save/potent helpers, and character sheet tooltips.
 // Active by default when Effect-Based Alchemy (`skyrimAlchemy`) is on and `alchemyProgression !== 'professions'`.
 
+import { FORK_FLAGS } from '../../config/forkFlags.js';
 import { t } from '../textManager.js';
 import { getPref, addPrefListener } from '../uiPrefs.js';
 import { playerEntity } from '../../characters/playerEntity.js';
@@ -11,7 +12,9 @@ import { registerSkill, isSkillRegistered, ensureCustomSkillEntry } from '../ski
 export const ALCHEMY_SKILL = 'dff:alchemy';
 
 export const alchemySkillEnabled = () =>
-  getPref('skyrimAlchemy') !== false && getPref('alchemyProgression') !== 'professions';
+  getPref('skyrimAlchemy') !== false &&
+  (getPref('alchemyProgression') !== 'professions' ||
+    !(FORK_FLAGS.ENABLE_OFFLINE_PROFESSIONS && getPref('offlineProfessions') !== false));
 
 /**
  * Quadratic potency scaling curve: 0.65x at rank 0 -> 1.75x at 50 -> 3.50x at 100 (+up to 0.5x overcap).
@@ -102,7 +105,7 @@ export function registerBuiltinAlchemy() {
   if (!_wired) {
     _wired = true;
     addPrefListener((key) => {
-      if (key !== 'alchemyProgression' && key !== 'skyrimAlchemy') return;
+      if (key !== 'alchemyProgression' && key !== 'skyrimAlchemy' && key !== 'offlineProfessions') return;
       if (alchemySkillEnabled()) {
         ensureCustomSkillEntry(playerEntity, ALCHEMY_SKILL);
       }

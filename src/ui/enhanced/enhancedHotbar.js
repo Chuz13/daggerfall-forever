@@ -881,8 +881,8 @@ function paint(fromFrame = false) {
   const payFor = (v) => {
     if (v.empty || v.type !== 'spell' || v.ghost || !v.spell || !entity) return null;
     const spRes = calculateCastCost(v.spell, entity);
-    const spCost = spRes?.freeCast ? 0 : (Number.isFinite(spRes?.sp) ? spRes.sp : 0);
-    const pay = resolveCastPayment(entity, v.spell, spCost, { free: !!spRes?.freeCast, isFreeCast: !!spRes?.freeCast });
+    const spCost = Number.isFinite(spRes?.sp) ? spRes.sp : 0;
+    const pay = resolveCastPayment(entity, v.spell, spCost, { free: false, isFreeCast: !!spRes?.freeCast });
     const hpOnly = pay.health > 0 && pay.magicka === 0;
     return { cost: hpOnly ? pay.health : pay.magicka, hp: hpOnly, ok: !!pay.ok };
   };
@@ -1041,7 +1041,7 @@ function iconFor(s, i, item, entity, spellIcon = null, mwIcon = null, keyCache =
   };
   let pic = null;
   if (item) {
-    const mw = modelIconUrl(item, Math.round(fit.box * fit.dpr), fpArm);
+    const mw = modelIconUrl(item, Math.round(fit.box * fit.dpr), fpArm, entity ?? undefined);
     if (mw) pic = { src: mw, w: fit.box, h: fit.box, smooth: true };
     else {
       pic = image

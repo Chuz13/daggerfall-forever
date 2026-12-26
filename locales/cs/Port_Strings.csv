@@ -13299,7 +13299,24 @@ market.offline.inTransitEta,zbývá {eta}
 market.offline.search,Hledat
 market.offline.buy,Koupit
 market.offline.regional,místní specialita
-market.offline.mastersWork,Mistrovské dílo
+market.offline.mastersWork,Práce mistra
 market.offline.noHistory,Zatím nebyly zaznamenány žádné ceny.
 market.offline.recentTrades,Nedávné nákupy
 market.offline.empty,Vašim filtrům na této vývěsce neodpovídá žádné zboží.
+necro.law.lichHammerfell,"Znesvětiteli předků! Při Tu'whaccovi, srazte tu bezbožnou zrůdu!"
+necro.law.lichStreet,"Ohavný Lich kráčí našimi ulicemi! Stráže, bijte na poplach!"
+necro.law.minionsHammerfell,Znesvěcení! Nekromant a jeho kráčející mrtvoly poskvrňují naše město!
+necro.law.minionsStreet,Stráže! Nekromancie na náměstí! Pobijte ty ohavnosti!
+necro.law.mildLich,Měšťané se s hrůzou odtahují od vašeho nepřirozeného zjevu a šeptem volají stráž.
+necro.law.mildMinions,"Obyvatelé zamykají dveře před vašimi mrtvými a varují vás, abyste odešli."
+lichdom.disabledNotice,Nekromancie je v Nastavení vypnuta. Stávající stav Liche a ochrana fylaktéria zůstávají aktivní.
+spell.chronomancyDisabled,Chronomancie je v Nastavení vypnuta.
+spell.conjurationDisabled,Vyvolávání je v Nastavení vypnuto.
+spell.necromancyDisabled,Nekromancie je v Nastavení vypnuta.
+banking.unified.repayLoansFirst,Před vypnutím Jednotné banky splaťte své aktivní bankovní půjčky.
+menu.dep.needMorrowind,Vyžaduje soubory Morrowind Data Files
+menu.dep.needLighting,Vyžaduje vylepšené osvětlení
+menu.dep.needAi,Vyžaduje vylepšenou AI
+menu.dep.needEnhancedUi,Vyžaduje vylepšené rozhraní
+menu.settings.searchStored,Neaktivní / pouze uložená nastavení ({n})
+prof.page.stores.uncountedOffline,Materiály z kořisti nebo obchodů se ukládají do Skladu jako volné zásoby a lze je použít na řemeslných stanicích.

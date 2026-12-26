@@ -21,6 +21,9 @@ import {
   SECRET_MASTER_APPARATUS_IDS,
 } from '../alchemy/alchemyApparatus.js';
 import { foundApparatusIds, noteApparatusFind } from '../alchemy/alchemyStore.js';
+import { lootRarityOn, rarityEligible, rollRarity, applyRarity } from '../loot/lootRarity.js';
+import { sigilStone } from '../gate/gateSpoils.js';
+import { starglass } from '../starfall/starglass.js';
 
 let _nextUid = 900000;
 function ensureValidItem(item, rng) {
@@ -139,6 +142,30 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
   if (isMain && lvl >= 10) {
     const relic = rollEsRelicForContext({ source: 'pile', level: lvl, dungeonType: -1, boss: true, chanceOverride: 0.03 }, rng)[0];
     if (relic) items.push(relic);
+  }
+
+  if (lootRarityOn()) {
+    const source = {
+      tier: isMain ? Math.min(18, Math.max(4, Math.floor(lvl * 0.75))) : Math.min(12, Math.max(2, Math.floor(lvl * 0.5))),
+      mult: qualityMult,
+      rollerLevel: lvl,
+    };
+    for (const it of items) {
+      if (!rarityEligible(it)) continue;
+      const tier = rollRarity(source, rng);
+      if (tier !== 'common') applyRarity(it, tier, rng);
+    }
+  }
+
+  if (isMain && lvl >= 6) {
+    if (rng() < Math.min(0.45, 0.12 * qualityMult)) {
+      const ember = ensureValidItem(Object.assign(sigilStone(), { stackCount: 1 }), rng);
+      if (ember) items.push(ember);
+    }
+    if (rng() < Math.min(0.4, 0.1 * qualityMult)) {
+      const glass = ensureValidItem(starglass(1), rng);
+      if (glass) items.push(glass);
+    }
   }
 
   rollMiniDungeonSpellTome(items, isMain, rng);

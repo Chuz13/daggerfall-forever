@@ -560,7 +560,7 @@ test('Ascended God Base Boons (+500 HP/MP/Fatigue), real Portfolio Passives, and
   const shMods = computeApotheosisPortfolioMods(god);
   assert.equal(shMods.stats.agility, 20);
   assert.equal(shMods.skills[SKILLS.Backstabbing], 25);
-  assert.equal(shMods.fallLess, 0.5);
+  assert.equal(shMods.fallLess, 50);
 
   // Switch to Order -> +20 PER/LUC, +25% elemental/magic resist, +25 standing
   selectApotheosisPortfolio(god, 'order', { nowMinutes: 50030, free: true });

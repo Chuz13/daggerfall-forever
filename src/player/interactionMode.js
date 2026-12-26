@@ -49,6 +49,7 @@ export const MODE_ACTIONS = Object.freeze({
 });
 
 let _mode = 'grab'; // PlayerActivate.cs:70 - PlayerActivateModes.Grab
+let _modeSource = 'player';
 const _modeListeners = new Set();
 
 export function onInteractionModeChange(fn) {
@@ -58,12 +59,16 @@ export function onInteractionModeChange(fn) {
 }
 
 export const getInteractionMode = () => _mode;
+export const getInteractionModeSource = () => _modeSource;
 export function setInteractionMode(m, meta = undefined) {
   if (!MODES.includes(m)) return false;
   const prev = _mode;
+  const nextSource = meta?.source ?? 'player';
+  const prevSource = _modeSource;
   _mode = m;
-  if (m !== prev && _modeListeners.size > 0) {
-    const evt = { mode: m, prev, source: meta?.source ?? 'player' };
+  _modeSource = nextSource;
+  if ((m !== prev || nextSource !== prevSource) && _modeListeners.size > 0) {
+    const evt = { mode: m, prev, source: nextSource };
     for (const fn of [..._modeListeners]) {
       try {
         fn(evt);

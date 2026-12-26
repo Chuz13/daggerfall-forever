@@ -41,6 +41,7 @@
 
 import { masterSkillsActive, masterCappedSkill } from './masterSkills.js'; // SOFTCAP3: a leaf
 import { foeMarkStrength } from './foeStrength.js';
+import { getSkillDef, getAllCustomSkills } from './skills/skillRegistry.js';
 
 export const SKILL_SOFT_CAP = 100;
 export const SKILL_HARD_CAP = 200;
@@ -115,12 +116,20 @@ const COMBAT_SKILL_IDS = new Set([19, 20, 28, 29, 30, 31, 32, 33, 34]); // Backs
 const MAGIC_SKILL_IDS = new Set([22, 23, 24, 25, 26, 27]); // the six schools
 
 export const SKILL_CATEGORY = Object.freeze({ combat: 'combat', magic: 'magic', utility: 'utility' });
-export const skillCategory = (id) =>
-  COMBAT_SKILL_IDS.has(id)
+export const skillCategory = (id) => {
+  if (typeof id === 'string') {
+    const def = getSkillDef(id);
+    if (!def) return SKILL_CATEGORY.utility;
+    if (def.isMagic || def.category === 'magic') return SKILL_CATEGORY.magic;
+    if (def.category === 'combat' || def.category === 'armor' || def.isArmor) return SKILL_CATEGORY.combat;
+    return SKILL_CATEGORY.utility;
+  }
+  return COMBAT_SKILL_IDS.has(id)
     ? SKILL_CATEGORY.combat
     : MAGIC_SKILL_IDS.has(id)
       ? SKILL_CATEGORY.magic
       : SKILL_CATEGORY.utility;
+};
 
 /** How long a struck/striking foe stays "the foe" for the tallies that follow the blow. */
 export const CHALLENGE_TTL_MS = 6000;
@@ -353,12 +362,22 @@ const clamp01 = (x) => Math.max(0, Math.min(1, x));
  *  100 a mastered skill alone - SOFTCAP4 - at a quarter a point and the milestones), without what is worn or cast on it.
  *  What the foes' edge reads below, and what a school's potency reads (systems/spell/spellPower.js schoolPotency): the climb
  *  that raises the foes is the climb that pays the caster. */
-export const climbedSkill = (entity, id) => effectiveSkill(masterCappedSkill(entity, entity?.skills?.[id] ?? 0, id));
+const edgeSkillIds = () => [
+  ...EDGE_SKILL_IDS,
+  ...getAllCustomSkills({ activeOnly: true })
+    .filter((d) => d.isMagic || d.category === 'magic' || d.category === 'combat' || d.category === 'armor' || d.isArmor)
+    .map((d) => d.id),
+];
+
+export const climbedSkill = (entity, id) => {
+  const raw = typeof id === 'string' ? (entity?.customSkills?.[id]?.value ?? 0) : (entity?.skills?.[id] ?? 0);
+  return effectiveSkill(masterCappedSkill(entity, raw, id));
+};
 
 export function combatEdge(entity) {
   // SOFTCAP3: no edge while mentoring, and none while Master Skills is off (or offline) - the climb is opt-in
   if (!Array.isArray(entity?.skills) || entity._mentor || !masterSkillsActive(entity)) return 0;
-  const gains = EDGE_SKILL_IDS.map((id) => Math.max(0, climbedSkill(entity, id) - SKILL_SOFT_CAP)) // SOFTCAP4: mastered skills only; BAL9b: the climb's one home
+  const gains = edgeSkillIds().map((id) => Math.max(0, climbedSkill(entity, id) - SKILL_SOFT_CAP)) // SOFTCAP4: mastered skills only; BAL9b: the climb's one home
     .sort((a, b) => b - a)
     .slice(0, EDGE_TOP_N);
   return gains.reduce((a, g) => a + g, 0) / EDGE_TOP_N;
@@ -389,7 +408,11 @@ export function veteranProgress(entity) {
   if (!Array.isArray(entity?.skills) || entity._mentor || !masterSkillsActive(entity)) return 0;
   const from = ENEMY_SCALING.veteranFrom,
     span = SKILL_SOFT_CAP - from;
-  const parts = EDGE_SKILL_IDS.map((id) => clamp01((Math.min(SKILL_SOFT_CAP, entity.skills[id] ?? 0) - from) / span))
+  const parts = edgeSkillIds()
+    .map((id) => {
+      const raw = typeof id === 'string' ? (entity.customSkills?.[id]?.value ?? 0) : (entity.skills[id] ?? 0);
+      return clamp01((Math.min(SKILL_SOFT_CAP, raw) - from) / span);
+    })
     .sort((a, b) => b - a)
     .slice(0, EDGE_TOP_N);
   return parts.reduce((a, g) => a + g, 0) / EDGE_TOP_N;

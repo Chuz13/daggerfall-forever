@@ -100,11 +100,12 @@ export function provinceTagOfRegion(regionIndex, raceName = '') {
 }
 
 /** Mint a save-safe styled Armor item on a canonical Daggerfall armor template. */
-export function createMwStyledArmor(styleId, templateIndex, { quality = null, rolls = Math.random } = {}) {
+export function createMwStyledArmor(styleId, templateIndex, { itemQuality = null, quality = null, rolls = Math.random } = {}) {
   const def = mwArmorStyleDef(styleId);
   if (!def || !def.slots[templateIndex]) return null;
   const material = def.baseMaterial;
   const variant = clampArmorVariant(templateIndex, material, Math.floor(rolls() * 4));
+  const iq = itemQuality ?? quality;
   const item = mintCondition(
     setItemFields({
       group: 'Armor',
@@ -113,7 +114,7 @@ export function createMwStyledArmor(styleId, templateIndex, { quality = null, ro
       variant,
       dye: def.dye,
       mwStyle: styleId,
-      ...(quality != null ? { quality } : {}),
+      ...(iq != null ? { itemQuality: iq } : {}),
     }),
   );
   if (!item) return null;
@@ -132,10 +133,10 @@ export function createMwStyledArmor(styleId, templateIndex, { quality = null, ro
 }
 
 /** Mint a save-safe styled Weapon item on a canonical Daggerfall weapon template. */
-export function createMwStyledWeapon(styleId, templateIndex, { quality = null } = {}) {
+export function createMwStyledWeapon(styleId, templateIndex, { itemQuality = null, quality = null } = {}) {
   const def = mwWeaponStyleDef(styleId);
   if (!def || !def.weapons[templateIndex]) return null;
-  const item = weaponOfMaterial(templateIndex, def.baseMaterial, quality);
+  const item = weaponOfMaterial(templateIndex, def.baseMaterial, itemQuality ?? quality);
   if (!item) return null;
   item.mwStyle = styleId;
   const baseW = unitWeightInKg(item);
@@ -159,13 +160,14 @@ const SET_SLOT_ORDER = Object.freeze([
 ]);
 
 /** Create all available pieces (+ primary shield) of an armor style. */
-export function createMwArmorSet(styleId, { quality = null, rolls = Math.random } = {}) {
+export function createMwArmorSet(styleId, { itemQuality = null, quality = null, rolls = Math.random } = {}) {
   const avail = new Set(availableMwArmorSlots(styleId));
   if (!avail.size) return [];
   const out = [];
+  const iq = itemQuality ?? quality;
   for (const tmpl of SET_SLOT_ORDER) {
     if (!avail.has(tmpl)) continue;
-    const it = createMwStyledArmor(styleId, tmpl, { quality, rolls });
+    const it = createMwStyledArmor(styleId, tmpl, { itemQuality: iq, rolls });
     if (it) out.push(it);
   }
   const shieldTmpl = avail.has(ARMOR_ENUM.Round_Shield)
@@ -174,7 +176,7 @@ export function createMwArmorSet(styleId, { quality = null, rolls = Math.random 
       ? ARMOR_ENUM.Tower_Shield
       : null;
   if (shieldTmpl != null) {
-    const sh = createMwStyledArmor(styleId, shieldTmpl, { quality, rolls });
+    const sh = createMwStyledArmor(styleId, shieldTmpl, { itemQuality: iq, rolls });
     if (sh) out.push(sh);
   }
   return out;

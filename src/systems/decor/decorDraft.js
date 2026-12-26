@@ -42,7 +42,7 @@ export function decorDelta(before, after) {
 
 /** What the session costs, split. `delta` is the purse's net (negative: it pays). `pay` is what is spent.
  *  `back` is what comes back. A hall spends `pay` from the keeper and gives `back` to the guild, and does not net them. */
-export function decorDraftParts(before, after) {
+export function decorDraftParts(before, after, opts = undefined) {
   const was = new Map((before ?? []).filter((p) => p?.id).map((p) => [p.id, p]));
   const now = new Map((after ?? []).filter((p) => p?.id).map((p) => [p.id, p]));
   let delta = 0;
@@ -53,17 +53,17 @@ export function decorDraftParts(before, after) {
     if (d > 0) back += d;
     else if (d < 0) pay -= d;
   };
-  for (const [id, p] of was) if (!now.has(id)) add(decorGoldMove(p, null, p.paid).delta);
+  for (const [id, p] of was) if (!now.has(id)) add(decorGoldMove(p, null, p.paid, opts).delta);
   for (const [id, p] of now) {
     const old = was.get(id) ?? null;
-    if (!old || shapeOf(old) !== shapeOf(p)) add(decorGoldMove(old, p, old?.paid ?? 0).delta);
+    if (!old || shapeOf(old) !== shapeOf(p)) add(decorGoldMove(old, p, old?.paid ?? 0, opts).delta);
   }
   return { delta, pay, back };
 }
 
 /** What the record gains for the whole session (negative: the purse pays), off the same law as one piece. */
-export function decorDraftGold(before, after) {
-  return decorDraftParts(before, after).delta;
+export function decorDraftGold(before, after, opts = undefined) {
+  return decorDraftParts(before, after, opts).delta;
 }
 
 /** The bar's line in a guild hall: the keeper pays the cost, and what comes back is the guild's. */

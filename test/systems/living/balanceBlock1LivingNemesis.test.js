@@ -13,13 +13,16 @@ import { buildLivingSiteBlueprint, LIVING_SITE_KINDS } from '../../../src/system
 import { resetLivingConfig } from '../../../src/systems/living/livingConfig.js';
 import { restoreLivingSaveData } from '../../../src/systems/living/livingDirector.js';
 
-test('Block 1: heroThreatOf respects ignoreLootRarity bypass for LT/Nemesis scaling', () => {
+test('Block 1: heroThreatOf stays active when LootRarity is false and obeys heroThreatMode=off', () => {
   _resetForTests();
   setPref('lootRarity', false);
   const player = { level: 15, renown: 25 };
-  assert.equal(heroThreatOf(player), null, 'vanilla gate off when LootRarity is false');
+  const decoupled = heroThreatOf(player);
+  assert.ok(decoupled && decoupled.damage > 1 && decoupled.health > 1, 'W2a: heroThreatOf decoupled from LootRarity');
   const forced = heroThreatOf(player, { ignoreLootRarity: true });
   assert.ok(forced && forced.damage > 1 && forced.health > 1, 'LT/Nemesis bypasses LootRarity off');
+  setPref('heroThreatMode', 'off');
+  assert.equal(heroThreatOf(player), null, 'heroThreatMode=off disables hero threat');
   _resetForTests();
 });
 

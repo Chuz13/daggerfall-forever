@@ -307,10 +307,11 @@ test('Phase 4.4 Final: Complete Pax Amaranth (0 Faith, 4 Portfolios, 4 Auras, Wo
   assert.equal(wpn.apotheosisUnbreakable, true);
   assert.equal(wpn.apotheosisGodWeapon, true);
   assert.equal(wpn.isIdentified, true);
-  assert.equal(wpn.quality, 4);
+  assert.equal(wpn.itemQuality, 4);
+  assert.equal(wpn.rarity, 'gilded');
   assert.equal(sovereignWeaponCardLines(wpn).length, 4);
   setPref(LOOT_RARITY_KEY, true);
-  assert.equal(rarityAttr(wpn), 'legendary');
+  assert.equal(rarityAttr(wpn), 'gilded');
   assert.ok(equipItem(god, wpn) !== null, 'Sovereign Weapon must be equippable');
   assert.equal(lowerCondition(wpn, 5000, god), false);
   assert.equal(wpn.currentCondition, wpn.maxCondition);

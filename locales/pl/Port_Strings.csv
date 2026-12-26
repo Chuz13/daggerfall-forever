@@ -13303,3 +13303,20 @@ market.offline.mastersWork,Dzieło mistrza
 market.offline.noHistory,Nie zapisano jeszcze żadnych cen rynkowych.
 market.offline.recentTrades,Ostatnie zakupy
 market.offline.empty,Żadne towary nie pasują do wybranych filtrów.
+necro.law.lichHammerfell,"Plugawco przodków! Na Tu'whaccę, powalcie tę bezbożną bestię!"
+necro.law.lichStreet,"Ohydny Lisz kroczy naszymi ulicami! Straż, bić na alarm!"
+necro.law.minionsHammerfell,Świętokradztwo! Nekromanta i jego chodzące trupy bezczeszczą nasze miasto!
+necro.law.minionsStreet,Straż! Nekromancja na miejskim placu! Zgładźcie te plugastwa!
+necro.law.mildLich,Mieszczanie cofają się ze strachem przed twym nienaturalnym obliczem i szeptem wzywają straż.
+necro.law.mildMinions,"Mieszkańcy ryglują drzwi przed twymi żywymi trupami i ostrzegają, byś poszedł dalej."
+lichdom.disabledNotice,Nekromancja jest obecnie wyłączona w Ustawieniach. Obecny status Lisza i ochrona filakterium pozostają aktywne.
+spell.chronomancyDisabled,Chronomancja jest wyłączona w Ustawieniach.
+spell.conjurationDisabled,Przywoływanie jest wyłączone w Ustawieniach.
+spell.necromancyDisabled,Nekromancja jest wyłączona w Ustawieniach.
+banking.unified.repayLoansFirst,Spłać aktywne pożyczki bankowe przed wyłączeniem Zunifikowanego banku.
+menu.dep.needMorrowind,Wymaga plików Morrowind Data Files
+menu.dep.needLighting,Wymaga ulepszonego oświetlenia
+menu.dep.needAi,Wymaga ulepszonej SI
+menu.dep.needEnhancedUi,Wymaga ulepszonego interfejsu
+menu.settings.searchStored,Nieaktywne / tylko zapisane ustawienia ({n})
+prof.page.stores.uncountedOffline,Materiały zdobyte jako łup lub kupione w sklepie trafiają do Magazynu jako luźne zapasy i można ich używać przy stanowiskach rzemieślniczych.

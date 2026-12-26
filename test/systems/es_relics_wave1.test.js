@@ -711,7 +711,7 @@ test('ES Relics Wave 2: all 20 new relics (Folium, Xarxes, Totem, Eye of Baan Da
     assert.equal(player._mods.stats.intelligence, 12); // +2 Folium overflow +10 mentors
     assert.equal(player._mods.stats.willpower, 26); // +1 Folium overflow +10 mentors +15 torug
     assert.equal(player._mods.skills[SKILLS.HandToHand], 15);
-    assert.equal(player._mods.fallLess, 0.5);
+    assert.equal(player._mods.fallLess, 50);
     assert.equal(player._mods.armorParts[0], 4); // +2 chorrol +2 torug
 
     // Escutcheon of Chorrol -15% incoming damage

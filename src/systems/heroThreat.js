@@ -41,7 +41,6 @@
 
 import { effectiveLevel } from './mentorMode.js';
 import { sigilRenown } from './sigil/sigil.js';
-import { lootRarityOn } from './loot/lootRarity.js';
 import { getPref } from './uiPrefs.js';
 import { isOnlinePage } from './online/onlineLane.js';
 
@@ -102,8 +101,8 @@ export function heroThreat(level, renown = null, { mode = null } = {}) {
  * @param {{ puppet?: boolean, ignoreLootRarity?: boolean, online?: boolean, mode?: 'off' | 'classic' | 'early' | null }} [o]
  * @returns {{ damage: number, health: number, level: number, renown: number } | null}
  */
-export function heroThreatOf(player, { puppet = false, ignoreLootRarity = false, online = isOnlinePage(), mode = null } = {}) {
-  if (!player || (!ignoreLootRarity && !lootRarityOn())) return null;
+export function heroThreatOf(player, { puppet = false, ignoreLootRarity: _ignoreLootRarity = false, online = isOnlinePage(), mode = null } = {}) {
+  if (!player) return null;
   const t = heroThreat(effectiveLevel(player), player._mentor ? null : sigilRenown(), { mode: mode ?? heroThreatMode({ online }) });
   if (!(t.damage > 1 || t.health > 1)) return null;
   return puppet ? { ...t, health: 1 } : t;

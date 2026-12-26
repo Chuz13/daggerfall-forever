@@ -47,7 +47,7 @@ import { swallowPresses } from './ownPresses.js';
 import { registerOverlay } from './enhanced/enhancedOverlays.js';   // PX28b: Tab puts it away, as it puts away every enhanced window
 import { DECOR_KINDS, DECOR_SIZES, decorSize, filterDecor } from '../systems/decor/decorCatalogue.js';
 import { loadDecorFavourites, toggleDecorFavourite } from '../systems/decor/decorFavourites.js';
-import { decorRefund, DECOR_FURNITURE_GROUP, DECOR_STATIONS, DECOR_STATION_FEES, DECOR_STATION_NAMES } from '../net/decorLaw.js';
+import { decorRefund, DECOR_FURNITURE_GROUP, DECOR_STATIONS, decorStationFee, DECOR_STATION_NAMES } from '../net/decorLaw.js';
 import { forgeOffered, PROF_STATIONS } from './professions/profPages.js';
 import { VENDOR_STATION } from '../net/vendorLaw.js';   // HOME-VENDOR: a hired trader
 import { rentRowSub, rentPriceStep, RENT_PRICE_STEPS, RENT_PRICE_FIRST } from '../systems/homeRent.js';   // HOME-RENT: the owner's rooms
@@ -62,7 +62,7 @@ import { t } from '../systems/textManager.js';   // L10N4: MENU-ORDER's own word
  *  trader only where the market trades - online, the trades open (its stock is market listings). */
 /** WAGONS2 (FINAL AUDIT): `trader` - whether the room is a home, where a hired trader trades (the view's `trader`); a
  *  caravan's or a ship's offers none. */
-export const stationsOffered = (trader = true) => DECOR_STATIONS.filter((k) => (k === VENDOR_STATION ? trader && forgeOffered() : !PROF_STATIONS.includes(k) || forgeOffered()));   // PROF4: the workbench as the forge
+export const stationsOffered = (trader = true, { offline = false } = {}) => DECOR_STATIONS.filter((k) => (k === VENDOR_STATION ? !offline && trader && forgeOffered() : !PROF_STATIONS.includes(k) || forgeOffered()));   // PROF4: the workbench as the forge
 
 export const DECOR_STYLE_ID = 'dagger-decor-style';
 export const DECOR_CSS = `
@@ -370,10 +370,10 @@ export function decorPlacedSub({ piece, holds }) {
 }
 /** HOME-STATIONS: the two station buttons' words for a placed piece - the craft offered (the chooser) and the act on
  *  it: made (its licence's price), or unmade (nothing back). */
-export function decorStationWords(piece, offered, armed = false) {
+export function decorStationWords(piece, offered, armed = false, { offline = false } = {}) {
   const kind = DECOR_STATIONS.includes(offered) ? offered : DECOR_STATIONS[0];
   const pick = `Station: ${DECOR_STATION_NAMES[kind].replace(/ station$/, '')} >`;
-  const gold = `${DECOR_STATION_FEES[kind].toLocaleString('en-US')} gold`;
+  const gold = `${decorStationFee(kind, { offline }).toLocaleString('en-US')} gold`;
   // AUDIT HOME-STATIONS S4: unmaking is asked twice - the one button flips in place, and a double click that made a
   // station unmade it on the next frame, the licence gone
   if (piece?.station === kind) return armed ? { pick, act: 'Press again to destroy it. Nothing is returned', what: 'station:none' } : { pick, act: 'Unmake station (nothing back)', what: 'arm' };

@@ -1,4 +1,6 @@
 import { t } from '../textManager.js';
+import { SKILLS } from '../skills.js';
+import { weaponSkillUsed } from '../../characters/weapons.js';
 
 /**
  * Empty core perks - all perks now reside in modular mods (e.g. heroic-feats, blood-tithe).
@@ -98,15 +100,16 @@ export function hasUnlockedPerk(entity, perkId) {
 /** Long blade damage and crit bonus from blade_mastery (+15% damage, +10% crit chance) */
 export function getPerkBladeMasteryDamageMultiplier(entity, weapon) {
   if (!hasUnlockedPerk(entity, 'blade_mastery')) return 1.0;
-  // If weapon is Long Blade (flags & 0x10 or skill check)
-  if (!weapon || (weapon.flags & 0x10) !== 0) return 1.15;
-  return 1.0;
+  if (weapon === undefined) return 1.15;
+  if (weapon === null) return 1.0;
+  return weaponSkillUsed(weapon.templateIndex) === SKILLS.LongBlade ? 1.15 : 1.0;
 }
 
 export function getPerkCritBonus(entity, weapon) {
   if (!hasUnlockedPerk(entity, 'blade_mastery')) return 0;
-  if (!weapon || (weapon.flags & 0x10) !== 0) return 0.10;
-  return 0;
+  if (weapon === undefined) return 0.10;
+  if (weapon === null) return 0;
+  return weaponSkillUsed(weapon.templateIndex) === SKILLS.LongBlade ? 0.10 : 0;
 }
 
 /** Stealth backstab damage bonus from shadow_step (+0.25x backstab damage) */

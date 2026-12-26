@@ -13299,7 +13299,24 @@ market.offline.inTransitEta,{eta} rest.
 market.offline.search,Buscar
 market.offline.buy,Comprar
 market.offline.regional,especialidad local
-market.offline.mastersWork,Obra maestra
+market.offline.mastersWork,Trabajo del maestro
 market.offline.noHistory,Aún no hay precios registrados.
 market.offline.recentTrades,Compras recientes
 market.offline.empty,Ninguna mercancía coincide con tus filtros.
+necro.law.lichHammerfell,"¡Profanador de ancestros! ¡Por Tu'whacca, derribad al engendro impío!"
+necro.law.lichStreet,"¡Un vil Liche camina por nuestras calles! ¡Guardias, dad la alarma!"
+necro.law.minionsHammerfell,¡Sacrilegio! ¡Un nigromante y sus cadáveres ambulantes profanan nuestra ciudad!
+necro.law.minionsStreet,¡Guardias! ¡Nigromancia en la plaza de la ciudad! ¡Acabad con las abominaciones!
+necro.law.mildLich,Los ciudadanos retroceden atemorizados ante vuestro aspecto antinatural y susurran llamando a la guardia.
+necro.law.mildMinions,Los vecinos atrancan sus puertas ante vuestros muertos vivientes y os advierten que sigáis adelante.
+lichdom.disabledNotice,La Nigromancia está desactivada en Ajustes. El estado de Liche actual y la protección de la filacteria siguen activos.
+spell.chronomancyDisabled,La Cronomancia está desactivada en Ajustes.
+spell.conjurationDisabled,La Conjuración está desactivada en Ajustes.
+spell.necromancyDisabled,La Nigromancia está desactivada en Ajustes.
+banking.unified.repayLoansFirst,Salda tus préstamos bancarios activos antes de desactivar el Banco unificado.
+menu.dep.needMorrowind,Requiere los archivos Morrowind Data Files
+menu.dep.needLighting,Requiere iluminación mejorada
+menu.dep.needAi,Requiere IA mejorada
+menu.dep.needEnhancedUi,Requiere interfaz mejorada
+menu.settings.searchStored,Ajustes inactivos / solo guardados ({n})
+prof.page.stores.uncountedOffline,Los materiales obtenidos en botín o tiendas pasan a tu Almacén como existencias sueltas y sirven en las estaciones de artesanía.

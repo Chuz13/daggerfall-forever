@@ -24,7 +24,7 @@ import {
 import { QUALITY_NAMES, MASTERWORK, recipeById } from '../net/recipeLaw.js';
 import { isMasterWork } from '../net/masterLaw.js';
 import { RARITIES, rarityOf, rarityRank } from '../systems/loot/lootRarity.js';
-import { itemLongName } from '../systems/item/itemInfo.js';
+import { itemLongName, itemQualityText } from '../systems/item/itemInfo.js';
 import { itemLookRows } from '../systems/item/itemLook.js';
 import { isCraftedFurniture } from '../systems/smithItems.js';
 import { t } from '../systems/textManager.js';
@@ -39,6 +39,8 @@ import {
   hasInTransitOfflineDeliveries,
 } from '../systems/offlineMarket/offlineMarketStore.js';
 import { offlineMarketReachMode } from '../systems/offlineMarket/offlineMarketConfig.js';
+import { offlineMarketEffectivePrice } from '../systems/offlineMarket/offlineMarketPricing.js';
+import { isOfflineProfessionsActive } from '../systems/offlineProfessions.js';
 
 /** @param {string} tag @param {string|null} [cls] @param {string|null} [text] */
 const el = (tag, cls = null, text = null) => {
@@ -280,7 +282,7 @@ export function createOfflineMarketTab(m, ui) {
     const items = [
       ['goods', t('market.offline.viewGoods', 'Goods'), 'own'],
       ['crafted', t('market.offline.viewCrafted', 'Crafted'), 'station'],
-      ['materials', t('market.offline.viewMaterials', 'Materials'), 'ore'],
+      ...(isOfflineProfessionsActive() ? [['materials', t('market.offline.viewMaterials', 'Materials'), 'ore']] : []),
       ['history', t('market.offline.viewHistory', 'History'), 'chart'],
     ];
     const g = el('div', 'market-viewgroup');
@@ -487,7 +489,8 @@ export function createOfflineMarketTab(m, ui) {
 
     const refresh = () => {
       const n = qtyNow();
-      const itemCost = row.price * n;
+      const unitPrice = offlineMarketEffectivePrice(row, m.playerEntity ?? null);
+      const itemCost = unitPrice * n;
       const fee = row.courier?.instant ? 0 : (row.courier?.fee ?? 0);
       const total = itemCost + fee;
       const left = formatDaysLeft(row.expiresAtMin, wm);
@@ -556,7 +559,7 @@ export function createOfflineMarketTab(m, ui) {
         ? [row.sellerName, row.isHomeRegional ? t('market.offline.regional', 'local specialty') : null, left.text]
         : [
             row.sellerName,
-            row.provenanceText ?? (row.item && Number.isInteger(row.item.quality) ? QUALITY_NAMES[row.item.quality] : null),
+            row.provenanceText ?? (row.kind === 'good' ? itemQualityText(row.item) : (row.item && Number.isInteger(row.item.quality) ? QUALITY_NAMES[row.item.quality] : null)),
             row.kind === 'good' ? wearText(wearOf(row.item)) : (isMasterWork(row.item) ? t('market.offline.mastersWork', "Master's Work") : null),
             left.text,
           ];
@@ -564,7 +567,8 @@ export function createOfflineMarketTab(m, ui) {
     const sub = el('span', 'market-quality', subParts.filter(Boolean).join(' · '));
     if (left.urgent) sub.style.color = '#d96b43';
 
-    const priceLabel = row.kind === 'material' ? `${goldText(row.price)} each` : goldText(row.price);
+    const unitPrice = offlineMarketEffectivePrice(row, m.playerEntity ?? null);
+    const priceLabel = row.kind === 'material' ? `${goldText(unitPrice)} each` : goldText(unitPrice);
     b.append(titleEl, sub, el('span', 'market-price', priceLabel), el('span', 'market-where', whereText(row)));
     return b;
   }

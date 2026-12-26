@@ -36,6 +36,9 @@ import { builtinChainSpells } from '../systems/spell/chainSpell.js';
 import { isTacticalPaused, isTacticalSimPaused, exitTacticalPause } from '../player/tacticalPause.js';
 import { closeUnitInspect } from '../ui/bestiary/inspectModal.js';
 import { clearAllCorpses } from '../systems/necromancy/corpseRegistry.js';
+import { hasOpenNecroViolation, checkSettlementInfraction } from '../systems/necromancy/cityLaw.js';
+import { racialSuppressCrime } from '../systems/lycanthropy.js';
+import { isInvisible } from '../systems/effects.js';
 import { chronomancyEnabled, builtinChronomancySpells } from '../systems/skills/builtinChronomancy.js';
 import { conjurationEnabled, builtinConjurationSpells } from '../systems/skills/builtinConjuration.js';
 import { expandedSpellsEnabled, builtinExpandedSpells } from '../systems/spell/builtinExpandedSpells.js';
@@ -416,7 +419,7 @@ import { hallPlaquePlan, PLAQUE_MODEL, PLAQUE_BARE_MODEL } from '../world/arena/
 import { bannerKeyOf } from './hallBanners.js';   // CROWN-HALL: the throne room's cloth, keyed as the street's
 import { HOME_ENTRIES, homePriceOk, homeOnlinePrice, rentCost, rentDaysLeft, HOME_PRICE_STEP, HOME_PRICE_MIN, HOME_PRICE_MAX } from '../net/homeLaw.js';   // HOME-PRICE: what a home costs online
 import { isOfflineHousingActive } from '../systems/uiPrefs.js';
-import { isOfflineHouseOwned } from '../systems/offlineHomes.js';
+import { isOfflineHouseOwned, offlineHomeStands } from '../systems/offlineHomes.js';
 import { getTempleCultDoorSubtitle, createSanctuaryInteriorEntry, spawnCultInteriorGuardians, reattachCultInteriorGuardians, isPlayerCultSiteOwned, interiorCultAltarTargets, interiorCultAltarHoverName, activateInteriorCultAltar } from './apotheosisCultHost.js';
 import { createMiniDungeonInteriorEntry, spawnMiniDungeonInteriorFoes, watchMiniDungeonInteriorFoes, mapMiniDungeonContainers } from './miniDungeons/miniDungeonInterior.js';
 import { getMiniLocationBlueprint } from '../systems/miniDungeons/miniDungeonCatalog.js';
@@ -1925,6 +1928,7 @@ export function createWorldModes(host) {
     return null;
   }
   const decorTool = createDecorTool({
+    offline: !isOnlinePage(),
     doc: typeof document !== 'undefined' ? document : null, win: typeof window !== 'undefined' ? window : null,
     canvas, touch: isTouchDevice(), renderer, pool: interiorDecor, names: decorNames,
     room: () => decorRoomHere(), scanDeps: () => decorScanDepsHere(),
@@ -2335,7 +2339,7 @@ export function createWorldModes(host) {
   function makeInteriorFoes(ctx) {
     return createExteriorFoes({
       renderer, collider: ctx.collider, nav: interiorNav, fetchBytes, getTexture, uploadRecordFrame,   // INDOOR-WATCH: the room's mesh
-      playerEntity, audio,
+      playerEntity, playerMotor: player, audio,
       // AUDIT 63 F42 (review round): ObstacleCheck's
       // GetComponent<DaggerfallActionDoor>() arm (EnemyMotor.cs:1158-1171),
       // which F36 wired in the dungeon and DEFERRED here on the open
@@ -2542,7 +2546,7 @@ export function createWorldModes(host) {
   function makeInteriorGuards(ctx) {
     return createCityGuards({
       renderer, collider: ctx.collider, nav: interiorNav, fetchBytes, getTexture, uploadRecordFrame,   // INDOOR-WATCH: the room's mesh
-      playerEntity, audio, shake: (k) => host.shakeCamera?.(k),   // AUDIT TELL H6: a watchman indoors staggered by my blow
+      playerEntity, playerMotor: player, audio, shake: (k) => host.shakeCamera?.(k),   // AUDIT TELL H6: a watchman indoors staggered by my blow
       // AUDIT 63 F42: makeInteriorFoes' dep, on the pool standing
       // beside it and over the same collider - ObstacleCheck is
       // EnemyMotor's, so it runs for a watchman in a shop exactly as
@@ -2638,6 +2642,8 @@ export function createWorldModes(host) {
   let interiorCabin = null;   // SAILING-CABINS: this boat's private room, never the bank's scene - WAGONS1: or the caravan's (systems/caravanRoom.js; isCaravanRoom tells them apart)
   let interiorCultSanctuary = null;
   let interiorMiniDungeon = null;
+let _nextInteriorNecroLawMs = 0;
+let _lastInteriorNecroAlertMs = 0;
   /** WAGONS1: the private room's scene-cache name - a ship cabin's by its boat, the caravan's one a character. */
   const privateRoomSceneName = (room) => (isCaravanRoom(room) ? CARAVAN_SCENE_NAME : cabinSceneName(room.uid));
   /** GetNameBankOfCurrentRegion (PlayerGPS.cs:421-427) - F016. An
@@ -9605,6 +9611,8 @@ export function createWorldModes(host) {
     interiorCabin = null;
     interiorCultSanctuary = null;
     interiorMiniDungeon = null;
+    _nextInteriorNecroLawMs = 0;
+    _lastInteriorNecroAlertMs = 0;
     interiorHome = null;   // HOME1: and the visit's home with it
     interiorSeatHall = null;   // SEAT-HALL
     _seatHallVisit = false;   // AUDIT SEATS-3 C2: and the visit's latch
@@ -11864,6 +11872,56 @@ export function createWorldModes(host) {
     if (interiorGuards && interiorCtx) {
       const _guardBatches = interiorGuards.update(foeDt, player.pos, cam.pos,   // WINFOE1: the watch keeps its clock under a window too (QUEST-POPUP-PAUSE: not under a quest box offline)
         _interiorSenses(), { canvas, proj, view, eye: mwv.eye });
+      if (!overlayHeld && mode === 'interior' && interiorBuilding) {
+        const nowMs = performance.now();
+        if (nowMs >= _nextInteriorNecroLawMs) {
+          _nextInteriorNecroLawMs = nowMs + 1000;
+          const privateSpace =
+            !!interiorHome ||
+            !!interiorCabin ||
+            !!interiorMiniDungeon ||
+            !!interiorCultSanctuary ||
+            houseOwnedAt(interiorBuilding, interiorBuilding.buildingKey);
+          const hasWitness =
+            Array.isArray(interiorCtx.people) &&
+            interiorCtx.people.some((pn) => pn && !pn.dead && !pn.hostile);
+          if (
+            !privateSpace &&
+            hasWitness &&
+            !playerEntity.arrested &&
+            !host.arrestFlow?.inCourt?.() &&
+            (playerEntity.health ?? 0) > 0 &&
+            !racialSuppressCrime(playerEntity) &&
+            !isInvisible(playerEntity) &&
+            hasOpenNecroViolation(playerEntity, { isInsideSettlement: true })
+          ) {
+            const prevCrime = playerEntity.crimeCommitted || 0;
+            let alertMsg = null;
+            const regName = REGION_NAMES[interiorBuilding.regionIndex] ?? 'Daggerfall';
+            const necroInf = checkSettlementInfraction(playerEntity, {
+              isInsideSettlement: true,
+              regionName: regName,
+              crimeAlertSink: (msg) => { alertMsg = msg; },
+            });
+            if (necroInf.infraction) {
+              if (alertMsg && (!prevCrime || prevCrime !== necroInf.crime || nowMs - _lastInteriorNecroAlertMs >= 15000)) {
+                _lastInteriorNecroAlertMs = nowMs;
+                say(alertMsg);
+              }
+              if (necroInf.isHostile && !interiorGuards.anyWatchStanding?.()) {
+                const b = interiorBuilding;
+                const eligible = !!b && (!!b.insideOpenShop || b.buildingType === BUILDING_TYPES.Tavern || isResidence(b.buildingType));
+                interiorGuards.spawnCityGuards(true, {
+                  playerFeet: [...player.pos],
+                  playerFwd: [Math.sin(cam.yaw), 0, Math.cos(cam.yaw)],
+                  pool: [],
+                  interior: { doors: interiorCtx.doors, origin: interiorCtx.parentPt(0, 0, 0), eligible },
+                }).catch((e) => console.error('[guards]', e));
+              }
+            }
+          }
+        }
+      }
       // AUDIT 63 F42: the foe pool's arm, beside the drive that owns
       // it - Knight_CityWatch is a CanOpenDoors mobile
       // (EnemyBasics.cs), so a watchman chasing the player through a
@@ -14892,6 +14950,7 @@ export function createWorldModes(host) {
      *  a dungeon is loaded. THE FOUR HOSTS: this is the interior host's
      *  one seam, and both exterior hosts read it through here rather
      *  than reaching into the location themselves. */
+    inOfflineHome: () => mode === 'interior' && !isOnlinePage() && Boolean(interiorBuilding && offlineHomeStands(homeTownOf(interiorBuilding), interiorBuilding.buildingKey)),
     insideContext() {
       return {
         insideBuilding: mode === 'interior',

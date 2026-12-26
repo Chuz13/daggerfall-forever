@@ -13303,3 +13303,20 @@ market.offline.mastersWork,Opera del maestro
 market.offline.noHistory,Nessun prezzo registrato finora.
 market.offline.recentTrades,Acquisti recenti
 market.offline.empty,Nessuna merce corrisponde ai filtri.
+necro.law.lichHammerfell,"Profanatore degli antenati! Per Tu'whacca, abbattete quel demonio empio!"
+necro.law.lichStreet,"Un empio Lich cammina per le nostre strade! Guardie, date l'allarme!"
+necro.law.minionsHammerfell,Sacrilegio! Un negromante e i suoi cadaveri ambulanti profanano la nostra città!
+necro.law.minionsStreet,Guardie! Negromanzia in piazza! Uccidete gli abomini!
+necro.law.mildLich,I cittadini indietreggiano terrorizzati dal tuo aspetto innaturale e sussurrano per chiamare la guardia.
+necro.law.mildMinions,Gli abitanti sbarrano le porte davanti ai tuoi morti viventi e ti avvertono di andartene.
+lichdom.disabledNotice,La Negromanzia è attualmente disattivata nelle Impostazioni. Lo stato di Lich esistente e la protezione del filatterio restano attivi.
+spell.chronomancyDisabled,La Cronomanzia è disattivata nelle Impostazioni.
+spell.conjurationDisabled,L'Evocazione è disattivata nelle Impostazioni.
+spell.necromancyDisabled,La Negromanzia è disattivata nelle Impostazioni.
+banking.unified.repayLoansFirst,Estingui i tuoi prestiti bancari attivi prima di disattivare la Banca unificata.
+menu.dep.needMorrowind,Richiede i file Morrowind Data Files
+menu.dep.needLighting,Richiede illuminazione migliorata
+menu.dep.needAi,Richiede IA migliorata
+menu.dep.needEnhancedUi,Richiede interfaccia migliorata
+menu.settings.searchStored,Impostazioni inattive / solo salvate ({n})
+prof.page.stores.uncountedOffline,I materiali raccolti o acquistati nei negozi vanno nei tuoi Depositi come scorte sfuse e possono essere usati alle stazioni di creazione.

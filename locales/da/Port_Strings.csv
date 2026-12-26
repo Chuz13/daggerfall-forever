@@ -13299,7 +13299,24 @@ market.offline.inTransitEta,{eta} tilbage
 market.offline.search,Søg
 market.offline.buy,Køb
 market.offline.regional,lokal specialitet
-market.offline.mastersWork,Mesterværk
+market.offline.mastersWork,Mesters arbejde
 market.offline.noHistory,Ingen markedspriser registreret endnu.
 market.offline.recentTrades,Seneste køb
 market.offline.empty,Ingen varer matcher dine filtre på denne tavle.
+necro.law.lichHammerfell,"Forfædrenes skænder! Ved Tu'whacca, hug det vanhellige uhyre ned!"
+necro.law.lichStreet,"En afskyelig Lich går i vores gader! Vagter, slå alarm!"
+necro.law.minionsHammerfell,Vanhelligelse! En nekromantiker og deres vandrende lig besudler vores by!
+necro.law.minionsStreet,Vagter! Nekromanti på torvet! Dræb vederstyggelighederne!
+necro.law.mildLich,Borgerne viger tilbage i frygt for dit unaturlige udseende og hvisker efter vagten.
+necro.law.mildMinions,Byboerne slår bom for dørene mod dine vandrende døde og advarer dig om at gå videre.
+lichdom.disabledNotice,Nekromanti er i øjeblikket slået fra i Indstillinger. Eksisterende Lich-status og fylakteriebeskyttelse forbliver aktive.
+spell.chronomancyDisabled,Kronomanti er slået fra i Indstillinger.
+spell.conjurationDisabled,Besværgelse er slået fra i Indstillinger.
+spell.necromancyDisabled,Nekromanti er slået fra i Indstillinger.
+banking.unified.repayLoansFirst,"Tilbagebetal dine aktive banklån, før du deaktiverer Samlet bank."
+menu.dep.needMorrowind,Kræver Morrowind Data Files
+menu.dep.needLighting,Kræver forbedret belysning
+menu.dep.needAi,Kræver forbedret AI
+menu.dep.needEnhancedUi,Kræver forbedret brugerflade
+menu.settings.searchStored,Inaktive / kun gemte indstillinger ({n})
+prof.page.stores.uncountedOffline,Materialer fra bytte eller butikker lægges i dit Lager som løse varer og kan bruges ved håndværksstationer.

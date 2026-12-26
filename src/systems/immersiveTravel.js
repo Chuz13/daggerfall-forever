@@ -350,9 +350,9 @@ export const IT_POPUP = Object.freeze({ carriage: 'carriage', seafarer: 'seafare
 /** OnPush (ImmersiveTravelPopUp IL_19c4-19d3, SeafarersPopUp IL_1f0f-1f31) over DFU's own defaults (cautious, ship,
  *  inns - DaggerfallTravelPopUp :85-87). Each is a NEW popup (`newobj`, IL_09e5, IL_16e6), never the persistent one
  *  the map reuses, so nothing a player chose last time carries over. */
-export function itPopUpDefaults(kind, settings) {
+export function itPopUpDefaults(kind, settings, { hasDockCaptains = true } = {}) {
   if (kind === IT_POPUP.seafarer) return { speedCautious: true, travelShip: true, sleepModeInn: false };
-  return { speedCautious: true, travelShip: !settings?.disableShipTravelOutsideDocks, sleepModeInn: true };
+  return { speedCautious: true, travelShip: hasDockCaptains ? !settings?.disableShipTravelOutsideDocks : false, sleepModeInn: true };
 }
 
 /** The player's own map's refusal (ImmersiveTravelPopUp.OnPush, IL_19e4-1aac) - on DisableNormalTravel, for a map
@@ -376,8 +376,8 @@ export function playerPopUpRefusal(settings, destLocationType) {
  * Mutates `st` ({ speedCautious, travelShip, sleepModeInn }) as the C# does and answers the refusal box's key, or null.
  * A refusal plays no click (ForceNonShipTravel / ForceShipTravel / ForceCampOut play none); the base arm does.
  */
-export function itTogglePress(kind, st, settings, press, { ship = false, inn = false, campOutButton = false } = {}) {
-  const disableShip = !!settings?.disableShipTravelOutsideDocks;
+export function itTogglePress(kind, st, settings, press, { ship = false, inn = false, campOutButton = false, hasDockCaptains = true } = {}) {
+  const disableShip = !!settings?.disableShipTravelOutsideDocks && hasDockCaptains;
   const transport = press === 'transportClick' || press === 'transportToggle';
   const sleep = press === 'sleepClick' || press === 'sleepToggle';
   if (!transport && !sleep) return null; // the speed pair is the base's alone - the mod overrides none of its handlers

@@ -673,6 +673,13 @@ export function unfoldEmpireAccounts(snap) {
   return { unfolded: true, branches: restoredBranches, gold: totalRestored };
 }
 
+/** Returns true if any regional bank account on `entity` holds an active loan balance. */
+export function hasActiveBankLoan(entity) {
+  const accounts = entity?.bankAccounts;
+  if (!Array.isArray(accounts)) return false;
+  return accounts.some((a) => (Number(a?.loanTotal) || 0) > 0);
+}
+
 /** Synchronizes regional bank accounts with the current unifiedBank setting. */
 export function syncUnifiedBankAccounts(snap, active = isUnifiedBankActive()) {
   if (!snap || !Array.isArray(snap.bankAccounts)) return null;

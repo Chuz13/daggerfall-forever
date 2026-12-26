@@ -118,6 +118,15 @@ export const NecroConfig = Object.freeze({
 });
 
 /**
+ * Canonical runtime gate for Necromancy features (new spells, rituals, corpse harvesting, law, witch-hunters).
+ * Existing transformed Liches keep their phylactery/reconstitution & status tab even when toggled off.
+ * @returns {boolean}
+ */
+export function isNecroActive() {
+  return Boolean(FORK_FLAGS.ENABLE_NECROMANCY) && NecroConfig.enabled;
+}
+
+/**
  * Resets all necromancy configuration preferences to default.
  */
 export function resetNecroConfig() {

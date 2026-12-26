@@ -37,6 +37,7 @@ import {
   raisePeopleForAnswer, // FIELD BUGS 2026-10-16b FINE-PEOPLE: a fine and a penance give back the People's half too
 } from './court.js';
 import { SEVERE_PUNISHMENT_BANISHED } from './encounters.js';
+import { getRegionalEdictBountyMultiplier } from './apotheosis/apotheosisEdictBounty.js';
 import { skyMinuteOfEvent, eventMinuteOfSky } from './skyCalendar.js'; // BANISH-SKY: the calendar the player sees, against the event clock's stamps
 
 /** DFU's own line (PlayerEntity.cs:500, `LegalRep < -10`): below it the watch knows your face. */
@@ -247,9 +248,9 @@ export function challengeFine(player, regionIndex, { ownNow = 0, worldNow = ownN
   );
   const fine = 40 * Math.trunc(amount / 40);
   const rawFine = isBanished(player, regionIndex, worldNow) ? fine * 2 : fine;
-  const shadowEdict = player?.apotheosis?.cult?.edicts?.[regionIndex];
-  if (shadowEdict?.edictId === 'shadow' && Number(shadowEdict.daysRemaining) > 0) {
-    return Math.max(1, Math.round(rawFine * 0.5));
+  const edictMult = getRegionalEdictBountyMultiplier(player, regionIndex);
+  if (edictMult !== 1.0) {
+    return Math.max(1, Math.round(rawFine * edictMult));
   }
   return rawFine;
 }

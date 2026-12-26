@@ -86,6 +86,16 @@ export function getAlchemySkillContext(playerEntity) {
     distiller = specs[50] === DISTILLER;
     masterAlchemist = specs[100] === MASTER_ALCHEMIST;
     source = 'professions';
+  } else {
+    if (playerEntity) {
+      ensureCustomSkillEntry(playerEntity, ALCHEMY_SKILL);
+      brewRank = Math.max(0, Math.min(200, Math.trunc(skillValue(playerEntity, ALCHEMY_SKILL) || 0)));
+    } else {
+      brewRank = 5;
+    }
+    herbRank = brewRank;
+    masterAlchemist = brewRank >= 100;
+    source = 'csf-fallback';
   }
 
   if (source === 'classic' && playerEntity) {
@@ -588,7 +598,7 @@ export function inspectIngredient(item, collection, { playerEntity, applySelfEff
  * @param {{ action?: 'brew'|'inspect', atStation?: boolean, newlyDiscovered?: number }} [opts]
  */
 export function awardAlchemyProgression(playerEntity, { action = 'brew', atStation = false, newlyDiscovered = 0 } = {}) {
-  if (alchemyProgressionMode() === 'csf') {
+  if (alchemyProgressionMode() === 'csf' || !isOfflineProfessionsActive()) {
     const uses = action === 'inspect' ? 3 : (atStation ? 4 : 2) + Math.max(0, newlyDiscovered | 0) * 3;
     if (playerEntity) tallySkill(playerEntity, ALCHEMY_SKILL, uses);
     return;

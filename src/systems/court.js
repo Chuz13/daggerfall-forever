@@ -66,6 +66,7 @@ import { isStolen } from './stolenGoods.js'; // STOLEN-GOODS: the theft's mark
 import { racialSuppressCrime } from './lycanthropy.js';
 import { liveStat } from './statMods.js'; // DaggerfallStats.GetLiveStatValue (:155-164)
 import { getCourtReputationBias } from './living/reputationConsequences.js';
+import { getRegionalEdictBountyMultiplier } from './apotheosis/apotheosisEdictBounty.js';
 export function setCrimeCommitted(entity, crime) {
   entity.crimeCommitted = racialSuppressCrime(entity) ? 0 : crime;
   return entity.crimeCommitted;
@@ -513,9 +514,9 @@ export function startCourt(player, regionIndex, crime, { rolls = Math.random, df
     else daysInPrison += 3;
   }
   // Apotheosis Shadow Tithe regional edict reduces legal fines by 50% in the decreed region
-  const shadowEdict = player?.apotheosis?.cult?.edicts?.[regionIndex];
-  if (shadowEdict?.edictId === 'shadow' && Number(shadowEdict.daysRemaining ?? 0) > 0) {
-    fine = Math.max(0, Math.round(fine * 0.5));
+  const edictMult = getRegionalEdictBountyMultiplier(player, regionIndex);
+  if (edictMult !== 1.0) {
+    fine = Math.max(0, Math.round(fine * edictMult));
   }
   // AUDIT 26 F178: the fine clamp is GetGoldAmount - coins PLUS
   // letters (DaggerfallCourtWindow.cs:169) - and the payment spends

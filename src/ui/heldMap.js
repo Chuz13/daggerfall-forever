@@ -3778,7 +3778,7 @@ export class HeldMapWindow {
   _itPress(press, opts = {}) {
     const st = this._panelState;
     if (!st?.it) return;
-    const refusal = itTogglePress(st.it, st.opts, this._it.settings, press, opts);
+    const refusal = itTogglePress(st.it, st.opts, this._it.settings, press, { ...opts, hasDockCaptains: false });
     if (refusal) { st.notice = IT_TEXT[refusal]; this._renderCard(); return; }
     this._refreshTrip();
   }

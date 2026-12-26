@@ -13303,3 +13303,20 @@ market.offline.mastersWork,大師傑作
 market.offline.noHistory,尚無記錄的市集價格。
 market.offline.recentTrades,最近購買
 market.offline.empty,佈告欄上沒有符合篩選條件的貨物。
+necro.law.lichHammerfell,褻瀆先祖之徒！以圖瓦卡之名，斬殺這不潔的妖孽！
+necro.law.lichStreet,一隻污穢的巫妖正行走在我們的街道上！衛兵，拉響警報！
+necro.law.minionsHammerfell,褻瀆神明！一名死靈法師和他行走的屍骸正玷污我們的城市！
+necro.law.minionsStreet,衛兵！市鎮廣場上竟有死靈術！斬殺這些怪物！
+necro.law.mildLich,市民們恐懼地躲避你那違背常理的容貌，低聲呼喚著衛兵。
+necro.law.mildMinions,鎮民們在你的行屍面前緊閉門戶，警告你趕快離開。
+lichdom.disabledNotice,死靈術目前已在設定中停用。現有的巫妖狀態與命匣保護依然有效。
+spell.chronomancyDisabled,時間魔法已在設定中停用。
+spell.conjurationDisabled,召喚魔法已在設定中停用。
+spell.necromancyDisabled,死靈術目前已在設定中停用。
+banking.unified.repayLoansFirst,停用統一銀行前，請先還清目前的銀行貸款。
+menu.dep.needMorrowind,需要 Morrowind Data Files
+menu.dep.needLighting,需要增強光照
+menu.dep.needAi,需要增強 AI
+menu.dep.needEnhancedUi,需要增強介面
+menu.settings.searchStored,未啟用／僅儲存的設定 ({n})
+prof.page.stores.uncountedOffline,你從戰利品或商店獲得的材料會作為散裝物資存入倉庫，並可在製作台使用。

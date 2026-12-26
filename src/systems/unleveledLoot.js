@@ -299,7 +299,7 @@ function dropWeapon(loot, material, rolls) {
  *  condition 30-75% of the RANDOM piece's maxCondition. */
 function dropArmor(loot, material, rolls) {
   const random = mintCondition(named(createRandomArmor(playerLevel(), rolls)));
-  const item = mintCondition(named({ group: 'Armor', templateIndex: random.templateIndex, material, variant: 0, quality: random.quality }));
+  const item = mintCondition(named({ group: 'Armor', templateIndex: random.templateIndex, material, variant: 0, itemQuality: random.itemQuality }));
   item.currentCondition = int(F(rangeFloat(0.3, 0.75, rolls) * F(random.maxCondition ?? 0)));
   // AUDIT SUGGESTIONS-1019 L1-2: never over the piece's own maximum - the ramp's middle metal can be lighter plate than
   // the random piece the condition was read off (1.1.2's bug for bug had always made it the heavier)

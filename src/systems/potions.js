@@ -120,6 +120,7 @@ export function overrideModPotionRecipes(rows) {
 export const potionRecipeByKey = (key) =>
   _modRecipeOverrides.get(key) ?? _recipeOverrides.get(key) ?? _byKey.get(key) ?? _customByKey.get(key) ?? null;
 
+/** @returns {any} */
 export function makePotion(recipeKey) {
   const recipe = potionRecipeByKey(recipeKey);
   return {
@@ -127,6 +128,7 @@ export function makePotion(recipeKey) {
     templateIndex: 83,
     potionRecipeKey: recipeKey,
     value: recipe?.price ?? 1,
+    ...(recipe?.textureArchive != null ? { worldTextureArchive: recipe.textureArchive } : {}),
     worldTextureRecord: recipe?.textureRecord ?? POTION_DEFAULT_TEXTURE_RECORD,
     stackCount: 1,
   };
@@ -212,6 +214,9 @@ const BLANK_EFFECT_SETTINGS = Object.freeze({
 export const potionRecipeKeys = () => {
   const keys = new Set(_byKey.keys());
   for (const k of _recipeOverrides.keys()) {
+    keys.add(k);
+  }
+  for (const k of _modRecipeOverrides.keys()) {
     keys.add(k);
   }
   return [...keys];

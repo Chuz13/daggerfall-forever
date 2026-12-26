@@ -303,10 +303,16 @@ test('4. capFoeLoot retains Embers (570), Starfall Glass (576), and Pellets (561
 
 test('5. rollOfflinePreApotheosisSpoils enforces Loot Rarity switch, level gates, and thematic pools', () => {
   setPref('lootRarity', false);
-  assert.deepEqual(
-    rollOfflinePreApotheosisSpoils({ source: 'foe', level: 20, dungeonType: DUNGEON_TYPES.Coven, titled: true }, () => 0.001),
-    [],
-    'Returns [] when Loot Rarity is disabled',
+  const offDrop = rollOfflinePreApotheosisSpoils(
+    { source: 'foe', level: 20, dungeonType: DUNGEON_TYPES.Coven, titled: true },
+    () => 0.001,
+  );
+  assert.ok(offDrop.some(isSigilStone), 'Embers still drop when Loot Rarity is disabled');
+  assert.ok(offDrop.some(isStarglass), 'Starfall Glass still drops when Loot Rarity is disabled');
+  assert.equal(
+    offDrop.some((it) => it.rarity === 'aetheric' || it.rarity === 'gilded' || it.group === 'Cards'),
+    false,
+    'Rarity-gated Aetheric/Gilded/Cards do NOT drop when Loot Rarity is disabled',
   );
   setPref('lootRarity', true);
 

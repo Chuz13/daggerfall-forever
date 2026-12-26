@@ -13299,7 +13299,24 @@ market.offline.inTransitEta,{eta} kaldı
 market.offline.search,Ara
 market.offline.buy,Satın Al
 market.offline.regional,yerel özel ürün
-market.offline.mastersWork,Usta İşi
+market.offline.mastersWork,Ustanın eseri
 market.offline.noHistory,Henüz kayıtlı pazar fiyatı yok.
 market.offline.recentTrades,Son satın alımlar
 market.offline.empty,Filtrelerine uyan mal bulunamadı.
+necro.law.lichHammerfell,"Ataların kirleticisi! Tu'whacca aşkına, bu murdar iblisi yere serin!"
+necro.law.lichStreet,"Pis bir Lich sokaklarımızda dolaşıyor! Muhafızlar, alarm verin!"
+necro.law.minionsHammerfell,Saygısızlık! Bir nekromanser ve yürüyen cesetleri şehrimizi kirletiyor!
+necro.law.minionsStreet,Muhafızlar! Şehir meydanında nekromansi var! Bu ucubeleri öldürün!
+necro.law.mildLich,Halk doğal olmayan görünüşünüzden korkuyla geri çekilip fısıltıyla muhafızları çağırıyor.
+necro.law.mildMinions,Kasabalılar yürüyen ölülerinizin önünde kapılarını sürgüleyip yolunuza gitmenizi söylüyor.
+lichdom.disabledNotice,Nekromansi şu anda Ayarlar'da devre dışı. Mevcut Lich durumu ve filakteri koruması etkin kalır.
+spell.chronomancyDisabled,Kronomansi Ayarlar'da devre dışı.
+spell.conjurationDisabled,Çağırma büyüsü Ayarlar'da devre dışı.
+spell.necromancyDisabled,Nekromansi Ayarlar'da devre dışı.
+banking.unified.repayLoansFirst,Birleşik Bankayı devre dışı bırakmadan önce aktif banka kredilerinizi ödeyin.
+menu.dep.needMorrowind,Morrowind Data Files gerektirir
+menu.dep.needLighting,Gelişmiş aydınlatma gerektirir
+menu.dep.needAi,Gelişmiş yapay zeka gerektirir
+menu.dep.needEnhancedUi,Gelişmiş arayüz gerektirir
+menu.settings.searchStored,Etkin olmayan / yalnızca kayıtlı ayarlar ({n})
+prof.page.stores.uncountedOffline,Ganimetten veya dükkânlardan alınan malzemeler Depoya serbest stok olarak girer ve zanaat istasyonlarında kullanılabilir.

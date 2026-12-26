@@ -44,6 +44,8 @@ import {
 import { usesVirtueLeveling, addSkillProgress, levelingSettings, checkForVirtueLevelUp } from './oblivionLeveling.js';
 import { liveStat, maxFatigue } from './statMods.js';
 import { recordBookRead } from './apotheosis/apotheosisCore.js';
+import { notifySkillRaised } from './skills/skillRegistry.js';
+import { computeEntityMods } from './entityMods.js';
 import { recordSkillAdvance, recordGameLog } from './gameLog.js';
 import { playerEntity, surfacePlayer } from '../characters/playerEntity.js';
 import { BUILDING_TYPES } from '../world/buildingNames.js';
@@ -296,8 +298,10 @@ export function performBookStudy(entity, bookId, hostOverride = null) {
         entity.skills[skillId] += 1;
         gainedPoints += 1;
         setSkillRecentlyIncreased(entity, skillId);
+        notifySkillRaised(entity, skillId, entity.skills[skillId]);
         if (entity.isPlayer !== false) recordSkillAdvance(skillId, entity.skills[skillId]);
       }
+      if (gainedPoints > 0) computeEntityMods(entity);
       if (gainedPoints > 0 && entity.career) {
         const sum = levelUpSkillSum(entity);
         if (!(entity.currentLevelUpSkillSum >= sum)) entity.currentLevelUpSkillSum = sum;

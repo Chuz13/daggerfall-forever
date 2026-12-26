@@ -5,6 +5,7 @@
 
 import { playerEntity, surfacePlayer } from '../characters/playerEntity.js';
 import { FORK_FLAGS } from '../config/forkFlags.js';
+import { isNecroActive } from '../systems/necromancy/necroConfig.js';
 import { NECRO_GRIMOIRE_BOOK_ID } from '../systems/apotheosis/apotheosisCore.js';
 import { addItem } from '../systems/inventory.js';
 import { templateByIndex, setItemFields, mintCondition } from '../systems/item/itemTemplates.js';
@@ -202,7 +203,10 @@ const hasArchLichdomSpellRecord = (spells) =>
 
 /** Returns true when the Lichdom Pause tab should be visible for this entity. */
 export function lichdomTabShown(entity = playerEntity) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY || !entity) return false;
+  if (!entity) return false;
+  if (!isNecroActive()) {
+    return Boolean(FORK_FLAGS.ENABLE_NECROMANCY && isAnyLich(entity));
+  }
   return Boolean(
     hasReadGrimoire(entity) ||
       isAnyLich(entity) ||
@@ -313,7 +317,7 @@ export function evaluateLichdomProgress(entity = playerEntity) {
   ];
   const lichCompleted = stage === 'lich' || stage === 'ancient_lich';
   const lichFulfilled = lichReqs.filter((req) => req.fulfilled).length;
-  const lichEligible = !lichCompleted && lichFulfilled === lichReqs.length && Boolean(FORK_FLAGS.ENABLE_NECROMANCY);
+  const lichEligible = !lichCompleted && lichFulfilled === lichReqs.length && isNecroActive();
 
   const archReqs = [
     { id: 'isLich', fulfilled: stage === 'lich' || stage === 'ancient_lich', current: lichCompleted ? 1 : 0, required: 1 },
@@ -340,7 +344,7 @@ export function evaluateLichdomProgress(entity = playerEntity) {
   const archCompleted = stage === 'ancient_lich';
   const archFulfilled = archReqs.filter((req) => req.fulfilled).length;
   const archEligible =
-    !archCompleted && stage === 'lich' && archFulfilled === archReqs.length && Boolean(FORK_FLAGS.ENABLE_NECROMANCY);
+    !archCompleted && stage === 'lich' && archFulfilled === archReqs.length && isNecroActive();
 
   return {
     grimoireRead,
@@ -385,7 +389,7 @@ export function evaluateLichdomProgress(entity = playerEntity) {
 
 /** Consumes 1 of each Elixir reagent from pack and mints Potion of Elixir of Unlife. */
 export function brewElixirOfUnlifeFromPack(entity = playerEntity) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) {
+  if (!isNecroActive()) {
     return { ok: false, error: t('lichdom.err.disabled', 'Necromancy is disabled in settings.') };
   }
   if (!entity || !Array.isArray(entity.items)) {
@@ -423,7 +427,7 @@ export function brewElixirOfUnlifeFromPack(entity = playerEntity) {
 
 /** Safely drinks Elixir of Unlife to ascend to Lichdom without lethal misfire if ineligible. */
 export function transformToLichFromPane(entity = playerEntity, { nowMinutes = 0 } = {}) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) {
+  if (!isNecroActive()) {
     return { ok: false, error: t('lichdom.err.disabled', 'Necromancy is disabled in settings.') };
   }
   const progress = evaluateLichdomProgress(entity);
@@ -482,7 +486,7 @@ export function transformToLichFromPane(entity = playerEntity, { nowMinutes = 0 
 
 /** Safely executes the Arch-Lichdom ritual without lethal backfire when ineligible. */
 export function transformToArchLichFromPane(entity = playerEntity, { nowMinutes = 0 } = {}) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) {
+  if (!isNecroActive()) {
     return { ok: false, error: t('lichdom.err.disabled', 'Necromancy is disabled in settings.') };
   }
   const progress = evaluateLichdomProgress(entity);
@@ -708,6 +712,16 @@ function renderOverview(detail, progress, repaint) {
         ? t('lichdom.overview.subLich', 'Your soul is bound beyond death. Only Ancient Lichdom remains above you.')
         : t('lichdom.overview.subMortal', 'Transcend mortality through forbidden alchemy and ancient mysticism.');
   renderHero(detail, t('lichdom.overview.title', 'Path of Unlife'), subText, progress);
+
+  if (!isNecroActive() && (progress.stage === 'lich' || progress.stage === 'ancient_lich')) {
+    detail.append(
+      makeEl(
+        'div',
+        'lich-banner',
+        t('lichdom.disabledNotice', 'Necromancy is currently disabled in Settings. Existing Lich status and phylactery protection remain active.'),
+      ),
+    );
+  }
 
   if (progress.conflictingCurse) {
     detail.append(
@@ -1031,7 +1045,7 @@ function renderLichPage(detail, entity, progress, repaint) {
 
   const acts = makeEl('div', 'lich-acts');
   const brewBtn = makeEl('button', 'lich-btn', t('lichdom.lich.btnBrew', 'Distil Elixir of Unlife'));
-  brewBtn.disabled = !progress.canBrewElixir || !FORK_FLAGS.ENABLE_NECROMANCY;
+  brewBtn.disabled = !progress.canBrewElixir || !isNecroActive();
   brewBtn.onclick = () => {
     const res = brewElixirOfUnlifeFromPack(entity);
     setFeedback(res.ok ? res.notice : res.error, !res.ok);

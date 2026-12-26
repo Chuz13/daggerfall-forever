@@ -3794,9 +3794,15 @@ function handleBountyCommand(args = []) {
   if (sub === 'clear') {
     playerEntity.regionalBounties[reg] = 0;
     setCrimeCommitted(playerEntity, 0);
+    const rc = playerEntity.regionConditions?.[reg];
+    if (rc && typeof rc === 'object') {
+      if (typeof rc.severePunishmentFlags === 'number') rc.severePunishmentFlags &= ~1;
+      rc.banishedUntil = null;
+    }
     if (legalRepOf(playerEntity, reg) < 0) {
       changeLegalRep(playerEntity, reg, -legalRepOf(playerEntity, reg) + 10);
     }
+    _sceneContext?.onBountyCleared?.(reg);
     return `Bounty cleared in ${regName} (Region ${reg}). Guards stand down.`;
   }
   return 'Usage: bounty <get [region] | set <goldAmount> [region] | clear [region]>';
@@ -7647,7 +7653,7 @@ function ALL_SKILLS_AND_CUSTOM_MATCH(q) {
       for (const b of skillBooksForSkill(Number(id))) out.push(b.bookId);
     }
   }
-  for (const cid of ['dff:conjuration', 'dff:light_armor', 'dff:medium_armor', 'dff:heavy_armor', 'dff:chronomancy']) {
+  for (const cid of ['dff:conjuration', 'dff:light_armor', 'dff:medium_armor', 'dff:heavy_armor', 'dff:chronomancy', 'dff:alchemy']) {
     if (cid.includes(q)) {
       for (const b of skillBooksForSkill(cid)) out.push(b.bookId);
     }

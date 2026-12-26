@@ -50,6 +50,7 @@ import { isAzurasStarEquipped, registerFoeDoor } from '../systems/artifactEffect
 import { EnemyAttack } from '../characters/enemy/enemyAttack.js';
 import { makeEnemyEntity, loadEnemyCareer, KNIGHT_CITYWATCH_ID, applyProgressionScaling } from '../characters/enemy/enemyEntity.js';
 import { recordEntityPlacement } from '../systems/diagnostics/encounterLogger.js';
+import { emitModEvent } from '../systems/mods/modEventBus.js';
 import { combatStanding, foeShare, progressionScaling, wildernessShare, placeVeteran, wildernessThreat } from '../systems/skillSoftcap.js';   // SOFTCAP5: tougher foes in the wilds; BAL3: the wilds' own threat
 import { heroThreatOf } from '../systems/heroThreat.js';   // BAL11: the hero's threat
 import { applyCombatLethality } from '../systems/combatLethality.js';
@@ -284,7 +285,7 @@ export function carrySiteFoe(from, to) {
 }
 
 export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture, uploadRecordFrame,
-  playerEntity, audio, onPlayerHurt, currentMinute, say = null, rolls = Math.random,
+  playerEntity, playerMotor = null, audio, onPlayerHurt, currentMinute, say = null, rolls = Math.random,
   // MWNPC5c: the foes' Morrowind bodies - whether the lane is wanted (every host's gate, foeBodiesOn) and how one is
   // made (the hosts' own lane); a test hands its own
   wantNpcBodies = foeBodiesOn, makeNpcBodies = null,
@@ -473,7 +474,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
   // CENTRE, and `hitDist` what AlignControllerToGround's ray found below
   // it (null: nothing within 3); the drop needs the capsule the sprite
   // sizes, so it lands once the sprite has.
-  async function spawnFoe(mobileType, pos, { gender: forcedGender = null, yaw = null, questBehaviour = null, allied = false, feetGiven = false, replacing = false, puppet = null, seq = null, level = null, placed = false, groundAlign = null, site = null, loose = false, transformY = null, team = null, transient = false, managed = false, questMarker = false, champion = undefined, revenant = null, eliteFoe = undefined, turned = false, band = true, zoneGiant = null, grantKind = null, eventFoe = false, traits = null, allowThreatScaling = false, allowEliteRoll = false, allowChampionRoll = false, eliteChance = null, forcedBossTraits = null, hpMult = 1, damageMult = 1, hotspot = null, hotspotColossus = null } = {}) {   // LOOT7: `champion` - a puppet's owner's word or a save's trait (null none); unsaid, an encounter's own roll
+  async function spawnFoe(mobileType, pos, { gender: forcedGender = null, yaw = null, kitSeed = null, questBehaviour = null, allied = false, feetGiven = false, replacing = false, puppet = null, seq = null, level = null, placed = false, groundAlign = null, site = null, loose = false, transformY = null, team = null, transient = false, managed = false, questMarker = false, champion = undefined, revenant = null, eliteFoe = undefined, turned = false, band = true, zoneGiant = null, grantKind = null, eventFoe = false, traits = null, allowThreatScaling = false, allowEliteRoll = false, allowChampionRoll = false, eliteChance = null, forcedBossTraits = null, hpMult = 1, damageMult = 1, hotspot = null, hotspotColossus = null } = {}) {   // LOOT7: `champion` - a puppet's owner's word or a save's trait (null none); unsaid, an encounter's own roll
     // WORLD6b: a puppet is not this cap's. AUDIT 68 review (R-scenes-loose-foe-squad-capped): nor is a `loose` stand -
     // CreateFoeSpawner's (a summoning punishment, RR's expulsion squad, a Rose's Daedroth) stands however many it is
     // told in one loop, and DFU caps none of them; the cap is the encounter rolls'
@@ -505,7 +506,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       if (grantAsk && !gm && _net?.grants?.enforcing()) return null;   // GRANT6: while the law enforces, a stand stands on its grant or not at all
       if (gm && !revenant && eliteFoe === undefined) eliteFoe = grantElite(gm.gr, gm.i) && !allied && !questBehaviour && !replacing && !team && !inLocation() && elitesAllowed({ onlinePage: isOnlinePage(), inRoom: _net != null });
       if (gm && !revenant && champion === undefined && capped) champion = gm.gr.c[gm.i] >= 0 ? gm.gr.c[gm.i] : null;
-      const entity = makeEnemyEntity(mobileType, basics, await career, builtLevel, Math.random, { exactLevel: !!puppet });   // AUDIT WORLD6b-ii B2: a puppet at its OWNER's foe's level, not mine; AUDIT WATCH1 A5: EXACTLY that level (the City Watch bonus is the owner's roll, already in the word)
+      const entity = makeEnemyEntity(mobileType, basics, await career, builtLevel, Math.random, { exactLevel: !!puppet, allied: !!allied, originContext: { system: 'ExteriorFoes', reason: revenant ? 'Revenant companion' : allied ? 'Allied spawn' : site ? `Site encounter (${site})` : 'Exterior location / wilderness spawn' } });   // AUDIT WORLD6b-ii B2: a puppet at its OWNER's foe's level, not mine; AUDIT WATCH1 A5: EXACTLY that level (the City Watch bonus is the owner's roll, already in the word)
       // MT-ii: an ALLIED summon (Sanguine Rose / Skull of Corruption).
       // SetupDemoEnemy.cs:85-86 overwrites the MobileEnemy STRUCT COPY
       // before SetEnemy, and EnemyEntity.cs:316 seeds Entity.Team from
@@ -603,7 +604,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       // the shared stream: what my neighbours stream must not move my own dice
       if (puppet) entity.items = [];
       else {
-        spawnEnemyLoot(entity, mobileType, basics, playerEntity, wild ? wildLootOpts({ rolls }, wildRing()) : { rolls });   // RF2: SetEnemyCareer's whole loot chain, one seam - the trio and the port's roll off this pool's stream (WILD1: the zone's doubled odds)
+        spawnEnemyLoot(entity, mobileType, basics, playerEntity, wild ? { ...wildLootOpts({ rolls }, wildRing()), kitSeed } : { rolls, kitSeed });   // RF2: SetEnemyCareer's whole loot chain, one seam - the trio and the port's roll off this pool's stream (WILD1: the zone's doubled odds)
         if (wild) wildLootAfter(entity);   // WILD1: and its gold twice
         if (entity.eliteFoe) grantEliteLoot(entity, builtLevel);   // ELITE FOES: better loot
         // PVPGIANT: twice an elite's drop. GIANT-LOOT (2026-10-12, a player: "the greater giant now drops like 2 gold"): it was two
@@ -1485,6 +1486,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       try {
         dmg = blowScaled(f.ai, partyHit(calculateAttackDamage(f.entity, playerEntity, {
           weapon: wpn,
+          parried: _willParry,
           onMonsterHit: (att, tgt, hit) => deferredMonsterHits.push([att, tgt, hit]),
           onInflictPoison: (att, tgt, pt) => deferredPoisons.push(pt),
           say,
@@ -1501,6 +1503,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         foeAi: f.ai,
         foeEntity: f.entity,
         playerEntity,
+        playerMotor,
         weapon: playerEntity.equip?.slots?.[EQUIP_SLOTS.RightHand] ?? null,
         shield: playerEntity.equip?.slots?.[EQUIP_SLOTS.LeftHand] ?? null,
         audio,
@@ -1509,6 +1512,9 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         say,
         shake,
       });
+      if (blk && blk.outcome && blk.outcome !== 'none') {
+        try { emitModEvent('combatBlockResolved', { attacker: f.entity, target: playerEntity, outcome: blk.outcome, originalDamage: dmg, finalDamage: blk.damage, staminaCost: blk.staminaCost ?? 0, guardBroken: blk.outcome === 'guardbreak' }); } catch { /* telemetry */ }
+      }
       if (blk.outcome !== 'parry') {
         for (const [att, tgt, hit] of deferredMonsterHits) {
           onMonsterHit(att, tgt, hit, {
@@ -2491,7 +2497,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         const pain = enemyPainVoice(foe, damage);
         if (pain && pain.clip >= 0) playEnemyVoiceClip(audio, pain, [foe.ai.feet[0], foe.ai.feet[1] + 0.9, foe.ai.feet[2]], 1, { maxDistance: 16 });   // AUDIT 58: EnemySounds.cs:172-175
         damageFoe(foe, damage, playerFeet, lookDir, { weapon: playerWeapon.strikingWeapon });   // TELL1: the blow's weapon weighs it on a wind-up's poise
-        feelHits.push({ foe, damage, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, ineffective: !!hitMeta?.ineffective, kill: !!(foe.dead || (foe.entity?.health ?? 0) <= 0), staggered: !!foe.ai?.staggered, hitPos, bloodIndex: bi, dist: hDist });
+        feelHits.push({ foe, damage, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, riposte: !!hitMeta?.riposte, ineffective: !!hitMeta?.ineffective, kill: !!(foe.dead || (foe.entity?.health ?? 0) <= 0), staggered: !!foe.ai?.staggered, hitPos, bloodIndex: bi, dist: hDist });
       } else {
         const snd = zeroDamageHitSound({
           weapon: playerWeapon.strikingWeapon, arrowHit: false,   // DISC10-E: :611's strikingWeapon - the hand's item, null for the beast's claws
@@ -2507,7 +2513,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         // AUDIT WORLD6b B10: a PUPPET's zero-damage connect goes through the one door (AUDIT WORLD2 B13: a zero blow
         // is a blow, the owner's foe turns) - the local wake is a stream-driven body's
         attackFromPlayer(foe, playerFeet);
-        feelHits.push({ foe, damage: 0, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, ineffective: !!hitMeta?.ineffective, kill: false, staggered: false, hitPos, bloodIndex: bi, dist: hDist });
+        feelHits.push({ foe, damage: 0, critical: !!hitMeta?.critical, backstab: !!hitMeta?.backstab, riposte: !!hitMeta?.riposte, ineffective: !!hitMeta?.ineffective, kill: false, staggered: false, hitPos, bloodIndex: bi, dist: hDist });
       }
       playerWeaponHitEntity(playerEntity, foe.entity, { mobileType: foe.mobileType });   // DISC10-D H1: OnWeaponHitEntity, after DecreaseHealth and HandleAttackFromSource (WeaponManager.cs:627-635) - every connect, the zero-damage one too
     }

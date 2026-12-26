@@ -98,7 +98,7 @@ import { noteDecorShared } from '../../systems/decor/decorGrants.js';
 import { dropGhosts } from '../../systems/decor/homeStranded.js';   // HOME-STRANDED: a chest's move reaches every cached scene
 import { decorDelta, decorDraftParts, decorDraftText, decorHallDraftText, mintDecorTxn } from '../../systems/decor/decorDraft.js';   // DECOR-BATCH
 import { interiorDoorIndex, interiorDoorKey } from '../../systems/decor/decorInteriorDoors.js';
-import { DECOR_CAP, DECOR_HALL_CAP, DECOR_PRICE_PER_METRE, DECOR_HIDDEN_CAP, DECOR_REST_ID, decorPrice, decorPieceOf, decorPlaceOf, decorRefund, decorRescale, mintDecorId, DECOR_STATIONS, DECOR_STATION_FEES, DECOR_STATION_NAMES, decorGoldMove } from '../../net/decorLaw.js';
+import { DECOR_CAP, DECOR_HALL_CAP, DECOR_PRICE_PER_METRE, DECOR_HIDDEN_CAP, DECOR_REST_ID, decorPrice, decorPieceOf, decorPlaceOf, decorRefund, decorRescale, mintDecorId, DECOR_STATIONS, decorStationFee, DECOR_STATION_NAMES, decorGoldMove } from '../../net/decorLaw.js';
 import { decorKey, DECOR_KINDS, decorFlatLight, decorWhatKind, decorRoomEntries } from '../../systems/decor/decorCatalogue.js';
 import { decorOwnEntry, decorItemName, decorMountDye, decorMountDyeTarget } from '../../systems/decor/decorItems.js';
 import { decorFurnishingEntry, isFurnishing } from '../../systems/decor/decorFurnish.js';
@@ -2130,7 +2130,7 @@ export function createDecorTool(deps) {
   const pieceWrites = new Map();
 
   /** HOME-STATIONS: a piece a station cannot be made in for want of gold. */
-  const decorStationGoldLine = (kind) => `${DECOR_STATION_NAMES[kind]}: ${DECOR_STATION_FEES[kind].toLocaleString('en-US')} gold, and you do not have that much.`;
+  const decorStationGoldLine = (kind) => `${DECOR_STATION_NAMES[kind]}: ${decorStationFee(kind, { offline: deps.offline === true }).toLocaleString('en-US')} gold, and you do not have that much.`;
 
   /** HOME-STATIONS: A PLACED PIECE MADE A CRAFTING STATION, or unmade - `kind` one of DECOR_STATIONS, or 'none'. The
    *  licence is paid once (DECOR_STATION_FEES) and never comes back; a piece that holds things, or one's own item, is
@@ -2139,7 +2139,7 @@ export function createDecorTool(deps) {
     const want = kind === 'none' ? null : kind;
     if (want !== null && !DECOR_STATIONS.includes(want)) return false;
     if (PROF_STATIONS.includes(want) && !forgeOffered()) { deps.say?.(stationColdLine(want)); return false; }   // AUDIT 29 B2: never sold where it cannot work (PROF4: nor a workbench)
-    if (want === VENDOR_STATION && (r?.kind !== 'home' || !forgeOffered())) { deps.say?.(VENDOR_COLD_LINE); return false; }   // HOME-VENDOR: nor a trader - WAGONS2 (FINAL AUDIT): and a trader trades in a home alone (worldModes.js openHomeVendor: a caravan or a ship had it paid for, never working)
+    if (want === VENDOR_STATION && (deps.offline === true || r?.kind !== 'home' || !forgeOffered())) { deps.say?.(VENDOR_COLD_LINE); return false; }   // HOME-VENDOR: nor a trader - WAGONS2 (FINAL AUDIT): and a trader trades in a home alone (worldModes.js openHomeVendor: a caravan or a ship had it paid for, never working)
     // AUDIT HOME-STATIONS S2: ONE CHANGE AT A TIME, ON THE PIECE AS IT STANDS. A second press while the account service
     // was still answering the first paid the licence twice, or - short of twice the gold - wrote the pre-station piece
     // back over the one just paid for; and the panel's piece is a snapshot of an earlier frame. AUDIT YARD-HEIGHT Y5: the
@@ -2150,13 +2150,14 @@ export function createDecorTool(deps) {
   async function stationNow(r, piece, want) {
     const cur = roomPieces().find((p) => p.id === piece.id) ?? piece;
     if ((cur.station ?? null) === want) return false;
-    const fee = want ? DECOR_STATION_FEES[want] : 0;
+    const offline = deps.offline === true;
+    const fee = want ? decorStationFee(want, { offline }) : 0;
     const batching = stages(r);
     if (fee > (deps.wallet?.().gold ?? 0) + (batching ? draftGoldNow() : 0)) { deps.say?.(decorStationGoldLine(want)); return false; }
     if (batching) {
       openDraft();
       const next = decorPieceOf({ ...cur, station: want });
-      if (!next || !purseOk(decorGoldMove(cur, next, cur.paid).delta)) { deps.say?.(decorStationGoldLine(want)); return false; }
+      if (!next || !purseOk(decorGoldMove(cur, next, cur.paid, { offline }).delta)) { deps.say?.(decorStationGoldLine(want)); return false; }
       pool.put(next);
       publishDraft();
       deps.say?.(want ? t('decor.tool.stationKept', '{name}: {station}. Confirm keeps it.', { name: entryOf(cur).name ?? t('decor.tool.thePiece', 'The piece'), station: DECOR_STATION_NAMES[want] }) : t('decor.tool.stationCleared', '{name} is no longer a station. Confirm keeps it.', { name: entryOf(cur).name ?? t('decor.tool.thePiece', 'The piece') }));

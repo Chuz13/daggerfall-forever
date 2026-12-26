@@ -130,7 +130,28 @@ export function recordEntityMint(entity, basics, career, builtLevel, opts = {}) 
       _recentSpawns.shift();
     }
 
-    if (entity.isClass || entity.mobileType === 132 || entity.eliteFoe || entity.championTrait) {
+    const isAlly = Boolean(
+      opts.allied ||
+      opts.revenant ||
+      opts.team === 'PlayerAlly' ||
+      entity.team === 'PlayerAlly' ||
+      entity.allied ||
+      entity.divineChampion ||
+      entity.isUndeadMinion
+    );
+    if (isAlly) {
+      recordTimelineEvent({
+        cat: 'combat',
+        event: 'COMPANION_SPAWNED',
+        data: {
+          spawnId,
+          name: record.entityInfo.name,
+          level: entity.level,
+          system: origin.system,
+          reason: origin.reason,
+        },
+      });
+    } else if (entity.isClass || entity.mobileType === 132 || entity.eliteFoe || entity.championTrait) {
       recordTimelineEvent({
         cat: 'combat',
         event: 'ELITE_OR_ADVENTURER_SPAWNED',
@@ -210,6 +231,25 @@ export function recordEntityPlacement(entity, placementInfo = {}) {
 
     if (record) {
       record.placement = placementData;
+      if (record.origin?.system === 'EncounterEngine') {
+        if (placementInfo.originContext?.system) {
+          record.origin = {
+            system: placementInfo.originContext.system,
+            reason: placementInfo.originContext.reason || 'Placement context',
+            callSite: placementInfo.originContext.callSite || record.origin.callSite,
+          };
+        } else if (placementInfo.revenant) {
+          record.origin = { system: 'RevenantCompanion', reason: `Revenant spawn (${placementInfo.revenant.name || 'unnamed'})`, callSite: record.origin.callSite };
+        } else if (placementInfo.zoneGiant) {
+          record.origin = { system: 'ZoneGiant', reason: 'Zone giant encounter', callSite: record.origin.callSite };
+        } else if (placementInfo.site) {
+          record.origin = { system: 'SiteEncounter', reason: `Site encounter (${placementInfo.site})`, callSite: record.origin.callSite };
+        } else if (placementInfo.allied) {
+          record.origin = { system: 'CompanionSpawn', reason: 'Allied companion spawn', callSite: record.origin.callSite };
+        } else if (placementInfo.questBehaviour || placementInfo.questMarker) {
+          record.origin = { system: 'QuestSpawn', reason: 'Quest-directed spawn', callSite: record.origin.callSite };
+        }
+      }
     }
   } catch (err) {
     console.warn('[EncounterLogger] Failed to record placement:', err);

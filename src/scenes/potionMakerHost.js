@@ -142,7 +142,7 @@ export function potionMakerHooks({ player, surface = () => {}, icons, onClose, d
     // same bottle carrying the same key, so there is one minter
     addPotion: (/** @type {any} */ recipe, /** @type {number} */ key) => {
       const bottle = createPotion(key);
-      bottle.name = recipe.name;
+      bottle.name = recipe.displayName || recipe.name;
       bottle.value = recipe.price;
       addItem(player.items, bottle);
       recordTimelineEvent({
@@ -202,7 +202,7 @@ export function potionMakerHooks({ player, surface = () => {}, icons, onClose, d
       );
       if (res.kind === 'recipe') {
         const bottle = createPotion(res.key);
-        bottle.name = res.recipe.name;
+        bottle.name = res.recipe.displayName || res.recipe.name;
         bottle.value = res.recipe.price;
         addItem(player.items, bottle);
         if (res.recipe?.name) recordOfflineBrewCount(res.recipe.name, 1);

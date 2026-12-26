@@ -30,7 +30,7 @@ import { calculateTradePrice, ONLINE_HAGGLE_MAX } from '../shopStock.js';
 import { totalGoldAmount, deductGold, changeLegalRep } from '../court.js';
 import { getHolidayId, HOLIDAYS } from '../holidays.js';
 import { getRegionEconomyMultipliers } from './regionEconomy.js';
-import { FORK_FLAGS } from '../../config/forkFlags.js';
+import { isNecroActive } from '../necromancy/necroConfig.js';
 import { getEffectiveTradeTaint, applyTaintDisposition } from '../necromancy/necroTaint.js';
 import { isPlayerDisguised } from '../necromancy/lichdomStatus.js';
 import { getReputationPriceModifier } from './reputationConsequences.js';
@@ -1449,10 +1449,10 @@ export function calculateAdventurerHireQuote(
   const personality = Math.max(0, Math.min(ONLINE_HAGGLE_MAX, Number.isFinite(rawPers) ? rawPers : 50));
   const quality = getAdventurerHaggleQuality(adv?.trait);
   const tradeEntity = playerEntity ?? {};
-  const tradeTaint = FORK_FLAGS.ENABLE_NECROMANCY ? getEffectiveTradeTaint(tradeEntity) : 0;
-  const disguised = FORK_FLAGS.ENABLE_NECROMANCY ? isPlayerDisguised(tradeEntity) : false;
+  const tradeTaint = isNecroActive() ? getEffectiveTradeTaint(tradeEntity) : 0;
+  const disguised = isNecroActive() ? isPlayerDisguised(tradeEntity) : false;
   const effectivePersonality =
-    FORK_FLAGS.ENABLE_NECROMANCY &&
+    isNecroActive() &&
     !(mercantile === ONLINE_HAGGLE_MAX && personality === ONLINE_HAGGLE_MAX) &&
     tradeTaint > 0
       ? applyTaintDisposition(personality, tradeEntity)

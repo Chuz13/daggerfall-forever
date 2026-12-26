@@ -53,7 +53,7 @@ import { markPlayerHarm } from './harmMark.js';   // REVENANT-HARM: a lingering 
 import { castAnimateDead, castMassAnimateDead, castCorpseExplosion, castLifeTap, castBoneArmor, castControlUndead, castSutureCadaver, isNonDisguiseNecroSpell } from './necromancy/necromanticSpells.js';
 import { performArchLichdomRitual, performLichdomRitual } from './necromancy/lichdomRitual.js';
 import { lichdomMagicRound, breakMortalDisguise } from './necromancy/lichdomStatus.js';
-import { mitigateShadowDamage } from './apotheosis/apotheosisLive.js';
+import { mitigateShadowDamage, isShadowResistedSkill } from './apotheosis/apotheosisLive.js';
 import { SKILLS } from './skills.js';
 import { corpsesNear } from './necromancy/corpseRegistry.js';
 import { regenShare } from './courtRules.js';   // WBX6 / EVENT-RULES: a made level holds regeneration
@@ -62,6 +62,7 @@ import { HEAL_SPELL_POINTS_KEY } from './potionRecipes.js';   // PROF12: Heal-Sp
 import { isClassEnemyId } from '../characters/enemy/enemyBasics.js';   // DEX1: DFU's class test (DaggerfallEntity.IsClassEnemyId) - a mod's monster past 255 is no class
 import { emitModEvent } from './mods/modEventBus.js';
 import { bestiaryMasteryDamageMult, bestiaryMasteryPacifyBonus } from './bestiary/bestiaryStore.js';
+import { getPref } from './uiPrefs.js';
 
 export { breakNormalPowerConcealment, handleAttackFromSource, NORMAL_POWER_CONCEALMENTS } from './concealment.js';
 
@@ -1897,6 +1898,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       continue;
     }
     if (e.type === 57 && classicSub(e) === 255) {
+      if (getPref('dffChronomancy') !== true) continue;
       const rounds = Math.max(1, rollDuration(e, casterLevel));
       let mag = magnitude(e);
       const k = mag > 0 ? potencyOf(e, true) : 1;
@@ -1912,6 +1914,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       continue;
     }
     if (e.type === 66) {
+      if (getPref('dffConjuration') === false) continue;
       const sub = classicSub(e);
       if (sub === 0) {
         if (spell.rangeType === 0 || target === caster?.entity) out.conjureVoidSwap = true;
@@ -1944,6 +1947,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       }
     }
     if (e.type === 58 && classicSub(e) === 255) {
+      if (getPref('dffChronomancy') !== true) continue;
       handleAttackFromSource(caster?.entity ?? null);
       const rounds = Math.max(1, rollDuration(e, casterLevel));
       const chanceOk = ctx.bypassChance === true || dice100(chanceOf(e, false), rolls());
@@ -1964,6 +1968,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       continue;
     }
     if (e.type === 59 && classicSub(e) === 255) {
+      if (getPref('dffChronomancy') !== true) continue;
       if (isEntityImmuneToParalysis(target)) continue;
       handleAttackFromSource(caster?.entity ?? null);
       const rounds = Math.max(1, rollDuration(e, casterLevel));
@@ -1986,18 +1991,22 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       continue;
     }
     if (e.type === 60 && classicSub(e) === 255) {
+      if (getPref('dffChronomancy') !== true) continue;
       if (spell.rangeType === 0) out.chronoRewind = true;
       continue;
     }
     if (e.type === 61 && classicSub(e) === 255) {
+      if (getPref('dffChronomancy') !== true) continue;
       if (spell.rangeType === 0) out.chronoEcho = true;
       continue;
     }
     if (e.type === 62 && classicSub(e) === 255) {
+      if (getPref('dffChronomancy') !== true) continue;
       if (spell.rangeType === 0) out.chronoShift = true;
       continue;
     }
     if (e.type === 63) {
+      if (getPref('dffConjuration') === false) continue;
       const sub = classicSub(e);
       if (sub >= 0 && sub <= 11 && (spell.rangeType === 0 || target === caster?.entity)) {
         const rounds = Math.max(1, rollDuration(e, casterLevel));
@@ -2006,6 +2015,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       continue;
     }
     if (e.type === 64) {
+      if (getPref('dffConjuration') === false) continue;
       const sub = classicSub(e);
       if (sub >= 0 && sub <= 11 && (spell.rangeType === 0 || target === caster?.entity)) {
         const rounds = Math.max(1, rollDuration(e, casterLevel));
@@ -2014,6 +2024,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       continue;
     }
     if (e.type === 65 && classicSub(e) === 255) {
+      if (getPref('dffConjuration') === false) continue;
       const rounds = Math.max(1, rollDuration(e, casterLevel));
       let mag = Math.max(1, magnitude(e));
       const k = potencyOf(e, true);
@@ -2030,38 +2041,6 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       }
       out.continuous++;
       continue;
-    }
-    if (e.type === 66) {
-      const sub = classicSub(e);
-      if (sub === 0) {
-        if (spell.rangeType === 0 || target === caster?.entity) out.conjureVoidSwap = true;
-        continue;
-      }
-      if (sub === 1) {
-        let mag = Math.max(1, magnitude(e));
-        const k = potencyOf(e, false);
-        if (k !== 1) mag = Math.max(1, Math.round(mag * k));
-        if (spell.rangeType === 0 || target === caster?.entity) {
-          out.conjureSeverSelf = { magnitude: mag };
-        } else {
-          handleAttackFromSource(caster?.entity ?? null);
-          const pct = assignSave ? savingThrow(spell.element, EFFECT_FLAGS.Magic | flag, target, 0, rolls) : 100;
-          if (pct > 0) {
-            const mob = target?.mobileId ?? target?.mobileType ?? target?.basics?.id;
-            const banishable = Boolean(
-              target?.conjurationSummon ||
-              (Number.isInteger(mob) && [1, 2, 15, 17, 18, 19, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 37, 38].includes(mob)),
-            );
-            const raw = banishable ? Math.round(mag * 2) : mag;
-            const dmg = Math.max(1, Math.round((raw * pct) / 100));
-            sinks.hurt?.(dmg, { fromPlayer: Boolean(caster?.entity?.isPlayer), element: spell.element ?? 4 });
-            out.damage += dmg;
-          } else {
-            out.saved = (out.saved ?? 0) + 1;
-          }
-        }
-        continue;
-      }
     }
     if (customRt) {
       if (customRt.hostile) handleAttackFromSource(caster?.entity ?? null);
@@ -2700,6 +2679,14 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
   if (out.buffs > 0) diag.effectKinds.push('buff');
   if (out.continuous > 0) diag.effectKinds.push('continuous');
   diag.targetHpAfter = target?.health ?? null;
+  if (target?.shadowBoss) {
+    const effs = Array.isArray(spell?.effects) ? spell.effects : [];
+    const resisted = effs.some((ef) => ef?.school != null && isShadowResistedSkill(target, ef.school));
+    if (resisted) {
+      diag.shadowResisted = true;
+      out.shadowResisted = true;
+    }
+  }
   try {
     emitModEvent('combatSpellResolved', { spell, casterLevel, target, caster, out, diag });
   } catch {

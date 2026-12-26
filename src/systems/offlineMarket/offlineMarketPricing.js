@@ -11,13 +11,49 @@
 import { rriNativeMaterialValue } from '../roleplayRealismItems/rriItems.js';
 import { familyOfNative, MATERIAL_FAMILY } from '../armorMaterials.js';
 import { rarityOf, isPerfect, isCursed, isDamned, socketsOf } from '../loot/lootRarity.js';
-import { isQualityEnabled, getQualityPriceMultiplier } from '../mods/modDataSync.js';
+import { isQualityEnabled, getQualityPriceMultiplier, itemQualityOf } from '../mods/modDataSync.js';
 import { getRegionEconomyMultipliers } from '../living/regionEconomy.js';
 import { getRegionState, CRISIS_TYPE } from '../living/regionState.js';
+import { getReputationPriceModifier } from '../living/reputationConsequences.js';
+import { getPlayerTaint } from '../necromancy/necroTaint.js';
+import { isNecroActive } from '../necromancy/necroConfig.js';
 import { isMasterWork } from '../../net/masterLaw.js';
 import { material } from '../../net/nodeLaw.js';
 import { roadPixels } from '../../net/marketLaw.js';
 import { OFFLINE_MARKET_TUNING } from './offlineMarketConfig.js';
+
+/**
+ * Buyer-specific market multiplier combining RCF merchant standing and Necromantic Taint.
+ * Clamped to [0.75, 2.0]; never refuses a purchase.
+ * @param {any} playerEntity
+ * @returns {number}
+ */
+export function offlineMarketBuyerMultiplier(playerEntity) {
+  if (!playerEntity) return 1.0;
+  const rep = getReputationPriceModifier(playerEntity, 10);
+  let mult = Number.isFinite(rep?.buyMult) ? rep.buyMult : 1.0;
+  if (isNecroActive() && !playerEntity.necroDisguised) {
+    const taint = getPlayerTaint(playerEntity);
+    if (taint >= 40) {
+      mult += Math.min(0.35, (taint - 30) * 0.005);
+    }
+  }
+  return Math.round(Math.max(0.75, Math.min(2.0, mult)) * 1000) / 1000;
+}
+
+/**
+ * Effective unit price on the offline market after buyer multiplier and floor.
+ * @param {any} row
+ * @param {any} playerEntity
+ * @returns {number}
+ */
+export function offlineMarketEffectivePrice(row, playerEntity) {
+  const base = Math.max(0, Number(row?.price) || 0);
+  if (!playerEntity) return base;
+  const mult = offlineMarketBuyerMultiplier(playerEntity);
+  const floor = row?.kind === 'material' ? 15 : 50;
+  return Math.max(floor, Math.round(base * mult));
+}
 
 /** Base market valuation by weapon/plate metal index (0=Iron..9=Daedric). */
 const METAL_BASE_GOLD = Object.freeze([
@@ -146,7 +182,7 @@ export function computeGoodMarketPrice(
   if (isCursed(item)) price *= isDamned(item) ? 0.95 : 0.88;
 
   // Optional `items-quality` mod scaling
-  price *= marketQualityMultiplier(item?.quality, qualityEnabled);
+  price *= marketQualityMultiplier(itemQualityOf(item), qualityEnabled);
 
   // Regional crisis economy
   const eco = getRegionEconomyMultipliers(regionIndex);

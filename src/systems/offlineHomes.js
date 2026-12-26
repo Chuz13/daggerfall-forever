@@ -598,3 +598,41 @@ export function createOfflineDecor() {
     yardCells,
   };
 }
+
+/**
+ * Moves all items stored inside offline home chests safely to the player's wagon
+ * (if a cart/wagon is owned) or pack, stripping any stale `equipSlot` and clearing
+ * `h.chests` immediately so toggling Offline Housing OFF -> ON can never duplicate items.
+ * Call ONLY inside an active loaded session (`_worldReady()`).
+ * @param {any} entity
+ * @returns {{ rescuedCount: number, toWagon: number, toPack: number }}
+ */
+export function rescueOfflineHomeChests(entity) {
+  if (!entity || typeof entity !== 'object') return { rescuedCount: 0, toWagon: 0, toPack: 0 };
+  const rescued = [];
+  for (const h of _ownedHomes.values()) {
+    if (!h?.chests || typeof h.chests !== 'object') continue;
+    for (const chestId of Object.keys(h.chests)) {
+      const list = h.chests[chestId];
+      if (!Array.isArray(list) || !list.length) continue;
+      for (const it of list) {
+        if (!it || typeof it !== 'object') continue;
+        delete it.equipSlot;
+        rescued.push(it);
+      }
+      h.chests[chestId] = [];
+    }
+    h.chests = {};
+  }
+  if (!rescued.length) return { rescuedCount: 0, toWagon: 0, toPack: 0 };
+  const hasCart = Array.isArray(entity.wagonItems)
+    && Array.isArray(entity.items)
+    && entity.items.some((i) => i && i.group === 'Transportation' && (i.templateIndex === 1 || /cart|wagon/i.test(String(i.name ?? ''))));
+  if (hasCart) {
+    entity.wagonItems.push(...rescued);
+    return { rescuedCount: rescued.length, toWagon: rescued.length, toPack: 0 };
+  }
+  if (!Array.isArray(entity.items)) entity.items = [];
+  entity.items.push(...rescued);
+  return { rescuedCount: rescued.length, toWagon: 0, toPack: rescued.length };
+}

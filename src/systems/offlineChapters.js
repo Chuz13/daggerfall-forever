@@ -21,7 +21,7 @@ import { ensureFactionRep, changeReputation } from './faction/factionRep.js';
 import { totalGoldAmount, deductGold, addGold } from './court.js';
 import { heraldryOf, heraldryText } from '../net/heraldryLaw.js';
 import { chapterCandidateName } from '../net/chapterEvents.js';
-import { COURT_WRITS_PER_DAY, writRenown, WEAVERS_STOCK, APOTHECARY_STOCK, SMITH_STOCK, STOCK_MAX } from '../net/professionLaw.js';
+import { COURT_WRITS_PER_DAY, writRenown, WEAVERS_STOCK, APOTHECARY_STOCK, SMITH_STOCK, FURNISHER_STOCK, STOCK_MAX } from '../net/professionLaw.js';
 import { RECIPES, recipeById } from '../net/recipeLaw.js';
 import { isLocked } from './item/itemLock.js';
 import { regionWritTable, courtWrits } from '../net/nodeLaw.js';
@@ -100,7 +100,7 @@ export const OFFLINE_PATRON_TAG = 'PAT'; // matches GUILD_TAG_RE /^[A-Z0-9]{2,4}
 export const OFFLINE_PATRON_COST_GOLD = 2500;
 export const DEFAULT_OFFLINE_HERALDRY = Object.freeze({ field: 'azure', border: 'gold', device: 'dragon' });
 export const OFFLINE_SUPPLIER_GOLD_PER_MARK = 5;
-export const OFFLINE_SUPPLIER_STOCK = Object.freeze([...WEAVERS_STOCK, ...APOTHECARY_STOCK, ...SMITH_STOCK]);
+export const OFFLINE_SUPPLIER_STOCK = Object.freeze([...WEAVERS_STOCK, ...APOTHECARY_STOCK, ...SMITH_STOCK, ...FURNISHER_STOCK]);
 export const OFFLINE_COMMISSIONS_PER_DAY = 3;
 export const OFFLINE_COMMISSION_MERIT = 50;
 const DUTY_FIRST_TODAY_MERIT_BONUS = 25;
@@ -185,7 +185,6 @@ export function isOfflineChaptersActive() {
   return Boolean(
     FORK_FLAGS.ENABLE_OFFLINE_CHAPTERS &&
       getPref('offlineChapters') !== false &&
-      isOfflineProfessionsActive() &&
       !isOnlinePage(),
   );
 }

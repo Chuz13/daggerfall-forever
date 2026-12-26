@@ -4,6 +4,7 @@
 // effects, and playerEntity consume god vitals and rebirth without ESM cycles.
 
 import { SKILLS, realSkillValue } from '../skills.js';
+import { getAllCustomSkills } from '../skills/skillRegistry.js';
 import { FATIGUE_MULTIPLIER, maxFatigue } from '../statMods.js';
 import { t } from '../textManager.js';
 
@@ -234,9 +235,9 @@ export function computeApotheosisPortfolioMods(entity) {
         luck: 20,
       },
       armorParts: [15, 15, 15, 15, 15, 15, 15],
-      fatigueLess: 0.25,
+      fatigueLess: 25,
       magicka: 250,
-      fallLess: 0.5,
+      fallLess: 50,
       skills,
       resist: { magic: 50, fire: 25, frost: 25, shock: 25, poison: 25 },
       standing: [25, 25, 25, 25, 25],
@@ -250,7 +251,7 @@ export function computeApotheosisPortfolioMods(entity) {
       stats: { strength: 15, endurance: 15 },
       statMax: { strength: 15, endurance: 15 },
       armorParts: [15, 15, 15, 15, 15, 15, 15],
-      fatigueLess: 0.25,
+      fatigueLess: 25,
     };
   }
 
@@ -278,7 +279,7 @@ export function computeApotheosisPortfolioMods(entity) {
         [SKILLS.Dodging]: 25,
         [SKILLS.CriticalStrike]: 25,
       },
-      fallLess: 0.5,
+      fallLess: 50,
     };
   }
 
@@ -349,8 +350,17 @@ function topSkillsOver100OrMax(entity, candidates) {
  * if none exceed 100 in a category, falls back to the highest skill in that category.
  */
 export function computeShadowResistProfile(entity) {
-  const martialSkills = topSkillsOver100OrMax(entity, APOTHEOSIS_MARTIAL_SKILLS);
-  const magicSchools = topSkillsOver100OrMax(entity, APOTHEOSIS_MAGIC_SKILLS);
+  const activeCustom = getAllCustomSkills({ activeOnly: true });
+  const martialCandidates = [
+    ...APOTHEOSIS_MARTIAL_SKILLS,
+    ...activeCustom.filter((d) => d.category === 'combat').map((d) => d.id),
+  ];
+  const magicCandidates = [
+    ...APOTHEOSIS_MAGIC_SKILLS,
+    ...activeCustom.filter((d) => d.isMagic || d.category === 'magic').map((d) => d.id),
+  ];
+  const martialSkills = topSkillsOver100OrMax(entity, martialCandidates);
+  const magicSchools = topSkillsOver100OrMax(entity, magicCandidates);
   const allSkills = [...new Set([...martialSkills, ...magicSchools])];
   return {
     martialSkills,
@@ -370,10 +380,11 @@ export function isShadowResistedSkill(target, skillOrSchool) {
   if (!target?.shadowBoss || !Array.isArray(list) || !list.length || skillOrSchool == null) {
     return false;
   }
+  const isKey = (s) => Number.isInteger(s) || (typeof s === 'string' && s.length > 0);
   if (Array.isArray(skillOrSchool)) {
-    return skillOrSchool.some((s) => Number.isInteger(s) && list.includes(s));
+    return skillOrSchool.some((s) => isKey(s) && list.includes(s));
   }
-  return Number.isInteger(skillOrSchool) && list.includes(skillOrSchool);
+  return isKey(skillOrSchool) && list.includes(skillOrSchool);
 }
 
 /**
@@ -512,7 +523,7 @@ export function reconstituteAscendedGod(entity, options = {}) {
 
   if (Array.isArray(entity.activeEffects)) {
     for (const eff of entity.activeEffects) {
-      if (eff && NEGATIVE_REBIRTH_EFFECT_KINDS.has(eff.kind)) {
+      if (eff && NEGATIVE_REBIRTH_EFFECT_KINDS.has(eff.kind) && !eff.infection) {
         eff.ended = true;
       }
     }
@@ -551,4 +562,106 @@ export function reconstituteAscendedGod(entity, options = {}) {
     faithRemaining: entity.apotheosis.faith,
     hostResult,
   };
+}
+
+/**
+ * Shifts all Apotheosis day/minute timestamps forward by `deltaMinutes` (default 43200 = 30 days)
+ * strictly BEFORE `playerTicker.advance(43200)` during God-Lich reconstitution so the 30-day
+ * slumber neither triggers retroactive Mythic Decay nor expires active edicts, sieges, truces,
+ * petitions, communion buffs, road blessings, or divine wars.
+ * Anchors null `lastFaithDecayDay` / `lastPantheonTickDay` to `beforeDay` before adding `deltaDays`.
+ * @param {any} entity
+ * @param {number} beforeMinutes
+ * @param {number} [deltaMinutes=43200]
+ * @returns {boolean}
+ */
+export function shiftApotheosisTimersForLichRespawn(entity, beforeMinutes, deltaMinutes = 43200) {
+  const apo = entity?.apotheosis;
+  if (!apo || typeof apo !== 'object') return false;
+  const mins = Number(deltaMinutes);
+  if (!Number.isFinite(mins) || mins <= 0) return false;
+  const beforeMin = Number.isFinite(Number(beforeMinutes)) ? Math.floor(Number(beforeMinutes)) : 0;
+  const beforeDay = Math.floor(beforeMin / 1440);
+  const deltaDays = Math.floor(mins / 1440);
+
+  /** @param {any} obj @param {string} key */
+  const shiftMin = (obj, key) => {
+    if (obj && typeof obj === 'object' && Number.isFinite(obj[key]) && obj[key] > 0) {
+      obj[key] += mins;
+    }
+  };
+  /** @param {any} obj @param {string} key @param {boolean} [anchorIfNull] */
+  const shiftDay = (obj, key, anchorIfNull = false) => {
+    if (!obj || typeof obj !== 'object') return;
+    if (Number.isFinite(obj[key])) {
+      obj[key] += deltaDays;
+    } else if (anchorIfNull && obj[key] == null) {
+      obj[key] = beforeDay + deltaDays;
+    }
+  };
+
+  // Top-level Apotheosis timestamps
+  shiftDay(apo, 'lastFaithDecayDay', true);
+  shiftDay(apo, 'lastFaithGainDay', false);
+  shiftDay(apo, 'witnessMiracleDay', false);
+  shiftDay(apo, 'donationFaithDay', false);
+  shiftMin(apo, 'lastPortfolioSwitchMinutes');
+
+  // Timed buffs
+  shiftMin(apo.communionBuff, 'startedAtMinutes');
+  shiftMin(apo.communionBuff, 'expiresAtMinutes');
+  shiftMin(apo.roadBlessing, 'grantedAtMinutes');
+  shiftMin(apo.roadBlessing, 'expiresAtMinutes');
+
+  // Pantheon diplomacy & wars
+  const pantheon = apo.pantheon;
+  if (pantheon && typeof pantheon === 'object') {
+    shiftDay(pantheon, 'lastPantheonTickDay', true);
+    if (pantheon.deities && typeof pantheon.deities === 'object') {
+      for (const entry of Object.values(pantheon.deities)) {
+        shiftMin(entry, 'graceUntilMinutes');
+        shiftMin(entry, 'truceUntilMinutes');
+        shiftDay(entry, 'lastOfferingDay', false);
+      }
+    }
+    if (Array.isArray(pantheon.activeGodWars)) {
+      for (const war of pantheon.activeGodWars) {
+        shiftDay(war, 'startedDay', false);
+        shiftDay(war, 'expiresDay', false);
+      }
+    }
+  }
+
+  // Cult sites, sieges, edicts, petitions & skirmish cooldowns
+  const cult = apo.cult;
+  if (cult && typeof cult === 'object') {
+    shiftDay(cult, 'lastSiegeStartedDay', false);
+    shiftDay(cult, 'preachDay', false);
+    shiftMin(cult, 'lastPetitionAtMinutes');
+    shiftMin(cult, 'lastChampionHuntMinutes');
+    shiftMin(cult, 'lastWarSkirmishMinutes');
+    if (cult.petition && typeof cult.petition === 'object') {
+      shiftMin(cult.petition, 'createdAtMinutes');
+      shiftMin(cult.petition, 'expiresAtMinutes');
+    }
+    if (cult.edicts && typeof cult.edicts === 'object') {
+      for (const edict of Object.values(cult.edicts)) {
+        shiftDay(edict, 'issuedDay', false);
+        shiftMin(edict, 'issuedAtMinutes');
+        shiftMin(edict, 'expiresAtMinutes');
+      }
+    }
+    if (cult.sites && typeof cult.sites === 'object') {
+      for (const site of Object.values(cult.sites)) {
+        if (!site || typeof site !== 'object') continue;
+        shiftMin(site, 'bashCooldownUntilMinutes');
+        shiftMin(site, 'branchCooldownUntilMinutes');
+        if (site.siege && typeof site.siege === 'object') {
+          shiftMin(site.siege, 'startedAtMinutes');
+          shiftMin(site.siege, 'expiresAtMinutes');
+        }
+      }
+    }
+  }
+  return true;
 }

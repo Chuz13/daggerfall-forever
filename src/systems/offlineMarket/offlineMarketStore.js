@@ -41,6 +41,7 @@ import {
   computeCraftedMarketPrice,
   computeMaterialUnitPrice,
   computeOfflineCourierQuote,
+  offlineMarketEffectivePrice,
   itemMetalTier,
 } from './offlineMarketPricing.js';
 import {
@@ -179,7 +180,7 @@ function expiryMinutesFor(kind, item, rng) {
   } else if (item) {
     const tier = rarityOf(item);
     const metal = itemMetalTier(item);
-    if (tier === 'legendary' || isMasterWork(item) || (tier === 'rare' && metal >= 9) || Number(item.quality) >= 4) {
+    if (tier === 'legendary' || isMasterWork(item) || (tier === 'rare' && metal >= 9) || Number(item.quality) >= 4 || Number(item.itemQuality) >= 4) {
       minD = OFFLINE_MARKET_TUNING.topExpiryMinDays;
       maxD = OFFLINE_MARKET_TUNING.topExpiryMaxDays;
     }
@@ -626,7 +627,8 @@ export function buyOfflineListing({
   }
 
   const qty = listing.kind === 'material' ? Math.max(1, Math.min(listing.units, Math.trunc(Number(units) || 1))) : 1;
-  const itemTotal = listing.price * qty;
+  const unitPrice = offlineMarketEffectivePrice(listing, playerEntity);
+  const itemTotal = unitPrice * qty;
   const courier = computeOfflineCourierQuote({
     originRegion: listing.region,
     originTown: listing.originTown,

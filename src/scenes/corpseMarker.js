@@ -70,7 +70,7 @@ import { localizedText, getLocalizedEnemyName } from '../systems/textManager.js'
 import { silverFindAt } from '../systems/silverFinds.js'; // SILVER-FINDS: a body opened holds silver now and then
 import { registerCorpse, getCorpse, canHarvestCorpseWithInventory, classifyCorpseEntityType } from '../systems/necromancy/corpseRegistry.js';
 import { hideOfFoe } from '../net/professionLaw.js';
-import { FORK_FLAGS } from '../config/forkFlags.js';
+import { isNecroActive } from '../systems/necromancy/necroConfig.js';
 
 let _corpseClockReader = () => 0;
 export function setCorpseClockReader(fn) {
@@ -204,7 +204,7 @@ export function raiseEnemyDeath(entity, opts = {}) {
 
 // NECROMANCY: Register fallen foes in the real-time corpse lifecycle registry
 export function registerNecroCorpse(entity, opts = {}) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY || !entity) return;
+  if (!isNecroActive() || !entity) return;
   const pos = opts?.feet ?? entity.feet ?? entity.pos ?? [0, 0, 0];
   const rawType = opts?.mobileType ?? entity.mobileType ?? entity.career ?? 'humanoid';
   const mobType = typeof rawType === 'number' ? rawType : (typeof opts?.mobileType === 'number' ? opts.mobileType : null);

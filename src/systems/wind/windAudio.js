@@ -144,6 +144,12 @@ let _bed = null;
 /** The default bed, made once a page (the two exterior hosts share the engine and its buffer). */
 const theBed = () => (_bed ??= windBedSamples());
 
+let _windfallAudioActive = false;
+export function setWindfallAudioActive(on) {
+  _windfallAudioActive = !!on;
+}
+export const isWindfallAudioActive = () => _windfallAudioActive;
+
 /** The loop's switch: the enhanced skin and the `soundEnhancements` pref
  *  (ES1: one Enhanced sounds row over the port's own sounds - the wind
  *  loop's own `windSound` row folded into it), and `?windaudio=off` the
@@ -175,7 +181,7 @@ export function createWindAudio(engine = defaultAudio) {
       return loop != null;
     },
     update(wd, dt, on = true) {
-      const target = on && wd?.on ? windGain(wd.strength01, wd.gust) : 0;
+      const target = on && !_windfallAudioActive && wd?.on ? windGain(wd.strength01, wd.gust) : 0;
       const slew = WIND_SLEW_PER_S * Math.max(0, Number(dt) || 0);
       gain += Math.max(-slew, Math.min(slew, target - gain));
       if (gain < WIND_GAIN_FLOOR && target < WIND_GAIN_FLOOR) {

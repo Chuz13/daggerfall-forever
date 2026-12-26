@@ -65,6 +65,7 @@ import {
   craftLimitOf,   // CRAFT-LIMIT-SAID: the crafter's limit over a track, as the service's decisions bind it
 } from '../../net/professionLaw.js';
 import { xpPct } from '../../net/firmament/firmamentLaw.js';   // CRAFT-LIMIT-SAID: the Firmament's hand on a craft's XP, as the service applies it
+import { isOnlinePage } from '../../systems/online/onlineLane.js';
 import { GEM_GRADES } from '../../systems/loot/gemGrades.js';   // CLOTH-GEMS: the grades the jeweller's bench lists, poorest first
 import { firmamentStats } from '../../systems/firmamentLive.js';   // CRAFT-LIMIT-SAID: the stars in force
 import {
@@ -693,7 +694,7 @@ export function xpLine(track, limit = null) {
 export function trackHeader(kit, book, track, { onOpen = null } = {}) {
   const { el, meter } = kit;
   const tr = book.track(track);
-  const limit = craftLimitOf(book.state?.tracks?.values?.() ?? [], track);
+  const limit = isOnlinePage() ? craftLimitOf(book.state?.tracks?.values?.() ?? [], track) : null;
   const head = el(onOpen ? 'button' : 'div', 'prof-track');
   if (onOpen) { head.type = 'button'; head.onclick = onOpen; }
   const top = el('div', 'prof-track-top');
@@ -779,7 +780,7 @@ export const craftsAboveJourneyman = (tracks) => craftsPastJourneyman(tracks).le
  *  crafter's limit over the craft's track, off the book's tracks (professionLaw craftLimitOf; the service's decisions bind
  *  craftXpCap of the same ranks), and the Firmament's percent on its XP (FIRM1: the stars in force; the service scales by
  *  its own firmStatsOf). ui/craftXpWords.js says them. @param {any} book @param {string} id a craft or a discipline */
-export const craftPayOf = (book, id) => ({ limit: craftLimitOf(book?.state?.tracks?.values?.() ?? [], id), pct: xpPct(firmamentStats(), trackOf(id)) });
+export const craftPayOf = (book, id) => ({ limit: isOnlinePage() ? craftLimitOf(book?.state?.tracks?.values?.() ?? [], id) : null, pct: xpPct(firmamentStats(), trackOf(id)) });
 /** CLOTH-GEMS (AUDIT 32 S1 - bible/06-Systems/Professions-Arc.md 50): WHAT KEEPS A CRAFT OF `r` FROM ITS FIRST, as the book
  *  reads it - WOVEN-PAYS (AUDIT WOVEN-PAYS): the silver count of its cloth (net/profBook.js silver - the bolts bought with
  *  silver its stations have not used since; the most of its inputs'), 0 where none stands, whatever the units' origins.
@@ -816,7 +817,7 @@ export function drawProfessionsPage(detail, rerender, kit) {
       const row = el('button', `prof-row${prof.id === _sel ? ' on' : ''}`);
       row.type = 'button';
       row.append(el('span', 'prof-name', prof.name), el('span', 'prof-rank', t('prof.page.rankOf', '{rankName} {rank}', { rankName: rankName(tr.rank), rank: tr.rank })));
-      const bar = trackBar(tr, craftLimitOf(book.state?.tracks?.values?.() ?? [], prof.id));   // AUDIT HORIZONTAL A2: full where the limit holds it, as its header's
+      const bar = trackBar(tr, isOnlinePage() ? craftLimitOf(book.state?.tracks?.values?.() ?? [], prof.id) : null);   // AUDIT HORIZONTAL A2: full where the limit holds it, as its header's
       row.append(meter(bar.now, bar.max, ''));
       row.onclick = () => { _sel = prof.id; _armed = null; rerender(); };
       list.append(row);
@@ -827,7 +828,7 @@ export function drawProfessionsPage(detail, rerender, kit) {
   const title = el('div', 'prof-title');
   title.append(el('h3', null, professionName(_sel)), el('span', 'prof-rankline', tr.rank >= PROF_RANK_MAX ? t('prof.page.master', 'Master 100')
     : t('prof.page.rankNext', '{rankName}  {rank} -> {next}', { rankName: rankName(tr.rank), rank: tr.rank, next: tr.rank + 1 })));
-  const held = craftLimitOf(book.state?.tracks?.values?.() ?? [], _sel);
+  const held = isOnlinePage() ? craftLimitOf(book.state?.tracks?.values?.() ?? [], _sel) : null;
   pane.append(title);
   // CRAFT-HALL: the bar from section 21's mockup
   const bar = trackBar(tr, held);
@@ -878,6 +879,7 @@ export function drawProfessionsPage(detail, rerender, kit) {
     const trial = !!chosen && specTrialShown(tr, r, nowS);   // PERK-TRIAL: the choice's day of trial
     const lock = Number(tr.lock ?? 0) > nowS ? Number(tr.lock) : null;   // PERK-TRIAL: the week after a paid change
     for (const s of SPECIALISATIONS[_sel][r]) {
+      if (!isOnlinePage() && s.later) continue;
       const card = el('button', `prof-spec${chosen === s.id ? ' on' : ''}${tr.respec?.to === s.id && tr.respec?.rank === r ? ' coming' : ''}`);
       card.type = 'button';
       card.append(el('b', null, s.name), el('span', null, s.text));
@@ -920,10 +922,12 @@ export function drawProfessionsPage(detail, rerender, kit) {
       pane.append(r);
     }
   }
-  pane.append(el('p', 'prof-limit', t('prof.page.limit', 'Crafts above Journeyman: {n} of {max}', { n: craftsAboveJourneyman(book.state.tracks), max: CRAFTS_ABOVE_JOURNEYMAN })));
-  // CRAFT-LIMIT-SAID (FIELD BUGS 2026-10-18f): what the count does - which two, that the others stop at 50, and for good; the
-  // count's own line, never a pane's how-to note (FB1018D CRAFT-HOWTO reads those)
-  pane.append(el('p', 'prof-limit prof-rule', limitRuleLine(craftsPastJourneyman(book.state.tracks))));
+  if (isOnlinePage()) {
+    pane.append(el('p', 'prof-limit', t('prof.page.limit', 'Crafts above Journeyman: {n} of {max}', { n: craftsAboveJourneyman(book.state.tracks), max: CRAFTS_ABOVE_JOURNEYMAN })));
+    // CRAFT-LIMIT-SAID (FIELD BUGS 2026-10-18f): what the count does - which two, that the others stop at 50, and for good; the
+    // count's own line, never a pane's how-to note (FB1018D CRAFT-HOWTO reads those)
+    pane.append(el('p', 'prof-limit prof-rule', limitRuleLine(craftsPastJourneyman(book.state.tracks))));
+  }
   // GENTLE ACTS (PROF0 5.1): the accessibility choice, beside the acts it changes
   const gentle = el('label', 'prof-gentle');
   const box = el('input');
@@ -1004,7 +1008,7 @@ export function drawCraftingPage(detail, rerender, kit) {
   const strip = el('div', 'prof-trackstrip');
   for (const id of CRAFT_TRACKS) strip.append(trackHeader(kit, book, id, { onOpen: kit.go ? () => { selectProfession(id); kit.go?.('professions'); } : null }));
   detail.append(strip);
-  detail.append(el('p', 'prof-limit prof-rule', limitRuleLine(craftsPastJourneyman(book.state.tracks))));
+  if (isOnlinePage()) detail.append(el('p', 'prof-limit prof-rule', limitRuleLine(craftsPastJourneyman(book.state.tracks))));
   const key = kit.keyName?.('Professions') ?? null;
   if (!stationHere()) detail.append(el('p', 'px-note', key ? t('prof.page.crafting.away', 'Stand at a station to craft. Press {key} there to open this page on it.', { key })
     : t('prof.page.crafting.awayKeyless', 'Stand at a station to craft. Your Professions key opens this page on it.')));
@@ -1422,7 +1426,11 @@ function drawCarryStores(detail, rerender, kit) {
       const why = [pick.total > 0 && room < 1 ? BAG_WORDS.noRoom : null, pick.carried + (pick.uncounted | 0) > 0 && inMost < 1 ? BAG_PAGE_WORDS.storesFull : null].filter(Boolean);
       if (why.length) detail.append(el('p', 'px-note prof-why', why.join(' ')));
     }
-    if (pick.uncounted > 0) detail.append(el('p', 'px-note prof-why', BAG_PAGE_WORDS.uncounted));   // UNCOUNTED: what Put in makes of them (LOOT-LOOSE)
+    if (pick.uncounted > 0) {
+      detail.append(el('p', 'px-note prof-why', isOnlinePage()
+        ? BAG_PAGE_WORDS.uncounted
+        : t('prof.page.stores.uncountedOffline', 'Materials you loot or buy at a shop go into your Stores as loose goods and can be used at crafting stations.')));
+    }   // UNCOUNTED: what Put in makes of them (LOOT-LOOSE)
     detail.append(el('p', 'px-note', withdrawable(pick.material) ? BAG_PAGE_WORDS.takenNote
       : staysLine(pick)));
     if ((pick.gold | 0) > 0) detail.append(el('p', 'px-note', goldGoodsLine(pick.material)));

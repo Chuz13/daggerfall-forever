@@ -11,7 +11,7 @@
 //    - SKELETAL: >1440 min (>24h) - bones only, usable for skeleton warriors.
 //    - DESECRATED: Stripped of usable material or consumed by dark rites.
 
-import { FORK_FLAGS } from '../../config/forkFlags.js';
+import { isNecroActive } from './necroConfig.js';
 import { setItemFields, templateByIndex } from '../item/itemTemplates.js';
 import { addItem } from '../inventory.js';
 import { t } from '../textManager.js';
@@ -178,7 +178,7 @@ export function registerCorpse({
   deathTimestamp = 0,
   lootItems = [],
 } = {}) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) return null;
+  if (!isNecroActive()) return null;
 
   const resolvedLevel = Number(level) || 1;
   const resolvedMaxHealth = Number(maxHealth) > 0 ? Number(maxHealth) : Math.max(25, resolvedLevel * 20 + 15);
@@ -249,7 +249,7 @@ export function evaluateCorpseState(corpse, currentMinutes) {
  * @param {number} currentMinutes
  */
 export function tickCorpseDecay(currentMinutes) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) return;
+  if (!isNecroActive()) return;
   for (const corpse of _corpses.values()) {
     if (!corpse.consumed && corpse.corpseState !== CORPSE_STATE.DESECRATED) {
       corpse.corpseState = evaluateCorpseState(corpse, currentMinutes);

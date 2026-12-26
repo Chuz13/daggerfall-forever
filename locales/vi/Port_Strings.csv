@@ -13303,3 +13303,20 @@ market.offline.mastersWork,Tác phẩm bậc thầy
 market.offline.noHistory,Chưa ghi nhận giá thị trường nào.
 market.offline.recentTrades,Mua sắm gần đây
 market.offline.empty,Không có món hàng nào khớp bộ lọc của bạn.
+necro.law.lichHammerfell,"Kẻ xúc phạm tổ tiên! Nhân danh Tu'whacca, hãy hạ gục con quái vật ô uế đó!"
+necro.law.lichStreet,"Một tên Lich ghê tởm đang bước đi trên đường phố chúng ta! Lính gác, báo động đi!"
+necro.law.minionsHammerfell,Sự báng bổ! Một tử linh sư cùng đám xác sống đang làm ô uế thành phố của chúng ta!
+necro.law.minionsStreet,Lính gác! Tử linh thuật ngay giữa quảng trường! Tiêu diệt lũ quái thai đó!
+necro.law.mildLich,Người dân sợ hãi lùi lại trước diện mạo dị thường của ngươi và thì thầm gọi lính gác.
+necro.law.mildMinions,Cư dân cài then cửa trước đám xác sống của ngươi và cảnh báo ngươi hãy rời đi.
+lichdom.disabledNotice,Tử linh thuật hiện đang tắt trong Cài đặt. Trạng thái Lich hiện có và bảo vệ của hộp linh hồn vẫn hoạt động.
+spell.chronomancyDisabled,Thời không thuật đang tắt trong Cài đặt.
+spell.conjurationDisabled,Triệu hồi đang tắt trong Cài đặt.
+spell.necromancyDisabled,Tử linh thuật đang tắt trong Cài đặt.
+banking.unified.repayLoansFirst,Hãy trả hết các khoản vay ngân hàng đang có trước khi tắt Ngân hàng hợp nhất.
+menu.dep.needMorrowind,Yêu cầu tệp Morrowind Data Files
+menu.dep.needLighting,Yêu cầu ánh sáng nâng cao
+menu.dep.needAi,Yêu cầu AI nâng cao
+menu.dep.needEnhancedUi,Yêu cầu giao diện nâng cao
+menu.settings.searchStored,Cài đặt không hoạt động / chỉ lưu ({n})
+prof.page.stores.uncountedOffline,Nguyên liệu bạn nhặt được hoặc mua ở cửa hàng sẽ vào Kho dưới dạng hàng rời và có thể dùng tại các bàn chế tác.

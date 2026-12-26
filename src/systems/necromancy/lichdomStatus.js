@@ -15,7 +15,7 @@
 
 import { SKILLS } from '../skills.js';
 import { WEAPON_MATERIALS } from '../../characters/weapons.js';
-import { FORK_FLAGS } from '../../config/forkFlags.js';
+import { isNecroActive } from './necroConfig.js';
 import { registerBlowTakenMod } from '../blowTaken.js';
 import { t } from '../textManager.js';
 import { lockLichTaint, setNecroTaint } from './necroTaint.js';
@@ -321,7 +321,7 @@ export function lichManaRegenOf(entity) {
  * @returns {object|null} The created racialOverride entry or null if refused
  */
 export function applyLichdom(entity, { phylacteryId = 'phylactery_main', nowMinutes = 0 } = {}) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) return null;
+  if (!isNecroActive()) return null;
   if (!entity) return null;
   if (entity.racialOverride || liveLichdom(entity) || liveAncientLichdom(entity)) return null;
 
@@ -394,7 +394,7 @@ export function applyLichdom(entity, { phylacteryId = 'phylactery_main', nowMinu
  * @returns {object|null} The created racialOverride entry or null if refused
  */
 export function applyAncientLichdom(entity, { phylacteryId = 'phylactery_ancient', nowMinutes = 0 } = {}) {
-  if (!FORK_FLAGS.ENABLE_NECROMANCY) return null;
+  if (!isNecroActive()) return null;
   if (!entity) return null;
   if (liveAncientLichdom(entity) || entity.racialOverride?.racial === 'ancient_lichdom') return null;
   if (entity.racialOverride && !liveLichdom(entity) && entity.racialOverride?.racial !== 'lichdom') {
