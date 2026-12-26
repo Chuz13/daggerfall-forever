@@ -448,11 +448,7 @@ export function buildStatsPage(entity, repaint, opts = {}) {
   const rInfo = racialOverhaulInfo(entity?.raceId);
   if (rInfo) {
     const rv = section(rInfo.header, 16);
-    const p = el('p', null, rInfo.text);
-    p.style.margin = '4px 0 0 0';
-    p.style.fontSize = '11px';
-    p.style.lineHeight = '1.35';
-    p.style.opacity = '0.88';
+    const p = el('p', 'statcard-race-note', rInfo.text);
     rv.append(p);
     page.append(rv);
   }
@@ -581,6 +577,7 @@ export function statFlip(front, entity, usingRightHand = () => true) {
 
 // ── the dress ───────────────────────────────────────────────────
 export const STATS_CARD_CSS = `
+.statcard-race-note { margin: 4px 0 0 0; font-size: 11px; line-height: 1.35; opacity: 0.88; }
 .sf-res .sf-pill.imm b { color: #8fd18a; }
 .sf-res .sf-pill.up b { color: #d9c27a; }
 .sf-res .sf-pill.down b { color: #e08a72; }

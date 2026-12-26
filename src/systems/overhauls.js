@@ -236,15 +236,15 @@ export const OVERHAUL_PANELS = Object.freeze([
         blurb:
           'The classic interface with improvements: 3 times the detail, a new font, a spellbook for all your spells, and parchment and wood in place of the original stone.',
       }),
-      // GRIM1 (2026-10-09, Discord: "I want some of the features of enhanced+ just not the overall look of it"): DFO
+      // GRIM1 (2026-10-09, Discord: "I want some of the features of enhanced+ just not the overall look of it"): DFF
       // GRIMOIRE - the enhanced skin, every window and feature it carries, dressed in GrimoireUI's own parchment, wood,
       // red presses, glass vials and lettering (ui/grimoireDress.js). Its art is the pack's, so it names the pack.
-      uiOption('dfo-grimoire', 'DFO Grimoire', 'enhanced', UI_PACK_NONE, {
+      uiOption('dfo-grimoire', 'DFF Grimoire', 'enhanced', UI_PACK_NONE, {
         dress: 'grimoire',
         vendor: G.vendor,
-        by: `DFO Online, in ${G.author}'s GrimoireUI ${G.version}`,
+        by: `Daggerfall Forever, in ${G.author}'s GrimoireUI ${G.version}`,
         blurb:
-          'GrimoireUI\u2019s parchment, wood and red-and-gold buttons on every window, with everything Enhanced Plus has: the hotbar, camps and tents, resting, the maps, trading and every online panel. Your vitals show as glass vials.',
+          'GrimoireUI\u2019s parchment, wood and red-and-gold buttons on every window, with everything Enhanced Plus has: the hotbar, camps and tents, resting, the maps and trading. Your vitals show as glass vials.',
       }),
     ]),
   }),

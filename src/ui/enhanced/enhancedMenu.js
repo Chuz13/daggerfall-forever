@@ -1372,13 +1372,13 @@ function accountWindow() {
     head.style.justifyContent = 'space-between';
     head.style.alignItems = 'center';
     head.style.margin = '0 0 12px';
-    const title = el('span', 'fieldlabel', t('skin.look', 'Look'));
+    const title = el('span', 'fieldlabel look-offline-title', t('skin.look', 'Look'));
     title.style.fontSize = '14px';
     title.style.letterSpacing = '0.08em';
     title.style.textTransform = 'uppercase';
-    title.style.color = '#f3cf86';
     const closeBtn = el('button', 'act', t('account.card.act.close', 'Close'));
     closeBtn.type = 'button';
+    closeBtn.dataset.grimRole = 'exit';
     closeBtn.onclick = closeAccount;
     head.append(title, closeBtn);
     body.prepend(head);
@@ -2359,6 +2359,7 @@ function paneSettings(pane, { pause = false } = {}) {
 
   const detail = el('div', 'detail');
   const close = el('button', 'sheet-close', t('menu.sheet.close', 'Close'));
+  close.dataset.grimRole = 'exit';
   close.onclick = () => { sheetOpen = false; confirming = null; render(); };
   detail.append(close);
   const f = pickedFeature ? FEATURES.find((x) => x.id === pickedFeature) : null;
@@ -4796,11 +4797,11 @@ function overhaulPanel(p) {
       return row;
     };
     if (o.id === 'dfo-grimoire') {
-      card.append(choiceRow('Pages', GRIMOIRE_PAGES, grimoirePages(), (id) => setGrimoirePages(id)));
-      card.append(choiceRow('Backdrop', GRIMOIRE_BACKDROPS, grimoireBackdrop(), (id) => setGrimoireBackdrop(id)));
-      card.append(choiceRow('Vitals', GRIMOIRE_VITALS, grimoireVitals(), (id) => setGrimoireVitals(id)));
-      card.append(choiceRow('Spellbook', GRIMOIRE_SPELLBOOKS, grimoireSpellbook(), (id) => setGrimoireSpellbook(id)));   // GRIM3: a player: "(optionally) retain the look of the original GrimoireUI spellbook"
-      card.append(choiceRow('Tab dial', GRIMOIRE_DIALS, grimoireDial(), (id) => setGrimoireDial(id)));   // DIAL-PACK: Daggerfall's own icons, or the pack's paintings
+      card.append(choiceRow(t('grimoire.opt.pages', 'Pages'), GRIMOIRE_PAGES, grimoirePages(), (id) => setGrimoirePages(id)));
+      card.append(choiceRow(t('grimoire.opt.backdrop', 'Backdrop'), GRIMOIRE_BACKDROPS, grimoireBackdrop(), (id) => setGrimoireBackdrop(id)));
+      card.append(choiceRow(t('grimoire.opt.vitals', 'Vitals'), GRIMOIRE_VITALS, grimoireVitals(), (id) => setGrimoireVitals(id)));
+      card.append(choiceRow(t('grimoire.opt.spellbook', 'Spellbook'), GRIMOIRE_SPELLBOOKS, grimoireSpellbook(), (id) => setGrimoireSpellbook(id)));   // GRIM3: a player: "(optionally) retain the look of the original GrimoireUI spellbook"
+      card.append(choiceRow(t('grimoire.opt.dial', 'Tab dial'), GRIMOIRE_DIALS, grimoireDial(), (id) => setGrimoireDial(id)));   // DIAL-PACK: Daggerfall's own icons, or the pack's paintings
     } else {
     const row = el('div', 'look-colours');
     row.setAttribute('role', 'group');
@@ -5682,8 +5683,9 @@ function skillMeter(v, mastered = false) {
   return box;
 }
 
-function meterRow(label, now, max, tone) {
+function meterRow(label, now, max, tone, grimMeter = '') {
   const r = el('div', 'px-mrow');
+  if (grimMeter) r.dataset.grimMeter = grimMeter;
   const top = el('div', 'px-mtop');
   top.append(el('span', 'k', label), el('span', 'v', `${now} / ${max}`));
   r.append(top, pxMeter(now, max, tone));
@@ -5802,9 +5804,9 @@ function statsCharacter(detail, m) {
   meta.append(el('span', 'px-qkind', m.career ? t('pause.stats.kindCareer', '{race} {career} \u00b7 Level {level}', { race: m.race, career: m.career, level: m.level })
     : t('pause.stats.kind', '{race} \u00b7 Level {level}', { race: m.race, level: m.level })));
   detail.append(meta);
-  detail.append(meterRow(localizedText('health', 'Health'), m.health.now, m.health.max, 'blood'));
-  detail.append(meterRow(localizedText('fatigue', 'Fatigue'), m.fatigue.now, m.fatigue.max, ''));
-  detail.append(meterRow(localizedText('magicka', 'Magicka'), m.magicka.now, m.magicka.max, 'verdigris'));
+  detail.append(meterRow(localizedText('health', 'Health'), m.health.now, m.health.max, 'blood', 'vital'));
+  detail.append(meterRow(localizedText('fatigue', 'Fatigue'), m.fatigue.now, m.fatigue.max, '', 'vital'));
+  detail.append(meterRow(localizedText('magicka', 'Magicka'), m.magicka.now, m.magicka.max, 'verdigris', 'vital'));
   detail.append(pxDivider(t('pause.stats.burden', 'Burden')));
   const g = el('div', 'px-statgrid');
   for (const [label, v] of [[t('menu.save.gold', 'Gold'), String(m.gold)], [t('pause.stats.encumbrance', 'Encumbrance'), `${m.encumbrance.now} / ${m.encumbrance.max}`]]) {
@@ -5866,10 +5868,7 @@ function statsPerks(detail) {
       el('span', 'k', `${isUnlocked ? '★ ' : '☆ '}${nameStr}`),
       el('span', `v px-src${isUnlocked ? ' won' : ''}`, statusStr),
     );
-    const descEl = el('p', 'meta', descStr);
-    descEl.style.margin = '2px 0 8px 18px';
-    descEl.style.fontSize = '12px';
-    descEl.style.color = isUnlocked ? 'var(--cp-text, #e0e0e0)' : 'var(--cp-dim, #777)';
+    const descEl = el('p', `meta perk-desc-text${isUnlocked ? ' is-unlocked' : ''}`, descStr);
     listWrap.append(row, descEl);
   }
   detail.append(listWrap);
@@ -5919,7 +5918,7 @@ function statsAttributes(detail, m) {
   const mult = playerEntity?.career?.spellPointMultiplier ?? 0.5;
   for (const a of m.attributes) {
     const cap = Math.max(100, a.value);
-    const row = meterRow(localizedText(a.key, a.key[0].toUpperCase() + a.key.slice(1)), a.value, cap, '');   // L10N4: DFU's own attribute keys (strength..luck)
+    const row = meterRow(localizedText(a.key, a.key[0].toUpperCase() + a.key.slice(1)), a.value, cap, '', 'attr');   // L10N4: DFU's own attribute keys (strength..luck)
     row.title = statTooltip(a.key, a.value, { spellMultiplier: mult });
     detail.append(row);
   }
@@ -6603,8 +6602,7 @@ function pauseQuests(body) {
   if (fShelved.length) section(t('pause.journal.abandoned', 'Abandoned'), fShelved, ' done');
   section(t('pause.journal.archived', 'Archived'), fFinished, ' done');
   const railAct = (label, onclick) => {
-    const b = el('button', 'px-qrow done', label);
-    b.style.cssText = 'font-size:12px;margin-top:6px';
+    const b = el('button', 'px-qrow done qrail-util-btn', label);
     b.onclick = onclick;
     rail.append(b);
   };
@@ -7211,6 +7209,12 @@ export function mountEnhancedMenu(host, {
   owner = null,
 } = {}) {
   injectEnhancedStyle();
+  if (typeof document !== 'undefined' && !document.getElementById('dff-menu-parity-css')) {
+    const st = document.createElement('style');
+    st.id = 'dff-menu-parity-css';
+    st.textContent = '.perk-desc-text{margin:2px 0 8px 18px;font-size:12px;color:var(--cp-dim,#777)}.perk-desc-text.is-unlocked{color:var(--cp-text,#e0e0e0)}.look-offline-title{color:#f3cf86}.qrail-util-btn{font-size:12px;margin-top:6px}';
+    document.head.append(st);
+  }
   injectEnhancedFonts();
   app = host;
   onAction = handler;
