@@ -556,24 +556,27 @@ test('pre-release regressions: racialOverride objects, rested sleep regen, Stami
   assert.equal(fatigueReserveRatio(wrecked, 1000), 0.25, 'combat reserve cap floor must be 0.25');
 
   // 4. Stamina potion 25% floor works for bundleType:'potion' regardless of locale name and for Skyrim Alchemy
+  const { POTION_RECIPES, potionRecipeKey } = await import('../../src/systems/potions.js');
+  const staminaRec = POTION_RECIPES.find((r) => r.displayName === 'Stamina');
+  assert.ok(staminaRec, 'Stamina potion recipe must exist');
+  const staminaKey = potionRecipeKey(staminaRec.ingredients);
+  const baseStamina = potionBundle(staminaKey);
+  assert.ok(baseStamina?.effects?.length, 'Stamina potion bundle must have effects');
   const healed = [];
   const drinker = makePlayer({ fatigue: 100 });
   const sinks = { restoreFatigue: (n) => healed.push(n) };
-  const ruStaminaBundle = { ...potionBundle(10), name: 'Выносливость' }; // localized name must NOT break floor
-  if (ruStaminaBundle.effects?.length) {
-    applySpell(ruStaminaBundle, drinker, sinks, { rolls: () => 0.1 });
-    const minFloor = Math.round(maxFatigue(drinker) * 0.25);
-    assert.ok(healed.length > 0 && healed[0] >= minFloor, `localized Stamina potion must hit 25% floor (${healed[0]} vs ${minFloor})`);
-  }
+  const ruStaminaBundle = { ...baseStamina, name: 'Выносливость' }; // localized name must NOT break floor
+  applySpell(ruStaminaBundle, 1, drinker, sinks, () => 0.1);
+  const minFloor = Math.round(maxFatigue(drinker) * 0.25);
+  assert.ok(healed.length > 0 && healed[0] >= minFloor, `localized Stamina potion must hit 25% floor (${healed[0]} vs ${minFloor})`);
+
   const alchStamina = potionBundleForItem({
-    alch: { name: 'Restore Fatigue Brew', kind: 'potion', effects: [{ id: 'restore_fatigue', mag: 5, dur: 0, chance: 100 }] },
+    alch: { name: 'Зелье выносливости', kind: 'potion', effects: [{ id: 'restoreFatigue', mag: 5, dur: 0, chance: 100 }] },
   });
-  if (alchStamina?.effects?.length) {
-    healed.length = 0;
-    applySpell(alchStamina, drinker, sinks, { rolls: () => 0.1 });
-    const minFloor = Math.round(maxFatigue(drinker) * 0.25);
-    assert.ok(healed.length > 0 && healed[0] >= minFloor, `Skyrim Alchemy Stamina potion must hit 25% floor (${healed[0]} vs ${minFloor})`);
-  }
+  assert.ok(alchStamina?.effects?.length, 'Skyrim Alchemy Stamina potion bundle must have effects');
+  healed.length = 0;
+  applySpell(alchStamina, 1, drinker, sinks, () => 0.1);
+  assert.ok(healed.length > 0 && healed[0] >= minFloor, `Skyrim Alchemy Stamina potion must hit 25% floor (${healed[0]} vs ${minFloor})`);
 
   // 5. Broadsword (118) uses LongBlade skill and 1H formula, NOT ShortBlade
   const sbOnly = makePlayer({ skills: new Array(35).fill(10) });
