@@ -11336,7 +11336,7 @@ let _lastInteriorNecroAlertMs = 0;
       riding: !!player.riding,
       isWerewolf: playerEntity.racialOverride === 'werewolf' || playerEntity.racialOverride === 'wereboar',
       timeScale: 1,
-      nowMin: skyMinutes(),
+      nowMin: worldMinutes(),
       onSwimExhausted: () => (mode === 'dungeon' ? dungeonCtx?.onSwimExhausted?.() : onExhaustedInterior()),
     });
     stepTacticalConsume(dt, {

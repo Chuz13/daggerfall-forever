@@ -17,11 +17,11 @@
   "Ebony": {
     "minStrength": 70,
     "lowStrengthSpeedPenalty": 0.75,
-    "staminaDrainOnHit": 10
+    "staminaDrainOnHit": 4
   },
   "Daedric": {
     "damageMultiplier": 1.15,
-    "curseOnMissFatigue": 15,
+    "curseOnMissFatigue": 7,
     "curseBackfireHealth": 5,
     "backfireHealthThreshold": 0.25
   }

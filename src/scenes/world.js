@@ -37206,7 +37206,7 @@ const _grassEyeScratch = new Float32Array(3);
           isRaining: weather === 'Rain' || weather === 'Thunder',
           isWerewolf: playerEntity.racialOverride === 'werewolf' || playerEntity.racialOverride === 'wereboar',
           timeScale: worldTimeScale(),
-          nowMin: minuteNow(),
+          nowMin: worldMinutes(),
           onSwimExhausted: () => onExhaustedExterior(),
         });
         stepTacticalConsume(dt, {

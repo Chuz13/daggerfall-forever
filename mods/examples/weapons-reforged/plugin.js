@@ -9,7 +9,7 @@ function init(api) {
 
     // 9 = Daedric material (Curse)
     if (weapon.material === 9) {
-      const missFat = Number.isFinite(matCfg.curseOnMissFatigue) ? matCfg.curseOnMissFatigue : 15;
+      const missFat = Number.isFinite(matCfg.curseOnMissFatigue) ? matCfg.curseOnMissFatigue : 7;
       const backfireHp = Number.isFinite(matCfg.curseBackfireHealth) ? matCfg.curseBackfireHealth : 5;
       const threshold = Number.isFinite(matCfg.backfireHealthThreshold) ? matCfg.backfireHealthThreshold : 0.25;
       if (!hit) {
@@ -51,7 +51,7 @@ function init(api) {
 
     // 7 = Ebony material (Stamina siphon: drain from living target and restore to player)
     if (weapon.material === 7 && hit && damage > 0 && target) {
-      const drain = Number.isFinite(matCfg.staminaDrainOnHit) ? matCfg.staminaDrainOnHit : 10;
+      const drain = Number.isFinite(matCfg.staminaDrainOnHit) ? matCfg.staminaDrainOnHit : 4;
       const isLiving = typeof api.entities?.classify === 'function' ? api.entities.classify(target).isLiving : true;
       if (isLiving) {
         if (target.fatigue !== undefined && target.fatigue > 0) {
