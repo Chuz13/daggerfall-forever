@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,寂靜的石穹頂高聳在{direction}約 {distan
 miniDungeons.spotted.citadel,烈日炙烤的城牆盤踞在{direction}約 {distance} 公尺處的山脊上。
 miniDungeons.spotted.sanctum,古老的雕花石構佇立在{direction}約 {distance} 公尺處。
 miniDungeons.spotted.cavern,一道幽影裂隙劈開了{direction}約 {distance} 公尺處的山坡。
+features.dffWodExpanded.title,邊境瞭望塔與地標
+features.dffWodExpanded.note,在全部 71 個地區離線加入確定性瞭望塔、聖龕、方尖碑、遺跡與營地。即使關閉基礎 World of Daggerfall 也可獨立運作。
+features.dffWodExpanded.off,關閉
+features.dffWodExpanded.sparse,稀疏
+features.dffWodExpanded.standard,標準
+features.dffWodExpanded.dense,密集

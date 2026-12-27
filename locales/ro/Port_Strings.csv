@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Bolți tăcute de piatră se ridică la aproximat
 miniDungeons.spotted.citadel,Ziduri bătute de soare încununează creasta la aproximativ {distance} m spre {direction}.
 miniDungeons.spotted.sanctum,Veche zidărie sculptată stă la aproximativ {distance} m spre {direction}.
 miniDungeons.spotted.cavern,O scobitură umbrită despică panta la aproximativ {distance} m spre {direction}.
+features.dffWodExpanded.title,Turnuri de veghe și repere de frontieră
+features.dffWodExpanded.note,"Adaugă turnuri, sanctuare, monoliți, ruine și tabere deterministe în toate cele 71 de regiuni offline. Funcționează și fără World of Daggerfall."
+features.dffWodExpanded.off,Oprit
+features.dffWodExpanded.sparse,Rar
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Dens

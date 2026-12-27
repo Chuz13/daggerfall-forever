@@ -407,45 +407,49 @@ export class WodWorld {
   }
 
   placements(picks, averages) {
-    const out = { models: [], flats: [], lights: [], animals: [], spawners: [], stopped: false };
-    picks.forEach((pick, i) => {
-      if (out.stopped) return;
-      for (const { obj, pos } of placeObjects(pick, averages[i], validateValue)) {
-        const c = classifyObject(obj);
-        if (c.kind === 'model') {
-          if (c.modelId == null) {
-            out.stopped = true;
-            return;
-          }
-          out.models.push({
-            modelId: c.modelId,
-            matrix: objectMatrix(pos, obj.rot, obj.scale),
-            normalMatrix: objectNormalMatrix(obj.rot, obj.scale),
-            objectID: obj.objectID,
-            pick: i, // PROF2: the pick it came from
-          });
-          continue;
-        }
-        const flat = { archive: c.archive, record: c.record, base: pos, scale: obj.scale };
-        if (c.visible) out.flats.push(flat);
-        if (c.light) out.lights.push(flat);
-        if (c.animal) out.animals.push(flat);
-        for (const s of c.spawners) {
-          out.spawners.push({
-            ...s,
-            archive: c.archive,
-            record: c.record,
-            base: pos,
-            scaleY: obj.scale.y,
-            treasure: c.treasure,
-            locationID: pick.locationID,
-            objectID: obj.objectID,
-          });
-        }
-      }
-    });
-    return out;
+    return placeWodPicks(picks, averages);
   }
+}
+
+export function placeWodPicks(picks, averages) {
+  const out = { models: [], flats: [], lights: [], animals: [], spawners: [], stopped: false };
+  picks.forEach((pick, i) => {
+    if (out.stopped) return;
+    for (const { obj, pos } of placeObjects(pick, averages[i], validateValue)) {
+      const c = classifyObject(obj);
+      if (c.kind === 'model') {
+        if (c.modelId == null) {
+          out.stopped = true;
+          return;
+        }
+        out.models.push({
+          modelId: c.modelId,
+          matrix: objectMatrix(pos, obj.rot, obj.scale),
+          normalMatrix: objectNormalMatrix(obj.rot, obj.scale),
+          objectID: obj.objectID,
+          pick: i, // PROF2: the pick it came from
+        });
+        continue;
+      }
+      const flat = { archive: c.archive, record: c.record, base: pos, scale: obj.scale };
+      if (c.visible) out.flats.push(flat);
+      if (c.light) out.lights.push(flat);
+      if (c.animal) out.animals.push(flat);
+      for (const s of c.spawners) {
+        out.spawners.push({
+          ...s,
+          archive: c.archive,
+          record: c.record,
+          base: pos,
+          scaleY: obj.scale.y,
+          treasure: c.treasure,
+          locationID: pick.locationID,
+          objectID: obj.objectID,
+        });
+      }
+    }
+  });
+  return out;
 }
 
 /**

@@ -6887,6 +6887,11 @@ export function registerMiniDungeonRuntime(rt) {
   _miniDungeonRt = rt || null;
 }
 
+let _wodDebugRt = null;
+export function registerWodDebugRuntime(rt) {
+  _wodDebugRt = rt || null;
+}
+
 let _hotspotRt = null;
 export function registerHotspotRuntime(rt) {
   _hotspotRt = rt || null;
@@ -7040,6 +7045,27 @@ registerCommand(
     const res = host.teleportToActive(typeId);
     return res?.message || 'Teleport failed.';
   },
+);
+
+registerCommand(
+  'wod_info',
+  'Inspect current pixel WoD / expanded frontier landmark pick',
+  'wod_info',
+  () => (_wodDebugRt?.info ? _wodDebugRt.info() : 'WoD debug runtime unavailable.'),
+);
+
+registerCommand(
+  'wod_tp',
+  'Find and teleport beside a loaded WoD expanded landmark: wod_tp [prefab|kind]',
+  'wod_tp [prefab|kind]',
+  (args = []) => (_wodDebugRt?.tp ? _wodDebugRt.tp(String(args[0] || '').trim()) : 'WoD debug runtime unavailable.'),
+);
+
+registerCommand(
+  'wod_audit',
+  'Audit loaded pixels for WoD expanded site info and hearths',
+  'wod_audit',
+  () => (_wodDebugRt?.audit ? _wodDebugRt.audit() : 'WoD debug runtime unavailable.'),
 );
 
 registerCommand(

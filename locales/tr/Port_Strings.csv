@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Sessiz taş kemerler {direction} yönünde yakla�
 miniDungeons.spotted.citadel,Güneşten ağarmış surlar {direction} yönünde yaklaşık {distance} m ötedeki sırtı taçlandırıyor.
 miniDungeons.spotted.sanctum,Eski oymalı taş işçiliği {direction} yönünde yaklaşık {distance} m ötede duruyor.
 miniDungeons.spotted.cavern,Gölgeli bir yarık {direction} yönünde yaklaşık {distance} m ötedeki yamacı yarıyor.
+features.dffWodExpanded.title,Sınır gözetleme kuleleri ve simgeler
+features.dffWodExpanded.note,"Çevrimdışı tüm 71 bölgede belirlenimci gözetleme kuleleri, sunaklar, monolitler, harabeler ve kamplar ekler. Temel World of Daggerfall kapalıyken de çalışır."
+features.dffWodExpanded.off,Kapalı
+features.dffWodExpanded.sparse,Seyrek
+features.dffWodExpanded.standard,Standart
+features.dffWodExpanded.dense,Yoğun

@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Những vòm đá lặng lẽ vươn lên cách k
 miniDungeons.spotted.citadel,Bức tường cháy nắng phủ trên sống núi cách khoảng {distance} m về hướng {direction}.
 miniDungeons.spotted.sanctum,Công trình đá chạm cổ kính đứng cách khoảng {distance} m về hướng {direction}.
 miniDungeons.spotted.cavern,Một khe tối xẻ sườn dốc cách khoảng {distance} m về hướng {direction}.
+features.dffWodExpanded.title,Tháp canh và mốc biên giới
+features.dffWodExpanded.note,"Thêm tháp canh, miếu thờ, cự thạch, di tích và trại lính xác định trên toàn bộ 71 vùng ngoại tuyến. Hoạt động độc lập ngay cả khi tắt World of Daggerfall."
+features.dffWodExpanded.off,Tắt
+features.dffWodExpanded.sparse,Thưa
+features.dffWodExpanded.standard,Chuẩn
+features.dffWodExpanded.dense,Dày

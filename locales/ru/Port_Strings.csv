@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Безмолвные каменные своды 
 miniDungeons.spotted.citadel,Выжженные солнцем стены венчают гребень примерно в {distance} м к {direction}.
 miniDungeons.spotted.sanctum,Древняя резная кладка виднеется примерно в {distance} м к {direction}.
 miniDungeons.spotted.cavern,Тенистая расщелина рассекает склон примерно в {distance} м к {direction}.
+features.dffWodExpanded.title,Ориентиры и башни Тамриэля
+features.dffWodExpanded.note,"Добавляет детерминированные сторожевые башни, святилища, монолиты, руины и лагеря во всех 71 регионах оффлайн. Работает отдельно от базового World of Daggerfall."
+features.dffWodExpanded.off,Выкл.
+features.dffWodExpanded.sparse,Редко
+features.dffWodExpanded.standard,Обычно
+features.dffWodExpanded.dense,Густо

@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Tysta stenvalv reser sig omkring {distance} m åt
 miniDungeons.spotted.citadel,Solhärdade vallar kröner åsen omkring {distance} m åt {direction}.
 miniDungeons.spotted.sanctum,Gammalt hugget murverk står omkring {distance} m åt {direction}.
 miniDungeons.spotted.cavern,En skuggig klyfta delar sluttningen omkring {distance} m åt {direction}.
+features.dffWodExpanded.title,Gränsvakttorn och landmärken
+features.dffWodExpanded.note,"Lägger till deterministiska vakttorn, helgedomar, monoliter, ruiner och läger i alla 71 regioner offline. Fungerar även utan World of Daggerfall."
+features.dffWodExpanded.off,Av
+features.dffWodExpanded.sparse,Gles
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Tät

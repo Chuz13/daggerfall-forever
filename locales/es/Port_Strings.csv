@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Silenciosas bóvedas de piedra se elevan a unos {
 miniDungeons.spotted.citadel,Murallas curtidas por el sol coronan la cresta a unos {distance} m al {direction}.
 miniDungeons.spotted.sanctum,Antigua cantería tallada se yergue a unos {distance} m al {direction}.
 miniDungeons.spotted.cavern,Una oquedad sombría divide la ladera a unos {distance} m al {direction}.
+features.dffWodExpanded.title,Atalayas e hitos fronterizos
+features.dffWodExpanded.note,"Añade atalayas, santuarios, monolitos, ruinas y campamentos deterministas en las 71 regiones sin conexión. Funciona sin el World of Daggerfall base."
+features.dffWodExpanded.off,No
+features.dffWodExpanded.sparse,Escaso
+features.dffWodExpanded.standard,Estándar
+features.dffWodExpanded.dense,Denso

@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Silenziose volte di pietra si innalzano a circa {
 miniDungeons.spotted.citadel,Bastioni arsi dal sole coronano la cresta a circa {distance} m a {direction}.
 miniDungeons.spotted.sanctum,Antiche pietre scolpite si ergono a circa {distance} m a {direction}.
 miniDungeons.spotted.cavern,Un anfratto ombroso spacca il pendio a circa {distance} m a {direction}.
+features.dffWodExpanded.title,Torri di guardia e punti di riferimento
+features.dffWodExpanded.note,"Aggiunge torri di guardia, santuari, monoliti, rovine e accampamenti deterministici in tutte le 71 regioni offline. Funziona anche senza World of Daggerfall."
+features.dffWodExpanded.off,No
+features.dffWodExpanded.sparse,Raro
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Fitto

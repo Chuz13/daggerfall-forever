@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Silent stone vaults rise about {distance} m to th
 miniDungeons.spotted.citadel,Sun-scoured ramparts crest the ridge about {distance} m to the {direction}.
 miniDungeons.spotted.sanctum,Old carved stonework stands about {distance} m to the {direction}.
 miniDungeons.spotted.cavern,A shadowed hollow splits the slope about {distance} m to the {direction}.
+features.dffWodExpanded.title,Tamriel frontier landmarks & watchtowers
+features.dffWodExpanded.note,"Adds deterministic watchtowers, wayside sanctuaries, monoliths, ruins, and camps across all 71 regions offline. Works standalone even when base World of Daggerfall is off."
+features.dffWodExpanded.off,Off
+features.dffWodExpanded.sparse,Sparse
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Dense

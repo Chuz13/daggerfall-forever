@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Hiljaiset kiviholvit kohoavat noin {distance} m s
 miniDungeons.spotted.citadel,Auringon polttamat muurit kruunaavat harjanteen noin {distance} m suunnassa {direction}.
 miniDungeons.spotted.sanctum,Vanha kaiverrettu kivi seisoo noin {distance} m suunnassa {direction}.
 miniDungeons.spotted.cavern,Varjoinen rotko halkoo rinnettä noin {distance} m suunnassa {direction}.
+features.dffWodExpanded.title,Rajavartiotornit ja maamerkit
+features.dffWodExpanded.note,"Lisää deterministisiä vartiotornia, pyhäkköjä, monoliitteja, raunioita ja leirejä kaikkiin 71 alueeseen offline-tilassa. Toimii myös ilman World of Daggerfallia."
+features.dffWodExpanded.off,Pois
+features.dffWodExpanded.sparse,Harva
+features.dffWodExpanded.standard,Vakio
+features.dffWodExpanded.dense,Tiheä

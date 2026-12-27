@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,静寂な石の地下室が{direction}約{distanc
 miniDungeons.spotted.citadel,陽に焼けた城壁が{direction}約{distance}m先の尾根に連なっています。
 miniDungeons.spotted.sanctum,古い彫石の遺構が{direction}約{distance}m先に佇んでいます。
 miniDungeons.spotted.cavern,影に覆われた裂け目が{direction}約{distance}m先の斜面を割っています。
+features.dffWodExpanded.title,辺境の見張り塔とランドマーク
+features.dffWodExpanded.note,オフラインで全71地域に決定論的な見張り塔・祠・巨石・遺跡・野営地を追加します。基本の World of Daggerfall がオフでも単独動作します。
+features.dffWodExpanded.off,オフ
+features.dffWodExpanded.sparse,少なめ
+features.dffWodExpanded.standard,標準
+features.dffWodExpanded.dense,多め

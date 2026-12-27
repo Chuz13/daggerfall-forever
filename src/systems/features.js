@@ -1734,6 +1734,27 @@ export const FEATURES = Object.freeze([
   // wilderness itself. Read at the world's mount, like the roads it
   // consults: the loader's list is built once per world.
   modFeature('world-of-daggerfall', () => t('features.effect.worldLoads', 'Takes effect when the world next loads.'), 'world'),
+  Object.freeze({
+    id: 'dff-wod-expanded',
+    group: 'world',
+    get title() { return t('features.dffWodExpanded.title', 'Tamriel frontier landmarks & watchtowers'); },
+    get note() { return t('features.dffWodExpanded.note', 'Adds deterministic watchtowers, wayside sanctuaries, monoliths, ruins, and camps across all 71 regions offline. Works standalone even when base World of Daggerfall is off.'); },
+    get effect() { return t('features.effect.worldLoads', 'Takes effect when the world next loads.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'dffWodExpanded',
+      initial: 'standard',
+      classic: 'off',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('off', () => t('features.dffWodExpanded.off', 'Off')),
+        tier('sparse', () => t('features.dffWodExpanded.sparse', 'Sparse')),
+        tier('standard', () => t('features.dffWodExpanded.standard', 'Standard')),
+        tier('dense', () => t('features.dffWodExpanded.dense', 'Dense')),
+      ]),
+    }),
+  }),
   // WD3 (2026-10-01): BEAUTIFUL VILLAGES and BEAUTIFUL CITIES - `world`, the towns themselves. The world-data
   // loader reads each switch once, when the game loads (scenes/modWorldData.js latches it), so a town never moves
   // under the player; online the room owns both.

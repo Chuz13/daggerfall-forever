@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Tiché kamenné klenby se zvedají asi {distance}
 miniDungeons.spotted.citadel,Sluncem ošlehané hradby korunují hřeben asi {distance} m na {direction}.
 miniDungeons.spotted.sanctum,Staré tesané zdivo stojí asi {distance} m na {direction}.
 miniDungeons.spotted.cavern,Stinná dutina rozděluje svah asi {distance} m na {direction}.
+features.dffWodExpanded.title,Pohraniční orientační body a strážní věže
+features.dffWodExpanded.note,"Přidává deterministické strážní věže, svatyně, monolity, ruiny a tábory ve všech 71 oblastech offline. Funguje samostatně i bez základního World of Daggerfall."
+features.dffWodExpanded.off,Vyp.
+features.dffWodExpanded.sparse,Řídce
+features.dffWodExpanded.standard,Standardní
+features.dffWodExpanded.dense,Hustě

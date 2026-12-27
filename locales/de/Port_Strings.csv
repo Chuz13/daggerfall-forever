@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Stille Steingewölbe erheben sich etwa {distance}
 miniDungeons.spotted.citadel,Sonnenverbrannte Wälle krönen den Grat etwa {distance} m im {direction}.
 miniDungeons.spotted.sanctum,Altes behauenes Mauerwerk steht etwa {distance} m im {direction}.
 miniDungeons.spotted.cavern,Eine schattige Senke teilt den Hang etwa {distance} m im {direction}.
+features.dffWodExpanded.title,Grenz-Wachtürme & Landmarken
+features.dffWodExpanded.note,"Fügt deterministische Wachtürme, Schreine, Monolithen, Ruinen und Lager in allen 71 Regionen offline hinzu. Funktioniert auch ohne World of Daggerfall."
+features.dffWodExpanded.off,Aus
+features.dffWodExpanded.sparse,Spärlich
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Dicht

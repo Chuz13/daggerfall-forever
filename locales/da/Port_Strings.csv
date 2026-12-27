@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Tavse stenhvælvinger rejser sig ca. {distance} m
 miniDungeons.spotted.citadel,Solhærdede volde kroner ryggen ca. {distance} m mod {direction}.
 miniDungeons.spotted.sanctum,Gammelt udhugget murværk står ca. {distance} m mod {direction}.
 miniDungeons.spotted.cavern,En skyggefuld kløft deler skråningen ca. {distance} m mod {direction}.
+features.dffWodExpanded.title,Grænsevartårne og landemærker i Tamriel
+features.dffWodExpanded.note,"Tilføjer deterministiske vagttårne, helligdomme, monolitter, ruiner og lejre i alle 71 regioner offline. Virker selvstændigt uden World of Daggerfall."
+features.dffWodExpanded.off,Fra
+features.dffWodExpanded.sparse,Sparsom
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Tæt

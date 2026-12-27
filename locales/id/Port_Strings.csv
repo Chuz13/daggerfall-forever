@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Kubah batu sunyi menjulang sekitar {distance} m k
 miniDungeons.spotted.citadel,Benteng terbakar matahari memahkotai punggung bukit sekitar {distance} m ke arah {direction}.
 miniDungeons.spotted.sanctum,Batu pahat kuno berdiri sekitar {distance} m ke arah {direction}.
 miniDungeons.spotted.cavern,Celah berbayang membelah lereng sekitar {distance} m ke arah {direction}.
+features.dffWodExpanded.title,Menara jaga & penanda perbatasan
+features.dffWodExpanded.note,"Menambahkan menara jaga, tempat suci, monolit, reruntuhan, dan kemah deterministik di seluruh 71 wilayah secara offline. Bekerja mandiri tanpa World of Daggerfall."
+features.dffWodExpanded.off,Mati
+features.dffWodExpanded.sparse,Jarang
+features.dffWodExpanded.standard,Standar
+features.dffWodExpanded.dense,Padat

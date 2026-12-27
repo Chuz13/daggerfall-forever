@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Stille steinhvelv reiser seg omtrent {distance} m
 miniDungeons.spotted.citadel,Solherdede voller kroner ryggen omtrent {distance} m mot {direction}.
 miniDungeons.spotted.sanctum,Gammelt uthugget murverk står omtrent {distance} m mot {direction}.
 miniDungeons.spotted.cavern,En skyggefull kløft deler skråningen omtrent {distance} m mot {direction}.
+features.dffWodExpanded.title,Grensevakttårn og landemerker
+features.dffWodExpanded.note,"Legger til deterministiske vakttårn, helligdommer, monolitter, ruiner og leirer i alle 71 regioner frakoblet. Fungerer også uten World of Daggerfall."
+features.dffWodExpanded.off,Av
+features.dffWodExpanded.sparse,Spredt
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Tett

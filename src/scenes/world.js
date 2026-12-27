@@ -32,6 +32,7 @@ import { armFlatAnim } from '../render/flatAnimation.js';   // FA1: the flats th
 import { WORLD_FRAME } from '../render/renderer.js';   // AUDIT-EL F5
 import { windmillsOn } from '../world/windmills.js';   // WM3: the Windmills pack's switch
 import { openWodWorld, wodOn, wodLightColors } from '../world/worldOfDaggerfall/worldOfDaggerfall.js';   // WOD2: World of Daggerfall's loader, one per page
+import { wodExpandedOn } from '../world/worldOfDaggerfall/wodExpanded.js';
 // WOD2: the mod's own AddLight; WOD-BUSH: its shrub, stood on the ground (ROCK-SUNK: never a rock field's boulder); FB1001-WODROCK: a stretched rock piece's faces at its pebble's texel density (on this line, so no cite below it moves)
 import { WOD_LOOT_LOCATION_INDEX, WOD_LOOT_ALIGN } from '../world/worldOfDaggerfall/wodSpawner.js';   // WOD3: LocationEnemySpawner
 import { wodSiteId, yieldsTo } from '../world/worldOfDaggerfall/wodShared.js';   // WOD7: a camp's marker, shared online
@@ -129,7 +130,7 @@ import {
 } from '../systems/living/quarantineGate.js';
 import { targetAimPoint, missileAimDirection, isLocalPlayerTarget, PLAYER_TARGET } from '../characters/enemy/enemyTargets.js';   // AUDIT WORLD6b-iii(a) C3: the ONE aim law for an enemy missile (the peer's transform, mine otherwise); HCC: CollectThreats' `senses.Target == player`
 import { setupExteriorQuestStaticNpcs } from '../characters/exteriorNpcs.js';   // C2 / AUDIT 26: RMBLayout's street StaticNPCs; E3: their quest pass
-import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime, registerHotspotRuntime, registerOuterLairRuntime, registerGatherAuditRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
+import { installConsoleProbe, registerCommand, setDebugSceneContext, registerMiniDungeonRuntime, registerWodDebugRuntime, registerHotspotRuntime, registerOuterLairRuntime, registerGatherAuditRuntime } from '../systems/consoleCommands.js';   // E3: the console's door; CSA-C: the mod's commands
 import { veins as rolledVeins, trees as rolledTrees, herbPatches as rolledHerbs } from '../net/nodeLaw.js';
 import { regionalDraws, homeHerbDraws } from '../net/regionalNodes.js';
 import { createDungeonDayLocks } from './dungeonDayLocks.js';
@@ -1912,6 +1913,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // loads the room's list instead (worldOfDaggerfall.js says why). A
   // failure here costs the world its camps, never the stream.
   const wod = wodOn() ? openWodWorld({ online: params.has('online') }) : null;
+  const wodExpanded = wodExpandedOn({ online: params.has('online') });
   // FOREST1: REAL FORESTS (world/terrain/terrainNature.js layoutForests) - read
   // once, as the world mounts: every pixel of a world stands one forest,
   // and a flip of the row reaches the next world.
@@ -5629,7 +5631,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     return { life: carried.life, piles: carried.piles };
   }
   const tickWodSpawners = () => {
-    if (!wod || _wodInside) return;
+    if ((!wod && !wodExpanded) || _wodInside) return;
     // AUDIT BRANCH (WoD) m3 / WOD6: while an arrival is under way the port's
     // player still stands where it left, in a frame the sweep has just
     // re-anchored - and DFU's stands at the scene origin (above). The
@@ -5674,8 +5676,20 @@ export async function bootWorld(canvas, renderer, params, status) {
   function standWodAction(p, w, act, x, y, z) {
     const key = `${p.px},${p.py}`;
     if (act.kind === 'foe') {
-      const hit = collider.surfaceHit([x, y + 0.2, z], _DOWN, 3);   // AlignControllerToGround's ray, cast the frame the foe is made
-      exteriorFoes.spawnFoe(act.mobileType, [x, y, z], { yaw: act.yawDeg * Math.PI / 180, gender: act.gender, allied: act.allied, placed: true, groundAlign: { hitDist: hitDistance(hit) }, site: wodSiteOf(p, w) })   // WOD7: tagged with its marker
+      let sx = x, sz = z;
+      if (p.wodPickInfo?.expanded && collider?.insideSolid?.([sx, y + 0.9, sz])) {
+        for (const r of [1.8, 3.0]) {
+          let found = false;
+          for (let k = 0; k < 8; k++) {
+            const ang = (k * Math.PI) / 4;
+            const nx = x + Math.sin(ang) * r, nz = z + Math.cos(ang) * r;
+            if (!collider.insideSolid([nx, y + 0.9, nz])) { sx = nx; sz = nz; found = true; break; }
+          }
+          if (found) break;
+        }
+      }
+      const hit = collider.surfaceHit([sx, y + 0.2, sz], _DOWN, 3);   // AlignControllerToGround's ray, cast the frame the foe is made
+      exteriorFoes.spawnFoe(act.mobileType, [sx, y, sz], { yaw: act.yawDeg * Math.PI / 180, gender: act.gender, allied: act.allied, placed: true, groundAlign: { hitDist: hitDistance(hit) }, site: wodSiteOf(p, w) })   // WOD7: tagged with its marker
         .then((f) => { if (f && !act.hostile && f.ai) f.ai.isHostile = false; })   // MobileReactions.Passive
         .catch(() => {});
       // SEASON1 part two (Seats-Arc 9.3): an Orc Raid's camp stands its foes twice - the second a pace beside the first
@@ -6956,7 +6970,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     livingKilled, livingPlaceOf, livingRate, livingSlay, livingTownAt, livingTripsOf, loadGroundSet, lookOfHome,
     jungle, lowPolyTrees, maps, modelFeetOf, onlineHomes: activeHomes, personTex, playerTravelPixel, portOnSea, renderer, restrideTerrain,
     seasons, siegeFieldsByTown, snowCover, snowfall, standPixelNpcs, standWodPile, strideFor, terrainGen, tileSide,
-    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodForgetPeerSites, wodOpened, wodPathsPoint,
+    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodExpanded, wodForgetPeerSites, wodOpened, wodPathsPoint,
     worldHeight, lodStride,   // FLORA-GROUND, THE RINGS: the far ring's class
     provinceAt, arenaRoadsStale, _arenaRoadsStale, swap,   // TESA: the province past the Bay, the Arena roads' stale law and its set; IC-SWAP-BEHIND: a rebuild built behind its view
     townMeets,   // ACROSS-EDGE: the towns its ground meets (scenes/townMeetsHost.js)
@@ -31603,6 +31617,41 @@ export async function bootWorld(canvas, renderer, params, status) {
   registerMiniDungeonRuntime({
     host: () => miniDungeonsHost,
     enter: (site, opts) => modes?.enterMiniDungeon?.(site, opts),
+  });
+  registerWodDebugRuntime({
+    info: () => {
+      const { x, y } = playerTravelPixel();
+      const p = built.get(`${x},${y}`);
+      if (!p) return `Pixel ${x},${y} not built.`;
+      const w = p.wodPickInfo;
+      return w
+        ? `Pixel ${x},${y}: ${w.name} (${w.expanded ? 'expanded' : 'stock'}) rect=${w.rect.x},${w.rect.y} ${w.rect.width}x${w.rect.height} hearths=${p.hearths?.length ?? 0}`
+        : `Pixel ${x},${y}: no WoD site (hearths=${p.hearths?.length ?? 0}, wodExpanded=${wodExpanded})`;
+    },
+    audit: () => {
+      const rows = [];
+      for (const p of built.values()) {
+        if (!p.wodPickInfo) continue;
+        rows.push(`${p.px},${p.py} ${p.wodPickInfo.name} (${p.wodPickInfo.expanded ? 'exp' : 'stock'}) h=${p.hearths?.length ?? 0}`);
+      }
+      return rows.length ? `WoD sites loaded (${rows.length}):\n${rows.join('\n')}` : 'No WoD sites in loaded pixels.';
+    },
+    tp: (query) => {
+      const needle = query.toLowerCase();
+      for (const p of built.values()) {
+        const w = p.wodPickInfo;
+        if (!w || (needle && !w.name.toLowerCase().includes(needle))) continue;
+        const t = state.pixelTranslation(p.px, p.py);
+        const wx = t[0] + (w.rect.x + w.rect.width * 0.5) * 6.4;
+        const wz = t[2] + (w.rect.y + w.rect.height + 1.5) * 6.4;
+        const gy = collider?.heightAt?.(wx, wz) ?? (p.centerHeight ?? 0);
+        player.spawn(wx, gy + 0.5, wz);
+        playerSpawned = true;
+        cam.pos = player.eyeAt();
+        return `Teleported to ${w.name} at pixel ${p.px},${p.py}.`;
+      }
+      return `No loaded WoD site matching "${query || '*'}".`;
+    },
   });
   let _lastRoadBlessingMin = worldMinutes();
   const _travelIgnoredPositions = new Map();

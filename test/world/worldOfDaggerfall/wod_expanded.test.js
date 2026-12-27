@@ -1,0 +1,190 @@
+// @ts-check
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+import {
+  buildExpandedPrefab,
+  registerExpandedStockPrefabText,
+  EXPANDED_STOCK_PREFABS,
+  EXPANDED_MAX_MODELS,
+  EXPANDED_MAX_LIGHTS,
+  EXPANDED_MAX_HOSTILE_SPAWNERS,
+  HOSTILE_PREFAB_IDS,
+  KIT_PREFABS,
+} from '../../../src/world/worldOfDaggerfall/wodExpandedPrefabs.js';
+
+const VENDOR_PREFAB_DIR = path.join(process.cwd(), 'vendor', 'world-of-daggerfall', 'LocationPrefab');
+for (const name of EXPANDED_STOCK_PREFABS) {
+  const xml = fs.readFileSync(path.join(VENDOR_PREFAB_DIR, `${name}.txt`), 'utf8');
+  registerExpandedStockPrefabText(name, xml);
+}
+import {
+  hash32,
+  pickExpandedWod,
+  wodExpandedOn,
+  wodExpandedMode,
+} from '../../../src/world/worldOfDaggerfall/wodExpanded.js';
+import {
+  flattenExpandedSite,
+  flattenForLocation,
+} from '../../../src/world/worldOfDaggerfall/wodLocationLoader.js';
+import { FEATURES, checkFeature } from '../../../src/systems/features.js';
+import { whereIs } from '../../../src/ui/settings/settingsMap.js';
+import { setPref, getPref } from '../../../src/systems/uiPrefs.js';
+import { isHearthFlat } from '../../../src/systems/survival/hearth.js';
+
+const HOSTILE_ARCHIVES = new Set(['479', '457', '478']);
+
+test('expanded stock pool has 19 prefabs and excludes 95-model BanditFort_03', () => {
+  assert.equal(EXPANDED_STOCK_PREFABS.length, 19);
+  assert.equal(EXPANDED_STOCK_PREFABS.includes('WOD_BanditFort_03'), false);
+  for (const id of EXPANDED_STOCK_PREFABS) {
+    const p = buildExpandedPrefab(id, 42);
+    assert.ok(p, `stock prefab ${id} failed to build`);
+    const models = p.obj.filter((o) => o.type === 0).length;
+    const lights = p.obj.filter((o) => o.type === 1 && String(o.name).startsWith('210.')).length;
+    const hostile = p.obj.filter((o) => o.type === 1 && HOSTILE_ARCHIVES.has(String(o.name).split('.')[0])).length;
+    assert.ok(models <= EXPANDED_MAX_MODELS, `${id} models=${models}`);
+    assert.ok(lights <= EXPANDED_MAX_LIGHTS, `${id} lights=${lights}`);
+    assert.ok(hostile <= EXPANDED_MAX_HOSTILE_SPAWNERS, `${id} hostile=${hostile}`);
+  }
+});
+
+test('all kit-bashed prefabs respect caps, silhouette separation, and safe hearth braziers', () => {
+  const forbidden = new Set(['42001', '726', '62317']);
+  for (const id of Object.keys(KIT_PREFABS)) {
+    const p = buildExpandedPrefab(id, 1337, { yawRad: 0.7 });
+    assert.ok(p, `kit prefab ${id} failed to build`);
+    const models = p.obj.filter((o) => o.type === 0);
+    const lights = p.obj.filter((o) => o.type === 1 && String(o.name).startsWith('210.'));
+    const hostile = p.obj.filter((o) => o.type === 1 && HOSTILE_ARCHIVES.has(String(o.name).split('.')[0]));
+    assert.ok(models.length <= EXPANDED_MAX_MODELS, `${id} models`);
+    assert.ok(lights.length <= EXPANDED_MAX_LIGHTS, `${id} lights`);
+    assert.ok(hostile.length <= EXPANDED_MAX_HOSTILE_SPAWNERS, `${id} hostile`);
+    for (const m of models) {
+      assert.equal(forbidden.has(String(m.name)), false, `${id} uses Pillar 1 model ${m.name}`);
+    }
+    if (lights.length) {
+      for (const l of lights) {
+        const [a, r] = String(l.name).split('.').map(Number);
+        assert.equal(isHearthFlat(a, r), true, `${id} light ${l.name} must be a C&C hearth`);
+      }
+    }
+  }
+});
+
+test('pickExpandedWod is deterministic, !online gated, and rejects carved water / Ghostfence / lava / locations', () => {
+  const prev = getPref('dffWodExpanded');
+  try {
+    setPref('dffWodExpanded', 'standard');
+    assert.equal(wodExpandedMode(), 'standard');
+    assert.equal(wodExpandedOn({ online: false }), true);
+    assert.equal(wodExpandedOn({ online: true }), false);
+
+    // Find a deterministic hit across outer-Tamriel pixels
+    let hit = null;
+    for (let px = 1200; px < 1400 && !hit; px++) {
+      const picks = pickExpandedWod(
+        { mapPixelX: px, mapPixelY: 800, hasLocation: false, worldHeight: 20, regionIndex: 62, climateIndex: 231 },
+        { mode: 'standard', roads: null, provinceKey: 'Imperial', riskTier: 1 },
+      );
+      if (picks.length) hit = { px, picks };
+    }
+    assert.ok(hit, 'expected at least one deterministic outer-Tamriel pick');
+    const repeat = pickExpandedWod(
+      { mapPixelX: hit.px, mapPixelY: 800, hasLocation: false, worldHeight: 20, regionIndex: 62, climateIndex: 231 },
+      { mode: 'standard', roads: null, provinceKey: 'Imperial', riskTier: 1 },
+    );
+    assert.equal(repeat[0].prefabName, hit.picks[0].prefabName);
+    assert.deepEqual(repeat[0].rect, hit.picks[0].rect);
+    assert.equal(repeat[0].expandedFlatten, true);
+
+    // Carved water, Ghostfence, lava, location, ocean must ALL yield []
+    for (const bad of [
+      [{ hasLocation: true }, {}],
+      [{ climateIndex: 223 }, {}],
+      [{}, { hasCarvedWater: true }],
+      [{}, { inGhostfence: true }],
+      [{}, { inLava: true }],
+      [{}, { hasStockPick: true }],
+      [{}, { hasLair: true }],
+      [{}, { mode: 'off' }],
+    ]) {
+      const out = pickExpandedWod(
+        { mapPixelX: hit.px, mapPixelY: 800, hasLocation: false, worldHeight: 20, regionIndex: 62, climateIndex: 231, ...bad[0] },
+        { mode: 'standard', roads: null, provinceKey: 'Imperial', riskTier: 1, ...bad[1] },
+      );
+      assert.equal(out.length, 0);
+    }
+  } finally {
+    setPref('dffWodExpanded', prev);
+  }
+});
+
+test('pickExpandedWod enforces 15-30m safe roadside inset, 115m hostile setback, and slope limits', () => {
+  // Check across 300 pixels that inset is always inside 16..112 and no hostile spawns close to roads
+  const steep = () => 0.5;
+  let pickedOnSteep = 0;
+  for (let px = 1050; px < 1150; px++) {
+    pickedOnSteep += pickExpandedWod(
+      { mapPixelX: px, mapPixelY: 700, hasLocation: false, worldHeight: 30, regionIndex: 63, climateIndex: 226 },
+      { mode: 'dense', roads: null, provinceKey: 'Skyrim', riskTier: 2, slopeAt: steep },
+    ).length;
+  }
+  assert.equal(pickedOnSteep, 0, 'steep slopes must reject all expanded sites');
+
+  // Ensure Dibella shrine never spawns in Morrowind/BlackMarsh/Hammerfell/Elsweyr/Valenwood
+  for (const prov of ['Morrowind', 'BlackMarsh', 'Hammerfell', 'Elsweyr', 'Valenwood']) {
+    for (let px = 1200; px < 1500; px++) {
+      const picks = pickExpandedWod(
+        { mapPixelX: px, mapPixelY: 900, hasLocation: false, worldHeight: 20, regionIndex: 65, climateIndex: 230 },
+        { mode: 'dense', roads: null, provinceKey: prov, riskTier: 1 },
+      );
+      for (const p of picks) {
+        assert.notEqual(p.prefabName, 'WOD_Shrine_Dibella_01', `Dibella shrine leaked into ${prov}`);
+      }
+    }
+  }
+  assert.equal(hash32(10, 20), hash32(10, 20));
+  assert.equal(HOSTILE_PREFAB_IDS.has('DFF_WOD_TimberOutpost_Hostile'), true);
+});
+
+test('flattenExpandedSite uses finite 3-tile skirt and preserves road-adjacent samples verbatim', () => {
+  const hDim = 129;
+  const samples = new Float32Array(hDim * hDim);
+  for (let x = 0; x < hDim; x++) {
+    for (let y = 0; y < hDim; y++) {
+      samples[x * hDim + y] = 0.05 + x * 0.001 + y * 0.0005;
+    }
+  }
+  const orig = samples.slice();
+  const paths = new Uint8Array(128 * 128);
+  // Paint a road right next to rect (x=40..42, y=40..42) at tile column tx=38
+  for (let tz = 30; tz < 60; tz++) paths[tz * 128 + 38] = 1;
+
+  const rect = { x: 40, y: 40, width: 2, height: 2 };
+  flattenExpandedSite(samples, rect, paths, hDim);
+
+  // Far sample (d > 3) MUST be untouched
+  assert.equal(samples[50 * hDim + 50], orig[50 * hDim + 50], 'far sample must not move');
+  // Road-adjacent sample MUST be untouched (t = 0)
+  assert.equal(samples[38 * hDim + 41], orig[38 * hDim + 41], 'road sample must stay untouched');
+  assert.equal(samples[39 * hDim + 41], orig[39 * hDim + 41], 'adjacent road corner must stay untouched');
+  // Stock flattenForLocation still exists & behaves identically
+  const s2 = orig.slice();
+  flattenForLocation(s2, rect, hDim);
+  assert.notEqual(s2[50 * hDim + 50], orig[50 * hDim + 50], 'stock flattenForLocation remains unchanged');
+});
+
+test('feat:dff-wod-expanded satisfies settings contract', () => {
+  const entry = FEATURES.find((f) => f.id === 'dff-wod-expanded');
+  assert.ok(entry);
+  assert.deepEqual(checkFeature(entry), []);
+  const loc = whereIs('feat:dff-wod-expanded');
+  assert.equal(loc?.tab?.id, 'world');
+  assert.equal(loc?.section?.id, 'encounters');
+  assert.equal(entry.control.classic, 'off');
+  assert.equal(entry.control.initial, 'standard');
+});

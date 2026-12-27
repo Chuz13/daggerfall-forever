@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Stille stenen gewelven rijzen ongeveer {distance}
 miniDungeons.spotted.citadel,Door de zon geschroeide wallen kronen de kam ongeveer {distance} m ten {direction}.
 miniDungeons.spotted.sanctum,Oud gehouwen metselwerk staat ongeveer {distance} m ten {direction}.
 miniDungeons.spotted.cavern,Een schaduwrijke holte splijt de helling ongeveer {distance} m ten {direction}.
+features.dffWodExpanded.title,Grenswachttorens & herkenningspunten
+features.dffWodExpanded.note,"Voegt deterministische wachttorens, heiligdommen, monolieten, ruïnes en kampen toe aan alle 71 regio’s offline. Werkt zelfstandig zonder World of Daggerfall."
+features.dffWodExpanded.off,Uit
+features.dffWodExpanded.sparse,Schaars
+features.dffWodExpanded.standard,Standaard
+features.dffWodExpanded.dense,Dicht

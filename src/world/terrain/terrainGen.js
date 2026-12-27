@@ -40,7 +40,7 @@ import { applyPicks } from '../worldOfDaggerfall/wodLocationLoader.js';   // WOD
 import { createLandforms } from '../landforms.js';   // LANDFORM1-3: the port's own terrain, inside the kernel
 import { waterBedOf, bedHalo, bedNearEdge } from '../water/waterBed.js';   // AUDIT WATER-NEXT P1: the bed under the water, carved with the grid; F2: across its seams
 import { WATER_DRAW_MASK_TABLE } from '../water/waterCorners.js';   // the halo's corner table, named so its paint test can follow
-import { paintTamrielWaters, paintsWaterAt } from '../tamriel/tamrielWaters.js';   // CYRODIIL-WATERS: the rivers and lakes past the Bay laid in as water, and read across a seam
+import { paintTamrielWaters, paintsWaterAt, watersIn } from '../tamriel/tamrielWaters.js';   // CYRODIIL-WATERS: the rivers and lakes past the Bay laid in as water, and read across a seam
 import { landsNine } from '../tamriel/tamrielLands.js';   // TESA-LANDS: the zones' own flats past the Bay
 import { bridgesOf, unpaveBridges } from '../road/roadBridges.js';   // ROAD-LOOK: a road over a river wider than a ford crosses on a bridge
 import { layGateRoads, yardRoads } from '../road/gateRoads.js';   // GATE-ROADS: a walled town's gates on their roads
@@ -243,8 +243,12 @@ export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locat
   // The averages ride back for the objects' height (:238); a pixel with
   // a real location starts from its own mean (MapData.averageHeight is
   // only ever computed there), every other from 0.
-  const wodResult = wod && wod.picks.length ? applyPicks(samples, wod.picks, hasLocation ? avg : 0) : null;
-  if (classic && wodResult) applyPicks(classic, wod.picks);   // AUDIT LANDFORMS II H2: DFU's nature reads the ground a site levelled (above) - so the beach it asks is DFU's own samples levelled by the same picks
+  const wodWaterBlocked = !inBay(px, py) && landforms && watersIn(px, py, px + 1, py + 1).length > 0;
+  const wodPicksRun = wod && wod.picks.length
+    ? (wodWaterBlocked ? wod.picks.filter((p) => !p.expandedFlatten) : wod.picks)
+    : [];
+  const wodResult = wodPicksRun.length ? applyPicks(samples, wodPicksRun, hasLocation ? avg : 0, paths) : null;
+  if (classic && wodResult) applyPicks(classic, wodPicksRun, 0, paths);   // AUDIT LANDFORMS II H2: DFU's nature reads the ground a site levelled (above) - so the beach it asks is DFU's own samples levelled by the same picks
   const tilemapBytes = convertTilemap(tilemap);
   // PERF-EXT26: the one grid law, the restride's too; AUDIT WATER-NEXT P1: and the bed under its water, carved here
   const grid = restrideGrid({ woods, px, py, stride, samples, landforms, bed: bed ? tilemapBytes : null, meets: meetsOf(meets, landforms) });

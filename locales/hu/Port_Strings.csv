@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Néma kőboltozatok emelkednek kb. {distance} m-r
 miniDungeons.spotted.citadel,Napsütötte falak koronázzák a gerincet kb. {distance} m-re {direction} irányban.
 miniDungeons.spotted.sanctum,Régi faragott kőfal áll kb. {distance} m-re {direction} irányban.
 miniDungeons.spotted.cavern,Árnyékos üreg hasítja a lejtőt kb. {distance} m-re {direction} irányban.
+features.dffWodExpanded.title,Határőr tornyok és tájékozódási pontok
+features.dffWodExpanded.note,"Determinisztikus őrtornyokat, szentélyeket, monolitokat, romokat és táborokat ad mind a 71 régióhoz offline. Önmagában is működik World of Daggerfall nélkül."
+features.dffWodExpanded.off,Ki
+features.dffWodExpanded.sparse,Ritka
+features.dffWodExpanded.standard,Alap
+features.dffWodExpanded.dense,Sűrű

@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Безмовні кам’яні склепінн
 miniDungeons.spotted.citadel,Випалені сонцем мури вінчають гребінь приблизно за {distance} м на {direction}.
 miniDungeons.spotted.sanctum,Давня різьблена кладка видніється приблизно за {distance} м на {direction}.
 miniDungeons.spotted.cavern,Тіниста ущелина розтинає схил приблизно за {distance} м на {direction}.
+features.dffWodExpanded.title,Орієнтири та вежі Тамріелю
+features.dffWodExpanded.note,"Додає детерміновані сторожові вежі, святилища, моноліти, руїни й табори в усіх 71 регіонах офлайн. Працює незалежно від базового World of Daggerfall."
+features.dffWodExpanded.off,Вимк.
+features.dffWodExpanded.sparse,Рідко
+features.dffWodExpanded.standard,Звичайно
+features.dffWodExpanded.dense,Густо

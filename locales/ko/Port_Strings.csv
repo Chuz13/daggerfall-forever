@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,고요한 석조 무덤이 {direction}쪽 약 {di
 miniDungeons.spotted.citadel,햇빛에 탄 성벽이 {direction}쪽 약 {distance}m 앞 능선을 덮고 있습니다.
 miniDungeons.spotted.sanctum,오래된 조각 석조물이 {direction}쪽 약 {distance}m 앞에 서 있습니다.
 miniDungeons.spotted.cavern,그늘진 틈이 {direction}쪽 약 {distance}m 앞 비탈을 가르고 있습니다.
+features.dffWodExpanded.title,변경 감시탑과 랜드마크
+features.dffWodExpanded.note,"오프라인으로 71개 전 지역에 결정론적 감시탑, 성소, 거석, 폐허, 야영지를 추가합니다. 기본 World of Daggerfall 없이도 단독 작동합니다."
+features.dffWodExpanded.off,끔
+features.dffWodExpanded.sparse,드묾
+features.dffWodExpanded.standard,보통
+features.dffWodExpanded.dense,많음

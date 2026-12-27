@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Мълчаливи каменни сводове 
 miniDungeons.spotted.citadel,Оголени от слънцето валове увенчават билото на около {distance} м на {direction}.
 miniDungeons.spotted.sanctum,Старинна дялана зидария стои на около {distance} м на {direction}.
 miniDungeons.spotted.cavern,Сенчеста кухина разцепва склона на около {distance} м на {direction}.
+features.dffWodExpanded.title,Гранични ориентири и наблюдателници
+features.dffWodExpanded.note,"Добавя детерминирани кули, светилища, монолити, руини и лагери във всички 71 региона офлайн. Работи самостоятелно дори без базовия World of Daggerfall."
+features.dffWodExpanded.off,Изкл.
+features.dffWodExpanded.sparse,Рядко
+features.dffWodExpanded.standard,Стандартно
+features.dffWodExpanded.dense,Гъсто

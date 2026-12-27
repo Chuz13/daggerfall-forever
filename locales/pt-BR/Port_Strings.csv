@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Silenciosas abóbadas de pedra se erguem a cerca 
 miniDungeons.spotted.citadel,Muralhas castigadas pelo sol coroam a crista a cerca de {distance} m a {direction}.
 miniDungeons.spotted.sanctum,Antiga alvenaria esculpida permanece a cerca de {distance} m a {direction}.
 miniDungeons.spotted.cavern,Uma fenda sombria divide a encosta a cerca de {distance} m a {direction}.
+features.dffWodExpanded.title,Torres de vigia e marcos de fronteira
+features.dffWodExpanded.note,"Adiciona torres de vigia, santuários, monólitos, ruínas e acampamentos determinísticos nas 71 regiões offline. Funciona mesmo sem World of Daggerfall."
+features.dffWodExpanded.off,Desligado
+features.dffWodExpanded.sparse,Esparso
+features.dffWodExpanded.standard,Padrão
+features.dffWodExpanded.dense,Denso

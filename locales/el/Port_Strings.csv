@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Σιωπηλοί πέτρινοι θόλοι υψ
 miniDungeons.spotted.citadel,Ηλιοκαμένες επάλξεις στεφανώνουν τη ράχη περίπου {distance} μ προς {direction}.
 miniDungeons.spotted.sanctum,Παλαιά λαξευμένη λιθοδομή στέκεται περίπου {distance} μ προς {direction}.
 miniDungeons.spotted.cavern,Μια σκοτεινή κοιλότητα σχίζει την πλαγιά περίπου {distance} μ προς {direction}.
+features.dffWodExpanded.title,Παραμεθόριοι πύργοι & ορόσημα
+features.dffWodExpanded.note,"Προσθέτει ντετερμινιστικούς πύργους, ιερά, μονόλιθους, ερείπια και καταυλισμούς σε όλες τις 71 περιοχές εκτός σύνδεσης. Λειτουργεί και χωρίς το βασικό World of Daggerfall."
+features.dffWodExpanded.off,Ανενεργό
+features.dffWodExpanded.sparse,Αραιά
+features.dffWodExpanded.standard,Κανονικά
+features.dffWodExpanded.dense,Πυκνά

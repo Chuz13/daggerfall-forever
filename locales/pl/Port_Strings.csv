@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Milczące kamienne krypty wznoszą się około {d
 miniDungeons.spotted.citadel,Spalone słońcem mury wieńczą grań około {distance} m na {direction}.
 miniDungeons.spotted.sanctum,Stare rzeźbione kamienie stoją około {distance} m na {direction}.
 miniDungeons.spotted.cavern,Cienista rozpadlina rozcina zbocze około {distance} m na {direction}.
+features.dffWodExpanded.title,Wieże strażnicze i punkty orientacyjne
+features.dffWodExpanded.note,"Dodaje deterministyczne wieże, kapliczki, monolity, ruiny i obozy we wszystkich 71 regionach offline. Działa niezależnie od World of Daggerfall."
+features.dffWodExpanded.off,Wył.
+features.dffWodExpanded.sparse,Rzadko
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Gęsto

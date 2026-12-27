@@ -13385,3 +13385,9 @@ miniDungeons.spotted.mausoleum,Des caveaux de pierre silencieux s’élèvent à
 miniDungeons.spotted.citadel,Des remparts brûlés par le soleil couronnent la crête à environ {distance} m au {direction}.
 miniDungeons.spotted.sanctum,D’anciennes pierres sculptées se dressent à environ {distance} m au {direction}.
 miniDungeons.spotted.cavern,Un creux ombragé fend le versant à environ {distance} m au {direction}.
+features.dffWodExpanded.title,Tours de guet et repères frontaliers
+features.dffWodExpanded.note,"Ajoute des tours de guet, sanctuaires, monolithes, ruines et camps déterministes dans les 71 régions hors ligne. Fonctionne seul sans World of Daggerfall."
+features.dffWodExpanded.off,Désactivé
+features.dffWodExpanded.sparse,Épars
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Dense
