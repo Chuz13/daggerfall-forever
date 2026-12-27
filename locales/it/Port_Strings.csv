@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} oggetto/i dai forzieri di casa sono s
 housing.offline.chestsRescuedPack,{count} oggetto/i dai forzieri di casa sono stati spostati al sicuro nel tuo zaino.
 starfall.offline.pausedWarning,Le stelle cadute tacciono — la missione di Morwen resta in pausa finché «Pioggia di stelle (Offline)» è disattivata.
 combat.stamina.overEncumberedSprint,Troppo carico per correre.
+features.miniDungeonsEntrances.title,Rovine d’ingresso e mini-dungeon
+features.miniDungeonsEntrances.note,"Aggiunge 12 corpi di guardia, tumuli, tombe e cripte regionali alle terre selvagge."
+features.miniDungeonTravelStop.title,Interruzioni di viaggio
+features.miniDungeonTravelStop.note,Controlla quali mini-luoghi mettono in pausa il viaggio accelerato.
+features.miniDungeonTravelStop.all,Tutti i luoghi
+features.miniDungeonTravelStop.delves,Solo ipogei
+features.miniDungeonTravelStop.toast,Solo avviso
+features.miniDungeonTravelStop.off,No
+miniLoc.ruined_gatehouse.name,Corpo di guardia in rovina
+miniLoc.yokudan_sun_citadel.name,Cittadella sbiancata dal sole
+miniLoc.imperial_border_bastion.name,Rovina del bastione di confine
+miniLoc.marble_arch_sanctum.name,Santuario dell’arco di marmo
+miniLoc.canopy_temple_ruin.name,Rovina del tempio invaso
+miniLoc.moorland_mausoleum.name,Mausoleo della brughiera
+miniLoc.nordic_barrow_mouth.name,Bocca del tumulo nordico
+miniLoc.frost_crag_undercroft.name,Sotterraneo della rupe gelida
+miniLoc.velothi_ancestral_tomb.name,Tomba ancestrale
+miniLoc.basalt_ash_sanctum.name,Santuario di cenere basaltica
+miniLoc.red_mesa_vault.name,Cripta della mesa rossa
+miniLoc.sunken_mire_crypt.name,Cripta della palude sommersa
+miniDungeons.spotted.gatehouse,Un corpo di guardia corroso si staglia a circa {distance} m a {direction}.
+miniDungeons.spotted.barrow,Una bocca oscura di tumulo si apre a circa {distance} m a {direction}.
+miniDungeons.spotted.mausoleum,Silenziose volte di pietra si innalzano a circa {distance} m a {direction}.
+miniDungeons.spotted.citadel,Bastioni arsi dal sole coronano la cresta a circa {distance} m a {direction}.
+miniDungeons.spotted.sanctum,Antiche pietre scolpite si ergono a circa {distance} m a {direction}.
+miniDungeons.spotted.cavern,Un anfratto ombroso spacca il pendio a circa {distance} m a {direction}.

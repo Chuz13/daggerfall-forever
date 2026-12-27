@@ -31551,6 +31551,8 @@ export async function bootWorld(canvas, renderer, params, status) {
     currentPixel: () => playerTravelPixel(),
     hasLocationAtPixel: (px, py) => locationIndex.has(`${px},${py}`),
     climateBaseAtPixel: (px, py) => getWorldClimateSettings(maps.getClimateIndex(px, py)).climateType,
+    provinceKeyAtPixel: (px, py) => provinceAt(px, py)?.key ?? null,
+    regionIndexAtPixel: (px, py) => maps.getRegionIndexAt(px, py),
     isOceanPixel: (px, py) => maps.getClimateIndex(px, py) === 223,
     seaY: () => tvSeaY(),
     unlockContainer: ({ site, cont, onUnlocked }) => {
@@ -36619,16 +36621,16 @@ const _grassEyeScratch = new Float32Array(3);
                 }
                 const mdHit = miniDungeonsHost?.nearbyTravelInterrupt?.(pPos, 250, _travelIgnoredMiniDungeons);
                 if (mdHit) {
-                  miniDungeonPrompted = true;
                   _travelIgnoredMiniDungeons.add(mdHit.siteId);
                   miniDungeonsHost.director.markSpottedHud(mdHit.siteId);
+                  if (mdHit.promptMode === 'toast') {
+                    setMidScreenText(mdHit.spottedText);
+                  } else {
+                  miniDungeonPrompted = true;
                   resetTimeScale();
                   townTalk.showOverlay(new ChoiceWindow({
                     lines: [
-                      t('miniDungeons.spotted', 'You see something interesting about {distance} m to the {direction}.', {
-                        distance: String(mdHit.dist10),
-                        direction: mdHit.direction,
-                      }),
+                      mdHit.spottedText,
                       t('miniDungeons.travelInterrupt.ask', 'What do you want to do?'),
                     ],
                     options: [
@@ -36678,6 +36680,7 @@ const _grassEyeScratch = new Float32Array(3);
                       },
                     ],
                   }));
+                  }
                 }
               }
               if (!miniDungeonPrompted && intMode !== 'off') {

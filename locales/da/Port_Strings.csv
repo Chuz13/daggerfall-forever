@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} genstand(e) fra dine hjemmekister ble
 housing.offline.chestsRescuedPack,{count} genstand(e) fra dine hjemmekister blev sikkert flyttet til din oppakning.
 starfall.offline.pausedWarning,"De faldne stjerner bliver tavse — Morwens fortælling er sat på pause, mens „Stjernefald (Offline)“ er slået fra."
 combat.stamina.overEncumberedSprint,For tungt lastet til at løbe.
+features.miniDungeonsEntrances.title,Indgangsruiner og mini-fangehuller
+features.miniDungeonsEntrances.note,"Tilføjer 12 provinsbestemte portbygninger, gravhøje, grave og hvælvinger i vildmarken."
+features.miniDungeonTravelStop.title,Rejseafbrydelser
+features.miniDungeonTravelStop.note,Styrer hvilke mini-steder der pauser hurtig rejse med en prompt.
+features.miniDungeonTravelStop.all,Alle steder
+features.miniDungeonTravelStop.delves,Kun undergrund
+features.miniDungeonTravelStop.toast,Kun besked
+features.miniDungeonTravelStop.off,Fra
+miniLoc.ruined_gatehouse.name,Forfalden portbygning
+miniLoc.yokudan_sun_citadel.name,Solbleget citadel
+miniLoc.imperial_border_bastion.name,Grænsebastionens ruin
+miniLoc.marble_arch_sanctum.name,Marmorbuens helligdom
+miniLoc.canopy_temple_ruin.name,Tilgroet tempelruin
+miniLoc.moorland_mausoleum.name,Hede-mausoleum
+miniLoc.nordic_barrow_mouth.name,Nordisk gravhøjsmunding
+miniLoc.frost_crag_undercroft.name,Frostklippe-kælder
+miniLoc.velothi_ancestral_tomb.name,Forfædres grav
+miniLoc.basalt_ash_sanctum.name,Basalt-askehelligdom
+miniLoc.red_mesa_vault.name,Rød-mesa hvælving
+miniLoc.sunken_mire_crypt.name,Sunket mosekrypt
+miniDungeons.spotted.gatehouse,En vejrbidt portbygning rejser sig ca. {distance} m mod {direction}.
+miniDungeons.spotted.barrow,En mørk gravhøj åbner sig ca. {distance} m mod {direction}.
+miniDungeons.spotted.mausoleum,Tavse stenhvælvinger rejser sig ca. {distance} m mod {direction}.
+miniDungeons.spotted.citadel,Solhærdede volde kroner ryggen ca. {distance} m mod {direction}.
+miniDungeons.spotted.sanctum,Gammelt udhugget murværk står ca. {distance} m mod {direction}.
+miniDungeons.spotted.cavern,En skyggefuld kløft deler skråningen ca. {distance} m mod {direction}.

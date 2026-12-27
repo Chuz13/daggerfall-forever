@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} αντικείμενο(α) από τ�
 housing.offline.chestsRescuedPack,{count} αντικείμενο(α) από τα σεντούκια του σπιτιού σας μεταφέρθηκαν με ασφάλεια στον σάκο σας.
 starfall.offline.pausedWarning,Τα πεσμένα άστρα σιωπούν — η αποστολή της Μόρβεν σταματά όσο η «Πτώση Άστρων (Εκτός σύνδεσης)» είναι ανενεργή.
 combat.stamina.overEncumberedSprint,Υπερβολικά βαρύ φορτίο για τρέξιμο.
+features.miniDungeonsEntrances.title,Ερείπια εισόδων & μίνι-μπουντρούμια
+features.miniDungeonsEntrances.note,"Προσθέτει 12 επαρχιακά πυλώνες, τύμβους, τάφους και θόλους στην ερημιά."
+features.miniDungeonTravelStop.title,Διακοπές ταξιδιού
+features.miniDungeonTravelStop.note,Ελέγχει ποια μίνι-μέρη σταματούν το γρήγορο ταξίδι.
+features.miniDungeonTravelStop.all,Όλα τα μέρη
+features.miniDungeonTravelStop.delves,Μόνο υπόγεια
+features.miniDungeonTravelStop.toast,Μόνο ειδοποίηση
+features.miniDungeonTravelStop.off,Ανενεργό
+miniLoc.ruined_gatehouse.name,Ερειπωμένος πυλώνας
+miniLoc.yokudan_sun_citadel.name,Ηλιοκαμένη ακρόπολη
+miniLoc.imperial_border_bastion.name,Ερείπιο συνοριακού προμαχώνα
+miniLoc.marble_arch_sanctum.name,Ιερό μαρμάρινης αψίδας
+miniLoc.canopy_temple_ruin.name,Κατάφυτα ερείπια ναού
+miniLoc.moorland_mausoleum.name,Μαυσωλείο βάλτου
+miniLoc.nordic_barrow_mouth.name,Είσοδος σκανδιναβικού τύμβου
+miniLoc.frost_crag_undercroft.name,Παγωμένο υπόγειο
+miniLoc.velothi_ancestral_tomb.name,Προγονικός τάφος
+miniLoc.basalt_ash_sanctum.name,Βασαλτικό ιερό τέφρας
+miniLoc.red_mesa_vault.name,Θόλος κόκκινου οροπεδίου
+miniLoc.sunken_mire_crypt.name,Βυθισμένη κρύπτη
+miniDungeons.spotted.gatehouse,Ένας φθαρμένος πυλώνας υψώνεται περίπου {distance} μ προς {direction}.
+miniDungeons.spotted.barrow,Μια σκοτεινή είσοδος τύμβου ανοίγει περίπου {distance} μ προς {direction}.
+miniDungeons.spotted.mausoleum,Σιωπηλοί πέτρινοι θόλοι υψώνονται περίπου {distance} μ προς {direction}.
+miniDungeons.spotted.citadel,Ηλιοκαμένες επάλξεις στεφανώνουν τη ράχη περίπου {distance} μ προς {direction}.
+miniDungeons.spotted.sanctum,Παλαιά λαξευμένη λιθοδομή στέκεται περίπου {distance} μ προς {direction}.
+miniDungeons.spotted.cavern,Μια σκοτεινή κοιλότητα σχίζει την πλαγιά περίπου {distance} μ προς {direction}.

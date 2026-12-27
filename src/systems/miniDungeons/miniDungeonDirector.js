@@ -45,18 +45,26 @@ export function createMiniDungeonDirector() {
     return byPixel.get(pxKey(px, py)) ?? null;
   }
 
-  function createSite({ px, py, bp, climateBase, playerLevel = 1, playerGender = 'male', forcedHostile = null, forcedGroupId = null, rng = Math.random }) {
+  function createSite({ px, py, bp, climateBase, playerLevel = 1, playerGender = 'male', forcedHostile = null, forcedGroupId = null, inRiskHotspot = false, regionIndex = null, rng = Math.random }) {
     const enemyChance = Number(getPref('miniDungeonEnemyChance') ?? 0.7);
     const lootAmountMult = Number(getPref('miniDungeonLootAmount') ?? 1);
     const lootQualityMult = Number(getPref('miniDungeonLootQuality') ?? 1);
-    const enc = rollMiniDungeonEncounter(bp, { enemyChance, playerLevel, climateBase, forcedHostile, forcedGroupId, rng });
+    const enc = rollMiniDungeonEncounter(bp, {
+      enemyChance,
+      playerLevel,
+      climateBase,
+      forcedHostile,
+      forcedGroupId,
+      forcedLeader: Boolean(inRiskHotspot) && enemyChance > 0,
+      rng,
+    });
 
     const containers = (bp.containers ?? []).map((c) => {
       const isNaturalPile = bp.natural === true || c.visual === 'pile';
       const lockChance = isNaturalPile ? 0 : (c.lockChance != null ? Number(c.lockChance) : (c.role === 'main' ? 0.55 : 0));
       const isLocked = lockChance > 0 && rng() < lockChance;
       const lockValue = isLocked ? Math.min(18, Math.max(2, Math.round(2 + playerLevel * 0.8 + rng() * 4))) : 0;
-      const bonus = (enc.hasLeader && c.role === 'main' ? 0.35 : 0) + (lockValue > 0 ? 0.2 : 0);
+      const bonus = (enc.hasLeader && c.role === 'main' ? 0.35 : 0) + (lockValue > 0 ? 0.2 : 0) + (inRiskHotspot && c.role === 'main' ? 0.25 : 0);
       const effectiveCont = bonus > 0 ? { ...c, lootBias: (Number(c.lootBias) || 1) + bonus } : c;
       return {
         id: String(c.id),
@@ -70,6 +78,8 @@ export function createMiniDungeonDirector() {
           gender: playerGender,
           lootAmountMult,
           lootQualityMult,
+          lootProfile: bp.lootProfile ?? null,
+          regionIndex,
           rng,
         }),
       };
@@ -103,7 +113,7 @@ export function createMiniDungeonDirector() {
     return site;
   }
 
-  function considerPixel({ px, py, climateBase, hasLocation = false, isOcean = false, nowMinutes = 0, playerLevel = 1, playerGender = 'male', rng = Math.random }) {
+  function considerPixel({ px, py, climateBase, hasLocation = false, isOcean = false, nowMinutes = 0, playerLevel = 1, playerGender = 'male', provinceKey = null, regionIndex = null, inRiskHotspot = false, rng = Math.random }) {
     if (getPref('miniDungeonsEnabled') === false) return null;
     if (hasLocation) return null;
     const existing = getSiteByPixel(px, py);
@@ -120,9 +130,9 @@ export function createMiniDungeonDirector() {
       : Math.min(0.85, MINI_DUNGEON_BASE_CHANCE * freq);
     if (rng() >= chance) return null;
 
-    const bp = pickMiniLocationBlueprint(climateBase, rng, isOcean ? ['sea_island'] : ['overworld', 'underground']);
+    const bp = pickMiniLocationBlueprint(climateBase, rng, isOcean ? ['sea_island'] : ['overworld', 'underground'], { provinceKey });
     if (!bp) return null;
-    return createSite({ px, py, bp, climateBase, playerLevel, playerGender, rng });
+    return createSite({ px, py, bp, climateBase, playerLevel, playerGender, inRiskHotspot, regionIndex, rng });
   }
 
   function forceSpawn({ px, py, typeId, climateBase = 300, nowMinutes = 0, playerLevel = 1, playerGender = 'male', forcedHostile = null, forcedGroupId = null, rng = Math.random }) {

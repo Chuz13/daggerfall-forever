@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} föremål från dina hemmakistor flyt
 housing.offline.chestsRescuedPack,{count} föremål från dina hemmakistor flyttades säkert till din packning.
 starfall.offline.pausedWarning,De fallna stjärnorna tystnar — Morwens uppdrag pausas medan ”Stjärnfall (Offline)” är avstängt.
 combat.stamina.overEncumberedSprint,För tungt lastad för att springa.
+features.miniDungeonsEntrances.title,Ingångsruiner och mini-fängelsehålor
+features.miniDungeonsEntrances.note,"Lägger till 12 provinspräglade porthus, gravhögar, gravar och valv i vildmarken."
+features.miniDungeonTravelStop.title,Reseavbrott
+features.miniDungeonTravelStop.note,Styr vilka mini-platser som pausar snabb resa med en fråga.
+features.miniDungeonTravelStop.all,Alla platser
+features.miniDungeonTravelStop.delves,Endast underjord
+features.miniDungeonTravelStop.toast,Endast notis
+features.miniDungeonTravelStop.off,Av
+miniLoc.ruined_gatehouse.name,Förfallet porthus
+miniLoc.yokudan_sun_citadel.name,Solblekt citadell
+miniLoc.imperial_border_bastion.name,Gränsbastionruin
+miniLoc.marble_arch_sanctum.name,Marmorvalvets helgedom
+miniLoc.canopy_temple_ruin.name,Övervuxen tempelruin
+miniLoc.moorland_mausoleum.name,Hed-mausoleum
+miniLoc.nordic_barrow_mouth.name,Nordisk gravhögsmynning
+miniLoc.frost_crag_undercroft.name,Frostklipp-källare
+miniLoc.velothi_ancestral_tomb.name,Förfäders grav
+miniLoc.basalt_ash_sanctum.name,Basalt-askhelgedom
+miniLoc.red_mesa_vault.name,Röd-mesa valv
+miniLoc.sunken_mire_crypt.name,Sjunken myrkrypta
+miniDungeons.spotted.gatehouse,Ett väderbitet porthus reser sig omkring {distance} m åt {direction}.
+miniDungeons.spotted.barrow,En mörk gravhög öppnar sig omkring {distance} m åt {direction}.
+miniDungeons.spotted.mausoleum,Tysta stenvalv reser sig omkring {distance} m åt {direction}.
+miniDungeons.spotted.citadel,Solhärdade vallar kröner åsen omkring {distance} m åt {direction}.
+miniDungeons.spotted.sanctum,Gammalt hugget murverk står omkring {distance} m åt {direction}.
+miniDungeons.spotted.cavern,En skuggig klyfta delar sluttningen omkring {distance} m åt {direction}.

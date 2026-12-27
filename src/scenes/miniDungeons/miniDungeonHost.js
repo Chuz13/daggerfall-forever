@@ -12,6 +12,8 @@ import { trs, multiply } from '../../world/mat4.js';
 import { checkCampFootprintSlope, snapPropToGround } from '../../systems/living/campInjector.js';
 import { getMiniLocationBlueprint } from '../../systems/miniDungeons/miniDungeonCatalog.js';
 import { createMiniDungeonDirector } from '../../systems/miniDungeons/miniDungeonDirector.js';
+import { getPref } from '../../systems/uiPrefs.js';
+import { hotspotAtPixel } from '../../systems/riskHotspots.js';
 import {
   dungeonModelSet,
   grownModelMatrix,
@@ -34,9 +36,9 @@ const PIXEL_SIDE = 819.2;
 const SPOT_BAND = [0.22, 0.78];
 const SPOT_TRIES = 16;
 const SPOTTED_HUD_M = 200;
-const DISCOVER_M = 50;
+const DISCOVER_M = 90;
 const FOE_SPAWN_M = 80;
-const COMPASS_REACH_M = 260;
+const COMPASS_REACH_M = 200;
 export const MINI_DUNGEON_TRAVEL_INTERRUPT_M = 250;
 const OVERWORLD_ICON_M = 15;
 const BUCKET_PREFIX = 'minidungeon:';
@@ -350,6 +352,29 @@ function pickCandidateSpot(seed, tryIdx) {
 function localizedBpName(bp) {
   if (!bp) return 'Unknown';
   return bp.nameKey ? t(bp.nameKey, bp.name || bp.id) : (bp.name || bp.id);
+}
+
+const SPOTTED_PROSE_FALLBACK = Object.freeze({
+  gatehouse: 'A weathered gatehouse looms about {distance} m to the {direction}.',
+  barrow: 'A dark barrow mouth opens about {distance} m to the {direction}.',
+  mausoleum: 'Silent stone vaults rise about {distance} m to the {direction}.',
+  citadel: 'Sun-scoured ramparts crest the ridge about {distance} m to the {direction}.',
+  sanctum: 'Old carved stonework stands about {distance} m to the {direction}.',
+  cavern: 'A shadowed hollow splits the slope about {distance} m to the {direction}.',
+});
+
+function localizedSpottedLine(bp, dist10, dir) {
+  const cat = bp?.category;
+  if (cat && SPOTTED_PROSE_FALLBACK[cat]) {
+    return t(`miniDungeons.spotted.${cat}`, SPOTTED_PROSE_FALLBACK[cat], {
+      distance: String(dist10),
+      direction: dir,
+    });
+  }
+  return t('miniDungeons.spotted', 'You see something interesting about {distance} m to the {direction}.', {
+    distance: String(dist10),
+    direction: dir,
+  });
 }
 
 function computeStandClearing(bp, site, stand) {
@@ -1172,6 +1197,11 @@ export function createMiniDungeonsHost(deps) {
       }
       const isOcean = Boolean(deps.isOceanPixel?.(p.px, p.py));
       const climateBase = deps.climateBaseAtPixel?.(p.px, p.py) ?? 300;
+      const provinceKey = deps.provinceKeyAtPixel?.(p.px, p.py) ?? null;
+      const regionIndex = deps.regionIndexAtPixel?.(p.px, p.py) ?? null;
+      const inRiskHotspot = !isOcean && Number.isInteger(regionIndex)
+        ? Boolean(hotspotAtPixel(p.px, p.py, regionIndex))
+        : false;
       const site = director.considerPixel({
         px: p.px,
         py: p.py,
@@ -1181,6 +1211,9 @@ export function createMiniDungeonsHost(deps) {
         nowMinutes: nowMin,
         playerLevel,
         playerGender,
+        provinceKey,
+        regionIndex,
+        inRiskHotspot,
       });
       if (!site) {
         const until = director.cooldowns.get(`${p.px},${p.py}`);
@@ -1225,10 +1258,7 @@ export function createMiniDungeonsHost(deps) {
       if (dist <= SPOTTED_HUD_M && director.markSpottedHud(site.id)) {
         const dist10 = Math.max(10, Math.round(dist / 10) * 10);
         const dir = localizedCompassDirection(dx, dz);
-        hudText(t('miniDungeons.spotted', 'You see something interesting about {distance} m to the {direction}.', {
-          distance: String(dist10),
-          direction: dir,
-        }));
+        hudText(localizedSpottedLine(bp, dist10, dir));
       }
       if (dist <= DISCOVER_M) {
         director.markDiscovered(site.id);
@@ -1644,6 +1674,8 @@ export function createMiniDungeonsHost(deps) {
 
   function nearbyTravelInterrupt(pPos, radiusM = MINI_DUNGEON_TRAVEL_INTERRUPT_M, ignoredIds = null) {
     if (!pPos) return null;
+    const stopMode = getPref('miniDungeonTravelStop') ?? 'delves';
+    if (stopMode === 'off') return null;
     let best = null;
     let bestDist = Infinity;
     for (const site of director.active.values()) {
@@ -1660,6 +1692,11 @@ export function createMiniDungeonsHost(deps) {
     }
     if (!best) return null;
     const { site, cx, cy, cz, dx, dz, dist } = best;
+    const bp = getMiniLocationBlueprint(site.typeId);
+    const shouldPrompt = stopMode === 'all' || (stopMode === 'delves' && bp?.kind === 'underground');
+    const promptMode = shouldPrompt ? 'prompt' : 'toast';
+    const dist10 = Math.max(10, Math.round(dist / 10) * 10);
+    const direction = localizedCompassDirection(dx, dz);
     let ax;
     let az;
     if (dist > 12) {
@@ -1676,6 +1713,9 @@ export function createMiniDungeonsHost(deps) {
     return {
       siteId: site.id,
       typeId: site.typeId,
+      kind: bp?.kind ?? 'overworld',
+      promptMode,
+      spottedText: localizedSpottedLine(bp, dist10, direction),
       px: site.px,
       py: site.py,
       x: cx,
@@ -1683,9 +1723,9 @@ export function createMiniDungeonsHost(deps) {
       z: cz,
       approachPos: [ax, ay, az],
       dist,
-      dist10: Math.max(10, Math.round(dist / 10) * 10),
+      dist10,
       dirWord: sceneCompassWord(dx, dz),
-      direction: localizedCompassDirection(dx, dz),
+      direction,
     };
   }
 

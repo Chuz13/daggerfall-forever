@@ -127,7 +127,7 @@ function filterPoolEntries(poolRaw, lvl, climateName) {
 /**
  * Rolls whether a mini-location is hostile and builds a cohesive, level- and climate-scaled roster.
  * @param {any} bp
- * @param {{ enemyChance?: number, playerLevel?: number, climateBase?: number, forcedHostile?: boolean | null, forcedGroupId?: string | null, rng?: () => number }} [opts]
+ * @param {{ enemyChance?: number, playerLevel?: number, climateBase?: number, forcedHostile?: boolean | null, forcedGroupId?: string | null, forcedLeader?: boolean, rng?: () => number }} [opts]
  * @returns {{ hostile: boolean, groupId: string | null, hasLeader: boolean, leaderName: string | null, roster: Array<{ mobileType: number, name: string, isLeader?: boolean }> }}
  */
 export function rollMiniDungeonEncounter(bp, {
@@ -136,6 +136,7 @@ export function rollMiniDungeonEncounter(bp, {
   climateBase = 300,
   forcedHostile = null,
   forcedGroupId = null,
+  forcedLeader = false,
   rng = Math.random,
 } = {}) {
   const groupsRaw = Array.isArray(bp?.encounters?.groups) ? bp.encounters.groups : [];
@@ -204,10 +205,10 @@ export function rollMiniDungeonEncounter(bp, {
   }
 
   let leaderSpawned = null;
-  const hasBaseLeader = leaderSpec && leaderSpec.mobile && lvl >= (Number(leaderSpec.minLevel) || 1);
+  const hasBaseLeader = leaderSpec && leaderSpec.mobile && (forcedLeader || lvl >= (Number(leaderSpec.minLevel) || 1));
   if (hasBaseLeader || leaderExtras.length > 0) {
-    const chance = Math.max(0, Math.min(1, Number(leaderSpec?.chance ?? 0.45)));
-    if (rng() < chance) {
+    const chance = forcedLeader ? 1 : Math.max(0, Math.min(1, Number(leaderSpec?.chance ?? 0.45)));
+    if (rng() < chance || forcedLeader) {
       const useExtra = leaderExtras.length > 0 && (!hasBaseLeader || rng() < 0.35);
       if (useExtra) {
         const pickedLeader = weightedPick(leaderExtras, entryWeight, rng);

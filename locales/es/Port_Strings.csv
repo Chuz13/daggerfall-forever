@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} objeto(s) de los cofres de tu casa se
 housing.offline.chestsRescuedPack,{count} objeto(s) de los cofres de tu casa se movieron a salvo a tu mochila.
 starfall.offline.pausedWarning,Las estrellas caídas guardan silencio — la historia de Morwen se pausa mientras «Lluvia de estrellas (Sin conexión)» está desactivado.
 combat.stamina.overEncumberedSprint,Demasiado cargado para correr.
+features.miniDungeonsEntrances.title,Ruinas de entrada y mini-mazmorras
+features.miniDungeonsEntrances.note,"Añade 12 portones, túmulos, tumbas y cámaras regionales a las tierras salvajes."
+features.miniDungeonTravelStop.title,Interrupciones de viaje
+features.miniDungeonTravelStop.note,Controla qué mini-ubicaciones pausan el viaje acelerado.
+features.miniDungeonTravelStop.all,Todos los sitios
+features.miniDungeonTravelStop.delves,Solo cavernas
+features.miniDungeonTravelStop.toast,Solo aviso
+features.miniDungeonTravelStop.off,No
+miniLoc.ruined_gatehouse.name,Portón en ruinas
+miniLoc.yokudan_sun_citadel.name,Ciudadela blanqueada por el sol
+miniLoc.imperial_border_bastion.name,Ruina del bastión fronterizo
+miniLoc.marble_arch_sanctum.name,Santuario del arco de mármol
+miniLoc.canopy_temple_ruin.name,Ruina del templo cubierto
+miniLoc.moorland_mausoleum.name,Mausoleo del páramo
+miniLoc.nordic_barrow_mouth.name,Boca del túmulo nórdico
+miniLoc.frost_crag_undercroft.name,Sótano del risco helado
+miniLoc.velothi_ancestral_tomb.name,Tumba ancestral
+miniLoc.basalt_ash_sanctum.name,Santuario de ceniza basáltica
+miniLoc.red_mesa_vault.name,Cámara de la mesa roja
+miniLoc.sunken_mire_crypt.name,Cripta del pantano hundido
+miniDungeons.spotted.gatehouse,Un portón desgastado se alza a unos {distance} m al {direction}.
+miniDungeons.spotted.barrow,Una oscura boca de túmulo se abre a unos {distance} m al {direction}.
+miniDungeons.spotted.mausoleum,Silenciosas bóvedas de piedra se elevan a unos {distance} m al {direction}.
+miniDungeons.spotted.citadel,Murallas curtidas por el sol coronan la cresta a unos {distance} m al {direction}.
+miniDungeons.spotted.sanctum,Antigua cantería tallada se yergue a unos {distance} m al {direction}.
+miniDungeons.spotted.cavern,Una oquedad sombría divide la ladera a unos {distance} m al {direction}.

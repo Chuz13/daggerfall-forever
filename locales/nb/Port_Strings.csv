@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} gjenstand(er) fra kistene hjemme ble 
 housing.offline.chestsRescuedPack,{count} gjenstand(er) fra kistene hjemme ble trygt flyttet til sekken din.
 starfall.offline.pausedWarning,De falne stjernene tier — Morwens oppdragsrekke settes på pause mens «Stjernefall (Frakoblet)» er av.
 combat.stamina.overEncumberedSprint,For tungt lastet til å løpe.
+features.miniDungeonsEntrances.title,Inngangsruiner og mini-huler
+features.miniDungeonsEntrances.note,"Legger til 12 provinspregede portbygg, gravhauger, graver og hvelv i villmarken."
+features.miniDungeonTravelStop.title,Reiseavbrudd
+features.miniDungeonTravelStop.note,Styrer hvilke mini-steder som pauser rask reise med en forespørsel.
+features.miniDungeonTravelStop.all,Alle steder
+features.miniDungeonTravelStop.delves,Kun undergrunn
+features.miniDungeonTravelStop.toast,Kun varsel
+features.miniDungeonTravelStop.off,Av
+miniLoc.ruined_gatehouse.name,Forfallent portbygg
+miniLoc.yokudan_sun_citadel.name,Solbleket citadell
+miniLoc.imperial_border_bastion.name,Grensebastionruin
+miniLoc.marble_arch_sanctum.name,Marmorbuens helligdom
+miniLoc.canopy_temple_ruin.name,Overgrodd tempelruin
+miniLoc.moorland_mausoleum.name,Mose-mausoleum
+miniLoc.nordic_barrow_mouth.name,Nordisk gravhaugmunning
+miniLoc.frost_crag_undercroft.name,Frostfjell-kjeller
+miniLoc.velothi_ancestral_tomb.name,Forfedregrav
+miniLoc.basalt_ash_sanctum.name,Basalt-askehelligdom
+miniLoc.red_mesa_vault.name,Rød-mesa hvelv
+miniLoc.sunken_mire_crypt.name,Sunken myrkrypt
+miniDungeons.spotted.gatehouse,Et værbitt portbygg reiser seg omtrent {distance} m mot {direction}.
+miniDungeons.spotted.barrow,En mørk gravhaug åpner seg omtrent {distance} m mot {direction}.
+miniDungeons.spotted.mausoleum,Stille steinhvelv reiser seg omtrent {distance} m mot {direction}.
+miniDungeons.spotted.citadel,Solherdede voller kroner ryggen omtrent {distance} m mot {direction}.
+miniDungeons.spotted.sanctum,Gammelt uthugget murverk står omtrent {distance} m mot {direction}.
+miniDungeons.spotted.cavern,En skyggefull kløft deler skråningen omtrent {distance} m mot {direction}.

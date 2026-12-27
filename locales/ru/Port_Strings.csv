@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,Из домашних сундуков в п�
 housing.offline.chestsRescuedPack,Из домашних сундуков в рюкзак безопасно перенесено предметов: {count}.
 starfall.offline.pausedWarning,"Падшие звёзды умолкают — сюжетная линия Морвен приостанавливается, пока «Звездопад (офлайн)» выключен."
 combat.stamina.overEncumberedSprint,Слишком тяжелая ноша для бега.
+features.miniDungeonsEntrances.title,Руины входов и мини-подземелья
+features.miniDungeonsEntrances.note,"Добавляет 12 тематических застав, курганов, гробниц и сводов в диких землях Тамриэля."
+features.miniDungeonTravelStop.title,Остановки в пути
+features.miniDungeonTravelStop.note,"Определяет, какие мини-локации ставят ускоренное путешествие на паузу."
+features.miniDungeonTravelStop.all,Все места
+features.miniDungeonTravelStop.delves,Только подземелья
+features.miniDungeonTravelStop.toast,Только уведомление
+features.miniDungeonTravelStop.off,Выкл.
+miniLoc.ruined_gatehouse.name,Разрушенная застава
+miniLoc.yokudan_sun_citadel.name,Выжженная солнцем цитадель
+miniLoc.imperial_border_bastion.name,Руины пограничного бастиона
+miniLoc.marble_arch_sanctum.name,Святилище мраморной арки
+miniLoc.canopy_temple_ruin.name,Заросшие руины храма
+miniLoc.moorland_mausoleum.name,Болотный мавзолей
+miniLoc.nordic_barrow_mouth.name,Вход в нордский курган
+miniLoc.frost_crag_undercroft.name,Морозный подклет
+miniLoc.velothi_ancestral_tomb.name,Родовая гробница
+miniLoc.basalt_ash_sanctum.name,Базальтовое пепельное святилище
+miniLoc.red_mesa_vault.name,Свод красной месы
+miniLoc.sunken_mire_crypt.name,Затопленный склеп
+miniDungeons.spotted.gatehouse,Обветшалая застава возвышается примерно в {distance} м к {direction}.
+miniDungeons.spotted.barrow,Тёмный вход в курган открывается примерно в {distance} м к {direction}.
+miniDungeons.spotted.mausoleum,Безмолвные каменные своды видны примерно в {distance} м к {direction}.
+miniDungeons.spotted.citadel,Выжженные солнцем стены венчают гребень примерно в {distance} м к {direction}.
+miniDungeons.spotted.sanctum,Древняя резная кладка виднеется примерно в {distance} м к {direction}.
+miniDungeons.spotted.cavern,Тенистая расщелина рассекает склон примерно в {distance} м к {direction}.

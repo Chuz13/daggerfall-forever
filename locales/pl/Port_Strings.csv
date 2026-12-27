@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} przedmiot(ów) z domowych skrzyń zos
 housing.offline.chestsRescuedPack,{count} przedmiot(ów) z domowych skrzyń zostało bezpiecznie przeniesionych do twojego plecaka.
 starfall.offline.pausedWarning,"Spadłe gwiazdy milkną — wątek Morwen jest wstrzymany, dopóki „Upadek gwiazd (Offline)” jest wyłączony."
 combat.stamina.overEncumberedSprint,"Zbyt duże obciążenie, by biec."
+features.miniDungeonsEntrances.title,Ruiny wejść i mini-lochy
+features.miniDungeonsEntrances.note,"Dodaje do dziczy 12 regionalnych bram, kurhanów, grobowców i krypt."
+features.miniDungeonTravelStop.title,Przerwy w podróży
+features.miniDungeonTravelStop.note,"Określa, które mini-lokacje zatrzymują przyspieszoną podróż."
+features.miniDungeonTravelStop.all,Wszystkie miejsca
+features.miniDungeonTravelStop.delves,Tylko podziemia
+features.miniDungeonTravelStop.toast,Tylko powiadomienie
+features.miniDungeonTravelStop.off,Wył.
+miniLoc.ruined_gatehouse.name,Zrujnowana brama
+miniLoc.yokudan_sun_citadel.name,Spalona słońcem cytadela
+miniLoc.imperial_border_bastion.name,Ruina bastionu granicznego
+miniLoc.marble_arch_sanctum.name,Sanktuarium marmurowego łuku
+miniLoc.canopy_temple_ruin.name,Zarośnięte ruiny świątyni
+miniLoc.moorland_mausoleum.name,Wrzosowiskowe mauzoleum
+miniLoc.nordic_barrow_mouth.name,Wejście do nordyckiego kurhanu
+miniLoc.frost_crag_undercroft.name,Mroźna podziemna komora
+miniLoc.velothi_ancestral_tomb.name,Grobowiec przodków
+miniLoc.basalt_ash_sanctum.name,Bazaltowe sanktuarium popiołu
+miniLoc.red_mesa_vault.name,Skarbiec czerwonej mesy
+miniLoc.sunken_mire_crypt.name,Zatopiona krypta bagienna
+miniDungeons.spotted.gatehouse,Zniszczona brama wznosi się około {distance} m na {direction}.
+miniDungeons.spotted.barrow,Ciemne wejście do kurhanu otwiera się około {distance} m na {direction}.
+miniDungeons.spotted.mausoleum,Milczące kamienne krypty wznoszą się około {distance} m na {direction}.
+miniDungeons.spotted.citadel,Spalone słońcem mury wieńczą grań około {distance} m na {direction}.
+miniDungeons.spotted.sanctum,Stare rzeźbione kamienie stoją około {distance} m na {direction}.
+miniDungeons.spotted.cavern,Cienista rozpadlina rozcina zbocze około {distance} m na {direction}.

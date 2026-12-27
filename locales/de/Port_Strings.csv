@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} Gegenstand/Gegenstände aus Euren Hau
 housing.offline.chestsRescuedPack,{count} Gegenstand/Gegenstände aus Euren Haustruhen wurden sicher in Euren Rucksack gebracht.
 starfall.offline.pausedWarning,"Die gefallenen Sterne verstummen — Morwens Questreihe pausiert, solange „Sternenfall (Offline)“ ausgeschaltet ist."
 combat.stamina.overEncumberedSprint,"Zu schwer beladen, um zu sprinten."
+features.miniDungeonsEntrances.title,Eingangsruinen & Mini-Verliese
+features.miniDungeonsEntrances.note,"Fügt der Wildnis 12 provinztypische Torhäuser, Hügelgräber, Grüfte und Gewölbe hinzu."
+features.miniDungeonTravelStop.title,Reiseunterbrechungen
+features.miniDungeonTravelStop.note,"Steuert, welche Mini-Orte beschleunigtes Reisen mit einer Abfrage pausieren."
+features.miniDungeonTravelStop.all,Alle Orte
+features.miniDungeonTravelStop.delves,Nur Gewölbe
+features.miniDungeonTravelStop.toast,Nur Hinweis
+features.miniDungeonTravelStop.off,Aus
+miniLoc.ruined_gatehouse.name,Verfallenes Torhaus
+miniLoc.yokudan_sun_citadel.name,Sonnengebleichte Zitadelle
+miniLoc.imperial_border_bastion.name,Grenzbastionsruine
+miniLoc.marble_arch_sanctum.name,Marmorbogen-Sanktum
+miniLoc.canopy_temple_ruin.name,Überwucherte Tempelruine
+miniLoc.moorland_mausoleum.name,Moor-Mausoleum
+miniLoc.nordic_barrow_mouth.name,Nordischer Grabhügel
+miniLoc.frost_crag_undercroft.name,Frostfels-Unterkeller
+miniLoc.velothi_ancestral_tomb.name,Ahnengruft
+miniLoc.basalt_ash_sanctum.name,Basalt-Aschesanktum
+miniLoc.red_mesa_vault.name,Rotfels-Gewölbe
+miniLoc.sunken_mire_crypt.name,Versunkene Moorgruft
+miniDungeons.spotted.gatehouse,Ein verwittertes Torhaus ragt etwa {distance} m im {direction} empor.
+miniDungeons.spotted.barrow,Ein dunkler Grabhügel öffnet sich etwa {distance} m im {direction}.
+miniDungeons.spotted.mausoleum,Stille Steingewölbe erheben sich etwa {distance} m im {direction}.
+miniDungeons.spotted.citadel,Sonnenverbrannte Wälle krönen den Grat etwa {distance} m im {direction}.
+miniDungeons.spotted.sanctum,Altes behauenes Mauerwerk steht etwa {distance} m im {direction}.
+miniDungeons.spotted.cavern,Eine schattige Senke teilt den Hang etwa {distance} m im {direction}.

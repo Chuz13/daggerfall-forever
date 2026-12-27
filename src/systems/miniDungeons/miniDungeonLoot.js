@@ -24,6 +24,10 @@ import { foundApparatusIds, noteApparatusFind } from '../alchemy/alchemyStore.js
 import { lootRarityOn, rarityEligible, rollRarity, applyRarity } from '../loot/lootRarity.js';
 import { sigilStone } from '../gate/gateSpoils.js';
 import { starglass } from '../starfall/starglass.js';
+import { createBook } from '../books.js';
+import { rollDungeonSkillBookId } from '../skillBooks.js';
+import { regionRiskTierOf } from '../regionRisk.js';
+import { playerEntity } from '../../characters/playerEntity.js';
 
 let _nextUid = 900000;
 function ensureValidItem(item, rng) {
@@ -61,7 +65,7 @@ function pickRandomPotion(rng, tier = 'common') {
 /**
  * Generates 3-tier loot (Common ~75%, Uncommon ~21%, Rare ~4%) for a container.
  * @param {any} containerSpec
- * @param {{ playerLevel?: number, lootAmountMult?: number, lootQualityMult?: number, gender?: string, magicTemplates?: any, rng?: () => number }} [opts]
+ * @param {{ playerLevel?: number, lootAmountMult?: number, lootQualityMult?: number, gender?: string, magicTemplates?: any, lootProfile?: string | null, regionIndex?: number | null, rng?: () => number }} [opts]
  * @returns {any[]}
  */
 export function generateMiniDungeonContainerLoot(containerSpec, {
@@ -70,6 +74,8 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
   lootQualityMult = 1,
   gender = 'male',
   magicTemplates = null,
+  lootProfile = null,
+  regionIndex = null,
   rng = Math.random,
 } = {}) {
   const resolvedMagicTemplates = magicTemplates ?? getMagicItemTemplates();
@@ -139,9 +145,35 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
     if (valid) items.push(valid);
   }
 
+  const profile = typeof lootProfile === 'string' ? lootProfile : (containerSpec?.lootProfile ?? null);
+  const resolvedRegion = Number.isInteger(regionIndex) ? regionIndex : (playerEntity?.regionIndex ?? 0);
+
   if (isMain && lvl >= 10) {
-    const relic = rollEsRelicForContext({ source: 'pile', level: lvl, dungeonType: -1, boss: true, chanceOverride: 0.03 }, rng)[0];
+    const relicChance = (profile === 'reliquary' || profile === 'arcane') ? 0.0375 : 0.03;
+    const relic = rollEsRelicForContext({ source: 'pile', level: lvl, dungeonType: -1, boss: true, chanceOverride: relicChance }, rng)[0];
     if (relic) items.push(relic);
+  }
+
+  // Entrance Mini-Dungeon Skill Book roll (scholarly 12%, arcane 10%, reliquary 8%)
+  if (isMain && (profile === 'scholarly' || profile === 'arcane' || profile === 'reliquary')) {
+    const sbChance = profile === 'scholarly' ? 0.12 : (profile === 'arcane' ? 0.10 : 0.08);
+    if (rng() < sbChance) {
+      const riskTier = regionRiskTierOf(resolvedRegion);
+      const bookId = rollDungeonSkillBookId({ riskTier, isBoss: profile === 'reliquary', entity: playerEntity, rolls: rng });
+      if (bookId != null) {
+        const book = ensureValidItem(createBook(bookId), rng);
+        if (book) items.push(book);
+      }
+    }
+  }
+
+  // Alchemical profile: Wave 6B-style regional herbs & plant ingredients
+  if (profile === 'alchemical' && rng() < 0.45) {
+    const herbCount = rng() < 0.5 ? 2 : 1;
+    for (let hi = 0; hi < herbCount; hi++) {
+      const herb = ensureValidItem(createRandomOfGroup(rng() < 0.5 ? 'PlantIngredients1' : 'PlantIngredients2', rng), rng);
+      if (herb) items.push(herb);
+    }
   }
 
   if (lootRarityOn()) {
@@ -169,8 +201,12 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
   }
 
   rollMiniDungeonSpellTome(items, isMain, rng);
+  if (isMain && (profile === 'arcane' || profile === 'reliquary') && !items.some((it) => it?.tomeSpellIndex != null)) {
+    if (rng() < 0.25) rollMiniDungeonSpellTome(items, true, rng);
+  }
 
   if (isMain && isAlchemyApparatusOn()) {
+    const appaMult = profile === 'alchemical' ? 1.5 : 1;
     const pickAppa = (pool, bias) => {
       const found = new Set(foundApparatusIds());
       const src = bias > 0 && rng() < bias ? pool.filter((id) => !found.has(id)) : [];
@@ -178,9 +214,9 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
       return from[Math.min(from.length - 1, Math.floor(rng() * from.length))];
     };
     let appaId = null;
-    if (lvl >= 18 && rng() < 0.012) appaId = pickAppa(SECRET_MASTER_APPARATUS_IDS, 0.85);
-    else if (lvl >= 14 && rng() < 0.025) appaId = pickAppa(GRANDMASTER_APPARATUS_IDS, 0.7);
-    else if (lvl >= 10 && rng() < 0.05) appaId = pickAppa(MASTER_APPARATUS_IDS, 0);
+    if (lvl >= 18 && rng() < 0.012 * appaMult) appaId = pickAppa(SECRET_MASTER_APPARATUS_IDS, 0.85);
+    else if (lvl >= 14 && rng() < 0.025 * appaMult) appaId = pickAppa(GRANDMASTER_APPARATUS_IDS, 0.7);
+    else if (lvl >= 10 && rng() < 0.05 * appaMult) appaId = pickAppa(MASTER_APPARATUS_IDS, 0);
     if (appaId != null) {
       const appa = createApparatus(appaId);
       if (appa) {

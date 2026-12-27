@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} barang dari peti rumah Anda telah dip
 housing.offline.chestsRescuedPack,{count} barang dari peti rumah Anda telah dipindahkan dengan aman ke tas Anda.
 starfall.offline.pausedWarning,Bintang jatuh terdiam — kisah Morwen dijeda selama Hujan Bintang (Luring) dimatikan.
 combat.stamina.overEncumberedSprint,Terlalu berat untuk berlari kencang.
+features.miniDungeonsEntrances.title,Reruntuhan pintu & gua mini
+features.miniDungeonsEntrances.note,"Menambahkan 12 gerbang, gundukan, makam, dan ruang bawah tanah bertema provinsi ke alam liar."
+features.miniDungeonTravelStop.title,Interupsi perjalanan
+features.miniDungeonTravelStop.note,Mengatur lokasi mini mana yang menjeda perjalanan cepat.
+features.miniDungeonTravelStop.all,Semua lokasi
+features.miniDungeonTravelStop.delves,Hanya gua
+features.miniDungeonTravelStop.toast,Notifikasi saja
+features.miniDungeonTravelStop.off,Mati
+miniLoc.ruined_gatehouse.name,Rumah Gerbang Runtuh
+miniLoc.yokudan_sun_citadel.name,Benteng Terbakar Matahari
+miniLoc.imperial_border_bastion.name,Reruntuhan Bastion Perbatasan
+miniLoc.marble_arch_sanctum.name,Suaka Lengkungan Marmer
+miniLoc.canopy_temple_ruin.name,Reruntuhan Kuil Rimbun
+miniLoc.moorland_mausoleum.name,Mausoleum Rawa
+miniLoc.nordic_barrow_mouth.name,Mulut Gundukan Nordik
+miniLoc.frost_crag_undercroft.name,Ruang Bawah Tebing Es
+miniLoc.velothi_ancestral_tomb.name,Makam Leluhur
+miniLoc.basalt_ash_sanctum.name,Suaka Abu Basal
+miniLoc.red_mesa_vault.name,Ruang Mesa Merah
+miniLoc.sunken_mire_crypt.name,Kripta Rawa Tenggelam
+miniDungeons.spotted.gatehouse,Sebuah rumah gerbang lapuk menjulang sekitar {distance} m ke arah {direction}.
+miniDungeons.spotted.barrow,Mulut gundukan gelap terbuka sekitar {distance} m ke arah {direction}.
+miniDungeons.spotted.mausoleum,Kubah batu sunyi menjulang sekitar {distance} m ke arah {direction}.
+miniDungeons.spotted.citadel,Benteng terbakar matahari memahkotai punggung bukit sekitar {distance} m ke arah {direction}.
+miniDungeons.spotted.sanctum,Batu pahat kuno berdiri sekitar {distance} m ke arah {direction}.
+miniDungeons.spotted.cavern,Celah berbayang membelah lereng sekitar {distance} m ke arah {direction}.

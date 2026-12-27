@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} item(s) from your home chests were mo
 housing.offline.chestsRescuedPack,{count} item(s) from your home chests were moved safely to your pack.
 starfall.offline.pausedWarning,The fallen stars grow silent — Morwen's questline pauses while Starfall (Offline) is Off.
 combat.stamina.overEncumberedSprint,Too heavily burdened to sprint.
+features.miniDungeonsEntrances.title,Dungeon-entrance ruins & delves
+features.miniDungeonsEntrances.note,"Adds 12 province-themed gatehouses, barrows, tombs, and vault delves to wilderness exploration."
+features.miniDungeonTravelStop.title,Travel interrupts
+features.miniDungeonTravelStop.note,Controls which mini-locations pause accelerated travel with a detour prompt.
+features.miniDungeonTravelStop.all,All sites
+features.miniDungeonTravelStop.delves,Delves only
+features.miniDungeonTravelStop.toast,Toast only
+features.miniDungeonTravelStop.off,Off
+miniLoc.ruined_gatehouse.name,Ruined Gatehouse
+miniLoc.yokudan_sun_citadel.name,Sun-Bleached Citadel
+miniLoc.imperial_border_bastion.name,Border Bastion Ruin
+miniLoc.marble_arch_sanctum.name,Marble Arch Sanctum
+miniLoc.canopy_temple_ruin.name,Overgrown Temple Ruin
+miniLoc.moorland_mausoleum.name,Moorland Mausoleum
+miniLoc.nordic_barrow_mouth.name,Nordic Barrow Mouth
+miniLoc.frost_crag_undercroft.name,Frost-Crag Undercroft
+miniLoc.velothi_ancestral_tomb.name,Ancestral Tomb
+miniLoc.basalt_ash_sanctum.name,Basalt Ash Sanctum
+miniLoc.red_mesa_vault.name,Red-Mesa Vault
+miniLoc.sunken_mire_crypt.name,Sunken Mire Crypt
+miniDungeons.spotted.gatehouse,A weathered gatehouse looms about {distance} m to the {direction}.
+miniDungeons.spotted.barrow,A dark barrow mouth opens about {distance} m to the {direction}.
+miniDungeons.spotted.mausoleum,Silent stone vaults rise about {distance} m to the {direction}.
+miniDungeons.spotted.citadel,Sun-scoured ramparts crest the ridge about {distance} m to the {direction}.
+miniDungeons.spotted.sanctum,Old carved stonework stands about {distance} m to the {direction}.
+miniDungeons.spotted.cavern,A shadowed hollow splits the slope about {distance} m to the {direction}.

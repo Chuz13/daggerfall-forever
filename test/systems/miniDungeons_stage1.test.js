@@ -124,7 +124,7 @@ test('2-stage enemy roll and clear condition (foesAlive === 0 && mainChestOpened
   const cellar = getMiniLocationBlueprint('ruined_cellar');
   const cave = getMiniLocationBlueprint('hillside_beast_cave');
   assert.ok(tower && cellar && cave);
-  assert.equal(listMiniLocationBlueprints().length, 21);
+  assert.equal(listMiniLocationBlueprints().length, 33);
 
   const safeEnc = rollMiniDungeonEncounter(tower, { enemyChance: 0, rng: makeSeededRng(1) });
   assert.equal(safeEnc.hostile, false);
@@ -421,9 +421,10 @@ test('nearbyTravelInterrupt scans 250m, skips ignored/cleared/unplaced sites, co
   assert.ok(site);
   const [cx, , cz] = host.siteCenterWorld(site);
 
-  // > 250m away -> null, and compassMarks reaches 260m
+  // > 250m away -> null, and compassMarks reaches 200m (spotted range)
   assert.equal(host.nearbyTravelInterrupt([cx, 4, cz - 260], 250), null);
-  assert.equal(host.compassMarks([cx, 4, cz - 255]).length, 1);
+  assert.equal(host.compassMarks([cx, 4, cz - 255]).length, 0);
+  assert.equal(host.compassMarks([cx, 4, cz - 195]).length, 1);
 
   // Within 250m -> returns hit with 10m approach point toward player
   const hit = host.nearbyTravelInterrupt([cx, 4, cz - 200], 250);
@@ -732,7 +733,7 @@ test('buildSeaIslandCpuMesh builds solid CW-wound island with underwater base an
 
 test('all underground mini-dungeon blueprints have >=15 connected cells and valid cell refs', () => {
   const underground = listMiniLocationBlueprints().filter((bp) => bp.kind === 'underground');
-  assert.equal(underground.length, 10);
+  assert.equal(underground.length, 17);
   for (const bp of underground) {
     const cells = bp.interior?.cells ?? [];
     assert.ok(cells.length >= 15, `${bp.id} has only ${cells.length} cells`);

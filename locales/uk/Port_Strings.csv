@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,Із домашніх скринь у віз 
 housing.offline.chestsRescuedPack,Із домашніх скринь у наплічник безпечно перенесено предметів: {count}.
 starfall.offline.pausedWarning,"Падучі зорі замовкають — сюжетна лінія Морвен призупиняється, доки «Зорепад (офлайн)» вимкнено."
 combat.stamina.overEncumberedSprint,Надто важка ноша для бігу.
+features.miniDungeonsEntrances.title,Руїни входів та міні-підземелля
+features.miniDungeonsEntrances.note,"Додає 12 тематичних застав, курганів, гробниць і склепінь у диких землях Тамріеля."
+features.miniDungeonTravelStop.title,Зупинки в дорозі
+features.miniDungeonTravelStop.note,"Визначає, які міні-локації призупиняють прискорену подорож."
+features.miniDungeonTravelStop.all,Усі місця
+features.miniDungeonTravelStop.delves,Лише підземелля
+features.miniDungeonTravelStop.toast,Лише сповіщення
+features.miniDungeonTravelStop.off,Вимк.
+miniLoc.ruined_gatehouse.name,Зруйнована застава
+miniLoc.yokudan_sun_citadel.name,Випалена сонцем цитадель
+miniLoc.imperial_border_bastion.name,Руїни прикордонного бастіону
+miniLoc.marble_arch_sanctum.name,Святилище мармурової арки
+miniLoc.canopy_temple_ruin.name,Зарослі руїни храму
+miniLoc.moorland_mausoleum.name,Болотяний мавзолей
+miniLoc.nordic_barrow_mouth.name,Вхід до нордського кургану
+miniLoc.frost_crag_undercroft.name,Морозне підземелля
+miniLoc.velothi_ancestral_tomb.name,Родова гробниця
+miniLoc.basalt_ash_sanctum.name,Базальтове попільне святилище
+miniLoc.red_mesa_vault.name,Склепіння червоної меси
+miniLoc.sunken_mire_crypt.name,Затоплений склеп
+miniDungeons.spotted.gatehouse,Потерта часом застава височіє приблизно за {distance} м на {direction}.
+miniDungeons.spotted.barrow,Темний вхід у курган відкривається приблизно за {distance} м на {direction}.
+miniDungeons.spotted.mausoleum,Безмовні кам’яні склепіння здіймаються приблизно за {distance} м на {direction}.
+miniDungeons.spotted.citadel,Випалені сонцем мури вінчають гребінь приблизно за {distance} м на {direction}.
+miniDungeons.spotted.sanctum,Давня різьблена кладка видніється приблизно за {distance} м на {direction}.
+miniDungeons.spotted.cavern,Тіниста ущелина розтинає схил приблизно за {distance} м на {direction}.

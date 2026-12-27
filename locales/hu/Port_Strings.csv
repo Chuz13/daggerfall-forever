@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,Az otthoni ládákból {count} tárgy biztons
 housing.offline.chestsRescuedPack,Az otthoni ládákból {count} tárgy biztonságosan a hátizsákjába került.
 starfall.offline.pausedWarning,"A hullócsillagok elcsendesednek — Morwen küldetéssorozata szünetel, amíg a „Csillaghullás (Offline)” ki van kapcsolva."
 combat.stamina.overEncumberedSprint,Túl nagy a teher a futáshoz.
+features.miniDungeonsEntrances.title,Bejárati romok és mini-börtönök
+features.miniDungeonsEntrances.note,"12 tartományi őrházat, sírhalmot, kriptát és csarnokot ad a vadonhoz."
+features.miniDungeonTravelStop.title,Utazási megszakítások
+features.miniDungeonTravelStop.note,"Szabályozza, mely mini-helyek állítják meg a gyorsított utazást."
+features.miniDungeonTravelStop.all,Minden hely
+features.miniDungeonTravelStop.delves,Csak mélységek
+features.miniDungeonTravelStop.toast,Csak értesítés
+features.miniDungeonTravelStop.off,Ki
+miniLoc.ruined_gatehouse.name,Romos kapuház
+miniLoc.yokudan_sun_citadel.name,Napsütötte fellegvár
+miniLoc.imperial_border_bastion.name,Határbástya romjai
+miniLoc.marble_arch_sanctum.name,Márványív szentély
+miniLoc.canopy_temple_ruin.name,Benőtt templomrom
+miniLoc.moorland_mausoleum.name,Lápi mauzóleum
+miniLoc.nordic_barrow_mouth.name,Északi sírhalom bejárata
+miniLoc.frost_crag_undercroft.name,Fagybérc pince
+miniLoc.velothi_ancestral_tomb.name,Ősi sírbolt
+miniLoc.basalt_ash_sanctum.name,Bazalthamu szentély
+miniLoc.red_mesa_vault.name,Vörös-fennsíki kamra
+miniLoc.sunken_mire_crypt.name,Elsüllyedt mocsárkripta
+miniDungeons.spotted.gatehouse,Egy viharvert kapuház magasodik kb. {distance} m-re {direction} irányban.
+miniDungeons.spotted.barrow,Egy sötét sírhalom nyílik kb. {distance} m-re {direction} irányban.
+miniDungeons.spotted.mausoleum,Néma kőboltozatok emelkednek kb. {distance} m-re {direction} irányban.
+miniDungeons.spotted.citadel,Napsütötte falak koronázzák a gerincet kb. {distance} m-re {direction} irányban.
+miniDungeons.spotted.sanctum,Régi faragott kőfal áll kb. {distance} m-re {direction} irányban.
+miniDungeons.spotted.cavern,Árnyékos üreg hasítja a lejtőt kb. {distance} m-re {direction} irányban.

@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,家中箱子裡的 {count} 件物品已安全
 housing.offline.chestsRescuedPack,家中箱子裡的 {count} 件物品已安全移至您的背包。
 starfall.offline.pausedWarning,殞星歸於沉寂——當「星落（離線）」關閉時，莫溫的任務線將暫停。
 combat.stamina.overEncumberedSprint,負重過高，無法衝刺。
+features.miniDungeonsEntrances.title,入口遺跡與迷你地牢
+features.miniDungeonsEntrances.note,在荒野中加入 12 座具各省風格的門樓、古塚、陵墓與密室。
+features.miniDungeonTravelStop.title,旅行中斷
+features.miniDungeonTravelStop.note,控制哪些迷你地點會暫停加速旅行並彈出提示。
+features.miniDungeonTravelStop.all,全部地點
+features.miniDungeonTravelStop.delves,僅地下地牢
+features.miniDungeonTravelStop.toast,僅提示
+features.miniDungeonTravelStop.off,關閉
+miniLoc.ruined_gatehouse.name,破敗門樓
+miniLoc.yokudan_sun_citadel.name,烈日堡壘
+miniLoc.imperial_border_bastion.name,邊境稜堡廢墟
+miniLoc.marble_arch_sanctum.name,大理石拱門聖所
+miniLoc.canopy_temple_ruin.name,藤蔓神殿廢墟
+miniLoc.moorland_mausoleum.name,荒原陵墓
+miniLoc.nordic_barrow_mouth.name,諾德古塚入口
+miniLoc.frost_crag_undercroft.name,霜岩地窖
+miniLoc.velothi_ancestral_tomb.name,先祖之墓
+miniLoc.basalt_ash_sanctum.name,玄武岩灰燼聖所
+miniLoc.red_mesa_vault.name,紅岩台地密室
+miniLoc.sunken_mire_crypt.name,沉沒沼澤地穴
+miniDungeons.spotted.gatehouse,一座風化的門樓矗立在{direction}約 {distance} 公尺處。
+miniDungeons.spotted.barrow,一座幽暗的古塚入口在{direction}約 {distance} 公尺處開啟。
+miniDungeons.spotted.mausoleum,寂靜的石穹頂高聳在{direction}約 {distance} 公尺處。
+miniDungeons.spotted.citadel,烈日炙烤的城牆盤踞在{direction}約 {distance} 公尺處的山脊上。
+miniDungeons.spotted.sanctum,古老的雕花石構佇立在{direction}約 {distance} 公尺處。
+miniDungeons.spotted.cavern,一道幽影裂隙劈開了{direction}約 {distance} 公尺處的山坡。

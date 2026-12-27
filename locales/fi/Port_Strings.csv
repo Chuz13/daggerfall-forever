@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} esine(ttä) kotisi arkuista siirretti
 housing.offline.chestsRescuedPack,{count} esine(ttä) kotisi arkuista siirrettiin turvallisesti reppuusi.
 starfall.offline.pausedWarning,"Pudonneet tähdet hiljenevät — Morwenin tehtäväsarja keskeytyy, kun ”Tähdenlento (Offline)” on poissa päältä."
 combat.stamina.overEncumberedSprint,Liian raskaasti kuormattu juoksemaan.
+features.miniDungeonsEntrances.title,Sisäänkäyntirauniot ja miniluolastot
+features.miniDungeonsEntrances.note,"Lisää 12 maakuntakohtaista porttirakennusta, kumpuhautaa ja holvia erämaahan."
+features.miniDungeonTravelStop.title,Matkakeskeytykset
+features.miniDungeonTravelStop.note,"Määrittää, mitkä minipaikat keskeyttävät nopeutetun matkan."
+features.miniDungeonTravelStop.all,Kaikki paikat
+features.miniDungeonTravelStop.delves,Vain luolastot
+features.miniDungeonTravelStop.toast,Vain ilmoitus
+features.miniDungeonTravelStop.off,Pois
+miniLoc.ruined_gatehouse.name,Raunioitunut porttitalo
+miniLoc.yokudan_sun_citadel.name,Auringonpaahtama linnoitus
+miniLoc.imperial_border_bastion.name,Rajalinnoituksen raunio
+miniLoc.marble_arch_sanctum.name,Marmorikaaren pyhäkkö
+miniLoc.canopy_temple_ruin.name,Umpeenkasvanut temppeliraunio
+miniLoc.moorland_mausoleum.name,Nummin mausoleumi
+miniLoc.nordic_barrow_mouth.name,Pohjolan kummun suu
+miniLoc.frost_crag_undercroft.name,Jääkallioholvi
+miniLoc.velothi_ancestral_tomb.name,Esivanhempien hauta
+miniLoc.basalt_ash_sanctum.name,Basalttituhkan pyhäkkö
+miniLoc.red_mesa_vault.name,Punakallion holvi
+miniLoc.sunken_mire_crypt.name,Uponnut suokrypta
+miniDungeons.spotted.gatehouse,Sään kuluttama porttitalo kohoaa noin {distance} m suunnassa {direction}.
+miniDungeons.spotted.barrow,Tumma hautakummun suu avautuu noin {distance} m suunnassa {direction}.
+miniDungeons.spotted.mausoleum,Hiljaiset kiviholvit kohoavat noin {distance} m suunnassa {direction}.
+miniDungeons.spotted.citadel,Auringon polttamat muurit kruunaavat harjanteen noin {distance} m suunnassa {direction}.
+miniDungeons.spotted.sanctum,Vanha kaiverrettu kivi seisoo noin {distance} m suunnassa {direction}.
+miniDungeons.spotted.cavern,Varjoinen rotko halkoo rinnettä noin {distance} m suunnassa {direction}.

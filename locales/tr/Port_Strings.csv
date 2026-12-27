@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,Ev sandıklarınızdaki {count} eşya güvenl
 housing.offline.chestsRescuedPack,Ev sandıklarınızdaki {count} eşya güvenle çantanıza taşındı.
 starfall.offline.pausedWarning,Düşen yıldızlar sessizleşiyor — “Yıldız Yağmuru (Çevrimdışı)” kapalıyken Morwen’in görev dizisi duraklatılır.
 combat.stamina.overEncumberedSprint,Koşmak için fazla yüklüsün.
+features.miniDungeonsEntrances.title,Giriş harabeleri ve mini zindanlar
+features.miniDungeonsEntrances.note,"Vahşi doğaya 12 bölgesel kapı evi, höyük, mezar ve mahzen ekler."
+features.miniDungeonTravelStop.title,Yolculuk kesintileri
+features.miniDungeonTravelStop.note,Hızlı yolculuğu hangi mini yerlerin duraklatacağını belirler.
+features.miniDungeonTravelStop.all,Tüm yerler
+features.miniDungeonTravelStop.delves,Yalnız yeraltı
+features.miniDungeonTravelStop.toast,Yalnız bildirim
+features.miniDungeonTravelStop.off,Kapalı
+miniLoc.ruined_gatehouse.name,Harap Kapı Evi
+miniLoc.yokudan_sun_citadel.name,Güneş Yanığı Kale
+miniLoc.imperial_border_bastion.name,Sınır Burcu Harabesi
+miniLoc.marble_arch_sanctum.name,Mermer Kemer Kutsal Alanı
+miniLoc.canopy_temple_ruin.name,Yosunlu Tapınak Harabesi
+miniLoc.moorland_mausoleum.name,Bozkır Türbesi
+miniLoc.nordic_barrow_mouth.name,Nordik Höyük Ağzı
+miniLoc.frost_crag_undercroft.name,Donkayası Mahzeni
+miniLoc.velothi_ancestral_tomb.name,Ata Mezarı
+miniLoc.basalt_ash_sanctum.name,Bazalt Kül Kutsal Alanı
+miniLoc.red_mesa_vault.name,Kızıl Yayla Mahzeni
+miniLoc.sunken_mire_crypt.name,Batık Bataklık Mahzeni
+miniDungeons.spotted.gatehouse,Yıpranmış bir kapı evi {direction} yönünde yaklaşık {distance} m ötede yükseliyor.
+miniDungeons.spotted.barrow,Karanlık bir höyük ağzı {direction} yönünde yaklaşık {distance} m ötede açılıyor.
+miniDungeons.spotted.mausoleum,Sessiz taş kemerler {direction} yönünde yaklaşık {distance} m ötede yükseliyor.
+miniDungeons.spotted.citadel,Güneşten ağarmış surlar {direction} yönünde yaklaşık {distance} m ötedeki sırtı taçlandırıyor.
+miniDungeons.spotted.sanctum,Eski oymalı taş işçiliği {direction} yönünde yaklaşık {distance} m ötede duruyor.
+miniDungeons.spotted.cavern,Gölgeli bir yarık {direction} yönünde yaklaşık {distance} m ötedeki yamacı yarıyor.

@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} voorwerp(en) uit je thuiskisten zijn 
 housing.offline.chestsRescuedPack,{count} voorwerp(en) uit je thuiskisten zijn veilig naar je rugzak verplaatst.
 starfall.offline.pausedWarning,De gevallen sterren zwijgen — Morwens verhaallijn pauzeert zolang ‘Sterrenregen (Offline)’ uit staat.
 combat.stamina.overEncumberedSprint,Te zwaar beladen om te sprinten.
+features.miniDungeonsEntrances.title,Ingangsruïnes & mini-kerkers
+features.miniDungeonsEntrances.note,"Voegt 12 streekgebonden poortgebouwen, grafheuvels, tombes en gewelven toe aan de wildernis."
+features.miniDungeonTravelStop.title,Reisonderbrekingen
+features.miniDungeonTravelStop.note,Bepaalt welke mini-locaties versneld reizen pauzeren.
+features.miniDungeonTravelStop.all,Alle plekken
+features.miniDungeonTravelStop.delves,Alleen grotten
+features.miniDungeonTravelStop.toast,Alleen melding
+features.miniDungeonTravelStop.off,Uit
+miniLoc.ruined_gatehouse.name,Vervallen poortgebouw
+miniLoc.yokudan_sun_citadel.name,Zongebleekte citadel
+miniLoc.imperial_border_bastion.name,Grensbastionruïne
+miniLoc.marble_arch_sanctum.name,Marmeren boogheiligdom
+miniLoc.canopy_temple_ruin.name,Overwoekerde tempelruïne
+miniLoc.moorland_mausoleum.name,Heide-mausoleum
+miniLoc.nordic_barrow_mouth.name,Noordse grafheuvelmond
+miniLoc.frost_crag_undercroft.name,Vorstklip-kelder
+miniLoc.velothi_ancestral_tomb.name,Voorouderlijke tombe
+miniLoc.basalt_ash_sanctum.name,Basalt-asheiligdom
+miniLoc.red_mesa_vault.name,Rode-mesa gewelf
+miniLoc.sunken_mire_crypt.name,Verzonken moerascrypte
+miniDungeons.spotted.gatehouse,Een verweerd poortgebouw doemt ongeveer {distance} m ten {direction} op.
+miniDungeons.spotted.barrow,Een donkere grafheuvel opent zich ongeveer {distance} m ten {direction}.
+miniDungeons.spotted.mausoleum,Stille stenen gewelven rijzen ongeveer {distance} m ten {direction} op.
+miniDungeons.spotted.citadel,Door de zon geschroeide wallen kronen de kam ongeveer {distance} m ten {direction}.
+miniDungeons.spotted.sanctum,Oud gehouwen metselwerk staat ongeveer {distance} m ten {direction}.
+miniDungeons.spotted.cavern,Een schaduwrijke holte splijt de helling ongeveer {distance} m ten {direction}.

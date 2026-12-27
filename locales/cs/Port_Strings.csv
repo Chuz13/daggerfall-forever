@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} předmět(ů) z domácích truhel byl
 housing.offline.chestsRescuedPack,{count} předmět(ů) z domácích truhel bylo bezpečně přesunuto do vašeho batohu.
 starfall.offline.pausedWarning,"Padlé hvězdy utichají — Morwenina dějová linie je pozastavena, dokud je „Pád hvězd (Offline)“ vypnutý."
 combat.stamina.overEncumberedSprint,Příliš těžký náklad na běh.
+features.miniDungeonsEntrances.title,Ruiny vchodů a mini-dungeony
+features.miniDungeonsEntrances.note,"Přidává do divočiny 12 provinčních bran, mohyl, hrobek a krypt."
+features.miniDungeonTravelStop.title,Přerušení cesty
+features.miniDungeonTravelStop.note,"Určuje, které mini-lokace pozastaví zrychlené cestování."
+features.miniDungeonTravelStop.all,Všechna místa
+features.miniDungeonTravelStop.delves,Pouze podzemí
+features.miniDungeonTravelStop.toast,Pouze oznámení
+features.miniDungeonTravelStop.off,Vyp.
+miniLoc.ruined_gatehouse.name,Zřícená brána
+miniLoc.yokudan_sun_citadel.name,Sluncem vybělená citadela
+miniLoc.imperial_border_bastion.name,Ruina hraniční bašty
+miniLoc.marble_arch_sanctum.name,Svatyně mramorového oblouku
+miniLoc.canopy_temple_ruin.name,Zarostlá chrámová ruina
+miniLoc.moorland_mausoleum.name,Slatinné mauzoleum
+miniLoc.nordic_barrow_mouth.name,Ústí severské mohyly
+miniLoc.frost_crag_undercroft.name,Mrazivé podzemí
+miniLoc.velothi_ancestral_tomb.name,Hrobka předků
+miniLoc.basalt_ash_sanctum.name,Čedičová popelavá svatyně
+miniLoc.red_mesa_vault.name,Trezor rudé stolové hory
+miniLoc.sunken_mire_crypt.name,Zatopená krypta
+miniDungeons.spotted.gatehouse,Zvětralá brána se tyčí asi {distance} m na {direction}.
+miniDungeons.spotted.barrow,Temný vstup do mohyly se otevírá asi {distance} m na {direction}.
+miniDungeons.spotted.mausoleum,Tiché kamenné klenby se zvedají asi {distance} m na {direction}.
+miniDungeons.spotted.citadel,Sluncem ošlehané hradby korunují hřeben asi {distance} m na {direction}.
+miniDungeons.spotted.sanctum,Staré tesané zdivo stojí asi {distance} m na {direction}.
+miniDungeons.spotted.cavern,Stinná dutina rozděluje svah asi {distance} m na {direction}.

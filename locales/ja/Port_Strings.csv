@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,自宅の宝箱から {count} 個のアイテ
 housing.offline.chestsRescuedPack,自宅の宝箱から {count} 個のアイテムを荷物袋へ安全に移動しました。
 starfall.offline.pausedWarning,流れ星が静まり返ります — 「星降り（オフライン）」がオフの間、モーウェンのクエストは一時停止します。
 combat.stamina.overEncumberedSprint,荷が重すぎて走れない。
+features.miniDungeonsEntrances.title,遺跡の入口とミニダンジョン
+features.miniDungeonsEntrances.note,荒野に12の地域固有の関所跡・墳丘墓・霊廟・地下室を追加します。
+features.miniDungeonTravelStop.title,移動の中断
+features.miniDungeonTravelStop.note,高速移動をどのミニロケーションで一時停止するかを制御します。
+features.miniDungeonTravelStop.all,すべて
+features.miniDungeonTravelStop.delves,地下のみ
+features.miniDungeonTravelStop.toast,通知のみ
+features.miniDungeonTravelStop.off,オフ
+miniLoc.ruined_gatehouse.name,崩れた関所
+miniLoc.yokudan_sun_citadel.name,陽に焼けた城塞
+miniLoc.imperial_border_bastion.name,国境砦の廃墟
+miniLoc.marble_arch_sanctum.name,大理石のアーチ聖域
+miniLoc.canopy_temple_ruin.name,草木に覆われた神殿跡
+miniLoc.moorland_mausoleum.name,荒野の霊廟
+miniLoc.nordic_barrow_mouth.name,ノルドの墳丘墓入口
+miniLoc.frost_crag_undercroft.name,凍岩の地下室
+miniLoc.velothi_ancestral_tomb.name,祖先の墓
+miniLoc.basalt_ash_sanctum.name,玄武岩の灰の聖域
+miniLoc.red_mesa_vault.name,赤岩台地の宝物庫
+miniLoc.sunken_mire_crypt.name,沈んだ湿地の地下墓所
+miniDungeons.spotted.gatehouse,風化した関所が{direction}約{distance}m先に見えます。
+miniDungeons.spotted.barrow,暗い墳丘墓の入口が{direction}約{distance}m先に開いています。
+miniDungeons.spotted.mausoleum,静寂な石の地下室が{direction}約{distance}m先にそびえています。
+miniDungeons.spotted.citadel,陽に焼けた城壁が{direction}約{distance}m先の尾根に連なっています。
+miniDungeons.spotted.sanctum,古い彫石の遺構が{direction}約{distance}m先に佇んでいます。
+miniDungeons.spotted.cavern,影に覆われた裂け目が{direction}約{distance}m先の斜面を割っています。

@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} obiect(e) din cuferele casei au fost 
 housing.offline.chestsRescuedPack,{count} obiect(e) din cuferele casei au fost mutate în siguranță în rucsacul dvs.
 starfall.offline.pausedWarning,Stelele căzute amuțesc — povestea lui Morwen se oprește cât timp „Cădere de stele (Offline)” este dezactivat.
 combat.stamina.overEncumberedSprint,Prea împovărat pentru a alerga.
+features.miniDungeonsEntrances.title,Ruine de intrare și mini-temnițe
+features.miniDungeonsEntrances.note,"Adaugă 12 porți, movile, morminte și bolți regionale în sălbăticie."
+features.miniDungeonTravelStop.title,Întreruperi de călătorie
+features.miniDungeonTravelStop.note,Controlează ce mini-locații opresc călătoria accelerată.
+features.miniDungeonTravelStop.all,Toate locurile
+features.miniDungeonTravelStop.delves,Doar subterane
+features.miniDungeonTravelStop.toast,Doar notificare
+features.miniDungeonTravelStop.off,Oprit
+miniLoc.ruined_gatehouse.name,Poartă ruinată
+miniLoc.yokudan_sun_citadel.name,Citadela arsă de soare
+miniLoc.imperial_border_bastion.name,Ruina bastionului de graniță
+miniLoc.marble_arch_sanctum.name,Sanctuarul arcului de marmură
+miniLoc.canopy_temple_ruin.name,Ruina templului năpădit
+miniLoc.moorland_mausoleum.name,Mausoleul mlaștinii
+miniLoc.nordic_barrow_mouth.name,Gura movilei nordice
+miniLoc.frost_crag_undercroft.name,Beciul stâncii înghețate
+miniLoc.velothi_ancestral_tomb.name,Mormânt ancestral
+miniLoc.basalt_ash_sanctum.name,Sanctuarul cenușii de bazalt
+miniLoc.red_mesa_vault.name,Bolta mesei roșii
+miniLoc.sunken_mire_crypt.name,Cripta smârcului scufundat
+miniDungeons.spotted.gatehouse,O poartă roasă de vreme se înalță la aproximativ {distance} m spre {direction}.
+miniDungeons.spotted.barrow,O gură întunecată de movilă se deschide la aproximativ {distance} m spre {direction}.
+miniDungeons.spotted.mausoleum,Bolți tăcute de piatră se ridică la aproximativ {distance} m spre {direction}.
+miniDungeons.spotted.citadel,Ziduri bătute de soare încununează creasta la aproximativ {distance} m spre {direction}.
+miniDungeons.spotted.sanctum,Veche zidărie sculptată stă la aproximativ {distance} m spre {direction}.
+miniDungeons.spotted.cavern,O scobitură umbrită despică panta la aproximativ {distance} m spre {direction}.

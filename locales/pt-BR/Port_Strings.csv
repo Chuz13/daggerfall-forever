@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} item(ns) dos baús da sua casa foram 
 housing.offline.chestsRescuedPack,{count} item(ns) dos baús da sua casa foram movidos com segurança para a mochila.
 starfall.offline.pausedWarning,As estrelas caídas silenciam — a missão de Morwen pausa enquanto “Queda Estelar (Offline)” estiver desligado.
 combat.stamina.overEncumberedSprint,Sobrecarregado demais para correr.
+features.miniDungeonsEntrances.title,Ruínas de entrada e mini-masmorras
+features.miniDungeonsEntrances.note,"Adiciona 12 portões, túmulos, criptas e cofres regionais às terras selvagens."
+features.miniDungeonTravelStop.title,Interrupções de viagem
+features.miniDungeonTravelStop.note,Controla quais mini-locais pausam a viagem acelerada.
+features.miniDungeonTravelStop.all,Todos os locais
+features.miniDungeonTravelStop.delves,Apenas subterrâneos
+features.miniDungeonTravelStop.toast,Apenas aviso
+features.miniDungeonTravelStop.off,Desligado
+miniLoc.ruined_gatehouse.name,Portão em ruínas
+miniLoc.yokudan_sun_citadel.name,Cidadela desbotada pelo sol
+miniLoc.imperial_border_bastion.name,Ruína do bastião de fronteira
+miniLoc.marble_arch_sanctum.name,Santuário do arco de mármore
+miniLoc.canopy_temple_ruin.name,Ruína do templo tomado
+miniLoc.moorland_mausoleum.name,Mausoléu do pântano
+miniLoc.nordic_barrow_mouth.name,Boca do túmulo nórdico
+miniLoc.frost_crag_undercroft.name,Subterrâneo do pico gelado
+miniLoc.velothi_ancestral_tomb.name,Tumba ancestral
+miniLoc.basalt_ash_sanctum.name,Santuário de cinzas basálticas
+miniLoc.red_mesa_vault.name,Câmara da mesa vermelha
+miniLoc.sunken_mire_crypt.name,Cripta do brejo afundado
+miniDungeons.spotted.gatehouse,Um portão desgastado surge a cerca de {distance} m a {direction}.
+miniDungeons.spotted.barrow,Uma escura boca de túmulo se abre a cerca de {distance} m a {direction}.
+miniDungeons.spotted.mausoleum,Silenciosas abóbadas de pedra se erguem a cerca de {distance} m a {direction}.
+miniDungeons.spotted.citadel,Muralhas castigadas pelo sol coroam a crista a cerca de {distance} m a {direction}.
+miniDungeons.spotted.sanctum,Antiga alvenaria esculpida permanece a cerca de {distance} m a {direction}.
+miniDungeons.spotted.cavern,Uma fenda sombria divide a encosta a cerca de {distance} m a {direction}.

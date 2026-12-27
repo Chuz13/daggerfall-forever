@@ -575,6 +575,8 @@ export const CATEGORIES = Object.freeze([
     ]),
     sec('miniDungeons', () => t('settings.sec.miniDungeons', 'Mini-dungeons'), [
       'feat:mini-dungeons-enabled',
+      'feat:mini-dungeons-entrances',
+      'feat:mini-dungeons-travel-stop',
       'feat:mini-dungeons-frequency',
       'feat:mini-dungeons-loot-amount',
       'feat:mini-dungeons-loot-quality',

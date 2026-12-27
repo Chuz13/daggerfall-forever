@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} objet(s) de vos coffres de maison ont
 housing.offline.chestsRescuedPack,{count} objet(s) de vos coffres de maison ont été transférés en sécurité dans votre sac.
 starfall.offline.pausedWarning,Les étoiles filantes se taisent — la quête de Morwen est en pause tant que « Chute d’étoile (Hors ligne) » est désactivé.
 combat.stamina.overEncumberedSprint,Trop lourdement chargé pour sprinter.
+features.miniDungeonsEntrances.title,Ruines d’entrée et mini-donjons
+features.miniDungeonsEntrances.note,"Ajoute 12 corps de garde, tumulus, tombeaux et caveaux régionaux dans la nature."
+features.miniDungeonTravelStop.title,Interruptions de voyage
+features.miniDungeonTravelStop.note,Définit quels mini-lieux mettent en pause le voyage accéléré.
+features.miniDungeonTravelStop.all,Tous les lieux
+features.miniDungeonTravelStop.delves,Cavernes seules
+features.miniDungeonTravelStop.toast,Notification seule
+features.miniDungeonTravelStop.off,Désactivé
+miniLoc.ruined_gatehouse.name,Corps de garde en ruine
+miniLoc.yokudan_sun_citadel.name,Citadelle blanchie par le soleil
+miniLoc.imperial_border_bastion.name,Ruine du bastion frontalier
+miniLoc.marble_arch_sanctum.name,Sanctuaire de l’arche de marbre
+miniLoc.canopy_temple_ruin.name,Ruine de temple envahie
+miniLoc.moorland_mausoleum.name,Mausolée des landes
+miniLoc.nordic_barrow_mouth.name,Entrée du tumulus nordique
+miniLoc.frost_crag_undercroft.name,Sous-sol du pic gelé
+miniLoc.velothi_ancestral_tomb.name,Tombeau ancestral
+miniLoc.basalt_ash_sanctum.name,Sanctuaire de cendre basaltique
+miniLoc.red_mesa_vault.name,Caveau de la mesa rouge
+miniLoc.sunken_mire_crypt.name,Crypte du marais englouti
+miniDungeons.spotted.gatehouse,Un corps de garde usé se dresse à environ {distance} m au {direction}.
+miniDungeons.spotted.barrow,L’entrée sombre d’un tumulus s’ouvre à environ {distance} m au {direction}.
+miniDungeons.spotted.mausoleum,Des caveaux de pierre silencieux s’élèvent à environ {distance} m au {direction}.
+miniDungeons.spotted.citadel,Des remparts brûlés par le soleil couronnent la crête à environ {distance} m au {direction}.
+miniDungeons.spotted.sanctum,D’anciennes pierres sculptées se dressent à environ {distance} m au {direction}.
+miniDungeons.spotted.cavern,Un creux ombragé fend le versant à environ {distance} m au {direction}.

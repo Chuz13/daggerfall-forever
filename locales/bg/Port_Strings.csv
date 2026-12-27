@@ -13359,3 +13359,29 @@ housing.offline.chestsRescuedWagon,{count} предмет(а) от домашн�
 housing.offline.chestsRescuedPack,{count} предмет(а) от домашните ви сандъци бяха преместени безопасно в раницата ви.
 starfall.offline.pausedWarning,"Падналите звезди утихват — историята на Морвен е на пауза, докато „Звездопад (Офлайн)“ е изключен."
 combat.stamina.overEncumberedSprint,Твърде тежък товар за бягане.
+features.miniDungeonsEntrances.title,Руини на входове и мини-подземия
+features.miniDungeonsEntrances.note,"Добавя 12 тематични порти, могили, гробници и трезори в пустошта."
+features.miniDungeonTravelStop.title,Спирания по пътя
+features.miniDungeonTravelStop.note,Определя кои мини-места спират ускореното пътуване с подкана.
+features.miniDungeonTravelStop.all,Всички места
+features.miniDungeonTravelStop.delves,Само подземия
+features.miniDungeonTravelStop.toast,Само известие
+features.miniDungeonTravelStop.off,Изкл.
+miniLoc.ruined_gatehouse.name,Разрушена порта
+miniLoc.yokudan_sun_citadel.name,Избеляла от слънцето цитадела
+miniLoc.imperial_border_bastion.name,Руини на граничен бастион
+miniLoc.marble_arch_sanctum.name,Светилище на мраморната арка
+miniLoc.canopy_temple_ruin.name,Обрасли храмови руини
+miniLoc.moorland_mausoleum.name,Мочурищен мавзолей
+miniLoc.nordic_barrow_mouth.name,Вход към нордическа могила
+miniLoc.frost_crag_undercroft.name,Ледено подземие
+miniLoc.velothi_ancestral_tomb.name,Родова гробница
+miniLoc.basalt_ash_sanctum.name,Базалтово пепелно светилище
+miniLoc.red_mesa_vault.name,Трезор на червената меса
+miniLoc.sunken_mire_crypt.name,Потънала крипта
+miniDungeons.spotted.gatehouse,Изветряла порта се издига на около {distance} м на {direction}.
+miniDungeons.spotted.barrow,Тъмен вход на могила се отваря на около {distance} м на {direction}.
+miniDungeons.spotted.mausoleum,Мълчаливи каменни сводове се издигат на около {distance} м на {direction}.
+miniDungeons.spotted.citadel,Оголени от слънцето валове увенчават билото на около {distance} м на {direction}.
+miniDungeons.spotted.sanctum,Старинна дялана зидария стои на около {distance} м на {direction}.
+miniDungeons.spotted.cavern,Сенчеста кухина разцепва склона на около {distance} м на {direction}.
