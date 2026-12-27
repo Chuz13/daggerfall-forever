@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,"Покиньте дім, перш ніж вимик�
 housing.offline.chestsRescuedWagon,Із домашніх скринь у віз безпечно перенесено предметів: {count}.
 housing.offline.chestsRescuedPack,Із домашніх скринь у наплічник безпечно перенесено предметів: {count}.
 starfall.offline.pausedWarning,"Падучі зорі замовкають — сюжетна лінія Морвен призупиняється, доки «Зорепад (офлайн)» вимкнено."
+combat.stamina.overEncumberedSprint,Надто важка ноша для бігу.

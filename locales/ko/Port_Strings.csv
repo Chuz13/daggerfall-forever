@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,「플레이어 주택(오프라인)」을 끄기 전
 housing.offline.chestsRescuedWagon,집 상자에 있던 아이템 {count}개를 마차로 안전하게 옮겼습니다.
 housing.offline.chestsRescuedPack,집 상자에 있던 아이템 {count}개를 배낭으로 안전하게 옮겼습니다.
 starfall.offline.pausedWarning,떨어진 별들이 침묵합니다 — 「별떨어짐(오프라인)」이 꺼져 있는 동안 모르웬의 퀘스트가 일시 정지됩니다.
+combat.stamina.overEncumberedSprint,짐이 너무 무거워 달릴 수 없습니다.

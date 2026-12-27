@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,"Forlad dit hjem, før du deaktiverer „Spillerbolig
 housing.offline.chestsRescuedWagon,{count} genstand(e) fra dine hjemmekister blev sikkert flyttet til din vogn.
 housing.offline.chestsRescuedPack,{count} genstand(e) fra dine hjemmekister blev sikkert flyttet til din oppakning.
 starfall.offline.pausedWarning,"De faldne stjerner bliver tavse — Morwens fortælling er sat på pause, mens „Stjernefald (Offline)“ er slået fra."
+combat.stamina.overEncumberedSprint,For tungt lastet til at løbe.

@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,Poistu kodistasi ennen kuin poistat käytöstä asetu
 housing.offline.chestsRescuedWagon,{count} esine(ttä) kotisi arkuista siirrettiin turvallisesti vaunuihisi.
 housing.offline.chestsRescuedPack,{count} esine(ttä) kotisi arkuista siirrettiin turvallisesti reppuusi.
 starfall.offline.pausedWarning,"Pudonneet tähdet hiljenevät — Morwenin tehtäväsarja keskeytyy, kun ”Tähdenlento (Offline)” on poissa päältä."
+combat.stamina.overEncumberedSprint,Liian raskaasti kuormattu juoksemaan.

@@ -489,8 +489,9 @@ export function techniqueDipRect(rect, dip, screenH) {
 
 export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, entity, camera = null, say = () => {}, spellArmed = () => false, readiedSpell = () => null, abortSpell = () => {}, bindWorn = true, activateHeld = () => false, envHit = null, missEffect = null, collider = null, actionDown = null, blockHeld = null, torches = () => null, sheetWindowUp = () => false, dropRefusal = () => null, actTool = () => null, technique = null }) {   // TECH1: `technique` the host's door for a weapon's technique (combat/techniques.js: motor, fireArrow, drainFatigue, face)   // HT1 (KB1): whether a registry action is held, and the hosts' dropped-torch pool   // MAP-WEAPON: whether the travel map window holds the screen   // AUDIT 28 W12: HasAction(ActivateCenterObject) - the drawn bow's un-draw; WW1: the widget's recoil doors
   const playerWeapon = new PlayerWeapon({ liveSpeed: () => (entity ? liveStat(entity, 'speed') : 50) });   // DISC28-D: the swing clock reads the live Speed (FPSWeapon.cs:431/549-556), as the body and the widget already did
+  let _unsubStaminaCue = null;
   if (entity?.isPlayer) {
-    setStaminaCueListener((kind) => {
+    _unsubStaminaCue = setStaminaCueListener((kind) => {
       if (kind === 'winded') {
         audio?.playOneShot?.(SOUND.SwingLowPitch, 0.25, 0.55);
         showWord(t('combat.stamina.winded', 'Winded'), 'word');
@@ -499,6 +500,9 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
         audio?.playOneShot?.(SOUND.SpellImpactMagic, 0.45, 0.85);
         showWord(t('combat.stamina.drained', 'Drained'), 'word');
         kickFx({ fov: -1.5, roll: 0.4 }, undefined, 1);
+      } else if (kind === 'overEncumbered') {
+        audio?.playOneShot?.(SOUND.SwingLowPitch, 0.18, 0.45);
+        say?.(t('combat.stamina.overEncumberedSprint', 'Too heavily burdened to sprint.'));
       }
     });
   }
@@ -2382,7 +2386,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
     handheld,   // HT1: Handheld Torches' component, for the pins and the pool
     /** AUDIT 66 F8: the host's teardown - every long-lived thing this
      *  rig owns is freed here, as the hosts free their pools. */
-    dispose() { handheld.dispose(); _handheldWasOn = false; },
+    dispose() { _unsubStaminaCue?.(); _unsubStaminaCue = null; handheld.dispose(); _handheldWasOn = false; },
     /** DISC6: the rig's frame is handed to another mode's rig - its torch loop falls silent (handheldTorches silence). */
     silenceTorch() { handheld.silence(); },
   };

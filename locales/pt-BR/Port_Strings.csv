@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,Saia de casa antes de desativar “Habitação do jog
 housing.offline.chestsRescuedWagon,{count} item(ns) dos baús da sua casa foram movidos com segurança para a carroça.
 housing.offline.chestsRescuedPack,{count} item(ns) dos baús da sua casa foram movidos com segurança para a mochila.
 starfall.offline.pausedWarning,As estrelas caídas silenciam — a missão de Morwen pausa enquanto “Queda Estelar (Offline)” estiver desligado.
+combat.stamina.overEncumberedSprint,Sobrecarregado demais para correr.

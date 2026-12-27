@@ -1429,7 +1429,7 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
 
   // UI-CALM: fatigue counts full against its active reserve cap so Calm HUD fades cleanly under C&C / disease caps.
   const allFull = rows.every(([key, , now, max]) => (key === 'magicka' && !(Number(vitals.maxMagicka) > 0)) || (key === 'fatigue' ? now >= fatEffMax - 1 : now > max - 1));
-  const calm = getPref(HUD_CALM_PREF) !== false && !hudArranging() && allFull && !parts.foe?.classList?.contains?.('on');
+  const calm = getPref(HUD_CALM_PREF) !== false && !hudArranging() && allFull && !staminaSt.lockedFlash && !parts.foe?.classList?.contains?.('on');
   last.calmFor = calm ? (last.calmFor ?? 0) + (effDt > 0 ? effDt : 0) : 0;
   const rest = calm && last.calmFor >= VITALS_REST_S;
   if (last.vitalsRest !== rest) { last.vitalsRest = rest; parts.bars?.classList?.toggle?.('rest', rest); }

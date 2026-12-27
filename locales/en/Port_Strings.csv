@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,Leave your home before disabling Player Housing (Offl
 housing.offline.chestsRescuedWagon,{count} item(s) from your home chests were moved safely to your wagon.
 housing.offline.chestsRescuedPack,{count} item(s) from your home chests were moved safely to your pack.
 starfall.offline.pausedWarning,The fallen stars grow silent — Morwen's questline pauses while Starfall (Offline) is Off.
+combat.stamina.overEncumberedSprint,Too heavily burdened to sprint.

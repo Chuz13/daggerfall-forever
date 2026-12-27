@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,“Oyuncu Konutu (Çevrimdışı)” özelliğini kap
 housing.offline.chestsRescuedWagon,Ev sandıklarınızdaki {count} eşya güvenle arabanıza taşındı.
 housing.offline.chestsRescuedPack,Ev sandıklarınızdaki {count} eşya güvenle çantanıza taşındı.
 starfall.offline.pausedWarning,Düşen yıldızlar sessizleşiyor — “Yıldız Yağmuru (Çevrimdışı)” kapalıyken Morwen’in görev dizisi duraklatılır.
+combat.stamina.overEncumberedSprint,Koşmak için fazla yüklüsün.

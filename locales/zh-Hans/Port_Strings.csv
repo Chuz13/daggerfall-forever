@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,请先离开您的住所，再关闭“玩家住宅�
 housing.offline.chestsRescuedWagon,家中箱子里的 {count} 件物品已安全移至您的马车。
 housing.offline.chestsRescuedPack,家中箱子里的 {count} 件物品已安全移至您的背包。
 starfall.offline.pausedWarning,陨星归于沉寂——当“星落（离线）”关闭时，莫温的任务线将暂停。
+combat.stamina.overEncumberedSprint,负重过高，无法冲刺。

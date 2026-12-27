@@ -29,6 +29,8 @@ import {
   isEntityVampire,
   isEntityTransformedWerecreature,
   noteStaminaSpend,
+  noteOverEncumberedSprintAttempt,
+  setStaminaCueListener,
   clearStaminaDelay,
   resetCombatStamina,
   stepCombatStamina,
@@ -656,4 +658,71 @@ test('Classic HUD drawVitalsBars draws reserve cap and winded frame only when st
     { stamina: { active: true, reservePct: 0.7, winded: true } },
   );
   assert.equal(callsWithStam.length, 7, 'adds 2 reserve-cap quads + 2 winded frame quads');
+});
+
+test('over-encumbered sprint denial emits cooldown-gated cue, lockedFlash, and stacks listeners cleanly', async () => {
+  setPref('fatigueMode', 'combat');
+  resetCombatStamina();
+
+  const { PlayerMotor } = await import('../../src/player/motor.js');
+  const cuesA = [];
+  const cuesB = [];
+  const unsubA = setStaminaCueListener((kind) => cuesA.push(kind));
+  const p = makePlayer({
+    fatigue: 6400,
+    stats: { strength: 50 },
+    items: [{ group: 'MiscItems', templateIndex: 0, weightInKg: 100, stackCount: 1 }],
+  });
+  bindCombatStaminaEntity(p);
+
+  try {
+    // 1. noteOverEncumberedSprintAttempt sets lockedFlash and respects 3.0s cooldown
+    noteOverEncumberedSprintAttempt();
+    assert.equal(getCombatStaminaHudState(p).lockedFlash, true, 'lockedFlash lights up immediately');
+    assert.deepEqual(cuesA, ['overEncumbered']);
+    noteOverEncumberedSprintAttempt();
+    assert.deepEqual(cuesA, ['overEncumbered'], 'repeated attempts inside cooldown do not spam');
+
+    // Step past 3.0s cooldown in <=0.1s slices
+    for (let i = 0; i < 32; i++) stepCombatStamina(0.1, { entity: p });
+    assert.equal(getCombatStaminaHudState(p).lockedFlash, false, 'lockedFlash expires cleanly');
+    noteOverEncumberedSprintAttempt();
+    assert.deepEqual(cuesA, ['overEncumbered', 'overEncumbered'], 'cue fires again after cooldown');
+
+    // 2. Temporary listener (e.g. dungeon weaponRig) intercepts then restores outer listener on dispose
+    const unsubB = setStaminaCueListener((kind) => cuesB.push(kind));
+    for (let i = 0; i < 32; i++) stepCombatStamina(0.1, { entity: p });
+    noteOverEncumberedSprintAttempt();
+    assert.deepEqual(cuesB, ['overEncumbered'], 'top listener receives cue');
+    assert.equal(cuesA.length, 2, 'outer listener is paused while temporary listener is mounted');
+
+    unsubB();
+    for (let i = 0; i < 32; i++) stepCombatStamina(0.1, { entity: p });
+    noteOverEncumberedSprintAttempt();
+    assert.equal(cuesA.length, 3, 'outer listener is restored after temporary dispose');
+
+    // 3. Real PlayerMotor edge-triggered sprint denial fires overEncumbered cue
+    const motor = new PlayerMotor({
+      move: (pos) => ({ pos, grounded: true, groundKey: 'ground' }),
+      heightAt: () => 0,
+      raycast: () => Infinity,
+    });
+    motor.grounded = true;
+    motor._runMode = true;
+    for (let i = 0; i < 32; i++) stepCombatStamina(0.1, { entity: p });
+    motor.update(1 / 60, { forward: 1, strafe: 0, run: true });
+    assert.equal(motor.isRunning, false, 'over-encumbered sprint remains blocked');
+    assert.equal(cuesA.length, 4, 'motor sprint denial emits overEncumbered cue');
+    assert.equal(getCombatStaminaHudState(p).lockedFlash, true, 'motor sprint denial triggers lockedFlash');
+
+    unsubA();
+    setStaminaCueListener(null);
+    for (let i = 0; i < 32; i++) stepCombatStamina(0.1, { entity: p });
+    noteOverEncumberedSprintAttempt();
+    assert.equal(cuesA.length, 4, 'clearing listener stack stops future cues');
+  } finally {
+    bindCombatStaminaEntity(null);
+    setStaminaCueListener(null);
+    resetCombatStamina();
+  }
 });

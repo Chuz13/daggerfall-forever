@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,Keluar dari rumah Anda sebelum menonaktifkan Hunian P
 housing.offline.chestsRescuedWagon,{count} barang dari peti rumah Anda telah dipindahkan dengan aman ke gerobak.
 housing.offline.chestsRescuedPack,{count} barang dari peti rumah Anda telah dipindahkan dengan aman ke tas Anda.
 starfall.offline.pausedWarning,Bintang jatuh terdiam — kisah Morwen dijeda selama Hujan Bintang (Luring) dimatikan.
+combat.stamina.overEncumberedSprint,Terlalu berat untuk berlari kencang.

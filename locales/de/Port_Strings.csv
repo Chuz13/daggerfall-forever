@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,"Verlasst Euer Haus, bevor Ihr „Spielerbehausung (O
 housing.offline.chestsRescuedWagon,{count} Gegenstand/Gegenstände aus Euren Haustruhen wurden sicher in Euren Wagen gebracht.
 housing.offline.chestsRescuedPack,{count} Gegenstand/Gegenstände aus Euren Haustruhen wurden sicher in Euren Rucksack gebracht.
 starfall.offline.pausedWarning,"Die gefallenen Sterne verstummen — Morwens Questreihe pausiert, solange „Sternenfall (Offline)“ ausgeschaltet ist."
+combat.stamina.overEncumberedSprint,"Zu schwer beladen, um zu sprinten."

@@ -157,6 +157,7 @@ const _st = {
   secondWindFlash: 0,
   lockedActionFlash: 0,
   lockedCueCooldown: 0,
+  overEncCueCooldown: 0,
   regenCarry: 0,
   sprintCarry: 0,
   swimCarry: 0,
@@ -169,7 +170,9 @@ const _st = {
 };
 
 /** Optional listeners for one-shot HUD/audio feedback cues (avoids importing audio/HUD here). */
-/** @type {((kind: 'winded' | 'drained' | 'locked' | 'secondWind', amount?: number) => void) | null} */
+/** @type {Array<(kind: 'winded' | 'drained' | 'locked' | 'secondWind' | 'overEncumbered', amount?: number) => void>} */
+const _cueStack = [];
+/** @type {((kind: 'winded' | 'drained' | 'locked' | 'secondWind' | 'overEncumbered', amount?: number) => void) | null} */
 let _cueListener = null;
 /** Bound local player entity for zero-arg motor sprint checks. */
 /** @type {any} */
@@ -261,11 +264,24 @@ export function isEntityTransformedWerecreature(entity) {
 }
 
 /**
- * Registers a cue listener invoked on `'winded' | 'drained' | 'locked' | 'secondWind'`.
- * @param {((kind: 'winded' | 'drained' | 'locked' | 'secondWind', amount?: number) => void) | null} fn
+ * Registers a cue listener invoked on `'winded' | 'drained' | 'locked' | 'secondWind' | 'overEncumbered'`.
+ * Listeners stack so temporary rigs (e.g. dungeons) restore the outer listener on dispose.
+ * @param {((kind: 'winded' | 'drained' | 'locked' | 'secondWind' | 'overEncumbered', amount?: number) => void) | null} fn
+ * @returns {() => void}
  */
 export function setStaminaCueListener(fn) {
-  _cueListener = typeof fn === 'function' ? fn : null;
+  if (typeof fn !== 'function') {
+    _cueStack.length = 0;
+    _cueListener = null;
+    return () => {};
+  }
+  _cueStack.push(fn);
+  _cueListener = fn;
+  return () => {
+    const idx = _cueStack.lastIndexOf(fn);
+    if (idx >= 0) _cueStack.splice(idx, 1);
+    _cueListener = _cueStack.length ? _cueStack[_cueStack.length - 1] : null;
+  };
 }
 
 /** Resets all transient stamina timers and fractional accumulators. */
@@ -278,6 +294,7 @@ export function resetCombatStamina() {
   _st.secondWindFlash = 0;
   _st.lockedActionFlash = 0;
   _st.lockedCueCooldown = 0;
+  _st.overEncCueCooldown = 0;
   _st.regenCarry = 0;
   _st.sprintCarry = 0;
   _st.swimCarry = 0;
@@ -309,6 +326,16 @@ export function noteLockedActionAttempt() {
   if (_st.lockedCueCooldown <= 0) {
     _st.lockedCueCooldown = 0.45;
     _cueListener?.('locked', 0);
+  }
+}
+
+/** Records a sprint attempt refused due to >100% encumbrance (bar shake/flash + cooldown-gated HUD cue). */
+export function noteOverEncumberedSprintAttempt() {
+  if (!isCombatStaminaActive()) return;
+  _st.lockedActionFlash = 0.35;
+  if (_st.overEncCueCooldown <= 0) {
+    _st.overEncCueCooldown = 3.0;
+    _cueListener?.('overEncumbered', 0);
   }
 }
 
@@ -982,6 +1009,7 @@ export function stepCombatStamina(realDt, ctx) {
   if (_st.secondWindFlash > 0) _st.secondWindFlash = Math.max(0, _st.secondWindFlash - dt);
   if (_st.lockedActionFlash > 0) _st.lockedActionFlash = Math.max(0, _st.lockedActionFlash - dt);
   if (_st.lockedCueCooldown > 0) _st.lockedCueCooldown = Math.max(0, _st.lockedCueCooldown - dt);
+  if (_st.overEncCueCooldown > 0) _st.overEncCueCooldown = Math.max(0, _st.overEncCueCooldown - dt);
 
   // Combat hysteresis tail
   if (ctx.inCombat) _st.combatTail = 3.0;
@@ -1182,7 +1210,18 @@ registerExhaustedSwingMult(exhaustedSwingSpeedMult);
 registerExhaustedDamageMult(exhaustedDamageMult);
 registerCanSprint(staminaAllowsSprint);
 registerOnSprintDenied(() => {
-  if (isStaminaWinded()) noteLockedActionAttempt();
+  if (isStaminaWinded()) {
+    noteLockedActionAttempt();
+    return;
+  }
+  const e = _boundPlayerEntity;
+  if (e && isLocalPlayerFatigueEmpty(e)) {
+    noteLockedActionAttempt();
+    return;
+  }
+  if (e && encumbranceStaminaMods(e).overMax) {
+    noteOverEncumberedSprintAttempt();
+  }
 });
 addPrefListener((key) => {
   if (key === FATIGUE_MODE_PREF) resetCombatStamina();

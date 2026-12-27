@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,「プレイヤーの住居（オフライン）」�
 housing.offline.chestsRescuedWagon,自宅の宝箱から {count} 個のアイテムを荷馬車へ安全に移動しました。
 housing.offline.chestsRescuedPack,自宅の宝箱から {count} 個のアイテムを荷物袋へ安全に移動しました。
 starfall.offline.pausedWarning,流れ星が静まり返ります — 「星降り（オフライン）」がオフの間、モーウェンのクエストは一時停止します。
+combat.stamina.overEncumberedSprint,荷が重すぎて走れない。

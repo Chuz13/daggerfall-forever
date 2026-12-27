@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,Quittez votre maison avant de désactiver « Logement
 housing.offline.chestsRescuedWagon,{count} objet(s) de vos coffres de maison ont été transférés en sécurité dans votre chariot.
 housing.offline.chestsRescuedPack,{count} objet(s) de vos coffres de maison ont été transférés en sécurité dans votre sac.
 starfall.offline.pausedWarning,Les étoiles filantes se taisent — la quête de Morwen est en pause tant que « Chute d’étoile (Hors ligne) » est désactivé.
+combat.stamina.overEncumberedSprint,Trop lourdement chargé pour sprinter.

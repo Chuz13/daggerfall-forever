@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,"Напуснете дома си, преди да и
 housing.offline.chestsRescuedWagon,{count} предмет(а) от домашните ви сандъци бяха преместени безопасно в каруцата ви.
 housing.offline.chestsRescuedPack,{count} предмет(а) от домашните ви сандъци бяха преместени безопасно в раницата ви.
 starfall.offline.pausedWarning,"Падналите звезди утихват — историята на Морвен е на пауза, докато „Звездопад (Офлайн)“ е изключен."
+combat.stamina.overEncumberedSprint,Твърде тежък товар за бягане.

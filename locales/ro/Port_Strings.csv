@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,Părăsiți locuința înainte de a dezactiva „Locu
 housing.offline.chestsRescuedWagon,{count} obiect(e) din cuferele casei au fost mutate în siguranță în căruța dvs.
 housing.offline.chestsRescuedPack,{count} obiect(e) din cuferele casei au fost mutate în siguranță în rucsacul dvs.
 starfall.offline.pausedWarning,Stelele căzute amuțesc — povestea lui Morwen se oprește cât timp „Cădere de stele (Offline)” este dezactivat.
+combat.stamina.overEncumberedSprint,Prea împovărat pentru a alerga.

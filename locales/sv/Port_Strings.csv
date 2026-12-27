@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,Lämna ditt hem innan du stänger av ”Spelarbostäd
 housing.offline.chestsRescuedWagon,{count} föremål från dina hemmakistor flyttades säkert till din vagn.
 housing.offline.chestsRescuedPack,{count} föremål från dina hemmakistor flyttades säkert till din packning.
 starfall.offline.pausedWarning,De fallna stjärnorna tystnar — Morwens uppdrag pausas medan ”Stjärnfall (Offline)” är avstängt.
+combat.stamina.overEncumberedSprint,För tungt lastad för att springa.

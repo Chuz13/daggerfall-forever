@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,Esci dalla tua casa prima di disattivare «Abitazioni
 housing.offline.chestsRescuedWagon,{count} oggetto/i dai forzieri di casa sono stati spostati al sicuro sul tuo carro.
 housing.offline.chestsRescuedPack,{count} oggetto/i dai forzieri di casa sono stati spostati al sicuro nel tuo zaino.
 starfall.offline.pausedWarning,Le stelle cadute tacciono — la missione di Morwen resta in pausa finché «Pioggia di stelle (Offline)» è disattivata.
+combat.stamina.overEncumberedSprint,Troppo carico per correre.

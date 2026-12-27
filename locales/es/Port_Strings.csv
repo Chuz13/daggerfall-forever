@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,Sal de tu hogar antes de desactivar «Vivienda del ju
 housing.offline.chestsRescuedWagon,{count} objeto(s) de los cofres de tu casa se movieron a salvo a tu carro.
 housing.offline.chestsRescuedPack,{count} objeto(s) de los cofres de tu casa se movieron a salvo a tu mochila.
 starfall.offline.pausedWarning,Las estrellas caídas guardan silencio — la historia de Morwen se pausa mientras «Lluvia de estrellas (Sin conexión)» está desactivado.
+combat.stamina.overEncumberedSprint,Demasiado cargado para correr.

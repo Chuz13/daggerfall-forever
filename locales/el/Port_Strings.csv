@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,Βγείτε από το σπίτι σας πριν �
 housing.offline.chestsRescuedWagon,{count} αντικείμενο(α) από τα σεντούκια του σπιτιού σας μεταφέρθηκαν με ασφάλεια στην άμαξά σας.
 housing.offline.chestsRescuedPack,{count} αντικείμενο(α) από τα σεντούκια του σπιτιού σας μεταφέρθηκαν με ασφάλεια στον σάκο σας.
 starfall.offline.pausedWarning,Τα πεσμένα άστρα σιωπούν — η αποστολή της Μόρβεν σταματά όσο η «Πτώση Άστρων (Εκτός σύνδεσης)» είναι ανενεργή.
+combat.stamina.overEncumberedSprint,Υπερβολικά βαρύ φορτίο για τρέξιμο.

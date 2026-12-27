@@ -13358,3 +13358,4 @@ housing.offline.leaveFirst,"Opuść dom, zanim wyłączysz „Domostwa gracza (O
 housing.offline.chestsRescuedWagon,{count} przedmiot(ów) z domowych skrzyń zostało bezpiecznie przeniesionych do twojego wozu.
 housing.offline.chestsRescuedPack,{count} przedmiot(ów) z domowych skrzyń zostało bezpiecznie przeniesionych do twojego plecaka.
 starfall.offline.pausedWarning,"Spadłe gwiazdy milkną — wątek Morwen jest wstrzymany, dopóki „Upadek gwiazd (Offline)” jest wyłączony."
+combat.stamina.overEncumberedSprint,"Zbyt duże obciążenie, by biec."

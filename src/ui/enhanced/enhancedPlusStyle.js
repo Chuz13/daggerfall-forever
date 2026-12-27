@@ -167,6 +167,7 @@ export const VITALS_CSS = `
 .hud-fatigue.drained .hud-track { border-color: #c77dff #5a189a #3c096c #9d4edd !important; box-shadow: 0 0 8px rgba(157,78,221,0.55); }
 .hud-fatigue.second-wind .hud-track { border-color: #9ef0b8 #3f9c60 #27683e #6dd18f !important; box-shadow: 0 0 8px rgba(95,194,124,0.45); }
 .hud-fatigue.locked { animation: hud-stamina-shake 0.28s linear 1; }
+.hud-fatigue.locked .hud-track { border-color: #e0584a #7a1d16 #5a130f #b83a2e !important; box-shadow: 0 0 6px rgba(224,88,74,0.45); }
 @keyframes hud-stamina-shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-3px); }
