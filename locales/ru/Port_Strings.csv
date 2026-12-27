@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Высокое"
 menu.settings.preset.low,"Низкое"
 menu.settings.preset.medium,"Среднее"
 menu.settings.preset.name,"Предустановка качества"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Дальность прорисовки, трава, облака, вода, мокрая земля, освещение, тени, окна и постобработка."
 menu.settings.preset.ultra,"Ультра"
 menu.settings.reset,"Сбросить всё по умолчанию"
 menu.settings.resetBody,"Все настройки и моды вернутся к значениям по умолчанию. Интерфейс, размер текста и назначения клавиш сохранятся."
@@ -13307,7 +13307,7 @@ necro.law.lichHammerfell,"Осквернитель предков! Во имя �
 necro.law.lichStreet,"Мерзкий Лич ступает по нашим улицам! Стража, бейте тревогу!"
 necro.law.minionsHammerfell,Святотатство! Некромант и его ходячие трупы оскверняют наш город!
 necro.law.minionsStreet,Стража! Некромантия на городской площади! Уничтожьте этих тварей!
-necro.law.mildLich,Горожане в страхе отшатываются от вашего нечестивого облика и зовут стражу шёпотом.
+necro.law.mildLich,Горожане в страхе отшатываются от вашего нечестивого облика и шёпотом зовут стражу.
 necro.law.mildMinions,"Жители запирают двери перед вашими мертвецами и предупреждают, чтобы вы уходили."
 lichdom.disabledNotice,Некромантия сейчас выключена в настройках. Текущий статус Лича и защита филактерии сохраняются.
 spell.chronomancyDisabled,Хрономантия выключена в настройках.
@@ -13333,7 +13333,7 @@ grimoire.opt.vitals.upright,Флаконы вертикально
 grimoire.opt.vitals.row,Флаконы в ряд
 grimoire.opt.spellbook,Книга заклинаний
 grimoire.opt.spellbook.book,Книга-гримуар
-grimoire.opt.spellbook.pack,Из самого GrimoireUI
+grimoire.opt.spellbook.pack,Оригинал GrimoireUI
 grimoire.opt.dial,Диск вкладок
 grimoire.opt.dial.classic,Классические значки
 grimoire.opt.dial.pack,Картины гримуара
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Предметы
 grimoire.dial.map,Карта
 grimoire.dial.magic,Магия
 features.fatigueMode.title,Модель усталости и выносливости
-features.fatigueMode.note,"Выберите поведение Усталости в бою и движении. Боевая выносливость добавляет фиксированную цену ударов и блока, восстановление в реальном времени и лимит запаса от выживания без обморока на суше. Классика+ сохраняет прежнюю модель 0.75x. Классика DFU возвращает исходные правила."
+features.fatigueMode.note,"Выберите поведение Усталости в бою и движении. «Боевая выносливость» вводит фиксированную цену ударов и блока, восстановление в реальном времени, лимит запаса от выживания и короткую «Одышку» при нуле без обморока на суше. «Боевая выносливость (Лёгкая)» снижает затраты, ускоряет восстановление и делает спринт вне боя бесплатным. «Классика+» сохраняет прежнюю более мягкую модель. «Классика DFU» возвращает исходные правила."
 features.fatigueMode.classic,Классика DFU
 features.fatigueMode.classicPlus,Классика+
 features.fatigueMode.light,Боевая выносливость (Лёгкая)
 features.fatigueMode.combat,Боевая выносливость
 combat.stamina.winded,Одышка
 combat.stamina.drained,Истощён
+menu.settings.diffPreset.note,"Одновременно задаёт смертоносность боя, региональный риск, рост угрозы, тактическое оглушение, отряды врагов, черты монстров и модель усталости и выносливости."
+housing.offline.leaveFirst,"Покиньте дом, прежде чем отключать «Дома игрока (офлайн)»."
+housing.offline.chestsRescuedWagon,Из домашних сундуков в повозку безопасно перенесено предметов: {count}.
+housing.offline.chestsRescuedPack,Из домашних сундуков в рюкзак безопасно перенесено предметов: {count}.
+starfall.offline.pausedWarning,"Падшие звёзды умолкают — сюжетная линия Морвен приостанавливается, пока «Звездопад (офлайн)» выключен."

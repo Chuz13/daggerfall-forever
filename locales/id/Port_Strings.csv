@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Tinggi"
 menu.settings.preset.low,"Rendah"
 menu.settings.preset.medium,"Sedang"
 menu.settings.preset.name,"Prasetel kualitas"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Jarak pandang, rumput, awan, air, tanah basah, pencahayaan, bayangan, jendela, dan pasca-pemrosesan."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Atur ulang semuanya ke bawaan"
 menu.settings.resetBody,"Setiap pengaturan dan mod kembali ke bawaannya. Antarmuka, ukuran teks, dan pemetaan tombolmu tetap disimpan."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Barang
 grimoire.dial.map,Peta
 grimoire.dial.magic,Sihir
 features.fatigueMode.title,Model kelelahan & stamina
-features.fatigueMode.note,"Pilih cara kerja Kelelahan dalam pertarungan dan pergerakan. Stamina Tempur menambahkan biaya tetap senjata/tangkis, regenerasi waktu nyata, dan batas cadangan bertahan hidup tanpa pingsan di darat. Klasik+ mempertahankan model 0.75x sebelumnya. Klasik DFU memulihkan aturan asli."
+features.fatigueMode.note,"Pilih perilaku Kelelahan saat bertarung dan bergerak. Stamina Tempur menambahkan biaya tetap untuk serangan dan tangkisan, regenerasi waktu nyata, batas cadangan bertahan hidup, dan kunci singkat «Tengah Napas» pada 0 tanpa pingsan di darat. Stamina Tempur (Ringan) memakai biaya lebih ringan, regenerasi lebih cepat, dan lari gratis di luar pertarungan. Klasik+ mempertahankan model sebelumnya yang lebih ringan. Klasik DFU mengembalikan aturan asli."
 features.fatigueMode.classic,Klasik DFU
 features.fatigueMode.classicPlus,Klasik+
 features.fatigueMode.light,Stamina Tempur (Ringan)
 features.fatigueMode.combat,Stamina Tempur
 combat.stamina.winded,Terengah
 combat.stamina.drained,Terkuras
+menu.settings.diffPreset.note,"Mengatur tingkat mematikan, risiko wilayah, penskalaan ancaman, goyahan taktis, kelompok musuh, sifat musuh, serta model kelelahan dan stamina secara bersamaan."
+housing.offline.leaveFirst,Keluar dari rumah Anda sebelum menonaktifkan Hunian Pemain (Luring).
+housing.offline.chestsRescuedWagon,{count} barang dari peti rumah Anda telah dipindahkan dengan aman ke gerobak.
+housing.offline.chestsRescuedPack,{count} barang dari peti rumah Anda telah dipindahkan dengan aman ke tas Anda.
+starfall.offline.pausedWarning,Bintang jatuh terdiam — kisah Morwen dijeda selama Hujan Bintang (Luring) dimatikan.

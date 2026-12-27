@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Magas"
 menu.settings.preset.low,"Alacsony"
 menu.settings.preset.medium,"Közepes"
 menu.settings.preset.name,"Minőségi előbeállítás"
-menu.settings.preset.note,"Látótávolság, fű, felhők, talajélesség, víz, ablakok és stabil árnyékok."
+menu.settings.preset.note,"Látótávolság, fű, felhők, víz, nedves talaj, világítás, árnyékok, ablakok és utófeldolgozás."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Minden visszaállítása alapértékre"
 menu.settings.resetBody,"Minden beállítás és mod visszakerül az alapértékére. A felületed, a szövegméret és a billentyűkiosztás megmarad."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Tárgyak
 grimoire.dial.map,Térkép
 grimoire.dial.magic,Mágia
 features.fatigueMode.title,Fáradtság- és állóképesség-modell
-features.fatigueMode.note,"Válaszd ki, hogyan viselkedjen a Fáradtság harc és mozgás közben. A Harci állóképesség fix fegyver- és hárításköltségeket, valós idejű regenerációt és túlélési tartalékkorlátokat ad szárazföldi összeesés nélkül. A Klasszikus+ megtartja a korábbi 0.75x modellt. A Klasszikus DFU visszaállítja az eredeti szabályokat."
+features.fatigueMode.note,"Válassza ki a Fáradtság működését harcban és mozgás közben. A Harci állóképesség fix ütés- és blokkolási költségeket, valós idejű regenerálódást, túlélési tartalékplafont és 0-nál rövid „Kifulladt” zárolást ad szárazföldi ájulás nélkül. A Harci állóképesség (Könnyű) kisebb költséggel, gyorsabb töltődéssel és harcon kívüli ingyen futással jár. A Klasszikus+ megtartja a korábbi enyhébb modellt. A Klasszikus DFU visszaállítja az eredeti szabályokat."
 features.fatigueMode.classic,Klasszikus DFU
 features.fatigueMode.classicPlus,Klasszikus+
 features.fatigueMode.light,Harci állóképesség (Könnyű)
 features.fatigueMode.combat,Harci állóképesség
 combat.stamina.winded,Kifulladva
 combat.stamina.drained,Kiszívva
+menu.settings.diffPreset.note,"Egyszerre állítja be a harci halálosságot, a regionális kockázatot, a fenyegetés-skálázást, a taktikai megtántorodást, az ellenséges csapatokat, a vonásokat és az állóképességi modellt."
+housing.offline.leaveFirst,"Hagyja el az otthonát, mielőtt kikapcsolja a „Játékos otthon (Offline)” funkciót."
+housing.offline.chestsRescuedWagon,Az otthoni ládákból {count} tárgy biztonságosan a szekerére került.
+housing.offline.chestsRescuedPack,Az otthoni ládákból {count} tárgy biztonságosan a hátizsákjába került.
+starfall.offline.pausedWarning,"A hullócsillagok elcsendesednek — Morwen küldetéssorozata szünetel, amíg a „Csillaghullás (Offline)” ki van kapcsolva."

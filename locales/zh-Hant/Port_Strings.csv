@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"High"
 menu.settings.preset.low,"Low"
 menu.settings.preset.medium,"Medium"
 menu.settings.preset.name,"Quality preset"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,視距、草叢、雲層、水面、濕地、光照、陰影、窗戶與後期處理。
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Reset everything to defaults"
 menu.settings.resetBody,"Every setting and mod goes back to its default. Your interface, text size and key bindings are kept."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,物品
 grimoire.dial.map,地圖
 grimoire.dial.magic,魔法
 features.fatigueMode.title,疲勞與耐力模式
-features.fatigueMode.note,選擇疲勞在戰鬥與移動中的表現方式。戰鬥耐力加入固定的武器與格擋消耗、即時恢復，以及不會在陸地上昏倒的生存上限機制。經典+保留先前的0.75倍消耗模型。經典DFU恢復原版規則。
+features.fatigueMode.note,選擇疲勞在戰鬥與移動中的表現。「戰鬥耐力」提供固定揮擊/格擋消耗、即時恢復、生存儲備上限，以及歸零時的短暫「喘息」鎖定（陸地不昏迷）。「戰鬥耐力（輕度）」消耗更低、恢復更快，非戰鬥衝刺免費。「經典+」保留先前較柔和的模式。「經典 DFU」恢復原版消耗規則。
 features.fatigueMode.classic,經典 DFU
 features.fatigueMode.classicPlus,經典+
 features.fatigueMode.light,戰鬥耐力（輕量）
 features.fatigueMode.combat,戰鬥耐力
 combat.stamina.winded,喘息
 combat.stamina.drained,枯竭
+menu.settings.diffPreset.note,同時設定戰鬥致命度、區域風險、威脅縮放、戰術硬直、敵人編隊、怪物詞條及疲勞與耐力模式。
+housing.offline.leaveFirst,請先離開您的住所，再關閉「玩家住宅（離線）」。
+housing.offline.chestsRescuedWagon,家中箱子裡的 {count} 件物品已安全移至您的馬車。
+housing.offline.chestsRescuedPack,家中箱子裡的 {count} 件物品已安全移至您的背包。
+starfall.offline.pausedWarning,殞星歸於沉寂——當「星落（離線）」關閉時，莫溫的任務線將暫停。

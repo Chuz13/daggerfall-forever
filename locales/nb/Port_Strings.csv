@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Høy"
 menu.settings.preset.low,"Lav"
 menu.settings.preset.medium,"Middels"
 menu.settings.preset.name,"Kvalitetsforhåndsvalg"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Synsvidde, gress, skyer, vann, våt mark, belysning, skygger, vinduer og etterbehandling."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Tilbakestill alt til standard"
 menu.settings.resetBody,"Alle innstillinger og moder går tilbake til standard. Grensesnittet, tekststørrelsen og tastetilordningene beholdes."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Gjenstander
 grimoire.dial.map,Kart
 grimoire.dial.magic,Magi
 features.fatigueMode.title,Tretthets- og utholdenhetsmodell
-features.fatigueMode.note,"Velg hvordan Tretthet oppfører seg i kamp og bevegelse. Kamputholdenhet legger til faste våpen- og blokkeringskostnader, sanntidsregenerering og overlevelsesgrenser uten kollaps på land. Klassisk+ beholder den forrige 0.75x-modellen. Klassisk DFU gjenoppretter de opprinnelige reglene."
+features.fatigueMode.note,"Velg hvordan Utmattelse oppfører seg i kamp og bevegelse. Kamputholdenhet gir faste slag- og blokkeringskostnader, sanntidsgjenoppretting, overlevelsestak og en kort «Andpusten»-lås ved 0 uten kollaps på land. Kamputholdenhet (Lett) gir lavere kostnader, raskere gjenoppretting og gratis sprint utenfor kamp. Klassisk+ beholder den tidligere mildere modellen. Klassisk DFU gjenoppretter de opprinnelige reglene."
 features.fatigueMode.classic,Klassisk DFU
 features.fatigueMode.classicPlus,Klassisk+
 features.fatigueMode.light,Kamputholdenhet (Lett)
 features.fatigueMode.combat,Kamputholdenhet
 combat.stamina.winded,Andpusten
 combat.stamina.drained,Tappet
+menu.settings.diffPreset.note,"Stiller inn dødelighet, regional risiko, trusselskalering, taktisk vakling, fiendegrupper, egenskaper og utmattelses- og utholdenhetsmodell samlet."
+housing.offline.leaveFirst,Forlat hjemmet ditt før du slår av «Spillerbolig (Frakoblet)».
+housing.offline.chestsRescuedWagon,{count} gjenstand(er) fra kistene hjemme ble trygt flyttet til vognen din.
+housing.offline.chestsRescuedPack,{count} gjenstand(er) fra kistene hjemme ble trygt flyttet til sekken din.
+starfall.offline.pausedWarning,De falne stjernene tier — Morwens oppdragsrekke settes på pause mens «Stjernefall (Frakoblet)» er av.

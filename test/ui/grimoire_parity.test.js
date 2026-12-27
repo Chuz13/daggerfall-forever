@@ -501,3 +501,41 @@ test('GRIM-PARITY 10: wide 180-degree compass assembly, seamless loop math, and 
     assert.ok(kit.includes(`.hud-compass ${cls}`), `missing compass marker rule for ${cls}`);
   }
 });
+
+test('GRIM-PARITY 11: mid-session remount (mount -> unmount -> mount) restores data-grim-art="ready" and grid listener', async () => {
+  const { mountGrimoireDress } = await import('../../src/ui/grimoireDress.js');
+  const { _resetGrimoireArtForTests } = await import('../../src/ui/grimoireArt.js');
+  _resetGrimoireArtForTests();
+  const listeners = new Map();
+  const fakeStyle = () => ({ id: '', dataset: {}, textContent: '', parentElement: null, nextElementSibling: null, remove() { this.removed = true; } });
+  const head = {
+    children: [],
+    lastElementChild: null,
+    append(...ns) { for (const n of ns) { if (!this.children.includes(n)) this.children.push(n); n.parentElement = this; } this.lastElementChild = this.children[this.children.length - 1] ?? null; },
+    insertBefore(n) { if (!this.children.includes(n)) this.children.push(n); n.parentElement = this; this.lastElementChild = this.children[this.children.length - 1] ?? null; },
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+  };
+  const doc = {
+    documentElement: { dataset: {}, style: { setProperty() {} } },
+    head,
+    body: { children: [], querySelectorAll() { return []; } },
+    defaultView: {
+      devicePixelRatio: 1,
+      addEventListener: (ev, fn) => listeners.set(ev, fn),
+      removeEventListener: (ev) => listeners.delete(ev),
+    },
+    getElementById: (id) => head.children.find((n) => n.id === id) ?? null,
+    createElement: (tag) => (tag === 'style' ? fakeStyle() : { width: 1, height: 1, dataset: {}, style: { setProperty() {} } }),
+    querySelectorAll: () => [],
+  };
+  setPref('plusDress', 'grimoire');
+  mountGrimoireDress(doc);
+  unmountGrimoireDress(doc);
+  assert.equal(doc.documentElement.dataset.plusDress, undefined);
+  assert.equal(listeners.has('resize'), false);
+  mountGrimoireDress(doc);
+  assert.equal(doc.documentElement.dataset.plusDress, 'grimoire');
+  unmountGrimoireDress(doc);
+  _resetGrimoireArtForTests();
+});

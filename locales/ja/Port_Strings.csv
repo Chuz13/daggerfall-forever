@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"高"
 menu.settings.preset.low,"低"
 menu.settings.preset.medium,"中"
 menu.settings.preset.name,"画質プリセット"
-menu.settings.preset.note,"描画距離、草、雲、地面の鮮明さ、水、窓、安定した影。"
+menu.settings.preset.note,描画距離、草、雲、水、濡れた地面、照明、影、窓、ポストプロセス。
 menu.settings.preset.ultra,"最高"
 menu.settings.reset,"すべてを初期設定に戻す"
 menu.settings.resetBody,"すべての設定とMODが初期状態に戻ります。インターフェース、文字サイズ、キー割り当ては保持されます。"
@@ -13346,10 +13346,15 @@ grimoire.dial.items,アイテム
 grimoire.dial.map,地図
 grimoire.dial.magic,魔法
 features.fatigueMode.title,疲労・スタミナモデル
-features.fatigueMode.note,戦闘と移動における疲労の挙動を選択します。戦闘スタミナは武器・防御の固定消費、リアルタイム回復、陸上での気絶なしでのサバイバル上限を導入します。クラシック+は従来の0.75倍モデルを維持します。クラシックDFUは元のゲームの消費ルールを復元します。
+features.fatigueMode.note,戦闘と移動における疲労の挙動を選択します。「戦闘スタミナ」は固定の武器・防御コスト、リアルタイム回復、サバイバルによる上限制限、0疲労時の短い「息切れ」ロック（陸上での気絶なし）を導入します。「戦闘スタミナ（ライト）」は消費軽減・回復高速化・非戦闘時ダッシュ無料です。「クラシック+」は以前の緩やかな方式を維持します。「クラシック DFU」は元のルールを復元します。
 features.fatigueMode.classic,クラシック DFU
 features.fatigueMode.classicPlus,クラシック+
 features.fatigueMode.light,戦闘スタミナ（ライト）
 features.fatigueMode.combat,戦闘スタミナ
 combat.stamina.winded,息切れ
 combat.stamina.drained,消耗
+menu.settings.diffPreset.note,戦闘の致死性、地域リスク、脅威スケーリング、戦術的なよろめき、敵編成、敵特性、および疲労・スタミナモデルをまとめて設定します。
+housing.offline.leaveFirst,「プレイヤーの住居（オフライン）」を無効にする前に家から出てください。
+housing.offline.chestsRescuedWagon,自宅の宝箱から {count} 個のアイテムを荷馬車へ安全に移動しました。
+housing.offline.chestsRescuedPack,自宅の宝箱から {count} 個のアイテムを荷物袋へ安全に移動しました。
+starfall.offline.pausedWarning,流れ星が静まり返ります — 「星降り（オフライン）」がオフの間、モーウェンのクエストは一時停止します。

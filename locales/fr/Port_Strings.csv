@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Élevé"
 menu.settings.preset.low,"Bas"
 menu.settings.preset.medium,"Moyen"
 menu.settings.preset.name,"Préréglage de qualité"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Distance d’affichage, herbe, nuages, eau, sol humide, éclairage, ombres, fenêtres et post-traitement."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Tout réinitialiser par défaut"
 menu.settings.resetBody,"Chaque paramètre et chaque mod reviennent à leur valeur par défaut. Votre interface, la taille du texte et les assignations de touches sont conservées."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Objets
 grimoire.dial.map,Carte
 grimoire.dial.magic,Magie
 features.fatigueMode.title,Modèle de fatigue et d’endurance
-features.fatigueMode.note,"Choisissez le comportement de la Fatigue en combat et en déplacement. Endurance de combat ajoute des coûts fixes d’arme et de parade, une régénération en temps réel et des plafonds de survie sans effondrement sur terre. Classique+ conserve l’ancien modèle 0.75x. Classique DFU rétablit les règles d’origine."
+features.fatigueMode.note,"Choisissez le comportement de la Fatigue en combat et en déplacement. Endurance de combat ajoute des coûts fixes d’arme et de parade, une régénération en temps réel, un plafond de réserve de survie et un bref blocage « Essoufflé » à 0 sans effondrement sur terre. Endurance de combat (Légère) réduit les coûts, accélère la régénération et rend le sprint gratuit hors combat. Classique+ conserve l’ancien modèle plus doux. Classique DFU restaure les règles d’origine."
 features.fatigueMode.classic,Classique DFU
 features.fatigueMode.classicPlus,Classique+
 features.fatigueMode.light,Endurance de combat (Légère)
 features.fatigueMode.combat,Endurance de combat
 combat.stamina.winded,Essoufflé
 combat.stamina.drained,Drainé
+menu.settings.diffPreset.note,"Règle ensemble la létalité, le risque régional, l’échelonnement de menace, le chancellement tactique, les groupes ennemis, les traits et le modèle d’endurance."
+housing.offline.leaveFirst,Quittez votre maison avant de désactiver « Logement du joueur (Hors ligne) ».
+housing.offline.chestsRescuedWagon,{count} objet(s) de vos coffres de maison ont été transférés en sécurité dans votre chariot.
+housing.offline.chestsRescuedPack,{count} objet(s) de vos coffres de maison ont été transférés en sécurité dans votre sac.
+starfall.offline.pausedWarning,Les étoiles filantes se taisent — la quête de Morwen est en pause tant que « Chute d’étoile (Hors ligne) » est désactivé.

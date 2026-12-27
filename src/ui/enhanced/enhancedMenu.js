@@ -2402,7 +2402,7 @@ function categoryCard({ pool = portPool(), pause = false } = {}) {
  *  of English words did not know its own note, and the row was the one on the tab no language reached. */
 const PRESET_WORDS = {
   name: () => t('menu.settings.preset.name', 'Quality preset'),
-  note: () => t('menu.settings.preset.note', 'View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows.'),
+  note: () => t('menu.settings.preset.note', 'View distance, grass, clouds, water, wet ground, lighting, shadows, windows, and post-processing.'),
   effect: () => t('menu.settings.preset.effect', 'Steady shadows and the windows change at once; the rest when the world next loads.'),
   custom: () => t('menu.settings.preset.custom', 'Custom'),
 };
@@ -2465,7 +2465,7 @@ export function applyGraphicsPreset(p) {
 
 const DIFF_PRESET_WORDS = {
   name: () => t('menu.settings.diffPreset.name', 'Difficulty preset'),
-  note: () => t('menu.settings.diffPreset.note', 'Sets combat lethality, regional risk, hero threat scaling, tactical stagger, enemy packs and mob traits together.'),
+  note: () => t('menu.settings.diffPreset.note', 'Sets combat lethality, regional risk, hero threat scaling, tactical stagger, enemy packs, mob traits and fatigue & stamina model together.'),
   effect: () => t('menu.settings.diffPreset.effect', 'Applies immediately to newly spawned enemies and encounters.'),
   custom: () => t('menu.settings.preset.custom', 'Custom'),
 };
@@ -4622,12 +4622,13 @@ function overhaulPicture(p, o, inUse) {
   const pack = p.id === 'ui' ? UI_PACKS[o.pack] ?? (grim ? UI_PACKS.grimoire : null) : null;
   if (pack) {
     const img = el('img');
-    img.alt = grim ? t('menu.ovh.packAltDesk', '{look}: the desk', { look: o.name }) : t('menu.ovh.packAlt', '{look}: the inventory', { look: o.name });
+  const altName = o.id === 'dfo-grimoire' ? t('grimoire.overhaul.name', o.name) : o.name;
+  img.alt = grim ? t('menu.ovh.packAltDesk', '{look}: the desk', { look: altName }) : t('menu.ovh.packAlt', '{look}: the inventory', { look: altName });
     img.loading = 'lazy';
     img.src = packUrl(pack, grim ? 'Img/BIOG00I0.IMG.png' : 'Img/INVE00I0.IMG.png');
     pic.append(img);
   } else {
-    const em = el('div', 'look-emblem', o.name);
+    const em = el('div', 'look-emblem', o.id === 'dfo-grimoire' ? t('grimoire.overhaul.name', o.name) : o.name);
     em.append(el('small', null, p.title.replace(/ Overhaul$/, '')));
     pic.append(em);
   }
@@ -4770,25 +4771,27 @@ function overhaulPanel(p) {
   };
   const mid = el('div');
   mid.setAttribute('aria-live', 'polite');
-  mid.append(el('div', 'look-name', o.name), el('div', 'look-by', o.by));
+  const dispName = o.id === 'dfo-grimoire' ? t('grimoire.overhaul.name', o.name) : o.name;
+  const dispBlurb = o.id === 'dfo-grimoire' ? t('grimoire.overhaul.blurb', o.blurb) : o.blurb;
+  mid.append(el('div', 'look-name', dispName), el('div', 'look-by', o.by));
   const dots = el('div', 'look-dots');
   p.options.forEach((x, i) => dots.append(el('span', `look-dot${i === at ? ' at' : ''}${x === cur ? ' on' : ''}`)));
   mid.append(dots);
   nav.append(arrow(-1, '‹', (panel) => t('menu.ovh.previous', 'Previous {panel} look', { panel })), mid, arrow(1, '›', (panel) => t('menu.ovh.next', 'Next {panel} look', { panel })));
-  card.append(nav, el('p', 'look-blurb', o.blurb));
+  card.append(nav, el('p', 'look-blurb', dispBlurb));
   // PLUS2: ENHANCED PLUS'S COLOURS - offered on its own card while it is the look in use (they are its surfaces, and
   // they change at once, no reload). One swatch per stone; the chosen one is pressed.
   // GRIM1: DFO Grimoire is the same enhanced skin, so it offers the same rows (the cursor, the hover card, the
   // controller) - and in place of the stones, its own two: the page the windows are written on and what the front door
   // stands on. Both are worn at once.
   if (p.id === 'ui' && (o.id === 'enhanced-plus' || o.id === 'dfo-grimoire') && o === cur) {
-    const choiceRow = (label, options, now, wear) => {
+    const choiceRow = (label, prefix, options, now, wear) => {
       const row = el('div', 'look-colours');
       row.setAttribute('role', 'group');
       row.setAttribute('aria-label', label);
       row.append(el('span', 'look-colours-label', label));
       for (const [id, name] of Object.entries(options)) {
-        const b = el('button', 'look-colour', name);
+        const b = el('button', 'look-colour', t(`grimoire.opt.${prefix}.${id}`, name));
         b.type = 'button';
         b.setAttribute('aria-pressed', String(id === now));
         b.onclick = (e) => { e.stopPropagation(); wear(id); render(); };
@@ -4797,11 +4800,11 @@ function overhaulPanel(p) {
       return row;
     };
     if (o.id === 'dfo-grimoire') {
-      card.append(choiceRow(t('grimoire.opt.pages', 'Pages'), GRIMOIRE_PAGES, grimoirePages(), (id) => setGrimoirePages(id)));
-      card.append(choiceRow(t('grimoire.opt.backdrop', 'Backdrop'), GRIMOIRE_BACKDROPS, grimoireBackdrop(), (id) => setGrimoireBackdrop(id)));
-      card.append(choiceRow(t('grimoire.opt.vitals', 'Vitals'), GRIMOIRE_VITALS, grimoireVitals(), (id) => setGrimoireVitals(id)));
-      card.append(choiceRow(t('grimoire.opt.spellbook', 'Spellbook'), GRIMOIRE_SPELLBOOKS, grimoireSpellbook(), (id) => setGrimoireSpellbook(id)));   // GRIM3: a player: "(optionally) retain the look of the original GrimoireUI spellbook"
-      card.append(choiceRow(t('grimoire.opt.dial', 'Tab dial'), GRIMOIRE_DIALS, grimoireDial(), (id) => setGrimoireDial(id)));   // DIAL-PACK: Daggerfall's own icons, or the pack's paintings
+      card.append(choiceRow(t('grimoire.opt.pages', 'Pages'), 'pages', GRIMOIRE_PAGES, grimoirePages(), (id) => setGrimoirePages(id)));
+      card.append(choiceRow(t('grimoire.opt.backdrop', 'Backdrop'), 'backdrop', GRIMOIRE_BACKDROPS, grimoireBackdrop(), (id) => setGrimoireBackdrop(id)));
+      card.append(choiceRow(t('grimoire.opt.vitals', 'Vitals'), 'vitals', GRIMOIRE_VITALS, grimoireVitals(), (id) => setGrimoireVitals(id)));
+      card.append(choiceRow(t('grimoire.opt.spellbook', 'Spellbook'), 'spellbook', GRIMOIRE_SPELLBOOKS, grimoireSpellbook(), (id) => setGrimoireSpellbook(id)));   // GRIM3: a player: "(optionally) retain the look of the original GrimoireUI spellbook"
+      card.append(choiceRow(t('grimoire.opt.dial', 'Tab dial'), 'dial', GRIMOIRE_DIALS, grimoireDial(), (id) => setGrimoireDial(id)));   // DIAL-PACK: Daggerfall's own icons, or the pack's paintings
     } else {
     const row = el('div', 'look-colours');
     row.setAttribute('role', 'group');
@@ -4878,7 +4881,7 @@ function overhaulPanel(p) {
   // miss the attached mods; AUDIT VE R10: what stands in a look's way (a loose texture pack, Classic's)
   const reading = p.id === 'texture' && !textureStoreSettled();
   const blocked = o.blocked?.() ?? null;
-  const use = el('button', 'act primary look-use', o === cur ? t('menu.ovh.inUse', 'In use') : t('menu.ovh.use', 'Use {look}', { look: o.name }));
+  const use = el('button', 'act primary look-use', o === cur ? t('menu.ovh.inUse', 'In use') : t('menu.ovh.use', 'Use {look}', { look: dispName }));
   use.type = 'button';
   use.disabled = o === cur || reading || !!blocked;
   use.onclick = () => {

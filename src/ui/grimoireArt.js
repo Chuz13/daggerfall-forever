@@ -809,8 +809,14 @@ export function buildWideCompassLoop(doc, img) {
  *  grid they are drawn on. Resolves to the names laid, or [] where the page has no canvas or a picture would not load
  *  - the flat tones stand then. */
 export function buildGrimoireArt(doc = globalThis.document) {
-  if (_built) return _built;
   const root = doc?.documentElement;
+  if (_built) {
+    if (canCanvas(doc)) layGrimoireGrid(doc);
+    return _built.then((laid) => {
+      if (laid.length && root?.dataset?.plusDress === 'grimoire') root.dataset.grimArt = 'ready';
+      return laid;
+    });
+  }
   if (!canCanvas(doc)) return (_built = Promise.resolve([]));
   layGrimoireGrid(doc);
   _built = (async () => {
@@ -873,7 +879,7 @@ export function buildGrimoireArt(doc = globalThis.document) {
     root.style.setProperty(artVar('compbox'), `url("${grimoireImg('COMPBOX')}")`);
     root.dataset.grimArt = 'ready';
     return laid;
-  })().catch((e) => { console.warn('[grimoire] the dress keeps its flat tones -', e?.message ?? e); return []; });
+  })().catch((e) => { _built = null; console.warn('[grimoire] the dress keeps its flat tones -', e?.message ?? e); return []; });
   return _built;
 }
 /** Tests: forget the cut, so a fresh document cuts again. */

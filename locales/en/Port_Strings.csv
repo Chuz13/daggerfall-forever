@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"High"
 menu.settings.preset.low,"Low"
 menu.settings.preset.medium,"Medium"
 menu.settings.preset.name,"Quality preset"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"View distance, grass, clouds, water, wet ground, lighting, shadows, windows, and post-processing."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Reset everything to defaults"
 menu.settings.resetBody,"Every setting and mod goes back to its default. Your interface, text size and key bindings are kept."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Items
 grimoire.dial.map,Map
 grimoire.dial.magic,Magic
 features.fatigueMode.title,Fatigue & stamina model
-features.fatigueMode.note,"Choose how Fatigue behaves in combat and movement. Combat Stamina adds flat weapon/block costs, real-time regeneration, and survival reserve caps with no dry-land collapse. Classic+ keeps the prior 0.75x exertion model. Classic DFU restores the original game drain rules."
+features.fatigueMode.note,"Choose how Fatigue behaves in combat and movement. Combat Stamina adds flat weapon/block costs, real-time regeneration, survival reserve caps, and a brief Winded lockout at 0 Fatigue with no dry-land collapse. Combat Stamina (Light) uses gentler costs, faster regeneration, and free out-of-combat sprint. Classic+ keeps the prior gentler exertion model. Classic DFU restores the original game drain rules."
 features.fatigueMode.classic,Classic DFU
 features.fatigueMode.classicPlus,Classic+
 features.fatigueMode.light,Combat Stamina (Light)
 features.fatigueMode.combat,Combat Stamina
 combat.stamina.winded,Winded
 combat.stamina.drained,Drained
+menu.settings.diffPreset.note,"Sets combat lethality, regional risk, hero threat scaling, tactical stagger, enemy packs, mob traits and fatigue & stamina model together."
+housing.offline.leaveFirst,Leave your home before disabling Player Housing (Offline).
+housing.offline.chestsRescuedWagon,{count} item(s) from your home chests were moved safely to your wagon.
+housing.offline.chestsRescuedPack,{count} item(s) from your home chests were moved safely to your pack.
+starfall.offline.pausedWarning,The fallen stars grow silent — Morwen's questline pauses while Starfall (Offline) is Off.

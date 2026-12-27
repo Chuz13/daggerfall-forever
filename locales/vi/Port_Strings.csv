@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"High"
 menu.settings.preset.low,"Low"
 menu.settings.preset.medium,"Medium"
 menu.settings.preset.name,"Quality preset"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Tầm nhìn, cỏ, mây, nước, mặt đất ướt, ánh sáng, đổ bóng, cửa sổ và hậu kỳ."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Reset everything to defaults"
 menu.settings.resetBody,"Every setting and mod goes back to its default. Your interface, text size and key bindings are kept."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Vật phẩm
 grimoire.dial.map,Bản đồ
 grimoire.dial.magic,Phép thuật
 features.fatigueMode.title,Mô hình mệt mỏi & thể lực
-features.fatigueMode.note,"Chọn cách Mệt mỏi hoạt động khi chiến đấu và di chuyển. Thể lực chiến đấu thêm chi phí vũ khí/đỡ cố định, hồi phục thời gian thực và giới hạn dự trữ sinh tồn không gục ngã trên cạn. Cổ điển+ giữ mô hình 0.75x trước đây. Cổ điển DFU khôi phục luật gốc."
+features.fatigueMode.note,"Chọn cách Thể lực hoạt động trong chiến đấu và di chuyển. Thể lực chiến đấu thêm chi phí vũ khí và đỡ đòn cố định, hồi phục thời gian thực, giới hạn dự trữ sinh tồn và khóa ngắn «Hụt hơi» ở mức 0 mà không ngất trên cạn. Thể lực chiến đấu (Nhẹ) giảm chi phí, hồi nhanh hơn và chạy nước rút ngoài giao tranh miễn phí. Cổ điển+ giữ mô hình nhẹ hơn trước đó. Cổ điển DFU khôi phục luật gốc."
 features.fatigueMode.classic,Cổ điển DFU
 features.fatigueMode.classicPlus,Cổ điển+
 features.fatigueMode.light,Thể lực chiến đấu (Nhẹ)
 features.fatigueMode.combat,Thể lực chiến đấu
 combat.stamina.winded,Hụt hơi
 combat.stamina.drained,Cạn kiệt
+menu.settings.diffPreset.note,"Thiết lập đồng thời độ sát thương, rủi ro khu vực, co giãn mối đe dọa, choáng chiến thuật, nhóm kẻ địch, đặc tính quái và mô hình thể lực."
+housing.offline.leaveFirst,Hãy rời khỏi nhà trước khi tắt «Nhà của người chơi (Ngoại tuyến)».
+housing.offline.chestsRescuedWagon,{count} vật phẩm từ rương trong nhà đã được chuyển an toàn sang xe ngựa của bạn.
+housing.offline.chestsRescuedPack,{count} vật phẩm từ rương trong nhà đã được chuyển an toàn vào ba lô của bạn.
+starfall.offline.pausedWarning,Những ngôi sao rơi dần im lặng — chuỗi nhiệm vụ của Morwen tạm dừng khi «Sao Rơi (Ngoại tuyến)» đang tắt.

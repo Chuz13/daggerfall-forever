@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Korkea"
 menu.settings.preset.low,"Matala"
 menu.settings.preset.medium,"Keskitaso"
 menu.settings.preset.name,"Laatuesiasetus"
-menu.settings.preset.note,"Näkyvyysetäisyys, ruoho, pilvet, maan terävyys, vesi, ikkunat ja vakaat varjot."
+menu.settings.preset.note,"Näköetäisyys, ruoho, pilvet, vesi, märkä maa, valaistus, varjot, ikkunat ja jälkikäsittely."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Palauta kaikki oletuksiin"
 menu.settings.resetBody,"Jokainen asetus ja modi palaa oletukseensa. Käyttöliittymäsi, tekstikokosi ja näppäinasettelusi säilyvät."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Esineet
 grimoire.dial.map,Kartta
 grimoire.dial.magic,Taikuus
 features.fatigueMode.title,Väsymys- ja kestävyysmalli
-features.fatigueMode.note,"Valitse, miten Väsymys toimii taistelussa ja liikkumisessa. Taistelukestävyys lisää kiinteät ase- ja torjuntakustannukset, reaaliaikaisen palautumisen ja selviytymisen vararajaukset ilman maalla pyörtymistä. Klassinen+ säilyttää aiemman 0.75x-mallin. Klassinen DFU palauttaa alkuperäiset säännöt."
+features.fatigueMode.note,"Valitse uupumuksen toiminta taistelussa ja liikkeessä. Taistelukestävyys tuo kiinteät isku- ja torjuntakulut, reaaliaikaisen palautumisen, selviytymisen varantokaton ja lyhyen ”Hengästynyt”-tauon nollassa ilman maalla luhistumista. Taistelukestävyys (Kevyt) alentaa kuluja, nopeuttaa palautumista ja tekee juoksusta ilmaista taistelun ulkopuolella. Klassinen+ säilyttää aiemman kevyemmän mallin. Klassinen DFU palauttaa alkuperäiset säännöt."
 features.fatigueMode.classic,Klassinen DFU
 features.fatigueMode.classicPlus,Klassinen+
 features.fatigueMode.light,Taistelukestävyys (Kevyt)
 features.fatigueMode.combat,Taistelukestävyys
 combat.stamina.winded,Hengästynyt
 combat.stamina.drained,Imetty
+menu.settings.diffPreset.note,"Asettaa yhdessä taistelun tappavuuden, alueellisen riskin, uhan skaalauksen, taktisen horjutuksen, vihollisryhmät, ominaisuudet sekä uupumus- ja kestävyysmallin."
+housing.offline.leaveFirst,Poistu kodistasi ennen kuin poistat käytöstä asetuksen ”Pelaajan asunto (Offline)”.
+housing.offline.chestsRescuedWagon,{count} esine(ttä) kotisi arkuista siirrettiin turvallisesti vaunuihisi.
+housing.offline.chestsRescuedPack,{count} esine(ttä) kotisi arkuista siirrettiin turvallisesti reppuusi.
+starfall.offline.pausedWarning,"Pudonneet tähdet hiljenevät — Morwenin tehtäväsarja keskeytyy, kun ”Tähdenlento (Offline)” on poissa päältä."

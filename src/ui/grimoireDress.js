@@ -37,6 +37,7 @@ import { tierMarkCss } from './lootTierMarks.js';   // LOOT-MARKS: the quick loo
 import { buildGrimoireArt, ensureGrimoirePackArt, unlayGrimoireGrid, grimoireFontUrl, grimoireImg, artVar, FRAME_ART, nativeSize, BOOK_SLICE, PLATE_SLICE,
   VIAL_CUT, DIAL_ICONS, dialIconSize, dialArtName, grimoireDeskUrl } from './grimoireArt.js';
 import { getPref, setPref } from '../systems/uiPrefs.js';
+import { t } from '../systems/textManager.js';
 import { pageParam } from '../systems/pageQuery.js';
 
 export const GRIMOIRE_DRESS = 'grimoire';
@@ -556,7 +557,10 @@ export function markGrimoireSpellbook(root) {
   for (const w of wins) {
     if (w.querySelector(':scope > .grim-sbarrow')) continue;
     const doc = w.ownerDocument;
-    for (const [dir, label] of [['up', 'Scroll the spells up'], ['down', 'Scroll the spells down']]) {
+    for (const [dir, label] of [
+      ['up', t('grimoire.spellbook.scrollUp', 'Scroll the spells up')],
+      ['down', t('grimoire.spellbook.scrollDown', 'Scroll the spells down')],
+    ]) {
       const b = doc.createElement('button');
       b.type = 'button'; b.className = `grim-sbarrow ${dir}`; b.setAttribute('aria-label', label); b.textContent = label;
       b.onclick = (e) => {
@@ -2532,7 +2536,7 @@ const readable = (style) => {
 const TEXT_FONT_ID = 'dfo-text-font';
 const LIVE_HUD_SKIP = '.hud, #enhanced-hitnums, .dfnames, .wplaque, #fps-counter, .hudmid, .hudstatus, .etl-layer, .pickfeed, .lootbanner-stack, .qtrack, .qherald-live, .wb-boss-bar, .dfnaval-hud, .sg-hud, .dftouch-layer, #hud-layout-handles, .notice-stack, .inv-tip.hud-tip, .hb, .hb-droplayer, #travel-view, #c';
 const GRIM_ROOT_ATTRS = ['plusDress', 'grimPages', 'grimBackdrop', 'grimVitals', 'grimSpellbook', 'grimDial', 'grimDialArt', 'grimDialFace', 'grimArt', 'grimGp', 'grimGrid'];
-const GRIM_NODE_ATTRS = ['data-grim', 'data-grim-on', 'data-grim-desk', 'data-grim-exit', 'data-grim-cancel', 'data-grim-unroll'];
+const GRIM_NODE_ATTRS = ['data-grim', 'data-grim-on', 'data-grim-desk', 'data-grim-exit', 'data-grim-cancel', 'data-grim-unroll', 'data-grim-book'];
 
 function fnv1aHash(str) {
   let h = 0x811c9dc5;
@@ -2581,10 +2585,11 @@ export function mountGrimoireDress(doc = globalThis.document) {
     const dynEls = [];
     let coreChanged = false;
     // INK-VARS: every sheet's own colours learned first, so a var one sheet defines and another names is read
+    const varsEmpty = SHEET_VARS.size === 0;
     for (const s of styles) {
       const txt = readable(s);
       const hash = fnv1aHash(txt);
-      if (_said.get(s)?.hash !== hash) learnSheetVars(txt);
+      if (varsEmpty || _said.get(s)?.hash !== hash) learnSheetVars(txt);
     }
     for (const s of styles) {
       const txt = readable(s);

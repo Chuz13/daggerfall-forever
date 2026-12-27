@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Alta"
 menu.settings.preset.low,"Baixa"
 menu.settings.preset.medium,"Média"
 menu.settings.preset.name,"Predefinição de qualidade"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Distância de visão, grama, nuvens, água, solo molhado, iluminação, sombras, janelas e pós-processamento."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Redefinir tudo para o padrão"
 menu.settings.resetBody,"Todas as opções e mods voltam ao padrão. Sua interface, tamanho de texto e teclas são mantidos."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Itens
 grimoire.dial.map,Mapa
 grimoire.dial.magic,Magia
 features.fatigueMode.title,Modelo de fadiga e vigor
-features.fatigueMode.note,"Escolha como a Fadiga se comporta em combate e movimento. Vigor de Combate adiciona custos fixos de arma e bloqueio, regeneração em tempo real e limites de reserva de sobrevivência sem colapso em terra. Clássico+ mantém o modelo anterior de 0.75x. Clássico DFU restaura as regras originais."
+features.fatigueMode.note,"Escolha como a Fadiga funciona em combate e movimento. Vigor de combate adiciona custos fixos de arma e bloqueio, regeneração em tempo real, teto de reserva de sobrevivência e um breve bloqueio “Sem fôlego” em 0 sem colapso em terra firme. Vigor de combate (Leve) usa custos menores, regeneração mais rápida e corrida livre fora de combate. Clássico+ mantém o modelo anterior mais suave. Clássico DFU restaura as regras originais."
 features.fatigueMode.classic,Clássico DFU
 features.fatigueMode.classicPlus,Clássico+
 features.fatigueMode.light,Vigor de Combate (Leve)
 features.fatigueMode.combat,Vigor de Combate
 combat.stamina.winded,Sem fôlego
 combat.stamina.drained,Drenado
+menu.settings.diffPreset.note,"Define juntos letalidade, risco regional, escala de ameaça, atordoamento tático, grupos inimigos, traços e o modelo de fadiga e vigor."
+housing.offline.leaveFirst,Saia de casa antes de desativar “Habitação do jogador (Offline)”.
+housing.offline.chestsRescuedWagon,{count} item(ns) dos baús da sua casa foram movidos com segurança para a carroça.
+housing.offline.chestsRescuedPack,{count} item(ns) dos baús da sua casa foram movidos com segurança para a mochila.
+starfall.offline.pausedWarning,As estrelas caídas silenciam — a missão de Morwen pausa enquanto “Queda Estelar (Offline)” estiver desligado.

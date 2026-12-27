@@ -12371,7 +12371,9 @@ export async function bootWorld(canvas, renderer, params, status) {
         }
         const res = rescueOfflineHomeChests(playerEntity);
         if (res.rescuedCount > 0) {
-          townTalk?.say?.(t('housing.offline.chestsRescued', '{count} item(s) from your home chests were moved safely to your {dest}.', { count: res.rescuedCount, dest: res.toWagon ? 'wagon' : 'pack' }));
+          townTalk?.say?.(res.toWagon
+            ? t('housing.offline.chestsRescuedWagon', '{count} item(s) from your home chests were moved safely to your wagon.', { count: res.rescuedCount })
+            : t('housing.offline.chestsRescuedPack', '{count} item(s) from your home chests were moved safely to your pack.', { count: res.rescuedCount }));
         }
       }
       try { refreshHomeLooks(); } catch { /* safe */ }

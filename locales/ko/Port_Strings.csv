@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"높음"
 menu.settings.preset.low,"낮음"
 menu.settings.preset.medium,"중간"
 menu.settings.preset.name,"품질 프리셋"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"시야 거리, 풀, 구름, 물, 젖은 땅, 조명, 그림자, 창문 및 후처리 효과."
 menu.settings.preset.ultra,"최상"
 menu.settings.reset,"모두 기본값으로 초기화"
 menu.settings.resetBody,"모든 설정과 모드가 기본값으로 돌아갑니다. 인터페이스, 글자 크기, 키 설정은 유지됩니다."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,아이템
 grimoire.dial.map,지도
 grimoire.dial.magic,마법
 features.fatigueMode.title,피로도 및 스태미나 모델
-features.fatigueMode.note,"전투와 이동 시 피로도 작동 방식을 선택합니다. 전투 스태미나는 고정 무기/방어 비용, 실시간 재생, 육지 기절 없는 생존 최대치 제한을 추가합니다. 클래식+는 기존 0.75배 모델을 유지합니다. 클래식 DFU는 원작 게임의 소모 규칙을 복원합니다."
+features.fatigueMode.note,"전투와 이동에서 피로도의 동작을 선택합니다. 전투 스태미나는 고정 무기·막기 소모, 실시간 회복, 생존 상한 제한, 0 피로 시 육지 기절 대신 짧은 «숨참» 잠금을 적용합니다. 전투 스태미나(라이트)는 소모 완화, 빠른 회복, 비전투 질주 무료입니다. 클래식+는 이전의 완화된 방식을 유지합니다. 클래식 DFU는 원래 규칙을 복원합니다."
 features.fatigueMode.classic,클래식 DFU
 features.fatigueMode.classicPlus,클래식+
 features.fatigueMode.light,전투 스태미나 (가벼움)
 features.fatigueMode.combat,전투 스태미나
 combat.stamina.winded,숨참
 combat.stamina.drained,흡수됨
+menu.settings.diffPreset.note,"전투 치명성, 지역 위험도, 위협 스케일링, 전술적 경직, 적 편성, 몬스터 특성, 피로 및 스태미나 모델을 함께 설정합니다."
+housing.offline.leaveFirst,「플레이어 주택(오프라인)」을 끄기 전에 집 밖으로 나가세요.
+housing.offline.chestsRescuedWagon,집 상자에 있던 아이템 {count}개를 마차로 안전하게 옮겼습니다.
+housing.offline.chestsRescuedPack,집 상자에 있던 아이템 {count}개를 배낭으로 안전하게 옮겼습니다.
+starfall.offline.pausedWarning,떨어진 별들이 침묵합니다 — 「별떨어짐(오프라인)」이 꺼져 있는 동안 모르웬의 퀘스트가 일시 정지됩니다.

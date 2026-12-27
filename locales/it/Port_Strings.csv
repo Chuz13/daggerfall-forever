@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Alta"
 menu.settings.preset.low,"Bassa"
 menu.settings.preset.medium,"Media"
 menu.settings.preset.name,"Preimpostazione qualità"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Distanza visiva, erba, nuvole, acqua, terreno bagnato, illuminazione, ombre, finestre e post-elaborazione."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Ripristina tutto ai valori predefiniti"
 menu.settings.resetBody,"Ogni impostazione e mod torna al suo valore predefinito. Interfaccia, dimensione del testo e assegnazioni dei tasti restano."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Oggetti
 grimoire.dial.map,Mappa
 grimoire.dial.magic,Magia
 features.fatigueMode.title,Modello di fatica e vigore
-features.fatigueMode.note,"Scegli come si comporta la Fatica in combattimento e movimento. Vigore di combattimento aggiunge costi fissi per armi e parate, rigenerazione in tempo reale e limiti di riserva di sopravvivenza senza collasso a terra. Classico+ mantiene il precedente modello 0.75x. Classico DFU ripristina le regole originali."
+features.fatigueMode.note,"Scegli come funziona la Fatica in combattimento e movimento. Vigore di combattimento aggiunge costi fissi per armi e parate, rigenerazione in tempo reale, tetto riserva di sopravvivenza e un breve blocco «Senza fiato» a 0 senza collasso a terra. Vigore di combattimento (Leggero) riduce i costi, accelera la rigenerazione e rende gratuito lo scatto fuori dal combattimento. Classico+ mantiene il modello più morbido precedente. Classico DFU ripristina le regole originali."
 features.fatigueMode.classic,Classico DFU
 features.fatigueMode.classicPlus,Classico+
 features.fatigueMode.light,Vigore di combattimento (Leggero)
 features.fatigueMode.combat,Vigore di combattimento
 combat.stamina.winded,Senza fiato
 combat.stamina.drained,Prosciugato
+menu.settings.diffPreset.note,"Imposta insieme letalità, rischio regionale, scalatura della minaccia, barcollamento tattico, gruppi nemici, tratti e modello di fatica e vigore."
+housing.offline.leaveFirst,Esci dalla tua casa prima di disattivare «Abitazioni giocatore (Offline)».
+housing.offline.chestsRescuedWagon,{count} oggetto/i dai forzieri di casa sono stati spostati al sicuro sul tuo carro.
+housing.offline.chestsRescuedPack,{count} oggetto/i dai forzieri di casa sono stati spostati al sicuro nel tuo zaino.
+starfall.offline.pausedWarning,Le stelle cadute tacciono — la missione di Morwen resta in pausa finché «Pioggia di stelle (Offline)» è disattivata.

@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Wysoka"
 menu.settings.preset.low,"Niska"
 menu.settings.preset.medium,"Średnia"
 menu.settings.preset.name,"Ustawienie jakości"
-menu.settings.preset.note,"Zasięg widoku, trawa, chmury, ostrość terenu, woda, okna i stabilne cienie."
+menu.settings.preset.note,"Zasięg widzenia, trawa, chmury, woda, mokra ziemia, oświetlenie, cienie, okna i efekty końcowe."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Przywróć wszystko do domyślnych"
 menu.settings.resetBody,"Każde ustawienie i mod wraca do wartości domyślnej. Interfejs, rozmiar tekstu i przypisania klawiszy zostają."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Przedmioty
 grimoire.dial.map,Mapa
 grimoire.dial.magic,Magia
 features.fatigueMode.title,Model zmęczenia i wytrzymałości
-features.fatigueMode.note,"Wybierz zachowanie Zmęczenia w walce i ruchu. Wytrzymałość bojowa dodaje stałe koszty broni i bloku, regenerację w czasie rzeczywistym oraz limity rezerwy przetrwania bez omdlenia na lądzie. Klasyczny+ zachowuje poprzedni model 0.75x. Klasyczny DFU przywraca oryginalne zasady."
+features.fatigueMode.note,"Wybierz działanie Zmęczenia w walce i ruchu. Wytrzymałość bojowa wprowadza stałe koszty ciosów i bloku, regenerację w czasie rzeczywistym, limit rezerwy przetrwania i krótką blokadę „Zadyszka” przy 0 bez omdlenia na lądzie. Wytrzymałość bojowa (Lekka) zmniejsza koszty, przyspiesza regenerację i znosi koszt sprintu poza walką. Klasyczny+ zachowuje wcześniejszy łagodniejszy model. Klasyczny DFU przywraca oryginalne zasady."
 features.fatigueMode.classic,Klasyczny DFU
 features.fatigueMode.classicPlus,Klasyczny+
 features.fatigueMode.light,Wytrzymałość bojowa (Lekka)
 features.fatigueMode.combat,Wytrzymałość bojowa
 combat.stamina.winded,Zadyszany
 combat.stamina.drained,Wyczerpany
+menu.settings.diffPreset.note,"Ustawia razem śmiertelność walki, ryzyko regionu, skalowanie zagrożenia, taktyczne zachwianie, grupy wrogów, cechy oraz model zmęczenia i wytrzymałości."
+housing.offline.leaveFirst,"Opuść dom, zanim wyłączysz „Domostwa gracza (Offline)”."
+housing.offline.chestsRescuedWagon,{count} przedmiot(ów) z domowych skrzyń zostało bezpiecznie przeniesionych do twojego wozu.
+housing.offline.chestsRescuedPack,{count} przedmiot(ów) z domowych skrzyń zostało bezpiecznie przeniesionych do twojego plecaka.
+starfall.offline.pausedWarning,"Spadłe gwiazdy milkną — wątek Morwen jest wstrzymany, dopóki „Upadek gwiazd (Offline)” jest wyłączony."

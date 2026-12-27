@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Hög"
 menu.settings.preset.low,"Låg"
 menu.settings.preset.medium,"Medel"
 menu.settings.preset.name,"Kvalitetsförval"
-menu.settings.preset.note,"Siktavstånd, gräs, moln, markskärpa, vatten, fönster och stabila skuggor."
+menu.settings.preset.note,"Siktavstånd, gräs, moln, vatten, våt mark, belysning, skuggor, fönster och efterbehandling."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Återställ allt till standard"
 menu.settings.resetBody,"Varje inställning och modd återgår till sin standard. Ditt gränssnitt, din textstorlek och dina tangentbindningar behålls."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Föremål
 grimoire.dial.map,Karta
 grimoire.dial.magic,Magi
 features.fatigueMode.title,Trötthets- och uthållighetsmodell
-features.fatigueMode.note,"Välj hur Trötthet fungerar i strid och rörelse. Stridsuthållighet ger fasta vapen- och blockkostnader, realtidsregenerering och överlevnadsgränser utan kollaps på land. Klassisk+ behåller den tidigare 0.75x-modellen. Klassisk DFU återställer de ursprungliga reglerna."
+features.fatigueMode.note,"Välj hur Utmattning fungerar i strid och rörelse. Stridsuthållighet lägger till fasta slag- och blockkostnader, realtidsåterhämtning, överlevnadstak och en kort ”Andfådd”-spärr vid 0 utan kollaps på land. Stridsuthållighet (Lätt) ger lägre kostnader, snabbare återhämtning och gratis sprint utanför strid. Klassisk+ behåller den tidigare mildare modellen. Klassisk DFU återställer originalreglerna."
 features.fatigueMode.classic,Klassisk DFU
 features.fatigueMode.classicPlus,Klassisk+
 features.fatigueMode.light,Stridsuthållighet (Lätt)
 features.fatigueMode.combat,Stridsuthållighet
 combat.stamina.winded,Andfådd
 combat.stamina.drained,Tömd
+menu.settings.diffPreset.note,"Ställer in dödlighet, regional risk, hotskalning, taktisk vackling, fiendegrupper, egenskaper samt utmattnings- och uthållighetsmodell tillsammans."
+housing.offline.leaveFirst,Lämna ditt hem innan du stänger av ”Spelarbostäder (Offline)”.
+housing.offline.chestsRescuedWagon,{count} föremål från dina hemmakistor flyttades säkert till din vagn.
+housing.offline.chestsRescuedPack,{count} föremål från dina hemmakistor flyttades säkert till din packning.
+starfall.offline.pausedWarning,De fallna stjärnorna tystnar — Morwens uppdrag pausas medan ”Stjärnfall (Offline)” är avstängt.

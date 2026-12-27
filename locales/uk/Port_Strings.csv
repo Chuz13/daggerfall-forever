@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"High"
 menu.settings.preset.low,"Low"
 menu.settings.preset.medium,"Medium"
 menu.settings.preset.name,"Quality preset"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Дальність видимості, трава, хмари, вода, мокра земля, освітлення, тіні, вікна та постобробка."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Reset everything to defaults"
 menu.settings.resetBody,"Every setting and mod goes back to its default. Your interface, text size and key bindings are kept."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Предмети
 grimoire.dial.map,Мапа
 grimoire.dial.magic,Магія
 features.fatigueMode.title,Модель утоми та витривалості
-features.fatigueMode.note,"Оберіть поведінку Утоми в бою та русі. Бойова витривалість додає фіксовану ціну ударів і блоку, відновлення в реальному часі та ліміт запасу від виживання без непритомності на суші. Класика+ зберігає попередню модель 0.75x. Класика DFU повертає вихідні правила."
+features.fatigueMode.note,"Оберіть поведінку Утоми в бою та русі. «Бойова витривалість» додає фіксовану ціну ударів і блоку, відновлення в реальному часі, ліміт запасу від виживання та коротку «Задишку» при нулі без зомління на суші. «Бойова витривалість (Легка)» зменшує витрати, прискорює відновлення і робить спринт поза боєм безкоштовним. «Класика+» зберігає попередню м’якшу модель. «Класика DFU» повертає початкові правила."
 features.fatigueMode.classic,Класика DFU
 features.fatigueMode.classicPlus,Класика+
 features.fatigueMode.light,Бойова витривалість (Легка)
 features.fatigueMode.combat,Бойова витривалість
 combat.stamina.winded,Задишка
 combat.stamina.drained,Виснажений
+menu.settings.diffPreset.note,"Одночасно задає смертоносність бою, регіональний ризик, зростання загрози, тактичне приголомшення, загони ворогів, риси монстрів і модель утоми та витривалості."
+housing.offline.leaveFirst,"Покиньте дім, перш ніж вимикати «Житло гравця (офлайн)»."
+housing.offline.chestsRescuedWagon,Із домашніх скринь у віз безпечно перенесено предметів: {count}.
+housing.offline.chestsRescuedPack,Із домашніх скринь у наплічник безпечно перенесено предметів: {count}.
+starfall.offline.pausedWarning,"Падучі зорі замовкають — сюжетна лінія Морвен призупиняється, доки «Зорепад (офлайн)» вимкнено."

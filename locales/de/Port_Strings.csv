@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Hoch"
 menu.settings.preset.low,"Niedrig"
 menu.settings.preset.medium,"Mittel"
 menu.settings.preset.name,"Qualitätsvoreinstellung"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Sichtweite, Gras, Wolken, Wasser, nasser Boden, Beleuchtung, Schatten, Fenster und Nachbearbeitung."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Alles auf Standard zurücksetzen"
 menu.settings.resetBody,"Jede Einstellung und jeder Mod wird auf den Standard zurückgesetzt. Deine Oberfläche, Textgröße und Tastenbelegung bleiben erhalten."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Gegenstände
 grimoire.dial.map,Karte
 grimoire.dial.magic,Magie
 features.fatigueMode.title,Erschöpfungs- & Ausdauermodell
-features.fatigueMode.note,"Wählt, wie sich Erschöpfung im Kampf und bei Bewegung verhält. Kampfausdauer ergänzt feste Waffen- und Blockkosten, Echtzeit-Regeneration und Überlebens-Reservegrenzen ohne Zusammenbruch an Land. Klassisch+ behält das bisherige 0.75x-Modell bei. Klassisch DFU stellt die ursprünglichen Regeln wieder her."
+features.fatigueMode.note,"Wählt das Verhalten der Ausdauer in Kampf und Bewegung. „Kampfausdauer“ fügt feste Angriffs- und Blockkosten, Echtzeitregeneration, Überlebens-Reserveschwellen und eine kurze Sperre „Außer Atem“ bei 0 ohne Zusammenbruch an Land hinzu. „Kampfausdauer (Leicht)“ senkt Kosten, beschleunigt die Regeneration und erlaubt freies Sprinten außerhalb des Kampfes. „Klassik+“ bewahrt das frühere mildere Modell. „Klassik DFU“ stellt die ursprünglichen Regeln wieder her."
 features.fatigueMode.classic,Klassisch DFU
 features.fatigueMode.classicPlus,Klassisch+
 features.fatigueMode.light,Kampfausdauer (Leicht)
 features.fatigueMode.combat,Kampfausdauer
 combat.stamina.winded,Außer Atem
 combat.stamina.drained,Entzogen
+menu.settings.diffPreset.note,"Legt Kampftödlichkeit, regionales Risiko, Bedrohungsskalierung, taktisches Taumeln, Gegnergruppen, Kreatureneigenschaften sowie das Ausdauer- und Erschöpfungsmodell gemeinsam fest."
+housing.offline.leaveFirst,"Verlasst Euer Haus, bevor Ihr „Spielerbehausung (Offline)“ deaktiviert."
+housing.offline.chestsRescuedWagon,{count} Gegenstand/Gegenstände aus Euren Haustruhen wurden sicher in Euren Wagen gebracht.
+housing.offline.chestsRescuedPack,{count} Gegenstand/Gegenstände aus Euren Haustruhen wurden sicher in Euren Rucksack gebracht.
+starfall.offline.pausedWarning,"Die gefallenen Sterne verstummen — Morwens Questreihe pausiert, solange „Sternenfall (Offline)“ ausgeschaltet ist."

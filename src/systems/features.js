@@ -1219,7 +1219,7 @@ export const FEATURES = Object.freeze([
     id: 'fatigue-mode',
     group: 'combat',
     get title() { return t('features.fatigueMode.title', 'Fatigue & stamina model'); },
-    get note() { return t('features.fatigueMode.note', 'Choose how Fatigue behaves in combat and movement. Combat Stamina adds flat weapon/block costs, real-time regeneration, and survival reserve caps with no dry-land collapse. Classic+ keeps the prior 0.75x exertion model. Classic DFU restores the original game drain rules.'); },
+    get note() { return t('features.fatigueMode.note', 'Choose how Fatigue behaves in combat and movement. Combat Stamina adds flat weapon/block costs, real-time regeneration, survival reserve caps, and a brief Winded lockout at 0 Fatigue with no dry-land collapse. Combat Stamina (Light) uses gentler costs, faster regeneration, and free out-of-combat sprint. Classic+ keeps the prior gentler exertion model. Classic DFU restores the original game drain rules.'); },
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced', 'classic']),
     control: Object.freeze({

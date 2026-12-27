@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Ridicată"
 menu.settings.preset.low,"Scăzută"
 menu.settings.preset.medium,"Medie"
 menu.settings.preset.name,"Presetare de calitate"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Distanță de vizualizare, iarbă, nori, apă, sol umed, iluminare, umbre, ferestre și post-procesare."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Resetează totul la valorile implicite"
 menu.settings.resetBody,"Fiecare setare și mod revine la valoarea implicită. Interfața, mărimea textului și tastele tale se păstrează."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Obiecte
 grimoire.dial.map,Hartă
 grimoire.dial.magic,Magie
 features.fatigueMode.title,Model de oboseală și rezistență
-features.fatigueMode.note,"Alege cum se comportă Oboseala în luptă și mișcare. Rezistența de luptă adaugă costuri fixe pentru arme și blocaj, regenerare în timp real și limite de rezervă pentru supraviețuire fără leșin pe uscat. Clasic+ păstrează modelul anterior 0.75x. Clasic DFU readuce regulile originale."
+features.fatigueMode.note,"Alegeți cum se comportă Oboseala în luptă și mișcare. Rezistența de luptă adaugă costuri fixe pentru arme și blocare, regenerare în timp real, plafon de rezervă de supraviețuire și un scurt blocaj „Întretăiat” la 0 fără leșin pe uscat. Rezistența de luptă (Ușoară) are costuri mai mici, regenerare mai rapidă și alergare gratuită în afara luptei. Clasic+ păstrează modelul anterior mai blând. Clasic DFU readuce regulile originale."
 features.fatigueMode.classic,Clasic DFU
 features.fatigueMode.classicPlus,Clasic+
 features.fatigueMode.light,Rezistență de luptă (Ușoară)
 features.fatigueMode.combat,Rezistență de luptă
 combat.stamina.winded,Răsuflare tăiată
 combat.stamina.drained,Secătuit
+menu.settings.diffPreset.note,"Setează împreună letalitatea, riscul regional, scalarea amenințării, dezechilibrul tactic, grupurile inamice, trăsăturile și modelul de oboseală și rezistență."
+housing.offline.leaveFirst,Părăsiți locuința înainte de a dezactiva „Locuințe ale jucătorului (Offline)”.
+housing.offline.chestsRescuedWagon,{count} obiect(e) din cuferele casei au fost mutate în siguranță în căruța dvs.
+housing.offline.chestsRescuedPack,{count} obiect(e) din cuferele casei au fost mutate în siguranță în rucsacul dvs.
+starfall.offline.pausedWarning,Stelele căzute amuțesc — povestea lui Morwen se oprește cât timp „Cădere de stele (Offline)” este dezactivat.

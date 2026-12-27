@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Vysoká"
 menu.settings.preset.low,"Nízká"
 menu.settings.preset.medium,"Střední"
 menu.settings.preset.name,"Předvolba kvality"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Dohled, tráva, mraky, voda, mokrá půda, osvětlení, stíny, okna a postprocessing."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Obnovit vše na výchozí"
 menu.settings.resetBody,"Každé nastavení a mód se vrátí na výchozí hodnotu. Tvé rozhraní, velikost textu a přiřazení kláves zůstanou."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Předměty
 grimoire.dial.map,Mapa
 grimoire.dial.magic,Magie
 features.fatigueMode.title,Model únavy a výdrže
-features.fatigueMode.note,"Zvolte, jak se Únava chová v boji a při pohybu. Bojová výdrž přidává pevnou cenu úderů a blokování, regeneraci v reálném čase a rezervní limit přežití bez kolapsu na souši. Klasický+ zachovává předchozí model s 0.75x zátěží. Klasický DFU obnovuje původní pravidla."
+features.fatigueMode.note,"Vyberte chování Únavy v boji a při pohybu. „Bojová výdrž“ přidává pevné ceny úderů a bloku, obnovu v reálném čase, strop rezervy z přežití a krátké zadýchání při 0 únavy bez kolapsu na souši. „Bojová výdrž (Lehká)“ má nižší ceny, rychlejší obnovu a sprint mimo boj zdarma. „Klasika+“ zachovává dřívější mírnější model. „Klasika DFU“ obnoví původní pravidla."
 features.fatigueMode.classic,Klasický DFU
 features.fatigueMode.classicPlus,Klasický+
 features.fatigueMode.light,Bojová výdrž (Lehká)
 features.fatigueMode.combat,Bojová výdrž
 combat.stamina.winded,Zadýchaný
 combat.stamina.drained,Vyčerpaný
+menu.settings.diffPreset.note,"Nastaví společně smrtelnost boje, regionální riziko, škálování hrozby, taktické omráčení, skupiny nepřátel, vlastnosti mobů i model únavy a výdrže."
+housing.offline.leaveFirst,"Opusťte svůj dům, než vypnete „Bydlení hráče (Offline)“."
+housing.offline.chestsRescuedWagon,{count} předmět(ů) z domácích truhel bylo bezpečně přesunuto do vašeho vozu.
+housing.offline.chestsRescuedPack,{count} předmět(ů) z domácích truhel bylo bezpečně přesunuto do vašeho batohu.
+starfall.offline.pausedWarning,"Padlé hvězdy utichají — Morwenina dějová linie je pozastavena, dokud je „Pád hvězd (Offline)“ vypnutý."

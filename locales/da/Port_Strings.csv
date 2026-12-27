@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Høj"
 menu.settings.preset.low,"Lav"
 menu.settings.preset.medium,"Mellem"
 menu.settings.preset.name,"Kvalitetsforvalg"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Synsvidde, græs, skyer, vand, våd jord, belysning, skygger, vinduer og efterbehandling."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Nulstil alt til standard"
 menu.settings.resetBody,"Alle indstillinger og mods går tilbage til standard. Din brugerflade, tekststørrelse og tastetildelinger bevares."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Genstande
 grimoire.dial.map,Kort
 grimoire.dial.magic,Magi
 features.fatigueMode.title,Trætheds- og udholdenhedsmodel
-features.fatigueMode.note,"Vælg hvordan Træthed fungerer i kamp og bevægelse. Kampudholdenhed tilføjer faste omkostninger til slag og blokering, realtidsregenerering og overlevelsesgrænser uden kollaps på land. Klassisk+ bevarer den tidligere 0.75x-model. Klassisk DFU gendanner de oprindelige regler."
+features.fatigueMode.note,"Vælg hvordan Træthed opfører sig i kamp og bevægelse. „Kampudholdenhed“ giver faste slag- og blokeringsomkostninger, realtidsgendannelse, overlevelsesloft og en kort „Forpustet“-lås ved 0 uden kollaps på land. „Kampudholdenhed (Let)“ giver lavere omkostninger, hurtigere gendannelse og gratis sprint uden for kamp. „Klassisk+“ beholder den tidligere mildere model. „Klassisk DFU“ gendanner de oprindelige regler."
 features.fatigueMode.classic,Klassisk DFU
 features.fatigueMode.classicPlus,Klassisk+
 features.fatigueMode.light,Kampudholdenhed (Let)
 features.fatigueMode.combat,Kampudholdenhed
 combat.stamina.winded,Forpustet
 combat.stamina.drained,Drænet
+menu.settings.diffPreset.note,"Indstiller kampdødelighed, regional risiko, trusselsskalering, taktisk bedøvelse, fjendegrupper, egenskaber samt trætheds- og udholdenhedsmodel samlet."
+housing.offline.leaveFirst,"Forlad dit hjem, før du deaktiverer „Spillerbolig (Offline)“."
+housing.offline.chestsRescuedWagon,{count} genstand(e) fra dine hjemmekister blev sikkert flyttet til din vogn.
+housing.offline.chestsRescuedPack,{count} genstand(e) fra dine hjemmekister blev sikkert flyttet til din oppakning.
+starfall.offline.pausedWarning,"De faldne stjerner bliver tavse — Morwens fortælling er sat på pause, mens „Stjernefald (Offline)“ er slået fra."

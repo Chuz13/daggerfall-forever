@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Hoog"
 menu.settings.preset.low,"Laag"
 menu.settings.preset.medium,"Gemiddeld"
 menu.settings.preset.name,"Kwaliteitsvoorinstelling"
-menu.settings.preset.note,"Zichtafstand, gras, wolken, scherpte van de grond, water, ramen en stabiele schaduwen."
+menu.settings.preset.note,"Zichtafstand, gras, wolken, water, natte grond, verlichting, schaduwen, ramen en nabewerking."
 menu.settings.preset.ultra,"Ultra"
 menu.settings.reset,"Alles terugzetten naar standaard"
 menu.settings.resetBody,"Elke instelling en mod gaat terug naar de standaardwaarde. Je interface, tekstgrootte en toetsbindingen blijven behouden."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Voorwerpen
 grimoire.dial.map,Kaart
 grimoire.dial.magic,Magie
 features.fatigueMode.title,Vermoeidheids- & uithoudingsmodel
-features.fatigueMode.note,"Kies hoe Vermoeidheid werkt tijdens gevechten en beweging. Gevechtsuithouding voegt vaste wapen- en blokkeerkosten, realtime herstel en overlevingslimieten toe zonder instorting op het land. Klassiek+ behoudt het vorige 0.75x-model. Klassiek DFU herstelt de oorspronkelijke regels."
+features.fatigueMode.note,"Kies hoe Vermoeidheid zich gedraagt in gevecht en beweging. Gevechtsuithouding voegt vaste wapen- en blokeringskosten, realtime herstel, overlevingsplafonds en een korte ‘Buiten adem’-vergrendeling bij 0 toe zonder flauwvallen op het land. Gevechtsuithouding (Licht) verlaagt kosten, versnelt herstel en maakt sprinten buiten gevecht gratis. Klassiek+ behoudt het eerdere mildere model. Klassiek DFU herstelt de oorspronkelijke regels."
 features.fatigueMode.classic,Klassiek DFU
 features.fatigueMode.classicPlus,Klassiek+
 features.fatigueMode.light,Gevechtsuithouding (Licht)
 features.fatigueMode.combat,Gevechtsuithouding
 combat.stamina.winded,Buiten adem
 combat.stamina.drained,Leeggezogen
+menu.settings.diffPreset.note,"Stelt dodelijkheid, regionaal risico, dreigingsschaling, tactisch wankelen, vijandgroepen, eigenschappen en het vermoeidheids- en uithoudingsmodel samen in."
+housing.offline.leaveFirst,Verlaat je huis voordat je ‘Spelerswoning (Offline)’ uitschakelt.
+housing.offline.chestsRescuedWagon,{count} voorwerp(en) uit je thuiskisten zijn veilig naar je wagen verplaatst.
+housing.offline.chestsRescuedPack,{count} voorwerp(en) uit je thuiskisten zijn veilig naar je rugzak verplaatst.
+starfall.offline.pausedWarning,De gevallen sterren zwijgen — Morwens verhaallijn pauzeert zolang ‘Sterrenregen (Offline)’ uit staat.

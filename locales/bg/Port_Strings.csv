@@ -7425,7 +7425,7 @@ menu.settings.preset.high,"Високо"
 menu.settings.preset.low,"Ниско"
 menu.settings.preset.medium,"Средно"
 menu.settings.preset.name,"Предварителна настройка на качеството"
-menu.settings.preset.note,"View distance, grass, clouds, ground sharpness, water, wet ground, windows and steady shadows."
+menu.settings.preset.note,"Дистанция на видимост, трева, облаци, вода, мокра земя, осветление, сенки, прозорци и постобработка."
 menu.settings.preset.ultra,"Ултра"
 menu.settings.reset,"Нулирай всичко до стойностите по подразбиране"
 menu.settings.resetBody,"Всяка настройка и мод се връщат към стойността си по подразбиране. Интерфейсът, размерът на текста и клавишите ви се запазват."
@@ -13346,10 +13346,15 @@ grimoire.dial.items,Предмети
 grimoire.dial.map,Карта
 grimoire.dial.magic,Магия
 features.fatigueMode.title,Модел на умора и издръжливост
-features.fatigueMode.note,"Изберете как се държи Умората в битка и движение. Бойната издръжливост добавя фиксирана цена за удари и блок, възстановяване в реално време и лимит от оцеляването без колапс на суша. Класически+ запазва предишния модел с 0.75x разход. Класически DFU възстановява оригиналните правила."
+features.fatigueMode.note,"Изберете поведението на Умората в бой и движение. „Бойна издръжливост“ добавя фиксирани цени на удари и блок, възстановяване в реално време, резервен лимит от оцеляването и кратка блокировка „Задъхан“ при 0 умора без припадане на суша. „Бойна издръжливост (Лека)“ предлага по-ниски цени, по-бързо възстановяване и безплатен спринт извън бой. „Класика+“ запазва предишния по-мек модел. „Класика DFU“ връща оригиналните правила."
 features.fatigueMode.classic,Класически DFU
 features.fatigueMode.classicPlus,Класически+
 features.fatigueMode.light,Бойна издръжливост (Лека)
 features.fatigueMode.combat,Бойна издръжливост
 combat.stamina.winded,Задъхан
 combat.stamina.drained,Изтощен
+menu.settings.diffPreset.note,"Задава едновременно смъртоносност, регионален риск, мащабиране на заплахата, тактическо зашеметяване, групи врагове, черти и модел на умората и издръжливостта."
+housing.offline.leaveFirst,"Напуснете дома си, преди да изключите „Дом на играча (Офлайн)“."
+housing.offline.chestsRescuedWagon,{count} предмет(а) от домашните ви сандъци бяха преместени безопасно в каруцата ви.
+housing.offline.chestsRescuedPack,{count} предмет(а) от домашните ви сандъци бяха преместени безопасно в раницата ви.
+starfall.offline.pausedWarning,"Падналите звезди утихват — историята на Морвен е на пауза, докато „Звездопад (Офлайн)“ е изключен."
