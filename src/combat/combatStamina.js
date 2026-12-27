@@ -94,18 +94,18 @@ export const COMBAT_STAMINA_CONST = Object.freeze({
   MIN_SWING_FP: 1.5,
   MAX_EFF_WEIGHT_KG: 14,
   WARDROBE_FATIGUE_MOST: 50,
-  DELAY_SELF_S: 0.75,
-  DELAY_HOSTILE_S: 1.5,
+  DELAY_SELF_S: 1.45,
+  DELAY_HOSTILE_S: 2.0,
   WINDED_COMBAT_S: 1.8,
   WINDED_OOC_S: 0.75,
-  LIGHT_DELAY_SELF_S: 0.5,
-  LIGHT_DELAY_HOSTILE_S: 1.0,
+  LIGHT_DELAY_SELF_S: 1.0,
+  LIGHT_DELAY_HOSTILE_S: 1.5,
   LIGHT_WINDED_COMBAT_S: 1.0,
   LIGHT_WINDED_OOC_S: 0.5,
-  REGEN_COMBAT_PCT: 0.07,
-  REGEN_OOC_PCT: 0.12,
-  LIGHT_REGEN_COMBAT_PCT: 0.10,
-  LIGHT_REGEN_OOC_PCT: 0.16,
+  REGEN_COMBAT_PCT: 0.035,
+  REGEN_OOC_PCT: 0.06,
+  LIGHT_REGEN_COMBAT_PCT: 0.05,
+  LIGHT_REGEN_OOC_PCT: 0.08,
   BLOCK_HOLD_REGEN_MULT: 0.30,
   LIGHT_BLOCK_HOLD_REGEN_MULT: 0.50,
   REGEN_FLOOR_MULT: 0.15,
@@ -280,7 +280,7 @@ export function exhaustedDamageMult(attacker) {
  * Passive ticks (`{ passive: true }`) never reset regen delay or refresh winded.
  * @param {any} entity
  * @param {number} rawAmount
- * @param {{ passive?: boolean, hostile?: boolean, triggerWinded?: boolean, inCombat?: boolean }} [opts]
+ * @param {{ passive?: boolean, hostile?: boolean, triggerWinded?: boolean, inCombat?: boolean, combatAction?: boolean }} [opts]
  */
 export function noteStaminaSpend(entity, rawAmount, opts = undefined) {
   if (!isCombatStaminaActive() || !(rawAmount > 0)) return;
@@ -289,6 +289,10 @@ export function noteStaminaSpend(entity, rawAmount, opts = undefined) {
   const hostile = !!opts?.hostile;
   const triggerWinded = opts?.triggerWinded !== false;
   const light = isLightStaminaOn();
+
+  if (!passive && (opts?.inCombat || opts?.combatAction)) {
+    markCombatStaminaActive(3.0);
+  }
 
   if (hostile) {
     const d = light ? COMBAT_STAMINA_CONST.LIGHT_DELAY_HOSTILE_S : COMBAT_STAMINA_CONST.DELAY_HOSTILE_S;
@@ -478,28 +482,28 @@ function weaponSkillIdFor(weapon) {
 export function combatSwingCost(weapon = null, entity = null, opts = undefined) {
   const lightMult = isLightStaminaOn() ? 0.6 : 1.0;
   const str = entity ? liveStat(entity, 'strength') : 50;
-  const strFactor = Math.max(0.25, Math.min(1.40, (150 - str) / 100));
+  const strFactor = Math.max(0.50, Math.min(1.30, (160 - str) / 110));
   const t = opts?.isWerewolf ? WEAPON_TYPES.Werecreature : weaponTypeForItem(weapon);
   const isBare = !weapon || isHandWraps(weapon) || t === WEAPON_TYPES.Melee || t === WEAPON_TYPES.Werecreature;
   const rawWeight = isBare ? 0 : (templateByIndex(weapon.templateIndex)?.baseWeight ?? weapon.weightInKg ?? 0);
   const effWeight = Math.max(0, Math.min(COMBAT_STAMINA_CONST.MAX_EFF_WEIGHT_KG, rawWeight * strFactor));
 
-  let baseFp = 5.0 + 0.45 * effWeight;
+  let baseFp = 8.0 + 0.70 * effWeight;
   if (isBare) {
-    baseFp = 3.0;
-  } else if (t === WEAPON_TYPES.Pistolet || t === WEAPON_TYPES.Pistolet_Magic) {
-    baseFp = 3.0;
-  } else if (t === WEAPON_TYPES.Thunderlock || t === WEAPON_TYPES.Thunderlock_Magic) {
     baseFp = 4.5;
-  } else if (t === WEAPON_TYPES.Bow) {
+  } else if (t === WEAPON_TYPES.Pistolet || t === WEAPON_TYPES.Pistolet_Magic) {
+    baseFp = 4.0;
+  } else if (t === WEAPON_TYPES.Thunderlock || t === WEAPON_TYPES.Thunderlock_Magic) {
     baseFp = 6.0;
+  } else if (t === WEAPON_TYPES.Bow) {
+    baseFp = 7.5;
   } else if (t === WEAPON_TYPES.Dagger || t === WEAPON_TYPES.Dagger_Magic || weaponSkillIdFor(weapon) === SKILLS.ShortBlade) {
-    baseFp = 3.5 + 0.35 * effWeight;
+    baseFp = 5.5 + 0.50 * effWeight;
   } else if (t === WEAPON_TYPES.Staff || t === WEAPON_TYPES.Staff_Magic) {
     // Staffs are light 2H casters' tools — use the 1H formula.
-    baseFp = 5.0 + 0.45 * effWeight;
+    baseFp = 8.0 + 0.70 * effWeight;
   } else if (getItemHands(weapon) === ITEM_HANDS.Both) {
-    baseFp = 7.0 + 0.55 * effWeight;
+    baseFp = 12.0 + 0.90 * effWeight;
   }
 
   const skillId = weaponSkillIdFor(weapon);
