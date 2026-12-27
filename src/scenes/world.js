@@ -31528,8 +31528,9 @@ export async function bootWorld(canvas, renderer, params, status) {
     renderer,
     pipeline,
     collider: () => collider,
-    pixelTranslation: (px, py) => state.pixelTranslation(px, py),
+    pixelTranslation: (px, py, out) => (out ? state.pixelTranslation(px, py, out) : state.pixelTranslation(px, py)),
     floatingFrame: () => state,
+    invalidateGrass: (x0, z0, x1, z1) => labGrassField?.invalidate?.(x0, z0, x1, z1),
     pixelBuilt: (px, py) => built.get(`${px},${py}`) ?? null,
     getGpuMesh: (id) => getGpuMesh(id),
     cpuModel: (id) => cpuModels.get(id),
@@ -38368,7 +38369,7 @@ const _grassEyeScratch = new Float32Array(3);
     portHost?.draw(renderer, yardCull);   // SHIPYARDS: the shipyards' timber and the lighthouses' stone, by the street's view test as the yards are
     cultHost?.draw(renderer);
     roadShrinesHost?.draw(renderer);
-    miniDungeonsHost?.draw(renderer);
+    miniDungeonsHost?.draw(renderer, yardCull);
     if (_mode() === 'exterior') wardenShows?.draw(renderer);   // WARDEN1: a wagon on a guard's shoulders, or in the air
     if (csaOn()) csa.draw(renderer);   // CSA-B: the boats - the hulls, the classic models their helpers stand, the baked sails
     // SERPENT1: the sea serpent's body with the opaque world, before the sea's top (its humps break it, the rest shows

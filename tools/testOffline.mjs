@@ -56,6 +56,7 @@ const testFiles = [
   'test/systems/cohesion/coh_w3.test.js',
   'test/systems/cohesion/coh_w4.test.js',
   'test/systems/cohesion/coh_w5.test.js',
+  'test/systems/miniDungeons_clearing.test.js',
   'test/systems/reputationConsequences.test.js',
   'test/systems/necromancy_integration.test.js',
   'test/systems/necromancy_phase5.test.js',
