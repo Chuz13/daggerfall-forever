@@ -693,6 +693,118 @@ export function ensureGrimoirePackArt(doc = globalThis.document, kind = 'all') {
   return Promise.all(jobs).then((parts) => parts.flat());
 }
 
+export const WIDE_COMPBOX_SIZE = Object.freeze([624, 51]);
+export const WIDE_COMPASS_LOOP_SIZE = Object.freeze([1152, 42]);
+export const WIDE_COMPASS_N_FRAC = 36 / 1152;
+
+function tilePingPong(g, img, sx, sw, sh, dstStart, dstEnd) {
+  let x = dstStart;
+  let flip = false;
+  while (x < dstEnd) {
+    const w = Math.min(sw, dstEnd - x);
+    if (!flip) {
+      g.drawImage(img, sx, 0, w, sh, x, 0, w, sh);
+    } else {
+      g.save();
+      g.translate(x + w, 0);
+      g.scale(-1, 1);
+      g.drawImage(img, sx + (sw - w), 0, w, sh, 0, 0, w, sh);
+      g.restore();
+    }
+    x += w;
+    flip = !flip;
+  }
+}
+
+/** Assemble a seamless 624x51 wide compass frame from COMPBOX.IMG (207x51) with 1:1 arches, ping-pong rails, and centered needle. */
+export function buildWideCompBox(doc, img) {
+  const [W, H] = WIDE_COMPBOX_SIZE;
+  const c = canvas(doc, W, H), g = ctx(c);
+  g.imageSmoothingEnabled = false;
+  g.drawImage(img, 0, 0, 60, H, 0, 0, 60, H);
+  tilePingPong(g, img, 60, 32, H, 60, 302);
+  g.drawImage(img, 93, 0, 20, H, 302, 0, 20, H);
+  tilePingPong(g, img, 115, 34, H, 322, 567);
+  g.drawImage(img, 150, 0, 57, H, 567, 0, 57, H);
+  return c;
+}
+
+function stampFeathered(doc, dstCtx, srcCanvas, sx, sw, dstX) {
+  const h = srcCanvas.height;
+  const sc = canvas(doc, sw, h), sg = ctx(sc);
+  sg.drawImage(srcCanvas, sx, 0, sw, h, 0, 0, sw, h);
+  const d = sg.getImageData(0, 0, sw, h), p = d.data;
+  for (let x = 0; x < sw; x++) {
+    const a = Math.min(1, (x + 1) / 4, (sw - x) / 4);
+    if (a >= 1) continue;
+    for (let y = 0; y < h; y++) {
+      const o = (y * sw + x) * 4 + 3;
+      p[o] = Math.round(p[o] * a);
+    }
+  }
+  sg.putImageData(d, 0, 0);
+  dstCtx.drawImage(sc, dstX, 0);
+}
+
+/** Assemble a seamless 1152x42 360-degree compass loop from COMPASS.IMG (966x42) with unstretched 1:1 glyphs. */
+export function buildWideCompassLoop(doc, img) {
+  const [W, H] = WIDE_COMPASS_LOOP_SIZE;
+  const srcW = GRIMOIRE_SIZES.COMPASS[0];
+  const src = canvas(doc, srcW, H), srcCtx = ctx(src);
+  srcCtx.drawImage(img, 0, 0, srcW, H, 0, 0, srcW, H);
+  const srcData = srcCtx.getImageData(0, 0, srcW, H).data;
+
+  // Build seamless 144x42 parchment base from 4 tick-free 42px bands with 6px horizontal cross-fades (including wrap seam).
+  const bandXs = [148, 197, 341, 536];
+  const step = 36, fade = 6, tileW = 144;
+  const tile = canvas(doc, tileW, H), tg = ctx(tile);
+  const out = tg.createImageData(tileW, H), op = out.data;
+  for (let bi = 0; bi < bandXs.length; bi++) {
+    const bx = bandXs[bi];
+    for (let lx = 0; lx < step; lx++) {
+      const tx = bi * step + lx;
+      for (let y = 0; y < H; y++) {
+        const si = (y * srcW + (bx + lx)) * 4;
+        const di = (y * tileW + tx) * 4;
+        op[di] = srcData[si]; op[di + 1] = srcData[si + 1]; op[di + 2] = srcData[si + 2]; op[di + 3] = srcData[si + 3];
+      }
+    }
+  }
+  for (let bi = 0; bi < bandXs.length; bi++) {
+    const prevTailX = bandXs[bi] + step;
+    const nextDstStart = ((bi + 1) % bandXs.length) * step;
+    for (let fx = 0; fx < fade; fx++) {
+      const wPrev = 1 - (fx + 1) / (fade + 1);
+      const wNext = 1 - wPrev;
+      const tx = nextDstStart + fx;
+      for (let y = 0; y < H; y++) {
+        const pi = (y * srcW + (prevTailX + fx)) * 4;
+        const di = (y * tileW + tx) * 4;
+        op[di] = Math.round(srcData[pi] * wPrev + op[di] * wNext);
+        op[di + 1] = Math.round(srcData[pi + 1] * wPrev + op[di + 1] * wNext);
+        op[di + 2] = Math.round(srcData[pi + 2] * wPrev + op[di + 2] * wNext);
+        op[di + 3] = Math.round(srcData[pi + 3] * wPrev + op[di + 3] * wNext);
+      }
+    }
+  }
+  tg.putImageData(out, 0, 0);
+
+  const c = canvas(doc, W, H), g = ctx(c);
+  g.imageSmoothingEnabled = false;
+  for (let x = 0; x < W; x += tileW) g.drawImage(tile, x, 0);
+
+  for (let k = 0; k < 16; k++) {
+    const cx = 36 + k * 72;
+    if (k === 0) stampFeathered(doc, g, src, 83, 32, 20);
+    else if (k === 4) stampFeathered(doc, g, src, 275, 29, 310);
+    else if (k === 8) stampFeathered(doc, g, src, 471, 27, 599);
+    else if (k === 12) stampFeathered(doc, g, src, 660, 34, 883);
+    else if (k % 2 === 0) stampFeathered(doc, g, src, 189, 9, cx - 4);
+    else stampFeathered(doc, g, src, 141, 9, cx - 4);
+  }
+  return c;
+}
+
 /** Cut every crop once and lay them on the root as `--grim-*` (a second call answers the first's promise), with the
  *  grid they are drawn on. Resolves to the names laid, or [] where the page has no canvas or a picture would not load
  *  - the flat tones stand then. */
@@ -704,9 +816,11 @@ export function buildGrimoireArt(doc = globalThis.document) {
   _built = (async () => {
     const activeEntries = Object.entries(GRIMOIRE_CROPS).filter(([name]) => !SKIP_BUILD_CROPS.has(name));
     const names = [...new Set(activeEntries.map(([, c]) => c.img).filter(Boolean))];
-    const [imgPairs, woodPic] = await Promise.all([
+    const [imgPairs, woodPic, compBoxPic, compassPic] = await Promise.all([
       Promise.all(names.map(async (n) => [n, await load(doc, grimoireImg(n))])),
       load(doc, dialFileUrl(GRIMOIRE_WOOD_FILE, doc)).catch(() => null),
+      load(doc, grimoireImg('COMPBOX')).catch(() => null),
+      load(doc, grimoireImg('COMPASS')).catch(() => null),
     ]);
     const imgs = Object.fromEntries(imgPairs);
     const out = {};
@@ -741,6 +855,8 @@ export function buildGrimoireArt(doc = globalThis.document) {
       out.wood = resample(doc, cut(doc, woodPic, [0, 0, woodPic.width, woodPic.height]), WOOD_TILE[0] * gpx, WOOD_TILE[1] * gpx);
       frameWood = resample(doc, cut(doc, woodPic, [0, 0, woodPic.width, woodPic.height]), WOOD_TILE[0], WOOD_TILE[1]);
     }
+    if (compBoxPic) out.compBoxWide = buildWideCompBox(doc, compBoxPic);
+    if (compassPic) out.compassLoop = buildWideCompassLoop(doc, compassPic);
     out.frame = frame(doc, frameWood, out.tear);
     out.sideScroll = wipe(doc, out.sideScroll, out.scrollMid);
     const rod = Math.round(out.sideScroll.width * 0.115);

@@ -12,7 +12,7 @@ export const GRIM_HUD_EXTRA_ROLES = Object.freeze({
   header: [],
 });
 
-export function grimoireHudParityCss({ G, T, px, v }) {
+export function grimoireHudParityCss({ G, T, px, v, grimoireImg }) {
   const PAGE = `${v('page')} 0 0 / ${px(118)} auto repeat, ${T.page}`;
   const SCROLL = `${v('scroll')} 0 0 / ${px(118)} auto repeat, ${T.scroll}`;
   const WOOD = `${v('wood')} 0 0 / ${px(118)} auto repeat, ${T.wood}`;
@@ -221,9 +221,31 @@ ${G}[data-grim-grid="on"][data-grim-vitals="upright"] .hud-vital .hud-num:not(:e
   z-index: 3;
 }
 
-/* 5. Alt+U HUD Layout Editor parity */
+/* 5. Wide 180-degree compass, high-contrast marker halos, & Alt+U HUD Layout Editor parity */
+${G} .hud-compass {
+  --gcm-mark: calc(6 * var(--gcm) + 7px);
+  --gcm-box: min(calc(208 * var(--gcm)), 60vw);
+  --gcw: calc(var(--gcm-box) - 2 * var(--gcm-mark));
+  width: var(--gcw);
+  margin-left: var(--gcm-mark);
+  margin-right: var(--gcm-mark);
+}
 ${G} .hud-compass[data-hm-len] {
-  width: calc((69 * var(--gcm) - 2 * var(--gcm-mark)) * var(--hml, 1)) !important;
+  --gcw: calc((var(--gcm-box) - 2 * var(--gcm-mark)) * var(--hml, 1));
+  width: var(--gcw) !important;
+}
+${G} .hud-compass::after {
+  background-image: var(--grim-compBoxWide, url("${grimoireImg('COMPBOX')}"));
+}
+${G} .hud-compass .hud-strip {
+  background-image: var(--grim-compassLoop, url("${grimoireImg('COMPASS')}"));
+  background-repeat: repeat-x;
+  background-size: calc(2 * var(--gcw)) calc(14 * var(--gcm));
+  background-position-x: calc((0.4375 - 2 * var(--hud-heading, 0)) * var(--gcw) + var(--gcm-mark) - 2 * var(--gcm));
+  background-position-y: calc(4 * var(--gcm));
+}
+${G} .hud-compass[data-hm-turn] .hud-strip {
+  background-position-y: calc(0.5 * var(--gcm));
 }
 ${G} .hud-compass[data-hm-len]::after {
   left: calc(-1 * var(--gcm-mark));
@@ -233,6 +255,58 @@ ${G} .hud-compass[data-hm-len]::after {
 ${G} .hud-compass[data-hm-len] .hud-strip {
   left: calc(2 * var(--gcm) - var(--gcm-mark));
   right: calc(2 * var(--gcm) - var(--gcm-mark));
+}
+/* High-contrast marker halos & complete z-index parity over the z-index: 3 compass frame */
+${G} .hud-compass .hud-quest,
+${G} .hud-compass .hud-gate,
+${G} .hud-compass .hud-egarch,
+${G} .hud-compass .hud-star {
+  z-index: 5;
+}
+${G} .hud-compass .hud-boat,
+${G} .hud-compass .hud-serpent,
+${G} .hud-compass .hud-sd,
+${G} .hud-compass .hud-wayout {
+  z-index: 4;
+}
+${G} .hud-compass .hud-quest {
+  background: rgba(16, 9, 4, 0.92) !important;
+  box-shadow: 0 0 0 1.5px rgba(14, 7, 2, 0.96), 0 0 4px 1px rgba(14, 7, 2, 0.78) !important;
+}
+${G} .hud-compass .hud-gate {
+  box-shadow: 0 0 0 1.5px rgba(18, 6, 2, 0.96), 0 0 5px 1.5px rgba(255, 78, 28, 0.85) !important;
+}
+${G} .hud-compass .hud-egarch {
+  box-shadow: 0 0 0 1.5px rgba(18, 9, 2, 0.96), 0 0 5px 1.5px rgba(255, 199, 82, 0.8) !important;
+}
+${G} .hud-compass .hud-serpent {
+  box-shadow: 0 0 0 1.5px rgba(12, 8, 4, 0.96), 0 0 4px 1px rgba(12, 8, 4, 0.72) !important;
+}
+${G} .hud-compass .hud-sd {
+  background: rgba(16, 9, 4, 0.92) !important;
+  box-shadow: 0 0 0 1.5px rgba(14, 7, 2, 0.96), 0 0 4px 1px rgba(14, 7, 2, 0.78) !important;
+}
+${G} .hud-compass .hud-star {
+  filter: drop-shadow(0 0 1px rgba(14, 7, 2, 0.98)) drop-shadow(0 0 1px rgba(14, 7, 2, 0.98)) drop-shadow(0 0 3px rgba(24, 10, 42, 0.92)) !important;
+}
+${G} .hud-compass .hud-boat {
+  filter: drop-shadow(0 0 1px rgba(14, 7, 2, 0.98)) drop-shadow(0 0 1px rgba(14, 7, 2, 0.98)) drop-shadow(0 1px 2px rgba(14, 7, 2, 0.82)) !important;
+}
+${G} .hud-compass .hud-detect {
+  border-left-width: 4px !important;
+  border-right-width: 4px !important;
+  border-top-width: 6px !important;
+  margin-left: -4px !important;
+  border-top-color: #c82414 !important;
+  filter: drop-shadow(0 0 1px rgba(14, 7, 2, 0.98)) drop-shadow(0 0 1px rgba(14, 7, 2, 0.98)) drop-shadow(0 1px 1.5px rgba(14, 7, 2, 0.82)) !important;
+}
+${G} .hud-compass .hud-party,
+${G} .hud-compass .hud-node,
+${G} .hud-compass .hud-ship {
+  filter: drop-shadow(0 0 1px rgba(14, 7, 2, 0.98)) drop-shadow(0 0 1px rgba(14, 7, 2, 0.95)) drop-shadow(0 1px 1.5px rgba(14, 7, 2, 0.78)) !important;
+}
+${G} .hud-compass .hud-wayout {
+  filter: drop-shadow(0 0 1px rgba(14, 7, 2, 0.98)) drop-shadow(0 0 1px #efe6cf) drop-shadow(0 1px 2px rgba(14, 7, 2, 0.9)) !important;
 }
 ${G} .hud-breath[data-hm-len] .hud-track,
 ${G} .hud-grip[data-hm-len] .hud-track {

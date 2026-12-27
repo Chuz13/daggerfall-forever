@@ -17,6 +17,13 @@ import {
 } from '../../src/ui/grimoireDress.js';
 import { applyPlusTheme } from '../../src/ui/enhanced/enhancedPlusStyle.js';
 import { setPref, _resetForTests } from '../../src/systems/uiPrefs.js';
+import {
+  WIDE_COMPBOX_SIZE,
+  WIDE_COMPASS_LOOP_SIZE,
+  WIDE_COMPASS_N_FRAC,
+  buildWideCompBox,
+  buildWideCompassLoop,
+} from '../../src/ui/grimoireArt.js';
 
 const rd = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 
@@ -428,4 +435,69 @@ test('GRIM-PARITY 9: live playtest visual fixes — DFF book pages, Settings pan
   assert.match(kit, /\.bst-pane\s*\{\s*display:\s*flex\s*!important;\s*flex-direction:\s*row\s*!important;/);
   assert.match(kit, /\[data-grim-pages="scroll"\] :is\(\.px-journal > \.px-qrail, \.bst-pane > \.bst-rail\)\s*\{\s*border-image-slice:/);
   assert.match(kit, /\[data-grim-pages="scroll"\] :is\(\.px-journal > \.px-qdetail, \.px-journal > \.apo-main-col, \.px-journal > \.lich-main-col, \.px-journal > \.glog-main-col, \.bst-pane > \.bst-detail\)\s*\{\s*border-image-slice:/);
+});
+
+test('GRIM-PARITY 10: wide 180-degree compass assembly, seamless loop math, and high-contrast marker halos', () => {
+  assert.deepEqual(WIDE_COMPBOX_SIZE, [624, 51]);
+  assert.deepEqual(WIDE_COMPASS_LOOP_SIZE, [1152, 42]);
+  assert.equal(WIDE_COMPASS_N_FRAC, 36 / 1152);
+  assert.equal(0.5 - 2 * WIDE_COMPASS_N_FRAC, 0.4375);
+
+  const makeMockDoc = () => {
+    const drawCalls = [];
+    const canvases = [];
+    const mkCtx = (w, h) => ({
+      imageSmoothingEnabled: true,
+      drawImage(...args) { drawCalls.push({ w, h, args }); },
+      save() {},
+      restore() {},
+      translate() {},
+      scale() {},
+      getImageData: (_x, _y, iw, ih) => ({ width: iw, height: ih, data: new Uint8ClampedArray(iw * ih * 4).fill(200) }),
+      createImageData: (iw, ih) => ({ width: iw, height: ih, data: new Uint8ClampedArray(iw * ih * 4) }),
+      putImageData() {},
+    });
+    return {
+      drawCalls,
+      canvases,
+      createElement(tag) {
+        assert.equal(tag, 'canvas');
+        const c = { width: 0, height: 0, getContext: () => mkCtx(c.width, c.height) };
+        canvases.push(c);
+        return c;
+      },
+    };
+  };
+
+  const docBox = makeMockDoc();
+  const wideBox = buildWideCompBox(docBox, { width: 207, height: 51 });
+  assert.equal(wideBox.width, 624);
+  assert.equal(wideBox.height, 51);
+  // Left cap (0, 60), centered needle (93 -> 302, 20), right cap (150 -> 567, 57)
+  assert.ok(docBox.drawCalls.some((c) => c.args[1] === 0 && c.args[3] === 60 && c.args[5] === 0 && c.args[7] === 60), 'left arch cap');
+  assert.ok(docBox.drawCalls.some((c) => c.args[1] === 93 && c.args[3] === 20 && c.args[5] === 302 && c.args[7] === 20), 'centered needle');
+  assert.ok(docBox.drawCalls.some((c) => c.args[1] === 150 && c.args[3] === 57 && c.args[5] === 567 && c.args[7] === 57), 'right arch cap');
+
+  const docLoop = makeMockDoc();
+  const wideLoop = buildWideCompassLoop(docLoop, { width: 966, height: 42 });
+  assert.equal(wideLoop.width, 1152);
+  assert.equal(wideLoop.height, 42);
+  // 16 stamped features (4 cardinals + 4 tall ticks + 8 short ticks) into the 1152x42 canvas
+  const featureStamps = docLoop.drawCalls.filter((c) => c.w === 1152 && c.h === 42 && c.args.length === 3 && c.args[0].width < 100);
+  assert.equal(featureStamps.length, 16, 'all 16 compass features must be stamped');
+
+  const kit = grimoireKitCss();
+  assert.match(kit, /--grim-compBoxWide/);
+  assert.match(kit, /--grim-compassLoop/);
+  assert.match(kit, /background-repeat:\s*repeat-x;/);
+  assert.match(kit, /background-size:\s*calc\(2 \* var\(--gcw\)\)\s*calc\(14 \* var\(--gcm\)\);/);
+  assert.match(kit, /0\.4375 - 2 \* var\(--hud-heading, 0\)/);
+  assert.doesNotMatch(kit, /--grim-compass,/);
+  for (const cls of [
+    '.hud-quest', '.hud-detect', '.hud-party', '.hud-node', '.hud-ship',
+    '.hud-boat', '.hud-gate', '.hud-egarch', '.hud-serpent', '.hud-sd',
+    '.hud-star', '.hud-wayout',
+  ]) {
+    assert.ok(kit.includes(`.hud-compass ${cls}`), `missing compass marker rule for ${cls}`);
+  }
 });

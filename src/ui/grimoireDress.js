@@ -2474,7 +2474,7 @@ ${(() => { const ctx = parityCtx(); return `${grimoireHudParityCss(ctx)}\n${grim
 }
 
 /** The dress's whole static sheet: the face, the kit, the rosters, and the modular parity extensions. */
-const parityCtx = () => ({ G, T, px, pxs, pk, v, SB, INK_MARK, WOOD_MARK, bookPage, BG, BO });
+const parityCtx = () => ({ G, T, px, pxs, pk, v, SB, INK_MARK, WOOD_MARK, bookPage, BG, BO, grimoireImg });
 export const grimoireKitCss = () => {
   const base = `${faceCss()}\n${kitCss()}\n${rosterCss()}`;
   return `${base}\n${snapOverridesCss(base)}`;
