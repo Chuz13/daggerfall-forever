@@ -441,6 +441,21 @@ export function loadPrefs() {
           _prefs.mwItemIcons = PREF_DEFAULTS.mwItemIcons;
           migratedLegacy = true;
         }
+        // Preserve v0.9.1 Classic DFU difficulty preset when upgrading to 4-mode Combat Stamina.
+        if (
+          p.fatigueMode === undefined &&
+          p.enhancedAI === false &&
+          p.regionalRiskZones === 'off' &&
+          p.heroThreatMode === 'classic' &&
+          p.tacticalStagger === 'classic' &&
+          p.tacticalPacks === false &&
+          Number(p.livingMobTraits) === 0 &&
+          Number(p.livingDungeonMobTraits) === 0 &&
+          (p.combatLethality === undefined || p.combatLethality === 'classic')
+        ) {
+          _prefs.fatigueMode = 'classic';
+          migratedLegacy = true;
+        }
         if (migratedLegacy) savePrefs();
       }
     }

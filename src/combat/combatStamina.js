@@ -4,9 +4,10 @@
 // Modes (`feat:fatigue-mode`, pref key `fatigueMode`, default `'combat'`):
 //   - 'classic'     : Classic DFU (11 raw/swing, standing drain, no regen, SPENT-ASHORE)
 //   - 'classicPlus' : Classic+ (prior baseline: 8 raw/swing, 0.75x, 0 standing drain, no regen)
-//   - 'light'       : Combat Stamina (Light) (0.6x combat costs, 0 OOC sprint, 10%/16% regen, soft caps)
-//   - 'combat'      : Combat Stamina [DEFAULT] (flat FP x64 weapon/block/shove/tech costs, real-time regen,
-//                     Skyrim-style reserve cap for C&C red needs & FAT=1 diseases, no dry-land HP collapse)
+//   - 'light'       : Combat Stamina (Light) (0.6x combat costs, 0 OOC sprint, 5%/8% regen, soft caps)
+//   - 'combat'      : Combat Stamina [DEFAULT] (flat FP x64 weapon/block/shove/tech costs, real-time regen
+//                     4.2%/8%, 1.20s/2.0s delay, 2H 10.5+0.8w, Skyrim-style reserve cap min 25% for C&C red
+//                     needs & FAT=1 diseases, no dry-land HP collapse)
 //
 // Co-op (`online === true`): client-local (mirrors tacticalConsume / tacticalCast / activeBlock).
 // Performance: Negligible (<0.05 ms/frame), zero per-frame heap allocations.
@@ -14,6 +15,7 @@
 import { getPref, addPrefListener } from '../systems/uiPrefs.js';
 import { liveStat, maxFatigue, FATIGUE_MULTIPLIER, clampFatigue } from '../systems/statMods.js';
 import { skillValue, skillModOf, realSkillValue, SKILLS } from '../systems/skills.js';
+import { weaponSkillUsed } from '../characters/weapons.js';
 import { templateByIndex } from '../systems/item/itemTemplates.js';
 import { getMaterialFatigueCostMultiplier } from '../systems/mods/modDataSync.js';
 import { racialSwingFatigueMult, racialBlockFatigueMult } from '../systems/racialOverhaulData.js';
@@ -23,7 +25,7 @@ import { EQUIP_SLOTS } from '../systems/equip.js';
 import { WEAPON_TYPES, weaponTypeForItem } from './fpsWeapon.js';
 import { registerExhaustedSwingMult } from '../characters/weaponStates.js';
 import { registerExhaustedDamageMult } from './formulas.js';
-import { registerCanSprint } from '../player/motor.js';
+import { registerCanSprint, registerOnSprintDenied } from '../player/motor.js';
 import { hasSpecialAbility, SPECIAL_ABILITY } from '../systems/rest/rest.js';
 import { entityImprovedAthleticism } from '../systems/enchantments.js';
 import { dishStaminaFactor } from '../systems/cookItems.js';
@@ -94,7 +96,7 @@ export const COMBAT_STAMINA_CONST = Object.freeze({
   MIN_SWING_FP: 1.5,
   MAX_EFF_WEIGHT_KG: 14,
   WARDROBE_FATIGUE_MOST: 50,
-  DELAY_SELF_S: 1.45,
+  DELAY_SELF_S: 1.20,
   DELAY_HOSTILE_S: 2.0,
   WINDED_COMBAT_S: 1.8,
   WINDED_OOC_S: 0.75,
@@ -102,8 +104,8 @@ export const COMBAT_STAMINA_CONST = Object.freeze({
   LIGHT_DELAY_HOSTILE_S: 1.5,
   LIGHT_WINDED_COMBAT_S: 1.0,
   LIGHT_WINDED_OOC_S: 0.5,
-  REGEN_COMBAT_PCT: 0.035,
-  REGEN_OOC_PCT: 0.06,
+  REGEN_COMBAT_PCT: 0.042,
+  REGEN_OOC_PCT: 0.08,
   LIGHT_REGEN_COMBAT_PCT: 0.05,
   LIGHT_REGEN_OOC_PCT: 0.08,
   BLOCK_HOLD_REGEN_MULT: 0.30,
@@ -169,6 +171,94 @@ const _st = {
 /** Optional listeners for one-shot HUD/audio feedback cues (avoids importing audio/HUD here). */
 /** @type {((kind: 'winded' | 'drained' | 'locked' | 'secondWind', amount?: number) => void) | null} */
 let _cueListener = null;
+/** Bound local player entity for zero-arg motor sprint checks. */
+/** @type {any} */
+let _boundPlayerEntity = null;
+
+/**
+ * Binds the live local player entity so zero-arg motor checks (`_canSprint()`)
+ * evaluate `0 FP` and `>100%` encumbrance locks accurately.
+ * @param {any} entity
+ */
+export function bindCombatStaminaEntity(entity) {
+  _boundPlayerEntity = entity ?? null;
+}
+
+/**
+ * Checks whether an entity is a Lich or Ancient Lich (supports canonical `racialOverride`
+ * objects, `activeEffects` entries, and legacy string markers).
+ * @param {any} entity
+ * @returns {boolean}
+ */
+export function isEntityLich(entity) {
+  if (!entity) return false;
+  const o = entity.racialOverride;
+  if (o === 'lich' || o === 'lichdom' || o === 'ancient_lichdom') return true;
+  if (
+    o &&
+    typeof o === 'object' &&
+    !o.ended &&
+    (o.racial === 'lichdom' || o.racial === 'ancient_lichdom' || o.kind === 'lichdom' || o.kind === 'ancient_lichdom')
+  ) {
+    return true;
+  }
+  const fx = entity.activeEffects;
+  if (Array.isArray(fx)) {
+    for (let i = 0; i < fx.length; i++) {
+      const a = fx[i];
+      if (!a || a.ended) continue;
+      if (a.racial === 'lichdom' || a.racial === 'ancient_lichdom' || a.kind === 'lichdom' || a.kind === 'ancient_lichdom') {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * Checks whether an entity is a Vampire (supports canonical `racialOverride`
+ * objects, `activeEffects` entries, and legacy string markers).
+ * @param {any} entity
+ * @returns {boolean}
+ */
+export function isEntityVampire(entity) {
+  if (!entity) return false;
+  const o = entity.racialOverride;
+  if (o === 'vampire') return true;
+  if (o && typeof o === 'object' && !o.ended && (o.racial === 'vampire' || o.kind === 'vampire')) return true;
+  const fx = entity.activeEffects;
+  if (Array.isArray(fx)) {
+    for (let i = 0; i < fx.length; i++) {
+      const a = fx[i];
+      if (!a || a.ended) continue;
+      if (a.kind === 'racialOverride' && a.racial === 'vampire') return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Checks whether an entity is currently in transformed Werewolf/Wereboar beast form
+ * (supports canonical `racialOverride` objects, `isInBeastForm`, `activeEffects`, and legacy strings).
+ * @param {any} entity
+ * @returns {boolean}
+ */
+export function isEntityTransformedWerecreature(entity) {
+  if (!entity) return false;
+  const o = entity.racialOverride;
+  if (o === 'werewolf' || o === 'wereboar') return true;
+  if (entity.isInBeastForm) return true;
+  if (o && typeof o === 'object' && !o.ended && o.racial === 'lycanthropy' && o.isTransformed) return true;
+  const fx = entity.activeEffects;
+  if (Array.isArray(fx)) {
+    for (let i = 0; i < fx.length; i++) {
+      const a = fx[i];
+      if (!a || a.ended) continue;
+      if (a.kind === 'racialOverride' && a.racial === 'lycanthropy' && a.isTransformed) return true;
+    }
+  }
+  return false;
+}
 
 /**
  * Registers a cue listener invoked on `'winded' | 'drained' | 'locked' | 'secondWind'`.
@@ -240,8 +330,9 @@ export function isStaminaExhausted(entity) {
 export function staminaAllowsSprint(entity = null) {
   if (!isCombatStaminaActive()) return true;
   if (_st.winded > 0) return false;
-  if (entity && isLocalPlayerFatigueEmpty(entity)) return false;
-  if (entity && encumbranceStaminaMods(entity).overMax) return false;
+  const e = entity ?? _boundPlayerEntity;
+  if (e && isLocalPlayerFatigueEmpty(e)) return false;
+  if (e && encumbranceStaminaMods(e).overMax) return false;
   return true;
 }
 
@@ -456,6 +547,10 @@ export function encumbranceStaminaMods(entity) {
  */
 function weaponSkillIdFor(weapon) {
   if (!weapon || isHandWraps(weapon)) return SKILLS.HandToHand;
+  if (weapon.templateIndex != null) {
+    const canonical = weaponSkillUsed(weapon.templateIndex);
+    if (canonical != null) return canonical;
+  }
   const t = weaponTypeForItem(weapon);
   if (t === WEAPON_TYPES.Melee || t === WEAPON_TYPES.Werecreature) return SKILLS.HandToHand;
   if (t === WEAPON_TYPES.Bow || t === WEAPON_TYPES.Thunderlock || t === WEAPON_TYPES.Thunderlock_Magic || t === WEAPON_TYPES.Pistolet || t === WEAPON_TYPES.Pistolet_Magic) {
@@ -466,9 +561,9 @@ function weaponSkillIdFor(weapon) {
   }
   if (t === WEAPON_TYPES.Battleaxe || t === WEAPON_TYPES.Battleaxe_Magic) return SKILLS.Axe;
   if (t === WEAPON_TYPES.Dagger || t === WEAPON_TYPES.Dagger_Magic) return SKILLS.ShortBlade;
-  // Short-blade long-sprite templates (Shortsword 117, Tanto 118, Wakizashi 119, etc.)
+  // Synthetic short-blade templates without canonical map (Dagger 113, Tanto 114, Shortsword 116, Wakizashi 117)
   const idx = weapon.templateIndex;
-  if (idx === 113 || idx === 114 || idx === 116 || idx === 117 || idx === 118) return SKILLS.ShortBlade;
+  if (idx === 113 || idx === 114 || idx === 116 || idx === 117) return SKILLS.ShortBlade;
   return SKILLS.LongBlade;
 }
 
@@ -503,7 +598,7 @@ export function combatSwingCost(weapon = null, entity = null, opts = undefined) 
     // Staffs are light 2H casters' tools — use the 1H formula.
     baseFp = 8.0 + 0.70 * effWeight;
   } else if (getItemHands(weapon) === ITEM_HANDS.Both) {
-    baseFp = 12.0 + 0.90 * effWeight;
+    baseFp = 10.5 + 0.80 * effWeight;
   }
 
   const skillId = weaponSkillIdFor(weapon);
@@ -606,10 +701,11 @@ const _ARMOR_SLOTS = Object.freeze([
   EQUIP_SLOTS.ChestArmor,
   EQUIP_SLOTS.Gloves,
   EQUIP_SLOTS.LegsArmor,
+  EQUIP_SLOTS.Feet,
 ]);
 
 /**
- * Returns the reserve cap ratio (0.15..1.0) imposed by red C&C needs and FAT=1 diseases.
+ * Returns the reserve cap ratio (0.25..1.0) imposed by red C&C needs and FAT=1 diseases.
  * Zero-GC. Returns 1.0 in `'classic'` / `'classicPlus'`.
  * @param {any} entity
  * @param {number} [nowMin]
@@ -620,18 +716,18 @@ export function fatigueReserveRatio(entity, nowMin = undefined) {
   const light = isLightStaminaOn();
   const scale = light ? 0.5 : 1.0;
   let penalty = 0;
-  let ccFloor = 0.15;
+  let ccFloor = 0.25;
 
   // 1. Climates & Calories red ('danger') needs
   if (survivalOn() && entity.survival) {
     const s = entity.survival;
     const rules = survivalRules();
     const now = Number.isFinite(nowMin) ? nowMin : (Number.isFinite(s.lastMinute) ? s.lastMinute : 0);
-    ccFloor = Math.max(0.15, rules.stamina.floor ?? 0.2);
+    ccFloor = Math.max(0.25, rules.stamina.floor ?? 0.25);
     if (rules.stamina.floor < 1) {
       let ccPen = 0;
-      const isUndead = entity.racialOverride === 'lich' || entity.racialOverride === 'vampire';
-      const isLich = entity.racialOverride === 'lich';
+      const isLich = isEntityLich(entity);
+      const isUndead = isLich || isEntityVampire(entity);
       if (!isUndead) {
         const hStage = heartyMealHeld(s, now) ? 'fed' : hungerStage(hungerMinutes(s, now));
         if (needLevel('hunger', hStage, { rules }) === 'danger') ccPen += 0.15;
@@ -672,7 +768,7 @@ export function fatigueReserveRatio(entity, nowMin = undefined) {
     }
   }
 
-  const floor = light ? 0.50 : 0.15;
+  const floor = light ? 0.50 : 0.25;
   return Math.max(floor, Math.min(1.0, 1.0 - penalty));
 }
 
@@ -758,13 +854,14 @@ export function survivalRegenModifier(entity, nowMin = undefined) {
 
   if (rules.stamina.floor < 1) {
     let redCount = 0;
-    const isUndead = entity.racialOverride === 'lich' || entity.racialOverride === 'vampire';
-    const isLich = entity.racialOverride === 'lich';
+    const isLich = isEntityLich(entity);
+    const isUndead = isLich || isEntityVampire(entity);
     if (!isUndead) {
       const hStage = heartyMealHeld(s, now) ? 'fed' : hungerStage(hungerMinutes(s, now));
       if (needLevel('hunger', hStage, { rules }) === 'danger') redCount++;
       if (needLevel('thirst', thirstStage(s.thirst ?? 0), { rules }) === 'danger') redCount++;
-      if (!wakingHeld(s, now) && needLevel('sleep', sleepStage(s.sleepDebt ?? 0), { rules }) === 'danger') redCount++;
+      const slStage = sleepStage(s.sleepDebt ?? 0);
+      if (!wakingHeld(s, now) && slStage === 'exhausted' && needLevel('sleep', slStage, { rules }) === 'danger') redCount++;
     }
     if (!isLich && Number.isFinite(s.lastFelt)) {
       const warmed = !!s.warmed && s.lastFelt < 0;
@@ -1084,6 +1181,9 @@ export function getCombatStaminaHudState(entity, nowMin = undefined) {
 registerExhaustedSwingMult(exhaustedSwingSpeedMult);
 registerExhaustedDamageMult(exhaustedDamageMult);
 registerCanSprint(staminaAllowsSprint);
+registerOnSprintDenied(() => {
+  if (isStaminaWinded()) noteLockedActionAttempt();
+});
 addPrefListener((key) => {
   if (key === FATIGUE_MODE_PREF) resetCombatStamina();
 });

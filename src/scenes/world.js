@@ -43,7 +43,7 @@ import { endPlayerFights, playerHarmMark, playerHarmedWithin } from '../systems/
 import { isTacticalConsuming, stepTacticalConsume, resetTacticalConsume, TACTICAL_CONSUME_HARM_TAIL_MS } from '../combat/tacticalConsume.js';
 import { setTacticalCastHoldReaders, resetTacticalCast } from '../combat/tacticalCast.js';
 import { resetActiveBlock, isPlayerBlocking } from '../combat/activeBlock.js';
-import { stepCombatStamina, noteStaminaSpend, resetCombatStamina, isCombatStaminaActive } from '../combat/combatStamina.js';
+import { stepCombatStamina, noteStaminaSpend, resetCombatStamina, isCombatStaminaActive, bindCombatStaminaEntity, isEntityTransformedWerecreature } from '../combat/combatStamina.js';
 import { closeDebugConsole } from '../ui/debugConsole.js';
 import { DEVOTED } from '../systems/revenant/revenantFeud.js';   // RVN11 (Feud-Arc.md 22.1): a Devoted one's wait between warnings
 import { SKY_CLEAR } from '../render/renderer.js'; import { centreFromFeet } from '../characters/enemy/enemyAnchor.js';   // REVIEW 2026-09-05: one line, so the cites below it hold
@@ -7709,7 +7709,8 @@ export async function bootWorld(canvas, renderer, params, status) {
 
   setForceDeathHook(forcePlayerDeath);
   setCorpseClockReader(() => Math.floor(worldMinutes()));
-  registerPlayerRestoreHook(() => { resetTacticalConsume(); resetTacticalCast(); resetActiveBlock(); resetCombatStamina(); _resetWeaponPoisonForTests(); });
+  registerPlayerRestoreHook(() => { bindCombatStaminaEntity(playerEntity); resetTacticalConsume(); resetTacticalCast(); resetActiveBlock(); resetCombatStamina(); _resetWeaponPoisonForTests(); });
+  bindCombatStaminaEntity(playerEntity);
 
   let _lichRespawning = false;
   setLichReconstitutionBlockedHook((entity) => {
@@ -12351,6 +12352,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     }
   };
   addPrefListener(handleParleyOffRescue);
+  const _yardRows = [];   // AUDIT YARD-LIGHT (L4): the yards' lamps' scene-light rows, refilled in place (homeYards.js yardLampRows)
   const handleOfflineToggleChanges = (k) => {
     if (k === 'offlineProfessions') {
       profBook?.refresh?.({ force: true })?.catch?.(() => {});
@@ -18226,6 +18228,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       clearQuarantinePasses();
       resetTacticalConsume(); resetTacticalCast();
       resetActiveBlock();
+      resetCombatStamina();
       dismissAllMinions();
       clearAllUndeadMinions();
       _undeadMinionFoes.clear();
@@ -32336,6 +32339,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       clearQuarantinePasses();
       resetTacticalConsume(); resetTacticalCast();
       resetActiveBlock();
+      resetCombatStamina();
       dismissAllMinions();
       clearAllUndeadMinions();
       _undeadMinionFoes.clear();
@@ -34040,7 +34044,7 @@ const _grassEyeScratch = new Float32Array(3);
    *  it reads through - refilled every frame, never re-minted. */
   const _sceneLights = [];
   const _lightT = [0, 0, 0];
-  const _yardRows = [];   // AUDIT YARD-LIGHT (L4): the yards' lamps' scene-light rows, refilled in place (homeYards.js yardLampRows)
+  // AUDIT YARD-LIGHT (L4): hoisted above handleOfflineToggleChanges to prevent TDZ during bootWorld.
   // WOD2: the frame's World of Daggerfall lights ride the same pool,
   // after the lanterns, with a range array of their own beside the
   // animator's (theirs never flicker - the interior light prefab is not
@@ -37204,7 +37208,7 @@ const _grassEyeScratch = new Float32Array(3);
           waterWalking: !!isEntityWaterWalking(playerEntity),
           riding: !!player.riding,
           isRaining: weather === 'Rain' || weather === 'Thunder',
-          isWerewolf: playerEntity.racialOverride === 'werewolf' || playerEntity.racialOverride === 'wereboar',
+          isWerewolf: isEntityTransformedWerecreature(playerEntity),
           timeScale: worldTimeScale(),
           nowMin: worldMinutes(),
           onSwimExhausted: () => onExhaustedExterior(),
@@ -39412,7 +39416,7 @@ const _grassEyeScratch = new Float32Array(3);
           if (spendAmmoFor(playerEntity.items, weaponRig.playerWeapon.weapon, shot)) {
             // AUDIT 23 (C14): the swing fatigue + the FULL bow tally
             // arm (Archery AND CriticalStrike) - see exterior.js.
-            drainExteriorFatigue(swingFatigueCost(weaponRig.playerWeapon.weapon, playerEntity, { offHand: !!weaponRig.playerWeapon.offStrike }), { combatAction: true });
+            if (!weaponRig.playerWeapon.techniqueBlow) drainExteriorFatigue(swingFatigueCost(weaponRig.playerWeapon.weapon, playerEntity, { offHand: !!weaponRig.playerWeapon.offStrike }), { combatAction: true });
             tallySwingSkills(playerEntity, weaponRig.playerWeapon.weapon, weaponRig.playerWeapon.blowWeight);   // AUDIT PISTOLET A2: an off-hand shot counts as its blow weighs, as the other two hosts count it (THE FOUR HOSTS RULE)
             const fwd = [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)];
             arrows.fire(cam.pos, fwd, { fromPlayer: true, weapon: weaponRig.playerWeapon.weapon, muzzle: weaponRig.thunderlockMuzzle(fieldOfView()), summoned: shot.summoned }); weaponRig.noteShot?.(weaponRig.playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // #64: LastBowUsed rides the shaft - the impact prices off it   // ROAD-H H1c: ArrowFlight.fire applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own

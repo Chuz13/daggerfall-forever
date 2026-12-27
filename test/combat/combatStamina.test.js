@@ -24,6 +24,10 @@ import {
   isStaminaWinded,
   isStaminaExhausted,
   staminaAllowsSprint,
+  bindCombatStaminaEntity,
+  isEntityLich,
+  isEntityVampire,
+  isEntityTransformedWerecreature,
   noteStaminaSpend,
   clearStaminaDelay,
   resetCombatStamina,
@@ -232,12 +236,14 @@ test('Active Block pause safety, 0 FP raise, flat costs, +10% parry, and resetAc
   assert.equal(combatParryRestore(p), Math.round(maxFatigue(p) * 0.10));
   assert.equal(getCombatStaminaHudState(p).delayLeft, 0);
 
-  // resetActiveBlock clears winded
+  // resetActiveBlock MUST NOT wipe Combat Stamina (sailing calls resetActiveBlock every frame!)
   p.fatigue = 0;
   noteStaminaSpend(p, 64, { inCombat: true, triggerWinded: true });
   assert.equal(isStaminaWinded(), true);
   resetActiveBlock();
-  assert.equal(isStaminaWinded(), false);
+  assert.equal(isStaminaWinded(), true, 'resetActiveBlock must preserve stamina winded timer');
+  resetCombatStamina();
+  assert.equal(isStaminaWinded(), false, 'resetCombatStamina clears winded timer');
 });
 
 test('0-stamina dry-land slowdown (weaponStates), damage penalty (formulas), and undefined fatigue guard', () => {
@@ -354,12 +360,12 @@ test('stepCombatStamina regen, timeScale sprint exemption, swim pause, and Class
   const p = makePlayer();
   p.fatigue = 3200; // 50%
 
-  // Out-of-combat regen after 1.45s delay -> fills smoothly
+  // Out-of-combat regen after 1.20s delay -> fills smoothly
   noteStaminaSpend(p, 64, { inCombat: false });
   for (let i = 0; i < 20; i++) stepCombatStamina(0.05, { entity: p, inCombat: false });
-  assert.equal(p.fatigue, 3200, 'still inside 1.45s delay after 1.0s');
+  assert.equal(p.fatigue, 3200, 'still inside 1.20s delay after 1.0s');
   for (let i = 0; i < 20; i++) stepCombatStamina(0.05, { entity: p, inCombat: false });
-  assert.ok(p.fatigue > 3200, 'regen runs after 1.45s delay expires');
+  assert.ok(p.fatigue > 3200, 'regen runs after 1.20s delay expires');
 
   // timeScale > 1 skips sprint drain
   const before = p.fatigue;
@@ -493,4 +499,130 @@ test('naked Lv.10 Nord (STR 100, END 68, 168 FP) drains sharply over continuous 
   const netSpentFp = (startMax - nord.fatigue) / FATIGUE_MULTIPLIER;
   assert.equal(nord.fatigue, startMax - totalSpent, 'regen must not trigger between 0.90s Longsword swings');
   assert.ok(netSpentFp > 100, `expected > 100 FP spent across 12 swings, got ${netSpentFp}`);
+});
+
+test('pre-release regressions: racialOverride objects, rested sleep regen, Stamina potions, Broadsword 118, bound sprint lock, and Classic DFU migration', async () => {
+  const { applySpell } = await import('../../src/systems/effects.js');
+  const { potionBundle, potionBundleForItem } = await import('../../src/systems/potions.js');
+  const { loadPrefs, getPref, _resetForTests } = await import('../../src/systems/uiPrefs.js');
+
+  setPref('fatigueMode', 'combat');
+  setPref(SURVIVAL_PREF, 'veteran');
+
+  // 1. Canonical racialOverride objects (vampire / lichdom / ancient_lichdom / lycanthropy)
+  const vamp = makePlayer({
+    racialOverride: { kind: 'racialOverride', racial: 'vampire', ended: false },
+    survival: { lastAte: -2000, thirst: 999, sleepDebt: 2000, lastFelt: -25, lastMinute: 1000 },
+  });
+  const lich = makePlayer({
+    racialOverride: { kind: 'racialOverride', racial: 'lichdom', ended: false },
+    survival: { lastAte: -2000, thirst: 999, sleepDebt: 2000, lastFelt: -25, lastMinute: 1000 },
+  });
+  const archlich = makePlayer({
+    racialOverride: { kind: 'racialOverride', racial: 'ancient_lichdom', ended: false },
+    survival: { lastAte: -2000, thirst: 999, sleepDebt: 2000, lastFelt: -25, lastMinute: 1000 },
+  });
+  const wolfUntransformed = makePlayer({
+    racialOverride: { kind: 'racialOverride', racial: 'lycanthropy', isTransformed: false, ended: false },
+  });
+  const wolfTransformed = makePlayer({
+    racialOverride: { kind: 'racialOverride', racial: 'lycanthropy', isTransformed: true, ended: false },
+  });
+
+  assert.equal(isEntityVampire(vamp), true);
+  assert.equal(isEntityLich(lich), true);
+  assert.equal(isEntityLich(archlich), true);
+  assert.equal(isEntityTransformedWerecreature(wolfUntransformed), false);
+  assert.equal(isEntityTransformedWerecreature(wolfTransformed), true);
+  assert.equal(fatigueReserveRatio(lich, 1000), 1.0, 'Lich ignores C&C reserve caps including temperature');
+  assert.equal(fatigueReserveRatio(archlich, 1000), 1.0, 'Ancient Lich ignores C&C reserve caps');
+  assert.ok(fatigueReserveRatio(vamp, 1000) > 0.7, 'Vampire ignores hunger/thirst/sleep caps (only extreme temp)');
+  assert.equal(survivalRegenModifier(lich, 1000), 0, 'Lich takes no C&C regen penalty');
+
+  // 2. Well-rested player under default C&C Veteran has NO phantom -12% sleep regen penalty
+  const rested = makePlayer({
+    survival: { lastAte: 999, thirst: 0, sleepDebt: 0, lastFelt: 10, lastMinute: 1000, boons: [] },
+  });
+  assert.equal(survivalRegenModifier(rested, 1000), 0, 'well-rested player must not suffer phantom -12% sleep penalty');
+
+  // 3. Reserve cap hard floor is 25% in combat mode (prevents 1-swing instant Winded lockout)
+  const wrecked = makePlayer({
+    survival: { lastAte: -5000, thirst: 9999, sleepDebt: 9999, lastFelt: -60, lastMinute: 1000 },
+    activeEffects: [
+      { kind: 'disease', disease: DISEASES.Plague, incubationOver: true, ended: false },
+      { kind: 'disease', disease: DISEASES.Cholera, incubationOver: true, ended: false },
+    ],
+  });
+  assert.equal(fatigueReserveRatio(wrecked, 1000), 0.25, 'combat reserve cap floor must be 0.25');
+
+  // 4. Stamina potion 25% floor works for bundleType:'potion' regardless of locale name and for Skyrim Alchemy
+  const healed = [];
+  const drinker = makePlayer({ fatigue: 100 });
+  const sinks = { restoreFatigue: (n) => healed.push(n) };
+  const ruStaminaBundle = { ...potionBundle(10), name: 'Выносливость' }; // localized name must NOT break floor
+  if (ruStaminaBundle.effects?.length) {
+    applySpell(ruStaminaBundle, drinker, sinks, { rolls: () => 0.1 });
+    const minFloor = Math.round(maxFatigue(drinker) * 0.25);
+    assert.ok(healed.length > 0 && healed[0] >= minFloor, `localized Stamina potion must hit 25% floor (${healed[0]} vs ${minFloor})`);
+  }
+  const alchStamina = potionBundleForItem({
+    alch: { name: 'Restore Fatigue Brew', kind: 'potion', effects: [{ id: 'restore_fatigue', mag: 5, dur: 0, chance: 100 }] },
+  });
+  if (alchStamina?.effects?.length) {
+    healed.length = 0;
+    applySpell(alchStamina, drinker, sinks, { rolls: () => 0.1 });
+    const minFloor = Math.round(maxFatigue(drinker) * 0.25);
+    assert.ok(healed.length > 0 && healed[0] >= minFloor, `Skyrim Alchemy Stamina potion must hit 25% floor (${healed[0]} vs ${minFloor})`);
+  }
+
+  // 5. Broadsword (118) uses LongBlade skill and 1H formula, NOT ShortBlade
+  const sbOnly = makePlayer({ skills: new Array(35).fill(10) });
+  sbOnly.skills[SKILLS.ShortBlade] = 100;
+  sbOnly.skills[SKILLS.LongBlade] = 10;
+  const lbOnly = makePlayer({ skills: new Array(35).fill(10) });
+  lbOnly.skills[SKILLS.ShortBlade] = 10;
+  lbOnly.skills[SKILLS.LongBlade] = 100;
+  const broadsword = makeWeapon(WEAPONS.Broadsword);
+  assert.ok(combatSwingCost(broadsword, lbOnly) < combatSwingCost(broadsword, sbOnly), 'Broadsword must scale with LongBlade, not ShortBlade');
+
+  // 6. Bound entity enforces 0 FP and overMax sprint lock when motor calls _canSprint() with no args
+  const runner = makePlayer({ fatigue: 0 });
+  bindCombatStaminaEntity(runner);
+  try {
+    assert.equal(staminaAllowsSprint(), false, '0 FP blocks sprint via bound entity');
+    runner.fatigue = maxFatigue(runner);
+    assert.equal(staminaAllowsSprint(), true);
+    runner.items = [{ group: 'MiscItems', templateIndex: 0, weightInKg: 120, stackCount: 1 }];
+    assert.equal(staminaAllowsSprint(), false, '>100% encumbrance blocks sprint via bound entity');
+  } finally {
+    bindCombatStaminaEntity(null);
+  }
+
+  // 7. v0.9.1 Classic DFU shelf migrates to fatigueMode: 'classic'
+  const prevLS = globalThis.localStorage;
+  try {
+    const store = new Map();
+    store.set('dagger.ui.v1', JSON.stringify({
+      _rev: 2,
+      enhancedAI: false,
+      regionalRiskZones: 'off',
+      heroThreatMode: 'classic',
+      tacticalStagger: 'classic',
+      tacticalPacks: false,
+      livingMobTraits: 0,
+      livingDungeonMobTraits: 0,
+    }));
+    globalThis.localStorage = {
+      getItem: (k) => store.get(k) ?? null,
+      setItem: (k, v) => store.set(k, String(v)),
+      removeItem: (k) => store.delete(k),
+    };
+    _resetForTests();
+    loadPrefs();
+    assert.equal(getPref('fatigueMode'), 'classic', 'v0.9.1 Classic DFU shelf must preserve classic fatigueMode');
+  } finally {
+    if (prevLS === undefined) delete globalThis.localStorage;
+    else globalThis.localStorage = prevLS;
+    _resetForTests();
+  }
 });

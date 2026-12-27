@@ -180,7 +180,7 @@ import { combatSimScale, stepCombatTime } from '../combat/combatFeel.js';
 import { isTacticalConsuming, stepTacticalConsume, resetTacticalConsume, TACTICAL_CONSUME_HARM_TAIL_MS } from '../combat/tacticalConsume.js';
 import { isTacticalCasting, resetTacticalCast } from '../combat/tacticalCast.js';
 import { isPlayerBlocking } from '../combat/activeBlock.js';
-import { stepCombatStamina, noteStaminaSpend, isCombatStaminaActive } from '../combat/combatStamina.js';
+import { stepCombatStamina, noteStaminaSpend, isCombatStaminaActive, isEntityTransformedWerecreature } from '../combat/combatStamina.js';
 import { createCityGuards } from './cityGuards.js';   // ROAD-B: SpawnCityGuards' INDOOR arm needs a watch pool in the building
 import { createDroppedLoot, droppedLootHooks, containerDropPos } from './droppedLoot.js';
 import { createDroppedTorches } from './droppedTorches.js';   // HT1: the interior's dropped torches   // ID1: the interior's own ground pile; G5: its DaggerfallLoot identity
@@ -11334,7 +11334,7 @@ let _lastInteriorNecroAlertMs = 0;
       swimming: !!(player?.swimming || player?.isPlayerSwimming),
       waterWalking: !!isEntityWaterWalking(playerEntity),
       riding: !!player.riding,
-      isWerewolf: playerEntity.racialOverride === 'werewolf' || playerEntity.racialOverride === 'wereboar',
+      isWerewolf: isEntityTransformedWerecreature(playerEntity),
       timeScale: 1,
       nowMin: worldMinutes(),
       onSwimExhausted: () => (mode === 'dungeon' ? dungeonCtx?.onSwimExhausted?.() : onExhaustedInterior()),
@@ -12017,7 +12017,7 @@ let _lastInteriorNecroAlertMs = 0;
       if (isBowWeapon(interiorWeapon.playerWeapon.weapon)) {
         const shot = { summoned: false };   // STUCK-ARROWS: DFU's isArrowSummoned, carried by the shaft
         if (spendAmmoFor(playerEntity.items, interiorWeapon.playerWeapon.weapon, shot)) {
-          drainInteriorFatigue(swingFatigueCost(interiorWeapon.playerWeapon.weapon, playerEntity), { combatAction: true });
+          if (!interiorWeapon.playerWeapon.techniqueBlow) drainInteriorFatigue(swingFatigueCost(interiorWeapon.playerWeapon.weapon, playerEntity, { offHand: !!interiorWeapon.playerWeapon.offStrike }), { combatAction: true });
           tallySwingSkills(playerEntity, interiorWeapon.playerWeapon.weapon, interiorWeapon.playerWeapon.blowWeight);
           interiorArrows.fire(player.eye, eyeDir(), { fromPlayer: true, weapon: interiorWeapon.playerWeapon.weapon, muzzle: interiorWeapon.thunderlockMuzzle(fieldOfView()), summoned: shot.summoned }); interiorWeapon.noteShot?.(interiorWeapon.playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // #64: LastBowUsed rides the shaft - the impact prices off it   // ROAD-H H1c: ArrowFlight.fire applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
         }

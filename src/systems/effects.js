@@ -1514,7 +1514,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       if (raw > 0 && sinks.restoreFatigue) {
         const mode = getPref('fatigueMode');
         const csActive = mode === undefined || mode === 'combat' || mode === 'light';
-        const isPotion = Boolean(spell?.isPotion || spell?.potion || spell?.fromPotion || spell?.name === 'Stamina');
+        const isPotion = Boolean(spell?.bundleType === 'potion' || spell?.isPotion || spell?.potion || spell?.fromPotion || spell?.name === 'Stamina');
         if (csActive && isPotion && target?.isPlayer && !target.peer && typeof target.fatigue === 'number') {
           const minFloor = Math.round(maxFatigue(target) * 0.25);
           if (raw < minFloor) raw = minFloor;

@@ -454,12 +454,21 @@ import { tacticalCastSpeedMult } from '../combat/tacticalCastSpeed.js';
 
 /** @type {((entity?: any) => boolean) | null} */
 let _canSprint = null;
+/** @type {(() => void) | null} */
+let _onSprintDenied = null;
 /**
  * Leaf-safe registration for Combat Stamina's sprint lock gate (winded / 0 FP / >100% overload).
  * @param {((entity?: any) => boolean) | null} fn
  */
 export function registerCanSprint(fn) {
   _canSprint = typeof fn === 'function' ? fn : null;
+}
+/**
+ * Leaf-safe registration for rising-edge sprint-denied feedback (e.g. Winded HUD shake).
+ * @param {(() => void) | null} fn
+ */
+export function registerOnSprintDenied(fn) {
+  _onSprintDenied = typeof fn === 'function' ? fn : null;
 }
 import { getBool } from '../systems/settings/settings.js';   // AUDIT 28 W5: Controls/ToggleSneak (StartGameBehaviour :277)
 import { localizedText } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
@@ -3348,6 +3357,9 @@ export class PlayerMotor {
     if (this.grounded) {
       // TR1: CanRunUnlessRiding (:137-140) - a mount does not sprint.
       const sprintAllowed = isRiding(this.transportMode) || !_canSprint || _canSprint();
+      const tryingDenied = this._runMode && !isRiding(this.transportMode) && !sprintAllowed;
+      if (tryingDenied && !this._sprintDeniedPrev) _onSprintDenied?.();
+      this._sprintDeniedPrev = tryingDenied;
       this.isRunning = this._runMode && canRunUnlessRiding(this.transportMode) && sprintAllowed;
       if (!sprintAllowed) this._toggleRun = false;
       // CROUCH-SNEAK (a recorded departure, Port-Ledger A): CROUCHED IS SNEAKING. DFU keeps the two apart - a height

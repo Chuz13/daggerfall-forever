@@ -876,5 +876,4 @@ export function resetActiveBlock() {
   _state.profile = BLOCK_PROFILES.oneHanded;
   _parryIconCount = 0;
   _demoParryIcon.until = 0;
-  resetCombatStamina();
 }
