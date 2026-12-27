@@ -46,6 +46,7 @@ import { needLevel } from '../systems/survival/status.js';
 import { DISEASE_DATA } from '../systems/diseases.js';
 import { POISONS } from '../systems/poisons.js';
 import { RACES } from '../systems/races.js';
+import { hasPortfolio } from '../systems/apotheosis/apotheosisLive.js';
 
 export const FATIGUE_MODE_PREF = 'fatigueMode';
 export const FATIGUE_MODES = Object.freeze(['classic', 'classicPlus', 'light', 'combat']);
@@ -381,6 +382,16 @@ export function careerTartCombatMult(entity) {
 }
 
 /**
+ * Apotheosis War Portfolio (and Pax Amaranth Supreme God) -25% combat stamina cost discount.
+ * Kept strictly out of `movementFatigueMult` so it never double-dips `fatigueLess: 25` on movement/sprint.
+ * @param {any} entity
+ * @returns {number}
+ */
+export function warPortfolioCombatMult(entity) {
+  return hasPortfolio(entity, 'war') ? 0.75 : 1.0;
+}
+
+/**
  * Full movement fatigue multiplier: Athleticism * Orchard Tart * (1 - min(50, fatigueLess)/100).
  * Keeps `fatigueLess` (Redguard -25%, Pilgrim's Sandals, Firmament) strictly on movement/traversal.
  * @param {any} entity
@@ -496,12 +507,13 @@ export function combatSwingCost(weapon = null, entity = null, opts = undefined) 
   const matMult = weapon?.material !== undefined && weapon.material >= 0 ? getMaterialFatigueCostMultiplier(weapon.material) : 1.0;
   const raceMult = racialSwingFatigueMult(entity);
   const careerMult = careerTartCombatMult(entity);
+  const warMult = warPortfolioCombatMult(entity);
   const offMult = opts?.offHand ? 0.75 : 1.0;
   const encMult = entity ? encumbranceStaminaMods(entity).swingMult : 1.0;
 
   const finalFp = Math.max(
     COMBAT_STAMINA_CONST.MIN_SWING_FP,
-    baseFp * (1 - disc) * matMult * raceMult * careerMult * offMult * encMult * lightMult,
+    baseFp * (1 - disc) * matMult * raceMult * careerMult * warMult * offMult * encMult * lightMult,
   );
   return Math.max(1, Math.round(finalFp * FATIGUE_MULTIPLIER));
 }
@@ -523,7 +535,8 @@ export function combatBlockHitCost(profile, incomingDamage, entity, opts = undef
   const rearMult = opts?.rear ? 2.0 : 1.0;
   const raceMult = racialBlockFatigueMult(entity);
   const careerMult = careerTartCombatMult(entity);
-  return Math.max(1, Math.round(baseFp * dmgScale * rearMult * raceMult * careerMult * lightMult * FATIGUE_MULTIPLIER));
+  const warMult = warPortfolioCombatMult(entity);
+  return Math.max(1, Math.round(baseFp * dmgScale * rearMult * raceMult * careerMult * warMult * lightMult * FATIGUE_MULTIPLIER));
 }
 
 /**
@@ -539,7 +552,8 @@ export function combatShoveCost(profile, entity) {
   const baseFp = isShield ? COMBAT_STAMINA_CONST.SHOVE_SHIELD_FP : COMBAT_STAMINA_CONST.SHOVE_WEAPON_FP;
   const raceMult = racialBlockFatigueMult(entity);
   const careerMult = careerTartCombatMult(entity);
-  return Math.max(1, Math.round(baseFp * raceMult * careerMult * lightMult * FATIGUE_MULTIPLIER));
+  const warMult = warPortfolioCombatMult(entity);
+  return Math.max(1, Math.round(baseFp * raceMult * careerMult * warMult * lightMult * FATIGUE_MULTIPLIER));
 }
 
 /**
@@ -561,7 +575,8 @@ export function combatTechniqueCost(tech, entity = null) {
   const base = Math.max(0, Number(tech?.fatigue) || 0);
   const modeMult = isLightStaminaOn() ? 1.2 : 2.0;
   const careerMult = entity ? careerTartCombatMult(entity) : 1.0;
-  return Math.max(0, Math.round(base * modeMult * careerMult * FATIGUE_MULTIPLIER));
+  const warMult = warPortfolioCombatMult(entity);
+  return Math.max(0, Math.round(base * modeMult * careerMult * warMult * FATIGUE_MULTIPLIER));
 }
 
 /**

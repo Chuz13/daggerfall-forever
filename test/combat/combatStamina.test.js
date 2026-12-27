@@ -29,6 +29,8 @@ import {
   resetCombatStamina,
   stepCombatStamina,
   currentRegenPctPerSec,
+  movementFatigueMult,
+  warPortfolioCombatMult,
   getCombatStaminaHudState,
 } from '../../src/combat/combatStamina.js';
 import { swingFatigueCost, SWING_WEAPON_FATIGUE_LOSS, SWING_FATIGUE_COST } from '../../src/scenes/hostCombat.js';
@@ -425,4 +427,42 @@ test('stepCombatStamina regen, timeScale sprint exemption, swim pause, and Class
   assert.ok(capRule, '.hud-fatigue .hud-cap rule must exist in VITALS_CSS');
   assert.match(capRule[0], /z-index:\s*0\s*;/);
   assert.doesNotMatch(capRule[0], /z-index:\s*2\s*;/);
+});
+
+test('Apotheosis War Portfolio and Pax Amaranth grant -25% combat stamina discount without movement double-dip', () => {
+  setPref('fatigueMode', 'combat');
+  const sword = makeWeapon(WEAPONS.Longsword);
+  const mortal = makePlayer({ _mods: { fatigueLess: 25 } });
+  const warGod = makePlayer({
+    apotheosis: { ascended: true, stage: 'ascended', portfolio: 'war' },
+    _mods: { fatigueLess: 25 },
+  });
+  const supremeGod = makePlayer({
+    apotheosis: { ascended: true, stage: 'ascended', portfolio: 'magic', endgame: { supremeGod: true } },
+    _mods: { fatigueLess: 25 },
+  });
+  const magicGod = makePlayer({
+    apotheosis: { ascended: true, stage: 'ascended', portfolio: 'magic' },
+    _mods: { fatigueLess: 25 },
+  });
+
+  assert.equal(warPortfolioCombatMult(mortal), 1.0);
+  assert.equal(warPortfolioCombatMult(warGod), 0.75);
+  assert.equal(warPortfolioCombatMult(supremeGod), 0.75);
+  assert.equal(warPortfolioCombatMult(magicGod), 1.0);
+
+  // Swings
+  assert.ok(Math.abs(combatSwingCost(sword, warGod) / combatSwingCost(sword, mortal) - 0.75) < 0.02);
+  assert.ok(Math.abs(combatSwingCost(sword, supremeGod) / combatSwingCost(sword, mortal) - 0.75) < 0.02);
+  assert.equal(combatSwingCost(sword, magicGod), combatSwingCost(sword, mortal));
+
+  // Block hit, Shove, and Weapon Techniques
+  assert.ok(Math.abs(combatBlockHitCost(BLOCK_PROFILES.heavyShield, 20, warGod) / combatBlockHitCost(BLOCK_PROFILES.heavyShield, 20, mortal) - 0.75) < 0.02);
+  assert.ok(Math.abs(combatShoveCost(BLOCK_PROFILES.heavyShield, warGod) / combatShoveCost(BLOCK_PROFILES.heavyShield, mortal) - 0.75) < 0.02);
+  assert.ok(Math.abs(combatTechniqueCost({ fatigue: 10 }, warGod) / combatTechniqueCost({ fatigue: 10 }, mortal) - 0.75) < 0.02);
+  assert.equal(combatTechniqueCost({ fatigue: 10 }, magicGod), combatTechniqueCost({ fatigue: 10 }, mortal));
+
+  // No double-dip on movementFatigueMult (still 0.75 from fatigueLess: 25, never 0.5625)
+  assert.ok(Math.abs(movementFatigueMult(warGod) - 0.75) < 1e-6);
+  assert.ok(Math.abs(movementFatigueMult(supremeGod) - 0.75) < 1e-6);
 });
