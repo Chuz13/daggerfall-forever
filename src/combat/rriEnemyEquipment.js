@@ -315,7 +315,7 @@ export function assignRriEnemyEquipment(
           if (!isTwoHanded) add(mintArmor(randomShield(rolls), randomArmorMaterial(itemLevel, rolls)), true);
         }
         // left-hand weapon?
-        else if (dice100(chance, rolls()))
+        else if (!isTwoHanded && dice100(chance, rolls()))
           add(mintWeapon(secondaryWeapon(rolls), randomMaterial(itemLevel, rolls), rolls), read.equipsSecondary);
         if (!isFighter(cls)) armored = 80;
       } else {

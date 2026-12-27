@@ -95,6 +95,11 @@ test('COH-W5a: localProfDoor master(), disenchant(), reforge(), craft(), and dyn
   assert.equal(masterLinesOf(minted)?.length, 3);
   const st = await door.state('hero_01');
   assert.equal(st.data.master.made, true);
+  assert.equal(mr.data.day, 5, 'offline master() returns in-game day matching state.master');
+  // Same-day repeat must be refused with prof-master-day
+  const mrAgain = await door.master('hero_01', mRec.id, opts, 'Hero', 'rid_m2', null);
+  assert.equal(mrAgain.ok, false);
+  assert.equal(mrAgain.error, 'prof-master-day');
 });
 
 test('COH-W5a: foragingInstall professionToolLine follows offlineProfessions pref', () => {

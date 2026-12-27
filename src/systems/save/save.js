@@ -1083,7 +1083,7 @@ export function restorePlayer(entity, snap, spellsByIndex = null, { dryRun = fal
     console.warn(`[save] version mismatch (got ${snap?.v}, want ${SAVE_VERSION}); refusing`);
     return null;
   }
-  if (!dryRun) _restores++;   // PORTAL1: a load that lands - the world host ends its portals on the count's move
+  if (!dryRun) { _restores++; delete entity._lastWitchHunterAmbushMinutes; }   // PORTAL1: a load that lands - the world host ends its portals on the count's move; clear Witch Hunter cooldown stamp
   // AUDIT LIVED1b F3 (S4): THE ENVELOPE'S CLOCKS ARE READ ONCE, HERE. A clock is an unsigned minute count (DFU's
   // ToClassicDaggerfallTime answers a uint), and nothing legitimate writes another - but a tampered or corrupted one
   // reached every reader raw: at 2^53 the calendar loop's `i++` stands still and the page froze for good, a

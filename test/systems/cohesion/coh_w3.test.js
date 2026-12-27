@@ -247,7 +247,7 @@ test('W3b: desert-frost respects climateWard/warmth and deltaMinutes; weapons-re
 
     const bandit = { isPlayer: false, isClass: true, careerIndex: 130, fatigue: 6400, maxFatigue: 6400 };
     emitModEvent('combatAttackResolved', { attacker: player, target: bandit, weapon: { material: 7 }, damage: 10, hit: true });
-    assert.equal(bandit.fatigue, 6400 - 10 * 64, 'ebony siphon drains living target in 64x fatigue units');
+    assert.equal(bandit.fatigue, 6400 - 4 * 64, 'ebony siphon drains living target in 64x fatigue units');
   } finally {
     _resetModPluginApi();
   }

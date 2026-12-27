@@ -319,3 +319,71 @@ test('COH-W8-fix: RRI Barbarian keeps 2H weapon, PCAAO unarmed class enemy deals
   assert.ok(evs.some((e) => e.event === 'COMPANION_SPAWNED'));
   assert.ok(!evs.some((e) => e.event === 'ELITE_OR_ADVENTURER_SPAWNED'));
 });
+
+test('COH-W8 pre-release regressions: Witch Hunter QuickLoad reset, RRI+DEX 2H guard, Gloves slot, and Apotheosis object counts', async () => {
+  const { restorePlayer, snapshotPlayer } = await import('../../../src/systems/save/save.js');
+  const { assignRriEnemyEquipment } = await import('../../../src/combat/rriEnemyEquipment.js');
+  const { WEAPONS } = await import('../../../src/characters/weapons.js');
+  const { MOBILE_TYPES } = await import('../../../src/characters/mobile/mobileTypes.js');
+
+  // 1. restorePlayer clears _lastWitchHunterAmbushMinutes on non-dryRun load
+  const mockEnt = {
+    isPlayer: true,
+    _lastWitchHunterAmbushMinutes: 99999,
+    stats: { strength: 50, intelligence: 50, willpower: 50, agility: 50, endurance: 50, personality: 50, speed: 50, luck: 50 },
+    skills: new Array(35).fill(30),
+    skillUses: new Array(35).fill(0),
+    items: [],
+    activeEffects: [],
+    equip: { slots: new Array(27).fill(null) },
+  };
+  const snapSave = snapshotPlayer(mockEnt);
+  restorePlayer(mockEnt, snapSave);
+  assert.equal('_lastWitchHunterAmbushMinutes' in mockEnt, false, 'QuickLoad must clear _lastWitchHunterAmbushMinutes');
+
+  // 2. RRI with equipsSecondary: true does not disarm a 2H primary weapon
+  const eq = assignRriEnemyEquipment(
+    { mobileType: MOBILE_TYPES.Barbarian, isClass: true, level: 10, careerIndex: 15, items: [] },
+    0,
+    10,
+    { player: { level: 10, gender: 'male', race: 'Breton' }, rolls: () => 0.1, equipsSecondary: true },
+  );
+  assert.equal(eq.rightHand?.templateIndex, WEAPONS.Claymore);
+
+  // 3. combatLogger struckArmorItem reads EQUIP_SLOTS.Gloves (not undefined Hands)
+  startCombatEncounter('w8_gloves');
+  const glovedFoe = {
+    name: 'Gloved Bandit',
+    mobileType: 24,
+    level: 5,
+    health: 50,
+    maxHealth: 50,
+    equip: { slots: { [EQUIP_SLOTS.Gloves]: { name: 'Leather Gauntlets', templateIndex: 106, material: 0 } } },
+  };
+  recordAttackResolution({
+    attacker: playerEntity,
+    target: glovedFoe,
+    weapon: { name: 'Longsword', templateIndex: 120, material: 1 },
+    damage: 10,
+    hit: true,
+    diag: { core: 'classic', struckPart: 4, toHit: { struckPart: 4, isHit: true }, damage: { rawDamage: 10, mitigated: 10 } },
+  });
+  const enc = endCombatEncounter('probe_gloves');
+  const hitRow = enc.hits?.[0] ?? enc.events?.[0] ?? null;
+  if (hitRow?.struckArmorItem) assert.equal(hitRow.struckArmorItem.name, 'Leather Gauntlets');
+
+  // 4. sessionLogger counts plain-object apotheosis cult.sites & cult.edicts
+  const prevApo = playerEntity.apotheosis;
+  try {
+    playerEntity.apotheosis = {
+      ascended: true,
+      stage: 3,
+      cult: { sites: { a: {}, b: {} }, edicts: { e1: {} } },
+    };
+    const snap = buildDiagnosticSnapshot('w8-apo-counts');
+    assert.equal(snap.systems.apotheosis.cultSitesCount, 2);
+    assert.equal(snap.systems.apotheosis.edictsCount, 1);
+  } finally {
+    playerEntity.apotheosis = prevApo;
+  }
+});

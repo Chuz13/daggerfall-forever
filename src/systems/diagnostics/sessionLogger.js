@@ -323,8 +323,9 @@ export function buildDiagnosticSnapshot(triggerReason = 'manual') {
   let apotheosis = null;
   try {
     const apo = p.apotheosis;
-    const cultSites = Array.isArray(apo?.cultSites) ? apo.cultSites : (apo?.cult?.sites && Array.isArray(apo.cult.sites) ? apo.cult.sites : []);
-    const edicts = Array.isArray(apo?.edicts) ? apo.edicts : (Array.isArray(apo?.cult?.edicts) ? apo.cult.edicts : []);
+    const countOf = (v) => (Array.isArray(v) ? v.length : (v && typeof v === 'object' ? Object.keys(v).length : 0));
+    const cultSitesCount = countOf(apo?.cultSites ?? apo?.cult?.sites);
+    const edictsCount = countOf(apo?.edicts ?? apo?.cult?.edicts);
     apotheosis = {
       ascended: Boolean(isAscendedGod(p)),
       supremeGod: Boolean(isSupremeGod(p)),
@@ -334,8 +335,8 @@ export function buildDiagnosticSnapshot(triggerReason = 'manual') {
       faith: apo?.faith ?? 0,
       maxFaith: getFaithMax(p),
       apostasy: apo?.apostasy ?? 0,
-      edictsCount: edicts.length,
-      cultSitesCount: cultSites.length,
+      edictsCount,
+      cultSitesCount,
       endgameCrisisStage: apo?.endgameCrisis?.stage ?? apo?.endgameCrisisStage ?? null,
       godWeaponForged: Boolean(apo?.godWeaponForged || packItems.some((it) => it?.apotheosisGodWeapon)),
       roadBlessingActive: Boolean(apo?.roadBlessing && (apo.roadBlessing.expiresAtMinutes ?? 0) > wMin),
@@ -618,7 +619,7 @@ export function buildDiagnosticSnapshot(triggerReason = 'manual') {
       survival,
       combatStamina: (() => {
         try {
-          const st = getCombatStaminaHudState(p);
+          const st = getCombatStaminaHudState(p, wMin);
           const enc = encumbranceStaminaMods(p);
           return {
             mode: st.mode,

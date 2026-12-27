@@ -883,6 +883,8 @@ export function createLocalProfDoor(playerEntity, deps) {
 
     async master(character, recipe, lines, name, rid, dye = null) {
       const rec = getRecord();
+      const day = currentDay();
+      if (rec.master?.made && rec.master?.day === day) return { ok: false, error: 'prof-master-day' };
       const r = recipeById(recipe);
       if (!r) return { ok: false, error: 'bad-recipe' };
       if (masterChoiceRefusal(r, lines)) return { ok: false, error: 'prof-master-lines' };
@@ -896,7 +898,6 @@ export function createLocalProfDoor(playerEntity, deps) {
       const rolled = rollMasterLines(r, lines, seed);
       if (!rolled) return { ok: false, error: 'prof-master-lines' };
       const recLines = masterRecordLines(rolled);
-      const day = currentDay();
       const nowS = Math.max(0, Math.floor(nowMinutes() * 60));
       const safeH = typeof character === 'string' && /^[A-Za-z0-9_-]{4,64}$/.test(character)
         ? character
@@ -937,7 +938,7 @@ export function createLocalProfDoor(playerEntity, deps) {
           first: true,
           firstPaid: true,
           dye: Number.isInteger(dye) ? dye : null,
-          day: masterDayOf(nowS),
+          day,
           lines: rolled,
           pieces: [{ provenance: pid, record }],
           track: t,

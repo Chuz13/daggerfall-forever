@@ -38,7 +38,7 @@ const BODY_PART_SLOTS = [
   EQUIP_SLOTS.RightArm,
   EQUIP_SLOTS.LeftArm,
   EQUIP_SLOTS.ChestArmor,
-  EQUIP_SLOTS.Hands,
+  EQUIP_SLOTS.Gloves,
   EQUIP_SLOTS.LegsArmor,
   EQUIP_SLOTS.Feet,
 ];

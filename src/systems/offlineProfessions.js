@@ -275,6 +275,7 @@ export function createOfflineProfBook({
     storage: appStorage(),
     character: () => characterIdOf(playerEntity),
     now,
+    masterDay: () => Math.floor(nowMinutes() / 1440),
     carry,
     turnMs: 0,
     offlineAnyGoods: true,
