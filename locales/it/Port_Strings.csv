@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Abilità
 grimoire.dial.items,Oggetti
 grimoire.dial.map,Mappa
 grimoire.dial.magic,Magia
+features.fatigueMode.title,Modello di fatica e vigore
+features.fatigueMode.note,"Scegli come si comporta la Fatica in combattimento e movimento. Vigore di combattimento aggiunge costi fissi per armi e parate, rigenerazione in tempo reale e limiti di riserva di sopravvivenza senza collasso a terra. Classico+ mantiene il precedente modello 0.75x. Classico DFU ripristina le regole originali."
+features.fatigueMode.classic,Classico DFU
+features.fatigueMode.classicPlus,Classico+
+features.fatigueMode.light,Vigore di combattimento (Leggero)
+features.fatigueMode.combat,Vigore di combattimento
+combat.stamina.winded,Senza fiato
+combat.stamina.drained,Prosciugato

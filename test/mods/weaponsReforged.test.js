@@ -1,6 +1,7 @@
 // @ts-check
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { setPref, resetPrefs } from '../../src/systems/uiPrefs.js';
 import {
   registerVirtualMod,
   _resetModRegistry,
@@ -140,7 +141,9 @@ test('weapons-reforged: materials data sync and multipliers calculation', () => 
   assert.equal(getMaterialSwingSpeedMultiplier(WEAPON_MATERIALS.Elven, 50), 1.2);
   assert.equal(getMaterialFatigueCostMultiplier(WEAPON_MATERIALS.Elven), 0.8);
   const elvenWeapon = { material: WEAPON_MATERIALS.Elven };
+  setPref('fatigueMode', 'classicPlus');
   assert.equal(swingFatigueCost(elvenWeapon), Math.round(SWING_FATIGUE_COST * 0.8)); // 6 fatigue vs default 8
+  resetPrefs();
 
   // 3. Condition loss multipliers (Silver breaks faster, Dwarven is durable)
   assert.equal(getMaterialConditionLossMultiplier(WEAPON_MATERIALS.Silver), 1.5);

@@ -12,6 +12,7 @@ import { registerRunSpeedMod } from '../../player/motor.js';
 import { registerCustomEffectCost } from '../spellcost.js';
 import { registerCustomSpellEffect } from '../spell/spellEffects.js';
 import { chronoHastePower, hasActiveEffect, cureAllOfKind, maxFatigue, registerModEffectKind } from '../effects.js';
+import { clearStaminaDelay } from '../../combat/combatStamina.js';
 import { CHAIN_RANGE_TYPE } from '../spell/chainSpell.js';
 import { playerEntity } from '../../characters/playerEntity.js';
 import { registerSkill, isSkillRegistered, ensureCustomSkillEntry } from '../skills.js';
@@ -111,7 +112,10 @@ export function createChronoRewindBuffer() {
       const restoredHp = Math.max(0, Math.round(nextHp - curHp));
       const restoredFatigue = Math.max(0, Math.round(nextFat - curFat));
       if (restoredHp > 0) entity.health = curHp + restoredHp;
-      if (restoredFatigue > 0) entity.fatigue = curFat + restoredFatigue;
+      if (restoredFatigue > 0) {
+        entity.fatigue = curFat + restoredFatigue;
+        clearStaminaDelay();
+      }
       let cured = 0;
       if (hasActiveEffect(entity, 'poison')) {
         cureAllOfKind(entity, 'poison');

@@ -909,7 +909,7 @@ function runEffectRound(a, target, sinks, rolls) {
   } else if (a.kind === 'continuousDamageFatigue') {
     // DamageFatigueFromSource(..., assignMultiplier: true) - x64
     const n = effectMagnitude(a.effect, a.casterLevel, a.saveScaled ?? true, a.element, a.flag, target, rolls);
-    if (n > 0 && sinks.drainFatigue) sinks.drainFatigue(n * FATIGUE_MULTIPLIER, a);   // AUDIT DUEL1 B3: the entry rides along - a duel's fatigue damage never empties the bar (the exhaustion collapse can kill)
+    if (n > 0 && sinks.drainFatigue) sinks.drainFatigue(n * FATIGUE_MULTIPLIER, a?.bundleDuel ? { bundleDuel: true, passive: true } : { passive: true });   // AUDIT DUEL1 B3: passive round tick suppresses regen without resetting winded
     handleAttackFromSource(a.caster);
   } else if (a.kind === 'regenerate') {
     // Regenerate.MagicRound: IncreaseHealth(GetMagnitude) every round
@@ -1500,8 +1500,8 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
       if (caster?.entity) {
         const n = magnitude(e);
         if (n > 0) {
-          if (sinks.drainFatigue) sinks.drainFatigue(n * FATIGUE_MULTIPLIER);
-          if (caster.sinks?.restoreFatigue) caster.sinks.restoreFatigue(n * FATIGUE_MULTIPLIER);
+          if (sinks.drainFatigue) sinks.drainFatigue(n * FATIGUE_MULTIPLIER, { hostile: true });
+          if (caster.sinks?.restoreFatigue) caster.sinks.restoreFatigue(n * FATIGUE_MULTIPLIER, { clearDelay: true });
           out.fatigueDrained = (out.fatigueDrained ?? 0) + 1;
         }
       }
@@ -1510,8 +1510,17 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
     }
     if (isHealFatigue(e)) {
       // HealFatigue (10, 9): instant IncreaseFatigue(mag, x64).
-      const n = magnitude(e);
-      if (n > 0 && sinks.restoreFatigue) sinks.restoreFatigue(n * FATIGUE_MULTIPLIER);
+      let raw = magnitude(e) * FATIGUE_MULTIPLIER;
+      if (raw > 0 && sinks.restoreFatigue) {
+        const mode = getPref('fatigueMode');
+        const csActive = mode === undefined || mode === 'combat' || mode === 'light';
+        const isPotion = Boolean(spell?.isPotion || spell?.potion || spell?.fromPotion || spell?.name === 'Stamina');
+        if (csActive && isPotion && target?.isPlayer && !target.peer && typeof target.fatigue === 'number') {
+          const minFloor = Math.round(maxFatigue(target) * 0.25);
+          if (raw < minFloor) raw = minFloor;
+        }
+        sinks.restoreFatigue(raw, { clearDelay: true });
+      }
       pushInstantMarker(target, 'healFatigue', e);
       out.fatigueHealed = (out.fatigueHealed ?? 0) + 1;
       continue;
@@ -1530,7 +1539,7 @@ export function applySpell(spell, casterLevel, target, sinks, rolls = Math.rando
     if (isDamageFatigue(e)) {
       // DamageFatigue (4, 1): instant DamageFatigueFromSource(mag, x64).
       const n = magnitude(e);
-      if (n > 0 && sinks.drainFatigue) sinks.drainFatigue(n * FATIGUE_MULTIPLIER, duelCast ? DUEL_SOURCE : undefined);   // AUDIT DUEL1 B3: a duel's, marked as its rounds are
+      if (n > 0 && sinks.drainFatigue) sinks.drainFatigue(n * FATIGUE_MULTIPLIER, duelCast ? { bundleDuel: true, hostile: true } : { hostile: true });   // AUDIT DUEL1 B3: a duel's, marked as its rounds are
       handleAttackFromSource(caster?.entity ?? null);
       pushInstantMarker(target, 'damageFatigue', e);
       out.fatigueDrained = (out.fatigueDrained ?? 0) + 1;

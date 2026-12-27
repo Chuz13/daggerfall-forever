@@ -10,6 +10,7 @@ export const DIFFICULTY_PRESET_ROWS = Object.freeze([
   'tactical-packs',
   'living-mob-traits',
   'living-dungeon-mob-traits',
+  'fatigue-mode',
 ]);
 
 export const DIFFICULTY_PRESETS = Object.freeze([
@@ -25,6 +26,7 @@ export const DIFFICULTY_PRESETS = Object.freeze([
       'tactical-packs': false,
       'living-mob-traits': 0,
       'living-dungeon-mob-traits': 0,
+      'fatigue-mode': 'classic',
     }),
   }),
   Object.freeze({
@@ -39,6 +41,7 @@ export const DIFFICULTY_PRESETS = Object.freeze([
       'tactical-packs': true,
       'living-mob-traits': 2,
       'living-dungeon-mob-traits': 2,
+      'fatigue-mode': 'combat',
     }),
   }),
   Object.freeze({
@@ -53,6 +56,7 @@ export const DIFFICULTY_PRESETS = Object.freeze([
       'tactical-packs': true,
       'living-mob-traits': 2,
       'living-dungeon-mob-traits': 2,
+      'fatigue-mode': 'combat',
     }),
   }),
   Object.freeze({
@@ -67,6 +71,7 @@ export const DIFFICULTY_PRESETS = Object.freeze([
       'tactical-packs': true,
       'living-mob-traits': 3,
       'living-dungeon-mob-traits': 3,
+      'fatigue-mode': 'combat',
     }),
   }),
 ]);

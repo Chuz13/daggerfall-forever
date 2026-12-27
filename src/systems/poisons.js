@@ -162,7 +162,7 @@ function incrementPoisonEffects(entry, sinks, rolls, onAlert) {
       change('speed', -range(1, 5));
       break;
     case POISONS.Somnalius:
-      if (sinks.drainFatigue) sinks.drainFatigue(range(10, 100) * FATIGUE_MULTIPLIER); // DecreaseFatigue(n, true)
+      if (sinks.drainFatigue) sinks.drainFatigue(range(10, 100) * FATIGUE_MULTIPLIER, { passive: true }); // DecreaseFatigue(n, true)
       break;
     case POISONS.Pyrrhic_Acid:
       if (sinks.hurt) sinks.hurt(range(1, 30));
@@ -176,7 +176,7 @@ function incrementPoisonEffects(entry, sinks, rolls, onAlert) {
       change('personality', -range(10, 20));
       break;
     case POISONS.Indulcet:
-      if (sinks.drainFatigue) sinks.drainFatigue(range(10, 100) * FATIGUE_MULTIPLIER);
+      if (sinks.drainFatigue) sinks.drainFatigue(range(10, 100) * FATIGUE_MULTIPLIER, { passive: true });
       change('luck', range(4, 10)); // the drug's POSITIVE mod
       break;
     case POISONS.Sursum:
@@ -185,7 +185,7 @@ function incrementPoisonEffects(entry, sinks, rolls, onAlert) {
       break;
     case POISONS.Quaesto_Vil:
       change('willpower', -range(1, 4));
-      if (sinks.restoreFatigue) sinks.restoreFatigue(range(5, 10) * FATIGUE_MULTIPLIER); // IncreaseFatigue(n, true)
+      if (sinks.restoreFatigue) sinks.restoreFatigue(range(5, 10) * FATIGUE_MULTIPLIER, { clearDelay: true }); // IncreaseFatigue(n, true)
       break;
     case POISONS.Aegrotat:
       change('endurance', -range(1, 5));

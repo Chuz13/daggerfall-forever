@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Compétences
 grimoire.dial.items,Objets
 grimoire.dial.map,Carte
 grimoire.dial.magic,Magie
+features.fatigueMode.title,Modèle de fatigue et d’endurance
+features.fatigueMode.note,"Choisissez le comportement de la Fatigue en combat et en déplacement. Endurance de combat ajoute des coûts fixes d’arme et de parade, une régénération en temps réel et des plafonds de survie sans effondrement sur terre. Classique+ conserve l’ancien modèle 0.75x. Classique DFU rétablit les règles d’origine."
+features.fatigueMode.classic,Classique DFU
+features.fatigueMode.classicPlus,Classique+
+features.fatigueMode.light,Endurance de combat (Légère)
+features.fatigueMode.combat,Endurance de combat
+combat.stamina.winded,Essoufflé
+combat.stamina.drained,Drainé

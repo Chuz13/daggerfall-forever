@@ -1,4 +1,4 @@
-import { test, afterEach } from 'node:test';
+import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -63,6 +63,7 @@ import { withDom } from '../../invdrag.mjs';
 // to see other people's campfires makes sense") added the last.
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+beforeEach(() => { setPref('fatigueMode', 'classicPlus'); });
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const S = EQUIP_SLOTS;
 const CASUAL = SURVIVAL_RULES.casual;

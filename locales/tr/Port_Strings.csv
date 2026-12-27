@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Beceriler
 grimoire.dial.items,Eşyalar
 grimoire.dial.map,Harita
 grimoire.dial.magic,Büyü
+features.fatigueMode.title,Yorgunluk ve dayanıklılık modeli
+features.fatigueMode.note,"Yorgunluğun savaş ve harekette nasıl davranacağını seçin. Savaş Dayanıklılığı sabit silah/blok bedelleri, gerçek zamanlı yenilenme ve karada bayılma olmadan hayatta kalma sınırları ekler. Klasik+ önceki 0.75x modelini korur. Klasik DFU özgün kuralları geri yükler."
+features.fatigueMode.classic,Klasik DFU
+features.fatigueMode.classicPlus,Klasik+
+features.fatigueMode.light,Savaş Dayanıklılığı (Hafif)
+features.fatigueMode.combat,Savaş Dayanıklılığı
+combat.stamina.winded,Nefes nefese
+combat.stamina.drained,Tüketildi

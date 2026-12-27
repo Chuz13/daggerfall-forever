@@ -179,13 +179,15 @@ import { createExteriorFoes } from './exteriorFoes.js'; import { INTERIOR_CLEAR 
 import { combatSimScale, stepCombatTime } from '../combat/combatFeel.js';
 import { isTacticalConsuming, stepTacticalConsume, resetTacticalConsume, TACTICAL_CONSUME_HARM_TAIL_MS } from '../combat/tacticalConsume.js';
 import { isTacticalCasting, resetTacticalCast } from '../combat/tacticalCast.js';
+import { isPlayerBlocking } from '../combat/activeBlock.js';
+import { stepCombatStamina, noteStaminaSpend, isCombatStaminaActive } from '../combat/combatStamina.js';
 import { createCityGuards } from './cityGuards.js';   // ROAD-B: SpawnCityGuards' INDOOR arm needs a watch pool in the building
 import { createDroppedLoot, droppedLootHooks, containerDropPos } from './droppedLoot.js';
 import { createDroppedTorches } from './droppedTorches.js';   // HT1: the interior's dropped torches   // ID1: the interior's own ground pile; G5: its DaggerfallLoot identity
 import { sparedByPlayer } from '../combat/friendlyFire.js';   // AUDIT CC-B6: the thrown torch's pass
 import { createHitEffects } from './hitEffects.js';   // HE1: EnemyBlood.ShowBloodSplash, the fourth host
 import { hitSoundFor, ENEMY_HIT_VOLUME, PLAYER_HIT_VOLUME } from '../systems/soundClips.js';   // IF: the blow that lands on the player indoors   // AUDIT 58: DFU's two hit volumes
-import { entityIsParalyzed } from '../systems/effects.js';   // AUDIT 39r: the S19 gate is host-agnostic in DFU - the interior arm owes it too
+import { entityIsParalyzed, isEntityWaterWalking } from '../systems/effects.js';   // AUDIT 39r: the S19 gate is host-agnostic in DFU - the interior arm owes it too
 import { knockedDown, playerStaggerLocked } from '../systems/blowEffects.js';   // TELL6e: knocked down, no swing
 import { flashPlayerDamage } from '../ui/damageFlash.js';   // AUDIT 39r: ShowPlayerDamage - an arrow indoors comes through the same door as a blow
 import { sensesContext, subscribeFoePools } from './shared.js';   // IF: the one senses builder every pool is handed; AUDIT 58: and the magic-round fan-out both of them owe
@@ -1562,10 +1564,11 @@ export function createWorldModes(host) {
       }
     } finally { _inExhaustion = false; }
   }
-  const drainInteriorFatigue = (n) => {
+  const drainInteriorFatigue = (n, meta = null) => {
     if (n <= 0) return;
     playerEntity.fatigue = clampFatigue(playerEntity, (playerEntity.fatigue ?? 0) - n);   // AUDIT C&C N5: SetFatigue's clamp, the ceiling too
-    if (playerEntity.fatigue <= 0 && playerEntity.health > 0) onExhaustedInterior();
+    noteStaminaSpend(playerEntity, n, meta);
+    if (playerEntity.fatigue <= 0 && playerEntity.health > 0 && !isCombatStaminaActive()) onExhaustedInterior();
   };
   const presentInteriorDeath = () => {
     host.csaOnPlayerDeath?.();   // CSA-J (the audit): PlayerEntity.OnDeath -> ComeSailAway.OnPlayerDeath, indoors too
@@ -11320,6 +11323,22 @@ let _lastInteriorNecroAlertMs = 0;
     if (gambitLeanNow) cam.pos = gambitLeanNow.eye;
     const lookFwd = gambitLeanNow?.fwd ?? fwd;
     stepCombatTime(dt, { paused: overlayHeld });
+    stepCombatStamina(dt, {
+      entity: playerEntity,
+      paused: overlayHeld || !!playerEntity.isResting || !!playerEntity.isLoitering,
+      inCombat: (mode === 'dungeon' ? !!dungeonCtx?.enemiesNearby?.() : interiorEnemiesNearby()) || playerHarmedWithin(TACTICAL_CONSUME_HARM_TAIL_MS),
+      blocking: isPlayerBlocking(),
+      sprinting: !!player.isRunning && !player.riding && !player.standing,
+      standing: !!player.standing,
+      climbing: !!player.climb?.isClimbing,
+      swimming: !!(player?.swimming || player?.isPlayerSwimming),
+      waterWalking: !!isEntityWaterWalking(playerEntity),
+      riding: !!player.riding,
+      isWerewolf: playerEntity.racialOverride === 'werewolf' || playerEntity.racialOverride === 'wereboar',
+      timeScale: 1,
+      nowMin: worldMinutes(),
+      onSwimExhausted: () => (mode === 'dungeon' ? dungeonCtx?.onSwimExhausted?.() : onExhaustedInterior()),
+    });
     stepTacticalConsume(dt, {
       paused: overlayHeld,
       entity: playerEntity,
@@ -12004,8 +12023,8 @@ let _lastInteriorNecroAlertMs = 0;
         }
         continue;
       }
-      // "// Fatigue loss" - unconditional, whatever the swing meets.
-      drainInteriorFatigue(swingFatigueCost(interiorWeapon.playerWeapon.weapon, playerEntity));
+      // "// Fatigue loss" - unconditional, whatever the swing meets (skipped if a Weapon Technique already paid its cost).
+      if (!interiorWeapon.playerWeapon.techniqueBlow) drainInteriorFatigue(swingFatigueCost(interiorWeapon.playerWeapon.weapon, playerEntity, { offHand: !!interiorWeapon.playerWeapon.offStrike }));
       // IF: ...and an interior swing CAN meet an enemy now. This was
       // `envAttack` alone, on the strength of a true premise that has
       // stopped being true: with no interior pool there was never a
@@ -14543,9 +14562,9 @@ let _lastInteriorNecroAlertMs = 0;
     // question is asked (see its note at the stack's construction).
     get overlayHeld() { return (mode === 'interior' && interiorPaused()) || (mode === 'dungeon' && !!dungeonCtx?.uiOverlayActive); },
     /** CSA-J (the audit): PlayerEntity.DecreaseFatigue indoors - the mode's own door and its collapse (true: handled). */
-    drainPlayerFatigue: (n) => {
-      if (mode === 'dungeon' && dungeonCtx?.drainPlayerFatigue) { dungeonCtx.drainPlayerFatigue(n); return true; }
-      if (mode === 'interior') { drainInteriorFatigue(n); return true; }
+    drainPlayerFatigue: (n, meta = null) => {
+      if (mode === 'dungeon' && dungeonCtx?.drainPlayerFatigue) { dungeonCtx.drainPlayerFatigue(n, meta); return true; }
+      if (mode === 'interior') { drainInteriorFatigue(n, meta); return true; }
       return false;
     },
     /** AUDIT 64 F35 (review round): the same union, asked of the

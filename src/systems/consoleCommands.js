@@ -271,6 +271,20 @@ import {
   combatBloodLensTier,
 } from '../combat/combatFeel.js';
 import { activeBlockOn, combatParryGlintMode, blockProfileFor, triggerActiveBlockDemo } from '../combat/activeBlock.js';
+import { maxFatigue as csMaxFatigue } from './statMods.js';
+import {
+  FATIGUE_MODES,
+  FATIGUE_MODE_PREF,
+  clearStaminaDelay,
+  fatigueModeNow,
+  getCombatStaminaHudState,
+  noteStaminaSpend,
+  resetCombatStamina,
+  armorRegenPenalty,
+  survivalRegenModifier,
+  encumbranceStaminaMods,
+  activeHostileFatigueRegenMult,
+} from '../combat/combatStamina.js';
 import { modernMouseCombatOn } from '../ui/input.js';
 import { LOOK_KIND_ORDER } from '../net/appearanceLaw.js';
 import { looksCount, lookGroups, unlockAllAppearances, resetAppearances } from './appearances.js';
@@ -1296,9 +1310,8 @@ registerCommand('weather', 'Set current weather: weather <type|0..6>', 'weather 
 function handleHealCommand() {
   if (!playerEntity) return 'No player entity found.';
   playerEntity.health = playerEntity.maxHealth ?? playerEntity.health ?? 50;
-  const str = playerEntity.stats?.strength ?? 50;
-  const end = playerEntity.stats?.endurance ?? 50;
-  playerEntity.fatigue = (str + end) * 64;
+  playerEntity.fatigue = csMaxFatigue(playerEntity);
+  clearStaminaDelay();
   if (playerEntity.maxMagicka != null) {
     playerEntity.magicka = playerEntity.maxMagicka;
   } else if (playerEntity.stats?.intelligence != null) {
@@ -1357,9 +1370,8 @@ function handleSetFatigueCommand(args = []) {
   if (!playerEntity) return 'No player entity found.';
   if (!args || !args.length) return 'Usage: set_fatigue <amount|percent%>. Examples: set_fatigue 0, set_fatigue 50, set_fatigue 10%';
   const arg = String(args[0]).trim();
-  const str = playerEntity.stats?.strength ?? 50;
-  const end = playerEntity.stats?.endurance ?? 50;
-  const maxF = (str + end) * 64;
+  const maxF = Math.max(1, csMaxFatigue(playerEntity));
+  const maxDisplayPts = Math.round(maxF / 64);
 
   let targetValue;
   if (arg.endsWith('%')) {
@@ -1371,8 +1383,8 @@ function handleSetFatigueCommand(args = []) {
     if (!Number.isFinite(val) || val < 0) return 'Invalid fatigue value. Must be a non-negative number.';
     if (val === 0) {
       targetValue = 0;
-    } else if (val <= (str + end)) {
-      // Interpreted as display points (0..(str+end)), scale by 64
+    } else if (val <= maxDisplayPts) {
+      // Interpreted as display points (0..(maxF/64)), scale by 64
       targetValue = Math.round(val * 64);
     } else {
       // Interpreted as raw fatigue points
@@ -1381,6 +1393,7 @@ function handleSetFatigueCommand(args = []) {
   }
 
   playerEntity.fatigue = Math.max(0, Math.min(maxF, targetValue));
+  if (playerEntity.fatigue > 0) clearStaminaDelay();
   surfacePlayer?.();
   const displayVal = Math.round(playerEntity.fatigue / 64);
   const maxDisplay = Math.round(maxF / 64);
@@ -1390,6 +1403,45 @@ function handleSetFatigueCommand(args = []) {
 registerCommand('set_fatigue', 'Set player fatigue: set_fatigue <amount|percent%>', 'set_fatigue <amount|percent%>', handleSetFatigueCommand);
 registerCommand('setfatigue', 'Set player fatigue: setfatigue <amount|percent%>', 'setfatigue <amount|percent%>', handleSetFatigueCommand);
 registerCommand('fatigue', 'Set player fatigue: fatigue <amount|percent%>', 'fatigue <amount|percent%>', handleSetFatigueCommand);
+
+function handleStaminaCommand(args = []) {
+  const sub = String(args?.[0] ?? 'status').trim().toLowerCase();
+  if (sub === 'mode') {
+    const next = String(args?.[1] ?? '').trim();
+    const matched = FATIGUE_MODES.find((m) => m.toLowerCase() === next.toLowerCase());
+    if (!matched) return `Usage: stamina mode <${FATIGUE_MODES.join('|')}> (current: ${fatigueModeNow()})`;
+    setPref(FATIGUE_MODE_PREF, matched);
+    resetCombatStamina();
+    return `fatigueMode -> ${matched}`;
+  }
+  if (!playerEntity) return 'No player entity found.';
+  if (sub === 'clear') {
+    clearStaminaDelay();
+    return 'Combat Stamina delay & winded cleared.';
+  }
+  if (sub === 'winded') {
+    playerEntity.fatigue = 0;
+    noteStaminaSpend(playerEntity, 64, { inCombat: true, triggerWinded: true });
+    surfacePlayer?.();
+    const st = getCombatStaminaHudState(playerEntity);
+    return `Player winded: fatigue=0, windedLeft=${st.windedLeft.toFixed(2)}s (mode=${st.mode}).`;
+  }
+  const st = getCombatStaminaHudState(playerEntity);
+  const armorPen = Math.round(armorRegenPenalty(playerEntity) * 100);
+  const survMod = Math.round(survivalRegenModifier(playerEntity) * 100);
+  const enc = encumbranceStaminaMods(playerEntity);
+  const fxMult = activeHostileFatigueRegenMult(playerEntity);
+  const curPts = Math.round((playerEntity.fatigue ?? 0) / 64);
+  const effPts = Math.round(st.effectiveMax / 64);
+  const maxPts = Math.round(st.max / 64);
+  return [
+    `stamina mode=${st.mode} active=${st.active}`,
+    `FP=${curPts}/${effPts} (max ${maxPts}, cap=${Math.round(st.reservePct * 100)}%, raw=${Math.round(playerEntity.fatigue ?? 0)}/${st.effectiveMax}/${st.max})`,
+    `regen=${(st.regenPctPerS * 100).toFixed(1)}%/s delay=${st.delayLeft.toFixed(2)}s winded=${st.winded ? st.windedLeft.toFixed(2) + 's' : 'no'}`,
+    `mods: armor=-${armorPen}% surv=${survMod >= 0 ? '+' : ''}${survMod}% enc=${Math.round(enc.ratio * 100)}%(pen=-${Math.round(enc.regenPenalty * 100)}%) fx=x${fxMult.toFixed(2)}`,
+  ].join(' | ');
+}
+registerCommand('stamina', 'Inspect or control Combat Stamina: stamina [status|mode <classic|classicPlus|light|combat>|winded|clear]', 'stamina [status|mode <m>|winded|clear]', handleStaminaCommand);
 
 export const MATERIAL_ALIASES = new Map([
   ['iron', 0],

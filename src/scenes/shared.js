@@ -11,6 +11,7 @@ import '../systems/item/itemLaw.js';   // INT1 (bible/06-Systems/Integrity-Arc.m
 import { NetRandom } from '../formats/netRuntime.js';   // HAZE1: System.Random's one port (the stars' generator)
 import { swingHeld } from '../ui/input.js';   // FIX-F: the swing button through the registry
 import { isTacticalCasting } from '../combat/tacticalCast.js';
+import { noteStaminaSpend, clearStaminaDelay, isCombatStaminaActive, effectiveMaxFatigue } from '../combat/combatStamina.js';
 import { ImgFile } from '../formats/imgFile.js';
 import { SkyFile } from '../formats/skyFile.js';
 import { SkyRenderer, buildDaySkyPanorama, buildNightSkyPanorama, buildFallbackSkyPanorama, nightSkyImageName } from '../render/skyRenderer.js';
@@ -1805,14 +1806,18 @@ export function createPlayerTicker(entity, { say = () => {}, onLevelUp = null, o
       if (a?.bundleDuel) n = Math.min(n, Math.max(0, (entity.fatigue ?? 0) - 1));   // AUDIT DUEL1 B3: a duel opponent's fatigue damage over time leaves 1 - the collapse at 0 can kill
       if (n <= 0) return;
       entity.fatigue = clampFatigue(entity, (entity.fatigue ?? 0) - n);   // AUDIT C&C N5: SetFatigue's clamp, the ceiling too
-      // AUDIT 23 (C5: hosts-5 = entity-3) - DaggerfallEntity.cs:360-366:
-      // EVERY fatigue write clamps and, at 0 with health left, raises
-      // OnExhausted - the collapse was dungeon-only; the host passes
-      // its presenter (the rest hour, or a tenth of the health in the
-      // water or with foes about, via exhaustionOutcome - SPENT-ASHORE).
-      if (entity.fatigue <= 0 && (entity.health ?? 0) > 0) onExhausted?.();
+      noteStaminaSpend(entity, n, a);
+      // AUDIT 23 (C5: hosts-5 = entity-3): dry-land Combat Stamina never fires SPENT-ASHORE / collapse; water keeps SWIM-SPENT.
+      if (entity.fatigue <= 0 && (entity.health ?? 0) > 0 && !isCombatStaminaActive()) onExhausted?.();
     },
-    restoreFatigue: (n) => { if (n > 0) entity.fatigue = Math.min(maxFatigue(entity), (entity.fatigue ?? 0) + n); },   // C5: the MaxFatigue clamp
+    restoreFatigue: (n, a = null) => {
+      if (n > 0) {
+        const cap = isCombatStaminaActive() ? effectiveMaxFatigue(entity) : maxFatigue(entity);
+        const ceiling = Math.max(cap, entity.fatigue ?? 0);
+        entity.fatigue = Math.min(ceiling, (entity.fatigue ?? 0) + n);
+        if (!a || a.clearDelay !== false) clearStaminaDelay();
+      }
+    },   // C5: the MaxFatigue clamp
     say,
   };
   // AUDIT 24 (wave 32) - THE BROKER'S SUBSCRIBERS. EntityEffectBroker raises

@@ -68,6 +68,7 @@ import { playerDoor, oweFoe } from './playerDoor.js';
 import { foeGroup, TOLL_REFUND_S } from './loot/lootPowers.js'; // the loot's one foe group (a class foe is a man - AUDIT SCHOOLS L1 H2); its felling bound (AUDIT MARTIAL L1 M1)
 import { regenShare } from './courtRules.js'; // WBX6 / EVENT-RULES: a made level holds regeneration (AUDIT MARTIAL L3 F3)
 import { maxFatigue } from './statMods.js';
+import { clearStaminaDelay } from '../combat/combatStamina.js';
 import { showFollowUp } from '../ui/hitNumbers.js'; // a follow-up's own number (ROSE-SEEN)
 import { KNIGHT_CITY_WATCH } from '../characters/mobile/mobileTypes.js';
 import { healthShare } from '../combat/healthShare.js'; // FIELD BUGS 2026-10-18f RELAY-SHARE: a body's share of its health, the one law
@@ -353,6 +354,7 @@ export function martialKill(foe) {
   else if (id === 'bloodletter') healMine(m, (m.maxHealth * mentorScaled(m, N.bloodlust.health)) / 100);
   else if (id === 'woodsman') {
     fatigueMine(m, mentorScaled(m, N.tireless.fatigue));
+    clearStaminaDelay();
     const at = _s.felling.get(foe);
     if (at !== undefined && _now() - at <= TOLL_REFUND_S) {
       healMine(m, (m.maxHealth * mentorScaled(m, N.fellingStrike.heal)) / 100);
@@ -475,7 +477,10 @@ export function martialLanded({ blow = null, foe = null, damage = 0 } = {}) {
       break;
     case 'windrunner': {
       const n = foeOfUse(blow.use, target);
-      if (n && n <= N.windstrike.foes) fatigueMine(m, N.windstrike.fatigue * k);
+      if (n && n <= N.windstrike.foes) {
+        fatigueMine(m, N.windstrike.fatigue * k);
+        clearStaminaDelay();
+      }
       break;
     }
     default:

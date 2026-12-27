@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Keahlian
 grimoire.dial.items,Barang
 grimoire.dial.map,Peta
 grimoire.dial.magic,Sihir
+features.fatigueMode.title,Model kelelahan & stamina
+features.fatigueMode.note,"Pilih cara kerja Kelelahan dalam pertarungan dan pergerakan. Stamina Tempur menambahkan biaya tetap senjata/tangkis, regenerasi waktu nyata, dan batas cadangan bertahan hidup tanpa pingsan di darat. Klasik+ mempertahankan model 0.75x sebelumnya. Klasik DFU memulihkan aturan asli."
+features.fatigueMode.classic,Klasik DFU
+features.fatigueMode.classicPlus,Klasik+
+features.fatigueMode.light,Stamina Tempur (Ringan)
+features.fatigueMode.combat,Stamina Tempur
+combat.stamina.winded,Terengah
+combat.stamina.drained,Terkuras

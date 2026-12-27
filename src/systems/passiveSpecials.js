@@ -198,7 +198,7 @@ export function passiveSpecialsMagicRound(
       if (held > 0) sinks?.heal?.(held);
     }
     const fatGain = Math.trunc(maxFatigue(entity) * 0.02);
-    if (fatGain > 0) sinks?.restoreFatigue?.(fatGain);
+    if (fatGain > 0) sinks?.restoreFatigue?.(fatGain, { clearDelay: false });
   }
 
   // DamageFromSunlight (:107-121): the career's flag or the vampire's curse, every 4th round in sunlight, half under

@@ -43,6 +43,7 @@
 import { feltTemperature, temperatureWord, wardrobeCtx, sunlit } from './temperature.js';
 import { drinkFrom, findDrink, waterskinName, DRINK_RELIEF, TEMPLATE, isFood, foodStage, FOOD_STAGE, rotFoodDay, rotWeight, ROT_DAY_MINUTES } from './food.js';
 import { STAT_KEYS_ORDER, maxFatigue, liveStat, FATIGUE_MULTIPLIER } from '../statMods.js';
+import { getPref } from '../uiPrefs.js';
 import { HARD_RULES } from './difficulty.js';
 /** SURV4: speed and agility down by this while stiff (survival/rest.js's STIFF_PENALTY, restated here so rest.js may import this module). */
 const STIFF_PENALTY = 5;
@@ -572,10 +573,13 @@ export function survivalMinute(entity, now, env = {}, deps = {}) {
   // whatever the sink does with them. AUDIT SURV-TIERS: in a tier that
   // repays, what each need takes is written to `borrowed` under the need's
   // name, and handed back below when the need is met.
+  const fMode = getPref('fatigueMode');
+  const csActive = fMode === undefined || fMode === 'combat' || fMode === 'light';
   const floorShare = rules.stamina.floor;
-  const repays = !!rules.stamina.repaid;
+  const repays = !!rules.stamina.repaid && !csActive;
   let budget = null;
   const tire = (n, need) => {
+    if (csActive) return;   // Combat Stamina enforces C&C penalties via Skyrim-style effectiveMaxFatigue cap & regen penalty
     if (!(n > 0) || floorShare >= 1) return;   // AUDIT SURV-BOONS A4/D1: a floor of the whole pool takes NOTHING - read against a pool that had just shrunk (Well fed lapsing, a Fortify's end), the budget drained the fatigue above the new ceiling
     let d = n;
     if (floorShare > 0) {
@@ -644,7 +648,7 @@ export function survivalMinute(entity, now, env = {}, deps = {}) {
   let refunded = 0;   // AUDIT SURV-TIERS (the third pass): the fed hour's refund is a refill the loan is settled by (loanPool)
   const fedTarget = rules.fedRegenMinutes ?? WELL_FED_MINUTES;
   const fedAmt = rules.fedRegenAmount ? rules.fedRegenAmount * FATIGUE_MULTIPLIER : DRAIN.wellFed;
-  if (hungerNow === 'fed' && !vampire && !lich) { s.fed += 1; if (s.fed >= fedTarget) { s.fed = 0; sinks.restoreFatigue?.(fedAmt); refunded = fedAmt; } }
+  if (hungerNow === 'fed' && !vampire && !lich) { s.fed += 1; if (s.fed >= fedTarget) { s.fed = 0; sinks.restoreFatigue?.(fedAmt, { clearDelay: false }); refunded = fedAmt; } }
   // RATIONS-HUNGRY (2026-10-03, Mac: "With C&C let it auto consume any rations in inventory when hungry"): a sack in
   // the pack is eaten as the player turns Hungry, not left until they starve - the Hungry line never said over food
   if (AUTO_EAT_STAGES.includes(hungerNow) && autoEat && !lich) {

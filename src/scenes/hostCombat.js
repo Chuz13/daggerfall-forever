@@ -37,6 +37,7 @@ import { bonusShare, rollBonusSupplies, ROOM_BASE_QUARTERS } from '../systems/ro
 import { wildFoeLoot } from '../systems/wild/wildZone.js';   // WILD1: the open zone's gold (wildLootAfter)
 import { getMaterialFatigueCostMultiplier } from '../systems/mods/modDataSync.js';
 import { racialSwingFatigueMult } from '../systems/racialOverhaulData.js';
+import { fatigueModeNow, combatSwingCost } from '../combat/combatStamina.js';
 import { liveStat, FATIGUE_DRAIN_SCALE } from '../systems/statMods.js';   // RF2: the player's live luck for the roll   // AUDIT 58: ItemHelper's EquipItem half - a foe's equip table is what DamageEquipment's struck side reads
 import { GLOBAL_SCALE } from '../world/meshReader.js';
 import { swingSoundFor, hitSoundFor, ENEMY_HIT_VOLUME, SOUND } from '../systems/soundClips.js';
@@ -321,13 +322,20 @@ export const SWING_WEAPON_FATIGUE_LOSS = 11;
 export const SWING_FATIGUE_COST = Math.trunc(SWING_WEAPON_FATIGUE_LOSS * FATIGUE_DRAIN_SCALE);
 
 /**
- * Calculate fatigue cost for a swing with weapon taking material modifiers into account.
+ * Calculate fatigue cost for a swing with weapon taking fatigue mode, weapon class/weight, skill, and material modifiers into account.
  * @param {any} [weapon]
+ * @param {any} [entity]
+ * @param {{ offHand?: boolean, isWerewolf?: boolean }} [opts]
  * @returns {number}
  */
-export function swingFatigueCost(weapon = null, entity = null) {
+export function swingFatigueCost(weapon = null, entity = null, opts = undefined) {
+  const mode = fatigueModeNow();
+  if (mode === 'combat' || mode === 'light') {
+    return combatSwingCost(weapon, entity, opts);
+  }
+  const base = mode === 'classic' ? SWING_WEAPON_FATIGUE_LOSS : SWING_FATIGUE_COST;
   const mult = weapon?.material !== undefined ? getMaterialFatigueCostMultiplier(weapon.material) : 1.0;
-  return Math.max(1, Math.round(SWING_FATIGUE_COST * mult * racialSwingFatigueMult(entity)));
+  return Math.max(1, Math.round(base * mult * racialSwingFatigueMult(entity)));
 }
 
 /** The tally half of the same block: the weapon's own skill (or

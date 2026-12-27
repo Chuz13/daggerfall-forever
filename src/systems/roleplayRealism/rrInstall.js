@@ -24,6 +24,7 @@ import { setUnderworldRule, setGuildExpelledHook } from '../guild/guilds.js';
 import { registerMerchantService } from '../guild/guildServices.js';
 import { carriedWeight } from '../inventory.js';
 import { liveStat, maxFatigue, FATIGUE_DRAIN_SCALE } from '../statMods.js';
+import { getPref } from '../uiPrefs.js';
 import { equipTableOf, EQUIP_SLOTS, lowerCondition, blowWear } from '../equip.js';
 import { getItemHands, ITEM_HANDS } from '../../characters/equipTable.js';
 import { rriAnimTimeOverride } from '../roleplayRealismItems/rriKits.js';
@@ -75,6 +76,8 @@ export function installRoleplayRealism() {
   // spent each round here, the speed taken off through the port's modifier
   // fold (MergeDirectStatMods' channel, recomputed every round)
   registerMagicRoundHook('roleplay-realism-encumbrance', (entity, { sinks } = {}) => {
+    const fMode = getPref('fatigueMode');
+    if (fMode === undefined || fMode === 'combat' || fMode === 'light') return;   // Reconciled via live encumbrance regen/move/swing scaling in combatStamina.js
     const e = encumbranceOf(entity);
     if (!e) return;
     // DecreaseFatigue(fatigueEffect, false): raw units, no multiplier; SetFatigue clamps. BALANCE1: an overload's

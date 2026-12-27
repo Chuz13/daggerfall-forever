@@ -451,6 +451,16 @@ import { leapUnlessSteered } from './climb/leapSteer.js';
 import { PlayerMoveScanner } from './moveScanner.js';
 import { tacticalConsumeSpeedMult } from '../combat/tacticalConsume.js';
 import { tacticalCastSpeedMult } from '../combat/tacticalCastSpeed.js';
+
+/** @type {((entity?: any) => boolean) | null} */
+let _canSprint = null;
+/**
+ * Leaf-safe registration for Combat Stamina's sprint lock gate (winded / 0 FP / >100% overload).
+ * @param {((entity?: any) => boolean) | null} fn
+ */
+export function registerCanSprint(fn) {
+  _canSprint = typeof fn === 'function' ? fn : null;
+}
 import { getBool } from '../systems/settings/settings.js';   // AUDIT 28 W5: Controls/ToggleSneak (StartGameBehaviour :277)
 import { localizedText } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
 import { TRANSPORT_MODES, isRiding, rideBaseFor, canRunUnlessRiding, rideWalks } from '../systems/transport.js';   // TR1: the mount's speed, run and climb laws; HORSE-WALK: horse care's walk
@@ -3337,13 +3347,18 @@ export class PlayerMotor {
     // mid air" - and running beats sneaking.
     if (this.grounded) {
       // TR1: CanRunUnlessRiding (:137-140) - a mount does not sprint.
-      this.isRunning = this._runMode && canRunUnlessRiding(this.transportMode);
+      const sprintAllowed = isRiding(this.transportMode) || !_canSprint || _canSprint();
+      this.isRunning = this._runMode && canRunUnlessRiding(this.transportMode) && sprintAllowed;
+      if (!sprintAllowed) this._toggleRun = false;
       // CROUCH-SNEAK (a recorded departure, Port-Ledger A): CROUCHED IS SNEAKING. DFU keeps the two apart - a height
       // (PlayerHeightChanger) and a slow walk (PlayerSpeedChanger's sneakingMode) - and the player asked for one key
       // that does both, Morrowind's way. So the crouch toggle carries the sneak arm with it: the crouched-sneak speed
       // below (the crouch base halved, less one classic unit) and with it the P13 stealth half-speed gate. The Sneak
       // action still answers for a player who binds it (it ships unbound); running still beats both.
       this.isSneaking = !this.isRunning && (this._sneakMode || this.crouching);
+    } else if (this.isRunning && !isRiding(this.transportMode) && _canSprint && !_canSprint()) {
+      this.isRunning = false;
+      this._toggleRun = false;
     }
     // F-C3 (self-audit 3, ApplyInputSpeedAdjustment :121-125): running
     // CLEARS sneakingMode - "switch sneaking off if was previously

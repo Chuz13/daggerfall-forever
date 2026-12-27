@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Dovednosti
 grimoire.dial.items,Předměty
 grimoire.dial.map,Mapa
 grimoire.dial.magic,Magie
+features.fatigueMode.title,Model únavy a výdrže
+features.fatigueMode.note,"Zvolte, jak se Únava chová v boji a při pohybu. Bojová výdrž přidává pevnou cenu úderů a blokování, regeneraci v reálném čase a rezervní limit přežití bez kolapsu na souši. Klasický+ zachovává předchozí model s 0.75x zátěží. Klasický DFU obnovuje původní pravidla."
+features.fatigueMode.classic,Klasický DFU
+features.fatigueMode.classicPlus,Klasický+
+features.fatigueMode.light,Bojová výdrž (Lehká)
+features.fatigueMode.combat,Bojová výdrž
+combat.stamina.winded,Zadýchaný
+combat.stamina.drained,Vyčerpaný

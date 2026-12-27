@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Abilități
 grimoire.dial.items,Obiecte
 grimoire.dial.map,Hartă
 grimoire.dial.magic,Magie
+features.fatigueMode.title,Model de oboseală și rezistență
+features.fatigueMode.note,"Alege cum se comportă Oboseala în luptă și mișcare. Rezistența de luptă adaugă costuri fixe pentru arme și blocaj, regenerare în timp real și limite de rezervă pentru supraviețuire fără leșin pe uscat. Clasic+ păstrează modelul anterior 0.75x. Clasic DFU readuce regulile originale."
+features.fatigueMode.classic,Clasic DFU
+features.fatigueMode.classicPlus,Clasic+
+features.fatigueMode.light,Rezistență de luptă (Ușoară)
+features.fatigueMode.combat,Rezistență de luptă
+combat.stamina.winded,Răsuflare tăiată
+combat.stamina.drained,Secătuit

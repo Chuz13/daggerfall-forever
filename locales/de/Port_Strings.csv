@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Fertigkeiten
 grimoire.dial.items,Gegenstände
 grimoire.dial.map,Karte
 grimoire.dial.magic,Magie
+features.fatigueMode.title,Erschöpfungs- & Ausdauermodell
+features.fatigueMode.note,"Wählt, wie sich Erschöpfung im Kampf und bei Bewegung verhält. Kampfausdauer ergänzt feste Waffen- und Blockkosten, Echtzeit-Regeneration und Überlebens-Reservegrenzen ohne Zusammenbruch an Land. Klassisch+ behält das bisherige 0.75x-Modell bei. Klassisch DFU stellt die ursprünglichen Regeln wieder her."
+features.fatigueMode.classic,Klassisch DFU
+features.fatigueMode.classicPlus,Klassisch+
+features.fatigueMode.light,Kampfausdauer (Leicht)
+features.fatigueMode.combat,Kampfausdauer
+combat.stamina.winded,Außer Atem
+combat.stamina.drained,Entzogen

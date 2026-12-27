@@ -7,7 +7,7 @@
 import '../modsOff.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { setPref, _resetForTests } from '../../src/systems/uiPrefs.js';
+import { setPref, resetPrefs, _resetForTests } from '../../src/systems/uiPrefs.js';
 import * as LR from '../../src/systems/loot/lootRarity.js';
 import * as T from '../../src/combat/techniques.js';
 import { blowReaches, bodyRadius } from '../../src/combat/technique/techniqueBlow.js';
@@ -223,6 +223,7 @@ test('AUDIT TECH1 THE VOLLEY: its shafts carry the bow that loosed them, whateve
 
 test('AUDIT TECH1 THE REFUSALS: the open water refuses a leap, as DFU refuses a jump there; a technique never spends the last of a body (its price and the blow\'s own drain after it); the gauntlets\' technique sleeps with a weapon drawn, and says so (mutants: each)', () => {
   reset();
+  setPref('fatigueMode', 'classicPlus');
   setPlayerDoor({ foes: () => [] });
   const said = (setup, entity = player()) => {
     T._resetTechniquesForTests();
@@ -242,6 +243,7 @@ test('AUDIT TECH1 THE REFUSALS: the open water refuses a leap, as DFU refuses a 
   const me = player(); me.equip.slots[EQUIP_SLOTS.Gloves] = g;
   assert.deepEqual(said(() => ({ pw: weaponOf(createWeapon(120, 1)) }), me), [T.GAUNTLETS_TEXT]);
   assert.deepEqual(said(() => ({ pw: weaponOf(createWeapon(120, 1)) })), [T.NO_TECHNIQUE_TEXT], 'no gauntlets\' line: the plain word');
+  resetPrefs();
 });
 
 test('AUDIT TECH1 A LOAD AND THE NAME: a load (systems/save/save.js restoresSoFar - the player\'s entity is one object, refilled in place) starts the cooldowns, the aim and the act fresh; an unidentified piece\'s technique works and is named no more than its card names it (mutants: the load unread; the name told)', () => {

@@ -116,6 +116,9 @@ import '../../systems/martialPowers.js';   // MARTIAL3/4 (bible/05-Combat/Martia
 import { techniqueHands } from '../technique/techniqueFx.js';   // TECH-FX: a technique's push of the first-person layer
 import { tacticalConsumeHandsDip } from '../tacticalConsume.js';
 import { isDfuCastMode, isTacticalCasting, tacticalCastElement, tacticalCastFrameIndex, cancelTacticalCast, takeTacticalReleaseOpts } from '../tacticalCast.js';
+import { isStaminaWinded, setStaminaCueListener } from '../combatStamina.js';
+import { kickFx } from '../technique/techniqueFx.js';
+import { showWord } from '../../ui/hitNumbers.js';
 import { combatSimScale, onPlayerEnvHit } from '../combatFeel.js';
 import { playerHarmedWithin } from '../../systems/harmMark.js';   // RIFLE-STANCE: a foe's harm on the player - the fight a long gun's aim reads
 import { RIFLE_EASE } from '../gun/rifleStance.js';
@@ -486,6 +489,17 @@ export function techniqueDipRect(rect, dip, screenH) {
 
 export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, entity, camera = null, say = () => {}, spellArmed = () => false, readiedSpell = () => null, abortSpell = () => {}, bindWorn = true, activateHeld = () => false, envHit = null, missEffect = null, collider = null, actionDown = null, blockHeld = null, torches = () => null, sheetWindowUp = () => false, dropRefusal = () => null, actTool = () => null, technique = null }) {   // TECH1: `technique` the host's door for a weapon's technique (combat/techniques.js: motor, fireArrow, drainFatigue, face)   // HT1 (KB1): whether a registry action is held, and the hosts' dropped-torch pool   // MAP-WEAPON: whether the travel map window holds the screen   // AUDIT 28 W12: HasAction(ActivateCenterObject) - the drawn bow's un-draw; WW1: the widget's recoil doors
   const playerWeapon = new PlayerWeapon({ liveSpeed: () => (entity ? liveStat(entity, 'speed') : 50) });   // DISC28-D: the swing clock reads the live Speed (FPSWeapon.cs:431/549-556), as the body and the widget already did
+  setStaminaCueListener((kind) => {
+    if (kind === 'winded') {
+      audio?.playOneShot?.(SOUND.SwingLowPitch, 0.25, 0.55);
+      showWord(t('combat.stamina.winded', 'Winded'), 'word');
+      kickFx({ fov: -1.2 }, { y: 0.015 }, 1);
+    } else if (kind === 'drained') {
+      audio?.playOneShot?.(SOUND.SpellImpactMagic, 0.45, 0.85);
+      showWord(t('combat.stamina.drained', 'Drained'), 'word');
+      kickFx({ fov: -1.5, roll: 0.4 }, undefined, 1);
+    }
+  });
   // a class that forbids Hand-to-Hand throws no punch: said once a press, not every frame the button is held
   let fistsSaidAt = -Infinity;
   playerWeapon.fistsRefused = () => {
@@ -2027,7 +2041,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
       stepTechnique(dt, _techCtx);
       // STAGE 3: Active Block, Parry, and Shove
       const blkInputHeld = blockHeld ? !!blockHeld() : !!actionDown?.('BlockParry');
-      if (blkInputHeld && isTacticalCasting()) cancelTacticalCast();
+      if (blkInputHeld && !isStaminaWinded() && isTacticalCasting()) cancelTacticalCast();
       const blk = stepActiveBlock(dt, {
         inputHeld: blkInputHeld,
         attackHeld: _held,

@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Vaardigheden
 grimoire.dial.items,Voorwerpen
 grimoire.dial.map,Kaart
 grimoire.dial.magic,Magie
+features.fatigueMode.title,Vermoeidheids- & uithoudingsmodel
+features.fatigueMode.note,"Kies hoe Vermoeidheid werkt tijdens gevechten en beweging. Gevechtsuithouding voegt vaste wapen- en blokkeerkosten, realtime herstel en overlevingslimieten toe zonder instorting op het land. Klassiek+ behoudt het vorige 0.75x-model. Klassiek DFU herstelt de oorspronkelijke regels."
+features.fatigueMode.classic,Klassiek DFU
+features.fatigueMode.classicPlus,Klassiek+
+features.fatigueMode.light,Gevechtsuithouding (Licht)
+features.fatigueMode.combat,Gevechtsuithouding
+combat.stamina.winded,Buiten adem
+combat.stamina.drained,Leeggezogen

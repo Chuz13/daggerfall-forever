@@ -94,6 +94,7 @@ import { equipTableOf, isBrokenItem } from '../../systems/equip.js';
 import { conditionPercentage, itemNameParts } from '../../systems/item/itemInfo.js';
 import { PARTY_GREEN_CSS } from '../../net/social.js';   // COMPASS-PARTY: the party's one green
 import { maxBreath, maxFatigue, liveStat, FATIGUE_MULTIPLIER } from '../../systems/statMods.js';   // PX30b/PX30d: DFU's own ceilings
+import { getCombatStaminaHudState } from '../../combat/combatStamina.js';
 // QS3: the quickslot diamond. The MODEL is systems/quickslots.js and
 // nothing about it is restated here; the ICON is the one the inventory
 // window draws (ui/item/itemIconUrl.js, moved out of that 2200-line screen
@@ -859,12 +860,14 @@ function build(doc) {
     // (DROPS-AUDIT F1 built these under Plus alone - plain Enhanced's sheet had no rule taking them out of the track's
     // flex row; PLUS-DEAD: Plus is the only enhanced dress, so they always stand)
     const ghost = el('i', 'hud-ghost');
+    const cap = kind === 'fatigue' ? el('i', 'hud-cap') : null;
     // FRAME1: the two pieces a loss breaks off, taken in turn (see dropChunk).
     const chunks = [el('i', 'hud-chunk'), el('i', 'hud-chunk')];
+    if (cap) track.append(cap);
     track.append(ghost, ...chunks); armChunks(chunks);
     wrap.append(track);
     bars.append(wrap);
-    return { fill, num, ghost, chunks, wrap };
+    return { fill, num, ghost, cap, chunks, wrap };
   };
   // Magicka left, health centre, fatigue right - the reference's own
   // order, and DFU's own three.
@@ -1386,10 +1389,13 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
   // law, from the same module, is the fix.
   // The health is drawHud's (`opts.health`, ui/hud/hudVitals.js hudHealth), the same pair the classic bars read.
   const hp = opts.health ?? hudHealth(vitals);
+  const staminaSt = getCombatStaminaHudState(vitals);
+  const fatMax = staminaSt.max || maxFatigue(vitals) || vitals.maxFatigue || 1;
+  const fatEffMax = staminaSt.active ? staminaSt.effectiveMax : fatMax;
   const rows = [
     ['magicka', parts.magicka, vitals.magicka ?? 0, vitals.maxMagicka || 1],
     ['health', parts.health, hp.health ?? 0, hp.maxHealth || 1],
-    ['fatigue', parts.fatigue, vitals.fatigue ?? 0, maxFatigue(vitals) || vitals.maxFatigue || 1],
+    ['fatigue', parts.fatigue, vitals.fatigue ?? 0, fatMax],
   ];
   const vitalsMode = vitalsModeNow();
   if (last.vitalsMode !== vitalsMode) {
@@ -1397,24 +1403,30 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
     parts.bars?.setAttribute?.('data-vitals-mode', vitalsMode);
   }
   for (const [key, part, now, max] of rows) {
-    const pct = (now / max) * 100;
+    const visNow = key === 'fatigue' && staminaSt.active ? Math.min(now, fatEffMax) : now;
+    const pct = (visNow / max) * 100;
     width(part.fill, `${key}W`, pct);
-    const text = formatVitalValue(now, max, key, vitalsMode);
+    const text = formatVitalValue(now, key === 'fatigue' ? fatEffMax : max, key, vitalsMode);
     put(part.num, `${key}N`, text);
     // VB2: the lost chunk behind the fill, and the health frame's warning.
     lossTick(key, part, pct, effDt, CHUNK_MIN_LOSS);
-    const low = key === 'health' && now > 0 && pct <= LOW_HEALTH_PCT;
-    if (last[`${key}Low`] !== low) { last[`${key}Low`] = low; part.wrap.classList.toggle('low', low); }
+    if (key === 'fatigue') {
+      const capPct = staminaSt.active && staminaSt.reservePct < 0.999 ? (1 - staminaSt.reservePct) * 100 : 0;
+      if (part.cap) width(part.cap, 'fatigueCapW', capPct);
+      const fatLow = staminaSt.active && now > 0 && (now / fatEffMax) <= 0.25;
+      if (last.fatigueLow !== fatLow) { last.fatigueLow = fatLow; part.wrap.classList.toggle('low', fatLow); }
+      if (last.fatigueWinded !== staminaSt.winded) { last.fatigueWinded = staminaSt.winded; part.wrap.classList.toggle('winded', staminaSt.winded); }
+      if (last.fatigueDrained !== staminaSt.drainedFlash) { last.fatigueDrained = staminaSt.drainedFlash; part.wrap.classList.toggle('drained', staminaSt.drainedFlash); }
+      if (last.fatigueLocked !== staminaSt.lockedFlash) { last.fatigueLocked = staminaSt.lockedFlash; part.wrap.classList.toggle('locked', staminaSt.lockedFlash); }
+      if (last.fatigueSecondWind !== staminaSt.secondWindFlash) { last.fatigueSecondWind = staminaSt.secondWindFlash; part.wrap.classList.toggle('second-wind', staminaSt.secondWindFlash); }
+    } else {
+      const low = key === 'health' && now > 0 && pct <= LOW_HEALTH_PCT;
+      if (last[`${key}Low`] !== low) { last[`${key}Low`] = low; part.wrap.classList.toggle('low', low); }
+    }
   }
 
-  // UI-CALM (2026-10-14, a player: "Not everything needs to be visible constantly. Show information when it's
-  // relevant."): THE VITALS REST WHEN THEY HAVE NOTHING TO SAY - all three full (a magicka of none counts full), no foe
-  // in the target bar, for VITALS_REST_S seconds: the bars fade away, and the first point lost, spent or still to
-  // regain brings them back at once. Skyrim's own law, and Daggerfall's world kept clear of a readout it does not need.
-  // The player's choice (`hudCalm`, the Calm HUD row); never while the HUD is being arranged (its editor shows it).
-  // AUDIT UICALM-FIRM1 L4 N1: full is short of no whole point (a share of the maximum let 300 Health lose one unseen);
-  // L4 M3: and never at rest while the HUD is arranged - split, each bar is the editor's and their box was left at rest
-  const allFull = rows.every(([key, , now, max]) => (key === 'magicka' && !(Number(vitals.maxMagicka) > 0)) || now > max - 1);
+  // UI-CALM: fatigue counts full against its active reserve cap so Calm HUD fades cleanly under C&C / disease caps.
+  const allFull = rows.every(([key, , now, max]) => (key === 'magicka' && !(Number(vitals.maxMagicka) > 0)) || (key === 'fatigue' ? now >= fatEffMax - 1 : now > max - 1));
   const calm = getPref(HUD_CALM_PREF) !== false && !hudArranging() && allFull && !parts.foe?.classList?.contains?.('on');
   last.calmFor = calm ? (last.calmFor ?? 0) + (effDt > 0 ? effDt : 0) : 0;
   const rest = calm && last.calmFor >= VITALS_REST_S;

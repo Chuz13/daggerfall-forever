@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Навыки
 grimoire.dial.items,Предметы
 grimoire.dial.map,Карта
 grimoire.dial.magic,Магия
+features.fatigueMode.title,Модель усталости и выносливости
+features.fatigueMode.note,"Выберите поведение Усталости в бою и движении. Боевая выносливость добавляет фиксированную цену ударов и блока, восстановление в реальном времени и лимит запаса от выживания без обморока на суше. Классика+ сохраняет прежнюю модель 0.75x. Классика DFU возвращает исходные правила."
+features.fatigueMode.classic,Классика DFU
+features.fatigueMode.classicPlus,Классика+
+features.fatigueMode.light,Боевая выносливость (Лёгкая)
+features.fatigueMode.combat,Боевая выносливость
+combat.stamina.winded,Одышка
+combat.stamina.drained,Истощён

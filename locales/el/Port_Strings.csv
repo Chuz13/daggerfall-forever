@@ -13345,3 +13345,11 @@ grimoire.dial.skills,Δεξιότητες
 grimoire.dial.items,Αντικείμενα
 grimoire.dial.map,Χάρτης
 grimoire.dial.magic,Μαγεία
+features.fatigueMode.title,Μοντέλο κόπωσης και αντοχής
+features.fatigueMode.note,"Επιλέξτε πώς συμπεριφέρεται η Κόπωση στη μάχη και την κίνηση. Η Αντοχή Μάχης προσθέτει σταθερό κόστος χτυπημάτων και άμυνας, αναπλήρωση σε πραγματικό χρόνο και όρια επιβίωσης χωρίς κατάρρευση στη στεριά. Κλασικό+ διατηρεί το προηγούμενο μοντέλο 0.75x. Κλασικό DFU επαναφέρει τους αρχικούς κανόνες."
+features.fatigueMode.classic,Κλασικό DFU
+features.fatigueMode.classicPlus,Κλασικό+
+features.fatigueMode.light,Αντοχή Μάχης (Ελαφριά)
+features.fatigueMode.combat,Αντοχή Μάχης
+combat.stamina.winded,Λαχανιασμένος
+combat.stamina.drained,Αποστραγγισμένος

@@ -21,7 +21,14 @@ import { activeUndeadCount, usedUndeadPoints, calculateUndeadCapacity } from '..
 import { NecroConfig } from '../necromancy/necroConfig.js';
 import { getRecentTimelineEvents, getTimelineAnomalies } from './eventTimeline.js';
 import { auditRacialOverhaulState } from './racialAudit.js';
-import { maxFatigue } from '../statMods.js';
+import { maxFatigue, FATIGUE_MULTIPLIER } from '../statMods.js';
+import {
+  getCombatStaminaHudState,
+  armorRegenPenalty,
+  encumbranceStaminaMods,
+  survivalRegenModifier,
+  activeHostileFatigueRegenMult,
+} from '../../combat/combatStamina.js';
 import { esRelicDebugSnapshot } from '../esRelics/esRelics.js';
 import { isAscendedGod, isSupremeGod } from '../apotheosis/apotheosisLive.js';
 import { getFaithMax } from '../apotheosis/apotheosisStage2.js';
@@ -486,6 +493,7 @@ export function buildDiagnosticSnapshot(triggerReason = 'manual') {
   const settingsSnapshot = {
     difficultyPreset: diffPreset,
     combatFeelPreset: feelPreset,
+    fatigueMode: getPref('fatigueMode') ?? 'combat',
     activeBlock: getPref('activeBlock') ?? null,
     tacticalSpellcasting: getPref('tacticalSpellcasting') ?? null,
     tacticalConsumables: Boolean(getPref('tacticalConsumables')),
@@ -608,6 +616,31 @@ export function buildDiagnosticSnapshot(triggerReason = 'manual') {
       apotheosis,
       customSkills: readCustomSkillsSnapshot(p),
       survival,
+      combatStamina: (() => {
+        try {
+          const st = getCombatStaminaHudState(p);
+          const enc = encumbranceStaminaMods(p);
+          return {
+            mode: st.mode,
+            active: st.active,
+            fatigueDisplay: Math.round((Number(p.fatigue) || 0) / FATIGUE_MULTIPLIER),
+            effectiveMaxDisplay: Math.round(st.effectiveMax / FATIGUE_MULTIPLIER),
+            maxDisplay: Math.round(st.max / FATIGUE_MULTIPLIER),
+            reservePct: Number(st.reservePct.toFixed(3)),
+            winded: st.winded,
+            windedLeft: Number(st.windedLeft.toFixed(2)),
+            delayLeft: Number(st.delayLeft.toFixed(2)),
+            regenPctPerS: Number(st.regenPctPerS.toFixed(4)),
+            armorRegenPenalty: Number(armorRegenPenalty(p).toFixed(3)),
+            encumbranceRatio: Number(enc.ratio.toFixed(3)),
+            encumbranceRegenPenalty: Number(enc.regenPenalty.toFixed(3)),
+            survivalRegenMod: Number(survivalRegenModifier(p).toFixed(3)),
+            hostileRegenMult: Number(activeHostileFatigueRegenMult(p).toFixed(3)),
+          };
+        } catch {
+          return null;
+        }
+      })(),
       mods,
       companions,
       skillBooks,
