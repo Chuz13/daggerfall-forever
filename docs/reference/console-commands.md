@@ -54,6 +54,7 @@ This is the complete reference for all console commands currently implemented in
 | `risk` | - | `risk [status\|off\|standard\|harsh\|<regionIndex>]` | Inspects or sets Regional Risk Zones mode, or prints the threat tier and multipliers for any region (`0..70`). |
 | `reflexes` | - | `reflexes [status\|0..4\|veryhigh\|high\|average\|low\|verylow]` | Inspects or sets player Reflexes live (`0..4` or aliases `vh`/`h`/`avg`/`normal`/`l`/`vl`), showing wind-up and cooldown multipliers. |
 | `stagger` | - | `stagger [status\|me\|clear]` | Inspects, triggers, or clears hard player stagger state. |
+| `stamina` | - | `stamina [status\|mode <classic\|classicPlus\|light\|combat>\|winded\|clear]` | Inspects, switches, or tests 4-Mode Combat Stamina and Winded state. |
 | `combat_preset` | - | `combat_preset [vermintide\|subtle\|classic\|status]` | Applies or inspects the Combat feel preset across all 12 granular combat-update settings. |
 | `combat_feel` | - | `combat_feel [off\|subtle\|modern\|status]` | Inspects or sets Impact recoil & camera shake tier. |
 | `combat_hitstop` | - | `combat_hitstop [off\|hitstop\|full\|status]` | Inspects or sets Hitstop & micro slow-mo tier. |

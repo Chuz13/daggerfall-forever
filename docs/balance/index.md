@@ -6,10 +6,11 @@
 
 ## 1. Difficulty Presets (`difficultyPresets.js`)
 
-Four one-click presets configure all 7 combat balance controls together (switching any individual row automatically shows **Custom**):
+Four one-click presets configure all 9 combat balance controls together (switching any individual row automatically shows **Custom**):
 
 | Setting | `Classic DFU` | `Balanced DFF` *(Default)* | `Veteran` | `Hardcore` |
 | :--- | :---: | :---: | :---: | :---: |
+| **Enhanced AI** (`enhanced-ai`) | `Off` | `On` | `On` | `On` |
 | **Combat Lethality** (`combat-lethality`) | `Classic (1.0x)` | `Classic (1.0x)` | `Sharp (1.25x dmg)` | `Lethal (1.45x dmg)` |
 | **Regional Risk Zones** (`regional-risk-zones`) | `Off (Uniform)` | `Standard` | `Standard` | `Harsh` |
 | **Hero Threat Scaling** (`hero-threat-scaling`) | `Classic (Lv.10+)` | `Early (Lv.5+)` | `Early (Lv.5+)` | `Early (Lv.5+)` |
@@ -17,6 +18,9 @@ Four one-click presets configure all 7 combat balance controls together (switchi
 | **Tactical Enemy Packs** (`tactical-packs`) | `Off` | `On` | `On` | `On` |
 | **Wilderness Mob Traits** (`living-mob-traits`) | `Off (0)` | `Mid (2)` | `Mid (2)` | `High (3)` |
 | **Dungeon Mob Traits** (`living-dungeon-mob-traits`) | `Off (0)` | `Mid (2)` | `Mid (2)` | `High (3)` |
+| **Fatigue & Stamina** (`fatigue-mode`) | `Classic DFU` | `Combat Stamina` | `Combat Stamina` | `Combat Stamina` |
+
+> Legacy `v0.9.1` saves using the `Classic DFU` Difficulty Preset automatically migrate to `fatigue-mode: Classic DFU` so classic exertion rules are preserved.
 
 ---
 
@@ -145,11 +149,35 @@ A player-only casting pace selector (**Settings → Combat → Rules & armour �
 
 ---
 
+## 9. 4-Mode Combat Stamina & External Fatigue (`combatStamina.js`)
+
+Under **Settings → Combat → Rules & armour → Fatigue & Stamina** (`fatigueMode`, default **`Combat Stamina`**), players can choose how exertion and regeneration work:
+
+* **4 Modes:**
+  * **`Classic DFU`:** Original classic exertion (`11` raw/swing, standing drain, no regen, dry-land collapse HP loss).
+  * **`Classic+`:** Prior DFF baseline (`8` raw/swing `0.75x`, `0` standing drain, no regen).
+  * **`Combat Stamina (Light)`:** Lighter real-time stamina (`0.6x` combat costs, `0 FP/s` out-of-combat sprint, `5%/s` combat / `8%/s` OOC regen, `1.0s`/`1.5s` delay, `50%` reserve cap floor, no armor regen penalty).
+  * **`Combat Stamina` *(Default)*:** Full real-time tactical stamina with flat weapon/weight costs, active defense costs, fast regen, Winded exhaustion, and Skyrim-style reserve caps.
+* **Action Costs & Discounts:**
+  * **Melee Swings:** Flat display FP (`×64` raw) scaled by weapon class and weight (`14 kg` effective weight cap), Dual-Wield off-hand `0.75x`, piecewise weapon skill discount (`-10%` at `50`, `-25%` at `100`, `-35%` at `200`), **Redguard** `-30%` swing discount, **Imperial** `-25%` shield block/shove discount, and **Apotheosis War Portfolio** `-25%` Combat Stamina cost discount.
+  * **Active Block, Shove & Techniques:** Raising a block costs `0 FP`; absorbing a hit, shoving, and Weapon Techniques spend flat FP, while a **Timed Parry** restores `+10%` FP and clears regen delay and Winded.
+  * **Sprint & Encumbrance:** Sprinting drains `6 FP/s` in combat (`2 FP/s` out of combat, `0 FP/s` during accelerated travel/riding/tactical slow). Trying to sprint while Winded or over-encumbered plays a rising-edge denial cue with HUD shake/flash and a localized notice.
+* **Regeneration & Winded Exhaustion:**
+  * Regenerates **`4.2%/s` in combat** and **`8%/s` out of combat** after a short delay (`1.20s` after your own actions, `2.0s` after taking a hostile hit). Armor weight slows regen across all 7 armor slots (mitigated by CSF Armor Skills or Endurance).
+  * Dropping to `0 FP` on dry land triggers a **`1.8s` Winded** state (blocking sprint, block, shove, and Weapon Techniques) rather than classic HP loss or forced sleep. You can still swing while Winded at **`0.75x` speed** and **`0.65x` damage** (covering both classic formulas and PCAAO).
+* **External Fatigue Reconciliation & HUD Cues:**
+  * **Skyrim-Style Reserve Cap:** Severe Climates & Calories red needs and `FAT=1` diseases (`Plague`, `Cholera`, `Leprosy`, `Red Death`) reduce `effectiveMaxFatigue` down to a **`25%` floor** (`50%` in `Light`). Poisons, other diseases, and heavy encumbrance slow regen instead of locking you out.
+  * **Swimming, Climbing & Potions:** Swimming pauses regen and keeps classic exhaustion drowning (`Argonian` immune); climbing and rowing pause regen without triggering Winded drops. **Stamina potions** restore at least **`25%` max Fatigue** and immediately clear regen delay and Winded.
+  * **HUD Feedback:** Classic, Enhanced, and **DFF Grimoire** HUDs display hatched reserve-cap bars, low/winded/drained states, and empty red block pips when Winded.
+
+---
+
 ## Balance Console Commands
 
 | Command | Syntax | Purpose |
 | :--- | :--- | :--- |
 | `difficulty` | `difficulty [status\|classic\|balanced\|veteran\|hardcore]` | Inspect or apply a modular difficulty preset. |
+| `stamina` | `stamina [status\|mode <classic\|classicPlus\|light\|combat>\|winded\|clear]` | Inspect, switch, or test 4-Mode Combat Stamina and Winded state. |
 | `lethality` | `lethality [status\|easy\|classic\|sharp\|lethal\|brutal]` | Inspect or set Combat Lethality and view Hero Threat multipliers. |
 | `risk` | `risk [status\|off\|standard\|harsh\|<regionIndex>]` | Inspect or set Regional Risk Zones, or check any region (`0..70`). |
 | `hotspots` | `hotspots` | List active Regional Risk Hotspots in the current region/local sector. |

@@ -238,9 +238,9 @@ When **Armor Skills** (`dffArmorSkills`) is enabled under **Settings → DFF →
 
 ---
 
-## 9. Skill Books (Scholarly Study — All 40 Skills)
+## 9. Skill Books (Scholarly Study — All 41 Skills)
 
-**Skill Books** (`dffSkillBooks`, default **Balanced** under **Settings → DFF → Custom Skills**) adds scholarly progression across all **35 classic skills** and **5 built-in CSF skills** (`Conjuration`, `Light/Medium/Heavy Armor`, `Chronomancy`), introducing **76 new manuals** alongside classic/port books:
+**Skill Books** (`dffSkillBooks`, default **Balanced** under **Settings → DFF → Custom Skills**) adds scholarly progression across all **35 classic skills** and **6 built-in CSF skills** (`Conjuration`, `Light/Medium/Heavy Armor`, `Chronomancy`, `Alchemy`), introducing **79 new manuals** alongside classic/port books:
 
 * **Three Tiers & Hybrid Gains:** Each skill spans **Tier I Primer** (up to `45`), **Tier II Treatise** (up to `75`), and **Tier III Master Codex** (up to `95`). Studying a unique book once grants practical insight (or direct points for the 9 Languages) plus a permanent learning-speed bonus (`+5%/book` below `100`, `+2%/book` for `100–200` overcap, `+15%/book` for Languages) that carries excess insight across rests.
 * **Comprehension Gates & Study Discounts:** Higher tiers require matching Intelligence or skill thresholds, consume `1–3` hours and Fatigue (discounted in owned homes, libraries/guilds/temples, and when completing lore series), and block study while poisoned or near enemies.

@@ -6,6 +6,8 @@ While major frameworks (**Races & Character** / [Racial Overhaul](/racial-overha
 
 ## Graphics
 
+> **Graphics Presets (`Low` / `Medium` / `High` / `Ultra`):** In addition to core terrain, grass, cloud, water, wetness, and real-window settings, presets also coordinate the 8 GPU-heavy Stage 1–4 rows below (`Player light shadows`, `Dual-Kawase bloom`, `Sun contact shadows`, `Surface micro-detail`, `Colored ambient occlusion`, `Atmospheric fog`, `Water caustics`, and `Foliage backlighting`). **`High`** matches shipping defaults.
+
 ### Graphics › Lighting & brightness
 
 | Setting | Key / Pref | Default | Effect |
@@ -65,7 +67,7 @@ See [Combat Balance & Difficulty](/balance/) for full formulas, preset tables, a
 
 | Setting | Key / Pref | Default | Effect |
 | :--- | :--- | :---: | :--- |
-| **Difficulty Preset** | `preset:difficulty` | `Balanced DFF` | One-click selector (`Classic DFU` \| `Balanced DFF` \| `Veteran` \| `Hardcore` \| `Custom`) coordinating all 7 combat balance rows. |
+| **Difficulty Preset** | `preset:difficulty` | `Balanced DFF` | One-click selector (`Classic DFU` \| `Balanced DFF` \| `Veteran` \| `Hardcore` \| `Custom`) coordinating all 9 combat balance rows (including Enhanced AI and Fatigue & Stamina). |
 | **Combat Lethality** | `feat:combat-lethality` (`combatLethality`) | `Classic (1.0x)` | 5-tier selector (`Easy` 0.5x dmg / 0.5x HP \| `Classic` \| `Sharp` 1.25x dmg / 1.05x HP \| `Lethal` 1.45x / 1.10x \| `Brutal` 1.75x / 1.20x) for newly spawned foes. |
 | **Regional Risk Zones** | `feat:regional-risk-zones` (`regionalRiskZones`) | `Standard` | 3-tier selector (`Off (Uniform)` \| `Standard` \| `Harsh`) scaling enemy HP/damage, elite odds, and level floors across 4 region tiers (`I Heartland` to `IV Perilous`). |
 | **Risk Hotspots** | `feat:dff-risk-hotspots` (`dffRiskHotspots`) | `Immersive` | 3-tier selector (`Off` \| `Immersive` \| `Always Shown`). Adds dangerous lore pockets, crisis epicenters, Biome Colossi, and Elite Halls across Tamriel. |
@@ -87,6 +89,7 @@ See [Combat Balance & Difficulty](/balance/) for full formulas, preset tables, a
 | Setting | Key / Pref | Default | Effect |
 | :--- | :--- | :---: | :--- |
 | **Active block & parry** | `feat:active-block` (`activeBlock`) | `On` | Hold `BlockParry` (`Mouse2`) to block melee blows with Fatigue across equipment-tiered shield pips, tap right before impact to **Parry** (stagger + **Riposte** counter window), or press Attack while blocking to **Shove**. |
+| **Fatigue & Stamina** | `feat:fatigue-mode` (`fatigueMode`) | `Combat Stamina` | 4-tier selector (`Classic DFU` \| `Classic+` \| `Combat Stamina (Light)` \| `Combat Stamina`). Enables real-time stamina regeneration, flat weapon/defense/sprint costs, Winded exhaustion, and Skyrim-style reserve caps for severe survival needs and diseases. |
 | **Modern mouse combat** | `feat:modern-mouse-combat` (`modernMouseCombat`) | `Off` | Optional control scheme: `LMB` swings (and casts readied spells), `RMB` blocks & parries, `E` interacts. Independent of Combat feel presets. |
 | **Real-time combat consumables** | `feat:tactical-consumables` (`tacticalConsumables`) | `Off` | In combat, potions, food, water, and bandages close the inventory and take `1.3s` to use in real time with lowered hands, `0.55x` on-foot speed, and locked attacks/blocks/spells. Special bottles, Elder Scrolls Relics, quest items, and out-of-combat usage stay instant. Independent of Difficulty presets. |
 | **Tactical spellcasting** | `feat:tactical-spellcasting` (`tacticalSpellcasting`) | `Standard` | Player-only 4-mode casting pace selector (`Classic DFU` \| `Standard` \| `Tactical (Light)` \| `Tactical (Hard)`). Tactical modes require holding the cast button while a HUD progress bar fills, with cast time scaled by spell school, canonical governing attribute, base spell cost, and cast-speed bonuses, plus movement slowdown (`0.80x` / `0.60x`) and clean CC/block/UI interrupts. Enemies are unaffected. |
