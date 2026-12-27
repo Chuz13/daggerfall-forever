@@ -484,3 +484,17 @@ export function openWodWorld({ online = false, sources = browserWodSources, moun
     _world = new WodWorld(sources, { online, mountains }); // WOD-PEAKS: a flip of the Mountains switch is a new list's world
   return _world;
 }
+
+/** Standalone stub when stock WoD is OFF but Expanded Tamriel WoD is ON.
+ *  Loads zero vendor packs and returns no stock picks while keeping pixelBuild /
+ *  wodSpawners / tickWodSpawners / wodLit fully operational. */
+export function openExpandedWodStub() {
+  return {
+    isExpandedStub: true,
+    open: () => Promise.resolve(),
+    noteRegion: () => {},
+    settle: () => Promise.resolve(),
+    picksFor: () => [],
+    placements: (picks, averages) => placeWodPicks(picks, averages),
+  };
+}

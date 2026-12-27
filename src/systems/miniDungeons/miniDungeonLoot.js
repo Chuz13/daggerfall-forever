@@ -12,7 +12,7 @@ import {
 } from '../loot/loot.js';
 import { mintCondition, setItemFields } from '../item/itemTemplates.js';
 import { isEsRelic, rollEsRelicForContext } from '../esRelics/esRelicsStore.js';
-import { rollMiniDungeonSpellTome } from '../spell/spellTome.js';
+import { isSpellTome, rollMiniDungeonSpellTome } from '../spell/spellTome.js';
 import {
   isAlchemyApparatusOn,
   createApparatus,
@@ -28,6 +28,7 @@ import { createBook } from '../books.js';
 import { rollDungeonSkillBookId } from '../skillBooks.js';
 import { regionRiskTierOf } from '../regionRisk.js';
 import { playerEntity } from '../../characters/playerEntity.js';
+import { REGIONAL_DEFAULTS } from '../../net/regionalNodes.js';
 
 let _nextUid = 900000;
 function ensureValidItem(item, rng) {
@@ -167,13 +168,28 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
     }
   }
 
-  // Alchemical profile: Wave 6B-style regional herbs & plant ingredients
+  // Alchemical profile: regional herbs (falling back to classic PlantIngredients1/2)
   if (profile === 'alchemical' && rng() < 0.45) {
     const herbCount = rng() < 0.5 ? 2 : 1;
+    const regEntry = REGIONAL_DEFAULTS.regions.find((home) => home.region === resolvedRegion);
+    const regionalHerbs = regEntry ? regEntry.resources.filter((r) => r.kind === 'herb').map((r) => r.herb) : [];
     for (let hi = 0; hi < herbCount; hi++) {
-      const herb = ensureValidItem(createRandomOfGroup(rng() < 0.5 ? 'PlantIngredients1' : 'PlantIngredients2', rng), rng);
+      let herb = null;
+      if (regionalHerbs.length > 0 && rng() < 0.65) {
+        const tmpl = regionalHerbs[Math.floor(rng() * regionalHerbs.length)];
+        const grp = tmpl === 25 ? 'PlantIngredients1' : 'PlantIngredients2';
+        herb = ensureValidItem({ group: grp, templateIndex: tmpl }, rng);
+      } else {
+        herb = ensureValidItem(createRandomOfGroup(rng() < 0.5 ? 'PlantIngredients1' : 'PlantIngredients2', rng), rng);
+      }
       if (herb) items.push(herb);
     }
+  }
+
+  // Martial profile: bonus weapon or armor roll (55% main / 30% side)
+  if (profile === 'martial' && rng() < (isMain ? 0.55 : 0.30)) {
+    const bonusGear = ensureValidItem(rng() < 0.55 ? createRandomWeapon(lvl + (isMain ? 1 : 0), rng) : createRandomArmor(lvl + (isMain ? 1 : 0), rng), rng);
+    if (bonusGear) items.push(bonusGear);
   }
 
   if (lootRarityOn()) {
@@ -201,7 +217,7 @@ export function generateMiniDungeonContainerLoot(containerSpec, {
   }
 
   rollMiniDungeonSpellTome(items, isMain, rng);
-  if (isMain && (profile === 'arcane' || profile === 'reliquary') && !items.some((it) => it?.tomeSpellIndex != null)) {
+  if (isMain && (profile === 'arcane' || profile === 'reliquary') && !items.some((it) => isSpellTome(it))) {
     if (rng() < 0.25) rollMiniDungeonSpellTome(items, true, rng);
   }
 

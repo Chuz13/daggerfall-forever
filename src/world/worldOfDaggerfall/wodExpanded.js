@@ -5,9 +5,9 @@
 import { getPref } from '../../systems/uiPrefs.js';
 import { inBay } from '../tamriel/tamrielFrame.js';
 import { roadRoom } from '../road/roadBand.js';
-import { wodSiteFootprint } from '../road/roadClearance.js';
+import { bridgeFrame } from '../road/roadBridges.js';
 import { WOD_OCEAN_REGIONS } from './wodLocationLoader.js';
-import { buildExpandedPrefab, EXPANDED_STOCK_PREFABS, HOSTILE_PREFAB_IDS } from './wodExpandedPrefabs.js';
+import { buildExpandedPrefab, expandedSiteFootprint, EXPANDED_STOCK_PREFABS, HOSTILE_PREFAB_IDS } from './wodExpandedPrefabs.js';
 
 const TILE_M = 6.4;
 const ROADSIDE_TAN_MAX = Math.tan(8 * Math.PI / 180);   // <= 8 deg roadside
@@ -18,7 +18,7 @@ const HOSTILE_ROAD_MIN_M = 115;
 
 const DENSITY_ROADSIDE = Object.freeze({ off: 0, sparse: 0.15, standard: 0.28, dense: 0.42 });
 const DENSITY_WILD = Object.freeze({ off: 0, sparse: 0.055, standard: 0.10, dense: 0.15 });
-const DIBELLA_PROVINCES = new Set(['HighRock', 'Imperial', 'Sumurset']);
+const DIBELLA_PROVINCES = new Set(['HighRock', 'Imperial', 'Skyrim']);
 
 export function hash32(x, y, salt = 0x9e3779b1) {
   let h = (Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ salt) >>> 0;
@@ -61,6 +61,7 @@ function chooseRoadsidePool(px, py, provinceKey, riskTier) {
   } else if (provinceKey === 'HighRock' || provinceKey === 'Imperial') {
     pool.push({ id: 'DFF_WOD_Watchtower_01', compact: false });
     pool.push({ id: 'DFF_WOD_Waystation_01', compact: false });
+    pool.push({ id: 'DFF_WOD_TimberOutpost_01', compact: true });
   } else {
     pool.push({ id: 'DFF_WOD_Sanctuary_01', compact: true });
     pool.push({ id: 'DFF_WOD_Monolith_01', compact: true });
@@ -95,11 +96,12 @@ function roadFacingYaw(roads, px, py, cx, cz, seed) {
   return baseYaw + jitter;
 }
 
-function nearBridge(bridges, cx, cz) {
+function nearBridge(bridges, px, py, cx, cz) {
   if (!bridges?.length) return false;
   for (const b of bridges) {
-    const bx = Number.isFinite(b?.x) ? b.x : (Number.isFinite(b?.cx) ? b.cx : NaN);
-    const bz = Number.isFinite(b?.z) ? b.z : (Number.isFinite(b?.cz) ? b.cz : NaN);
+    const f = Number.isFinite(b?.x) && Number.isFinite(b?.y) ? bridgeFrame(b, px, py) : null;
+    const bx = f ? f.cx : (Number.isFinite(b?.cx) ? b.cx : NaN);
+    const bz = f ? f.cz : (Number.isFinite(b?.cz) ? b.cz : NaN);
     if (Number.isFinite(bx) && Number.isFinite(bz) && Math.hypot(cx - bx, cz - bz) < BRIDGE_CLEAR_M) return true;
   }
   return false;
@@ -107,7 +109,7 @@ function nearBridge(bridges, cx, cz) {
 
 function footprintCornersClearOfRoad(roads, px, py, prefab, rect, minEdgeM) {
   if (!roads) return true;
-  const fp = wodSiteFootprint(prefab, rect, TILE_M);
+  const fp = expandedSiteFootprint(prefab, rect, 2.0, TILE_M);
   const corners = [
     [fp.xMin * TILE_M, fp.yMin * TILE_M],
     [fp.xMax * TILE_M, fp.yMin * TILE_M],
@@ -158,11 +160,13 @@ export function pickExpandedWod(tile, ctx = {}) {
       const aSeed = hash32(px, py, 0x10101010 + attempt * 97);
       const tx = 18 + (aSeed % 90);
       const tz = 18 + ((aSeed >>> 8) % 90);
-      const cx = (tx + 1) * TILE_M;
-      const cz = (tz + 1) * TILE_M;
+      const probePrefab = buildExpandedPrefab(chosen.id, aSeed, { yawRad: 0 });
+      if (!probePrefab) continue;
+      const cx = (tx + probePrefab.width * 0.5) * TILE_M;
+      const cz = (tz + probePrefab.height * 0.5) * TILE_M;
       const dist = roadRoom(roads, px, py, cx, cz, 40);
       if (dist < minR || dist > maxR) continue;
-      if (nearBridge(bridges, cx, cz)) continue;
+      if (nearBridge(bridges, px, py, cx, cz)) continue;
       const yawRad = roadFacingYaw(roads, px, py, cx, cz, aSeed);
       const prefab = buildExpandedPrefab(chosen.id, aSeed, { yawRad });
       if (!prefab) continue;
@@ -179,6 +183,7 @@ export function pickExpandedWod(tile, ctx = {}) {
         flatten: true,
         expanded: true,
         expandedFlatten: true,
+        maxSlopeTan: ROADSIDE_TAN_MAX,
         rect,
       }];
     }
@@ -193,15 +198,18 @@ export function pickExpandedWod(tile, ctx = {}) {
     const aSeed = hash32(px, py, 0x20202020 + attempt * 131);
     const tx = 18 + (aSeed % 84);
     const tz = 18 + ((aSeed >>> 8) % 84);
-    const cx = (tx + 1) * TILE_M;
-    const cz = (tz + 1) * TILE_M;
+    const probePrefab = buildExpandedPrefab(chosenId, aSeed, { yawRad: 0 });
+    if (!probePrefab) continue;
+    const cx = (tx + probePrefab.width * 0.5) * TILE_M;
+    const cz = (tz + probePrefab.height * 0.5) * TILE_M;
     if (roads && isHostile && roadRoom(roads, px, py, cx, cz, HOSTILE_ROAD_MIN_M + 2) < HOSTILE_ROAD_MIN_M) continue;
-    if (nearBridge(bridges, cx, cz)) continue;
+    if (nearBridge(bridges, px, py, cx, cz)) continue;
     const yawRad = ((aSeed >>> 16) & 7) * (Math.PI / 4);
     const prefab = buildExpandedPrefab(chosenId, aSeed, { yawRad });
     if (!prefab) continue;
     const rect = { x: tx, y: tz, width: prefab.width, height: prefab.height };
     if (rect.x < 16 || rect.y < 16 || rect.x + rect.width > 112 || rect.y + rect.height > 112) continue;
+    if (!footprintCornersClearOfRoad(roads, px, py, prefab, rect, isHostile ? HOSTILE_ROAD_MIN_M : ROAD_EDGE_MIN_M)) continue;
     if (slopeAt && slopeAt(rect) > WILD_TAN_MAX) continue;
     return [{
       index: -1,
@@ -212,6 +220,7 @@ export function pickExpandedWod(tile, ctx = {}) {
       flatten: true,
       expanded: true,
       expandedFlatten: true,
+      maxSlopeTan: WILD_TAN_MAX,
       rect,
     }];
   }

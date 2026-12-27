@@ -14,6 +14,7 @@ import { blockSolids } from '../world/flatFields.js';
 import { BODY } from '../world/windmillMesh.js';
 import { boxNearGate, gateSiteTest, pointNearGate, WOD_FLAT_GATE_CLEAR_M } from '../world/gate/gateClearance.js';
 import { boxNearPath, pointNearPath, UNITS_PER_METRE, WOD_PIECE_ROAD_CLEAR, wodPiecewise, wodSiteClear, wodSiteFootprint } from '../world/road/roadClearance.js';
+import { expandedSiteFootprint } from '../world/worldOfDaggerfall/wodExpandedPrefabs.js';
 import { buildingKeysOfType, castleEntranceOf, siegeFieldOf } from '../systems/siegeField.js';
 import { buildingSummaries } from '../world/buildingSummaries.js';
 import { buildWaterIndices, waterSwitchOn } from '../render/waterSurface.js';
@@ -371,7 +372,7 @@ export function createPixelBuild(host) {
           roads: terrainGen.roads(),
           provinceKey: provinceAt(px, py)?.key ?? null,
           riskTier: regionRiskTierOf(maps.getRegionIndexAt(px, py)),
-          hasCarvedWater: !onTheBay(px, py) && watersIn(px, py, px + 1, py + 1).length > 0,
+          hasCarvedWater: !onTheBay(px, py) && (() => { const _w = watersIn(px, py, px, py); return _w.rivers.length > 0 || _w.lakes.length > 0; })(),
           bridges: !onTheBay(px, py) ? bridgesOf(px, py, arenaRoadByte) : null,
           inGhostfence: !onTheBay(px, py) && ghostfenceBeside(px, py),
           inLava: !onTheBay(px, py) && redMountainLavaIn(px, py),
@@ -404,7 +405,7 @@ export function createPixelBuild(host) {
       bed: waterOn,   // AUDIT WATER-NEXT P1: the bed under the water, carved on the worker with the grid
       // WOD2: the smoothing arms run in the kernel; FOREST1: and whether each pick is a SITE the woods close round (a camp, a
       // fort, a ruin - not a rock field or a mountain, AUDIT FOREST1 F1) and its whole footprint (its objects, F7)
-      wod: wodPicks ? { picks: wodPicks.map((p) => ({ flatten: p.flatten, expandedFlatten: !!p.expandedFlatten, rect: p.rect, hide: !wodPiecewise(p.prefabName), bounds: !wodPiecewise(p.prefabName) ? wodSiteFootprint(p.prefab, p.rect) : null })) } : null,   // AUDIT BANTHA1 LAY-4: clear WoD civilization footprints unconditionally (classic scatter, forests, jungle, lands)
+      wod: wodPicks ? { picks: wodPicks.map((p) => ({ flatten: p.flatten, expandedFlatten: !!p.expandedFlatten, maxSlopeTan: p.maxSlopeTan || 0, rect: p.rect, hide: !wodPiecewise(p.prefabName), bounds: !wodPiecewise(p.prefabName) ? (p.expanded ? expandedSiteFootprint(p.prefab, p.rect) : wodSiteFootprint(p.prefab, p.rect)) : null })) } : null,   // AUDIT BANTHA1 LAY-4: clear WoD civilization footprints unconditionally (classic scatter, forests, jungle, lands)
       // FOREST1: the woods' archive (the climate's summer one, which names its Trees) and whether this pixel's place is one they hide
       forests: forests ? { archive: climate.natureArchive, hidden: FOREST_HIDDEN_LOCATION_TYPES.has(groundLocation?.mapTableData?.locationType) } : null,
       ecotone: natureBorder,   // ECOTONE1: null unless a neighbour's nature differs
@@ -1073,12 +1074,22 @@ export function createPixelBuild(host) {
     // DaggerfallLocation, and a static door is RMBLayout's alone.
     const pixelWodLights = [];
     let wodSite = null;
+    let wodStoodInfo = null;
     let wodSpawners = null;
     const pixelRocks = [];   // PROF2: the Rocks and Mountains layouts' standing pieces, pixel-local boxes - Mining's anchors
     if (wodPicks && wodAverages) {
       // GATE-AGREE: the picks whose objects stand - a pick a clearing withholds levelled the ground above and stands nothing
-      const stood = wodPicks.filter((_, i) => !wodHeld[i]);
-      const place = wod ? wod.placements(stood, wodAverages.filter((_, i) => !wodHeld[i])) : placeWodPicks(stood, wodAverages.filter((_, i) => !wodHeld[i]));
+      // Also drop expanded picks rejected by the worker's slope guard (wodAverages[i] === NaN)
+      const stood = [];
+      const stoodAverages = [];
+      for (let i = 0; i < wodPicks.length; i++) {
+        if (wodHeld[i]) continue;
+        if (wodPicks[i]?.expanded && !Number.isFinite(wodAverages[i])) continue;
+        stood.push(wodPicks[i]);
+        stoodAverages.push(wodAverages[i]);
+      }
+      if (stood[0]) wodStoodInfo = { name: stood[0].prefabName, expanded: !!stood[0].expanded, rect: stood[0].rect };
+      const place = wod ? wod.placements(stood, stoodAverages) : placeWodPicks(stood, stoodAverages);
       const rockPick = (i) => WOD_ROCK_SITES.includes(stood[i]?.name);   // PROF2's rock sites; ROCK-SUNK: and the sites whose 60610 is a boulder
       const _roadsNow = terrainGen.roads();   // ROADS-CLEAR: null until the network lands - the roads sweep rebuilds this pixel then
       let _wodOffRoad = 0, _wodOffGate = wodPicks.length - stood.length;
@@ -1092,10 +1103,12 @@ export function createPixelBuild(host) {
         const pickMeta = stood[m.pick];
         if (pickMeta?.expanded) {
           await remapSubMeshes(gpu.subMeshes, texRemap, climateArchive, pipeline, climateBase);
+          const isKit = String(pickMeta.prefabName ?? '').startsWith('DFF_WOD_');
           const mcx = (box[0] + box[3]) * 0.5 / 6.4;
           const mcz = (box[2] + box[5]) * 0.5 / 6.4;
           const r = pickMeta.rect;
-          if (r && (mcx < r.x || mcx > r.x + r.width || mcz < r.y || mcz > r.y + r.height)) {
+          const outsideRect = r && (mcx < r.x || mcx > r.x + r.width || mcz < r.y || mcz > r.y + r.height);
+          if (isKit || outsideRect) {
             const dy = lowestGroundUnder(samples, box) - box[1];
             if (Number.isFinite(dy)) { m.matrix[13] += dy; box[1] += dy; box[4] += dy; }
           }
@@ -1131,7 +1144,19 @@ export function createPixelBuild(host) {
         late.add(key, cpu.positions, cpu.indices, m.matrix, { translation: wodBucket });   // CreateDaggerfallMeshGameObject's MeshCollider - ROCK-CLEAR: through the gate
         await breather.breathe();
       }
+      const expSiteForSnap = stood.find((p) => p?.expanded && p.rect);
+      const snapExpandedBase = (base) => {
+        if (!expSiteForSnap || !base) return;
+        const r = expSiteForSnap.rect;
+        const tx = base[0] / 6.4;
+        const tz = base[2] / 6.4;
+        if (tx < r.x || tx > r.x + r.width || tz < r.y || tz > r.y + r.height) {
+          const gy = surfaceHeightAt(samples, Math.max(0, Math.min(TERRAIN_SIZE, base[0])), Math.max(0, Math.min(TERRAIN_SIZE, base[2])));
+          if (Number.isFinite(gy)) base[1] = gy;
+        }
+      };
       for (const f of place.flats) {
+        snapExpandedBase(f.base);
         if (pointNearPath(_roadsNow, px, py, f.base[0] * UNITS_PER_METRE, f.base[2] * UNITS_PER_METRE, WOD_PIECE_ROAD_CLEAR)) { _wodOffRoad++; continue; }   // ROADS-CLEAR: and a flat on one
         // VERGE1: and under clear roadsides, nor one whose picture reaches the road - its half width (its own scale on
         // DFU's record size) past the pieces' margin, the wild's flats' disc
@@ -1146,6 +1171,7 @@ export function createPixelBuild(host) {
       // lifted and coloured by the mod's own two switches. A Unity Light
       // burns at every hour, so these are not the lanterns' night list.
       for (const f of place.lights) {
+        snapExpandedBase(f.base);
         const sz = lightSize(f.record);
         const pos = wodLightPosition(f.base, f.record, sz, f.scale.y);
         const light = wodLightProperties(f.record);
@@ -1170,6 +1196,7 @@ export function createPixelBuild(host) {
         wodSpawners = [];
         const oidSeen = new Map();   // AUDIT WOD7: a layout may number two markers alike (WOD_Nature_01's two bears, WOD_Ruins_04's three warriors, all 0)
         for (const s of place.spawners) {
+          snapExpandedBase(s.base);
           const t = await getTexture(s.archive);
           const h = s.record < t.recordCount ? billboardSize(t, s.record).h : 0;
           const centre = [s.base[0], s.base[1] + (h * s.scaleY) / 2, s.base[2]];
@@ -1179,9 +1206,9 @@ export function createPixelBuild(host) {
       }
       if (_wodOffRoad) console.log(`[wod] pixel ${key}: ${_wodOffRoad} piece(s) kept off the road`);   // ROADS-CLEAR
       if (_wodOffGate) console.log(`[wod] pixel ${key}: ${_wodOffGate} piece(s) or site(s) kept off a breach's clearing`);   // GATE-CLEAR; GATE-AGREE: a held site counts
-      const site = [...wodPicks].reverse().find((p) => p.flatten);
+      const site = [...stood].reverse().find((p) => p.flatten);
       if (site) {
-        const fp = wodSiteFootprint(site.prefab, site.rect);
+        const fp = site.expanded ? expandedSiteFootprint(site.prefab, site.rect) : wodSiteFootprint(site.prefab, site.rect);
         wodSite = {
           xMin: Math.max(0, Math.floor(fp.xMin - 0.5)),
           xMax: Math.min(128, Math.ceil(fp.xMax + 0.5)),
@@ -1670,7 +1697,7 @@ export function createPixelBuild(host) {
       locBlocks,   // T3d: the Where-is directory's block scan
       wodLights: pixelWodLights,   // WOD2: the mod's AddLight lights, pixel-local, lit at every hour
       wodSite,     // WOD2: the levelled rect in tile space (grass keeps off it), null on a pixel with no site
-      wodPickInfo: wodPicks?.[0] ? { name: wodPicks[0].prefabName, expanded: !!wodPicks[0].expanded, rect: wodPicks[0].rect } : null,
+      wodPickInfo: wodStoodInfo,
       rocks: pixelRocks,   // PROF2: its rock fields' standing pieces (pixel-local boxes) - Mining's veins and boulders stand at them
       // VERGE1: the road's question for a gathering node (a herb patch, a vein on the stone, a Motherlode) - its reach,
       // pixel-local - and how many of the wild's flats the verge refused (a probe's count); null without clear roadsides

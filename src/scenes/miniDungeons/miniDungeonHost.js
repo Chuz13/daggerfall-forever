@@ -417,7 +417,7 @@ function computeStandClearing(bp, site, stand) {
       addDisc(cx, cz, isNatural ? 1.8 : 2.5);
     }
   }
-  const outYaw = Number.isFinite(site?.yaw) ? site.yaw : 0;
+  const outYaw = (Number.isFinite(site?.yaw) ? site.yaw : 0) + (Number(bp?.exterior?.entrance?.yawDeg) || 0) * DEG2RAD;
   const cosY = Math.cos(outYaw);
   const sinY = Math.sin(outYaw);
   if (stand.entranceLocalPos) {
@@ -559,15 +559,17 @@ export function createMiniDungeonsHost(deps) {
       }
       stand.hiddenLandProps = null;
     }
-    if (stand.clearing?.aabb && stand.builtOrigin) {
+    if (stand.clearing?.aabb && (stand.builtOrigin || deps.pixelTranslation)) {
       const a = stand.clearing.aabb;
-      const t = stand.builtOrigin;
-      deps.invalidateGrass?.(t[0] + a.x0, t[2] + a.z0, t[0] + a.x1, t[2] + a.z1);
+      const t = deps.pixelTranslation?.(stand.px, stand.py) ?? stand.builtOrigin;
+      if (t) deps.invalidateGrass?.(t[0] + a.x0, t[2] + a.z0, t[0] + a.x1, t[2] + a.z1);
     }
   }
 
   function takeDownStand(stand) {
     if (!stand) return;
+    stand.ready = false;
+    stands.delete(stand.siteId);
     restoreStandVegetation(stand);
     const site = director.getSite(stand.siteId);
     if (site && stand.foes.length > 0) {
@@ -1200,7 +1202,7 @@ export function createMiniDungeonsHost(deps) {
       const provinceKey = deps.provinceKeyAtPixel?.(p.px, p.py) ?? null;
       const regionIndex = deps.regionIndexAtPixel?.(p.px, p.py) ?? null;
       const inRiskHotspot = !isOcean && Number.isInteger(regionIndex)
-        ? Boolean(hotspotAtPixel(p.px, p.py, regionIndex))
+        ? Boolean(hotspotAtPixel(p.px, p.py, regionIndex, deps.hotspotCtx?.()))
         : false;
       const site = director.considerPixel({
         px: p.px,
@@ -1489,6 +1491,7 @@ export function createMiniDungeonsHost(deps) {
     if (!feet) return [];
     const out = [];
     for (const site of director.active.values()) {
+      if (!site.spottedHud && !site.discovered) continue;
       const [cx, , cz] = siteCenterWorld(site);
       const d = Math.hypot(cx - feet[0], cz - feet[2]);
       if (d > COMPASS_REACH_M) continue;
@@ -1591,6 +1594,10 @@ export function createMiniDungeonsHost(deps) {
     const old = director.getSiteByPixel(pxInfo.x, pxInfo.y);
     if (old && stands.has(old.id)) takeDownStand(stands.get(old.id));
     const climateBase = deps.climateBaseAtPixel?.(pxInfo.x, pxInfo.y) ?? 300;
+    const regionIndex = deps.regionIndexAtPixel?.(pxInfo.x, pxInfo.y) ?? null;
+    const inRiskHotspot = Number.isInteger(regionIndex)
+      ? Boolean(hotspotAtPixel(pxInfo.x, pxInfo.y, regionIndex, deps.hotspotCtx?.()))
+      : false;
     const nowMin = Math.floor(deps.worldMinutes?.() ?? 0);
     const site = director.forceSpawn({
       px: pxInfo.x,
@@ -1600,6 +1607,8 @@ export function createMiniDungeonsHost(deps) {
       nowMinutes: nowMin,
       playerLevel: deps.playerLevel?.() ?? 1,
       playerGender: deps.playerGender?.() ?? 'male',
+      regionIndex,
+      inRiskHotspot,
       forcedHostile,
       forcedGroupId,
     });

@@ -13379,12 +13379,12 @@ miniLoc.velothi_ancestral_tomb.name,Родовая гробница
 miniLoc.basalt_ash_sanctum.name,Базальтовое пепельное святилище
 miniLoc.red_mesa_vault.name,Свод красной месы
 miniLoc.sunken_mire_crypt.name,Затопленный склеп
-miniDungeons.spotted.gatehouse,Обветшалая застава возвышается примерно в {distance} м к {direction}.
-miniDungeons.spotted.barrow,Тёмный вход в курган открывается примерно в {distance} м к {direction}.
-miniDungeons.spotted.mausoleum,Безмолвные каменные своды видны примерно в {distance} м к {direction}.
-miniDungeons.spotted.citadel,Выжженные солнцем стены венчают гребень примерно в {distance} м к {direction}.
-miniDungeons.spotted.sanctum,Древняя резная кладка виднеется примерно в {distance} м к {direction}.
-miniDungeons.spotted.cavern,Тенистая расщелина рассекает склон примерно в {distance} м к {direction}.
+miniDungeons.spotted.gatehouse,Обветшалая застава возвышается примерно в {distance} м на {direction}.
+miniDungeons.spotted.barrow,Тёмный вход в курган открывается примерно в {distance} м на {direction}.
+miniDungeons.spotted.mausoleum,Безмолвные каменные своды видны примерно в {distance} м на {direction}.
+miniDungeons.spotted.citadel,Выжженные солнцем стены венчают гребень примерно в {distance} м на {direction}.
+miniDungeons.spotted.sanctum,Древняя резная кладка виднеется примерно в {distance} м на {direction}.
+miniDungeons.spotted.cavern,Тенистая расщелина рассекает склон примерно в {distance} м на {direction}.
 features.dffWodExpanded.title,Ориентиры и башни Тамриэля
 features.dffWodExpanded.note,"Добавляет детерминированные сторожевые башни, святилища, монолиты, руины и лагеря во всех 71 регионах оффлайн. Работает отдельно от базового World of Daggerfall."
 features.dffWodExpanded.off,Выкл.

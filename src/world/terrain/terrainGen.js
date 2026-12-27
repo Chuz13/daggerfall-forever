@@ -243,7 +243,8 @@ export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locat
   // The averages ride back for the objects' height (:238); a pixel with
   // a real location starts from its own mean (MapData.averageHeight is
   // only ever computed there), every other from 0.
-  const wodWaterBlocked = !inBay(px, py) && landforms && watersIn(px, py, px + 1, py + 1).length > 0;
+  const _wodW = !inBay(px, py) && landforms ? watersIn(px, py, px, py) : null;
+  const wodWaterBlocked = !!(_wodW && (_wodW.rivers.length > 0 || _wodW.lakes.length > 0));
   const wodPicksRun = wod && wod.picks.length
     ? (wodWaterBlocked ? wod.picks.filter((p) => !p.expandedFlatten) : wod.picks)
     : [];

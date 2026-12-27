@@ -31,7 +31,7 @@ import { liveDungeonAutomapKey, getDungeonAutomap, mergePartyAutomap } from '../
 import { armFlatAnim } from '../render/flatAnimation.js';   // FA1: the flats that move
 import { WORLD_FRAME } from '../render/renderer.js';   // AUDIT-EL F5
 import { windmillsOn } from '../world/windmills.js';   // WM3: the Windmills pack's switch
-import { openWodWorld, wodOn, wodLightColors } from '../world/worldOfDaggerfall/worldOfDaggerfall.js';   // WOD2: World of Daggerfall's loader, one per page
+import { openExpandedWodStub, openWodWorld, wodOn, wodLightColors } from '../world/worldOfDaggerfall/worldOfDaggerfall.js';   // WOD2: World of Daggerfall's loader, one per page
 import { wodExpandedOn } from '../world/worldOfDaggerfall/wodExpanded.js';
 // WOD2: the mod's own AddLight; WOD-BUSH: its shrub, stood on the ground (ROCK-SUNK: never a rock field's boulder); FB1001-WODROCK: a stretched rock piece's faces at its pebble's texel density (on this line, so no cite below it moves)
 import { WOD_LOOT_LOCATION_INDEX, WOD_LOOT_ALIGN } from '../world/worldOfDaggerfall/wodSpawner.js';   // WOD3: LocationEnemySpawner
@@ -397,6 +397,7 @@ import { createWitchesHost } from './witchesHost.js';   // WITCH1: the Witches' 
 import { createApotheosisCultHost } from './apotheosisCultHost.js';
 import { createApotheosisRoadShrinesHost } from './apotheosisRoadShrinesHost.js';
 import { createMiniDungeonsHost } from './miniDungeons/miniDungeonHost.js';
+import { createWodDebugRuntime } from './wodDebugHost.js';
 import { tickRoadBlessingFatigue } from '../systems/apotheosis/apotheosisCore.js';
 import { createPortHost, PORT_TEXT, stairRefusal, stairFeetY } from './portHost.js';   // SHIPYARDS: every port town's shipyard and lighthouse, their people, their press and the lamp - and the stair's refusals
 import { createShipyardHost } from './shipyardHost.js';   // SHIPYARDS: the shipmaster's window's host half
@@ -1912,8 +1913,8 @@ export async function bootWorld(canvas, renderer, params, status) {
   // reads region 17's folder before anything streams. An online page
   // loads the room's list instead (worldOfDaggerfall.js says why). A
   // failure here costs the world its camps, never the stream.
-  const wod = wodOn() ? openWodWorld({ online: params.has('online') }) : null;
   const wodExpanded = wodExpandedOn({ online: params.has('online') });
+  const wod = wodOn() ? openWodWorld({ online: params.has('online') }) : (wodExpanded ? openExpandedWodStub() : null);
   // FOREST1: REAL FORESTS (world/terrain/terrainNature.js layoutForests) - read
   // once, as the world mounts: every pixel of a world stands one forest,
   // and a flip of the row reaches the next world.
@@ -5631,7 +5632,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     return { life: carried.life, piles: carried.piles };
   }
   const tickWodSpawners = () => {
-    if ((!wod && !wodExpanded) || _wodInside) return;
+    if (!wod || _wodInside) return;
     // AUDIT BRANCH (WoD) m3 / WOD6: while an arrival is under way the port's
     // player still stands where it left, in a frame the sweep has just
     // re-anchored - and DFU's stands at the scene origin (above). The
@@ -31555,9 +31556,15 @@ export async function bootWorld(canvas, renderer, params, status) {
       (a, r) => applyClimate(a, r, c, p.season), pipeline, c),
     spotOk: (x, z, r) => {
       const y = collider.heightAt?.(x, z) ?? 0;
+      const liveSite = _livingSceneHost?.getActiveSite?.();
+      const liveCenter = liveSite?.blueprint?.center;
+      const nearLiving = liveCenter ? Math.hypot(x - liveCenter[0], z - liveCenter[2]) < (r + 14) : false;
+      const nearShrine = (roadShrinesHost?.nearbyShrines?.([x, y, z], r + 6)?.length ?? 0) > 0;
       return !_inAnyLocationRect([x, y, z]) && !_nearRoad([x, y, z], r) && !_inExteriorWater(x, z, r)
-        && !_inRock(x, y, z) && !(bountyFarms?.occupied?.(x, z, r) ?? false) && !(bountyForts?.occupied?.(x, z, r) ?? false);
+        && !_inRock(x, y, z) && !(bountyFarms?.occupied?.(x, z, r) ?? false) && !(bountyForts?.occupied?.(x, z, r) ?? false)
+        && !nearLiving && !nearShrine;
     },
+    hotspotCtx: () => hotspotWorldCtx(),
     worldMinutes,
     playerLevel: () => playerEntity?.level ?? 1,
     playerGender: () => playerEntity?.gender ?? 'male',
@@ -31618,41 +31625,18 @@ export async function bootWorld(canvas, renderer, params, status) {
     host: () => miniDungeonsHost,
     enter: (site, opts) => modes?.enterMiniDungeon?.(site, opts),
   });
-  registerWodDebugRuntime({
-    info: () => {
-      const { x, y } = playerTravelPixel();
-      const p = built.get(`${x},${y}`);
-      if (!p) return `Pixel ${x},${y} not built.`;
-      const w = p.wodPickInfo;
-      return w
-        ? `Pixel ${x},${y}: ${w.name} (${w.expanded ? 'expanded' : 'stock'}) rect=${w.rect.x},${w.rect.y} ${w.rect.width}x${w.rect.height} hearths=${p.hearths?.length ?? 0}`
-        : `Pixel ${x},${y}: no WoD site (hearths=${p.hearths?.length ?? 0}, wodExpanded=${wodExpanded})`;
+  registerWodDebugRuntime(createWodDebugRuntime({
+    built: () => built,
+    playerTravelPixel: () => playerTravelPixel(),
+    pixelTranslation: (px, py) => state.pixelTranslation(px, py),
+    heightAt: (wx, wz) => collider?.heightAt?.(wx, wz),
+    placePlayer: (wx, wy, wz) => {
+      player.spawn(wx, wy, wz);
+      playerSpawned = true;
+      cam.pos = player.eyeAt();
     },
-    audit: () => {
-      const rows = [];
-      for (const p of built.values()) {
-        if (!p.wodPickInfo) continue;
-        rows.push(`${p.px},${p.py} ${p.wodPickInfo.name} (${p.wodPickInfo.expanded ? 'exp' : 'stock'}) h=${p.hearths?.length ?? 0}`);
-      }
-      return rows.length ? `WoD sites loaded (${rows.length}):\n${rows.join('\n')}` : 'No WoD sites in loaded pixels.';
-    },
-    tp: (query) => {
-      const needle = query.toLowerCase();
-      for (const p of built.values()) {
-        const w = p.wodPickInfo;
-        if (!w || (needle && !w.name.toLowerCase().includes(needle))) continue;
-        const t = state.pixelTranslation(p.px, p.py);
-        const wx = t[0] + (w.rect.x + w.rect.width * 0.5) * 6.4;
-        const wz = t[2] + (w.rect.y + w.rect.height + 1.5) * 6.4;
-        const gy = collider?.heightAt?.(wx, wz) ?? (p.centerHeight ?? 0);
-        player.spawn(wx, gy + 0.5, wz);
-        playerSpawned = true;
-        cam.pos = player.eyeAt();
-        return `Teleported to ${w.name} at pixel ${p.px},${p.py}.`;
-      }
-      return `No loaded WoD site matching "${query || '*'}".`;
-    },
-  });
+    wodExpanded: () => wodExpanded,
+  }));
   let _lastRoadBlessingMin = worldMinutes();
   const _travelIgnoredPositions = new Map();
   const _travelIgnoredMiniDungeons = new Set();
@@ -36673,7 +36657,8 @@ const _grassEyeScratch = new Float32Array(3);
                   _travelIgnoredMiniDungeons.add(mdHit.siteId);
                   miniDungeonsHost.director.markSpottedHud(mdHit.siteId);
                   if (mdHit.promptMode === 'toast') {
-                    setMidScreenText(mdHit.spottedText);
+                    townTalk?.say?.(mdHit.spottedText, 5);
+                    setMidScreenText(mdHit.spottedText, 4);
                   } else {
                   miniDungeonPrompted = true;
                   resetTimeScale();

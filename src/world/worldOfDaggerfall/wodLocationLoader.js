@@ -474,11 +474,34 @@ export function flattenExpandedSite(samples, rect, paths = null, hDim = HEIGHTMA
   return avg;
 }
 
+export function rectMaxTan(samples, rect, hDim = HEIGHTMAP_DIMENSION) {
+  const x0 = Math.max(1, rect.x);
+  const x1 = Math.min(127, rect.x + rect.width);
+  const y0 = Math.max(1, rect.y);
+  const y1 = Math.min(127, rect.y + rect.height);
+  let maxTan = 0;
+  for (let x = x0; x <= x1; x++) {
+    for (let y = y0; y <= y1; y++) {
+      const i = x * hDim + y;
+      const dhx = Math.abs(samples[Math.min(127, x + 1) * hDim + y] - samples[Math.max(1, x - 1) * hDim + y]) * 0.5;
+      const dhy = Math.abs(samples[x * hDim + Math.min(127, y + 1)] - samples[x * hDim + Math.max(1, y - 1)]) * 0.5;
+      const tan = (Math.hypot(dhx, dhy) * WOD_TERRAIN_HEIGHT_MAX) / WOD_TERRAIN_SIZE_MULTI;
+      if (tan > maxTan) maxTan = tan;
+      if (!Number.isFinite(samples[i])) return Infinity;
+    }
+  }
+  return maxTan;
+}
+
 export function applyPicks(samples, picks, initialAverage = 0, paths = null) {
   const averages = [];
   let average = initialAverage;
   let locationRect = null;
   for (const p of picks) {
+    if (p.expandedFlatten && p.maxSlopeTan > 0 && rectMaxTan(samples, p.rect) > p.maxSlopeTan) {
+      averages.push(NaN);
+      continue;
+    }
     if (p.flatten) {
       average = p.expandedFlatten ? flattenExpandedSite(samples, p.rect, paths) : flattenForLocation(samples, p.rect);
       locationRect = {
