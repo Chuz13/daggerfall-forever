@@ -356,7 +356,7 @@ export const mathfRound = (v) => {
  * small HUD's strided columns or LARGE_HUD_RECTS scaled - so the two
  * HUDs share the one law with only geometry differing.
  */
-export function drawVitalsBars(renderer, rig, skin, rects, indicators = vitalsIndicatorsEnabled()) {
+export function drawVitalsBars(renderer, rig, skin, rects, indicators = vitalsIndicatorsEnabled(), opts = null) {
   // AUDIT 39 F137: VerticalProgress.DrawProgress (:66-71) ROUNDS the
   // destination height to whole screen pixels - `float scaledAmount =
   // Mathf.Round(dstRect.height * amount)` - before offsetting the
@@ -381,6 +381,21 @@ export function drawVitalsBars(renderer, rig, skin, rects, indicators = vitalsIn
     const a = rig.main[k].amount;
     if (a > 0 && skin[k].img) {
       renderer.drawScreenQuad(skin[k].img.tex, filled(rects[k], a), { u0: 0, v0: 1 - a, u1: 1, v1: 1 });
+    }
+  }
+  const stam = opts?.stamina;
+  if (stam?.active && rects?.fatigue) {
+    const r = rects.fatigue;
+    if (stam.reservePct < 0.999) {
+      const capH = mathfRound(r.h * Math.max(0, Math.min(1, 1 - stam.reservePct)));
+      if (capH > 0) {
+        renderer.drawScreenQuad(null, { x: r.x, y: r.y, w: r.w, h: capH }, undefined, [0.22, 0.04, 0.04, 0.78]);
+        renderer.drawScreenQuad(null, { x: r.x, y: r.y + capH - 1, w: r.w, h: 1 }, undefined, [0.86, 0.38, 0.33, 0.9]);
+      }
+    }
+    if (stam.winded) {
+      renderer.drawScreenQuad(null, { x: r.x - 1, y: r.y - 1, w: r.w + 2, h: 2 }, undefined, [0.94, 0.71, 0.37, 0.9]);
+      renderer.drawScreenQuad(null, { x: r.x - 1, y: r.y + r.h - 1, w: r.w + 2, h: 2 }, undefined, [0.94, 0.71, 0.37, 0.9]);
     }
   }
 }

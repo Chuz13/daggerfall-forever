@@ -55,6 +55,8 @@ import { hudRenderEnabled } from './hudShortcuts.js';   // AUDIT 64 F37: the Dra
 import { preloadSpellIcons } from '../spell/spellIcons.js';   // U46: the sheet the rows draw from
 import { drawEscortFaces, escortFacesBottom } from './hudEscortFaces.js';   // FE1: the quest escorts' portrait column
 import { drawText, measureText } from '../text.js';   // AUDIT 28 W2: the arrow counter's label
+import { t } from '../../systems/textManager.js';
+import { getCombatStaminaHudState } from '../../combat/combatStamina.js';
 import { HudFlickerController } from './hudFlicker.js';   // AUDIT 28 W2d: the near-death warning
 import { lastHealthLost, lastHealthLostPercent, hudHealth } from './hudVitals.js';   // BLOOD2e: HealthLostPercent, as CameraRecoiler reads it
 import { getBool } from '../../systems/settings/settings.js';   // AUDIT 28 W2: EnableArrowCounter, BowLeftHandWithSwitching
@@ -831,7 +833,7 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
     // instance here, since the fork asked the same `largeHud?.art`.
     lastLargeHudBar = drawHudLarge(renderer, canvas, largeHud.art, vitals, heading01, {
       ...largeHud,
-      vitalsBars: { rig, skin, indicators },
+      vitalsBars: { rig, skin, indicators, stamina: getCombatStaminaHudState(vitals) },
     });
     const cb = LARGE_HUD_RECTS.compass, bar = lastLargeHudBar;
     if (bar) lastCompassBox = { x: bar.x + cb[0] * bar.s, y: bar.y, w: cb[2] * bar.s, canvas };   // NOTICE-PANEL: over the bar
@@ -884,7 +886,17 @@ export function drawHud(renderer, canvas, art, vitals, heading01, dt = 0,
       rects[k] = { x, y: bottom - img.h * s, w: img.w * s, h: img.h * s };
       x += HUD_BAR_STRIDE * s;
     }
-    drawVitalsBars(renderer, rig, skin, rects, indicators);
+    const classicStamina = getCombatStaminaHudState(vitals);
+    drawVitalsBars(renderer, rig, skin, rects, indicators, { stamina: classicStamina });
+    if (font && !cursorActive && (classicStamina.winded || classicStamina.drainedFlash)) {
+      const label = classicStamina.winded
+        ? t('combat.stamina.winded', 'Winded')
+        : t('combat.stamina.drained', 'Drained');
+      const color = classicStamina.winded ? [240, 182, 94, 255] : [199, 125, 255, 255];
+      const topY = Math.min(rects.health.y, rects.fatigue.y, rects.magicka.y);
+      const fh = (font.fnt?.fixedHeight ?? 6) * s;
+      drawText(renderer, font, label, HUD_BORDER, Math.max(2, topY - fh - 2 * s), s, color);
+    }
   }
   drawBreathBar(renderer, canvas, art, vitals, s);
   drawGripBar(renderer, canvas, art, grip ?? steed, s);   // CLIMB2; STEED1: the horse's breath in its place

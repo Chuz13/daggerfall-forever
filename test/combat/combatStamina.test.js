@@ -47,7 +47,7 @@ import {
   resetActiveBlock,
   BLOCK_PROFILES,
 } from '../../src/combat/activeBlock.js';
-import { applyVitalsChange, createVitalsRig } from '../../src/ui/hud/hudVitals.js';
+import { applyVitalsChange, createVitalsRig, drawVitalsBars } from '../../src/ui/hud/hudVitals.js';
 import { VITALS_CSS } from '../../src/ui/enhanced/enhancedPlusStyle.js';
 import { checkMinionRebellion } from '../../src/systems/necromancy/minionController.js';
 import { DIFFICULTY_PRESETS, difficultyPresetNow } from '../../src/systems/difficultyPresets.js';
@@ -625,4 +625,32 @@ test('pre-release regressions: racialOverride objects, rested sleep regen, Stami
     else globalThis.localStorage = prevLS;
     _resetForTests();
   }
+});
+
+test('Classic HUD drawVitalsBars draws reserve cap and winded frame only when stamina opts are supplied', () => {
+  const rig = createVitalsRig();
+  const skin = {
+    health: { img: { tex: 'h' }, loss: [0, 0, 0], gain: [0, 0, 0] },
+    fatigue: { img: { tex: 'f' }, loss: [0, 0, 0], gain: [0, 0, 0] },
+    magicka: { img: { tex: 'm' }, loss: [0, 0, 0], gain: [0, 0, 0] },
+  };
+  const rects = {
+    health: { x: 10, y: 100, w: 8, h: 50 },
+    fatigue: { x: 26, y: 100, w: 8, h: 50 },
+    magicka: { x: 42, y: 100, w: 8, h: 50 },
+  };
+  const callsNoOpts = [];
+  drawVitalsBars({ drawScreenQuad: (...args) => callsNoOpts.push(args) }, rig, skin, rects, false);
+  assert.equal(callsNoOpts.length, 3, 'without stamina opts, draws only the 3 main bars');
+
+  const callsWithStam = [];
+  drawVitalsBars(
+    { drawScreenQuad: (...args) => callsWithStam.push(args) },
+    rig,
+    skin,
+    rects,
+    false,
+    { stamina: { active: true, reservePct: 0.7, winded: true } },
+  );
+  assert.equal(callsWithStam.length, 7, 'adds 2 reserve-cap quads + 2 winded frame quads');
 });

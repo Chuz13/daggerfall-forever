@@ -161,8 +161,8 @@ export const VITALS_CSS = `
 .hud-fatigue.winded .hud-fill { filter: saturate(0.25) brightness(0.75); }
 .hud-fatigue.winded .hud-track { animation: hud-winded 0.55s ease-in-out infinite alternate; }
 @keyframes hud-winded {
-  from { border-color: #b8823c #5a3816 #3d240e #8a5c28; }
-  to { border-color: #f0b65e #8a5c28 #66421b #c79040; }
+  from { border-color: #b8823c #5a3816 #3d240e #8a5c28; background-color: rgba(184, 130, 60, 0.08); }
+  to { border-color: #f0b65e #8a5c28 #66421b #c79040; background-color: rgba(240, 182, 94, 0.22); }
 }
 .hud-fatigue.drained .hud-track { border-color: #c77dff #5a189a #3c096c #9d4edd !important; box-shadow: 0 0 8px rgba(157,78,221,0.55); }
 .hud-fatigue.second-wind .hud-track { border-color: #9ef0b8 #3f9c60 #27683e #6dd18f !important; box-shadow: 0 0 8px rgba(95,194,124,0.45); }

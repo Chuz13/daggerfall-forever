@@ -2297,6 +2297,7 @@ ${G}[data-grim-vitals="upright"] .hud-fatigue .hud-fill { background: ${v('vialF
 ${G}[data-grim-vitals="upright"] .hud-vlabel, ${G}[data-grim-vitals="upright"] .hud-num { display: none; }
 ${G}[data-grim-vitals="upright"] .hud-vital.low .hud-track { animation: grim-vlow-up 0.9s steps(1, end) infinite; }
 @keyframes grim-vlow-up { 0% { filter: drop-shadow(0 0 3px #ff2a14) drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)); } 50% { filter: drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)); } }
+${G}[data-grim-vitals="upright"] .hud-fatigue .hud-cap { right: ${px(VIAL_CUT.cork, 'gq')}; }
 ${G}[data-grim-vitals="upright"] .hud-fatigue.low .hud-track { animation: grim-slow-up 0.85s steps(1, end) infinite; }
 @keyframes grim-slow-up { 0% { filter: drop-shadow(0 0 3px #e6a84c) drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)); } 50% { filter: drop-shadow(-2px 1px 0 rgba(0,0,0,0.6)); } }
 ${G}[data-grim-vitals="upright"] .hud-fatigue.winded .hud-track { animation: grim-winded-up 0.55s ease-in-out infinite alternate; }

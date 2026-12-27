@@ -1406,7 +1406,9 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
     const visNow = key === 'fatigue' && staminaSt.active ? Math.min(now, fatEffMax) : now;
     const pct = (visNow / max) * 100;
     width(part.fill, `${key}W`, pct);
-    const text = formatVitalValue(now, key === 'fatigue' ? fatEffMax : max, key, vitalsMode);
+    const text = key === 'fatigue' && staminaSt.winded
+      ? t('combat.stamina.winded', 'Winded')
+      : formatVitalValue(now, key === 'fatigue' ? fatEffMax : max, key, vitalsMode);
     put(part.num, `${key}N`, text);
     // VB2: the lost chunk behind the fill, and the health frame's warning.
     lossTick(key, part, pct, effDt, CHUNK_MIN_LOSS);

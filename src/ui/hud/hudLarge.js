@@ -480,7 +480,7 @@ export function drawHudLarge(renderer, canvas, art, entity, heading01, {
       health: at(LARGE_HUD_RECTS.health),
       fatigue: at(LARGE_HUD_RECTS.fatigue),
       magicka: at(LARGE_HUD_RECTS.magicka),
-    }, vitalsBars.indicators);
+    }, vitalsBars.indicators, vitalsBars.stamina ? { stamina: vitalsBars.stamina } : null);
   }
 
   const sub = MODE_SUBRECT[mode] ?? MODE_SUBRECT.grab;
