@@ -172,13 +172,14 @@ export function createGrassPlacer({
       heldPixels.delete(key);
       forgetNext.push(key);
     }
-    const { ref, clearing } = input;
+    const { ref, clearing, extraClearings } = input;
     const arrays = takeArrays(input.place.perCell);
     const message = {
       place: input.place,
       size: input.size,
       sea: input.sea,
       clearing: clearing && { x: clearing.x, z: clearing.z, r: clearing.r },
+      extraClearings: extraClearings?.length ? extraClearings.map((c) => ({ x: c.x, z: c.z, r: c.r })) : null,
       ref: ref && { px: ref.p.px, py: ref.p.py, t: ref.t },
       pieces,
       archives: archiveMessages(input),

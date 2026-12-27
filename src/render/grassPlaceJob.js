@@ -18,6 +18,7 @@ const WHERE_STRIDE = 3; // a kept blade's place in the scene as the job keeps it
  * A cell's job: its place, its pieces (cellPieces) and the reference piece, the tables, the sea and the clearing.
  * @typedef {{ place: GrassCellPlace, pieces: Array<{ p: any, t: number[], grass?: Set<number> }>, size: number,
  *   ref: ?{ p: { px: number, py: number }, t: number[] }, sea: number, clearing: ?{ x: number, z: number, r: number },
+ *   extraClearings?: ?Array<{ x: number, z: number, r: number }>,
  *   tables: import('./grassGround.js').GrassTables, arrays?: ?GrassCellArrays }} GrassCellJob
  */
 const CELL_REACH_M = 1; // metres past a cell's square a candidate may stand: a blade's offset from its tuft is under 0.55
@@ -78,12 +79,12 @@ export function cellPieces(pieces, ref, size, { cx, cz, cell, originX, originZ }
  * @param {GrassCellJob} job
  * @returns {GrassCellArrays & { count: number }}
  */
-export function placeGrassCellJob({ place, pieces, ref, size, sea, clearing, tables, arrays = null }) {
+export function placeGrassCellJob({ place, pieces, ref, size, sea, clearing, extraClearings = null, tables, arrays = null }) {
   const { cx, cz, perCell, seed, cell, originX, originZ, height } = place;
   const into = arrays && arrays.perCell === perCell ? arrays : grassCellArrays(perCell);
   into.where.fill(0);
   into.pieceOf.fill(0);
-  const reads = grassGroundReads({ pieces, ref: ref ?? undefined, size, tables, sea, clearing });
+  const reads = grassGroundReads({ pieces, ref: ref ?? undefined, size, tables, sea, clearing, extraClearings });
   const { where, pieceOf } = into;
   let kept = 0;
   const keep = (/** @type {number} */ x, /** @type {number} */ z) => {

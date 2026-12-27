@@ -368,7 +368,7 @@ export function createPixelBuild(host) {
       bed: waterOn,   // AUDIT WATER-NEXT P1: the bed under the water, carved on the worker with the grid
       // WOD2: the smoothing arms run in the kernel; FOREST1: and whether each pick is a SITE the woods close round (a camp, a
       // fort, a ruin - not a rock field or a mountain, AUDIT FOREST1 F1) and its whole footprint (its objects, F7)
-      wod: wodPicks ? { picks: wodPicks.map((p) => ({ flatten: p.flatten, rect: p.rect, hide: !wodPiecewise(p.prefabName), bounds: forests || jungle ? wodSiteFootprint(p.prefab, p.rect) : null })) } : null,   // AUDIT BANTHA1 LAY-4: the jungle keeps a site's own pieces' ground as the woods do
+      wod: wodPicks ? { picks: wodPicks.map((p) => ({ flatten: p.flatten, rect: p.rect, hide: !wodPiecewise(p.prefabName), bounds: !wodPiecewise(p.prefabName) ? wodSiteFootprint(p.prefab, p.rect) : null })) } : null,   // AUDIT BANTHA1 LAY-4: clear WoD civilization footprints unconditionally (classic scatter, forests, jungle, lands)
       // FOREST1: the woods' archive (the climate's summer one, which names its Trees) and whether this pixel's place is one they hide
       forests: forests ? { archive: climate.natureArchive, hidden: FOREST_HIDDEN_LOCATION_TYPES.has(groundLocation?.mapTableData?.locationType) } : null,
       ecotone: natureBorder,   // ECOTONE1: null unless a neighbour's nature differs
@@ -1099,12 +1099,16 @@ export function createPixelBuild(host) {
       // lifted and coloured by the mod's own two switches. A Unity Light
       // burns at every hour, so these are not the lanterns' night list.
       for (const f of place.lights) {
-        const pos = wodLightPosition(f.base, f.record, lightSize(f.record), f.scale.y);
+        const sz = lightSize(f.record);
+        const pos = wodLightPosition(f.base, f.record, sz, f.scale.y);
         const light = wodLightProperties(f.record);
         pixelWodLights.push({
           x: pos[0], y: pos[1], z: pos[2], range: light.range,
           color: [light.color[0] * light.intensity, light.color[1] * light.intensity, light.color[2] * light.intensity],
         });
+        if (isHearthFlat(LIGHTS_ARCHIVE, f.record)) {
+          pixelHearths.push([pos[0], pos[1], pos[2], f.base[1], sz.w * f.scale.x, sz.h * f.scale.y]);
+        }
       }
       // AddAnimalAudioSource: RMBLayout's table (LocationHelper.cs:1481-1515),
       // so the town animals' own list carries them.
@@ -1129,7 +1133,15 @@ export function createPixelBuild(host) {
       if (_wodOffRoad) console.log(`[wod] pixel ${key}: ${_wodOffRoad} piece(s) kept off the road`);   // ROADS-CLEAR
       if (_wodOffGate) console.log(`[wod] pixel ${key}: ${_wodOffGate} piece(s) or site(s) kept off a breach's clearing`);   // GATE-CLEAR; GATE-AGREE: a held site counts
       const site = [...wodPicks].reverse().find((p) => p.flatten);
-      if (site) wodSite = { xMin: site.rect.x, xMax: site.rect.x + site.rect.width, yMin: site.rect.y, yMax: site.rect.y + site.rect.height };
+      if (site) {
+        const fp = wodSiteFootprint(site.prefab, site.rect);
+        wodSite = {
+          xMin: Math.max(0, Math.floor(fp.xMin - 0.5)),
+          xMax: Math.min(128, Math.ceil(fp.xMax + 0.5)),
+          yMin: Math.max(0, Math.floor(fp.yMin - 0.5)),
+          yMax: Math.min(128, Math.ceil(fp.yMax + 0.5)),
+        };
+      }
     }
     // ROAD-LOOK (world/road/bridgeModels.js): the bridges this pixel owns, the kernel's - a road or a track over a river wider
     // than a ford - merged with its statics and solid in its bucket through the gate, both freed with the pixel
@@ -1195,7 +1207,13 @@ export function createPixelBuild(host) {
     // as every flat above, or not at all (their feet are off the roads by their law: no verge asks them); never in
     // pixelTrees, whatever the jungle's door did (AUDIT JUNGLE-ROADSIDE GAME-2). The door not loaded, each tree stands
     // as the Tree record it carries, at its own ground, as the jungle's trees stand then
-    const pairs = keptPairs(roadside, (x, z) => !pointNearGate(gateClear, px, py, x, z, WOD_FLAT_GATE_CLEAR_M) && !insideRocks(pixelRocks, x, z));
+    const pairs = keptPairs(roadside, (x, z) => {
+      if (wodSite) {
+        const tx = Math.floor(x / 6.4), tz = Math.floor(z / 6.4);
+        if (tx >= wodSite.xMin && tx < wodSite.xMax && tz >= wodSite.yMin && tz < wodSite.yMax) return false;
+      }
+      return !pointNearGate(gateClear, px, py, x, z, WOD_FLAT_GATE_CLEAR_M) && !insideRocks(pixelRocks, x, z);
+    });
     if (!jungleOk) {
       for (const t of pairs.flatMap((p) => p.trees)) {
         const archive = getNatureArchive(JUNGLE_ARCHIVE, pixelSeason);

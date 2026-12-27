@@ -6833,6 +6833,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     built, translationOf: (p) => state.pixelTranslation(p.px, p.py, [0, 0, 0]), size: TERRAIN_SIZE, winter: SEASON.Winter,
     sea: SCALED_OCEAN_ELEVATION * STREAMING_TERRAIN_SCALE + 0.5, tables: { grassRecords, floorRecords, groundPuddles, groundMeanColour },
     snowCover, jungleFloor, clearing: () => riteHost?.clearing() ?? starfall?.clearing() ?? passSeason?.clearing() ?? null,
+    extraClearings: () => miniDungeonsHost?.grassClearings?.() ?? null,
   }) : null;
   /** R9: A GROUND ARCHIVE'S TILE SET, ready for a pixel's draw and its grass - held by the pixel's place (`hold`, its
    *  PLACE-LRU door), uploaded once (a texture mod's set first), the ground-sharpness tier on every cached set, and the
@@ -8648,6 +8649,14 @@ export async function bootWorld(canvas, renderer, params, status) {
         n++;
       }
     }
+    miniDungeonsHost?.forEachHearth?.((x, y, z, foot, w, h) => {
+      if (Math.abs(x - eye[0]) > HEARTH_NEAR || Math.abs(z - eye[2]) > HEARTH_NEAR) return;
+      const e = _hearthStore[n] ?? (_hearthStore[n] = { x: 0, y: 0, z: 0, foot: 0, w: 0, h: 0 });
+      e.x = x; e.y = y; e.z = z;
+      e.foot = foot; e.w = w; e.h = h;
+      _hearthOut[n] = e;
+      n++;
+    });
     _hearthOut.length = n;
     return _hearthOut;
   };
