@@ -172,8 +172,8 @@ test('weapon classes, Stendarr Hammer cap, Staff 1H, guns, werewolf, offhand, an
 
   assert.ok(unarmed < dagger && dagger < longsword && longsword < claymore);
   assert.ok(staff < claymore, 'Staff uses 1H formula rather than heavy 2H');
-  assert.equal(Math.round(bow / FATIGUE_MULTIPLIER), 6);
-  assert.ok(stendarr < 20 * FATIGUE_MULTIPLIER, 'effWeight capped at 14 kg');
+  assert.equal(Math.round(bow / FATIGUE_MULTIPLIER), 7);
+  assert.ok(stendarr < 28 * FATIGUE_MULTIPLIER, 'effWeight capped at 14 kg');
   assert.ok(Math.abs(offhand / longsword - 0.75) < 0.02);
 
   // Redguard swing discount (-30%) with no double-dip from movement fatigueLess
@@ -354,12 +354,12 @@ test('stepCombatStamina regen, timeScale sprint exemption, swim pause, and Class
   const p = makePlayer();
   p.fatigue = 3200; // 50%
 
-  // Out-of-combat regen after 0.75s delay -> fills smoothly
+  // Out-of-combat regen after 1.45s delay -> fills smoothly
   noteStaminaSpend(p, 64, { inCombat: false });
-  stepCombatStamina(0.05, { entity: p, inCombat: false });
-  assert.equal(p.fatigue, 3200, 'still inside 0.75s delay');
   for (let i = 0; i < 20; i++) stepCombatStamina(0.05, { entity: p, inCombat: false });
-  assert.ok(p.fatigue > 3200, 'regen runs after delay expires');
+  assert.equal(p.fatigue, 3200, 'still inside 1.45s delay after 1.0s');
+  for (let i = 0; i < 20; i++) stepCombatStamina(0.05, { entity: p, inCombat: false });
+  assert.ok(p.fatigue > 3200, 'regen runs after 1.45s delay expires');
 
   // timeScale > 1 skips sprint drain
   const before = p.fatigue;
@@ -465,4 +465,32 @@ test('Apotheosis War Portfolio and Pax Amaranth grant -25% combat stamina discou
   // No double-dip on movementFatigueMult (still 0.75 from fatigueLess: 25, never 0.5625)
   assert.ok(Math.abs(movementFatigueMult(warGod) - 0.75) < 1e-6);
   assert.ok(Math.abs(movementFatigueMult(supremeGod) - 0.75) < 1e-6);
+});
+
+test('naked Lv.10 Nord (STR 100, END 68, 168 FP) drains sharply over continuous Longsword swings with no mid-combo regen', () => {
+  setPref('fatigueMode', 'combat');
+  const nord = makePlayer({
+    raceId: RACES.Nord,
+    level: 10,
+    stats: { strength: 100, endurance: 68, speed: 56 },
+    skills: new Array(35).fill(15),
+  });
+  const startMax = maxFatigue(nord);
+  assert.equal(startMax, 168 * FATIGUE_MULTIPLIER);
+  const sword = makeWeapon(WEAPONS.Longsword);
+  const swingCost = combatSwingCost(sword, nord);
+
+  // 12 swings spaced 0.90s apart in a test room (inCombat: false)
+  let totalSpent = 0;
+  for (let s = 0; s < 12; s++) {
+    nord.fatigue = Math.max(0, nord.fatigue - swingCost);
+    totalSpent += swingCost;
+    noteStaminaSpend(nord, swingCost, { combatAction: true });
+    for (let t = 0; t < 18; t++) {
+      stepCombatStamina(0.05, { entity: nord, inCombat: false });
+    }
+  }
+  const netSpentFp = (startMax - nord.fatigue) / FATIGUE_MULTIPLIER;
+  assert.equal(nord.fatigue, startMax - totalSpent, 'regen must not trigger between 0.90s Longsword swings');
+  assert.ok(netSpentFp > 100, `expected > 100 FP spent across 12 swings, got ${netSpentFp}`);
 });

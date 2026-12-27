@@ -8317,7 +8317,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
           // fatigue whatever it hits, and a BOW always takes the tally
           // arm (`!hitEnemy && WeaponType != Bow` is false for a bow),
           // so Archery AND CriticalStrike count a use per loose.
-          if (!playerWeapon.techniqueBlow) drainFatigue(swingFatigueCost(playerWeapon.weapon, playerEntity, { offHand: !!playerWeapon.offStrike }));
+          if (!playerWeapon.techniqueBlow) drainFatigue(swingFatigueCost(playerWeapon.weapon, playerEntity, { offHand: !!playerWeapon.offStrike }), { combatAction: true });
           tallySwingSkills(playerEntity, playerWeapon.weapon, playerWeapon.blowWeight);
           continue;
         }
@@ -8326,7 +8326,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         // when the swing connected. swingWeaponFatigueLoss (11) was
         // ported as a constant and applied by nobody, and
         // CriticalStrike was tallied nowhere in the port at all.
-        if (!playerWeapon.techniqueBlow) drainFatigue(swingFatigueCost(playerWeapon.weapon, playerEntity, { offHand: !!playerWeapon.offStrike }));
+        if (!playerWeapon.techniqueBlow) drainFatigue(swingFatigueCost(playerWeapon.weapon, playerEntity, { offHand: !!playerWeapon.offStrike }), { combatAction: true });
         if (hitEnemy) tallySwingSkills(playerEntity, playerWeapon.weapon, playerWeapon.blowWeight);
         // AUDIT 23 (C9) - WeaponManager.cs:423-424: the swing sound
         // fires at the HIT FRAME of a swing that hit no enemy (never
