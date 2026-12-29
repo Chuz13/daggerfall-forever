@@ -2330,3 +2330,74 @@ test('townRoadRing FollowPaths circumnavigates circular shaped single-pixel town
     setRoadsPastTable(arenaRoadByte);
   }
 });
+
+test('preserveResume: beginTravelToPoint detour restores prior destination on arrival and interrupt', () => {
+  const origin = mapPixelWorldOrigin(10, 20);
+  const state = {
+    pixel: { x: 10, y: 20 },
+    pos: { x: origin.x + 100, z: origin.z + 100 },
+    yaw: 0,
+  };
+  const ui = {
+    isShowing: false,
+    dest: '',
+    setDestinationName(n) { this.dest = n; },
+    setRate() {},
+    showMessage() {},
+    closeWindow() { this.isShowing = false; },
+  };
+  const summary = {
+    pixel: { x: 12, y: 20 },
+    mapId: 9001,
+    regionIndex: 17,
+    mapIndex: 1,
+    locationType: 0,
+    name: 'Daggerfall',
+  };
+  const to = createTravelOptions({
+    settings: readTravelOptionsSettings(),
+    ui,
+    roads: () => ({ roads: new Uint8Array(0), tracks: new Uint8Array(0), source: 'basic-roads' }),
+    worldPos: () => state.pos,
+    mapPixel: () => state.pixel,
+    yaw: () => state.yaw,
+    entity: () => ({ health: 100, maxHealth: 100, fatigue: 6400 }),
+    setFacing: (y) => { state.yaw = y; },
+    localizedLocationName: (s) => s?.name ?? '',
+    locationWorldRect: (s) => {
+      const o = mapPixelWorldOrigin(s.pixel.x, s.pixel.y);
+      return { xMin: o.x + 50, xMax: o.x + 200, zMin: o.z + 50, zMax: o.z + 200 };
+    },
+    climateIndex: () => 231,
+    isWater: () => false,
+    onRoad: () => false,
+    pushWindow: () => { ui.isShowing = true; },
+  });
+
+  // 1) Divert from a named route and arrive at the detour point -> original destination restored
+  assert.equal(to.beginTravelAlongRoute({ legs: [{ x: 12, y: 20, kind: 'open' }], summary }, false, { quiet: true }), true);
+  const origRoute = to.route;
+  assert.equal(to.destinationName, 'Daggerfall');
+  const detourPt = { pixel: { x: 10, y: 20 }, x: state.pos.x + 1, z: state.pos.z + 1 };
+  assert.equal(to.beginTravelToPoint(detourPt, false, { quiet: true, name: 'Something interesting', preserveResume: true }), true);
+  assert.equal(to.destinationName, null);
+  to.state.autopilot.onArrival();
+  assert.equal(to.destinationName, 'Daggerfall');
+  assert.equal(to.state.destinationSummary, summary);
+  assert.equal(to.route, origRoute);
+  assert.equal(to.state.savedResume, null);
+
+  // 2) Interrupting a detour also restores the prior destination
+  assert.equal(to.beginTravelToPoint(detourPt, false, { quiet: true, name: 'Something interesting', preserveResume: true }), true);
+  to.interruptTravel();
+  assert.equal(to.destinationName, 'Daggerfall');
+  assert.equal(to.state.destinationSummary, summary);
+  assert.equal(to.route, origRoute);
+
+  // 3) clearTravelDestination clears savedResume completely
+  assert.equal(to.beginTravelToPoint(detourPt, false, { quiet: true, name: 'Something interesting', preserveResume: true }), true);
+  to.clearTravelDestination();
+  assert.equal(to.destinationName, null);
+  assert.equal(to.route, null);
+  assert.equal(to.state.savedResume, null);
+});

@@ -34,6 +34,7 @@ import {
   flattenForLocation,
 } from '../../../src/world/worldOfDaggerfall/wodLocationLoader.js';
 import { openExpandedWodStub } from '../../../src/world/worldOfDaggerfall/worldOfDaggerfall.js';
+import { createWodDebugRuntime } from '../../../src/scenes/wodDebugHost.js';
 import { FEATURES, checkFeature } from '../../../src/systems/features.js';
 import { whereIs } from '../../../src/ui/settings/settingsMap.js';
 import { setPref, getPref } from '../../../src/systems/uiPrefs.js';
@@ -295,4 +296,117 @@ test('HOSTILE_PREFAB_IDS includes every expanded prefab containing an Enemy spaw
       assert.ok(Math.hypot(cx - 409.6, cz - 409.6) >= 60, 'expanded site must clear bridge in Bay coords');
     }
   }
+});
+
+test('pickExpandedWod respects explicit boot-latched mode over live getPref', () => {
+  const prev = getPref('dffWodExpanded');
+  try {
+    let hit = null;
+    for (let px = 1200; px < 1400 && !hit; px++) {
+      const picks = pickExpandedWod(
+        { mapPixelX: px, mapPixelY: 800, hasLocation: false, worldHeight: 20, regionIndex: 62, climateIndex: 231 },
+        { mode: 'standard', roads: null, provinceKey: 'Imperial', riskTier: 1 },
+      );
+      if (picks.length) hit = { px, picks };
+    }
+    assert.ok(hit, 'expected deterministic pick');
+
+    setPref('dffWodExpanded', 'off');
+    const latchedStandard = pickExpandedWod(
+      { mapPixelX: hit.px, mapPixelY: 800, hasLocation: false, worldHeight: 20, regionIndex: 62, climateIndex: 231 },
+      { mode: 'standard', roads: null, provinceKey: 'Imperial', riskTier: 1 },
+    );
+    assert.equal(latchedStandard.length, 1);
+    assert.equal(latchedStandard[0].prefabName, hit.picks[0].prefabName);
+
+    setPref('dffWodExpanded', 'dense');
+    const latchedOff = pickExpandedWod(
+      { mapPixelX: hit.px, mapPixelY: 800, hasLocation: false, worldHeight: 20, regionIndex: 62, climateIndex: 231 },
+      { mode: 'off', roads: null, provinceKey: 'Imperial', riskTier: 1 },
+    );
+    assert.equal(latchedOff.length, 0);
+  } finally {
+    setPref('dffWodExpanded', prev);
+  }
+});
+
+test('createWodDebugRuntime fast path uses loaded pixel without teleporting', async () => {
+  let teleCalls = 0;
+  let placed = null;
+  const built = new Map([
+    ['120,140', { px: 120, py: 140, centerHeight: 12, wodPickInfo: { name: 'DFF_WOD_Watchtower_01', expanded: true, rect: { x: 10, y: 20, width: 4, height: 4 } } }],
+  ]);
+  const rt = createWodDebugRuntime({
+    built: () => built,
+    playerTravelPixel: () => ({ x: 118, y: 140 }),
+    pixelTranslation: (px, py) => [px * 1000, 0, py * 1000],
+    heightAt: () => 15,
+    placePlayer: (wx, wy, wz) => { placed = { wx, wy, wz }; },
+    wodExpanded: () => true,
+    wodExpandedMode: () => 'standard',
+    tele2pixel: async () => { teleCalls++; return true; },
+  });
+
+  const msg = await rt.tp('Watchtower');
+  assert.equal(teleCalls, 0);
+  assert.ok(placed);
+  assert.match(msg, /Teleported to DFF_WOD_Watchtower_01 \(expanded\) at pixel 120,140\./);
+});
+
+test('createWodDebugRuntime fallback ring scan teleports and retries worker-rejected pixel', async () => {
+  const built = new Map();
+  const attempted = [];
+  let placed = null;
+
+  // Find one deterministic outer-Tamriel pixel to anchor the prefab name
+  let anchor = null;
+  for (let px = -120; px <= -80 && !anchor; px++) {
+    const picks = pickExpandedWod(
+      { mapPixelX: px, mapPixelY: 200, hasLocation: false, worldHeight: 20, regionIndex: 62, climateIndex: 231 },
+      { mode: 'dense', roads: null, provinceKey: 'Imperial', riskTier: 1 },
+    );
+    if (picks.length) {
+      anchor = { px, py: 200, name: picks[0].prefabName, rect: picks[0].rect };
+    }
+  }
+  assert.ok(anchor, 'expected at least one matching outer-Tamriel pixel');
+
+  const rt = createWodDebugRuntime({
+    built: () => built,
+    playerTravelPixel: () => ({ x: anchor.px, y: anchor.py }),
+    pixelTranslation: (px, py) => [px * 1000, 0, py * 1000],
+    heightAt: () => 22,
+    placePlayer: (wx, wy, wz) => { placed = { wx, wy, wz }; },
+    wodExpanded: () => true,
+    wodExpandedMode: () => 'dense',
+    maxRadius: 40,
+    maxTeleports: 5,
+    readTile: () => ({
+      worldHeight: 20,
+      regionIndex: 62,
+      climateIndex: 231,
+      provinceKey: 'Imperial',
+    }),
+    tele2pixel: async (px, py) => {
+      attempted.push(`${px},${py}`);
+      // Reject the first candidate (simulate terrain worker rejecting slope/water), accept the second
+      if (attempted.length === 1) {
+        built.set(`${px},${py}`, { px, py, wodPickInfo: null });
+        return true;
+      }
+      built.set(`${px},${py}`, {
+        px,
+        py,
+        centerHeight: 20,
+        wodPickInfo: { name: anchor.name, expanded: true, rect: anchor.rect },
+      });
+      return true;
+    },
+  });
+
+  const msg = await rt.tp(anchor.name);
+  assert.equal(attempted.length, 2, `expected 1 rejected + 1 accepted teleport, got ${attempted.join(' -> ')}`);
+  assert.equal(attempted[0], `${anchor.px},${anchor.py}`);
+  assert.ok(placed);
+  assert.match(msg, new RegExp(`Teleported to ${anchor.name} \\(expanded\\) at pixel ${attempted[1]} \\(scanned r=\\d+\\)\\.`));
 });

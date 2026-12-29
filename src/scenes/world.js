@@ -32,7 +32,7 @@ import { armFlatAnim } from '../render/flatAnimation.js';   // FA1: the flats th
 import { WORLD_FRAME } from '../render/renderer.js';   // AUDIT-EL F5
 import { windmillsOn } from '../world/windmills.js';   // WM3: the Windmills pack's switch
 import { openExpandedWodStub, openWodWorld, wodOn, wodLightColors } from '../world/worldOfDaggerfall/worldOfDaggerfall.js';   // WOD2: World of Daggerfall's loader, one per page
-import { wodExpandedOn } from '../world/worldOfDaggerfall/wodExpanded.js';
+import { wodExpandedMode } from '../world/worldOfDaggerfall/wodExpanded.js';
 // WOD2: the mod's own AddLight; WOD-BUSH: its shrub, stood on the ground (ROCK-SUNK: never a rock field's boulder); FB1001-WODROCK: a stretched rock piece's faces at its pebble's texel density (on this line, so no cite below it moves)
 import { WOD_LOOT_LOCATION_INDEX, WOD_LOOT_ALIGN } from '../world/worldOfDaggerfall/wodSpawner.js';   // WOD3: LocationEnemySpawner
 import { wodSiteId, yieldsTo } from '../world/worldOfDaggerfall/wodShared.js';   // WOD7: a camp's marker, shared online
@@ -1913,7 +1913,8 @@ export async function bootWorld(canvas, renderer, params, status) {
   // reads region 17's folder before anything streams. An online page
   // loads the room's list instead (worldOfDaggerfall.js says why). A
   // failure here costs the world its camps, never the stream.
-  const wodExpanded = wodExpandedOn({ online: params.has('online') });
+  const wodExpandedModeBoot = params.has('online') ? 'off' : wodExpandedMode();
+  const wodExpanded = wodExpandedModeBoot !== 'off';
   const wod = wodOn() ? openWodWorld({ online: params.has('online') }) : (wodExpanded ? openExpandedWodStub() : null);
   // FOREST1: REAL FORESTS (world/terrain/terrainNature.js layoutForests) - read
   // once, as the world mounts: every pixel of a world stands one forest,
@@ -6973,7 +6974,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     livingKilled, livingPlaceOf, livingRate, livingSlay, livingTownAt, livingTripsOf, loadGroundSet, lookOfHome,
     jungle, lowPolyTrees, maps, modelFeetOf, onlineHomes: activeHomes, personTex, playerTravelPixel, portOnSea, renderer, restrideTerrain,
     seasons, siegeFieldsByTown, snowCover, snowfall, standPixelNpcs, standWodPile, strideFor, terrainGen, tileSide,
-    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodExpanded, wodForgetPeerSites, wodOpened, wodPathsPoint,
+    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodExpanded, wodExpandedMode: wodExpandedModeBoot, wodForgetPeerSites, wodOpened, wodPathsPoint,
     worldHeight, lodStride,   // FLORA-GROUND, THE RINGS: the far ring's class
     provinceAt, arenaRoadsStale, _arenaRoadsStale, swap,   // TESA: the province past the Bay, the Arena roads' stale law and its set; IC-SWAP-BEHIND: a rebuild built behind its view
     townMeets,   // ACROSS-EDGE: the towns its ground meets (scenes/townMeetsHost.js)
@@ -31644,6 +31645,27 @@ export async function bootWorld(canvas, renderer, params, status) {
       cam.pos = player.eyeAt();
     },
     wodExpanded: () => wodExpanded,
+    wodExpandedMode: () => wodExpandedModeBoot,
+    tele2pixel: async (px, py) => {
+      hudFade.smashHUDToBlack();
+      let ok = false;
+      try {
+        ok = await teleportTo({ pixel: { x: px, y: py }, name: `${px}, ${py}` }, { zoneFree: true });
+      } finally {
+        if (!ok) hudFade.clearFade();
+      }
+      return ok;
+    },
+    hasLocation: (px, py) => locationIndex.has(`${px},${py}`) || Boolean(worldPlaces?.at?.(px, py)),
+    readTile: (px, py) => ({
+      worldHeight: woods.getHeightMapValue(px, py),
+      regionIndex: maps.getRegionIndexAt(px, py),
+      climateIndex: maps.getClimateIndex(px, py),
+      provinceKey: provinceAt(px, py)?.key ?? null,
+    }),
+    roads: () => terrainGen.roads(),
+    wod: () => wod,
+    wodPathsPoint,
   }));
   let _lastRoadBlessingMin = worldMinutes();
   const _travelIgnoredPositions = new Map();
@@ -36704,6 +36726,7 @@ const _grassEyeScratch = new Float32Array(3);
                             {
                               quiet: true,
                               name: t('miniDungeons.travelInterrupt.destName', 'Something interesting'),
+                              preserveResume: true,
                             },
                           );
                           if (ok) {

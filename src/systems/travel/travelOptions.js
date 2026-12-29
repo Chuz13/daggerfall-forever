@@ -562,6 +562,8 @@ export function createTravelOptions(deps = {}) {
     // road route walks, the one it is on, and where it ends (a place's
     // summary, or a spot on open ground). Null for every journey of the mod's.
     route: null,
+    // Prior destination saved during a temporary detour (e.g. Mini-Dungeon Option 3) so Held Map Resume survives.
+    savedResume: null,
     // AUDIT OW3 P5 (TV8, systems/party/partyWalk.js): how many times the destination was CLEARED - an arrival (every arrival
     // clears it, :392-398's callers), Exit, the map's Forget it, a load. The port's own count, read by a host that must
     // tell a journey's END from a STOP: a spot's stop nulls its route too (TV2 AUDIT TV A4), so the fields cannot.
@@ -623,9 +625,23 @@ export function createTravelOptions(deps = {}) {
    *  which the host wires to the frame's dt and the motor's step. */
   const setTimeScale = (n) => deps.setTimeScale?.(n);
 
+  /** Restores a destination preserved during a temporary detour (`beginTravelAlongRoute` with `preserveResume`). */
+  function restoreSavedResume() {
+    const saved = st.savedResume;
+    if (!saved) return false;
+    st.savedResume = null;
+    st.route = saved.route;
+    st.destinationName = saved.destinationName;
+    st.destinationSummary = saved.destinationSummary;
+    st.destinationCautious = saved.destinationCautious;
+    st.estimateMinutes = saved.estimateMinutes;
+    return true;
+  }
+
   /** :392-398, ClearTravelDestination. */
   function clearTravelDestination() {
     st.cleared++;   // AUDIT OW3 P5: the journey's end, counted
+    st.savedResume = null;
     st.destinationName = null;
     st.autopilot = null;
     st.route = null;   // TV2
@@ -641,6 +657,7 @@ export function createTravelOptions(deps = {}) {
   function beginTravel(summary, speedCautious = false, estimateMinutes = null) {
     const name = deps.localizedLocationName?.(summary) ?? summary?.name ?? null;
     if (name == null) throw new Error('TravelOptions: destination not found!');   // :472
+    st.savedResume = null;
     st.route = null;   // TV2: a journey of the mod's replaces the view's
     st.destinationName = name;
     ui?.setDestinationName(name);
@@ -692,6 +709,7 @@ export function createTravelOptions(deps = {}) {
    *  whatever the last followed path left behind - and is carried as
    *  written. */
   function beginTravelToCoords(target, speedCautious = false) {
+    st.savedResume = null;
     st.route = null;   // TV2
     const targetName = format(T.MsgTargetCoords, target.x, target.y);
     ui?.setDestinationName(targetName);
@@ -722,8 +740,22 @@ export function createTravelOptions(deps = {}) {
 
   /** The arrival of one of the view's journeys. */
   function arriveRoute(quiet) {
+    const saved = st.savedResume;
+    st.savedResume = null;
     ui?.closeWindow();
-    clearTravelDestination();
+    if (saved) {
+      st.cleared++;
+      st.autopilot = null;
+      st.walk = null;
+      st.pathFollow = null;
+      st.route = saved.route;
+      st.destinationName = saved.destinationName;
+      st.destinationSummary = saved.destinationSummary;
+      st.destinationCautious = saved.destinationCautious;
+      st.estimateMinutes = saved.estimateMinutes;
+    } else {
+      clearTravelDestination();
+    }
     st.arrived++;   // SEA-ROWS
     // AUDIT DEEP X-7: asked AT the arrival - a journey the view began but the player came down from ends in the mod's box
     if (typeof quiet === 'function' ? quiet() : quiet) say(T.MsgArrived);
@@ -949,8 +981,23 @@ export function createTravelOptions(deps = {}) {
    * what the panel says. A place's journey is a NAMED one to the mod - its LocationPause and its resume know it - a
    * spot's is not, as the mod's own coordinate journey is not.
    */
-  function beginTravelAlongRoute(plan, speedCautious = false, { quiet = false } = {}) {
+  function beginTravelAlongRoute(plan, speedCautious = false, { quiet = false, preserveResume = false } = {}) {
     if (!plan || (!plan.summary && !plan.point)) return false;
+    if (preserveResume) {
+      st.savedResume = st.savedResume ?? (
+        (st.destinationName != null && st.destinationSummary) || (st.route && (st.route.summary || st.route.point))
+          ? {
+              route: st.route,
+              destinationName: st.destinationName,
+              destinationSummary: st.destinationSummary,
+              destinationCautious: st.destinationCautious,
+              estimateMinutes: st.estimateMinutes,
+            }
+          : null
+      );
+    } else {
+      st.savedResume = null;
+    }
     const legs = (plan.legs ?? []).map((l) => ({ x: l.x, y: l.y, kind: l.kind ?? 'open', ...(l.at ? { at: { x: l.at.x, z: l.at.z } } : {}), ...(l.ring ? { ring: true } : {}), ...(l.line ? { line: l.line.map((q) => [q[0], q[1]]) } : {}) }));   // ROAD-FOLLOW: the painted road's points   // OW-ROADSIDE: a join's own point; OW-TOWN-RING: a town's ring point
     const name = plan.summary ? (deps.localizedLocationName?.(plan.summary) ?? plan.summary.name ?? plan.name ?? '') : (plan.name ?? '');
     st.route = { legs, i: 0, summary: plan.summary ?? null, point: plan.point ?? null, quiet: typeof quiet === 'function' ? quiet : !!quiet, join: null, street: null, streetFor: null, townAt: null };   // AUDIT OW3 J3: `join` a resume's rejoin; OW-TOWN-WALK: a town's way, the leg it was walked for, the town stood in
@@ -973,8 +1020,8 @@ export function createTravelOptions(deps = {}) {
   }
 
   /** TV2: straight across the open ground to a spot - a route of no legs. */
-  function beginTravelToPoint(point, speedCautious = false, { quiet = false, name = '' } = {}) {
-    return beginTravelAlongRoute({ legs: [], point, name }, speedCautious, { quiet });
+  function beginTravelToPoint(point, speedCautious = false, { quiet = false, name = '', preserveResume = false } = {}) {
+    return beginTravelAlongRoute({ legs: [], point, name }, speedCautious, { quiet, preserveResume });
   }
 
   /** RATE-LAW (2026-10-04, Mac: "Roads now travel at x100 and non roads at x60"): IS THE JOURNEY ON A ROAD? A planned
@@ -1555,6 +1602,7 @@ export function createTravelOptions(deps = {}) {
     // named destination) - stopped, it is over, and the view's mark and line go with it. A place's route stays for the
     // resume.
     if (st.route && !st.route.summary) st.route = null;
+    restoreSavedResume();
     deps.setMouseLookEnabled?.(true);
     if (st.autopilot) {
       const f = st.autopilot.mouseLookAtDestination();
@@ -1581,14 +1629,14 @@ export function createTravelOptions(deps = {}) {
    *  answer for a journey with no destination, `followPath()`, turned a map's coordinate pick, a click on the ground, a
    *  spawn's walk or a party member's spot walk into "Following a road" (or "no path"), and split a TV8 walk.
    *  AUDIT OW5b E1: whether the roll was won (the journey goes on). */
-  function attemptAvoidEncounter(route = null, silent = false) {
+  function attemptAvoidEncounter(route = null, silent = false, savedResume = null) {
     const e = deps.entity?.() ?? {};
     const chance = avoidEncounterChance(e.luck ?? 50, e.stealth ?? 0, st.settings.maxAvoidChance);
     if ((deps.roll100?.() ?? 100) <= chance) {   // Dice100.SuccessRoll
       st.ignoreEncounters = true;
       st.ignoreEncountersTime = Math.trunc(now()) + IGNORE_ENCOUNTERS_SECONDS;
       st.lastPlayerFacing = 0;   // :1208 - so a persistent map redraws at once
-      if (route) { st.route = route; resumeRoute(); }   // AUDIT OW4 J2: the view's own journey, on from where it stood
+      if (route) { st.route = route; if (savedResume) st.savedResume = savedResume; resumeRoute(); }   // AUDIT OW4 J2: the view's own journey, on from where it stood
       else if (st.destinationName != null) resumeTravel();
       else if (st.walk === 'forward') followForward();
       else followPath();
@@ -1612,8 +1660,9 @@ export function createTravelOptions(deps = {}) {
    *  journey goes on (a won roll). */
   function enemiesStop(silentAvoid = false) {
     const route = st.route;   // AUDIT OW4 J2: held before the panel's Camp - a spot's route dies in interruptTravel
+    const savedResume = st.savedResume;
     ui?.closeWindow();
-    if (st.destinationCautious) return attemptAvoidEncounter(route, silentAvoid);
+    if (st.destinationCautious) return attemptAvoidEncounter(route, silentAvoid, savedResume);
     interruptTravel();
     deps.onEncounterHalt?.();
     messageBox(T.MsgEnemies);

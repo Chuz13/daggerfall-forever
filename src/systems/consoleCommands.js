@@ -7056,9 +7056,9 @@ registerCommand(
 
 registerCommand(
   'wod_tp',
-  'Find and teleport beside a loaded WoD expanded landmark: wod_tp [prefab|kind]',
+  'Find and teleport beside a WoD / expanded landmark (scans ±40 px if none loaded): wod_tp [prefab|kind]',
   'wod_tp [prefab|kind]',
-  (args = []) => (_wodDebugRt?.tp ? _wodDebugRt.tp(String(args[0] || '').trim()) : 'WoD debug runtime unavailable.'),
+  async (args = []) => (_wodDebugRt?.tp ? await _wodDebugRt.tp(String(args[0] || '').trim()) : 'WoD debug runtime unavailable.'),
 );
 
 registerCommand(

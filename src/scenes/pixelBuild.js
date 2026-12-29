@@ -151,7 +151,7 @@ export function createPixelBuild(host) {
     livingKilled, livingPlaceOf, livingRate, livingSlay, livingTownAt, livingTripsOf, loadGroundSet, lookOfHome,
     lowPolyTrees, maps, modelFeetOf, onlineHomes, personTex, playerTravelPixel, portOnSea, renderer, restrideTerrain,
     seasons, siegeFieldsByTown, snowCover, snowfall, standPixelNpcs, standWodPile, strideFor, terrainGen, tileSide,
-    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodExpanded, wodForgetPeerSites, wodOpened, wodPathsPoint,
+    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodExpanded, wodExpandedMode, wodForgetPeerSites, wodOpened, wodPathsPoint,
     worldHeight, lodStride,   // FLORA-GROUND, THE RINGS: the far ring's class (scenes/floraSeat.js warmFlora)
     provinceAt, arenaRoadsStale, _arenaRoadsStale, swap,   // IC-SWAP-BEHIND: a rebuild built behind its view (scenes/swapBehind.js); TESA: the province past the Bay, the Arena roads' stale law and its set
     townMeets   // ACROSS-EDGE: the towns its ground meets (scenes/townMeetsHost.js)
@@ -366,6 +366,7 @@ export function createPixelBuild(host) {
           regionIndex: maps.getRegionIndexAt(px, py),
           climateIndex: maps.getClimateIndex(px, py),
         }, {
+          mode: wodExpandedMode,
           roads: terrainGen.roads(),
           provinceKey: provinceAt(px, py)?.key ?? null,
           riskTier: regionRiskTierOf(maps.getRegionIndexAt(px, py)),
