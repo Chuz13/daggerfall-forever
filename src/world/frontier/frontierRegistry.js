@@ -173,6 +173,7 @@ export function isBlacklistedFrontierModel(modelId) {
  * @property {number[]} [modelIds]
  * @property {number} [width]
  * @property {number} [height]
+ * @property {number} [weight]
  * @property {((seed: number, opts?: { yawRad?: number }) => any)} [build]
  */
 

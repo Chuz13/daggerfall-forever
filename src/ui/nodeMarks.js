@@ -156,24 +156,38 @@ export function withFireMarks(points, fires, feet, reach = FIRE_MARK_REACH) {
 const _extraPoints = /** @type {NodeCompassPoint[]} */ ([]);
 const _extraPool = /** @type {NodeCompassPoint[]} */ ([]);
 /**
- * Separate zero-GC pool for exterior `extraNodes` (e.g. mini-dungeons) so calling it in the
- * same frame as `nodeCompassPoints` never clobbers the profession nodes list.
+ * Separate zero-GC pool for exterior `extraNodes` (e.g. mini-dungeons & Frontier strongholds)
+ * so calling it in the same frame as `nodeCompassPoints` never clobbers the profession nodes list.
  * @param {ReadonlyArray<{ profession: string, at: number[], d: number, reach: number }>|null|undefined} marks
+ * @param {ReadonlyArray<{ profession: string, at: number[], d: number, reach: number }>|null|undefined} [moreMarks]
  * @returns {NodeCompassPoint[]|null}
  */
-export function extraNodeCompassPoints(marks) {
+export function extraNodeCompassPoints(marks, moreMarks = null) {
   _extraPoints.length = 0;
-  if (!marks?.length) return null;
   let used = 0;
-  for (let i = marks.length - 1; i >= 0; i--) {
-    const m = marks[i];
-    const p = (_extraPool[used] ??= { xz: [0, 0], mark: '', a: 1 });
-    used++;
-    p.xz[0] = m.at[0];
-    p.xz[1] = m.at[2];
-    p.mark = m.profession;
-    p.a = nodeMarkAlpha(m.d, m.reach);
-    _extraPoints.push(p);
+  if (marks?.length) {
+    for (let i = marks.length - 1; i >= 0; i--) {
+      const m = marks[i];
+      const p = (_extraPool[used] ??= { xz: [0, 0], mark: '', a: 1 });
+      used++;
+      p.xz[0] = m.at[0];
+      p.xz[1] = m.at[2];
+      p.mark = m.profession;
+      p.a = nodeMarkAlpha(m.d, m.reach);
+      _extraPoints.push(p);
+    }
+  }
+  if (moreMarks?.length) {
+    for (let i = moreMarks.length - 1; i >= 0; i--) {
+      const m = moreMarks[i];
+      const p = (_extraPool[used] ??= { xz: [0, 0], mark: '', a: 1 });
+      used++;
+      p.xz[0] = m.at[0];
+      p.xz[1] = m.at[2];
+      p.mark = m.profession;
+      p.a = nodeMarkAlpha(m.d, m.reach);
+      _extraPoints.push(p);
+    }
   }
   return _extraPoints.length ? _extraPoints : null;
 }

@@ -25,6 +25,8 @@ import { PLAYER_TARGET } from '../characters/enemy/enemyTargets.js';
 const PEACEFUL_SPAWN_RANGE_M = 90;
 const STRONGHOLD_OUTER_RANGE_M = 90;
 const STRONGHOLD_INNER_RANGE_M = 45;
+const STRONGHOLD_SPOT_RANGE_M = 160;
+const STRONGHOLD_COMPASS_REACH_M = 180;
 const STRONGHOLD_TARGET_CULL_M = RAY_DISTANCE + 60;
 const STRONGHOLD_TARGET_CULL_SQ = STRONGHOLD_TARGET_CULL_M * STRONGHOLD_TARGET_CULL_M;
 const MAX_CACHED_STRONGBOXES = 32;
@@ -109,6 +111,7 @@ export function frontierPeacefulLabel(meta) {
  *   insideSolid?: (pt: number[]) => boolean,
  *   standFrontierAction?: (p: any, w: any, act: any, x?: number, y?: number, z?: number) => void,
  *   isPlayerWantedInRegion?: (regionIndex?: number) => boolean,
+ *   onWantedHalt?: () => void,
  *   regionIndexAt?: (px: number, py: number) => number,
  *   isArriving?: () => boolean,
  *   say?: (line: string) => void,
@@ -143,13 +146,19 @@ export function createFrontierHost(deps) {
   const strongboxState = new Map();
   /** @type {Map<string, { site: any, bp: any }>} */
   const interiorCache = new Map();
+  /** @type {Set<string>} */
+  const spottedStrongholds = new Set();
 
-  // Zero-GC scratch buffers for ray-pick interactables
+  // Zero-GC scratch buffers for ray-pick interactables & compass marks
   /** @type {any[]} */
   const _targetPool = [];
   /** @type {any[]} */
   const _targetsOut = [];
   let _targetCount = 0;
+  /** @type {any[]} */
+  const _compassPool = [];
+  /** @type {any[]} */
+  const _compassOut = [];
   const _t = [0, 0, 0];
   const _playerFeet = [0, 0, 0];
   let _gen = 0;
@@ -253,6 +262,7 @@ export function createFrontierHost(deps) {
     }
     if (notifyWanted && flipped && !wantedAlertedPosts.has(siteKey)) {
       wantedAlertedPosts.add(siteKey);
+      deps.onWantedHalt?.();
       deps.say?.(t('frontier.watch.wanted', 'Halt! You are wanted in this province!'));
     }
     return flipped;
@@ -531,6 +541,86 @@ export function createFrontierHost(deps) {
   }
 
   /**
+   * Marks a Frontier stronghold as spotted by the player (compass & Overworld map).
+   * @param {string} siteKey
+   */
+  function markSpotted(siteKey) {
+    if (!siteKey) return;
+    if (spottedStrongholds.has(siteKey)) return;
+    if (spottedStrongholds.size >= MAX_CACHED_INTERIORS * 4) {
+      const oldest = spottedStrongholds.values().next().value;
+      if (oldest) spottedStrongholds.delete(oldest);
+    }
+    spottedStrongholds.add(siteKey);
+  }
+
+  /**
+   * Returns pooled zero-GC compass marks for spotted loaded Frontier strongholds within reach.
+   * @param {ArrayLike<number> | null | undefined} feet
+   */
+  function compassMarks(feet) {
+    _compassOut.length = 0;
+    if (!hasFinitePos3(feet) || spottedStrongholds.size === 0) return _compassOut;
+    const pixels = getBuilt();
+    if (!pixels) return _compassOut;
+    let used = 0;
+    for (const p of pixels.values()) {
+      const sh = p?.frontierStronghold;
+      if (!sh || !spottedStrongholds.has(sh.siteKey) || !hasFinitePos3(sh.center)) continue;
+      const tr = deps.pixelTranslation(p.px, p.py, _t);
+      if (!hasFinitePos3(tr)) continue;
+      const cx = tr[0] + sh.center[0];
+      const cz = tr[2] + sh.center[2];
+      const d = Math.hypot(cx - feet[0], cz - feet[2]);
+      if (d > STRONGHOLD_COMPASS_REACH_M) continue;
+      const cleared = !!interiorCache.get(sh.siteKey)?.site?.cleared;
+      let m = _compassPool[used];
+      if (!m) {
+        m = { profession: 'minidungeon', at: [0, 0, 0], d: 0, reach: STRONGHOLD_COMPASS_REACH_M };
+        _compassPool[used] = m;
+      }
+      used++;
+      m.profession = cleared ? 'minidungeon_cleared' : 'minidungeon';
+      m.at[0] = cx;
+      m.at[1] = 0;
+      m.at[2] = cz;
+      m.d = d;
+      m.reach = STRONGHOLD_COMPASS_REACH_M;
+      _compassOut.push(m);
+    }
+    return _compassOut;
+  }
+
+  /**
+   * Returns Overworld map marks for spotted loaded Frontier strongholds.
+   */
+  function overworldMarks() {
+    if (spottedStrongholds.size === 0) return [];
+    const pixels = getBuilt();
+    if (!pixels) return [];
+    const out = [];
+    for (const p of pixels.values()) {
+      const sh = p?.frontierStronghold;
+      if (!sh || !spottedStrongholds.has(sh.siteKey) || !hasFinitePos3(sh.center)) continue;
+      const tr = deps.pixelTranslation(p.px, p.py, _t);
+      if (!hasFinitePos3(tr)) continue;
+      const cx = tr[0] + sh.center[0];
+      const cz = tr[2] + sh.center[2];
+      const gy = deps.heightAt?.(cx, cz);
+      const cy = Number.isFinite(gy) ? /** @type {number} */ (gy) : tr[1] + sh.center[1];
+      const cleared = !!interiorCache.get(sh.siteKey)?.site?.cleared;
+      out.push({
+        key: `frontier:${sh.siteKey}`,
+        at: [cx, cy + 2, cz],
+        label: sh.name || sh.blockName,
+        ...(cleared ? { sub: t('frontier.door.cleared', 'Cleared') } : {}),
+        kind: cleared ? 'lair' : 'place dungeon',
+      });
+    }
+    return out;
+  }
+
+  /**
    * Resolves hover plaque title & subtitle for Frontier stronghold doors and strongboxes.
    * @param {string} key
    */
@@ -542,6 +632,7 @@ export function createFrontierHost(deps) {
         const siteKey = rest.slice(0, -':primary'.length);
         const sh = findStrongholdPixel(siteKey)?.frontierStronghold;
         if (!sh) return null;
+        markSpotted(sh.siteKey);
         const cleared = !!interiorCache.get(sh.siteKey)?.site?.cleared;
         return {
           title: sh.name || sh.blockName,
@@ -555,9 +646,10 @@ export function createFrontierHost(deps) {
         const siteKey = rest.slice(0, barredIdx);
         const sh = findStrongholdPixel(siteKey)?.frontierStronghold;
         if (!sh) return null;
+        markSpotted(sh.siteKey);
         return {
           title: sh.name || sh.blockName,
-          subs: [t('frontier.door.barred', 'The heavy bolt holds fast from within.')],
+          subs: [t('frontier.door.barredTag', 'Barred')],
         };
       }
       return null;
@@ -566,6 +658,7 @@ export function createFrontierHost(deps) {
       const siteKey = key.slice('frontierBox:'.length);
       const sh = findStrongholdPixel(siteKey)?.frontierStronghold;
       if (!sh) return null;
+      markSpotted(sh.siteKey);
       const st = strongboxState.get(siteKey);
       const locked = (Number(sh.strongbox?.lockValue) || 0) > 0 && !st?.unlocked;
       const empty = !!st && st.opened && (!Array.isArray(st.items) || st.items.length === 0);
@@ -852,7 +945,8 @@ export function createFrontierHost(deps) {
         const sh = p.frontierStronghold ?? null;
         const needOuter = !!sh && sh._frontierOuterGen !== _gen;
         const needInner = !!sh && sh._frontierInnerGen !== _gen;
-        if (!needPop && !hasSpawners && !needOuter && !needInner) continue;
+        const needSpot = !!sh && !spottedStrongholds.has(sh.siteKey);
+        if (!needPop && !hasSpawners && !needOuter && !needInner && !needSpot) continue;
 
         const tr = deps.pixelTranslation(p.px, p.py, _t);
         if (!hasFinitePos3(tr)) continue;
@@ -885,10 +979,13 @@ export function createFrontierHost(deps) {
           }
         }
 
-        if ((needOuter || needInner) && hasFinitePos3(sh.center)) {
+        if ((needOuter || needInner || needSpot) && hasFinitePos3(sh.center)) {
           const scx = tr[0] + sh.center[0];
           const scz = tr[2] + sh.center[2];
           const d2 = (px0 - scx) * (px0 - scx) + (pz0 - scz) * (pz0 - scz);
+          if (needSpot && d2 <= STRONGHOLD_SPOT_RANGE_M * STRONGHOLD_SPOT_RANGE_M) {
+            markSpotted(sh.siteKey);
+          }
           if (needOuter && d2 <= STRONGHOLD_OUTER_RANGE_M * STRONGHOLD_OUTER_RANGE_M) {
             spawnStrongholdStage(sh, 'outer', tr, `${p.px},${p.py}`);
           }
@@ -1050,7 +1147,9 @@ export function createFrontierHost(deps) {
     liveGarrison.length = 0;
     strongboxState.clear();
     interiorCache.clear();
+    spottedStrongholds.clear();
     _targetsOut.length = 0;
+    _compassOut.length = 0;
   }
 
   /**
@@ -1100,6 +1199,9 @@ export function createFrontierHost(deps) {
     hoverName,
     hoverContents,
     tryActivate,
+    compassMarks,
+    overworldMarks,
+    markSpotted,
     interactPeacefulFoe,
     restoreInteriorSite,
     pixelTranslation: (px, py, out) => deps.pixelTranslation(px, py, out),

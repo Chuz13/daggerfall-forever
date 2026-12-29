@@ -13633,8 +13633,24 @@ export async function bootWorld(canvas, renderer, params, status) {
     makeAreaHostile: _makeEnemiesHostile,   // ROAD-B: DaggerfallEntityBehaviour.cs:255-258
     waterLevelY: () => dwPlayer?.waterLevelY ?? null,   // DW-E4: blockWaterLevel as the deep's swim driver leaves it - every aquatic foe's WaterMove reads it
     say: (l) => townTalk.say(l),
-    onPlayerHurt: (dmg, wpn) => {
-      if (dmg <= 0) return;
+    onPlayerHurt: (dmg, wpn, striker = null) => {
+      if (dmg <= 0) return false;
+      if (striker?._frontierMeta && striker.entity?.team === 'CityWatch') {
+        const held = heldPlayerBlow();
+        const apply = () => {
+          remarkPlayerBlow(held);
+          hurtPlayer(playerEntity, dmg);
+          audio.playOneShot(hitSoundFor(wpn), PLAYER_HIT_VOLUME);
+          playPlayerVoice(audio, playerPainVoice(playerEntity, dmg));
+          surfacePlayer();
+        };
+        if (!arrestFlow.onGuardHit(dmg, apply, { guardLevel: striker.entity?.level ?? null })) {
+          apply();
+          return true;
+        }
+        playerBlowCameToNothing(playerEntity);
+        return false;
+      }
       hurtPlayer(playerEntity, dmg);
       audio.playOneShot(hitSoundFor(wpn), PLAYER_HIT_VOLUME);   // AUDIT 58: PlayerFootsteps.cs:330-344 - the blow that lands ON the player is volumeScale 1, not EnemySounds' 1.1
       // EnemyAttack.SendDamageToPlayer (:404-406) SendMessages
@@ -13642,6 +13658,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       // .RemoveHealth (:348-364) answers with the 40% pain cry.
       playPlayerVoice(audio, playerPainVoice(playerEntity, dmg));
       surfacePlayer();
+      return true;
     },
     // X2-slice: the shoot frame looses a REAL arrow through the C13
     // flight (the enemy meta hunts the player mid-capsule), ringing
@@ -13678,6 +13695,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       const r = Number.isInteger(regIdx) && regIdx >= 0 ? regIdx : _questRegionIndex();
       return (playerEntity.crimeCommitted ?? 0) > 0 || (Number.isInteger(r) && r >= 0 && patrolHalts(playerEntity, r, { ownNow: ownMinutes(), worldNow: trustedWorldMinutes() }));
     },
+    onWantedHalt: () => { if (!playerEntity.crimeCommitted) setCrimeCommitted(playerEntity, CRIMES.Assault); },
     isArriving: () => _seasonStraightening || _loading || _recalling || _partyArrivalPending,
     say: (l) => townTalk.say(l),
     enterMiniDungeon: (site, opts) => modes?.enterMiniDungeon?.(site, opts),
@@ -14260,7 +14278,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     // WATCH is not swept here - it does not need to be, because the crime
     // clearing one line earlier already despawns it (cityGuards' own
     // crime-clear law), which is DFU's order too.
-    clearEnemies: () => { for (const f of [...exteriorFoes.foes]) { if (!f.dead) exteriorFoes.removeFoe(f); } lockOn.unlock(); },   // AUDIT 62 F16: a removed foe is never flagged dead, so the lock must be let go here
+    clearEnemies: () => { for (const f of [...exteriorFoes.foes]) { if (!f.dead) exteriorFoes.removeFoe(f); } lockOn.unlock(); frontierHost?.onBountyCleared?.(); },   // AUDIT 62 F16: a removed foe is never flagged dead, so the lock must be let go here
     positionPlayerAtLocationEntrance: () => positionPlayerAtLocationEntrance(),
     // WERE-FRIGHT: the beast's roar at the watch - its line on the HUD, the roar heard, and when it works every
     // watchman of this host sent running: the street's pool here, and a building's through the modes host
@@ -35715,6 +35733,7 @@ const _grassEyeScratch = new Float32Array(3);
     get quays() { return quays; },
     get social() { return social; },
     get miniDungeonsHost() { return miniDungeonsHost; },
+    get frontierHost() { return frontierHost; },
   });
   // OWS3 (2026-09-28, the player's ask: "The pirate quest system should work like how we're changing enemies and nearby
   // dungeons. Like mount and blade, being able to see other players sailing in the overworld and other enemy ships"):
@@ -39836,7 +39855,9 @@ const _grassEyeScratch = new Float32Array(3);
           party: partyCompass(),   // COMPASS-PARTY: the party's marks - the bodies drawn here, the rest where their poses say
           ships: navalOn() && _mode() === 'exterior' ? naval?.compassShips() ?? null : null, boats: csaRuntime && _mode() === 'exterior' ? boatCompassPoints(csaRuntime.AllBoats, csaBoatUnderMe(), enchantFeet(), state, TERRAIN_SIZE) : null,   // AUDIT NAV1 (the helm): the sea's ships on the compass; BOAT-MARK: my own boats, from anywhere on the street (under the travel view too), the one at my helm left out
           nodes: professionMarks(),   // NODE-MARKS: every profession's nodes near (PROF2: a Prospector's veins within 500 m since MINE-PERKS, PROF0 3.3); PROF7: a Tracker's animals within 100 m
-          extraNodes: _mode() === 'exterior' ? (extraNodeCompassPoints(miniDungeonsHost?.compassMarks?.(enchantFeet())) ?? null) : null,
+          extraNodes: _mode() === 'exterior'
+            ? (() => { const f = enchantFeet(); return extraNodeCompassPoints(miniDungeonsHost?.compassMarks?.(f), frontierHost?.compassMarks?.(f)); })()
+            : null,
           largeHud: largeHudOptions({ renderer, fetchBytes, palette }, playerEntity),
           // AUDIT 39: the enhanced HUD's two hand plaques. Both values
           // are already this host's - the rig one argument over, the

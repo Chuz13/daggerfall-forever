@@ -116,22 +116,22 @@ function mix32(n) {
  * - RUINAA05.RMB: after stripping blacklisted #41214, only a 1.6m hatch + small boulders remain (virtually invisible).
  */
 const RAW_STRONGHOLDS = Object.freeze([
-  // 14 CAST* keeps (restyleSet 22 / 24)
-  { id: 'CASTAA10', family: 'CAST', name: 'Border Keep', restyleSet: 22, spanX: 31.44, spanZ: 31.75, width: 6, height: 6, centerOffset: [48.84, -0.02, 32.68] },
-  { id: 'CASTAA12', family: 'CAST', name: 'Stone Bastion', restyleSet: 24, spanX: 53.79, spanZ: 31.44, width: 10, height: 6, centerOffset: [56.15, -0.02, 50.29] },
-  { id: 'CASTAA13', family: 'CAST', name: 'Watch Keep', restyleSet: 22, spanX: 44.96, spanZ: 31.08, width: 9, height: 6, centerOffset: [56.39, -0.02, 52.91] },
-  { id: 'CASTAA14', family: 'CAST', name: 'Highland Hold', restyleSet: 24, spanX: 53.62, spanZ: 42.19, width: 10, height: 8, centerOffset: [42.91, -0.02, 78.0] },
-  { id: 'CASTAA17', family: 'CAST', name: 'Marcher Fort', restyleSet: 22, spanX: 49.48, spanZ: 30.73, width: 9, height: 6, centerOffset: [64.81, -0.02, 68.99] },
-  { id: 'CASTAA18', family: 'CAST', name: 'Iron Redoubt', restyleSet: 24, spanX: 37.9, spanZ: 26.17, width: 7, height: 6, centerOffset: [57.64, -0.02, 44.99] },
-  { id: 'CASTAA19', family: 'CAST', name: 'Greywall Keep', restyleSet: 22, spanX: 48.7, spanZ: 39.37, width: 9, height: 8, centerOffset: [33.08, -0.02, 35.44] },
+  // 6 intact CAST* keeps (restyleSet 22 / 24)
   { id: 'CASTAA21', family: 'CAST', name: 'Towered Hold', restyleSet: 24, spanX: 49.96, spanZ: 39.14, width: 9, height: 8, centerOffset: [63.54, -0.02, 45.74] },
   { id: 'CASTAA23', family: 'CAST', name: 'Crag Keep', restyleSet: 22, spanX: 41.16, spanZ: 49.44, width: 8, height: 9, centerOffset: [58.41, -0.02, 52.31] },
   { id: 'CASTAA27', family: 'CAST', name: 'Spire Keep', restyleSet: 24, spanX: 36.94, spanZ: 31.06, width: 7, height: 6, centerOffset: [48.02, -0.02, 49.05] },
   { id: 'CASTAA29', family: 'CAST', name: 'Ridge Citadel', restyleSet: 22, spanX: 43.25, spanZ: 37.77, width: 8, height: 7, centerOffset: [79.22, -0.02, 63.06] },
   { id: 'CASTAA30', family: 'CAST', name: 'Garrison Keep', restyleSet: 24, spanX: 45.72, spanZ: 46.53, width: 9, height: 9, centerOffset: [51.7, -0.02, 67.56] },
-  { id: 'CASTAA31', family: 'CAST', name: 'Frontier Fortress', restyleSet: 22, spanX: 41.81, spanZ: 54.77, width: 8, height: 10, centerOffset: [52.54, -0.02, 63.38] },
   { id: 'CASTAA33', family: 'CAST', name: 'Rampart Stronghold', restyleSet: 24, spanX: 53.66, spanZ: 39.04, width: 10, height: 8, centerOffset: [42.83, -0.02, 24.73] },
-  // 10 RUIN* strongholds (restyleSet 23 / 25; RUINAA05 dropped — empty/sparse low hatch after #41214 strip)
+  // 18 RUIN* strongholds (10 RUINAA* + 8 ruined-wall CASTAA*, restyleSet 23 / 25; RUINAA05 dropped — empty/sparse low hatch after #41214 strip)
+  { id: 'CASTAA10', family: 'RUIN', name: 'Border Keep', restyleSet: 23, spanX: 31.44, spanZ: 31.75, width: 6, height: 6, centerOffset: [48.84, -0.02, 32.68] },
+  { id: 'CASTAA12', family: 'RUIN', name: 'Stone Bastion', restyleSet: 25, spanX: 53.79, spanZ: 31.44, width: 10, height: 6, centerOffset: [56.15, -0.02, 50.29] },
+  { id: 'CASTAA13', family: 'RUIN', name: 'Watch Keep', restyleSet: 23, spanX: 44.96, spanZ: 31.08, width: 9, height: 6, centerOffset: [56.39, -0.02, 52.91] },
+  { id: 'CASTAA14', family: 'RUIN', name: 'Highland Hold', restyleSet: 25, spanX: 53.62, spanZ: 42.19, width: 10, height: 8, centerOffset: [42.91, -0.02, 78.0] },
+  { id: 'CASTAA17', family: 'RUIN', name: 'Marcher Fort', restyleSet: 23, spanX: 49.48, spanZ: 30.73, width: 9, height: 6, centerOffset: [64.81, -0.02, 68.99] },
+  { id: 'CASTAA18', family: 'RUIN', name: 'Iron Redoubt', restyleSet: 25, spanX: 37.9, spanZ: 26.17, width: 7, height: 6, centerOffset: [57.64, -0.02, 44.99] },
+  { id: 'CASTAA19', family: 'RUIN', name: 'Greywall Keep', restyleSet: 23, spanX: 48.7, spanZ: 39.37, width: 9, height: 8, centerOffset: [33.08, -0.02, 35.44] },
+  { id: 'CASTAA31', family: 'RUIN', name: 'Frontier Fortress', restyleSet: 23, spanX: 41.81, spanZ: 54.77, width: 8, height: 10, centerOffset: [52.54, -0.02, 63.38] },
   { id: 'RUINAA00', family: 'RUIN', name: 'Shattered Hold', restyleSet: 23, spanX: 43.27, spanZ: 47.39, width: 8, height: 9, centerOffset: [53.94, -0.02, 47.97] },
   { id: 'RUINAA07', family: 'RUIN', name: 'Broken Watch', restyleSet: 23, spanX: 48.64, spanZ: 27.37, width: 9, height: 6, centerOffset: [59.42, -0.02, 71.46] },
   { id: 'RUINAA14', family: 'RUIN', name: 'Crumbling Keep', restyleSet: 25, spanX: 22.67, spanZ: 40.17, width: 5, height: 8, centerOffset: [17.39, -0.02, 35.01] },

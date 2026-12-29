@@ -78,6 +78,7 @@ import {
 } from '../../src/world/frontier/frontierCenterpiece.js';
 import { auditModelHonest3D } from '../../src/world/frontier/frontierSpawnLayout.js';
 import { validateMiniDungeonBlueprint } from '../../src/world/miniDungeons/miniDungeonBlueprint.js';
+import { extraNodeCompassPoints } from '../../src/ui/nodeMarks.js';
 
 const VENDOR_PREFAB_DIR = path.join(process.cwd(), 'vendor', 'world-of-daggerfall', 'LocationPrefab');
 for (const name of EXPANDED_STOCK_PREFABS) {
@@ -592,7 +593,7 @@ test('Frontier Wave 2+3 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement
       assert.ok(buildFrontierInteriorRoster(d, 42).length >= minFoes);
     }
   }
-  assert.deepEqual(byFamily, { CAST: 14, RUIN: 10, PALA: 4, MAGE: 7, DARK: 3, KNIGHT: 12, MANR: 10 });
+  assert.deepEqual(byFamily, { CAST: 6, RUIN: 18, PALA: 4, MAGE: 7, DARK: 3, KNIGHT: 12, MANR: 10 });
 
   const arch3dPath = resolveArenaFile('ARCH3D.BSA');
   const blocksPath = resolveArenaFile('BLOCKS.BSA');
@@ -1452,4 +1453,150 @@ test('Frontier Bug-Hunt Regressions: Sumurset MAGE affinity, frontierHost runtim
   assert.match(worldModesSrc, /mdCont\.opened\s*=\s*true/, 'worldModes.js must directly mark mdCont.opened = true');
   assert.match(worldModesSrc, /mdCont\.unlocked\s*=\s*true/, 'worldModes.js must directly mark mdCont.unlocked = true');
   assert.match(worldModesSrc, /if\s*\(interiorMiniDungeon\.site\?\.isFrontier\)\s*\{[\s\S]{0,250}s\.foesAlive\s*=\s*Math\.max\(0,\s*aliveCount\)[\s\S]{0,180}s\.cleared\s*=\s*true/, 'worldModes.js must update Frontier site.foesAlive and site.cleared');
+});
+
+test('Frontier follow-up regressions: watchman arrest flow, barred hover tag, spotted compass/overworld marks, and catalog balance', async () => {
+  ensureFrontierStrongholdsRegistered();
+  ensureFrontierCenterpiecesRegistered();
+
+  // 1. Catalog curation: 8 ruined CASTAA* moved to RUIN (6 intact CAST, 18 RUIN, 4 PALA = 28 RMB + 32 centerpieces = 60)
+  const movedIds = ['CASTAA10', 'CASTAA12', 'CASTAA13', 'CASTAA14', 'CASTAA17', 'CASTAA18', 'CASTAA19', 'CASTAA31'];
+  for (const id of movedIds) {
+    const desc = FRONTIER_STRONGHOLD_CATALOG.find((d) => d.id === id);
+    assert.ok(desc, `missing ${id}`);
+    assert.equal(desc.family, 'RUIN', `${id} must be classified as RUIN`);
+    assert.ok(desc.restyleSet === 23 || desc.restyleSet === 25, `${id} should use RUIN restyleSet 23/25`);
+  }
+  assert.equal(FRONTIER_STRONGHOLD_CATALOG.filter((d) => d.family === 'CAST').length, 6);
+  assert.equal(FRONTIER_STRONGHOLD_CATALOG.filter((d) => d.family === 'RUIN').length, 18);
+  assert.equal(FRONTIER_STRONGHOLD_CATALOG.filter((d) => d.family === 'PALA').length, 4);
+  assert.equal(FRONTIER_STRONGHOLD_CATALOG.length + FRONTIER_CENTERPIECE_CATALOG.length, 60);
+
+  // 2. Nine identical K*GL00#* KNIGHT chapterhouses have weight 0.25 vs 1.0 for distinct halls/towers
+  const glIds = [
+    'KDRAGL00#6', 'KFLAGL00#0', 'KHAWGL00#0', 'KHORGL00#19', 'KOWLGL00#9',
+    'KRAVGL00#0', 'KROSGL00#11', 'KSCAGL00#0', 'KWHEGL00#15',
+  ];
+  for (const id of glIds) {
+    const desc = FRONTIER_CENTERPIECE_CATALOG.find((d) => d.id === id);
+    assert.ok(desc, `missing ${id}`);
+    assert.equal(desc.weight, 0.25, `${id} must have weight 0.25`);
+  }
+  for (const id of ['KSCAAL01#10', 'KRAVAL01#18', 'KWHEAL00#1']) {
+    const desc = FRONTIER_CENTERPIECE_CATALOG.find((d) => d.id === id);
+    assert.ok(desc, `missing ${id}`);
+    assert.equal(desc.weight, 1.0, `${id} must keep weight 1.0`);
+  }
+  const knightCounts = new Map();
+  for (let i = 0; i < 6000; i++) {
+    const pick = pickFrontierSite(
+      { mapPixelX: 200 + (i % 80), mapPixelY: 200 + Math.floor(i / 80), climateIndex: 230 },
+      { mode: 'dense', provinceKey: 'HighRock', riskTier: 2, hasLocation: false, hasStockPick: false, hasLair: false },
+    )[0];
+    if (pick?.backend === 'centerpiece' && pick.family === 'KNIGHT') {
+      const id = pick.prefabName;
+      knightCounts.set(id, (knightCounts.get(id) ?? 0) + 1);
+    }
+  }
+  const distinctAvg = ['KSCAAL01#10', 'KRAVAL01#18', 'KWHEAL00#1'].reduce((s, id) => s + (knightCounts.get(id) ?? 0), 0) / 3;
+  const glAvg = glIds.reduce((s, id) => s + (knightCounts.get(id) ?? 0), 0) / glIds.length;
+  assert.ok(distinctAvg > glAvg * 1.5, `distinct KNIGHT halls (${distinctAvg}) should out-pick 0.25-weighted K*GL00 (${glAvg})`);
+
+  // 3. Barred door hover tag vs click sentence, spotted compass/overworld marks, and onWantedHalt
+  let wantedHalts = 0;
+  const said = [];
+  let barredSoundPlayed = 0;
+  const watchman = { dead: false, _gone: false, allied: true, entity: { team: 'PlayerAlly', mobileTeam: 'PlayerAlly' }, ai: { feet: [10, 0, 10], yaw: 0, isHostile: false } };
+  const sh = {
+    siteKey: '1250,850:CASTAA33',
+    blockName: 'CASTAA33.RMB',
+    family: 'CAST',
+    name: 'Rampart Stronghold',
+    regionIndex: 1,
+    seed: 77,
+    restyleSet: 24,
+    interiorType: 'cast_keep',
+    center: [50, 0, 50],
+    primaryDoor: { pos: [50, 0, 50], normal: [0, 0, 1], yaw: 0, aabb: { min: [49, 0, 49], max: [51, 2.5, 51] } },
+    barredDoors: [{ pos: [40, 0, 50], normal: [-1, 0, 0], yaw: 0, aabb: { min: [39, 0, 49], max: [41, 2.5, 51] } }],
+    garrison: [],
+    strongbox: null,
+  };
+  const built = new Map([
+    ['1250,850', {
+      px: 1250,
+      py: 850,
+      frontierSite: { key: 'post:1250,850', name: 'Watchtower', rect: { x: 2, y: 2, width: 4, height: 4 } },
+      frontierPopulation: [{ mobileType: 128, dx: 0, dz: 0, role: 'watchman', isTraveler: false, wantedRangeM: 25, crimeOnAssault: true }],
+      frontierStronghold: sh,
+    }],
+  ]);
+  const host = createFrontierHost({
+    built: () => built,
+    pixelTranslation: () => [0, 0, 0],
+    spawnFoe: async () => watchman,
+    say: (msg) => said.push(msg),
+    playBarredSound: () => { barredSoundPlayed++; },
+    onWantedHalt: () => { wantedHalts++; },
+    isPlayerWantedInRegion: () => false,
+    enterMiniDungeon: () => {},
+  });
+
+  // Before spotting: no compass or overworld marks
+  assert.equal(host.compassMarks([50, 0, 50]).length, 0);
+  assert.equal(host.overworldMarks().length, 0);
+
+  // Within 160m of stronghold & 90m of roadside post: spotted on tick -> compass & overworld emit active dungeon marks
+  host.tick([26, 0, 40], false);
+  await new Promise((r) => setImmediate(r));
+  const cMarks = host.compassMarks([50, 0, 120]);
+  assert.equal(cMarks.length, 1);
+  assert.equal(cMarks[0].profession, 'minidungeon');
+  const owMarks = host.overworldMarks();
+  assert.equal(owMarks.length, 1);
+  assert.equal(owMarks[0].kind, 'place dungeon');
+  assert.equal(owMarks[0].label, 'Rampart Stronghold');
+
+  // Barred door hover shows concise "Barred"; click emits full bolt sentence
+  const barredHover = host.hoverName('frontierDoor:1250,850:CASTAA33:barred:0');
+  assert.deepEqual(barredHover?.subs, ['Barred']);
+  said.length = 0;
+  assert.equal(host.tryActivate('frontierDoor:1250,850:CASTAA33:barred:0'), true);
+  assert.equal(barredSoundPlayed, 1);
+  assert.ok(said.some((s) => /heavy bolt/i.test(s)));
+
+  // Cleared stronghold switches compass & overworld marks to cleared variant
+  const restored = host.restoreInteriorSite({
+    instanceId: `frontier:${sh.siteKey}`,
+    isFrontier: true,
+    siteKey: sh.siteKey,
+    px: 1250,
+    py: 850,
+    cleared: true,
+  });
+  assert.equal(restored?.site?.cleared, true);
+  assert.equal(host.compassMarks([50, 0, 120])[0].profession, 'minidungeon_cleared');
+  assert.equal(host.overworldMarks()[0].kind, 'lair');
+  assert.equal(host.overworldMarks()[0].sub, 'Cleared');
+
+  // extraNodeCompassPoints merges both lists without losing either source
+  const merged = extraNodeCompassPoints(
+    [{ profession: 'minidungeon', at: [10, 0, 20], d: 15, reach: 100 }],
+    cMarks,
+  );
+  assert.equal(merged?.length, 2);
+  assert.equal(merged?.[0].mark, 'minidungeon');
+  assert.equal(merged?.[1].mark, 'minidungeon_cleared');
+
+  // onWantedHalt fires when notifyWanted flips a Watchman hostile
+  assert.equal(host.alertSite('post:1250,850', { notifyWanted: true, playerFeet: [10, 0, 12] }), true);
+  assert.equal(wantedHalts, 1);
+  assert.equal(watchman.entity.team, 'CityWatch');
+
+  // Structural check: exteriorFoes.js passes striker `f` and world.js routes CityWatch through arrestFlow.onGuardHit
+  const extSrc = fs.readFileSync(path.join(process.cwd(), 'src', 'scenes', 'exteriorFoes.js'), 'utf8');
+  const worldSrc = fs.readFileSync(path.join(process.cwd(), 'src', 'scenes', 'world.js'), 'utf8');
+  assert.match(extSrc, /const landed = onPlayerHurt\?\.\(appliedDmg, wpn, f\)/);
+  assert.match(worldSrc, /if \(striker\?\._frontierMeta && striker\.entity\?\.team === 'CityWatch'\)[\s\S]{0,400}arrestFlow\.onGuardHit/);
+  assert.match(worldSrc, /onWantedHalt:\s*\(\)\s*=>/);
 });

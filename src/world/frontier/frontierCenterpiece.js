@@ -120,16 +120,16 @@ const RAW_CENTERPIECES = Object.freeze([
   { id: 'DARKAA02#1', blockName: 'DARKAA02.RMB', subRecordIndex: 1, family: 'DARK', name: 'Shadow Spire', restyleSet: 40, interiorType: 'dark_sanctum', spanX: 23.2, spanZ: 20.0, width: 5, height: 5 },
   { id: 'DARKAA00#0', blockName: 'DARKAA00.RMB', subRecordIndex: 0, family: 'DARK', name: 'Dark Cult Lodge', restyleSet: 40, interiorType: 'dark_sanctum', spanX: 22.4, spanZ: 19.2, width: 5, height: 4 },
 
-  // 12 KNIGHT* order chapterhouses (restyleSet 63)
-  { id: 'KDRAGL00#6', blockName: 'KDRAGL00.RMB', subRecordIndex: 6, family: 'KNIGHT', name: 'Dragon Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4 },
-  { id: 'KFLAGL00#0', blockName: 'KFLAGL00.RMB', subRecordIndex: 0, family: 'KNIGHT', name: 'Flame Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4 },
-  { id: 'KHAWGL00#0', blockName: 'KHAWGL00.RMB', subRecordIndex: 0, family: 'KNIGHT', name: 'Hawk Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4 },
-  { id: 'KHORGL00#19', blockName: 'KHORGL00.RMB', subRecordIndex: 19, family: 'KNIGHT', name: 'Horn Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4 },
-  { id: 'KOWLGL00#9', blockName: 'KOWLGL00.RMB', subRecordIndex: 9, family: 'KNIGHT', name: 'Owl Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4 },
-  { id: 'KRAVGL00#0', blockName: 'KRAVGL00.RMB', subRecordIndex: 0, family: 'KNIGHT', name: 'Raven Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4 },
-  { id: 'KROSGL00#11', blockName: 'KROSGL00.RMB', subRecordIndex: 11, family: 'KNIGHT', name: 'Rose Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4 },
-  { id: 'KSCAGL00#0', blockName: 'KSCAGL00.RMB', subRecordIndex: 0, family: 'KNIGHT', name: 'Scarab Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4 },
-  { id: 'KWHEGL00#15', blockName: 'KWHEGL00.RMB', subRecordIndex: 15, family: 'KNIGHT', name: 'Wheel Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4 },
+  // 12 KNIGHT* order chapterhouses (restyleSet 63; 9 identical K*GL00 halls weighted lower at 0.25)
+  { id: 'KDRAGL00#6', blockName: 'KDRAGL00.RMB', subRecordIndex: 6, family: 'KNIGHT', name: 'Dragon Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4, weight: 0.25 },
+  { id: 'KFLAGL00#0', blockName: 'KFLAGL00.RMB', subRecordIndex: 0, family: 'KNIGHT', name: 'Flame Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4, weight: 0.25 },
+  { id: 'KHAWGL00#0', blockName: 'KHAWGL00.RMB', subRecordIndex: 0, family: 'KNIGHT', name: 'Hawk Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4, weight: 0.25 },
+  { id: 'KHORGL00#19', blockName: 'KHORGL00.RMB', subRecordIndex: 19, family: 'KNIGHT', name: 'Horn Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4, weight: 0.25 },
+  { id: 'KOWLGL00#9', blockName: 'KOWLGL00.RMB', subRecordIndex: 9, family: 'KNIGHT', name: 'Owl Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4, weight: 0.25 },
+  { id: 'KRAVGL00#0', blockName: 'KRAVGL00.RMB', subRecordIndex: 0, family: 'KNIGHT', name: 'Raven Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4, weight: 0.25 },
+  { id: 'KROSGL00#11', blockName: 'KROSGL00.RMB', subRecordIndex: 11, family: 'KNIGHT', name: 'Rose Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4, weight: 0.25 },
+  { id: 'KSCAGL00#0', blockName: 'KSCAGL00.RMB', subRecordIndex: 0, family: 'KNIGHT', name: 'Scarab Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4, weight: 0.25 },
+  { id: 'KWHEGL00#15', blockName: 'KWHEGL00.RMB', subRecordIndex: 15, family: 'KNIGHT', name: 'Wheel Chapterhouse', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.6, spanZ: 16.0, width: 5, height: 4, weight: 0.25 },
   { id: 'KSCAAL01#10', blockName: 'KSCAAL01.RMB', subRecordIndex: 10, family: 'KNIGHT', name: 'Scarab High Tower', restyleSet: 63, interiorType: 'knight_hall', spanX: 20.0, spanZ: 13.6, width: 5, height: 4 },
   { id: 'KRAVAL01#18', blockName: 'KRAVAL01.RMB', subRecordIndex: 18, family: 'KNIGHT', name: 'Raven Watch Hall', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.75, spanZ: 19.2, width: 6, height: 4 },
   { id: 'KWHEAL00#1', blockName: 'KWHEAL00.RMB', subRecordIndex: 1, family: 'KNIGHT', name: 'Wheel Garrison Hall', restyleSet: 63, interiorType: 'knight_hall', spanX: 19.2, spanZ: 19.2, width: 4, height: 4 },
@@ -173,6 +173,7 @@ export const FRONTIER_CENTERPIECE_CATALOG = Object.freeze(
       spanM,
       restyleSet: r.restyleSet,
       interiorType: r.interiorType,
+      weight: /** @type {any} */ (r).weight ?? 1.0,
     });
   }),
 );

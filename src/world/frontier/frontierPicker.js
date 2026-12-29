@@ -86,22 +86,24 @@ function pickStrongholdDescriptor(list, provinceKey, climateIndex, seed) {
   for (let i = 0; i < list.length; i++) {
     const sh = list[i];
     const fam = String(sh.family ?? 'CAST').toUpperCase();
+    const descWeight = Number.isFinite(sh.weight) && /** @type {number} */ (sh.weight) > 0 ? /** @type {number} */ (sh.weight) : 1.0;
     let w = 1.0;
     if (fam === 'PALA') {
-      w = PALA_PROVINCES.has(prov) || isDesert ? 3.5 : 0.35;
+      w = PALA_PROVINCES.has(prov) || isDesert ? 3.8 : 0.35;
     } else if (fam === 'CAST') {
-      w = CAST_PROVINCES.has(prov) || isTempMtn ? 2.2 : 0.7;
+      w = CAST_PROVINCES.has(prov) || isTempMtn ? 2.6 : 0.9;
     } else if (fam === 'RUIN') {
-      w = prov === 'Morrowind' || prov === 'BlackMarsh' || prov === 'Valenwood' ? 2.2 : 1.3;
+      w = prov === 'Morrowind' || prov === 'BlackMarsh' || prov === 'Valenwood' ? 1.2 : 0.75;
     } else if (fam === 'MAGE') {
       w = MAGE_PROVINCES.has(prov) ? 2.0 : 1.0;
     } else if (fam === 'DARK') {
-      w = DARK_PROVINCES.has(prov) || isHauntedSwamp ? 2.2 : 1.2;
+      w = DARK_PROVINCES.has(prov) || isHauntedSwamp ? 2.4 : 1.2;
     } else if (fam === 'KNIGHT') {
       w = KNIGHT_PROVINCES.has(prov) || isTempMtn ? 1.8 : 0.75;
     } else if (fam === 'MANR') {
-      w = MANR_PROVINCES.has(prov) || isHauntedSwamp ? 1.9 : 0.8;
+      w = MANR_PROVINCES.has(prov) || isHauntedSwamp ? 1.7 : 0.8;
     }
+    w *= descWeight;
     weights[i] = w;
     total += w;
   }

@@ -1555,15 +1555,19 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         // Timed parry: 0 damage, foe staggered
       } else if (blk.outcome === 'block') {
         if (appliedDmg > 0) {
-          onPlayerHurt?.(appliedDmg, wpn);
-          flashPlayerDamage(appliedDmg);
-          onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: appliedDmg, maxHealth: playerEntity.maxHealth });
+          const landed = onPlayerHurt?.(appliedDmg, wpn, f);
+          if (landed !== false) {
+            flashPlayerDamage(appliedDmg);
+            onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: appliedDmg, maxHealth: playerEntity.maxHealth });
+          }
         }
       } else {
         if (appliedDmg > 0) {
-          onPlayerHurt?.(appliedDmg, wpn);
-          flashPlayerDamage(appliedDmg);
-          onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: appliedDmg, maxHealth: playerEntity.maxHealth });
+          const landed = onPlayerHurt?.(appliedDmg, wpn, f);
+          if (landed !== false) {
+            flashPlayerDamage(appliedDmg);
+            onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: appliedDmg, maxHealth: playerEntity.maxHealth });
+          }
         }
         // C2-slice (combat-9): a connected attack that LOST the
         // roll rings the miss sound (ApplyDamageToPlayer's else)
