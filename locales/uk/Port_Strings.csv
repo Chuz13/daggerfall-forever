@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,Із домашніх скринь у віз 
 housing.offline.chestsRescuedPack,Із домашніх скринь у наплічник безпечно перенесено предметів: {count}.
 starfall.offline.pausedWarning,"Падучі зорі замовкають — сюжетна лінія Морвен призупиняється, доки «Зорепад (офлайн)» вимкнено."
 combat.stamina.overEncumberedSprint,Надто важка ноша для бігу.
+living.adventurer.intimidated,"{name} насторожено дивиться на вас, опускає зброю й відступає на крок."
+living.roadAdv.hireTagDuelRespect,Повага дуелянта: знижка 20%!
+living.roadAdv.optionRecruitDuelRespect,Найняти для мандрів і бою поруч із вами ({gold} з./день — повага дуелянта -20%).

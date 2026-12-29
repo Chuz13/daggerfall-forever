@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} föremål från dina hemmakistor flyt
 housing.offline.chestsRescuedPack,{count} föremål från dina hemmakistor flyttades säkert till din packning.
 starfall.offline.pausedWarning,De fallna stjärnorna tystnar — Morwens uppdrag pausas medan ”Stjärnfall (Offline)” är avstängt.
 combat.stamina.overEncumberedSprint,För tungt lastad för att springa.
+living.adventurer.intimidated,"{name} granskar dig försiktigt, sänker sitt vapen och tar ett steg tillbaka."
+living.roadAdv.hireTagDuelRespect,Duellantens respekt: 20 % rabatt!
+living.roadAdv.optionRecruitDuelRespect,Lej för att resa och strida vid din sida ({gold}g/dag - duellantens respekt -20 %).

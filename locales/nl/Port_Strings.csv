@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} voorwerp(en) uit je thuiskisten zijn 
 housing.offline.chestsRescuedPack,{count} voorwerp(en) uit je thuiskisten zijn veilig naar je rugzak verplaatst.
 starfall.offline.pausedWarning,De gevallen sterren zwijgen — Morwens verhaallijn pauzeert zolang ‘Sterrenregen (Offline)’ uit staat.
 combat.stamina.overEncumberedSprint,Te zwaar beladen om te sprinten.
+living.adventurer.intimidated,"{name} bekijkt je argwanend, laat het wapen zakken en doet een stap achteruit."
+living.roadAdv.hireTagDuelRespect,Respect van de duellist: 20% korting!
+living.roadAdv.optionRecruitDuelRespect,Huur in om aan je zijde te reizen en te vechten ({gold}g/dag - respect van de duellist -20%).

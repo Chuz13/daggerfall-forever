@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,家中箱子裡的 {count} 件物品已安全
 housing.offline.chestsRescuedPack,家中箱子裡的 {count} 件物品已安全移至您的背包。
 starfall.offline.pausedWarning,殞星歸於沉寂——當「星落（離線）」關閉時，莫溫的任務線將暫停。
 combat.stamina.overEncumberedSprint,負重過高，無法衝刺。
+living.adventurer.intimidated,{name}警戒地看著你，放下武器，向後退了一步。
+living.roadAdv.hireTagDuelRespect,決鬥者的敬意：八折優惠！
+living.roadAdv.optionRecruitDuelRespect,僱傭其與你同行作戰（{gold}金幣/天 - 決鬥者的敬意 -20%）。

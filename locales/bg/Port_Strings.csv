@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} предмет(а) от домашн�
 housing.offline.chestsRescuedPack,{count} предмет(а) от домашните ви сандъци бяха преместени безопасно в раницата ви.
 starfall.offline.pausedWarning,"Падналите звезди утихват — историята на Морвен е на пауза, докато „Звездопад (Офлайн)“ е изключен."
 combat.stamina.overEncumberedSprint,Твърде тежък товар за бягане.
+living.adventurer.intimidated,"{name} те поглежда предпазливо, сваля оръжието си и отстъпва крачка назад."
+living.roadAdv.hireTagDuelRespect,Уважение на дуелиста: 20% отстъпка!
+living.roadAdv.optionRecruitDuelRespect,Наеми да пътува и се бие редом с теб ({gold}з/ден - уважение на дуелиста -20%).

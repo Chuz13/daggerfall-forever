@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,Из домашних сундуков в п�
 housing.offline.chestsRescuedPack,Из домашних сундуков в рюкзак безопасно перенесено предметов: {count}.
 starfall.offline.pausedWarning,"Падшие звёзды умолкают — сюжетная линия Морвен приостанавливается, пока «Звездопад (офлайн)» выключен."
 combat.stamina.overEncumberedSprint,Слишком тяжелая ноша для бега.
+living.adventurer.intimidated,"{name} настороженно смотрит на вас, опускает оружие и отступает на шаг."
+living.roadAdv.hireTagDuelRespect,Уважение дуэлянта: скидка 20%!
+living.roadAdv.optionRecruitDuelRespect,Нанять в спутники и для боя ({gold} з./день — уважение дуэлянта -20%).

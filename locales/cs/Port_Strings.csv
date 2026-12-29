@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} předmět(ů) z domácích truhel byl
 housing.offline.chestsRescuedPack,{count} předmět(ů) z domácích truhel bylo bezpečně přesunuto do vašeho batohu.
 starfall.offline.pausedWarning,"Padlé hvězdy utichají — Morwenina dějová linie je pozastavena, dokud je „Pád hvězd (Offline)“ vypnutý."
 combat.stamina.overEncumberedSprint,Příliš těžký náklad na běh.
+living.adventurer.intimidated,"{name} si tě obezřetně změří, skloní zbraň a ustoupí o krok."
+living.roadAdv.hireTagDuelRespect,Úcta duelanta: sleva 20 %!
+living.roadAdv.optionRecruitDuelRespect,Najmout na cesty a do boje po tvém boku ({gold} zl./den - úcta duelanta -20 %).

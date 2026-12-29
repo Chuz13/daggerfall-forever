@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} genstand(e) fra dine hjemmekister ble
 housing.offline.chestsRescuedPack,{count} genstand(e) fra dine hjemmekister blev sikkert flyttet til din oppakning.
 starfall.offline.pausedWarning,"De faldne stjerner bliver tavse — Morwens fortælling er sat på pause, mens „Stjernefald (Offline)“ er slået fra."
 combat.stamina.overEncumberedSprint,For tungt lastet til at løbe.
+living.adventurer.intimidated,"{name} måler dig varsomt, sænker sit våben og træder et skridt tilbage."
+living.roadAdv.hireTagDuelRespect,Duellantens respekt: 20% rabat!
+living.roadAdv.optionRecruitDuelRespect,Hyr til at rejse og kæmpe ved din side ({gold}g/dag - duellantens respekt -20%).

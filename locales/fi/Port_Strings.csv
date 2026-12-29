@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} esine(ttä) kotisi arkuista siirretti
 housing.offline.chestsRescuedPack,{count} esine(ttä) kotisi arkuista siirrettiin turvallisesti reppuusi.
 starfall.offline.pausedWarning,"Pudonneet tähdet hiljenevät — Morwenin tehtäväsarja keskeytyy, kun ”Tähdenlento (Offline)” on poissa päältä."
 combat.stamina.overEncumberedSprint,Liian raskaasti kuormattu juoksemaan.
+living.adventurer.intimidated,"{name} katsoo sinua varovaisesti, laskee aseensa ja astuu taaksepäin."
+living.roadAdv.hireTagDuelRespect,Kaksintaistelijan kunnioitus: 20 % alennus!
+living.roadAdv.optionRecruitDuelRespect,Palkkaa matkustamaan ja taistelemaan rinnallasi ({gold} k/pv - kaksintaistelijan kunnioitus -20 %).

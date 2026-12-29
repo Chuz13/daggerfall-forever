@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,自宅の宝箱から {count} 個のアイテ
 housing.offline.chestsRescuedPack,自宅の宝箱から {count} 個のアイテムを荷物袋へ安全に移動しました。
 starfall.offline.pausedWarning,流れ星が静まり返ります — 「星降り（オフライン）」がオフの間、モーウェンのクエストは一時停止します。
 combat.stamina.overEncumberedSprint,荷が重すぎて走れない。
+living.adventurer.intimidated,{name}は警戒しながらあなたを見つめ、武器を下ろして一歩下がった。
+living.roadAdv.hireTagDuelRespect,決闘者の敬意：20%割引！
+living.roadAdv.optionRecruitDuelRespect,旅と戦いの仲間として雇う（{gold}G/日・決闘者の敬意 -20%）。

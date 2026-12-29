@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} objeto(s) de los cofres de tu casa se
 housing.offline.chestsRescuedPack,{count} objeto(s) de los cofres de tu casa se movieron a salvo a tu mochila.
 starfall.offline.pausedWarning,Las estrellas caídas guardan silencio — la historia de Morwen se pausa mientras «Lluvia de estrellas (Sin conexión)» está desactivado.
 combat.stamina.overEncumberedSprint,Demasiado cargado para correr.
+living.adventurer.intimidated,"{name} te mira con recelo, baja su arma y da un paso atrás."
+living.roadAdv.hireTagDuelRespect,Respeto de duelista: ¡20% de descuento!
+living.roadAdv.optionRecruitDuelRespect,Contratar para viajar y luchar a tu lado ({gold}o/día - respeto de duelista -20%).

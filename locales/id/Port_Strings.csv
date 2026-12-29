@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} barang dari peti rumah Anda telah dip
 housing.offline.chestsRescuedPack,{count} barang dari peti rumah Anda telah dipindahkan dengan aman ke tas Anda.
 starfall.offline.pausedWarning,Bintang jatuh terdiam — kisah Morwen dijeda selama Hujan Bintang (Luring) dimatikan.
 combat.stamina.overEncumberedSprint,Terlalu berat untuk berlari kencang.
+living.adventurer.intimidated,"{name} menatapmu dengan waspada, menurunkan senjatanya, lalu melangkah mundur."
+living.roadAdv.hireTagDuelRespect,Rasa hormat pendekar: diskon 20%!
+living.roadAdv.optionRecruitDuelRespect,Sewa untuk bepergian dan bertarung di sisimu ({gold}g/hari - rasa hormat pendekar -20%).

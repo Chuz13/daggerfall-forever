@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} objet(s) de vos coffres de maison ont
 housing.offline.chestsRescuedPack,{count} objet(s) de vos coffres de maison ont été transférés en sécurité dans votre sac.
 starfall.offline.pausedWarning,Les étoiles filantes se taisent — la quête de Morwen est en pause tant que « Chute d’étoile (Hors ligne) » est désactivé.
 combat.stamina.overEncumberedSprint,Trop lourdement chargé pour sprinter.
+living.adventurer.intimidated,"{name} vous jauge avec méfiance, abaisse son arme et recule d'un pas."
+living.roadAdv.hireTagDuelRespect,Respect du duelliste : -20 % !
+living.roadAdv.optionRecruitDuelRespect,Engager pour voyager et combattre à vos côtés ({gold} po/jour - respect du duelliste -20 %).

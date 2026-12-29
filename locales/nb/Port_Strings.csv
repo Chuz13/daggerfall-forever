@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} gjenstand(er) fra kistene hjemme ble 
 housing.offline.chestsRescuedPack,{count} gjenstand(er) fra kistene hjemme ble trygt flyttet til sekken din.
 starfall.offline.pausedWarning,De falne stjernene tier — Morwens oppdragsrekke settes på pause mens «Stjernefall (Frakoblet)» er av.
 combat.stamina.overEncumberedSprint,For tungt lastet til å løpe.
+living.adventurer.intimidated,"{name} ser varsomt på deg, senker våpenet og tar et skritt tilbake."
+living.roadAdv.hireTagDuelRespect,Duellantens respekt: 20 % rabatt!
+living.roadAdv.optionRecruitDuelRespect,Lei inn til å reise og kjempe ved din side ({gold}g/dag - duellantens respekt -20 %).

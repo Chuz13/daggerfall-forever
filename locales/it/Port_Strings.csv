@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} oggetto/i dai forzieri di casa sono s
 housing.offline.chestsRescuedPack,{count} oggetto/i dai forzieri di casa sono stati spostati al sicuro nel tuo zaino.
 starfall.offline.pausedWarning,Le stelle cadute tacciono — la missione di Morwen resta in pausa finché «Pioggia di stelle (Offline)» è disattivata.
 combat.stamina.overEncumberedSprint,Troppo carico per correre.
+living.adventurer.intimidated,"{name} ti osserva con cautela, abbassa l'arma e fa un passo indietro."
+living.roadAdv.hireTagDuelRespect,Rispetto del duellante: 20% di sconto!
+living.roadAdv.optionRecruitDuelRespect,Ingaggia per viaggiare e combattere al tuo fianco ({gold}o/giorno - rispetto del duellante -20%).

@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,Az otthoni ládákból {count} tárgy biztons
 housing.offline.chestsRescuedPack,Az otthoni ládákból {count} tárgy biztonságosan a hátizsákjába került.
 starfall.offline.pausedWarning,"A hullócsillagok elcsendesednek — Morwen küldetéssorozata szünetel, amíg a „Csillaghullás (Offline)” ki van kapcsolva."
 combat.stamina.overEncumberedSprint,Túl nagy a teher a futáshoz.
+living.adventurer.intimidated,"{name} óvatosan méreget, leengedi a fegyverét, és hátrál egy lépést."
+living.roadAdv.hireTagDuelRespect,Párbajozó tisztelete: 20% kedvezmény!
+living.roadAdv.optionRecruitDuelRespect,"Fogadd fel, hogy melletted utazzon és harcoljon ({gold} arany/nap - párbajozó tisztelete -20%)."

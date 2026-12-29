@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} Gegenstand/Gegenstände aus Euren Hau
 housing.offline.chestsRescuedPack,{count} Gegenstand/Gegenstände aus Euren Haustruhen wurden sicher in Euren Rucksack gebracht.
 starfall.offline.pausedWarning,"Die gefallenen Sterne verstummen — Morwens Questreihe pausiert, solange „Sternenfall (Offline)“ ausgeschaltet ist."
 combat.stamina.overEncumberedSprint,"Zu schwer beladen, um zu sprinten."
+living.adventurer.intimidated,"{name} mustert Euch misstrauisch, senkt die Waffe und tritt zurück."
+living.roadAdv.hireTagDuelRespect,Respekt des Duellanten: 20 % Rabatt!
+living.roadAdv.optionRecruitDuelRespect,"Anheuern, um an Eurer Seite zu reisen und zu kämpfen ({gold} G./Tag - Respekt des Duellanten -20 %)."

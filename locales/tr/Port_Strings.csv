@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,Ev sandıklarınızdaki {count} eşya güvenl
 housing.offline.chestsRescuedPack,Ev sandıklarınızdaki {count} eşya güvenle çantanıza taşındı.
 starfall.offline.pausedWarning,Düşen yıldızlar sessizleşiyor — “Yıldız Yağmuru (Çevrimdışı)” kapalıyken Morwen’in görev dizisi duraklatılır.
 combat.stamina.overEncumberedSprint,Koşmak için fazla yüklüsün.
+living.adventurer.intimidated,"{name} sana temkinli bir bakış atar, silahını indirip bir adım geri çekilir."
+living.roadAdv.hireTagDuelRespect,Düellocunun saygısı: %20 indirim!
+living.roadAdv.optionRecruitDuelRespect,Yanında yolculuk edip savaşması için kirala ({gold}a/gün - düellocunun saygısı -%20).

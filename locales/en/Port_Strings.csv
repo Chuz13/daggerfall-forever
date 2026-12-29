@@ -13359,3 +13359,6 @@ housing.offline.chestsRescuedWagon,{count} item(s) from your home chests were mo
 housing.offline.chestsRescuedPack,{count} item(s) from your home chests were moved safely to your pack.
 starfall.offline.pausedWarning,The fallen stars grow silent — Morwen's questline pauses while Starfall (Offline) is Off.
 combat.stamina.overEncumberedSprint,Too heavily burdened to sprint.
+living.adventurer.intimidated,"{name} eyes you warily, lowers their weapon, and steps back."
+living.roadAdv.hireTagDuelRespect,Duelist's respect: 20% off!
+living.roadAdv.optionRecruitDuelRespect,Hire to travel and fight alongside you ({gold}g/day - Duelist's respect -20%).
