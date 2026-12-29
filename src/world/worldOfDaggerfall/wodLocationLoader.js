@@ -414,18 +414,20 @@ export const SEA_RAMP = 2;
  * @returns {{averages:number[], locationRect:?{xMin:number,xMax:number,yMin:number,yMax:number}}}
  */
 /**
- * Road-safe flattening exclusively for expanded WoD sites:
+ * Road-safe flattening exclusively for expanded WoD / Frontier sites:
  * - Mean height inside `rect`.
- * - Finite 3-tile (19.2 m) smoothstep skirt (`d > 3 => untouched`).
+ * - Finite `skirtTiles`-tile (default 3 = 19.2 m) smoothstep skirt (`d > skirtTiles => untouched`).
  * - Road-sample mask: any sample adjacent to a painted road/track tile (`paths[ti] !== 0`) gets `t = 0`.
  * - Preserves `SEA_SAMPLE` guard so sea height never rises.
  * @param {Float32Array} samples
  * @param {{x:number,y:number,width:number,height:number}} rect
  * @param {Uint8Array|null} [paths]
  * @param {number} [hDim]
+ * @param {number} [skirtTiles]
  * @returns {number}
  */
-export function flattenExpandedSite(samples, rect, paths = null, hDim = HEIGHTMAP_DIMENSION) {
+export function flattenExpandedSite(samples, rect, paths = null, hDim = HEIGHTMAP_DIMENSION, skirtTiles = 3) {
+  const skirt = Number.isFinite(skirtTiles) && skirtTiles > 0 ? Math.floor(skirtTiles) : 3;
   let count = 0;
   let tmp = 0;
   const x0 = Math.max(1, rect.x);
@@ -451,21 +453,21 @@ export function flattenExpandedSite(samples, rect, paths = null, hDim = HEIGHTMA
     }
     return false;
   };
-  const loX = Math.max(1, x0 - 3);
-  const hiX = Math.min(127, x1 + 3);
-  const loY = Math.max(1, y0 - 3);
-  const hiY = Math.min(127, y1 + 3);
+  const loX = Math.max(1, x0 - skirt);
+  const hiX = Math.min(127, x1 + skirt);
+  const loY = Math.max(1, y0 - skirt);
+  const hiY = Math.min(127, y1 + skirt);
   for (let x = loX; x <= hiX; x++) {
     for (let y = loY; y <= hiY; y++) {
       const d = distanceFromRect(rect, x, y);
-      if (d > 3) continue;
+      if (d > skirt) continue;
       if (isRoadSample(x, y)) continue;
       const i = x * hDim + y;
       const a = samples[i];
       if (a <= SEA_SAMPLE && avg > a && d > SEA_RAMP) continue;
       let t = 1;
       if (d > 0) {
-        const u = 1 - d / 3;
+        const u = 1 - d / skirt;
         t = u * u * (3 - 2 * u);
       }
       samples[i] = f32(a + f32(f32(avg - a) * f32(t)));
@@ -507,7 +509,9 @@ export function applyPicks(samples, picks, initialAverage = 0, paths = null) {
       continue;
     }
     if (p.flatten) {
-      average = p.expandedFlatten ? flattenExpandedSite(samples, p.rect, paths) : flattenForLocation(samples, p.rect);
+      average = p.expandedFlatten
+        ? flattenExpandedSite(samples, p.rect, paths, HEIGHTMAP_DIMENSION, p.skirtTiles ?? 3)
+        : flattenForLocation(samples, p.rect);
       locationRect = {
         xMin: p.rect.x,
         xMax: p.rect.x + p.rect.width,

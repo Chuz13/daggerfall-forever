@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Padat
 living.adventurer.intimidated,"{name} menatapmu dengan waspada, menurunkan senjatanya, lalu melangkah mundur."
 living.roadAdv.hireTagDuelRespect,Rasa hormat pendekar: diskon 20%!
 living.roadAdv.optionRecruitDuelRespect,Sewa untuk bepergian dan bertarung di sisimu ({gold}g/hari - rasa hormat pendekar -20%).
+features.dffRoadsidePosts.title,Pos tepi jalan & persinggahan
+features.dffRoadsidePosts.note,"Menempatkan menara jaga tepi jalan, pos kayu, dan tempat persinggahan di sepanjang jalur darat. Penjaga dan pelancong tidak mengganggu perjalanan kecuali kamu melakukan kejahatan atau sedang diburu di sekitar sini."
+features.dffRoadsidePosts.off,Mati
+features.dffRoadsidePosts.empty,Reruntuhan kosong
+features.dffRoadsidePosts.populated,Berpenghuni
+frontier.door.barred,Palang berat itu terkunci rapat dari dalam.
+frontier.watch.wanted,Berhenti! Kamu buronan di provinsi ini!

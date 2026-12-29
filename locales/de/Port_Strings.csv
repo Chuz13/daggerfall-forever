@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Dicht
 living.adventurer.intimidated,"{name} mustert Euch misstrauisch, senkt die Waffe und tritt zurück."
 living.roadAdv.hireTagDuelRespect,Respekt des Duellanten: 20 % Rabatt!
 living.roadAdv.optionRecruitDuelRespect,"Anheuern, um an Eurer Seite zu reisen und zu kämpfen ({gold} G./Tag - Respekt des Duellanten -20 %)."
+features.dffRoadsidePosts.title,Straßenposten & Wegstationen
+features.dffRoadsidePosts.note,"Platziert Straßenwachtürme, Holzaußenposten und Wegstationen entlang von Überlandrouten. Wachen und Reisende unterbrechen die Reise nicht, solange du kein Verbrechen begehst oder in der Nähe gesucht wirst."
+features.dffRoadsidePosts.off,Aus
+features.dffRoadsidePosts.empty,Leere Ruinen
+features.dffRoadsidePosts.populated,Bewohnt
+frontier.door.barred,Der schwere Riegel hält von innen fest.
+frontier.watch.wanted,Halt! Du wirst in dieser Provinz gesucht!

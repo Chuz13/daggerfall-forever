@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Dense
 living.adventurer.intimidated,"{name} vous jauge avec méfiance, abaisse son arme et recule d'un pas."
 living.roadAdv.hireTagDuelRespect,Respect du duelliste : -20 % !
 living.roadAdv.optionRecruitDuelRespect,Engager pour voyager et combattre à vos côtés ({gold} po/jour - respect du duelliste -20 %).
+features.dffRoadsidePosts.title,Postes routiers et relais
+features.dffRoadsidePosts.note,"Place des tours de guet, avant-postes en bois et relais le long des routes terrestres. Les gardes et voyageurs n'interrompent pas le voyage, sauf si vous commettez un crime ou êtes recherché à proximité."
+features.dffRoadsidePosts.off,Désactivé
+features.dffRoadsidePosts.empty,Ruines désertes
+features.dffRoadsidePosts.populated,Peuplés
+frontier.door.barred,Le lourd verrou tient bon de l'intérieur.
+frontier.watch.wanted,Halte ! Vous êtes recherché dans cette province !

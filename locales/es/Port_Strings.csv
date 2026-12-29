@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Denso
 living.adventurer.intimidated,"{name} te mira con recelo, baja su arma y da un paso atrás."
 living.roadAdv.hireTagDuelRespect,Respeto de duelista: ¡20% de descuento!
 living.roadAdv.optionRecruitDuelRespect,Contratar para viajar y luchar a tu lado ({gold}o/día - respeto de duelista -20%).
+features.dffRoadsidePosts.title,Puestos de camino y postas
+features.dffRoadsidePosts.note,"Coloca atalayas de camino, puestos de madera y postas a lo largo de las rutas terrestres. Los guardias y viajeros no interrumpen el viaje salvo que cometas un delito o seas buscado cerca."
+features.dffRoadsidePosts.off,No
+features.dffRoadsidePosts.empty,Ruinas vacías
+features.dffRoadsidePosts.populated,Poblados
+frontier.door.barred,El pesado cerrojo resiste firme desde dentro.
+frontier.watch.wanted,¡Alto! ¡Te buscan en esta provincia!

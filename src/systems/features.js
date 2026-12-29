@@ -1755,6 +1755,26 @@ export const FEATURES = Object.freeze([
       ]),
     }),
   }),
+  Object.freeze({
+    id: 'dff-roadside-posts',
+    group: 'world',
+    get title() { return t('features.dffRoadsidePosts.title', 'Roadside posts & waystations'); },
+    get note() { return t('features.dffRoadsidePosts.note', 'Places roadside watchtowers, timber outposts, and waystations along overland routes. Watchmen and travelers do not interrupt travel unless you commit a crime or are wanted nearby.'); },
+    get effect() { return t('features.effect.worldLoads', 'Takes effect when the world next loads.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'dffRoadsidePosts',
+      initial: 'populated',
+      classic: 'off',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('off', () => t('features.dffRoadsidePosts.off', 'Off')),
+        tier('empty', () => t('features.dffRoadsidePosts.empty', 'Empty Ruins')),
+        tier('populated', () => t('features.dffRoadsidePosts.populated', 'Populated')),
+      ]),
+    }),
+  }),
   // WD3 (2026-10-01): BEAUTIFUL VILLAGES and BEAUTIFUL CITIES - `world`, the towns themselves. The world-data
   // loader reads each switch once, when the game loads (scenes/modWorldData.js latches it), so a town never moves
   // under the player; online the room owns both.

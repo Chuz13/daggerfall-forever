@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Tæt
 living.adventurer.intimidated,"{name} måler dig varsomt, sænker sit våben og træder et skridt tilbage."
 living.roadAdv.hireTagDuelRespect,Duellantens respekt: 20% rabat!
 living.roadAdv.optionRecruitDuelRespect,Hyr til at rejse og kæmpe ved din side ({gold}g/dag - duellantens respekt -20%).
+features.dffRoadsidePosts.title,Vejposter og skiftestationer
+features.dffRoadsidePosts.note,"Placerer vagttårne, tømmerudposter og skiftestationer langs landevejene. Vagter og rejsende afbryder ikke rejsen, medmindre du begår en forbrydelse eller er eftersøgt i nærheden."
+features.dffRoadsidePosts.off,Fra
+features.dffRoadsidePosts.empty,Tomme ruiner
+features.dffRoadsidePosts.populated,Befolkede
+frontier.door.barred,Den tunge slå holder fast indefra.
+frontier.watch.wanted,Holdt! Du er eftersøgt i denne provins!

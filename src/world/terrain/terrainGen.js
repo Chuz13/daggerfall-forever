@@ -65,6 +65,8 @@ import { layGateRoads, yardRoads } from '../road/gateRoads.js';   // GATE-ROADS:
  * @param {?{picks:Array<{flatten:boolean, rect:object}>}} [job.wod] -
  *   WOD2: the World of Daggerfall instances the main thread's
  *   pickLocations placed on this pixel, in order; null with the mod off.
+ * @param {?{picks:Array<{flatten:boolean, rect:object, skirtTiles?:number, maxSlopeTan?:number, hide?:boolean, bounds?:?{xMin:number,xMax:number,yMin:number,yMax:number}}>}} [job.frontier] -
+ *   Dedicated Frontier channel picks flattened independently of stock WoD.
  * @param {?{archive:number, hidden:boolean}} [job.forests] - FOREST1: the Real forests switch (null off, DFU's scatter): the
  *   climate's summer nature archive, and whether the pixel's location is a place the woods hide (a dungeon, a shrine).
  * @param {boolean} [job.landform] - LANDFORM1-3: the Landforms row (off,
@@ -122,7 +124,7 @@ export const meetsOf = (meets, landforms) => (meets?.length ? meets.map((m) => (
  *  ACROSS-EDGE the meets they took, which its ghost rows take too - one place, so no grid job leaves them behind. */
 export const gridGround = (p) => ({ px: p.px, py: p.py, samples: p.samples, meets: p.meets ?? null });
 
-export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locationRect = null, hasLocation = false, climateType, roads = null, sites = null, beyond = null, climates = null, wod = null, forests = null, landform = false, ecotone = null, bed = false, flattenAt = null, jungle = null, lands = null, about = null }) {
+export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locationRect = null, hasLocation = false, climateType, roads = null, sites = null, beyond = null, climates = null, wod = null, frontier = null, forests = null, landform = false, ecotone = null, bed = false, flattenAt = null, jungle = null, lands = null, about = null }) {
   // LANDFORM1-3: built from the network THIS kernel holds - the one the painter below paints - so the cut and the paint
   // are the same roads; restrideGrid's ghost rows take the same landforms, so the edge normals read the shaped ground.
   // LANDFORM4: and the sites this kernel holds (landforms.js landformSites, the client's to hand both threads); LANDFORM6:
@@ -275,6 +277,16 @@ export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locat
     : [];
   const wodResult = wodPicksRun.length ? applyPicks(samples, wodPicksRun, hasLocation ? avg : 0, paths) : null;
   if (classic && wodResult) applyPicks(classic, wodPicksRun, 0, paths);   // AUDIT LANDFORMS II H2: DFU's nature reads the ground a site levelled (above) - so the beach it asks is DFU's own samples levelled by the same picks
+  const frontierPicksRun = frontier && frontier.picks?.length
+    ? frontier.picks.map((p) => {
+      const fp = { ...p, expandedFlatten: true };
+      return wodWaterBlocked || wodNearBridge(fp.rect) || wodHasWater(fp.rect) ? { ...fp, blocked: true } : fp;
+    })
+    : [];
+  const frontierResult = frontierPicksRun.length
+    ? applyPicks(samples, frontierPicksRun, hasLocation ? avg : 0, paths)
+    : null;
+  if (classic && frontierResult) applyPicks(classic, frontierPicksRun, 0, paths);
   const tilemapBytes = convertTilemap(tilemap);
   // PERF-EXT26: the one grid law, the restride's too; AUDIT WATER-NEXT P1: and the bed under its water, carved here
   const grid = restrideGrid({ woods, px, py, stride, samples, landforms, bed: bed ? tilemapBytes : null, meets: meetsOf(meets, landforms) });
@@ -286,6 +298,9 @@ export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locat
     ...(wod?.picks ?? []).filter((p, i) => p.hide !== false && (!p.expandedFlatten || Number.isFinite(wodResult?.averages?.[i]))).map(({ rect: r, bounds: b }) => (b
       ? { xMin: b.xMin, xMax: b.xMax, yMin: b.yMin, yMax: b.yMax, hide: true }
       : { xMin: r.x, xMax: r.x + r.width, yMin: r.y, yMax: r.y + r.height, hide: true })),
+    ...(frontier?.picks ?? []).filter((p, i) => p.hide !== false && Number.isFinite(frontierResult?.averages?.[i])).map(({ rect: r, bounds: b }) => (b
+      ? { xMin: b.xMin, xMax: b.xMax, yMin: b.yMin, yMax: b.yMax, hide: true }
+      : { xMin: r.x, xMax: r.x + r.width, yMin: r.y, yMax: r.y + r.height, hide: true })),
   ];
   const natureOpts = {
     mapPixelX: px,
@@ -295,7 +310,7 @@ export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locat
     // WOD2: the loader SETS MapData.locationRect to its site (:179/:208),
     // and the nature layout reads that field - so the trees keep their
     // clearance off a camp exactly as they keep it off a town.
-    locationRect: wodResult?.locationRect ?? locationRect,
+    locationRect: frontierResult?.locationRect ?? wodResult?.locationRect ?? locationRect,
     // FOREST1: the places the woods close round or draw back from (placesFor, above), and the road painter's own track
     // mask, which a forest keeps off (AUDIT FOREST1 F8).
     forests: forests ? { archive: forests.archive, pois: placesFor(forests.hidden), paths } : null,
@@ -329,6 +344,7 @@ export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locat
     withRoads: !!roads,
     arenaRoads: arenaPainted,   // TESA4: Arena's roads reached its paint - painted again when their layer moves
     wodAverages: wodResult ? wodResult.averages : null,   // WOD2: per pick, the normalized average its objects stand on
+    frontierAverages: frontierResult ? frontierResult.averages : null,   // Frontier: per pick, the normalized average its objects stand on (NaN when rejected)
     beach: classic,   // AUDIT LANDFORMS II H2: DFU's own blend in a location's pixel (null else) - the gathering nodes' beach line
     yardPaths,   // FB1028 YARDS: the paths as #1184 laid them, the yards' alone (gateRoads.js yardRoads; Y2 its ring) - null with none
     yardGround,   // FB1028 YARDS Y2: the town's ground as #1184 drew it, the yards' alone - null with no outline

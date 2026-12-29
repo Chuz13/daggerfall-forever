@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Dense
 living.adventurer.intimidated,"{name} eyes you warily, lowers their weapon, and steps back."
 living.roadAdv.hireTagDuelRespect,Duelist's respect: 20% off!
 living.roadAdv.optionRecruitDuelRespect,Hire to travel and fight alongside you ({gold}g/day - Duelist's respect -20%).
+features.dffRoadsidePosts.title,Roadside posts & waystations
+features.dffRoadsidePosts.note,"Places roadside watchtowers, timber outposts, and waystations along overland routes. Watchmen and travelers do not interrupt travel unless you commit a crime or are wanted nearby."
+features.dffRoadsidePosts.off,Off
+features.dffRoadsidePosts.empty,Empty Ruins
+features.dffRoadsidePosts.populated,Populated
+frontier.door.barred,The heavy bolt holds fast from within.
+frontier.watch.wanted,Halt! You are wanted in this province!

@@ -33,6 +33,7 @@ import { WORLD_FRAME } from '../render/renderer.js';   // AUDIT-EL F5
 import { windmillsOn } from '../world/windmills.js';   // WM3: the Windmills pack's switch
 import { openExpandedWodStub, openWodWorld, wodOn, wodLightColors } from '../world/worldOfDaggerfall/worldOfDaggerfall.js';   // WOD2: World of Daggerfall's loader, one per page
 import { wodExpandedMode } from '../world/worldOfDaggerfall/wodExpanded.js';
+import { roadsidePostsMode } from '../world/frontier/frontierPicker.js';
 // WOD2: the mod's own AddLight; WOD-BUSH: its shrub, stood on the ground (ROCK-SUNK: never a rock field's boulder); FB1001-WODROCK: a stretched rock piece's faces at its pebble's texel density (on this line, so no cite below it moves)
 import { WOD_LOOT_LOCATION_INDEX, WOD_LOOT_ALIGN } from '../world/worldOfDaggerfall/wodSpawner.js';   // WOD3: LocationEnemySpawner
 import { wodSiteId, yieldsTo } from '../world/worldOfDaggerfall/wodShared.js';   // WOD7: a camp's marker, shared online
@@ -398,6 +399,7 @@ import { createApotheosisCultHost } from './apotheosisCultHost.js';
 import { createApotheosisRoadShrinesHost } from './apotheosisRoadShrinesHost.js';
 import { createMiniDungeonsHost } from './miniDungeons/miniDungeonHost.js';
 import { createWodDebugRuntime } from './wodDebugHost.js';
+import { createFrontierHost } from './frontierHost.js';
 import { tickRoadBlessingFatigue } from '../systems/apotheosis/apotheosisCore.js';
 import { createPortHost, PORT_TEXT, stairRefusal, stairFeetY } from './portHost.js';   // SHIPYARDS: every port town's shipyard and lighthouse, their people, their press and the lamp - and the stair's refusals
 import { createShipyardHost } from './shipyardHost.js';   // SHIPYARDS: the shipmaster's window's host half
@@ -1914,6 +1916,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // loads the room's list instead (worldOfDaggerfall.js says why). A
   // failure here costs the world its camps, never the stream.
   const wodExpandedModeBoot = params.has('online') ? 'off' : wodExpandedMode();
+  const roadsidePostsBoot = params.has('online') ? 'off' : roadsidePostsMode();
   const wodExpanded = wodExpandedModeBoot !== 'off';
   const wod = wodOn() ? openWodWorld({ online: params.has('online') }) : (wodExpanded ? openExpandedWodStub() : null);
   // FOREST1: REAL FORESTS (world/terrain/terrainNature.js layoutForests) - read
@@ -6974,7 +6977,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     livingKilled, livingPlaceOf, livingRate, livingSlay, livingTownAt, livingTripsOf, loadGroundSet, lookOfHome,
     jungle, lowPolyTrees, maps, modelFeetOf, onlineHomes: activeHomes, personTex, playerTravelPixel, portOnSea, renderer, restrideTerrain,
     seasons, siegeFieldsByTown, snowCover, snowfall, standPixelNpcs, standWodPile, strideFor, terrainGen, tileSide,
-    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodExpanded, wodExpandedMode: wodExpandedModeBoot, wodForgetPeerSites, wodOpened, wodPathsPoint,
+    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodExpanded, wodExpandedMode: wodExpandedModeBoot, frontierMode: wodExpandedModeBoot, roadsidePostsMode: roadsidePostsBoot, wodForgetPeerSites, wodOpened, wodPathsPoint,
     worldHeight, lodStride,   // FLORA-GROUND, THE RINGS: the far ring's class
     provinceAt, arenaRoadsStale, _arenaRoadsStale, swap,   // TESA: the province past the Bay, the Arena roads' stale law and its set; IC-SWAP-BEHIND: a rebuild built behind its view
     townMeets,   // ACROSS-EDGE: the towns its ground meets (scenes/townMeetsHost.js)
@@ -13563,7 +13566,19 @@ export async function bootWorld(canvas, renderer, params, status) {
   });
   // X-slice: the encounter-foe pool - S32's above-ground arms go
   // LIVE. Same damage door shape as the guards; no crime machinery.
+  let frontierHost = null;
   const exteriorFoes = createExteriorFoes({
+    onFrontierAssault: (f) => {
+      const reg = f._frontierMeta?.px != null ? maps.getRegionIndexAt(f._frontierMeta.px, f._frontierMeta.py) : _questRegionIndex();
+      if (!playerEntity.crimeCommitted) setCrimeCommitted(playerEntity, CRIMES.Assault);
+      if (Number.isInteger(reg) && reg >= 0) lowerRepForCrime(playerEntity, reg, CRIMES.Assault);
+      frontierHost?.alertSite?.(f._frontierMeta?.siteKey);
+    },
+    onFrontierMurder: (f) => {
+      const reg = f._frontierMeta?.px != null ? maps.getRegionIndexAt(f._frontierMeta.px, f._frontierMeta.py) : _questRegionIndex();
+      setCrimeCommitted(playerEntity, CRIMES.Murder);
+      if (Number.isInteger(reg) && reg >= 0) lowerRepForCrime(playerEntity, reg, CRIMES.Murder);
+    },
     oneVoice: () => livingWorldOn(),   // HALT-ONE: a peer's watchman calls on his owner's client, not here
     inLocation: () => _musicInLocationRect(),   // SOFTCAP5: only the wilderness scales its foes (towns and cities never)
     currentRegionIndex: () => _musicLoc?.regionIndex ?? _questRegionIndex() ?? playerEntity?.currentRegionIndex ?? null,
@@ -13615,6 +13630,23 @@ export async function bootWorld(canvas, renderer, params, status) {
         magic.fireEnemyMissile(from, missileAimDirection(from, aimAt ?? targetAimPoint(null, player.pos, player.height)), spell, casterLevel, foe);
       },
     },
+  });
+  frontierHost = createFrontierHost({
+    built: () => built,
+    pixelTranslation: (px, py, out) => state.pixelTranslation(px, py, out),
+    spawnFoe: (mobileType, pos, opts) => exteriorFoes.spawnFoe(mobileType, pos, opts),
+    removeFoe: (f) => exteriorFoes.removeFoe(f),
+    heightAt: (wx, wz) => collider?.heightAt?.(wx, wz),
+    surfaceHit: (origin, dir, maxDist) => collider?.surfaceHit?.(origin, dir, maxDist) ?? null,
+    insideSolid: (pt) => !!collider?.insideSolid?.(pt),
+    standFrontierAction: (p, w, act, x, y, z) => standWodAction(p, w, act, x, y, z),
+    regionIndexAt: (px, py) => maps.getRegionIndexAt(px, py),
+    isPlayerWantedInRegion: (regIdx) => {
+      const r = Number.isInteger(regIdx) && regIdx >= 0 ? regIdx : _questRegionIndex();
+      return (playerEntity.crimeCommitted ?? 0) > 0 || (Number.isInteger(r) && r >= 0 && patrolHalts(playerEntity, r, { ownNow: ownMinutes(), worldNow: trustedWorldMinutes() }));
+    },
+    isArriving: () => _seasonStraightening || _loading || _recalling || _partyArrivalPending,
+    say: (l) => townTalk.say(l),
   });
   direnniSiege = createDirenniSiegeController({
     playerEntity,
@@ -18263,6 +18295,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       _undeadMinionFoes.clear();
       clearAllCorpses();
       miniDungeonsHost?.restore?.(extras.modData?.miniDungeons ?? snap?.miniDungeons ?? null);
+      frontierHost?.reset();
       _travelIgnoredMiniDungeons.clear();
       _mdRestores = restoresSoFar();
       setWorldMinutes(extras.classicMinutes ?? worldMinutes());
@@ -18630,6 +18663,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     const extras = restorePlayer(playerEntity, bundle.snap, spellsByIndex);
     if (!extras) return false;
     miniDungeonsHost?.destroyAll?.();
+    frontierHost?.reset();
     _travelIgnoredMiniDungeons.clear();
     _mdRestores = restoresSoFar();
     autoBuildArms(playerEntity);   // MWA1: the classic save's character too
@@ -31646,6 +31680,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     wodExpanded: () => wodExpanded,
     wodExpandedMode: () => wodExpandedModeBoot,
+    roadsidePostsMode: () => roadsidePostsBoot,
     tele2pixel: async (px, py) => {
       hudFade.smashHUDToBlack();
       let ok = false;
@@ -36357,7 +36392,7 @@ const _grassEyeScratch = new Float32Array(3);
     // the whole indoor visit, swept only on the first frame back
     // outside. DestroyLightSources_OnTransition is an EVENT in the mod
     // (0x7d1), not a frame-tail chore.
-    if (restoresSoFar() !== _portalRestores) { _portalRestores = restoresSoFar(); portalGates.clear(); livingDivers?.clear(); livingRemains?.clear(); _livingRemainsPlace.clear(); if (restoresSoFar() !== _mdRestores) { _mdRestores = restoresSoFar(); miniDungeonsHost?.destroyAll?.(); _travelIgnoredMiniDungeons.clear(); } }   // PORTAL1: A LOAD ENDS EVERY PORTAL STANDING - asked at the one door every load passes (save.js restorePlayer: the world's, a classic import, a dungeon's own), so no branch of any load keeps one (AUDIT PORTAL1 U9); the save's pack is the truth. AUDIT LW-II-2 D2: and LETS THE DEEP'S LAYERS GO - a same-dungeon load keeps the pool, so the divers read the bodies its rewind cut as cut down beside the player (a death, a slaying, in the loaded game) and the remains a pile it wiped as taken (spent); met and laid again from the save's world
+    if (restoresSoFar() !== _portalRestores) { _portalRestores = restoresSoFar(); portalGates.clear(); frontierHost?.reset(); livingDivers?.clear(); livingRemains?.clear(); _livingRemainsPlace.clear(); if (restoresSoFar() !== _mdRestores) { _mdRestores = restoresSoFar(); miniDungeonsHost?.destroyAll?.(); _travelIgnoredMiniDungeons.clear(); } }   // PORTAL1: A LOAD ENDS EVERY PORTAL STANDING - asked at the one door every load passes (save.js restorePlayer: the world's, a classic import, a dungeon's own), so no branch of any load keeps one (AUDIT PORTAL1 U9); the save's pack is the truth. AUDIT LW-II-2 D2: and LETS THE DEEP'S LAYERS GO - a same-dungeon load keeps the pool, so the divers read the bodies its rewind cut as cut down beside the player (a death, a slaying, in the loaded game) and the remains a pile it wiped as taken (spent); met and laid again from the save's world
     if (_bootLoaded) { const gift = takePortalGiftNotice(); if (gift) townTalk.say(PORTAL_TEXT.gift(gift)); }   // PORTAL-GIFT: the stones a load gave, said once the world stands - every load's (the boot's, F9's, a dungeon's own), in every mode
     if (_mode() !== _torchesMode) { droppedTorches.destroyAll(); weaponRig.silenceTorch();   /* DISC6: the street's rig leaves (or retakes) the frame - its torch loop falls silent, and the rig that ticks starts its own */ if (_torchesMode === 'exterior') { closeBrokerDoor(); sigilBroker?.destroyAll(); }   /* AUDIT SET W2: the street left (the gate's court entered under the veil's 1.2 s, an interior, a travel) - her window shut and her post down, never carried in */ if (_torchesMode === 'exterior') lefay?.destroyAll();   /* LEFAY1: the monument's collider down, never carried in */ if (_torchesMode === 'exterior') { roadShrinesHost?.destroyAll(); _travelIgnoredPositions.clear(); } if (_torchesMode === 'exterior') miniDungeonsHost?.standDown?.(); if (_torchesMode === 'exterior') poiHost?.standDown();   /* POI-2: the POIs' colliders down, never carried in - AUDIT POI R8: their models kept, placed again on the way out */ portalGates.forgetSteps(); _torchesMode = _mode(); }   // HT1; PORTAL1: the step forgotten at every change of place
     mwViewStepOrbitInput({
@@ -38246,6 +38281,7 @@ const _grassEyeScratch = new Float32Array(3);
       params.has('window') ? params.get('window') : windowStyleForTime(minute)));
     meterFor(renderer.gl)?.markCpu('scene');   // PERF-SIM1: the spawners, the city gates, the sky and fog, the pools, the lights chosen, the boats
     tickWodSpawners();   // WOD3: LocationEnemySpawner.Update, every exterior frame
+    if (frontierHost && !_wodInside) frontierHost.tick(walkMode && playerSpawned ? player.pos : cam.pos, _wodInside);
     meterFor(renderer.gl)?.markCpu('gates');   // PERF-SIM2: the old 'scene' in parts (Dudey's second readout: scene 6-10 ms in the town at night) - the city gates, the interior lane's sync
     tickCityGates(minute);   // AUDIT 64 F14: DaggerfallCityGate.Update, every frame as DFU's is - and on the first frame after a pixel builds, which is what closes a gate streamed in at 20:00
     iilSyncLane(renderer, false);   // IIL2: outdoors the mod's shadow lane comes off - the streets are the classic set's, day or night

@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Dày
 living.adventurer.intimidated,"{name} dè chừng nhìn bạn, hạ vũ khí xuống và lùi lại một bước."
 living.roadAdv.hireTagDuelRespect,Sự tôn trọng của đấu sĩ: giảm 20%!
 living.roadAdv.optionRecruitDuelRespect,Thuê đồng hành và chiến đấu cùng bạn ({gold}v/ngày - sự tôn trọng của đấu sĩ -20%).
+features.dffRoadsidePosts.title,Trạm gác và trạm dừng ven đường
+features.dffRoadsidePosts.note,"Đặt tháp canh ven đường, tiền đồn gỗ và trạm dừng dọc theo các tuyến đường bộ. Lính canh và lữ khách không làm gián đoạn chuyến đi trừ khi bạn phạm tội hoặc đang bị truy nã gần đó."
+features.dffRoadsidePosts.off,Tắt
+features.dffRoadsidePosts.empty,Phế tích hoang
+features.dffRoadsidePosts.populated,Có người ở
+frontier.door.barred,Then cài nặng nề giữ chặt từ bên trong.
+frontier.watch.wanted,Đứng lại! Ngươi đang bị truy nã ở tỉnh này!

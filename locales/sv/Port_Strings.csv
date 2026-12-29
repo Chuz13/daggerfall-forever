@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Tät
 living.adventurer.intimidated,"{name} granskar dig försiktigt, sänker sitt vapen och tar ett steg tillbaka."
 living.roadAdv.hireTagDuelRespect,Duellantens respekt: 20 % rabatt!
 living.roadAdv.optionRecruitDuelRespect,Lej för att resa och strida vid din sida ({gold}g/dag - duellantens respekt -20 %).
+features.dffRoadsidePosts.title,Vägposteringar och gästgiverier
+features.dffRoadsidePosts.note,"Placerar vakttorn, timmerutposter och hållplatser längs landsvägarna. Vakter och resenärer avbryter inte resan såvida du inte begår ett brott eller är efterlyst i närheten."
+features.dffRoadsidePosts.off,Av
+features.dffRoadsidePosts.empty,Tomma ruiner
+features.dffRoadsidePosts.populated,Befolkade
+frontier.door.barred,Den tunga regeln håller stadigt inifrån.
+frontier.watch.wanted,Halt! Du är efterlyst i denna provins!

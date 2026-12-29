@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,多め
 living.adventurer.intimidated,{name}は警戒しながらあなたを見つめ、武器を下ろして一歩下がった。
 living.roadAdv.hireTagDuelRespect,決闘者の敬意：20%割引！
 living.roadAdv.optionRecruitDuelRespect,旅と戦いの仲間として雇う（{gold}G/日・決闘者の敬意 -20%）。
+features.dffRoadsidePosts.title,街道の砦と宿駅
+features.dffRoadsidePosts.note,陸路沿いに見張り塔、木造の前哨基地、宿駅を配置します。近くで犯罪を犯すかお尋ね者でない限り、衛兵や旅人が旅を妨げることはありません。
+features.dffRoadsidePosts.off,オフ
+features.dffRoadsidePosts.empty,無人の廃墟
+features.dffRoadsidePosts.populated,駐留あり
+frontier.door.barred,重い閂が内側から固く掛けられている。
+frontier.watch.wanted,止まれ！お前はこの地方のお尋ね者だ！

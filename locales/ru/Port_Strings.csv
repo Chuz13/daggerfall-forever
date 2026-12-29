@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Густо
 living.adventurer.intimidated,"{name} настороженно смотрит на вас, опускает оружие и отступает на шаг."
 living.roadAdv.hireTagDuelRespect,Уважение дуэлянта: скидка 20%!
 living.roadAdv.optionRecruitDuelRespect,Нанять в спутники и для боя ({gold} з./день — уважение дуэлянта -20%).
+features.dffRoadsidePosts.title,Придорожные заставы и станции
+features.dffRoadsidePosts.note,"Размещает вдоль сухопутных дорог сторожевые башни, деревянные заставы и путевые станции. Стражники и путники не прерывают путь, если вы не совершили преступление и не находитесь поблизости в розыске."
+features.dffRoadsidePosts.off,Выкл.
+features.dffRoadsidePosts.empty,Пустые руины
+features.dffRoadsidePosts.populated,Заселённые
+frontier.door.barred,Тяжёлый засов крепко держит дверь изнутри.
+frontier.watch.wanted,Стой! Ты в розыске в этой провинции!

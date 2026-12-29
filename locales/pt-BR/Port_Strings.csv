@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Denso
 living.adventurer.intimidated,"{name} te encara com cautela, abaixa a arma e dá um passo para trás."
 living.roadAdv.hireTagDuelRespect,Respeito de duelista: 20% de desconto!
 living.roadAdv.optionRecruitDuelRespect,Contratar para viajar e lutar ao seu lado ({gold}o/dia - respeito de duelista -20%).
+features.dffRoadsidePosts.title,Postos de estrada e pousadas
+features.dffRoadsidePosts.note,"Posiciona torres de vigia, postos de madeira e paradas ao longo das rotas terrestres. Guardas e viajantes não interrompem a viagem, salvo se você cometer um crime ou for procurado por perto."
+features.dffRoadsidePosts.off,Desligado
+features.dffRoadsidePosts.empty,Ruínas vazias
+features.dffRoadsidePosts.populated,Povoados
+frontier.door.barred,A pesada tranca resiste firme por dentro.
+frontier.watch.wanted,Alto! Você é procurado nesta província!

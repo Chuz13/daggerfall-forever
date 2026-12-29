@@ -70,6 +70,12 @@ const STOCK_MODEL_DROP = Object.freeze(new Set([
   '41005', // 100% single-sided flat prop (WOD_Ruins_01/02)
   '21107', // 48% single-sided prop (WOD_Ruins_02)
   '41325', // 66% single-sided prop (WOD_Ruins_03)
+  '41227', // single-sided stone brick pillar (WOD_BanditFort_01)
+  '41409', // single-sided vertical prop (WOD_BanditFort_01/02)
+  // Main-story / banned model IDs (mirrors FRONTIER_BLACKLIST_MODELS)
+  '500', '457', '454', '455', '456', '452', '453',
+  '730', '726', '727', '728', '729', '716',
+  '43000', '43002',
 ]));
 
 /** Kit-bashed prefab definitions (+Z is the front apron facing the road before yaw rotation). */
@@ -353,10 +359,10 @@ export function buildExpandedPrefab(id, seed = 0, { yawRad = 0, capHostileSpawne
     const o = src.obj[i];
     if (o.optional && (((seed >>> (i & 15)) ^ i) & 1) === 0) continue;
     let objName = o.name;
-    if (!kit && o.type === 0) {
+    if (o.type === 0) {
       const key = String(objName);
-      if (STOCK_MODEL_DROP.has(key)) continue;
-      if (Object.prototype.hasOwnProperty.call(STOCK_MODEL_SWAP, key)) objName = STOCK_MODEL_SWAP[key];
+      if (!kit && Object.prototype.hasOwnProperty.call(STOCK_MODEL_SWAP, key)) objName = STOCK_MODEL_SWAP[key];
+      else if (STOCK_MODEL_DROP.has(key)) continue;
     }
     let px = o.pos.x;
     let pz = o.pos.z;

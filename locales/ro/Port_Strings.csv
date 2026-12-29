@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Dens
 living.adventurer.intimidated,"{name} te privește cu prudență, își coboară arma și face un pas înapoi."
 living.roadAdv.hireTagDuelRespect,Respectul duelistului: 20% reducere!
 living.roadAdv.optionRecruitDuelRespect,Angajează-l să călătorească și să lupte alături de tine ({gold} aur/zi - respectul duelistului -20%).
+features.dffRoadsidePosts.title,Posturi de drum și stații de poștă
+features.dffRoadsidePosts.note,"Așază turnuri de veghe, avanposturi din lemn și stații de popas de-a lungul drumurilor de uscat. Străjerii și călătorii nu întrerup călătoria decât dacă săvârșești o fărădelege sau ești căutat în apropiere."
+features.dffRoadsidePosts.off,Oprit
+features.dffRoadsidePosts.empty,Ruine pustii
+features.dffRoadsidePosts.populated,Populate
+frontier.door.barred,Zăvorul greu ține strâns dinăuntru.
+frontier.watch.wanted,Stai! Ești căutat în această provincie!

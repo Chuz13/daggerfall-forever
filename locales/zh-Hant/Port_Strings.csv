@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,密集
 living.adventurer.intimidated,{name}警戒地看著你，放下武器，向後退了一步。
 living.roadAdv.hireTagDuelRespect,決鬥者的敬意：八折優惠！
 living.roadAdv.optionRecruitDuelRespect,僱傭其與你同行作戰（{gold}金幣/天 - 決鬥者的敬意 -20%）。
+features.dffRoadsidePosts.title,路邊哨所與驛站
+features.dffRoadsidePosts.note,沿陸路路線放置路邊瞭望塔、木質哨所與驛站。除非你在附近犯罪或正遭通緝，否則守衛與旅人不會打斷行程。
+features.dffRoadsidePosts.off,關閉
+features.dffRoadsidePosts.empty,空蕩廢墟
+features.dffRoadsidePosts.populated,有人駐守
+frontier.door.barred,沉重的門閂從裡面牢牢頂住了門。
+frontier.watch.wanted,站住！你在此省正遭通緝！

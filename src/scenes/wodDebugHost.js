@@ -4,7 +4,7 @@
 
 import { inBay } from '../world/tamriel/tamrielFrame.js';
 import { wodSiteClear } from '../world/road/roadClearance.js';
-import { pickExpandedWod } from '../world/worldOfDaggerfall/wodExpanded.js';
+import { pickFrontierSite } from '../world/frontier/frontierPicker.js';
 import { regionRiskTierOf } from '../systems/regionRisk.js';
 import { ghostfenceBeside } from '../world/tamriel/ghostfence.js';
 import { redMountainLavaIn } from '../world/tamriel/redMountain.js';
@@ -24,6 +24,7 @@ import { redMountainLavaIn } from '../world/tamriel/redMountain.js';
  *   placePlayer: (wx: number, wy: number, wz: number) => void,
  *   wodExpanded: () => boolean,
  *   wodExpandedMode?: () => string,
+ *   roadsidePostsMode?: () => string,
  *   tele2pixel?: (px: number, py: number) => Promise<boolean>,
  *   hasLocation?: (px: number, py: number) => boolean,
  *   readTile?: (px: number, py: number) => { worldHeight: number, regionIndex: number, climateIndex: number, provinceKey?: string | null },
@@ -40,9 +41,12 @@ export function createWodDebugRuntime(deps) {
   const maxTeleports = Number.isFinite(deps.maxTeleports) ? Math.max(1, deps.maxTeleports) : 5;
 
   const getMode = () => deps.wodExpandedMode?.() ?? (deps.wodExpanded() ? 'standard' : 'off');
+  const getRoadsideMode = () => deps.roadsidePostsMode?.() ?? 'populated';
+
+  const siteInfoOf = (p) => p?.frontierSite ?? p?.wodPickInfo ?? null;
 
   const placeInFront = (best) => {
-    const w = best.wodPickInfo;
+    const w = siteInfoOf(best);
     const t = deps.pixelTranslation(best.px, best.py);
     const wx = t[0] + (w.rect.x + w.rect.width * 0.5) * 6.4;
     const wz = t[2] + (w.rect.y + w.rect.height + 1.5) * 6.4;
@@ -85,7 +89,7 @@ export function createWodDebugRuntime(deps) {
       }
     }
     if (mode !== 'off' && tile) {
-      const expPicks = pickExpandedWod(
+      const fPicks = pickFrontierSite(
         {
           mapPixelX: px,
           mapPixelY: py,
@@ -96,6 +100,7 @@ export function createWodDebugRuntime(deps) {
         },
         {
           mode,
+          roadsideMode: getRoadsideMode(),
           roads,
           provinceKey: tile.provinceKey ?? null,
           riskTier: regionRiskTierOf(tile.regionIndex),
@@ -107,9 +112,11 @@ export function createWodDebugRuntime(deps) {
           hasLair: false,
         },
       );
-      if (!expPicks.length) return false;
-      const name = String(expPicks[0]?.prefabName ?? expPicks[0]?.name ?? '').toLowerCase();
-      return !needle || name.includes(needle);
+      if (!fPicks.length) return false;
+      const pick = fPicks[0];
+      const name = String(pick?.prefabName ?? pick?.name ?? '').toLowerCase();
+      const role = String(pick?.role ?? '').toLowerCase();
+      return !needle || name.includes(needle) || role.includes(needle);
     }
     return false;
   };
@@ -119,18 +126,19 @@ export function createWodDebugRuntime(deps) {
       const { x, y } = deps.playerTravelPixel();
       const p = deps.built().get(`${x},${y}`);
       if (!p) return `Pixel ${x},${y} not built.`;
-      const w = p.wodPickInfo;
+      const w = siteInfoOf(p);
       return w
-        ? `Pixel ${x},${y}: ${w.name} (${w.expanded ? 'expanded' : 'stock'}) rect=${w.rect.x},${w.rect.y} ${w.rect.width}x${w.rect.height} hearths=${p.hearths?.length ?? 0}`
-        : `Pixel ${x},${y}: no WoD site (hearths=${p.hearths?.length ?? 0}, wodExpanded=${deps.wodExpanded()}, mode=${getMode()})`;
+        ? `Pixel ${x},${y}: ${w.name} (${w.expanded ? 'expanded' : 'stock'}) rect=${w.rect.x},${w.rect.y} ${w.rect.width}x${w.rect.height} hearths=${p.hearths?.length ?? 0} pop=${p.frontierPopulation?.length ?? 0}`
+        : `Pixel ${x},${y}: no WoD/Frontier site (hearths=${p.hearths?.length ?? 0}, wodExpanded=${deps.wodExpanded()}, mode=${getMode()}, roadside=${getRoadsideMode()})`;
     },
     audit: () => {
       const rows = [];
       for (const p of deps.built().values()) {
-        if (!p.wodPickInfo) continue;
-        rows.push(`${p.px},${p.py} ${p.wodPickInfo.name} (${p.wodPickInfo.expanded ? 'exp' : 'stock'}) h=${p.hearths?.length ?? 0}`);
+        const w = siteInfoOf(p);
+        if (!w) continue;
+        rows.push(`${p.px},${p.py} ${w.name} (${w.expanded ? 'exp' : 'stock'}) h=${p.hearths?.length ?? 0} pop=${p.frontierPopulation?.length ?? 0}`);
       }
-      return rows.length ? `WoD sites loaded (${rows.length}):\n${rows.join('\n')}` : 'No WoD sites in loaded pixels.';
+      return rows.length ? `WoD/Frontier sites loaded (${rows.length}):\n${rows.join('\n')}` : 'No WoD/Frontier sites in loaded pixels.';
     },
     tp: async (query) => {
       const needle = String(query ?? '').toLowerCase();
@@ -138,8 +146,9 @@ export function createWodDebugRuntime(deps) {
       let best = null;
       let bestDist = Infinity;
       for (const p of deps.built().values()) {
-        const w = p.wodPickInfo;
-        if (!w || (needle && !w.name.toLowerCase().includes(needle))) continue;
+        const w = siteInfoOf(p);
+        const matches = w && (!needle || w.name.toLowerCase().includes(needle) || String(w.role ?? '').toLowerCase().includes(needle));
+        if (!matches) continue;
         const dx = p.px - here.x;
         const dy = p.py - here.y;
         // Prefer nearest match within the ±20 px local travel corridor (40×40)
@@ -157,7 +166,7 @@ export function createWodDebugRuntime(deps) {
       }
 
       if (!deps.tele2pixel || (!deps.readTile && !deps.stockPicksFor && !deps.wod)) {
-        return `No loaded WoD site matching "${query || '*'}".`;
+        return `No loaded WoD/Frontier site matching "${query || '*'}".`;
       }
 
       const mode = getMode();
@@ -180,8 +189,8 @@ export function createWodDebugRuntime(deps) {
             const ok = await deps.tele2pixel(px, py);
             if (ok) {
               const landed = deps.built().get(key);
-              const w = landed?.wodPickInfo;
-              if (w && (!needle || w.name.toLowerCase().includes(needle))) {
+              const w = siteInfoOf(landed);
+              if (w && (!needle || w.name.toLowerCase().includes(needle) || String(w.role ?? '').toLowerCase().includes(needle))) {
                 placeInFront(landed);
                 return `Teleported to ${w.name} (${w.expanded ? 'expanded' : 'stock'}) at pixel ${landed.px},${landed.py} (scanned r=${r}).`;
               }
@@ -193,7 +202,7 @@ export function createWodDebugRuntime(deps) {
         }
       }
 
-      return `No WoD site matching "${query || '*'}" found within ±${maxRadius} pixels of (${here.x},${here.y}) (mode=${mode}).`;
+      return `No WoD/Frontier site matching "${query || '*'}" found within ±${maxRadius} pixels of (${here.x},${here.y}) (mode=${mode}, roadside=${getRoadsideMode()}).`;
     },
   };
 }

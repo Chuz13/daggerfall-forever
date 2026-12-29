@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Πυκνά
 living.adventurer.intimidated,"Ο {name} σε κοιτάζει επιφυλακτικά, κατεβάζει το όπλο του και κάνει ένα βήμα πίσω."
 living.roadAdv.hireTagDuelRespect,Σεβασμός μονομάχου: έκπτωση 20%!
 living.roadAdv.optionRecruitDuelRespect,Πρόσλαβε για να ταξιδεύει και να πολεμά δίπλα σου ({gold}χ/ημέρα - σεβασμός μονομάχου -20%).
+features.dffRoadsidePosts.title,Παρόδια φυλάκια και σταθμοί
+features.dffRoadsidePosts.note,"Τοποθετεί παρόδιους πύργους επιτήρησης, ξύλινα φυλάκια και σταθμούς ανάπαυσης κατά μήκος των οδών. Οι φρουροί και οι ταξιδιώτες δεν διακόπτουν το ταξίδι, εκτός αν διαπράξετε έγκλημα ή καταζητείστε στην περιοχή."
+features.dffRoadsidePosts.off,Ανενεργό
+features.dffRoadsidePosts.empty,Έρημα ερείπια
+features.dffRoadsidePosts.populated,Κατοικημένα
+frontier.door.barred,Ο βαρύς σύρτης κρατά γερά από μέσα.
+frontier.watch.wanted,Αλτ! Καταζητείσαι σε αυτή την επαρχία!

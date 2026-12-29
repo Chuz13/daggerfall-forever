@@ -33,6 +33,7 @@ import {
   flattenExpandedSite,
   flattenForLocation,
 } from '../../../src/world/worldOfDaggerfall/wodLocationLoader.js';
+import { generatePixelTerrain } from '../../../src/world/terrain/terrainGen.js';
 import { openExpandedWodStub } from '../../../src/world/worldOfDaggerfall/worldOfDaggerfall.js';
 import { createWodDebugRuntime } from '../../../src/scenes/wodDebugHost.js';
 import { FEATURES, checkFeature } from '../../../src/systems/features.js';
@@ -417,4 +418,50 @@ test('createWodDebugRuntime fallback ring scan teleports and retries worker-reje
   assert.equal(attempted[0], `${anchor.px},${anchor.py}`);
   assert.ok(placed);
   assert.match(msg, new RegExp(`Teleported to ${anchor.name} \\(expanded\\) at pixel ${attempted[1]} \\(scanned r=\\d+\\)\\.`));
+});
+
+test('generatePixelTerrain runs dedicated frontier channel independently of stock wod channel with tree clearing', () => {
+  const flatWoods = {
+    getHeightMapValuesRange1Dim(_mx, _my, d) {
+      return new Float32Array(d * d).fill(28);
+    },
+    getLargeHeightMapValuesRange(_mx, _my, span) {
+      return new Float32Array(span * 3 * span * 3).fill(6);
+    },
+    getHeightMapValue() { return 28; },
+  };
+  const rect = { x: 40, y: 50, width: 4, height: 4 };
+  const plain = generatePixelTerrain({
+    woods: flatWoods,
+    px: 300,
+    py: 200,
+    climateType: 1,
+    tilemap: new Uint8Array(128 * 128),
+  });
+  const withFrontier = generatePixelTerrain({
+    woods: flatWoods,
+    px: 300,
+    py: 200,
+    climateType: 1,
+    tilemap: new Uint8Array(128 * 128),
+    frontier: {
+      picks: [{
+        flatten: true,
+        expandedFlatten: true,
+        skirtTiles: 3,
+        maxSlopeTan: 0.22,
+        rect,
+        hide: true,
+        bounds: { xMin: 38, xMax: 46, yMin: 48, yMax: 56 },
+      }],
+    },
+  });
+
+  assert.equal(plain.frontierAverages, null);
+  assert.equal(withFrontier.wodAverages, null, 'stock wodAverages remains null when only frontier channel runs');
+  assert.ok(Array.isArray(withFrontier.frontierAverages) && withFrontier.frontierAverages.length === 1);
+  assert.equal(Number.isFinite(withFrontier.frontierAverages[0]), true);
+  assert.deepEqual([...withFrontier.tilemapBytes], [...plain.tilemapBytes], 'frontier flatten preserves unflattened tile classification');
+  const inside = (f) => f.x / 6.4 >= 38 && f.x / 6.4 < 46 && f.z / 6.4 >= 48 && f.z / 6.4 < 56;
+  assert.equal(withFrontier.nature.some(inside), false, 'trees must clear the frontier footprint');
 });

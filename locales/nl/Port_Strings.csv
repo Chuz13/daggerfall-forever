@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Dicht
 living.adventurer.intimidated,"{name} bekijkt je argwanend, laat het wapen zakken en doet een stap achteruit."
 living.roadAdv.hireTagDuelRespect,Respect van de duellist: 20% korting!
 living.roadAdv.optionRecruitDuelRespect,Huur in om aan je zijde te reizen en te vechten ({gold}g/dag - respect van de duellist -20%).
+features.dffRoadsidePosts.title,Wegposten & pleisterplaatsen
+features.dffRoadsidePosts.note,"Plaatst wachttorens, houten buitenposten en pleisterplaatsen langs landwegen. Wachters en reizigers onderbreken de reis niet, tenzij je een misdaad begaat of in de buurt gezocht wordt."
+features.dffRoadsidePosts.off,Uit
+features.dffRoadsidePosts.empty,Lege ruïnes
+features.dffRoadsidePosts.populated,Bevolkt
+frontier.door.barred,De zware grendel houdt van binnenuit stevig stand.
+frontier.watch.wanted,Halt! Je wordt gezocht in deze provincie!

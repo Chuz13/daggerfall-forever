@@ -78,7 +78,7 @@ import { FOREST_STAMP, isTreeRecord, sinkFelled } from './treeHost.js';   // AUD
 import { seatFlora, standsOnGround, warmFlora } from './floraSeat.js';   // FLORA-GROUND, THE RINGS: every plant drawn on the ground its pixel draws
 import { isWardenTown } from '../systems/wagon/wagonWarden.js';
 import { isWodShrub, rockSeatDrop, WOD_ROCK_SITES, wodLightPosition, wodLightProperties } from '../world/worldOfDaggerfall/wodLocationObjects.js';
-import { pickExpandedWod } from '../world/worldOfDaggerfall/wodExpanded.js';
+import { pickFrontierSite } from '../world/frontier/frontierPicker.js';
 import { placeWodPicks } from '../world/worldOfDaggerfall/worldOfDaggerfall.js';
 import { regionRiskTierOf } from '../systems/regionRisk.js';
 import { ghostfenceBeside } from '../world/tamriel/ghostfence.js';
@@ -151,7 +151,7 @@ export function createPixelBuild(host) {
     livingKilled, livingPlaceOf, livingRate, livingSlay, livingTownAt, livingTripsOf, loadGroundSet, lookOfHome,
     lowPolyTrees, maps, modelFeetOf, onlineHomes, personTex, playerTravelPixel, portOnSea, renderer, restrideTerrain,
     seasons, siegeFieldsByTown, snowCover, snowfall, standPixelNpcs, standWodPile, strideFor, terrainGen, tileSide,
-    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodExpanded, wodExpandedMode, wodForgetPeerSites, wodOpened, wodPathsPoint,
+    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodExpanded, wodExpandedMode, frontierMode = wodExpandedMode, roadsidePostsMode = 'populated', wodForgetPeerSites, wodOpened, wodPathsPoint,
     worldHeight, lodStride,   // FLORA-GROUND, THE RINGS: the far ring's class (scenes/floraSeat.js warmFlora)
     provinceAt, arenaRoadsStale, _arenaRoadsStale, swap,   // IC-SWAP-BEHIND: a rebuild built behind its view (scenes/swapBehind.js); TESA: the province past the Bay, the Arena roads' stale law and its set
     townMeets   // ACROSS-EDGE: the towns its ground meets (scenes/townMeetsHost.js)
@@ -356,9 +356,11 @@ export function createPixelBuild(host) {
         wodPicks = null;
       }
     }
-    if (wodExpanded && !wodPicks?.length && !groundLocation) {
+    let frontierPicks = null;
+    let frontierHeld = null;
+    if (frontierMode !== 'off' && !wodPicks?.length && !groundLocation) {
       try {
-        const expPicks = pickExpandedWod({
+        const fPicks = pickFrontierSite({
           mapPixelX: px,
           mapPixelY: py,
           hasLocation: !!groundLocation,
@@ -366,7 +368,8 @@ export function createPixelBuild(host) {
           regionIndex: maps.getRegionIndexAt(px, py),
           climateIndex: maps.getClimateIndex(px, py),
         }, {
-          mode: wodExpandedMode,
+          mode: frontierMode,
+          roadsideMode: roadsidePostsMode,
           roads: terrainGen.roads(),
           provinceKey: provinceAt(px, py)?.key ?? null,
           riskTier: regionRiskTierOf(maps.getRegionIndexAt(px, py)),
@@ -377,12 +380,12 @@ export function createPixelBuild(host) {
           hasStockPick: false,
           hasLair: false,
         });
-        if (expPicks.length) {
-          wodPicks = expPicks;
-          wodHeld = expPicks.map((p) => !gateSite(p.prefabName, p.prefab, p.rect));
+        if (fPicks.length) {
+          frontierPicks = fPicks;
+          frontierHeld = fPicks.map((p) => !gateSite(p.prefabName, p.prefab, p.rect));
         }
       } catch (e) {
-        console.warn(`[wod-expanded] pixel ${key}: ${e?.message ?? e}`);
+        console.warn(`[frontier] pixel ${key}: ${e?.message ?? e}`);
       }
     }
     _pbMark('wodSettle');
@@ -397,13 +400,14 @@ export function createPixelBuild(host) {
     // ghost rows keep edge normals central differences either way.
     const stride = strideFor(px, py);
     const arenaRoadsAt = terrainGen.arenaRoadsEpoch;   // TESA4: the Arena roads' layer this job is built with
-    const { yardPaths, yardGround, samples, tilemap, positions, normals, bed: carved, tilemapBytes, avg, nature, withRoads, paths, landProps, wodAverages, graht, beach, roadside, townGround, arenaRoads, bridges, meets } = await terrainGen.generate({
+    const { yardPaths, yardGround, samples, tilemap, positions, normals, bed: carved, tilemapBytes, avg, nature, withRoads, paths, landProps, wodAverages, frontierAverages, graht, beach, roadside, townGround, arenaRoads, bridges, meets } = await terrainGen.generate({
       px, py, stride, tilemap: seedTilemap, locationRect, hasLocation: !!groundLocation, climateType: climateBase,
       flattenAt: dfLocation?.capital?.flattenAt ?? null,   // TESA11: a capital over several pixels flattened to its centre's ground
       bed: waterOn,   // AUDIT WATER-NEXT P1: the bed under the water, carved on the worker with the grid
       // WOD2: the smoothing arms run in the kernel; FOREST1: and whether each pick is a SITE the woods close round (a camp, a
       // fort, a ruin - not a rock field or a mountain, AUDIT FOREST1 F1) and its whole footprint (its objects, F7)
       wod: wodPicks ? { picks: wodPicks.map((p) => ({ flatten: p.flatten, expandedFlatten: !!p.expandedFlatten, maxSlopeTan: p.maxSlopeTan || 0, rect: p.rect, hide: !wodPiecewise(p.prefabName), bounds: !wodPiecewise(p.prefabName) ? (p.expanded ? expandedSiteFootprint(p.prefab, p.rect) : wodSiteFootprint(p.prefab, p.rect)) : null })) } : null,   // AUDIT BANTHA1 LAY-4: clear WoD civilization footprints unconditionally (classic scatter, forests, jungle, lands)
+      frontier: frontierPicks ? { picks: frontierPicks.map((p) => ({ flatten: p.flatten, expandedFlatten: !!p.expandedFlatten, skirtTiles: p.skirtTiles ?? 3, maxSlopeTan: p.maxSlopeTan || 0, rect: p.rect, hide: !wodPiecewise(p.prefabName), bounds: !wodPiecewise(p.prefabName) ? expandedSiteFootprint(p.prefab, p.rect) : null })) } : null,
       // FOREST1: the woods' archive (the climate's summer one, which names its Trees) and whether this pixel's place is one they hide
       forests: forests ? { archive: climate.natureArchive, hidden: FOREST_HIDDEN_LOCATION_TYPES.has(groundLocation?.mapTableData?.locationType) } : null,
       ecotone: natureBorder,   // ECOTONE1: null unless a neighbour's nature differs
@@ -1222,6 +1226,143 @@ export function createPixelBuild(host) {
         };
       }
     }
+    let frontierSite = null;
+    let frontierSpawners = null;
+    let frontierPopulation = null;
+    if (frontierPicks && frontierAverages) {
+      const stood = [];
+      const stoodAverages = [];
+      for (let i = 0; i < frontierPicks.length; i++) {
+        if (frontierHeld[i]) continue;
+        if (!Number.isFinite(frontierAverages[i])) continue;
+        stood.push(frontierPicks[i]);
+        stoodAverages.push(frontierAverages[i]);
+      }
+      if (stood.length) {
+        const primary = stood[0];
+        frontierSite = {
+          key: `${px},${py}:${primary.prefabName}`,
+          name: primary.prefabName,
+          backend: primary.backend ?? 'prefab',
+          role: primary.role ?? 'wild',
+          tier: primary.tier ?? 'wild',
+          rect: primary.rect,
+          expanded: true,
+        };
+        if (!wodStoodInfo) {
+          wodStoodInfo = {
+            name: primary.prefabName,
+            expanded: true,
+            frontier: true,
+            role: primary.role ?? 'wild',
+            rect: primary.rect,
+          };
+        }
+        const popList = [];
+        for (const sp of stood) {
+          if (Array.isArray(sp.population) && sp.population.length) popList.push(...sp.population);
+        }
+        if (popList.length) frontierPopulation = popList;
+
+        const place = placeWodPicks(stood, stoodAverages);
+        const _roadsNow = terrainGen.roads();
+        const frontierBucket = onFloatingFrame(host.state, ((o) => () => host.state.pixelTranslation(px, py, o))([0, 0, 0]));
+        for (const m of place.models) {
+          const gpu = await getGpuMesh(m.modelId);
+          if (!gpu) continue;
+          const cpu = wodRockUvs(cpuModels.get(m.modelId), m.matrix, m.modelId);
+          const box = transformedAabb(archAabb(m.modelId, cpu.positions), m.matrix);
+          const pickMeta = stood[m.pick];
+          const sx = Math.hypot(m.matrix[0], m.matrix[1], m.matrix[2]);
+          const sy = Math.hypot(m.matrix[4], m.matrix[5], m.matrix[6]);
+          const sz = Math.hypot(m.matrix[8], m.matrix[9], m.matrix[10]);
+          const maxScale = Math.max(sx, sy, sz);
+          const isScaledBoulder = (m.modelId === 60610 || (m.modelId >= 60711 && m.modelId <= 60719)) && maxScale > 2.2;
+          await remapSubMeshes(gpu.subMeshes, texRemap, climateArchive, pipeline, climateBase);
+          const isKit = String(pickMeta?.prefabName ?? '').startsWith('DFF_WOD_');
+          const mcx = (box[0] + box[3]) * 0.5 / 6.4;
+          const mcz = (box[2] + box[5]) * 0.5 / 6.4;
+          const r = pickMeta?.rect;
+          const outsideRect = r && (mcx < r.x || mcx > r.x + r.width || mcz < r.y || mcz > r.y + r.height);
+          if (isKit || (outsideRect && !isScaledBoulder)) {
+            const dy = lowestGroundUnder(samples, box) - box[1];
+            if (Number.isFinite(dy)) { m.matrix[13] += dy; box[1] += dy; box[4] += dy; }
+          }
+          if (!isScaledBoulder && isWodShrub(m.modelId, pickMeta?.name)) {
+            const dy = lowestGroundUnder(samples, box) - box[1];
+            if (Number.isFinite(dy)) { m.matrix[13] += dy; box[1] += dy; box[4] += dy; }
+          }
+          if (boxNearPath(_roadsNow, px, py, box[0] * UNITS_PER_METRE, box[2] * UNITS_PER_METRE, box[3] * UNITS_PER_METRE, box[5] * UNITS_PER_METRE, WOD_PIECE_ROAD_CLEAR)) continue;
+          if (boxNearGate(gateClear, px, py, box[0], box[2], box[3], box[5])) { gateLedger.refused = true; continue; }
+          gateLedger.reach.push(box[0], box[2], box[3], box[5], 0);
+          unionBox(box);
+          const entry = { gpu, local: m.matrix, _box: box, _order: m.modelId };
+          models.push(entry);
+          if (cpu.normals && cpu.uvs) { addStatic(cpu, m.matrix, false, m.normalMatrix); entry._batched = true; }
+          late.add(key, cpu.positions, cpu.indices, m.matrix, { translation: frontierBucket });
+          await breather.breathe();
+        }
+        const snapFrontierBase = (base) => {
+          const r = primary.rect;
+          if (!r || !base) return;
+          const tx = base[0] / 6.4;
+          const tz = base[2] / 6.4;
+          if (tx < r.x || tx > r.x + r.width || tz < r.y || tz > r.y + r.height) {
+            const gy = surfaceHeightAt(samples, Math.max(0, Math.min(TERRAIN_SIZE, base[0])), Math.max(0, Math.min(TERRAIN_SIZE, base[2])));
+            if (Number.isFinite(gy)) base[1] = gy;
+          }
+        };
+        for (const f of place.flats) {
+          snapFrontierBase(f.base);
+          if (pointNearPath(_roadsNow, px, py, f.base[0] * UNITS_PER_METRE, f.base[2] * UNITS_PER_METRE, WOD_PIECE_ROAD_CLEAR)) continue;
+          if (vergeNet && !vergeClear(vergeNet, px, py, f.base[0], f.base[2], WOD_PIECE_ROAD_CLEAR / UNITS_PER_METRE + ((await halfWidthsOf(f.archive))[f.record] ?? 0) * f.scale.x)) continue;
+          if (pointNearGate(gateClear, px, py, f.base[0], f.base[2], WOD_FLAT_GATE_CLEAR_M)) { gateLedger.refused = true; continue; }
+          gateLedger.reach.push(f.base[0], f.base[2], f.base[0], f.base[2], WOD_FLAT_GATE_CLEAR_M);
+          if (f.scale.x === 1 && f.scale.y === 1 && isStandFlat(f.archive, f.record)) pixelStandFlats.push({ archive: f.archive, record: f.record, x: f.base[0], y: f.base[1], z: f.base[2] });
+          else if (f.scale.x === 1 && f.scale.y === 1) addFlat(f.archive, f.record, f.base[0], f.base[1], f.base[2]);
+          else addScaledFlat(f.archive, f.record, f.scale, f.base[0], f.base[1], f.base[2]);
+        }
+        for (const f of place.lights) {
+          snapFrontierBase(f.base);
+          const sz = lightSize(f.record);
+          const pos = wodLightPosition(f.base, f.record, sz, f.scale.y);
+          const light = wodLightProperties(f.record);
+          pixelWodLights.push({
+            x: pos[0], y: pos[1], z: pos[2], range: light.range,
+            color: [light.color[0] * light.intensity, light.color[1] * light.intensity, light.color[2] * light.intensity],
+          });
+          if (isHearthFlat(LIGHTS_ARCHIVE, f.record)) {
+            pixelHearths.push([pos[0], pos[1], pos[2], f.base[1], sz.w * f.scale.x, sz.h * f.scale.y]);
+          }
+        }
+        for (const f of place.animals) {
+          const sound = ANIMAL_SOUND_BY_RECORD[f.record];
+          if (sound != null) pixelAnimals.push({ pos: [f.base[0], f.base[1], f.base[2]], sound });
+        }
+        if (place.spawners.length) {
+          frontierSpawners = [];
+          const oidSeen = new Map();
+          for (const s of place.spawners) {
+            snapFrontierBase(s.base);
+            const t = await getTexture(s.archive);
+            const h = s.record < t.recordCount ? billboardSize(t, s.record).h : 0;
+            const centre = [s.base[0], s.base[1] + (h * s.scaleY) / 2, s.base[2]];
+            const n = oidSeen.get(s.objectID) ?? 0; oidSeen.set(s.objectID, n + 1);
+            frontierSpawners.push({ spawner: new WodSpawner(s), centre, flat: null, restand: false, oid: s.objectID, oidN: n });
+          }
+        }
+        const fSite = [...stood].reverse().find((p) => p.flatten);
+        if (fSite && !wodSite) {
+          const fp = expandedSiteFootprint(fSite.prefab, fSite.rect);
+          wodSite = {
+            xMin: Math.max(0, Math.floor(fp.xMin - 0.5)),
+            xMax: Math.min(128, Math.ceil(fp.xMax + 0.5)),
+            yMin: Math.max(0, Math.floor(fp.yMin - 0.5)),
+            yMax: Math.min(128, Math.ceil(fp.yMax + 0.5)),
+          };
+        }
+      }
+    }
     // ROAD-LOOK (world/road/bridgeModels.js): the bridges this pixel owns, the kernel's - a road or a track over a river wider
     // than a ford - merged with its statics and solid in its bucket through the gate, both freed with the pixel
     const bridgeBucket = onFloatingFrame(host.state, ((o) => () => host.state.pixelTranslation(px, py, o))([0, 0, 0]));
@@ -1703,6 +1844,9 @@ export function createPixelBuild(host) {
       wodLights: pixelWodLights,   // WOD2: the mod's AddLight lights, pixel-local, lit at every hour
       wodSite,     // WOD2: the levelled rect in tile space (grass keeps off it), null on a pixel with no site
       wodPickInfo: wodStoodInfo,
+      frontierSite,
+      frontierSpawners,
+      frontierPopulation,
       rocks: pixelRocks,   // PROF2: its rock fields' standing pieces (pixel-local boxes) - Mining's veins and boulders stand at them
       // VERGE1: the road's question for a gathering node (a herb patch, a vein on the stone, a Motherlode) - its reach,
       // pixel-local - and how many of the wild's flats the verge refused (a probe's count); null without clear roadsides

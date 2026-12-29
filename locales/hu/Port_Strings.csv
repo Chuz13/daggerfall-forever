@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Sűrű
 living.adventurer.intimidated,"{name} óvatosan méreget, leengedi a fegyverét, és hátrál egy lépést."
 living.roadAdv.hireTagDuelRespect,Párbajozó tisztelete: 20% kedvezmény!
 living.roadAdv.optionRecruitDuelRespect,"Fogadd fel, hogy melletted utazzon és harcoljon ({gold} arany/nap - párbajozó tisztelete -20%)."
+features.dffRoadsidePosts.title,Út menti őrhelyek és pihenőállomások
+features.dffRoadsidePosts.note,"Út menti őrtornyokat, fa előőrsöket és pihenőállomásokat helyez el a szárazföldi utak mentén. Az őrök és utazók nem szakítják meg az utazást, hacsak bűntényt nem követsz el vagy nem köröznek a közelben."
+features.dffRoadsidePosts.off,Ki
+features.dffRoadsidePosts.empty,Üres romok
+features.dffRoadsidePosts.populated,Lakosokkal
+frontier.door.barred,A nehéz retesz erősen tart belülről.
+frontier.watch.wanted,Állj! Köröznek ebben a tartományban!

@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Hustě
 living.adventurer.intimidated,"{name} si tě obezřetně změří, skloní zbraň a ustoupí o krok."
 living.roadAdv.hireTagDuelRespect,Úcta duelanta: sleva 20 %!
 living.roadAdv.optionRecruitDuelRespect,Najmout na cesty a do boje po tvém boku ({gold} zl./den - úcta duelanta -20 %).
+features.dffRoadsidePosts.title,Silniční hlásky a zastávky
+features.dffRoadsidePosts.note,"Umísťuje podél pozemních cest silniční strážní věže, dřevěné předsunuté posty a cestovní stanice. Strážní a pocestní neruší cestu, pokud nespácháte zločin nebo nejste poblíž hledáni."
+features.dffRoadsidePosts.off,Vyp.
+features.dffRoadsidePosts.empty,Prázdné ruiny
+features.dffRoadsidePosts.populated,Obydlené
+frontier.door.barred,Těžká závora pevně drží zevnitř.
+frontier.watch.wanted,Stůj! V této provincii jsi hledaný!

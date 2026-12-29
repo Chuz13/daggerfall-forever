@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Tett
 living.adventurer.intimidated,"{name} ser varsomt på deg, senker våpenet og tar et skritt tilbake."
 living.roadAdv.hireTagDuelRespect,Duellantens respekt: 20 % rabatt!
 living.roadAdv.optionRecruitDuelRespect,Lei inn til å reise og kjempe ved din side ({gold}g/dag - duellantens respekt -20 %).
+features.dffRoadsidePosts.title,Veiposter og skysstasjoner
+features.dffRoadsidePosts.note,"Plasserer vakttårn, tømmerutposter og skysstasjoner langs landeveiene. Vakter og reisende avbryter ikke reisen med mindre du begår en forbrytelse eller er ettersøkt i nærheten."
+features.dffRoadsidePosts.off,Av
+features.dffRoadsidePosts.empty,Tomme ruiner
+features.dffRoadsidePosts.populated,Befolket
+frontier.door.barred,Den tunge slåen holder stand innenfra.
+frontier.watch.wanted,Holdt! Du er ettersøkt i denne provinsen!

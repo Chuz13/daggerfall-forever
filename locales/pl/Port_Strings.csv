@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Gęsto
 living.adventurer.intimidated,"{name} spogląda na ciebie ostrożnie, opuszcza broń i cofa się o krok."
 living.roadAdv.hireTagDuelRespect,Szacunek pojedynkowicza: 20% taniej!
 living.roadAdv.optionRecruitDuelRespect,Najmij do wspólnej podróży i walki ({gold} szt. zł./dzień - szacunek pojedynkowicza -20%).
+features.dffRoadsidePosts.title,Przydrożne posterunki i stacje
+features.dffRoadsidePosts.note,"Umieszcza wzdłuż szlaków lądowych wieże strażnicze, drewniane posterunki i stacje podróżne. Strażnicy i wędrowcy nie przerywają podróży, chyba że popełnisz przestępstwo lub jesteś poszukiwany w okolicy."
+features.dffRoadsidePosts.off,Wył.
+features.dffRoadsidePosts.empty,Puste ruiny
+features.dffRoadsidePosts.populated,Obsadzone
+frontier.door.barred,Ciężka zasuwa trzyma mocno od wewnątrz.
+frontier.watch.wanted,Stój! Jesteś poszukiwany w tej prowincji!

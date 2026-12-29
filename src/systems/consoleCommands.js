@@ -7062,6 +7062,13 @@ registerCommand(
 );
 
 registerCommand(
+  'frontier_tp',
+  'Find and teleport beside a Frontier site (scans ±40 px if none loaded): frontier_tp [familyOrId]',
+  'frontier_tp [familyOrId]',
+  async (args = []) => (_wodDebugRt?.tp ? await _wodDebugRt.tp(String(args[0] || '').trim()) : 'Frontier debug runtime unavailable.'),
+);
+
+registerCommand(
   'wod_audit',
   'Audit loaded pixels for WoD expanded site info and hearths',
   'wod_audit',

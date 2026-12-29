@@ -363,7 +363,9 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
   // FIELD BUGS 2026-10-16b INDOOR-WATCH (ENHANCED AI 5's interior half, scenes/interiorNav.js): the room's mesh -
   // `{ chf, world, goal }` - where the host has one (the mode machine's building, makeInteriorFoes); with the Enhanced AI switch
   // on a foe walks the routes (EnhancedEnemyAI), as a dungeon's does. The street's pools hand none: the classic motor.
-  nav = null }) {
+  nav = null,
+  onFrontierAssault = null,
+  onFrontierMurder = null }) {
   const foes = [];        // { mobile, ai, attack, entity, batch, tex, archive, mobileType, dead, _encounter: true }
   const corpseBatches = [];
   // AUDIT 39 / THE FOUR HOSTS RULE: an IN-FLIGHT spawn's feet. spawnFoe
@@ -968,6 +970,11 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     if (_striker) f.ai.makeEnemyHostileToAttacker?.(_striker, playerFeet ?? null);   // wave 36: seeded with where the attack came from
     else f.ai.makeHostileToPlayer?.(undefined, null);   // B5: and no feet of a stranger's seed my foe
     if (!peer) resetAllyTeamOnPlayerAttack(f.ai, f.entity, f.mobileType);
+    if (!peer && f._frontierMeta?.crimeOnAssault && !f._frontierCrimeReported) {
+      f._frontierCrimeReported = true;
+      f.allied = false;
+      onFrontierAssault?.(f);
+    }
   }
 
   /** QUEST-PARTY (2026-09-26, Mac: "Party shares them"): the host's word on a quest shared with the party -
@@ -1262,6 +1269,10 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         say?.(SOUL_TRAP_TEXT.trapSuccess);
       }
       f.dead = true;
+      if (fromPlayer && !peer && f._frontierMeta?.crimeOnAssault && !f._frontierMurderReported) {
+        f._frontierMurderReported = true;
+        onFrontierMurder?.(f);
+      }
       if (fromPlayer && !peer) reportPlayerKill(f.entity, { kind, fx: killFxOf(f) });   // SET2: MY blow killed it (a set's "each kill"); STOREFRONT: and where it falls, before its flat goes
       renownFoeDied(f);   // RENOWN1: whoever struck last - it pays me if a blow of mine is recent
       f.corpse = true;

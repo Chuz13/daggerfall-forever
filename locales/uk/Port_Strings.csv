@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Густо
 living.adventurer.intimidated,"{name} насторожено дивиться на вас, опускає зброю й відступає на крок."
 living.roadAdv.hireTagDuelRespect,Повага дуелянта: знижка 20%!
 living.roadAdv.optionRecruitDuelRespect,Найняти для мандрів і бою поруч із вами ({gold} з./день — повага дуелянта -20%).
+features.dffRoadsidePosts.title,Придорожні застави та станції
+features.dffRoadsidePosts.note,"Розміщує вздовж сухопутних шляхів сторожові вежі, дерев'яні застави та шляхові станції. Вартові й подорожні не переривають подорож, якщо ви не скоїли злочин і не перебуваєте в розшуку поблизу."
+features.dffRoadsidePosts.off,Вимк.
+features.dffRoadsidePosts.empty,Порожні руїни
+features.dffRoadsidePosts.populated,Заселені
+frontier.door.barred,Важкий засув міцно тримає зсередини.
+frontier.watch.wanted,Стій! Тебе розшукують у цій провінції!

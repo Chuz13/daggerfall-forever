@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,많음
 living.adventurer.intimidated,{name}이(가) 경계하는 눈빛으로 당신을 보더니 무기를 내리고 한 걸음 물러섭니다.
 living.roadAdv.hireTagDuelRespect,결투가의 존경: 20% 할인!
 living.roadAdv.optionRecruitDuelRespect,함께 여행하고 싸울 동료로 고용 ({gold}G/일 - 결투가의 존경 -20%).
+features.dffRoadsidePosts.title,가도 초소와 역참
+features.dffRoadsidePosts.note,"육로 곳곳에 감시탑, 목조 전초기지, 역참을 배치합니다. 인근에서 범죄를 저지르거나 수배 중이 아니라면 경비병과 여행자가 여정을 방해하지 않습니다."
+features.dffRoadsidePosts.off,끔
+features.dffRoadsidePosts.empty,빈 폐허
+features.dffRoadsidePosts.populated,주둔 중
+frontier.door.barred,육중한 빗장이 안에서 단단히 걸려 있습니다.
+frontier.watch.wanted,멈춰라! 너는 이 지역의 수배자다!

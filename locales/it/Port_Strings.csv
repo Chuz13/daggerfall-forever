@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Fitto
 living.adventurer.intimidated,"{name} ti osserva con cautela, abbassa l'arma e fa un passo indietro."
 living.roadAdv.hireTagDuelRespect,Rispetto del duellante: 20% di sconto!
 living.roadAdv.optionRecruitDuelRespect,Ingaggia per viaggiare e combattere al tuo fianco ({gold}o/giorno - rispetto del duellante -20%).
+features.dffRoadsidePosts.title,Avamposti stradali e stazioni di posta
+features.dffRoadsidePosts.note,"Colloca torri di guardia, avamposti in legno e stazioni di posta lungo le vie di terra. Guardie e viandanti non interrompono il viaggio, a meno che tu non commetta un crimine o sia ricercato nei paraggi."
+features.dffRoadsidePosts.off,No
+features.dffRoadsidePosts.empty,Rovine deserte
+features.dffRoadsidePosts.populated,Popolati
+frontier.door.barred,Il pesante chiavistello resiste saldo dall'interno.
+frontier.watch.wanted,Alt! Sei ricercato in questa provincia!

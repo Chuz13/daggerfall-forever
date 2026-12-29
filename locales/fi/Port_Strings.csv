@@ -13394,3 +13394,10 @@ features.dffWodExpanded.dense,Tiheä
 living.adventurer.intimidated,"{name} katsoo sinua varovaisesti, laskee aseensa ja astuu taaksepäin."
 living.roadAdv.hireTagDuelRespect,Kaksintaistelijan kunnioitus: 20 % alennus!
 living.roadAdv.optionRecruitDuelRespect,Palkkaa matkustamaan ja taistelemaan rinnallasi ({gold} k/pv - kaksintaistelijan kunnioitus -20 %).
+features.dffRoadsidePosts.title,Tienvarsiasemat ja levähdyspaikat
+features.dffRoadsidePosts.note,"Asettaa maanteiden varsille vartiotornien, hirsisten etuvartioiden ja levähdysasemien kaltaisia paikkoja. Vartijat ja matkalaiset eivät keskeytä matkaa, ellet tee rikosta tai ole lähistöllä etsintäkuulutettu."
+features.dffRoadsidePosts.off,Pois
+features.dffRoadsidePosts.empty,Tyhjät rauniot
+features.dffRoadsidePosts.populated,Asutut
+frontier.door.barred,Raskas salpa pitää lujasti sisäpuolelta.
+frontier.watch.wanted,Seis! Olet etsintäkuulutettu tässä maakunnassa!
