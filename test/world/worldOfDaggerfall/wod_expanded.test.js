@@ -78,6 +78,12 @@ test('all kit-bashed prefabs respect caps, silhouette separation, and safe heart
     for (const m of models) {
       assert.equal(forbidden.has(String(m.name)), false, `${id} uses Pillar 1 model ${m.name}`);
       assert.equal(banned.has(String(m.name)), false, `${id} uses banned model ${m.name}`);
+      assert.notEqual(String(m.name), '41227', `${id} must not use stone brick pillar 41227`);
+    }
+    for (const o of p.obj) {
+      if (o.type === 1) {
+        assert.notEqual(String(o.name), '483.0', `${id} must not emit 483.0 passive rogue/thief spawner`);
+      }
     }
     if (lights.length) {
       for (const l of lights) {
@@ -86,6 +92,8 @@ test('all kit-bashed prefabs respect caps, silhouette separation, and safe heart
       }
     }
   }
+  assert.ok(KIT_PREFABS.DFF_WOD_TimberOutpost_01.obj.some((o) => o.type === 0 && o.name === '154'));
+  assert.ok(KIT_PREFABS.DFF_WOD_TimberOutpost_Hostile.obj.some((o) => o.type === 0 && o.name === '154'));
 });
 
 test('pickExpandedWod is deterministic, !online gated, and rejects carved water / Ghostfence / lava / locations', () => {
