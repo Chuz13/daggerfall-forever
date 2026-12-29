@@ -45,6 +45,8 @@ import {
   isFrontierTraveler,
 } from '../../src/scenes/frontierHost.js';
 import { foeHostile } from '../../src/systems/encounters.js';
+import { getTargets, PLAYER_TARGET } from '../../src/characters/enemy/enemyTargets.js';
+import { canParleyInteract } from '../../src/systems/parley/parleyCore.js';
 import { MOBILE_TYPES } from '../../src/characters/mobile/mobileTypes.js';
 import { FEATURES, checkFeature } from '../../src/systems/features.js';
 import { whereIs } from '../../src/ui/settings/settingsMap.js';
@@ -558,12 +560,13 @@ test('Frontier Pre-Flight: feat:dff-roadside-posts satisfies settings contract u
   assert.equal(loc?.section?.id, 'encounters');
 });
 
-test('Frontier Wave 2+3 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement BFS, primary doors & 4-climate restyleSet audit across all 60 structures (29 RMB + 31 centerpieces)', (t) => {
+test('Frontier Wave 2+3 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement BFS, primary doors & 4-climate restyleSet audit across all 60 structures (28 RMB + 32 centerpieces)', (t) => {
   ensureFrontierStrongholdsRegistered();
   ensureFrontierCenterpiecesRegistered();
-  assert.equal(FRONTIER_STRONGHOLD_CATALOG.length, 29, 'expected 29 audited Wave 2 RMB strongholds');
-  assert.equal(FRONTIER_CENTERPIECE_CATALOG.length, 31, 'expected 31 audited Wave 3 centerpieces');
+  assert.equal(FRONTIER_STRONGHOLD_CATALOG.length, 28, 'expected 28 audited Wave 2 RMB strongholds (RUINAA05 removed)');
+  assert.equal(FRONTIER_CENTERPIECE_CATALOG.length, 32, 'expected 32 audited Wave 3 centerpieces');
   assert.equal(FRONTIER_STRONGHOLD_DESCRIPTORS.length, 60, 'expected 60 combined Wave 2+3 structures');
+  assert.equal(FRONTIER_STRONGHOLD_CATALOG.some((d) => d.id === 'RUINAA05'), false, 'RUINAA05 must be excluded (sparse low hatch after #41214 strip)');
 
   const byFamily = { CAST: 0, RUIN: 0, PALA: 0, MAGE: 0, DARK: 0, KNIGHT: 0, MANR: 0 };
   for (const d of FRONTIER_STRONGHOLD_DESCRIPTORS) {
@@ -589,7 +592,7 @@ test('Frontier Wave 2+3 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement
       assert.ok(buildFrontierInteriorRoster(d, 42).length >= minFoes);
     }
   }
-  assert.deepEqual(byFamily, { CAST: 14, RUIN: 11, PALA: 4, MAGE: 6, DARK: 3, KNIGHT: 12, MANR: 10 });
+  assert.deepEqual(byFamily, { CAST: 14, RUIN: 10, PALA: 4, MAGE: 7, DARK: 3, KNIGHT: 12, MANR: 10 });
 
   const arch3dPath = resolveArenaFile('ARCH3D.BSA');
   const blocksPath = resolveArenaFile('BLOCKS.BSA');
@@ -640,6 +643,7 @@ test('Frontier Wave 2+3 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement
   /** @type {Map<string, string>} */
   const geomHashes = new Map();
   const multiElevExpected = new Set(['CASTAA33', 'CASTAA27', 'PALAAA00', 'PALAAA01', 'PALAAA02']);
+  let tallMageTowers = 0;
 
   for (const desc of FRONTIER_STRONGHOLD_DESCRIPTORS) {
     const dfBlock = blocks.getBlockByName(desc.blockName);
@@ -658,6 +662,34 @@ test('Frontier Wave 2+3 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement
       : buildFrontierRmbData(dfBlock, getCpuMesh, 1337, desc);
     assert.ok(data.models.length > 0, `${desc.id} emitted 0 models`);
     assert.ok(data.lights.length <= FRONTIER_RMB_MAX_LIGHTS, `${desc.id} lights=${data.lights.length} > ${FRONTIER_RMB_MAX_LIGHTS}`);
+
+    // Curated silhouette checks: tall MAGE towers & true multi-story MANR manors
+    const heightM = data.bounds.maxY - data.bounds.minY;
+    if (desc.family === 'MAGE' && heightM >= 12.5) tallMageTowers++;
+    if (desc.family === 'MANR') {
+      const spanX = data.bounds.maxX - data.bounds.minX;
+      const spanZ = data.bounds.maxZ - data.bounds.minZ;
+      let hiMinX = Infinity, hiMaxX = -Infinity, hiMinZ = Infinity, hiMaxZ = -Infinity;
+      for (const m of data.models) {
+        const p = m.cpu.positions;
+        const M = m.matrix;
+        for (let k = 0; k < p.length; k += 3) {
+          const x = M[0] * p[k] + M[4] * p[k + 1] + M[8] * p[k + 2] + M[12];
+          const y = M[1] * p[k] + M[5] * p[k + 1] + M[9] * p[k + 2] + M[13];
+          const z = M[2] * p[k] + M[6] * p[k + 1] + M[10] * p[k + 2] + M[14];
+          if (y >= 5.5 && y <= 7.0) {
+            if (x < hiMinX) hiMinX = x;
+            if (x > hiMaxX) hiMaxX = x;
+            if (z < hiMinZ) hiMinZ = z;
+            if (z > hiMaxZ) hiMaxZ = z;
+          }
+        }
+      }
+      assert.ok(
+        Number.isFinite(hiMinX) && (hiMaxX - hiMinX) >= spanX * 0.55 && (hiMaxZ - hiMinZ) >= spanZ * 0.55,
+        `${desc.id} MANR centerpiece must be true multi-story (full footprint at y=5.5..7.0m)`,
+      );
+    }
 
     // Combined Wave 2 + Wave 3 geometry-hash duplicate detection (catches CARN vs CAST & duplicate buildings)
     const sig = data.models
@@ -737,6 +769,7 @@ test('Frontier Wave 2+3 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement
       assert.equal(commanders, 1, `${desc.id} must have exactly 1 Commander`);
     }
   }
+  assert.ok(tallMageTowers >= 4, `expected >= 4 tall MAGE towers (H >= 12.5m), got ${tallMageTowers}`);
 });
 
 test('Frontier Wave 2 Pre-Flight: frontierHost staged wake, Layer 1 surfaceHit seam, doors, canonical strongbox loot & reset', async () => {
@@ -823,10 +856,39 @@ test('Frontier Wave 2 Pre-Flight: frontierHost staged wake, Layer 1 surfaceHit s
   assert.equal(spawned.length, 3);
   assert.equal(spawned[2].opts.eliteFoe, true, 'Stronghold Commander must spawn as eliteFoe');
 
-  // Primary door enters synthetic interior with valid Blueprint v1
+  // Primary door enters synthetic interior with valid Blueprint v1 AND finite exit coords (no NaN AudioParam crash)
   assert.equal(host.tryActivate('frontierDoor:1220,820:CASTAA33:primary'), true);
   assert.ok(entered?.site && entered?.opts?.bp);
   assert.equal(validateMiniDungeonBlueprint(entered.opts.bp).ok, true);
+  assert.equal(entered.site.isFrontier, true);
+  assert.equal(Number.isFinite(entered.site.px), true);
+  assert.equal(Number.isFinite(entered.site.py), true);
+  assert.equal(Number.isFinite(entered.site.lx), true);
+  assert.equal(Number.isFinite(entered.site.ly), true);
+  assert.equal(Number.isFinite(entered.site.lz), true);
+  assert.equal(Number.isFinite(entered.site.yaw), true);
+  assert.equal(Array.isArray(entered.site.exitWorldPos) && entered.site.exitWorldPos.length === 3 && entered.site.exitWorldPos.every(Number.isFinite), true);
+
+  // Zero garrison infighting: all spawned stronghold foes share identical campId across mixed teams
+  const expectedCamp = 'frontier:1220,820:CASTAA33';
+  for (const f of spawned) {
+    assert.equal(f.campId, expectedCamp);
+    assert.equal(f.entity.campId, expectedCamp);
+  }
+  const fA = {
+    dead: false,
+    campId: spawned[0].campId,
+    ai: { feet: new Float32Array([300, 10, 314]), isHostile: true, yaw: 0, collider: { raycast: () => null } },
+    entity: { campId: spawned[0].entity.campId, team: 'Criminals', mobileTeam: 'Criminals' },
+  };
+  const fB = {
+    dead: false,
+    campId: spawned[1].campId,
+    ai: { feet: new Float32Array([302, 10, 314]), isHostile: true, yaw: 0, collider: { raycast: () => null } },
+    entity: { campId: spawned[1].entity.campId, team: 'Undead', mobileTeam: 'Undead' },
+  };
+  const pickAB = getTargets(fA, [fB], [320, 10, 314], { infighting: true });
+  assert.notEqual(pickAB.target, fB, 'stronghold garrison campmates must never target each other');
 
   // Barred door plays rattle + shows barred message
   assert.equal(host.tryActivate('frontierDoor:1220,820:CASTAA33:barred:0'), true);
@@ -886,11 +948,99 @@ test('Frontier Wave 3 Pre-Flight: Waystation Traveler peddler trade interaction 
   assert.equal(isFrontierTraveler(watchman), false);
   assert.equal(isFrontierTraveler(hostileTraveler), false);
 
-  assert.equal(host.interactPeacefulFoe(watchman, { distance: 2 }), false);
+  // Non-traveler peaceful Frontier post NPCs consume click (never fall through to Parley)
+  assert.equal(host.interactPeacefulFoe(watchman, { distance: 2 }), true);
+  // Frontier roadside post NPCs are never eligible for Parley as "pacified enemies"
+  const fullWatch = {
+    dead: false,
+    allied: true,
+    _frontierMeta: { isTraveler: false, role: 'watchman' },
+    ai: { isHostile: false, feet: new Float32Array([10, 0, 10]) },
+    entity: { team: 'PlayerAlly', mobileTeam: 'PlayerAlly', pacifyImmune: true },
+  };
+  const fullTrav = {
+    dead: false,
+    allied: true,
+    _frontierMeta: { isTraveler: true, role: 'traveler' },
+    ai: { isHostile: false, feet: new Float32Array([12, 0, 10]) },
+    entity: { team: 'PlayerAlly', mobileTeam: 'PlayerAlly', pacifyImmune: true },
+  };
+  assert.equal(canParleyInteract(fullWatch), false, 'Watchman must not be parley-eligible');
+  assert.equal(canParleyInteract(fullTrav), false, 'Traveler must not be parley-eligible');
+
   let tooFarMsg = null;
   assert.equal(host.interactPeacefulFoe(traveler, { distance: 20, midScreen: (m) => { tooFarMsg = m; } }), true, 'too-far click is consumed cleanly');
   assert.ok(tooFarMsg, 'out-of-range traveler click notifies midScreen');
   assert.equal(talked, null, 'out-of-range click must not open merchant dialog');
   assert.equal(host.interactPeacefulFoe(traveler, { distance: 2 }), true);
   assert.equal(talked, traveler);
+});
+
+test('Frontier Roadside Post Wanted Alert: Watchman shares campId with Traveler and immediately targets player', async () => {
+  const built = new Map([
+    [
+      '100,200',
+      {
+        px: 100,
+        py: 200,
+        centerHeight: 10,
+        frontierSite: { key: '100,200:DFF_WOD_Waystation_01', name: 'DFF_WOD_Waystation_01', rect: { x: 40, y: 40, width: 4, height: 4 } },
+        frontierPopulation: [
+          { mobileType: 136, localX: 10, localY: 0, localZ: 10, yawRad: 0, gender: 'male', crimeOnAssault: true, wantedRangeM: 25, role: 'watchman', isTraveler: false },
+          { mobileType: 129, localX: 12, localY: 0, localZ: 10, yawRad: 0, gender: 'female', crimeOnAssault: true, wantedRangeM: 25, role: 'traveler', isTraveler: true },
+        ],
+      },
+    ],
+  ]);
+  const spawned = [];
+  const host = createFrontierHost({
+    built: () => built,
+    pixelTranslation: () => [0, 0, 0],
+    heightAt: () => 10,
+    isPlayerWantedInRegion: () => true,
+    spawnFoe: async (mobileType, pos) => {
+      const f = {
+        mobileType,
+        dead: false,
+        allied: true,
+        ai: {
+          feet: new Float32Array(pos),
+          isHostile: false,
+          target: null,
+          detected: false,
+          inSight: false,
+          yaw: 0,
+          collider: { raycast: () => null },
+          makeEnemyHostileToAttacker(attacker) {
+            this.target = attacker;
+            if (attacker?.isPlayer) this.isHostile = true;
+          },
+        },
+        entity: { team: 'PlayerAlly', mobileTeam: 'PlayerAlly' },
+      };
+      spawned.push(f);
+      return f;
+    },
+  });
+
+  host.tick([266, 10, 266], false);
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.equal(spawned.length, 2);
+  const [watch, trav] = spawned;
+  assert.equal(watch.campId, 'frontier-post:100,200:DFF_WOD_Waystation_01');
+  assert.equal(trav.campId, watch.campId, 'Watchman and Traveler must share post campId');
+  assert.equal(watch.entity.pacifyImmune, true);
+  assert.equal(trav.entity.pacifyImmune, true);
+
+  // Trigger wanted alert within 25m
+  host.tick([266, 10, 268], false);
+  assert.equal(watch.allied, false);
+  assert.equal(watch.entity.team, 'CityWatch');
+  assert.equal(watch.ai.isHostile, true);
+  assert.equal(watch.ai.target, PLAYER_TARGET, 'alerted Watchman must immediately target PLAYER_TARGET');
+  assert.equal(trav.allied, true, 'Traveler remains peaceful');
+
+  const picked = getTargets(watch, [trav], [266, 10, 268], { infighting: true });
+  assert.equal(picked.target, PLAYER_TARGET, 'alerted Watchman must target player, never post Traveler');
 });

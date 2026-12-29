@@ -37,7 +37,7 @@ import { redMountainLavaIn } from '../world/tamriel/redMountain.js';
  * }} deps
  */
 export function createWodDebugRuntime(deps) {
-  const maxRadius = Number.isFinite(deps.maxRadius) ? Math.max(0, deps.maxRadius) : 40;
+  const maxRadius = Number.isFinite(deps.maxRadius) ? Math.max(0, deps.maxRadius) : 60;
   const maxTeleports = Number.isFinite(deps.maxTeleports) ? Math.max(1, deps.maxTeleports) : 5;
 
   const getMode = () => deps.wodExpandedMode?.() ?? (deps.wodExpanded() ? 'standard' : 'off');
@@ -202,6 +202,10 @@ export function createWodDebugRuntime(deps) {
         }
       }
       if (best) {
+        if ((best._stride ?? 1) > 1 && deps.tele2pixel) {
+          const ok = await deps.tele2pixel(best.px, best.py);
+          if (ok) best = deps.built().get(`${best.px},${best.py}`) ?? best;
+        }
         const w = placeInFront(best);
         return `Teleported to ${w.name} (${w.expanded ? 'expanded' : 'stock'}) at pixel ${best.px},${best.py}.`;
       }
@@ -243,7 +247,9 @@ export function createWodDebugRuntime(deps) {
         }
       }
 
-      return `No WoD/Frontier site matching "${query || '*'}" found within ±${maxRadius} pixels of (${here.x},${here.y}) (mode=${mode}, roadside=${getRoadsideMode()}).`;
+      const hereTile = deps.readTile ? deps.readTile(here.x, here.y) : null;
+      const oceanHint = hereTile?.climateIndex === 223 ? ' (current pixel is ocean)' : '';
+      return `No WoD/Frontier site matching "${query || '*'}" found within ±${maxRadius} pixels of (${here.x},${here.y}) (mode=${mode}, roadside=${getRoadsideMode()})${oceanHint}.`;
     },
   };
 }

@@ -113,6 +113,7 @@ function mix32(n) {
  * - PALABA03.RMB, PALAGA03.RMB: #409 has no ground-level door (only upper door at y=4.40m >= 3.5m).
  * - PALABA00.RMB, PALAGA00.RMB: exact single-model #507 geometry duplicates of PALAAA00.RMB.
  * - PALAGA02.RMB: exact geometry duplicate of PALABA02.RMB (#408).
+ * - RUINAA05.RMB: after stripping blacklisted #41214, only a 1.6m hatch + small boulders remain (virtually invisible).
  */
 const RAW_STRONGHOLDS = Object.freeze([
   // 14 CAST* keeps (restyleSet 22 / 24)
@@ -130,9 +131,8 @@ const RAW_STRONGHOLDS = Object.freeze([
   { id: 'CASTAA30', family: 'CAST', name: 'Garrison Keep', restyleSet: 24, spanX: 45.72, spanZ: 46.53, width: 9, height: 9, centerOffset: [51.7, -0.02, 67.56] },
   { id: 'CASTAA31', family: 'CAST', name: 'Frontier Fortress', restyleSet: 22, spanX: 41.81, spanZ: 54.77, width: 8, height: 10, centerOffset: [52.54, -0.02, 63.38] },
   { id: 'CASTAA33', family: 'CAST', name: 'Rampart Stronghold', restyleSet: 24, spanX: 53.66, spanZ: 39.04, width: 10, height: 8, centerOffset: [42.83, -0.02, 24.73] },
-  // 11 RUIN* strongholds (restyleSet 23 / 25)
+  // 10 RUIN* strongholds (restyleSet 23 / 25; RUINAA05 dropped — empty/sparse low hatch after #41214 strip)
   { id: 'RUINAA00', family: 'RUIN', name: 'Shattered Hold', restyleSet: 23, spanX: 43.27, spanZ: 47.39, width: 8, height: 9, centerOffset: [53.94, -0.02, 47.97] },
-  { id: 'RUINAA05', family: 'RUIN', name: 'Fallen Outpost', restyleSet: 25, spanX: 30.65, spanZ: 29.66, width: 6, height: 6, centerOffset: [47.94, -0.02, 73.82] },
   { id: 'RUINAA07', family: 'RUIN', name: 'Broken Watch', restyleSet: 23, spanX: 48.64, spanZ: 27.37, width: 9, height: 6, centerOffset: [59.42, -0.02, 71.46] },
   { id: 'RUINAA14', family: 'RUIN', name: 'Crumbling Keep', restyleSet: 25, spanX: 22.67, spanZ: 40.17, width: 5, height: 8, centerOffset: [17.39, -0.02, 35.01] },
   { id: 'RUINAA15', family: 'RUIN', name: 'Barrow Ruin', restyleSet: 23, spanX: 25.08, spanZ: 41.89, width: 5, height: 8, centerOffset: [73.84, -0.02, 44.36] },

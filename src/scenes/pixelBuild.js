@@ -1292,7 +1292,34 @@ export function createPixelBuild(host) {
           const yawRad = Number.isFinite(primary.yawRad) ? primary.yawRad : 0;
           const originX = (primary.rect.x + primary.rect.width * 0.5) * 6.4;
           const originZ = (primary.rect.y + primary.rect.height * 0.5) * 6.4;
-          const baseY = stoodAverages[0] * worldHeight;
+          let baseY = stoodAverages[0] * worldHeight;
+          const probeMatrix = trs(originX, baseY, originZ, 0, yawRad * (180 / Math.PI), 0);
+          let wMinX = Infinity, wMaxX = -Infinity, wMinZ = Infinity, wMaxZ = -Infinity;
+          for (const pm of rmb.models) {
+            const cpu = cpuModels.get(pm.modelIdNum);
+            if (!cpu?.positions) continue;
+            const b = transformedAabb(archAabb(pm.modelIdNum, cpu.positions), multiply(probeMatrix, pm.matrix));
+            if (b[0] < wMinX) wMinX = b[0];
+            if (b[3] > wMaxX) wMaxX = b[3];
+            if (b[2] < wMinZ) wMinZ = b[2];
+            if (b[5] > wMaxZ) wMaxZ = b[5];
+          }
+          if (Number.isFinite(wMinX) && Number.isFinite(wMaxX) && Number.isFinite(wMinZ) && Number.isFinite(wMaxZ)) {
+            const minGround = lowestGroundUnder(samples, [
+              Math.max(0, wMinX),
+              baseY,
+              Math.max(0, wMinZ),
+              Math.min(TERRAIN_SIZE, wMaxX),
+              baseY + 1,
+              Math.min(TERRAIN_SIZE, wMaxZ),
+            ]);
+            if (Number.isFinite(minGround) && minGround < baseY) {
+              baseY = Math.max(baseY - 1.5, minGround);
+            }
+          }
+          if (isCenterpiece) {
+            baseY -= 0.10;
+          }
           const shMatrix = trs(originX, baseY, originZ, 0, yawRad * (180 / Math.PI), 0);
           const xformPt = (pt) => [
             shMatrix[0] * pt[0] + shMatrix[4] * pt[1] + shMatrix[8] * pt[2] + shMatrix[12],
@@ -1346,6 +1373,13 @@ export function createPixelBuild(host) {
           }
           // Render physical exterior strongbox (3D chest 41811, fallback 216:0 flat)
           const sbPos = xformPt(rmb.strongbox.pos);
+          const sbGroundY = surfaceHeightAt(
+            samples,
+            Math.max(0, Math.min(TERRAIN_SIZE, sbPos[0])),
+            Math.max(0, Math.min(TERRAIN_SIZE, sbPos[2])),
+            1,
+          );
+          if (Number.isFinite(sbGroundY)) sbPos[1] = sbGroundY;
           const sbYaw = (rmb.strongbox.yaw || 0) + yawRad;
           const sbGpu = await getGpuMesh(41811, () => breather.breathe());
           const sbCpu = sbGpu ? cpuModels.get(41811) : null;
@@ -1376,6 +1410,8 @@ export function createPixelBuild(host) {
           const siteKey = `${px},${py}:${structId}`;
           frontierStronghold = {
             siteKey,
+            px,
+            py,
             id: structId,
             backend: primary.backend,
             blockName: primary.blockName,

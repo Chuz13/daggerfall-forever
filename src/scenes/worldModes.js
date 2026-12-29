@@ -9558,33 +9558,56 @@ let _lastInteriorNecroAlertMs = 0;
     if (!landing && leavingMiniDungeon?.site) {
       const s = leavingMiniDungeon.site;
       const safeExit = host.miniDungeonsHost?.computeSafeExitLanding?.(s.id, baseCollider());
-      if (safeExit?.pos) {
+      if (safeExit?.pos && safeExit.pos.every(Number.isFinite)) {
         landing = safeExit.pos;
         mdOutYaw = safeExit.yaw;
-      } else {
+      } else if (Number.isFinite(s.px) && Number.isFinite(s.py) && Number.isFinite(s.lx) && Number.isFinite(s.lz)) {
         const outYaw = Number.isFinite(s.yaw) ? s.yaw : 0;
-        const ent = getMiniLocationBlueprint(leavingMiniDungeon.typeId)?.exterior?.entrance;
-        const dist = ent?.modelId === 43600 ? 2.8 : 4.6;
         const tVec = leavingMdDoor?.pixelTranslation ?? host.miniDungeonsHost?.pixelTranslation?.(s.px, s.py);
-        if (tVec) {
-          const dx = Number(ent?.dx) || 0;
-          const dz = Number(ent?.dz) || 0;
-          const cosY = Math.cos(outYaw);
-          const sinY = Math.sin(outYaw);
-          const wx = tVec[0] + s.lx + dx * cosY + dz * sinY + Math.sin(outYaw) * dist;
-          const wz = tVec[2] + s.lz - dx * sinY + dz * cosY + Math.cos(outYaw) * dist;
+        if (tVec && tVec.length >= 3 && Number.isFinite(tVec[0]) && Number.isFinite(tVec[1]) && Number.isFinite(tVec[2])) {
+          let wx;
+          let wz;
+          if (s.isFrontier) {
+            wx = tVec[0] + s.lx;
+            wz = tVec[2] + s.lz;
+          } else {
+            const ent = getMiniLocationBlueprint(leavingMiniDungeon.typeId)?.exterior?.entrance;
+            const dist = ent?.modelId === 43600 ? 2.8 : 4.6;
+            const dx = Number(ent?.dx) || 0;
+            const dz = Number(ent?.dz) || 0;
+            const cosY = Math.cos(outYaw);
+            const sinY = Math.sin(outYaw);
+            wx = tVec[0] + s.lx + dx * cosY + dz * sinY + Math.sin(outYaw) * dist;
+            wz = tVec[2] + s.lz - dx * sinY + dz * cosY + Math.cos(outYaw) * dist;
+          }
           const gy = baseCollider().heightAt(wx, wz);
-          const wy = Number.isFinite(gy) ? gy + 1.0 : tVec[1] + (s.ly || 0) + 1.0;
-          landing = [wx, wy, wz];
-          mdOutYaw = outYaw;
+          const wy = Number.isFinite(gy) ? gy + 1.0 : tVec[1] + (Number.isFinite(s.ly) ? s.ly : 0) + 1.0;
+          if (Number.isFinite(wx) && Number.isFinite(wy) && Number.isFinite(wz)) {
+            landing = [wx, wy, wz];
+            mdOutYaw = outYaw;
+          }
         }
       }
+      if (!landing && Array.isArray(s.exitWorldPos) && s.exitWorldPos.length >= 3 && s.exitWorldPos.every(Number.isFinite)) {
+        const wx = s.exitWorldPos[0];
+        const wz = s.exitWorldPos[2];
+        const gy = baseCollider().heightAt(wx, wz);
+        const wy = Number.isFinite(gy) ? gy + 1.0 : s.exitWorldPos[1] + 0.5;
+        landing = [wx, wy, wz];
+        mdOutYaw = Number.isFinite(s.yaw) ? s.yaw : 0;
+      }
     }
-    if (!landing) {
-      landing = exteriorLanding(
+    if (!landing || !Array.isArray(landing) || landing.length < 3 || !landing.every(Number.isFinite)) {
+      const sib = exteriorLanding(
         [player.pos[0], player.pos[1] + 1.8 * 0.65, player.pos[2]],
         exitReturn.siblings.map((e) => e.door));
-      if (!landing) { console.error('unstuck: no exterior landing (empty sibling doors)'); return false; }
+      if (sib && sib.every(Number.isFinite)) landing = sib;
+      else if (Array.isArray(leavingMiniDungeon?.site?.exitWorldPos) && leavingMiniDungeon.site.exitWorldPos.every(Number.isFinite)) {
+        landing = [...leavingMiniDungeon.site.exitWorldPos];
+      } else {
+        console.error('unstuck: no valid finite exterior landing');
+        return false;
+      }
     }
     // P1: CacheScene (:860) - BEFORE the teardown, while the shelves
     // and the action objects are still alive to be read.
@@ -15140,6 +15163,12 @@ let _lastInteriorNecroAlertMs = 0;
     async enterMiniDungeon(site, opts = {}) {
       if (mode === 'dungeon') this.forceExitToExterior({ cacheScene: false });
       else if (mode === 'interior') exitInteriorNow();
+      if (site && Array.isArray(opts.worldPos) && opts.worldPos.length >= 3 && opts.worldPos.every(Number.isFinite)) {
+        site.exitWorldPos = [opts.worldPos[0], opts.worldPos[1], opts.worldPos[2]];
+      }
+      if (site && Number.isFinite(opts.yaw)) {
+        site.yaw = opts.yaw;
+      }
       const bp = opts.bp ?? getMiniLocationBlueprint(site?.typeId);
       const e = createMiniDungeonInteriorEntry(site, bp, {
         hatchWorldPos: opts.worldPos ?? host.miniDungeonsHost?.siteCenterWorld?.(site) ?? [...player.pos],

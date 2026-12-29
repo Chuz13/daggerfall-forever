@@ -24,7 +24,7 @@ import {
 } from './frontierRmb.js';
 
 export const FRONTIER_CENTERPIECE_MAX_SPAN_M = 40;
-export const FRONTIER_CENTERPIECE_SKIRT_TILES = 4;
+export const FRONTIER_CENTERPIECE_SKIRT_TILES = 5;
 
 /** Urban wall-sign plaque model IDs stripped from single-building centerpieces. */
 export const FRONTIER_CENTERPIECE_SIGN_MODELS = Object.freeze(new Set([
@@ -99,20 +99,21 @@ function selectSpreadLights(lights, cap) {
 }
 
 /**
- * Curated ARENA2-audited Wave 3 single-building centerpiece allowlist (31 entries):
- * - 6 MAGE towers/halls (bt=11, restyleSet 37, verified 4-climate 37/137/337/437)
+ * Curated ARENA2-audited Wave 3 single-building centerpiece allowlist (32 entries):
+ * - 7 MAGE towers & arcane halls (5 tall towers/spires + 2 guild halls, restyleSet 37, verified 4-climate 37/137/337/437)
  * - 3 DARK cult sanctums (restyleSet 40, verified 4-climate 40/140/340/440)
  * - 12 KNIGHT order chapterhouses (9 order halls + 3 towers, restyleSet 63, verified 4-climate 63/163/363/463)
- * - 10 MANR haunted multi-story manors (restyleSet 19, verified 4-climate 19/119/319/419; excludes MANRGM00#10 & MANRBM00#10)
+ * - 10 MANR true multi-story (2-3 story) haunted manors (restyleSet 19, verified 4-climate 19/119/319/419; excludes MANRGM00#10 & MANRBM00#10)
  */
 const RAW_CENTERPIECES = Object.freeze([
-  // 6 MAGE* towers & arcane halls (restyleSet 37)
+  // 7 MAGE* towers & arcane halls (restyleSet 37; CASTAA22#1 dropped — compact 10 < 12 L0 spots)
   { id: 'MAGEAA00#0', blockName: 'MAGEAA00.RMB', subRecordIndex: 0, family: 'MAGE', name: 'Arcane Spire', restyleSet: 37, interiorType: 'mage_tower', spanX: 19.6, spanZ: 26.0, width: 5, height: 6 },
-  { id: 'MAGEAA01#0', blockName: 'MAGEAA01.RMB', subRecordIndex: 0, family: 'MAGE', name: 'Mage Conclave Hall', restyleSet: 37, interiorType: 'mage_tower', spanX: 38.4, spanZ: 19.2, width: 7, height: 4 },
-  { id: 'MAGEAA08#0', blockName: 'MAGEAA08.RMB', subRecordIndex: 0, family: 'MAGE', name: 'Thaumaturge Hall', restyleSet: 37, interiorType: 'mage_tower', spanX: 38.4, spanZ: 19.2, width: 7, height: 4 },
-  { id: 'MAGEAA11#0', blockName: 'MAGEAA11.RMB', subRecordIndex: 0, family: 'MAGE', name: 'Mystic Observatory', restyleSet: 37, interiorType: 'mage_tower', spanX: 38.4, spanZ: 19.2, width: 7, height: 4 },
-  { id: 'MAGEAA02#0', blockName: 'MAGEAA02.RMB', subRecordIndex: 0, family: 'MAGE', name: 'Sorcerer Keep', restyleSet: 37, interiorType: 'mage_tower', spanX: 32.8, spanZ: 25.6, width: 7, height: 5 },
+  { id: 'MAGEAA02#9', blockName: 'MAGEAA02.RMB', subRecordIndex: 9, family: 'MAGE', name: 'Wizard Watchtower', restyleSet: 37, interiorType: 'mage_tower', spanX: 16.0, spanZ: 16.0, width: 4, height: 4 },
   { id: 'MAGEAA14#0', blockName: 'MAGEAA14.RMB', subRecordIndex: 0, family: 'MAGE', name: 'High Wizard Tower', restyleSet: 37, interiorType: 'mage_tower', spanX: 32.8, spanZ: 25.6, width: 7, height: 5 },
+  { id: 'CASTAA25#0', blockName: 'CASTAA25.RMB', subRecordIndex: 0, family: 'MAGE', name: 'Stone Arcanum Tower', restyleSet: 37, interiorType: 'mage_tower', spanX: 12.8, spanZ: 12.8, width: 3, height: 3 },
+  { id: 'PAWNAL00#14', blockName: 'PAWNAL00.RMB', subRecordIndex: 14, family: 'MAGE', name: 'Spire of Conjuration', restyleSet: 37, interiorType: 'mage_tower', spanX: 13.2, spanZ: 18.0, width: 4, height: 4 },
+  { id: 'MAGEAA02#0', blockName: 'MAGEAA02.RMB', subRecordIndex: 0, family: 'MAGE', name: 'Sorcerer Keep', restyleSet: 37, interiorType: 'mage_tower', spanX: 32.8, spanZ: 25.6, width: 7, height: 5 },
+  { id: 'MAGEAA01#0', blockName: 'MAGEAA01.RMB', subRecordIndex: 0, family: 'MAGE', name: 'Mage Conclave Hall', restyleSet: 37, interiorType: 'mage_tower', spanX: 38.4, spanZ: 19.2, width: 7, height: 4 },
 
   // 3 DARK* cult sanctums (restyleSet 40)
   { id: 'DARKAA00#1', blockName: 'DARKAA00.RMB', subRecordIndex: 1, family: 'DARK', name: 'Nightblade Sanctum', restyleSet: 40, interiorType: 'dark_sanctum', spanX: 25.6, spanZ: 16.4, width: 5, height: 4 },
@@ -133,17 +134,17 @@ const RAW_CENTERPIECES = Object.freeze([
   { id: 'KRAVAL01#18', blockName: 'KRAVAL01.RMB', subRecordIndex: 18, family: 'KNIGHT', name: 'Raven Watch Hall', restyleSet: 63, interiorType: 'knight_hall', spanX: 25.75, spanZ: 19.2, width: 6, height: 4 },
   { id: 'KWHEAL00#1', blockName: 'KWHEAL00.RMB', subRecordIndex: 1, family: 'KNIGHT', name: 'Wheel Garrison Hall', restyleSet: 63, interiorType: 'knight_hall', spanX: 19.2, spanZ: 19.2, width: 4, height: 4 },
 
-  // 10 MANR* haunted multi-story manors (restyleSet 19; excludes MANRGM00#10 & MANRBM00#10)
+  // 10 MANR* true multi-story (2-3 story) haunted manors (restyleSet 19; excludes MANRGM00#10 & MANRBM00#10)
   { id: 'MANRAM01#12', blockName: 'MANRAM01.RMB', subRecordIndex: 12, family: 'MANR', name: 'Blighted Grand Manor', restyleSet: 19, interiorType: 'haunted_manor', spanX: 27.6, spanZ: 20.0, width: 6, height: 5 },
-  { id: 'MANRAM01#4', blockName: 'MANRAM01.RMB', subRecordIndex: 4, family: 'MANR', name: 'Haunted Estate', restyleSet: 19, interiorType: 'haunted_manor', spanX: 20.0, spanZ: 23.2, width: 5, height: 5 },
   { id: 'MANRAL01#6', blockName: 'MANRAL01.RMB', subRecordIndex: 6, family: 'MANR', name: 'Blackwood Manor', restyleSet: 19, interiorType: 'haunted_manor', spanX: 16.0, spanZ: 16.0, width: 4, height: 4 },
-  { id: 'MANRAL00#16', blockName: 'MANRAL00.RMB', subRecordIndex: 16, family: 'MANR', name: 'Gloamhold Manor', restyleSet: 19, interiorType: 'haunted_manor', spanX: 16.8, spanZ: 24.8, width: 4, height: 5 },
-  { id: 'MANRAM01#11', blockName: 'MANRAM01.RMB', subRecordIndex: 11, family: 'MANR', name: 'Forsaken Villa', restyleSet: 19, interiorType: 'haunted_manor', spanX: 16.8, spanZ: 24.8, width: 4, height: 5 },
-  { id: 'MANRAM01#5', blockName: 'MANRAM01.RMB', subRecordIndex: 5, family: 'MANR', name: 'Ravenhurst Manor', restyleSet: 19, interiorType: 'haunted_manor', spanX: 16.8, spanZ: 21.6, width: 4, height: 5 },
   { id: 'MANRAM02#7', blockName: 'MANRAM02.RMB', subRecordIndex: 7, family: 'MANR', name: 'Shadowmere House', restyleSet: 19, interiorType: 'haunted_manor', spanX: 12.8, spanZ: 16.0, width: 3, height: 4 },
-  { id: 'MANRAM01#6', blockName: 'MANRAM01.RMB', subRecordIndex: 6, family: 'MANR', name: 'Duskfall Manor', restyleSet: 19, interiorType: 'haunted_manor', spanX: 13.6, spanZ: 24.8, width: 4, height: 5 },
-  { id: 'MANRAL00#0', blockName: 'MANRAL00.RMB', subRecordIndex: 0, family: 'MANR', name: 'Wraithwood Estate', restyleSet: 19, interiorType: 'haunted_manor', spanX: 13.6, spanZ: 23.2, width: 4, height: 5 },
-  { id: 'MANRAL00#2', blockName: 'MANRAL00.RMB', subRecordIndex: 2, family: 'MANR', name: 'Hollowcrest Manor', restyleSet: 19, interiorType: 'haunted_manor', spanX: 13.6, spanZ: 16.8, width: 4, height: 4 },
+  { id: 'MANRAL02#5', blockName: 'MANRAL02.RMB', subRecordIndex: 5, family: 'MANR', name: 'Ravenhurst Manor', restyleSet: 19, interiorType: 'haunted_manor', spanX: 13.6, spanZ: 13.2, width: 4, height: 4 },
+  { id: 'MANRGL00#8', blockName: 'MANRGL00.RMB', subRecordIndex: 8, family: 'MANR', name: 'Gloamhold Palace-Manor', restyleSet: 19, interiorType: 'haunted_manor', spanX: 38.4, spanZ: 25.6, width: 7, height: 5 },
+  { id: 'MANRGL00#9', blockName: 'MANRGL00.RMB', subRecordIndex: 9, family: 'MANR', name: 'Forsaken Courtyard Manor', restyleSet: 19, interiorType: 'haunted_manor', spanX: 25.6, spanZ: 25.6, width: 5, height: 5 },
+  { id: 'MANRGL00#0', blockName: 'MANRGL00.RMB', subRecordIndex: 0, family: 'MANR', name: 'Duskfall Stone Manor', restyleSet: 19, interiorType: 'haunted_manor', spanX: 19.2, spanZ: 12.8, width: 4, height: 3 },
+  { id: 'MANRGL00#5', blockName: 'MANRGL00.RMB', subRecordIndex: 5, family: 'MANR', name: 'Wraithwood Terrace Manor', restyleSet: 19, interiorType: 'haunted_manor', spanX: 19.2, spanZ: 12.8, width: 4, height: 3 },
+  { id: 'MANRGL00#11', blockName: 'MANRGL00.RMB', subRecordIndex: 11, family: 'MANR', name: 'Hollowcrest Manor House', restyleSet: 19, interiorType: 'haunted_manor', spanX: 16.0, spanZ: 19.2, width: 4, height: 4 },
+  { id: 'MANRGM00#6', blockName: 'MANRGM00.RMB', subRecordIndex: 6, family: 'MANR', name: 'Greystone Keep-Manor', restyleSet: 19, interiorType: 'haunted_manor', spanX: 12.8, spanZ: 12.8, width: 3, height: 3 },
 ]);
 
 /** @type {readonly import('./frontierRegistry.js').FrontierDescriptor[]} */

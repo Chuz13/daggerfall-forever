@@ -481,11 +481,11 @@ test('pickFrontierSite Wave 2 strongholds obey density caps, 7-deg slope limit, 
     const tile = { mapPixelX: px, mapPixelY: py, hasLocation: false, worldHeight: 20, regionIndex: 62, climateIndex: 231 };
 
     const sp = pickFrontierSite(tile, { mode: 'standard', roadsideMode: 'populated', roads: null, provinceKey: 'HighRock', riskTier: 2 });
-    if (sp.length && sp[0].backend === 'rmb') {
+    if (sp.length && (sp[0].backend === 'rmb' || sp[0].backend === 'centerpiece')) {
       stdStrongholds++;
       highRockFamilies.add(sp[0].family);
-      assert.equal(sp[0].skirtTiles, 5, 'RMB strongholds must request skirtTiles=5');
-      assert.equal(sp[0].maxSlopeTan, FRONTIER_STRONGHOLD_TAN_MAX, 'RMB strongholds must enforce tan(7 deg) maxSlopeTan');
+      assert.equal(sp[0].skirtTiles, 5, 'strongholds/centerpieces must request skirtTiles=5');
+      assert.equal(sp[0].maxSlopeTan, FRONTIER_STRONGHOLD_TAN_MAX, 'strongholds/centerpieces must enforce tan(7 deg) maxSlopeTan');
       assert.equal(sp[0].population.length, 0);
       assert.ok(sp[0].blockName?.endsWith('.RMB'));
       // Verify steep slope (> 7 deg) rejects the stronghold
@@ -497,11 +497,11 @@ test('pickFrontierSite Wave 2 strongholds obey density caps, 7-deg slope limit, 
         riskTier: 2,
         slopeAt: () => FRONTIER_STRONGHOLD_TAN_MAX + 0.05,
       });
-      assert.equal(rejected.some((r) => r.backend === 'rmb'), false, 'steep slope must reject RMB stronghold');
+      assert.equal(rejected.some((r) => r.backend === 'rmb' || r.backend === 'centerpiece'), false, 'steep slope must reject stronghold/centerpiece');
     }
 
     const dp = pickFrontierSite(tile, { mode: 'dense', roadsideMode: 'populated', roads: null, provinceKey: 'Hammerfell', riskTier: 2 });
-    if (dp.length && dp[0].backend === 'rmb') {
+    if (dp.length && (dp[0].backend === 'rmb' || dp[0].backend === 'centerpiece')) {
       denseStrongholds++;
       hammerfellFamilies.add(dp[0].family);
     }
@@ -549,7 +549,7 @@ test('pickFrontierSite Wave 3 centerpieces share the <=7% Dense cap with rmb str
       if (p.backend === 'centerpiece') {
         cpCount++;
         assert.ok(Number.isInteger(p.subRecordIndex), `${p.id} centerpiece missing subRecordIndex`);
-        assert.equal(p.skirtTiles, 4, `${p.id} centerpiece skirtTiles must be 4`);
+        assert.equal(p.skirtTiles, 5, `${p.id} centerpiece skirtTiles must be 5`);
       }
       families.add(p.family);
     }
@@ -604,4 +604,58 @@ test('pickFrontierSite Wave 3 centerpieces share the <=7% Dense cap with rmb str
     const distFromCenter = Math.hypot(placed.wx - 272, placed.wz - 275.2);
     assert.ok(distFromCenter >= 30 && distFromCenter <= 40, `centerpiece stand-off ${distFromCenter.toFixed(1)}m should clear footprint by ~14m`);
   }
+});
+
+test('createWodDebugRuntime promotes matched built pixel when _stride > 1', async () => {
+  const built = new Map([
+    [
+      '120,140',
+      {
+        px: 120,
+        py: 140,
+        _stride: 4,
+        centerHeight: 12,
+        frontierSite: {
+          id: 'DARKAA00#1',
+          name: 'DARKAA00#1',
+          blockName: 'DARKAA00.RMB',
+          family: 'DARK',
+          tier: 'stronghold',
+          backend: 'centerpiece',
+          expanded: true,
+          rect: { x: 40, y: 40, width: 5, height: 4 },
+        },
+        frontierStronghold: {
+          id: 'DARKAA00#1',
+          blockName: 'DARKAA00.RMB',
+          family: 'DARK',
+          backend: 'centerpiece',
+          center: [272, 12, 268.8],
+          primaryDoor: { normal: [0, 0, 1] },
+        },
+      },
+    ],
+  ]);
+  let teleCalls = 0;
+  let placed = null;
+  const rt = createWodDebugRuntime({
+    built: () => built,
+    playerTravelPixel: () => ({ x: 120, y: 140 }),
+    pixelTranslation: () => [0, 0, 0],
+    heightAt: () => 12,
+    placePlayer: (wx, wy, wz, yaw) => { placed = { wx, wy, wz, yaw }; },
+    wodExpanded: () => true,
+    wodExpandedMode: () => 'standard',
+    tele2pixel: async (px, py) => {
+      teleCalls++;
+      const entry = built.get(`${px},${py}`);
+      if (entry) entry._stride = 1;
+      return true;
+    },
+  });
+
+  const msg = await rt.tp('DARK');
+  assert.equal(teleCalls, 1, 'expected tele2pixel promotion for _stride > 1 pixel');
+  assert.ok(placed);
+  assert.match(msg, /Teleported to DARKAA00#1/);
 });

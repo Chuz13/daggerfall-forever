@@ -20,6 +20,7 @@ import {
   buildUnifiedFrontierInteriorRoster,
 } from '../world/frontier/frontierCenterpiece.js';
 import { generateMiniDungeonContainerLoot } from '../systems/miniDungeons/miniDungeonLoot.js';
+import { PLAYER_TARGET } from '../characters/enemy/enemyTargets.js';
 
 const PEACEFUL_SPAWN_RANGE_M = 90;
 const STRONGHOLD_OUTER_RANGE_M = 90;
@@ -160,12 +161,16 @@ export function createFrontierHost(deps) {
 
   /**
    * Flips all live peaceful guards at `siteKey` hostile (e.g. when player is wanted nearby
-   * or assaults someone at the post).
+   * or assaults someone at the post). Watchmen and Travelers share a post `campId`, so
+   * flipping Watchmen hostile never causes them to attack post Travelers or Pilgrims.
    * @param {string} siteKey
-   * @param {{ notifyWanted?: boolean }} [opts]
+   * @param {{ notifyWanted?: boolean, playerFeet?: ArrayLike<number> | null }} [opts]
    */
-  function alertSite(siteKey, { notifyWanted = false } = {}) {
+  function alertSite(siteKey, { notifyWanted = false, playerFeet = null } = {}) {
     if (!siteKey) return false;
+    const targetFeet = hasFinitePos3(playerFeet)
+      ? [Number(playerFeet[0]), Number(playerFeet[1]), Number(playerFeet[2])]
+      : null;
     let flipped = false;
     for (let i = 0; i < livePeaceful.length; i++) {
       const f = livePeaceful[i];
@@ -181,7 +186,10 @@ export function createFrontierHost(deps) {
       }
       if (f.ai) {
         f.ai.isHostile = true;
-        f.ai.makeHostileToPlayer?.();
+        f.ai.makeEnemyHostileToAttacker?.(PLAYER_TARGET, targetFeet);
+        f.ai.target = PLAYER_TARGET;
+        f.ai.detected = true;
+        f.ai.inSight = true;
       }
       flipped = true;
     }
@@ -267,8 +275,12 @@ export function createFrontierHost(deps) {
             return;
           }
           if (!f.ai || !f.entity) return;
+          const postCampId = `frontier-post:${siteKey}`;
           f.allied = true;
           f.ai.isHostile = false;
+          f.campId = postCampId;
+          f.entity.campId = postCampId;
+          f.entity.pacifyImmune = true;
           f._frontierMeta = {
             siteKey,
             px: p.px,
@@ -344,6 +356,9 @@ export function createFrontierHost(deps) {
             return;
           }
           if (!f.ai || !f.entity) return;
+          const campKey = `frontier:${sh.siteKey}`;
+          f.campId = campKey;
+          f.entity.campId = campKey;
           f._frontierStronghold = {
             siteKey: sh.siteKey,
             layer: g.layer,
@@ -502,15 +517,30 @@ export function createFrontierHost(deps) {
 
   /**
    * Gets or creates the cached synthetic interior site + blueprint for a stronghold's primary door.
+   * Populates finite pixel-local exit coordinates (`px`, `py`, `lx`, `ly`, `lz`, `yaw`, `isFrontier`)
+   * so `exitInteriorNow` never produces NaN on exit.
    * @param {any} sh
+   * @param {any} [p]
    */
-  function ensureInteriorSite(sh) {
+  function ensureInteriorSite(sh, p = null) {
     let entry = interiorCache.get(sh.siteKey);
     if (!entry) {
       const bp = buildUnifiedFrontierInteriorBlueprint(sh);
       const roster = buildUnifiedFrontierInteriorRoster(sh, sh.seed ?? 0);
       const lvl = deps.playerLevel?.() ?? 1;
       const gender = deps.playerGender?.() ?? 'male';
+      const d = sh.primaryDoor ?? null;
+      const rnx = Number(d?.normal?.[0]) || 0;
+      const rnz = Number(d?.normal?.[2]) || 0;
+      const nLen = Math.hypot(rnx, rnz);
+      const nx = nLen > 0.1 ? rnx / nLen : 0;
+      const nz = nLen > 0.1 ? rnz / nLen : 1;
+      const lx = (Number(d?.pos?.[0]) || Number(sh.center?.[0]) || 0) + nx * 2.4;
+      const lz = (Number(d?.pos?.[2]) || Number(sh.center?.[2]) || 0) + nz * 2.4;
+      const ly = Number.isFinite(sh.baseY) ? sh.baseY : (Number(d?.pos?.[1]) || 0);
+      const yaw = Number.isFinite(d?.yaw) ? d.yaw : 0;
+      const px = Number.isFinite(p?.px) ? p.px : (Number.isFinite(sh.px) ? sh.px : null);
+      const py = Number.isFinite(p?.py) ? p.py : (Number.isFinite(sh.py) ? sh.py : null);
       const containers = (bp.containers ?? []).map((c, idx) => ({
         id: c.id,
         role: c.role,
@@ -532,6 +562,13 @@ export function createFrontierHost(deps) {
         climateBase: sh.climateBase ?? 231,
         regionIndex: sh.regionIndex ?? 0,
         hostile: true,
+        isFrontier: true,
+        px,
+        py,
+        lx,
+        ly,
+        lz,
+        yaw,
         roster,
         foesAlive: roster.length,
         containers,
@@ -558,12 +595,22 @@ export function createFrontierHost(deps) {
         if (!p || !sh || !sh.primaryDoor) return false;
         const tr = deps.pixelTranslation(p.px, p.py, _t);
         const d = sh.primaryDoor;
-        const ax = tr[0] + d.pos[0] + d.normal[0] * 2.0;
-        const az = tr[2] + d.pos[2] + d.normal[2] * 2.0;
+        const rnx = Number(d.normal?.[0]) || 0;
+        const rnz = Number(d.normal?.[2]) || 0;
+        const nLen = Math.hypot(rnx, rnz);
+        const nx = nLen > 0.1 ? rnx / nLen : 0;
+        const nz = nLen > 0.1 ? rnz / nLen : 1;
+        const ax = tr[0] + d.pos[0] + nx * 2.4;
+        const az = tr[2] + d.pos[2] + nz * 2.4;
         const gy = deps.heightAt?.(ax, az);
-        const ay = Number.isFinite(gy) ? /** @type {number} */ (gy) : tr[1] + sh.baseY;
-        const { site, bp } = ensureInteriorSite(sh);
-        deps.enterMiniDungeon?.(site, { bp, worldPos: [ax, ay, az], yaw: d.yaw });
+        const ay = Number.isFinite(gy) ? /** @type {number} */ (gy) : tr[1] + (Number.isFinite(sh.baseY) ? sh.baseY : 0);
+        const { site, bp } = ensureInteriorSite(sh, p);
+        const outYaw = Number.isFinite(d.yaw) ? d.yaw : 0;
+        if (Number.isFinite(ax) && Number.isFinite(ay) && Number.isFinite(az)) {
+          site.exitWorldPos = [ax, ay, az];
+          site.yaw = outYaw;
+        }
+        deps.enterMiniDungeon?.(site, { bp, worldPos: [ax, ay, az], yaw: outYaw });
         return true;
       }
       const barredIdx = rest.lastIndexOf(':barred:');
@@ -693,7 +740,7 @@ export function createFrontierHost(deps) {
       if (dx * dx + dz * dz > range * range) continue;
       const regIdx = deps.regionIndexAt ? deps.regionIndexAt(meta.px, meta.py) : undefined;
       if (wantedFn(regIdx)) {
-        alertSite(meta.siteKey, { notifyWanted: true });
+        alertSite(meta.siteKey, { notifyWanted: true, playerFeet: [px0, py0, pz0] });
       }
     }
 
@@ -742,12 +789,19 @@ export function createFrontierHost(deps) {
    * @returns {boolean}
    */
   function interactPeacefulFoe(foe, ctx = null) {
-    if (!isFrontierTraveler(foe)) return false;
-    if (ctx && Number.isFinite(ctx.distance) && /** @type {number} */ (ctx.distance) > TREASURE_ACTIVATION_DISTANCE) {
-      ctx.midScreen?.(tooFarAwayText());
+    if (isFrontierTraveler(foe)) {
+      if (ctx && Number.isFinite(ctx.distance) && /** @type {number} */ (ctx.distance) > TREASURE_ACTIVATION_DISTANCE) {
+        ctx.midScreen?.(tooFarAwayText());
+        return true;
+      }
+      return Boolean(deps.openTravelerTalk?.(foe));
+    }
+    // Non-traveler peaceful Frontier post personnel (Watchmen, Rangers, Pilgrims)
+    // consume the click so they never fall through to Parley as "pacified enemies".
+    if (foe?._frontierMeta && foe.allied === true && !foe.dead && !foe._gone) {
       return true;
     }
-    return Boolean(deps.openTravelerTalk?.(foe));
+    return false;
   }
 
   return {
