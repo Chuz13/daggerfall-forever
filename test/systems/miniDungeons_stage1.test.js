@@ -428,14 +428,15 @@ test('nearbyTravelInterrupt scans 250m, skips ignored/cleared/unplaced sites, co
   host.director.markSpottedHud(site.id);
   assert.equal(host.compassMarks([cx, 4, cz - 195]).length, 1);
 
-  // Within 250m -> returns hit with 10m approach point toward player
+  // Within 250m -> returns hit with radius-scaled approach point toward player
   const hit = host.nearbyTravelInterrupt([cx, 4, cz - 200], 250);
   assert.ok(hit);
   assert.equal(hit.siteId, site.id);
   assert.equal(hit.dist10, 200);
   assert.equal(hit.dirWord, 'north');
+  const expectedStandoff = Math.max(12, (Number(getMiniLocationBlueprint('ruined_watchtower')?.placement?.radius) || 10) + 4);
   assert.ok(Math.abs(hit.approachPos[0] - cx) < 0.01);
-  assert.ok(Math.abs(hit.approachPos[2] - (cz - 10)) < 0.01);
+  assert.ok(Math.abs(hit.approachPos[2] - (cz - expectedStandoff)) < 0.01);
 
   // Ignored set skips it
   assert.equal(host.nearbyTravelInterrupt([cx, 4, cz - 200], 250, new Set([site.id])), null);
@@ -984,4 +985,62 @@ test('0.7.1 regressions: exitDoor in 26 locales, Special1/regionIndex, female/ma
   host.frame();
   assert.equal(site.foesAlive, 0);
   host.destroyAll();
+});
+
+test('director removeSite cleans both active and byPixel, and restoreActive clears cooldowns', () => {
+  const dir = createMiniDungeonDirector();
+  const s = dir.forceSpawn({ px: 44, py: 55, typeId: 'ruined_watchtower', climateBase: 300, nowMinutes: 1000, rng: () => 0.1 });
+  assert.ok(s);
+  assert.equal(dir.getSiteByPixel(44, 55), s);
+  assert.equal(dir.cooldowns.has('44,55'), true);
+
+  assert.equal(dir.removeSite(s.id), true);
+  assert.equal(dir.active.has(s.id), false);
+  assert.equal(dir.getSiteByPixel(44, 55), null, 'byPixel entry removed alongside active');
+
+  // Re-add cooldowns then simulate QuickLoad rewind via restoreActive
+  dir.forceSpawn({ px: 45, py: 56, typeId: 'ruined_watchtower', climateBase: 300, nowMinutes: 5000, rng: () => 0.1 });
+  assert.equal(dir.cooldowns.size >= 1, true);
+  dir.restoreActive(null);
+  assert.equal(dir.cooldowns.size, 0, 'restoreActive clears stale future cooldowns on QuickLoad');
+});
+
+test('nearbyTravelInterrupt scales approachPos standoff by site radius and avoids solid walls', () => {
+  setPref('miniDungeonTravelStop', 'all');
+  const mockCol = {
+    heightAt: () => 4,
+    insideSolid: ([x, , z]) => Math.hypot(x - (20 * 819.2 + 409.6), z - (20 * 819.2 + 409.6)) < 15,
+    sphereOverlaps: ([x, , z], r) => Math.hypot(x - (20 * 819.2 + 409.6), z - (20 * 819.2 + 409.6)) < (15 + r),
+  };
+  const built = new Map([['20,20', { px: 20, py: 20, texRemap: new Map() }]]);
+  const host = createMiniDungeonsHost({
+    built: () => built,
+    renderer: {},
+    pipeline: { holdPlace: () => ({ getGpuMesh: async () => null, release: () => {} }) },
+    collider: () => mockCol,
+    pixelTranslation: (px, py) => [px * 819.2, 0, py * 819.2],
+    pixelBuilt: (px, py) => built.get(`${px},${py}`) ?? null,
+    getGpuMesh: async () => null,
+    cpuModel: () => null,
+    getTexture: async () => null,
+    uploadRecord: () => {},
+    worldMinutes: () => 100,
+    playerLevel: () => 5,
+    playerPos: () => [20 * 819.2 + 409.6, 4, 20 * 819.2 + 409.6 + 80],
+    currentPixel: () => ({ x: 20, y: 20 }),
+    climateBaseAtPixel: () => 300,
+    isOceanPixel: () => false,
+  });
+  const site = host.forceSpawnHere('imperial_border_bastion', false);
+  assert.ok(site);
+  site.lx = 409.6;
+  site.ly = 4;
+  site.lz = 409.6;
+  const hit = host.nearbyTravelInterrupt([20 * 819.2 + 409.6, 4, 20 * 819.2 + 409.6 + 80], 250);
+  assert.ok(hit);
+  const dApproach = Math.hypot(hit.approachPos[0] - hit.x, hit.approachPos[2] - hit.z);
+  assert.ok(dApproach >= 20, `expected standoff >= 20m for radius 18 ruin, got ${dApproach.toFixed(2)}`);
+  assert.equal(mockCol.insideSolid([hit.approachPos[0], hit.approachPos[1] + 0.8, hit.approachPos[2]]), false);
+  host.destroyAll();
+  setPref('miniDungeonTravelStop', 'delves');
 });

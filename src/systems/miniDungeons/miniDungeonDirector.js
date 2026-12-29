@@ -256,9 +256,19 @@ export function createMiniDungeonDirector() {
     return out;
   }
 
+  function removeSite(id) {
+    const s = active.get(id);
+    if (!s) return false;
+    active.delete(id);
+    const k = pxKey(s.px, s.py);
+    if (byPixel.get(k) === s) byPixel.delete(k);
+    return true;
+  }
+
   function restoreActive(list) {
     active.clear();
     byPixel.clear();
+    cooldowns.clear();
     _gen++;
     if (!Array.isArray(list)) return;
     for (const s of list) {
@@ -293,6 +303,7 @@ export function createMiniDungeonDirector() {
     cooldowns,
     getSiteByPixel,
     getSite: (id) => active.get(id) ?? null,
+    removeSite,
     considerPixel,
     forceSpawn,
     markDiscovered,

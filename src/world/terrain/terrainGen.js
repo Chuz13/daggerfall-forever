@@ -36,7 +36,7 @@ import { townMeetsAbout, applyTownMeets, meetLiftAt } from './townMeet.js';   //
 import { MAP_W } from '../road/roadNetwork.js';
 import { arenaRoadByte, arenaRoadCorners, arenaJoinByte } from '../arenaRoads.js';   // TESA4: Arena's roads past the Bay; TESA5: their joins on it
 import { inBay } from '../tamriel/tamrielFrame.js';
-import { applyPicks } from '../worldOfDaggerfall/wodLocationLoader.js';   // WOD2: World of Daggerfall's smoothing arms
+import { applyPicks, SEA_SAMPLE } from '../worldOfDaggerfall/wodLocationLoader.js';   // WOD2: World of Daggerfall's smoothing arms
 import { createLandforms } from '../landforms.js';   // LANDFORM1-3: the port's own terrain, inside the kernel
 import { waterBedOf, bedHalo, bedNearEdge } from '../water/waterBed.js';   // AUDIT WATER-NEXT P1: the bed under the water, carved with the grid; F2: across its seams
 import { WATER_DRAW_MASK_TABLE } from '../water/waterCorners.js';   // the halo's corner table, named so its paint test can follow
@@ -255,8 +255,23 @@ export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locat
     }
     return false;
   };
+  const wodHasWater = (rect) => {
+    if (!rect) return false;
+    const x0 = Math.max(0, rect.x - 1);
+    const x1 = Math.min(127, rect.x + rect.width + 1);
+    const y0 = Math.max(0, rect.y - 1);
+    const y1 = Math.min(127, rect.y + rect.height + 1);
+    for (let x = x0; x <= x1; x++) {
+      for (let y = y0; y <= y1; y++) {
+        if (samples[x * HEIGHTMAP_DIMENSION + y] <= SEA_SAMPLE + 0.0005) return true;
+        if (tileData[y * HEIGHTMAP_DIMENSION + x] === 0) return true;
+        if (x < 128 && y < 128 && (tilemap[y * 128 + x] === 0 || tilemap[y * 128 + x] === 0xff)) return true;
+      }
+    }
+    return false;
+  };
   const wodPicksRun = wod && wod.picks.length
-    ? wod.picks.map((p) => (p.expandedFlatten && (wodWaterBlocked || wodNearBridge(p.rect)) ? { ...p, blocked: true } : p))
+    ? wod.picks.map((p) => (p.expandedFlatten && (wodWaterBlocked || wodNearBridge(p.rect) || wodHasWater(p.rect)) ? { ...p, blocked: true } : p))
     : [];
   const wodResult = wodPicksRun.length ? applyPicks(samples, wodPicksRun, hasLocation ? avg : 0, paths) : null;
   if (classic && wodResult) applyPicks(classic, wodPicksRun, 0, paths);   // AUDIT LANDFORMS II H2: DFU's nature reads the ground a site levelled (above) - so the beach it asks is DFU's own samples levelled by the same picks

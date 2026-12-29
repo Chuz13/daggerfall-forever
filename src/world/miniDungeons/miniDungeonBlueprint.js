@@ -550,7 +550,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     name: 'Ruined Watchtower',
     weight: 10,
     climates: ['Temperate', 'Mountain', 'Desert', 'Swamp'],
-    placement: { mode: 'flat', radius: 10, maxSlope: 1.6 },
+    placement: { mode: 'flat', radius: 15, maxSlope: 1.6 },
     overworldIcon: { modelId: 43509, heightM: 15 },
     exterior: {
       models: [
@@ -560,21 +560,21 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         { modelId: 41731, dx: 4.6, dy: 0, dz: 4.8, yawDeg: 25, sinkM: 0.05 },
       ],
       flats: [
-        { archive: 210, record: 1, dx: -5.4, dy: 0, dz: 1.8, light: { range: 12, color: [1.0, 0.72, 0.38] } },
+        { archive: 210, record: 1, dx: -1.8, dy: 0, dz: 5.2, light: { range: 12, color: [1.0, 0.72, 0.38] } },
         { archive: 205, record: 24, dx: 5.2, dy: 0, dz: -1.4 },
       ],
     },
     interior: null,
     containers: [
       { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, dx: 4.6, dy: 0, dz: 1.2, yawDeg: 90, lootBias: 1.2 },
-      { id: 'crates_1', role: 'side', where: 'exterior', modelId: 41834, dx: -5.2, dy: 0, dz: -1.8, yawDeg: 15, lootBias: 0.75 },
+      { id: 'crates_1', role: 'side', where: 'exterior', modelId: 41834, dx: -6.0, dy: 0, dz: -2.0, yawDeg: 15, lootBias: 0.75 },
     ],
     encounters: {
       count: [2, 4],
       spawnPoints: [
-        { where: 'exterior', dx: -3.0, dz: 3.2 },
-        { where: 'exterior', dx: 3.6, dz: -3.0 },
-        { where: 'exterior', dx: 0.5, dz: 4.5 },
+        { where: 'exterior', dx: -2.5, dz: 6.2 },
+        { where: 'exterior', dx: 4.8, dz: -5.0 },
+        { where: 'exterior', dx: 0.5, dz: 5.2 },
       ],
       groups: [
         {
@@ -630,14 +630,15 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     name: 'Ruined Cellar',
     weight: 10,
     climates: ['Temperate', 'Mountain', 'Swamp'],
-    placement: { mode: 'flat', radius: 8, maxSlope: 1.5 },
+    placement: { mode: 'flat', radius: 11, maxSlope: 1.5 },
     overworldIcon: { modelId: 43513, heightM: 14 },
     exterior: {
       entrance: { modelId: 43600, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.02 },
       models: [
+        { modelId: 43510, dx: 0, dy: 0, dz: -1.2, yawDeg: 90, sinkM: 0.25 },
         { modelId: 43513, dx: -3.2, dy: 0, dz: 2.4, yawDeg: 20, sinkM: 0.25 },
-        { modelId: 43506, dx: 3.4, dy: 0, dz: 2.2, yawDeg: -85, sinkM: 0.25 },
-        { modelId: 41832, dx: 2.1, dy: 0, dz: -1.6, yawDeg: 15, sinkM: 0.02 },
+        { modelId: 43506, dx: 5.0, dy: 0, dz: 2.2, yawDeg: -85, sinkM: 0.25 },
+        { modelId: 41832, dx: 2.7, dy: 0, dz: -1.6, yawDeg: 15, sinkM: 0.02 },
       ],
       flats: [],
     },
@@ -656,10 +657,10 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         [0, 4],
       ],
       props: [
-        { modelId: 41834, cell: [-1, 1], dx: -0.9, dz: 0.4, yawDeg: 0 },
+        { modelId: 41834, cell: [-1, 1], dx: -0.25, dz: 0.4, yawDeg: 0 },
         { modelId: 41822, cell: [-2, 4], dx: -0.8, dz: 0.7, yawDeg: 20 },
         { modelId: 41108, cell: [1, 1], dx: 0.5, dz: 0.0, yawDeg: 90 },
-        { modelId: 41003, cell: [2, 3], dx: 0.7, dz: -0.4, yawDeg: 180 },
+        { modelId: 41003, cell: [2, 3], dx: 0.5, dz: -0.9, yawDeg: 0 },
         { modelId: 41116, cell: [-2, 3], dx: -0.8, dz: 0.0, yawDeg: 90 },
       ],
       flats: [
@@ -671,7 +672,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
       spawnPoints: [
         { cell: [0, 1], dx: 0.0, dz: 0.4 },
         { cell: [-2, 3], dx: 0.3, dz: 0.0 },
-        { cell: [2, 3], dx: -0.2, dz: 0.2 },
+        { cell: [2, 3], dx: -0.5, dz: 0.5 },
         { cell: [0, 4], dx: 0.0, dz: -0.3 },
       ],
     },
@@ -729,13 +730,13 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     name: 'Hillside Beast Cave',
     weight: 10,
     climates: ['Temperate', 'Mountain', 'Desert'],
-    placement: { mode: 'slope', radius: 8, minSlope: 8, maxSlope: 50, sinkBackM: 1.4 },
+    placement: { mode: 'slope', radius: 12, minSlope: 8, maxSlope: 50, sinkBackM: 1.4 },
     overworldIcon: { modelId: 43602, heightM: 15 },
     exterior: {
       entrance: { modelId: 43602, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.25 },
       models: [
-        { modelId: 41706, dx: -3.6, dy: 0, dz: -1.4, yawDeg: 35, sinkM: 0.2 },
-        { modelId: 41707, dx: 4.2, dy: 0, dz: -1.6, yawDeg: -50, sinkM: 0.3 },
+        { modelId: 41706, dx: -5.4, dy: 0, dz: -1.4, yawDeg: 35, sinkM: 0.2 },
+        { modelId: 41707, dx: 7.4, dy: 0, dz: -2.2, yawDeg: -50, sinkM: 0.3 },
       ],
       flats: [
         { archive: 401, record: 1, dx: 1.6, dy: 0, dz: 3.4 },
@@ -759,7 +760,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         { modelId: 60715, cell: [1, 1], dx: 0.7, dz: 0.6, yawDeg: 35 },
         { modelId: 60711, cell: [-2, 3], dx: -0.7, dz: -0.6, yawDeg: 110 },
         { modelId: 60712, cell: [2, 5], dx: 0.7, dz: 0.7, yawDeg: 210 },
-        { modelId: 41712, cell: [0, 6], dx: -0.8, dz: 0.5, yawDeg: 45 },
+        { modelId: 41712, cell: [0, 6], dx: -0.5, dz: 0.2, yawDeg: 45 },
         { modelId: 41704, cell: [-1, 5], dx: -0.6, dz: 0.4, yawDeg: 15 },
       ],
       flats: [
@@ -823,34 +824,34 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     name: 'Bandit Outpost',
     weight: 10,
     climates: ['Temperate', 'Mountain', 'Swamp'],
-    placement: { mode: 'flat', radius: 10, maxSlope: 1.6 },
+    placement: { mode: 'flat', radius: 13, maxSlope: 1.6 },
     overworldIcon: { modelId: 41227, heightM: 15 },
     exterior: {
       models: [
-        { modelId: 41227, dx: -5.2, dy: 0, dz: -4.0, yawDeg: 15, sinkM: 0.15 },
-        { modelId: 41607, dx: 4.5, dy: 0, dz: -3.2, yawDeg: -35, sinkM: 0.15 },
-        { modelId: 41606, dx: -4.8, dy: 0, dz: 3.4, yawDeg: 55, sinkM: 0.1 },
-        { modelId: 41241, dx: 5.2, dy: 0, dz: 3.0, yawDeg: 115, sinkM: 0.05 },
-        { modelId: 21103, dx: -6.4, dy: 0, dz: -0.4, yawDeg: 90, sinkM: 0.1 },
-        { modelId: 21103, dx: 6.4, dy: 0, dz: -0.4, yawDeg: 90, sinkM: 0.1 },
-        { modelId: 41832, dx: -1.8, dy: 0, dz: -4.2, yawDeg: 15, sinkM: 0.02 },
+        { modelId: 41227, dx: -6.2, dy: 0, dz: -4.5, yawDeg: 15, sinkM: 0.15 },
+        { modelId: 41607, dx: 5.5, dy: 0, dz: -4.0, yawDeg: -35, sinkM: 0.15 },
+        { modelId: 41606, dx: -5.8, dy: 0, dz: 4.2, yawDeg: 55, sinkM: 0.1 },
+        { modelId: 41241, dx: 6.2, dy: 0, dz: 3.8, yawDeg: 115, sinkM: 0.05 },
+        { modelId: 21103, dx: -8.0, dy: 0, dz: -0.2, yawDeg: 90, sinkM: 0.1 },
+        { modelId: 21103, dx: 9.2, dy: 0, dz: -0.2, yawDeg: 90, sinkM: 0.1 },
+        { modelId: 41832, dx: -1.4, dy: 0, dz: -4.8, yawDeg: 15, sinkM: 0.02 },
       ],
       flats: [
         { archive: 210, record: 1, dx: 0.0, dy: 0, dz: 0.5, light: { range: 13, color: [1.0, 0.72, 0.38] } },
-        { archive: 205, record: 24, dx: 3.0, dy: 0, dz: 1.5 },
-        { archive: 205, record: 0, dx: -2.6, dy: 0, dz: 2.2 },
+        { archive: 205, record: 24, dx: 2.2, dy: 0, dz: 1.2 },
+        { archive: 205, record: 0, dx: -2.0, dy: 0, dz: 1.8 },
       ],
     },
     interior: null,
     containers: [
-      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, dx: -4.8, dy: 0, dz: 1.6, yawDeg: 90, lootBias: 1.25 },
-      { id: 'camp_crates', role: 'side', where: 'exterior', modelId: 41834, dx: 2.4, dy: 0, dz: -4.2, yawDeg: 20, lootBias: 0.8 },
+      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, dx: -2.6, dy: 0, dz: 4.2, yawDeg: 90, lootBias: 1.25 },
+      { id: 'camp_crates', role: 'side', where: 'exterior', modelId: 41834, dx: 0.8, dy: 0, dz: -5.0, yawDeg: 20, lootBias: 0.8 },
     ],
     encounters: {
       count: [2, 4],
       spawnPoints: [
         { where: 'exterior', dx: -1.6, dz: 1.8 },
-        { where: 'exterior', dx: 2.2, dz: -1.0 },
+        { where: 'exterior', dx: 1.8, dz: -0.6 },
         { where: 'exterior', dx: 0.8, dz: 3.8 },
       ],
       groups: [
@@ -891,34 +892,34 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     name: 'Ruined Chapel',
     weight: 9,
     climates: ['Temperate', 'Mountain', 'Swamp', 'Desert'],
-    placement: { mode: 'flat', radius: 9, maxSlope: 1.6 },
-    overworldIcon: { modelId: 43137, heightM: 15 },
+    placement: { mode: 'flat', radius: 13, maxSlope: 1.6 },
+    overworldIcon: { modelId: 41619, heightM: 15 },
     exterior: {
       models: [
-        { modelId: 43137, dx: 0, dy: 0, dz: -3.8, yawDeg: 0, sinkM: 0.2 },
-        { modelId: 62326, dx: 0, dy: 0, dz: -5.4, yawDeg: 0, sinkM: 0.1 },
-        { modelId: 74091, dx: 0, dy: 0, dz: 0.4, yawDeg: 0, sinkM: 0.05 },
-        { modelId: 62316, dx: -4.8, dy: 0, dz: 1.5, yawDeg: 0, sinkM: 0.1 },
-        { modelId: 62316, dx: 4.8, dy: 0, dz: 1.5, yawDeg: 0, sinkM: 0.1 },
-        { modelId: 41731, dx: -4.2, dy: 0, dz: 3.2, yawDeg: 20, sinkM: 0.05 },
-        { modelId: 41732, dx: 4.2, dy: 0, dz: 3.2, yawDeg: -30, sinkM: 0.05 },
+        { modelId: 41619, dx: 0, dy: 0, dz: -6.5, yawDeg: 180, sinkM: 0.2 },
+        { modelId: 62326, dx: -6.2, dy: 0, dz: 1.2, yawDeg: 25, sinkM: 0.1 },
+        { modelId: 74091, dx: 0, dy: 0, dz: 1.8, yawDeg: 0, sinkM: 0.05 },
+        { modelId: 62316, dx: -5.5, dy: 0, dz: 4.8, yawDeg: 0, sinkM: 0.1 },
+        { modelId: 62316, dx: 5.5, dy: 0, dz: 4.8, yawDeg: 0, sinkM: 0.1 },
+        { modelId: 41731, dx: -4.8, dy: 0, dz: 7.2, yawDeg: 20, sinkM: 0.05 },
+        { modelId: 41732, dx: 4.8, dy: 0, dz: 7.2, yawDeg: -30, sinkM: 0.05 },
       ],
       flats: [
-        { archive: 210, record: 20, dx: -2.4, dy: 0, dz: -1.6, light: { range: 12, color: [1.0, 0.68, 0.32] } },
-        { archive: 210, record: 20, dx: 2.4, dy: 0, dz: -1.6, light: { range: 12, color: [1.0, 0.68, 0.32] } },
+        { archive: 210, record: 20, dx: -2.8, dy: 0, dz: 1.8, light: { range: 12, color: [1.0, 0.68, 0.32] } },
+        { archive: 210, record: 20, dx: 2.8, dy: 0, dz: 1.8, light: { range: 12, color: [1.0, 0.68, 0.32] } },
       ],
     },
     interior: null,
     containers: [
-      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41812, dx: 0, dy: 0, dz: 2.2, yawDeg: 180, lootBias: 1.3 },
-      { id: 'offering_chest', role: 'side', where: 'exterior', modelId: 41813, dx: -3.0, dy: 0, dz: 1.2, yawDeg: 45, lootBias: 0.8 },
+      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41812, dx: 0, dy: 0, dz: 3.8, yawDeg: 180, lootBias: 1.3 },
+      { id: 'offering_chest', role: 'side', where: 'exterior', modelId: 41813, dx: 4.8, dy: 0, dz: 1.8, yawDeg: 45, lootBias: 0.8 },
     ],
     encounters: {
       count: [2, 4],
       spawnPoints: [
-        { where: 'exterior', dx: -2.2, dz: 2.8 },
-        { where: 'exterior', dx: 2.4, dz: 2.6 },
-        { where: 'exterior', dx: 0.0, dz: 4.4 },
+        { where: 'exterior', dx: -2.2, dz: 4.6 },
+        { where: 'exterior', dx: 2.4, dz: 4.6 },
+        { where: 'exterior', dx: 0.0, dz: 6.8 },
       ],
       groups: [
         {
@@ -957,34 +958,34 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     name: 'Abandoned Oasis Camp',
     weight: 12,
     climates: ['Desert'],
-    placement: { mode: 'flat', radius: 10, maxSlope: 1.6 },
+    placement: { mode: 'flat', radius: 14, maxSlope: 1.6 },
     overworldIcon: { modelId: 43508, heightM: 15 },
     exterior: {
       models: [
-        { modelId: 43508, dx: -3.6, dy: 0, dz: -3.6, yawDeg: 15, sinkM: 0.2 },
-        { modelId: 43206, dx: 4.6, dy: 0, dz: -4.0, yawDeg: -25, sinkM: 0.15 },
-        { modelId: 41241, dx: 5.2, dy: 0, dz: 1.8, yawDeg: -75, sinkM: 0.05 },
-        { modelId: 41606, dx: -4.8, dy: 0, dz: 3.0, yawDeg: 35, sinkM: 0.12 },
-        { modelId: 74086, dx: 0.5, dy: 0, dz: 4.8, yawDeg: 0, sinkM: 0.1 },
-        { modelId: 41832, dx: 3.5, dy: 0, dz: -1.4, yawDeg: 35, sinkM: 0.02 },
+        { modelId: 43508, dx: -5.2, dy: 0, dz: -5.0, yawDeg: 15, sinkM: 0.2 },
+        { modelId: 43206, dx: 6.0, dy: 0, dz: -5.2, yawDeg: -25, sinkM: 0.15 },
+        { modelId: 41241, dx: 7.5, dy: 0, dz: 4.0, yawDeg: -75, sinkM: 0.05 },
+        { modelId: 41606, dx: -6.2, dy: 0, dz: 4.2, yawDeg: 35, sinkM: 0.12 },
+        { modelId: 74086, dx: 0.5, dy: 0, dz: 6.4, yawDeg: 0, sinkM: 0.1 },
+        { modelId: 41832, dx: 1.0, dy: 0, dz: -2.0, yawDeg: 35, sinkM: 0.02 },
       ],
       flats: [
-        { archive: 210, record: 1, dx: 0.2, dy: 0, dz: 0.2, light: { range: 12, color: [1.0, 0.72, 0.38] } },
+        { archive: 210, record: 1, dx: 0.0, dy: 0, dz: 1.2, light: { range: 12, color: [1.0, 0.72, 0.38] } },
         { archive: 205, record: 17, dx: -1.8, dy: 0, dz: 2.4 },
-        { archive: 205, record: 24, dx: 2.2, dy: 0, dz: -1.8 },
+        { archive: 205, record: 24, dx: -1.0, dy: 0, dz: -1.8 },
       ],
     },
     interior: null,
     containers: [
-      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, dx: -3.5, dy: 0, dz: 1.4, yawDeg: 90, lootBias: 1.3 },
-      { id: 'caravan_crate', role: 'side', where: 'exterior', modelId: 41834, dx: 5.2, dy: 0, dz: -2.4, yawDeg: 15, lootBias: 0.85 },
+      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, dx: -2.8, dy: 0, dz: 3.6, yawDeg: 90, lootBias: 1.3 },
+      { id: 'caravan_crate', role: 'side', where: 'exterior', modelId: 41834, dx: 3.6, dy: 0, dz: 1.8, yawDeg: 15, lootBias: 0.85 },
     ],
     encounters: {
       count: [2, 4],
       spawnPoints: [
-        { where: 'exterior', dx: -1.0, dz: 2.8 },
-        { where: 'exterior', dx: 2.4, dz: -0.5 },
-        { where: 'exterior', dx: 1.2, dz: 3.2 },
+        { where: 'exterior', dx: -1.6, dz: 3.8 },
+        { where: 'exterior', dx: 1.8, dz: 0.8 },
+        { where: 'exterior', dx: 2.4, dz: 4.2 },
       ],
       groups: [
         {
@@ -1033,33 +1034,33 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     name: 'Swamp Coven Glade',
     weight: 12,
     climates: ['Swamp'],
-    placement: { mode: 'flat', radius: 9, maxSlope: 1.6 },
+    placement: { mode: 'flat', radius: 13, maxSlope: 1.6 },
     overworldIcon: { modelId: 74046, heightM: 15 },
     exterior: {
       models: [
-        { modelId: 74046, dx: 0, dy: 0, dz: -4.4, yawDeg: 0, sinkM: 0.25 },
-        { modelId: 62312, dx: -4.8, dy: 0, dz: 1.4, yawDeg: 45, sinkM: 0.15 },
-        { modelId: 74229, dx: 4.6, dy: 0, dz: 1.8, yawDeg: -30, sinkM: 0.05 },
-        { modelId: 41708, dx: 5.0, dy: 0, dz: -3.0, yawDeg: -20, sinkM: 0.25 },
-        { modelId: 41712, dx: -3.8, dy: 0, dz: -3.5, yawDeg: 45, sinkM: 0.05 },
+        { modelId: 74046, dx: 0, dy: 0, dz: -5.2, yawDeg: 0, sinkM: 0.25 },
+        { modelId: 62312, dx: -6.5, dy: 0, dz: 2.2, yawDeg: 45, sinkM: 0.15 },
+        { modelId: 74229, dx: 5.8, dy: 0, dz: 3.5, yawDeg: -30, sinkM: 0.05 },
+        { modelId: 41708, dx: 7.8, dy: 0, dz: -4.2, yawDeg: -20, sinkM: 0.25 },
+        { modelId: 41712, dx: -5.4, dy: 0, dz: -4.5, yawDeg: 45, sinkM: 0.05 },
       ],
       flats: [
-        { archive: 210, record: 1, dx: 0.0, dy: 0, dz: 1.5, light: { range: 12, color: [0.62, 0.95, 0.45] } },
-        { archive: 218, record: 0, dx: 1.3, dy: 0, dz: 1.2 },
-        { archive: 306, record: 1, dx: -2.2, dy: 0, dz: 2.8 },
+        { archive: 210, record: 1, dx: 0.0, dy: 0, dz: 1.8, light: { range: 12, color: [0.62, 0.95, 0.45] } },
+        { archive: 218, record: 0, dx: 1.4, dy: 0, dz: 1.6 },
+        { archive: 306, record: 1, dx: -2.2, dy: 0, dz: 3.6 },
       ],
     },
     interior: null,
     containers: [
-      { id: 'main_pile', role: 'main', where: 'exterior', visual: 'pile', archive: 216, record: 0, dx: 0.0, dy: 0, dz: -0.6, lootBias: 1.3 },
-      { id: 'coven_pile', role: 'side', where: 'exterior', visual: 'pile', archive: 216, record: 26, dx: 3.4, dy: 0, dz: 2.2, lootBias: 0.8 },
+      { id: 'main_pile', role: 'main', where: 'exterior', visual: 'pile', archive: 216, record: 0, dx: 0.0, dy: 0, dz: 0.2, lootBias: 1.3 },
+      { id: 'coven_pile', role: 'side', where: 'exterior', visual: 'pile', archive: 216, record: 26, dx: 3.2, dy: 0, dz: 3.0, lootBias: 0.8 },
     ],
     encounters: {
       count: [2, 4],
       spawnPoints: [
         { where: 'exterior', dx: -2.0, dz: 2.5 },
         { where: 'exterior', dx: 2.5, dz: 2.0 },
-        { where: 'exterior', dx: 0.0, dz: 4.0 },
+        { where: 'exterior', dx: 0.0, dz: 4.2 },
       ],
       groups: [
         {
@@ -1127,8 +1128,8 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
       props: [
         { modelId: 74069, cell: [-3, 2], dx: 0.0, dz: 1.0, yawDeg: 0 },
         { modelId: 74071, cell: [3, 2], dx: 0.0, dz: 1.0, yawDeg: 180 },
-        { modelId: 74069, cell: [-2, 4], dx: -0.6, dz: 0.6, yawDeg: 90 },
-        { modelId: 74071, cell: [2, 4], dx: 0.6, dz: 0.6, yawDeg: -90 },
+        { modelId: 74069, cell: [-2, 4], dx: 0.0, dz: -0.25, yawDeg: 0, scale: 0.65 },
+        { modelId: 74071, cell: [2, 4], dx: 0.0, dz: 0.0, yawDeg: 180, scale: 0.65 },
         { modelId: 74091, cell: [0, 7], dx: 0.0, dz: 0.4, yawDeg: 180 },
       ],
       flats: [
@@ -1190,13 +1191,13 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     name: 'Abandoned Mine Shaft',
     weight: 9,
     climates: ['Mountain', 'Temperate', 'Desert'],
-    placement: { mode: 'slope', radius: 8, minSlope: 8, maxSlope: 50, sinkBackM: 1.4 },
+    placement: { mode: 'slope', radius: 10, minSlope: 8, maxSlope: 50, sinkBackM: 1.4 },
     overworldIcon: { modelId: 43601, heightM: 15 },
     exterior: {
       entrance: { modelId: 43601, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.25 },
       models: [
         { modelId: 41706, dx: -5.4, dy: 0, dz: -1.8, yawDeg: 25, sinkM: 0.2 },
-        { modelId: 41834, dx: 4.8, dy: 0, dz: 3.4, yawDeg: -20, sinkM: 0.02 },
+        { modelId: 41834, dx: 5.5, dy: 0, dz: 3.8, yawDeg: -20, sinkM: 0.02 },
         { modelId: 41832, dx: -4.4, dy: 0, dz: 4.0, yawDeg: 15, sinkM: 0.02 },
       ],
       flats: [],
@@ -1223,7 +1224,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         { modelId: 41108, cell: [0, 4], dx: 0.5, dz: 0.0, yawDeg: 90 },
         { modelId: 41822, cell: [-3, 5], dx: -0.8, dz: 0.5, yawDeg: 20 },
         { modelId: 60712, cell: [2, 7], dx: 0.8, dz: 0.6, yawDeg: 180 },
-        { modelId: 60715, cell: [0, 10], dx: 0.8, dz: 0.6, yawDeg: 150 },
+        { modelId: 60715, cell: [0, 10], dx: 0.8, dz: -0.6, yawDeg: 150 },
       ],
       flats: [
         { archive: 210, record: 13, cell: [0, 1], dx: 0.0, dy: 1.5, dz: 0.0 },
@@ -1242,7 +1243,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     containers: [
       { id: 'main_chest', role: 'main', where: 'interior', cell: [0, 10], modelId: 41811, dx: -0.2, dy: 0, dz: 0.85, yawDeg: 180, lootBias: 1.3 },
       { id: 'ore_crate', role: 'side', where: 'interior', cell: [3, 3], modelId: 41818, dx: 0.7, dy: 0, dz: 0.7, yawDeg: 30, lootBias: 0.85 },
-      { id: 'mine_stash', role: 'side', where: 'interior', cell: [-3, 5], modelId: 41813, dx: -0.6, dy: 0, dz: 0.6, yawDeg: -20, lootBias: 0.85 },
+      { id: 'mine_stash', role: 'side', where: 'interior', cell: [-3, 5], modelId: 41813, dx: 0.6, dy: 0, dz: -0.5, yawDeg: -20, lootBias: 0.85 },
     ],
     encounters: {
       count: [2, 4],
@@ -1299,9 +1300,10 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     exterior: {
       entrance: { modelId: 43600, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.02 },
       models: [
+        { modelId: 43510, dx: 0, dy: 0, dz: -1.2, yawDeg: 90, sinkM: 0.25 },
         { modelId: 43512, dx: -2.8, dy: 0, dz: 1.8, yawDeg: 25, sinkM: 0.2 },
         { modelId: 41834, dx: 3.0, dy: 0, dz: 1.6, yawDeg: -15, sinkM: 0.02 },
-        { modelId: 41712, dx: -2.4, dy: 0, dz: -2.2, yawDeg: 40, sinkM: 0.05 },
+        { modelId: 41712, dx: -2.6, dy: 0, dz: -2.8, yawDeg: 40, sinkM: 0.05 },
       ],
       flats: [],
     },
@@ -1333,7 +1335,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
       ],
       spawnPoints: [
         { cell: [0, 1], dx: -0.2, dz: 0.4 },
-        { cell: [2, 3], dx: -0.2, dz: 0.2 },
+        { cell: [2, 3], dx: -0.8, dz: -0.8 },
         { cell: [-2, 4], dx: 0.2, dz: 0.0 },
         { cell: [0, 6], dx: 0.0, dz: -0.3 },
       ],
@@ -1412,7 +1414,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         { modelId: 41020, cell: [2, 3], dx: 0.8, dz: 0.4, yawDeg: 0 },
         { modelId: 41731, cell: [-1, 1], dx: -0.9, dz: 0.2, yawDeg: 20 },
         { modelId: 41732, cell: [1, 1], dx: 0.9, dz: 0.2, yawDeg: -20 },
-        { modelId: 62326, cell: [0, 4], dx: 0.0, dz: 0.6, yawDeg: 180 },
+        { modelId: 41020, cell: [0, 4], dx: 0.0, dz: 0.8, yawDeg: 180 },
       ],
       flats: [
         { archive: 210, record: 20, cell: [0, 1], dx: 0.0, dy: 0.0, dz: 0.5 },
@@ -1423,7 +1425,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         { cell: [0, 1], dx: 0.0, dz: 0.4 },
         { cell: [-2, 2], dx: 0.2, dz: 0.0 },
         { cell: [2, 2], dx: -0.2, dz: 0.0 },
-        { cell: [0, 4], dx: 0.0, dz: 0.0 },
+        { cell: [0, 4], dx: 0.0, dz: -0.5 },
         { cell: [0, 5], dx: 0.0, dz: 0.0 },
       ],
     },
@@ -1498,7 +1500,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         { modelId: 62320, dx: 0.0, dy: 0, dz: 4.4, yawDeg: 135, sinkM: 0.25 },
         { modelId: 62316, dx: -3.6, dy: 0, dz: 3.6, yawDeg: 15, sinkM: 0.15 },
         { modelId: 62316, dx: 3.6, dy: 0, dz: -3.6, yawDeg: -15, sinkM: 0.15 },
-        { modelId: 41720, dx: 0.0, dy: 0, dz: -1.6, yawDeg: 20, sinkM: 0.1 },
+        { modelId: 41720, dx: 0.0, dy: 0, dz: -0.8, yawDeg: 20, sinkM: 0.1 },
       ],
       flats: [
         { archive: 306, record: 1, dx: -1.6, dy: 0, dz: 1.8 },
@@ -1565,33 +1567,33 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     name: 'Orcish Watchcamp',
     weight: 9,
     climates: ['Mountain', 'Temperate'],
-    placement: { mode: 'flat', radius: 10, maxSlope: 1.6 },
+    placement: { mode: 'flat', radius: 16, maxSlope: 1.6 },
     overworldIcon: { modelId: 852, heightM: 16 },
     exterior: {
       models: [
-        { modelId: 852, dx: 0.0, dy: 0, dz: -4.5, yawDeg: 0, sinkM: 0.2 },
-        { modelId: 21103, dx: -6.5, dy: 0, dz: 2.0, yawDeg: 90, sinkM: 0.1 },
-        { modelId: 21103, dx: 6.5, dy: 0, dz: 2.0, yawDeg: 90, sinkM: 0.1 },
-        { modelId: 41607, dx: 5.2, dy: 0, dz: -1.8, yawDeg: -30, sinkM: 0.15 },
-        { modelId: 74229, dx: -4.8, dy: 0, dz: 3.4, yawDeg: 40, sinkM: 0.05 },
-        { modelId: 43511, dx: 4.8, dy: 0, dz: 4.0, yawDeg: 80, sinkM: 0.2 },
+        { modelId: 852, dx: 0.0, dy: 0, dz: -7.5, yawDeg: 0, sinkM: 0.2 },
+        { modelId: 21103, dx: -8.5, dy: 0, dz: 2.5, yawDeg: 90, sinkM: 0.1 },
+        { modelId: 21103, dx: 9.2, dy: 0, dz: 6.2, yawDeg: 90, sinkM: 0.1 },
+        { modelId: 41607, dx: 8.5, dy: 0, dz: 1.8, yawDeg: -30, sinkM: 0.15 },
+        { modelId: 74229, dx: -5.5, dy: 0, dz: 5.0, yawDeg: 40, sinkM: 0.05 },
+        { modelId: 43511, dx: 5.2, dy: 0, dz: 6.8, yawDeg: 80, sinkM: 0.2 },
       ],
       flats: [
-        { archive: 210, record: 1, dx: 0.2, dy: 0, dz: 0.8, light: { range: 13, color: [1.0, 0.72, 0.38] } },
-        { archive: 205, record: 24, dx: 2.4, dy: 0, dz: 2.2 },
+        { archive: 210, record: 1, dx: 0.0, dy: 0, dz: 3.2, light: { range: 13, color: [1.0, 0.72, 0.38] } },
+        { archive: 205, record: 24, dx: -2.4, dy: 0, dz: 3.4 },
       ],
     },
     interior: null,
     containers: [
-      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, dx: 0.2, dy: 0, dz: -2.4, yawDeg: 180, lootBias: 1.35 },
-      { id: 'warband_crates', role: 'side', where: 'exterior', modelId: 41834, dx: 3.2, dy: 0, dz: 1.4, yawDeg: -20, lootBias: 0.85 },
+      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, dx: 0.0, dy: 0, dz: 0.6, yawDeg: 180, lootBias: 1.35 },
+      { id: 'warband_crates', role: 'side', where: 'exterior', modelId: 41834, dx: 3.8, dy: 0, dz: 2.5, yawDeg: -20, lootBias: 0.85 },
     ],
     encounters: {
       count: [2, 4],
       spawnPoints: [
-        { where: 'exterior', dx: -1.5, dz: 1.6 },
-        { where: 'exterior', dx: 2.0, dz: 0.0 },
-        { where: 'exterior', dx: 0.0, dz: 3.4 },
+        { where: 'exterior', dx: -2.2, dz: 4.8 },
+        { where: 'exterior', dx: 2.5, dz: 4.5 },
+        { where: 'exterior', dx: 0.0, dz: 6.4 },
       ],
       groups: [
         {
@@ -1640,33 +1642,33 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     name: 'Overgrown Barrow',
     weight: 9,
     climates: ['Swamp', 'Temperate'],
-    placement: { mode: 'flat', radius: 10, maxSlope: 1.6 },
+    placement: { mode: 'flat', radius: 14, maxSlope: 1.6 },
     overworldIcon: { modelId: 74043, heightM: 15 },
     exterior: {
       models: [
-        { modelId: 74043, dx: 0.0, dy: 0, dz: -4.0, yawDeg: 0, sinkM: 0.55 },
-        { modelId: 43005, dx: 0.0, dy: 0, dz: 2.8, yawDeg: 0, sinkM: 0.35 },
-        { modelId: 41708, dx: -5.5, dy: 0, dz: -1.5, yawDeg: 25, sinkM: 0.25 },
-        { modelId: 74069, dx: -3.5, dy: 0, dz: 2.0, yawDeg: 20, sinkM: 0.05 },
-        { modelId: 41723, dx: 4.2, dy: 0, dz: 1.8, yawDeg: -15, sinkM: 0.05 },
+        { modelId: 74043, dx: 0.0, dy: 0, dz: -5.0, yawDeg: 0, sinkM: 0.55 },
+        { modelId: 43005, dx: 0.0, dy: 0, dz: 4.5, yawDeg: 0, sinkM: 0.35 },
+        { modelId: 41708, dx: -8.2, dy: 0, dz: -3.0, yawDeg: 25, sinkM: 0.25 },
+        { modelId: 74069, dx: -4.8, dy: 0, dz: 4.5, yawDeg: 20, sinkM: 0.05 },
+        { modelId: 41723, dx: 5.5, dy: 0, dz: 3.0, yawDeg: -15, sinkM: 0.05 },
       ],
       flats: [
-        { archive: 210, record: 20, dx: -2.6, dy: 0, dz: 0.4, light: { range: 12, color: [0.72, 0.92, 0.55] } },
-        { archive: 210, record: 20, dx: 2.6, dy: 0, dz: 0.4, light: { range: 12, color: [0.72, 0.92, 0.55] } },
-        { archive: 306, record: 1, dx: -1.6, dy: 0, dz: 3.0 },
+        { archive: 210, record: 20, dx: -2.4, dy: 0, dz: 0.8, light: { range: 12, color: [0.72, 0.92, 0.55] } },
+        { archive: 210, record: 20, dx: 2.4, dy: 0, dz: 0.8, light: { range: 12, color: [0.72, 0.92, 0.55] } },
+        { archive: 306, record: 1, dx: -1.6, dy: 0, dz: 2.4 },
       ],
     },
     interior: null,
     containers: [
-      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41812, dx: 0.0, dy: 0, dz: 1.2, yawDeg: 180, lootBias: 1.35 },
-      { id: 'barrow_chest', role: 'side', where: 'exterior', modelId: 41813, dx: 2.8, dy: 0, dz: 3.0, yawDeg: -45, lootBias: 0.8 },
+      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41812, dx: 0.0, dy: 0, dz: 1.6, yawDeg: 180, lootBias: 1.35 },
+      { id: 'barrow_chest', role: 'side', where: 'exterior', modelId: 41813, dx: 3.2, dy: 0, dz: 4.0, yawDeg: -45, lootBias: 0.8 },
     ],
     encounters: {
       count: [2, 4],
       spawnPoints: [
-        { where: 'exterior', dx: -1.8, dz: 0.8 },
-        { where: 'exterior', dx: 1.8, dz: 0.8 },
-        { where: 'exterior', dx: 0.0, dz: 3.4 },
+        { where: 'exterior', dx: -2.0, dz: 2.0 },
+        { where: 'exterior', dx: 2.0, dz: 2.0 },
+        { where: 'exterior', dx: 0.0, dz: 6.6 },
       ],
       groups: [
         {
@@ -1746,8 +1748,8 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
       ],
       spawnPoints: [
         { cell: [0, 1], dx: 0.0, dz: 0.4 },
-        { cell: [-2, 3], dx: 0.2, dz: 0.0 },
-        { cell: [2, 3], dx: -0.2, dz: 0.0 },
+        { cell: [-2, 2], dx: 0.0, dz: -0.4 },
+        { cell: [2, 2], dx: 0.0, dz: -0.4 },
         { cell: [0, 5], dx: 0.0, dz: 0.2 },
         { cell: [0, 6], dx: 0.0, dz: 0.0 },
       ],
@@ -1850,13 +1852,13 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         { cell: [-2, 3], dx: 0.2, dz: 0.0 },
         { cell: [2, 3], dx: -0.2, dz: 0.0 },
         { cell: [0, 4], dx: 0.0, dz: 0.0 },
-        { cell: [0, 6], dx: 0.0, dz: -0.3 },
+        { cell: [0, 5], dx: 0.0, dz: 0.4 },
       ],
     },
     containers: [
       { id: 'main_chest', role: 'main', where: 'interior', cell: [0, 6], modelId: 41812, dx: 0.0, dy: 0, dz: -0.65, yawDeg: 180, lootBias: 1.4 },
-      { id: 'vault_chest', role: 'side', where: 'interior', cell: [-3, 3], modelId: 41813, dx: -0.5, dy: 0, dz: 0.5, yawDeg: 45, lootBias: 0.9 },
-      { id: 'arcane_coffer', role: 'side', where: 'interior', cell: [3, 3], modelId: 41818, dx: 0.5, dy: 0, dz: 0.5, yawDeg: -45, lootBias: 0.9 },
+      { id: 'vault_chest', role: 'side', where: 'interior', cell: [-3, 3], modelId: 41813, dx: 0.5, dy: 0, dz: 0.5, yawDeg: 45, lootBias: 0.9 },
+      { id: 'arcane_coffer', role: 'side', where: 'interior', cell: [3, 3], modelId: 41818, dx: -0.5, dy: 0, dz: 0.5, yawDeg: -45, lootBias: 0.9 },
     ],
     encounters: {
       count: [2, 4],
@@ -1915,9 +1917,10 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     exterior: {
       entrance: { modelId: 43600, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.02 },
       models: [
+        { modelId: 43510, dx: 0, dy: 0, dz: -1.2, yawDeg: 90, sinkM: 0.25 },
         { modelId: 41241, dx: 3.8, dy: 0, dz: 1.8, yawDeg: -35, sinkM: 0.05 },
         { modelId: 74086, dx: -3.6, dy: 0, dz: 2.2, yawDeg: 0, sinkM: 0.1 },
-        { modelId: 43510, dx: -2.6, dy: 0, dz: -2.4, yawDeg: 75, sinkM: 0.15 },
+        { modelId: 43510, dx: -3.2, dy: 0, dz: -2.8, yawDeg: 75, sinkM: 0.15 },
       ],
       flats: [],
     },
@@ -1934,11 +1937,11 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         [0, 3], [0, 4], [1, 4], [-1, 4],
       ],
       props: [
-        { modelId: 41116, cell: [1, 1], dx: 0.9, dz: 0.0, yawDeg: 90 },
+        { modelId: 41116, cell: [1, 1], dx: 0.9, dz: 0.0, yawDeg: 270 },
         { modelId: 41105, cell: [0, 1], dx: -0.5, dz: 0.6, yawDeg: 0 },
         { modelId: 41108, cell: [-1, 1], dx: -0.4, dz: -0.2, yawDeg: 0 },
-        { modelId: 41000, cell: [-2, 4], dx: -0.3, dz: 0.5, yawDeg: 90 },
-        { modelId: 41834, cell: [2, 3], dx: 0.6, dz: 0.4, yawDeg: 15 },
+        { modelId: 41000, cell: [-2, 4], dx: -0.5, dz: -0.2, yawDeg: 90 },
+        { modelId: 41834, cell: [2, 3], dx: 0.25, dz: 0.4, yawDeg: 15 },
       ],
       flats: [
         { archive: 210, record: 13, cell: [0, 1], dx: 0.0, dy: 1.5, dz: 0.0 },
@@ -1948,7 +1951,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         { archive: 205, record: 0, cell: [-1, 1], dx: 0.6, dy: 0.0, dz: 0.6 },
       ],
       spawnPoints: [
-        { cell: [0, 1], dx: 0.0, dz: 0.3 },
+        { cell: [0, 1], dx: 0.5, dz: -0.4 },
         { cell: [2, 2], dx: -0.2, dz: 0.0 },
         { cell: [-2, 3], dx: 0.3, dz: 0.2 },
         { cell: [0, 4], dx: 0.0, dz: -0.2 },
@@ -1956,7 +1959,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     },
     containers: [
       { id: 'main_chest', role: 'main', where: 'interior', cell: [0, 4], modelId: 41811, dx: 0.0, dy: 0, dz: 0.85, yawDeg: 180, lootBias: 1.2 },
-      { id: 'pantry_crate', role: 'side', where: 'interior', cell: [-2, 4], modelId: 41818, dx: 0.7, dy: 0, dz: 0.75, yawDeg: -30, lootBias: 0.75 },
+      { id: 'pantry_crate', role: 'side', where: 'interior', cell: [-2, 4], modelId: 41818, dx: 0.8, dy: 0, dz: 0.7, yawDeg: -30, lootBias: 0.75 },
     ],
     encounters: {
       count: [2, 4],
@@ -2012,36 +2015,36 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     climates: ['Temperate', 'Mountain', 'Desert', 'Swamp'],
     placement: {
       mode: 'sea',
-      radius: 11,
-      island: { plateauRadius: 10.5, skirtRadius: 18.5, deckY: 1.5, baseY: -4.5, segments: 24, archive: 7, record: 3 },
+      radius: 13,
+      island: { plateauRadius: 12.5, skirtRadius: 20.5, deckY: 1.5, baseY: -4.5, segments: 24, archive: 7, record: 3 },
     },
     overworldIcon: { modelId: 41227, heightM: 16 },
     exterior: {
       models: [
-        { modelId: 41504, dx: -1.2, dy: 0.0, dz: 7.4, yawDeg: 25, sinkM: 0.02 },
-        { modelId: 41227, dx: -3.2, dy: 0, dz: -3.6, yawDeg: 25, sinkM: 0.1 },
-        { modelId: 43510, dx: 3.6, dy: 0, dz: -2.2, yawDeg: -35, sinkM: 0.1 },
-        { modelId: 41704, dx: -5.8, dy: 0, dz: 2.2, yawDeg: 40, sinkM: 0.1 },
-        { modelId: 41705, dx: 5.5, dy: 0, dz: 3.0, yawDeg: -20, sinkM: 0.1 },
-        { modelId: 41822, dx: 2.2, dy: 0, dz: 3.2, yawDeg: 15, sinkM: 0.02 },
+        { modelId: 41504, dx: -0.8, dy: 0.0, dz: 6.8, yawDeg: 75, sinkM: 0.02 },
+        { modelId: 41227, dx: -4.8, dy: 0, dz: -4.6, yawDeg: 25, sinkM: 0.1 },
+        { modelId: 43510, dx: 4.0, dy: 0, dz: -2.4, yawDeg: -35, sinkM: 0.1 },
+        { modelId: 41704, dx: -6.4, dy: 0, dz: 2.2, yawDeg: 40, sinkM: 0.1 },
+        { modelId: 41705, dx: 6.2, dy: 0, dz: 3.0, yawDeg: -20, sinkM: 0.1 },
+        { modelId: 41822, dx: 3.2, dy: 0, dz: 3.6, yawDeg: 15, sinkM: 0.02 },
       ],
       flats: [
         { archive: 210, record: 1, dx: 0.0, dy: 0, dz: 0.5, light: { range: 14, color: [1.0, 0.72, 0.38] } },
-        { archive: 205, record: 24, dx: 2.4, dy: 0, dz: -0.6 },
+        { archive: 205, record: 24, dx: 1.6, dy: 0, dz: -0.8 },
       ],
     },
     interior: null,
     containers: [
-      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, lockChance: 0.65, dx: -0.8, dy: 0, dz: -2.6, yawDeg: 180, lootBias: 1.45 },
-      { id: 'reef_crates', role: 'side', where: 'exterior', modelId: 41834, dx: 3.2, dy: 0, dz: 1.4, yawDeg: -20, lootBias: 0.9 },
+      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, lockChance: 0.65, dx: 0.0, dy: 0, dz: -2.6, yawDeg: 180, lootBias: 1.45 },
+      { id: 'reef_crates', role: 'side', where: 'exterior', modelId: 41834, dx: 3.6, dy: 0, dz: 1.4, yawDeg: -20, lootBias: 0.9 },
     ],
     encounters: {
       count: [2, 4],
       spawnPoints: [
-        { where: 'exterior', dx: -2.4, dz: 3.2 },
-        { where: 'exterior', dx: 2.6, dz: 2.4 },
-        { where: 'exterior', dx: 0.0, dz: 5.2 },
-        { where: 'exterior', dx: 0.8, dz: 1.4 },
+        { where: 'exterior', dx: -3.2, dz: 2.0 },
+        { where: 'exterior', dx: 1.6, dz: 2.8 },
+        { where: 'exterior', dx: -0.5, dz: 3.2 },
+        { where: 'exterior', dx: -1.4, dz: -0.8 },
       ],
       groups: [
         {
@@ -2102,7 +2105,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
         { modelId: 43005, dx: 0.0, dy: 0, dz: 4.0, yawDeg: 0, sinkM: 0.1 },
         { modelId: 62316, dx: -4.2, dy: 0, dz: -1.4, yawDeg: 15, sinkM: 0.1 },
         { modelId: 62316, dx: 4.2, dy: 0, dz: -1.4, yawDeg: -15, sinkM: 0.1 },
-        { modelId: 74091, dx: 0.0, dy: 0, dz: -1.2, yawDeg: 0, sinkM: 0.05 },
+        { modelId: 74091, dx: 0.0, dy: 0, dz: -0.4, yawDeg: 0, sinkM: 0.05 },
         { modelId: 41720, dx: -4.8, dy: 0, dz: 2.6, yawDeg: 35, sinkM: 0.15 },
       ],
       flats: [
@@ -2113,7 +2116,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     },
     interior: null,
     containers: [
-      { id: 'main_pile', role: 'main', where: 'exterior', visual: 'pile', archive: 216, record: 0, dx: 0.0, dy: 0, dz: 0.4, lootBias: 1.4 },
+      { id: 'main_pile', role: 'main', where: 'exterior', visual: 'pile', archive: 216, record: 0, dx: 0.0, dy: 0, dz: 1.4, lootBias: 1.4 },
       { id: 'atoll_pile', role: 'side', where: 'exterior', visual: 'pile', archive: 216, record: 26, dx: 2.4, dy: 0, dz: 1.2, lootBias: 0.85 },
     ],
     encounters: {
@@ -2160,33 +2163,33 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     name: 'Crumbling Border Keep',
     weight: 9,
     climates: ['Temperate', 'Mountain', 'Desert'],
-    placement: { mode: 'flat', radius: 10, maxSlope: 1.6 },
+    placement: { mode: 'flat', radius: 17, maxSlope: 1.6 },
     overworldIcon: { modelId: 853, heightM: 16 },
     exterior: {
       models: [
-        { modelId: 853, dx: 0.0, dy: 0, dz: -4.5, yawDeg: 0, sinkM: 0.2 },
-        { modelId: 43506, dx: -6.8, dy: 0, dz: 1.5, yawDeg: 85, sinkM: 0.25 },
-        { modelId: 43508, dx: 6.8, dy: 0, dz: 1.5, yawDeg: -85, sinkM: 0.25 },
-        { modelId: 43503, dx: -5.8, dy: 0, dz: -3.5, yawDeg: 20, sinkM: 0.25 },
-        { modelId: 41227, dx: 6.0, dy: 0, dz: -3.5, yawDeg: -20, sinkM: 0.15 },
+        { modelId: 853, dx: 0.0, dy: 0, dz: -7.5, yawDeg: 0, sinkM: 0.2 },
+        { modelId: 43506, dx: -9.5, dy: 0, dz: 4.5, yawDeg: 85, sinkM: 0.25 },
+        { modelId: 43508, dx: 10.5, dy: 0, dz: 4.5, yawDeg: -85, sinkM: 0.25 },
+        { modelId: 43503, dx: -9.0, dy: 0, dz: -5.5, yawDeg: 20, sinkM: 0.25 },
+        { modelId: 41227, dx: 10.2, dy: 0, dz: -5.5, yawDeg: -20, sinkM: 0.15 },
       ],
       flats: [
-        { archive: 210, record: 1, dx: 0.0, dy: 0, dz: 1.2, light: { range: 13, color: [1.0, 0.72, 0.38] } },
-        { archive: 207, record: 14, dx: -2.6, dy: 0, dz: -1.2 },
-        { archive: 205, record: 24, dx: 2.4, dy: 0, dz: 1.4 },
+        { archive: 210, record: 1, dx: 0.0, dy: 0, dz: 5.0, light: { range: 13, color: [1.0, 0.72, 0.38] } },
+        { archive: 207, record: 14, dx: -2.8, dy: 0, dz: 2.5 },
+        { archive: 205, record: 24, dx: 3.0, dy: 0, dz: 4.5 },
       ],
     },
     interior: null,
     containers: [
-      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, lockChance: 0.65, dx: 0.0, dy: 0, dz: -0.6, yawDeg: 180, lootBias: 1.35 },
-      { id: 'armory_crate', role: 'side', where: 'exterior', modelId: 41834, dx: -3.4, dy: 0, dz: 0.4, yawDeg: 25, lootBias: 0.9 },
+      { id: 'main_chest', role: 'main', where: 'exterior', modelId: 41811, lockChance: 0.65, dx: 0.0, dy: 0, dz: 2.2, yawDeg: 180, lootBias: 1.35 },
+      { id: 'armory_crate', role: 'side', where: 'exterior', modelId: 41834, dx: -4.2, dy: 0, dz: 3.0, yawDeg: 25, lootBias: 0.9 },
     ],
     encounters: {
       count: [2, 4],
       spawnPoints: [
-        { where: 'exterior', dx: -1.6, dz: 1.8 },
-        { where: 'exterior', dx: 1.8, dz: 0.4 },
-        { where: 'exterior', dx: 0.0, dz: 3.6 },
+        { where: 'exterior', dx: -2.5, dz: 6.4 },
+        { where: 'exterior', dx: 2.5, dz: 6.0 },
+        { where: 'exterior', dx: 0.0, dz: 8.2 },
       ],
       groups: [
         {
@@ -2240,7 +2243,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
       models: [
         { modelId: 41731, dx: -4.6, dy: 0, dz: 3.2, yawDeg: 15, sinkM: 0.05 },
         { modelId: 41732, dx: 4.6, dy: 0, dz: 3.2, yawDeg: -15, sinkM: 0.05 },
-        { modelId: 41706, dx: 4.8, dy: 0, dz: -2.4, yawDeg: 25, sinkM: 0.2 },
+        { modelId: 41706, dx: 5.5, dy: 0, dz: -2.6, yawDeg: 25, sinkM: 0.2 },
       ],
       flats: [],
     },

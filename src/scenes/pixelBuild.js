@@ -1098,6 +1098,11 @@ export function createPixelBuild(host) {
         const cpu = wodRockUvs(cpuModels.get(m.modelId), m.matrix, m.modelId);   // FB1001-WODROCK (Mac: "Retexture them to be as detailed as possible"): a piece stretched 4x or more draws its planes unfolded at its pebble's own texel density (world/worldOfDaggerfall/wodRockUv.js) - new UVs only, its positions and indices the model's own arrays; a camp or a house is the same object
         const box = transformedAabb(archAabb(m.modelId, cpu.positions), m.matrix);
         const pickMeta = stood[m.pick];
+        const sx = Math.hypot(m.matrix[0], m.matrix[1], m.matrix[2]);
+        const sy = Math.hypot(m.matrix[4], m.matrix[5], m.matrix[6]);
+        const sz = Math.hypot(m.matrix[8], m.matrix[9], m.matrix[10]);
+        const maxScale = Math.max(sx, sy, sz);
+        const isScaledBoulder = (m.modelId === 60610 || (m.modelId >= 60711 && m.modelId <= 60719)) && maxScale > 2.2;
         if (pickMeta?.expanded) {
           await remapSubMeshes(gpu.subMeshes, texRemap, climateArchive, pipeline, climateBase);
           const isKit = String(pickMeta.prefabName ?? '').startsWith('DFF_WOD_');
@@ -1105,7 +1110,7 @@ export function createPixelBuild(host) {
           const mcz = (box[2] + box[5]) * 0.5 / 6.4;
           const r = pickMeta.rect;
           const outsideRect = r && (mcx < r.x || mcx > r.x + r.width || mcz < r.y || mcz > r.y + r.height);
-          if (isKit || outsideRect) {
+          if (isKit || (outsideRect && !isScaledBoulder)) {
             const dy = lowestGroundUnder(samples, box) - box[1];
             if (Number.isFinite(dy)) { m.matrix[13] += dy; box[1] += dy; box[4] += dy; }
           }
@@ -1116,9 +1121,11 @@ export function createPixelBuild(host) {
         // it is eased toward it (flattenForLocation), and the shrubs ring the site in that band, at heights the
         // author read off the ground of the one place they were laid out. They hung over ground falling away (DFU's
         // too). Its mesh's foot goes to the lowest ground under the middle of its footprint, collider and all.
-        if (isWodShrub(m.modelId, stood[m.pick]?.name)) {   // ROCK-SUNK (2026-10-02, the field: "Insane glitched geometry over at Hadus"): the rock fields build their outcrops of the same model - boulders scaled 5.6 to 95, set into the piles on purpose - and standing those on their lowest corner raised shards hundreds of metres into the sky round Hadus; a Rocks or Mountains site keeps the mod's height (world/worldOfDaggerfall/wodLocationObjects.js isWodShrub)
-          const dy = lowestGroundUnder(samples, box) - box[1];
-          m.matrix[13] += dy; box[1] += dy; box[4] += dy;
+        if (!isScaledBoulder) {
+          if (isWodShrub(m.modelId, stood[m.pick]?.name)) {   // ROCK-SUNK (2026-10-02, the field: "Insane glitched geometry over at Hadus"): the rock fields build their outcrops of the same model - boulders scaled 5.6 to 95, set into the piles on purpose - and standing those on their lowest corner raised shards hundreds of metres into the sky round Hadus; a Rocks or Mountains site (and giant cave boulders scaled > 2.2x) keeps the mod's height (world/worldOfDaggerfall/wodLocationObjects.js isWodShrub)
+            const dy = lowestGroundUnder(samples, box) - box[1];
+            m.matrix[13] += dy; box[1] += dy; box[4] += dy;
+          }
         }
         // ROCK-SEAT (world/worldOfDaggerfall/wodLocationObjects.js rockSeatDrop): a rock field's piece hanging over ground that falls away
         // under it is lowered into the ground - its open underside never stands in the air; one in the ground stays put

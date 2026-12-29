@@ -39,6 +39,10 @@ test('all 12 entrance blueprints pass schema, radius <= 18, models <= 14, lights
   assert.equal(overworld, 5);
   assert.equal(underground, 7);
   assert.equal(listMiniLocationBlueprints().length, 33);
+  const gatehouse = MINI_DUNGEON_ENTRANCE_BLUEPRINTS.find((b) => b.id === 'ruined_gatehouse');
+  const bastion = MINI_DUNGEON_ENTRANCE_BLUEPRINTS.find((b) => b.id === 'imperial_border_bastion');
+  assert.equal(gatehouse?.overworldIcon?.modelId, 506);
+  assert.notEqual(gatehouse?.exterior?.models?.[0]?.modelId, bastion?.exterior?.models?.[0]?.modelId);
 });
 
 test('miniDungeonsEntrances toggle filters picker while getMiniLocationBlueprint still resolves saved sites', () => {

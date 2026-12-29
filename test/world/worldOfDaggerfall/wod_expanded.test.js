@@ -6,6 +6,7 @@ import path from 'node:path';
 
 import {
   buildExpandedPrefab,
+  expandedSiteFootprint,
   registerExpandedStockPrefabText,
   EXPANDED_STOCK_PREFABS,
   EXPANDED_MAX_MODELS,
@@ -14,6 +15,7 @@ import {
   HOSTILE_PREFAB_IDS,
   KIT_PREFABS,
 } from '../../../src/world/worldOfDaggerfall/wodExpandedPrefabs.js';
+import { classifyObject, isWodShrub, WOD_SPAWN_TYPE } from '../../../src/world/worldOfDaggerfall/wodLocationObjects.js';
 
 const VENDOR_PREFAB_DIR = path.join(process.cwd(), 'vendor', 'world-of-daggerfall', 'LocationPrefab');
 for (const name of EXPANDED_STOCK_PREFABS) {
@@ -61,7 +63,7 @@ test('expanded stock pool has 17 prefabs and excludes 95-model BanditFort_03 and
 });
 
 test('all kit-bashed prefabs respect caps, silhouette separation, and safe hearth braziers', () => {
-  const forbidden = new Set(['860', '859', '43800', '43202', '43204', '42001', '726', '62317']);
+  const forbidden = new Set(['506', '860', '859', '43800', '43202', '43204', '42001', '726', '62317']);
   const banned = new Set(['726', '62317', '62112', '41214', '42514', '41212', '450', '41005', '21107', '41325']);
   for (const id of Object.keys(KIT_PREFABS)) {
     const p = buildExpandedPrefab(id, 1337, { yawRad: 0.7 });
@@ -241,9 +243,27 @@ test('openExpandedWodStub provides standalone non-vendor loader interface', asyn
   assert.equal(pl.models.length, 0);
 });
 
-test('HOSTILE_PREFAB_IDS includes WOD_Ruins_04 and WOD_Nature_01, and Dibella allows Skyrim', () => {
+test('HOSTILE_PREFAB_IDS includes every expanded prefab containing an Enemy spawner (incl. WOD_Ruins_01..06)', () => {
   assert.equal(HOSTILE_PREFAB_IDS.has('WOD_Ruins_04'), true);
   assert.equal(HOSTILE_PREFAB_IDS.has('WOD_Nature_01'), true);
+  for (const id of [...Object.keys(KIT_PREFABS), ...EXPANDED_STOCK_PREFABS]) {
+    const p = buildExpandedPrefab(id, 42);
+    assert.ok(p, `prefab ${id} should build`);
+    const hasEnemy = p.obj.some((o) => classifyObject(o).spawners?.some((s) => s.spawnType === WOD_SPAWN_TYPE.Enemy));
+    if (hasEnemy) {
+      assert.equal(HOSTILE_PREFAB_IDS.has(id), true, `prefab ${id} spawns enemies and must be in HOSTILE_PREFAB_IDS`);
+    }
+  }
+
+  // B8: giant scaled cave boulders (60610 with scale > 2.2) must never be treated as small camp shrubs
+  assert.equal(isWodShrub(60610, 'WOD_BanditCamp_04', { x: 1, y: 1, z: 1 }), true);
+  assert.equal(isWodShrub(60610, 'WOD_BanditCamp_04', { x: 2.8, y: 10.5, z: 4.0 }), false);
+  assert.equal(isWodShrub(60610, 'Rocks', { x: 1, y: 1, z: 1 }), false);
+
+  // B12: expandedSiteFootprint must cover real building half-extents for rotated kit towers
+  const wt = buildExpandedPrefab('DFF_WOD_Watchtower_01', 1, { yawRad: Math.PI / 2 });
+  const fp = expandedSiteFootprint(wt, { x: 20, y: 20, width: wt.width, height: wt.height });
+  assert.ok((fp.xMax - fp.xMin) * 6.4 >= 25.6, 'expandedSiteFootprint must span rotated tower extents');
 
   let foundSkyrimDibella = false;
   for (let px = 1200; px < 1700 && !foundSkyrimDibella; px++) {

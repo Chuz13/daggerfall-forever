@@ -5689,8 +5689,10 @@ export async function bootWorld(canvas, renderer, params, status) {
           if (found) break;
         }
       }
-      const hit = collider.surfaceHit([sx, y + 0.2, sz], _DOWN, 3);   // AlignControllerToGround's ray, cast the frame the foe is made
-      exteriorFoes.spawnFoe(act.mobileType, [sx, y, sz], { yaw: act.yawDeg * Math.PI / 180, gender: act.gender, allied: act.allied, placed: true, groundAlign: { hitDist: hitDistance(hit) }, site: wodSiteOf(p, w) })   // WOD7: tagged with its marker
+      const gy = (sx !== x || sz !== z) ? collider?.heightAt?.(sx, sz) : NaN;
+      const sy = Number.isFinite(gy) ? gy : y;
+      const hit = collider.surfaceHit([sx, sy + 0.2, sz], _DOWN, 3);   // AlignControllerToGround's ray, cast the frame the foe is made
+      exteriorFoes.spawnFoe(act.mobileType, [sx, sy, sz], { yaw: act.yawDeg * Math.PI / 180, gender: act.gender, allied: act.allied, placed: true, groundAlign: { hitDist: hitDistance(hit) }, site: wodSiteOf(p, w) })   // WOD7: tagged with its marker
         .then((f) => { if (f && !act.hostile && f.ai) f.ai.isHostile = false; })   // MobileReactions.Passive
         .catch(() => {});
       // SEASON1 part two (Seats-Arc 9.3): an Orc Raid's camp stands its foes twice - the second a pace beside the first
@@ -8691,7 +8693,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // and online the cell's, off their openers' foes frames (`pg`). Kept in the world frame (the camps' wire converters),
   // drawn on the flats' axis in the street, and WALKED INTO: the Mages Guild's arrival (teleportTo - free, at once),
   // behind its own black (the guild box's smash, ui/teleportPopUp.js _yes). A destination is named off this map.
-  let _portalRestores = 0; const portalGates = createPortalGates({   // _portalRestores: the restore count the portals last ended at (save.js restoresSoFar) - one line, so the cites below it hold
+  let _portalRestores = 0, _mdRestores = 0; const portalGates = createPortalGates({   // _portalRestores: the restore count the portals last ended at (save.js restoresSoFar) - one line, so the cites below it hold
     renderer, audio, toScene: (p) => campToScene(p), toWire: (p) => campToWire(p),
     destOf: (x, y) => {
       if (!onTheBay(x, y)) {
@@ -18259,6 +18261,9 @@ export async function bootWorld(canvas, renderer, params, status) {
       clearAllUndeadMinions();
       _undeadMinionFoes.clear();
       clearAllCorpses();
+      miniDungeonsHost?.restore?.(extras.modData?.miniDungeons ?? snap?.miniDungeons ?? null);
+      _travelIgnoredMiniDungeons.clear();
+      _mdRestores = restoresSoFar();
       setWorldMinutes(extras.classicMinutes ?? worldMinutes());
       magic.setReadiedByIndex(extras.readiedSpellIndex ?? null, spellsByIndex);
       // Q4-v: the quest envelope rides the same slot; a pre-Q4-v save
@@ -18316,8 +18321,6 @@ export async function bootWorld(canvas, renderer, params, status) {
         // is landing (GameObjectHelper.cs:1073-1076) and overlays the
         // saved pools once the fresh ones are minted.
         if (extras.interior?.caravanRoom) extras.interior = { ...extras.interior, caravanAt: parkedCaravanAt(extras.modData?.[HCC_VENDOR] ?? null) };   // WAGONS2 (AUDIT): the save's caravan where it was parked (the runtime's is restored after)
-        miniDungeonsHost?.restore?.(extras.modData?.miniDungeons ?? snap?.miniDungeons ?? null);
-        _travelIgnoredMiniDungeons.clear();
         const _qlIntAt = performance.now();
         const inside = extras.interior
           ? await (modes?.restoreInterior?.(extras.interior, [lx, ly, lz], {
@@ -18627,6 +18630,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     if (!extras) return false;
     miniDungeonsHost?.destroyAll?.();
     _travelIgnoredMiniDungeons.clear();
+    _mdRestores = restoresSoFar();
     autoBuildArms(playerEntity);   // MWA1: the classic save's character too
     // AUDIT 58: StartFromClassicSave.cs:616 -
     // `Banking.DaggerfallBankManager.AssignShipToPlayer(saveVars
@@ -19119,6 +19123,8 @@ export async function bootWorld(canvas, renderer, params, status) {
           locationType: loc.mapTableData?.locationType ?? summary.locationType,
           hasCustomPosition: hasCustomLocationPosition(loc),
           multiSlice: false,
+          shape: r.shape ?? null,
+          paths: built.get(`${pixel.x},${pixel.y}`)?.paths ?? null,
         };
       }
       const loc = locationIndex.get(`${pixel.x},${pixel.y}`) ?? null;
@@ -19130,6 +19136,8 @@ export async function bootWorld(canvas, renderer, params, status) {
         locationType: loc.mapTableData?.locationType ?? LOCATION_TYPES.TownCity,
         hasCustomPosition: hasCustomLocationPosition(loc),
         multiSlice: isMultiSliceCapital(loc),
+        shape: r.shape ?? null,
+        paths: built.get(`${pixel.x},${pixel.y}`)?.paths ?? null,
       };
     },
     // SPAWN-TRAVEL (2026-09-25, a crash report: "Error finding location Daggerfall : The Jubul Monastery (208,189)"):
@@ -36327,7 +36335,7 @@ const _grassEyeScratch = new Float32Array(3);
     // the whole indoor visit, swept only on the first frame back
     // outside. DestroyLightSources_OnTransition is an EVENT in the mod
     // (0x7d1), not a frame-tail chore.
-    if (restoresSoFar() !== _portalRestores) { _portalRestores = restoresSoFar(); portalGates.clear(); livingDivers?.clear(); livingRemains?.clear(); _livingRemainsPlace.clear(); }   // PORTAL1: A LOAD ENDS EVERY PORTAL STANDING - asked at the one door every load passes (save.js restorePlayer: the world's, a classic import, a dungeon's own), so no branch of any load keeps one (AUDIT PORTAL1 U9); the save's pack is the truth. AUDIT LW-II-2 D2: and LETS THE DEEP'S LAYERS GO - a same-dungeon load keeps the pool, so the divers read the bodies its rewind cut as cut down beside the player (a death, a slaying, in the loaded game) and the remains a pile it wiped as taken (spent); met and laid again from the save's world
+    if (restoresSoFar() !== _portalRestores) { _portalRestores = restoresSoFar(); portalGates.clear(); livingDivers?.clear(); livingRemains?.clear(); _livingRemainsPlace.clear(); if (restoresSoFar() !== _mdRestores) { _mdRestores = restoresSoFar(); miniDungeonsHost?.destroyAll?.(); _travelIgnoredMiniDungeons.clear(); } }   // PORTAL1: A LOAD ENDS EVERY PORTAL STANDING - asked at the one door every load passes (save.js restorePlayer: the world's, a classic import, a dungeon's own), so no branch of any load keeps one (AUDIT PORTAL1 U9); the save's pack is the truth. AUDIT LW-II-2 D2: and LETS THE DEEP'S LAYERS GO - a same-dungeon load keeps the pool, so the divers read the bodies its rewind cut as cut down beside the player (a death, a slaying, in the loaded game) and the remains a pile it wiped as taken (spent); met and laid again from the save's world
     if (_bootLoaded) { const gift = takePortalGiftNotice(); if (gift) townTalk.say(PORTAL_TEXT.gift(gift)); }   // PORTAL-GIFT: the stones a load gave, said once the world stands - every load's (the boot's, F9's, a dungeon's own), in every mode
     if (_mode() !== _torchesMode) { droppedTorches.destroyAll(); weaponRig.silenceTorch();   /* DISC6: the street's rig leaves (or retakes) the frame - its torch loop falls silent, and the rig that ticks starts its own */ if (_torchesMode === 'exterior') { closeBrokerDoor(); sigilBroker?.destroyAll(); }   /* AUDIT SET W2: the street left (the gate's court entered under the veil's 1.2 s, an interior, a travel) - her window shut and her post down, never carried in */ if (_torchesMode === 'exterior') lefay?.destroyAll();   /* LEFAY1: the monument's collider down, never carried in */ if (_torchesMode === 'exterior') { roadShrinesHost?.destroyAll(); _travelIgnoredPositions.clear(); } if (_torchesMode === 'exterior') miniDungeonsHost?.standDown?.(); if (_torchesMode === 'exterior') poiHost?.standDown();   /* POI-2: the POIs' colliders down, never carried in - AUDIT POI R8: their models kept, placed again on the way out */ portalGates.forgetSteps(); _torchesMode = _mode(); }   // HT1; PORTAL1: the step forgotten at every change of place
     mwViewStepOrbitInput({
@@ -36657,8 +36665,8 @@ const _grassEyeScratch = new Float32Array(3);
                   _travelIgnoredMiniDungeons.add(mdHit.siteId);
                   miniDungeonsHost.director.markSpottedHud(mdHit.siteId);
                   if (mdHit.promptMode === 'toast') {
-                    townTalk?.say?.(mdHit.spottedText, 5);
-                    setMidScreenText(mdHit.spottedText, 4);
+                    tvSay(mdHit.spottedText, 5);
+                    setMidScreenText(mdHit.spottedText, 4 * Math.max(1, worldTimeScale()));
                   } else {
                   miniDungeonPrompted = true;
                   resetTimeScale();
@@ -36679,7 +36687,8 @@ const _grassEyeScratch = new Float32Array(3);
                         code: 'Digit2',
                         label: `2 - ${t('miniDungeons.travelInterrupt.stop', 'Stop here')}`,
                         action: () => {
-                          travelOptions.interruptTravel();
+                          travelOptions.messages?.pauseTravel?.();
+                          if (travelOptions.state?.autopilot) travelOptions.interruptTravel();
                         },
                       },
                       {
@@ -36829,7 +36838,8 @@ const _grassEyeScratch = new Float32Array(3);
                       code: 'Digit1',
                       label: `1 - ${t('apotheosis.travelInterrupt.yes', 'Yes, stop here')}`,
                       action: () => {
-                        travelOptions.interruptTravel();
+                        travelOptions.messages?.pauseTravel?.();
+                        if (travelOptions.state?.autopilot) travelOptions.interruptTravel();
                         hit.onStop?.();
                       },
                     },

@@ -9563,7 +9563,7 @@ let _lastInteriorNecroAlertMs = 0;
         mdOutYaw = safeExit.yaw;
       } else {
         const outYaw = Number.isFinite(s.yaw) ? s.yaw : 0;
-        const ent = leavingMiniDungeon.bp?.exterior?.entrance;
+        const ent = getMiniLocationBlueprint(leavingMiniDungeon.typeId)?.exterior?.entrance;
         const dist = ent?.modelId === 43600 ? 2.8 : 4.6;
         const tVec = leavingMdDoor?.pixelTranslation ?? host.miniDungeonsHost?.pixelTranslation?.(s.px, s.py);
         if (tVec) {

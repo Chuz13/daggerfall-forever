@@ -7,7 +7,7 @@ import { inBay } from '../tamriel/tamrielFrame.js';
 import { roadRoom } from '../road/roadBand.js';
 import { bridgeFrame } from '../road/roadBridges.js';
 import { WOD_OCEAN_REGIONS } from './wodLocationLoader.js';
-import { buildExpandedPrefab, expandedSiteFootprint, EXPANDED_STOCK_PREFABS, HOSTILE_PREFAB_IDS } from './wodExpandedPrefabs.js';
+import { buildExpandedPrefab, expandedObjectHalfExtentM, expandedSiteFootprint, EXPANDED_STOCK_PREFABS, HOSTILE_PREFAB_IDS } from './wodExpandedPrefabs.js';
 
 const TILE_M = 6.4;
 const ROADSIDE_TAN_MAX = Math.tan(8 * Math.PI / 180);   // <= 8 deg roadside
@@ -110,14 +110,26 @@ function nearBridge(bridges, px, py, cx, cz) {
 function footprintCornersClearOfRoad(roads, px, py, prefab, rect, minEdgeM) {
   if (!roads) return true;
   const fp = expandedSiteFootprint(prefab, rect, 2.0, TILE_M);
-  const corners = [
-    [fp.xMin * TILE_M, fp.yMin * TILE_M],
-    [fp.xMax * TILE_M, fp.yMin * TILE_M],
-    [fp.xMin * TILE_M, fp.yMax * TILE_M],
-    [fp.xMax * TILE_M, fp.yMax * TILE_M],
+  const x0 = fp.xMin * TILE_M, x1 = fp.xMax * TILE_M;
+  const z0 = fp.yMin * TILE_M, z1 = fp.yMax * TILE_M;
+  const xm = (x0 + x1) * 0.5, zm = (z0 + z1) * 0.5;
+  const probes = [
+    [xm, zm],
+    [x0, z0], [x1, z0], [x0, z1], [x1, z1],
+    [xm, z0], [xm, z1], [x0, zm], [x1, zm],
   ];
-  for (const [x, z] of corners) {
+  for (const [x, z] of probes) {
     if (roadRoom(roads, px, py, x, z, minEdgeM + 4) < minEdgeM) return false;
+  }
+  const baseX = rect.x * TILE_M;
+  const baseZ = rect.y * TILE_M;
+  for (const o of prefab?.obj ?? []) {
+    const ox = baseX + o.pos.x;
+    const oz = baseZ + o.pos.z;
+    const req = o.type === 0
+      ? Math.max(minEdgeM, Math.max(8.0, expandedObjectHalfExtentM(o) + ROAD_EDGE_MIN_M))
+      : Math.max(minEdgeM, 2.5);
+    if (roadRoom(roads, px, py, ox, oz, req + 4) < req) return false;
   }
   return true;
 }
@@ -202,7 +214,10 @@ export function pickExpandedWod(tile, ctx = {}) {
     if (!probePrefab) continue;
     const cx = (tx + probePrefab.width * 0.5) * TILE_M;
     const cz = (tz + probePrefab.height * 0.5) * TILE_M;
-    if (roads && isHostile && roadRoom(roads, px, py, cx, cz, HOSTILE_ROAD_MIN_M + 2) < HOSTILE_ROAD_MIN_M) continue;
+    if (roads) {
+      const minCenter = isHostile ? HOSTILE_ROAD_MIN_M : ROAD_EDGE_MIN_M + 8.0;
+      if (roadRoom(roads, px, py, cx, cz, minCenter + 2) < minCenter) continue;
+    }
     if (nearBridge(bridges, px, py, cx, cz)) continue;
     const yawRad = ((aSeed >>> 16) & 7) * (Math.PI / 4);
     const prefab = buildExpandedPrefab(chosenId, aSeed, { yawRad });

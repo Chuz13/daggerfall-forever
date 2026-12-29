@@ -438,6 +438,225 @@ export function curvedPathForwardDirection(
   return bestBit;
 }
 
+/**
+ * Opposite compass edge bit (`N <-> S`, `E <-> W`, `NE <-> SW`, `NW <-> SE`), or `0`.
+ * @param {number} bit
+ */
+export function oppositeDirection(bit) {
+  switch (bit) {
+    case N: return S;
+    case NE: return SW;
+    case E: return W;
+    case SE: return NW;
+    case S: return N;
+    case SW: return NE;
+    case W: return E;
+    case NW: return SE;
+    default: return 0;
+  }
+}
+
+/**
+ * Past-Bay inward stem resolver for unpaired `checkEnd` segments (1-bit dead-ends and
+ * T-junction stems): returns the stem's edge bit when the player stands on it facing inward
+ * toward the pixel center within `maxAngleDeg` (so FollowPaths can walk to `targetPixel(0)`).
+ * @param {number} pathsDataPt
+ * @param {number} posInMpX
+ * @param {number} posInMpZ
+ * @param {number} yawDegrees
+ * @param {{ toleranceTiles?: number, maxAngleDeg?: number }} [opts]
+ */
+export function curvedPathInwardStem(
+  pathsDataPt,
+  posInMpX,
+  posInMpZ,
+  yawDegrees,
+  { toleranceTiles = CURVE_ON_PATH_TILES, maxAngleDeg = 75 } = {},
+) {
+  const data = pathsDataPt & 0xff;
+  if (data === 0) return 0;
+  const ks = [];
+  for (let k = 0; k < 8; k++) if (data & DIR_DELTA[k][0]) ks.push(k);
+  if (ks.length === 2) return 0;
+
+  const ends = [];
+  if (ks.length === 1) {
+    ends.push(ks[0]);
+  } else {
+    const paired = new Set();
+    for (let i = 0; i < ks.length; i++) {
+      for (let j = i + 1; j < ks.length; j++) {
+        const d = Math.abs(ks[i] - ks[j]);
+        if (Math.min(d, 8 - d) >= 3) {
+          paired.add(ks[i]);
+          paired.add(ks[j]);
+        }
+      }
+    }
+    for (const k of ks) if (!paired.has(k)) ends.push(k);
+  }
+  if (ends.length === 0) return 0;
+
+  const tx = posInMpX / T_SIZE;
+  const tz = posInMpZ / T_SIZE;
+  const yaw = normalisedYaw(yawDegrees);
+  let bestBit = 0;
+  let bestAng = maxAngleDeg + 1e-6;
+  let bestDist = Infinity;
+
+  for (const ka of ends) {
+    const bit = DIR_DELTA[ka][0];
+    const a = CURVE_EXIT.get(bit);
+    if (!a) continue;
+    const d = segDist2D(tx, tz, a[0], a[1], CURVE_MID, CURVE_MID);
+    if (d > toleranceTiles) continue;
+    const inYaw = normalisedYaw((Math.atan2(CURVE_MID - a[0], CURVE_MID - a[1]) * 180) / Math.PI);
+    let diff = Math.abs(yaw - inYaw);
+    if (diff > 180) diff = 360 - diff;
+    if (diff > maxAngleDeg) continue;
+    if (bestBit === 0 || diff < bestAng || (diff === bestAng && d < bestDist)) {
+      bestBit = bit;
+      bestAng = diff;
+      bestDist = d;
+    }
+  }
+  return bestBit;
+}
+
+const RING_ANGULAR_BINS = 36;
+
+/**
+ * Extracts an ordered polyline along the painted `townRoadRing` hugging a shaped/round town's
+ * outline (`shape` + `paths`, 128x128 tile arrays) in native world coordinates.
+ * Returns `{ pts: Array<[number, number]>, closed: boolean }` or `null`.
+ * @param {number} originX
+ * @param {number} originZ
+ * @param {Uint8Array|null|undefined} shape
+ * @param {Uint8Array|null|undefined} paths
+ */
+export function buildShapedTownRing(originX, originZ, shape, paths) {
+  const D = CURVE_DIM;
+  if (!shape || !paths || shape.length < D * D || paths.length < D * D) return null;
+  let sumX = 0;
+  let sumY = 0;
+  let shapeCount = 0;
+  for (let y = 0; y < D; y++) {
+    const row = y * D;
+    for (let x = 0; x < D; x++) {
+      if (shape[row + x]) {
+        sumX += x + 0.5;
+        sumY += y + 0.5;
+        shapeCount++;
+      }
+    }
+  }
+  if (shapeCount === 0) return null;
+  const cx = sumX / shapeCount;
+  const cz = sumY / shapeCount;
+
+  const binSumX = new Float64Array(RING_ANGULAR_BINS);
+  const binSumY = new Float64Array(RING_ANGULAR_BINS);
+  const binCnt = new Int32Array(RING_ANGULAR_BINS);
+
+  for (let y = 0; y < D; y++) {
+    const row = y * D;
+    for (let x = 0; x < D; x++) {
+      const idx = row + x;
+      if (!paths[idx] || shape[idx]) continue;
+      // Keep only ring tiles hugging the town's outline (<= 3 tiles outside shape)
+      let nearShape = false;
+      const y0 = Math.max(0, y - 3);
+      const y1 = Math.min(D - 1, y + 3);
+      const x0 = Math.max(0, x - 3);
+      const x1 = Math.min(D - 1, x + 3);
+      for (let ny = y0; ny <= y1 && !nearShape; ny++) {
+        const nrow = ny * D;
+        for (let nx = x0; nx <= x1; nx++) {
+          if (shape[nrow + nx]) {
+            nearShape = true;
+            break;
+          }
+        }
+      }
+      if (!nearShape) continue;
+      let ang = Math.atan2(x + 0.5 - cx, y + 0.5 - cz);
+      if (ang < 0) ang += Math.PI * 2;
+      const b = Math.min(RING_ANGULAR_BINS - 1, Math.floor((ang / (Math.PI * 2)) * RING_ANGULAR_BINS));
+      binSumX[b] += x + 0.5;
+      binSumY[b] += y + 0.5;
+      binCnt[b]++;
+    }
+  }
+
+  /** @type {Array<[number, number]>} */
+  const pts = [];
+  let maxGap = 0;
+  let curGap = 0;
+  let firstPop = -1;
+  let lastPop = -1;
+  for (let b = 0; b < RING_ANGULAR_BINS; b++) {
+    if (binCnt[b] > 0) {
+      if (firstPop < 0) firstPop = b;
+      lastPop = b;
+      if (curGap > maxGap) maxGap = curGap;
+      curGap = 0;
+      const mx = binSumX[b] / binCnt[b];
+      const my = binSumY[b] / binCnt[b];
+      pts.push([originX + mx * T_SIZE, originZ + my * T_SIZE]);
+    } else if (firstPop >= 0) {
+      curGap++;
+    }
+  }
+  if (pts.length < 4) return null;
+  const wrapGap = firstPop + (RING_ANGULAR_BINS - 1 - lastPop);
+  if (wrapGap > maxGap) maxGap = wrapGap;
+  return { pts, closed: maxGap <= 4 };
+}
+
+/**
+ * Tests whether `(worldX, worldZ)` stands on a shaped town's circular/organic ring road
+ * (outside `shape` and within `toleranceTiles` of `ring.pts`).
+ * @param {{ pts: Array<[number, number]>, closed: boolean }|null} ring
+ * @param {number} worldX
+ * @param {number} worldZ
+ * @param {Uint8Array|null|undefined} shape
+ * @param {number} originX
+ * @param {number} originZ
+ * @param {number} [toleranceTiles]
+ */
+export function playerOnShapedTownRing(
+  ring,
+  worldX,
+  worldZ,
+  shape,
+  originX,
+  originZ,
+  toleranceTiles = CURVE_ON_PATH_TILES,
+) {
+  if (!ring?.pts?.length || ring.pts.length < 2) return null;
+  const tx = Math.floor((worldX - originX) / T_SIZE);
+  const tz = Math.floor((worldZ - originZ) / T_SIZE);
+  if (shape && tx >= 0 && tx < CURVE_DIM && tz >= 0 && tz < CURVE_DIM && shape[tz * CURVE_DIM + tx]) {
+    return null;
+  }
+  const tol = toleranceTiles * T_SIZE;
+  const pts = ring.pts;
+  const segCount = ring.closed ? pts.length : pts.length - 1;
+  let bestSeg = -1;
+  let bestDist = Infinity;
+  for (let i = 0; i < segCount; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % pts.length];
+    const d = segDist2D(worldX, worldZ, a[0], a[1], b[0], b[1]);
+    if (d < bestDist) {
+      bestDist = d;
+      bestSeg = i;
+    }
+  }
+  if (bestSeg < 0 || bestDist > tol) return null;
+  return { seg: bestSeg, dist: bestDist };
+}
+
 /** The same, from a WORLD position and the map pixel it stands in -
  *  the shape the mod's caller has (:579-581). Past the Bay, roads are VOYAGER2 curves. */
 export function playerOnPathAt(pathsDataPt, worldX, worldZ, mapPixelX, mapPixelY) {

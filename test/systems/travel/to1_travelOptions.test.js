@@ -22,7 +22,7 @@ import {
   LOC_PAUSE_OFF, LOC_PAUSE_NEAR, LOC_PAUSE_ENTER, MAX_CIRCUMNAVIGATION_ACCEL,
   mapPixelWorldOrigin, normalisedYaw, directionOfYaw, targetPixel, countSetBits,
   playerOnPath, playerOnPathAt, pathsDataPoint, roadsDataPoint, dataPoint, nextPathDirection,
-  curvedPathForwardDirection,
+  curvedPathForwardDirection, curvedPathInwardStem, buildShapedTownRing, playerOnShapedTownRing,
   PATH_ROADS, PATH_TRACKS, PATH_KEYS,
 } from '../../../src/systems/travel/travelPaths.js';
 import {
@@ -2131,6 +2131,201 @@ test('curvedPathForwardDirection follows local VOYAGER2 curve tangent on past-Ba
     state.yaw = 180;
     assert.equal(to.followPath(), true);
     assert.deepEqual(to.state.autopilot.destinationMapPixel, { x: px + 1, y: py });
+  } finally {
+    setRoadsPastTable(arenaRoadByte);
+  }
+});
+
+test('curved FollowPaths stays on VOYAGER2 curves across a 4-pixel chain and stops cleanly at a junction', async () => {
+  const { setRoadsPastTable } = await import('../../../src/world/road/pathData.js');
+  const { arenaRoadByte } = await import('../../../src/world/arenaRoads.js');
+  const { curveDistance } = await import('../../../src/world/road/roadCurves.js');
+
+  const roadMap = new Map([
+    ['-20,200', N | E],
+    ['-19,200', W | S],
+    ['-19,201', N | SE],
+    ['-18,202', NW | S],
+    ['-18,203', N | E | W],
+  ]);
+  setRoadsPastTable((kind, x, y) => (kind === 'roads' ? (roadMap.get(`${x},${y}`) ?? 0) : 0));
+  try {
+    const o0 = mapPixelWorldOrigin(-20, 200);
+    const state = {
+      pixel: { x: -20, y: 200 },
+      pos: { x: o0.x + 64.6 * T_SIZE, z: o0.z + 116 * T_SIZE },
+      yaw: 173,
+    };
+    let to;
+    const ui = {
+      isShowing: false,
+      setDestinationName() {},
+      setRate() {},
+      showMessage() {},
+      closeWindow() { this.isShowing = false; to.interruptTravel(); },
+    };
+    to = createTravelOptions({
+      settings: readTravelOptionsSettings(),
+      ui,
+      roads: () => ({ roads: new Uint8Array(0), tracks: new Uint8Array(0), source: 'basic-roads' }),
+      worldPos: () => state.pos,
+      mapPixel: () => state.pixel,
+      yaw: () => state.yaw,
+      entity: () => ({ health: 100, maxHealth: 100, fatigue: 6400 }),
+      setFacing: (y) => { state.yaw = y; },
+      locationTileRect: () => null,
+      climateIndex: () => 231,
+      isWater: () => false,
+      onRoad: () => true,
+      pushWindow: () => { ui.isShowing = true; },
+    });
+
+    assert.equal(to.followPath(), true);
+    let maxOffRoadM = 0;
+    let firstYaw = null;
+    for (let step = 0; step < 900 && to.state.autopilot; step++) {
+      const r = to.update({ topWindowIsTravelUI: true, isPlayerOnHUD: false });
+      if (!r.drive || !to.state.autopilot) break;
+      if (firstYaw == null) firstYaw = r.drive.yaw;
+      state.yaw = r.drive.yaw;
+      const rad = (state.yaw * Math.PI) / 180;
+      state.pos = { x: state.pos.x + Math.sin(rad) * 256, z: state.pos.z + Math.cos(rad) * 256 };
+      state.pixel = { x: Math.floor(state.pos.x / MP_WORLD_UNITS), y: 499 - Math.floor(state.pos.z / MP_WORLD_UNITS) };
+      const bits = roadMap.get(`${state.pixel.x},${state.pixel.y}`) ?? 0;
+      const orig = mapPixelWorldOrigin(state.pixel.x, state.pixel.y);
+      const dM = bits ? curveDistance(bits, (state.pos.x - orig.x) / T_SIZE, (state.pos.z - orig.z) / T_SIZE) * 6.4 : 999;
+      if (bits && dM > maxOffRoadM) maxOffRoadM = dM;
+    }
+
+    assert.ok(firstYaw != null && Math.abs(firstYaw - 173) < 10, `step 0 stays aligned with curve tangent (got ${firstYaw})`);
+    assert.ok(maxOffRoadM < 5.0, `stays strictly on painted curve across all 4 curved pixels (maxOffRoadM=${maxOffRoadM})`);
+    assert.deepEqual(state.pixel, { x: -18, y: 203 }, 'arrives and stops at the 3-way junction');
+    assert.equal(ui.isShowing, false, 'closes travel UI upon arriving at the junction');
+  } finally {
+    setRoadsPastTable(arenaRoadByte);
+  }
+});
+
+test('curvedPathInwardStem handles T-junction stems, 1-bit dead-ends, and border spillovers facing inward', async () => {
+  const { setRoadsPastTable } = await import('../../../src/world/road/pathData.js');
+  const { arenaRoadByte } = await import('../../../src/world/arenaRoads.js');
+
+  assert.equal(curvedPathInwardStem(N | E | S, 96 * T_SIZE, 64 * T_SIZE, 270), E);
+  assert.equal(curvedPathInwardStem(N | E | S, 96 * T_SIZE, 64 * T_SIZE, 295), E);
+  assert.equal(curvedPathInwardStem(N | E | S, 96 * T_SIZE, 64 * T_SIZE, 245), E);
+  assert.equal(curvedPathInwardStem(N | E | S, 96 * T_SIZE, 64 * T_SIZE, 90), 0);
+  assert.equal(curvedPathInwardStem(N, 64 * T_SIZE, 96 * T_SIZE, 205), N);
+  assert.equal(curvedPathInwardStem(N, 64 * T_SIZE, 96 * T_SIZE, 155), N);
+
+  const px = -25;
+  const py = 210;
+  setRoadsPastTable((kind, x, y) => (kind === 'roads' && x === px && y === py ? (N | E | S) : 0));
+  try {
+    const origin = mapPixelWorldOrigin(px, py);
+    const state = {
+      pixel: { x: px, y: py },
+      pos: { x: origin.x + 96 * T_SIZE, z: origin.z + 64 * T_SIZE },
+      yaw: 295,
+    };
+    const ui = { isShowing: false, setDestinationName() {}, setRate() {}, showMessage() {}, closeWindow() { this.isShowing = false; } };
+    const to = createTravelOptions({
+      settings: readTravelOptionsSettings(),
+      ui,
+      roads: () => ({ roads: new Uint8Array(0), tracks: new Uint8Array(0), source: 'basic-roads' }),
+      worldPos: () => state.pos,
+      mapPixel: () => state.pixel,
+      yaw: () => state.yaw,
+      setFacing: (y) => { state.yaw = y; },
+      locationTileRect: () => null,
+      climateIndex: () => 231,
+      isWater: () => false,
+      onRoad: () => true,
+      pushWindow: () => { ui.isShowing = true; },
+    });
+
+    assert.equal(to.followPath(), true, 'T-stem inward yaw 295° follows toward junction hub');
+    assert.deepEqual(to.state.autopilot.destinationMapPixel, { x: px, y: py });
+    to.clearTravelDestination();
+
+    // Border spillover on E-stem from empty east neighbour (px + 1, py) facing west (270°)
+    state.pixel = { x: px + 1, y: py };
+    state.pos = { x: origin.x + 129 * T_SIZE, z: origin.z + 64 * T_SIZE };
+    state.yaw = 270;
+    assert.equal(to.followPath(), true, 'spillover E-stem inward yaw 270° follows into neighbour hub');
+    assert.deepEqual(to.state.autopilot.destinationMapPixel, { x: px, y: py });
+  } finally {
+    setRoadsPastTable(arenaRoadByte);
+  }
+});
+
+test('townRoadRing FollowPaths circumnavigates circular shaped single-pixel towns inside square bbox', async () => {
+  const { setRoadsPastTable } = await import('../../../src/world/road/pathData.js');
+  const { arenaRoadByte } = await import('../../../src/world/arenaRoads.js');
+
+  const px = -30;
+  const py = 220;
+  const origin = mapPixelWorldOrigin(px, py);
+  const D = 128;
+  const shape = new Uint8Array(D * D);
+  const paths = new Uint8Array(D * D);
+  // Circular town centered at (64, 64), radius 28 tiles; square bbox [36..92]x[36..92]
+  // Circular townRoadRing hugs radius (28..30.5]
+  for (let y = 0; y < D; y++) {
+    for (let x = 0; x < D; x++) {
+      const r = Math.hypot(x - 64, y - 64);
+      if (r <= 28) shape[y * D + x] = 1;
+      else if (r <= 30.5) paths[y * D + x] = 1;
+    }
+  }
+
+  const ring = buildShapedTownRing(origin.x, origin.z, shape, paths);
+  assert.ok(ring && ring.closed && ring.pts.length >= 24, 'extracts closed circular townRoadRing polyline');
+
+  // Player stands on NW quadrant of the circular ring (43, 85) -> INSIDE square bbox [36..92]x[36..92]!
+  const nwX = origin.x + 43 * T_SIZE;
+  const nwZ = origin.z + 85 * T_SIZE;
+  assert.ok(playerOnShapedTownRing(ring, nwX, nwZ, shape, origin.x, origin.z) != null, 'detects player on NW ring inside square bbox');
+  assert.equal(playerOnShapedTownRing(ring, origin.x + 64 * T_SIZE, origin.z + 64 * T_SIZE, shape, origin.x, origin.z), null, 'rejects town interior');
+
+  setRoadsPastTable((kind, x, y) => (kind === 'roads' && x === px && y === py ? (N | S) : 0));
+  try {
+    const state = {
+      pixel: { x: px, y: py },
+      pos: { x: nwX, z: nwZ },
+      yaw: 45, // facing NE clockwise around the circular ring
+    };
+    const ui = { isShowing: false, dest: '', setDestinationName(n) { this.dest = n; }, setRate() {}, showMessage() {}, closeWindow() { this.isShowing = false; } };
+    const to = createTravelOptions({
+      settings: readTravelOptionsSettings(),
+      ui,
+      roads: () => ({ roads: new Uint8Array(0), tracks: new Uint8Array(0), source: 'basic-roads' }),
+      worldPos: () => state.pos,
+      mapPixel: () => state.pixel,
+      yaw: () => state.yaw,
+      entity: () => ({ health: 100, maxHealth: 100, fatigue: 6400 }),
+      setFacing: (y) => { state.yaw = y; },
+      localizedCurrentLocationName: () => 'Bravil',
+      locationTileRect: () => ({
+        tileRect: { x: 36, y: 36, width: 56, height: 56 },
+        locationType: 0,
+        hasCustomPosition: false,
+        multiSlice: false,
+        shape,
+        paths,
+      }),
+      climateIndex: () => 231,
+      isWater: () => false,
+      onRoad: () => true,
+      pushWindow: () => { ui.isShowing = true; },
+    });
+
+    to.initLocationRects(state.pixel);
+    assert.equal(to.followPath(), true, 'FollowPaths starts circumnavigation on circular townRoadRing even inside square bbox');
+    assert.equal(to.state.walk, 'ring');
+    assert.ok(to.state.autopilot?.path?.length >= 4, 'drives along the circular ring polyline');
+    const r0 = to.update({ topWindowIsTravelUI: true, isPlayerOnHUD: false });
+    assert.equal(r0.drive.arrived, false);
+    assert.ok(r0.drive.yaw > 10 && r0.drive.yaw < 85, `steers clockwise along NW ring tangent (got ${r0.drive.yaw})`);
   } finally {
     setRoadsPastTable(arenaRoadByte);
   }

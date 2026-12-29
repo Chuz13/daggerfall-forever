@@ -1,6 +1,6 @@
 // @ts-check
-// Pillar 2: 6 dry-land kit-bashed World of Daggerfall prefabs + 19 usable stock civilization prefabs.
-// Strictly preserves Pillar 1 silhouette exclusivity (860, 859, 43800, 43202, 43204 reserved for Pillar 1).
+// Pillar 2: 6 dry-land kit-bashed World of Daggerfall prefabs + 17 usable stock civilization prefabs.
+// Strictly preserves Pillar 1 silhouette exclusivity (506, 860, 859, 43800, 43202, 43204 reserved for Pillar 1).
 // Guarantees <= 40 models, <= 3 lights, <= 6 hostile spawners on every returned prefab.
 
 import { WOD_PREFAB_TEXTS } from './wodPrefabTexts.js';
@@ -75,17 +75,17 @@ const STOCK_MODEL_DROP = Object.freeze(new Set([
 /** Kit-bashed prefab definitions (+Z is the front apron facing the road before yaw rotation). */
 export const KIT_PREFABS = Object.freeze({
   DFF_WOD_Watchtower_01: Object.freeze({
-    width: 3,
+    width: 4,
     height: 4,
     compact: false,
     hostile: false,
     obj: [
-      obj(0, '853', 1, 9.6, 0, 8.8),
-      obj(1, '210.20', 2, 9.6, 0, 20.2),
-      obj(0, '41834', 3, 4.2, 0, 19.6, 0.3, ONE, true),
-      obj(0, '41832', 4, 15.0, 0, 19.6, -0.4, ONE, true),
-      obj(1, '483.0', 5, 6.4, 0, 22.2, 0),
-      obj(1, '483.0', 6, 12.8, 0, 22.2, 0),
+      obj(0, '853', 1, 12.8, 0, 10.0),
+      obj(1, '210.20', 2, 12.8, 0, 20.6),
+      obj(0, '41834', 3, 7.4, 0, 20.0, 0.3, ONE, true),
+      obj(0, '41832', 4, 18.2, 0, 20.0, -0.4, ONE, true),
+      obj(1, '483.0', 5, 9.6, 0, 22.6, 0),
+      obj(1, '483.0', 6, 16.0, 0, 22.6, 0),
     ],
   }),
   DFF_WOD_TimberOutpost_01: Object.freeze({
@@ -118,56 +118,56 @@ export const KIT_PREFABS = Object.freeze({
     ],
   }),
   DFF_WOD_SignalRuin_01: Object.freeze({
-    width: 3,
-    height: 3,
+    width: 4,
+    height: 4,
     compact: false,
     hostile: true,
     obj: [
-      obj(0, '43509', 1, 9.6, 0, 7.2),
-      obj(0, '43506', 2, 2.4, 0, 7.2, Math.PI * 0.5),
-      obj(0, '43508', 3, 16.8, 0, 7.2, -Math.PI * 0.5),
-      obj(1, '210.20', 4, 9.6, 0, 14.4),
-      obj(1, '216.0', 5, 13.2, 0, 13.8),
-      obj(1, '479.0', 6, 5.8, 0, 15.8, 0),
-      obj(1, '479.0', 7, 13.4, 0, 15.8, 0),
-      obj(1, '479.0', 8, 9.6, 0, 17.2, 0),
+      obj(0, '43509', 1, 12.8, 0, 10.4),
+      obj(0, '43506', 2, 5.2, 0, 11.2, Math.PI * 0.5),
+      obj(0, '43508', 3, 21.0, 0, 10.8, -Math.PI * 0.5),
+      obj(1, '210.20', 4, 12.8, 0, 17.6),
+      obj(1, '216.0', 5, 16.4, 0, 17.0),
+      obj(1, '479.0', 6, 9.0, 0, 19.0, 0),
+      obj(1, '479.0', 7, 16.6, 0, 19.0, 0),
+      obj(1, '479.0', 8, 12.8, 0, 20.4, 0),
     ],
   }),
   DFF_WOD_SignalRuin_Empty: Object.freeze({
-    width: 3,
-    height: 3,
+    width: 4,
+    height: 4,
     compact: false,
     hostile: false,
     obj: [
-      obj(0, '43509', 1, 9.6, 0, 7.2),
-      obj(0, '43506', 2, 2.4, 0, 7.2, Math.PI * 0.5),
-      obj(0, '43508', 3, 16.8, 0, 7.2, -Math.PI * 0.5),
-      obj(0, '41731', 4, 6.2, 0, 14.2, 0.4, ONE, true),
+      obj(0, '43509', 1, 12.8, 0, 10.4),
+      obj(0, '43506', 2, 5.2, 0, 11.2, Math.PI * 0.5),
+      obj(0, '43508', 3, 21.0, 0, 10.8, -Math.PI * 0.5),
+      obj(0, '41731', 4, 9.4, 0, 17.4, 0.4, ONE, true),
     ],
   }),
   DFF_WOD_Waystation_01: Object.freeze({
-    width: 3,
+    width: 4,
     height: 4,
     compact: false,
     hostile: false,
     obj: [
-      obj(0, '852', 1, 9.6, 0, 8.0),
-      obj(1, '210.20', 2, 9.6, 0, 18.4),
-      obj(0, '41834', 3, 4.2, 0, 18.0, 0.15, ONE, true),
-      obj(0, '41832', 4, 15.0, 0, 18.0, -0.35, ONE, true),
-      obj(1, '483.0', 5, 6.4, 0, 20.8, 0),
-      obj(1, '483.0', 6, 12.8, 0, 20.8, 0),
+      obj(0, '852', 1, 12.8, 0, 10.4),
+      obj(1, '210.20', 2, 12.8, 0, 19.8),
+      obj(0, '41834', 3, 7.4, 0, 19.4, 0.15, ONE, true),
+      obj(0, '41832', 4, 18.2, 0, 19.4, -0.35, ONE, true),
+      obj(1, '483.0', 5, 9.6, 0, 22.0, 0),
+      obj(1, '483.0', 6, 16.0, 0, 22.0, 0),
     ],
   }),
   DFF_WOD_Waystation_Empty: Object.freeze({
-    width: 3,
+    width: 4,
     height: 4,
     compact: false,
     hostile: false,
     obj: [
-      obj(0, '852', 1, 9.6, 0, 8.0),
-      obj(0, '41732', 2, 4.2, 0, 18.0, 0.4, ONE, true),
-      obj(0, '41731', 3, 15.0, 0, 18.0, -0.3, ONE, true),
+      obj(0, '852', 1, 12.8, 0, 10.4),
+      obj(0, '41732', 2, 7.4, 0, 19.4, 0.4, ONE, true),
+      obj(0, '41731', 3, 18.2, 0, 19.4, -0.3, ONE, true),
     ],
   }),
   DFF_WOD_Sanctuary_01: Object.freeze({
@@ -206,26 +206,68 @@ export const HOSTILE_PREFAB_IDS = Object.freeze(new Set([
   'WOD_BanditCamp_09',
   'WOD_BanditFort_01',
   'WOD_BanditFort_02',
+  'WOD_Ruins_01',
+  'WOD_Ruins_02',
+  'WOD_Ruins_03',
   'WOD_Ruins_04',
+  'WOD_Ruins_05',
+  'WOD_Ruins_06',
   'WOD_Nature_01',
   'DFF_WOD_TimberOutpost_Hostile',
   'DFF_WOD_SignalRuin_01',
 ]));
 
-/** Tight footprint in terrain tiles for expanded WoD sites (avoids stock 8m object halo). */
+const MODEL_HALF_EXTENT_M = Object.freeze({
+  '852': 8.2,
+  '853': 9.2,
+  '43506': 6.6,
+  '43508': 5.2,
+  '43509': 5.2,
+  '41227': 4.0,
+  '41228': 4.8,
+  '74088': 8.8,
+  '744': 12.4,
+  '517': 6.8,
+  '43137': 8.0,
+  '43202': 7.5,
+  '41607': 3.2,
+  '41608': 3.2,
+  '41609': 3.2,
+  '41606': 2.2,
+  '41834': 1.6,
+  '41832': 1.0,
+});
+
+/** Conservative horizontal half-extent in metres for an expanded WoD prefab object. */
+export function expandedObjectHalfExtentM(o) {
+  if (!o || o.type !== 0) return 1.0;
+  const key = String(o.name ?? '');
+  const sx = Math.abs(o.scale?.x ?? 1);
+  const sz = Math.abs(o.scale?.z ?? 1);
+  const sMax = Math.max(1, sx, sz);
+  if (Object.prototype.hasOwnProperty.call(MODEL_HALF_EXTENT_M, key)) {
+    return MODEL_HALF_EXTENT_M[key] * sMax;
+  }
+  const id = Number(key);
+  if (id === 60610) return Math.min(12, 2.8 * sMax);
+  if (id >= 60711 && id <= 60719) return Math.min(12, 1.5 * sMax);
+  return Math.min(8, 2.0 * sMax);
+}
+
+/** Tight footprint in terrain tiles for expanded WoD sites (accounts for real building half-extents). */
 export function expandedSiteFootprint(prefab, rect, padM = 2.0, tileMetres = 6.4) {
   let xMin = rect.x;
   let xMax = rect.x + rect.width;
   let yMin = rect.y;
   let yMax = rect.y + rect.height;
-  const m = padM / tileMetres;
   for (const o of prefab?.obj ?? []) {
+    const reach = (expandedObjectHalfExtentM(o) + padM) / tileMetres;
     const x = rect.x + o.pos.x / tileMetres;
     const y = rect.y + o.pos.z / tileMetres;
-    xMin = Math.min(xMin, Math.floor(x - m));
-    xMax = Math.max(xMax, Math.ceil(x + m));
-    yMin = Math.min(yMin, Math.floor(y - m));
-    yMax = Math.max(yMax, Math.ceil(y + m));
+    xMin = Math.min(xMin, Math.floor(x - reach));
+    xMax = Math.max(xMax, Math.ceil(x + reach));
+    yMin = Math.min(yMin, Math.floor(y - reach));
+    yMax = Math.max(yMax, Math.ceil(y + reach));
   }
   return { xMin, xMax, yMin, yMax };
 }

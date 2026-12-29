@@ -3,6 +3,7 @@
 
 import { t } from '../../systems/textManager.js';
 import { hudText } from '../../systems/notify.js';
+import { timeScale } from '../../systems/timeScale.js';
 import { sceneCompassWord } from '../../systems/compassWords.js';
 import { adoptLight } from '../../render/lightId.js';
 import { onFloatingFrame } from '../../player/collider.js';
@@ -417,9 +418,12 @@ function computeStandClearing(bp, site, stand) {
       addDisc(cx, cz, isNatural ? 1.8 : 2.5);
     }
   }
-  const outYaw = (Number.isFinite(site?.yaw) ? site.yaw : 0) + (Number(bp?.exterior?.entrance?.yawDeg) || 0) * DEG2RAD;
+  const siteYaw = Number.isFinite(site?.yaw) ? site.yaw : 0;
+  const outYaw = siteYaw + (Number(bp?.exterior?.entrance?.yawDeg) || 0) * DEG2RAD;
   const cosY = Math.cos(outYaw);
   const sinY = Math.sin(outYaw);
+  const siteCos = Math.cos(siteYaw);
+  const siteSin = Math.sin(siteYaw);
   if (stand.entranceLocalPos) {
     const ex = stand.entranceLocalPos[0];
     const ez = stand.entranceLocalPos[2];
@@ -427,36 +431,55 @@ function computeStandClearing(bp, site, stand) {
   }
   if (!isNatural && Number.isFinite(site?.lx) && Number.isFinite(site?.lz)) {
     for (const sp of bp?.encounters?.spawnPoints ?? []) {
-      const sx = site.lx + (Number(sp.dx) || 0) * cosY + (Number(sp.dz) || 0) * sinY;
-      const sz = site.lz - (Number(sp.dx) || 0) * sinY + (Number(sp.dz) || 0) * cosY;
+      const sx = site.lx + (Number(sp.dx) || 0) * siteCos + (Number(sp.dz) || 0) * siteSin;
+      const sz = site.lz - (Number(sp.dx) || 0) * siteSin + (Number(sp.dz) || 0) * siteCos;
       addDisc(sx, sz, 1.2);
     }
   }
 
   if (!Number.isFinite(minX)) return null;
 
-  // Compact grass clearing discs (1-3 tight sub-discs, never blanket 18m shaved lawns)
+  // Compact grass clearing discs: tight per-structure/cluster discs (up to 8 on large sites), never blanket shaved lawns
   const spanX = maxX - minX;
   const spanZ = maxZ - minZ;
   const grassDiscs = [];
+  const pushGrassDisc = (lx, lz, r, maxCount) => {
+    if (grassDiscs.length >= maxCount || !Number.isFinite(lx) || !Number.isFinite(lz) || !(r > 0)) return;
+    for (let i = 0; i < grassDiscs.length; i++) {
+      const g = grassDiscs[i];
+      if (Math.hypot(lx - g.lx, lz - g.lz) + r <= g.r + 0.5) return;
+    }
+    grassDiscs.push({ lx, lz, r });
+  };
   if (isNatural) {
-    for (let i = 0; i < discs.length && grassDiscs.length < 3; i++) {
-      grassDiscs.push({ lx: discs[i].lx, lz: discs[i].lz, r: Math.min(6.0, discs[i].r + 0.5) });
+    for (let i = 0; i < discs.length && grassDiscs.length < 4; i++) {
+      pushGrassDisc(discs[i].lx, discs[i].lz, Math.min(6.0, discs[i].r + 0.5), 4);
     }
   } else if (Math.max(spanX, spanZ) <= 14) {
     const cx = (minX + maxX) * 0.5;
     const cz = (minZ + maxZ) * 0.5;
     const r = Math.min(9.0, Math.max(4.5, Math.hypot(spanX, spanZ) * 0.45));
-    grassDiscs.push({ lx: cx, lz: cz, r });
-  } else {
-    const cx = (minX + maxX) * 0.5;
-    const cz = (minZ + maxZ) * 0.5;
-    grassDiscs.push({ lx: cx, lz: cz, r: Math.min(8.5, Math.max(5.5, Math.min(spanX, spanZ) * 0.45)) });
-    if (stand.entranceLocalPos) {
-      grassDiscs.push({ lx: stand.entranceLocalPos[0] + sinY * 2.5, lz: stand.entranceLocalPos[2] + cosY * 2.5, r: 3.5 });
+    pushGrassDisc(cx, cz, r, 4);
+    for (const b of boxes) {
+      const bx = (b[0] + b[2]) * 0.5;
+      const bz = (b[1] + b[3]) * 0.5;
+      const br = Math.min(8.5, Math.max(2.5, Math.hypot(b[2] - b[0], b[3] - b[1]) * 0.5));
+      pushGrassDisc(bx, bz, br, 4);
     }
-    if (discs.length > 0 && grassDiscs.length < 3) {
-      grassDiscs.push({ lx: discs[0].lx, lz: discs[0].lz, r: Math.min(5.5, discs[0].r + 1.0) });
+  } else {
+    const boxDiscs = boxes
+      .map((b) => ({
+        lx: (b[0] + b[2]) * 0.5,
+        lz: (b[1] + b[3]) * 0.5,
+        r: Math.min(9.5, Math.max(2.5, Math.hypot(b[2] - b[0], b[3] - b[1]) * 0.5)),
+      }))
+      .sort((a, b) => b.r - a.r);
+    for (const bd of boxDiscs) pushGrassDisc(bd.lx, bd.lz, bd.r, 8);
+    if (stand.entranceLocalPos) {
+      pushGrassDisc(stand.entranceLocalPos[0] + sinY * 2.5, stand.entranceLocalPos[2] + cosY * 2.5, 3.5, 8);
+    }
+    for (const d of discs) {
+      pushGrassDisc(d.lx, d.lz, Math.min(5.5, d.r + 0.8), 8);
     }
   }
 
@@ -501,8 +524,10 @@ export function createMiniDungeonsHost(deps) {
 
   function clearStandVegetation(stand, pixel, tVec) {
     if (!stand?.clearing || !pixel) return;
+    stand.pixelRef = pixel;
     const owner = `md:${stand.siteId}`;
-    const forest = pixel.forest;
+    const forest = pixel.forest ?? null;
+    stand.suppressedForest = forest;
     if (forest?.groups) {
       const keys = new Set();
       for (const [gk, g] of forest.groups) {
@@ -515,10 +540,11 @@ export function createMiniDungeonsHost(deps) {
       }
       if (keys.size > 0) {
         setForestSuppression(forest, owner, keys, deps.renderer);
-        stand.suppressedForest = forest;
       }
     }
-    const lp = pixel.landProps;
+    const lp = pixel.landProps ?? null;
+    stand.landPropsRef = lp;
+    stand.hiddenLandProps = null;
     if (lp?.props?.length) {
       const pr = lp.props;
       const indices = [];
@@ -544,6 +570,8 @@ export function createMiniDungeonsHost(deps) {
 
   function restoreStandVegetation(stand) {
     if (!stand) return;
+    stand.pixelRef = null;
+    stand.landPropsRef = null;
     if (stand.suppressedForest) {
       try {
         clearForestSuppression(stand.suppressedForest, `md:${stand.siteId}`, deps.renderer);
@@ -798,7 +826,7 @@ export function createMiniDungeonsHost(deps) {
     if (!bp || !pixel || !col?.heightAt) return;
 
     if (!chooseSiteSpot(site)) {
-      director.active.delete(site.id);
+      director.removeSite(site.id);
       return;
     }
 
@@ -825,7 +853,9 @@ export function createMiniDungeonsHost(deps) {
       foesSpawned: false,
       entranceLocalPos: null,
       clearing: null,
+      pixelRef: null,
       suppressedForest: null,
+      landPropsRef: null,
       hiddenLandProps: null,
     };
     stands.set(site.id, stand);
@@ -1098,7 +1128,8 @@ export function createMiniDungeonsHost(deps) {
       const curT = deps.pixelTranslation(site.px, site.py);
       const cx = curT[0] + site.lx;
       const cz = curT[2] + site.lz;
-      if (Math.hypot(pPos[0] - cx, pPos[2] - cz) < 14) {
+      const rescueR = Math.max(14, (Number(bp.placement?.radius) || 10) + 4);
+      if (Math.hypot(pPos[0] - cx, pPos[2] - cz) < rescueR) {
         const stuck = (typeof col?.insideSolid === 'function' && col.insideSolid([pPos[0], pPos[1] + 0.9, pPos[2]])) ||
           (typeof col?.sphereOverlaps === 'function' &&
             (col.sphereOverlaps([pPos[0], pPos[1] + 0.65, pPos[2]], 0.45) ||
@@ -1264,6 +1295,14 @@ export function createMiniDungeonsHost(deps) {
       if (!stand?.ready || !pPos) continue;
       const curT = deps.pixelTranslation(stand.px, stand.py);
       if (
+        stand.clearing &&
+        (stand.pixelRef !== pixel ||
+          stand.suppressedForest !== (pixel.forest ?? null) ||
+          stand.landPropsRef !== (pixel.landProps ?? null))
+      ) {
+        clearStandVegetation(stand, pixel, curT);
+      }
+      if (
         Math.abs(curT[0] - stand.builtOrigin[0]) > 0.01 ||
         Math.abs(curT[1] - stand.builtOrigin[1]) > 0.01 ||
         Math.abs(curT[2] - stand.builtOrigin[2]) > 0.01
@@ -1280,7 +1319,7 @@ export function createMiniDungeonsHost(deps) {
       if (dist <= SPOTTED_HUD_M && director.markSpottedHud(site.id)) {
         const dist10 = Math.max(10, Math.round(dist / 10) * 10);
         const dir = localizedCompassDirection(dx, dz);
-        hudText(localizedSpottedLine(bp, dist10, dir));
+        hudText(localizedSpottedLine(bp, dist10, dir), 5 * Math.max(1, timeScale()));
       }
       if (dist <= DISCOVER_M) {
         director.markDiscovered(site.id);
@@ -1635,7 +1674,7 @@ export function createMiniDungeonsHost(deps) {
     if (site) {
       const placed = chooseSiteSpot(site, { fallbackNearPlayer: true });
       if (!placed) {
-        director.active.delete(site.id);
+        director.removeSite(site.id);
         return null;
       }
       frame();
@@ -1733,19 +1772,39 @@ export function createMiniDungeonsHost(deps) {
     const promptMode = shouldPrompt ? 'prompt' : 'toast';
     const dist10 = Math.max(10, Math.round(dist / 10) * 10);
     const direction = localizedCompassDirection(dx, dz);
-    let ax;
-    let az;
-    if (dist > 12) {
+    const stand = stands.get(site.id);
+    const col = deps.collider?.();
+    let standoff = Math.max(12, (Number(bp?.placement?.radius) || 10) + 4);
+    if (stand?.clearing?.aabb) {
+      const a = stand.clearing.aabb;
+      const tVec = deps.pixelTranslation(site.px, site.py);
+      const halfSpan = Math.max(
+        Math.abs(tVec[0] + a.x0 - cx),
+        Math.abs(tVec[0] + a.x1 - cx),
+        Math.abs(tVec[2] + a.z0 - cz),
+        Math.abs(tVec[2] + a.z1 - cz),
+      );
+      if (Number.isFinite(halfSpan)) standoff = Math.max(standoff, halfSpan + 3.5);
+    }
+    let rawAx;
+    let rawAz;
+    if (dist > standoff + 2) {
       const ux = -dx / dist;
       const uz = -dz / dist;
-      ax = cx + ux * 10;
-      az = cz + uz * 10;
+      rawAx = cx + ux * standoff;
+      rawAz = cz + uz * standoff;
     } else {
-      ax = cx + Math.sin(site.yaw) * 10;
-      az = cz + Math.cos(site.yaw) * 10;
+      rawAx = cx + Math.sin(site.yaw) * standoff;
+      rawAz = cz + Math.cos(site.yaw) * standoff;
     }
-    const gy = deps.collider?.()?.heightAt?.(ax, az);
-    const ay = Number.isFinite(gy) ? gy : cy;
+    const groundYAt = (gx, gz) => {
+      const h = col?.heightAt?.(gx, gz);
+      return Number.isFinite(h) ? h : cy;
+    };
+    const clear = findClearSpotXZ(col, rawAx, rawAz, groundYAt, { radius: 0.75 });
+    const ax = clear.wx;
+    const az = clear.wz;
+    const ay = Number.isFinite(clear.wy) ? clear.wy : cy;
     return {
       siteId: site.id,
       typeId: site.typeId,
@@ -1849,6 +1908,7 @@ export function createMiniDungeonsHost(deps) {
     teleportToActive,
     computeSafeExitLanding,
     siteCenterWorld,
+    pixelTranslation: (px, py, out) => deps.pixelTranslation(px, py, out),
     getActiveSite: (id) => director.getSite(id),
     snapshot: () => director.snapshotActive(),
     restore: (list) => {
