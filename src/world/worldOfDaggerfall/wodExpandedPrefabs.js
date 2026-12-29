@@ -66,99 +66,99 @@ export const EXPANDED_STOCK_PREFABS = Object.freeze([
 /** Kit-bashed prefab definitions (+Z is the front apron facing the road before yaw rotation). */
 export const KIT_PREFABS = Object.freeze({
   DFF_WOD_Watchtower_01: Object.freeze({
-    width: 2,
-    height: 2,
+    width: 3,
+    height: 4,
     compact: false,
     hostile: false,
     obj: [
-      obj(0, '853', 1, 6.4, 0, 5.2),
-      obj(1, '210.20', 2, 6.4, 0, 12.2),
-      obj(0, '41834', 3, 2.2, 0, 8.8, 0.3, ONE, true),
-      obj(0, '41832', 4, 10.6, 0, 9.2, -0.4, ONE, true),
-      obj(1, '483.0', 5, 3.6, 0, 13.0, 0),
-      obj(1, '483.0', 6, 9.2, 0, 13.0, 0),
+      obj(0, '853', 1, 9.6, 0, 8.8),
+      obj(1, '210.20', 2, 9.6, 0, 20.2),
+      obj(0, '41834', 3, 4.2, 0, 19.6, 0.3, ONE, true),
+      obj(0, '41832', 4, 15.0, 0, 19.6, -0.4, ONE, true),
+      obj(1, '483.0', 5, 6.4, 0, 22.2, 0),
+      obj(1, '483.0', 6, 12.8, 0, 22.2, 0),
     ],
   }),
   DFF_WOD_TimberOutpost_01: Object.freeze({
-    width: 2,
-    height: 2,
+    width: 3,
+    height: 3,
     compact: true,
     hostile: false,
     obj: [
-      obj(0, '41227', 1, 6.4, 0, 5.6),
-      obj(1, '210.20', 2, 6.4, 0, 11.4),
-      obj(0, '41834', 3, 3.0, 0, 9.0, 0.2, ONE, true),
-      obj(0, '41818', 4, 9.6, 0, 9.2, -0.5, ONE, true),
-      obj(1, '483.0', 5, 4.0, 0, 12.2, 0),
-      obj(1, '483.0', 6, 8.8, 0, 12.2, 0),
+      obj(0, '41227', 1, 9.6, 0, 6.8),
+      obj(1, '210.20', 2, 9.6, 0, 13.4),
+      obj(0, '41834', 3, 4.8, 0, 12.6, 0.2, ONE, true),
+      obj(0, '41818', 4, 14.4, 0, 12.6, -0.5, ONE, true),
+      obj(1, '483.0', 5, 6.4, 0, 15.4, 0),
+      obj(1, '483.0', 6, 12.8, 0, 15.4, 0),
     ],
   }),
   DFF_WOD_TimberOutpost_Hostile: Object.freeze({
-    width: 2,
-    height: 2,
+    width: 3,
+    height: 3,
     compact: true,
     hostile: true,
     obj: [
-      obj(0, '41227', 1, 6.4, 0, 5.6),
-      obj(1, '210.20', 2, 6.4, 0, 11.4),
-      obj(0, '41834', 3, 3.0, 0, 9.0, 0.2, ONE, true),
-      obj(1, '216.0', 4, 8.8, 0, 8.4),
-      obj(1, '479.0', 5, 3.8, 0, 12.2, 0),
-      obj(1, '479.0', 6, 9.0, 0, 12.2, 0),
-      obj(1, '479.0', 7, 6.4, 0, 14.0, 0),
+      obj(0, '41227', 1, 9.6, 0, 6.8),
+      obj(1, '210.20', 2, 9.6, 0, 13.4),
+      obj(0, '41834', 3, 4.8, 0, 12.6, 0.2, ONE, true),
+      obj(1, '216.0', 4, 14.0, 0, 10.6),
+      obj(1, '479.0', 5, 6.4, 0, 15.4, 0),
+      obj(1, '479.0', 6, 12.8, 0, 15.4, 0),
+      obj(1, '479.0', 7, 9.6, 0, 16.6, 0),
     ],
   }),
   DFF_WOD_SignalRuin_01: Object.freeze({
-    width: 2,
-    height: 2,
+    width: 3,
+    height: 3,
     compact: false,
     hostile: true,
     obj: [
-      obj(0, '43509', 1, 6.4, 0, 5.6),
-      obj(0, '43506', 2, 1.4, 0, 6.2, Math.PI * 0.5),
-      obj(0, '43508', 3, 11.4, 0, 6.2, -Math.PI * 0.5),
-      obj(1, '210.20', 4, 6.4, 0, 11.2),
-      obj(1, '216.0', 5, 8.8, 0, 8.8),
-      obj(1, '479.0', 6, 3.2, 0, 12.4, 0),
-      obj(1, '479.0', 7, 9.6, 0, 12.4, 0),
-      obj(1, '479.0', 8, 6.4, 0, 14.2, 0),
+      obj(0, '43509', 1, 9.6, 0, 7.2),
+      obj(0, '43506', 2, 2.4, 0, 7.2, Math.PI * 0.5),
+      obj(0, '43508', 3, 16.8, 0, 7.2, -Math.PI * 0.5),
+      obj(1, '210.20', 4, 9.6, 0, 14.4),
+      obj(1, '216.0', 5, 13.2, 0, 13.8),
+      obj(1, '479.0', 6, 5.8, 0, 15.8, 0),
+      obj(1, '479.0', 7, 13.4, 0, 15.8, 0),
+      obj(1, '479.0', 8, 9.6, 0, 17.2, 0),
     ],
   }),
   DFF_WOD_SignalRuin_Empty: Object.freeze({
-    width: 2,
-    height: 2,
+    width: 3,
+    height: 3,
     compact: false,
     hostile: false,
     obj: [
-      obj(0, '43509', 1, 6.4, 0, 5.6),
-      obj(0, '43506', 2, 1.4, 0, 6.2, Math.PI * 0.5),
-      obj(0, '43508', 3, 11.4, 0, 6.2, -Math.PI * 0.5),
-      obj(0, '41731', 4, 4.0, 0, 10.6, 0.4, ONE, true),
+      obj(0, '43509', 1, 9.6, 0, 7.2),
+      obj(0, '43506', 2, 2.4, 0, 7.2, Math.PI * 0.5),
+      obj(0, '43508', 3, 16.8, 0, 7.2, -Math.PI * 0.5),
+      obj(0, '41731', 4, 6.2, 0, 14.2, 0.4, ONE, true),
     ],
   }),
   DFF_WOD_Waystation_01: Object.freeze({
-    width: 2,
-    height: 2,
+    width: 3,
+    height: 4,
     compact: false,
     hostile: false,
     obj: [
-      obj(0, '852', 1, 6.4, 0, 5.0),
-      obj(1, '210.20', 2, 6.4, 0, 12.2),
-      obj(0, '41834', 3, 2.2, 0, 9.5, 0.15, ONE, true),
-      obj(0, '41832', 4, 10.5, 0, 9.8, -0.35, ONE, true),
-      obj(1, '483.0', 5, 4.0, 0, 13.0, 0),
-      obj(1, '483.0', 6, 8.8, 0, 13.0, 0),
+      obj(0, '852', 1, 9.6, 0, 8.0),
+      obj(1, '210.20', 2, 9.6, 0, 18.4),
+      obj(0, '41834', 3, 4.2, 0, 18.0, 0.15, ONE, true),
+      obj(0, '41832', 4, 15.0, 0, 18.0, -0.35, ONE, true),
+      obj(1, '483.0', 5, 6.4, 0, 20.8, 0),
+      obj(1, '483.0', 6, 12.8, 0, 20.8, 0),
     ],
   }),
   DFF_WOD_Waystation_Empty: Object.freeze({
-    width: 2,
-    height: 2,
+    width: 3,
+    height: 4,
     compact: false,
     hostile: false,
     obj: [
-      obj(0, '852', 1, 6.4, 0, 5.0),
-      obj(0, '41732', 2, 2.4, 0, 10.4, 0.4, ONE, true),
-      obj(0, '41731', 3, 10.2, 0, 10.2, -0.3, ONE, true),
+      obj(0, '852', 1, 9.6, 0, 8.0),
+      obj(0, '41732', 2, 4.2, 0, 18.0, 0.4, ONE, true),
+      obj(0, '41731', 3, 15.0, 0, 18.0, -0.3, ONE, true),
     ],
   }),
   DFF_WOD_Sanctuary_01: Object.freeze({
@@ -168,9 +168,9 @@ export const KIT_PREFABS = Object.freeze({
     hostile: false,
     obj: [
       obj(0, '74091', 1, 6.4, 0, 6.0),
-      obj(0, '41731', 2, 3.0, 0, 5.2, 0.2),
-      obj(0, '41731', 3, 9.8, 0, 5.2, -0.2),
-      obj(1, '210.20', 4, 6.4, 0, 10.0),
+      obj(0, '41731', 2, 2.8, 0, 5.2, 0.2),
+      obj(0, '41731', 3, 10.0, 0, 5.2, -0.2),
+      obj(1, '210.20', 4, 6.4, 0, 10.2),
     ],
   }),
   DFF_WOD_Monolith_01: Object.freeze({
@@ -180,8 +180,8 @@ export const KIT_PREFABS = Object.freeze({
     hostile: false,
     obj: [
       obj(0, '62328', 1, 6.4, 0, 6.4),
-      obj(0, '41731', 2, 2.8, 0, 4.4, 0.5, ONE, true),
-      obj(0, '41732', 3, 10.0, 0, 4.4, -0.5, ONE, true),
+      obj(0, '41731', 2, 2.8, 0, 4.2, 0.5, ONE, true),
+      obj(0, '41732', 3, 10.0, 0, 4.2, -0.5, ONE, true),
       obj(0, '41732', 4, 6.4, 0, 10.6, 1.1, ONE, true),
     ],
   }),
@@ -199,9 +199,29 @@ export const HOSTILE_PREFAB_IDS = Object.freeze(new Set([
   'WOD_BanditCamp_09',
   'WOD_BanditFort_01',
   'WOD_BanditFort_02',
+  'WOD_Ruins_04',
+  'WOD_Nature_01',
   'DFF_WOD_TimberOutpost_Hostile',
   'DFF_WOD_SignalRuin_01',
 ]));
+
+/** Tight footprint in terrain tiles for expanded WoD sites (avoids stock 8m object halo). */
+export function expandedSiteFootprint(prefab, rect, padM = 2.0, tileMetres = 6.4) {
+  let xMin = rect.x;
+  let xMax = rect.x + rect.width;
+  let yMin = rect.y;
+  let yMax = rect.y + rect.height;
+  const m = padM / tileMetres;
+  for (const o of prefab?.obj ?? []) {
+    const x = rect.x + o.pos.x / tileMetres;
+    const y = rect.y + o.pos.z / tileMetres;
+    xMin = Math.min(xMin, Math.floor(x - m));
+    xMax = Math.max(xMax, Math.ceil(x + m));
+    yMin = Math.min(yMin, Math.floor(y - m));
+    yMax = Math.max(yMax, Math.ceil(y + m));
+  }
+  return { xMin, xMax, yMin, yMax };
+}
 
 /** @type {Map<string, any>} */
 const _stockCache = new Map();

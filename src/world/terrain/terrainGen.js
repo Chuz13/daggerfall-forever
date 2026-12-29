@@ -42,7 +42,7 @@ import { waterBedOf, bedHalo, bedNearEdge } from '../water/waterBed.js';   // AU
 import { WATER_DRAW_MASK_TABLE } from '../water/waterCorners.js';   // the halo's corner table, named so its paint test can follow
 import { paintTamrielWaters, paintsWaterAt, watersIn } from '../tamriel/tamrielWaters.js';   // CYRODIIL-WATERS: the rivers and lakes past the Bay laid in as water, and read across a seam
 import { landsNine } from '../tamriel/tamrielLands.js';   // TESA-LANDS: the zones' own flats past the Bay
-import { bridgesOf, unpaveBridges } from '../road/roadBridges.js';   // ROAD-LOOK: a road over a river wider than a ford crosses on a bridge
+import { bridgeFrame, bridgesOf, unpaveBridges } from '../road/roadBridges.js';   // ROAD-LOOK: a road over a river wider than a ford crosses on a bridge
 import { layGateRoads, yardRoads } from '../road/gateRoads.js';   // GATE-ROADS: a walled town's gates on their roads
 
 /**
@@ -245,8 +245,18 @@ export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locat
   // only ever computed there), every other from 0.
   const _wodW = !inBay(px, py) && landforms ? watersIn(px, py, px, py) : null;
   const wodWaterBlocked = !!(_wodW && (_wodW.rivers.length > 0 || _wodW.lakes.length > 0));
+  const wodNearBridge = (rect) => {
+    if (!bridges?.length || !rect) return false;
+    const cx = (rect.x + rect.width * 0.5) * 6.4;
+    const cz = (rect.y + rect.height * 0.5) * 6.4;
+    for (const b of bridges) {
+      const f = bridgeFrame(b, px, py);
+      if (Math.hypot(cx - f.cx, cz - f.cz) < 60) return true;
+    }
+    return false;
+  };
   const wodPicksRun = wod && wod.picks.length
-    ? (wodWaterBlocked ? wod.picks.filter((p) => !p.expandedFlatten) : wod.picks)
+    ? wod.picks.map((p) => (p.expandedFlatten && (wodWaterBlocked || wodNearBridge(p.rect)) ? { ...p, blocked: true } : p))
     : [];
   const wodResult = wodPicksRun.length ? applyPicks(samples, wodPicksRun, hasLocation ? avg : 0, paths) : null;
   if (classic && wodResult) applyPicks(classic, wodPicksRun, 0, paths);   // AUDIT LANDFORMS II H2: DFU's nature reads the ground a site levelled (above) - so the beach it asks is DFU's own samples levelled by the same picks
@@ -258,7 +268,7 @@ export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locat
   // them `hide: false` and they are no place). BANTHA1: the jungle's clearings are the same places
   const placesFor = (hidden) => [
     ...(hasLocation && locationRect ? [{ ...locationRect, hide: !!hidden }] : []),
-    ...(wod?.picks ?? []).filter((p) => p.hide !== false).map(({ rect: r, bounds: b }) => (b
+    ...(wod?.picks ?? []).filter((p, i) => p.hide !== false && (!p.expandedFlatten || Number.isFinite(wodResult?.averages?.[i]))).map(({ rect: r, bounds: b }) => (b
       ? { xMin: b.xMin, xMax: b.xMax, yMin: b.yMin, yMax: b.yMax, hide: true }
       : { xMin: r.x, xMax: r.x + r.width, yMin: r.y, yMax: r.y + r.height, hide: true })),
   ];

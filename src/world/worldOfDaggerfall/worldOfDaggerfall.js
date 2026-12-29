@@ -495,6 +495,7 @@ export function openExpandedWodStub() {
     noteRegion: () => {},
     settle: () => Promise.resolve(),
     picksFor: () => [],
+    mountainPixels: () => null,
     placements: (picks, averages) => placeWodPicks(picks, averages),
   };
 }

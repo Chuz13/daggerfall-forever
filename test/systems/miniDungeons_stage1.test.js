@@ -421,9 +421,11 @@ test('nearbyTravelInterrupt scans 250m, skips ignored/cleared/unplaced sites, co
   assert.ok(site);
   const [cx, , cz] = host.siteCenterWorld(site);
 
-  // > 250m away -> null, and compassMarks reaches 200m (spotted range)
+  // > 250m away -> null; compassMarks only reveals spotted/discovered sites within 200m
   assert.equal(host.nearbyTravelInterrupt([cx, 4, cz - 260], 250), null);
   assert.equal(host.compassMarks([cx, 4, cz - 255]).length, 0);
+  assert.equal(host.compassMarks([cx, 4, cz - 195]).length, 0);
+  host.director.markSpottedHud(site.id);
   assert.equal(host.compassMarks([cx, 4, cz - 195]).length, 1);
 
   // Within 250m -> returns hit with 10m approach point toward player

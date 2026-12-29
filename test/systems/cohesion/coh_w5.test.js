@@ -273,11 +273,11 @@ test('COH-TF2: world.js keeps stock tickWodSpawners guard via openExpandedWodStu
   assert.equal(worldSrc.includes('if (!wod || _wodInside) return;'), true, 'stock tickWodSpawners guard intact');
 });
 
-test('COH-TF3: terrainGen.js and pixelBuild.js inspect watersIn() as { rivers, lakes }', () => {
+test('COH-TF3: terrainGen.js checks watersIn() as { rivers, lakes } and pixelBuild.js keeps watersIn/bridgesOf in worker', () => {
   const tgSrc = fs.readFileSync('src/world/terrain/terrainGen.js', 'utf8');
   const pbSrc = fs.readFileSync('src/scenes/pixelBuild.js', 'utf8');
   assert.equal(tgSrc.includes('watersIn(px, py, px + 1, py + 1).length'), false);
-  assert.equal(pbSrc.includes('watersIn(px, py, px + 1, py + 1).length'), false);
   assert.equal(tgSrc.includes('.rivers.length > 0 ||'), true);
-  assert.equal(pbSrc.includes('.rivers.length > 0 ||'), true);
+  assert.equal(pbSrc.includes('watersIn('), false);
+  assert.equal(pbSrc.includes('bridgesOf('), false);
 });

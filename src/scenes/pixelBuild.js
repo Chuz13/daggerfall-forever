@@ -80,9 +80,6 @@ import { isWardenTown } from '../systems/wagon/wagonWarden.js';
 import { isWodShrub, rockSeatDrop, WOD_ROCK_SITES, wodLightPosition, wodLightProperties } from '../world/worldOfDaggerfall/wodLocationObjects.js';
 import { pickExpandedWod } from '../world/worldOfDaggerfall/wodExpanded.js';
 import { placeWodPicks } from '../world/worldOfDaggerfall/worldOfDaggerfall.js';
-import { watersIn } from '../world/tamriel/tamrielWaters.js';
-import { bridgesOf } from '../world/road/roadBridges.js';
-import { arenaRoadByte } from '../world/arenaRoads.js';
 import { regionRiskTierOf } from '../systems/regionRisk.js';
 import { ghostfenceBeside } from '../world/tamriel/ghostfence.js';
 import { redMountainLavaIn } from '../world/tamriel/redMountain.js';
@@ -372,8 +369,8 @@ export function createPixelBuild(host) {
           roads: terrainGen.roads(),
           provinceKey: provinceAt(px, py)?.key ?? null,
           riskTier: regionRiskTierOf(maps.getRegionIndexAt(px, py)),
-          hasCarvedWater: !onTheBay(px, py) && (() => { const _w = watersIn(px, py, px, py); return _w.rivers.length > 0 || _w.lakes.length > 0; })(),
-          bridges: !onTheBay(px, py) ? bridgesOf(px, py, arenaRoadByte) : null,
+          hasCarvedWater: false,
+          bridges: null,
           inGhostfence: !onTheBay(px, py) && ghostfenceBeside(px, py),
           inLava: !onTheBay(px, py) && redMountainLavaIn(px, py),
           hasStockPick: false,

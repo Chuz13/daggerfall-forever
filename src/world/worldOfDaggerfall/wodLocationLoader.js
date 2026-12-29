@@ -498,6 +498,10 @@ export function applyPicks(samples, picks, initialAverage = 0, paths = null) {
   let average = initialAverage;
   let locationRect = null;
   for (const p of picks) {
+    if (p.expandedFlatten && p.blocked) {
+      averages.push(NaN);
+      continue;
+    }
     if (p.expandedFlatten && p.maxSlopeTan > 0 && rectMaxTan(samples, p.rect) > p.maxSlopeTan) {
       averages.push(NaN);
       continue;

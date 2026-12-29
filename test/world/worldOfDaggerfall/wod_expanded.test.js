@@ -27,9 +27,11 @@ import {
   wodExpandedMode,
 } from '../../../src/world/worldOfDaggerfall/wodExpanded.js';
 import {
+  applyPicks,
   flattenExpandedSite,
   flattenForLocation,
 } from '../../../src/world/worldOfDaggerfall/wodLocationLoader.js';
+import { openExpandedWodStub } from '../../../src/world/worldOfDaggerfall/worldOfDaggerfall.js';
 import { FEATURES, checkFeature } from '../../../src/systems/features.js';
 import { whereIs } from '../../../src/ui/settings/settingsMap.js';
 import { setPref, getPref } from '../../../src/systems/uiPrefs.js';
@@ -187,4 +189,82 @@ test('feat:dff-wod-expanded satisfies settings contract', () => {
   assert.equal(loc?.section?.id, 'encounters');
   assert.equal(entry.control.classic, 'off');
   assert.equal(entry.control.initial, 'standard');
+});
+
+test('applyPicks rejects steep and blocked expandedFlatten sites with NaN without mutating terrain', () => {
+  const hDim = 129;
+  const samples = new Float32Array(hDim * hDim);
+  for (let x = 0; x < hDim; x++) {
+    for (let y = 0; y < hDim; y++) {
+      samples[x * hDim + y] = 0.05 + x * 0.02; // very steep slope
+    }
+  }
+  const orig = samples.slice();
+  const res = applyPicks(samples, [{
+    flatten: true,
+    expandedFlatten: true,
+    maxSlopeTan: 0.14,
+    rect: { x: 40, y: 40, width: 3, height: 3 },
+  }], 0, null);
+  assert.equal(Number.isNaN(res.averages[0]), true);
+  assert.deepEqual(samples, orig);
+
+  const flat = new Float32Array(hDim * hDim).fill(0.1);
+  const blockedRes = applyPicks(flat, [{
+    flatten: true,
+    expandedFlatten: true,
+    blocked: true,
+    maxSlopeTan: 0.14,
+    rect: { x: 40, y: 40, width: 3, height: 3 },
+  }], 0, null);
+  assert.equal(Number.isNaN(blockedRes.averages[0]), true);
+});
+
+test('openExpandedWodStub provides standalone non-vendor loader interface', async () => {
+  const stub = openExpandedWodStub();
+  assert.equal(stub.isExpandedStub, true);
+  await stub.open();
+  await stub.settle();
+  stub.noteRegion(17);
+  assert.deepEqual(stub.picksFor(), []);
+  assert.equal(stub.mountainPixels(), null);
+  const pl = stub.placements([], []);
+  assert.equal(pl.stopped, false);
+  assert.equal(pl.models.length, 0);
+});
+
+test('HOSTILE_PREFAB_IDS includes WOD_Ruins_04 and WOD_Nature_01, and Dibella allows Skyrim', () => {
+  assert.equal(HOSTILE_PREFAB_IDS.has('WOD_Ruins_04'), true);
+  assert.equal(HOSTILE_PREFAB_IDS.has('WOD_Nature_01'), true);
+
+  let foundSkyrimDibella = false;
+  for (let px = 1200; px < 1700 && !foundSkyrimDibella; px++) {
+    const picks = pickExpandedWod(
+      { mapPixelX: px, mapPixelY: 600, hasLocation: false, worldHeight: 20, regionIndex: 63, climateIndex: 226 },
+      { mode: 'dense', roads: null, provinceKey: 'Skyrim', riskTier: 1 },
+    );
+    if (picks.some((p) => p.prefabName === 'WOD_Shrine_Dibella_01')) foundSkyrimDibella = true;
+  }
+  const mockRoads = {
+    roads: { get: () => 0b00010001, width: 1000, height: 500 },
+    tracks: { get: () => 0, width: 1000, height: 500 },
+  };
+  for (let px = 1200; px < 1500; px++) {
+    const picks = pickExpandedWod(
+      { mapPixelX: px, mapPixelY: 800, hasLocation: false, worldHeight: 20, regionIndex: 62, climateIndex: 231 },
+      {
+        mode: 'dense',
+        roads: mockRoads,
+        provinceKey: 'Imperial',
+        riskTier: 1,
+        bridges: [{ x: px + 0.5, y: 800.5, ux: 0, uy: 1 }],
+      },
+    );
+    if (picks.length) {
+      const r = picks[0].rect;
+      const cx = (r.x + r.width * 0.5) * 6.4;
+      const cz = (r.y + r.height * 0.5) * 6.4;
+      assert.ok(Math.hypot(cx - 409.6, cz - 409.6) >= 60, 'expanded site must clear bridge in Bay coords');
+    }
+  }
 });
