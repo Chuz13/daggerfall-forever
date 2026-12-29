@@ -146,6 +146,8 @@ export function createFrontierHost(deps) {
   const strongboxState = new Map();
   /** @type {Map<string, { site: any, bp: any }>} */
   const interiorCache = new Map();
+  /** @type {Map<string, any>} saved interior overrides for unloaded fallback restore */
+  const restoredInteriorOverrides = new Map();
   /** @type {Set<string>} */
   const spottedStrongholds = new Set();
 
@@ -841,7 +843,38 @@ export function createFrontierHost(deps) {
       entry.site.cleared = true;
       entry.site.foesAlive = 0;
     }
+    const override = restoredInteriorOverrides.get(siteKey);
+    if (override) {
+      applyInteriorSnapshot(entry.site, override);
+    }
     return { site: entry.site, blueprint: entry.bp, bp: entry.bp };
+  }
+
+  /**
+   * Applies a serialized interior snapshot row onto a live/synthetic Frontier interior site.
+   * @param {any} site
+   * @param {any} row
+   */
+  function applyInteriorSnapshot(site, row) {
+    if (!site || !row) return;
+    if (row.cleared === true) {
+      site.cleared = true;
+      site.foesAlive = 0;
+    } else if (Number.isFinite(row.foesAlive)) {
+      site.foesAlive = Math.max(0, row.foesAlive);
+    }
+    if (Array.isArray(row.containers) && Array.isArray(site.containers)) {
+      for (const sc of row.containers) {
+        if (!sc || !sc.id) continue;
+        const target = site.containers.find((c) => c?.id === sc.id);
+        if (!target) continue;
+        target.unlocked = !!sc.unlocked;
+        target.opened = !!sc.opened;
+        if (Array.isArray(sc.items)) {
+          target.items = sc.items.map((it) => ({ ...it }));
+        }
+      }
+    }
   }
 
   /**
@@ -1097,23 +1130,36 @@ export function createFrontierHost(deps) {
     }
 
     const activeId = deps.activeInteriorId?.() ?? null;
+    const prefix = `${pixelKey}:`;
+    /** @type {Set<string>} */
+    const pixelSiteKeys = new Set();
     for (const [siteKey, pkey] of strongholdPixelKeys) {
-      if (pkey !== pixelKey) continue;
+      if (pkey === pixelKey) pixelSiteKeys.add(siteKey);
+    }
+    for (const siteKey of strongboxState.keys()) {
+      if (siteKey.startsWith(prefix)) pixelSiteKeys.add(siteKey);
+    }
+    for (const siteKey of interiorCache.keys()) {
+      if (siteKey.startsWith(prefix)) pixelSiteKeys.add(siteKey);
+    }
+    for (const siteKey of spottedStrongholds) {
+      if (siteKey.startsWith(prefix)) pixelSiteKeys.add(siteKey);
+    }
+    for (const siteKey of restoredInteriorOverrides.keys()) {
+      if (siteKey.startsWith(prefix)) pixelSiteKeys.add(siteKey);
+    }
+    for (const siteKey of pixelSiteKeys) {
       spawnedStrongholdStages.delete(`${siteKey}:outer`);
       spawnedStrongholdStages.delete(`${siteKey}:inner`);
       strongholdPixelKeys.delete(siteKey);
-
-      const st = strongboxState.get(siteKey);
-      if (st && !st.opened && !st.unlocked) {
-        strongboxState.delete(siteKey);
-      }
+      strongboxState.delete(siteKey);
+      spottedStrongholds.delete(siteKey);
       const ent = interiorCache.get(siteKey);
       if (ent && activeId !== ent.site.id) {
-        const untouched =
-          !ent.site.cleared &&
-          ent.site.foesAlive === (ent.site.roster?.length ?? ent.site.foesAlive) &&
-          (ent.site.containers ?? []).every((c) => !c.opened && c.unlocked === (c.role !== 'main'));
-        if (untouched) interiorCache.delete(siteKey);
+        interiorCache.delete(siteKey);
+      }
+      if (!ent || activeId !== ent.site.id) {
+        restoredInteriorOverrides.delete(siteKey);
       }
     }
 
@@ -1133,6 +1179,219 @@ export function createFrontierHost(deps) {
   }
 
   /**
+   * Serializes ONLY currently loaded Frontier pixel state (active-pixel snapshot).
+   * Returns `null` when nothing active needs saving (0 bytes overhead).
+   */
+  function snapshotActive() {
+    const pixels = getBuilt();
+    if (!pixels) return null;
+    const activeId = deps.activeInteriorId?.() ?? null;
+
+    const isLoadedSiteKey = (siteKey) => {
+      if (typeof siteKey !== 'string' || !siteKey) return false;
+      const mapped = strongholdPixelKeys.get(siteKey);
+      if (mapped && pixels.has(mapped)) return true;
+      for (const p of pixels.values()) {
+        if (p?.frontierStronghold?.siteKey === siteKey) return true;
+      }
+      const colon = siteKey.indexOf(':');
+      return colon > 0 && pixels.has(siteKey.slice(0, colon));
+    };
+
+    /** @type {Array<[string, string]>} */
+    const snapSites = [];
+    for (const siteKey of spawnedSites) {
+      const pkey = sitePixelKeys.get(siteKey);
+      if (pkey && pixels.has(pkey)) snapSites.push([siteKey, pkey]);
+    }
+
+    /** @type {string[]} */
+    const snapWanted = [];
+    for (const siteKey of wantedAlertedPosts) {
+      const pkey = sitePixelKeys.get(siteKey);
+      if (pkey && pixels.has(pkey)) snapWanted.push(siteKey);
+    }
+
+    /** @type {Array<{ stageKey: string, siteKey: string, pkey: string }>} */
+    const snapStages = [];
+    for (const stageKey of spawnedStrongholdStages) {
+      const sep = stageKey.lastIndexOf(':');
+      if (sep <= 0) continue;
+      const siteKey = stageKey.slice(0, sep);
+      const pkey = strongholdPixelKeys.get(siteKey);
+      if (pkey && pixels.has(pkey)) snapStages.push({ stageKey, siteKey, pkey });
+    }
+
+    /** @type {string[]} */
+    const snapSpotted = [];
+    for (const siteKey of spottedStrongholds) {
+      if (isLoadedSiteKey(siteKey)) snapSpotted.push(siteKey);
+    }
+
+    /** @type {Array<{ siteKey: string, unlocked: boolean, opened: boolean, items: any[] }>} */
+    const snapBoxes = [];
+    for (const [siteKey, st] of strongboxState) {
+      if (!isLoadedSiteKey(siteKey)) continue;
+      snapBoxes.push({
+        siteKey,
+        unlocked: !!st.unlocked,
+        opened: !!st.opened,
+        items: Array.isArray(st.items) ? st.items.map((it) => ({ ...it })) : [],
+      });
+    }
+
+    /** @type {Array<{ siteKey: string, cleared: boolean, foesAlive: number, containers: any[] }>} */
+    const snapInteriors = [];
+    for (const [siteKey, ent] of interiorCache) {
+      if (!isLoadedSiteKey(siteKey) && activeId !== ent.site.id) continue;
+      snapInteriors.push({
+        siteKey,
+        cleared: !!ent.site.cleared,
+        foesAlive: Number.isFinite(ent.site.foesAlive) ? Math.max(0, ent.site.foesAlive) : 0,
+        containers: (ent.site.containers ?? []).map((c) => ({
+          id: c.id,
+          unlocked: !!c.unlocked,
+          opened: !!c.opened,
+          items: Array.isArray(c.items) ? c.items.map((it) => ({ ...it })) : null,
+        })),
+      });
+    }
+
+    if (
+      snapSites.length === 0 &&
+      snapWanted.length === 0 &&
+      snapStages.length === 0 &&
+      snapSpotted.length === 0 &&
+      snapBoxes.length === 0 &&
+      snapInteriors.length === 0
+    ) {
+      return null;
+    }
+
+    return {
+      version: 1,
+      spawnedSites: snapSites,
+      wantedAlertedPosts: snapWanted,
+      spawnedStrongholdStages: snapStages,
+      spottedStrongholds: snapSpotted,
+      strongboxes: snapBoxes,
+      interiors: snapInteriors,
+    };
+  }
+
+  /**
+   * Restores an active-pixel Frontier snapshot after teleport/reset and stamps loaded
+   * pixels so `tick()` never double-spawns already-present posts or stronghold garrisons.
+   * @param {any} snap
+   */
+  function restoreActive(snap) {
+    if (!snap || snap.version !== 1) return;
+    const pixels = getBuilt();
+
+    if (Array.isArray(snap.spawnedSites)) {
+      for (const pair of snap.spawnedSites) {
+        if (!Array.isArray(pair) || pair.length < 2) continue;
+        const [siteKey, pkey] = pair;
+        if (!siteKey || !pkey) continue;
+        spawnedSites.add(siteKey);
+        sitePixelKeys.set(siteKey, pkey);
+        const p = pixels?.get?.(pkey);
+        if (p) p._frontierPopGen = _gen;
+      }
+    }
+
+    if (Array.isArray(snap.wantedAlertedPosts)) {
+      for (const siteKey of snap.wantedAlertedPosts) {
+        if (typeof siteKey === 'string' && siteKey) wantedAlertedPosts.add(siteKey);
+      }
+    }
+
+    if (Array.isArray(snap.spawnedStrongholdStages)) {
+      for (const row of snap.spawnedStrongholdStages) {
+        if (!row || !row.stageKey || !row.siteKey || !row.pkey) continue;
+        spawnedStrongholdStages.add(row.stageKey);
+        strongholdPixelKeys.set(row.siteKey, row.pkey);
+        const sh = pixels?.get?.(row.pkey)?.frontierStronghold;
+        if (sh) {
+          if (row.stageKey.endsWith(':outer')) sh._frontierOuterGen = _gen;
+          if (row.stageKey.endsWith(':inner')) sh._frontierInnerGen = _gen;
+        }
+      }
+    }
+
+    if (Array.isArray(snap.spottedStrongholds)) {
+      for (const siteKey of snap.spottedStrongholds) {
+        if (typeof siteKey === 'string' && siteKey) markSpotted(siteKey);
+      }
+    }
+
+    if (Array.isArray(snap.strongboxes)) {
+      for (const row of snap.strongboxes) {
+        if (!row || !row.siteKey) continue;
+        strongboxState.set(row.siteKey, {
+          unlocked: !!row.unlocked,
+          opened: !!row.opened,
+          items: Array.isArray(row.items) ? row.items.map((it) => ({ ...it })) : [],
+        });
+      }
+    }
+
+    if (Array.isArray(snap.interiors)) {
+      for (const row of snap.interiors) {
+        if (!row || !row.siteKey) continue;
+        restoredInteriorOverrides.set(row.siteKey, row);
+        const p = findStrongholdPixel(row.siteKey);
+        const sh = p?.frontierStronghold ?? null;
+        if (sh) {
+          const entry = ensureInteriorSite(sh, p);
+          applyInteriorSnapshot(entry.site, row);
+        } else {
+          const existing = interiorCache.get(row.siteKey);
+          if (existing) applyInteriorSnapshot(existing.site, row);
+        }
+      }
+    }
+  }
+
+  /**
+   * Re-registers a Frontier foe revived by `exteriorFoes.restoreWorld` into the live
+   * tracking arrays and stamps its pixel so `tick()` will not spawn a duplicate.
+   * @param {any} f
+   */
+  function adoptRestoredFoe(f) {
+    if (!f) return;
+    const pixels = getBuilt();
+    if (f._frontierMeta) {
+      if (!livePeaceful.includes(f)) livePeaceful.push(f);
+      const { siteKey, px, py } = f._frontierMeta;
+      const pkey = Number.isFinite(px) && Number.isFinite(py) ? `${px},${py}` : null;
+      if (siteKey) {
+        spawnedSites.add(siteKey);
+        if (pkey) sitePixelKeys.set(siteKey, pkey);
+      }
+      if (pkey) {
+        const p = pixels?.get?.(pkey);
+        if (p) p._frontierPopGen = _gen;
+      }
+    }
+    if (f._frontierStronghold) {
+      if (!liveGarrison.includes(f)) liveGarrison.push(f);
+      const { siteKey, pixelKey, stage } = f._frontierStronghold;
+      if (siteKey && stage) {
+        spawnedStrongholdStages.add(`${siteKey}:${stage}`);
+        if (pixelKey) strongholdPixelKeys.set(siteKey, pixelKey);
+      }
+      if (pixelKey) {
+        const sh = pixels?.get?.(pixelKey)?.frontierStronghold;
+        if (sh) {
+          if (stage === 'outer') sh._frontierOuterGen = _gen;
+          if (stage === 'inner') sh._frontierInnerGen = _gen;
+        }
+      }
+    }
+  }
+
+  /**
    * Clears all spawned/sprung site tracking, stronghold staged wake sets,
    * looted strongbox cache, and cached interior states cleanly (QuickLoad / restorePlayer).
    */
@@ -1147,6 +1406,7 @@ export function createFrontierHost(deps) {
     liveGarrison.length = 0;
     strongboxState.clear();
     interiorCache.clear();
+    restoredInteriorOverrides.clear();
     spottedStrongholds.clear();
     _targetsOut.length = 0;
     _compassOut.length = 0;
@@ -1204,6 +1464,9 @@ export function createFrontierHost(deps) {
     markSpotted,
     interactPeacefulFoe,
     restoreInteriorSite,
+    snapshotActive,
+    restoreActive,
+    adoptRestoredFoe,
     pixelTranslation: (px, py, out) => deps.pixelTranslation(px, py, out),
     stats: () => ({
       spawnedSites: spawnedSites.size,

@@ -1600,3 +1600,168 @@ test('Frontier follow-up regressions: watchman arrest flow, barred hover tag, sp
   assert.match(worldSrc, /if \(striker\?\._frontierMeta && striker\.entity\?\.team === 'CityWatch'\)[\s\S]{0,400}arrestFlow\.onGuardHit/);
   assert.match(worldSrc, /onWantedHalt:\s*\(\)\s*=>/);
 });
+
+test('Frontier Variant A persistence: active-pixel snapshot/restore prevents double-spawns and collectPixel resets cleanly', async () => {
+  let spawnCalls = 0;
+  let activeInteriorId = null;
+  let pendingUnlock = null;
+  let lastLoot = null;
+  const shActive = {
+    siteKey: '1260,860:CASTAA33',
+    blockName: 'CASTAA33.RMB',
+    family: 'CAST',
+    name: 'Rampart Stronghold',
+    regionIndex: 1,
+    seed: 101,
+    restyleSet: 24,
+    interiorType: 'cast_keep',
+    center: [50, 0, 50],
+    primaryDoor: { pos: [50, 0, 50], normal: [0, 0, 1], yaw: 0, aabb: { min: [49, 0, 49], max: [51, 2.5, 51] } },
+    barredDoors: [],
+    garrison: [
+      { mobileType: 128, x: 52, y: 0, z: 52, yaw: 0, layer: 0, stage: 'outer', isCommander: false, role: 'guard' },
+      { mobileType: 129, x: 48, y: 0, z: 48, yaw: 0, layer: 0, stage: 'inner', isCommander: true, role: 'commander' },
+    ],
+    strongbox: { pos: [54, 0, 54], yaw: 0, aabb: { min: [53, 0, 53], max: [55, 1.1, 55] }, seed: 202, lockValue: 14 },
+  };
+  const built = new Map([
+    ['1260,860', {
+      px: 1260,
+      py: 860,
+      frontierSite: { key: 'post:1260,860', name: 'Watchtower', rect: { x: 2, y: 2, width: 4, height: 4 } },
+      frontierPopulation: [{ mobileType: 128, localX: 2, localZ: 2, role: 'watchman', isTraveler: false, wantedRangeM: 25, crimeOnAssault: true }],
+      frontierStronghold: shActive,
+    }],
+  ]);
+
+  const spawnedFoes = [];
+  const host = createFrontierHost({
+    built: () => built,
+    pixelTranslation: () => [0, 0, 0],
+    spawnFoe: async (mobileType) => {
+      spawnCalls++;
+      const f = {
+        dead: false,
+        _gone: false,
+        mobileType,
+        allied: true,
+        entity: { team: 'PlayerAlly', mobileTeam: 'PlayerAlly' },
+        ai: { feet: [30, 0, 30], yaw: 0, isHostile: false },
+      };
+      spawnedFoes.push(f);
+      return f;
+    },
+    removeFoe: (f) => { f._gone = true; },
+    unlockContainer: (arg) => { pendingUnlock = arg; },
+    openLootList: (items) => { lastLoot = items; },
+    isPlayerWantedInRegion: () => false,
+    activeInteriorId: () => activeInteriorId,
+    enterMiniDungeon: () => {},
+  });
+
+  // Empty world -> snapshotActive returns null (0 bytes overhead)
+  assert.equal(host.snapshotActive(), null);
+
+  // Spawn post + both stronghold stages, alert post, unlock & loot strongbox, spot stronghold, modify interior
+  host.tick([50, 0, 50], false);
+  await new Promise((r) => setImmediate(r));
+  assert.equal(spawnCalls, 3, 'expected 1 peaceful watchman + 2 stronghold garrison foes');
+  host.alertSite('post:1260,860', { notifyWanted: true, playerFeet: [40, 0, 40] });
+
+  const boxKey = `frontierBox:${shActive.siteKey}`;
+  assert.equal(host.tryActivate(boxKey), true);
+  pendingUnlock.onUnlocked();
+  assert.ok(Array.isArray(lastLoot) && lastLoot.length > 0);
+  const takenCount = lastLoot.length;
+  lastLoot.length = 0;
+
+  const ent = host.restoreInteriorSite({
+    instanceId: `frontier:${shActive.siteKey}`,
+    isFrontier: true,
+    siteKey: shActive.siteKey,
+    px: 1260,
+    py: 860,
+  });
+  ent.site.cleared = true;
+  ent.site.foesAlive = 0;
+  if (ent.site.containers?.[0]) {
+    ent.site.containers[0].unlocked = true;
+    ent.site.containers[0].opened = true;
+  }
+
+  // Simulate another unloaded pixel in cache; snapshotActive must exclude it
+  built.delete('999,999');
+  const snap = host.snapshotActive();
+  assert.ok(snap && snap.version === 1);
+  assert.equal(snap.spawnedSites.length, 1);
+  assert.equal(snap.wantedAlertedPosts.length, 1);
+  assert.equal(snap.spawnedStrongholdStages.length, 2);
+  assert.equal(snap.spottedStrongholds.length, 1);
+  assert.equal(snap.strongboxes.length, 1);
+  assert.equal(snap.strongboxes[0].unlocked, true);
+  assert.equal(snap.strongboxes[0].opened, true);
+  assert.equal(snap.interiors.length, 1);
+  assert.equal(snap.interiors[0].cleared, true);
+  assert.ok(takenCount > 0);
+
+  // Mid-fight reload: reset -> restoreActive -> adoptRestoredFoe -> tick MUST spawn 0 duplicates
+  const survivingWatchman = spawnedFoes[0];
+  const survivingOuter = spawnedFoes[1];
+  spawnCalls = 0;
+  host.reset();
+  host.restoreActive(snap);
+  host.adoptRestoredFoe(survivingWatchman);
+  host.adoptRestoredFoe(survivingOuter);
+  host.tick([50, 0, 50], false);
+  await new Promise((r) => setImmediate(r));
+  assert.equal(spawnCalls, 0, 'reload after restoreActive/adoptRestoredFoe must spawn 0 duplicate foes');
+  assert.equal(host.compassMarks([50, 0, 50])[0]?.profession, 'minidungeon_cleared');
+  assert.equal(host.hoverName(boxKey)?.subs?.[0], 'Empty');
+  const restoredEnt = host.restoreInteriorSite({
+    instanceId: `frontier:${shActive.siteKey}`,
+    isFrontier: true,
+    siteKey: shActive.siteKey,
+    px: 1260,
+    py: 860,
+  });
+  assert.equal(restoredEnt.site.cleared, true);
+  if (restoredEnt.site.containers?.[0]) {
+    assert.equal(restoredEnt.site.containers[0].unlocked, true);
+    assert.equal(restoredEnt.site.containers[0].opened, true);
+  }
+
+  // collectPixel must spare active interior if player is currently inside it
+  activeInteriorId = `frontier:${shActive.siteKey}`;
+  host.collectPixel('1260,860');
+  assert.equal(host.strongholdStats().interiors, 1, 'active interior must survive collectPixel');
+
+  // Leaving pixel when outside resets all stronghold & post state cleanly so returning spawns fresh
+  activeInteriorId = null;
+  host.collectPixel('1260,860');
+  assert.equal(host.stats().spawnedSites, 0);
+  assert.equal(host.stats().alertedPosts, 0);
+  assert.equal(host.strongholdStats().strongholdStages, 0);
+  assert.equal(host.strongholdStats().strongboxes, 0);
+  assert.equal(host.strongholdStats().interiors, 0);
+  assert.equal(host.compassMarks([50, 0, 50]).length, 0);
+  assert.equal(host.snapshotActive(), null);
+
+  // Returning spawns fresh foes
+  host.tick([50, 0, 50], false);
+  await new Promise((r) => setImmediate(r));
+  assert.equal(spawnCalls, 3, 'returning after pixel-leave reset should spawn a fresh post + stronghold');
+
+  // Structural parity across exteriorFoes.js, worldQuickSave.js, and world.js
+  const extSrc = fs.readFileSync(path.join(process.cwd(), 'src', 'scenes', 'exteriorFoes.js'), 'utf8');
+  const qsSrc = fs.readFileSync(path.join(process.cwd(), 'src', 'scenes', 'worldQuickSave.js'), 'utf8');
+  const worldSrc = fs.readFileSync(path.join(process.cwd(), 'src', 'scenes', 'world.js'), 'utf8');
+  assert.match(extSrc, /frontierMeta:\s*\{\s*\.\.\.f\._frontierMeta\s*\}/);
+  assert.match(extSrc, /frontierStronghold:\s*\{\s*\.\.\.f\._frontierStronghold\s*\}/);
+  assert.match(extSrc, /if \(sf\.allied === true\) f\.allied = true;/);
+  assert.match(extSrc, /onFrontierFoeRestored\?\.\(f\)/);
+  assert.match(qsSrc, /frontier:\s*host\.frontierHost\?\.snapshotActive\?\.\(\)\s*\?\?\s*null/);
+  const restoreIdx = worldSrc.indexOf('frontierHost?.restoreActive?.(w.frontier)');
+  const restoreIntIdx = worldSrc.indexOf('modes?.restoreInterior?.(extras.interior');
+  assert.ok(restoreIdx > 0 && restoreIntIdx > restoreIdx, 'frontierHost.restoreActive must run BEFORE modes.restoreInterior');
+  assert.match(worldSrc, /onFrontierFoeRestored:\s*\(f\)\s*=>\s*frontierHost\?\.adoptRestoredFoe\?\.\(f\)/);
+});

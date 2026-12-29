@@ -2998,6 +2998,17 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         ...(f._surrenderedSpar ? { surrenderedSpar: true } : {}),
         ...(f.livingRole ? { livingRole: f.livingRole } : {}),
         ...(f._isSparring && f.entity?.name ? { name: f.entity.name } : {}),
+        ...(f.campId != null ? { campId: f.campId } : {}),
+        ...(f.allied === true ? { allied: true } : {}),
+        ...(f._frontierMeta ? {
+          frontierMeta: { ...f._frontierMeta },
+          frontierWantedAlerted: !!f._frontierWantedAlerted,
+          frontierCrimeReported: !!f._frontierCrimeReported,
+          frontierMurderReported: !!f._frontierMurderReported,
+          name: f.entity?.name ?? null,
+          properName: f.entity?.properName ?? null,
+        } : {}),
+        ...(f._frontierStronghold ? { frontierStronghold: { ...f._frontierStronghold } } : {}),
       });
     });
   }
@@ -3014,7 +3025,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     if (sf.wrath === true) markBossWrath(entity);
     entity.bossWardShown = undefined;
   }
-  function restoreWorld(saved, fromNative, yOffset = 0, { reviveQuestBehaviour = null, restandQuestFoe = null } = {}) {
+  function restoreWorld(saved, fromNative, yOffset = 0, { reviveQuestBehaviour = null, restandQuestFoe = null, onFrontierFoeRestored = null } = {}) {
     const pending = [];
     for (const sf of saved ?? []) {
       if (isRiteSite(sf.site)) continue;   // AUDIT WB12d (C5): a breach's faithful are never a save's - its circle stands its survivors again (scenes/riteHost.js)
@@ -3069,6 +3080,23 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         if (sf.surrenderedSpar) f._surrenderedSpar = true;
         if (sf.livingRole) f.livingRole = sf.livingRole;
         if (typeof sf.name === 'string' && f.entity) f.entity.name = sf.name;
+        if (sf.campId != null) {
+          f.campId = sf.campId;
+          if (f.entity) f.entity.campId = sf.campId;
+        }
+        if (sf.allied === true) f.allied = true;
+        if (sf.frontierMeta && typeof sf.frontierMeta === 'object') {
+          f._frontierMeta = { ...sf.frontierMeta };
+          f._frontierWantedAlerted = !!sf.frontierWantedAlerted;
+          f._frontierCrimeReported = !!sf.frontierCrimeReported;
+          f._frontierMurderReported = !!sf.frontierMurderReported;
+          if (typeof sf.properName === 'string' && f.entity) f.entity.properName = sf.properName;
+          onFrontierFoeRestored?.(f);
+        }
+        if (sf.frontierStronghold && typeof sf.frontierStronghold === 'object') {
+          f._frontierStronghold = { ...sf.frontierStronghold };
+          onFrontierFoeRestored?.(f);
+        }
         if (sf.isSparring && sf.items && f.entity && f.entity.items.some((it) => it && it.equipSlot != null)) {
           const slots = rebuildEquipState(f.entity);
           const mainHand = slots[EQUIP_SLOTS.RightHand] ?? slots[EQUIP_SLOTS.LeftHand] ?? null;

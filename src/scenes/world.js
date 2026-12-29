@@ -17975,6 +17975,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     get rumorMill() { return rumorMill; },
     get topicTree() { return topicTree; },
     get miniDungeonsHost() { return miniDungeonsHost; },
+    get frontierHost() { return frontierHost; },
     get livingSceneHost() { return _livingSceneHost; },
   });
   /** AUDIT 63r F24, the EXTERIOR half of SerializableEnemy.cs
@@ -18394,6 +18395,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         const _qlTpAt = performance.now();
         await _teleportToPixel(w.pixel.x, w.pixel.y, null, { modEvent: 'load' });   // SIB2: SaveLoadManager.OnLoad
         _qlStep('teleportToPixel', _qlTpAt);
+        if (w.frontier) frontierHost?.restoreActive?.(w.frontier);
         // TERRAIN-SCALE1: every height below stood on ground drawn at the
         // save's own scale; each is stood again on today's (restandHeight -
         // exact over the arrival pixel, which is built by now, and over the
@@ -18479,7 +18481,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         // is one law for every context: re-add the behaviour, restore
         // it, and drop it again when the record names no quest.
         exteriorFoes.restoreWorld(restandRows(w.foes), (nx, nz) => state.localFromWorld(nx, nz), state.compensation[1],
-          { reviveQuestBehaviour: _reviveQuestBehaviour });
+          { reviveQuestBehaviour: _reviveQuestBehaviour, onFrontierFoeRestored: (f) => frontierHost?.adoptRestoredFoe?.(f) });
         cityGuards.restoreWorld(restandRows(w.guards), (nx, nz) => state.localFromWorld(nx, nz), state.compensation[1]);
         if (!inside && w.livingSite) {
           livingSceneHostOf().restoreActiveSite(w.livingSite, {
