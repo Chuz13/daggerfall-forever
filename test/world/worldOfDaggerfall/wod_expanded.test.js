@@ -28,6 +28,8 @@ import {
   wodExpandedOn,
   wodExpandedMode,
 } from '../../../src/world/worldOfDaggerfall/wodExpanded.js';
+import { pickFrontierSite } from '../../../src/world/frontier/frontierPicker.js';
+import { FRONTIER_STRONGHOLD_TAN_MAX } from '../../../src/world/frontier/frontierRegistry.js';
 import {
   applyPicks,
   flattenExpandedSite,
@@ -464,4 +466,65 @@ test('generatePixelTerrain runs dedicated frontier channel independently of stoc
   assert.deepEqual([...withFrontier.tilemapBytes], [...plain.tilemapBytes], 'frontier flatten preserves unflattened tile classification');
   const inside = (f) => f.x / 6.4 >= 38 && f.x / 6.4 < 46 && f.z / 6.4 >= 48 && f.z / 6.4 < 56;
   assert.equal(withFrontier.nature.some(inside), false, 'trees must clear the frontier footprint');
+});
+
+test('pickFrontierSite Wave 2 strongholds obey density caps, 7-deg slope limit, >=115m road clearance, and province affinity', () => {
+  const N = 1200;
+  let stdStrongholds = 0;
+  let denseStrongholds = 0;
+  const hammerfellFamilies = new Set();
+  const highRockFamilies = new Set();
+
+  for (let i = 0; i < N; i++) {
+    const px = 1100 + (i % 60);
+    const py = 700 + Math.floor(i / 60);
+    const tile = { mapPixelX: px, mapPixelY: py, hasLocation: false, worldHeight: 20, regionIndex: 62, climateIndex: 231 };
+
+    const sp = pickFrontierSite(tile, { mode: 'standard', roadsideMode: 'populated', roads: null, provinceKey: 'HighRock', riskTier: 2 });
+    if (sp.length && sp[0].backend === 'rmb') {
+      stdStrongholds++;
+      highRockFamilies.add(sp[0].family);
+      assert.equal(sp[0].skirtTiles, 5, 'RMB strongholds must request skirtTiles=5');
+      assert.equal(sp[0].maxSlopeTan, FRONTIER_STRONGHOLD_TAN_MAX, 'RMB strongholds must enforce tan(7 deg) maxSlopeTan');
+      assert.equal(sp[0].population.length, 0);
+      assert.ok(sp[0].blockName?.endsWith('.RMB'));
+      // Verify steep slope (> 7 deg) rejects the stronghold
+      const rejected = pickFrontierSite(tile, {
+        mode: 'standard',
+        roadsideMode: 'populated',
+        roads: null,
+        provinceKey: 'HighRock',
+        riskTier: 2,
+        slopeAt: () => FRONTIER_STRONGHOLD_TAN_MAX + 0.05,
+      });
+      assert.equal(rejected.some((r) => r.backend === 'rmb'), false, 'steep slope must reject RMB stronghold');
+    }
+
+    const dp = pickFrontierSite(tile, { mode: 'dense', roadsideMode: 'populated', roads: null, provinceKey: 'Hammerfell', riskTier: 2 });
+    if (dp.length && dp[0].backend === 'rmb') {
+      denseStrongholds++;
+      hammerfellFamilies.add(dp[0].family);
+    }
+  }
+
+  const stdRate = stdStrongholds / N;
+  const denseRate = denseStrongholds / N;
+  assert.ok(stdRate >= 0.03 && stdRate <= 0.065, `Standard stronghold share=${stdRate.toFixed(3)} outside 0.03..0.065`);
+  assert.ok(denseRate >= stdRate && denseRate <= 0.085, `Dense stronghold share=${denseRate.toFixed(3)} outside cap`);
+  assert.equal(highRockFamilies.has('CAST'), true, 'HighRock should pick CAST strongholds');
+  assert.equal(hammerfellFamilies.has('PALA'), true, 'Hammerfell should pick PALA strongholds');
+
+  // Strongholds must stay >= 115m off Bay roads
+  const bayRoadsArr = new Uint8Array(1000 * 500);
+  for (let px = 200; px < 600; px++) bayRoadsArr[200 * 1000 + px] = 128 | 8; // N | S at x = 409.6m
+  const mockRoads = { roads: bayRoadsArr, tracks: new Uint8Array(1000 * 500) };
+  for (let px = 200; px < 600; px++) {
+    const tile = { mapPixelX: px, mapPixelY: 200, hasLocation: false, worldHeight: 20, regionIndex: 17, climateIndex: 231 };
+    const picks = pickFrontierSite(tile, { mode: 'dense', roadsideMode: 'off', roads: mockRoads, provinceKey: 'HighRock', riskTier: 2 });
+    if (picks.length && picks[0].backend === 'rmb') {
+      const r = picks[0].rect;
+      const cx = (r.x + r.width * 0.5) * 6.4;
+      assert.ok(Math.abs(cx - 409.6) >= 115, `stronghold center x=${cx} too close to road at 409.6`);
+    }
+  }
 });

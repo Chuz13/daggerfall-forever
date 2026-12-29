@@ -3,13 +3,43 @@
 // - Spawns peaceful roadside post NPCs (Watchmen, Rangers, Travelers, Pilgrims) once per visit within 90m
 // - Enforces regional wanted checks (<= 25m) for peaceful Watchmen/Rangers without interrupting law-abiding travel
 // - Ticks hostile Frontier WodSpawners identically to stock WoD camps
+// - Manages Wave 2 .RMB strongholds: staged outer (<= 90m) / inner (<= 45m) garrison wake,
+//   Layer 1 surfaceHit battlement perches, primary/barred doors, and exterior strongbox loot
 // - Resets cleanly on QuickLoad / restorePlayer
 
 import { t } from '../systems/textManager.js';
+import {
+  DOOR_ACTIVATION_DISTANCE,
+  RAY_DISTANCE,
+  TREASURE_ACTIVATION_DISTANCE,
+  pickActivatableHit,
+} from '../player/activate.js';
+import {
+  buildFrontierInteriorBlueprint,
+  buildFrontierInteriorRoster,
+} from '../world/frontier/frontierRmb.js';
+import { generateMiniDungeonContainerLoot } from '../systems/miniDungeons/miniDungeonLoot.js';
 
 const PEACEFUL_SPAWN_RANGE_M = 90;
+const STRONGHOLD_OUTER_RANGE_M = 90;
+const STRONGHOLD_INNER_RANGE_M = 45;
 const TILE_M = 6.4;
 const DOWN = [0, -1, 0];
+
+/**
+ * Deterministic PRNG (mulberry32) for seeded strongbox & interior loot.
+ * @param {number} seed
+ * @returns {() => number}
+ */
+function seededRng(seed) {
+  let a = (Number(seed) | 0) >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(a ^ (a >>> 15), 1 | a);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 /**
  * Checks whether a position-like value (Array or TypedArray such as Float32Array)
@@ -54,6 +84,12 @@ function isWatchRole(meta) {
  *   regionIndexAt?: (px: number, py: number) => number,
  *   isArriving?: () => boolean,
  *   say?: (line: string) => void,
+ *   enterMiniDungeon?: (site: any, opts?: any) => any,
+ *   openLootList?: (items: any[], opts?: any) => any,
+ *   unlockContainer?: (opts: { site: any, cont: any, onUnlocked: () => void }) => void,
+ *   playBarredSound?: () => void,
+ *   playerLevel?: () => number,
+ *   playerGender?: () => string,
  * }} deps
  */
 export function createFrontierHost(deps) {
@@ -65,10 +101,38 @@ export function createFrontierHost(deps) {
   const wantedAlertedPosts = new Set();
   /** @type {any[]} */
   const livePeaceful = [];
+
+  // Wave 2 stronghold tracking (all cleared on reset())
+  /** @type {Set<string>} `${siteKey}:outer` | `${siteKey}:inner` */
+  const spawnedStrongholdStages = new Set();
+  /** @type {Map<string, { items: any[], unlocked: boolean, opened: boolean }>} */
+  const strongboxState = new Map();
+  /** @type {Map<string, { site: any, bp: any }>} */
+  const interiorCache = new Map();
+
+  // Zero-GC scratch buffers for ray-pick interactables
+  /** @type {any[]} */
+  const _targetPool = [];
+  /** @type {any[]} */
+  const _targetsOut = [];
   const _t = [0, 0, 0];
   let _gen = 0;
 
   const getBuilt = () => (typeof deps.built === 'function' ? deps.built() : deps.built);
+
+  /**
+   * Finds the loaded pixel entry whose `frontierStronghold.siteKey` matches `siteKey`.
+   * @param {string} siteKey
+   * @returns {any | null}
+   */
+  function findStrongholdPixel(siteKey) {
+    const pixels = getBuilt();
+    if (!pixels || !siteKey) return null;
+    for (const p of pixels.values()) {
+      if (p?.frontierStronghold?.siteKey === siteKey) return p;
+    }
+    return null;
+  }
 
   /**
    * Flips all live peaceful guards at `siteKey` hostile (e.g. when player is wanted nearby
@@ -105,6 +169,31 @@ export function createFrontierHost(deps) {
   }
 
   /**
+   * Nudges a Layer 0 spawn position clear of solid geometry when possible.
+   * @param {number} wx
+   * @param {number} wy
+   * @param {number} wz
+   * @param {number} yOff
+   * @returns {[number, number, number]}
+   */
+  function nudgeGroundClear(wx, wy, wz, yOff = 0) {
+    if (!deps.insideSolid?.([wx, wy + 0.9, wz])) return [wx, wy, wz];
+    for (const rad of [1.5, 2.5]) {
+      for (let k = 0; k < 8; k++) {
+        const ang = (k * Math.PI) / 4;
+        const nx = wx + Math.sin(ang) * rad;
+        const nz = wz + Math.cos(ang) * rad;
+        if (!deps.insideSolid([nx, wy + 0.9, nz])) {
+          const ngy = deps.heightAt?.(nx, nz);
+          const ny = Number.isFinite(ngy) ? /** @type {number} */ (ngy) + yOff : wy;
+          return [nx, ny, nz];
+        }
+      }
+    }
+    return [wx, wy, wz];
+  }
+
+  /**
    * Spawns all declarative peaceful entries for a pixel's Frontier site once per visit.
    * @param {any} p
    * @param {ArrayLike<number>} tr
@@ -125,29 +214,14 @@ export function createFrontierHost(deps) {
     for (let i = 0; i < pop.length; i++) {
       const entry = pop[i];
       if (!entry || !Number.isFinite(entry.mobileType)) continue;
-      let wx = tr[0] + r.x * TILE_M + (Number(entry.localX) || 0);
-      let wz = tr[2] + r.y * TILE_M + (Number(entry.localZ) || 0);
-      const rawGy = deps.heightAt?.(wx, wz);
-      let wy = Number.isFinite(rawGy)
-        ? /** @type {number} */ (rawGy) + (Number(entry.localY) || 0)
-        : (Number.isFinite(p.centerHeight) ? p.centerHeight : 0) + tr[1] + (Number(entry.localY) || 0);
-
-      if (deps.insideSolid?.([wx, wy + 0.9, wz])) {
-        outer: for (const rad of [1.5, 2.5]) {
-          for (let k = 0; k < 8; k++) {
-            const ang = (k * Math.PI) / 4;
-            const nx = wx + Math.sin(ang) * rad;
-            const nz = wz + Math.cos(ang) * rad;
-            if (!deps.insideSolid([nx, wy + 0.9, nz])) {
-              wx = nx;
-              wz = nz;
-              const ngy = deps.heightAt?.(wx, wz);
-              if (Number.isFinite(ngy)) wy = /** @type {number} */ (ngy) + (Number(entry.localY) || 0);
-              break outer;
-            }
-          }
-        }
-      }
+      const rawX = tr[0] + r.x * TILE_M + (Number(entry.localX) || 0);
+      const rawZ = tr[2] + r.y * TILE_M + (Number(entry.localZ) || 0);
+      const yOff = Number(entry.localY) || 0;
+      const rawGy = deps.heightAt?.(rawX, rawZ);
+      const rawY = Number.isFinite(rawGy)
+        ? /** @type {number} */ (rawGy) + yOff
+        : (Number.isFinite(p.centerHeight) ? p.centerHeight : 0) + tr[1] + yOff;
+      const [wx, wy, wz] = nudgeGroundClear(rawX, rawY, rawZ, yOff);
 
       const hit = deps.surfaceHit ? deps.surfaceHit([wx, wy + 0.2, wz], DOWN, 3) : null;
       const hitDist = hit && Number.isFinite(hit.dist) ? hit.dist : null;
@@ -187,6 +261,327 @@ export function createFrontierHost(deps) {
   }
 
   /**
+   * Spawns one wake stage (`'outer'` <= 90m or `'inner'` <= 45m) of a Frontier `.RMB` stronghold garrison.
+   * Layer 1 perches align strictly via `surfaceHit([wx, wy + 0.5, wz], DOWN, 3)` — NEVER `heightAt(wx, wz)`.
+   *
+   * @param {any} sh
+   * @param {'outer'|'inner'} stage
+   * @param {ArrayLike<number>} tr
+   */
+  function spawnStrongholdStage(sh, stage, tr) {
+    const stageKey = `${sh.siteKey}:${stage}`;
+    if (spawnedStrongholdStages.has(stageKey)) return;
+    spawnedStrongholdStages.add(stageKey);
+
+    const gen = _gen;
+    const roster = Array.isArray(sh.garrison) ? sh.garrison : [];
+    for (let i = 0; i < roster.length; i++) {
+      const g = roster[i];
+      if (!g || g.stage !== stage || !Number.isFinite(g.mobileType)) continue;
+      const yaw = Number.isFinite(g.yaw) ? g.yaw : 0;
+
+      let spawnPos;
+      /** @type {number | null} */
+      let hitDist = null;
+
+      if (g.layer === 1) {
+        // CRITICAL LAYER 1 SEAM: align to battlement/roof geometry via surfaceHit ONLY (never heightAt)
+        const wx = tr[0] + g.x;
+        const wy = tr[1] + g.y;
+        const wz = tr[2] + g.z;
+        const hit = deps.surfaceHit ? deps.surfaceHit([wx, wy + 0.5, wz], DOWN, 3) : null;
+        hitDist = hit && Number.isFinite(hit.dist) ? hit.dist : null;
+        spawnPos = [wx, wy + 0.5, wz];
+      } else {
+        const rawX = tr[0] + g.x;
+        const rawZ = tr[2] + g.z;
+        const gy = deps.heightAt?.(rawX, rawZ);
+        const rawY = Number.isFinite(gy) ? /** @type {number} */ (gy) : tr[1] + g.y;
+        const [wx, wy, wz] = nudgeGroundClear(rawX, rawY, rawZ, 0);
+        const hit = deps.surfaceHit ? deps.surfaceHit([wx, wy + 0.2, wz], DOWN, 3) : null;
+        hitDist = hit && Number.isFinite(hit.dist) ? hit.dist : null;
+        spawnPos = [wx, wy, wz];
+      }
+
+      Promise.resolve(
+        deps.spawnFoe(g.mobileType, spawnPos, {
+          yaw,
+          allied: false,
+          placed: true,
+          groundAlign: { hitDist },
+          ...(g.isCommander ? { eliteFoe: true } : {}),
+        }),
+      )
+        .then((f) => {
+          if (!f) return;
+          if (gen !== _gen) {
+            deps.removeFoe?.(f);
+            return;
+          }
+          if (!f.ai || !f.entity) return;
+          f._frontierStronghold = {
+            siteKey: sh.siteKey,
+            layer: g.layer,
+            stage: g.stage,
+            isCommander: !!g.isCommander,
+            role: g.role,
+          };
+        })
+        .catch(() => {});
+    }
+  }
+
+  /**
+   * Returns pooled world-space interactable targets for all loaded Frontier strongholds
+   * (primary enterable door, barred doors, and exterior strongbox).
+   */
+  function targets() {
+    let n = 0;
+    const pixels = getBuilt();
+    if (!pixels) {
+      _targetsOut.length = 0;
+      return _targetsOut;
+    }
+
+    const pushTarget = (key, localBox, tr, reach) => {
+      let obj = _targetPool[n];
+      if (!obj) {
+        obj = {
+          key: '',
+          distance: RAY_DISTANCE,
+          reach: DOOR_ACTIVATION_DISTANCE,
+          aabb: { min: [0, 0, 0], max: [0, 0, 0] },
+        };
+        _targetPool[n] = obj;
+      }
+      obj.key = key;
+      obj.distance = RAY_DISTANCE;
+      obj.reach = reach;
+      obj.aabb.min[0] = localBox.min[0] + tr[0];
+      obj.aabb.min[1] = localBox.min[1] + tr[1];
+      obj.aabb.min[2] = localBox.min[2] + tr[2];
+      obj.aabb.max[0] = localBox.max[0] + tr[0];
+      obj.aabb.max[1] = localBox.max[1] + tr[1];
+      obj.aabb.max[2] = localBox.max[2] + tr[2];
+      _targetsOut[n++] = obj;
+    };
+
+    for (const p of pixels.values()) {
+      const sh = p?.frontierStronghold;
+      if (!sh) continue;
+      const tr = deps.pixelTranslation(p.px, p.py, _t);
+      if (!hasFinitePos3(tr)) continue;
+      if (sh.primaryDoor?.aabb) {
+        pushTarget(`frontierDoor:${sh.siteKey}:primary`, sh.primaryDoor.aabb, tr, DOOR_ACTIVATION_DISTANCE);
+      }
+      if (Array.isArray(sh.barredDoors)) {
+        for (let i = 0; i < sh.barredDoors.length; i++) {
+          const bd = sh.barredDoors[i];
+          if (bd?.aabb) {
+            pushTarget(`frontierDoor:${sh.siteKey}:barred:${i}`, bd.aabb, tr, DOOR_ACTIVATION_DISTANCE);
+          }
+        }
+      }
+      if (sh.strongbox?.aabb) {
+        pushTarget(`frontierBox:${sh.siteKey}`, sh.strongbox.aabb, tr, TREASURE_ACTIVATION_DISTANCE);
+      }
+    }
+    _targetsOut.length = n;
+    return _targetsOut;
+  }
+
+  /**
+   * Ray-picks the nearest Frontier stronghold door or strongbox along `(rayOrigin, rayDir)`.
+   * @param {ArrayLike<number>} rayOrigin
+   * @param {ArrayLike<number>} rayDir
+   * @param {number} [maxDist]
+   * @param {any} [hitCollider]
+   */
+  function pickInteractable(rayOrigin, rayDir, maxDist = RAY_DISTANCE, hitCollider = null) {
+    const list = targets();
+    if (!list.length) return null;
+    const hit = pickActivatableHit(rayOrigin, rayDir, list, hitCollider);
+    if (!hit) return null;
+    if (Number.isFinite(maxDist) && hit.distance > maxDist) return null;
+    return hit;
+  }
+
+  /**
+   * Resolves hover plaque title & subtitle for Frontier stronghold doors and strongboxes.
+   * @param {string} key
+   */
+  function hoverName(key) {
+    if (typeof key !== 'string') return null;
+    if (key.startsWith('frontierDoor:')) {
+      const rest = key.slice('frontierDoor:'.length);
+      if (rest.endsWith(':primary')) {
+        const siteKey = rest.slice(0, -':primary'.length);
+        const sh = findStrongholdPixel(siteKey)?.frontierStronghold;
+        if (!sh) return null;
+        return {
+          title: sh.name || sh.blockName,
+          subs: [t('miniDungeons.enterSub', 'Enter')],
+        };
+      }
+      const barredIdx = rest.lastIndexOf(':barred:');
+      if (barredIdx > 0) {
+        const siteKey = rest.slice(0, barredIdx);
+        const sh = findStrongholdPixel(siteKey)?.frontierStronghold;
+        if (!sh) return null;
+        return {
+          title: sh.name || sh.blockName,
+          subs: [t('frontier.door.barred', 'The heavy bolt holds fast from within.')],
+        };
+      }
+      return null;
+    }
+    if (key.startsWith('frontierBox:')) {
+      const siteKey = key.slice('frontierBox:'.length);
+      const sh = findStrongholdPixel(siteKey)?.frontierStronghold;
+      if (!sh) return null;
+      const st = strongboxState.get(siteKey);
+      const locked = (Number(sh.strongbox?.lockValue) || 0) > 0 && !st?.unlocked;
+      return {
+        title: t('miniDungeons.chestMain', 'Strongbox'),
+        subs: locked ? [t('miniDungeons.lockedTag', 'Locked'), sh.name || sh.blockName] : [sh.name || sh.blockName],
+      };
+    }
+    return null;
+  }
+
+  /**
+   * Gets or creates the cached strongbox state (seeded canonical item-factory loot).
+   * @param {any} sh
+   */
+  function ensureStrongbox(sh) {
+    let st = strongboxState.get(sh.siteKey);
+    if (!st) {
+      const items = generateMiniDungeonContainerLoot(
+        { role: 'main', lootBias: sh.family === 'RUIN' ? 1.2 : 1.5 },
+        {
+          playerLevel: deps.playerLevel?.() ?? 1,
+          gender: deps.playerGender?.() ?? 'male',
+          regionIndex: sh.regionIndex,
+          rng: seededRng(sh.strongbox?.seed ?? sh.seed ?? 1),
+        },
+      );
+      st = {
+        items,
+        unlocked: !(Number(sh.strongbox?.lockValue) > 0),
+        opened: false,
+      };
+      strongboxState.set(sh.siteKey, st);
+    }
+    return st;
+  }
+
+  /**
+   * Gets or creates the cached synthetic interior site + blueprint for a stronghold's primary door.
+   * @param {any} sh
+   */
+  function ensureInteriorSite(sh) {
+    let entry = interiorCache.get(sh.siteKey);
+    if (!entry) {
+      const bp = buildFrontierInteriorBlueprint(sh);
+      const roster = buildFrontierInteriorRoster(sh, sh.seed ?? 0);
+      const lvl = deps.playerLevel?.() ?? 1;
+      const gender = deps.playerGender?.() ?? 'male';
+      const containers = (bp.containers ?? []).map((c, idx) => ({
+        id: c.id,
+        role: c.role,
+        where: c.where,
+        lockValue: c.role === 'main' ? (sh.family === 'RUIN' ? 10 : 16) : 0,
+        unlocked: c.role !== 'main',
+        opened: false,
+        items: generateMiniDungeonContainerLoot(c, {
+          playerLevel: lvl,
+          gender,
+          regionIndex: sh.regionIndex,
+          rng: seededRng(((sh.seed ?? 0) ^ Math.imul(idx + 1, 0x9e3779b1)) >>> 0),
+        }),
+      }));
+      const site = {
+        id: `frontier:${sh.siteKey}`,
+        seed: sh.seed ?? 0,
+        typeId: bp.id,
+        climateBase: sh.climateBase ?? 231,
+        regionIndex: sh.regionIndex ?? 0,
+        hostile: true,
+        roster,
+        foesAlive: roster.length,
+        containers,
+      };
+      entry = { site, bp };
+      interiorCache.set(sh.siteKey, entry);
+    }
+    return entry;
+  }
+
+  /**
+   * Activates a Frontier stronghold primary door, barred door, or exterior strongbox.
+   * @param {string} key
+   * @returns {boolean}
+   */
+  function tryActivate(key) {
+    if (typeof key !== 'string') return false;
+    if (key.startsWith('frontierDoor:')) {
+      const rest = key.slice('frontierDoor:'.length);
+      if (rest.endsWith(':primary')) {
+        const siteKey = rest.slice(0, -':primary'.length);
+        const p = findStrongholdPixel(siteKey);
+        const sh = p?.frontierStronghold;
+        if (!p || !sh || !sh.primaryDoor) return false;
+        const tr = deps.pixelTranslation(p.px, p.py, _t);
+        const d = sh.primaryDoor;
+        const ax = tr[0] + d.pos[0] + d.normal[0] * 2.0;
+        const az = tr[2] + d.pos[2] + d.normal[2] * 2.0;
+        const gy = deps.heightAt?.(ax, az);
+        const ay = Number.isFinite(gy) ? /** @type {number} */ (gy) : tr[1] + sh.baseY;
+        const { site, bp } = ensureInteriorSite(sh);
+        deps.enterMiniDungeon?.(site, { bp, worldPos: [ax, ay, az], yaw: d.yaw });
+        return true;
+      }
+      const barredIdx = rest.lastIndexOf(':barred:');
+      if (barredIdx > 0) {
+        deps.playBarredSound?.();
+        deps.say?.(t('frontier.door.barred', 'The heavy bolt holds fast from within.'));
+        return true;
+      }
+      return false;
+    }
+
+    if (key.startsWith('frontierBox:')) {
+      const siteKey = key.slice('frontierBox:'.length);
+      const sh = findStrongholdPixel(siteKey)?.frontierStronghold;
+      if (!sh) return false;
+      const st = ensureStrongbox(sh);
+      const openBox = () => {
+        st.opened = true;
+        deps.openLootList?.(st.items, {
+          items: st.items,
+          title: t('miniDungeons.chestMain', 'Strongbox'),
+          onChanged: () => {},
+        });
+      };
+      const lockVal = Number(sh.strongbox?.lockValue) || 0;
+      if (lockVal > 0 && !st.unlocked && typeof deps.unlockContainer === 'function') {
+        deps.unlockContainer({
+          site: { id: `frontier:${sh.siteKey}`, regionIndex: sh.regionIndex },
+          cont: { id: 'strongbox', lockValue: lockVal, unlocked: false, items: st.items },
+          onUnlocked: () => {
+            st.unlocked = true;
+            openBox();
+          },
+        });
+        return true;
+      }
+      openBox();
+      return true;
+    }
+    return false;
+  }
+
+  /**
    * Advances Frontier site lifecycle for one exterior frame.
    * @param {ArrayLike<number>} playerPos
    * @param {boolean} [isInside]
@@ -205,7 +600,8 @@ export function createFrontierHost(deps) {
         if (!p) continue;
         const hasPop = Array.isArray(p.frontierPopulation) && p.frontierPopulation.length > 0 && p.frontierSite?.rect;
         const hasSpawners = Array.isArray(p.frontierSpawners) && p.frontierSpawners.length > 0;
-        if (!hasPop && !hasSpawners) continue;
+        const sh = p.frontierStronghold ?? null;
+        if (!hasPop && !hasSpawners && !sh) continue;
 
         const tr = deps.pixelTranslation(p.px, p.py, _t);
         if (!hasFinitePos3(tr)) continue;
@@ -235,6 +631,18 @@ export function createFrontierHost(deps) {
             const z = w.centre[2] + tr[2];
             const act = w.spawner.tick(Math.hypot(x - px0, y - py0, z - pz0));
             if (act) deps.standFrontierAction?.(p, w, act, x, y, z);
+          }
+        }
+
+        if (sh && hasFinitePos3(sh.center)) {
+          const scx = tr[0] + sh.center[0];
+          const scz = tr[2] + sh.center[2];
+          const d2 = (px0 - scx) * (px0 - scx) + (pz0 - scz) * (pz0 - scz);
+          if (d2 <= STRONGHOLD_OUTER_RANGE_M * STRONGHOLD_OUTER_RANGE_M) {
+            spawnStrongholdStage(sh, 'outer', tr);
+          }
+          if (d2 <= STRONGHOLD_INNER_RANGE_M * STRONGHOLD_INNER_RANGE_M) {
+            spawnStrongholdStage(sh, 'inner', tr);
           }
         }
       }
@@ -286,7 +694,8 @@ export function createFrontierHost(deps) {
   }
 
   /**
-   * Clears all spawned/sprung site tracking cleanly (QuickLoad / restorePlayer).
+   * Clears all spawned/sprung site tracking, stronghold staged wake sets,
+   * looted strongbox cache, and cached interior states cleanly (QuickLoad / restorePlayer).
    */
   function reset() {
     _gen++;
@@ -294,16 +703,29 @@ export function createFrontierHost(deps) {
     sitePixelKeys.clear();
     wantedAlertedPosts.clear();
     livePeaceful.length = 0;
+    spawnedStrongholdStages.clear();
+    strongboxState.clear();
+    interiorCache.clear();
+    _targetsOut.length = 0;
   }
 
   return {
     tick,
     reset,
     alertSite,
+    targets,
+    pickInteractable,
+    hoverName,
+    tryActivate,
     stats: () => ({
       spawnedSites: spawnedSites.size,
       alertedPosts: wantedAlertedPosts.size,
       livePeaceful: livePeaceful.length,
+    }),
+    strongholdStats: () => ({
+      strongholdStages: spawnedStrongholdStages.size,
+      strongboxes: strongboxState.size,
+      interiors: interiorCache.size,
     }),
   };
 }

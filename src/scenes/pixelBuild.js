@@ -79,6 +79,9 @@ import { seatFlora, standsOnGround, warmFlora } from './floraSeat.js';   // FLOR
 import { isWardenTown } from '../systems/wagon/wagonWarden.js';
 import { isWodShrub, rockSeatDrop, WOD_ROCK_SITES, wodLightPosition, wodLightProperties } from '../world/worldOfDaggerfall/wodLocationObjects.js';
 import { pickFrontierSite } from '../world/frontier/frontierPicker.js';
+import { buildFrontierRmbData } from '../world/frontier/frontierRmb.js';
+import { isBlacklistedFrontierModel } from '../world/frontier/frontierRegistry.js';
+import { layoutRmbBlock } from '../world/rmbLayout.js';
 import { placeWodPicks } from '../world/worldOfDaggerfall/worldOfDaggerfall.js';
 import { regionRiskTierOf } from '../systems/regionRisk.js';
 import { ghostfenceBeside } from '../world/tamriel/ghostfence.js';
@@ -382,7 +385,14 @@ export function createPixelBuild(host) {
         });
         if (fPicks.length) {
           frontierPicks = fPicks;
-          frontierHeld = fPicks.map((p) => !gateSite(p.prefabName, p.prefab, p.rect));
+          frontierHeld = fPicks.map((p) => {
+            if (p.backend === 'rmb') {
+              const hit = boxNearGate(gateClear, px, py, p.rect.x * 6.4, p.rect.y * 6.4, (p.rect.x + p.rect.width) * 6.4, (p.rect.y + p.rect.height) * 6.4);
+              if (hit) gateLedger.refused = true;
+              return hit;
+            }
+            return !gateSite(p.prefabName, p.prefab, p.rect);
+          });
         }
       } catch (e) {
         console.warn(`[frontier] pixel ${key}: ${e?.message ?? e}`);
@@ -407,7 +417,17 @@ export function createPixelBuild(host) {
       // WOD2: the smoothing arms run in the kernel; FOREST1: and whether each pick is a SITE the woods close round (a camp, a
       // fort, a ruin - not a rock field or a mountain, AUDIT FOREST1 F1) and its whole footprint (its objects, F7)
       wod: wodPicks ? { picks: wodPicks.map((p) => ({ flatten: p.flatten, expandedFlatten: !!p.expandedFlatten, maxSlopeTan: p.maxSlopeTan || 0, rect: p.rect, hide: !wodPiecewise(p.prefabName), bounds: !wodPiecewise(p.prefabName) ? (p.expanded ? expandedSiteFootprint(p.prefab, p.rect) : wodSiteFootprint(p.prefab, p.rect)) : null })) } : null,   // AUDIT BANTHA1 LAY-4: clear WoD civilization footprints unconditionally (classic scatter, forests, jungle, lands)
-      frontier: frontierPicks ? { picks: frontierPicks.map((p) => ({ flatten: p.flatten, expandedFlatten: !!p.expandedFlatten, skirtTiles: p.skirtTiles ?? 3, maxSlopeTan: p.maxSlopeTan || 0, rect: p.rect, hide: !wodPiecewise(p.prefabName), bounds: !wodPiecewise(p.prefabName) ? expandedSiteFootprint(p.prefab, p.rect) : null })) } : null,
+      frontier: frontierPicks ? { picks: frontierPicks.map((p) => ({
+        flatten: p.flatten,
+        expandedFlatten: !!p.expandedFlatten,
+        skirtTiles: p.skirtTiles ?? 3,
+        maxSlopeTan: p.maxSlopeTan || 0,
+        rect: p.rect,
+        hide: p.backend === 'rmb' ? true : !wodPiecewise(p.prefabName),
+        bounds: p.backend === 'rmb'
+          ? { xMin: Math.max(0, p.rect.x - 1), xMax: Math.min(128, p.rect.x + p.rect.width + 1), yMin: Math.max(0, p.rect.y - 1), yMax: Math.min(128, p.rect.y + p.rect.height + 1) }
+          : (!wodPiecewise(p.prefabName) ? expandedSiteFootprint(p.prefab, p.rect) : null),
+      })) } : null,
       // FOREST1: the woods' archive (the climate's summer one, which names its Trees) and whether this pixel's place is one they hide
       forests: forests ? { archive: climate.natureArchive, hidden: FOREST_HIDDEN_LOCATION_TYPES.has(groundLocation?.mapTableData?.locationType) } : null,
       ecotone: natureBorder,   // ECOTONE1: null unless a neighbour's nature differs
@@ -1227,6 +1247,7 @@ export function createPixelBuild(host) {
       }
     }
     let frontierSite = null;
+    let frontierStronghold = null;
     let frontierSpawners = null;
     let frontierPopulation = null;
     if (frontierPicks && frontierAverages) {
@@ -1238,7 +1259,177 @@ export function createPixelBuild(host) {
         stood.push(frontierPicks[i]);
         stoodAverages.push(frontierAverages[i]);
       }
-      if (stood.length) {
+      if (stood.length && stood[0].backend === 'rmb') {
+        const primary = stood[0];
+        const dfBlock = blocks?.getBlockByName?.(primary.blockName) ?? null;
+        if (dfBlock) {
+          const preLaid = layoutRmbBlock(dfBlock);
+          const preSeen = new Set();
+          for (const pm of preLaid.models) {
+            const idNum = Number(pm.modelIdNum);
+            if (!Number.isFinite(idNum) || isBlacklistedFrontierModel(idNum) || preSeen.has(idNum)) continue;
+            preSeen.add(idNum);
+            await getGpuMesh(idNum, () => breather.breathe());
+          }
+          const rmb = buildFrontierRmbData(dfBlock, (id) => cpuModels.get(id), primary.seed ?? primary.locationID ?? 0, primary);
+          const yawRad = Number.isFinite(primary.yawRad) ? primary.yawRad : 0;
+          const originX = (primary.rect.x + primary.rect.width * 0.5) * 6.4;
+          const originZ = (primary.rect.y + primary.rect.height * 0.5) * 6.4;
+          const baseY = stoodAverages[0] * worldHeight;
+          const shMatrix = trs(originX, baseY, originZ, 0, yawRad * (180 / Math.PI), 0);
+          const xformPt = (pt) => [
+            shMatrix[0] * pt[0] + shMatrix[4] * pt[1] + shMatrix[8] * pt[2] + shMatrix[12],
+            shMatrix[1] * pt[0] + shMatrix[5] * pt[1] + shMatrix[9] * pt[2] + shMatrix[13],
+            shMatrix[2] * pt[0] + shMatrix[6] * pt[1] + shMatrix[10] * pt[2] + shMatrix[14],
+          ];
+          const xformDir = (d) => [
+            shMatrix[0] * d[0] + shMatrix[4] * d[1] + shMatrix[8] * d[2],
+            shMatrix[1] * d[0] + shMatrix[5] * d[1] + shMatrix[9] * d[2],
+            shMatrix[2] * d[0] + shMatrix[6] * d[1] + shMatrix[10] * d[2],
+          ];
+          const xformBox = (aabb) => {
+            const b = transformedAabb([aabb.min[0], aabb.min[1], aabb.min[2], aabb.max[0], aabb.max[1], aabb.max[2]], shMatrix);
+            return { min: [b[0], b[1], b[2]], max: [b[3], b[4], b[5]] };
+          };
+          const frontierBucket = onFloatingFrame(host.state, ((o) => () => host.state.pixelTranslation(px, py, o))([0, 0, 0]));
+          for (const pm of rmb.models) {
+            const gpu = await getGpuMesh(pm.modelIdNum, () => breather.breathe());
+            const cpu = cpuModels.get(pm.modelIdNum);
+            if (!gpu || !cpu) continue;
+            await remapSubMeshes(gpu.subMeshes, texRemap, climateArchive, pipeline, climateBase);
+            const mat = multiply(shMatrix, pm.matrix);
+            const box = transformedAabb(archAabb(pm.modelIdNum, cpu.positions), mat);
+            if (boxNearGate(gateClear, px, py, box[0], box[2], box[3], box[5])) { gateLedger.refused = true; continue; }
+            gateLedger.reach.push(box[0], box[2], box[3], box[5], 0);
+            unionBox(box);
+            const entry = { gpu, local: mat, _box: box, _order: pm.modelIdNum };
+            models.push(entry);
+            if (cpu.normals && cpu.uvs) { addStatic(cpu, mat, false); entry._batched = true; }
+            late.add(key, cpu.positions, cpu.indices, mat, { translation: frontierBucket });
+            await breather.breathe();
+          }
+          for (const f of rmb.flats) {
+            const fp = xformPt(f.pos);
+            if (pointNearGate(gateClear, px, py, fp[0], fp[2], WOD_FLAT_GATE_CLEAR_M)) { gateLedger.refused = true; continue; }
+            gateLedger.reach.push(fp[0], fp[2], fp[0], fp[2], WOD_FLAT_GATE_CLEAR_M);
+            if (isStandFlat(f.archive, f.record)) pixelStandFlats.push({ archive: f.archive, record: f.record, x: fp[0], y: fp[1], z: fp[2] });
+            else addFlat(f.archive, f.record, fp[0], fp[1], fp[2]);
+            if (isHearthFlat(f.archive, f.record)) {
+              const sz = lightSize(f.record);
+              pixelHearths.push([fp[0], fp[1] + sz.h * 0.5, fp[2], fp[1], sz.w, sz.h]);
+            }
+          }
+          for (const l of rmb.lights) {
+            const lp = xformPt(l.pos);
+            const light = wodLightProperties(l.record);
+            pixelWodLights.push({
+              x: lp[0], y: lp[1], z: lp[2], range: light.range,
+              color: [light.color[0] * light.intensity, light.color[1] * light.intensity, light.color[2] * light.intensity],
+            });
+          }
+          // Render physical exterior strongbox (3D chest 41811, fallback 216:0 flat)
+          const sbPos = xformPt(rmb.strongbox.pos);
+          const sbYaw = (rmb.strongbox.yaw || 0) + yawRad;
+          const sbGpu = await getGpuMesh(41811, () => breather.breathe());
+          const sbCpu = sbGpu ? cpuModels.get(41811) : null;
+          if (sbGpu && sbCpu) {
+            await remapSubMeshes(sbGpu.subMeshes, texRemap, climateArchive, pipeline, climateBase);
+            const sbMat = trs(sbPos[0], sbPos[1], sbPos[2], 0, sbYaw * (180 / Math.PI), 0);
+            const sbBox = transformedAabb(archAabb(41811, sbCpu.positions), sbMat);
+            const sbLift = sbPos[1] - sbBox[1];
+            if (Number.isFinite(sbLift) && Math.abs(sbLift) > 0.01 && Math.abs(sbLift) < 2.0) {
+              sbMat[13] += sbLift; sbBox[1] += sbLift; sbBox[4] += sbLift;
+            }
+            unionBox(sbBox);
+            const sbEntry = { gpu: sbGpu, local: sbMat, _box: sbBox, _order: 41811 };
+            models.push(sbEntry);
+            if (sbCpu.normals && sbCpu.uvs) { addStatic(sbCpu, sbMat, false); sbEntry._batched = true; }
+            late.add(key, sbCpu.positions, sbCpu.indices, sbMat, { translation: frontierBucket });
+          } else {
+            addFlat(216, 0, sbPos[0], sbPos[1], sbPos[2]);
+          }
+          const xformDoor = (d) => ({
+            pos: xformPt(d.pos),
+            normal: xformDir(d.normal),
+            size: d.size,
+            yaw: (d.yaw || 0) + yawRad,
+            aabb: xformBox(d.aabb),
+          });
+          const siteKey = `${px},${py}:${primary.blockName}`;
+          frontierStronghold = {
+            siteKey,
+            blockName: primary.blockName,
+            family: primary.family ?? rmb.family,
+            name: primary.name ?? rmb.name,
+            restyleSet: primary.restyleSet ?? rmb.restyleSet,
+            interiorType: primary.interiorType ?? rmb.interiorType,
+            rect: primary.rect,
+            baseY,
+            yawRad,
+            seed: primary.seed ?? primary.locationID ?? 0,
+            climateBase,
+            regionIndex: maps.getRegionIndexAt(px, py),
+            center: [originX, baseY, originZ],
+            primaryDoor: rmb.primaryDoor ? xformDoor(rmb.primaryDoor) : null,
+            barredDoors: rmb.barredDoors.map(xformDoor),
+            strongbox: {
+              pos: sbPos,
+              yaw: sbYaw,
+              aabb: { min: [sbPos[0] - 0.7, sbPos[1], sbPos[2] - 0.7], max: [sbPos[0] + 0.7, sbPos[1] + 1.2, sbPos[2] + 0.7] },
+              seed: rmb.strongbox.seed,
+              lockValue: rmb.strongbox.lockValue,
+            },
+            garrison: rmb.garrison.map((g) => {
+              const gp = xformPt([g.x, g.y, g.z]);
+              return {
+                id: g.id,
+                x: gp[0],
+                y: gp[1],
+                z: gp[2],
+                yaw: (g.yaw || 0) + yawRad,
+                layer: g.layer,
+                stage: g.stage,
+                mobileType: g.mobileType,
+                isCommander: !!g.isCommander,
+                role: g.role,
+              };
+            }),
+          };
+          frontierSite = {
+            key: siteKey,
+            name: primary.name ?? primary.prefabName,
+            blockName: primary.blockName,
+            family: primary.family ?? rmb.family,
+            backend: 'rmb',
+            role: primary.role ?? 'wild',
+            tier: 'stronghold',
+            rect: primary.rect,
+            expanded: true,
+          };
+          if (!wodStoodInfo) {
+            wodStoodInfo = {
+              name: primary.blockName,
+              displayName: primary.name ?? rmb.name,
+              blockName: primary.blockName,
+              family: primary.family ?? rmb.family,
+              tier: 'stronghold',
+              backend: 'rmb',
+              expanded: true,
+              frontier: true,
+              role: primary.role ?? 'wild',
+              rect: primary.rect,
+            };
+          }
+          if (!wodSite) {
+            wodSite = {
+              xMin: Math.max(0, primary.rect.x - 1),
+              xMax: Math.min(128, primary.rect.x + primary.rect.width + 1),
+              yMin: Math.max(0, primary.rect.y - 1),
+              yMax: Math.min(128, primary.rect.y + primary.rect.height + 1),
+            };
+          }
+        }
+      } else if (stood.length) {
         const primary = stood[0];
         frontierSite = {
           key: `${px},${py}:${primary.prefabName}`,
@@ -1845,6 +2036,7 @@ export function createPixelBuild(host) {
       wodSite,     // WOD2: the levelled rect in tile space (grass keeps off it), null on a pixel with no site
       wodPickInfo: wodStoodInfo,
       frontierSite,
+      frontierStronghold,
       frontierSpawners,
       frontierPopulation,
       rocks: pixelRocks,   // PROF2: its rock fields' standing pieces (pixel-local boxes) - Mining's veins and boulders stand at them

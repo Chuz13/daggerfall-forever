@@ -13390,6 +13390,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     (key) => witches?.hoverName(key) ?? null,   // WITCH1: a Hearth Offering by its owner and its cakes, and its rows
     (key) => roadShrinesHost?.hoverName?.(key) ?? null,
     (key) => miniDungeonsHost?.hoverName?.(key) ?? null,
+    (key) => frontierHost?.hoverName?.(key) ?? null,
     // PEER-PLAQUE1: another player, by the session's own name - the port's
     // own family (DFU has no other players), so it sits with the cart and
     // the camps ABOVE the mod's switch, as the names over heads already do.
@@ -13647,6 +13648,17 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     isArriving: () => _seasonStraightening || _loading || _recalling || _partyArrivalPending,
     say: (l) => townTalk.say(l),
+    enterMiniDungeon: (site, opts) => modes?.enterMiniDungeon?.(site, opts),
+    openLootList: (items) => {
+      if (townTalk.overlayActive && !townTalk.overlayDone) return false;
+      const w = makeInventoryWindow({ loot: { items: () => items, playerOwned: false, storage: false, pos: [...(walkMode && playerSpawned ? player.pos : cam.pos)] } });
+      if (w) townTalk.showOverlay(w);
+      return !!w;
+    },
+    unlockContainer: (arg) => _unlockExteriorContainer?.(arg),
+    playBarredSound: () => audio?.playOneShot?.(SOUND.PlayerDoorBash, 0.8),
+    playerLevel: () => playerEntity?.level ?? 1,
+    playerGender: () => playerEntity?.gender ?? 'male',
   });
   direnniSiege = createDirenniSiegeController({
     playerEntity,
@@ -31581,6 +31593,35 @@ export async function bootWorld(canvas, renderer, params, status) {
     playerPos: () => (walkMode ? player.pos : cam.pos),
   });
   const mdLockHost = createLockpickHost({ talk: townTalk });
+  const _unlockExteriorContainer = ({ site, cont, onUnlocked }) => {
+    const armed = doorSpellFor(playerEntity);
+    if (armed?.kind === 'open') {
+      const r = triggerOpen(
+        { currentLockValue: cont.lockValue, state: 'end' },
+        armed.holderLevel,
+        { castBySkeletonKey: armed.skeletonKey === true },
+      );
+      consumeDoorSpell(playerEntity, 'open');
+      if (!r.unlocked) {
+        setMidScreenText(DOOR_SPELL_TEXT[r.alert] ?? LOCKPICKING_FAILURE_TEXT);
+        return;
+      }
+      townTalk.say(LOCKPICKING_SUCCESS_TEXT);
+      audio?.playOneShot?.(SOUND.ActivateLockUnlock, 1);
+      onUnlocked?.();
+      return;
+    }
+    mdLockHost.inside({
+      lock: cont.lockValue,
+      key: `mdlock:${site.id}:${cont.id}`,
+      what: LOCKPICK_HOST_WORDS.container('chest'),
+      onOpen: () => {
+        townTalk.say(LOCKPICKING_SUCCESS_TEXT);
+        audio?.playOneShot?.(SOUND.ActivateLockUnlock, 1);
+        onUnlocked?.();
+      },
+    });
+  };
   const miniDungeonsHost = createMiniDungeonsHost({
     built: () => built,
     renderer,
@@ -31619,35 +31660,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     regionIndexAtPixel: (px, py) => maps.getRegionIndexAt(px, py),
     isOceanPixel: (px, py) => maps.getClimateIndex(px, py) === 223,
     seaY: () => tvSeaY(),
-    unlockContainer: ({ site, cont, onUnlocked }) => {
-      const armed = doorSpellFor(playerEntity);
-      if (armed?.kind === 'open') {
-        const r = triggerOpen(
-          { currentLockValue: cont.lockValue, state: 'end' },
-          armed.holderLevel,
-          { castBySkeletonKey: armed.skeletonKey === true },
-        );
-        consumeDoorSpell(playerEntity, 'open');
-        if (!r.unlocked) {
-          setMidScreenText(DOOR_SPELL_TEXT[r.alert] ?? LOCKPICKING_FAILURE_TEXT);
-          return;
-        }
-        townTalk.say(LOCKPICKING_SUCCESS_TEXT);
-        audio?.playOneShot?.(SOUND.ActivateLockUnlock, 1);
-        onUnlocked?.();
-        return;
-      }
-      mdLockHost.inside({
-        lock: cont.lockValue,
-        key: `mdlock:${site.id}:${cont.id}`,
-        what: LOCKPICK_HOST_WORDS.container('chest'),
-        onOpen: () => {
-          townTalk.say(LOCKPICKING_SUCCESS_TEXT);
-          audio?.playOneShot?.(SOUND.ActivateLockUnlock, 1);
-          onUnlocked?.();
-        },
-      });
-    },
+    unlockContainer: _unlockExteriorContainer,
     spawnExteriorFoe: (mob, pos, opts) => exteriorFoes?.spawnFoe?.(mob, pos, opts),
     openLootList: (items) => {
       if (townTalk.overlayActive && !townTalk.overlayDone) return false;
@@ -31673,9 +31686,10 @@ export async function bootWorld(canvas, renderer, params, status) {
     playerTravelPixel: () => playerTravelPixel(),
     pixelTranslation: (px, py) => state.pixelTranslation(px, py),
     heightAt: (wx, wz) => collider?.heightAt?.(wx, wz),
-    placePlayer: (wx, wy, wz) => {
+    placePlayer: (wx, wy, wz, yaw = undefined) => {
       player.spawn(wx, wy, wz);
       playerSpawned = true;
+      if (Number.isFinite(yaw)) cam.yaw = yaw;
       cam.pos = player.eyeAt();
     },
     wodExpanded: () => wodExpanded,
@@ -37483,7 +37497,8 @@ const _grassEyeScratch = new Float32Array(3);
           // townTalk.tryActivate. The foe arm still measures against
           // everything, the townsfolk included.
           const _nonPersonRival = _race.nonPersonRival;
-          const _rivalDist = _race.rival;
+          const _frontierPick = frontierHost?.pickInteractable?.(cam.pos, useFwd, RAY_DISTANCE, collider) ?? null;
+          const _rivalDist = _frontierPick ? Math.min(_race.rival, _frontierPick.distance) : _race.rival;
           if (yards?.press(cam.pos, useFwd)) { /* HOME-YARD: the plaque's lit row on the piece under the crosshair */ }
           else if (_lockFoe) lockOn.toggle(_lockFoe);
           else if (_tapLockOnly) { /* TS1: the stick-half tap found no foe - it opens nothing */ }
@@ -37523,6 +37538,7 @@ const _grassEyeScratch = new Float32Array(3);
             else if (_race.horseCartWins) { hcc.activate(_hccPick.key, _hccPick.distance, (l) => townTalk.say(l), () => setMidScreenText(tooFarAwayText()), plaqueActionFor(_hccPick.key)); }
             else if (_race.boatWins) csaActivate(_csaBoatPick);   // CSA-D: Come Sail Away's seven activations - the helm, the board, the status (the rest are their slices')   // ACT-MENU: the verb the plaque lit, where it stands   // HCC: DeployedWagonActivator / FollowingWagonActivator / StationaryHorseActivator - the runtime's own reach test and refusals
             else if (_torchNearest) { if (_torchPick.distance > _torchPick.reach) setMidScreenText(tooFarAwayText()); else droppedTorches.activate(_torchPick.key, getInteractionMode()); }   // the mod's own activation, ahead of DFU's ladder
+            else if (_frontierPick && _frontierPick.distance < _race.rival) { if (_frontierPick.distance > _frontierPick.reach) setMidScreenText(tooFarAwayText()); else frontierHost.tryActivate(_frontierPick.key); }
             else {
             // AUDIT 65 MC-2: the corpse's own refusal
             // (PlayerActivate.cs:936-941) - the body reaches for the
@@ -39730,7 +39746,8 @@ const _grassEyeScratch = new Float32Array(3);
             const _brokerT = sigilBroker ? sigilBroker.targets() : null;
             const _extLive = exteriorFoes.liveTargets();
             const _grdLive = cityGuards.liveTargets();
-            return profHoverOver(modes.exteriorHoverPick(cam.pos, _hd, {
+            const _frontierHover = frontierHost?.pickInteractable?.(cam.pos, _hd, RAY_DISTANCE, _hc) ?? null;
+            const _baseHover = profHoverOver(modes.exteriorHoverPick(cam.pos, _hd, {
               groundHit: _groundHover,
               corpse: (_cLoot.length || _fLoot.length) ? pickActivatableHit(cam.pos, _hd, _cLoot.length ? (_fLoot.length ? [..._cLoot, ..._fLoot] : _cLoot) : _fLoot, _hc) : null,
               pile: _dwLoot.length ? pickActivatableHit(cam.pos, _hd, _dwLoot, _hc) : null,
@@ -39751,6 +39768,7 @@ const _grassEyeScratch = new Float32Array(3);
               person: _hoverPersonPick(cam.pos, _hd),
               peer: _hoverPeerPick(cam.pos, _hd),   // PEER-PLAQUE1: another player, raced as the F key picks them
             }));
+            return _frontierHover && (!_baseHover || _frontierHover.distance < _baseHover.distance) ? _frontierHover : _baseHover;
           },
           name: (key) => modes.exteriorHoverName(key, { eye: cam.pos, dir: _hd, names: _hoverNamers, modNames: _hoverModNamers }),
           contents: _hoverContents,

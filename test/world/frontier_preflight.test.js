@@ -46,7 +46,22 @@ import { FEATURES, checkFeature } from '../../src/systems/features.js';
 import { whereIs } from '../../src/ui/settings/settingsMap.js';
 import { getPref, setPref } from '../../src/systems/uiPrefs.js';
 import { Arch3dFile } from '../../src/formats/arch3dFile.js';
-import { GLOBAL_SCALE } from '../../src/world/meshReader.js';
+import { BlocksFile } from '../../src/formats/blocksFile.js';
+import { TextureFile, texName } from '../../src/formats/textureFile.js';
+import { GLOBAL_SCALE, dfMeshToModel } from '../../src/world/meshReader.js';
+import {
+  FRONTIER_LAYER1_RANGED_SET,
+  FRONTIER_RMB_MAX_LIGHTS,
+  FRONTIER_RMB_MAX_SPAN_M,
+  FRONTIER_STRONGHOLD_CATALOG,
+  buildFrontierInteriorBlueprint,
+  buildFrontierInteriorRoster,
+  buildFrontierRmbData,
+  buildStrongholdGarrison,
+  ensureFrontierStrongholdsRegistered,
+} from '../../src/world/frontier/frontierRmb.js';
+import { auditModelHonest3D } from '../../src/world/frontier/frontierSpawnLayout.js';
+import { validateMiniDungeonBlueprint } from '../../src/world/miniDungeons/miniDungeonBlueprint.js';
 
 const VENDOR_PREFAB_DIR = path.join(process.cwd(), 'vendor', 'world-of-daggerfall', 'LocationPrefab');
 for (const name of EXPANDED_STOCK_PREFABS) {
@@ -58,6 +73,14 @@ const DEFAULT_ARENA2 = process.env.ARENA2_PATH || 'D:\\Games\\DFO\\DaggerfallGam
 
 function resolveArch3dPath() {
   for (const name of ['ARCH3D.BSA', 'arch3d.bsa']) {
+    const p = path.join(DEFAULT_ARENA2, name);
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function resolveArenaFile(upperName) {
+  for (const name of [upperName, upperName.toLowerCase()]) {
     const p = path.join(DEFAULT_ARENA2, name);
     if (fs.existsSync(p)) return p;
   }
@@ -519,4 +542,272 @@ test('Frontier Pre-Flight: feat:dff-roadside-posts satisfies settings contract u
   const loc = whereIs('feat:dff-roadside-posts');
   assert.equal(loc?.tab?.id, 'world');
   assert.equal(loc?.section?.id, 'encounters');
+});
+
+test('Frontier Wave 2 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement BFS, primary doors & 4-climate restyleSet audit across all 29 strongholds', (t) => {
+  ensureFrontierStrongholdsRegistered();
+  assert.equal(FRONTIER_STRONGHOLD_DESCRIPTORS.length, 29, 'expected 29 audited Wave 2 strongholds');
+  assert.equal(FRONTIER_STRONGHOLD_CATALOG.length, 29);
+
+  const byFamily = { CAST: 0, RUIN: 0, PALA: 0 };
+  for (const d of FRONTIER_STRONGHOLD_DESCRIPTORS) {
+    assert.equal(d.backend, 'rmb');
+    assert.equal(isBlacklistedFrontierBlock(d.blockName), false, `${d.id} has blacklisted block ${d.blockName}`);
+    assert.equal(String(d.blockName).startsWith('CARN'), false, `${d.id} must not use CARN* duplicate block`);
+    assert.ok(d.family === 'CAST' || d.family === 'RUIN' || d.family === 'PALA', `unexpected family ${d.family}`);
+    byFamily[d.family]++;
+
+    // Blueprint v1 & interior roster sanity (runs even without ARENA2)
+    const bp = buildFrontierInteriorBlueprint(d);
+    const val = validateMiniDungeonBlueprint(bp);
+    assert.equal(val.ok, true, `${d.id} interior blueprint invalid: ${val.errors?.join('; ')}`);
+    const roster = buildFrontierInteriorRoster(d, 42);
+    const minFoes = d.family === 'RUIN' ? 4 : 5;
+    const maxFoes = d.family === 'RUIN' ? 6 : 8;
+    assert.ok(roster.length >= minFoes && roster.length <= maxFoes, `${d.id} interior roster ${roster.length} outside ${minFoes}..${maxFoes}`);
+  }
+  assert.deepEqual(byFamily, { CAST: 14, RUIN: 11, PALA: 4 });
+
+  const arch3dPath = resolveArenaFile('ARCH3D.BSA');
+  const blocksPath = resolveArenaFile('BLOCKS.BSA');
+  if (!arch3dPath || !blocksPath) {
+    t.skip(`ARENA2 ARCH3D.BSA / BLOCKS.BSA not found at ${DEFAULT_ARENA2}`);
+    return;
+  }
+
+  const arch3d = new Arch3dFile();
+  assert.equal(arch3d.load(new Uint8Array(fs.readFileSync(arch3dPath))), true, 'ARCH3D.BSA must load');
+  const blocks = new BlocksFile();
+  assert.equal(blocks.load(new Uint8Array(fs.readFileSync(blocksPath))), true, 'BLOCKS.BSA must load');
+
+  // 1. 4-climate restyleSet texture archive verification (0 / 100 / 300 / 400)
+  const restyleSets = new Set(FRONTIER_STRONGHOLD_DESCRIPTORS.map((d) => d.restyleSet));
+  for (const rs of [22, 23, 24, 25, 40]) {
+    assert.equal(restyleSets.has(rs), true, `expected restyleSet ${rs} in stronghold catalog`);
+  }
+  for (const rs of restyleSets) {
+    for (const climateOffset of [0, 100, 300, 400]) {
+      const archNum = climateOffset + /** @type {number} */ (rs);
+      const fname = texName(archNum);
+      const fpath = resolveArenaFile(fname);
+      assert.ok(fpath, `missing ARENA2 texture archive ${fname} for restyleSet ${rs}`);
+      const tf = new TextureFile();
+      assert.equal(tf.load(new Uint8Array(fs.readFileSync(fpath)), fname), true, `failed to parse ${fname}`);
+      assert.ok(tf.recordCount > 0, `${fname} has 0 texture records`);
+    }
+  }
+
+  // 2. Full per-model honest-3D audit + geometry-hash dedup + 2-layer BFS + ground doors across all 29 blocks
+  const cpuCache = new Map();
+  const honestCache = new Map();
+  const dummyTexSize = () => ({ width: 64, height: 64 });
+  const getCpuMesh = (modelId) => {
+    if (cpuCache.has(modelId)) return cpuCache.get(modelId);
+    const rec = arch3d.getRecordIndex(modelId);
+    if (rec < 0) {
+      cpuCache.set(modelId, null);
+      return null;
+    }
+    const mesh = arch3d.getMesh(rec);
+    const cpu = mesh.totalVertices > 0 ? dfMeshToModel(mesh, dummyTexSize) : null;
+    cpuCache.set(modelId, cpu);
+    return cpu;
+  };
+
+  /** @type {Map<string, string>} */
+  const geomHashes = new Map();
+  const multiElevExpected = new Set(['CASTAA33', 'CASTAA27', 'PALAAA00', 'PALAAA01', 'PALAAA02']);
+
+  for (const desc of FRONTIER_STRONGHOLD_DESCRIPTORS) {
+    const dfBlock = blocks.getBlockByName(desc.blockName);
+    assert.ok(dfBlock, `${desc.blockName} missing from BLOCKS.BSA`);
+
+    const data = buildFrontierRmbData(dfBlock, getCpuMesh, 1337, desc);
+    assert.ok(data.models.length > 0, `${desc.id} emitted 0 models`);
+    assert.ok(data.lights.length <= FRONTIER_RMB_MAX_LIGHTS, `${desc.id} lights=${data.lights.length} > ${FRONTIER_RMB_MAX_LIGHTS}`);
+
+    // Geometry-hash duplicate detection (catches CARN vs CAST or duplicate PALA blocks)
+    const sig = data.models
+      .map((m) => `${m.modelIdNum}@${m.matrix[12].toFixed(1)},${m.matrix[13].toFixed(1)},${m.matrix[14].toFixed(1)}`)
+      .sort()
+      .join('|');
+    assert.equal(geomHashes.has(sig), false, `${desc.id} duplicates geometry of ${geomHashes.get(sig)}`);
+    geomHashes.set(sig, desc.id);
+
+    // Every non-blacklisted model passes full per-face honest-3D audit
+    for (const m of data.models) {
+      assert.equal(isBlacklistedFrontierModel(m.modelIdNum), false, `${desc.id} emitted blacklisted model #${m.modelIdNum}`);
+      let audit = honestCache.get(m.modelIdNum);
+      if (!audit) {
+        audit = auditModelHonest3D(m.cpu.positions, m.cpu.indices);
+        honestCache.set(m.modelIdNum, audit);
+      }
+      assert.equal(audit.unbackedPct, 0, `${desc.id} model #${m.modelIdNum} unbackedPct=${audit.unbackedPct}`);
+      assert.equal(audit.openVertEdges, 0, `${desc.id} model #${m.modelIdNum} openVertEdges=${audit.openVertEdges}`);
+    }
+
+    // Compact footprint span <= 58m and descriptor tile width/height covers geometry
+    const spanX = data.bounds.maxX - data.bounds.minX;
+    const spanZ = data.bounds.maxZ - data.bounds.minZ;
+    assert.ok(spanX <= FRONTIER_RMB_MAX_SPAN_M + 0.05, `${desc.id} spanX=${spanX.toFixed(2)}m > ${FRONTIER_RMB_MAX_SPAN_M}m`);
+    assert.ok(spanZ <= FRONTIER_RMB_MAX_SPAN_M + 0.05, `${desc.id} spanZ=${spanZ.toFixed(2)}m > ${FRONTIER_RMB_MAX_SPAN_M}m`);
+    assert.ok((desc.width ?? 0) * 6.4 >= spanX, `${desc.id} width=${desc.width} tiles does not cover spanX=${spanX.toFixed(2)}m`);
+    assert.ok((desc.height ?? 0) * 6.4 >= spanZ, `${desc.id} height=${desc.height} tiles does not cover spanZ=${spanZ.toFixed(2)}m`);
+
+    // Valid ground-level primary door (y < 3.5m)
+    assert.ok(data.primaryDoor, `${desc.id} missing ground-level primary door`);
+    assert.ok(data.primaryDoor.pos[1] < 3.5, `${desc.id} primaryDoor y=${data.primaryDoor.pos[1]} >= 3.5m`);
+
+    // Layer 0 ground BFS covers max Layer 0 garrison with finite coordinates
+    const maxL0 = desc.family === 'RUIN' ? 9 : 14;
+    assert.ok(
+      data.layout.groundSpots.length >= maxL0,
+      `${desc.id} groundSpots=${data.layout.groundSpots.length} < maxL0=${maxL0}`,
+    );
+    for (const spot of data.layout.groundSpots) {
+      assert.equal(Number.isFinite(spot.x) && Number.isFinite(spot.y) && Number.isFinite(spot.z), true);
+    }
+
+    // Layer 1 battlement perches in [2.0, 13.0] on multi-elevation strongholds
+    if (multiElevExpected.has(desc.id)) {
+      assert.ok(data.layout.perches.length > 0, `${desc.id} expected Layer 1 battlement perches`);
+    }
+    for (const perch of data.layout.perches) {
+      assert.ok(perch.y >= 2.0 && perch.y <= 13.0, `${desc.id} perch y=${perch.y} outside [2.0, 13.0]`);
+    }
+
+    // Garrison invariants across 3 seeds: 0 melee/Commander on Layer 1; Commander strictly Layer 0 inner
+    for (const seed of [101, 202, 303]) {
+      const garrison = buildStrongholdGarrison(desc, data.layout, seed);
+      const minG = desc.family === 'RUIN' ? 6 : 10;
+      const maxG = desc.family === 'RUIN' ? 9 : 14;
+      assert.ok(garrison.length >= minG && garrison.length <= maxG, `${desc.id} garrison=${garrison.length}`);
+      let commanders = 0;
+      for (const g of garrison) {
+        if (g.layer === 1) {
+          assert.equal(FRONTIER_LAYER1_RANGED_SET.has(g.mobileType), true, `${desc.id} Layer 1 non-ranged type ${g.mobileType}`);
+          assert.equal(g.isCommander, false, `${desc.id} Commander must never be on Layer 1`);
+          assert.equal(g.stage, 'outer', `${desc.id} Layer 1 sniper must wake in outer stage`);
+        }
+        if (g.isCommander) {
+          commanders++;
+          assert.equal(g.layer, 0, `${desc.id} Commander must be on Layer 0`);
+          assert.equal(g.stage, 'inner', `${desc.id} Commander must wake in inner stage`);
+        }
+      }
+      assert.equal(commanders, 1, `${desc.id} must have exactly 1 Commander`);
+    }
+  }
+});
+
+test('Frontier Wave 2 Pre-Flight: frontierHost staged wake, Layer 1 surfaceHit seam, doors, canonical strongbox loot & reset', async () => {
+  const sh = {
+    siteKey: '1220,820:CASTAA33',
+    px: 1220,
+    py: 820,
+    blockName: 'CASTAA33.RMB',
+    family: 'CAST',
+    name: 'Rampart Stronghold',
+    restyleSet: 24,
+    interiorType: 'cast_keep',
+    center: [300, 10, 300],
+    baseY: 10,
+    seed: 999,
+    climateBase: 231,
+    regionIndex: 62,
+    primaryDoor: {
+      pos: [300, 11.2, 316],
+      normal: [0, 0, 1],
+      yaw: 0,
+      aabb: { min: [299, 10, 315], max: [301, 13, 317] },
+    },
+    barredDoors: [
+      { pos: [316, 11.2, 300], normal: [1, 0, 0], yaw: Math.PI / 2, aabb: { min: [315, 10, 299], max: [317, 13, 301] } },
+    ],
+    strongbox: {
+      pos: [304, 10, 318],
+      yaw: 0,
+      lockValue: 14,
+      seed: 12345,
+      aabb: { min: [303.3, 10, 317.3], max: [304.7, 11.1, 318.7] },
+    },
+    garrison: [
+      { id: 'CASTAA33:L1:0', x: 300, y: 16.5, z: 305, yaw: 0, layer: 1, stage: 'outer', mobileType: 131, isCommander: false, role: 'sniper' },
+      { id: 'CASTAA33:L0:0', x: 300, y: 10, z: 314, yaw: 0, layer: 0, stage: 'outer', mobileType: 135, isCommander: false, role: 'patrol' },
+      { id: 'CASTAA33:L0:cmd', x: 300, y: 10, z: 302, yaw: 0, layer: 0, stage: 'inner', mobileType: 136, isCommander: true, role: 'commander' },
+    ],
+  };
+
+  const built = new Map([['1220,820', { px: 1220, py: 820, frontierStronghold: sh }]]);
+  const spawned = [];
+  let heightAtCallsForLayer1 = 0;
+  let surfaceHitCallsForLayer1 = 0;
+  let entered = null;
+  const said = [];
+  let barredPlayed = 0;
+  let lootOpened = null;
+
+  const host = createFrontierHost({
+    built: () => built,
+    pixelTranslation: () => [0, 0, 0],
+    heightAt: (wx, wz) => {
+      if (wx === 300 && wz === 305) heightAtCallsForLayer1++;
+      return 10;
+    },
+    surfaceHit: (origin) => {
+      if (origin[0] === 300 && origin[2] === 305 && origin[1] > 16) surfaceHitCallsForLayer1++;
+      return { dist: 0.5 };
+    },
+    enterMiniDungeon: (site, opts) => { entered = { site, opts }; },
+    playBarredSound: () => { barredPlayed++; },
+    say: (msg) => { said.push(msg); },
+    openLootList: (items) => { lootOpened = items; },
+    spawnFoe: async (mobileType, pos, opts) => {
+      const f = { mobileType, pos, opts, dead: false, ai: { feet: new Float32Array(pos) }, entity: {} };
+      spawned.push(f);
+      return f;
+    },
+  });
+
+  // Outer stage wake at 70m: spawns Layer 1 sniper + outer patrol, NOT inner Commander
+  host.tick([300, 10, 370], false);
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.equal(spawned.length, 2, 'outer wake should spawn outer + Layer 1 only');
+  assert.equal(heightAtCallsForLayer1, 0, 'Layer 1 battlement spawn must NEVER call heightAt');
+  assert.equal(surfaceHitCallsForLayer1, 1, 'Layer 1 battlement spawn must use surfaceHit');
+
+  // Inner stage wake at 30m: spawns Commander with eliteFoe: true
+  host.tick([300, 10, 330], false);
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.equal(spawned.length, 3);
+  assert.equal(spawned[2].opts.eliteFoe, true, 'Stronghold Commander must spawn as eliteFoe');
+
+  // Primary door enters synthetic interior with valid Blueprint v1
+  assert.equal(host.tryActivate('frontierDoor:1220,820:CASTAA33:primary'), true);
+  assert.ok(entered?.site && entered?.opts?.bp);
+  assert.equal(validateMiniDungeonBlueprint(entered.opts.bp).ok, true);
+
+  // Barred door plays rattle + shows barred message
+  assert.equal(host.tryActivate('frontierDoor:1220,820:CASTAA33:barred:0'), true);
+  assert.equal(barredPlayed, 1);
+  assert.equal(said.length, 1);
+
+  // Exterior strongbox yields canonical item-factory items
+  assert.equal(host.tryActivate('frontierBox:1220,820:CASTAA33'), true);
+  assert.ok(Array.isArray(lootOpened) && lootOpened.length > 0);
+  for (const item of lootOpened) {
+    assert.ok(item.uid != null, 'strongbox item missing canonical uid');
+    assert.equal(Number.isFinite(item.value), true);
+    assert.equal(Number.isFinite(item.weightInKg), true);
+    assert.equal(Number.isFinite(item.currentCondition), true);
+  }
+
+  // QuickLoad reset clears all stronghold stages, strongbox, and interior caches
+  assert.ok(host.strongholdStats().strongholdStages > 0);
+  assert.equal(host.strongholdStats().strongboxes, 1);
+  assert.equal(host.strongholdStats().interiors, 1);
+  host.reset();
+  assert.deepEqual(host.strongholdStats(), { strongholdStages: 0, strongboxes: 0, interiors: 0 });
 });

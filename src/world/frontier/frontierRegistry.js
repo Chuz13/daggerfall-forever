@@ -6,6 +6,7 @@ import { EXPANDED_STOCK_PREFABS, HOSTILE_PREFAB_IDS, KIT_PREFABS } from '../worl
 
 export const FRONTIER_ROADSIDE_TAN_MAX = Math.tan((8 * Math.PI) / 180); // <= 8 deg roadside
 export const FRONTIER_WILD_TAN_MAX = Math.tan((12 * Math.PI) / 180); // <= 12 deg wilderness
+export const FRONTIER_STRONGHOLD_TAN_MAX = Math.tan((7 * Math.PI) / 180); // <= 7 deg .RMB strongholds
 
 /** Block-name prefixes permanently excluded from procedural Frontier strongholds. */
 export const FRONTIER_BLACKLIST_PREFIXES = Object.freeze([
@@ -157,6 +158,16 @@ export function isBlacklistedFrontierModel(modelId) {
  * @property {number} maxSlopeTan
  * @property {number} skirtTiles
  * @property {string} [block]
+ * @property {string} [blockName]
+ * @property {string} [family]
+ * @property {string} [name]
+ * @property {number} [tierRank]
+ * @property {number} [spanX]
+ * @property {number} [spanZ]
+ * @property {readonly [number, number, number]} [centerOffset]
+ * @property {number} [restyleSet]
+ * @property {string} [interiorType]
+ * @property {readonly string[]} [provinces]
  * @property {number[]} [modelIds]
  * @property {number} [width]
  * @property {number} [height]
@@ -243,8 +254,9 @@ export function registerFrontierStrongholds(list) {
   const next = [];
   for (const raw of list ?? []) {
     if (!raw || typeof raw.id !== 'string' || !raw.id) continue;
-    if (raw.block && isBlacklistedFrontierBlock(raw.block)) {
-      throw new Error(`Frontier stronghold "${raw.id}" references blacklisted block "${raw.block}"`);
+    const blockRef = raw.block ?? raw.blockName;
+    if (blockRef && isBlacklistedFrontierBlock(blockRef)) {
+      throw new Error(`Frontier stronghold "${raw.id}" references blacklisted block "${blockRef}"`);
     }
     if (Array.isArray(raw.modelIds)) {
       for (const mid of raw.modelIds) {

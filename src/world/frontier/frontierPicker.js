@@ -18,10 +18,14 @@ import {
 import {
   FRONTIER_ROADSIDE_TAN_MAX,
   FRONTIER_STRONGHOLD_DESCRIPTORS,
+  FRONTIER_STRONGHOLD_TAN_MAX,
   FRONTIER_WILD_TAN_MAX,
   getFrontierDescriptor,
 } from './frontierRegistry.js';
+import { ensureFrontierStrongholdsRegistered, FRONTIER_RMB_SKIRT_TILES } from './frontierRmb.js';
 import { buildPeacefulRoster } from './frontierPopulation.js';
+
+ensureFrontierStrongholdsRegistered();
 
 const TILE_M = 6.4;
 const BRIDGE_CLEAR_M = 60;
@@ -53,6 +57,64 @@ export const FRONTIER_STRONGHOLD_CHANCE = Object.freeze({
 });
 
 const DIBELLA_PROVINCES = new Set(['HighRock', 'Imperial', 'Skyrim']);
+const PALA_PROVINCES = new Set(['Hammerfell', 'Elsweyr']);
+const CAST_PROVINCES = new Set(['HighRock', 'Imperial', 'Skyrim']);
+const DESERT_CLIMATES = new Set([224, 225, 229]); // Desert, Desert2, Subtropical
+const TEMPERATE_MOUNTAIN_CLIMATES = new Set([226, 227, 230, 231, 232]); // Mountain, MountainWoods, Woodlands, HauntedWoodlands
+
+/**
+ * Chooses a stronghold descriptor using deterministic province & climate affinity weights.
+ * @param {readonly import('./frontierRegistry.js').FrontierDescriptor[]} list
+ * @param {string|null} provinceKey
+ * @param {number|undefined} climateIndex
+ * @param {number} seed
+ */
+function pickStrongholdDescriptor(list, provinceKey, climateIndex, seed) {
+  let total = 0;
+  const weights = new Float64Array(list.length);
+  const prov = provinceKey ?? '';
+  const isDesert = DESERT_CLIMATES.has(Number(climateIndex));
+  const isTempMtn = TEMPERATE_MOUNTAIN_CLIMATES.has(Number(climateIndex));
+  for (let i = 0; i < list.length; i++) {
+    const sh = list[i];
+    const fam = String(sh.family ?? 'CAST').toUpperCase();
+    let w = 1.0;
+    if (fam === 'PALA') {
+      w = PALA_PROVINCES.has(prov) || isDesert ? 3.5 : 0.35;
+    } else if (fam === 'CAST') {
+      w = CAST_PROVINCES.has(prov) || isTempMtn ? 2.4 : 0.7;
+    } else if (fam === 'RUIN') {
+      w = prov === 'Morrowind' || prov === 'BlackMarsh' || prov === 'Valenwood' ? 2.4 : 1.4;
+    }
+    weights[i] = w;
+    total += w;
+  }
+  if (total <= 0) return list[seed % list.length];
+  let r = (seed / 4294967296) * total;
+  for (let i = 0; i < list.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return list[i];
+  }
+  return list[list.length - 1];
+}
+
+function rectClearOfRoad(roads, px, py, rect, minEdgeM) {
+  if (!roads) return true;
+  const x0 = rect.x * TILE_M;
+  const x1 = (rect.x + rect.width) * TILE_M;
+  const z0 = rect.y * TILE_M;
+  const z1 = (rect.y + rect.height) * TILE_M;
+  const xm = (x0 + x1) * 0.5;
+  const zm = (z0 + z1) * 0.5;
+  for (const [x, z] of [
+    [xm, zm],
+    [x0, z0], [x1, z0], [x0, z1], [x1, z1],
+    [xm, z0], [xm, z1], [x0, zm], [x1, zm],
+  ]) {
+    if (roadRoom(roads, px, py, x, z, minEdgeM + 4) < minEdgeM) return false;
+  }
+  return true;
+}
 
 /**
  * Deterministic 32-bit coordinate hash.
@@ -221,6 +283,11 @@ function footprintCornersClearOfRoad(roads, px, py, prefab, rect, minEdgeM) {
  *   prefabName: string,
  *   prefab: any,
  *   backend: 'prefab'|'rmb',
+ *   blockName?: string,
+ *   family?: string,
+ *   restyleSet?: number,
+ *   interiorType?: string,
+ *   tierRank?: number,
  *   role: string,
  *   tier: string,
  *   flatten: boolean,
@@ -229,6 +296,8 @@ function footprintCornersClearOfRoad(roads, px, py, prefab, rect, minEdgeM) {
  *   skirtTiles: number,
  *   maxSlopeTan: number,
  *   rect: { x: number, y: number, width: number, height: number },
+ *   yawRad?: number,
+ *   seed?: number,
  *   population: import('./frontierPopulation.js').FrontierPopulationEntry[],
  * }>}
  */
@@ -312,38 +381,50 @@ export function pickFrontierSite(tile, ctx = {}) {
     return [];
   }
 
-  // Reserved stronghold sub-band (Wave 2/3, active only when strongholds are registered with a builder)
+  // Wave 2 compact honest-3D .RMB stronghold sub-band (synchronous, zero BLOCKS.BSA dependency)
   const strongholdCap = FRONTIER_STRONGHOLD_CHANCE[mode];
   if (FRONTIER_STRONGHOLD_DESCRIPTORS.length > 0 && roll < strongholdCap) {
-    const sh = FRONTIER_STRONGHOLD_DESCRIPTORS[hash32(px, py, 0x61c88647) % FRONTIER_STRONGHOLD_DESCRIPTORS.length];
-    if (sh && typeof sh.build === 'function') {
-      const shMaxSlope = sh.maxSlopeTan ?? FRONTIER_WILD_TAN_MAX;
-      const shSkirt = sh.skirtTiles ?? 3;
-      for (let attempt = 0; attempt < 16; attempt++) {
+    const sh = pickStrongholdDescriptor(
+      FRONTIER_STRONGHOLD_DESCRIPTORS,
+      provinceKey,
+      tile.climateIndex,
+      hash32(px, py, 0x61c88647),
+    );
+    if (sh) {
+      const shMaxSlope = sh.maxSlopeTan ?? FRONTIER_STRONGHOLD_TAN_MAX;
+      const shSkirt = sh.skirtTiles ?? FRONTIER_RMB_SKIRT_TILES;
+      const baseW = Math.max(2, Number(sh.width) || 6);
+      const baseH = Math.max(2, Number(sh.height) || 6);
+      for (let attempt = 0; attempt < 24; attempt++) {
         const aSeed = hash32(px, py, 0x30303030 + attempt * 149);
-        const yawRad = ((aSeed >>> 16) & 3) * (Math.PI * 0.5);
-        const built = sh.build(aSeed, { yawRad });
-        if (!built) continue;
-        const w = Number(built.width ?? sh.width) || 4;
-        const h = Number(built.height ?? sh.height) || 4;
-        const maxTx = Math.max(18, 112 - w);
-        const maxTz = Math.max(18, 112 - h);
-        const tx = 18 + (aSeed % Math.max(1, maxTx - 18));
-        const tz = 18 + ((aSeed >>> 8) % Math.max(1, maxTz - 18));
+        const yawStep = (aSeed >>> 16) & 3;
+        const yawRad = yawStep * (Math.PI * 0.5);
+        const w = (yawStep & 1) ? baseH : baseW;
+        const h = (yawStep & 1) ? baseW : baseH;
+        const maxSpanX = Math.max(1, 112 - w - 16);
+        const maxSpanZ = Math.max(1, 112 - h - 16);
+        const tx = 16 + (aSeed % maxSpanX);
+        const tz = 16 + ((aSeed >>> 8) % maxSpanZ);
         const rect = { x: tx, y: tz, width: w, height: h };
         if (rect.x < 16 || rect.y < 16 || rect.x + rect.width > 112 || rect.y + rect.height > 112) continue;
         const cx = (tx + w * 0.5) * TILE_M;
         const cz = (tz + h * 0.5) * TILE_M;
-        if (roads && roadRoom(roads, px, py, cx, cz, HOSTILE_ROAD_MIN_M + 2) < HOSTILE_ROAD_MIN_M) continue;
+        if (roads && !rectClearOfRoad(roads, px, py, rect, HOSTILE_ROAD_MIN_M)) continue;
         if (nearBridge(bridges, px, py, cx, cz)) continue;
         if (slopeAt && slopeAt(rect) > shMaxSlope) continue;
+        const builtPrefab = typeof sh.build === 'function' ? sh.build(aSeed, { yawRad }) : null;
         return [{
           index: -1,
           locationID: seed & 0x7fffffff,
-          name: sh.id,
+          name: sh.name ?? sh.id,
           prefabName: sh.id,
-          prefab: built,
+          prefab: builtPrefab,
           backend: sh.backend ?? 'rmb',
+          blockName: sh.blockName ?? sh.block ?? `${sh.id}.RMB`,
+          family: sh.family ?? 'CAST',
+          restyleSet: sh.restyleSet ?? 22,
+          interiorType: sh.interiorType ?? 'cast_keep',
+          tierRank: sh.tierRank ?? 3,
           role: sh.role ?? 'wild',
           tier: sh.tier ?? 'stronghold',
           flatten: true,
@@ -352,9 +433,12 @@ export function pickFrontierSite(tile, ctx = {}) {
           skirtTiles: shSkirt,
           maxSlopeTan: shMaxSlope,
           rect,
+          yawRad,
+          seed: aSeed,
           population: [],
         }];
       }
+      return [];
     }
   }
 

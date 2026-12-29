@@ -21,7 +21,7 @@ import { redMountainLavaIn } from '../world/tamriel/redMountain.js';
  *   playerTravelPixel: () => { x: number, y: number },
  *   pixelTranslation: (px: number, py: number) => ArrayLike<number>,
  *   heightAt: (wx: number, wz: number) => number | undefined,
- *   placePlayer: (wx: number, wy: number, wz: number) => void,
+ *   placePlayer: (wx: number, wy: number, wz: number, yaw?: number) => void,
  *   wodExpanded: () => boolean,
  *   wodExpandedMode?: () => string,
  *   roadsidePostsMode?: () => string,
@@ -45,9 +45,52 @@ export function createWodDebugRuntime(deps) {
 
   const siteInfoOf = (p) => p?.frontierSite ?? p?.wodPickInfo ?? null;
 
+  const matchesNeedle = (entry, needle) => {
+    if (!entry) return false;
+    if (!needle) return true;
+    const fields = [
+      entry.prefabName,
+      entry.blockName,
+      entry.name,
+      entry.displayName,
+      entry.family,
+      entry.tier,
+      entry.role,
+      entry.backend,
+    ];
+    for (let i = 0; i < fields.length; i++) {
+      if (fields[i] != null && String(fields[i]).toLowerCase().includes(needle)) return true;
+    }
+    return false;
+  };
+
   const placeInFront = (best) => {
     const w = siteInfoOf(best);
+    const sh = best.frontierStronghold ?? null;
     const t = deps.pixelTranslation(best.px, best.py);
+    if (sh || w?.backend === 'rmb' || w?.tier === 'stronghold') {
+      const cx = sh?.center ? t[0] + sh.center[0] : t[0] + (w.rect.x + w.rect.width * 0.5) * 6.4;
+      const cz = sh?.center ? t[2] + sh.center[2] : t[2] + (w.rect.y + w.rect.height * 0.5) * 6.4;
+      const halfSpan = Math.max(w.rect.width, w.rect.height) * 3.2;
+      const standOff = halfSpan + 16;
+      let dirX = 0;
+      let dirZ = 1;
+      if (sh?.primaryDoor?.normal) {
+        const nx = sh.primaryDoor.normal[0];
+        const nz = sh.primaryDoor.normal[2];
+        const len = Math.hypot(nx, nz);
+        if (len > 0.1) {
+          dirX = nx / len;
+          dirZ = nz / len;
+        }
+      }
+      const wx = cx + dirX * standOff;
+      const wz = cz + dirZ * standOff;
+      const gy = deps.heightAt(wx, wz) ?? (best.centerHeight ?? 0);
+      const faceYaw = Math.atan2(cx - wx, cz - wz);
+      deps.placePlayer(wx, gy + 0.5, wz, faceYaw);
+      return w;
+    }
     const wx = t[0] + (w.rect.x + w.rect.width * 0.5) * 6.4;
     const wz = t[2] + (w.rect.y + w.rect.height + 1.5) * 6.4;
     const gy = deps.heightAt(wx, wz) ?? (best.centerHeight ?? 0);
@@ -113,10 +156,7 @@ export function createWodDebugRuntime(deps) {
         },
       );
       if (!fPicks.length) return false;
-      const pick = fPicks[0];
-      const name = String(pick?.prefabName ?? pick?.name ?? '').toLowerCase();
-      const role = String(pick?.role ?? '').toLowerCase();
-      return !needle || name.includes(needle) || role.includes(needle);
+      return matchesNeedle(fPicks[0], needle);
     }
     return false;
   };
@@ -147,7 +187,7 @@ export function createWodDebugRuntime(deps) {
       let bestDist = Infinity;
       for (const p of deps.built().values()) {
         const w = siteInfoOf(p);
-        const matches = w && (!needle || w.name.toLowerCase().includes(needle) || String(w.role ?? '').toLowerCase().includes(needle));
+        const matches = matchesNeedle(w, needle) || matchesNeedle(p.frontierStronghold, needle);
         if (!matches) continue;
         const dx = p.px - here.x;
         const dy = p.py - here.y;
@@ -190,7 +230,7 @@ export function createWodDebugRuntime(deps) {
             if (ok) {
               const landed = deps.built().get(key);
               const w = siteInfoOf(landed);
-              if (w && (!needle || w.name.toLowerCase().includes(needle) || String(w.role ?? '').toLowerCase().includes(needle))) {
+              if (matchesNeedle(w, needle) || matchesNeedle(landed?.frontierStronghold, needle)) {
                 placeInFront(landed);
                 return `Teleported to ${w.name} (${w.expanded ? 'expanded' : 'stock'}) at pixel ${landed.px},${landed.py} (scanned r=${r}).`;
               }
