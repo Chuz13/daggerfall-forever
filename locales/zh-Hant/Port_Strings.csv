@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,關閉
 features.dffWodExpanded.sparse,稀疏
 features.dffWodExpanded.standard,標準
 features.dffWodExpanded.dense,密集
+living.adventurer.intimidated,{name}警戒地看著你，放下武器，向後退了一步。
+living.roadAdv.hireTagDuelRespect,決鬥者的敬意：八折優惠！
+living.roadAdv.optionRecruitDuelRespect,僱傭其與你同行作戰（{gold}金幣/天 - 決鬥者的敬意 -20%）。

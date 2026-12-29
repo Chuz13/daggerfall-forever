@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Off
 features.dffWodExpanded.sparse,Sparse
 features.dffWodExpanded.standard,Standard
 features.dffWodExpanded.dense,Dense
+living.adventurer.intimidated,"{name} eyes you warily, lowers their weapon, and steps back."
+living.roadAdv.hireTagDuelRespect,Duelist's respect: 20% off!
+living.roadAdv.optionRecruitDuelRespect,Hire to travel and fight alongside you ({gold}g/day - Duelist's respect -20%).

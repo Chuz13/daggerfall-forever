@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,No
 features.dffWodExpanded.sparse,Raro
 features.dffWodExpanded.standard,Standard
 features.dffWodExpanded.dense,Fitto
+living.adventurer.intimidated,"{name} ti osserva con cautela, abbassa l'arma e fa un passo indietro."
+living.roadAdv.hireTagDuelRespect,Rispetto del duellante: 20% di sconto!
+living.roadAdv.optionRecruitDuelRespect,Ingaggia per viaggiare e combattere al tuo fianco ({gold}o/giorno - rispetto del duellante -20%).

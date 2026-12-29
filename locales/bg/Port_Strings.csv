@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Изкл.
 features.dffWodExpanded.sparse,Рядко
 features.dffWodExpanded.standard,Стандартно
 features.dffWodExpanded.dense,Гъсто
+living.adventurer.intimidated,"{name} те поглежда предпазливо, сваля оръжието си и отстъпва крачка назад."
+living.roadAdv.hireTagDuelRespect,Уважение на дуелиста: 20% отстъпка!
+living.roadAdv.optionRecruitDuelRespect,Наеми да пътува и се бие редом с теб ({gold}з/ден - уважение на дуелиста -20%).

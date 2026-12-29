@@ -421,15 +421,27 @@ export const LIVING_WORDS = Object.freeze({
     t('living.adventurer.optEtiquette', 'Propose peaceful parley (Etiquette + Personality roll)'),
   adventurerPeaceParted: (name = 'Adventurer') =>
     t('living.adventurer.peaceParted', '{name} nods with respect and sheathes their steel.', { name }),
+  adventurerIntimidated: (name = 'Adventurer') =>
+    t('living.adventurer.intimidated', '{name} eyes you warily, lowers their weapon, and steps back.', { name }),
+  roadAdvHireTagDuelRespect: () =>
+    t('living.roadAdv.hireTagDuelRespect', "Duelist's respect: 20% off!"),
+  roadAdvOptionRecruitDuelRespect: (gold = 50) =>
+    t('living.roadAdv.optionRecruitDuelRespect', "Hire to travel and fight alongside you ({gold}g/day - Duelist's respect -20%).", { gold }),
   adventurerOptionIntimidate: () =>
     t('living.adventurer.optIntimidate', 'Intimidate to back down (Streetwise + Personality roll)'),
   adventurerOptionDecline: () =>
     t('living.adventurer.optDecline', 'Politely decline and walk away (Leave peacefully)'),
   adventurerOptionLeaveAfterDuel: () =>
     t('living.adventurer.optLeaveAfterDuel', 'Part ways peacefully (Leave)'),
-  adventurerOutcome: (outcome, _name, _gold) => {
-    if (outcome === 'PLAYER_WON' || outcome === 'LUCK_REVERSAL' || outcome === 'DIPLOMACY_PEACE') {
+  adventurerOutcome: (outcome, name = 'Adventurer', _gold) => {
+    if (outcome === 'PLAYER_WON' || outcome === 'LUCK_REVERSAL') {
       return LIVING_WORDS.adventurerDuelWon();
+    }
+    if (outcome === 'DIPLOMACY_PEACE') {
+      return LIVING_WORDS.adventurerPeaceParted(name);
+    }
+    if (outcome === 'DECLINED') {
+      return LIVING_WORDS.roadAdvParted();
     }
     if (outcome === 'PLAYER_LOST') return LIVING_WORDS.adventurerDuelLost();
     if (outcome === 'HOSTILE_DRAW') return LIVING_WORDS.adventurerEnviousTaunt();

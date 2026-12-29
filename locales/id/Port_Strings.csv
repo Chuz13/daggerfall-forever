@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Mati
 features.dffWodExpanded.sparse,Jarang
 features.dffWodExpanded.standard,Standar
 features.dffWodExpanded.dense,Padat
+living.adventurer.intimidated,"{name} menatapmu dengan waspada, menurunkan senjatanya, lalu melangkah mundur."
+living.roadAdv.hireTagDuelRespect,Rasa hormat pendekar: diskon 20%!
+living.roadAdv.optionRecruitDuelRespect,Sewa untuk bepergian dan bertarung di sisimu ({gold}g/hari - rasa hormat pendekar -20%).

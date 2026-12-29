@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Ανενεργό
 features.dffWodExpanded.sparse,Αραιά
 features.dffWodExpanded.standard,Κανονικά
 features.dffWodExpanded.dense,Πυκνά
+living.adventurer.intimidated,"Ο {name} σε κοιτάζει επιφυλακτικά, κατεβάζει το όπλο του και κάνει ένα βήμα πίσω."
+living.roadAdv.hireTagDuelRespect,Σεβασμός μονομάχου: έκπτωση 20%!
+living.roadAdv.optionRecruitDuelRespect,Πρόσλαβε για να ταξιδεύει και να πολεμά δίπλα σου ({gold}χ/ημέρα - σεβασμός μονομάχου -20%).

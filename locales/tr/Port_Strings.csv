@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Kapalı
 features.dffWodExpanded.sparse,Seyrek
 features.dffWodExpanded.standard,Standart
 features.dffWodExpanded.dense,Yoğun
+living.adventurer.intimidated,"{name} sana temkinli bir bakış atar, silahını indirip bir adım geri çekilir."
+living.roadAdv.hireTagDuelRespect,Düellocunun saygısı: %20 indirim!
+living.roadAdv.optionRecruitDuelRespect,Yanında yolculuk edip savaşması için kirala ({gold}a/gün - düellocunun saygısı -%20).

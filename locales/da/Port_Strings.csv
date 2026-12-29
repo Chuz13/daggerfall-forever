@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Fra
 features.dffWodExpanded.sparse,Sparsom
 features.dffWodExpanded.standard,Standard
 features.dffWodExpanded.dense,Tæt
+living.adventurer.intimidated,"{name} måler dig varsomt, sænker sit våben og træder et skridt tilbage."
+living.roadAdv.hireTagDuelRespect,Duellantens respekt: 20% rabat!
+living.roadAdv.optionRecruitDuelRespect,Hyr til at rejse og kæmpe ved din side ({gold}g/dag - duellantens respekt -20%).

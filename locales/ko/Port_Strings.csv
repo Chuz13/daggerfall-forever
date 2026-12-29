@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,끔
 features.dffWodExpanded.sparse,드묾
 features.dffWodExpanded.standard,보통
 features.dffWodExpanded.dense,많음
+living.adventurer.intimidated,{name}이(가) 경계하는 눈빛으로 당신을 보더니 무기를 내리고 한 걸음 물러섭니다.
+living.roadAdv.hireTagDuelRespect,결투가의 존경: 20% 할인!
+living.roadAdv.optionRecruitDuelRespect,함께 여행하고 싸울 동료로 고용 ({gold}G/일 - 결투가의 존경 -20%).

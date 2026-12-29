@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Vyp.
 features.dffWodExpanded.sparse,Řídce
 features.dffWodExpanded.standard,Standardní
 features.dffWodExpanded.dense,Hustě
+living.adventurer.intimidated,"{name} si tě obezřetně změří, skloní zbraň a ustoupí o krok."
+living.roadAdv.hireTagDuelRespect,Úcta duelanta: sleva 20 %!
+living.roadAdv.optionRecruitDuelRespect,Najmout na cesty a do boje po tvém boku ({gold} zl./den - úcta duelanta -20 %).

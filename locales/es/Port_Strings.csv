@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,No
 features.dffWodExpanded.sparse,Escaso
 features.dffWodExpanded.standard,Estándar
 features.dffWodExpanded.dense,Denso
+living.adventurer.intimidated,"{name} te mira con recelo, baja su arma y da un paso atrás."
+living.roadAdv.hireTagDuelRespect,Respeto de duelista: ¡20% de descuento!
+living.roadAdv.optionRecruitDuelRespect,Contratar para viajar y luchar a tu lado ({gold}o/día - respeto de duelista -20%).

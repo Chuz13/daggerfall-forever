@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Av
 features.dffWodExpanded.sparse,Gles
 features.dffWodExpanded.standard,Standard
 features.dffWodExpanded.dense,Tät
+living.adventurer.intimidated,"{name} granskar dig försiktigt, sänker sitt vapen och tar ett steg tillbaka."
+living.roadAdv.hireTagDuelRespect,Duellantens respekt: 20 % rabatt!
+living.roadAdv.optionRecruitDuelRespect,Lej för att resa och strida vid din sida ({gold}g/dag - duellantens respekt -20 %).

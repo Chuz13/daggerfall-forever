@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Вимк.
 features.dffWodExpanded.sparse,Рідко
 features.dffWodExpanded.standard,Звичайно
 features.dffWodExpanded.dense,Густо
+living.adventurer.intimidated,"{name} насторожено дивиться на вас, опускає зброю й відступає на крок."
+living.roadAdv.hireTagDuelRespect,Повага дуелянта: знижка 20%!
+living.roadAdv.optionRecruitDuelRespect,Найняти для мандрів і бою поруч із вами ({gold} з./день — повага дуелянта -20%).

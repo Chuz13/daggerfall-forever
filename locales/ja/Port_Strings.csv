@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,オフ
 features.dffWodExpanded.sparse,少なめ
 features.dffWodExpanded.standard,標準
 features.dffWodExpanded.dense,多め
+living.adventurer.intimidated,{name}は警戒しながらあなたを見つめ、武器を下ろして一歩下がった。
+living.roadAdv.hireTagDuelRespect,決闘者の敬意：20%割引！
+living.roadAdv.optionRecruitDuelRespect,旅と戦いの仲間として雇う（{gold}G/日・決闘者の敬意 -20%）。

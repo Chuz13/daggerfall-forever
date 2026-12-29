@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Aus
 features.dffWodExpanded.sparse,Spärlich
 features.dffWodExpanded.standard,Standard
 features.dffWodExpanded.dense,Dicht
+living.adventurer.intimidated,"{name} mustert Euch misstrauisch, senkt die Waffe und tritt zurück."
+living.roadAdv.hireTagDuelRespect,Respekt des Duellanten: 20 % Rabatt!
+living.roadAdv.optionRecruitDuelRespect,"Anheuern, um an Eurer Seite zu reisen und zu kämpfen ({gold} G./Tag - Respekt des Duellanten -20 %)."

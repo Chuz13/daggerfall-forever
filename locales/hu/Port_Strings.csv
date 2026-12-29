@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Ki
 features.dffWodExpanded.sparse,Ritka
 features.dffWodExpanded.standard,Alap
 features.dffWodExpanded.dense,Sűrű
+living.adventurer.intimidated,"{name} óvatosan méreget, leengedi a fegyverét, és hátrál egy lépést."
+living.roadAdv.hireTagDuelRespect,Párbajozó tisztelete: 20% kedvezmény!
+living.roadAdv.optionRecruitDuelRespect,"Fogadd fel, hogy melletted utazzon és harcoljon ({gold} arany/nap - párbajozó tisztelete -20%)."

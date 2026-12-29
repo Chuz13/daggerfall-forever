@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Pois
 features.dffWodExpanded.sparse,Harva
 features.dffWodExpanded.standard,Vakio
 features.dffWodExpanded.dense,Tiheä
+living.adventurer.intimidated,"{name} katsoo sinua varovaisesti, laskee aseensa ja astuu taaksepäin."
+living.roadAdv.hireTagDuelRespect,Kaksintaistelijan kunnioitus: 20 % alennus!
+living.roadAdv.optionRecruitDuelRespect,Palkkaa matkustamaan ja taistelemaan rinnallasi ({gold} k/pv - kaksintaistelijan kunnioitus -20 %).

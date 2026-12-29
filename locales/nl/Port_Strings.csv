@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Uit
 features.dffWodExpanded.sparse,Schaars
 features.dffWodExpanded.standard,Standaard
 features.dffWodExpanded.dense,Dicht
+living.adventurer.intimidated,"{name} bekijkt je argwanend, laat het wapen zakken en doet een stap achteruit."
+living.roadAdv.hireTagDuelRespect,Respect van de duellist: 20% korting!
+living.roadAdv.optionRecruitDuelRespect,Huur in om aan je zijde te reizen en te vechten ({gold}g/dag - respect van de duellist -20%).

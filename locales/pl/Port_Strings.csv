@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Wył.
 features.dffWodExpanded.sparse,Rzadko
 features.dffWodExpanded.standard,Standard
 features.dffWodExpanded.dense,Gęsto
+living.adventurer.intimidated,"{name} spogląda na ciebie ostrożnie, opuszcza broń i cofa się o krok."
+living.roadAdv.hireTagDuelRespect,Szacunek pojedynkowicza: 20% taniej!
+living.roadAdv.optionRecruitDuelRespect,Najmij do wspólnej podróży i walki ({gold} szt. zł./dzień - szacunek pojedynkowicza -20%).

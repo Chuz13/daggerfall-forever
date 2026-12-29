@@ -2246,6 +2246,7 @@ export function ensureAdventurerDialogState(foeRecord, defaults = {}) {
       ...(defaults.used ?? {}),
     },
     sparOutcome: surrendered ? (foeRecord?._lastSparOutcome ?? 'PLAYER_WON') : (defaults.sparOutcome ?? null),
+    peaceful: Boolean(defaults.peaceful),
     extorted: Boolean(defaults.extorted),
     talkedOnce: Boolean(defaults.talkedOnce ?? surrendered),
   };
@@ -2285,6 +2286,7 @@ export function buildAdventurerHireSubmenuSpec({
   playerEntity,
   regionIndex = 0,
   nowMinutes = 0,
+  duelWon = false,
   situation = ROAD_ADVENTURER_SITUATION.TRAVELING_ON_ROAD,
   openChoice = null,
   say = () => {},
@@ -2292,7 +2294,7 @@ export function buildAdventurerHireSubmenuSpec({
   onHired = null,
   rng = Math.random,
 }) {
-  const q1 = calculateAdventurerHireQuote(adv, playerEntity, { days: 1, regionIndex, nowMinutes });
+  const q1 = calculateAdventurerHireQuote(adv, playerEntity, { days: 1, regionIndex, nowMinutes, duelWon });
   const existing = getActiveAdventurerCompanion(nowMinutes);
   const isSameCompanion = Boolean(existing && adv?.id != null && String(existing.id) === String(adv.id));
   const isReplacing = Boolean(existing && !isSameCompanion);
@@ -2311,6 +2313,7 @@ export function buildAdventurerHireSubmenuSpec({
   ];
   if (q1.isMerchantsFestival) lines.push(LIVING_WORDS.roadAdvHireTagFestival());
   if (q1.isWartime) lines.push(LIVING_WORDS.roadAdvHireTagWartime());
+  if (q1.isDuelRespect) lines.push(LIVING_WORDS.roadAdvHireTagDuelRespect());
   if (isReplacing) lines.push(LIVING_WORDS.roadAdvReplaceWarn(existing.displayName || existing.name, remainingHours));
 
   const executeHire = (days, quote) => {
@@ -2322,6 +2325,7 @@ export function buildAdventurerHireSubmenuSpec({
       days,
       regionIndex,
       nowMinutes,
+      duelWon,
       rng,
     });
     if (res.allied) {
@@ -2343,7 +2347,7 @@ export function buildAdventurerHireSubmenuSpec({
   };
 
   const options = COMPANION_CONTRACT_OPTIONS_DAYS.map((days, idx) => {
-    const quote = calculateAdventurerHireQuote(adv, playerEntity, { days, regionIndex, nowMinutes });
+    const quote = calculateAdventurerHireQuote(adv, playerEntity, { days, regionIndex, nowMinutes, duelWon });
     return {
       code: `Digit${idx + 1}`,
       label: `${idx + 1}. ${LIVING_WORDS.roadAdvHireDays(days, quote.totalCost)}`,
@@ -2355,6 +2359,7 @@ export function buildAdventurerHireSubmenuSpec({
               LIVING_WORDS.roadAdvReplaceWarn(existing.displayName || existing.name, remainingHours),
               ...(q1.isMerchantsFestival ? [LIVING_WORDS.roadAdvHireTagFestival()] : []),
               ...(q1.isWartime ? [LIVING_WORDS.roadAdvHireTagWartime()] : []),
+              ...(q1.isDuelRespect ? [LIVING_WORDS.roadAdvHireTagDuelRespect()] : []),
             ],
             options: [
               {
@@ -4094,6 +4099,10 @@ export function createLivingSceneHost(deps) {
         openChoice: deps.openChoice,
         playSound: deps.playSound,
         say: deps.say,
+        resolveRegionDungeon: deps.resolveRegionDungeon,
+        discoverDungeon: deps.discoverDungeon,
+        addNote: deps.addNote,
+        surfacePlayer: deps.surfacePlayer,
         onHostile: () => setSiteHostile(s, true),
         onPeaceful: () => setSiteHostile(s, false),
         onForfeit: () => releaseSite(),
@@ -7650,6 +7659,90 @@ export function createLivingSceneHost(deps) {
  * Returns `null` when no actionable options remain (caller should show a cold closing line).
  * @param {any} params
  */
+function runAdventurerShareIntel({
+  adv,
+  situation = ROAD_ADVENTURER_SITUATION.TRAVELING_ON_ROAD,
+  playerEntity,
+  regionIndex = 0,
+  nowMinutes = 0,
+  resolveRegionDungeon = null,
+  discoverDungeon = null,
+  addNote = null,
+  surfacePlayer = null,
+  playSound = null,
+  say = () => {},
+  rng = Math.random,
+}) {
+  const res = resolveWanderingAdventurerInteraction({
+    adv,
+    situation,
+    playerEntity,
+    action: 'SHARE_INTEL',
+    regionIndex,
+    nowMinutes,
+    resolveRegionDungeon,
+    discoverDungeon,
+    rng,
+  });
+  if (res.healthRestored > 0 || res.fatigueRestored > 0) {
+    surfacePlayer?.();
+  }
+  const flavorLine =
+    res.traitTone === 'GUARDED' && !res.dungeonIntel && !res.roadNews
+      ? LIVING_WORDS.roadAdvIntelGuarded(adv.name)
+      : situation === ROAD_ADVENTURER_SITUATION.ROADSIDE_CAMP
+        ? LIVING_WORDS.roadAdvIntelCamp(adv.name)
+        : situation === ROAD_ADVENTURER_SITUATION.SKIRMISH_WITH_MONSTERS
+          ? LIVING_WORDS.roadAdvIntelSkirmish(adv.name)
+          : situation === ROAD_ADVENTURER_SITUATION.RETURNING_WITH_SPOILS
+            ? LIVING_WORDS.roadAdvIntelSpoils(adv.name)
+            : LIVING_WORDS.roadAdvIntelRoad(adv.name);
+  say(flavorLine, 6);
+  if (res.roadNews?.rumor) {
+    say(LIVING_WORDS.roadAdvNewsLine(res.roadNews.rumor), 6);
+  }
+  if (res.dungeonIntel) {
+    const di = res.dungeonIntel;
+    let intelLine = '';
+    if (di.type === 'FALLEN_REMAINS') {
+      intelLine = LIVING_WORDS.roadAdvIntelFallen(di.fallenName, di.fallenLevel, di.dungeonName);
+    } else if (di.type === 'CLEARED_COOLDOWN') {
+      intelLine = LIVING_WORDS.roadAdvIntelCleared(di.dungeonName, di.daysLeft);
+    } else if (di.type === 'INTERCEPTED_QUEST') {
+      intelLine = LIVING_WORDS.roadAdvIntelIntercepted(di.rivalName, di.dungeonName);
+    } else {
+      intelLine = LIVING_WORDS.roadAdvIntelDiscovered(di.dungeonName);
+    }
+    if (intelLine) {
+      say(intelLine, 6);
+      addNote?.(`${adv.name}: ${intelLine}`);
+    }
+    if (di.newlyDiscovered && di.dungeonName) {
+      say(LIVING_WORDS.roadAdvNotifyMapUpdated(di.dungeonName), 5);
+    }
+  }
+  if (res.goldDelta > 0) {
+    playSound?.(LIVING_SOUNDS.GOLD_COINS);
+    say(LIVING_WORDS.notifyGoldGained(res.goldDelta), 5);
+  }
+  if (res.healthRestored > 0) {
+    say(LIVING_WORDS.notifyHealthGained(res.healthRestored), 5);
+  }
+  if (res.fatigueRestored > 0) {
+    say(LIVING_WORDS.notifyFatigueGained(res.fatigueRestored), 5);
+  }
+  if (res.repDelta > 0) {
+    say(LIVING_WORDS.notifyRepGained(res.regionName || 'Region', res.repDelta), 5);
+  }
+  if (res.roadWarningGranted) {
+    say(LIVING_WORDS.roadAdvNotifySafeRoad(res.roadIntelHours || 24), 5);
+  }
+  if (res.practicedSkill) {
+    say(LIVING_WORDS.roadAdvNotifySkill(res.practicedSkill), 4);
+  }
+  return res;
+}
+
 export function buildAdventurerMeetingChoiceSpec({
   adv,
   tension = null,
@@ -7660,6 +7753,10 @@ export function buildAdventurerMeetingChoiceSpec({
   state = null,
   openChoice = null,
   playSound = null,
+  resolveRegionDungeon = null,
+  discoverDungeon = null,
+  addNote = null,
+  surfacePlayer = null,
   onHostile = null,
   onPeaceful = null,
   onForfeit = null,
@@ -7683,10 +7780,12 @@ export function buildAdventurerMeetingChoiceSpec({
 
   const rawOptions = [];
   const wagerDone = Boolean(dlg.used.wager || foeRecord?._surrenderedSpar);
+  const duelWon = dlg.sparOutcome === 'PLAYER_WON';
+  const conflictSettled = wagerDone || Boolean(dlg.peaceful);
 
   if (!wagerDone) {
     rawOptions.push({
-      labelText: LIVING_WORDS.adventurerOptionDuel(wager),
+      labelText: dlg.peaceful ? LIVING_WORDS.roadAdvOptionSpar(wager) : LIVING_WORDS.adventurerOptionDuel(wager),
       action: () => {
         dlg.used.wager = true;
         playSound?.(LIVING_SOUNDS.SWORD_CLINK);
@@ -7746,6 +7845,7 @@ export function buildAdventurerMeetingChoiceSpec({
           onHostile?.();
           say(LIVING_WORDS.adventurerOutcome(res.outcome, adv.name, 0), 5);
         } else if (res.outcome === DUEL_OUTCOME.DIPLOMACY_PEACE) {
+          dlg.peaceful = true;
           adjustPlayerRegionalRep(playerEntity, safeRegion, 1);
           onPeaceful?.();
           say(LIVING_WORDS.adventurerPeaceParted(adv.name), 5);
@@ -7768,8 +7868,39 @@ export function buildAdventurerMeetingChoiceSpec({
           wagerGold: wager,
           rng,
         });
-        if (res.outcome === DUEL_OUTCOME.HOSTILE_DRAW) onHostile?.();
-        say(LIVING_WORDS.adventurerOutcome(res.outcome, adv.name, 0), 5);
+        if (res.outcome === DUEL_OUTCOME.HOSTILE_DRAW) {
+          onHostile?.();
+          say(LIVING_WORDS.adventurerOutcome(res.outcome, adv.name, 0), 5);
+        } else if (res.outcome === DUEL_OUTCOME.DIPLOMACY_PEACE) {
+          dlg.peaceful = true;
+          onPeaceful?.();
+          say(LIVING_WORDS.adventurerIntimidated(adv.name), 5);
+        } else {
+          say(LIVING_WORDS.adventurerOutcome(res.outcome, adv.name, 0), 5);
+        }
+      },
+    });
+  }
+
+  if (conflictSettled && adv.trait !== 'CUTTHROAT' && !dlg.used.intel) {
+    rawOptions.push({
+      labelText: LIVING_WORDS.roadAdvOptionIntelRoad(),
+      action: () => {
+        dlg.used.intel = true;
+        runAdventurerShareIntel({
+          adv,
+          situation: ROAD_ADVENTURER_SITUATION.TRAVELING_ON_ROAD,
+          playerEntity,
+          regionIndex: safeRegion,
+          nowMinutes,
+          resolveRegionDungeon,
+          discoverDungeon,
+          addNote,
+          surfacePlayer,
+          playSound,
+          say,
+          rng,
+        });
       },
     });
   }
@@ -7779,15 +7910,19 @@ export function buildAdventurerMeetingChoiceSpec({
       days: 1,
       regionIndex: safeRegion,
       nowMinutes,
+      duelWon,
     });
     rawOptions.push({
-      labelText: LIVING_WORDS.roadAdvOptionRecruit(dailyQuote.dailyCost),
+      labelText: duelWon
+        ? LIVING_WORDS.roadAdvOptionRecruitDuelRespect(dailyQuote.dailyCost)
+        : LIVING_WORDS.roadAdvOptionRecruit(dailyQuote.dailyCost),
       action: () => {
         const subSpec = buildAdventurerHireSubmenuSpec({
           adv,
           playerEntity,
           regionIndex: safeRegion,
           nowMinutes,
+          duelWon,
           situation: ROAD_ADVENTURER_SITUATION.TRAVELING_ON_ROAD,
           openChoice,
           say,
@@ -7877,79 +8012,27 @@ export function buildWanderingAdventurerChoiceSpec({
 
   const rawOptions = [];
   const wagerDone = Boolean(dlg.used.wager || foeRecord?._surrenderedSpar);
+  const duelWon = dlg.sparOutcome === 'PLAYER_WON';
 
   if (!dlg.used.intel) {
     rawOptions.push({
       labelText: LIVING_WORDS.roadAdvOptionIntelFor(situation),
       action: () => {
         dlg.used.intel = true;
-        const res = resolveWanderingAdventurerInteraction({
+        runAdventurerShareIntel({
           adv,
           situation,
           playerEntity,
-          action: 'SHARE_INTEL',
           regionIndex: safeRegion,
           nowMinutes,
           resolveRegionDungeon,
           discoverDungeon,
+          addNote,
+          surfacePlayer,
+          playSound,
+          say,
           rng,
         });
-        if (res.healthRestored > 0 || res.fatigueRestored > 0) {
-          surfacePlayer?.();
-        }
-        const flavorLine =
-          res.traitTone === 'GUARDED' && !res.dungeonIntel && !res.roadNews
-            ? LIVING_WORDS.roadAdvIntelGuarded(adv.name)
-            : situation === ROAD_ADVENTURER_SITUATION.ROADSIDE_CAMP
-              ? LIVING_WORDS.roadAdvIntelCamp(adv.name)
-              : situation === ROAD_ADVENTURER_SITUATION.SKIRMISH_WITH_MONSTERS
-                ? LIVING_WORDS.roadAdvIntelSkirmish(adv.name)
-                : situation === ROAD_ADVENTURER_SITUATION.RETURNING_WITH_SPOILS
-                  ? LIVING_WORDS.roadAdvIntelSpoils(adv.name)
-                  : LIVING_WORDS.roadAdvIntelRoad(adv.name);
-        say(flavorLine, 6);
-        if (res.roadNews?.rumor) {
-          say(LIVING_WORDS.roadAdvNewsLine(res.roadNews.rumor), 6);
-        }
-        if (res.dungeonIntel) {
-          const di = res.dungeonIntel;
-          let intelLine = '';
-          if (di.type === 'FALLEN_REMAINS') {
-            intelLine = LIVING_WORDS.roadAdvIntelFallen(di.fallenName, di.fallenLevel, di.dungeonName);
-          } else if (di.type === 'CLEARED_COOLDOWN') {
-            intelLine = LIVING_WORDS.roadAdvIntelCleared(di.dungeonName, di.daysLeft);
-          } else if (di.type === 'INTERCEPTED_QUEST') {
-            intelLine = LIVING_WORDS.roadAdvIntelIntercepted(di.rivalName, di.dungeonName);
-          } else {
-            intelLine = LIVING_WORDS.roadAdvIntelDiscovered(di.dungeonName);
-          }
-          if (intelLine) {
-            say(intelLine, 6);
-            addNote?.(`${adv.name}: ${intelLine}`);
-          }
-          if (di.newlyDiscovered && di.dungeonName) {
-            say(LIVING_WORDS.roadAdvNotifyMapUpdated(di.dungeonName), 5);
-          }
-        }
-        if (res.goldDelta > 0) {
-          playSound?.(LIVING_SOUNDS.GOLD_COINS);
-          say(LIVING_WORDS.notifyGoldGained(res.goldDelta), 5);
-        }
-        if (res.healthRestored > 0) {
-          say(LIVING_WORDS.notifyHealthGained(res.healthRestored), 5);
-        }
-        if (res.fatigueRestored > 0) {
-          say(LIVING_WORDS.notifyFatigueGained(res.fatigueRestored), 5);
-        }
-        if (res.repDelta > 0) {
-          say(LIVING_WORDS.notifyRepGained(res.regionName || 'Region', res.repDelta), 5);
-        }
-        if (res.roadWarningGranted) {
-          say(LIVING_WORDS.roadAdvNotifySafeRoad(res.roadIntelHours || 24), 5);
-        }
-        if (res.practicedSkill) {
-          say(LIVING_WORDS.roadAdvNotifySkill(res.practicedSkill), 4);
-        }
       },
     });
   }
@@ -7958,15 +8041,19 @@ export function buildWanderingAdventurerChoiceSpec({
     days: 1,
     regionIndex: safeRegion,
     nowMinutes,
+    duelWon,
   });
   rawOptions.push({
-    labelText: LIVING_WORDS.roadAdvOptionRecruit(dailyQuote.dailyCost),
+    labelText: duelWon
+      ? LIVING_WORDS.roadAdvOptionRecruitDuelRespect(dailyQuote.dailyCost)
+      : LIVING_WORDS.roadAdvOptionRecruit(dailyQuote.dailyCost),
     action: () => {
       const subSpec = buildAdventurerHireSubmenuSpec({
         adv,
         playerEntity,
         regionIndex: safeRegion,
         nowMinutes,
+        duelWon,
         situation,
         openChoice,
         say,
@@ -8244,10 +8331,11 @@ export function buildDungeonAdventurerChoiceSpec({
 
   const rawOptions = [];
   const wagerDone = Boolean(dlg.used.wager || foeRecord?._surrenderedSpar);
+  const duelWon = dlg.sparOutcome === 'PLAYER_WON';
 
   if (!wagerDone) {
     rawOptions.push({
-      labelText: LIVING_WORDS.adventurerOptionDuel(wager),
+      labelText: dlg.peaceful ? LIVING_WORDS.roadAdvOptionSpar(wager) : LIVING_WORDS.adventurerOptionDuel(wager),
       action: () => {
         dlg.used.wager = true;
         if (foeRecord) {
@@ -8283,6 +8371,7 @@ export function buildDungeonAdventurerChoiceSpec({
           rng,
         });
         if (res.outcome === DUEL_OUTCOME.DIPLOMACY_PEACE) {
+          dlg.peaceful = true;
           if (foeRecord?.ai) {
             foeRecord.ai.isHostile = false;
           }
@@ -8310,6 +8399,14 @@ export function buildDungeonAdventurerChoiceSpec({
           wagerGold: wager,
           rng,
         });
+        if (res.outcome === DUEL_OUTCOME.DIPLOMACY_PEACE) {
+          dlg.peaceful = true;
+          if (foeRecord?.ai) {
+            foeRecord.ai.isHostile = false;
+          }
+          say(LIVING_WORDS.adventurerIntimidated(adv.name));
+          return;
+        }
         if (res.outcome === DUEL_OUTCOME.HOSTILE_DRAW && foeRecord?.ai) {
           foeRecord.ai.isHostile = true;
           foeRecord.ai.detected = true;
@@ -8324,15 +8421,19 @@ export function buildDungeonAdventurerChoiceSpec({
       days: 1,
       regionIndex: safeRegion,
       nowMinutes,
+      duelWon,
     });
     rawOptions.push({
-      labelText: LIVING_WORDS.roadAdvOptionRecruit(dailyQuote.dailyCost),
+      labelText: duelWon
+        ? LIVING_WORDS.roadAdvOptionRecruitDuelRespect(dailyQuote.dailyCost)
+        : LIVING_WORDS.roadAdvOptionRecruit(dailyQuote.dailyCost),
       action: () => {
         const subSpec = buildAdventurerHireSubmenuSpec({
           adv,
           playerEntity,
           regionIndex: safeRegion,
           nowMinutes,
+          duelWon,
           situation: ROAD_ADVENTURER_SITUATION.TRAVELING_ON_ROAD,
           openChoice,
           say,

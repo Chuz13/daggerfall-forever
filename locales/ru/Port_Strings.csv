@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Выкл.
 features.dffWodExpanded.sparse,Редко
 features.dffWodExpanded.standard,Обычно
 features.dffWodExpanded.dense,Густо
+living.adventurer.intimidated,"{name} настороженно смотрит на вас, опускает оружие и отступает на шаг."
+living.roadAdv.hireTagDuelRespect,Уважение дуэлянта: скидка 20%!
+living.roadAdv.optionRecruitDuelRespect,Нанять в спутники и для боя ({gold} з./день — уважение дуэлянта -20%).

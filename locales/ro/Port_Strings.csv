@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Oprit
 features.dffWodExpanded.sparse,Rar
 features.dffWodExpanded.standard,Standard
 features.dffWodExpanded.dense,Dens
+living.adventurer.intimidated,"{name} te privește cu prudență, își coboară arma și face un pas înapoi."
+living.roadAdv.hireTagDuelRespect,Respectul duelistului: 20% reducere!
+living.roadAdv.optionRecruitDuelRespect,Angajează-l să călătorească și să lupte alături de tine ({gold} aur/zi - respectul duelistului -20%).

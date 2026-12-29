@@ -13391,3 +13391,6 @@ features.dffWodExpanded.off,Tắt
 features.dffWodExpanded.sparse,Thưa
 features.dffWodExpanded.standard,Chuẩn
 features.dffWodExpanded.dense,Dày
+living.adventurer.intimidated,"{name} dè chừng nhìn bạn, hạ vũ khí xuống và lùi lại một bước."
+living.roadAdv.hireTagDuelRespect,Sự tôn trọng của đấu sĩ: giảm 20%!
+living.roadAdv.optionRecruitDuelRespect,Thuê đồng hành và chiến đấu cùng bạn ({gold}v/ngày - sự tôn trọng của đấu sĩ -20%).
