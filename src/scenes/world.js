@@ -13657,6 +13657,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     unlockContainer: (arg) => _unlockExteriorContainer?.(arg),
     playBarredSound: () => audio?.playOneShot?.(SOUND.PlayerDoorBash, 0.8),
+    openTravelerTalk: (foe) => openTravelerMerchant(foe),
     playerLevel: () => playerEntity?.level ?? 1,
     playerGender: () => playerEntity?.gender ?? 'male',
   });
@@ -37443,7 +37444,7 @@ const _grassEyeScratch = new Float32Array(3);
               openCompanion: (rec) => openCompanionPack(rec),   // COMPANION-KIT: my companion's pack
               openFate: (rec) => openRevenantFate(rec),   // REVENANT-FATE: a beaten revenant's choice
               openLiving: (rec) => openLivingSiteActor(rec),
-              openParley: (rec, ctx) => openParleyActor(rec, { ...ctx, inDungeon: false, foes: exteriorFoes.foes }),
+              openParley: (rec, ctx) => (frontierHost?.interactPeacefulFoe?.(rec, ctx) || openParleyActor(rec, { ...ctx, inDungeon: false, foes: exteriorFoes.foes })),
               playerFeet: walkMode ? player.pos : cam.pos,
               nothingText: () => townTalk.randomText(FOUND_NOTHING_VALUABLE_TEXT_ID) || 'You found nothing valuable.',
             });

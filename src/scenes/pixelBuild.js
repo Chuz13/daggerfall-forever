@@ -80,6 +80,7 @@ import { isWardenTown } from '../systems/wagon/wagonWarden.js';
 import { isWodShrub, rockSeatDrop, WOD_ROCK_SITES, wodLightPosition, wodLightProperties } from '../world/worldOfDaggerfall/wodLocationObjects.js';
 import { pickFrontierSite } from '../world/frontier/frontierPicker.js';
 import { buildFrontierRmbData } from '../world/frontier/frontierRmb.js';
+import { buildFrontierCenterpieceData, isCenterpieceSkippedModel } from '../world/frontier/frontierCenterpiece.js';
 import { isBlacklistedFrontierModel } from '../world/frontier/frontierRegistry.js';
 import { layoutRmbBlock } from '../world/rmbLayout.js';
 import { placeWodPicks } from '../world/worldOfDaggerfall/worldOfDaggerfall.js';
@@ -386,7 +387,7 @@ export function createPixelBuild(host) {
         if (fPicks.length) {
           frontierPicks = fPicks;
           frontierHeld = fPicks.map((p) => {
-            if (p.backend === 'rmb') {
+            if (p.backend === 'rmb' || p.backend === 'centerpiece') {
               const hit = boxNearGate(gateClear, px, py, p.rect.x * 6.4, p.rect.y * 6.4, (p.rect.x + p.rect.width) * 6.4, (p.rect.y + p.rect.height) * 6.4);
               if (hit) gateLedger.refused = true;
               return hit;
@@ -423,8 +424,8 @@ export function createPixelBuild(host) {
         skirtTiles: p.skirtTiles ?? 3,
         maxSlopeTan: p.maxSlopeTan || 0,
         rect: p.rect,
-        hide: p.backend === 'rmb' ? true : !wodPiecewise(p.prefabName),
-        bounds: p.backend === 'rmb'
+        hide: (p.backend === 'rmb' || p.backend === 'centerpiece') ? true : !wodPiecewise(p.prefabName),
+        bounds: (p.backend === 'rmb' || p.backend === 'centerpiece')
           ? { xMin: Math.max(0, p.rect.x - 1), xMax: Math.min(128, p.rect.x + p.rect.width + 1), yMin: Math.max(0, p.rect.y - 1), yMax: Math.min(128, p.rect.y + p.rect.height + 1) }
           : (!wodPiecewise(p.prefabName) ? expandedSiteFootprint(p.prefab, p.rect) : null),
       })) } : null,
@@ -1259,19 +1260,35 @@ export function createPixelBuild(host) {
         stood.push(frontierPicks[i]);
         stoodAverages.push(frontierAverages[i]);
       }
-      if (stood.length && stood[0].backend === 'rmb') {
+      if (stood.length && (stood[0].backend === 'rmb' || stood[0].backend === 'centerpiece')) {
         const primary = stood[0];
+        const isCenterpiece = primary.backend === 'centerpiece';
         const dfBlock = blocks?.getBlockByName?.(primary.blockName) ?? null;
         if (dfBlock) {
-          const preLaid = layoutRmbBlock(dfBlock);
           const preSeen = new Set();
-          for (const pm of preLaid.models) {
-            const idNum = Number(pm.modelIdNum);
-            if (!Number.isFinite(idNum) || isBlacklistedFrontierModel(idNum) || preSeen.has(idNum)) continue;
-            preSeen.add(idNum);
-            await getGpuMesh(idNum, () => breather.breathe());
+          if (isCenterpiece) {
+            const subRec = Number.isInteger(primary.subRecordIndex)
+              ? dfBlock.rmbBlock?.subRecords?.[primary.subRecordIndex]
+              : null;
+            for (const obj of subRec?.exterior?.block3dObjectRecords ?? []) {
+              const idNum = Number(obj.modelIdNum);
+              if (!Number.isFinite(idNum) || isCenterpieceSkippedModel(idNum) || preSeen.has(idNum)) continue;
+              preSeen.add(idNum);
+              await getGpuMesh(idNum, () => breather.breathe());
+            }
+          } else {
+            const preLaid = layoutRmbBlock(dfBlock);
+            for (const pm of preLaid.models) {
+              const idNum = Number(pm.modelIdNum);
+              if (!Number.isFinite(idNum) || isBlacklistedFrontierModel(idNum) || preSeen.has(idNum)) continue;
+              preSeen.add(idNum);
+              await getGpuMesh(idNum, () => breather.breathe());
+            }
           }
-          const rmb = buildFrontierRmbData(dfBlock, (id) => cpuModels.get(id), primary.seed ?? primary.locationID ?? 0, primary);
+          const rmb = isCenterpiece
+            ? buildFrontierCenterpieceData(dfBlock, (id) => cpuModels.get(id), primary.seed ?? primary.locationID ?? 0, primary)
+            : buildFrontierRmbData(dfBlock, (id) => cpuModels.get(id), primary.seed ?? primary.locationID ?? 0, primary);
+          if (rmb) {
           const yawRad = Number.isFinite(primary.yawRad) ? primary.yawRad : 0;
           const originX = (primary.rect.x + primary.rect.width * 0.5) * 6.4;
           const originZ = (primary.rect.y + primary.rect.height * 0.5) * 6.4;
@@ -1355,10 +1372,14 @@ export function createPixelBuild(host) {
             yaw: (d.yaw || 0) + yawRad,
             aabb: xformBox(d.aabb),
           });
-          const siteKey = `${px},${py}:${primary.blockName}`;
+          const structId = primary.prefabName || primary.blockName;
+          const siteKey = `${px},${py}:${structId}`;
           frontierStronghold = {
             siteKey,
+            id: structId,
+            backend: primary.backend,
             blockName: primary.blockName,
+            ...(Number.isInteger(primary.subRecordIndex) ? { subRecordIndex: primary.subRecordIndex } : {}),
             family: primary.family ?? rmb.family,
             name: primary.name ?? rmb.name,
             restyleSet: primary.restyleSet ?? rmb.restyleSet,
@@ -1397,10 +1418,11 @@ export function createPixelBuild(host) {
           };
           frontierSite = {
             key: siteKey,
-            name: primary.name ?? primary.prefabName,
+            id: structId,
+            name: primary.name ?? structId,
             blockName: primary.blockName,
             family: primary.family ?? rmb.family,
-            backend: 'rmb',
+            backend: primary.backend,
             role: primary.role ?? 'wild',
             tier: 'stronghold',
             rect: primary.rect,
@@ -1408,12 +1430,13 @@ export function createPixelBuild(host) {
           };
           if (!wodStoodInfo) {
             wodStoodInfo = {
-              name: primary.blockName,
+              id: structId,
+              name: structId,
               displayName: primary.name ?? rmb.name,
               blockName: primary.blockName,
               family: primary.family ?? rmb.family,
               tier: 'stronghold',
-              backend: 'rmb',
+              backend: primary.backend,
               expanded: true,
               frontier: true,
               role: primary.role ?? 'wild',
@@ -1427,6 +1450,7 @@ export function createPixelBuild(host) {
               yMin: Math.max(0, primary.rect.y - 1),
               yMax: Math.min(128, primary.rect.y + primary.rect.height + 1),
             };
+          }
           }
         }
       } else if (stood.length) {

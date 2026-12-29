@@ -49,6 +49,7 @@ export function createWodDebugRuntime(deps) {
     if (!entry) return false;
     if (!needle) return true;
     const fields = [
+      entry.id,
       entry.prefabName,
       entry.blockName,
       entry.name,
@@ -68,11 +69,11 @@ export function createWodDebugRuntime(deps) {
     const w = siteInfoOf(best);
     const sh = best.frontierStronghold ?? null;
     const t = deps.pixelTranslation(best.px, best.py);
-    if (sh || w?.backend === 'rmb' || w?.tier === 'stronghold') {
+    if (sh || w?.backend === 'rmb' || w?.backend === 'centerpiece' || w?.tier === 'stronghold') {
       const cx = sh?.center ? t[0] + sh.center[0] : t[0] + (w.rect.x + w.rect.width * 0.5) * 6.4;
       const cz = sh?.center ? t[2] + sh.center[2] : t[2] + (w.rect.y + w.rect.height * 0.5) * 6.4;
       const halfSpan = Math.max(w.rect.width, w.rect.height) * 3.2;
-      const standOff = halfSpan + 16;
+      const standOff = halfSpan + (w?.backend === 'centerpiece' || sh?.backend === 'centerpiece' ? 14 : 16);
       let dirX = 0;
       let dirZ = 1;
       if (sh?.primaryDoor?.normal) {

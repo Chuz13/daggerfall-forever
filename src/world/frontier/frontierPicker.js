@@ -23,9 +23,11 @@ import {
   getFrontierDescriptor,
 } from './frontierRegistry.js';
 import { ensureFrontierStrongholdsRegistered, FRONTIER_RMB_SKIRT_TILES } from './frontierRmb.js';
+import { ensureFrontierCenterpiecesRegistered } from './frontierCenterpiece.js';
 import { buildPeacefulRoster } from './frontierPopulation.js';
 
 ensureFrontierStrongholdsRegistered();
+ensureFrontierCenterpiecesRegistered();
 
 const TILE_M = 6.4;
 const BRIDGE_CLEAR_M = 60;
@@ -59,11 +61,16 @@ export const FRONTIER_STRONGHOLD_CHANCE = Object.freeze({
 const DIBELLA_PROVINCES = new Set(['HighRock', 'Imperial', 'Skyrim']);
 const PALA_PROVINCES = new Set(['Hammerfell', 'Elsweyr']);
 const CAST_PROVINCES = new Set(['HighRock', 'Imperial', 'Skyrim']);
+const MAGE_PROVINCES = new Set(['Summerset', 'Morrowind', 'HighRock', 'Imperial']);
+const KNIGHT_PROVINCES = new Set(['HighRock', 'Imperial', 'Hammerfell']);
+const MANR_PROVINCES = new Set(['HighRock', 'Imperial', 'Skyrim']);
+const DARK_PROVINCES = new Set(['Morrowind', 'BlackMarsh', 'Elsweyr']);
 const DESERT_CLIMATES = new Set([224, 225, 229]); // Desert, Desert2, Subtropical
 const TEMPERATE_MOUNTAIN_CLIMATES = new Set([226, 227, 230, 231, 232]); // Mountain, MountainWoods, Woodlands, HauntedWoodlands
+const HAUNTED_SWAMP_CLIMATES = new Set([228, 232]); // Swamp, HauntedWoodlands
 
 /**
- * Chooses a stronghold descriptor using deterministic province & climate affinity weights.
+ * Chooses a stronghold or centerpiece descriptor using deterministic province & climate affinity weights.
  * @param {readonly import('./frontierRegistry.js').FrontierDescriptor[]} list
  * @param {string|null} provinceKey
  * @param {number|undefined} climateIndex
@@ -75,6 +82,7 @@ function pickStrongholdDescriptor(list, provinceKey, climateIndex, seed) {
   const prov = provinceKey ?? '';
   const isDesert = DESERT_CLIMATES.has(Number(climateIndex));
   const isTempMtn = TEMPERATE_MOUNTAIN_CLIMATES.has(Number(climateIndex));
+  const isHauntedSwamp = HAUNTED_SWAMP_CLIMATES.has(Number(climateIndex));
   for (let i = 0; i < list.length; i++) {
     const sh = list[i];
     const fam = String(sh.family ?? 'CAST').toUpperCase();
@@ -82,9 +90,17 @@ function pickStrongholdDescriptor(list, provinceKey, climateIndex, seed) {
     if (fam === 'PALA') {
       w = PALA_PROVINCES.has(prov) || isDesert ? 3.5 : 0.35;
     } else if (fam === 'CAST') {
-      w = CAST_PROVINCES.has(prov) || isTempMtn ? 2.4 : 0.7;
+      w = CAST_PROVINCES.has(prov) || isTempMtn ? 2.2 : 0.7;
     } else if (fam === 'RUIN') {
-      w = prov === 'Morrowind' || prov === 'BlackMarsh' || prov === 'Valenwood' ? 2.4 : 1.4;
+      w = prov === 'Morrowind' || prov === 'BlackMarsh' || prov === 'Valenwood' ? 2.2 : 1.3;
+    } else if (fam === 'MAGE') {
+      w = MAGE_PROVINCES.has(prov) ? 2.0 : 1.0;
+    } else if (fam === 'DARK') {
+      w = DARK_PROVINCES.has(prov) || isHauntedSwamp ? 2.2 : 1.2;
+    } else if (fam === 'KNIGHT') {
+      w = KNIGHT_PROVINCES.has(prov) || isTempMtn ? 1.8 : 0.75;
+    } else if (fam === 'MANR') {
+      w = MANR_PROVINCES.has(prov) || isHauntedSwamp ? 1.9 : 0.8;
     }
     weights[i] = w;
     total += w;
@@ -282,8 +298,9 @@ function footprintCornersClearOfRoad(roads, px, py, prefab, rect, minEdgeM) {
  *   name: string,
  *   prefabName: string,
  *   prefab: any,
- *   backend: 'prefab'|'rmb',
+ *   backend: 'prefab'|'rmb'|'centerpiece',
  *   blockName?: string,
+ *   subRecordIndex?: number,
  *   family?: string,
  *   restyleSet?: number,
  *   interiorType?: string,
@@ -421,6 +438,7 @@ export function pickFrontierSite(tile, ctx = {}) {
           prefab: builtPrefab,
           backend: sh.backend ?? 'rmb',
           blockName: sh.blockName ?? sh.block ?? `${sh.id}.RMB`,
+          ...(Number.isInteger(sh.subRecordIndex) ? { subRecordIndex: sh.subRecordIndex } : {}),
           family: sh.family ?? 'CAST',
           restyleSet: sh.restyleSet ?? 22,
           interiorType: sh.interiorType ?? 'cast_keep',

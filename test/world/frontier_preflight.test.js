@@ -39,7 +39,11 @@ import {
   EXPANDED_STOCK_PREFABS,
   KIT_PREFABS,
 } from '../../src/world/worldOfDaggerfall/wodExpandedPrefabs.js';
-import { createFrontierHost } from '../../src/scenes/frontierHost.js';
+import {
+  createFrontierHost,
+  frontierPeacefulLabel,
+  isFrontierTraveler,
+} from '../../src/scenes/frontierHost.js';
 import { foeHostile } from '../../src/systems/encounters.js';
 import { MOBILE_TYPES } from '../../src/characters/mobile/mobileTypes.js';
 import { FEATURES, checkFeature } from '../../src/systems/features.js';
@@ -60,6 +64,16 @@ import {
   buildStrongholdGarrison,
   ensureFrontierStrongholdsRegistered,
 } from '../../src/world/frontier/frontierRmb.js';
+import {
+  FRONTIER_CENTERPIECE_CATALOG,
+  FRONTIER_CENTERPIECE_MAX_SPAN_M,
+  FRONTIER_CENTERPIECE_SIGN_MODELS,
+  buildCenterpieceGarrison,
+  buildFrontierCenterpieceData,
+  buildUnifiedFrontierInteriorBlueprint,
+  buildUnifiedFrontierInteriorRoster,
+  ensureFrontierCenterpiecesRegistered,
+} from '../../src/world/frontier/frontierCenterpiece.js';
 import { auditModelHonest3D } from '../../src/world/frontier/frontierSpawnLayout.js';
 import { validateMiniDungeonBlueprint } from '../../src/world/miniDungeons/miniDungeonBlueprint.js';
 
@@ -544,29 +558,38 @@ test('Frontier Pre-Flight: feat:dff-roadside-posts satisfies settings contract u
   assert.equal(loc?.section?.id, 'encounters');
 });
 
-test('Frontier Wave 2 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement BFS, primary doors & 4-climate restyleSet audit across all 29 strongholds', (t) => {
+test('Frontier Wave 2+3 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement BFS, primary doors & 4-climate restyleSet audit across all 60 structures (29 RMB + 31 centerpieces)', (t) => {
   ensureFrontierStrongholdsRegistered();
-  assert.equal(FRONTIER_STRONGHOLD_DESCRIPTORS.length, 29, 'expected 29 audited Wave 2 strongholds');
-  assert.equal(FRONTIER_STRONGHOLD_CATALOG.length, 29);
+  ensureFrontierCenterpiecesRegistered();
+  assert.equal(FRONTIER_STRONGHOLD_CATALOG.length, 29, 'expected 29 audited Wave 2 RMB strongholds');
+  assert.equal(FRONTIER_CENTERPIECE_CATALOG.length, 31, 'expected 31 audited Wave 3 centerpieces');
+  assert.equal(FRONTIER_STRONGHOLD_DESCRIPTORS.length, 60, 'expected 60 combined Wave 2+3 structures');
 
-  const byFamily = { CAST: 0, RUIN: 0, PALA: 0 };
+  const byFamily = { CAST: 0, RUIN: 0, PALA: 0, MAGE: 0, DARK: 0, KNIGHT: 0, MANR: 0 };
   for (const d of FRONTIER_STRONGHOLD_DESCRIPTORS) {
-    assert.equal(d.backend, 'rmb');
+    assert.ok(d.backend === 'rmb' || d.backend === 'centerpiece', `${d.id} unexpected backend ${d.backend}`);
     assert.equal(isBlacklistedFrontierBlock(d.blockName), false, `${d.id} has blacklisted block ${d.blockName}`);
+    assert.equal(isBlacklistedFrontierBlock(d.id), false, `${d.id} has blacklisted sub-record id ${d.id}`);
     assert.equal(String(d.blockName).startsWith('CARN'), false, `${d.id} must not use CARN* duplicate block`);
-    assert.ok(d.family === 'CAST' || d.family === 'RUIN' || d.family === 'PALA', `unexpected family ${d.family}`);
+    assert.notEqual(d.id, 'MANRGM00#10');
+    assert.notEqual(d.id, 'MANRBM00#10');
+    assert.ok(d.family && d.family in byFamily, `unexpected family ${d.family}`);
     byFamily[d.family]++;
 
-    // Blueprint v1 & interior roster sanity (runs even without ARENA2)
-    const bp = buildFrontierInteriorBlueprint(d);
+    // Unified Blueprint v1 & interior roster sanity across all 7 interior types (runs even without ARENA2)
+    const bp = buildUnifiedFrontierInteriorBlueprint(d);
     const val = validateMiniDungeonBlueprint(bp);
     assert.equal(val.ok, true, `${d.id} interior blueprint invalid: ${val.errors?.join('; ')}`);
-    const roster = buildFrontierInteriorRoster(d, 42);
+    const roster = buildUnifiedFrontierInteriorRoster(d, 42);
     const minFoes = d.family === 'RUIN' ? 4 : 5;
-    const maxFoes = d.family === 'RUIN' ? 6 : 8;
+    const maxFoes = d.backend === 'centerpiece' ? 7 : d.family === 'RUIN' ? 6 : 8;
     assert.ok(roster.length >= minFoes && roster.length <= maxFoes, `${d.id} interior roster ${roster.length} outside ${minFoes}..${maxFoes}`);
+    if (d.backend === 'rmb') {
+      assert.equal(validateMiniDungeonBlueprint(buildFrontierInteriorBlueprint(d)).ok, true);
+      assert.ok(buildFrontierInteriorRoster(d, 42).length >= minFoes);
+    }
   }
-  assert.deepEqual(byFamily, { CAST: 14, RUIN: 11, PALA: 4 });
+  assert.deepEqual(byFamily, { CAST: 14, RUIN: 11, PALA: 4, MAGE: 6, DARK: 3, KNIGHT: 12, MANR: 10 });
 
   const arch3dPath = resolveArenaFile('ARCH3D.BSA');
   const blocksPath = resolveArenaFile('BLOCKS.BSA');
@@ -580,10 +603,10 @@ test('Frontier Wave 2 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement B
   const blocks = new BlocksFile();
   assert.equal(blocks.load(new Uint8Array(fs.readFileSync(blocksPath))), true, 'BLOCKS.BSA must load');
 
-  // 1. 4-climate restyleSet texture archive verification (0 / 100 / 300 / 400)
+  // 1. 4-climate restyleSet texture archive verification (0 / 100 / 300 / 400) for ALL Wave 2 + Wave 3 sets
   const restyleSets = new Set(FRONTIER_STRONGHOLD_DESCRIPTORS.map((d) => d.restyleSet));
-  for (const rs of [22, 23, 24, 25, 40]) {
-    assert.equal(restyleSets.has(rs), true, `expected restyleSet ${rs} in stronghold catalog`);
+  for (const rs of [19, 22, 23, 24, 25, 37, 40, 63]) {
+    assert.equal(restyleSets.has(rs), true, `expected restyleSet ${rs} in combined stronghold+centerpiece catalog`);
   }
   for (const rs of restyleSets) {
     for (const climateOffset of [0, 100, 300, 400]) {
@@ -597,7 +620,7 @@ test('Frontier Wave 2 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement B
     }
   }
 
-  // 2. Full per-model honest-3D audit + geometry-hash dedup + 2-layer BFS + ground doors across all 29 blocks
+  // 2. Full per-model honest-3D audit + combined geometry-hash dedup + 2-layer BFS + ground doors across ALL 60 structures
   const cpuCache = new Map();
   const honestCache = new Map();
   const dummyTexSize = () => ({ width: 64, height: 64 });
@@ -621,12 +644,22 @@ test('Frontier Wave 2 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement B
   for (const desc of FRONTIER_STRONGHOLD_DESCRIPTORS) {
     const dfBlock = blocks.getBlockByName(desc.blockName);
     assert.ok(dfBlock, `${desc.blockName} missing from BLOCKS.BSA`);
+    const isCp = desc.backend === 'centerpiece';
+    if (isCp) {
+      const subIdx = /** @type {number} */ (desc.subRecordIndex);
+      assert.ok(
+        Number.isInteger(subIdx) && subIdx >= 0 && subIdx < (dfBlock.rmbBlock?.subRecords?.length ?? 0),
+        `${desc.id} subRecordIndex=${subIdx} out of bounds for ${desc.blockName}`,
+      );
+    }
 
-    const data = buildFrontierRmbData(dfBlock, getCpuMesh, 1337, desc);
+    const data = isCp
+      ? buildFrontierCenterpieceData(dfBlock, getCpuMesh, 1337, desc)
+      : buildFrontierRmbData(dfBlock, getCpuMesh, 1337, desc);
     assert.ok(data.models.length > 0, `${desc.id} emitted 0 models`);
     assert.ok(data.lights.length <= FRONTIER_RMB_MAX_LIGHTS, `${desc.id} lights=${data.lights.length} > ${FRONTIER_RMB_MAX_LIGHTS}`);
 
-    // Geometry-hash duplicate detection (catches CARN vs CAST or duplicate PALA blocks)
+    // Combined Wave 2 + Wave 3 geometry-hash duplicate detection (catches CARN vs CAST & duplicate buildings)
     const sig = data.models
       .map((m) => `${m.modelIdNum}@${m.matrix[12].toFixed(1)},${m.matrix[13].toFixed(1)},${m.matrix[14].toFixed(1)}`)
       .sort()
@@ -634,9 +667,12 @@ test('Frontier Wave 2 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement B
     assert.equal(geomHashes.has(sig), false, `${desc.id} duplicates geometry of ${geomHashes.get(sig)}`);
     geomHashes.set(sig, desc.id);
 
-    // Every non-blacklisted model passes full per-face honest-3D audit
+    // Every non-blacklisted model passes full per-face honest-3D audit, and centerpieces emit 0 #41901/#41902 wall signs
     for (const m of data.models) {
       assert.equal(isBlacklistedFrontierModel(m.modelIdNum), false, `${desc.id} emitted blacklisted model #${m.modelIdNum}`);
+      if (isCp) {
+        assert.equal(FRONTIER_CENTERPIECE_SIGN_MODELS.has(m.modelIdNum), false, `${desc.id} leaked wall sign #${m.modelIdNum}`);
+      }
       let audit = honestCache.get(m.modelIdNum);
       if (!audit) {
         audit = auditModelHonest3D(m.cpu.positions, m.cpu.indices);
@@ -646,11 +682,12 @@ test('Frontier Wave 2 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement B
       assert.equal(audit.openVertEdges, 0, `${desc.id} model #${m.modelIdNum} openVertEdges=${audit.openVertEdges}`);
     }
 
-    // Compact footprint span <= 58m and descriptor tile width/height covers geometry
+    // Compact footprint span (<= 58m RMB, <= 40m centerpiece) and descriptor tile width/height covers geometry
+    const maxSpan = isCp ? FRONTIER_CENTERPIECE_MAX_SPAN_M : FRONTIER_RMB_MAX_SPAN_M;
     const spanX = data.bounds.maxX - data.bounds.minX;
     const spanZ = data.bounds.maxZ - data.bounds.minZ;
-    assert.ok(spanX <= FRONTIER_RMB_MAX_SPAN_M + 0.05, `${desc.id} spanX=${spanX.toFixed(2)}m > ${FRONTIER_RMB_MAX_SPAN_M}m`);
-    assert.ok(spanZ <= FRONTIER_RMB_MAX_SPAN_M + 0.05, `${desc.id} spanZ=${spanZ.toFixed(2)}m > ${FRONTIER_RMB_MAX_SPAN_M}m`);
+    assert.ok(spanX <= maxSpan + 0.05, `${desc.id} spanX=${spanX.toFixed(2)}m > ${maxSpan}m`);
+    assert.ok(spanZ <= maxSpan + 0.05, `${desc.id} spanZ=${spanZ.toFixed(2)}m > ${maxSpan}m`);
     assert.ok((desc.width ?? 0) * 6.4 >= spanX, `${desc.id} width=${desc.width} tiles does not cover spanX=${spanX.toFixed(2)}m`);
     assert.ok((desc.height ?? 0) * 6.4 >= spanZ, `${desc.id} height=${desc.height} tiles does not cover spanZ=${spanZ.toFixed(2)}m`);
 
@@ -659,7 +696,7 @@ test('Frontier Wave 2 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement B
     assert.ok(data.primaryDoor.pos[1] < 3.5, `${desc.id} primaryDoor y=${data.primaryDoor.pos[1]} >= 3.5m`);
 
     // Layer 0 ground BFS covers max Layer 0 garrison with finite coordinates
-    const maxL0 = desc.family === 'RUIN' ? 9 : 14;
+    const maxL0 = isCp ? 12 : desc.family === 'RUIN' ? 9 : 14;
     assert.ok(
       data.layout.groundSpots.length >= maxL0,
       `${desc.id} groundSpots=${data.layout.groundSpots.length} < maxL0=${maxL0}`,
@@ -678,9 +715,11 @@ test('Frontier Wave 2 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement B
 
     // Garrison invariants across 3 seeds: 0 melee/Commander on Layer 1; Commander strictly Layer 0 inner
     for (const seed of [101, 202, 303]) {
-      const garrison = buildStrongholdGarrison(desc, data.layout, seed);
-      const minG = desc.family === 'RUIN' ? 6 : 10;
-      const maxG = desc.family === 'RUIN' ? 9 : 14;
+      const garrison = isCp
+        ? buildCenterpieceGarrison(desc, data.layout, seed)
+        : buildStrongholdGarrison(desc, data.layout, seed);
+      const minG = isCp ? 8 : desc.family === 'RUIN' ? 6 : 10;
+      const maxG = isCp ? 12 : desc.family === 'RUIN' ? 9 : 14;
       assert.ok(garrison.length >= minG && garrison.length <= maxG, `${desc.id} garrison=${garrison.length}`);
       let commanders = 0;
       for (const g of garrison) {
@@ -810,4 +849,48 @@ test('Frontier Wave 2 Pre-Flight: frontierHost staged wake, Layer 1 surfaceHit s
   assert.equal(host.strongholdStats().interiors, 1);
   host.reset();
   assert.deepEqual(host.strongholdStats(), { strongholdStages: 0, strongboxes: 0, interiors: 0 });
+});
+
+test('Frontier Wave 3 Pre-Flight: Waystation Traveler peddler trade interaction & friendly hover labels', () => {
+  assert.equal(frontierPeacefulLabel({ isTraveler: true, role: 'traveler' }), 'Waystation Traveler');
+  assert.equal(frontierPeacefulLabel({ role: 'watchman' }), 'Roadside Watchman');
+  assert.equal(frontierPeacefulLabel({ role: 'ranger' }), 'Frontier Ranger');
+  assert.equal(frontierPeacefulLabel({ role: 'pilgrim' }), 'Shrine Pilgrim');
+
+  let talked = null;
+  const host = createFrontierHost({
+    built: () => new Map(),
+    pixelTranslation: () => [0, 0, 0],
+    spawnFoe: async () => null,
+    openTravelerTalk: (foe) => {
+      talked = foe;
+      return true;
+    },
+  });
+
+  const traveler = {
+    dead: false,
+    allied: true,
+    _frontierMeta: { isTraveler: true, role: 'traveler' },
+    ai: { feet: new Float32Array([10, 0, 10]) },
+  };
+  const watchman = {
+    dead: false,
+    allied: true,
+    _frontierMeta: { isTraveler: false, role: 'watchman' },
+    ai: { feet: new Float32Array([10, 0, 10]) },
+  };
+  const hostileTraveler = { ...traveler, allied: false };
+
+  assert.equal(isFrontierTraveler(traveler), true);
+  assert.equal(isFrontierTraveler(watchman), false);
+  assert.equal(isFrontierTraveler(hostileTraveler), false);
+
+  assert.equal(host.interactPeacefulFoe(watchman, { distance: 2 }), false);
+  let tooFarMsg = null;
+  assert.equal(host.interactPeacefulFoe(traveler, { distance: 20, midScreen: (m) => { tooFarMsg = m; } }), true, 'too-far click is consumed cleanly');
+  assert.ok(tooFarMsg, 'out-of-range traveler click notifies midScreen');
+  assert.equal(talked, null, 'out-of-range click must not open merchant dialog');
+  assert.equal(host.interactPeacefulFoe(traveler, { distance: 2 }), true);
+  assert.equal(talked, traveler);
 });

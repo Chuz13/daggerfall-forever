@@ -150,7 +150,7 @@ export function isBlacklistedFrontierModel(modelId) {
 /**
  * @typedef {Object} FrontierDescriptor
  * @property {string} id
- * @property {'prefab'|'rmb'} backend
+ * @property {'prefab'|'rmb'|'centerpiece'} backend
  * @property {'roadside'|'wild'|'both'} role
  * @property {'outpost'|'camp'|'fort'|'ruin'|'shrine'|'landmark'|'stronghold'} tier
  * @property {boolean} compact
@@ -159,11 +159,13 @@ export function isBlacklistedFrontierModel(modelId) {
  * @property {number} skirtTiles
  * @property {string} [block]
  * @property {string} [blockName]
+ * @property {number} [subRecordIndex]
  * @property {string} [family]
  * @property {string} [name]
  * @property {number} [tierRank]
  * @property {number} [spanX]
  * @property {number} [spanZ]
+ * @property {number} [spanM]
  * @property {readonly [number, number, number]} [centerOffset]
  * @property {number} [restyleSet]
  * @property {string} [interiorType]
@@ -246,33 +248,74 @@ export const FRONTIER_STRONGHOLD_DESCRIPTORS = [];
 const _prefabById = new Map(FRONTIER_PREFAB_DESCRIPTORS.map((d) => [d.id, d]));
 
 /**
+ * Validates and freezes a Frontier stronghold / centerpiece descriptor against block,
+ * sub-record, and model blacklists.
+ * @param {FrontierDescriptor} raw
+ * @returns {FrontierDescriptor|null}
+ */
+function sanitizeStrongholdDescriptor(raw) {
+  if (!raw || typeof raw.id !== 'string' || !raw.id) return null;
+  const blockRef = raw.block ?? raw.blockName;
+  if (blockRef && isBlacklistedFrontierBlock(blockRef)) {
+    throw new Error(`Frontier stronghold "${raw.id}" references blacklisted block "${blockRef}"`);
+  }
+  if (blockRef && Number.isInteger(raw.subRecordIndex)) {
+    const baseNoExt = blockRef.trim().toUpperCase().replace(/\.RMB$/i, '');
+    const subRef = `${baseNoExt}#${raw.subRecordIndex}`;
+    if (isBlacklistedFrontierBlock(subRef)) {
+      throw new Error(`Frontier stronghold "${raw.id}" references blacklisted sub-record "${subRef}"`);
+    }
+  }
+  if (isBlacklistedFrontierBlock(raw.id)) {
+    throw new Error(`Frontier stronghold "${raw.id}" has blacklisted id "${raw.id}"`);
+  }
+  if (Array.isArray(raw.modelIds)) {
+    for (const mid of raw.modelIds) {
+      if (isBlacklistedFrontierModel(mid)) {
+        throw new Error(`Frontier stronghold "${raw.id}" references blacklisted model "${mid}"`);
+      }
+    }
+  }
+  return Object.freeze({
+    ...raw,
+    skirtTiles: Number.isFinite(raw.skirtTiles) && raw.skirtTiles > 0 ? raw.skirtTiles : 3,
+    maxSlopeTan: Number.isFinite(raw.maxSlopeTan) && raw.maxSlopeTan > 0 ? raw.maxSlopeTan : FRONTIER_WILD_TAN_MAX,
+  });
+}
+
+/**
  * Registers Wave 2/3 stronghold descriptors in place, enforcing the Frontier block/model blacklist.
  * @param {readonly FrontierDescriptor[]} list
  * @returns {FrontierDescriptor[]}
  */
 export function registerFrontierStrongholds(list) {
   const next = [];
+  const seen = new Set();
   for (const raw of list ?? []) {
-    if (!raw || typeof raw.id !== 'string' || !raw.id) continue;
-    const blockRef = raw.block ?? raw.blockName;
-    if (blockRef && isBlacklistedFrontierBlock(blockRef)) {
-      throw new Error(`Frontier stronghold "${raw.id}" references blacklisted block "${blockRef}"`);
-    }
-    if (Array.isArray(raw.modelIds)) {
-      for (const mid of raw.modelIds) {
-        if (isBlacklistedFrontierModel(mid)) {
-          throw new Error(`Frontier stronghold "${raw.id}" references blacklisted model "${mid}"`);
-        }
-      }
-    }
-    next.push(Object.freeze({
-      ...raw,
-      skirtTiles: Number.isFinite(raw.skirtTiles) && raw.skirtTiles > 0 ? raw.skirtTiles : 3,
-      maxSlopeTan: Number.isFinite(raw.maxSlopeTan) && raw.maxSlopeTan > 0 ? raw.maxSlopeTan : FRONTIER_WILD_TAN_MAX,
-    }));
+    const clean = sanitizeStrongholdDescriptor(raw);
+    if (!clean || seen.has(clean.id)) continue;
+    seen.add(clean.id);
+    next.push(clean);
   }
   FRONTIER_STRONGHOLD_DESCRIPTORS.length = 0;
   FRONTIER_STRONGHOLD_DESCRIPTORS.push(...next);
+  return FRONTIER_STRONGHOLD_DESCRIPTORS;
+}
+
+/**
+ * Appends Frontier stronghold / centerpiece descriptors into FRONTIER_STRONGHOLD_DESCRIPTORS,
+ * deduplicating by `id` while enforcing block, sub-record, and model blacklists.
+ * @param {readonly FrontierDescriptor[]} list
+ * @returns {FrontierDescriptor[]}
+ */
+export function appendFrontierStrongholds(list) {
+  const seen = new Set(FRONTIER_STRONGHOLD_DESCRIPTORS.map((d) => d.id));
+  for (const raw of list ?? []) {
+    const clean = sanitizeStrongholdDescriptor(raw);
+    if (!clean || seen.has(clean.id)) continue;
+    seen.add(clean.id);
+    FRONTIER_STRONGHOLD_DESCRIPTORS.push(clean);
+  }
   return FRONTIER_STRONGHOLD_DESCRIPTORS;
 }
 

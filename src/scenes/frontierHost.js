@@ -13,11 +13,12 @@ import {
   RAY_DISTANCE,
   TREASURE_ACTIVATION_DISTANCE,
   pickActivatableHit,
+  tooFarAwayText,
 } from '../player/activate.js';
 import {
-  buildFrontierInteriorBlueprint,
-  buildFrontierInteriorRoster,
-} from '../world/frontier/frontierRmb.js';
+  buildUnifiedFrontierInteriorBlueprint,
+  buildUnifiedFrontierInteriorRoster,
+} from '../world/frontier/frontierCenterpiece.js';
 import { generateMiniDungeonContainerLoot } from '../systems/miniDungeons/miniDungeonLoot.js';
 
 const PEACEFUL_SPAWN_RANGE_M = 90;
@@ -69,6 +70,28 @@ function isWatchRole(meta) {
 }
 
 /**
+ * Returns true if `foe` is a live peaceful Waystation Traveler who can open peddler trade & road rumors.
+ * @param {any} foe
+ * @returns {boolean}
+ */
+export function isFrontierTraveler(foe) {
+  return !!foe && !foe.dead && !foe._gone && foe.allied === true && !!foe._frontierMeta?.isTraveler;
+}
+
+/**
+ * Returns a clean friendly hover display label for a peaceful Frontier roadside NPC.
+ * @param {any} meta
+ * @returns {string}
+ */
+export function frontierPeacefulLabel(meta) {
+  if (!meta) return 'Roadside Watchman';
+  if (meta.isTraveler || meta.role === 'traveler') return 'Waystation Traveler';
+  if (meta.role === 'ranger') return 'Frontier Ranger';
+  if (meta.role === 'pilgrim') return 'Shrine Pilgrim';
+  return 'Roadside Watchman';
+}
+
+/**
  * Creates the runtime Frontier site host.
  *
  * @param {{
@@ -88,6 +111,7 @@ function isWatchRole(meta) {
  *   openLootList?: (items: any[], opts?: any) => any,
  *   unlockContainer?: (opts: { site: any, cont: any, onUnlocked: () => void }) => void,
  *   playBarredSound?: () => void,
+ *   openTravelerTalk?: (foe: any) => boolean,
  *   playerLevel?: () => number,
  *   playerGender?: () => string,
  * }} deps
@@ -254,6 +278,7 @@ export function createFrontierHost(deps) {
             role: entry.role ?? 'watchman',
             isTraveler: !!entry.isTraveler,
           };
+          f.entity.name = frontierPeacefulLabel(f._frontierMeta);
           livePeaceful.push(f);
         })
         .catch(() => {});
@@ -482,8 +507,8 @@ export function createFrontierHost(deps) {
   function ensureInteriorSite(sh) {
     let entry = interiorCache.get(sh.siteKey);
     if (!entry) {
-      const bp = buildFrontierInteriorBlueprint(sh);
-      const roster = buildFrontierInteriorRoster(sh, sh.seed ?? 0);
+      const bp = buildUnifiedFrontierInteriorBlueprint(sh);
+      const roster = buildUnifiedFrontierInteriorRoster(sh, sh.seed ?? 0);
       const lvl = deps.playerLevel?.() ?? 1;
       const gender = deps.playerGender?.() ?? 'male';
       const containers = (bp.containers ?? []).map((c, idx) => ({
@@ -709,6 +734,22 @@ export function createFrontierHost(deps) {
     _targetsOut.length = 0;
   }
 
+  /**
+   * Handles player E/click interaction on a live peaceful Frontier NPC.
+   * Waystation Travelers open peddler Buy/Sell supplies & regional road rumors.
+   * @param {any} foe
+   * @param {{ distance?: number, midScreen?: (msg: string) => void } | null} [ctx]
+   * @returns {boolean}
+   */
+  function interactPeacefulFoe(foe, ctx = null) {
+    if (!isFrontierTraveler(foe)) return false;
+    if (ctx && Number.isFinite(ctx.distance) && /** @type {number} */ (ctx.distance) > TREASURE_ACTIVATION_DISTANCE) {
+      ctx.midScreen?.(tooFarAwayText());
+      return true;
+    }
+    return Boolean(deps.openTravelerTalk?.(foe));
+  }
+
   return {
     tick,
     reset,
@@ -717,6 +758,7 @@ export function createFrontierHost(deps) {
     pickInteractable,
     hoverName,
     tryActivate,
+    interactPeacefulFoe,
     stats: () => ({
       spawnedSites: spawnedSites.size,
       alertedPosts: wantedAlertedPosts.size,

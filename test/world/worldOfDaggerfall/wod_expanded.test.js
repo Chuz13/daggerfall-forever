@@ -521,10 +521,87 @@ test('pickFrontierSite Wave 2 strongholds obey density caps, 7-deg slope limit, 
   for (let px = 200; px < 600; px++) {
     const tile = { mapPixelX: px, mapPixelY: 200, hasLocation: false, worldHeight: 20, regionIndex: 17, climateIndex: 231 };
     const picks = pickFrontierSite(tile, { mode: 'dense', roadsideMode: 'off', roads: mockRoads, provinceKey: 'HighRock', riskTier: 2 });
-    if (picks.length && picks[0].backend === 'rmb') {
+    if (picks.length && (picks[0].backend === 'rmb' || picks[0].backend === 'centerpiece')) {
       const r = picks[0].rect;
       const cx = (r.x + r.width * 0.5) * 6.4;
       assert.ok(Math.abs(cx - 409.6) >= 115, `stronghold center x=${cx} too close to road at 409.6`);
     }
+  }
+});
+
+test('pickFrontierSite Wave 3 centerpieces share the <=7% Dense cap with rmb strongholds and frontier_tp matches Wave 3 tokens', async () => {
+  const N = 1600;
+  let denseHeavy = 0;
+  let rmbCount = 0;
+  let cpCount = 0;
+  const families = new Set();
+
+  for (let i = 0; i < N; i++) {
+    const px = 1100 + (i % 80);
+    const py = 700 + Math.floor(i / 80);
+    const tile = { mapPixelX: px, mapPixelY: py, hasLocation: false, worldHeight: 20, regionIndex: 62, climateIndex: 231 };
+    const picks = pickFrontierSite(tile, { mode: 'dense', roadsideMode: 'populated', roads: null, provinceKey: 'Imperial', riskTier: 2 });
+    if (!picks.length) continue;
+    const p = picks[0];
+    if (p.backend === 'rmb' || p.backend === 'centerpiece') {
+      denseHeavy++;
+      if (p.backend === 'rmb') rmbCount++;
+      if (p.backend === 'centerpiece') {
+        cpCount++;
+        assert.ok(Number.isInteger(p.subRecordIndex), `${p.id} centerpiece missing subRecordIndex`);
+        assert.equal(p.skirtTiles, 4, `${p.id} centerpiece skirtTiles must be 4`);
+      }
+      families.add(p.family);
+    }
+  }
+
+  const denseHeavyRate = denseHeavy / N;
+  assert.ok(denseHeavyRate <= 0.085, `combined rmb+centerpiece Dense rate=${denseHeavyRate.toFixed(3)} exceeded cap`);
+  assert.ok(rmbCount > 0 && cpCount > 0, `expected both rmb (${rmbCount}) and centerpiece (${cpCount}) picks`);
+  for (const fam of ['MAGE', 'DARK', 'KNIGHT', 'MANR']) {
+    assert.equal(families.has(fam), true, `expected Wave 3 family ${fam} in picker output`);
+  }
+
+  // Verify createWodDebugRuntime (frontier_tp) matches Wave 3 families, centerpiece backend, and exact block#subRecord IDs
+  const sampleCenterpiece = {
+    px: 1205,
+    py: 710,
+    centerHeight: 20,
+    frontierSite: {
+      id: 'MAGEAA00#0',
+      name: 'MAGEAA00#0',
+      blockName: 'MAGEAA00.RMB',
+      family: 'MAGE',
+      tier: 'stronghold',
+      backend: 'centerpiece',
+      expanded: true,
+      rect: { x: 40, y: 40, width: 5, height: 6 },
+    },
+    frontierStronghold: {
+      id: 'MAGEAA00#0',
+      blockName: 'MAGEAA00.RMB',
+      family: 'MAGE',
+      backend: 'centerpiece',
+      center: [272, 20, 275.2],
+      primaryDoor: { normal: [0, 0, 1] },
+    },
+  };
+  let placed = null;
+  const rt = createWodDebugRuntime({
+    built: () => new Map([['1205,710', sampleCenterpiece]]),
+    playerTravelPixel: () => ({ x: 1200, y: 710 }),
+    pixelTranslation: () => [0, 0, 0],
+    heightAt: () => 20,
+    placePlayer: (wx, wy, wz, yaw) => { placed = { wx, wy, wz, yaw }; },
+    wodExpanded: () => true,
+    wodExpandedMode: () => 'standard',
+  });
+  for (const token of ['MAGE', 'MAGEAA00#0', 'centerpiece', 'stronghold']) {
+    placed = null;
+    const msg = await rt.tp(token);
+    assert.ok(placed, `frontier_tp ${token} should land player`);
+    assert.match(msg, /Teleported to MAGEAA00#0/);
+    const distFromCenter = Math.hypot(placed.wx - 272, placed.wz - 275.2);
+    assert.ok(distFromCenter >= 30 && distFromCenter <= 40, `centerpiece stand-off ${distFromCenter.toFixed(1)}m should clear footprint by ~14m`);
   }
 });
