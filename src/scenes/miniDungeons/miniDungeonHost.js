@@ -730,9 +730,9 @@ export function createMiniDungeonsHost(deps) {
       const pPos = deps.playerPos?.() ?? [tVec[0] + 409.6, tVec[1], tVec[2] + 409.6];
       const baseX = pPos[0] - tVec[0];
       const baseZ = pPos[2] - tVec[2];
+      const angles = [0, Math.PI * 0.25, Math.PI * 0.5, Math.PI * 0.75, Math.PI, -Math.PI * 0.75, -Math.PI * 0.5, -Math.PI * 0.25];
       if (typeof deps.spotOk === 'function') {
-        const dists = [12, 24];
-        const angles = [0, Math.PI * 0.25, Math.PI * 0.5, Math.PI * 0.75, Math.PI, -Math.PI * 0.75, -Math.PI * 0.5, -Math.PI * 0.25];
+        const dists = [14, 24, 40, 64, 96];
         outer: for (const d of dists) {
           for (const ang of angles) {
             const candX = Math.max(32, Math.min(PIXEL_SIDE - 32, baseX + Math.sin(ang) * d));
@@ -746,11 +746,31 @@ export function createMiniDungeonsHost(deps) {
             break outer;
           }
         }
+        // Forced console spawn on a blocked/town pixel: place on the nearest finite non-water ground near the player.
+        if (!bestSpot) {
+          const seaRaw = Number(deps.seaY?.());
+          const forceDists = [18, 28];
+          let bestDelta = Infinity;
+          for (const d of forceDists) {
+            for (const ang of angles) {
+              const candX = Math.max(32, Math.min(PIXEL_SIDE - 32, baseX + Math.sin(ang) * d));
+              const candZ = Math.max(32, Math.min(PIXEL_SIDE - 32, baseZ + Math.cos(ang) * d));
+              const gy = heightAt(tVec[0] + candX, tVec[2] + candZ);
+              if (!Number.isFinite(gy)) continue;
+              if (Number.isFinite(seaRaw) && gy < seaRaw + 0.5) continue;
+              const delta = Math.abs(gy - pPos[1]);
+              if (delta < bestDelta) {
+                bestDelta = delta;
+                bestSpot = [candX, gy - tVec[1], candZ];
+              }
+            }
+          }
+        }
       } else {
         const candX = Math.max(32, Math.min(PIXEL_SIDE - 32, baseX + 12));
         const candZ = Math.max(32, Math.min(PIXEL_SIDE - 32, baseZ + 12));
         const gy = heightAt(tVec[0] + candX, tVec[2] + candZ);
-        bestSpot = [candX, (Number.isFinite(gy) ? gy : tVec[1]) - tVec[1], candZ];
+        if (Number.isFinite(gy)) bestSpot = [candX, gy - tVec[1], candZ];
       }
     }
 
@@ -1613,7 +1633,11 @@ export function createMiniDungeonsHost(deps) {
       forcedGroupId,
     });
     if (site) {
-      chooseSiteSpot(site, { fallbackNearPlayer: true });
+      const placed = chooseSiteSpot(site, { fallbackNearPlayer: true });
+      if (!placed) {
+        director.active.delete(site.id);
+        return null;
+      }
       frame();
     }
     return site;
@@ -1622,12 +1646,14 @@ export function createMiniDungeonsHost(deps) {
   function teleportToActive(typeId = null) {
     let target = null;
     if (typeId) {
+      const cur = deps.currentPixel?.() ?? null;
+      let latest = null;
       for (const s of director.active.values()) {
-        if (s.typeId === typeId) {
-          target = s;
-          break;
-        }
+        if (s.typeId !== typeId) continue;
+        if (cur && s.px === cur.x && s.py === cur.y) target = s;
+        latest = s;
       }
+      if (!target) target = latest;
       if (!target) target = forceSpawnHere(typeId, null);
     } else {
       const pPos = deps.playerPos?.() ?? [0, 0, 0];
@@ -1671,8 +1697,9 @@ export function createMiniDungeonsHost(deps) {
         deps.placeFeet?.([clear.wx, wy + 0.25, clear.wz], Math.atan2(cx - clear.wx, cz - clear.wz));
       }
     } else {
-      const rawX = cx + Math.sin(target.yaw) * 7.0;
-      const rawZ = cz + Math.cos(target.yaw) * 7.0;
+      const dist = bp?.entranceSite ? 14.5 : 7.0;
+      const rawX = cx + Math.sin(target.yaw) * dist;
+      const rawZ = cz + Math.cos(target.yaw) * dist;
       const clear = findClearSpotXZ(col, rawX, rawZ, (gx, gz) => col?.heightAt?.(gx, gz) ?? cy, { radius: 0.55 });
       const wy = Number.isFinite(clear.wy) ? clear.wy : cy;
       deps.placeFeet?.([clear.wx, wy + 0.25, clear.wz], Math.atan2(cx - clear.wx, cz - clear.wz));

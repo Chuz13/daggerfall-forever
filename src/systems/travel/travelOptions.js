@@ -47,7 +47,8 @@ import {
   MAX_CIRCUMNAVIGATION_ACCEL, LOC_PAUSE_OFF, LOC_PAUSE_NEAR, LOC_PAUSE_ENTER,
   MID_LO, P_SIZE, MP_WORLD_UNITS, HALF_MP_WORLD_UNITS,
   mapPixelWorldOrigin, normalisedYaw, directionOfYaw, targetPixel, countSetBits,
-  playerOnPathAt, pathsDataPoint, roadsDataPoint, nextPathDirection, closestForwardDirection,
+  playerOnPathAt, playerOnCurvedPath, pathsDataPoint, roadsDataPoint, nextPathDirection,
+  closestForwardDirection, curvedPathForwardDirection,
 } from './travelPaths.js';
 import { TravelAutopilot, rectOf, rectMinMax, rectContains, rectCentre, ARRIVAL_BUFFER, LANE_CORNER_TURN } from './travelAutopilot.js';
 import { TOWN_PACE_MAX } from './townWalk.js';   // OW-TOWN-WALK: a town's streets walked at a town's pace
@@ -1072,10 +1073,12 @@ export function createTravelOptions(deps = {}) {
         beginPathTravel(targetPixel(playerDirection, mp.x, mp.y));
         return true;
       }
-      // Past the Bay, VOYAGER2 curved roads can run between 45-degree compass octants: pick nearest forward curve edge.
+      // Past the Bay, VOYAGER2 curved roads can run between 45-degree compass octants: follow the local curve tangent first.
       if (!inBay(mp.x, mp.y)) {
+        const origin = mapPixelWorldOrigin(mp.x, mp.y);
         const avail = inLoc ? pathsDataPt : (pathsDataPt & onPath);
-        const curvedDir = closestForwardDirection(avail, yawDeg(), 67.5);
+        const curvedDir = (!inLoc ? curvedPathForwardDirection(pathsDataPt, p.x - origin.x, p.z - origin.z, yawDeg()) : 0)
+          || closestForwardDirection(avail, yawDeg(), 75);
         if (curvedDir !== 0) {
           st.road = (roadDataPt & curvedDir) !== 0;
           st.destinationName = null;
@@ -1091,6 +1094,32 @@ export function createTravelOptions(deps = {}) {
         st.destinationName = null;
         beginPathTravel(targetPixel(0, mp.x, mp.y));   // :653 - GetTargetPixel(0) is THIS pixel
         return true;
+      }
+    }
+    // Past the Bay, a curved road's shoulder can spill slightly across a pixel border onto an empty neighbour.
+    if (onPath === 0 && !inLoc && !inBay(mp.x, mp.y)) {
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          if (dx === 0 && dy === 0) continue;
+          const nx = mp.x + dx;
+          const ny = mp.y + dy;
+          if (inBay(nx, ny)) continue;
+          const nPaths = pathsDataPoint(net, nx, ny);
+          if (nPaths === 0) continue;
+          const nOrigin = mapPixelWorldOrigin(nx, ny);
+          const lx = p.x - nOrigin.x;
+          const lz = p.z - nOrigin.z;
+          const nOn = playerOnCurvedPath(nPaths, lx, lz);
+          if (nOn === 0) continue;
+          const dir = curvedPathForwardDirection(nPaths, lx, lz, yawDeg())
+            || closestForwardDirection(nPaths & nOn, yawDeg(), 75);
+          if (dir !== 0) {
+            st.road = (roadsDataPoint(net, nx, ny) & dir) !== 0;
+            st.destinationName = null;
+            beginPathTravel(targetPixel(dir, nx, ny));
+            return true;
+          }
+        }
       }
     }
     // :658-664 - in the border ring of a town: walk around it (single-pixel towns; multi-slice capitals span neighbouring pixels)

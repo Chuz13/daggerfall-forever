@@ -137,3 +137,49 @@ test('feat:mini-dungeons-entrances and feat:mini-dungeons-travel-stop contract &
     setPref('miniDungeonTravelStop', prev);
   }
 });
+
+test('forceSpawnHere on blocked town pixel falls back to finite non-water ground and frames entrance at ~14.5m', () => {
+  let placedFeet = null;
+  const host = createMiniDungeonsHost({
+    built: () => new Map(),
+    pixelBuilt: () => ({ px: 109, py: 158 }),
+    currentPixel: () => ({ x: 109, y: 158 }),
+    pixelTranslation: (px, py) => [px * 819.2, 0, py * 819.2],
+    playerPos: () => [109 * 819.2 + 200, 12, 158 * 819.2 + 200],
+    collider: () => ({ heightAt: () => 12 }),
+    seaY: () => 0,
+    spotOk: () => false,
+    placeFeet: (pos, yaw) => { placedFeet = { pos, yaw }; },
+    pipeline: { holdPlace: () => ({ release() {} }) },
+  });
+
+  const site = host.forceSpawnHere('ruined_gatehouse', true);
+  assert.ok(site, 'forceSpawnHere should succeed on blocked pixel');
+  assert.equal(host.director.active.has(site.id), true, 'site must remain active');
+  assert.equal(site.hostile, true);
+  assert.ok(Number.isFinite(site.lx) && Number.isFinite(site.lz), 'site local coordinates must be finite');
+
+  const tp = host.teleportToActive('ruined_gatehouse');
+  assert.equal(tp.ok, true);
+  assert.ok(placedFeet, 'placeFeet should have been called');
+  const [cx, , cz] = host.siteCenterWorld(site);
+  const dist = Math.hypot(placedFeet.pos[0] - cx, placedFeet.pos[2] - cz);
+  assert.ok(dist >= 13.5 && dist <= 16.0, `expected landing ~14.5m from entrance center, got ${dist}`);
+});
+
+test('forceSpawnHere returns null and leaves no ghost entry when heightAt returns NaN', () => {
+  const host = createMiniDungeonsHost({
+    built: () => new Map(),
+    pixelBuilt: () => ({ px: 109, py: 158 }),
+    currentPixel: () => ({ x: 109, y: 158 }),
+    pixelTranslation: (px, py) => [px * 819.2, 0, py * 819.2],
+    playerPos: () => [109 * 819.2 + 200, 12, 158 * 819.2 + 200],
+    collider: () => ({ heightAt: () => NaN }),
+    spotOk: () => false,
+    pipeline: { holdPlace: () => ({ release() {} }) },
+  });
+
+  const site = host.forceSpawnHere('ruined_gatehouse', true);
+  assert.equal(site, null);
+  assert.equal(host.director.active.size, 0);
+});

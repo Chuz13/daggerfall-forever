@@ -208,7 +208,7 @@ export function playerOnPath(pathsDataPt, posInMpX, posInMpZ) {
 }
 
 /** Tile distance threshold for standing on a VOYAGER2 curved road/shoulder outside the Bay. */
-export const CURVE_ON_PATH_TILES = 2.6;
+export const CURVE_ON_PATH_TILES = 3.2;
 
 const CURVE_MID = CURVE_DIM / 2;
 const CURVE_EXIT = new Map(DIR_DELTA.map(([bit, dx, dy]) => [bit, [CURVE_MID + CURVE_MID * dx, CURVE_MID - CURVE_MID * dy]]));
@@ -323,6 +323,118 @@ export function closestForwardDirection(mask, yawDegrees, maxAngleDeg = 67.5) {
       bestBit = bit;
     }
   }
+  return bestBit;
+}
+
+/**
+ * Past-Bay forward direction resolver using the actual local tangent of the VOYAGER2 quadratic
+ * curve at the player's closest projected point, rather than only the pixel's exit octant.
+ * @param {number} pathsDataPt
+ * @param {number} posInMpX
+ * @param {number} posInMpZ
+ * @param {number} yawDegrees
+ * @param {{ toleranceTiles?: number, maxAngleDeg?: number }} [opts]
+ */
+export function curvedPathForwardDirection(
+  pathsDataPt,
+  posInMpX,
+  posInMpZ,
+  yawDegrees,
+  { toleranceTiles = CURVE_ON_PATH_TILES, maxAngleDeg = 75 } = {},
+) {
+  const data = pathsDataPt & 0xff;
+  if (data === 0) return 0;
+
+  const tx = posInMpX / T_SIZE;
+  const tz = posInMpZ / T_SIZE;
+  const yaw = normalisedYaw(yawDegrees);
+  const ks = [];
+  for (let k = 0; k < 8; k++) if (data & DIR_DELTA[k][0]) ks.push(k);
+
+  const angDiff = (a, b) => {
+    let d = Math.abs(a - b);
+    if (d > 180) d = 360 - d;
+    return d;
+  };
+
+  let bestBit = 0;
+  let bestAng = maxAngleDeg + 1e-6;
+  let bestDist = Infinity;
+
+  const consider = (bit, targetYawDeg, distTiles) => {
+    const diff = angDiff(yaw, targetYawDeg);
+    if (diff > maxAngleDeg) return;
+    if (bestBit === 0 || diff + 12 < bestAng || (Math.abs(diff - bestAng) <= 12 && distTiles < bestDist) || (diff < bestAng && distTiles <= bestDist + 1e-6)) {
+      bestBit = bit;
+      bestAng = diff;
+      bestDist = distTiles;
+    }
+  };
+
+  const checkEnd = (ka) => {
+    const bit = DIR_DELTA[ka][0];
+    const a = CURVE_EXIT.get(bit);
+    if (!a) return;
+    const d = segDist2D(tx, tz, a[0], a[1], CURVE_MID, CURVE_MID);
+    if (d <= toleranceTiles) {
+      const outYaw = normalisedYaw((Math.atan2(a[0] - CURVE_MID, a[1] - CURVE_MID) * 180) / Math.PI);
+      consider(bit, outYaw, d);
+    }
+  };
+
+  const checkQuad = (ka, kb) => {
+    const bitA = DIR_DELTA[ka][0];
+    const bitB = DIR_DELTA[kb][0];
+    const a = CURVE_EXIT.get(bitA);
+    const b = CURVE_EXIT.get(bitB);
+    if (!a || !b) return;
+    const poly = curvePolyline([a[0], a[1], CURVE_MID, CURVE_MID, b[0], b[1]]);
+    let bestSeg = -1;
+    let bestSegDist = Infinity;
+    for (let s = 0; s < CURVE_STEPS; s++) {
+      const d = segDist2D(tx, tz, poly[2 * s], poly[2 * s + 1], poly[2 * s + 2], poly[2 * s + 3]);
+      if (d < bestSegDist) {
+        bestSegDist = d;
+        bestSeg = s;
+      }
+    }
+    if (bestSeg >= 0 && bestSegDist <= toleranceTiles) {
+      const dx = poly[2 * bestSeg + 2] - poly[2 * bestSeg];
+      const dz = poly[2 * bestSeg + 3] - poly[2 * bestSeg + 1];
+      if (dx !== 0 || dz !== 0) {
+        const fwdYaw = normalisedYaw((Math.atan2(dx, dz) * 180) / Math.PI);
+        const revYaw = normalisedYaw(fwdYaw + 180);
+        consider(bitB, fwdYaw, bestSegDist);
+        consider(bitA, revYaw, bestSegDist);
+      }
+    }
+  };
+
+  if (ks.length === 1) {
+    checkEnd(ks[0]);
+  } else if (ks.length === 2) {
+    checkQuad(ks[0], ks[1]);
+  } else if (ks.length > 2) {
+    const paired = new Set();
+    for (let i = 0; i < ks.length; i++) {
+      for (let j = i + 1; j < ks.length; j++) {
+        const d = Math.abs(ks[i] - ks[j]);
+        const sep = Math.min(d, 8 - d);
+        if (sep >= 3) {
+          checkQuad(ks[i], ks[j]);
+          paired.add(ks[i]);
+          paired.add(ks[j]);
+        }
+      }
+    }
+    for (const k of ks) if (!paired.has(k)) checkEnd(k);
+    if (Math.hypot(tx - CURVE_MID, tz - CURVE_MID) <= JUNCTION_R + 1.5) {
+      for (const [bit, dirDeg] of DIR_YAW_DEG) {
+        if ((data & bit) !== 0) consider(bit, dirDeg, 0);
+      }
+    }
+  }
+
   return bestBit;
 }
 

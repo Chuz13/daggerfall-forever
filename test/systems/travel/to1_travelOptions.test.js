@@ -22,6 +22,7 @@ import {
   LOC_PAUSE_OFF, LOC_PAUSE_NEAR, LOC_PAUSE_ENTER, MAX_CIRCUMNAVIGATION_ACCEL,
   mapPixelWorldOrigin, normalisedYaw, directionOfYaw, targetPixel, countSetBits,
   playerOnPath, playerOnPathAt, pathsDataPoint, roadsDataPoint, dataPoint, nextPathDirection,
+  curvedPathForwardDirection,
   PATH_ROADS, PATH_TRACKS, PATH_KEYS,
 } from '../../../src/systems/travel/travelPaths.js';
 import {
@@ -2064,5 +2065,73 @@ test('Shift+FollowPaths runs straight ahead off-road, switches x60/x100 dynamica
     assert.equal(r.drive.arrived, true);
     assert.deepEqual([ui.isShowing, to.state.autopilot, to.state.walk, to.arrived], [false, null, null, 1]);
     assert.deepEqual(boxed, []);
+  }
+});
+
+test('curvedPathForwardDirection follows local VOYAGER2 curve tangent on past-Bay bends', async () => {
+  const { setRoadsPastTable } = await import('../../../src/world/road/pathData.js');
+  const { arenaRoadByte } = await import('../../../src/world/arenaRoads.js');
+
+  // N | E curve near E exit (tx = 115, tz = 65)
+  assert.equal(curvedPathForwardDirection(N | E, 115 * T_SIZE, 65 * T_SIZE, 270), N);
+  assert.equal(curvedPathForwardDirection(N | E, 115 * T_SIZE, 65 * T_SIZE, 255), N);
+  assert.equal(curvedPathForwardDirection(N | E, 115 * T_SIZE, 65 * T_SIZE, 90), E);
+
+  // S | E curve near E exit (tx = 115, tz = 63)
+  assert.equal(curvedPathForwardDirection(S | E, 115 * T_SIZE, 63 * T_SIZE, 270), S);
+  assert.equal(curvedPathForwardDirection(S | E, 115 * T_SIZE, 63 * T_SIZE, 285), S);
+
+  // SE | SW curve at apex (tx = 64, tz = 32)
+  assert.equal(curvedPathForwardDirection(SE | SW, 64 * T_SIZE, 32 * T_SIZE, 270), SW);
+  assert.equal(curvedPathForwardDirection(SE | SW, 64 * T_SIZE, 32 * T_SIZE, 90), SE);
+
+  // Integration: createTravelOptions followPath past the Bay (px = -20, py = 200)
+  const px = -20;
+  const py = 200;
+  setRoadsPastTable((kind, x, y) => (kind === 'roads' && x === px && y === py ? (N | E) : 0));
+  try {
+    const origin = mapPixelWorldOrigin(px, py);
+    const messages = [];
+    const ui = {
+      isShowing: false,
+      setDestinationName() {},
+      setRate() {},
+      setMessage(m) { messages.push(m); },
+      closeWindow() { this.isShowing = false; },
+    };
+    const state = {
+      pixel: { x: px, y: py },
+      pos: { x: origin.x + 115 * T_SIZE, z: origin.z + 65 * T_SIZE },
+      yaw: 255,
+    };
+    const to = createTravelOptions({
+      settings: readTravelOptionsSettings((_m, k) => (k === 'TravelControl.AutoTrigger' ? false : undefined)),
+      ui,
+      roads: () => ({ roads: new Uint8Array(0), tracks: new Uint8Array(0), source: 'basic-roads' }),
+      worldPos: () => state.pos,
+      mapPixel: () => state.pixel,
+      yaw: () => state.yaw,
+      setFacing: (y) => { state.yaw = y; },
+      locationTileRect: () => null,
+      climateIndex: () => 231,
+      isWater: () => false,
+      onRoad: () => true,
+      pushWindow: () => { ui.isShowing = true; },
+      popWindow: () => { ui.isShowing = false; },
+    });
+
+    assert.equal(to.followPath(), true);
+    assert.deepEqual(to.state.autopilot.destinationMapPixel, { x: px, y: py - 1 });
+    assert.equal(messages.includes(TRAVEL_OPTIONS_TEXT.MsgNoPath), false);
+    to.clearTravelDestination();
+
+    // Edge spillover: standing 1 tile across border in empty neighbour (-20, 199) still catches N | E curve
+    state.pixel = { x: px, y: py - 1 };
+    state.pos = { x: origin.x + 64 * T_SIZE, z: origin.z + 129 * T_SIZE };
+    state.yaw = 180;
+    assert.equal(to.followPath(), true);
+    assert.deepEqual(to.state.autopilot.destinationMapPixel, { x: px + 1, y: py });
+  } finally {
+    setRoadsPastTable(arenaRoadByte);
   }
 });
