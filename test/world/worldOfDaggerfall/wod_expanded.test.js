@@ -39,23 +39,30 @@ import { isHearthFlat } from '../../../src/systems/survival/hearth.js';
 
 const HOSTILE_ARCHIVES = new Set(['479', '457', '478']);
 
-test('expanded stock pool has 19 prefabs and excludes 95-model BanditFort_03', () => {
-  assert.equal(EXPANDED_STOCK_PREFABS.length, 19);
+test('expanded stock pool has 17 prefabs and excludes 95-model BanditFort_03 and single-sided BanditCamp_07/08', () => {
+  const banned = new Set(['726', '62317', '62112', '41214', '42514', '41212', '450', '41005', '21107', '41325']);
+  assert.equal(EXPANDED_STOCK_PREFABS.length, 17);
   assert.equal(EXPANDED_STOCK_PREFABS.includes('WOD_BanditFort_03'), false);
+  assert.equal(EXPANDED_STOCK_PREFABS.includes('WOD_BanditCamp_07'), false);
+  assert.equal(EXPANDED_STOCK_PREFABS.includes('WOD_BanditCamp_08'), false);
   for (const id of EXPANDED_STOCK_PREFABS) {
     const p = buildExpandedPrefab(id, 42);
     assert.ok(p, `stock prefab ${id} failed to build`);
-    const models = p.obj.filter((o) => o.type === 0).length;
+    const models = p.obj.filter((o) => o.type === 0);
     const lights = p.obj.filter((o) => o.type === 1 && String(o.name).startsWith('210.')).length;
     const hostile = p.obj.filter((o) => o.type === 1 && HOSTILE_ARCHIVES.has(String(o.name).split('.')[0])).length;
-    assert.ok(models <= EXPANDED_MAX_MODELS, `${id} models=${models}`);
+    assert.ok(models.length <= EXPANDED_MAX_MODELS, `${id} models=${models.length}`);
     assert.ok(lights <= EXPANDED_MAX_LIGHTS, `${id} lights=${lights}`);
     assert.ok(hostile <= EXPANDED_MAX_HOSTILE_SPAWNERS, `${id} hostile=${hostile}`);
+    for (const m of models) {
+      assert.equal(banned.has(String(m.name)), false, `${id} emitted banned model ${m.name}`);
+    }
   }
 });
 
 test('all kit-bashed prefabs respect caps, silhouette separation, and safe hearth braziers', () => {
-  const forbidden = new Set(['42001', '726', '62317']);
+  const forbidden = new Set(['860', '859', '43800', '43202', '43204', '42001', '726', '62317']);
+  const banned = new Set(['726', '62317', '62112', '41214', '42514', '41212', '450', '41005', '21107', '41325']);
   for (const id of Object.keys(KIT_PREFABS)) {
     const p = buildExpandedPrefab(id, 1337, { yawRad: 0.7 });
     assert.ok(p, `kit prefab ${id} failed to build`);
@@ -67,6 +74,7 @@ test('all kit-bashed prefabs respect caps, silhouette separation, and safe heart
     assert.ok(hostile.length <= EXPANDED_MAX_HOSTILE_SPAWNERS, `${id} hostile`);
     for (const m of models) {
       assert.equal(forbidden.has(String(m.name)), false, `${id} uses Pillar 1 model ${m.name}`);
+      assert.equal(banned.has(String(m.name)), false, `${id} uses banned model ${m.name}`);
     }
     if (lights.length) {
       for (const l of lights) {

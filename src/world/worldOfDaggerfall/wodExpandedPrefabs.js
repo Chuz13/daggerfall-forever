@@ -1,6 +1,6 @@
 // @ts-check
 // Pillar 2: 6 dry-land kit-bashed World of Daggerfall prefabs + 19 usable stock civilization prefabs.
-// Strictly preserves Pillar 1 silhouette exclusivity (42001, 726, 62317 reserved for Pillar 1).
+// Strictly preserves Pillar 1 silhouette exclusivity (860, 859, 43800, 43202, 43204 reserved for Pillar 1).
 // Guarantees <= 40 models, <= 3 lights, <= 6 hostile spawners on every returned prefab.
 
 import { WOD_PREFAB_TEXTS } from './wodPrefabTexts.js';
@@ -40,7 +40,7 @@ function obj(type, name, objectID, x, y, z, yawRad = 0, scale = ONE, optional = 
   };
 }
 
-/** Curated 19 usable stock WoD civilization prefabs (excludes 95-model BanditFort_03 & raw docks). */
+/** Curated 17 usable stock WoD civilization prefabs (excludes 95-model BanditFort_03, raw docks, and single-sided BanditCamp_07/08). */
 export const EXPANDED_STOCK_PREFABS = Object.freeze([
   'WOD_BanditCamp_01',
   'WOD_BanditCamp_02',
@@ -48,8 +48,6 @@ export const EXPANDED_STOCK_PREFABS = Object.freeze([
   'WOD_BanditCamp_04',
   'WOD_BanditCamp_05',
   'WOD_BanditCamp_06',
-  'WOD_BanditCamp_07',
-  'WOD_BanditCamp_08',
   'WOD_BanditCamp_09',
   'WOD_BanditFort_01',
   'WOD_BanditFort_02',
@@ -62,6 +60,17 @@ export const EXPANDED_STOCK_PREFABS = Object.freeze([
   'WOD_Nature_01',
   'WOD_Shrine_Dibella_01',
 ]);
+
+const STOCK_MODEL_SWAP = Object.freeze({
+  '62112': '43506', // 100% single-sided flat wall -> 12.8m solid ruined stone wall
+  '41214': '41241', // 100% open-back wagon -> closed-back supply wagon
+});
+const STOCK_MODEL_DROP = Object.freeze(new Set([
+  '42514', // 0-thickness 100% single-sided paper quad (WOD_Ruins_05)
+  '41005', // 100% single-sided flat prop (WOD_Ruins_01/02)
+  '21107', // 48% single-sided prop (WOD_Ruins_02)
+  '41325', // 66% single-sided prop (WOD_Ruins_03)
+]));
 
 /** Kit-bashed prefab definitions (+Z is the front apron facing the road before yaw rotation). */
 export const KIT_PREFABS = Object.freeze({
@@ -194,8 +203,6 @@ export const HOSTILE_PREFAB_IDS = Object.freeze(new Set([
   'WOD_BanditCamp_04',
   'WOD_BanditCamp_05',
   'WOD_BanditCamp_06',
-  'WOD_BanditCamp_07',
-  'WOD_BanditCamp_08',
   'WOD_BanditCamp_09',
   'WOD_BanditFort_01',
   'WOD_BanditFort_02',
@@ -305,6 +312,12 @@ export function buildExpandedPrefab(id, seed = 0, { yawRad = 0, capHostileSpawne
   for (let i = 0; i < (src.obj?.length ?? 0); i++) {
     const o = src.obj[i];
     if (o.optional && (((seed >>> (i & 15)) ^ i) & 1) === 0) continue;
+    let objName = o.name;
+    if (!kit && o.type === 0) {
+      const key = String(objName);
+      if (STOCK_MODEL_DROP.has(key)) continue;
+      if (Object.prototype.hasOwnProperty.call(STOCK_MODEL_SWAP, key)) objName = STOCK_MODEL_SWAP[key];
+    }
     let px = o.pos.x;
     let pz = o.pos.z;
     let rot = { x: o.rot.x, y: o.rot.y, z: o.rot.z, w: o.rot.w };
@@ -317,7 +330,7 @@ export function buildExpandedPrefab(id, seed = 0, { yawRad = 0, capHostileSpawne
     }
     transformed.push({
       type: o.type,
-      name: o.name,
+      name: objName,
       objectID: o.objectID,
       pos: { x: px, y: o.pos.y, z: pz },
       rot,

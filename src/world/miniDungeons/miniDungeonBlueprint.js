@@ -105,7 +105,7 @@ export const UNDERGROUND_TEXTURE_SETS = Object.freeze({
 
 const KIT_SET_ARCHIVES_SET = new Set(KIT_SET_ARCHIVES);
 const INTERIOR_REMAP_SKIP_SETS = new Set([74, 75, 76, 77, 79, 80, 82, 83]);
-export const BANNED_EXTERIOR_MODELS = Object.freeze(new Set([42560, 74083]));
+export const BANNED_EXTERIOR_MODELS = Object.freeze(new Set([42560, 74083, 726, 62317, 62112, 41214, 42514, 41212, 450]));
 export const OVERSIZED_INTERIOR_ROCKS = Object.freeze(new Set([41713, 41714, 41715, 41716, 41717, 41719]));
 
 /**
@@ -491,13 +491,13 @@ export const CURATED_ARCH3D_CATALOG = Object.freeze({
     { id: 43514, label: 'Ruined Vault / Portal' },
     { id: 43601, label: 'Hillside Cave Mound (43601)' },
     { id: 43602, label: 'Natural Cave Mouth (43602)' },
-    { id: 62317, label: 'Marble Monument Arch' },
+    { id: 62312, label: 'Stone Monument Arch' },
   ]),
   campsAndProps: Object.freeze([
     { id: 41606, label: 'Wilderness Camp Tent' },
     { id: 41607, label: 'Command Pavilion Tent' },
     { id: 41610, label: 'Open Merchant Canopy' },
-    { id: 41214, label: 'Supply Wagon' },
+    { id: 41241, label: 'Supply Wagon' },
     { id: 42560, label: 'Military Banner' },
     { id: 41731, label: 'Broken Pillar A' },
     { id: 41732, label: 'Broken Pillar B' },
@@ -1387,7 +1387,7 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     exterior: {
       entrance: { modelId: 43604, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.15 },
       models: [
-        { modelId: 62317, dx: 0.0, dy: 0, dz: -3.2, yawDeg: 0, sinkM: 0.15 },
+        { modelId: 62312, dx: 0.0, dy: 0, dz: -3.2, yawDeg: 0, sinkM: 0.15 },
         { modelId: 41731, dx: -3.6, dy: 0, dz: 2.2, yawDeg: 15, sinkM: 0.05 },
         { modelId: 41732, dx: 3.6, dy: 0, dz: 2.2, yawDeg: -15, sinkM: 0.05 },
       ],
@@ -1911,11 +1911,11 @@ export const MINI_DUNGEON_SAMPLE_BLUEPRINTS = Object.freeze([
     weight: 9,
     climates: ['Temperate', 'Swamp'],
     placement: { mode: 'flat', radius: 9, maxSlope: 1.5 },
-    overworldIcon: { modelId: 41214, heightM: 12 },
+    overworldIcon: { modelId: 41241, heightM: 12 },
     exterior: {
       entrance: { modelId: 43600, dx: 0, dy: 0, dz: 0, yawDeg: 0, sinkM: 0.02 },
       models: [
-        { modelId: 41214, dx: 3.8, dy: 0, dz: 1.8, yawDeg: -35, sinkM: 0.05 },
+        { modelId: 41241, dx: 3.8, dy: 0, dz: 1.8, yawDeg: -35, sinkM: 0.05 },
         { modelId: 74086, dx: -3.6, dy: 0, dz: 2.2, yawDeg: 0, sinkM: 0.1 },
         { modelId: 43510, dx: -2.6, dy: 0, dz: -2.4, yawDeg: 75, sinkM: 0.15 },
       ],
