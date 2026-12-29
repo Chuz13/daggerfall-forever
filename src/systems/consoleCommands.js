@@ -7056,14 +7056,14 @@ registerCommand(
 
 registerCommand(
   'wod_tp',
-  'Find and teleport beside a WoD / expanded landmark (scans ±40 px if none loaded): wod_tp [prefab|kind]',
+  'Find and teleport beside a WoD / expanded landmark (scans ±60 px if none loaded): wod_tp [prefab|kind]',
   'wod_tp [prefab|kind]',
   async (args = []) => (_wodDebugRt?.tp ? await _wodDebugRt.tp(String(args[0] || '').trim()) : 'WoD debug runtime unavailable.'),
 );
 
 registerCommand(
   'frontier_tp',
-  'Find and teleport beside a Frontier site (scans ±40 px if none loaded): frontier_tp [familyOrId]',
+  'Find and teleport beside a Frontier site (scans ±60 px if none loaded): frontier_tp [familyOrId]',
   'frontier_tp [familyOrId]',
   async (args = []) => (_wodDebugRt?.tp ? await _wodDebugRt.tp(String(args[0] || '').trim()) : 'Frontier debug runtime unavailable.'),
 );

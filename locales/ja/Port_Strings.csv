@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,無人の廃墟
 features.dffRoadsidePosts.populated,駐留あり
 frontier.door.barred,重い閂が内側から固く掛けられている。
 frontier.watch.wanted,止まれ！お前はこの地方のお尋ね者だ！
+frontier.role.watchman,街道の番人
+frontier.role.traveler,宿駅の旅人
+frontier.role.ranger,辺境のレンジャー
+frontier.role.pilgrim,祠の巡礼者
+frontier.bark.watchman,街道から外れるな、旅人よ。道標の先の荒野には盗賊が潜んでいる。
+frontier.bark.ranger,小道を外れるなら足音に気をつけろ。古い遺跡は夕暮れ後に眠ることは滅多にない。
+frontier.bark.pilgrim,この遠い道のりでも、聖霊たちがあなたの歩みを見守ってくださいますように。
+frontier.door.cleared,制圧済み
+frontier.strongbox.empty,空
+frontier.strongbox.alreadyLooted,鉄張りの金庫は空だ。
+frontier.traveler.header,=== 宿駅の旅人 ===
+frontier.traveler.greet,やあ、旅人！次の里へ向かう前に焚き火で一休みかい？余った物資なら少し分けられるぞ。
+frontier.traveler.rumor1,道標の先の古い砦や魔術師の塔には盗賊やもっと厄介な連中が集まっている。胸壁の上にも気をつけな。
+frontier.traveler.rumor2,近ごろ隊商は石畳の街道から離れない。奥地の荒野は獣と無法者の縄張りさ。
+frontier.traveler.rumor3,崩れた壁の近くで鉄張りの金庫を探してみな。略奪者どもは隠し場所の番が甘いものさ。
+frontier.traveler.rumor4,道中で夕暮れに追いつかれたなら、雨の中で野宿するより宿駅の暖かい炉端が一番だ。
+merchant.wayfaring.name,行商人
+merchant.wayfaring.header,=== 行商人 ===
+merchant.wayfaring.unavailable,商人の取引画面は利用できません。
+merchant.wayfaring.greet1,街道でのよい出会いだな、旅人！品物を見ていかないか？
+merchant.wayfaring.greet2,旅の物資に薬、交易品まで――どれも良心的な値段だよ。
+merchant.wayfaring.optRumors,3. [噂話] 街道や危険について尋ねる
+merchant.wayfaring.optLeave,4. [立ち去る] さらば、よい旅を
+merchant.wayfaring.rumor1,近ごろ田舎の街道で盗賊が大胆になっている。いつでも剣を抜けるようにしておけ。
+merchant.wayfaring.rumor2,丘の古代遺跡には、探す度胸のある者を待つ手つかずの財宝がまだ眠っているそうだ。
+merchant.wayfaring.rumor3,海辺から嵐がすぐ押し寄せてくる。暗くなる前に宿屋か宿駅を見つけたほうがいい。
+merchant.wayfaring.rumor4,大都市同士の交易は盛んだ。上等な鋼と錬金術の薬草はいい値で売れるよ。
+merchant.wayfaring.noCoin,商人はその品すべてを買い取るだけの所持金がない。

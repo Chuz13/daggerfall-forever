@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Ruinas vacías
 features.dffRoadsidePosts.populated,Poblados
 frontier.door.barred,El pesado cerrojo resiste firme desde dentro.
 frontier.watch.wanted,¡Alto! ¡Te buscan en esta provincia!
+frontier.role.watchman,Vigilante de camino
+frontier.role.traveler,Viajero de posta
+frontier.role.ranger,Montaraz fronterizo
+frontier.role.pilgrim,Peregrino del santuario
+frontier.bark.watchman,"No te apartes del camino, viajero. Los bandoleros merodean por las tierras salvajes más allá de los hitos."
+frontier.bark.ranger,Pisa con tiento fuera de la senda. Las viejas ruinas rara vez duermen tras el ocaso.
+frontier.bark.pilgrim,Que los Divinos velen por tus pasos a lo largo de estos caminos lejanos.
+frontier.door.cleared,Despejado
+frontier.strongbox.empty,Vacío
+frontier.strongbox.alreadyLooted,El cofre reforzado está vacío.
+frontier.traveler.header,=== VIAJERO DE POSTA ===
+frontier.traveler.greet,"¡Salve, viajero! ¿Descansando junto al fuego antes de la siguiente legua? Tengo provisiones de sobra para trocar."
+frontier.traveler.rumor1,Viejos torreones y torres de magos más allá de los hitos han atraído a bandoleros y cosas peores. Vigila las almenas.
+frontier.traveler.rumor2,Hoy en día las caravanas no se apartan de las calzadas de piedra; la espesura pertenece a bestias y forajidos.
+frontier.traveler.rumor3,Busca cofres con herrajes junto a muros en ruinas; los saqueadores rara vez vigilan bien su botín.
+frontier.traveler.rumor4,Un hogar cálido en una posta supera a acampar bajo la lluvia cuando el ocaso te sorprende en el camino.
+merchant.wayfaring.name,Mercader errante
+merchant.wayfaring.header,=== MERCADER ERRANTE ===
+merchant.wayfaring.unavailable,La interfaz de comercio del mercader no está disponible.
+merchant.wayfaring.greet1,"¡Bien hallado en el camino, viajero! ¿Gustas ver mis mercancías?"
+merchant.wayfaring.greet2,"Provisiones de viaje, pociones y géneros de comercio, todo a precios justos."
+merchant.wayfaring.optRumors,3. [Rumores] Preguntar por caminos y peligros
+merchant.wayfaring.optLeave,"4. [Marcharse] Adiós, buen viaje"
+merchant.wayfaring.rumor1,Los bandidos andan más osados últimamente por los caminos rurales. Ten la hoja presta.
+merchant.wayfaring.rumor2,He oído que las ruinas antiguas en las colinas aún guardan tesoros intactos para quien se atreva a buscar.
+merchant.wayfaring.rumor3,Las tormentas llegan deprisa desde la costa. Conviene hallar posada o posta antes del anochecer.
+merchant.wayfaring.rumor4,El comercio bulle entre las grandes ciudades: el buen acero y las hierbas alquímicas alcanzan buena moneda.
+merchant.wayfaring.noCoin,El mercader no tiene suficientes monedas para toda esa mercancía.

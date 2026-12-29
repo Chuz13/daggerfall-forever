@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Reruntuhan kosong
 features.dffRoadsidePosts.populated,Berpenghuni
 frontier.door.barred,Palang berat itu terkunci rapat dari dalam.
 frontier.watch.wanted,Berhenti! Kamu buronan di provinsi ini!
+frontier.role.watchman,Penjaga Tepi Jalan
+frontier.role.traveler,Pengelana Pos Singgah
+frontier.role.ranger,Penjelajah Perbatasan
+frontier.role.pilgrim,Peziarah Kuil
+frontier.bark.watchman,"Tetaplah di jalan raya, pengelana. Kawanan penyamun berkeliaran di belantara di luar tonggak batas."
+frontier.bark.ranger,Melangkahlah hati-hati di luar jalur. Reruntuhan tua jarang tertidur selepas senja.
+frontier.bark.pilgrim,Semoga Para Dewa menjaga langkahmu di sepanjang jalan yang jauh ini.
+frontier.door.cleared,Tuntas
+frontier.strongbox.empty,Kosong
+frontier.strongbox.alreadyLooted,Peti besi itu kosong.
+frontier.traveler.header,=== PENGELANA POS SINGGAH ===
+frontier.traveler.greet,"Salam, pengelana! Beristirahat di dekat api sebelum melanjutkan perjalanan? Aku punya perbekalan berlebih untuk ditukar."
+frontier.traveler.rumor1,Benteng tua dan menara penyihir di luar tonggak batas telah menarik penyamun dan yang lebih buruk. Awasi benteng atasnya.
+frontier.traveler.rumor2,Kafilah tetap bertahan di jalan batu akhir-akhir ini; rimba dalam dikuasai binatang buas dan penjahat.
+frontier.traveler.rumor3,Carilah peti berikat besi di dekat tembok runtuh—para penjarah jarang menjaga simpanannya dengan baik.
+frontier.traveler.rumor4,Perapian hangat di pos singgah jauh lebih baik daripada berkemah di tengah hujan saat senja menyergap di jalan.
+merchant.wayfaring.name,Pedagang Keliling
+merchant.wayfaring.header,=== PEDAGANG KELILING ===
+merchant.wayfaring.unavailable,Antarmuka dagang pedagang tidak tersedia.
+merchant.wayfaring.greet1,"Senang berjumpa di jalan, pengelana! Ingin melihat-lihat daganganku?"
+merchant.wayfaring.greet2,"Perbekalan jalan, ramuan, dan barang dagangan—semua dengan harga pantas."
+merchant.wayfaring.optRumors,3. [Desas-desus] Tanyakan tentang jalan dan bahaya
+merchant.wayfaring.optLeave,"4. [Pergi] Selamat tinggal, semoga selamat di jalan"
+merchant.wayfaring.rumor1,Bandit kian berani di sepanjang jalan pedesaan belakangan ini. Siagakan bilahmu.
+merchant.wayfaring.rumor2,Kudengar reruntuhan kuno di perbukitan masih menyimpan harta tak tersentuh bagi yang cukup berani mencari.
+merchant.wayfaring.rumor3,Badai datang cepat dari pesisir. Sebaiknya cari penginapan atau pos singgah sebelum gelap.
+merchant.wayfaring.rumor4,Perdagangan ramai di antara kota-kota besar—baja halus dan herba alkimia laku dengan koin tinggi.
+merchant.wayfaring.noCoin,Pedagang tidak memiliki cukup koin untuk semua barang itu.

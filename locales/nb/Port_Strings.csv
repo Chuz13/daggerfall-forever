@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Tomme ruiner
 features.dffRoadsidePosts.populated,Befolket
 frontier.door.barred,Den tunge slåen holder stand innenfra.
 frontier.watch.wanted,Holdt! Du er ettersøkt i denne provinsen!
+frontier.role.watchman,Veivokter
+frontier.role.traveler,Reisende ved skysstasjonen
+frontier.role.ranger,Grensespeider
+frontier.role.pilgrim,Helligdomspilegrim
+frontier.bark.watchman,"Hold deg til veien, reisende. Røvere lurer i villmarka bortenfor milesteinene."
+frontier.bark.ranger,Trå varsomt utenfor stien. Gamle ruiner sover sjelden etter skumringen.
+frontier.bark.pilgrim,Måtte Guddommene våke over dine skritt langs disse fjerne veiene.
+frontier.door.cleared,Ryddet
+frontier.strongbox.empty,Tom
+frontier.strongbox.alreadyLooted,Pengekisten er tom.
+frontier.traveler.header,=== REISENDE VED SKYSSTASJONEN ===
+frontier.traveler.greet,"Hil deg, reisende! Hviler du ved bålet før neste mil? Jeg har ekstra forsyninger å handle med."
+frontier.traveler.rumor1,Gamle borger og magikertårn bortenfor milesteinene har trukket til seg røvere og verre. Hold øye med brystvernet.
+frontier.traveler.rumor2,Karavaner holder seg til steinveiene nå om dagen; den dype villmarka tilhører udyr og fredløse.
+frontier.traveler.rumor3,Se etter jernbeslåtte pengekister nær sammenraste murer — plyndrere vokter sjelden gjemmestedet sitt godt.
+frontier.traveler.rumor4,En varm grue på en skysstasjon slår å slå leir i regnet når skumringen tar deg igjen på veien.
+merchant.wayfaring.name,Omreisende kjøpmann
+merchant.wayfaring.header,=== OMREISENDE KJØPMANN ===
+merchant.wayfaring.unavailable,Kjøpmannens handelsvindu er ikke tilgjengelig.
+merchant.wayfaring.greet1,"Vel møtt på veien, reisende! Lyst til å se på varene mine?"
+merchant.wayfaring.greet2,"Reiseforsyninger, eliksirer og handelsvarer — alt til rimelige priser."
+merchant.wayfaring.optRumors,3. [Rykter] Spør om veier og farer
+merchant.wayfaring.optLeave,"4. [Forlat] Farvel, god reise"
+merchant.wayfaring.rumor1,Banditter har blitt dristigere langs bygdeveiene i det siste. Hold klingen klar.
+merchant.wayfaring.rumor2,Jeg hører at eldgamle ruiner i åsene fortsatt rommer urørte skatter for den som tør å lete.
+merchant.wayfaring.rumor3,Stormer ruller raskt inn fra kysten. Best å finne et vertshus eller en skysstasjon før mørket faller på.
+merchant.wayfaring.rumor4,Handelen går livlig mellom de store byene — godt stål og alkymistiske urter gir god mynt.
+merchant.wayfaring.noCoin,Kjøpmannen har ikke nok mynter til alle disse varene.

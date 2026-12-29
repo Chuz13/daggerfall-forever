@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Üres romok
 features.dffRoadsidePosts.populated,Lakosokkal
 frontier.door.barred,A nehéz retesz erősen tart belülről.
 frontier.watch.wanted,Állj! Köröznek ebben a tartományban!
+frontier.role.watchman,Út menti őrszem
+frontier.role.traveler,Pihenőállomási utazó
+frontier.role.ranger,Határvidéki kószáló
+frontier.role.pilgrim,Szentély-zarándok
+frontier.bark.watchman,"Maradj az úton, utazó. A mérföldköveken túl haramiák portyáznak a vadonban."
+frontier.bark.ranger,Óvatosan lépkedj az ösvényen kívül. A régi romok szürkület után ritkán alszanak.
+frontier.bark.pilgrim,Őrködjenek az Istenek lépteid felett e távoli utakon.
+frontier.door.cleared,Megtisztítva
+frontier.strongbox.empty,Üres
+frontier.strongbox.alreadyLooted,A vasalt ládika üres.
+frontier.traveler.header,=== PIHENŐÁLLOMÁSI UTAZÓ ===
+frontier.traveler.greet,"Üdv, utazó! Megpihensz a tűznél a következő mérföld előtt? Van némi fölös ellátmányom cserére."
+frontier.traveler.rumor1,A mérföldköveken túli régi erődök és mágusok tornyai haramiákat és rosszabbat is odavonzottak. Figyeld a mellvédeket.
+frontier.traveler.rumor2,A karavánok mostanában ragaszkodnak a kövezett utakhoz; a mély vadon a vadaké és a törvényenkívülieké.
+frontier.traveler.rumor3,Keress vasalt ládikákat az omladozó falak mellett — a fosztogatók ritkán őrzik jól a zsákmányukat.
+frontier.traveler.rumor4,"Egy meleg tűzhely a pihenőállomáson sokkal jobb, mint esőben táborozni, ha útközben ér a szürkület."
+merchant.wayfaring.name,Vándorkereskedő
+merchant.wayfaring.header,=== VÁNDORKERESKEDŐ ===
+merchant.wayfaring.unavailable,A kereskedő üzleti felülete nem érhető el.
+merchant.wayfaring.greet1,"Szerencsés találkozás az úton, utazó! Megtekinted a portékáimat?"
+merchant.wayfaring.greet2,"Úti ellátmány, főzetek és kereskedelmi áruk — mind tisztességes áron."
+merchant.wayfaring.optRumors,3. [Pletykák] Érdeklődj az utakról és veszélyekről
+merchant.wayfaring.optLeave,"4. [Távozás] Ég veled, jó utat"
+merchant.wayfaring.rumor1,Az utóbbi időben vakmerőbbek lettek a banditák a vidéki utakon. Tartsd lazán a pengéd.
+merchant.wayfaring.rumor2,"Úgy hallom, a dombok ősi romjai még érintetlen kincseket rejtenek a bátrak számára."
+merchant.wayfaring.rumor3,A part felől gyorsan betörnek a viharok. Jobb fogadót vagy pihenőállomást találni sötétedés előtt.
+merchant.wayfaring.rumor4,Élénk a kereskedelem a nagyvárosok között — a finom acél és az alkímiai füvek jó pénzt hoznak.
+merchant.wayfaring.noCoin,A kereskedőnek nincs elég érméje ennyi áruhoz.

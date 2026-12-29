@@ -36,7 +36,8 @@ import { townMeetsAbout, applyTownMeets, meetLiftAt } from './townMeet.js';   //
 import { MAP_W } from '../road/roadNetwork.js';
 import { arenaRoadByte, arenaRoadCorners, arenaJoinByte } from '../arenaRoads.js';   // TESA4: Arena's roads past the Bay; TESA5: their joins on it
 import { inBay } from '../tamriel/tamrielFrame.js';
-import { applyPicks, SEA_SAMPLE } from '../worldOfDaggerfall/wodLocationLoader.js';   // WOD2: World of Daggerfall's smoothing arms
+import { applyPicks, rectMaxTan, SEA_SAMPLE } from '../worldOfDaggerfall/wodLocationLoader.js';   // WOD2: World of Daggerfall's smoothing arms
+import { roadRoom } from '../road/roadBand.js';
 import { createLandforms } from '../landforms.js';   // LANDFORM1-3: the port's own terrain, inside the kernel
 import { waterBedOf, bedHalo, bedNearEdge } from '../water/waterBed.js';   // AUDIT WATER-NEXT P1: the bed under the water, carved with the grid; F2: across its seams
 import { WATER_DRAW_MASK_TABLE } from '../water/waterCorners.js';   // the halo's corner table, named so its paint test can follow
@@ -123,6 +124,16 @@ export const meetsOf = (meets, landforms) => (meets?.length ? meets.map((m) => (
 /** The ground a built pixel's grid is made again of (restrideGrid, the worker's promotion): its pixel, its samples and
  *  ACROSS-EDGE the meets they took, which its ghost rows take too - one place, so no grid job leaves them behind. */
 export const gridGround = (p) => ({ px: p.px, py: p.py, samples: p.samples, meets: p.meets ?? null });
+
+/** Deterministic 32-bit hash for Frontier stronghold multi-rect slope retry inside a pixel. */
+function frontierRetryHash(px, py, salt) {
+  let h = (Math.imul(px | 0, 374761393) ^ Math.imul(py | 0, 668265263) ^ salt) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+const FRONTIER_STRONGHOLD_RETRY_MAX = 6;
+const FRONTIER_HOSTILE_ROAD_MIN_M = 115;
 
 export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locationRect = null, hasLocation = false, climateType, roads = null, sites = null, beyond = null, climates = null, wod = null, frontier = null, forests = null, landform = false, ecotone = null, bed = false, flattenAt = null, jungle = null, lands = null, about = null }) {
   // LANDFORM1-3: built from the network THIS kernel holds - the one the painter below paints - so the cut and the paint
@@ -277,10 +288,100 @@ export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locat
     : [];
   const wodResult = wodPicksRun.length ? applyPicks(samples, wodPicksRun, hasLocation ? avg : 0, paths) : null;
   if (classic && wodResult) applyPicks(classic, wodPicksRun, 0, paths);   // AUDIT LANDFORMS II H2: DFU's nature reads the ground a site levelled (above) - so the beach it asks is DFU's own samples levelled by the same picks
+  const frontierRectClearOfRoad = (rect) => {
+    if (roads) {
+      const x0 = rect.x * 6.4;
+      const x1 = (rect.x + rect.width) * 6.4;
+      const z0 = rect.y * 6.4;
+      const z1 = (rect.y + rect.height) * 6.4;
+      const xm = (x0 + x1) * 0.5;
+      const zm = (z0 + z1) * 0.5;
+      const reach = FRONTIER_HOSTILE_ROAD_MIN_M + 4;
+      if (
+        roadRoom(roads, px, py, xm, zm, reach) < FRONTIER_HOSTILE_ROAD_MIN_M ||
+        roadRoom(roads, px, py, x0, z0, reach) < FRONTIER_HOSTILE_ROAD_MIN_M ||
+        roadRoom(roads, px, py, x1, z0, reach) < FRONTIER_HOSTILE_ROAD_MIN_M ||
+        roadRoom(roads, px, py, x0, z1, reach) < FRONTIER_HOSTILE_ROAD_MIN_M ||
+        roadRoom(roads, px, py, x1, z1, reach) < FRONTIER_HOSTILE_ROAD_MIN_M ||
+        roadRoom(roads, px, py, xm, z0, reach) < FRONTIER_HOSTILE_ROAD_MIN_M ||
+        roadRoom(roads, px, py, xm, z1, reach) < FRONTIER_HOSTILE_ROAD_MIN_M ||
+        roadRoom(roads, px, py, x0, zm, reach) < FRONTIER_HOSTILE_ROAD_MIN_M ||
+        roadRoom(roads, px, py, x1, zm, reach) < FRONTIER_HOSTILE_ROAD_MIN_M
+      ) return false;
+    }
+    if (paths) {
+      const pad = 6;
+      const tx0 = Math.max(0, rect.x - pad);
+      const tx1 = Math.min(127, rect.x + rect.width + pad);
+      const ty0 = Math.max(0, rect.y - pad);
+      const ty1 = Math.min(127, rect.y + rect.height + pad);
+      for (let ty = ty0; ty <= ty1; ty++) {
+        const row = ty * 128;
+        for (let tx = tx0; tx <= tx1; tx++) {
+          if (paths[row + tx] !== 0) return false;
+        }
+      }
+    }
+    return true;
+  };
+  const frontierRectHitsLocation = (rect) => {
+    if (!hasLocation) return false;
+    if (!locationRect) return true;
+    return !(
+      rect.x + rect.width + 2 < locationRect.xMin ||
+      rect.x - 2 > locationRect.xMax ||
+      rect.y + rect.height + 2 < locationRect.yMin ||
+      rect.y - 2 > locationRect.yMax
+    );
+  };
   const frontierPicksRun = frontier && frontier.picks?.length
     ? frontier.picks.map((p) => {
       const fp = { ...p, expandedFlatten: true };
-      return wodWaterBlocked || wodNearBridge(fp.rect) || wodHasWater(fp.rect) ? { ...fp, blocked: true } : fp;
+      if (wodWaterBlocked || wodNearBridge(fp.rect) || wodHasWater(fp.rect)) {
+        return { ...fp, blocked: true };
+      }
+      // Frontier stronghold multi-rect slope retry: if rejected solely by slope (<= 7 deg),
+      // deterministically try up to 6 spread candidate rects inside the safe [16..112] margin
+      // of this 819m pixel while enforcing road, water, bridge, and settlement exclusions.
+      const isStronghold = fp.tier === 'stronghold' || fp.backend === 'rmb' || fp.backend === 'centerpiece' ||
+        ((fp.skirtTiles ?? 0) >= 5 && fp.maxSlopeTan > 0 && fp.maxSlopeTan <= 0.13);
+      if (isStronghold && fp.flatten && fp.maxSlopeTan > 0 && rectMaxTan(samples, fp.rect) > fp.maxSlopeTan) {
+        const w = fp.rect.width;
+        const h = fp.rect.height;
+        const spanX = 112 - w - 16;
+        const spanZ = 112 - h - 16;
+        if (spanX >= 0 && spanZ >= 0) {
+          const rectSalt = ((fp.rect.x & 0xff) << 8) | (fp.rect.y & 0xff);
+          for (let attempt = 0; attempt < FRONTIER_STRONGHOLD_RETRY_MAX; attempt++) {
+            const col = attempt % 3;
+            const row = (attempt / 3) | 0;
+            const xLo = 16 + Math.floor((col * (spanX + 1)) / 3);
+            const xHi = Math.min(16 + spanX, 16 + Math.floor(((col + 1) * (spanX + 1)) / 3) - 1);
+            const zLo = 16 + Math.floor((row * (spanZ + 1)) / 2);
+            const zHi = Math.min(16 + spanZ, 16 + Math.floor(((row + 1) * (spanZ + 1)) / 2) - 1);
+            const s = frontierRetryHash(px, py, (0x71c3a501 + attempt * 193 + rectSalt) | 0);
+            const tx = xLo + (s % Math.max(1, xHi - xLo + 1));
+            const tz = zLo + ((s >>> 8) % Math.max(1, zHi - zLo + 1));
+            if (tx === fp.rect.x && tz === fp.rect.y) continue;
+            const cand = { x: tx, y: tz, width: w, height: h };
+            if (frontierRectHitsLocation(cand)) continue;
+            if (wodNearBridge(cand) || wodHasWater(cand)) continue;
+            if (!frontierRectClearOfRoad(cand)) continue;
+            if (rectMaxTan(samples, cand) > fp.maxSlopeTan) continue;
+            fp.rect = cand;
+            if (fp.bounds) {
+              fp.bounds = {
+                xMin: Math.max(0, cand.x - 1),
+                xMax: Math.min(128, cand.x + cand.width + 1),
+                yMin: Math.max(0, cand.y - 1),
+                yMax: Math.min(128, cand.y + cand.height + 1),
+              };
+            }
+            break;
+          }
+        }
+      }
+      return fp;
     })
     : [];
   const frontierResult = frontierPicksRun.length
@@ -298,7 +399,7 @@ export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locat
     ...(wod?.picks ?? []).filter((p, i) => p.hide !== false && (!p.expandedFlatten || Number.isFinite(wodResult?.averages?.[i]))).map(({ rect: r, bounds: b }) => (b
       ? { xMin: b.xMin, xMax: b.xMax, yMin: b.yMin, yMax: b.yMax, hide: true }
       : { xMin: r.x, xMax: r.x + r.width, yMin: r.y, yMax: r.y + r.height, hide: true })),
-    ...(frontier?.picks ?? []).filter((p, i) => p.hide !== false && Number.isFinite(frontierResult?.averages?.[i])).map(({ rect: r, bounds: b }) => (b
+    ...frontierPicksRun.filter((p, i) => p.hide !== false && Number.isFinite(frontierResult?.averages?.[i])).map(({ rect: r, bounds: b }) => (b
       ? { xMin: b.xMin, xMax: b.xMax, yMin: b.yMin, yMax: b.yMax, hide: true }
       : { xMin: r.x, xMax: r.x + r.width, yMin: r.y, yMax: r.y + r.height, hide: true })),
   ];
@@ -345,6 +446,7 @@ export function generatePixelTerrain({ woods, px, py, stride = 1, tilemap, locat
     arenaRoads: arenaPainted,   // TESA4: Arena's roads reached its paint - painted again when their layer moves
     wodAverages: wodResult ? wodResult.averages : null,   // WOD2: per pick, the normalized average its objects stand on
     frontierAverages: frontierResult ? frontierResult.averages : null,   // Frontier: per pick, the normalized average its objects stand on (NaN when rejected)
+    frontierRects: frontierResult ? frontierPicksRun.map((p) => p.rect) : null,   // Frontier: resolved tile rects (may shift on stronghold multi-rect slope retry)
     beach: classic,   // AUDIT LANDFORMS II H2: DFU's own blend in a location's pixel (null else) - the gathering nodes' beach line
     yardPaths,   // FB1028 YARDS: the paths as #1184 laid them, the yards' alone (gateRoads.js yardRoads; Y2 its ring) - null with none
     yardGround,   // FB1028 YARDS Y2: the town's ground as #1184 drew it, the yards' alone - null with no outline

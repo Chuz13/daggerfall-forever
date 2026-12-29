@@ -17,6 +17,24 @@ const PERCH_MAX_Y = 13.0;
 const PERCH_NY_MIN = 0.85;
 const PERCH_MIN_SPACING_M = 4.0;
 const PERCH_MAX_COUNT = 6;
+const PERCH_WALL_CLEAR_M = 0.5;
+const PERCH_WALL_CLEAR_SQ = PERCH_WALL_CLEAR_M * PERCH_WALL_CLEAR_M;
+const PERCH_EYE_OFFSET_M = 1.4;
+const PERCH_LOS_DIST_M = 12.0;
+const PERCH_MIN_CLEAR_RAYS = 2;
+const STRONGBOX_WALL_CLEAR_M = 0.85;
+const STRONGBOX_WALL_CLEAR_SQ = STRONGBOX_WALL_CLEAR_M * STRONGBOX_WALL_CLEAR_M;
+const S2 = Math.SQRT1_2;
+const PERCH_RAY_DIRS = Object.freeze([
+  [1, 0],
+  [S2, S2],
+  [0, 1],
+  [-S2, S2],
+  [-1, 0],
+  [-S2, -S2],
+  [0, -1],
+  [S2, -S2],
+]);
 
 /**
  * @typedef {Object} FrontierSpawnSpot
@@ -578,37 +596,115 @@ export function extractFrontierSpawnLayout(blockKey, placedModels, doors = [], l
   }
 
   // Pick 1 guaranteed exterior strongbox spot (near primary door / courtyard, off direct doorway line)
+  // Strongly require >= 0.85m solid-wall clearance (solidDist >= 2 preferred) so the +/-0.70m chest AABB
+  // never grazes adjacent masonry walls, falling back gracefully only if a block has no clearer spot.
+  const solidDistAt = (x, z) => {
+    const ix = Math.floor(x - gx0);
+    const iz = Math.floor(z - gz0);
+    if (ix < 0 || ix >= gw || iz < 0 || iz >= gh) return 0;
+    return solidDist[iz * gw + ix];
+  };
+
+  const minChestWallDistSq = (px, pz) => {
+    let minD2 = Infinity;
+    for (let i = 0; i < allTris.length; i++) {
+      const tr = allTris[i];
+      if (tr.y1 < 0.15 || tr.y0 > 1.3) continue;
+      if (Math.abs(tr.ny) > 0.85 && tr.y1 < 0.45) continue;
+      if (px < tr.x0 - 1.0 || px > tr.x1 + 1.0 || pz < tr.z0 - 1.0 || pz > tr.z1 + 1.0) continue;
+      if (pointInTriXZ(px, pz, tr.ax, tr.az, tr.bx, tr.bz, tr.cx, tr.cz)) return 0;
+      const d2 = Math.min(
+        distSqPointSeg2D(px, pz, tr.ax, tr.az, tr.bx, tr.bz),
+        distSqPointSeg2D(px, pz, tr.bx, tr.bz, tr.cx, tr.cz),
+        distSqPointSeg2D(px, pz, tr.cx, tr.cz, tr.ax, tr.az),
+      );
+      if (d2 < minD2) minD2 = d2;
+    }
+    return minD2;
+  };
+
+  const pDoorNLen = Math.hypot(pDoorNx, pDoorNz) || 1;
+  const pDoorUx = pDoorNx / pDoorNLen;
+  const pDoorUz = pDoorNz / pDoorNLen;
+
   let strongboxSpot = {
     x: +(pDoorX + pDoorNx * 3.8 - pDoorNz * 2.4).toFixed(2),
     y: 0,
     z: +(pDoorZ + pDoorNz * 3.8 + pDoorNx * 2.4).toFixed(2),
     yaw: Math.atan2(pDoorNx, pDoorNz),
   };
-  let bestBoxScore = -Infinity;
-  for (const c of candidates) {
-    const distDoor = Math.hypot(c.x - pDoorX, c.z - pDoorZ);
-    if (distDoor < 3.0 || distDoor > 14.0) continue;
+  /** @type {{ x: number, y: number, z: number, yaw: number } | null} */
+  let bestStrictBox = null;
+  let bestStrictScore = -Infinity;
+  /** @type {{ x: number, y: number, z: number, yaw: number } | null} */
+  let bestClearBox = null;
+  let bestClearScore = -Infinity;
+  /** @type {{ x: number, y: number, z: number, yaw: number } | null} */
+  let bestFallbackBox = null;
+  let bestFallbackScore = -Infinity;
+
+  const evalStrongboxCand = (cx, cz, preferInner) => {
+    const distDoor = Math.hypot(cx - pDoorX, cz - pDoorZ);
+    if (distDoor < 3.0 || distDoor > 14.0) return;
     // Lateral distance from doorway center line so the chest never blocks entering
-    const relX = c.x - pDoorX;
-    const relZ = c.z - pDoorZ;
-    const nLen = Math.hypot(pDoorNx, pDoorNz) || 1;
-    const ux = pDoorNx / nLen;
-    const uz = pDoorNz / nLen;
-    const fwd = relX * ux + relZ * uz;
-    const side = Math.abs(relX * -uz + relZ * ux);
-    if (fwd > 0 && fwd < 4.5 && side < 1.8) continue;
-    // Prefer close to primary door (4..8m) and near wall/courtyard
-    const score = 20 - Math.abs(distDoor - 5.5) + (c.preferInner ? 4 : 0);
-    if (score > bestBoxScore) {
-      bestBoxScore = score;
-      strongboxSpot = {
-        x: +c.x.toFixed(2),
-        y: 0,
-        z: +c.z.toFixed(2),
-        yaw: Math.atan2(c.x - pDoorX, c.z - pDoorZ),
-      };
+    const relX = cx - pDoorX;
+    const relZ = cz - pDoorZ;
+    const fwd = relX * pDoorUx + relZ * pDoorUz;
+    const side = Math.abs(relX * -pDoorUz + relZ * pDoorUx);
+    if (fwd > 0 && fwd < 4.5 && side < 1.8) return;
+    const wallD2 = minChestWallDistSq(cx, cz);
+    const sd = solidDistAt(cx, cz);
+    const baseScore = 20 - Math.abs(distDoor - 5.5) + (preferInner ? 4 : 0);
+    const spot = {
+      x: +cx.toFixed(2),
+      y: 0,
+      z: +cz.toFixed(2),
+      yaw: Math.atan2(cx - pDoorX, cz - pDoorZ),
+    };
+    if (wallD2 >= STRONGBOX_WALL_CLEAR_SQ && sd >= 2) {
+      if (baseScore > bestStrictScore) {
+        bestStrictScore = baseScore;
+        bestStrictBox = spot;
+      }
+    } else if (wallD2 >= STRONGBOX_WALL_CLEAR_SQ) {
+      if (baseScore > bestClearScore) {
+        bestClearScore = baseScore;
+        bestClearBox = spot;
+      }
+    } else {
+      const fbScore = baseScore + Math.min(8, Math.sqrt(wallD2) * 8) + (sd >= 2 ? 2 : 0);
+      if (fbScore > bestFallbackScore) {
+        bestFallbackScore = fbScore;
+        bestFallbackBox = spot;
+      }
+    }
+  };
+
+  for (const c of candidates) {
+    evalStrongboxCand(c.x, c.z, c.preferInner);
+  }
+  // If 2m-strided candidates missed a >=0.85m / solidDist>=2 pocket near the primary door, scan 1m grid cells
+  if (!bestStrictBox) {
+    const minIx = Math.max(1, Math.floor(pDoorX - 14 - gx0));
+    const maxIx = Math.min(gw - 2, Math.ceil(pDoorX + 14 - gx0));
+    const minIz = Math.max(1, Math.floor(pDoorZ - 14 - gz0));
+    const maxIz = Math.min(gh - 2, Math.ceil(pDoorZ + 14 - gz0));
+    for (let iz = minIz; iz <= maxIz; iz++) {
+      const rowOff = iz * gw;
+      const cz = gz0 + iz + 0.5;
+      for (let ix = minIx; ix <= maxIx; ix++) {
+        const idx = rowOff + ix;
+        if (!visited[idx] || solidDist[idx] < 2) continue;
+        const cx = gx0 + ix + 0.5;
+        const insideBox = cx >= minX - 1 && cx <= maxX + 1 && cz >= minZ - 1 && cz <= maxZ + 1;
+        evalStrongboxCand(cx, cz, insideBox);
+      }
     }
   }
+  if (bestStrictBox) strongboxSpot = bestStrictBox;
+  else if (bestClearBox) strongboxSpot = bestClearBox;
+  else if (bestFallbackBox) strongboxSpot = bestFallbackBox;
+
   if (!isCellReachable(strongboxSpot.x, strongboxSpot.z) && groundSpots.length > 0) {
     const fb = groundSpots[0];
     strongboxSpot = { x: fb.x, y: 0, z: fb.z, yaw: fb.yaw };
@@ -632,20 +728,69 @@ export function extractFrontierSpawnLayout(blockKey, placedModels, doors = [], l
     for (let i = 0; i < elevatedTris.length; i++) {
       const tr = elevatedTris[i];
       if (tr.y1 < yLo || tr.y0 > yHi) continue;
-      if (px < tr.x0 - 0.25 || px > tr.x1 + 0.25 || pz < tr.z0 - 0.25 || pz > tr.z1 + 0.25) continue;
+      if (px < tr.x0 - PERCH_WALL_CLEAR_M || px > tr.x1 + PERCH_WALL_CLEAR_M || pz < tr.z0 - PERCH_WALL_CLEAR_M || pz > tr.z1 + PERCH_WALL_CLEAR_M) continue;
       const sy = sampleTriYAtXZ(px, pz, tr.ax, tr.ay, tr.az, tr.bx, tr.by, tr.bz, tr.cx, tr.cy, tr.cz);
       if (Number.isFinite(sy) && sy >= yLo && sy <= yHi) return false;
-      // Also guard against thin vertical wall passing within 0.25m of perch center in torso range
+      // Guard against vertical walls within 0.50m of perch center so mob capsules (r=0.45m) never embed in masonry
       if (Math.abs(tr.ny) < 0.3) {
         const dSq = Math.min(
           distSqPointSeg2D(px, pz, tr.ax, tr.az, tr.bx, tr.bz),
           distSqPointSeg2D(px, pz, tr.bx, tr.bz, tr.cx, tr.cz),
           distSqPointSeg2D(px, pz, tr.cx, tr.cz, tr.ax, tr.az),
         );
-        if (dSq < 0.06) return false;
+        if (dSq < PERCH_WALL_CLEAR_SQ) return false;
       }
     }
     return true;
+  };
+
+  const hasOpenSightlines = (px, py, pz) => {
+    const ey = py + PERCH_EYE_OFFSET_M;
+    let clearRays = 0;
+    for (let k = 0; k < PERCH_RAY_DIRS.length; k++) {
+      const dx = PERCH_RAY_DIRS[k][0];
+      const dz = PERCH_RAY_DIRS[k][1];
+      let blockedRay = false;
+      for (let i = 0; i < elevatedTris.length; i++) {
+        const tr = elevatedTris[i];
+        if (tr.y1 < ey || tr.y0 > ey) continue;
+        if ((dx > 0 && tr.x1 < px) || (dx < 0 && tr.x0 > px) || (dz > 0 && tr.z1 < pz) || (dz < 0 && tr.z0 > pz)) continue;
+        const e1x = tr.bx - tr.ax;
+        const e1y = tr.by - tr.ay;
+        const e1z = tr.bz - tr.az;
+        const e2x = tr.cx - tr.ax;
+        const e2y = tr.cy - tr.ay;
+        const e2z = tr.cz - tr.az;
+        const hx = -dz * e2y;
+        const hy = dz * e2x - dx * e2z;
+        const hz = dx * e2y;
+        const det = e1x * hx + e1y * hy + e1z * hz;
+        if (Math.abs(det) < 1e-7) continue;
+        const inv = 1 / det;
+        const sx = px - tr.ax;
+        const sy = ey - tr.ay;
+        const sz = pz - tr.az;
+        const u = inv * (sx * hx + sy * hy + sz * hz);
+        if (u < -1e-3 || u > 1 + 1e-3) continue;
+        const qx = sy * e1z - sz * e1y;
+        const qy = sz * e1x - sx * e1z;
+        const qz = sx * e1y - sy * e1x;
+        const v = inv * (dx * qx + dz * qz);
+        if (v < -1e-3 || u + v > 1 + 1e-3) continue;
+        const t = inv * (e2x * qx + e2y * qy + e2z * qz);
+        if (t > 0.015 && t <= PERCH_LOS_DIST_M) {
+          blockedRay = true;
+          break;
+        }
+      }
+      if (!blockedRay) {
+        clearRays++;
+        if (clearRays >= PERCH_MIN_CLEAR_RAYS) return true;
+      } else if (clearRays + (PERCH_RAY_DIRS.length - 1 - k) < PERCH_MIN_CLEAR_RAYS) {
+        return false;
+      }
+    }
+    return clearRays >= PERCH_MIN_CLEAR_RAYS;
   };
 
   /** @type {Array<{ x: number, y: number, z: number, score: number }>} */
@@ -667,6 +812,7 @@ export function extractFrontierSpawnLayout(blockKey, placedModels, doors = [], l
     if (supportCount < 3) continue;
 
     if (!hasClearHeadroom(cx, cy, cz)) continue;
+    if (!hasOpenSightlines(cx, cy, cz)) continue;
 
     // Tactical overlook score: good battlement height + perimeter visibility + door overlook
     const radial = Math.hypot(cx, cz);

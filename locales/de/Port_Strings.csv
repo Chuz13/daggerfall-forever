@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Leere Ruinen
 features.dffRoadsidePosts.populated,Bewohnt
 frontier.door.barred,Der schwere Riegel hält von innen fest.
 frontier.watch.wanted,Halt! Du wirst in dieser Provinz gesucht!
+frontier.role.watchman,Straßenwächter
+frontier.role.traveler,Wegstationsreisender
+frontier.role.ranger,Grenzwaldläufer
+frontier.role.pilgrim,Schreinpilger
+frontier.bark.watchman,"Bleibt auf der Straße, Reisender. Jenseits der Meilensteine streifen Räuber durch die Wildnis."
+frontier.bark.ranger,Tretet abseits des Pfades behutsam auf. Alte Ruinen schlafen nach der Dämmerung selten.
+frontier.bark.pilgrim,Mögen die Göttlichen über Eure Schritte auf diesen fernen Straßen wachen.
+frontier.door.cleared,Gesäubert
+frontier.strongbox.empty,Leer
+frontier.strongbox.alreadyLooted,Die Geldkassette ist leer.
+frontier.traveler.header,=== WEGSTATIONSREISENDER ===
+frontier.traveler.greet,"Seid gegrüßt, Reisender! Ruht Ihr Euch vor der nächsten Meile am Feuer aus? Ich habe übrige Vorräte zum Handeln."
+frontier.traveler.rumor1,Alte Festen und Magiertürme jenseits der Meilensteine haben Räuber und Schlimmeres angelockt. Achtet auf die Zinnen.
+frontier.traveler.rumor2,Karawanen halten sich heutzutage an die Steinstraßen; die tiefe Wildnis gehört Bestien und Gesetzlosen.
+frontier.traveler.rumor3,Haltet nahe verfallener Mauern Ausschau nach eisenbeschlagenen Kassetten — Plünderer bewachen ihr Versteck selten gut.
+frontier.traveler.rumor4,"Ein warmes Herdfeuer an einer Wegstation schlägt jedes Lager im Regen, wenn Euch die Dämmerung unterwegs überrascht."
+merchant.wayfaring.name,Fahrender Händler
+merchant.wayfaring.header,=== FAHRENDER HÄNDLER ===
+merchant.wayfaring.unavailable,Das Handelsfenster des Händlers ist nicht verfügbar.
+merchant.wayfaring.greet1,"Wohl begegnet auf der Straße, Reisender! Möchtet Ihr meine Waren ansehen?"
+merchant.wayfaring.greet2,"Reisevorräte, Tränke und Handelsgüter — alles zu fairen Preisen."
+merchant.wayfaring.optRumors,3. [Gerüchte] Nach Straßen und Gefahren fragen
+merchant.wayfaring.optLeave,"4. [Gehen] Lebt wohl, sichere Reise"
+merchant.wayfaring.rumor1,Banditen sind in letzter Zeit auf den Landstraßen dreister geworden. Haltet Eure Klinge locker.
+merchant.wayfaring.rumor2,"Man erzählt, dass uralte Ruinen in den Hügeln noch unberührte Schätze für Mutige bergen."
+merchant.wayfaring.rumor3,Stürme ziehen rasch von der Küste herauf. Sucht am besten vor Einbruch der Dunkelheit ein Gasthaus oder eine Wegstation auf.
+merchant.wayfaring.rumor4,Zwischen den großen Städten blüht der Handel — feiner Stahl und alchemistische Kräuter bringen gute Münze.
+merchant.wayfaring.noCoin,Der Händler hat nicht genug Münzen für all diese Waren.

@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Rovine deserte
 features.dffRoadsidePosts.populated,Popolati
 frontier.door.barred,Il pesante chiavistello resiste saldo dall'interno.
 frontier.watch.wanted,Alt! Sei ricercato in questa provincia!
+frontier.role.watchman,Sentinella di strada
+frontier.role.traveler,Viandante della posta
+frontier.role.ranger,Esploratore di frontiera
+frontier.role.pilgrim,Pellegrino del santuario
+frontier.bark.watchman,"Resta sulla strada, viandante. I briganti si aggirano nelle terre selvagge oltre le pietre miliari."
+frontier.bark.ranger,Procedi con passo lieve fuori dal sentiero. Le antiche rovine dormono di rado dopo il tramonto.
+frontier.bark.pilgrim,Possano i Divini vegliare sui tuoi passi lungo queste strade lontane.
+frontier.door.cleared,Ripulito
+frontier.strongbox.empty,Vuoto
+frontier.strongbox.alreadyLooted,La cassetta ferrata è vuota.
+frontier.traveler.header,=== VIANDANTE DELLA POSTA ===
+frontier.traveler.greet,"Salute, viandante! Riposi vicino al fuoco prima della prossima lega? Ho provviste in eccesso da scambiare."
+frontier.traveler.rumor1,Vecchie rocche e torri di maghi oltre le pietre miliari hanno attirato briganti e ben di peggio. Tieni d’occhio gli spalti.
+frontier.traveler.rumor2,Di questi tempi le carovane non lasciano le vie lastricate; le terre selvagge appartengono a belve e fuorilegge.
+frontier.traveler.rumor3,Cerca cassette rinforzate in ferro presso i muri in rovina: i predoni sorvegliano di rado il loro bottino a dovere.
+frontier.traveler.rumor4,Un focolare caldo a una stazione di posta batte accamparsi sotto la pioggia quando il crepuscolo ti sorprende per via.
+merchant.wayfaring.name,Mercante errante
+merchant.wayfaring.header,=== MERCANTE ERRANTE ===
+merchant.wayfaring.unavailable,L’interfaccia di scambio del mercante non è disponibile.
+merchant.wayfaring.greet1,"Ben incontrato sulla strada, viandante! Vuoi dare un’occhiata alla mia merce?"
+merchant.wayfaring.greet2,"Provviste da viaggio, pozioni e merci di scambio: tutto a prezzi onesti."
+merchant.wayfaring.optRumors,3. [Voci] Chiedi notizie di strade e pericoli
+merchant.wayfaring.optLeave,"4. [Congedati] Addio, buon viaggio"
+merchant.wayfaring.rumor1,I banditi si sono fatti più audaci sulle strade di campagna ultimamente. Tieni la lama pronta.
+merchant.wayfaring.rumor2,Sento dire che antiche rovine sulle colline custodiscano ancora tesori intatti per chi osa cercarli.
+merchant.wayfaring.rumor3,Le tempeste arrivano rapide dalla costa. Meglio trovare una locanda o una posta prima del buio.
+merchant.wayfaring.rumor4,Il commercio ferve tra le grandi città: buon acciaio ed erbe alchemiche fruttano buone monete.
+merchant.wayfaring.noCoin,Il mercante non ha abbastanza monete per tutta questa merce.

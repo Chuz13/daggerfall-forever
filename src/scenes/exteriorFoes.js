@@ -970,10 +970,16 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     if (_striker) f.ai.makeEnemyHostileToAttacker?.(_striker, playerFeet ?? null);   // wave 36: seeded with where the attack came from
     else f.ai.makeHostileToPlayer?.(undefined, null);   // B5: and no feet of a stranger's seed my foe
     if (!peer) resetAllyTeamOnPlayerAttack(f.ai, f.entity, f.mobileType);
-    if (!peer && f._frontierMeta?.crimeOnAssault && !f._frontierCrimeReported) {
-      f._frontierCrimeReported = true;
+    if (!peer && f._frontierMeta?.crimeOnAssault) {
+      if (f.entity) {
+        f.entity.team = 'CityWatch';
+        f.entity.mobileTeam = 'CityWatch';
+      }
+      if (!f._frontierCrimeReported) {
+        f._frontierCrimeReported = true;
+        onFrontierAssault?.(f, playerFeet ?? null);
+      }
       f.allied = false;
-      onFrontierAssault?.(f);
     }
   }
 

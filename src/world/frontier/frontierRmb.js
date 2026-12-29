@@ -476,11 +476,6 @@ export function buildFrontierRmbData(dfBlock, getCpuMesh, seed, descriptor) {
       nx /= nLen;
       ny /= nLen;
       nz /= nLen;
-      // Ensure horizontal door normal faces outward from stronghold center when ambiguous
-      if (Math.hypot(nx, nz) > 0.2 && cx * nx + cz * nz < -0.5) {
-        nx = -nx;
-        nz = -nz;
-      }
       const dx = Math.max(Math.abs(v2[0] - v0[0]), Math.abs(v1[0] - v0[0]), 0.8);
       const dy = Math.max(Math.abs(v2[1] - v0[1]), Math.abs(v1[1] - v0[1]), 1.6);
       const dz = Math.max(Math.abs(v2[2] - v0[2]), Math.abs(v1[2] - v0[2]), 0.8);

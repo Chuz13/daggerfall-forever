@@ -155,7 +155,7 @@ export function createPixelBuild(host) {
     livingKilled, livingPlaceOf, livingRate, livingSlay, livingTownAt, livingTripsOf, loadGroundSet, lookOfHome,
     lowPolyTrees, maps, modelFeetOf, onlineHomes, personTex, playerTravelPixel, portOnSea, renderer, restrideTerrain,
     seasons, siegeFieldsByTown, snowCover, snowfall, standPixelNpcs, standWodPile, strideFor, terrainGen, tileSide,
-    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodExpanded, wodExpandedMode, frontierMode = wodExpandedMode, roadsidePostsMode = 'populated', wodForgetPeerSites, wodOpened, wodPathsPoint,
+    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodForgetPeerSites, wodOpened, wodPathsPoint,
     worldHeight, lodStride,   // FLORA-GROUND, THE RINGS: the far ring's class (scenes/floraSeat.js warmFlora)
     provinceAt, arenaRoadsStale, _arenaRoadsStale, swap,   // IC-SWAP-BEHIND: a rebuild built behind its view (scenes/swapBehind.js); TESA: the province past the Bay, the Arena roads' stale law and its set
     townMeets   // ACROSS-EDGE: the towns its ground meets (scenes/townMeetsHost.js)
@@ -362,7 +362,13 @@ export function createPixelBuild(host) {
     }
     let frontierPicks = null;
     let frontierHeld = null;
-    if (frontierMode !== 'off' && !wodPicks?.length && !groundLocation) {
+    const activeFrontierMode = typeof host.frontierMode === 'function'
+      ? host.frontierMode()
+      : (host.frontierMode ?? (typeof host.wodExpandedMode === 'function' ? host.wodExpandedMode() : host.wodExpandedMode) ?? 'off');
+    const activeRoadsideMode = typeof host.roadsidePostsMode === 'function'
+      ? host.roadsidePostsMode()
+      : (host.roadsidePostsMode ?? 'populated');
+    if (activeFrontierMode !== 'off' && !wodPicks?.length && !groundLocation) {
       try {
         const fPicks = pickFrontierSite({
           mapPixelX: px,
@@ -372,8 +378,8 @@ export function createPixelBuild(host) {
           regionIndex: maps.getRegionIndexAt(px, py),
           climateIndex: maps.getClimateIndex(px, py),
         }, {
-          mode: frontierMode,
-          roadsideMode: roadsidePostsMode,
+          mode: activeFrontierMode,
+          roadsideMode: activeRoadsideMode,
           roads: terrainGen.roads(),
           provinceKey: provinceAt(px, py)?.key ?? null,
           riskTier: regionRiskTierOf(maps.getRegionIndexAt(px, py)),
@@ -411,7 +417,7 @@ export function createPixelBuild(host) {
     // ghost rows keep edge normals central differences either way.
     const stride = strideFor(px, py);
     const arenaRoadsAt = terrainGen.arenaRoadsEpoch;   // TESA4: the Arena roads' layer this job is built with
-    const { yardPaths, yardGround, samples, tilemap, positions, normals, bed: carved, tilemapBytes, avg, nature, withRoads, paths, landProps, wodAverages, frontierAverages, graht, beach, roadside, townGround, arenaRoads, bridges, meets } = await terrainGen.generate({
+    const { yardPaths, yardGround, samples, tilemap, positions, normals, bed: carved, tilemapBytes, avg, nature, withRoads, paths, landProps, wodAverages, frontierAverages, frontierRects, graht, beach, roadside, townGround, arenaRoads, bridges, meets } = await terrainGen.generate({
       px, py, stride, tilemap: seedTilemap, locationRect, hasLocation: !!groundLocation, climateType: climateBase,
       flattenAt: dfLocation?.capital?.flattenAt ?? null,   // TESA11: a capital over several pixels flattened to its centre's ground
       bed: waterOn,   // AUDIT WATER-NEXT P1: the bed under the water, carved on the worker with the grid
@@ -1257,7 +1263,16 @@ export function createPixelBuild(host) {
       for (let i = 0; i < frontierPicks.length; i++) {
         if (frontierHeld[i]) continue;
         if (!Number.isFinite(frontierAverages[i])) continue;
-        stood.push(frontierPicks[i]);
+        const fp = frontierPicks[i];
+        const r = frontierRects?.[i] ?? fp.rect;
+        const rectMoved = !!r && !!fp.rect && (r.x !== fp.rect.x || r.y !== fp.rect.y || r.width !== fp.rect.width || r.height !== fp.rect.height);
+        if (rectMoved && (fp.backend === 'rmb' || fp.backend === 'centerpiece')) {
+          if (boxNearGate(gateClear, px, py, r.x * 6.4, r.y * 6.4, (r.x + r.width) * 6.4, (r.y + r.height) * 6.4)) {
+            gateLedger.refused = true;
+            continue;
+          }
+        }
+        stood.push(rectMoved ? { ...fp, rect: r } : fp);
         stoodAverages.push(frontierAverages[i]);
       }
       if (stood.length && (stood[0].backend === 'rmb' || stood[0].backend === 'centerpiece')) {
@@ -2041,7 +2056,7 @@ export function createPixelBuild(host) {
     }) : null;
     if (siegeField) siegeFieldsByTown.set(dfLocation.mapTableData?.mapId, { key: pkey, px, py, field: siegeField });
     const snowSeen = snowRec?.done(models.length > 0 || dfLocation != null) ?? null;
-    const wodKept = adoptWodCarry(pkey, wodSpawners, privateersHold);
+    const wodKept = adoptWodCarry(pkey, wodSpawners, privateersHold, frontierSpawners);
     const wodLife = wodKept.life ?? {};   // L1-3: this terrain's identity - kept across a rebuild or a pool, new on a promote
     if (!wodKept.life) wodForgetPeerSites(pkey);   // AUDIT WOD7: a fresh promote's markers are its own again
     if (key === pkey && isEnhanced() && !midRingDisabled()) stampPixelFade(terrain, px, py, host.state.current, overworldTint(maps.getClimateIndex(px, py), host.woods.getHeightMapValue(px, py)), performance.now());   // MID-RING: the stream's new pixel eases out of the middle ring's tint

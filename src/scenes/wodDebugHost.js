@@ -12,7 +12,7 @@ import { redMountainLavaIn } from '../world/tamriel/redMountain.js';
 /**
  * Creates the runtime adapter consumed by `registerWodDebugRuntime`.
  * Fast path searches loaded pixels (±20 px local corridor preferred).
- * Fallback scans Chebyshev rings up to `±maxRadius` (default 40 px) using the
+ * Fallback scans Chebyshev rings up to `±maxRadius` (default 60 px) using the
  * real stock/expanded WoD pickers, teleports, verifies `wodPickInfo` stood,
  * and retries up to `maxTeleports` (default 5) if slope/water rejects a candidate.
  *
@@ -186,21 +186,27 @@ export function createWodDebugRuntime(deps) {
       const here = deps.playerTravelPixel();
       let best = null;
       let bestDist = Infinity;
+      let fallback = null;
+      let fallbackDist = Infinity;
       for (const p of deps.built().values()) {
         const w = siteInfoOf(p);
         const matches = matchesNeedle(w, needle) || matchesNeedle(p.frontierStronghold, needle);
         if (!matches) continue;
         const dx = p.px - here.x;
         const dy = p.py - here.y;
-        // Prefer nearest match within the ±20 px local travel corridor (40×40)
+        // Prefer nearest match within the ±20 px local travel corridor (40×40), else closest loaded match
         const d = Math.hypot(dx, dy);
-        if (Math.abs(dx) <= 20 && Math.abs(dy) <= 20 && d < bestDist) {
-          best = p;
-          bestDist = d;
-        } else if (!best) {
-          best = p;
+        if (Math.abs(dx) <= 20 && Math.abs(dy) <= 20) {
+          if (d < bestDist) {
+            best = p;
+            bestDist = d;
+          }
+        } else if (d < fallbackDist) {
+          fallback = p;
+          fallbackDist = d;
         }
       }
+      if (!best) best = fallback;
       if (best) {
         if ((best._stride ?? 1) > 1 && deps.tele2pixel) {
           const ok = await deps.tele2pixel(best.px, best.py);

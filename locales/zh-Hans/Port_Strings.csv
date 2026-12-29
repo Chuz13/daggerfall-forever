@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,空荡废墟
 features.dffRoadsidePosts.populated,有人驻守
 frontier.door.barred,沉重的门闩从里面牢牢顶住了门。
 frontier.watch.wanted,站住！你在此省正遭通缉！
+frontier.role.watchman,官道守望者
+frontier.role.traveler,驿站旅人
+frontier.role.ranger,边疆游侠
+frontier.role.pilgrim,圣祠朝圣者
+frontier.bark.watchman,沿着大路走，旅人。界碑之外的荒野里常有匪徒出没。
+frontier.bark.ranger,偏离小径时脚步放轻些。古老遗迹在暮色之后极少沉睡。
+frontier.bark.pilgrim,愿圣灵在这些遥远的道路上庇佑你的每一步。
+frontier.door.cleared,已肃清
+frontier.strongbox.empty,空的
+frontier.strongbox.alreadyLooted,这个铁匣是空的。
+frontier.traveler.header,=== 驿站旅人 ===
+frontier.traveler.greet,你好，旅人！赶下一程前在火堆旁歇歇脚？我还有些多余的补给可以交易。
+frontier.traveler.rumor1,界碑外的旧堡垒和法师塔招来了匪徒和更可怕的东西。留心城垛上方。
+frontier.traveler.rumor2,如今商队都紧贴石铺大道行走；荒野深处是野兽与亡命徒的地盘。
+frontier.traveler.rumor3,留意残墙附近的包铁箱匣——劫掠者很少会把藏匿点看守严实。
+frontier.traveler.rumor4,在路上撞见暮色降临时，驿站里温暖的炉火胜过在雨中扎营。
+merchant.wayfaring.name,行脚商人
+merchant.wayfaring.header,=== 行脚商人 ===
+merchant.wayfaring.unavailable,商人交易界面当前不可用。
+merchant.wayfaring.greet1,大路上幸会，旅人！要不要看看我的货物？
+merchant.wayfaring.greet2,行旅补给、药剂和商货——全都童叟无欺。
+merchant.wayfaring.optRumors,3. [传闻] 打听道路与险情
+merchant.wayfaring.optLeave,4. [离开] 告辞，一路平安
+merchant.wayfaring.rumor1,近来乡间大路上的强盗越发猖狂了。随时准备好拔剑。
+merchant.wayfaring.rumor2,听说丘陵间的古老遗迹里仍藏着无人触碰的宝藏，只等胆大之人去寻。
+merchant.wayfaring.rumor3,风暴从海岸席卷而来很快。天黑前最好找家旅店或驿站落脚。
+merchant.wayfaring.rumor4,各大城市间商贸兴旺——上好精钢和炼金草药都能卖出好价钱。
+merchant.wayfaring.noCoin,商人手上的金币不足以买下这些货物。

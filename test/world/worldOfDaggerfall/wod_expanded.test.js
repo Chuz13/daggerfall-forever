@@ -6,6 +6,7 @@ import path from 'node:path';
 
 import {
   buildExpandedPrefab,
+  expandedObjectHalfExtentM,
   expandedSiteFootprint,
   registerExpandedStockPrefabText,
   EXPANDED_STOCK_PREFABS,
@@ -46,7 +47,7 @@ import { isHearthFlat } from '../../../src/systems/survival/hearth.js';
 const HOSTILE_ARCHIVES = new Set(['479', '457', '478']);
 
 test('expanded stock pool has 17 prefabs and excludes 95-model BanditFort_03 and single-sided BanditCamp_07/08', () => {
-  const banned = new Set(['726', '62317', '62112', '41214', '42514', '41212', '450', '41005', '21107', '41325']);
+  const banned = new Set(['726', '62317', '62112', '41214', '42514', '41212', '450', '41005', '21107', '41325', '74224']);
   assert.equal(EXPANDED_STOCK_PREFABS.length, 17);
   assert.equal(EXPANDED_STOCK_PREFABS.includes('WOD_BanditFort_03'), false);
   assert.equal(EXPANDED_STOCK_PREFABS.includes('WOD_BanditCamp_07'), false);
@@ -62,8 +63,29 @@ test('expanded stock pool has 17 prefabs and excludes 95-model BanditFort_03 and
     assert.ok(hostile <= EXPANDED_MAX_HOSTILE_SPAWNERS, `${id} hostile=${hostile}`);
     for (const m of models) {
       assert.equal(banned.has(String(m.name)), false, `${id} emitted banned model ${m.name}`);
+      const mid = Number(m.name);
+      if (mid === 60610 || (mid >= 60711 && mid <= 60719)) {
+        assert.ok(m.pos.y >= -10, `${id} emitted subterranean boulder #${mid} at y=${m.pos.y}m`);
+      }
     }
   }
+  // WOD_BanditFort_01 must not emit orphaned elevated #6804 beams after #41409 drop
+  const fort01 = buildExpandedPrefab('WOD_BanditFort_01', 42);
+  assert.ok(fort01);
+  assert.equal(
+    fort01.obj.some((o) => o.type === 0 && String(o.name) === '6804' && o.pos.y > 2.5),
+    false,
+    'WOD_BanditFort_01 must not emit orphaned elevated #6804 beams (y > 2.5m)',
+  );
+  // Scaled giant boulder half-extents must exceed 12m (raised 36m cap)
+  assert.ok(
+    expandedObjectHalfExtentM({ type: 0, name: '60610', scale: { x: 8, y: 8, z: 8 } }) > 12,
+    'scaled giant 60610 boulder half-extent must exceed 12m',
+  );
+  assert.ok(
+    expandedObjectHalfExtentM({ type: 0, name: '60716', scale: { x: 20, y: 20, z: 20 } }) > 12,
+    'scaled giant 60716 boulder half-extent must exceed 12m',
+  );
 });
 
 test('all kit-bashed prefabs respect caps, silhouette separation, and safe hearth braziers', () => {

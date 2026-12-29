@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Ruines désertes
 features.dffRoadsidePosts.populated,Peuplés
 frontier.door.barred,Le lourd verrou tient bon de l'intérieur.
 frontier.watch.wanted,Halte ! Vous êtes recherché dans cette province !
+frontier.role.watchman,Veilleur des routes
+frontier.role.traveler,Voyageur du relais
+frontier.role.ranger,Rôdeur des marches
+frontier.role.pilgrim,Pèlerin du sanctuaire
+frontier.bark.watchman,"Restez sur la route, voyageur. Les brigands rôdent dans les terres sauvages au-delà des bornes."
+frontier.bark.ranger,Avancez d’un pas léger hors des sentiers. Les vieilles ruines dorment rarement après le crépuscule.
+frontier.bark.pilgrim,Que les Divins veillent sur vos pas le long de ces routes lointaines.
+frontier.door.cleared,Sécurisé
+frontier.strongbox.empty,Vide
+frontier.strongbox.alreadyLooted,Le coffret ferré est vide.
+frontier.traveler.header,=== VOYAGEUR DU RELAIS ===
+frontier.traveler.greet,"Salut, voyageur ! Un peu de repos près du feu avant la prochaine lieue ? J’ai quelques vivres en trop à troquer."
+frontier.traveler.rumor1,Les vieux donjons et tours de mages au-delà des bornes ont attiré des brigands et pire encore. Surveillez les parapets.
+frontier.traveler.rumor2,Les caravanes s’en tiennent aux routes pavées ces temps-ci ; les étendues profondes appartiennent aux bêtes et aux hors-la-loi.
+frontier.traveler.rumor3,Cherchez des coffrets cerclés de fer près des murs en ruine — les pillards gardent rarement bien leur magot.
+frontier.traveler.rumor4,Un âtre chaud dans un relais vaut bien mieux que de camper sous la pluie lorsque le crépuscule vous surprend sur la route.
+merchant.wayfaring.name,Marchand itinérant
+merchant.wayfaring.header,=== MARCHAND ITINÉRANT ===
+merchant.wayfaring.unavailable,L’interface d’échange du marchand n’est pas disponible.
+merchant.wayfaring.greet1,"Heureuse rencontre sur la route, voyageur ! Souhaitez-vous parcourir mes marchandises ?"
+merchant.wayfaring.greet2,"Provisions de route, potions et denrées marchandes — le tout à prix honnête."
+merchant.wayfaring.optRumors,3. [Rumeurs] S’enquérir des routes et des périls
+merchant.wayfaring.optLeave,"4. [Partir] Adieu, bonne route"
+merchant.wayfaring.rumor1,Les bandits se montrent plus hardis sur les chemins de campagne dernièrement. Gardez votre lame prête.
+merchant.wayfaring.rumor2,On raconte que d’anciennes ruines dans les collines recèlent encore des trésors intacts pour les plus braves.
+merchant.wayfaring.rumor3,Les tempêtes déferlent vite depuis la côte. Mieux vaut trouver une auberge ou un relais avant la nuit.
+merchant.wayfaring.rumor4,Le négoce est vif entre les grandes cités — le bel acier et les herbes d’alchimie se vendent à bon prix.
+merchant.wayfaring.noCoin,Le marchand n’a pas assez de pièces pour toute cette marchandise.

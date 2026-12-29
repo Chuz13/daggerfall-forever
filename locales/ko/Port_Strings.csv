@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,빈 폐허
 features.dffRoadsidePosts.populated,주둔 중
 frontier.door.barred,육중한 빗장이 안에서 단단히 걸려 있습니다.
 frontier.watch.wanted,멈춰라! 너는 이 지역의 수배자다!
+frontier.role.watchman,가도 파수꾼
+frontier.role.traveler,역참 여행자
+frontier.role.ranger,변경 순찰자
+frontier.role.pilgrim,성소 순례자
+frontier.bark.watchman,"길에서 벗어나지 마시오, 여행자. 이정표 너머 황야에는 산적들이 어슬렁거린다오."
+frontier.bark.ranger,오솔길을 벗어나면 발걸음을 조심하시오. 오래된 폐허는 해 질 녘이면 좀처럼 잠들지 않소.
+frontier.bark.pilgrim,이 먼 길 위에서도 성신들께서 그대의 발걸음을 굽어살피시기를.
+frontier.door.cleared,소탕 완료
+frontier.strongbox.empty,비어 있음
+frontier.strongbox.alreadyLooted,금고 상자가 비어 있다.
+frontier.traveler.header,=== 역참 여행자 ===
+frontier.traveler.greet,"반갑소, 여행자! 다음 구간을 가기 전에 모닥불 옆에서 쉬는 중인가? 거래할 여분의 보급품이 있소."
+frontier.traveler.rumor1,이정표 너머의 낡은 성채와 마법사의 탑에는 산적과 더 흉악한 것들이 꼬였다오. 성벽 위를 경계하시오.
+frontier.traveler.rumor2,요즘 상단은 돌길만 고집한다오. 깊은 황야는 야수와 무법자들의 차지지.
+frontier.traveler.rumor3,무너진 담벼락 근처에서 철제 금고 상자를 찾아보시오. 약탈자들은 장물을 제대로 지키지 않는 법이오.
+frontier.traveler.rumor4,길 위에서 해가 저물 때 빗속에 노숙하는 것보다 역참의 따뜻한 화덕이 훨씬 낫지.
+merchant.wayfaring.name,떠돌이 상인
+merchant.wayfaring.header,=== 떠돌이 상인 ===
+merchant.wayfaring.unavailable,상인 거래 창을 사용할 수 없습니다.
+merchant.wayfaring.greet1,"길 위에서 반가운 만남이군, 여행자! 내 물건 좀 구경해 보겠나?"
+merchant.wayfaring.greet2,"여정 보급품, 물약, 교역품까지 모두 정직한 값에 드리겠소."
+merchant.wayfaring.optRumors,3. [소문] 가도와 위험에 대해 묻는다
+merchant.wayfaring.optLeave,4. [떠나기] 작별 인사를 하고 안전한 여행을 빈다
+merchant.wayfaring.rumor1,요즘 시골 가도에서 산적들이 부쩍 대담해졌소. 검을 언제든 뽑을 수 있게 준비하시오.
+merchant.wayfaring.rumor2,언덕의 고대 폐허에는 용기 있는 자를 기다리는 손대지 않은 보물이 아직 남아 있다더군.
+merchant.wayfaring.rumor3,해안에서 폭풍이 순식간에 몰려온다오. 어두워지기 전에 여관이나 역참을 찾는 게 좋소.
+merchant.wayfaring.rumor4,대도시 사이의 교역이 활발하오. 질 좋은 강철과 연금술 약초는 꽤 좋은 값을 받는다오.
+merchant.wayfaring.noCoin,상인에게 그 물건을 모두 살 만큼의 금화가 부족하다.

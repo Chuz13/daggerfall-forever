@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Ruínas vazias
 features.dffRoadsidePosts.populated,Povoados
 frontier.door.barred,A pesada tranca resiste firme por dentro.
 frontier.watch.wanted,Alto! Você é procurado nesta província!
+frontier.role.watchman,Vigia de estrada
+frontier.role.traveler,Viajante de posto de parada
+frontier.role.ranger,Patrulheiro da fronteira
+frontier.role.pilgrim,Peregrino do santuário
+frontier.bark.watchman,"Mantenha-se na estrada, viajante. Salteadores rondam os ermos além dos marcos."
+frontier.bark.ranger,Pise com cautela fora da trilha. Ruínas antigas raramente dormem após o anoitecer.
+frontier.bark.pilgrim,Que os Divinos zelem por seus passos ao longo destas estradas distantes.
+frontier.door.cleared,Limpo
+frontier.strongbox.empty,Vazio
+frontier.strongbox.alreadyLooted,O cofre reforçado está vazio.
+frontier.traveler.header,=== VIAJANTE DE POSTO DE PARADA ===
+frontier.traveler.greet,"Salve, viajante! Descansando junto ao fogo antes da próxima légua? Tenho mantimentos de sobra para negociar."
+frontier.traveler.rumor1,Velhas fortalezas e torres de magos além dos marcos atraíram salteadores e coisa pior. Vigie os parapeitos.
+frontier.traveler.rumor2,As caravanas não saem das estradas de pedra ultimamente; os ermos profundos pertencem a feras e fora da lei.
+frontier.traveler.rumor3,Procure cofres ferrados perto de muros arruinados — saqueadores raramente vigiam bem o esconderijo.
+frontier.traveler.rumor4,Uma lareira quente num posto de parada é bem melhor que acampar na chuva quando o crepúsculo pega você na estrada.
+merchant.wayfaring.name,Mercador itinerante
+merchant.wayfaring.header,=== MERCADOR ITINERANTE ===
+merchant.wayfaring.unavailable,A interface de comércio do mercador não está disponível.
+merchant.wayfaring.greet1,"Bom encontro na estrada, viajante! Gostaria de ver minhas mercadorias?"
+merchant.wayfaring.greet2,"Suprimentos de viagem, poções e mercadorias — tudo a preços justos."
+merchant.wayfaring.optRumors,3. [Rumores] Perguntar sobre estradas e perigos
+merchant.wayfaring.optLeave,"4. [Sair] Adeus, boa viagem"
+merchant.wayfaring.rumor1,Os bandidos andam mais ousados pelas estradas rurais ultimamente. Mantenha a lâmina pronta.
+merchant.wayfaring.rumor2,Ouvi dizer que ruínas antigas nas colinas ainda guardam tesouros intactos para quem tiver coragem de procurar.
+merchant.wayfaring.rumor3,Tempestades chegam depressa da costa. Melhor achar uma taverna ou posto de parada antes de escurecer.
+merchant.wayfaring.rumor4,O comércio está agitado entre as grandes cidades — aço fino e ervas alquímicas rendem boas moedas.
+merchant.wayfaring.noCoin,O mercador não tem moedas suficientes para todas essas mercadorias.

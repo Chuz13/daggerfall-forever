@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Prázdné ruiny
 features.dffRoadsidePosts.populated,Obydlené
 frontier.door.barred,Těžká závora pevně drží zevnitř.
 frontier.watch.wanted,Stůj! V této provincii jsi hledaný!
+frontier.role.watchman,Cestní hlídač
+frontier.role.traveler,Poutník z přepřahací stanice
+frontier.role.ranger,Pohraniční stopař
+frontier.role.pilgrim,Poutník od svatyně
+frontier.bark.watchman,"Drž se cesty, poutníku. Za milníky se divočinou potulují lapkové."
+frontier.bark.ranger,Mimo stezku našlapuj zlehka. Staré rozvaliny po soumraku jen zřídka spí.
+frontier.bark.pilgrim,Nechť Bohové bdí nad tvými kroky po těchto dalekých cestách.
+frontier.door.cleared,Vyčištěno
+frontier.strongbox.empty,Prázdné
+frontier.strongbox.alreadyLooted,Pokladnice je prázdná.
+frontier.traveler.header,=== POUTNÍK Z PŘEPŘAHACÍ STANICE ===
+frontier.traveler.greet,"Buď zdráv, poutníku! Odpočíváš u ohně před další mílí? Mám zásoby navíc na směnu."
+frontier.traveler.rumor1,Staré tvrze a mágovy věže za milníky přitáhly lapky i horší havěť. Hlídej cimbuří.
+frontier.traveler.rumor2,Karavany se dnes drží kamenných silnic; hluboká divočina patří šelmám a psancům.
+frontier.traveler.rumor3,Hledej okované pokladnice u zbořených zdí — nájezdníci si svůj úkryt málokdy dobře hlídají.
+frontier.traveler.rumor4,"Teplý krb na cestní stanici je lepší než táboření v dešti, když tě na cestě zastihne soumrak."
+merchant.wayfaring.name,Potulný kupec
+merchant.wayfaring.header,=== POTULNÝ KUPEC ===
+merchant.wayfaring.unavailable,Obchodní rozhraní kupce není dostupné.
+merchant.wayfaring.greet1,"Šťastné setkání na cestě, poutníku! Nechceš si prohlédnout mé zboží?"
+merchant.wayfaring.greet2,"Cestovní zásoby, lektvary i obchodní zboží — vše za poctivé ceny."
+merchant.wayfaring.optRumors,3. [Zvěsti] Vyptat se na cesty a nebezpečí
+merchant.wayfaring.optLeave,"4. [Odejít] Sbohem, šťastnou cestu"
+merchant.wayfaring.rumor1,Bandité si v poslední době na venkovských cestách dovolují víc. Měj čepel připravenou.
+merchant.wayfaring.rumor2,"Slyšel jsem, že prastaré rozvaliny v kopcích stále skrývají nedotčené poklady pro odvážné hledače."
+merchant.wayfaring.rumor3,Bouře se od pobřeží ženou rychle. Nejlépe najdi hostinec nebo cestní stanici ještě před setměním.
+merchant.wayfaring.rumor4,Obchod mezi velkými městy jen kvete — jemná ocel a alchymistické byliny vynášejí pěkný peníz.
+merchant.wayfaring.noCoin,Kupec nemá dost mincí na všechno to zboží.

@@ -63,7 +63,7 @@ export const EXPANDED_STOCK_PREFABS = Object.freeze([
 
 const STOCK_MODEL_SWAP = Object.freeze({
   '62112': '43506', // 100% single-sided flat wall -> 12.8m solid ruined stone wall
-  '41214': '41241', // 100% open-back wagon -> closed-back supply wagon
+  '41214': '41834', // 48.5% unbacked open-back wagon -> 0%-unbacked solid supply crate stack
 });
 const STOCK_MODEL_DROP = Object.freeze(new Set([
   '42514', // 0-thickness 100% single-sided paper quad (WOD_Ruins_05)
@@ -72,6 +72,7 @@ const STOCK_MODEL_DROP = Object.freeze(new Set([
   '41325', // 66% single-sided prop (WOD_Ruins_03)
   '41227', // single-sided stone brick pillar (WOD_BanditFort_01)
   '41409', // single-sided vertical prop (WOD_BanditFort_01/02)
+  '74224', // 100% single-sided prop (WOD_BanditCamp_03)
   // Main-story / banned model IDs (mirrors FRONTIER_BLACKLIST_MODELS)
   '500', '457', '454', '455', '456', '452', '453',
   '730', '726', '727', '728', '729', '716',
@@ -242,6 +243,20 @@ const MODEL_HALF_EXTENT_M = Object.freeze({
   '41832': 1.0,
 });
 
+const BOULDER_60711_HALF_EXTENT_M = Object.freeze([
+  0.37, // 60711
+  0.34, // 60712
+  0.5, // 60713
+  0.69, // 60714
+  0.74, // 60715
+  0.97, // 60716
+  0.42, // 60717
+  0.82, // 60718
+  0.82, // 60719
+]);
+
+const BOULDER_MAX_HALF_EXTENT_M = 36;
+
 /** Conservative horizontal half-extent in metres for an expanded WoD prefab object. */
 export function expandedObjectHalfExtentM(o) {
   if (!o || o.type !== 0) return 1.0;
@@ -253,8 +268,10 @@ export function expandedObjectHalfExtentM(o) {
     return MODEL_HALF_EXTENT_M[key] * sMax;
   }
   const id = Number(key);
-  if (id === 60610) return Math.min(12, 2.8 * sMax);
-  if (id >= 60711 && id <= 60719) return Math.min(12, 1.5 * sMax);
+  if (id === 60610) return Math.min(BOULDER_MAX_HALF_EXTENT_M, 2.8 * sMax);
+  if (id >= 60711 && id <= 60719) {
+    return Math.min(BOULDER_MAX_HALF_EXTENT_M, Math.max(1.0, BOULDER_60711_HALF_EXTENT_M[id - 60711] * sMax));
+  }
   return Math.min(8, 2.0 * sMax);
 }
 
@@ -354,6 +371,7 @@ export function buildExpandedPrefab(id, seed = 0, { yawRad = 0, capHostileSpawne
   const cosY = Math.cos(yawRad);
   const sinY = Math.sin(yawRad);
 
+  const dropped41409 = !kit && (src.obj?.some((o) => o.type === 0 && String(o.name) === '41409') ?? false);
   const transformed = [];
   for (let i = 0; i < (src.obj?.length ?? 0); i++) {
     const o = src.obj[i];
@@ -363,6 +381,11 @@ export function buildExpandedPrefab(id, seed = 0, { yawRad = 0, capHostileSpawne
       const key = String(objName);
       if (!kit && Object.prototype.hasOwnProperty.call(STOCK_MODEL_SWAP, key)) objName = STOCK_MODEL_SWAP[key];
       else if (STOCK_MODEL_DROP.has(key)) continue;
+      // Strip floating #6804 beams orphaned when #41409 tower is dropped (e.g. WOD_BanditFort_01)
+      if (!kit && key === '6804' && (id === 'WOD_BanditFort_01' || dropped41409) && o.pos.y > 2.5) continue;
+      // Drop deeply buried subterranean boulders (e.g. WOD_BanditCamp_04 / WOD_Nature_01 at y=-27.4m)
+      const idNum = Number(objName);
+      if (!kit && (idNum === 60610 || (idNum >= 60711 && idNum <= 60719)) && o.pos.y < -10) continue;
     }
     let px = o.pos.x;
     let pz = o.pos.z;

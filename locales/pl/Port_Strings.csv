@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Puste ruiny
 features.dffRoadsidePosts.populated,Obsadzone
 frontier.door.barred,Ciężka zasuwa trzyma mocno od wewnątrz.
 frontier.watch.wanted,Stój! Jesteś poszukiwany w tej prowincji!
+frontier.role.watchman,Strażnik przydrożny
+frontier.role.traveler,Podróżnik ze stanicy
+frontier.role.ranger,Zwiadowca pogranicza
+frontier.role.pilgrim,Pielgrzym z kapliczki
+frontier.bark.watchman,"Trzymaj się traktu, podróżniku. Za kamieniami milowymi w dziczy grasują rozbójnicy."
+frontier.bark.ranger,Stąpaj ostrożnie poza szlakiem. Stare ruiny rzadko śpią po zmroku.
+frontier.bark.pilgrim,Niech Bóstwa czuwają nad twymi krokami na tych odległych traktach.
+frontier.door.cleared,Oczyszczono
+frontier.strongbox.empty,Puste
+frontier.strongbox.alreadyLooted,Okuta skrzynka jest pusta.
+frontier.traveler.header,=== PODRÓŻNIK ZE STANICY ===
+frontier.traveler.greet,"Witaj, podróżniku! Odpoczywasz przy ogniu przed kolejną milą? Mam zapasy na wymianę."
+frontier.traveler.rumor1,Stare warownie i wieże magów za kamieniami milowymi ściągnęły rozbójników i gorsze licho. Pilnuj blanków.
+frontier.traveler.rumor2,Karawany trzymają się dziś kamiennych traktów; głęboka dzicz należy do bestii i banitów.
+frontier.traveler.rumor3,Wypatruj okutych żelazem skrzynek przy zwalonych murach — łupieżcy rzadko dobrze pilnują swojego schowka.
+frontier.traveler.rumor4,"Ciepłe palenisko w stanicy bije na głowę nocleg w deszczu, gdy zmierzch zaskoczy cię w drodze."
+merchant.wayfaring.name,Wędrowny kupiec
+merchant.wayfaring.header,=== WĘDROWNY KUPIEC ===
+merchant.wayfaring.unavailable,Okno handlu kupca jest niedostępne.
+merchant.wayfaring.greet1,"Szczęśliwe spotkanie na trakcie, podróżniku! Zechcesz obejrzeć moje towary?"
+merchant.wayfaring.greet2,"Zapasy na drogę, mikstury i towary kupieckie — wszystko po uczciwej cenie."
+merchant.wayfaring.optRumors,3. [Plotki] Wypytaj o drogi i zagrożenia
+merchant.wayfaring.optLeave,"4. [Odejdź] Żegnaj, bezpiecznej podróży"
+merchant.wayfaring.rumor1,Bandyci stali się ostatnio śmielsi na wiejskich drogach. Miej ostrze w pogotowiu.
+merchant.wayfaring.rumor2,"Słyszałem, że pradawne ruiny na wzgórzach wciąż kryją nietknięte skarby dla odważnych poszukiwaczy."
+merchant.wayfaring.rumor3,Sztormy szybko nadciągają znad wybrzeża. Lepiej znaleźć gospodę lub stanicę przed zmrokiem.
+merchant.wayfaring.rumor4,Handel między wielkimi miastami kwitnie — dobra stal i zioła alchemiczne dają niezły zarobek.
+merchant.wayfaring.noCoin,Kupiec nie ma dość monet na wszystkie te towary.

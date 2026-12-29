@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Boş harabeler
 features.dffRoadsidePosts.populated,Yerleşimli
 frontier.door.barred,Ağır sürgü içeriden sıkıca tutuyor.
 frontier.watch.wanted,Dur! Bu eyalette aranıyorsun!
+frontier.role.watchman,Yol Gözcüsü
+frontier.role.traveler,Menzil Yolcusu
+frontier.role.ranger,Sınır Korucusu
+frontier.role.pilgrim,Tapınak Hacısı
+frontier.bark.watchman,"Yoldan ayrılma, yolcu. Kilometre taşlarının ötesindeki yaban diyarlarda eşkıyalar kol gezer."
+frontier.bark.ranger,Patikanın dışına çıkarken dikkatli bas. Eski harabeler alacakaranlıktan sonra nadiren uyur.
+frontier.bark.pilgrim,İlahlar bu uzak yollarda adımlarını korusun.
+frontier.door.cleared,Temizlendi
+frontier.strongbox.empty,Boş
+frontier.strongbox.alreadyLooted,Demir sandık boş.
+frontier.traveler.header,=== MENZİL YOLCUSU ===
+frontier.traveler.greet,"Selam olsun, yolcu! Bir sonraki fersahtan önce ateş başında mı dinleniyorsun? Takas edecek fazla erzağım var."
+frontier.traveler.rumor1,Taşların ötesindeki eski kaleler ve büyücü kuleleri eşkıyaları ve daha beterini çekti. Surlara dikkat et.
+frontier.traveler.rumor2,Kervanlar bugünlerde taş yollardan ayrılmıyor; derin yaban canavarlara ve kanun kaçaklarına ait.
+frontier.traveler.rumor3,Yıkık duvarların yakınında demir çemberli sandıklara bak — yağmacılar zulalarını nadiren iyi korur.
+frontier.traveler.rumor4,"Yolda alacakaranlığa yakalandığında menzildeki sıcak bir ocak, yağmur altında kamp kurmaktan iyidir."
+merchant.wayfaring.name,Gezgin Tüccar
+merchant.wayfaring.header,=== GEZGİN TÜCCAR ===
+merchant.wayfaring.unavailable,Tüccar ticaret arayüzü kullanılamıyor.
+merchant.wayfaring.greet1,"Yolda ne güzel bir karşılaşma, yolcu! Mallarıma göz atmak ister misin?"
+merchant.wayfaring.greet2,"Yol erzağı, iksirler ve ticaret malları — hepsi adil fiyata."
+merchant.wayfaring.optRumors,3. [Söylentiler] Yollar ve tehlikeler hakkında bilgi al
+merchant.wayfaring.optLeave,"4. [Ayrıl] Hoşça kal, iyi yolculuklar"
+merchant.wayfaring.rumor1,Haydutlar son zamanlarda kırsal yollarda daha cüretkâr oldu. Kılıcını hazır tut.
+merchant.wayfaring.rumor2,Tepelerdeki kadim harabelerin hâlâ aramaya cesaret edenler için dokunulmamış hazineler sakladığını duydum.
+merchant.wayfaring.rumor3,Kıyıdan fırtınalar hızla kopup geliyor. Karanlık çökmeden bir han ya da menzil bulsan iyi olur.
+merchant.wayfaring.rumor4,Büyük şehirler arasında ticaret canlı — kaliteli çelik ve simya otları iyi akçe ediyor.
+merchant.wayfaring.noCoin,Tüccarın tüm bu mallar için yeterli sikkesi yok.

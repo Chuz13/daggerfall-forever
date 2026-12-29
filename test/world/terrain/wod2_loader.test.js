@@ -387,7 +387,7 @@ test('WOD2: the tiles are the UNflattened ground\'s - on a shore, flattening fir
 
 test('WOD2: the streaming host wires the loader where DFU does - decision before the kernel, objects after, pixel-local, lights at every hour', () => {
   const w = hostText('src/scenes/world.js');
-  assert.match(w, /const wod = wodOn\(\) \? openWodWorld\(\{ online: params\.has\('online'\) \}\) : \(wodExpanded \? openExpandedWodStub\(\) : null\);/);
+  assert.match(w, /const wod = wodOn\(\) \? openWodWorld\(\{ online: params\.has\('online'\) \}\) : \(liveWodExpanded\(\) \? openExpandedWodStub\(\) : null\);/);
   assert.match(w, /wod\.noteRegion\(maps\.getRegionIndexAt\(here\.x, here\.y\)\);\s*await wod\.settle\(\);/);
   // PIN MOVED (FIELD BUGS 2026-10-18f WOD-SEA-TEST): the tile carries the pixel's own region for the sea arm, where it carried
   // GetMapPixelData's mapRegionIndex (the location's, -1 off one - under which the arm never fired)

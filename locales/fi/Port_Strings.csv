@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Tyhjät rauniot
 features.dffRoadsidePosts.populated,Asutut
 frontier.door.barred,Raskas salpa pitää lujasti sisäpuolelta.
 frontier.watch.wanted,Seis! Olet etsintäkuulutettu tässä maakunnassa!
+frontier.role.watchman,Maantien vartija
+frontier.role.traveler,Tieaseman matkalainen
+frontier.role.ranger,Rajaseudun samoilija
+frontier.role.pilgrim,Pyhäkön pyhiinvaeltaja
+frontier.bark.watchman,"Pysy tiellä, matkalainen. Rosvot vaanivat erämaassa virstanpylväiden tuolla puolen."
+frontier.bark.ranger,Astu kevyesti polun ulkopuolella. Vanhat rauniot nukkuvat harvoin hämärän jälkeen.
+frontier.bark.pilgrim,Varjelkoot Jumalat askeliasi näillä kaukaisilla teillä.
+frontier.door.cleared,Puhdistettu
+frontier.strongbox.empty,Tyhjä
+frontier.strongbox.alreadyLooted,Rautalipas on tyhjä.
+frontier.traveler.header,=== TIEASEMAN MATKALAINEN ===
+frontier.traveler.greet,"Terve, matkalainen! Lepäätkö tulen ääressä ennen seuraavaa peninkulmaa? Minulla on ylimääräisiä tarvikkeita kaupan."
+frontier.traveler.rumor1,Vanhat linnakkeet ja maagitornit virstanpylväiden takana ovat houkutelleet rosvoja ja pahempaakin. Pidä silmällä muurinharjoja.
+frontier.traveler.rumor2,Karavaanit pysyttelevät nykyään kiviteillä; syvä korpi kuuluu pedoille ja lainsuojattomille.
+frontier.traveler.rumor3,Etsi raudoitettuja lippaita raunioituneiden muurien läheltä — ryöstelijät vartioivat kätköjään harvoin hyvin.
+frontier.traveler.rumor4,"Lämmin tulisija tieasemalla voittaa sateessa leiriytymisen, kun hämärä yllättää sinut tien päällä."
+merchant.wayfaring.name,Kiertävä kauppias
+merchant.wayfaring.header,=== KIERTÄVÄ KAUPPIAS ===
+merchant.wayfaring.unavailable,Kauppiaan kaupankäyntinäkymä ei ole käytettävissä.
+merchant.wayfaring.greet1,"Hyvää tapaamista tiellä, matkalainen! Haluaisitko katsella tavaroitani?"
+merchant.wayfaring.greet2,"Matkatarvikkeita, rohdoksia ja kauppatavaraa — kaikki reiluun hintaan."
+merchant.wayfaring.optRumors,3. [Huhut] Tiedustele teistä ja vaaroista
+merchant.wayfaring.optLeave,"4. [Poistu] Hyvästi, turvallista matkaa"
+merchant.wayfaring.rumor1,Rosvot ovat käyneet röyhkeämmiksi maaseudun teillä viime aikoina. Pidä teräsi valmiina.
+merchant.wayfaring.rumor2,"Kuulin, että kukkuloiden muinaisissa raunioissa piilee yhä koskemattomia aarteita rohkeille etsijöille."
+merchant.wayfaring.rumor3,Myrskyt nousevat nopeasti rannikolta. Parasta löytää majatalo tai tieasema ennen pimeää.
+merchant.wayfaring.rumor4,Kauppa käy vilkkaana suurten kaupunkien välillä — hyvä teräs ja alkemian yrtit tuovat kelpo kolikon.
+merchant.wayfaring.noCoin,Kauppiaalla ei ole tarpeeksi kolikoita kaikkeen tuohon tavaraan.

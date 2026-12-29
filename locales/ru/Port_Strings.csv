@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Пустые руины
 features.dffRoadsidePosts.populated,Заселённые
 frontier.door.barred,Тяжёлый засов крепко держит дверь изнутри.
 frontier.watch.wanted,Стой! Ты в розыске в этой провинции!
+frontier.role.watchman,Дорожный страж
+frontier.role.traveler,Путник со станции
+frontier.role.ranger,Пограничный следопыт
+frontier.role.pilgrim,Паломник у святилища
+frontier.bark.watchman,"Держись дороги, путник. За верстовыми камнями в глуши рыщут разбойники."
+frontier.bark.ranger,Ступай осторожнее вдали от тропы. Старые руины редко спят после заката.
+frontier.bark.pilgrim,Да хранят Боги твои шаги на этих далёких дорогах.
+frontier.door.cleared,Зачищено
+frontier.strongbox.empty,Пусто
+frontier.strongbox.alreadyLooted,Окованный сундучок пуст.
+frontier.traveler.header,=== ПУТНИК СО СТАНЦИИ ===
+frontier.traveler.greet,"Приветствую, путник! Отдыхаешь у огня перед следующей лигой? У меня есть лишние припасы на обмен."
+frontier.traveler.rumor1,Старые крепости и башни магов за верстовыми камнями притягивают разбойников и тварей похуже. Поглядывай на зубцы стен.
+frontier.traveler.rumor2,Караваны нынче держатся каменных трактов; глубокая глушь принадлежит зверям и лихим людям.
+frontier.traveler.rumor3,Присматривайся к окованным железом сундучкам у руин — грабители редко толком охраняют свой тайник.
+frontier.traveler.rumor4,"Тёплый очаг на дорожной станции куда лучше ночлега под дождём, когда сумерки застают в пути."
+merchant.wayfaring.name,Странствующий торговец
+merchant.wayfaring.header,=== СТРАНСТВУЮЩИЙ ТОРГОВЕЦ ===
+merchant.wayfaring.unavailable,Окно торговли недоступно.
+merchant.wayfaring.greet1,"Удачная встреча на дороге, путник! Не желаешь взглянуть на мой товар?"
+merchant.wayfaring.greet2,"Дорожные припасы, зелья и товары — всё по честной цене."
+merchant.wayfaring.optRumors,3. [Слухи] Расспросить о дорогах и опасностях
+merchant.wayfaring.optLeave,"4. [Уйти] Прощай, доброго пути"
+merchant.wayfaring.rumor1,В последнее время разбойники осмелели на просёлочных дорогах. Держи клинок наготове.
+merchant.wayfaring.rumor2,"Слыхал я, древние руины в холмах всё ещё хранят нетронутые клады для тех, у кого хватит смелости искать."
+merchant.wayfaring.rumor3,Бури быстро накатывают с побережья. Лучше найти таверну или дорожную станцию до темноты.
+merchant.wayfaring.rumor4,Торговля между крупными городами кипит — хорошая сталь и алхимические травы в цене.
+merchant.wayfaring.noCoin,У торговца недостаточно монет за все эти товары.

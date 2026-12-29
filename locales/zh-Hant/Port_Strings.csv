@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,空蕩廢墟
 features.dffRoadsidePosts.populated,有人駐守
 frontier.door.barred,沉重的門閂從裡面牢牢頂住了門。
 frontier.watch.wanted,站住！你在此省正遭通緝！
+frontier.role.watchman,官道守望者
+frontier.role.traveler,驛站旅人
+frontier.role.ranger,邊疆遊俠
+frontier.role.pilgrim,聖祠朝聖者
+frontier.bark.watchman,沿著大路走，旅人。界碑之外的荒野裡常有匪徒出沒。
+frontier.bark.ranger,偏離小徑時腳步放輕些。古老遺跡在暮色之後極少沉睡。
+frontier.bark.pilgrim,願聖靈在這些遙遠的道路上庇佑你的每一步。
+frontier.door.cleared,已肅清
+frontier.strongbox.empty,空的
+frontier.strongbox.alreadyLooted,這個鐵匣是空的。
+frontier.traveler.header,=== 驛站旅人 ===
+frontier.traveler.greet,你好，旅人！趕下一程前在火堆旁歇歇腳？我還有些多餘的補給可以交易。
+frontier.traveler.rumor1,界碑外的舊堡壘和法師塔招來了匪徒與更可怕的東西。留心城垛上方。
+frontier.traveler.rumor2,如今商隊都緊貼石鋪大道行走；荒野深處是野獸與亡命徒的地盤。
+frontier.traveler.rumor3,留意殘牆附近的包鐵箱匣——劫掠者很少會把藏匿點看守嚴實。
+frontier.traveler.rumor4,在路上撞見暮色降臨時，驛站裡溫暖的爐火勝過在雨中紮營。
+merchant.wayfaring.name,行腳商人
+merchant.wayfaring.header,=== 行腳商人 ===
+merchant.wayfaring.unavailable,商人交易介面目前無法使用。
+merchant.wayfaring.greet1,大路上幸會，旅人！要不要看看我的貨物？
+merchant.wayfaring.greet2,行旅補給、藥劑與商貨——全都童叟無欺。
+merchant.wayfaring.optRumors,3. [傳聞] 打聽道路與險情
+merchant.wayfaring.optLeave,4. [離開] 告辭，一路平安
+merchant.wayfaring.rumor1,近來鄉間大路上的強盜越發猖狂了。隨時準備好拔劍。
+merchant.wayfaring.rumor2,聽說丘陵間的古老遺跡裡仍藏著無人觸碰的寶藏，只等膽大之人去尋。
+merchant.wayfaring.rumor3,風暴從海岸席捲而來很快。天黑前最好找家旅店或驛站落腳。
+merchant.wayfaring.rumor4,各大城市間商貿興旺——上好精鋼與煉金草藥都能賣出好價錢。
+merchant.wayfaring.noCoin,商人手上的金幣不足以買下這些貨物。

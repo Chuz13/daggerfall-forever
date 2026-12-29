@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Ruine pustii
 features.dffRoadsidePosts.populated,Populate
 frontier.door.barred,Zăvorul greu ține strâns dinăuntru.
 frontier.watch.wanted,Stai! Ești căutat în această provincie!
+frontier.role.watchman,Străjer de drum
+frontier.role.traveler,Călător de popas
+frontier.role.ranger,Cercetaș de hotar
+frontier.role.pilgrim,Pelerin al altarului
+frontier.bark.watchman,"Ține-te de drum, călătorule. Tâlharii pândesc în sălbăticie dincolo de borne."
+frontier.bark.ranger,Calcă ușor în afara cărării. Ruinele vechi dorm rareori după amurg.
+frontier.bark.pilgrim,Fie ca Divinitățile să-ți vegheze pașii pe aceste drumuri îndepărtate.
+frontier.door.cleared,Curățat
+frontier.strongbox.empty,Gol
+frontier.strongbox.alreadyLooted,Sipetul ferecat este gol.
+frontier.traveler.header,=== CĂLĂTOR DE POPAS ===
+frontier.traveler.greet,"Bine te-am găsit, călătorule! Te odihnești lângă foc înainte de următoarea leghe? Am provizii de prisos la schimb."
+frontier.traveler.rumor1,Cetățile vechi și turnurile de magi de dincolo de borne au atras tâlhari și lucruri mai rele. Fii cu ochii pe creneluri.
+frontier.traveler.rumor2,Caravanele nu se mai abat de la drumurile pietruite zilele astea; sălbăticia adâncă aparține fiarelor și nelegiuiților.
+frontier.traveler.rumor3,Caută sipete ferecate în fier lângă zidurile năruite — jefuitorii își păzesc rareori bine ascunzătoarea.
+frontier.traveler.rumor4,O vatră caldă la un popas întrece campatul în ploaie când te prinde amurgul pe drum.
+merchant.wayfaring.name,Negustor călător
+merchant.wayfaring.header,=== NEGUSTOR CĂLĂTOR ===
+merchant.wayfaring.unavailable,Interfața de negoț a negustorului nu este disponibilă.
+merchant.wayfaring.greet1,"Bună întâlnire pe drum, călătorule! Vrei să-mi vezi mărfurile?"
+merchant.wayfaring.greet2,"Provizii de drum, poțiuni și mărfuri de negoț — toate la preț cinstit."
+merchant.wayfaring.optRumors,3. [Zvonuri] Întreabă despre drumuri și primejdii
+merchant.wayfaring.optLeave,"4. [Pleacă] Rămas-bun, drum bun"
+merchant.wayfaring.rumor1,Bandiții au prins mai mult curaj pe drumurile de țară în ultima vreme. Ține-ți lama pregătită.
+merchant.wayfaring.rumor2,Am auzit că ruinele străvechi din dealuri încă păstrează comori neatinse pentru cei destul de viteji să caute.
+merchant.wayfaring.rumor3,Furtunile vin repede dinspre coastă. Cel mai bine găsești un han sau un popas înainte de lăsarea întunericului.
+merchant.wayfaring.rumor4,Negoțul e vioi între marile orașe — oțelul bun și ierburile alchimice aduc bani frumoși.
+merchant.wayfaring.noCoin,Negustorul nu are destule monede pentru toate acele mărfuri.

@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Empty Ruins
 features.dffRoadsidePosts.populated,Populated
 frontier.door.barred,The heavy bolt holds fast from within.
 frontier.watch.wanted,Halt! You are wanted in this province!
+frontier.role.watchman,Roadside Watchman
+frontier.role.traveler,Waystation Traveler
+frontier.role.ranger,Frontier Ranger
+frontier.role.pilgrim,Shrine Pilgrim
+frontier.bark.watchman,"Keep to the road, traveler. Brigands prowl the wilds beyond the milestones."
+frontier.bark.ranger,Tread lightly off the trail. Old ruins rarely sleep after dusk.
+frontier.bark.pilgrim,May the Divines watch over your steps along these distant roads.
+frontier.door.cleared,Cleared
+frontier.strongbox.empty,Empty
+frontier.strongbox.alreadyLooted,The strongbox is empty.
+frontier.traveler.header,=== WAYSTATION TRAVELER ===
+frontier.traveler.greet,"Hail, traveler! Resting by the fire before the next league? I have spare supplies to trade."
+frontier.traveler.rumor1,Old keeps and mage towers beyond the milestones have drawn brigands and worse. Watch the parapets.
+frontier.traveler.rumor2,Caravans stick to the stone roads these days; the deep wilds belong to beasts and outlaws.
+frontier.traveler.rumor3,Look for ironbound strongboxes near ruined walls—plunderers rarely guard their stash well.
+frontier.traveler.rumor4,A warm hearth at a waystation beats camping in the rain when dusk catches you on the road.
+merchant.wayfaring.name,Wayfaring Merchant
+merchant.wayfaring.header,=== WAYFARING MERCHANT ===
+merchant.wayfaring.unavailable,Merchant trade interface is not available.
+merchant.wayfaring.greet1,"Well met on the road, traveler! Care to browse my wares?"
+merchant.wayfaring.greet2,"Road supplies, potions, and trade goods—all fair prices."
+merchant.wayfaring.optRumors,3. [Rumors] Inquire about roads and perils
+merchant.wayfaring.optLeave,"4. [Leave] Farewell, safe travels"
+merchant.wayfaring.rumor1,Bandits have been bolder along the rural roads lately. Keep your blade loose.
+merchant.wayfaring.rumor2,I hear ancient ruins in the hills still hold untouched troves for those brave enough to look.
+merchant.wayfaring.rumor3,Storms roll in fast off the coast. Best find an inn or waystation before dark.
+merchant.wayfaring.rumor4,Trade is brisk between the major cities—fine steel and alchemical herbs fetch good coin.
+merchant.wayfaring.noCoin,The merchant does not have enough coin for all those goods.

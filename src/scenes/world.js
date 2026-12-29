@@ -1915,10 +1915,10 @@ export async function bootWorld(canvas, renderer, params, status) {
   // reads region 17's folder before anything streams. An online page
   // loads the room's list instead (worldOfDaggerfall.js says why). A
   // failure here costs the world its camps, never the stream.
-  const wodExpandedModeBoot = params.has('online') ? 'off' : wodExpandedMode();
-  const roadsidePostsBoot = params.has('online') ? 'off' : roadsidePostsMode();
-  const wodExpanded = wodExpandedModeBoot !== 'off';
-  const wod = wodOn() ? openWodWorld({ online: params.has('online') }) : (wodExpanded ? openExpandedWodStub() : null);
+  const liveWodExpandedMode = () => (params.has('online') ? 'off' : wodExpandedMode());
+  const liveRoadsidePostsMode = () => (params.has('online') ? 'off' : roadsidePostsMode());
+  const liveWodExpanded = () => liveWodExpandedMode() !== 'off';
+  const wod = wodOn() ? openWodWorld({ online: params.has('online') }) : (liveWodExpanded() ? openExpandedWodStub() : null);
   // FOREST1: REAL FORESTS (world/terrain/terrainNature.js layoutForests) - read
   // once, as the world mounts: every pixel of a world stands one forest,
   // and a flip of the row reaches the next world.
@@ -2583,6 +2583,7 @@ export async function bootWorld(canvas, renderer, params, status) {
    *  read before its line is a dead zone, whatever `?.` says). The pixels built before it stand their nodes when the
    *  state is first read. */
   let gatherHost = null;
+  let frontierHost = null;
   /** PROF2b (bible/06-Systems/Professions-Arc.md 38): THE DAY'S MOTHERLODES on this device (net/motherlodeBook.js) -
    *  today's three as the service said them, warned of in the chat ten minutes ahead (a Motherlode Sense's thirty), the
    *  relay's Watch receipts kept for a strike, and a change of standing handed to the gathering host to stand its pixel
@@ -4588,6 +4589,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   });
 
   function openTravelerMerchant(foe, defaultMode = 'Buy') {
+    const isPostTraveler = Boolean(foe?._frontierMeta?.isTraveler);
     const ensureShelf = () => {
       if (!foe._merchantShelf) {
         const reg = _musicLoc?.regionIndex ?? _questRegionIndex() ?? 0;
@@ -4606,7 +4608,9 @@ export async function bootWorld(canvas, renderer, params, status) {
         buildingType: 9, // General Store
         quality: 6, // Low-medium merchant quality
         roadDiscount: 0.40, // 40% discount: buys cheaply from player on the road
-        name: 'Wayfaring Merchant',
+        name: isPostTraveler
+          ? t('frontier.role.traveler', 'Waystation Traveler')
+          : t('merchant.wayfaring.name', 'Wayfaring Merchant'),
         buildingKey: null,
         regionIndex: _musicLoc?.regionIndex ?? _questRegionIndex() ?? 0,
         // Buys legal non-quest items accepted by a General Store
@@ -4627,7 +4631,7 @@ export async function bootWorld(canvas, renderer, params, status) {
           },
         }, tradeMode);
       } else {
-        townTalk.say('Merchant trade interface is not available.');
+        townTalk.say(t('merchant.wayfaring.unavailable', 'Merchant trade interface is not available.'));
       }
     };
 
@@ -4636,11 +4640,17 @@ export async function bootWorld(canvas, renderer, params, status) {
       return true;
     }
 
-    const lines = [
-      '=== WAYFARING MERCHANT ===',
-      '"Greetings, wanderer! The roads of the Iliac Bay are dangerous, but my wagon carries fine provisions, potions, and gear."',
-      '"Would you care to barter, or perhaps trade news of the road?"',
-    ];
+    const lines = isPostTraveler
+      ? [
+          t('frontier.traveler.header', '=== WAYSTATION TRAVELER ==='),
+          t('frontier.traveler.greet', '"Well met by the hearth! My pack is light, yet I carry rations, tonics, and gear for the road ahead."'),
+          t('merchant.wayfaring.greet2', '"Would you care to barter, or perhaps trade news of the road?"'),
+        ]
+      : [
+          t('merchant.wayfaring.header', '=== WAYFARING MERCHANT ==='),
+          t('merchant.wayfaring.greet1', '"Greetings, wanderer! The roads are dangerous, but my wagon carries fine provisions, potions, and gear."'),
+          t('merchant.wayfaring.greet2', '"Would you care to barter, or perhaps trade news of the road?"'),
+        ];
     const options = [
       {
         code: 'Digit1',
@@ -4654,20 +4664,27 @@ export async function bootWorld(canvas, renderer, params, status) {
       },
       {
         code: 'Digit3',
-        label: '3. [Rumors] Inquire about roads and perils',
+        label: `3. ${t('merchant.wayfaring.optRumors', '[Rumors] Inquire about roads and perils')}`,
         action: () => {
-          const rumors = [
-            '"Keep your eyes sharp for bandit camps near the foothills—they prey on lone travelers."',
-            '"The frontier checkpoints have doubled their tolls due to the ongoing regional crisis."',
-            '"Many wanderers speak of dark cultists and ancient tombs stirring in the wilderness."',
-            '"If you are bound for Wayrest, keep to the paved highways and avoid the marsh tracks."',
-          ];
+          const rumors = isPostTraveler
+            ? [
+                t('frontier.traveler.rumor1', '"Watch the ridges and hollows beyond the mileposts—bandits favor any stretch where the patrols grow thin."'),
+                t('frontier.traveler.rumor2', '"Word along the high roads says ancient keeps and crumbling ruins out in the frontier have drawn new garrisons."'),
+                t('frontier.traveler.rumor3', '"Merchants from distant provinces tell of restless tombs and strange shrines stirring off the beaten tracks."'),
+                t('frontier.traveler.rumor4', '"Keep your pack stocked with torches, bandages, and spare rations—settlements can lie far apart along the frontier."'),
+              ]
+            : [
+                t('merchant.wayfaring.rumor1', '"Keep your eyes sharp for bandit camps near the foothills—they prey on lone travelers."'),
+                t('merchant.wayfaring.rumor2', '"The frontier checkpoints have doubled their tolls due to the ongoing regional crisis."'),
+                t('merchant.wayfaring.rumor3', '"Many wanderers speak of dark cultists and ancient tombs stirring in the wilderness."'),
+                t('merchant.wayfaring.rumor4', '"If you are traveling far, keep to the paved highways and avoid the wild tracks after dark."'),
+              ];
           townTalk.say(rumors[Math.floor(Math.random() * rumors.length)], 6);
         },
       },
       {
         code: 'Digit4',
-        label: '4. [Leave] Farewell, safe travels',
+        label: `4. ${t('merchant.wayfaring.optLeave', '[Leave] Farewell, safe travels')}`,
         action: () => {},
       },
     ];
@@ -5606,7 +5623,9 @@ export async function bootWorld(canvas, renderer, params, status) {
   function carryWodSite(p, key, { hold = null, piles = [] } = {}) {
     const spawners = new Map();
     for (const w of p.wodSpawners ?? []) { const k = w.centre.join(','); if (!spawners.has(k)) spawners.set(k, []); spawners.get(k).push({ spawner: w.spawner, flat: w.flat ?? null }); }
-    wodCarry.set(key, { spawners, hold, piles, life: p.wodLife });
+    const frontierSpawners = new Map();
+    for (const w of p.frontierSpawners ?? []) { const k = w.centre.join(','); if (!frontierSpawners.has(k)) frontierSpawners.set(k, []); frontierSpawners.get(k).push({ spawner: w.spawner, flat: w.flat ?? null }); }
+    wodCarry.set(key, { spawners, frontierSpawners, hold, piles, life: p.wodLife });
   }
   /** m1/L1-3: a WoD pile, pixel-local, stood on its pixel's live build - or kept by its carry while the terrain is
    *  pooled or rebuilding; a terrain that is gone takes it with it. */
@@ -5621,12 +5640,19 @@ export async function bootWorld(canvas, renderer, params, status) {
     if (c?.life === life) c.piles.push(pile);
   }
   /** m4: the carry, adopted into a build about to publish - markers by where they stand, the Hold, the piles. */
-  function adoptWodCarry(key, wodSpawners, privateersHold) {
+  function adoptWodCarry(key, wodSpawners, privateersHold, frontierSpawners = null) {
     const carried = wodCarry.get(key) ?? null;
     wodCarry.delete(key);
     if (!carried) return {};
     for (const w of wodSpawners ?? []) {
       const kept = carried.spawners.get(w.centre.join(','))?.shift();   // WOD5: the marker, and the captive it stood
+      if (!kept) continue;
+      w.spawner = kept.spawner;
+      w.flat = kept.flat;
+      w.restand = !!kept.flat;
+    }
+    for (const w of frontierSpawners ?? []) {
+      const kept = carried.frontierSpawners?.get(w.centre.join(','))?.shift();
       if (!kept) continue;
       w.spawner = kept.spawner;
       w.flat = kept.flat;
@@ -6977,7 +7003,12 @@ export async function bootWorld(canvas, renderer, params, status) {
     livingKilled, livingPlaceOf, livingRate, livingSlay, livingTownAt, livingTripsOf, loadGroundSet, lookOfHome,
     jungle, lowPolyTrees, maps, modelFeetOf, onlineHomes: activeHomes, personTex, playerTravelPixel, portOnSea, renderer, restrideTerrain,
     seasons, siegeFieldsByTown, snowCover, snowfall, standPixelNpcs, standWodPile, strideFor, terrainGen, tileSide,
-    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod, wodExpanded, wodExpandedMode: wodExpandedModeBoot, frontierMode: wodExpandedModeBoot, roadsidePostsMode: roadsidePostsBoot, wodForgetPeerSites, wodOpened, wodPathsPoint,
+    townEcon, townPlacesFor, townSeats, verges, waterOn, waterSheetOf, wod,
+    get wodExpanded() { return liveWodExpanded(); },
+    get wodExpandedMode() { return liveWodExpandedMode(); },
+    get frontierMode() { return liveWodExpandedMode(); },
+    get roadsidePostsMode() { return liveRoadsidePostsMode(); },
+    wodForgetPeerSites, wodOpened, wodPathsPoint,
     worldHeight, lodStride,   // FLORA-GROUND, THE RINGS: the far ring's class
     provinceAt, arenaRoadsStale, _arenaRoadsStale, swap,   // TESA: the province past the Bay, the Arena roads' stale law and its set; IC-SWAP-BEHIND: a rebuild built behind its view
     townMeets,   // ACROSS-EDGE: the towns its ground meets (scenes/townMeetsHost.js)
@@ -7195,7 +7226,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     // build after it adopts BEFORE it publishes - taken first; alone (`carryOnly`) where the view stands while its rebuild
     // builds behind it, and not again (`carried`) when that view goes at the swap. The rest of its carry (the rubble, the
     // pools - read after the publish) is taken at the teardown, as ever
-    if (!collectLoose && !carried && (p.wodSpawners || p.privateersHold)) carryWodSite(p, key, { hold: p.privateersHold?.state ?? null });   // WOD3/WOD4
+    if (!collectLoose && !carried && (p.wodSpawners || p.frontierSpawners || p.privateersHold)) carryWodSite(p, key, { hold: p.privateersHold?.state ?? null });   // WOD3/WOD4
     if (carryOnly) return;
     if (p.water) { renderer.destroyWaterSurface(p.water); p.water = null; }   // WATER-AUDIT: before the buffers it rides go
     renderer.destroyMesh(p.terrain);
@@ -7256,7 +7287,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     // ever. The teleport core tears down every built pixel through
     // this function, which is exactly ClearStreamingWorld's
     // CollectLooseObjects(true).
-    if (collectLoose) { cityGuards.collectPixel(key); exteriorFoes.collectPixel(key); }
+    if (collectLoose) { cityGuards.collectPixel(key); exteriorFoes.collectPixel(key); frontierHost?.collectPixel?.(key); }
     if (collectLoose && p.privateersHold) { p.privateersHold.state.gone = true; for (const f of p.privateersHold.state.foes) exteriorFoes.removeFoe(f); }   // WOD4: the Hold's foes go with the block
     built.delete(key); p.placeHold?.release();   // FIELD BUGS 2026-10-04d PLACE-LRU: LAST, after its own batches went - what it shared is kept a view's worth of pixels and then freed if no other place holds it (scenes/placeHolds.js)
   }
@@ -13458,6 +13489,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     (key) => (typeof key === 'string' && key.startsWith('droppedLoot:') ? (droppedLoot.contents?.(key) ?? null) : null),   // AUDIT-WH2 L2-F5: C1's guard - the CONTENTS ladder is handed every key the namer is
     (key) => exteriorFoes.hoverContents?.(key) ?? null,
     (key) => cityGuards.hoverContents?.(key) ?? null,
+    (key) => frontierHost?.hoverContents?.(key) ?? null,
     (key) => (typeof key === 'string' && key.startsWith(FISH_KEY_PREFIX) ? (dwFish?.fishFor(key)?.loot.items ?? null) : null),   // DW-E3: the fish's one item
   ]);
 
@@ -13567,14 +13599,14 @@ export async function bootWorld(canvas, renderer, params, status) {
   });
   // X-slice: the encounter-foe pool - S32's above-ground arms go
   // LIVE. Same damage door shape as the guards; no crime machinery.
-  let frontierHost = null;
+  const _onFrontierAssault = (f, playerFeet = null) => {
+    const reg = f?._frontierMeta?.px != null ? maps.getRegionIndexAt(f._frontierMeta.px, f._frontierMeta.py) : _questRegionIndex();
+    if (!playerEntity.crimeCommitted) setCrimeCommitted(playerEntity, CRIMES.Assault);
+    if (Number.isInteger(reg) && reg >= 0) lowerRepForCrime(playerEntity, reg, CRIMES.Assault);
+    frontierHost?.alertSite?.(f?._frontierMeta?.siteKey, { playerFeet });
+  };
   const exteriorFoes = createExteriorFoes({
-    onFrontierAssault: (f) => {
-      const reg = f._frontierMeta?.px != null ? maps.getRegionIndexAt(f._frontierMeta.px, f._frontierMeta.py) : _questRegionIndex();
-      if (!playerEntity.crimeCommitted) setCrimeCommitted(playerEntity, CRIMES.Assault);
-      if (Number.isInteger(reg) && reg >= 0) lowerRepForCrime(playerEntity, reg, CRIMES.Assault);
-      frontierHost?.alertSite?.(f._frontierMeta?.siteKey);
-    },
+    onFrontierAssault: _onFrontierAssault,
     onFrontierMurder: (f) => {
       const reg = f._frontierMeta?.px != null ? maps.getRegionIndexAt(f._frontierMeta.px, f._frontierMeta.py) : _questRegionIndex();
       setCrimeCommitted(playerEntity, CRIMES.Murder);
@@ -13660,6 +13692,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     openTravelerTalk: (foe) => openTravelerMerchant(foe),
     playerLevel: () => playerEntity?.level ?? 1,
     playerGender: () => playerEntity?.gender ?? 'male',
+    activeInteriorId: () => modes?.activeMiniDungeonId?.() ?? null,
   });
   direnniSiege = createDirenniSiegeController({
     playerEntity,
@@ -17893,6 +17926,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       // keeps the crime in DFU too.
       setCrimeCommitted(playerEntity, CRIMES.None);
       arrestFlow.crimeCleared();   // DISC28-B: a surrender box a guard raised as the journey committed asks about THIS crime - it goes with it
+      frontierHost?.onBountyCleared?.();
       townTalk.say(partyLanding.arrivalLine(pick, partyArrival, beside, `You arrive at ${getLocalizedLocationName(pick.mapId, pick.name)}.`));   // L10N3e: the place as shown, by its MapId - the pick keeps the canonical name the journey is keyed by
       if (warmAshesOn() && !interruptedEventType) warmAshesPostTravel();   // WA1: RaiseOnPostFastTravelEvent (:383) - Warm Ashes' CheckforEncounters arms its 0.05s coroutine
       if (csaRuntime) csaCall(() => csaRuntime.OnPostFastTravel());   // CSA-J (the audit): ComeSailAway.OnPostFastTravel, the same event's - ResetTimeScale(false)
@@ -19106,7 +19140,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       }
       setWorldTimeScale(1);
       travelAsked = 1;
-      const nearby = exteriorFoes.foes.filter((f) => f && !f.dead && Math.hypot(f.ai?.feet?.[0] - player.pos[0], f.ai?.feet?.[2] - player.pos[2]) <= 30);
+      const nearby = exteriorFoes.foes.filter((f) => f && !f.dead && foeHostile(f) && Math.hypot(f.ai?.feet?.[0] - player.pos[0], f.ai?.feet?.[2] - player.pos[2]) <= 30);
       if (nearby.length === 0) {
         const angles = [-0.5, 0, 0.5];
         const offsetAngle = angles[Math.floor(Math.random() * angles.length)];
@@ -31693,9 +31727,9 @@ export async function bootWorld(canvas, renderer, params, status) {
       if (Number.isFinite(yaw)) cam.yaw = yaw;
       cam.pos = player.eyeAt();
     },
-    wodExpanded: () => wodExpanded,
-    wodExpandedMode: () => wodExpandedModeBoot,
-    roadsidePostsMode: () => roadsidePostsBoot,
+    wodExpanded: () => liveWodExpanded(),
+    wodExpandedMode: () => liveWodExpandedMode(),
+    roadsidePostsMode: () => liveRoadsidePostsMode(),
     tele2pixel: async (px, py) => {
       hudFade.smashHUDToBlack();
       let ok = false;
@@ -32742,6 +32776,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     cultHost,
     roadShrinesHost,
     miniDungeonsHost,
+    frontierHost,
     uploadRecord,
     /** AUDIT 64 F11: the StaticBuildings of every built pixel, shifted
      *  through the LIVE floating-origin translation the street NPCs
@@ -33269,6 +33304,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     onBountyCleared: () => {
       if (!arrestFlow.inCourt()) arrestFlow.crimeCleared();
+      frontierHost?.onBountyCleared?.();
     },
     spawnCorpse: async (pos, mobType = null) => {
       const p = (pos && (pos[0] !== 0 || pos[2] !== 0)) ? pos : (walkMode && playerSpawned ? player.pos : cam.pos);
@@ -35623,7 +35659,7 @@ const _grassEyeScratch = new Float32Array(3);
     const members = [];
     const rite = riteHost?.siteNow() ?? null;   // AUDIT WB12d (C15): the breach's faithful are the rite's, mine or a peer's - never a "Mage pack"
     for (const f of exteriorFoes.foes) {
-      if (f.dead || !f.ai?.feet) continue;
+      if (f.dead || !f.ai?.feet || f.allied || !foeHostile(f)) continue;
       if (rite && f.site === rite) members.push({ camp: `rite:${rite}`, kind: 'rite', type: f.mobileType, feet: f.ai.feet });
       else if (f.puppet) { if (f._pupCamp) members.push({ camp: `${f.puppet}:${f._pupCamp.id}`, kind: f._pupCamp.kind, type: f.mobileType, feet: f.ai.feet }); }
       else if (f.campId != null) members.push({ camp: `me:${f.campId}`, kind: f.campKind ?? 'pack', type: f.mobileType, feet: f.ai.feet });
@@ -37445,6 +37481,7 @@ const _grassEyeScratch = new Float32Array(3);
               openFate: (rec) => openRevenantFate(rec),   // REVENANT-FATE: a beaten revenant's choice
               openLiving: (rec) => openLivingSiteActor(rec),
               openParley: (rec, ctx) => (frontierHost?.interactPeacefulFoe?.(rec, ctx) || openParleyActor(rec, { ...ctx, inDungeon: false, foes: exteriorFoes.foes })),
+              onFrontierAssault: _onFrontierAssault,
               playerFeet: walkMode ? player.pos : cam.pos,
               nothingText: () => townTalk.randomText(FOUND_NOTHING_VALUABLE_TEXT_ID) || 'You found nothing valuable.',
             });
@@ -37498,8 +37535,7 @@ const _grassEyeScratch = new Float32Array(3);
           // townTalk.tryActivate. The foe arm still measures against
           // everything, the townsfolk included.
           const _nonPersonRival = _race.nonPersonRival;
-          const _frontierPick = frontierHost?.pickInteractable?.(cam.pos, useFwd, RAY_DISTANCE, collider) ?? null;
-          const _rivalDist = _frontierPick ? Math.min(_race.rival, _frontierPick.distance) : _race.rival;
+          const _rivalDist = _race.rival;
           if (yards?.press(cam.pos, useFwd)) { /* HOME-YARD: the plaque's lit row on the piece under the crosshair */ }
           else if (_lockFoe) lockOn.toggle(_lockFoe);
           else if (_tapLockOnly) { /* TS1: the stick-half tap found no foe - it opens nothing */ }
@@ -37539,7 +37575,6 @@ const _grassEyeScratch = new Float32Array(3);
             else if (_race.horseCartWins) { hcc.activate(_hccPick.key, _hccPick.distance, (l) => townTalk.say(l), () => setMidScreenText(tooFarAwayText()), plaqueActionFor(_hccPick.key)); }
             else if (_race.boatWins) csaActivate(_csaBoatPick);   // CSA-D: Come Sail Away's seven activations - the helm, the board, the status (the rest are their slices')   // ACT-MENU: the verb the plaque lit, where it stands   // HCC: DeployedWagonActivator / FollowingWagonActivator / StationaryHorseActivator - the runtime's own reach test and refusals
             else if (_torchNearest) { if (_torchPick.distance > _torchPick.reach) setMidScreenText(tooFarAwayText()); else droppedTorches.activate(_torchPick.key, getInteractionMode()); }   // the mod's own activation, ahead of DFU's ladder
-            else if (_frontierPick && _frontierPick.distance < _race.rival) { if (_frontierPick.distance > _frontierPick.reach) setMidScreenText(tooFarAwayText()); else frontierHost.tryActivate(_frontierPick.key); }
             else {
             // AUDIT 65 MC-2: the corpse's own refusal
             // (PlayerActivate.cs:936-941) - the body reaches for the
@@ -38903,7 +38938,10 @@ const _grassEyeScratch = new Float32Array(3);
     const frameLocationRect = () => {   // PERF-V8
     {
       const _inRect = _musicInLocationRect();
-      if (_wasInLocationRect && !_inRect) clearCrimeOnLocationExit(playerEntity);
+      if (_wasInLocationRect && !_inRect) {
+        clearCrimeOnLocationExit(playerEntity);
+        frontierHost?.onBountyCleared?.();
+      }
       // AUDIT 26 F089: the SAME two events arm the graveyard ambient
       // layer - OnEnterLocationRect sets IsCemeteryNearby when the
       // location is a Graveyard and the player is outside (:518-529),
@@ -39747,8 +39785,7 @@ const _grassEyeScratch = new Float32Array(3);
             const _brokerT = sigilBroker ? sigilBroker.targets() : null;
             const _extLive = exteriorFoes.liveTargets();
             const _grdLive = cityGuards.liveTargets();
-            const _frontierHover = frontierHost?.pickInteractable?.(cam.pos, _hd, RAY_DISTANCE, _hc) ?? null;
-            const _baseHover = profHoverOver(modes.exteriorHoverPick(cam.pos, _hd, {
+            return profHoverOver(modes.exteriorHoverPick(cam.pos, _hd, {
               groundHit: _groundHover,
               corpse: (_cLoot.length || _fLoot.length) ? pickActivatableHit(cam.pos, _hd, _cLoot.length ? (_fLoot.length ? [..._cLoot, ..._fLoot] : _cLoot) : _fLoot, _hc) : null,
               pile: _dwLoot.length ? pickActivatableHit(cam.pos, _hd, _dwLoot, _hc) : null,
@@ -39769,7 +39806,6 @@ const _grassEyeScratch = new Float32Array(3);
               person: _hoverPersonPick(cam.pos, _hd),
               peer: _hoverPeerPick(cam.pos, _hd),   // PEER-PLAQUE1: another player, raced as the F key picks them
             }));
-            return _frontierHover && (!_baseHover || _frontierHover.distance < _baseHover.distance) ? _frontierHover : _baseHover;
           },
           name: (key) => modes.exteriorHoverName(key, { eye: cam.pos, dir: _hd, names: _hoverNamers, modNames: _hoverModNamers }),
           contents: _hoverContents,

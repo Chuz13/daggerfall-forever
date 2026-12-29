@@ -723,9 +723,128 @@ test('Frontier Wave 2+3 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement
     assert.ok((desc.width ?? 0) * 6.4 >= spanX, `${desc.id} width=${desc.width} tiles does not cover spanX=${spanX.toFixed(2)}m`);
     assert.ok((desc.height ?? 0) * 6.4 >= spanZ, `${desc.id} height=${desc.height} tiles does not cover spanZ=${spanZ.toFixed(2)}m`);
 
-    // Valid ground-level primary door (y < 3.5m)
+    // Valid ground-level primary door (y < 3.5m) + outward clearance at +2.4m (no wall-trap normal inversion)
     assert.ok(data.primaryDoor, `${desc.id} missing ground-level primary door`);
     assert.ok(data.primaryDoor.pos[1] < 3.5, `${desc.id} primaryDoor y=${data.primaryDoor.pos[1]} >= 3.5m`);
+
+    // Build transformed world triangles once per structure to verify door outward parity, strongbox wall clearance, and Layer 1 perches
+    const worldTris = [];
+    for (const m of data.models) {
+      const p = m.cpu.positions;
+      const ind = m.cpu.indices;
+      const M = m.matrix;
+      const vCount = (p.length / 3) | 0;
+      const wx = new Float32Array(vCount);
+      const wy = new Float32Array(vCount);
+      const wz = new Float32Array(vCount);
+      for (let v = 0; v < vCount; v++) {
+        const lx = p[v * 3], ly = p[v * 3 + 1], lz = p[v * 3 + 2];
+        wx[v] = M[0] * lx + M[4] * ly + M[8] * lz + M[12];
+        wy[v] = M[1] * lx + M[5] * ly + M[9] * lz + M[13];
+        wz[v] = M[2] * lx + M[6] * ly + M[10] * lz + M[14];
+      }
+      const triCount = (ind.length / 3) | 0;
+      for (let t = 0; t < triCount; t++) {
+        const i0 = ind[t * 3], i1 = ind[t * 3 + 1], i2 = ind[t * 3 + 2];
+        const ax = wx[i0], ay = wy[i0], az = wz[i0];
+        const bx = wx[i1], by = wy[i1], bz = wz[i1];
+        const cx = wx[i2], cy = wy[i2], cz = wz[i2];
+        const ux = bx - ax, uy = by - ay, uz = bz - az;
+        const vx = cx - ax, vy = cy - ay, vz = cz - az;
+        const nx = uy * vz - uz * vy, nyRaw = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+        const len = Math.hypot(nx, nyRaw, nz);
+        if (len < 1e-6) continue;
+        worldTris.push({
+          ax, ay, az, bx, by, bz, cx, cy, cz,
+          x0: Math.min(ax, bx, cx), x1: Math.max(ax, bx, cx),
+          y0: Math.min(ay, by, cy), y1: Math.max(ay, by, cy),
+          z0: Math.min(az, bz, cz), z1: Math.max(az, bz, cz),
+          ny: nyRaw / len,
+        });
+      }
+    }
+
+    const rayHitTri = (ox, oy, oz, dx, dz, tr, maxT) => {
+      if (tr.y1 < oy || tr.y0 > oy) return -1;
+      const e1x = tr.bx - tr.ax, e1y = tr.by - tr.ay, e1z = tr.bz - tr.az;
+      const e2x = tr.cx - tr.ax, e2y = tr.cy - tr.ay, e2z = tr.cz - tr.az;
+      const hx = -dz * e2y, hy = dz * e2x - dx * e2z, hz = dx * e2y;
+      const det = e1x * hx + e1y * hy + e1z * hz;
+      if (Math.abs(det) < 1e-7) return -1;
+      const inv = 1 / det;
+      const sx = ox - tr.ax, sy = oy - tr.ay, sz = oz - tr.az;
+      const u = inv * (sx * hx + sy * hy + sz * hz);
+      if (u < -1e-3 || u > 1 + 1e-3) return -1;
+      const qx = sy * e1z - sz * e1y, qy = sz * e1x - sx * e1z, qz = sx * e1y - sy * e1x;
+      const v = inv * (dx * qx + dz * qz);
+      if (v < -1e-3 || u + v > 1 + 1e-3) return -1;
+      const tHit = inv * (e2x * qx + e2y * qy + e2z * qz);
+      return tHit > 0.015 && tHit <= maxT ? tHit : -1;
+    };
+
+    const distSqSeg2D = (px, pz, ax, az, bx, bz) => {
+      const dx = bx - ax, dz = bz - az;
+      const l2 = dx * dx + dz * dz;
+      if (l2 < 1e-8) return (px - ax) * (px - ax) + (pz - az) * (pz - az);
+      let s = ((px - ax) * dx + (pz - az) * dz) / l2;
+      if (s < 0) s = 0;
+      else if (s > 1) s = 1;
+      const qx = ax + s * dx, qz = az + s * dz;
+      return (px - qx) * (px - qx) + (pz - qz) * (pz - qz);
+    };
+
+    const ptInTriXZ = (px, pz, tr) => {
+      const d1 = (px - tr.bx) * (tr.az - tr.bz) - (tr.ax - tr.bx) * (pz - tr.bz);
+      const d2 = (px - tr.cx) * (tr.bz - tr.cz) - (tr.bx - tr.cx) * (pz - tr.cz);
+      const d3 = (px - tr.ax) * (tr.cz - tr.az) - (tr.cx - tr.ax) * (pz - tr.az);
+      return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
+    };
+
+    // (a) Primary door outward-clear check: stepping +2.4m along primaryDoor.normal must not be trapped inside solid masonry (even ray-parity) or cross a wall right behind the door
+    {
+      const pd = data.primaryDoor;
+      const nLen = Math.hypot(pd.normal[0], pd.normal[2]) || 1;
+      const dnx = pd.normal[0] / nLen;
+      const dnz = pd.normal[2] / nLen;
+      const ex = pd.pos[0] + dnx * 2.4;
+      const ez = pd.pos[2] + dnz * 2.4;
+      const ey = Math.max(0.9, pd.pos[1]);
+      // Cast 3 slightly jittered horizontal rays to infinity; majority must have even intersection count (outside closed shell)
+      const probeDirs = [[0.9701425, 0.2425356], [-0.4472136, 0.8944272], [-0.624695, -0.7808688]];
+      let outsideVotes = 0;
+      for (const [rdx, rdz] of probeDirs) {
+        /** @type {number[]} */
+        const hits = [];
+        for (let i = 0; i < worldTris.length; i++) {
+          const th = rayHitTri(ex, ey, ez, rdx, rdz, worldTris[i], 200);
+          if (th > 0 && !hits.some((h) => Math.abs(h - th) < 0.03)) hits.push(th);
+        }
+        if ((hits.length & 1) === 0) outsideVotes++;
+      }
+      assert.ok(outsideVotes >= 2, `${desc.id} primaryDoor +2.4m exit (${ex.toFixed(2)},${ey.toFixed(2)},${ez.toFixed(2)}) is trapped inside masonry (outsideVotes=${outsideVotes}/3)`);
+    }
+
+    // (b) Strongbox wall clearance >= 0.85m across all 60/60 structures
+    {
+      const sb = data.layout.strongboxSpot;
+      assert.ok(sb, `${desc.id} missing strongboxSpot`);
+      let minWallD2 = Infinity;
+      for (let i = 0; i < worldTris.length; i++) {
+        const tr = worldTris[i];
+        if (tr.y1 < 0.15 || tr.y0 > 1.3) continue;
+        if (Math.abs(tr.ny) > 0.85 && tr.y1 < 0.45) continue;
+        if (sb.x < tr.x0 - 1.0 || sb.x > tr.x1 + 1.0 || sb.z < tr.z0 - 1.0 || sb.z > tr.z1 + 1.0) continue;
+        if (ptInTriXZ(sb.x, sb.z, tr)) { minWallD2 = 0; break; }
+        const d2 = Math.min(
+          distSqSeg2D(sb.x, sb.z, tr.ax, tr.az, tr.bx, tr.bz),
+          distSqSeg2D(sb.x, sb.z, tr.bx, tr.bz, tr.cx, tr.cz),
+          distSqSeg2D(sb.x, sb.z, tr.cx, tr.cz, tr.ax, tr.az),
+        );
+        if (d2 < minWallD2) minWallD2 = d2;
+      }
+      const minWallDist = Math.sqrt(minWallD2);
+      assert.ok(minWallDist >= 0.85 - 1e-6, `${desc.id} strongbox wall clearance=${minWallDist.toFixed(3)}m < 0.85m`);
+    }
 
     // Layer 0 ground BFS covers max Layer 0 garrison with finite coordinates
     const maxL0 = isCp ? 12 : desc.family === 'RUIN' ? 9 : 14;
@@ -737,12 +856,41 @@ test('Frontier Wave 2+3 Pre-Flight: ARENA2 full 3D integrity, 2-layer battlement
       assert.equal(Number.isFinite(spot.x) && Number.isFinite(spot.y) && Number.isFinite(spot.z), true);
     }
 
-    // Layer 1 battlement perches in [2.0, 13.0] on multi-elevation strongholds
+    // Layer 1 battlement perches in [2.0, 13.0] on multi-elevation strongholds + zero walled-pit traps & >= 0.50m masonry clearance
     if (multiElevExpected.has(desc.id)) {
       assert.ok(data.layout.perches.length > 0, `${desc.id} expected Layer 1 battlement perches`);
     }
+    const S2 = Math.SQRT1_2;
+    const perchDirs = [[1, 0], [S2, S2], [0, 1], [-S2, S2], [-1, 0], [-S2, -S2], [0, -1], [S2, -S2]];
     for (const perch of data.layout.perches) {
       assert.ok(perch.y >= 2.0 && perch.y <= 13.0, `${desc.id} perch y=${perch.y} outside [2.0, 13.0]`);
+      // (c1) Zero masonry embedding within 0.50m in torso band [perch.y + 0.3, perch.y + 2.0]
+      for (let i = 0; i < worldTris.length; i++) {
+        const tr = worldTris[i];
+        if (tr.y1 < perch.y + 0.3 || tr.y0 > perch.y + 2.0) continue;
+        if (Math.abs(tr.ny) >= 0.3) continue;
+        if (perch.x < tr.x0 - 0.5 || perch.x > tr.x1 + 0.5 || perch.z < tr.z0 - 0.5 || perch.z > tr.z1 + 0.5) continue;
+        const dSq = Math.min(
+          distSqSeg2D(perch.x, perch.z, tr.ax, tr.az, tr.bx, tr.bz),
+          distSqSeg2D(perch.x, perch.z, tr.bx, tr.bz, tr.cx, tr.cz),
+          distSqSeg2D(perch.x, perch.z, tr.cx, tr.cz, tr.ax, tr.az),
+        );
+        assert.ok(dSq >= 0.25 - 1e-6, `${desc.id} perch (${perch.x},${perch.y},${perch.z}) embedded ${Math.sqrt(dSq).toFixed(3)}m < 0.50m from wall`);
+      }
+      // (c2) Zero walled parapet pit traps: >= 2 of 8 eye-height (+1.4m) horizontal rays clear to 12.0m
+      const ey = perch.y + 1.4;
+      let clearRays = 0;
+      for (const [rdx, rdz] of perchDirs) {
+        let blockedRay = false;
+        for (let i = 0; i < worldTris.length; i++) {
+          if (rayHitTri(perch.x, ey, perch.z, rdx, rdz, worldTris[i], 12.0) > 0) {
+            blockedRay = true;
+            break;
+          }
+        }
+        if (!blockedRay) clearRays++;
+      }
+      assert.ok(clearRays >= 2, `${desc.id} perch (${perch.x},${perch.y},${perch.z}) trapped in parapet pit (clearRays=${clearRays}/8)`);
     }
 
     // Garrison invariants across 3 seeds: 0 melee/Commander on Layer 1; Commander strictly Layer 0 inner
@@ -1043,4 +1191,265 @@ test('Frontier Roadside Post Wanted Alert: Watchman shares campId with Traveler 
 
   const picked = getTargets(watch, [trav], [266, 10, 268], { infighting: true });
   assert.equal(picked.target, PLAYER_TARGET, 'alerted Watchman must target player, never post Traveler');
+});
+
+test('Frontier Bug-Hunt Regressions: Sumurset MAGE affinity, frontierHost runtime contracts & worldModes/world.js structural parity', async () => {
+  // 1. frontierPicker.js: Sumurset receives MAGE_PROVINCES affinity (> Valenwood baseline)
+  ensureFrontierStrongholdsRegistered();
+  ensureFrontierCenterpiecesRegistered();
+  const countMageShare = (provinceKey) => {
+    let strongholds = 0;
+    let mages = 0;
+    for (let i = 0; i < 3000; i++) {
+      const px = 1100 + (i % 100);
+      const py = 700 + Math.floor(i / 100);
+      const tile = { mapPixelX: px, mapPixelY: py, hasLocation: false, worldHeight: 20, regionIndex: 66, climateIndex: 231 };
+      const picks = pickFrontierSite(tile, { mode: 'dense', roadsideMode: 'populated', roads: null, provinceKey, riskTier: 2 });
+      if (picks.length && (picks[0].backend === 'rmb' || picks[0].backend === 'centerpiece')) {
+        strongholds++;
+        if (picks[0].family === 'MAGE') mages++;
+      }
+    }
+    return { strongholds, mages, share: strongholds > 0 ? mages / strongholds : 0 };
+  };
+  const sumurset = countMageShare('Sumurset');
+  const valenwood = countMageShare('Valenwood');
+  assert.ok(sumurset.strongholds >= 100 && valenwood.strongholds >= 100, 'expected >= 100 stronghold samples per province');
+  assert.ok(
+    sumurset.share > valenwood.share * 1.5,
+    `Sumurset MAGE share (${(sumurset.share * 100).toFixed(1)}%) must significantly exceed Valenwood (${(valenwood.share * 100).toFixed(1)}%)`,
+  );
+
+  // 2. isFrontierTraveler rejects hostile travelers even when allied flag is stale
+  assert.equal(isFrontierTraveler({ dead: false, allied: true, ai: { isHostile: true }, _frontierMeta: { isTraveler: true } }), false);
+  assert.equal(isFrontierTraveler({ dead: false, allied: true, ai: { isHostile: false }, _frontierMeta: { isTraveler: true } }), true);
+
+  // 3. frontierHost runtime: restoreInteriorSite, onBountyCleared, interactPeacefulFoe barks+reach, hoverContents+empty cue, collectPixel, alertSite normalization+playerFeet
+  const sh = {
+    siteKey: '1240,840:CASTAA33',
+    px: 1240,
+    py: 840,
+    blockName: 'CASTAA33.RMB',
+    family: 'CAST',
+    name: 'Rampart Stronghold',
+    restyleSet: 24,
+    interiorType: 'cast_keep',
+    center: [300, 10, 300],
+    baseY: 10,
+    seed: 777,
+    climateBase: 231,
+    regionIndex: 62,
+    primaryDoor: {
+      pos: [300, 11.2, 316],
+      normal: [0, 0, 1],
+      yaw: 0,
+      aabb: { min: [299, 10, 315], max: [301, 13, 317] },
+    },
+    barredDoors: [],
+    strongbox: {
+      pos: [304, 10, 318],
+      yaw: 0,
+      lockValue: 16,
+      seed: 54321,
+      aabb: { min: [303.3, 10, 317.3], max: [304.7, 11.1, 318.7] },
+    },
+    garrison: [
+      { id: 'CASTAA33:L0:0', x: 300, y: 10, z: 314, yaw: 0, layer: 0, stage: 'outer', mobileType: 135, isCommander: false, role: 'patrol' },
+    ],
+  };
+
+  const postRect = { x: 40, y: 40, width: 4, height: 4 };
+  const built = new Map([
+    ['1240,840', {
+      px: 1240,
+      py: 840,
+      centerHeight: 10,
+      frontierSite: { key: '1240,840:DFF_WOD_Waystation_01', name: 'DFF_WOD_Waystation_01', rect: postRect },
+      frontierPopulation: [
+        { mobileType: 136, localX: 8, localY: 0, localZ: 8, yawRad: 0, gender: 'male', crimeOnAssault: true, wantedRangeM: 25, role: 'watchman', isTraveler: false },
+        { mobileType: 136, localX: 12, localY: 0, localZ: 8, yawRad: 0, gender: 'male', crimeOnAssault: true, wantedRangeM: 25, role: 'ranger', isTraveler: false },
+        { mobileType: 129, localX: 14, localY: 0, localZ: 8, yawRad: 0, gender: 'female', crimeOnAssault: true, wantedRangeM: 25, role: 'pilgrim', isTraveler: false },
+      ],
+      frontierStronghold: sh,
+    }],
+  ]);
+
+  const spawned = [];
+  const removed = [];
+  const said = [];
+  let pendingUnlock = null;
+  let lastLoot = null;
+  let wanted = false;
+  const attackerFeetLog = [];
+
+  const host = createFrontierHost({
+    built: () => built,
+    pixelTranslation: () => [0, 0, 0],
+    heightAt: () => 10,
+    isPlayerWantedInRegion: () => wanted,
+    say: (msg) => said.push(msg),
+    removeFoe: (f) => { f._gone = true; removed.push(f); },
+    unlockContainer: (req) => { pendingUnlock = req; },
+    openLootList: (items) => { lastLoot = items; },
+    spawnFoe: async (mobileType, pos, opts) => {
+      const f = {
+        mobileType,
+        dead: false,
+        allied: !!opts.allied,
+        entity: { team: opts.allied ? 'PlayerAlly' : 'Criminals', mobileTeam: opts.allied ? 'PlayerAlly' : 'Criminals' },
+        ai: {
+          feet: new Float32Array(pos),
+          isHostile: !opts.allied,
+          target: null,
+          detected: false,
+          inSight: false,
+          makeEnemyHostileToAttacker(attacker, feet) {
+            this.target = attacker;
+            if (attacker?.isPlayer) this.isHostile = true;
+            attackerFeetLog.push({ foe: f, feet });
+          },
+        },
+      };
+      spawned.push(f);
+      return f;
+    },
+  });
+
+  // Spawn peaceful post NPCs (Watchman, Ranger, Pilgrim) + stronghold outer garrison
+  const postCx = (postRect.x + postRect.width * 0.5) * 6.4;
+  const postCz = (postRect.y + postRect.height * 0.5) * 6.4;
+  host.tick([postCx, 10, postCz + 20], false);
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.equal(spawned.length, 4, 'expected 3 peaceful NPCs + 1 outer stronghold foe');
+  const [watchman, ranger, pilgrim, garrisonFoe] = spawned;
+
+  // interactPeacefulFoe emits localized barks & enforces reach
+  let midMsg = null;
+  said.length = 0;
+  assert.equal(host.interactPeacefulFoe(watchman, { distance: 25, midScreen: (m) => { midMsg = m; } }), true);
+  assert.ok(midMsg, 'out-of-reach peaceful NPC must notify midScreen');
+  assert.equal(said.length, 0, 'out-of-reach peaceful NPC must not emit bark');
+
+  assert.equal(host.interactPeacefulFoe(watchman, { distance: 2 }), true);
+  assert.equal(host.interactPeacefulFoe(ranger, { distance: 2 }), true);
+  assert.equal(host.interactPeacefulFoe(pilgrim, { distance: 2 }), true);
+  assert.equal(said.length, 3, 'Watchman, Ranger, and Pilgrim must each emit a bark');
+  assert.equal(new Set(said).size, 3, 'each roadside role must have a distinct bark');
+
+  // onBountyCleared calms wanted-alerted watchmen while keeping personally assaulted ones hostile
+  wanted = true;
+  host.tick([watchman.ai.feet[0] + 5, 10, watchman.ai.feet[2]], false);
+  assert.equal(watchman.allied, false);
+  assert.equal(ranger.allied, false);
+  assert.equal(pilgrim.allied, true, 'Pilgrim must stay peaceful on wanted alert');
+  // Simulate player personally assaulting the ranger
+  ranger._frontierCrimeReported = true;
+  wanted = false;
+  host.onBountyCleared();
+  assert.equal(watchman.allied, true, 'wanted-alerted Watchman must calm on bounty clear');
+  assert.equal(watchman.entity.team, 'PlayerAlly');
+  assert.equal(watchman.entity.mobileTeam, 'PlayerAlly');
+  assert.equal(watchman.ai.isHostile, false);
+  assert.equal(ranger.allied, false, 'personally assaulted Ranger must stay hostile on bounty clear');
+  assert.equal(ranger.ai.isHostile, true);
+
+  // alertSite normalizes team=mobileTeam='CityWatch' even on already-unallied members & forwards playerFeet
+  ranger.entity.team = 'Criminals';
+  ranger.entity.mobileTeam = 'Criminals';
+  attackerFeetLog.length = 0;
+  const assaultPos = new Float32Array([111, 12, 222]);
+  host.alertSite('1240,840:DFF_WOD_Waystation_01', { notifyWanted: false, playerFeet: assaultPos });
+  assert.equal(ranger.entity.team, 'CityWatch', 'already-unallied assaulted member team must normalize to CityWatch');
+  assert.equal(ranger.entity.mobileTeam, 'CityWatch', 'already-unallied assaulted member mobileTeam must normalize to CityWatch');
+  assert.equal(watchman.entity.team, 'CityWatch');
+  assert.equal(watchman.entity.mobileTeam, 'CityWatch');
+  const rangerLog = attackerFeetLog.find((e) => e.foe === ranger);
+  const watchLog = attackerFeetLog.find((e) => e.foe === watchman);
+  assert.deepEqual(rangerLog?.feet, [111, 12, 222], 'alertSite must forward playerFeet to already-unallied members');
+  assert.deepEqual(watchLog?.feet, [111, 12, 222], 'alertSite must forward playerFeet to newly alerted members');
+
+  // hoverContents(key) exposes items only when unlocked, and empty strongbox returns empty cue
+  const boxKey = 'frontierBox:1240,840:CASTAA33';
+  assert.equal(host.hoverContents(boxKey), null, 'hoverContents must be null before unlock');
+  assert.equal(host.tryActivate(boxKey), true);
+  assert.ok(pendingUnlock, 'locked strongbox must invoke unlockContainer');
+  assert.equal(host.hoverContents(boxKey), null, 'hoverContents must remain null while locked');
+  pendingUnlock.onUnlocked();
+  assert.ok(Array.isArray(lastLoot) && lastLoot.length > 0, 'unlocking strongbox must open canonical items');
+  assert.equal(host.hoverContents(boxKey), lastLoot, 'hoverContents must expose items once unlocked');
+  // Empty the strongbox and verify hover + re-click empty cues
+  lastLoot.length = 0;
+  const emptyHover = host.hoverName(boxKey);
+  assert.ok(emptyHover?.subs?.some((s) => /empty/i.test(s)), `empty strongbox hover must include Empty cue, got ${JSON.stringify(emptyHover)}`);
+  said.length = 0;
+  assert.equal(host.tryActivate(boxKey), true);
+  assert.ok(said.some((s) => /empty/i.test(s)), 're-activating empty strongbox must emit empty cue');
+
+  // restoreInteriorSite(md) reconstructs { site, blueprint } for frontier:* (both fallback & live)
+  const fallbackRestored = host.restoreInteriorSite({
+    instanceId: 'frontier:1300,900:MAGEAA00#0',
+    isFrontier: true,
+    siteKey: '1300,900:MAGEAA00#0',
+    seed: 901,
+    family: 'MAGE',
+    name: 'Arcane Spire',
+    restyleSet: 25,
+    interiorType: 'mage_spire',
+    px: 1300,
+    py: 900,
+    lx: 270,
+    ly: 12,
+    lz: 280,
+    yaw: 1.25,
+    exitWorldPos: [1000, 12, 2000],
+    cleared: true,
+  });
+  assert.ok(fallbackRestored?.site && fallbackRestored?.blueprint, 'restoreInteriorSite must synthesize { site, blueprint } when pixel unloaded');
+  assert.equal(fallbackRestored.site.isFrontier, true);
+  assert.equal(fallbackRestored.site.id, 'frontier:1300,900:MAGEAA00#0');
+  assert.deepEqual(fallbackRestored.site.exitWorldPos, [1000, 12, 2000]);
+  assert.equal(fallbackRestored.site.cleared, true);
+  assert.equal(fallbackRestored.site.foesAlive, 0);
+  assert.equal(validateMiniDungeonBlueprint(fallbackRestored.blueprint).ok, true);
+
+  const liveRestored = host.restoreInteriorSite({
+    instanceId: 'frontier:1240,840:CASTAA33',
+    isFrontier: true,
+    siteKey: '1240,840:CASTAA33',
+    px: 1240,
+    py: 840,
+  });
+  assert.ok(liveRestored?.site && liveRestored?.blueprint);
+  assert.equal(liveRestored.site.name, 'Rampart Stronghold');
+
+  // collectPixel(key) removes live foes & prunes pixel sets
+  removed.length = 0;
+  host.collectPixel('1240,840');
+  assert.equal(removed.includes(watchman), true, 'collectPixel must remove live peaceful watchman');
+  assert.equal(removed.includes(ranger), true, 'collectPixel must remove live peaceful ranger');
+  assert.equal(removed.includes(pilgrim), true, 'collectPixel must remove live peaceful pilgrim');
+  assert.equal(removed.includes(garrisonFoe), true, 'collectPixel must remove live stronghold garrison foe');
+  assert.deepEqual(host.stats(), { spawnedSites: 0, alertedPosts: 0, livePeaceful: 0 });
+  assert.equal(host.strongholdStats().strongholdStages, 0);
+
+  // 4. Structural parity checks on src/scenes/world.js and src/scenes/worldModes.js
+  const worldSrc = fs.readFileSync(path.join(process.cwd(), 'src', 'scenes', 'world.js'), 'utf8');
+  const worldModesSrc = fs.readFileSync(path.join(process.cwd(), 'src', 'scenes', 'worldModes.js'), 'utf8');
+
+  const tvcIdx = worldSrc.indexOf('function travelViewCamps');
+  assert.ok(tvcIdx >= 0, 'travelViewCamps missing in world.js');
+  const tvcSlice = worldSrc.slice(tvcIdx, tvcIdx + 900);
+  assert.match(tvcSlice, /f\.allied\s*\|\|\s*!foeHostile\(f\)/, 'travelViewCamps must skip allied/non-hostile foes');
+
+  const idIdx = worldModesSrc.indexOf('function interiorIdentity');
+  assert.ok(idIdx >= 0, 'interiorIdentity missing in worldModes.js');
+  const idSlice = worldModesSrc.slice(idIdx, idIdx + 2800);
+  assert.match(idSlice, /isFrontier:\s*true/, 'interiorIdentity must save isFrontier');
+  assert.match(idSlice, /siteKey:/, 'interiorIdentity must save siteKey');
+  assert.match(idSlice, /exitWorldPos:/, 'interiorIdentity must save exitWorldPos');
+
+  assert.match(worldModesSrc, /mdCont\.opened\s*=\s*true/, 'worldModes.js must directly mark mdCont.opened = true');
+  assert.match(worldModesSrc, /mdCont\.unlocked\s*=\s*true/, 'worldModes.js must directly mark mdCont.unlocked = true');
+  assert.match(worldModesSrc, /if\s*\(interiorMiniDungeon\.site\?\.isFrontier\)\s*\{[\s\S]{0,250}s\.foesAlive\s*=\s*Math\.max\(0,\s*aliveCount\)[\s\S]{0,180}s\.cleared\s*=\s*true/, 'worldModes.js must update Frontier site.foesAlive and site.cleared');
 });

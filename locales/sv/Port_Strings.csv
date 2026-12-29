@@ -13401,3 +13401,31 @@ features.dffRoadsidePosts.empty,Tomma ruiner
 features.dffRoadsidePosts.populated,Befolkade
 frontier.door.barred,Den tunga regeln håller stadigt inifrån.
 frontier.watch.wanted,Halt! Du är efterlyst i denna provins!
+frontier.role.watchman,Vägväktare
+frontier.role.traveler,Resenär vid skjutshållet
+frontier.role.ranger,Gränsspejare
+frontier.role.pilgrim,Helgedomspilgrim
+frontier.bark.watchman,"Håll dig till vägen, resenär. Stråtrövare stryker i vildmarken bortom milstenarna."
+frontier.bark.ranger,Trampa varsamt utanför stigen. Gamla ruiner sover sällan efter skymningen.
+frontier.bark.pilgrim,Må Gudomligheterna vaka över dina steg längs dessa fjärran vägar.
+frontier.door.cleared,Rensat
+frontier.strongbox.empty,Tom
+frontier.strongbox.alreadyLooted,Kassaskrinet är tomt.
+frontier.traveler.header,=== RESENÄR VID SKJUTSHÅLLET ===
+frontier.traveler.greet,"Var hälsad, resenär! Vilar du vid elden före nästa mil? Jag har extra förnödenheter att byta."
+frontier.traveler.rumor1,Gamla borgar och magikertorn bortom milstenarna har dragit till sig rövare och värre. Håll ögonen på bröstvärnen.
+frontier.traveler.rumor2,Karavaner håller sig till stenvägarna nuförtiden; den djupa vildmarken tillhör odjur och fredlösa.
+frontier.traveler.rumor3,Leta efter järnbeslagna kassaskrin nära raserade murar — plundrare vaktar sällan sitt gömställe väl.
+frontier.traveler.rumor4,En varm härd vid ett skjutshåll slår att slå läger i regnet när skymningen hinner ifatt dig på vägen.
+merchant.wayfaring.name,Kringresande köpman
+merchant.wayfaring.header,=== KRINGRESANDE KÖPMAN ===
+merchant.wayfaring.unavailable,Köpmanens handelsfönster är inte tillgängligt.
+merchant.wayfaring.greet1,"Väl mött på vägen, resenär! Vill du se på mina varor?"
+merchant.wayfaring.greet2,"Reseförnödenheter, drycker och handelsvaror — allt till skäliga priser."
+merchant.wayfaring.optRumors,3. [Rykten] Fråga om vägar och faror
+merchant.wayfaring.optLeave,"4. [Lämna] Farväl, god resa"
+merchant.wayfaring.rumor1,Banditer har blivit djärvare längs landsvägarna på sistone. Håll klingan redo.
+merchant.wayfaring.rumor2,Jag hör att urgamla ruiner i kullarna fortfarande döljer orörda skatter för den modige nog att leta.
+merchant.wayfaring.rumor3,Stormar drar snabbt in från kusten. Bäst att hitta ett värdshus eller skjutshåll före mörkret.
+merchant.wayfaring.rumor4,Handeln är livlig mellan de stora städerna — fint stål och alkemiska örter ger gott mynt.
+merchant.wayfaring.noCoin,Köpmanen har inte tillräckligt med mynt för alla dessa varor.
