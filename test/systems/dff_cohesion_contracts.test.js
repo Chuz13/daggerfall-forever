@@ -173,3 +173,27 @@ test('COH-WAYS-W2-2: bandStandStalked in world.js enforces Frontier v2 peaceful 
   assert.match(fnBody, /isInsidePeacefulFrontierPost/, 'bandStandStalked must refuse peaceful Frontier posts');
   assert.doesNotMatch(fnBody, /noticedPlayer/, 'bandStandStalked must spawn unalerted without forcing noticedPlayer');
 });
+
+test('COH-WAYS-W3-1: Wild-Bond host never imports companionSlots.js and world.js spreads wildBondBodies/wildBondCapsules & Druid 2D body', () => {
+  const wbHostSrc = readFileSync(join(ROOT, 'src/scenes/ways/wildBondHost.js'), 'utf8');
+  assert.doesNotMatch(wbHostSrc, /from\s+['"][^'"]*companionSlots/, 'wildBondHost must remain strictly outside COMPANION_SLOTS');
+  const wbCoreSrc = readFileSync(join(ROOT, 'src/systems/ways/wildBond.js'), 'utf8');
+  assert.doesNotMatch(wbCoreSrc, /from\s+['"][^'"]*companionSlots/, 'wildBond core must remain strictly outside COMPANION_SLOTS');
+  const worldSrc = readFileSync(join(ROOT, 'src/scenes/world.js'), 'utf8');
+  assert.match(worldSrc, /wildBondBodies/, 'world.js must wire wildBondBodies into companion pools');
+  assert.match(worldSrc, /wildBondCapsules/, 'world.js must wire wildBondCapsules into bodyCapsules');
+  assert.match(worldSrc, /drawDruid2dBody/, 'world.js must wire drawDruid2dBody for 3P wild forms');
+  assert.match(worldSrc, /compassSensePoints/, 'world.js must wire Druid compassSensePoints');
+});
+
+test('COH-WAYS-W3-2: druidNatureHost & Sacred Grove exclude Frontier v2 strongholds/roadside posts and save.js walks wildBond.beasts', () => {
+  const nhSrc = readFileSync(join(ROOT, 'src/scenes/ways/druidNatureHost.js'), 'utf8');
+  assert.match(nhSrc, /frontierStronghold/, 'druidNatureHost excludes Frontier strongholds');
+  assert.match(nhSrc, /frontierSite/, 'druidNatureHost excludes Frontier roadside posts');
+  assert.match(nhSrc, /watersIn/, 'druidNatureHost excludes Wave 3 carved rivers/lakes');
+  const wcSrc = readFileSync(join(ROOT, 'src/systems/ways/druidWildcraft.js'), 'utf8');
+  assert.match(wcSrc, /frontierStronghold/, 'Sacred Grove excludes Frontier strongholds');
+  assert.match(wcSrc, /frontierSite/, 'Sacred Grove excludes Frontier roadside posts');
+  const saveSrc = readFileSync(join(ROOT, 'src/systems/save/save.js'), 'utf8');
+  assert.match(saveSrc, /wildBond\?\.beasts/, 'save.js heldItemLists walks modData["dff.ways"].wildBond.beasts');
+});

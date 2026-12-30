@@ -131,6 +131,7 @@ import { createVendorTab } from './vendor/vendorTab.js'; // HOME-VENDOR: the Ven
 import { bannerSvg } from './heraldryArt.js'; // GUILD1e: a guild's banner over its notes and its posters
 import { HERALDRY_COLOURS, HERALDRY_UNHELD, HERALDRY_DEVICES, heraldryText } from '../net/heraldryLaw.js';
 import { freshSift, siftWork, workSiftBar, workSiftFoot, updateSiftBar, wordsOf } from './workSift.js'; // BOARD-SIFT: the Work tab's bar
+import { buildWhisperOfWildsNoticeCard } from '../scenes/ways/druidNatureHost.js';
 
 /** @param {string} tag @param {string|null} [cls] @param {string|null} [text] */
 const el = (tag, cls = null, text = null) => {
@@ -360,8 +361,8 @@ export function formatRumourInput(raw) {
 
 /**
  * The cards of a board, in the order they hang (the header's four arms, above). Pure over what the window is handed.
- * @param {{ town:{name:string}, rumour?:any[], bountyLine?:boolean, gate?:({subject:string, body:string}|null),
- *   sd?:({subject:string, body:string}|null), board?:any, seenAt?:number|null }} o
+ * @param {{ town:{name:string, region?:number}, rumour?:any[], bountyLine?:boolean, gate?:({subject:string, body:string}|null),
+ *   sd?:({subject:string, body:string}|null), board?:any, seenAt?:number|null, regionIndex?:number|null }} o
  */
 export function noticeCards({
   town,
@@ -371,12 +372,15 @@ export function noticeCards({
   sd = null,
   board = null,
   seenAt = null,
+  regionIndex = null,
 }) {
   const cards = [];
   const lines = formatRumourInput(rumour);
   if (lines.length)
     cards.push({ key: 'rumour', seal: 'town', subject: `News of ${town.name || 'the town'}`, body: lines.join('\n') });
   if (bountyLine) cards.push({ key: 'bounty', seal: 'bounty', subject: 'Bounties', body: BOUNTY_BOARD_LINE });
+  const wildWhisper = buildWhisperOfWildsNoticeCard(regionIndex ?? town?.region ?? null);
+  if (wildWhisper) cards.push(wildWhisper);
   if (gate) cards.push({ key: 'gate', seal: 'server', subject: gate.subject, body: gate.body });
   if (sd) cards.push({ key: 'sd', seal: 'server', subject: sd.subject, body: sd.body }); // SD2c: a found Super dungeon, the server's word as the gate is
   for (const n of board?.notices ?? []) {

@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Ви обмінюєтеся знаками та з�
 ways.track.intelReplyTavern,"Ви звіряєте прикмети й чутки із завсідниками, забезпечивши безпечніший шлях сьогодні."
 ways.track.intelReplyTraveler,"Ви звіряєте дорожні прикмети з мандрівником біля вогнища, намічаючи безпечніші стежки на завтра."
 ways.track.travelerIntelOpt,[Нотатки про сліди] Звірити дорожні прикмети та сліди
+ways.druid.form.wolf,Лісовий вовк
+ways.druid.form.bear,Великий ведмідь
+ways.druid.form.bat,Гігантський кажан
+ways.druid.form.spriggan,Терновий спрігган
+ways.druid.shift.enter,Ваші кістки підкоряються дикій природі — ви приймаєте подобу: {form}.
+ways.druid.shift.revert,"Дика подоба розвіюється, і ви знову стоїте у смертній формі."
+ways.druid.shift.lockedRank,"Шлях Друїда ще недостатньо глибокий, щоб прийняти подобу: {form}."
+ways.druid.shift.lockedLycan,"Кров Хірсіна панує над вами — друїдські подоби не відгукуються, доки вами керує звір."
+ways.druid.shift.lockedOnline,"Дикі подоби неможливо сплести, коли ви крокуєте поруч з іншими мандрівниками."
+ways.druid.shift.lockedDisabled,Друїдське перевертництво наразі вимкнене у ваших налаштуваннях.
+ways.druid.shift.noCast,Лише Терновий спрігган може плести закляття в дикій подобі.
+ways.druid.shift.noSpyglass,Звірячі очі не можуть дивитися в підзорну трубу.
+ways.druid.bat.featherGrace,Подих лісового вітру пом’якшує ваше приземлення.
+ways.druid.bat.winded,Крила втомлюються й втрачають підйомну силу — шукайте опору!
+ways.druid.bat.warded,Таємничий оберег притискає ваші крила донизу.
+ways.druid.ability.howl.name,Виття зграї
+ways.druid.ability.howl.cast,"Ваше виття котиться дикими землями, кличучи рідню й чуючи {count} живих істот."
+ways.druid.ability.roar.name,Рев ведмедя
+ways.druid.ability.roar.cast,Громовий рев струшує землю перед вами.
+ways.druid.ability.sonar.name,Ехолокація
+ways.druid.ability.sonar.cast,Різкий крик відлунює від {count} постатей у темряві.
+ways.druid.ability.cooldown,«{ability}» потребує {secs} с до наступного поклику.
+ways.druid.ability.needForm,"Прийміть дику подобу, перш ніж кликати її голос."
+ways.druid.commune.name,Єднання із землею
+ways.druid.commune.start,"Ви стаєте на коліно й дослухаєтеся до коріння, вітру й каменю..."
+ways.druid.commune.combat,"Не можна єднатися із землею, доки оголені клинки."
+ways.druid.commune.cooldown,Земля щойно відповідала вам — зачекайте перед новим єднанням.
+ways.druid.commune.result,Земля відповідає: {summary}
+ways.druid.weather.name,Гармонія погоди
+ways.druid.weather.cast,"Ви шепочете тиху молитву Кінарет, і небеса починають лагіднішати."
+ways.druid.weather.cooldown,Звертатися до небес можна лише раз на добу.
+ways.druid.weather.lockedRank,Гармонія погоди відкривається на щаблі Хранителя Вірду.
+ways.druid.town.warn,"Містяни сахаються вашої дикої подоби — поверніть людську форму, доки не втрутилася варта."
+ways.druid.town.guard,"Міська варта рушає, щоб прогнати дикого звіра з вулиць!"
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Подих вітру
+ways.druid.hud.tideSkin,Дар припливу
+ways.druid.lich.taintConsecrate,Погань нежиті відштовхує живий гай; приховайте свою суть або спершу очистіть скверну.
+ways.wildbond.defaultName,Дикий супутник
+ways.wildbond.stance.wait,Чекати
+ways.wildbond.stance.defensive,Варта
+ways.wildbond.stance.aggressive,Лови
+ways.wildbond.stance.follow,Поруч
+ways.wildbond.trust.kin,Рідний
+ways.wildbond.trust.loyal,Відданий
+ways.wildbond.trust.wary,Спокійний
+ways.wildbond.trust.skittish,Полохливий
+ways.wildbond.needWay,"Прийміть клятву Шляху Друїда або Шляху Слідопита, щоб утворити Дикий зв’язок."
+ways.wildbond.notBeast,Лише неприручені звірі пустищ можуть відгукнутися на Дикий зв’язок.
+ways.wildbond.needSprigganRank,Лише Хранитель Серцевини Шляху Друїда може зв’язатися зі спрігганом.
+ways.wildbond.capFull,Ваш Дикий зв’язок уже заповнений ({cur}/{max}).
+ways.wildbond.tooFierce,"Цей звір поки надто лютий, щоб почути ваш поклик."
+ways.wildbond.needCalmOrLure,Заспокойте звіра або запропонуйте Серцевинну принаду перед зв’язком.
+ways.wildbond.bonded,{name} відгукується на ваш поклик і крокує поруч із вами.
+ways.wildbond.packFull,{name} не може нести більше ніж {max} предметів.
+ways.wildbond.epithetEarned,Глибока довіра розквітає — віднині вашого супутника звуть {name}.
+ways.wildbond.petted,{name} тепло тулиться до вашої долоні.
+ways.wildbond.needPoultice,"У вас немає Живої припарки, щоб підлікувати супутника."
+ways.wildbond.fed,{name} приймає Живу припарку — сили й довіру відновлено.
+ways.wildbond.epithetLocked,"Здобудьте глибшу довіру {name}, перш ніж обирати прізвисько."
+ways.wildbond.renamed,Віднині вашого супутника звуть {name}.
+ways.wildbond.whistle.name,Свист звіра
+ways.wildbond.whistle.none,"Ваш свист лине дикими землями, та жоден зв’язаний звір не відгукується."
+ways.wildbond.whistle.called,Різкий свист повертає ваших диких супутників до ноги.
+ways.wildbond.rescuedItems,Дикий зв’язок стих: {count} предмет(ів) повернуто до вашого наплічника.
+ways.wildbond.tameTitle,Дикий зв’язок: {name}
+ways.wildbond.tamePrompt,Істота спокійно спостерігає за вами. Простягнути Дикий зв’язок?
+ways.wildbond.opt.bond,Зв’язати як дикого супутника
+ways.wildbond.statusLine,ОЗ: {hp}/{maxHp}  ·  Довіра: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Погладити й похвалити
+ways.wildbond.opt.feed,Підлікувати Живою припаркою
+ways.wildbond.opt.pack,Відкрити в’юк ({cur}/{max})
+ways.wildbond.opt.stance,Змінити стійку ({stance})
+ways.wildbond.stanceSet,Стійка {name}: {stance}.
+ways.wildbond.opt.epithet,Обрати прізвисько
+ways.wildbond.opt.dismiss,Відпустити в дикі землі
+ways.wildbond.dismissedItems,{name} повертається в дикі землі. {count} предмет(ів) повернуто до вашого наплічника.
+ways.wildbond.dismissed,{name} з миром повертається в дикі землі.
+ways.wildbond.recovered,{name} одужав і знову біжить поруч із вами.
+ways.wildbond.townWait,{name} терпляче чекає за міськими мурами.
+ways.wildbond.knockedOut,"{name} відступає заліковувати рани й повернеться, коли зміцніє."
+ways.wildbond.levelUp,{name} стає лютішим (рів. {lvl})!
+ways.wildbond.roster.head,Супутники Дикого зв’язку ({used} із {cap})
+ways.wildbond.roster.trust,Довіра {n}% ({tier})
+ways.wildbond.epithet.1,Тінехутро
+ways.wildbond.epithet.2,Тернощелеп
+ways.wildbond.epithet.3,Вітробіг
+ways.wildbond.epithet.4,Вартовий Гаю
+ways.wildbond.epithet.5,Попелоклик
+ways.wildbond.epithet.6,Місяцеслід
+ways.wildcraft.disabled,Польове травознавство Друїда наразі вимкнене.
+ways.wildcraft.needRank,"Поглибте Шлях Друїда, щоб приготувати: {name}."
+ways.wildcraft.needHerbs,"Зберіть більше трав ({family}), щоб приготувати: {name}."
+ways.wildcraft.crafted,Приготовлено: {count}× {name}.
+ways.wildcraft.grove.combat,"Не можна висадити Священний гай, доки оголені клинки."
+ways.wildcraft.grove.wildOnly,Насіння Священного гаю проростає лише у відкритій дикій землі.
+ways.wildcraft.grove.water,Насіння не може пустити коріння на воді.
+ways.wildcraft.grove.occupied,Тесаний камінь і застави душать тут ґрунт; знайдіть неторкану дику землю.
+ways.wildcraft.poulticeUsed,Жива припарка затягує рани й знімає дорожню втому.
+ways.wildcraft.grovePlanted,"Смарагдові паростки утворюють Живе святилище, оберігаючи це місце на {days} дн."
+ways.wildcraft.hearthbloomUsed,"Тепло Трав’яного настою вогнища розливається тілом, вирівнюючи подих і крок."
+ways.wildcraft.wyrdPitchUsed,Смола й дика отрута вкривають ваші удари на 90 секунд.
+ways.wildcraft.lureReady,Тримайте Серцевинну принаду біля дикого звіра або поєднайте її з Мисливською принадою.
+ways.wildcraft.forage.doneToday,"Ви вже зібрали все, що вільно росло тут сьогодні."
+ways.wildcraft.forage.found,Ви збираєте дикі трави з підліску: {count} шт.
+ways.wildcraft.livingPoultice,Жива припарка
+ways.wildcraft.livingPoultice.desc,"Відновлює 35% здоров’я за 25 с, знімає кровотечу та скутість або лікує зв’язаного звіра."
+ways.wildcraft.wildheartLure,Серцевинна принада
+ways.wildcraft.wildheartLure.desc,Приваблює й заспокоює диких звірів (+15 довіри при зв’язку) та посилює Мисливські принади.
+ways.wildcraft.sacredGroveSeed,Насіння Священного гаю
+ways.wildcraft.sacredGroveSeed.desc,"Поза боєм вирощує Живе святилище з міткою на карті, що оберігає привал (-75% засідок)."
+ways.wildcraft.hearthbloomSteep,Трав’яний настій вогнища
+ways.wildcraft.hearthbloomSteep.desc,"Зігрівальний настій, що підтримує відновлення витривалості й тамує холод та втому."
+ways.wildcraft.wyrdPitchResin,Смола Вірду та отрутосік
+ways.wildcraft.wyrdPitchResin.desc,"Вкриває кігті на 90 с, подовжує отрути на зброї (+20%) і дає 1.5× вихід особливих стріл і сильців Слідопита."
+ways.wildcraft.hud.meta,Травознавство
+ways.wildcraft.wyrdPitchActive,Смола Вірду активна ({secs} с)
+ways.wildcraft.poulticeActive,Жива припарка відновлює здоров’я ({secs} с)
+ways.wildcraft.groveMapLabel,Священний гай
+ways.wildcraft.family.leaf,Будь-який листок або цвіт
+ways.wildcraft.family.berry,Будь-яка ягода або плід
+ways.wildcraft.family.root,"Будь-який корінь, кора або мох"
+ways.wildcraft.family.rare,Будь-який дикий гриб або рідкісна трава
+ways.druid.notice.title,Шепіт диких земель
+ways.druid.notice.activeBody,"Лісоруби й паломники Кінарет кажуть про неспокій у диких землях поблизу: {event}. Ідіть за зеленим вітром, щоб зцілити край."
+ways.druid.notice.ambientBody,Жерці Кінарет помічають стривожених звірів і попсоване коріння на диких околицях цієї провінції. Ступіть у відкриті пустища на поклик природи.
+ways.druid.nature.resolved,Рівновага повертається до «{site}»; дикі землі дихають вільніше.
+ways.druid.nature.groveKeepers,Хранителі гаю
+ways.druid.nature.blightCult,Сіячі пошесті
+ways.druid.nature.blightedGrove.c1,1. Прогнати [{f2}] й очистити осквернений вівтар
+ways.druid.nature.blightedGrove.c2,2. Мирно очистити коріння обрядом спріггана або Насінням Священного гаю (Відновлення / Зміна)
+ways.druid.nature.blightedGrove.c3,3. Лишити гай напризволяще
+ways.druid.nature.cagedBeast,Звір у клітці
+ways.druid.nature.poachers,Браконьєри
+ways.druid.nature.poacherCamp.c1,1. Зламати сильце й прогнати [{f2}] (бонус Дикого зв’язку)
+ways.druid.nature.poacherCamp.c2,2. Залякати ловців у подобі Великого ведмедя або холодною владою (Вулична кмітливість)
+ways.druid.nature.poacherCamp.c3,3. Викупити свободу звіра (150 золотих)
+ways.druid.nature.poacherCamp.c4,"4. Пройти повз, не втручаючись"
+ways.druid.nature.wilds,Дикі землі
+ways.druid.nature.cursedAlpha,Змучений ватажок
+ways.druid.nature.cursedBeast.c1,1. Обережно вгамувати звіра (5 с перемир’я нижче 35% ОЗ для очищення)
+ways.druid.nature.cursedBeast.c2,2. Вгамувати прокляття здалеку (Відновлення / Зміна)
+ways.druid.nature.cursedBeast.c3,3. Обійти звіра стороною
+ways.druid.nature.loggers,Лісоруби
+ways.druid.nature.encroachment.c1,1. Провести Межу рівноваги між селом і гаєм (Етикет / Спрігган / Насіння Священного гаю)
+ways.druid.nature.encroachment.c2,2. Вигнати [{f2}] зі священного лісу
+ways.druid.nature.encroachment.c3,3. Лишити лісорубів і ліс самим вирішити суперечку
+ways.druid.nature.ceasefire,"Змучений ватажок слабшає — союзники стримуються на 5 секунд, щоб ви встигли зняти прокляття!"
+ways.druid.nature.blightedGrove.c4,2. Стати на бік [{f2}] задля збору зіпсованого соку
+ways.druid.nature.poacherCamp.c2atk,2. Допомогти [{f2}] втримати здобич за частку шкур
+ways.druid.nature.cursedBeast.c4,2. Добити змученого звіра й забрати його шкуру
+ways.druid.nature.encroachment.c4,2. Стати на бік [{f2}] і нарубати лісу для села

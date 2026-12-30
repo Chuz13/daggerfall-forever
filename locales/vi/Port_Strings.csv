@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,"Bạn trao đổi dấu hiệu và cảnh báo đ�
 ways.track.intelReplyTavern,"Bạn đối chiếu dấu vết và lời đồn với khách quen, bảo đảm hành trình an toàn hơn hôm nay."
 ways.track.intelReplyTraveler,"Bạn đối chiếu dấu hiệu đường đi với lữ khách bên bếp lửa, vạch lối an toàn hơn cho ngày mai."
 ways.track.travelerIntelOpt,[Ghi chép lối mòn] Đối chiếu dấu hiệu đường và dấu vết
+ways.druid.form.wolf,Sói Rừng
+ways.druid.form.bear,Gấu Lớn
+ways.druid.form.bat,Dơi Khổng Lồ
+ways.druid.form.spriggan,Spriggan Gai
+ways.druid.shift.enter,Xương cốt của bạn hòa vào hoang dã — bạn hóa thành hình dạng {form}.
+ways.druid.shift.revert,Hình dạng hoang dã tan đi và bạn trở lại thân xác phàm trần.
+ways.druid.shift.lockedRank,Đạo của Druid chưa đủ sâu để hóa thành hình dạng {form}.
+ways.druid.shift.lockedLycan,Dòng máu Hircine đang thống trị; không hình dạng druid nào đáp lời khi thú tính chế ngự bạn.
+ways.druid.shift.lockedOnline,Không thể dệt hình dạng hoang dã khi đang đồng hành cùng lữ khách khác.
+ways.druid.shift.lockedDisabled,Biến hình Druid hiện đang tắt trong phần cài đặt của bạn.
+ways.druid.shift.noCast,Chỉ Spriggan Gai mới có thể thi triển phép thuật khi ở hình dạng hoang dã.
+ways.druid.shift.noSpyglass,Đôi mắt dã thú không thể nhìn qua ống nhòm.
+ways.druid.bat.featherGrace,Một luồng gió rừng nâng đỡ bước hạ cánh của bạn.
+ways.druid.bat.winded,Đôi cánh mệt mỏi và mất lực nâng — hãy tìm chỗ đậu!
+ways.druid.bat.warded,Một kết giới huyền bí đè cánh bạn xuống.
+ways.druid.ability.howl.name,Tiếng Hú Bầy Đàn
+ways.druid.ability.howl.cast,"Tiếng hú vang khắp hoang dã, gọi đồng loại và đánh hơi thấy {count} sinh linh sống."
+ways.druid.ability.roar.name,Tiếng Gầm Gấu
+ways.druid.ability.roar.cast,Một tiếng gầm như sấm làm rung chuyển mặt đất trước mặt bạn.
+ways.druid.ability.sonar.name,Định Vị Tiếng Vang
+ways.druid.ability.sonar.cast,Một tiếng kêu sắc lẹm dội lại từ {count} bóng hình trong bóng tối.
+ways.druid.ability.cooldown,{ability} cần {secs} giây nữa trước khi có thể gọi lại.
+ways.druid.ability.needForm,Hãy hóa thành hình dạng hoang dã trước khi gọi tiếng nói của nó.
+ways.druid.commune.name,Giao Cảm Với Đất Mẹ
+ways.druid.commune.start,"Bạn quỳ xuống lắng nghe rễ cây, ngọn gió và đá núi..."
+ways.druid.commune.combat,Không thể giao cảm với đất mẹ khi binh khí đang tuốt trần.
+ways.druid.commune.cooldown,Đất mẹ vừa lên tiếng gần đây; hãy chờ trước khi giao cảm lần nữa.
+ways.druid.commune.result,Đất mẹ đáp lời: {summary}
+ways.druid.weather.name,Hòa Điệu Thời Tiết
+ways.druid.weather.cast,Bạn dâng lời cầu nguyện lặng lẽ lên Kynareth; bầu trời bắt đầu dịu lại.
+ways.druid.weather.cooldown,Chỉ có thể khẩn cầu bầu trời mỗi ngày một lần.
+ways.druid.weather.lockedRank,Hòa Điệu Thời Tiết mở ra ở bậc Người Chăm Sóc Wyrd.
+ways.druid.town.warn,Dân thành hoảng sợ lùi lại trước hình dạng hoang dã của bạn — hãy trở lại dáng người trước khi vệ binh can thiệp.
+ways.druid.town.guard,Vệ binh thành phố tiến tới xua đuổi dã thú khỏi đường phố!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Ơn Gió
+ways.druid.hud.tideSkin,Da Thủy Triều
+ways.druid.lich.taintConsecrate,Vết nhơ bất tử đẩy lùi khu rừng sống; hãy che giấu bản chất hoặc thanh tẩy vết nhơ trước.
+ways.wildbond.defaultName,Bạn Đồng Hành Hoang Dã
+ways.wildbond.stance.wait,Đứng yên
+ways.wildbond.stance.defensive,Bảo vệ
+ways.wildbond.stance.aggressive,Săn đuổi
+ways.wildbond.stance.follow,Theo sát
+ways.wildbond.trust.kin,Tri kỷ
+ways.wildbond.trust.loyal,Trung thành
+ways.wildbond.trust.wary,Điềm tĩnh
+ways.wildbond.trust.skittish,Nhút nhát
+ways.wildbond.needWay,Hãy lập lời thề Đạo Druid hoặc Đạo Du Hiệp để kết lập Liên Kết Hoang Dã.
+ways.wildbond.notBeast,Chỉ những dã thú chưa thuần hóa nơi hoang dã mới đáp lời Liên Kết Hoang Dã.
+ways.wildbond.needSprigganRank,Chỉ Người Giữ Lõi Gỗ của Đạo Druid mới có thể kết liên với Spriggan.
+ways.wildbond.capFull,Liên Kết Hoang Dã của bạn đã đầy ({cur}/{max}).
+ways.wildbond.tooFierce,Con thú này vẫn quá hung dữ để nghe theo tiếng gọi của bạn.
+ways.wildbond.needCalmOrLure,Hãy xoa dịu con thú hoặc dâng Mồi Tim Hoang trước khi kết liên.
+ways.wildbond.bonded,{name} đáp lời gọi của bạn và bước đi bên cạnh bạn.
+ways.wildbond.packFull,{name} không thể mang quá {max} vật phẩm.
+ways.wildbond.epithetEarned,Niềm tin sâu sắc nở rộ — bạn đồng hành của bạn nay mang tên {name}.
+ways.wildbond.petted,{name} dụi ấm áp vào lòng bàn tay bạn.
+ways.wildbond.needPoultice,Bạn không có Thuốc Đắp Sống để chăm sóc bạn đồng hành.
+ways.wildbond.fed,{name} nhận lấy Thuốc Đắp Sống — sức lực và niềm tin được khôi phục.
+ways.wildbond.epithetLocked,Hãy vun đắp niềm tin sâu hơn với {name} trước khi chọn danh hiệu.
+ways.wildbond.renamed,Bạn đồng hành của bạn nay mang tên {name}.
+ways.wildbond.whistle.name,Còi Gọi Thú
+ways.wildbond.whistle.none,"Tiếng còi vang vào hoang dã, nhưng không dã thú kết liên nào đáp lại."
+ways.wildbond.whistle.called,Một tiếng còi sắc gọn gọi các bạn đồng hành hoang dã quay về bên chân bạn.
+ways.wildbond.rescuedItems,Liên Kết Hoang Dã lắng xuống: {count} vật phẩm mang theo đã trả về hành trang của bạn.
+ways.wildbond.tameTitle,Liên Kết Hoang Dã: {name}
+ways.wildbond.tamePrompt,Sinh vật lặng lẽ quan sát bạn. Kết lập Liên Kết Hoang Dã?
+ways.wildbond.opt.bond,Kết lập làm Bạn Đồng Hành Hoang Dã
+ways.wildbond.statusLine,Máu: {hp}/{maxHp}  ·  Tin cậy: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Vuốt ve & khen ngợi
+ways.wildbond.opt.feed,Chăm sóc bằng Thuốc Đắp Sống
+ways.wildbond.opt.pack,Mở túi đồ ({cur}/{max})
+ways.wildbond.opt.stance,Đổi thế đứng ({stance})
+ways.wildbond.stanceSet,Thế đứng của {name}: {stance}.
+ways.wildbond.opt.epithet,Chọn danh hiệu
+ways.wildbond.opt.dismiss,Thả về hoang dã
+ways.wildbond.dismissedItems,{name} trở về hoang dã. {count} vật phẩm đã trả về hành trang của bạn.
+ways.wildbond.dismissed,{name} bình yên trở về với hoang dã.
+ways.wildbond.recovered,{name} đã hồi phục và chạy trở lại bên cạnh bạn.
+ways.wildbond.townWait,{name} kiên nhẫn chờ ngoài tường thành.
+ways.wildbond.knockedOut,{name} rút lui dưỡng thương và sẽ quay lại khi bình phục.
+ways.wildbond.levelUp,{name} trở nên mãnh liệt hơn (Cấp {lvl})!
+ways.wildbond.roster.head,Bạn Đồng Hành Liên Kết Hoang Dã ({used} / {cap})
+ways.wildbond.roster.trust,Tin cậy {n}% ({tier})
+ways.wildbond.epithet.1,Lông Bóng Tối
+ways.wildbond.epithet.2,Hàm Gai
+ways.wildbond.epithet.3,Chạy Gió
+ways.wildbond.epithet.4,Vệ Rừng
+ways.wildbond.epithet.5,Nanh Tro
+ways.wildbond.epithet.6,Săn Trăng
+ways.wildcraft.disabled,Thảo Dược Dã Ngoại Druid hiện đang tắt.
+ways.wildcraft.needRank,Hãy đào sâu Đạo Druid để điều chế {name}.
+ways.wildcraft.needHerbs,Thu thập thêm thảo mộc ({family}) để điều chế {name}.
+ways.wildcraft.crafted,Đã điều chế {count}× {name}.
+ways.wildcraft.grove.combat,Không thể trồng Rừng Thiêng khi binh khí đang tuốt trần.
+ways.wildcraft.grove.wildOnly,Hạt Giống Rừng Thiêng chỉ nảy mầm trên đất hoang rộng mở.
+ways.wildcraft.grove.water,Hạt giống không thể bén rễ trên mặt nước.
+ways.wildcraft.grove.occupied,Đá đẽo và đồn gác bóp nghẹt đất ở đây; hãy tìm mảnh đất hoang nguyên sơ.
+ways.wildcraft.poulticeUsed,Thuốc Đắp Sống làm lành vết thương và xua tan mệt nhọc đường xa.
+ways.wildcraft.grovePlanted,"Chồi non ngọc bích dựng nên Thánh Địa Sống, che chở mảnh đất này trong {days} ngày."
+ways.wildcraft.hearthbloomUsed,"Hơi ấm từ Trà Hoa Bếp lan tỏa, làm dịu nhịp thở và gân cốt."
+ways.wildcraft.wyrdPitchUsed,Nhựa cây và nọc độc hoang dã phủ lên đòn đánh của bạn trong 90 giây.
+ways.wildcraft.lureReady,Giữ Mồi Tim Hoang gần dã thú hoặc ghép cùng Mồi Thợ Săn.
+ways.wildcraft.forage.doneToday,Hôm nay bạn đã hái hết những gì mọc tự nhiên tại đây.
+ways.wildcraft.forage.found,Bạn hái được {count} thảo mộc hoang từ bụi rậm.
+ways.wildcraft.livingPoultice,Thuốc Đắp Sống
+ways.wildcraft.livingPoultice.desc,"Hồi 35% Máu trong 25 giây, xóa chảy máu và tê cứng, hoặc chữa lành dã thú kết liên."
+ways.wildcraft.wildheartLure,Mồi Tim Hoang
+ways.wildcraft.wildheartLure.desc,Thu hút và xoa dịu dã thú (+15 Tin cậy khi kết liên) và cường hóa Mồi Thợ Săn.
+ways.wildcraft.sacredGroveSeed,Hạt Giống Rừng Thiêng
+ways.wildcraft.sacredGroveSeed.desc,"Ngoài chiến đấu, trồng một Thánh Địa Sống đánh dấu trên bản đồ giúp che chở nghỉ ngơi (-75% phục kích)."
+ways.wildcraft.hearthbloomSteep,Trà Hoa Bếp
+ways.wildcraft.hearthbloomSteep.desc,Thức uống ấm áp giúp ổn định hồi thể lực và xua tan giá lạnh hay mệt mỏi.
+ways.wildcraft.wyrdPitchResin,Nhựa Wyrd & Nọc Nhựa
+ways.wildcraft.wyrdPitchResin.desc,"Phủ lên móng vuốt trong 90 giây, kéo dài độc vũ khí (+20%) và tăng 1,5× sản lượng tên và bẫy đặc biệt của Du Hiệp."
+ways.wildcraft.hud.meta,Thảo Dược Hoang
+ways.wildcraft.wyrdPitchActive,Nhựa Wyrd đang hoạt động ({secs} giây)
+ways.wildcraft.poulticeActive,Thuốc Đắp Sống đang hồi máu ({secs} giây)
+ways.wildcraft.groveMapLabel,Rừng Thiêng
+ways.wildcraft.family.leaf,Bất kỳ lá hoặc hoa nào
+ways.wildcraft.family.berry,Bất kỳ quả mọng hoặc trái nào
+ways.wildcraft.family.root,"Bất kỳ rễ, vỏ cây hoặc rêu nào"
+ways.wildcraft.family.rare,Bất kỳ nấm hoang hoặc thảo dược hiếm nào
+ways.druid.notice.title,Lời Thì Thầm Của Hoang Dã
+ways.druid.notice.activeBody,Tiều phu và người hành hương Kynareth kể về sự bất ổn ở vùng hoang dã gần đây: {event}. Hãy theo ngọn gió xanh để chữa lành mảnh đất.
+ways.druid.notice.ambientBody,Tu sĩ Kynareth ghi nhận dã thú bất an và rễ cây thối rữa dọc rìa hoang dã của tỉnh này. Hãy bước ra nơi hoang vu đáp lời thiên nhiên.
+ways.druid.nature.resolved,Sự cân bằng trở lại với {site}; hoang dã thở phào nhẹ nhõm.
+ways.druid.nature.groveKeepers,Người Giữ Rừng
+ways.druid.nature.blightCult,Kẻ Gieo Dịch
+ways.druid.nature.blightedGrove.c1,1. Đánh đuổi [{f2}] và thanh tẩy tế đàn ô uế
+ways.druid.nature.blightedGrove.c2,2. Thanh tẩy rễ cây trong hòa bình bằng nghi thức Spriggan hoặc Hạt Giống Rừng Thiêng (Phục Hồi / Biến Hóa)
+ways.druid.nature.blightedGrove.c3,3. Mặc kệ khu rừng cho số phận
+ways.druid.nature.cagedBeast,Thú Bị Nhốt
+ways.druid.nature.poachers,Kẻ Săn Trộm
+ways.druid.nature.poacherCamp.c1,1. Phá bẫy và đánh đuổi [{f2}] (thưởng Liên Kết Hoang Dã)
+ways.druid.nature.poacherCamp.c2,2. Đe dọa bọn thợ săn trong hình dạng Gấu Lớn hoặc bằng uy thế lạnh lùng (Khôn Lỏi)
+ways.druid.nature.poacherCamp.c3,3. Chuộc lại tự do cho con thú (150 vàng)
+ways.druid.nature.poacherCamp.c4,4. Đi qua không can thiệp
+ways.druid.nature.wilds,Hoang Dã
+ways.druid.nature.cursedAlpha,Thủ Lĩnh Bị Hành Hạ
+ways.druid.nature.cursedBeast.c1,1. Cẩn thận khuất phục con thú (ngưng chiến 5 giây dưới 35% Máu để thanh tẩy)
+ways.druid.nature.cursedBeast.c2,2. Xoa dịu lời nguyền từ xa (Phục Hồi / Biến Hóa)
+ways.druid.nature.cursedBeast.c3,3. Tránh xa con thú
+ways.druid.nature.loggers,Đội Tiều Phu
+ways.druid.nature.encroachment.c1,1. Vạch Ranh Giới Cân Bằng giữa làng và khu rừng (Lễ Nghi / Spriggan / Hạt Giống Rừng Thiêng)
+ways.druid.nature.encroachment.c2,2. Buộc [{f2}] rời khỏi rừng thiêng
+ways.druid.nature.encroachment.c3,3. Để tiều phu và khu rừng tự giải quyết tranh chấp
+ways.druid.nature.ceasefire,Thủ lĩnh bị hành hạ loạng choạng — đồng minh dừng tay trong 5 giây để bạn giải trừ lời nguyền!
+ways.druid.nature.blightedGrove.c4,2. Đứng về phía [{f2}] để thu hoạch nhựa cây ô uế
+ways.druid.nature.poacherCamp.c2atk,2. Giúp [{f2}] giữ con mồi để chia phần da thú
+ways.druid.nature.cursedBeast.c4,2. Hạ gục con thú bị hành hạ ngay lập tức và lấy bộ da
+ways.druid.nature.encroachment.c4,2. Đứng về phía [{f2}] đốn gỗ cho ngôi làng

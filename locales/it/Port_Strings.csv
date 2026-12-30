@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Scambi segni e avvisi per le strade e vieni a saper
 ways.track.intelReplyTavern,"Confronti segni e voci con gli avventori, assicurandoti un viaggio più sicuro oggi."
 ways.track.intelReplyTraveler,"Confronti i segni stradali con il viandante al focolare, tracciando piste più sicure per domani."
 ways.track.travelerIntelOpt,[Appunti di pista] Confronta segni stradali e tracce
+ways.druid.form.wolf,Lupo dei boschi
+ways.druid.form.bear,Grande orso
+ways.druid.form.bat,Pipistrello gigante
+ways.druid.form.spriggan,Spriggan spinoso
+ways.druid.shift.enter,Le tue ossa cedono alla natura selvaggia: assumi la forma di {form}.
+ways.druid.shift.revert,La forma selvaggia svanisce e torni nel tuo corpo mortale.
+ways.druid.shift.lockedRank,La Via del Druido non è ancora abbastanza profonda per assumere la forma di {form}.
+ways.druid.shift.lockedLycan,Il sangue di Hircine domina: nessuna forma druidica risponde finché la bestia ti governa.
+ways.druid.shift.lockedOnline,Le forme selvagge non possono essere tessute camminando accanto ad altri viaggiatori.
+ways.druid.shift.lockedDisabled,La metamorfosi druidica è attualmente disattivata nelle impostazioni.
+ways.druid.shift.noCast,Solo lo Spriggan spinoso può lanciare incantesimi in forma selvaggia.
+ways.druid.shift.noSpyglass,Gli occhi di una bestia non possono guardare in un cannocchiale.
+ways.druid.bat.featherGrace,Una corrente di vento boschivo attutisce la tua discesa.
+ways.druid.bat.winded,Le tue ali si stancano e perdono portanza: cerca un appoggio!
+ways.druid.bat.warded,Una barriera arcana spinge verso il basso le tue ali.
+ways.druid.ability.howl.name,Ululato del branco
+ways.druid.ability.howl.cast,"Il tuo ululato corre nelle terre selvagge, richiamando i tuoi simili e fiutando {count} presenze vive."
+ways.druid.ability.roar.name,Ruggito d’orso
+ways.druid.ability.roar.cast,Un ruggito tonante fa tremare il terreno davanti a te.
+ways.druid.ability.sonar.name,Ecolocalizzazione
+ways.druid.ability.sonar.cast,Un grido acuto riecheggia da {count} sagome nell’oscurità.
+ways.druid.ability.cooldown,{ability} richiede {secs} s prima di poter essere invocata di nuovo.
+ways.druid.ability.needForm,Assumi una forma selvaggia prima di invocarne la voce.
+ways.druid.commune.name,Comunione con la terra
+ways.druid.commune.start,"Ti inginocchi e ascolti radici, vento e pietra..."
+ways.druid.commune.combat,Non puoi entrare in comunione con la terra con le lame sguainate.
+ways.druid.commune.cooldown,La terra ha parlato di recente; attendi prima di ripetere la comunione.
+ways.druid.commune.result,La terra risponde: {summary}
+ways.druid.weather.name,Armonia del cielo
+ways.druid.weather.cast,Offri una preghiera silenziosa a Kynareth; i cieli iniziano a placarsi.
+ways.druid.weather.cooldown,I cieli possono essere implorati solo una volta al giorno.
+ways.druid.weather.lockedRank,Armonia del cielo si sblocca al rango Custode del Wyrd.
+ways.druid.town.warn,I cittadini indietreggiano davanti alla tua forma selvaggia: torna umano prima che intervenga la guardia.
+ways.druid.town.guard,La guardia cittadina avanza per scacciare la bestia selvaggia dalle strade!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Grazia del vento
+ways.druid.hud.tideSkin,Pelle di marea
+ways.druid.lich.taintConsecrate,La macchia della non-morte respinge il boschetto vivo; cela la tua natura o purifica prima la macchia.
+ways.wildbond.defaultName,Compagno selvaggio
+ways.wildbond.stance.wait,Resta
+ways.wildbond.stance.defensive,Guardia
+ways.wildbond.stance.aggressive,Caccia
+ways.wildbond.stance.follow,Al piede
+ways.wildbond.trust.kin,Affine
+ways.wildbond.trust.loyal,Leale
+ways.wildbond.trust.wary,Calmo
+ways.wildbond.trust.skittish,Ombroso
+ways.wildbond.needWay,Giura la Via del Druido o la Via del Guardaboschi per stringere un Legame Selvaggio.
+ways.wildbond.notBeast,Solo le bestie indomite della natura rispondono a un Legame Selvaggio.
+ways.wildbond.needSprigganRank,Solo un Custode del Cuorelegno della Via del Druido può legarsi a uno spriggan.
+ways.wildbond.capFull,Il tuo Legame Selvaggio è già al completo ({cur}/{max}).
+ways.wildbond.tooFierce,Questa bestia è ancora troppo feroce per ascoltare il tuo richiamo.
+ways.wildbond.needCalmOrLure,Calma la bestia o offri un Richiamo Cuorselvaggio prima di stringere un legame.
+ways.wildbond.bonded,{name} risponde al tuo richiamo e cammina al tuo fianco.
+ways.wildbond.packFull,{name} non può portare più di {max} oggetti.
+ways.wildbond.epithetEarned,Sboccia una profonda fiducia: il tuo compagno è ora noto come {name}.
+ways.wildbond.petted,{name} si appoggia caldamente alla tua mano.
+ways.wildbond.needPoultice,Non hai alcun Impiastro Vivo per curare il tuo compagno.
+ways.wildbond.fed,{name} accetta l’Impiastro Vivo: forza e fiducia sono ripristinate.
+ways.wildbond.epithetLocked,Costruisci una fiducia più profonda con {name} prima di scegliere un epiteto.
+ways.wildbond.renamed,Il tuo compagno è ora noto come {name}.
+ways.wildbond.whistle.name,Fischietto delle bestie
+ways.wildbond.whistle.none,"Il tuo fischio si spande nella natura, ma nessuna bestia legata risponde."
+ways.wildbond.whistle.called,Un fischio deciso riporta al tuo fianco i compagni selvaggi.
+ways.wildbond.rescuedItems,Legame Selvaggio sopito: {count} oggetto/i restituito/i al tuo zaino.
+ways.wildbond.tameTitle,Legame Selvaggio: {name}
+ways.wildbond.tamePrompt,La creatura ti osserva quieta. Stringere un Legame Selvaggio?
+ways.wildbond.opt.bond,Lega come compagno selvaggio
+ways.wildbond.statusLine,PF: {hp}/{maxHp}  ·  Fiducia: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Accarezza e loda
+ways.wildbond.opt.feed,Cura con Impiastro Vivo
+ways.wildbond.opt.pack,Apri bisaccia ({cur}/{max})
+ways.wildbond.opt.stance,Cambia postura ({stance})
+ways.wildbond.stanceSet,Postura di {name}: {stance}.
+ways.wildbond.opt.epithet,Scegli epiteto
+ways.wildbond.opt.dismiss,Libera nelle terre selvagge
+ways.wildbond.dismissedItems,{name} torna alla natura. {count} oggetto/i restituito/i al tuo zaino.
+ways.wildbond.dismissed,{name} torna in pace nelle terre selvagge.
+ways.wildbond.recovered,{name} si è ripreso e trotterella di nuovo al tuo fianco.
+ways.wildbond.townWait,{name} attende pazientemente fuori dalle mura cittadine.
+ways.wildbond.knockedOut,{name} si ritira a curare le ferite e tornerà una volta guarito.
+ways.wildbond.levelUp,{name} diventa più feroce (Liv. {lvl})!
+ways.wildbond.roster.head,Compagni di Legame Selvaggio ({used} di {cap})
+ways.wildbond.roster.trust,Fiducia {n}% ({tier})
+ways.wildbond.epithet.1,Manto-d’Ombra
+ways.wildbond.epithet.2,Fauci-di-Spina
+ways.wildbond.epithet.3,Corrivento
+ways.wildbond.epithet.4,Guardaboschetto
+ways.wildbond.epithet.5,Zanna-di-Cenere
+ways.wildbond.epithet.6,Caccialuna
+ways.wildcraft.disabled,L’erboristeria silvestre druidica è attualmente disattivata.
+ways.wildcraft.needRank,Approfondisci la Via del Druido per preparare {name}.
+ways.wildcraft.needHerbs,Raccogli più erbe ({family}) per preparare {name}.
+ways.wildcraft.crafted,Preparato: {count}× {name}.
+ways.wildcraft.grove.combat,Non puoi piantare un Boschetto Sacro con le lame sguainate.
+ways.wildcraft.grove.wildOnly,Un Seme di Boschetto Sacro attecchisce solo in terra selvaggia aperta.
+ways.wildcraft.grove.water,Il seme non può attecchire sull’acqua.
+ways.wildcraft.grove.occupied,Pietra lavorata e avamposti soffocano il suolo qui; cerca terra selvaggia intatta.
+ways.wildcraft.poulticeUsed,L’Impiastro Vivo rimargina le ferite e allevia la fatica del viaggio.
+ways.wildcraft.grovePlanted,Germogli smeraldo innalzano un Santuario Vivo che protegge questo luogo per {days} giorno/i.
+ways.wildcraft.hearthbloomUsed,"Il calore dell’Infuso del Focolare si diffonde, rinsaldando respiro e membra."
+ways.wildcraft.wyrdPitchUsed,Resina e veleno selvatico rivestono i tuoi colpi per 90 secondi.
+ways.wildcraft.lureReady,Tieni il Richiamo Cuorselvaggio presso una bestia o abbinalo a un Richiamo del Cacciatore.
+ways.wildcraft.forage.doneToday,Oggi hai già raccolto tutto ciò che cresceva libero qui.
+ways.wildcraft.forage.found,Raccogli {count} erbe selvatiche dal sottobosco.
+ways.wildcraft.livingPoultice,Impiastro Vivo
+ways.wildcraft.livingPoultice.desc,"Ripristina il 35% di Salute in 25 s, cura sanguinamento e rigidità o ristora una bestia legata."
+ways.wildcraft.wildheartLure,Richiamo Cuorselvaggio
+ways.wildcraft.wildheartLure.desc,Attira e calma le bestie selvagge (+15 Fiducia al legame) e potenzia i Richiami del Cacciatore.
+ways.wildcraft.sacredGroveSeed,Seme di Boschetto Sacro
+ways.wildcraft.sacredGroveSeed.desc,Fuori dal combattimento pianta un Santuario Vivo segnato sulla mappa che protegge il riposo (-75% imboscate).
+ways.wildcraft.hearthbloomSteep,Infuso del Focolare
+ways.wildcraft.hearthbloomSteep.desc,Infuso riscaldante che sostiene la rigenerazione del vigore e allevia freddo o stanchezza.
+ways.wildcraft.wyrdPitchResin,Pece del Wyrd e Resina Velenosa
+ways.wildcraft.wyrdPitchResin.desc,"Riveste gli artigli per 90 s, estende i veleni sulle armi (+20%) e rende 1,5× frecce speciali e lacci del Guardaboschi."
+ways.wildcraft.hud.meta,Arte silvestre
+ways.wildcraft.wyrdPitchActive,Pece del Wyrd attiva ({secs} s)
+ways.wildcraft.poulticeActive,Impiastro Vivo in cura ({secs} s)
+ways.wildcraft.groveMapLabel,Boschetto Sacro
+ways.wildcraft.family.leaf,Qualsiasi foglia o fiore
+ways.wildcraft.family.berry,Qualsiasi bacca o frutto
+ways.wildcraft.family.root,"Qualsiasi radice, corteccia o muschio"
+ways.wildcraft.family.rare,Qualsiasi fungo selvatico o erba rara
+ways.druid.notice.title,Sussurro delle Terre Selvagge
+ways.druid.notice.activeBody,Taglialegna e pellegrini di Kynareth parlano di un turbamento nella natura vicina: {event}. Segui il vento verde per risanare la terra.
+ways.druid.notice.ambientBody,I sacerdoti di Kynareth notano bestie inquiete e radici corrotte lungo i margini indomiti di questa provincia. Percorri le terre selvagge alla chiamata della natura.
+ways.druid.nature.resolved,L’equilibrio torna a {site}; le terre selvagge respirano sollevate.
+ways.druid.nature.groveKeepers,Custodi del boschetto
+ways.druid.nature.blightCult,Seminatori di piaga
+ways.druid.nature.blightedGrove.c1,1. Scacciare [{f2}] e purificare l’altare corrotto
+ways.druid.nature.blightedGrove.c2,2. Purificare le radici in pace con rito spriggan o Seme di Boschetto Sacro (Recupero / Alterazione)
+ways.druid.nature.blightedGrove.c3,3. Lasciare il boschetto al suo destino
+ways.druid.nature.cagedBeast,Bestia in gabbia
+ways.druid.nature.poachers,Bracconieri
+ways.druid.nature.poacherCamp.c1,1. Spezzare la trappola e scacciare [{f2}] (bonus Legame Selvaggio)
+ways.druid.nature.poacherCamp.c2,2. Intimidire i cacciatori in forma di Grande orso o con fredda autorità (Vita di strada)
+ways.druid.nature.poacherCamp.c3,3. Riscattare la libertà della bestia (150 monete d’oro)
+ways.druid.nature.poacherCamp.c4,4. Passare oltre senza intervenire
+ways.druid.nature.wilds,Terre selvagge
+ways.druid.nature.cursedAlpha,Alfa tormentato
+ways.druid.nature.cursedBeast.c1,1. Sottomettere la bestia con cautela (tregua di 5 s sotto il 35% PF per purificarla)
+ways.druid.nature.cursedBeast.c2,2. Placare la maledizione da lontano (Recupero / Alterazione)
+ways.druid.nature.cursedBeast.c3,3. Girare al largo dalla bestia
+ways.druid.nature.loggers,Taglialegna
+ways.druid.nature.encroachment.c1,1. Tracciare un Confine d’Equilibrio tra villaggio e boschetto (Etichetta / Spriggan / Seme di Boschetto Sacro)
+ways.druid.nature.encroachment.c2,2. Scacciare [{f2}] fuori dal bosco sacro
+ways.druid.nature.encroachment.c3,3. Lasciare che taglialegna e foresta risolvano la contesa
+ways.druid.nature.ceasefire,L’alfa tormentato vacilla: gli alleati si fermano per 5 secondi così puoi purificare la maledizione!
+ways.druid.nature.blightedGrove.c4,2. Schierarsi con [{f2}] per raccogliere la linfa corrotta
+ways.druid.nature.poacherCamp.c2atk,2. Aiutare [{f2}] a catturare la preda per una quota delle pelli
+ways.druid.nature.cursedBeast.c4,2. Abbattere subito la bestia tormentata e prenderne la pelle
+ways.druid.nature.encroachment.c4,2. Schierarsi con [{f2}] per abbattere legname per il villaggio

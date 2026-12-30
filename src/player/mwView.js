@@ -36,6 +36,7 @@ import { mwCamera, MW_UNITS_PER_METER, FOCAL_HEIGHT, PITCH_LIMIT, MAX_DISTANCE }
 import { setCameraOrbiting } from './orbitFlag.js';
 import { fpArm } from '../combat/fpArm.js';
 import { playerFp3dOn, playerTp3dOn } from '../characters/npcBodies.js';
+import { registerDruidThirdHoldHandler } from '../systems/ways/druidForms.js';
 import { eotbCamera } from './eyeOfTheBeholder/eotbCamera.js';
 import { eotbBody } from './eyeOfTheBeholder/eotbBody.js';
 import { eotbWagon } from './eyeOfTheBeholder/eotbWagon.js';
@@ -279,7 +280,13 @@ const wrapPi = (a) => {
   return x - Math.PI;
 };
 
-const mwOrbitEligible = () => mwCanThirdPerson() && !eotbLane() && mwCamera.thirdPerson() && !heldThird && !heldFirst && !onDragon;
+const mwOrbitEligible = () =>
+  (mwCanThirdPerson() || !!druidForcedThird) &&
+  (!eotbLane() || !!druidForcedThird) &&
+  mwCamera.thirdPerson() &&
+  !heldThird &&
+  !heldFirst &&
+  !onDragon;
 const syncOrbitFlag = () => setCameraOrbiting(mwViewOrbiting());
 
 /** Reset all third-person orbit state and hybrid TogglePerspective latch immediately. */
@@ -442,7 +449,9 @@ export function mwViewFrame({
   // EOTB4: the other lane, resolved first and returned whole - its
   // camera keeps its own ladder, its own smoothing and its own
   // obstacle casts (EOTB2), and nothing of Morrowind's runs.
-  if (eotbLane()) {
+  // WAYS-W3: Druid 3P-only wild forms always ride mwCamera's pure spherecast/orbit math
+  // even when MW data is absent or EOTB is OFF (bypassing EOTB lane while druidForcedThird is held).
+  if (eotbLane() && !druidForcedThird) {
     fpArm.setViewMode('first');
     if (mwCamera.thirdPerson()) {
       mwCamera.restore({ firstPerson: true, baseDistance: mwCamera.baseDistance() });
@@ -503,7 +512,7 @@ export function mwViewFrame({
   // HT-WAIST: the Morrowind lane has the frame, so the sprite's lantern at the waist (and the light point it drew
   // from) stands down - one line here rather than one in each of the four hosts.
   eotbBody.standDown();
-  fpArm.setFpOff?.(!playerFp3dOn());
+  fpArm.setFpOff?.(!playerFp3dOn() || !!druidForcedThird);
   // RIDE-POV: the saddle first, before any queued notch can cross out of the head - COATS3D: unless the body sits a
   // 3D horse (the host's `horse`: the ridden horse's look, on a horse and not the cart - and HORSE-WALK's `slow`, the
   // motor's slow ride, which holds it under the gallop), which it can be seen on
@@ -525,7 +534,7 @@ export function mwViewFrame({
   }
   const wasThird = mwCamera.thirdPerson();
   if (pendingClicks) {
-    mwCamera.wheel(pendingClicks, { ready: fpArm.upperBodyReady(), allowFirstPerson: !orbitHeld });
+    mwCamera.wheel(pendingClicks, { ready: fpArm.upperBodyReady(), allowFirstPerson: !orbitHeld && !druidForcedThird });
     pendingClicks = 0;
   }
   // MW-D34: the focal height rides the actor's race HEIGHT (adjustScale's
@@ -537,8 +546,19 @@ export function mwViewFrame({
   // DRAGON-POV: out of the head on a dragon the camera starts at the foot's far end - the closest ring stands inside its body
   if (onDragon && !wasThird && mwCamera.thirdPerson())
     mwCamera.restore({ firstPerson: false, baseDistance: MAX_DISTANCE });
+  if (druidForcedThird && !mwCamera.thirdPerson()) {
+    mwCamera.restore({ firstPerson: false, baseDistance: mwCamera.baseDistance() });
+  }
   if (mwCamera.thirdPerson()) {
-    if (!mwCanThirdPerson() || !fpArm.setViewMode('third')) {
+    if (druidForcedThird) {
+      // WAYS-W3: Keep 3P camera locked even without MW data or with EOTB OFF; use 3D creature body if ready, else 2D sprite.
+      if (mwCanThirdPerson() && fpArm.thirdCreatureActive?.()) {
+        fpArm.setViewMode('third');
+      } else {
+        fpArm.setViewMode('first');
+        fpArm.setFpOff?.(true);
+      }
+    } else if (!mwCanThirdPerson() || !fpArm.setViewMode('third')) {
       // The body refused, was turned off, or was never built: fall back
       // rather than float an empty camera - and if EOTB is enabled while
       // the Morrowind body is off, hand third person over to it so its
@@ -622,8 +642,8 @@ export function mwViewWheel(deltaY) {
   // EOTB4: the SAME notch, handed to whichever body answers. Both
   // ladders read a click the same way round - negative is out of the
   // head - so nothing about the sign moves at the seam.
-  if (eotbLane()) return eotbCamera.wheel(clicks);
-  if (mwCamera.mode() === 'first' && clicks < 0 && (!mwCanThirdPerson() || mounted)) return false; // RIDE-POV: no saddle to show
+  if (eotbLane() && !druidForcedThird) return eotbCamera.wheel(clicks);
+  if (!druidForcedThird && mwCamera.mode() === 'first' && clicks < 0 && (!mwCanThirdPerson() || mounted)) return false; // RIDE-POV: no saddle to show
   pendingClicks += clicks; // flushed once per frame (actionbindings.lua:113-114)
   return true;
 }
@@ -652,6 +672,7 @@ export function mwViewPendingClicks() {
  * where the player left the camera. Answers whether the view moved.
  */
 export function mwViewFirstPerson() {
+  if (druidForcedThird) return false; // WAYS-W3: Druid wild forms are strictly 3P-only
   mwViewResetOrbit();
   if (heldFirst) heldFirst.changed = false; // AUDIT CAPTAIN'S SEA S8: the head wanted for itself (MAP-POV) - the glass hands nothing back
   if (eotbLane()) {
@@ -685,7 +706,7 @@ export function mwViewTogglePerspective() {
 /** STEED-UI: whether the toggle would turn the view now - the saddle panel's View button stands only where it does
  *  (a lane with a third person, not held, not in the head of a seat that keeps it - RIDE-POV's `mounted`). */
 export function mwViewCanTogglePerspective() {
-  if (heldThird || heldFirst) return false; // SPYGLASS: nor while the glass holds the head
+  if (heldThird || heldFirst || druidForcedThird) return false; // SPYGLASS / WAYS-W3: locked while glass or wild form holds view
   if (eotbLane() || mwCamera.thirdPerson()) return true;
   return !!fpArm.canThirdPerson() && !mounted;
 }
@@ -699,6 +720,60 @@ export function mwViewCanTogglePerspective() {
  * marker is the traveller. Answers whether a body is held.
  */
 let heldThird = null; // null, or { lane: 'eotb'|'mw'|null, changed: boolean }
+/** WAYS-W3: Independent 3P-only hold for Druid Wild Forms (separate from Travel View heldThird & Spyglass heldFirst). */
+let druidForcedThird = null; // null, or { prevFirstPerson: boolean, prevBaseDistance: number, prevEotbThird: boolean }
+
+/**
+ * WAYS-W3: Locks the camera into third-person via mwCamera (working even without MW data or with EOTB OFF),
+ * preserving the player's pre-shift camera for `mwViewSaveCamera()` and clean restoration on revert.
+ */
+export function mwViewHoldDruidThird(on) {
+  if (on) {
+    mwViewResetOrbit();
+    if (druidForcedThird) return true;
+    if (heldFirst) mwViewHoldFirst(false);
+    const inEotb = eotbLane();
+    const prevEotbThird = inEotb && !!eotbCamera.thirdPerson();
+    const prevFirstPerson = inEotb ? !prevEotbThird : !mwCamera.thirdPerson();
+    const prevBaseDistance = mwCamera.baseDistance();
+    if (prevEotbThird) eotbCamera.toggleOffset(false);
+    mwCamera.restore({ firstPerson: false, baseDistance: prevBaseDistance });
+    if (mwCanThirdPerson() && fpArm.thirdCreatureActive?.()) {
+      fpArm.setViewMode('third');
+    } else {
+      fpArm.setViewMode('first');
+      fpArm.setFpOff?.(true);
+    }
+    druidForcedThird = { prevFirstPerson, prevBaseDistance, prevEotbThird };
+    return true;
+  }
+  if (!druidForcedThird) return false;
+  const d = druidForcedThird;
+  druidForcedThird = null;
+  if (heldThird) {
+    // Preserve player's pre-shift 1P preference so closing Travel View later returns to 1P cleanly
+    if (d.prevFirstPerson) heldThird.changed = true;
+  } else {
+    if (d.prevFirstPerson) {
+      mwIntoHead();
+    } else if (d.prevEotbThird && eotbLane()) {
+      mwCamera.restore({ firstPerson: true, baseDistance: d.prevBaseDistance });
+      fpArm.setViewMode('first');
+      eotbCamera.toggleOffset(true);
+    } else if (mwCanThirdPerson()) {
+      mwCamera.restore({ firstPerson: false, baseDistance: d.prevBaseDistance });
+      fpArm.setViewMode('third');
+    } else {
+      mwIntoHead();
+    }
+  }
+  fpArm.setFpOff?.(!playerFp3dOn());
+  return true;
+}
+
+/** WAYS-W3: Whether Druid 3P-only wild form currently holds the camera. */
+export const mwViewDruidForcedThird = () => !!druidForcedThird;
+registerDruidThirdHoldHandler((on) => mwViewHoldDruidThird(on));
 export function mwViewHoldThird(on) {
   if (on) {
     mwViewResetOrbit();
@@ -706,6 +781,10 @@ export function mwViewHoldThird(on) {
     // AUDIT CAPTAIN'S SEA S8: the glass's hold handed back first - the view reads the body the player stood in, never the
     // head the glass borrowed (its release a frame later was refused under this hold, and the view's put the head back)
     if (heldFirst) mwViewHoldFirst(false);
+    if (druidForcedThird) {
+      heldThird = { lane: 'mw', changed: false };
+      return true;
+    }
     if (eotbLane()) {
       const was = eotbCamera.thirdPerson();
       if (!was) eotbCamera.toggleOffset(true);
@@ -727,6 +806,10 @@ export function mwViewHoldThird(on) {
   if (!heldThird) return false;
   const h = heldThird;
   heldThird = null;
+  if (druidForcedThird) {
+    if (h.changed) druidForcedThird.prevFirstPerson = true;
+    return true;
+  }
   if (h.changed && h.lane === 'eotb' && eotbCamera.thirdPerson()) eotbCamera.toggleOffset(false);
   else if (h.changed && h.lane === 'mw') mwIntoHead();
   return true;
@@ -741,6 +824,7 @@ export function mwViewHoldThird(on) {
 let heldFirst = null; // null, or { changed: boolean, lane: 'eotb'|'mw' } - whether the hold took the body INTO the head, and whose
 export function mwViewHoldFirst(on) {
   if (on) {
+    if (druidForcedThird) return false; // WAYS-W3: Spyglass refused cleanly in Druid wild form
     mwViewResetOrbit();
     if (heldFirst) return true;
     if (heldThird) return false;
@@ -759,7 +843,7 @@ export const mwViewHeldFirst = () => !!heldFirst;
 /** CANDLE-POV: is the camera out of the head now, on whichever body answers (the travel view's hold included)? The
  *  classic view has no third person. */
 export const mwViewThirdPerson = () =>
-  !!heldThird || (eotbLane() ? !!eotbCamera.thirdPerson() : mwCanThirdPerson() && mwCamera.thirdPerson());
+  !!druidForcedThird || !!heldThird || (eotbLane() ? !!eotbCamera.thirdPerson() : mwCanThirdPerson() && mwCamera.thirdPerson());
 /** TV1: is a body held out of the head for the travel view (the pins' read). */
 export const mwViewHeldThird = () => (heldThird ? heldThird.lane : undefined);
 /** AUDIT DEEP T1-10: did the hold take the body OUT of the head (it was in first person)? The view's rise and fall then
@@ -769,6 +853,9 @@ export const mwViewHoldChanged = () => !!heldThird?.changed;
  *  its body (a save taken under the view came back in third person). */
 export function mwViewSaveCamera() {
   const s = mwCamera.state();
+  if (druidForcedThird) {
+    return { ...s, firstPerson: druidForcedThird.prevFirstPerson, baseDistance: druidForcedThird.prevBaseDistance };
+  }
   if (eotbLane()) {
     const third = !!eotbCamera.thirdPerson();
     if (heldFirst?.changed && heldFirst.lane === 'eotb') return { ...s, firstPerson: false };
@@ -946,6 +1033,7 @@ export function mwViewTransition(kind) {
 export function mwViewLoadPose(pose, inside = false) {
   mwViewResetOrbit();
   heldFirst = null; // AUDIT CAPTAIN'S SEA S8: a load decides the view - the glass hands nothing back over it
+  druidForcedThird = null; // WAYS-W3: a load always clears transient wild form hold
   if (pose) {
     mwCamera.restore(pose);
     if (typeof pose.firstPerson === 'boolean') {
@@ -971,6 +1059,7 @@ export function mwViewLoadPose(pose, inside = false) {
 export function mwViewNewGame(inside = false) {
   mwViewResetOrbit();
   heldFirst = null; // AUDIT CAPTAIN'S SEA S8: a new game's view its own
+  druidForcedThird = null; // WAYS-W3: fresh game starts clear
   eotbCamera.onNewGame(inside);
 }
 
@@ -1019,8 +1108,8 @@ export function mwViewWagonActivate(mode, doors) {
  *  the sprite body is the one on screen, the first two unless the mod's
  *  own Compatibility keys say to leave them. Off the lane: nothing hides. */
 export function mwViewHides() {
-  // TV1: under the travel view the camera is hundreds of metres up - no first-person hand, horse or weapon belongs on it
-  if (heldThird) return { weapon: true, horse: true, spellHands: true };
+  // TV1 / WAYS-W3: under travel view or Druid 3P-only wild form, suppress all first-person weapon/horse/spell hands
+  if (heldThird || druidForcedThird) return { weapon: true, horse: true, spellHands: true };
   const hides = eotbLane() ? eotbBody.hides() : { weapon: false, horse: false, spellHands: false };
   // HORSE-POV (2026-10-12, the owner: "when using the morrowind models for the horse, the 2d sprite is still painted on
   // the screen, especially in third person"): the riding sprite is the view from the saddle. The Morrowind body in third
@@ -1049,6 +1138,20 @@ export function mwViewDrawBody(canvas, { proj, view, eye, feet, yaw, viewYaw = y
     spriteFacing = null;
     return false;
   } // DRAGON-POV: the dragon's sprite carries its rider
+  if (druidForcedThird) {
+    // WAYS-W3: In wild form draw MW 3D creature body only if active; otherwise return false so druidHost.draw2dBody() paints 2D MobileUnit
+    if (!mwCanThirdPerson() || !fpArm.thirdCreatureActive?.() || !mwCamera.thirdPerson()) return false;
+    return fpArm.drawThird(canvas, {
+      proj,
+      view,
+      eye,
+      feet,
+      yaw,
+      grow: face?.grow > 1 ? face.grow : 1,
+      up: face?.up ?? null,
+      horse: null,
+    });
+  }
   if (eotbLane()) {
     const drawn = drawEotbBody(canvas, { proj, view, eye, feet, yaw: viewYaw, face });
     spriteFigure = drawn ? eotbFigure() : null;

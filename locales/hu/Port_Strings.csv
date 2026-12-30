@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,"Útjeleket és figyelmeztetéseket cserélsz, és 
 ways.track.intelReplyTavern,Összeveted a nyomjeleket és szóbeszédeket a törzsvendégekkel a biztonságosabb úthoz ma.
 ways.track.intelReplyTraveler,"Összeveted az útjeleket a tűzhely melletti utazóval, biztonságosabb ösvényeket jelölve holnapra."
 ways.track.travelerIntelOpt,[Nyomjegyzetek] Útjelek és nyomok összehasonlítása
+ways.druid.form.wolf,Erdei farkas
+ways.druid.form.bear,Nagy medve
+ways.druid.form.bat,Óriás denevér
+ways.druid.form.spriggan,Tövises spriggan
+ways.druid.shift.enter,Csontjaid engednek a vadonnak — felveszed e formát: {form}.
+ways.druid.shift.revert,"A vad alak szertefoszlik, és újra halandó testben állsz."
+ways.druid.shift.lockedRank,"A Druida Útja még nem elég mély ahhoz, hogy felvedd e formát: {form}."
+ways.druid.shift.lockedLycan,"Hircine vére uralkodik; egyetlen druida alak sem felel, amíg a fenevad irányít."
+ways.druid.shift.lockedOnline,Vad alakok nem szőhetők más utazók oldalán járva.
+ways.druid.shift.lockedDisabled,A druida alakváltás jelenleg ki van kapcsolva a beállításokban.
+ways.druid.shift.noCast,Csak a Tövises spriggan képes varázsolni vad alakban.
+ways.druid.shift.noSpyglass,Fenevad szeme nem képes távcsőbe nézni.
+ways.druid.bat.featherGrace,Erdei szél fuvallata lágyítja az ereszkedésed.
+ways.druid.bat.winded,Szárnyaid elfáradnak és veszítenek a felhajtóerőből — keress pihenőhelyet!
+ways.druid.bat.warded,Titkos védővarázs szorítja lefelé a szárnyaidat.
+ways.druid.ability.howl.name,Falkavonyítás
+ways.druid.ability.howl.cast,"Vonyításod végiggördül a vadonon, rokonokat hív és {count} élő jelenlétet szimatol."
+ways.druid.ability.roar.name,Medvebőgés
+ways.druid.ability.roar.cast,Mennydörgő bőgés rázza meg előtted a földet.
+ways.druid.ability.sonar.name,Visszhang-tájékozódás
+ways.druid.ability.sonar.cast,Éles kiáltás verődik vissza {count} alakról a sötétben.
+ways.druid.ability.cooldown,A(z) {ability} még {secs} mp múlva hívható újra.
+ways.druid.ability.needForm,"Vegyél fel vad alakot, mielőtt a hangját hívnád."
+ways.druid.commune.name,Eggyéválás a földdel
+ways.druid.commune.start,"Letérdelsz, és figyeled a gyökeret, a szelet és a követ..."
+ways.druid.commune.combat,Kivont pengével nem egyesülhetsz a földdel.
+ways.druid.commune.cooldown,A föld nemrég szólt; várj az újabb eggyéválással.
+ways.druid.commune.result,A föld válasza: {summary}
+ways.druid.weather.name,Időjárás-harmónia
+ways.druid.weather.cast,Csendes imát mondasz Kynarethhez; az égbolt enyhülni kezd.
+ways.druid.weather.cooldown,Az eget naponta csak egyszer lehet kérlelni.
+ways.druid.weather.lockedRank,Az Időjárás-harmónia a Wyrd-Őrző fokozaton nyílik meg.
+ways.druid.town.warn,"A városlakók visszahőkölnek vad alakodtól — változz vissza, mielőtt az őrség közbelép."
+ways.druid.town.guard,"A városi őrség megindul, hogy elűzze a vadállatot az utcákról!"
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Szélkegy
+ways.druid.hud.tideSkin,Dagálybőr
+ways.druid.lich.taintConsecrate,Az élőholtság mocska taszítja az élő ligetet; leplezd valódat vagy előbb tisztítsd meg a mocskot.
+ways.wildbond.defaultName,Vad társ
+ways.wildbond.stance.wait,Marad
+ways.wildbond.stance.defensive,Őriz
+ways.wildbond.stance.aggressive,Vadász
+ways.wildbond.stance.follow,Lábhoz
+ways.wildbond.trust.kin,Rokonlélek
+ways.wildbond.trust.loyal,Hűséges
+ways.wildbond.trust.wary,Nyugodt
+ways.wildbond.trust.skittish,Félénk
+ways.wildbond.needWay,Tegyél esküt a Druida vagy a Kószák Útjára Vad-Kötelék létrehozásához.
+ways.wildbond.notBeast,Csak a vadon szelídítetlen állatai felelhetnek a Vad-Kötelékre.
+ways.wildbond.needSprigganRank,Csak a Druida Útjának Szívfa-Őrzője köthet szövetséget spriggan-nal.
+ways.wildbond.capFull,A Vad-Köteléked már megtelt ({cur}/{max}).
+ways.wildbond.tooFierce,"Ez a fenevad még túl vad ahhoz, hogy hallgasson a hívásodra."
+ways.wildbond.needCalmOrLure,Nyugtasd le a vadat vagy kínálj Vadszív-Csalit a kötés előtt.
+ways.wildbond.bonded,"{name} válaszol a hívásodra, és melletted lépdel."
+ways.wildbond.packFull,{name} nem vihet többet {max} tárgynál.
+ways.wildbond.epithetEarned,Mély bizalom bontakozik ki — társad neve mától {name}.
+ways.wildbond.petted,{name} melegen a kezedhez bújik.
+ways.wildbond.needPoultice,Nincs Élő Borogatásod társad ápolásához.
+ways.wildbond.fed,{name} elfogadja az Élő Borogatást — ereje és bizalma helyreáll.
+ways.wildbond.epithetLocked,"Építs mélyebb bizalmat {name} iránt, mielőtt melléknevet választasz."
+ways.wildbond.renamed,Társad új neve: {name}.
+ways.wildbond.whistle.name,Vadsíp
+ways.wildbond.whistle.none,"Füttyöd elszáll a vadonba, de egyetlen kötött állat sem felel."
+ways.wildbond.whistle.called,Éles fütty hívja vissza vad társaidat a lábadhoz.
+ways.wildbond.rescuedItems,Vad-Kötelék elcsendesült: {count} hordozott tárgy visszakerült a hátizsákodba.
+ways.wildbond.tameTitle,Vad-Kötelék: {name}
+ways.wildbond.tamePrompt,A lény nyugodtan figyel téged. Létrehozol Vad-Köteléket?
+ways.wildbond.opt.bond,Kötés vad társként
+ways.wildbond.statusLine,ÉP: {hp}/{maxHp}  ·  Bizalom: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Simogatás és dicséret
+ways.wildbond.opt.feed,Ápolás Élő Borogatással
+ways.wildbond.opt.pack,Málha megnyitása ({cur}/{max})
+ways.wildbond.opt.stance,Tartás váltása ({stance})
+ways.wildbond.stanceSet,{name} tartása: {stance}.
+ways.wildbond.opt.epithet,Melléknév választása
+ways.wildbond.opt.dismiss,Elengedés a vadonba
+ways.wildbond.dismissedItems,{name} visszatér a vadonba. {count} tárgy visszakerült a hátizsákodba.
+ways.wildbond.dismissed,{name} békében visszatér a vadonba.
+ways.wildbond.recovered,"{name} felépült, és újra melletted üget."
+ways.wildbond.townWait,{name} türelmesen vár a városfalakon kívül.
+ways.wildbond.knockedOut,"{name} visszavonul sebeit nyalogatni, és felépülve visszatér."
+ways.wildbond.levelUp,{name} vadabbá válik ({lvl}. szint)!
+ways.wildbond.roster.head,Vad-Kötelék társak ({used} / {cap})
+ways.wildbond.roster.trust,Bizalom {n}% ({tier})
+ways.wildbond.epithet.1,Árnybunda
+ways.wildbond.epithet.2,Tövisállkapocs
+ways.wildbond.epithet.3,Szélfutó
+ways.wildbond.epithet.4,Ligetőr
+ways.wildbond.epithet.5,Hamuagyar
+ways.wildbond.epithet.6,Holdleső
+ways.wildcraft.disabled,A druida vadfüvészet jelenleg ki van kapcsolva.
+ways.wildcraft.needRank,Mélyítsd el a Druida Útját e készítményhez: {name}.
+ways.wildcraft.needHerbs,Gyűjts több gyógynövényt ({family}) ehhez: {name}.
+ways.wildcraft.crafted,Elkészítve: {count}× {name}.
+ways.wildcraft.grove.combat,Kivont pengével nem ültethetsz Szent Ligetet.
+ways.wildcraft.grove.wildOnly,A Szent Liget Magja csak nyílt vad földben ver gyökeret.
+ways.wildcraft.grove.water,A mag nem verhet gyökeret a vízen.
+ways.wildcraft.grove.occupied,Faragott kő és őrhelyek fojtják itt a talajt; keress érintetlen vad földet.
+ways.wildcraft.poulticeUsed,Az Élő Borogatás összeforrasztja a sebeket és enyhíti az úti fáradtságot.
+ways.wildcraft.grovePlanted,"Smaragd hajtások emelnek Élő Szentélyt, amely {days} napig óvja e helyet."
+ways.wildcraft.hearthbloomUsed,"A Tűzhelyvirág Főzet melege szétárad, megnyugtatva a légzést és a tagokat."
+ways.wildcraft.wyrdPitchUsed,Gyanta és vad méreg vonja be csapásaidat 90 másodpercre.
+ways.wildcraft.lureReady,Tartsd a Vadszív-Csalit vadállat közelében vagy párosítsd Vadászcsalival.
+ways.wildcraft.forage.doneToday,"Ma már leszedtél mindent, ami itt szabadon nőtt."
+ways.wildcraft.forage.found,Összeszedtél {count} vad gyógynövényt az aljnövényzetből.
+ways.wildcraft.livingPoultice,Élő Borogatás
+ways.wildcraft.livingPoultice.desc,"25 mp alatt 35% életerőt tölt vissza, elmulasztja a vérzést és merevséget, vagy gyógyít egy kötött vadat."
+ways.wildcraft.wildheartLure,Vadszív-Csali
+ways.wildcraft.wildheartLure.desc,"Odavonzza és megnyugtatja a vadállatokat (+15 bizalom kötéskor), és felerősíti a Vadászcsalikat."
+ways.wildcraft.sacredGroveSeed,Szent Liget Magja
+ways.wildcraft.sacredGroveSeed.desc,"Harcon kívül térképen jelölt Élő Szentélyt növeszt, amely védi a pihenést (-75% rajtaütés)."
+ways.wildcraft.hearthbloomSteep,Tűzhelyvirág Főzet
+ways.wildcraft.hearthbloomSteep.desc,"Melegítő főzet, amely erősíti az állóképesség-visszatöltődést és enyhíti a hideget vagy fáradtságot."
+ways.wildcraft.wyrdPitchResin,Wyrd-Szurok és Méreggyanta
+ways.wildcraft.wyrdPitchResin.desc,"90 mp-re bevonja a karmokat, növeli a fegyvermérgek idejét (+20%), és 1,5× különleges Kósza nyilat és csapdát ad."
+ways.wildcraft.hud.meta,Vadfüvészet
+ways.wildcraft.wyrdPitchActive,Wyrd-Szurok aktív ({secs} mp)
+ways.wildcraft.poulticeActive,Élő Borogatás gyógyít ({secs} mp)
+ways.wildcraft.groveMapLabel,Szent Liget
+ways.wildcraft.family.leaf,Bármely levél vagy virág
+ways.wildcraft.family.berry,Bármely bogyó vagy gyümölcs
+ways.wildcraft.family.root,"Bármely gyökér, kéreg vagy moha"
+ways.wildcraft.family.rare,Bármely vadgomba vagy ritka gyógynövény
+ways.druid.notice.title,A Vadon Suttogása
+ways.druid.notice.activeBody,Favágók és Kynareth zarándokai zavarról beszélnek a közeli vadonban: {event}. Kövesd a zöld szelet a föld gyógyításáért.
+ways.druid.notice.ambientBody,Kynareth papjai nyugtalan vadakról és rothadó gyökerekről számolnak be a tartomány vad peremén. Lépj a nyílt vadonba a természet hívására.
+ways.druid.nature.resolved,Az egyensúly visszatér ide: {site}; a vadon fellélegzik.
+ways.druid.nature.groveKeepers,Ligetőrzők
+ways.druid.nature.blightCult,Rontásvetők
+ways.druid.nature.blightedGrove.c1,"1. Űzd el őket: [{f2}], és tisztítsd meg a meggyalázott oltárt"
+ways.druid.nature.blightedGrove.c2,2. Tisztítsd meg békésen a gyökereket spriggan rítussal vagy Szent Liget Magjával (Helyreállítás / Átváltoztatás)
+ways.druid.nature.blightedGrove.c3,3. Hagyd sorsára a ligetet
+ways.druid.nature.cagedBeast,Ketrecbe zárt vad
+ways.druid.nature.poachers,Orvvadászok
+ways.druid.nature.poacherCamp.c1,1. Törd szét a hurkot és űzd el őket: [{f2}] (Vad-Kötelék bónusz)
+ways.druid.nature.poacherCamp.c2,2. Félemlítsd meg a csapdázókat Nagy medve alakban vagy hideg tekintéllyel (Utcai jártasság)
+ways.druid.nature.poacherCamp.c3,3. Váltsd meg a vad szabadságát (150 arany)
+ways.druid.nature.poacherCamp.c4,4. Sétálj el beavatkozás nélkül
+ways.druid.nature.wilds,Vadon
+ways.druid.nature.cursedAlpha,Meggyötört alfa
+ways.druid.nature.cursedBeast.c1,1. Fékezd meg óvatosan a vadat (5 mp tűzszünet 35% ÉP alatt a tisztításhoz)
+ways.druid.nature.cursedBeast.c2,2. Csillapítsd az átkot távolról (Helyreállítás / Átváltoztatás)
+ways.druid.nature.cursedBeast.c3,3. Kerüld el messziről a vadat
+ways.druid.nature.loggers,Favágó csapat
+ways.druid.nature.encroachment.c1,1. Jelölj ki Egyensúly-határt falu és liget között (Illemtan / Spriggan / Szent Liget Magja)
+ways.druid.nature.encroachment.c2,2. Űzd ki őket [{f2}] a szent erdőből
+ways.druid.nature.encroachment.c3,3. Hagyd a favágókra és az erdőre a vitát
+ways.druid.nature.ceasefire,"A meggyötört alfa meginog — a szövetségesek 5 másodpercre visszafogják magukat, hogy megtisztíthasd az átkot!"
+ways.druid.nature.blightedGrove.c4,2. Állj [{f2}] oldalára a megrontott nedv begyűjtéséért
+ways.druid.nature.poacherCamp.c2atk,2. Segíts [{f2}] csapatának megtartani a zsákmányt a prémek részéért
+ways.druid.nature.cursedBeast.c4,2. Terítsd le azonnal a meggyötört vadat a prémjéért
+ways.druid.nature.encroachment.c4,2. Állj [{f2}] oldalára fát dönteni a falu számára

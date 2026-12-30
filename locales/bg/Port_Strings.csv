@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Обменяте знаци и предупрежд
 ways.track.intelReplyTavern,Сравнявате следи и слухове с редовните посетители и си осигурявате по-безопасен път днес.
 ways.track.intelReplyTraveler,Сравнявате пътни знаци с пътника край огнището и чертаете по-безопасен маршрут за утре.
 ways.track.travelerIntelOpt,[Бележки за пътя] Сравни пътни знаци и следи
+ways.druid.form.wolf,Горски вълк
+ways.druid.form.bear,Велик мечок
+ways.druid.form.bat,Гигантски прилеп
+ways.druid.form.spriggan,Трънен сприган
+ways.druid.shift.enter,Костите ви се подчиняват на дивото — приемате облика на {form}.
+ways.druid.shift.revert,Дивият облик се разсейва и отново стоите в смъртна форма.
+ways.druid.shift.lockedRank,"Пътят на друида все още не е достатъчно дълбок, за да приемете облика на {form}."
+ways.druid.shift.lockedLycan,"Кръвта на Хирсин владее над вас — друидските форми не откликват, докато звярът ви управлява."
+ways.druid.shift.lockedOnline,"Диви форми не могат да се тъкат, докато вървите редом с други пътници."
+ways.druid.shift.lockedDisabled,Друидското преобразяване в момента е изключено в настройките ви.
+ways.druid.shift.noCast,Само Трънният сприган може да тъче заклинания в див облик.
+ways.druid.shift.noSpyglass,Зверските очи не могат да гледат през далекоглед.
+ways.druid.bat.featherGrace,Порив на горски вятър смекчава спускането ви.
+ways.druid.bat.winded,Крилете ви се уморяват и губят подем — потърсете опора!
+ways.druid.bat.warded,Магическа преграда притиска крилете ви надолу.
+ways.druid.ability.howl.name,Вой на глутницата
+ways.druid.ability.howl.cast,"Воят ви се носи над пустошта, зовейки сродници и усещайки {count} живи присъствия."
+ways.druid.ability.roar.name,Мечи рев
+ways.druid.ability.roar.cast,Гръмотевичен рев разтърсва земята пред вас.
+ways.druid.ability.sonar.name,Ехолокация
+ways.druid.ability.sonar.cast,Остър вик отеква обратно от {count} силуета в мрака.
+ways.druid.ability.cooldown,"{ability} се нуждае от {secs} сек, преди да бъде призовано отново."
+ways.druid.ability.needForm,"Приемете див облик, преди да призовете гласа му."
+ways.druid.commune.name,Единение със земята
+ways.druid.commune.start,"Коленичите и се вслушвате в корени, вятър и камък..."
+ways.druid.commune.combat,"Не можете да се слеете със земята, докато остриетата са извадени."
+ways.druid.commune.cooldown,Земята проговори наскоро; изчакайте преди ново единение.
+ways.druid.commune.result,Земята отговаря: {summary}
+ways.druid.weather.name,Хармония на времето
+ways.druid.weather.cast,Отправяте тиха молитва към Кинарет; небесата започват да омекват.
+ways.druid.weather.cooldown,Към небесата може да се отправя молба само веднъж на ден.
+ways.druid.weather.lockedRank,Хармония на времето се отключва при Пазител на Вирда.
+ways.druid.town.warn,"Гражданите отстъпват уплашено от дивия ви облик — върнете се в човешка форма, преди стражата да се намеси."
+ways.druid.town.guard,Градската стража се втурва да прогони дивия звяр от улиците!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Милост на вятъра
+ways.druid.hud.tideSkin,Дар на прилива
+ways.druid.lich.taintConsecrate,Тленната поквара на нежит отблъсква живата горичка; прикрийте естеството си или първо пречистете покварата.
+ways.wildbond.defaultName,Див спътник
+ways.wildbond.stance.wait,Стой
+ways.wildbond.stance.defensive,Пази
+ways.wildbond.stance.aggressive,Ловувай
+ways.wildbond.stance.follow,Редом
+ways.wildbond.trust.kin,Сроден
+ways.wildbond.trust.loyal,Верен
+ways.wildbond.trust.wary,Спокоен
+ways.wildbond.trust.skittish,Плашлив
+ways.wildbond.needWay,"Положете клетва по Пътя на друида или Пътя на следотърсача, за да създадете Дива връзка."
+ways.wildbond.notBeast,Само диви зверове от пустошта могат да откликнат на Дива връзка.
+ways.wildbond.needSprigganRank,Само Пазител на Сърцевината по Пътя на друида може да се свърже със сприган.
+ways.wildbond.capFull,Вашата Дива връзка вече е пълна ({cur}/{max}).
+ways.wildbond.tooFierce,"Този звяр все още е твърде свиреп, за да чуе зова ви."
+ways.wildbond.needCalmOrLure,"Успокойте звяра или предложете Сърцевинна примамка, преди да създадете връзка."
+ways.wildbond.bonded,{name} откликва на зова ви и тръгва редом с вас.
+ways.wildbond.packFull,{name} не може да носи повече от {max} предмета.
+ways.wildbond.epithetEarned,Дълбоко доверие разцъфва — спътникът ви вече носи името {name}.
+ways.wildbond.petted,{name} се притиска топло в дланта ви.
+ways.wildbond.needPoultice,"Нямате Жива лапа, за да се погрижите за спътника си."
+ways.wildbond.fed,{name} приема Живата лапа — силите и доверието са възстановени.
+ways.wildbond.epithetLocked,"Изградете по-дълбоко доверие с {name}, преди да изберете прозвище."
+ways.wildbond.renamed,Спътникът ви вече е известен като {name}.
+ways.wildbond.whistle.name,Зверска свирка
+ways.wildbond.whistle.none,"Свирката ви отеква в дивото, но никой свързан звяр не отговаря."
+ways.wildbond.whistle.called,Остър свист връща дивите ви спътници до крака ви.
+ways.wildbond.rescuedItems,Дивата връзка утихна: {count} носен(и) предмет(а) са върнати в раницата ви.
+ways.wildbond.tameTitle,Дива връзка: {name}
+ways.wildbond.tamePrompt,Съществото ви наблюдава спокойно. Да създадете Дива връзка?
+ways.wildbond.opt.bond,Свържи като див спътник
+ways.wildbond.statusLine,Здр.: {hp}/{maxHp}  ·  Доверие: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Погали и похвали
+ways.wildbond.opt.feed,Лекувай с Жива лапа
+ways.wildbond.opt.pack,Отвори дисаги ({cur}/{max})
+ways.wildbond.opt.stance,Смени стойка ({stance})
+ways.wildbond.stanceSet,Стойка на {name}: {stance}.
+ways.wildbond.opt.epithet,Избери прозвище
+ways.wildbond.opt.dismiss,Пусни в дивото
+ways.wildbond.dismissedItems,{name} се връща в дивото. {count} предмет(а) са върнати в раницата ви.
+ways.wildbond.dismissed,{name} се връща в дивото в мир.
+ways.wildbond.recovered,{name} се възстанови и отново крачи до вас.
+ways.wildbond.townWait,{name} чака търпеливо извън градските стени.
+ways.wildbond.knockedOut,"{name} се оттегля да ближе рани и ще се върне, щом закрепне."
+ways.wildbond.levelUp,{name} става по-свиреп (нив. {lvl})!
+ways.wildbond.roster.head,Спътници от Дива връзка ({used} от {cap})
+ways.wildbond.roster.trust,Доверие {n}% ({tier})
+ways.wildbond.epithet.1,Сенкокож
+ways.wildbond.epithet.2,Тръночелюст
+ways.wildbond.epithet.3,Ветробег
+ways.wildbond.epithet.4,Пазител на Гората
+ways.wildbond.epithet.5,Пепелоклик
+ways.wildbond.epithet.6,Лунослед
+ways.wildcraft.disabled,Друидското билкарство в момента е изключено.
+ways.wildcraft.needRank,"Задълбочете Пътя на друида, за да приготвите {name}."
+ways.wildcraft.needHerbs,"Съберете още билки ({family}), за да приготвите {name}."
+ways.wildcraft.crafted,Приготвено: {count}× {name}.
+ways.wildcraft.grove.combat,"Не можете да засадите Свещена горичка, докато остриетата са извадени."
+ways.wildcraft.grove.wildOnly,Семето на Свещена горичка може да пусне корени само в открита дива почва.
+ways.wildcraft.grove.water,Семето не може да пусне корени във вода.
+ways.wildcraft.grove.occupied,Дялан камък и стражеви постове задушават почвата тук; намерете недокосната дива земя.
+ways.wildcraft.poulticeUsed,Живата лапа затваря раните и облекчава пътната умора.
+ways.wildcraft.grovePlanted,"Изумрудени филизи израстват в Живо светилище, закриляйки тази земя за {days} ден(а)."
+ways.wildcraft.hearthbloomUsed,"Топлина се разлива от Огнищната отвара, успокоявайки дъха и крайниците."
+ways.wildcraft.wyrdPitchUsed,Смола и дива отрова покриват ударите ви за 90 секунди.
+ways.wildcraft.lureReady,Дръжте Сърцевинната примамка край див звяр или я съчетайте с Ловджийска примамка.
+ways.wildcraft.forage.doneToday,"Вече събрахте всичко, което растеше свободно тук днес."
+ways.wildcraft.forage.found,Събирате {count} диви билки от подлеса.
+ways.wildcraft.livingPoultice,Жива лапа
+ways.wildcraft.livingPoultice.desc,"Възстановява 35% здраве за 25 сек, премахва кървене и скованост или лекува свързан звяр."
+ways.wildcraft.wildheartLure,Сърцевинна примамка
+ways.wildcraft.wildheartLure.desc,Привлича и успокоява диви зверове (+15 доверие при връзка) и усилва Ловджийските примамки.
+ways.wildcraft.sacredGroveSeed,Семе на Свещена горичка
+ways.wildcraft.sacredGroveSeed.desc,"Извън бой засажда Живо светилище с белег на картата, закрилящо почивката (-75% засади)."
+ways.wildcraft.hearthbloomSteep,Огнищна билкова отвара
+ways.wildcraft.hearthbloomSteep.desc,"Сгряваща запарка, която стабилизира възстановяването на издръжливостта и гони студ и умора."
+ways.wildcraft.wyrdPitchResin,Смола на Вирда и отровен сок
+ways.wildcraft.wyrdPitchResin.desc,"Покрива ноктите за 90 сек, удължава отровите по оръжия (+20%) и дава 1.5× добив на особени стрели и примки на Следотърсача."
+ways.wildcraft.hud.meta,Билкарство
+ways.wildcraft.wyrdPitchActive,Смолата на Вирда е активна ({secs} сек)
+ways.wildcraft.poulticeActive,Живата лапа възстановява здраве ({secs} сек)
+ways.wildcraft.groveMapLabel,Свещена горичка
+ways.wildcraft.family.leaf,Всеки лист или цвят
+ways.wildcraft.family.berry,Всяка ягода или плод
+ways.wildcraft.family.root,"Всеки корен, кора или мъх"
+ways.wildcraft.family.rare,Всяка дива гъба или рядка билка
+ways.druid.notice.title,Шепотът на дивото
+ways.druid.notice.activeBody,"Дървари и поклонници на Кинарет говорят за смут в близката пустош: {event}. Последвайте зеления вятър, за да изцелите земята."
+ways.druid.notice.ambientBody,Жреци на Кинарет отбелязват неспокойни зверове и покварени корени по дивите краища на провинцията. Тръгнете из пустошта на зова на природата.
+ways.druid.nature.resolved,Равновесието се завръща в {site}; дивото диша по-леко.
+ways.druid.nature.groveKeepers,Пазители на горичката
+ways.druid.nature.blightCult,Сеячи на поквара
+ways.druid.nature.blightedGrove.c1,1. Прогони [{f2}] и пречисти осквернения олтар
+ways.druid.nature.blightedGrove.c2,2. Пречисти корените мирно с обред на спригана или Семе на Свещена горичка (Възстановяване / Изменение)
+ways.druid.nature.blightedGrove.c3,3. Остави горичката на съдбата ѝ
+ways.druid.nature.cagedBeast,Звяр в клетка
+ways.druid.nature.poachers,Бракониери
+ways.druid.nature.poacherCamp.c1,1. Счупи примката и прогони [{f2}] (бонус за Дива връзка)
+ways.druid.nature.poacherCamp.c2,2. Сплаши ловците в облик на Велик мечок или със студена власт (Улична хитрост)
+ways.druid.nature.poacherCamp.c3,3. Откупи свободата на звяра (150 злато)
+ways.druid.nature.poacherCamp.c4,"4. Отмини, без да се намесваш"
+ways.druid.nature.wilds,Пустошта
+ways.druid.nature.cursedAlpha,Измъчен водач
+ways.druid.nature.cursedBeast.c1,1. Укроти звяра внимателно (5 сек примирие под 35% здраве за пречистване)
+ways.druid.nature.cursedBeast.c2,2. Успокой проклятието отдалеч (Възстановяване / Изменение)
+ways.druid.nature.cursedBeast.c3,3. Заобиколи звяра отдалеч
+ways.druid.nature.loggers,Дървари
+ways.druid.nature.encroachment.c1,1. Очертай Граница на равновесието между селото и горичката (Етикет / Сприган / Семе на Свещена горичка)
+ways.druid.nature.encroachment.c2,2. Изгони [{f2}] от свещената гора
+ways.druid.nature.encroachment.c3,3. Остави дърварите и гората сами да решат спора си
+ways.druid.nature.ceasefire,"Измъченият водач се препъва — съюзниците спират за 5 секунди, за да пречистите проклятието!"
+ways.druid.nature.blightedGrove.c4,"2. Застани на страната на [{f2}], за да съберете покварения сок"
+ways.druid.nature.poacherCamp.c2atk,2. Помогни на [{f2}] да уловят плячката срещу дял от кожите
+ways.druid.nature.cursedBeast.c4,2. Убий измъчения звяр направо и вземи кожата му
+ways.druid.nature.encroachment.c4,2. Застани на страната на [{f2}] да насечете дървен материал за селото

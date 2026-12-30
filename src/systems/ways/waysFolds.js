@@ -15,8 +15,16 @@ import { registerEntityFold, registerWeaponBlowMod, newMods, EMPTY_MODS } from '
 import { registerPlayerDamageMod } from '../../characters/playerEntity.js';
 import { blowRoom, guardRoom } from '../powerCeiling.js';
 import { SKILLS } from '../skills.js';
+import { NUMBER_BODY_PARTS } from '../armorMaterials.js';
 import { waysMasterOn, getWayEntry } from './waysStore.js';
 import { WAY_DEFS, isWayActive, activeWayIds, activeSynergyDef, harmonyTier } from './waysCore.js';
+import {
+  activeDruidFormId,
+  druidFormDef,
+  druidArmorRating,
+  wornAverageArmorRating,
+  hasTideSkin,
+} from './druidForms.js';
 
 /** Maximum per-Way permanent blow contribution before shared BLOW_TOPS.ways (45%) clamp. */
 export const WAYS_BLOW_CEILING_PCT = 45;
@@ -89,6 +97,29 @@ export function waysEntityFold(entity) {
         mods.coldDegrees += Math.round(8 * scale);
         mods.heatDegrees += Math.round(8 * scale);
         addResist('poison', Math.round(15 * scale));
+      }
+      if (hasTideSkin(entity)) {
+        addSkill(SKILLS.Swimming, 20);
+      }
+      const dForm = activeDruidFormId(entity);
+      const fDef = druidFormDef(dForm);
+      if (fDef) {
+        if (fDef.runningBonus) addSkill(SKILLS.Running, fDef.runningBonus);
+        if (fDef.jumpingBonus) addSkill(SKILLS.Jumping, fDef.jumpingBonus);
+        if (fDef.stealthBonus) addSkill(SKILLS.Stealth, fDef.stealthBonus);
+        if (fDef.coldDegrees) mods.coldDegrees += fDef.coldDegrees;
+        if (fDef.poisonResist) addResist('poison', fDef.poisonResist);
+        if (fDef.diseaseResist) addResist('disease', fDef.diseaseResist);
+        if (fDef.fireVuln > 1) addResist('fire', -Math.round((fDef.fireVuln - 1) * 100));
+        // Primal Resonance AR adjustment across all 7 body parts (Bat hard-capped <= 6)
+        const targetAR = druidArmorRating(entity, dForm);
+        const wornAvg = Math.round(wornAverageArmorRating(entity));
+        const deltaAR = targetAR - wornAvg;
+        if (deltaAR !== 0) {
+          for (let part = 0; part < NUMBER_BODY_PARTS; part++) {
+            mods.armorParts[part] = (mods.armorParts[part] ?? 0) + deltaAR;
+          }
+        }
       }
     } else if (id === 'corsair') {
       addSkill(SKILLS.Swimming, Math.round(rank * 3 * scale));

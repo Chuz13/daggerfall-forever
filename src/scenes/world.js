@@ -1126,7 +1126,7 @@ import { createStaffFreezeHost } from './staffFreezeHost.js';   // STAFF-PANEL5-
 import { skyClassicMinutes, wallMsForSkyMinutes, skyMinutesPerMsAt } from '../net/skyLaw.js';   // TIME1: the sky's own clock, installed beside the event clock
 import { POSE_STRIKES, isWorldRoom, isCellRoom, cellHaloFor, actFrameFits, sharedClassicMinutes, wallMsForClassicMinutes } from '../net/wire.js';   // WORLD6b-iii(b): the cell seam's halo   // MAC7 #1: the swing's kind on the wire; AUDIT WORLD4 A1: whether an act frame can be said at all
 import { WILD_DATA_MAX, WILD_ITEMS_MAX, POSE_RIDE } from '../net/wire.js';   // INT9 (AUDIT): a deposit's chunks, bounded by the wire's frame; COATS3D: POSE_RIDE - a peer on a horse rides the 3D one
-import { hasDaggerfallArrows } from '../combat/fpArm.js';   // MAC7 #2: the arrow bit on the wire - weaponRig's own read
+import { fpArm, hasDaggerfallArrows } from '../combat/fpArm.js';   // MAC7 #2: the arrow bit on the wire - weaponRig's own read; WAYS-W3: cached 3D creature rig
 import { drawText } from '../ui/text.js';   // ONLINE1: the session's status line
 import { RemotePlayers, composeLook, createSightCache } from '../net/remotePlayers.js';   // ONLINE1: the others, drawn; NAME1: and the sight test their names take, cached and hysteresised (AUDIT NAME1 F2/F5)
 import { createNameLayer, nameLayerWanted } from '../ui/nameLayer.js';   // NAME1 + BUBBLE1: the names and the chat bubbles, in the enhanced face; AUDIT NAME1 F7: and who gets that face
@@ -8873,6 +8873,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     f.entity?.mobileTeam === 'PlayerAlly' ||
     f.livingRole === 'undead_minion' ||
     f.livingRole === 'parley_companion' ||
+    f.livingRole === 'wildbond_companion' ||
     f.livingRole === 'recruited_companion' ||
     f.livingRole === 'apotheosis_champion' ||
     f.livingRole === 'divine_champion' ||
@@ -8889,7 +8890,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     visit: { may: (t) => caravanVisitMay(t), enter: (t) => caravanVisitEnter(t) },   // WAGONS2-VISIT: another's caravan, open to me
     horses: () => horseCountOf(playerEntity.items ?? []),   // WAGONS3: my parked pair keeps its second horse while I own two
     playerCapsule: () => (walkMode && playerSpawned ? { feet: player.pos, height: player.height, radius: CAPSULE_RADIUS } : null),   // WAGONS3: my parked wagon's box never stands round me
-    bodyCapsules: () => [...crewAshore.capsules(), ...revenantAshore.capsules(), ...undeadAshore.capsules(), ...championAshore.capsules(), ...conjurationAshore.capsules(), ...parleyAshore.capsules(), ...bodyCapsulesOf(recruitedCompanionBodies())],   // FIELD BUGS 2026-10-18 WAGON-ALIGHT: nor round my companions (both layers stand below; the pool steps only once frames run)
+    bodyCapsules: () => [...crewAshore.capsules(), ...revenantAshore.capsules(), ...undeadAshore.capsules(), ...championAshore.capsules(), ...conjurationAshore.capsules(), ...parleyAshore.capsules(), ...(waysHost?.wildBondCapsules?.() ?? []), ...bodyCapsulesOf(recruitedCompanionBodies())],   // FIELD BUGS 2026-10-18 WAGON-ALIGHT: nor round my companions (both layers stand below; the pool steps only once frames run)
     renderShift: () => { if (!walkMode || !playerSpawned) return null; const f = player.feetAt(); return [f[0] - player.pos[0], 0, f[2] - player.pos[2]]; },   // WAGONS3: my driven wagon drawn where I am drawn
     peerAnchor: (id) => { const sh = _peerMapPoses.get(id); return sh && (sh.rd | 0) === 2 ? onlineToScene(sh) : null; },   // AUDIT HCC O5: the change key in the wire frame (campToWire is the pose's law, declared with the stream below; read only once frames run); WAGON-HITCH: where another player's cart rider stands as drawn this frame (`rd` 2, the cart - the pose peerRiders stands them on, boat-adjusted; the online frame fills the map before the pool steps), so their trailing wagon hangs from the rider seen here rather than easing apart from it
   });
@@ -13121,7 +13122,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   });
   /** AUDIT (2026-10-02): the sworn's layer lifted for a load - its bodies, the words still to say, and every member (so
    *  no spell the last game's body wore stands with the loaded one). */
-  const clearSworn = () => { revenantAshore.clear(); parleyAshore.clear(); _parleyWaitingNotified.clear(); _revenantArrivals.clear(); _revenantDepartures.length = 0; _revenantBetrayals.length = 0; forgetSwornMember(); };   // AUDIT FEUD: and a turning queued under a window - the loaded game's is its own
+  const clearSworn = () => { revenantAshore.clear(); parleyAshore.clear(); waysHost?.clearWildBond?.(); _parleyWaitingNotified.clear(); _revenantArrivals.clear(); _revenantDepartures.length = 0; _revenantBetrayals.length = 0; forgetSwornMember(); };   // AUDIT FEUD: and a turning queued under a window - the loaded game's is its own
   setRetinueBodies((id) => revenantAshore.bodies().find((b) => b.revenantCompanion === id && !b.dead && !b._knockedOut)?.entity ?? null);   // AUDIT FEUD: a knocked-out one stands for nothing - no turning, no warning, no witness
   registerCompanionRoster('crew', () => (navalOn() ? (naval?.companions?.party ?? []).map((c) => ({ name: c.name, role: c.role })) : []));
   /** REVENANT-COMPANION: A SWORN ONE'S WORD IN A FIGHT, now and then and never a chatter - as it goes in (BARK_BATTLE), over
@@ -13250,6 +13251,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     try { championAshore.frame(); } catch (e) { console.warn('[champions] divine', e?.message ?? e); }
     try { conjurationAshore.frame(); } catch (e) { console.warn('[conjuration] summons', e?.message ?? e); }
     try { parleyAshore.frame(); } catch (e) { console.warn('[parley] companions', e?.message ?? e); }
+    try { waysHost?.tickWildBond?.(); } catch (e) { console.warn('[wildbond] companions', e?.message ?? e); }
     if (playerSpawned && !worldMoveBusy() && !modes?.transitioning && parleyEnabled() && parleyRecruitingEnabled()) {
       const comps = getParleyCompanions();
       const liveIds = new Set();
@@ -13708,14 +13710,33 @@ export async function bootWorld(canvas, renderer, params, status) {
     renderer: () => renderer,
     collider: () => (_mode() === 'dungeon' ? modes?.dungeonCollider?.() : collider),
     mode: () => _mode(),
+    player: () => player,
+    playerSpawned: () => Boolean(walkMode && playerSpawned),
     playerEntity: () => playerEntity,
     playerPos: () => (walkMode && playerSpawned ? player.pos : cam.pos),
     playerEye: () => cam.pos,
+    cameraPos: () => cam.pos,
+    playerYaw: () => cam.yaw,
+    playerGrounded: () => Boolean(player?.grounded && !player?.levitating && !player?.swimming),
+    isAirborne: () => Boolean(player && !player.grounded && !player.swimming),
     playerFwd: () => [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)],
+    playerPixel: () => { const p = playerTravelPixel(); return { px: p.x, py: p.y, region: _questRegionIndex() }; },
     isNight: () => bandNight(bandNowMs()),
+    isOutdoors: () => _mode() === 'exterior',
+    isSunlit: () => _mode() === 'exterior' && !bandNight(bandNowMs()) && shownWeather() !== 'rain' && shownWeather() !== 'thunder' && shownWeather() !== 'snow',
+    weatherKind: () => shownWeather(),
+    setWeatherKind: (w) => { if (w && !weatherOverride) { setWeather(w); applyWeather(w); } },
+    nowMinutes: () => Math.floor(playerTicker.ownMinutes),
     isCrouching: () => Boolean(player?.isCrouching),
     isInfoMode: () => getInteractionMode() === 'info',
     foes: () => (_mode() === 'dungeon' ? (modes?.dungeonFoes?.() ?? []) : exteriorFoes.foes),
+    companionPlace: () => companionPlace({ crew: false }),
+    isHostileTarget: (target, rec) => isHostileToChampions(target, rec),
+    fpArm: () => fpArm,
+    getTexture: (archive) => getTexture(archive),
+    uploadRecordFrame: (archive, record, frame) => uploadRecordFrame(archive, record, frame),
+    playSound: (clip) => audio?.playOneShot?.(clip, 0.85),
+    isOceanAt: (px, py) => maps?.getClimateIndex?.(px, py) === CLIMATES.Ocean,
     bandOk: (x, z) => bandOk(x, z),
     bandNowMs: () => bandNowMs(),
     travelViewBands: () => travelViewBands(),
@@ -13728,6 +13749,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     isShotMode: () => Boolean(shotMode),
     inTown: () => Boolean(_inAnyLocationRect(player.feetAt())),
     witnesses: () => cityGuards?.guards ?? [],
+    onTownAlarm: () => { _crimeResponse?.(); },
     onBandStalked: (band, pos) => {
       if (_bandSpent.has(band.id) || _bandChase.has(band.id)) return false;
       const mk = bandMake(band);
@@ -14524,7 +14546,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     lairHere: createLairDoor({ maps, blocks, arch, locations: locationIndex, dungeons: _bountyDungeonPixels, regions: _dungeonRegionPixels, here: playerTravelPixel, pastBay: provinceQuestPlaces }),   // LAIR-WORLD: and the lairs past the Bay
     allyMarks: (sp) => allyMarksNear(sp),   // AID1 onto ALLY-CAST: the party mates' bodies, for a beneficial touch, missile or blast (declared beside allyTargetPick, below) - SPELL-GIFT: the spell rides, for the strangers its list may reach
     peerBodies: () => peersNear(),   // SPELLFX1: every player's body, where a peer's drawn missile stops (declared below this engine's build)
-    companionBodies: () => [...crewAshore.bodies(), ...revenantAshore.bodies(), ...undeadAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies(), ...parleyAshore.bodies(), ...recruitedCompanionBodies()],   // COMPANION-KIT: my companions here - my healing and buffs reach them (REVENANT-COMPANION: the sworn too)
+    companionBodies: () => [...crewAshore.bodies(), ...revenantAshore.bodies(), ...undeadAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies(), ...parleyAshore.bodies(), ...(waysHost?.wildBondBodies?.() ?? []), ...recruitedCompanionBodies()],   // COMPANION-KIT: my companions here - my healing and buffs reach them (REVENANT-COMPANION: the sworn too)
     // DUEL1: my duel opponent's body, for my harmful spells alone, while we fight - and the door the blow leaves by
     duelMark: () => { if (!duelMgr.fighting) return siegeSpellMarks(); const b = duelBody(duelMgr.opponent); return b ? { ...b, name: peerName(b.id) ?? 'your opponent' } : null; },   // AUDIT-SEATS G5: outside a duel, a siege's foes (WILD1: and past them the open zone's fair players)
     castAtDuel: (id, sp) => duelSpellOut(id, sp),
@@ -17544,6 +17566,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     if (!partyArrival && !hccRuntimeOn()?.wagonGoesOnJourney?.() && wagonRiders?.release()) _hccDirty = true;
     if (!partyArrival && wagonRiders?.announce(pick.pixel)) { _hccDirty = true; _goLeadBusy = true; try { await new Promise((r) => setTimeout(r, GO_LEAD_MS)); } finally { _goLeadBusy = false; } }
     try {
+      waysHost?.onAutoRevertEvent?.('fast_travel_town');
       hccRuntimeOn()?.handlePreFastTravel();
       hccPostDue = true;   // the Post is owed once the Pre ran
       _traveling = true;
@@ -32174,7 +32197,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     linkItem: (item) => linkItemInChat(item), canPostItem: () => canPostItemInChat(),   // CHAT-POST: the building's and the dungeon's packs link too
     partyNear: () => partyOnMaps(), professionMarks: (feet) => professionMarks(feet),   // DISC23-A: the party's bodies, for the dungeon's and the building's plans (AUDIT pre-merge I-E: those drawn here); NODE-MARKS: the dungeon's veins (and a body the knife may skin) on its compass, at its own feet
     allyMarks: (sp) => allyMarksNear(sp),   // AID1 onto ALLY-CAST: the dungeon's own cast engine gives to the same mates - SPELL-GIFT: and strangers, by the spell
-    companionBodies: () => [...crewAshore.bodies(), ...revenantAshore.bodies(), ...undeadAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies(), ...parleyAshore.bodies(), ...recruitedCompanionBodies()],   // COMPANION-KIT: my companions underground, for the dungeon's own cast engine (REVENANT-COMPANION: the sworn too)
+    companionBodies: () => [...crewAshore.bodies(), ...revenantAshore.bodies(), ...undeadAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies(), ...parleyAshore.bodies(), ...(waysHost?.wildBondBodies?.() ?? []), ...recruitedCompanionBodies()],   // COMPANION-KIT: my companions underground, for the dungeon's own cast engine (REVENANT-COMPANION: the sworn too)
     openCompanionPack: (rec) => openCompanionPack(rec),   // COMPANION-KIT: a companion activated indoors or underground - his pack
     openRevenantFate: (rec) => openRevenantFate(rec),   // REVENANT-FATE: a beaten revenant indoors or underground - its choice
     openParley: (rec, ctx) => openParleyActor(rec, ctx),   // PARLEY: pacified interactions & active talk-down
@@ -33763,7 +33786,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       pacifyList(cityGuards?.guards, true);
       pacifyList(modes?.dungeonCtx?.foes, false);
       pacifyList(modes?.interiorFoes?.foes, false);
-      for (const body of [...crewAshore.bodies(), ...revenantAshore.bodies(), ...undeadAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies(), ...parleyAshore.bodies()]) {
+      for (const body of [...crewAshore.bodies(), ...revenantAshore.bodies(), ...undeadAshore.bodies(), ...championAshore.bodies(), ...conjurationAshore.bodies(), ...parleyAshore.bodies(), ...(waysHost?.wildBondBodies?.() ?? [])]) {
         if (body?.ai) {
           body.ai.target = null;
           body.ai.secondaryTarget = null;
@@ -37648,7 +37671,9 @@ const _grassEyeScratch = new Float32Array(3);
           // bottom-of-the-ladder call ran with `nearerThan` Infinity,
           // so a foe 20 units off ate a click DFU gives a door at 5.
           else if (_enemyArm(RAY_DISTANCE, _rivalDist)) { /* the enemy was the nearest hit */ }
-          else if (!townTalk.tryActivate(cam.pos, useFwd, _talkPersons(), _nonPersonRival)) {   // LW3: the road's people beside the town's
+          else if (townTalk.tryActivate(cam.pos, useFwd, _talkPersons(), _nonPersonRival)) {   // LW3: the road's people beside the town's
+            waysHost?.onAutoRevertEvent?.('friendly_talk');
+          } else {
             const lootKey = _lootPick?.key ?? null;
             const dropKey = _dropPick?.key ?? null;
             // HT1: a dropped torch under the ray, nearer than the corpse and the pile: picked up (Grab, Steal) or named (Info, Talk)
@@ -38599,6 +38624,7 @@ const _grassEyeScratch = new Float32Array(3);
       renderer.setWet(wetGround.tick({ minutes: playerTicker.classicMinutes, shown: fx.shown, intensity: fx.intensity, snow: fx.snow, tsec: now / 1000 }));   // after beginFrame, which dries it
       renderer.setCloudShadow(sky?.cloudShadow ?? null);   // VC4: the frame's deck, for the body and everything before the pixel loop
       mwViewDrawBody(canvas, { proj, view, eye: mwv.eye, feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), viewYaw: mwv.viewYaw ?? cam.yaw, face: tvFace });   // DISC18: the body at the capsule's own feet, not the camera's smoothed ones
+      waysHost?.drawDruid2dBody?.(renderer, { feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), eye: mwv.eye, moving: !!player.moving });
       drawPeerBodies(proj, view, mwv.eye, tvf ? tvFace : null);   // MWBODY1: the others' bodies, the same pass; OW-PEERS: grown under the Overworld
       // COATS3D: the 3D horses (the Morrowind lane's) - Horse Cart and Cargo's, mine and the peers', and the road's teams
       hcc.draw3d(canvas, { eye: mwv.eye, proj, view, up: tvFace?.up ?? null });
@@ -39946,11 +39972,14 @@ const _grassEyeScratch = new Float32Array(3);
               ? extraNodeCompassPoints(miniDungeonsHost?.compassMarks?.(f), frontierHost?.compassMarks?.(f))
               : null;
             const trk = waysHost?.compassTrackPoints?.(f) ?? null;
-            if (!ext?.length) return trk;
-            if (!trk?.length) return ext;
+            const drd = waysHost?.compassSensePoints?.(f) ?? null;
+            if (!ext?.length && !drd?.length) return trk;
+            if (!trk?.length && !drd?.length) return ext;
+            if (!ext?.length && !trk?.length) return drd;
             _mergedExtraNodes.length = 0;
-            for (let i = 0; i < ext.length; i++) _mergedExtraNodes.push(ext[i]);
-            for (let i = 0; i < trk.length; i++) _mergedExtraNodes.push(trk[i]);
+            if (ext) for (let i = 0; i < ext.length; i++) _mergedExtraNodes.push(ext[i]);
+            if (trk) for (let i = 0; i < trk.length; i++) _mergedExtraNodes.push(trk[i]);
+            if (drd) for (let i = 0; i < drd.length; i++) _mergedExtraNodes.push(drd[i]);
             return _mergedExtraNodes;
           })(),
           largeHud: largeHudOptions({ renderer, fetchBytes, palette }, playerEntity),

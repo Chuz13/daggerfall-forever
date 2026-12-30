@@ -1,13 +1,17 @@
 // @ts-check
 // ═══════════════════════════════════════════════════════════════════
-// WAYS OF TAMRIEL — UNIFIED WORLD HOST FACADE (W1 + W2)
+// WAYS OF TAMRIEL — UNIFIED WORLD HOST FACADE (W1 + W2 + W3)
 //
 // Single facade wired into src/scenes/world.js via thin hooks:
 //   1. Lazy createWaysHost(deps) — ZERO eager boot-getter TDZ reads!
-//   2. waysHost.tick(dt, frameCtx) — pause-safe tracking, traps & flares
-//   3. waysHost.filterOverworldMarks(marks) + waysHost.isBandRevealed(distM, chasing)
-//   4. waysHost.drawDecals() (strictly BEFORE setFlatWind) + waysHost.drawSenseGlow()
-//   5. waysHost.offsetAll(offset) + waysHost.onSceneReset()
+//   2. waysHost.tick(dt, frameCtx) — pause-safe tracking, traps, flares,
+//      Druid forms/rituals, Wildcraft timers, Botanical Sight, Nature Defense
+//   3. wildBondBodies()/wildBondCapsules()/tickWildBond()/clearWildBond()
+//      (strictly OUTSIDE COMPANION_SLOTS = 3)
+//   4. waysHost.filterOverworldMarks(marks) + waysHost.isBandRevealed(...)
+//      + waysHost.drawDruid2dBody(...) + waysHost.drawDecals() (BEFORE setFlatWind)
+//      + waysHost.drawSenseGlow() + waysHost.compassTrackPoints/compassSensePoints
+//   5. waysHost.offsetAll(offset) + waysHost.onSceneReset() + onAutoRevertEvent()
 //
 // Co-op readiness classification (online === true):
 //   - client-local: progression, folds, UI Growth -> Ways, HUD chips, primers, arrows
@@ -16,6 +20,7 @@
 //     unalerted stalked band spawns; W3 shapeshift, wildBondAshore, Nature Defense.
 // ═══════════════════════════════════════════════════════════════════
 
+import { watersIn } from '../../world/tamriel/tamrielWaters.js';
 import { wanderTrail } from '../../systems/travel/travelBands.js';
 import { computeEntityMods } from '../../systems/entityMods.js';
 import { registerPlayerRestoreHook } from '../../systems/save/save.js';
@@ -40,6 +45,7 @@ import {
   isBandSpriteRevealed,
   getActiveQuarry,
   ensureRangerInnateAbilities,
+  WAY_RANGER_BLAZE_TAG,
 } from '../../systems/ways/rangerTracking.js';
 import {
   cycleSelectedArrow,
@@ -54,8 +60,30 @@ import {
   cancelTrapArming,
   isTrapArming,
 } from '../../systems/ways/rangerTraps.js';
+import {
+  DRUID_INNATE_TAGS,
+  ensureDruidInnateAbilities,
+  setWildBondTargetChecker,
+} from '../../systems/ways/druidForms.js';
+import {
+  WAY_WILDBOND_WHISTLE_TAG,
+  ensureWildBondInnateAbilities,
+  triggerBeastWhistle,
+} from '../../systems/ways/wildBond.js';
+import {
+  stepWildcraftRuntime,
+  offsetSacredGroveLight,
+  clearSacredGroveLight,
+  useWildcraftItem,
+  craftWildcraftItem,
+  forageFloraStandalone,
+} from '../../systems/ways/druidWildcraft.js';
+import { createBotanicalSightSampler } from '../herbHost.js';
 import { createTrackingHost } from './trackingHost.js';
 import { createRangerTrapHost } from './rangerTrapHost.js';
+import { createDruidHost } from './druidHost.js';
+import { createWildBondHost } from './wildBondHost.js';
+import { createDruidNatureHost } from './druidNatureHost.js';
 
 let _restoreHookRegistered = false;
 
@@ -66,14 +94,28 @@ let _restoreHookRegistered = false;
  *   renderer?: () => any,
  *   collider?: () => any,
  *   mode?: () => string,
+ *   player?: () => any,
+ *   playerSpawned?: () => boolean,
  *   playerEntity?: () => any,
  *   playerPos?: () => ArrayLike<number>|null,
  *   playerEye?: () => ArrayLike<number>|null,
  *   playerFwd?: () => ArrayLike<number>|null,
+ *   playerYaw?: () => number,
+ *   playerGrounded?: () => boolean,
+ *   playerPixel?: () => { px: number, py: number, region?: number }|null,
+ *   cameraPos?: () => ArrayLike<number>|null,
+ *   isAirborne?: () => boolean,
  *   isNight?: () => boolean,
+ *   isOutdoors?: () => boolean,
+ *   isSunlit?: () => boolean,
+ *   weatherKind?: () => string|number|null,
+ *   setWeatherKind?: (kind: string) => void,
+ *   nowMinutes?: () => number,
  *   isCrouching?: () => boolean,
  *   isInfoMode?: () => boolean,
  *   foes?: () => Iterable<any>,
+ *   herbs?: () => Iterable<any>,
+ *   waterSummary?: () => { rivers?: any[], lakes?: any[] }|null,
  *   bandOk?: (x: number, z: number) => boolean,
  *   bandNowMs?: () => number,
  *   travelViewBands?: () => Iterable<any>,
@@ -86,11 +128,22 @@ let _restoreHookRegistered = false;
  *   impactFx?: () => any,
  *   isShotMode?: () => boolean,
  *   inTown?: () => boolean,
+ *   inKynarethOrCoven?: () => boolean,
+ *   inCityDefense?: () => boolean,
+ *   isOceanAt?: (px: number, py: number) => boolean,
  *   witnesses?: () => Iterable<any>,
  *   automapRec?: () => any,
+ *   companionPlace?: () => any,
+ *   isHostileTarget?: (target: any, rec: any) => boolean,
+ *   fpArm?: () => any,
+ *   getTexture?: (archive: number) => Promise<any>,
+ *   uploadRecordFrame?: (archive: number, record: number, frame: number) => void,
+ *   playSound?: (clip: number, opts?: any) => void,
+ *   onTownAlarm?: (info: { formId: string, pos: number[]|null }) => void,
  *   onBandStalked?: (band: any, pos: number[]) => boolean,
  *   dealDamage?: (foe: any, dmg: number, opts?: any) => void,
  *   onTrapCrime?: (victim: any, trap: any) => void,
+ *   addLight?: (lightObj: any) => void,
  *   removeLight?: (lightObj: any) => void,
  *   say?: (msg: string, seconds?: number) => void,
  *   surfacePlayer?: () => void,
@@ -159,6 +212,81 @@ export function createWaysHost(deps = {}) {
     },
   });
 
+  const wildBondHost = createWildBondHost({
+    playerSpawned: deps.playerSpawned,
+    playerEntity: deps.playerEntity,
+    playerPos: deps.playerPos,
+    camYaw: deps.playerYaw,
+    playerGrounded: deps.playerGrounded,
+    companionPlace: deps.companionPlace,
+    nowMinutes: deps.nowMinutes,
+    inTown: deps.inTown,
+    mode: deps.mode,
+    activeFoes: deps.foes,
+    isHostileTarget: deps.isHostileTarget,
+    isOnline: deps.isOnline,
+    say: deps.say,
+  });
+
+  const druidNatureHost = createDruidNatureHost({
+    builtPixels: deps.builtPixels,
+    playerPixel: deps.playerPixel,
+    playerPos: deps.playerPos,
+    playerEntity: deps.playerEntity,
+    isOnline: deps.isOnline,
+    isOceanAt: deps.isOceanAt,
+    say: deps.say,
+  });
+
+  const druidHost = createDruidHost({
+    renderer: deps.renderer,
+    player: deps.player,
+    playerEntity: deps.playerEntity,
+    playerPos: deps.playerPos,
+    playerYaw: deps.playerYaw,
+    cameraPos: deps.cameraPos ?? deps.playerEye,
+    isAirborne: deps.isAirborne,
+    isNight: deps.isNight,
+    isOutdoors: deps.isOutdoors,
+    isSunlit: deps.isSunlit,
+    weatherKind: deps.weatherKind,
+    setWeatherKind: deps.setWeatherKind,
+    nowMinutes: deps.nowMinutes,
+    inTown: deps.inTown,
+    inKynarethOrCoven: deps.inKynarethOrCoven,
+    inCityDefense: deps.inCityDefense,
+    foes: deps.foes,
+    herbs: deps.herbs,
+    natureDisturbances: () => druidNatureHost.activeSites().filter((s) => !s.resolved && s.pos),
+    waterSummary: () => {
+      if (typeof deps.waterSummary === 'function') return deps.waterSummary();
+      const pp = deps.playerPixel?.();
+      if (!pp || !Number.isFinite(pp.px) || !Number.isFinite(pp.py)) return null;
+      return watersIn(pp.px, pp.py, pp.px, pp.py);
+    },
+    trackingHost: () => trackingHost,
+    impactFx: deps.impactFx,
+    playSound: deps.playSound,
+    say: deps.say,
+    onTownAlarm: deps.onTownAlarm,
+    onHowlHealBeasts: ({ pct }) => wildBondHost.healActiveBeasts(pct),
+    surfacePlayer: deps.surfacePlayer,
+    isOnline: deps.isOnline,
+    fpArm: deps.fpArm,
+    getTexture: deps.getTexture,
+    uploadRecordFrame: deps.uploadRecordFrame,
+  });
+
+  const sampleBotanicalSight = createBotanicalSightSampler();
+  setWildBondTargetChecker((target) => wildBondHost.isTargetEngaged(target));
+
+  function ensureAllInnateAbilities(ent) {
+    if (!ent) return;
+    ensureRangerInnateAbilities(ent);
+    ensureDruidInnateAbilities(ent);
+    ensureWildBondInnateAbilities(ent);
+  }
+
   // Hook Chronicle/HUD log sink and entity mod refresh sink lazily
   setWaysLogSink((msg) => {
     if (msg) deps.say?.(msg);
@@ -166,7 +294,7 @@ export function createWaysHost(deps = {}) {
   setWaysRefreshSink((entity) => {
     const ent = entity ?? deps.playerEntity?.();
     if (ent) {
-      ensureRangerInnateAbilities(ent);
+      ensureAllInnateAbilities(ent);
       computeEntityMods(ent);
     }
     deps.surfacePlayer?.();
@@ -174,7 +302,7 @@ export function createWaysHost(deps = {}) {
 
   const _unsubStore = addWaysChangeListener(() => {
     const ent = deps.playerEntity?.();
-    if (ent) ensureRangerInnateAbilities(ent);
+    if (ent) ensureAllInnateAbilities(ent);
   });
 
   // Register active-only Quarry HUD chip (returns [] when no quarry is active -> 0 idle chips)
@@ -265,12 +393,13 @@ export function createWaysHost(deps = {}) {
     return Boolean(lock?.locked);
   }
 
-  /** Pause-safe per-frame tick (tracking, field traps, arming progress, and aether flares). */
+  /** Pause-safe per-frame tick (tracking, field traps, arming progress, flares, Druid forms/rituals, Wildcraft, Nature Defense). */
   function tick(dt, frameCtx = {}) {
     if (!waysMasterOn() || frameCtx.paused || !(dt > 0)) return;
     getActiveQuarry();
     const foes = deps.foes?.() ?? [];
     const pPos = deps.playerPos?.() ?? null;
+    const ent = deps.playerEntity?.() ?? null;
 
     trackingHost.tick(dt, frameCtx);
 
@@ -282,7 +411,7 @@ export function createWaysHost(deps = {}) {
       });
       if (armRes?.completed && armRes.def && pPos) {
         trapHost.deployTrap(armRes.def, [pPos[0], pPos[1], pPos[2]], {
-          entity: deps.playerEntity?.(),
+          entity: ent,
           item: armRes.trapItem,
         });
         deps.surfacePlayer?.();
@@ -291,6 +420,59 @@ export function createWaysHost(deps = {}) {
 
     trapHost.tick(dt, { foes, playerPos: pPos, paused: frameCtx.paused });
     tickAetherFlares(dt, { foes, removeLight: deps.removeLight });
+
+    druidHost.tick(dt, frameCtx);
+    druidNatureHost.tick(dt, frameCtx);
+    stepWildcraftRuntime(dt, {
+      paused: Boolean(frameCtx.paused),
+      entity: ent,
+      nowMin: Number(deps.nowMinutes?.()) || 0,
+      say: deps.say,
+    });
+
+    // Feed throttled Botanical Sight + Nature Defense beacons into isolated `_druidSensePool`
+    if (pPos && pPos.length >= 3) {
+      const herbMarks = sampleBotanicalSight(deps.herbs?.(), pPos);
+      druidHost.setExternalSenseMarks('ways:herbs', herbMarks);
+      druidHost.setExternalSenseMarks('ways:nature', druidNatureHost.senseMarks(pPos));
+    }
+  }
+
+  /**
+   * Dispatches Hotbar-assignable Ways innate powers (`0` new keybinds):
+   * - `way_ranger_blaze` -> `trackingHost.blazeTrail()`
+   * - `way_wildbond_whistle` -> `triggerBeastWhistle()`
+   * - `way_druid_form_{wolf,bear,bat,spriggan}` -> `druidHost.shiftForm(...)`
+   * - `way_druid_form_ability` -> `druidHost.triggerFormAbility()`
+   * - `way_druid_commune` -> `druidHost.communeWithLand()`
+   * - `way_druid_weather` -> `druidHost.weatherHarmony()`
+   * Returns `true` if handled, `false` for normal spells.
+   * @param {any} sp
+   */
+  function tryTriggerInnateSpell(sp) {
+    const tag = sp?.tag;
+    if (typeof tag !== 'string' || !tag.startsWith('way_')) return false;
+    const ent = deps.playerEntity?.() ?? null;
+    if (tag === WAY_RANGER_BLAZE_TAG) {
+      trackingHost.blazeTrail({});
+      return true;
+    }
+    if (tag === WAY_WILDBOND_WHISTLE_TAG) {
+      triggerBeastWhistle(ent, {
+        nowMin: Number(deps.nowMinutes?.()) || 0,
+        onRecallBodies: () => wildBondHost.frame(),
+        say: deps.say,
+      });
+      return true;
+    }
+    if (tag === DRUID_INNATE_TAGS.wolf) { druidHost.shiftForm('wolf'); return true; }
+    if (tag === DRUID_INNATE_TAGS.bear) { druidHost.shiftForm('bear'); return true; }
+    if (tag === DRUID_INNATE_TAGS.bat) { druidHost.shiftForm('bat'); return true; }
+    if (tag === DRUID_INNATE_TAGS.spriggan) { druidHost.shiftForm('spriggan'); return true; }
+    if (tag === DRUID_INNATE_TAGS.ability) { druidHost.triggerFormAbility(); return true; }
+    if (tag === DRUID_INNATE_TAGS.commune) { druidHost.communeWithLand(); return true; }
+    if (tag === DRUID_INNATE_TAGS.weather) { druidHost.weatherHarmony(); return true; }
+    return false;
   }
 
   /**
@@ -328,6 +510,16 @@ export function createWaysHost(deps = {}) {
     return trackCompassPoints(trackingHost.compassMarks(feet));
   }
 
+  /** Zero-GC Druid sense compass points (`druidSenseCompassPoints`, cap 6). */
+  function compassSensePoints(feet = deps.playerPos?.()) {
+    return druidHost.compassSensePoints(feet);
+  }
+
+  /** Draws 8-angle animated 2D mob billboard for Druid 3P wild forms (when 3D MW OFF / Bat / no Bloodmoon). */
+  function drawDruid2dBody(rendererArg, ctx) {
+    return druidHost.draw2dBody(rendererArg, ctx);
+  }
+
   /** Draws 3D track & blaze decals (strictly BEFORE `setFlatWind()` — WIND3 pin!). */
   function drawDecals() {
     return trackingHost.drawDecals();
@@ -346,6 +538,8 @@ export function createWaysHost(deps = {}) {
     trackingHost.offsetAll(offset);
     trapHost.offsetAll(offset);
     offsetAetherFlares(offset);
+    druidHost.offsetAll(offset);
+    offsetSacredGroveLight(offset);
   }
 
   /** Clears transient Ways runtime state on scene change / QuickLoad / teleport (Frontier v2 safe). */
@@ -358,14 +552,22 @@ export function createWaysHost(deps = {}) {
     clearAetherFlares();
     resetBowCadence();
     cancelTrapArming();
+    druidHost.onSceneReset();
+    wildBondHost.onSceneReset();
+    druidNatureHost.onSceneReset();
+    clearSacredGroveLight();
     handleWaysOffCleanup('scene');
   }
 
   function dispose() {
     onSceneReset();
     _unsubStore();
+    setWildBondTargetChecker(null);
     trackingHost.dispose();
     trapHost.dispose();
+    druidHost.dispose();
+    wildBondHost.dispose();
+    druidNatureHost.dispose();
     registerWayHudChipProvider('ways:quarry', null);
     setWaysLogSink(null);
     setWaysRefreshSink(null);
@@ -374,9 +576,13 @@ export function createWaysHost(deps = {}) {
   return {
     trackingHost,
     trapHost,
+    druidHost,
+    wildBondHost,
+    druidNatureHost,
     tick,
     cycleArrow,
     tryReclaimOrExamine,
+    tryTriggerInnateSpell,
     blazeTrail: (opts) => trackingHost.blazeTrail(opts),
     examineOrLock: (opts) => trackingHost.examineOrLock(opts),
     listenAtDoor: (opts) => trackingHost.listenAtDoor(opts),
@@ -386,9 +592,54 @@ export function createWaysHost(deps = {}) {
     getWaySenseGlow: () => trackingHost.getWaySenseGlow(),
     setSenseCards: (k, c) => trackingHost.setSenseCards(k, c),
     clearSenseCards: (k) => trackingHost.clearSenseCards(k),
+    wildBondBodies: () => wildBondHost.bodies(),
+    wildBondCapsules: () => wildBondHost.capsules(),
+    tickWildBond: () => wildBondHost.frame(),
+    clearWildBond: () => wildBondHost.clear(),
+    shiftForm: (formId, opts) => druidHost.shiftForm(formId, opts),
+    revertForm: (opts) => druidHost.revertForm(opts),
+    triggerSonar: (opts) => druidHost.triggerSonar(opts),
+    triggerPackHowl: (opts) => druidHost.triggerPackHowl(opts),
+    triggerBearRoar: (opts) => druidHost.triggerBearRoar(opts),
+    triggerFormAbility: (opts) => druidHost.triggerFormAbility(opts),
+    communeWithLand: (opts) => druidHost.communeWithLand(opts),
+    weatherHarmony: (opts) => druidHost.weatherHarmony(opts),
+    onAutoRevertEvent: (reason) => druidHost.onAutoRevertEvent(reason),
+    triggerBeastWhistle: (opts = {}) =>
+      triggerBeastWhistle(deps.playerEntity?.() ?? null, {
+        nowMin: Number(deps.nowMinutes?.()) || 0,
+        onRecallBodies: () => wildBondHost.frame(),
+        say: deps.say,
+        ...opts,
+      }),
+    useWildcraft: (item, ctx = {}) =>
+      useWildcraftItem(item, deps.playerEntity?.() ?? null, {
+        pos: deps.playerPos?.(),
+        nowMin: Number(deps.nowMinutes?.()) || 0,
+        addLight: deps.addLight,
+        removeLight: deps.removeLight,
+        say: deps.say,
+        ...ctx,
+      }),
+    craftWildcraft: (templateIndex, opts = {}) =>
+      craftWildcraftItem(templateIndex, deps.playerEntity?.() ?? null, opts),
+    forageFlora: (ctx = {}) => {
+      const pp = deps.playerPixel?.();
+      const day = Math.floor((Number(deps.nowMinutes?.()) || 0) / 1440);
+      return forageFloraStandalone(deps.playerEntity?.() ?? null, {
+        px: pp?.px ?? 0,
+        py: pp?.py ?? 0,
+        day,
+        climate: 231,
+        say: deps.say,
+        ...ctx,
+      });
+    },
     filterOverworldMarks,
     isBandRevealed,
     compassTrackPoints,
+    compassSensePoints,
+    drawDruid2dBody,
     drawDecals,
     drawSenseGlow,
     offsetAll,

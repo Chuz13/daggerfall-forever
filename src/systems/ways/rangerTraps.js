@@ -34,6 +34,7 @@ import { t } from '../textManager.js';
 import { waysMasterOn, wayFeatureOn, getWayEntry, registerWaysCleanupHandler } from './waysStore.js';
 import { isWayActive, wayRank } from './waysCore.js';
 import { ensureWaysItemArchiveTextures, registerWaysArchiveEntries } from './rangerArrows.js';
+import { wildcraftYieldMult, consumeWildheartLureForTrap } from './druidWildcraft.js';
 
 const WAYS_ITEM_ARCHIVE = 38392;
 
@@ -280,6 +281,20 @@ function hasSnareWrightBoon() {
 }
 
 /**
+ * Computes crafted trap batch count, applying Druid Wildcraft `#764 Wyrd Pitch` `1.5x` yield
+ * for `#789 Frost-Venom Snare` (`1.0x` when Druid Wildcraft OFF).
+ * @param {number} templateIndex
+ * @param {number} baseCount
+ * @param {any} entity
+ * @param {{ consume?: boolean, assumeResin?: boolean }} [opts]
+ */
+export function trapCraftBatchCount(templateIndex, baseCount = 2, entity = null, opts = {}) {
+  const base = Math.max(1, Math.trunc(Number(baseCount) || 1));
+  const mult = wildcraftYieldMult(entity, templateIndex, opts);
+  return Math.max(1, Math.round(base * mult));
+}
+
+/**
  * Canonical lawful factory for Ranger field traps (#785..#789).
  * @param {number} templateIndex
  * @param {number} [count]
@@ -402,6 +417,10 @@ export function beginTrapArming(item, entity, ctx = {}) {
   const baseDur = def.instantToss ? def.armOocS : (ctx.inCombat ? def.armCombatS : def.armOocS);
   const durationS = Math.max(0.15, baseDur * speedMult);
 
+  const wildheartBoosted =
+    def.index === RANGER_TRAP_TEMPLATES.huntersLure &&
+    Boolean(ctx.wildheartBoosted || consumeWildheartLureForTrap(entity, { consume: false }));
+
   _arming = {
     item,
     def,
@@ -411,7 +430,7 @@ export function beginTrapArming(item, entity, ctx = {}) {
     staminaRaw,
     inCombat: Boolean(ctx.inCombat),
     targetPos: Array.isArray(ctx.targetPos) ? [...ctx.targetPos] : null,
-    wildheartBoosted: Boolean(ctx.wildheartBoosted),
+    wildheartBoosted,
   };
 
   return { ok: true, instant: def.instantToss, durationS };
@@ -476,6 +495,9 @@ export function stepTrapArming(dt, ctx = {}) {
     noteStaminaSpend(done.entity, done.staminaRaw, { triggerWinded: true, combatAction: done.inCombat });
   }
 
+  if (done.wildheartBoosted && done.def.index === RANGER_TRAP_TEMPLATES.huntersLure) {
+    consumeWildheartLureForTrap(done.entity, { consume: true });
+  }
   return {
     state: 'completed',
     progress01: 1,

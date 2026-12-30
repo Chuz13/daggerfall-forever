@@ -87,7 +87,13 @@ import {
   isSkirmishBlowCriminal,
   SKIRMISH_TEAMS,
 } from './urbanDirector.js';
-import { resolveCrisisChoiceCheck, getEventDisplayName, SKIRMISH_PROP_THEME } from './crisisRegistry.js';
+import { resolveCrisisChoiceCheck, getEventDisplayName, SKIRMISH_PROP_THEME, DRUID_NATURE_EVENT_IDS } from './crisisRegistry.js';
+import { beginSparEnd } from './sparSurrender.js';
+import { REGION_FLAGS, turnOnConditionFlag, turnOffConditionFlag } from '../region/regionConditions.js';
+import { activeDruidFormId, canConsecrateGrove } from '../ways/druidForms.js';
+import { recordWayDeed } from '../ways/waysCore.js';
+import { getWayData, notifyWaysChanged } from '../ways/waysStore.js';
+import { DRUID_WILDCRAFT_TEMPLATES } from '../ways/druidWildcraft.js';
 import { applySkirmishReputationOutcome, previewSkirmishReputationOutcome } from './skirmishReputation.js';
 import { recordOfflineLtDefenseDuty } from '../offlineChapters.js';
 import { messageBox } from '../notify.js';
@@ -1609,6 +1615,7 @@ export function buildLivingSiteBlueprint({
         campId: 'skirmish_rebels',
         factionSide: 'rebels',
         ...(isUndeadHorde ? { isHordeMinion: true } : {}),
+        ...(plan.event?.id === 'EVT_DRUID_CURSED_BEAST' && i === 0 ? { isCursedBeastAlpha: true } : {}),
         ...(isSwarm ? {} : {
           skirmishLeader: i === 0,
           allowThreatScaling: true,
@@ -4545,10 +4552,40 @@ export function createLivingSceneHost(deps) {
           code: `Digit${idx + 1}`,
           label: c.text,
           action: () => {
-            const checkRes = resolveCrisisChoiceCheck(player, c, {
-              regionIndex: regIdx,
-              rng,
-            });
+            if (evt?.id === 'EVT_DRUID_BLIGHTED_GROVE' && c.druidPacifistCleanse) {
+              const groveGate = canConsecrateGrove(player);
+              if (!groveGate.ok) {
+                deps.say(groveGate.message, 5);
+                return;
+              }
+            }
+            const formNow = activeDruidFormId(player);
+            const hasGroveSeed = Array.isArray(player?.items) &&
+              player.items.some((it) => it && !it.questItem && it.templateIndex === DRUID_WILDCRAFT_TEMPLATES.sacredGroveSeed);
+            const autoPassDruid = Boolean(
+              (c.bearAutoPass && formNow === 'bear') ||
+              (c.druidPacifistCleanse && (formNow === 'spriggan' || hasGroveSeed)),
+            );
+            const checkRes = autoPassDruid
+              ? {
+                hasSkillCheck: false,
+                degree: LIVING_ROLL_DEGREE.SUCCESS,
+                passed: true,
+                peaceResolved: true,
+                hostileToPlayer: false,
+                goldShortage: false,
+                xpAwarded: Number(c.xp ?? 150),
+                repF1Delta: Number(c.repF1 ?? 6),
+                repF2Delta: Number(c.repF2 ?? 0),
+                goldCost: Number(c.goldCost ?? 0),
+                goldReward: Number(c.goldReward ?? 0),
+                fatigueCost: 0,
+                rollResult: null,
+              }
+              : resolveCrisisChoiceCheck(player, c, {
+                regionIndex: regIdx,
+                rng,
+              });
 
             if (checkRes.goldShortage) {
               deps.say(LIVING_WORDS.roadAdvNoGold(checkRes.goldCost), 5);
@@ -4685,6 +4722,27 @@ export function createLivingSceneHost(deps) {
                 id: `lt:${evt?.id}:${s.id ?? Math.floor(nowMin)}`,
               });
               if (dutyRes?.summaryLine) rewardLines.push(dutyRes.summaryLine);
+              if (evt?.id && DRUID_NATURE_EVENT_IDS.includes(evt.id)) {
+                if (player && Number(c.kynarethRep) > 0) {
+                  player.factionRep ??= {};
+                  player.factionRep[35] = (Number(player.factionRep[35]) || 0) + Number(c.kynarethRep);
+                }
+                if (evt.id === 'EVT_DRUID_BLIGHTED_GROVE' && player?.regionConditions) {
+                  turnOffConditionFlag(player.regionConditions, regIdx, REGION_FLAGS.BadHarvest);
+                  turnOnConditionFlag(player.regionConditions, regIdx, REGION_FLAGS.PlagueEnding, rng);
+                }
+                const wd = getWayData('druid');
+                if (wd) {
+                  wd.natureDeeds = (Number(wd.natureDeeds) || 0) + 1;
+                  const gid = `${evt.id}:${regIdx}`;
+                  if (Array.isArray(wd.tendedGroves) && !wd.tendedGroves.includes(gid)) {
+                    wd.tendedGroves.push(gid);
+                    if (wd.tendedGroves.length > 16) wd.tendedGroves.shift();
+                  }
+                }
+                recordWayDeed('druid', { bucket: 'milestone', amount: 50, entity: player });
+                notifyWaysChanged();
+              }
 
               queueEventNotice(
                 buildCompletedNoticeRows({
@@ -5433,6 +5491,7 @@ export function createLivingSceneHost(deps) {
           rec.shipmate = Boolean(a.allied);
           rec.isHordeMinion = Boolean(a.isHordeMinion);
           rec.isHordeNecromancer = Boolean(a.isHordeNecromancer);
+          if (a.isCursedBeastAlpha) rec._isCursedBeastAlpha = true;
           if (a.isHordeNecromancer) {
             site.necromancerFoe = rec;
           }
@@ -6298,6 +6357,28 @@ export function createLivingSceneHost(deps) {
           }
           retargetSkirmishFoes(stood);
           if (stood.kind === LIVING_SITE_KINDS.URBAN_SKIRMISH) {
+            if (stood.blueprint?.meta?.event?.id === 'EVT_DRUID_CURSED_BEAST') {
+              const nowMs = Date.now();
+              for (const f of stood.foes) {
+                if (!f || f.dead || !f._isCursedBeastAlpha) continue;
+                const hp = Number(f.entity?.health) || 0;
+                const maxHp = Math.max(1, Number(f.entity?.maxHealth) || 1);
+                if (f._cursedBeastCeasefire && nowMs >= (f._cursedBeastCeasefireUntil ?? 0)) {
+                  f._cursedBeastCeasefire = false;
+                } else if (!f._cursedBeastCeasefireTriggered && hp > 0 && hp / maxHp < 0.35) {
+                  f._cursedBeastCeasefireTriggered = true;
+                  f._cursedBeastCeasefire = true;
+                  f._cursedBeastCeasefireUntil = nowMs + 5000;
+                  beginSparEnd(f, {
+                    playerWon: true,
+                    foes: stood.foes,
+                    playerEntity: deps.playerEntity?.(),
+                    now: nowMs,
+                  });
+                  deps.say(t('ways.druid.nature.ceasefire', 'The tormented alpha falters—allies hold off for 5 seconds so you may cleanse the curse!'), 5);
+                }
+              }
+            }
             const guards = stood.foes.filter((f) => f?.livingRole === 'skirmish_guard');
             const rebels = stood.foes.filter((f) => f?.livingRole === 'skirmish_rebel');
             const guardsDead = guards.length > 0 && guards.every((g) => g.dead || !deps.inPool(g));
@@ -6432,6 +6513,27 @@ export function createLivingSceneHost(deps) {
                     id: `lt:${po.eventId}:${stood.id ?? Math.floor(nowMin)}`,
                   });
                   if (dutyRes?.summaryLine) rewardLines.push(dutyRes.summaryLine);
+                }
+                if (po.eventId && DRUID_NATURE_EVENT_IDS.includes(po.eventId)) {
+                  if (pl) {
+                    pl.factionRep ??= {};
+                    pl.factionRep[35] = (Number(pl.factionRep[35]) || 0) + 6;
+                    if (po.eventId === 'EVT_DRUID_BLIGHTED_GROVE' && pl.regionConditions) {
+                      turnOffConditionFlag(pl.regionConditions, po.regionIndex, REGION_FLAGS.BadHarvest);
+                      turnOnConditionFlag(pl.regionConditions, po.regionIndex, REGION_FLAGS.PlagueEnding, rng);
+                    }
+                  }
+                  const wd = getWayData('druid');
+                  if (wd) {
+                    wd.natureDeeds = (Number(wd.natureDeeds) || 0) + 1;
+                    const gid = `${po.eventId}:${po.regionIndex}`;
+                    if (Array.isArray(wd.tendedGroves) && !wd.tendedGroves.includes(gid)) {
+                      wd.tendedGroves.push(gid);
+                      if (wd.tendedGroves.length > 16) wd.tendedGroves.shift();
+                    }
+                  }
+                  recordWayDeed('druid', { bucket: 'milestone', amount: 50, entity: pl });
+                  notifyWaysChanged();
                 }
                 if (po.targetSide === 'rebels' || po.targetSide === 'boss') {
                   const contractRes = completeRegionalCrisisContract(po.regionIndex, pl);

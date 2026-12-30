@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Vaihdat jälkimerkkejä ja varoituksia teistä ja k
 ways.track.intelReplyTavern,Vertailet jälkimerkkejä ja huhuja kantavieraiden kanssa ja varmistat turvallisemman matkan tänään.
 ways.track.intelReplyTraveler,Vertailet tiemerkkejä tulisijan äärellä olevan matkalaisen kanssa ja kartoitat turvallisempia polkuja huomiselle.
 ways.track.travelerIntelOpt,[Jälkimuistiinpanot] Vertaa tiemerkkejä ja jälkiä
+ways.druid.form.wolf,Metsäsusi
+ways.druid.form.bear,Suurkarhu
+ways.druid.form.bat,Jättilepakko
+ways.druid.form.spriggan,Piikkispriggan
+ways.druid.shift.enter,Luusi taipuvat erämaalle — otat muodon: {form}.
+ways.druid.shift.revert,Villi muoto väistyy ja seisot jälleen kuolevaisessa hahmossa.
+ways.druid.shift.lockedRank,Druidin Tie ei ole vielä kyllin syvä muotoon: {form}.
+ways.druid.shift.lockedLycan,"Hircinen veri vallitsee; yksikään druidin muoto ei vastaa, kun peto hallitsee sinua."
+ways.druid.shift.lockedOnline,Villejä muotoja ei voi kutoa kulkiessasi muiden matkalaisten rinnalla.
+ways.druid.shift.lockedDisabled,Druidin muodonmuutos on tällä hetkellä pois käytöstä asetuksissasi.
+ways.druid.shift.noCast,Vain Piikkispriggan voi punoa loitsuja villissä muodossa.
+ways.druid.shift.noSpyglass,Pedon silmät eivät kykene katsomaan kaukoputken läpi.
+ways.druid.bat.featherGrace,Metsätuulen vire pehmentää laskeutumistasi.
+ways.druid.bat.winded,Siipesi uupuvat ja menettävät nosteen — etsi laskeutumispaikka!
+ways.druid.bat.warded,Salainen suojaloitsu painaa siipiäsi alas.
+ways.druid.ability.howl.name,Lauman ulvonta
+ways.druid.ability.howl.cast,"Ulvontasi kiirii erämaan yli, kutsuu sukua ja vainuaa {count} elävää olentoa."
+ways.druid.ability.roar.name,Karhun karjaisu
+ways.druid.ability.roar.cast,Ukkosmainen karjaisu järisyttää maata edessäsi.
+ways.druid.ability.sonar.name,Kaikuluotaus
+ways.druid.ability.sonar.cast,Terävä huuto kaikuu takaisin {count} hahmosta pimeydessä.
+ways.druid.ability.cooldown,{ability} vaatii vielä {secs} s ennen kuin sitä voi kutsua uudelleen.
+ways.druid.ability.needForm,Ota villi muoto ennen kuin kutsut sen ääntä.
+ways.druid.commune.name,Yhteys maahan
+ways.druid.commune.start,"Polvistut ja kuuntelet juuria, tuulta ja kiveä..."
+ways.druid.commune.combat,Et voi hakea yhteyttä maahan terien ollessa paljastettuina.
+ways.druid.commune.cooldown,Maa puhui hiljattain; odota ennen uutta yhteyttä.
+ways.druid.commune.result,Maa vastaa: {summary}
+ways.druid.weather.name,Sään harmonia
+ways.druid.weather.cast,Lausut hiljaisen rukouksen Kynarethille; taivas alkaa tyyntyä.
+ways.druid.weather.cooldown,Taivasta voi anoa vain kerran päivässä.
+ways.druid.weather.lockedRank,Sään harmonia avautuu Wyrdin Hoitaja -tasolla.
+ways.druid.town.warn,Kaupunkilaiset kavahtavat villiä muotoasi — palaa ihmismuotoon ennen kuin vartio puuttuu.
+ways.druid.town.guard,Kaupunginvartio ryntää ajamaan villipedon kaduilta!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Tuulen armo
+ways.druid.hud.tideSkin,Vuoroveden iho
+ways.druid.lich.taintConsecrate,Epäkuolleisuuden tahra karkottaa elävän lehdon; kätke luontosi tai puhdista tahra ensin.
+ways.wildbond.defaultName,Villi kumppani
+ways.wildbond.stance.wait,Odota
+ways.wildbond.stance.defensive,Vartioi
+ways.wildbond.stance.aggressive,Metsästä
+ways.wildbond.stance.follow,Seuraa
+ways.wildbond.trust.kin,Sielunkumppani
+ways.wildbond.trust.loyal,Uskollinen
+ways.wildbond.trust.wary,Tyyni
+ways.wildbond.trust.skittish,Arka
+ways.wildbond.needWay,Vanno Druidin Tien tai Samoilijan Tien vala luodaksesi Villisiteen.
+ways.wildbond.notBeast,Vain erämaan kesyttämättömät pedot voivat vastata Villisiteeseen.
+ways.wildbond.needSprigganRank,Vain Druidin Tien Sydänpuun Vartija voi solmia siteen sprigganin kanssa.
+ways.wildbond.capFull,Villisiteesi on jo täynnä ({cur}/{max}).
+ways.wildbond.tooFierce,Tämä peto on vielä liian raju totellakseen kutsuasi.
+ways.wildbond.needCalmOrLure,Rauhoita peto tai tarjoa Villisydämen Houkutin ennen siteen luomista.
+ways.wildbond.bonded,{name} vastaa kutsuusi ja kulkee rinnallasi.
+ways.wildbond.packFull,{name} ei voi kantaa enempää kuin {max} esinettä.
+ways.wildbond.epithetEarned,Syvä luottamus kukoistaa — kumppanisi tunnetaan nyt nimellä {name}.
+ways.wildbond.petted,{name} nojautuu lämpimästi kättäsi vasten.
+ways.wildbond.needPoultice,Sinulla ei ole Elävää Haudetta kumppanisi hoitamiseen.
+ways.wildbond.fed,{name} ottaa vastaan Elävän Hauteen — voima ja luottamus palautuvat.
+ways.wildbond.epithetLocked,Kasvata syvempi luottamus kumppaniin {name} ennen lisänimen valintaa.
+ways.wildbond.renamed,Kumppanisi tunnetaan nyt nimellä {name}.
+ways.wildbond.whistle.name,Petopilli
+ways.wildbond.whistle.none,"Vihellyksesi kantaa erämaahan, mutta yksikään sidottu peto ei vastaa."
+ways.wildbond.whistle.called,Terävä vihellys kutsuu villit kumppanisi takaisin vierellesi.
+ways.wildbond.rescuedItems,Villiside vaimeni: {count} kannettua esinettä palautettu reppuusi.
+ways.wildbond.tameTitle,Villiside: {name}
+ways.wildbond.tamePrompt,Olento tarkkailee sinua tyynesti. Solmitaanko Villiside?
+ways.wildbond.opt.bond,Sido villiksi kumppaniksi
+ways.wildbond.statusLine,Elämä: {hp}/{maxHp}  ·  Luottamus: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Silitä ja kiitä
+ways.wildbond.opt.feed,Hoida Elävällä Hautella
+ways.wildbond.opt.pack,Avaa kantamus ({cur}/{max})
+ways.wildbond.opt.stance,Vaihda asento ({stance})
+ways.wildbond.stanceSet,Kumppanin {name} asento: {stance}.
+ways.wildbond.opt.epithet,Valitse lisänimi
+ways.wildbond.opt.dismiss,Päästä erämaahan
+ways.wildbond.dismissedItems,{name} palaa erämaahan. {count} esinettä palautettu reppuusi.
+ways.wildbond.dismissed,{name} palaa rauhassa erämaahan.
+ways.wildbond.recovered,{name} on toipunut ja kipittää takaisin rinnallesi.
+ways.wildbond.townWait,{name} odottaa kärsivällisesti kaupungin muurien ulkopuolella.
+ways.wildbond.knockedOut,{name} vetäytyy nuolemaan haavojaan ja palaa toivuttuaan.
+ways.wildbond.levelUp,{name} vahvistuu hurjemmaksi (taso {lvl})!
+ways.wildbond.roster.head,Villisiteen kumppanit ({used} / {cap})
+ways.wildbond.roster.trust,Luottamus {n}% ({tier})
+ways.wildbond.epithet.1,Varjoturkki
+ways.wildbond.epithet.2,Piikkileuka
+ways.wildbond.epithet.3,Tuulenjuoksija
+ways.wildbond.epithet.4,Lehdonvartija
+ways.wildbond.epithet.5,Tuhkahammas
+ways.wildbond.epithet.6,Kuunvaanija
+ways.wildcraft.disabled,Druidin kenttäyrttitaito on tällä hetkellä pois käytöstä.
+ways.wildcraft.needRank,Syvennä Druidin Tietä valmistaaksesi: {name}.
+ways.wildcraft.needHerbs,Kerää lisää yrttejä ({family}) valmistaaksesi: {name}.
+ways.wildcraft.crafted,Valmistettu: {count}× {name}.
+ways.wildcraft.grove.combat,Et voi istuttaa Pyhää Lehtoa terien ollessa paljastettuina.
+ways.wildcraft.grove.wildOnly,Pyhän Lehdon Siemen juurtuu vain avoimeen villiin maaperään.
+ways.wildcraft.grove.water,Siemen ei voi juurtua veden päälle.
+ways.wildcraft.grove.occupied,Hakattu kivi ja vartiopaikat tukahduttavat maan täällä; etsi koskematonta erämaata.
+ways.wildcraft.poulticeUsed,Elävä Haude umpeuttaa haavat ja lievittää matkaväsymystä.
+ways.wildcraft.grovePlanted,Smaragdinversot nostavat Elävän Pyhäkön suojaten tätä maata {days} päivän ajan.
+ways.wildcraft.hearthbloomUsed,Liesikukan Uutteen lämpö leviää vakauttaen hengityksen ja jäsenet.
+ways.wildcraft.wyrdPitchUsed,Pihka ja villi myrkky peittävät iskusi 90 sekunniksi.
+ways.wildcraft.lureReady,Pidä Villisydämen Houkutinta villipedon lähellä tai yhdistä se Metsästäjän Houkuttimeen.
+ways.wildcraft.forage.doneToday,Olet jo kerännyt tänään kaiken täällä vapaasti kasvavan.
+ways.wildcraft.forage.found,Keräät {count} villiyrttiä aluskasvillisuudesta.
+ways.wildcraft.livingPoultice,Elävä Haude
+ways.wildcraft.livingPoultice.desc,"Palauttaa 35 % terveyttä 25 s aikana, poistaa verenvuodon ja jäykkyyden tai parantaa sidotun pedon."
+ways.wildcraft.wildheartLure,Villisydämen Houkutin
+ways.wildcraft.wildheartLure.desc,Houkuttelee ja rauhoittaa villipetoja (+15 luottamusta sidottaessa) sekä vahvistaa Metsästäjän Houkuttimia.
+ways.wildcraft.sacredGroveSeed,Pyhän Lehdon Siemen
+ways.wildcraft.sacredGroveSeed.desc,"Taistelun ulkopuolella istuttaa kartalle merkityn Elävän Pyhäkön, joka suojaa lepoa (-75 % väijytyksiä)."
+ways.wildcraft.hearthbloomSteep,Liesikukan Uute
+ways.wildcraft.hearthbloomSteep.desc,"Lämmittävä hauduke, joka vakauttaa kestävyyden palautumista ja lievittää kylmyyttä tai uupumusta."
+ways.wildcraft.wyrdPitchResin,Wyrd-Piki ja Myrkkypihka
+ways.wildcraft.wyrdPitchResin.desc,"Peittää kynnet 90 s, pidentää asemyrkkyjä (+20 %) ja antaa 1,5× erikoisia Samoilijan nuolia ja ansoja."
+ways.wildcraft.hud.meta,Yrttitaito
+ways.wildcraft.wyrdPitchActive,Wyrd-Piki aktiivinen ({secs} s)
+ways.wildcraft.poulticeActive,Elävä Haude parantaa ({secs} s)
+ways.wildcraft.groveMapLabel,Pyhä Lehto
+ways.wildcraft.family.leaf,Mikä tahansa lehti tai kukka
+ways.wildcraft.family.berry,Mikä tahansa marja tai hedelmä
+ways.wildcraft.family.root,"Mikä tahansa juuri, kuori tai sammal"
+ways.wildcraft.family.rare,Mikä tahansa villisieni tai harvinainen yrtti
+ways.druid.notice.title,Erämaan Kuiskaus
+ways.druid.notice.activeBody,Metsurit ja Kynarethin pyhiinvaeltajat puhuvat levottomuudesta lähierämaassa: {event}. Seuraa vihreää tuulta parantaaksesi maan.
+ways.druid.notice.ambientBody,Kynarethin papit huomaavat levottomia petoja ja mätäneviä juuria maakunnan villireunoilla. Astu erämaahan luonnon kutsuun.
+ways.druid.nature.resolved,Tasapaino palaa kohteeseen {site}; erämaa hengittää vapaammin.
+ways.druid.nature.groveKeepers,Lehdon vartijat
+ways.druid.nature.blightCult,Rutonkylväjät
+ways.druid.nature.blightedGrove.c1,1. Aja [{f2}] tiehensä ja puhdista saastunut alttari
+ways.druid.nature.blightedGrove.c2,2. Puhdista juuret rauhallisesti spriggan-riitillä tai Pyhän Lehdon Siemenellä (Parantaminen / Muuttaminen)
+ways.druid.nature.blightedGrove.c3,3. Jätä lehto oman onnensa nojaan
+ways.druid.nature.cagedBeast,Häkitty peto
+ways.druid.nature.poachers,Salametsästäjät
+ways.druid.nature.poacherCamp.c1,1. Riko ansa ja aja [{f2}] pois (Villiside-bonus)
+ways.druid.nature.poacherCamp.c2,2. Pelottele pyytäjät Suurkarhun hahmossa tai kylmällä arvovallalla (Katutuntemus)
+ways.druid.nature.poacherCamp.c3,3. Osta pedon vapaus (150 kultaa)
+ways.druid.nature.poacherCamp.c4,4. Kulje ohi puuttumatta asiaan
+ways.druid.nature.wilds,Erämaa
+ways.druid.nature.cursedAlpha,Piinattu johtajapeto
+ways.druid.nature.cursedBeast.c1,1. Taltuta peto varovasti (5 s aselepo alle 35 % terveydessä puhdistusta varten)
+ways.druid.nature.cursedBeast.c2,2. Tyynnytä kirous etäältä (Parantaminen / Muuttaminen)
+ways.druid.nature.cursedBeast.c3,3. Kierrä peto kaukaa
+ways.druid.nature.loggers,Hakkuujoukko
+ways.druid.nature.encroachment.c1,1. Merkitse Tasapainon Raja kylän ja lehdon välille (Etiketti / Spriggan / Pyhän Lehdon Siemen)
+ways.druid.nature.encroachment.c2,2. Aja [{f2}] pois pyhästä metsästä
+ways.druid.nature.encroachment.c3,3. Jätä metsurit ja metsä ratkaisemaan kiistansa keskenään
+ways.druid.nature.ceasefire,"Piinattu johtajapeto horjuu — liittolaiset pidättäytyvät 5 sekunnin ajan, jotta voit poistaa kirouksen!"
+ways.druid.nature.blightedGrove.c4,2. Asetu [{f2}]-joukon puolelle kerätäksesi turmeltunutta mahlaa
+ways.druid.nature.poacherCamp.c2atk,2. Auta [{f2}]-joukkoa varmistamaan saalis osuudesta turkkeihin
+ways.druid.nature.cursedBeast.c4,2. Metsästä piinattu peto suoraan ja ota sen talja
+ways.druid.nature.encroachment.c4,2. Asetu [{f2}]-joukon puolelle kaatamaan puuta kylälle

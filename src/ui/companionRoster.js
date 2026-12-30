@@ -100,6 +100,18 @@ import {
   parleyWaitingReason,
 } from '../systems/parley/parleyParty.js';
 import { parleyArchetypeLabel } from '../systems/parley/parleyCore.js';
+import {
+  getWildBondBeasts,
+  wildBondCap,
+  wildBondDisplayName,
+  wildBondStanceLabel,
+  wildBondTrustLabel,
+  wildBondWaitingReason,
+  callWildBeast,
+  sendWildBeastAway,
+  dismissWildBeast,
+  petWildBeast,
+} from '../systems/ways/wildBond.js';
 
 /** The rail's row, its word read when it is read (AUDIT RVN-STARS S23: a level reached names "the Companions page" in the
  *  player's language - the rail said it in English). */
@@ -125,7 +137,7 @@ export function _setCompanionRosterIconForTests(fn) {
 
 /** The rail shows the page while anyone is sworn to the player, or anyone walks at its side. */
 export const companionPageShown = () =>
-  retinue().length > 0 || companionsWithYou() > 0 || getParleyCompanions().length > 0;
+  retinue().length > 0 || companionsWithYou() > 0 || getParleyCompanions().length > 0 || getWildBondBeasts().length > 0;
 
 export const COMPANION_PAGE_CSS = `
 .px-sys .cmp-slots { display: flex; gap: 8px; margin: 6px 0 4px; }
@@ -911,6 +923,96 @@ export function drawCompanionsPage(
       plist.append(card);
     }
     detail.append(plist);
+  }
+
+  // WILD-BOND COMPANIONS (Ways of Tamriel W3 — strictly independent of COMPANION_SLOTS & Parley slots)
+  const wildList = getWildBondBeasts();
+  if (wildList.length > 0) {
+    const wbCap = Math.max(wildList.length, wildBondCap());
+    detail.append(
+      divider(
+        t('ways.wildbond.roster.head', 'Wild-Bond Companions ({used} of {cap})', {
+          used: wildList.length,
+          cap: wbCap,
+        }),
+      ),
+    );
+    const wlist = el('div', 'cmp-list');
+    for (const wb of wildList) {
+      const card = el('div', 'cmp-row');
+      const face = el('div', 'cmp-face');
+      face.append(el('span', 'cmp-glyph', wildBondDisplayName(wb).charAt(0).toUpperCase()));
+      card.append(face);
+      const body = el('div', 'cmp-text');
+      const head = el('div', 'cmp-head');
+      head.append(el('span', 'cmp-name', wildBondDisplayName(wb)));
+      const waitWhy = wb.state === 'with' ? wildBondWaitingReason(wb) : null;
+      const isWaiting = wb.state === 'with' && (waitWhy === 'town' || waitWhy === 'interior');
+      const stLabel = isWaiting
+        ? t('parley.roster.waiting', 'Waiting outside')
+        : wb.state === 'with'
+          ? t('parley.roster.with', 'At your side')
+          : wb.state === 'resting'
+            ? t('parley.roster.resting', 'Recovering')
+            : t('parley.roster.away', 'Away');
+      head.append(
+        el(
+          'span',
+          `cmp-state${isWaiting || wb.state === 'away' ? ' is-away' : wb.state === 'resting' ? ' is-resting' : ''}`,
+          stLabel,
+        ),
+      );
+      body.append(head);
+      body.append(
+        el(
+          'span',
+          'cmp-sub',
+          `Lv.${wb.level} · HP ${wb.health ?? wb.maxHealth}/${wb.maxHealth} · ${t('ways.wildbond.roster.trust', 'Trust {n}% ({tier})', { n: wb.trust, tier: wildBondTrustLabel(wb.trust) })} · ${wildBondStanceLabel(wb.stance)}`,
+        ),
+      );
+      if (isWaiting) {
+        body.append(el('span', 'cmp-why', t('parley.roster.waitTown', 'Waiting outside town gates (Monster Companions in Towns).')));
+      }
+      const btns = el('div', 'cmp-acts');
+      const bPet = el('button', 'act', t('ways.wildbond.opt.pet', 'Pet & Praise'));
+      bPet.onclick = () => {
+        petWildBeast(wb.id, now);
+        rerender();
+      };
+      btns.append(bPet);
+      if (wb.state === 'with') {
+        const bAway = el('button', 'act', t('parley.roster.sendAway', 'Send Away'));
+        bAway.onclick = () => {
+          sendWildBeastAway(wb.id);
+          rerender();
+        };
+        btns.append(bAway);
+      } else {
+        const restingNow = wb.state === 'resting' && wb.until != null && now < wb.until;
+        const hrsLeft = restingNow ? Math.max(1, Math.ceil((wb.until - now) / 60)) : 0;
+        const bCall = el(
+          'button',
+          'act primary',
+          restingNow ? `${t('parley.roster.resting', 'Recovering')} (${hrsLeft}h)` : t('parley.roster.call', 'Call'),
+        );
+        bCall.disabled = restingNow;
+        bCall.onclick = () => {
+          callWildBeast(wb.id, now);
+          rerender();
+        };
+        btns.append(bCall);
+      }
+      const bDismiss = el('button', 'act warn', t('parley.roster.dismiss', 'Dismiss'));
+      bDismiss.onclick = () => {
+        dismissWildBeast(wb.id, playerEntity);
+        rerender();
+      };
+      btns.append(bDismiss);
+      body.append(btns);
+      card.append(body);
+      wlist.append(card);
+    }
+    detail.append(wlist);
   }
 }
 /** A visit's asks forgotten (an armed Release, a refusal's words) - the pause menu's every mount (AUDIT 2026-10-02:

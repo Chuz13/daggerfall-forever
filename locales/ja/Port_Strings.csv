@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,街道の目印と警戒情報を交わし、{place
 ways.track.intelReplyTavern,常連客と街道の印や噂を照らし合わせ、今日の安全な道筋を得た。
 ways.track.intelReplyTraveler,炉端の旅人と街道の印を照らし合わせ、明日の安全な道筋を描いた。
 ways.track.travelerIntelOpt,[道標メモ] 街道の印と足跡を照らし合わせる
+ways.druid.form.wolf,シンリンオオカミ
+ways.druid.form.bear,大熊
+ways.druid.form.bat,巨大コウモリ
+ways.druid.form.spriggan,茨のスプリガン
+ways.druid.shift.enter,骨が野生に委ねられ、あなたは{form}の姿を取る。
+ways.druid.shift.revert,野生の姿が引き、再び定命の身へと戻る。
+ways.druid.shift.lockedRank,ドルイドの道はまだ浅く、{form}の姿を取ることはできない。
+ways.druid.shift.lockedLycan,ハーシーンの血が支配している。獣に呑まれている間、ドルイドの姿は応えない。
+ways.druid.shift.lockedOnline,他の旅人と並んで歩いている間は野生の姿を織れない。
+ways.druid.shift.lockedDisabled,ドルイドの変身は現在設定で無効になっている。
+ways.druid.shift.noCast,野生の姿で呪文を織れるのは茨のスプリガンのみだ。
+ways.druid.shift.noSpyglass,獣の目では望遠鏡を覗き込めない。
+ways.druid.bat.featherGrace,森の風の気流が降下を和らげる。
+ways.druid.bat.winded,翼が疲れて揚力を失った――止まり木を探せ！
+ways.druid.bat.warded,秘術の結界が翼を地面へと押し付ける。
+ways.druid.ability.howl.name,群れの遠吠え
+ways.druid.ability.howl.cast,遠吠えが荒野に響き渡り、同胞に応えて{count}体の生気を感じ取る。
+ways.druid.ability.roar.name,熊の咆哮
+ways.druid.ability.roar.cast,雷鳴のような咆哮が眼前の大地を揺るがす。
+ways.druid.ability.sonar.name,反響定位
+ways.druid.ability.sonar.cast,鋭い鳴き声が闇の中の{count}つの影から反響して返る。
+ways.druid.ability.cooldown,{ability}を再び呼ぶにはあと{secs}秒必要だ。
+ways.druid.ability.needForm,その声を呼ぶ前に野生の姿を取らねばならない。
+ways.druid.commune.name,大地との交感
+ways.druid.commune.start,膝をつき、根と風と石の声に耳を澄ませる……
+ways.druid.commune.combat,刃を抜いたままでは大地と交感できない。
+ways.druid.commune.cooldown,大地はつい先ほど語ったばかりだ。再び交感するまで待て。
+ways.druid.commune.result,大地が応える：{summary}
+ways.druid.weather.name,天候の調和
+ways.druid.weather.cast,キナレスへ静かな祈りを捧げると、空が和らぎ始める。
+ways.druid.weather.cooldown,空への祈願は一日に一度しか行えない。
+ways.druid.weather.lockedRank,天候の調和はウィルドの守り手の階梯で開かれる。
+ways.druid.town.warn,町の民が野生の姿に怯えている――衛兵が動く前に元の姿へ戻れ。
+ways.druid.town.guard,町の衛兵が野生の獣を通りから追い払おうと動き出した！
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,風の恵み
+ways.druid.hud.tideSkin,潮の肌
+ways.druid.lich.taintConsecrate,不死の穢れが生きた木立を拒む。正体を隠すか、先に穢れを清めよ。
+ways.wildbond.defaultName,野生の相棒
+ways.wildbond.stance.wait,待機
+ways.wildbond.stance.defensive,護衛
+ways.wildbond.stance.aggressive,狩猟
+ways.wildbond.stance.follow,追従
+ways.wildbond.trust.kin,同胞
+ways.wildbond.trust.loyal,忠実
+ways.wildbond.trust.wary,穏やか
+ways.wildbond.trust.skittish,臆病
+ways.wildbond.needWay,野生の絆を結ぶにはドルイドの道またはレンジャーの道を誓え。
+ways.wildbond.notBeast,野生の絆に応えられるのは荒野の野獣のみだ。
+ways.wildbond.needSprigganRank,スプリガンと絆を結べるのはドルイドの道の心木守りのみだ。
+ways.wildbond.capFull,野生の絆はすでに上限に達している（{cur}/{max}）。
+ways.wildbond.tooFierce,この獣はまだ気性が荒すぎて呼びかけに応じない。
+ways.wildbond.needCalmOrLure,絆を結ぶ前に獣を鎮めるか、野心の誘い餌を差し出せ。
+ways.wildbond.bonded,{name}は呼びかけに応え、あなたの傍らを歩む。
+ways.wildbond.packFull,{name}は{max}個を超えて持ち運べない。
+ways.wildbond.epithetEarned,深い信頼が花開き、相棒は今後{name}と呼ばれる。
+ways.wildbond.petted,{name}が温かくあなたの手に寄り添う。
+ways.wildbond.needPoultice,相棒を癒やす生きた湿布を持っていない。
+ways.wildbond.fed,{name}は生きた湿布を受け入れ、体力と信頼が回復した。
+ways.wildbond.epithetLocked,通り名を選ぶ前に{name}との信頼をさらに深めよ。
+ways.wildbond.renamed,相棒は今後{name}と呼ばれる。
+ways.wildbond.whistle.name,獣呼びの笛
+ways.wildbond.whistle.none,口笛は荒野へ響くが、絆を結んだ獣は応えない。
+ways.wildbond.whistle.called,鋭い口笛が野生の相棒たちを足元へ呼び戻す。
+ways.wildbond.rescuedItems,野生の絆が静まった：運んでいた{count}個の品が荷物へ戻った。
+ways.wildbond.tameTitle,野生の絆：{name}
+ways.wildbond.tamePrompt,獣は落ち着いた目でこちらを見ている。野生の絆を結ぶか？
+ways.wildbond.opt.bond,野生の相棒として絆を結ぶ
+ways.wildbond.statusLine,体力: {hp}/{maxHp}  ·  信頼: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,撫でて褒める
+ways.wildbond.opt.feed,生きた湿布で手当てする
+ways.wildbond.opt.pack,荷袋を開く（{cur}/{max}）
+ways.wildbond.opt.stance,行動方針を切替（{stance}）
+ways.wildbond.stanceSet,{name}の行動方針：{stance}。
+ways.wildbond.opt.epithet,通り名を選ぶ
+ways.wildbond.opt.dismiss,荒野へ還す
+ways.wildbond.dismissedItems,{name}は荒野へ還った。{count}個の品が荷物へ戻った。
+ways.wildbond.dismissed,{name}は安らかに荒野へ還った。
+ways.wildbond.recovered,{name}は回復し、再びあなたの傍らへ駆け寄る。
+ways.wildbond.townWait,{name}は城壁の外で静かに待っている。
+ways.wildbond.knockedOut,{name}は傷を癒やすため退き、回復すれば戻ってくる。
+ways.wildbond.levelUp,{name}はより獰猛に育った（Lv.{lvl}）！
+ways.wildbond.roster.head,野生の絆の相棒（{used} / {cap}）
+ways.wildbond.roster.trust,信頼 {n}%（{tier}）
+ways.wildbond.epithet.1,影毛
+ways.wildbond.epithet.2,茨顎
+ways.wildbond.epithet.3,風駆け
+ways.wildbond.epithet.4,森守り
+ways.wildbond.epithet.5,灰牙
+ways.wildbond.epithet.6,月追い
+ways.wildcraft.disabled,ドルイドの野外薬草術は現在無効になっている。
+ways.wildcraft.needRank,{name}を調合するにはドルイドの道をさらに深めよ。
+ways.wildcraft.needHerbs,{name}を調合するにはさらに薬草（{family}）が必要だ。
+ways.wildcraft.crafted,{name}を{count}個調合した。
+ways.wildcraft.grove.combat,刃を抜いたままでは聖なる木立を植えられない。
+ways.wildcraft.grove.wildOnly,聖なる木立の種は開けた荒野の土にのみ根付く。
+ways.wildcraft.grove.water,種は水の上には根を張れない。
+ways.wildcraft.grove.occupied,切り石や見張り所が土を塞いでいる。手つかずの荒野を探せ。
+ways.wildcraft.poulticeUsed,生きた湿布が傷を塞ぎ、旅の疲れを和らげる。
+ways.wildcraft.grovePlanted,翠の芽が生きた聖域を築き、{days}日間この地を庇護する。
+ways.wildcraft.hearthbloomUsed,炉端花の煎じ茶の温もりが広がり、呼吸と四肢を整える。
+ways.wildcraft.wyrdPitchUsed,樹脂と野の毒が90秒間あなたの攻撃を覆う。
+ways.wildcraft.lureReady,野心の誘い餌を野獣の近くで使うか、狩人の誘い餌と組み合わせよ。
+ways.wildcraft.forage.doneToday,今日ここに自生していた草はすでに採り尽くした。
+ways.wildcraft.forage.found,下草から野生の薬草を{count}本採集した。
+ways.wildcraft.livingPoultice,生きた湿布
+ways.wildcraft.livingPoultice.desc,25秒かけて体力を35%回復し、出血と強張りを癒やすか、絆の獣を回復する。
+ways.wildcraft.wildheartLure,野心の誘い餌
+ways.wildcraft.wildheartLure.desc,野獣を引き寄せて鎮め（絆締結時に信頼+15）、狩人の誘い餌を強化する。
+ways.wildcraft.sacredGroveSeed,聖なる木立の種
+ways.wildcraft.sacredGroveSeed.desc,非戦闘時に地図へ記される生きた聖域を植え、休息を護る（奇襲-75%）。
+ways.wildcraft.hearthbloomSteep,炉端花の煎じ茶
+ways.wildcraft.hearthbloomSteep.desc,スタミナ回復を安定させ、寒さや疲労を和らげる温かな煎じ薬。
+ways.wildcraft.wyrdPitchResin,ウィルドの松脂と毒樹脂
+ways.wildcraft.wyrdPitchResin.desc,爪を90秒間覆い、武器毒の持続を延ばし（+20%）、レンジャーの特殊矢と罠の生産量を1.5倍にする。
+ways.wildcraft.hud.meta,野外薬草術
+ways.wildcraft.wyrdPitchActive,ウィルドの松脂 効果中（{secs}秒）
+ways.wildcraft.poulticeActive,生きた湿布 回復中（{secs}秒）
+ways.wildcraft.groveMapLabel,聖なる木立
+ways.wildcraft.family.leaf,任意の葉または花
+ways.wildcraft.family.berry,任意の果実または木の実
+ways.wildcraft.family.root,任意の根・樹皮・苔
+ways.wildcraft.family.rare,任意の野生キノコまたは希少薬草
+ways.druid.notice.title,荒野の囁き
+ways.druid.notice.activeBody,木こりやキナレスの巡礼者が近くの荒野の異変を語っている：{event}。緑の風を追い、大地を癒やせ。
+ways.druid.notice.ambientBody,キナレスの司祭たちは、この地方の未開の縁で落ち着かぬ獣と枯れた根を案じている。自然の呼び声に応え荒野へ歩め。
+ways.druid.nature.resolved,{site}に均衡が戻り、荒野が安らかに息づく。
+ways.druid.nature.groveKeepers,木立の守り手
+ways.druid.nature.blightCult,疫病蒔き
+ways.druid.nature.blightedGrove.c1,1. [{f2}]を追い払い、穢れた祭壇を浄化する
+ways.druid.nature.blightedGrove.c2,2. スプリガンの儀または聖なる木立の種で穏やかに根を清める（回復 / 変性）
+ways.druid.nature.blightedGrove.c3,3. 木立を運命に任せる
+ways.druid.nature.cagedBeast,檻の獣
+ways.druid.nature.poachers,密猟者
+ways.druid.nature.poacherCamp.c1,1. 罠を壊し[{f2}]を追い払う（野生の絆ボーナス）
+ways.druid.nature.poacherCamp.c2,2. 大熊の姿か冷徹な威厳で密猟者を威嚇する（裏社会知識）
+ways.druid.nature.poacherCamp.c3,3. 獣の自由を買い取る（150ゴールド）
+ways.druid.nature.poacherCamp.c4,4. 関わらずに通り過ぎる
+ways.druid.nature.wilds,荒野
+ways.druid.nature.cursedAlpha,苛まれし群れ長
+ways.druid.nature.cursedBeast.c1,1. 獣を慎重に制圧する（浄化のためHP35%未満で5秒間の停戦）
+ways.druid.nature.cursedBeast.c2,2. 遠くから呪いを鎮める（回復 / 変性）
+ways.druid.nature.cursedBeast.c3,3. 獣を大きく避けて通る
+ways.druid.nature.loggers,伐採隊
+ways.druid.nature.encroachment.c1,1. 村と木立の間に均衡の境界を刻む（礼儀作法 / スプリガン / 聖なる木立の種）
+ways.druid.nature.encroachment.c2,2. [{f2}]を聖なる森から追い出す
+ways.druid.nature.encroachment.c3,3. 木こりと森の争いに任せる
+ways.druid.nature.ceasefire,苛まれし群れ長が怯んだ――呪いを清めるため、仲間たちが5秒間手を止める！
+ways.druid.nature.blightedGrove.c4,2. [{f2}]に味方して穢れた樹液を採取する
+ways.druid.nature.poacherCamp.c2atk,2. 毛皮の分け前のため[{f2}]の獲物確保を手伝う
+ways.druid.nature.cursedBeast.c4,2. 苛まれし獣をそのまま討ち取り毛皮を得る
+ways.druid.nature.encroachment.c4,2. [{f2}]に味方して村のための木材を伐り出す

@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,"Kamu bertukar tanda jalan dan peringatan, serta me
 ways.track.intelReplyTavern,Kamu membandingkan tanda jejak dan desas-desus dengan pengunjung demi perjalanan lebih aman hari ini.
 ways.track.intelReplyTraveler,Kamu membandingkan tanda jalan dengan pelancong di dekat perapian untuk jalur yang lebih aman besok.
 ways.track.travelerIntelOpt,[Catatan Jejak] Bandingkan tanda jalan dan jejak
+ways.druid.form.wolf,Serigala Rimba
+ways.druid.form.bear,Beruang Agung
+ways.druid.form.bat,Kelelawar Raksasa
+ways.druid.form.spriggan,Spriggan Duri
+ways.druid.shift.enter,Tulangmu tunduk pada alam liar — kamu mengambil wujud {form}.
+ways.druid.shift.revert,Wujud liar memudar dan kamu kembali berdiri dalam rupa fana.
+ways.druid.shift.lockedRank,Jalan Druid belum cukup dalam untuk mengambil wujud {form}.
+ways.druid.shift.lockedLycan,Darah Hircine berkuasa; tak ada wujud druid yang menjawab selagi binatang buas menguasaimu.
+ways.druid.shift.lockedOnline,Wujud liar tidak dapat ditenun saat berjalan berdampingan dengan pengembara lain.
+ways.druid.shift.lockedDisabled,Perubahan wujud druid sedang dimatikan di pengaturanmu.
+ways.druid.shift.noCast,Hanya Spriggan Duri yang boleh merapal mantra dalam wujud liar.
+ways.druid.shift.noSpyglass,Mata binatang buas tidak bisa mengintip lewat teropong.
+ways.druid.bat.featherGrace,Hembusan angin hutan meredam turunnya tubuhmu.
+ways.druid.bat.winded,Sayapmu lelah dan kehilangan daya angkat — carilah tempat bertengger!
+ways.druid.bat.warded,Pelindung magis menekan sayapmu ke bawah.
+ways.druid.ability.howl.name,Lolongan Kawanan
+ways.druid.ability.howl.cast,"Lolonganmu menggema melintasi rimba, memanggil kerabat dan mencium {count} kehadiran hidup."
+ways.druid.ability.roar.name,Auman Beruang
+ways.druid.ability.roar.cast,Auman menggelegar mengguncang tanah di hadapanmu.
+ways.druid.ability.sonar.name,Ekolokasi
+ways.druid.ability.sonar.cast,Teriakan tajam bergema kembali dari {count} sosok dalam gelap.
+ways.druid.ability.cooldown,{ability} butuh {secs} dtk sebelum dapat dipanggil lagi.
+ways.druid.ability.needForm,Ambillah wujud liar sebelum memanggil suaranya.
+ways.druid.commune.name,Menyatu dengan Alam
+ways.druid.commune.start,"Kamu berlutut dan mendengarkan akar, angin, serta batu..."
+ways.druid.commune.combat,Kamu tidak dapat menyatu dengan alam saat senjata terhunus.
+ways.druid.commune.cooldown,Alam baru saja berbicara; tunggulah sebelum menyatu lagi.
+ways.druid.commune.result,Alam menjawab: {summary}
+ways.druid.weather.name,Harmoni Cuaca
+ways.druid.weather.cast,Kamu memanjatkan doa hening kepada Kynareth; langit mulai mereda.
+ways.druid.weather.cooldown,Langit hanya boleh dimohon satu kali setiap hari.
+ways.druid.weather.lockedRank,Harmoni Cuaca terbuka pada tingkat Penjaga Wyrd.
+ways.druid.town.warn,Warga kota mundur ketakutan melihat wujud liarmu — kembalilah ke rupa manusia sebelum penjaga bertindak.
+ways.druid.town.guard,Penjaga kota bergerak untuk mengusir binatang buas dari jalanan!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Anugerah Angin
+ways.druid.hud.tideSkin,Kulit Pasang
+ways.druid.lich.taintConsecrate,Noda mayat hidup mengusir hutan suci yang hidup; samarkan sifatmu atau bersihkan nodanya terlebih dahulu.
+ways.wildbond.defaultName,Pendamping Liar
+ways.wildbond.stance.wait,Diam
+ways.wildbond.stance.defensive,Jaga
+ways.wildbond.stance.aggressive,Buru
+ways.wildbond.stance.follow,Ikuti
+ways.wildbond.trust.kin,Sehati
+ways.wildbond.trust.loyal,Setia
+ways.wildbond.trust.wary,Tenang
+ways.wildbond.trust.skittish,Gugup
+ways.wildbond.needWay,Bersumpahlah pada Jalan Druid atau Jalan Pengintai untuk menjalin Ikatan Liar.
+ways.wildbond.notBeast,Hanya binatang liar tak terjinakkan yang dapat menjawab Ikatan Liar.
+ways.wildbond.needSprigganRank,Hanya Penjaga Galih dari Jalan Druid yang dapat terikat dengan spriggan.
+ways.wildbond.capFull,Ikatan Liarmu sudah penuh ({cur}/{max}).
+ways.wildbond.tooFierce,Binatang ini masih terlalu buas untuk mendengar panggilanmu.
+ways.wildbond.needCalmOrLure,Tenangkan binatang itu atau tawarkan Umpan Hati-Liar sebelum menjalin ikatan.
+ways.wildbond.bonded,{name} menjawab panggilanmu dan berjalan di sisimu.
+ways.wildbond.packFull,{name} tidak dapat membawa lebih dari {max} barang.
+ways.wildbond.epithetEarned,Kepercayaan mendalam bersemi — pendampingmu kini dikenal sebagai {name}.
+ways.wildbond.petted,{name} bersandar hangat ke tanganmu.
+ways.wildbond.needPoultice,Kamu tidak memiliki Tapal Hidup untuk merawat pendampingmu.
+ways.wildbond.fed,{name} menerima Tapal Hidup; kekuatan dan kepercayaan pulih.
+ways.wildbond.epithetLocked,Bangun kepercayaan lebih dalam dengan {name} sebelum memilih julukan.
+ways.wildbond.renamed,Pendampingmu kini dikenal sebagai {name}.
+ways.wildbond.whistle.name,Peluit Binatang
+ways.wildbond.whistle.none,"Siulanmu terbawa ke rimba, namun tak ada binatang terikat yang menjawab."
+ways.wildbond.whistle.called,Siulan tajam membawa pendamping liarmu kembali ke sisimu.
+ways.wildbond.rescuedItems,Ikatan Liar mereda: {count} barang bawaan dikembalikan ke tasmu.
+ways.wildbond.tameTitle,Ikatan Liar: {name}
+ways.wildbond.tamePrompt,Makhluk itu menatapmu tenang. Jalin Ikatan Liar?
+ways.wildbond.opt.bond,Ikat sebagai Pendamping Liar
+ways.wildbond.statusLine,HP: {hp}/{maxHp}  ·  Kepercayaan: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Elus & Puji
+ways.wildbond.opt.feed,Rawat dengan Tapal Hidup
+ways.wildbond.opt.pack,Buka Beban ({cur}/{max})
+ways.wildbond.opt.stance,Ganti Sikap ({stance})
+ways.wildbond.stanceSet,Sikap {name}: {stance}.
+ways.wildbond.opt.epithet,Pilih Julukan
+ways.wildbond.opt.dismiss,Lepas ke Alam Liar
+ways.wildbond.dismissedItems,{name} kembali ke alam liar. {count} barang dikembalikan ke tasmu.
+ways.wildbond.dismissed,{name} kembali ke alam liar dengan damai.
+ways.wildbond.recovered,{name} telah pulih dan berlari kecil kembali ke sisimu.
+ways.wildbond.townWait,{name} menunggu sabar di luar tembok kota.
+ways.wildbond.knockedOut,{name} mundur menjilati lukanya dan akan kembali setelah pulih.
+ways.wildbond.levelUp,{name} tumbuh semakin ganas (Lv.{lvl})!
+ways.wildbond.roster.head,Pendamping Ikatan Liar ({used} dari {cap})
+ways.wildbond.roster.trust,Kepercayaan {n}% ({tier})
+ways.wildbond.epithet.1,Bulu-Bayang
+ways.wildbond.epithet.2,Rahang-Duri
+ways.wildbond.epithet.3,Pelari-Angin
+ways.wildbond.epithet.4,Penjaga-Rimba
+ways.wildbond.epithet.5,Taring-Abu
+ways.wildbond.epithet.6,Pemburu-Bulan
+ways.wildcraft.disabled,Racikan Liar Druid sedang dinonaktifkan.
+ways.wildcraft.needRank,Perdalam Jalan Druid untuk menyiapkan {name}.
+ways.wildcraft.needHerbs,Kumpulkan lebih banyak herba ({family}) untuk menyiapkan {name}.
+ways.wildcraft.crafted,Menyiapkan {count}× {name}.
+ways.wildcraft.grove.combat,Kamu tidak dapat menanam Hutan Suci saat senjata terhunus.
+ways.wildcraft.grove.wildOnly,Benih Hutan Suci hanya dapat berakar di tanah liar terbuka.
+ways.wildcraft.grove.water,Benih tidak dapat berakar di atas air.
+ways.wildcraft.grove.occupied,Batu pahatan dan pos jaga mencekik tanah di sini; carilah tanah liar murni.
+ways.wildcraft.poulticeUsed,Tapal Hidup menutup luka dan meredakan lelah perjalanan.
+ways.wildcraft.grovePlanted,Tunas zamrud menumbuhkan Suaka Hidup yang melindungi tanah ini selama {days} hari.
+ways.wildcraft.hearthbloomUsed,"Kehangatan Seduhan Tungku menyebar, menenangkan napas dan tubuh."
+ways.wildcraft.wyrdPitchUsed,Getah dan bisa liar melapisi seranganmu selama 90 detik.
+ways.wildcraft.lureReady,Pegang Umpan Hati-Liar dekat binatang buas atau padukan dengan Umpan Pemburu.
+ways.wildcraft.forage.doneToday,Kamu sudah memetik semua yang tumbuh liar di sini hari ini.
+ways.wildcraft.forage.found,Kamu mengumpulkan {count} herba liar dari semak belukar.
+ways.wildcraft.livingPoultice,Tapal Hidup
+ways.wildcraft.livingPoultice.desc,"Memulihkan 35% Kesehatan selama 25 dtk, menghilangkan pendarahan dan kaku, atau menyembuhkan binatang terikat."
+ways.wildcraft.wildheartLure,Umpan Hati-Liar
+ways.wildcraft.wildheartLure.desc,Menarik dan menenangkan binatang buas (+15 Kepercayaan saat mengikat) serta memperkuat Umpan Pemburu.
+ways.wildcraft.sacredGroveSeed,Benih Hutan Suci
+ways.wildcraft.sacredGroveSeed.desc,"Di luar pertarungan, menanam Suaka Hidup bertanda di peta yang melindungi istirahat (-75% sergapan)."
+ways.wildcraft.hearthbloomSteep,Seduhan Tungku
+ways.wildcraft.hearthbloomSteep.desc,Seduhan hangat yang menstabilkan pemulihan stamina dan meredakan dingin atau letih.
+ways.wildcraft.wyrdPitchResin,Ter Wyrd & Getah Bisa
+ways.wildcraft.wyrdPitchResin.desc,"Melapisi cakar selama 90 dtk, memperpanjang racun senjata (+20%), dan menghasilkan 1,5× panah khusus serta jerat Pengintai."
+ways.wildcraft.hud.meta,Racikan Liar
+ways.wildcraft.wyrdPitchActive,Ter Wyrd aktif ({secs} dtk)
+ways.wildcraft.poulticeActive,Tapal Hidup memulihkan kesehatan ({secs} dtk)
+ways.wildcraft.groveMapLabel,Hutan Suci
+ways.wildcraft.family.leaf,Daun atau bunga apa saja
+ways.wildcraft.family.berry,Beri atau buah apa saja
+ways.wildcraft.family.root,"Akar, kulit kayu, atau lumut apa saja"
+ways.wildcraft.family.rare,Jamur liar atau herba langka apa saja
+ways.druid.notice.title,Bisikan Rimba
+ways.druid.notice.activeBody,Penebang kayu dan peziarah Kynareth membicarakan gangguan di rimba dekat sini: {event}. Ikuti angin hijau untuk menyembuhkan tanah.
+ways.druid.notice.ambientBody,Imam Kynareth mencatat binatang gelisah dan akar membusuk di tepi liar provinsi ini. Jelajahi alam terbuka untuk menjawab panggilan alam.
+ways.druid.nature.resolved,Keseimbangan kembali ke {site}; rimba bernapas lebih lega.
+ways.druid.nature.groveKeepers,Penjaga Rimba
+ways.druid.nature.blightCult,Penabur Wabah
+ways.druid.nature.blightedGrove.c1,1. Usir [{f2}] dan bersihkan altar tercemar
+ways.druid.nature.blightedGrove.c2,2. Murnikan akar secara damai dengan ritus spriggan atau Benih Hutan Suci (Pemulihan / Perubahan)
+ways.druid.nature.blightedGrove.c3,3. Biarkan rimba pada nasibnya
+ways.druid.nature.cagedBeast,Binatang Terkurung
+ways.druid.nature.poachers,Pemburu Liar
+ways.druid.nature.poacherCamp.c1,1. Hancurkan jerat dan usir [{f2}] (bonus Ikatan Liar)
+ways.druid.nature.poacherCamp.c2,2. Intimidasi pemburu dalam wujud Beruang Agung atau dengan wibawa dingin (Lihai Jalanan)
+ways.druid.nature.poacherCamp.c3,3. Tebus kebebasan binatang itu (150 emas)
+ways.druid.nature.poacherCamp.c4,4. Lewat saja tanpa ikut campur
+ways.druid.nature.wilds,Rimba
+ways.druid.nature.cursedAlpha,Alfa Tersiksa
+ways.druid.nature.cursedBeast.c1,1. Taklukkan binatang itu hati-hati (gencatan 5 dtk di bawah 35% HP untuk membersihkan)
+ways.druid.nature.cursedBeast.c2,2. Redakan kutukan dari jauh (Pemulihan / Perubahan)
+ways.druid.nature.cursedBeast.c3,3. Jauhi binatang tersebut
+ways.druid.nature.loggers,Regu Penebang
+ways.druid.nature.encroachment.c1,1. Tandai Batas Keseimbangan antara desa dan rimba (Etiket / Spriggan / Benih Hutan Suci)
+ways.druid.nature.encroachment.c2,2. Usir [{f2}] dari hutan suci
+ways.druid.nature.encroachment.c3,3. Biarkan penebang dan hutan menyelesaikan perselisihan mereka
+ways.druid.nature.ceasefire,Alfa tersiksa goyah — sekutu menahan diri selama 5 detik agar kamu dapat membersihkan kutukan!
+ways.druid.nature.blightedGrove.c4,2. Berpihak pada [{f2}] untuk memanen getah tercemar
+ways.druid.nature.poacherCamp.c2atk,2. Bantu [{f2}] mengamankan buruan demi bagian kulitnya
+ways.druid.nature.cursedBeast.c4,2. Buru langsung binatang tersiksa itu dan ambil kulitnya
+ways.druid.nature.encroachment.c4,2. Berpihak pada [{f2}] menebang kayu bagi desa

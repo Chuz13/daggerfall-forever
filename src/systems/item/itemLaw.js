@@ -146,6 +146,15 @@ const SPELL_TOME_LAW_ROW = Object.freeze({ index: 587, name: 'Spell Tome', baseW
 /** Ways of Tamriel (W2): Ranger custom arrows (#770..#775) & field traps (#785..#789), headless-safe. */
 const WAYS_RANGER_ARROW_IDS = Object.freeze([770, 771, 772, 773, 774, 775]);
 const WAYS_RANGER_TRAP_IDS = Object.freeze([785, 786, 787, 788, 789]);
+/** Ways of Tamriel (W3): Druid Field Wildcraft items (#760..#764), headless-safe. */
+const WAYS_DRUID_WILDCRAFT_IDS = Object.freeze([760, 761, 762, 763, 764]);
+const WAYS_DRUID_WILDCRAFT_LAW_ROWS = Object.freeze([
+  Object.freeze({ index: 760, name: 'Living Poultice', baseWeight: 0.25, hitPoints: 100, basePrice: 28, rarity: 2, stackable: true }),
+  Object.freeze({ index: 761, name: 'Wildheart Lure', baseWeight: 0.3, hitPoints: 100, basePrice: 24, rarity: 2, stackable: true }),
+  Object.freeze({ index: 762, name: 'Sacred Grove Seed', baseWeight: 0.4, hitPoints: 100, basePrice: 55, rarity: 4, stackable: true }),
+  Object.freeze({ index: 763, name: 'Hearthbloom Steep', baseWeight: 0.25, hitPoints: 100, basePrice: 26, rarity: 2, stackable: true }),
+  Object.freeze({ index: 764, name: 'Wyrd Pitch & Venom Resin', baseWeight: 0.3, hitPoints: 100, basePrice: 36, rarity: 3, stackable: true }),
+]);
 const WAYS_RANGER_LAW_ROWS = Object.freeze([
   Object.freeze({ index: 770, name: 'Broadhead Arrow', baseWeight: 0.25, hitPoints: 1, basePrice: 5, rarity: 2, stackable: true }),
   Object.freeze({ index: 771, name: 'Silver-Bodkin Arrow', baseWeight: 0.25, hitPoints: 1, basePrice: 12, rarity: 4, stackable: true }),
@@ -160,7 +169,7 @@ const WAYS_RANGER_LAW_ROWS = Object.freeze([
   Object.freeze({ index: 789, name: 'Frost-Venom Snare', baseWeight: 0.8, hitPoints: 100, basePrice: 48, rarity: 4, stackable: true }),
 ]);
 /** The templates whose homes cannot load headless, by index - their rows, as the homes register them. */
-const LAW_ONLY = new Map(/** @type {any[]} */ ([...RRI_TEMPLATES, ...FORAGING_TEMPLATES, ...REST_ITEM_ROWS, ...DEEP_WATERS_FISH_TEMPLATES, WEIR_KEY_LAW_ROW, SOUL_CAKE_LAW_ROW, HEARTH_OFFERING_LAW_ROW, STARGLASS_LAW_ROW, LOCKPICK_LAW_ROW, NECRO_GRIMOIRE_LAW_ROW, MORTAR_PESTLE_LAW_ROW, SPELL_TOME_LAW_ROW, ...APPARATUS_LAW_ROWS, ...ES_RELIC_LAW_ROWS, ...WAYS_RANGER_LAW_ROWS]).map((t) => [t.index, t]));
+const LAW_ONLY = new Map(/** @type {any[]} */ ([...RRI_TEMPLATES, ...FORAGING_TEMPLATES, ...REST_ITEM_ROWS, ...DEEP_WATERS_FISH_TEMPLATES, WEIR_KEY_LAW_ROW, SOUL_CAKE_LAW_ROW, HEARTH_OFFERING_LAW_ROW, STARGLASS_LAW_ROW, LOCKPICK_LAW_ROW, NECRO_GRIMOIRE_LAW_ROW, MORTAR_PESTLE_LAW_ROW, SPELL_TOME_LAW_ROW, ...APPARATUS_LAW_ROWS, ...ES_RELIC_LAW_ROWS, ...WAYS_RANGER_LAW_ROWS, ...WAYS_DRUID_WILDCRAFT_LAW_ROWS]).map((t) => [t.index, t]));
 /** A template the port knows: the live registry's row, or a law-only row. */
 export const lawTemplate = (/** @type {unknown} */ i) => (Number.isInteger(i) ? templateByIndex(i) ?? LAW_ONLY.get(/** @type {number} */ (i)) ?? null : null);
 
@@ -181,7 +190,7 @@ export const CUSTOM_TEMPLATE_GROUPS = Object.freeze({
   Gems: Object.freeze([570, 571, ...GEM_GRADE_TEMPLATES]),   // GEM2: the graded gems (systems/gems.js)
   Jewellery: Object.freeze([]),
   Furniture: Object.freeze([696, 697, 698, 699]),
-  MiscItems: Object.freeze([585, 586, 587, ...APPARATUS_TEMPLATE_IDS, ...ES_RELIC_TEMPLATE_IDS, ...WAYS_RANGER_TRAP_IDS]),   // Grimoire of the Worm (585), Mortar and Pestle (586), Spell Tome (587), Alchemy Apparatus (740..758), ES Relics (590..597), Ways W2 Traps (785..789)
+  MiscItems: Object.freeze([585, 586, 587, ...APPARATUS_TEMPLATE_IDS, ...ES_RELIC_TEMPLATE_IDS, ...WAYS_RANGER_TRAP_IDS, ...WAYS_DRUID_WILDCRAFT_IDS]),   // Grimoire of the Worm (585), Mortar and Pestle (586), Spell Tome (587), Alchemy Apparatus (740..758), ES Relics (590..597), Ways W2 Traps (785..789), Ways W3 Wildcraft (760..764)
   Transportation: Object.freeze([DRAGON_MOUNT_TEMPLATE]),   // DRAGON5: the tamed dragon (systems/dragon/dragonMount.js)
 });
 const CUSTOM_GROUP_OF = new Map(Object.entries(CUSTOM_TEMPLATE_GROUPS).flatMap(([g, list]) => list.map((i) => /** @type {[number, string]} */ ([i, g]))));

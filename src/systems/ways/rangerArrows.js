@@ -36,6 +36,14 @@ import {
 } from './waysStore.js';
 import { isWayActive, wayRank } from './waysCore.js';
 
+/** @type {((entity: any, recipeKind: any, opts?: any) => number) | null} */
+var _wildcraftYieldProvider;
+
+/** Cycle-free hook registered by `druidWildcraft.js` for `#764` 1.5x yield on `#772/#773/#774`. */
+export function registerWildcraftYieldProvider(fn) {
+  _wildcraftYieldProvider = typeof fn === 'function' ? fn : null;
+}
+
 export const STANDARD_ARROW_TEMPLATE = 131;
 export const WAYS_ITEM_ARCHIVE = 38392;
 
@@ -433,6 +441,20 @@ export function cycleSelectedArrow(entityOrList, dir = 1) {
 }
 
 // ── Canonical Factory ────────────────────────────────────────────────────────
+
+/**
+ * Computes crafted arrow batch count for `#770..#775`, applying Druid Wildcraft `#764 Wyrd Pitch`
+ * `1.5x` yield multiplier for `#772/#773/#774` (`1.0x` when Druid Wildcraft OFF).
+ * @param {number} templateIndex
+ * @param {number} baseCount
+ * @param {any} entity
+ * @param {{ consume?: boolean, assumeResin?: boolean }} [opts]
+ */
+export function arrowCraftBatchCount(templateIndex, baseCount, entity = null, opts = {}) {
+  const base = Math.max(1, Math.trunc(Number(baseCount) || 15));
+  const mult = _wildcraftYieldProvider ? Number(_wildcraftYieldProvider(entity, templateIndex, opts)) || 1.0 : 1.0;
+  return Math.max(1, Math.round(base * mult));
+}
 
 /**
  * Creates a lawful, stackable Ranger custom arrow stack (#770..#775).

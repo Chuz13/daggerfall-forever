@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Vous échangez signes et avertissements pour les ro
 ways.track.intelReplyTavern,"Vous comparez signes et rumeurs avec les habitués, assurant une route plus sûre aujourd’hui."
 ways.track.intelReplyTraveler,"Vous comparez les signes de route avec le voyageur près de l’âtre, traçant des sentiers plus sûrs pour demain."
 ways.track.travelerIntelOpt,[Notes de piste] Comparer signes de route et traces
+ways.druid.form.wolf,Loup des bois
+ways.druid.form.bear,Grand ours
+ways.druid.form.bat,Chauve-souris géante
+ways.druid.form.spriggan,Spriggan épineux
+ways.druid.shift.enter,Vos os cèdent à la nature sauvage — vous prenez la forme : {form}.
+ways.druid.shift.revert,La forme sauvage reflue et vous retrouvez votre apparence mortelle.
+ways.druid.shift.lockedRank,La Voie du Druide n’est pas encore assez profonde pour prendre la forme : {form}.
+ways.druid.shift.lockedLycan,Le sang d’Hircine prévaut ; nulle forme druidique ne répond tant que la bête vous gouverne.
+ways.druid.shift.lockedOnline,Les formes sauvages ne peuvent être tissées en marchant aux côtés d’autres voyageurs.
+ways.druid.shift.lockedDisabled,La métamorphose druidique est actuellement désactivée dans vos paramètres.
+ways.druid.shift.noCast,Seul le Spriggan épineux peut lancer des sorts sous forme sauvage.
+ways.druid.shift.noSpyglass,Des yeux de bête ne peuvent scruter à travers une longue-vue.
+ways.druid.bat.featherGrace,Un souffle de vent forestier amortit votre descente.
+ways.druid.bat.winded,Vos ailes faiblissent et perdent leur portance — cherchez un perchoir !
+ways.druid.bat.warded,Une barrière arcanique rabat vos ailes vers le sol.
+ways.druid.ability.howl.name,Hurlement de meute
+ways.druid.ability.howl.cast,"Votre hurlement roule sur les terres sauvages, appelant vos proches et flairant {count} présences vivantes."
+ways.druid.ability.roar.name,Rugissement d’ours
+ways.druid.ability.roar.cast,Un rugissement tonitruant fait trembler le sol devant vous.
+ways.druid.ability.sonar.name,Écholocalisation
+ways.druid.ability.sonar.cast,Un cri perçant résonne en écho sur {count} silhouettes dans l’obscurité.
+ways.druid.ability.cooldown,{ability} demande encore {secs} s avant de pouvoir être invoqué.
+ways.druid.ability.needForm,Prenez une forme sauvage avant d’invoquer sa voix.
+ways.druid.commune.name,Communion avec la terre
+ways.druid.commune.start,"Vous vous agenouillez et écoutez la racine, le vent et la pierre..."
+ways.druid.commune.combat,Impossible de communier avec la terre tant que les lames sont tirées.
+ways.druid.commune.cooldown,La terre a parlé récemment ; patientez avant de communier de nouveau.
+ways.druid.commune.result,La terre répond : {summary}
+ways.druid.weather.name,Harmonie des cieux
+ways.druid.weather.cast,Vous adressez une prière silencieuse à Kynareth ; les cieux commencent à s’adoucir.
+ways.druid.weather.cooldown,Les cieux ne peuvent être implorés qu’une fois par jour.
+ways.druid.weather.lockedRank,Harmonie des cieux s’ouvre au rang de Gardien du Wyrd.
+ways.druid.town.warn,Les citadins reculent devant votre forme sauvage — reprenez forme humaine avant l’intervention de la garde.
+ways.druid.town.guard,La garde urbaine s’avance pour chasser la bête sauvage des rues !
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Grâce du vent
+ways.druid.hud.tideSkin,Peau des marées
+ways.druid.lich.taintConsecrate,La souillure de non-vie repousse le bosquet vivant ; dissimulez votre nature ou purifiez d’abord cette tache.
+ways.wildbond.defaultName,Compagnon sauvage
+ways.wildbond.stance.wait,Rester
+ways.wildbond.stance.defensive,Garder
+ways.wildbond.stance.aggressive,Chasser
+ways.wildbond.stance.follow,Au pied
+ways.wildbond.trust.kin,Âme sœur
+ways.wildbond.trust.loyal,Loyal
+ways.wildbond.trust.wary,Calme
+ways.wildbond.trust.skittish,Craintif
+ways.wildbond.needWay,Prêtez serment à la Voie du Druide ou du Rôdeur pour tisser un Lien sauvage.
+ways.wildbond.notBeast,Seules les bêtes indomptées de la nature répondent à un Lien sauvage.
+ways.wildbond.needSprigganRank,Seul un Gardien du Cœur-Bois de la Voie du Druide peut se lier à un spriggan.
+ways.wildbond.capFull,Votre Lien sauvage est déjà complet ({cur}/{max}).
+ways.wildbond.tooFierce,Cette bête est encore trop farouche pour répondre à votre appel.
+ways.wildbond.needCalmOrLure,Calmez la bête ou offrez un Leurre Cœur-Sauvage avant de tisser un lien.
+ways.wildbond.bonded,{name} répond à votre appel et marche à vos côtés.
+ways.wildbond.packFull,{name} ne peut porter plus de {max} objets.
+ways.wildbond.epithetEarned,Une confiance profonde éclot — votre compagnon porte désormais le nom de {name}.
+ways.wildbond.petted,{name} se blottit chaleureusement contre votre main.
+ways.wildbond.needPoultice,Vous n’avez aucun Cataplasme vivant pour soigner votre compagnon.
+ways.wildbond.fed,{name} accepte le Cataplasme vivant — force et confiance sont restaurées.
+ways.wildbond.epithetLocked,Gagnez une confiance plus profonde avec {name} avant de choisir un surnom.
+ways.wildbond.renamed,Votre compagnon porte désormais le nom de {name}.
+ways.wildbond.whistle.name,Sifflet des bêtes
+ways.wildbond.whistle.none,"Votre sifflement porte dans la nature, mais nulle bête liée ne répond."
+ways.wildbond.whistle.called,Un sifflement sec ramène vos compagnons sauvages au pied.
+ways.wildbond.rescuedItems,Lien sauvage apaisé : {count} objet(s) transporté(s) rendu(s) à votre sac.
+ways.wildbond.tameTitle,Lien sauvage : {name}
+ways.wildbond.tamePrompt,La créature vous observe posément. Tisser un Lien sauvage ?
+ways.wildbond.opt.bond,Lier comme compagnon sauvage
+ways.wildbond.statusLine,PV : {hp}/{maxHp}  ·  Confiance : {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Caresser et féliciter
+ways.wildbond.opt.feed,Soigner au Cataplasme vivant
+ways.wildbond.opt.pack,Ouvrir la sacoche ({cur}/{max})
+ways.wildbond.opt.stance,Changer d’attitude ({stance})
+ways.wildbond.stanceSet,Attitude de {name} : {stance}.
+ways.wildbond.opt.epithet,Choisir un surnom
+ways.wildbond.opt.dismiss,Relâcher dans la nature
+ways.wildbond.dismissedItems,{name} retourne à l’état sauvage. {count} objet(s) rendu(s) à votre sac.
+ways.wildbond.dismissed,{name} retourne en paix dans la nature.
+ways.wildbond.recovered,{name} s’est remis et trottine à nouveau à vos côtés.
+ways.wildbond.townWait,{name} attend patiemment hors des remparts.
+ways.wildbond.knockedOut,{name} se retire lécher ses plaies et reviendra une fois rétabli.
+ways.wildbond.levelUp,{name} devient plus féroce (niv. {lvl}) !
+ways.wildbond.roster.head,Compagnons du Lien sauvage ({used} sur {cap})
+ways.wildbond.roster.trust,Confiance {n}% ({tier})
+ways.wildbond.epithet.1,Pelage-d’Ombre
+ways.wildbond.epithet.2,Crocs-d’Épine
+ways.wildbond.epithet.3,Coureur-des-Vents
+ways.wildbond.epithet.4,Garde-Bosquet
+ways.wildbond.epithet.5,Croc-de-Cendre
+ways.wildbond.epithet.6,Traqueur-de-Lune
+ways.wildcraft.disabled,L’herboristerie sauvage druidique est actuellement désactivée.
+ways.wildcraft.needRank,Approfondissez la Voie du Druide pour préparer : {name}.
+ways.wildcraft.needHerbs,Récoltez davantage d’herbes ({family}) pour préparer : {name}.
+ways.wildcraft.crafted,Préparé : {count}× {name}.
+ways.wildcraft.grove.combat,Impossible de planter un Bosquet sacré tant que les lames sont tirées.
+ways.wildcraft.grove.wildOnly,Une Graine de Bosquet sacré ne prend racine qu’en pleine terre sauvage.
+ways.wildcraft.grove.water,La graine ne peut s’enraciner sur l’eau.
+ways.wildcraft.grove.occupied,La pierre taillée et les postes étouffent ce sol ; trouvez une terre sauvage intacte.
+ways.wildcraft.poulticeUsed,Le Cataplasme vivant referme les plaies et apaise la fatigue du voyage.
+ways.wildcraft.grovePlanted,"Des pousses émeraude dressent un Sanctuaire vivant, abritant ce lieu pour {days} jour(s)."
+ways.wildcraft.hearthbloomUsed,"La chaleur de l’Infusion du Foyer se diffuse, raffermissant souffle et membres."
+ways.wildcraft.wyrdPitchUsed,Résine et venin sauvage enduisent vos coups pendant 90 secondes.
+ways.wildcraft.lureReady,Tenez le Leurre Cœur-Sauvage près d’une bête ou associez-le à un Leurre de chasseur.
+ways.wildcraft.forage.doneToday,Vous avez déjà cueilli tout ce qui poussait librement ici aujourd’hui.
+ways.wildcraft.forage.found,Vous récoltez {count} herbes sauvages dans le sous-bois.
+ways.wildcraft.livingPoultice,Cataplasme vivant
+ways.wildcraft.livingPoultice.desc,"Restaure 35 % de Santé en 25 s, dissipe saignement et raideur, ou soigne une bête liée."
+ways.wildcraft.wildheartLure,Leurre Cœur-Sauvage
+ways.wildcraft.wildheartLure.desc,Attire et apaise les bêtes sauvages (+15 Confiance au lien) et renforce les Leurres de chasseur.
+ways.wildcraft.sacredGroveSeed,Graine de Bosquet sacré
+ways.wildcraft.sacredGroveSeed.desc,"Hors combat, fait pousser un Sanctuaire vivant marqué sur la carte qui protège le repos (-75 % d’embuscades)."
+ways.wildcraft.hearthbloomSteep,Infusion du Foyer
+ways.wildcraft.hearthbloomSteep.desc,Tisane réchauffante qui soutient la récupération d’endurance et apaise froid ou fatigue.
+ways.wildcraft.wyrdPitchResin,Poix du Wyrd et Résine venimeuse
+ways.wildcraft.wyrdPitchResin.desc,"Enduit les griffes 90 s, prolonge les poisons d’arme (+20 %) et fournit 1,5× de flèches spéciales et collets de Rôdeur."
+ways.wildcraft.hud.meta,Art sauvage
+ways.wildcraft.wyrdPitchActive,Poix du Wyrd active ({secs} s)
+ways.wildcraft.poulticeActive,Cataplasme vivant en soin ({secs} s)
+ways.wildcraft.groveMapLabel,Bosquet sacré
+ways.wildcraft.family.leaf,Toute feuille ou fleur
+ways.wildcraft.family.berry,Toute baie ou fruit
+ways.wildcraft.family.root,"Toute racine, écorce ou mousse"
+ways.wildcraft.family.rare,Tout champignon sauvage ou herbe rare
+ways.druid.notice.title,Murmure des terres sauvages
+ways.druid.notice.activeBody,Bûcherons et pèlerins de Kynareth parlent d’un trouble dans la nature proche : {event}. Suivez le vent vert pour guérir le pays.
+ways.druid.notice.ambientBody,Les prêtres de Kynareth signalent des bêtes inquiètes et des racines flétries aux confins sauvages de cette province. Parcourez les terres libres à l’appel de la nature.
+ways.druid.nature.resolved,L’équilibre revient à {site} ; la nature respire plus librement.
+ways.druid.nature.groveKeepers,Gardiens du bosquet
+ways.druid.nature.blightCult,Semeurs de fléau
+ways.druid.nature.blightedGrove.c1,1. Chasser les [{f2}] et purifier l’autel souillé
+ways.druid.nature.blightedGrove.c2,2. Purifier les racines pacifiquement par rite spriggan ou Graine de Bosquet sacré (Guérison / Altération)
+ways.druid.nature.blightedGrove.c3,3. Abandonner le bosquet à son sort
+ways.druid.nature.cagedBeast,Bête en cage
+ways.druid.nature.poachers,Braconniers
+ways.druid.nature.poacherCamp.c1,1. Briser le collet et chasser les [{f2}] (bonus de Lien sauvage)
+ways.druid.nature.poacherCamp.c2,2. Intimider les trappeurs en forme de Grand ours ou avec une froide autorité (Connaissance de la rue)
+ways.druid.nature.poacherCamp.c3,3. Racheter la liberté de la bête (150 pièces d’or)
+ways.druid.nature.poacherCamp.c4,4. Passer votre chemin sans intervenir
+ways.druid.nature.wilds,Terres sauvages
+ways.druid.nature.cursedAlpha,Alpha tourmenté
+ways.druid.nature.cursedBeast.c1,1. Maîtriser la bête avec soin (trêve de 5 s sous 35 % PV pour la purifier)
+ways.druid.nature.cursedBeast.c2,2. Apaiser la malédiction à distance (Guérison / Altération)
+ways.druid.nature.cursedBeast.c3,3. Contourner largement la bête
+ways.druid.nature.loggers,Bûcherons
+ways.druid.nature.encroachment.c1,1. Tracer une Frontière d’équilibre entre village et bosquet (Étiquette / Spriggan / Graine de Bosquet sacré)
+ways.druid.nature.encroachment.c2,2. Chasser les [{f2}] hors de la futaie sacrée
+ways.druid.nature.encroachment.c3,3. Laisser bûcherons et forêt régler leur querelle
+ways.druid.nature.ceasefire,L’alpha tourmenté chancelle — vos alliés retiennent leurs coups 5 secondes pour vous laisser lever la malédiction !
+ways.druid.nature.blightedGrove.c4,2. Vous ranger auprès des [{f2}] pour récolter la sève corrompue
+ways.druid.nature.poacherCamp.c2atk,2. Aider les [{f2}] à capturer leur proie contre une part des peaux
+ways.druid.nature.cursedBeast.c4,2. Abattre la bête tourmentée sans détour et prendre sa fourrure
+ways.druid.nature.encroachment.c4,2. Vous ranger auprès des [{f2}] pour abattre du bois pour le village

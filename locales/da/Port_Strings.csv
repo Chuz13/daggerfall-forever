@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Du udveksler spormærker og advarsler for vejene og
 ways.track.intelReplyTavern,Du sammenligner vejtegn og rygter med stamgæsterne og sikrer en tryggere færd i dag.
 ways.track.intelReplyTraveler,Du sammenligner vejtegn med den rejsende ved arnen og kortlægger tryggere stier til i morgen.
 ways.track.travelerIntelOpt,[Spornoter] Sammenlign vejtegn og spor
+ways.druid.form.wolf,Skovulv
+ways.druid.form.bear,Stor bjørn
+ways.druid.form.bat,Kæmpeflagermus
+ways.druid.form.spriggan,Torne-spriggan
+ways.druid.shift.enter,Dine knogler giver efter for vildmarken — du antager skikkelse af {form}.
+ways.druid.shift.revert,"Den vilde skikkelse ebber ud, og du står atter i dødelig form."
+ways.druid.shift.lockedRank,Druidens Vej er endnu ikke dyb nok til at antage skikkelse af {form}.
+ways.druid.shift.lockedLycan,"Hircines blod råder; ingen druidisk skikkelse svarer, mens udyret styrer dig."
+ways.druid.shift.lockedOnline,"Vilde skikkelser kan ikke væves, mens du vandrer side om side med andre rejsende."
+ways.druid.shift.lockedDisabled,Druidisk hamskifte er i øjeblikket slået fra i dine indstillinger.
+ways.druid.shift.noCast,Kun Torne-sprigganen må kaste besværgelser i vild skikkelse.
+ways.druid.shift.noSpyglass,Et udyrs øjne kan ikke kigge gennem en kikkert.
+ways.druid.bat.featherGrace,Et pust af skovvind dæmper dit fald.
+ways.druid.bat.winded,Dine vinger trættes og mister opdrift — søg et sted at lande!
+ways.druid.bat.warded,En arkan værn trykker dine vinger nedad.
+ways.druid.ability.howl.name,Flokkens hyl
+ways.druid.ability.howl.cast,"Dit hyl ruller over vildmarken, kalder på frænder og færter {count} levende væsner."
+ways.druid.ability.roar.name,Bjørnebrøl
+ways.druid.ability.roar.cast,Et tordnende brøl ryster jorden foran dig.
+ways.druid.ability.sonar.name,Ekkolokation
+ways.druid.ability.sonar.cast,Et skarpt skrig giver ekko tilbage fra {count} skikkelser i mørket.
+ways.druid.ability.cooldown,"{ability} kræver {secs} s, før det kan kaldes igen."
+ways.druid.ability.needForm,"Antag en vild skikkelse, før du påkalder dens stemme."
+ways.druid.commune.name,Samklang med landet
+ways.druid.commune.start,"Du knæler og lytter til rod, vind og sten..."
+ways.druid.commune.combat,"Du kan ikke søge samklang med landet, mens klinger er trukket."
+ways.druid.commune.cooldown,Landet har nyligt talt; vent før du søger samklang igen.
+ways.druid.commune.result,Landet svarer: {summary}
+ways.druid.weather.name,Vejrharmoni
+ways.druid.weather.cast,Du fremfører en stille bøn til Kynareth; himlen begynder at mildnes.
+ways.druid.weather.cooldown,Himlen kan kun anråbes én gang om dagen.
+ways.druid.weather.lockedRank,Vejrharmoni åbnes ved rangen Wyrd-Vogter.
+ways.druid.town.warn,"Byboerne viger tilbage fra din vilde skikkelse — vend tilbage til menneskeform, før vagten griber ind."
+ways.druid.town.guard,Byvagten rykker ud for at drive det vilde bæst ud af gaderne!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Vindens nåde
+ways.druid.hud.tideSkin,Tidevandshud
+ways.druid.lich.taintConsecrate,De udødes plet frastøder den levende lund; skjul din natur eller rens pletten først.
+ways.wildbond.defaultName,Vild ledsager
+ways.wildbond.stance.wait,Bliv
+ways.wildbond.stance.defensive,Vogt
+ways.wildbond.stance.aggressive,Jag
+ways.wildbond.stance.follow,På plads
+ways.wildbond.trust.kin,Beslægtet
+ways.wildbond.trust.loyal,Trofast
+ways.wildbond.trust.wary,Rolig
+ways.wildbond.trust.skittish,Sky
+ways.wildbond.needWay,Sværg Druidens Vej eller Spejderens Vej for at knytte et Vildbånd.
+ways.wildbond.notBeast,Kun utæmmede dyr fra vildmarken kan besvare et Vildbånd.
+ways.wildbond.needSprigganRank,Kun en Kerneveds-Vogter af Druidens Vej kan binde sig til en spriggan.
+ways.wildbond.capFull,Dit Vildbånd er allerede fuldt ({cur}/{max}).
+ways.wildbond.tooFierce,Dette dyr er endnu for vildt til at adlyde dit kald.
+ways.wildbond.needCalmOrLure,"Berolig dyret eller tilbyd en Vildhjertelokker, før du knytter bånd."
+ways.wildbond.bonded,{name} besvarer dit kald og går ved din side.
+ways.wildbond.packFull,{name} kan ikke bære mere end {max} genstande.
+ways.wildbond.epithetEarned,Dyb tillid blomstrer — din ledsager kendes nu som {name}.
+ways.wildbond.petted,{name} læner sig varmt mod din hånd.
+ways.wildbond.needPoultice,Du har intet Levende Omslag til at pleje din ledsager.
+ways.wildbond.fed,{name} tager imod det Levende Omslag — styrke og tillid genoprettes.
+ways.wildbond.epithetLocked,"Opbyg dybere tillid med {name}, før du vælger et tilnavn."
+ways.wildbond.renamed,Din ledsager kendes nu som {name}.
+ways.wildbond.whistle.name,Dyreflajte
+ways.wildbond.whistle.none,"Dit fløjt bærer ud i vildmarken, men intet bundet dyr svarer."
+ways.wildbond.whistle.called,Et skarpt fløjt kalder dine vilde ledsagere tilbage på plads.
+ways.wildbond.rescuedItems,Vildbånd forstummet: {count} båret/bårne genstand(e) lagt tilbage i din taske.
+ways.wildbond.tameTitle,Vildbånd: {name}
+ways.wildbond.tamePrompt,Væsnet betragter dig roligt. Knyt et Vildbånd?
+ways.wildbond.opt.bond,Bind som vild ledsager
+ways.wildbond.statusLine,Helbred: {hp}/{maxHp}  ·  Tillid: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Kæl og ros
+ways.wildbond.opt.feed,Plej med Levende Omslag
+ways.wildbond.opt.pack,Åbn pakning ({cur}/{max})
+ways.wildbond.opt.stance,Skift holdning ({stance})
+ways.wildbond.stanceSet,{name}s holdning: {stance}.
+ways.wildbond.opt.epithet,Vælg tilnavn
+ways.wildbond.opt.dismiss,Slip fri i vildmarken
+ways.wildbond.dismissedItems,{name} vender tilbage til vildmarken. {count} genstand(e) lagt tilbage i din taske.
+ways.wildbond.dismissed,{name} vender tilbage til vildmarken i fred.
+ways.wildbond.recovered,{name} er kommet sig og lunter tilbage til din side.
+ways.wildbond.townWait,{name} venter tålmodigt uden for bymuren.
+ways.wildbond.knockedOut,"{name} trækker sig tilbage for at slikke sine sår og vender tilbage, når kræfterne vender tilbage."
+ways.wildbond.levelUp,{name} bliver vildere (niv. {lvl})!
+ways.wildbond.roster.head,Vildbånd-ledsagere ({used} af {cap})
+ways.wildbond.roster.trust,Tillid {n}% ({tier})
+ways.wildbond.epithet.1,Skyggepels
+ways.wildbond.epithet.2,Tornekæbe
+ways.wildbond.epithet.3,Vindløber
+ways.wildbond.epithet.4,Lundvogter
+ways.wildbond.epithet.5,Askefang
+ways.wildbond.epithet.6,Månejæger
+ways.wildcraft.disabled,Druidisk urtekunst er i øjeblikket slået fra.
+ways.wildcraft.needRank,Uddyb Druidens Vej for at tilberede {name}.
+ways.wildcraft.needHerbs,Saml flere urter ({family}) for at tilberede {name}.
+ways.wildcraft.crafted,Tilberedt: {count}× {name}.
+ways.wildcraft.grove.combat,"Du kan ikke plante en Hellig Lund, mens klinger er trukket."
+ways.wildcraft.grove.wildOnly,Et Frø af Hellig Lund slår kun rod i åben vild jord.
+ways.wildcraft.grove.water,Frøet kan ikke slå rod på vand.
+ways.wildcraft.grove.occupied,Til hugget sten og vagtposter kvæler jorden her; find urørt vild jord.
+ways.wildcraft.poulticeUsed,Det Levende Omslag lukker sår og letter rejsetræthed.
+ways.wildcraft.grovePlanted,"Smaragdgrønne skud rejser et Levende Helligsted, der værner stedet i {days} dag(e)."
+ways.wildcraft.hearthbloomUsed,Varme fra Arnens Urteudtræk breder sig og giver ro i åndedræt og lemmer.
+ways.wildcraft.wyrdPitchUsed,Harpiks og vild gift dækker dine slag i 90 sekunder.
+ways.wildcraft.lureReady,Hold Vildhjertelokkeren nær et vildt dyr eller kombiner den med en Jægerlokker.
+ways.wildcraft.forage.doneToday,"Du har allerede sanket alt, der voksede frit her i dag."
+ways.wildcraft.forage.found,Du sanker {count} vilde urter fra underskoven.
+ways.wildcraft.livingPoultice,Levende Omslag
+ways.wildcraft.livingPoultice.desc,"Gendanner 35 % helbred over 25 s, fjerner blødning og stivhed eller heler et bundet dyr."
+ways.wildcraft.wildheartLure,Vildhjertelokker
+ways.wildcraft.wildheartLure.desc,Tiltrækker og beroliger vilde dyr (+15 tillid ved binding) og styrker Jægerlokkere.
+ways.wildcraft.sacredGroveSeed,Frø af Hellig Lund
+ways.wildcraft.sacredGroveSeed.desc,"Uden for kamp planter den et Levende Helligsted på kortet, som beskytter hvile (-75 % baghold)."
+ways.wildcraft.hearthbloomSteep,Arnens Urteudtræk
+ways.wildcraft.hearthbloomSteep.desc,"Varmende udtræk, der styrker udholdenhedsgenvinding og dæmper kulde eller træthed."
+ways.wildcraft.wyrdPitchResin,Wyrd-Beg & Giftharpiks
+ways.wildcraft.wyrdPitchResin.desc,"Dækker kløer i 90 s, forlænger våbengift (+20 %) og giver 1,5× særlige Spejder-pile og snarer."
+ways.wildcraft.hud.meta,Urtekunst
+ways.wildcraft.wyrdPitchActive,Wyrd-Beg aktiv ({secs} s)
+ways.wildcraft.poulticeActive,Levende Omslag heler ({secs} s)
+ways.wildcraft.groveMapLabel,Hellig Lund
+ways.wildcraft.family.leaf,Ethvert blad eller blomst
+ways.wildcraft.family.berry,Ethvert bær eller frugt
+ways.wildcraft.family.root,"Enhver rod, bark eller mos"
+ways.wildcraft.family.rare,Enhver vild svamp eller sjælden urt
+ways.druid.notice.title,Vildmarkens Hvisken
+ways.druid.notice.activeBody,Skovhuggere og Kynareth-pilgrimme taler om uro i vildmarken nærved: {event}. Følg den grønne vind for at hele landet.
+ways.druid.notice.ambientBody,Præster af Kynareth beretter om urolige dyr og fordærvede rødder ved provinsens vilde grænser. Gå ud i vildmarken på naturens kald.
+ways.druid.nature.resolved,Balancen vender tilbage til {site}; vildmarken ånder lettere.
+ways.druid.nature.groveKeepers,Lundens vogtere
+ways.druid.nature.blightCult,Fordærvelsessaere
+ways.druid.nature.blightedGrove.c1,1. Fordriv [{f2}] og rens det besmittede alter
+ways.druid.nature.blightedGrove.c2,2. Rens rødderne fredeligt med sprigganrite eller Frø af Hellig Lund (Genoprettelse / Forandring)
+ways.druid.nature.blightedGrove.c3,3. Overlad lunden til sin skæbne
+ways.druid.nature.cagedBeast,Buret dyr
+ways.druid.nature.poachers,Krybskytter
+ways.druid.nature.poacherCamp.c1,1. Bryd snaren og fordriv [{f2}] (Vildbånd-bonus)
+ways.druid.nature.poacherCamp.c2,2. Skræm fangerne i skikkelse af Stor bjørn eller med kold myndighed (Gadeklogskab)
+ways.druid.nature.poacherCamp.c3,3. Køb dyrets frihed (150 guld)
+ways.druid.nature.poacherCamp.c4,4. Gå forbi uden at blande dig
+ways.druid.nature.wilds,Vildmarken
+ways.druid.nature.cursedAlpha,Plaget alfa
+ways.druid.nature.cursedBeast.c1,1. Betving dyret nænsomt (5 s våbenhvile under 35 % helbred til renselse)
+ways.druid.nature.cursedBeast.c2,2. Lindre forbandelsen på afstand (Genoprettelse / Forandring)
+ways.druid.nature.cursedBeast.c3,3. Gå i en stor bue uden om dyret
+ways.druid.nature.loggers,Skovhuggere
+ways.druid.nature.encroachment.c1,1. Afmærk en Grænse for Balance mellem landsby og lund (Etikette / Spriggan / Frø af Hellig Lund)
+ways.druid.nature.encroachment.c2,2. Driv [{f2}] ud af den hellige skov
+ways.druid.nature.encroachment.c3,3. Lad skovhuggere og skov selv bilægge striden
+ways.druid.nature.ceasefire,"Den plagede alfa vakler — allierede holder inde i 5 sekunder, så du kan hæve forbandelsen!"
+ways.druid.nature.blightedGrove.c4,2. Stå på [{f2}]s side for at høste den fordærvede saft
+ways.druid.nature.poacherCamp.c2atk,2. Hjælp [{f2}] med at sikre byttet for en andel af skindene
+ways.druid.nature.cursedBeast.c4,2. Nedlæg det plagede udyr direkte og tag dets skind
+ways.druid.nature.encroachment.c4,2. Stå på [{f2}]s side for at fælde tømmer til landsbyen

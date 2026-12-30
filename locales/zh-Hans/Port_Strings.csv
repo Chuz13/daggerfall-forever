@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,你交换了道路标记与警示，得知 {place} 
 ways.track.intelReplyTavern,你与酒馆常客比对路标与传闻，今日行路更为安稳。
 ways.track.intelReplyTraveler,你与炉火旁的旅人比对路标，为明日规划了更安全的小径。
 ways.track.travelerIntelOpt,[踪迹笔记] 比对道路标记与足迹
+ways.druid.form.wolf,林狼
+ways.druid.form.bear,巨熊
+ways.druid.form.bat,巨型蝙蝠
+ways.druid.form.spriggan,荆棘树精
+ways.druid.shift.enter,你的骨骼顺应荒野——化身为{form}。
+ways.druid.shift.revert,荒野形态退去，你重新恢复凡人之躯。
+ways.druid.shift.lockedRank,德鲁伊之道尚不够深厚，无法化身为{form}。
+ways.druid.shift.lockedLycan,海尔辛之血占据上风；兽性主宰你时，德鲁伊形态不会回应。
+ways.druid.shift.lockedOnline,与其他旅者同行时无法编织荒野形态。
+ways.druid.shift.lockedDisabled,德鲁伊变形目前已在你的设置中关闭。
+ways.druid.shift.noCast,唯有荆棘树精能在荒野形态下施法。
+ways.druid.shift.noSpyglass,野兽的双眼无法透过望远镜观察。
+ways.druid.bat.featherGrace,一股林间清风托住了你的坠落。
+ways.druid.bat.winded,双翼疲惫失去升力——快找落脚处！
+ways.druid.bat.warded,奥术结界压低了你的双翼。
+ways.druid.ability.howl.name,群狼长嚎
+ways.druid.ability.howl.cast,你的嚎叫回荡荒野，呼应同族并嗅到{count}个生灵的气息。
+ways.druid.ability.roar.name,巨熊怒吼
+ways.druid.ability.roar.cast,雷鸣般的怒吼震颤你面前的土地。
+ways.druid.ability.sonar.name,回声定位
+ways.druid.ability.sonar.cast,尖锐的鸣叫从黑暗中的{count}道身影回荡而归。
+ways.druid.ability.cooldown,{ability}还需{secs}秒才可再次呼唤。
+ways.druid.ability.needForm,呼唤荒野之声前，请先化作荒野形态。
+ways.druid.commune.name,与大地共鸣
+ways.druid.commune.start,你屈膝倾听树根、清风与磐石的低语……
+ways.druid.commune.combat,兵刃出鞘时无法与大地共鸣。
+ways.druid.commune.cooldown,大地不久前刚刚回应过你；请稍候再试。
+ways.druid.commune.result,大地回应：{summary}
+ways.druid.weather.name,天象调和
+ways.druid.weather.cast,你向吉纳莱丝献上静默祈祷；天色渐趋和缓。
+ways.druid.weather.cooldown,每日仅可向苍穹祈请一次。
+ways.druid.weather.lockedRank,天象调和需达到维德看护者阶位方可开启。
+ways.druid.town.warn,镇民对你的荒野形态惊恐退避——在卫兵介入前恢复人形。
+ways.druid.town.guard,城镇卫兵正赶来将荒野猛兽驱逐出街道！
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,风之眷顾
+ways.druid.hud.tideSkin,潮汐之肤
+ways.druid.lich.taintConsecrate,亡灵的污秽令生机树林抗拒；请先掩藏本质或净化污秽。
+ways.wildbond.defaultName,荒野伙伴
+ways.wildbond.stance.wait,停留
+ways.wildbond.stance.defensive,护卫
+ways.wildbond.stance.aggressive,狩猎
+ways.wildbond.stance.follow,随行
+ways.wildbond.trust.kin,至交
+ways.wildbond.trust.loyal,忠诚
+ways.wildbond.trust.wary,稳重
+ways.wildbond.trust.skittish,胆怯
+ways.wildbond.needWay,立誓德鲁伊之道或游侠之道，方可缔结荒野羁绊。
+ways.wildbond.notBeast,唯有荒野中未驯之兽能回应荒野羁绊。
+ways.wildbond.needSprigganRank,唯有德鲁伊之道的心木守护者才能与树精缔结羁绊。
+ways.wildbond.capFull,你的荒野羁绊名额已满（{cur}/{max}）。
+ways.wildbond.tooFierce,这头野兽仍过于凶猛，尚不愿听从你的呼唤。
+ways.wildbond.needCalmOrLure,缔结羁绊前，请先安抚野兽或献上野心诱饵。
+ways.wildbond.bonded,{name}回应了你的呼唤，与你并肩同行。
+ways.wildbond.packFull,{name}最多只能携带{max}件物品。
+ways.wildbond.epithetEarned,深厚信赖绽放——你的伙伴从此名为{name}。
+ways.wildbond.petted,{name}温暖地依偎在你的手掌旁。
+ways.wildbond.needPoultice,你没有生机敷膏来照料伙伴。
+ways.wildbond.fed,{name}敷上生机敷膏，体力与信赖皆已恢复。
+ways.wildbond.epithetLocked,先与{name}建立更深信赖，再选择称号。
+ways.wildbond.renamed,你的伙伴现已更名为{name}。
+ways.wildbond.whistle.name,唤兽哨
+ways.wildbond.whistle.none,哨声传遍荒野，却无羁绊野兽回应。
+ways.wildbond.whistle.called,清脆的哨声将你的荒野伙伴唤回身侧。
+ways.wildbond.rescuedItems,荒野羁绊暂息：已将携带的{count}件物品归还至你的行囊。
+ways.wildbond.tameTitle,荒野羁绊：{name}
+ways.wildbond.tamePrompt,这只生灵平静地注视着你。是否缔结荒野羁绊？
+ways.wildbond.opt.bond,缔结为荒野伙伴
+ways.wildbond.statusLine,生命：{hp}/{maxHp}  ·  信赖：{trust}%（{tier}）  ·  {stance}
+ways.wildbond.opt.pet,轻抚称赞
+ways.wildbond.opt.feed,用生机敷膏照料
+ways.wildbond.opt.pack,打开驮囊（{cur}/{max}）
+ways.wildbond.opt.stance,切换姿态（{stance}）
+ways.wildbond.stanceSet,{name}姿态：{stance}。
+ways.wildbond.opt.epithet,选择称号
+ways.wildbond.opt.dismiss,放归荒野
+ways.wildbond.dismissedItems,{name}回归荒野。{count}件物品已归还至你的行囊。
+ways.wildbond.dismissed,{name}安然回归荒野。
+ways.wildbond.recovered,{name}已休养恢复，重新回到你身边。
+ways.wildbond.townWait,{name}正耐心地在城墙外等候。
+ways.wildbond.knockedOut,{name}退去舔舐伤口，恢复后将自行归来。
+ways.wildbond.levelUp,{name}变得更加凶猛（{lvl}级）！
+ways.wildbond.roster.head,荒野羁绊伙伴（{used}/{cap}）
+ways.wildbond.roster.trust,信赖 {n}%（{tier}）
+ways.wildbond.epithet.1,影皮
+ways.wildbond.epithet.2,棘颚
+ways.wildbond.epithet.3,逐风
+ways.wildbond.epithet.4,护林
+ways.wildbond.epithet.5,灰牙
+ways.wildbond.epithet.6,追月
+ways.wildcraft.disabled,德鲁伊野外采药制剂当前已禁用。
+ways.wildcraft.needRank,加深德鲁伊之道方可配制{name}。
+ways.wildcraft.needHerbs,采集更多草药（{family}）方可配制{name}。
+ways.wildcraft.crafted,已配制{count}份{name}。
+ways.wildcraft.grove.combat,兵刃出鞘时无法种下圣林。
+ways.wildcraft.grove.wildOnly,圣林之种只能在开阔的荒野土壤中生根。
+ways.wildcraft.grove.water,种子无法在水面上生根。
+ways.wildcraft.grove.occupied,砌石与哨所窒息了此处土壤；请寻找未被触动的荒野土地。
+ways.wildcraft.poulticeUsed,生机敷膏弥合伤口，舒缓旅途劳顿。
+ways.wildcraft.grovePlanted,翡翠嫩芽化作生机圣所，庇护此地{days}天。
+ways.wildcraft.hearthbloomUsed,炉花热饮的暖意散开，稳住气息与筋骨。
+ways.wildcraft.wyrdPitchUsed,树脂与荒野毒液将在90秒内附着于你的攻击。
+ways.wildcraft.lureReady,在野兽近旁持用野心诱饵，或将其与猎手诱饵配合使用。
+ways.wildcraft.forage.doneToday,今日此处自然生长的草药已被你采尽。
+ways.wildcraft.forage.found,你从林下灌丛中采集了{count}株野生草药。
+ways.wildcraft.livingPoultice,生机敷膏
+ways.wildcraft.livingPoultice.desc,在25秒内恢复35%生命，清除流血与僵硬，或治疗羁绊野兽。
+ways.wildcraft.wildheartLure,野心诱饵
+ways.wildcraft.wildheartLure.desc,吸引并安抚野兽（缔结羁绊时+15信赖），并强化猎手诱饵。
+ways.wildcraft.sacredGroveSeed,圣林之种
+ways.wildcraft.sacredGroveSeed.desc,非战斗时种下标注于地图的生机圣所，庇护宿营休息（-75%伏击）。
+ways.wildcraft.hearthbloomSteep,炉花热饮
+ways.wildcraft.hearthbloomSteep.desc,暖身草茶，稳定耐力恢复并缓解严寒或疲倦。
+ways.wildcraft.wyrdPitchResin,维德松脂与毒液树脂
+ways.wildcraft.wyrdPitchResin.desc,为利爪涂覆90秒毒脂，延长武器毒素时间（+20%），并令游侠特制箭矢与套索产量提升至1.5倍。
+ways.wildcraft.hud.meta,野外草艺
+ways.wildcraft.wyrdPitchActive,维德松脂生效中（{secs}秒）
+ways.wildcraft.poulticeActive,生机敷膏恢复中（{secs}秒）
+ways.wildcraft.groveMapLabel,圣林
+ways.wildcraft.family.leaf,任意叶片或花朵
+ways.wildcraft.family.berry,任意浆果或果实
+ways.wildcraft.family.root,任意根茎、树皮或苔藓
+ways.wildcraft.family.rare,任意野生菌菇或稀有草药
+ways.druid.notice.title,荒野低语
+ways.druid.notice.activeBody,伐木工与吉纳莱丝朝圣者提及附近荒野的异动：{event}。追随绿风，疗愈大地。
+ways.druid.notice.ambientBody,吉纳莱丝祭司察觉本省荒野边缘兽群躁动、树根腐败。步入开阔荒野，回应自然召唤。
+ways.druid.nature.resolved,平衡重归{site}；荒野得以畅快呼吸。
+ways.druid.nature.groveKeepers,林地守望者
+ways.druid.nature.blightCult,疫病播撒者
+ways.druid.nature.blightedGrove.c1,1. 驱逐[{f2}]并净化受污染的祭坛
+ways.druid.nature.blightedGrove.c2,2. 以树精仪式或圣林之种和平净化树根（恢复 / 变化）
+ways.druid.nature.blightedGrove.c3,3. 任由树林听天由命
+ways.druid.nature.cagedBeast,笼中之兽
+ways.druid.nature.poachers,偷猎者
+ways.druid.nature.poacherCamp.c1,1. 破坏套索并驱走[{f2}]（荒野羁绊加成）
+ways.druid.nature.poacherCamp.c2,2. 以巨熊形态或凛然威势震慑猎户（市井见闻）
+ways.druid.nature.poacherCamp.c3,3. 买下野兽的自由（150金币）
+ways.druid.nature.poacherCamp.c4,4. 径直走过，不加干涉
+ways.druid.nature.wilds,荒野
+ways.druid.nature.cursedAlpha,受折磨的兽王
+ways.druid.nature.cursedBeast.c1,1. 谨慎制服野兽（生命低于35%时停火5秒以供净化）
+ways.druid.nature.cursedBeast.c2,2. 从远处安抚诅咒（恢复 / 变化）
+ways.druid.nature.cursedBeast.c3,3. 远远绕开这头野兽
+ways.druid.nature.loggers,伐木队
+ways.druid.nature.encroachment.c1,1. 在村庄与圣林之间划定平衡之界（礼仪 / 树精 / 圣林之种）
+ways.druid.nature.encroachment.c2,2. 将[{f2}]逐出神圣林地
+ways.druid.nature.encroachment.c3,3. 留待伐木工与森林自行了断纷争
+ways.druid.nature.ceasefire,受折磨的兽王脚步踉跄——盟友停手5秒，让你得以净化诅咒！
+ways.druid.nature.blightedGrove.c4,2. 站在[{f2}]一边采集腐化树汁
+ways.druid.nature.poacherCamp.c2atk,2. 协助[{f2}]夺取猎物以换取毛皮分成
+ways.druid.nature.cursedBeast.c4,2. 直接猎杀受折磨的野兽并取下毛皮
+ways.druid.nature.encroachment.c4,2. 站在[{f2}]一边为村庄砍伐木材

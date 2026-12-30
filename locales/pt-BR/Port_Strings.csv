@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Você troca sinais e avisos das estradas e descobre
 ways.track.intelReplyTavern,"Você compara sinais e rumores com os frequentadores, garantindo passagem mais segura hoje."
 ways.track.intelReplyTraveler,"Você compara sinais de estrada com o viajante junto à lareira, traçando trilhas mais seguras para amanhã."
 ways.track.travelerIntelOpt,[Notas de trilha] Comparar sinais de estrada e rastros
+ways.druid.form.wolf,Lobo da floresta
+ways.druid.form.bear,Grande urso
+ways.druid.form.bat,Morcego gigante
+ways.druid.form.spriggan,Spriggan espinhoso
+ways.druid.shift.enter,Seus ossos cedem ao selvagem — você assume a forma de {form}.
+ways.druid.shift.revert,A forma selvagem se desfaz e você retorna à forma mortal.
+ways.druid.shift.lockedRank,O Caminho do Druida ainda não é profundo o bastante para assumir a forma de {form}.
+ways.druid.shift.lockedLycan,O sangue de Hircine impera; nenhuma forma druídica responde enquanto a fera o governa.
+ways.druid.shift.lockedOnline,Formas selvagens não podem ser tecidas enquanto caminha ao lado de outros viajantes.
+ways.druid.shift.lockedDisabled,A metamorfose druídica está silenciada nas suas configurações.
+ways.druid.shift.noCast,Apenas o Spriggan espinhoso pode lançar feitiços em forma selvagem.
+ways.druid.shift.noSpyglass,Olhos de fera não conseguem espiar por uma luneta.
+ways.druid.bat.featherGrace,Uma corrente de vento da floresta amortece sua descida.
+ways.druid.bat.winded,Suas asas cansam e perdem sustentação — procure um pouso!
+ways.druid.bat.warded,Uma barreira arcana pressiona suas asas para baixo.
+ways.druid.ability.howl.name,Uivo da matilha
+ways.druid.ability.howl.cast,"Seu uivo ecoa pelas matas, chamando semelhantes e farejando {count} presenças vivas."
+ways.druid.ability.roar.name,Rugido de urso
+ways.druid.ability.roar.cast,Um rugido trovejante sacode o chão diante de você.
+ways.druid.ability.sonar.name,Ecolocalização
+ways.druid.ability.sonar.cast,Um grito agudo ecoa de volta de {count} vultos na escuridão.
+ways.druid.ability.cooldown,{ability} precisa de {secs} s antes de poder ser invocada novamente.
+ways.druid.ability.needForm,Assuma uma forma selvagem antes de clamar sua voz.
+ways.druid.commune.name,Comunhão com a terra
+ways.druid.commune.start,"Você se ajoelha e escuta raiz, vento e pedra..."
+ways.druid.commune.combat,Não é possível comungar com a terra com lâminas empunhadas.
+ways.druid.commune.cooldown,A terra falou há pouco; aguarde antes de comungar novamente.
+ways.druid.commune.result,A terra responde: {summary}
+ways.druid.weather.name,Harmonia do clima
+ways.druid.weather.cast,Você ergue uma prece silenciosa a Kynareth; os céus começam a abrandar.
+ways.druid.weather.cooldown,Os céus só podem ser rogados uma vez por dia.
+ways.druid.weather.lockedRank,Harmonia do clima abre-se no posto Guardião do Wyrd.
+ways.druid.town.warn,Os moradores recuam diante da sua forma selvagem — volte à forma humana antes que a guarda intervenha.
+ways.druid.town.guard,A guarda da cidade avança para expulsar a fera selvagem das ruas!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Graça do vento
+ways.druid.hud.tideSkin,Pele de maré
+ways.druid.lich.taintConsecrate,A mácula da não-vida repele o bosque vivo; disfarce sua natureza ou purifique a mácula primeiro.
+ways.wildbond.defaultName,Companheiro selvagem
+ways.wildbond.stance.wait,Ficar
+ways.wildbond.stance.defensive,Guardar
+ways.wildbond.stance.aggressive,Caçar
+ways.wildbond.stance.follow,Junto
+ways.wildbond.trust.kin,Irmão de alma
+ways.wildbond.trust.loyal,Leal
+ways.wildbond.trust.wary,Firme
+ways.wildbond.trust.skittish,Arisco
+ways.wildbond.needWay,Jure o Caminho do Druida ou do Patrulheiro para firmar um Vínculo Selvagem.
+ways.wildbond.notBeast,Somente feras indomadas das matas respondem a um Vínculo Selvagem.
+ways.wildbond.needSprigganRank,Somente um Guardião do Cerne do Caminho do Druida pode vincular-se a um spriggan.
+ways.wildbond.capFull,Seu Vínculo Selvagem já está cheio ({cur}/{max}).
+ways.wildbond.tooFierce,Esta fera ainda é feroz demais para atender ao seu chamado.
+ways.wildbond.needCalmOrLure,Acalme a fera ou ofereça uma Isca Coração-Selvagem antes de firmar o vínculo.
+ways.wildbond.bonded,{name} atende ao seu chamado e caminha ao seu lado.
+ways.wildbond.packFull,{name} não pode carregar mais de {max} itens.
+ways.wildbond.epithetEarned,Profunda confiança floresce — seu companheiro passa a ser conhecido como {name}.
+ways.wildbond.petted,{name} se encosta com carinho na sua mão.
+ways.wildbond.needPoultice,Você não tem nenhum Cataplasma Vivo para cuidar do seu companheiro.
+ways.wildbond.fed,{name} aceita o Cataplasma Vivo; vigor e confiança foram restaurados.
+ways.wildbond.epithetLocked,Construa mais confiança com {name} antes de escolher um epíteto.
+ways.wildbond.renamed,Seu companheiro passa a ser conhecido como {name}.
+ways.wildbond.whistle.name,Apito de feras
+ways.wildbond.whistle.none,"Seu assobio ecoa pelas matas, mas nenhuma fera vinculada responde."
+ways.wildbond.whistle.called,Um assobio agudo traz seus companheiros selvagens de volta ao seu lado.
+ways.wildbond.rescuedItems,Vínculo Selvagem silenciado: {count} item(ns) devolvido(s) à sua mochila.
+ways.wildbond.tameTitle,Vínculo Selvagem: {name}
+ways.wildbond.tamePrompt,A criatura o observa com calma. Estender um Vínculo Selvagem?
+ways.wildbond.opt.bond,Vincular como companheiro selvagem
+ways.wildbond.statusLine,PV: {hp}/{maxHp}  ·  Confiança: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Acariciar e elogiar
+ways.wildbond.opt.feed,Cuidar com Cataplasma Vivo
+ways.wildbond.opt.pack,Abrir alforje ({cur}/{max})
+ways.wildbond.opt.stance,Alternar postura ({stance})
+ways.wildbond.stanceSet,Postura de {name}: {stance}.
+ways.wildbond.opt.epithet,Escolher epíteto
+ways.wildbond.opt.dismiss,Libertar na natureza
+ways.wildbond.dismissedItems,{name} retorna às matas. {count} item(ns) devolvido(s) à sua mochila.
+ways.wildbond.dismissed,{name} retorna às matas em paz.
+ways.wildbond.recovered,{name} se recuperou e trota de volta ao seu lado.
+ways.wildbond.townWait,{name} aguarda pacientemente fora das muralhas.
+ways.wildbond.knockedOut,{name} se recolhe para curar os ferimentos e voltará quando se recuperar.
+ways.wildbond.levelUp,{name} fica mais feroz (Nv. {lvl})!
+ways.wildbond.roster.head,Companheiros de Vínculo Selvagem ({used} de {cap})
+ways.wildbond.roster.trust,Confiança {n}% ({tier})
+ways.wildbond.epithet.1,Pelo-Sombrio
+ways.wildbond.epithet.2,Presa-Espinho
+ways.wildbond.epithet.3,Corre-Ventos
+ways.wildbond.epithet.4,Guarda-Bosque
+ways.wildbond.epithet.5,Presa-Cinza
+ways.wildbond.epithet.6,Caça-Lua
+ways.wildcraft.disabled,O herbalismo silvestre druídico está desativado no momento.
+ways.wildcraft.needRank,Aprofunde o Caminho do Druida para preparar {name}.
+ways.wildcraft.needHerbs,Colete mais ervas ({family}) para preparar {name}.
+ways.wildcraft.crafted,Preparado: {count}× {name}.
+ways.wildcraft.grove.combat,Não é possível plantar um Bosque Sagrado com lâminas empunhadas.
+ways.wildcraft.grove.wildOnly,Uma Semente de Bosque Sagrado só cria raízes em solo silvestre aberto.
+ways.wildcraft.grove.water,A semente não pode criar raízes sobre a água.
+ways.wildcraft.grove.occupied,Pedra lavrada e postos sufocam o solo aqui; procure terra selvagem intocada.
+ways.wildcraft.poulticeUsed,O Cataplasma Vivo fecha feridas e alivia o cansaço da estrada.
+ways.wildcraft.grovePlanted,Brotos esmeralda erguem um Santuário Vivo que abriga este terreno por {days} dia(s).
+ways.wildcraft.hearthbloomUsed,"O calor da Infusão da Lareira se espalha, firmando fôlego e membros."
+ways.wildcraft.wyrdPitchUsed,Resina e veneno silvestre revestem seus golpes por 90 segundos.
+ways.wildcraft.lureReady,Segure a Isca Coração-Selvagem perto de uma fera ou combine-a com uma Isca de Caçador.
+ways.wildcraft.forage.doneToday,Você já colheu hoje tudo o que crescia livremente aqui.
+ways.wildcraft.forage.found,Você colhe {count} ervas silvestres da mata baixa.
+ways.wildcraft.livingPoultice,Cataplasma Vivo
+ways.wildcraft.livingPoultice.desc,"Restaura 35% de Saúde em 25 s, remove sangramento e rigidez, ou cura uma fera vinculada."
+ways.wildcraft.wildheartLure,Isca Coração-Selvagem
+ways.wildcraft.wildheartLure.desc,Atrai e acalma feras selvagens (+15 Confiança ao vincular) e fortalece Iscas de Caçador.
+ways.wildcraft.sacredGroveSeed,Semente de Bosque Sagrado
+ways.wildcraft.sacredGroveSeed.desc,"Fora de combate, planta um Santuário Vivo marcado no mapa que protege o descanso (-75% emboscadas)."
+ways.wildcraft.hearthbloomSteep,Infusão da Lareira
+ways.wildcraft.hearthbloomSteep.desc,Infusão aquecedora que firma a regeneração de vigor e alivia frio ou fadiga.
+ways.wildcraft.wyrdPitchResin,Piche do Wyrd e Resina Peçonhenta
+ways.wildcraft.wyrdPitchResin.desc,"Reveste garras por 90 s, estende venenos em armas (+20%) e rende 1,5× flechas especiais e laços de Patrulheiro."
+ways.wildcraft.hud.meta,Arte silvestre
+ways.wildcraft.wyrdPitchActive,Piche do Wyrd ativo ({secs} s)
+ways.wildcraft.poulticeActive,Cataplasma Vivo restaurando saúde ({secs} s)
+ways.wildcraft.groveMapLabel,Bosque Sagrado
+ways.wildcraft.family.leaf,Qualquer folha ou flor
+ways.wildcraft.family.berry,Qualquer baga ou fruta
+ways.wildcraft.family.root,"Qualquer raiz, casca ou musgo"
+ways.wildcraft.family.rare,Qualquer fungo silvestre ou erva rara
+ways.druid.notice.title,Sussurro das Matas
+ways.druid.notice.activeBody,Lenhadores e peregrinos de Kynareth falam de uma perturbação nas matas vizinhas: {event}. Siga o vento verde para curar a terra.
+ways.druid.notice.ambientBody,Sacerdotes de Kynareth notam feras inquietas e raízes corrompidas nas bordas indomadas desta província. Percorra as matas ao chamado da natureza.
+ways.druid.nature.resolved,O equilíbrio retorna a {site}; as matas respiram mais leves.
+ways.druid.nature.groveKeepers,Guardiões do bosque
+ways.druid.nature.blightCult,Semeadores da praga
+ways.druid.nature.blightedGrove.c1,1. Expulsar [{f2}] e purificar o altar profanado
+ways.druid.nature.blightedGrove.c2,2. Purificar as raízes em paz com rito spriggan ou Semente de Bosque Sagrado (Restauração / Alteração)
+ways.druid.nature.blightedGrove.c3,3. Deixar o bosque à própria sorte
+ways.druid.nature.cagedBeast,Fera enjaulada
+ways.druid.nature.poachers,Caçadores ilegais
+ways.druid.nature.poacherCamp.c1,1. Quebrar o laço e expulsar [{f2}] (bônus de Vínculo Selvagem)
+ways.druid.nature.poacherCamp.c2,2. Intimidar os caçadores em forma de Grande urso ou com fria autoridade (Manha)
+ways.druid.nature.poacherCamp.c3,3. Comprar a liberdade da fera (150 de ouro)
+ways.druid.nature.poacherCamp.c4,4. Passar adiante sem interferir
+ways.druid.nature.wilds,Matas
+ways.druid.nature.cursedAlpha,Alfa atormentado
+ways.druid.nature.cursedBeast.c1,1. Subjugar a fera com cuidado (trégua de 5 s abaixo de 35% PV para purificar)
+ways.druid.nature.cursedBeast.c2,2. Acalmar a maldição de longe (Restauração / Alteração)
+ways.druid.nature.cursedBeast.c3,3. Dar ampla passagem à fera
+ways.druid.nature.loggers,Equipe madeireira
+ways.druid.nature.encroachment.c1,1. Demarcar uma Fronteira de Equilíbrio entre aldeia e bosque (Etiqueta / Spriggan / Semente de Bosque Sagrado)
+ways.druid.nature.encroachment.c2,2. Expulsar [{f2}] da mata sagrada
+ways.druid.nature.encroachment.c3,3. Deixar lenhadores e floresta resolverem a querela
+ways.druid.nature.ceasefire,O alfa atormentado vacila — aliados recuam por 5 segundos para você purificar a maldição!
+ways.druid.nature.blightedGrove.c4,2. Aliar-se a [{f2}] para colher a seiva corrompida
+ways.druid.nature.poacherCamp.c2atk,2. Ajudar [{f2}] a garantir a presa por uma parte das peles
+ways.druid.nature.cursedBeast.c4,2. Abater a fera atormentada de vez e ficar com sua pele
+ways.druid.nature.encroachment.c4,2. Aliar-se a [{f2}] para derrubar madeira para a aldeia

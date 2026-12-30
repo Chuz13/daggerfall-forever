@@ -593,13 +593,15 @@ export function pcaaoBonusOrPenaltyByEnemyType(attacker, target, rolls, damage =
  *  word, the weapon arm's own. */
 export function pcaaoHandToHandAttackDamage(attacker, target, damageModifier, player, rolls, info = undefined) {
   let damage = 0;
+  const druidClaw = info?.druidClaw;
   if (player) {
-    const h2h = skill(attacker, SKILLS.HandToHand);
+    const h2h = druidClaw?.active ? druidClaw.skill : skill(attacker, SKILLS.HandToHand);
     damage = range(handToHandMinDamage(h2h), handToHandMaxDamage(h2h), rolls);
     if (info?.wraps) damage = weaponDamageMods(info.wraps, damage); // HAND-WRAPS: the wraps' own lines over the fist's roll, as a weapon's over its own
     damage += damageModifier;
     damage += pcaaoDamageModifier(stat(attacker, 'strength'));
     damage += clawMetalDamage(attacker);
+    if (druidClaw?.active && druidClaw.enchantBonus > 0) damage += druidClaw.enchantBonus;
   } else if (isClassEnemy(attacker)) {
     const h2h = skill(attacker, SKILLS.HandToHand);
     damage = range(handToHandMinDamage(h2h), handToHandMaxDamage(h2h), rolls) + damageModifier;
@@ -609,6 +611,10 @@ export function pcaaoHandToHandAttackDamage(attacker, target, damageModifier, pl
   if (damage < 1) damage = 0;
   if (damage >= 1) damage += pcaaoBonusOrPenaltyByEnemyType(attacker, target, rolls, damage);
   if (player && !attacker.isInBeastForm) damage = weaponBlowMods(null, damage, attacker, target, info); // BAL10: the fists' blow modifiers
+  if (druidClaw?.active && damage > 0) {
+    const mult = (druidClaw.dmgMult ?? 1) * (druidClaw.flankingMult ?? 1);
+    if (mult !== 1) damage = Math.max(1, Math.round(damage * mult));
+  }
   return damage;
 }
 
@@ -1732,6 +1738,7 @@ export function pcaaoAttackDamage(
     parried = false,
     bypassMaterialImmunity = false,
     rangerBow = null,
+    druidClaw = null,
   } = {},
 ) {
   if (!attacker || !target) return 0;
@@ -1778,13 +1785,27 @@ export function pcaaoAttackDamage(
     }
   } else {
     skillID = SKILLS.HandToHand;
+    if (druidClaw?.active) {
+      const effMat = druidClaw.material ?? 0;
+      if (modules.softMaterialRequirements) {
+        if (!bypassMaterialImmunity && (target.minMetalToHit ?? -1) > effMat) {
+          let m = F((target.minMetalToHit ?? -1) - effMat);
+          m = m <= 0 ? F(1) : F(F(Math.min(F(m * F(0.2)), F(0.9)) - 1) * -1);
+          matReqDamMulti = m;
+        }
+      } else if (!bypassMaterialImmunity && (target.minMetalToHit ?? -1) > effMat) {
+        if (isPlayer(attacker)) say?.(materialIneffectiveText());
+        if (notes) notes.ineffective = true;
+        return 0;
+      }
+    }
   }
   // BAL2 (bible/05-Combat/Balance-Arc.md section 4): A DEPARTURE - ONE RULE FOR EVERY STRIKER. The mod gave the player
   // half his skill again to hit and a foe its skill alone, and the player's crit twice the foe's damage and two and a
   // half times its aim; a foe's Long Blade and Critical Strike are the same skills as the player's and are read the same
   // way now (a duel was always both players'). The armour term is NOT made one rule: the player's flat 100 is the mod's
   // premise (armour reduces damage, never the chance to be hit), and every even version of it eases the fight.
-  const baseSkillMod = Math.ceil(F(skill(attacker, skillID) * F(1.5)));
+  const baseSkillMod = Math.ceil(F((druidClaw?.active ? druidClaw.skill : skill(attacker, skillID)) * F(1.5)));
   chanceToHitMod = baseSkillMod;
   if (modules.criticalStrikesIncreaseDamage) {
     critSuccess = pcaaoCriticalStrike(attacker, rolls);
@@ -1845,7 +1866,8 @@ export function pcaaoAttackDamage(
         damage = pcaaoHandToHandAttackDamage(attacker, target, damageModifiers, isPlayer(attacker), rolls, {
           unaware: !!unaware,
           wraps,
-        }); // BAL10: the host's word, for the fists' blow modifiers; HAND-WRAPS: and the wraps' lines (formulas.js)
+          druidClaw,
+        }); // BAL10 / WAYS-W3: fists + Druid Primal Resonance claws
         const before = damage;
         damage = pcaaoBackstabDamage(damage, backstab, rolls, say);
         backstabbed(before, damage);

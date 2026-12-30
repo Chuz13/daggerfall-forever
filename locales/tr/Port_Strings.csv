@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Yol işaretlerini ve uyarılarını paylaşıp {pla
 ways.track.intelReplyTavern,Müdavimlerle iz işaretlerini ve söylentileri karşılaştırıp bugün daha güvenli bir yol sağlıyorsun.
 ways.track.intelReplyTraveler,Ocak başındaki yolcuyla yol işaretlerini karşılaştırıp yarın için daha güvenli patikalar çiziyorsun.
 ways.track.travelerIntelOpt,[İz Notları] Yol işaretlerini ve izleri karşılaştır
+ways.druid.form.wolf,Orman Kurdu
+ways.druid.form.bear,Büyük Ayı
+ways.druid.form.bat,Dev Yarasa
+ways.druid.form.spriggan,Diken Sprigganı
+ways.druid.shift.enter,Kemiklerin yabana boyun eğiyor — şu biçimi alıyorsun: {form}.
+ways.druid.shift.revert,Yaban biçimi çekiliyor ve yeniden ölümlü bedenine dönüyorsun.
+ways.druid.shift.lockedRank,Druid Yolu henüz şu biçimi alacak kadar derin değil: {form}.
+ways.druid.shift.lockedLycan,Hircine’in kanı hüküm sürüyor; canavar seni yönetirken hiçbir druid biçimi yanıt vermez.
+ways.druid.shift.lockedOnline,Başka yolcularla yan yana yürürken yaban biçimleri dokunamaz.
+ways.druid.shift.lockedDisabled,Druid şekil değiştirme ayarlarında şu an kapalı.
+ways.druid.shift.noCast,Yaban biçiminde yalnızca Diken Sprigganı büyü dokuyabilir.
+ways.druid.shift.noSpyglass,Bir canavarın gözleri dürbünden bakamaz.
+ways.druid.bat.featherGrace,Bir orman rüzgârı inişini yumuşatır.
+ways.druid.bat.winded,Kanatların yoruluyor ve yükselme gücünü yitiriyor — konacak bir yer ara!
+ways.druid.bat.warded,Gizemli bir koruma kanatlarını aşağı bastırıyor.
+ways.druid.ability.howl.name,Sürü Uluması
+ways.druid.ability.howl.cast,Uluman yabanı aşarak soydaşlarına seslenir ve {count} canlı varlığın kokusunu alır.
+ways.druid.ability.roar.name,Ayı Kükremesi
+ways.druid.ability.roar.cast,Gök gürültüsü gibi bir kükreme önündeki toprağı sarsar.
+ways.druid.ability.sonar.name,Yankı Konumlama
+ways.druid.ability.sonar.cast,Keskin bir çığlık karanlıktaki {count} gölgeden yankılanarak döner.
+ways.druid.ability.cooldown,{ability} yeniden çağrılmadan önce {secs} sn gerektirir.
+ways.druid.ability.needForm,Sesini çağırmadan önce bir yaban biçimine bürün.
+ways.druid.commune.name,Toprakla Bütünleşme
+ways.druid.commune.start,"Diz çöküp köke, rüzgâra ve taşa kulak veriyorsun..."
+ways.druid.commune.combat,Kılıçlar çekiliyken toprakla bütünleşemezsin.
+ways.druid.commune.cooldown,Toprak yakın zamanda konuştu; yeniden bütünleşmeden önce bekle.
+ways.druid.commune.result,Toprak yanıtlıyor: {summary}
+ways.druid.weather.name,Hava Uyumu
+ways.druid.weather.cast,Kynareth’e sessiz bir dua sunuyorsun; gökyüzü yumuşamaya başlıyor.
+ways.druid.weather.cooldown,Göklere günde yalnızca bir kez yakarılabilir.
+ways.druid.weather.lockedRank,"Hava Uyumu, Wyrd Bakıcısı mertebesinde açılır."
+ways.druid.town.warn,Kasabalılar yaban biçiminden irkiliyor — muhafızlar karışmadan insan haline dön.
+ways.druid.town.guard,Şehir muhafızları yaban canavarını sokaklardan sürmek için harekete geçiyor!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Rüzgâr Lütfu
+ways.druid.hud.tideSkin,Gelgit Derisi
+ways.druid.lich.taintConsecrate,Ölümsüzlüğün lekesi canlı koruyu iter; doğanı gizle ya da önce lekeyi arındır.
+ways.wildbond.defaultName,Yaban Yoldaş
+ways.wildbond.stance.wait,Bekle
+ways.wildbond.stance.defensive,Koru
+ways.wildbond.stance.aggressive,Avlan
+ways.wildbond.stance.follow,Yanımda
+ways.wildbond.trust.kin,Candostu
+ways.wildbond.trust.loyal,Sadık
+ways.wildbond.trust.wary,Sakin
+ways.wildbond.trust.skittish,Ürkek
+ways.wildbond.needWay,Yaban Bağı kurmak için Druid Yolu’na veya Korucu Yolu’na ant iç.
+ways.wildbond.notBeast,Yalnızca yabanın evcilleşmemiş yaratıkları Yaban Bağı’na yanıt verir.
+ways.wildbond.needSprigganRank,Yalnızca Druid Yolu’nun Özodun Bekçisi bir spriggan ile bağ kurabilir.
+ways.wildbond.capFull,Yaban Bağın zaten dolu ({cur}/{max}).
+ways.wildbond.tooFierce,Bu yaratık çağrına kulak vermek için henüz fazla vahşi.
+ways.wildbond.needCalmOrLure,Bağ kurmadan önce yaratığı sakinleştir ya da bir Yabanyürek Yemi sun.
+ways.wildbond.bonded,{name} çağrına yanıt veriyor ve yanında yürüyor.
+ways.wildbond.packFull,{name} en fazla {max} eşya taşıyabilir.
+ways.wildbond.epithetEarned,Derin bir güven filizleniyor — yoldaşın artık {name} olarak anılıyor.
+ways.wildbond.petted,{name} sıcakça eline yaslanıyor.
+ways.wildbond.needPoultice,Yoldaşına bakmak için hiç Canlı Lapan yok.
+ways.wildbond.fed,{name} Canlı Lapa’yı alıyor; gücü ve güveni tazeleniyor.
+ways.wildbond.epithetLocked,Bir unvan seçmeden önce {name} ile daha derin güven kur.
+ways.wildbond.renamed,Yoldaşın artık {name} olarak anılıyor.
+ways.wildbond.whistle.name,Yaratık Düdüğü
+ways.wildbond.whistle.none,Islığın yabana yayılıyor ama bağlı hiçbir yaratık yanıt vermiyor.
+ways.wildbond.whistle.called,Keskin bir ıslık yaban yoldaşlarını yeniden yanına çağırıyor.
+ways.wildbond.rescuedItems,Yaban Bağı sustu: taşınan {count} eşya çantana geri döndü.
+ways.wildbond.tameTitle,Yaban Bağı: {name}
+ways.wildbond.tamePrompt,Yaratık seni sakinçe izliyor. Bir Yaban Bağı kurulsun mu?
+ways.wildbond.opt.bond,Yaban Yoldaş olarak bağla
+ways.wildbond.statusLine,Can: {hp}/{maxHp}  ·  Güven: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Okşa ve öv
+ways.wildbond.opt.feed,Canlı Lapa ile iyileştir
+ways.wildbond.opt.pack,Heybeyi aç ({cur}/{max})
+ways.wildbond.opt.stance,Duruş değiştir ({stance})
+ways.wildbond.stanceSet,{name} duruşu: {stance}.
+ways.wildbond.opt.epithet,Unvan seç
+ways.wildbond.opt.dismiss,Yabana sal
+ways.wildbond.dismissedItems,{name} yabana dönüyor. {count} eşya çantana geri döndü.
+ways.wildbond.dismissed,{name} huzur içinde yabana dönüyor.
+ways.wildbond.recovered,{name} toparlandı ve yeniden yanına koşuyor.
+ways.wildbond.townWait,{name} şehir surlarının dışında sabırla bekliyor.
+ways.wildbond.knockedOut,{name} yaralarını sarmak için geri çekiliyor ve iyileşince dönecek.
+ways.wildbond.levelUp,{name} daha da vahşileşiyor (Sv.{lvl})!
+ways.wildbond.roster.head,Yaban Bağı Yoldaşları ({used} / {cap})
+ways.wildbond.roster.trust,Güven {n}% ({tier})
+ways.wildbond.epithet.1,Gölgekürk
+ways.wildbond.epithet.2,Dikençene
+ways.wildbond.epithet.3,Rüzgârkoşan
+ways.wildbond.epithet.4,Korubekçisi
+ways.wildbond.epithet.5,Külazı
+ways.wildbond.epithet.6,Ayavcısı
+ways.wildcraft.disabled,Druid Yaban Otçuluğu şu an kapalı.
+ways.wildcraft.needRank,{name} hazırlamak için Druid Yolu’nu derinleştir.
+ways.wildcraft.needHerbs,{name} hazırlamak için daha fazla ot ({family}) topla.
+ways.wildcraft.crafted,Hazırlandı: {count}× {name}.
+ways.wildcraft.grove.combat,Kılıçlar çekiliyken Kutsal Koru dikemezsin.
+ways.wildcraft.grove.wildOnly,Kutsal Koru Tohumu yalnızca açık yaban toprağında kök salar.
+ways.wildcraft.grove.water,Tohum su üzerinde kök salamaz.
+ways.wildcraft.grove.occupied,Yontulmuş taş ve karakollar buradaki toprağı boğuyor; dokunulmamış yaban toprağı bul.
+ways.wildcraft.poulticeUsed,Canlı Lapa yaraları kapatır ve yol yorgunluğunu dindirir.
+ways.wildcraft.grovePlanted,Zümrüt filizler {days} gün boyunca bu toprağı koruyan Canlı bir Sığınak yükseltir.
+ways.wildcraft.hearthbloomUsed,Ocakçiçeği Deminin sıcaklığı yayılarak nefesi ve uzuvları dengeler.
+ways.wildcraft.wyrdPitchUsed,Reçine ve yaban zehri 90 saniye boyunca darbelerini kaplar.
+ways.wildcraft.lureReady,Yabanyürek Yemini yaban bir yaratığın yakınında tut ya da Avcı Yemi ile eşleştir.
+ways.wildcraft.forage.doneToday,Burada bugün kendiliğinden yetişen her şeyi zaten topladın.
+ways.wildcraft.forage.found,Çalılıklardan {count} yaban otu topluyorsun.
+ways.wildcraft.livingPoultice,Canlı Lapa
+ways.wildcraft.livingPoultice.desc,"25 sn içinde %35 Can yeniler, kanamayı ve tutulmayı giderir ya da bağlı bir yaratığı iyileştirir."
+ways.wildcraft.wildheartLure,Yabanyürek Yemi
+ways.wildcraft.wildheartLure.desc,Yaban yaratıkları çeker ve yatıştırır (bağ kurarken +15 Güven) ve Avcı Yemlerini güçlendirir.
+ways.wildcraft.sacredGroveSeed,Kutsal Koru Tohumu
+ways.wildcraft.sacredGroveSeed.desc,"Çatışma dışında haritada işaretli, dinlenmeyi koruyan Canlı bir Sığınak diker (-%75 pusu)."
+ways.wildcraft.hearthbloomSteep,Ocakçiçeği Demi
+ways.wildcraft.hearthbloomSteep.desc,Dayanıklılık yenilenmesini dengeleyen ve soğuk ile yorgunluğu hafifleten ısıtıcı dem.
+ways.wildcraft.wyrdPitchResin,Wyrd Zifti ve Zehir Reçinesi
+ways.wildcraft.wyrdPitchResin.desc,"Pençeleri 90 sn kaplar, silah zehirlerini uzatır (+%20) ve 1,5× özel Korucu oku ve tuzağı verir."
+ways.wildcraft.hud.meta,Yaban Otçuluğu
+ways.wildcraft.wyrdPitchActive,Wyrd Zifti etkin ({secs} sn)
+ways.wildcraft.poulticeActive,Canlı Lapa can yeniliyor ({secs} sn)
+ways.wildcraft.groveMapLabel,Kutsal Koru
+ways.wildcraft.family.leaf,Herhangi bir yaprak veya çiçek
+ways.wildcraft.family.berry,Herhangi bir böğürtlen veya meyve
+ways.wildcraft.family.root,"Herhangi bir kök, kabuk veya yosun"
+ways.wildcraft.family.rare,Herhangi bir yaban mantarı veya nadir ot
+ways.druid.notice.title,Yabanın Fısıltısı
+ways.druid.notice.activeBody,Oduncular ve Kynareth hacıları yakın yabanda bir huzursuzluktan söz ediyor: {event}. Toprağı iyileştirmek için yeşil rüzgârı izle.
+ways.druid.notice.ambientBody,Kynareth rahipleri bu eyaletin vahşi sınırlarında huzursuz hayvanlar ve çürümüş kökler bildiriyor. Doğanın çağrısına uymak için açık yabana yürü.
+ways.druid.nature.resolved,{site} yeniden dengeye kavuşuyor; yaban daha rahat nefes alıyor.
+ways.druid.nature.groveKeepers,Koru Bekçileri
+ways.druid.nature.blightCult,Çürüme Ekimcileri
+ways.druid.nature.blightedGrove.c1,1. [{f2}] güçlerini kov ve kirlenmiş sunağı arındır
+ways.druid.nature.blightedGrove.c2,2. Kökleri spriggan ayini veya Kutsal Koru Tohumu ile barışçıl biçimde arındır (İyileştirme / Değişim)
+ways.druid.nature.blightedGrove.c3,3. Koruyu kendi kaderine bırak
+ways.druid.nature.cagedBeast,Kafesteki Yaratık
+ways.druid.nature.poachers,Kaçak Avcılar
+ways.druid.nature.poacherCamp.c1,1. Tuzağı kır ve [{f2}] güçlerini kov (Yaban Bağı bonusu)
+ways.druid.nature.poacherCamp.c2,2. Büyük Ayı biçiminde ya da soğuk otoriteyle tuzakçıları sindir (Sokak Bilgisi)
+ways.druid.nature.poacherCamp.c3,3. Yaratığın özgürlüğünü satın al (150 altın)
+ways.druid.nature.poacherCamp.c4,4. Karışmadan yanından geç
+ways.druid.nature.wilds,Yaban
+ways.druid.nature.cursedAlpha,Azap Çeken Alfa
+ways.druid.nature.cursedBeast.c1,1. Yaratığı dikkatle yatıştır (arındırmak için %35 Can altında 5 sn ateşkes)
+ways.druid.nature.cursedBeast.c2,2. Laneti uzaktan dindir (İyileştirme / Değişim)
+ways.druid.nature.cursedBeast.c3,3. Yaratıktan uzak dur
+ways.druid.nature.loggers,Oduncu Ekibi
+ways.druid.nature.encroachment.c1,1. Köy ile koru arasında bir Denge Sınırı çiz (Görgü / Spriggan / Kutsal Koru Tohumu)
+ways.druid.nature.encroachment.c2,2. [{f2}] ekibini kutsal ormandan çıkar
+ways.druid.nature.encroachment.c3,3. Oduncular ile ormanı kendi kavgasıyla baş başa bırak
+ways.druid.nature.ceasefire,Azap çeken alfa sendeliyor — laneti arındırman için müttefikler 5 saniye duruyor!
+ways.druid.nature.blightedGrove.c4,2. Çürümüş özsuyu toplamak için [{f2}] tarafında yer al
+ways.druid.nature.poacherCamp.c2atk,2. Kürklerden pay karşılığında [{f2}] ekibinin avı tutmasına yardım et
+ways.druid.nature.cursedBeast.c4,2. Azap çeken yaratığı doğrudan avla ve postunu al
+ways.druid.nature.encroachment.c4,2. Köy için kereste kesmek üzere [{f2}] tarafında yer al

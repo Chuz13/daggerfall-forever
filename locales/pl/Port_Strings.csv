@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Wymieniasz znaki i ostrzeżenia z traktów i słysz
 ways.track.intelReplyTavern,"Porównujesz znaki i pogłoski ze stałymi bywalcami, zyskując bezpieczniejszy przejazd dziś."
 ways.track.intelReplyTraveler,"Porównujesz znaki traktowe z wędrowcem przy palenisku, wytyczając bezpieczniejsze ścieżki na jutro."
 ways.track.travelerIntelOpt,[Zapiski ze szlaku] Porównaj znaki traktowe i tropy
+ways.druid.form.wolf,Wilk leśny
+ways.druid.form.bear,Wielki niedźwiedź
+ways.druid.form.bat,Olbrzymi nietoperz
+ways.druid.form.spriggan,Ciernisty spriggan
+ways.druid.shift.enter,Twoje kości ulegają dziczy — przybierasz postać: {form}.
+ways.druid.shift.revert,Dzika postać opada i znów stoisz w śmiertelnym ciele.
+ways.druid.shift.lockedRank,"Ścieżka Druida nie sięga jeszcze dość głęboko, by przybrać postać: {form}."
+ways.druid.shift.lockedLycan,"Krew Hircyna ma władzę — żadna druidyczna forma nie odpowie, dopóki rządzi tobą bestia."
+ways.druid.shift.lockedOnline,"Dzikich postaci nie można tkać, idąc ramię w ramię z innymi wędrowcami."
+ways.druid.shift.lockedDisabled,Druidyczna przemiana jest obecnie wyciszona w ustawieniach.
+ways.druid.shift.noCast,Tylko Ciernisty spriggan może rzucać zaklęcia w dzikiej postaci.
+ways.druid.shift.noSpyglass,Oczy bestii nie potrafią patrzeć przez lunetę.
+ways.druid.bat.featherGrace,Podmuch leśnego wiatru łagodzi twoje opadanie.
+ways.druid.bat.winded,Twoje skrzydła słabną i tracą nośność — poszukaj oparcia!
+ways.druid.bat.warded,Tajemna bariera przyciska twoje skrzydła ku ziemi.
+ways.druid.ability.howl.name,Zew watahy
+ways.druid.ability.howl.cast,"Twój wycie niesie się przez ostępy, budząc pobratymców i wyczuwając {count} żywych istot."
+ways.druid.ability.roar.name,Ryk niedźwiedzia
+ways.druid.ability.roar.cast,Gromki ryk wstrząsa ziemią przed tobą.
+ways.druid.ability.sonar.name,Echolokacja
+ways.druid.ability.sonar.cast,Ostry krzyk odbija się echem od {count} sylwetek w mroku.
+ways.druid.ability.cooldown,"{ability} wymaga jeszcze {secs} s, nim znów będzie gotowe."
+ways.druid.ability.needForm,"Przybierz dziką postać, zanim wezwiesz jej głos."
+ways.druid.commune.name,Komunia z ziemią
+ways.druid.commune.start,"Klękasz i wsłuchujesz się w korzenie, wiatr i kamień..."
+ways.druid.commune.combat,"Nie możesz łączyć się z ziemią, gdy ostrza są dobywane."
+ways.druid.commune.cooldown,Ziemia przemówiła niedawno — zaczekaj przed kolejną komunią.
+ways.druid.commune.result,Ziemia odpowiada: {summary}
+ways.druid.weather.name,Harmonia pogody
+ways.druid.weather.cast,Zanosisz cichą modlitwę do Kynareth; niebo zaczyna łagodnieć.
+ways.druid.weather.cooldown,Niebiosa można prosić tylko raz dziennie.
+ways.druid.weather.lockedRank,Harmonia pogody otwiera się na randze Piastuna Wyrdu.
+ways.druid.town.warn,"Mieszczanie cofają się przed twoją dziką postacią — wróć do ludzkiej formy, nim wkroczy straż."
+ways.druid.town.guard,"Straż miejska rusza, by przepędzić dziką bestię z ulic!"
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Łaska wiatru
+ways.druid.hud.tideSkin,Skóra przypływu
+ways.druid.lich.taintConsecrate,Skaza nieumarłych odpycha żywy gaj; ukryj swoją naturę lub najpierw oczyść skazę.
+ways.wildbond.defaultName,Dziki towarzysz
+ways.wildbond.stance.wait,Zostań
+ways.wildbond.stance.defensive,Strzeż
+ways.wildbond.stance.aggressive,Poluj
+ways.wildbond.stance.follow,Przy nodze
+ways.wildbond.trust.kin,Pokrewny
+ways.wildbond.trust.loyal,Wierny
+ways.wildbond.trust.wary,Spokojny
+ways.wildbond.trust.skittish,Płochliwy
+ways.wildbond.needWay,"Złóż przysięgę Ścieżki Druida lub Ścieżki Łowcy, aby nawiązać Dziką Więź."
+ways.wildbond.notBeast,Tylko dzikie bestie ostępów mogą odpowiedzieć na Dziką Więź.
+ways.wildbond.needSprigganRank,Tylko Strażnik Rdzenia Ścieżki Druida może związać się ze sprigganem.
+ways.wildbond.capFull,Twoja Dzika Więź jest już pełna ({cur}/{max}).
+ways.wildbond.tooFierce,"Ta bestia jest wciąż zbyt dzika, by usłuchać twego wezwania."
+ways.wildbond.needCalmOrLure,"Uspokój bestię lub podaj Wabik Dzikiego Serca, nim zawrzesz więź."
+ways.wildbond.bonded,{name} odpowiada na twój zew i kroczy u twego boku.
+ways.wildbond.packFull,{name} nie może unieść więcej niż {max} przedmiotów.
+ways.wildbond.epithetEarned,Głębokie zaufanie rozkwita — twój towarzysz zwie się odtąd {name}.
+ways.wildbond.petted,{name} ciepło wtula się w twoją dłoń.
+ways.wildbond.needPoultice,"Nie masz Żywego Okładu, by opatrzyć towarzysza."
+ways.wildbond.fed,{name} przyjmuje Żywy Okład — siły i zaufanie wracają.
+ways.wildbond.epithetLocked,"Zbuduj głębsze zaufanie z {name}, nim wybierzesz przydomek."
+ways.wildbond.renamed,Twój towarzysz nosi teraz miano {name}.
+ways.wildbond.whistle.name,Gwizdek bestii
+ways.wildbond.whistle.none,"Twój gwizd niesie się w dzicz, lecz żaden związany zwierz nie odpowiada."
+ways.wildbond.whistle.called,Ostry gwizd przywołuje twoich dzikich towarzyszy z powrotem do nogi.
+ways.wildbond.rescuedItems,Dzika Więź ucichła: {count} przedmiot(ów) wróciło do twego plecaka.
+ways.wildbond.tameTitle,Dzika Więź: {name}
+ways.wildbond.tamePrompt,Stworzenie przygląda ci się spokojnie. Nawiązać Dziką Więź?
+ways.wildbond.opt.bond,Zwiąż jako dzikiego towarzysza
+ways.wildbond.statusLine,PŻ: {hp}/{maxHp}  ·  Zaufanie: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Pogłaszcz i pochwal
+ways.wildbond.opt.feed,Opatrz Żywym Okładem
+ways.wildbond.opt.pack,Otwórz juki ({cur}/{max})
+ways.wildbond.opt.stance,Zmień postawę ({stance})
+ways.wildbond.stanceSet,Postawa {name}: {stance}.
+ways.wildbond.opt.epithet,Wybierz przydomek
+ways.wildbond.opt.dismiss,Wypuść do dziczy
+ways.wildbond.dismissedItems,{name} wraca do dziczy. {count} przedmiot(ów) wróciło do twego plecaka.
+ways.wildbond.dismissed,{name} odchodzi w dzicz w pokoju.
+ways.wildbond.recovered,{name} doszedł do siebie i znów biegnie u twego boku.
+ways.wildbond.townWait,{name} czeka cierpliwie poza murami miasta.
+ways.wildbond.knockedOut,"{name} wycofuje się, by wylizać rany, i wróci, gdy nabierze sił."
+ways.wildbond.levelUp,{name} staje się groźniejszy (poz. {lvl})!
+ways.wildbond.roster.head,Towarzysze Dzikiej Więzi ({used} z {cap})
+ways.wildbond.roster.trust,Zaufanie {n}% ({tier})
+ways.wildbond.epithet.1,Cieniofutry
+ways.wildbond.epithet.2,Cierniokieł
+ways.wildbond.epithet.3,Wiatrobieg
+ways.wildbond.epithet.4,Strażnik Gaju
+ways.wildbond.epithet.5,Popielnokieł
+ways.wildbond.epithet.6,Księżycotrop
+ways.wildcraft.disabled,Druidzkie zielarstwo polowe jest obecnie wyłączone.
+ways.wildcraft.needRank,"Pogłęb Ścieżkę Druida, aby przygotować: {name}."
+ways.wildcraft.needHerbs,"Zbierz więcej ziół ({family}), aby przygotować: {name}."
+ways.wildcraft.crafted,Przygotowano: {count}× {name}.
+ways.wildcraft.grove.combat,"Nie możesz zasadzić Świętego Gaju, gdy ostrza są dobywane."
+ways.wildcraft.grove.wildOnly,Nasienie Świętego Gaju może zakorzenić się tylko w otwartej dzikiej ziemi.
+ways.wildcraft.grove.water,Nasienie nie może zapuścić korzeni na wodzie.
+ways.wildcraft.grove.occupied,Ciosany kamień i posterunki duszą tu glebę; znajdź nietknięty dziki grunt.
+ways.wildcraft.poulticeUsed,Żywy Okład zasklepia rany i koi trudy podróży.
+ways.wildcraft.grovePlanted,"Szmaragdowe pędy tworzą Żywe Sanktuarium, osłaniając to miejsce na {days} dni."
+ways.wildcraft.hearthbloomUsed,"Ciepło Naparu Ogniska rozlewa się po ciele, kojąc oddech i członki."
+ways.wildcraft.wyrdPitchUsed,Żywica i dziki jad powlekają twoje ciosy na 90 sekund.
+ways.wildcraft.lureReady,Trzymaj Wabik Dzikiego Serca blisko bestii lub połącz go z Wabikiem Łowcy.
+ways.wildcraft.forage.doneToday,"Zebrałeś już wszystko, co rosło tu dzisiaj dziko."
+ways.wildcraft.forage.found,Zbierasz {count} dzikich ziół z poszycia.
+ways.wildcraft.livingPoultice,Żywy Okład
+ways.wildcraft.livingPoultice.desc,"Przywraca 35% zdrowia w 25 s, usuwa krwawienie i zesztywnienie lub leczy związanego zwierza."
+ways.wildcraft.wildheartLure,Wabik Dzikiego Serca
+ways.wildcraft.wildheartLure.desc,Wabi i uspokaja dzikie bestie (+15 zaufania przy więzi) oraz wzmacnia Wabiki Łowcy.
+ways.wildcraft.sacredGroveSeed,Nasienie Świętego Gaju
+ways.wildcraft.sacredGroveSeed.desc,"Poza walką tworzy Żywe Sanktuarium widoczne na mapie, osłaniające odpoczynek (-75% zasadzek)."
+ways.wildcraft.hearthbloomSteep,Napar Ogniskowego Kwiatu
+ways.wildcraft.hearthbloomSteep.desc,Rozgrzewający napar stabilizujący regenerację kondycji i kojący chłód oraz zmęczenie.
+ways.wildcraft.wyrdPitchResin,Żywica Wyrdu i Jadosok
+ways.wildcraft.wyrdPitchResin.desc,"Powleka pazury na 90 s, wydłuża trucizny na broni (+20%) i daje 1.5× specjalnych strzał oraz sideł Łowcy."
+ways.wildcraft.hud.meta,Zielarstwo
+ways.wildcraft.wyrdPitchActive,Żywica Wyrdu aktywna ({secs} s)
+ways.wildcraft.poulticeActive,Żywy Okład odnawia zdrowie ({secs} s)
+ways.wildcraft.groveMapLabel,Święty Gaj
+ways.wildcraft.family.leaf,Dowolny liść lub kwiat
+ways.wildcraft.family.berry,Dowolna jagoda lub owoc
+ways.wildcraft.family.root,"Dowolny korzeń, kora lub mech"
+ways.wildcraft.family.rare,Dowolny dziki grzyb lub rzadkie zioło
+ways.druid.notice.title,Szept Dziczy
+ways.druid.notice.activeBody,"Drwale i pielgrzymi Kynareth wspominają o niepokoju w pobliskiej głuszy: {event}. Podążaj za zielonym wiatrem, by uleczyć ziemię."
+ways.druid.notice.ambientBody,Kapłani Kynareth zauważają niespokojne bestie i skażone korzenie na dzikich rubieżach tej prowincji. Wyjdź w ostępy na zew natury.
+ways.druid.nature.resolved,Równowaga wraca do {site}; dzicz oddycha swobodniej.
+ways.druid.nature.groveKeepers,Strażnicy Gaju
+ways.druid.nature.blightCult,Siewcy Zarazy
+ways.druid.nature.blightedGrove.c1,1. Przepędź [{f2}] i oczyść plugawy ołtarz
+ways.druid.nature.blightedGrove.c2,2. Oczyść korzenie pokojowo obrzędem spriggana lub Nasieniem Świętego Gaju (Przywracanie / Przemiana)
+ways.druid.nature.blightedGrove.c3,3. Pozostaw zagajnik jego losowi
+ways.druid.nature.cagedBeast,Uwięziona bestia
+ways.druid.nature.poachers,Kłusownicy
+ways.druid.nature.poacherCamp.c1,1. Zerwij sidła i przepędź [{f2}] (premia Dzikiej Więzi)
+ways.druid.nature.poacherCamp.c2,2. Zastrasz kłusowników w postaci Wielkiego niedźwiedzia lub zimną powagą (Cwaniactwo)
+ways.druid.nature.poacherCamp.c3,3. Wykup wolność bestii (150 złota)
+ways.druid.nature.poacherCamp.c4,4. Przejdź obok bez mieszania się
+ways.druid.nature.wilds,Dzicz
+ways.druid.nature.cursedAlpha,Udręczony samiec alfa
+ways.druid.nature.cursedBeast.c1,1. Ostrożnie poskrom bestię (5 s rozejmu poniżej 35% PŻ na oczyszczenie)
+ways.druid.nature.cursedBeast.c2,2. Ukoj klątwę z dystansu (Przywracanie / Przemiana)
+ways.druid.nature.cursedBeast.c3,3. Omiń bestię szerokim łukiem
+ways.druid.nature.loggers,Rębacze
+ways.druid.nature.encroachment.c1,1. Wyznacz Granicę Równowagi między wioską a gajem (Etykieta / Spriggan / Nasienie Świętego Gaju)
+ways.druid.nature.encroachment.c2,2. Wypędź [{f2}] ze świętego lasu
+ways.druid.nature.encroachment.c3,3. Pozostaw drwali i las własnemu sporowi
+ways.druid.nature.ceasefire,"Udręczony alfa słabnie — sojusznicy wstrzymują ciosy na 5 sekund, byś mógł zdjąć klątwę!"
+ways.druid.nature.blightedGrove.c4,"2. Stanąć po stronie [{f2}], by zebrać skażoną żywicę"
+ways.druid.nature.poacherCamp.c2atk,2. Pomóc [{f2}] zabezpieczyć zdobycz za udział w skórach
+ways.druid.nature.cursedBeast.c4,2. Upolować udręczoną bestię i zabrać jej futro
+ways.druid.nature.encroachment.c4,"2. Stanąć po stronie [{f2}], by wyciąć drewno dla wioski"

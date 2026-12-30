@@ -15,6 +15,8 @@ const DFF_TESTS = [
   'test/systems/ways_w1.test.js',
   'test/systems/ways_w2_archery.test.js',
   'test/systems/ways_w2_tracking.test.js',
+  'test/systems/ways_w3_druid_forms.test.js',
+  'test/systems/ways_w3_wildbond_world.test.js',
   'test/systems/miniDungeons_clearing.test.js',
   'test/systems/miniDungeons_entrances.test.js',
   'test/world/worldOfDaggerfall/wod_expanded.test.js',

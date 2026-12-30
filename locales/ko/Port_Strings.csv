@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,길표식과 경고를 주고받으며 {place} 근�
 ways.track.intelReplyTavern,단골들과 길표식과 소문을 견주어 오늘 더 안전한 행로를 확보합니다.
 ways.track.intelReplyTraveler,화덕 가의 여행객과 도로 표식을 비교해 내일 더 안전한 길을 그려 냅니다.
 ways.track.travelerIntelOpt,[추적 기록] 도로 표식과 흔적 비교
+ways.druid.form.wolf,숲 늑대
+ways.druid.form.bear,큰 곰
+ways.druid.form.bat,거대 박쥐
+ways.druid.form.spriggan,가시 스프리건
+ways.druid.shift.enter,뼈가 야생에 순응하며 당신은 {form}의 형상을 취합니다.
+ways.druid.shift.revert,야생의 형상이 물러나고 다시 필멸의 모습으로 돌아옵니다.
+ways.druid.shift.lockedRank,드루이드의 길이 아직 충분히 깊지 않아 {form}의 형상을 취할 수 없습니다.
+ways.druid.shift.lockedLycan,허씬의 피가 지배하고 있습니다. 야수가 당신을 다스리는 동안 드루이드 형상은 응답하지 않습니다.
+ways.druid.shift.lockedOnline,다른 여행자와 나란히 걸을 때는 야생 형상을 엮을 수 없습니다.
+ways.druid.shift.lockedDisabled,드루이드 변신이 현재 설정에서 비활성화되어 있습니다.
+ways.druid.shift.noCast,야생 형상에서 주문을 엮을 수 있는 것은 가시 스프리건뿐입니다.
+ways.druid.shift.noSpyglass,짐승의 눈으로는 망원경을 들여다볼 수 없습니다.
+ways.druid.bat.featherGrace,숲바람의 기류가 하강을 부드럽게 받아 줍니다.
+ways.druid.bat.winded,날개가 지쳐 양력을 잃었습니다 — 내려앉을 곳을 찾으세요!
+ways.druid.bat.warded,비전의 결계가 당신의 날개를 아래로 짓누릅니다.
+ways.druid.ability.howl.name,무리의 울부짖음
+ways.druid.ability.howl.cast,울부짖음이 황야를 가로질러 동족에게 답하고 살아 있는 존재 {count}의 냄새를 맡습니다.
+ways.druid.ability.roar.name,곰의 포효
+ways.druid.ability.roar.cast,우레 같은 포효가 앞쪽 대지를 뒤흔듭니다.
+ways.druid.ability.sonar.name,반향 정위
+ways.druid.ability.sonar.cast,날카로운 외침이 어둠 속 {count}개의 형상에서 메아리쳐 돌아옵니다.
+ways.druid.ability.cooldown,{ability}은(는) 다시 부르기까지 {secs}초가 필요합니다.
+ways.druid.ability.needForm,목소리를 부르기 전에 먼저 야생 형상을 취하세요.
+ways.druid.commune.name,대지와의 교감
+ways.druid.commune.start,무릎을 꿇고 뿌리와 바람과 돌의 소리에 귀를 기울입니다...
+ways.druid.commune.combat,칼날을 뽑은 상태에서는 대지와 교감할 수 없습니다.
+ways.druid.commune.cooldown,대지가 최근에 응답했습니다. 다시 교감하기 전에 잠시 기다리세요.
+ways.druid.commune.result,대지가 답합니다: {summary}
+ways.druid.weather.name,날씨의 조화
+ways.druid.weather.cast,키나레스께 고요한 기도를 올리자 하늘이 누그러지기 시작합니다.
+ways.druid.weather.cooldown,하늘에는 하루에 한 번만 간구할 수 있습니다.
+ways.druid.weather.lockedRank,날씨의 조화는 위어드 돌보미 단계에서 열립니다.
+ways.druid.town.warn,마을 사람들이 야생 형상에 뒷걸음질합니다 — 경비병이 개입하기 전에 본래 모습으로 돌아가세요.
+ways.druid.town.guard,도시 경비대가 야생 짐승을 거리에서 몰아내려 움직입니다!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,바람의 은총
+ways.druid.hud.tideSkin,조수의 피부
+ways.druid.lich.taintConsecrate,언데드의 오염이 살아 있는 숲을 밀어냅니다. 본성을 가리거나 먼저 오염을 정화하세요.
+ways.wildbond.defaultName,야생 동료
+ways.wildbond.stance.wait,대기
+ways.wildbond.stance.defensive,경계
+ways.wildbond.stance.aggressive,사냥
+ways.wildbond.stance.follow,따르기
+ways.wildbond.trust.kin,혈연
+ways.wildbond.trust.loyal,충성
+ways.wildbond.trust.wary,차분
+ways.wildbond.trust.skittish,겁많음
+ways.wildbond.needWay,야생의 결속을 맺으려면 드루이드의 길 또는 레인저의 길에 맹세하세요.
+ways.wildbond.notBeast,야생의 길들지 않은 짐승만이 야생의 결속에 응답할 수 있습니다.
+ways.wildbond.needSprigganRank,드루이드의 길의 심재 수호자만이 스프리건과 결속할 수 있습니다.
+ways.wildbond.capFull,야생의 결속이 이미 가득 찼습니다 ({cur}/{max}).
+ways.wildbond.tooFierce,이 짐승은 아직 너무 사나워 부름에 응하지 않습니다.
+ways.wildbond.needCalmOrLure,결속을 맺기 전에 짐승을 진정시키거나 야심의 미끼를 건네세요.
+ways.wildbond.bonded,{name}이(가) 부름에 응답해 당신 곁을 걷습니다.
+ways.wildbond.packFull,{name}은(는) 물품을 {max}개 넘게 지닐 수 없습니다.
+ways.wildbond.epithetEarned,깊은 신뢰가 피어납니다 — 이제 동료는 {name}(으)로 불립니다.
+ways.wildbond.petted,{name}이(가) 따뜻하게 당신 손에 기댑니다.
+ways.wildbond.needPoultice,동료를 돌볼 살아 있는 습포가 없습니다.
+ways.wildbond.fed,{name}이(가) 살아 있는 습포를 받아 체력과 신뢰가 회복되었습니다.
+ways.wildbond.epithetLocked,별칭을 고르기 전에 {name}과(와) 더 깊은 신뢰를 쌓으세요.
+ways.wildbond.renamed,이제 동료는 {name}(으)로 불립니다.
+ways.wildbond.whistle.name,짐승 호루라기
+ways.wildbond.whistle.none,휘파람이 황야로 퍼졌지만 결속된 짐승이 응답하지 않습니다.
+ways.wildbond.whistle.called,날카로운 휘파람이 야생 동료들을 다시 곁으로 불러 모읍니다.
+ways.wildbond.rescuedItems,야생의 결속이 잦아들었습니다: 지니고 있던 물품 {count}개가 배낭으로 돌아왔습니다.
+ways.wildbond.tameTitle,야생의 결속: {name}
+ways.wildbond.tamePrompt,생물이 차분히 당신을 바라봅니다. 야생의 결속을 맺을까요?
+ways.wildbond.opt.bond,야생 동료로 결속
+ways.wildbond.statusLine,체력: {hp}/{maxHp}  ·  신뢰: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,쓰다듬고 칭찬하기
+ways.wildbond.opt.feed,살아 있는 습포로 돌보기
+ways.wildbond.opt.pack,짐꾸러미 열기 ({cur}/{max})
+ways.wildbond.opt.stance,태세 전환 ({stance})
+ways.wildbond.stanceSet,{name} 태세: {stance}.
+ways.wildbond.opt.epithet,별칭 고르기
+ways.wildbond.opt.dismiss,야생으로 돌려보내기
+ways.wildbond.dismissedItems,{name}이(가) 야생으로 돌아갑니다. 물품 {count}개가 배낭으로 돌아왔습니다.
+ways.wildbond.dismissed,{name}이(가) 평온히 야생으로 돌아갑니다.
+ways.wildbond.recovered,{name}이(가) 회복하여 다시 당신 곁으로 달려옵니다.
+ways.wildbond.townWait,{name}이(가) 성벽 밖에서 묵묵히 기다립니다.
+ways.wildbond.knockedOut,{name}이(가) 상처를 돌보러 물러났으며 회복되면 돌아옵니다.
+ways.wildbond.levelUp,{name}이(가) 한층 사나워집니다 (Lv.{lvl})!
+ways.wildbond.roster.head,야생의 결속 동료 ({used} / {cap})
+ways.wildbond.roster.trust,신뢰 {n}% ({tier})
+ways.wildbond.epithet.1,그림자털
+ways.wildbond.epithet.2,가시턱
+ways.wildbond.epithet.3,바람질주
+ways.wildbond.epithet.4,숲지기
+ways.wildbond.epithet.5,잿빛송곳니
+ways.wildbond.epithet.6,달추적자
+ways.wildcraft.disabled,드루이드 야생 약초술이 현재 비활성화되어 있습니다.
+ways.wildcraft.needRank,{name}을(를) 준비하려면 드루이드의 길을 더 깊게 닦으세요.
+ways.wildcraft.needHerbs,{name}을(를) 준비하려면 약초({family})를 더 모으세요.
+ways.wildcraft.crafted,{name} {count}개를 준비했습니다.
+ways.wildcraft.grove.combat,칼날을 뽑은 상태에서는 신성한 숲을 심을 수 없습니다.
+ways.wildcraft.grove.wildOnly,신성한 숲의 씨앗은 탁 트인 야생 토양에서만 뿌리를 내립니다.
+ways.wildcraft.grove.water,씨앗은 물 위에서 뿌리를 내릴 수 없습니다.
+ways.wildcraft.grove.occupied,다듬은 돌과 초소가 이곳 흙을 짓누르고 있습니다. 손대지 않은 야생 땅을 찾으세요.
+ways.wildcraft.poulticeUsed,살아 있는 습포가 상처를 아물게 하고 여독을 풀어 줍니다.
+ways.wildcraft.grovePlanted,비취빛 새싹이 살아 있는 성소를 일으켜 {days}일 동안 이 땅을 보호합니다.
+ways.wildcraft.hearthbloomUsed,화롯불꽃 달임차의 온기가 퍼져 호흡과 사지를 안정시킵니다.
+ways.wildcraft.wyrdPitchUsed,수지와 야생 독이 90초 동안 당신의 타격을 감쌉니다.
+ways.wildcraft.lureReady,야심의 미끼를 야생 짐승 가까이에서 쓰거나 사냥꾼의 미끼와 함께 사용하세요.
+ways.wildcraft.forage.doneToday,오늘 이곳에서 자연 자란 풀은 이미 모두 채집했습니다.
+ways.wildcraft.forage.found,덤불에서 야생 약초 {count}개를 채집했습니다.
+ways.wildcraft.livingPoultice,살아 있는 습포
+ways.wildcraft.livingPoultice.desc,25초에 걸쳐 체력을 35% 회복하고 출혈과 경직을 없애거나 결속된 짐승을 치유합니다.
+ways.wildcraft.wildheartLure,야심의 미끼
+ways.wildcraft.wildheartLure.desc,야생 짐승을 끌어들이고 진정시키며(결속 시 신뢰 +15) 사냥꾼의 미끼를 강화합니다.
+ways.wildcraft.sacredGroveSeed,신성한 숲의 씨앗
+ways.wildcraft.sacredGroveSeed.desc,비전투 시 지도에 표시되는 살아 있는 성소를 심어 휴식을 보호합니다(기습 -75%).
+ways.wildcraft.hearthbloomSteep,화롯불꽃 달임차
+ways.wildcraft.hearthbloomSteep.desc,지구력 회복을 안정시키고 추위와 피로를 덜어 주는 따뜻한 달임차입니다.
+ways.wildcraft.wyrdPitchResin,위어드 송진과 독수지
+ways.wildcraft.wyrdPitchResin.desc,"90초 동안 발톱을 코팅하고 무기 독 지속시간을 늘리며(+20%), 레인저 특수 화살과 덫 생산량을 1.5배로 높입니다."
+ways.wildcraft.hud.meta,야생 약초술
+ways.wildcraft.wyrdPitchActive,위어드 송진 활성 ({secs}초)
+ways.wildcraft.poulticeActive,살아 있는 습포 회복 중 ({secs}초)
+ways.wildcraft.groveMapLabel,신성한 숲
+ways.wildcraft.family.leaf,아무 잎이나 꽃
+ways.wildcraft.family.berry,아무 열매나 과실
+ways.wildcraft.family.root,"아무 뿌리, 나무껍질 또는 이끼"
+ways.wildcraft.family.rare,아무 야생 버섯 또는 희귀 약초
+ways.druid.notice.title,야생의 속삭임
+ways.druid.notice.activeBody,나무꾼들과 키나레스 순례자들이 인근 야생의 이상 징후를 전합니다: {event}. 푸른 바람을 따라 대지를 치유하세요.
+ways.druid.notice.ambientBody,키나레스 사제들은 이 지방의 거친 변두리에서 불안한 짐승들과 썩어 가는 뿌리를 목격하고 있습니다. 자연의 부름에 따라 야생으로 걸음을 옮기세요.
+ways.druid.nature.resolved,{site}에 균형이 돌아옵니다. 야생이 한결 편안히 숨 쉽니다.
+ways.druid.nature.groveKeepers,숲의 수호자
+ways.druid.nature.blightCult,역병 파종자
+ways.druid.nature.blightedGrove.c1,1. [{f2}]을(를) 몰아내고 오염된 제단을 정화한다
+ways.druid.nature.blightedGrove.c2,2. 스프리건 의식이나 신성한 숲의 씨앗으로 평화롭게 뿌리를 정화한다 (회복 / 변화)
+ways.druid.nature.blightedGrove.c3,3. 숲을 운명에 맡긴다
+ways.druid.nature.cagedBeast,우리에 갇힌 짐승
+ways.druid.nature.poachers,밀렵꾼
+ways.druid.nature.poacherCamp.c1,1. 올무를 부수고 [{f2}]을(를) 쫓아낸다 (야생의 결속 보너스)
+ways.druid.nature.poacherCamp.c2,2. 큰 곰의 형상이나 냉철한 위엄으로 밀렵꾼을 위협한다 (거리 지혜)
+ways.druid.nature.poacherCamp.c3,3. 짐승의 자유를 사들인다 (150골드)
+ways.druid.nature.poacherCamp.c4,4. 간섭하지 않고 지나친다
+ways.druid.nature.wilds,야생
+ways.druid.nature.cursedAlpha,고통받는 우두머리
+ways.druid.nature.cursedBeast.c1,1. 짐승을 신중히 제압한다 (정화를 위해 체력 35% 미만 시 5초 휴전)
+ways.druid.nature.cursedBeast.c2,2. 멀리서 저주를 달랜다 (회복 / 변화)
+ways.druid.nature.cursedBeast.c3,3. 짐승을 크게 돌아 피해 간다
+ways.druid.nature.loggers,벌목단
+ways.druid.nature.encroachment.c1,1. 마을과 숲 사이에 균형의 경계를 세운다 (예절 / 스프리건 / 신성한 숲의 씨앗)
+ways.druid.nature.encroachment.c2,2. [{f2}]을(를) 신성한 숲 밖으로 몰아낸다
+ways.druid.nature.encroachment.c3,3. 나무꾼과 숲이 스스로 다툼을 해결하도록 둔다
+ways.druid.nature.ceasefire,고통받는 우두머리가 비틀거립니다 — 저주를 정화할 수 있도록 동료들이 5초 동안 공격을 멈춥니다!
+ways.druid.nature.blightedGrove.c4,2. 오염된 수액을 채취하려 [{f2}] 편에 선다
+ways.druid.nature.poacherCamp.c2atk,2. 가죽 몫을 대가로 [{f2}]의 사냥감 확보를 돕는다
+ways.druid.nature.cursedBeast.c4,2. 고통받는 짐승을 곧바로 사냥해 가죽을 챙긴다
+ways.druid.nature.encroachment.c4,2. 마을 목재를 베어 내기 위해 [{f2}] 편에 선다

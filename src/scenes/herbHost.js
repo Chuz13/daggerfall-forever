@@ -46,6 +46,8 @@ import { liveStat } from '../systems/statMods.js';
 import { getPref } from '../systems/uiPrefs.js';
 import { WORLD_MAP_TILE_DIM } from '../world/terrain/terrainTiles.js';
 import { noteAct } from '../systems/questlines/qlActs.js'; // QL11: the features' acts, heard by the running quests
+import { isWayActive, wayRank } from '../systems/ways/waysCore.js';
+import { druidHerbalismOn, gentleHarvestBonus } from '../systems/ways/druidWildcraft.js';
 
 /** The item flats' archive - every plant's world picture is in it (its template's worldTextureRecord). */
 export const HERB_FLAT_ARCHIVE = 254;
@@ -187,8 +189,61 @@ export const SICKLE_HAND = Object.freeze({ group: 'Weapons', templateIndex: 114,
 
 /** AUDIT GATHER F7 (Professions-Arc 5.3, section 55): rain wets the herbs - rain or thunder falling on the player (WET-FALL's
  *  one truth, systems/weather/weatherSim.js fallingWeather: the street's word, never the sim's over a dry spell) narrows the
- *  steady hand's window (HERB_ACT.wet). */
+ *  steady hand's window (HERB_ACT.wet). WAYS-W3: Druid Gentle Harvest (Rank II+) negates rain wetness. */
 export const herbsWet = (weather = fallingWeather().word) => weather === 'rain' || weather === 'thunder';
+
+/** WAYS-W3: True when Druid Gentle Harvest (Rank II+, feat:dff-way-druid-herbalism) is active. */
+export const isDruidGentleHarvestActive = () =>
+  druidHerbalismOn() && isWayActive('druid') && wayRank('druid') >= 2;
+
+/** WAYS-W3: Applies Gentle Harvest (+1 bonus herb + alchemyStore.discoverEffect) on herb pickup. */
+export function applyDruidGentleHarvest(entity, herbTemplateIndex) {
+  return gentleHarvestBonus(entity, herbTemplateIndex);
+}
+
+/**
+ * WAYS-W3: Botanical Sight (`_druidSensePool`, 25..35m reach, 250ms throttle) for active Druids.
+ * Scans loaded herb patches and emits up to 6 pooled compass marks without per-frame allocations.
+ */
+export function createBotanicalSightSampler() {
+  let _lastMs = -Infinity;
+  /** @type {Array<{ profession: string, at: [number, number, number], d: number, reach: number }>} */
+  const _out = [];
+  const _pool = Array.from({ length: 6 }, () => ({ profession: 'way_druid', at: /** @type {[number, number, number]} */ ([0, 0, 0]), d: 0, reach: 25 }));
+
+  return function sampleBotanicalSight(patches, feet, { nowMs = Date.now(), force = false } = {}) {
+    if (!druidHerbalismOn() || !isWayActive('druid') || !feet || feet.length < 3) {
+      _out.length = 0;
+      return _out;
+    }
+    if (!force && nowMs - _lastMs < 250) return _out;
+    _lastMs = nowMs;
+    const rank = wayRank('druid');
+    const reach = rank >= 3 ? 35 : 25;
+    /** @type {Array<{ x: number, y: number, z: number, d: number }>} */
+    const near = [];
+    for (const p of patches ?? []) {
+      const pt = p?.world ?? p?.at ?? p?.local;
+      if (!pt || pt.length < 3 || !Number.isFinite(pt[0]) || !Number.isFinite(pt[2])) continue;
+      const d = Math.hypot(pt[0] - feet[0], pt[2] - feet[2]);
+      if (d <= reach) near.push({ x: pt[0], y: Number.isFinite(pt[1]) ? pt[1] : 0, z: pt[2], d });
+    }
+    near.sort((a, b) => a.d - b.d);
+    const n = Math.min(6, near.length);
+    _out.length = n;
+    for (let i = 0; i < n; i++) {
+      const slot = _pool[i];
+      slot.profession = 'way_druid';
+      slot.at[0] = near[i].x;
+      slot.at[1] = near[i].y;
+      slot.at[2] = near[i].z;
+      slot.d = near[i].d;
+      slot.reach = reach;
+      _out[i] = slot;
+    }
+    return _out;
+  };
+}
 
 /**
  * HERBALISM'S KIND in the gathering host (scenes/gatherHost.js): its patches, their pictures, the plan, the act.
@@ -279,7 +334,7 @@ export function herbKind({ book }) {
           botanist: book.track('herbalism').specs?.[50] === 'botanist',
           master: r >= PROF_RANK_MAX,
           gentle: getPref('gentleActs') === true,
-          wet: herbsWet(),
+          wet: herbsWet() && !isDruidGentleHarvestActive(),
         }),
         // STEADY-SAID (AUDIT 2026-10-01 part four): the steady hand's key, which E's start must hold to the end - the meter
         // said "hold still" and nothing of the key, and a tap of E ended the act with nothing taken (the Sickle's Use
@@ -298,9 +353,12 @@ export function herbKind({ book }) {
     cleanNote: (a) => (a.harvest === 'food' ? ' (every find)' : ' (unbruised)'),
     /** QL11: a harvest the service answered - its herbs or the Basket's food, in the Stores or the bag (the host's one
      *  answer to it: the act's own, or a kept one's through the pump). */
-    answered() {
+    answered(/** @type {any} */ entity = null, /** @type {any} */ patch = null) {
       noteAct('herb-gathered');
-    }, // QL11: a plant gathered
+      if (entity && patch && typeof patch === 'object' && Number.isInteger(patch.herb)) {
+        applyDruidGentleHarvest(entity, patch.herb);
+      }
+    }, // QL11: a plant gathered (+ WAYS-W3 Gentle Harvest effect discovery)
     title: () => 'Herbalist',
   };
 }

@@ -102,6 +102,14 @@ let _rideStep = null;
 export function registerRideStep(fn) { _rideStep = typeof fn === 'function' ? fn : null; }
 const _flySinks = new Map();
 export function registerFlySink(name, fn) { if (typeof fn === 'function') _flySinks.set(name, fn); else _flySinks.delete(name); }
+const _swimSpeedMods = new Map();
+/** WAYS-W3: Cycle-free swim speed multiplier hook (e.g. Druid Tide-Skin +60%). */
+export function registerSwimSpeedMod(name, fn) { if (typeof fn === 'function') _swimSpeedMods.set(name, fn); else _swimSpeedMods.delete(name); }
+export function swimSpeedModMult() {
+  let m = 1;
+  for (const fn of _swimSpeedMods.values()) { try { const v = Number(fn()); if (Number.isFinite(v) && v > 0) m *= v; } catch { /* ignore */ } }
+  return m;
+}
 /** The levitating ladder's sink now - the sum of every sink's positive number (one that throws is none). */
 export function flySink() {
   let k = 0;
@@ -949,7 +957,7 @@ export class PlayerMotor {
   /** GetSwimSpeed(GetBaseSpeed()) - LevitateMotor's swim: GetBaseSpeed skips the crouch arm while it swims. */
   swimSpeedNow() {
     const mult = this.stats.swimSpeedMult;
-    return swimSpeed(this._refreshWalkSpeed(), this.stats.swimming ?? 0) * (Number.isFinite(mult) && mult > 0 ? mult : 1);
+    return swimSpeed(this._refreshWalkSpeed(), this.stats.swimming ?? 0) * (Number.isFinite(mult) && mult > 0 ? mult : 1) * swimSpeedModMult();
   }
 
   get levitating() { return this._levitating; }

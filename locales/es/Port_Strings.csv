@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Intercambias señales y avisos de los caminos y oye
 ways.track.intelReplyTavern,"Comparas señales y rumores con los parroquianos, logrando un paso más seguro hoy."
 ways.track.intelReplyTraveler,"Comparas señales de camino con el viajero junto al hogar, trazando sendas más seguras para mañana."
 ways.track.travelerIntelOpt,[Notas de senda] Comparar señales y rastros
+ways.druid.form.wolf,Lobo del bosque
+ways.druid.form.bear,Gran oso
+ways.druid.form.bat,Murciélago gigante
+ways.druid.form.spriggan,Spriggan espinoso
+ways.druid.shift.enter,Tus huesos ceden ante lo salvaje: adoptas la forma de {form}.
+ways.druid.shift.revert,La forma salvaje se disipa y vuelves a erguirte en forma mortal.
+ways.druid.shift.lockedRank,La Senda del Druida aún no es lo bastante profunda para adoptar la forma de {form}.
+ways.druid.shift.lockedLycan,La sangre de Hircine manda; ninguna forma druídica responde mientras la bestia te domine.
+ways.druid.shift.lockedOnline,No pueden tejerse formas salvajes mientras caminas junto a otros viajeros.
+ways.druid.shift.lockedDisabled,La transformación druídica está desactivada en tus ajustes.
+ways.druid.shift.noCast,Solo el Spriggan espinoso puede tejer hechizos en forma salvaje.
+ways.druid.shift.noSpyglass,Los ojos de una bestia no pueden mirar por un catalejo.
+ways.druid.bat.featherGrace,Una corriente de viento forestal amortigua tu descenso.
+ways.druid.bat.winded,Tus alas se fatigan y pierden sustento: ¡busca dónde posarte!
+ways.druid.bat.warded,Una salvaguarda arcana empuja tus alas hacia abajo.
+ways.druid.ability.howl.name,Aullido de manada
+ways.druid.ability.howl.cast,"Tu aullido recorre la espesura, llamando a los tuyos y percibiendo {count} presencias vivas."
+ways.druid.ability.roar.name,Rugido de oso
+ways.druid.ability.roar.cast,Un rugido atronador hace temblar el suelo ante ti.
+ways.druid.ability.sonar.name,Ecolocalización
+ways.druid.ability.sonar.cast,Un grito agudo resuena desde {count} siluetas en la oscuridad.
+ways.druid.ability.cooldown,{ability} necesita {secs} s antes de poder invocarse de nuevo.
+ways.druid.ability.needForm,Adopta una forma salvaje antes de invocar su voz.
+ways.druid.commune.name,Comunión con la tierra
+ways.druid.commune.start,"Te arrodillas y escuchas la raíz, el viento y la piedra..."
+ways.druid.commune.combat,No puedes comulgar con la tierra con las hojas desenvainadas.
+ways.druid.commune.cooldown,La tierra habló hace poco; aguarda antes de volver a comulgar.
+ways.druid.commune.result,La tierra responde: {summary}
+ways.druid.weather.name,Armonía del clima
+ways.druid.weather.cast,Ofreces una plegaria serena a Kynareth; los cielos comienzan a calmarse.
+ways.druid.weather.cooldown,Solo se puede rogar a los cielos una vez al día.
+ways.druid.weather.lockedRank,Armonía del clima se abre en el rango Cuidador del Wyrd.
+ways.druid.town.warn,Los vecinos retroceden ante tu forma salvaje: vuelve a forma humana antes de que actúe la guardia.
+ways.druid.town.guard,¡La guardia de la ciudad avanza para expulsar a la bestia de las calles!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Gracia del viento
+ways.druid.hud.tideSkin,Piel de marea
+ways.druid.lich.taintConsecrate,La mácula de la no-muerte repele la arboleda viva; oculta tu naturaleza o purifica antes la mácula.
+ways.wildbond.defaultName,Compañero salvaje
+ways.wildbond.stance.wait,Quieto
+ways.wildbond.stance.defensive,Vigilar
+ways.wildbond.stance.aggressive,Cazar
+ways.wildbond.stance.follow,Junto a mí
+ways.wildbond.trust.kin,Afín
+ways.wildbond.trust.loyal,Leal
+ways.wildbond.trust.wary,Sereno
+ways.wildbond.trust.skittish,Asustadizo
+ways.wildbond.needWay,Jura la Senda del Druida o la Senda del Montaraz para forjar un Vínculo Salvaje.
+ways.wildbond.notBeast,Solo las bestias indómitas de la naturaleza responden a un Vínculo Salvaje.
+ways.wildbond.needSprigganRank,Solo un Guardián del Duramen de la Senda del Druida puede vincularse con un spriggan.
+ways.wildbond.capFull,Tu Vínculo Salvaje ya está completo ({cur}/{max}).
+ways.wildbond.tooFierce,Esta bestia aún es demasiado fiera para atender tu llamada.
+ways.wildbond.needCalmOrLure,Calma a la bestia u ofrece un Señuelo Corazón Salvaje antes de formar el vínculo.
+ways.wildbond.bonded,{name} responde a tu llamada y camina a tu lado.
+ways.wildbond.packFull,{name} no puede cargar más de {max} objetos.
+ways.wildbond.epithetEarned,Florece una profunda confianza: tu compañero es conocido ahora como {name}.
+ways.wildbond.petted,{name} se apoya cálidamente contra tu mano.
+ways.wildbond.needPoultice,No tienes ningún Emplasto Vivo para atender a tu compañero.
+ways.wildbond.fed,{name} toma el Emplasto Vivo; fuerza y confianza quedan restauradas.
+ways.wildbond.epithetLocked,Forja una confianza más profunda con {name} antes de elegir un epíteto.
+ways.wildbond.renamed,Tu compañero es conocido ahora como {name}.
+ways.wildbond.whistle.name,Silbato de bestias
+ways.wildbond.whistle.none,"Tu silbido se pierde en la espesura, pero ninguna bestia vinculada responde."
+ways.wildbond.whistle.called,Un silbido agudo trae de vuelta a tus compañeros salvajes junto a ti.
+ways.wildbond.rescuedItems,Vínculo Salvaje aquietado: {count} objeto(s) devuelto(s) a tu mochila.
+ways.wildbond.tameTitle,Vínculo Salvaje: {name}
+ways.wildbond.tamePrompt,La criatura te observa con calma. ¿Establecer un Vínculo Salvaje?
+ways.wildbond.opt.bond,Vincular como compañero salvaje
+ways.wildbond.statusLine,PS: {hp}/{maxHp}  ·  Confianza: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Acariciar y elogiar
+ways.wildbond.opt.feed,Atender con Emplasto Vivo
+ways.wildbond.opt.pack,Abrir alforja ({cur}/{max})
+ways.wildbond.opt.stance,Cambiar postura ({stance})
+ways.wildbond.stanceSet,Postura de {name}: {stance}.
+ways.wildbond.opt.epithet,Elegir epíteto
+ways.wildbond.opt.dismiss,Liberar en la espesura
+ways.wildbond.dismissedItems,{name} regresa a la espesura. {count} objeto(s) devuelto(s) a tu mochila.
+ways.wildbond.dismissed,{name} regresa en paz a la espesura.
+ways.wildbond.recovered,{name} se ha recuperado y trota de vuelta a tu lado.
+ways.wildbond.townWait,{name} aguarda pacientemente fuera de las murallas.
+ways.wildbond.knockedOut,{name} se retira a curar sus heridas y volverá cuando se recupere.
+ways.wildbond.levelUp,¡{name} se vuelve más fiero (Nv. {lvl})!
+ways.wildbond.roster.head,Compañeros de Vínculo Salvaje ({used} de {cap})
+ways.wildbond.roster.trust,Confianza {n}% ({tier})
+ways.wildbond.epithet.1,Pelajesombra
+ways.wildbond.epithet.2,Faucespina
+ways.wildbond.epithet.3,Correvientos
+ways.wildbond.epithet.4,Guardabosque
+ways.wildbond.epithet.5,Colmilloceniza
+ways.wildbond.epithet.6,Acechaluna
+ways.wildcraft.disabled,La herboristería silvestre druídica está desactivada.
+ways.wildcraft.needRank,Profundiza en la Senda del Druida para preparar {name}.
+ways.wildcraft.needHerbs,Reúne más hierbas ({family}) para preparar {name}.
+ways.wildcraft.crafted,Preparado: {count}× {name}.
+ways.wildcraft.grove.combat,No puedes plantar una Arboleda Sagrada con las hojas desenvainadas.
+ways.wildcraft.grove.wildOnly,Una Semilla de Arboleda Sagrada solo arraiga en tierra silvestre abierta.
+ways.wildcraft.grove.water,La semilla no puede arraigar sobre el agua.
+ways.wildcraft.grove.occupied,La piedra labrada y los puestos sofocan este suelo; busca tierra virgen.
+ways.wildcraft.poulticeUsed,El Emplasto Vivo cierra heridas y alivia la fatiga del viaje.
+ways.wildcraft.grovePlanted,Brotes esmeralda alzan un Santuario Vivo que protege este lugar durante {days} día(s).
+ways.wildcraft.hearthbloomUsed,El calor de la Infusión del Hogar serena el aliento y los miembros.
+ways.wildcraft.wyrdPitchUsed,Resina y veneno silvestre cubren tus golpes durante 90 segundos.
+ways.wildcraft.lureReady,Sostén el Señuelo Corazón Salvaje cerca de una bestia o combínalo con un Señuelo de Cazador.
+ways.wildcraft.forage.doneToday,Ya has recolectado hoy todo lo que crecía libremente aquí.
+ways.wildcraft.forage.found,Recolectas {count} hierbas silvestres de la maleza.
+ways.wildcraft.livingPoultice,Emplasto Vivo
+ways.wildcraft.livingPoultice.desc,"Restaura el 35 % de Salud en 25 s, elimina sangrado y rigidez, o sana a una bestia vinculada."
+ways.wildcraft.wildheartLure,Señuelo Corazón Salvaje
+ways.wildcraft.wildheartLure.desc,Atrae y calma bestias salvajes (+15 de confianza al vincular) y potencia los Señuelos de Cazador.
+ways.wildcraft.sacredGroveSeed,Semilla de Arboleda Sagrada
+ways.wildcraft.sacredGroveSeed.desc,Fuera de combate planta un Santuario Vivo marcado en el mapa que protege el descanso (-75 % emboscadas).
+ways.wildcraft.hearthbloomSteep,Infusión del Hogar
+ways.wildcraft.hearthbloomSteep.desc,Infusión reconfortante que estabiliza la regeneración de aguante y alivia el frío o el cansancio.
+ways.wildcraft.wyrdPitchResin,Brea del Wyrd y Resina Venenosa
+ways.wildcraft.wyrdPitchResin.desc,"Impregna las garras 90 s, prolonga venenos en armas (+20 %) y rinde 1,5× flechas especiales y cepos de Montaraz."
+ways.wildcraft.hud.meta,Arte silvestre
+ways.wildcraft.wyrdPitchActive,Brea del Wyrd activa ({secs} s)
+ways.wildcraft.poulticeActive,Emplasto Vivo curando ({secs} s)
+ways.wildcraft.groveMapLabel,Arboleda Sagrada
+ways.wildcraft.family.leaf,Cualquier hoja o flor
+ways.wildcraft.family.berry,Cualquier baya o fruto
+ways.wildcraft.family.root,"Cualquier raíz, corteza o musgo"
+ways.wildcraft.family.rare,Cualquier hongo silvestre o hierba rara
+ways.druid.notice.title,Susurro de lo Salvaje
+ways.druid.notice.activeBody,Leñadores y peregrinos de Kynareth hablan de una alteración en la espesura cercana: {event}. Sigue el viento verde para sanar la tierra.
+ways.druid.notice.ambientBody,Los sacerdotes de Kynareth advierten bestias inquietas y raíces marchitas en los lindes indómitos de esta provincia. Recorre la espesura al llamado de la naturaleza.
+ways.druid.nature.resolved,El equilibrio regresa a {site}; lo salvaje respira con alivio.
+ways.druid.nature.groveKeepers,Guardianes del bosque
+ways.druid.nature.blightCult,Sembradores de plaga
+ways.druid.nature.blightedGrove.c1,1. Expulsar a [{f2}] y purgar el altar profanado
+ways.druid.nature.blightedGrove.c2,2. Purificar las raíces en paz con rito spriggan o Semilla de Arboleda Sagrada (Restauración / Alteración)
+ways.druid.nature.blightedGrove.c3,3. Dejar la arboleda a su suerte
+ways.druid.nature.cagedBeast,Bestia enjaulada
+ways.druid.nature.poachers,Furtivos
+ways.druid.nature.poacherCamp.c1,1. Romper la trampa y ahuyentar a [{f2}] (bono de Vínculo Salvaje)
+ways.druid.nature.poacherCamp.c2,2. Intimidar a los tramperos en forma de Gran oso o con fría autoridad (Callejeo)
+ways.druid.nature.poacherCamp.c3,3. Comprar la libertad de la bestia (150 de oro)
+ways.druid.nature.poacherCamp.c4,4. Pasar de largo sin intervenir
+ways.druid.nature.wilds,Espesura
+ways.druid.nature.cursedAlpha,Alfa atormentado
+ways.druid.nature.cursedBeast.c1,1. Someter a la bestia con cuidado (tregua de 5 s bajo el 35 % de PS para purificarla)
+ways.druid.nature.cursedBeast.c2,2. Calmar la maldición desde lejos (Restauración / Alteración)
+ways.druid.nature.cursedBeast.c3,3. Rodear a la bestia a buena distancia
+ways.druid.nature.loggers,Cuadrilla maderera
+ways.druid.nature.encroachment.c1,1. Trazar una Frontera de Equilibrio entre aldea y arboleda (Etiqueta / Spriggan / Semilla de Arboleda Sagrada)
+ways.druid.nature.encroachment.c2,2. Expulsar a [{f2}] de la arboleda sagrada
+ways.druid.nature.encroachment.c3,3. Dejar que leñadores y bosque resuelvan su disputa
+ways.druid.nature.ceasefire,¡El alfa atormentado flaquea: los aliados se detienen 5 segundos para que puedas limpiar la maldición!
+ways.druid.nature.blightedGrove.c4,2. Aliarte con [{f2}] para recolectar la savia corrompida
+ways.druid.nature.poacherCamp.c2atk,2. Ayudar a [{f2}] a asegurar su presa por una parte de las pieles
+ways.druid.nature.cursedBeast.c4,2. Dar caza sin más a la bestia atormentada y reclamar su piel
+ways.druid.nature.encroachment.c4,2. Aliarte con [{f2}] para talar madera para la aldea

@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Ανταλλάσσεις σημάδια δρόμο�
 ways.track.intelReplyTavern,"Συγκρίνεις σημάδια και φήμες με τους θαμώνες, εξασφαλίζοντας ασφαλέστερο πέρασμα σήμερα."
 ways.track.intelReplyTraveler,"Συγκρίνεις σημάδια δρόμου με τον ταξιδιώτη στην εστία, χαράζοντας ασφαλέστερα μονοπάτια για αύριο."
 ways.track.travelerIntelOpt,[Σημειώσεις δρόμου] Σύγκριση σημαδιών και ιχνών
+ways.druid.form.wolf,Λύκος του δάσους
+ways.druid.form.bear,Μεγάλη αρκούδα
+ways.druid.form.bat,Γιγάντια νυχτερίδα
+ways.druid.form.spriggan,Αγκαθωτός σπρίγκαν
+ways.druid.shift.enter,Τα οστά σου υποκύπτουν στην άγρια φύση — παίρνεις τη μορφή: {form}.
+ways.druid.shift.revert,Η άγρια μορφή υποχωρεί και στέκεσαι ξανά σε θνητό σώμα.
+ways.druid.shift.lockedRank,Ο Δρόμος του Δρυΐδη δεν είναι ακόμη αρκετά βαθύς για τη μορφή: {form}.
+ways.druid.shift.lockedLycan,Το αίμα του Χίρσιν κυριαρχεί· καμία δρυιδική μορφή δεν απαντά όσο σε ορίζει το θηρίο.
+ways.druid.shift.lockedOnline,Άγριες μορφές δεν μπορούν να υφανθούν ενώ βαδίζεις δίπλα σε άλλους ταξιδιώτες.
+ways.druid.shift.lockedDisabled,Η δρυιδική μεταμόρφωση είναι απενεργοποιημένη στις ρυθμίσεις σου.
+ways.druid.shift.noCast,Μόνο ο Αγκαθωτός σπρίγκαν μπορεί να υφαίνει ξόρκια σε άγρια μορφή.
+ways.druid.shift.noSpyglass,Τα μάτια ενός θηρίου δεν μπορούν να κοιτάξουν μέσα από διόπτρα.
+ways.druid.bat.featherGrace,Ένα ρεύμα δασικού ανέμου μαλακώνει την κάθοδό σου.
+ways.druid.bat.winded,Τα φτερά σου κουράζονται και χάνουν άνωση — βρες ένα στήριγμα!
+ways.druid.bat.warded,Ένας απόκρυφος φραγμός πιέζει τα φτερά σου προς τα κάτω.
+ways.druid.ability.howl.name,Ουρλιαχτό αγέλης
+ways.druid.ability.howl.cast,"Το ουρλιαχτό σου κυλά στην ερημιά, καλώντας συγγενείς και οσφραινόμενο {count} ζωντανές παρουσίες."
+ways.druid.ability.roar.name,Βρυχηθμός αρκούδας
+ways.druid.ability.roar.cast,Ένας βροντερός βρυχηθμός τραντάζει το έδαφος μπροστά σου.
+ways.druid.ability.sonar.name,Ηχοεντοπισμός
+ways.druid.ability.sonar.cast,Μια οξεία κραυγή αντηχεί πίσω από {count} σιλουέτες στο σκοτάδι.
+ways.druid.ability.cooldown,Το {ability} χρειάζεται {secs} δ πριν μπορέσει να κληθεί ξανά.
+ways.druid.ability.needForm,Πάρε μια άγρια μορφή πριν καλέσεις τη φωνή της.
+ways.druid.commune.name,Κοινωνία με τη γη
+ways.druid.commune.start,"Γονατίζεις και αφουγκράζεσαι ρίζα, άνεμο και πέτρα..."
+ways.druid.commune.combat,Δεν μπορείς να κοινωνήσεις με τη γη με τραβηγμένες λεπίδες.
+ways.druid.commune.cooldown,Η γη μίλησε πρόσφατα· περίμενε πριν κοινωνήσεις ξανά.
+ways.druid.commune.result,Η γη απαντά: {summary}
+ways.druid.weather.name,Αρμονία καιρού
+ways.druid.weather.cast,Προσφέρεις μια σιωπηλή προσευχή στην Κίναρεθ· οι ουρανοί αρχίζουν να ημερεύουν.
+ways.druid.weather.cooldown,Οι ουρανοί μπορούν να παρακληθούν μόνο μία φορά την ημέρα.
+ways.druid.weather.lockedRank,Η Αρμονία καιρού ανοίγει στον βαθμό Φύλακας του Γουίρντ.
+ways.druid.town.warn,Οι κάτοικοι οπισθοχωρούν από την άγρια μορφή σου — γύρνα σε ανθρώπινη πριν επέμβει η φρουρά.
+ways.druid.town.guard,Η φρουρά της πόλης κινείται για να διώξει το άγριο θηρίο από τους δρόμους!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Χάρη ανέμου
+ways.druid.hud.tideSkin,Δέρμα παλίρροιας
+ways.druid.lich.taintConsecrate,Το μίασμα του απέθαντου απωθεί το ζωντανό άλσος· κρύψε τη φύση σου ή καθάρισε πρώτα το μίασμα.
+ways.wildbond.defaultName,Άγριος σύντροφος
+ways.wildbond.stance.wait,Μείνε
+ways.wildbond.stance.defensive,Φύλαξε
+ways.wildbond.stance.aggressive,Κυνήγα
+ways.wildbond.stance.follow,Κοντά
+ways.wildbond.trust.kin,Συγγενής
+ways.wildbond.trust.loyal,Πιστός
+ways.wildbond.trust.wary,Σταθερός
+ways.wildbond.trust.skittish,Δειλός
+ways.wildbond.needWay,Ορκίσου στον Δρόμο του Δρυΐδη ή του Ιχνηλάτη για να πλέξεις Άγριο Δεσμό.
+ways.wildbond.notBeast,Μόνο αδάμαστα θηρία της φύσης μπορούν να απαντήσουν σε Άγριο Δεσμό.
+ways.wildbond.needSprigganRank,Μόνο ένας Φύλακας Καρδιόξυλου του Δρυΐδη μπορεί να δεθεί με σπρίγκαν.
+ways.wildbond.capFull,Ο Άγριος Δεσμός σου είναι ήδη πλήρης ({cur}/{max}).
+ways.wildbond.tooFierce,Αυτό το θηρίο είναι ακόμη πολύ άγριο για να υπακούσει στο κάλεσμά σου.
+ways.wildbond.needCalmOrLure,Ηρέμησε το θηρίο ή πρόσφερε Δόλωμα Άγριας Καρδιάς πριν πλέξεις δεσμό.
+ways.wildbond.bonded,Ο/Η {name} απαντά στο κάλεσμά σου και βαδίζει στο πλάι σου.
+ways.wildbond.packFull,Ο/Η {name} δεν μπορεί να μεταφέρει πάνω από {max} αντικείμενα.
+ways.wildbond.epithetEarned,Βαθιά εμπιστοσύνη ανθίζει — ο σύντροφός σου είναι πλέον γνωστός ως {name}.
+ways.wildbond.petted,Ο/Η {name} γέρνει ζεστά στο χέρι σου.
+ways.wildbond.needPoultice,Δεν έχεις Ζωντανό Κατάπλασμα για να φροντίσεις τον σύντροφό σου.
+ways.wildbond.fed,Ο/Η {name} δέχεται το Ζωντανό Κατάπλασμα — δύναμη και εμπιστοσύνη αποκαταστάθηκαν.
+ways.wildbond.epithetLocked,Χτίσε βαθύτερη εμπιστοσύνη με {name} πριν διαλέξεις προσωνύμιο.
+ways.wildbond.renamed,Ο σύντροφός σου είναι πλέον γνωστός ως {name}.
+ways.wildbond.whistle.name,Σφυρίχτρα θηρίων
+ways.wildbond.whistle.none,"Το σφύριγμά σου ταξιδεύει στην ερημιά, μα κανένα δεμένο θηρίο δεν απαντά."
+ways.wildbond.whistle.called,Ένα κοφτό σφύριγμα φέρνει τους άγριους συντρόφους σου πίσω κοντά σου.
+ways.wildbond.rescuedItems,Ο Άγριος Δεσμός σίγησε: {count} αντικείμενο/α επιστράφηκαν στον σάκο σου.
+ways.wildbond.tameTitle,Άγριος Δεσμός: {name}
+ways.wildbond.tamePrompt,Το πλάσμα σε κοιτά σταθερά. Να απλώσεις Άγριο Δεσμό;
+ways.wildbond.opt.bond,Δέσε ως άγριο σύντροφο
+ways.wildbond.statusLine,Υγ.: {hp}/{maxHp}  ·  Εμπιστοσύνη: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Χάιδεψε και επαίνεσε
+ways.wildbond.opt.feed,Φρόντισε με Ζωντανό Κατάπλασμα
+ways.wildbond.opt.pack,Άνοιξε σάκο ({cur}/{max})
+ways.wildbond.opt.stance,Αλλαγή στάσης ({stance})
+ways.wildbond.stanceSet,Στάση για {name}: {stance}.
+ways.wildbond.opt.epithet,Επιλογή προσωνυμίου
+ways.wildbond.opt.dismiss,Ελευθέρωσε στη φύση
+ways.wildbond.dismissedItems,Ο/Η {name} επιστρέφει στη φύση. {count} αντικείμενο/α επιστράφηκαν στον σάκο σου.
+ways.wildbond.dismissed,Ο/Η {name} επιστρέφει στη φύση εν ειρήνη.
+ways.wildbond.recovered,Ο/Η {name} συνήλθε και τρέχει ξανά δίπλα σου.
+ways.wildbond.townWait,Ο/Η {name} περιμένει υπομονετικά έξω από τα τείχη της πόλης.
+ways.wildbond.knockedOut,Ο/Η {name} αποσύρεται να γιάνει τις πληγές του και θα επιστρέψει μόλις αναρρώσει.
+ways.wildbond.levelUp,Ο/Η {name} γίνεται αγριότερος (Επ.{lvl})!
+ways.wildbond.roster.head,Σύντροφοι Άγριου Δεσμού ({used} από {cap})
+ways.wildbond.roster.trust,Εμπιστοσύνη {n}% ({tier})
+ways.wildbond.epithet.1,Σκιότριχος
+ways.wildbond.epithet.2,Αγκαθόδοντος
+ways.wildbond.epithet.3,Ανεμοδρόμος
+ways.wildbond.epithet.4,Άλσοφύλακας
+ways.wildbond.epithet.5,Σταχτόδοντος
+ways.wildbond.epithet.6,Φεγγαροκυνηγός
+ways.wildcraft.disabled,Η δρυιδική βοτανοτεχνία είναι απενεργοποιημένη.
+ways.wildcraft.needRank,Βάθυνε τον Δρόμο του Δρυΐδη για να ετοιμάσεις {name}.
+ways.wildcraft.needHerbs,Μάζεψε περισσότερα βότανα ({family}) για να ετοιμάσεις {name}.
+ways.wildcraft.crafted,Ετοιμάστηκαν: {count}× {name}.
+ways.wildcraft.grove.combat,Δεν μπορείς να φυτέψεις Ιερό Άλσος με τραβηγμένες λεπίδες.
+ways.wildcraft.grove.wildOnly,Ο Σπόρος Ιερού Άλσους ριζώνει μόνο σε ανοιχτό άγριο χώμα.
+ways.wildcraft.grove.water,Ο σπόρος δεν μπορεί να ριζώσει πάνω σε νερό.
+ways.wildcraft.grove.occupied,Πελεκητή πέτρα και φυλάκια πνίγουν το χώμα εδώ· βρες ανέγγιχτη άγρια γη.
+ways.wildcraft.poulticeUsed,Το Ζωντανό Κατάπλασμα κλείνει πληγές και απαλύνει την κόπωση του δρόμου.
+ways.wildcraft.grovePlanted,"Σμαραγδένιοι βλαστοί υψώνουν Ζωντανό Ιερό, προστατεύοντας το έδαφος για {days} ημέρα/ες."
+ways.wildcraft.hearthbloomUsed,"Η ζεστασιά του Αφεψήματος Εστίας απλώνεται, ηρεμώντας ανάσα και μέλη."
+ways.wildcraft.wyrdPitchUsed,Ρητίνη και άγριο δηλητήριο καλύπτουν τα χτυπήματά σου για 90 δευτερόλεπτα.
+ways.wildcraft.lureReady,Κράτα το Δόλωμα Άγριας Καρδιάς κοντά σε άγριο θηρίο ή συνδύασέ το με Δόλωμα Κυνηγού.
+ways.wildcraft.forage.doneToday,"Έχεις ήδη μαζέψει σήμερα ό,τι φύτρωνε ελεύθερα εδώ."
+ways.wildcraft.forage.found,Μαζεύεις {count} άγρια βότανα από τη χαμηλή βλάστηση.
+ways.wildcraft.livingPoultice,Ζωντανό Κατάπλασμα
+ways.wildcraft.livingPoultice.desc,"Αποκαθιστά 35% Υγεία σε 25 δ, καθαρίζει αιμορραγία και δυσκαμψία ή θεραπεύει δεμένο θηρίο."
+ways.wildcraft.wildheartLure,Δόλωμα Άγριας Καρδιάς
+ways.wildcraft.wildheartLure.desc,Ελκύει και ημερεύει άγρια θηρία (+15 Εμπιστοσύνη στον δεσμό) και ενισχύει τα Δολώματα Κυνηγού.
+ways.wildcraft.sacredGroveSeed,Σπόρος Ιερού Άλσους
+ways.wildcraft.sacredGroveSeed.desc,Εκτός μάχης φυτεύει Ζωντανό Ιερό σημειωμένο στον χάρτη που προστατεύει την ανάπαυση (-75% ενέδρες).
+ways.wildcraft.hearthbloomSteep,Αφέψημα Εστίας
+ways.wildcraft.hearthbloomSteep.desc,Θερμαντικό αφέψημα που σταθεροποιεί την αντοχή και ανακουφίζει από κρύο ή κόπωση.
+ways.wildcraft.wyrdPitchResin,Πίσσα Γουίρντ & Δηλητηριώδης Ρητίνη
+ways.wildcraft.wyrdPitchResin.desc,"Καλύπτει νύχια για 90 δ, παρατείνει δηλητήρια όπλων (+20%) και δίνει 1,5× ειδικά βέλη και παγίδες Ιχνηλάτη."
+ways.wildcraft.hud.meta,Βοτανοτεχνία
+ways.wildcraft.wyrdPitchActive,Πίσσα Γουίρντ ενεργή ({secs} δ)
+ways.wildcraft.poulticeActive,Ζωντανό Κατάπλασμα θεραπεύει ({secs} δ)
+ways.wildcraft.groveMapLabel,Ιερό Άλσος
+ways.wildcraft.family.leaf,Οποιοδήποτε φύλλο ή άνθος
+ways.wildcraft.family.berry,Οποιοδήποτε μούρο ή καρπός
+ways.wildcraft.family.root,"Οποιαδήποτε ρίζα, φλοιός ή βρύο"
+ways.wildcraft.family.rare,Οποιοδήποτε άγριο μανιτάρι ή σπάνιο βότανο
+ways.druid.notice.title,Ψίθυρος της Ερημιάς
+ways.druid.notice.activeBody,Ξυλοκόποι και προσκυνητές της Κίναρεθ μιλούν για αναταραχή στη γειτονική φύση: {event}. Ακολούθησε τον πράσινο άνεμο για να γιάνεις τη γη.
+ways.druid.notice.ambientBody,Ιερείς της Κίναρεθ σημειώνουν ανήσυχα θηρία και μαραμένες ρίζες στις άγριες άκρες της επαρχίας. Περπάτησε στην ερημιά στο κάλεσμα της φύσης.
+ways.druid.nature.resolved,Η ισορροπία επιστρέφει στο {site}· η φύση ανασαίνει πιο ελεύθερα.
+ways.druid.nature.groveKeepers,Φύλακες του άλσους
+ways.druid.nature.blightCult,Σπορείς σήψης
+ways.druid.nature.blightedGrove.c1,1. Διώξε τους [{f2}] και καθάρισε τον βεβηλωμένο βωμό
+ways.druid.nature.blightedGrove.c2,2. Καθάρισε τις ρίζες ειρηνικά με τελετή σπρίγκαν ή Σπόρο Ιερού Άλσους (Αποκατάσταση / Αλλοίωση)
+ways.druid.nature.blightedGrove.c3,3. Άφησε το άλσος στη μοίρα του
+ways.druid.nature.cagedBeast,Φυλακισμένο θηρίο
+ways.druid.nature.poachers,Λαθροθήρες
+ways.druid.nature.poacherCamp.c1,1. Σπάσε την παγίδα και διώξε τους [{f2}] (μπόνους Άγριου Δεσμού)
+ways.druid.nature.poacherCamp.c2,2. Εκφόβισε τους κυνηγούς ως Μεγάλη αρκούδα ή με ψυχρό κύρος (Γνώση δρόμου)
+ways.druid.nature.poacherCamp.c3,3. Εξαγόρασε την ελευθερία του θηρίου (150 χρυσά)
+ways.druid.nature.poacherCamp.c4,4. Προσπέρασε χωρίς να αναμιχθείς
+ways.druid.nature.wilds,Ερημιά
+ways.druid.nature.cursedAlpha,Βασανισμένος αρχηγός
+ways.druid.nature.cursedBeast.c1,1. Δάμασε προσεκτικά το θηρίο (εκεχειρία 5 δ κάτω από 35% Υγεία για κάθαρση)
+ways.druid.nature.cursedBeast.c2,2. Καταπράυνε την κατάρα από μακριά (Αποκατάσταση / Αλλοίωση)
+ways.druid.nature.cursedBeast.c3,3. Πέρασε μακριά από το θηρίο
+ways.druid.nature.loggers,Συνεργείο ξυλοκόπων
+ways.druid.nature.encroachment.c1,1. Χάραξε Σύνορο Ισορροπίας ανάμεσα σε χωριό και άλσος (Εθιμοτυπία / Σπρίγκαν / Σπόρος Ιερού Άλσους)
+ways.druid.nature.encroachment.c2,2. Διώξε τους [{f2}] από το ιερό δάσος
+ways.druid.nature.encroachment.c3,3. Άφησε ξυλοκόπους και δάσος να λύσουν τη διαμάχη τους
+ways.druid.nature.ceasefire,Ο βασανισμένος αρχηγός κλονίζεται — οι σύμμαχοι κρατιούνται 5 δευτερόλεπτα για να λύσεις την κατάρα!
+ways.druid.nature.blightedGrove.c4,2. Συντάξου με τους [{f2}] για να συλλέξετε τον μολυσμένο χυμό
+ways.druid.nature.poacherCamp.c2atk,2. Βοήθησε τους [{f2}] να κρατήσουν το θήραμα για μερίδιο από τα δέρματα
+ways.druid.nature.cursedBeast.c4,2. Σκότωσε αμέσως το βασανισμένο θηρίο και πάρε τη γούνα του
+ways.druid.nature.encroachment.c4,2. Συντάξου με τους [{f2}] για να κόψετε ξυλεία για το χωριό

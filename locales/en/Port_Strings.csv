@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,"You trade trail marks and warnings for the roads a
 ways.track.intelReplyTavern,"You compare trail signs and rumors with the regulars, securing safer passage along the roads today."
 ways.track.intelReplyTraveler,"You compare road signs with the traveler by the hearth, charting safer trails for the next day."
 ways.track.travelerIntelOpt,[Trail Notes] Compare road signs and tracks
+ways.druid.form.wolf,Timber Wolf
+ways.druid.form.bear,Great Bear
+ways.druid.form.bat,Giant Bat
+ways.druid.form.spriggan,Thorn Spriggan
+ways.druid.shift.enter,Your bones yield to the wild—you take the shape of the {form}.
+ways.druid.shift.revert,The wild shape ebbs away and you stand in mortal form once more.
+ways.druid.shift.lockedRank,The Way of the Druid is not yet deep enough to take the shape of the {form}.
+ways.druid.shift.lockedLycan,Hircine's blood holds sway; no druidic shape can answer while the beast rules you.
+ways.druid.shift.lockedOnline,Wild shapes cannot be woven while walking beside other travellers.
+ways.druid.shift.lockedDisabled,Druidic shapeshifting is currently quieted in your settings.
+ways.druid.shift.noCast,Only the Thorn Spriggan may weave spells while in wild form.
+ways.druid.shift.noSpyglass,A beast's eyes cannot peer through a spyglass.
+ways.druid.bat.featherGrace,A draft of forest wind cushions your descent.
+ways.druid.bat.winded,Your wings tire and lose lift—seek a perch!
+ways.druid.bat.warded,An arcane ward presses your wings down.
+ways.druid.ability.howl.name,Pack Howl
+ways.druid.ability.howl.cast,"Your howl rolls across the wilds, answering kin and scenting {count} living presences."
+ways.druid.ability.roar.name,Bear Roar
+ways.druid.ability.roar.cast,A thunderous roar shakes the ground before you.
+ways.druid.ability.sonar.name,Echolocation
+ways.druid.ability.sonar.cast,A sharp cry echoes back from {count} forms in the dark.
+ways.druid.ability.cooldown,{ability} needs {secs}s before it can be called again.
+ways.druid.ability.needForm,Take a wild form before calling upon its voice.
+ways.druid.commune.name,Commune with the Land
+ways.druid.commune.start,"You kneel and listen to root, wind, and stone..."
+ways.druid.commune.combat,You cannot commune with the land while blades are drawn.
+ways.druid.commune.cooldown,The land has spoken recently; wait before communing again.
+ways.druid.commune.result,The land answers: {summary}
+ways.druid.weather.name,Weather Harmony
+ways.druid.weather.cast,You offer a quiet prayer to Kynareth; the skies begin to soften.
+ways.druid.weather.cooldown,The skies may only be entreated once each day.
+ways.druid.weather.lockedRank,Weather Harmony opens at Wyrd-Tender.
+ways.druid.town.warn,Townsfolk recoil from your wild shape—revert before the watch intervenes.
+ways.druid.town.guard,The town watch moves to drive the wild beast from the streets!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Wind-Grace
+ways.druid.hud.tideSkin,Tide-Skin
+ways.druid.lich.taintConsecrate,The lingering taint of undeath recoils from the living grove; mask your nature or cleanse the taint first.
+ways.wildbond.defaultName,Wild Companion
+ways.wildbond.stance.wait,Stay
+ways.wildbond.stance.defensive,Guard
+ways.wildbond.stance.aggressive,Hunt
+ways.wildbond.stance.follow,Heel
+ways.wildbond.trust.kin,Kindred
+ways.wildbond.trust.loyal,Loyal
+ways.wildbond.trust.wary,Steady
+ways.wildbond.trust.skittish,Skittish
+ways.wildbond.needWay,Swear the Way of the Druid or the Way of the Ranger to form a Wild-Bond.
+ways.wildbond.notBeast,Only untamed beasts of the wilds can answer a Wild-Bond.
+ways.wildbond.needSprigganRank,Only a Heartwood Keeper of the Druid Way may bond with a Spriggan.
+ways.wildbond.capFull,Your Wild-Bond is already full ({cur}/{max}).
+ways.wildbond.tooFierce,This beast is too fierce to heed your call yet.
+ways.wildbond.needCalmOrLure,Calm the beast or offer a Wildheart Lure before forming a bond.
+ways.wildbond.bonded,{name} answers your call and walks at your side.
+ways.wildbond.packFull,{name} cannot carry more than {max} items.
+ways.wildbond.epithetEarned,Deep trust blooms—your companion is now known as {name}.
+ways.wildbond.petted,{name} leans warmly against your hand.
+ways.wildbond.needPoultice,You have no Living Poultice to tend your companion.
+ways.wildbond.fed,"{name} takes the Living Poultice, strength and trust restored."
+ways.wildbond.epithetLocked,Build deeper trust with {name} before choosing an epithet.
+ways.wildbond.renamed,Your companion is now known as {name}.
+ways.wildbond.whistle.name,Beast Whistle
+ways.wildbond.whistle.none,"Your whistle carries into the wilds, but no bonded beast answers."
+ways.wildbond.whistle.called,A sharp whistle brings your wild companions back to heel.
+ways.wildbond.rescuedItems,Wild-Bond quieted: {count} carried item(s) returned to your pack.
+ways.wildbond.tameTitle,Wild-Bond: {name}
+ways.wildbond.tamePrompt,The creature watches you steadily. Extend a Wild-Bond?
+ways.wildbond.opt.bond,Bond as Wild Companion
+ways.wildbond.statusLine,HP: {hp}/{maxHp}  ·  Trust: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Pet & Praise
+ways.wildbond.opt.feed,Tend with Living Poultice
+ways.wildbond.opt.pack,Open Pack ({cur}/{max})
+ways.wildbond.opt.stance,Cycle Stance ({stance})
+ways.wildbond.stanceSet,{name} stance: {stance}.
+ways.wildbond.opt.epithet,Choose Epithet
+ways.wildbond.opt.dismiss,Release to the Wilds
+ways.wildbond.dismissedItems,{name} returns to the wilds. {count} item(s) returned to your pack.
+ways.wildbond.dismissed,{name} returns to the wilds in peace.
+ways.wildbond.recovered,{name} has recovered and pads back to your side.
+ways.wildbond.townWait,{name} waits patiently outside the town walls.
+ways.wildbond.knockedOut,{name} retreats to nurse its wounds and will return once recovered.
+ways.wildbond.levelUp,{name} grows fiercer (Lv.{lvl})!
+ways.wildbond.roster.head,Wild-Bond Companions ({used} of {cap})
+ways.wildbond.roster.trust,Trust {n}% ({tier})
+ways.wildbond.epithet.1,Shadowpelt
+ways.wildbond.epithet.2,Thornjaw
+ways.wildbond.epithet.3,Windrunner
+ways.wildbond.epithet.4,Groveguard
+ways.wildbond.epithet.5,Ashfang
+ways.wildbond.epithet.6,Moonstalker
+ways.wildcraft.disabled,Druid Wildcraft is currently disabled.
+ways.wildcraft.needRank,Deepen the Way of the Druid to prepare {name}.
+ways.wildcraft.needHerbs,Gather more herbs ({family}) to prepare {name}.
+ways.wildcraft.crafted,Prepared {count}x {name}.
+ways.wildcraft.grove.combat,You cannot plant a Sacred Grove while blades are drawn.
+ways.wildcraft.grove.wildOnly,A Sacred Grove Seed can only take root in open wild soil.
+ways.wildcraft.grove.water,The seed cannot take root upon water.
+ways.wildcraft.grove.occupied,Worked stone and watchposts choke the soil here; find untouched wild ground.
+ways.wildcraft.poulticeUsed,The Living Poultice knits wounds and eases travel weariness.
+ways.wildcraft.grovePlanted,"Emerald shoots rise around a Living Sanctuary, sheltering this ground for {days} day(s)."
+ways.wildcraft.hearthbloomUsed,"Warmth spreads from the Hearthbloom Steep, steadying breath and limb."
+ways.wildcraft.wyrdPitchUsed,Resin and wild venom coat your strikes for 90 seconds.
+ways.wildcraft.lureReady,Hold the Wildheart Lure near a wild beast or pair it with a Hunter's Lure.
+ways.wildcraft.forage.doneToday,You have already foraged what grows freely here today.
+ways.wildcraft.forage.found,You gather {count} wild herbs from the undergrowth.
+ways.wildcraft.livingPoultice,Living Poultice
+ways.wildcraft.livingPoultice.desc,"Restores 35% Health over 25s, clears bleeding and stiffness, or heals a bonded beast."
+ways.wildcraft.wildheartLure,Wildheart Lure
+ways.wildcraft.wildheartLure.desc,Draws and calms wild beasts (+15 Trust when bonding) and empowers Hunter's Lures.
+ways.wildcraft.sacredGroveSeed,Sacred Grove Seed
+ways.wildcraft.sacredGroveSeed.desc,"Out of combat, plants a Living Sanctuary marked on your map that shelters rest (-75% ambushes)."
+ways.wildcraft.hearthbloomSteep,Hearthbloom Steep
+ways.wildcraft.hearthbloomSteep.desc,Warming infusion that steadies stamina regeneration and eases cold or weariness.
+ways.wildcraft.wyrdPitchResin,Wyrd Pitch & Venom Resin
+ways.wildcraft.wyrdPitchResin.desc,"Coats wild claws for 90s, extends weapon poisons (+20%), and yields 1.5x specialized Ranger arrows and snares."
+ways.wildcraft.hud.meta,Wildcraft
+ways.wildcraft.wyrdPitchActive,Wyrd Pitch active ({secs}s)
+ways.wildcraft.poulticeActive,Living Poultice restoring health ({secs}s)
+ways.wildcraft.groveMapLabel,Sacred Grove
+ways.wildcraft.family.leaf,Any Leaf or Blossom
+ways.wildcraft.family.berry,Any Berry or Fruit
+ways.wildcraft.family.root,"Any Root, Bark or Moss"
+ways.wildcraft.family.rare,Any Wild Fungus or Rare Herb
+ways.druid.notice.title,Whisper of the Wilds
+ways.druid.notice.activeBody,Woodcutters and Kynareth pilgrims speak of a disturbance in the wilds nearby: {event}. Follow the green wind to mend the land.
+ways.druid.notice.ambientBody,Priests of Kynareth note restless beasts and blighted roots along the untamed edges of this province. Walk the open wilds to answer nature's call.
+ways.druid.nature.resolved,Balance returns to {site}; the wilds breathe easier.
+ways.druid.nature.groveKeepers,Grove-Keepers
+ways.druid.nature.blightCult,Blight-Sowers
+ways.druid.nature.blightedGrove.c1,1. Drive out the [{f2}] and purge the tainted altar
+ways.druid.nature.blightedGrove.c2,2. Purify the roots peacefully with Spriggan rite or Sacred Grove Seed (Restoration / Alteration)
+ways.druid.nature.blightedGrove.c3,3. Leave the copse to its fate
+ways.druid.nature.cagedBeast,Caged Beast
+ways.druid.nature.poachers,Poachers
+ways.druid.nature.poacherCamp.c1,1. Break the snare and drive off the [{f2}] (Wild-Bond bonus)
+ways.druid.nature.poacherCamp.c2,2. Intimidate the trappers in Great Bear form or through cold authority (Streetwise)
+ways.druid.nature.poacherCamp.c3,3. Buy the beast's freedom (150 gold)
+ways.druid.nature.poacherCamp.c4,4. Walk past without interfering
+ways.druid.nature.wilds,Wilds
+ways.druid.nature.cursedAlpha,Tormented Alpha
+ways.druid.nature.cursedBeast.c1,1. Subdue the beast carefully (5s cease-fire below 35% HP to cleanse)
+ways.druid.nature.cursedBeast.c2,2. Soothe the curse from afar (Restoration / Alteration)
+ways.druid.nature.cursedBeast.c3,3. Give the beast wide berth
+ways.druid.nature.loggers,Timber Crew
+ways.druid.nature.encroachment.c1,1. Mark a Boundary of Balance between village and grove (Etiquette / Spriggan / Sacred Grove Seed)
+ways.druid.nature.encroachment.c2,2. Force the [{f2}] out of the sacred timber
+ways.druid.nature.encroachment.c3,3. Leave woodcutters and forest to settle their own quarrel
+ways.druid.nature.ceasefire,The tormented alpha falters—allies hold off for 5 seconds so you may cleanse the curse!
+ways.druid.nature.blightedGrove.c4,2. Side with the [{f2}] to harvest the blighted sap
+ways.druid.nature.poacherCamp.c2atk,2. Aid the [{f2}] in securing their quarry for a share of the pelts
+ways.druid.nature.cursedBeast.c4,2. Hunt the tormented beast down and claim its pelt outright
+ways.druid.nature.encroachment.c4,2. Side with the [{f2}] to fell timber for the village

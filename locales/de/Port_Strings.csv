@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Du tauschst Wegzeichen und Warnungen aus und erfäh
 ways.track.intelReplyTavern,Du vergleichst Fährtenzeichen und Gerüchte mit den Stammgästen für sichereres Reisen heute.
 ways.track.intelReplyTraveler,Du vergleichst Wegzeichen mit dem Reisenden am Herd und planst sicherere Pfade für morgen.
 ways.track.travelerIntelOpt,[Fährtennotizen] Wegzeichen und Spuren vergleichen
+ways.druid.form.wolf,Waldläufer-Wolf
+ways.druid.form.bear,Großer Bär
+ways.druid.form.bat,Riesenfledermaus
+ways.druid.form.spriggan,Dornen-Zweigling
+ways.druid.shift.enter,Deine Knochen fügen sich der Wildnis — du nimmst die Gestalt an: {form}.
+ways.druid.shift.revert,Die wilde Gestalt verebbt und du stehst wieder in sterblicher Form.
+ways.druid.shift.lockedRank,Der Pfad des Druiden reicht noch nicht tief genug für die Gestalt: {form}.
+ways.druid.shift.lockedLycan,"Hircines Blut herrscht; keine druidische Gestalt antwortet, solange die Bestie dich lenkt."
+ways.druid.shift.lockedOnline,"Wilde Gestalten lassen sich nicht weben, solange du an der Seite anderer Reisender gehst."
+ways.druid.shift.lockedDisabled,Druidischer Gestaltwandel ist in deinen Einstellungen derzeit deaktiviert.
+ways.druid.shift.noCast,Nur der Dornen-Zweigling darf in wilder Gestalt Zauber wirken.
+ways.druid.shift.noSpyglass,Bestienaugen können nicht durch ein Fernrohr blicken.
+ways.druid.bat.featherGrace,Ein Hauch Waldwind dämpft deinen Fall.
+ways.druid.bat.winded,Deine Flügel ermüden und verlieren Auftrieb — suche einen Rastplatz!
+ways.druid.bat.warded,Ein arkaner Bann drückt deine Flügel hinab.
+ways.druid.ability.howl.name,Rudelheulen
+ways.druid.ability.howl.cast,"Dein Heulen hallt durch die Wildnis, ruft Gefährten und wittert {count} lebende Wesen."
+ways.druid.ability.roar.name,Bärengebrüll
+ways.druid.ability.roar.cast,Ein donnerndes Gebrüll lässt den Boden vor dir erbeben.
+ways.druid.ability.sonar.name,Echoortung
+ways.druid.ability.sonar.cast,Ein scharfer Ruf hallt von {count} Gestalten im Dunkeln zurück.
+ways.druid.ability.cooldown,"{ability} braucht noch {secs} s, bis es erneut gerufen werden kann."
+ways.druid.ability.needForm,"Nimm eine wilde Gestalt an, ehe du ihre Stimme rufst."
+ways.druid.commune.name,Zwiesprache mit dem Land
+ways.druid.commune.start,"Du kniest nieder und lauschst Wurzel, Wind und Stein..."
+ways.druid.commune.combat,Mit gezogenen Klingen kannst du keine Zwiesprache mit dem Land halten.
+ways.druid.commune.cooldown,Das Land hat erst kürzlich gesprochen; warte vor einer neuen Zwiesprache.
+ways.druid.commune.result,Das Land antwortet: {summary}
+ways.druid.weather.name,Wetterharmonie
+ways.druid.weather.cast,Du sprichst ein stilles Gebet zu Kynareth; der Himmel beginnt sich zu beruhigen.
+ways.druid.weather.cooldown,Die Himmel lassen sich nur einmal am Tag anflehen.
+ways.druid.weather.lockedRank,Wetterharmonie öffnet sich auf dem Rang Wyrd-Hüter.
+ways.druid.town.warn,"Städter weichen vor deiner wilden Gestalt zurück — verwandle dich zurück, bevor die Wache eingreift."
+ways.druid.town.guard,"Die Stadtwache rückt aus, um die wilde Bestie aus den Straßen zu treiben!"
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Windesgnade
+ways.druid.hud.tideSkin,Gezeitenhaut
+ways.druid.lich.taintConsecrate,Der Makel des Untods schreckt vor dem lebenden Hain zurück; verbirg deine Natur oder reinige den Makel zuerst.
+ways.wildbond.defaultName,Wilder Gefährte
+ways.wildbond.stance.wait,Bleiben
+ways.wildbond.stance.defensive,Bewachen
+ways.wildbond.stance.aggressive,Jagen
+ways.wildbond.stance.follow,Bei Fuß
+ways.wildbond.trust.kin,Seelenverwandt
+ways.wildbond.trust.loyal,Treu
+ways.wildbond.trust.wary,Gelassen
+ways.wildbond.trust.skittish,Scheu
+ways.wildbond.needWay,"Schwöre den Pfad des Druiden oder des Waldläufers, um ein Wildband zu knüpfen."
+ways.wildbond.notBeast,Nur ungezähmte Tiere der Wildnis können ein Wildband erwidern.
+ways.wildbond.needSprigganRank,Nur ein Kernholz-Hüter des Druidenpfads kann sich mit einem Zweigling verbinden.
+ways.wildbond.capFull,Dein Wildband ist bereits voll ({cur}/{max}).
+ways.wildbond.tooFierce,"Diese Bestie ist noch zu wild, um deinem Ruf zu folgen."
+ways.wildbond.needCalmOrLure,"Beruhige das Tier oder biete einen Wildherz-Köder an, bevor du ein Band knüpfst."
+ways.wildbond.bonded,{name} folgt deinem Ruf und geht an deiner Seite.
+ways.wildbond.packFull,{name} kann nicht mehr als {max} Gegenstände tragen.
+ways.wildbond.epithetEarned,Tiefes Vertrauen erblüht — dein Gefährte trägt nun den Namen {name}.
+ways.wildbond.petted,{name} schmiegt sich warm an deine Hand.
+ways.wildbond.needPoultice,"Du hast keinen Lebenden Umschlag, um deinen Gefährten zu versorgen."
+ways.wildbond.fed,{name} nimmt den Lebenden Umschlag an — Kraft und Vertrauen kehren zurück.
+ways.wildbond.epithetLocked,"Baue tieferes Vertrauen zu {name} auf, ehe du einen Beinamen wählst."
+ways.wildbond.renamed,Dein Gefährte trägt nun den Namen {name}.
+ways.wildbond.whistle.name,Bestienpfeife
+ways.wildbond.whistle.none,"Dein Pfiff trägt in die Wildnis, doch kein gebundenes Tier antwortet."
+ways.wildbond.whistle.called,Ein scharfer Pfiff ruft deine wilden Gefährten zurück bei Fuß.
+ways.wildbond.rescuedItems,Wildband verstummt: {count} getragene Gegenstände wurden in dein Gepäck zurückgelegt.
+ways.wildbond.tameTitle,Wildband: {name}
+ways.wildbond.tamePrompt,Das Wesen mustert dich ruhig. Ein Wildband knüpfen?
+ways.wildbond.opt.bond,Als wilden Gefährten binden
+ways.wildbond.statusLine,LP: {hp}/{maxHp}  ·  Vertrauen: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Streicheln & loben
+ways.wildbond.opt.feed,Mit Lebendem Umschlag pflegen
+ways.wildbond.opt.pack,Packtasche öffnen ({cur}/{max})
+ways.wildbond.opt.stance,Haltung wechseln ({stance})
+ways.wildbond.stanceSet,Haltung von {name}: {stance}.
+ways.wildbond.opt.epithet,Beinamen wählen
+ways.wildbond.opt.dismiss,In die Wildnis entlassen
+ways.wildbond.dismissedItems,{name} kehrt in die Wildnis zurück. {count} Gegenstände wurden in dein Gepäck zurückgelegt.
+ways.wildbond.dismissed,{name} kehrt in Frieden in die Wildnis zurück.
+ways.wildbond.recovered,{name} hat sich erholt und trottet wieder an deine Seite.
+ways.wildbond.townWait,{name} wartet geduldig außerhalb der Stadtmauern.
+ways.wildbond.knockedOut,"{name} zieht sich zurück, um seine Wunden zu lecken, und kehrt genesen zurück."
+ways.wildbond.levelUp,{name} wird wilder (St. {lvl})!
+ways.wildbond.roster.head,Wildband-Gefährten ({used} von {cap})
+ways.wildbond.roster.trust,Vertrauen {n}% ({tier})
+ways.wildbond.epithet.1,Schattenpelz
+ways.wildbond.epithet.2,Dornenkiefer
+ways.wildbond.epithet.3,Windläufer
+ways.wildbond.epithet.4,Hainwacht
+ways.wildbond.epithet.5,Aschenfang
+ways.wildbond.epithet.6,Mondpirscher
+ways.wildcraft.disabled,Druidische Wildkunst ist derzeit deaktiviert.
+ways.wildcraft.needRank,"Vertiefe den Pfad des Druiden, um {name} zuzubereiten."
+ways.wildcraft.needHerbs,"Sammle mehr Kräuter ({family}), um {name} zuzubereiten."
+ways.wildcraft.crafted,{count}× {name} zubereitet.
+ways.wildcraft.grove.combat,Mit gezogenen Klingen kannst du keinen Heiligen Hain pflanzen.
+ways.wildcraft.grove.wildOnly,Ein Samen des Heiligen Hains schlägt nur in offener wilder Erde Wurzeln.
+ways.wildcraft.grove.water,Der Samen kann auf Wasser nicht wurzeln.
+ways.wildcraft.grove.occupied,Behauener Stein und Wachposten ersticken hier den Boden; suche unberührte Wildnis.
+ways.wildcraft.poulticeUsed,Der Lebende Umschlag schließt Wunden und lindert Reisemüdigkeit.
+ways.wildcraft.grovePlanted,Smaragdtriebe erheben sich zu einem Lebenden Heiligtum und schützen diesen Grund für {days} Tag(e).
+ways.wildcraft.hearthbloomUsed,Wärme breitet sich vom Herdblüten-Sud aus und beruhigt Atem und Glieder.
+ways.wildcraft.wyrdPitchUsed,Harz und wildes Gift benetzen deine Schläge 90 Sekunden lang.
+ways.wildcraft.lureReady,Halte den Wildherz-Köder nahe einer wilden Bestie oder verbinde ihn mit einem Jägerköder.
+ways.wildcraft.forage.doneToday,"Du hast heute bereits gesammelt, was hier frei wächst."
+ways.wildcraft.forage.found,Du sammelst {count} wilde Kräuter aus dem Unterholz.
+ways.wildcraft.livingPoultice,Lebender Umschlag
+ways.wildcraft.livingPoultice.desc,"Stellt über 25 s 35 % Gesundheit wieder her, heilt Blutung und Steifheit oder versorgt ein gebundenes Tier."
+ways.wildcraft.wildheartLure,Wildherz-Köder
+ways.wildcraft.wildheartLure.desc,Lockt und beruhigt wilde Tiere (+15 Vertrauen beim Binden) und verstärkt Jägerköder.
+ways.wildcraft.sacredGroveSeed,Samen des Heiligen Hains
+ways.wildcraft.sacredGroveSeed.desc,"Pflanzt außerhalb des Kampfes ein Lebendes Heiligtum auf der Karte, das die Rast schützt (-75 % Hinterhalte)."
+ways.wildcraft.hearthbloomSteep,Herdblüten-Sud
+ways.wildcraft.hearthbloomSteep.desc,"Wärmender Aufguss, der die Ausdauerregeneration stärkt und Kälte oder Müdigkeit lindert."
+ways.wildcraft.wyrdPitchResin,Wyrd-Pech & Giftharz
+ways.wildcraft.wyrdPitchResin.desc,"Benetzt Klauen 90 s lang, verlängert Waffengifte (+20 %) und liefert 1,5× besondere Waldläufer-Pfeile und Schlingen."
+ways.wildcraft.hud.meta,Wildkunst
+ways.wildcraft.wyrdPitchActive,Wyrd-Pech aktiv ({secs} s)
+ways.wildcraft.poulticeActive,Lebender Umschlag heilt ({secs} s)
+ways.wildcraft.groveMapLabel,Heiliger Hain
+ways.wildcraft.family.leaf,Beliebiges Blatt oder Blüte
+ways.wildcraft.family.berry,Beliebige Beere oder Frucht
+ways.wildcraft.family.root,"Beliebige Wurzel, Rinde oder Moos"
+ways.wildcraft.family.rare,Beliebiger Wildpilz oder seltenes Kraut
+ways.druid.notice.title,Flüstern der Wildnis
+ways.druid.notice.activeBody,"Holzfäller und Kynareth-Pilger berichten von einer Störung in der nahen Wildnis: {event}. Folge dem grünen Wind, um das Land zu heilen."
+ways.druid.notice.ambientBody,Priester der Kynareth bemerken unruhige Tiere und verdorbene Wurzeln am ungezähmten Rand dieser Provinz. Geh in die Wildnis und folge dem Ruf der Natur.
+ways.druid.nature.resolved,Gleichgewicht kehrt nach {site} zurück; die Wildnis atmet auf.
+ways.druid.nature.groveKeepers,Hainhüter
+ways.druid.nature.blightCult,Fäulnissäer
+ways.druid.nature.blightedGrove.c1,1. Vertreibe [{f2}] und reinige den befleckten Altar
+ways.druid.nature.blightedGrove.c2,2. Läutere die Wurzeln friedlich mit Zweigling-Ritus oder Samen des Heiligen Hains (Wiederherstellung / Veränderung)
+ways.druid.nature.blightedGrove.c3,3. Überlasse das Gehölz seinem Schicksal
+ways.druid.nature.cagedBeast,Gefangene Bestie
+ways.druid.nature.poachers,Wilderer
+ways.druid.nature.poacherCamp.c1,1. Zerbrich die Schlinge und vertreibe [{f2}] (Wildband-Bonus)
+ways.druid.nature.poacherCamp.c2,2. Schüchtere die Fänger in Gestalt des Großen Bären oder mit kalter Autorität ein (Gassenwissen)
+ways.druid.nature.poacherCamp.c3,3. Kaufe die Freiheit des Tieres (150 Gold)
+ways.druid.nature.poacherCamp.c4,"4. Gehe vorbei, ohne einzugreifen"
+ways.druid.nature.wilds,Wildnis
+ways.druid.nature.cursedAlpha,Gequälter Leitwolf
+ways.druid.nature.cursedBeast.c1,1. Bezwinge das Tier behutsam (5 s Waffenruhe unter 35 % LP zum Reinigen)
+ways.druid.nature.cursedBeast.c2,2. Besänftige den Fluch aus der Ferne (Wiederherstellung / Veränderung)
+ways.druid.nature.cursedBeast.c3,3. Meide die Bestie weiträumig
+ways.druid.nature.loggers,Holzfällertrupp
+ways.druid.nature.encroachment.c1,1. Ziehe eine Grenze des Gleichgewichts zwischen Dorf und Hain (Etikette / Zweigling / Samen des Heiligen Hains)
+ways.druid.nature.encroachment.c2,2. Vertreibe [{f2}] aus dem heiligen Forst
+ways.druid.nature.encroachment.c3,3. Lass Holzfäller und Wald ihren Streit selbst austragen
+ways.druid.nature.ceasefire,"Das gequälte Leittier wankt — Verbündete halten 5 Sekunden inne, damit du den Fluch lösen kannst!"
+ways.druid.nature.blightedGrove.c4,"2. Stelle dich auf die Seite von [{f2}], um den verderbten Saft zu ernten"
+ways.druid.nature.poacherCamp.c2atk,"2. Hilf [{f2}], ihre Beute für einen Anteil der Felle zu sichern"
+ways.druid.nature.cursedBeast.c4,2. Erlege das gequälte Tier direkt und beanspruche sein Fell
+ways.druid.nature.encroachment.c4,"2. Stelle dich auf die Seite von [{f2}], um Holz für das Dorf zu schlagen"

@@ -37,6 +37,12 @@ import {
   dismissParleyCompanion,
   PARLEY_STANCES,
 } from './parleyParty.js';
+import {
+  isEligibleWildBondBeast,
+  wildBondCap,
+  canBondWildBeast,
+  bondWildBeast,
+} from '../ways/wildBond.js';
 
 function hasAnyDeal(foe, playerEntity, state) {
   if (!state.gifted && getParleyGiftOptions(foe, playerEntity).length > 0) return true;
@@ -44,6 +50,7 @@ function hasAnyDeal(foe, playerEntity, state) {
   if (!state.serviceUsed && getParleySpeciesService(foe, playerEntity) != null) return true;
   if (!state.tributeUsed && canParleyIntimidate(foe)) return true;
   if (parleyRecruitingEnabled() && canParleyInteract(foe)) return true;
+  if (wildBondCap() > 0 && isEligibleWildBondBeast(foe)) return true;
   return false;
 }
 
@@ -228,6 +235,27 @@ export function buildParleyDealsSpec(ctx) {
     });
   }
 
+  if (wildBondCap() > 0 && isEligibleWildBondBeast(foe)) {
+    const wbGate = canBondWildBeast(foe, playerEntity, { fromParley: true });
+    const wbCode = options.length >= 5 ? '6' : String(options.length + 1);
+    options.push({
+      code: wbCode,
+      label: `${wbCode} - ${t('ways.wildbond.opt.bond', 'Bond as Wild Companion')}`,
+      action: () => {
+        if (!wbGate.ok) {
+          say(wbGate.message);
+          return;
+        }
+        const res = bondWildBeast(foe, playerEntity, { fromParley: true, consumeLure: true });
+        if (res.sound != null) playSound(res.sound);
+        if (res.ok && res.beast) {
+          onRecruited?.(foe, res.beast);
+        }
+        say(res.message);
+      },
+    });
+  }
+
   options.push({
     code: '0',
     label: `0 - ${t('parley.opt.back', 'Back')}`,
@@ -277,6 +305,7 @@ export function buildParleyGiftSpec(ctx) {
       say(res.message);
     },
   }));
+
   options.push({
     code: '0',
     label: `0 - ${t('parley.opt.back', 'Back')}`,

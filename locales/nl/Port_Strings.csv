@@ -13748,3 +13748,155 @@ ways.track.intelReplyHotspot,Je wisselt wegtekens en waarschuwingen uit en hoort
 ways.track.intelReplyTavern,Je vergelijkt spoorberichten en geruchten met de stamgasten voor veiligere wegen vandaag.
 ways.track.intelReplyTraveler,Je vergelijkt wegtekens met de reiziger bij de haard en stippelt veiligere paden uit voor morgen.
 ways.track.travelerIntelOpt,[Spoornotities] Vergelijk wegtekens en sporen
+ways.druid.form.wolf,Boswolf
+ways.druid.form.bear,Grote beer
+ways.druid.form.bat,Reuzenvleermuis
+ways.druid.form.spriggan,Doornspriggan
+ways.druid.shift.enter,Je botten geven toe aan de wildernis — je neemt de gedaante aan van {form}.
+ways.druid.shift.revert,De wilde gedaante ebt weg en je staat weer in sterfelijke vorm.
+ways.druid.shift.lockedRank,De Weg van de Druïde is nog niet diep genoeg om de gedaante van {form} aan te nemen.
+ways.druid.shift.lockedLycan,Hircines bloed regeert; geen druïdische vorm antwoordt zolang het beest je beheerst.
+ways.druid.shift.lockedOnline,Wilde gedaanten kunnen niet worden geweven naast andere reizigers.
+ways.druid.shift.lockedDisabled,Druïdische gedaanteverwisseling is momenteel uitgeschakeld in je instellingen.
+ways.druid.shift.noCast,Alleen de Doornspriggan mag spreuken weven in wilde gedaante.
+ways.druid.shift.noSpyglass,Dierenogen kunnen niet door een verrekijker turen.
+ways.druid.bat.featherGrace,Een vlaag boswind verzacht je afdaling.
+ways.druid.bat.winded,Je vleugels raken vermoeid en verliezen draagkracht — zoek een rustplek!
+ways.druid.bat.warded,Een magische wering drukt je vleugels omlaag.
+ways.druid.ability.howl.name,Roedelgehuil
+ways.druid.ability.howl.cast,"Je gehuil rolt over de wildernis, roept verwanten en ruikt {count} levende wezens."
+ways.druid.ability.roar.name,Berengebrul
+ways.druid.ability.roar.cast,Een donderend gebrul doet de grond voor je beven.
+ways.druid.ability.sonar.name,Echolocatie
+ways.druid.ability.sonar.cast,Een scherpe kreet kaatst terug van {count} gestalten in het duister.
+ways.druid.ability.cooldown,{ability} heeft nog {secs} s nodig voordat het weer kan worden geroepen.
+ways.druid.ability.needForm,Neem een wilde gedaante aan voordat je haar stem aanroept.
+ways.druid.commune.name,Verbinding met het land
+ways.druid.commune.start,"Je knielt neer en luistert naar wortel, wind en steen..."
+ways.druid.commune.combat,Je kunt je niet met het land verbinden terwijl de zwaarden getrokken zijn.
+ways.druid.commune.cooldown,Het land heeft onlangs gesproken; wacht even voor een nieuwe verbinding.
+ways.druid.commune.result,Het land antwoordt: {summary}
+ways.druid.weather.name,Weerharmonie
+ways.druid.weather.cast,Je fluistert een stil gebed tot Kynareth; de hemel begint te verzachten.
+ways.druid.weather.cooldown,De hemel mag slechts eenmaal per dag worden aangeroepen.
+ways.druid.weather.lockedRank,Weerharmonie opent bij rang Wyrd-Hoeder.
+ways.druid.town.warn,Stedelingen deinzen terug voor je wilde vorm — keer terug naar menselijke gedaante voordat de wacht ingrijpt.
+ways.druid.town.guard,De stadswacht rukt uit om het wilde beest van straat te verdrijven!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Windgenade
+ways.druid.hud.tideSkin,Getijdenhuid
+ways.druid.lich.taintConsecrate,De smet van ondood stoot het levende bosje af; verberg je aard of reinig eerst de smet.
+ways.wildbond.defaultName,Wilde metgezel
+ways.wildbond.stance.wait,Blijf
+ways.wildbond.stance.defensive,Bewaak
+ways.wildbond.stance.aggressive,Jaag
+ways.wildbond.stance.follow,Volg
+ways.wildbond.trust.kin,Verwant
+ways.wildbond.trust.loyal,Trouw
+ways.wildbond.trust.wary,Kalm
+ways.wildbond.trust.skittish,Schichtig
+ways.wildbond.needWay,Zweer de Weg van de Druïde of de Weg van de Verkenner om een Wilde Band te smeden.
+ways.wildbond.notBeast,Alleen ongetemde wilde dieren kunnen een Wilde Band beantwoorden.
+ways.wildbond.needSprigganRank,Alleen een Kernhoutwachter van de Druïdeweg mag zich met een spriggan verbinden.
+ways.wildbond.capFull,Je Wilde Band is al vol ({cur}/{max}).
+ways.wildbond.tooFierce,Dit dier is nog te woest om naar je roep te luisteren.
+ways.wildbond.needCalmOrLure,Kalmeer het dier of bied een Wildhartlokaas aan voordat je een band smeedt.
+ways.wildbond.bonded,{name} beantwoordt je roep en loopt aan je zijde.
+ways.wildbond.packFull,{name} kan niet meer dan {max} voorwerpen dragen.
+ways.wildbond.epithetEarned,Diep vertrouwen bloeit op — je metgezel heet voortaan {name}.
+ways.wildbond.petted,{name} leunt warm tegen je hand.
+ways.wildbond.needPoultice,Je hebt geen Levend Kompres om je metgezel te verzorgen.
+ways.wildbond.fed,{name} neemt het Levend Kompres aan — kracht en vertrouwen zijn hersteld.
+ways.wildbond.epithetLocked,Bouw dieper vertrouwen op met {name} voordat je een bijnaam kiest.
+ways.wildbond.renamed,Je metgezel heet voortaan {name}.
+ways.wildbond.whistle.name,Dierenfluit
+ways.wildbond.whistle.none,"Je fluittoon draagt over de wildernis, maar geen gebonden dier antwoordt."
+ways.wildbond.whistle.called,Een scherpe fluittoon brengt je wilde metgezellen terug aan je zijde.
+ways.wildbond.rescuedItems,Wilde Band verstild: {count} gedragen voorwerp(en) teruggezet in je tas.
+ways.wildbond.tameTitle,Wilde Band: {name}
+ways.wildbond.tamePrompt,Het wezen bekijkt je rustig. Een Wilde Band aangaan?
+ways.wildbond.opt.bond,Bind als wilde metgezel
+ways.wildbond.statusLine,LP: {hp}/{maxHp}  ·  Vertrouwen: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Aaien en prijzen
+ways.wildbond.opt.feed,Verzorgen met Levend Kompres
+ways.wildbond.opt.pack,Pakzak openen ({cur}/{max})
+ways.wildbond.opt.stance,Houding wisselen ({stance})
+ways.wildbond.stanceSet,Houding van {name}: {stance}.
+ways.wildbond.opt.epithet,Bijnaam kiezen
+ways.wildbond.opt.dismiss,Vrijlaten in de wildernis
+ways.wildbond.dismissedItems,{name} keert terug naar de wildernis. {count} voorwerp(en) teruggezet in je tas.
+ways.wildbond.dismissed,{name} keert in vrede terug naar de wildernis.
+ways.wildbond.recovered,{name} is hersteld en draaft weer naast je.
+ways.wildbond.townWait,{name} wacht geduldig buiten de stadsmuren.
+ways.wildbond.knockedOut,{name} trekt zich terug om wonden te likken en keert hersteld terug.
+ways.wildbond.levelUp,{name} wordt woedender (niv. {lvl})!
+ways.wildbond.roster.head,Wilde-Band-metgezellen ({used} van {cap})
+ways.wildbond.roster.trust,Vertrouwen {n}% ({tier})
+ways.wildbond.epithet.1,Schaduwvacht
+ways.wildbond.epithet.2,Doornkaak
+ways.wildbond.epithet.3,Windloper
+ways.wildbond.epithet.4,Boswachter
+ways.wildbond.epithet.5,Astand
+ways.wildbond.epithet.6,Maanjager
+ways.wildcraft.disabled,Druïdische veldkruidkunde is momenteel uitgeschakeld.
+ways.wildcraft.needRank,Verdiep de Weg van de Druïde om {name} te bereiden.
+ways.wildcraft.needHerbs,Verzamel meer kruiden ({family}) om {name} te bereiden.
+ways.wildcraft.crafted,{count}× {name} bereid.
+ways.wildcraft.grove.combat,Je kunt geen Heilig Bosje planten terwijl wapens getrokken zijn.
+ways.wildcraft.grove.wildOnly,Een Zaad van het Heilig Bosje wortelt alleen in open wilde grond.
+ways.wildcraft.grove.water,Het zaad kan niet op water wortelen.
+ways.wildcraft.grove.occupied,Gehouwen steen en wachtposten verstikken de grond hier; zoek ongerepte wildernis.
+ways.wildcraft.poulticeUsed,Het Levend Kompres heelt wonden en verlicht vermoeidheid.
+ways.wildcraft.grovePlanted,Smaragden scheuten vormen een Levend Heiligdom dat deze plek {days} dag(en) beschermt.
+ways.wildcraft.hearthbloomUsed,Warmte van het Haardbloesem-aftreksel kalmeert adem en leden.
+ways.wildcraft.wyrdPitchUsed,Hars en wild gif bedekken je slagen 90 seconden lang.
+ways.wildcraft.lureReady,Houd het Wildhartlokaas bij een wild beest of koppel het aan een Jagerslokaas.
+ways.wildcraft.forage.doneToday,Je hebt vandaag al verzameld wat hier in het wild groeide.
+ways.wildcraft.forage.found,Je verzamelt {count} wilde kruiden uit het struikgewas.
+ways.wildcraft.livingPoultice,Levend Kompres
+ways.wildcraft.livingPoultice.desc,"Herstelt 35% gezondheid in 25 s, verhelpt bloeden en stijfheid, of geneest een gebonden dier."
+ways.wildcraft.wildheartLure,Wildhartlokaas
+ways.wildcraft.wildheartLure.desc,Lokt en kalmeert wilde dieren (+15 vertrouwen bij binden) en versterkt Jagerslokaas.
+ways.wildcraft.sacredGroveSeed,Zaad van het Heilig Bosje
+ways.wildcraft.sacredGroveSeed.desc,Plant buiten gevecht een Levend Heiligdom op je kaart dat rust beschermt (-75% hinderlagen).
+ways.wildcraft.hearthbloomSteep,Haardbloesem-aftreksel
+ways.wildcraft.hearthbloomSteep.desc,Verwarmend aftreksel dat uithoudingsherstel ondersteunt en kou of moeheid verlicht.
+ways.wildcraft.wyrdPitchResin,Wyrdpek & Gifthars
+ways.wildcraft.wyrdPitchResin.desc,"Bedekt klauwen 90 s, verlengt wapengif (+20%) en geeft 1,5× speciale Verkenner-pijlen en strikken."
+ways.wildcraft.hud.meta,Veldkruidkunde
+ways.wildcraft.wyrdPitchActive,Wyrdpek actief ({secs} s)
+ways.wildcraft.poulticeActive,Levend Kompres herstelt gezondheid ({secs} s)
+ways.wildcraft.groveMapLabel,Heilig Bosje
+ways.wildcraft.family.leaf,Elk blad of bloesem
+ways.wildcraft.family.berry,Elke bes of vrucht
+ways.wildcraft.family.root,"Elke wortel, schors of mos"
+ways.wildcraft.family.rare,Elke wilde zwam of zeldzaam kruid
+ways.druid.notice.title,Fluistering van de Wildernis
+ways.druid.notice.activeBody,Houthakkers en Kynareth-pelgrims melden onrust in de nabije wildernis: {event}. Volg de groene wind om het land te genezen.
+ways.druid.notice.ambientBody,Priesters van Kynareth melden onrustige dieren en aangetaste wortels aan de wilde randen van deze provincie. Trek de wildernis in op de roep der natuur.
+ways.druid.nature.resolved,Evenwicht keert terug in {site}; de wildernis ademt vrijer.
+ways.druid.nature.groveKeepers,Boshoeders
+ways.druid.nature.blightCult,Verderfzaaiers
+ways.druid.nature.blightedGrove.c1,1. Verdrijf [{f2}] en zuiver het bezoedelde altaar
+ways.druid.nature.blightedGrove.c2,2. Zuiver de wortels vreedzaam met sprigganrite of Zaad van het Heilig Bosje (Herstel / Verandering)
+ways.druid.nature.blightedGrove.c3,3. Laat het bosje aan zijn lot over
+ways.druid.nature.cagedBeast,Gekooide bestie
+ways.druid.nature.poachers,Stropers
+ways.druid.nature.poacherCamp.c1,1. Breek de strik en verjaag [{f2}] (Wilde-Band-bonus)
+ways.druid.nature.poacherCamp.c2,2. Intimideer de stropers als Grote beer of met koele autoriteit (Straatwijsheid)
+ways.druid.nature.poacherCamp.c3,3. Koop de vrijheid van het dier (150 goud)
+ways.druid.nature.poacherCamp.c4,4. Loop voorbij zonder in te grijpen
+ways.druid.nature.wilds,Wildernis
+ways.druid.nature.cursedAlpha,Gekweld alfadier
+ways.druid.nature.cursedBeast.c1,1. Bedwing het dier behoedzaam (5 s wapenstilstand onder 35% LP om te zuiveren)
+ways.druid.nature.cursedBeast.c2,2. Verzacht de vloek van een afstand (Herstel / Verandering)
+ways.druid.nature.cursedBeast.c3,3. Loop ruim om het dier heen
+ways.druid.nature.loggers,Houthakkersploeg
+ways.druid.nature.encroachment.c1,1. Trek een Grens van Balans tussen dorp en bosje (Etiquette / Spriggan / Zaad van het Heilig Bosje)
+ways.druid.nature.encroachment.c2,2. Verdrijf [{f2}] uit het heilige woud
+ways.druid.nature.encroachment.c3,3. Laat houthakkers en bos hun ruzie zelf uitvechten
+ways.druid.nature.ceasefire,De gekwelde alfa wankelt — bondgenoten houden 5 seconden in zodat je de vloek kunt opheffen!
+ways.druid.nature.blightedGrove.c4,2. Kies de zijde van [{f2}] om het bedorven sap te oogsten
+ways.druid.nature.poacherCamp.c2atk,2. Help [{f2}] hun buit veilig te stellen voor een deel van de huiden
+ways.druid.nature.cursedBeast.c4,2. Jaag het gekwelde beest direct neer en neem zijn vacht
+ways.druid.nature.encroachment.c4,2. Kies de zijde van [{f2}] om hout voor het dorp te kappen
