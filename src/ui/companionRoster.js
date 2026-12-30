@@ -112,6 +112,12 @@ import {
   sendWildBeastAway,
   dismissWildBeast,
   petWildBeast,
+  feedWildBeast,
+  setWildBeastStance,
+  cycleWildBeastEpithet,
+  renameWildBeast,
+  WILD_BOND_STANCES,
+  WILD_BOND_TRUST_EPITHET_MIN,
 } from '../systems/ways/wildBond.js';
 
 /** The rail's row, its word read when it is read (AUDIT RVN-STARS S23: a level reached names "the Companions page" in the
@@ -984,6 +990,50 @@ export function drawCompanionsPage(
         rerender();
       };
       btns.append(bPet);
+      const bFeed = el('button', 'act', t('ways.wildbond.opt.feed', 'Tend with Living Poultice'));
+      bFeed.onclick = () => {
+        feedWildBeast(wb.id, playerEntity);
+        rerender();
+      };
+      btns.append(bFeed);
+      const bStance = el('button', 'act', t('ways.wildbond.opt.stance', 'Cycle Stance ({stance})', { stance: wildBondStanceLabel(wb.stance) }));
+      bStance.onclick = () => {
+        const idx = WILD_BOND_STANCES.indexOf(wb.stance);
+        const next = WILD_BOND_STANCES[(idx + 1) % WILD_BOND_STANCES.length];
+        setWildBeastStance(wb.id, next);
+        rerender();
+      };
+      btns.append(bStance);
+      if ((Number(wb.trust) || 0) >= WILD_BOND_TRUST_EPITHET_MIN) {
+        const bEp = el('button', 'act', t('ways.wildbond.opt.epithet', 'Choose Epithet'));
+        bEp.onclick = () => {
+          cycleWildBeastEpithet(wb.id);
+          rerender();
+        };
+        btns.append(bEp);
+      }
+      const bRen = el('button', 'act', t('ways.wildbond.opt.rename', 'Rename'));
+      bRen.onclick = () => {
+        if (card.querySelector('.wb-rename-row')) return;
+        const row = el('div', 'cmp-acts wb-rename-row');
+        const inp = el('input', 'hours-field');
+        inp.type = 'text';
+        inp.maxLength = 32;
+        inp.value = wb.baseName || wildBondDisplayName(wb);
+        const save = el('button', 'act primary', t('ways.wildbond.opt.saveName', 'Save'));
+        const commit = () => {
+          if (inp.value.trim()) renameWildBeast(wb.id, inp.value.trim());
+          rerender();
+        };
+        save.onclick = commit;
+        inp.onkeydown = (e) => {
+          if (e.key === 'Enter') commit();
+        };
+        row.append(inp, save);
+        body.append(row);
+        inp.focus?.();
+      };
+      btns.append(bRen);
       if (wb.state === 'with') {
         const bAway = el('button', 'act', t('parley.roster.sendAway', 'Send Away'));
         bAway.onclick = () => {

@@ -13908,3 +13908,25 @@ ways.trap.blocked,No puedes armar la trampa ahora mismo.
 ways.druid.form.noCast,No puedes lanzar hechizos en forma de bestia.
 ways.fletch.title,Emplumado de campo
 ways.arrow.selectStandard,Seleccionar flechas estándar
+ways.holdup.trailSensePrompt,Huellas frescas y susurros apagados más adelante delatan una emboscada junto al camino.
+ways.holdup.trailSenseSlip,[Instinto de rastreo] Rodear de lejos y pasar sin ser visto
+ways.holdup.trailSenseFlank,[Acechador] Rodear contra el viento para flanquear a su líder sin ser visto
+ways.holdup.trailSenseWalkIn,Avanzar abiertamente y enfrentarlos
+ways.holdup.trailSenseEvaded,"Bordeas la cresta en silencio, dejando a los salteadores aguardando en un camino vacío."
+ways.holdup.trailSenseFlanked,"Te deslizas sin ser visto hacia el flanco elevado, con su líder justo en tu mira."
+ways.travel.turnTablesOpt,[Acechador] Cambiar las tornas — rodear para flanquearlos sin ser visto
+ways.travel.turnTablesDone,Rodeas en silencio hacia el flanco mientras los asaltantes vigilan el camino; su líder queda marcado como tu presa.
+ways.druid.nature.seedSpent,Se plantó 1× Semilla de Arboleda Sagrada
+ways.druid.cursedBeast.title,{name} arrodillado
+ways.druid.cursedBeast.prompt,"El alfa atormentado se arrodilla, estremeciéndose bajo una plaga oscura. Actúa rápido antes de que vuelva la locura."
+ways.druid.cursedBeast.optCleansePoultice,Purificar y liberar (usa 1× Cataplasma viva)
+ways.druid.cursedBeast.optCleanseSpriggan,Purificar y liberar (Rito de Spriggan espinoso)
+ways.druid.cursedBeast.optCleanseRoll,Purificar y liberar (Restauración / Alteración)
+ways.druid.cursedBeast.optBond,Vincular como compañero salvaje (Vínculo salvaje)
+ways.druid.cursedBeast.optLeave,Dejar en paz
+ways.druid.cursedBeast.cleanseFail,La plaga se revuelve contra tu rito; ¡la bestia se abalanza de nuevo al combate!
+ways.druid.cursedBeast.cleansedPoultice,"La Cataplasma viva extrae la plaga. Libre al fin, {name} salta hacia la espesura dejando {herb}."
+ways.druid.cursedBeast.cleansed,"La maldición se quiebra en luz esmeralda. Libre al fin, {name} salta hacia la espesura dejando {herb}."
+ways.wildcraft.lureCalmed,El Cebo Corazón Salvaje calma a {count} bestia(s) cercana(s); acércate para forjar un Vínculo salvaje.
+ways.wildbond.opt.rename,Renombrar
+ways.wildbond.opt.saveName,Guardar

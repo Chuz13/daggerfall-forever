@@ -13908,3 +13908,25 @@ ways.trap.blocked,Kan ikke legge ut fellen nå.
 ways.druid.form.noCast,Du kan ikke kaste formler i dyreform.
 ways.fletch.title,Feltpilmakeri
 ways.arrow.selectStandard,Velg vanlige piler
+ways.holdup.trailSensePrompt,Ferske spor og dempede hviskestemmer foran røper et bakhold langs veien.
+ways.holdup.trailSenseSlip,[Sporsans] Gå i en vid bue og smyg deg usett forbi
+ways.holdup.trailSenseFlank,[Smyger] Gå mot vinden og flankér lederen deres usett
+ways.holdup.trailSenseWalkIn,Trå åpent frem og konfrontér dem
+ways.holdup.trailSenseEvaded,Du følger ryggen i stillhet og lar landeveisrøverne vente ved en tom vei.
+ways.holdup.trailSenseFlanked,"Du glir usett inn på den høye flanken, med lederen deres rett i siktet."
+ways.travel.turnTablesOpt,[Smyger] Snu spillet — gå usett i flanken på dem
+ways.travel.turnTablesDone,Du smyger deg lydløst i flanken mens røverne vokter veien; lederen deres er merket som ditt bytte.
+ways.druid.nature.seedSpent,Plantet 1× Hellig Lund-frø
+ways.druid.cursedBeast.title,Knelende {name}
+ways.druid.cursedBeast.prompt,"Den plagede alfaen kneler, skjelvende under mørk fordervelse. Handle raskt før galskapen vender tilbake."
+ways.druid.cursedBeast.optCleansePoultice,Rens og slipp fri (bruker 1× Levende Omslag)
+ways.druid.cursedBeast.optCleanseSpriggan,Rens og slipp fri (Tornespriggan-rite)
+ways.druid.cursedBeast.optCleanseRoll,Rens og slipp fri (Helbredelse / Forandring)
+ways.druid.cursedBeast.optBond,Bind som vill følgesvenn (Villbånd)
+ways.druid.cursedBeast.optLeave,La være i fred
+ways.druid.cursedBeast.cleanseFail,Fordervelsen stritter imot riten din; beistet kaster seg tilbake i kampen!
+ways.druid.cursedBeast.cleansedPoultice,Det Levende Omslaget trekker ut fordervelsen. Endelig fri bykser {name} ut i villmarken og etterlater {herb}.
+ways.druid.cursedBeast.cleansed,Forbannelsen brister i smaragdgrønt lys. Endelig fri bykser {name} ut i villmarken og etterlater {herb}.
+ways.wildcraft.lureCalmed,Villhjerte-lokkemiddel roer {count} villdyr i nærheten; gå nærmere for å knytte et Villbånd.
+ways.wildbond.opt.rename,Gi nytt navn
+ways.wildbond.opt.saveName,Lagre

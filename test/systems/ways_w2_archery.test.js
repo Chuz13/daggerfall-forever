@@ -31,6 +31,7 @@ import {
   updateBowDrawCadence,
   sampleBowReleaseCadence,
   bowCadenceVisualState,
+  bowCadenceFovRad,
   rangerBowCombatMods,
   resolveRangerArrowHitEffects,
   drainFoeFatigueWithClassicFallback,
@@ -62,7 +63,8 @@ import { blowK } from '../../src/ai/tells.js';
 import { EnemyAI } from '../../src/characters/enemy/enemyMotor.js';
 import { fletchYield, fletchBatch5, fletchCustomArrow } from '../../src/systems/fletching.js';
 import { useItem } from '../../src/systems/useItem.js';
-import { playerArrowHitFoe } from '../../src/combat/arrowFlight.js';
+import { ArrowFlight, playerArrowHitFoe, burstElementalArrowAt } from '../../src/combat/arrowFlight.js';
+import { Collider } from '../../src/player/collider.js';
 import { markQuiver, refundQuiver, QUIVER_TEMPLATES } from '../../src/systems/arena/arenaQuiver.js';
 import { restCost, restBlock, REST_KIND } from '../../src/systems/survival/rest.js';
 import { canFieldDressCorpse, fieldDressCorpse } from '../../src/scenes/corpseMarker.js';
@@ -801,5 +803,81 @@ describe('Ways W2: Traps (#785..#789), Frontier v2 Ally Immunity & Bushcraft', (
     // When player steps in front and is spotted -> _investigate MUST cancel immediately!
     motor._step(0.05, [0, 0, 10], null, false, false);
     assert.equal(motor._investigate, null, 'spotting the player cancels ai._investigate immediately');
+  });
+
+  it('regression (#4a, #5a, consumption): wall/ground #773/#774 AoE burst, bowCadenceFovRad zoom, #764 fletch consumption & #761 mid-toss drop', () => {
+    const player = makePlayer(14);
+    swearRangerAtRank(player, 3);
+    const bow = createWeapon(WEAPONS.Long_Bow, WEAPON_MATERIALS.Steel, () => 0);
+
+    // 1. #4a: Wall hit with #773 Pitch-Fire bursts 2.5m fire + burn, spares Frontier ally, honors aoeSelfFriendlyFire
+    const quadIdx = new Uint32Array([0, 1, 2, 0, 2, 3]);
+    const I = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+    const wallCollider = new Collider(() => 0);
+    wallCollider.addMesh('wall', new Float32Array([-5, -5, 5, 5, -5, 5, 5, 5, 5, -5, 5, 5]), quadIdx, I);
+    const raider = { dead: false, allied: false, hostile: true, entity: { name: 'Raider', health: 100, maxHealth: 100, fatigue: 100 * FATIGUE_MULTIPLIER }, ai: { feet: [1.0, 0, 4.8], slowUntil: 0, slowMult: 1 } };
+    const watchman = { dead: false, allied: true, hostile: false, crimeOnAssault: true, entity: { name: 'Watchman', health: 100, maxHealth: 100 }, ai: { feet: [0.5, 0, 4.8], slowUntil: 0, slowMult: 1 } };
+    const surfHits = [];
+    let selfDmgs = 0;
+    setPref('aoeAllyFriendlyFire', false);
+    setPref('aoeSelfFriendlyFire', false);
+
+    const flight = new ArrowFlight({ getGpuMesh: () => null, collider: wallCollider });
+    flight.fire([0, 1.5, 3.8], [0, 0, 1], { fromPlayer: true, weapon: bow, arrowTemplate: 773, muzzle: { world: [0, 1.5, 3.8] } });
+    for (let i = 0; i < 20 && flight.arrows.some((a) => !a.dead); i++) {
+      flight.update(0.05, {
+        playerEntity: player,
+        playerFeet: [0, 0, 3.8],
+        foeTargets: [{ feet: raider.ai.feet, ref: raider }, { feet: watchman.ai.feet, ref: watchman }],
+        onSurfaceArrowDamage: (f, d) => surfHits.push({ name: f.entity.name, d }),
+        hurtPlayer: (d) => { selfDmgs += d; },
+      });
+    }
+    assert.ok(surfHits.some((x) => x.name === 'Raider'), '#773 wall hit splashes nearby hostile foe');
+    assert.equal(surfHits.some((x) => x.name === 'Watchman'), false, '#773 wall hit spares Frontier v2 ally');
+    assert.equal(selfDmgs, 0, 'aoeSelfFriendlyFire=false spares player');
+
+    // Enable aoeSelfFriendlyFire & test #774 Hoarfrost ground burst (slow + fatigue drain + self dmg)
+    setPref('aoeSelfFriendlyFire', true);
+    const frostHits = [];
+    const frostRes = burstElementalArrowAt(774, [1.2, 0, 4.8], {
+      playerEntity: player,
+      playerFeet: [1.5, 0, 4.8],
+      foes: [raider, watchman],
+      dealDamage: (f, d) => frostHits.push({ name: f.entity.name, d }),
+      hurtPlayer: (d) => { selfDmgs += d; },
+      nowS: 500,
+    });
+    assert.equal(frostRes.hitCount, 1);
+    assert.equal(frostRes.selfHit, true);
+    assert.ok(selfDmgs > 0, 'aoeSelfFriendlyFire=true applies self splash damage');
+    assert.equal(raider.ai.slowMult, 0.70, '#774 surface burst slows nearby foe');
+    assert.ok(raider.entity.fatigue < 100 * FATIGUE_MULTIPLIER, '#774 surface burst drains foe fatigue');
+
+    // 2. #5a: Hunter's Cadence -6 deg draw camera FOV zoom honors combatFeel & prefersReducedMotion
+    resetBowCadence();
+    setPref('combatFeel', 'modern');
+    setPref('dffWayRangerBow', 'full');
+    updateBowDrawCadence(0.8, { drawing: true, bowDrawback: true, weapon: bow, entity: player });
+    const fovZoom = bowCadenceFovRad();
+    assert.ok(fovZoom < -0.05 && fovZoom >= (-6.01 * Math.PI) / 180, `expected smooth negative FOV rad, got ${fovZoom}`);
+    setPref('combatFeel', 'off');
+    assert.equal(bowCadenceFovRad(), 0, 'combatFeel=off zeroes bow cadence FOV zoom');
+    setPref('combatFeel', 'modern');
+    resetBowCadence();
+    assert.equal(bowCadenceFovRad(), 0, 'resetBowCadence zeroes FOV zoom');
+
+    // 3. Fletching consumption: carrying #764 Wyrd Pitch consumes 1x #764 when boosting standard arrows & grants craft deeds
+    const twigs = { templateIndex: 8, stackCount: 2 };
+    const pitch = { templateIndex: 764, stackCount: 2 };
+    player.items = [twigs, pitch];
+    const deedsBefore = getWaysState().sworn.ranger.deeds;
+    const fletched = useItem(twigs, player.items, { entity: player, localItems: player.items });
+    assert.equal(fletched.count, 30, '#764 boosts fletched batch to 30');
+    assert.equal(pitch.stackCount, 1, '1x #764 Wyrd Pitch was actually consumed (never infinite 30x!)');
+    assert.ok(getWaysState().sworn.ranger.deeds > deedsBefore, 'Ranger fletching grants craft deeds');
+
+    // 4. Trap arming rejects missing trap item
+    assert.equal(beginTrapArming(createRangerTrap(785, 1, { ensureArt: false }), { ...player, items: [] }).reason, 'missing');
   });
 });

@@ -208,7 +208,7 @@ test('COH-WAYS-BH-1: world.js, hostMagic.js, useItem.js, and growthTab.js wire l
   assert.match(worldSrc, /checkArrowHitsTrap:/, 'world.js exterior arrows.update must wire checkArrowHitsTrap');
   assert.match(worldSrc, /arrowTemplate:\s*shot\.arrowTemplate/, 'world.js exterior arrows.fire must pass arrowTemplate');
   assert.match(worldSrc, /waysHost\?\.lights\?\.\(\)/, 'world.js must feed waysHost.lights() into withPlayerLights');
-  assert.match(worldSrc, /modStartLoad:[\s\S]{0,400}waysHost\?\.onSceneReset\?\.\(\)/, 'same-dungeon QuickLoad modStartLoad must reset waysHost');
+  assert.match(worldSrc, /modStartLoad:[\s\S]{0,400}waysHost\?\.onSceneReset\?\.\([^)]*\)/, 'same-dungeon QuickLoad modStartLoad must reset waysHost');
   const cyclePos = worldSrc.indexOf("act === 'CycleArrow'");
   const extGatePos = worldSrc.indexOf("if (!townTalk.overlayActive && !isTacticalSimPaused() && (modes?.mode ?? 'exterior') === 'exterior')");
   assert.ok(cyclePos > 0 && extGatePos > cyclePos, 'CycleArrow must sit above the exterior-only key gate so it works in dungeons/interiors');

@@ -38,9 +38,13 @@ import {
   setWaysRefreshSink,
   setWaysUiActions,
   registerWayHudChipProvider,
+  isWayActive,
   recordWayDeed,
+  shiftWayHarmony,
   noteDiscoverySignal,
 } from '../../systems/ways/waysCore.js';
+import { registerEnemyDeathHandler } from '../corpseMarker.js';
+import { registerBeastPeaceCheck } from '../../characters/enemy/enemyMotor.js';
 import '../../systems/ways/waysFolds.js';
 import '../../systems/ways/wayPrimers.js';
 import {
@@ -69,6 +73,8 @@ import {
 } from '../../systems/ways/rangerTraps.js';
 import {
   DRUID_INNATE_TAGS,
+  activeDruidFormId,
+  isPeacefulToBeasts,
   ensureDruidInnateAbilities,
   setWildBondTargetChecker,
 } from '../../systems/ways/druidForms.js';
@@ -86,7 +92,10 @@ import {
   clearSacredGroveLight,
   useWildcraftItem,
   craftWildcraftItem,
+  countBotanicalFamily,
   forageFloraStandalone,
+  initDruidWildcraftHooks,
+  disposeDruidWildcraftHooks,
 } from '../../systems/ways/druidWildcraft.js';
 import { createBotanicalSightSampler } from '../herbHost.js';
 import { createTrackingHost } from './trackingHost.js';
@@ -125,6 +134,8 @@ let _restoreHookRegistered = false;
  *   isInfoMode?: () => boolean,
  *   foes?: () => Iterable<any>,
  *   herbs?: () => Iterable<any>,
+ *   profBook?: () => any,
+ *   standingCamps?: () => any[],
  *   waterSummary?: () => { rivers?: any[], lakes?: any[] }|null,
  *   bandOk?: (x: number, z: number) => boolean,
  *   bandNowMs?: () => number,
@@ -198,6 +209,8 @@ export function createWaysHost(deps = {}) {
     bandNowMs: deps.bandNowMs,
     tvScenePos: deps.tvScenePos,
     bandMake: deps.bandMake,
+    standingCamps: deps.standingCamps,
+    alertedCampKeys: deps.alertedCampKeys,
     builtPixels: deps.builtPixels,
     pixelTranslation: deps.pixelTranslation,
     automapRec: deps.automapRec,
@@ -221,7 +234,9 @@ export function createWaysHost(deps = {}) {
     dealDamage: deps.dealDamage,
     onTrapCrime: deps.onTrapCrime,
     onDeed: (bucket, amount) => {
-      recordWayDeed('ranger', { bucket, amount, entity: deps.playerEntity?.() });
+      const ent = deps.playerEntity?.();
+      recordWayDeed('ranger', { bucket, amount, entity: ent });
+      shiftWayHarmony('ranger', 2, { entity: ent });
     },
   });
 
@@ -292,6 +307,43 @@ export function createWaysHost(deps = {}) {
 
   const sampleBotanicalSight = createBotanicalSightSampler();
   setWildBondTargetChecker((target) => wildBondHost.isTargetEngaged(target));
+  registerBeastPeaceCheck((entity) => isPeacefulToBeasts(entity ?? deps.playerEntity?.() ?? null));
+  initDruidWildcraftHooks();
+
+  // Wire live combat kill deeds & organic discovery signals (threat-gated via recordWayDeed)
+  registerEnemyDeathHandler('ways:deeds', (deadEntity, opts = {}) => {
+    if (!waysMasterOn() || !deadEntity || deadEntity.isPlayer) return;
+    const ent = opts?.playerEntity ?? deps.playerEntity?.() ?? null;
+    if (!ent) return;
+    const foeLv = Number.isFinite(deadEntity.level) ? Number(deadEntity.level) : null;
+    const day = Math.floor((Number(deps.nowMinutes?.()) || 0) / 1440);
+    // Druid: kill in Wild Form or with active Wild-Bond companion
+    const inWildForm = Boolean(activeDruidFormId(ent));
+    const hasWildBuddy = wildBondHost.bodies().some((b) => b && !b.dead);
+    if (inWildForm || hasWildBuddy) {
+      noteDiscoverySignal('druid', 1);
+      if (isWayActive('druid')) {
+        recordWayDeed('druid', { bucket: 'field', amount: 6, day, entity: ent, foeLevel: foeLv });
+      }
+    }
+    // Ranger: kill with bow or marked quarry
+    const q = getActiveQuarry();
+    const isQuarryKill = Boolean(
+      q &&
+      (q.targetRef === opts?.foe ||
+        q.targetRef?.entity === deadEntity ||
+        (opts?.mobileType != null && q.mobileType === opts.mobileType) ||
+        (deadEntity.mobileType != null && q.mobileType === deadEntity.mobileType)),
+    );
+    const usedBow = Boolean(opts?.kind === 'arrow' || opts?.weapon?.templateIndex === 129 || opts?.weapon?.templateIndex === 130);
+    if (isQuarryKill || usedBow) {
+      noteDiscoverySignal('ranger', 1);
+      if (isWayActive('ranger')) {
+        recordWayDeed('ranger', { bucket: 'field', amount: isQuarryKill ? 10 : 6, day, entity: ent, foeLevel: foeLv });
+        if (isQuarryKill) shiftWayHarmony('ranger', 3, { entity: ent });
+      }
+    }
+  });
 
   function ensureAllInnateAbilities(ent) {
     if (!ent) return;
@@ -440,6 +492,7 @@ export function createWaysHost(deps = {}) {
       inTown: Boolean(deps.inTown?.()),
       onWater: Boolean(deps.onWater?.()),
       isOcean,
+      foes: deps.foes?.() ?? [],
       addLight: addDynamicLight,
       removeLight: removeDynamicLight,
       say: deps.say,
@@ -459,7 +512,8 @@ export function createWaysHost(deps = {}) {
 
   function craftWildcraft(templateIndex, opts = {}) {
     const ent = deps.playerEntity?.() ?? null;
-    const res = craftWildcraftItem(templateIndex, ent, opts);
+    const profBook = deps.profBook?.() ?? null;
+    const res = craftWildcraftItem(templateIndex, ent, { profBook, ...opts });
     if (res?.ok) {
       noteDiscoverySignal('druid', 1);
       deps.surfacePlayer?.();
@@ -524,14 +578,20 @@ export function createWaysHost(deps = {}) {
       return {
         kind: 'text',
         text: res?.message || '',
-        closesWindow: Boolean(res?.ok && tpl === DRUID_WILDCRAFT_TEMPLATES.sacredGroveSeed),
+        popToHUD: Boolean(res?.kind === 'channeling'),
+        closesWindow: Boolean(res?.ok && (tpl === DRUID_WILDCRAFT_TEMPLATES.sacredGroveSeed || res?.kind === 'channeling' || res?.closesWindow)),
       };
     };
     wcHandler.usable = () => druidHerbalismOn();
     registerItemUseHandler(tpl, wcHandler);
   }
 
-  setWaysUiActions({ forageFlora, craftWildcraft });
+  setWaysUiActions({
+    forageFlora,
+    craftWildcraft,
+    countBotanicalFamily: (fam) =>
+      countBotanicalFamily(deps.playerEntity?.() ?? null, fam, { profBook: deps.profBook?.() ?? null }),
+  });
 
   /** Tries reclaiming an owned trap under crosshair, or 1-tap examining/locking a track/quarry. */
   function tryReclaimOrExamine(eye = deps.playerEye?.() ?? deps.playerPos?.(), fwd = deps.playerFwd?.(), opts = {}) {
@@ -591,7 +651,10 @@ export function createWaysHost(deps = {}) {
       });
     }
 
-    druidHost.tick(dt, frameCtx);
+    druidHost.tick(dt, {
+      ...frameCtx,
+      inCombat: Boolean(frameCtx.inCombat ?? deps.inCombat?.()),
+    });
     druidNatureHost.tick(dt, frameCtx);
     stepWildcraftRuntime(dt, {
       paused: Boolean(frameCtx.paused),
@@ -640,7 +703,7 @@ export function createWaysHost(deps = {}) {
     if (tag === DRUID_INNATE_TAGS.bat) { druidHost.shiftForm('bat'); return true; }
     if (tag === DRUID_INNATE_TAGS.spriggan) { druidHost.shiftForm('spriggan'); return true; }
     if (tag === DRUID_INNATE_TAGS.ability) { druidHost.triggerFormAbility(); return true; }
-    if (tag === DRUID_INNATE_TAGS.commune) { druidHost.communeWithLand(); return true; }
+    if (tag === DRUID_INNATE_TAGS.commune) { druidHost.communeWithLand({ inCombat: Boolean(deps.inCombat?.()) }); return true; }
     if (tag === DRUID_INNATE_TAGS.weather) { druidHost.weatherHarmony(); return true; }
     return false;
   }
@@ -659,12 +722,33 @@ export function createWaysHost(deps = {}) {
         if (b?.id) _bandById.set(b.id, b);
       }
     }
-    return filterOwMarks(marks, {
+    const filtered = filterOwMarks(marks, {
       playerPos: deps.playerPos?.() ?? null,
       night: Boolean(deps.isNight?.()),
       bandTrailPoints,
       alertedCamps: deps.alertedCampKeys?.() ?? null,
     });
+    // Append nearby Druid Nature Defense disturbance marks (<= 3 px) when active
+    const pp = deps.playerPixel?.();
+    if (pp && Number.isFinite(pp.px) && Number.isFinite(pp.py) && typeof deps.pixelTranslation === 'function') {
+      const nMarks = druidNatureHost.overworldMarks(pp.px, pp.py);
+      if (nMarks.length > 0) {
+        const out = Array.isArray(filtered) ? [...filtered] : [];
+        for (const nm of nMarks) {
+          const origin = deps.pixelTranslation(nm.px, nm.py);
+          if (origin && Number.isFinite(origin[0]) && Number.isFinite(origin[2])) {
+            out.push({
+              key: nm.key,
+              kind: 'way_druid',
+              label: nm.label,
+              at: [origin[0], (origin[1] || 0) + 4, origin[2]],
+            });
+          }
+        }
+        return out;
+      }
+    }
+    return filtered;
   }
 
   /** Reveal gate for Overworld 3D band sprites (`tvBandSpritesStep`). */
@@ -720,7 +804,7 @@ export function createWaysHost(deps = {}) {
   }
 
   /** Clears transient Ways runtime state on scene change / QuickLoad / teleport (Frontier v2 safe). */
-  function onSceneReset() {
+  function onSceneReset(opts = {}) {
     _sceneTrailCache.clear();
     _bandById.clear();
     _dynamicLights.clear();
@@ -730,7 +814,7 @@ export function createWaysHost(deps = {}) {
     clearAetherFlares();
     resetBowCadence();
     cancelTrapArming();
-    druidHost.onSceneReset();
+    druidHost.onSceneReset(opts);
     wildBondHost.onSceneReset();
     druidNatureHost.onSceneReset();
     clearSacredGroveLight();
@@ -740,6 +824,9 @@ export function createWaysHost(deps = {}) {
   function dispose() {
     onSceneReset();
     _unsubStore();
+    registerEnemyDeathHandler('ways:deeds', null);
+    registerBeastPeaceCheck(null);
+    disposeDruidWildcraftHooks();
     setWildBondTargetChecker(null);
     setWaysUiActions(null);
     trackingHost.dispose();
@@ -807,6 +894,30 @@ export function createWaysHost(deps = {}) {
     communeWithLand: (opts) => druidHost.communeWithLand(opts),
     weatherHarmony: (opts) => druidHost.weatherHarmony(opts),
     onAutoRevertEvent: (reason) => druidHost.onAutoRevertEvent(reason),
+    checkAirborneLoadSafety: (ctx) => {
+      if (ctx && typeof ctx === 'object' && ('heightAboveGround' in ctx || 'grounded' in ctx)) {
+        return druidHost.checkAirborneLoadSafety(ctx);
+      }
+      const pl = deps.player?.();
+      const pos = pl?.pos ?? deps.playerPos?.();
+      const col = deps.collider?.();
+      let clearance = 0;
+      if (pos && pos.length >= 3 && Number.isFinite(pos[0]) && Number.isFinite(pos[1]) && Number.isFinite(pos[2])) {
+        const hit = col?.raycast?.([pos[0], pos[1] + 0.2, pos[2]], [0, -1, 0], 60);
+        if (Number.isFinite(hit)) clearance = hit - 0.2;
+        else if (typeof col?.heightAt === 'function') {
+          const gy = col.heightAt(pos[0], pos[2]);
+          if (Number.isFinite(gy)) clearance = pos[1] - gy;
+        } else if (typeof col?.raycast === 'function' && hit === Infinity) {
+          clearance = 60;
+        }
+      }
+      return druidHost.checkAirborneLoadSafety({
+        grounded: Boolean(pl?.grounded),
+        heightAboveGround: clearance,
+        inWater: Boolean(pl?.swimming),
+      });
+    },
     triggerBeastWhistle: (opts = {}) =>
       triggerBeastWhistle(deps.playerEntity?.() ?? null, {
         nowMin: Number(deps.nowMinutes?.()) || 0,

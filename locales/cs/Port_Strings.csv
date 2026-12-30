@@ -13908,3 +13908,25 @@ ways.trap.blocked,Past teď nelze nastražit.
 ways.druid.form.noCast,Ve zvířecí podobě nemůžete sesílat kouzla.
 ways.fletch.title,Polní výroba šípů
 ways.arrow.selectStandard,Zvolit obyčejné šípy
+ways.holdup.trailSensePrompt,Čerstvé stopy a tlumený šepot vpředu prozrazují léčku čekající u cesty.
+ways.holdup.trailSenseSlip,[Stopařův instinkt] Obejít obloukem a proklouznout nepozorovaně
+ways.holdup.trailSenseFlank,[Stopař] Obejít proti větru a nepozorovaně vpadnout jejich vůdci do boku
+ways.holdup.trailSenseWalkIn,Vykročit otevřeně a postavit se jim
+ways.holdup.trailSenseEvaded,Tiše obejdeš hřeben a necháš lapky číhat u prázdné cesty.
+ways.holdup.trailSenseFlanked,"Nepozorovaně se dostaneš na vyvýšený bok, jejich vůdce přímo na mušce."
+ways.travel.turnTablesOpt,[Stopař] Obrátit role — obejít je nepozorovaně do boku
+ways.travel.turnTablesDone,"Tiše se přesuneš do boku, zatímco nájezdníci hlídají cestu; jejich vůdce je označen jako tvá kořist."
+ways.druid.nature.seedSpent,Zasazeno 1× Semeno Posvátného háje
+ways.druid.cursedBeast.title,Klekající {name}
+ways.druid.cursedBeast.prompt,"Ztrápený vůdce smečky pokleká a chvěje se temnou nákazou. Jednej rychle, než se šílenství vrátí."
+ways.druid.cursedBeast.optCleansePoultice,Očistit a propustit (spotřebuje 1× Živý obklad)
+ways.druid.cursedBeast.optCleanseSpriggan,Očistit a propustit (Rituál trnového spriggany)
+ways.druid.cursedBeast.optCleanseRoll,Očistit a propustit (Obnova / Proměna)
+ways.druid.cursedBeast.optBond,Spoutat jako divokého společníka (Divoké pouto)
+ways.druid.cursedBeast.optLeave,Nechat v pokoji
+ways.druid.cursedBeast.cleanseFail,Nákaza se tvému rituálu vzepře; šelma se znovu vrhá do boje!
+ways.druid.cursedBeast.cleansedPoultice,Živý obklad vytáhne nákazu. Konečně svobodný {name} prchá do divočiny a zanechává {herb}.
+ways.druid.cursedBeast.cleansed,Kletba puká ve smaragdovém světle. Konečně svobodný {name} prchá do divočiny a zanechává {herb}.
+ways.wildcraft.lureCalmed,Vnadidlo divokého srdce zklidní {count} divoké zvěře poblíž; přistup a navaž Divoké pouto.
+ways.wildbond.opt.rename,Přejmenovat
+ways.wildbond.opt.saveName,Uložit

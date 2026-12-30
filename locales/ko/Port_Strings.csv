@@ -13908,3 +13908,25 @@ ways.trap.blocked,지금은 덫을 설치할 수 없습니다.
 ways.druid.form.noCast,야수 형상에서는 마법을 시전할 수 없습니다.
 ways.fletch.title,야외 화살 제작
 ways.arrow.selectStandard,일반 화살 선택
+ways.holdup.trailSensePrompt,앞쪽의 선명한 발자국과 낮은 속삭임이 길목에 숨은 매복을 드러냅니다.
+ways.holdup.trailSenseSlip,[흔적 감각] 크게 우회해 들키지 않고 지나간다
+ways.holdup.trailSenseFlank,[추적자] 바람을 거슬러 돌아 두목의 측면을 몰래 노린다
+ways.holdup.trailSenseWalkIn,당당히 앞으로 나서 맞선다
+ways.holdup.trailSenseEvaded,능선을 소리 없이 우회해 노상강도들을 텅 빈 길에 남겨 두었습니다.
+ways.holdup.trailSenseFlanked,들키지 않고 높은 측면으로 미끄러져 들어가 두목을 정확히 조준했습니다.
+ways.travel.turnTablesOpt,[추적자] 전세 역전 — 몰래 측면으로 우회한다
+ways.travel.turnTablesDone,약탈자들이 길을 살피는 사이 소리 없이 측면으로 돌아갔습니다. 두목이 사냥감으로 지정되었습니다.
+ways.druid.nature.seedSpent,신성한 숲의 씨앗 1개를 심었습니다
+ways.druid.cursedBeast.title,무릎 꿇은 {name}
+ways.druid.cursedBeast.prompt,고통받는 우두머리 야수가 어두운 역병에 떨며 무릎 꿇었습니다. 광기가 돌아오기 전에 서두르십시오.
+ways.druid.cursedBeast.optCleansePoultice,정화하고 풀어주기 (살아있는 찜질약 1개 소모)
+ways.druid.cursedBeast.optCleanseSpriggan,정화하고 풀어주기 (가시 스프리건 의식)
+ways.druid.cursedBeast.optCleanseRoll,정화하고 풀어주기 (회복 / 변화)
+ways.druid.cursedBeast.optBond,야생 동료로 결속 (야생의 유대)
+ways.druid.cursedBeast.optLeave,평화롭게 떠나기
+ways.druid.cursedBeast.cleanseFail,역병이 의식에 반발하며 야수가 다시 싸움에 뛰어듭니다!
+ways.druid.cursedBeast.cleansedPoultice,살아있는 찜질약이 역병을 뽑아냈습니다. 마침내 풀려난 {name}은(는) {herb}을(를) 남기고 야생으로 달려갑니다.
+ways.druid.cursedBeast.cleansed,에메랄드빛 속에서 저주가 깨어졌습니다. 마침내 풀려난 {name}은(는) {herb}을(를) 남기고 야생으로 달려갑니다.
+ways.wildcraft.lureCalmed,야생심장 미끼가 주변 야수 {count}마리를 진정시켰습니다. 다가가 야생의 유대를 맺으십시오.
+ways.wildbond.opt.rename,이름 변경
+ways.wildbond.opt.saveName,저장

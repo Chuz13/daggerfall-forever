@@ -13908,3 +13908,25 @@ ways.trap.blocked,Δεν μπορείτε να στήσετε παγίδα τώ�
 ways.druid.form.noCast,Δεν μπορείτε να κάνετε ξόρκια σε θηριώδη μορφή.
 ways.fletch.title,Πεδινή κατασκευή βελών
 ways.arrow.selectStandard,Επιλογή απλών βελών
+ways.holdup.trailSensePrompt,Φρέσκα ίχνη και χαμηλόφωνοι ψίθυροι μπροστά προδίδουν ενέδρα στον δρόμο.
+ways.holdup.trailSenseSlip,[Αίσθηση ίχνους] Κάνε μεγάλο κύκλο και πέρασε απαρατήρητος
+ways.holdup.trailSenseFlank,[Ιχνηλάτης] Πλεύρισε κόντρα στον άνεμο τον αρχηγό τους απαρατήρητος
+ways.holdup.trailSenseWalkIn,Προχώρησε ανοιχτά και αντιμετώπισέ τους
+ways.holdup.trailSenseEvaded,"Παρακάμπτεις τη ράχη αθόρυβα, αφήνοντας τους ληστές να περιμένουν σε άδειο δρόμο."
+ways.holdup.trailSenseFlanked,"Γλιστράς απαρατήρητος στο ψηλό πλευρό, με τον αρχηγό τους ακριβώς στο στόχαστρο."
+ways.travel.turnTablesOpt,[Ιχνηλάτης] Ανέτρεψε την ενέδρα — πλεύρισέ τους απαρατήρητος
+ways.travel.turnTablesDone,Κυκλώνεις αθόρυβα το πλευρό τους όσο οι επιδρομείς κοιτούν τον δρόμο· ο αρχηγός τους σημαδεύτηκε ως θήραμα.
+ways.druid.nature.seedSpent,Φυτεύτηκε 1× Σπόρος Ιερού Άλσους
+ways.druid.cursedBeast.title,Γονατισμένος {name}
+ways.druid.cursedBeast.prompt,"Το βασανισμένο άλφα γονατίζει, τρέμοντας από σκοτεινή σήψη. Δράσε γρήγορα πριν επιστρέψει η τρέλα."
+ways.druid.cursedBeast.optCleansePoultice,Εξάγνισε και ελευθέρωσε (καταναλώνει 1× Ζωντανό Κατάπλασμα)
+ways.druid.cursedBeast.optCleanseSpriggan,Εξάγνισε και ελευθέρωσε (Τελετή Ακανθωτού Σπρίγκαν)
+ways.druid.cursedBeast.optCleanseRoll,Εξάγνισε και ελευθέρωσε (Αποκατάσταση / Αλλοίωση)
+ways.druid.cursedBeast.optBond,Σύνδεσε ως Άγριο Σύντροφο (Άγριος Δεσμός)
+ways.druid.cursedBeast.optLeave,Άφησε εν ειρήνη
+ways.druid.cursedBeast.cleanseFail,Η σήψη αντιστέκεται στην τελετή σου· το θηρίο ορμά ξανά στη μάχη!
+ways.druid.cursedBeast.cleansedPoultice,"Το Ζωντανό Κατάπλασμα τραβά έξω τη σήψη. Ελεύθερο πια, το {name} χάνεται στην άγρια φύση αφήνοντας {herb}."
+ways.druid.cursedBeast.cleansed,"Η κατάρα σπάει σε σμαραγδένιο φως. Ελεύθερο πια, το {name} χάνεται στην άγρια φύση αφήνοντας {herb}."
+ways.wildcraft.lureCalmed,Το Δόλωμα Άγριας Καρδιάς ηρεμεί {count} άγριο/α θηρίο/α κοντά· πλησίασε για να πλέξεις Άγριο Δεσμό.
+ways.wildbond.opt.rename,Μετονομασία
+ways.wildbond.opt.saveName,Αποθήκευση

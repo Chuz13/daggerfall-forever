@@ -36,6 +36,8 @@ import {
   wayRank,
   activeSynergyDef,
   recordWayDeed,
+  noteDiscoverySignal,
+  shiftWayHarmony,
 } from './waysCore.js';
 
 export const MAX_WILD_BONDS = 2;
@@ -404,6 +406,9 @@ export function bondWildBeast(foe, playerEntity, opts = {}) {
   wb.beasts.push(beast);
   ensureWildBondInnateAbilities(playerEntity);
   recordWayDeed(originWay, { bucket: 'field', amount: 12, entity: playerEntity });
+  shiftWayHarmony(originWay, 4, { entity: playerEntity });
+  noteDiscoverySignal('druid', 1);
+  noteDiscoverySignal('ranger', 1);
   notifyWaysChanged();
 
   return {
@@ -483,6 +488,7 @@ export function petWildBeast(id, nowMin = 0) {
       b.epithetIdx = 1;
       unlockedEpithet = true;
     }
+    if (isWayActive('druid')) shiftWayHarmony('druid', 2);
     notifyWaysChanged();
   }
   return {
@@ -518,6 +524,7 @@ export function feedWildBeast(id, playerEntity, rec = null) {
   if (prevTrust < WILD_BOND_TRUST_EPITHET_MIN && b.trust >= WILD_BOND_TRUST_EPITHET_MIN && !b.epithetIdx) {
     b.epithetIdx = 1;
   }
+  if (isWayActive('druid')) shiftWayHarmony('druid', 2, { entity: playerEntity });
   notifyWaysChanged();
   return {
     ok: true,
@@ -872,7 +879,10 @@ export function buildWildBondTameSpec(ctx) {
   } = ctx;
 
   const beastName = String(foe?.entity?.name || foe?.name || t('ways.wildbond.defaultName', 'Wild Beast'));
-  const gate = canBondWildBeast(foe, playerEntity, { usedLure, calmed });
+  const lureAlreadyCalmed = Boolean(foe?._wildheartCalmUntil && foe._wildheartCalmUntil > Date.now());
+  const effCalmed = Boolean(calmed || lureAlreadyCalmed);
+  const effUsedLure = Boolean(usedLure || lureAlreadyCalmed);
+  const gate = canBondWildBeast(foe, playerEntity, { usedLure: effUsedLure, calmed: effCalmed });
   const lines = [
     t('ways.wildbond.tameTitle', 'Wild-Bond: {name}', { name: beastName }),
     gate.ok
@@ -886,9 +896,9 @@ export function buildWildBondTameSpec(ctx) {
       label: `1 - ${t('ways.wildbond.opt.bond', 'Bond as Wild Companion')}`,
       action: () => {
         const res = bondWildBeast(foe, playerEntity, {
-          usedLure: usedLure || gate.hasLure,
-          consumeLure: !usedLure && gate.hasLure,
-          calmed,
+          usedLure: effUsedLure || gate.hasLure,
+          consumeLure: !effUsedLure && gate.hasLure,
+          calmed: effCalmed,
         });
         if (res.sound != null) playSound(res.sound);
         if (res.ok && res.beast) onBonded?.(foe, res.beast);

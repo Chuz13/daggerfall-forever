@@ -13908,3 +13908,25 @@ ways.trap.blocked,Ansaa ei voi virittää juuri nyt.
 ways.druid.form.noCast,Et voi loitsia petomuodossa.
 ways.fletch.title,Kenttänuolten valmistus
 ways.arrow.selectStandard,Valitse tavalliset nuolet
+ways.holdup.trailSensePrompt,Tuoreet jäljet ja vaimeat kuiskaukset edessä paljastavat tien varrella odottavan väijytyksen.
+ways.holdup.trailSenseSlip,[Jälkivaisto] Kierrä kaukaa ja livahda ohi huomaamatta
+ways.holdup.trailSenseFlank,[Vaanija] Kierrä vastatuuleen heidän johtajansa sivustaan huomaamatta
+ways.holdup.trailSenseWalkIn,Astu avoimesti esiin ja kohtaa heidät
+ways.holdup.trailSenseEvaded,Kierrät harjanteen äänettömästi ja jätät maantierosvot vahtimaan tyhjää tietä.
+ways.holdup.trailSenseFlanked,"Livahdat huomaamatta ylempään sivustaan, heidän johtajansa suoraan tähtäimessäsi."
+ways.travel.turnTablesOpt,[Vaanija] Käännä asetelma — kierrä heidän sivustaansa huomaamatta
+ways.travel.turnTablesDone,Kierrät äänettömästi sivustaan rosvojen vahtiessa tietä; heidän johtajansa on merkitty saaliiksesi.
+ways.druid.nature.seedSpent,Istutettu 1× Pyhän Lehdon Siemen
+ways.druid.cursedBeast.title,Polvistuva {name}
+ways.druid.cursedBeast.prompt,Riivattu johtajapeto polvistuu vapisten tumman turmeluksen alla. Toimi nopeasti ennen kuin raivo palaa.
+ways.druid.cursedBeast.optCleansePoultice,Puhdista ja vapauta (kuluu 1× Elävä Haude)
+ways.druid.cursedBeast.optCleanseSpriggan,Puhdista ja vapauta (Piikkisprigganin riitti)
+ways.druid.cursedBeast.optCleanseRoll,Puhdista ja vapauta (Parannus / Muutos)
+ways.druid.cursedBeast.optBond,Sido villikumppaniksi (Villiside)
+ways.druid.cursedBeast.optLeave,Jätä rauhaan
+ways.druid.cursedBeast.cleanseFail,Turmelus haraa riittiäsi vastaan; peto syöksyy takaisin taisteluun!
+ways.druid.cursedBeast.cleansedPoultice,Elävä Haude imee turmeluksen pois. Viimein vapaa {name} loikkaa erämaahan jättäen jälkeensä {herb}.
+ways.druid.cursedBeast.cleansed,Kirous murtuu smaragdinvihreässä valossa. Viimein vapaa {name} loikkaa erämaahan jättäen jälkeensä {herb}.
+ways.wildcraft.lureCalmed,Villisydämen Houkutin rauhoittaa {count} villipetoa lähellä; lähesty solmiaksesi Villisiteen.
+ways.wildbond.opt.rename,Nimeä uudelleen
+ways.wildbond.opt.saveName,Tallenna

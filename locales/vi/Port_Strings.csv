@@ -13908,3 +13908,25 @@ ways.trap.blocked,Không thể gài bẫy lúc này.
 ways.druid.form.noCast,Không thể niệm phép khi đang ở dạng thú.
 ways.fletch.title,Chế Tạo Tên Dã Ngoại
 ways.arrow.selectStandard,Chọn Mũi Tên Thường
+ways.holdup.trailSensePrompt,Dấu chân mới và tiếng thì thầm khe khẽ phía trước để lộ một ổ phục kích bên đường.
+ways.holdup.trailSenseSlip,[Cảm Giác Dấu Vết] Đi vòng rộng và lặng lẽ lướt qua không bị phát hiện
+ways.holdup.trailSenseFlank,[Thợ Săn Lặng Lẽ] Vòng ngược gió đánh tạt sườn thủ lĩnh của chúng mà không bị thấy
+ways.holdup.trailSenseWalkIn,Bước thẳng ra đối mặt trực diện
+ways.holdup.trailSenseEvaded,"Bạn men theo sườn dốc trong im lặng, bỏ lại bọn cướp đường canh chừng con đường trống."
+ways.holdup.trailSenseFlanked,"Bạn lặng lẽ chiếm lấy sườn cao mà không bị phát hiện, thủ lĩnh của chúng nằm gọn trong tầm ngắm."
+ways.travel.turnTablesOpt,[Thợ Săn Lặng Lẽ] Lật ngược thế cờ — vòng sang đánh tạt sườn chúng
+ways.travel.turnTablesDone,Bạn vòng lặng lẽ vào bên sườn khi bọn cướp còn canh đường; thủ lĩnh của chúng đã bị đánh dấu làm con mồi.
+ways.druid.nature.seedSpent,Đã gieo 1× Hạt Giống Rừng Thiêng
+ways.druid.cursedBeast.title,{name} Đang Quỳ Gối
+ways.druid.cursedBeast.prompt,"Con đầu đàn đau đớn khuỵu xuống, run rẩy dưới tai ương hắc ám. Hãy hành động nhanh trước khi cơn điên trở lại."
+ways.druid.cursedBeast.optCleansePoultice,Thanh Tẩy & Trả Tự Do (Dùng 1× Cao Đắp Sống)
+ways.druid.cursedBeast.optCleanseSpriggan,Thanh Tẩy & Trả Tự Do (Nghi Lễ Spriggan Gai)
+ways.druid.cursedBeast.optCleanseRoll,Thanh Tẩy & Trả Tự Do (Phục Hồi / Biến Đổi)
+ways.druid.cursedBeast.optBond,Kết Nối Làm Bạn Đồng Hành Hoang Dã (Hoang Liên)
+ways.druid.cursedBeast.optLeave,Để Yên Trong Hòa Bình
+ways.druid.cursedBeast.cleanseFail,Tai ương chống cự lại nghi lễ của bạn; con thú lại lao vào trận chiến!
+ways.druid.cursedBeast.cleansedPoultice,"Cao Đắp Sống rút sạch tai ương. Cuối cùng được tự do, {name} phóng vào rừng sâu, để lại {herb}."
+ways.druid.cursedBeast.cleansed,"Lời nguyền tan vỡ trong ánh sáng ngọc lục bảo. Cuối cùng được tự do, {name} phóng vào rừng sâu, để lại {herb}."
+ways.wildcraft.lureCalmed,Mồi Hoang Tâm làm dịu {count} dã thú gần đó; lại gần để kết lập Hoang Liên.
+ways.wildbond.opt.rename,Đổi tên
+ways.wildbond.opt.saveName,Lưu

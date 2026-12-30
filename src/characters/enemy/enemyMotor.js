@@ -89,6 +89,32 @@ import { coverDistance } from '../../ai/cover.js';   // TACT1: billboards are co
 import { groundHit } from '../../player/groundRay.js';   // AUDIT GROUND-BOLT C1: the clear shot meets the terrain, as the shot does
 import { tacticsStep, tacticsNow, breakWindup } from '../../ai/tactics.js';   // TACT2: the tactics brain; TELL1: its clock, for the stagger's end
 
+/** Cycle-free hook registered by `rangerTracking.js` (`rangerFoeSightMult`) for Windward & Shadow-Stalking. */
+var _foeSightMultProvider;
+export function registerFoeSightMultProvider(fn) {
+  _foeSightMultProvider = typeof fn === 'function' ? fn : undefined;
+}
+
+/** Cycle-free hook registered by `waysHost.js` / `druidForms.js` (`isPeacefulToBeasts`) for Thorn Spriggan beast peace. */
+var _beastPeaceCheck;
+export function registerBeastPeaceCheck(fn) {
+  _beastPeaceCheck = typeof fn === 'function' ? fn : undefined;
+}
+
+const ORDINARY_WILD_BEAST_IDS = new Set([
+  MOBILE_TYPES.Rat,
+  MOBILE_TYPES.GrizzlyBear,
+  MOBILE_TYPES.SabertoothTiger,
+  MOBILE_TYPES.Spider,
+  MOBILE_TYPES.Slaughterfish,
+  MOBILE_TYPES.GiantBat,
+  MOBILE_TYPES.GiantScorpion,
+  MOBILE_TYPES.Spriggan,
+  MOBILE_TYPES.Dreugh,
+  MOBILE_TYPES.Lamia,
+  MOBILE_TYPES.Harpy,
+]);
+
 // C15 knockback (EnemyMotor.KnockbackMovement): classic units through
 // the speed ratio. Stored speed clamps at 40; motion caps at 25; the
 // hurt anim rides speed > 5; decay is 5 per CLASSIC UPDATE.
@@ -535,6 +561,9 @@ export class EnemyAI {
     this.hasMagickaToCast = hasMagickaToCast ?? (() => false);
     this.flies = behaviour === 'Flying' || behaviour === 'Spectral';   // CanFly, verbatim
     this.swims = behaviour === 'Aquatic';
+    this.mobileId = mobileId;
+    this._provokedByPlayer = false;
+    this._rangerSightMult = 1.0;
     // Flyers, LEVITATORS and the slaughterfish aim for the target FACE
     // (PredictedTargetPos + targetHeight/2 above the center = feet +
     // height); other swimmers aim at the center (no ground flatten).
@@ -708,6 +737,20 @@ export class EnemyAI {
     // a foe either. Never seen, never heard, never stealth-detected, and the blind pursuit given up at once (no
     // giveUpTimer to spend, so no TakeAction); a seer sees no more of them than anyone does
     if (senses?.playerUnseen && this.targetIsLocalPlayer) { this.inSight = false; this.detected = false; this.giveUpTimer = 0; return; }
+    // WAYS-W3: Thorn Spriggan peaceful passage among ordinary non-boss wild beasts unless already provoked/hurt
+    if (
+      this.targetIsLocalPlayer &&
+      !this._provokedByPlayer &&
+      !this.ignoreBeastPeace &&
+      !this.hasEncounteredPlayer &&
+      this.giveUpTimer <= 0 &&
+      ORDINARY_WILD_BEAST_IDS.has(this.mobileId) &&
+      _beastPeaceCheck?.(senses?.playerEntity ?? null)
+    ) {
+      this.inSight = false;
+      this.detected = false;
+      return;
+    }
     // C-slice: EnemySenses clears actionDoor at every CanSeeTarget
     // (:879) and records the ray's blocking door; the host resolves
     // the key against its action registry for OpenDoors.
@@ -727,7 +770,23 @@ export class EnemyAI {
     // WORLD3 left unpatched, so the ray to a PEER was aimed at the LOCAL player's live capsule (0.9 crouched) planted
     // on the peer's feet, while _dist beside it already measured the peer's own.
     const _targetHeight = this._targetHeight();
-    this.inSight = canSeeTarget(this.collider, this.feet, this.yaw, this.height, playerFeet, _targetHeight, _blocker, this._dist, this.sightRadius);   // CAMP-SIGHT: undefined = SIGHT_RADIUS   // the sight-radius gate (:881) reads distanceToTarget
+    // WAYS-W2 (#6a): Windward (outdoors upwind) & Shadow-Stalking (dark unlit crouch) foe sight reduction
+    const _rawSightMult = (senses && this.targetIsLocalPlayer && _foeSightMultProvider)
+      ? Number(_foeSightMultProvider({
+          windV: senses.windV ?? null,
+          playerPos: playerFeet,
+          foePos: this.feet,
+          crouching: Boolean(senses.playerCrouching),
+          torchLit: Boolean(senses.playerTorchLit),
+          ambient: senses.ambient,
+          inDungeon: Boolean(senses.inDungeon),
+        }))
+      : 1.0;
+    const _sightMult = Number.isFinite(_rawSightMult) && _rawSightMult > 0 ? _rawSightMult : 1.0;
+    this._rangerSightMult = _sightMult;
+    const _baseSight = Number.isFinite(this.sightRadius) && this.sightRadius > 0 ? this.sightRadius : SIGHT_RADIUS;
+    const _effSight = _sightMult < 1 ? _baseSight * _sightMult : this.sightRadius;
+    this.inSight = canSeeTarget(this.collider, this.feet, this.yaw, this.height, playerFeet, _targetHeight, _blocker, this._dist, _effSight);   // CAMP-SIGHT: undefined = SIGHT_RADIUS   // the sight-radius gate (:881) reads distanceToTarget
     this.doorKey = _blocker.key;
     // AUDIT 24 (the re-read): DFU's NON-HOSTILE MODE is a TARGET drop,
     // not an action skip. EnemySenses.Update:321-327 nulls `target`
@@ -856,6 +915,7 @@ export class EnemyAI {
    * GetDestination carries the difference.
    */
   makeHostileToPlayer(ticks = GIVE_UP_TICKS, attackerFeet = null) {
+    this._provokedByPlayer = true;
     this.giveUpTimer = ticks;
     if (!attackerFeet) return;
     const at = [attackerFeet[0], attackerFeet[1], attackerFeet[2]];
@@ -885,7 +945,10 @@ export class EnemyAI {
       }
       this.giveUpTimer = ticks;
     }
-    if (attacker?.isPlayer) this.isHostile = true;
+    if (attacker?.isPlayer) {
+      this.isHostile = true;
+      this._provokedByPlayer = true;
+    }
   }
 
   /** EnemySenses.StealthCheck, verbatim: a NON-HOSTILE enemy inside a
@@ -941,7 +1004,10 @@ export class EnemyAI {
       ? (this._targetCandidate.stealthOf?.()
         ?? (typeof this._targetCandidate.entity?.skills === 'number' ? this._targetCandidate.entity.skills : 0))
       : (senses.playerStealth ?? 0);
-    const chance = stealthChance(this._dist, liveStealth);
+    const effStealthDist = !foeTarget && this._rangerSightMult > 0 && this._rangerSightMult < 1
+      ? this._dist / this._rangerSightMult
+      : this._dist;
+    const chance = stealthChance(effStealthDist, liveStealth);
     const rolls = senses.rolls ?? Math.random;
     return !dice100(chance, rolls());   // Dice100.FailedRoll(stealthChance) -> detected on a FAILED stealth roll
   }

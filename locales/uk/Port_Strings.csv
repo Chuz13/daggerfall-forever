@@ -13908,3 +13908,25 @@ ways.trap.blocked,Зараз неможливо встановити пастк�
 ways.druid.form.noCast,У звіриній подобі не можна чаклувати.
 ways.fletch.title,Польове виготовлення стріл
 ways.arrow.selectStandard,Обрати звичайні стріли
+ways.holdup.trailSensePrompt,Свіжі сліди та приглушений шепіт попереду виказують засідку при дорозі.
+ways.holdup.trailSenseSlip,[Чуття стежки] Обійти стороною й прослизнути непомітно
+ways.holdup.trailSenseFlank,[Слідопит] Зайти з навітряного боку у фланг їхньому ватажкові
+ways.holdup.trailSenseWalkIn,Вийти відкрито й зустріти їх віч-на-віч
+ways.holdup.trailSenseEvaded,"Ви безшумно оминаєте гребінь, залишаючи розбійників чатувати на порожній дорозі."
+ways.holdup.trailSenseFlanked,Ви непомітно займаєте фланг на пагорбі; їхній ватажок просто на прицілі.
+ways.travel.turnTablesOpt,[Слідопит] Перехопити ініціативу — зайти їм у фланг непомітно
+ways.travel.turnTablesDone,"Ви тихо заходите у фланг, поки нападники пильнують шлях; їхнього ватажка позначено як здобич."
+ways.druid.nature.seedSpent,Витрачено 1× Насіння Священного Гаю
+ways.druid.cursedBeast.title,Схилений {name}
+ways.druid.cursedBeast.prompt,"Змучений ватажок опустився на коліна, здригаючись від темної скверни. Дійте швидко, поки шаленство не повернулося."
+ways.druid.cursedBeast.optCleansePoultice,Очистити й відпустити (1× Живий компрес)
+ways.druid.cursedBeast.optCleanseSpriggan,Очистити й відпустити (обряд Тернового спріггана)
+ways.druid.cursedBeast.optCleanseRoll,Очистити й відпустити (Відновлення / Зміна)
+ways.druid.cursedBeast.optBond,Приручити як дикого супутника (Дикий зв'язок)
+ways.druid.cursedBeast.optLeave,Залишити з миром
+ways.druid.cursedBeast.cleanseFail,Скверна чинить опір обряду — звір знову кидається в бій!
+ways.druid.cursedBeast.cleansedPoultice,"Живий компрес витягує скверну. Звільнившись, {name} мчить у хащі, залишаючи {herb}."
+ways.druid.cursedBeast.cleansed,"Прокляття розсіюється в смарагдовому сяйві. Звільнившись, {name} мчить у хащі, залишаючи {herb}."
+ways.wildcraft.lureCalmed,"Приманка Дикого серця заспокоює диких звірів поблизу ({count}); підійдіть, щоб укласти Дикий зв'язок."
+ways.wildbond.opt.rename,Перейменувати
+ways.wildbond.opt.saveName,Зберегти

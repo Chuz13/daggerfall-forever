@@ -46,7 +46,7 @@ import { liveStat } from '../systems/statMods.js';
 import { getPref } from '../systems/uiPrefs.js';
 import { WORLD_MAP_TILE_DIM } from '../world/terrain/terrainTiles.js';
 import { noteAct } from '../systems/questlines/qlActs.js'; // QL11: the features' acts, heard by the running quests
-import { isWayActive, wayRank } from '../systems/ways/waysCore.js';
+import { isWayActive, wayRank, noteDiscoverySignal, recordWayDeed } from '../systems/ways/waysCore.js';
 import { druidHerbalismOn, gentleHarvestBonus } from '../systems/ways/druidWildcraft.js';
 import { PLANT_GROUP_TEMPLATES } from '../net/professionLaw.js';
 import { addItem } from '../systems/inventory.js';
@@ -371,7 +371,11 @@ export function herbKind({ book }) {
         else if (Number.isInteger(dataOrEntity.herb)) herbTpl = dataOrEntity.herb;
       }
       if (entity && Number.isInteger(herbTpl)) {
+        noteDiscoverySignal('druid', 1);
         const gh = applyDruidGentleHarvest(entity, herbTpl);
+        if (!gh.active && druidHerbalismOn() && isWayActive('druid')) {
+          recordWayDeed('druid', { bucket: 'craft', amount: 3, entity });
+        }
         if (gh.active && gh.bonusCount > 0) {
           entity.items ??= [];
           const grp = PLANT_GROUP_TEMPLATES.p1.includes(herbTpl) ? 'PlantIngredients1' : 'PlantIngredients2';

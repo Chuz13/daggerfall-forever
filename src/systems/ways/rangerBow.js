@@ -18,6 +18,7 @@
 
 import { WEAPONS } from '../../characters/weapons.js';
 import { getPref } from '../uiPrefs.js';
+import { prefersReducedMotion } from '../hitFlash.js';
 import { FATIGUE_MULTIPLIER } from '../effects.js';
 import {
   isCombatStaminaActive,
@@ -216,9 +217,21 @@ export function updateBowDrawCadence(dt, ctx = {}) {
     }
 
     // Subtle draw zoom (-6 deg), respecting prefersReducedMotion and combatFeelScale
-    const feelScale = Number.isFinite(ctx.combatFeelScale) ? Math.max(0, Math.min(1, /** @type {number} */ (ctx.combatFeelScale))) : 1;
-    const zoomTarget = ctx.prefersReducedMotion ? 0 : BOW_CADENCE_CONST.zoomDeg * feelScale * Math.min(1, tNow / prof.sweetMinS);
-    _cadence.zoomDeg = zoomTarget;
+    const reduced = ctx.prefersReducedMotion ?? prefersReducedMotion();
+    const prefFeel = getPref('combatFeel');
+    const liveFeelScale = prefFeel === 'off' ? 0 : prefFeel === 'subtle' ? 0.55 : 1;
+    const feelScale = Number.isFinite(ctx.combatFeelScale)
+      ? Math.max(0, Math.min(1, /** @type {number} */ (ctx.combatFeelScale)))
+      : liveFeelScale;
+    const zoomTarget = reduced || feelScale <= 0
+      ? 0
+      : BOW_CADENCE_CONST.zoomDeg * feelScale * Math.min(1, tNow / prof.sweetMinS);
+    if (reduced || feelScale <= 0) {
+      _cadence.zoomDeg = 0;
+    } else {
+      const alpha = Math.min(1, dt * 14);
+      _cadence.zoomDeg += (zoomTarget - _cadence.zoomDeg) * alpha;
+    }
 
     // Over-hold stamina drain (4-mode combatStamina contract):
     // - 'classic' / 'classicPlus': ZERO over-hold drain!
@@ -246,7 +259,15 @@ export function updateBowDrawCadence(dt, ctx = {}) {
     _cadence.inSweetSpot = false;
     _cadence.sweetPhase01 = 0;
     _cadence.overHolding = false;
-    _cadence.zoomDeg = 0;
+    if (ctx.prefersReducedMotion || prefersReducedMotion() || getPref('combatFeel') === 'off') {
+      _cadence.zoomDeg = 0;
+    } else if (Math.abs(_cadence.zoomDeg) > 0.01) {
+      const alpha = Math.min(1, dt * 16);
+      _cadence.zoomDeg *= 1 - alpha;
+      if (Math.abs(_cadence.zoomDeg) <= 0.02) _cadence.zoomDeg = 0;
+    } else {
+      _cadence.zoomDeg = 0;
+    }
   }
 
   return bowCadenceVisualState();
@@ -385,6 +406,15 @@ export function bowCadenceVisualState() {
     drawTimeS: _cadence.drawTimeS,
     lastRelease: _cadence.lastRelease,
   };
+}
+
+/** Smoothly damped camera vertical FOV delta in radians for Hunter's Cadence bow draw (`-6 deg` max).
+ *  Strictly returns `0` when Hunter's Cadence is off, `prefersReducedMotion()` is on, or `combatFeel` is `'off'`. */
+export function bowCadenceFovRad() {
+  if (!isRangerBowActive() || prefersReducedMotion() || getPref('combatFeel') === 'off') return 0;
+  const deg = _cadence.zoomDeg;
+  if (!Number.isFinite(deg) || Math.abs(deg) < 1e-4) return 0;
+  return (deg * Math.PI) / 180;
 }
 
 // ── Dual-Core Combat Helper (`formulas.js` + `pcaao.js`) ─────────────────────

@@ -13908,3 +13908,25 @@ ways.trap.blocked,Tidak dapat memasang perangkap sekarang.
 ways.druid.form.noCast,Anda tidak dapat merapal mantra dalam wujud buas.
 ways.fletch.title,Pembuatan Panah Lapangan
 ways.arrow.selectStandard,Pilih Panah Standar
+ways.holdup.trailSensePrompt,Jejak segar dan bisikan tertahan di depan menyingkap penyergapan di tepi jalan.
+ways.holdup.trailSenseSlip,[Naluri Jejak] Memutar jauh dan menyelinap lewat tanpa terlihat
+ways.holdup.trailSenseFlank,[Pengintai] Memutar melawan angin untuk mengepung pemimpin mereka tanpa terlihat
+ways.holdup.trailSenseWalkIn,Melangkah maju secara terbuka dan hadapi mereka
+ways.holdup.trailSenseEvaded,"Kau menyusuri punggung bukit dalam diam, meninggalkan para penyamun menunggu di jalan kosong."
+ways.holdup.trailSenseFlanked,"Kau menyelinap ke sisi tinggi tanpa terlihat, pemimpin mereka tepat dalam bidikanmu."
+ways.travel.turnTablesOpt,[Pengintai] Balikkan keadaan — memutar ke sisi mereka tanpa terlihat
+ways.travel.turnTablesDone,Kau memutar diam-diam ke sisi sementara para perampok mengawasi jalan; pemimpin mereka ditandai sebagai buruanmu.
+ways.druid.nature.seedSpent,Menanam 1× Benih Hutan Suci
+ways.druid.cursedBeast.title,{name} yang Berlutut
+ways.druid.cursedBeast.prompt,"Alfa yang tersiksa itu berlutut, gemetar di bawah wabah gelap. Bertindaklah cepat sebelum kegilaan kembali."
+ways.druid.cursedBeast.optCleansePoultice,Sucikan & Bebaskan (Menggunakan 1× Tapal Hidup)
+ways.druid.cursedBeast.optCleanseSpriggan,Sucikan & Bebaskan (Ritus Spriggan Duri)
+ways.druid.cursedBeast.optCleanseRoll,Sucikan & Bebaskan (Pemulihan / Perubahan)
+ways.druid.cursedBeast.optBond,Ikat sebagai Rekan Liar (Ikatan Liar)
+ways.druid.cursedBeast.optLeave,Tinggalkan dengan Damai
+ways.druid.cursedBeast.cleanseFail,Wabah itu melawan ritusmu; buas itu kembali menerjang ke pertarungan!
+ways.druid.cursedBeast.cleansedPoultice,"Tapal Hidup menarik keluar wabah. Akhirnya bebas, {name} melesat ke alam liar meninggalkan {herb}."
+ways.druid.cursedBeast.cleansed,"Kutukan pecah dalam cahaya zamrud. Akhirnya bebas, {name} melesat ke alam liar meninggalkan {herb}."
+ways.wildcraft.lureCalmed,Umpan Jantung Liar menenangkan {count} satwa liar di dekatmu; mendekatlah untuk menjalin Ikatan Liar.
+ways.wildbond.opt.rename,Ganti Nama
+ways.wildbond.opt.saveName,Simpan

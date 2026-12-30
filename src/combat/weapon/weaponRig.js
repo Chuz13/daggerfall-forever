@@ -123,7 +123,8 @@ import { isDfuCastMode, isTacticalCasting, tacticalCastElement, tacticalCastFram
 import { isStaminaWinded, setStaminaCueListener } from '../combatStamina.js';
 import { kickFx } from '../technique/techniqueFx.js';
 import { showWord } from '../../ui/hitNumbers.js';
-import { combatSimScale, onPlayerEnvHit } from '../combatFeel.js';
+import { combatSimScale, combatFeelScale, onPlayerEnvHit } from '../combatFeel.js';
+import { prefersReducedMotion } from '../../systems/hitFlash.js';
 import { playerHarmedWithin } from '../../systems/harmMark.js';   // RIFLE-STANCE: a foe's harm on the player - the fight a long gun's aim reads
 import { RIFLE_EASE } from '../gun/rifleStance.js';
 import { drawnPiece } from '../../net/appearanceLaw.js';   // APPEARANCES: a held weapon's look
@@ -2116,12 +2117,17 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
           entity,
           quarryMarked: Boolean(getActiveQuarry()),
           paceFilled: bowDrawbackOn ? 1 : bowFastPace().filled,
+          prefersReducedMotion: prefersReducedMotion(),
+          combatFeelScale: combatFeelScale(),
           say,
           onCancelDraw: () => {
             overHoldCancelled = true;
             playerWeapon.gesture(0, 0, true, dt, Math.max(c?.clientWidth ?? 1, c?.clientHeight ?? 1), { cancelHeld: true });
           },
         });
+      } else {
+        // #5a: release/switch away from bow smoothly restores FOV zoom to 0
+        updateBowDrawCadence(dt, { drawing: false, bowDrawback: true });
       }
       // AUDIT TECH1: no gesture while a technique's leap or dash is in the air - its strike is the landing's
       const strike = !overHoldCancelled && !paralyzed && (!blk.blocking || modernMouseCancel) && c && canAttack && !armLoosing && !techniqueFlying()

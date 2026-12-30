@@ -50,7 +50,7 @@
 import { drawText, measureText } from './text.js';
 import {
   RestSession, restPrompt, loiterPrompt, loiterLimitHours, cannotLoiterLines,
-  canRest, illegalRestWarning, illegalRestWarningText,
+  canRest, illegalRestWarning, illegalRestWarningText, remainingHoursRented,
   CANNOT_REST_MORE_THAN_99_HOURS_ID, MAX_REST_HOURS, PROMPT_MAX_CHARS, PROMPT_INITIAL,
   REST_TEXT,
 } from '../systems/rest/restSession.js';
@@ -70,16 +70,22 @@ import { setNecroRestManaLock } from '../systems/worldTick.js';
 import { t } from '../systems/textManager.js';
 import { canContemplateWays } from '../systems/ways/waysCore.js';
 
-/** WAYS OF TAMRIEL: true when resting at a campfire, shrine, or owned home, a host wired a paused `openWays` door, and the player has Ways to contemplate. */
+/** WAYS OF TAMRIEL (#3b): true when resting at a campfire, shrine, Sacred Grove, owned home, or rented inn room, a host wired a paused `openWays` door, no enemies are nearby, and the player has Ways to contemplate. */
 export function canReflectOnWaysAtRest(deps) {
   if (!deps || typeof deps.openWays !== 'function' || deps.enemiesNearby?.()) return false;
-  const place = deps.restPlace?.();
+  const place = deps.restPlace?.() ?? deps.place?.();
   const placeKind = deps.placeKind?.();
   const restPtKind = deps.restPoint?.()?.kind;
   const actPointKind = deps.restAct?.()?.point?.kind;
+  const hasRentedRoom = Boolean(
+    place?.rentedRoom ||
+    deps.hasRentedRoom?.() ||
+    (place?.room && remainingHoursRented(place.room, place.nowMinutes ?? deps.nowMinutes?.() ?? 0) > 0),
+  );
   const atSanctuary = !!(
-    place?.houseOwned || place?.homeBed || place?.nearCampfire || place?.nearShrine
-    || deps.nearCampfire?.() || deps.nearShrine?.()
+    place?.houseOwned || place?.homeBed || place?.nearCampfire || place?.nearShrine || place?.sacredGrove
+    || hasRentedRoom
+    || deps.nearCampfire?.() || deps.nearShrine?.() || deps.nearSacredGrove?.()
     || placeKind === 'camp' || placeKind === 'fire' || placeKind === 'shrine'
     || restPtKind === 'camp' || restPtKind === 'fire' || restPtKind === 'shrine'
     || actPointKind === 'camp' || actPointKind === 'fire' || actPointKind === 'shrine'

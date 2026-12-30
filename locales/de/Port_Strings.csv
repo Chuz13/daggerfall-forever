@@ -13908,3 +13908,25 @@ ways.trap.blocked,Falle kann jetzt nicht scharfgemacht werden.
 ways.druid.form.noCast,In Tiergestalt könnt Ihr keine Zauber wirken.
 ways.fletch.title,Feld-Pfeilmacherei
 ways.arrow.selectStandard,Standardpfeile wählen
+ways.holdup.trailSensePrompt,Frische Spuren und gedämpftes Flüstern voraus verraten einen Hinterhalt am Wegesrand.
+ways.holdup.trailSenseSlip,[Fährtensinn] Weit ausholen und ungesehen vorbeischleichen
+ways.holdup.trailSenseFlank,[Pirschjäger] Gegen den Wind ungesehen in die Flanke ihres Anführers ziehen
+ways.holdup.trailSenseWalkIn,Offen vortreten und sich ihnen stellen
+ways.holdup.trailSenseEvaded,Ihr umgeht den Höhenzug lautlos und lasst die Wegelagerer an einer leeren Straße warten.
+ways.holdup.trailSenseFlanked,Ihr gleitet unbemerkt in die erhöhte Flanke; ihr Anführer steht klar in eurem Visier.
+ways.travel.turnTablesOpt,[Pirschjäger] Den Spieß umdrehen — ungesehen in ihre Flanke ziehen
+ways.travel.turnTablesDone,"Ihr schleicht lautlos in die Flanke, während die Räuber die Straße bewachen; ihr Anführer ist als Beute markiert."
+ways.druid.nature.seedSpent,1× Samen des Heiligen Hains gepflanzt
+ways.druid.cursedBeast.title,Kniender {name}
+ways.druid.cursedBeast.prompt,"Das gepeinigte Leittier kniet nieder und erzittert unter dunkler Fäulnis. Handelt rasch, ehe der Wahnsinn zurückkehrt."
+ways.druid.cursedBeast.optCleansePoultice,Läutern & befreien (verbraucht 1× Lebender Umschlag)
+ways.druid.cursedBeast.optCleanseSpriggan,Läutern & befreien (Ritus des Dornenspriggans)
+ways.druid.cursedBeast.optCleanseRoll,Läutern & befreien (Wiederherstellung / Veränderung)
+ways.druid.cursedBeast.optBond,Als wilden Gefährten binden (Wildband)
+ways.druid.cursedBeast.optLeave,In Frieden ziehen lassen
+ways.druid.cursedBeast.cleanseFail,Die Fäulnis widersetzt sich eurem Ritus; die Bestie stürzt sich erneut ins Gefecht!
+ways.druid.cursedBeast.cleansedPoultice,"Der Lebende Umschlag zieht die Fäulnis heraus. Endlich frei, eilt {name} in die Wildnis und hinterlässt {herb}."
+ways.druid.cursedBeast.cleansed,"Der Fluch bricht in smaragdenem Licht. Endlich frei, eilt {name} in die Wildnis und hinterlässt {herb}."
+ways.wildcraft.lureCalmed,"Der Wildherz-Köder beruhigt {count} wilde Bestie(n) in der Nähe; tretet heran, um ein Wildband zu knüpfen."
+ways.wildbond.opt.rename,Umbenennen
+ways.wildbond.opt.saveName,Speichern

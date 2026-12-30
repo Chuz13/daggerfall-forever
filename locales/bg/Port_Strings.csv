@@ -13908,3 +13908,25 @@ ways.trap.blocked,Не може да поставите капана сега.
 ways.druid.form.noCast,Не можете да правите магии в зверска форма.
 ways.fletch.title,Полево оперение на стрели
 ways.arrow.selectStandard,Използвай обикновени стрели
+ways.holdup.trailSensePrompt,Пресни следи и сподавен шепот отпред издават засада край пътя.
+ways.holdup.trailSenseSlip,[Усет за следи] Заобиколи отдалеч и се промъкни незабелязано
+ways.holdup.trailSenseFlank,"[Следотърсач] Заобиколи срещу вятъра, за да обходиш водача им незабелязано"
+ways.holdup.trailSenseWalkIn,Пристъпи открито и се изправи срещу тях
+ways.holdup.trailSenseEvaded,"Тихо заобикаляш билото, оставяйки разбойниците да дебнат празен път."
+ways.holdup.trailSenseFlanked,Промъкваш се незабелязано по високия фланг; водачът им е точно на прицел.
+ways.travel.turnTablesOpt,[Следотърсач] Обърни играта — обходи ги по фланга незабелязано
+ways.travel.turnTablesDone,"Безшумно заемаш фланг, докато налетчиците дебнат пътя; водачът им е белязан като твоя плячка."
+ways.druid.nature.seedSpent,Засадено 1× Семе на Свещена горичка
+ways.druid.cursedBeast.title,Коленичил {name}
+ways.druid.cursedBeast.prompt,"Измъченият алфа звяр коленичи, потрепервайки от тъмна поквара. Действай бързо, преди лудостта да се върне."
+ways.druid.cursedBeast.optCleansePoultice,Пречисти и освободи (изразходва 1× Жив компрес)
+ways.druid.cursedBeast.optCleanseSpriggan,Пречисти и освободи (Обред на Трънния сприган)
+ways.druid.cursedBeast.optCleanseRoll,Пречисти и освободи (Възстановяване / Промяна)
+ways.druid.cursedBeast.optBond,Обвържи като див спътник (Дива връзка)
+ways.druid.cursedBeast.optLeave,Остави с мир
+ways.druid.cursedBeast.cleanseFail,Покварата се съпротивлява на обреда; звярът отново се хвърля в боя!
+ways.druid.cursedBeast.cleansedPoultice,"Живият компрес извлича покварата. Най-сетне свободен, {name} се втурва в пустошта, оставяйки {herb}."
+ways.druid.cursedBeast.cleansed,"Проклятието се разчупва в смарагдова светлина. Най-сетне свободен, {name} се втурва в пустошта, оставяйки {herb}."
+ways.wildcraft.lureCalmed,"Примамката Диво сърце укротява {count} див(и) звяр(а) наблизо; приближи се, за да сключиш Дива връзка."
+ways.wildbond.opt.rename,Преименувай
+ways.wildbond.opt.saveName,Запази

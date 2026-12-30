@@ -13908,3 +13908,25 @@ ways.trap.blocked,Impossible d’armer le piège pour le moment.
 ways.druid.form.noCast,Impossible de lancer des sorts sous forme bestiale.
 ways.fletch.title,Empennage de terrain
 ways.arrow.selectStandard,Choisir les flèches ordinaires
+ways.holdup.trailSensePrompt,Des traces fraîches et des murmures étouffés devant vous trahissent une embuscade sur le chemin.
+ways.holdup.trailSenseSlip,[Sens de la piste] Faire un large détour et passer sans être vu
+ways.holdup.trailSenseFlank,[Traqueur] Contourner face au vent pour prendre leur chef de flanc
+ways.holdup.trailSenseWalkIn,Avancer à découvert et les affronter
+ways.holdup.trailSenseEvaded,"Vous longez la crête en silence, laissant les brigands guetter une route vide."
+ways.holdup.trailSenseFlanked,"Vous vous glissez sans être vu sur le flanc élevé, leur chef droit dans votre ligne de mire."
+ways.travel.turnTablesOpt,[Traqueur] Renverser la situation — contourner pour les prendre de flanc
+ways.travel.turnTablesDone,Vous contournez silencieusement leur flanc tandis que les pillards surveillent la route ; leur chef est marqué comme proie.
+ways.druid.nature.seedSpent,1× Graine de Bosquet sacré plantée
+ways.druid.cursedBeast.title,{name} agenouillé
+ways.druid.cursedBeast.prompt,"L'alpha tourmenté s'agenouille, secoué par un fléau obscur. Agissez vite avant le retour de la folie."
+ways.druid.cursedBeast.optCleansePoultice,Purifier et libérer (consomme 1× Cataplasme vivant)
+ways.druid.cursedBeast.optCleanseSpriggan,Purifier et libérer (Rite de Spriggan d'épines)
+ways.druid.cursedBeast.optCleanseRoll,Purifier et libérer (Guérison / Altération)
+ways.druid.cursedBeast.optBond,Lier comme compagnon sauvage (Lien sauvage)
+ways.druid.cursedBeast.optLeave,Laisser en paix
+ways.druid.cursedBeast.cleanseFail,Le fléau résiste à votre rite ; la bête se relance dans la mêlée !
+ways.druid.cursedBeast.cleansedPoultice,"Le Cataplasme vivant extirpe le fléau. Enfin libre, {name} bondit vers les bois en laissant {herb}."
+ways.druid.cursedBeast.cleansed,"La malédiction se brise dans une lueur émeraude. Enfin libre, {name} bondit vers les bois en laissant {herb}."
+ways.wildcraft.lureCalmed,L'Appât Cœur-Sauvage apaise {count} bête(s) sauvage(s) proche(s) ; approchez pour tisser un Lien sauvage.
+ways.wildbond.opt.rename,Renommer
+ways.wildbond.opt.saveName,Enregistrer

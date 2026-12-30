@@ -13908,3 +13908,25 @@ ways.trap.blocked,Kan de val nu niet op scherp zetten.
 ways.druid.form.noCast,Je kunt geen spreuken uitspreken in beestvorm.
 ways.fletch.title,Veldpijlen maken
 ways.arrow.selectStandard,Kies standaardpijlen
+ways.holdup.trailSensePrompt,Verse sporen en gedempt gefluister voor je verraden een hinderlaag langs de weg.
+ways.holdup.trailSenseSlip,[Spoorgevoel] Ruim omtrekken en ongezien voorbij glippen
+ways.holdup.trailSenseFlank,[Besluiper] Tegen de wind in ongezien de flank van hun leider kiezen
+ways.holdup.trailSenseWalkIn,Openlijk naar voren stappen en hen trotseren
+ways.holdup.trailSenseEvaded,Je volgt de heuvelrug in stilte en laat de struikrovers wachten bij een lege weg.
+ways.holdup.trailSenseFlanked,"Je glipt ongezien naar de hoge flank, met hun leider recht in je vizier."
+ways.travel.turnTablesOpt,[Besluiper] De rollen omdraaien — ongezien hun flank omtrekken
+ways.travel.turnTablesDone,Je sluipt geruisloos naar de flank terwijl de rovers de weg bewaken; hun leider is gemarkeerd als jouw prooi.
+ways.druid.nature.seedSpent,1× Zaad van het Heilige Bos geplant
+ways.druid.cursedBeast.title,Knielende {name}
+ways.druid.cursedBeast.prompt,De gekwelde alfa knielt en beeft onder duistere verderf. Handel snel voordat de waanzin terugkeert.
+ways.druid.cursedBeast.optCleansePoultice,Zuiveren & bevrijden (verbruikt 1× Levend Kompres)
+ways.druid.cursedBeast.optCleanseSpriggan,Zuiveren & bevrijden (Doornspriggan-rite)
+ways.druid.cursedBeast.optCleanseRoll,Zuiveren & bevrijden (Herstel / Verandering)
+ways.druid.cursedBeast.optBond,Binden als wilde metgezel (Wilde Band)
+ways.druid.cursedBeast.optLeave,Met rust laten
+ways.druid.cursedBeast.cleanseFail,Het verderf verzet zich tegen je rite; het beest stort zich weer in de strijd!
+ways.druid.cursedBeast.cleansedPoultice,Het Levend Kompres trekt het verderf weg. Eindelijk vrij springt {name} de wildernis in en laat {herb} achter.
+ways.druid.cursedBeast.cleansed,De vloek breekt in smaragdgroen licht. Eindelijk vrij springt {name} de wildernis in en laat {herb} achter.
+ways.wildcraft.lureCalmed,Het Wildhart-lokaas kalmeert {count} wild(e) dier(en) in de buurt; nader om een Wilde Band te smeden.
+ways.wildbond.opt.rename,Hernoemen
+ways.wildbond.opt.saveName,Opslaan

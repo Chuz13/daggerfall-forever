@@ -13908,3 +13908,25 @@ ways.trap.blocked,Kan inte gillra fällan just nu.
 ways.druid.form.noCast,Du kan inte kasta besvärjelser i djurhamn.
 ways.fletch.title,Fältpiltillverkning
 ways.arrow.selectStandard,Välj vanliga pilar
+ways.holdup.trailSensePrompt,Färska spår och dämpade viskningar framöver avslöjar ett bakhåll längs vägen.
+ways.holdup.trailSenseSlip,[Spårsinne] Gå i en vid båge och smyg osedd förbi
+ways.holdup.trailSenseFlank,[Spårare] Gå mot vinden och flankera deras ledare osedd
+ways.holdup.trailSenseWalkIn,Kliv öppet fram och möt dem
+ways.holdup.trailSenseEvaded,Du följer åsen i tystnad och lämnar stråtrövarna väntande vid en tom väg.
+ways.holdup.trailSenseFlanked,Du glider osedd ut på den höga flanken med deras ledare rakt i siktet.
+ways.travel.turnTablesOpt,[Spårare] Vänd på steken — smyg osedd ut i deras flank
+ways.travel.turnTablesDone,Du smyger ljudlöst ut i flanken medan rövarna bevakar vägen; deras ledare är märkt som ditt byte.
+ways.druid.nature.seedSpent,Planterade 1× Helig Lund-frö
+ways.druid.cursedBeast.title,Knäböjande {name}
+ways.druid.cursedBeast.prompt,Den plågade alfan knäböjer och skälver under mörk fördärvelse. Handla snabbt innan vansinnet återvänder.
+ways.druid.cursedBeast.optCleansePoultice,Rena och släpp fri (förbrukar 1× Levande Omslag)
+ways.druid.cursedBeast.optCleanseSpriggan,Rena och släpp fri (Törnespriggan-rit)
+ways.druid.cursedBeast.optCleanseRoll,Rena och släpp fri (Helande / Förändring)
+ways.druid.cursedBeast.optBond,Bind som vild följeslagare (Vildband)
+ways.druid.cursedBeast.optLeave,Lämna i fred
+ways.druid.cursedBeast.cleanseFail,Fördärvet spjärnar emot din rit; besten kastar sig tillbaka in i striden!
+ways.druid.cursedBeast.cleansedPoultice,Det Levande Omslaget drar ut fördärvet. Äntligen fri spränger {name} ut i vildmarken och lämnar {herb}.
+ways.druid.cursedBeast.cleansed,Förbannelsen brister i smaragdgrönt ljus. Äntligen fri spränger {name} ut i vildmarken och lämnar {herb}.
+ways.wildcraft.lureCalmed,Vildhjärta-lockbete lugnar {count} vilda djur i närheten; närma dig för att knyta ett Vildband.
+ways.wildbond.opt.rename,Byt namn
+ways.wildbond.opt.saveName,Spara

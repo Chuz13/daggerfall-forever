@@ -13908,3 +13908,25 @@ ways.trap.blocked,Сейчас невозможно установить лов�
 ways.druid.form.noCast,В зверином облике нельзя творить заклинания.
 ways.fletch.title,Полевое изготовление стрел
 ways.arrow.selectStandard,Взять обычные стрелы
+ways.holdup.trailSensePrompt,Свежие следы и приглушённый шёпот впереди выдают засаду у дороги.
+ways.holdup.trailSenseSlip,[Чутьё тропы] Обойти стороной и проскользнуть незамеченным
+ways.holdup.trailSenseFlank,[Следопыт] Зайти с наветренной стороны во фланг их главарю
+ways.holdup.trailSenseWalkIn,Выйти открыто и встретить их лицом к лицу
+ways.holdup.trailSenseEvaded,"Вы бесшумно огибаете гребень, оставляя разбойников караулить пустую дорогу."
+ways.holdup.trailSenseFlanked,Вы незаметно занимаете фланг на возвышенности; их главарь прямо на мушке.
+ways.travel.turnTablesOpt,[Следопыт] Перехватить инициативу — зайти им во фланг незаметно
+ways.travel.turnTablesDone,"Вы бесшумно заходите во фланг, пока налётчики стерегут дорогу; их главарь помечен как добыча."
+ways.druid.nature.seedSpent,Потрачено 1× Семя Священной Рощи
+ways.druid.cursedBeast.title,Преклонённый {name}
+ways.druid.cursedBeast.prompt,"Измученный вожак опустился на колени, содрогаясь от тёмной порчи. Действуйте быстро, пока безумие не вернулось."
+ways.druid.cursedBeast.optCleansePoultice,Очистить и отпустить (1× Живой компресс)
+ways.druid.cursedBeast.optCleanseSpriggan,Очистить и отпустить (обряд Тернового сприггана)
+ways.druid.cursedBeast.optCleanseRoll,Очистить и отпустить (Восстановление / Изменение)
+ways.druid.cursedBeast.optBond,Приручить как дикого спутника (Дикая связь)
+ways.druid.cursedBeast.optLeave,Оставить с миром
+ways.druid.cursedBeast.cleanseFail,Порча сопротивляется обряду — зверь вновь бросается в бой!
+ways.druid.cursedBeast.cleansedPoultice,"Живой компресс вытягивает порчу. Освободившись, {name} уносится в чащу, оставляя {herb}."
+ways.druid.cursedBeast.cleansed,"Проклятие рассеивается в изумрудном свете. Освободившись, {name} уносится в чащу, оставляя {herb}."
+ways.wildcraft.lureCalmed,"Приманка Дикого сердца успокаивает диких зверей поблизости ({count}); подойдите, чтобы заключить Дикую связь."
+ways.wildbond.opt.rename,Переименовать
+ways.wildbond.opt.saveName,Сохранить

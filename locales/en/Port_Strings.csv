@@ -13908,3 +13908,25 @@ ways.trap.blocked,Cannot arm trap right now.
 ways.druid.form.noCast,You cannot cast spells in beast form.
 ways.fletch.title,Field Fletching
 ways.arrow.selectStandard,Draw Standard Arrows
+ways.holdup.trailSensePrompt,Fresh tracks and hushed whispers ahead betray an ambush waiting along the way.
+ways.holdup.trailSenseSlip,[Trail-Sense] Circle wide and slip past unseen
+ways.holdup.trailSenseFlank,[Stalker] Circle upwind to flank their leader unseen
+ways.holdup.trailSenseWalkIn,Step forward openly and confront them
+ways.holdup.trailSenseEvaded,"You skirt the ridge in silence, leaving the highwaymen waiting on an empty road."
+ways.holdup.trailSenseFlanked,"You slip onto the high flank unseen, their leader squarely in your sights."
+ways.travel.turnTablesOpt,[Stalker] Turn the tables — circle to flank them unseen
+ways.travel.turnTablesDone,You circle silently into the flank while the raiders watch the road; their leader is marked as your quarry.
+ways.druid.nature.seedSpent,Planted 1× Sacred Grove Seed
+ways.druid.cursedBeast.title,Kneeling {name}
+ways.druid.cursedBeast.prompt,"The tormented alpha kneels, shuddering under dark blight. Act swiftly before the madness returns."
+ways.druid.cursedBeast.optCleansePoultice,Cleanse & Free (Uses 1× Living Poultice)
+ways.druid.cursedBeast.optCleanseSpriggan,Cleanse & Free (Thorn Spriggan Rite)
+ways.druid.cursedBeast.optCleanseRoll,Cleanse & Free (Restoration / Alteration)
+ways.druid.cursedBeast.optBond,Bond as Wild Companion (Wild-Bond)
+ways.druid.cursedBeast.optLeave,Leave in Peace
+ways.druid.cursedBeast.cleanseFail,The blight bucks against your rite; the beast lunges back into the fray!
+ways.druid.cursedBeast.cleansedPoultice,"The Living Poultice draws out the blight. Freed at last, {name} bounds into the wilds, leaving {herb}."
+ways.druid.cursedBeast.cleansed,"The curse breaks in emerald light. Freed at last, {name} bounds into the wilds, leaving {herb}."
+ways.wildcraft.lureCalmed,The Wildheart Lure calms {count} wild beast(s) nearby; approach to extend a Wild-Bond.
+ways.wildbond.opt.rename,Rename
+ways.wildbond.opt.saveName,Save

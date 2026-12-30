@@ -13908,3 +13908,25 @@ ways.trap.blocked,Tuzak şu an kurulamaz.
 ways.druid.form.noCast,Canavar biçimindeyken büyü yapamazsın.
 ways.fletch.title,Saha Okçuluğu
 ways.arrow.selectStandard,Standart Okları Seç
+ways.holdup.trailSensePrompt,İlerideki taze izler ve kısık fısıltılar yol kenarında bekleyen bir pusuyu ele veriyor.
+ways.holdup.trailSenseSlip,[İz Sezgisi] Genişten dolan ve görünmeden sıyrıl
+ways.holdup.trailSenseFlank,[İzci] Rüzgârın tersinden dolanıp liderlerini görünmeden kuşat
+ways.holdup.trailSenseWalkIn,Açıkça öne çık ve onlarla yüzleş
+ways.holdup.trailSenseEvaded,Sırtı sessizce dolanarak haydutları boş bir yolda bekler hâlde bırakıyorsun.
+ways.holdup.trailSenseFlanked,Görünmeden yüksek yana süzülüyorsun; liderleri tam nişangâhında.
+ways.travel.turnTablesOpt,[İzci] Durumu tersine çevir — görünmeden yanlarına sark
+ways.travel.turnTablesDone,Akıncılar yolu gözetlerken sessizce yanlarına sarkıyorsun; liderleri avın olarak işaretlendi.
+ways.druid.nature.seedSpent,1× Kutsal Koru Tohumu ekildi
+ways.druid.cursedBeast.title,Diz Çökmüş {name}
+ways.druid.cursedBeast.prompt,Azap içindeki alfa karanlık bir afet altında titreyerek diz çöküyor. Cinnet dönmeden çabuk davran.
+ways.druid.cursedBeast.optCleansePoultice,Arındır ve Özgür Bırak (1× Canlı Lapa harcar)
+ways.druid.cursedBeast.optCleanseSpriggan,Arındır ve Özgür Bırak (Dikenli Spriggan Ayini)
+ways.druid.cursedBeast.optCleanseRoll,Arındır ve Özgür Bırak (Yenileme / Değişim)
+ways.druid.cursedBeast.optBond,Vahşi Yoldaş Olarak Bağla (Vahşi Bağ)
+ways.druid.cursedBeast.optLeave,Huzur İçinde Bırak
+ways.druid.cursedBeast.cleanseFail,Afet ayinine direniyor; canavar yeniden çarpışmaya atılıyor!
+ways.druid.cursedBeast.cleansedPoultice,"Canlı Lapa afeti çekip alıyor. Sonunda özgür kalan {name}, {herb} bırakarak yabanlara koşuyor."
+ways.druid.cursedBeast.cleansed,"Lanet zümrüt ışıkla kırılıyor. Sonunda özgür kalan {name}, {herb} bırakarak yabanlara koşuyor."
+ways.wildcraft.lureCalmed,Vahşi Yürek Yemi yakındaki {count} yaban hayvanını yatıştırıyor; Vahşi Bağ kurmak için yaklaş.
+ways.wildbond.opt.rename,Yeniden Adlandır
+ways.wildbond.opt.saveName,Kaydet

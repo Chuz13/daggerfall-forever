@@ -883,3 +883,66 @@ test('W3-REG3: PCAAO applies Ranger Silver-Bodkin materialOverride to weapon to-
     `PCAAO Silver-Bodkin materialOverride boosts weaponMatToHit (${notesSilver.diag.toHitParts.weaponMatToHit} > ${notesPlain.diag.toHitParts.weaponMatToHit})`,
   );
 });
+
+test('W3-POLISH #10a: Mid-air QuickLoad / Save-Load arms 4.0s Feather-Fall safety and live rituals shift Druid harmony', async () => {
+  const { armAirborneLoadFeatherSafety } = await import('../../src/systems/ways/druidForms.js');
+  const { getWayEntry } = await import('../../src/systems/ways/waysStore.js');
+
+  const p = makePlayer({ maxHealth: 100, health: 100 });
+  swearDruidAtRank(3, p);
+
+  // Grounded or low load does NOT arm Feather-Fall
+  resetDruidRuntime();
+  assert.equal(armAirborneLoadFeatherSafety({ grounded: true, heightAboveGround: 10, nowMs: 50_000 }), false);
+  assert.equal(armAirborneLoadFeatherSafety({ grounded: false, heightAboveGround: 1.2, nowMs: 50_000 }), false);
+  assert.equal(armAirborneLoadFeatherSafety({ grounded: false, heightAboveGround: 15, inWater: true, nowMs: 50_000 }), false);
+  assert.equal(isDruidFeatherGrace(p, 50_500), false);
+
+  // Airborne load (> 1.5m above ground) arms 4.0s Feather-Fall & player.slowFalling = true
+  const msgs = [];
+  const dh = createDruidHost({
+    playerEntity: () => p,
+    playerPos: () => [0, 25, 0],
+    weatherKind: () => 'thunder',
+    setWeatherKind: () => {},
+    nowMinutes: () => 2000,
+    say: (m) => msgs.push(m),
+  });
+  assert.equal(dh.checkAirborneLoadSafety({ grounded: false, heightAboveGround: 22, inWater: false, nowMs: 60_000 }), true);
+  assert.equal(isDruidFeatherGrace(p, 60_000 + 3900), true, 'Feather-Fall active for 4.0s after mid-air load');
+  assert.equal(isDruidFeatherGrace(p, 60_000 + DRUID_FEATHER_GRACE_S * 1000 + 1), false, 'Feather-Fall expires after 4.0s');
+
+  const motor = { waterSurfaceY: null, swimming: false, levitating: false, waterWalking: false, slowFalling: false };
+  armAirborneLoadFeatherSafety({ grounded: false, heightAboveGround: 10 });
+  applyMotorEffectFlags(motor, p);
+  assert.equal(motor.slowFalling, true, 'shared.js sets player.slowFalling=true during airborne-load Feather-Fall');
+
+  // Commune with the Land & Weather Harmony shift Druid harmony live (and Commune blocks in combat)
+  const beforeH = getWayEntry('druid').harmony;
+  const combBlocked = dh.communeWithLand({ inCombat: true, nowMinutes: 2000 });
+  assert.equal(combBlocked.ok, false);
+  const commOk = dh.communeWithLand({ inCombat: false, nowMinutes: 2000, instant: true });
+  assert.equal(commOk.ok, true);
+  assert.ok(getWayEntry('druid').harmony > beforeH, 'Commune shifts Druid harmony upward');
+  const afterCommH = getWayEntry('druid').harmony;
+  const wOk = dh.weatherHarmony({ nowMinutes: 2000 });
+  assert.equal(wOk.ok, true);
+  assert.ok(getWayEntry('druid').harmony > afterCommH, 'Weather Harmony shifts Druid harmony upward');
+  dh.dispose();
+
+  // Regression (#1 & #3): dungeonContext feeds isDruidFeatherGrace & isDruidFlying, and waysHost treats Infinity raycast miss as 60m clearance
+  const { readFileSync } = await import('node:fs');
+  const { createWaysHost } = await import('../../src/scenes/ways/waysHost.js');
+  const dunSrc = readFileSync(new URL('../../src/scenes/dungeonContext.js', import.meta.url), 'utf8');
+  assert.match(dunSrc, /get playerSlowFalling\(\)[\s\S]{0,120}isDruidFeatherGrace\(playerEntity\)/, 'dungeonContext.playerSlowFalling honors isDruidFeatherGrace');
+  assert.match(dunSrc, /playerLevitating:[\s\S]{0,120}isDruidFlying\(playerEntity\)/, 'dungeonContext.playerLevitating honors isDruidFlying');
+  resetDruidRuntime();
+  const shaftHost = createWaysHost({
+    playerEntity: () => p,
+    player: () => ({ grounded: false, swimming: false, pos: [0, 30, 0] }),
+    collider: () => ({ raycast: () => Infinity }),
+  });
+  assert.equal(shaftHost.checkAirborneLoadSafety(), true, 'Infinity downward raycast miss (deep shaft, no heightAt) arms Feather-Fall');
+  assert.equal(isDruidFeatherGrace(p), true);
+  shaftHost.dispose();
+});

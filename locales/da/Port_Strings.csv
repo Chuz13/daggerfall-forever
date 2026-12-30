@@ -13908,3 +13908,25 @@ ways.trap.blocked,Kan ikke lægge fælden lige nu.
 ways.druid.form.noCast,Du kan ikke kaste besværgelser i dyreskikkelse.
 ways.fletch.title,Feltpilemageri
 ways.arrow.selectStandard,Vælg almindelige pile
+ways.holdup.trailSensePrompt,Friske spor og dæmpede hvisken forude røber et baghold langs vejen.
+ways.holdup.trailSenseSlip,[Sporinstinkt] Gå i en vid bue og snig dig uset forbi
+ways.holdup.trailSenseFlank,[Jæger] Gå mod vinden og flankér deres leder uset
+ways.holdup.trailSenseWalkIn,Træd åbent frem og konfrontér dem
+ways.holdup.trailSenseEvaded,Du følger højdedraget i stilhed og efterlader landevejsrøverne ved en tom vej.
+ways.holdup.trailSenseFlanked,Du glider uset ud på den høje flanke med deres leder lige i sigtekornet.
+ways.travel.turnTablesOpt,[Jæger] Vend spillet — gå uset i flanken på dem
+ways.travel.turnTablesDone,"Du sniger dig lydløst ud i flanken, mens røverne vogter vejen; deres leder er mærket som dit bytte."
+ways.druid.nature.seedSpent,Plantede 1× Hellig Lund-frø
+ways.druid.cursedBeast.title,Knælende {name}
+ways.druid.cursedBeast.prompt,"Den plagede alfa knæler og skælver under mørk fordærv. Handl hurtigt, før galskaben vender tilbage."
+ways.druid.cursedBeast.optCleansePoultice,Rens og frigiv (bruger 1× Levende Omslag)
+ways.druid.cursedBeast.optCleanseSpriggan,Rens og frigiv (Torne-spriggan-ritual)
+ways.druid.cursedBeast.optCleanseRoll,Rens og frigiv (Helbredelse / Forandring)
+ways.druid.cursedBeast.optBond,Bind som vild ledsager (Vildbånd)
+ways.druid.cursedBeast.optLeave,Lad den være i fred
+ways.druid.cursedBeast.cleanseFail,Fordærvet kæmper imod dit ritual; bæstet kaster sig tilbage i kampen!
+ways.druid.cursedBeast.cleansedPoultice,Det Levende Omslag trækker fordærvet ud. Endelig fri springer {name} ud i vildmarken og efterlader {herb}.
+ways.druid.cursedBeast.cleansed,Forbandelsen brydes i smaragdgrønt lys. Endelig fri springer {name} ud i vildmarken og efterlader {herb}.
+ways.wildcraft.lureCalmed,Vildhjerte-lokkemad beroliger {count} vildt dyr i nærheden; nærm dig for at knytte et Vildbånd.
+ways.wildbond.opt.rename,Omdøb
+ways.wildbond.opt.saveName,Gem

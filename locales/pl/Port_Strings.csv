@@ -13908,3 +13908,25 @@ ways.trap.blocked,Nie można teraz uzbroić pułapki.
 ways.druid.form.noCast,W postaci bestii nie możesz rzucać zaklęć.
 ways.fletch.title,Polowe wyrabianie strzał
 ways.arrow.selectStandard,Wybierz zwykłe strzały
+ways.holdup.trailSensePrompt,Świeże tropy i stłumione szepty z przodu zdradzają zasadzkę czekającą przy drodze.
+ways.holdup.trailSenseSlip,[Zmysł tropiciela] Obejść szerokim łukiem i przemknąć niezauważenie
+ways.holdup.trailSenseFlank,"[Tropiciel] Zajść pod wiatr z flanki, by zaskoczyć ich przywódcę"
+ways.holdup.trailSenseWalkIn,Wyjść otwarcie i stawić im czoła
+ways.holdup.trailSenseEvaded,"Cicho omijasz grzbiet, zostawiając rozbójników na czatach przy pustym trakcie."
+ways.holdup.trailSenseFlanked,"Niezauważony zajmujesz wysoką flankę, mając ich przywódcę wprost na celowniku."
+ways.travel.turnTablesOpt,[Tropiciel] Odwrócić role — obejść ich z flanki niezauważenie
+ways.travel.turnTablesDone,"Bezszelestnie zachodzisz z flanki, gdy łupieżcy wypatrują traktu; ich przywódca zostaje oznaczony jako zwierzyna."
+ways.druid.nature.seedSpent,Zasiano 1× Nasiono Świętego Gaju
+ways.druid.cursedBeast.title,Klęczący {name}
+ways.druid.cursedBeast.prompt,"Udręczony samiec alfa klęka, dygocząc pod mroczną zarazą. Działaj szybko, nim powróci szał."
+ways.druid.cursedBeast.optCleansePoultice,Oczyść i uwolnij (zużywa 1× Żywy okład)
+ways.druid.cursedBeast.optCleanseSpriggan,Oczyść i uwolnij (Rytuał Cierniowej Wiły)
+ways.druid.cursedBeast.optCleanseRoll,Oczyść i uwolnij (Przywrócenie / Przemiana)
+ways.druid.cursedBeast.optBond,Zwiąż jako dzikiego towarzysza (Dzika Więź)
+ways.druid.cursedBeast.optLeave,Zostaw w spokoju
+ways.druid.cursedBeast.cleanseFail,Zaraza opiera się rytuałowi; bestia znów rzuca się w wir walki!
+ways.druid.cursedBeast.cleansedPoultice,"Żywy okład wyciąga zarazę. Wreszcie wolny {name} pomyka w dzicz, zostawiając {herb}."
+ways.druid.cursedBeast.cleansed,"Klątwa pęka w szmaragdowym blasku. Wreszcie wolny {name} pomyka w dzicz, zostawiając {herb}."
+ways.wildcraft.lureCalmed,"Przynęta Dzikiego Serca uspokaja dzikie bestie w pobliżu ({count}); podejdź, by zawiązać Dziką Więź."
+ways.wildbond.opt.rename,Zmień imię
+ways.wildbond.opt.saveName,Zapisz

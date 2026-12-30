@@ -336,6 +336,7 @@ export function createRangerTrap(templateIndex, count = 1, opts = {}) {
  *   inCombat: boolean,
  *   targetPos: number[]|null,
  *   wildheartBoosted: boolean,
+ *   forcedWildheart?: boolean,
  * } | null} */
 let _arming = null;
 
@@ -402,6 +403,12 @@ export function beginTrapArming(item, entity, ctx = {}) {
     ctx.say?.(message);
     return { ok: false, reason: 'busy', message };
   }
+  if (Array.isArray(entity.items)) {
+    const hasTrap = entity.items.some((it) => it && !it.questItem && (it === item || it.templateIndex === def.index) && (it.stackCount ?? 1) > 0);
+    if (!hasTrap) {
+      return { ok: false, reason: 'missing' };
+    }
+  }
 
   // 4-mode combatStamina check: Winded locks trap arming in 'combat'/'light'; 0 flat cost in 'classic'/'classicPlus'
   let staminaRaw = 0;
@@ -420,9 +427,10 @@ export function beginTrapArming(item, entity, ctx = {}) {
   const baseDur = def.instantToss ? def.armOocS : (ctx.inCombat ? def.armCombatS : def.armOocS);
   const durationS = Math.max(0.15, baseDur * speedMult);
 
+  const forcedWildheart = Boolean(ctx.wildheartBoosted);
   const wildheartBoosted =
     def.index === RANGER_TRAP_TEMPLATES.huntersLure &&
-    Boolean(ctx.wildheartBoosted || consumeWildheartLureForTrap(entity, { consume: false }));
+    Boolean(forcedWildheart || consumeWildheartLureForTrap(entity, { consume: false }));
 
   _arming = {
     item,
@@ -434,6 +442,7 @@ export function beginTrapArming(item, entity, ctx = {}) {
     inCombat: Boolean(ctx.inCombat),
     targetPos: Array.isArray(ctx.targetPos) ? [...ctx.targetPos] : null,
     wildheartBoosted,
+    forcedWildheart,
   };
 
   return { ok: true, instant: def.instantToss, durationS };
@@ -498,8 +507,10 @@ export function stepTrapArming(dt, ctx = {}) {
     noteStaminaSpend(done.entity, done.staminaRaw, { triggerWinded: true, combatAction: done.inCombat });
   }
 
+  let finalWildheartBoosted = false;
   if (done.wildheartBoosted && done.def.index === RANGER_TRAP_TEMPLATES.huntersLure) {
-    consumeWildheartLureForTrap(done.entity, { consume: true });
+    const spent = consumeWildheartLureForTrap(done.entity, { consume: true });
+    finalWildheartBoosted = spent || Boolean(done.forcedWildheart);
   }
   return {
     state: 'completed',
@@ -508,7 +519,7 @@ export function stepTrapArming(dt, ctx = {}) {
     trapItem: done.item,
     def: done.def,
     targetPos: done.targetPos,
-    wildheartBoosted: done.wildheartBoosted,
+    wildheartBoosted: finalWildheartBoosted,
   };
 }
 

@@ -2752,7 +2752,11 @@ export function createRestDeps(entity, opts = {}) {
       // left them short
       else if (!b && _roughHours > 0 && _rules && sleepStage(entity.survival?.sleepDebt ?? 0) !== 'rested') { say(REST_TEXT_SURVIVAL.sleptPoorly); _roughHours = 0; }
       entity.restKind = b ? _place : null;
-      entity.restAsks = b ? restCost(_kind, _rules).encounters : null;   // SURV-TIERS: the resting encounter roll's asks a minute - Hard's rough night two, every Casual or Off night one
+      const _rp = b && typeof place === 'function' ? place() : null;
+      const _restCostOpts = _rp && (_rp.sacredGrove != null || Number.isFinite(_rp.px) || _rp.pos)
+        ? { px: _rp.px, py: _rp.py, pos: _rp.pos, nowMin: Math.floor(ownMinutes()), sacredGrove: _rp.sacredGrove }
+        : null;
+      entity.restAsks = b ? restCost(_kind, _rules, _restCostOpts).encounters : null;   // SURV-TIERS + WAYS-W2/W3: rest encounter cost (0.5 Camp Watch/Bivouac, 0.25 Sacred Grove)
       // PARTY-REST4b: an override is good for exactly one session - the moment THIS session's resting flag drops,
       // forget it, so a later real rest (this same entity choosing to actually rest for themselves) never
       // silently inherits a stale kind broadcast by whoever they last mirrored.

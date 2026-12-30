@@ -483,3 +483,107 @@ test('W3-REG-TOGGLE: crisisRegistry & companionRoster honor live Druid/Ways OFF 
     assert.equal(Boolean(picked?.druidNature), false, 'matchLivingCrisisEvent skips druidNature events when toggle OFF');
   }
 });
+
+test('W3-POLISH #8a, #9a & Audit: Kneeling Cursed Beast Cleanse/Bond, #762 Seed Consume, #761 Lure Calming, profBook Wildcraft, and #763 C&C-OFF Tonic', async () => {
+  const { buildCursedBeastInteractSpec } = await import('../../src/scenes/ways/druidNatureHost.js');
+  const { consumeSacredGroveSeed, useWildcraftItem, createWildcraftItem } = await import('../../src/systems/ways/druidWildcraft.js');
+  const { waysEntityFold } = await import('../../src/systems/ways/waysFolds.js');
+  const { activeWayHudChips } = await import('../../src/systems/ways/waysCore.js');
+  const { bestiaryRecord } = await import('../../src/systems/bestiary/bestiaryStore.js');
+  const { getWayEntry, getWayData } = await import('../../src/systems/ways/waysStore.js');
+
+  setPref('dffWays', true);
+  setPref('dffWayDruid', true);
+  setPref('dffWayDruidWildbond', true);
+  setPref('dffWayDruidHerbalism', true);
+  setPref('dffWayDruidNatureEvents', true);
+
+  const player = makePlayer(15);
+  discoverWay('druid', { silent: true });
+  swearWay('druid', { entity: player });
+  setWayRankDirect('druid', 2, { entity: player });
+
+  // 1. #8a Kneeling Cursed Alpha-Beast Cleanse & Free consumes 1x #760 Living Poultice, grants herb + Bestiary +2 + Kynareth rep + Druid harmony/deeds
+  const poultice = createWildcraftItem(760, 2, { ensureArt: false });
+  player.items.push(poultice);
+  const cursedAlpha = makeBeastFoe(MOBILE_TYPES.GrizzlyBear);
+  cursedAlpha._isCursedBeastAlpha = true;
+  cursedAlpha._cursedBeastCeasefire = true;
+  let resolvedInfo = null;
+  const spec = buildCursedBeastInteractSpec({
+    foe: cursedAlpha,
+    playerEntity: player,
+    regionIndex: 17,
+    onResolved: (info) => { resolvedInfo = info; },
+    rng: () => 0.1,
+  });
+  assert.equal(spec.options.length, 3, 'Cleanse, Wild-Bond, and Leave options offered');
+  spec.options[0].action();
+  assert.equal(resolvedInfo?.outcome, 'cleansed', 'Cleanse resolves event peacefully');
+  assert.equal(cursedAlpha._cursedBeastCleansed, true, 'Cleanse marks foe._cursedBeastCleansed so LT resolveCursedBeastCeasefire never double-awards');
+  assert.equal(poultice.stackCount, 1, 'Consumed 1x #760 Living Poultice');
+  assert.ok((player.factionRep?.[35] ?? 0) >= 6, 'Granted Kynareth rep');
+  assert.ok((bestiaryRecord(player, MOBILE_TYPES.GrizzlyBear)?.s ?? 0) >= 2, 'Granted +2 Bestiary study');
+  assert.equal(getWayEntry('druid').harmony, 10, 'Shifted Druid harmony upward once (+10, no double-award)');
+  assert.equal(getWayData('druid')?.natureDeeds, 1, 'Incremented natureDeeds exactly once');
+
+  // 2. #8a Bond as Wild Companion directly from kneeling Cursed Beast choice
+  const cursedAlpha2 = makeBeastFoe(MOBILE_TYPES.SabertoothTiger);
+  cursedAlpha2._isCursedBeastAlpha = true;
+  cursedAlpha2._cursedBeastCeasefire = true;
+  let bondedOut = null;
+  const spec2 = buildCursedBeastInteractSpec({
+    foe: cursedAlpha2,
+    playerEntity: player,
+    regionIndex: 17,
+    onBonded: (_f, b) => { bondedOut = b; },
+  });
+  const bondOpt = spec2.options.find((o) => o.code === '2');
+  assert.ok(bondOpt, 'Wild-Bond option available when slot free');
+  bondOpt.action();
+  assert.ok(bondedOut, 'Kneeling Cursed Beast bonded directly as Wild Companion');
+
+  // 3. #9a consumeSacredGroveSeed deducts 1x #762 Sacred Grove Seed cleanly
+  const seed = createWildcraftItem(762, 2, { ensureArt: false });
+  player.items.push(seed);
+  assert.equal(consumeSacredGroveSeed(player, 1), true);
+  assert.equal(seed.stackCount, 1);
+  assert.equal(consumeSacredGroveSeed(player, 1), true);
+  assert.equal(player.items.some((it) => it.templateIndex === 762), false);
+
+  // 4. Parley-OFF #761 Wildheart Lure calms nearby hostile beast & consumes 1x #761
+  const lure = createWildcraftItem(761, 1, { ensureArt: false });
+  player.items.push(lure);
+  const hostileWolf = makeBeastFoe(MOBILE_TYPES.GrizzlyBear);
+  hostileWolf.ai.isHostile = true;
+  hostileWolf.ai.feet = [5, 0, 0];
+  const lureRes = useWildcraftItem(lure, player, { pos: [0, 0, 0], foes: [hostileWolf], nowMs: 1000 });
+  assert.equal(lureRes.ok, true);
+  assert.equal(lureRes.consumed, true, '#761 Wildheart Lure consumed when calming nearby beast');
+  assert.equal(hostileWolf.ai.isHostile, false, 'Nearby hostile beast calmed by #761');
+  assert.ok(hostileWolf._wildheartCalmUntil > 1000);
+  assert.equal(player.items.some((it) => it.templateIndex === 761), false);
+
+  // 5. Wildcraft crafting via waysHost reads & spends directly from profBook Stores
+  player.items = []; // isolate profBook Stores spend from herbs granted in step 1
+  const fakeProfBook = { state: { stores: { 'p1:9': { own: 3, bought: 0 } } } };
+  const host = createWaysHost({
+    playerEntity: () => player,
+    playerPos: () => [0, 0, 0],
+    profBook: () => fakeProfBook,
+  });
+  const craftRes = host.craftWildcraft(760, { free: false });
+  assert.equal(craftRes.ok, true, 'Wildcraft crafts directly from offlineProfessions profBook Stores');
+  assert.equal(fakeProfBook.state.stores['p1:9'].own, 1, 'Spent 2 leaf herbs from profBook Stores');
+  host.dispose();
+
+  // 6. #763 Hearthbloom Steep C&C-OFF tonic grants +15 disease resist & active-only HUD chip
+  const steep = createWildcraftItem(763, 1, { ensureArt: false });
+  player.items.push(steep);
+  const steepRes = useWildcraftItem(steep, player, { survivalEnabled: false });
+  assert.equal(steepRes.ok, true);
+  assert.equal(steepRes.ccApplied, false);
+  const fold = waysEntityFold(player);
+  assert.ok((fold.resist.disease ?? 0) >= 15, 'Hearthbloom C&C-OFF tonic grants +15 disease resist');
+  assert.ok(activeWayHudChips(player).some((c) => c.id === 'ways:hearthbloom'), 'Hearthbloom C&C-OFF tonic emits active HUD chip');
+});

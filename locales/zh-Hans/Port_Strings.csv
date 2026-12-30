@@ -13908,3 +13908,25 @@ ways.trap.blocked,现在无法布设陷阱。
 ways.druid.form.noCast,野兽形态下无法施放法术。
 ways.fletch.title,野外制箭
 ways.arrow.selectStandard,选用普通箭矢
+ways.holdup.trailSensePrompt,前方新鲜的足迹与压低的耳语，暴露了路旁潜伏的埋伏。
+ways.holdup.trailSenseSlip,[寻踪直觉] 远远绕开，悄无声息地穿过
+ways.holdup.trailSenseFlank,[潜行猎手] 逆风绕行，悄然包抄其头目侧翼
+ways.holdup.trailSenseWalkIn,堂堂正正走上前去正面迎战
+ways.holdup.trailSenseEvaded,你悄然沿着山脊绕过，将劫匪留在空无一人的道路旁苦等。
+ways.holdup.trailSenseFlanked,你悄无声息地滑入高处侧翼，他们的头目正落在你的瞄准之中。
+ways.travel.turnTablesOpt,[潜行猎手] 反客为主 — 悄然绕至侧翼包抄
+ways.travel.turnTablesDone,趁劫掠者紧盯大路之时，你悄然绕至侧翼；他们的头目已被标记为你的猎物。
+ways.druid.nature.seedSpent,已种下 1× 圣林之种
+ways.druid.cursedBeast.title,跪伏的{name}
+ways.druid.cursedBeast.prompt,饱受折磨的兽王在黑暗疫病中颤抖跪伏。趁疯狂重燃之前迅速行动。
+ways.druid.cursedBeast.optCleansePoultice,净化并放归（消耗 1× 活体敷膏）
+ways.druid.cursedBeast.optCleanseSpriggan,净化并放归（荆棘树精仪式）
+ways.druid.cursedBeast.optCleanseRoll,净化并放归（恢复 / 变化）
+ways.druid.cursedBeast.optBond,结为荒野伙伴（荒野之绊）
+ways.druid.cursedBeast.optLeave,平静离开
+ways.druid.cursedBeast.cleanseFail,黑暗疫病反噬了你的仪式；巨兽再度扑入战局！
+ways.druid.cursedBeast.cleansedPoultice,活体敷膏吸出了疫病。重获自由的{name}跃入荒野，留下了{herb}。
+ways.druid.cursedBeast.cleansed,诅咒在翡翠微光中破碎。重获自由的{name}跃入荒野，留下了{herb}。
+ways.wildcraft.lureCalmed,野心诱饵安抚了附近 {count} 头野兽；走近即可缔结荒野之绊。
+ways.wildbond.opt.rename,重命名
+ways.wildbond.opt.saveName,保存

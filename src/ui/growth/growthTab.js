@@ -597,13 +597,16 @@ function waysPage(detail, ctx) {
     forageRow.append(forageBtn);
     satchelWrap.append(forageRow);
 
+    const uiActsForCount = getWaysUiActions();
     const recGrid = el('div', 'way-boons');
     for (const rDef of DRUID_WILDCRAFT_LIST) {
       const rankOk = (entry?.rank ?? 0) >= rDef.minRank;
       const reqParts = (rDef.ingredients ?? []).map((ing) => {
         const fam = BOTANICAL_FAMILIES[ing.family];
         const famLabel = fam ? t(fam.nameKey, fam.nameFallback) : ing.family;
-        const have = entity ? countBotanicalFamily(entity, ing.family) : 0;
+        const have = typeof uiActsForCount?.countBotanicalFamily === 'function'
+          ? uiActsForCount.countBotanicalFamily(ing.family)
+          : (entity ? countBotanicalFamily(entity, ing.family) : 0);
         return { text: `${famLabel} (${have}/${ing.count})`, ok: have >= ing.count };
       });
       const canCraft = rankOk && reqParts.every((x) => x.ok);

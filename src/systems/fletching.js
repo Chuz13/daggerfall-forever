@@ -17,7 +17,7 @@ import { createWeapon } from '../combat/enemyEquipment.js';
 import { FT } from './foraging/foragingLaw.js'; // Foraging's Wood Bundle (1604) - its template is registered when the mod is on
 import { t } from './textManager.js';
 import { waysMasterOn, wayFeatureOn } from './ways/waysStore.js';
-import { isWayActive, wayRank } from './ways/waysCore.js';
+import { isWayActive, wayRank, recordWayDeed } from './ways/waysCore.js';
 import {
   RANGER_ARROW_LIST,
   STANDARD_ARROW_TEMPLATE,
@@ -132,13 +132,21 @@ export function fletch(item, list, ctx = {}) {
   const avail = Math.max(1, Math.trunc(item.stackCount ?? 1));
   const usedBatches = Math.min(wantedBatches, avail);
   const entity = ctx?.entity ?? (Array.isArray(pack) ? { items: pack } : null);
-  const isBowyerOrForcedPitch = ctx?.spec50 === 'bowyer' || ctx?.wyrdPitch === true;
+  const isBowyer = ctx?.spec50 === 'bowyer';
+  const hasPitchItem = Array.isArray(pack) && pack.some((it) => it && !it.questItem && it.templateIndex === 764 && (it.stackCount ?? 1) > 0);
+  const isBowyerOrForcedPitch = isBowyer || ctx?.wyrdPitch === true;
   let total;
+  let shouldConsumePitch = false;
   if (arrowTpl !== ARROW_TEMPLATE && !isBowyerOrForcedPitch) {
     const baseCustom = (RANGER_WOOD_YIELD[item.templateIndex] ?? 15) * usedBatches;
     total = arrowCraftBatchCount(arrowTpl, baseCustom, entity, { consume: true });
   } else {
     total = perPiece * usedBatches;
+    // Consume 1x #764 Wyrd Pitch if carried pitch actually boosted the fletched batch (never free infinite 30x!)
+    const baseWoodYield = RANGER_WOOD_YIELD[item.templateIndex] ?? 15;
+    if (!isBowyer && hasPitchItem && perPiece > baseWoodYield) {
+      shouldConsumePitch = true;
+    }
   }
 
   if (avail > usedBatches) {
@@ -149,6 +157,16 @@ export function fletch(item, list, ctx = {}) {
     list.splice(i, 1);
   }
 
+  if (shouldConsumePitch && Array.isArray(pack)) {
+    for (let pi = pack.length - 1; pi >= 0; pi--) {
+      const pit = pack[pi];
+      if (!pit || pit.questItem || pit.templateIndex !== 764) continue;
+      if ((pit.stackCount ?? 1) > 1) pit.stackCount -= 1;
+      else pack.splice(pi, 1);
+      break;
+    }
+  }
+
   if (arrowTpl !== ARROW_TEMPLATE) {
     const crafted = createRangerArrow(arrowTpl, total);
     if (crafted) addItem(pack, crafted);
@@ -156,9 +174,14 @@ export function fletch(item, list, ctx = {}) {
     addItem(pack, { ...createWeapon(ARROW_TEMPLATE, 0, () => 0), stackCount: total }); // the arrow arm's stack roll, answered
   }
 
+  if (isWayActive('ranger')) {
+    recordWayDeed('ranger', { bucket: 'craft', amount: 3 * usedBatches, entity });
+  }
+
   const from = templateByIndex(item.templateIndex)?.name ?? 'wood';
   const arrowName = arrowTpl !== ARROW_TEMPLATE ? arrowDisplayName(arrowTpl) : 'arrows';
-  if (arrowTpl === ARROW_TEMPLATE && usedBatches === 1 && !ctx?.ranger && !targetPlan) {
+  const rangerActive = ctx?.ranger === true || (ctx?.ranger !== false && isWayActive('ranger'));
+  if (arrowTpl === ARROW_TEMPLATE && usedBatches === 1 && !rangerActive && !targetPlan) {
     return { kind: 'text', text: `You fletch ${total} arrows from the ${from}.` };
   }
   return { kind: 'text', text: `You fletch ${total} ${arrowName} from the ${from}.`, count: total, batches: usedBatches, arrowTemplate: arrowTpl };

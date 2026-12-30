@@ -404,7 +404,10 @@ import { createWaysHost } from './ways/waysHost.js';
 import { waysMasterOn } from '../systems/ways/waysStore.js';
 import { noteDiscoverySignal } from '../systems/ways/waysCore.js';
 import { isInsidePeacefulFrontierPost, canExchangeTrailReport, exchangeTrailReport } from '../systems/ways/rangerTracking.js';
+import { bowCadenceFovRad } from '../systems/ways/rangerBow.js';
 import { isDruidCastingForm, druidSprigganCastMods, hasTideSkin } from '../systems/ways/druidForms.js';
+import { DRUID_WILDCRAFT_TEMPLATES, isShelteredBySacredGrove } from '../systems/ways/druidWildcraft.js';
+import { buildCursedBeastInteractSpec } from './ways/druidNatureHost.js';
 import {
   isWildBondKey,
   wildBondIdOfKey,
@@ -4706,11 +4709,13 @@ export async function bootWorld(canvas, renderer, params, status) {
             label: `4. ${t('ways.track.travelerIntelOpt', '[Trail Notes] Compare road signs and tracks')}`,
             action: () => {
               const reg = _musicLoc?.regionIndex ?? _questRegionIndex() ?? 0;
+              const pp = playerTravelPixel();
               const res = exchangeTrailReport({
                 regionIndex: reg,
                 nowMinutes: Math.floor(playerTicker.ownMinutes),
                 entity: playerEntity,
                 source: 'frontier_traveler',
+                hotspots: getActiveHotspotsFor(pp.x, pp.y, reg, hotspotWorldCtx()),
               });
               if (res?.reply) townTalk.say(res.reply, 6);
             },
@@ -4785,8 +4790,49 @@ export async function bootWorld(canvas, renderer, params, status) {
       playerFeet = null,
     } = {},
   ) {
+    // WAYS-W3 (#8a): Interactive Cleanse / Wild-Bond / Leave ChoiceWindow on kneeling EVT_DRUID_CURSED_BEAST during 5s cease-fire
+    if (rec && !rec.dead && rec._isCursedBeastAlpha && rec._cursedBeastCeasefire) {
+      if (distance > PARLEY_TALK_REACH) {
+        (midScreen ?? setMidScreenText)(tooFarAwayText());
+        return true;
+      }
+      const mount = showOverlay ?? ((win) => townTalk.showOverlay(win));
+      const sayFn = hud ?? ((m, sec = 5) => townTalk.say(m, sec));
+      const regionIdx = _musicLoc?.regionIndex ?? _questRegionIndex() ?? 0;
+      const spec = buildCursedBeastInteractSpec({
+        foe: rec,
+        playerEntity,
+        regionIndex: regionIdx,
+        say: sayFn,
+        playSound: (clip) => audio?.playOneShot?.(clip, 0.85),
+        onBonded: (f) => {
+          exteriorFoes?.removeFoe?.(f);
+          waysHost?.tickWildBond?.();
+        },
+        onResolved: ({ outcome, foe: f }) => {
+          livingSceneHostOf()?.resolveCursedBeastCeasefire?.(f, outcome);
+          if (outcome !== 'bonded') exteriorFoes?.removeFoe?.(f);
+          surfacePlayer();
+        },
+      });
+      if (spec) { mount(new ChoiceWindow(spec)); return true; }
+    }
     // WAYS-W3: Parley-OFF Wild-Bond fallback for calmed/lured beasts (Calm Beast or #761 Wildheart Lure)
-    if (!parleyEnabled() && wildBondFeatureOn() && rec && !rec.dead && rec.companion == null && rec.ai?.isHostile === false && isEligibleWildBondBeast(rec)) {
+    const _lureCalmed = Boolean(rec?._wildheartCalmUntil && rec._wildheartCalmUntil > Date.now());
+    const _carriesWildheartLure = Boolean(
+      playerEntity?.items?.some?.(
+        (it) => it && !it.questItem && it.templateIndex === DRUID_WILDCRAFT_TEMPLATES.wildheartLure && (it.stackCount ?? 1) > 0,
+      ),
+    );
+    if (
+      !parleyEnabled() &&
+      wildBondFeatureOn() &&
+      rec &&
+      !rec.dead &&
+      rec.companion == null &&
+      (rec.ai?.isHostile === false || _lureCalmed || _carriesWildheartLure) &&
+      isEligibleWildBondBeast(rec)
+    ) {
       if (distance > PARLEY_TALK_REACH) {
         (midScreen ?? setMidScreenText)(tooFarAwayText());
         return true;
@@ -4796,7 +4842,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       const spec = buildWildBondTameSpec({
         foe: rec,
         playerEntity,
-        calmed: true,
+        calmed: rec.ai?.isHostile === false || _lureCalmed,
         say: sayFn,
         onBonded: (f) => {
           if (inDungeon) modes?.dungeonCtx?.removeParleyFoe?.(f);
@@ -7921,7 +7967,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       console.error('[apotheosis] ticker advance error on divine rebirth:', e);
     }
     direnniSiege?.onModeOrWorldChange?.();
-    waysHost?.onSceneReset?.();
+    waysHost?.onSceneReset?.({ preserveFeather: true });
     if (exteriorFoes?.foes) {
       for (const f of [...exteriorFoes.foes]) {
         if (f && !f.dead && !f._gone && !f.companion && !f.allied && !f.questBehaviour && !f.isQuestFoe && !f.entity?.apotheosisAvatar && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
@@ -8118,6 +8164,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     regionIndex: () => _questRegionIndex(),
     nowMinutes: () => Math.floor(playerTicker.ownMinutes),
     hotspotIntelTopic: (info) => buildHotspotTalkTopic(info),
+    activeHotspots: (reg) => { const pp = playerTravelPixel(); return getActiveHotspotsFor(pp.x, pp.y, reg ?? _questRegionIndex() ?? 0, hotspotWorldCtx()); },
     nameBank: () => provinceBankHere(),   // TESA3: past the Bay the province's people
     onCrime: () => _crimeResponse(),   // G1: late-bound - the guards mount below
     // QP1: GetBuildingList's questor half lands in the pool. Late-bound
@@ -11463,7 +11510,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     if (taps.zoom && spyglass.up) spyglass.zoom = nextGlassZoom(spyglass.zoom);   // AUDIT CAPTAIN'S SEA S3: a finger's Magnify
     mwViewHoldFirst(spyglass.up);
     spyglass.lens = easeLens(spyglass.lens, spyglass.up ? spyglass.zoom : 1, dt);
-    const fovY = glassFov(fieldOfView() + climbFeel.fovRad(), spyglass.lens);
+    const fovY = glassFov(fieldOfView() + climbFeel.fovRad() + bowCadenceFovRad(), spyglass.lens);
     // AUDIT CAPTAIN'S SEA S19: the glass holds no ship outside its own circle - the tube's radius, at the lens drawn
     const field = Math.atan(Math.tan(fovY / 2) * GLASS_FIELD * Math.min(1, largeHudWorldAspect(canvas.clientWidth, canvas.clientHeight) || 1));
     // GLASS-CLEAR (the owner: "the ship blocks your view most of the time when using your spyglass"): the glass's focus -
@@ -13796,7 +13843,13 @@ export async function bootWorld(canvas, renderer, params, status) {
   });
   waysHost = createWaysHost({
     renderer: () => renderer,
-    collider: () => (_mode() === 'dungeon' ? modes?.dungeonCollider?.() : collider),
+    collider: () => (
+      _mode() === 'dungeon'
+        ? (modes?.dungeonCollider?.() ?? null)
+        : _mode() === 'interior'
+          ? (modes?.interiorCollider ?? null)
+          : collider
+    ),
     mode: () => _mode(),
     player: () => player,
     playerSpawned: () => Boolean(walkMode && playerSpawned),
@@ -13818,8 +13871,10 @@ export async function bootWorld(canvas, renderer, params, status) {
     nowMinutes: () => Math.floor(playerTicker.ownMinutes),
     isCrouching: () => Boolean(player?.isCrouching),
     isInfoMode: () => getInteractionMode() === 'info',
-    foes: () => (_mode() === 'dungeon' ? (modes?.dungeonFoes?.() ?? []) : _mode() === 'interior' ? (modes?.interiorFoes?.foes ?? []) : exteriorFoes.foes),
+    foes: () => (_mode() === 'exterior' ? exteriorFoes.foes : (modes?.liveFoes?.() ?? [])),
     herbs: () => gatherHost?.stoodOf?.('herb', () => true, { pos: walkMode && playerSpawned ? player.pos : cam.pos, r: 45 }) ?? [],
+    profBook: () => profBook,
+    standingCamps: () => travelViewCamps(),
     automapRec: () => { const k = liveDungeonAutomapKey?.(); return k ? getDungeonAutomap(k) : null; },
     companionPlace: () => companionPlace({ crew: false }),
     isHostileTarget: (target, rec) => isHostileToChampions(target, rec),
@@ -13829,7 +13884,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     playSound: (clip) => audio?.playOneShot?.(clip, 0.85),
     isOceanAt: (px, py) => maps?.getClimateIndex?.(px, py) === CLIMATES.Ocean,
     onWater: () => Boolean(player?.swimming || playerAfloat()),
-    inCombat: () => Boolean(areEnemiesNearby(_mode() === 'dungeon' ? (modes?.dungeonFoes?.() ?? []) : exteriorFoePool())),
+    inCombat: () => Boolean(areEnemiesNearby(_mode() === 'exterior' ? exteriorFoePool() : (modes?.liveFoes?.() ?? []))),
     inKynarethOrCoven: () => {
       const b = _mode() === 'interior' ? modes?.interiorBuilding : null;
       if (b?.buildingType === TALK_BUILDING_TYPES.Temple && /kynareth/i.test(String(b?.factionName ?? b?.name ?? ''))) return true;
@@ -13851,6 +13906,15 @@ export async function bootWorld(canvas, renderer, params, status) {
     witnesses: () => cityGuards?.guards ?? [],
     dealDamage: (f, d) => {
       if (!f || f.dead || !(d > 0)) return;
+      if (_mode() === 'dungeon') {
+        modes?.dungeonCtx?.dealDamage?.(f, d);
+        return;
+      }
+      if (_mode() === 'interior') {
+        if (modes?.interiorGuards?.guards?.includes?.(f)) modes.interiorGuards.hurtGuard(f, d, player.pos, null, { fromPlayer: true, kind: 'trap' });
+        else if (modes?.interiorFoes?.damageFoe) modes.interiorFoes.damageFoe(f, d, player.pos, null, { fromPlayer: true, kind: 'trap' });
+        return;
+      }
       if (cityGuards.guards.includes(f)) cityGuards.hurtGuard(f, d, player.pos, null, { fromPlayer: true, kind: 'trap' });
       else exteriorFoes.damageFoe(f, d, player.pos, null, { fromPlayer: true, kind: 'trap' });
     },
@@ -14151,10 +14215,13 @@ export async function bootWorld(canvas, renderer, params, status) {
       // it once per modal frame (host.encounterTick) and from its
       // interior rest; the host's own call below is the exterior arm.
       const _m = modes?.mode ?? 'exterior';
+      const _restAsksRaw = playerEntity.isResting ? playerEntity.restAsks : 1;
+      // WAYS-W2/W3: fractional restAsks (< 1: 0.5 Wild-Bond Camp Watch / Bivouac, 0.25 Sacred Grove) suppress rolls proportionally
+      const _restSuppressed = playerEntity.isResting && Number.isFinite(_restAsksRaw) && _restAsksRaw > 0 && _restAsksRaw < 1 && Math.random() > _restAsksRaw;
       const _encCtx = {
         gameMinutes: _lastEncMinutes + l + 1, inside: _m !== 'exterior', inDungeon: _m === 'dungeon', isResting: false,   // the dungeon's rest roll is dungeonContext's own
         skyMinutes: sharedClockOn() ? Math.floor(skyMinutes()) : null,   // LIVED1: online the minute is the character's own and night is the sky's; TIME1: the sky's own clock
-        restAsks: playerEntity.isResting ? playerEntity.restAsks : 1,   // SURV4 + SURV-TIERS: the rest's asks, its kind priced by the tier at the open (scenes/shared.js) - a rough rest asks twice in Hard, once in Casual
+        restAsks: _restAsksRaw,   // SURV4 + SURV-TIERS: the rest's asks, its kind priced by the tier at the open (scenes/shared.js) - a rough rest asks twice in Hard, once in Casual
         // F061: IsPlayerInLocationRect is the WIDENED TOWN RECT
         // (PlayerGPS.cs:687-699), not "this pixel has a location" -
         // in the wilderness ring of a town's pixel the wilderness
@@ -14166,7 +14233,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         fauna: maps.getFaunaBand?.(playerTravelPixel().x, playerTravelPixel().y),   // TESA-BIOME: past the Bay its zone's wild
         playerLevel: effectiveLevel(playerEntity),   // SOFTCAP2: mentor mode - the group's encounters
       };
-      const hit = (!spawns || (walkMode && playerSpawned && player.isPlayerSwimming))
+      const hit = (_restSuppressed || !spawns || (walkMode && playerSpawned && player.isPlayerSwimming))
         ? null
         : (rollLivingWildernessEncounter(_encCtx) ?? intermittentEnemySpawn(_encCtx));   // XL-1: :489 reads PlayerEnterExit.IsPlayerSwimming, the host flag
       // WILD3: in the open zone's open country a wanderer is a GIANT one roll in WILD_GIANT_CHANCE (there are giants to meet)
@@ -15510,6 +15577,10 @@ export async function bootWorld(canvas, renderer, params, status) {
     candidates: () => [...cityGuards.guards, ...exteriorFoes.foes, ...livingQuarry(), ...(starfall?.wards() ?? [])].filter((f) => !f.dead && !f.puppet),   // STAR5: a fallen star, its own coven's quarry   // AUDIT WORLD6b B8: a puppet is nobody's target here - it lands no blow and takes none of mine (a foe hunting a peer is 6b-ii's)
     playerEntity,
     wildUnaware: (f) => wildGated(f),   // WILD-ALERT: a wilderness foe that has not noticed a fast traveller leaves them off its list
+    windV: gustWind ?? null,
+    playerTorchLit: Boolean(playerEntity?.lightSource),
+    ambient: renderer?._ambient?.[0] ?? 1.0,
+    inDungeon: false,
     });
     const _rawCands = _s.candidates;
     _s.candidates = () => (_candsMemo ??= _rawCands());
@@ -16034,11 +16105,22 @@ export async function bootWorld(canvas, renderer, params, status) {
     canceledByFollower: () => checkCanceledByFollower(),
     // CAMP-ROLL: the camp's one roll (campRest, below - read at the call, after it stands)
     camp: { open: (night) => campRest.open(night), verdict: () => campRest.verdict(), settle: () => campRest.settle(), close: () => campRest.close() },
-    place: () => ({
-      inTownOutside: _isPlayerInTownStrict(),
-      inTownLocation: isPlayerInTown(_musicLocationType()),
-      insideBuilding: false,
-    }),
+    place: () => {
+      const pos = walkMode && playerSpawned ? player.pos : cam.pos;
+      const pp = playerTravelPixel();
+      const sacredGrove = isShelteredBySacredGrove({ px: pp.x, py: pp.y, pos, nowMin: Math.floor(ownMinutes()) });
+      const nearShrine = (roadShrinesHost?.nearbyShrines?.(pos, 12)?.length ?? 0) > 0;
+      return {
+        inTownOutside: _isPlayerInTownStrict(),
+        inTownLocation: isPlayerInTown(_musicLocationType()),
+        insideBuilding: false,
+        px: pp.x,
+        py: pp.y,
+        pos,
+        nearShrine,
+        sacredGrove,
+      };
+    },
     // PlayerEntity.CrimeCommitted = Vagrancy + SpawnCityGuards(true),
     // on BOTH the refused and the confirmed path (:558-561). The
     // range covers the two crime lines AND the `return alreadyWarned`
@@ -16075,7 +16157,13 @@ export async function bootWorld(canvas, renderer, params, status) {
     // AUDIT PARTY-REST: where the sleeper stands, not where this bag was built - a follower's mirror inherits this
     // bag in a dungeon or a building too (partyRestMirrorDeps), and RapidHealing's InLight/InDarkness rate reads it.
     inside: () => (modes?.mode ?? 'exterior') !== 'exterior',
-    restKind: () => (_restFromBed ? 'bed' : camps.fireNear(walkMode && playerSpawned ? player.pos : cam.pos) ? 'camp' : 'rough'),   // AUDIT REST-PARTY A3: a bed pressed (a ship's) prices as the bed it is named - it slept rough in Hard: half the night, stiff, two ambush asks a minute   // SURV4: a lit fire near is the sleep; the window alone is rough (AUDIT SURV-TIERS: the world's fire, in every tier)
+    restKind: () => {
+      const pos = walkMode && playerSpawned ? player.pos : cam.pos;
+      const pp = playerTravelPixel();
+      if (_restFromBed) return 'bed';
+      if (camps.fireNear(pos) || isShelteredBySacredGrove({ px: pp.x, py: pp.y, pos, nowMin: Math.floor(ownMinutes()) })) return 'camp';
+      return 'rough';
+    },   // AUDIT REST-PARTY A3 + WAYS-W3 Sacred Grove Living Sanctuary camp shelter
     // REST1: online the rest point - a bed pressed (a ship's, CSA-J's) or a lit fire in reach; the open road alone is none
     restPoint: () => (_restFromBed ? { kind: 'bed', where: null } : camps.restPointAt(walkMode && playerSpawned ? player.pos : cam.pos)),   // REST6: a fire, or the Bedroll laid
     onNightSlept: () => {
@@ -17133,7 +17221,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     _teleporting = true;
     try {
       direnniSiege?.onModeOrWorldChange?.();
-      waysHost?.onSceneReset?.();
+      waysHost?.onSceneReset?.({ preserveFeather: true });
       modes?.forceExitToExterior();
       // AUDIT 64 F19: TeleportAway names the reposition EXPLICITLY -
       // `TeleportToCoordinates((int)destinationPos.X, (int)destinationPos.Y,
@@ -18042,6 +18130,8 @@ export async function bootWorld(canvas, renderer, params, status) {
           playerEntity,
           nowMinutes: worldMinutes(),
           ambushDetectedByStealth,
+          isTravelAmbush: interruptedEventType === TRAVEL_EVENT_TYPE.AMBUSH,
+          facingYaw: cam.yaw,
         }));
         }
       }
@@ -18480,7 +18570,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     championAshore.clear();
     undeadAshore.clear();
     direnniSiege?.onModeOrWorldChange?.();
-    waysHost?.onSceneReset?.();
+    waysHost?.onSceneReset?.({ preserveFeather: true });
     // AUDIT-MACL F2: THE LATCH GOES UP BEFORE THE FIRST AWAIT, and MAC-L4
     // is why it has to be said out loud. This guard and the latch below
     // it used to be separated by straight-line code alone - one
@@ -18658,6 +18748,14 @@ export async function bootWorld(canvas, renderer, params, status) {
         // (its core's spawn) or the street (the spawn above). The door's reposition is no place the save stood, so it
         // carries none.
         if (walkMode && (inside || !extras.interior)) player.restoreFall(extras.pose?.fall);
+        // WAYS-W3 (#10a): Mid-air QuickLoad / Save-Load 4.0s Feather-Fall safety (e.g. saved mid-flight in transient Bat form)
+        if (walkMode && playerSpawned && !inside && player?.pos) {
+          const _gHit = collider?.raycast?.([player.pos[0], player.pos[1] + 0.2, player.pos[2]], [0, -1, 0], 60);
+          const _clearance = Number.isFinite(_gHit) ? _gHit - 0.2 : (player.pos[1] - heightAt(player.pos[0], player.pos[2]));
+          if (waysHost?.checkAirborneLoadSafety?.({ grounded: Boolean(player.grounded), heightAboveGround: _clearance, inWater: Boolean(player.swimming) })) {
+            applyMotorEffectFlags(player, playerEntity, { swimming: Boolean(player.swimming) });
+          }
+        }
         // P2-slice (items-2): the teleport's teardown collected every
         // live pile (the reference's sweep); the envelope re-mints the
         // saved ones at their native spots.
@@ -32723,7 +32821,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       conjurationAshore.clear();
       championAshore.clear();
       undeadAshore.clear();
-      waysHost?.onSceneReset?.();
+      waysHost?.onSceneReset?.({ preserveFeather: true });
       _livingSceneHost?.resetCompanionState?.();
       _livingSceneHost?.clear();
       clearApotheosisChampions();
@@ -33064,7 +33162,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   }
   function handleMantellaUsurpWorldTransition() {
     direnniSiege?.onModeOrWorldChange?.();
-    waysHost?.onSceneReset?.();
+    waysHost?.onSceneReset?.({ preserveFeather: true });
     try {
       const quests = [...(questBridge?.machine?.quests?.values?.() ?? [])];
       for (const q of quests) {
@@ -33101,7 +33199,7 @@ export async function bootWorld(canvas, renderer, params, status) {
 
   function handleMantellaVanillaWorldTransition() {
     direnniSiege?.onModeOrWorldChange?.();
-    waysHost?.onSceneReset?.();
+    waysHost?.onSceneReset?.({ preserveFeather: true });
     const msg = t('apotheosis.mantella.vanillaSay', 'Mantella released to the Totem bearer (vanilla ending path).');
     townTalk.say(msg);
     const px = playerTravelPixel();
@@ -38301,7 +38399,7 @@ const _grassEyeScratch = new Float32Array(3);
     const tvf = travelView?.frame(dt, { eye: tvHeadEye, fwd }) ?? null;
     const mwv = tvf ? { ...mwv0, eye: tvf.eye } : mwv0.ownEye ? { ...mwv0, eye: tvHeadEye } : mwv0;   // AUDIT TV B6: the frame the view came down in draws from the head, never from last frame's sky
     const viewFwd = tvf ? tvf.fwd : (mwv.look ?? fwd);
-    const proj = horizonProj(glassFov(fieldOfView() + climbFeel.fovRad(), spyglass.lens), worldAspect, spyglass.near, tvf);   // HANDEDNESS (mat4's law)   // CLIMB4: a leap's kick   // SPYGLASS: the glass's lens   // GLASS-CLEAR: and its focus (GLASS_NEAR_MIN, the eye's own 0.2, while it is down)   // OW-HORIZON: under the travel view the planes hold the whole grid from the raised eye (scenes/travelHorizon.js) - after the view's frame, which says how far up it stands
+    const proj = horizonProj(glassFov(fieldOfView() + climbFeel.fovRad() + (!tvf ? bowCadenceFovRad() : 0), spyglass.lens), worldAspect, spyglass.near, tvf);   // HANDEDNESS (mat4's law)   // CLIMB4: a leap's kick   // WAYS-W2 #5a: Hunter's Cadence draw FOV zoom   // SPYGLASS: the glass's lens   // GLASS-CLEAR: and its focus (GLASS_NEAR_MIN, the eye's own 0.2, while it is down)   // OW-HORIZON: under the travel view the planes hold the whole grid from the raised eye (scenes/travelHorizon.js) - after the view's frame, which says how far up it stands
     // WAGONS3: MY BODY ON MY BENCH - drawn on it as the wagon is drawn (grown with the rig under the Overworld), facing the
     // way it is driven, at the rig's grow (player/motor.js drawFeet / drawYaw / drawGrow - WAGONS2's seat in another's
     // wagon is drawn the same way, its drawAt); the fixed-city host's twin is exterior.js's
@@ -39087,7 +39185,7 @@ const _grassEyeScratch = new Float32Array(3);
     // gl_FragDepth, which ran its shader before the test for every pixel
     // the streamed world covered). Same picture, a third to a half fewer
     // sky fragments on an open road.
-    sky.draw(tvf ? tvf.yaw : (mwv.viewYaw ?? cam.yaw), tvf ? tvf.pitch : (mwv.viewPitch ?? cam.pitch) + climbFeel.pitch(), glassFov(fieldOfView() + climbFeel.fovRad(), spyglass.lens), worldAspect, renderer.worldViewportPx ?? [0, 0, renderer.gl.drawingBufferWidth, renderer.gl.drawingBufferHeight]);   // VC3: the clouds' map restores this rect
+    sky.draw(tvf ? tvf.yaw : (mwv.viewYaw ?? cam.yaw), tvf ? tvf.pitch : (mwv.viewPitch ?? cam.pitch) + climbFeel.pitch(), glassFov(fieldOfView() + climbFeel.fovRad() + (!tvf ? bowCadenceFovRad() : 0), spyglass.lens), worldAspect, renderer.worldViewportPx ?? [0, 0, renderer.gl.drawingBufferWidth, renderer.gl.drawingBufferHeight]);   // VC3: the clouds' map restores this rect
     meterFor(renderer.gl)?.markCpu('ring');   // PERF-ZONE2: the far province ring (its rebuild and its hole) and the water, after the sky hands the frame back
     // EV8: the far province ring - the horizon's actual mountains,
     // drawn while the depth buffer is still the sky's (the streamed
@@ -39128,7 +39226,7 @@ const _grassEyeScratch = new Float32Array(3);
         // E5: the ring draws INTO the world pass's rect, so it takes
         // that pass's aspect - a horizon built on the full-canvas ratio
         // would step against the terrain in front of it under a docked bar.
-        fovY: glassFov(fieldOfView() + climbFeel.fovRad(), spyglass.lens), aspect: worldAspect,   // CLIMB4: the lens the world took (SPYGLASS: the glass's)
+        fovY: glassFov(fieldOfView() + climbFeel.fovRad() + (!tvf ? bowCadenceFovRad() : 0), spyglass.lens), aspect: worldAspect,   // CLIMB4: the lens the world took (SPYGLASS: the glass's)
         // FAR-SEA1: the ring's sea under the water's sky; AUDIT FAR-SEA1: the eye and the world's lens it counts the sea
         // inside the hole from (P1: only the cells that can be past the far plane, none with the eye under the sea),
         // and the water's own body - the camera climate's tiles and Iliac Puddle No More's tint over its open sea (L1)
@@ -39757,6 +39855,17 @@ const _grassEyeScratch = new Float32Array(3);
       foeTargets: arrows.arrows.length > 0 ? [...[...exteriorFoes.foes, ...cityGuards.guards]
         .filter((t) => !t.dead && t.ai).map((t) => ({ feet: t.ai.feet, ref: t })), ...duelArrowTargets()] : [],   // DUEL1: and my duel opponent's body, while we fight
       checkArrowHitsTrap: (a, b, o) => waysHost?.checkArrowHitsTrap?.(a, b, o) ?? null,
+      playerEntity,
+      impactFx: magic?.impactFx?.() ?? null,
+      hurtPlayer: (dmg) => {
+        if (!(dmg > 0)) return;
+        hurtPlayer(playerEntity, dmg);
+        flashPlayerDamage(dmg);
+        surfacePlayer();
+      },
+      onSurfaceArrowDamage: (f, d, dir) => (cityGuards.guards.includes(f)
+        ? cityGuards.hurtGuard(f, d, player.pos, dir ?? null, { fromPlayer: true, kind: 'arrow' })
+        : exteriorFoes.damageFoe(f, d, player.pos, dir ?? null, { fromPlayer: true, kind: 'arrow' })),
       camps: camps?.camps ?? camps?.list?.() ?? [],
       nowMin: Math.floor(playerTicker.ownMinutes),
       addLight: (l) => waysHost?.addDynamicLight?.(l),
@@ -39777,6 +39886,13 @@ const _grassEyeScratch = new Float32Array(3);
           ? cityGuards.hurtGuard(f, d, player.pos, m.dir, { kind: 'arrow' })   // AUDIT-39r: the shaft shoves the watch too (WeaponManager.cs:576-595); TELL1: a shaft's weight on a wind-up
           : exteriorFoes.damageFoe(f, d, player.pos, m.dir, { kind: 'arrow', weapon: m.weapon ?? null })),   // AUDIT FEUD 2: the bow (a metal weakness rides to a puppet's owner)   // WORLD6b-iii(e): the kind rides the hit - a puppet's owner lands the shaft (ar), as the dungeon's host has since WORLD3
         audio, hitEffects, say: (l) => townTalk.say(l),
+        impactFx: magic?.impactFx?.() ?? null,
+        hurtPlayer: (dmg) => {
+          if (!(dmg > 0)) return;
+          hurtPlayer(playerEntity, dmg);
+          flashPlayerDamage(dmg);
+          surfacePlayer();
+        },
         onInflictPoison: (att, tgt, pt) => (cityGuards.guards.includes(t) ? inflictPoison(tgt, pt, false, { currentMinute: Math.floor(playerTicker.ownMinutes) }) : exteriorFoes.poisonFoe(t, pt)),   // WORLD6b-iii(e): the pool's one poison door - a puppet's dose rides the hit to its owner; the watch is dosed here (the player's own)
         // AUDIT 58: WeaponManager.cs:630's HandleAttackFromSource sits
         // AFTER the damage fork closes (:615), so a shaft that lost the

@@ -224,6 +224,7 @@ import { openWaypointMenu, closeWaypointMenu } from './waypointMenu.js';   // WA
 import { wildInk, paintWildZone, paintWildRemains, paintWildKeyChip, paintWildCrows, paintWildFlames, paintWildLocks, paintWildGiants } from './wild/wildMapInk.js';   // WILD1: the open zone's fog, red line and my remains
 import { shouldHideWildGiantOnMap } from '../systems/ways/rangerTracking.js';
 import { activeSacredGroveWaystone } from '../systems/ways/druidWildcraft.js';
+import { worldMinutes } from '../systems/worldTick.js';
 import { WILD_TEXT, wildInside, wildRingAt } from '../systems/wild/wildZone.js';   // WILD1: the zone's words on the map
 import { ZONE_SAFE_TEXT } from '../systems/wild/zoneSafe.js';   // ZONE-SAFE: its settlements' peace, on the zone's key
 import { zoneMapInk, paintWildRings, paintZoneMapStatic, zoneMapView, zoneMapLimits, buildZoneLegend, ZONE_MAP_TEXT } from './wild/wildZoneMap.js';   // WILD2: the rings, and the zone's own map
@@ -1622,7 +1623,7 @@ export class HeldMapWindow {
         this._paintWaypoints(ctx, env);   // WAYPOINTS: the flags over everything the sheet breathes
         // WAYS-W3: Druid #762 Sacred Grove emerald Waystone marker on Held Map
         {
-          const ws = activeSacredGroveWaystone();
+          const ws = activeSacredGroveWaystone(worldMinutes());
           if (ws && Number.isFinite(ws.px) && Number.isFinite(ws.py)) {
             const [gx, gy] = toPaper(env.view, ws.px, ws.py);
             if (gx >= -24 && gy >= -24 && gx <= env.paperW + 24 && gy <= env.paperH + 24) {

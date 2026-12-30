@@ -34,7 +34,7 @@ import { druidSenseCompassPoints, nodeMarkRgb } from '../../ui/nodeMarks.js';
 import { forceStaggerFoe } from '../../ai/tactics.js';
 import { levitateWarded } from '../../characters/playerEntity.js';
 import { waysMasterOn } from '../../systems/ways/waysStore.js';
-import { isWayActive, wayRank, activeSynergyDef, recordWayDeed } from '../../systems/ways/waysCore.js';
+import { isWayActive, wayRank, activeSynergyDef, recordWayDeed, shiftWayHarmony } from '../../systems/ways/waysCore.js';
 import {
   DRUID_FORMS,
   DRUID_SONAR_COOLDOWN_S,
@@ -47,6 +47,7 @@ import {
   druidFormDef,
   shiftDruidForm,
   revertDruidForm,
+  armAirborneLoadFeatherSafety,
   stepDruidBatFlight,
   stepDruidSprigganRegen,
   druidSeasonalAttunement,
@@ -768,6 +769,7 @@ export function createDruidHost(deps = {}) {
 
     if (isWayActive('druid')) {
       recordWayDeed('druid', { bucket: 'field', amount: 4, entity: ent });
+      shiftWayHarmony('druid', 3, { entity: ent });
     }
     const message = t('ways.druid.commune.result', 'The land answers: {summary}', { summary });
     deps.say?.(message, 5);
@@ -835,6 +837,7 @@ export function createDruidHost(deps = {}) {
     deps.setWeatherKind?.(nextWeather);
 
     recordWayDeed('druid', { bucket: 'field', amount: 5, entity: deps.playerEntity?.() ?? null });
+    shiftWayHarmony('druid', 4, { entity: deps.playerEntity?.() ?? null });
     const message = t('ways.druid.weather.cast', 'You offer a quiet prayer to Kynareth; the skies begin to soften.');
     deps.say?.(message, 4);
     return { ok: true, from: curRaw, to: nextWeather, message };
@@ -1208,11 +1211,29 @@ export function createDruidHost(deps = {}) {
     return moved;
   }
 
+  /**
+   * #10a: Checks whether a freshly loaded player starts airborne (`!grounded && heightAboveGround > 1.5m`)
+   * and arms `4.0s` Feather-Fall grace so mid-air Bat save-loads never drop the player to fall death.
+   */
+  function checkAirborneLoadSafety(ctx = {}) {
+    const armed = armAirborneLoadFeatherSafety(ctx);
+    if (armed && !ctx.silent) {
+      deps.say?.(t('ways.druid.bat.featherGrace', 'A draft of forest wind cushions your descent.'), 4);
+    }
+    return armed;
+  }
+
   /** Clears all transient form/channel/sense state on QuickLoad or scene transition. */
-  function onSceneReset() {
+  function onSceneReset(opts = {}) {
     const ent = deps.playerEntity?.() ?? null;
-    if (activeDruidFormId(ent)) {
-      revertDruidForm(ent, { silent: true, clearFeather: true, reason: 'scene_reset' });
+    const curForm = activeDruidFormId(ent);
+    if (curForm) {
+      revertDruidForm(ent, {
+        airborne: curForm === 'bat',
+        silent: true,
+        clearFeather: opts.clearFeather === true || (curForm !== 'bat' && opts.preserveFeather !== true),
+        reason: 'scene_reset',
+      });
     }
     sync3dCreatureBody(null);
     _communeRemainingS = 0;
@@ -1246,6 +1267,7 @@ export function createDruidHost(deps = {}) {
     communeWithLand,
     weatherHarmony,
     onAutoRevertEvent,
+    checkAirborneLoadSafety,
     tick,
     draw2dBody,
     compassSensePoints,

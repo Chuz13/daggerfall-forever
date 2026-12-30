@@ -54,8 +54,15 @@ export const FATIGUE_MODE_PREF = 'fatigueMode';
 export const FATIGUE_MODES = Object.freeze(['classic', 'classicPlus', 'light', 'combat']);
 
 // ── Ways of Tamriel Cycle-Free Stamina Modifier Registry ─────────────────────────────────────────────────────────────
-/** @type {Map<string, (entity: any, ctx?: any) => { swingMult?: number, blockMult?: number, sprintMult?: number, skipArmorRegenPenalty?: boolean, regenBonus?: number } | null | undefined>} */
-const _wayStaminaMods = new Map();
+/**
+ * Lazy, ESM-cycle-safe backing map (hoisted function declaration has zero TDZ).
+ * @returns {Map<string, (entity: any, ctx?: any) => { swingMult?: number, blockMult?: number, sprintMult?: number, skipArmorRegenPenalty?: boolean, regenBonus?: number } | null | undefined>}
+ */
+function wayStaminaModsMap() {
+  const host = /** @type {any} */ (wayStaminaModsMap);
+  if (!host._map) host._map = new Map();
+  return host._map;
+}
 const _wayStamScratch = {
   swingMult: 1.0,
   blockMult: 1.0,
@@ -71,8 +78,9 @@ const _wayStamScratch = {
  * @param {((entity: any, ctx?: any) => any) | null} fn
  */
 export function registerWayStaminaMod(key, fn) {
-  if (typeof fn === 'function') _wayStaminaMods.set(String(key), fn);
-  else _wayStaminaMods.delete(String(key));
+  const map = wayStaminaModsMap();
+  if (typeof fn === 'function') map.set(String(key), fn);
+  else map.delete(String(key));
 }
 
 function evalWayStaminaMods(entity, ctx = undefined) {
@@ -81,8 +89,9 @@ function evalWayStaminaMods(entity, ctx = undefined) {
   _wayStamScratch.sprintMult = 1.0;
   _wayStamScratch.skipArmorRegenPenalty = false;
   _wayStamScratch.regenBonus = 0;
-  if (_wayStaminaMods.size === 0 || !entity) return _wayStamScratch;
-  for (const fn of _wayStaminaMods.values()) {
+  const map = wayStaminaModsMap();
+  if (map.size === 0 || !entity) return _wayStamScratch;
+  for (const fn of map.values()) {
     const r = fn(entity, ctx);
     if (!r || typeof r !== 'object') continue;
     if (Number.isFinite(r.swingMult) && r.swingMult >= 0) _wayStamScratch.swingMult *= r.swingMult;

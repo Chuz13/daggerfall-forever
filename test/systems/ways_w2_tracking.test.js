@@ -25,6 +25,11 @@ import {
   HOLDUP_OUTCOME,
 } from '../../src/systems/living/banditHoldup.js';
 import {
+  buildLivingSiteBlueprint,
+  LIVING_SITE_KINDS,
+} from '../../src/systems/living/livingWorldSpawner.js';
+import { EnemyAI, registerBeastPeaceCheck } from '../../src/characters/enemy/enemyMotor.js';
+import {
   resetHotspotState,
   discoverHotspot,
   isHotspotDiscovered,
@@ -506,4 +511,93 @@ test('W2-TRACK-9: ways console command supports arrow, trap, track, quarry, blaz
   assert.match(rBlaze, /Blaze Trail/i);
   const rBiv = executeConsoleLine('ways bivouac');
   assert.match(rBiv, /Ranger Bivouac:/i);
+});
+
+// ── 10. Live Wiring Regression (#6a Stealth, Ambush, Holdup, Camp Forage) ────
+
+test('W2-TRACK-10: enemyMotor wires windward/shadowStalk sight mult & beast peace; spawner wires travel ambush & flank holdup; trackingHost auto-projects camp forage arcs', () => {
+  const entity = makePlayer(14);
+  discoverWay('ranger', { silent: true });
+  swearWay('ranger', { entity });
+  setWayRankDirect('ranger', 5, { entity });
+
+  const openCollider = {
+    raycast: () => Infinity,
+    raycastHit: () => ({ dist: Infinity, key: null }),
+  };
+
+  // 1. Windward outdoors (-30% at Rank V): foe with 20m sight spots player at 17m downwind, NOT upwind!
+  const foe = new EnemyAI(openCollider, [0, 0, 0], 0, { isHostile: true, mobileId: MOBILE_TYPES.Rogue });
+  foe.sightRadius = 20;
+  foe._senses([0, 0, 17], { windV: [0, 0.05], playerCrouching: false, playerTorchLit: false, inDungeon: false, ambient: 1.0 });
+  assert.equal(foe.inSight, false, 'upwind Ranger Rank V reduces 20m foe sight to 14m (unseen at 17m)');
+  foe._senses([0, 0, 17], { windV: [0, -0.05], playerCrouching: false, playerTorchLit: false, inDungeon: false, ambient: 1.0 });
+  assert.equal(foe.inSight, true, 'downwind foe keeps full 20m sight (seen at 17m)');
+
+  // 2. Shadow-Stalking in dark dungeon (-25% at Rank V): 20m -> 15m unlit crouch, restored to 20m if torch lit!
+  foe._senses([0, 0, 17], { playerCrouching: true, playerTorchLit: false, inDungeon: true, ambient: 0.15 });
+  assert.equal(foe.inSight, false, 'dark unlit dungeon crouch shrinks 20m sight to 15m');
+  foe._senses([0, 0, 17], { playerCrouching: true, playerTorchLit: true, inDungeon: true, ambient: 0.15 });
+  assert.equal(foe.inSight, true, 'lit torch breaks Shadow-Stalking');
+
+  // 3. Thorn Spriggan beast peace hook on EnemyAI (ordinary wild beast stays passive until provoked)
+  const bear = new EnemyAI(openCollider, [0, 0, 0], 0, { isHostile: true, mobileId: MOBILE_TYPES.GrizzlyBear });
+  registerBeastPeaceCheck(() => true);
+  try {
+    bear._senses([0, 0, 8], { playerEntity: entity });
+    assert.equal(bear.inSight, false, 'unprovoked wild beast stays peaceful when beastPeaceCheck is true');
+    bear.makeHostileToPlayer();
+    bear._senses([0, 0, 8], { playerEntity: entity });
+    assert.equal(bear.inSight, true, 'provoked wild beast detects player normally');
+  } finally {
+    registerBeastPeaceCheck(null);
+  }
+
+  // 4. livingWorldSpawner travel ambush (BANDIT_CAMP with isTravelAmbush) exposes Ranger Slip Past & Turn the Tables
+  const ambushBp = buildLivingSiteBlueprint({
+    kind: LIVING_SITE_KINDS.BANDIT_CAMP,
+    centerX: 20,
+    centerZ: 20,
+    heightAt: () => 0,
+    regionIndex: 17,
+    playerEntity: entity,
+    isTravelAmbush: true,
+    ambushDetectedByStealth: false,
+  });
+  assert.equal(ambushBp.meta.ambushDetectedByStealth, true, 'Ranger Rank V unlocks pre-ambush ChoiceWindow even if vanilla stealth misses');
+  assert.equal(ambushBp.meta.rangerAmbush?.canTurnTables, true, 'Rank III+ unlocks Turn the Tables');
+  assert.equal(ambushBp.actors[0].hostile, false, 'travel ambush camp waits unalerted for ChoiceWindow');
+
+  // 5. livingWorldSpawner flanked holdup (spawnUnalerted) sets autoQuarryLeader
+  const flankBp = buildLivingSiteBlueprint({
+    kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+    centerX: 30,
+    centerZ: 15,
+    heightAt: () => 0,
+    regionIndex: 17,
+    playerEntity: entity,
+    spawnUnalerted: true,
+  });
+  assert.equal(flankBp.meta.spawnUnalerted, true);
+  assert.equal(flankBp.meta.autoQuarryLeader, true);
+
+  // 6. trackingHost.tick auto-projects camp forage arcs from standingCamps (skipping alerted camps)
+  const flatCollider = {
+    surfaceHit(origin) {
+      return { point: [origin[0], 0, origin[2]], normal: [0, 1, 0], key: null };
+    },
+  };
+  const host = createTrackingHost({
+    collider: () => flatCollider,
+    mode: () => 'exterior',
+    playerPos: () => [0, 0, 0],
+    standingCamps: () => [
+      { camp: 'me:camp1', pos: [50, 0, 0], type: MOBILE_TYPES.Rogue, label: 'Bandit Camp' },
+      { camp: 'me:campAlerted', pos: [-50, 0, 0], type: MOBILE_TYPES.Rogue, label: 'Alerted Camp' },
+    ],
+    alertedCampKeys: () => new Set(['me:campAlerted']),
+  });
+  host.tick(0.05, { paused: false, nowMs: 5000 });
+  assert.equal(host.exteriorCount, 6, 'projects 2x3 forage arc decals for unaware camp and skips alerted camp');
+  host.dispose();
 });

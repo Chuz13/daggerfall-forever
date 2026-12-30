@@ -313,6 +313,8 @@ function createTrackLayer(capacity) {
  *   bandNowMs?: () => number,
  *   tvScenePos?: (band: any, x: number, z: number, lift?: number) => number[]|null,
  *   bandMake?: (band: any) => any,
+ *   standingCamps?: () => Iterable<any>,
+ *   alertedCampKeys?: () => Set<string>|null,
  *   builtPixels?: () => Map<string, any>|null,
  *   pixelTranslation?: (px: number, py: number, out?: number[]) => ArrayLike<number>,
  *   automapRec?: () => any,
@@ -959,10 +961,24 @@ export function createTrackingHost(deps = {}) {
       if (nowMs >= _ephemeralMarks[i].expiresAtMs) _ephemeralMarks.splice(i, 1);
     }
 
-    // Throttled 3D wanderTrail projection (every ~1.5s)
+    // Throttled 3D wanderTrail & standing camp forage arc projection (every ~1.5s)
     if (nowMs - _lastProjectMs >= 1500) {
       _lastProjectMs = nowMs;
       projectExteriorBandTrails(nowMs);
+      if (activeMode() === 'exterior' && ways3dTracksMode() !== 'off') {
+        const camps = deps.standingCamps?.();
+        const pPos = deps.playerPos?.();
+        const alerted = deps.alertedCampKeys?.();
+        if (camps && isFiniteVec3(pPos)) {
+          for (const c of camps) {
+            const cKey = String(c?.camp ?? c?.key ?? '');
+            const cPos = c?.pos ?? c?.at ?? null;
+            if (!cKey || !isFiniteVec3(cPos) || alerted?.has(cKey)) continue;
+            if (Math.hypot(cPos[0] - pPos[0], cPos[2] - pPos[2]) > 120) continue;
+            projectCampForageArcs(cKey, cPos, { mobileType: c.type ?? c.mobileType, label: c.label, nowMs });
+          }
+        }
+      }
     }
 
     // Live wounded blood spoor (<60% HP)

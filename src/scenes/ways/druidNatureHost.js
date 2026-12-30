@@ -21,6 +21,12 @@ import { watersIn } from '../../world/tamriel/tamrielWaters.js';
 import { CRISIS_EVENTS, DRUID_NATURE_EVENT_IDS } from '../../systems/living/crisisRegistry.js';
 import { LivingTamrielConfig } from '../../systems/living/livingConfig.js';
 import { beginSparEnd } from '../../systems/living/sparSurrender.js';
+import { SKILLS, skillValue } from '../../systems/skills.js';
+import { SOUND } from '../../systems/soundClips.js';
+import { templateByIndex, mintCondition, setItemFields } from '../../systems/item/itemTemplates.js';
+import { addItem } from '../../systems/inventory.js';
+import { PLANT_GROUP_TEMPLATES } from '../../net/professionLaw.js';
+import { recordBestiaryPacify } from '../../systems/bestiary/bestiaryStore.js';
 import { t } from '../../systems/textManager.js';
 import {
   waysMasterOn,
@@ -29,7 +35,14 @@ import {
   notifyWaysChanged,
   registerWaysCleanupHandler,
 } from '../../systems/ways/waysStore.js';
-import { isWayActive, recordWayDeed } from '../../systems/ways/waysCore.js';
+import { isWayActive, recordWayDeed, shiftWayHarmony } from '../../systems/ways/waysCore.js';
+import { activeDruidFormId } from '../../systems/ways/druidForms.js';
+import {
+  DRUID_WILDCRAFT_TEMPLATES,
+  BOTANICAL_FAMILIES,
+  consumeLivingPoultice,
+} from '../../systems/ways/druidWildcraft.js';
+import { wildBondCap, canBondWildBeast, bondWildBeast } from '../../systems/ways/wildBond.js';
 
 export const NATURE_SECTOR_SIZE_PX = 40;
 export const NATURE_OVERWORLD_DETECT_PX = 3;
@@ -121,6 +134,184 @@ export function checkCursedBeastCeasefire(foe, nowMs = Date.now(), opts = {}) {
     return true;
   }
   return false;
+}
+
+/**
+ * #8a: Interactive Cleanse / Wild-Bond / Leave ChoiceWindow spec when interacting (`E`/click)
+ * with a kneeling Cursed Alpha-Beast (`EVT_DRUID_CURSED_BEAST`) during its `5s` `<35%` HP
+ * `sparSurrender` cease-fire window.
+ *
+ * - Cleanse & Free: consumes `1× #760 Living Poultice` if carried for automatic cleanse,
+ *   or Thorn Spriggan innate rite, or Restoration/Alteration roll -> resolves peacefully,
+ *   grants 1 rare regional herb, `+2` Bestiary study (`recordBestiaryPacify`), Druid
+ *   milestone deeds (`+50`), Harmony (`+10`), and Kynareth rep (`+6`).
+ * - Bond as Wild Companion: offers direct Wild-Bond taming if slot free & calmed ->
+ *   bonds the beast, awards `+2` Bestiary study, Druid deeds (`+50`), Harmony (`+8`),
+ *   and Kynareth rep (`+4`).
+ * - Leave in Peace: closes cleanly without disturbing the cease-fire.
+ *
+ * @param {{
+ *   foe: any,
+ *   playerEntity: any,
+ *   regionIndex?: number,
+ *   onResolved?: (info: { outcome: 'cleansed'|'bonded', foe: any, herb?: any, beast?: any }) => void,
+ *   onBonded?: (foe: any, beast: any) => void,
+ *   say?: (msg: string, seconds?: number) => void,
+ *   playSound?: (clip: number) => void,
+ *   rng?: () => number,
+ * }} ctx
+ */
+export function buildCursedBeastInteractSpec(ctx) {
+  const {
+    foe,
+    playerEntity,
+    regionIndex = 0,
+    onResolved = null,
+    onBonded = null,
+    say = () => {},
+    playSound = () => {},
+    rng = Math.random,
+  } = ctx ?? {};
+
+  const beastName = String(foe?.entity?.name || foe?.name || t('ways.druid.nature.cursedAlpha', 'Tormented Alpha'));
+  const hasPoultice = Array.isArray(playerEntity?.items) &&
+    playerEntity.items.some((it) => it && !it.questItem && it.templateIndex === DRUID_WILDCRAFT_TEMPLATES.livingPoultice && (it.stackCount ?? 1) > 0);
+  const inSpriggan = activeDruidFormId(playerEntity) === 'spriggan';
+
+  const lines = [
+    t('ways.druid.cursedBeast.title', 'Kneeling {name}', { name: beastName }),
+    t('ways.druid.cursedBeast.prompt', 'The tormented alpha kneels, shuddering under dark blight. Act swiftly before the madness returns.'),
+  ];
+
+  const cleanseTag = hasPoultice
+    ? t('ways.druid.cursedBeast.optCleansePoultice', 'Cleanse & Free (Uses 1× Living Poultice)')
+    : inSpriggan
+      ? t('ways.druid.cursedBeast.optCleanseSpriggan', 'Cleanse & Free (Thorn Spriggan Rite)')
+      : t('ways.druid.cursedBeast.optCleanseRoll', 'Cleanse & Free (Restoration / Alteration)');
+
+  const grantRareHerb = () => {
+    const pool = BOTANICAL_FAMILIES.regional_rare.templates;
+    const idx = Math.abs(Math.trunc((regionIndex * 7 + Math.floor((typeof rng === 'function' ? rng() : Math.random()) * pool.length)))) % pool.length;
+    const tpl = pool[idx];
+    const row = templateByIndex(tpl);
+    const grp = PLANT_GROUP_TEMPLATES.p1.includes(tpl) ? 'PlantIngredients1' : 'PlantIngredients2';
+    const herb = mintCondition(
+      setItemFields({
+        group: grp,
+        templateIndex: tpl,
+        name: row?.name ?? 'Wild Herb',
+        stackCount: 1,
+        weightInKg: Number.isFinite(row?.baseWeight) ? row.baseWeight : 0.1,
+        value: Number.isFinite(row?.basePrice) ? row.basePrice : 25,
+      }),
+    );
+    if (playerEntity) {
+      playerEntity.items ??= [];
+      addItem(playerEntity.items, herb);
+    }
+    return herb;
+  };
+
+  const awardNatureVictory = (kynRep, harmonyDelta) => {
+    if (playerEntity) {
+      recordBestiaryPacify(playerEntity, foe, { regionIndex });
+      playerEntity.factionRep ??= {};
+      playerEntity.factionRep[35] = (Number(playerEntity.factionRep[35]) || 0) + kynRep;
+      const wd = getWayData('druid');
+      if (wd) {
+        wd.natureDeeds = (Number(wd.natureDeeds) || 0) + 1;
+        const gid = `EVT_DRUID_CURSED_BEAST:${regionIndex}`;
+        if (Array.isArray(wd.tendedGroves) && !wd.tendedGroves.includes(gid)) {
+          wd.tendedGroves.push(gid);
+          if (wd.tendedGroves.length > 16) wd.tendedGroves.shift();
+        }
+      }
+      recordWayDeed('druid', { bucket: 'milestone', amount: 50, entity: playerEntity });
+      shiftWayHarmony('druid', harmonyDelta, { entity: playerEntity });
+      notifyWaysChanged();
+    }
+  };
+
+  const options = [
+    {
+      code: '1',
+      label: `1 - ${cleanseTag}`,
+      action: () => {
+        let passed = false;
+        let usedPoultice = false;
+        if (hasPoultice && consumeLivingPoultice(playerEntity, 1)) {
+          passed = true;
+          usedPoultice = true;
+        } else if (inSpriggan) {
+          passed = true;
+        } else {
+          const rest = Number(skillValue(playerEntity, SKILLS.Restoration)) || 0;
+          const alt = Number(skillValue(playerEntity, SKILLS.Alteration)) || 0;
+          const roll = Math.max(rest, alt) + (typeof rng === 'function' ? rng() : Math.random()) * 40;
+          passed = roll >= 45;
+        }
+        if (!passed) {
+          if (foe) {
+            foe._cursedBeastCeasefire = false;
+            if (foe.ai) foe.ai.isHostile = true;
+          }
+          say(t('ways.druid.cursedBeast.cleanseFail', 'The blight bucks against your rite; the beast lunges back into the fray!'), 5);
+          return;
+        }
+        if (foe) {
+          foe._cursedBeastCleansed = true;
+          foe._cursedBeastCeasefire = false;
+          if (foe.ai) {
+            foe.ai.isHostile = false;
+            foe.ai.target = null;
+            foe.ai.moving = false;
+          }
+        }
+        const herb = grantRareHerb();
+        awardNatureVictory(6, 10);
+        playSound(SOUND.LevelUp);
+        onResolved?.({ outcome: 'cleansed', foe, herb });
+        say(
+          usedPoultice
+            ? t('ways.druid.cursedBeast.cleansedPoultice', 'The Living Poultice draws out the blight. Freed at last, {name} bounds into the wilds, leaving {herb}.', { name: beastName, herb: herb?.name ?? 'a rare herb' })
+            : t('ways.druid.cursedBeast.cleansed', 'The curse breaks in emerald light. Freed at last, {name} bounds into the wilds, leaving {herb}.', { name: beastName, herb: herb?.name ?? 'a rare herb' }),
+          6,
+        );
+      },
+    },
+  ];
+
+  const bondGate = wildBondCap() > 0 ? canBondWildBeast(foe, playerEntity, { calmed: true }) : { ok: false };
+  if (bondGate.ok) {
+    options.push({
+      code: '2',
+      label: `2 - ${t('ways.druid.cursedBeast.optBond', 'Bond as Wild Companion (Wild-Bond)')}`,
+      action: () => {
+        const res = bondWildBeast(foe, playerEntity, { calmed: true, consumeLure: true });
+        if (!res.ok || !res.beast) {
+          say(res.message || t('ways.wildbond.capFull', 'Your Wild-Bond is already full.'), 4);
+          return;
+        }
+        if (foe) {
+          foe._cursedBeastCleansed = true;
+          foe._cursedBeastCeasefire = false;
+        }
+        awardNatureVictory(4, 8);
+        playSound(res.sound ?? SOUND.LevelUp);
+        onBonded?.(foe, res.beast);
+        onResolved?.({ outcome: 'bonded', foe, beast: res.beast });
+        say(res.message, 5);
+      },
+    });
+  }
+
+  options.push({
+    code: '0',
+    label: `0 - ${t('ways.druid.cursedBeast.optLeave', 'Leave in Peace')}`,
+    action: () => {},
+  });
+
+  return { lines, options };
 }
 
 /** Active sector site lead for Notice Boards (*Whisper of the Wilds*) & Kynareth priests. */
@@ -250,6 +441,7 @@ export function createDruidNatureHost(deps = {}) {
           }
         }
         recordWayDeed('druid', { bucket: 'milestone', amount: 50, entity });
+        shiftWayHarmony('druid', 8, { entity });
         notifyWaysChanged();
         deps.say?.(t('ways.druid.nature.resolved', 'Balance returns to {site}; the wilds breathe easier.', { site: s.title }));
         return true;

@@ -446,7 +446,7 @@ const _hudChipProviders = new Map();
 let _logSink = null;
 /** @type {((entity?: any) => void) | null} */
 let _refreshSink = null;
-/** @type {{ forageFlora?: (ctx?: any) => any, craftWildcraft?: (templateIndex: number, opts?: any) => any } | null} */
+/** @type {{ forageFlora?: (ctx?: any) => any, craftWildcraft?: (templateIndex: number, opts?: any) => any, countBotanicalFamily?: (familyId: string) => number } | null} */
 let _uiActions = null;
 
 /** Register a host sink for Chronicle/HUD notifications when Ways progress. */

@@ -13908,3 +13908,25 @@ ways.trap.blocked,Impossibile innescare la trappola ora.
 ways.druid.form.noCast,Non puoi lanciare incantesimi in forma bestiale.
 ways.fletch.title,Impennatura da campo
 ways.arrow.selectStandard,Seleziona frecce comuni
+ways.holdup.trailSensePrompt,Tracce fresche e sussurri sommessi più avanti tradiscono un'imboscata lungo il sentiero.
+ways.holdup.trailSenseSlip,[Senso della pista] Aggirare al largo e passare inosservato
+ways.holdup.trailSenseFlank,[Predatore] Aggirare controvento per fiancheggiare il loro capo di nascosto
+ways.holdup.trailSenseWalkIn,Farsi avanti allo scoperto e affrontarli
+ways.holdup.trailSenseEvaded,"Costeggi il crinale in silenzio, lasciando i briganti in attesa su una strada vuota."
+ways.holdup.trailSenseFlanked,"Scivoli inosservato sul fianco rialzato, con il loro capo perfettamente nel mirino."
+ways.travel.turnTablesOpt,[Predatore] Ribaltare la situazione — aggirare per colpirli sul fianco
+ways.travel.turnTablesDone,Aggiri silenziosamente sul fianco mentre i predoni osservano la strada; il loro capo è marchiato come tua preda.
+ways.druid.nature.seedSpent,Piantato 1× Seme di Boschetto Sacro
+ways.druid.cursedBeast.title,{name} inginocchiato
+ways.druid.cursedBeast.prompt,"L'alfa tormentato si inginocchia, tremando sotto una piaga oscura. Agisci in fretta prima che la follia ritorni."
+ways.druid.cursedBeast.optCleansePoultice,Purifica e libera (usa 1× Cataplasma vivo)
+ways.druid.cursedBeast.optCleanseSpriggan,Purifica e libera (Rito di Spriggan spinoso)
+ways.druid.cursedBeast.optCleanseRoll,Purifica e libera (Recupero / Alterazione)
+ways.druid.cursedBeast.optBond,Lega come compagno selvatico (Legame selvatico)
+ways.druid.cursedBeast.optLeave,Lascia in pace
+ways.druid.cursedBeast.cleanseFail,La piaga resiste al tuo rito; la bestia si avventa di nuovo nella mischia!
+ways.druid.cursedBeast.cleansedPoultice,"Il Cataplasma vivo estrae la piaga. Finalmente libero, {name} balza nella selva lasciando {herb}."
+ways.druid.cursedBeast.cleansed,"La maledizione si spezza in luce smeraldo. Finalmente libero, {name} balza nella selva lasciando {herb}."
+ways.wildcraft.lureCalmed,L'Esca Cuor-Selvaggio placa {count} bestia/e vicina/e; avvicinati per stringere un Legame selvatico.
+ways.wildbond.opt.rename,Rinomina
+ways.wildbond.opt.saveName,Salva

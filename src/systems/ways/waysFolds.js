@@ -25,6 +25,7 @@ import {
   druidArmorRating,
   hasTideSkin,
 } from './druidForms.js';
+import { hearthbloomTonicSecondsLeft } from './druidWildcraft.js';
 
 /** Maximum per-Way permanent blow contribution before shared BLOW_TOPS.ways (45%) clamp. */
 export const WAYS_BLOW_CEILING_PCT = 45;
@@ -60,7 +61,8 @@ const hasBoon = (wayId, entry, slug) => {
 export function waysEntityFold(entity) {
   if (!entity?.isPlayer || entity.peer || !waysMasterOn()) return EMPTY_MODS;
   const active = activeWayIds();
-  if (active.length === 0) return EMPTY_MODS;
+  const hasHearthbloomTonic = hearthbloomTonicSecondsLeft() > 0;
+  if (active.length === 0 && !hasHearthbloomTonic) return EMPTY_MODS;
 
   const mods = /** @type {any} */ (newMods());
   const addSkill = (id, pts) => {
@@ -69,6 +71,7 @@ export function waysEntityFold(entity) {
   const addResist = (el, pts) => {
     mods.resist[el] = (mods.resist[el] ?? 0) + pts;
   };
+  if (hasHearthbloomTonic) addResist('disease', 15);
 
   for (const id of active) {
     const entry = getWayEntry(id);

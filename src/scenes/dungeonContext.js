@@ -61,7 +61,7 @@ import { createUseMagicItemWindow, noItemToActivateText } from '../ui/useMagicIt
 import { createRangerTrapHost } from './ways/rangerTrapHost.js';
 import { spawnAetherFlareLight, tickAetherFlares, clearAetherFlares, tryRelightPlayerCampfire } from '../systems/ways/rangerArrows.js';
 import { isTrapArming, stepTrapArming } from '../systems/ways/rangerTraps.js';
-import { isDruidCastingForm, druidSprigganCastMods } from '../systems/ways/druidForms.js';
+import { isDruidCastingForm, druidSprigganCastMods, isDruidFeatherGrace, isDruidFlying } from '../systems/ways/druidForms.js';
 import { cannotChangeIndoorsText } from '../ui/transportWindow.js';   // TR5: the indoors refusal
 import { smallerDungeonsStamp, needsStartWarp } from '../world/smallerDungeons.js';   // AUDIT 28 W4 / FT1: the save-time stamp and the load-time warp, one home
 import { remapSubMeshes } from '../world/texRemap.js';   // WM3: the one climate/dungeon remap seam
@@ -152,7 +152,7 @@ import { createWeapon, bowDamageArrow } from '../combat/enemyEquipment.js';   //
 import { setDefaultEnchantCtx } from '../systems/enchantments.js';   // FS1 (wave D): this host mounts the enchant ctx too
 import { createEnchantCtx, standLooseFoe } from './hostEnchant.js';   // FS1 (wave D): the ONE ctx body + SD1's loose-foe placement
 import { playerArrowHitFoe } from '../combat/arrowFlight.js';   // AUDIT 39 (#64) wave D: the FOURTH host calls the shared player-arrow law rather than carrying a fourth body of it
-import { techniquePierces, shaftSequence, stickable, stickArrow, syncStuckArrowDraws, ARROW_MODEL_ID } from '../combat/arrowFlight.js';   // STUCK-ARROWS: a player's shaft that meets the walls stays there, a pile of this host's, drawn in dynamicDraws   // TECH1: a piercing technique shaft flies on (bible/05-Combat/Weapon-Techniques.md)
+import { techniquePierces, shaftSequence, stickable, stickArrow, syncStuckArrowDraws, ARROW_MODEL_ID, burstElementalArrowAt } from '../combat/arrowFlight.js';   // STUCK-ARROWS: a player's shaft that meets the walls stays there, a pile of this host's, drawn in dynamicDraws   // TECH1: a piercing technique shaft flies on (bible/05-Combat/Weapon-Techniques.md)
 import {
   hasBowAttack, isBowWeapon, backstabChanceOf,
   tallySwingSkills, zeroDamageHitSound, SWING_FATIGUE_COST, swingFatigueCost,
@@ -3497,6 +3497,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // rested night moves online as offline.
     decayEnemyAlert(playerEntity, Math.floor(end));
     for (let l = 0; l < n && !(_undercroftHall && undercroftHallNear(_undercroftHall, lastPlayerFeet)); l++) {   // ARENA-FIX 4: nothing breaks a rest in the fighters' hall; UNDERCROFT-DEEP: the deep cellars past it are a keep's
+    if (Number.isFinite(playerEntity.restAsks) && playerEntity.restAsks > 0 && playerEntity.restAsks < 1 && Math.random() > playerEntity.restAsks) continue;   // WAYS-W2/W3: fractional restAsks (Bivouac / Wild-Bond Camp Watch 0.5, Sacred Grove 0.25)
     const hit = intermittentEnemySpawn({
       gameMinutes: start + l + 1, inside: true, inDungeon: true, isResting: true,
       restAsks: playerEntity.restAsks,   // SURV4 + SURV-TIERS: priced at the open (scenes/shared.js) - the bare floor asks twice in Hard; a fire on it, or any Casual floor, once
@@ -5249,6 +5250,16 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         showImpactFlash(m, impact);
         if (m.arrow && m.fromPlayer && !m.visual) {
           if (m.arrowTemplate === 773) tryRelightPlayerCampfire(impact, camps?.camps ?? [], { nowMin: Math.floor(worldMinutes()), say: (l) => hudText.add(l) });
+          if (m.arrowTemplate === 773 || m.arrowTemplate === 774) {
+            burstElementalArrowAt(m.arrowTemplate, impact, {
+              playerEntity,
+              playerFeet,
+              foes,
+              dealDamage: (f, d) => damageFoe(f, d, lastPlayerFeet, _unit, { kind: 'arrow', weapon: m.weapon ?? null }),
+              hurtPlayer: (d) => hurtPlayer(d),
+              impactFx: magic?.impactFx?.() ?? null,
+            });
+          }
           if (m.arrowTemplate === 775) spawnAetherFlareLight(impact, { foes, say: (l) => hudText.add(l) });
         }
         if (m.arrow && stickable(m)) stickArrow(droppedLoot, impact, _unit, { arrowTemplate: m.arrowTemplate ?? 131 });   // STUCK-ARROWS: DFU's shaft is LOST here; the player's stays where it struck
@@ -5352,6 +5363,8 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
               playerArrowHitFoe(m, f, {
                 playerEntity, playerWeapon, playerFeet,
                 splashFoes: foes,
+                hurtPlayer: (d) => hurtPlayer(d),
+                impactFx: magic?.impactFx?.() ?? null,
                 dealDamage: (t, d) => damageFoe(t, d, lastPlayerFeet, m.dir, { kind: 'arrow', weapon: m.weapon ?? null }),   // AUDIT FEUD 2: the bow (a metal weakness rides to the host)   // WORLD2: the kind rides the hit; C15: arrows knock along their flight; MT-iv: the player arm keys on the feet, so an arrow kill reverts a struck ally too
                 audio,
                 hitEffects,
@@ -8216,6 +8229,10 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // `_activity` is a persistent mutable bag: spread, never mutate.
     const _senses = sensesContext(playerEntity, classicMinutesRef.value, {
       ..._activity, playerHeight, playerCrouching,   // AUDIT 62 F23: playerHeight is the LIVE capsule drawFoes already holds (crouch 0.9, ride 2.6)   // ROAD-H H1b: and the LATCHED crouch state beside it (PlayerMotor.cs:132-136) - the swim case is 0.9 too and draws no arrow dip
+      inDungeon: true,
+      playerTorchLit: Boolean(playerEntity?.lightSource),
+      ambient: Number.isFinite(ambientAt(lastPlayerFeet)?.[0]) ? ambientAt(lastPlayerFeet)[0] : 0.2,
+      playerEntity,
       // WORLD3: the peers in the room ride the list - but only for a foe the STREAM carries (AUDIT WORLD3 D1: a quest
       // spawn, a summon or an encounter past the layout's run is nobody's puppet, so a peer it picked was fought by
       // no one: the host took nothing and the peer never learned it existed)
@@ -10295,7 +10312,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       if (!near) return null;
       return Math.atan2(near.normal[0], near.normal[2]);
     },
-    get playerSlowFalling() { return hasActiveEffect(playerEntity, 'slowfall') && madeLevelRule(_made, 'slowfall') !== 'banned'; },   // S8: hosts feed their motor (P14: the -105 * dt constant-speed law lives in the motor)   // EG-H2 (Elite-Gates.md section 10.7): the Spire bans the slow fall - a Drop would be a glide (the effect runs on, lifting nothing)
+    get playerSlowFalling() { return (hasActiveEffect(playerEntity, 'slowfall') || isDruidFeatherGrace(playerEntity)) && madeLevelRule(_made, 'slowfall') !== 'banned'; },   // S8: hosts feed their motor (P14: the -105 * dt constant-speed law lives in the motor)   // EG-H2 (Elite-Gates.md section 10.7): the Spire bans the slow fall - a Drop would be a glide (the effect runs on, lifting nothing)
     toggleDebugHud() { debugHud = !debugHud; },
     reportMotor(grounded, velY, yaw) { _grounded = grounded; _motorYaw = yaw; _motorState = `g:${grounded ? 1 : 0} vy:${velY.toFixed(1)} yaw:${yaw.toFixed(2)}`; },
     // U7: the rest key. Pre-rest gates (the classic order): enemies
@@ -10394,7 +10411,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     underwaterFogSettings,
     // P11: the motor-mode effect consumers (Levitate 14,255; the S8
     // waterWalking flag lands its swimmer).
-    playerLevitating: () => hasActiveEffect(playerEntity, 'levitate') && !levitateWarded() || staffFly(),   // STAFF1: /fly; AUDIT SD V (L1): the ward holds here too - the Hour is drawn by this arm, and SD7b's ward reached the street's flags alone, so a Levitate lifted a body over the Steps
+    playerLevitating: () => ((hasActiveEffect(playerEntity, 'levitate') || isDruidFlying(playerEntity)) && !levitateWarded()) || staffFly(),   // STAFF1: /fly; AUDIT SD V (L1): the ward holds here too - the Hour is drawn by this arm, and SD7b's ward reached the street's flags alone, so a Levitate lifted a body over the Steps
     playerWaterWalking: () => isEntityWaterWalking(playerEntity),   // CSA-I: IsWaterWalking, either effect
     drainPlayerFatigue: (n, meta = null) => drainFatigue(n, meta),   // CSA-J (the audit): PlayerEntity.DecreaseFatigue underground - the dungeon's own collapse
     onSwimExhausted: () => { if (_activity.swimming && playerEntity.fatigue <= 0 && playerEntity.health > 0 && !exhaustedShowing()) onExhausted(); },
@@ -10613,7 +10630,10 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       signalAutomapReset();   // AUDIT-AMAP H3: InitWhenInInteriorOrDungeon raises it on the LOAD arm too (:2490, :2496, from :2548)
       // FALL-KEPT (FIELD BUGS 2026-09-30): the save's fall (the host's pose read) lands with the saved position, and
       // only with it - the start-marker warp below places the player again, carrying none.
-      if (extras.position && extras.locationKey === _locationKey && setPlayerPos) setPlayerPos(extras.position, extras.pose?.fall);
+      if (extras.position && extras.locationKey === _locationKey && setPlayerPos) {
+        setPlayerPos(extras.position, extras.pose?.fall);
+        opts.waysHost?.checkAirborneLoadSafety?.();
+      }
       // AUDIT 28 W4 (SerializablePlayer.cs:462-472): saved in the OTHER
       // layout, the position may sit in blocks this build does not have -
       // warp to the start marker and say so. The law (story dungeons
@@ -11612,6 +11632,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     exitDoors,
     castleShelves,   // AUDIT-SEATS: a castle's shelves, a crown's Hall of Records
     colliderTris,
+    dealDamage: (f, d, o = {}) => damageFoe(f, d, lastPlayerFeet, null, { fromPlayer: true, kind: 'trap', ...o }),
     liveFoes: () => foes,
     destroy() {
       _ctxDead = true;   // NT1 (F213): before anything frees - the warm-window continuations read it

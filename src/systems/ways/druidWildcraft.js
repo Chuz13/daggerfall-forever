@@ -53,13 +53,14 @@ import {
   notifyWaysChanged,
   registerWaysCleanupHandler,
 } from './waysStore.js';
-import { isWayActive, wayRank, recordWayDeed, registerWayHudChipProvider } from './waysCore.js';
+import { isWayActive, wayRank, recordWayDeed, shiftWayHarmony, registerWayHudChipProvider } from './waysCore.js';
+import { registerWayStaminaMod } from '../../combat/combatStamina.js';
 import {
   ensureWaysItemArchiveTextures,
   registerWaysArchiveEntries,
   registerWildcraftYieldProvider,
 } from './rangerArrows.js';
-import { feedWildBeast } from './wildBond.js';
+import { feedWildBeast, isEligibleWildBondBeast } from './wildBond.js';
 
 const WAYS_ITEM_ARCHIVE = 38392;
 
@@ -371,6 +372,21 @@ function consumeTemplateFromItems(entity, templateIndex, qty = 1) {
     need -= take;
   }
   return need === 0;
+}
+
+/**
+ * Canonical inventory deduction of `qty` × `#762 Sacred Grove Seed` (e.g. Choice 4 of
+ * `EVT_DRUID_BLIGHTED_GROVE` / `EVT_DRUID_ENCROACHMENT` when non-Spriggan, `#9a`).
+ */
+export function consumeSacredGroveSeed(entity, qty = 1) {
+  return consumeTemplateFromItems(entity, DRUID_WILDCRAFT_TEMPLATES.sacredGroveSeed, qty);
+}
+
+/**
+ * Canonical inventory deduction of `qty` × `#760 Living Poultice` (e.g. `#8a` Cursed Apex Beast cleanse).
+ */
+export function consumeLivingPoultice(entity, qty = 1) {
+  return consumeTemplateFromItems(entity, DRUID_WILDCRAFT_TEMPLATES.livingPoultice, qty);
 }
 
 /**
@@ -799,6 +815,7 @@ function commitWildcraftEffect(item, def, entity, ctx = {}) {
       ctx.addLight?.(light);
     }
     recordWayDeed('druid', { bucket: 'field', amount: 10, entity });
+    shiftWayHarmony('druid', 5, { entity });
     notifyWaysChanged();
     const msg = t('ways.wildcraft.grovePlanted', 'Emerald shoots rise around a Living Sanctuary, sheltering this ground for {days} day(s).', {
       days: durationDays,
@@ -819,6 +836,7 @@ function commitWildcraftEffect(item, def, entity, ctx = {}) {
       }
     } else {
       _hearthbloomNoCcS = HEARTHBLOOM_NO_CC_DURATION_S; // 10m stamina/disease tonic when C&C is OFF
+      initDruidWildcraftHooks();
     }
     const msg = t('ways.wildcraft.hearthbloomUsed', 'Warmth spreads from the Hearthbloom Steep, steadying breath and limb.');
     ctx.say?.(msg);
@@ -858,10 +876,48 @@ export function useWildcraftItem(item, entity, ctx = {}) {
   }
 
   if (def.index === DRUID_WILDCRAFT_TEMPLATES.wildheartLure) {
-    // When used directly on a beast candidate, delegates to Parley-OFF Wild-Bond flow
+    // Parley-OFF & field calming: when used near eligible wild beasts (<=16m), calms them for 15s and consumes 1× #761!
+    const foes = ctx.foes ?? null;
+    const pos = ctx.pos ?? null;
+    const nowMs = Number.isFinite(ctx.nowMs) ? Number(ctx.nowMs) : Date.now();
+    let calmedCount = 0;
+    if (foes && isFinitePos3(pos)) {
+      for (const f of foes) {
+        if (!isEligibleWildBondBeast(f)) continue;
+        const fp = f.ai?.feet ?? f.pos ?? f.feet;
+        if (!isFinitePos3(fp)) continue;
+        if (Math.hypot(fp[0] - pos[0], fp[2] - pos[2]) > 16) continue;
+        f._wildheartCalmUntil = nowMs + 15_000;
+        if (f.ai) {
+          f.ai.isHostile = false;
+          f.ai.target = null;
+          f.ai.secondaryTarget = null;
+          f.ai.moving = false;
+        }
+        calmedCount += 1;
+      }
+    }
+    if (calmedCount > 0) {
+      if (item && Array.isArray(entity?.items)) {
+        const idx = entity.items.indexOf(item);
+        if (idx >= 0) {
+          if ((entity.items[idx].stackCount ?? 1) > 1) entity.items[idx].stackCount -= 1;
+          else entity.items.splice(idx, 1);
+        } else {
+          consumeTemplateFromItems(entity, def.index, 1);
+        }
+      } else {
+        consumeTemplateFromItems(entity, def.index, 1);
+      }
+      recordWayDeed('druid', { bucket: 'field', amount: 4, entity });
+      shiftWayHarmony('druid', 2, { entity });
+      const msg = t('ways.wildcraft.lureCalmed', 'The Wildheart Lure calms {count} wild beast(s) nearby; approach to extend a Wild-Bond.', { count: calmedCount });
+      ctx.say?.(msg);
+      return { ok: true, kind: 'wildheartLure', calmedCount, consumed: true, closesWindow: true, message: msg };
+    }
     const msg = t('ways.wildcraft.lureReady', 'Hold the Wildheart Lure near a wild beast or pair it with a Hunter\'s Lure.');
     ctx.say?.(msg);
-    return { ok: true, kind: 'wildheartLure', message: msg };
+    return { ok: true, kind: 'wildheartLure', calmedCount: 0, consumed: false, message: msg };
   }
 
   // Tactical real-time 1.3s channel in combat for #760 / #763 / #764
@@ -982,6 +1038,7 @@ export function gentleHarvestBonus(entity, herbTemplateIndex) {
     }
   }
   recordWayDeed('druid', { bucket: 'craft', amount: 3, entity });
+  shiftWayHarmony('druid', 1, { entity });
   return { active: true, bonusCount: 1, ignoreRainWet: true, discoveredSlot };
 }
 
@@ -1083,8 +1140,49 @@ registerWayHudChipProvider('ways:wildcraft', () => {
       lines: [t('ways.wildcraft.poulticeActive', 'Living Poultice restoring health ({secs}s)', { secs })],
     });
   }
+  if (_hearthbloomNoCcS > 0) {
+    const mins = Math.max(1, Math.ceil(_hearthbloomNoCcS / 60));
+    chips.push({
+      key: 'ways:hearthbloom',
+      id: 'ways:hearthbloom',
+      kind: 'buff',
+      name: t('ways.wildcraft.hearthbloomSteep', 'Hearthbloom Steep'),
+      glyph: 'way_druid',
+      foot: `${mins}m`,
+      blink: false,
+      meta: t('ways.wildcraft.hud.meta', 'Wildcraft'),
+      lines: [t('ways.wildcraft.hearthbloomUsed', 'Warmth spreads from the Hearthbloom Steep, steadying breath and limb.')],
+    });
+  }
+  if (_channel) {
+    const left = Math.max(0.1, _channel.durationS - _channel.elapsedS);
+    chips.push({
+      key: 'ways:wcChannel',
+      id: 'ways:wcChannel',
+      kind: 'buff',
+      name: t(_channel.def.nameKey, _channel.def.name),
+      glyph: 'way_druid',
+      foot: `${left.toFixed(1)}s`,
+      blink: true,
+      meta: t('ways.wildcraft.hud.meta', 'Wildcraft'),
+      lines: [t(_channel.def.nameKey, _channel.def.name)],
+    });
+  }
   return chips;
 });
+
+/**
+ * Registers lazy runtime hooks (Hearthbloom stamina regen mod) outside module top-level
+ * so circular ESM imports (`combatStamina -> ... -> rangerTraps -> druidWildcraft`) never hit TDZ.
+ */
+export function initDruidWildcraftHooks() {
+  registerWayStaminaMod('ways:hearthbloom', () => (_hearthbloomNoCcS > 0 ? { regenBonus: 0.15 } : null));
+}
+
+/** Unregisters lazy Hearthbloom stamina mod hook on host teardown. */
+export function disposeDruidWildcraftHooks() {
+  registerWayStaminaMod('ways:hearthbloom', null);
+}
 
 registerPoisonDurationMod('ways:wyrdPitch', wildcraftWeaponPoisonDurationMult);
 registerWildcraftYieldProvider(wildcraftYieldMult);

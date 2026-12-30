@@ -351,6 +351,33 @@ export function isDruidFeatherGrace(_entity = null, nowMs = Date.now()) {
   return _featherGraceUntilMs > 0 && nowMs < _featherGraceUntilMs;
 }
 
+/**
+ * Arms `DRUID_FEATHER_GRACE_S` (`4.0s`) Feather-Fall safety (`player.slowFalling`).
+ * Used on mid-air Bat/form revert AND mid-air save/QuickLoad restore (`#10a`).
+ * @param {number} [nowMs]
+ * @param {number} [durationS]
+ */
+export function armDruidFeatherGrace(nowMs = Date.now(), durationS = DRUID_FEATHER_GRACE_S) {
+  const now = Number.isFinite(nowMs) ? Number(nowMs) : Date.now();
+  const dur = Number.isFinite(durationS) && durationS > 0 ? Number(durationS) : DRUID_FEATHER_GRACE_S;
+  _featherGraceUntilMs = Math.max(_featherGraceUntilMs, now + dur * 1000);
+  return true;
+}
+
+/**
+ * Mid-air QuickLoad / Save-Load safety (`#10a`): if the loaded player starts airborne
+ * (`!grounded && !inWater && heightAboveGround > 1.5m`, e.g. saved mid-flight in transient
+ * Giant Bat form), arms `4.0s` Feather-Fall grace so loading never drops them to fall death.
+ * @param {{ grounded?: boolean, heightAboveGround?: number, inWater?: boolean, nowMs?: number }} [ctx]
+ */
+export function armAirborneLoadFeatherSafety(ctx = {}) {
+  const { grounded = true, heightAboveGround = 0, inWater = false, nowMs = Date.now() } = ctx ?? {};
+  if (!grounded && !inWater && Number.isFinite(heightAboveGround) && heightAboveGround > 1.5) {
+    return armDruidFeatherGrace(nowMs, DRUID_FEATHER_GRACE_S);
+  }
+  return false;
+}
+
 /** Whether Giant Bat is currently out of flight stamina/magicka and smoothly gliding down via `flySink()`. */
 export function isDruidFlySinking() {
   return _activeForm === 'bat' && _flySinking;
@@ -1194,13 +1221,15 @@ function ensureDruidEngineHooks() {
     registerWaysCleanupHandler('ways:druidForms', (scope) => {
       if (scope === 'all' || scope === 'druid' || scope === 'restore' || scope === 'scene') {
         if (_activeForm) {
+          const wasBat = _activeForm === 'bat';
           revertDruidForm(_shiftedEntity, {
-            airborne: _activeForm === 'bat',
+            airborne: wasBat,
             silent: true,
             reason: scope,
-            clearFeather: scope === 'restore',
+            // #10a: preserve 4.0s Feather-Fall on restore when exiting Bat form; non-airborne loads clear safely
+            clearFeather: scope === 'restore' && !wasBat,
           });
-        } else if (scope === 'restore' || scope === 'all') {
+        } else if (scope === 'all') {
           _featherGraceUntilMs = 0;
         }
       }

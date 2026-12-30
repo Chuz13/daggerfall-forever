@@ -13908,3 +13908,25 @@ ways.trap.blocked,Não é possível armar a armadilha agora.
 ways.druid.form.noCast,Você não pode lançar feitiços em forma bestial.
 ways.fletch.title,Confecção de Flechas em Campo
 ways.arrow.selectStandard,Selecionar Flechas Comuns
+ways.holdup.trailSensePrompt,Pegadas recentes e sussurros abafados à frente denunciam uma emboscada à beira da estrada.
+ways.holdup.trailSenseSlip,[Senso de Trilha] Contornar ao largo e passar despercebido
+ways.holdup.trailSenseFlank,[Espreitador] Contornar contra o vento para flanquear o líder sem ser visto
+ways.holdup.trailSenseWalkIn,Avançar abertamente e enfrentá-los
+ways.holdup.trailSenseEvaded,"Você contorna a crista em silêncio, deixando os salteadores à espera numa estrada vazia."
+ways.holdup.trailSenseFlanked,"Você desliza sem ser visto para o flanco elevado, com o líder deles bem na sua mira."
+ways.travel.turnTablesOpt,[Espreitador] Virar o jogo — contornar para flanqueá-los sem ser visto
+ways.travel.turnTablesDone,Você contorna em silêncio para o flanco enquanto os saqueadores vigiam a estrada; o líder deles está marcado como sua presa.
+ways.druid.nature.seedSpent,Plantada 1× Semente de Bosque Sagrado
+ways.druid.cursedBeast.title,{name} ajoelhado
+ways.druid.cursedBeast.prompt,"O alfa atormentado se ajoelha, tremendo sob uma praga sombria. Aja depressa antes que a loucura retorne."
+ways.druid.cursedBeast.optCleansePoultice,Purificar e libertar (usa 1× Cataplasma Vivo)
+ways.druid.cursedBeast.optCleanseSpriggan,Purificar e libertar (Rito de Spriggan Espinhoso)
+ways.druid.cursedBeast.optCleanseRoll,Purificar e libertar (Restauração / Alteração)
+ways.druid.cursedBeast.optBond,Vincular como companheiro selvagem (Laço Selvagem)
+ways.druid.cursedBeast.optLeave,Deixar em paz
+ways.druid.cursedBeast.cleanseFail,A praga resiste ao seu rito; a fera investe de volta ao combate!
+ways.druid.cursedBeast.cleansedPoultice,"O Cataplasma Vivo extrai a praga. Livre enfim, {name} salta para a mata deixando {herb}."
+ways.druid.cursedBeast.cleansed,"A maldição se rompe em luz esmeralda. Livre enfim, {name} salta para a mata deixando {herb}."
+ways.wildcraft.lureCalmed,A Isca Coração Selvagem acalma {count} fera(s) próxima(s); aproxime-se para firmar um Laço Selvagem.
+ways.wildbond.opt.rename,Renomear
+ways.wildbond.opt.saveName,Salvar

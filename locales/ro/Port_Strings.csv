@@ -13908,3 +13908,25 @@ ways.trap.blocked,Nu poți arma capcana acum.
 ways.druid.form.noCast,Nu poți arunca vrăji în formă de fiară.
 ways.fletch.title,Făurire de săgeți pe teren
 ways.arrow.selectStandard,Alege săgeți obișnuite
+ways.holdup.trailSensePrompt,Urme proaspete și șoapte înăbușite în față trădează o ambuscadă care pândește la marginea drumului.
+ways.holdup.trailSenseSlip,[Simțul urmelor] Ocolește larg și strecoară-te nevăzut
+ways.holdup.trailSenseFlank,[Vânător tăcut] Ocolește împotriva vântului pentru a le flanca liderul nevăzut
+ways.holdup.trailSenseWalkIn,Pășește deschis înainte și înfruntă-i
+ways.holdup.trailSenseEvaded,"Ocolești creasta în liniște, lăsând tâlharii să pândească un drum pustiu."
+ways.holdup.trailSenseFlanked,"Te strecori nevăzut pe flancul înalt, cu liderul lor drept în bătaia armei."
+ways.travel.turnTablesOpt,[Vânător tăcut] Întoarce sorții — ocolește-i pe flanc nevăzut
+ways.travel.turnTablesDone,Te furișezi tăcut în flanc în timp ce jefuitorii pândesc drumul; liderul lor este însemnat drept prada ta.
+ways.druid.nature.seedSpent,Plantat 1× Sămânță de Crâng Sacru
+ways.druid.cursedBeast.title,{name} îngenuncheat
+ways.druid.cursedBeast.prompt,"Alfa chinuit îngenunchează, cutremurat de o molimă întunecată. Acționează iute înainte să revină nebunia."
+ways.druid.cursedBeast.optCleansePoultice,Purifică și eliberează (consumă 1× Cataplasmă vie)
+ways.druid.cursedBeast.optCleanseSpriggan,Purifică și eliberează (Ritul Sprigganului cu spini)
+ways.druid.cursedBeast.optCleanseRoll,Purifică și eliberează (Restaurare / Alterare)
+ways.druid.cursedBeast.optBond,Leagă ca tovarăș sălbatic (Legătură Sălbatică)
+ways.druid.cursedBeast.optLeave,Lasă în pace
+ways.druid.cursedBeast.cleanseFail,Molima se împotrivește ritului tău; fiara se aruncă din nou în luptă!
+ways.druid.cursedBeast.cleansedPoultice,"Cataplasma vie scoate molima. Eliberat în sfârșit, {name} se avântă în sălbăticie, lăsând {herb}."
+ways.druid.cursedBeast.cleansed,"Blestemul se frânge în lumină de smarald. Eliberat în sfârșit, {name} se avântă în sălbăticie, lăsând {herb}."
+ways.wildcraft.lureCalmed,Momeala Inimă-Sălbatică liniștește {count} fiară/fiare din apropiere; apropie-te pentru o Legătură Sălbatică.
+ways.wildbond.opt.rename,Redenumește
+ways.wildbond.opt.saveName,Salvează

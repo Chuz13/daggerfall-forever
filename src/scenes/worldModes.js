@@ -169,6 +169,7 @@ import { createWeaponRig, envAttack, sheetHolderOf } from '../combat/weapon/weap
 import { fpArm } from '../combat/fpArm.js';   // MW-MOUNT: a displayed item's Morrowind picture, from the build that stands
 import { ArrowFlight, playerArrowHitFoe } from '../combat/arrowFlight.js';   // C13: visible interior arrows; AUDIT 39 (#64): and the shaft that LANDS
 import { activeAetherFlareLights } from '../systems/ways/rangerArrows.js';
+import { bowCadenceFovRad } from '../systems/ways/rangerBow.js';
 import { calculateAttackDamage, dice100 } from '../combat/formulas.js';   // AUDIT 39 (#64/#65): the interior arrow's damage, both ways   // ROAD-B: the two exterior-door bash rolls
 import { WEAPON_REACH, weaponPoseOf, applyWeaponPose as setWeaponPose } from '../combat/playerWeapon.js';   // ROAD-B: AttemptExteriorDoorBash rides the SWING's reach, not the click's; HARD2c: the sheath+hand pair, aliased because this host's own seam method carries the same name
 import { inflictPoison } from '../systems/poisons.js';   // AUDIT 39 (#64/#65): a poisoned shaft doses its mark
@@ -2544,6 +2545,9 @@ export function createWorldModes(host) {
    *  the street's two pools are one for the exterior host. */
   const _interiorSenses = () => sensesContext(playerEntity, interiorTicker.ownMinutes, {
     movingLessThanHalfSpeed: player.movingLessThanHalfSpeed ?? true, playerHeight: player.height, playerCrouching: !!player.crouching,   // AUDIT 62 F23: playerHeight is the LIVE capsule (crouch 0.9, ride 2.6, swim), not the standing constant   // ROAD-H H1b: PlayerMotor.IsCrouching, the LATCHED state an enemy archer's dip reads (DaggerfallMissile.cs:584) - a swimming player is 0.9 tall too and takes none
+    inDungeon: false,
+    playerTorchLit: Boolean(playerEntity?.lightSource),
+    ambient: isNight(skyMinutes() % 1440) ? 0.25 : 0.65,
     candidates: () => interiorEnemyDatabase(),
     playerEntity,
   });
@@ -4731,6 +4735,7 @@ let _lastInteriorNecroAlertMs = 0;
       // after the session's first question opened on the follow-up
       // record. talkToNpc is TalkToNpc alone; this is the other member.
       npcSession?.startNewConversation();
+      host.waysHost?.onAutoRevertEvent?.('friendly_talk');
       townTalk.openTalkWindow(talk.greeting, { npcSeed: npcData.nameSeed, npcName: officeName(pn) ?? npcShownName(npcData), portrait: staticNpcPortrait(npcData), isStatic: true, npcGender: npcData?.gender ?? null });   // the DERIVED seed (StaticNPC.Data), as the engine's own reads are; ARENA-FIX 2: an office's name where one stands; L10N3e: else the plate shows TalkManager.NameNPC, the name as shown (DaggerfallTalkWindow.cs:390) - the partner's nameNPC above stays canonical
       return;
     }
@@ -6100,6 +6105,7 @@ let _lastInteriorNecroAlertMs = 0;
       const pushed = !!keepUnder && mode !== 'interior';
       if (!pushed) interiorOverlay = null;
       npcSession?.startNewConversation();   // #108: the same OnPush reset - this door is a push too
+      host.waysHost?.onAutoRevertEvent?.('friendly_talk');
       townTalk.openTalkWindow(talk2.greeting, {
         npcSeed: npcData.nameSeed,
         npcName: npcShownName(npcData),   // L10N3e: the plate, as shown (DaggerfallTalkWindow.cs:390); displayName2 stays the partner's canonical nameNPC
@@ -11521,7 +11527,7 @@ let _lastInteriorNecroAlertMs = 0;
     // camera's aspect from its viewport - so the lens takes the bar's
     // height out of its denominator. Both modal arms below share this
     // one projection, and both draw the bar.
-    const proj = mirrorProjectionX(perspective(fieldOfView() + (host.climbFeel?.fovRad() ?? 0), largeHudWorldAspect(canvas.clientWidth, canvas.clientHeight), 0.05, 500));   // HANDEDNESS (mat4's law)   // CLIMB4: a leap's kick
+    const proj = mirrorProjectionX(perspective(fieldOfView() + (host.climbFeel?.fovRad() ?? 0) + bowCadenceFovRad(), largeHudWorldAspect(canvas.clientWidth, canvas.clientHeight), 0.05, 500));   // HANDEDNESS (mat4's law)   // CLIMB4: a leap's kick; WAYS-W2: Hunter's Cadence draw zoom
     // MW-D25: the modal hosts ride the same Morrowind camera machine as
     // the walk hosts - one eye law, this context's own collider.
     const mwv = mwViewFrame({
@@ -11656,7 +11662,7 @@ let _lastInteriorNecroAlertMs = 0;
       for (const d of dungeonCtx.dynamicDraws) if (!d.hidden && !d.culled) renderer.drawMesh(d.gpu, d.object.matrix, d.texRemap ?? dungeonCtx.texRemap, d.noShadow ? DRAW_NO_SHADOW : DRAW_SHADOW);   // AUDIT SD II (L2 F11): a draw that says it is hidden (the Hour's gone steps and bodies) is no draw, and no shadow's record; SD-LOOK: a draw's own texRemap (a state's records), `noShadow` (a part that turns rebuilds no cube) and `culled` (a stage out of sight) - each read only where a draw carries it
       host.drawModeMeshes?.();   // CSA-C: a boat on the dungeon's water
       drawCrownHall({ proj, view, eye: mwv.eye });   // CROWN-HALL: the throne room's board, chest and banners - opaque, before the flats
-      drawArenaWall(); if (isArenaFloor(dungeonLoc) || isKetchShip(dungeonLoc)) host.drawSky?.(mwv.viewYaw ?? cam.yaw, (mwv.viewPitch ?? cam.pitch) + (host.climbFeel?.pitch?.() ?? 0), fieldOfView() + (host.climbFeel?.fovRad() ?? 0), largeHudWorldAspect(canvas.clientWidth, canvas.clientHeight), renderer.worldViewportPx ?? [0, 0, renderer.gl.drawingBufferWidth, renderer.gl.drawingBufferHeight]);   // ARENA5: the Hall of Champions' plaques - opaque, before the flats; HOTFIX 1003l (live: "the private sessions are missing the sky and the entrance is black"): the floor is drawn as a dungeon, cleared to black - the world's own sky over it now, after the opaque level (it shades only what nothing nearer claimed) and before the flats
+      drawArenaWall(); if (isArenaFloor(dungeonLoc) || isKetchShip(dungeonLoc)) host.drawSky?.(mwv.viewYaw ?? cam.yaw, (mwv.viewPitch ?? cam.pitch) + (host.climbFeel?.pitch?.() ?? 0), fieldOfView() + (host.climbFeel?.fovRad() ?? 0) + bowCadenceFovRad(), largeHudWorldAspect(canvas.clientWidth, canvas.clientHeight), renderer.worldViewportPx ?? [0, 0, renderer.gl.drawingBufferWidth, renderer.gl.drawingBufferHeight]);   // ARENA5: the Hall of Champions' plaques - opaque, before the flats; HOTFIX 1003l (live: "the private sessions are missing the sky and the entrance is black"): the floor is drawn as a dungeon, cleared to black - the world's own sky over it now, after the opaque level (it shades only what nothing nearer claimed) and before the flats
       if (isGateArena(dungeonLoc)) host.drawGateBackdrop?.({ proj, view, eye: mwv.eye });   // WB6a: the Deadlands' sea and sky - after the court's solid geometry, so they burn only where they show (PERF2's law), before its flats, so a flat blended over the sky lands on it
       if (isSdRealm(dungeonLoc) || isApotheosisOrrery(dungeonLoc)) host.drawSdSky?.({ proj, view, eye: mwv.eye });   // SD5b: the Hour's sky - after its islands, before its flats (PERF2's law)
       if (isEgHall(dungeonLoc)) host.drawEgSky?.({ proj, view, eye: mwv.eye });   // EG-PLAY; EG-G2: the Spire's own sky (render/eliteGates/egSkyPass.js - its band's void and the Spire's underside)
@@ -11870,10 +11876,28 @@ let _lastInteriorNecroAlertMs = 0;
       // hosts already feed both of theirs.
       foeTargets: interiorFoePool().filter((t) => !t.dead && t.ai).map((t) => ({ feet: t.ai.feet, ref: t })),
       checkArrowHitsTrap: (a, b, o) => host.waysHost?.checkArrowHitsTrap?.(a, b, o) ?? null,
+      playerEntity,
+      impactFx: magic?.impactFx?.() ?? null,
+      hurtPlayer: (dmg) => {
+        if (!(dmg > 0)) return;
+        hurtPlayer(playerEntity, dmg);
+        flashPlayerDamage(dmg);
+        surfacePlayer();
+      },
+      onSurfaceArrowDamage: (f, d, dir, weapon) => (f._encounter
+        ? interiorFoes?.damageFoe(f, d, player.pos, dir, { kind: 'arrow', weapon })
+        : interiorGuards?.hurtGuard(f, d, player.pos, dir, { kind: 'arrow' })),
       say: (l) => say(l),
       onFoeHit: (m, t) => interiorFoes?.arrowHitFoe(m, t),
       onPlayerArrowHitFoe: (m, t) => playerArrowHitFoe(m, t, {
         playerEntity, playerWeapon: interiorWeapon.playerWeapon, playerFeet: player.pos,
+        impactFx: magic?.impactFx?.() ?? null,
+        hurtPlayer: (dmg) => {
+          if (!(dmg > 0)) return;
+          hurtPlayer(playerEntity, dmg);
+          flashPlayerDamage(dmg);
+          surfacePlayer();
+        },
         // ...and the damage door splits by pool the same way this
         // host's sinks do (`insideFoeSinks`), so a killed watchman
         // runs the crime and the corpse in the pool that owns it.
@@ -13081,6 +13105,7 @@ let _lastInteriorNecroAlertMs = 0;
     // this exactly as much as one resting outdoors does - a follower's mirror is never location-specific.
     canceledByFollower: () => host.canceledByFollower?.() ?? false,
     place: interiorRestPlaceHere,
+    restPlace: interiorRestPlaceHere,
     // MoveToBed (:601-609) is `transform.position = allocatedBed` and
     // then FixStanding(0.4, 0.4) - the snap is NOT optional. floorLanding
     // is this port's FixStanding, and skipping it is the exact failure
@@ -14578,9 +14603,11 @@ let _lastInteriorNecroAlertMs = 0;
     // M2: the cast engine's mode-aware raycast reads the INTERIOR's
     // collider while a building is mounted.
     get interiorCollider() { return interiorCtx?.collider ?? null; },
+    dungeonCollider: () => dungeonCtx?.collider ?? null,
     /** FIELD BUGS 2026-10-07 INDOOR-SKIN: the building's own foe pool (makeInteriorFoes - a quest's, a punishment's), null
      *  outside one - Hunting's bodies where they lie (scenes/huntHost.js bodiesHere); and a body's loot by its key. */
     get interiorFoes() { return interiorFoes; },
+    get interiorGuards() { return interiorGuards; },
     openInteriorBody: (key) => { if (interiorCtx && typeof key === 'string') openInteriorBodyLoot(key); },
     /** LW-LODGE: the room's beds - its Rest markers (feet), RentRoom's own list - and the index among them of the bed of
      *  the room the player rents here (-1 none): the living world deals the rest to the tavern's lodgers. */

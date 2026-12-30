@@ -590,3 +590,65 @@ test('WAYS-BH Regression: Giant Bat per-part AR <= 6 with mixed armor, hotbar cu
   assert.ok(STATUS_GLYPHS.way_druid && MOD_STATUS_GLYPHS.way_druid, 'way_druid glyph must exist');
   assert.ok(STATUS_GLYPHS.way_sonar && MOD_STATUS_GLYPHS.way_sonar, 'way_sonar glyph must exist');
 });
+
+test('WAYS-POLISH #3b: Reflect on Your Ways allowed in active rented inn rooms and Sacred Groves (blocked on expired/unrented/enemies)', async () => {
+  const { canReflectOnWaysAtRest } = await import('../../src/ui/restWindow.js');
+  const me = makePlayer();
+  discoverWay('druid', { silent: true });
+  swearWay('druid', { entity: me });
+
+  const activeRoom = { mapId: 1, buildingKey: 42, expiryHours: 24, rentedAtMinutes: 100, expiryMinutes: 100 + 24 * 60 };
+  const expiredRoom = { mapId: 1, buildingKey: 42, expiryHours: 1, rentedAtMinutes: 0, expiryMinutes: 60 };
+  const openWays = () => {};
+
+  assert.equal(
+    canReflectOnWaysAtRest({
+      openWays,
+      enemiesNearby: () => false,
+      restPlace: () => ({ insideBuilding: true, room: activeRoom, nowMinutes: 200 }),
+      entity: me,
+    }),
+    true,
+    'active rented inn room offers Reflect on Your Ways',
+  );
+  assert.equal(
+    canReflectOnWaysAtRest({
+      openWays,
+      enemiesNearby: () => false,
+      restPlace: () => ({ insideBuilding: true, room: expiredRoom, nowMinutes: 200 }),
+      entity: me,
+    }),
+    false,
+    'expired inn room does not offer Reflect on Your Ways',
+  );
+  assert.equal(
+    canReflectOnWaysAtRest({
+      openWays,
+      enemiesNearby: () => false,
+      restPlace: () => ({ insideBuilding: true, room: null, nowMinutes: 200 }),
+      entity: me,
+    }),
+    false,
+    'unrented tavern does not offer Reflect on Your Ways',
+  );
+  assert.equal(
+    canReflectOnWaysAtRest({
+      openWays,
+      enemiesNearby: () => true,
+      restPlace: () => ({ insideBuilding: true, room: activeRoom, nowMinutes: 200 }),
+      entity: me,
+    }),
+    false,
+    'nearby enemies block Reflect on Your Ways even in rented inn room',
+  );
+  assert.equal(
+    canReflectOnWaysAtRest({
+      openWays,
+      enemiesNearby: () => false,
+      restPlace: () => ({ insideBuilding: false, sacredGrove: true }),
+      entity: me,
+    }),
+    true,
+    'Sacred Grove shelter offers Reflect on Your Ways',
+  );
+});

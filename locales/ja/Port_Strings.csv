@@ -13908,3 +13908,25 @@ ways.trap.blocked,今は罠を仕掛けられません。
 ways.druid.form.noCast,獣の姿では呪文を唱えられません。
 ways.fletch.title,野外での矢作り
 ways.arrow.selectStandard,通常の矢を選ぶ
+ways.holdup.trailSensePrompt,前方の新しい足跡と押し殺した囁きが、道沿いに潜む待ち伏せを知らせている。
+ways.holdup.trailSenseSlip,[追跡の勘] 大きく迂回して気づかれずに通り抜ける
+ways.holdup.trailSenseFlank,[忍びの狩人] 風上へ回り込み、頭目の側面を密かに突く
+ways.holdup.trailSenseWalkIn,堂々と前へ進み出て対峙する
+ways.holdup.trailSenseEvaded,あなたは音もなく尾根を迂回し、追い剥ぎたちを無人の道に置き去りにした。
+ways.holdup.trailSenseFlanked,あなたは気づかれずに高台の側面へ滑り込み、頭目をしっかりと射程に収めた。
+ways.travel.turnTablesOpt,[忍びの狩人] 形勢逆転 — 密かに側面へ回り込む
+ways.travel.turnTablesDone,襲撃者たちが街道を見張る間に側面へ静かに回り込んだ。頭目を獲物として見定めた。
+ways.druid.nature.seedSpent,聖なる森の種を1個植えた
+ways.druid.cursedBeast.title,膝をつく{name}
+ways.druid.cursedBeast.prompt,苦悶する群れの長が黒い穢れに震えながら膝をついている。狂気が戻る前に素早く行動せよ。
+ways.druid.cursedBeast.optCleansePoultice,浄化して解き放つ（生きた湿布×1を消費）
+ways.druid.cursedBeast.optCleanseSpriggan,浄化して解き放つ（茨のスプリガンの儀式）
+ways.druid.cursedBeast.optCleanseRoll,浄化して解き放つ（回復 / 変性）
+ways.druid.cursedBeast.optBond,野生の相棒として結ぶ（野生の絆）
+ways.druid.cursedBeast.optLeave,そっとしておく
+ways.druid.cursedBeast.cleanseFail,穢れが儀式に抗い、獣は再び戦いへと飛びかかってきた！
+ways.druid.cursedBeast.cleansedPoultice,生きた湿布が穢れを吸い出した。ついに解放された{name}は{herb}を残して荒野へ駆けていった。
+ways.druid.cursedBeast.cleansed,翠の光の中で呪いが砕け散った。ついに解放された{name}は{herb}を残して荒野へ駆けていった。
+ways.wildcraft.lureCalmed,野心の誘いが周囲の野生獣{count}体を鎮めた。近づいて野生の絆を結ぼう。
+ways.wildbond.opt.rename,名前を変更
+ways.wildbond.opt.saveName,保存

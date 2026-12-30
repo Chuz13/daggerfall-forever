@@ -63,7 +63,123 @@ import {
 import { withArrowKOverride } from '../ai/tells.js';
 import { tacticsNow } from '../ai/tactics.js';
 import { FATIGUE_MULTIPLIER } from '../systems/effects.js';
-import { aoeAllyFriendlyFireEnabled, isAoeAlly } from './friendlyFire.js';
+import { aoeAllyFriendlyFireEnabled, aoeSelfFriendlyFireEnabled, isAoeAlly } from './friendlyFire.js';
+
+function isElementalArrowExemptAlly(foe) {
+  if (!foe || foe.dead) return true;
+  if (isAoeAlly(foe)) return true;
+  if (foe.allied === true) return true;
+  if (foe.hostile === false && foe.crimeOnAssault === true) return true;
+  if (foe.isTraveler === true || foe.role === 'traveler' || foe.role === 'pilgrim') return true;
+  return false;
+}
+
+/**
+ * WAYS-W2 (#4a): Bursts `#773 Pitch-Fire` (2.5m fire + burn) or `#774 Hoarfrost` (2.0m frost + slow + fatigue drain)
+ * at an impact point (wall, ground, or struck foe across exteriors, dungeons, and interiors).
+ * Strictly honors `isAoeAlly`, Frontier v2 peaceful NPCs, `aoeAllyFriendlyFireEnabled()`, and `aoeSelfFriendlyFireEnabled()`.
+ * @param {number} arrowTpl
+ * @param {ArrayLike<number>} impactPos
+ * @param {{
+ *   playerEntity?: any,
+ *   playerFeet?: ArrayLike<number>|null,
+ *   foes?: Iterable<any>|null,
+ *   excludeFoe?: any,
+ *   dealDamage?: ((foe: any, dmg: number) => void)|null,
+ *   hurtPlayer?: ((dmg: number, opts?: any) => void)|null,
+ *   impactFx?: any,
+ *   nowS?: number,
+ * }} [ctx]
+ */
+export function burstElementalArrowAt(arrowTpl, impactPos, ctx = {}) {
+  if (arrowTpl !== 773 && arrowTpl !== 774) return { hitCount: 0, selfHit: false };
+  if (!impactPos || typeof impactPos.length !== 'number' || impactPos.length < 3 || !Number.isFinite(impactPos[0]) || !Number.isFinite(impactPos[2])) {
+    return { hitCount: 0, selfHit: false };
+  }
+  const aMods = rangerArrowHitMods(arrowTpl, ctx.playerEntity ?? null, null, {});
+  const allowAllyFF = aoeAllyFriendlyFireEnabled();
+  const nowS = Number.isFinite(ctx.nowS) ? /** @type {number} */ (ctx.nowS) : tacticsNow();
+  const iy = Number.isFinite(impactPos[1]) ? impactPos[1] : 0;
+  let hitCount = 0;
+  let selfHit = false;
+
+  if (aMods.fireAoe) {
+    const r = aMods.fireAoe.radiusM;
+    const fx = ctx.impactFx ?? null;
+    if (fx?.burst) fx.burst('fire', [impactPos[0], iy, impactPos[2]], { area: r, ground: iy });
+    else fx?.spawn?.('fire', [impactPos[0], iy, impactPos[2]], { radius: r });
+    for (const other of ctx.foes ?? []) {
+      if (!other || other === ctx.excludeFoe || other.dead || !other.ai?.feet) continue;
+      if (isElementalArrowExemptAlly(other) && !allowAllyFF) continue;
+      const d = Math.hypot(other.ai.feet[0] - impactPos[0], other.ai.feet[2] - impactPos[2]);
+      const dy = Math.abs((other.ai.feet[1] ?? iy) - iy);
+      if (d <= r && dy <= r + 2.0) {
+        ctx.dealDamage?.(other, aMods.fireAoe.damage);
+        if (!other.dead) applyRangerArrowDot(other, 'burn', aMods.fireAoe.burnDps, aMods.fireAoe.burnS);
+        hitCount++;
+      }
+    }
+    if (
+      aoeSelfFriendlyFireEnabled() &&
+      ctx.hurtPlayer &&
+      ctx.playerFeet &&
+      typeof ctx.playerFeet.length === 'number' &&
+      ctx.playerFeet.length >= 3 &&
+      Number.isFinite(ctx.playerFeet[0]) &&
+      Number.isFinite(ctx.playerFeet[2])
+    ) {
+      const pd = Math.hypot(ctx.playerFeet[0] - impactPos[0], ctx.playerFeet[2] - impactPos[2]);
+      const pdy = Math.abs((ctx.playerFeet[1] ?? iy) - iy);
+      if (pd <= r && pdy <= r + 2.0) {
+        ctx.hurtPlayer(aMods.fireAoe.damage, { element: 'fire', source: 'arrowAoe' });
+        selfHit = true;
+      }
+    }
+    return { hitCount, selfHit };
+  }
+
+  if (aMods.frostAoe) {
+    const r = aMods.frostAoe.radiusM;
+    const fx = ctx.impactFx ?? null;
+    if (fx?.burst) fx.burst('frost', [impactPos[0], iy, impactPos[2]], { area: r, ground: iy });
+    else fx?.spawn?.('frost', [impactPos[0], iy, impactPos[2]], { radius: r });
+    for (const other of ctx.foes ?? []) {
+      if (!other || other === ctx.excludeFoe || other.dead || !other.ai?.feet) continue;
+      if (isElementalArrowExemptAlly(other) && !allowAllyFF) continue;
+      const d = Math.hypot(other.ai.feet[0] - impactPos[0], other.ai.feet[2] - impactPos[2]);
+      const dy = Math.abs((other.ai.feet[1] ?? iy) - iy);
+      if (d <= r && dy <= r + 2.0) {
+        const prevSlow = other.ai.slowUntil > nowS ? (Number(other.ai.slowMult) || 1) : 1;
+        other.ai.slowUntil = Math.max(Number(other.ai.slowUntil) || 0, nowS + aMods.frostAoe.slowS);
+        other.ai.slowMult = Math.min(prevSlow, aMods.frostAoe.slowMult);
+        if (aMods.staminaDrainFp > 0) {
+          drainFoeFatigueWithClassicFallback(other, aMods.staminaDrainFp * FATIGUE_MULTIPLIER, { nowS });
+        }
+        ctx.dealDamage?.(other, aMods.frostAoe.damage);
+        hitCount++;
+      }
+    }
+    if (
+      aoeSelfFriendlyFireEnabled() &&
+      ctx.hurtPlayer &&
+      ctx.playerFeet &&
+      typeof ctx.playerFeet.length === 'number' &&
+      ctx.playerFeet.length >= 3 &&
+      Number.isFinite(ctx.playerFeet[0]) &&
+      Number.isFinite(ctx.playerFeet[2])
+    ) {
+      const pd = Math.hypot(ctx.playerFeet[0] - impactPos[0], ctx.playerFeet[2] - impactPos[2]);
+      const pdy = Math.abs((ctx.playerFeet[1] ?? iy) - iy);
+      if (pd <= r && pdy <= r + 2.0) {
+        ctx.hurtPlayer(aMods.frostAoe.damage, { element: 'frost', source: 'arrowAoe' });
+        selfHit = true;
+      }
+    }
+    return { hitCount, selfHit };
+  }
+
+  return { hitCount: 0, selfHit: false };
+}
 
 export const ARROW_MODEL_ID = 99800;
 
@@ -292,7 +408,8 @@ export class ArrowFlight {
 
   update(dt, { playerFeet = null, playerHeight = CAPSULE_HEIGHT, onPlayerHit = null, foeTargets = null, onFoeHit = null,
     onPlayerArrowHitFoe = null, boxTargets = null, onPlayerArrowHitBox = null,
-    checkArrowHitsTrap = null, camps = null, nowMin = 0, addLight = null, removeLight = null, say = null } = {}) {
+    checkArrowHitsTrap = null, camps = null, nowMin = 0, addLight = null, removeLight = null, say = null,
+    playerEntity = null, onSurfaceArrowDamage = null, hurtPlayer = null, impactFx = null } = {}) {
     let live = 0;
     const c = typeof this._collider === 'function' ? this._collider() : this._collider;
     if (this._loot) pruneStuckArrows(this._loot);   // STUCK-ARROWS: a taken shaft's pile goes
@@ -333,6 +450,16 @@ export class ArrowFlight {
           const tpl = Number.isInteger(m.arrowTemplate) ? m.arrowTemplate : ARROW_TEMPLATE;
           const foeRefs = (foeTargets ?? []).map((t) => t?.ref).filter(Boolean);
           if (tpl === 773 && camps) tryRelightPlayerCampfire(hitAt, camps, { nowMin, say });
+          if (tpl === 773 || tpl === 774) {
+            burstElementalArrowAt(tpl, hitAt, {
+              playerEntity,
+              playerFeet,
+              foes: foeRefs,
+              dealDamage: onSurfaceArrowDamage ? (f, d) => onSurfaceArrowDamage(f, d, unit, m.weapon ?? null) : null,
+              hurtPlayer,
+              impactFx,
+            });
+          }
           if (tpl === 775) spawnAetherFlareLight(hitAt, { addLight, removeLight, foes: foeRefs, say });
         }
         this._stick(m, hitAt, unit);
@@ -440,12 +567,23 @@ export class ArrowFlight {
         const landAt = from ? groundEntry(from, m.pos, c) : [...m.pos];
         if (m.fromPlayer && !m.visual) {
           const tpl = Number.isInteger(m.arrowTemplate) ? m.arrowTemplate : ARROW_TEMPLATE;
+          const foeRefs = (foeTargets ?? []).map((t) => t?.ref).filter(Boolean);
           if (tpl === 773 && camps) tryRelightPlayerCampfire(landAt, camps, { nowMin, say });
+          if (tpl === 773 || tpl === 774) {
+            burstElementalArrowAt(tpl, landAt, {
+              playerEntity,
+              playerFeet,
+              foes: foeRefs,
+              dealDamage: onSurfaceArrowDamage ? (f, d) => onSurfaceArrowDamage(f, d, m.dir, m.weapon ?? null) : null,
+              hurtPlayer,
+              impactFx,
+            });
+          }
           if (tpl === 775) {
             spawnAetherFlareLight(landAt, {
               addLight,
               removeLight,
-              foes: (foeTargets ?? []).map((t) => t?.ref).filter(Boolean),
+              foes: foeRefs,
               say,
             });
           }
@@ -568,7 +706,7 @@ export function shaftOnRelayBody(m, entity, rolled) {
 export function playerArrowHitFoe(m, foe, {
   playerEntity, playerWeapon = null, playerFeet = null, dealDamage = null,
   audio = null, hitEffects = null, say = null, onInflictPoison = null,
-  splashFoes = null,
+  splashFoes = null, hurtPlayer = null, impactFx = null,
   // AUDIT 58: HandleAttackFromSource (WeaponManager.cs:630) is NOT in
   // the damage fork - it runs for every shaft that CONNECTED, so a
   // zero-damage arrow enrages what it hit and, through
@@ -650,39 +788,27 @@ export function playerArrowHitFoe(m, foe, {
         dealDamage?.(foe, aMods.fireAoe.damage);
         if (!foe.dead) applyRangerArrowDot(foe, 'burn', aMods.fireAoe.burnDps, aMods.fireAoe.burnS);
       }
-      if (splashPool) {
-        const allowAllyFF = aoeAllyFriendlyFireEnabled();
-        for (const other of splashPool) {
-          if (!other || other === foe || other.dead || !other.ai?.feet) continue;
-          if ((isAoeAlly(other) || other.allied === true || (other.hostile === false && other.crimeOnAssault === true)) && !allowAllyFF) continue;
-          const d = Math.hypot(other.ai.feet[0] - at[0], other.ai.feet[2] - at[2]);
-          if (d <= aMods.fireAoe.radiusM) {
-            dealDamage?.(other, aMods.fireAoe.damage);
-            if (!other.dead) applyRangerArrowDot(other, 'burn', aMods.fireAoe.burnDps, aMods.fireAoe.burnS);
-          }
-        }
-      }
+      burstElementalArrowAt(arrowTpl, at, {
+        playerEntity,
+        playerFeet,
+        foes: splashPool,
+        excludeFoe: foe,
+        dealDamage,
+        hurtPlayer,
+        impactFx,
+      });
     }
     if (aMods.frostAoe) {
       if (!foe.dead) dealDamage?.(foe, aMods.frostAoe.damage);
-      if (splashPool) {
-        const allowAllyFF = aoeAllyFriendlyFireEnabled();
-        const nowS = tacticsNow();
-        for (const other of splashPool) {
-          if (!other || other === foe || other.dead || !other.ai?.feet) continue;
-          if ((isAoeAlly(other) || other.allied === true || (other.hostile === false && other.crimeOnAssault === true)) && !allowAllyFF) continue;
-          const d = Math.hypot(other.ai.feet[0] - at[0], other.ai.feet[2] - at[2]);
-          if (d <= aMods.frostAoe.radiusM) {
-            const prevSlow = other.ai.slowUntil > nowS ? (Number(other.ai.slowMult) || 1) : 1;
-            other.ai.slowUntil = Math.max(Number(other.ai.slowUntil) || 0, nowS + aMods.frostAoe.slowS);
-            other.ai.slowMult = Math.min(prevSlow, aMods.frostAoe.slowMult);
-            if (aMods.staminaDrainFp > 0) {
-              drainFoeFatigueWithClassicFallback(other, aMods.staminaDrainFp * FATIGUE_MULTIPLIER, { nowS });
-            }
-            dealDamage?.(other, aMods.frostAoe.damage);
-          }
-        }
-      }
+      burstElementalArrowAt(arrowTpl, at, {
+        playerEntity,
+        playerFeet,
+        foes: splashPool,
+        excludeFoe: foe,
+        dealDamage,
+        hurtPlayer,
+        impactFx,
+      });
     }
   }
   if (aMods.flare) {

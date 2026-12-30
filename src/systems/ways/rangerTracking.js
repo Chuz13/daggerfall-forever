@@ -18,6 +18,7 @@
 import { appStorage } from '../appStorage.js';
 import { t } from '../textManager.js';
 import { registerQuarryRevealHook } from '../combatVisuals.js';
+import { registerFoeSightMultProvider } from '../../characters/enemy/enemyMotor.js';
 import { registerAvoidEncounterBonusHook } from '../travel/travelOptions.js';
 import { isSecretMover, boxDistance, senseCard, SENSE_FORM } from '../dungeon/dungeonSense.js';
 import { NOTE_MAX_CHARACTERS } from '../automap/automap.js';
@@ -414,9 +415,10 @@ registerWaysCleanupHandler('rangerTracking:quarry', (scope) => {
   }
 });
 
-// Wire pure-leaf hooks into combatVisuals.js & travelOptions.js without creating boot-graph cycles
+// Wire pure-leaf hooks into combatVisuals.js, travelOptions.js & enemyMotor.js without creating boot-graph cycles
 registerQuarryRevealHook((foe) => quarryMarkInfo(foe).reveal);
 registerAvoidEncounterBonusHook(() => rangerAvoidEncounterBonus());
+registerFoeSightMultProvider((ctx) => rangerFoeSightMult(ctx));
 
 // ── W2: Evasion, Windward Approach & Shadow-Stalking ─────────────────────────
 

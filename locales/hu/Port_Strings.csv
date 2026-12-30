@@ -13908,3 +13908,25 @@ ways.trap.blocked,A csapda most nem élesíthető.
 ways.druid.form.noCast,Állati alakban nem varázsolhatsz.
 ways.fletch.title,Terepi nyílkészítés
 ways.arrow.selectStandard,Hagyományos nyilak választása
+ways.holdup.trailSensePrompt,Friss nyomok és elfojtott suttogás árulja el az út mentén leselkedő rajtaütést.
+ways.holdup.trailSenseSlip,[Nyomérzék] Kerüld meg nagy ívben és surranj el észrevétlenül
+ways.holdup.trailSenseFlank,[Cserkésző] Kerülj széllel szemben észrevétlenül a vezérük oldalába
+ways.holdup.trailSenseWalkIn,Lépj elő nyíltan és szállj szembe velük
+ways.holdup.trailSenseEvaded,"Hangtalanul megkerülöd a gerincet, az útonállókat egy üres útnál hagyva."
+ways.holdup.trailSenseFlanked,"Észrevétlenül a magaslat oldalába csúszol, a vezérük pontosan a célkeresztedben van."
+ways.travel.turnTablesOpt,[Cserkésző] Fordítsd meg a kockát — kerüld őket oldalba észrevétlenül
+ways.travel.turnTablesDone,"Hangtalanul az oldalukba kerülsz, míg a fosztogatók az utat figyelik; a vezérük zsákmányként meg van jelölve."
+ways.druid.nature.seedSpent,Elültetve 1× Szent Liget Magja
+ways.druid.cursedBeast.title,Térdelő {name}
+ways.druid.cursedBeast.prompt,"A meggyötört alfavad térdre rogy, sötét rontástól remegve. Cselekedj gyorsan, mielőtt visszatér az őrület."
+ways.druid.cursedBeast.optCleansePoultice,Tisztítsd meg és engedd szabadon (1× Élő borogatás)
+ways.druid.cursedBeast.optCleanseSpriggan,Tisztítsd meg és engedd szabadon (Tövises spriggan rítus)
+ways.druid.cursedBeast.optCleanseRoll,Tisztítsd meg és engedd szabadon (Helyreállítás / Átváltoztatás)
+ways.druid.cursedBeast.optBond,Kösd magadhoz vad társként (Vadkötelék)
+ways.druid.cursedBeast.optLeave,Hagyd békében
+ways.druid.cursedBeast.cleanseFail,A rontás ellenáll a rítusodnak; a fenevad újra a küzdelembe veti magát!
+ways.druid.cursedBeast.cleansedPoultice,"Az Élő borogatás kiszívja a rontást. Végre szabadon, {name} a vadonba ugrik, hátrahagyva: {herb}."
+ways.druid.cursedBeast.cleansed,"Az átok smaragdfényben megtörik. Végre szabadon, {name} a vadonba ugrik, hátrahagyva: {herb}."
+ways.wildcraft.lureCalmed,A Vadszív csali megnyugtat {count} közeli vadat; lépj közelebb a Vadkötelék megkötéséhez.
+ways.wildbond.opt.rename,Átnevezés
+ways.wildbond.opt.saveName,Mentés
