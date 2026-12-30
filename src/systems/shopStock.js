@@ -84,6 +84,9 @@ import { isOnlinePage } from './online/onlineLane.js'; // REALM P0.4: online, a 
 import { isOfflineProfessionsActive } from './offlineProfessions.js';
 import { BAG_TEMPLATE, isBagItem } from '../net/bagLaw.js'; // BAG1: the Materials Bag, at every General Store online
 import { MORTAR_AND_PESTLE_TEMPLATE } from './mortarAndPestle.js';
+import { wayFeatureOn } from './ways/waysStore.js';
+import { createRangerArrow } from './ways/rangerArrows.js';
+import { createRangerTrap, rangerTrapsEnabled } from './ways/rangerTraps.js';
 import {
   isAlchemyApparatus,
   isAlchemyApparatusOn,
@@ -757,6 +760,46 @@ export function stockShopShelf(
   if (shelfIndex === 0) {
     const n = endlessArrowsAt(buildingType) ? GENERAL_STORE_ARROWS : shopArrowStack(buildingType, quality);
     if (n > 0) add({ ...createWeapon(ARROW_TEMPLATE, 0, () => 0), stackCount: n });
+    // WAYS-W2 (71-region parity): stock Ranger specialty arrows & traps at General Stores, Weapon Smiths, Armorers, and Alchemists
+    if (wayFeatureOn('ranger')) {
+      if (buildingType === BUILDING_TYPES.WeaponSmith || buildingType === BUILDING_TYPES.Armorer || buildingType === BUILDING_TYPES.GeneralStore) {
+        const bh = createRangerArrow(770, 20, { ensureArt: false });
+        if (bh) add(bh);
+        if (quality >= 6) {
+          const slv = createRangerArrow(771, 15, { ensureArt: false });
+          if (slv) add(slv);
+          const flr = createRangerArrow(775, 10, { ensureArt: false });
+          if (flr) add(flr);
+        }
+        if (quality >= 11) {
+          const pf = createRangerArrow(773, 12, { ensureArt: false });
+          if (pf) add(pf);
+        }
+        if (rangerTrapsEnabled()) {
+          const jaw = createRangerTrap(785, 2, { ensureArt: false });
+          const cal = createRangerTrap(786, 3, { ensureArt: false });
+          const lure = createRangerTrap(788, 2, { ensureArt: false });
+          if (jaw) add(jaw);
+          if (cal) add(cal);
+          if (lure) add(lure);
+          if (quality >= 10) {
+            const pot = createRangerTrap(787, 2, { ensureArt: false });
+            if (pot) add(pot);
+          }
+        }
+      } else if (buildingType === BUILDING_TYPES.Alchemist) {
+        const vnm = createRangerArrow(772, 15, { ensureArt: false });
+        if (vnm) add(vnm);
+        if (quality >= 10) {
+          const frs = createRangerArrow(774, 12, { ensureArt: false });
+          if (frs) add(frs);
+          if (rangerTrapsEnabled()) {
+            const snare = createRangerTrap(789, 2, { ensureArt: false });
+            if (snare) add(snare);
+          }
+        }
+      }
+    }
   }
   // POTION-COMMON (2026-10-01, the field: "make health potions more common"): an alchemist's and a general store's day of
   // Potions of Healing (healingSupply.js) - at the shelf's end and from no roll, so DFU's own draws above are the same.

@@ -98,6 +98,8 @@ export const HOLDUP_OUTCOME = Object.freeze({
   KIN_PARTED: 'KIN_PARTED',
   KINGPIN_TRIBUTE: 'KINGPIN_TRIBUTE',
   KIN_BETRAYED_FIGHT: 'KIN_BETRAYED_FIGHT',
+  TRAIL_SENSE_EVADED: 'TRAIL_SENSE_EVADED',
+  TRAIL_SENSE_FLANK: 'TRAIL_SENSE_FLANK',
 });
 
 const BANDIT_LEADER_NAMES = Object.freeze([
@@ -1333,4 +1335,79 @@ export function planBanditAmbushRing({
     cratesSpot: makePropSpot(-1, 2.2),
     lanternSpot: makePropSpot(1, 1.8),
   };
+}
+
+/**
+ * WAYS W2: *Trail-Sense* (Way of the Ranger Rank II+) pre-ring ambush warning.
+ * Evaluated BEFORE the 360-degree holdup ring spawns around the player so a skilled
+ * Pathfinder can skirt the ridge, flank the highwaymen unalerted, or step onto the road.
+ *
+ * @param {{
+ *   playerEntity?: any,
+ *   rangerRank?: number,
+ *   inTown?: boolean,
+ *   isNight?: boolean,
+ *   rng?: () => number,
+ * }} [params]
+ */
+export function evaluateHoldupTrailSense({
+  playerEntity = null,
+  rangerRank = 0,
+  inTown = false,
+  isNight = false,
+  rng = Math.random,
+} = {}) {
+  const rank = Number.isFinite(rangerRank) ? Math.max(0, Math.min(5, rangerRank | 0)) : 0;
+  if (rank < 2) {
+    return { triggered: false, rank, chance: 0, options: [] };
+  }
+  const stealth = playerEntity ? readPlayerSkill(playerEntity, SKILLS.Stealth) : 0;
+  let chance = 0.50 + (rank - 2) * 0.12 + stealth * 0.0025;
+  if (inTown) chance -= 0.10;
+  if (isNight) chance += 0.05;
+  chance = clamp(chance, 0.35, 0.94);
+  const triggered = rng() < chance;
+  return {
+    triggered,
+    rank,
+    chance,
+    options: triggered
+      ? [
+          { id: 'slip_past', rankReq: 2 },
+          ...(rank >= 3 ? [{ id: 'flank_ambush', rankReq: 3 }] : []),
+          { id: 'confront', rankReq: 2 },
+        ]
+      : [],
+  };
+}
+
+/**
+ * WAYS W2: Resolves the player's pre-ring *Trail-Sense* ChoiceWindow selection.
+ * @param {{ choice: 'slip_past' | 'flank_ambush' | 'confront', rangerRank?: number }} params
+ */
+export function resolveHoldupTrailSense({ choice, rangerRank = 2 }) {
+  if (choice === 'slip_past') {
+    return makeResolution({
+      outcome: HOLDUP_OUTCOME.TRAIL_SENSE_EVADED,
+      startHostile: false,
+      releaseSite: true,
+    });
+  }
+  if (choice === 'flank_ambush' && rangerRank >= 3) {
+    return {
+      ...makeResolution({
+        outcome: HOLDUP_OUTCOME.TRAIL_SENSE_FLANK,
+        startHostile: false,
+        releaseSite: false,
+      }),
+      flankDistanceM: 31,
+      autoQuarryLeader: true,
+      spawnUnalerted: true,
+    };
+  }
+  return makeResolution({
+    outcome: HOLDUP_OUTCOME.FIGHT_FULL,
+    startHostile: false,
+    releaseSite: false,
+  });
 }

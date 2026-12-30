@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Versmelt de Zwaardzanger-discipline met de stralen
 ways.synergy.resonance.name,Tweevoudige Roeping
 ways.synergy.resonance.epithet,Wandelaar van Twee Paden
 ways.synergy.resonance.desc,Elke twee actieve Paden resoneren samen en geven +5% snellere dadenvoortgang en een dubbele bijnaam.
+input.action.cycleArrow,Pijltype wisselen
+ways.arrow.standard,Pijl
+ways.arrow.broadhead,Jachtpijl
+ways.arrow.silverBodkin,Zilveren pantserpijl
+ways.arrow.venomBarbed,Gif-weerhaakpijl
+ways.arrow.pitchFire,Pek-vuurpijl
+ways.arrow.hoarfrost,Rijppijl
+ways.arrow.aetherFlare,Ether-lichtpijl
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,JCH
+ways.arrow.tag.slv,ZLV
+ways.arrow.tag.vnm,GIF
+ways.arrow.tag.fir,VUR
+ways.arrow.tag.frs,RJP
+ways.arrow.tag.flr,LCH
+ways.arrow.cycled,Pijlkoker ingesteld op {name} ({count}).
+ways.arrow.fallback,Laatste {name} verschoten; gewone pijlen gepakt.
+ways.arrow.noneCarried,Geen andere pijltypen in je tas.
+ways.arrow.campfireRelit,Je pek-vuurpijl ontsteekt het gedoofde kampvuur opnieuw.
+ways.arrow.flareLit,De etherfakkels vlammen fel en trekken nieuwsgierige blikken.
+ways.fletch.batch5,Beveder x5
+ways.bow.sweetSpot,Zuivere spanning!
+ways.bow.overHoldCancel,Je armen geven het op; de boogpees verslapt.
+ways.bow.pinningShot,Peesschot vertraagt {target}!
+ways.bow.interruptShot,Schot brengt {target} midden in de uithaal uit balans!
+ways.bow.ambushShot,Hinderlaagschot! ({mult}x)
+ways.trap.ironJaw,IJzerklem
+ways.trap.briarCaltrops,Doorn-voetangels
+ways.trap.pitchFirepot,Pek-vuurpot
+ways.trap.huntersLure,Jagerslokaas
+ways.trap.frostVenomSnare,Vorst-gifstrik
+ways.trap.arming,{name} plaatsen...
+ways.trap.tossing,{name} werpen...
+ways.trap.placed,{name} scherp gezet.
+ways.trap.reclaimed,{name} teruggewonnen.
+ways.trap.reclaimHint,[E] {name} oprapen
+ways.trap.capReached,Je hebt al {cap} vallen gezet; de oudste klapt ongevaarlijk dicht.
+ways.trap.busy,Kan nu geen val plaatsen.
+ways.trap.winded,Te buiten adem om een val te plaatsen.
+ways.trap.cancelled,Plaatsen van val onderbroken.
+ways.trap.triggered,{name} klapt dicht op {target}!
+ways.trap.detonated,Je pijl laat {name} ontploffen!
+ways.trap.lureActive,De geur en klank van het lokaas lokken nabije vijanden.
+ways.trap.coopDisabled,Veldvallen zijn niet beschikbaar tijdens online spel.
+ways.hud.trapsChip,Vallen
+ways.bushcraft.fieldDress,Wild uitbenen
+ways.bushcraft.fieldDressDone,{target} verwerkt: {loot}.
+ways.bushcraft.fieldDressNothing,Niets bruikbaars meer over om te verwerken.
+ways.bushcraft.bivouacSet,Verkennersbivak opgeslagen — stevig gerust ondanks de wildernis.
+ways.bushcraft.bivouacGuarded,Je verbonden metgezel houdt de wacht bij het bivak.
+ways.ranger.blaze.name,Pad markeren
+ways.ranger.blaze.automapNote,Padmerk
+ways.ranger.blaze.marked,Je tekent een krijtmerk op de vloer en noteert het op je kaart.
+ways.track.wildTrail,Vers spoor
+ways.track.campTrail,Foerageersporen
+ways.track.woundedPrey,Gewonde prooi
+ways.track.whisperBlood,Verse karmozijnen druppels tekenen een gewond spoor vooruit.
+ways.track.whisperPaw,Diepe pootafdrukken in de aarde — roofdieren trokken kort geleden voorbij.
+ways.track.whisperClaw,Scherpe klauwsporen kerven de grond vooruit.
+ways.track.whisperHoof,Zware hoefafdrukken kruisen het pad.
+ways.track.whisperDrag,"Trage, diepe sleepsporen kerven het zand."
+ways.track.whisperBoot,Verse laarsafdrukken leiden verder — struikrovers of verkenners in de buurt.
+ways.track.quarryLocked,Prooi gemarkeerd: {name}.
+ways.track.listenHeard,Voetstappen klinken achter de deur ({count}).
+ways.track.coldDraft,"Een zwakke, koude tocht fluistert langs de nabije steen."
+ways.track.intelTopicLabel,Spoorberichten uitwisselen
+ways.track.intelQuestion,Welk nieuws brachten verkenners en reizigers van de wegen?
+ways.track.intelHudGranted,Wegkennis verkregen uit lokale spoorberichten (24u).
+ways.track.intelAlreadyDone,Je hebt vandaag al spoornotities uitgewisseld in deze provincie. Kom terug na zonsopgang.
+ways.track.intelReplyHotspot,Je wisselt wegtekens en waarschuwingen uit en hoort van verse sporen bij {place}.
+ways.track.intelReplyTavern,Je vergelijkt spoorberichten en geruchten met de stamgasten voor veiligere wegen vandaag.
+ways.track.intelReplyTraveler,Je vergelijkt wegtekens met de reiziger bij de haard en stippelt veiligere paden uit voor morgen.
+ways.track.travelerIntelOpt,[Spoornotities] Vergelijk wegtekens en sporen

@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Слива школата на Певеца на �
 ways.synergy.resonance.name,Резонанс на призванията
 ways.synergy.resonance.epithet,Пътник по два пътя
 ways.synergy.resonance.desc,"Всеки два активни Пътя влизат в съзвучие, давайки +5% по-бърз напредък в делата и двойна титла."
+input.action.cycleArrow,Смяна на вида стрели
+ways.arrow.standard,Стрела
+ways.arrow.broadhead,Ловна стрела
+ways.arrow.silverBodkin,Сребърна бронебойна стрела
+ways.arrow.venomBarbed,Отровна зъбчата стрела
+ways.arrow.pitchFire,Смолисто-огнена стрела
+ways.arrow.hoarfrost,Скрежна стрела
+ways.arrow.aetherFlare,Етерна сигнална стрела
+ways.arrow.tag.std,ОБК
+ways.arrow.tag.brd,ЛОВ
+ways.arrow.tag.slv,СРБ
+ways.arrow.tag.vnm,ОТР
+ways.arrow.tag.fir,ОГН
+ways.arrow.tag.frs,СКР
+ways.arrow.tag.flr,СГН
+ways.arrow.cycled,Колчaнът е настроен на {name} ({count}).
+ways.arrow.fallback,Последните {name} свършиха; посягате към обикновени стрели.
+ways.arrow.noneCarried,Нямате други видове стрели в раницата.
+ways.arrow.campfireRelit,Смолисто-огнената стрела разпалва угасналия огън.
+ways.arrow.flareLit,Етерната сигналка пламва ярко и привлича погледи.
+ways.fletch.batch5,Направи x5
+ways.bow.sweetSpot,Точен опън!
+ways.bow.overHoldCancel,Ръцете ви отмаляват и тетивата се отпуска.
+ways.bow.pinningShot,Изстрелът забавя {target}!
+ways.bow.interruptShot,Изстрелът разклаща {target} по време на замах!
+ways.bow.ambushShot,Засаден изстрел! ({mult}x)
+ways.trap.ironJaw,Железен капан
+ways.trap.briarCaltrops,Трънливи четиришипи
+ways.trap.pitchFirepot,Смолен огнен съд
+ways.trap.huntersLure,Ловна примамка
+ways.trap.frostVenomSnare,Скрежно-отровна примка
+ways.trap.arming,Залагане на {name}...
+ways.trap.tossing,Хвърляне на {name}...
+ways.trap.placed,{name} е заложен.
+ways.trap.reclaimed,Прибрахте {name}.
+ways.trap.reclaimHint,[E] Прибери {name}
+ways.trap.capReached,Вече имате {cap} заложени капана; най-старият се задейства безвредно.
+ways.trap.busy,Не можете да заложите капан сега.
+ways.trap.winded,"Прекалено сте задъхани, за да заложите капан."
+ways.trap.cancelled,Залагането на капана беше прекъснато.
+ways.trap.triggered,{name} щраква върху {target}!
+ways.trap.detonated,Стрелата ви взривява {name}!
+ways.trap.lureActive,Ароматът и звънът на примамката привличат близки врагове.
+ways.trap.coopDisabled,Полевите капани са недостъпни при игра онлайн.
+ways.hud.trapsChip,Капани
+ways.bushcraft.fieldDress,Одрах и разфасовах
+ways.bushcraft.fieldDressDone,Обработен дивеч ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Не е останало нищо годно за обработка.
+ways.bushcraft.bivouacSet,Устроен е следопитски бивак — отпочинахте спокойно въпреки пустошта.
+ways.bushcraft.bivouacGuarded,Вашият верен спътник пази стража край бивака.
+ways.ranger.blaze.name,Белязване на пътя
+ways.ranger.blaze.automapNote,Пътен белег
+ways.ranger.blaze.marked,Начертавате тебеширен знак на пода и го отбелязвате на картата.
+ways.track.wildTrail,Прясна следа
+ways.track.campTrail,Следи от набег
+ways.track.woundedPrey,Ранена плячка
+ways.track.whisperBlood,Пресни алени капки бележат пътя на ранена жертва напред.
+ways.track.whisperPaw,Дълбоки следи от лапи — хищници са минали неотдавна.
+ways.track.whisperClaw,Остри следи от нокти браздят земята напред.
+ways.track.whisperHoof,Тежки следи от копита пресичат пътеката.
+ways.track.whisperDrag,"Бавни, тежки бразди от влачене личат в пръстта."
+ways.track.whisperBoot,Пресни стъпки от ботуши водят напред — наблизо има разбойници или съгледвачи.
+ways.track.quarryLocked,Белязана плячка: {name}.
+ways.track.listenHeard,Отвъд вратата се долавят стъпки ({count}).
+ways.track.coldDraft,Лек студен полъх шушне от камъка наблизо.
+ways.track.intelTopicLabel,Обмяна на вести за пътищата
+ways.track.intelQuestion,Какво разказват съгледвачите и пътниците за друмищата?
+ways.track.intelHudGranted,Получени са сведения за пътищата от местни следопити (24ч).
+ways.track.intelAlreadyDone,Днес вече обменихте бележки за пътищата в тази област. Върнете се след изгрев.
+ways.track.intelReplyHotspot,Обменяте знаци и предупреждения за пътищата и научавате за пресни следи край {place}.
+ways.track.intelReplyTavern,Сравнявате следи и слухове с редовните посетители и си осигурявате по-безопасен път днес.
+ways.track.intelReplyTraveler,Сравнявате пътни знаци с пътника край огнището и чертаете по-безопасен маршрут за утре.
+ways.track.travelerIntelOpt,[Бележки за пътя] Сравни пътни знаци и следи

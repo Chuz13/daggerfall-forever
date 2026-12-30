@@ -143,8 +143,24 @@ const TYPE_KEY = Object.freeze(Object.fromEntries(Object.entries(T).map(([k, v])
 const NECRO_GRIMOIRE_LAW_ROW = Object.freeze({ index: 585, name: 'Grimoire of the Worm', baseWeight: 2.0, hitPoints: 100, basePrice: 5000, rarity: 10 });
 const MORTAR_PESTLE_LAW_ROW = Object.freeze({ index: 586, name: 'Mortar and Pestle', baseWeight: 1.5, hitPoints: 100, basePrice: 120, rarity: 5 });
 const SPELL_TOME_LAW_ROW = Object.freeze({ index: 587, name: 'Spell Tome', baseWeight: 1.5, hitPoints: 100, basePrice: 400, rarity: 6 });
+/** Ways of Tamriel (W2): Ranger custom arrows (#770..#775) & field traps (#785..#789), headless-safe. */
+const WAYS_RANGER_ARROW_IDS = Object.freeze([770, 771, 772, 773, 774, 775]);
+const WAYS_RANGER_TRAP_IDS = Object.freeze([785, 786, 787, 788, 789]);
+const WAYS_RANGER_LAW_ROWS = Object.freeze([
+  Object.freeze({ index: 770, name: 'Broadhead Arrow', baseWeight: 0.25, hitPoints: 1, basePrice: 5, rarity: 2, stackable: true }),
+  Object.freeze({ index: 771, name: 'Silver-Bodkin Arrow', baseWeight: 0.25, hitPoints: 1, basePrice: 12, rarity: 4, stackable: true }),
+  Object.freeze({ index: 772, name: 'Venom-Barbed Arrow', baseWeight: 0.25, hitPoints: 1, basePrice: 14, rarity: 4, stackable: true }),
+  Object.freeze({ index: 773, name: 'Pitch-Fire Arrow', baseWeight: 0.25, hitPoints: 1, basePrice: 18, rarity: 5, stackable: true }),
+  Object.freeze({ index: 774, name: 'Hoarfrost Arrow', baseWeight: 0.25, hitPoints: 1, basePrice: 18, rarity: 5, stackable: true }),
+  Object.freeze({ index: 775, name: 'Aether-Flare Arrow', baseWeight: 0.25, hitPoints: 1, basePrice: 15, rarity: 4, stackable: true }),
+  Object.freeze({ index: 785, name: 'Iron Jaw Trap', baseWeight: 1.0, hitPoints: 100, basePrice: 45, rarity: 3, stackable: true }),
+  Object.freeze({ index: 786, name: 'Briar Caltrops', baseWeight: 0.4, hitPoints: 100, basePrice: 22, rarity: 2, stackable: true }),
+  Object.freeze({ index: 787, name: 'Pitch Firepot', baseWeight: 0.8, hitPoints: 100, basePrice: 40, rarity: 4, stackable: true }),
+  Object.freeze({ index: 788, name: "Hunter's Lure", baseWeight: 0.4, hitPoints: 100, basePrice: 20, rarity: 2, stackable: true }),
+  Object.freeze({ index: 789, name: 'Frost-Venom Snare', baseWeight: 0.8, hitPoints: 100, basePrice: 48, rarity: 4, stackable: true }),
+]);
 /** The templates whose homes cannot load headless, by index - their rows, as the homes register them. */
-const LAW_ONLY = new Map(/** @type {any[]} */ ([...RRI_TEMPLATES, ...FORAGING_TEMPLATES, ...REST_ITEM_ROWS, ...DEEP_WATERS_FISH_TEMPLATES, WEIR_KEY_LAW_ROW, SOUL_CAKE_LAW_ROW, HEARTH_OFFERING_LAW_ROW, STARGLASS_LAW_ROW, LOCKPICK_LAW_ROW, NECRO_GRIMOIRE_LAW_ROW, MORTAR_PESTLE_LAW_ROW, SPELL_TOME_LAW_ROW, ...APPARATUS_LAW_ROWS, ...ES_RELIC_LAW_ROWS]).map((t) => [t.index, t]));
+const LAW_ONLY = new Map(/** @type {any[]} */ ([...RRI_TEMPLATES, ...FORAGING_TEMPLATES, ...REST_ITEM_ROWS, ...DEEP_WATERS_FISH_TEMPLATES, WEIR_KEY_LAW_ROW, SOUL_CAKE_LAW_ROW, HEARTH_OFFERING_LAW_ROW, STARGLASS_LAW_ROW, LOCKPICK_LAW_ROW, NECRO_GRIMOIRE_LAW_ROW, MORTAR_PESTLE_LAW_ROW, SPELL_TOME_LAW_ROW, ...APPARATUS_LAW_ROWS, ...ES_RELIC_LAW_ROWS, ...WAYS_RANGER_LAW_ROWS]).map((t) => [t.index, t]));
 /** A template the port knows: the live registry's row, or a law-only row. */
 export const lawTemplate = (/** @type {unknown} */ i) => (Number.isInteger(i) ? templateByIndex(i) ?? LAW_ONLY.get(/** @type {number} */ (i)) ?? null : null);
 
@@ -160,12 +176,12 @@ const CLASSIC_GROUPS = (() => {
  *  writes it. Every index not named here is UselessItems2's - the custom items' own group. Pinned by the producer sweep
  *  (test/systems/item/int1_itemlaw.test.js): every custom index a producer mints, in the group it mints it in. */
 export const CUSTOM_TEMPLATE_GROUPS = Object.freeze({
-  Weapons: Object.freeze([513, 514, 560, 561, 562, 563, INFINITE_ARROW_TEMPLATE]),   // HAND-WRAPS: 563; INFINITE-ARROW: 564
+  Weapons: Object.freeze([513, 514, 560, 561, 562, 563, INFINITE_ARROW_TEMPLATE, ...WAYS_RANGER_ARROW_IDS]),   // HAND-WRAPS: 563; INFINITE-ARROW: 564; WAYS W2: 770..775
   Armor: Object.freeze([515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526]),
   Gems: Object.freeze([570, 571, ...GEM_GRADE_TEMPLATES]),   // GEM2: the graded gems (systems/gems.js)
   Jewellery: Object.freeze([]),
   Furniture: Object.freeze([696, 697, 698, 699]),
-  MiscItems: Object.freeze([585, 586, 587, ...APPARATUS_TEMPLATE_IDS, ...ES_RELIC_TEMPLATE_IDS]),   // Grimoire of the Worm (585), Mortar and Pestle (586), Spell Tome (587), Alchemy Apparatus (740..758), ES Relics (590..597)
+  MiscItems: Object.freeze([585, 586, 587, ...APPARATUS_TEMPLATE_IDS, ...ES_RELIC_TEMPLATE_IDS, ...WAYS_RANGER_TRAP_IDS]),   // Grimoire of the Worm (585), Mortar and Pestle (586), Spell Tome (587), Alchemy Apparatus (740..758), ES Relics (590..597), Ways W2 Traps (785..789)
   Transportation: Object.freeze([DRAGON_MOUNT_TEMPLATE]),   // DRAGON5: the tamed dragon (systems/dragon/dragonMount.js)
 });
 const CUSTOM_GROUP_OF = new Map(Object.entries(CUSTOM_TEMPLATE_GROUPS).flatMap(([g, list]) => list.map((i) => /** @type {[number, string]} */ ([i, g]))));
@@ -301,7 +317,7 @@ export function itemFindings(v, opts = {}) {
   if (has(item, 'hand') && !(item.group === 'Jewellery' && has(item, 'provenance'))) out.add('crafted');
   if (has(item, 'potent') && !(item.templateIndex === GLASS_BOTTLE_TEMPLATE && POTENT_SHARES.includes(item.potent))) out.add('crafted');
   if (has(item, 'alch') && item.templateIndex !== GLASS_BOTTLE_TEMPLATE) out.add('crafted');
-  if (has(item, 'alchPoison') && (item.group !== 'Weapons' || isAmmunition(item.templateIndex))) out.add('poison');
+  if (has(item, 'alchPoison') && (item.group !== 'Weapons' || isAmmunition(item))) out.add('poison');
   if ((has(item, 'tomeSpellIndex') || has(item, 'tomeSpellName')) && item.templateIndex !== 587) out.add('crafted');
   if (has(item, 'card') && !(item.templateIndex === ILIAC_CARD_TEMPLATE && cardById(item.card))) out.add('card');
   if (has(item, 'decks') && !(item.templateIndex === CARD_BINDER_TEMPLATE && Array.isArray(item.decks) && item.decks.length <= BINDER_DECKS_MAX
@@ -607,7 +623,7 @@ function enchantmentFindings(/** @type {any} */ item) {
  *  allows one; no excluded pair; a soul's forced rows whole, beside their soul; and every chosen row's cost - the
  *  catalogue's, never the cost a row says of itself - within the item's power. */
 function makerFindings(/** @type {any} */ item, /** @type {any[]} */ rows, /** @type {any[]} */ maker) {
-  if (!MAKER_GROUPS.includes(item.group) || (item.group === 'Weapons' && (item.templateIndex === ARROW_TEMPLATE || isInfiniteArrow(item)))) return ['enchantments'];   // the window lists every weapon but the Arrow (itemMakerFilter)
+  if (!MAKER_GROUPS.includes(item.group) || (item.group === 'Weapons' && (item.templateIndex === ARROW_TEMPLATE || isAmmunition(item) || isInfiniteArrow(item)))) return ['enchantments'];   // the window lists every weapon but ammunition (itemMakerFilter)
   if (item.rarity === 'aetheric' && !MAKER_ERA_AETHERIC.has(item.aetheric)) return ['enchantments'];   // MAKER-KEPT: the maker's era's records keep its rows; GILDED-MAKER: a Gilded piece takes them (law 15)
   /** @type {any[]} */
   const chosen = [];

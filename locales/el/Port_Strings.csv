@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Συγχωνεύει την τέχνη του Ξι
 ways.synergy.resonance.name,Απήχηση Διπλού Καλέσματος
 ways.synergy.resonance.epithet,Οδοιπόρος Δύο Δρόμων
 ways.synergy.resonance.desc,"Οποιοιδήποτε δύο ενεργοί Δρόμοι εναρμονίζονται, δίνοντας +5% ταχύτερη πρόοδο πράξεων και διπλό επίθετο."
+input.action.cycleArrow,Εναλλαγή τύπου βέλους
+ways.arrow.standard,Βέλος
+ways.arrow.broadhead,Κυνηγετικό βέλος
+ways.arrow.silverBodkin,Ασημένιο διατρητικό βέλος
+ways.arrow.venomBarbed,Δηλητηριώδες αγκαθωτό βέλος
+ways.arrow.pitchFire,Πισσόφλογο βέλος
+ways.arrow.hoarfrost,Βέλος παγετού
+ways.arrow.aetherFlare,Αιθερικό φωτοβόλο βέλος
+ways.arrow.tag.std,ΚΝ
+ways.arrow.tag.brd,ΚΥΝ
+ways.arrow.tag.slv,ΑΣΜ
+ways.arrow.tag.vnm,ΔΗΛ
+ways.arrow.tag.fir,ΦΩΤ
+ways.arrow.tag.frs,ΠΑΓ
+ways.arrow.tag.flr,ΦΛΓ
+ways.arrow.cycled,Η φαρέτρα ρυθμίστηκε σε {name} ({count}).
+ways.arrow.fallback,Τέλειωσαν τα {name}· τραβάς κοινά βέλη.
+ways.arrow.noneCarried,Δεν υπάρχουν άλλοι τύποι βελών στον σάκο σου.
+ways.arrow.campfireRelit,Το πισσόφλογο βέλος σου ξανανάβει τη σβηστή φωτιά.
+ways.arrow.flareLit,"Η αιθερική φωτοβολίδα λάμπει έντονα, τραβώντας βλέμματα."
+ways.fletch.batch5,Κατασκευή x5
+ways.bow.sweetSpot,Ακριβές τέντωμα!
+ways.bow.overHoldCancel,Τα χέρια σου λυγίζουν· η χορδή χαλαρώνει.
+ways.bow.pinningShot,Η βολή επιβραδύνει τον στόχο {target}!
+ways.bow.interruptShot,Η βολή τραντάζει τον στόχο {target} στη μέση του χτυπήματος!
+ways.bow.ambushShot,Βολή ενέδρας! ({mult}x)
+ways.trap.ironJaw,Σιδερένια δαγκάνα
+ways.trap.briarCaltrops,Αγκαθωτοί τρίβολοι
+ways.trap.pitchFirepot,Πυροδοχείο πίσσας
+ways.trap.huntersLure,Δόλωμα κυνηγού
+ways.trap.frostVenomSnare,Παγίδα πάγου και δηλητηρίου
+ways.trap.arming,Όπλιση: {name}...
+ways.trap.tossing,Ρίψη: {name}...
+ways.trap.placed,Τοποθετήθηκε: {name}.
+ways.trap.reclaimed,Ανακτήθηκε: {name}.
+ways.trap.reclaimHint,[E] Ανάκτηση: {name}
+ways.trap.capReached,Έχεις ήδη {cap} παγίδες· η παλαιότερη εκτονώνεται ακίνδυνα.
+ways.trap.busy,Δεν μπορείς να στήσεις παγίδα τώρα.
+ways.trap.winded,Είσαι πολύ λαχανιασμένος για να στήσεις παγίδα.
+ways.trap.cancelled,Η τοποθέτηση της παγίδας διακόπηκε.
+ways.trap.triggered,Η παγίδα {name} κλείνει πάνω στον στόχο {target}!
+ways.trap.detonated,Το βέλος σου πυροδοτεί την παγίδα {name}!
+ways.trap.lureActive,Η μυρωδιά και ο ήχος του δολώματος ελκύουν κοντινούς εχθρούς.
+ways.trap.coopDisabled,Οι παγίδες πεδίου δεν είναι διαθέσιμες στο διαδικτυακό παιχνίδι.
+ways.hud.trapsChip,Παγίδες
+ways.bushcraft.fieldDress,Εκδορά θηράματος
+ways.bushcraft.fieldDressDone,Επεξεργασία ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Δεν έμεινε τίποτα χρήσιμο για εκδορά.
+ways.bushcraft.bivouacSet,Στήθηκε πρόχειρος καταυλισμός — ξεκουράστηκες ήσυχα στην άγρια φύση.
+ways.bushcraft.bivouacGuarded,Ο δεμένος σύντροφός σου κρατά σκοπιά στον καταυλισμό.
+ways.ranger.blaze.name,Σημάδεμα μονοπατιού
+ways.ranger.blaze.automapNote,Σημάδι μονοπατιού
+ways.ranger.blaze.marked,Χαράζεις ένα σημάδι με κιμωλία στο δάπεδο και στον χάρτη σου.
+ways.track.wildTrail,Φρέσκο ίχνος
+ways.track.campTrail,Ίχνη περιπολίας
+ways.track.woundedPrey,Τραυματισμένο θήραμα
+ways.track.whisperBlood,Φρέσκες κόκκινες σταγόνες σημαδεύουν τραυματισμένο ίχνος μπροστά.
+ways.track.whisperPaw,Βαθιά αποτυπώματα πατουσών στο χώμα — θηρευτές πέρασαν πρόσφατα.
+ways.track.whisperClaw,Αιχμηρές γρατσουνιές νυχιών χαράζουν το έδαφος μπροστά.
+ways.track.whisperHoof,Βαριά ίχνη οπλών διασχίζουν το μονοπάτι.
+ways.track.whisperDrag,"Αργά, βαριά αυλάκια συρσίματος σημαδεύουν το χώμα."
+ways.track.whisperBoot,Φρέσκα ίχνη από μπότες οδηγούν μπροστά — ληστές ή ανιχνευτές κοντά.
+ways.track.quarryLocked,Θήραμα σημειωμένο: {name}.
+ways.track.listenHeard,Βήματα ακούγονται πίσω από την πόρτα ({count}).
+ways.track.coldDraft,Ένα απαλό ψυχρό ρεύμα ψιθυρίζει από την πέτρα δίπλα.
+ways.track.intelTopicLabel,Ανταλλαγή αναφορών δρόμου
+ways.track.intelQuestion,Τι νέα έφεραν ανιχνευτές και ταξιδιώτες από τους δρόμους;
+ways.track.intelHudGranted,Αποκτήθηκαν πληροφορίες δρόμου από τοπικούς ανιχνευτές (24ω).
+ways.track.intelAlreadyDone,Έχεις ήδη ανταλλάξει σημειώσεις δρόμου σε αυτή την επαρχία σήμερα. Επίστρεψε μετά την αυγή.
+ways.track.intelReplyHotspot,Ανταλλάσσεις σημάδια δρόμου και προειδοποιήσεις και μαθαίνεις για φρέσκα ίχνη κοντά στο {place}.
+ways.track.intelReplyTavern,"Συγκρίνεις σημάδια και φήμες με τους θαμώνες, εξασφαλίζοντας ασφαλέστερο πέρασμα σήμερα."
+ways.track.intelReplyTraveler,"Συγκρίνεις σημάδια δρόμου με τον ταξιδιώτη στην εστία, χαράζοντας ασφαλέστερα μονοπάτια για αύριο."
+ways.track.travelerIntelOpt,[Σημειώσεις δρόμου] Σύγκριση σημαδιών και ιχνών

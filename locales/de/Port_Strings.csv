@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Verschmilzt die Schwertsänger-Disziplin mit der s
 ways.synergy.resonance.name,Zweiklang der Berufungen
 ways.synergy.resonance.epithet,Wandler zweier Pfade
 ways.synergy.resonance.desc,Beliebige zwei aktive Pfade harmonieren und gewähren +5 % schnelleren Tatenfortschritt sowie einen Doppelbeinamen.
+input.action.cycleArrow,Pfeilart wechseln
+ways.arrow.standard,Pfeil
+ways.arrow.broadhead,Breitkopfpfeil
+ways.arrow.silverBodkin,Silber-Bodkinpfeil
+ways.arrow.venomBarbed,Gift-Widerhakenpfeil
+ways.arrow.pitchFire,Pech-Feuerpfeil
+ways.arrow.hoarfrost,Raureifpfeil
+ways.arrow.aetherFlare,Äther-Leuchtpfeil
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,BRT
+ways.arrow.tag.slv,SLB
+ways.arrow.tag.vnm,GFT
+ways.arrow.tag.fir,FEU
+ways.arrow.tag.frs,FRS
+ways.arrow.tag.flr,LEU
+ways.arrow.cycled,Köcher auf {name} gestellt ({count}).
+ways.arrow.fallback,Letzter {name} verbraucht; wechsle auf gewöhnliche Pfeile.
+ways.arrow.noneCarried,Keine anderen Pfeilarten im Gepäck.
+ways.arrow.campfireRelit,Dein Pech-Feuerpfeil entfacht das kalte Lagerfeuer neu.
+ways.arrow.flareLit,Die Äther-Fackel brennt hell und lockt neugierige Blicke an.
+ways.fletch.batch5,Befiedern x5
+ways.bow.sweetSpot,Meisterzug!
+ways.bow.overHoldCancel,Deine Arme ermüden; die Sehne erschlafft.
+ways.bow.pinningShot,Sehnentrenner verlangsamt {target}!
+ways.bow.interruptShot,Der Schuss bringt {target} mitten im Hieb ins Taumeln!
+ways.bow.ambushShot,Hinterhaltschuss! ({mult}x)
+ways.trap.ironJaw,Eisenkiefer-Falle
+ways.trap.briarCaltrops,Dornen-Krähenfüße
+ways.trap.pitchFirepot,Pech-Feuertopf
+ways.trap.huntersLure,Jägerköder
+ways.trap.frostVenomSnare,Frost-Giftschlinge
+ways.trap.arming,Lege {name} aus...
+ways.trap.tossing,Werfe {name}...
+ways.trap.placed,{name} scharfgemacht.
+ways.trap.reclaimed,{name} geborgen.
+ways.trap.reclaimHint,[E] {name} bergen
+ways.trap.capReached,Du hast bereits {cap} Fallen gestellt; die älteste löst harmlos aus.
+ways.trap.busy,Falle kann gerade nicht aufgestellt werden.
+ways.trap.winded,"Zu erschöpft, um eine Falle aufzustellen."
+ways.trap.cancelled,Fallenaufbau unterbrochen.
+ways.trap.triggered,{name} schnappt bei {target} zu!
+ways.trap.detonated,Dein Pfeil bringt {name} zur Explosion!
+ways.trap.lureActive,Duft und Klang des Köders locken nahe Feinde an.
+ways.trap.coopDisabled,Feldfallen sind im Onlinespiel nicht verfügbar.
+ways.hud.trapsChip,Fallen
+ways.bushcraft.fieldDress,Ausweiden
+ways.bushcraft.fieldDressDone,{target} ausgeweidet: {loot}.
+ways.bushcraft.fieldDressNothing,Nichts Brauchbares mehr zu verwerten.
+ways.bushcraft.bivouacSet,Späherbiwak errichtet — trotz der Wildnis erholsam geruht.
+ways.bushcraft.bivouacGuarded,Dein gebundener Gefährte hält Wache am Biwak.
+ways.ranger.blaze.name,Pfad markieren
+ways.ranger.blaze.automapNote,Pfadzeichen
+ways.ranger.blaze.marked,Du zeichnest eine Kreidemarkierung auf den Boden und vermerkst sie auf der Karte.
+ways.track.wildTrail,Frische Fährte
+ways.track.campTrail,Streifzug-Spuren
+ways.track.woundedPrey,Verwundete Beute
+ways.track.whisperBlood,Frische rote Tropfen zeichnen eine Blutspur voraus.
+ways.track.whisperPaw,Tiefe Pfotenabdrücke im Boden — Raubtiere zogen vor Kurzem vorbei.
+ways.track.whisperClaw,Scharfe Klauenspuren furchen den Grund voraus.
+ways.track.whisperHoof,Schwere Hufabdrücke kreuzen den Pfad.
+ways.track.whisperDrag,"Langsame, tiefe Schleifspuren zeichnen den Boden."
+ways.track.whisperBoot,Frische Stiefelabdrücke führen weiter — Banditen oder Späher in der Nähe.
+ways.track.quarryLocked,Beute markiert: {name}.
+ways.track.listenHeard,Hinter der Tür regen sich Schritte ({count}).
+ways.track.coldDraft,"Ein leiser, kalter Luftzug weht aus dem Gestein nahebei."
+ways.track.intelTopicLabel,Fährtenberichte tauschen
+ways.track.intelQuestion,Welche Kunde brachten Späher und Reisende von den Straßen?
+ways.track.intelHudGranted,Straßenkunde durch lokale Fährtenberichte erlangt (24 Std.).
+ways.track.intelAlreadyDone,Du hast heute in dieser Provinz bereits Fährtennotizen getauscht. Komm nach Sonnenaufgang wieder.
+ways.track.intelReplyHotspot,Du tauschst Wegzeichen und Warnungen aus und erfährst von frischen Spuren nahe {place}.
+ways.track.intelReplyTavern,Du vergleichst Fährtenzeichen und Gerüchte mit den Stammgästen für sichereres Reisen heute.
+ways.track.intelReplyTraveler,Du vergleichst Wegzeichen mit dem Reisenden am Herd und planst sicherere Pfade für morgen.
+ways.track.travelerIntelOpt,[Fährtennotizen] Wegzeichen und Spuren vergleichen

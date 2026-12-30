@@ -449,6 +449,12 @@ export const INFINITE_ARROWS_COLOR = Object.freeze([224 / 255, 122 / 255, 46 / 2
  * priorityToConjured: true)` - a conjured stack is counted first and
  * drawn in the conjured colour - or "0" with no arrows at all.
  */
+var _customArrowLabelProvider;
+/** Registers a cycle-free custom arrow label resolver (Ways W2 rangerArrows.js) for `arrowCountLabel`. */
+export function registerArrowLabelProvider(fn) {
+  _customArrowLabelProvider = typeof fn === 'function' ? fn : null;
+}
+
 export function arrowCountLabel(entity, weaponSheathed, {
   enabled = getBool('GUI', 'EnableArrowCounter'),
   leftHand = getBool('Enhancements', 'BowLeftHandWithSwitching'),
@@ -457,6 +463,10 @@ export function arrowCountLabel(entity, weaponSheathed, {
   const slot = leftHand ? EQUIP_SLOTS.LeftHand : EQUIP_SLOTS.RightHand;
   const held = entity?.equip?.slots?.[slot] ?? null;
   if (!held || held.group !== 'Weapons' || !BOW_TEMPLATES.includes(held.templateIndex)) return null;
+  if (_customArrowLabelProvider) {
+    const custom = _customArrowLabelProvider(entity);
+    if (custom) return custom;
+  }
   if (hasInfiniteArrow(entity?.items)) {
     return { text: 'INF', color: INFINITE_ARROWS_COLOR };
   }

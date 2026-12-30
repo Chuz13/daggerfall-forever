@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Сливает искусство Певца Ме�
 ways.synergy.resonance.name,Резонанс Призваний
 ways.synergy.resonance.epithet,Идущий Двумя Путями
 ways.synergy.resonance.desc,"Любые два активных Пути входят в созвучие, давая +5% к росту деяний и двойной титул."
+input.action.cycleArrow,Сменить тип стрел
+ways.arrow.standard,Стрела
+ways.arrow.broadhead,Охотничья стрела
+ways.arrow.silverBodkin,Посеребрённая бронебойная стрела
+ways.arrow.venomBarbed,Ядовитая зазубренная стрела
+ways.arrow.pitchFire,Смоляно-огненная стрела
+ways.arrow.hoarfrost,Инеевая стрела
+ways.arrow.aetherFlare,Эфирно-сигнальная стрела
+ways.arrow.tag.std,ОБЫ
+ways.arrow.tag.brd,ОХТ
+ways.arrow.tag.slv,СРБ
+ways.arrow.tag.vnm,ЯД
+ways.arrow.tag.fir,ОГН
+ways.arrow.tag.frs,ИНЙ
+ways.arrow.tag.flr,СГН
+ways.arrow.cycled,Колчан переключён на: {name} ({count}).
+ways.arrow.fallback,Последние «{name}» закончились; взяты обычные стрелы.
+ways.arrow.noneCarried,В рюкзаке нет других типов стрел.
+ways.arrow.campfireRelit,Смоляно-огненная стрела вновь разжигает потухший костёр.
+ways.arrow.flareLit,"Сигнальная вспышка ярко горит, привлекая любопытные взгляды."
+ways.fletch.batch5,Сделать ×5
+ways.bow.sweetSpot,Точный натяг!
+ways.bow.overHoldCancel,Руки слабеют; тетива ослабляется.
+ways.bow.pinningShot,Подрезающий выстрел замедляет цель ({target})!
+ways.bow.interruptShot,Выстрел сбивает замах цели ({target})!
+ways.bow.ambushShot,Засадный выстрел! ({mult}×)
+ways.trap.ironJaw,Медвежий капкан
+ways.trap.briarCaltrops,Терновые чесноки
+ways.trap.pitchFirepot,Смоляной огненный горшок
+ways.trap.huntersLure,Охотничья приманка
+ways.trap.frostVenomSnare,Морозно-споровый силок
+ways.trap.arming,Установка: {name}...
+ways.trap.tossing,Бросок: {name}...
+ways.trap.placed,Установлено: {name}.
+ways.trap.reclaimed,Подобрано: {name}.
+ways.trap.reclaimHint,[E] Забрать: {name}
+ways.trap.capReached,Уже установлено {cap} ловушек; самая старая срабатывает вхолостую.
+ways.trap.busy,Сейчас нельзя установить ловушку.
+ways.trap.winded,"Слишком мало сил, чтобы поставить ловушку."
+ways.trap.cancelled,Установка ловушки прервана.
+ways.trap.triggered,{name} срабатывает на цели ({target})!
+ways.trap.detonated,Ваша стрела подрывает {name}!
+ways.trap.lureActive,Запах и звон приманки приманивают врагов поблизости.
+ways.trap.coopDisabled,Полевые ловушки недоступны при игре по сети.
+ways.hud.trapsChip,Ловушки
+ways.bushcraft.fieldDress,Разделать добычу
+ways.bushcraft.fieldDressDone,Разделано ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Не осталось ничего пригодного для разделки.
+ways.bushcraft.bivouacSet,Бивуак следопыта разбит — спокойный отдых посреди глуши.
+ways.bushcraft.bivouacGuarded,Ваш приручённый спутник стережёт бивуак.
+ways.ranger.blaze.name,Зарубка на пути
+ways.ranger.blaze.automapNote,Зарубка пути
+ways.ranger.blaze.marked,Вы ставите меловую зарубку на полу и отмечаете её на карте.
+ways.track.wildTrail,Свежий след
+ways.track.campTrail,Следы вылазки
+ways.track.woundedPrey,Раненая добыча
+ways.track.whisperBlood,Свежие алые капли тянутся следом за раненой добычей.
+ways.track.whisperPaw,Глубокие отпечатки лап в земле — недавно прошли хищники.
+ways.track.whisperClaw,Резкие борозды от когтей исчерчивают землю впереди.
+ways.track.whisperHoof,Тяжёлые следы копыт пересекают тропу.
+ways.track.whisperDrag,Медленные глубокие борозды волочения тянутся по пыли.
+ways.track.whisperBoot,Свежие следы сапог уходят вперёд — поблизости разбойники или лазутчики.
+ways.track.quarryLocked,Добыча помечена: {name}.
+ways.track.listenHeard,За дверью слышны шаги ({count}).
+ways.track.coldDraft,Слабый холодный сквозняк тянет от камня неподалёку.
+ways.track.intelTopicLabel,Обменяться сводками о следах
+ways.track.intelQuestion,Какие вести принесли следопыты и путники с дорог?
+ways.track.intelHudGranted,Получены дорожные сведения от местных следопытов (24ч).
+ways.track.intelAlreadyDone,Сегодня вы уже обменивались сводками о следах в этой провинции. Возвращайтесь после рассвета.
+ways.track.intelReplyHotspot,Вы делитесь знаками и предупреждениями с дорог и узнаёте о свежих следах близ {place}.
+ways.track.intelReplyTavern,"Вы сверяете приметы и слухи с завсегдатаями, обеспечив себе более безопасный путь сегодня."
+ways.track.intelReplyTraveler,"Вы сверяете дорожные приметы с путником у очага, намечая безопасные тропы на завтра."
+ways.track.travelerIntelOpt,[Сводки о следах] Сверить дорожные приметы и следы

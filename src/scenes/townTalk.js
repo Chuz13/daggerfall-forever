@@ -65,6 +65,8 @@ import { REGION_RACES } from '../formats/mapsFile.js';
 import { REGION_PEOPLE } from '../formats/mapsTables.js';   // WW-R: each region's people, a province's its own
 import { getLocalizedLocationName, getLocalizedRegionName, t } from '../systems/textManager.js'; import { shownFactionNames, generateBuildingName } from '../world/buildingNames.js';   // L10N3e: the place names shown, and the faction names a guild hall and a temple show; IC-PROPS: a building of another town named by its own
 import { isAscendedGod, getPreachQuestionText, attemptTownsfolkPreach } from '../systems/apotheosis/apotheosisCore.js';
+import { waysMasterOn } from '../systems/ways/waysStore.js';
+import { canExchangeTrailReport, exchangeTrailReport } from '../systems/ways/rangerTracking.js';
 import { ChoiceWindow } from '../ui/talkWindow.js';
 import { buildBuildingDirectory, questorCandidateBuildings, TOPIC_CATEGORIES, whereIsAnswer, reactionTier012, buildingHint, toneTaste } from '../systems/talk/talkTopics.js';
 import { yardDirectoryRows } from '../systems/merchantYards.js';   // YARDS-FOUND: the town's yards in its directory
@@ -1128,9 +1130,38 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
               },
             }];
           })();
+          const trailIntelRow = (() => {
+            const isTavernHost =
+              resolvedIsStatic &&
+              /inn|tavern|keeper|publican|host|bartend/i.test(String(npcName || _talkNpc?.buildingName || _talkNpc?.role || ''));
+            const reg = regionNow();
+            const nowMin = typeof nowMinutes === 'function'
+              ? nowMinutes()
+              : (Number(playerEntity?._lastWorldMinutes) || 0);
+            if (!isTavernHost || !waysMasterOn() || !Number.isInteger(reg) || reg < 0) return [];
+            if (!canExchangeTrailReport(reg, nowMin)) return [];
+            return [{
+              topic: 'ways:trailReport',
+              label: t('ways.track.intelTopicLabel', 'Exchange Trail Reports'),
+              legacy: {
+                hearsTone: true,
+                question: () => t('ways.track.intelQuestion', 'What word have scouts and travelers brought off the roads?'),
+                answer: () => {
+                  const res = exchangeTrailReport({
+                    regionIndex: reg,
+                    nowMinutes: nowMin,
+                    entity: playerEntity,
+                    source: 'tavern',
+                  });
+                  if (res.ok) hud.add(t('ways.track.intelHudGranted', 'Road Intel gained from local trail reports (24h).'));
+                  return res.reply ?? '';
+                },
+              },
+            }];
+          })();
           const tree = treeFlatTopics(engine()?.tree?.listTopicTellMeAbout);
-          return (own.length || preachRow.length || hotspotRow.length)
-            ? [...preachRow, ...hotspotRow, ...own, ...(tree ?? [])]
+          return (own.length || preachRow.length || hotspotRow.length || trailIntelRow.length)
+            ? [...preachRow, ...hotspotRow, ...trailIntelRow, ...own, ...(tree ?? [])]
             : tree;
         },
         peopleTopics: () => treeFlatTopics(engine()?.tree?.listTopicPerson),

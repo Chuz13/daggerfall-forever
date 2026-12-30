@@ -48,6 +48,8 @@ import { PITCH_FLOOR } from '../player/lookFilter.js';
 import { canHarvestCorpseWithInventory, harvestAllFromCorpse, getCorpse } from '../systems/necromancy/corpseRegistry.js';
 import { hasReadGrimoire } from '../systems/necromancy/necroGrimoire.js';
 import { recordBestiaryHarvest } from '../systems/bestiary/bestiaryStore.js';
+import { canFieldDressCorpse, fieldDressCorpse } from './corpseMarker.js';
+import { isWayActive } from '../systems/ways/waysCore.js';
 
 /** The Skinning Knife in the hand (FORAGE0 14.2): DFU's own Dagger. */
 export const KNIFE_HAND = Object.freeze({ group: 'Weapons', templateIndex: 113, material: 0 });
@@ -223,11 +225,12 @@ export function huntKind({ book, bodies, openLoot = null, trophy = null }) {
     id: 'body',
     professions: Object.freeze(['hunting']),
     nodesOf: () => [],
-    /** A body is a node while the pack holds a Skinning Knife or blade for harvesting. */
+    /** A body is a node while the pack holds a Skinning Knife, blade for harvesting, or Ranger Field-Dress applies. */
     looseNodesOf: ({ entity }) => {
       const hasKnife = foragingToolIn(entity, SKINNING_KNIFE.templateIndex);
       const hasBlade = hasReadGrimoire(entity) && canHarvestCorpseWithInventory(entity);
-      if (hasKnife && hasBlade) return bodies();
+      const hasRangerDress = isWayActive('ranger');
+      if ((hasKnife && hasBlade) || hasRangerDress) return bodies();
       if (hasKnife) return bodies().filter((b) => b.hide);
       if (hasBlade) return bodies().filter((b) => b.key?.startsWith('necro_corpse:') || b.entity?._necroCorpseId);
       return [];
@@ -281,6 +284,19 @@ export function huntKind({ book, bodies, openLoot = null, trophy = null }) {
         const key = openLoot ? b.lootKey() : null;
         const search = huntPlan({ body: b, taken: false, counting: false, rank: 0, storesFull: () => false, high: 0, loot: true });
         rows.push({ ...search, profession: 'hunting', id: 'search', ...(key ? { open: () => openLoot?.(key) } : {}) });
+      }
+
+      // 1b. WAYS-W2: Ranger [Field-Dress] strictly BELOW Search!
+      if (canFieldDressCorpse(b)) {
+        rows.push({
+          id: 'field_dress',
+          verb: t('ways.bushcraft.fieldDress', 'Field-Dress'),
+          profession: 'hunting',
+          ready: true,
+          open: () => {
+            fieldDressCorpse(b, entity, { say: (msg) => globalThis.__sceneContext?.say?.(msg) });
+          },
+        });
       }
 
       // 2. Necromantic Harvest action (if player has blade/skinning knife and corpse not yet harvested)

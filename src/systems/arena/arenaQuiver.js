@@ -18,8 +18,8 @@
 import { ARROW_TEMPLATE, isSummoned, addItem } from '../inventory.js';
 import { PELLET_TEMPLATE } from '../../characters/thunderlockIds.js';
 
-/** The ammunition a bout's quiver counts - every template inventory.js's spendAmmoFor can spend. */
-export const QUIVER_TEMPLATES = Object.freeze([ARROW_TEMPLATE, PELLET_TEMPLATE]);
+/** The ammunition a bout's quiver counts - every template inventory.js's spendAmmoFor can spend (incl. Ways W2 custom arrows #770..#775). */
+export const QUIVER_TEMPLATES = Object.freeze([ARROW_TEMPLATE, PELLET_TEMPLATE, 770, 771, 772, 773, 774, 775]);
 
 /** @param {any} it @param {number} template */
 const counted = (it, template) => it?.templateIndex === template && !isSummoned(it) && !it.questItem;

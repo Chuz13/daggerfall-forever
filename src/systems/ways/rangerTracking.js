@@ -17,8 +17,14 @@
 
 import { appStorage } from '../appStorage.js';
 import { t } from '../textManager.js';
-import { waysMasterOn, waysOverworldTrackingMode, registerWaysCleanupHandler } from './waysStore.js';
-import { isWayActive, wayRank } from './waysCore.js';
+import { registerQuarryRevealHook } from '../combatVisuals.js';
+import { registerAvoidEncounterBonusHook } from '../travel/travelOptions.js';
+import { isSecretMover, boxDistance, senseCard, SENSE_FORM } from '../dungeon/dungeonSense.js';
+import { NOTE_MAX_CHARACTERS } from '../automap/automap.js';
+import { grantRoadIntelBuff } from '../living/travelDirector.js';
+import { discoverHotspot } from '../riskHotspots.js';
+import { waysMasterOn, waysOverworldTrackingMode, registerWaysCleanupHandler, getWayData } from './waysStore.js';
+import { isWayActive, wayRank, recordWayDeed } from './waysCore.js';
 
 export const OW_HINT_STORAGE_KEY = 'dff.ways.owTrackingHintDismissed';
 
@@ -403,4 +409,491 @@ registerWaysCleanupHandler('rangerTracking:quarry', (scope) => {
   if (scope === 'all' || scope === 'scene' || scope === 'restore' || scope === 'ranger') {
     clearActiveQuarry();
   }
+  if (scope === 'all' || scope === 'restore') {
+    _trailIntelDays.clear();
+  }
 });
+
+// Wire pure-leaf hooks into combatVisuals.js & travelOptions.js without creating boot-graph cycles
+registerQuarryRevealHook((foe) => quarryMarkInfo(foe).reveal);
+registerAvoidEncounterBonusHook(() => rangerAvoidEncounterBonus());
+
+// ── W2: Evasion, Windward Approach & Shadow-Stalking ─────────────────────────
+
+export const RANGER_TRACK_W2_CONST = Object.freeze({
+  AVOID_PER_RANK: 6,           // +6..+30 across ranks I..V
+  AVOID_CAP: 95, // 95% cap (mirrors AVOID_ENCOUNTER_RANGER_CAP in travelOptions.js)
+  DIRECT_LOCK_EXT_M: 45,
+  DIRECT_LOCK_DUN_M: 35,
+  HOVER_WHISPER_M: 4.5,
+  HOVER_WHISPER_COS: Math.cos((35 * Math.PI) / 180),
+  LISTEN_DOOR_REACH_M: 3.0,
+  LISTEN_FOE_DEPTH_M: 14.0,
+  LISTEN_HOLD_MS: 8000,
+  COLD_DRAFT_REACH_M: 6.0,
+  BLAZE_TRAIL_MAX: 12,
+  FRONTIER_PEACEFUL_BUFFER_M: 48,
+});
+
+/**
+ * Ranger encounter-evasion bonus (`+6..+30`, capped at 95% in `avoidEncounterChance`).
+ * Returns `0` whenever Ways or Way of the Ranger is inactive.
+ * @param {{ rangerRank?: number } | null} [ctx]
+ */
+export function rangerAvoidEncounterBonus(ctx = null) {
+  if (ctx && Number.isFinite(ctx.rangerRank)) {
+    const r = Math.max(0, Math.min(5, ctx.rangerRank | 0));
+    return r * RANGER_TRACK_W2_CONST.AVOID_PER_RANK;
+  }
+  if (!waysMasterOn() || !isWayActive('ranger')) return 0;
+  return wayRank('ranger') * RANGER_TRACK_W2_CONST.AVOID_PER_RANK;
+}
+
+/**
+ * Windward approach foe sight multiplier (`0.85..0.70`, i.e. `-15%..-30%` sight)
+ * using `wind.js` `wd.windV` (`[wx, wz]`).
+ * Upwind = wind blows FROM the foe TOWARD the player (`dot(unit(player - foe), unit(windV)) >= 0.25`).
+ *
+ * @param {{
+ *   windV?: ArrayLike<number>|null,
+ *   playerPos?: ArrayLike<number>|null,
+ *   foePos?: ArrayLike<number>|null,
+ *   rangerRank?: number,
+ * }} [ctx]
+ */
+export function windwardSightMult(ctx = {}) {
+  const rank = Number.isFinite(ctx.rangerRank)
+    ? Math.max(0, Math.min(5, ctx.rangerRank | 0))
+    : (waysMasterOn() && isWayActive('ranger') ? wayRank('ranger') : 0);
+  if (rank <= 0) return 1.0;
+
+  const wv = ctx.windV;
+  if (!wv || typeof wv.length !== 'number' || wv.length < 2) return 1.0;
+  const wx = Number(wv[0]);
+  const wz = Number(wv[1]);
+  const wLen = Math.hypot(wx, wz);
+  if (!Number.isFinite(wLen) || wLen < 0.002) return 1.0;
+
+  const p = ctx.playerPos;
+  const f = ctx.foePos;
+  if (!isFinitePos3(p) || !isFinitePos3(f)) return 1.0;
+  const dx = p[0] - f[0];
+  const dz = p[2] - f[2];
+  const dLen = Math.hypot(dx, dz);
+  if (!(dLen > 0.5)) return 1.0;
+
+  // Wind blowing from foe toward player carries player's scent away from foe
+  const dot = (dx * wx + dz * wz) / (dLen * wLen);
+  if (dot < 0.25) return 1.0;
+
+  if (rank >= 5) return 0.70;
+  if (rank >= 3) return 0.78;
+  return 0.85;
+}
+
+/**
+ * Shadow-Stalking foe sight multiplier (`0.85..0.75`, i.e. `-15%..-25%` sight)
+ * when crouching in unlit darkness (no lit torch/lantern) inside a dungeon or dark area.
+ *
+ * @param {{
+ *   crouching?: boolean,
+ *   torchLit?: boolean,
+ *   ambient?: number,
+ *   inDungeon?: boolean,
+ *   rangerRank?: number,
+ * }} [ctx]
+ */
+export function shadowStalkSightMult(ctx = {}) {
+  const rank = Number.isFinite(ctx.rangerRank)
+    ? Math.max(0, Math.min(5, ctx.rangerRank | 0))
+    : (waysMasterOn() && isWayActive('ranger') ? wayRank('ranger') : 0);
+  if (rank <= 0) return 1.0;
+  if (!ctx.crouching || ctx.torchLit) return 1.0;
+  const amb = Number.isFinite(ctx.ambient) ? Number(ctx.ambient) : (ctx.inDungeon ? 0.2 : 1.0);
+  if (!ctx.inDungeon && amb > 0.35) return 1.0;
+  if (ctx.inDungeon && amb > 0.55) return 1.0;
+
+  if (rank >= 5) return 0.75;
+  if (rank >= 3) return 0.80;
+  return 0.85;
+}
+
+/**
+ * Combined Ranger foe-sight multiplier (Windward exterior + Shadow-Stalking dark/dungeon).
+ * Floored at `0.55` so stealth stays responsive without turning foes blind.
+ * @param {any} [ctx]
+ */
+export function rangerFoeSightMult(ctx = {}) {
+  return Math.max(0.55, windwardSightMult(ctx) * shadowStalkSightMult(ctx));
+}
+
+// ── W2: Dungeon Tracking — Listen at Doors, Cold-Draft & Blaze Trail ─────────
+
+/**
+ * Listen at Doors: when crouching or in Info mode within `3.0m` of a closed dungeon door,
+ * detects foes within `14.0m` on the far side and emits `8s` `_trackPool` compass pips.
+ *
+ * @param {{
+ *   playerPos?: ArrayLike<number>|null,
+ *   doorPos?: ArrayLike<number>|null,
+ *   doorNormal?: ArrayLike<number>|null,
+ *   foes?: Iterable<any>,
+ *   crouching?: boolean,
+ *   infoMode?: boolean,
+ *   rangerRank?: number,
+ *   nowMs?: number,
+ * }} [ctx]
+ * @returns {Array<{ key: string, mark: string, at: [number, number, number], d: number, reach: number, expiresAtMs: number }>}
+ */
+export function listenAtDoorFoes(ctx = {}) {
+  const rank = Number.isFinite(ctx.rangerRank)
+    ? Math.max(0, Math.min(5, ctx.rangerRank | 0))
+    : (waysMasterOn() && isWayActive('ranger') ? wayRank('ranger') : 0);
+  if (rank <= 0) return [];
+  if (!ctx.crouching && !ctx.infoMode) return [];
+  const p = ctx.playerPos;
+  const dPos = ctx.doorPos;
+  if (!isFinitePos3(p) || !isFinitePos3(dPos)) return [];
+
+  const doorDist = Math.hypot(p[0] - dPos[0], p[2] - dPos[2]);
+  if (doorDist > RANGER_TRACK_W2_CONST.LISTEN_DOOR_REACH_M) return [];
+
+  const nowMs = Number.isFinite(ctx.nowMs) ? Number(ctx.nowMs) : Date.now();
+  const expiresAtMs = nowMs + RANGER_TRACK_W2_CONST.LISTEN_HOLD_MS;
+  const maxDepth = RANGER_TRACK_W2_CONST.LISTEN_FOE_DEPTH_M + rank * 1.5;
+
+  // Determine direction from player through door so we prefer foes beyond the threshold
+  let thruX = dPos[0] - p[0];
+  let thruZ = dPos[2] - p[2];
+  const thruLen = Math.hypot(thruX, thruZ);
+  if (thruLen > 1e-4) {
+    thruX /= thruLen;
+    thruZ /= thruLen;
+  } else if (ctx.doorNormal && Number.isFinite(ctx.doorNormal[0]) && Number.isFinite(ctx.doorNormal[2])) {
+    thruX = Number(ctx.doorNormal[0]);
+    thruZ = Number(ctx.doorNormal[2]);
+  } else {
+    thruX = 0;
+    thruZ = 0;
+  }
+
+  /** @type {Array<{ key: string, mark: string, at: [number, number, number], d: number, reach: number, expiresAtMs: number }>} */
+  const out = [];
+  let idx = 0;
+  for (const f of ctx.foes ?? []) {
+    if (!f || f.dead || f._gone || f.allied || f.companion != null) continue;
+    const fp = f.ai?.feet ?? f.pos ?? f.feet;
+    if (!isFinitePos3(fp)) continue;
+    const dx = fp[0] - dPos[0];
+    const dy = (fp[1] ?? dPos[1]) - dPos[1];
+    const dz = fp[2] - dPos[2];
+    const distFromDoor = Math.hypot(dx, dz);
+    if (distFromDoor > maxDepth || Math.abs(dy) > 4.5) continue;
+    // Skip foes standing right behind the player on the same side of the door
+    if ((thruX !== 0 || thruZ !== 0) && distFromDoor > 0.5) {
+      const sideDot = (dx * thruX + dz * thruZ) / distFromDoor;
+      if (sideDot < -0.15) continue;
+    }
+    const dPlayer = Math.hypot(fp[0] - p[0], fp[2] - p[2]);
+    out.push({
+      key: `listen:${foeKeyOf(f) ?? idx++}`,
+      mark: 'way_sonar',
+      at: [fp[0], fp[1], fp[2]],
+      d: dPlayer,
+      reach: maxDepth + 4,
+      expiresAtMs,
+    });
+  }
+  out.sort((a, b) => a.d - b.d);
+  if (out.length > 6) out.length = 6;
+  return out;
+}
+
+/**
+ * Cold-Draft Secret Sense (Rank II+): detects unmoved secret doors/walls (`isSecretMover`)
+ * within `6.0m` of the player's eye in dungeons.
+ *
+ * @param {{
+ *   eye?: ArrayLike<number>|null,
+ *   objects?: Iterable<any>,
+ *   chainTargets?: Set<string>|null,
+ *   boxOf?: (o: any) => { min: number[], max: number[] } | null,
+ *   rangerRank?: number,
+ * }} [ctx]
+ */
+export function detectColdDraftSecrets(ctx = {}) {
+  const rank = Number.isFinite(ctx.rangerRank)
+    ? Math.max(0, Math.min(5, ctx.rangerRank | 0))
+    : (waysMasterOn() && isWayActive('ranger') ? wayRank('ranger') : 0);
+  if (rank < 2) return [];
+  const eye = ctx.eye;
+  if (!isFinitePos3(eye) || !ctx.objects || !ctx.chainTargets || typeof ctx.boxOf !== 'function') {
+    return [];
+  }
+  const out = [];
+  for (const o of ctx.objects) {
+    if (!isSecretMover(o, ctx.chainTargets)) continue;
+    const box = ctx.boxOf(o);
+    if (!box || !isFinitePos3(box.min) || !isFinitePos3(box.max)) continue;
+    const d = boxDistance(box, /** @type {number[]} */ ([eye[0], eye[1], eye[2]]));
+    if (!(d <= RANGER_TRACK_W2_CONST.COLD_DRAFT_REACH_M)) continue;
+    const card = senseCard(box);
+    out.push({
+      key: `cold_draft:${o.key}`,
+      objectKey: o.key,
+      d,
+      at: card.at,
+      w: card.w,
+      h: card.h,
+      form: SENSE_FORM.secret,
+    });
+  }
+  out.sort((a, b) => a.d - b.d);
+  if (out.length > 4) out.length = 4;
+  return out;
+}
+
+/** Hotbar innate ability tag for Ranger's dungeon `Blaze Trail` (0 new keybinds). */
+export const WAY_RANGER_BLAZE_TAG = 'way_ranger_blaze';
+export const BLAZE_TRAIL_MAX_PER_DUNGEON = RANGER_TRACK_W2_CONST.BLAZE_TRAIL_MAX;
+
+/** Creates the canonical zero-cost Hotbar innate ability record for `Blaze Trail`. */
+export function createBlazeTrailAbility() {
+  return {
+    name: t('ways.ranger.blaze.name', 'Blaze Trail'),
+    tag: WAY_RANGER_BLAZE_TAG,
+    custom: true,
+    minimumCastingCost: true,
+    noSpellPointCost: true,
+    rangeType: 0,
+    element: 0,
+    iconIndex: 31,
+    effects: [],
+  };
+}
+
+/** Ensures `playerEntity.spells` holds `Blaze Trail` when Way of the Ranger is active. */
+export function ensureRangerInnateAbilities(entity) {
+  if (!entity) return false;
+  if (!waysMasterOn() || !isWayActive('ranger')) {
+    return stripRangerInnateAbilities(entity);
+  }
+  if (!Array.isArray(entity.spells)) entity.spells = [];
+  if (entity.spells.some((s) => s?.tag === WAY_RANGER_BLAZE_TAG)) return true;
+  entity.spells.push(createBlazeTrailAbility());
+  return true;
+}
+
+/** Removes Ranger innate Hotbar abilities cleanly when Ranger is disabled or released. */
+export function stripRangerInnateAbilities(entity) {
+  if (!entity || !Array.isArray(entity.spells)) return false;
+  const before = entity.spells.length;
+  entity.spells = entity.spells.filter((s) => s?.tag !== WAY_RANGER_BLAZE_TAG);
+  return entity.spells.length !== before;
+}
+
+/**
+ * Records a 1-tap `Blaze Trail` note directly into `automap.js`'s `rec.notes` Map
+ * (preserving ascending integer key order and `NOTE_MAX_CHARACTERS = 50`).
+ *
+ * @param {{ notes?: Map<number, { position: number[], note: string }> } | null} rec
+ * @param {ArrayLike<number>} pos
+ * @param {string} [label]
+ * @returns {{ ok: boolean, id: number|null, note: string }}
+ */
+export function recordBlazeAutomapNote(rec, pos, label = '') {
+  if (!rec || !isFinitePos3(pos)) return { ok: false, id: null, note: '' };
+  if (!(rec.notes instanceof Map)) rec.notes = new Map();
+
+  let id = 0;
+  while (rec.notes.has(id)) id++;
+
+  const text = String(label || t('ways.ranger.blaze.automapNote', 'Trail Blaze')).slice(0, NOTE_MAX_CHARACTERS);
+  rec.notes.set(id, {
+    position: [Number(pos[0]), Number(pos[1]), Number(pos[2])],
+    note: text,
+  });
+
+  // Maintain ascending key order (matches automap.js sortedNoteMap contract)
+  const sorted = [...rec.notes.entries()].sort((a, b) => a[0] - b[0]);
+  rec.notes.clear();
+  for (const [k, v] of sorted) rec.notes.set(k, v);
+
+  return { ok: true, id, note: text };
+}
+
+// ── W2: Tavern & Frontier Waystation Trail-Report Exchange (1/region/day) ────
+
+/** Transient daily throttle keyed by `${regionIndex}:${gameDay}` (never bloats saves). */
+const _trailIntelDays = new Map();
+
+/**
+ * Whether the player can exchange trail reports in `regionIndex` today (`1/region/day`).
+ * @param {number} regionIndex
+ * @param {number} [nowMinutes=0]
+ */
+export function canExchangeTrailReport(regionIndex, nowMinutes = 0) {
+  if (!waysMasterOn()) return false;
+  if (!Number.isInteger(regionIndex) || regionIndex < 0) return false;
+  const day = Math.floor((Number(nowMinutes) || 0) / 1440);
+  return !_trailIntelDays.has(`${regionIndex}:${day}`);
+}
+
+/**
+ * Exchanges regional trail reports with a tavern keeper or Frontier Waystation Traveler:
+ * - Limited to `1/region/day`
+ * - Grants `grantRoadIntelBuff(regionIndex, nowMinutes)` (24h Road Intel)
+ * - Optionally reveals one undiscovered regional Risk Hotspot via `discoverHotspot(..., 'track')`
+ * - Awards Ranger field deeds when Ranger is active
+ *
+ * @param {{
+ *   regionIndex: number,
+ *   nowMinutes?: number,
+ *   entity?: any,
+ *   hotspots?: Array<{ id: string, name?: string }>,
+ *   source?: 'tavern' | 'frontier_traveler',
+ * }} params
+ */
+export function exchangeTrailReport({
+  regionIndex,
+  nowMinutes = 0,
+  entity = null,
+  hotspots = [],
+  source = 'tavern',
+}) {
+  if (!waysMasterOn() || !Number.isInteger(regionIndex) || regionIndex < 0) {
+    return { ok: false, reason: 'unavailable', hotspotDiscovered: null, roadIntel: null };
+  }
+  const day = Math.floor((Number(nowMinutes) || 0) / 1440);
+  const key = `${regionIndex}:${day}`;
+  if (_trailIntelDays.has(key)) {
+    return {
+      ok: false,
+      reason: 'already_exchanged',
+      hotspotDiscovered: null,
+      roadIntel: null,
+      reply: t(
+        'ways.track.intelAlreadyDone',
+        'You have already compared trail notes in this province today. Come back after sunrise.',
+      ),
+    };
+  }
+  _trailIntelDays.set(key, true);
+  // Keep transient map bounded across long sessions
+  if (_trailIntelDays.size > 128) {
+    const first = _trailIntelDays.keys().next().value;
+    if (first !== undefined) _trailIntelDays.delete(first);
+  }
+
+  const roadIntel = grantRoadIntelBuff(regionIndex, nowMinutes);
+  let hotspotDiscovered = null;
+  for (const hs of hotspots ?? []) {
+    if (hs?.id && discoverHotspot(hs, 'track', nowMinutes)) {
+      hotspotDiscovered = hs;
+      break;
+    }
+  }
+
+  if (isWayActive('ranger')) {
+    recordWayDeed('ranger', { bucket: 'field', amount: 8, entity, day });
+    const rd = getWayData('ranger');
+    if (rd) rd.quarriesTracked = (rd.quarriesTracked || 0) + 1;
+  }
+
+  const reply = hotspotDiscovered?.name
+    ? t(
+        'ways.track.intelReplyHotspot',
+        'You trade trail marks and warnings for the roads ahead, and learn of recent spoor near {place}.',
+        { place: hotspotDiscovered.name },
+      )
+    : source === 'frontier_traveler'
+      ? t(
+          'ways.track.intelReplyTraveler',
+          'You compare road signs with the traveler by the hearth, charting safer trails for the next day.',
+        )
+      : t(
+          'ways.track.intelReplyTavern',
+          'You compare trail signs and rumors with the regulars, securing safer passage along the roads today.',
+        );
+
+  return {
+    ok: true,
+    reason: 'exchanged',
+    roadIntel,
+    hotspotDiscovered,
+    reply,
+  };
+}
+
+// ── W2: Frontier v2 Safety Guard (Peaceful Roadside Posts) ───────────────────
+
+/**
+ * Returns `true` if `pos` lies inside or within `bufferM` (default `48m`) of a
+ * peaceful Frontier v2 roadside post. Used by `bandStandStalked` and camp forage
+ * track arcs so hostile bands never spawn inside peaceful Frontier waystations.
+ *
+ * @param {ArrayLike<number>|null|undefined} pos
+ * @param {Iterable<any>|Map<string, any>|null|undefined} builtOrSites
+ * @param {((px: number, py: number, out?: number[]) => ArrayLike<number>)|null} [pixelTranslation]
+ * @param {number} [bufferM=RANGER_TRACK_W2_CONST.FRONTIER_PEACEFUL_BUFFER_M]
+ */
+export function isInsidePeacefulFrontierPost(
+  pos,
+  builtOrSites,
+  pixelTranslation = null,
+  bufferM = RANGER_TRACK_W2_CONST.FRONTIER_PEACEFUL_BUFFER_M,
+) {
+  if (!isFinitePos3(pos) || !builtOrSites) return false;
+  const r = Number.isFinite(bufferM) && bufferM > 0 ? bufferM : RANGER_TRACK_W2_CONST.FRONTIER_PEACEFUL_BUFFER_M;
+  const iter = builtOrSites instanceof Map ? builtOrSites.values() : builtOrSites;
+  const trScratch = [0, 0, 0];
+
+  for (const item of iter) {
+    if (!item) continue;
+    // Handle either direct frontier site objects or built pixel records holding `p.frontier`
+    const sites = Array.isArray(item.frontier)
+      ? item.frontier
+      : item.frontier && typeof item.frontier === 'object'
+        ? [item.frontier]
+        : [item];
+
+    for (const site of sites) {
+      if (!site || typeof site !== 'object') continue;
+      const isPeaceful =
+        site.peaceful === true ||
+        site.hostile === false ||
+        site.kind === 'roadside_post' ||
+        site.family === 'roadside_post' ||
+        (Array.isArray(site.population) && site.population.some((m) => m && m.hostile === false));
+      if (!isPeaceful) continue;
+
+      let sx = NaN;
+      let sz = NaN;
+      if (isFinitePos3(site.scenePos)) {
+        sx = site.scenePos[0];
+        sz = site.scenePos[2];
+      } else if (isFinitePos3(site.center)) {
+        sx = site.center[0];
+        sz = site.center[2];
+      } else if (isFinitePos3(site.at)) {
+        sx = site.at[0];
+        sz = site.at[2];
+      } else if (
+        typeof pixelTranslation === 'function' &&
+        Number.isFinite(item.px) &&
+        Number.isFinite(item.py) &&
+        Number.isFinite(site.localX ?? site.x) &&
+        Number.isFinite(site.localZ ?? site.z)
+      ) {
+        const tr = pixelTranslation(item.px, item.py, trScratch);
+        if (isFinitePos3(tr)) {
+          sx = tr[0] + Number(site.localX ?? site.x);
+          sz = tr[2] + Number(site.localZ ?? site.z);
+        }
+      }
+      if (!Number.isFinite(sx) || !Number.isFinite(sz)) continue;
+      if (Math.hypot(pos[0] - sx, pos[2] - sz) <= r) return true;
+    }
+  }
+  return false;
+}

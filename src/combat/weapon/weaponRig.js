@@ -67,6 +67,8 @@ import { fpArm, hasAmmoFor } from '../fpArm.js';
 import { playerFp3dOn, playerTp3dOn } from '../../characters/npcBodies.js';
 import { ammoCountFor } from '../../systems/inventory.js';   // AUDIT 68 S27-ammoCount-dup: the quiver's count, from the spend law's own module
 import { getPref } from '../../systems/uiPrefs.js';   // MWA1: the arms switch
+import { updateBowDrawCadence, sampleBowReleaseCadence } from '../../systems/ways/rangerBow.js';
+import { bowFastPace } from '../bowBloom.js';
 import { morrowindDataCount, morrowindDataFingerprint, registerMorrowindData, morrowindDataCounted, countMorrowindArchives } from '../../scenes/dataSource.js';   // MWA1: are the archives attached; AUDIT 65 XL-6: and measured; MW-EARLY: and counted
 import { mwRaceId } from '../../formats/morrowind/mwNpc.js';   // TR2: the one race-id spelling
 import { TEMPLATES } from '../../systems/useItem.js';   // MW-D51: the Torch template - the lit light the Morrowind hand holds
@@ -2086,10 +2088,37 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
             : null,
         );
       }
+      // WAYS-W2: modernMouseCombat=ON x BowDrawback=True — RMB cleanly cancels bow draw!
+      const isBowDrawingNow = !!(playerWeapon.machine.isBow && playerWeapon.machine.state === 'StrikeUp');
+      const modernMouseCancel = getPref('modernMouseCombat') === true && blkInputHeld && isBowDrawingNow;
+      const bowCancelHeld = activateHeld() || modernMouseCancel;
+      // WAYS-W2: step Hunter's Cadence (BowDrawback True draw timer OR False 0.35s post-refill rhythm + 4-mode over-hold)
+      const isHoldingBow = playerWeapon.weapon && (playerWeapon.weapon.templateIndex === 129 || playerWeapon.weapon.templateIndex === 130);
+      if (isHoldingBow) {
+        const bowDrawbackOn = getBool('Controls', 'BowDrawback');
+        updateBowDrawCadence(dt, {
+          paused: !!technique?.blocked?.() || paralyzed,
+          drawing: isBowDrawingNow,
+          bowDrawback: bowDrawbackOn,
+          weapon: playerWeapon.weapon,
+          entity,
+          paceFilled: bowDrawbackOn ? 1 : bowFastPace().filled,
+          onCancelDraw: () => {
+            playerWeapon.gesture(0, 0, true, dt, Math.max(c?.clientWidth ?? 1, c?.clientHeight ?? 1), { cancelHeld: true });
+          },
+        });
+      }
       // AUDIT TECH1: no gesture while a technique's leap or dash is in the air - its strike is the landing's
-      const strike = !paralyzed && !blk.blocking && c && canAttack && !armLoosing && !techniqueFlying()
-        ? playerWeapon.gesture(_dx, _dy, _held, dt, Math.max(c.clientWidth, c.clientHeight), { cancelHeld: activateHeld() })   // AUDIT 28 W12
+      const strike = !paralyzed && (!blk.blocking || modernMouseCancel) && c && canAttack && !armLoosing && !techniqueFlying()
+        ? playerWeapon.gesture(_dx, _dy, _held, dt, Math.max(c.clientWidth, c.clientHeight), { cancelHeld: bowCancelHeld })   // AUDIT 28 W12 & WAYS-W2 RMB cancel
         : null;
+      if (strike && isHoldingBow) {
+        const bowDrawbackOn = getBool('Controls', 'BowDrawback');
+        playerWeapon._lastBowCadence = sampleBowReleaseCadence({
+          weapon: playerWeapon.weapon,
+          bowDrawback: bowDrawbackOn,
+        });
+      }
       if (strike) fpAttack(strike, dt);
       _dx = 0; _dy = 0;
       // AUDIT 23 (C9): the strike-ENTRY whoosh is gone - DFU plays the

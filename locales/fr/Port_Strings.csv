@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Fusionne la discipline du Chanteur d’Épée avec
 ways.synergy.resonance.name,Résonance des Vocations
 ways.synergy.resonance.epithet,Marcheur de Deux Voies
 ways.synergy.resonance.desc,"Deux Voies actives quelconques s’harmonisent, offrant +5 % de progression d’actes et une épithète double."
+input.action.cycleArrow,Changer de type de flèche
+ways.arrow.standard,Flèche
+ways.arrow.broadhead,Flèche à large pointe
+ways.arrow.silverBodkin,Flèche perce-armure en argent
+ways.arrow.venomBarbed,Flèche barbelée venimeuse
+ways.arrow.pitchFire,Flèche de poix enflammée
+ways.arrow.hoarfrost,Flèche de givre
+ways.arrow.aetherFlare,Flèche fusée d’éther
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,LRG
+ways.arrow.tag.slv,ARG
+ways.arrow.tag.vnm,VNM
+ways.arrow.tag.fir,FEU
+ways.arrow.tag.frs,GIV
+ways.arrow.tag.flr,FUS
+ways.arrow.cycled,Carquois réglé sur {name} ({count}).
+ways.arrow.fallback,Dernière {name} tirée ; retour aux flèches ordinaires.
+ways.arrow.noneCarried,Aucun autre type de flèche dans votre sac.
+ways.arrow.campfireRelit,Votre flèche de poix rallume le feu de camp éteint.
+ways.arrow.flareLit,La fusée d’éther brille vivement et attire les regards curieux.
+ways.fletch.batch5,Empenner x5
+ways.bow.sweetSpot,Tension parfaite !
+ways.bow.overHoldCancel,Vos bras faiblissent ; la corde se détend.
+ways.bow.pinningShot,Tir aux jarrets ralentit {target} !
+ways.bow.interruptShot,Le tir fait chanceler {target} en plein élan !
+ways.bow.ambushShot,Tir d’embuscade ! ({mult}x)
+ways.trap.ironJaw,Piège à mâchoires de fer
+ways.trap.briarCaltrops,Chausse-trapes de ronces
+ways.trap.pitchFirepot,Pot de poix incendiaire
+ways.trap.huntersLure,Leurre de chasseur
+ways.trap.frostVenomSnare,Collet de givre et venin
+ways.trap.arming,Mise en place : {name}...
+ways.trap.tossing,Lancer : {name}...
+ways.trap.placed,{name} armé.
+ways.trap.reclaimed,{name} récupéré.
+ways.trap.reclaimHint,[E] Récupérer {name}
+ways.trap.capReached,Vous avez déjà {cap} pièges posés ; le plus ancien se déclenche sans effet.
+ways.trap.busy,Impossible de poser un piège maintenant.
+ways.trap.winded,Trop essoufflé pour poser un piège.
+ways.trap.cancelled,Pose du piège interrompue.
+ways.trap.triggered,{name} se referme sur {target} !
+ways.trap.detonated,Votre flèche fait détoner {name} !
+ways.trap.lureActive,L’odeur et le tintement du leurre attirent les ennemis proches.
+ways.trap.coopDisabled,Les pièges de terrain sont indisponibles en jeu en ligne.
+ways.hud.trapsChip,Pièges
+ways.bushcraft.fieldDress,Dépecer
+ways.bushcraft.fieldDressDone,{target} dépecé : {loot}.
+ways.bushcraft.fieldDressNothing,Il ne reste rien d’utilisable à prélever.
+ways.bushcraft.bivouacSet,Bivouac d’éclaireur dressé — repos paisible malgré la nature sauvage.
+ways.bushcraft.bivouacGuarded,Votre compagnon lié veille sur le bivouac.
+ways.ranger.blaze.name,Baliser la piste
+ways.ranger.blaze.automapNote,Marque de piste
+ways.ranger.blaze.marked,Vous tracez une marque à la craie au sol et l’inscrivez sur votre carte.
+ways.track.wildTrail,Piste fraîche
+ways.track.campTrail,Traces de fourrage
+ways.track.woundedPrey,Proie blessée
+ways.track.whisperBlood,Des gouttes cramoisies fraîches tracent une piste blessée devant vous.
+ways.track.whisperPaw,De profondes empreintes de pattes marquent la terre — des prédateurs sont passés récemment.
+ways.track.whisperClaw,Des marques de griffes acérées entaillent le sol devant vous.
+ways.track.whisperHoof,De lourdes traces de sabots traversent le sentier.
+ways.track.whisperDrag,De lents sillons lourds de traînage marquent la poussière.
+ways.track.whisperBoot,Des empreintes de bottes fraîches mènent plus loin — brigands ou éclaireurs proches.
+ways.track.quarryLocked,Proie marquée : {name}.
+ways.track.listenHeard,Des pas résonnent derrière la porte ({count}).
+ways.track.coldDraft,Un léger courant d’air froid souffle depuis la pierre toute proche.
+ways.track.intelTopicLabel,Échanger des rapports de piste
+ways.track.intelQuestion,Quelles nouvelles les éclaireurs et voyageurs ont-ils rapportées des routes ?
+ways.track.intelHudGranted,Renseignements routiers obtenus grâce aux pistes locales (24 h).
+ways.track.intelAlreadyDone,Vous avez déjà comparé vos notes de piste dans cette province aujourd’hui. Revenez à l’aube.
+ways.track.intelReplyHotspot,Vous échangez signes et avertissements pour les routes et apprenez des traces récentes près de {place}.
+ways.track.intelReplyTavern,"Vous comparez signes et rumeurs avec les habitués, assurant une route plus sûre aujourd’hui."
+ways.track.intelReplyTraveler,"Vous comparez les signes de route avec le voyageur près de l’âtre, traçant des sentiers plus sûrs pour demain."
+ways.track.travelerIntelOpt,[Notes de piste] Comparer signes de route et traces

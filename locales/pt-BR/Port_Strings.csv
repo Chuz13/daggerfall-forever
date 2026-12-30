@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Funde a disciplina do Cantor da Espada com a vigí
 ways.synergy.resonance.name,Ressonância de Vocações
 ways.synergy.resonance.epithet,Caminhante de Duas Sendas
 ways.synergy.resonance.desc,"Quaisquer dois Caminhos ativos harmonizam, dando +5% mais progresso de feitos e um epíteto duplo."
+input.action.cycleArrow,Alternar tipo de flecha
+ways.arrow.standard,Flecha
+ways.arrow.broadhead,Flecha de caça
+ways.arrow.silverBodkin,Flecha perfurante de prata
+ways.arrow.venomBarbed,Flecha farpada venenosa
+ways.arrow.pitchFire,Flecha incendiária de piche
+ways.arrow.hoarfrost,Flecha de geada
+ways.arrow.aetherFlare,Flecha sinalizadora etérea
+ways.arrow.tag.std,PAD
+ways.arrow.tag.brd,CAÇ
+ways.arrow.tag.slv,PRT
+ways.arrow.tag.vnm,VNM
+ways.arrow.tag.fir,FGO
+ways.arrow.tag.frs,GEA
+ways.arrow.tag.flr,SIN
+ways.arrow.cycled,Aljava ajustada para {name} ({count}).
+ways.arrow.fallback,Última {name} gasta; puxando flechas comuns.
+ways.arrow.noneCarried,Nenhum outro tipo de flecha na sua mochila.
+ways.arrow.campfireRelit,Sua flecha de piche reacende a fogueira fria.
+ways.arrow.flareLit,"O sinalizador etéreo arde forte, atraindo olhares curiosos."
+ways.fletch.batch5,Empenar x5
+ways.bow.sweetSpot,Puxada perfeita!
+ways.bow.overHoldCancel,Seus braços cedem; a corda do arco afrouxa.
+ways.bow.pinningShot,Tiro nos tendões retarda {target}!
+ways.bow.interruptShot,O tiro cambaleia {target} no meio do golpe!
+ways.bow.ambushShot,Tiro de emboscada! ({mult}x)
+ways.trap.ironJaw,Armadilha de mandíbula de ferro
+ways.trap.briarCaltrops,Estrepes de espinheiro
+ways.trap.pitchFirepot,Pote de fogo de piche
+ways.trap.huntersLure,Isca do caçador
+ways.trap.frostVenomSnare,Laço de geada e veneno
+ways.trap.arming,Armando {name}...
+ways.trap.tossing,Arremessando {name}...
+ways.trap.placed,{name} armada.
+ways.trap.reclaimed,Recuperou {name}.
+ways.trap.reclaimHint,[E] Recolher {name}
+ways.trap.capReached,Você já tem {cap} armadilhas armadas; a mais antiga dispara sem dano.
+ways.trap.busy,Não é possível armar uma armadilha agora.
+ways.trap.winded,Sem fôlego demais para armar uma armadilha.
+ways.trap.cancelled,Instalação da armadilha interrompida.
+ways.trap.triggered,{name} fecha sobre {target}!
+ways.trap.detonated,Sua flecha detona {name}!
+ways.trap.lureActive,O cheiro e o tinido da isca atraem inimigos próximos.
+ways.trap.coopDisabled,Armadilhas de campo não ficam disponíveis jogando online.
+ways.hud.trapsChip,Armadilhas
+ways.bushcraft.fieldDress,Esfolar caça
+ways.bushcraft.fieldDressDone,Caça preparada ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Não resta nada aproveitável para preparar.
+ways.bushcraft.bivouacSet,Bivaque de batedor armado — descansou bem apesar dos ermos.
+ways.bushcraft.bivouacGuarded,Seu companheiro vinculado vigia o bivaque.
+ways.ranger.blaze.name,Marcar trilha
+ways.ranger.blaze.automapNote,Marca de trilha
+ways.ranger.blaze.marked,Você risca uma marca de giz no chão e anota no seu mapa.
+ways.track.wildTrail,Trilha fresca
+ways.track.campTrail,Rastros de incursão
+ways.track.woundedPrey,Presa ferida
+ways.track.whisperBlood,Gotas carmesim frescas marcam um rastro ferido adiante.
+ways.track.whisperPaw,Pegadas fundas de patas na terra — predadores passaram há pouco.
+ways.track.whisperClaw,Marcas de garras afiadas rasgam o chão adiante.
+ways.track.whisperHoof,Pegadas pesadas de cascos cruzam a trilha.
+ways.track.whisperDrag,Sulcos lentos e fundos de arrasto cortam a terra.
+ways.track.whisperBoot,Pegadas frescas de botas seguem adiante — bandidos ou batedores por perto.
+ways.track.quarryLocked,Presa marcada: {name}.
+ways.track.listenHeard,Passos se movem além da porta ({count}).
+ways.track.coldDraft,Uma brisa fria e tênue sussurra da pedra próxima.
+ways.track.intelTopicLabel,Trocar relatos de trilha
+ways.track.intelQuestion,Que notícias batedores e viajantes trouxeram das estradas?
+ways.track.intelHudGranted,Informações de estrada obtidas de relatos locais (24h).
+ways.track.intelAlreadyDone,Você já comparou notas de trilha nesta província hoje. Volte após o amanhecer.
+ways.track.intelReplyHotspot,Você troca sinais e avisos das estradas e descobre rastros recentes perto de {place}.
+ways.track.intelReplyTavern,"Você compara sinais e rumores com os frequentadores, garantindo passagem mais segura hoje."
+ways.track.intelReplyTraveler,"Você compara sinais de estrada com o viajante junto à lareira, traçando trilhas mais seguras para amanhã."
+ways.track.travelerIntelOpt,[Notas de trilha] Comparar sinais de estrada e rastros

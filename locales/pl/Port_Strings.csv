@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Stapianie kunsztu Pieśniarza Miecza ze świetlist
 ways.synergy.resonance.name,Rezonans Powołań
 ways.synergy.resonance.epithet,Kroczący Dwiema Ścieżkami
 ways.synergy.resonance.desc,"Dowolne dwie aktywne Ścieżki współbrzmią, dając +5% szybszy przyrost czynów i podwójny przydomek."
+input.action.cycleArrow,Zmień rodzaj strzał
+ways.arrow.standard,Strzała
+ways.arrow.broadhead,Strzała myśliwska
+ways.arrow.silverBodkin,Srebrna strzała przeciwpancerna
+ways.arrow.venomBarbed,Zatruta strzała z zadziorami
+ways.arrow.pitchFire,Smolna strzała ognista
+ways.arrow.hoarfrost,Szronowa strzała
+ways.arrow.aetherFlare,Eteryczna strzała sygnałowa
+ways.arrow.tag.std,ZWF
+ways.arrow.tag.brd,MYŚ
+ways.arrow.tag.slv,SRB
+ways.arrow.tag.vnm,JAD
+ways.arrow.tag.fir,OGN
+ways.arrow.tag.frs,SZR
+ways.arrow.tag.flr,SYG
+ways.arrow.cycled,Kołczan ustawiony na: {name} ({count}).
+ways.arrow.fallback,Ostatnia {name} wystrzelona; dobywasz zwykłych strzał.
+ways.arrow.noneCarried,Nie masz w plecaku innych rodzajów strzał.
+ways.arrow.campfireRelit,Smolna strzała ponownie rozpala wygasłe ognisko.
+ways.arrow.flareLit,"Eteryczna flara płonie jasno, przyciągając ciekawskie spojrzenia."
+ways.fletch.batch5,Wykonaj x5
+ways.bow.sweetSpot,Pewny naciąg!
+ways.bow.overHoldCancel,Twoje ramiona słabną; cięciwa luzuje się.
+ways.bow.pinningShot,Strzał w ścięgna spowalnia cel: {target}!
+ways.bow.interruptShot,Strzał wytrąca {target} z równowagi w trakcie zamachu!
+ways.bow.ambushShot,Strzał z zasadzki! ({mult}x)
+ways.trap.ironJaw,Żelazne wnyki
+ways.trap.briarCaltrops,Cierniste kolczatki
+ways.trap.pitchFirepot,Smolny garnek ogniowy
+ways.trap.huntersLure,Wabik myśliwski
+ways.trap.frostVenomSnare,Mroźno-jadowa pętla
+ways.trap.arming,Uzbrajanie: {name}...
+ways.trap.tossing,Rzut: {name}...
+ways.trap.placed,Uzbrojono: {name}.
+ways.trap.reclaimed,Odzyskano: {name}.
+ways.trap.reclaimHint,[E] Zabierz: {name}
+ways.trap.capReached,Masz już rozstawione {cap} pułapki; najstarsza zatrzaskuje się bez szkody.
+ways.trap.busy,Nie możesz teraz zastawić pułapki.
+ways.trap.winded,"Zbyt brak ci tchu, by zastawić pułapkę."
+ways.trap.cancelled,Rozstawianie pułapki przerwane.
+ways.trap.triggered,{name} zatrzaskuje się na {target}!
+ways.trap.detonated,Twoja strzała detonuje {name}!
+ways.trap.lureActive,Zapach i brzęk wabika przyciągają pobliskich wrogów.
+ways.trap.coopDisabled,Pułapki polowe są niedostępne podczas gry online.
+ways.hud.trapsChip,Pułapki
+ways.bushcraft.fieldDress,Oskóruj zdobycz
+ways.bushcraft.fieldDressDone,Oskórowano ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Nie zostało już nic przydatnego do oprawienia.
+ways.bushcraft.bivouacSet,Rozbito zwiadowczy biwak — wypocząłeś spokojnie mimo dziczy.
+ways.bushcraft.bivouacGuarded,Twój związany towarzysz czuwa nad biwakiem.
+ways.ranger.blaze.name,Oznacz szlak
+ways.ranger.blaze.automapNote,Znak szlaku
+ways.ranger.blaze.marked,Kreślisz kredowy znak na posadzce i nanosisz go na mapę.
+ways.track.wildTrail,Świeży trop
+ways.track.campTrail,Ślady furażerki
+ways.track.woundedPrey,Ranna zwierzyna
+ways.track.whisperBlood,Świeże szkarłatne krople znaczą krwawy trop przed tobą.
+ways.track.whisperPaw,Głębokie odciski łap w ziemi — niedawno przeszły tędy drapieżniki.
+ways.track.whisperClaw,Ostre ślady pazurów znaczą ziemię przed tobą.
+ways.track.whisperHoof,Ciężkie odciski kopyt przecinają ścieżkę.
+ways.track.whisperDrag,"Powolne, ciężkie bruzdy wleczenia ryją grunt."
+ways.track.whisperBoot,Świeże ślady butów prowadzą dalej — w pobliżu są bandyci lub zwiadowcy.
+ways.track.quarryLocked,Oznaczono zwierzynę: {name}.
+ways.track.listenHeard,Za drzwiami słychać kroki ({count}).
+ways.track.coldDraft,"Słaby, zimny przeciąg szepcze z pobliskiego kamienia."
+ways.track.intelTopicLabel,Wymień wieści ze szlaków
+ways.track.intelQuestion,Jakie wieści przynieśli zwiadowcy i wędrowcy z traktów?
+ways.track.intelHudGranted,Zdobyto wiedzę o traktach z lokalnych meldunków (24h).
+ways.track.intelAlreadyDone,Dziś już wymieniłeś zapiski ze szlaków w tej prowincji. Wróć po świcie.
+ways.track.intelReplyHotspot,Wymieniasz znaki i ostrzeżenia z traktów i słyszysz o świeżych tropach w pobliżu {place}.
+ways.track.intelReplyTavern,"Porównujesz znaki i pogłoski ze stałymi bywalcami, zyskując bezpieczniejszy przejazd dziś."
+ways.track.intelReplyTraveler,"Porównujesz znaki traktowe z wędrowcem przy palenisku, wytyczając bezpieczniejsze ścieżki na jutro."
+ways.track.travelerIntelOpt,[Zapiski ze szlaku] Porównaj znaki traktowe i tropy

@@ -15,36 +15,89 @@ import { registerItemUseHandler, templateByIndex, ITEM_TEMPLATES } from './item/
 import { addItem, ARROW_TEMPLATE } from './inventory.js';
 import { createWeapon } from '../combat/enemyEquipment.js';
 import { FT } from './foraging/foragingLaw.js'; // Foraging's Wood Bundle (1604) - its template is registered when the mod is on
+import { t } from './textManager.js';
+import { isWayActive } from './ways/waysCore.js';
+import { createRangerArrow, isRangerArrow, arrowDisplayName } from './ways/rangerArrows.js';
 
 /** The wood an arrow is whittled from - Twigs (PlantIngredients1/2 8), Pine Branch (14), Foraging's Wood Bundle. */
 export const FLETCH_TEMPLATES = Object.freeze([8, 14, FT.WoodBundle]);
 
-/** How many arrows one piece of `item` makes: its template's weight over the Arrow's, whole arrows; 0 for anything else
- *  (and for a template the data does not carry - Foraging off). BENCH-ARROWS (FIELD BUGS 2026-10-15c): the Arrow's weight
- *  is the classic Arrow's, 0.25 kg - never a mod's patch: Roleplay & Realism: Items' 0.1 (on by default, forced online)
- *  made a Twig five arrows, so four were the workbench's twenty without its plank and its ingot. */
-export function fletchYield(item) {
+/** Ranger mass-fletching batch yields by wood template (15..20, or 30 with Bowyer / #764 Wyrd Pitch). */
+const RANGER_WOOD_YIELD = Object.freeze({
+  8: 15,
+  14: 18,
+  [FT.WoodBundle]: 20,
+});
+
+/** How many arrows one piece of `item` makes: classic weight-ratio when not a Ranger,
+ *  or Ranger mass-fletching batch (`15..20`, `30` with `#764 Wyrd Pitch` or at a Bowyer workbench `spec50 === 'bowyer'`). */
+export function fletchYield(item, ctx = null) {
   if (!FLETCH_TEMPLATES.includes(item?.templateIndex)) return 0;
+  const rangerOn = ctx?.ranger === true || (ctx?.ranger !== false && isWayActive('ranger'));
+  if (rangerOn) {
+    const hasWyrdPitch = ctx?.wyrdPitch === true || (Array.isArray(ctx?.localItems) && ctx.localItems.some((it) => it?.templateIndex === 764));
+    const isBowyer = ctx?.spec50 === 'bowyer';
+    if (hasWyrdPitch || isBowyer) return 30;
+    return RANGER_WOOD_YIELD[item.templateIndex] ?? 15;
+  }
   const wood = templateByIndex(item.templateIndex)?.baseWeight ?? 0;
   const arrow = ITEM_TEMPLATES[ARROW_TEMPLATE]?.baseWeight ?? 0;
   return wood > 0 && arrow > 0 ? Math.floor(wood / arrow + 1e-9) : 0;
 }
 
 /** The handler: one piece off the list it lies in, its arrows into the pack (`localItems`, the ladder's - the list
- *  itself when there is no other). Null - the ladder's own answer - for a quest's piece or wood that makes none. */
+ *  itself when there is no other). Supports optional `ctx.arrowTemplate` (`#770..#775`) and `ctx.batchCount` (e.g. 5 for `Fletch x5`). */
 export function fletch(item, list, ctx = {}) {
-  const n = fletchYield(item);
-  if (!n || item.questItem) return null;
+  const perPiece = fletchYield(item, { ...ctx, localItems: ctx?.localItems ?? list });
+  if (!perPiece || item.questItem) return null;
   const pack = ctx?.localItems ?? list;
-  if ((item.stackCount ?? 1) > 1) item.stackCount -= 1;
-  else {
+  const wantedBatches = Math.max(1, Math.min(5, Math.trunc(Number(ctx?.batchCount) || 1)));
+  const avail = Math.max(1, Math.trunc(item.stackCount ?? 1));
+  const usedBatches = Math.min(wantedBatches, avail);
+  const total = perPiece * usedBatches;
+
+  if (avail > usedBatches) {
+    item.stackCount = avail - usedBatches;
+  } else {
     const i = Array.isArray(list) ? list.indexOf(item) : -1;
     if (i < 0) return null;
     list.splice(i, 1);
   }
-  addItem(pack, { ...createWeapon(ARROW_TEMPLATE, 0, () => 0), stackCount: n }); // the arrow arm's stack roll, answered
+
+  const arrowTpl = Number.isInteger(ctx?.arrowTemplate) && isRangerArrow(ctx.arrowTemplate)
+    ? ctx.arrowTemplate
+    : ARROW_TEMPLATE;
+  if (arrowTpl !== ARROW_TEMPLATE) {
+    const crafted = createRangerArrow(arrowTpl, total);
+    if (crafted) addItem(pack, crafted);
+  } else {
+    addItem(pack, { ...createWeapon(ARROW_TEMPLATE, 0, () => 0), stackCount: total }); // the arrow arm's stack roll, answered
+  }
+
   const from = templateByIndex(item.templateIndex)?.name ?? 'wood';
-  return { kind: 'text', text: `You fletch ${n} arrows from the ${from}.` };
+  const arrowName = arrowTpl !== ARROW_TEMPLATE ? arrowDisplayName(arrowTpl) : 'arrows';
+  if (arrowTpl === ARROW_TEMPLATE && usedBatches === 1 && !ctx?.ranger) {
+    return { kind: 'text', text: `You fletch ${total} arrows from the ${from}.` };
+  }
+  return { kind: 'text', text: `You fletch ${total} ${arrowName} from the ${from}.`, count: total, batches: usedBatches, arrowTemplate: arrowTpl };
+}
+
+/** `Fletch x5` helper: crafts up to 5 batches in one click (75..100+ arrows for a Ranger). */
+export function fletchBatch5(item, list, ctx = {}) {
+  return fletch(item, list, { ...ctx, batchCount: 5 });
+}
+
+/** Localized label for the `Fletch x5` crafting action button. */
+export function fletchBatch5Label() {
+  return t('ways.fletch.batch5', 'Fletch x5');
+}
+
+/** Crafts a Ranger custom arrow batch (`#770..#775`) from wood in `list`, applying `1.5x` yield if `#764 Wyrd Pitch` is carried. */
+export function fletchCustomArrow(arrowTemplate, list, ctx = {}) {
+  if (!isRangerArrow(arrowTemplate) || !Array.isArray(list)) return null;
+  const wood = list.find((it) => it && !it.questItem && FLETCH_TEMPLATES.includes(it.templateIndex));
+  if (!wood) return null;
+  return fletch(wood, list, { ...ctx, ranger: true, arrowTemplate });
 }
 
 for (const t of FLETCH_TEMPLATES) registerItemUseHandler(t, fletch);

@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,融合剑歌者修为与守望者的辉光警戒�
 ways.synergy.resonance.name,双道共鸣
 ways.synergy.resonance.epithet,双道行者
 ways.synergy.resonance.desc,任意两个激活之道皆可共鸣，使事迹成长加快 +5% 并获得双道称号。
+input.action.cycleArrow,切换箭矢类型
+ways.arrow.standard,箭矢
+ways.arrow.broadhead,阔头猎箭
+ways.arrow.silverBodkin,镀银破甲箭
+ways.arrow.venomBarbed,毒刺倒钩箭
+ways.arrow.pitchFire,松脂火箭
+ways.arrow.hoarfrost,寒霜箭
+ways.arrow.aetherFlare,以太信号箭
+ways.arrow.tag.std,普通
+ways.arrow.tag.brd,猎箭
+ways.arrow.tag.slv,银锥
+ways.arrow.tag.vnm,毒箭
+ways.arrow.tag.fir,火箭
+ways.arrow.tag.frs,霜箭
+ways.arrow.tag.flr,信号
+ways.arrow.cycled,箭囊已切换为 {name}（{count}）。
+ways.arrow.fallback,最后一支 {name} 已耗尽；改用普通箭矢。
+ways.arrow.noneCarried,行囊中没有其他种类的箭矢。
+ways.arrow.campfireRelit,松脂火箭重新点燃了熄灭的营火。
+ways.arrow.flareLit,以太信号焰明亮燃烧，吸引着周围的目光。
+ways.fletch.batch5,制作 ×5
+ways.bow.sweetSpot,满弦绝佳！
+ways.bow.overHoldCancel,双臂乏力，弓弦松弛下来。
+ways.bow.pinningShot,断筋箭迟缓了 {target}！
+ways.bow.interruptShot,一箭打断了 {target} 的挥击架势！
+ways.bow.ambushShot,伏击射击！（{mult}倍）
+ways.trap.ironJaw,铁颚捕兽夹
+ways.trap.briarCaltrops,荆棘铁蒺藜
+ways.trap.pitchFirepot,松脂火罐
+ways.trap.huntersLure,猎人诱饵
+ways.trap.frostVenomSnare,霜毒套索
+ways.trap.arming,正在布设 {name}...
+ways.trap.tossing,正在投掷 {name}...
+ways.trap.placed,{name} 已布设。
+ways.trap.reclaimed,已回收 {name}。
+ways.trap.reclaimHint,[E] 回收 {name}
+ways.trap.capReached,已布设 {cap} 处陷阱；最早的一处无害弹开。
+ways.trap.busy,此刻无法布设陷阱。
+ways.trap.winded,气息不稳，无法布设陷阱。
+ways.trap.cancelled,陷阱布设被打断。
+ways.trap.triggered,{name} 咬住了 {target}！
+ways.trap.detonated,你的箭矢引爆了 {name}！
+ways.trap.lureActive,诱饵的气味与轻响吸引着附近的敌人。
+ways.trap.coopDisabled,联机模式下无法使用野外陷阱。
+ways.hud.trapsChip,陷阱
+ways.bushcraft.fieldDress,现场剥解
+ways.bushcraft.fieldDressDone,已处理 {target}：{loot}。
+ways.bushcraft.fieldDressNothing,已经没有可取用的部位了。
+ways.bushcraft.bivouacSet,斥候露营搭好——身处荒野仍得安眠。
+ways.bushcraft.bivouacGuarded,你的羁绊伙伴正守望着营地。
+ways.ranger.blaze.name,刻画路标
+ways.ranger.blaze.automapNote,路标记号
+ways.ranger.blaze.marked,你在地面划下粉笔路标，并在地图上做好标记。
+ways.track.wildTrail,新鲜足迹
+ways.track.campTrail,觅食足迹
+ways.track.woundedPrey,负伤猎物
+ways.track.whisperBlood,新鲜的绯红血滴在前方标出负伤猎物的去向。
+ways.track.whisperPaw,泥土中深陷的爪印——不久前有猛兽经过。
+ways.track.whisperClaw,锋利的爪痕划过前方的地面。
+ways.track.whisperHoof,沉重的蹄印横穿小径。
+ways.track.whisperDrag,缓慢沉重的拖拽沟痕刻在尘土中。
+ways.track.whisperBoot,新鲜的靴印向前延伸——附近有盗匪或斥候。
+ways.track.quarryLocked,已标记猎物：{name}。
+ways.track.listenHeard,门后传来脚步声（{count}）。
+ways.track.coldDraft,附近石壁间传来一丝微弱的冷风。
+ways.track.intelTopicLabel,交换古道踪迹情报
+ways.track.intelQuestion,斥候与旅人从大路上带来了什么消息？
+ways.track.intelHudGranted,已从当地踪迹报告获得道路情报（24小时）。
+ways.track.intelAlreadyDone,你今日已在本省交换过踪迹记录，日出后再来吧。
+ways.track.intelReplyHotspot,你交换了道路标记与警示，得知 {place} 附近新近出现踪迹。
+ways.track.intelReplyTavern,你与酒馆常客比对路标与传闻，今日行路更为安稳。
+ways.track.intelReplyTraveler,你与炉火旁的旅人比对路标，为明日规划了更安全的小径。
+ways.track.travelerIntelOpt,[踪迹笔记] 比对道路标记与足迹

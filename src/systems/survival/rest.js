@@ -37,6 +37,8 @@
 // (`restGate`: Hard's alone), read by the host's install (env.js).
 import { survivalOf } from './needs.js';
 import { HARD_RULES } from './difficulty.js';
+import { isWayActive, wayRank } from '../ways/waysCore.js';
+import { getWaysState } from '../ways/waysStore.js';
 
 export const REST_KIND = Object.freeze({ Bed: 'bed', Camp: 'camp', Rough: 'rough' });
 /** What each kind costs: the hour's recovery (of DFU's), the resting encounter rolls a minute, the stiff hours after.
@@ -65,10 +67,39 @@ export function restKind({ bed = false, houseOwned = false, ship = false, byFire
   if (byFire) return REST_KIND.Camp;
   return REST_KIND.Rough;
 }
+/** WAYS-W2: Scout's Bivouac — active for sworn Rangers at Rank II+ (removes stiffHours, 0.5x ambushes, 0.25x with Wild-Bond guard, clears noWildSleep in temperate climates). */
+export function scoutsBivouacActive() {
+  return isWayActive('ranger') && wayRank('ranger') >= 2;
+}
+
+/** Whether the player has a living Wild-Bond companion on watch during rest. */
+export function hasWildBondWatch() {
+  const beasts = getWaysState()?.wildBond?.beasts;
+  return Array.isArray(beasts) && beasts.length > 0;
+}
+
 /** A kind's cost under a tier's rules (Hard's when none): a bed and a camp are the same in every tier; anything
- *  else - the rough kind, or a kind this law does not know - is the tier's rough price. */
-export const restCost = (kind, rules = HARD_RULES) =>
-  (kind === REST_KIND.Bed || kind === REST_KIND.Camp ? REST_COST[kind] : (rules ?? HARD_RULES).roughRest);
+ *  else - the rough kind, or a kind this law does not know - is the tier's rough price.
+ *  WAYS-W2: Scout's Bivouac (Ranger Rank II+) removes stiffHours on Rough rest and halves encounter rolls
+ *  (`0.5x`, or `0.25x` with a Wild-Bond companion on watch). */
+export function restCost(kind, rules = HARD_RULES, opts = null) {
+  const base = kind === REST_KIND.Bed || kind === REST_KIND.Camp ? REST_COST[kind] : (rules ?? HARD_RULES).roughRest;
+  const bivouac = opts?.bivouac ?? scoutsBivouacActive();
+  if (!bivouac) return base;
+  const guarded = opts?.wildBondGuard ?? hasWildBondWatch();
+  const encMult = guarded ? 0.25 : 0.5;
+  if (kind === REST_KIND.Rough) {
+    return Object.freeze({
+      ...base,
+      stiffHours: 0,
+      encounters: Math.max(0.25, (base.encounters ?? 1) * encMult),
+    });
+  }
+  return Object.freeze({
+    ...base,
+    encounters: Math.max(0.25, (base.encounters ?? 1) * encMult),
+  });
+}
 
 /**
  * The rested hour, by kind: `tick()` is the host's DFU hour
@@ -139,10 +170,13 @@ export function restBlock({
   houseOwned = false,
   ship = false,
   noWildSleep = false,
+  bivouac = undefined,
 } = {}) {
   if ((tempWord === 'freezing' || tempWord === 'deadly cold') && !byFire && !insideBuilding) return REST_TEXT_SURVIVAL.tooCold;
   if (tempWord === 'scorching') return REST_TEXT_SURVIVAL.tooHot;
-  if (noWildSleep && !insideBuilding && !insideDungeon && !inTown && !byFire && !bed && !houseOwned && !ship) {
+  const hasBivouac = bivouac ?? scoutsBivouacActive();
+  const temperate = tempWord !== 'freezing' && tempWord !== 'deadly cold' && tempWord !== 'scorching';
+  if (noWildSleep && !(hasBivouac && temperate) && !insideBuilding && !insideDungeon && !inTown && !byFire && !bed && !houseOwned && !ship) {
     return REST_TEXT_SURVIVAL.noWildSleep;
   }
   return null;

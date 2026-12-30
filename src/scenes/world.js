@@ -401,6 +401,9 @@ import { createMiniDungeonsHost } from './miniDungeons/miniDungeonHost.js';
 import { createWodDebugRuntime } from './wodDebugHost.js';
 import { createFrontierHost } from './frontierHost.js';
 import { createWaysHost } from './ways/waysHost.js';
+import { waysMasterOn } from '../systems/ways/waysStore.js';
+import { isInsidePeacefulFrontierPost, canExchangeTrailReport, exchangeTrailReport } from '../systems/ways/rangerTracking.js';
+import { setConsoleWaysHost } from '../systems/consoleCommands.js';
 import { tickRoadBlessingFatigue } from '../systems/apotheosis/apotheosisCore.js';
 import { createPortHost, PORT_TEXT, stairRefusal, stairFeetY } from './portHost.js';   // SHIPYARDS: every port town's shipyard and lighthouse, their people, their press and the lamp - and the stair's refusals
 import { createShipyardHost } from './shipyardHost.js';   // SHIPYARDS: the shipmaster's window's host half
@@ -2586,6 +2589,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   let gatherHost = null;
   let frontierHost = null;
   let waysHost = null;
+  const _mergedExtraNodes = [];
   /** PROF2b (bible/06-Systems/Professions-Arc.md 38): THE DAY'S MOTHERLODES on this device (net/motherlodeBook.js) -
    *  today's three as the service said them, warned of in the chat ten minutes ahead (a Motherlode Sense's thirty), the
    *  relay's Watch receipts kept for a strike, and a change of standing handed to the gathering host to stand its pixel
@@ -4684,9 +4688,25 @@ export async function bootWorld(canvas, renderer, params, status) {
           townTalk.say(rumors[Math.floor(Math.random() * rumors.length)], 6);
         },
       },
+      ...(isPostTraveler && waysMasterOn() && canExchangeTrailReport(_musicLoc?.regionIndex ?? _questRegionIndex() ?? 0, Math.floor(playerTicker.ownMinutes))
+        ? [{
+            code: 'Digit4',
+            label: `4. ${t('ways.track.travelerIntelOpt', '[Trail Notes] Compare road signs and tracks')}`,
+            action: () => {
+              const reg = _musicLoc?.regionIndex ?? _questRegionIndex() ?? 0;
+              const res = exchangeTrailReport({
+                regionIndex: reg,
+                nowMinutes: Math.floor(playerTicker.ownMinutes),
+                entity: playerEntity,
+                source: 'frontier_traveler',
+              });
+              if (res?.reply) townTalk.say(res.reply, 6);
+            },
+          }]
+        : []),
       {
-        code: 'Digit4',
-        label: `4. ${t('merchant.wayfaring.optLeave', '[Leave] Farewell, safe travels')}`,
+        code: isPostTraveler && waysMasterOn() && canExchangeTrailReport(_musicLoc?.regionIndex ?? _questRegionIndex() ?? 0, Math.floor(playerTicker.ownMinutes)) ? 'Digit5' : 'Digit4',
+        label: `${isPostTraveler && waysMasterOn() && canExchangeTrailReport(_musicLoc?.regionIndex ?? _questRegionIndex() ?? 0, Math.floor(playerTicker.ownMinutes)) ? '5' : '4'}. ${t('merchant.wayfaring.optLeave', '[Leave] Farewell, safe travels')}`,
         action: () => {},
       },
     ];
@@ -13685,18 +13705,41 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
   });
   waysHost = createWaysHost({
+    renderer: () => renderer,
+    collider: () => (_mode() === 'dungeon' ? modes?.dungeonCollider?.() : collider),
+    mode: () => _mode(),
     playerEntity: () => playerEntity,
     playerPos: () => (walkMode && playerSpawned ? player.pos : cam.pos),
+    playerEye: () => cam.pos,
+    playerFwd: () => [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)],
     isNight: () => bandNight(bandNowMs()),
+    isCrouching: () => Boolean(player?.isCrouching),
+    isInfoMode: () => getInteractionMode() === 'info',
+    foes: () => (_mode() === 'dungeon' ? (modes?.dungeonFoes?.() ?? []) : exteriorFoes.foes),
     bandOk: (x, z) => bandOk(x, z),
     bandNowMs: () => bandNowMs(),
     travelViewBands: () => travelViewBands(),
     tvScenePos: (b, x, z, lift = 2) => tvSceneKept(b, x, z, lift),
+    bandMake: (b) => bandMake(b),
     alertedCampKeys: () => wildCampKeys(),
+    builtPixels: () => built,
+    pixelTranslation: (px, py, out) => state.pixelTranslation(px, py, out),
+    hitEffects: () => hitEffects,
+    isShotMode: () => Boolean(shotMode),
+    inTown: () => Boolean(_inAnyLocationRect(player.feetAt())),
+    witnesses: () => cityGuards?.guards ?? [],
+    onBandStalked: (band, pos) => {
+      if (_bandSpent.has(band.id) || _bandChase.has(band.id)) return false;
+      const mk = bandMake(band);
+      if (!mk || !bandStandStalked(mk, pos)) return false;
+      bandSpend(band.id);
+      return true;
+    },
     say: (msg) => townTalk?.say?.(msg),
     surfacePlayer: () => surfacePlayer(),
     isOnline: () => Boolean(online),
   });
+  setConsoleWaysHost(waysHost);
   frontierHost = createFrontierHost({
     built: () => built,
     pixelTranslation: (px, py, out) => state.pixelTranslation(px, py, out),
@@ -20372,6 +20415,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         // (EntityEffectManager.cs:257-270) - bound since I1, read by nothing.
         if (act === 'RecastSpell') { e.preventDefault(); magic.recastSpell(); return true; }
         if (act === 'AbortSpell') { e.preventDefault(); magic.abortReadySpell(); return true; }
+        if (act === 'CycleArrow') { e.preventDefault(); waysHost?.cycleArrow?.(1); return true; }
         // V5: Rest, the last dead binding above ground. It was routed in
         // the DUNGEON's chain and nowhere else, so KeyR outdoors did
         // nothing at all - and with it comes CanRest's town half: the
@@ -31459,7 +31503,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   const drawPeerBodies = (proj, view, eye, face = null) => { if (peerBodies) peerBodies.draw(canvas, { proj, view, eye, flashOf: peerFlashOf, grow: face ? peerGrow : null, up: face?.up ?? null }); peerWalkers?.drawLanterns(); (_mode() === 'interior' ? familyRoom : _mode() === 'exterior' ? familyStreet : null)?.draw(canvas, { proj, view, eye }); };   // LEGACY7 part four: and the line's own bodies, in the place they stood   // OW-PEERS: under the Overworld the bodies grown and leaned as the traveller's own   // HT-WAIST-BACK: the walkers' lanterns, each on its own tilted basis, beside the bodies - every mode's pass calls this after the player's own body (the exterior here, the dungeon and the interior through host.drawPeerBodies)
   /** INVIS-LOOK: the concealed peers' Morrowind bodies, translucent - blended with no depth write, so every mode's pass
    *  calls this AFTER its opaque world (net/peer/peerBodies.js drawVeiled), with the camera its body pass took. */
-  const drawVeiledPeerBodies = () => { peerBodies?.drawVeiled(); auraHost.draw(); nodeGlintPass.draw(travelView?.active ? null : nodeMarksAt(enchantFeet())); partyPing?.draw(renderer); };   // WB9g: and the auras, after the opaque world as the veiled are; NODE-MARKS: and the nodes' light - NODE-GLINT's glints, the glow a node with no picture
+  const drawVeiledPeerBodies = () => { peerBodies?.drawVeiled(); auraHost.draw(); nodeGlintPass.draw(travelView?.active ? null : nodeMarksAt(enchantFeet())); partyPing?.draw(renderer); waysHost?.drawSenseGlow?.(); };   // WB9g: and the auras, after the opaque world as the veiled are; NODE-MARKS: and the nodes' light - NODE-GLINT's glints, the glow a node with no picture; WAYS W2/W3 shared waySenseGlow
   /** FONT1 (2026-09-16, Mac: "Especially the new online interfaces font use our enhanced font"): THE SOCKET'S OWN
    *  WORD, IN THE SKIN'S FACE. The online lane is the enhanced lane whole (systems/online/onlineLane.js), so this line -
    *  connecting, reconnecting, refused - was the one online surface still drawn in the classic bitmap font while
@@ -35541,6 +35585,19 @@ const _grassEyeScratch = new Float32Array(3);
   /** AUDIT OW5b E1: the encounter pool has room for the band's members, grown by the party it meets - a band it cannot
    *  stand is neither stood nor MET (no journey is stopped for a band that never comes; it tries again). */
   function bandRoom(mk) { return campMembers(mk.mobileTypes).length <= (exteriorFoes.encounterRoom?.() ?? Infinity); }
+  /** WAYS W2: Stalked 1P band spawn at 65-85m unalerted (NEVER forces noticedPlayer, NEVER inside peaceful Frontier v2 post!). */
+  function bandStandStalked(mk, pos) {
+    if (online || !bandRoom(mk) || !pos || !Number.isFinite(pos[0]) || !Number.isFinite(pos[2])) return false;
+    if (isInsidePeacefulFrontierPost(pos, built, (px, py, out) => state.pixelTranslation(px, py, out))) return false;
+    const fx = player.feetAt();
+    const dist = Math.hypot(pos[0] - fx[0], pos[2] - fx[2]);
+    if (dist < 65 || dist > 85) return false;
+    const yaw = Math.atan2(pos[0] - fx[0], pos[2] - fx[2]);
+    const minDistance = Math.max(65, dist - PACK_SPACING), maxDistance = Math.min(85, dist + PACK_SPACING);
+    const stood = _standCampEncounter({ kind: 'band', mobileTypes: mk.mobileTypes, spacing: PACK_SPACING, alertRadius: PACK_ALERT_RADIUS,
+      minDistance, maxDistance, ...bandStandBearing(yaw, cam.yaw, fieldOfView() * 180 / Math.PI, false, largeHudWorldAspect(canvas.clientWidth, canvas.clientHeight), minDistance, PACK_SPACING, Math.hypot(renderer._camPos[0] - fx[0], renderer._camPos[2] - fx[2])) }, fx);
+    return Boolean(stood);
+  }
   /** Contact: the band stands as its foes, on its own bearing from the traveller - or, where the road or a town refuses
    *  that bearing (a chase down a road ends on it), a quarter turn either way, then behind (AUDIT OW3 T7-1). Whether it
    *  stood. */
@@ -37704,6 +37761,7 @@ const _grassEyeScratch = new Float32Array(3);
               // VEIN-NEED (FIELD BUGS 2026-09-29h): E passed on by a node that cannot be worked (AUDIT 29 C1), and no
               // door took it either - the node says what it needs, where the press said nothing at all
               if (!opened && useEdge && gatherHost?.sayNeed()) return;
+              if (!opened && waysHost?.tryReclaimOrExamine?.(cam.pos, useFwd)) return;
               // GRAVE1: an activation that hit NOTHING - no door either -
               // while Info mode is selected and the player stands inside
               // a Graveyard-type location reads as "read the nearest
@@ -39882,9 +39940,19 @@ const _grassEyeScratch = new Float32Array(3);
           party: partyCompass(),   // COMPASS-PARTY: the party's marks - the bodies drawn here, the rest where their poses say
           ships: navalOn() && _mode() === 'exterior' ? naval?.compassShips() ?? null : null, boats: csaRuntime && _mode() === 'exterior' ? boatCompassPoints(csaRuntime.AllBoats, csaBoatUnderMe(), enchantFeet(), state, TERRAIN_SIZE) : null,   // AUDIT NAV1 (the helm): the sea's ships on the compass; BOAT-MARK: my own boats, from anywhere on the street (under the travel view too), the one at my helm left out
           nodes: professionMarks(),   // NODE-MARKS: every profession's nodes near (PROF2: a Prospector's veins within 500 m since MINE-PERKS, PROF0 3.3); PROF7: a Tracker's animals within 100 m
-          extraNodes: _mode() === 'exterior'
-            ? (() => { const f = enchantFeet(); return extraNodeCompassPoints(miniDungeonsHost?.compassMarks?.(f), frontierHost?.compassMarks?.(f)); })()
-            : null,
+          extraNodes: (() => {
+            const f = enchantFeet();
+            const ext = _mode() === 'exterior'
+              ? extraNodeCompassPoints(miniDungeonsHost?.compassMarks?.(f), frontierHost?.compassMarks?.(f))
+              : null;
+            const trk = waysHost?.compassTrackPoints?.(f) ?? null;
+            if (!ext?.length) return trk;
+            if (!trk?.length) return ext;
+            _mergedExtraNodes.length = 0;
+            for (let i = 0; i < ext.length; i++) _mergedExtraNodes.push(ext[i]);
+            for (let i = 0; i < trk.length; i++) _mergedExtraNodes.push(trk[i]);
+            return _mergedExtraNodes;
+          })(),
           largeHud: largeHudOptions({ renderer, fetchBytes, palette }, playerEntity),
           // AUDIT 39: the enhanced HUD's two hand plaques. Both values
           // are already this host's - the rig one argument over, the

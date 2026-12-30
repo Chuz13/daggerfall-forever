@@ -45,6 +45,17 @@ import { coverDistance, coverStep } from '../ai/cover.js';   // TACT1: billboard
 import { blowMult, scaleBlowDamage, playerBody, tellTechniqueLanded } from './technique/techniqueBlow.js';   // TECH1: a technique's shaft - its weight, and never a player's body
 import { takeOwed } from '../systems/playerDoor.js';   // AUDIT MARTIAL L2 F5: the follow-ups a shaft owes a body the relay runs
 import { monsterVolume } from '../systems/monsterVolume.js';   // MONSTER-VOL: a monster's pain cry rides the Audio tab's Monster Volume
+import { isWayActive, wayRank } from '../systems/ways/waysCore.js';
+import {
+  STANDARD_ARROW_TEMPLATE,
+  arrowRecoveryChance,
+  createRangerArrow,
+  rangerArrowHitMods,
+  spawnAetherFlareLight,
+  tryRelightPlayerCampfire,
+} from '../systems/ways/rangerArrows.js';
+import { resolveRangerArrowHitEffects } from '../systems/ways/rangerBow.js';
+import { aoeAllyFriendlyFireEnabled, isAoeAlly } from './friendlyFire.js';
 
 export const ARROW_MODEL_ID = 99800;
 
@@ -76,7 +87,10 @@ const STUCK_ARROW_ICON = Object.freeze({ archive: RANDOM_TREASURE_ARCHIVE, recor
  *  vanishes anyway, WeaponManager.cs:554-559's `isArrowSummoned`), never a gun's spent pellet, and never on a bout's sand
  *  (its healers refund the shot - systems/shotTally.js). */
 export function stickable(m) {
-  return !!m?.fromPlayer && !m.visual && !m.summoned && !orbArchiveFor(m.weapon) && !shotTallyOpen();
+  if (!m?.fromPlayer || m.visual || m.summoned || orbArchiveFor(m.weapon) || shotTallyOpen()) return false;
+  const tpl = Number.isInteger(m.arrowTemplate) ? m.arrowTemplate : ARROW_TEMPLATE;
+  const rec = arrowRecoveryChance(tpl, isWayActive('ranger') ? wayRank('ranger') : 0);
+  return rec.chance > 0;
 }
 
 /** The stuck shafts' piles of `loot`, oldest first - every one the pool still holds, emptied or not. */
@@ -87,10 +101,11 @@ export const liveStuckArrows = (loot) => stuckPilesOf(loot).filter((p) => !p.ina
 
 /** A shaft sticks at `at` (the point it struck), along `dir`: a pile of one Arrow (bowDamageArrow, the one minter) in
  *  `loot`, on `pixelKey` (the world host's - it dies with its pixel). The pool keeps STUCK_ARROWS_MAX; the oldest goes. */
-export function stickArrow(loot, at, dir, { pixelKey = null } = {}) {
+export function stickArrow(loot, at, dir, { pixelKey = null, arrowTemplate = ARROW_TEMPLATE } = {}) {
   if (!loot?.seedPile || !Array.isArray(at)) return null;
   const l = Math.hypot(dir[0], dir[1], dir[2]) || 1;   // a crouch-dipped shaft carries |dir| > 1 (missileReach)
-  const pile = loot.seedPile([bowDamageArrow()], [at[0], at[1] - STUCK_ARROW_LIFT, at[2]], STUCK_ARROW_ICON, null, pixelKey,
+  const stuckItem = arrowTemplate !== ARROW_TEMPLATE ? (createRangerArrow(arrowTemplate, 1) ?? bowDamageArrow()) : bowDamageArrow();
+  const pile = loot.seedPile([stuckItem], [at[0], at[1] - STUCK_ARROW_LIFT, at[2]], STUCK_ARROW_ICON, null, pixelKey,
     { unsaved: true, drawn: false, owner: STUCK_ARROW_OWNER });
   pile.label = STUCK_ARROW_LABEL;
   pile.noStore = STUCK_ARROW_NO_STORE;
@@ -259,7 +274,8 @@ export class ArrowFlight {
   }
 
   update(dt, { playerFeet = null, playerHeight = CAPSULE_HEIGHT, onPlayerHit = null, foeTargets = null, onFoeHit = null,
-    onPlayerArrowHitFoe = null, boxTargets = null, onPlayerArrowHitBox = null } = {}) {
+    onPlayerArrowHitFoe = null, boxTargets = null, onPlayerArrowHitBox = null,
+    checkArrowHitsTrap = null, camps = null, nowMin = 0, addLight = null, removeLight = null, say = null } = {}) {
     let live = 0;
     const c = typeof this._collider === 'function' ? this._collider() : this._collider;
     if (this._loot) pruneStuckArrows(this._loot);   // STUCK-ARROWS: a taken shaft's pile goes
@@ -365,6 +381,17 @@ export class ArrowFlight {
         }
         if (m.dead) continue;
       }
+      // WAYS-W2: check player arrow segment against detonatable field traps (#787/#789, r=0.65m)
+      if (m.fromPlayer && !m.visual && from && typeof checkArrowHitsTrap === 'function') {
+        const hitTrap = checkArrowHitsTrap(from, m.pos, {
+          foes: (foeTargets ?? []).map((t) => t?.ref).filter(Boolean),
+          arrowTemplate: m.arrowTemplate ?? ARROW_TEMPLATE,
+        });
+        if (hitTrap) {
+          m.dead = true;
+          continue;
+        }
+      }
       // SERPENT4 (the players: "also let players on the ship be able to hurt it"): A PLAYER'S SHAFT ON A BOX - the sea
       // serpent's segments (`boxTargets`: `{id, box}`, navalBallistics.js orientedBox's shape - its host's handBoxes): the
       // step's path meets the box grown by the shaft's own collider radius (segmentBoxEntry, the guns' own test), and the
@@ -375,14 +402,36 @@ export class ArrowFlight {
       }
       // The mesh raycast never sees bare TERRAIN (the collider's
       // heightAt fallback floor) - an arrow at or under it has landed.
-      if (c && m.pos[1] <= c.heightAt(m.pos[0], m.pos[2])) { if (from) this._stick(m, groundEntry(from, m.pos, c), m.dir); m.dead = true; }   // STUCK-ARROWS: in the ground where the step crossed it
+      if (c && m.pos[1] <= c.heightAt(m.pos[0], m.pos[2])) {
+        const landAt = from ? groundEntry(from, m.pos, c) : [...m.pos];
+        if (m.fromPlayer && !m.visual) {
+          const tpl = Number.isInteger(m.arrowTemplate) ? m.arrowTemplate : ARROW_TEMPLATE;
+          if (tpl === 773 && camps) tryRelightPlayerCampfire(landAt, camps, { nowMin, say });
+          if (tpl === 775) {
+            spawnAetherFlareLight(landAt, {
+              addLight,
+              removeLight,
+              foes: (foeTargets ?? []).map((t) => t?.ref).filter(Boolean),
+              say,
+            });
+          }
+        }
+        if (from) this._stick(m, landAt, m.dir);
+        m.dead = true;
+      }   // STUCK-ARROWS: in the ground where the step crossed it
     }
     if (!live && this.arrows.length) { for (const m of this.arrows) this._releaseOrb(m); this.arrows.length = 0; }
   }
 
   /** STUCK-ARROWS: a shaft that met the world stays there when it is the player's real arrow and the host has a pool. */
   _stick(m, at, dir) {
-    if (this._loot && stickable(m)) stickArrow(this._loot, at, dir, { pixelKey: this._pixelKeyAt?.() ?? null });
+    if (this._loot && stickable(m)) {
+      const tpl = Number.isInteger(m.arrowTemplate) ? m.arrowTemplate : ARROW_TEMPLATE;
+      const rec = arrowRecoveryChance(tpl, isWayActive('ranger') ? wayRank('ranger') : 0);
+      if (rec.returnTemplate != null) {
+        stickArrow(this._loot, at, dir, { pixelKey: this._pixelKeyAt?.() ?? null, arrowTemplate: rec.returnTemplate });
+      }
+    }
   }
 
   /** STUCK-ARROWS: the 99800 mesh, fetched once the first shaft stands (the host's pipeline caches it). */
@@ -506,6 +555,7 @@ export function playerArrowHitFoe(m, foe, {
   // does (playerWeapon.js resolveHit) - Agility's to-hit term and OFF_HAND_BLOW's share and weight. Read off the gun the
   // shot left, since the strike that fired it is over by the time it lands.
   const off = !!playerWeapon?.isOffHandItem?.(m.weapon);
+  const arrowTpl = Number.isInteger(m.arrowTemplate) ? m.arrowTemplate : STANDARD_ARROW_TEMPLATE;
   const rolled = calculateAttackDamage(playerEntity, foe.entity, {
     weapon: m.weapon ?? null,
     damageMod: swing.damage, toHitMod: swing.toHit + (off ? offHandToHit(liveStat(playerEntity, 'agility')) : 0),
@@ -514,6 +564,9 @@ export function playerArrowHitFoe(m, foe, {
     weaponAnimTime: playerWeapon?.lastDrawMs ?? 0,   // PCO1: the draw's length, for Roleplay Realism's archery
     rolls, onInflictPoison, say,
     unaware: foeUnaware(foe),   // SET2: a shaft at a foe that had not noticed me - Nightfall Strike's "arrows too"
+    arrowTemplate: arrowTpl,
+    cadence: m.cadence ?? null,
+    crouching: Boolean(m.crouching ?? playerEntity?.isCrouching),
   });
   // TECH1 (bible/05-Combat/Weapon-Techniques.md): a technique's shaft (a Volley's, a Piercing Shot's) weighs the formula's
   // number by the technique - never on a player's body (its shaft passes them by in flight; a door that hands one here
@@ -534,23 +587,48 @@ export function playerArrowHitFoe(m, foe, {
     const pain = enemyPainVoice(foe, dmg, rolls);
     if (pain && pain.clip >= 0) audio?.play3d?.(pain.clip, [at[0], at[1] + 0.9, at[2]], monsterVolume(), { maxDistance: 16, pitch: 1 + pain.pitchLift });   // AUDIT 58: EnemySounds.cs:172-175
     dealDamage?.(foe, dmg);
+    // WAYS-W2: Ranger special arrow & cadence hit effects (Pinning Shot, #770 bleed, #772/#774 fatigue drain, #773/#774 AoE)
+    const distM = playerFeet ? Math.hypot(at[0] - playerFeet[0], at[2] - playerFeet[2]) : 0;
+    const hitRes = resolveRangerArrowHitEffects({
+      foe,
+      attacker: playerEntity,
+      damage: dmg,
+      arrowTemplate: arrowTpl,
+      cadence: m.cadence ?? null,
+      distanceM: distM,
+      killed: Boolean(foe.dead || (foe.entity?.health ?? 1) <= 0),
+      say,
+    });
+    const aMods = rangerArrowHitMods(arrowTpl, playerEntity, foe.entity, { weapon: m.weapon });
+    if (aMods.bleed && hitEffects?.bleed) {
+      hitEffects.bleed(bloodAt, { wound: true });
+    }
+    if ((aMods.fireAoe || aMods.frostAoe) && Array.isArray(m._splashFoes)) {
+      const aoe = aMods.fireAoe ?? aMods.frostAoe;
+      const allowAllyFF = aoeAllyFriendlyFireEnabled();
+      for (const other of m._splashFoes) {
+        if (!other || other === foe || other.dead || !other.ai?.feet) continue;
+        if ((isAoeAlly(other) || other.allied === true || (other.hostile === false && other.crimeOnAssault === true)) && !allowAllyFF) continue;
+        const d = Math.hypot(other.ai.feet[0] - at[0], other.ai.feet[2] - at[2]);
+        if (d <= aoe.radiusM) dealDamage?.(other, aoe.damage);
+      }
+    }
+    if (hitRes.interruptK > 0.5) m._interruptK = hitRes.interruptK;
   }
   // :627/:630's unconditional pair, whatever the fork above did - and
   // BEFORE the arrow is added back (BowDamage's own order).
   onAttackFromPlayer?.(foe, dmg);   // AUDIT WORLD6b-iii(e) C2: with what landed - a pool that diverts a zero blow to a puppet's owner sends none when the damage already went
-  // FIELD-GUN14: AND A GUN LEAVES NO SHAFT TO PULL OUT. BowDamage
-  // (DaggerfallMissile.cs:679-687) adds the arrow back to whatever it
-  // struck because an arrow SURVIVES being shot - that is what makes
-  // it recoverable. This law was keyed on the lane rather than on the
-  // round, so every foe the Thunderlock killed dropped Arrows it had
-  // never been shot with. A Dwemer Pellet is spent. Said off the same
-  // leaf the orb is, so the two answers cannot drift apart.
-  // STUCK-ARROWS (bible/05-Combat/Arrow-Supply.md): and a CONJURED shaft is never added (WeaponManager.cs:554-559's
-  // isArrowSummoned - it vanishes), and a real one survives the strike ARROW_LODGE_CHANCE of the time - the roll last, on
-  // the blow's own stream, so every roll above is drawn as it was
-  if (foe.entity?.items && !orbArchiveFor(m.weapon) && !m.summoned && rolls() < ARROW_LODGE_CHANCE) {
-    addItem(foe.entity.items, bowDamageArrow());   // MAC-N1: one minter, not a bare literal with no value
-    if (!foe.entity.bout && foe.rival == null) noteShotRecoverable(ARROW_TEMPLATE);   // ARENA-ARROWS: lodged in a pack that can be looted - not the bout's to pay (a bout fighter's goes with it, and a relay opponent's stand-in is no corpse)
+  // FIELD-GUN14: AND A GUN LEAVES NO SHAFT TO PULL OUT.
+  // WAYS-W2: custom arrow recovery (physical #131/#770/#771 50%->70% at Rank III+, #772 35% returning #131, #773/#774/#775 0%)
+  if (foe.entity?.items && !orbArchiveFor(m.weapon) && !m.summoned) {
+    const rec = arrowRecoveryChance(arrowTpl, isWayActive('ranger') ? wayRank('ranger') : 0);
+    if (rec.chance > 0 && rec.returnTemplate != null && rolls() < rec.chance) {
+      const lodged = rec.returnTemplate === ARROW_TEMPLATE
+        ? bowDamageArrow()
+        : (createRangerArrow(rec.returnTemplate, 1) ?? bowDamageArrow());
+      addItem(foe.entity.items, lodged);
+      if (!foe.entity.bout && foe.rival == null) noteShotRecoverable(rec.returnTemplate);
+    }
   }
   // DISC10-D H1: the shaft is a WeaponDamage like the swing
   // (DaggerfallMissile.cs:680-687 -> WeaponManager.cs:627-635), so its last

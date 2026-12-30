@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Összeolvasztja a Karddalnok fegyelmét az Őrző 
 ways.synergy.resonance.name,Hivatások Összhangja
 ways.synergy.resonance.epithet,Két Út Járója
 ways.synergy.resonance.desc,"Bármely két aktív Út összecseng, +5% gyorsabb tett-haladást és kettős jelzőt adva."
+input.action.cycleArrow,Nyíltípus váltása
+ways.arrow.standard,Nyílvessző
+ways.arrow.broadhead,Vadásznyíl
+ways.arrow.silverBodkin,Ezüst páncéltörő nyíl
+ways.arrow.venomBarbed,Mérgezett szakállas nyíl
+ways.arrow.pitchFire,Szurkos tűznyíl
+ways.arrow.hoarfrost,Zúzmaranyíl
+ways.arrow.aetherFlare,Éterjelző nyíl
+ways.arrow.tag.std,ÁLT
+ways.arrow.tag.brd,VAD
+ways.arrow.tag.slv,EZÜ
+ways.arrow.tag.vnm,MRG
+ways.arrow.tag.fir,TŰZ
+ways.arrow.tag.frs,ZÚZ
+ways.arrow.tag.flr,JEL
+ways.arrow.cycled,Tegez beállítva: {name} ({count}).
+ways.arrow.fallback,Elfogyott a(z) {name}; közönséges nyilakat húzol elő.
+ways.arrow.noneCarried,Nincs másfajta nyíl a zsákodban.
+ways.arrow.campfireRelit,A szurkos tűznyilad újra lángra lobbantja a kihűlt tábortüzet.
+ways.arrow.flareLit,"Az éterjelző fényesen lobog, kíváncsi tekinteteket vonzva."
+ways.fletch.batch5,Tollazás x5
+ways.bow.sweetSpot,Tökéletes feszítés!
+ways.bow.overHoldCancel,"Karod elfárad, az íjhúr meglazul."
+ways.bow.pinningShot,Az ínlövés lelassítja a célpontot: {target}!
+ways.bow.interruptShot,A lövés megbillenti {target} ellenfelet lendítés közben!
+ways.bow.ambushShot,Lesből leadott lövés! ({mult}x)
+ways.trap.ironJaw,Vasállkapocs csapda
+ways.trap.briarCaltrops,Töviskalács
+ways.trap.pitchFirepot,Szurkos tűzfazék
+ways.trap.huntersLure,Vadászcsali
+ways.trap.frostVenomSnare,Fagy-méreghurok
+ways.trap.arming,{name} élesítése...
+ways.trap.tossing,{name} eldobása...
+ways.trap.placed,{name} élesítve.
+ways.trap.reclaimed,{name} felszedve.
+ways.trap.reclaimHint,[E] {name} felszedése
+ways.trap.capReached,Már {cap} csapdád van kint; a legrégebbi ártalmatlanul kiold.
+ways.trap.busy,Most nem állíthatsz csapdát.
+ways.trap.winded,Túl kifulladt vagy a csapdaállításához.
+ways.trap.cancelled,A csapda elhelyezése megszakadt.
+ways.trap.triggered,{name} rácsapódik: {target}!
+ways.trap.detonated,Nyilad felrobbantja: {name}!
+ways.trap.lureActive,A csali illata és csengése közel vonzza az ellenfeleket.
+ways.trap.coopDisabled,A terepcsapdák online játékban nem elérhetők.
+ways.hud.trapsChip,Csapdák
+ways.bushcraft.fieldDress,Zsákmány zsigerelése
+ways.bushcraft.fieldDressDone,Feldolgozva ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Nem maradt semmi hasznosítható.
+ways.bushcraft.bivouacSet,Felderítő bivak felverve — nyugodtan pihentél a vadon dacára.
+ways.bushcraft.bivouacGuarded,Kötött társad őrködik a bivak felett.
+ways.ranger.blaze.name,Ösvény jelölése
+ways.ranger.blaze.automapNote,Ösvényjel
+ways.ranger.blaze.marked,Krétajelet karcolsz a padlóra és bejelölöd a térképen.
+ways.track.wildTrail,Friss nyom
+ways.track.campTrail,Keresgélő nyomok
+ways.track.woundedPrey,Sebzett vad
+ways.track.whisperBlood,Friss bíbor cseppek jelölnek sebzett nyomot előtted.
+ways.track.whisperPaw,Mély mancsnyomok a földben — ragadozók jártak erre nemrég.
+ways.track.whisperClaw,Éles karomnyomok szántják a talajt előtted.
+ways.track.whisperHoof,Nehéz patanyomok keresztezik az ösvényt.
+ways.track.whisperDrag,"Lassú, mély vonszolásnyomok szabdalják a port."
+ways.track.whisperBoot,Friss csizmanyomok vezetnek előre — útonállók vagy felderítők a közelben.
+ways.track.quarryLocked,Zsákmány megjelölve: {name}.
+ways.track.listenHeard,Léptek hallatszanak az ajtó túloldaláról ({count}).
+ways.track.coldDraft,"Gyenge, hűvös huzat suttog a közeli kőből."
+ways.track.intelTopicLabel,Nyomjelentések cseréje
+ways.track.intelQuestion,Milyen híreket hoztak a felderítők és utazók az utakról?
+ways.track.intelHudGranted,Útismeret szerzése helyi nyomjelentésekből (24 óra).
+ways.track.intelAlreadyDone,Ma már cseréltél nyomjegyzeteket ebben a tartományban. Térj vissza napkelte után.
+ways.track.intelReplyHotspot,"Útjeleket és figyelmeztetéseket cserélsz, és friss nyomokról hallasz {place} közelében."
+ways.track.intelReplyTavern,Összeveted a nyomjeleket és szóbeszédeket a törzsvendégekkel a biztonságosabb úthoz ma.
+ways.track.intelReplyTraveler,"Összeveted az útjeleket a tűzhely melletti utazóval, biztonságosabb ösvényeket jelölve holnapra."
+ways.track.travelerIntelOpt,[Nyomjegyzetek] Útjelek és nyomok összehasonlítása

@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Funde la disciplina del Cantor de la Espada con la
 ways.synergy.resonance.name,Resonancia de Vocaciones
 ways.synergy.resonance.epithet,Caminante de Dos Sendas
 ways.synergy.resonance.desc,"Cualquier par de Sendas activas armoniza, otorgando +5 % más progreso de hazañas y un epíteto doble."
+input.action.cycleArrow,Cambiar tipo de flecha
+ways.arrow.standard,Flecha
+ways.arrow.broadhead,Flecha de caza
+ways.arrow.silverBodkin,Flecha perforante de plata
+ways.arrow.venomBarbed,Flecha dentada con veneno
+ways.arrow.pitchFire,Flecha de brea ardiente
+ways.arrow.hoarfrost,Flecha de escarcha
+ways.arrow.aetherFlare,Flecha bengala de éter
+ways.arrow.tag.std,EST
+ways.arrow.tag.brd,CAZ
+ways.arrow.tag.slv,PLT
+ways.arrow.tag.vnm,VNM
+ways.arrow.tag.fir,FGO
+ways.arrow.tag.frs,ESC
+ways.arrow.tag.flr,BNG
+ways.arrow.cycled,Carcaj ajustado a {name} ({count}).
+ways.arrow.fallback,Última {name} gastada; sacando flechas comunes.
+ways.arrow.noneCarried,No llevas otros tipos de flechas en la mochila.
+ways.arrow.campfireRelit,Tu flecha de brea reaviva la hoguera apagada.
+ways.arrow.flareLit,La bengala de éter arde con fuerza y atrae miradas curiosas.
+ways.fletch.batch5,Fabricar x5
+ways.bow.sweetSpot,¡Tensión perfecta!
+ways.bow.overHoldCancel,Tus brazos ceden; la cuerda del arco se afloja.
+ways.bow.pinningShot,¡El disparo a los tendones frena a {target}!
+ways.bow.interruptShot,¡El disparo desestabiliza a {target} en pleno golpe!
+ways.bow.ambushShot,¡Disparo de emboscada! ({mult}x)
+ways.trap.ironJaw,Trampa de fauces de hierro
+ways.trap.briarCaltrops,Abrojos de zarza
+ways.trap.pitchFirepot,Vasija de brea ígnea
+ways.trap.huntersLure,Señuelo de cazador
+ways.trap.frostVenomSnare,Lazo de escarcha y veneno
+ways.trap.arming,Armando {name}...
+ways.trap.tossing,Arrojando {name}...
+ways.trap.placed,{name} armada.
+ways.trap.reclaimed,Recuperaste {name}.
+ways.trap.reclaimHint,[E] Recoger {name}
+ways.trap.capReached,Ya tienes {cap} trampas puestas; la más antigua salta sin daño.
+ways.trap.busy,No puedes colocar una trampa ahora.
+ways.trap.winded,Estás demasiado agotado para colocar una trampa.
+ways.trap.cancelled,Colocación de trampa interrumpida.
+ways.trap.triggered,¡{name} se cierra sobre {target}!
+ways.trap.detonated,¡Tu flecha detona {name}!
+ways.trap.lureActive,El aroma y tintineo del señuelo atraen a enemigos cercanos.
+ways.trap.coopDisabled,Las trampas de campo no están disponibles jugando en línea.
+ways.hud.trapsChip,Trampas
+ways.bushcraft.fieldDress,Desollar pieza
+ways.bushcraft.fieldDressDone,Pieza aprovechada ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,No queda nada aprovechable en la pieza.
+ways.bushcraft.bivouacSet,Vivac de explorador montado — descansaste bien pese a la espesura.
+ways.bushcraft.bivouacGuarded,Tu compañero vinculado vigila el vivac.
+ways.ranger.blaze.name,Marcar senda
+ways.ranger.blaze.automapNote,Marca de senda
+ways.ranger.blaze.marked,Trazas una marca de tiza en el suelo y la anotas en tu mapa.
+ways.track.wildTrail,Rastro fresco
+ways.track.campTrail,Huellas de batida
+ways.track.woundedPrey,Presa herida
+ways.track.whisperBlood,Gotas carmesí recientes señalan un rastro herido adelante.
+ways.track.whisperPaw,Profundas huellas de zarpas en la tierra — depredadores pasaron hace poco.
+ways.track.whisperClaw,Marcas de garras rasgan el suelo adelante.
+ways.track.whisperHoof,Pesadas pisadas de pezuñas cruzan la senda.
+ways.track.whisperDrag,Surcos lentos y profundos de arrastre marcan la tierra.
+ways.track.whisperBoot,Huellas frescas de botas avanzan — bandidos o exploradores cerca.
+ways.track.quarryLocked,Presa marcada: {name}.
+ways.track.listenHeard,Se oyen pasos tras la puerta ({count}).
+ways.track.coldDraft,Una leve corriente fría susurra desde la piedra cercana.
+ways.track.intelTopicLabel,Intercambiar informes de senda
+ways.track.intelQuestion,¿Qué nuevas trajeron los exploradores y viajeros de los caminos?
+ways.track.intelHudGranted,Inteligencia de caminos obtenida de informes locales (24h).
+ways.track.intelAlreadyDone,Ya intercambiaste notas de senda en esta provincia hoy. Vuelve tras el alba.
+ways.track.intelReplyHotspot,Intercambias señales y avisos de los caminos y oyes de rastros recientes cerca de {place}.
+ways.track.intelReplyTavern,"Comparas señales y rumores con los parroquianos, logrando un paso más seguro hoy."
+ways.track.intelReplyTraveler,"Comparas señales de camino con el viajero junto al hogar, trazando sendas más seguras para mañana."
+ways.track.travelerIntelOpt,[Notas de senda] Comparar señales y rastros

@@ -284,6 +284,67 @@ export function canEvadeAmbushWithStealth(stealthSkill, luck = 50, rng = Math.ra
   return res.margin > 0;
 }
 
+/** WAYS W2: Ranger travel-ambush flanking distance bounds (metres) for Turn the Tables (Rank III+). */
+export const RANGER_FLANK_MIN_M = 28;
+export const RANGER_FLANK_MAX_M = 35;
+
+/**
+ * WAYS W2: Evaluates Way of the Ranger options when a travel ambush interrupts a journey.
+ * - Rank I+: *Slip Past* (bypass the ambush unalerted without combat)
+ * - Rank III+: *Turn the Tables* (spawn the ambush camp unalerted 28-35m off-flank + auto Quarry Lock on leader)
+ *
+ * @param {any} playerEntity
+ * @param {{ rangerRank?: number, stealthDetected?: boolean, nowMinutes?: number }} [opts]
+ */
+export function evaluateRangerAmbushOptions(playerEntity, opts = {}) {
+  const rank = Number.isFinite(opts.rangerRank) ? Math.max(0, Math.min(5, opts.rangerRank | 0)) : 0;
+  if (rank <= 0) {
+    return {
+      available: false,
+      canSlipPast: Boolean(opts.stealthDetected),
+      canTurnTables: false,
+      flankDistanceM: 0,
+      autoQuarryLeader: false,
+      rank: 0,
+    };
+  }
+  const canTurnTables = rank >= 3;
+  const flankDistanceM = canTurnTables
+    ? Math.round(RANGER_FLANK_MIN_M + Math.min(1, (rank - 3) * 0.5) * (RANGER_FLANK_MAX_M - RANGER_FLANK_MIN_M))
+    : 0;
+  return {
+    available: true,
+    canSlipPast: true,
+    canTurnTables,
+    flankDistanceM,
+    autoQuarryLeader: canTurnTables,
+    rank,
+    stealthBonus: rank * 4,
+    hasPlayer: Boolean(playerEntity),
+  };
+}
+
+/**
+ * Computes a clean flanking spawn point 28-35m off the player's facing yaw for *Turn the Tables*.
+ * @param {ArrayLike<number>} playerPos
+ * @param {number} facingYaw
+ * @param {{ distM?: number, side?: 1 | -1 }} [opts]
+ * @returns {[number, number, number]}
+ */
+export function computeRangerFlankSpot(playerPos, facingYaw = 0, opts = {}) {
+  const px = Number.isFinite(playerPos?.[0]) ? Number(playerPos[0]) : 0;
+  const py = Number.isFinite(playerPos?.[1]) ? Number(playerPos[1]) : 0;
+  const pz = Number.isFinite(playerPos?.[2]) ? Number(playerPos[2]) : 0;
+  const yaw = Number.isFinite(facingYaw) ? facingYaw : 0;
+  const dist = Math.max(
+    RANGER_FLANK_MIN_M,
+    Math.min(RANGER_FLANK_MAX_M, Number.isFinite(opts.distM) ? Number(opts.distM) : 31),
+  );
+  const side = opts.side === -1 ? -1 : 1;
+  const flankYaw = yaw + side * ((55 * Math.PI) / 180);
+  return [px + Math.sin(flankYaw) * dist, py, pz + Math.cos(flankYaw) * dist];
+}
+
 /**
  * Resolves surrender / ransom consequences when ambushed on the road.
  *

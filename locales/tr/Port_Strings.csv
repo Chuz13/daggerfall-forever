@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Kılıç-Ozanı disiplinini Nöbetçinin ışıkl�
 ways.synergy.resonance.name,Çifte Çağrı Uyumu
 ways.synergy.resonance.epithet,İki Yolun Yolcusu
 ways.synergy.resonance.desc,Herhangi iki aktif Yol uyum sağlayarak +%5 daha hızlı eylem ilerlemesi ve çifte unvan verir.
+input.action.cycleArrow,Ok türünü değiştir
+ways.arrow.standard,Ok
+ways.arrow.broadhead,Avcı Geniş Uçlu Oku
+ways.arrow.silverBodkin,Gümüş Zırh Delici Ok
+ways.arrow.venomBarbed,Zehirli Çengelli Ok
+ways.arrow.pitchFire,Zift Ateş Oku
+ways.arrow.hoarfrost,Kırağı Oku
+ways.arrow.aetherFlare,Eter İşaret Oku
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,AVC
+ways.arrow.tag.slv,GMŞ
+ways.arrow.tag.vnm,ZHR
+ways.arrow.tag.fir,ATE
+ways.arrow.tag.frs,KIR
+ways.arrow.tag.flr,İŞR
+ways.arrow.cycled,Sadak {name} ({count}) olarak ayarlandı.
+ways.arrow.fallback,Son {name} tükendi; sıradan oklara geçildi.
+ways.arrow.noneCarried,Çantanda başka ok türü yok.
+ways.arrow.campfireRelit,Zift ateş okun sönmüş kamp ateşini yeniden tutuşturur.
+ways.arrow.flareLit,Eter işareti parlak yanar ve meraklı gözleri çeker.
+ways.fletch.batch5,Yelekle x5
+ways.bow.sweetSpot,Tam germe!
+ways.bow.overHoldCancel,Kolların yoruluyor; yay kirişi gevşiyor.
+ways.bow.pinningShot,Bacak atışı {target} hedefini yavaşlatır!
+ways.bow.interruptShot,Atış {target} hedefini savurma ortasında sarsar!
+ways.bow.ambushShot,Pusu atışı! ({mult}x)
+ways.trap.ironJaw,Demir Çene Kapanı
+ways.trap.briarCaltrops,Dikenli Ayak Kapanı
+ways.trap.pitchFirepot,Zift Ateş Çömleği
+ways.trap.huntersLure,Avcı Yemi
+ways.trap.frostVenomSnare,Ayaz-Zehir Kapanı
+ways.trap.arming,{name} kuruluyor...
+ways.trap.tossing,{name} fırlatılıyor...
+ways.trap.placed,{name} kuruldu.
+ways.trap.reclaimed,{name} geri alındı.
+ways.trap.reclaimHint,[E] {name} topla
+ways.trap.capReached,Zaten {cap} kapanın kurulu; en eskisi zararsızca boşalır.
+ways.trap.busy,Şu an kapan kurulamaz.
+ways.trap.winded,Kapan kurmak için fazla nefes nefesesin.
+ways.trap.cancelled,Kapan kurma kesintiye uğradı.
+ways.trap.triggered,"{name}, {target} üzerine kapandı!"
+ways.trap.detonated,Okun {name} kapanını patlattı!
+ways.trap.lureActive,Yemin kokusu ve tınısı yakındaki düşmanları çeker.
+ways.trap.coopDisabled,Saha kapanları çevrimiçi oyunda kullanılamaz.
+ways.hud.trapsChip,Kapanlar
+ways.bushcraft.fieldDress,Avı Yüz
+ways.bushcraft.fieldDressDone,{target} işlendi: {loot}.
+ways.bushcraft.fieldDressNothing,Alınabilecek yararlı bir şey kalmadı.
+ways.bushcraft.bivouacSet,İzci konaklaması kuruldu — yaban ortasında rahatça dinlendin.
+ways.bushcraft.bivouacGuarded,Bağlı yoldaşın konaklama yerinde nöbet tutuyor.
+ways.ranger.blaze.name,Yol İşaretle
+ways.ranger.blaze.automapNote,Yol İşareti
+ways.ranger.blaze.marked,Zemine tebeşirle bir iz işareti çizip haritana işlersin.
+ways.track.wildTrail,Taze iz
+ways.track.campTrail,Toplama izleri
+ways.track.woundedPrey,Yaralı av
+ways.track.whisperBlood,Taze kızıl damlalar ileride yaralı bir izi gösteriyor.
+ways.track.whisperPaw,Toprağa işlenmiş derin pati izleri — yırtıcılar az önce geçmiş.
+ways.track.whisperClaw,Keskin pençe izleri ileride toprağı çiziyor.
+ways.track.whisperHoof,Ağır toynak izleri patikayı kesiyor.
+ways.track.whisperDrag,Yavaş ve ağır sürüklenme olukları toprağı yarmış.
+ways.track.whisperBoot,Taze çizme izleri ileri uzanıyor — yakında haydutlar ya da gözcüler var.
+ways.track.quarryLocked,Av işaretlendi: {name}.
+ways.track.listenHeard,Kapının ardında ayak sesleri kıpırdanıyor ({count}).
+ways.track.coldDraft,"Yakındaki taştan hafif, soğuk bir hava akımı fısıldıyor."
+ways.track.intelTopicLabel,İz Raporlarını Paylaş
+ways.track.intelQuestion,Gözcüler ve yolcular yollardan ne haberler getirdi?
+ways.track.intelHudGranted,Yerel iz raporlarından Yol Bilgisi kazanıldı (24sa).
+ways.track.intelAlreadyDone,Bugün bu eyalette iz notlarını zaten paylaştın. Gün doğumundan sonra dön.
+ways.track.intelReplyHotspot,Yol işaretlerini ve uyarılarını paylaşıp {place} yakınındaki taze izleri öğreniyorsun.
+ways.track.intelReplyTavern,Müdavimlerle iz işaretlerini ve söylentileri karşılaştırıp bugün daha güvenli bir yol sağlıyorsun.
+ways.track.intelReplyTraveler,Ocak başındaki yolcuyla yol işaretlerini karşılaştırıp yarın için daha güvenli patikalar çiziyorsun.
+ways.track.travelerIntelOpt,[İz Notları] Yol işaretlerini ve izleri karşılaştır

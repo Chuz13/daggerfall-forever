@@ -1,0 +1,509 @@
+// @ts-check
+// ═══════════════════════════════════════════════════════════════════
+// WAYS OF TAMRIEL — WAVE 2 RANGER TRACKING, EVASION & L10N TESTS
+// ═══════════════════════════════════════════════════════════════════
+
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { _resetForTests as resetPrefs, setPref } from '../../src/systems/uiPrefs.js';
+import { MOBILE_TYPES } from '../../src/characters/mobile/mobileTypes.js';
+import { SURFACE_LIFT } from '../../src/combat/blood/bloodDecals.js';
+import { foeDraw, CONCEAL_MODE } from '../../src/systems/combatVisuals.js';
+import { avoidEncounterChance } from '../../src/systems/travel/travelOptions.js';
+import {
+  evaluateRangerAmbushOptions,
+  computeRangerFlankSpot,
+  getActiveRoadIntelBuff,
+} from '../../src/systems/living/travelDirector.js';
+import {
+  evaluateHoldupTrailSense,
+  resolveHoldupTrailSense,
+  HOLDUP_OUTCOME,
+} from '../../src/systems/living/banditHoldup.js';
+import {
+  resetHotspotState,
+  discoverHotspot,
+  isHotspotDiscovered,
+  getHotspotSaveData,
+} from '../../src/systems/riskHotspots.js';
+import { executeConsoleLine } from '../../src/systems/consoleCommands.js';
+import {
+  resetWaysState,
+  _ensureWaysSaveRegisteredForTests,
+} from '../../src/systems/ways/waysStore.js';
+import {
+  discoverWay,
+  swearWay,
+  setWayRankDirect,
+} from '../../src/systems/ways/waysCore.js';
+import {
+  TRACK_ATLAS_ARCHIVE,
+  TRACK_ATLAS_SIZE,
+  TRACK_ARCHETYPES,
+  hasTrackAtlas,
+  getTrackAtlas,
+  uploadTrackAtlas,
+  trackAtlasCellUv,
+  archetypeForMobileType,
+  _resetTrackAtlasForTests,
+} from '../../src/systems/ways/trackAtlas.js';
+import {
+  setActiveQuarry,
+  getActiveQuarry,
+  clearActiveQuarry,
+  quarryCombatMods,
+  rangerAvoidEncounterBonus,
+  windwardSightMult,
+  shadowStalkSightMult,
+  rangerFoeSightMult,
+  listenAtDoorFoes,
+  detectColdDraftSecrets,
+  WAY_RANGER_BLAZE_TAG,
+  BLAZE_TRAIL_MAX_PER_DUNGEON,
+  ensureRangerInnateAbilities,
+  stripRangerInnateAbilities,
+  recordBlazeAutomapNote,
+  canExchangeTrailReport,
+  exchangeTrailReport,
+  isInsidePeacefulFrontierPost,
+} from '../../src/systems/ways/rangerTracking.js';
+import { createTrackingHost, MIN_TRACK_SLOPE_NY } from '../../src/scenes/ways/trackingHost.js';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+function makePlayer(level = 12) {
+  return {
+    isPlayer: true,
+    level,
+    skills: new Array(35).fill(50),
+    customSkills: {},
+    items: [],
+    spells: [],
+  };
+}
+
+function makeStubRenderer() {
+  const uploads = [];
+  const batches = [];
+  const slotWrites = [];
+  const draws = [];
+  return {
+    _snowRise: 0,
+    _proj: new Float32Array(16),
+    _view: new Float32Array(16),
+    _camPos: [0, 1.7, 0],
+    uploads,
+    batches,
+    slotWrites,
+    draws,
+    uploadTexture(archive, record, color32, opts) {
+      uploads.push({ archive, record, color32, opts });
+      return { archive, record };
+    },
+    createDecalBatch(capacity) {
+      const b = { capacity, id: batches.length + 1 };
+      batches.push(b);
+      return b;
+    },
+    writeDecalSlot(batch, lo, floats) {
+      slotWrites.push({ batch, lo, floats: new Float32Array(floats) });
+    },
+    drawDecals(batch, tex, ranges) {
+      draws.push({ batch, tex, ranges, isPicture: Boolean(this._decalPicture) });
+    },
+    destroyDecalBatch() {},
+    markForeignPass() {},
+  };
+}
+
+beforeEach(() => {
+  resetPrefs();
+  _ensureWaysSaveRegisteredForTests();
+  resetWaysState();
+  clearActiveQuarry();
+  resetHotspotState();
+  _resetTrackAtlasForTests();
+});
+
+// ── 1. Lazy Track Atlas (38394) ──────────────────────────────────────────────
+
+test('W2-TRACK-1: trackAtlas is strictly lazy until first 3D track draw and has all 7 archetypes', () => {
+  assert.equal(TRACK_ATLAS_ARCHIVE, 38394);
+  assert.equal(hasTrackAtlas(), false, 'atlas must NOT generate at module import (+0ms boot)');
+
+  const renderer = makeStubRenderer();
+  const host = createTrackingHost({ renderer: () => renderer });
+  assert.equal(host.drawDecals(), 0);
+  assert.equal(hasTrackAtlas(), false, 'empty drawDecals must NOT generate atlas');
+  assert.equal(renderer.batches.length, 0, 'empty drawDecals must NOT create GPU decal batch');
+
+  const atlas = getTrackAtlas();
+  assert.equal(hasTrackAtlas(), true);
+  assert.equal(atlas.width, TRACK_ATLAS_SIZE);
+  assert.equal(atlas.height, TRACK_ATLAS_SIZE);
+  assert.equal(atlas.colors.length, 512 * 512 * 4);
+  assert.deepEqual(TRACK_ARCHETYPES, ['boot', 'paw', 'claw', 'hoof', 'drag', 'blood_spoor', 'blaze']);
+
+  // Every archetype cell must contain painted non-zero alpha pixels
+  for (const arch of TRACK_ARCHETYPES) {
+    const uv = trackAtlasCellUv(arch);
+    assert.ok(uv.u1 > uv.u0 && uv.v1 > uv.v0);
+    const x0 = Math.floor(uv.u0 * 512);
+    const y0 = Math.floor(uv.v0 * 512);
+    const x1 = Math.floor(uv.u1 * 512);
+    const y1 = Math.floor(uv.v1 * 512);
+    let painted = 0;
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        if (atlas.colors[(y * 512 + x) * 4 + 3] > 0) painted++;
+      }
+    }
+    assert.ok(painted > 100, `archetype ${arch} should have painted pixels`);
+  }
+
+  assert.equal(archetypeForMobileType(MOBILE_TYPES.GrizzlyBear), 'paw');
+  assert.equal(archetypeForMobileType(MOBILE_TYPES.Daedroth), 'claw');
+  assert.equal(archetypeForMobileType(MOBILE_TYPES.Centaur), 'hoof');
+  assert.equal(archetypeForMobileType(MOBILE_TYPES.Zombie), 'drag');
+  assert.equal(archetypeForMobileType(MOBILE_TYPES.Rogue), 'boot');
+
+  const t1 = uploadTrackAtlas(renderer);
+  const t2 = uploadTrackAtlas(renderer);
+  assert.equal(t1, t2);
+  assert.equal(renderer.uploads.length, 1);
+  assert.equal(renderer.uploads[0].archive, 38394);
+  host.dispose();
+});
+
+// ── 2. surfaceHit, Slope Rejection, Snow Lift & Floating-Origin Shift ────────
+
+test('W2-TRACK-2: trackingHost strictly uses collider.surfaceHit (never raycastHit), rejects cliffs, lifts for snow, and shifts on offsetAll', () => {
+  const renderer = makeStubRenderer();
+  renderer._snowRise = 0.08;
+  let surfaceHits = 0;
+  let raycastHits = 0;
+  let currentNormal = [0, 1, 0];
+  let currentKey = null;
+
+  const collider = {
+    surfaceHit(origin, dir, maxDist) {
+      surfaceHits++;
+      assert.deepEqual(dir, [0, -1, 0]);
+      assert.ok(maxDist > 0);
+      return { point: [origin[0], 10, origin[2]], normal: [...currentNormal], key: currentKey };
+    },
+    raycastHit() {
+      raycastHits++;
+      throw new Error('trackingHost MUST NEVER call collider.raycastHit!');
+    },
+    bucketPose(key) {
+      return key === 'moving_ship' ? { moving: true } : null;
+    },
+  };
+
+  const host = createTrackingHost({
+    renderer: () => renderer,
+    collider: () => collider,
+    mode: () => 'exterior',
+  });
+
+  // 1. Flat ground -> accepted
+  const okDecal = host.stampExteriorTrack([5, 11, 8], 0.5, { archetype: 'paw' });
+  assert.ok(okDecal);
+  assert.equal(surfaceHits, 1);
+  assert.equal(raycastHits, 0);
+  assert.equal(host.exteriorCount, 1);
+  assert.equal(host.hasExteriorBatch, false, 'batch stays lazy before drawDecals()');
+
+  // 2. Steep cliff normal[1] < 0.75 -> rejected
+  currentNormal = [0.8, MIN_TRACK_SLOPE_NY - 0.15, 0];
+  assert.equal(host.stampExteriorTrack([6, 11, 8], 0, { archetype: 'boot' }), null);
+  assert.equal(host.exteriorCount, 1);
+
+  // 3. Moving surface (bucketPose) -> rejected
+  currentNormal = [0, 1, 0];
+  currentKey = 'moving_ship';
+  assert.equal(host.stampExteriorTrack([7, 11, 8], 0, { archetype: 'boot' }), null);
+  assert.equal(host.exteriorCount, 1);
+
+  // 4. First draw creates lazy batch, uploads atlas 38394, and lifts Y by SURFACE_LIFT + _snowRise
+  currentKey = null;
+  assert.equal(host.drawDecals(), 1);
+  assert.equal(host.hasExteriorBatch, true);
+  assert.equal(renderer.batches.length, 1);
+  assert.equal(renderer.batches[0].capacity, 96);
+  assert.equal(renderer.draws.length, 1);
+  assert.equal(renderer.draws[0].isPicture, true);
+  const firstWrite = renderer.slotWrites[0].floats;
+  // Vertex 0 Y is at index 1
+  assert.ok(
+    Math.abs(firstWrite[1] - (10 + SURFACE_LIFT + 0.08)) < 1e-4,
+    `expected Y lifted by SURFACE_LIFT + _snowRise (got ${firstWrite[1]})`,
+  );
+
+  // 5. Floating-origin offsetAll shifts all live decals
+  const moved = host.offsetAll([819.2, 0, -819.2]);
+  assert.equal(moved, 1);
+  assert.ok(Math.abs(okDecal.basePos[0] - 824.2) < 1e-4);
+  assert.ok(Math.abs(okDecal.basePos[2] - (8 - 819.2)) < 1e-4);
+  host.dispose();
+});
+
+// ── 3. WIND3 Draw-Order Pin in world.js ──────────────────────────────────────
+
+test('W2-TRACK-3: world.js invokes waysHost.drawDecals() strictly BEFORE renderer.setFlatWind() (WIND3)', () => {
+  const worldSrc = readFileSync(join(ROOT, 'src/scenes/world.js'), 'utf8');
+  const decalIdx = worldSrc.indexOf('waysHost?.drawDecals?.();');
+  const windIdx = worldSrc.indexOf('renderer.setFlatWind(');
+  assert.ok(decalIdx > 0, 'world.js must call waysHost?.drawDecals?.()');
+  assert.ok(windIdx > decalIdx, 'waysHost.drawDecals() MUST run strictly BEFORE setFlatWind()');
+  assert.ok(windIdx - decalIdx < 600, 'drawDecals and setFlatWind should stay in the same exterior draw block');
+});
+
+// ── 4. Quarry Combat Mods & combatVisuals quarryReveal (A5 Classic Safe) ─────
+
+test('W2-TRACK-4: quarryCombatMods & foeDraw quarryReveal honor CONCEAL_MODE.blend and Classic A5 skip', () => {
+  const entity = makePlayer(18);
+  discoverWay('ranger', { silent: true });
+  swearWay('ranger', { entity });
+  setWayRankDirect('ranger', 4, { entity });
+
+  const invisFoe = {
+    id: 'imp_7',
+    entity: {
+      uid: 77,
+      name: 'Shadow Imp',
+      health: 40,
+      activeEffects: [{ kind: 'invisNormal' }],
+    },
+  };
+  // Before Quarry Lock: invisible foe stays hidden even with ECV ON
+  assert.deepEqual(foeDraw(invisFoe, true, 1.0), { kind: 'hidden' });
+
+  // Explicit quarryReveal reveals with CONCEAL_MODE.blend = 1 when ECV ON, still hidden on Classic (!on)
+  const explicitOn = foeDraw(invisFoe, true, 1.0, { quarryReveal: true });
+  assert.equal(explicitOn.kind, 'conceal');
+  assert.equal(explicitOn.visual.mode, CONCEAL_MODE.blend);
+  assert.deepEqual(foeDraw(invisFoe, false, 1.0, { quarryReveal: true }), { kind: 'hidden' });
+
+  // Live active Quarry automatically hooks foeDraw without changing 3-arg call sites
+  setActiveQuarry(invisFoe, { durationMs: 60_000 });
+  const hookedOn = foeDraw(invisFoe, true, 1.5);
+  assert.equal(hookedOn.kind, 'conceal');
+  assert.equal(hookedOn.visual.mode, CONCEAL_MODE.blend);
+  assert.deepEqual(foeDraw(invisFoe, false, 1.5), { kind: 'hidden' });
+
+  const mods = quarryCombatMods(entity, invisFoe, { unaware: true, basePiercePct: 0.30, staminaMode: 'combat' });
+  assert.equal(mods.marked, true);
+  assert.equal(mods.sweetSpotWindowMult, 1.25);
+  assert.equal(mods.overHoldDrainMult, 0.80);
+  assert.equal(mods.toHitBonus, 15);
+  assert.equal(mods.ambushDmgMult, 1.25);
+  assert.ok(Math.abs(mods.armorPiercePct - 0.10) < 1e-6);
+  assert.equal(mods.trapPotencyMult, 1.25);
+});
+
+// ── 5. Aerial Sonar Pulse (W3 Bat Seam) ──────────────────────────────────────
+
+test('W2-TRACK-5: onAerialSonarPulse populates shared sonar marks & Wyrd-Warden synergy auto-locks Quarry', () => {
+  const host = createTrackingHost({
+    playerPos: () => [0, 0, 0],
+    mode: () => 'exterior',
+  });
+  const nearFoe = { id: 'wolf_1', entity: { name: 'Timber Wolf', health: 50 }, ai: { feet: [12, 0, 4] } };
+  const midFoe = { id: 'bear_2', entity: { name: 'Grizzly', health: 90 }, ai: { feet: [42, 0, 0] } };
+
+  // Base 35m pulse catches wolf (12.6m) but not bear (42m)
+  const r1 = host.onAerialSonarPulse([0, 2, 0], 35, { isWyrdWarden: false, foes: [nearFoe, midFoe], nowMs: 1000 });
+  assert.equal(r1.detected, 1);
+  assert.equal(r1.quarryLocked, false);
+
+  // Wyrd-Warden (+35% -> 47.25m) catches both AND auto-locks Quarry on nearest prey
+  const r2 = host.onAerialSonarPulse([0, 2, 0], 35, { isWyrdWarden: true, foes: [nearFoe, midFoe], nowMs: 2000 });
+  assert.equal(r2.detected, 2);
+  assert.equal(r2.quarryLocked, true);
+  assert.equal(getActiveQuarry(2000)?.targetRef, nearFoe);
+
+  const compass = host.compassMarks([0, 0, 0], 2500);
+  assert.ok(compass && compass.some((m) => m.mark === 'way_quarry') && compass.some((m) => m.mark === 'way_sonar'));
+  host.dispose();
+});
+
+// ── 6. Blaze Trail (Cap 12 + automap.js rec.notes + Hotbar Innate) ───────────
+
+test('W2-TRACK-6: Blaze Trail stamps chalk decals (cap 12/dungeon) and writes ascending automap rec.notes', () => {
+  const entity = makePlayer(10);
+  discoverWay('ranger', { silent: true });
+  swearWay('ranger', { entity });
+  assert.equal(ensureRangerInnateAbilities(entity), true);
+  assert.ok(entity.spells.some((s) => s.tag === WAY_RANGER_BLAZE_TAG && s.noSpellPointCost === true));
+
+  const renderer = makeStubRenderer();
+  const collider = {
+    surfaceHit(origin) {
+      return { point: [origin[0], 0, origin[2]], normal: [0, 1, 0], key: null };
+    },
+  };
+  const automapRec = { notes: new Map() };
+  const host = createTrackingHost({
+    renderer: () => renderer,
+    collider: () => collider,
+    mode: () => 'dungeon',
+    automapRec: () => automapRec,
+  });
+
+  // Stamp 15 blazes -> active blaze count caps strictly at 12 (oldest slot recycled)
+  for (let i = 0; i < 15; i++) {
+    const res = host.blazeTrail({ playerPos: [i * 2, 1, 0], fwd: [1, 0, 0], label: `Fork ${i}` });
+    assert.equal(res.ok, true);
+    assert.ok(res.decal);
+    assert.equal(res.note.ok, true);
+  }
+  assert.equal(host.blazeCount, BLAZE_TRAIL_MAX_PER_DUNGEON);
+  assert.equal(host.dungeonCount, BLAZE_TRAIL_MAX_PER_DUNGEON);
+  assert.equal(automapRec.notes.size, 15);
+  assert.deepEqual([...automapRec.notes.keys()], [...Array(15).keys()]);
+
+  // Record note helper clamps to 50 chars
+  const longRes = recordBlazeAutomapNote(automapRec, [1, 2, 3], 'A'.repeat(90));
+  assert.equal(longRes.note.length, 50);
+
+  assert.equal(stripRangerInnateAbilities(entity), true);
+  assert.ok(!entity.spells.some((s) => s.tag === WAY_RANGER_BLAZE_TAG));
+  host.dispose();
+});
+
+// ── 7. Evasion, Windward, Shadow-Stalking, Listen at Doors & Cold-Draft ──────
+
+test('W2-TRACK-7: avoidEncounterChance (+6..+30 cap 95%), travelDirector, banditHoldup, Windward, Shadow-Stalking, Listen & Cold-Draft', () => {
+  // Classic inactive Ranger: exact original formula (50 + 60 - 50 = 60, capped at 75)
+  assert.equal(rangerAvoidEncounterBonus(), 0);
+  assert.equal(avoidEncounterChance(50, 60, 75), 60);
+
+  const entity = makePlayer(15);
+  discoverWay('ranger', { silent: true });
+  swearWay('ranger', { entity });
+  setWayRankDirect('ranger', 5, { entity });
+  assert.equal(rangerAvoidEncounterBonus(), 30);
+  assert.equal(avoidEncounterChance(50, 60, 75), 90);
+  assert.equal(avoidEncounterChance(90, 90, 80), 95, 'Ranger evasion capped strictly at 95%');
+
+  // Travel Director: Slip Past + Turn the Tables (Rank III+ 28-35m flanking)
+  const tdOpts = evaluateRangerAmbushOptions(entity, { rangerRank: 3 });
+  assert.equal(tdOpts.canSlipPast, true);
+  assert.equal(tdOpts.canTurnTables, true);
+  assert.equal(tdOpts.autoQuarryLeader, true);
+  assert.ok(tdOpts.flankDistanceM >= 28 && tdOpts.flankDistanceM <= 35);
+  const flankPos = computeRangerFlankSpot([0, 0, 0], 0, { distM: tdOpts.flankDistanceM });
+  const flankDist = Math.hypot(flankPos[0], flankPos[2]);
+  assert.ok(flankDist >= 27.9 && flankDist <= 35.1);
+
+  // Bandit Holdup: Trail-Sense II+ pre-ring ChoiceWindow
+  assert.equal(evaluateHoldupTrailSense({ playerEntity: entity, rangerRank: 1, rng: () => 0 }).triggered, false);
+  const ts = evaluateHoldupTrailSense({ playerEntity: entity, rangerRank: 3, rng: () => 0.1 });
+  assert.equal(ts.triggered, true);
+  assert.ok(ts.options.some((o) => o.id === 'slip_past') && ts.options.some((o) => o.id === 'flank_ambush'));
+  assert.equal(resolveHoldupTrailSense({ choice: 'slip_past', rangerRank: 3 }).outcome, HOLDUP_OUTCOME.TRAIL_SENSE_EVADED);
+  const tsFlank = resolveHoldupTrailSense({ choice: 'flank_ambush', rangerRank: 3 });
+  assert.equal(tsFlank.outcome, HOLDUP_OUTCOME.TRAIL_SENSE_FLANK);
+  assert.equal(tsFlank.autoQuarryLeader, true);
+
+  // Windward approach (-30% at Rank V when upwind, 1.0 downwind)
+  assert.equal(
+    windwardSightMult({ windV: [0, 0.02], playerPos: [0, 0, 20], foePos: [0, 0, 0], rangerRank: 5 }),
+    0.70,
+  );
+  assert.equal(
+    windwardSightMult({ windV: [0, -0.02], playerPos: [0, 0, 20], foePos: [0, 0, 0], rangerRank: 5 }),
+    1.0,
+  );
+
+  // Shadow-Stalking (-15%..-25% dark unlit crouch, 1.0 if torch lit)
+  assert.equal(shadowStalkSightMult({ crouching: true, torchLit: false, inDungeon: true, ambient: 0.2, rangerRank: 1 }), 0.85);
+  assert.equal(shadowStalkSightMult({ crouching: true, torchLit: false, inDungeon: true, ambient: 0.2, rangerRank: 5 }), 0.75);
+  assert.equal(shadowStalkSightMult({ crouching: true, torchLit: true, inDungeon: true, ambient: 0.2, rangerRank: 5 }), 1.0);
+  assert.ok(rangerFoeSightMult({ windV: [0, 0.02], playerPos: [0, 0, 20], foePos: [0, 0, 0], crouching: true, torchLit: false, ambient: 0.1, rangerRank: 5 }) >= 0.55);
+
+  // Listen at Doors (3m crouch -> 8s _trackPool pips)
+  const behindFoe = { id: 'sk_1', entity: { name: 'Skeleton' }, ai: { feet: [0, 0, 8] } };
+  const listenPips = listenAtDoorFoes({
+    playerPos: [0, 0, 0],
+    doorPos: [0, 0, 2],
+    foes: [behindFoe],
+    crouching: true,
+    rangerRank: 1,
+    nowMs: 5000,
+  });
+  assert.equal(listenPips.length, 1);
+  assert.equal(listenPips[0].mark, 'way_sonar');
+  assert.equal(listenPips[0].expiresAtMs, 13000);
+
+  // Cold-Draft secret sense (6m, Rank II+, isSecretMover)
+  const secretDoor = { key: 'sec:1', kind: 'door', special: true, triggerFlag: 0, state: 'start' };
+  const chains = new Set(['sec:1']);
+  const boxOf = () => ({ min: [2, 0, 2], max: [3, 2, 3] });
+  assert.equal(detectColdDraftSecrets({ eye: [0, 1.5, 0], objects: [secretDoor], chainTargets: chains, boxOf, rangerRank: 1 }).length, 0);
+  const drafts = detectColdDraftSecrets({ eye: [0, 1.5, 0], objects: [secretDoor], chainTargets: chains, boxOf, rangerRank: 2 });
+  assert.equal(drafts.length, 1);
+  assert.equal(drafts[0].objectKey, 'sec:1');
+});
+
+// ── 8. discoverHotspot('track'), Tavern/Traveler Trail Intel & Frontier v2 ───
+
+test('W2-TRACK-8: discoverHotspot(..., "track"), 1/region/day trail report exchange, and Frontier v2 peaceful post safety', () => {
+  const entity = makePlayer(10);
+  discoverWay('ranger', { silent: true });
+  swearWay('ranger', { entity });
+
+  const hs = { id: 'dyn:test_hs_1', name: 'Ashwood Hollow' };
+  assert.equal(canExchangeTrailReport(17, 1440), true);
+  const ex1 = exchangeTrailReport({ regionIndex: 17, nowMinutes: 1440, entity, hotspots: [hs], source: 'tavern' });
+  assert.equal(ex1.ok, true);
+  assert.equal(isHotspotDiscovered('dyn:test_hs_1'), true);
+  assert.equal(getHotspotSaveData().discovered['dyn:test_hs_1'].via, 'track');
+  assert.equal(getActiveRoadIntelBuff(1500).active, true);
+
+  // Same region same day -> blocked
+  assert.equal(canExchangeTrailReport(17, 1500), false);
+  const ex2 = exchangeTrailReport({ regionIndex: 17, nowMinutes: 1500, entity, source: 'frontier_traveler' });
+  assert.equal(ex2.ok, false);
+
+  // Different region or next day -> allowed
+  assert.equal(canExchangeTrailReport(18, 1500), true);
+  assert.equal(canExchangeTrailReport(17, 2880), true);
+
+  // Direct discoverHotspot('track') union
+  assert.equal(discoverHotspot({ id: 'perm:test_hs_2' }, 'track', 2000), true);
+  assert.equal(getHotspotSaveData().discovered['perm:test_hs_2'].via, 'track');
+
+  // Frontier v2 safety: peaceful Roadside Posts protect 48m radius; hostile strongholds do not
+  const built = new Map([
+    ['10,10', { px: 10, py: 10, frontier: [{ kind: 'roadside_post', peaceful: true, hostile: false, scenePos: [100, 0, 100] }] }],
+    ['10,11', { px: 10, py: 11, frontier: [{ kind: 'stronghold', peaceful: false, hostile: true, scenePos: [300, 0, 300] }] }],
+  ]);
+  assert.equal(isInsidePeacefulFrontierPost([110, 0, 110], built), true, 'inside peaceful Roadside Post must be protected');
+  assert.equal(isInsidePeacefulFrontierPost([305, 0, 305], built), false, 'hostile stronghold is not a peaceful post');
+  assert.equal(isInsidePeacefulFrontierPost([0, 0, 0], built), false);
+});
+
+// ── 9. Console QA Subcommands ────────────────────────────────────────────────
+
+test('W2-TRACK-9: ways console command supports arrow, trap, track, quarry, blaze, bivouac subcommands', () => {
+  setPref('dffWays', true);
+  const rArrow = executeConsoleLine('ways arrow all 10');
+  assert.match(rArrow, /Ranger arrow stack/i);
+  const rTrap = executeConsoleLine('ways trap all 2');
+  assert.match(rTrap, /Iron Jaw Trap/i);
+  const rTrack = executeConsoleLine('ways track status');
+  assert.match(rTrack, /Tracking:/i);
+  const rQuarry = executeConsoleLine('ways quarry status');
+  assert.match(rQuarry, /Active Quarry:/i);
+  const rBlaze = executeConsoleLine('ways blaze');
+  assert.match(rBlaze, /Blaze Trail/i);
+  const rBiv = executeConsoleLine('ways bivouac');
+  assert.match(rBiv, /Ranger Bivouac:/i);
+});

@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Зливає мистецтво Співця Ме�
 ways.synergy.resonance.name,Резонанс Покликань
 ways.synergy.resonance.epithet,"Той, Хто Йде Двома Шляхами"
 ways.synergy.resonance.desc,"Будь-які два активні Шляхи входять у співзвучність, даючи +5% до зростання діянь і подвійний титул."
+input.action.cycleArrow,Змінити тип стріл
+ways.arrow.standard,Стріла
+ways.arrow.broadhead,Мисливська стріла
+ways.arrow.silverBodkin,Срібна бронебійна стріла
+ways.arrow.venomBarbed,Отруйна зазубрена стріла
+ways.arrow.pitchFire,Смоляно-вогняна стріла
+ways.arrow.hoarfrost,Паморозева стріла
+ways.arrow.aetherFlare,Етерно-сигнальна стріла
+ways.arrow.tag.std,ЗВЧ
+ways.arrow.tag.brd,МИС
+ways.arrow.tag.slv,СРБ
+ways.arrow.tag.vnm,ОТР
+ways.arrow.tag.fir,ВГН
+ways.arrow.tag.frs,ПМР
+ways.arrow.tag.flr,СГН
+ways.arrow.cycled,Сагайдак перемкнено на: {name} ({count}).
+ways.arrow.fallback,Останні «{name}» скінчилися; берете звичайні стріли.
+ways.arrow.noneCarried,У наплічнику немає інших типів стріл.
+ways.arrow.campfireRelit,Смоляно-вогняна стріла знову розпалює згасле багаття.
+ways.arrow.flareLit,"Етерний спалах яскраво палає, привертаючи цікаві погляди."
+ways.fletch.batch5,Зробити ×5
+ways.bow.sweetSpot,Влучний натяг!
+ways.bow.overHoldCancel,Руки слабшають; тятива послаблюється.
+ways.bow.pinningShot,Підрізний постріл сповільнює ціль ({target})!
+ways.bow.interruptShot,Постріл збиває замах цілі ({target})!
+ways.bow.ambushShot,Засідний постріл! ({mult}×)
+ways.trap.ironJaw,Залізний капкан
+ways.trap.briarCaltrops,Тернові часники
+ways.trap.pitchFirepot,Смоляний вогняний горщик
+ways.trap.huntersLure,Мисливська принада
+ways.trap.frostVenomSnare,Морозно-спорова петля
+ways.trap.arming,Встановлення: {name}...
+ways.trap.tossing,Кидок: {name}...
+ways.trap.placed,Встановлено: {name}.
+ways.trap.reclaimed,Підібрано: {name}.
+ways.trap.reclaimHint,[E] Забрати: {name}
+ways.trap.capReached,Уже встановлено {cap} пасток; найстаріша спрацьовує вхолосту.
+ways.trap.busy,Зараз неможливо встановити пастку.
+ways.trap.winded,"Надто бракує дихання, щоб поставити пастку."
+ways.trap.cancelled,Встановлення пастки перервано.
+ways.trap.triggered,{name} спрацьовує на цілі ({target})!
+ways.trap.detonated,Ваша стріла підриває {name}!
+ways.trap.lureActive,Запах і дзвін принади приманюють ворогів поблизу.
+ways.trap.coopDisabled,Польові пастки недоступні під час гри онлайн.
+ways.hud.trapsChip,Пастки
+ways.bushcraft.fieldDress,Обілувати здобич
+ways.bushcraft.fieldDressDone,Оброблено ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Не лишилося нічого придатного для обробки.
+ways.bushcraft.bivouacSet,Бівуак слідопита розбито — спокійний відпочинок попри глушину.
+ways.bushcraft.bivouacGuarded,Ваш приручений супутник вартує бівуак.
+ways.ranger.blaze.name,Зарубка на шляху
+ways.ranger.blaze.automapNote,Зарубка шляху
+ways.ranger.blaze.marked,Ви ставите крейдяну зарубку на підлозі й позначаєте її на мапі.
+ways.track.wildTrail,Свіжий слід
+ways.track.campTrail,Сліди вилазки
+ways.track.woundedPrey,Поранена здобич
+ways.track.whisperBlood,Свіжі багряні краплі ведуть слідом пораненої здобичі попереду.
+ways.track.whisperPaw,Глибокі відбитки лап у землі — нещодавно пройшли хижаки.
+ways.track.whisperClaw,Різкі сліди кігтів мережать землю попереду.
+ways.track.whisperHoof,Важкі сліди копит перетинають стежку.
+ways.track.whisperDrag,Повільні глибокі борозни волочіння тягнуться по пилу.
+ways.track.whisperBoot,Свіжі сліди чобіт ведуть уперед — поблизу розбійники або розвідники.
+ways.track.quarryLocked,Здобич позначено: {name}.
+ways.track.listenHeard,За дверима чутно кроки ({count}).
+ways.track.coldDraft,Легкий холодний протяг шепоче від каменя поруч.
+ways.track.intelTopicLabel,Обмінятися зведеннями про сліди
+ways.track.intelQuestion,Які вісті принесли слідопити й мандрівники з доріг?
+ways.track.intelHudGranted,Отримано дорожні відомості від місцевих слідопитів (24г).
+ways.track.intelAlreadyDone,Сьогодні ви вже обмінювалися нотатками про сліди в цій провінції. Поверніться після світанку.
+ways.track.intelReplyHotspot,Ви обмінюєтеся знаками та застереженнями з доріг і дізнаєтеся про свіжі сліди біля {place}.
+ways.track.intelReplyTavern,"Ви звіряєте прикмети й чутки із завсідниками, забезпечивши безпечніший шлях сьогодні."
+ways.track.intelReplyTraveler,"Ви звіряєте дорожні прикмети з мандрівником біля вогнища, намічаючи безпечніші стежки на завтра."
+ways.track.travelerIntelOpt,[Нотатки про сліди] Звірити дорожні прикмети та сліди

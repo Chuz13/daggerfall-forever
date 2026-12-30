@@ -174,10 +174,10 @@ export function exhaustStaggerSeconds(weight, castMode = 'standard') {
  * `round` a spell's later round; `peer` a blow relayed from another client. Anything else (a fall, a poison's tick)
  * weighs nothing.
  */
-export function blowK({ kind = 'melee', weapon = null, claws = false, round = false, peer = false } = {}) {
+export function blowK({ kind = 'melee', weapon = null, claws = false, round = false, peer = false, arrowKOverride = null } = {}) {
   if (kind === 'spell') return round ? 0 : TELL.K_SPELL;
   if (peer) return TELL.K_PEER;
-  if (kind === 'arrow') return TELL.K_ARROW;
+  if (kind === 'arrow') return Number.isFinite(arrowKOverride) && arrowKOverride > 0 ? arrowKOverride : TELL.K_ARROW;
   if (kind !== 'melee') return 0;
   if (!weapon) return claws ? TELL.K_CLAWS : TELL.K_HANDS;
   const skill = Number.isInteger(weapon.templateIndex) ? weaponSkillUsed(weapon.templateIndex) : null;

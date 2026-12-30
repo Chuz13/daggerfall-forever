@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Melebur disiplin Penyanyi Pedang dengan jaga berca
 ways.synergy.resonance.name,Resonansi Dua Panggilan
 ways.synergy.resonance.epithet,Pejalan Dua Jalan
 ways.synergy.resonance.desc,"Dua Jalan aktif mana pun berpadu selaras, memberi +5% kemajuan amal lebih cepat dan gelar ganda."
+input.action.cycleArrow,Ganti jenis panah
+ways.arrow.standard,Panah
+ways.arrow.broadhead,Panah Berujung Lebar
+ways.arrow.silverBodkin,Panah Perak Penembus
+ways.arrow.venomBarbed,Panah Berduri Bisa
+ways.arrow.pitchFire,Panah Api Ter
+ways.arrow.hoarfrost,Panah Embun Beku
+ways.arrow.aetherFlare,Panah Suar Eter
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,LBR
+ways.arrow.tag.slv,PRK
+ways.arrow.tag.vnm,BSA
+ways.arrow.tag.fir,API
+ways.arrow.tag.frs,BKU
+ways.arrow.tag.flr,SUR
+ways.arrow.cycled,Tabung panah disetel ke {name} ({count}).
+ways.arrow.fallback,{name} terakhir habis; menarik panah biasa.
+ways.arrow.noneCarried,Tidak ada jenis panah lain di tasmu.
+ways.arrow.campfireRelit,Panah api termu menyalakan kembali api unggun yang padam.
+ways.arrow.flareLit,"Suar eter menyala terang, menarik perhatian sekitar."
+ways.fletch.batch5,Buat x5
+ways.bow.sweetSpot,Tarikan tepat!
+ways.bow.overHoldCancel,Lenganmu melemah; tali busur mengendur.
+ways.bow.pinningShot,Tembakan pelumpuh memperlambat {target}!
+ways.bow.interruptShot,Tembakan menggoyahkan {target} di tengah ayunan!
+ways.bow.ambushShot,Tembakan penyergapan! ({mult}x)
+ways.trap.ironJaw,Perangkap Rahang Besi
+ways.trap.briarCaltrops,Ranjau Duri
+ways.trap.pitchFirepot,Periuk Api Ter
+ways.trap.huntersLure,Pikat Pemburu
+ways.trap.frostVenomSnare,Jerat Beku-Bisa
+ways.trap.arming,Memasang {name}...
+ways.trap.tossing,Melempar {name}...
+ways.trap.placed,{name} terpasang.
+ways.trap.reclaimed,{name} diambil kembali.
+ways.trap.reclaimHint,[E] Ambil kembali {name}
+ways.trap.capReached,Kamu sudah memasang {cap} perangkap; yang tertua terlepas tanpa bahaya.
+ways.trap.busy,Tidak bisa memasang perangkap sekarang.
+ways.trap.winded,Terlalu kehabisan napas untuk memasang perangkap.
+ways.trap.cancelled,Pemasangan perangkap terganggu.
+ways.trap.triggered,{name} menjebak {target}!
+ways.trap.detonated,Panahmu meledakkan {name}!
+ways.trap.lureActive,Aroma dan denting pikat menarik musuh di sekitar.
+ways.trap.coopDisabled,Perangkap lapangan tidak tersedia saat bermain daring.
+ways.hud.trapsChip,Perangkap
+ways.bushcraft.fieldDress,Kuliti Buruan
+ways.bushcraft.fieldDressDone,Menguliti {target}: {loot}.
+ways.bushcraft.fieldDressNothing,Tidak ada lagi bagian berguna yang tersisa.
+ways.bushcraft.bivouacSet,Bivak pengintai didirikan — beristirahat nyenyak meski di alam liar.
+ways.bushcraft.bivouacGuarded,Rekan terikatmu berjaga di sekitar bivak.
+ways.ranger.blaze.name,Tandai Jejak
+ways.ranger.blaze.automapNote,Tanda Jejak
+ways.ranger.blaze.marked,Kamu menggores tanda kapur di lantai dan menandainya di petamu.
+ways.track.wildTrail,Jejak baru
+ways.track.campTrail,Jejak perburuan
+ways.track.woundedPrey,Buruan terluka
+ways.track.whisperBlood,Tetesan merah segar menandai jejak buruan terluka di depan.
+ways.track.whisperPaw,Jejak cakar dalam di tanah—pemangsa lewat belum lama ini.
+ways.track.whisperClaw,Goresan cakar tajam membekas di tanah di depan.
+ways.track.whisperHoof,Jejak kuku berat melintasi jalan setapak.
+ways.track.whisperDrag,Alur seretan lambat dan dalam menggores tanah.
+ways.track.whisperBoot,Jejak sepatu bot baru mengarah ke depan—penyamun atau pengintai di dekat sini.
+ways.track.quarryLocked,Buruan ditandai: {name}.
+ways.track.listenHeard,Langkah kaki terdengar di balik pintu ({count}).
+ways.track.coldDraft,Hembusan angin dingin samar berbisik dari batu di dekatmu.
+ways.track.intelTopicLabel,Tukar Laporan Jejak
+ways.track.intelQuestion,Kabar apa yang dibawa para pengintai dan pelancong dari jalanan?
+ways.track.intelHudGranted,Informasi Jalan diperoleh dari laporan jejak setempat (24j).
+ways.track.intelAlreadyDone,Kamu sudah bertukar catatan jejak di provinsi ini hari ini. Kembalilah setelah fajar.
+ways.track.intelReplyHotspot,"Kamu bertukar tanda jalan dan peringatan, serta mendengar jejak baru di dekat {place}."
+ways.track.intelReplyTavern,Kamu membandingkan tanda jejak dan desas-desus dengan pengunjung demi perjalanan lebih aman hari ini.
+ways.track.intelReplyTraveler,Kamu membandingkan tanda jalan dengan pelancong di dekat perapian untuk jalur yang lebih aman besok.
+ways.track.travelerIntelOpt,[Catatan Jejak] Bandingkan tanda jalan dan jejak

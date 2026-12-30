@@ -154,3 +154,22 @@ test('COH-WAYS-6: waysHost.onSceneReset clears transient runtime state without w
   assert.equal(wayRank('ranger'), 3);
   host.dispose();
 });
+
+test('COH-WAYS-W2-1: trackingHost strictly uses collider.surfaceHit (never raycastHit) and world.js draws decals BEFORE setFlatWind (WIND3)', () => {
+  const thSrc = readFileSync(join(ROOT, 'src/scenes/ways/trackingHost.js'), 'utf8');
+  assert.match(thSrc, /collider\.surfaceHit\(/, 'trackingHost must use collider.surfaceHit');
+  assert.doesNotMatch(thSrc, /collider\.raycastHit\(/, 'trackingHost must NEVER call collider.raycastHit');
+  const worldSrc = readFileSync(join(ROOT, 'src/scenes/world.js'), 'utf8');
+  const decalPos = worldSrc.indexOf('waysHost?.drawDecals?.();');
+  const windPos = worldSrc.indexOf('renderer.setFlatWind(');
+  assert.ok(decalPos > 0 && windPos > decalPos, 'WIND3: waysHost.drawDecals must stay strictly before setFlatWind');
+});
+
+test('COH-WAYS-W2-2: bandStandStalked in world.js enforces Frontier v2 peaceful roadside post exclusion and never forces noticedPlayer', () => {
+  const worldSrc = readFileSync(join(ROOT, 'src/scenes/world.js'), 'utf8');
+  const fnStart = worldSrc.indexOf('function bandStandStalked(');
+  assert.ok(fnStart > 0, 'world.js must define bandStandStalked');
+  const fnBody = worldSrc.slice(fnStart, fnStart + 900);
+  assert.match(fnBody, /isInsidePeacefulFrontierPost/, 'bandStandStalked must refuse peaceful Frontier posts');
+  assert.doesNotMatch(fnBody, /noticedPlayer/, 'bandStandStalked must spawn unalerted without forcing noticedPlayer');
+});

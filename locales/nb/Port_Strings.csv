@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Forener Sverdsangerens kunst med Vokterens lysende
 ways.synergy.resonance.name,Dobbeltkallets Klang
 ways.synergy.resonance.epithet,Vandrer på To Veier
 ways.synergy.resonance.desc,"Enhver kombinasjon av to aktive Veier harmonerer, gir +5 % raskere dåder og et dobbelt tilnavn."
+input.action.cycleArrow,Bytt piltype
+ways.arrow.standard,Pil
+ways.arrow.broadhead,Bredbladet pil
+ways.arrow.silverBodkin,Sølv-bodkinpil
+ways.arrow.venomBarbed,Gift-mothakepil
+ways.arrow.pitchFire,Bek-ildpil
+ways.arrow.hoarfrost,Rimfrostpil
+ways.arrow.aetherFlare,Eter-blusspil
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,BRD
+ways.arrow.tag.slv,SLV
+ways.arrow.tag.vnm,GFT
+ways.arrow.tag.fir,ILD
+ways.arrow.tag.frs,FRS
+ways.arrow.tag.flr,BLS
+ways.arrow.cycled,Kogger satt til {name} ({count}).
+ways.arrow.fallback,Siste {name} brukt; trekker vanlige piler.
+ways.arrow.noneCarried,Ingen andre piltyper i sekken din.
+ways.arrow.campfireRelit,Bek-ildpilen din tenner det kalde leirbålet igjen.
+ways.arrow.flareLit,Eterblusset brenner klart og trekker nysgjerrige blikk.
+ways.fletch.batch5,Lag x5
+ways.bow.sweetSpot,Rent trekk!
+ways.bow.overHoldCancel,Armene dine svikter; buestrengen slakker.
+ways.bow.pinningShot,Haseskudd bremser {target}!
+ways.bow.interruptShot,Skuddet får {target} til å vakle midt i slaget!
+ways.bow.ambushShot,Bakholdsskudd! ({mult}x)
+ways.trap.ironJaw,Jernkjevefelle
+ways.trap.briarCaltrops,Torne-fotangler
+ways.trap.pitchFirepot,Bek-ildkrukke
+ways.trap.huntersLure,Jegerens lokkemiddel
+ways.trap.frostVenomSnare,Frost-giftsnare
+ways.trap.arming,Setter opp {name}...
+ways.trap.tossing,Kaster {name}...
+ways.trap.placed,{name} klargjort.
+ways.trap.reclaimed,Hentet tilbake {name}.
+ways.trap.reclaimHint,[E] Hent {name}
+ways.trap.capReached,Du har allerede {cap} feller satt; den eldste smeller harmløst.
+ways.trap.busy,Kan ikke sette en felle akkurat nå.
+ways.trap.winded,For andpusten til å sette en felle.
+ways.trap.cancelled,Felleoppsett avbrutt.
+ways.trap.triggered,{name} smeller over {target}!
+ways.trap.detonated,Pilen din detonerer {name}!
+ways.trap.lureActive,Duften og klangen fra lokkemiddelet trekker nære fiender til.
+ways.trap.coopDisabled,Feltfeller er utilgjengelige mens du spiller på nett.
+ways.hud.trapsChip,Feller
+ways.bushcraft.fieldDress,Slakt vilt
+ways.bushcraft.fieldDressDone,Slaktet {target}: {loot}.
+ways.bushcraft.fieldDressNothing,Ingenting brukbart igjen å ta vare på.
+ways.bushcraft.bivouacSet,Speiderbivuakk satt opp — hvilte godt tross villmarken.
+ways.bushcraft.bivouacGuarded,Din bundne følgesvenn holder vakt ved bivuakken.
+ways.ranger.blaze.name,Merk sti
+ways.ranger.blaze.automapNote,Stimerke
+ways.ranger.blaze.marked,Du risser et krittmerke på gulvet og merker kartet ditt.
+ways.track.wildTrail,Ferskt spor
+ways.track.campTrail,Sankespor
+ways.track.woundedPrey,Såret bytte
+ways.track.whisperBlood,Ferske røde dråper merker et såret spor fremover.
+ways.track.whisperPaw,Dype potespor trykker ned i jorden — rovdyr passerte nylig.
+ways.track.whisperClaw,Kvasse klomerker furer bakken foran.
+ways.track.whisperHoof,Tunge hovspor krysser stien.
+ways.track.whisperDrag,"Treg, tung slepefure arrer jorden."
+ways.track.whisperBoot,Ferske støvelspor leder videre — banditter eller speidere i nærheten.
+ways.track.quarryLocked,Bytte merket: {name}.
+ways.track.listenHeard,Fottrinn rører seg bak døren ({count}).
+ways.track.coldDraft,"Et svakt, kaldt trekk hvisker fra steinen i nærheten."
+ways.track.intelTopicLabel,Utveksle stirapporter
+ways.track.intelQuestion,Hvilke nyheter har speidere og reisende brakt fra veiene?
+ways.track.intelHudGranted,Veikunnskap oppnådd fra lokale sporrapporter (24t).
+ways.track.intelAlreadyDone,Du har allerede sammenlignet spornotater i denne provinsen i dag. Kom tilbake etter soloppgang.
+ways.track.intelReplyHotspot,Du utveksler spormerker og advarsler for veiene og hører om ferske spor nær {place}.
+ways.track.intelReplyTavern,Du sammenligner veitegn og rykter med stamgjestene og sikrer tryggere ferd i dag.
+ways.track.intelReplyTraveler,Du sammenligner veitegn med den reisende ved gruen og kartlegger tryggere stier til i morgen.
+ways.track.travelerIntelOpt,[Spornotater] Sammenlign veitegn og spor

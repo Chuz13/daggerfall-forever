@@ -346,13 +346,14 @@ export function isHotspotDiscovered(id) {
 /**
  * Marks a hotspot discovered. Returns `true` if newly discovered.
  * @param {ActiveHotspot | { id: string }} hs
- * @param {string} via - `'enter' | 'tavern' | 'board' | 'roadIntel' | 'console'`
+ * @param {'enter' | 'tavern' | 'board' | 'roadIntel' | 'track' | 'console' | string} [via='enter']
  * @param {number} [nowMinutes=0]
  */
 export function discoverHotspot(hs, via = 'enter', nowMinutes = 0) {
   if (!hs?.id) return false;
   if (_state.discovered[hs.id]) return false;
-  _state.discovered[hs.id] = { at: Math.floor(Number(nowMinutes) || 0), via };
+  const safeVia = typeof via === 'string' && via.length > 0 ? via : 'enter';
+  _state.discovered[hs.id] = { at: Math.floor(Number(nowMinutes) || 0), via: safeVia };
   return true;
 }
 

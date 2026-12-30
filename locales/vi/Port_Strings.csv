@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Dung hợp kỷ luật Kiếm Ca với phiên canh
 ways.synergy.resonance.name,Cộng Hưởng Song Đạo
 ways.synergy.resonance.epithet,Người Bước Hai Đạo
 ways.synergy.resonance.desc,"Bất kỳ hai Đạo Lộ kích hoạt nào cũng cộng hưởng, tăng +5% tốc độ công trạng và mở danh hiệu đôi."
+input.action.cycleArrow,Đổi loại mũi tên
+ways.arrow.standard,Mũi tên
+ways.arrow.broadhead,Mũi tên săn bản rộng
+ways.arrow.silverBodkin,Mũi tên xuyên giáp bạc
+ways.arrow.venomBarbed,Mũi tên ngạnh độc
+ways.arrow.pitchFire,Mũi tên lửa nhựa thông
+ways.arrow.hoarfrost,Mũi tên sương giá
+ways.arrow.aetherFlare,Mũi tên pháo sáng Aether
+ways.arrow.tag.std,THG
+ways.arrow.tag.brd,SĂN
+ways.arrow.tag.slv,BẠC
+ways.arrow.tag.vnm,ĐỘC
+ways.arrow.tag.fir,LỬA
+ways.arrow.tag.frs,GIÁ
+ways.arrow.tag.flr,SÁG
+ways.arrow.cycled,Ống tên đã chuyển sang {name} ({count}).
+ways.arrow.fallback,Đã hết {name}; rút mũi tên thường.
+ways.arrow.noneCarried,Không còn loại mũi tên nào khác trong hành trang.
+ways.arrow.campfireRelit,Mũi tên lửa nhựa thông nhóm lại đống lửa trại đã tắt.
+ways.arrow.flareLit,"Pháo sáng Aether cháy rực, thu hút những ánh mắt tò mò."
+ways.fletch.batch5,Vót tên x5
+ways.bow.sweetSpot,Kéo cung chuẩn xác!
+ways.bow.overHoldCancel,Cánh tay mỏi nhừ; dây cung chùng xuống.
+ways.bow.pinningShot,Phát bắn cắt gân làm chậm {target}!
+ways.bow.interruptShot,Mũi tên khiến {target} loạng choạng giữa đòn đánh!
+ways.bow.ambushShot,Phát bắn phục kích! ({mult}x)
+ways.trap.ironJaw,Bẫy hàm sắt
+ways.trap.briarCaltrops,Chông gai bụi
+ways.trap.pitchFirepot,Bình lửa nhựa thông
+ways.trap.huntersLure,Mồi nhử thợ săn
+ways.trap.frostVenomSnare,Bẫy thòng lọng băng độc
+ways.trap.arming,Đang đặt {name}...
+ways.trap.tossing,Đang ném {name}...
+ways.trap.placed,Đã kích hoạt {name}.
+ways.trap.reclaimed,Đã thu hồi {name}.
+ways.trap.reclaimHint,[E] Thu hồi {name}
+ways.trap.capReached,Bạn đã đặt {cap} bẫy; cái cũ nhất tự bật vô hại.
+ways.trap.busy,Không thể đặt bẫy lúc này.
+ways.trap.winded,Quá hụt hơi để đặt bẫy.
+ways.trap.cancelled,Việc đặt bẫy bị gián đoạn.
+ways.trap.triggered,{name} sập trúng {target}!
+ways.trap.detonated,Mũi tên của bạn kích nổ {name}!
+ways.trap.lureActive,Mùi hương và tiếng chuông của mồi nhử thu hút kẻ địch quanh đây.
+ways.trap.coopDisabled,Bẫy dã chiến không khả dụng khi chơi trực tuyến.
+ways.hud.trapsChip,Bẫy
+ways.bushcraft.fieldDress,Sơ chế con mồi
+ways.bushcraft.fieldDressDone,Đã sơ chế {target}: {loot}.
+ways.bushcraft.fieldDressNothing,Không còn gì hữu ích để thu hoạch.
+ways.bushcraft.bivouacSet,Đã dựng lán trinh sát — nghỉ ngơi yên giấc giữa chốn hoang dã.
+ways.bushcraft.bivouacGuarded,Bạn đồng hành gắn kết của bạn đang canh gác lán trại.
+ways.ranger.blaze.name,Đánh dấu lối đi
+ways.ranger.blaze.automapNote,Dấu lối đi
+ways.ranger.blaze.marked,Bạn vạch một dấu phấn trên sàn và ghi chú lên bản đồ.
+ways.track.wildTrail,Dấu vết mới
+ways.track.campTrail,Dấu tìm kiếm
+ways.track.woundedPrey,Con mồi bị thương
+ways.track.whisperBlood,Những giọt máu tươi đánh dấu vết con mồi bị thương phía trước.
+ways.track.whisperPaw,Dấu chân thú hằn sâu trên đất — thú săn mồi vừa đi qua không lâu.
+ways.track.whisperClaw,Những vết cào sắc bén rạch trên mặt đất phía trước.
+ways.track.whisperHoof,Dấu móng guốc nặng nề cắt ngang lối mòn.
+ways.track.whisperDrag,Những rãnh kéo chậm và sâu hằn trên mặt đất.
+ways.track.whisperBoot,Dấu ủng mới dẫn đi phía trước — đạo tặc hoặc trinh sát quanh đây.
+ways.track.quarryLocked,Đã đánh dấu con mồi: {name}.
+ways.track.listenHeard,Có tiếng bước chân khẽ động sau cánh cửa ({count}).
+ways.track.coldDraft,Một luồng gió lạnh khe khẽ thổi ra từ vách đá gần đó.
+ways.track.intelTopicLabel,Trao đổi tin tức lối mòn
+ways.track.intelQuestion,Trinh sát và lữ khách mang tin gì từ các tuyến đường về?
+ways.track.intelHudGranted,Đã nhận Tin tức Đường sá từ báo cáo địa phương (24g).
+ways.track.intelAlreadyDone,Hôm nay bạn đã trao đổi ghi chép lối mòn ở tỉnh này rồi. Hãy quay lại sau bình minh.
+ways.track.intelReplyHotspot,"Bạn trao đổi dấu hiệu và cảnh báo đường sá, biết thêm về dấu vết mới gần {place}."
+ways.track.intelReplyTavern,"Bạn đối chiếu dấu vết và lời đồn với khách quen, bảo đảm hành trình an toàn hơn hôm nay."
+ways.track.intelReplyTraveler,"Bạn đối chiếu dấu hiệu đường đi với lữ khách bên bếp lửa, vạch lối an toàn hơn cho ngày mai."
+ways.track.travelerIntelOpt,[Ghi chép lối mòn] Đối chiếu dấu hiệu đường và dấu vết

@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Sammansmälter Svärdssångarens konst med Väktar
 ways.synergy.resonance.name,Dubbelkallets Klang
 ways.synergy.resonance.epithet,Vandrare på Två Vägar
 ways.synergy.resonance.desc,"Vilka två aktiva Vägar som helst harmonierar, ger +5 % snabbare dåd och ett dubbelt epitet."
+input.action.cycleArrow,Byt piltyp
+ways.arrow.standard,Pil
+ways.arrow.broadhead,Bredbladig pil
+ways.arrow.silverBodkin,Silver-bodkinpil
+ways.arrow.venomBarbed,Gift-hullingpil
+ways.arrow.pitchFire,Beck-eldpil
+ways.arrow.hoarfrost,Rimfrostpil
+ways.arrow.aetherFlare,Eter-blosspil
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,BRD
+ways.arrow.tag.slv,SLV
+ways.arrow.tag.vnm,GFT
+ways.arrow.tag.fir,ELD
+ways.arrow.tag.frs,FRS
+ways.arrow.tag.flr,BLS
+ways.arrow.cycled,Koger inställt på {name} ({count}).
+ways.arrow.fallback,Sista {name} slut; drar vanliga pilar.
+ways.arrow.noneCarried,Inga andra piltyper i din packning.
+ways.arrow.campfireRelit,Din beck-eldpil tänder den slocknade lägerelden på nytt.
+ways.arrow.flareLit,Eterblosset brinner klart och drar till sig nyfikna blickar.
+ways.fletch.batch5,Fjädring x5
+ways.bow.sweetSpot,Rent drag!
+ways.bow.overHoldCancel,Dina armar ger vika; bågsträngen slaknar.
+ways.bow.pinningShot,Hasskott saktar ner {target}!
+ways.bow.interruptShot,Skottet får {target} att vackla mitt i svingen!
+ways.bow.ambushShot,Bakhållsskott! ({mult}x)
+ways.trap.ironJaw,Järnkäftsfälla
+ways.trap.briarCaltrops,Törne-fotanglar
+ways.trap.pitchFirepot,Beck-eldkruka
+ways.trap.huntersLure,Jägarens lockbete
+ways.trap.frostVenomSnare,Frost-giftsnara
+ways.trap.arming,Gillrar {name}...
+ways.trap.tossing,Kastar {name}...
+ways.trap.placed,{name} gillrad.
+ways.trap.reclaimed,Tog tillbaka {name}.
+ways.trap.reclaimHint,[E] Plocka upp {name}
+ways.trap.capReached,Du har redan {cap} fällor utsatta; den äldsta slår igen ofarligt.
+ways.trap.busy,Kan inte gillra en fälla just nu.
+ways.trap.winded,För andfådd för att gillra en fälla.
+ways.trap.cancelled,Fällgillring avbruten.
+ways.trap.triggered,{name} slår igen om {target}!
+ways.trap.detonated,Din pil detonerar {name}!
+ways.trap.lureActive,Lockbetets doft och klang lockar närliggande fiender.
+ways.trap.coopDisabled,Fältfällor är inte tillgängliga i onlinespel.
+ways.hud.trapsChip,Fällor
+ways.bushcraft.fieldDress,Passa byte
+ways.bushcraft.fieldDressDone,Passade {target}: {loot}.
+ways.bushcraft.fieldDressNothing,Inget användbart kvar att ta tillvara.
+ways.bushcraft.bivouacSet,Spejarbivack rest — vilade gott trots vildmarken.
+ways.bushcraft.bivouacGuarded,Din bundna följeslagare håller vakt vid bivacken.
+ways.ranger.blaze.name,Märk stig
+ways.ranger.blaze.automapNote,Stigmärke
+ways.ranger.blaze.marked,Du ritar ett kritmärke på golvet och markerar det på kartan.
+ways.track.wildTrail,Färskt spår
+ways.track.campTrail,Födosöksspår
+ways.track.woundedPrey,Skadat byte
+ways.track.whisperBlood,Färska röda droppar märker ett skadat spår framåt.
+ways.track.whisperPaw,Djupa tassavtryck i jorden — rovdjur passerade nyligen.
+ways.track.whisperClaw,Vassa klomärken rispar marken framåt.
+ways.track.whisperHoof,Tunga hovavtryck korsar stigen.
+ways.track.whisperDrag,"Långsamma, tunga släpfåror skär i jorden."
+ways.track.whisperBoot,Färska stövelspår leder vidare — stråtrövare eller spejare i närheten.
+ways.track.quarryLocked,Byte markerat: {name}.
+ways.track.listenHeard,Fotsteg rör sig bortom dörren ({count}).
+ways.track.coldDraft,"Ett svagt, kallt drag viskar från stenen intill."
+ways.track.intelTopicLabel,Utbyt spårrapporter
+ways.track.intelQuestion,Vilka nyheter har spejare och resande fört med sig från vägarna?
+ways.track.intelHudGranted,Vägkännedom vunnen från lokala spårrapporter (24t).
+ways.track.intelAlreadyDone,Du har redan jämfört spåranteckningar i denna provins idag. Återkom efter gryningen.
+ways.track.intelReplyHotspot,Du utbyter spårmärken och varningar för vägarna och hör om färska spår nära {place}.
+ways.track.intelReplyTavern,Du jämför spårtecken och rykten med stamgästerna och tryggar färden idag.
+ways.track.intelReplyTraveler,Du jämför vägtecken med den resande vid härden och stakar ut tryggare stigar för morgondagen.
+ways.track.travelerIntelOpt,[Spåranteckningar] Jämför vägtecken och spår

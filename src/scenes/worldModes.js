@@ -11840,6 +11840,8 @@ let _lastInteriorNecroAlertMs = 0;
       // AssignBowDamageToTarget (:661-688) hands it on. Both sibling
       // hosts already feed both of theirs.
       foeTargets: interiorFoePool().filter((t) => !t.dead && t.ai).map((t) => ({ feet: t.ai.feet, ref: t })),
+      checkArrowHitsTrap: (a, b, o) => host.waysHost?.traps?.checkArrowHitsTrap?.(a, b, o) ?? null,
+      say: (l) => say(l),
       onFoeHit: (m, t) => interiorFoes?.arrowHitFoe(m, t),
       onPlayerArrowHitFoe: (m, t) => playerArrowHitFoe(m, t, {
         playerEntity, playerWeapon: interiorWeapon.playerWeapon, playerFeet: player.pos,
@@ -12072,11 +12074,21 @@ let _lastInteriorNecroAlertMs = 0;
       // EVERY RANGED WEAPON, not only the bow: `isBowWeapon` is
       // "scored on Archery", which is what the Thunderlock is too.
       if (isBowWeapon(interiorWeapon.playerWeapon.weapon)) {
-        const shot = { summoned: false };   // STUCK-ARROWS: DFU's isArrowSummoned, carried by the shaft
+        const shot = { summoned: false, arrowTemplate: 131, fallbackMessage: null };   // STUCK-ARROWS & WAYS-W2 custom arrow
         if (spendAmmoFor(playerEntity.items, interiorWeapon.playerWeapon.weapon, shot)) {
+          if (shot.fallbackMessage) say(shot.fallbackMessage);
           if (!interiorWeapon.playerWeapon.techniqueBlow) drainInteriorFatigue(swingFatigueCost(interiorWeapon.playerWeapon.weapon, playerEntity, { offHand: !!interiorWeapon.playerWeapon.offStrike }), { combatAction: true });
           tallySwingSkills(playerEntity, interiorWeapon.playerWeapon.weapon, interiorWeapon.playerWeapon.blowWeight);
-          interiorArrows.fire(player.eye, eyeDir(), { fromPlayer: true, weapon: interiorWeapon.playerWeapon.weapon, muzzle: interiorWeapon.thunderlockMuzzle(fieldOfView()), summoned: shot.summoned }); interiorWeapon.noteShot?.(interiorWeapon.playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // #64: LastBowUsed rides the shaft - the impact prices off it   // ROAD-H H1c: ArrowFlight.fire applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
+          interiorArrows.fire(player.eye, eyeDir(), {
+            fromPlayer: true,
+            weapon: interiorWeapon.playerWeapon.weapon,
+            muzzle: interiorWeapon.thunderlockMuzzle(fieldOfView()),
+            summoned: shot.summoned,
+            arrowTemplate: shot.arrowTemplate,
+            cadence: interiorWeapon.playerWeapon._lastBowCadence ?? null,
+            crouching: Boolean(playerEntity?.isCrouching),
+          });
+          interiorWeapon.noteShot?.(interiorWeapon.playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // #64: LastBowUsed rides the shaft - the impact prices off it   // ROAD-H H1c: ArrowFlight.fire applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
         }
         continue;
       }

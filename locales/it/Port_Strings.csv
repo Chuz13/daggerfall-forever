@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Fonde la disciplina del Cantore della Spada con la
 ways.synergy.resonance.name,Risonanza di Vocazioni
 ways.synergy.resonance.epithet,Viandante di Due Vie
 ways.synergy.resonance.desc,"Due Vie attive qualsiasi si armonizzano, concedendo +5% progressi più rapidi e un doppio epiteto."
+input.action.cycleArrow,Cambia tipo di freccia
+ways.arrow.standard,Freccia
+ways.arrow.broadhead,Freccia da caccia
+ways.arrow.silverBodkin,Freccia perforante d’argento
+ways.arrow.venomBarbed,Freccia uncinata velenosa
+ways.arrow.pitchFire,Freccia incendiaria di pece
+ways.arrow.hoarfrost,Freccia di brina
+ways.arrow.aetherFlare,Freccia bengala d’etere
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,CAC
+ways.arrow.tag.slv,ARG
+ways.arrow.tag.vnm,VLN
+ways.arrow.tag.fir,FUO
+ways.arrow.tag.frs,BRN
+ways.arrow.tag.flr,BNG
+ways.arrow.cycled,Faretra impostata su {name} ({count}).
+ways.arrow.fallback,Ultima {name} scoccata; estrai frecce comuni.
+ways.arrow.noneCarried,Nessun altro tipo di freccia nello zaino.
+ways.arrow.campfireRelit,La tua freccia di pece riaccende il fuoco da campo spento.
+ways.arrow.flareLit,"Il bengala d’etere arde luminoso, attirando sguardi curiosi."
+ways.fletch.batch5,Impiuma x5
+ways.bow.sweetSpot,Tiro perfetto!
+ways.bow.overHoldCancel,Le braccia cedono; la corda dell’arco si allenta.
+ways.bow.pinningShot,Colpo ai tendini rallenta {target}!
+ways.bow.interruptShot,Il colpo fa barcollare {target} a metà fendente!
+ways.bow.ambushShot,Colpo d’imboscata! ({mult}x)
+ways.trap.ironJaw,Tagliola di ferro
+ways.trap.briarCaltrops,Triboli di rovi
+ways.trap.pitchFirepot,Otre incendiario di pece
+ways.trap.huntersLure,Richiamo del cacciatore
+ways.trap.frostVenomSnare,Laccio di brina e veleno
+ways.trap.arming,Preparazione di {name}...
+ways.trap.tossing,Lancio di {name}...
+ways.trap.placed,{name} innescata.
+ways.trap.reclaimed,Recuperato: {name}.
+ways.trap.reclaimHint,[E] Recupera {name}
+ways.trap.capReached,Hai già {cap} trappole piazzate; la più vecchia scatta a vuoto.
+ways.trap.busy,Impossibile piazzare una trappola ora.
+ways.trap.winded,Troppo affannato per piazzare una trappola.
+ways.trap.cancelled,Piazzamento della trappola interrotto.
+ways.trap.triggered,{name} scatta su {target}!
+ways.trap.detonated,La tua freccia fa detonare {name}!
+ways.trap.lureActive,L’odore e il tintinnio del richiamo attirano i nemici vicini.
+ways.trap.coopDisabled,Le trappole da campo non sono disponibili online.
+ways.hud.trapsChip,Trappole
+ways.bushcraft.fieldDress,Scuoia preda
+ways.bushcraft.fieldDressDone,Preda lavorata ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Non resta nulla di utile da ricavare.
+ways.bushcraft.bivouacSet,Bivacco da esploratore montato — riposo saldo malgrado le terre selvagge.
+ways.bushcraft.bivouacGuarded,Il tuo compagno legato vigila sul bivacco.
+ways.ranger.blaze.name,Segna sentiero
+ways.ranger.blaze.automapNote,Segnale di sentiero
+ways.ranger.blaze.marked,Tracci un segno di gesso sul pavimento e lo annoti sulla mappa.
+ways.track.wildTrail,Traccia fresca
+ways.track.campTrail,Tracce di foraggiamento
+ways.track.woundedPrey,Preda ferita
+ways.track.whisperBlood,Gocce cremisi fresche segnano una pista ferita più avanti.
+ways.track.whisperPaw,Impronte profonde di zampe nella terra — predatori passati di recente.
+ways.track.whisperClaw,Segni di artigli affilati solcano il terreno davanti a te.
+ways.track.whisperHoof,Pesanti impronte di zoccoli attraversano il sentiero.
+ways.track.whisperDrag,Solchi lenti e profondi di trascinamento segnano la polvere.
+ways.track.whisperBoot,Impronte fresche di stivali proseguono — banditi o esploratori nei paraggi.
+ways.track.quarryLocked,Preda segnata: {name}.
+ways.track.listenHeard,Si odono passi oltre la porta ({count}).
+ways.track.coldDraft,Uno spiffero gelido sussurra dalla pietra qui vicino.
+ways.track.intelTopicLabel,Scambia rapporti sulle piste
+ways.track.intelQuestion,Quali notizie hanno portato esploratori e viandanti dalle strade?
+ways.track.intelHudGranted,Notizie stradali ottenute dai rapporti locali (24h).
+ways.track.intelAlreadyDone,Hai già confrontato gli appunti sulle piste in questa provincia oggi. Torna dopo l’alba.
+ways.track.intelReplyHotspot,Scambi segni e avvisi per le strade e vieni a sapere di tracce recenti presso {place}.
+ways.track.intelReplyTavern,"Confronti segni e voci con gli avventori, assicurandoti un viaggio più sicuro oggi."
+ways.track.intelReplyTraveler,"Confronti i segni stradali con il viandante al focolare, tracciando piste più sicure per domani."
+ways.track.travelerIntelOpt,[Appunti di pista] Confronta segni stradali e tracce

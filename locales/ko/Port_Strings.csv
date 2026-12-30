@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,검가수의 수련을 파수꾼의 광휘로운 �
 ways.synergy.resonance.name,이중 소명의 공명
 ways.synergy.resonance.epithet,두 길을 걷는 자
 ways.synergy.resonance.desc,임의의 두 활성 길이 공명하여 행적 진행 속도가 +5% 빨라지고 이중 칭호를 얻습니다.
+input.action.cycleArrow,화살 종류 전환
+ways.arrow.standard,화살
+ways.arrow.broadhead,사냥용 광촉 화살
+ways.arrow.silverBodkin,은제 갑옷관통 화살
+ways.arrow.venomBarbed,독가시 화살
+ways.arrow.pitchFire,송진 불화살
+ways.arrow.hoarfrost,서리 화살
+ways.arrow.aetherFlare,에테르 신호 화살
+ways.arrow.tag.std,기본
+ways.arrow.tag.brd,사냥
+ways.arrow.tag.slv,은관
+ways.arrow.tag.vnm,독화
+ways.arrow.tag.fir,화염
+ways.arrow.tag.frs,서리
+ways.arrow.tag.flr,신호
+ways.arrow.cycled,화살통을 {name}({count})로 맞췄습니다.
+ways.arrow.fallback,마지막 {name}을(를) 소진해 일반 화살을 꺼냅니다.
+ways.arrow.noneCarried,가방에 다른 종류의 화살이 없습니다.
+ways.arrow.campfireRelit,송진 불화살이 꺼진 모닥불에 다시 불을 붙입니다.
+ways.arrow.flareLit,에테르 신호탄이 밝게 타올라 주위의 시선을 끕니다.
+ways.fletch.batch5,5묶음 제작
+ways.bow.sweetSpot,완벽한 당김!
+ways.bow.overHoldCancel,팔 힘이 빠져 활시위가 느슨해집니다.
+ways.bow.pinningShot,다리 겨냥 사격이 {target}의 발을 묶습니다!
+ways.bow.interruptShot,화살이 휘두르던 {target}을(를) 비틀거리게 합니다!
+ways.bow.ambushShot,매복 사격! ({mult}x)
+ways.trap.ironJaw,철제 덫
+ways.trap.briarCaltrops,가시 마름쇠
+ways.trap.pitchFirepot,송진 화염 단지
+ways.trap.huntersLure,사냥꾼의 미끼
+ways.trap.frostVenomSnare,서리-독 올가미
+ways.trap.arming,{name} 설치 중...
+ways.trap.tossing,{name} 투척 중...
+ways.trap.placed,{name} 설치 완료.
+ways.trap.reclaimed,{name} 회수 완료.
+ways.trap.reclaimHint,[E] {name} 회수
+ways.trap.capReached,이미 {cap}개의 덫을 설치했습니다. 가장 오래된 덫이 해 없이 풀립니다.
+ways.trap.busy,지금은 덫을 설치할 수 없습니다.
+ways.trap.winded,숨이 차서 덫을 설치할 수 없습니다.
+ways.trap.cancelled,덫 설치가 중단되었습니다.
+ways.trap.triggered,{name}이(가) {target}에게 발동했습니다!
+ways.trap.detonated,화살이 {name}을(를) 기폭했습니다!
+ways.trap.lureActive,미끼의 향기와 방울 소리가 근처의 적을 끌어들입니다.
+ways.trap.coopDisabled,온라인 플레이 중에는 야전 덫을 사용할 수 없습니다.
+ways.hud.trapsChip,덫
+ways.bushcraft.fieldDress,현장 손질
+ways.bushcraft.fieldDressDone,{target} 손질 완료: {loot}.
+ways.bushcraft.fieldDressNothing,더 이상 챙길 만한 부위가 남아 있지 않습니다.
+ways.bushcraft.bivouacSet,정찰병 노숙지를 꾸렸습니다 — 황야 속에서도 편안히 쉬었습니다.
+ways.bushcraft.bivouacGuarded,유대 동료가 노숙지를 지킵니다.
+ways.ranger.blaze.name,길표식 남기기
+ways.ranger.blaze.automapNote,길표식
+ways.ranger.blaze.marked,바닥에 분필 표식을 긋고 지도에 기록합니다.
+ways.track.wildTrail,신선한 흔적
+ways.track.campTrail,채집 흔적
+ways.track.woundedPrey,부상당한 사냥감
+ways.track.whisperBlood,신선한 핏방울이 앞쪽의 부상당한 흔적을 가리킵니다.
+ways.track.whisperPaw,땅에 깊이 찍힌 발자국 — 포식자가 얼마 전 지나갔습니다.
+ways.track.whisperClaw,날카로운 발톱 자국이 앞쪽 땅을 긁고 지나갔습니다.
+ways.track.whisperHoof,무거운 발굽 자국이 오솔길을 가로지릅니다.
+ways.track.whisperDrag,느리고 무거운 끌림 자국이 흙바닥을 갈아 놓았습니다.
+ways.track.whisperBoot,신선한 장화 발자국이 이어집니다 — 산적이나 정찰병이 근처에 있습니다.
+ways.track.quarryLocked,사냥감 표식: {name}.
+ways.track.listenHeard,문 너머에서 발소리가 들립니다({count}).
+ways.track.coldDraft,가까운 돌벽 틈에서 희미한 찬바람이 속삭입니다.
+ways.track.intelTopicLabel,길목 추적 정보 교환
+ways.track.intelQuestion,정찰병들과 여행객들이 길에서 어떤 소식을 전해 왔소?
+ways.track.intelHudGranted,지역 추적 보고로 도로 정보를 얻었습니다(24시간).
+ways.track.intelAlreadyDone,오늘 이 지방에서는 이미 추적 기록을 교환했습니다. 해가 뜬 뒤에 다시 오십시오.
+ways.track.intelReplyHotspot,길표식과 경고를 주고받으며 {place} 근처의 새로운 흔적을 알아냅니다.
+ways.track.intelReplyTavern,단골들과 길표식과 소문을 견주어 오늘 더 안전한 행로를 확보합니다.
+ways.track.intelReplyTraveler,화덕 가의 여행객과 도로 표식을 비교해 내일 더 안전한 길을 그려 냅니다.
+ways.track.travelerIntelOpt,[추적 기록] 도로 표식과 흔적 비교

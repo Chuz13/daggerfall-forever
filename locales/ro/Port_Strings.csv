@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Contopește disciplina Cântărețului Sabiei cu s
 ways.synergy.resonance.name,Rezonanța Vocațiilor
 ways.synergy.resonance.epithet,Călător pe Două Căi
 ways.synergy.resonance.desc,"Oricare două Căi active intră în armonie, oferind +5% progres mai rapid al faptelor și un epitet dublu."
+input.action.cycleArrow,Schimbă tipul de săgeți
+ways.arrow.standard,Săgeată
+ways.arrow.broadhead,Săgeată de vânătoare
+ways.arrow.silverBodkin,Săgeată străpungătoare de argint
+ways.arrow.venomBarbed,Săgeată zimțată cu venin
+ways.arrow.pitchFire,Săgeată de smoală aprinsă
+ways.arrow.hoarfrost,Săgeată de brumă
+ways.arrow.aetherFlare,Săgeată semnal eteric
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,VÂN
+ways.arrow.tag.slv,ARG
+ways.arrow.tag.vnm,VNM
+ways.arrow.tag.fir,FOC
+ways.arrow.tag.frs,BRM
+ways.arrow.tag.flr,SMN
+ways.arrow.cycled,Tolba a fost setată pe {name} ({count}).
+ways.arrow.fallback,Ultima {name} s-a epuizat; scoți săgeți obișnuite.
+ways.arrow.noneCarried,Nu ai alte tipuri de săgeți în rucsac.
+ways.arrow.campfireRelit,Săgeata ta de smoală reaprinde focul de tabără stins.
+ways.arrow.flareLit,"Semnalul eteric arde puternic, atrăgând priviri curioase."
+ways.fletch.batch5,Făurește x5
+ways.bow.sweetSpot,Întindere precisă!
+ways.bow.overHoldCancel,Brațele îți slăbesc; coarda arcului se destinde.
+ways.bow.pinningShot,Lovitura la tendoane încetinește ținta {target}!
+ways.bow.interruptShot,Săgeata îl clatină pe {target} în mijlocul loviturii!
+ways.bow.ambushShot,Lovitură din ambuscadă! ({mult}x)
+ways.trap.ironJaw,Capcană cu fălci de fier
+ways.trap.briarCaltrops,Țepi de mărăcini
+ways.trap.pitchFirepot,Ulcior de smoală aprinsă
+ways.trap.huntersLure,Momeală de vânător
+ways.trap.frostVenomSnare,Laț de ger și venin
+ways.trap.arming,Armare {name}...
+ways.trap.tossing,Aruncare {name}...
+ways.trap.placed,{name} armată.
+ways.trap.reclaimed,Ai recuperat {name}.
+ways.trap.reclaimHint,[E] Recuperează {name}
+ways.trap.capReached,Ai deja {cap} capcane puse; cea mai veche declanșează inofensiv.
+ways.trap.busy,Nu poți pune o capcană acum.
+ways.trap.winded,Ești prea istovit ca să pui o capcană.
+ways.trap.cancelled,Plasarea capcanei a fost întreruptă.
+ways.trap.triggered,{name} se închide peste {target}!
+ways.trap.detonated,Săgeata ta detonează {name}!
+ways.trap.lureActive,Mirosul și clinchetul momelii atrag inamicii din apropiere.
+ways.trap.coopDisabled,Capcanele de teren nu sunt disponibile în jocul online.
+ways.hud.trapsChip,Capcane
+ways.bushcraft.fieldDress,Jupoaie prada
+ways.bushcraft.fieldDressDone,Pradă prelucrată ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Nu a mai rămas nimic util de prelucrat.
+ways.bushcraft.bivouacSet,Bivuac de cercetaș ridicat — te-ai odihnit bine în ciuda sălbăticiei.
+ways.bushcraft.bivouacGuarded,Companionul tău legat stă de strajă la bivuac.
+ways.ranger.blaze.name,Însemnează poteca
+ways.ranger.blaze.automapNote,Semn de potecă
+ways.ranger.blaze.marked,Trasezi un semn cu creta pe podea și îl notezi pe hartă.
+ways.track.wildTrail,Urmă proaspătă
+ways.track.campTrail,Urme de cercetare
+ways.track.woundedPrey,Pradă rănită
+ways.track.whisperBlood,Picături purpurii proaspete însemnează o urmă rănită înainte.
+ways.track.whisperPaw,Urme adânci de labe în pământ — prădătorii au trecut recent.
+ways.track.whisperClaw,Urme ascuțite de gheare brăzdează pământul înainte.
+ways.track.whisperHoof,Urme grele de copite taie poteca.
+ways.track.whisperDrag,Brazde lente și adânci de târâre zgârie țărâna.
+ways.track.whisperBoot,Urme proaspete de cizme duc înainte — tâlhari sau cercetași în apropiere.
+ways.track.quarryLocked,Pradă marcată: {name}.
+ways.track.listenHeard,Pași se aud dincolo de ușă ({count}).
+ways.track.coldDraft,Un curent rece și slab șoptește din piatra de alături.
+ways.track.intelTopicLabel,Schimbă vești despre poteci
+ways.track.intelQuestion,Ce vești au adus cercetașii și drumeții de pe drumuri?
+ways.track.intelHudGranted,Informații de drum obținute din rapoarte locale (24h).
+ways.track.intelAlreadyDone,Ai schimbat deja note despre poteci în această provincie azi. Revino după răsărit.
+ways.track.intelReplyHotspot,Schimbi semne și avertismente de drum și afli de urme recente lângă {place}.
+ways.track.intelReplyTavern,"Compari semne și zvonuri cu clienții locului, asigurând un drum mai sigur azi."
+ways.track.intelReplyTraveler,"Compari semne de drum cu drumețul de lângă vatră, croind poteci mai sigure pentru mâine."
+ways.track.travelerIntelOpt,[Note de potecă] Compară semne de drum și urme

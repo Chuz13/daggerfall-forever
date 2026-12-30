@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Sulauttaa Miekkalaulajan opin Valvojan säteilevä
 ways.synergy.resonance.name,Kaksoiskutsumuksen Soihtu
 ways.synergy.resonance.epithet,Kahden Tien Kulkija
 ways.synergy.resonance.desc,"Mitkä tahansa kaksi aktiivista Tietä sointuvat yhteen, antaen +5 % nopeammat teot ja kaksoislisänimen."
+input.action.cycleArrow,Vaihda nuolityyppiä
+ways.arrow.standard,Nuoli
+ways.arrow.broadhead,Metsästysnuoli
+ways.arrow.silverBodkin,Hopeinen lävistysnuoli
+ways.arrow.venomBarbed,Myrkkyväkäsnuoli
+ways.arrow.pitchFire,Pikituulinuoli
+ways.arrow.hoarfrost,Huurrenuoli
+ways.arrow.aetherFlare,Eetterisoihdun nuoli
+ways.arrow.tag.std,PER
+ways.arrow.tag.brd,MET
+ways.arrow.tag.slv,HOP
+ways.arrow.tag.vnm,MYR
+ways.arrow.tag.fir,TUL
+ways.arrow.tag.frs,HUU
+ways.arrow.tag.flr,SOI
+ways.arrow.cycled,Viini asetettu: {name} ({count}).
+ways.arrow.fallback,Viimeinen {name} käytetty; otetaan tavallisia nuolia.
+ways.arrow.noneCarried,Repussasi ei ole muita nuolityyppejä.
+ways.arrow.campfireRelit,Pikituulinuolesi sytyttää sammuneen leiritulen uudelleen.
+ways.arrow.flareLit,Eetterisoihtu palaa kirkkaasti ja houkuttelee uteliaita katseita.
+ways.fletch.batch5,Sulita x5
+ways.bow.sweetSpot,Tarkka veto!
+ways.bow.overHoldCancel,Kätesi väsyvät ja jänne löystyy.
+ways.bow.pinningShot,Jänneosuma hidastaa kohdetta {target}!
+ways.bow.interruptShot,Laukaus horjuttaa kohdetta {target} kesken iskun!
+ways.bow.ambushShot,Väijytyslaukaus! ({mult}x)
+ways.trap.ironJaw,Rautaleuka-ansa
+ways.trap.briarCaltrops,Orjantappurajalkapiikit
+ways.trap.pitchFirepot,Pikituliruukku
+ways.trap.huntersLure,Metsästäjän houkutin
+ways.trap.frostVenomSnare,Huurre-myrkkysilmukka
+ways.trap.arming,Viritetään: {name}...
+ways.trap.tossing,Heitetään: {name}...
+ways.trap.placed,{name} viritetty.
+ways.trap.reclaimed,Kerätty talteen: {name}.
+ways.trap.reclaimHint,[E] Kerää {name}
+ways.trap.capReached,Sinulla on jo {cap} ansaa; vanhin laukeaa vaarattomasti.
+ways.trap.busy,Ansaa ei voi asettaa juuri nyt.
+ways.trap.winded,Olet liian hengästynyt asettaaksesi ansan.
+ways.trap.cancelled,Ansan asettaminen keskeytyi.
+ways.trap.triggered,{name} laukeaa kohteeseen {target}!
+ways.trap.detonated,Nuolesi räjäyttää kohteen {name}!
+ways.trap.lureActive,Houkuttimen tuoksu ja helinä vetävät läheisiä vihollisia puoleensa.
+ways.trap.coopDisabled,Kenttäansat eivät ole käytettävissä verkkopelissä.
+ways.hud.trapsChip,Ansat
+ways.bushcraft.fieldDress,Suolista saalis
+ways.bushcraft.fieldDressDone,Käsitelty ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Mitään hyödyllistä ei ole enää jäljellä.
+ways.bushcraft.bivouacSet,Tiedustelijan bivakki pystytetty — lepäsit sikeästi erämaasta huolimatta.
+ways.bushcraft.bivouacGuarded,Sidottu kumppanisi vartioi bivakkia.
+ways.ranger.blaze.name,Merkitse polku
+ways.ranger.blaze.automapNote,Polkumerkki
+ways.ranger.blaze.marked,Piirrät liitumerkin lattiaan ja merkitset sen karttaasi.
+ways.track.wildTrail,Tuore jälki
+ways.track.campTrail,Ruuanhakujälkiä
+ways.track.woundedPrey,Haavoittunut saalis
+ways.track.whisperBlood,Tuoreet veripisarat merkitsevät haavoittuneen jäljen edessä.
+ways.track.whisperPaw,Syvät tassunjäljet maassa — petoja kulki ohi hiljattain.
+ways.track.whisperClaw,Terävät kynsien jäljet viiltävät maata edessä.
+ways.track.whisperHoof,Raskaat kavionjäljet ylittävät polun.
+ways.track.whisperDrag,"Hitaat, raskaat laahausuurteet uurtavat maata."
+ways.track.whisperBoot,Tuoreet saappaanjäljet johtavat eteenpäin — rosvoja tai tiedustelijoita lähistöllä.
+ways.track.quarryLocked,Saalis merkitty: {name}.
+ways.track.listenHeard,Oven takaa kuuluu askeleita ({count}).
+ways.track.coldDraft,Heikko kylmä veto kuiskii läheisestä kivestä.
+ways.track.intelTopicLabel,Vaihda polkuraportteja
+ways.track.intelQuestion,Mitä sanaa tiedustelijat ja matkalaiset ovat tuoneet teiltä?
+ways.track.intelHudGranted,Tietietoa saatu paikallisista jälkiraporteista (24h).
+ways.track.intelAlreadyDone,Olet jo vertaillut jälkimuistiinpanoja tässä maakunnassa tänään. Palaa auringonnousun jälkeen.
+ways.track.intelReplyHotspot,Vaihdat jälkimerkkejä ja varoituksia teistä ja kuulet tuoreista jäljistä paikan {place} lähellä.
+ways.track.intelReplyTavern,Vertailet jälkimerkkejä ja huhuja kantavieraiden kanssa ja varmistat turvallisemman matkan tänään.
+ways.track.intelReplyTraveler,Vertailet tiemerkkejä tulisijan äärellä olevan matkalaisen kanssa ja kartoitat turvallisempia polkuja huomiselle.
+ways.track.travelerIntelOpt,[Jälkimuistiinpanot] Vertaa tiemerkkejä ja jälkiä

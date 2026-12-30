@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,剣歌いの修練を、番人の輝く見張り�
 ways.synergy.resonance.name,二つの道の共鳴
 ways.synergy.resonance.epithet,二道を歩む者
 ways.synergy.resonance.desc,任意の2つの有効な道が共鳴し、実績の進行速度が+5%速まり二重称号を得る。
+input.action.cycleArrow,矢の種類を切替
+ways.arrow.standard,矢
+ways.arrow.broadhead,狩猟用の広刃矢
+ways.arrow.silverBodkin,銀の徹甲矢
+ways.arrow.venomBarbed,毒の返し矢
+ways.arrow.pitchFire,松脂の火矢
+ways.arrow.hoarfrost,白霜の矢
+ways.arrow.aetherFlare,エーテル信号矢
+ways.arrow.tag.std,通常
+ways.arrow.tag.brd,狩猟
+ways.arrow.tag.slv,銀徹
+ways.arrow.tag.vnm,毒矢
+ways.arrow.tag.fir,火矢
+ways.arrow.tag.frs,霜矢
+ways.arrow.tag.flr,信号
+ways.arrow.cycled,矢筒を {name} ({count}) に合わせた。
+ways.arrow.fallback,最後の {name} を撃ち尽くした。通常の矢に持ち替える。
+ways.arrow.noneCarried,荷物の中に他の種類の矢がない。
+ways.arrow.campfireRelit,松脂の火矢が消えた焚き火に火を灯した。
+ways.arrow.flareLit,エーテルの閃光が明るく燃え、周囲の目を引く。
+ways.fletch.batch5,5束作る
+ways.bow.sweetSpot,完璧な引き絞り！
+ways.bow.overHoldCancel,腕の力が尽き、弓弦が緩んだ。
+ways.bow.pinningShot,脚狙いの矢が {target} の動きを鈍らせた！
+ways.bow.interruptShot,一矢が {target} の振りかぶりを崩した！
+ways.bow.ambushShot,奇襲射撃！（{mult}x）
+ways.trap.ironJaw,鉄顎の罠
+ways.trap.briarCaltrops,茨の撒菱
+ways.trap.pitchFirepot,松脂の火壺
+ways.trap.huntersLure,狩人の誘い具
+ways.trap.frostVenomSnare,霜毒の括り罠
+ways.trap.arming,{name} を仕掛けている…
+ways.trap.tossing,{name} を投げている…
+ways.trap.placed,{name} を仕掛けた。
+ways.trap.reclaimed,{name} を回収した。
+ways.trap.reclaimHint,[E] {name} を回収
+ways.trap.capReached,すでに {cap} 個の罠を仕掛けている。最も古い罠が無害に外れた。
+ways.trap.busy,今は罠を仕掛けられない。
+ways.trap.winded,息が切れて罠を仕掛けられない。
+ways.trap.cancelled,罠の設置が中断された。
+ways.trap.triggered,{name} が {target} に発動した！
+ways.trap.detonated,矢が {name} を起爆させた！
+ways.trap.lureActive,誘い具の香りと音色が近くの敵を引き寄せる。
+ways.trap.coopDisabled,オンラインプレイ中は野外罠を使用できない。
+ways.hud.trapsChip,罠
+ways.bushcraft.fieldDress,解体する
+ways.bushcraft.fieldDressDone,{target} を解体した：{loot}。
+ways.bushcraft.fieldDressNothing,使える部位はもう残っていない。
+ways.bushcraft.bivouacSet,斥候の野営を張った — 荒野でも安らかに休めた。
+ways.bushcraft.bivouacGuarded,絆を結んだ獣が野営を見張っている。
+ways.ranger.blaze.name,道標を刻む
+ways.ranger.blaze.automapNote,道標
+ways.ranger.blaze.marked,床にチョークの道標を記し、地図に印を付けた。
+ways.track.wildTrail,新しい足跡
+ways.track.campTrail,採集の足跡
+ways.track.woundedPrey,負傷した獲物
+ways.track.whisperBlood,新しい血痕が負傷した獲物の進路を先へ示している。
+ways.track.whisperPaw,深い獣の足跡が土に刻まれている — 捕食者が最近通ったようだ。
+ways.track.whisperClaw,鋭い爪痕が前方の地面を裂いている。
+ways.track.whisperHoof,重い蹄の跡が小道を横切っている。
+ways.track.whisperDrag,重く遅い引きずり跡が地面に残っている。
+ways.track.whisperBoot,新しい靴跡が続いている — 盗賊か斥候が近くにいるようだ。
+ways.track.quarryLocked,獲物を捕捉：{name}。
+ways.track.listenHeard,扉の向こうで足音が動いている（{count}）。
+ways.track.coldDraft,近くの石壁からかすかな冷気が漏れている。
+ways.track.intelTopicLabel,街道の足跡情報を交換する
+ways.track.intelQuestion,斥候や旅人たちは街道からどんな知らせを持ってきた？
+ways.track.intelHudGranted,地元の追跡情報から街道情報を得た（24時間）。
+ways.track.intelAlreadyDone,この地方では今日すでに足跡情報を交換した。夜明け後にまた来よう。
+ways.track.intelReplyHotspot,街道の目印と警戒情報を交わし、{place} 付近の新しい足跡を知った。
+ways.track.intelReplyTavern,常連客と街道の印や噂を照らし合わせ、今日の安全な道筋を得た。
+ways.track.intelReplyTraveler,炉端の旅人と街道の印を照らし合わせ、明日の安全な道筋を描いた。
+ways.track.travelerIntelOpt,[道標メモ] 街道の印と足跡を照らし合わせる

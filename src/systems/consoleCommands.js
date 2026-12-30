@@ -318,6 +318,25 @@ import {
 } from './ways/waysCore.js';
 import { mintWayPrimer } from './ways/wayPrimers.js';
 import {
+  RANGER_ARROW_TEMPLATES,
+  createRangerArrow,
+  cycleSelectedArrow,
+  getSelectedArrowTemplate,
+  arrowDisplayName,
+} from './ways/rangerArrows.js';
+import {
+  RANGER_TRAP_TEMPLATES,
+  createRangerTrap,
+  trapDisplayName,
+} from './ways/rangerTraps.js';
+import {
+  getActiveQuarry,
+  setActiveQuarry,
+  clearActiveQuarry,
+  rangerAvoidEncounterBonus,
+  ensureRangerInnateAbilities,
+} from './ways/rangerTracking.js';
+import {
   COMBAT_LETHALITY_ORDER,
   COMBAT_LETHALITY_PREF,
   COMBAT_LETHALITY_PRESETS,
@@ -8231,10 +8250,17 @@ registerCommand(
   },
 );
 
+let _consoleWaysHost = null;
+
+/** Registers live waysHost facade for QA console subcommands (`ways track/blaze/trap/quarry`). */
+export function setConsoleWaysHost(host) {
+  _consoleWaysHost = host ?? null;
+}
+
 registerCommand(
   'ways',
-  'Inspect or test Ways of Tamriel: ways <status|unlock|swear|release|rank|deeds|synergy|harmony|oathlimit|primer|reset>',
-  'ways <status|unlock|swear|release|rank|deeds|synergy|harmony|oathlimit|primer|reset>',
+  'Inspect or test Ways of Tamriel: ways <status|unlock|swear|release|rank|deeds|synergy|harmony|oathlimit|primer|arrow|trap|track|quarry|blaze|bivouac|reset>',
+  'ways <status|unlock|swear|release|rank|deeds|synergy|harmony|oathlimit|primer|arrow|trap|track|quarry|blaze|bivouac|reset>',
   (args = []) => {
     const sub = String(args[0] ?? 'status').trim().toLowerCase();
     const parseWay = (raw) => {
@@ -8363,13 +8389,138 @@ registerCommand(
       return `Added ${added} Way Primer(s) to inventory.`;
     }
 
+    if (sub === 'arrow') {
+      const arg = String(args[1] ?? 'all').trim().toLowerCase();
+      const count = Math.max(1, Math.min(200, Number.parseInt(String(args[2] ?? '20'), 10) || 20));
+      if (arg === 'cycle') {
+        const res = _consoleWaysHost
+          ? _consoleWaysHost.cycleArrow(1)
+          : cycleSelectedArrow(playerEntity, 1);
+        surfacePlayer?.();
+        return res?.message ?? `Selected arrow: ${arrowDisplayName(getSelectedArrowTemplate())}.`;
+      }
+      const map = {
+        broadhead: RANGER_ARROW_TEMPLATES.broadhead,
+        silver: RANGER_ARROW_TEMPLATES.silverBodkin,
+        bodkin: RANGER_ARROW_TEMPLATES.silverBodkin,
+        venom: RANGER_ARROW_TEMPLATES.venomBarbed,
+        fire: RANGER_ARROW_TEMPLATES.pitchFire,
+        pitch: RANGER_ARROW_TEMPLATES.pitchFire,
+        frost: RANGER_ARROW_TEMPLATES.hoarfrost,
+        hoarfrost: RANGER_ARROW_TEMPLATES.hoarfrost,
+        flare: RANGER_ARROW_TEMPLATES.aetherFlare,
+      };
+      const tpls = arg === 'all' ? Object.values(RANGER_ARROW_TEMPLATES) : (map[arg] ? [map[arg]] : []);
+      if (!tpls.length) {
+        return 'Usage: ways arrow <broadhead|silver|venom|fire|frost|flare|all|cycle> [count]';
+      }
+      if (!Array.isArray(playerEntity.items)) playerEntity.items = [];
+      for (const tpl of tpls) {
+        const it = createRangerArrow(tpl, count);
+        if (it) addItem(playerEntity.items, it);
+      }
+      surfacePlayer?.();
+      return `Added ${tpls.length} Ranger arrow stack(s) x${count} (selected=${arrowDisplayName(getSelectedArrowTemplate())}).`;
+    }
+
+    if (sub === 'trap') {
+      const arg = String(args[1] ?? 'all').trim().toLowerCase();
+      if (arg === 'clear') {
+        _consoleWaysHost?.trapHost?.clear?.();
+        return 'Cleared active deployed Ranger traps.';
+      }
+      if (arg === 'list') {
+        const n = _consoleWaysHost?.trapHost?.activeTrapCount?.() ?? 0;
+        return `Active deployed Ranger traps: ${n}.`;
+      }
+      const count = Math.max(1, Math.min(20, Number.parseInt(String(args[2] ?? '3'), 10) || 3));
+      const map = {
+        jaw: RANGER_TRAP_TEMPLATES.ironJaw,
+        bear: RANGER_TRAP_TEMPLATES.ironJaw,
+        caltrops: RANGER_TRAP_TEMPLATES.briarCaltrops,
+        firepot: RANGER_TRAP_TEMPLATES.pitchFirepot,
+        lure: RANGER_TRAP_TEMPLATES.huntersLure,
+        snare: RANGER_TRAP_TEMPLATES.frostVenomSnare,
+      };
+      const tpls = arg === 'all' ? Object.values(RANGER_TRAP_TEMPLATES) : (map[arg] ? [map[arg]] : []);
+      if (!tpls.length) {
+        return 'Usage: ways trap <jaw|caltrops|firepot|lure|snare|all|list|clear> [count]';
+      }
+      if (!Array.isArray(playerEntity.items)) playerEntity.items = [];
+      for (const tpl of tpls) {
+        const it = createRangerTrap(tpl, count);
+        if (it) addItem(playerEntity.items, it);
+      }
+      surfacePlayer?.();
+      return `Added ${tpls.map((i) => `${trapDisplayName(i)} x${count}`).join(', ')}.`;
+    }
+
+    if (sub === 'track') {
+      const arg = String(args[1] ?? 'status').trim().toLowerCase();
+      const th = _consoleWaysHost?.trackingHost ?? null;
+      if (arg === 'sonar') {
+        const ctx = getDebugSceneContext?.();
+        const pos = ctx?.playerPos ?? [0, 0, 0];
+        const res = th?.onAerialSonarPulse?.(pos, 45, { isWyrdWarden: activeSynergyDef()?.id === 'wyrd_warden' });
+        return res
+          ? `Aerial sonar pulse: detected=${res.detected}, cards=${res.cards}, quarryLocked=${res.quarryLocked}.`
+          : 'Tracking host unavailable for sonar pulse.';
+      }
+      return `Tracking: owMode=${waysOverworldTrackingMode()} | avoidBonus=+${rangerAvoidEncounterBonus()}% | extDecals=${th?.exteriorCount ?? 0} | dunDecals=${th?.dungeonCount ?? 0} | blazes=${th?.blazeCount ?? 0}.`;
+    }
+
+    if (sub === 'quarry') {
+      const arg = String(args[1] ?? 'status').trim().toLowerCase();
+      if (arg === 'clear') {
+        clearActiveQuarry();
+        surfacePlayer?.();
+        return 'Active Quarry cleared.';
+      }
+      if (arg === 'nearest' || arg === 'lock') {
+        const res = _consoleWaysHost?.examineOrLock?.({ allowDirectSight: true });
+        if (res?.locked) return `Quarry locked (${res.via}): ${res.quarry?.label ?? 'Quarry'}.`;
+        const ctx = getDebugSceneContext?.();
+        const foes = ctx?.foes ?? [];
+        const target = Array.isArray(foes) ? foes.find((f) => f && !f.dead && !f.allied) : null;
+        if (target) {
+          const q = setActiveQuarry(target);
+          surfacePlayer?.();
+          return `Quarry locked: ${q?.label ?? 'Quarry'}.`;
+        }
+        return 'No eligible foe or track found to mark as Quarry.';
+      }
+      const q = getActiveQuarry();
+      return q
+        ? `Active Quarry: ${q.label} (${Math.max(0, Math.ceil((q.expiresAtMs - Date.now()) / 1000))}s remaining).`
+        : 'Active Quarry: none.';
+    }
+
+    if (sub === 'blaze') {
+      ensureRangerInnateAbilities(playerEntity);
+      const label = args.slice(1).join(' ').trim();
+      if (!_consoleWaysHost?.blazeTrail) {
+        return 'Blaze Trail ability ensured on player; enter world/dungeon to stamp chalk blaze.';
+      }
+      const res = _consoleWaysHost.blazeTrail({ label });
+      return res?.ok
+        ? `Trail blazed (count=${res.blazeCount}, automapNote=${res.note?.ok ? `#${res.note.id}` : 'n/a'}).`
+        : `Blaze Trail failed: ${res?.reason ?? 'no ground surface'}.`;
+    }
+
+    if (sub === 'bivouac') {
+      const e = getWayEntry('ranger');
+      const rank = e?.active ? e.rank : 0;
+      const hasCampcraft = Boolean(e?.active && (e.boons?.includes('rn3b') || e.boons?.some((b) => b.endsWith('_bivouac'))));
+      return `Ranger Bivouac: rangerRank=${rank} | active=${rank >= 1 ? 'YES (clears stiffHours, 0.5x rest ambush, temperate wild sleep)' : 'NO (swear Way of the Ranger)'} | campcraftBoon=${hasCampcraft ? 'YES' : 'NO'}.`;
+    }
+
     if (sub === 'reset') {
       resetWaysState();
       surfacePlayer?.();
       return 'Ways of Tamriel state reset.';
     }
 
-    return 'Usage: ways <status|unlock|swear|release|rank|deeds|synergy|harmony|oathlimit|primer|reset>';
+    return 'Usage: ways <status|unlock|swear|release|rank|deeds|synergy|harmony|oathlimit|primer|arrow|trap|track|quarry|blaze|bivouac|reset>';
   },
 );
 

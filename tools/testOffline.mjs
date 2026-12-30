@@ -58,6 +58,8 @@ const testFiles = [
   'test/systems/cohesion/coh_w5.test.js',
   'test/systems/dff_cohesion_contracts.test.js',
   'test/systems/ways_w1.test.js',
+  'test/systems/ways_w2_archery.test.js',
+  'test/systems/ways_w2_tracking.test.js',
   'test/systems/miniDungeons_clearing.test.js',
   'test/systems/miniDungeons_entrances.test.js',
   'test/world/worldOfDaggerfall/wod_expanded.test.js',

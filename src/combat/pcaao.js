@@ -1731,6 +1731,7 @@ export function pcaaoAttackDamage(
     wraps = null,
     parried = false,
     bypassMaterialImmunity = false,
+    rangerBow = null,
   } = {},
 ) {
   if (!attacker || !target) return 0;
@@ -1757,16 +1758,17 @@ export function pcaaoAttackDamage(
   }
   const struckWith = weapon; // WEAR-VANILLA: the weapon the blow is struck with - never a monster's stand-in below
   if (weapon) {
+    const effWepMat = Math.max(weapon.material ?? 0, rangerBow?.materialOverride ?? -1);
     if (modules.softMaterialRequirements) {
-      if (!bypassMaterialImmunity && (target.minMetalToHit ?? -1) > weapon.material) {
-        let m = F((target.minMetalToHit ?? -1) - weapon.material);
+      if (!bypassMaterialImmunity && (target.minMetalToHit ?? -1) > effWepMat) {
+        let m = F((target.minMetalToHit ?? -1) - effWepMat);
         m = m <= 0 ? F(1) : F(F(Math.min(F(m * F(0.2)), F(0.9)) - 1) * -1);
         matReqDamMulti = m;
       }
       skillID = weaponSkillOf(weapon);
       if (skillID === SKILLS.BluntWeapon) bluntWep = true;
     } else {
-      if (!bypassMaterialImmunity && (target.minMetalToHit ?? -1) > weapon.material) {
+      if (!bypassMaterialImmunity && (target.minMetalToHit ?? -1) > effWepMat) {
         if (isPlayer(attacker)) say?.(materialIneffectiveText());
         if (notes) notes.ineffective = true;
         return 0;
@@ -1890,13 +1892,16 @@ export function pcaaoAttackDamage(
     const wepMatHit = pcaaoWeaponToHit(weapon);
     chanceToHitMod += wepMatHit;
     if (notes?.diag?.toHitParts) notes.diag.toHitParts.weaponMatToHit = wepMatHit;
-    if (modules.rolePlayRealismArchery)
+    if (modules.rolePlayRealismArchery && !rangerBow?.cancelRRHoldPenalty)
       chanceToHitMod = rrAdjustWeaponHitChanceMod(chanceToHitMod, weaponAnimTime, weapon);
     if (pcaaoSuccessfulHit(attacker, target, chanceToHitMod, struckBodyPart, rolls, modules, notes)) {
       if (notes) notes.hit = true;
-      damage = pcaaoWeaponAttackDamage(attacker, target, damageModifiers, weaponAnimTime, weapon, rolls, modules, {
+      damage = pcaaoWeaponAttackDamage(attacker, target, damageModifiers, rangerBow?.cancelRRHoldPenalty ? 0 : weaponAnimTime, weapon, rolls, modules, {
         unaware: !!unaware,
       });
+      if (rangerBow?.active && Number.isFinite(rangerBow.dmgMult) && rangerBow.dmgMult !== 1 && damage > 0) {
+        damage = Math.max(1, Math.round(damage * rangerBow.dmgMult));
+      }
       const before = damage;
       damage = pcaaoBackstabDamage(damage, backstab, rolls, say);
       backstabbed(before, damage);
@@ -1991,6 +1996,9 @@ export function pcaaoAttackDamage(
     );
   }
   damage = pcaaoArmorPointsReduction(target, struckBodyPart, damage, rolls);
+  if (rangerBow?.active && rangerBow.armorPiercePct > 0 && preArmor > damage) {
+    damage = Math.min(preArmor, damage + Math.round((preArmor - damage) * rangerBow.armorPiercePct));
+  }
   const postArmor = damage;
   if (notes?.diag?.damage) {
     notes.diag.damage.rawDamage = preArmor;

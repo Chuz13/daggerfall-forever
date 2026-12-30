@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Slévá umění Pěvce meče se zářivou stráž�
 ways.synergy.resonance.name,Souzvuk povolání
 ways.synergy.resonance.epithet,Poutník Dvou Cest
 ways.synergy.resonance.desc,"Jakékoli dvě aktivní Cesty ladí v souzvuku, dávají +5 % rychlejší postup skutků a dvojí přízvisko."
+input.action.cycleArrow,Přepnout typ šípů
+ways.arrow.standard,Šíp
+ways.arrow.broadhead,Lovecký šíp
+ways.arrow.silverBodkin,Stříbrný průrazný šíp
+ways.arrow.venomBarbed,Jedovatý ostnatý šíp
+ways.arrow.pitchFire,Smolný zápalný šíp
+ways.arrow.hoarfrost,Jinovatkový šíp
+ways.arrow.aetherFlare,Éterový světelný šíp
+ways.arrow.tag.std,BĚŽ
+ways.arrow.tag.brd,LOV
+ways.arrow.tag.slv,STŘ
+ways.arrow.tag.vnm,JED
+ways.arrow.tag.fir,OHŇ
+ways.arrow.tag.frs,MRZ
+ways.arrow.tag.flr,SVĚ
+ways.arrow.cycled,Toulec nastaven na {name} ({count}).
+ways.arrow.fallback,Poslední {name} došel; saháte po běžných šípech.
+ways.arrow.noneCarried,V batohu nemáte žádné jiné typy šípů.
+ways.arrow.campfireRelit,Smolný šíp znovu rozhoří vyhaslé ohniště.
+ways.arrow.flareLit,Éterová světlice jasně plane a láká zvědavé oči.
+ways.fletch.batch5,Vyrobit x5
+ways.bow.sweetSpot,Dokonalý nátah!
+ways.bow.overHoldCancel,Paže vám slábnou a tětiva povoluje.
+ways.bow.pinningShot,Podseknutí zpomaluje cíl {target}!
+ways.bow.interruptShot,Šíp vyvádí {target} z rovnováhy uprostřed nápřahu!
+ways.bow.ambushShot,Výstřel ze zálohy! ({mult}x)
+ways.trap.ironJaw,Železná past
+ways.trap.briarCaltrops,Trnové nášlapné ježky
+ways.trap.pitchFirepot,Smolný ohnivý hrnec
+ways.trap.huntersLure,Lovecká návnada
+ways.trap.frostVenomSnare,Mrazivě jedovatá léčka
+ways.trap.arming,Nastražování: {name}...
+ways.trap.tossing,Vrhání: {name}...
+ways.trap.placed,{name} nastražena.
+ways.trap.reclaimed,Získáno zpět: {name}.
+ways.trap.reclaimHint,[E] Sebrat {name}
+ways.trap.capReached,Máte již nastraženo {cap} pastí; nejstarší neškodně sklapne.
+ways.trap.busy,Teď nelze nastražit past.
+ways.trap.winded,Jste příliš zadýchaní na nastražení pasti.
+ways.trap.cancelled,Nastražování pasti bylo přerušeno.
+ways.trap.triggered,{name} sklapne na {target}!
+ways.trap.detonated,Váš šíp odpálí {name}!
+ways.trap.lureActive,Vůně a cinkot návnady lákají blízké nepřátele.
+ways.trap.coopDisabled,Polní pasti nejsou při hře online dostupné.
+ways.hud.trapsChip,Pasti
+ways.bushcraft.fieldDress,Stáhnout kořist
+ways.bushcraft.fieldDressDone,Zpracován úlovek ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Nezbylo nic použitelného ke zpracování.
+ways.bushcraft.bivouacSet,Rozbit zvědský bivak — navzdory divočině jste si dobře odpočinuli.
+ways.bushcraft.bivouacGuarded,Váš věrný společník drží stráž u bivaku.
+ways.ranger.blaze.name,Značení cesty
+ways.ranger.blaze.automapNote,Značka cesty
+ways.ranger.blaze.marked,Křídou vyryjete značku na podlahu a zanesete ji do mapy.
+ways.track.wildTrail,Čerstvá stopa
+ways.track.campTrail,Stopy po sběru
+ways.track.woundedPrey,Zraněná kořist
+ways.track.whisperBlood,Čerstvé karmínové kapky značí stopu raněné kořisti vpředu.
+ways.track.whisperPaw,Hluboké otisky tlap v hlíně — nedávno tu prošli predátoři.
+ways.track.whisperClaw,Ostré rýhy od drápů brázdí zemi vpředu.
+ways.track.whisperHoof,Těžké otisky kopyt protínají stezku.
+ways.track.whisperDrag,"Pomalé, těžké brázdy po vlečení zbrázdily půdu."
+ways.track.whisperBoot,Čerstvé stopy bot vedou po zemi — poblíž jsou lapkové nebo zvědové.
+ways.track.quarryLocked,Kořist označena: {name}.
+ways.track.listenHeard,Za dveřmi se ozývají kroky ({count}).
+ways.track.coldDraft,Z nedalekého kamene vane slabý chladný průvan.
+ways.track.intelTopicLabel,Vyměnit zprávy ze stezek
+ways.track.intelQuestion,Jaké zprávy přinesli zvědové a poutníci z cest?
+ways.track.intelHudGranted,Získány zprávy o cestách od místních stopařů (24 h).
+ways.track.intelAlreadyDone,Dnes jste si už v této provincii vyměnili poznámky o stezkách. Vraťte se po úsvitu.
+ways.track.intelReplyHotspot,Vyměníte si značky a varování pro cesty před vámi a dozvíte se o čerstvých stopách u {place}.
+ways.track.intelReplyTavern,Porovnáte stopařská znamení a zvěsti se štamgasty a zajistíte si dnes bezpečnější cestu.
+ways.track.intelReplyTraveler,Porovnáte cestovní znamení s poutníkem u krbu a vytyčíte si bezpečnější stezky na další den.
+ways.track.travelerIntelOpt,[Poznámky ze stezek] Porovnat cestovní znamení a stopy

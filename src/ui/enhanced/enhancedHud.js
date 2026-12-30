@@ -135,6 +135,9 @@ import { esRelicHudChips } from '../../systems/esRelics/esRelics.js';
 import { conjurationHudChips } from '../../systems/skills/builtinConjuration.js';
 import { weaponPoisonHudChips } from '../../systems/alchemy/weaponPoison.js';
 import { activeWayHudChips } from '../../systems/ways/waysCore.js';
+import { arrowCounterLabelFor, cycleSelectedArrow } from '../../systems/ways/rangerArrows.js';
+import { trapArmingState } from '../../systems/ways/rangerTraps.js';
+import { registerArrowLabelProvider } from '../hud/hud.js';
 import { mentorHudTile } from '../../systems/mentorText.js';   // MENTOR2: mentoring's tile, read off the entity
 import { madeLevelHere } from '../../systems/madeLevel.js';   // EVENT-RULES: the made level under the player - its rules' tile
 import { regenPausedMs } from '../../systems/courtRules.js';
@@ -752,6 +755,59 @@ function build(doc) {
   const arrowText = el('span', 'hud-arrowtext');
   arrows.append(arrowGlyph, arrowText);
   arrows.style.display = 'none';
+  arrows.style.cursor = 'pointer';
+  arrows.addEventListener('click', () => {
+    const ent = last._vitals;
+    if (!ent) return;
+    const res = cycleSelectedArrow(ent, 1);
+    if (res?.message) globalThis.__sceneContext?.say?.(res.message);
+    last.arrows = '';
+  });
+  arrows.addEventListener('wheel', (ev) => {
+    const ent = last._vitals;
+    if (!ent) return;
+    ev.preventDefault?.();
+    const res = cycleSelectedArrow(ent, ev.deltaY < 0 ? -1 : 1);
+    if (res?.message) globalThis.__sceneContext?.say?.(res.message);
+    last.arrows = '';
+  }, { passive: false });
+  // WAYS-W2: lightweight zero-art trap arming bar under crosshair (hidden when idle)
+  const trapArm = el('div', 'hud-traparm');
+  Object.assign(trapArm.style, {
+    position: 'fixed',
+    left: '50%',
+    top: '57%',
+    transform: 'translateX(-50%)',
+    minWidth: '150px',
+    padding: '4px 8px',
+    background: 'rgba(14, 12, 10, 0.82)',
+    border: '1px solid rgba(226, 168, 75, 0.65)',
+    borderRadius: '3px',
+    pointerEvents: 'none',
+    zIndex: '32',
+    display: 'none',
+    textAlign: 'center',
+    fontSize: '12px',
+    color: '#f3e7cf',
+  });
+  const trapArmLabel = el('div', 'hud-traparm-label');
+  const trapArmTrack = el('div', 'hud-traparm-track');
+  Object.assign(trapArmTrack.style, {
+    height: '5px',
+    marginTop: '3px',
+    background: 'rgba(255, 255, 255, 0.16)',
+    borderRadius: '2px',
+    overflow: 'hidden',
+  });
+  const trapArmFill = el('div', 'hud-traparm-fill');
+  Object.assign(trapArmFill.style, {
+    height: '100%',
+    width: '0%',
+    background: '#e2a84b',
+  });
+  trapArmTrack.append(trapArmFill);
+  trapArm.append(trapArmLabel, trapArmTrack);
+  root.append(trapArm);
   top.append(compass);
 
   const foe = el('div', 'hud-foe');
@@ -1091,6 +1147,7 @@ function build(doc) {
     temp: { el: temp, glyph: tempGlyph, num: tempNum, word: tempWord, mark: tempMark },   // TEMP-UI: the temperature plate
     clock: { el: clock, glyph: clockGlyph, time: clockTime },
     arrows: { el: arrows, text: arrowText },
+    trapArm: { el: trapArm, label: trapArmLabel, fill: trapArmFill },
     stat, quickCap: cap, quickDiamond: diamond, top,   // UI3: the status widget, the caption it stands on, the diamond it may stand beside and the top block over it (its band is measured from them)
     renown, renownBox, renownFill, renownGhost, renownNum, adv,
     breath, breathFill, grip, gripFill, gripLabel, readied, reticle, cross, centreWord, cornerWord,
@@ -1555,6 +1612,7 @@ export function drawEnhancedHud(vitals, heading01, dt = 0, opts = {}) {
   drawTemp(vitals, live);   // TEMP-UI: the temperature plate
   drawClock();
   drawArrows(vitals, opts);
+  drawTrapArmingBar();
 }
 
 const padClock2 = (n) => String(Math.max(0, Math.floor(n))).padStart(2, '0');
@@ -1588,17 +1646,52 @@ function drawClock() {
 }
 
 function drawArrows(vitals, opts) {
+  registerArrowLabelProvider(arrowCounterLabelFor);
   const a = parts?.arrows;
   if (!a) return;
+  last._vitals = vitals;
   const res = arrowCountLabel(vitals, !!opts?.weaponSheathed);
-  const kind = !res ? '' : res.text === '∞' ? 'infinite' : (res.color?.[2] ?? 0) > (res.color?.[0] ?? 0) ? 'conjured' : 'real';
-  const sig = res ? `${res.text}|${kind}` : '';
+  const kind = !res
+    ? ''
+    : res.arrowTemplate
+      ? 'custom'
+      : res.text === '∞' || res.text === 'INF'
+        ? 'infinite'
+        : (res.color?.[2] ?? 0) > (res.color?.[0] ?? 0)
+          ? 'conjured'
+          : 'real';
+  const sig = res ? `${res.text}|${kind}|${res.arrowTemplate ?? 131}` : '';
   if (last.arrows === sig) return;
   last.arrows = sig;
   if (!res) { a.el.style.display = 'none'; return; }
   a.el.style.display = '';
   a.el.dataset.kind = kind;
   a.text.textContent = res.text;
+  if (res.arrowTemplate && Array.isArray(res.color)) {
+    a.text.style.color = `rgb(${res.color[0]}, ${res.color[1]}, ${res.color[2]})`;
+  } else {
+    a.text.style.color = '';
+  }
+}
+
+function drawTrapArmingBar() {
+  const bar = parts?.trapArm;
+  if (!bar) return;
+  const st = trapArmingState();
+  if (!st) {
+    if (last.trapArm !== '') {
+      last.trapArm = '';
+      bar.el.style.display = 'none';
+    }
+    return;
+  }
+  const pct = Math.round(st.progress01 * 100);
+  const sig = `${st.label}|${pct}`;
+  if (last.trapArm === sig) return;
+  last.trapArm = sig;
+  bar.el.style.display = 'block';
+  bar.label.textContent = st.label;
+  bar.fill.style.width = `${pct}%`;
 }
 
 /**

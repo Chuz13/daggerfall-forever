@@ -13675,3 +13675,76 @@ ways.synergy.dawn_singer.desc,Fuses the Sword-Singer discipline with either the 
 ways.synergy.resonance.name,Dual-Calling Resonance
 ways.synergy.resonance.epithet,Walker of Two Paths
 ways.synergy.resonance.desc,"Any two active Ways harmonize, granting +5% faster deed progression and a dual-calling epithet."
+input.action.cycleArrow,Cycle arrow type
+ways.arrow.standard,Arrow
+ways.arrow.broadhead,Broadhead Arrow
+ways.arrow.silverBodkin,Silver-Bodkin Arrow
+ways.arrow.venomBarbed,Venom-Barbed Arrow
+ways.arrow.pitchFire,Pitch-Fire Arrow
+ways.arrow.hoarfrost,Hoarfrost Arrow
+ways.arrow.aetherFlare,Aether-Flare Arrow
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,BRD
+ways.arrow.tag.slv,SLV
+ways.arrow.tag.vnm,VNM
+ways.arrow.tag.fir,FIR
+ways.arrow.tag.frs,FRS
+ways.arrow.tag.flr,FLR
+ways.arrow.cycled,Quiver set to {name} ({count}).
+ways.arrow.fallback,Last {name} spent; drawing standard arrows.
+ways.arrow.noneCarried,No other arrow types in your pack.
+ways.arrow.campfireRelit,Your pitch-fire arrow kindles the cold campfire.
+ways.arrow.flareLit,"The aether-flare burns bright, drawing curious eyes."
+ways.fletch.batch5,Fletch x5
+ways.bow.sweetSpot,True draw!
+ways.bow.overHoldCancel,Your arms give out; the bowstring slackens.
+ways.bow.pinningShot,Hamstring shot slows {target}!
+ways.bow.interruptShot,Shot staggers {target} mid-swing!
+ways.bow.ambushShot,Ambush shot! ({mult}x)
+ways.trap.ironJaw,Iron Jaw Trap
+ways.trap.briarCaltrops,Briar Caltrops
+ways.trap.pitchFirepot,Pitch Firepot
+ways.trap.huntersLure,Hunter's Lure
+ways.trap.frostVenomSnare,Frost-Venom Snare
+ways.trap.arming,Arming {name}...
+ways.trap.tossing,Tossing {name}...
+ways.trap.placed,{name} armed.
+ways.trap.reclaimed,Recovered {name}.
+ways.trap.reclaimHint,[E] Reclaim {name}
+ways.trap.capReached,You already have {cap} traps set; the oldest springs harmlessly.
+ways.trap.busy,Cannot set a trap right now.
+ways.trap.winded,Too winded to set a trap.
+ways.trap.cancelled,Trap placement interrupted.
+ways.trap.triggered,{name} springs on {target}!
+ways.trap.detonated,Your arrow detonates the {name}!
+ways.trap.lureActive,The lure's scent and chime draw nearby foes.
+ways.trap.coopDisabled,Field traps are unavailable while playing online.
+ways.hud.trapsChip,Traps
+ways.bushcraft.fieldDress,Field-Dress
+ways.bushcraft.fieldDressDone,Field-dressed {target}: {loot}.
+ways.bushcraft.fieldDressNothing,Nothing usable left to field-dress.
+ways.bushcraft.bivouacSet,Scout's Bivouac pitched — rested soundly despite the wilds.
+ways.bushcraft.bivouacGuarded,Your bonded companion keeps watch over the bivouac.
+ways.ranger.blaze.name,Blaze Trail
+ways.ranger.blaze.automapNote,Trail Blaze
+ways.ranger.blaze.marked,You score a chalk blaze upon the floor and mark your map.
+ways.track.wildTrail,Fresh trail
+ways.track.campTrail,Foraging tracks
+ways.track.woundedPrey,Wounded prey
+ways.track.whisperBlood,Fresh crimson droplets mark a wounded trail ahead.
+ways.track.whisperPaw,Deep pawprints press into the earth—predators passed not long ago.
+ways.track.whisperClaw,Raked claw marks score the ground ahead.
+ways.track.whisperHoof,Heavy hoofprints cut across the trail.
+ways.track.whisperDrag,"Slow, heavy drag furrows scar the dirt."
+ways.track.whisperBoot,Fresh bootprints lead along the ground—bandits or scouts nearby.
+ways.track.quarryLocked,Quarry marked: {name}.
+ways.track.listenHeard,Footsteps stir beyond the door ({count}).
+ways.track.coldDraft,"A faint, cold draft whispers from the stone nearby."
+ways.track.intelTopicLabel,Exchange Trail Reports
+ways.track.intelQuestion,What word have scouts and travelers brought off the roads?
+ways.track.intelHudGranted,Road Intel gained from local trail reports (24h).
+ways.track.intelAlreadyDone,You have already compared trail notes in this province today. Come back after sunrise.
+ways.track.intelReplyHotspot,"You trade trail marks and warnings for the roads ahead, and learn of recent spoor near {place}."
+ways.track.intelReplyTavern,"You compare trail signs and rumors with the regulars, securing safer passage along the roads today."
+ways.track.intelReplyTraveler,"You compare road signs with the traveler by the hearth, charting safer trails for the next day."
+ways.track.travelerIntelOpt,[Trail Notes] Compare road signs and tracks

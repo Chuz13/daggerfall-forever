@@ -588,6 +588,11 @@ export class EnemyAI {
     this.overreachUntil = 0;   // TELL4: a missed telegraphed blow's punish window ends here, on the brain's clock (ai/tactics.js)
     this.overreached = false;  // per-step: overreached - CanAct false as staggered, its swing's follow-through standing (no Hurt)
     this.roarUntil = 0;        // RVN4: a last stand's roar holds it here, on the brain's clock, the Enhanced AI switch off (on, its ring's wind-up holds it)
+    this.rootUntil = 0;        // WAYS-W2: trap root (#785 Iron Jaw) on tacticsNow() clock - stops motion, allows facing/melee in reach
+    this.rooted = false;
+    this.slowUntil = 0;        // WAYS-W2: movement slow (Pinning Shot, Hoarfrost, Caltrops, Frost-Venom) on tacticsNow() clock
+    this.slowMult = 1;
+    this._investigate = null;  // WAYS-W2: { pos, until, pace } non-lethal investigation point (#775 Flare / #788 Lure)
     this._dist = Infinity;
     // P13 stealth state (EnemySenses fields)
     this.hasEncounteredPlayer = false;
@@ -1737,6 +1742,22 @@ export class EnemyAI {
     this.justEncountered = false;
   }
 
+  /**
+   * WAYS-W2: Lures an unalerted foe to walk toward `point` at `pace` for `durationS` while `_senses()`
+   * keeps running normally (cancels immediately when the foe sees or detects a target).
+   */
+  investigate(point, { durationS = 6, pace = 0.65 } = {}) {
+    if (!point || typeof point.length !== 'number' || point.length < 3) return false;
+    if (!Number.isFinite(point[0]) || !Number.isFinite(point[1]) || !Number.isFinite(point[2])) return false;
+    if (this.inSight || this.detected) return false;
+    this._investigate = {
+      pos: [point[0], point[1], point[2]],
+      until: this._clock + Math.max(0.5, Number(durationS) || 6),
+      pace: Math.max(0.2, Math.min(1.0, Number(pace) || 0.65)),
+    };
+    return true;
+  }
+
   /** CREW-COMPANIONS: whether a companion turns to its leader this step. He fights a foe within the leash of his
    *  LEADER that he can pursue; otherwise he keeps to the leader. AUDIT CC-B3/B4: once drawn past the leash he is
    *  RETURNING - every target dropped, the secondary one too (a struck companion's attacker was pinned back on the next
@@ -1969,6 +1990,8 @@ export class EnemyAI {
     // asked (the sprite stands at its swing's follow-through). `locked` carries both wherever the stagger's lock reads.
     const overreached = this.overreachUntil > 0 && tacticsNow() < this.overreachUntil;
     this.overreached = overreached;
+    const rooted = this.rootUntil > 0 && tacticsNow() < this.rootUntil;
+    this.rooted = rooted;
     const locked = staggered || overreached || (this.roarUntil > 0 && tacticsNow() < this.roarUntil);   // RVN4: a roar's hold
     // AUDIT 26 F010: CanAct, EXPOSED. HandleParalysis and
     // KnockbackMovement clear it (:255, :317) and the attack/cast
@@ -2100,7 +2123,26 @@ export class EnemyAI {
     // transform starts; the port's `moving` is a LATCH the classic
     // tick sets, and a latch left standing would walk the Seducer on
     // for up to a classic tick after DFU's has stopped dead.
-    if (paralyzed || paused || locked || !(this.isHostile || foeTarget)) this.moving = false;
+    if (paralyzed || paused || locked || rooted || !(this.isHostile || foeTarget)) this.moving = false;
+    // WAYS-W2: non-lethal investigation walk (#775 Flare / #788 Lure) while unalerted; _senses() already ran above!
+    let investigating = false;
+    if (this._investigate) {
+      if (this.inSight || this.detected || paralyzed || paused || locked || rooted || this._clock >= this._investigate.until) {
+        this._investigate = null;
+      } else {
+        const ip = this._investigate.pos;
+        const idx = ip[0] - this.feet[0], idz = ip[2] - this.feet[2];
+        const idist = Math.hypot(idx, idz);
+        if (idist <= 1.2) {
+          this.moving = false;
+          this._investigate = null;
+        } else {
+          this.yaw = Math.atan2(idx, idz);
+          this.moving = true;
+          investigating = true;
+        }
+      }
+    }
     // CREW-COMPANIONS: a companion (the host's `follow`) with no foe to fight - or one chased too far from its
     // leader - keeps to the leader instead: the pursuit's own turn-then-walk, aimed at the leader's feet.
     this._following = follows;
@@ -2212,7 +2254,7 @@ export class EnemyAI {
     // under a parked foe leaves it frozen mid-air until it next
     // pursues - accepted: foes never ride movers (pre-C11 statics
     // did not either).
-    this._walkStep(dt, this._following ? this._followPace : 1);   // COMPANION-TRAIL: a follower fallen back hurries
+    this._walkStep(dt, investigating ? (this._investigate?.pace ?? 0.65) : (this._following ? this._followPace : 1));   // COMPANION-TRAIL & WAYS-W2 investigate
   }
 
   /** The grounded walker's step - _step's tail (the comment above its call), and a frightened foe's run (_fleeStep):
@@ -2241,7 +2283,8 @@ export class EnemyAI {
         if (this._tacDir) { this._tacDir = null; this._tacBlocked = true; this.moving = false; }   // TACT2: a wall or a drop behind it: it stands its ground (AUDIT TACT A1: and the brain hears of it; TACT5: for the rest of the classic tick too - never walked on the way it faces, into a detour)
         else this._detourIfDue(dir2d);
       } else {
-        const sp = this.speed * (this._tacDir ? this._tacSpeed : 1) * pace;   // TACT2: the brain's step at its share of a walk; ARENA-FIX 8: a walk to a mark at its pace (1 everywhere else - AUDIT PRE-MERGE 1003 D1: the walk's step's own, so none outlives the walk)
+        const slowFactor = this.slowUntil > 0 && tacticsNow() < this.slowUntil ? Math.max(0.25, Math.min(1, this.slowMult || 1)) : 1;
+        const sp = this.speed * (this._tacDir ? this._tacSpeed : 1) * pace * slowFactor;   // TACT2 & WAYS-W2 slow
         dxm = dir2d[0] * sp * dt;
         dzm = dir2d[2] * sp * dt;
       }
@@ -2303,6 +2346,7 @@ export class EnemyAI {
   resumeLive() {
     this.target = null; this.secondaryTarget = null; this.targetSenses = null;
     this.lastKnownTargetPos = null; this.oldLastKnownTargetPos = null; this.predictedTargetPos = null; this._predictedTargetPosWithoutLead = null;
+    this.rootUntil = 0; this.rooted = false; this.slowUntil = 0; this.slowMult = 1; this._investigate = null;
     this.lastHadLOSTimer = 0; this.giveUpTimer = 0; this.classicTargetUpdateTimer = 0;
     this._standAfresh();
   }
@@ -2347,7 +2391,7 @@ export class EnemyAI {
    *  move once. */
   offsetOrigin(offset) {
     const moved = new Set();
-    for (const p of [this.feet, this.destination, this.detourDestination, this.lastKnownTargetPos, this.oldLastKnownTargetPos, this.predictedTargetPos, this._predictedTargetPosWithoutLead, this.fleeFrom]) {   // WERE-FRIGHT: the point a run is from
+    for (const p of [this.feet, this.destination, this.detourDestination, this.lastKnownTargetPos, this.oldLastKnownTargetPos, this.predictedTargetPos, this._predictedTargetPosWithoutLead, this.fleeFrom, this._investigate?.pos]) {   // WERE-FRIGHT & WAYS-W2 investigate
       if (!p || moved.has(p)) continue;
       moved.add(p);
       p[0] += offset[0]; p[1] += offset[1]; p[2] += offset[2];
