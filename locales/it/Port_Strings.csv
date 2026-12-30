@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Schierarsi con [{f2}] per raccogliere la l
 ways.druid.nature.poacherCamp.c2atk,2. Aiutare [{f2}] a catturare la preda per una quota delle pelli
 ways.druid.nature.cursedBeast.c4,2. Abbattere subito la bestia tormentata e prenderne la pelle
 ways.druid.nature.encroachment.c4,2. Schierarsi con [{f2}] per abbattere legname per il villaggio
+ways.wildcraft.ui.satchel,Bisaccia da campo di erboristeria selvatica
+ways.wildcraft.ui.forage,Raccogli flora selvatica
+ways.wildcraft.ui.prepare,Prepara
+ways.trap.disabled,Le trappole del ramingo sono attualmente disattivate.
+ways.trap.blocked,Impossibile innescare la trappola ora.
+ways.druid.form.noCast,Non puoi lanciare incantesimi in forma bestiale.
+ways.fletch.title,Impennatura da campo
+ways.arrow.selectStandard,Seleziona frecce comuni

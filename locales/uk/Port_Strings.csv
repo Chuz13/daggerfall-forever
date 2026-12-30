@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Стати на бік [{f2}] задля �
 ways.druid.nature.poacherCamp.c2atk,2. Допомогти [{f2}] втримати здобич за частку шкур
 ways.druid.nature.cursedBeast.c4,2. Добити змученого звіра й забрати його шкуру
 ways.druid.nature.encroachment.c4,2. Стати на бік [{f2}] і нарубати лісу для села
+ways.wildcraft.ui.satchel,Польова торба дикого травництва
+ways.wildcraft.ui.forage,Зібрати дикі трави
+ways.wildcraft.ui.prepare,Приготувати
+ways.trap.disabled,Пастки слідопита наразі вимкнено.
+ways.trap.blocked,Зараз неможливо встановити пастку.
+ways.druid.form.noCast,У звіриній подобі не можна чаклувати.
+ways.fletch.title,Польове виготовлення стріл
+ways.arrow.selectStandard,Обрати звичайні стріли

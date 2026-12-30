@@ -139,6 +139,10 @@ export function createRangerTrapHost(deps = {}) {
    * }>} */
   const _zones = [];
 
+  /** Active Iron Jaw (#785) 8s bleed DoTs ticked cleanly across all scenes. */
+  /** @type {Array<{ foe: any, dps: number, remainingS: number, tickAccumS: number }>} */
+  const _bleeds = [];
+
   let _nextId = 1;
   let _clockS = 0;
   const _cleanupKey = `rangerTrapHost:${Math.random().toString(36).slice(2, 8)}`;
@@ -157,6 +161,7 @@ export function createRangerTrapHost(deps = {}) {
   function clear() {
     while (_traps.length > 0) retireTrapAt(_traps.length - 1);
     _zones.length = 0;
+    _bleeds.length = 0;
   }
 
   function deployTrap(defOrIdx, pos, opts = {}) {
@@ -246,6 +251,9 @@ export function createRangerTrapHost(deps = {}) {
         forceStaggerFoe(foe.ai, foe.entity, Math.min(1.0, rootS * 0.5), { source: 'trap' });
       }
       deps.dealDamage?.(foe, dmg, { source: 'trap', trapIndex: 785, bleedS: 8, bleedDps: 3 + rank });
+      if (foe && !foe.dead) {
+        _bleeds.push({ foe, dps: Math.max(1, Math.round((3 + rank) * pot)), remainingS: 8.0, tickAccumS: 0 });
+      }
       checkTownCrime(tr, foe);
       deps.say?.(t('ways.trap.triggered', '{name} springs on {target}!', { name, target: foe?.entity?.name ?? 'foe' }));
       tr.armed = false;
@@ -258,8 +266,9 @@ export function createRangerTrapHost(deps = {}) {
       // #786 Briar Caltrops: -45% slow + stamina drain on pass, up to 4 passes
       const dmg = Math.max(1, Math.round((4 + rank) * pot));
       if (foe?.ai) {
+        const prevSlow = foe.ai.slowUntil > nowS ? (Number(foe.ai.slowMult) || 1) : 1;
         foe.ai.slowUntil = Math.max(Number(foe.ai.slowUntil) || 0, nowS + 3.0);
-        foe.ai.slowMult = Math.min(Number(foe.ai.slowMult) || 1, 0.55);
+        foe.ai.slowMult = Math.min(prevSlow, 0.55);
       }
       drainFoeFatigueWithClassicFallback(foe, Math.round(14 * pot) * FATIGUE_MULTIPLIER, { nowS });
       deps.dealDamage?.(foe, dmg, { source: 'trap', trapIndex: 786 });
@@ -292,7 +301,9 @@ export function createRangerTrapHost(deps = {}) {
         slowS: 0,
         fatigueFp: 0,
       });
-      deps.impactFx?.()?.spawn?.('fire', tr.pos, { radius: def.blastRadiusM });
+      const fx = deps.impactFx?.();
+      if (fx?.burst) fx.burst('fire', tr.pos, { area: def.blastRadiusM, ground: tr.pos[1] });
+      else fx?.spawn?.('fire', tr.pos, { radius: def.blastRadiusM });
       if (opts.arrowDetonated) {
         deps.say?.(t('ways.trap.detonated', 'Your arrow detonates the {name}!', { name }));
       } else if (foe) {
@@ -315,8 +326,9 @@ export function createRangerTrapHost(deps = {}) {
         const d = Math.hypot(f.ai.feet[0] - tr.pos[0], f.ai.feet[2] - tr.pos[2]);
         if (d <= def.blastRadiusM) {
           if (f.ai) {
+            const prevSlow = f.ai.slowUntil > nowS ? (Number(f.ai.slowMult) || 1) : 1;
             f.ai.slowUntil = Math.max(Number(f.ai.slowUntil) || 0, nowS + 6.0);
-            f.ai.slowMult = Math.min(Number(f.ai.slowMult) || 1, 0.60);
+            f.ai.slowMult = Math.min(prevSlow, 0.60);
           }
           drainFoeFatigueWithClassicFallback(f, Math.round(22 * pot) * FATIGUE_MULTIPLIER, { nowS });
           const poisonDmg = isTargetImmuneToAlchemyPoison(f.entity) ? 0 : Math.round(4 * pot);
@@ -335,7 +347,9 @@ export function createRangerTrapHost(deps = {}) {
         slowS: 2.0,
         fatigueFp: 8,
       });
-      deps.impactFx?.()?.spawn?.('frost', tr.pos, { radius: def.blastRadiusM });
+      const fx = deps.impactFx?.();
+      if (fx?.burst) fx.burst('frost', tr.pos, { area: def.blastRadiusM, ground: tr.pos[1] });
+      else fx?.spawn?.('frost', tr.pos, { radius: def.blastRadiusM });
       if (opts.arrowDetonated) {
         deps.say?.(t('ways.trap.detonated', 'Your arrow detonates the {name}!', { name }));
       } else if (foe) {
@@ -442,12 +456,26 @@ export function createRangerTrapHost(deps = {}) {
       }
 
       // Owner-only subtle ground ring (<= 18m, hidden in ?shot)
-      if (!isShot && tr.armed && fx?.emitRing && isFinitePos3(pPos)) {
+      if (!isShot && tr.armed && fx && (fx.emitRing || fx._decal) && isFinitePos3(pPos)) {
         tr.ringPulseS -= dt;
         if (tr.ringPulseS <= 0) {
           const distP = Math.hypot(tr.pos[0] - pPos[0], tr.pos[2] - pPos[2]);
           if (distP <= TRAP_OWNER_RING_MAX_M) {
-            fx.emitRing(tr.pos, tr.def.triggerRadiusM <= 4 ? tr.def.triggerRadiusM : 1.0, tr.def.ringColor);
+            const rad = tr.def.triggerRadiusM <= 4 ? tr.def.triggerRadiusM : 1.0;
+            if (fx.emitRing) {
+              fx.emitRing(tr.pos, rad, tr.def.ringColor);
+            } else if (fx._decal) {
+              const rc = tr.def.ringColor;
+              const look = { hot: rc, main: rc, end: rc };
+              fx._decal(look, [tr.pos[0], tr.pos[1] + 0.04, tr.pos[2]], {
+                r0: rad * 0.85,
+                r1: rad,
+                band: 0.08,
+                life: 1.35,
+                fadeIn: 0.15,
+                I: 0.55,
+              });
+            }
           }
           tr.ringPulseS = 1.4;
         }
@@ -519,8 +547,9 @@ export function createRangerTrapHost(deps = {}) {
         const d = Math.hypot(f.ai.feet[0] - z.pos[0], f.ai.feet[2] - z.pos[2]);
         if (d > z.radiusM) continue;
         if (z.slowS > 0 && f.ai) {
+          const prevSlow = f.ai.slowUntil > nowS ? (Number(f.ai.slowMult) || 1) : 1;
           f.ai.slowUntil = Math.max(Number(f.ai.slowUntil) || 0, nowS + z.slowS);
-          f.ai.slowMult = Math.min(Number(f.ai.slowMult) || 1, z.slowMult);
+          f.ai.slowMult = Math.min(prevSlow, z.slowMult);
         }
         if (z.fatigueFp > 0) {
           drainFoeFatigueWithClassicFallback(f, z.fatigueFp * FATIGUE_MULTIPLIER, { nowS });
@@ -529,6 +558,24 @@ export function createRangerTrapHost(deps = {}) {
           const skipPoison = z.kind === 'frostVenom' && isTargetImmuneToAlchemyPoison(f.entity);
           if (!skipPoison) deps.dealDamage?.(f, z.dps, { source: 'trapZone', element: z.kind === 'fire' ? 'fire' : 'frost' });
         }
+      }
+    }
+
+    // 3. Step Iron Jaw (#785) 8s bleed DoTs
+    for (let i = _bleeds.length - 1; i >= 0; i--) {
+      const bl = _bleeds[i];
+      if (!bl.foe || bl.foe.dead || (bl.foe.entity?.health ?? 1) <= 0) {
+        _bleeds.splice(i, 1);
+        continue;
+      }
+      bl.remainingS -= dt;
+      bl.tickAccumS += dt;
+      while (bl.tickAccumS >= 1.0 && !bl.foe.dead) {
+        bl.tickAccumS -= 1.0;
+        deps.dealDamage?.(bl.foe, bl.dps, { source: 'trapBleed', trapIndex: 785 });
+      }
+      if (bl.remainingS <= 0 || bl.foe.dead) {
+        _bleeds.splice(i, 1);
       }
     }
   }
@@ -547,8 +594,8 @@ export function createRangerTrapHost(deps = {}) {
     }
   }
 
-  // Register active-only HUD chip (0 chips when 0 traps deployed!)
-  registerWayHudChipProvider('ways:traps', () => {
+  // Register active-only HUD chip keyed by unique host id (0 chips when 0 traps deployed; dungeon dispose never nukes exterior!)
+  registerWayHudChipProvider(_cleanupKey, () => {
     if (_traps.length === 0) return [];
     const cap = maxActiveTraps();
     const label = t('ways.hud.trapsChip', 'Traps');
@@ -575,7 +622,7 @@ export function createRangerTrapHost(deps = {}) {
 
   function dispose() {
     clear();
-    registerWayHudChipProvider('ways:traps', null);
+    registerWayHudChipProvider(_cleanupKey, null);
     registerWaysCleanupHandler(_cleanupKey, null);
   }
 

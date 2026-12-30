@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Đứng về phía [{f2}] để thu hoạc
 ways.druid.nature.poacherCamp.c2atk,2. Giúp [{f2}] giữ con mồi để chia phần da thú
 ways.druid.nature.cursedBeast.c4,2. Hạ gục con thú bị hành hạ ngay lập tức và lấy bộ da
 ways.druid.nature.encroachment.c4,2. Đứng về phía [{f2}] đốn gỗ cho ngôi làng
+ways.wildcraft.ui.satchel,Túi Thảo Dược Dã Ngoại
+ways.wildcraft.ui.forage,Hái Thảo Mộc Hoang Dã
+ways.wildcraft.ui.prepare,Điều Chế
+ways.trap.disabled,Bẫy Kiểm Lâm hiện đang tắt.
+ways.trap.blocked,Không thể gài bẫy lúc này.
+ways.druid.form.noCast,Không thể niệm phép khi đang ở dạng thú.
+ways.fletch.title,Chế Tạo Tên Dã Ngoại
+ways.arrow.selectStandard,Chọn Mũi Tên Thường

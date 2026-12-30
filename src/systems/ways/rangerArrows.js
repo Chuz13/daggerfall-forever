@@ -18,11 +18,13 @@ import {
   registerCustomTemplates,
   registerAmmunition,
   registerOwnItemImage,
+  registerItemUseHandler,
   mintCondition,
   setItemFields,
 } from '../item/itemTemplates.js';
 import { addVendorTextures } from '../textureReplacement.js';
 import { registerBowAmmoResolver } from '../inventory.js';
+import { registerArrowLabelProvider } from '../../ui/hud/hud.js';
 import { adoptLight } from '../../render/lightId.js';
 import { t } from '../textManager.js';
 import { FIRE_MINUTES, fireLit, canStoke } from '../survival/camp.js';
@@ -748,9 +750,56 @@ export function spawnAetherFlareLight(pos, opts = {}) {
   return rec;
 }
 
-/** Pause-safe tick for active Aether-Flares + 10m invisibility reveal check. */
+/** @type {Array<{ foe: any, kind: 'bleed'|'poison'|'burn', dps: number, remainingS: number, tickAccumS: number }>} */
+const _arrowDots = [];
+
+/**
+ * Queues or refreshes a pause-safe Ranger special arrow DoT (`#770` bleed, `#772` poison, `#773` burn)
+ * ticked inside `tickAetherFlares(dt, { paused, dealDamage })`.
+ * @param {any} foe
+ * @param {'bleed'|'poison'|'burn'} kind
+ * @param {number} dps
+ * @param {number} durationS
+ */
+export function applyRangerArrowDot(foe, kind, dps, durationS) {
+  if (!foe || foe.dead || !(dps > 0) || !(durationS > 0)) return false;
+  const existing = _arrowDots.find((d) => d.foe === foe && d.kind === kind);
+  if (existing) {
+    existing.dps = Math.max(existing.dps, dps);
+    existing.remainingS = Math.max(existing.remainingS, durationS);
+    return true;
+  }
+  _arrowDots.push({ foe, kind, dps, remainingS: durationS, tickAccumS: 0 });
+  return true;
+}
+
+/** Pause-safe tick for active Aether-Flares + 10m invisibility reveal + Ranger arrow DoTs (`#770/#772/#773`). */
 export function tickAetherFlares(dt, ctx = {}) {
-  if (ctx.paused || !(dt > 0) || _flares.length === 0) return _flares;
+  if (ctx.paused || !(dt > 0)) return _flares;
+  // Tick Ranger arrow DoTs (#770 Broadhead bleed, #772 Venom-Barbed poison, #773 Pitch-Fire burn)
+  for (let i = _arrowDots.length - 1; i >= 0; i--) {
+    const dot = _arrowDots[i];
+    if (!dot.foe || dot.foe.dead || (dot.foe.entity?.health ?? 1) <= 0) {
+      _arrowDots.splice(i, 1);
+      continue;
+    }
+    dot.remainingS -= dt;
+    dot.tickAccumS += dt;
+    while (dot.tickAccumS >= 1.0 && !dot.foe.dead) {
+      dot.tickAccumS -= 1.0;
+      const dmg = Math.max(1, Math.round(dot.dps));
+      if (typeof ctx.dealDamage === 'function') {
+        ctx.dealDamage(dot.foe, dmg, { source: 'arrowDot', kind: dot.kind });
+      } else if (dot.foe.entity && Number.isFinite(dot.foe.entity.health)) {
+        dot.foe.entity.health = Math.max(0, dot.foe.entity.health - dmg);
+        if (dot.foe.entity.health <= 0) dot.foe.dead = true;
+      }
+    }
+    if (dot.remainingS <= 0 || dot.foe.dead) {
+      _arrowDots.splice(i, 1);
+    }
+  }
+  if (_flares.length === 0) return _flares;
   for (let i = _flares.length - 1; i >= 0; i--) {
     const fl = _flares[i];
     fl.remainingS -= dt;
@@ -795,15 +844,17 @@ export function offsetAetherFlares(offset) {
   }
 }
 
-/** Clears all active Aether-Flares (scene reset / QuickLoad / Ways off). */
+/** Clears all active Aether-Flares & arrow DoTs (scene reset / QuickLoad / Ways off). */
 export function clearAetherFlares() {
   for (const fl of _flares) fl.removeLight?.(fl.light);
   _flares.length = 0;
+  _arrowDots.length = 0;
 }
 
 /**
  * #773 Pitch-Fire Arrow world hook: relights a cold player-owned campfire within `radiusM`
  * using canonical `survival/camp.js` rules (`canStoke` / `FIRE_MINUTES`).
+ * Supports BOTH raw camp records (`{ pos, litUntil, mine }`) and `createCamps` entries (`{ rec, owner }`).
  * Never touches static dungeon braziers.
  * @param {ArrayLike<number>} pos
  * @param {Iterable<any>|null|undefined} camps
@@ -813,16 +864,20 @@ export function tryRelightPlayerCampfire(pos, camps, opts = {}) {
   if (!isFinitePos3(pos) || !camps) return null;
   const nowMin = Number.isFinite(opts.nowMin) ? /** @type {number} */ (opts.nowMin) : 0;
   const radiusM = Number.isFinite(opts.radiusM) ? /** @type {number} */ (opts.radiusM) : 2.6;
-  for (const camp of camps) {
-    if (!camp || !isFinitePos3(camp.pos)) continue;
-    const isMine = camp.mine !== false && (camp.owner == null || camp.owner === 'me' || camp.mine === true);
-    if (!isMine || fireLit(camp, nowMin)) continue;
-    if (!canStoke(camp, nowMin, true)) continue;
-    const d = Math.hypot(camp.pos[0] - pos[0], camp.pos[1] - pos[1], camp.pos[2] - pos[2]);
+  for (const entry of camps) {
+    if (!entry) continue;
+    const rec = entry.rec && isFinitePos3(entry.rec.pos) ? entry.rec : entry;
+    if (!rec || !isFinitePos3(rec.pos)) continue;
+    const isMine = entry.rec
+      ? entry.owner == null
+      : (rec.mine !== false && (rec.owner == null || rec.owner === 'me' || rec.mine === true));
+    if (!isMine || fireLit(rec, nowMin)) continue;
+    if (!canStoke(rec, nowMin, true)) continue;
+    const d = Math.hypot(rec.pos[0] - pos[0], rec.pos[1] - pos[1], rec.pos[2] - pos[2]);
     if (d <= radiusM) {
-      camp.litUntil = nowMin + FIRE_MINUTES;
+      rec.litUntil = nowMin + FIRE_MINUTES;
       opts.say?.(t('ways.arrow.campfireRelit', 'Your pitch-fire arrow kindles the cold campfire.'));
-      return camp;
+      return entry;
     }
   }
   return null;
@@ -831,6 +886,7 @@ export function tryRelightPlayerCampfire(pos, camps, opts = {}) {
 /**
  * Formats the live quiver arrow readout for `hud.js` `arrowCountLabel` (Classic, Enhanced Plus, Grimoire, Retro Mode).
  * Returns `null` when standard `#131` is selected so classic Starflight/Conjured/Real behavior stays 100% verbatim.
+ * `color` is normalized `[0..1]` RGBA for WebGL Classic HUD `drawText`; `cssColor` is CSS `rgb(...)` for DOM HUD.
  * @param {any} entity
  */
 export function arrowCounterLabelFor(entity) {
@@ -842,13 +898,31 @@ export function arrowCounterLabelFor(entity) {
   if (!def) return null;
   const count = countArrowStacks(entity, tpl);
   const tag = arrowShortTag(tpl);
+  const [r, g, b, a = 255] = def.hudColor;
   return {
     text: `${count} ${tag}`,
-    color: def.hudColor,
+    color: [r / 255, g / 255, b / 255, a / 255],
+    cssColor: `rgb(${r}, ${g}, ${b})`,
     arrowTemplate: tpl,
     tag,
     count,
   };
+}
+
+registerArrowLabelProvider(arrowCounterLabelFor);
+
+// Register inventory/hotbar Use handlers for custom arrows #770..#775 (selects that arrow in the quiver)
+for (const def of RANGER_ARROW_LIST) {
+  registerItemUseHandler(def.index, (item, list, ctx = {}) => {
+    if (!waysMasterOn() || !wayFeatureOn('ranger')) return null;
+    setSelectedArrowTemplate(def.index);
+    const pack = ctx?.localItems ?? ctx?.entity?.items ?? list;
+    const count = countArrowStacks(pack, def.index);
+    return {
+      kind: 'text',
+      text: t('ways.arrow.cycled', 'Quiver set to {name} ({count}).', { name: arrowDisplayName(def.index), count }),
+    };
+  });
 }
 
 registerBowAmmoResolver((list) => {

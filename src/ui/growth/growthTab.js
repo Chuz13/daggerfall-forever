@@ -53,7 +53,16 @@ import {
   chooseWayBoon,
   setActiveSynergy,
   setSelectedEpithet,
+  getWaysUiActions,
 } from '../../systems/ways/waysCore.js';
+import {
+  DRUID_WILDCRAFT_LIST,
+  BOTANICAL_FAMILIES,
+  druidHerbalismOn,
+  countBotanicalFamily,
+  craftWildcraftItem,
+  forageFloraStandalone,
+} from '../../systems/ways/druidWildcraft.js';
 
 export { GROWTH_PAGE_SECTIONS, growthPageAt };
 
@@ -570,6 +579,59 @@ function waysPage(detail, ctx) {
     panel.append(boonsWrap);
   }
 
+  // Druid Wildcraft Field Satchel & Standalone Forage Flora (real-player UI without console)
+  if (def.id === 'druid' && status === 'active' && druidHerbalismOn()) {
+    panel.append(el('div', 'way-section-head', t('ways.wildcraft.ui.satchel', 'Wildcraft Field Satchel')));
+    const satchelWrap = el('div', 'way-satchel');
+    const forageRow = el('div', 'way-actions');
+    const forageBtn = el('button', 'act way-btn', t('ways.wildcraft.ui.forage', 'Forage Wild Flora'));
+    forageBtn.type = 'button';
+    forageBtn.onclick = () => {
+      const uiActs = getWaysUiActions();
+      const res = uiActs?.forageFlora
+        ? uiActs.forageFlora({})
+        : forageFloraStandalone(entity, { px: 0, py: 0, day: 0, climate: 231 });
+      wayNotice = res?.message || (res?.ok ? t('ways.wildcraft.forage.found', 'You gather {count} wild herbs from the undergrowth.', { count: res.count ?? 1 }) : null);
+      ctx.render();
+    };
+    forageRow.append(forageBtn);
+    satchelWrap.append(forageRow);
+
+    const recGrid = el('div', 'way-boons');
+    for (const rDef of DRUID_WILDCRAFT_LIST) {
+      const rankOk = (entry?.rank ?? 0) >= rDef.minRank;
+      const reqParts = (rDef.ingredients ?? []).map((ing) => {
+        const fam = BOTANICAL_FAMILIES[ing.family];
+        const famLabel = fam ? t(fam.nameKey, fam.nameFallback) : ing.family;
+        const have = entity ? countBotanicalFamily(entity, ing.family) : 0;
+        return { text: `${famLabel} (${have}/${ing.count})`, ok: have >= ing.count };
+      });
+      const canCraft = rankOk && reqParts.every((x) => x.ok);
+      const card = el('div', `way-bucket-card way-satchel-row${rankOk ? '' : ' locked'}`);
+      const info = el('div', 'way-satchel-info');
+      info.append(
+        el('div', 'way-boon-name', `${t(rDef.nameKey, rDef.name)} (R-${ROMAN_RANK[rDef.minRank] || 'I'})`),
+        el('div', 'way-boon-desc', t(rDef.descKey, rDef.descFallback)),
+        el('div', 'way-bucket-meta', reqParts.map((x) => x.text).join(' · ')),
+      );
+      const cBtn = el('button', `act way-btn${canCraft ? ' primary' : ''}`, t('ways.wildcraft.ui.prepare', 'Prepare'));
+      cBtn.type = 'button';
+      cBtn.disabled = !canCraft;
+      cBtn.onclick = () => {
+        const uiActs = getWaysUiActions();
+        const res = uiActs?.craftWildcraft
+          ? uiActs.craftWildcraft(rDef.index, { free: false })
+          : craftWildcraftItem(rDef.index, entity, { free: false });
+        wayNotice = res?.message || null;
+        ctx.render();
+      };
+      card.append(info, cBtn);
+      recGrid.append(card);
+    }
+    satchelWrap.append(recGrid);
+    panel.append(satchelWrap);
+  }
+
   detail.append(panel);
 }
 
@@ -723,6 +785,10 @@ ${STAGE_CSS}
 .way-boon-card.chosen { border-color: #e0c36a; background: rgba(224, 195, 106, 0.14); }
 .way-boon-name { font-size: 13px; font-weight: 700; color: #f2dfa0; margin-bottom: 2px; }
 .way-boon-desc { font-size: 12px; color: #bfb6a0; line-height: 1.3; }
+.way-satchel { display: flex; flex-direction: column; gap: 8px; }
+.way-satchel-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.way-satchel-row.locked { opacity: 0.62; }
+.way-satchel-info { flex: 1 1 240px; min-width: 0; }
 .way-sheet-epithet { color: #e0c36a; font-style: italic; }
 `;
 /** The tab's own dress, once a document. */

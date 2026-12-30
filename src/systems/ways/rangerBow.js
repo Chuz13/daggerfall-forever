@@ -501,6 +501,27 @@ export function drainFoeFatigueWithClassicFallback(foe, rawAmount, opts = {}) {
 }
 
 /**
+ * Computes the effective Interrupt Shot `K_ARROW` weight BEFORE `dealDamage` runs so
+ * `blowK({ kind: 'arrow' })` honors Sweet-Spot (`1.0`) and `#771` Silver-Bodkin (`0.75` / `1.3` interrupt).
+ * @param {any} foe
+ * @param {any} attacker
+ * @param {number} [arrowTemplate]
+ * @param {any} [cadence]
+ */
+export function rangerArrowInterruptK(foe, attacker, arrowTemplate = STANDARD_ARROW_TEMPLATE, cadence = null) {
+  if (!foe || !attacker?.isPlayer || !waysMasterOn()) return 0.5;
+  const arrowTpl = Number.isInteger(arrowTemplate) ? arrowTemplate : STANDARD_ARROW_TEMPLATE;
+  const winding = windupHolds(foe.ai);
+  if (winding) {
+    if (arrowTpl === 771) return 1.3;
+    if (cadence?.isSweetSpot) return 1.0;
+  } else if (arrowTpl === 771) {
+    return 0.75;
+  }
+  return 0.5;
+}
+
+/**
  * Applies post-hit Ranger special shot effects:
  * - Deterministic Pinning / Hamstring Shot (Rank II+, Sweet-Spot on moving/charging foe)
  * - Interrupt Shot K_ARROW boost (1.0 Sweet-Spot / 1.3 #771 Silver-Bodkin)
@@ -542,8 +563,9 @@ export function resolveRangerArrowHitEffects(ctx) {
   // 2. Deterministic Pinning / Hamstring Shot (Rank II+, Sweet-Spot on moving or charging foe)
   const foeMovingOrCharging = Boolean(foe.ai?.moving || foe.ai?._tac?.state === 'dash');
   if (rangerActive && rank >= 2 && cadence?.isSweetSpot && foeMovingOrCharging && foe.ai) {
+    const prevSlow = foe.ai.slowUntil > nowS ? (Number(foe.ai.slowMult) || 1) : 1;
     foe.ai.slowUntil = Math.max(Number(foe.ai.slowUntil) || 0, nowS + BOW_CADENCE_CONST.pinningSlowS);
-    foe.ai.slowMult = Math.min(Number(foe.ai.slowMult) || 1, BOW_CADENCE_CONST.pinningSlowMult);
+    foe.ai.slowMult = Math.min(prevSlow, BOW_CADENCE_CONST.pinningSlowMult);
     out.pinned = true;
     const stag = drainFoeFatigueWithClassicFallback(foe, BOW_CADENCE_CONST.pinningFatigueFp * FATIGUE_MULTIPLIER, { nowS });
     if (stag) out.exhaustedStagger = true;
@@ -553,8 +575,9 @@ export function resolveRangerArrowHitEffects(ctx) {
   // 3. Arrow-specific fatigue drain (#772 Venom-Barbed / #774 Hoarfrost) + Hoarfrost slow
   const aMods = rangerArrowHitMods(arrowTpl, attacker, foe.entity, { rank, isInterrupt: winding });
   if (aMods.frostAoe && foe.ai) {
+    const prevSlow = foe.ai.slowUntil > nowS ? (Number(foe.ai.slowMult) || 1) : 1;
     foe.ai.slowUntil = Math.max(Number(foe.ai.slowUntil) || 0, nowS + aMods.frostAoe.slowS);
-    foe.ai.slowMult = Math.min(Number(foe.ai.slowMult) || 1, aMods.frostAoe.slowMult);
+    foe.ai.slowMult = Math.min(prevSlow, aMods.frostAoe.slowMult);
   }
   if (aMods.staminaDrainFp > 0) {
     const stag = drainFoeFatigueWithClassicFallback(foe, aMods.staminaDrainFp * FATIGUE_MULTIPLIER, { nowS });

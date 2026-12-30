@@ -197,3 +197,31 @@ test('COH-WAYS-W3-2: druidNatureHost & Sacred Grove exclude Frontier v2 strongho
   const saveSrc = readFileSync(join(ROOT, 'src/systems/save/save.js'), 'utf8');
   assert.match(saveSrc, /wildBond\?\.beasts/, 'save.js heldItemLists walks modData["dff.ways"].wildBond.beasts');
 });
+
+test('COH-WAYS-BH-1: world.js, hostMagic.js, useItem.js, and growthTab.js wire live player Ways entrypoints end-to-end', () => {
+  const worldSrc = readFileSync(join(ROOT, 'src/scenes/world.js'), 'utf8');
+  assert.match(worldSrc, /waysHost\?\.tryTriggerInnateSpell\?\.\(sp\)/, 'world.js must intercept innate way_* spells');
+  assert.match(worldSrc, /!isDruidCastingForm\(playerEntity\)/, 'world.js must gate normal spellcasting in non-casting Druid forms');
+  assert.match(worldSrc, /hasTideSkin\(e\)/, 'world.js must wire Tide-Skin into setWaterBreathingRule');
+  assert.match(worldSrc, /isWildBondKey\(key\)/, 'world.js openCompanionPack must handle Wild-Bond beasts');
+  assert.match(worldSrc, /buildWildBondTameSpec\(/, 'world.js must support Parley-OFF Wild-Bond taming');
+  assert.match(worldSrc, /checkArrowHitsTrap:/, 'world.js exterior arrows.update must wire checkArrowHitsTrap');
+  assert.match(worldSrc, /arrowTemplate:\s*shot\.arrowTemplate/, 'world.js exterior arrows.fire must pass arrowTemplate');
+  assert.match(worldSrc, /waysHost\?\.lights\?\.\(\)/, 'world.js must feed waysHost.lights() into withPlayerLights');
+  assert.match(worldSrc, /modStartLoad:[\s\S]{0,400}waysHost\?\.onSceneReset\?\.\(\)/, 'same-dungeon QuickLoad modStartLoad must reset waysHost');
+  const cyclePos = worldSrc.indexOf("act === 'CycleArrow'");
+  const extGatePos = worldSrc.indexOf("if (!townTalk.overlayActive && !isTacticalSimPaused() && (modes?.mode ?? 'exterior') === 'exterior')");
+  assert.ok(cyclePos > 0 && extGatePos > cyclePos, 'CycleArrow must sit above the exterior-only key gate so it works in dungeons/interiors');
+
+  const magicSrc = readFileSync(join(ROOT, 'src/scenes/hostMagic.js'), 'utf8');
+  assert.match(magicSrc, /onInnateSpell\s*=\s*null/, 'hostMagic.js must accept onInnateSpell');
+  assert.match(magicSrc, /if\s*\(onInnateSpell\?\.\(sp\)\)\s*return true;/, 'hostMagic.js readySpell must dispatch onInnateSpell');
+  assert.match(magicSrc, /impactFx:\s*\(\)\s*=>\s*fx/, 'hostMagic.js must expose impactFx() for Ways rings/bursts');
+
+  const useSrc = readFileSync(join(ROOT, 'src/systems/useItem.js'), 'utf8');
+  assert.match(useSrc, /applyPoisonToWeapon\(chosen,\s*item,\s*\{\s*entity\s*\}\)/, 'useItem.js must pass { entity } to applyPoisonToWeapon for #764');
+
+  const growthSrc = readFileSync(join(ROOT, 'src/ui/growth/growthTab.js'), 'utf8');
+  assert.match(growthSrc, /ways\.wildcraft\.ui\.satchel/, 'growthTab.js must render Druid Wildcraft Field Satchel');
+  assert.match(growthSrc, /ways\.wildcraft\.ui\.forage/, 'growthTab.js must render Forage Wild Flora button');
+});

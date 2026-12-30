@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Çürümüş özsuyu toplamak için [{f2}]
 ways.druid.nature.poacherCamp.c2atk,2. Kürklerden pay karşılığında [{f2}] ekibinin avı tutmasına yardım et
 ways.druid.nature.cursedBeast.c4,2. Azap çeken yaratığı doğrudan avla ve postunu al
 ways.druid.nature.encroachment.c4,2. Köy için kereste kesmek üzere [{f2}] tarafında yer al
+ways.wildcraft.ui.satchel,Yaban Otçuluğu Saha Çantası
+ways.wildcraft.ui.forage,Yabani Flora Topla
+ways.wildcraft.ui.prepare,Hazırla
+ways.trap.disabled,Korucu tuzakları şu anda devre dışı.
+ways.trap.blocked,Tuzak şu an kurulamaz.
+ways.druid.form.noCast,Canavar biçimindeyken büyü yapamazsın.
+ways.fletch.title,Saha Okçuluğu
+ways.arrow.selectStandard,Standart Okları Seç

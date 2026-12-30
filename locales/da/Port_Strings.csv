@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Stå på [{f2}]s side for at høste den fo
 ways.druid.nature.poacherCamp.c2atk,2. Hjælp [{f2}] med at sikre byttet for en andel af skindene
 ways.druid.nature.cursedBeast.c4,2. Nedlæg det plagede udyr direkte og tag dets skind
 ways.druid.nature.encroachment.c4,2. Stå på [{f2}]s side for at fælde tømmer til landsbyen
+ways.wildcraft.ui.satchel,Felttaske til vildurtelære
+ways.wildcraft.ui.forage,Sank vilde urter
+ways.wildcraft.ui.prepare,Tilbered
+ways.trap.disabled,Jægerfælder er slået fra lige nu.
+ways.trap.blocked,Kan ikke lægge fælden lige nu.
+ways.druid.form.noCast,Du kan ikke kaste besværgelser i dyreskikkelse.
+ways.fletch.title,Feltpilemageri
+ways.arrow.selectStandard,Vælg almindelige pile

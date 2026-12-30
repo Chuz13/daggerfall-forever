@@ -1139,8 +1139,11 @@ export function mwViewDrawBody(canvas, { proj, view, eye, feet, yaw, viewYaw = y
     return false;
   } // DRAGON-POV: the dragon's sprite carries its rider
   if (druidForcedThird) {
-    // WAYS-W3: In wild form draw MW 3D creature body only if active; otherwise return false so druidHost.draw2dBody() paints 2D MobileUnit
-    if (!mwCanThirdPerson() || !fpArm.thirdCreatureActive?.() || !mwCamera.thirdPerson()) return false;
+    // WAYS-W3: In wild form draw MW 3D creature body only once mesh is drawable; otherwise return false so druidHost.draw2dBody() paints 2D MobileUnit without blank frames
+    const creatureReady = typeof fpArm.thirdCreatureDrawable === 'function'
+      ? fpArm.thirdCreatureDrawable()
+      : fpArm.thirdCreatureActive?.();
+    if (!mwCanThirdPerson() || !creatureReady || !mwCamera.thirdPerson()) return false;
     return fpArm.drawThird(canvas, {
       proj,
       view,

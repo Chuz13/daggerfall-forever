@@ -13,9 +13,12 @@ import { setItemFields, mintCondition } from '../../src/systems/item/itemTemplat
 import { COMPANION_SLOTS, companionsWithYou } from '../../src/systems/companionSlots.js';
 import { restKind, restCost, restBlock, REST_KIND } from '../../src/systems/survival/rest.js';
 import { applyPoisonToWeapon } from '../../src/systems/alchemy/weaponPoison.js';
-import { CRISIS_EVENTS, DRUID_NATURE_EVENT_IDS } from '../../src/systems/living/crisisRegistry.js';
+import { CRISIS_EVENTS, DRUID_NATURE_EVENT_IDS, matchLivingCrisisEvent } from '../../src/systems/living/crisisRegistry.js';
 import { isSparProtected } from '../../src/systems/living/sparSurrender.js';
 import { buildParleyDealsSpec } from '../../src/systems/parley/parleyDialog.js';
+import { calculateAttackDamage } from '../../src/combat/formulas.js';
+import { herbKind } from '../../src/scenes/herbHost.js';
+import { companionPageShown } from '../../src/ui/companionRoster.js';
 import { resetWaysState, _ensureWaysSaveRegisteredForTests } from '../../src/systems/ways/waysStore.js';
 import {
   discoverWay,
@@ -291,11 +294,19 @@ test('W3-WC1: Wildcraft #760..#764 itemLaw clean, wildcraftYieldMult 1.5x, #761-
     assert.equal(lawfulItem(it), true);
   }
 
-  // Broad Botanical Families crafting spending directly from offlineProfessions Stores!
-  const mockStores = { 'herb:220:0': 2 };
+  // Broad Botanical Families crafting spending directly from canonical offlineProfessions Stores (p1:9 { own, bought })!
+  const mockStores = { 'p1:9': { material: 'p1:9', own: 2, bought: 0 } };
   const crafted = craftWildcraftItem(760, player, { stores: mockStores });
   assert.equal(crafted.ok, true);
-  assert.equal(mockStores['herb:220:0'], undefined, 'Spent directly from offlineProfessions Stores');
+  assert.equal(mockStores['p1:9'], undefined, 'Spent canonical p1:9 { own, bought } directly from offlineProfessions Stores');
+
+  // Regression: furniture indices (219..252) must NEVER count as herbs; real PlantIngredients1/2 (8..32) craft cleanly!
+  player.items.push(mintCondition(setItemFields({ group: 'Furniture', templateIndex: 220, stackCount: 5, weightInKg: 20, value: 50 })));
+  const blockedFurn = craftWildcraftItem(760, player);
+  assert.equal(blockedFurn.ok, false, 'Furniture #220 is never accepted as an herb');
+  player.items.push(mintCondition(setItemFields({ group: 'PlantIngredients1', templateIndex: 9, name: 'Green Leaves', stackCount: 2, weightInKg: 0.1, value: 10 })));
+  const fromPack = craftWildcraftItem(760, player);
+  assert.equal(fromPack.ok, true, 'Canonical PlantIngredients1 #9 Green Leaves crafts Living Poultice');
 
   // #764 Wyrd Pitch -> 1.5x yield on #772/#773/#774/#789 + +20% weaponPoison duration
   player.items.push(createWildcraftItem(DRUID_WILDCRAFT_TEMPLATES.wyrdPitchResin, 2, { ensureArt: false }));
@@ -361,12 +372,29 @@ test('W3-WC2: #762 Sacred Grove enforces Frontier v2 & water guards, shelters re
   const f1 = forageFloraStandalone(player, { px: 42, py: 42, day: 10, climate: 231, rng: () => 0.2 });
   assert.equal(f1.ok, true);
   assert.ok(f1.count >= 2);
+  assert.ok(f1.templateIndex >= 8 && f1.templateIndex <= 32, 'Forage Flora mints real PlantIngredients1/2 (8..32), never furniture');
+  assert.ok(f1.items[0].group === 'PlantIngredients1' || f1.items[0].group === 'PlantIngredients2');
   const fDup = forageFloraStandalone(player, { px: 42, py: 42, day: 10, climate: 231, rng: () => 0.2 });
   assert.equal(fDup.ok, false, 'capped at 1 forage per pixel per day');
-  const gh = gentleHarvestBonus(player, 220);
+  const gh = gentleHarvestBonus(player, 9);
   assert.equal(gh.active, true);
   assert.equal(gh.bonusCount, 1);
   assert.equal(gh.ignoreRainWet, true);
+
+  // Regression: herbKind.answered matches gatherHost.js (d, toast, { hauled, entity }) and grants +1 bonus herb
+  const beforeLen = player.items.length;
+  const hk = herbKind({ book: { track: () => ({ rank: 10, specs: {} }) } });
+  hk.answered({ material: 'p1:10' }, () => {}, { hauled: true, entity: player });
+  assert.ok(player.items.length > beforeLen || player.items.some((it) => it.templateIndex === 10), 'herbKind.answered grants Gentle Harvest bonus herb via gatherHost signature');
+
+  // Regression: #764 Wyrd Pitch claw coating procs venom on unarmed Druid claw hits via registerPlayerStrikeListener
+  const resin = createWildcraftItem(DRUID_WILDCRAFT_TEMPLATES.wyrdPitchResin, 1, { ensureArt: false });
+  player.items.push(resin);
+  useWildcraftItem(resin, player, { inCombat: false });
+  const targetFoe = { isPlayer: false, name: 'Bandit', level: 5, health: 80, maxHealth: 80, minMetalToHit: -1, armorValues: new Array(7).fill(0), stats: { strength: 40, agility: 40, speed: 40, endurance: 40, luck: 40 }, skills: new Array(35).fill(20), activeEffects: [] };
+  const strikeDmg = calculateAttackDamage(player, targetFoe, { weapon: null, rolls: () => 0.01, toHitMod: 100 });
+  assert.ok(strikeDmg > 0);
+  assert.ok(targetFoe.health < 80, `Wyrd Pitch claw venom applied bonus poison damage (foe HP ${targetFoe.health} < 80)`);
 });
 
 test('W3-ND1: All 4 Nature Defense events in CRISIS_EVENTS, 5s Cursed Beast cease-fire, Frontier v2 avoidance & Notice Board lead', () => {
@@ -431,4 +459,27 @@ test('W3-FACADE: waysHost integrates druidHost, wildBondHost, druidNatureHost, a
   host.onSceneReset();
   host.dispose();
   assert.equal(wayRank('druid'), 3);
+});
+
+test('W3-REG-TOGGLE: crisisRegistry & companionRoster honor live Druid/Ways OFF toggles cleanly', () => {
+  const player = makePlayer(20);
+  discoverWay('druid', { silent: true });
+  swearWay('druid', { entity: player });
+
+  // Companion Roster hides dormant Wild-Bond companions when Ways is toggled OFF
+  const bRes = bondWildBeast(makeBeastFoe(MOBILE_TYPES.GrizzlyBear), player, { calmed: true });
+  assert.equal(bRes.ok, true);
+  assert.equal(companionPageShown(), true);
+  setPref('dffWays', false);
+  assert.equal(companionPageShown(), false, 'Wild-Bond hidden from companion roster when Ways is OFF');
+
+  // crisisRegistry.matchLivingCrisisEvent never selects druidNature events when dffWayDruidNatureEvents is OFF
+  setPref('dffWays', true);
+  setPref('dffWayDruidNatureEvents', false);
+  const fakeCond = [];
+  fakeCond[17] = { flags: new Array(26).fill(true) };
+  for (let i = 0; i < 60; i++) {
+    const picked = matchLivingCrisisEvent({ regionIndex: 17, locationType: 13, playerEntity: { regionConditions: fakeCond }, rng: () => (i % 10) / 10 });
+    assert.equal(Boolean(picked?.druidNature), false, 'matchLivingCrisisEvent skips druidNature events when toggle OFF');
+  }
 });

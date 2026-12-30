@@ -2127,9 +2127,9 @@ export class EnemyAI {
     // WAYS-W2: non-lethal investigation walk (#775 Flare / #788 Lure) while unalerted; _senses() already ran above!
     let investigating = false;
     if (this._investigate) {
-      if (this.inSight || this.detected || paralyzed || paused || locked || rooted || this._clock >= this._investigate.until) {
+      if (this.inSight || this.detected || paralyzed || locked || rooted || this._clock >= this._investigate.until) {
         this._investigate = null;
-      } else {
+      } else if (!paused) {
         const ip = this._investigate.pos;
         const idx = ip[0] - this.feet[0], idz = ip[2] - this.feet[2];
         const idist = Math.hypot(idx, idz);
@@ -2283,7 +2283,15 @@ export class EnemyAI {
         if (this._tacDir) { this._tacDir = null; this._tacBlocked = true; this.moving = false; }   // TACT2: a wall or a drop behind it: it stands its ground (AUDIT TACT A1: and the brain hears of it; TACT5: for the rest of the classic tick too - never walked on the way it faces, into a detour)
         else this._detourIfDue(dir2d);
       } else {
-        const slowFactor = this.slowUntil > 0 && tacticsNow() < this.slowUntil ? Math.max(0.25, Math.min(1, this.slowMult || 1)) : 1;
+        let slowFactor = 1;
+        if (this.slowUntil > 0) {
+          if (tacticsNow() < this.slowUntil) {
+            slowFactor = Math.max(0.25, Math.min(1, this.slowMult || 1));
+          } else {
+            this.slowUntil = 0;
+            this.slowMult = 1;
+          }
+        }
         const sp = this.speed * (this._tacDir ? this._tacSpeed : 1) * pace * slowFactor;   // TACT2 & WAYS-W2 slow
         dxm = dir2d[0] * sp * dt;
         dzm = dir2d[2] * sp * dt;

@@ -447,6 +447,7 @@ export function createPlayerMagic({
   // SPELL HERE - a sentence refusing it where the player stands (a battle's wards: scenes/world.js), or null. Asked where
   // castRefusal is, with the spell, after it; a host that hands none refuses no spell for what it is.
   spellRefusal = null,
+  onInnateSpell = null,
   // GIFT-QUIET: the clock a gift's lines are held back by, in ms - the real one (performance.now) unless a test hands one
   giftClockMs = undefined,
   // MW-SPELLFX1 (2026-10-07, Mac: "We need to implement morrowind spell casting effects and animations"): MORROWIND'S
@@ -2065,6 +2066,7 @@ export function createPlayerMagic({
    *  Answers as SetReadySpell does (AUDIT CONTRIB H3): true when the spell
    *  is in hand or cast, false when a gate refused it. */
   function readySpell(sp, { free = false } = {}) {
+    if (onInnateSpell?.(sp)) return true;
     const prevArm = _lastArm; _lastArm = null;   // GIFT-QUIET: a ready that arms nothing ends the arm
     if (pendingClickCast) setPending(false);   // AUDIT SPELL-HAND L4-6: a press waiting on a blow was the last spell's - never this one's
     if (barredHere()) return false;   // HOME-MAGIC: before every other gate, a free ready's too (an item's spell)
@@ -2796,6 +2798,8 @@ export function createPlayerMagic({
     /** TECH-FX (bible/05-Combat/Weapon-Techniques.md THE FEEL): a weapon technique's burst, into this engine's own impact
      *  sparks (render/spellImpactFx.js `technique`) - the one pass drawFx already draws; the host's technique door calls it. */
     techniqueFx: (recipe, at, o) => fx.technique(recipe, at, o),
+    /** WAYS W2/W3: shared SpellImpactFx instance for Druid acoustic rings and Ranger trap bursts/rings. */
+    impactFx: () => fx,
     /** IMPACTFX: THE BURSTS' PASS - the hosts call this in their world pass once its last opaque draw is done (it writes
      *  no depth: whatever is drawn after it paints over it - AUDIT STOREFRONT RENDER L3), under the renderer's own camera
      *  and fog. Answers whether it drew (it marks the foreign pass itself). */

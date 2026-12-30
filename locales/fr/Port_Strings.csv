@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Vous ranger auprès des [{f2}] pour récol
 ways.druid.nature.poacherCamp.c2atk,2. Aider les [{f2}] à capturer leur proie contre une part des peaux
 ways.druid.nature.cursedBeast.c4,2. Abattre la bête tourmentée sans détour et prendre sa fourrure
 ways.druid.nature.encroachment.c4,2. Vous ranger auprès des [{f2}] pour abattre du bois pour le village
+ways.wildcraft.ui.satchel,Besace de terrain d’herboristerie sauvage
+ways.wildcraft.ui.forage,Cueillir la flore sauvage
+ways.wildcraft.ui.prepare,Préparer
+ways.trap.disabled,Les pièges de rôdeur sont actuellement désactivés.
+ways.trap.blocked,Impossible d’armer le piège pour le moment.
+ways.druid.form.noCast,Impossible de lancer des sorts sous forme bestiale.
+ways.fletch.title,Empennage de terrain
+ways.arrow.selectStandard,Choisir les flèches ordinaires

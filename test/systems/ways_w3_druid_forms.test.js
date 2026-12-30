@@ -19,6 +19,8 @@ import {
   stepCombatStamina,
   resetCombatStamina,
 } from '../../src/combat/combatStamina.js';
+import { calculateCastCost } from '../../src/systems/spellcost.js';
+import { castRate } from '../../src/systems/castSpeed.js';
 import {
   calculateAttackDamage,
   registerFormulaOverride,
@@ -774,4 +776,110 @@ test('druidHost.js: TDZ-safe construction, 3D cache vs 2D 8-angle MobileUnit, Ba
   assert.equal(p.spells.some((s) => s.tag === DRUID_INNATE_TAGS.wolf), false);
 
   host.dispose();
+});
+
+// ── 8. Regression: Real WebGL2 draw2dBody, Spriggan Cast/Thorns & PCAAO Silver-Bodkin ─
+
+test('W3-REG1: draw2dBody uses createBillboardBatch + finite camRight/camUp on real-shape WebGL2 renderer (never hijacks queueCharacterSprite)', async () => {
+  const p = makePlayer({ maxHealth: 100, health: 100 });
+  swearDruidAtRank(4, p);
+  setPref('mwPlayerTp', false);
+
+  let spriteQueueCalls = 0;
+  /** @type {Array<{ batches: any[], camRight: any, camUp: any }>} */
+  const bbCalls = [];
+  const fakeTex = {
+    getFrameCount: () => 4,
+    getSize: () => ({ width: 32, height: 32 }),
+    getScale: () => ({ x: 0, y: 0 }),
+  };
+  const realShapeRenderer = {
+    textures: new Set(),
+    queueCharacterSprite() {
+      spriteQueueCalls++;
+      return false;
+    },
+    createBillboardBatch(archive, record, size) {
+      return { archive, record, size: { ...size }, origin: [0, 0, 0], bounds: [0, 0, 0, 1] };
+    },
+    drawBillboards(batches, camRight, camUp) {
+      bbCalls.push({ batches, camRight: [...camRight], camUp: [...camUp] });
+    },
+  };
+
+  const host = createDruidHost({
+    playerEntity: () => p,
+    playerPos: () => new Float32Array([4, 0, 6]),
+    playerYaw: () => 0.4,
+    cameraPos: () => new Float32Array([4, 2, 2]),
+    getTexture: async () => fakeTex,
+    uploadRecordFrame: (arc, rec, fr) => realShapeRenderer.textures.add(`${arc}_${rec}#${fr}`),
+  });
+
+  host.shiftForm('bat', { nowMs: 1000 });
+  // Prime async texture load
+  host.draw2dBody(realShapeRenderer, { feet: [4, 0, 6], eye: [4, 2, 2], yaw: 0.4 });
+  await Promise.resolve();
+  await Promise.resolve();
+
+  const drew = host.draw2dBody(realShapeRenderer, { feet: [4, 0, 6], eye: [4, 2, 2], yaw: 0.4 });
+  assert.equal(drew, true, 'real-shape renderer draws 2D Bat via billboard batch');
+  assert.equal(spriteQueueCalls, 0, 'NEVER passes 2D billboard object into 3D MW queueCharacterSprite');
+  assert.equal(bbCalls.length, 1);
+  assert.equal(bbCalls[0].batches[0].castOnly, false);
+  assert.equal(bbCalls[0].camRight.every(Number.isFinite), true, 'camRight is strictly finite');
+  assert.equal(bbCalls[0].camUp.every(Number.isFinite), true, 'camUp is strictly finite');
+  host.dispose();
+});
+
+test('W3-REG2: Thorn Spriggan live-wires -25% spell cost, +20% cast speed & non-lethal 18% Briar Thorns via engine registries', () => {
+  const p = makePlayer({ maxHealth: 100, health: 100 });
+  swearDruidAtRank(4, p);
+
+  const testSpell = {
+    name: 'Test Heal',
+    rangeType: 0,
+    element: 4,
+    effects: [{ type: 10, subType: 255, magnitudeBaseMin: 20, magnitudeBaseMax: 20, magnitudePlusMin: 0, magnitudePlusMax: 0, magnitudePerLevel: 1, durationBase: 0, durationPlus: 0, durationPerLevel: 1, chanceBase: 0, chancePlus: 0, chancePerLevel: 1 }],
+  };
+  const humanCost = calculateCastCost(testSpell, p, { online: false }).sp;
+  const humanRate = castRate(p);
+
+  shiftDruidForm(p, 'spriggan', { nowMs: 1000 });
+  const sprigCost = calculateCastCost(testSpell, p, { online: false }).sp;
+  const sprigRate = castRate(p);
+  assert.ok(sprigCost < humanCost, `Spriggan reduces spell cost (${sprigCost} < ${humanCost})`);
+  assert.ok(sprigRate > humanRate + 0.15, `Spriggan raises cast rate by +20% (${sprigRate} vs ${humanRate})`);
+
+  // Briar Thorns fires automatically via registerPlayerStruckListener and is strictly non-lethal
+  const attacker = makeFoe({ health: 50, maxHealth: 50, skills: new Array(35).fill(95) });
+  const dmg = calculateAttackDamage(attacker, p, { rolls: () => 0.01, toHitMod: 100, damageMod: 25 });
+  assert.ok(dmg > 0);
+  assert.ok(attacker.health < 50 && attacker.health >= 1, `Briar Thorns reflected damage (foe HP ${attacker.health})`);
+
+  // Non-lethal check at low attacker HP
+  attacker.health = 2;
+  calculateAttackDamage(attacker, p, { rolls: () => 0.01, toHitMod: 100, damageMod: 40 });
+  assert.equal(attacker.health, 1, 'Briar Thorns never kills attacker (leaves >= 1 HP)');
+});
+
+test('W3-REG3: PCAAO applies Ranger Silver-Bodkin materialOverride to weapon to-hit parity', () => {
+  const p = makePlayer({ level: 10 });
+  const foe = makeFoe({ minMetalToHit: WEAPON_MATERIALS.Silver, armorValues: new Array(7).fill(0) });
+  const ironBow = { group: 'Weapons', templateIndex: 130, material: WEAPON_MATERIALS.Iron, flags: 0, currentCondition: 500, maxCondition: 500 };
+
+  const notesPlain = { diag: { toHitParts: {}, damage: {} } };
+  pcaaoAttackDamage(p, foe, { weapon: ironBow, rolls: () => 0.05, notes: notesPlain });
+
+  const notesSilver = { diag: { toHitParts: {}, damage: {} } };
+  pcaaoAttackDamage(p, foe, {
+    weapon: ironBow,
+    rolls: () => 0.05,
+    notes: notesSilver,
+    rangerBow: { active: true, materialOverride: WEAPON_MATERIALS.Mithril, dmgMult: 1, armorPiercePct: 0.3, toHitBonus: 0, cancelRRHoldPenalty: false },
+  });
+  assert.ok(
+    notesSilver.diag.toHitParts.weaponMatToHit > notesPlain.diag.toHitParts.weaponMatToHit,
+    `PCAAO Silver-Bodkin materialOverride boosts weaponMatToHit (${notesSilver.diag.toHitParts.weaponMatToHit} > ${notesPlain.diag.toHitParts.weaponMatToHit})`,
+  );
 });

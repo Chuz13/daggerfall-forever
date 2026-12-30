@@ -44,7 +44,13 @@ import {
   isCombatStaminaActive,
   isLightStaminaOn,
 } from '../../combat/combatStamina.js';
-import { registerDruidCombatHook, registerDruidIncomingHook } from '../../combat/formulas.js';
+import {
+  registerDruidCombatHook,
+  registerDruidIncomingHook,
+  registerPlayerStruckListener,
+} from '../../combat/formulas.js';
+import { registerSpellCostMod } from '../spellcost.js';
+import { registerCastSpeedMod } from '../castSpeed.js';
 import {
   registerFlySink,
   registerSwimSpeedMod,
@@ -92,7 +98,7 @@ export const DRUID_INNATE_TAGS = Object.freeze({
 
 /**
  * Canonical definitions for the 4 Druid 3P-only Wild Forms.
- * Archives verified against `src/characters/enemy/enemyBasics.js:215-300`:
+ * Archives verified against `src/characters/enemy/enemyBasics.js`:
  *   Spriggan = 257 (mobileType 2), Giant Bat = 258 (mobileType 3),
  *   Bear = 259 (mobileType 4), Wolf = DEX 1612 (fallback 260, mobileType 5).
  */
@@ -1131,10 +1137,25 @@ function ensureDruidEngineHooks() {
     });
   });
 
-  // 3. Dual-Core Combat Hooks (formulas.js + pcaao.js)
+  // 3. Dual-Core Combat Hooks (formulas.js + pcaao.js) + Thorn Spriggan Briar Thorns & Casting Mods
   installHook('combat', () => {
     registerDruidCombatHook((attacker, target, ctx) => druidClawCombatProfile(attacker, target, ctx));
     registerDruidIncomingHook((target, info) => druidIncomingDamageMult(target, info));
+    registerPlayerStruckListener('ways:druidSprigganThorns', (attacker, target, damage) => {
+      if (!attacker || attacker.isPlayer || !target?.isPlayer || !(damage > 0)) return;
+      const reflect = druidSprigganThornsDamage(attacker, target, damage);
+      if (reflect > 0 && Number.isFinite(attacker.health) && attacker.health > 1) {
+        attacker.health = Math.max(1, attacker.health - reflect);
+      }
+    });
+  });
+
+  installHook('sprigganCast', () => {
+    registerSpellCostMod('ways:druidSpriggan', (entity, sp) => {
+      if (activeDruidFormId(entity) !== 'spriggan' || !Number.isFinite(sp)) return sp;
+      return Math.max(1, Math.round(sp * 0.75));
+    });
+    registerCastSpeedMod('ways:druidSpriggan', (entity) => (activeDruidFormId(entity) === 'spriggan' ? 20 : 0));
   });
 
   // 4. Flight Sink, Movement Speeds & Tide-Skin Swim Speed (shared.js reads isDruidFlying/isDruidFeatherGrace directly)
@@ -1188,6 +1209,6 @@ function ensureDruidEngineHooks() {
 }
 
 ensureDruidEngineHooks();
-if (_hooksInstalled.size < 7) {
+if (_hooksInstalled.size < 8) {
   Promise.resolve().then(ensureDruidEngineHooks);
 }

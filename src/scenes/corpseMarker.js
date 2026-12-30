@@ -743,7 +743,7 @@ export function fieldDressCorpse(entry, playerEntity, { say = null } = {}) {
   if (mt != null) {
     recordBestiaryHarvest(playerEntity, { mobileType: mt, _key: entry.key ?? `fd:${mt}` }, { regionIndex: playerEntity?.regionIndex ?? null });
   }
-  recordWayDeed('ranger', 'field', 4, { entity: playerEntity });
+  recordWayDeed('ranger', { bucket: 'field', amount: 4, entity: playerEntity });
 
   const lootText = yields.join(', ') || 'provisions';
   const msg = t('ways.bushcraft.fieldDressDone', 'Field-dressed {target}: {loot}.', { target: targetName, loot: lootText });

@@ -393,12 +393,14 @@ export function beginTrapArming(item, entity, ctx = {}) {
   if (!def || !entity) return { ok: false, reason: 'invalid' };
   if (!rangerTrapsEnabled()) return { ok: false, reason: 'disabled' };
   if (ctx.isOnline) {
-    ctx.say?.(t('ways.trap.coopDisabled', 'Field traps are unavailable while playing online.'));
-    return { ok: false, reason: 'online' };
+    const message = t('ways.trap.coopDisabled', 'Field traps are unavailable while playing online.');
+    ctx.say?.(message);
+    return { ok: false, reason: 'online', message };
   }
   if (_arming || isTacticalConsuming() || isTacticalCasting() || ctx.paralyzed || ctx.staggered || ctx.climbing) {
-    ctx.say?.(t('ways.trap.busy', 'Cannot set a trap right now.'));
-    return { ok: false, reason: 'busy' };
+    const message = t('ways.trap.busy', 'Cannot set a trap right now.');
+    ctx.say?.(message);
+    return { ok: false, reason: 'busy', message };
   }
 
   // 4-mode combatStamina check: Winded locks trap arming in 'combat'/'light'; 0 flat cost in 'classic'/'classicPlus'
@@ -406,8 +408,9 @@ export function beginTrapArming(item, entity, ctx = {}) {
   if (isCombatStaminaActive()) {
     if (isStaminaWinded()) {
       noteLockedActionAttempt();
-      ctx.say?.(t('ways.trap.winded', 'Too winded to set a trap.'));
-      return { ok: false, reason: 'winded' };
+      const message = t('ways.trap.winded', 'Too winded to set a trap.');
+      ctx.say?.(message);
+      return { ok: false, reason: 'winded', message };
     }
     const mult = isLightStaminaOn() ? 0.6 : 1.0;
     staminaRaw = Math.max(1, Math.round(def.staminaFp * mult * FATIGUE_MULTIPLIER));

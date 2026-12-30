@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. [{f2}]に味方して穢れた樹液を採
 ways.druid.nature.poacherCamp.c2atk,2. 毛皮の分け前のため[{f2}]の獲物確保を手伝う
 ways.druid.nature.cursedBeast.c4,2. 苛まれし獣をそのまま討ち取り毛皮を得る
 ways.druid.nature.encroachment.c4,2. [{f2}]に味方して村のための木材を伐り出す
+ways.wildcraft.ui.satchel,野生薬草の携帯袋
+ways.wildcraft.ui.forage,野生植物を採取
+ways.wildcraft.ui.prepare,調合
+ways.trap.disabled,レンジャーの罠は現在無効です。
+ways.trap.blocked,今は罠を仕掛けられません。
+ways.druid.form.noCast,獣の姿では呪文を唱えられません。
+ways.fletch.title,野外での矢作り
+ways.arrow.selectStandard,通常の矢を選ぶ

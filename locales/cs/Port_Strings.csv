@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Postavit se na stranu [{f2}] a sklidit zka
 ways.druid.nature.poacherCamp.c2atk,2. Pomoci [{f2}] zajistit kořist za podíl z kožešin
 ways.druid.nature.cursedBeast.c4,2. Ulovit trýzněnou šelmu a vzít si její kožešinu
 ways.druid.nature.encroachment.c4,2. Postavit se na stranu [{f2}] a nakácet dřevo pro vesnici
+ways.wildcraft.ui.satchel,Polní brašna divokého bylinářství
+ways.wildcraft.ui.forage,Sbírat divoké byliny
+ways.wildcraft.ui.prepare,Připravit
+ways.trap.disabled,Hraničářské pasti jsou momentálně vypnuté.
+ways.trap.blocked,Past teď nelze nastražit.
+ways.druid.form.noCast,Ve zvířecí podobě nemůžete sesílat kouzla.
+ways.fletch.title,Polní výroba šípů
+ways.arrow.selectStandard,Zvolit obyčejné šípy

@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,"2. Stanąć po stronie [{f2}], by zebrać sk
 ways.druid.nature.poacherCamp.c2atk,2. Pomóc [{f2}] zabezpieczyć zdobycz za udział w skórach
 ways.druid.nature.cursedBeast.c4,2. Upolować udręczoną bestię i zabrać jej futro
 ways.druid.nature.encroachment.c4,"2. Stanąć po stronie [{f2}], by wyciąć drewno dla wioski"
+ways.wildcraft.ui.satchel,Polowa torba dzikiego zielarstwa
+ways.wildcraft.ui.forage,Zbieraj dziką florę
+ways.wildcraft.ui.prepare,Przygotuj
+ways.trap.disabled,Pułapki zwiadowcy są obecnie wyłączone.
+ways.trap.blocked,Nie można teraz uzbroić pułapki.
+ways.druid.form.noCast,W postaci bestii nie możesz rzucać zaklęć.
+ways.fletch.title,Polowe wyrabianie strzał
+ways.arrow.selectStandard,Wybierz zwykłe strzały

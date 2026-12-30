@@ -1667,8 +1667,13 @@ function drawArrows(vitals, opts) {
   a.el.style.display = '';
   a.el.dataset.kind = kind;
   a.text.textContent = res.text;
-  if (res.arrowTemplate && Array.isArray(res.color)) {
-    a.text.style.color = `rgb(${res.color[0]}, ${res.color[1]}, ${res.color[2]})`;
+  if (res.arrowTemplate && (res.cssColor || Array.isArray(res.color))) {
+    if (res.cssColor) {
+      a.text.style.color = res.cssColor;
+    } else {
+      const toByte = (v) => (v <= 1 ? Math.round(v * 255) : Math.round(v));
+      a.text.style.color = `rgb(${toByte(res.color[0])}, ${toByte(res.color[1])}, ${toByte(res.color[2])})`;
+    }
   } else {
     a.text.style.color = '';
   }

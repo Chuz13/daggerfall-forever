@@ -23,11 +23,14 @@ import {
   registerOwnItemImage,
   mintCondition,
   setItemFields,
+  templateByIndex,
 } from '../item/itemTemplates.js';
 import { addItem } from '../inventory.js';
 import { getPref } from '../uiPrefs.js';
 import { adoptLight } from '../../render/lightId.js';
 import { HERB_TABLES } from '../../net/nodeLaw.js';
+import { PLANT_GROUP_TEMPLATES } from '../../net/professionLaw.js';
+import { registerPlayerStrikeListener } from '../../combat/formulas.js';
 import { pickOneOf, attributeBand } from '../foraging/foragingCore.js';
 import { FT } from '../foraging/foragingLaw.js';
 import { survivalOf, DRINK_BUFF_MINUTES } from '../survival/needs.js';
@@ -244,45 +247,51 @@ for (const def of DRUID_WILDCRAFT_LIST) {
 
 /**
  * Broad Botanical Families covering classic Daggerfall PlantIngredients1 & PlantIngredients2
- * (template indices 219..252) so players craft in 2 clicks without hunting one rare flower.
+ * (canonical template indices 8..32 in itemTemplatesData.js) so players craft in 2 clicks
+ * without hunting one rare flower.
  */
 export const BOTANICAL_FAMILIES = Object.freeze({
   leaf_flower: Object.freeze({
     id: 'leaf_flower',
     nameKey: 'ways.wildcraft.family.leaf',
     nameFallback: 'Any Leaf or Blossom',
-    templates: Object.freeze([219, 220, 222, 225, 226, 229, 232, 235, 238, 241, 244, 247, 250]),
+    templates: Object.freeze([9, 10, 11, 18, 19, 20, 22, 23, 27, 29, 30]),
   }),
   berry_fruit: Object.freeze({
     id: 'berry_fruit',
     nameKey: 'ways.wildcraft.family.berry',
     nameFallback: 'Any Berry or Fruit',
-    templates: Object.freeze([221, 224, 227, 230, 233, 236, 239, 242, 245, 248]),
+    templates: Object.freeze([15, 16, 17, 31, 32]),
   }),
   root_bark: Object.freeze({
     id: 'root_bark',
     nameKey: 'ways.wildcraft.family.root',
     nameFallback: 'Any Root, Bark or Moss',
-    templates: Object.freeze([223, 228, 231, 234, 237, 240, 243, 246, 249, 251]),
+    templates: Object.freeze([8, 12, 13, 14, 28]),
   }),
   regional_rare: Object.freeze({
     id: 'regional_rare',
     nameKey: 'ways.wildcraft.family.rare',
     nameFallback: 'Any Wild Fungus or Rare Herb',
-    templates: Object.freeze([226, 233, 237, 243, 245, 248, 250, 251, 252]),
+    templates: Object.freeze([21, 22, 23, 24, 25, 26, 27, 30, 32]),
   }),
 });
 
-/** Classifies a plant/herb templateIndex into its Broad Botanical Family, or null. */
+/** Classifies a plant/herb templateIndex (8..32) into its Broad Botanical Family, or null. */
 export function botanicalFamilyOfTemplate(templateIndex) {
   const idx = Number(templateIndex);
-  if (!Number.isInteger(idx)) return null;
+  if (!Number.isInteger(idx) || idx < 8 || idx > 32) return null;
   for (const fam of Object.values(BOTANICAL_FAMILIES)) {
     if (fam.templates.includes(idx)) return fam.id;
   }
-  // Any other classic PlantIngredients1/2 index defaults to leaf_flower so no herb goes wasted
-  if (idx >= 219 && idx <= 252) return 'leaf_flower';
-  return null;
+  return 'leaf_flower';
+}
+
+function isPlantInventoryItem(it) {
+  if (!it || it.questItem) return false;
+  if (it.group === 'PlantIngredients1' || it.group === 'PlantIngredients2') return true;
+  // Allow headless test mocks that omit group when templateIndex is strictly within canonical 8..32
+  return it.group == null && Number.isInteger(it.templateIndex) && it.templateIndex >= 8 && it.templateIndex <= 32;
 }
 
 // ── Live Gates & Cross-System Yield / Poison Modifiers ───────────────────────
@@ -413,14 +422,29 @@ export function consumeWildheartLureForTrap(entity, { consume = true } = {}) {
 // ── Broad Botanical Crafting (Pack + offlineProfessions Stores / Bag) ────────
 
 function extractStoreHerbTemplate(storeKey) {
-  // Profession herb store keys look like `herb:220:region` or `herb:220`
-  const m = /^herb:(\d+)/.exec(String(storeKey ?? ''));
+  // Canonical offlineProfessions / profBook store keys: `p1:<id>` or `p2:<id>` (professionLaw.js herbKey)
+  // Also accepts legacy `herb:<id>` mock keys.
+  const m = /^(?:p[12]|herb):(\d+)/.exec(String(storeKey ?? ''));
   return m ? Number(m[1]) : null;
+}
+
+function storeEntryCount(rawVal) {
+  if (typeof rawVal === 'number') return Math.max(0, Math.trunc(rawVal));
+  if (rawVal && typeof rawVal === 'object') {
+    const own = Math.max(0, Math.trunc(Number(rawVal.own) || 0));
+    const bought = Math.max(0, Math.trunc(Number(rawVal.bought) || 0));
+    return own + bought;
+  }
+  return 0;
+}
+
+function resolveStoreMap({ profBook = null, stores = null } = {}) {
+  return stores ?? profBook?.state?.stores ?? profBook?.stores ?? profBook?.getStores?.() ?? null;
 }
 
 /**
  * Counts available herbs matching `familyId` across `playerEntity.items`, `playerEntity.bagItems`,
- * and `offlineProfessions` Stores (`profBook.stores` / `stores`).
+ * and `offlineProfessions` Stores (`profBook.state.stores` / `profBook.stores` / `stores`).
  */
 export function countBotanicalFamily(entity, familyId, { profBook = null, stores = null } = {}) {
   const fam = BOTANICAL_FAMILIES[familyId];
@@ -430,20 +454,20 @@ export function countBotanicalFamily(entity, familyId, { profBook = null, stores
   for (const list of [entity?.items, entity?.bagItems]) {
     if (!Array.isArray(list)) continue;
     for (const it of list) {
-      if (!it || it.questItem) continue;
+      if (!isPlantInventoryItem(it)) continue;
       if (fam.templates.includes(it.templateIndex) || botanicalFamilyOfTemplate(it.templateIndex) === familyId) {
         total += Math.max(1, it.stackCount ?? 1);
       }
     }
   }
 
-  const stMap = stores ?? profBook?.stores ?? profBook?.getStores?.() ?? null;
+  const stMap = resolveStoreMap({ profBook, stores });
   if (stMap && typeof stMap === 'object') {
     const entries = stMap instanceof Map ? stMap.entries() : Object.entries(stMap);
     for (const [k, qty] of entries) {
       const tpl = extractStoreHerbTemplate(k);
       if (tpl != null && (fam.templates.includes(tpl) || botanicalFamilyOfTemplate(tpl) === familyId)) {
-        total += Math.max(0, Math.trunc(Number(qty) || 0));
+        total += storeEntryCount(qty);
       }
     }
   }
@@ -464,7 +488,7 @@ export function spendBotanicalFamily(entity, familyId, needCount, { profBook = n
     if (!Array.isArray(list) || left <= 0) continue;
     for (let i = list.length - 1; i >= 0 && left > 0; i--) {
       const it = list[i];
-      if (!it || it.questItem) continue;
+      if (!isPlantInventoryItem(it)) continue;
       if (!fam.templates.includes(it.templateIndex) && botanicalFamilyOfTemplate(it.templateIndex) !== familyId) continue;
       const avail = Math.max(1, it.stackCount ?? 1);
       const take = Math.min(avail, left);
@@ -475,7 +499,7 @@ export function spendBotanicalFamily(entity, familyId, needCount, { profBook = n
   }
 
   if (left > 0) {
-    const stMap = stores ?? profBook?.stores ?? profBook?.getStores?.() ?? null;
+    const stMap = resolveStoreMap({ profBook, stores });
     if (stMap && typeof stMap === 'object') {
       const isMap = stMap instanceof Map;
       const entries = isMap ? [...stMap.entries()] : Object.entries(stMap);
@@ -483,11 +507,25 @@ export function spendBotanicalFamily(entity, familyId, needCount, { profBook = n
         if (left <= 0) break;
         const tpl = extractStoreHerbTemplate(k);
         if (tpl == null || (!fam.templates.includes(tpl) && botanicalFamilyOfTemplate(tpl) !== familyId)) continue;
-        const avail = Math.max(0, Math.trunc(Number(rawQty) || 0));
+        const avail = storeEntryCount(rawQty);
         if (avail <= 0) continue;
         const take = Math.min(avail, left);
         if (typeof profBook?.spendStore === 'function') {
           profBook.spendStore(k, take);
+        } else if (rawQty && typeof rawQty === 'object') {
+          let rem = take;
+          const own = Math.max(0, Math.trunc(Number(rawQty.own) || 0));
+          const bought = Math.max(0, Math.trunc(Number(rawQty.bought) || 0));
+          const fromOwn = Math.min(own, rem);
+          rawQty.own = own - fromOwn;
+          rem -= fromOwn;
+          const fromBought = Math.min(bought, rem);
+          rawQty.bought = bought - fromBought;
+          if (rawQty.own + rawQty.bought <= 0) {
+            if (isMap) stMap.delete(k);
+            else delete stMap[k];
+          }
+          profBook?.applyStore?.(rawQty);
         } else if (isMap) {
           if (avail - take > 0) stMap.set(k, avail - take);
           else stMap.delete(k);
@@ -995,13 +1033,16 @@ export function forageFloraStandalone(entity, ctx) {
 
   _standaloneForaged.add(key);
   entity.items ??= [];
+  const herbGroup = PLANT_GROUP_TEMPLATES.p1.includes(tpl) ? 'PlantIngredients1' : 'PlantIngredients2';
+  const tplRow = templateByIndex(tpl);
   const herbItem = mintCondition(
     setItemFields({
-      group: 'PlantIngredients1',
+      group: herbGroup,
       templateIndex: tpl,
+      name: tplRow?.name ?? 'Wild Herb',
       stackCount: totalQty,
-      weightInKg: 0.1,
-      value: 10,
+      weightInKg: Number.isFinite(tplRow?.baseWeight) ? tplRow.baseWeight : 0.1,
+      value: Number.isFinite(tplRow?.basePrice) ? tplRow.basePrice : 10,
     }),
   );
   addItem(entity.items, herbItem);
@@ -1048,6 +1089,16 @@ registerWayHudChipProvider('ways:wildcraft', () => {
 registerPoisonDurationMod('ways:wyrdPitch', wildcraftWeaponPoisonDurationMult);
 registerWildcraftYieldProvider(wildcraftYieldMult);
 registerSacredGroveShelterCheck(isShelteredBySacredGrove);
+registerPlayerStrikeListener('ways:wyrdPitchClaw', (attacker, target, damage, weapon) => {
+  if (weapon || !(damage > 0) || !attacker?.isPlayer || !target || target.isPlayer) return;
+  triggerWyrdPitchClawStrike(attacker, target, {
+    dealPoison: (tgt, dmg) => {
+      if (Number.isFinite(tgt.health) && tgt.health > 0) {
+        tgt.health = Math.max(0, tgt.health - dmg);
+      }
+    },
+  });
+});
 
 registerWaysCleanupHandler('druidWildcraft:runtime', (scope) => {
   if (scope === 'all' || scope === 'scene' || scope === 'restore' || scope === 'druid') {

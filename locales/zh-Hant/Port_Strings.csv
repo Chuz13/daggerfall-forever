@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. 站在[{f2}]一邊採集腐化樹汁
 ways.druid.nature.poacherCamp.c2atk,2. 協助[{f2}]奪取獵物以換取毛皮分成
 ways.druid.nature.cursedBeast.c4,2. 直接獵殺受折磨的野獸並取下毛皮
 ways.druid.nature.encroachment.c4,2. 站在[{f2}]一邊為村莊砍伐木材
+ways.wildcraft.ui.satchel,荒野草藥隨身袋
+ways.wildcraft.ui.forage,採集野生植物
+ways.wildcraft.ui.prepare,配製
+ways.trap.disabled,遊俠陷阱目前已關閉。
+ways.trap.blocked,現在無法佈設陷阱。
+ways.druid.form.noCast,野獸形態下無法施放法術。
+ways.fletch.title,野外製箭
+ways.arrow.selectStandard,選用普通箭矢

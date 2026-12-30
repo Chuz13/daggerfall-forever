@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,"2. Застани на страната на
 ways.druid.nature.poacherCamp.c2atk,2. Помогни на [{f2}] да уловят плячката срещу дял от кожите
 ways.druid.nature.cursedBeast.c4,2. Убий измъчения звяр направо и вземи кожата му
 ways.druid.nature.encroachment.c4,2. Застани на страната на [{f2}] да насечете дървен материал за селото
+ways.wildcraft.ui.satchel,Полева торба за диво билковство
+ways.wildcraft.ui.forage,Събиране на диви билки
+ways.wildcraft.ui.prepare,Приготви
+ways.trap.disabled,Капаните на рейнджъра са изключени.
+ways.trap.blocked,Не може да поставите капана сега.
+ways.druid.form.noCast,Не можете да правите магии в зверска форма.
+ways.fletch.title,Полево оперение на стрели
+ways.arrow.selectStandard,Използвай обикновени стрели

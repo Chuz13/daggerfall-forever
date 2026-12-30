@@ -84,7 +84,9 @@ import { isOnlinePage } from './online/onlineLane.js'; // REALM P0.4: online, a 
 import { isOfflineProfessionsActive } from './offlineProfessions.js';
 import { BAG_TEMPLATE, isBagItem } from '../net/bagLaw.js'; // BAG1: the Materials Bag, at every General Store online
 import { MORTAR_AND_PESTLE_TEMPLATE } from './mortarAndPestle.js';
-import { wayFeatureOn } from './ways/waysStore.js';
+import { waysMasterOn, wayFeatureOn } from './ways/waysStore.js';
+import { wayDef } from './ways/waysCore.js';
+import { WAY_PRIMERS, mintWayPrimer } from './ways/wayPrimers.js';
 import { createRangerArrow } from './ways/rangerArrows.js';
 import { createRangerTrap, rangerTrapsEnabled } from './ways/rangerTraps.js';
 import {
@@ -760,6 +762,14 @@ export function stockShopShelf(
   if (shelfIndex === 0) {
     const n = endlessArrowsAt(buildingType) ? GENERAL_STORE_ARROWS : shopArrowStack(buildingType, quality);
     if (n > 0) add({ ...createWeapon(ARROW_TEMPLATE, 0, () => 0), stackCount: n });
+    // WAYS-W1 (71-region parity): stock Lore Way Primers (#860..#865) for implemented & enabled Ways at General Stores & Booksellers
+    if (waysMasterOn() && (buildingType === BUILDING_TYPES.GeneralStore || buildingType === BUILDING_TYPES.Bookseller)) {
+      for (const p of WAY_PRIMERS) {
+        if (!wayDef(p.wayId)?.implemented || !wayFeatureOn(p.wayId)) continue;
+        const primer = mintWayPrimer(p.wayId);
+        if (primer) add(primer);
+      }
+    }
     // WAYS-W2 (71-region parity): stock Ranger specialty arrows & traps at General Stores, Weapon Smiths, Armorers, and Alchemists
     if (wayFeatureOn('ranger')) {
       if (buildingType === BUILDING_TYPES.WeaponSmith || buildingType === BUILDING_TYPES.Armorer || buildingType === BUILDING_TYPES.GeneralStore) {

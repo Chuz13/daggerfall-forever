@@ -187,6 +187,8 @@ export function createDruidHost(deps = {}) {
   let _billboardArchive = -1;
   /** @type {{ archive: number, record: number, frame: number, flip: boolean, orientation: number, state: string, scale: number } | null} */
   let _last2dPose = null;
+  const _bbCamRight = new Float32Array(3);
+  const _bbCamUp = new Float32Array([0, 1, 0]);
 
   // Isolated Druid sense marks (merged into `_druidSensePool` via `druidSenseCompassPoints`)
   /** @type {Array<{ key: string, mark: string, at: number[], reach: number, expiresAtMs: number }>} */
@@ -981,7 +983,7 @@ export function createDruidHost(deps = {}) {
    * Uses strict `Number.isFinite()` WebGL anti-NaN guards.
    *
    * @param {any} [rendererArg]
-   * @param {{ feet?: ArrayLike<number>, yaw?: number, eye?: ArrayLike<number>, moving?: boolean, attacking?: boolean, hurt?: boolean }} [ctx]
+   * @param {{ feet?: ArrayLike<number>, yaw?: number, eye?: ArrayLike<number>, camRight?: ArrayLike<number>, camUp?: ArrayLike<number>, moving?: boolean, attacking?: boolean, hurt?: boolean }} [ctx]
    * @returns {boolean}
    */
   function draw2dBody(rendererArg = null, ctx = {}) {
@@ -992,9 +994,12 @@ export function createDruidHost(deps = {}) {
       _last2dPose = null;
       return false;
     }
-    // If 3D MW creature body is active and 3P MW is ON, mwViewDrawBody owns the draw.
+    // If 3D MW creature body is actively drawable and 3P MW is ON, mwViewDrawBody owns the draw.
     const arm = resolveFpArm();
-    if (def.mwIds && is3dCreatureEnabled() && arm?.thirdCreatureActive?.()) {
+    const creature3dReady = typeof arm?.thirdCreatureDrawable === 'function'
+      ? arm.thirdCreatureDrawable()
+      : Boolean(arm?.thirdCreatureActive?.());
+    if (def.mwIds && is3dCreatureEnabled() && creature3dReady) {
       _last2dPose = null;
       return false;
     }
@@ -1037,25 +1042,9 @@ export function createDruidHost(deps = {}) {
 
     if (!renderer) return false;
 
-    // 1. Direct characterSprite queue seam if exposed by renderer
-    if (typeof renderer.queueCharacterSprite === 'function') {
-      const sz = loaded?.tex ? mobileBillboardSize(loaded.tex, row.record) : { w: 1.2 * scale, h: 1.4 * scale };
-      const w = Number.isFinite(sz?.w) && sz.w > 0 ? sz.w * scale : 1.2;
-      const h = Number.isFinite(sz?.h) && sz.h > 0 ? sz.h * scale : 1.4;
-      renderer.queueCharacterSprite({
-        archive,
-        record: row.record,
-        frame,
-        flip: Boolean(row.flip),
-        pos: [feet[0], feet[1], feet[2]],
-        w: row.flip ? -w : w,
-        h,
-        yaw,
-      });
-      return true;
-    }
-
-    // 2. Canonical WebGL2 billboard batch seam (mirrors sigilBrokerPool.js / exteriorFoes.js)
+    // 1. Canonical WebGL2 billboard batch seam (mirrors sigilBrokerPool.js / exteriorFoes.js).
+    // NEVER hijack renderer.queueCharacterSprite on the real WebGL2 renderer: queueCharacterSprite
+    // is exclusively for 3D Morrowind offscreen-rendered character sprites ({ mesh, model, pw, ph, quad }).
     if (loaded?.tex && typeof renderer.createBillboardBatch === 'function') {
       const rkey = `${row.record}#${frame}`;
       const texKey = `${archive}_${rkey}`;
@@ -1075,6 +1064,7 @@ export function createDruidHost(deps = {}) {
       }
       if (_billboardBatch) {
         _billboardBatch.record = rkey;
+        _billboardBatch.castOnly = false;
         _billboardBatch.size.w = row.flip ? -w : w;
         _billboardBatch.size.h = h;
         if (_billboardBatch.bounds) _billboardBatch.bounds[3] = Math.hypot(w, h) * 0.5;
@@ -1082,10 +1072,54 @@ export function createDruidHost(deps = {}) {
         _billboardBatch.origin[1] = feet[1];
         _billboardBatch.origin[2] = feet[2];
         if (typeof renderer.drawBillboards === 'function') {
-          renderer.drawBillboards([_billboardBatch]);
+          let rx = Math.cos(yaw);
+          let rz = -Math.sin(yaw);
+          if (isFiniteVec3(ctx?.camRight)) {
+            rx = ctx.camRight[0];
+            rz = ctx.camRight[2];
+          } else {
+            const dx = feet[0] - eye[0];
+            const dz = feet[2] - eye[2];
+            const len = Math.hypot(dx, dz);
+            if (len > 1e-4) {
+              rx = dz / len;
+              rz = -dx / len;
+            }
+          }
+          _bbCamRight[0] = Number.isFinite(rx) ? rx : 1;
+          _bbCamRight[1] = 0;
+          _bbCamRight[2] = Number.isFinite(rz) ? rz : 0;
+          if (isFiniteVec3(ctx?.camUp)) {
+            _bbCamUp[0] = ctx.camUp[0];
+            _bbCamUp[1] = ctx.camUp[1];
+            _bbCamUp[2] = ctx.camUp[2];
+          } else {
+            _bbCamUp[0] = 0;
+            _bbCamUp[1] = 1;
+            _bbCamUp[2] = 0;
+          }
+          renderer.drawBillboards([_billboardBatch], _bbCamRight, _bbCamUp);
         }
         return true;
       }
+    }
+
+    // 2. Fallback ONLY for headless mock renderers that omit createBillboardBatch
+    if (typeof renderer.createBillboardBatch !== 'function' && typeof renderer.queueCharacterSprite === 'function') {
+      const sz = loaded?.tex ? mobileBillboardSize(loaded.tex, row.record) : { w: 1.2 * scale, h: 1.4 * scale };
+      const w = Number.isFinite(sz?.w) && sz.w > 0 ? sz.w * scale : 1.2;
+      const h = Number.isFinite(sz?.h) && sz.h > 0 ? sz.h * scale : 1.4;
+      renderer.queueCharacterSprite({
+        archive,
+        record: row.record,
+        frame,
+        flip: Boolean(row.flip),
+        pos: [feet[0], feet[1], feet[2]],
+        w: row.flip ? -w : w,
+        h,
+        yaw,
+      });
+      return true;
     }
 
     return false;

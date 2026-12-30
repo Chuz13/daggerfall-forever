@@ -8489,8 +8489,9 @@ registerCommand(
       const arg = String(args[1] ?? 'status').trim().toLowerCase();
       const th = _consoleWaysHost?.trackingHost ?? null;
       if (arg === 'sonar') {
+        const sc = _consoleWaysHost?.getSceneInfo?.() ?? null;
         const ctx = getDebugSceneContext?.();
-        const pos = ctx?.playerPos ?? [0, 0, 0];
+        const pos = sc?.playerPos ?? ctx?.getPlayerPos?.() ?? ctx?.playerPos ?? [0, 0, 0];
         const res = th?.onAerialSonarPulse?.(pos, 45, { isWyrdWarden: activeSynergyDef()?.id === 'wyrd_warden' });
         return res
           ? `Aerial sonar pulse: detected=${res.detected}, cards=${res.cards}, quarryLocked=${res.quarryLocked}.`
@@ -8509,8 +8510,9 @@ registerCommand(
       if (arg === 'nearest' || arg === 'lock') {
         const res = _consoleWaysHost?.examineOrLock?.({ allowDirectSight: true });
         if (res?.locked) return `Quarry locked (${res.via}): ${res.quarry?.label ?? 'Quarry'}.`;
+        const sc = _consoleWaysHost?.getSceneInfo?.() ?? null;
         const ctx = getDebugSceneContext?.();
-        const foes = ctx?.foes ?? [];
+        const foes = sc?.foes ?? ctx?.getFoes?.() ?? ctx?.foes ?? [];
         const target = Array.isArray(foes) ? foes.find((f) => f && !f.dead && !f.allied) : null;
         if (target) {
           const q = setActiveQuarry(target);
@@ -8541,7 +8543,7 @@ registerCommand(
       const e = getWayEntry('ranger');
       const rank = e?.active ? e.rank : 0;
       const hasCampcraft = Boolean(e?.active && (e.boons?.includes('rn3b') || e.boons?.some((b) => b.endsWith('_bivouac'))));
-      return `Ranger Bivouac: rangerRank=${rank} | active=${rank >= 1 ? 'YES (clears stiffHours, 0.5x rest ambush, temperate wild sleep)' : 'NO (swear Way of the Ranger)'} | campcraftBoon=${hasCampcraft ? 'YES' : 'NO'}.`;
+      return `Ranger Bivouac: rangerRank=${rank} | active=${rank >= 2 ? 'YES (clears stiffHours, 0.5x rest ambush, temperate wild sleep)' : 'NO (requires Way of the Ranger Rank II+)'} | campcraftBoon=${hasCampcraft ? 'YES' : 'NO'}.`;
     }
 
     if (sub === 'form') {
@@ -8615,8 +8617,10 @@ registerCommand(
         surfacePlayer?.();
         return `Dismissed ${res.name} (returned ${res.returnedCount} item(s) to pack).`;
       }
+      const sc = _consoleWaysHost?.getSceneInfo?.() ?? null;
       const ctx = getDebugSceneContext?.();
-      const foes = Array.isArray(ctx?.foes) ? ctx.foes : [];
+      const rawFoes = sc?.foes ?? ctx?.getFoes?.() ?? ctx?.foes ?? [];
+      const foes = Array.isArray(rawFoes) ? rawFoes : [];
       const nearFoe = foes.find((f) => isEligibleWildBondBeast(f));
       const syntheticMob =
         arg === 'spriggan' ? MOBILE_TYPES.Spriggan
@@ -8636,7 +8640,7 @@ registerCommand(
       const res = bondWildBeast(target, playerEntity, { calmed: true, usedLure: true });
       surfacePlayer?.();
       return res.ok
-        ? `Bonded ${wildBondDisplayName(res.beast)} (${beasts.length}/${wildBondCap()}).`
+        ? `Bonded ${wildBondDisplayName(res.beast)} (${getWildBondBeasts().length}/${wildBondCap()}).`
         : `Could not bond: ${res.message}`;
     }
 
@@ -8644,13 +8648,16 @@ registerCommand(
       const arg = String(args[1] ?? 'all').trim().toLowerCase();
       const count = Math.max(1, Math.min(20, Number.parseInt(String(args[2] ?? '3'), 10) || 3));
       if (arg === 'forage') {
+        const sc = _consoleWaysHost?.getSceneInfo?.() ?? null;
         const ctx = getDebugSceneContext?.();
-        const res = forageFloraStandalone(playerEntity, {
-          px: ctx?.px ?? 100,
-          py: ctx?.py ?? 100,
-          day: Math.floor(Date.now() / 60000),
-          climate: ctx?.climate ?? 231,
-        });
+        const res = _consoleWaysHost?.forageFlora
+          ? _consoleWaysHost.forageFlora({})
+          : forageFloraStandalone(playerEntity, {
+              px: sc?.px ?? ctx?.px ?? 100,
+              py: sc?.py ?? ctx?.py ?? 100,
+              day: Math.floor((sc?.nowMin ?? Math.floor(Date.now() / 60000)) / 1440),
+              climate: sc?.climate ?? ctx?.climate ?? 231,
+            });
         surfacePlayer?.();
         return res.ok ? `Foraged ${res.count}x herb #${res.templateIndex}.` : (res.message || `Forage failed: ${res.reason}`);
       }
@@ -8702,18 +8709,15 @@ registerCommand(
       const seed = createWildcraftItem(DRUID_WILDCRAFT_TEMPLATES.sacredGroveSeed, 1);
       if (!Array.isArray(playerEntity.items)) playerEntity.items = [];
       if (seed) addItem(playerEntity.items, seed);
+      const sc = _consoleWaysHost?.getSceneInfo?.() ?? null;
       const ctx = getDebugSceneContext?.();
       const res = _consoleWaysHost?.useWildcraft
-        ? _consoleWaysHost.useWildcraft(seed, {
-          px: ctx?.px ?? 100,
-          py: ctx?.py ?? 100,
-          region: ctx?.regionIndex ?? 0,
-        })
+        ? _consoleWaysHost.useWildcraft(seed, {})
         : useWildcraftItem(seed, playerEntity, {
-          px: ctx?.px ?? 100,
-          py: ctx?.py ?? 100,
-          region: ctx?.regionIndex ?? 0,
-          pos: ctx?.playerPos ?? [0, 0, 0],
+          px: sc?.px ?? ctx?.px ?? 100,
+          py: sc?.py ?? ctx?.py ?? 100,
+          region: sc?.regionIndex ?? ctx?.regionIndex ?? 0,
+          pos: sc?.playerPos ?? ctx?.getPlayerPos?.() ?? ctx?.playerPos ?? [0, 0, 0],
         });
       surfacePlayer?.();
       return res?.ok ? res.message : `Could not plant Sacred Grove: ${res?.message ?? res?.reason ?? 'blocked'}`;
@@ -8744,12 +8748,13 @@ registerCommand(
         beast: 'EVT_DRUID_CURSED_BEAST',
         encroachment: 'EVT_DRUID_ENCROACHMENT',
       };
+      const sc = _consoleWaysHost?.getSceneInfo?.() ?? null;
       const ctx = getDebugSceneContext?.();
       const site = nh.ensureSectorSite({
-        px: ctx?.px ?? 100,
-        py: ctx?.py ?? 100,
-        region: ctx?.regionIndex ?? 0,
-        pos: ctx?.playerPos ?? [0, 0, 0],
+        px: sc?.px ?? ctx?.px ?? 100,
+        py: sc?.py ?? ctx?.py ?? 100,
+        region: sc?.regionIndex ?? ctx?.regionIndex ?? 0,
+        pos: sc?.playerPos ?? ctx?.getPlayerPos?.() ?? ctx?.playerPos ?? [0, 0, 0],
         forceEventId: evtMap[arg] ?? null,
         force: true,
       });

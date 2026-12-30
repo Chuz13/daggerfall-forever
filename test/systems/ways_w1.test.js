@@ -531,3 +531,62 @@ test('WAYS-W1 Primers, Active-Only HUD Chips, Quarry Contract & waysHost QuickLo
   assert.equal(quarryMarkInfo(foe).marked, false);
   host.dispose();
 });
+
+test('WAYS-BH Regression: Giant Bat per-part AR <= 6 with mixed armor, hotbar custom arrow kind, item use handlers, lights & glyphs', async () => {
+  const { shiftDruidForm, revertDruidForm } = await import('../../src/systems/ways/druidForms.js');
+  const { hotbarKindOf } = await import('../../src/systems/quickslots.js');
+  const { createRangerArrow } = await import('../../src/systems/ways/rangerArrows.js');
+  const { createRangerTrap } = await import('../../src/systems/ways/rangerTraps.js');
+  const { createWildcraftItem } = await import('../../src/systems/ways/druidWildcraft.js');
+  const { usableItem } = await import('../../src/systems/useItem.js');
+  const { STATUS_GLYPHS, MOD_STATUS_GLYPHS } = await import('../../src/ui/hud/hudStatus.js');
+  const { EQUIP_SLOTS, equipTableOf } = await import('../../src/systems/equip.js');
+  const { itemArmorValue, NUMBER_BODY_PARTS } = await import('../../src/systems/armorMaterials.js');
+
+  // 1. Giant Bat per-part AR cap with mixed Daedric Cuirass (high AR) + bare head (0 AR)
+  const me = makePlayer({ level: 30 });
+  const daedricCuirass = { group: 'Armor', templateIndex: 102, nativeMaterialValue: 0x0209, slot: EQUIP_SLOTS.ChestArmor };
+  equipTableOf(me)[EQUIP_SLOTS.ChestArmor] = daedricCuirass;
+  discoverWay('druid', { silent: true });
+  swearWay('druid', { entity: me });
+  setWayRankDirect('druid', 4, { entity: me });
+  const sh = shiftDruidForm(me, 'bat', { bypassRank: false, noToggle: true, silent: true });
+  assert.equal(sh.ok, true);
+  const fold = waysEntityFold(me);
+  const chestWorn = Number(itemArmorValue(daedricCuirass)) || 0;
+  assert.ok(chestWorn + (fold.armorParts[3] ?? 0) <= 6, `Bat chest AR must be <= 6 (got ${chestWorn + (fold.armorParts[3] ?? 0)})`);
+  for (let part = 0; part < NUMBER_BODY_PARTS; part++) {
+    const worn = part === 3 ? chestWorn : 0;
+    assert.ok(worn + (fold.armorParts[part] ?? 0) <= 6, `Bat part ${part} AR must be <= 6`);
+  }
+  revertDruidForm(me, { silent: true });
+
+  // 2. Custom Ranger arrows (#770..#775) are 'use' on hotbar (not 'weapon')
+  const broadhead = createRangerArrow(770, 20, { ensureArt: false });
+  assert.equal(hotbarKindOf(broadhead), 'use', 'custom arrows must slot as use on hotbar');
+
+  // 3. waysHost registers live usable item handlers for traps (#785..#789) and wildcraft (#760..#764) + lights()
+  const host = createWaysHost({
+    playerEntity: () => me,
+    playerPos: () => [10, 0, 10],
+    playerPixel: () => ({ px: 109, py: 158, region: 17 }),
+  });
+  const jawTrap = createRangerTrap(785, 2, { ensureArt: false });
+  const poultice = createWildcraftItem(760, 2, { ensureArt: false });
+  assert.equal(usableItem(jawTrap), true, 'Ranger traps must be usable in Inventory');
+  assert.equal(usableItem(poultice), true, 'Druid Wildcraft items must be usable in Inventory');
+
+  const dynLight = { x: 1, y: 2, z: 3, range: 12, color: [0.3, 0.9, 0.5] };
+  host.addDynamicLight(dynLight);
+  assert.equal(host.lights().includes(dynLight), true);
+  host.offsetAll([10, 0, -5]);
+  assert.equal(dynLight.x, 11);
+  assert.equal(dynLight.z, -2);
+  host.onSceneReset();
+  assert.equal(host.lights().includes(dynLight), false);
+  host.dispose();
+
+  // 4. Dedicated Druid & Sonar HUD status glyphs exist in both tables
+  assert.ok(STATUS_GLYPHS.way_druid && MOD_STATUS_GLYPHS.way_druid, 'way_druid glyph must exist');
+  assert.ok(STATUS_GLYPHS.way_sonar && MOD_STATUS_GLYPHS.way_sonar, 'way_sonar glyph must exist');
+});

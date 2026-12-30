@@ -16,8 +16,19 @@ import { addItem, ARROW_TEMPLATE } from './inventory.js';
 import { createWeapon } from '../combat/enemyEquipment.js';
 import { FT } from './foraging/foragingLaw.js'; // Foraging's Wood Bundle (1604) - its template is registered when the mod is on
 import { t } from './textManager.js';
-import { isWayActive } from './ways/waysCore.js';
-import { createRangerArrow, isRangerArrow, arrowDisplayName } from './ways/rangerArrows.js';
+import { waysMasterOn, wayFeatureOn } from './ways/waysStore.js';
+import { isWayActive, wayRank } from './ways/waysCore.js';
+import {
+  RANGER_ARROW_LIST,
+  STANDARD_ARROW_TEMPLATE,
+  createRangerArrow,
+  isRangerArrow,
+  arrowDisplayName,
+  arrowCraftBatchCount,
+  getSelectedArrowTemplate,
+  setSelectedArrowTemplate,
+  countArrowStacks,
+} from './ways/rangerArrows.js';
 
 /** The wood an arrow is whittled from - Twigs (PlantIngredients1/2 8), Pine Branch (14), Foraging's Wood Bundle. */
 export const FLETCH_TEMPLATES = Object.freeze([8, 14, FT.WoodBundle]);
@@ -45,16 +56,90 @@ export function fletchYield(item, ctx = null) {
   return wood > 0 && arrow > 0 ? Math.floor(wood / arrow + 1e-9) : 0;
 }
 
+/** Builds interactive Field Fletching `chooseTarget` recipes for a sworn Ranger using wood in inventory. */
+export function buildFieldFletchChoices(woodItem, pack, ctx = {}) {
+  const perPiece = fletchYield(woodItem, { ...ctx, ranger: true, localItems: pack });
+  if (!perPiece) return null;
+  const rank = isWayActive('ranger') ? wayRank('ranger') : 0;
+  const avail = Math.max(1, Math.trunc(woodItem?.stackCount ?? 1));
+  const entity = ctx?.entity ?? (Array.isArray(pack) ? { items: pack } : null);
+  const baseCustomPerPiece = (ctx?.spec50 === 'bowyer' || ctx?.wyrdPitch === true)
+    ? 30
+    : (RANGER_WOOD_YIELD[woodItem?.templateIndex] ?? 15);
+  /** @type {Array<{ arrowTemplate: number, batchCount: number, woodItem?: any }>} */
+  const targets = [];
+  /** @type {string[]} */
+  const labels = [];
+
+  targets.push({ arrowTemplate: ARROW_TEMPLATE, batchCount: 1, woodItem });
+  labels.push(`${arrowDisplayName(ARROW_TEMPLATE)} (x${perPiece})`);
+
+  if (avail >= 2) {
+    const batches = Math.min(5, avail);
+    targets.push({ arrowTemplate: ARROW_TEMPLATE, batchCount: batches, woodItem });
+    labels.push(`${fletchBatch5Label()} — ${arrowDisplayName(ARROW_TEMPLATE)} (x${perPiece * batches})`);
+  }
+
+  for (const def of RANGER_ARROW_LIST) {
+    if (rank < def.minRank) continue;
+    const count = (ctx?.spec50 === 'bowyer' || ctx?.wyrdPitch === true)
+      ? baseCustomPerPiece
+      : arrowCraftBatchCount(def.index, baseCustomPerPiece, entity, { consume: false });
+    targets.push({ arrowTemplate: def.index, batchCount: 1, woodItem });
+    labels.push(`${arrowDisplayName(def.index)} (x${count})`);
+  }
+
+  return {
+    title: t('ways.fletch.title', 'Field Fletching'),
+    targets,
+    labels,
+  };
+}
+
 /** The handler: one piece off the list it lies in, its arrows into the pack (`localItems`, the ladder's - the list
- *  itself when there is no other). Supports optional `ctx.arrowTemplate` (`#770..#775`) and `ctx.batchCount` (e.g. 5 for `Fletch x5`). */
+ *  itself when there is no other). Supports optional `ctx.arrowTemplate` (`#770..#775`), `ctx.batchCount` (e.g. 5 for `Fletch x5`),
+ *  and interactive `ctx.chooseTarget` Field Fletching menu for sworn Rangers. */
 export function fletch(item, list, ctx = {}) {
-  const perPiece = fletchYield(item, { ...ctx, localItems: ctx?.localItems ?? list });
-  if (!perPiece || item.questItem) return null;
+  if (!item || item.questItem) return null;
   const pack = ctx?.localItems ?? list;
-  const wantedBatches = Math.max(1, Math.min(5, Math.trunc(Number(ctx?.batchCount) || 1)));
+  const targetPlan = ctx?.target && typeof ctx.target === 'object' ? ctx.target : null;
+
+  // Interactive inventory Field Fletching choice for sworn Rangers (direct/headless callers without chooseTarget craft immediately)
+  if (
+    ctx?.chooseTarget &&
+    !targetPlan &&
+    !Number.isInteger(ctx?.arrowTemplate) &&
+    !ctx?.batchCount &&
+    waysMasterOn() &&
+    wayFeatureOn('ranger') &&
+    isWayActive('ranger')
+  ) {
+    const menu = buildFieldFletchChoices(item, pack, ctx);
+    if (menu && menu.targets.length > 1) {
+      return { kind: 'chooseTarget', item, title: menu.title, targets: menu.targets, labels: menu.labels };
+    }
+  }
+
+  const arrowTpl = Number.isInteger(targetPlan?.arrowTemplate) && isRangerArrow(targetPlan.arrowTemplate)
+    ? targetPlan.arrowTemplate
+    : (Number.isInteger(ctx?.arrowTemplate) && isRangerArrow(ctx.arrowTemplate)
+      ? ctx.arrowTemplate
+      : ARROW_TEMPLATE);
+  const perPiece = fletchYield(item, { ...ctx, localItems: pack });
+  if (!perPiece) return null;
+
+  const wantedBatches = Math.max(1, Math.min(5, Math.trunc(Number(targetPlan?.batchCount ?? ctx?.batchCount) || 1)));
   const avail = Math.max(1, Math.trunc(item.stackCount ?? 1));
   const usedBatches = Math.min(wantedBatches, avail);
-  const total = perPiece * usedBatches;
+  const entity = ctx?.entity ?? (Array.isArray(pack) ? { items: pack } : null);
+  const isBowyerOrForcedPitch = ctx?.spec50 === 'bowyer' || ctx?.wyrdPitch === true;
+  let total;
+  if (arrowTpl !== ARROW_TEMPLATE && !isBowyerOrForcedPitch) {
+    const baseCustom = (RANGER_WOOD_YIELD[item.templateIndex] ?? 15) * usedBatches;
+    total = arrowCraftBatchCount(arrowTpl, baseCustom, entity, { consume: true });
+  } else {
+    total = perPiece * usedBatches;
+  }
 
   if (avail > usedBatches) {
     item.stackCount = avail - usedBatches;
@@ -64,9 +149,6 @@ export function fletch(item, list, ctx = {}) {
     list.splice(i, 1);
   }
 
-  const arrowTpl = Number.isInteger(ctx?.arrowTemplate) && isRangerArrow(ctx.arrowTemplate)
-    ? ctx.arrowTemplate
-    : ARROW_TEMPLATE;
   if (arrowTpl !== ARROW_TEMPLATE) {
     const crafted = createRangerArrow(arrowTpl, total);
     if (crafted) addItem(pack, crafted);
@@ -76,7 +158,7 @@ export function fletch(item, list, ctx = {}) {
 
   const from = templateByIndex(item.templateIndex)?.name ?? 'wood';
   const arrowName = arrowTpl !== ARROW_TEMPLATE ? arrowDisplayName(arrowTpl) : 'arrows';
-  if (arrowTpl === ARROW_TEMPLATE && usedBatches === 1 && !ctx?.ranger) {
+  if (arrowTpl === ARROW_TEMPLATE && usedBatches === 1 && !ctx?.ranger && !targetPlan) {
     return { kind: 'text', text: `You fletch ${total} arrows from the ${from}.` };
   }
   return { kind: 'text', text: `You fletch ${total} ${arrowName} from the ${from}.`, count: total, batches: usedBatches, arrowTemplate: arrowTpl };
@@ -100,4 +182,52 @@ export function fletchCustomArrow(arrowTemplate, list, ctx = {}) {
   return fletch(wood, list, { ...ctx, ranger: true, arrowTemplate });
 }
 
-for (const t of FLETCH_TEMPLATES) registerItemUseHandler(t, fletch);
+/**
+ * Using Standard Arrows (#131) when Way of the Ranger is active:
+ * - Hotbar (`!chooseTarget`): immediately switches quiver to Standard Arrows (#131).
+ * - Inventory (`chooseTarget`): offers switching to Standard Arrows AND Field Fletching if fletchable wood is carried.
+ */
+function useStandardArrows(item, list, ctx = {}) {
+  if (!waysMasterOn() || !wayFeatureOn('ranger')) return null;
+  const pack = ctx?.localItems ?? ctx?.entity?.items ?? list;
+  const targetPlan = ctx?.target && typeof ctx.target === 'object' ? ctx.target : null;
+  if (targetPlan) {
+    if (targetPlan.selectStandard) {
+      setSelectedArrowTemplate(STANDARD_ARROW_TEMPLATE);
+      const count = countArrowStacks(pack, STANDARD_ARROW_TEMPLATE);
+      return {
+        kind: 'text',
+        text: t('ways.arrow.cycled', 'Quiver set to {name} ({count}).', { name: arrowDisplayName(STANDARD_ARROW_TEMPLATE), count }),
+      };
+    }
+    if (targetPlan.woodItem) {
+      return fletch(targetPlan.woodItem, pack, { ...ctx, target: targetPlan, ranger: true });
+    }
+  }
+  const wood = Array.isArray(pack) && isWayActive('ranger')
+    ? pack.find((it) => it && !it.questItem && FLETCH_TEMPLATES.includes(it.templateIndex))
+    : null;
+  if (ctx?.chooseTarget && wood) {
+    const menu = buildFieldFletchChoices(wood, pack, ctx);
+    if (menu) {
+      const targets = [];
+      const labels = [];
+      if (getSelectedArrowTemplate() !== STANDARD_ARROW_TEMPLATE) {
+        targets.push({ selectStandard: true });
+        labels.push(t('ways.arrow.selectStandard', 'Draw Standard Arrows'));
+      }
+      targets.push(...menu.targets);
+      labels.push(...menu.labels);
+      return { kind: 'chooseTarget', item, title: menu.title, targets, labels };
+    }
+  }
+  setSelectedArrowTemplate(STANDARD_ARROW_TEMPLATE);
+  const count = countArrowStacks(pack, STANDARD_ARROW_TEMPLATE);
+  return {
+    kind: 'text',
+    text: t('ways.arrow.cycled', 'Quiver set to {name} ({count}).', { name: arrowDisplayName(STANDARD_ARROW_TEMPLATE), count }),
+  };
+}
+
+for (const tpl of FLETCH_TEMPLATES) registerItemUseHandler(tpl, fletch);
+registerItemUseHandler(ARROW_TEMPLATE, useStandardArrows);

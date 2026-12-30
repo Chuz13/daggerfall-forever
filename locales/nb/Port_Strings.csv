@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Still deg på [{f2}]s side for å høste d
 ways.druid.nature.poacherCamp.c2atk,2. Hjelp [{f2}] med å sikre byttet mot en andel av skinnene
 ways.druid.nature.cursedBeast.c4,2. Fell det plagede dyret direkte og ta pelsen
 ways.druid.nature.encroachment.c4,2. Still deg på [{f2}]s side for å hogge tømmer til landsbyen
+ways.wildcraft.ui.satchel,Feltveske for villurtlære
+ways.wildcraft.ui.forage,Sank vill flora
+ways.wildcraft.ui.prepare,Tilbered
+ways.trap.disabled,Jegerfeller er slått av akkurat nå.
+ways.trap.blocked,Kan ikke legge ut fellen nå.
+ways.druid.form.noCast,Du kan ikke kaste formler i dyreform.
+ways.fletch.title,Feltpilmakeri
+ways.arrow.selectStandard,Velg vanlige piler

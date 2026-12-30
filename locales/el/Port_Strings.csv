@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Συντάξου με τους [{f2}] γι
 ways.druid.nature.poacherCamp.c2atk,2. Βοήθησε τους [{f2}] να κρατήσουν το θήραμα για μερίδιο από τα δέρματα
 ways.druid.nature.cursedBeast.c4,2. Σκότωσε αμέσως το βασανισμένο θηρίο και πάρε τη γούνα του
 ways.druid.nature.encroachment.c4,2. Συντάξου με τους [{f2}] για να κόψετε ξυλεία για το χωριό
+ways.wildcraft.ui.satchel,Σάκος Άγριας Βοτανολογίας
+ways.wildcraft.ui.forage,Συλλογή άγριας χλωρίδας
+ways.wildcraft.ui.prepare,Παρασκευή
+ways.trap.disabled,Οι παγίδες του δασοφύλακα είναι απενεργοποιημένες.
+ways.trap.blocked,Δεν μπορείτε να στήσετε παγίδα τώρα.
+ways.druid.form.noCast,Δεν μπορείτε να κάνετε ξόρκια σε θηριώδη μορφή.
+ways.fletch.title,Πεδινή κατασκευή βελών
+ways.arrow.selectStandard,Επιλογή απλών βελών

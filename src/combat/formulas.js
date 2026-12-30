@@ -511,8 +511,10 @@ export function handToHandAttackDamage(attacker, target, damageMod, isPlayer, ro
   damage += bonusOrPenaltyByEnemyType(attacker, target);
   if (isPlayer && !attacker.isInBeastForm) damage = weaponBlowMods(null, damage, attacker, target, info);   // BAL10: the fists' blow modifiers - the Firmament's fist stars, the sets, the loot, the paths
   if (druidClaw?.active && damage > 0) {
-    const mult = (druidClaw.dmgMult ?? 1) * (druidClaw.flankingMult ?? 1);
-    if (mult !== 1) damage = Math.max(1, Math.round(damage * mult));
+    const dm = Number.isFinite(druidClaw.dmgMult) ? druidClaw.dmgMult : 1;
+    const fm = Number.isFinite(druidClaw.flankingMult) ? druidClaw.flankingMult : 1;
+    const mult = dm * fm;
+    if (Number.isFinite(mult) && mult > 0 && mult !== 1) damage = Math.max(1, Math.round(damage * mult));
   }
   return damage;
 }

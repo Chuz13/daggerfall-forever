@@ -68,6 +68,7 @@ import { playerFp3dOn, playerTp3dOn } from '../../characters/npcBodies.js';
 import { ammoCountFor } from '../../systems/inventory.js';   // AUDIT 68 S27-ammoCount-dup: the quiver's count, from the spend law's own module
 import { getPref } from '../../systems/uiPrefs.js';   // MWA1: the arms switch
 import { updateBowDrawCadence, sampleBowReleaseCadence } from '../../systems/ways/rangerBow.js';
+import { getActiveQuarry } from '../../systems/ways/rangerTracking.js';
 import { bowFastPace } from '../bowBloom.js';
 import { morrowindDataCount, morrowindDataFingerprint, registerMorrowindData, morrowindDataCounted, countMorrowindArchives } from '../../scenes/dataSource.js';   // MWA1: are the archives attached; AUDIT 65 XL-6: and measured; MW-EARLY: and counted
 import { mwRaceId } from '../../formats/morrowind/mwNpc.js';   // TR2: the one race-id spelling
@@ -984,6 +985,14 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
     // It is ApplyWeapon's FIRST arm (:735-739), so it wins over both
     // hands without disturbing either cache.
     const claws = racialFpsWeapon(entity);
+    // WAYS-W3: In Druid Wild Form, fight strictly with Primal Resonance claws (weapon === null)
+    // without unequipping entity.equip.slots (preserving 40% RightHand weapon enchant resonance).
+    if (!claws && isDruidWildForm(entity)) {
+      playerWeapon.updateHands(null, null);
+      playerWeapon.leftBusy = false;
+      playerWeapon.applyWeapon(null);
+      return;
+    }
     const slots = entity.equip?.slots;
     if (!slots) { if (claws) playerWeapon.weapon = claws; return; }
     playerWeapon.updateHands(slots[EQUIP_SLOTS.RightHand] ?? null, slots[EQUIP_SLOTS.LeftHand] ?? null);
@@ -2096,6 +2105,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
       const bowCancelHeld = activateHeld() || modernMouseCancel;
       // WAYS-W2: step Hunter's Cadence (BowDrawback True draw timer OR False 0.35s post-refill rhythm + 4-mode over-hold)
       const isHoldingBow = playerWeapon.weapon && (playerWeapon.weapon.templateIndex === 129 || playerWeapon.weapon.templateIndex === 130);
+      let overHoldCancelled = false;
       if (isHoldingBow) {
         const bowDrawbackOn = getBool('Controls', 'BowDrawback');
         updateBowDrawCadence(dt, {
@@ -2104,14 +2114,17 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
           bowDrawback: bowDrawbackOn,
           weapon: playerWeapon.weapon,
           entity,
+          quarryMarked: Boolean(getActiveQuarry()),
           paceFilled: bowDrawbackOn ? 1 : bowFastPace().filled,
+          say,
           onCancelDraw: () => {
+            overHoldCancelled = true;
             playerWeapon.gesture(0, 0, true, dt, Math.max(c?.clientWidth ?? 1, c?.clientHeight ?? 1), { cancelHeld: true });
           },
         });
       }
       // AUDIT TECH1: no gesture while a technique's leap or dash is in the air - its strike is the landing's
-      const strike = !paralyzed && (!blk.blocking || modernMouseCancel) && c && canAttack && !armLoosing && !techniqueFlying()
+      const strike = !overHoldCancelled && !paralyzed && (!blk.blocking || modernMouseCancel) && c && canAttack && !armLoosing && !techniqueFlying()
         ? playerWeapon.gesture(_dx, _dy, _held, dt, Math.max(c.clientWidth, c.clientHeight), { cancelHeld: bowCancelHeld })   // AUDIT 28 W12 & WAYS-W2 RMB cancel
         : null;
       if (strike && isHoldingBow) {

@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Állj [{f2}] oldalára a megrontott nedv b
 ways.druid.nature.poacherCamp.c2atk,2. Segíts [{f2}] csapatának megtartani a zsákmányt a prémek részéért
 ways.druid.nature.cursedBeast.c4,2. Terítsd le azonnal a meggyötört vadat a prémjéért
 ways.druid.nature.encroachment.c4,2. Állj [{f2}] oldalára fát dönteni a falu számára
+ways.wildcraft.ui.satchel,Vadvilági füves táska
+ways.wildcraft.ui.forage,Vadon növő füvek gyűjtése
+ways.wildcraft.ui.prepare,Elkészítés
+ways.trap.disabled,A vándor csapdái jelenleg ki vannak kapcsolva.
+ways.trap.blocked,A csapda most nem élesíthető.
+ways.druid.form.noCast,Állati alakban nem varázsolhatsz.
+ways.fletch.title,Terepi nyílkészítés
+ways.arrow.selectStandard,Hagyományos nyilak választása

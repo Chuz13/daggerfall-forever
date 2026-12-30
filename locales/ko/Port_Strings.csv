@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. 오염된 수액을 채취하려 [{f2}] �
 ways.druid.nature.poacherCamp.c2atk,2. 가죽 몫을 대가로 [{f2}]의 사냥감 확보를 돕는다
 ways.druid.nature.cursedBeast.c4,2. 고통받는 짐승을 곧바로 사냥해 가죽을 챙긴다
 ways.druid.nature.encroachment.c4,2. 마을 목재를 베어 내기 위해 [{f2}] 편에 선다
+ways.wildcraft.ui.satchel,야생 약초 휴대 주머니
+ways.wildcraft.ui.forage,야생 식물 채집
+ways.wildcraft.ui.prepare,조제
+ways.trap.disabled,레인저 덫이 현재 비활성화되어 있습니다.
+ways.trap.blocked,지금은 덫을 설치할 수 없습니다.
+ways.druid.form.noCast,야수 형상에서는 마법을 시전할 수 없습니다.
+ways.fletch.title,야외 화살 제작
+ways.arrow.selectStandard,일반 화살 선택

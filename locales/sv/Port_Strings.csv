@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Ställ dig med [{f2}] för att skörda den
 ways.druid.nature.poacherCamp.c2atk,2. Hjälp [{f2}] säkra bytet mot en andel av skinnen
 ways.druid.nature.cursedBeast.c4,2. Fäll det plågade djuret direkt och ta dess päls
 ways.druid.nature.encroachment.c4,2. Ställ dig med [{f2}] för att fälla timmer åt byn
+ways.wildcraft.ui.satchel,Fältväska för vildörtlära
+ways.wildcraft.ui.forage,Samla vild flora
+ways.wildcraft.ui.prepare,Bered
+ways.trap.disabled,Utbygdsjägarfällor är för närvarande avstängda.
+ways.trap.blocked,Kan inte gillra fällan just nu.
+ways.druid.form.noCast,Du kan inte kasta besvärjelser i djurhamn.
+ways.fletch.title,Fältpiltillverkning
+ways.arrow.selectStandard,Välj vanliga pilar

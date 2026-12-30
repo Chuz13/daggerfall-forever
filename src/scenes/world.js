@@ -402,7 +402,19 @@ import { createWodDebugRuntime } from './wodDebugHost.js';
 import { createFrontierHost } from './frontierHost.js';
 import { createWaysHost } from './ways/waysHost.js';
 import { waysMasterOn } from '../systems/ways/waysStore.js';
+import { noteDiscoverySignal } from '../systems/ways/waysCore.js';
 import { isInsidePeacefulFrontierPost, canExchangeTrailReport, exchangeTrailReport } from '../systems/ways/rangerTracking.js';
+import { isDruidCastingForm, druidSprigganCastMods, hasTideSkin } from '../systems/ways/druidForms.js';
+import {
+  isWildBondKey,
+  wildBondIdOfKey,
+  getWildBondBeast,
+  wildBondDisplayName,
+  wildBondFeatureOn,
+  isEligibleWildBondBeast,
+  buildWildBondManageSpec,
+  buildWildBondTameSpec,
+} from '../systems/ways/wildBond.js';
 import { setConsoleWaysHost } from '../systems/consoleCommands.js';
 import { tickRoadBlessingFatigue } from '../systems/apotheosis/apotheosisCore.js';
 import { createPortHost, PORT_TEXT, stairRefusal, stairFeetY } from './portHost.js';   // SHIPYARDS: every port town's shipyard and lighthouse, their people, their press and the lamp - and the stair's refusals
@@ -4773,6 +4785,28 @@ export async function bootWorld(canvas, renderer, params, status) {
       playerFeet = null,
     } = {},
   ) {
+    // WAYS-W3: Parley-OFF Wild-Bond fallback for calmed/lured beasts (Calm Beast or #761 Wildheart Lure)
+    if (!parleyEnabled() && wildBondFeatureOn() && rec && !rec.dead && rec.companion == null && rec.ai?.isHostile === false && isEligibleWildBondBeast(rec)) {
+      if (distance > PARLEY_TALK_REACH) {
+        (midScreen ?? setMidScreenText)(tooFarAwayText());
+        return true;
+      }
+      const mount = showOverlay ?? ((win) => townTalk.showOverlay(win));
+      const sayFn = hud ?? ((m) => townTalk.say(m));
+      const spec = buildWildBondTameSpec({
+        foe: rec,
+        playerEntity,
+        calmed: true,
+        say: sayFn,
+        onBonded: (f) => {
+          if (inDungeon) modes?.dungeonCtx?.removeParleyFoe?.(f);
+          else if (_mode() === 'interior') modes?.interiorPool?.()?.removeFoe?.(f);
+          else exteriorFoes?.removeFoe?.(f);
+          waysHost?.tickWildBond?.();
+        },
+      });
+      if (spec) { mount(new ChoiceWindow(spec)); return true; }
+    }
     if (!parleyEnabled() || !canParleyInteract(rec)) return false;
     const regionIndex = _musicLoc?.regionIndex ?? _questRegionIndex() ?? 0;
     if (rec.ai?.isHostile === true) {
@@ -6772,8 +6806,12 @@ export async function bootWorld(canvas, renderer, params, status) {
   let _dwBreathTimer = 0;
   let _dwLastForward = 0;   // DW-D: last frame's InputManager.Vertical, for the driver's shore exit
   const dwSwimMove = createSwimMovement({ settings: dwSettings, collider });
-  // DW-D: ApplyArgonianInfiniteBreath - IsWaterBreathing for an Argonian player every frame, wherever the player is
-  if (dwPlayer) setWaterBreathingRule((e) => e === playerEntity && dwSettings().argonianInfiniteBreath && e.raceId === RACES.Argonian);
+  // DW-D: ApplyArgonianInfiniteBreath + WAYS-W3 Druid Rank IV Tide-Skin underwater breathing
+  setWaterBreathingRule((e) =>
+    e === playerEntity && (
+      hasTideSkin(e)
+      || (Boolean(dwPlayer) && dwSettings().argonianInfiniteBreath && e.raceId === RACES.Argonian)
+    ));
   // DW-D: DeepWaterPlayer.TryGetWaterColumn - the player's own column while the exterior context is live
   if (dwPlayer) dwSetColumnSource(() => {
     if (!dwPlayer.exteriorContext || !walkMode) return null;
@@ -9920,10 +9958,60 @@ export async function bootWorld(canvas, renderer, params, status) {
   /** COMPANION-KIT (2026-10-01, Mac: companions "act as storage"): my companion activated - his pack (the party's live
    *  list, naval.companionPack) opened as a storage beside mine, over whatever the mode draws (a building's, a dungeon's
    *  or the street's slot). Answers whether it opened. */
+  const openWildBondPack = (rec) => {
+    const id = wildBondIdOfKey(rec?.companion);
+    const beast = getWildBondBeast(id);
+    if (!beast || !inventoryDoorReady()) return false;
+    let orphan = null;
+    const named = wildBondDisplayName(beast);
+    const capacity = () => {
+      const live = getWildBondBeast(id);
+      if (!live) return { kg: 0, name: named, gone: true };
+      return { kg: 35, name: wildBondDisplayName(live) };
+    };
+    const w = makeInventoryWindow({
+      loot: {
+        items: () => getWildBondBeast(id)?.items ?? (orphan ??= []),
+        containerImage: () => CONTAINER_IMAGES.Backpack,
+        playerOwned: true,
+        storage: true,
+        capacity,
+      },
+    });
+    if (!w) return false;
+    const mounted = !!(modes?.replaceWindow?.(w) ?? modes?.mountWindow?.(w));
+    if (!mounted) (w.dispose?.bind(w) ?? w._closeSilently?.bind(w))?.();
+    return mounted;
+  };
+  const openWildBondCompanionMenu = (rec) => {
+    const id = wildBondIdOfKey(rec?.companion);
+    const beast = getWildBondBeast(id);
+    if (!beast) return false;
+    const inDun = _mode() === 'dungeon';
+    const mount = (win) =>
+      modes?.replaceWindow
+        ? modes.replaceWindow(win)
+        : inDun
+          ? modes?.dungeonCtx?.showOverlay?.(win)
+          : townTalk.showOverlay(win);
+    const sayFn = inDun ? (m) => modes?.dungeonCtx?.hudSay?.(m) : (m) => townTalk.say(m);
+    const spec = buildWildBondManageSpec({
+      beast,
+      rec,
+      playerEntity,
+      nowMin: Math.floor(playerTicker.ownMinutes),
+      openPack: () => openWildBondPack(rec),
+      say: sayFn,
+    });
+    if (!spec) return false;
+    mount(new ChoiceWindow(spec));
+    return true;
+  };
   const openCompanionPack = (rec) => {
     const key = rec?.companion;
     if (isRevenantCompanionKey(key)) return openSwornPack(rec);   // REVENANT-COMPANION: a sworn one's pack - its record's own list
     if (isParleyCompanionKey(key)) return openParleyCompanionMenu(rec);
+    if (isWildBondKey(key)) return openWildBondCompanionMenu(rec);
     if (!naval?.companionPack?.(key) || !inventoryDoorReady()) return false;
     // AUDIT WK-P3: his pack read by his key at every look - a load stands a restored party (one under the window did, before DUPE-LOAD), and a
     // list taken once kept the unloaded pack's items to be taken again (each F9/F11 a duplicate)
@@ -13721,6 +13809,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     isAirborne: () => Boolean(player && !player.grounded && !player.swimming),
     playerFwd: () => [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)],
     playerPixel: () => { const p = playerTravelPixel(); return { px: p.x, py: p.y, region: _questRegionIndex() }; },
+    climateAt: (px, py) => maps?.getClimateIndex?.(px, py) ?? 231,
     isNight: () => bandNight(bandNowMs()),
     isOutdoors: () => _mode() === 'exterior',
     isSunlit: () => _mode() === 'exterior' && !bandNight(bandNowMs()) && shownWeather() !== 'rain' && shownWeather() !== 'thunder' && shownWeather() !== 'snow',
@@ -13729,7 +13818,9 @@ export async function bootWorld(canvas, renderer, params, status) {
     nowMinutes: () => Math.floor(playerTicker.ownMinutes),
     isCrouching: () => Boolean(player?.isCrouching),
     isInfoMode: () => getInteractionMode() === 'info',
-    foes: () => (_mode() === 'dungeon' ? (modes?.dungeonFoes?.() ?? []) : exteriorFoes.foes),
+    foes: () => (_mode() === 'dungeon' ? (modes?.dungeonFoes?.() ?? []) : _mode() === 'interior' ? (modes?.interiorFoes?.foes ?? []) : exteriorFoes.foes),
+    herbs: () => gatherHost?.stoodOf?.('herb', () => true, { pos: walkMode && playerSpawned ? player.pos : cam.pos, r: 45 }) ?? [],
+    automapRec: () => { const k = liveDungeonAutomapKey?.(); return k ? getDungeonAutomap(k) : null; },
     companionPlace: () => companionPlace({ crew: false }),
     isHostileTarget: (target, rec) => isHostileToChampions(target, rec),
     fpArm: () => fpArm,
@@ -13737,6 +13828,14 @@ export async function bootWorld(canvas, renderer, params, status) {
     uploadRecordFrame: (archive, record, frame) => uploadRecordFrame(archive, record, frame),
     playSound: (clip) => audio?.playOneShot?.(clip, 0.85),
     isOceanAt: (px, py) => maps?.getClimateIndex?.(px, py) === CLIMATES.Ocean,
+    onWater: () => Boolean(player?.swimming || playerAfloat()),
+    inCombat: () => Boolean(areEnemiesNearby(_mode() === 'dungeon' ? (modes?.dungeonFoes?.() ?? []) : exteriorFoePool())),
+    inKynarethOrCoven: () => {
+      const b = _mode() === 'interior' ? modes?.interiorBuilding : null;
+      if (b?.buildingType === TALK_BUILDING_TYPES.Temple && /kynareth/i.test(String(b?.factionName ?? b?.name ?? ''))) return true;
+      return _questLoc()?.mapTableData?.locationType === LOCATION_TYPES.Coven;
+    },
+    inCityDefense: () => Boolean(exteriorFoes.foes?.some?.((f) => !f.dead && (f.livingSiteKind === LIVING_SITE_KINDS.URBAN_SKIRMISH || f.livingSiteKind === LIVING_SITE_KINDS.WAR_SKIRMISH || f.livingSiteKind === LIVING_SITE_KINDS.UNDEAD_HORDE))),
     bandOk: (x, z) => bandOk(x, z),
     bandNowMs: () => bandNowMs(),
     travelViewBands: () => travelViewBands(),
@@ -13746,9 +13845,19 @@ export async function bootWorld(canvas, renderer, params, status) {
     builtPixels: () => built,
     pixelTranslation: (px, py, out) => state.pixelTranslation(px, py, out),
     hitEffects: () => hitEffects,
+    impactFx: () => magic?.impactFx?.() ?? null,
     isShotMode: () => Boolean(shotMode),
     inTown: () => Boolean(_inAnyLocationRect(player.feetAt())),
     witnesses: () => cityGuards?.guards ?? [],
+    dealDamage: (f, d) => {
+      if (!f || f.dead || !(d > 0)) return;
+      if (cityGuards.guards.includes(f)) cityGuards.hurtGuard(f, d, player.pos, null, { fromPlayer: true, kind: 'trap' });
+      else exteriorFoes.damageFoe(f, d, player.pos, null, { fromPlayer: true, kind: 'trap' });
+    },
+    onTrapCrime: () => {
+      if (!playerEntity.crimeCommitted) setCrimeCommitted(playerEntity, CRIMES.Assault);
+      _crimeResponse?.();
+    },
     onTownAlarm: () => { _crimeResponse?.(); },
     onBandStalked: (band, pos) => {
       if (_bandSpent.has(band.id) || _bandChase.has(band.id)) return false;
@@ -14553,7 +14662,14 @@ export async function bootWorld(canvas, renderer, params, status) {
     boxMarks: () => dragonBoxesWith(dragonSky, serpentHost?.handBoxes?.() ?? null),   // SERPENT4: the sea serpent's hide, a hand's harmful missile's mark; DRAGON3: and the dragon's body
     castAtBox: (sp, q, caster) => dragonSky?.cast(sp, q, caster) ?? serpentSpell.cast(sp, q, caster),
     castRefusal: () => modes?.castRefusal?.() ?? null,   // HOME-MAGIC: a visitor casts nothing in another's online home (worldModes.js visitorMagicRefusal)
-    spellRefusal: (sp) => battleSpellRefusal(sp),   // AUDIT-SEATS G5: Teleport, Recall and Levitate do nothing in a siege's room
+    spellRefusal: (sp) => {
+      const b = battleSpellRefusal(sp);
+      if (b) return b;
+      if (sp && !(typeof sp.tag === 'string' && sp.tag.startsWith('way_')) && !isDruidCastingForm(playerEntity)) {
+        return druidSprigganCastMods(playerEntity).message || t('ways.druid.form.noCast', 'You cannot cast spells in beast form.');
+      }
+      return null;
+    },   // AUDIT-SEATS G5 + WAYS-W3: only mortal & Thorn Spriggan may cast normal spells
     collider: liveCollider(() => ((modes?.mode === 'interior' && modes?.interiorCollider) ? modes?.interiorCollider : collider)),   // GROUND-BOLT: the mesh ray and the ground - a missile meets the terrain
     playerEntity,
     playerSinks: playerSpellSinks,
@@ -14665,6 +14781,12 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     onTeleport: () => teleportPrompt(),
   });
+  // WAYS W2/W3: intercept Hotbar/Spellbook innate powers (`way_*` tags) cleanly ahead of normal spellcasting
+  const _origReadySpell = magic.readySpell;
+  magic.readySpell = (sp, opts) => {
+    if (waysHost?.tryTriggerInnateSpell?.(sp)) return true;
+    return _origReadySpell(sp, opts);
+  };
   // E2: THE ENCHANTCTX MOUNT - the one place this host answers the
   // enchantment system's seams (setDefaultEnchantCtx folds under every
   // dispatch; the charter and the seam list live in enchantments.js).
@@ -20392,6 +20514,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       // (the view's own refusal, said on the notice line), not silent. AUDIT DEEP2 A5: an auto-repeat is nothing - a
       // held key flipped the view up and down thirty times a second.
       if (!townTalk.overlayActive && act === 'TravelView') { if (e.repeat) return true; travelViewKey(); return true; }
+      if (!windowUp() && act === 'CycleArrow') { if (!e.repeat) { e.preventDefault(); waysHost?.cycleArrow?.(1); } return true; }
       if (!townTalk.overlayActive && !isTacticalSimPaused() && (modes?.mode ?? 'exterior') === 'exterior') {
         // AUDIT DISC28 UI-7: THE PRESS EDGE FOR EVERY ARM OF THIS LADDER, as routeKey's own routeKeyAction has it (a
         // repeat of an action is swallowed before any door). AUDIT KB1 put this ladder's guard at the TAIL, below the
@@ -20438,7 +20561,6 @@ export async function bootWorld(canvas, renderer, params, status) {
         // (EntityEffectManager.cs:257-270) - bound since I1, read by nothing.
         if (act === 'RecastSpell') { e.preventDefault(); magic.recastSpell(); return true; }
         if (act === 'AbortSpell') { e.preventDefault(); magic.abortReadySpell(); return true; }
-        if (act === 'CycleArrow') { e.preventDefault(); waysHost?.cycleArrow?.(1); return true; }
         // V5: Rest, the last dead binding above ground. It was routed in
         // the DUNGEON's chain and nowhere else, so KeyR outdoors did
         // nothing at all - and with it comes CanRest's town half: the
@@ -31880,6 +32002,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   // reference BEFORE this line must therefore be `modes?.` - which is
   // what test/scenes/audit24_wave37.test.js asserts, both ways.
   var modes = createWorldModes({
+    waysHost,
     climbFeel: staffFollow.indoors(climbFeel, player, cam),   // CLIMB4: the one body's climb camera - the modal frames take it after their own motor step; FOLLOW-INDOORS: and a follow's camera before it (scenes/staffFollowHost.js)
     outsideView,   // RW1: the street through a building's glass (render/realWindows.js)
     instanceDoor,   // INSTANCES: public or an instance, at the door (scenes/instanceDoor.js)
@@ -32600,6 +32723,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       conjurationAshore.clear();
       championAshore.clear();
       undeadAshore.clear();
+      waysHost?.onSceneReset?.();
       _livingSceneHost?.resetCompanionState?.();
       _livingSceneHost?.clear();
       clearApotheosisChampions();
@@ -36624,6 +36748,7 @@ const _grassEyeScratch = new Float32Array(3);
       // purse earned inside held its notice until the street. The farms come down here (their sync's mode test).
       try { bountyHost?.tick(dt); } catch (e) { console.warn('[bounty] tick', e); }
       try { gatherHost?.tick(dt); } catch (e) { console.warn('[prof] tick', e); }   // PROF1: indoors too - no prompt, but the answers come in
+      try { waysHost?.tick?.(dt, { paused: gamePaused() }); } catch (e) { console.warn('[ways] tick', e); }   // WAYS W2/W3: forms, traps, dungeon tracking indoors/underground too
       try { legacyStep(dt); } catch (e) { console.warn('[legacy] tick', e); }   // LEGACY1: indoors and underground too
       _farmSyncT -= dt;
       if (_farmSyncT <= 0) {
@@ -38585,7 +38710,7 @@ const _grassEyeScratch = new Float32Array(3);
       // DW-D: UnderwaterPresentationEffects.SuppressPlayerTorch - EnablePlayerTorch's light dark under the fog (the fuel burns on, the light is the only thing it takes)
       meterFor(renderer.gl)?.markCpu('lightset');   // PERF-SIM3: the hand lights, the peers' torches, the camps' fires added, the set handed to the renderer
       const lit = withPlayerLights(wodSel ? wodSel.data : _lanterns,   // EL1: the installed set's cap (16 classic, 48 on the lane); PERF-LIGHTS: `n` is how much of the pool is live
-        magic?.candleLight(), ...(magic?.boltLights?.(cam.pos) ?? []), _dwFogP?.under ? null : playerTorchLight(playerEntity, player.feetAt(), cam.yaw), thunderlockMuzzleLight(playerEntity, player.feetAt(), cam.yaw), ...(naval?.enabled ? naval.lights() : []), ...peerTorchLights(), ...(gatePool?.lights() ?? []), ...(riteHost?.lights() ?? []), ...(starfall?.lights() ?? []), ...(passSeason?.lights() ?? []), ...camps.lights(), ...((typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.lights() ?? []), ...droppedTorches.lights(), ...(miniDungeonsHost?.lights?.() ?? []));   // PEERLIGHT1: the others' torches, right after my own hand lights   // X11 candle; T1 torch; HT1 the dropped lights; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does; NAV-B the broadsides' flashes and the burning decks beside the Thunderlock's own flash - the brightest things for a frame, cut last by the cap
+        magic?.candleLight(), ...(magic?.boltLights?.(cam.pos) ?? []), _dwFogP?.under ? null : playerTorchLight(playerEntity, player.feetAt(), cam.yaw), thunderlockMuzzleLight(playerEntity, player.feetAt(), cam.yaw), ...(naval?.enabled ? naval.lights() : []), ...peerTorchLights(), ...(gatePool?.lights() ?? []), ...(riteHost?.lights() ?? []), ...(starfall?.lights() ?? []), ...(passSeason?.lights() ?? []), ...camps.lights(), ...((typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.lights() ?? []), ...droppedTorches.lights(), ...(miniDungeonsHost?.lights?.() ?? []), ...(waysHost?.lights?.() ?? []));   // PEERLIGHT1: the others' torches, right after my own hand lights   // X11 candle; T1 torch; HT1 the dropped lights; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does; NAV-B the broadsides' flashes and the burning decks beside the Thunderlock's own flash - the brightest things for a frame, cut last by the cap
       if (wodSel) _wodSetLights(lit, wodSel);
       else {
         const baseCols = renderer.lightingLane ? capFadeColors(lit, lit.length / 4 - _lanterns.length / 4, cam.pos, renderer.maxPointLights, CITY_LIGHT_COLOR_F32) : null;
@@ -38599,7 +38724,7 @@ const _grassEyeScratch = new Float32Array(3);
       // WOD2: ...and the mod's lights, which burn at every hour.
       const wodSel = wodLit || csaLit.length ? _wodSelect(0, _csaFill(wodLit ? _wodFill(0) : 0, csaLit)) : null;   // AUDIT PRE-MERGE 0928 R2: the boats' lanterns by day too (DungeonLightHandler lights them near)
       const lit = withPlayerLights(wodSel ? wodSel.data : new Float32Array(0),
-        magic?.candleLight(), ...(magic?.boltLights?.(cam.pos) ?? []), _dwFogP?.under ? null : playerTorchLight(playerEntity, player.feetAt(), cam.yaw), thunderlockMuzzleLight(playerEntity, player.feetAt(), cam.yaw), ...(naval?.enabled ? naval.lights() : []), ...peerTorchLights(), ...(gatePool?.lights() ?? []), ...(riteHost?.lights() ?? []), ...(starfall?.lights() ?? []), ...(passSeason?.lights() ?? []), ...camps.lights(), ...((typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.lights() ?? []), ...droppedTorches.lights(), ...(miniDungeonsHost?.lights?.() ?? []));   // PEERLIGHT1: the others' torches, right after my own hand lights   // HT1; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does; NAV-B the flashes by day too
+        magic?.candleLight(), ...(magic?.boltLights?.(cam.pos) ?? []), _dwFogP?.under ? null : playerTorchLight(playerEntity, player.feetAt(), cam.yaw), thunderlockMuzzleLight(playerEntity, player.feetAt(), cam.yaw), ...(naval?.enabled ? naval.lights() : []), ...peerTorchLights(), ...(gatePool?.lights() ?? []), ...(riteHost?.lights() ?? []), ...(starfall?.lights() ?? []), ...(passSeason?.lights() ?? []), ...camps.lights(), ...((typeof _livingSceneHost !== 'undefined' ? _livingSceneHost : null)?.lights() ?? []), ...droppedTorches.lights(), ...(miniDungeonsHost?.lights?.() ?? []), ...(waysHost?.lights?.() ?? []));   // PEERLIGHT1: the others' torches, right after my own hand lights   // HT1; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does; NAV-B the flashes by day too
       if (wodSel) _wodSetLights(lit, wodSel);
       else renderer.setPointLights(lit, CITY_LIGHT_COLOR_F32, playerLightColors(lit, null, CITY_LIGHT_COLOR_F32));
     }
@@ -39631,6 +39756,12 @@ const _grassEyeScratch = new Float32Array(3);
       // shooter is excluded inside the flight module.
       foeTargets: arrows.arrows.length > 0 ? [...[...exteriorFoes.foes, ...cityGuards.guards]
         .filter((t) => !t.dead && t.ai).map((t) => ({ feet: t.ai.feet, ref: t })), ...duelArrowTargets()] : [],   // DUEL1: and my duel opponent's body, while we fight
+      checkArrowHitsTrap: (a, b, o) => waysHost?.checkArrowHitsTrap?.(a, b, o) ?? null,
+      camps: camps?.camps ?? camps?.list?.() ?? [],
+      nowMin: Math.floor(playerTicker.ownMinutes),
+      addLight: (l) => waysHost?.addDynamicLight?.(l),
+      removeLight: (l) => waysHost?.removeDynamicLight?.(l),
+      say: (l) => townTalk.say(l),
       onFoeHit: (m, t) => (t?.duel ? undefined : exteriorFoes.arrowHitFoe(m, t)),   // DUEL1: a foe's shaft stops on a duellist and deals them nothing
       boxTargets: dragonBoxesWith(dragonSky, serpentHost?.handBoxes?.() ?? null),   // SERPENT4: the sea serpent's hide - a hand's shaft stops in it; DRAGON3: and the dragon's body
       onPlayerArrowHitBox: (m, t) => dragonSky?.arrow(m, t) || serpentArrowOn(m, t),
@@ -39715,14 +39846,25 @@ const _grassEyeScratch = new Float32Array(3);
         // EVERY RANGED WEAPON, not only the bow: `isBowWeapon` is
         // "scored on Archery", which is what the Thunderlock is too.
         if (isBowWeapon(weaponRig.playerWeapon.weapon)) {
-          const shot = { summoned: false };   // STUCK-ARROWS: DFU's isArrowSummoned, carried by the shaft
+          const shot = { summoned: false, arrowTemplate: 131, fallbackMessage: null };   // STUCK-ARROWS & WAYS-W2 custom arrow
           if (spendAmmoFor(playerEntity.items, weaponRig.playerWeapon.weapon, shot)) {
+            if (shot.fallbackMessage) townTalk.say(shot.fallbackMessage);
+            noteDiscoverySignal('ranger', 1);
             // AUDIT 23 (C14): the swing fatigue + the FULL bow tally
             // arm (Archery AND CriticalStrike) - see exterior.js.
             if (!weaponRig.playerWeapon.techniqueBlow) drainExteriorFatigue(swingFatigueCost(weaponRig.playerWeapon.weapon, playerEntity, { offHand: !!weaponRig.playerWeapon.offStrike }), { combatAction: true });
             tallySwingSkills(playerEntity, weaponRig.playerWeapon.weapon, weaponRig.playerWeapon.blowWeight);   // AUDIT PISTOLET A2: an off-hand shot counts as its blow weighs, as the other two hosts count it (THE FOUR HOSTS RULE)
             const fwd = [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)];
-            arrows.fire(cam.pos, fwd, { fromPlayer: true, weapon: weaponRig.playerWeapon.weapon, muzzle: weaponRig.thunderlockMuzzle(fieldOfView()), summoned: shot.summoned }); weaponRig.noteShot?.(weaponRig.playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // #64: LastBowUsed rides the shaft - the impact prices off it   // ROAD-H H1c: ArrowFlight.fire applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
+            arrows.fire(cam.pos, fwd, {
+              fromPlayer: true,
+              weapon: weaponRig.playerWeapon.weapon,
+              muzzle: weaponRig.thunderlockMuzzle(fieldOfView()),
+              summoned: shot.summoned,
+              arrowTemplate: shot.arrowTemplate,
+              cadence: weaponRig.playerWeapon._lastBowCadence ?? null,
+              crouching: Boolean(playerEntity?.isCrouching),
+            });
+            weaponRig.noteShot?.(weaponRig.playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // #64: LastBowUsed rides the shaft - the impact prices off it   // ROAD-H H1c: ArrowFlight.fire applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
           }
           continue;
         }

@@ -41,13 +41,15 @@ import { createHerbAct } from '../systems/herbAct.js';
 import { FT } from '../systems/foraging/foragingLaw.js';
 import { foragingActRefusal, foragingToolIn, actChecksRefusal } from '../systems/foraging/foragingInstall.js';
 import { materialLabel } from '../systems/professions/profItems.js';
-import { templateByIndex } from '../systems/item/itemTemplates.js';
+import { templateByIndex, mintCondition, setItemFields } from '../systems/item/itemTemplates.js';
 import { liveStat } from '../systems/statMods.js';
 import { getPref } from '../systems/uiPrefs.js';
 import { WORLD_MAP_TILE_DIM } from '../world/terrain/terrainTiles.js';
 import { noteAct } from '../systems/questlines/qlActs.js'; // QL11: the features' acts, heard by the running quests
 import { isWayActive, wayRank } from '../systems/ways/waysCore.js';
 import { druidHerbalismOn, gentleHarvestBonus } from '../systems/ways/druidWildcraft.js';
+import { PLANT_GROUP_TEMPLATES } from '../net/professionLaw.js';
+import { addItem } from '../systems/inventory.js';
 
 /** The item flats' archive - every plant's world picture is in it (its template's worldTextureRecord). */
 export const HERB_FLAT_ARCHIVE = 254;
@@ -353,12 +355,41 @@ export function herbKind({ book }) {
     cleanNote: (a) => (a.harvest === 'food' ? ' (every find)' : ' (unbruised)'),
     /** QL11: a harvest the service answered - its herbs or the Basket's food, in the Stores or the bag (the host's one
      *  answer to it: the act's own, or a kept one's through the pump). */
-    answered(/** @type {any} */ entity = null, /** @type {any} */ patch = null) {
+    answered(/** @type {any} */ dataOrEntity = null, /** @type {any} */ toastOrPatch = null, /** @type {any} */ opts = null) {
       noteAct('herb-gathered');
-      if (entity && patch && typeof patch === 'object' && Number.isInteger(patch.herb)) {
-        applyDruidGentleHarvest(entity, patch.herb);
+      // Match gatherHost.js signature: answered(d, toast, { hauled, entity })
+      // while preserving direct unit-test signature: answered(entity, { herb })
+      let entity = opts?.entity ?? null;
+      let herbTpl = null;
+      if (toastOrPatch && typeof toastOrPatch === 'object' && Number.isInteger(toastOrPatch.herb)) {
+        entity = dataOrEntity;
+        herbTpl = toastOrPatch.herb;
+      } else if (dataOrEntity && typeof dataOrEntity === 'object') {
+        const matKey = String(dataOrEntity.material ?? dataOrEntity.store?.material ?? '');
+        const m = /^p[12]:(\d+)$/.exec(matKey);
+        if (m) herbTpl = Number(m[1]);
+        else if (Number.isInteger(dataOrEntity.herb)) herbTpl = dataOrEntity.herb;
       }
-    }, // QL11: a plant gathered (+ WAYS-W3 Gentle Harvest effect discovery)
+      if (entity && Number.isInteger(herbTpl)) {
+        const gh = applyDruidGentleHarvest(entity, herbTpl);
+        if (gh.active && gh.bonusCount > 0) {
+          entity.items ??= [];
+          const grp = PLANT_GROUP_TEMPLATES.p1.includes(herbTpl) ? 'PlantIngredients1' : 'PlantIngredients2';
+          const row = templateByIndex(herbTpl);
+          const bonus = mintCondition(
+            setItemFields({
+              group: grp,
+              templateIndex: herbTpl,
+              name: row?.name ?? 'Wild Herb',
+              stackCount: gh.bonusCount,
+              weightInKg: Number.isFinite(row?.baseWeight) ? row.baseWeight : 0.1,
+              value: Number.isFinite(row?.basePrice) ? row.basePrice : 10,
+            }),
+          );
+          addItem(entity.items, bonus);
+        }
+      }
+    }, // QL11: a plant gathered (+ WAYS-W3 Gentle Harvest +1 herb & alchemy effect discovery)
     title: () => 'Herbalist',
   };
 }

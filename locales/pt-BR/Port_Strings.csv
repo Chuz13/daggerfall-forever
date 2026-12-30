@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Aliar-se a [{f2}] para colher a seiva corr
 ways.druid.nature.poacherCamp.c2atk,2. Ajudar [{f2}] a garantir a presa por uma parte das peles
 ways.druid.nature.cursedBeast.c4,2. Abater a fera atormentada de vez e ficar com sua pele
 ways.druid.nature.encroachment.c4,2. Aliar-se a [{f2}] para derrubar madeira para a aldeia
+ways.wildcraft.ui.satchel,Bolsa de Campo de Herbalismo Silvestre
+ways.wildcraft.ui.forage,Colher Flora Silvestre
+ways.wildcraft.ui.prepare,Preparar
+ways.trap.disabled,As armadilhas de patrulheiro estão desativadas.
+ways.trap.blocked,Não é possível armar a armadilha agora.
+ways.druid.form.noCast,Você não pode lançar feitiços em forma bestial.
+ways.fletch.title,Confecção de Flechas em Campo
+ways.arrow.selectStandard,Selecionar Flechas Comuns

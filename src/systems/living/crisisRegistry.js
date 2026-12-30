@@ -11,6 +11,8 @@
 //  - Location prosperity calculated from average exterior building quality (1..20)
 // ═══════════════════════════════════════════════════════════════════════════════
 
+import { getPref } from '../uiPrefs.js';
+import { waysMasterOn, wayFeatureOn } from '../ways/waysStore.js';
 import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
 import { MW_BESTIARY_IDS, mwBestiaryOn } from '../mwBestiary/mwBestiaryData.js';
 import { LOCATION_TYPES } from '../../formats/mapsFile.js';
@@ -1428,8 +1430,16 @@ export function matchLivingCrisisEvent({
   const mundaneCandidates = [];
   const holidayFlagCandidates = [];
 
+  const druidNatureEnabled =
+    waysMasterOn() && wayFeatureOn('druid') && getPref('dffWayDruidNatureEvents') !== false;
+
   for (let i = 0; i < CRISIS_EVENTS.length; i++) {
     const evt = CRISIS_EVENTS[i];
+
+    // 0. Toggle-safety: never select Druid Nature Defense events when Ways/Druid Nature Events is OFF
+    if (evt.druidNature && !druidNatureEnabled) {
+      continue;
+    }
 
     // 1. Location type filter
     if (evt.locationTypes.length > 0 && !evt.locationTypes.includes(locationType)) {

@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Side with the [{f2}] to harvest the blight
 ways.druid.nature.poacherCamp.c2atk,2. Aid the [{f2}] in securing their quarry for a share of the pelts
 ways.druid.nature.cursedBeast.c4,2. Hunt the tormented beast down and claim its pelt outright
 ways.druid.nature.encroachment.c4,2. Side with the [{f2}] to fell timber for the village
+ways.wildcraft.ui.satchel,Wildcraft Field Satchel
+ways.wildcraft.ui.forage,Forage Wild Flora
+ways.wildcraft.ui.prepare,Prepare
+ways.trap.disabled,Ranger Traps are currently disabled.
+ways.trap.blocked,Cannot arm trap right now.
+ways.druid.form.noCast,You cannot cast spells in beast form.
+ways.fletch.title,Field Fletching
+ways.arrow.selectStandard,Draw Standard Arrows

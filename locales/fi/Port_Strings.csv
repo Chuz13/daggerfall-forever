@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Asetu [{f2}]-joukon puolelle kerätäksesi
 ways.druid.nature.poacherCamp.c2atk,2. Auta [{f2}]-joukkoa varmistamaan saalis osuudesta turkkeihin
 ways.druid.nature.cursedBeast.c4,2. Metsästä piinattu peto suoraan ja ota sen talja
 ways.druid.nature.encroachment.c4,2. Asetu [{f2}]-joukon puolelle kaatamaan puuta kylälle
+ways.wildcraft.ui.satchel,Villiyrttien kenttälaukku
+ways.wildcraft.ui.forage,Kerää villikasveja
+ways.wildcraft.ui.prepare,Valmista
+ways.trap.disabled,Samoojan ansat eivät ole tällä hetkellä käytössä.
+ways.trap.blocked,Ansaa ei voi virittää juuri nyt.
+ways.druid.form.noCast,Et voi loitsia petomuodossa.
+ways.fletch.title,Kenttänuolten valmistus
+ways.arrow.selectStandard,Valitse tavalliset nuolet

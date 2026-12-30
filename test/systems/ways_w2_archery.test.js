@@ -61,6 +61,8 @@ import { setTacticsClock, tacticsNow, gapCloses } from '../../src/ai/tactics.js'
 import { blowK } from '../../src/ai/tells.js';
 import { EnemyAI } from '../../src/characters/enemy/enemyMotor.js';
 import { fletchYield, fletchBatch5, fletchCustomArrow } from '../../src/systems/fletching.js';
+import { useItem } from '../../src/systems/useItem.js';
+import { playerArrowHitFoe } from '../../src/combat/arrowFlight.js';
 import { markQuiver, refundQuiver, QUIVER_TEMPLATES } from '../../src/systems/arena/arenaQuiver.js';
 import { restCost, restBlock, REST_KIND } from '../../src/systems/survival/rest.js';
 import { canFieldDressCorpse, fieldDressCorpse } from '../../src/scenes/corpseMarker.js';
@@ -605,5 +607,199 @@ describe('Ways W2: Traps (#785..#789), Frontier v2 Ally Immunity & Bushcraft', (
     assert.equal(ACTIONS[ACTIONS.length - 1], 'CycleArrow');
     assert.equal(ACTIONS[43], 'AutoRun', 'DFU classic indices untouched');
     assert.ok(PORT_ACTIONS.includes('CycleArrow'));
+  });
+
+  it('regression: Broadhead bleed safety, Pitch-Fire/Hoarfrost AoE splash, Interrupt K_ARROW inside dealDamage, Flare hit & createCamps relight', () => {
+    const player = makePlayer(14);
+    swearRangerAtRank(player, 3);
+    const bow = createWeapon(WEAPONS.Long_Bow, WEAPON_MATERIALS.Steel, () => 0);
+
+    // 1. Broadhead (#770) must NOT call hitEffects.bleed(bloodAt, obj) (would crash real hitEffects.bleed(dt, bodies, view))
+    //    AND must queue a real pause-safe bleed DoT ticked by tickAetherFlares!
+    const bandit = {
+      dead: false,
+      allied: false,
+      hostile: true,
+      entity: { isPlayer: false, isClass: true, name: 'Bandit', health: 100, maxHealth: 100, armorValues: [100, 100, 100, 100, 100, 100, 100], stats: { agility: 40, luck: 40, speed: 40, endurance: 40 }, level: 5 },
+      ai: { feet: [10, 0, 10], yaw: 0, height: 1.8, moving: false, slowUntil: 0, slowMult: 1 },
+    };
+    const strictHitEffects = {
+      showBloodSplash: () => {},
+      bleed: (dt, bodies) => {
+        if (!Array.isArray(bodies)) throw new TypeError('bodies is not iterable');
+      },
+    };
+    const dotHits = [];
+    playerArrowHitFoe(
+      { pos: [10, 1, 10], dir: [0, 0, 1], weapon: bow, arrowTemplate: 770 },
+      bandit,
+      {
+        playerEntity: player,
+        playerFeet: [0, 0, 0],
+        hitEffects: strictHitEffects,
+        dealDamage: (f, d) => { f.entity.health -= d; },
+        rolls: () => 0.1,
+      },
+    );
+    tickAetherFlares(2.1, { paused: false, dealDamage: (f, d) => { dotHits.push({ f, d }); } });
+    assert.ok(dotHits.length >= 2, 'Broadhead bleed DoT ticks damage over time');
+
+    // 2. Interrupt K_ARROW (1.3 for Silver-Bodkin #771 on winding foe) is active INSIDE dealDamage via blowK()!
+    let kInsideDealDamage = 0;
+    const windingFoe = {
+      dead: false,
+      entity: { isPlayer: false, isClass: true, name: 'Knight', health: 120, maxHealth: 120, armorValues: [60, 60, 60, 60, 60, 60, 60], stats: { agility: 40, luck: 40, speed: 40, endurance: 40 }, level: 8 },
+      ai: { feet: [10, 0, 10], yaw: 0, height: 1.8, _tac: { state: 'windup', blow: { kind: 'heavy' } } },
+    };
+    playerArrowHitFoe(
+      { pos: [10, 1, 10], dir: [0, 0, 1], weapon: bow, arrowTemplate: 771, cadence: { isSweetSpot: true } },
+      windingFoe,
+      {
+        playerEntity: player,
+        playerFeet: [0, 0, 0],
+        dealDamage: () => { kInsideDealDamage = blowK({ kind: 'arrow' }); },
+        rolls: () => 0.1,
+      },
+    );
+    assert.equal(kInsideDealDamage, 1.3, 'Silver-Bodkin interrupt K_ARROW (1.3) applies inside dealDamage');
+
+    // 3. Pitch-Fire (#773) AoE splash damages nearby hostile foe & spares Frontier v2 ally
+    const nearbyBandit = {
+      dead: false,
+      allied: false,
+      hostile: true,
+      entity: { name: 'Raider', health: 100, maxHealth: 100 },
+      ai: { feet: [11.5, 0, 10], yaw: 0, height: 1.8 },
+    };
+    const nearbyWatch = {
+      dead: false,
+      allied: true,
+      hostile: false,
+      crimeOnAssault: true,
+      entity: { name: 'Watchman', health: 100, maxHealth: 100 },
+      ai: { feet: [11.0, 0, 10], yaw: 0, height: 1.8 },
+    };
+    const splashLog = [];
+    playerArrowHitFoe(
+      { pos: [10, 1, 10], dir: [0, 0, 1], weapon: bow, arrowTemplate: 773 },
+      bandit,
+      {
+        playerEntity: player,
+        playerFeet: [0, 0, 0],
+        splashFoes: [bandit, nearbyBandit, nearbyWatch],
+        dealDamage: (f, d) => splashLog.push({ name: f.entity.name, d }),
+        rolls: () => 0.1,
+      },
+    );
+    assert.ok(splashLog.some((x) => x.name === 'Raider'), 'Pitch-Fire splash hits nearby hostile foe');
+    assert.equal(splashLog.some((x) => x.name === 'Watchman'), false, 'Pitch-Fire splash spares Frontier ally');
+
+    // 4. Aether-Flare (#775) direct foe hit spawns light; createCamps { rec, owner } wrapper relights cleanly
+    clearAetherFlares();
+    playerArrowHitFoe(
+      { pos: [10, 1, 10], dir: [0, 0, 1], weapon: bow, arrowTemplate: 775 },
+      bandit,
+      { playerEntity: player, playerFeet: [0, 0, 0], dealDamage: () => {}, rolls: () => 0.1 },
+    );
+    assert.equal(activeAetherFlareLights().length, 1, 'Aether-Flare direct foe hit spawns light');
+
+    const wrappedCamp = { owner: null, rec: { kind: 'fire', pos: [10, 0, 10], litUntil: 50, wear: 2, fuel: true } };
+    const relitWrap = tryRelightPlayerCampfire([10.5, 0, 10.2], [wrappedCamp], { nowMin: 200 });
+    assert.equal(relitWrap, wrappedCamp, 'supports createCamps { rec, owner } entries');
+    assert.equal(wrappedCamp.rec.litUntil, 200 + FIRE_MINUTES);
+
+    // 5. Classic HUD arrowCountLabel returns normalized [0..1] WebGL RGBA + cssColor without enhancedHud registration
+    player.equip.slots[EQUIP_SLOTS.RightHand] = bow;
+    addItem(player.items, createRangerArrow(770, 10, { ensureArt: false }));
+    setSelectedArrowTemplate(770);
+    const classicLbl = arrowCountLabel(player, false, { enabled: true, leftHand: false });
+    assert.ok(classicLbl && classicLbl.color.every((c) => c >= 0 && c <= 1), 'Classic HUD color is normalized [0..1]');
+    assert.ok(typeof classicLbl.cssColor === 'string' && classicLbl.cssColor.startsWith('rgb('), 'DOM cssColor provided');
+  });
+
+  it('regression: Field Fletching inventory UI (Wood & #131), custom arrow Use selection, Way Primers in shops, TrapHost bleed/burst/chip isolation, Field-Dress deeds & paused investigate', () => {
+    const player = makePlayer(10);
+    swearRangerAtRank(player, 2);
+
+    // 1. Inventory Use on Wood opens Field Fletching chooseTarget menu with Fletch x5 & unlocked custom arrows
+    const twigs = { templateIndex: 8, stackCount: 6 };
+    addItem(player.items, twigs);
+    const menu = useItem(twigs, player.items, { entity: player, localItems: player.items, chooseTarget: true });
+    assert.equal(menu.kind, 'chooseTarget', 'Ranger using Wood in inventory opens Field Fletching choices');
+    assert.ok(menu.targets.some((x) => x.batchCount === 5), 'Fletch x5 option present');
+    assert.ok(menu.targets.some((x) => x.arrowTemplate === 773), 'Rank II Pitch-Fire option present');
+    const pitchTarget = menu.targets.find((x) => x.arrowTemplate === 773);
+    const crafted = useItem(twigs, player.items, { entity: player, localItems: player.items, target: pitchTarget, chooseTarget: false });
+    assert.equal(crafted.arrowTemplate, 773);
+    assert.equal(crafted.count, 15);
+
+    // 2. Using a custom arrow (#773) from inventory/hotbar selects it in quiver
+    const pfStack = player.items.find((it) => it.templateIndex === 773);
+    assert.ok(pfStack);
+    const selRes = useItem(pfStack, player.items, { entity: player, localItems: player.items });
+    assert.equal(selRes.kind, 'text');
+    assert.equal(getSelectedArrowTemplate(), 773, 'Using custom arrow selects it in quiver');
+
+    // 3. Using #131 Standard Arrows with chooseTarget offers switching back & Field Fletching
+    const stdStack = { ...createWeapon(ARROW_TEMPLATE, 0, () => 0), stackCount: 10 };
+    addItem(player.items, stdStack);
+    const stdMenu = useItem(stdStack, player.items, { entity: player, localItems: player.items, chooseTarget: true });
+    assert.equal(stdMenu.kind, 'chooseTarget', 'Using #131 in inventory with wood opens Field Fletching / Select Standard');
+    const hotbarStd = useItem(stdStack, player.items, { entity: player, localItems: player.items, chooseTarget: false });
+    assert.equal(hotbarStd.kind, 'text');
+    assert.equal(getSelectedArrowTemplate(), 131, 'Hotbar press on #131 switches quiver back to standard arrows');
+
+    // 4. Way Primers stocked in General Store & Bookseller (organic discovery!)
+    const gs = stockShopShelf({ buildingType: BUILDING_TYPES.GeneralStore, quality: 10 }, player, { rolls: () => 0.99, shelfIndex: 0 });
+    const bs = stockShopShelf({ buildingType: BUILDING_TYPES.Bookseller, quality: 10 }, player, { rolls: () => 0.99, shelfIndex: 0 });
+    assert.ok(gs.some((it) => it.templateIndex === 860) && gs.some((it) => it.templateIndex === 861), 'GeneralStore stocks Druid #860 & Ranger #861 primers');
+    assert.ok(bs.some((it) => it.templateIndex === 860) && bs.some((it) => it.templateIndex === 861), 'Bookseller stocks Druid #860 & Ranger #861 primers');
+
+    // 5. TrapHost: SpellImpactFx.burst() called, #785 Iron Jaw 8s bleed ticks, and dungeon dispose does NOT nuke exterior HUD chip!
+    const bursts = [];
+    const trapDmgs = [];
+    const extTraps = createRangerTrapHost({
+      playerEntity: () => player,
+      playerPos: () => [0, 0, 0],
+      impactFx: () => ({ burst: (kind, pos, opts) => bursts.push({ kind, pos, opts }) }),
+      dealDamage: (f, d, opts) => trapDmgs.push({ d, source: opts?.source }),
+    });
+    const dunTraps = createRangerTrapHost({ playerEntity: () => player, playerPos: () => [0, 0, 0] });
+    extTraps.deployTrap(785, [5, 0, 5]);
+    dunTraps.dispose();
+    assert.equal(activeWayHudChips(player).length, 1, 'disposing dungeon trapHost never deletes exterior trap HUD chip');
+
+    const foe = { dead: false, allied: false, hostile: true, ai: { feet: [5.1, 0, 5.1], rootUntil: 0, moving: true }, entity: { name: 'Wolf', health: 100, maxHealth: 100 } };
+    extTraps.tick(0.1, { foes: [foe], playerPos: [0, 0, 0], nowS: 300 });
+    extTraps.tick(2.1, { foes: [foe], playerPos: [0, 0, 0], nowS: 302.1 });
+    assert.ok(trapDmgs.some((x) => x.source === 'trapBleed'), '#785 Iron Jaw 8s bleed ticks damage over time');
+
+    extTraps.deployTrap(787, [10, 0, 10]);
+    extTraps.checkArrowHitsTrap([9, 0.2, 10], [11, 0.2, 10], { foes: [foe], arrowTemplate: 773 });
+    assert.ok(bursts.some((b) => b.kind === 'fire'), 'Pitch Firepot invokes SpellImpactFx.burst("fire", ...)');
+    extTraps.dispose();
+
+    // 6. Field-Dress awards actual Ranger field deeds (fixed recordWayDeed arg shape!)
+    const deedsBefore = getWaysState().sworn.ranger.deeds;
+    const bearCorpse = { mobileType: 5, entity: { mobileType: 5, name: 'Grizzly Bear' } };
+    assert.equal(fieldDressCorpse(bearCorpse, player).ok, true);
+    assert.ok(getWaysState().sworn.ranger.deeds > deedsBefore, 'Field-Dress awards Ranger field deeds');
+
+    // 7. EnemyAI.investigate() survives pause without being cleared!
+    const mockCollider = {
+      raycastHit: () => ({ dist: Infinity, hit: false }),
+      raycast: () => Infinity,
+      capsuleCast: () => ({ dist: Infinity, hit: false }),
+      heightAt: () => 0,
+      move: (p) => ({ pos: p, grounded: true, sides: false }),
+    };
+    const motor = new EnemyAI(mockCollider, [0, 0, 0], 0);
+    motor.investigate([12, 0, 0], { durationS: 6, pace: 0.65 });
+    // Player is behind the foe at -Z (unseen), game is paused -> _investigate MUST survive!
+    motor._step(0.05, [0, 0, -50], null, false, true);
+    assert.ok(motor._investigate, 'pausing the game does NOT cancel ai._investigate');
+    // When player steps in front and is spotted -> _investigate MUST cancel immediately!
+    motor._step(0.05, [0, 0, 10], null, false, false);
+    assert.equal(motor._investigate, null, 'spotting the player cancels ai._investigate immediately');
   });
 });

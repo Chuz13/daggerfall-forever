@@ -60,6 +60,8 @@ import { applyTextureTable, isMainStoryDungeon } from '../world/dungeon/dungeonT
 import { createUseMagicItemWindow, noItemToActivateText } from '../ui/useMagicItemWindow.js';   // UI1: the U key's window
 import { createRangerTrapHost } from './ways/rangerTrapHost.js';
 import { spawnAetherFlareLight, tickAetherFlares, clearAetherFlares, tryRelightPlayerCampfire } from '../systems/ways/rangerArrows.js';
+import { isTrapArming, stepTrapArming } from '../systems/ways/rangerTraps.js';
+import { isDruidCastingForm, druidSprigganCastMods } from '../systems/ways/druidForms.js';
 import { cannotChangeIndoorsText } from '../ui/transportWindow.js';   // TR5: the indoors refusal
 import { smallerDungeonsStamp, needsStartWarp } from '../world/smallerDungeons.js';   // AUDIT 28 W4 / FT1: the save-time stamp and the load-time warp, one home
 import { remapSubMeshes } from '../world/texRemap.js';   // WM3: the one climate/dungeon remap seam
@@ -3902,6 +3904,13 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // probe has none and the chain no-ops).
     onNewReadySpell: (sp) => opts.questBridge?.machine?.notifyNewReadySpell?.(sp),
     onCastReadySpell: (sp) => opts.questBridge?.machine?.notifyCastReadySpell?.(sp),
+    onInnateSpell: (sp) => Boolean(opts.waysHost?.tryTriggerInnateSpell?.(sp)),
+    spellRefusal: (sp) => {
+      if (sp && !(typeof sp.tag === 'string' && sp.tag.startsWith('way_')) && !isDruidCastingForm(playerEntity)) {
+        return druidSprigganCastMods(playerEntity).message;
+      }
+      return null;
+    },
     // MW-D39: THE SPELL GOES, AND SO DOES THE ARM.
     // ROAD-E6: and it goes FIRST. This is CastReadySpell's PlayOneShot
     // (:430-435) - the hands start as the magicka is spent, and the
@@ -5239,7 +5248,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         // the AoE branch above rather than computed inside it.
         showImpactFlash(m, impact);
         if (m.arrow && m.fromPlayer && !m.visual) {
-          if (m.arrowTemplate === 773) tryRelightPlayerCampfire(impact, camps?.list?.() ?? [], { say: (l) => hudText.add(l) });
+          if (m.arrowTemplate === 773) tryRelightPlayerCampfire(impact, camps?.camps ?? [], { nowMin: Math.floor(worldMinutes()), say: (l) => hudText.add(l) });
           if (m.arrowTemplate === 775) spawnAetherFlareLight(impact, { foes, say: (l) => hudText.add(l) });
         }
         if (m.arrow && stickable(m)) stickArrow(droppedLoot, impact, _unit, { arrowTemplate: m.arrowTemplate ?? 131 });   // STUCK-ARROWS: DFU's shaft is LOST here; the player's stays where it struck
@@ -5342,6 +5351,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
               // body now, verbatim.
               playerArrowHitFoe(m, f, {
                 playerEntity, playerWeapon, playerFeet,
+                splashFoes: foes,
                 dealDamage: (t, d) => damageFoe(t, d, lastPlayerFeet, m.dir, { kind: 'arrow', weapon: m.weapon ?? null }),   // AUDIT FEUD 2: the bow (a metal weakness rides to the host)   // WORLD2: the kind rides the hit; C15: arrows knock along their flight; MT-iv: the player arm keys on the feet, so an arrow kill reverts a struck ally too
                 audio,
                 hitEffects,
@@ -7994,8 +8004,18 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     // (a finished splash frees its batch inside tick).
     const simDt = isTacticalSimPaused() ? 0 : dt * combatSimScale();
     hitEffects.tick(simDt);
+    if (isTrapArming()) {
+      const armRes = stepTrapArming(simDt, { paused: isTacticalSimPaused(), say: (l) => hudText.add(l) });
+      if (armRes?.completed && armRes.def && playerFeet) {
+        dungeonTraps?.deployTrap(armRes.def, armRes.targetPos ?? [playerFeet[0], playerFeet[1], playerFeet[2]], {
+          entity: playerEntity,
+          item: armRes.trapItem,
+          wildheartBoosted: armRes.wildheartBoosted,
+        });
+      }
+    }
     dungeonTraps?.tick(simDt, { paused: isTacticalSimPaused(), foes, playerPos: playerFeet });
-    tickAetherFlares(simDt, { paused: isTacticalSimPaused(), foes });
+    tickAetherFlares(simDt, { paused: isTacticalSimPaused(), foes, dealDamage: (f, d) => damageFoe?.(f, d) });
     hitEffects.bleed(isTacticalSimPaused() ? 0 : dt, foes, foeBleedView);   // BLOOD2c: the wounded drip, the dead bleed out
     hitEffects.bleedPlayer(isTacticalSimPaused() ? 0 : dt, playerFeet, playerEntity);   // BLOOD2e: and the player's own blood, at the feet
     droppedTorches.tick(dt);   // HT1: the burn, the flight, the flames
@@ -8327,13 +8347,18 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
           const shot = { summoned: false, arrowTemplate: 131, fallbackMessage: null };   // STUCK-ARROWS & WAYS-W2 custom arrow
           if (!spendAmmoFor(playerEntity.items, playerWeapon.weapon, shot)) continue;
           if (shot.fallbackMessage) hudText.add(shot.fallbackMessage);
+          const cadence = playerWeapon._lastBowCadence ?? null;
+          const baseExtra = bowShotExtra(!!orbArchiveFor(playerWeapon.weapon), shot.summoned, playerWeapon.weapon) ?? {};
+          const speedBoost = !orbArchiveFor(playerWeapon.weapon) && Number.isFinite(cadence?.speedMult) && cadence.speedMult > 0 ? cadence.speedMult : 1;
           const extraShot = {
-            ...(bowShotExtra(!!orbArchiveFor(playerWeapon.weapon), shot.summoned, playerWeapon.weapon) ?? {}),
+            ...baseExtra,
+            ...(speedBoost !== 1 ? { speedScale: (baseExtra.speedScale ?? 1) * speedBoost } : {}),
             arrowTemplate: shot.arrowTemplate,
-            cadence: playerWeapon._lastBowCadence ?? null,
+            cadence,
             crouching: Boolean(playerEntity?.isCrouching),
           };
-          fireArrow(eye, orbArchiveFor(playerWeapon.weapon) ? lookDir : bowShotAim(lookDir, playerWeapon.weapon), playerWeapon.weapon, true, null, null, weaponRig.thunderlockMuzzle(fieldOfView()), extraShot); weaponRig.noteShot?.(playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // ROAD-H H1c: fireArrow applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
+          const shotDir = orbArchiveFor(playerWeapon.weapon) || cadence?.spreadMult === 0 ? lookDir : bowShotAim(lookDir, playerWeapon.weapon);
+          fireArrow(eye, shotDir, playerWeapon.weapon, true, null, null, weaponRig.thunderlockMuzzle(fieldOfView()), extraShot); weaponRig.noteShot?.(playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // ROAD-H H1c: fireArrow applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
           // WeaponManager.cs:419-436, in DFU's order: the swing costs
           // fatigue whatever it hits, and a BOW always takes the tally
           // arm (`!hitEnemy && WeaponType != Bow` is false for a bow),
@@ -9839,6 +9864,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       const ms = opts.motorState?.() ?? null;
       automapEntranceTick(automapRec, sm ? [sm.x, sm.y, sm.z] : null, capsuleCentreFromEye(eye, ms?.eyeLevel, ms?.capsule), collider);
       automapTrailTick(automapRec, eye, ms?.eyeLevel, ms?.fallFrom ?? null);   // EM3-3D: where the player has stood, for the held map's solid sheet; AUDIT SD III (D1): a fall one way
+      opts.waysHost?.checkColdDraft?.({ eye, objects: actions.objects.values(), chainTargets: actions.chainTargets(), boxOf: objectAabb });
     },
     automapRecord: () => automapRec,   // probe surface + the window's live view
     /** I3: the Escape window, same one-slot idiom. GATED ON THE DOOR,

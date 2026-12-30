@@ -15,14 +15,14 @@ import { registerEntityFold, registerWeaponBlowMod, newMods, EMPTY_MODS } from '
 import { registerPlayerDamageMod } from '../../characters/playerEntity.js';
 import { blowRoom, guardRoom } from '../powerCeiling.js';
 import { SKILLS } from '../skills.js';
-import { NUMBER_BODY_PARTS } from '../armorMaterials.js';
+import { NUMBER_BODY_PARTS, itemArmorValue } from '../armorMaterials.js';
+import { equipTableOf, slotForBodyPart } from '../equip.js';
 import { waysMasterOn, getWayEntry } from './waysStore.js';
 import { WAY_DEFS, isWayActive, activeWayIds, activeSynergyDef, harmonyTier } from './waysCore.js';
 import {
   activeDruidFormId,
   druidFormDef,
   druidArmorRating,
-  wornAverageArmorRating,
   hasTideSkin,
 } from './druidForms.js';
 
@@ -111,12 +111,15 @@ export function waysEntityFold(entity) {
         if (fDef.poisonResist) addResist('poison', fDef.poisonResist);
         if (fDef.diseaseResist) addResist('disease', fDef.diseaseResist);
         if (fDef.fireVuln > 1) addResist('fire', -Math.round((fDef.fireVuln - 1) * 100));
-        // Primal Resonance AR adjustment across all 7 body parts (Bat hard-capped <= 6)
+        // Primal Resonance per-part AR adjustment across all 7 body parts (guarantees Giant Bat AR <= 6 even with mixed armor!)
         const targetAR = druidArmorRating(entity, dForm);
-        const wornAvg = Math.round(wornAverageArmorRating(entity));
-        const deltaAR = targetAR - wornAvg;
-        if (deltaAR !== 0) {
-          for (let part = 0; part < NUMBER_BODY_PARTS; part++) {
+        const eq = equipTableOf(entity);
+        for (let part = 0; part < NUMBER_BODY_PARTS; part++) {
+          const slot = slotForBodyPart(part);
+          const wornItem = slot >= 0 ? eq?.[slot] ?? null : null;
+          const wornPartAR = wornItem ? (Number(itemArmorValue(wornItem)) || 0) : 0;
+          const deltaAR = targetAR - wornPartAR;
+          if (deltaAR !== 0) {
             mods.armorParts[part] = (mods.armorParts[part] ?? 0) + deltaAR;
           }
         }

@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Aliarte con [{f2}] para recolectar la savi
 ways.druid.nature.poacherCamp.c2atk,2. Ayudar a [{f2}] a asegurar su presa por una parte de las pieles
 ways.druid.nature.cursedBeast.c4,2. Dar caza sin más a la bestia atormentada y reclamar su piel
 ways.druid.nature.encroachment.c4,2. Aliarte con [{f2}] para talar madera para la aldea
+ways.wildcraft.ui.satchel,Bolsa de campo de herboristería silvestre
+ways.wildcraft.ui.forage,Recolectar flora silvestre
+ways.wildcraft.ui.prepare,Preparar
+ways.trap.disabled,Las trampas de montaraz están desactivadas.
+ways.trap.blocked,No puedes armar la trampa ahora mismo.
+ways.druid.form.noCast,No puedes lanzar hechizos en forma de bestia.
+ways.fletch.title,Emplumado de campo
+ways.arrow.selectStandard,Seleccionar flechas estándar

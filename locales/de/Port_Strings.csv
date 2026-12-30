@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,"2. Stelle dich auf die Seite von [{f2}], um 
 ways.druid.nature.poacherCamp.c2atk,"2. Hilf [{f2}], ihre Beute für einen Anteil der Felle zu sichern"
 ways.druid.nature.cursedBeast.c4,2. Erlege das gequälte Tier direkt und beanspruche sein Fell
 ways.druid.nature.encroachment.c4,"2. Stelle dich auf die Seite von [{f2}], um Holz für das Dorf zu schlagen"
+ways.wildcraft.ui.satchel,Feldtasche der Wildkräuterkunde
+ways.wildcraft.ui.forage,Wilde Flora sammeln
+ways.wildcraft.ui.prepare,Zubereiten
+ways.trap.disabled,Waldläufer-Fallen sind derzeit deaktiviert.
+ways.trap.blocked,Falle kann jetzt nicht scharfgemacht werden.
+ways.druid.form.noCast,In Tiergestalt könnt Ihr keine Zauber wirken.
+ways.fletch.title,Feld-Pfeilmacherei
+ways.arrow.selectStandard,Standardpfeile wählen

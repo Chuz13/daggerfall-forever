@@ -446,6 +446,8 @@ const _hudChipProviders = new Map();
 let _logSink = null;
 /** @type {((entity?: any) => void) | null} */
 let _refreshSink = null;
+/** @type {{ forageFlora?: (ctx?: any) => any, craftWildcraft?: (templateIndex: number, opts?: any) => any } | null} */
+let _uiActions = null;
 
 /** Register a host sink for Chronicle/HUD notifications when Ways progress. */
 export function setWaysLogSink(fn) {
@@ -455,6 +457,16 @@ export function setWaysLogSink(fn) {
 /** Register a host sink to recompute entity mods & refresh UI/HUD on Ways changes. */
 export function setWaysRefreshSink(fn) {
   _refreshSink = typeof fn === 'function' ? fn : null;
+}
+
+/** Register live world UI action callbacks (e.g. Forage Flora / Wildcraft crafting in Pause -> Growth -> Ways). */
+export function setWaysUiActions(actions) {
+  _uiActions = actions && typeof actions === 'object' ? actions : null;
+}
+
+/** Read registered live world UI action callbacks, or null when headless. */
+export function getWaysUiActions() {
+  return _uiActions;
 }
 
 /**

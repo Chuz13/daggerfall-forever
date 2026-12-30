@@ -4025,6 +4025,8 @@ export function createFpArm({ allowModAnimations = false } = {}) {
   );
   const bipedKneelOk = () => !nonBiped() && !(built && built.werewolf);
   const stanceOf = () => {
+    // WAYS-W3: A swapped non-biped creature (Wolf/Bear) always uses bare creature stances even while the player keeps a human weapon equipped for 40% enchant resonance.
+    if (activeCreatureKey && nonBiped()) return MW_WEAPON_TYPE.None;
     const t = animWeaponType(built.mwType, sheathed, spellReady);
     return nonBiped() && !isRealWeapon(t) ? MW_WEAPON_TYPE.None : t;
   };
@@ -7204,7 +7206,9 @@ export function createFpArm({ allowModAnimations = false } = {}) {
     /** SHADOW-FANG (the merge): whether the rig standing is Bloodmoon's wolf - built, and built as the wolf. */
     wolfStanding: () => !!(built && built.ok && built.werewolf),
     /** WAYS-W3: Whether a cached third-person creature body (Druid Wild Form) is currently swapped in. */
-    thirdCreatureActive: () => !!activeCreatureKey && !!(thirdBuilt && thirdBuilt.ok),
+    thirdCreatureActive: () => !standIn && !tpOff && !!activeCreatureKey && !!(thirdBuilt && thirdBuilt.ok),
+    /** WAYS-W3: Whether the swapped third-person creature mesh is uploaded and immediately drawable (prevents blank frames). */
+    thirdCreatureDrawable: () => !standIn && !tpOff && !!activeCreatureKey && thirdActive(),
     /** WAYS-W3: Active cached third-person creature ID, or null. */
     thirdCreatureId: () => activeCreatureMeta?.id ?? null,
     /**
@@ -7381,7 +7385,7 @@ export function createFpArm({ allowModAnimations = false } = {}) {
       // x,y take the race's WEIGHT, z its HEIGHT. In this frame the
       // local x/z pair is the MW horizontal (side/forward through
       // Rx(-90)) and local y is the MW vertical.
-      const rs = (built && built.raceScale) || { weight: 1, height: 1 };
+      const rs = activeCreatureScale || (built && built.raceScale) || { weight: 1, height: 1 };
       const model = thirdModel(feet, yaw, grow);   // MWNPC16: one home with castThird's
       lastThirdModel = model;   // AUDIT FIELD-GUN-MW F2: the body's frame, for the muzzle behind the camera
       drawnArm = t.arm; drawnMats = t.arm.mats;   // SHADOW-CLOAK (AUDIT): the pose this body was drawn in
@@ -7404,13 +7408,13 @@ export function createFpArm({ allowModAnimations = false } = {}) {
       const { minX, minY, minZ, maxX, maxY, maxZ } = box;
       // WEAPON-GLOW1: the weapon's glow on the body's own picture; its outline's room is the picture's pad, in texels
       // (render/characterSprite.js drawRigSpriteBox `glowLook` - AUDIT WEAPON-GLOW MW-3)
-      const glow = glowShown();
+      const glow = activeCreatureKey ? null : glowShown();
       thirdMesh.weaponGlow = glow;
       const glowLook = glow ? glow.look : null;
       // TWO-HANDS: the left blade's own, and the picture's pad room for both outlines (drawRigSpriteBox takes the larger)
-      const offGlow = offGlowShown();
+      const offGlow = activeCreatureKey ? null : offGlowShown();
       thirdMesh.offWeaponGlow = offGlow;
-      const handGlow = handGlowShown();   // HAND-WRAPS: the fists' own, padded as a blade's
+      const handGlow = activeCreatureKey ? null : handGlowShown();   // HAND-WRAPS: the fists' own, padded as a blade's
       thirdMesh.handGlow = handGlow;
       const padLooks = offGlow || handGlow ? [glowLook, offGlow?.look, handGlow?.look].filter(Boolean) : glowLook;
       const halfH = ((maxZ - minZ) * u * rs.height) / 2;
@@ -7470,7 +7474,7 @@ export function createFpArm({ allowModAnimations = false } = {}) {
       if (!thirdActive() || !feet || !renderer || !renderer.recordShadowBody) return false;
       const box = thirdBox();
       if (!box) return false;
-      const rs = (built && built.raceScale) || { weight: 1, height: 1 };
+      const rs = activeCreatureScale || (built && built.raceScale) || { weight: 1, height: 1 };
       const u = thirdUnit(grow);
       const { minX, minY, minZ, maxX, maxY, maxZ } = box;
       const halfH = ((maxZ - minZ) * u * rs.height) / 2;

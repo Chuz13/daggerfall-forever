@@ -1309,7 +1309,7 @@ export function hotbarKindOf(item) {
   if (isQuickConsumable(item)) return 'consumable';
   if (isLightSource(item)) return 'light';
   if (isShieldItem(item)) return 'shield'; // SHIELD1: a shield goes on the bar and a press straps it on
-  if (item.group === 'Weapons' && item.templateIndex !== ARROW) return 'weapon';
+  if (item.group === 'Weapons' && item.templateIndex !== ARROW && !isAmmunition(item)) return 'weapon';
   if (getEquipSlot({}, item) !== EQUIP_SLOTS.None) return castsWhenUsed(item) && !wornForMore(item) ? 'use' : 'wear'; // UI2: a throwaway table - the rule is the item's; RPT1026-PROGRESS: a power to use is used; AUDIT RPT1026 F2: unless wearing it is worth something too
   return 'use';
 }

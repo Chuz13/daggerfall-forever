@@ -23,6 +23,7 @@
 import { watersIn } from '../../world/tamriel/tamrielWaters.js';
 import { wanderTrail } from '../../systems/travel/travelBands.js';
 import { computeEntityMods } from '../../systems/entityMods.js';
+import { registerItemUseHandler } from '../../systems/item/itemTemplates.js';
 import { registerPlayerRestoreHook } from '../../systems/save/save.js';
 import { t } from '../../systems/textManager.js';
 import { trackCompassPoints } from '../../ui/nodeMarks.js';
@@ -35,8 +36,10 @@ import {
 import {
   setWaysLogSink,
   setWaysRefreshSink,
+  setWaysUiActions,
   registerWayHudChipProvider,
   recordWayDeed,
+  noteDiscoverySignal,
 } from '../../systems/ways/waysCore.js';
 import '../../systems/ways/waysFolds.js';
 import '../../systems/ways/wayPrimers.js';
@@ -50,12 +53,16 @@ import {
 import {
   cycleSelectedArrow,
   tickAetherFlares,
+  activeAetherFlareLights,
   offsetAetherFlares,
   clearAetherFlares,
   ensureWaysItemArchiveTextures,
 } from '../../systems/ways/rangerArrows.js';
 import { resetBowCadence } from '../../systems/ways/rangerBow.js';
 import {
+  RANGER_TRAP_TEMPLATES,
+  rangerTrapsEnabled,
+  beginTrapArming,
   stepTrapArming,
   cancelTrapArming,
   isTrapArming,
@@ -71,6 +78,9 @@ import {
   triggerBeastWhistle,
 } from '../../systems/ways/wildBond.js';
 import {
+  DRUID_WILDCRAFT_TEMPLATES,
+  druidHerbalismOn,
+  activeSacredGroveLight,
   stepWildcraftRuntime,
   offsetSacredGroveLight,
   clearSacredGroveLight,
@@ -128,8 +138,11 @@ let _restoreHookRegistered = false;
  *   impactFx?: () => any,
  *   isShotMode?: () => boolean,
  *   inTown?: () => boolean,
+ *   inCombat?: () => boolean,
+ *   onWater?: () => boolean,
  *   inKynarethOrCoven?: () => boolean,
  *   inCityDefense?: () => boolean,
+ *   climateAt?: (px: number, py: number) => number,
  *   isOceanAt?: (px: number, py: number) => boolean,
  *   witnesses?: () => Iterable<any>,
  *   automapRec?: () => any,
@@ -373,6 +386,153 @@ export function createWaysHost(deps = {}) {
     return res;
   }
 
+  /** @type {Set<any>} */
+  const _dynamicLights = new Set();
+
+  function addDynamicLight(lightObj) {
+    if (!lightObj || typeof lightObj !== 'object') return;
+    if (!Number.isFinite(lightObj.x) || !Number.isFinite(lightObj.y) || !Number.isFinite(lightObj.z)) return;
+    _dynamicLights.add(lightObj);
+    deps.addLight?.(lightObj);
+  }
+
+  function removeDynamicLight(lightObj) {
+    if (!lightObj) return;
+    _dynamicLights.delete(lightObj);
+    deps.removeLight?.(lightObj);
+  }
+
+  /** All live Ways dynamic lights (Aether Flares + Sacred Grove + any registered dynamic lights). */
+  function lights() {
+    const out = [];
+    const seen = new Set();
+    const pushIfValid = (l) => {
+      if (!l || typeof l !== 'object' || seen.has(l)) return;
+      if (!Number.isFinite(l.x) || !Number.isFinite(l.y) || !Number.isFinite(l.z) || !Number.isFinite(l.range)) return;
+      seen.add(l);
+      out.push(l);
+    };
+    for (const l of activeAetherFlareLights()) pushIfValid(l);
+    pushIfValid(activeSacredGroveLight());
+    for (const l of _dynamicLights) pushIfValid(l);
+    return out;
+  }
+
+  function liveWildcraftCtx(extra = {}) {
+    const pp = deps.playerPixel?.();
+    const px = Number.isFinite(pp?.px) ? pp.px : 0;
+    const py = Number.isFinite(pp?.py) ? pp.py : 0;
+    const region = Number.isFinite(pp?.region) ? pp.region : 0;
+    const m = deps.mode?.() ?? 'exterior';
+    const bp = deps.builtPixels?.();
+    const pixel = bp?.get?.(`${px},${py}`) ?? null;
+    const isOcean = Boolean(deps.isOceanAt?.(px, py));
+    return {
+      pos: deps.playerPos?.() ?? null,
+      px,
+      py,
+      region,
+      pixel,
+      nowMin: Number(deps.nowMinutes?.()) || 0,
+      inCombat: Boolean(deps.inCombat?.()),
+      insideBuilding: m === 'interior',
+      insideDungeon: m === 'dungeon',
+      inTown: Boolean(deps.inTown?.()),
+      onWater: Boolean(deps.onWater?.()),
+      isOcean,
+      addLight: addDynamicLight,
+      removeLight: removeDynamicLight,
+      say: deps.say,
+      ...extra,
+    };
+  }
+
+  function useWildcraft(item, ctx = {}) {
+    const ent = deps.playerEntity?.() ?? null;
+    const res = useWildcraftItem(item, ent, liveWildcraftCtx(ctx));
+    if (res?.ok) {
+      noteDiscoverySignal('druid', 1);
+      deps.surfacePlayer?.();
+    }
+    return res;
+  }
+
+  function craftWildcraft(templateIndex, opts = {}) {
+    const ent = deps.playerEntity?.() ?? null;
+    const res = craftWildcraftItem(templateIndex, ent, opts);
+    if (res?.ok) {
+      noteDiscoverySignal('druid', 1);
+      deps.surfacePlayer?.();
+    }
+    return res;
+  }
+
+  function forageFlora(ctx = {}) {
+    const pp = deps.playerPixel?.();
+    const px = pp?.px ?? 0;
+    const py = pp?.py ?? 0;
+    const day = Math.floor((Number(deps.nowMinutes?.()) || 0) / 1440);
+    const climate = Number.isFinite(ctx.climate)
+      ? ctx.climate
+      : (typeof deps.climateAt === 'function' ? deps.climateAt(px, py) : 231);
+    const res = forageFloraStandalone(deps.playerEntity?.() ?? null, {
+      px,
+      py,
+      day,
+      climate,
+      say: deps.say,
+      ...ctx,
+    });
+    if (res?.ok) {
+      noteDiscoverySignal('druid', 1);
+      deps.surfacePlayer?.();
+    }
+    return res;
+  }
+
+  // Register live inventory/hotbar Use handlers for Ranger Traps (#785..#789) and Druid Wildcraft (#760..#764)
+  for (const tpl of Object.values(RANGER_TRAP_TEMPLATES)) {
+    const trapHandler = (item, _collection, ctx = {}) => {
+      if (!rangerTrapsEnabled()) {
+        return { kind: 'text', text: t('ways.trap.disabled', 'Ranger Traps are currently disabled.') };
+      }
+      const ent = ctx?.entity ?? deps.playerEntity?.() ?? null;
+      const pPos = deps.playerPos?.();
+      const targetPos = pPos && pPos.length >= 3 ? [pPos[0], pPos[1], pPos[2]] : undefined;
+      const res = beginTrapArming(item, ent, {
+        inCombat: Boolean(deps.inCombat?.()),
+        targetPos,
+        isOnline: Boolean(deps.isOnline?.()),
+        say: deps.say,
+      });
+      if (res?.ok) {
+        noteDiscoverySignal('ranger', 1);
+        return { kind: 'text', text: res.message || '', popToHUD: true, closesWindow: true };
+      }
+      return { kind: 'text', text: res?.message || t('ways.trap.blocked', 'Cannot arm trap right now.') };
+    };
+    trapHandler.usable = () => rangerTrapsEnabled();
+    registerItemUseHandler(tpl, trapHandler);
+  }
+
+  for (const tpl of Object.values(DRUID_WILDCRAFT_TEMPLATES)) {
+    const wcHandler = (item, _collection, ctx = {}) => {
+      if (!druidHerbalismOn()) {
+        return { kind: 'text', text: t('ways.wildcraft.disabled', 'Druid Wildcraft is currently disabled.') };
+      }
+      const res = useWildcraft(item, ctx);
+      return {
+        kind: 'text',
+        text: res?.message || '',
+        closesWindow: Boolean(res?.ok && tpl === DRUID_WILDCRAFT_TEMPLATES.sacredGroveSeed),
+      };
+    };
+    wcHandler.usable = () => druidHerbalismOn();
+    registerItemUseHandler(tpl, wcHandler);
+  }
+
+  setWaysUiActions({ forageFlora, craftWildcraft });
+
   /** Tries reclaiming an owned trap under crosshair, or 1-tap examining/locking a track/quarry. */
   function tryReclaimOrExamine(eye = deps.playerEye?.() ?? deps.playerPos?.(), fwd = deps.playerFwd?.(), opts = {}) {
     if (!waysMasterOn() || !eye || !fwd) return false;
@@ -390,6 +550,7 @@ export function createWaysHost(deps = {}) {
       fwd,
       allowDirectSight: opts.allowDirectSight ?? Boolean(deps.isInfoMode?.()),
     });
+    if (lock?.locked) noteDiscoverySignal('ranger', 1);
     return Boolean(lock?.locked);
   }
 
@@ -403,23 +564,32 @@ export function createWaysHost(deps = {}) {
 
     trackingHost.tick(dt, frameCtx);
 
-    if (isTrapArming()) {
-      const armRes = stepTrapArming(dt, {
-        paused: Boolean(frameCtx.paused),
-        staggered: Boolean(frameCtx.interrupted),
-        say: deps.say,
-      });
-      if (armRes?.completed && armRes.def && pPos) {
-        trapHost.deployTrap(armRes.def, [pPos[0], pPos[1], pPos[2]], {
-          entity: ent,
-          item: armRes.trapItem,
+    if (deps.mode?.() !== 'dungeon') {
+      if (isTrapArming()) {
+        const armRes = stepTrapArming(dt, {
+          paused: Boolean(frameCtx.paused),
+          staggered: Boolean(frameCtx.interrupted),
+          say: deps.say,
         });
-        deps.surfacePlayer?.();
+        if (armRes?.completed && armRes.def && (armRes.targetPos || pPos)) {
+          const dropPos = armRes.targetPos ?? [pPos[0], pPos[1], pPos[2]];
+          trapHost.deployTrap(armRes.def, dropPos, {
+            entity: ent,
+            item: armRes.trapItem,
+            wildheartBoosted: Boolean(armRes.wildheartBoosted),
+          });
+          deps.surfacePlayer?.();
+        }
       }
-    }
 
-    trapHost.tick(dt, { foes, playerPos: pPos, paused: frameCtx.paused });
-    tickAetherFlares(dt, { foes, removeLight: deps.removeLight });
+      trapHost.tick(dt, { foes, playerPos: pPos, paused: frameCtx.paused });
+      tickAetherFlares(dt, {
+        paused: Boolean(frameCtx.paused),
+        foes,
+        removeLight: removeDynamicLight,
+        dealDamage: deps.dealDamage,
+      });
+    }
 
     druidHost.tick(dt, frameCtx);
     druidNatureHost.tick(dt, frameCtx);
@@ -535,6 +705,13 @@ export function createWaysHost(deps = {}) {
     if (!offset) return;
     _sceneTrailCache.clear();
     _cachedTrailMsBucket = -1;
+    for (const l of _dynamicLights) {
+      if (l && Number.isFinite(l.x) && Number.isFinite(l.y) && Number.isFinite(l.z)) {
+        l.x += offset[0] || 0;
+        l.y += offset[1] || 0;
+        l.z += offset[2] || 0;
+      }
+    }
     trackingHost.offsetAll(offset);
     trapHost.offsetAll(offset);
     offsetAetherFlares(offset);
@@ -546,6 +723,7 @@ export function createWaysHost(deps = {}) {
   function onSceneReset() {
     _sceneTrailCache.clear();
     _bandById.clear();
+    _dynamicLights.clear();
     _cachedTrailMsBucket = -1;
     trackingHost.onSceneReset();
     trapHost.clear();
@@ -563,6 +741,7 @@ export function createWaysHost(deps = {}) {
     onSceneReset();
     _unsubStore();
     setWildBondTargetChecker(null);
+    setWaysUiActions(null);
     trackingHost.dispose();
     trapHost.dispose();
     druidHost.dispose();
@@ -571,6 +750,24 @@ export function createWaysHost(deps = {}) {
     registerWayHudChipProvider('ways:quarry', null);
     setWaysLogSink(null);
     setWaysRefreshSink(null);
+  }
+
+  function getSceneInfo() {
+    const pp = deps.playerPixel?.();
+    const px = Number.isFinite(pp?.px) ? pp.px : 0;
+    const py = Number.isFinite(pp?.py) ? pp.py : 0;
+    const regionIndex = Number.isFinite(pp?.region) ? pp.region : 0;
+    const pos = deps.playerPos?.();
+    const foesRaw = deps.foes?.();
+    return {
+      px,
+      py,
+      regionIndex,
+      climate: typeof deps.climateAt === 'function' ? deps.climateAt(px, py) : 231,
+      playerPos: pos && pos.length >= 3 ? [pos[0], pos[1], pos[2]] : [0, 0, 0],
+      foes: foesRaw ? [...foesRaw] : [],
+      nowMin: Number(deps.nowMinutes?.()) || 0,
+    };
   }
 
   return {
@@ -583,6 +780,11 @@ export function createWaysHost(deps = {}) {
     cycleArrow,
     tryReclaimOrExamine,
     tryTriggerInnateSpell,
+    addDynamicLight,
+    removeDynamicLight,
+    lights,
+    flareLights: () => activeAetherFlareLights(),
+    getSceneInfo,
     blazeTrail: (opts) => trackingHost.blazeTrail(opts),
     examineOrLock: (opts) => trackingHost.examineOrLock(opts),
     listenAtDoor: (opts) => trackingHost.listenAtDoor(opts),
@@ -612,29 +814,9 @@ export function createWaysHost(deps = {}) {
         say: deps.say,
         ...opts,
       }),
-    useWildcraft: (item, ctx = {}) =>
-      useWildcraftItem(item, deps.playerEntity?.() ?? null, {
-        pos: deps.playerPos?.(),
-        nowMin: Number(deps.nowMinutes?.()) || 0,
-        addLight: deps.addLight,
-        removeLight: deps.removeLight,
-        say: deps.say,
-        ...ctx,
-      }),
-    craftWildcraft: (templateIndex, opts = {}) =>
-      craftWildcraftItem(templateIndex, deps.playerEntity?.() ?? null, opts),
-    forageFlora: (ctx = {}) => {
-      const pp = deps.playerPixel?.();
-      const day = Math.floor((Number(deps.nowMinutes?.()) || 0) / 1440);
-      return forageFloraStandalone(deps.playerEntity?.() ?? null, {
-        px: pp?.px ?? 0,
-        py: pp?.py ?? 0,
-        day,
-        climate: 231,
-        say: deps.say,
-        ...ctx,
-      });
-    },
+    useWildcraft,
+    craftWildcraft,
+    forageFlora,
     filterOverworldMarks,
     isBandRevealed,
     compassTrackPoints,

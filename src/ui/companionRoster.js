@@ -101,6 +101,7 @@ import {
 } from '../systems/parley/parleyParty.js';
 import { parleyArchetypeLabel } from '../systems/parley/parleyCore.js';
 import {
+  wildBondFeatureOn,
   getWildBondBeasts,
   wildBondCap,
   wildBondDisplayName,
@@ -137,7 +138,10 @@ export function _setCompanionRosterIconForTests(fn) {
 
 /** The rail shows the page while anyone is sworn to the player, or anyone walks at its side. */
 export const companionPageShown = () =>
-  retinue().length > 0 || companionsWithYou() > 0 || getParleyCompanions().length > 0 || getWildBondBeasts().length > 0;
+  retinue().length > 0 ||
+  companionsWithYou() > 0 ||
+  getParleyCompanions().length > 0 ||
+  (wildBondFeatureOn() && getWildBondBeasts().length > 0);
 
 export const COMPANION_PAGE_CSS = `
 .px-sys .cmp-slots { display: flex; gap: 8px; margin: 6px 0 4px; }
@@ -926,7 +930,7 @@ export function drawCompanionsPage(
   }
 
   // WILD-BOND COMPANIONS (Ways of Tamriel W3 — strictly independent of COMPANION_SLOTS & Parley slots)
-  const wildList = getWildBondBeasts();
+  const wildList = wildBondFeatureOn() ? getWildBondBeasts() : [];
   if (wildList.length > 0) {
     const wbCap = Math.max(wildList.length, wildBondCap());
     detail.append(

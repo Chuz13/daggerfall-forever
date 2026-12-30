@@ -13900,3 +13900,11 @@ ways.druid.nature.blightedGrove.c4,2. Встать на сторону [{f2}] р
 ways.druid.nature.poacherCamp.c2atk,2. Помочь [{f2}] удержать добычу за долю шкур
 ways.druid.nature.cursedBeast.c4,2. Добить истерзанного зверя и забрать его шкуру
 ways.druid.nature.encroachment.c4,2. Встать на сторону [{f2}] и нарубить леса для деревни
+ways.wildcraft.ui.satchel,Полевая сумка дикого травничества
+ways.wildcraft.ui.forage,Собрать дикие травы
+ways.wildcraft.ui.prepare,Приготовить
+ways.trap.disabled,Ловушки следопыта сейчас отключены.
+ways.trap.blocked,Сейчас невозможно установить ловушку.
+ways.druid.form.noCast,В зверином облике нельзя творить заклинания.
+ways.fletch.title,Полевое изготовление стрел
+ways.arrow.selectStandard,Взять обычные стрелы
