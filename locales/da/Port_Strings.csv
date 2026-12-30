@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Storme trækker hurtigt ind fra kysten. Find helst en 
 merchant.wayfaring.rumor4,Handelen går livligt mellem de store byer — fint stål og alkymistiske urter indbringer god mønt.
 merchant.wayfaring.noCoin,Købmanden har ikke nok mønter til alle de varer.
 frontier.door.barredTag,Blokeret
+settings.sec.ways,Tamriels Veje
+menu.dep.needWays,Kræver Tamriels Veje
+menu.dep.needWayRanger,Kræver Skovløberens Vej
+menu.dep.needWayDruid,Kræver Druidens Vej
+features.dffWays.title,Tamriels Veje
+features.dffWays.note,"Aktiverer levende kald i alle 71 regioner i Tamriel: opdag, sværg og mestr Veje gennem gerninger og synergier i Pause > Vækst > Veje. Sikker at slå til og fra når som helst."
+features.dffWaysOathLimit.title,Grænse for aktive Veje
+features.dffWaysOathLimit.note,"Vælg hvor mange Veje der kan være aktive ad gangen: Ubundet (alle), Dobbelted (2) eller Enkelted (1). Sænkes grænsen, slumrer overskydende Veje uden tab af fremgang."
+features.dffWaysOathLimit.unbound,Ubundet
+features.dffWaysOathLimit.dual,Dobbelted (2)
+features.dffWaysOathLimit.single,Enkelted (1)
+features.dffWaysDiscovery.title,Opdagelse af Veje
+features.dffWaysDiscovery.note,"Organisk afslører Veje gennem gerninger, tegn i verden og skrifter. Åben låser alle aktiverede Veje op fra niveau 1 i Pause > Vækst > Veje."
+features.dffWaysDiscovery.organic,Organisk
+features.dffWaysDiscovery.open,Åben
+features.dffWaysTenets.title,Leveregler og Harmoni
+features.dffWaysTenets.note,"Følger rollespilsresonans med hver svoren Vejs leveregler: Samklang giver bonusgerninger, mens Mislyd dæmper riter indtil bod. Fra slår Harmoniskift fra."
+features.dffWaysTenets.gentle,Blid
+features.dffWaysTenets.strict,Streng
+features.dffWaysOverworldTracking.title,Oververden: spor og tåge
+features.dffWaysOverworldTracking.note,"Erstatter alvidende fjendikoner i oververdenen med friske spor, bålrøg og ærlig sigtelinje. Fordybende skjuler også spor; Klassiske ikoner gendanner alle ikoner."
+features.dffWaysOverworldTracking.tracks,Spor og tåge
+features.dffWaysOverworldTracking.immersive,Fordybende
+features.dffWaysOverworldTracking.classic,Klassiske ikoner
+features.dffWays3dTracks.title,3D-verdensspor
+features.dffWays3dTracks.note,"Viser dyrespor, støvleaftryk, blodspor og mærker på terræn og fangekældergulve. Diskret mindsker tætheden; Fra skjuler 3D-spor."
+features.dffWays3dTracks.on,Til
+features.dffWays3dTracks.subtle,Diskret
+features.dffWayRanger.title,Skovløberens Vej
+features.dffWayRanger.note,"Aktiverer Skovløberens kald: specialpile, Byttemærke, vildmarkskunst, undgåelse af baghold og jægergaver."
+features.dffWayRangerBow.title,Skovløberens buekadence
+features.dffWayRangerBow.note,"Tilføjer et gyldent spændevindue for buer med bedre præcision, hurtigere pile og taktiske skud. Diskret dæmper bonusser; Fra bruger standard timing."
+features.dffWayRangerBow.full,Fuld
+features.dffWayRangerBow.subtle,Diskret
+features.dffWayRangerTraps.title,Skovløberens fælder og snarer
+features.dffWayRangerTraps.note,"Gør det muligt at fremstille og udlægge genanvendelige bjørnefælder, tornfodangler, begildkrukker, lokkemidler og frostspore-snarer."
+features.dffWayDruid.title,Druidens Vej
+features.dffWayDruid.note,"Aktiverer Druidens kald: vilde skikkelser i tredjeperson, urteomslag, dyreledsagere og vogtning af lunde over hele Tamriel."
+features.dffWayDruidShapeshift.title,Druidens vilde skikkelser
+features.dffWayDruidShapeshift.note,"Lader dig skifte skikkelse til Skovulv, Kæmpebjørn, Kæmpeflagermus og Torne-Spriggan i tredjeperson med fulde væsenanimationer."
+features.dffWayDruidWildbond.title,Vildbånd-dyreledsagere
+features.dffWayDruidWildbond.note,"Lader dig knytte trofaste vilde dyr, som rejser ved din side, vogter lejren i hvile og bærer lette sadeltasker."
+features.dffWayDruidHerbalism.title,Druidens urtekunst
+features.dffWayDruidHerbalism.note,"Aktiverer plantesyn, skånsom høst og feltfremstilling af levende omslag, lokkemidler, arnebryg og lundfrø."
+features.dffWayDruidNatureEvents.title,Naturforsvars-hændelser
+features.dffWayDruidNatureEvents.note,"Tilføjer fordærvede lunde, krybskyttelejre, forbandede alfavæsner og stridigheder om hellige skove i alle 71 regioner."
+growth.rail.ways,Veje
+growth.rail.waysSub,Tamriels kald
+ways.ui.title,Tamriels Veje
+ways.ui.masterOff,"Tamriels Veje er i øjeblikket slået fra. Din fremgang hviler sikkert, indtil du slår den til igen under Indstillinger › DFF › Tamriels Veje."
+ways.ui.oathSummaryUnbound,Aktive eder: {count} (Ubundet)
+ways.ui.oathSummaryLimited,Aktive eder: {count} / {max}
+ways.ui.noActiveOaths,Ingen eder svoret endnu
+ways.ui.activeSynergy,Aktiv synergi
+ways.ui.synergyNone,Ingen
+ways.ui.synergyNeedTwo,Sværg 2 aktive Veje
+ways.ui.sheetEpithet,Karaktertilnavn
+ways.ui.epithetNone,Intet
+ways.ui.statusActive,Aktiv · R-{roman}
+ways.ui.statusDormantLimit,Slumrende (grænse) · R-{roman}
+ways.ui.statusDormant,Slumrende · R-{roman}
+ways.ui.statusDiscovered,Opdaget
+ways.ui.statusRumor,Rygte
+ways.ui.statusDisabled,Deaktiveret
+ways.ui.comingSoon,I kommende krøniker
+ways.ui.comingSoonDesc,"Hvisken om dette kald vandrer ad Tamriels veje, men dets riter, redskaber og prøver har endnu ikke foldet sig helt ud."
+ways.ui.btnSwear,Sværg ed
+ways.ui.btnReaffirm,Bekræft ed
+ways.ui.btnMakePrimary,Gør primær
+ways.ui.btnRelease,Løsningens rite
+ways.ui.oathBlocked,Denne ed kan ikke sværges lige nu.
+ways.ui.releaseAsk,Løse din ed til {way}?
+ways.ui.releaseNote,"Din rang, dine gerninger og gaver hviler sikkert og kan genoptages senere."
+ways.ui.rumorHint,"Afslør dette kald gennem feltgerninger, verdenstegn eller skrifter fundet i Tamriel."
+ways.ui.disabledHint,Denne Vej er slået fra under Indstillinger › DFF › Tamriels Veje.
+ways.ui.rankLadder,Ranger I – V
+ways.ui.rankGateInit,Niv. {lv}
+ways.ui.rankGate,{deeds} gerninger · Niv. {lv} / Evne {sk}
+ways.ui.deedsTitle,Gerninger og fremgang
+ways.ui.maxRankReached,Rang V-mesterskab ({deeds} gerninger)
+ways.ui.deedProgress,{deeds} / {next} gerninger ({pct}%)
+ways.ui.bucketCraft,Håndværk og øvelse
+ways.ui.dailyCraft,I dag: {day} / {cap}
+ways.ui.bucketField,Feltgerninger
+ways.ui.bucketFieldNote,Værdige fjender og felthandlinger
+ways.ui.bucketMilestone,Verdensmilepæle
+ways.ui.bucketMilestoneNote,"Ubegrænset · Lunde, dusører, brændpunkter"
+ways.ui.tenetsTitle,Leveregler og Harmoni
+ways.ui.harmonyAttuned,Samklang
+ways.ui.harmonyBalanced,Afbalanceret
+ways.ui.harmonyDiscordant,Mislyd
+ways.ui.boonsTitle,Gaver efter rang
+ways.rest.reflect,Grund over dine Veje
+ways.hud.meta,Tamriels Vej
+ways.hud.quarry,Bytte mærket
+ways.hud.traps,Spændte fælder
+ways.overworld.hintTitle,Spor og tåge
+ways.overworld.hintBody,"Fjerne fjendtlige flokke afsløres ikke længere på afstand. Følg friske spor og bålrøg i vildmarken, eller skift til Klassiske ikoner i Indstillinger › DFF › Tamriels Veje."
+ways.overworld.hintDismiss,Forstået
+ways.overworld.trackLabel,Friske spor
+ways.overworld.dangerTrackLabel,Friske spor i nærheden
+ways.overworld.smokeLabel,Fjern bålrøg
+ways.log.discovered,Du har opdaget {way}. Åbn Pause › Vækst › Veje for at studere dens leveregler.
+ways.log.sworn,Du har svoret eden for {way}.
+ways.log.released,Du har fuldført Løsningens rite for {way}. Din fremgang slumrer sikkert.
+ways.log.rankUp,Dine gerninger har løftet dig til rang {rank} i {way}.
+ways.log.limitDormant,Edgrænsen blev sænket: {way} slumrer nu med al fremgang bevaret.
+ways.log.limitRestored,Edgrænsen blev hævet: {way} er vågnet igen.
+ways.primer.druid.title,Wyrdens Hvisken
+ways.primer.ranger.title,Sporfinderens Almanak
+ways.primer.corsair.title,Breve fra Iliac-tidevandet
+ways.primer.artificer.title,Kunstsmedens Bog
+ways.primer.vigilant.title,Sølvvagtens Krøniker
+ways.primer.ansei.title,Uddrag af Cirklernes Bog
+ways.ui.oathLimitReached,Din grænse for aktive eder er fuld. Løs en aktiv Vej eller hæv grænsen i Indstillinger.
+ways.druid.name,Druidens Vej
+ways.druid.short,Druide
+ways.druid.desc,"Hamskifte, urtekunst, bundne vilddyr og vogtning af Tamriels levende lunde."
+ways.druid.rank.1,Spire
+ways.druid.rank.2,Lundvandrer
+ways.druid.rank.3,Wyrdvogter
+ways.druid.rank.4,Kerneveds-Vogter
+ways.druid.rank.5,Ærkedruide
+ways.druid.tenet.1,Rens fordærvede lunde og svar vildmarkens råb.
+ways.druid.tenet.2,Jagt med formål; dræb aldrig dyr i unødig grusomhed.
+ways.druid.tenet.3,"Træd let gennem regn, frost og sol uden at bryde kredsløbet."
+ways.druid.boon.r1a.name,Flokkens skridt
+ways.druid.boon.r1a.desc,Lettere udholdenhed og hurtigere fodfæste i vildmarken.
+ways.druid.boon.r1b.name,Skånsom høst
+ways.druid.boon.r1b.desc,Stærkere felturtekunst og modstand mod uvejr.
+ways.druid.boon.r2a.name,Jernbarkhud
+ways.druid.boon.r2a.desc,Hårdere naturlig modstand mod fysiske slag.
+ways.druid.boon.r2b.name,Hulens stemme
+ways.druid.boon.r2b.desc,Dybere bånd til tæmmede dyr og ro i vildmarken.
+ways.druid.boon.r3a.name,Måneskinstind
+ways.druid.boon.r3a.desc,Skarpere rovdyrhug under nattehimlen.
+ways.druid.boon.r3b.name,Fornyelsens saft
+ways.druid.boon.r3b.desc,Stærkere lægeurter og blidere genvinding af kræfter.
+ways.druid.boon.r4a.name,Tornevogter
+ways.druid.boon.r4a.desc,Øget magisk modstandskraft og naturligt værn.
+ways.druid.boon.r4b.name,Natvingesyn
+ways.druid.boon.r4b.desc,Skarpere sanser i mørke og blidere fald fra højder.
+ways.druid.boon.r5a.name,Urvild top
+ways.druid.boon.r5a.desc,Højeste vildskab i dyreskikkelse inden for det dødelige loft.
+ways.druid.boon.r5b.name,Wyrdens Ældste
+ways.druid.boon.r5b.desc,"Bred harmoni med naturen, modstand mod frost, varme og gift."
+ways.ranger.name,Skovløberens Vej
+ways.ranger.short,Skovløber
+ways.ranger.desc,"Mesterskab i specialpile, buekadence, feltfælder, byttesporing og vildmarkskunst."
+ways.ranger.rank.1,Forrider
+ways.ranger.rank.2,Stifinder
+ways.ranger.rank.3,Snigjæger
+ways.ranger.rank.4,Vildmarksvogter
+ways.ranger.rank.5,Mesterjæger
+ways.ranger.tenet.1,Læs landet før du drager stål; kend dit bytte.
+ways.ranger.tenet.2,"Hold kogger, snare og lejr klar til enhver provins."
+ways.ranger.tenet.3,Hjælp vejfarende i nød langs Tamriels veje.
+ways.ranger.boon.r1a.name,Fjernsyn
+ways.ranger.boon.r1a.desc,Længere udsyn på kortet og roligere buesigte.
+ways.ranger.boon.r1b.name,Blød sål
+ways.ranger.boon.r1b.desc,Stille fodtrin og mindre træthed på lange marcher.
+ways.ranger.boon.r2a.name,Pilemagerens kunst
+ways.ranger.boon.r2a.desc,Mere dødbringende buekadence og renere slip.
+ways.ranger.boon.r2b.name,Fældestillerens hænder
+ways.ranger.boon.r2b.desc,Hurtigere udlægning og stærkere feltfælder.
+ways.ranger.boon.r3a.name,Jægerfokus
+ways.ranger.boon.r3a.desc,Øget præcision mod mærket bytte.
+ways.ranger.boon.r3b.name,Lejrkunst
+ways.ranger.boon.r3b.desc,Bedre kulde- og fugtmodstand ved lejr under åben himmel.
+ways.ranger.boon.r4a.name,Skirmisherens skridt
+ways.ranger.boon.r4a.desc,Bedre undvigelse og lavere skade fra strejfslag.
+ways.ranger.boon.r4b.name,Vindlæser
+ways.ranger.boon.r4b.desc,Sikrere fodfæste mod uvejr og baghold.
+ways.ranger.boon.r5a.name,Hjertesøger
+ways.ranger.boon.r5a.desc,Højeste buemesterskab og præcision fra baghold.
+ways.ranger.boon.r5b.name,Stiens Herre
+ways.ranger.boon.r5b.desc,"Uovertruffen udholdenhed, årvågenhed og magt over vildstien."
+ways.corsair.name,Korsarens Vej
+ways.corsair.short,Korsar
+ways.corsair.desc,"Sabel- og pistoltempo, søben, kystkort og dristige kaperbreve langs alle kyster."
+ways.corsair.rank.1,Dæksdreng
+ways.corsair.rank.2,Fribytter
+ways.corsair.rank.3,Kaper
+ways.corsair.rank.4,Tidevandskaptajn
+ways.corsair.rank.5,Søherre
+ways.corsair.tenet.1,Mød storm og fjendens klinge frontalt; opgiv aldrig dækket.
+ways.corsair.tenet.2,Ær din svorne besætning og hold skibet sødygtigt.
+ways.corsair.tenet.3,Søg ukortlagte farvande og skatte hinsides Bugten.
+ways.artificer.name,Kunstsmedens Vej
+ways.artificer.short,Kunstsmed
+ways.artificer.desc,"Feltslibesten, runehak, Dwemer-ladninger, bjærgning og mesterlig vedligeholdelse."
+ways.artificer.rank.1,Fusker
+ways.artificer.rank.2,Mekaniker
+ways.artificer.rank.3,Runesmed
+ways.artificer.rank.4,Tonal vismand
+ways.artificer.rank.5,Storkunstsmed
+ways.artificer.tenet.1,"Hold klinge, rustning og redskab i trofast stand."
+ways.artificer.tenet.2,Afslør tabte Dwemer-mekanismer og sjældne relikvier.
+ways.artificer.tenet.3,Spild intet skrot; forvandl rester til styrke.
+ways.vigilant.name,Vogterens Vej
+ways.vigilant.short,Vogter
+ways.vigilant.desc,"Sølvbelagte olier, strålende værn, uhyrekundskab og forsvar af byer mod Daedra og udøde."
+ways.vigilant.rank.1,Vægter
+ways.vigilant.rank.2,Lygtebærer
+ways.vigilant.rank.3,Inkvisitor
+ways.vigilant.rank.4,Sølvridder
+ways.vigilant.rank.5,Storvogter
+ways.vigilant.tenet.1,Stå mellem borgerne og fremstormende horder.
+ways.vigilant.tenet.2,"Jagt rastløse udøde, Daedra og rovgriske rædsler."
+ways.vigilant.tenet.3,Giv de faldne fredelig hvile og håndhæv dødelig lov.
+ways.ansei.name,Ansei-Vejen
+ways.ansei.short,Ansei
+ways.ansei.desc,"Den yokudanske Sværdsanger-disciplin: åndeklinge, stilvands-pareringer og flydende ørkenfodarbejde."
+ways.ansei.rank.1,Cirklens Indviede
+ways.ansei.rank.2,Klingeelev
+ways.ansei.rank.3,Ørkenduellist
+ways.ansei.rank.4,Stålets Sanger
+ways.ansei.rank.5,Førsterangs Ansei
+ways.ansei.tenet.1,"Mød værdige rivaler med ærligt stål, aldrig fejhed."
+ways.ansei.tenet.2,Skærp krop og ånd dagligt gennem meditation og stilling.
+ways.ansei.tenet.3,Bær mindet om Yokuda med stille værdighed gennem alle lande.
+ways.synergy.wyrd_warden.name,Wyrdvogter
+ways.synergy.wyrd_warden.epithet,Wyrdvogter
+ways.synergy.wyrd_warden.desc,"Forener Druidens urtekunst og Skovløberens spor: dybere dyrebånd, rigere høst og skarpt vildmarkssyn."
+ways.synergy.corsair_scout.name,Korsar-Spejder
+ways.synergy.corsair_scout.epithet,Korsar-Spejder
+ways.synergy.corsair_scout.desc,Forener kystsejlads med vildmarkssporing til lynhurtige træfninger til lands og ved kysten.
+ways.synergy.sapper.name,Sappør
+ways.synergy.sapper.epithet,Feltsappør
+ways.synergy.sapper.desc,Kobler præcise fælder og specialpile med runeteknik og stærk bæreevne.
+ways.synergy.witch_hunter.name,Heksejæger
+ways.synergy.witch_hunter.epithet,Heksejæger
+ways.synergy.witch_hunter.desc,Kombinerer sølvpile og byttejagt med ubønhørlig kundskab mod mørke fjender.
+ways.synergy.dawn_warden.name,Daggrysvogter
+ways.synergy.dawn_warden.epithet,Daggrysvogter
+ways.synergy.dawn_warden.desc,Helliggør levende lunde og skærmer dødelige bosættelser med sollys styrke.
+ways.synergy.desert_strider.name,Ørkenvandrer
+ways.synergy.desert_strider.epithet,Ørkenvandrer
+ways.synergy.desert_strider.desc,Forener yokudansk fodarbejde med utrættelig spejding gennem klitter og barske grænselande.
+ways.synergy.dawn_singer.name,Daggryssanger
+ways.synergy.dawn_singer.epithet,Daggryssanger
+ways.synergy.dawn_singer.desc,Sammensmelter Sværdsangerens kunst med Vogterens lysende vagt eller Korsarens dristige klinge.
+ways.synergy.resonance.name,Dobbeltkaldets Klang
+ways.synergy.resonance.epithet,Vandrer på To Veje
+ways.synergy.resonance.desc,"Enhver kombination af to aktive Veje harmonerer, giver +5 % hurtigere gerninger og et dobbelt tilnavn."

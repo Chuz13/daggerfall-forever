@@ -3524,6 +3524,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
   // too - three more hosts ask it, and two were asking a much coarser
   // question before this slice.
   const _restDeps = createRestDeps(playerEntity, {
+    openWays: () => openPauseFlow((w) => pushDungeonWindow(w), { at: 'ways', ...api.pauseHooks() }),
     onClosedUnrested: () => opts.cancelPartyRestStart?.(),   // PARTY-REST29: the window closed with no rest chosen (restDoor.js)
     partyRest: () => opts.partyRestHere?.() === true,   // OVH4: a party's rest opens the party card on either skin (restDoor.js)
     // ROAD-B B5: `uiManager.TopWindow` for TickRest's two top-window

@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Myrskyt nousevat nopeasti rannikolta. Parasta löytä�
 merchant.wayfaring.rumor4,Kauppa käy vilkkaana suurten kaupunkien välillä — hyvä teräs ja alkemian yrtit tuovat kelpo kolikon.
 merchant.wayfaring.noCoin,Kauppiaalla ei ole tarpeeksi kolikoita kaikkeen tuohon tavaraan.
 frontier.door.barredTag,Salvattu
+settings.sec.ways,Tamrielin Tiet
+menu.dep.needWays,Vaatii Tamrielin Tiet
+menu.dep.needWayRanger,Vaatii Samoojan Tien
+menu.dep.needWayDruid,Vaatii Druidin Tien
+features.dffWays.title,Tamrielin Tiet
+features.dffWays.note,"Ottaa käyttöön elävät kutsumukset kaikilla Tamrielin 71 alueella: löydä, vanno ja hallitse Teitä teoilla ja synergioilla kohdassa Tauko > Kasvu > Tiet. Turvallista vaihtaa milloin tahansa."
+features.dffWaysOathLimit.title,Aktiivisten Teiden raja
+features.dffWaysOathLimit.note,"Valitse kuinka monta Tietä voi olla aktiivisena kerralla: Rajaton (kaikki), Kaksoisvala (2) tai Yksi vala (1). Rajan lasku asettaa ylimääräiset lepotilaan edistymistä menettämättä."
+features.dffWaysOathLimit.unbound,Rajaton
+features.dffWaysOathLimit.dual,Kaksoisvala (2)
+features.dffWaysOathLimit.single,Yksi vala (1)
+features.dffWaysDiscovery.title,Teiden löytäminen
+features.dffWaysDiscovery.note,"Luonnollinen paljastaa Tiet tekojen, maailman merkkien ja kirjoitusten kautta. Avoin avaa kaikki käytössä olevat Tiet tasolta 1 alkaen kohdassa Tauko > Kasvu > Tiet."
+features.dffWaysDiscovery.organic,Luonnollinen
+features.dffWaysDiscovery.open,Avoin
+features.dffWaysTenets.title,Ohjeet ja Harmonia
+features.dffWaysTenets.note,"Seuraa sopusointua kunkin vannotun Tien ohjeiden kanssa: Sopusoinnussa antaa lisätekoja, Ristiriita himmentää riittejä hyvitykseen saakka. Pois poistaa Harmonian muutokset."
+features.dffWaysTenets.gentle,Lempeä
+features.dffWaysTenets.strict,Tiukka
+features.dffWaysOverworldTracking.title,Ulkomaailma: jäljet ja sumu
+features.dffWaysOverworldTracking.note,"Korvaa kaukaiset viholliskuvakkeet tuoreilla jäljillä, nuotiosavulla ja rehellisellä näköyhteydellä. Uppoutuva piilottaa myös jäljet; Klassiset kuvakkeet palauttaa kaikki merkit."
+features.dffWaysOverworldTracking.tracks,Jäljet ja sumu
+features.dffWaysOverworldTracking.immersive,Uppoutuva
+features.dffWaysOverworldTracking.classic,Klassiset kuvakkeet
+features.dffWays3dTracks.title,3D-maailmanjäljet
+features.dffWays3dTracks.note,"Heijastaa eläinten jäljet, saappaanjäljet, verivanat ja reittimerkit maastoon ja luolastojen lattioille. Hienovarainen vähentää tiheyttä; Pois piilottaa 3D-jäljet."
+features.dffWays3dTracks.on,Päällä
+features.dffWays3dTracks.subtle,Hienovarainen
+features.dffWayRanger.title,Samoojan Tie
+features.dffWayRanger.note,"Ottaa käyttöön Samoojan kutsumuksen: erikoisnuolet, Saalismerkki, erätaidot, väijytysten välttäminen ja metsästäjän lahjat."
+features.dffWayRangerBow.title,Samoojan jousirytmi
+features.dffWayRangerBow.note,Lisää jousille kultaisen vetoikkunan tarkemmilla ja nopeammilla nuolilla sekä taktisilla laukauksilla. Hienovarainen pehmentää bonuksia; Pois käyttää tavallista rytmiä.
+features.dffWayRangerBow.full,Täysi
+features.dffWayRangerBow.subtle,Hienovarainen
+features.dffWayRangerTraps.title,Samoojan ansat ja paulat
+features.dffWayRangerTraps.note,"Mahdollistaa uudelleenkäytettävien karhunrautojen, piikkirautojen, pikituliruukkujen, syöttien ja huurresporipaulojen valmistuksen ja asettamisen."
+features.dffWayDruid.title,Druidin Tie
+features.dffWayDruid.note,"Ottaa käyttöön Druidin kutsumuksen: kolmannen persoonan villihahmot, yrttihauteet, eläinkumppanit ja pyhien lehtojen suojelun Tamrielissa."
+features.dffWayDruidShapeshift.title,Druidin villihahmot
+features.dffWayDruidShapeshift.note,"Mahdollistaa muodonmuutoksen Metsäsudeksi, Suurkarhuksi, Jättilepakoksi ja Orjantappurasprigganiksi kolmannessa persoonassa täysin olentoanimaatioin."
+features.dffWayDruidWildbond.title,Villisiteen eläinkumppanit
+features.dffWayDruidWildbond.note,"Mahdollistaa uskollisten villieläinten sitomisen kulkemaan rinnallasi, vartioimaan leiriä ja kantamaan kevyitä satulalaukkuja."
+features.dffWayDruidHerbalism.title,Druidin yrttioppi
+features.dffWayDruidHerbalism.note,"Ottaa käyttöön kasviaistin, hellävaraisen keruun sekä elävien hauteiden, syöttien, tulisijajuomien ja lehtosiementen kenttävalmistuksen."
+features.dffWayDruidNatureEvents.title,Luonnonsuojelutapahtumat
+features.dffWayDruidNatureEvents.note,"Lisää puhdistettavia turmeltuneita lehtoja, salametsästäjien leirejä, kirottuja alfahirviöitä ja pyhien metsien kiistoja kaikille 71 alueelle."
+growth.rail.ways,Tiet
+growth.rail.waysSub,Tamrielin kutsumukset
+ways.ui.title,Tamrielin Tiet
+ways.ui.masterOff,"Tamrielin Tiet on tällä hetkellä pois päältä. Edistymisesi lepää turvassa, kunnes otat sen takaisin käyttöön kohdasta Asetukset › DFF › Tamrielin Tiet."
+ways.ui.oathSummaryUnbound,Aktiiviset valat: {count} (Rajaton)
+ways.ui.oathSummaryLimited,Aktiiviset valat: {count} / {max}
+ways.ui.noActiveOaths,Ei vannottuja valoja vielä
+ways.ui.activeSynergy,Aktiivinen synergia
+ways.ui.synergyNone,Ei mitään
+ways.ui.synergyNeedTwo,Vanno 2 aktiivista Tietä
+ways.ui.sheetEpithet,Hahmon lisänimi
+ways.ui.epithetNone,Ei mitään
+ways.ui.statusActive,Aktiivinen · A-{roman}
+ways.ui.statusDormantLimit,Lepäävä (raja) · A-{roman}
+ways.ui.statusDormant,Lepäävä · A-{roman}
+ways.ui.statusDiscovered,Löydetty
+ways.ui.statusRumor,Huhu
+ways.ui.statusDisabled,Pois käytöstä
+ways.ui.comingSoon,Tulevissa kronikoissa
+ways.ui.comingSoonDesc,"Kuiskaukset tästä kutsumuksesta kulkevat jo Tamrielin teillä, mutta sen riitit, välineet ja koettelemukset avautuvat myöhemmin."
+ways.ui.btnSwear,Vanno vala
+ways.ui.btnReaffirm,Vahvista vala
+ways.ui.btnMakePrimary,Aseta ensisijaiseksi
+ways.ui.btnRelease,Vapautuksen riitti
+ways.ui.oathBlocked,Tätä valaa ei voi vannoa juuri nyt.
+ways.ui.releaseAsk,Vapautetaanko valasi tielle {way}?
+ways.ui.releaseNote,"Arvosi, tekosi ja lahjasi säilyvät turvassa lepotilassa ja voidaan vahvistaa myöhemmin."
+ways.ui.rumorHint,"Paljasta tämä kutsumus kenttäteoilla, maailman merkeillä tai Tamrielista löytyvillä oppailla."
+ways.ui.disabledHint,Tämä Tie on pois päältä kohdassa Asetukset › DFF › Tamrielin Tiet.
+ways.ui.rankLadder,Arvot I – V
+ways.ui.rankGateInit,Taso {lv}
+ways.ui.rankGate,{deeds} tekoa · Taso {lv} / Taito {sk}
+ways.ui.deedsTitle,Teot ja edistyminen
+ways.ui.maxRankReached,Arvon V mestaruus ({deeds} tekoa)
+ways.ui.deedProgress,{deeds} / {next} tekoa ({pct}%)
+ways.ui.bucketCraft,Käsityö ja harjoitus
+ways.ui.dailyCraft,Tänään: {day} / {cap}
+ways.ui.bucketField,Kenttäteot
+ways.ui.bucketFieldNote,Arvoisat viholliset ja kenttätoimet
+ways.ui.bucketMilestone,Maailman virstanpylväät
+ways.ui.bucketMilestoneNote,"Rajaton · Lehdot, palkkiot, polttopisteet"
+ways.ui.tenetsTitle,Ohjeet ja Harmonia
+ways.ui.harmonyAttuned,Sopusoinnussa
+ways.ui.harmonyBalanced,Tasapainossa
+ways.ui.harmonyDiscordant,Ristiriidassa
+ways.ui.boonsTitle,Lahjat arvoittain
+ways.rest.reflect,Pohdi Teitäsi
+ways.hud.meta,Tamrielin Tie
+ways.hud.quarry,Saalis merkitty
+ways.hud.traps,Viritetyt ansat
+ways.overworld.hintTitle,Jäljet ja sumu
+ways.overworld.hintBody,Kaukaiset vihollisjoukot eivät enää näy kaukaa. Seuraa tuoreita jälkiä ja nuotiosavua erämaassa tai palaa Klassisiin kuvakkeisiin kohdassa Asetukset › DFF › Tamrielin Tiet.
+ways.overworld.hintDismiss,Selvä
+ways.overworld.trackLabel,Tuoreet jäljet
+ways.overworld.dangerTrackLabel,Tuoreita jälkiä lähellä
+ways.overworld.smokeLabel,Kaukainen nuotiosavu
+ways.log.discovered,Löysit tien {way}. Avaa Tauko › Kasvu › Tiet tutkiaksesi sen ohjeita.
+ways.log.sworn,Olet vannonut valan tielle {way}.
+ways.log.released,Suoritit Vapautuksen riitin tielle {way}. Edistymisesi lepää turvassa.
+ways.log.rankUp,Tekosi ovat nostaneet sinut arvoon {rank} tiellä {way}.
+ways.log.limitDormant,Valarajaa laskettiin: {way} lepää nyt kaiken edistymisen säilyessä.
+ways.log.limitRestored,Valarajaa nostettiin: {way} on jälleen herännyt.
+ways.primer.druid.title,Wyrdin Kuiskaukset
+ways.primer.ranger.title,Jäljittäjän Almanakka
+ways.primer.corsair.title,Iliacin Vuoroveden Kirjeet
+ways.primer.artificer.title,Taitoniekan Päiväkirja
+ways.primer.vigilant.title,Hopeavartion Kronikat
+ways.primer.ansei.title,Otteita Ympyröiden Kirjasta
+ways.ui.oathLimitReached,Aktiivisten valojen raja on täynnä. Vapauta yksi aktiivinen Tie tai nosta rajaa Asetuksissa.
+ways.druid.name,Druidin Tie
+ways.druid.short,Druidi
+ways.druid.desc,"Muodonmuutos, villiyrttioppi, sidotut pedot ja Tamrielin elävien lehtojen suojelu."
+ways.druid.rank.1,Verso
+ways.druid.rank.2,Lehtokulkija
+ways.druid.rank.3,Wyrdin Hoitaja
+ways.druid.rank.4,Sydänpuun Vartija
+ways.druid.rank.5,Arkkidruidi
+ways.druid.tenet.1,Puhdista turmeltuneet lehdot ja vastaa erämaan kutsuun.
+ways.druid.tenet.2,Metsästä tarkoituksella; älä koskaan teurasta eläimiä turhasta julmuudesta.
+ways.druid.tenet.3,"Kulje kevyesti sateen, pakkasen ja auringon halki kiertoa rikkomatta."
+ways.druid.boon.r1a.name,Lauman askel
+ways.druid.boon.r1a.desc,Kevyempi kestävyyden kulutus ja ripeä kulku villissä maastossa.
+ways.druid.boon.r1b.name,Hellä sadonkorjuu
+ways.druid.boon.r1b.desc,Vahvempi kenttäyrttioppi ja kestävyys huonoa säätä vastaan.
+ways.druid.boon.r2a.name,Rautakaarnanahka
+ways.druid.boon.r2a.desc,Sitkeämpi luonnollinen kestävyys fyysisiä iskuja vastaan.
+ways.druid.boon.r2b.name,Pesän ääni
+ways.druid.boon.r2b.desc,Syvempi side kesytettyihin petoihin ja tyyneys erämaassa.
+ways.druid.boon.r3a.name,Kuutamohammas
+ways.druid.boon.r3a.desc,Terävämmät petoiskut yötaivaan alla.
+ways.druid.boon.r3b.name,Uudistuksen mahla
+ways.druid.boon.r3b.desc,Voimakkaammat parantavat yrtit ja lempeämpi uupumuksen palautuminen.
+ways.druid.boon.r4a.name,Orjantappuravartija
+ways.druid.boon.r4a.desc,Kohonnut magiankestävyys ja luonnollinen suoja.
+ways.druid.boon.r4b.name,Yösiiven katse
+ways.druid.boon.r4b.desc,Tarkemmat aistit pimeässä ja pehmeämmät alastulot korkealta.
+ways.druid.boon.r5a.name,Alkukantainen huippu
+ways.druid.boon.r5a.desc,Villihahmon huippurajuus kuolevaisten rajan sisällä.
+ways.druid.boon.r5b.name,Wyrdin Vanhin
+ways.druid.boon.r5b.desc,"Laaja sopusointu luonnon kanssa, pakkasen, helteen ja myrkyn kestävyys."
+ways.ranger.name,Samoojan Tie
+ways.ranger.short,Samooja
+ways.ranger.desc,"Erikoisnuolten, jousirytmin, kenttäansojen, jäljityksen ja erätaitojen hallinta."
+ways.ranger.rank.1,Etujoukko
+ways.ranger.rank.2,Tiennäyttäjä
+ways.ranger.rank.3,Vaanija
+ways.ranger.rank.4,Erämaan Vartija
+ways.ranger.rank.5,Mestarimetsästäjä
+ways.ranger.tenet.1,Lue maastoa ennen teräksen vetämistä; tunne saaliisi.
+ways.ranger.tenet.2,"Pidä viini, paula ja leiri valmiina jokaiseen maakuntaan."
+ways.ranger.tenet.3,Auta hädässä olevia matkalaisia Tamrielin teillä.
+ways.ranger.boon.r1a.name,Kaukonäkö
+ways.ranger.boon.r1a.desc,Pidempi havaintoetäisyys kartalla ja vakaampi jousitähtäys.
+ways.ranger.boon.r1b.name,Pehmeä pohja
+ways.ranger.boon.r1b.desc,Hiljaisemmat askeleet ja pienempi väsymys pitkillä marsseilla.
+ways.ranger.boon.r2a.name,Nuolentekijän taito
+ways.ranger.boon.r2a.desc,Tappavampi jousirytmi ja puhtaampi laukaisu.
+ways.ranger.boon.r2b.name,Ansanvirittäjän kädet
+ways.ranger.boon.r2b.desc,Nopeampi ansojen viritys ja kestävämmät kenttäpaulat.
+ways.ranger.boon.r3a.name,Metsästäjän keskittyminen
+ways.ranger.boon.r3a.desc,Kohonnut osumatarkkuus merkittyä saalista vastaan.
+ways.ranger.boon.r3b.name,Leiritaito
+ways.ranger.boon.r3b.desc,Vahvempi kylmän- ja kosteudensieto ulkoleirissä.
+ways.ranger.boon.r4a.name,Kahakoijan askel
+ways.ranger.boon.r4a.desc,Parempi väistö ja pienempi hipaisuosumien vahinko.
+ways.ranger.boon.r4b.name,Tuulenlukija
+ways.ranger.boon.r4b.desc,Vakaampi ote säätä ja väijytyksiä vastaan.
+ways.ranger.boon.r5a.name,Sydämenetsijä
+ways.ranger.boon.r5a.desc,Jousen huippuhallinta ja väijytystarkkuus.
+ways.ranger.boon.r5b.name,Polun Herra
+ways.ranger.boon.r5b.desc,"Vertaansa vailla oleva kestävyys, valppaus ja villipolun hallinta."
+ways.corsair.name,Korsaaritien Tie
+ways.corsair.short,Korsaari
+ways.corsair.desc,"Sapelin ja pistoolin tahti, merijalat, rannikkokartat ja rohkeat kaapparikirjat joka rannikolla."
+ways.corsair.rank.1,Kansimies
+ways.corsair.rank.2,Vapaasoturi
+ways.corsair.rank.3,Kaappari
+ways.corsair.rank.4,Vuorovesikapteeni
+ways.corsair.rank.5,Merten Valtias
+ways.corsair.tenet.1,Kohtaa myrsky ja vihollisterä suoraan; älä koskaan luovuta kantta.
+ways.corsair.tenet.2,Kunnioita vannonutta miehistöä ja pidä alus merikelpoisena.
+ways.corsair.tenet.3,Etsi kartoittamattomia vesiä ja aarteita Lahden tuolta puolen.
+ways.artificer.name,Taitoniekan Tie
+ways.artificer.short,Taitoniekkä
+ways.artificer.desc,"Kenttähiomakivet, riimulovet, Dwemer-lataukset, romun hyödyntäminen ja mestarillinen huolto."
+ways.artificer.rank.1,Näpertelijä
+ways.artificer.rank.2,Koneenkäyttäjä
+ways.artificer.rank.3,Riimuseppä
+ways.artificer.rank.4,Säveloppinut
+ways.artificer.rank.5,Suurtaitoniekkä
+ways.artificer.tenet.1,"Pidä terä, haarniska ja työkalut uskollisesti kunnossa."
+ways.artificer.tenet.2,Paljasta kadonneita Dwemer-koneistoja ja harvinaisia pyhäinjäännöksiä.
+ways.artificer.tenet.3,Älä haaskaa romua; käännä jäännökset voimaksi.
+ways.vigilant.name,Valvojan Tie
+ways.vigilant.short,Valvoja
+ways.vigilant.desc,"Hopeaöljyt, säteilevät suojat, hirviötieto ja asutusten puolustus Daedroja ja epäkuolleita vastaan."
+ways.vigilant.rank.1,Vahti
+ways.vigilant.rank.2,Lyhdynkantaja
+ways.vigilant.rank.3,Inkvisiittori
+ways.vigilant.rank.4,Hopearitari
+ways.vigilant.rank.5,Suurvalvoja
+ways.vigilant.tenet.1,Seiso kaupunkilaisten ja hyökkäävien laumojen välissä.
+ways.vigilant.tenet.2,"Metsästä levottomia epäkuolleita, Daedroja ja saalistavia kauhuja."
+ways.vigilant.tenet.3,Anna kaatuneille rauhallinen lepo ja vaali kuolevaisten lakia.
+ways.ansei.name,Ansein Tie
+ways.ansei.short,Ansei
+ways.ansei.desc,"Yokudalainen Miekkalaulajan oppi: henkiterä, tyyneveden torjunnat ja virtaava aavikkoaskel."
+ways.ansei.rank.1,Ympyrän Vihitty
+ways.ansei.rank.2,Terän Oppilas
+ways.ansei.rank.3,Aavikkokaksintaistelija
+ways.ansei.rank.4,Teräksen Laulaja
+ways.ansei.rank.5,Ensimmäisen Arvon Ansei
+ways.ansei.tenet.1,"Kohtaa arvoisat vastustajat rehdillä teräksellä, älä koskaan pelkuruudella."
+ways.ansei.tenet.2,Hio kehoa ja henkeä päivittäin mietiskelyllä ja asennolla.
+ways.ansei.tenet.3,Kanna Yokudan muistoa hiljaisella arvokkuudella kaikilla mailla.
+ways.synergy.wyrd_warden.name,Wyrdin Vartija
+ways.synergy.wyrd_warden.epithet,Wyrdin Vartija
+ways.synergy.wyrd_warden.desc,Yhdistää Druidin yrttiopin ja Samoojan polkutaidon: syvempi petoside ja runsaampi sadonkorjuu.
+ways.synergy.corsair_scout.name,Korsaari-Tiedustelija
+ways.synergy.corsair_scout.epithet,Korsaari-Tiedustelija
+ways.synergy.corsair_scout.desc,Sulauttaa rannikkonavigoinnin ja erämaajäljityksen nopeisiin kahakoihin maalla ja rannalla.
+ways.synergy.sapper.name,Pioneeri
+ways.synergy.sapper.epithet,Kenttäpioneeri
+ways.synergy.sapper.desc,Yhdistää tarkat ansat ja erikoisnuolet riimutekniikkaan ja raskaaseen kantokykyyn.
+ways.synergy.witch_hunter.name,Noidanmetsästäjä
+ways.synergy.witch_hunter.epithet,Noidanmetsästäjä
+ways.synergy.witch_hunter.desc,Yhdistää hopeakärjet ja saaliin ajon armottomaan tietoon pimeitä vihollisia vastaan.
+ways.synergy.dawn_warden.name,Aamunkoiton Vartija
+ways.synergy.dawn_warden.epithet,Aamunkoiton Vartija
+ways.synergy.dawn_warden.desc,Pyhittää elävät lehdot ja suojaa kuolevaisten asutuksia aurinkoisella sitkeydellä.
+ways.synergy.desert_strider.name,Aavikkokulkija
+ways.synergy.desert_strider.epithet,Aavikkokulkija
+ways.synergy.desert_strider.desc,Yhdistää yokudalaisen jalkatyön uupumattomaan tiedusteluun dyyneillä ja karuilla rajoilla.
+ways.synergy.dawn_singer.name,Aamunkoiton Laulaja
+ways.synergy.dawn_singer.epithet,Aamunkoiton Laulaja
+ways.synergy.dawn_singer.desc,Sulauttaa Miekkalaulajan opin Valvojan säteilevään vahtiin tai Korsaaritien rohkeaan terään.
+ways.synergy.resonance.name,Kaksoiskutsumuksen Soihtu
+ways.synergy.resonance.epithet,Kahden Tien Kulkija
+ways.synergy.resonance.desc,"Mitkä tahansa kaksi aktiivista Tietä sointuvat yhteen, antaen +5 % nopeammat teot ja kaksoislisänimen."

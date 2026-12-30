@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Stormar drar snabbt in från kusten. Bäst att hitta e
 merchant.wayfaring.rumor4,Handeln är livlig mellan de stora städerna — fint stål och alkemiska örter ger gott mynt.
 merchant.wayfaring.noCoin,Köpmanen har inte tillräckligt med mynt för alla dessa varor.
 frontier.door.barredTag,Reglad
+settings.sec.ways,Tamriels Vägar
+menu.dep.needWays,Kräver Tamriels Vägar
+menu.dep.needWayRanger,Kräver Utbygdsjägarens Väg
+menu.dep.needWayDruid,Kräver Druidens Väg
+features.dffWays.title,Tamriels Vägar
+features.dffWays.note,"Aktiverar levande kall i alla 71 regioner i Tamriel: upptäck, svär och bemästra Vägar genom dåd och synergier i Paus > Tillväxt > Vägar. Säkert att slå om när som helst."
+features.dffWaysOathLimit.title,Gräns för aktiva Vägar
+features.dffWaysOathLimit.note,"Välj hur många Vägar som får vara aktiva samtidigt: Obunden (alla), Dubbeled (2) eller Enkeled (1). Sänks gränsen slumrar överflödiga Vägar utan att framsteg förloras."
+features.dffWaysOathLimit.unbound,Obunden
+features.dffWaysOathLimit.dual,Dubbeled (2)
+features.dffWaysOathLimit.single,Enkeled (1)
+features.dffWaysDiscovery.title,Upptäckt av Vägar
+features.dffWaysDiscovery.note,"Organisk avslöjar Vägar genom dåd, världstecken och skrifter. Öppen låser upp alla aktiverade Vägar från nivå 1 i Paus > Tillväxt > Vägar."
+features.dffWaysDiscovery.organic,Organisk
+features.dffWaysDiscovery.open,Öppen
+features.dffWaysTenets.title,Grundsatser & Harmoni
+features.dffWaysTenets.note,Följer rollspelsklang med varje svuren Vägs grundsatser: Samklang ger bonusdåd medan Missklang dämpar riter tills botgöring. Av stänger av Harmoniskiften.
+features.dffWaysTenets.gentle,Mild
+features.dffWaysTenets.strict,Strikt
+features.dffWaysOverworldTracking.title,Övervärld: spår & dimma
+features.dffWaysOverworldTracking.note,"Ersätter allvetande avlägsna fiendeikoner på kartan med färska spår, lägereldsrök och ärlig siktlinje. Fördjupande döljer även spår; Klassiska ikoner återställer alla ikoner."
+features.dffWaysOverworldTracking.tracks,Spår & dimma
+features.dffWaysOverworldTracking.immersive,Fördjupande
+features.dffWaysOverworldTracking.classic,Klassiska ikoner
+features.dffWays3dTracks.title,3D-världsspår
+features.dffWays3dTracks.note,"Projicerar djurspår, stövelavtryck, blodspår och stigmarkeringar på mark och kryptgolv. Diskret minskar tätheten; Av döljer 3D-spår."
+features.dffWays3dTracks.on,På
+features.dffWays3dTracks.subtle,Diskret
+features.dffWayRanger.title,Utbygdsjägarens Väg
+features.dffWayRanger.note,"Aktiverar Utbygdsjägarens kall: specialpilar, Bytesmarkering, vildmarkskunskap, undvikande av bakhåll och jägargåvor."
+features.dffWayRangerBow.title,Utbygdsjägarens bågkadens
+features.dffWayRangerBow.note,"Lägger till ett gyllene dragfönster för bågar med högre precision, snabbare pilar och taktiska skott. Diskret mildrar bonusar; Av använder standardtakt."
+features.dffWayRangerBow.full,Full
+features.dffWayRangerBow.subtle,Diskret
+features.dffWayRangerTraps.title,Utbygdsjägarens fällor & snaror
+features.dffWayRangerTraps.note,"Låter dig tillverka och gillra återanvändbara björnsaxar, törnefotanglar, beckeldskrukor, lockbeten och frostsporsnaror."
+features.dffWayDruid.title,Druidens Väg
+features.dffWayDruid.note,"Aktiverar Druidens kall: vilda skepnader i tredjeperson, örtomslag, djurföljeslagare och skötsel av heliga lundar i hela Tamriel."
+features.dffWayDruidShapeshift.title,Druidens vilda skepnader
+features.dffWayDruidShapeshift.note,"Låter dig skifta hamn till Skogsvarg, Storbjörn, Jättefladdermus och Törnspriggan i tredjeperson med fulla varelsers animationer."
+features.dffWayDruidWildbond.title,Vildbands-djurföljeslagare
+features.dffWayDruidWildbond.note,"Låter dig binda trogna vilda djur som färdas vid din sida, vaktar lägret vid vila och bär lätta sadelväskor."
+features.dffWayDruidHerbalism.title,Druidens örtkonst
+features.dffWayDruidHerbalism.note,"Aktiverar växtsyn, varsam skörd och fälttillverkning av levande omslag, lockbeten, härdavkok och lundfrön."
+features.dffWayDruidNatureEvents.title,Naturförsvars-händelser
+features.dffWayDruidNatureEvents.note,"Lägger till fördärvade lundar, tjuvjägarläger, förbannade alfabestar och tvister om heliga skogar i alla 71 regioner."
+growth.rail.ways,Vägar
+growth.rail.waysSub,Tamriels kall
+ways.ui.title,Tamriels Vägar
+ways.ui.masterOff,Tamriels Vägar är för närvarande avstängt. Dina framsteg vilar tryggt tills du slår på det igen under Inställningar › DFF › Tamriels Vägar.
+ways.ui.oathSummaryUnbound,Aktiva eder: {count} (Obunden)
+ways.ui.oathSummaryLimited,Aktiva eder: {count} / {max}
+ways.ui.noActiveOaths,Inga eder svurna ännu
+ways.ui.activeSynergy,Aktiv synergi
+ways.ui.synergyNone,Ingen
+ways.ui.synergyNeedTwo,Svär 2 aktiva Vägar
+ways.ui.sheetEpithet,Karaktärsepitet
+ways.ui.epithetNone,Inget
+ways.ui.statusActive,Aktiv · R-{roman}
+ways.ui.statusDormantLimit,Vilande (gräns) · R-{roman}
+ways.ui.statusDormant,Vilande · R-{roman}
+ways.ui.statusDiscovered,Upptäckt
+ways.ui.statusRumor,Rykte
+ways.ui.statusDisabled,Avstängd
+ways.ui.comingSoon,I kommande krönikor
+ways.ui.comingSoonDesc,"Viskningar om detta kall färdas längs Tamriels vägar, men dess riter, redskap och prövningar har ännu inte vecklat ut sig helt."
+ways.ui.btnSwear,Svär ed
+ways.ui.btnReaffirm,Bekräfta ed
+ways.ui.btnMakePrimary,Gör primär
+ways.ui.btnRelease,Lösningens rit
+ways.ui.oathBlocked,Denna ed kan inte sväras just nu.
+ways.ui.releaseAsk,Lösa din ed till {way}?
+ways.ui.releaseNote,"Din rang, dina dåd och gåvor förblir tryggt vilande och kan bekräftas senare."
+ways.ui.rumorHint,"Upptäck detta kall genom fältdåd, världstecken eller skrifter funna i Tamriel."
+ways.ui.disabledHint,Denna Väg är avstängd under Inställningar › DFF › Tamriels Vägar.
+ways.ui.rankLadder,Ranger I – V
+ways.ui.rankGateInit,Nivå {lv}
+ways.ui.rankGate,{deeds} dåd · Nivå {lv} / Färd. {sk}
+ways.ui.deedsTitle,Dåd & framsteg
+ways.ui.maxRankReached,Rang V-mästerskap ({deeds} dåd)
+ways.ui.deedProgress,{deeds} / {next} dåd ({pct}%)
+ways.ui.bucketCraft,Hantverk & övning
+ways.ui.dailyCraft,Idag: {day} / {cap}
+ways.ui.bucketField,Fältdåd
+ways.ui.bucketFieldNote,Värdiga fiender & fälthandlingar
+ways.ui.bucketMilestone,Världsmilstolpar
+ways.ui.bucketMilestoneNote,"Obegränsat · Lundar, belöningar, härdar"
+ways.ui.tenetsTitle,Grundsatser & Harmoni
+ways.ui.harmonyAttuned,Samklang
+ways.ui.harmonyBalanced,Balanserad
+ways.ui.harmonyDiscordant,Missklang
+ways.ui.boonsTitle,Gåvor efter rang
+ways.rest.reflect,Begrunda dina Vägar
+ways.hud.meta,Tamriels Väg
+ways.hud.quarry,Byte markerat
+ways.hud.traps,Gillrade fällor
+ways.overworld.hintTitle,Spår & dimma
+ways.overworld.hintBody,"Avlägsna fientliga följen syns inte längre på håll. Följ färska spår och lägereldsrök i vildmarken, eller byt till Klassiska ikoner i Inställningar › DFF › Tamriels Vägar."
+ways.overworld.hintDismiss,Uppfattat
+ways.overworld.trackLabel,Färska spår
+ways.overworld.dangerTrackLabel,Färska spår i närheten
+ways.overworld.smokeLabel,Avlägsen lägereldsrök
+ways.log.discovered,Du har upptäckt {way}. Öppna Paus › Tillväxt › Vägar för att studera dess grundsatser.
+ways.log.sworn,Du har svurit eden för {way}.
+ways.log.released,Du har utfört Lösningens rit för {way}. Dina framsteg vilar tryggt.
+ways.log.rankUp,Dina dåd har lyft dig till rang {rank} i {way}.
+ways.log.limitDormant,Edgränsen sänktes: {way} vilar nu med alla framsteg bevarade.
+ways.log.limitRestored,Edgränsen höjdes: {way} har åter vaknat.
+ways.primer.druid.title,Wyrdens Viskningar
+ways.primer.ranger.title,Spårarens Almanacka
+ways.primer.corsair.title,Brev från Iliac-tidvattnet
+ways.primer.artificer.title,Konsthantverkarens Bok
+ways.primer.vigilant.title,Silvervaktens Krönikor
+ways.primer.ansei.title,Utdrag ur Cirklarnas Bok
+ways.ui.oathLimitReached,Din gräns för aktiva eder är full. Lös en aktiv Väg eller höj gränsen i Inställningar.
+ways.druid.name,Druidens Väg
+ways.druid.short,Druid
+ways.druid.desc,"Hamnskifte, örtkonst, bundna vilddjur och vård av Tamriels levande lundar."
+ways.druid.rank.1,Grodd
+ways.druid.rank.2,Lundvandrare
+ways.druid.rank.3,Wyrdvårdare
+ways.druid.rank.4,Kärnvedsväktare
+ways.druid.rank.5,Ärkedruid
+ways.druid.tenet.1,Rena fördärvade lundar och besvara vildmarkens rop.
+ways.druid.tenet.2,Jaga med syfte; slakta aldrig djur i onödig grymhet.
+ways.druid.tenet.3,"Gå lätt genom regn, frost och sol utan att bryta kretsloppet."
+ways.druid.boon.r1a.name,Flockens steg
+ways.druid.boon.r1a.desc,Lättare uthållighet och raskt steg över vild mark.
+ways.druid.boon.r1b.name,Varsam skörd
+ways.druid.boon.r1b.desc,Starkare fältörtkonst och motstånd mot oväder.
+ways.druid.boon.r2a.name,Järnbarkshud
+ways.druid.boon.r2a.desc,Segare naturlig motståndskraft mot fysiska slag.
+ways.druid.boon.r2b.name,Lyans röst
+ways.druid.boon.r2b.desc,Djupare band till tämjda djur och lugn i vildmarken.
+ways.druid.boon.r3a.name,Månskenshuggtand
+ways.druid.boon.r3a.desc,Vassare rovdjurshugg under natthimlen.
+ways.druid.boon.r3b.name,Förnyelsens sav
+ways.druid.boon.r3b.desc,Starkare läkeörter och mildare återhämtning av krafter.
+ways.druid.boon.r4a.name,Törneväktare
+ways.druid.boon.r4a.desc,Ökad magisk motståndskraft och naturligt värn.
+ways.druid.boon.r4b.name,Nattvingesyn
+ways.druid.boon.r4b.desc,Skarpare sinnen i mörker och mjukare fall från höjder.
+ways.druid.boon.r5a.name,Urvild topp
+ways.druid.boon.r5a.desc,Högsta vildhet i djurskepnad inom det dödliga taket.
+ways.druid.boon.r5b.name,Wyrdens Äldste
+ways.druid.boon.r5b.desc,"Bred harmoni med naturen, motstånd mot frost, hetta och gift."
+ways.ranger.name,Utbygdsjägarens Väg
+ways.ranger.short,Utbygdsjägare
+ways.ranger.desc,"Mästerskap i specialpilar, bågkadens, fältfällor, bytesspårning och vildmarkskonst."
+ways.ranger.rank.1,Förryttare
+ways.ranger.rank.2,Stigfinnare
+ways.ranger.rank.3,Smygjägare
+ways.ranger.rank.4,Vildmarksväktare
+ways.ranger.rank.5,Mästerjägare
+ways.ranger.tenet.1,Läs landet innan du drar stål; känn ditt byte.
+ways.ranger.tenet.2,"Håll koger, snara och läger redo för varje provins."
+ways.ranger.tenet.3,Hjälp vägfarare i nöd längs Tamriels vägar.
+ways.ranger.boon.r1a.name,Fjärrsyn
+ways.ranger.boon.r1a.desc,Längre sikt på världskartan och stadigare bågsikte.
+ways.ranger.boon.r1b.name,Mjuk sula
+ways.ranger.boon.r1b.desc,Tystare fotsteg och mindre trötthet på långa marscher.
+ways.ranger.boon.r2a.name,Pilmakarens konst
+ways.ranger.boon.r2a.desc,Dödligare bågkadens och renare släpp.
+ways.ranger.boon.r2b.name,Fällgillrarens händer
+ways.ranger.boon.r2b.desc,Snabbare gillring och tåligare fältsnaror.
+ways.ranger.boon.r3a.name,Jägarfokus
+ways.ranger.boon.r3a.desc,Ökad precision mot markerat byte.
+ways.ranger.boon.r3b.name,Lägerkonst
+ways.ranger.boon.r3b.desc,Bättre köld- och fukttålighet vid läger utomhus.
+ways.ranger.boon.r4a.name,Skärmytslarens steg
+ways.ranger.boon.r4a.desc,Bättre undvikande och lägre skada från snuddslag.
+ways.ranger.boon.r4b.name,Vindläsare
+ways.ranger.boon.r4b.desc,Stadigare fotfäste mot oväder och bakhåll.
+ways.ranger.boon.r5a.name,Hjärtsökare
+ways.ranger.boon.r5a.desc,Högsta bågmästerskap och precision ur bakhåll.
+ways.ranger.boon.r5b.name,Stigens Herre
+ways.ranger.boon.r5b.desc,"Oöverträffad uthållighet, vaksamhet och herravälde över vildstigen."
+ways.corsair.name,Korsarens Väg
+ways.corsair.short,Korsar
+ways.corsair.desc,"Sabel- och pistoltempo, sjöben, kustkort och djärva kaparbrev längs varje kust."
+ways.corsair.rank.1,Däcksman
+ways.corsair.rank.2,Fribytare
+ways.corsair.rank.3,Kapare
+ways.corsair.rank.4,Tidvattenskapten
+ways.corsair.rank.5,Sjöherre
+ways.corsair.tenet.1,Möt storm och fiendens klinga rakt på; ge aldrig upp däcket.
+ways.corsair.tenet.2,Ära din svurna besättning och håll skeppet sjövärdigt.
+ways.corsair.tenet.3,Sök okända vatten och skatter bortom Bukten.
+ways.artificer.name,Konsthantverkarens Väg
+ways.artificer.short,Konsthantverkare
+ways.artificer.desc,"Fältbrynstenar, runhack, Dwemer-laddningar, bärgning och mästerligt underhåll."
+ways.artificer.rank.1,Klurare
+ways.artificer.rank.2,Mekaniker
+ways.artificer.rank.3,Runesmed
+ways.artificer.rank.4,Tonal lärd
+ways.artificer.rank.5,Storkonsthantverkare
+ways.artificer.tenet.1,"Håll klinga, rustning och redskap i troget skick."
+ways.artificer.tenet.2,Avslöja förlorade Dwemer-mekanismer och sällsynta reliker.
+ways.artificer.tenet.3,Slösa inget skrot; gör spillror till styrka.
+ways.vigilant.name,Väktarens Väg
+ways.vigilant.short,Väktare
+ways.vigilant.desc,"Silveroljor, strålande skydd, odjurskunskap och försvar av bosättningar mot Daedra och odöda."
+ways.vigilant.rank.1,Vaktman
+ways.vigilant.rank.2,Lyktbärare
+ways.vigilant.rank.3,Inkvisitor
+ways.vigilant.rank.4,Silverriddare
+ways.vigilant.rank.5,Storväktare
+ways.vigilant.tenet.1,Stå mellan stadsborna och anstormande horder.
+ways.vigilant.tenet.2,"Jaga rastlösa odöda, Daedra och rovlystna fasor."
+ways.vigilant.tenet.3,Skänk de fallna fridfull vila och värna dödlig lag.
+ways.ansei.name,Ansei-Vägen
+ways.ansei.short,Ansei
+ways.ansei.desc,"Den yokudanska Svärdssångar-disciplinen: andeklinga, stillvattensparering och flödande ökenfotarbete."
+ways.ansei.rank.1,Cirklens Invigde
+ways.ansei.rank.2,Klinglärjunge
+ways.ansei.rank.3,Ökenduellant
+ways.ansei.rank.4,Stålets Sångare
+ways.ansei.rank.5,Försterangs Ansei
+ways.ansei.tenet.1,"Möt värdiga rivaler med ärligt stål, aldrig feghet."
+ways.ansei.tenet.2,Skärp kropp och ande dagligen genom meditation och ställning.
+ways.ansei.tenet.3,Bär minnet av Yokuda med stilla värdighet genom alla länder.
+ways.synergy.wyrd_warden.name,Wyrdväktare
+ways.synergy.wyrd_warden.epithet,Wyrdväktare
+ways.synergy.wyrd_warden.desc,"Förenar Druidens örtkonst och Utbygdsjägarens spår: djupare djurband, rikare skörd och skarpt vildmarkssinne."
+ways.synergy.corsair_scout.name,Korsar-Spejare
+ways.synergy.corsair_scout.epithet,Korsar-Spejare
+ways.synergy.corsair_scout.desc,Förenar kustnavigering med vildmarksspårning för snabba skärmytslingar på land och strand.
+ways.synergy.sapper.name,Sappör
+ways.synergy.sapper.epithet,Fältsappör
+ways.synergy.sapper.desc,Para samman precisa fällor och specialpilar med runteknik och uthållighet under tung börda.
+ways.synergy.witch_hunter.name,Häxjägare
+ways.synergy.witch_hunter.epithet,Häxjägare
+ways.synergy.witch_hunter.desc,Kombinerar silverpilar och bytesjakt med obeveklig kunskap mot mörka fiender.
+ways.synergy.dawn_warden.name,Gryningsväktare
+ways.synergy.dawn_warden.epithet,Gryningsväktare
+ways.synergy.dawn_warden.desc,Helgar levande lundar och skyddar dödliga bosättningar med solbelyst uthållighet.
+ways.synergy.desert_strider.name,Ökenvandrare
+ways.synergy.desert_strider.epithet,Ökenvandrare
+ways.synergy.desert_strider.desc,Förenar yokudanskt fotarbete med outtröttlig spejning över sanddyner och karga gränsmarker.
+ways.synergy.dawn_singer.name,Gryningssångare
+ways.synergy.dawn_singer.epithet,Gryningssångare
+ways.synergy.dawn_singer.desc,Sammansmälter Svärdssångarens konst med Väktarens lysande vakt eller Korsarens djärva klinga.
+ways.synergy.resonance.name,Dubbelkallets Klang
+ways.synergy.resonance.epithet,Vandrare på Två Vägar
+ways.synergy.resonance.desc,"Vilka två aktiva Vägar som helst harmonierar, ger +5 % snabbare dåd och ett dubbelt epitet."

@@ -400,6 +400,7 @@ import { createApotheosisRoadShrinesHost } from './apotheosisRoadShrinesHost.js'
 import { createMiniDungeonsHost } from './miniDungeons/miniDungeonHost.js';
 import { createWodDebugRuntime } from './wodDebugHost.js';
 import { createFrontierHost } from './frontierHost.js';
+import { createWaysHost } from './ways/waysHost.js';
 import { tickRoadBlessingFatigue } from '../systems/apotheosis/apotheosisCore.js';
 import { createPortHost, PORT_TEXT, stairRefusal, stairFeetY } from './portHost.js';   // SHIPYARDS: every port town's shipyard and lighthouse, their people, their press and the lamp - and the stair's refusals
 import { createShipyardHost } from './shipyardHost.js';   // SHIPYARDS: the shipmaster's window's host half
@@ -2584,6 +2585,7 @@ export async function bootWorld(canvas, renderer, params, status) {
    *  state is first read. */
   let gatherHost = null;
   let frontierHost = null;
+  let waysHost = null;
   /** PROF2b (bible/06-Systems/Professions-Arc.md 38): THE DAY'S MOTHERLODES on this device (net/motherlodeBook.js) -
    *  today's three as the service said them, warned of in the chat ten minutes ahead (a Motherlode Sense's thirty), the
    *  relay's Watch receipts kept for a strike, and a change of standing handed to the gathering host to stand its pixel
@@ -7861,6 +7863,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       console.error('[apotheosis] ticker advance error on divine rebirth:', e);
     }
     direnniSiege?.onModeOrWorldChange?.();
+    waysHost?.onSceneReset?.();
     if (exteriorFoes?.foes) {
       for (const f of [...exteriorFoes.foes]) {
         if (f && !f.dead && !f._gone && !f.companion && !f.allied && !f.questBehaviour && !f.isQuestFoe && !f.entity?.apotheosisAvatar && f.entity?.team !== 'PlayerAlly' && f.entity?.mobileTeam !== 'PlayerAlly') {
@@ -13681,6 +13684,19 @@ export async function bootWorld(canvas, renderer, params, status) {
       },
     },
   });
+  waysHost = createWaysHost({
+    playerEntity: () => playerEntity,
+    playerPos: () => (walkMode && playerSpawned ? player.pos : cam.pos),
+    isNight: () => bandNight(bandNowMs()),
+    bandOk: (x, z) => bandOk(x, z),
+    bandNowMs: () => bandNowMs(),
+    travelViewBands: () => travelViewBands(),
+    tvScenePos: (b, x, z, lift = 2) => tvSceneKept(b, x, z, lift),
+    alertedCampKeys: () => wildCampKeys(),
+    say: (msg) => townTalk?.say?.(msg),
+    surfacePlayer: () => surfacePlayer(),
+    isOnline: () => Boolean(online),
+  });
   frontierHost = createFrontierHost({
     built: () => built,
     pixelTranslation: (px, py, out) => state.pixelTranslation(px, py, out),
@@ -15783,6 +15799,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     return !!cancelRequestFor(asking, me, _cancelSeen);
   };
   const outdoorRestDeps = createRestDeps(playerEntity, {
+    openWays: () => openPauseFlow((w) => townTalk.showOverlay(w), { at: 'ways', ...pauseDoorHooks() }),
     onClosedUnrested: () => cancelPartyRestStart(),   // PARTY-REST29: the window closed with no rest chosen - the leader may vote again at once (restDoor.js)
     partyRest: () => partyRestHere(),   // OVH4: a party's rest opens the party card on either skin (restDoor.js)
     // ROAD-B B5: `uiManager.TopWindow` for TickRest's two top-window
@@ -16929,6 +16946,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     _teleporting = true;
     try {
       direnniSiege?.onModeOrWorldChange?.();
+      waysHost?.onSceneReset?.();
       modes?.forceExitToExterior();
       // AUDIT 64 F19: TeleportAway names the reposition EXPLICITLY -
       // `TeleportToCoordinates((int)destinationPos.X, (int)destinationPos.Y,
@@ -18274,6 +18292,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     championAshore.clear();
     undeadAshore.clear();
     direnniSiege?.onModeOrWorldChange?.();
+    waysHost?.onSceneReset?.();
     // AUDIT-MACL F2: THE LATCH GOES UP BEFORE THE FIRST AWAIT, and MAC-L4
     // is why it has to be said out loud. This guard and the latch below
     // it used to be separated by straight-line code alone - one
@@ -32854,6 +32873,7 @@ export async function bootWorld(canvas, renderer, params, status) {
   }
   function handleMantellaUsurpWorldTransition() {
     direnniSiege?.onModeOrWorldChange?.();
+    waysHost?.onSceneReset?.();
     try {
       const quests = [...(questBridge?.machine?.quests?.values?.() ?? [])];
       for (const q of quests) {
@@ -32890,6 +32910,7 @@ export async function bootWorld(canvas, renderer, params, status) {
 
   function handleMantellaVanillaWorldTransition() {
     direnniSiege?.onModeOrWorldChange?.();
+    waysHost?.onSceneReset?.();
     const msg = t('apotheosis.mantella.vanillaSay', 'Mantella released to the Totem bearer (vanilla ending path).');
     townTalk.say(msg);
     const px = playerTravelPixel();
@@ -35508,6 +35529,7 @@ const _grassEyeScratch = new Float32Array(3);
       const p = bandPlace(b, bms);
       const distM = Math.hypot(p.x - here.x, p.z - here.z) / NATIVE_PER_M;
       if (distM > 520) continue;   // past the fade's far edge and then some: nothing to draw, nothing to hold
+      if (waysHost && !waysHost.isBandRevealed(distM, chasing)) continue;
       let h = _bandFeetHold.get(b.id);
       if (!h) { h = {}; _bandFeetHold.set(b.id, h); }
       keep.add(b.id);
@@ -36194,7 +36216,7 @@ const _grassEyeScratch = new Float32Array(3);
     },
     onWaypointGo: (id) => travelViewWaypointWalk(id),   // WAYPOINTS: a followed row's Go
     followDist: () => travelViewFollowDist(),   // WAYPOINTS: the followed rows' distances
-    marks: () => staffView.marks(travelViewMarks()),   // STAFF-VIEW1: for staff every player's mark, named truly and flagged, takes a click
+    marks: () => staffView.marks(waysHost ? waysHost.filterOverworldMarks(travelViewMarks()) : travelViewMarks()),   // STAFF-VIEW1 + WAYS-W1 Tracks & Fog
     route: travelViewRoute,
     sky: () => owForecast.line(performance.now()),   // OW-FORECAST: the weather ahead - the way's while a journey runs, else here
     trip: () => (tvWalking ? TRAVEL_VIEW_TEXT.travelling(tvWalking, tvHeld) : tvTripLive() ? tvTrip.line : ''),   // TV-WASD: the keys' travel says its speed - AUDIT OW5 G3: first, as it runs only with no journey driving (a stopped route kept for the Resume read "To X, by the road" over it)
@@ -37841,6 +37863,7 @@ const _grassEyeScratch = new Float32Array(3);
       _livingHideoutsHost?.offsetAll(r.offset);   // AUDIT LW-II-2 H2: a band's hideout stood - its tents and its fire stood 819.2 behind every crossing
       camps.offsetAll(r.offset);   // SURV3: and the camps
       _livingSceneHost?.offsetAll(r.offset);   // LIVING-TAMRIEL: shift active 3D camp/checkpoint/skirmish meshes, flats, and lights with floating origin
+      waysHost?.offsetAll?.(r.offset);
       offsetCorpses(r.offset);
       hcc.offsetAll(r.offset);   // HCC: FloatingOrigin.OnPositionUpdate - every scene point the runtime holds, the peers' teams, the parked wagon's collider
       if (csaRuntime) csaCall(() => csaRuntime.OnPositionUpdate(r.offset)); else csa.offsetAll(r.offset);
@@ -38355,6 +38378,7 @@ const _grassEyeScratch = new Float32Array(3);
     meterFor(renderer.gl)?.markCpu('scene');   // PERF-SIM1: the spawners, the city gates, the sky and fog, the pools, the lights chosen, the boats
     tickWodSpawners();   // WOD3: LocationEnemySpawner.Update, every exterior frame
     if (frontierHost && !_wodInside) frontierHost.tick(walkMode && playerSpawned ? player.pos : cam.pos, _wodInside);
+    waysHost?.tick?.(dt, { paused: held });
     meterFor(renderer.gl)?.markCpu('gates');   // PERF-SIM2: the old 'scene' in parts (Dudey's second readout: scene 6-10 ms in the town at night) - the city gates, the interior lane's sync
     tickCityGates(minute);   // AUDIT 64 F14: DaggerfallCityGate.Update, every frame as DFU's is - and on the first frame after a pixel builds, which is what closes a gate streamed in at 20:00
     iilSyncLane(renderer, false);   // IIL2: outdoors the mod's shadow lane comes off - the streets are the classic set's, day or night
@@ -38937,6 +38961,7 @@ const _grassEyeScratch = new Float32Array(3);
     renderer.drawFoeTelegraphs?.(techniqueMarksNow());   // TECH1: and the player's own marks, after the foes' (bible/05-Combat/Weapon-Techniques.md)
     if (direnniSiege?.active) renderer.drawFoeTelegraphs?.(direnniSiege.getTelegraphDrawables());
     bloodMarks.draw(camRight, UP_Y);   // BLOOD1a: the marks go down BEFORE the billboards, so a body standing in its own blood is over it and not under it. ABOVE setFlatWind for the reason its own neighbour gives: WIND3 pins the wind and the draw as ADJACENT.
+    waysHost?.drawDecals?.();
     trees.frame(_pixelOrder, cam.pos, cullOn ? _planes : null);   // LPT1 / BANTHA1: the near 3D trees, both doors', for the flats' call below (AFTER the gibs' call above, which would spend them)
     renderer.setFlatWind(floraSwayOn() && wd.on ? [wd.windV[0], wd.windV[1], windClock, wd.gust] : null, floraSwayOn() && wd.on ? windfallLaw : null);   // WIND3: the flats lean with the one wind; the flora batches carry their share (sway); WINDFALL1: by the mod's law while it is on
     renderer.drawBillboards(allBatches, camRight, bbUp);

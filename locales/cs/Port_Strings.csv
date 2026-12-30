@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Bouře se od pobřeží ženou rychle. Nejlépe najdi 
 merchant.wayfaring.rumor4,Obchod mezi velkými městy jen kvete — jemná ocel a alchymistické byliny vynášejí pěkný peníz.
 merchant.wayfaring.noCoin,Kupec nemá dost mincí na všechno to zboží.
 frontier.door.barredTag,Zataraseno
+settings.sec.ways,Cesty Tamrielu
+menu.dep.needWays,Vyžaduje Cesty Tamrielu
+menu.dep.needWayRanger,Vyžaduje Cestu hraničáře
+menu.dep.needWayDruid,Vyžaduje Cestu druida
+features.dffWays.title,Cesty Tamrielu
+features.dffWays.note,"Zapíná živá povolání ve všech 71 regionech Tamrielu: objevujte, přísahejte a ovládněte Cesty skutky a synergiemi v Pauza > Růst > Cesty. Lze bezpečně přepnout kdykoli."
+features.dffWaysOathLimit.title,Limit aktivních Cest
+features.dffWaysOathLimit.note,"Zvolte kolik Cest může být aktivních současně: Bez limitu (všechny), Dvojí přísaha (2) nebo Jedna přísaha (1). Snížení uspí přebytečné Cesty beze ztráty postupu."
+features.dffWaysOathLimit.unbound,Bez limitu
+features.dffWaysOathLimit.dual,Dvojí přísaha (2)
+features.dffWaysOathLimit.single,Jedna přísaha (1)
+features.dffWaysDiscovery.title,Objevování Cest
+features.dffWaysDiscovery.note,"Přirozené odhaluje Cesty skutky, znameními ve světě a spisy. Otevřené zpřístupní všechny zapnuté Cesty v Pauza > Růst > Cesty od 1. úrovně."
+features.dffWaysDiscovery.organic,Přirozené
+features.dffWaysDiscovery.open,Otevřené
+features.dffWaysTenets.title,Zásady a Harmonie
+features.dffWaysTenets.note,"Sleduje soulad se zásadami přijatých Cest: V souladu přidává bonusové skutky, Nesoulad tlumí obřady do nápravy. Vyp. ruší posuny Harmonie."
+features.dffWaysTenets.gentle,Mírný
+features.dffWaysTenets.strict,Přísný
+features.dffWaysOverworldTracking.title,Mapa světa: stopy a mlha
+features.dffWaysOverworldTracking.note,"Nahrazuje vševědoucí ikony vzdálených nepřátel čerstvými stopami, dýmem z ohnišť a poctivým dohledem. Pohlcující skryje i stopy; Klasické ikony vrátí všechny značky."
+features.dffWaysOverworldTracking.tracks,Stopy a mlha
+features.dffWaysOverworldTracking.immersive,Pohlcující
+features.dffWaysOverworldTracking.classic,Klasické ikony
+features.dffWays3dTracks.title,3D stopy ve světě
+features.dffWays3dTracks.note,"Vykresluje zvířecí stopy, šlápoty, krvavé stopy a záseky na terén a podlahy kobek. Jemné snižují hustotu; Vyp. skryje 3D stopy."
+features.dffWays3dTracks.on,Zap.
+features.dffWays3dTracks.subtle,Jemné
+features.dffWayRanger.title,Cesta hraničáře
+features.dffWayRanger.note,"Zapíná povolání hraničáře: speciální šípy, značení kořisti, zálesáctví, vyhýbání se léčkám a lovecké dary."
+features.dffWayRangerBow.title,Kadence luku hraničáře
+features.dffWayRangerBow.note,"Přidává zlaté okno nátahu luku s vyšší přesností, rychlejšími šípy a taktickými výstřely. Jemná zmírňuje bonusy; Vyp. používá běžné načasování."
+features.dffWayRangerBow.full,Plná
+features.dffWayRangerBow.subtle,Jemná
+features.dffWayRangerTraps.title,Pasti a oka hraničáře
+features.dffWayRangerTraps.note,"Umožňuje výrobu a kladení opakovaně použitelných medvědích pastí, trnových ježků, smolných nádob, návnad a mrazivo-spórových ok."
+features.dffWayDruid.title,Cesta druida
+features.dffWayDruid.note,"Zapíná povolání druida: divoké podoby z 3. osoby, bylinné obklady, zvířecí společníky a stráž hájů po celém Tamrielu."
+features.dffWayDruidShapeshift.title,Divoké podoby druida
+features.dffWayDruidShapeshift.note,"Umožňuje proměnu v Lesního vlka, Velkého medvěda, Obřího netopýra a Trnového spriggany v pohledu třetí osoby s plnými animacemi tvorů."
+features.dffWayDruidWildbond.title,Zvířecí společníci Divokého pouta
+features.dffWayDruidWildbond.note,"Umožňuje spřátelení s věrnými divokými šelmami, které cestují s vámi, hlídají tábor a nosí lehké brašny."
+features.dffWayDruidHerbalism.title,Bylinkářství druida
+features.dffWayDruidHerbalism.note,"Zapíná botanický zrak, šetrný sběr a polní výrobu živých obkladů, návnad, nálevů krbu a semen háje."
+features.dffWayDruidNatureEvents.title,Události ochrany přírody
+features.dffWayDruidNatureEvents.note,"Přidává zkažené háje k očištění, pytlácké tábory, prokleté alfy a spory o posvátné lesy ve všech 71 regionech."
+growth.rail.ways,Cesty
+growth.rail.waysSub,Povolání Tamrielu
+ways.ui.title,Cesty Tamrielu
+ways.ui.masterOff,"Cesty Tamrielu jsou nyní vypnuté. Váš postup zůstává bezpečně uložen, dokud je znovu nezapnete v Nastavení › DFF › Cesty Tamrielu."
+ways.ui.oathSummaryUnbound,Aktivní přísahy: {count} (Bez limitu)
+ways.ui.oathSummaryLimited,Aktivní přísahy: {count} / {max}
+ways.ui.noActiveOaths,Zatím žádné přísahy
+ways.ui.activeSynergy,Aktivní synergie
+ways.ui.synergyNone,Žádná
+ways.ui.synergyNeedTwo,Přijměte 2 aktivní Cesty
+ways.ui.sheetEpithet,Přízvisko postavy
+ways.ui.epithetNone,Žádné
+ways.ui.statusActive,Aktivní · St. {roman}
+ways.ui.statusDormantLimit,Spící (limit) · St. {roman}
+ways.ui.statusDormant,Spící · St. {roman}
+ways.ui.statusDiscovered,Objevená
+ways.ui.statusRumor,Zvěst
+ways.ui.statusDisabled,Vypnutá
+ways.ui.comingSoon,V příštích kronikách
+ways.ui.comingSoonDesc,"Zvěsti o tomto povolání už putují po cestách Tamrielu, avšak jeho obřady, nástroje a zkoušky se teprve rozvinou."
+ways.ui.btnSwear,Složit přísahu
+ways.ui.btnReaffirm,Obnovit přísahu
+ways.ui.btnMakePrimary,Určit za hlavní
+ways.ui.btnRelease,Obřad zproštění
+ways.ui.oathBlocked,Tuto přísahu nyní nelze složit.
+ways.ui.releaseAsk,Zprostit se přísahy k {way}?
+ways.ui.releaseNote,"Váš stupeň, skutky i dary zůstanou bezpečně uloženy a můžete je kdykoli obnovit."
+ways.ui.rumorHint,"Odhalte toto povolání polními skutky, znameními ve světě nebo spisy nalezenými v Tamrielu."
+ways.ui.disabledHint,Tato Cesta je vypnuta v Nastavení › DFF › Cesty Tamrielu.
+ways.ui.rankLadder,Stupně I – V
+ways.ui.rankGateInit,Úr. {lv}
+ways.ui.rankGate,{deeds} skutků · Úr. {lv} / Dovednost {sk}
+ways.ui.deedsTitle,Skutky a postup
+ways.ui.maxRankReached,Mistrovství stupně V ({deeds} skutků)
+ways.ui.deedProgress,{deeds} / {next} skutků ({pct}%)
+ways.ui.bucketCraft,Řemeslo a cvik
+ways.ui.dailyCraft,Dnes: {day} / {cap}
+ways.ui.bucketField,Polní skutky
+ways.ui.bucketFieldNote,Důstojní nepřátelé a činy v poli
+ways.ui.bucketMilestone,Světové milníky
+ways.ui.bucketMilestoneNote,"Bez limitu · Háje, zakázky, ohniska"
+ways.ui.tenetsTitle,Zásady a Harmonie
+ways.ui.harmonyAttuned,V souladu
+ways.ui.harmonyBalanced,Vyvážené
+ways.ui.harmonyDiscordant,Nesoulad
+ways.ui.boonsTitle,Dary podle stupně
+ways.rest.reflect,Rozjímat o svých Cestách
+ways.hud.meta,Cesta Tamrielu
+ways.hud.quarry,Označená kořist
+ways.hud.traps,Nastražené pasti
+ways.overworld.hintTitle,Stopy a mlha
+ways.overworld.hintBody,Vzdálené nepřátelské tlupy se už neukazují zdálky. Sledujte čerstvé stopy a dým z táborů v divočině nebo vraťte Klasické ikony v Nastavení › DFF › Cesty Tamrielu.
+ways.overworld.hintDismiss,Rozumím
+ways.overworld.trackLabel,Čerstvé stopy
+ways.overworld.dangerTrackLabel,Čerstvé stopy poblíž
+ways.overworld.smokeLabel,Dým dalekého ohniště
+ways.log.discovered,Odhalili jste {way}. Otevřete Pauza › Růst › Cesty a prostudujte její zásady.
+ways.log.sworn,Složili jste přísahu pro {way}.
+ways.log.released,Vykonali jste Obřad zproštění pro {way}. Postup zůstává spící.
+ways.log.rankUp,Vaše skutky vás povýšily na stupeň {rank} v {way}.
+ways.log.limitDormant,Limit přísah snížen: {way} nyní spí se zachovaným postupem.
+ways.log.limitRestored,Limit přísah zvýšen: {way} se znovu probudila.
+ways.primer.druid.title,Šepoty Wyrd
+ways.primer.ranger.title,Almanach stopaře
+ways.primer.corsair.title,Dopisy Iliackého přílivu
+ways.primer.artificer.title,Kniha řemeslného mistra
+ways.primer.vigilant.title,Kroniky Stříbrné stráže
+ways.primer.ansei.title,Výňatky z Knihy kruhů
+ways.ui.oathLimitReached,Limit aktivních přísah je naplněn. Zprostěte se jedné aktivní Cesty nebo zvyšte limit v Nastavení.
+ways.druid.name,Cesta druida
+ways.druid.short,Druid
+ways.druid.desc,"Proměny v divoké podoby, bylinkářství, spřátelené šelmy a stráž živých hájů Tamrielu."
+ways.druid.rank.1,Výhonek
+ways.druid.rank.2,Poutník hájů
+ways.druid.rank.3,Strážce Wyrd
+ways.druid.rank.4,Ochránce jádrového dřeva
+ways.druid.rank.5,Arcidruid
+ways.druid.tenet.1,Očišťuj zkažené háje a naslouchej volání divočiny.
+ways.druid.tenet.2,Lov s účelem; nikdy nebij šelmy ze zbytečné krutosti.
+ways.druid.tenet.3,"Kráčej lehce deštěm, mrazem i žárem, aniž bys narušil koloběh."
+ways.druid.boon.r1a.name,Krok smečky
+ways.druid.boon.r1a.desc,Menší výdej výdrže a svižný pohyb v divočině.
+ways.druid.boon.r1b.name,Šetrná sklizeň
+ways.druid.boon.r1b.desc,Silnější polní bylinkářství a odolnost vůči nepohodě.
+ways.druid.boon.r2a.name,Železná kůra
+ways.druid.boon.r2a.desc,Vyšší přirozená odolnost proti fyzickým ranám.
+ways.druid.boon.r2b.name,Hlas doupěte
+ways.druid.boon.r2b.desc,Hlubší pouto s ochočenými šelmami a klid v divočině.
+ways.druid.boon.r3a.name,Měsíční tesák
+ways.druid.boon.r3a.desc,Ostřejší dravčí údery pod noční oblohou.
+ways.druid.boon.r3b.name,Míza obnovy
+ways.druid.boon.r3b.desc,Účinnější léčivé byliny a plynulejší obnova sil.
+ways.druid.boon.r4a.name,Trnový strážce
+ways.druid.boon.r4a.desc,Posílená odolnost vůči magii a přírodní záštita.
+ways.druid.boon.r4b.name,Zrak nočního křídla
+ways.druid.boon.r4b.desc,Bystřejší smysly ve tmě a měkčí dopady z výšky.
+ways.druid.boon.r5a.name,Prvotní vrchol
+ways.druid.boon.r5a.desc,Vrcholná dravost v divoké podobě v mezích smrtelného stropu.
+ways.druid.boon.r5b.name,Stařešina Wyrd
+ways.druid.boon.r5b.desc,"Široký soulad s přírodou, odolnost vůči mrazu, žáru i jedu."
+ways.ranger.name,Cesta hraničáře
+ways.ranger.short,Hraničář
+ways.ranger.desc,"Mistrovství zvláštních šípů, kadence luku, polních pastí, stopování kořisti a zálesáctví."
+ways.ranger.rank.1,Předsunutý zvěd
+ways.ranger.rank.2,Stopař
+ways.ranger.rank.3,Slídič
+ways.ranger.rank.4,Strážce divočiny
+ways.ranger.rank.5,Mistr lovu
+ways.ranger.tenet.1,"Čti krajinu dřív, než tasíš ocel; poznej svou kořist."
+ways.ranger.tenet.2,"Udržuj toulec, oko i tábor připravené pro každou provincii."
+ways.ranger.tenet.3,Pomáhej pocestným v nouzi na cestách Tamrielu.
+ways.ranger.boon.r1a.name,Dalekozrakost
+ways.ranger.boon.r1a.desc,Delší dohled na mapě světa a pevnější míření lukem.
+ways.ranger.boon.r1b.name,Měkký došlap
+ways.ranger.boon.r1b.desc,Tišší kroky a menší únava při dlouhých pochodech.
+ways.ranger.boon.r2a.name,Řemeslo šípaře
+ways.ranger.boon.r2a.desc,Smrtelnější kadence luku a čistší uvolnění tětivy.
+ways.ranger.boon.r2b.name,Ruce lovce pastí
+ways.ranger.boon.r2b.desc,Rychlejší kladení pastí a odolnější polní oka.
+ways.ranger.boon.r3a.name,Lovcovo soustředění
+ways.ranger.boon.r3a.desc,Zvýšená přesnost proti označené kořisti.
+ways.ranger.boon.r3b.name,Tábornictví
+ways.ranger.boon.r3b.desc,Silnější odolnost vůči chladu a vlhku při noclehu venku.
+ways.ranger.boon.r4a.name,Krok harcovníka
+ways.ranger.boon.r4a.desc,Lepší uhýbání a nižší poškození od šikmých zásahů.
+ways.ranger.boon.r4b.name,Čtenář větrů
+ways.ranger.boon.r4b.desc,Pevnější postoj proti nepohodě a léčkám.
+ways.ranger.boon.r5a.name,Hledač srdcí
+ways.ranger.boon.r5a.desc,Vrcholné mistrovství luku a přesnosti ze zálohy.
+ways.ranger.boon.r5b.name,Pán stezky
+ways.ranger.boon.r5b.desc,"Bezkonkurenční vytrvalost, bdělost a vláda nad divokou stezkou."
+ways.corsair.name,Cesta korzára
+ways.corsair.short,Korzár
+ways.corsair.desc,"Tempo šavle a pistole, mořská rovnováha, pobřežní mapy a odvážné kaperské listy."
+ways.corsair.rank.1,Plavčík
+ways.corsair.rank.2,Flibustýr
+ways.corsair.rank.3,Kaper
+ways.corsair.rank.4,Kapitán přílivu
+ways.corsair.rank.5,Pán moří
+ways.corsair.tenet.1,Čel bouři i soupeřově čepeli zpříma; nikdy nevykliď palubu.
+ways.corsair.tenet.2,Cti věrnou posádku a udržuj loď schopnou plavby.
+ways.corsair.tenet.3,Vyhledávej nezmapované vody a poklady za hranicemi Zálivu.
+ways.artificer.name,Cesta řemeslného mistra
+ways.artificer.short,Mistr
+ways.artificer.desc,"Polní brousky, runové zářezy, dwemerské nálože, rozebírání výbavy a mistrovská údržba."
+ways.artificer.rank.1,Dráteník
+ways.artificer.rank.2,Strojník
+ways.artificer.rank.3,Runový kovář
+ways.artificer.rank.4,Tonální učenec
+ways.artificer.rank.5,Velmistr řemesla
+ways.artificer.tenet.1,"Udržuj čepel, zbroj i nástroje ve spolehlivém stavu."
+ways.artificer.tenet.2,Odhaluj ztracené dwemerské mechanismy a vzácné relikvie.
+ways.artificer.tenet.3,Neplýtvej kořistí; proměňuj šrot v sílu.
+ways.vigilant.name,Cesta strážce
+ways.vigilant.short,Strážce
+ways.vigilant.desc,"Stříbrné oleje, zářivé záštity, znalost netvorů a obrana osad proti daedrám a nemrtvým."
+ways.vigilant.rank.1,Hlídač
+ways.vigilant.rank.2,Světlonoš
+ways.vigilant.rank.3,Inkvizitor
+ways.vigilant.rank.4,Stříbrný rytíř
+ways.vigilant.rank.5,Velký strážce
+ways.vigilant.tenet.1,Stůj mezi měšťany a útočícími hordami.
+ways.vigilant.tenet.2,"Lov neklidné nemrtvé, daedry a dravé hrůzy."
+ways.vigilant.tenet.3,Dopřej padlým klidný odpočinek a háj smrtelný zákon.
+ways.ansei.name,Cesta Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"Yokudanská disciplína Pěvců meče: duchovní čepel, kryt tiché vody a plynulý pouštní krok."
+ways.ansei.rank.1,Zasvěcenec Kruhu
+ways.ansei.rank.2,Žák čepele
+ways.ansei.rank.3,Pouštní šermíř
+ways.ansei.rank.4,Pěvec oceli
+ways.ansei.rank.5,Ansei prvního řádu
+ways.ansei.tenet.1,"Čel důstojným soupeřům poctivou ocelí, nikdy zbabělostí."
+ways.ansei.tenet.2,Denně bruste tělo i ducha meditací a postojem.
+ways.ansei.tenet.3,Nes památku Yokudy s tichou důstojností napříč všemi zeměmi.
+ways.synergy.wyrd_warden.name,Strážce Wyrd
+ways.synergy.wyrd_warden.epithet,Strážce Wyrd
+ways.synergy.wyrd_warden.desc,Spojuje druidské bylinkářství s hraničářským stopováním: hlubší pouto se zvěří a bohatší sklizeň.
+ways.synergy.corsair_scout.name,Korzár-Zvěd
+ways.synergy.corsair_scout.epithet,Korzár-Zvěd
+ways.synergy.corsair_scout.desc,Snoubí pobřežní plavbu se stopováním pro rychlé potyčky na souši i u břehu.
+ways.synergy.sapper.name,Ženista
+ways.synergy.sapper.epithet,Polní ženista
+ways.synergy.sapper.desc,Spojuje přesné pasti a zvláštní šípy s runovým inženýrstvím a výdrží pod zátěží.
+ways.synergy.witch_hunter.name,Lovec čarodějnic
+ways.synergy.witch_hunter.epithet,Lovec čarodějnic
+ways.synergy.witch_hunter.desc,Kombinuje stříbrné šípy a lov kořisti s neúprosnou znalostí temných nepřátel.
+ways.synergy.dawn_warden.name,Strážce Úsvitu
+ways.synergy.dawn_warden.epithet,Strážce Úsvitu
+ways.synergy.dawn_warden.desc,Posvěcuje živé háje a chrání smrtelné osady sluneční odolností.
+ways.synergy.desert_strider.name,Pouštní chodec
+ways.synergy.desert_strider.epithet,Pouštní chodec
+ways.synergy.desert_strider.desc,Spojuje yokudanský krok s neúnavným průzkumem napříč dunami a drsnými pomezími.
+ways.synergy.dawn_singer.name,Pěvec Úsvitu
+ways.synergy.dawn_singer.epithet,Pěvec Úsvitu
+ways.synergy.dawn_singer.desc,Slévá umění Pěvce meče se zářivou stráží Strážce nebo smělou čepelí Korzára.
+ways.synergy.resonance.name,Souzvuk povolání
+ways.synergy.resonance.epithet,Poutník Dvou Cest
+ways.synergy.resonance.desc,"Jakékoli dvě aktivní Cesty ladí v souzvuku, dávají +5 % rychlejší postup skutků a dvojí přízvisko."

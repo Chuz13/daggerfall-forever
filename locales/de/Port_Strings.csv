@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Stürme ziehen rasch von der Küste herauf. Sucht am b
 merchant.wayfaring.rumor4,Zwischen den großen Städten blüht der Handel — feiner Stahl und alchemistische Kräuter bringen gute Münze.
 merchant.wayfaring.noCoin,Der Händler hat nicht genug Münzen für all diese Waren.
 frontier.door.barredTag,Verriegelt
+settings.sec.ways,Pfade Tamriels
+menu.dep.needWays,Erfordert Pfade Tamriels
+menu.dep.needWayRanger,Erfordert Pfad des Waldläufers
+menu.dep.needWayDruid,Erfordert Pfad des Druiden
+features.dffWays.title,Pfade Tamriels
+features.dffWays.note,"Aktiviert lebendige Berufungen in allen 71 Regionen Tamriels: Entdecke, schwöre und meistere Pfade durch Taten und Synergien unter Pause > Wachstum > Pfade. Jederzeit sicher umschaltbar."
+features.dffWaysOathLimit.title,Limit aktiver Pfade
+features.dffWaysOathLimit.note,"Wähle, wie viele Pfade gleichzeitig aktiv sein dürfen: Ungebunden (alle), Doppeleid (2) oder Einzeleid (1). Beim Senken ruhen überzählige Pfade ohne Fortschrittsverlust."
+features.dffWaysOathLimit.unbound,Ungebunden
+features.dffWaysOathLimit.dual,Doppeleid (2)
+features.dffWaysOathLimit.single,Einzeleid (1)
+features.dffWaysDiscovery.title,Pfad-Entdeckung
+features.dffWaysDiscovery.note,"Organisch deckt Pfade durch Taten, Weltzeichen und Lehrschriften auf. Offen schaltet alle aktivierten Pfade ab Stufe 1 in Pause > Wachstum > Pfade frei."
+features.dffWaysDiscovery.organic,Organisch
+features.dffWaysDiscovery.open,Offen
+features.dffWaysTenets.title,Gebote & Einklang
+features.dffWaysTenets.note,"Verfolgt den Einklang mit den Geboten deiner Pfade: Im Einklang gewährt Bonus-Taten, Missklang dämpft Riten bis zur Wiedergutmachung. Aus deaktiviert Verschiebungen."
+features.dffWaysTenets.gentle,Sanft
+features.dffWaysTenets.strict,Streng
+features.dffWaysOverworldTracking.title,Oberwelt: Spuren & Nebel
+features.dffWaysOverworldTracking.note,"Ersetzt ferne Feindsymbole in der Oberwelt durch frische Spuren, Lagerfeuerrauch und ehrliche Sichtweite. Immersiv verbirgt auch Spuren; Klassische Symbole stellt alle Symbole wieder her."
+features.dffWaysOverworldTracking.tracks,Spuren & Nebel
+features.dffWaysOverworldTracking.immersive,Immersiv
+features.dffWaysOverworldTracking.classic,Klassische Symbole
+features.dffWays3dTracks.title,3D-Weltspuren
+features.dffWays3dTracks.note,"Zeigt Tierspuren, Stiefelabdrücke, Blutspuren und Wegzeichen auf Gelände und Verliesböden. Dezent verringert die Dichte; Aus verbirgt 3D-Spuren."
+features.dffWays3dTracks.on,Ein
+features.dffWays3dTracks.subtle,Dezent
+features.dffWayRanger.title,Pfad des Waldläufers
+features.dffWayRanger.note,"Aktiviert die Waldläufer-Berufung: Spezialpfeile, Beutemarkierung, Wildniskunde, Hinterhalt-Umgehung und Jägergaben."
+features.dffWayRangerBow.title,Bogenkadenz des Waldläufers
+features.dffWayRangerBow.note,"Fügt ein goldenes Spannfenster für Bögen mit höherer Präzision, schnelleren Pfeilen und taktischen Schüssen hinzu. Dezent mildert Boni; Aus nutzt klassisches Timing."
+features.dffWayRangerBow.full,Voll
+features.dffWayRangerBow.subtle,Dezent
+features.dffWayRangerTraps.title,Fallen & Schlingen des Waldläufers
+features.dffWayRangerTraps.note,"Ermöglicht das Herstellen und Auslegen von Bärenfallen, Dornen-Krähenfüßen, Pechfeuertöpfen, Lockmitteln und Frostsporen-Schlingen."
+features.dffWayDruid.title,Pfad des Druiden
+features.dffWayDruid.note,"Aktiviert die Druiden-Berufung: Tiergestalten in der Verfolgerperspektive, Wildkraut-Umschläge, Tiergefährten und Hainpflege in ganz Tamriel."
+features.dffWayDruidShapeshift.title,Tiergestalten des Druiden
+features.dffWayDruidShapeshift.note,"Ermöglicht die Verwandlung in Waldwolf, Großbär, Riesenfledermaus und Dornenspriggan in der Verfolgerperspektive mit vollen Kreaturenanimationen."
+features.dffWayDruidWildbond.title,Wildbund-Tiergefährten
+features.dffWayDruidWildbond.note,"Ermöglicht die Bindung treuer Wildtiere, die neben dir reisen, dein Lager bewachen und leichte Satteltaschen tragen."
+features.dffWayDruidHerbalism.title,Wildkräuterkunde des Druiden
+features.dffWayDruidHerbalism.note,"Aktiviert Pflanzensinn, behutsames Sammeln und Feldherstellung von Lebensumschlägen, Wildherz-Lockmitteln, Herdaufgüssen und Hainsamen."
+features.dffWayDruidNatureEvents.title,Naturverteidigungs-Ereignisse
+features.dffWayDruidNatureEvents.note,"Fügt verderbte Haine, Wildererlager, verfluchte Alphabestien und Konflikte um heilige Wälder in allen 71 Regionen hinzu."
+growth.rail.ways,Pfade
+growth.rail.waysSub,Berufungen Tamriels
+ways.ui.title,Pfade Tamriels
+ways.ui.masterOff,"Pfade Tamriels ist derzeit ausgeschaltet. Dein geschworener Fortschritt ruht sicher, bis du ihn unter Einstellungen › DFF › Pfade Tamriels wieder aktivierst."
+ways.ui.oathSummaryUnbound,Aktive Eide: {count} (Ungebunden)
+ways.ui.oathSummaryLimited,Aktive Eide: {count} / {max}
+ways.ui.noActiveOaths,Noch keine Eide geschworen
+ways.ui.activeSynergy,Aktive Synergie
+ways.ui.synergyNone,Keine
+ways.ui.synergyNeedTwo,Schwöre 2 aktive Pfade
+ways.ui.sheetEpithet,Beiname
+ways.ui.epithetNone,Keiner
+ways.ui.statusActive,Aktiv · R-{roman}
+ways.ui.statusDormantLimit,Ruhend (Limit) · R-{roman}
+ways.ui.statusDormant,Ruhend · R-{roman}
+ways.ui.statusDiscovered,Entdeckt
+ways.ui.statusRumor,Gerücht
+ways.ui.statusDisabled,Deaktiviert
+ways.ui.comingSoon,In künftigen Chroniken
+ways.ui.comingSoonDesc,"Gerüchte über diese Berufung ziehen über Tamriels Straßen, doch ihre Riten, Werkzeuge und Prüfungen entfalten sich erst noch."
+ways.ui.btnSwear,Eid schwören
+ways.ui.btnReaffirm,Eid erneuern
+ways.ui.btnMakePrimary,Als Hauptpfad setzen
+ways.ui.btnRelease,Ritus der Lösung
+ways.ui.oathBlocked,Dieser Eid kann derzeit nicht geschworen werden.
+ways.ui.releaseAsk,Deinen Eid auf {way} lösen?
+ways.ui.releaseNote,"Dein Rang, deine Taten und Gaben ruhen sicher und können später erneuert werden."
+ways.ui.rumorHint,"Entdecke diese Berufung durch Feldtaten, Weltzeichen oder Lehrschriften in ganz Tamriel."
+ways.ui.disabledHint,Dieser Pfad ist unter Einstellungen › DFF › Pfade Tamriels deaktiviert.
+ways.ui.rankLadder,Ränge I – V
+ways.ui.rankGateInit,St. {lv}
+ways.ui.rankGate,{deeds} Taten · St. {lv} / Fert. {sk}
+ways.ui.deedsTitle,Taten & Fortschritt
+ways.ui.maxRankReached,Meisterschaft Rang V ({deeds} Taten)
+ways.ui.deedProgress,{deeds} / {next} Taten ({pct}%)
+ways.ui.bucketCraft,Handwerk & Übung
+ways.ui.dailyCraft,Heute: {day} / {cap}
+ways.ui.bucketField,Feldtaten
+ways.ui.bucketFieldNote,Würdige Gegner & Taten im Feld
+ways.ui.bucketMilestone,Welt-Meilensteine
+ways.ui.bucketMilestoneNote,"Unbegrenzt · Haine, Kopfgelder, Brennpunkte"
+ways.ui.tenetsTitle,Gebote & Einklang
+ways.ui.harmonyAttuned,Im Einklang
+ways.ui.harmonyBalanced,Ausgeglichen
+ways.ui.harmonyDiscordant,Missklang
+ways.ui.boonsTitle,Gaben nach Rang
+ways.rest.reflect,Über deine Pfade sinnen
+ways.hud.meta,Pfad Tamriels
+ways.hud.quarry,Beute markiert
+ways.hud.traps,Scharfe Fallen
+ways.overworld.hintTitle,Spuren & Nebel
+ways.overworld.hintBody,Ferne Feindgruppen zeigen sich nicht mehr aus der Ferne. Folge frischen Spuren und Lagerfeuerrauch in der Wildnis oder wechsle unter Einstellungen › DFF › Pfade Tamriels zu Klassische Symbole.
+ways.overworld.hintDismiss,Verstanden
+ways.overworld.trackLabel,Frische Spuren
+ways.overworld.dangerTrackLabel,Frische Spuren nahebei
+ways.overworld.smokeLabel,Ferner Lagerfeuerrauch
+ways.log.discovered,"Du hast {way} entdeckt. Öffne Pause › Wachstum › Pfade, um die Gebote zu studieren."
+ways.log.sworn,Du hast den Eid auf {way} geschworen.
+ways.log.released,Du hast den Ritus der Lösung für {way} vollzogen. Dein Fortschritt ruht sicher.
+ways.log.rankUp,Deine Taten haben dich auf Rang {rank} in {way} erhoben.
+ways.log.limitDormant,Eidlimit gesenkt: {way} ruht nun bei vollständig erhaltenem Fortschritt.
+ways.log.limitRestored,Eidlimit erhöht: {way} ist wieder erwacht.
+ways.primer.druid.title,Flüstern des Wyrd
+ways.primer.ranger.title,Almanach des Fährtenlesers
+ways.primer.corsair.title,Briefe der Iliac-Gezeiten
+ways.primer.artificer.title,Buch des Kunsthandwerkers
+ways.primer.vigilant.title,Chroniken der Silbernen Wacht
+ways.primer.ansei.title,Auszüge aus dem Buch der Kreise
+ways.ui.oathLimitReached,Dein aktives Eidlimit ist erreicht. Löse einen aktiven Pfad oder erhöhe das Limit in den Einstellungen.
+ways.druid.name,Pfad des Druiden
+ways.druid.short,Druide
+ways.druid.desc,"Gestaltwandlung, Wildkräuterkunde, verbundene Tiere und Schutz der lebenden Haine Tamriels."
+ways.druid.rank.1,Setzling
+ways.druid.rank.2,Hainwandler
+ways.druid.rank.3,Wyrdhüter
+ways.druid.rank.4,Kernholzwächter
+ways.druid.rank.5,Erzdruide
+ways.druid.tenet.1,Reinige verderbte Haine und antworte dem Ruf der Wildnis.
+ways.druid.tenet.2,Jage mit Sinn; töte niemals Tiere aus unnötiger Grausamkeit.
+ways.druid.tenet.3,"Wandle leicht durch Regen, Frost und Sonne, ohne den Kreislauf zu stören."
+ways.druid.boon.r1a.name,Rudelschritt
+ways.druid.boon.r1a.desc,Geringerer Ausdauerverbrauch und flinker Schritt in der Wildnis.
+ways.druid.boon.r1b.name,Sanfte Ernte
+ways.druid.boon.r1b.desc,Stärkere Feldkräuterkunde und Widerstand gegen raues Wetter.
+ways.druid.boon.r2a.name,Eisenrindenhaut
+ways.druid.boon.r2a.desc,Höhere natürliche Widerstandskraft gegen physische Schläge.
+ways.druid.boon.r2b.name,Stimme des Baus
+ways.druid.boon.r2b.desc,Tieferes Band zu gezähmten Tieren und ruhigere Präsenz in der Wildnis.
+ways.druid.boon.r3a.name,Mondlichtfang
+ways.druid.boon.r3a.desc,Schärfere Raubtierhiebe unter dem Nachthimmel.
+ways.druid.boon.r3b.name,Saft der Erneuerung
+ways.druid.boon.r3b.desc,Stärkere Heilkräuter und sanftere Erholung der Ausdauer.
+ways.druid.boon.r4a.name,Dornenwächter
+ways.druid.boon.r4a.desc,Erhöhte magische Widerstandskraft und natürlicher Schutz.
+ways.druid.boon.r4b.name,Nachtschwingenblick
+ways.druid.boon.r4b.desc,Schärfere Sinne im Dunkeln und sanftere Landungen aus der Höhe.
+ways.druid.boon.r5a.name,Urgewalt-Gipfel
+ways.druid.boon.r5a.desc,Höchste Wildheit in Tiergestalt innerhalb der sterblichen Grenze.
+ways.druid.boon.r5b.name,Ältester des Wyrd
+ways.druid.boon.r5b.desc,"Tiefer Einklang mit der Natur, widerstandsfähig gegen Frost, Hitze und Gift."
+ways.ranger.name,Pfad des Waldläufers
+ways.ranger.short,Waldläufer
+ways.ranger.desc,"Meisterschaft über Spezialpfeile, Bogenkadenz, Feldfallen, Fährtenlesen und Wildniskunde."
+ways.ranger.rank.1,Vorreiter
+ways.ranger.rank.2,Pfadfinder
+ways.ranger.rank.3,Pirschjäger
+ways.ranger.rank.4,Wächter der Wildnis
+ways.ranger.rank.5,Meisterjäger
+ways.ranger.tenet.1,"Lies das Land, bevor du Stahl ziehst; kenne deine Beute."
+ways.ranger.tenet.2,"Halte Köcher, Schlinge und Lager für jede Provinz bereit."
+ways.ranger.tenet.3,Hilf Reisenden in Not auf den Straßen Tamriels.
+ways.ranger.boon.r1a.name,Weitsicht
+ways.ranger.boon.r1a.desc,Größere Sichtweite auf der Weltkarte und ruhigeres Zielen.
+ways.ranger.boon.r1b.name,Leise Sohle
+ways.ranger.boon.r1b.desc,Leisere Schritte und geringere Ermüdung auf langen Märschen.
+ways.ranger.boon.r2a.name,Pfeilmacher-Kunst
+ways.ranger.boon.r2a.desc,Tödlichere Bogenkadenz und saubereres Nachhalten.
+ways.ranger.boon.r2b.name,Fallensteller-Hände
+ways.ranger.boon.r2b.desc,Schnelleres Auslegen und robustere Feldfallen.
+ways.ranger.boon.r3a.name,Jägerfokus
+ways.ranger.boon.r3a.desc,Erhöhte Treffsicherheit gegen markierte Beute.
+ways.ranger.boon.r3b.name,Lagerkunst
+ways.ranger.boon.r3b.desc,Stärkere Kälte- und Nässeresistenz im Freilager.
+ways.ranger.boon.r4a.name,Plänklerschritt
+ways.ranger.boon.r4a.desc,Besseres Ausweichen und geringerer Schaden durch Streifschläge.
+ways.ranger.boon.r4b.name,Windleser
+ways.ranger.boon.r4b.desc,Sicherer Stand gegen Unwetter und Hinterhalte.
+ways.ranger.boon.r5a.name,Herzsucher
+ways.ranger.boon.r5a.desc,Höchste Meisterschaft des Bogens und präziser Hinterhaltsschüsse.
+ways.ranger.boon.r5b.name,Herr der Fährte
+ways.ranger.boon.r5b.desc,"Unübertroffene Ausdauer, Wachsamkeit und Führung auf wilden Pfaden."
+ways.corsair.name,Pfad des Korsaren
+ways.corsair.short,Korsar
+ways.corsair.desc,"Entermesser- und Pistolentempo, Seebeine, Küstenkarten und kühne Kaperbriefe an jeder Küste."
+ways.corsair.rank.1,Matrose
+ways.corsair.rank.2,Freibeuter
+ways.corsair.rank.3,Kaperfahrer
+ways.corsair.rank.4,Gezeitenkapitän
+ways.corsair.rank.5,Seefürst
+ways.corsair.tenet.1,Begegne Sturm und gegnerischer Klinge offen; gib niemals das Deck preis.
+ways.corsair.tenet.2,Ehre deine geschworene Crew und halte dein Schiff seetüchtig.
+ways.corsair.tenet.3,Suche unkartierte Gewässer und Schätze jenseits der Bucht.
+ways.artificer.name,Pfad des Kunsthandwerkers
+ways.artificer.short,Kunsthandwerker
+ways.artificer.desc,"Feldwetzsteine, Runenkerben, Dwemer-Ladungen, Bergung und meisterhafte Pflege."
+ways.artificer.rank.1,Tüftler
+ways.artificer.rank.2,Mechaniker
+ways.artificer.rank.3,Runenschmied
+ways.artificer.rank.4,Tonaler Gelehrter
+ways.artificer.rank.5,Großkunsthandwerker
+ways.artificer.tenet.1,"Halte Klinge, Platte und Werkzeug stets getreu instand."
+ways.artificer.tenet.2,Entdecke vergessene Dwemer-Mechanismen und seltene Relikte.
+ways.artificer.tenet.3,Verschwende kein Bergungsgut; mache Schrott zu Stärke.
+ways.vigilant.name,Pfad des Wachsamen
+ways.vigilant.short,Wachsamer
+ways.vigilant.desc,"Silberöle, strahlende Schutzzeichen, Bannkunde und Verteidigung sterblicher Orte gegen Daedra und Untote."
+ways.vigilant.rank.1,Wachmann
+ways.vigilant.rank.2,Laternenträger
+ways.vigilant.rank.3,Inquisitor
+ways.vigilant.rank.4,Silberritter
+ways.vigilant.rank.5,Großwachsamer
+ways.vigilant.tenet.1,Stelle dich zwischen die Bürger und einfallende Horden.
+ways.vigilant.tenet.2,"Jage rastlose Untote, Daedra und raubgierige Schrecken."
+ways.vigilant.tenet.3,Gewähre Gefallenen Frieden und wahre das sterbliche Gesetz.
+ways.ansei.name,Pfad des Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"Die yokudanische Schwertsänger-Schule: Geistklinge, Stillwasser-Parieren und fließende Wüstenschritte."
+ways.ansei.rank.1,Novize des Kreises
+ways.ansei.rank.2,Klingenschüler
+ways.ansei.rank.3,Wüstenduellant
+ways.ansei.rank.4,Sänger des Stahls
+ways.ansei.rank.5,Ansei Ersten Ranges
+ways.ansei.tenet.1,"Begegne würdigen Gegnern mit ehrlichem Stahl, niemals Feigheit."
+ways.ansei.tenet.2,Schärfe Körper und Geist täglich durch Meditation und Haltung.
+ways.ansei.tenet.3,Trage die Erinnerung an Yokuda mit stiller Würde durch alle Lande.
+ways.synergy.wyrd_warden.name,Wyrdwächter
+ways.synergy.wyrd_warden.epithet,Wyrdwächter
+ways.synergy.wyrd_warden.desc,"Vereint Druiden-Kräuterkunst und Waldläufer-Fährte: tiefere Tierbindung, reichere Ernte und scharfer Wildnissinn."
+ways.synergy.corsair_scout.name,Korsaren-Späher
+ways.synergy.corsair_scout.epithet,Korsaren-Späher
+ways.synergy.corsair_scout.desc,Verbindet Küstennavigation mit Fährtenlesen für schnelle Gefechte an Land und Ufer.
+ways.synergy.sapper.name,Sappeur
+ways.synergy.sapper.epithet,Feldsappeur
+ways.synergy.sapper.desc,Paart präzise Fallen und Spezialpfeile mit Runentechnik und hoher Tragkraft.
+ways.synergy.witch_hunter.name,Hexenjäger
+ways.synergy.witch_hunter.epithet,Hexenjäger
+ways.synergy.witch_hunter.desc,Verbindet versilberte Pfeilspitzen und Beutejagd mit unerbittlicher Bannkunde.
+ways.synergy.dawn_warden.name,Morgenwächter
+ways.synergy.dawn_warden.epithet,Morgenwächter
+ways.synergy.dawn_warden.desc,Weiht lebende Haine und schützt sterbliche Siedlungen mit sonniger Widerstandskraft.
+ways.synergy.desert_strider.name,Wüstenschreiter
+ways.synergy.desert_strider.epithet,Wüstenschreiter
+ways.synergy.desert_strider.desc,Vereint yokudanische Beinarbeit mit unermüdlicher Erkundung über Dünen und raue Grenzen.
+ways.synergy.dawn_singer.name,Morgensänger
+ways.synergy.dawn_singer.epithet,Morgensänger
+ways.synergy.dawn_singer.desc,Verschmilzt die Schwertsänger-Disziplin mit der strahlenden Wacht oder der kühnen Klinge des Korsaren.
+ways.synergy.resonance.name,Zweiklang der Berufungen
+ways.synergy.resonance.epithet,Wandler zweier Pfade
+ways.synergy.resonance.desc,Beliebige zwei aktive Pfade harmonieren und gewähren +5 % schnelleren Tatenfortschritt sowie einen Doppelbeinamen.

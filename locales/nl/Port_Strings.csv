@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Stormen komen snel opzetten vanaf de kust. Zoek liever
 merchant.wayfaring.rumor4,De handel tussen de grote steden bloeit — goed staal en alchemistische kruiden leveren mooie munt op.
 merchant.wayfaring.noCoin,De koopman heeft niet genoeg munten voor al die goederen.
 frontier.door.barredTag,Gegrendeld
+settings.sec.ways,Paden van Tamriel
+menu.dep.needWays,Vereist Paden van Tamriel
+menu.dep.needWayRanger,Vereist Pad van de Woudloper
+menu.dep.needWayDruid,Vereist Pad van de Druïde
+features.dffWays.title,Paden van Tamriel
+features.dffWays.note,"Activeert levende roepingen in alle 71 regio’s van Tamriel: ontdek, zweer en beheers Paden via daden en synergieën in Pauze > Groei > Paden. Altijd veilig om te schakelen."
+features.dffWaysOathLimit.title,Limiet voor actieve Paden
+features.dffWaysOathLimit.note,"Kies hoeveel Paden tegelijk actief mogen zijn: Onbegrensd (alle), Dubbele eed (2) of Enkele eed (1). Bij verlagen rusten overtollige Paden zonder voortgangsverlies."
+features.dffWaysOathLimit.unbound,Onbegrensd
+features.dffWaysOathLimit.dual,Dubbele eed (2)
+features.dffWaysOathLimit.single,Enkele eed (1)
+features.dffWaysDiscovery.title,Ontdekking van Paden
+features.dffWaysDiscovery.note,"Organisch onthult Paden via daden, wereldtekens en geschriften. Open ontgrendelt alle ingeschakelde Paden vanaf niveau 1 in Pauze > Groei > Paden."
+features.dffWaysDiscovery.organic,Organisch
+features.dffWaysDiscovery.open,Open
+features.dffWaysTenets.title,Grondbeginselen & Harmonie
+features.dffWaysTenets.note,"Volgt rolspelresonantie met de regels van elk Pad: Afgestemd geeft bonusdaden, terwijl Wanklank riten dempt tot je herstel brengt. Uit schakelt Harmonie uit."
+features.dffWaysTenets.gentle,Zacht
+features.dffWaysTenets.strict,Strikt
+features.dffWaysOverworldTracking.title,Bovenwereld: sporen & mist
+features.dffWaysOverworldTracking.note,"Vervangt alwetende verre vijandiconen door verse sporen, kampvuurrook en eerlijke zichtlijnen. Meeslepend verbergt ook sporen; Klassieke iconen herstelt alle pictogrammen."
+features.dffWaysOverworldTracking.tracks,Sporen & mist
+features.dffWaysOverworldTracking.immersive,Meeslepend
+features.dffWaysOverworldTracking.classic,Klassieke iconen
+features.dffWays3dTracks.title,3D-wereldsporen
+features.dffWays3dTracks.note,"Projecteert diersporen, laarsafdrukken, bloedsporen en padmerktekens op terrein en kerkervloeren. Subtiel verlaagt de dichtheid; Uit verbergt 3D-sporen."
+features.dffWays3dTracks.on,Aan
+features.dffWays3dTracks.subtle,Subtiel
+features.dffWayRanger.title,Pad van de Woudloper
+features.dffWayRanger.note,"Activeert de roeping van de Woudloper: speciale pijlen, Prooimarkering, wildernisvaardigheden, hinderlaagontwijking en jagersgaven."
+features.dffWayRangerBow.title,Boogcadans van de Woudloper
+features.dffWayRangerBow.note,"Voegt een gouden spanvenster voor bogen toe met hogere precisie, snellere pijlen en tactische schoten. Subtiel verzacht de bonussen; Uit gebruikt standaard timing."
+features.dffWayRangerBow.full,Volledig
+features.dffWayRangerBow.subtle,Subtiel
+features.dffWayRangerTraps.title,Vallen & strikken van de Woudloper
+features.dffWayRangerTraps.note,"Laat je herbruikbare berenvallen, doornvoetangels, pikvuurpotten, lokmiddelen en vorstsporenstrikken maken en plaatsen."
+features.dffWayDruid.title,Pad van de Druïde
+features.dffWayDruid.note,"Activeert de roeping van de Druïde: wilde gedaanten in derde persoon, kruidenkompressen, diergezellen en boswachterij in heel Tamriel."
+features.dffWayDruidShapeshift.title,Wilde gedaanten van de Druïde
+features.dffWayDruidShapeshift.note,"Laat je veranderen in Boswolf, Grote Beer, Reuzenvleermuis en Doornspriggan in derde persoon met volledige wezenanimaties."
+features.dffWayDruidWildbond.title,Wilde-Band diergezellen
+features.dffWayDruidWildbond.note,"Laat je trouwe wilde dieren binden die naast je reizen, je kamp bewaken tijdens rust en lichte zadeltassen dragen."
+features.dffWayDruidHerbalism.title,Wildkruidkunde van de Druïde
+features.dffWayDruidHerbalism.note,"Activeert plantenzicht, zorgvuldig oogsten en veldbereiding van levende kompressen, lokmiddelen, haardaftreksels en boszaden."
+features.dffWayDruidNatureEvents.title,Natuurbeschermingsgebeurtenissen
+features.dffWayDruidNatureEvents.note,"Voegt aangetaste bossen, stroperskampen, vervloekte alfabeesten en geschillen om heilige wouden toe in alle 71 regio’s."
+growth.rail.ways,Paden
+growth.rail.waysSub,Roepingen van Tamriel
+ways.ui.title,Paden van Tamriel
+ways.ui.masterOff,Paden van Tamriel is momenteel uitgeschakeld. Je voortgang rust veilig totdat je het weer aanzet via Instellingen › DFF › Paden van Tamriel.
+ways.ui.oathSummaryUnbound,Actieve eden: {count} (Onbegrensd)
+ways.ui.oathSummaryLimited,Actieve eden: {count} / {max}
+ways.ui.noActiveOaths,Nog geen eden gezworen
+ways.ui.activeSynergy,Actieve synergie
+ways.ui.synergyNone,Geen
+ways.ui.synergyNeedTwo,Zweer 2 actieve Paden
+ways.ui.sheetEpithet,Bijnaam personage
+ways.ui.epithetNone,Geen
+ways.ui.statusActive,Actief · R-{roman}
+ways.ui.statusDormantLimit,Rustend (limiet) · R-{roman}
+ways.ui.statusDormant,Rustend · R-{roman}
+ways.ui.statusDiscovered,Ontdekt
+ways.ui.statusRumor,Gerucht
+ways.ui.statusDisabled,Uitgeschakeld
+ways.ui.comingSoon,In komende kronieken
+ways.ui.comingSoonDesc,"Geruchten over deze roeping reizen langs de wegen van Tamriel, maar haar riten, werktuigen en proeven moeten zich nog ontvouwen."
+ways.ui.btnSwear,Eed zweren
+ways.ui.btnReaffirm,Eed hernieuwen
+ways.ui.btnMakePrimary,Maak primair
+ways.ui.btnRelease,Rite van ontheffing
+ways.ui.oathBlocked,Deze eed kan nu niet worden gezworen.
+ways.ui.releaseAsk,Je eed aan {way} opheffen?
+ways.ui.releaseNote,"Je rang, daden en gaven blijven veilig bewaard en kunnen later worden hernieuwd."
+ways.ui.rumorHint,"Ontdek deze roeping via velddaden, wereldtekens of verhandelingen verspreid over Tamriel."
+ways.ui.disabledHint,Dit Pad is uitgeschakeld onder Instellingen › DFF › Paden van Tamriel.
+ways.ui.rankLadder,Rangen I – V
+ways.ui.rankGateInit,Niv. {lv}
+ways.ui.rankGate,{deeds} daden · Niv. {lv} / Vaard. {sk}
+ways.ui.deedsTitle,Daden & voortgang
+ways.ui.maxRankReached,Meesterschap rang V ({deeds} daden)
+ways.ui.deedProgress,{deeds} / {next} daden ({pct}%)
+ways.ui.bucketCraft,Ambacht & oefening
+ways.ui.dailyCraft,Vandaag: {day} / {cap}
+ways.ui.bucketField,Velddaden
+ways.ui.bucketFieldNote,Waardige vijanden & velddaden
+ways.ui.bucketMilestone,Wereldmijlpalen
+ways.ui.bucketMilestoneNote,"Onbegrensd · Bossen, premies, haarden"
+ways.ui.tenetsTitle,Grondbeginselen & Harmonie
+ways.ui.harmonyAttuned,Afgestemd
+ways.ui.harmonyBalanced,In balans
+ways.ui.harmonyDiscordant,Wanklank
+ways.ui.boonsTitle,Gaven per rang
+ways.rest.reflect,Overdenk je Paden
+ways.hud.meta,Pad van Tamriel
+ways.hud.quarry,Prooi gemarkeerd
+ways.hud.traps,Geplaatste vallen
+ways.overworld.hintTitle,Sporen & mist
+ways.overworld.hintBody,Verre vijandelijke bendes tonen zich niet langer van veraf. Volg verse sporen en kampvuurrook in de wildernis of kies Klassieke iconen in Instellingen › DFF › Paden van Tamriel.
+ways.overworld.hintDismiss,Begrepen
+ways.overworld.trackLabel,Verse sporen
+ways.overworld.dangerTrackLabel,Verse sporen dichtbij
+ways.overworld.smokeLabel,Verre kampvuurrook
+ways.log.discovered,Je hebt {way} ontdekt. Open Pauze › Groei › Paden om de beginselen te bestuderen.
+ways.log.sworn,Je hebt de eed van {way} gezworen.
+ways.log.released,Je hebt de Rite van ontheffing voor {way} volbracht. Je voortgang rust veilig.
+ways.log.rankUp,Je daden hebben je verheven tot rang {rank} in {way}.
+ways.log.limitDormant,Eedlimiet verlaagd: {way} rust nu met volledig behoud van voortgang.
+ways.log.limitRestored,Eedlimiet verhoogd: {way} is weer ontwaakt.
+ways.primer.druid.title,Fluisteringen van de Wyrd
+ways.primer.ranger.title,Almanak van de Spoorzoeker
+ways.primer.corsair.title,Brieven van het Iliac-getij
+ways.primer.artificer.title,Register van de Kunstenaar
+ways.primer.vigilant.title,Kronieken van de Zilveren Wacht
+ways.primer.ansei.title,Uittreksels uit het Boek der Cirkels
+ways.ui.oathLimitReached,Je limiet voor actieve eden is bereikt. Hef een actief Pad op of verhoog de limiet in Instellingen.
+ways.druid.name,Pad van de Druïde
+ways.druid.short,Druïde
+ways.druid.desc,"Gedaanteverwisseling, wildkruidkunde, gebonden dieren en hoede over de levende bossen van Tamriel."
+ways.druid.rank.1,Zaailing
+ways.druid.rank.2,Boswandelaar
+ways.druid.rank.3,Wyrdhoeder
+ways.druid.rank.4,Kernhoutwachter
+ways.druid.rank.5,Aartsdruïde
+ways.druid.tenet.1,Zuiver aangetaste bossen en beantwoord de roep van de wildernis.
+ways.druid.tenet.2,Jaag met doel; slacht nooit dieren uit nodeloze wreedheid.
+ways.druid.tenet.3,"Loop licht door regen, vorst en zon zonder de kringloop te breken."
+ways.druid.boon.r1a.name,Roedeltred
+ways.druid.boon.r1a.desc,Minder uithoudingsverlies en vlotte pas op wild terrein.
+ways.druid.boon.r1b.name,Zachte oogst
+ways.druid.boon.r1b.desc,Sterkere veldkruidkunde en weerstand tegen ruw weer.
+ways.druid.boon.r2a.name,IJzerschorshuid
+ways.druid.boon.r2a.desc,Taaiere natuurlijke weerbaarheid tegen fysieke klappen.
+ways.druid.boon.r2b.name,Stem van het hol
+ways.druid.boon.r2b.desc,Diepere band met getemde beesten en meer rust in de wildernis.
+ways.druid.boon.r3a.name,Maanlichttand
+ways.druid.boon.r3a.desc,Scherpere roofdieraanvallen onder de nachtelijke hemel.
+ways.druid.boon.r3b.name,Sap van vernieuwing
+ways.druid.boon.r3b.desc,Sterkere herstelkruiden en zachter herstel van vermoeidheid.
+ways.druid.boon.r4a.name,Doornwachter
+ways.druid.boon.r4a.desc,Verhoogde magische weerbaarheid en natuurlijke bescherming.
+ways.druid.boon.r4b.name,Nachtvleugelzicht
+ways.druid.boon.r4b.desc,Scherpere zintuigen in het donker en zachtere vallen van hoogte.
+ways.druid.boon.r5a.name,Oerkrachttop
+ways.druid.boon.r5a.desc,Hoogste felheid in wilde gedaante binnen de sterfelijke grens.
+ways.druid.boon.r5b.name,Oudste van de Wyrd
+ways.druid.boon.r5b.desc,"Brede harmonie met de natuur, bestand tegen vorst, hitte en gif."
+ways.ranger.name,Pad van de Woudloper
+ways.ranger.short,Woudloper
+ways.ranger.desc,"Beheersing van speciale pijlen, boogcadans, veldvallen, spoorzoeken en wildernisvaardigheden."
+ways.ranger.rank.1,Voorrijder
+ways.ranger.rank.2,Padvinder
+ways.ranger.rank.3,Bespieder
+ways.ranger.rank.4,Wachter van de Wildernis
+ways.ranger.rank.5,Meesterjager
+ways.ranger.tenet.1,Lees het land voor je staal trekt; ken je prooi.
+ways.ranger.tenet.2,"Houd pijlkoker, strik en kamp gereed voor elke provincie."
+ways.ranger.tenet.3,Help reizigers in nood langs de wegen van Tamriel.
+ways.ranger.boon.r1a.name,Vergezicht
+ways.ranger.boon.r1a.desc,Verder spotten op de wereldkaart en vaster boogrichten.
+ways.ranger.boon.r1b.name,Zachte zool
+ways.ranger.boon.r1b.desc,Stillere voetstappen en minder vermoeidheid op lange tochten.
+ways.ranger.boon.r2a.name,Pijlmakerskunst
+ways.ranger.boon.r2a.desc,Dodelijkere boogcadans en strakkere afwerking.
+ways.ranger.boon.r2b.name,Handen van de vallensteller
+ways.ranger.boon.r2b.desc,Snellere valvoorbereiding en sterkere veldstrikken.
+ways.ranger.boon.r3a.name,Jagersfocus
+ways.ranger.boon.r3a.desc,Verhoogde precisie tegen gemarkeerde prooi.
+ways.ranger.boon.r3b.name,Kampkunst
+ways.ranger.boon.r3b.desc,Betere koude- en vochtbestendigheid bij buitenkamperen.
+ways.ranger.boon.r4a.name,Schermutselaarspas
+ways.ranger.boon.r4a.desc,Beter ontwijken en minder schade door schampslagen.
+ways.ranger.boon.r4b.name,Windlezer
+ways.ranger.boon.r4b.desc,Vastere tred tegen weer en hinderlagen.
+ways.ranger.boon.r5a.name,Hartzoeker
+ways.ranger.boon.r5a.desc,Topbeheersing van boog en precisie uit hinderlaag.
+ways.ranger.boon.r5b.name,Heer van het Spoor
+ways.ranger.boon.r5b.desc,"Ongeëvenaard uithoudingsvermogen, alertheid en gezag op wilde paden."
+ways.corsair.name,Pad van de Kaper
+ways.corsair.short,Kaper
+ways.corsair.desc,"Sabel- en pistooltempo, zeebenen, kustkaarten en stoute kaperbrieven langs elke kust."
+ways.corsair.rank.1,Dekhand
+ways.corsair.rank.2,Vrijbuiter
+ways.corsair.rank.3,Kaperkapitein
+ways.corsair.rank.4,Getijdenkapitein
+ways.corsair.rank.5,Zeeheer
+ways.corsair.tenet.1,Trotseer storm en vijandig staal recht vooruit; geef nooit het dek op.
+ways.corsair.tenet.2,Eer je gezworen bemanning en houd je schip zeewaardig.
+ways.corsair.tenet.3,Zoek onbekende wateren en schatten voorbij de Baai.
+ways.artificer.name,Pad van de Kunstenaar
+ways.artificer.short,Kunstenaar
+ways.artificer.desc,"Veldwetstenen, runenkerven, Dwemer-ladingen, berging en meesteronderhoud."
+ways.artificer.rank.1,Knutselaar
+ways.artificer.rank.2,Werktuigbouwer
+ways.artificer.rank.3,Runensmid
+ways.artificer.rank.4,Tonale geleerde
+ways.artificer.rank.5,Grootkunstenaar
+ways.artificer.tenet.1,"Houd kling, harnas en werktuig trouw in goede staat."
+ways.artificer.tenet.2,Ontdek verloren Dwemer-mechanismen en zeldzame relieken.
+ways.artificer.tenet.3,Verspil geen schroot; smeed overblijfselen om tot kracht.
+ways.vigilant.name,Pad van de Waakzame
+ways.vigilant.short,Waakzame
+ways.vigilant.desc,"Verzilverde oliën, stralende schilden, monsterkennis en verdediging van nederzettingen tegen Daedra en ondoden."
+ways.vigilant.rank.1,Waker
+ways.vigilant.rank.2,Lantaarndrager
+ways.vigilant.rank.3,Inquisiteur
+ways.vigilant.rank.4,Zilverridder
+ways.vigilant.rank.5,Grootwaakzame
+ways.vigilant.tenet.1,Sta tussen de stedelingen en binnenvallende hordes.
+ways.vigilant.tenet.2,"Jaag rusteloze ondoden, Daedra en roofzuchtige verschrikkingen."
+ways.vigilant.tenet.3,Schenk gevallenen vredige rust en handhaaf de sterfelijke wet.
+ways.ansei.name,Pad van de Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"De Yokudaanse Zwaardzanger-discipline: geesteskling, stil-waterpareringen en vloeiend woestijnvoetenwerk."
+ways.ansei.rank.1,Ingewijde van de Cirkel
+ways.ansei.rank.2,Klingleerling
+ways.ansei.rank.3,Woestijnduellist
+ways.ansei.rank.4,Zanger van Staal
+ways.ansei.rank.5,Ansei van de Eerste Rang
+ways.ansei.tenet.1,"Ontmoet waardige rivalen met eerlijk staal, nooit lafheid."
+ways.ansei.tenet.2,Scherp lichaam en geest dagelijks door meditatie en houding.
+ways.ansei.tenet.3,Draag de herinnering aan Yokuda met stille waardigheid door alle landen.
+ways.synergy.wyrd_warden.name,Wyrdwachter
+ways.synergy.wyrd_warden.epithet,Wyrdwachter
+ways.synergy.wyrd_warden.desc,"Verenigt Druïdenkruidkunde en Woudloperspoor: diepere dierenband, rijkere oogst en scherp wildernisgevoel."
+ways.synergy.corsair_scout.name,Kaper-Verkenner
+ways.synergy.corsair_scout.epithet,Kaper-Verkenner
+ways.synergy.corsair_scout.desc,Mengt kustnavigatie met spoorzoeken voor snelle schermutselingen te land en aan wal.
+ways.synergy.sapper.name,Sappeur
+ways.synergy.sapper.epithet,Veldsappeur
+ways.synergy.sapper.desc,Paart nauwkeurige vallen en speciale pijlen aan runentechniek en zware draagkracht.
+ways.synergy.witch_hunter.name,Heksenjager
+ways.synergy.witch_hunter.epithet,Heksenjager
+ways.synergy.witch_hunter.desc,Combineert verzilverde pijlpunten en prooijacht met onverzettelijke monsterkennis.
+ways.synergy.dawn_warden.name,Dageraadwachter
+ways.synergy.dawn_warden.epithet,Dageraadwachter
+ways.synergy.dawn_warden.desc,Heiligt levende bossen en beschermt sterfelijke nederzettingen met zonlichte kracht.
+ways.synergy.desert_strider.name,Woestijnloper
+ways.synergy.desert_strider.epithet,Woestijnloper
+ways.synergy.desert_strider.desc,Verbindt Yokudaans voetenwerk met onvermoeibare verkenning door duinen en ruige grenzen.
+ways.synergy.dawn_singer.name,Dageraadzanger
+ways.synergy.dawn_singer.epithet,Dageraadzanger
+ways.synergy.dawn_singer.desc,Versmelt de Zwaardzanger-discipline met de stralende wacht of de stoute kling van de Kaper.
+ways.synergy.resonance.name,Tweevoudige Roeping
+ways.synergy.resonance.epithet,Wandelaar van Twee Paden
+ways.synergy.resonance.desc,Elke twee actieve Paden resoneren samen en geven +5% snellere dadenvoortgang en een dubbele bijnaam.

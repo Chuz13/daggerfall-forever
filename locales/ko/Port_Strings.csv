@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,해안에서 폭풍이 순식간에 몰려온다오. �
 merchant.wayfaring.rumor4,대도시 사이의 교역이 활발하오. 질 좋은 강철과 연금술 약초는 꽤 좋은 값을 받는다오.
 merchant.wayfaring.noCoin,상인에게 그 물건을 모두 살 만큼의 금화가 부족하다.
 frontier.door.barredTag,빗장 걸림
+settings.sec.ways,탐리엘의 길
+menu.dep.needWays,탐리엘의 길 필요
+menu.dep.needWayRanger,순찰자의 길 필요
+menu.dep.needWayDruid,드루이드의 길 필요
+features.dffWays.title,탐리엘의 길
+features.dffWays.note,탐리엘 71개 전역에 살아 있는 소명을 활성화합니다. 일시정지 > 성장 > 길에서 행적과 시너지로 길을 발견하고 서약하며 숙련하세요. 언제든 안전하게 전환할 수 있습니다.
+features.dffWaysOathLimit.title,활성 길 서약 제한
+features.dffWaysOathLimit.note,"동시에 활성화할 길의 수를 정합니다: 무제한(전체), 이중 서약(2), 단일 서약(1). 제한을 낮춰도 초과된 길은 진행 손실 없이 휴면합니다."
+features.dffWaysOathLimit.unbound,무제한
+features.dffWaysOathLimit.dual,이중 서약 (2)
+features.dffWaysOathLimit.single,단일 서약 (1)
+features.dffWaysDiscovery.title,길 발견 방식
+features.dffWaysDiscovery.note,"자연 발견은 행적, 세계의 징후, 안내서를 통해 길을 밝힙니다. 개방은 레벨 1부터 일시정지 > 성장 > 길에서 활성화된 모든 길을 엽니다."
+features.dffWaysDiscovery.organic,자연 발견
+features.dffWaysDiscovery.open,개방
+features.dffWaysTenets.title,신조와 조화
+features.dffWaysTenets.note,"서약한 길의 신조와의 공명을 추적합니다. 조화로움은 추가 행적을 주고, 불화는 속죄할 때까지 의식을 약화시킵니다. 끄면 조화 변동이 중단됩니다."
+features.dffWaysTenets.gentle,완만함
+features.dffWaysTenets.strict,엄격함
+features.dffWaysOverworldTracking.title,오버월드: 흔적과 안개
+features.dffWaysOverworldTracking.note,"오버월드의 먼 적 아이콘을 신선한 발자국, 모닥불 연기, 정직한 시야 감지로 바꿉니다. 몰입은 흔적도 숨기며, 클래식 아이콘은 모든 아이콘을 복원합니다."
+features.dffWaysOverworldTracking.tracks,흔적과 안개
+features.dffWaysOverworldTracking.immersive,몰입
+features.dffWaysOverworldTracking.classic,클래식 아이콘
+features.dffWays3dTracks.title,3D 월드 흔적
+features.dffWays3dTracks.note,"지형과 던전 바닥에 짐승 발자국, 장화 자국, 핏자국, 길 표시를 투영합니다. 은은함은 밀도를 줄이며, 끄기는 3D 흔적을 숨깁니다."
+features.dffWays3dTracks.on,켜기
+features.dffWays3dTracks.subtle,은은함
+features.dffWayRanger.title,순찰자의 길
+features.dffWayRanger.note,"순찰자 소명을 활성화합니다: 특수 화살, 사냥감 표식 추적, 야생 생존술, 매복 회피, 사냥꾼의 은총."
+features.dffWayRangerBow.title,순찰자 활 리듬
+features.dffWayRangerBow.note,"활 당김에 황금 구간을 더해 명중률과 화살 속도를 높이고 전술 사격을 지원합니다. 은은함은 보너스를 완화하며, 끄기는 기본 타이밍을 씁니다."
+features.dffWayRangerBow.full,전체
+features.dffWayRangerBow.subtle,은은함
+features.dffWayRangerTraps.title,순찰자 덫과 올무
+features.dffWayRangerTraps.note,"재사용 가능한 곰 덫, 가시 마름쇠, 역청 화염 단지, 사냥 미끼, 서리 포자 올무를 제작하고 설치할 수 있습니다."
+features.dffWayDruid.title,드루이드의 길
+features.dffWayDruid.note,"드루이드 소명을 활성화합니다: 3인칭 야수 변신, 야생 약초 찜질, 동물 동료, 탐리엘 전역의 숲 수호."
+features.dffWayDruidShapeshift.title,드루이드 야수 변신
+features.dffWayDruidShapeshift.note,"3인칭 시점에서 숲 늑대, 큰 곰, 거대 박쥐, 가시 스프리건으로 변신해 완전한 생명체 애니메이션으로 활동합니다."
+features.dffWayDruidWildbond.title,야생 결속 동물 동료
+features.dffWayDruidWildbond.note,곁에서 함께 여행하고 휴식 중 야영지를 지키며 가벼운 안장가방을 메는 충성스러운 야수와 결속합니다.
+features.dffWayDruidHerbalism.title,드루이드 야생 약초학
+features.dffWayDruidHerbalism.note,"식물 감지, 조심스러운 채집, 그리고 생약 찜질·미끼·화로 차·숲 씨앗의 현장 조제를 활성화합니다."
+features.dffWayDruidNatureEvents.title,드루이드 자연 수호 사건
+features.dffWayDruidNatureEvents.note,"71개 전 지역에 오염된 숲 정화, 밀렵꾼 야영지, 저주받은 우두머리 야수, 성스러운 숲 분쟁을 추가합니다."
+growth.rail.ways,길
+growth.rail.waysSub,탐리엘의 소명
+ways.ui.title,탐리엘의 길
+ways.ui.masterOff,탐리엘의 길이 현재 꺼져 있습니다. 설정 › DFF › 탐리엘의 길에서 다시 켤 때까지 서약 진행도가 안전하게 보관됩니다.
+ways.ui.oathSummaryUnbound,활성 서약: {count} (무제한)
+ways.ui.oathSummaryLimited,활성 서약: {count} / {max}
+ways.ui.noActiveOaths,아직 서약한 길이 없습니다
+ways.ui.activeSynergy,활성 시너지
+ways.ui.synergyNone,없음
+ways.ui.synergyNeedTwo,활성 길 2개 서약 필요
+ways.ui.sheetEpithet,캐릭터 칭호
+ways.ui.epithetNone,없음
+ways.ui.statusActive,활성 · {roman}단계
+ways.ui.statusDormantLimit,휴면(제한) · {roman}단계
+ways.ui.statusDormant,휴면 · {roman}단계
+ways.ui.statusDiscovered,발견됨
+ways.ui.statusRumor,소문
+ways.ui.statusDisabled,비활성
+ways.ui.comingSoon,다가올 연대기에서
+ways.ui.comingSoonDesc,"이 소명에 대한 속삭임이 탐리엘의 길목에 퍼지고 있으나, 그 의식과 도구와 시련은 아직 온전히 펼쳐지지 않았습니다."
+ways.ui.btnSwear,서약하기
+ways.ui.btnReaffirm,서약 재확정
+ways.ui.btnMakePrimary,주 길로 지정
+ways.ui.btnRelease,해제의 의식
+ways.ui.oathBlocked,지금은 이 서약을 맺을 수 없습니다.
+ways.ui.releaseAsk,{way} 서약을 해제하시겠습니까?
+ways.ui.releaseNote,"단계, 행적, 은총은 안전하게 휴면 상태로 보존되며 나중에 다시 서약할 수 있습니다."
+ways.ui.rumorHint,"현장 행적, 세계의 징후, 또는 탐리엘 각지의 안내서를 통해 이 소명을 밝혀내세요."
+ways.ui.disabledHint,이 길은 설정 › DFF › 탐리엘의 길에서 꺼져 있습니다.
+ways.ui.rankLadder,단계 I – V
+ways.ui.rankGateInit,Lv.{lv}
+ways.ui.rankGate,행적 {deeds} · Lv.{lv} / 기술 {sk}
+ways.ui.deedsTitle,행적 및 진행도
+ways.ui.maxRankReached,V단계 숙달 (행적 {deeds})
+ways.ui.deedProgress,행적 {deeds} / {next} ({pct}%)
+ways.ui.bucketCraft,제작 및 수련
+ways.ui.dailyCraft,오늘: {day} / {cap}
+ways.ui.bucketField,현장 행적
+ways.ui.bucketFieldNote,적절한 적과 현장 활동
+ways.ui.bucketMilestone,세계 이정표
+ways.ui.bucketMilestoneNote,"상한 없음 · 숲, 현상금, 분쟁지"
+ways.ui.tenetsTitle,신조와 조화
+ways.ui.harmonyAttuned,조화로움
+ways.ui.harmonyBalanced,균형
+ways.ui.harmonyDiscordant,불화
+ways.ui.boonsTitle,단계별 은총
+ways.rest.reflect,자신의 길을 성찰하기
+ways.hud.meta,탐리엘의 길
+ways.hud.quarry,사냥감 표식
+ways.hud.traps,설치된 덫
+ways.overworld.hintTitle,흔적과 안개
+ways.overworld.hintBody,먼 적대 무리는 더 이상 멀리서 드러나지 않습니다. 황야의 신선한 발자국과 모닥불 연기를 쫓거나 설정 › DFF › 탐리엘의 길에서 클래식 아이콘으로 되돌리세요.
+ways.overworld.hintDismiss,확인
+ways.overworld.trackLabel,신선한 흔적
+ways.overworld.dangerTrackLabel,가까운 신선한 흔적
+ways.overworld.smokeLabel,먼 모닥불 연기
+ways.log.discovered,{way}을(를) 발견했습니다. 일시정지 › 성장 › 길에서 신조를 살펴보세요.
+ways.log.sworn,{way}에 서약했습니다.
+ways.log.released,{way}의 해제의 의식을 마쳤습니다. 진행도는 휴면 상태로 보존됩니다.
+ways.log.rankUp,행적을 쌓아 {way} {rank}단계에 올랐습니다.
+ways.log.limitDormant,서약 제한 감소: {way}이(가) 모든 진행도를 보존한 채 휴면합니다.
+ways.log.limitRestored,서약 제한 증가: {way}이(가) 다시 깨어났습니다.
+ways.primer.druid.title,위르드의 속삭임
+ways.primer.ranger.title,추적자의 연감
+ways.primer.corsair.title,일리아크 조류의 서신
+ways.primer.artificer.title,장인의 비망록
+ways.primer.vigilant.title,은빛 파수대의 연대기
+ways.primer.ansei.title,고리의 서 발췌록
+ways.ui.oathLimitReached,활성 서약 한도가 가득 찼습니다. 활성 길 하나를 해제하거나 설정에서 한도를 높이세요.
+ways.druid.name,드루이드의 길
+ways.druid.short,드루이드
+ways.druid.desc,"야수 변신, 야생 약초학, 결속된 야수, 그리고 탐리엘의 살아 있는 숲 수호."
+ways.druid.rank.1,새싹
+ways.druid.rank.2,숲길 방랑자
+ways.druid.rank.3,위르드 지킴이
+ways.druid.rank.4,심재 수호자
+ways.druid.rank.5,대드루이드
+ways.druid.tenet.1,오염된 숲을 정화하고 야생의 부름에 응답하라.
+ways.druid.tenet.2,"목적을 두고 사냥하되, 부질없는 잔혹함으로 짐승을 도살하지 마라."
+ways.druid.tenet.3,비와 서리와 태양 속을 순환을 깨지 않고 가볍게 걸어라.
+ways.druid.boon.r1a.name,무리의 발걸음
+ways.druid.boon.r1a.desc,거친 지형에서 기력 부담이 줄고 발걸음이 빨라집니다.
+ways.druid.boon.r1b.name,조심스러운 채집
+ways.druid.boon.r1b.desc,현장 약초학이 강해지고 악천후 저항이 높아집니다.
+ways.druid.boon.r2a.name,무쇠껍질 가죽
+ways.druid.boon.r2a.desc,물리 타격에 대한 자연 방어력이 단단해집니다.
+ways.druid.boon.r2b.name,굴의 목소리
+ways.druid.boon.r2b.desc,길들인 야수와의 유대가 깊어지고 야생에서 침착함을 유지합니다.
+ways.druid.boon.r3a.name,달빛 송곳니
+ways.druid.boon.r3a.desc,밤하늘 아래에서 포식자의 일격이 더욱 날카로워집니다.
+ways.druid.boon.r3b.name,재생의 수액
+ways.druid.boon.r3b.desc,회복 약초의 효능이 강해지고 피로가 부드럽게 회복됩니다.
+ways.druid.boon.r4a.name,가시 수호자
+ways.druid.boon.r4a.desc,마법 저항과 자연의 보호막이 강화됩니다.
+ways.druid.boon.r4b.name,밤날개 시야
+ways.druid.boon.r4b.desc,어둠 속 감각이 예리해지고 높은 곳에서의 낙하가 부드러워집니다.
+ways.druid.boon.r5a.name,원초의 정점
+ways.druid.boon.r5a.desc,필멸의 상한 내에서 야수 형상의 맹렬함을 극대화합니다.
+ways.druid.boon.r5b.name,위르드의 장로
+ways.druid.boon.r5b.desc,자연과의 깊은 조화로 냉기·열기·독에 저항합니다.
+ways.ranger.name,순찰자의 길
+ways.ranger.short,순찰자
+ways.ranger.desc,"특수 화살, 활 리듬, 현장 덫, 사냥감 추적, 그리고 야생 생존술의 숙련."
+ways.ranger.rank.1,선봉 정찰병
+ways.ranger.rank.2,길잡이
+ways.ranger.rank.3,추적자
+ways.ranger.rank.4,황야의 감시자
+ways.ranger.rank.5,사냥 명인
+ways.ranger.tenet.1,강철을 뽑기 전에 대지를 읽어라. 사냥감을 파악하라.
+ways.ranger.tenet.2,어느 지방에서든 화살통과 올무와 야영 장비를 준비하라.
+ways.ranger.tenet.3,탐리엘의 길목에서 위협받는 여행자를 도우라.
+ways.ranger.boon.r1a.name,천리안
+ways.ranger.boon.r1a.desc,오버월드 시야가 넓어지고 활 조준이 안정됩니다.
+ways.ranger.boon.r1b.name,부드러운 발바닥
+ways.ranger.boon.r1b.desc,발소리가 조용해지고 장거리 행군의 피로가 줄어듭니다.
+ways.ranger.boon.r2a.name,화살장의 솜씨
+ways.ranger.boon.r2a.desc,활 리듬이 더 치명적이 되고 시위 해방이 깔끔해집니다.
+ways.ranger.boon.r2b.name,덫 사냥꾼의 손
+ways.ranger.boon.r2b.desc,덫 준비가 빨라지고 현장 올무가 더 튼튼해집니다.
+ways.ranger.boon.r3a.name,사냥꾼의 집중
+ways.ranger.boon.r3a.desc,표식된 사냥감에 대한 명중 정밀도가 높아집니다.
+ways.ranger.boon.r3b.name,야영술
+ways.ranger.boon.r3b.desc,야외에서 쉴 때 추위와 습기에 더 강하게 버팁니다.
+ways.ranger.boon.r4a.name,척후의 보법
+ways.ranger.boon.r4a.desc,회피력이 향상되고 스치는 타격의 피해가 줄어듭니다.
+ways.ranger.boon.r4b.name,바람 독해자
+ways.ranger.boon.r4b.desc,악천후와 매복에 맞서 흔들림 없는 발디딤을 유지합니다.
+ways.ranger.boon.r5a.name,심장 추적자
+ways.ranger.boon.r5a.desc,활술과 매복 사격 정밀도의 정점에 이릅니다.
+ways.ranger.boon.r5b.name,오솔길의 군주
+ways.ranger.boon.r5b.desc,"비할 데 없는 지구력, 경계심, 야생 길 장악력을 얻습니다."
+ways.corsair.name,해적의 길
+ways.corsair.short,해적
+ways.corsair.desc,"커틀러스와 권총의 리듬, 선원의 균형감, 연안 해도, 그리고 대담한 사략 면허."
+ways.corsair.rank.1,갑판원
+ways.corsair.rank.2,자유 해적
+ways.corsair.rank.3,사략선원
+ways.corsair.rank.4,조류의 선장
+ways.corsair.rank.5,바다의 군주
+ways.corsair.tenet.1,폭풍과 적의 칼날을 정면으로 맞이하라. 갑판을 내주지 마라.
+ways.corsair.tenet.2,서약한 선원을 존중하고 배를 항상 항해 가능하게 유지하라.
+ways.corsair.tenet.3,만 너머 미지의 바다와 보물을 찾아 나서라.
+ways.artificer.name,장인의 길
+ways.artificer.short,장인
+ways.artificer.desc,"현장 숫돌, 룬 각인, 드웨머 충전, 장비 해체, 그리고 명장의 정비술."
+ways.artificer.rank.1,땜장이
+ways.artificer.rank.2,톱니공
+ways.artificer.rank.3,룬 대장장이
+ways.artificer.rank.4,음조 학자
+ways.artificer.rank.5,대장인
+ways.artificer.tenet.1,칼날과 갑옷과 도구를 늘 성실히 손질하라.
+ways.artificer.tenet.2,잊힌 드웨머 장치와 희귀 유물을 발굴하라.
+ways.artificer.tenet.3,고철을 낭비하지 말고 조각을 힘으로 바꾸라.
+ways.vigilant.name,파수꾼의 길
+ways.vigilant.short,파수꾼
+ways.vigilant.desc,"은빛 기름, 광휘의 보호막, 괴물 지식, 그리고 데이드라와 언데드로부터 정착지 수호."
+ways.vigilant.rank.1,보초
+ways.vigilant.rank.2,등불지기
+ways.vigilant.rank.3,심문관
+ways.vigilant.rank.4,은빛 기사
+ways.vigilant.rank.5,대파수꾼
+ways.vigilant.tenet.1,마을 주민과 침략하는 무리 사이에 서라.
+ways.vigilant.tenet.2,"안식 없는 언데드와 데이드라, 포식성 공포를 사냥하라."
+ways.vigilant.tenet.3,쓰러진 자에게 평온한 안식을 주고 필멸의 법을 지켜라.
+ways.ansei.name,안세이의 길
+ways.ansei.short,안세이
+ways.ansei.desc,"요쿠다 검가수의 수련: 영혼검 집중, 고요한 물의 쳐내기, 그리고 흐르는 사막 보법."
+ways.ansei.rank.1,고리의 입문자
+ways.ansei.rank.2,칼날 수련생
+ways.ansei.rank.3,사막 결투가
+ways.ansei.rank.4,강철의 노래꾼
+ways.ansei.rank.5,제1위 안세이
+ways.ansei.tenet.1,걸맞은 호적수는 비겁함이 아닌 정직한 강철로 대하라.
+ways.ansei.tenet.2,매일 명상과 자세로 몸과 정신을 갈고닦아라.
+ways.ansei.tenet.3,요쿠다의 기억을 조용한 품격으로 온 땅에 전하라.
+ways.synergy.wyrd_warden.name,위르드 수호자
+ways.synergy.wyrd_warden.epithet,위르드 수호자
+ways.synergy.wyrd_warden.desc,드루이드의 약초학과 순찰자의 추적술을 결합하여 야수 유대와 채집 수확을 강화합니다.
+ways.synergy.corsair_scout.name,해적 정찰자
+ways.synergy.corsair_scout.epithet,해적 정찰자
+ways.synergy.corsair_scout.desc,연안 항해술과 야생 추적을 결합해 육지와 해안에서 민첩한 교전을 펼칩니다.
+ways.synergy.sapper.name,공병
+ways.synergy.sapper.epithet,야전 공병
+ways.synergy.sapper.desc,정밀한 덫과 특수 화살을 룬 공학 및 중량 지구력과 결합합니다.
+ways.synergy.witch_hunter.name,마녀사냥꾼
+ways.synergy.witch_hunter.epithet,마녀사냥꾼
+ways.synergy.witch_hunter.desc,은 화살촉과 사냥감 추적을 어둠의 적에 맞서는 집요한 지식과 결합합니다.
+ways.synergy.dawn_warden.name,여명 수호자
+ways.synergy.dawn_warden.epithet,여명 수호자
+ways.synergy.dawn_warden.desc,살아 있는 숲을 성화하고 태양빛 강인함으로 필멸의 정착지를 보호합니다.
+ways.synergy.desert_strider.name,사막 방랑자
+ways.synergy.desert_strider.epithet,사막 방랑자
+ways.synergy.desert_strider.desc,요쿠다 보법과 지칠 줄 모르는 정찰을 결합해 모래언덕과 험지를 누빕니다.
+ways.synergy.dawn_singer.name,여명 가수
+ways.synergy.dawn_singer.epithet,여명 가수
+ways.synergy.dawn_singer.desc,검가수의 수련을 파수꾼의 광휘로운 경계 또는 해적의 대담한 칼날과 융합합니다.
+ways.synergy.resonance.name,이중 소명의 공명
+ways.synergy.resonance.epithet,두 길을 걷는 자
+ways.synergy.resonance.desc,임의의 두 활성 길이 공명하여 행적 진행 속도가 +5% 빨라지고 이중 칭호를 얻습니다.

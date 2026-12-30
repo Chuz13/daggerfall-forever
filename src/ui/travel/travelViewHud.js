@@ -54,6 +54,7 @@ import { appStorage } from '../../systems/appStorage.js';   // WAYPOINTS: the fi
 import { QUEST_MARK_CSS } from '../quest/questMarks.js';
 import { skullSrc } from '../pvpSkull.js';   // PVP-SKULL: a flagged player's skull over their Overworld name   // OW-QUEST: the journal's gold, the held map's diamond
 import { declutterBuildingMarks } from '../../systems/travel/overworldBuildings.js';
+import { shouldShowOverworldHint, dismissOverworldHint } from '../../systems/ways/rangerTracking.js';
 import { t } from '../../systems/textManager.js';
 
 export const TRAVEL_VIEW_HUD_ID = 'travel-view';
@@ -375,6 +376,23 @@ function build(doc, hooks) {
   side.addEventListener?.('mouseup', (e) => e.stopPropagation?.());
   // SEAT-TIP: the card a hovered plate answers with (a seat's: who holds it, this week's battle) - the held map's look
   const tip = el('div', 'hmtip tview-tip');
+  // WAYS-W1: One-time dismissible Tracks & Fog orientation banner
+  const owHint = el('div', 'tview-ways-hint');
+  owHint.style.cssText = 'position:absolute;top:52px;left:50%;transform:translateX(-50%);max-width:440px;padding:10px 14px;background:rgba(16,18,22,0.88);border:1px solid rgba(192,138,62,0.55);color:#e9e4d9;font-size:12px;line-height:1.4;pointer-events:auto;display:none;z-index:5;text-align:center;';
+  const owHintTitle = el('div', 'tview-ways-hint-title', t('ways.overworld.hintTitle', 'Tracks & Fog'));
+  owHintTitle.style.cssText = 'font-weight:700;color:#e2a84b;margin-bottom:4px;';
+  const owHintBody = el('div', 'tview-ways-hint-body', t('ways.overworld.hintBody', 'Wilderness warbands now leave trails and campfire smoke rather than revealing themselves afar. Follow fresh spoor closely to spot them, or switch to Classic Icons in Options.'));
+  const owHintBtn = /** @type {HTMLButtonElement} */ (el('button', 'tview-mode on', t('ways.overworld.hintDismiss', 'Got it')));
+  owHintBtn.type = 'button';
+  owHintBtn.style.marginTop = '8px';
+  owHintBtn.onclick = (e) => {
+    e.preventDefault();
+    e.stopPropagation?.();
+    dismissOverworldHint();
+    owHint.style.display = 'none';
+  };
+  owHint.append(owHintTitle, owHintBody, owHintBtn);
+  owHint.addEventListener?.('mousedown', (e) => e.stopPropagation?.());
   bar.append(head, dock, pace.root, tools, foot);   // OW-BLOCK: top to bottom (FILTERS-LEFT: the filters their own block)
   // AUDIT TV B8: a press on the readout (Return, a plate) is the readout's - the host's window mousedown counts any
   // press as Mouse0 (the swing, the activation), so it stops here
@@ -385,9 +403,9 @@ function build(doc, hooks) {
   r.addEventListener?.('mousedown', own);
   r.addEventListener?.('mouseup', own);
   if (route) r.append(route);
-  r.append(canvas, you, bar, side, said, tip);
+  r.append(canvas, you, bar, side, said, tip, owHint);
   doc.body.append(r);
-  return { root: r, parts: { you, ring, chev, canvas, bar, where, trip, sky, hint, back, route, casing, line, said, modes, modeBtns, dock, idle, idleMap, filters, filterBtns, filterNums, whoBtns, renownBtn, nodeBtn, tip, pace, side, sideHead, sideFold, wpBtns, wpPick, wpPop, wpList } };
+  return { root: r, parts: { you, ring, chev, canvas, bar, where, trip, sky, hint, back, route, casing, line, said, modes, modeBtns, dock, idle, idleMap, filters, filterBtns, filterNums, whoBtns, renownBtn, nodeBtn, tip, pace, side, sideHead, sideFold, wpBtns, wpPick, wpPop, wpList, owHint } };
 }
 
 /**
@@ -420,6 +438,7 @@ export function showTravelViewHud(hooks = {}, doc = globalThis.document) {
   if (pl !== plusFace) { plusFace = pl; dropSprites(); canvasSig = []; }
   const gr = isGrimoireDress(doc);
   if (gr !== grimoireFace) { grimoireFace = gr; dropSprites(); canvasSig = []; }
+  if (parts.owHint) parts.owHint.style.display = shouldShowOverworldHint() ? '' : 'none';
   root.style.display = '';
   listenPointer(doc.defaultView, true);
   return true;
@@ -1105,6 +1124,7 @@ const lookOf = (m) => {
   if (k === 'yard') return k;   // YARDS-FOUND: a town's Stable or Wagon Yard
   if (k === 'building') return k;
   if (k === 'quest') return k;   // OW-QUEST: a quest's place
+  if (k === 'track') return k;   // WAYS-W1: Overworld Tracks & Fog spoor & campfire smoke
   return k === 'place' || k === 'far' || k === 'dest' || k === 'target' || k === 'party' || k === 'lair' || k === 'band' || k === 'raider' || k === 'camp' ? k : 'traveller';
 };
 /** OW-THEME (2026-09-28, Mac: "The overworld ui needs to follow enhanced ui theme"): the plates' stone - the Enhanced
@@ -1427,7 +1447,9 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
   setHover(hover);
   showMarkTip(hover ? placed.find((q) => q.m.key === hover)?.m.tip ?? null : null, pointer, vw, vh);   // SEAT-TIP: a seat's card while its plate is under the pointer
   // the picture this frame would draw: unchanged (a camera at rest), the canvas already shows it
-  const sig = [bw, bh, hover ?? ''];
+  const hasDangerTrack = placed.some((q) => q.look === 'track' && q.m.danger);
+  const pulseTick = hasDangerTrack ? Math.floor(Date.now() / 160) : 0;
+  const sig = [bw, bh, hover ?? '', pulseTick];
   for (const q of placed) sig.push(q.m.key, q.x, q.y, q.held ? Math.round(q.held.angle) : 999, q.m.label ?? '', q.m.sub ?? '', q.m.kind ?? '', q.bk, q.fade ? 1 : 0, q.m.kin ?? '', q.m.hub ? 1 : 0, q.m.color ?? '', q.m.skull ?? '');   // OW-KIN, OW-HUBS; WAYPOINTS: a flag's colour; PVP-SKULL
   for (const q of placed) if (q.m.pick) nextHits.push({ key: q.m.key, ...pickBox(q, vw) });   // BOUNTY-SNAP: a bounty's on its ring alone
   hits = nextHits;
@@ -1444,7 +1466,7 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
   for (const q of placed) {
     const { m, held, x, y, look } = q;
     g.globalAlpha = q.fade ? TV_UNDER_HUD_ALPHA : 1;   // OW-EDGES: faint where it would lie over the compass or the hotbar
-    const color = look === 'gather' ? (m.color ?? C.brass) : look === 'party' ? C.party : look === 'traveller' ? C.traveller : look === 'lair' ? C.lair : look === 'band' ? C.band : look === 'raider' ? C.raider : look === 'stranger' ? C.stranger : look === 'camp' ? C.camp : look === 'bounty' ? C.bounty : look === 'quest' ? QUEST_MARK_CSS : look === 'waypoint' ? waypointCss(m.color) : look === 'wayfarer' ? (/\b(fight|hideout)\b/.test(m.kind ?? '') ? C.band : C.wayfarer) : C.brass;   // OWS3: a raider in the cinnabar; OW6: a camp in the ember; LW3: a party on the road in its dust (LW4: beset, in the bands' red)
+    const color = look === 'gather' ? (m.color ?? C.brass) : look === 'party' ? C.party : look === 'traveller' ? C.traveller : look === 'lair' ? C.lair : look === 'band' ? C.band : look === 'raider' ? C.raider : look === 'stranger' ? C.stranger : look === 'camp' ? C.camp : look === 'bounty' ? C.bounty : look === 'quest' ? QUEST_MARK_CSS : look === 'waypoint' ? waypointCss(m.color) : look === 'track' ? (m.smoke ? '#cfc8ba' : m.danger ? '#e25c3e' : '#c89b52') : look === 'wayfarer' ? (/\b(fight|hideout)\b/.test(m.kind ?? '') ? C.band : C.wayfarer) : C.brass;   // OWS3: a raider in the cinnabar; OW6: a camp in the ember; LW3: a party on the road in its dust (LW4: beset, in the bands' red)
     g.fillStyle = color; g.strokeStyle = '#000'; g.lineWidth = 1;
     if (held) {   // the arrow, turned the way it lies (0 up, clockwise)
       g.save(); g.translate(x, y); g.rotate((held.angle * Math.PI) / 180);
@@ -1491,6 +1513,69 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
         g.beginPath(); g.rect(x - r - 1, y - r + 1, r * 2 + 2, r * 1.4); g.fill(); g.stroke();
         for (const wx of [x - r * 0.55, x + r * 0.55]) { g.beginPath(); g.arc(wx, y + r * 0.6, r * 0.42, 0, Math.PI * 2); g.fill(); g.stroke(); }
       } else packGlyph(g, x, y);   // OW-GLYPHS: pilgrims, a pedlar - their pack (LW3's square)
+    } else if (look === 'track') {   // WAYS-W1: Overworld Tracks & Fog — spoor dots, directional chevron, danger-tip pulse, or camp smoke curl
+      const baseAlpha = q.fade ? TV_UNDER_HUD_ALPHA : 1;
+      if (m.smoke) {
+        // Rising campfire smoke curl (unaware wilderness camp)
+        g.save();
+        g.globalAlpha = baseAlpha * 0.85;
+        g.strokeStyle = '#000';
+        g.lineWidth = 3.2;
+        g.beginPath();
+        g.moveTo(x, y + 4);
+        g.bezierCurveTo(x - 5, y - 1, x + 5, y - 7, x - 2, y - 13);
+        g.stroke();
+        g.strokeStyle = color;
+        g.lineWidth = 1.8;
+        g.stroke();
+        g.beginPath();
+        g.arc(x - 2, y - 14, 2.2, 0, Math.PI * 2);
+        g.fillStyle = color;
+        g.fill();
+        if (m.danger) {
+          const pulse = 0.5 + 0.5 * Math.sin(Date.now() * 0.008);
+          g.beginPath();
+          g.arc(x, y, 7 + pulse * 4, 0, Math.PI * 2);
+          g.strokeStyle = 'rgba(226, 92, 62, 0.75)';
+          g.lineWidth = 1.5;
+          g.stroke();
+        }
+        g.restore();
+      } else if (m.tipPoint) {
+        // Leading spoor chevron + optional <340m danger-tip pulse
+        const ang = Number.isFinite(m.heading) ? m.heading : 0;
+        g.save();
+        g.globalAlpha = baseAlpha;
+        if (m.danger) {
+          const pulse = 0.5 + 0.5 * Math.sin(Date.now() * 0.009);
+          g.beginPath();
+          g.arc(x, y, 6 + pulse * 5, 0, Math.PI * 2);
+          g.strokeStyle = 'rgba(226, 92, 62, 0.85)';
+          g.lineWidth = 1.8;
+          g.stroke();
+        }
+        g.translate(x, y);
+        g.rotate(ang);
+        g.beginPath();
+        g.moveTo(0, -6);
+        g.lineTo(5, 4);
+        g.lineTo(0, 1);
+        g.lineTo(-5, 4);
+        g.closePath();
+        g.fill();
+        g.stroke();
+        g.restore();
+      } else {
+        // Trailing spoor dot faded by age01 (0 oldest -> 1 newest)
+        const age = Number.isFinite(m.age01) ? Math.max(0.25, Math.min(1, m.age01)) : 0.6;
+        g.save();
+        g.globalAlpha = baseAlpha * age * 0.85;
+        g.beginPath();
+        g.arc(x, y, 2.3 + age * 1.2, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+        g.restore();
+      }
     } else if (look === 'building') {
       // text-only building label over roof/gate (no dot)
     } else {

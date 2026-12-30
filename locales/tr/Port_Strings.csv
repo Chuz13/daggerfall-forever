@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Kıyıdan fırtınalar hızla kopup geliyor. Karanlık
 merchant.wayfaring.rumor4,Büyük şehirler arasında ticaret canlı — kaliteli çelik ve simya otları iyi akçe ediyor.
 merchant.wayfaring.noCoin,Tüccarın tüm bu mallar için yeterli sikkesi yok.
 frontier.door.barredTag,Sürgülü
+settings.sec.ways,Tamriel Yolları
+menu.dep.needWays,Tamriel Yolları gerektirir
+menu.dep.needWayRanger,Korucu Yolu gerektirir
+menu.dep.needWayDruid,Druid Yolu gerektirir
+features.dffWays.title,Tamriel Yolları
+features.dffWays.note,"Tamriel’in 71 bölgesinde canlı meslek yollarını açar: Duraklat > Gelişim > Yollar ekranında eylemler ve sinerjilerle Yolları keşfet, yemin et ve ustalaş. İstediğin zaman güvenle değiştirilebilir."
+features.dffWaysOathLimit.title,Aktif Yol Yemini Sınırı
+features.dffWaysOathLimit.note,"Aynı anda kaç Yolun aktif kalacağını seç: Sınırsız (tümü), Çift Yemin (2) veya Tek Yemin (1). Sınırı düşürmek fazla Yolları ilerleme kaybı olmadan uykuya alır."
+features.dffWaysOathLimit.unbound,Sınırsız
+features.dffWaysOathLimit.dual,Çift Yemin (2)
+features.dffWaysOathLimit.single,Tek Yemin (1)
+features.dffWaysDiscovery.title,Yol Keşfi
+features.dffWaysDiscovery.note,"Doğal: eylemler, dünya işaretleri ve risalelerle Yolları ortaya çıkarır. Açık: 1. seviyeden itibaren etkin tüm Yolları Duraklat > Gelişim > Yollar içinde açar."
+features.dffWaysDiscovery.organic,Doğal
+features.dffWaysDiscovery.open,Açık
+features.dffWaysTenets.title,İlkeler ve Uyum
+features.dffWaysTenets.note,"Yemin edilen Yolların ilkeleriyle rol uyumunu izler: Uyumlu ek eylem verir, Uyumsuz ise telafi edene kadar ayinleri zayıflatır. Kapalı Uyum değişimlerini durdurur."
+features.dffWaysTenets.gentle,Yumuşak
+features.dffWaysTenets.strict,Katı
+features.dffWaysOverworldTracking.title,Üst Dünya: İzler ve Sis
+features.dffWaysOverworldTracking.note,"Üst dünya görünümündeki uzak düşman simgelerini taze izler, kamp ateşi dumanı ve gerçek görüş hattıyla değiştirir. Sürükleyici izleri de gizler; Klasik Simgeler tümünü geri getirir."
+features.dffWaysOverworldTracking.tracks,İzler ve Sis
+features.dffWaysOverworldTracking.immersive,Sürükleyici
+features.dffWaysOverworldTracking.classic,Klasik Simgeler
+features.dffWays3dTracks.title,3B Dünya İzleri
+features.dffWays3dTracks.note,"Araziye ve zindan zeminlerine hayvan izleri, çizme izleri, kan yolları ve patika işaretleri yansıtır. Hafif yoğunluğu azaltır; Kapalı 3B izleri gizler."
+features.dffWays3dTracks.on,Açık
+features.dffWays3dTracks.subtle,Hafif
+features.dffWayRanger.title,Korucu Yolu
+features.dffWayRanger.note,"Korucu çağrısını açar: özel oklar, Av İşareti takibi, yaban becerileri, pusudan kaçınma ve avcı lütufları."
+features.dffWayRangerBow.title,Korucu Yay Ritmi
+features.dffWayRangerBow.note,"Yaylara daha yüksek isabet, daha hızlı ok ve taktik atışlar veren altın çekiş penceresi ekler. Hafif bonusları yumuşatır; Kapalı standart zamanlamayı kullanır."
+features.dffWayRangerBow.full,Tam
+features.dffWayRangerBow.subtle,Hafif
+features.dffWayRangerTraps.title,Korucu Tuzakları ve Kapanları
+features.dffWayRangerTraps.note,"Yeniden kullanılabilir ayı kapanları, dikenli çiviler, zift ateşi çömlekleri, av yemleri ve ayaz-spor tuzakları üretip kurmayı sağlar."
+features.dffWayDruid.title,Druid Yolu
+features.dffWayDruid.note,"Druid çağrısını açar: üçüncü şahıs vahşi suretler, yabani lapalar, hayvan yoldaşlar ve Tamriel genelinde koru bekçiliği."
+features.dffWayDruidShapeshift.title,Druid Vahşi Suretleri
+features.dffWayDruidShapeshift.note,"Tam yaratık animasyonlarıyla üçüncü şahıs görüşte Orman Kurdu, Büyük Ayı, Dev Yarasa ve Dikenli Spriggan suretlerine bürünmeyi sağlar."
+features.dffWayDruidWildbond.title,Vahşi Bağ Hayvan Yoldaşları
+features.dffWayDruidWildbond.note,"Seninle yolculuk eden, dinlenirken kampını koruyan ve hafif heybe taşıyan sadık vahşi hayvanlarla bağ kurmayı sağlar."
+features.dffWayDruidHerbalism.title,Druid Yaban Bitkiciliği
+features.dffWayDruidHerbalism.note,"Botanik görüşü, nazik hasadı ve canlı lapa, yem, ocak çayı ile koru tohumu üretimini açar."
+features.dffWayDruidNatureEvents.title,Druid Doğa Savunma Olayları
+features.dffWayDruidNatureEvents.note,"Tüm 71 bölgede arındırılacak bozulmuş korular, kaçak avcı kampları, lanetli alfa canavarlar ve kutsal orman anlaşmazlıkları ekler."
+growth.rail.ways,Yollar
+growth.rail.waysSub,Tamriel Çağrıları
+ways.ui.title,Tamriel Yolları
+ways.ui.masterOff,"Tamriel Yolları şu anda kapalı. Yeminli ilerlemen, Ayarlar › DFF › Tamriel Yolları altından yeniden açana kadar güvenle saklanır."
+ways.ui.oathSummaryUnbound,Aktif Yeminler: {count} (Sınırsız)
+ways.ui.oathSummaryLimited,Aktif Yeminler: {count} / {max}
+ways.ui.noActiveOaths,Henüz yemin edilmedi
+ways.ui.activeSynergy,Aktif Sinerji
+ways.ui.synergyNone,Yok
+ways.ui.synergyNeedTwo,2 aktif Yola yemin et
+ways.ui.sheetEpithet,Karakter Unvanı
+ways.ui.epithetNone,Yok
+ways.ui.statusActive,Aktif · D-{roman}
+ways.ui.statusDormantLimit,Uykuda (Sınır) · D-{roman}
+ways.ui.statusDormant,Uykuda · D-{roman}
+ways.ui.statusDiscovered,Keşfedildi
+ways.ui.statusRumor,Söylenti
+ways.ui.statusDisabled,Devre Dışı
+ways.ui.comingSoon,Gelecek kroniklerde
+ways.ui.comingSoonDesc,"Bu çağrının fısıltıları Tamriel yollarında dolaşıyor, ancak ayinleri, araçları ve sınavları henüz tam olarak açılmadı."
+ways.ui.btnSwear,Yemin Et
+ways.ui.btnReaffirm,Yemini Yenile
+ways.ui.btnMakePrimary,Birincil Yap
+ways.ui.btnRelease,Azat Ayini
+ways.ui.oathBlocked,Bu yemin şu anda edilemez.
+ways.ui.releaseAsk,{way} yeminin çözülsün mü?
+ways.ui.releaseNote,"Derecen, eylemlerin ve lütufların güvenle uykuda kalır ve sonra yenilenebilir."
+ways.ui.rumorHint,"Bu çağrıyı saha eylemleri, dünya işaretleri veya Tamriel’de bulunan risalelerle ortaya çıkar."
+ways.ui.disabledHint,Bu Yol Ayarlar › DFF › Tamriel Yolları altında kapalı.
+ways.ui.rankLadder,Dereceler I – V
+ways.ui.rankGateInit,Sv.{lv}
+ways.ui.rankGate,{deeds} eylem · Sv.{lv} / Yet. {sk}
+ways.ui.deedsTitle,Eylemler ve İlerleme
+ways.ui.maxRankReached,Derece V Ustalığı ({deeds} eylem)
+ways.ui.deedProgress,{deeds} / {next} eylem ({pct}%)
+ways.ui.bucketCraft,Zanaat ve Pratik
+ways.ui.dailyCraft,Bugün: {day} / {cap}
+ways.ui.bucketField,Saha Eylemleri
+ways.ui.bucketFieldNote,Layık düşmanlar ve saha işleri
+ways.ui.bucketMilestone,Dünya Dönüm Noktaları
+ways.ui.bucketMilestoneNote,"Sınırsız · Korular, ödüller, odaklar"
+ways.ui.tenetsTitle,İlkeler ve Uyum
+ways.ui.harmonyAttuned,Uyumlu
+ways.ui.harmonyBalanced,Dengeli
+ways.ui.harmonyDiscordant,Uyumsuz
+ways.ui.boonsTitle,Dereceye Göre Lütuflar
+ways.rest.reflect,Yolların Üzerine Düşün
+ways.hud.meta,Tamriel Yolu
+ways.hud.quarry,Av İşaretlendi
+ways.hud.traps,Kurulu Tuzaklar
+ways.overworld.hintTitle,İzler ve Sis
+ways.overworld.hintBody,Uzak düşman grupları artık uzaktan görünmüyor. Yabanda taze izleri ve kamp ateşi dumanını izle ya da Ayarlar › DFF › Tamriel Yolları içinden Klasik Simgelere dön.
+ways.overworld.hintDismiss,Anlaşıldı
+ways.overworld.trackLabel,Taze İzler
+ways.overworld.dangerTrackLabel,Yakında Taze İzler
+ways.overworld.smokeLabel,Uzak Kamp Ateşi Dumanı
+ways.log.discovered,{way} keşfedildi. İlkelerini incelemek için Duraklat › Gelişim › Yollar ekranını aç.
+ways.log.sworn,{way} yeminini ettin.
+ways.log.released,{way} için Azat Ayini uyguladın. İlerlemen uykuda saklanıyor.
+ways.log.rankUp,Eylemlerin seni {way} içinde {rank}. dereceye yükseltti.
+ways.log.limitDormant,Yemin sınırı düşürüldü: {way} tüm ilerlemesi korunarak uykuya geçti.
+ways.log.limitRestored,Yemin sınırı artırıldı: {way} yeniden uyandı.
+ways.primer.druid.title,Wyrd Fısıltıları
+ways.primer.ranger.title,İz Sürücünün Almanağı
+ways.primer.corsair.title,Iliac Gelgiti Mektupları
+ways.primer.artificer.title,Zanaatkarın Defteri
+ways.primer.vigilant.title,Gümüş Nöbet Kronikleri
+ways.primer.ansei.title,Çemberler Kitabından Seçmeler
+ways.ui.oathLimitReached,Aktif yemin sınırın dolu. Bir aktif Yolu bırak veya Ayarlardan sınırı yükselt.
+ways.druid.name,Druid Yolu
+ways.druid.short,Druid
+ways.druid.desc,"Biçim değiştirme, yaban bitkiciliği, bağlı hayvanlar ve Tamriel’in canlı korularının bekçiliği."
+ways.druid.rank.1,Fidan
+ways.druid.rank.2,Koru Gezgini
+ways.druid.rank.3,Wyrd Bakıcısı
+ways.druid.rank.4,Öz Odun Koruyucusu
+ways.druid.rank.5,Başdruid
+ways.druid.tenet.1,Bozulmuş koruları arındır ve yabanın çağrısına yanıt ver.
+ways.druid.tenet.2,Amaçla avlan; asla gereksiz zulümle hayvan katletme.
+ways.druid.tenet.3,"Döngüyü bozmadan yağmur, ayaz ve güneşin içinden hafifçe yürü."
+ways.druid.boon.r1a.name,Sürü Adımı
+ways.druid.boon.r1a.desc,Vahşi arazide daha rahat dayanıklılık ve çevik adımlar.
+ways.druid.boon.r1b.name,Nazik Hasat
+ways.druid.boon.r1b.desc,Daha güçlü saha bitkiciliği ve kötü havaya direnç.
+ways.druid.boon.r2a.name,Demirkabuk Deri
+ways.druid.boon.r2a.desc,Fiziksel darbelere karşı daha sert doğal dayanıklılık.
+ways.druid.boon.r2b.name,İnin Sesi
+ways.druid.boon.r2b.desc,Evcil hayvanlarla daha derin bağ ve yabanda sakinlik.
+ways.druid.boon.r3a.name,Ay Işığı Dişi
+ways.druid.boon.r3a.desc,Gece göğü altında daha keskin yırtıcı vuruşlar.
+ways.druid.boon.r3b.name,Yenilenme Özsuyu
+ways.druid.boon.r3b.desc,Daha güçlü şifalı otlar ve daha yumuşak yorgunluk toparlanması.
+ways.druid.boon.r4a.name,Diken Muhafızı
+ways.druid.boon.r4a.desc,Artmış büyü direnci ve doğal koruma.
+ways.druid.boon.r4b.name,Gecekanat Görüşü
+ways.druid.boon.r4b.desc,Karanlıkta keskin duyular ve yüksekten daha yumuşak inişler.
+ways.druid.boon.r5a.name,İlkel Zirve
+ways.druid.boon.r5a.desc,Ölümlü sınır dahilinde vahşi surette en yüksek yırtıcılık.
+ways.druid.boon.r5b.name,Wyrd’in Kadimi
+ways.druid.boon.r5b.desc,"Doğa ile geniş uyum; ayaz, sıcak ve zehre karşı direnç."
+ways.ranger.name,Korucu Yolu
+ways.ranger.short,Korucu
+ways.ranger.desc,"Özel oklar, yay ritmi, saha tuzakları, av takibi ve yaban hayatta kalma ustalığı."
+ways.ranger.rank.1,Öncü
+ways.ranger.rank.2,İz Sürücü
+ways.ranger.rank.3,Pusu Avcısı
+ways.ranger.rank.4,Yaban Muhafızı
+ways.ranger.rank.5,Usta Avcı
+ways.ranger.tenet.1,Çelik çekmeden toprağı oku; avını tanı.
+ways.ranger.tenet.2,"Her eyalet için sadak, kapan ve kampı hazır tut."
+ways.ranger.tenet.3,Tamriel yollarında darda kalan yolculara yardım et.
+ways.ranger.boon.r1a.name,Uzak Görüş
+ways.ranger.boon.r1a.desc,Dünya haritasında daha geniş görüş ve daha sağlam ok nişanı.
+ways.ranger.boon.r1b.name,Yumuşak Taban
+ways.ranger.boon.r1b.desc,Daha sessiz adımlar ve uzun yürüyüşlerde daha az yorgunluk.
+ways.ranger.boon.r2a.name,Okçu Zanaatı
+ways.ranger.boon.r2a.desc,Daha ölümcül yay ritmi ve daha temiz bırakış.
+ways.ranger.boon.r2b.name,Tuzakçı Elleri
+ways.ranger.boon.r2b.desc,Daha hızlı tuzak kurulumu ve daha sağlam saha kapanları.
+ways.ranger.boon.r3a.name,Avcı Odağı
+ways.ranger.boon.r3a.desc,İşaretli ava karşı artmış isabet.
+ways.ranger.boon.r3b.name,Kamp Ustalığı
+ways.ranger.boon.r3b.desc,Açık havada barınırken soğuk ve yağışa daha güçlü direnç.
+ways.ranger.boon.r4a.name,Çarpışma Adımı
+ways.ranger.boon.r4a.desc,Gelişmiş sıyrılma ve sıyıran darbelerden daha az hasar.
+ways.ranger.boon.r4b.name,Rüzgâr Okuyucu
+ways.ranger.boon.r4b.desc,Hava koşullarına ve pusulara karşı daha sağlam duruş.
+ways.ranger.boon.r5a.name,Yürek Avcısı
+ways.ranger.boon.r5a.desc,Yayda ve pusu isabetinde en üst düzey ustalık.
+ways.ranger.boon.r5b.name,Patikanın Efendisi
+ways.ranger.boon.r5b.desc,"Yaban izinde benzersiz dayanıklılık, farkındalık ve hâkimiyet."
+ways.corsair.name,Korsan Yolu
+ways.corsair.short,Korsan
+ways.corsair.desc,"Pala ve tabanca temposu, denizci dengesi, kıyı haritaları ve cesur korsanlık beratları."
+ways.corsair.rank.1,Tayfa
+ways.corsair.rank.2,Başıbozuk Denizci
+ways.corsair.rank.3,Korsan
+ways.corsair.rank.4,Gelgit Kaptanı
+ways.corsair.rank.5,Deniz Lordu
+ways.corsair.tenet.1,Fırtınayı ve rakip kılıcı göğüsle; güverteyi asla teslim etme.
+ways.corsair.tenet.2,Yeminli mürettebata saygı duy ve gemini denize elverişli tut.
+ways.corsair.tenet.3,Körfezin ötesinde keşfedilmemiş sular ve hazineler ara.
+ways.artificer.name,Zanaatkâr Yolu
+ways.artificer.short,Zanaatkâr
+ways.artificer.desc,"Saha bileme taşları, rün çentikleri, Dwemer yükleri, ganimet sökümü ve ustaca bakım."
+ways.artificer.rank.1,Tamirci
+ways.artificer.rank.2,Çark Ustası
+ways.artificer.rank.3,Rün Demircisi
+ways.artificer.rank.4,Tonal Bilgin
+ways.artificer.rank.5,Büyük Zanaatkâr
+ways.artificer.tenet.1,"Kılıcı, zırhı ve aletleri daima bakımlı tut."
+ways.artificer.tenet.2,Kayıp Dwemer düzeneklerini ve nadir yadigârları ortaya çıkar.
+ways.artificer.tenet.3,Hiçbir parçayı ziyan etme; hurdayı güce dönüştür.
+ways.vigilant.name,Nöbetçi Yolu
+ways.vigilant.short,Nöbetçi
+ways.vigilant.desc,"Gümüşlü yağlar, ışıltılı kalkanlar, canavar bilgisi ve yerleşimleri Daedra ile ölümsüzlerden koruma."
+ways.vigilant.rank.1,Bekçi
+ways.vigilant.rank.2,Fener Taşıyıcı
+ways.vigilant.rank.3,Engizitör
+ways.vigilant.rank.4,Gümüş Şövalye
+ways.vigilant.rank.5,Büyük Nöbetçi
+ways.vigilant.tenet.1,Kasabalılar ile saldıran sürüler arasında dur.
+ways.vigilant.tenet.2,"Huzursuz ölümsüzleri, Daedraları ve yırtıcı dehşetleri avla."
+ways.vigilant.tenet.3,Düşenlere huzurlu istirahat ver ve ölümlü yasayı koru.
+ways.ansei.name,Ansei Yolu
+ways.ansei.short,Ansei
+ways.ansei.desc,"Yokuda Kılıç-Ozanı disiplini: ruh kılıcı odağı, durgun su savuşturmaları ve akıcı çöl adımları."
+ways.ansei.rank.1,Çember Müriti
+ways.ansei.rank.2,Kılıç Öğrencisi
+ways.ansei.rank.3,Çöl Düellocusu
+ways.ansei.rank.4,Çelik Ozanı
+ways.ansei.rank.5,Birinci Derece Ansei
+ways.ansei.tenet.1,"Layık rakiplerle dürüst çelikle karşılaş, asla korkaklıkla değil."
+ways.ansei.tenet.2,Her gün tefekkür ve duruşla bedenini ve ruhunu bile.
+ways.ansei.tenet.3,Yokuda’nın hatırasını tüm diyarlarda vakur bir onurla taşı.
+ways.synergy.wyrd_warden.name,Wyrd Muhafızı
+ways.synergy.wyrd_warden.epithet,Wyrd Muhafızı
+ways.synergy.wyrd_warden.desc,Druid bitkiciliği ile Korucu izciliğini birleştirir: daha derin hayvan bağı ve daha zengin hasat.
+ways.synergy.corsair_scout.name,Korsan-İzci
+ways.synergy.corsair_scout.epithet,Korsan-İzci
+ways.synergy.corsair_scout.desc,Kıyı denizciliği ile yaban izciliğini karada ve kıyıda hızlı çatışmalar için harmanlar.
+ways.synergy.sapper.name,İstihkâmcı
+ways.synergy.sapper.epithet,Saha İstihkâmcısı
+ways.synergy.sapper.desc,Hassas tuzaklar ve özel okları rün mühendisliği ve ağır yük dayanıklılığı ile eşleştirir.
+ways.synergy.witch_hunter.name,Cadı Avcısı
+ways.synergy.witch_hunter.epithet,Cadı Avcısı
+ways.synergy.witch_hunter.desc,Gümüş ok uçları ve av takibini karanlık düşmanlara karşı amansız bilgiyle birleştirir.
+ways.synergy.dawn_warden.name,Şafak Muhafızı
+ways.synergy.dawn_warden.epithet,Şafak Muhafızı
+ways.synergy.dawn_warden.desc,Canlı koruları kutsar ve ölümlü yerleşimleri güneş ışığı direnciyle korur.
+ways.synergy.desert_strider.name,Çöl Gezgini
+ways.synergy.desert_strider.epithet,Çöl Gezgini
+ways.synergy.desert_strider.desc,Yokuda adım tekniğini kurak kumullar ve çetin sınırlarda yorulmaz keşifle birleştirir.
+ways.synergy.dawn_singer.name,Şafak Ozanı
+ways.synergy.dawn_singer.epithet,Şafak Ozanı
+ways.synergy.dawn_singer.desc,Kılıç-Ozanı disiplinini Nöbetçinin ışıklı nöbeti veya Korsanın cesur kılıcıyla kaynaştırır.
+ways.synergy.resonance.name,Çifte Çağrı Uyumu
+ways.synergy.resonance.epithet,İki Yolun Yolcusu
+ways.synergy.resonance.desc,Herhangi iki aktif Yol uyum sağlayarak +%5 daha hızlı eylem ilerlemesi ve çifte unvan verir.

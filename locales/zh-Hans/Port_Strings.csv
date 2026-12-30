@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,风暴从海岸席卷而来很快。天黑前最好找
 merchant.wayfaring.rumor4,各大城市间商贸兴旺——上好精钢和炼金草药都能卖出好价钱。
 merchant.wayfaring.noCoin,商人手上的金币不足以买下这些货物。
 frontier.door.barredTag,已闩锁
+settings.sec.ways,泰姆瑞尔之道
+menu.dep.needWays,需要启用“泰姆瑞尔之道”
+menu.dep.needWayRanger,需要启用“游侠之道”
+menu.dep.needWayDruid,需要启用“德鲁伊之道”
+features.dffWays.title,泰姆瑞尔之道
+features.dffWays.note,在泰姆瑞尔全部 71 个地区启用鲜活的志业体系：在暂停 > 成长 > 之道中发掘、立誓并凭事迹与共鸣精进之道。随时可安全开关。
+features.dffWaysOathLimit.title,激活之道誓约上限
+features.dffWaysOathLimit.note,选择同时生效的之道数量：无上限（全部已立誓）、双誓（2）或单誓（1）。调低上限只会让超出部分休眠，不会丢失进度。
+features.dffWaysOathLimit.unbound,无上限
+features.dffWaysOathLimit.dual,双誓 (2)
+features.dffWaysOathLimit.single,单誓 (1)
+features.dffWaysDiscovery.title,之道发现方式
+features.dffWaysDiscovery.note,自然探索通过事迹、世界征兆与典籍揭晓之道。开放模式从 1 级起即在暂停 > 成长 > 之道中解锁全部已启用之道。
+features.dffWaysDiscovery.organic,自然探索
+features.dffWaysDiscovery.open,开放
+features.dffWaysTenets.title,信条与和谐
+features.dffWaysTenets.note,记录与已立誓之道信条的共鸣：契合给予额外事迹，失谐会减弱仪式直至弥补。关闭则停用和谐变化。
+features.dffWaysTenets.gentle,温和
+features.dffWaysTenets.strict,严格
+features.dffWaysOverworldTracking.title,大地图：足迹与迷雾
+features.dffWaysOverworldTracking.note,将大地图上全知的远距敌方图标替换为新鲜足迹、营火炊烟与真实视野发现。沉浸模式连足迹也隐藏；经典图标恢复全部标记。
+features.dffWaysOverworldTracking.tracks,足迹与迷雾
+features.dffWaysOverworldTracking.immersive,沉浸
+features.dffWaysOverworldTracking.classic,经典图标
+features.dffWays3dTracks.title,3D 世界足迹
+features.dffWays3dTracks.note,在野外地形与地下城地面投射野兽足迹、靴印、血迹与路标刻痕。克制会降低密度；关闭则隐藏 3D 足迹。
+features.dffWays3dTracks.on,开启
+features.dffWays3dTracks.subtle,克制
+features.dffWayRanger.title,游侠之道
+features.dffWayRanger.note,启用游侠志业：特制箭矢、猎物标记追踪、荒野生存技艺、规避伏击与猎手赐福。
+features.dffWayRangerBow.title,游侠拉弓节律
+features.dffWayRangerBow.note,为弓箭加入黄金拉弦窗口，带来更高精度、更快箭速与战术射击。克制放缓加成；关闭沿用标准节奏。
+features.dffWayRangerBow.full,完整
+features.dffWayRangerBow.subtle,克制
+features.dffWayRangerTraps.title,游侠陷阱与套索
+features.dffWayRangerTraps.note,允许制作并布设可回收捕熊夹、荆棘蒺藜、沥青火罐、狩猎诱饵与霜孢套索。
+features.dffWayDruid.title,德鲁伊之道
+features.dffWayDruid.note,启用德鲁伊志业：第三人称野性变形、野外草药敷剂、野兽伙伴与泰姆瑞尔林地守护。
+features.dffWayDruidShapeshift.title,德鲁伊野性变形
+features.dffWayDruidShapeshift.note,允许以第三人称视角化身为林狼、巨熊、巨蝠与荆棘树精，并享有完整生物动画。
+features.dffWayDruidWildbond.title,野性羁绊兽伴
+features.dffWayDruidWildbond.note,允许与忠诚野兽缔结羁绊，随行旅途、在营地休整时警戒并携带轻便鞍袋。
+features.dffWayDruidHerbalism.title,德鲁伊荒野草药术
+features.dffWayDruidHerbalism.note,启用植物视觉、轻柔采摘，以及活体敷剂、诱饵、炉火茶饮与林地种子的野外调配。
+features.dffWayDruidNatureEvents.title,德鲁伊自然守卫事件
+features.dffWayDruidNatureEvents.note,在全部 71 个地区加入待净化的腐化林地、偷猎营地、受诅兽王与圣林纷争。
+growth.rail.ways,之道
+growth.rail.waysSub,泰姆瑞尔志业
+ways.ui.title,泰姆瑞尔之道
+ways.ui.masterOff,“泰姆瑞尔之道”当前已关闭。你的誓约进度已妥善休眠保存，可在设置 › DFF › 泰姆瑞尔之道随时重新开启。
+ways.ui.oathSummaryUnbound,激活誓约：{count}（无上限）
+ways.ui.oathSummaryLimited,激活誓约：{count} / {max}
+ways.ui.noActiveOaths,尚未立下誓约
+ways.ui.activeSynergy,激活共鸣
+ways.ui.synergyNone,无
+ways.ui.synergyNeedTwo,需立誓 2 个激活之道
+ways.ui.sheetEpithet,角色称号
+ways.ui.epithetNone,无
+ways.ui.statusActive,激活 · 阶{roman}
+ways.ui.statusDormantLimit,休眠（上限） · 阶{roman}
+ways.ui.statusDormant,休眠 · 阶{roman}
+ways.ui.statusDiscovered,已发现
+ways.ui.statusRumor,传闻
+ways.ui.statusDisabled,已停用
+ways.ui.comingSoon,待后续篇章展开
+ways.ui.comingSoonDesc,关于此志业的低语已在泰姆瑞尔的道路间流传，但其仪式、器物与试炼尚未全然展开。
+ways.ui.btnSwear,立下誓约
+ways.ui.btnReaffirm,重申誓约
+ways.ui.btnMakePrimary,设为主之道
+ways.ui.btnRelease,解誓仪式
+ways.ui.oathBlocked,当前无法立下此誓约。
+ways.ui.releaseAsk,解除对“{way}”的誓约？
+ways.ui.releaseNote,你的阶位、事迹与赐福将安全休眠保存，日后可随时重申。
+ways.ui.rumorHint,通过野外事迹、世界征兆或散落泰姆瑞尔的入门典籍来发掘此志业。
+ways.ui.disabledHint,该之道已在设置 › DFF › 泰姆瑞尔之道中关闭。
+ways.ui.rankLadder,阶位 I – V
+ways.ui.rankGateInit,{lv} 级
+ways.ui.rankGate,{deeds} 事迹 · {lv} 级 / 技能 {sk}
+ways.ui.deedsTitle,事迹与进度
+ways.ui.maxRankReached,阶位 V 宗师（{deeds} 事迹）
+ways.ui.deedProgress,{deeds} / {next} 事迹（{pct}%）
+ways.ui.bucketCraft,技艺与修习
+ways.ui.dailyCraft,今日：{day} / {cap}
+ways.ui.bucketField,野外事迹
+ways.ui.bucketFieldNote,旗鼓相当的强敌与野外壮举
+ways.ui.bucketMilestone,世界里程碑
+ways.ui.bucketMilestoneNote,无上限 · 林地、悬赏与风波之地
+ways.ui.tenetsTitle,信条与和谐
+ways.ui.harmonyAttuned,契合
+ways.ui.harmonyBalanced,平衡
+ways.ui.harmonyDiscordant,失谐
+ways.ui.boonsTitle,各阶赐福
+ways.rest.reflect,静思己之道
+ways.hud.meta,泰姆瑞尔之道
+ways.hud.quarry,已标记猎物
+ways.hud.traps,已布设陷阱
+ways.overworld.hintTitle,足迹与迷雾
+ways.overworld.hintBody,远处的敌对队伍不再从远方直接显形。在荒野中追踪新鲜足迹与营火炊烟，或前往设置 › DFF › 泰姆瑞尔之道切回经典图标。
+ways.overworld.hintDismiss,明白
+ways.overworld.trackLabel,新鲜足迹
+ways.overworld.dangerTrackLabel,附近有新鲜足迹
+ways.overworld.smokeLabel,远处营火炊烟
+ways.log.discovered,你发掘了{way}。打开暂停 › 成长 › 之道研读其信条。
+ways.log.sworn,你已立下{way}之誓。
+ways.log.released,你已完成{way}的解誓仪式，进度已休眠保存。
+ways.log.rankUp,你的事迹使你在{way}中晋升至第 {rank} 阶。
+ways.log.limitDormant,誓约上限已降低：{way}进入休眠，全部进度均已保留。
+ways.log.limitRestored,誓约上限已提高：{way}重新苏醒。
+ways.primer.druid.title,维尔德低语录
+ways.primer.ranger.title,追踪者年鉴
+ways.primer.corsair.title,伊利亚克潮汐书简
+ways.primer.artificer.title,工匠手账
+ways.primer.vigilant.title,银色守望编年史
+ways.primer.ansei.title,圆环之书摘录
+ways.ui.oathLimitReached,当前激活誓约已达上限。请解除一个激活之道，或在设置中提高上限。
+ways.druid.name,德鲁伊之道
+ways.druid.short,德鲁伊
+ways.druid.desc,野性变形、荒野草药术、羁绊野兽，以及守护泰姆瑞尔的生机林地。
+ways.druid.rank.1,萌芽
+ways.druid.rank.2,林地行者
+ways.druid.rank.3,维尔德护林人
+ways.druid.rank.4,心木守望者
+ways.druid.rank.5,大德鲁伊
+ways.druid.tenet.1,净化腐化林地，回应荒野的呼唤。
+ways.druid.tenet.2,狩猎当有节度，切勿出于无谓残忍屠戮野兽。
+ways.druid.tenet.3,轻步穿行雨雪烈日，不破自然轮回。
+ways.druid.boon.r1a.name,兽群疾步
+ways.druid.boon.r1a.desc,荒野奔行更省耐力，步履更为矫健。
+ways.druid.boon.r1b.name,轻柔采摘
+ways.druid.boon.r1b.desc,更强的野外草药术与恶劣天气抗性。
+ways.druid.boon.r2a.name,铁皮树甲
+ways.druid.boon.r2a.desc,抵御物理打击的自然韧性更强。
+ways.druid.boon.r2b.name,兽穴之声
+ways.druid.boon.r2b.desc,与驯服野兽羁绊更深，身处荒野更加从容。
+ways.druid.boon.r3a.name,月影利牙
+ways.druid.boon.r3a.desc,夜空下的掠食打击更为凌厉。
+ways.druid.boon.r3b.name,新生树汁
+ways.druid.boon.r3b.desc,疗伤草药更见奇效，耐力恢复更温和顺畅。
+ways.druid.boon.r4a.name,荆棘护卫
+ways.druid.boon.r4a.desc,提升魔法抗性与自然护佑。
+ways.druid.boon.r4b.name,夜翼灵视
+ways.druid.boon.r4b.desc,暗夜感知更敏锐，高处坠落更为轻缓。
+ways.druid.boon.r5a.name,太古巅峰
+ways.druid.boon.r5a.desc,在凡人上限内将野性形态的凶猛发挥至极。
+ways.druid.boon.r5b.name,维尔德长老
+ways.druid.boon.r5b.desc,与自然广博相融，抵御严寒、酷热与剧毒。
+ways.ranger.name,游侠之道
+ways.ranger.short,游侠
+ways.ranger.desc,精研特制箭矢、拉弓节律、野外陷阱、猎物追踪与荒野求生技艺。
+ways.ranger.rank.1,斥候
+ways.ranger.rank.2,寻路者
+ways.ranger.rank.3,潜行猎手
+ways.ranger.rank.4,荒野巡守
+ways.ranger.rank.5,狩猎宗师
+ways.ranger.tenet.1,拔刃之前先读大地，洞悉你的猎物。
+ways.ranger.tenet.2,无论身赴哪省，常备箭袋、套索与营具。
+ways.ranger.tenet.3,扶助泰姆瑞尔大路上遭逢危难的旅人。
+ways.ranger.boon.r1a.name,远望之眼
+ways.ranger.boon.r1a.desc,大地图侦察距离更远，拉弓瞄准更稳。
+ways.ranger.boon.r1b.name,轻步无声
+ways.ranger.boon.r1b.desc,脚步更悄然，长途跋涉不易疲惫。
+ways.ranger.boon.r2a.name,制箭匠艺
+ways.ranger.boon.r2a.desc,拉弓节律更具杀伤，撒放更为利落。
+ways.ranger.boon.r2b.name,巧手捕兽
+ways.ranger.boon.r2b.desc,布置陷阱更快，野外套索更坚固耐用。
+ways.ranger.boon.r3a.name,猎手专注
+ways.ranger.boon.r3a.desc,对已标记猎物的命中精度显著提高。
+ways.ranger.boon.r3b.name,扎营老手
+ways.ranger.boon.r3b.desc,露宿野外时更能抵御严寒与潮湿。
+ways.ranger.boon.r4a.name,游击步法
+ways.ranger.boon.r4a.desc,闪避更灵活，降低擦伤所受的伤害。
+ways.ranger.boon.r4b.name,听风辨势
+ways.ranger.boon.r4b.desc,面对风雨与伏击时步伐更加沉稳。
+ways.ranger.boon.r5a.name,穿心之箭
+ways.ranger.boon.r5a.desc,弓术与伏击精准度臻至化境。
+ways.ranger.boon.r5b.name,荒径之主
+ways.ranger.boon.r5b.desc,无与伦比的耐力、警觉与荒野掌控力。
+ways.corsair.name,海盗之道
+ways.corsair.short,海盗
+ways.corsair.desc,弯刀与手铳节拍、海员步态、沿岸海图以及纵横各海的私掠特许状。
+ways.corsair.rank.1,水手
+ways.corsair.rank.2,自由海盗
+ways.corsair.rank.3,私掠船员
+ways.corsair.rank.4,潮汐船长
+ways.corsair.rank.5,海洋领主
+ways.corsair.tenet.1,迎面直击风暴与敌刃，绝不退让甲板。
+ways.corsair.tenet.2,善待立誓船员，令爱船常保适航。
+ways.corsair.tenet.3,探索海湾之外的未知海域与失落宝藏。
+ways.artificer.name,工匠之道
+ways.artificer.short,工匠
+ways.artificer.desc,随身磨刀石、符文刻痕、锻莫充能、装备拆解与宗师级养护。
+ways.artificer.rank.1,修补匠
+ways.artificer.rank.2,齿轮师
+ways.artificer.rank.3,符文铁匠
+ways.artificer.rank.4,音律学者
+ways.artificer.rank.5,大工匠
+ways.artificer.tenet.1,令刀锋、甲胄与器具常保精良状态。
+ways.artificer.tenet.2,发掘失落的锻莫机关与珍稀遗物。
+ways.artificer.tenet.3,不弃任何残料，化废铁为利器。
+ways.vigilant.name,守望者之道
+ways.vigilant.short,守望者
+ways.vigilant.desc,银辉剑油、耀光护盾、除魔学识，以及抵御魔族与亡灵的城镇防卫。
+ways.vigilant.rank.1,巡夜人
+ways.vigilant.rank.2,执灯者
+ways.vigilant.rank.3,审判官
+ways.vigilant.rank.4,银盾骑士
+ways.vigilant.rank.5,大守望者
+ways.vigilant.tenet.1,挺身立于城镇百姓与来犯大军之间。
+ways.vigilant.tenet.2,猎杀躁动亡灵、魔族与嗜血梦魇。
+ways.vigilant.tenet.3,赐予亡者安息，维护凡尘法度。
+ways.ansei.name,剑圣安塞之道
+ways.ansei.short,安塞
+ways.ansei.desc,尤库达剑歌者之道：灵能剑锋、静水招架与行云流水的沙海步法。
+ways.ansei.rank.1,圆环初徒
+ways.ansei.rank.2,习剑者
+ways.ansei.rank.3,沙海决斗家
+ways.ansei.rank.4,钢铁歌者
+ways.ansei.rank.5,一阶安塞
+ways.ansei.tenet.1,以堂堂正正之钢迎战劲敌，绝不怯懦。
+ways.ansei.tenet.2,每日以冥想与架势砥砺身心。
+ways.ansei.tenet.3,携尤库达的沉静尊严行走天下诸邦。
+ways.synergy.wyrd_warden.name,维尔德守护者
+ways.synergy.wyrd_warden.epithet,维尔德守护者
+ways.synergy.wyrd_warden.desc,融合德鲁伊草药术与游侠追踪术：兽伴羁绊更深、采集更丰沛、荒野直觉更敏锐。
+ways.synergy.corsair_scout.name,海盗斥候
+ways.synergy.corsair_scout.epithet,海盗斥候
+ways.synergy.corsair_scout.desc,融汇沿岸航海与荒野追踪，无论陆地还是海岸皆能疾速交锋。
+ways.synergy.sapper.name,工兵
+ways.synergy.sapper.epithet,野战工兵
+ways.synergy.sapper.desc,将精密陷阱、特制箭矢与符文工程及负重耐力融为一体。
+ways.synergy.witch_hunter.name,猎巫人
+ways.synergy.witch_hunter.epithet,猎巫人
+ways.synergy.witch_hunter.desc,以银质箭头与猎物追缉配合不屈的除魔学识，直击黑暗强敌。
+ways.synergy.dawn_warden.name,黎明守护者
+ways.synergy.dawn_warden.epithet,黎明守护者
+ways.synergy.dawn_warden.desc,祝圣生机林地，并以日光般的坚韧庇护凡人聚落。
+ways.synergy.desert_strider.name,沙海行者
+ways.synergy.desert_strider.epithet,沙海行者
+ways.synergy.desert_strider.desc,将尤库达步法与不知疲倦的侦察相合，纵横沙丘与险峻边疆。
+ways.synergy.dawn_singer.name,黎明歌者
+ways.synergy.dawn_singer.epithet,黎明歌者
+ways.synergy.dawn_singer.desc,融合剑歌者修为与守望者的辉光警戒或海盗的凌厉刀锋。
+ways.synergy.resonance.name,双道共鸣
+ways.synergy.resonance.epithet,双道行者
+ways.synergy.resonance.desc,任意两个激活之道皆可共鸣，使事迹成长加快 +5% 并获得双道称号。

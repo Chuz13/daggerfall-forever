@@ -188,6 +188,7 @@ export function measureBlowTops() {
     mastery: masteryBlowTop(),
     martial: MARTIAL_BLOW_MOST,
     racial: 25, // Nord <35% HP & Wood Elf unaware sneak blow (+25% in racialOverhaul.js)
+    ways: 45, // Ways of Tamriel shared 6-Way pool (+45% max in waysFolds.js)
   };
 }
 /** THE GUARDS' KEEPS, the least share of a hurt each registry leaves (playerEntity.js playerDamageMods). */
@@ -198,6 +199,7 @@ export function measureGuardKeeps() {
     firmament: 1 + Math.min(STAT_DEFS.blowTaken.min, STAT_DEFS.spellTaken.min) / 100,
     martial: 1 - lighterTop(MARTIAL_NUMBERS) / 100,
     arcane: 1 - lighterTop(PATH_NUMBERS) / 100,
+    ways: 0.8, // Ways of Tamriel shared 6-Way guard pool (20% max off in waysFolds.js)
   };
 }
 // ── every number a power or a set tier carries, and the role it plays ────────────────────────────────────────────

@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Sztormy szybko nadciągają znad wybrzeża. Lepiej zna
 merchant.wayfaring.rumor4,Handel między wielkimi miastami kwitnie — dobra stal i zioła alchemiczne dają niezły zarobek.
 merchant.wayfaring.noCoin,Kupiec nie ma dość monet na wszystkie te towary.
 frontier.door.barredTag,Zaryglowane
+settings.sec.ways,Ścieżki Tamriel
+menu.dep.needWays,Wymaga „Ścieżek Tamriel”
+menu.dep.needWayRanger,Wymaga „Ścieżki Zwiadowcy”
+menu.dep.needWayDruid,Wymaga „Ścieżki Druida”
+features.dffWays.title,Ścieżki Tamriel
+features.dffWays.note,"Włącza żywe powołania we wszystkich 71 regionach Tamriel: odkrywaj, ślubuj i doskonal Ścieżki czynami oraz synergiami w Pauza > Rozwój > Ścieżki. Bezpieczne do przełączenia w dowolnej chwili."
+features.dffWaysOathLimit.title,Limit aktywnych Ścieżek
+features.dffWaysOathLimit.note,"Wybierz, ile Ścieżek może działać naraz: Bez limitu (wszystkie), Podwójna przysięga (2) lub Jedna przysięga (1). Obniżenie limitu usypia nadmiarowe bez utraty postępu."
+features.dffWaysOathLimit.unbound,Bez limitu
+features.dffWaysOathLimit.dual,Podwójna przysięga (2)
+features.dffWaysOathLimit.single,Jedna przysięga (1)
+features.dffWaysDiscovery.title,Odkrywanie Ścieżek
+features.dffWaysDiscovery.note,"Naturalne odkrywa Ścieżki poprzez czyny, znaki w świecie i traktaty. Otwarte udostępnia wszystkie włączone Ścieżki w Pauza > Rozwój > Ścieżki od 1. poziomu."
+features.dffWaysDiscovery.organic,Naturalne
+features.dffWaysDiscovery.open,Otwarte
+features.dffWaysTenets.title,Zasady i Harmonia
+features.dffWaysTenets.note,"Śledzi zgodność z zasadami ślubowanych Ścieżek: Zestrojenie przyspiesza czyny, a Dysonsans przygasa obrzędy do zadośćuczynienia. Wył. wyłącza zmiany Harmonii."
+features.dffWaysTenets.gentle,Łagodny
+features.dffWaysTenets.strict,Surowy
+features.dffWaysOverworldTracking.title,Mapa świata: tropy i mgła
+features.dffWaysOverworldTracking.note,"Zastępuje wszechwiedzące ikony odległych wrogów świeżymi tropami, dymem ognisk i uczciwą widocznością. Immersyjny ukrywa też tropy; Klasyczne ikony przywracają wszystkie znaczniki."
+features.dffWaysOverworldTracking.tracks,Tropy i mgła
+features.dffWaysOverworldTracking.immersive,Immersyjny
+features.dffWaysOverworldTracking.classic,Klasyczne ikony
+features.dffWays3dTracks.title,Tropy 3D w świecie
+features.dffWays3dTracks.note,"Wyświetla tropy zwierząt, ślady butów, krwawe smugi i nacięcia na terenie oraz posadzkach lochów. Subtelne zmniejszają gęstość; Wył. ukrywa tropy 3D."
+features.dffWays3dTracks.on,Wł.
+features.dffWays3dTracks.subtle,Subtelne
+features.dffWayRanger.title,Ścieżka Zwiadowcy
+features.dffWayRanger.note,"Włącza powołanie Zwiadowcy: specjalne strzały, Naznaczenie Zwierzyny, sztukę przetrwania, unikanie zasadzek i dary łowcy."
+features.dffWayRangerBow.title,Rytm łuku Zwiadowcy
+features.dffWayRangerBow.note,"Dodaje złote okno naciągu łuku z większą celnością, szybszymi strzałami i taktycznymi strzałami. Subtelny łagodzi premie; Wył. przywraca standardowy rytm."
+features.dffWayRangerBow.full,Pełny
+features.dffWayRangerBow.subtle,Subtelny
+features.dffWayRangerTraps.title,Pułapki i sidła Zwiadowcy
+features.dffWayRangerTraps.note,"Pozwala tworzyć i zastawiać wielorazowe wnyki na niedźwiedzie, kolczatki, garnki ze smołą, przynęty i mroźno-zarodnikowe sidła."
+features.dffWayDruid.title,Ścieżka Druida
+features.dffWayDruid.note,"Włącza powołanie Druida: dzikie postacie w widoku z trzeciej osoby, polowe okłady, zwierzęcych towarzyszy i opiekę nad gajami Tamriel."
+features.dffWayDruidShapeshift.title,Dzikie postacie Druida
+features.dffWayDruidShapeshift.note,"Pozwala przemieniać się w Leśnego Wilka, Wielkiego Niedźwiedzia, Wielkiego Nietoperza i Cierniowego Spriggana w widoku z trzeciej osoby z pełnymi animacjami stworzeń."
+features.dffWayDruidWildbond.title,Towarzysze Dzikiej Więzi
+features.dffWayDruidWildbond.note,"Pozwala zjednywać wierne dzikie bestie, które wędrują u twego boku, strzegą obozu podczas odpoczynku i noszą lekkie sakwy."
+features.dffWayDruidHerbalism.title,Zielarstwo Druida
+features.dffWayDruidHerbalism.note,"Włącza botaniczny wzrok, ostrożny zbiór ziół i polowe wytwarzanie żywych okładów, przynęt, naparów ogniska i nasion gaju."
+features.dffWayDruidNatureEvents.title,Wydarzenia obrony natury
+features.dffWayDruidNatureEvents.note,"Dodaje skażone gaje do oczyszczenia, obozy kłusowników, przeklęte bestie alfa i spory o święte lasy we wszystkich 71 regionach."
+growth.rail.ways,Ścieżki
+growth.rail.waysSub,Powołania Tamriel
+ways.ui.title,Ścieżki Tamriel
+ways.ui.masterOff,"Ścieżki Tamriel są obecnie wyłączone. Twój postęp spoczywa bezpiecznie, dopóki nie włączysz ich ponownie w Ustawienia › DFF › Ścieżki Tamriel."
+ways.ui.oathSummaryUnbound,Aktywne przysięgi: {count} (Bez limitu)
+ways.ui.oathSummaryLimited,Aktywne przysięgi: {count} / {max}
+ways.ui.noActiveOaths,Brak złożonych przysiąg
+ways.ui.activeSynergy,Aktywna synergia
+ways.ui.synergyNone,Brak
+ways.ui.synergyNeedTwo,Ślubuj 2 aktywne Ścieżki
+ways.ui.sheetEpithet,Przydomek postaci
+ways.ui.epithetNone,Brak
+ways.ui.statusActive,Aktywna · R-{roman}
+ways.ui.statusDormantLimit,Uśpiona (limit) · R-{roman}
+ways.ui.statusDormant,Uśpiona · R-{roman}
+ways.ui.statusDiscovered,Odkryta
+ways.ui.statusRumor,Pogłoska
+ways.ui.statusDisabled,Wyłączona
+ways.ui.comingSoon,W przyszłych kronikach
+ways.ui.comingSoonDesc,"Wieści o tym powołaniu krążą już traktami Tamriel, lecz jego obrzędy, narzędzia i próby dopiero się ukażą."
+ways.ui.btnSwear,Złóż przysięgę
+ways.ui.btnReaffirm,Odnów przysięgę
+ways.ui.btnMakePrimary,Ustaw jako główną
+ways.ui.btnRelease,Obrzęd zwolnienia
+ways.ui.oathBlocked,Nie możesz teraz złożyć tej przysięgi.
+ways.ui.releaseAsk,Zwolnić przysięgę wobec {way}?
+ways.ui.releaseNote,"Twoja ranga, czyny i dary pozostaną bezpiecznie uśpione i możesz do nich wrócić później."
+ways.ui.rumorHint,"Odkryj to powołanie poprzez czyny w terenie, znaki świata lub traktaty znajdowane w Tamriel."
+ways.ui.disabledHint,Ta Ścieżka jest wyłączona w Ustawienia › DFF › Ścieżki Tamriel.
+ways.ui.rankLadder,Rangi I – V
+ways.ui.rankGateInit,Poz. {lv}
+ways.ui.rankGate,{deeds} czynów · Poz. {lv} / Umiej. {sk}
+ways.ui.deedsTitle,Czyny i postęp
+ways.ui.maxRankReached,Mistrzostwo rangi V ({deeds} czynów)
+ways.ui.deedProgress,{deeds} / {next} czynów ({pct}%)
+ways.ui.bucketCraft,Rzemiosło i praktyka
+ways.ui.dailyCraft,Dzisiaj: {day} / {cap}
+ways.ui.bucketField,Czyny w terenie
+ways.ui.bucketFieldNote,Godni wrogowie i czyny polowe
+ways.ui.bucketMilestone,Kamienie milowe
+ways.ui.bucketMilestoneNote,"Bez limitu · Gaje, zlecenia, ogniska"
+ways.ui.tenetsTitle,Zasady i Harmonia
+ways.ui.harmonyAttuned,Zestrojenie
+ways.ui.harmonyBalanced,Równowaga
+ways.ui.harmonyDiscordant,Dysonans
+ways.ui.boonsTitle,Dary według rangi
+ways.rest.reflect,Rozważ swoje Ścieżki
+ways.hud.meta,Ścieżka Tamriel
+ways.hud.quarry,Naznaczona zwierzyna
+ways.hud.traps,Uzbrojone pułapki
+ways.overworld.hintTitle,Tropy i mgła
+ways.overworld.hintBody,Odległe wrogie bandy nie ujawniają się już z daleka. Śledź świeże tropy i dym ognisk w dziczy lub przywróć Klasyczne ikony w Ustawienia › DFF › Ścieżki Tamriel.
+ways.overworld.hintDismiss,Zrozumiano
+ways.overworld.trackLabel,Świeże tropy
+ways.overworld.dangerTrackLabel,Świeże tropy w pobliżu
+ways.overworld.smokeLabel,Dym dalekiego ogniska
+ways.log.discovered,"Odkryto {way}. Otwórz Pauza › Rozwój › Ścieżki, aby poznać jej zasady."
+ways.log.sworn,Złożono przysięgę {way}.
+ways.log.released,Odprawiono Obrzęd zwolnienia dla {way}. Twój postęp pozostaje uśpiony.
+ways.log.rankUp,Twoje czyny wyniosły cię na rangę {rank} w {way}.
+ways.log.limitDormant,Limit przysiąg obniżony: {way} przechodzi w uśpienie z zachowaniem całego postępu.
+ways.log.limitRestored,Limit przysiąg podniesiony: {way} znów się przebudziła.
+ways.primer.druid.title,Szepty Wyrdu
+ways.primer.ranger.title,Almanach Tropiciela
+ways.primer.corsair.title,Listy Przypływu Iliackiego
+ways.primer.artificer.title,Księga Rzemieślnika
+ways.primer.vigilant.title,Kroniki Srebrnej Straży
+ways.primer.ansei.title,Wypisy z Księgi Kręgów
+ways.ui.oathLimitReached,Limit aktywnych przysiąg jest pełny. Zwolnij jedną aktywną Ścieżkę lub zwiększ limit w Ustawieniach.
+ways.druid.name,Ścieżka Druida
+ways.druid.short,Druid
+ways.druid.desc,"Zmiennokształtność, dzikie zielarstwo, oddane bestie i opieka nad żywymi gajami Tamriel."
+ways.druid.rank.1,Sadzonka
+ways.druid.rank.2,Wędrowiec Gajów
+ways.druid.rank.3,Opiekun Wyrdu
+ways.druid.rank.4,Strażnik Rdzenia
+ways.druid.rank.5,Arcydruid
+ways.druid.tenet.1,Oczyszczaj skażone gaje i odpowiadaj na zew dziczy.
+ways.druid.tenet.2,Poluj z umiarem; nigdy nie zabijaj zwierząt dla czczego okrucieństwa.
+ways.druid.tenet.3,"Stąpaj lekko przez deszcz, mróz i skwar, nie zakłócając cyklu natury."
+ways.druid.boon.r1a.name,Krok watahy
+ways.druid.boon.r1a.desc,Lżejszy wydatek kondycji i zwinny bieg przez dzikie bezdroża.
+ways.druid.boon.r1b.name,Łagodny zbiór
+ways.druid.boon.r1b.desc,Silniejsze zielarstwo polowe i odporność na niepogodę.
+ways.druid.boon.r2a.name,Skóra żelazokory
+ways.druid.boon.r2a.desc,Wyższa naturalna odporność na ciosy fizyczne.
+ways.druid.boon.r2b.name,Głos legowiska
+ways.druid.boon.r2b.desc,Głębsza więź z oswojonymi bestiami i spokój w dziczy.
+ways.druid.boon.r3a.name,Księżycowy kieł
+ways.druid.boon.r3a.desc,Groźniejsze drapieżne uderzenia pod nocnym niebem.
+ways.druid.boon.r3b.name,Sok odnowy
+ways.druid.boon.r3b.desc,Silniejsze zioła lecznicze i łagodniejsze odzyskiwanie sił.
+ways.druid.boon.r4a.name,Cierniowy strażnik
+ways.druid.boon.r4a.desc,Zwiększona odporność na magię i naturalna ochrona.
+ways.druid.boon.r4b.name,Wzrok nocnego skrzydła
+ways.druid.boon.r4b.desc,Bystrzejsze zmysły w ciemności i łagodniejsze upadki z wysokości.
+ways.druid.boon.r5a.name,Pierwotny szczyt
+ways.druid.boon.r5a.desc,Szczytowa dzikość w postaci bestii w granicach śmiertelnego pułapu.
+ways.druid.boon.r5b.name,Starszy Wyrdu
+ways.druid.boon.r5b.desc,"Pełna harmonia z naturą, odporność na mróz, żar i jad."
+ways.ranger.name,Ścieżka Zwiadowcy
+ways.ranger.short,Zwiadowca
+ways.ranger.desc,"Mistrzostwo specjalnych strzał, rytmu łuku, pułapek polowych, tropienia zwierzyny i sztuki przetrwania."
+ways.ranger.rank.1,Zwiadowca
+ways.ranger.rank.2,Tropiciel
+ways.ranger.rank.3,Łowczy
+ways.ranger.rank.4,Strażnik Ostępów
+ways.ranger.rank.5,Mistrz Łowów
+ways.ranger.tenet.1,"Czytaj ziemię, nim dobędziesz stali; poznaj swoją zwierzynę."
+ways.ranger.tenet.2,"Trzymaj kołczan, sidła i obóz w gotowości w każdej prowincji."
+ways.ranger.tenet.3,Pomagaj wędrowcom nękanym na traktach Tamriel.
+ways.ranger.boon.r1a.name,Dalekowzroczność
+ways.ranger.boon.r1a.desc,Dalsze wypatrywanie na mapie świata i pewniejsze celowanie z łuku.
+ways.ranger.boon.r1b.name,Cichy krok
+ways.ranger.boon.r1b.desc,Cichsze stąpanie i mniejsze zmęczenie podczas długich marszów.
+ways.ranger.boon.r2a.name,Kunszt łuczarza
+ways.ranger.boon.r2a.desc,Groźniejszy rytm łuku i czystsze wypuszczenie cięciwy.
+ways.ranger.boon.r2b.name,Ręce trapera
+ways.ranger.boon.r2b.desc,Szybsze zastawianie pułapek i wytrzymalsze polowe sidła.
+ways.ranger.boon.r3a.name,Skupienie łowcy
+ways.ranger.boon.r3a.desc,Wyższa celność przeciw naznaczonej zwierzynie.
+ways.ranger.boon.r3b.name,Sztuka obozowania
+ways.ranger.boon.r3b.desc,Lepsza odporność na chłód i wilgoć podczas biwakowania.
+ways.ranger.boon.r4a.name,Krok harcownika
+ways.ranger.boon.r4a.desc,Lepsze uniki i mniejsze obrażenia od ciosów ześlizgujących się.
+ways.ranger.boon.r4b.name,Czytający wiatry
+ways.ranger.boon.r4b.desc,Pewniejsza postawa w niepogodzie i ochrona przed zasadzkami.
+ways.ranger.boon.r5a.name,Łowca serc
+ways.ranger.boon.r5a.desc,Szczyt mistrzostwa łuku i precyzji strzałów z zasadzki.
+ways.ranger.boon.r5b.name,Pan Szlaku
+ways.ranger.boon.r5b.desc,"Niezrównana wytrwałość, czujność i panowanie nad dzikim szlakiem."
+ways.corsair.name,Ścieżka Korsarza
+ways.corsair.short,Korsarz
+ways.corsair.desc,"Tempo kordelasa i pistoletu, morski krok, mapy wybrzeży i śmiałe listy kaperskie."
+ways.corsair.rank.1,Majtek
+ways.corsair.rank.2,Flibustier
+ways.corsair.rank.3,Kaper
+ways.corsair.rank.4,Kapitan Przypływu
+ways.corsair.rank.5,Władca Mórz
+ways.corsair.tenet.1,Stawiaj czoła sztormowi i wrogiemu ostrzu; nigdy nie oddawaj pokładu.
+ways.corsair.tenet.2,Szanuj zaprzysiężoną załogę i dbaj o sprawność okrętu.
+ways.corsair.tenet.3,Szukaj nieznanych wód i skarbów poza Zatoką.
+ways.artificer.name,Ścieżka Rzemieślnika
+ways.artificer.short,Rzemieślnik
+ways.artificer.desc,"Polowe osełki, runiczne nacięcia, dwemerskie ładunki, rozbiórka łupów i mistrzowska konserwacja."
+ways.artificer.rank.1,Majsterkowicz
+ways.artificer.rank.2,Mechanik
+ways.artificer.rank.3,Kowal Run
+ways.artificer.rank.4,Mędrzec Tonalny
+ways.artificer.rank.5,Wielki Rzemieślnik
+ways.artificer.tenet.1,"Utrzymuj ostrze, pancerz i narzędzia w nienagannym stanie."
+ways.artificer.tenet.2,Odkrywaj zaginione mechanizmy Dwemerów i rzadkie relikty.
+ways.artificer.tenet.3,Nie marnuj złomu; przekuwaj resztki w siłę.
+ways.vigilant.name,Ścieżka Strażnika
+ways.vigilant.short,Strażnik
+ways.vigilant.desc,"Srebrne oleje, świetliste bariery, wiedza o potworach i obrona osad przed Daedrami i nieumarłymi."
+ways.vigilant.rank.1,Wartownik
+ways.vigilant.rank.2,Latarnik
+ways.vigilant.rank.3,Inkwizytor
+ways.vigilant.rank.4,Srebrny Rycerz
+ways.vigilant.rank.5,Wielki Strażnik
+ways.vigilant.tenet.1,Stań pomiędzy mieszkańcami a najeźdźczymi hordami.
+ways.vigilant.tenet.2,"Trop niespokojnych nieumarłych, Daedry i drapieżne koszmary."
+ways.vigilant.tenet.3,Daj poległym spokojny spoczynek i strzeż prawa śmiertelnych.
+ways.ansei.name,Ścieżka Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"Yokudańska szkoła Pieśniarzy Miecza: duchowe ostrze, parowanie cichej wody i płynny krok pustyni."
+ways.ansei.rank.1,Nowicjusz Kręgu
+ways.ansei.rank.2,Uczeń Ostrza
+ways.ansei.rank.3,Pustynny Szermierz
+ways.ansei.rank.4,Pieśniarz Stali
+ways.ansei.rank.5,Ansei Pierwszego Kręgu
+ways.ansei.tenet.1,"Stawaj przeciw godnym rywalom z uczciwą stalą, nigdy tchórzliwie."
+ways.ansei.tenet.2,Codziennie hartuj ciało i ducha przez medytację i postawę.
+ways.ansei.tenet.3,Nieś pamięć o Yokudzie z cichą godnością przez wszystkie krainy.
+ways.synergy.wyrd_warden.name,Strażnik Wyrdu
+ways.synergy.wyrd_warden.epithet,Strażnik Wyrdu
+ways.synergy.wyrd_warden.desc,Łączy zielarstwo Druida ze sztuką tropu Zwiadowcy: głębsza więź ze zwierzętami i bogatsze zbiory.
+ways.synergy.corsair_scout.name,Korsarz-Zwiadowca
+ways.synergy.corsair_scout.epithet,Korsarz-Zwiadowca
+ways.synergy.corsair_scout.desc,Splecenie żeglugi przybrzeżnej z tropieniem w dziczy dla szybkich potyczek na lądzie i brzegu.
+ways.synergy.sapper.name,Saper
+ways.synergy.sapper.epithet,Saper Polowy
+ways.synergy.sapper.desc,Łączy precyzyjne pułapki i specjalne strzały z runiczną inżynierią i udźwigiem.
+ways.synergy.witch_hunter.name,Łowca Czarownic
+ways.synergy.witch_hunter.epithet,Łowca Czarownic
+ways.synergy.witch_hunter.desc,Zespala posrebrzane groty i pogoń za zwierzyną z bezwzględną wiedzą przeciw mrocznym wrogom.
+ways.synergy.dawn_warden.name,Strażnik Świtu
+ways.synergy.dawn_warden.epithet,Strażnik Świtu
+ways.synergy.dawn_warden.desc,Uświęca żywe gaje i osłania osady śmiertelnych słoneczną wytrwałością.
+ways.synergy.desert_strider.name,Wędrowiec Pustyni
+ways.synergy.desert_strider.epithet,Wędrowiec Pustyni
+ways.synergy.desert_strider.desc,Łączy yokudańską pracę nóg z niestrudzonym zwiadem po wydmach i surowych rubieżach.
+ways.synergy.dawn_singer.name,Pieśniarz Świtu
+ways.synergy.dawn_singer.epithet,Pieśniarz Świtu
+ways.synergy.dawn_singer.desc,Stapianie kunsztu Pieśniarza Miecza ze świetlistą wartą Strażnika lub śmiałym ostrzem Korsarza.
+ways.synergy.resonance.name,Rezonans Powołań
+ways.synergy.resonance.epithet,Kroczący Dwiema Ścieżkami
+ways.synergy.resonance.desc,"Dowolne dwie aktywne Ścieżki współbrzmią, dając +5% szybszy przyrost czynów i podwójny przydomek."

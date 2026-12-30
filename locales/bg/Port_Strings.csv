@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Бурите нахлуват бързо откъм б
 merchant.wayfaring.rumor4,Търговията между големите градове кипи — добрата стомана и алхимичните билки носят добра пара.
 merchant.wayfaring.noCoin,Търговецът няма достатъчно монети за всички тези стоки.
 frontier.door.barredTag,Залостено
+settings.sec.ways,Пътища на Тамриел
+menu.dep.needWays,Изисква „Пътища на Тамриел“
+menu.dep.needWayRanger,Изисква „Път на Рейнджъра“
+menu.dep.needWayDruid,Изисква „Път на Друида“
+features.dffWays.title,Пътища на Тамриел
+features.dffWays.note,"Включва живи призвания във всички 71 региона на Тамриел: откривайте, полагайте клетви и овладявайте Пътища чрез дела и синергии в Пауза > Развитие > Пътища. Безопасно за превключване по всяко време."
+features.dffWaysOathLimit.title,Лимит на активните Пътища
+features.dffWaysOathLimit.note,"Изберете колко Пътища са активни едновременно: Без лимит (всички), Двойна клетва (2) или Една клетва (1). Намаляването приспива излишните без загуба на напредък."
+features.dffWaysOathLimit.unbound,Без лимит
+features.dffWaysOathLimit.dual,Двойна клетва (2)
+features.dffWaysOathLimit.single,Една клетва (1)
+features.dffWaysDiscovery.title,Откриване на Пътища
+features.dffWaysDiscovery.note,"Органично разкрива Пътища чрез дела, знаци в света и трактати. Отворено отключва всички включени Пътища в Пауза > Развитие > Пътища от 1-во ниво."
+features.dffWaysDiscovery.organic,Органично
+features.dffWaysDiscovery.open,Отворено
+features.dffWaysTenets.title,Завети и Хармония
+features.dffWaysTenets.note,"Следи ролевия отклик към заветите на Пътищата: Съзвучие дава бонус дела, а Разлад притъпява обредите до изкупление. Изкл. спира промените в Хармонията."
+features.dffWaysTenets.gentle,Мек
+features.dffWaysTenets.strict,Строг
+features.dffWaysOverworldTracking.title,Карта на света: следи и мъгла
+features.dffWaysOverworldTracking.note,"Заменя всевиждащите далечни вражески икони на картата със следи, дим от огньове и честна видимост. Потапяне скрива и следите; Класически икони връща всички знаци."
+features.dffWaysOverworldTracking.tracks,Следи и мъгла
+features.dffWaysOverworldTracking.immersive,Потапяне
+features.dffWaysOverworldTracking.classic,Класически икони
+features.dffWays3dTracks.title,3D следи в света
+features.dffWays3dTracks.note,"Проектира животински следи, отпечатъци от ботуши, кървави дири и белези по терена и подовете на подземията. Сдържани намалява гъстотата; Изкл. скрива 3D следите."
+features.dffWays3dTracks.on,Вкл.
+features.dffWays3dTracks.subtle,Сдържани
+features.dffWayRanger.title,Път на Рейнджъра
+features.dffWayRanger.note,"Включва призванието на Рейнджъра: специални стрели, Белег на дивеча, полеви умения, избягване на засади и ловни дарове."
+features.dffWayRangerBow.title,Ритъм на лъка (Рейнджър)
+features.dffWayRangerBow.note,"Добавя златен прозорец при опъване на лъка с по-висока точност, по-бързи стрели и тактически изстрели. Сдържан смекчава бонусите; Изкл. връща стандартния ритъм."
+features.dffWayRangerBow.full,Пълен
+features.dffWayRangerBow.subtle,Сдържан
+features.dffWayRangerTraps.title,Капани и примки на Рейнджъра
+features.dffWayRangerTraps.note,"Позволява изработка и поставяне на многократни мечи капани, шипове, смолисти гърнета, примамки и ледено-спорови примки."
+features.dffWayDruid.title,Път на Друида
+features.dffWayDruid.note,"Включва призванието на Друида: диви облици от трето лице, билкови лапи, верни зверове и закрила на горите из Тамриел."
+features.dffWayDruidShapeshift.title,Диви облици на Друида
+features.dffWayDruidShapeshift.note,"Позволява преобразяване в Горски вълк, Велик мечок, Гигантски прилеп и Трънен сприган от трето лице с пълни анимации на съществата."
+features.dffWayDruidWildbond.title,Спътници от Дивата връзка
+features.dffWayDruidWildbond.note,"Позволява обвързване с верни диви зверове, които пътуват до вас, пазят лагера при почивка и носят леки дисаги."
+features.dffWayDruidHerbalism.title,Билкарство на Друида
+features.dffWayDruidHerbalism.note,"Включва ботанически взор, внимателно бране и полева изработка на живи лапи, примамки, отвари за огнище и семена за горички."
+features.dffWayDruidNatureEvents.title,Събития за защита на природата
+features.dffWayDruidNatureEvents.note,"Добавя осквернени горички, бракониерски лагери, прокълнати алфа зверове и спорове за свещени гори във всички 71 региона."
+growth.rail.ways,Пътища
+growth.rail.waysSub,Призвания на Тамриел
+ways.ui.title,Пътища на Тамриел
+ways.ui.masterOff,"„Пътища на Тамриел“ в момента е изключено. Напредъкът ви почива сигурно, докато не го включите отново в Настройки › DFF › Пътища на Тамриел."
+ways.ui.oathSummaryUnbound,Активни клетви: {count} (Без лимит)
+ways.ui.oathSummaryLimited,Активни клетви: {count} / {max}
+ways.ui.noActiveOaths,Все още няма положени клетви
+ways.ui.activeSynergy,Активна синергия
+ways.ui.synergyNone,Няма
+ways.ui.synergyNeedTwo,Положете 2 активни Пътя
+ways.ui.sheetEpithet,Титла на героя
+ways.ui.epithetNone,Няма
+ways.ui.statusActive,Активен · Ст. {roman}
+ways.ui.statusDormantLimit,Спящ (лимит) · Ст. {roman}
+ways.ui.statusDormant,Спящ · Ст. {roman}
+ways.ui.statusDiscovered,Открит
+ways.ui.statusRumor,Слух
+ways.ui.statusDisabled,Изключен
+ways.ui.comingSoon,В идните хроники
+ways.ui.comingSoonDesc,"Шепот за това призвание вече обикаля пътищата на Тамриел, но обредите, уменията и изпитанията му още не са разгърнати напълно."
+ways.ui.btnSwear,Положи клетва
+ways.ui.btnReaffirm,Потвърди клетвата
+ways.ui.btnMakePrimary,Направи основен
+ways.ui.btnRelease,Обред на освобождаване
+ways.ui.oathBlocked,Тази клетва не може да бъде положена сега.
+ways.ui.releaseAsk,Да освободите клетвата към {way}?
+ways.ui.releaseNote,"Степента, делата и даровете ви остават запазени и могат да се възобновят по-късно."
+ways.ui.rumorHint,"Разкрийте това призвание чрез полеви дела, знаци в света или трактати из Тамриел."
+ways.ui.disabledHint,Този Път е изключен в Настройки › DFF › Пътища на Тамриел.
+ways.ui.rankLadder,Степени I – V
+ways.ui.rankGateInit,Ниво {lv}
+ways.ui.rankGate,{deeds} дела · Ниво {lv} / Умение {sk}
+ways.ui.deedsTitle,Дела и напредък
+ways.ui.maxRankReached,Майсторство степен V ({deeds} дела)
+ways.ui.deedProgress,{deeds} / {next} дела ({pct}%)
+ways.ui.bucketCraft,Занаят и практика
+ways.ui.dailyCraft,Днес: {day} / {cap}
+ways.ui.bucketField,Полеви дела
+ways.ui.bucketFieldNote,Достойни врагове и полеви действия
+ways.ui.bucketMilestone,Световни вехи
+ways.ui.bucketMilestoneNote,"Без лимит · Горички, поръчки, огнища"
+ways.ui.tenetsTitle,Завети и Хармония
+ways.ui.harmonyAttuned,Съзвучие
+ways.ui.harmonyBalanced,Равновесие
+ways.ui.harmonyDiscordant,Разлад
+ways.ui.boonsTitle,Дарове по степени
+ways.rest.reflect,Размисли върху Пътищата си
+ways.hud.meta,Път на Тамриел
+ways.hud.quarry,Белязан дивеч
+ways.hud.traps,Заложени капани
+ways.overworld.hintTitle,Следи и мъгла
+ways.overworld.hintBody,Далечните вражески дружини вече не се разкриват отдалеч. Следвайте пресни следи и дим от лагери в пустошта или върнете „Класически икони“ в Настройки › DFF › Пътища на Тамриел.
+ways.overworld.hintDismiss,Разбрано
+ways.overworld.trackLabel,Пресни следи
+ways.overworld.dangerTrackLabel,Пресни следи наблизо
+ways.overworld.smokeLabel,Дим от далечен огън
+ways.log.discovered,"Разкрихте {way}. Отворете Пауза › Развитие › Пътища, за да изучите заветите му."
+ways.log.sworn,Положихте клетва пред {way}.
+ways.log.released,Извършихте Обред на освобождаване за {way}. Напредъкът ви почива запазен.
+ways.log.rankUp,Делата ви издигнаха до степен {rank} в {way}.
+ways.log.limitDormant,Лимитът на клетвите е намален: {way} преминава в покой с целия си напредък.
+ways.log.limitRestored,Лимитът на клетвите е повишен: {way} отново се пробуди.
+ways.primer.druid.title,Шепоти на Вирда
+ways.primer.ranger.title,Алманах на Следотърсача
+ways.primer.corsair.title,Писма на Илиакския прилив
+ways.primer.artificer.title,Летопис на Майстора
+ways.primer.vigilant.title,Хроники на Сребърната стража
+ways.primer.ansei.title,Откъси от Книгата на кръговете
+ways.ui.oathLimitReached,Лимитът за активни клетви е запълнен. Освободете един активен Път или вдигнете лимита в Настройки.
+ways.druid.name,Път на Друида
+ways.druid.short,Друид
+ways.druid.desc,"Преобразяване, диво билкарство, верни зверове и закрила на живите горички на Тамриел."
+ways.druid.rank.1,Кълн
+ways.druid.rank.2,Горски странник
+ways.druid.rank.3,Пазител на Вирда
+ways.druid.rank.4,Страж на Сърцевината
+ways.druid.rank.5,Архидруид
+ways.druid.tenet.1,Пречиствай осквернени горички и откликвай на зова на дивото.
+ways.druid.tenet.2,Ловувай с цел; не избивай зверове от напразна жестокост.
+ways.druid.tenet.3,"Стъпвай леко през дъжд, мраз и слънце, без да нарушаваш кръговрата."
+ways.druid.boon.r1a.name,Стъпка на глутницата
+ways.druid.boon.r1a.desc,По-лека издръжливост и бърз ход по дива земя.
+ways.druid.boon.r1b.name,Нежна беритба
+ways.druid.boon.r1b.desc,По-силно полево билкарство и устойчивост на лошо време.
+ways.druid.boon.r2a.name,Желязна кора
+ways.druid.boon.r2a.desc,По-здрава природна издръжливост срещу физически удари.
+ways.druid.boon.r2b.name,Глас на леговището
+ways.druid.boon.r2b.desc,По-дълбока връзка с опитомени зверове и покой сред дивото.
+ways.druid.boon.r3a.name,Лунен зъб
+ways.druid.boon.r3a.desc,По-остри хищни удари под нощното небе.
+ways.druid.boon.r3b.name,Сок на обновлението
+ways.druid.boon.r3b.desc,По-силни лечебни билки и по-леко възстановяване на силите.
+ways.druid.boon.r4a.name,Трънен страж
+ways.druid.boon.r4a.desc,Повишена магическа устойчивост и природна закрила.
+ways.druid.boon.r4b.name,Взор на нощното крило
+ways.druid.boon.r4b.desc,По-остри сетива в мрака и по-меки падания от високо.
+ways.druid.boon.r5a.name,Първичен връх
+ways.druid.boon.r5a.desc,Върхова ярост в див облик в пределите на смъртния таван.
+ways.druid.boon.r5b.name,Старейшина на Вирда
+ways.druid.boon.r5b.desc,"Широка хармония с природата, устойчивост на студ, жега и отрова."
+ways.ranger.name,Път на Рейнджъра
+ways.ranger.short,Рейнджър
+ways.ranger.desc,"Майсторство на особени стрели, ритъм на лъка, полеви капани, следене на дивеч и горски занаят."
+ways.ranger.rank.1,Разузнавач
+ways.ranger.rank.2,Следотърсач
+ways.ranger.rank.3,Ловчия
+ways.ranger.rank.4,Страж на пустошта
+ways.ranger.rank.5,Майстор ловец
+ways.ranger.tenet.1,Прочети земята преди да извадиш стомана; познавай дивеча си.
+ways.ranger.tenet.2,"Дръж колчана, примката и лагера готови за всяка провинция."
+ways.ranger.tenet.3,"Помагай на пътници, нападнати по пътищата на Тамриел."
+ways.ranger.boon.r1a.name,Далечен взор
+ways.ranger.boon.r1a.desc,По-далечно забелязване на картата и по-точен мерник с лък.
+ways.ranger.boon.r1b.name,Тиха стъпка
+ways.ranger.boon.r1b.desc,По-безшумни крачки и по-малка умора при дълги преходи.
+ways.ranger.boon.r2a.name,Занаят на стреларя
+ways.ranger.boon.r2a.desc,По-смъртоносен ритъм на лъка и по-чист изстрел.
+ways.ranger.boon.r2b.name,Ръце на капанджия
+ways.ranger.boon.r2b.desc,По-бързо залагане на капани и по-здрави примки.
+ways.ranger.boon.r3a.name,Съсредоточие на ловеца
+ways.ranger.boon.r3a.desc,Повишена точност срещу белязан дивеч.
+ways.ranger.boon.r3b.name,Лагерно умение
+ways.ranger.boon.r3b.desc,По-добра издръжливост на студ и влага на открито.
+ways.ranger.boon.r4a.name,Стъпка на стрелеца
+ways.ranger.boon.r4a.desc,По-добро избягване и по-малко щети от плъзгащи удари.
+ways.ranger.boon.r4b.name,Четец на ветрове
+ways.ranger.boon.r4b.desc,По-стабилна стойка срещу бури и засади.
+ways.ranger.boon.r5a.name,Търсач на сърца
+ways.ranger.boon.r5a.desc,Върхово майсторство на лъка и точност от засада.
+ways.ranger.boon.r5b.name,Властелин на пътеката
+ways.ranger.boon.r5b.desc,"Ненадмината издръжливост, усет и власт над дивата пътека."
+ways.corsair.name,Път на Корсара
+ways.corsair.short,Корсар
+ways.corsair.desc,"Ритъм на сабя и пистолет, морски крака, крайбрежни карти и дръзки каперски грамоти."
+ways.corsair.rank.1,Моряк
+ways.corsair.rank.2,Флибустиер
+ways.corsair.rank.3,Капер
+ways.corsair.rank.4,Капитан на прилива
+ways.corsair.rank.5,Морски властелин
+ways.corsair.tenet.1,Посрещай буря и вражи меч с лице; никога не отстъпвай палубата.
+ways.corsair.tenet.2,Почитай верния екипаж и дръж кораба годен за море.
+ways.corsair.tenet.3,Търси неизследвани води и съкровища отвъд Залива.
+ways.artificer.name,Път на Майстора
+ways.artificer.short,Майстор
+ways.artificer.desc,"Полеви точила, рунни нарези, двемерски заряди, разглобяване на плячка и фина поддръжка."
+ways.artificer.rank.1,Сръчко
+ways.artificer.rank.2,Механик
+ways.artificer.rank.3,Рунен ковач
+ways.artificer.rank.4,Тонален мъдрец
+ways.artificer.rank.5,Велик майстор
+ways.artificer.tenet.1,"Дръж острие, броня и сечиво в безупречна изправност."
+ways.artificer.tenet.2,Разкривай изгубени двемерски механизми и редки реликви.
+ways.artificer.tenet.3,Не похабявай скрапа; превръщай отломките в сила.
+ways.vigilant.name,Път на Стража
+ways.vigilant.short,Страж
+ways.vigilant.desc,"Сребърни масла, сияйни защити, знание за нечистите и отбрана на селища от даедра и немъртви."
+ways.vigilant.rank.1,Дозорник
+ways.vigilant.rank.2,Фенероносец
+ways.vigilant.rank.3,Инквизитор
+ways.vigilant.rank.4,Сребърен рицар
+ways.vigilant.rank.5,Велик страж
+ways.vigilant.tenet.1,Застани между гражданите и настъпващите орди.
+ways.vigilant.tenet.2,"Преследвай неспокойни немъртви, даедра и хищни ужаси."
+ways.vigilant.tenet.3,Дари на падналите покой и пази смъртния закон.
+ways.ansei.name,Път на Ансей
+ways.ansei.short,Ансей
+ways.ansei.desc,"Йокуданската школа на Певците на меча: духовно острие, париране на тиха вода и плавна пустинна стъпка."
+ways.ansei.rank.1,Посветен в Кръга
+ways.ansei.rank.2,Ученик на острието
+ways.ansei.rank.3,Пустинен дуелист
+ways.ansei.rank.4,Певец на стоманата
+ways.ansei.rank.5,Ансей от първи кръг
+ways.ansei.tenet.1,"Срещай достойни съперници с честна стомана, без малодушие."
+ways.ansei.tenet.2,Калявай тяло и дух всеки ден чрез медитация и стойка.
+ways.ansei.tenet.3,Носи паметта за Йокуда с тихо достойнство из всички земи.
+ways.synergy.wyrd_warden.name,Пазител на Вирда
+ways.synergy.wyrd_warden.epithet,Пазител на Вирда
+ways.synergy.wyrd_warden.desc,Обединява билкарството на Друида и следотърсачеството на Рейнджъра: по-дълбока връзка със зверове и по-богат сбор.
+ways.synergy.corsair_scout.name,Корсар-Следотърсач
+ways.synergy.corsair_scout.epithet,Корсар-Следотърсач
+ways.synergy.corsair_scout.desc,Съчетава крайбрежна навигация със следене за светкавични схватки на суша и бряг.
+ways.synergy.sapper.name,Сапьор
+ways.synergy.sapper.epithet,Полеви сапьор
+ways.synergy.sapper.desc,Свързва точни капани и особени стрели с рунна инженерия и издръжливост под тежък товар.
+ways.synergy.witch_hunter.name,Ловец на вещици
+ways.synergy.witch_hunter.epithet,Ловец на вещици
+ways.synergy.witch_hunter.desc,Съчетава посребрени стрели и преследване на дивеч с безмилостно знание срещу тъмни врагове.
+ways.synergy.dawn_warden.name,Пазител на Зората
+ways.synergy.dawn_warden.epithet,Пазител на Зората
+ways.synergy.dawn_warden.desc,Освещава живи горички и закриля смъртни селища със слънчева устойчивост.
+ways.synergy.desert_strider.name,Пустинен скитник
+ways.synergy.desert_strider.epithet,Пустинен скитник
+ways.synergy.desert_strider.desc,Съчетава йокуданска стъпка с неуморно разузнаване из сухи дюни и сурови предели.
+ways.synergy.dawn_singer.name,Певец на Зората
+ways.synergy.dawn_singer.epithet,Певец на Зората
+ways.synergy.dawn_singer.desc,Слива школата на Певеца на меча със сияйния дозор на Стража или дръзкия меч на Корсара.
+ways.synergy.resonance.name,Резонанс на призванията
+ways.synergy.resonance.epithet,Пътник по два пътя
+ways.synergy.resonance.desc,"Всеки два активни Пътя влизат в съзвучие, давайки +5% по-бърз напредък в делата и двойна титла."

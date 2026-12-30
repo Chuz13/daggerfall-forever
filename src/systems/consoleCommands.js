@@ -290,6 +290,34 @@ import { LOOK_KIND_ORDER } from '../net/appearanceLaw.js';
 import { looksCount, lookGroups, unlockAllAppearances, resetAppearances } from './appearances.js';
 import { bloodAtlas } from '../combat/blood/bloodArt.js';
 import {
+  WAY_IDS,
+  waysMasterOn,
+  waysOathLimitMode,
+  waysDiscoveryMode,
+  waysTenetsMode,
+  waysOverworldTrackingMode,
+  getWaysState,
+  getWayEntry,
+  resetWaysState,
+  reconcileWaysOathLimit,
+} from './ways/waysStore.js';
+import {
+  wayDef,
+  wayStatus,
+  activeWayIds,
+  activeSynergyDef,
+  availableSynergies,
+  harmonyTier,
+  discoverWay,
+  swearWay,
+  releaseWay,
+  recordWayDeed,
+  setWayRankDirect,
+  setActiveSynergy,
+  shiftWayHarmony,
+} from './ways/waysCore.js';
+import { mintWayPrimer } from './ways/wayPrimers.js';
+import {
   COMBAT_LETHALITY_ORDER,
   COMBAT_LETHALITY_PREF,
   COMBAT_LETHALITY_PRESETS,
@@ -8200,6 +8228,148 @@ registerCommand(
     }
     if (sub !== 'status') return 'Usage: mw2d [on|off|status]';
     return `mw2d status: ${keys.map((k) => `${k}=${getPref(k)}`).join(', ')}`;
+  },
+);
+
+registerCommand(
+  'ways',
+  'Inspect or test Ways of Tamriel: ways <status|unlock|swear|release|rank|deeds|synergy|harmony|oathlimit|primer|reset>',
+  'ways <status|unlock|swear|release|rank|deeds|synergy|harmony|oathlimit|primer|reset>',
+  (args = []) => {
+    const sub = String(args[0] ?? 'status').trim().toLowerCase();
+    const parseWay = (raw) => {
+      const id = String(raw ?? '').trim().toLowerCase();
+      return WAY_IDS.includes(id) ? id : null;
+    };
+
+    if (sub === 'status') {
+      const st = getWaysState();
+      const active = activeWayIds();
+      const syn = activeSynergyDef();
+      const rows = WAY_IDS.map((id) => {
+        const e = getWayEntry(id);
+        const status = wayStatus(id);
+        return e
+          ? `${id}=${status}(R${e.rank}, deeds=${e.deeds}, harm=${e.harmony}/${harmonyTier(e.harmony)}, ord=${e.order})`
+          : `${id}=${status}`;
+      });
+      return [
+        `Ways: master=${waysMasterOn() ? 'ON' : 'OFF'} | limit=${waysOathLimitMode()} | discovery=${waysDiscoveryMode()} | tenets=${waysTenetsMode()} | owTrack=${waysOverworldTrackingMode()}`,
+        `Active(${active.length}): ${active.join(', ') || 'none'} | ActiveSynergy: ${syn?.id ?? 'none'} | EarnedSynergies: ${st.earnedSynergies.join(', ') || 'none'}`,
+        rows.join(' | '),
+      ].join('\n');
+    }
+
+    if (sub === 'unlock') {
+      const target = String(args[1] ?? '').trim().toLowerCase();
+      if (target === 'all') {
+        const added = WAY_IDS.filter((id) => discoverWay(id, { source: 'console', silent: true }));
+        return `Unlocked Ways: ${added.length ? added.join(', ') : 'all already discovered'}.`;
+      }
+      const id = parseWay(target);
+      if (!id) return `Unknown Way "${args[1] ?? ''}". Valid: ${WAY_IDS.join(', ')}, all`;
+      discoverWay(id, { source: 'console' });
+      return `Discovered Way: ${id} (status=${wayStatus(id)}).`;
+    }
+
+    if (sub === 'swear') {
+      const id = parseWay(args[1]);
+      if (!id) return `Unknown Way "${args[1] ?? ''}". Valid: ${WAY_IDS.join(', ')}`;
+      const res = swearWay(id, { entity: playerEntity, force: true });
+      if (!res.ok) return `Could not swear ${id}: ${res.reason}`;
+      surfacePlayer?.();
+      return `Sworn Way: ${id} (rank=${res.entry.rank}, order=${res.entry.order}).`;
+    }
+
+    if (sub === 'release') {
+      const id = parseWay(args[1]);
+      if (!id) return `Unknown Way "${args[1] ?? ''}". Valid: ${WAY_IDS.join(', ')}`;
+      const res = releaseWay(id, { entity: playerEntity });
+      if (!res.ok) return `Could not release ${id}: ${res.reason}`;
+      surfacePlayer?.();
+      return `Released Way: ${id} (progress preserved).`;
+    }
+
+    if (sub === 'rank') {
+      const id = parseWay(args[1]);
+      const rank = Number.parseInt(String(args[2] ?? ''), 10);
+      if (!id || !Number.isFinite(rank)) return 'Usage: ways rank <wayId> <1..5>';
+      const res = setWayRankDirect(id, rank, { entity: playerEntity });
+      if (!res.ok) return `Could not set rank for ${id}: ${res.reason}`;
+      surfacePlayer?.();
+      return `Set ${id} to Rank ${res.rank}.`;
+    }
+
+    if (sub === 'deeds') {
+      const id = parseWay(args[1]);
+      const amt = Number.parseInt(String(args[2] ?? ''), 10);
+      const bucket = String(args[3] ?? 'milestone').toLowerCase();
+      if (!id || !Number.isFinite(amt)) return 'Usage: ways deeds <wayId> <amount> [craft|field|milestone]';
+      const validBucket = bucket === 'craft' || bucket === 'field' || bucket === 'milestone' ? bucket : 'milestone';
+      const res = recordWayDeed(id, { bucket: validBucket, amount: amt, entity: playerEntity, skipGate: true });
+      surfacePlayer?.();
+      return `${id} (${validBucket}): +${res.awarded} deeds -> total=${res.totalDeeds}, rank=${res.newRank}${res.rankedUp ? ' [RANK UP]' : ''}`;
+    }
+
+    if (sub === 'synergy') {
+      const synId = String(args[1] ?? '').trim().toLowerCase();
+      if (!synId || synId === 'list') {
+        const avail = availableSynergies().map((s) => s.id);
+        return `Available synergies: ${avail.join(', ') || 'none'} | active=${activeSynergyDef()?.id ?? 'none'}`;
+      }
+      if (synId === 'none' || synId === 'clear') {
+        setActiveSynergy(null, { entity: playerEntity });
+        surfacePlayer?.();
+        return 'Cleared active Way synergy.';
+      }
+      const res = setActiveSynergy(synId, { entity: playerEntity });
+      if (!res.ok) return `Could not set synergy "${synId}": ${res.reason}. Available: ${availableSynergies().map((s) => s.id).join(', ') || 'none'}`;
+      surfacePlayer?.();
+      return `Active Way synergy set to: ${synId}.`;
+    }
+
+    if (sub === 'harmony') {
+      const id = parseWay(args[1]);
+      const delta = Number.parseInt(String(args[2] ?? ''), 10);
+      if (!id || !Number.isFinite(delta)) return 'Usage: ways harmony <wayId> <delta>';
+      const res = shiftWayHarmony(id, delta, { entity: playerEntity });
+      surfacePlayer?.();
+      return `${id} harmony: ${res.harmony} (${res.tier}).`;
+    }
+
+    if (sub === 'oathlimit') {
+      const mode = String(args[1] ?? '').trim().toLowerCase();
+      if (!['unbound', 'dual', 'single'].includes(mode)) return `Current oathlimit=${waysOathLimitMode()}. Usage: ways oathlimit <unbound|dual|single>`;
+      setPref('dffWaysOathLimit', mode);
+      const rec = reconcileWaysOathLimit();
+      surfacePlayer?.();
+      return `Set dffWaysOathLimit=${mode} (demoted=[${rec.demoted.join(',')}], restored=[${rec.restored.join(',')}]).`;
+    }
+
+    if (sub === 'primer') {
+      const target = String(args[1] ?? 'all').trim().toLowerCase();
+      const ids = target === 'all' ? WAY_IDS : (wayDef(target) ? [target] : []);
+      if (!ids.length) return `Usage: ways primer <${WAY_IDS.join('|')}|all>`;
+      if (!Array.isArray(playerEntity.items)) playerEntity.items = [];
+      let added = 0;
+      for (const id of ids) {
+        const it = mintWayPrimer(id);
+        if (it) {
+          addItem(playerEntity.items, it);
+          added++;
+        }
+      }
+      surfacePlayer?.();
+      return `Added ${added} Way Primer(s) to inventory.`;
+    }
+
+    if (sub === 'reset') {
+      resetWaysState();
+      surfacePlayer?.();
+      return 'Ways of Tamriel state reset.';
+    }
+
+    return 'Usage: ways <status|unlock|swear|release|rank|deeds|synergy|harmony|oathlimit|primer|reset>';
   },
 );
 

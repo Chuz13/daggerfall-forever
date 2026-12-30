@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Бурі швидко налітають із узбе
 merchant.wayfaring.rumor4,Торгівля між великими містами жвава — добра сталь і алхімічні трави дають добру монету.
 merchant.wayfaring.noCoin,У купця бракує монет на весь цей крам.
 frontier.door.barredTag,Засув замкнено
+settings.sec.ways,Шляхи Тамріелю
+menu.dep.needWays,Потрібні «Шляхи Тамріелю»
+menu.dep.needWayRanger,Потрібен «Шлях Слідопита»
+menu.dep.needWayDruid,Потрібен «Шлях Друїда»
+features.dffWays.title,Шляхи Тамріелю
+features.dffWays.note,"Вмикає живі покликання в усіх 71 регіонах Тамріелю: відкривайте, приймайте клятви й розвивайте Шляхи діяннями та синергіями в Пауза > Розвиток > Шляхи. Безпечно перемикати будь-коли."
+features.dffWaysOathLimit.title,Ліміт активних Шляхів
+features.dffWaysOathLimit.note,"Скільки Шляхів може діяти одночасно: Без обмежень (усі прийняті), Подвійна клятва (2) або Одна клятва (1). Зниження ліміту присипляє зайві Шляхи без втрати прогресу."
+features.dffWaysOathLimit.unbound,Без обмежень
+features.dffWaysOathLimit.dual,Подвійна клятва (2)
+features.dffWaysOathLimit.single,Одна клятва (1)
+features.dffWaysDiscovery.title,Відкриття Шляхів
+features.dffWaysDiscovery.note,"Органічне відкриває Шляхи через діяння, знаки світу та трактати. Відкрите розблоковує всі увімкнені Шляхи в Пауза > Розвиток > Шляхи з 1-го рівня."
+features.dffWaysDiscovery.organic,Органічне
+features.dffWaysDiscovery.open,Відкрите
+features.dffWaysTenets.title,Заповіти й Гармонія
+features.dffWaysTenets.note,"Відстежує рольовий відгук на заповіти Шляхів: Співзвучність прискорює діяння, а Розлад приглушує обряди до спокути. Вимк. вимикає зсуви Гармонії."
+features.dffWaysTenets.gentle,М’який
+features.dffWaysTenets.strict,Суворий
+features.dffWaysOverworldTracking.title,Оверворлд: сліди й туман
+features.dffWaysOverworldTracking.note,"Замінює всевидючі значки далеких ворогів на оверворлді свіжими слідами, димом вогнищ і чесною видимістю. Занурення приховує й сліди; Класичні значки повертають усі мітки."
+features.dffWaysOverworldTracking.tracks,Сліди й туман
+features.dffWaysOverworldTracking.immersive,Занурення
+features.dffWaysOverworldTracking.classic,Класичні значки
+features.dffWays3dTracks.title,3D-сліди у світі
+features.dffWays3dTracks.note,"Проєктує звірині стежки, відбитки чобіт, криваві сліди та зарубки на землю й підлоги підземель. Стримані зменшують щільність; Вимк. ховає 3D-сліди."
+features.dffWays3dTracks.on,Увімк.
+features.dffWays3dTracks.subtle,Стримані
+features.dffWayRanger.title,Шлях Слідопита
+features.dffWayRanger.note,"Вмикає покликання Слідопита: особливі стріли, Мітку Здобичі, лісове ремесло, уникнення засідок і мисливські дари."
+features.dffWayRangerBow.title,Бойова каденція лука
+features.dffWayRangerBow.note,"Додає золоте вікно натягу лука з вищою влучністю, швидшими стрілами та тактичними пострілами. Стримана пом’якшує бонуси; Вимк. повертає звичайний ритм."
+features.dffWayRangerBow.full,Повна
+features.dffWayRangerBow.subtle,Стримана
+features.dffWayRangerTraps.title,Пастки й капкани Слідопита
+features.dffWayRangerTraps.note,"Дозволяє виготовляти й ставити багаторазові ведмежі капкани, тернові часники, смоляні горщики, приманки та морозно-спорові сильця."
+features.dffWayDruid.title,Шлях Друїда
+features.dffWayDruid.note,"Вмикає покликання Друїда: дикі подоби від 3-ї особи, польові припарки, вірних звірів і захист священних гаїв Тамріелю."
+features.dffWayDruidShapeshift.title,Дикі подоби Друїда
+features.dffWayDruidShapeshift.note,"Дозволяє обертатися на Лісового Вовка, Великого Ведмедя, Гігантського Кажана та Тернового Спріґґана від 3-ї особи з повними анімаціями істот."
+features.dffWayDruidWildbond.title,Супутники Дикого Зв’язку
+features.dffWayDruidWildbond.note,"Дозволяє приручати вірних диких звірів, які мандрують поруч, стережуть привал і носять легкі сакви."
+features.dffWayDruidHerbalism.title,Травництво Друїда
+features.dffWayDruidHerbalism.note,"Відкриває ботанічний зір, дбайливий збір трав і польове створення припарок, приманок, відварів вогнища та насіння гаю."
+features.dffWayDruidNatureEvents.title,Події захисту природи
+features.dffWayDruidNatureEvents.note,"Додає зіпсовані гаї, табори браконьєрів, проклятих альфа-звірів і суперечки щодо священних лісів в усіх 71 регіонах."
+growth.rail.ways,Шляхи
+growth.rail.waysSub,Покликання Тамріелю
+ways.ui.title,Шляхи Тамріелю
+ways.ui.masterOff,"«Шляхи Тамріелю» зараз вимкнено. Ваш прогрес дбайливо збережено й повернеться, щойно ви знову ввімкнете їх у Налаштування › DFF › Шляхи Тамріелю."
+ways.ui.oathSummaryUnbound,Активні клятви: {count} (без обмежень)
+ways.ui.oathSummaryLimited,Активні клятви: {count} / {max}
+ways.ui.noActiveOaths,Клятв іще не складено
+ways.ui.activeSynergy,Активна синергія
+ways.ui.synergyNone,Немає
+ways.ui.synergyNeedTwo,Прийміть 2 активні Шляхи
+ways.ui.sheetEpithet,Епітет персонажа
+ways.ui.epithetNone,Немає
+ways.ui.statusActive,Активний · Ст. {roman}
+ways.ui.statusDormantLimit,Спить (ліміт) · Ст. {roman}
+ways.ui.statusDormant,Спить · Ст. {roman}
+ways.ui.statusDiscovered,Відкритий
+ways.ui.statusRumor,Чутка
+ways.ui.statusDisabled,Вимкнений
+ways.ui.comingSoon,У прийдешніх хроніках
+ways.ui.comingSoonDesc,"Поголос про це покликання вже ширяє дорогами Тамріелю, та його обряди, ремесла й випробування ще чекають свого часу."
+ways.ui.btnSwear,Скласти клятву
+ways.ui.btnReaffirm,Поновити клятву
+ways.ui.btnMakePrimary,Зробити основним
+ways.ui.btnRelease,Обряд зречення
+ways.ui.oathBlocked,Зараз цю клятву скласти неможливо.
+ways.ui.releaseAsk,Зняти клятву «{way}»?
+ways.ui.releaseNote,"Ваш ступінь, діяння й дари залишаться в спокої — ви зможете повернутися пізніше."
+ways.ui.rumorHint,"Відкрийте це покликання через польові діяння, знаки у світі або трактати-путівники Тамріелю."
+ways.ui.disabledHint,Цей Шлях вимкнено в Налаштування › DFF › Шляхи Тамріелю.
+ways.ui.rankLadder,Ступені I – V
+ways.ui.rankGateInit,Рів. {lv}
+ways.ui.rankGate,{deeds} діянь · Рів. {lv} / Навичка {sk}
+ways.ui.deedsTitle,Діяння та поступ
+ways.ui.maxRankReached,Майстерність ступеня V ({deeds} діянь)
+ways.ui.deedProgress,{deeds} / {next} діянь ({pct}%)
+ways.ui.bucketCraft,Ремесло й практика
+ways.ui.dailyCraft,Сьогодні: {day} / {cap}
+ways.ui.bucketField,Польові діяння
+ways.ui.bucketFieldNote,Гідні вороги та польові справи
+ways.ui.bucketMilestone,Віхи світу
+ways.ui.bucketMilestoneNote,"Без ліміту · Гаї, контракти, осередки"
+ways.ui.tenetsTitle,Заповіти й Гармонія
+ways.ui.harmonyAttuned,Співзвучність
+ways.ui.harmonyBalanced,Рівновага
+ways.ui.harmonyDiscordant,Розлад
+ways.ui.boonsTitle,Дари за ступенями
+ways.rest.reflect,Поміркувати про Шляхи
+ways.hud.meta,Шлях Тамріелю
+ways.hud.quarry,Мітка Здобичі
+ways.hud.traps,Зведені пастки
+ways.overworld.hintTitle,Сліди й туман
+ways.overworld.hintBody,Далекі ворожі загони більше не видно здалеку. Шукайте свіжі сліди та дим вогнищ у диких землях або поверніть «Класичні значки» в Налаштування › DFF › Шляхи Тамріелю.
+ways.overworld.hintDismiss,Зрозуміло
+ways.overworld.trackLabel,Свіжі сліди
+ways.overworld.dangerTrackLabel,Свіжі сліди поруч
+ways.overworld.smokeLabel,Дим далекого вогнища
+ways.log.discovered,"Ви відкрили «{way}». Відкрийте Пауза › Розвиток › Шляхи, щоб вивчити його заповіти."
+ways.log.sworn,Ви склали клятву покликання «{way}».
+ways.log.released,Ви здійснили Обряд зречення від «{way}». Поступ збережено в спокої.
+ways.log.rankUp,Ваші діяння піднесли вас до ступеня {rank} у покликанні «{way}».
+ways.log.limitDormant,Ліміт клятв знижено: «{way}» переходить у спокій зі збереженням усього поступу.
+ways.log.limitRestored,Ліміт клятв підвищено: «{way}» знову пробудився.
+ways.primer.druid.title,Шепоти Вірду
+ways.primer.ranger.title,Альманах Слідопита
+ways.primer.corsair.title,Листи Іліакського Припливу
+ways.primer.artificer.title,Книга Майстра-Винахідника
+ways.primer.vigilant.title,Хроніки Срібної Варти
+ways.primer.ansei.title,Уривки з Книги Кіл
+ways.ui.oathLimitReached,Ліміт активних клятв вичерпано. Зречіться одного Шляху або збільште ліміт у Налаштуваннях.
+ways.druid.name,Шлях Друїда
+ways.druid.short,Друїд
+ways.druid.desc,"Дикі подоби, польове травництво, вірні звірі та опіка над живими гаями Тамріелю."
+ways.druid.rank.1,Паросток
+ways.druid.rank.2,Ходок гаїв
+ways.druid.rank.3,Охоронець Вірду
+ways.druid.rank.4,Вартовий Серцевини
+ways.druid.rank.5,Архідруїд
+ways.druid.tenet.1,Очищуй зіпсовані гаї та відгукуйся на поклик диких земель.
+ways.druid.tenet.2,Полюй за потребою; не нищ звірів із марної жорстокості.
+ways.druid.tenet.3,"Ступай легко крізь дощ, мороз і спеку, не порушуючи кола природи."
+ways.druid.boon.r1a.name,Хода зграї
+ways.druid.boon.r1a.desc,Легкість витривалості й стрімкий біг диким бездоріжжям.
+ways.druid.boon.r1b.name,Дбайливий збір
+ways.druid.boon.r1b.desc,Сильніше польове травництво та стійкість до негоди.
+ways.druid.boon.r2a.name,Шкура залізнокори
+ways.druid.boon.r2a.desc,Міцніший природний опір фізичним ударам.
+ways.druid.boon.r2b.name,Голос лігва
+ways.druid.boon.r2b.desc,Глибший зв’язок із прирученими звірами та спокій у дичині.
+ways.druid.boon.r3a.name,Місячне ікло
+ways.druid.boon.r3a.desc,Гостріші хижі удари під нічним небом.
+ways.druid.boon.r3b.name,Сік оновлення
+ways.druid.boon.r3b.desc,Сильніші цілющі трави та м’якше відновлення сил.
+ways.druid.boon.r4a.name,Терновий вартовий
+ways.druid.boon.r4a.desc,Посилена магічна стійкість і природний оберіг.
+ways.druid.boon.r4b.name,Зір нічного крила
+ways.druid.boon.r4b.desc,Гостріші відчуття в темряві й м’які приземлення з висоти.
+ways.druid.boon.r5a.name,Первісна вершина
+ways.druid.boon.r5a.desc,Найвища лють дикої подоби в межах смертної стелі.
+ways.druid.boon.r5b.name,Старійшина Вірду
+ways.druid.boon.r5b.desc,"Широка гармонія з природою, опір холоду, спеці та отруті."
+ways.ranger.name,Шлях Слідопита
+ways.ranger.short,Слідопит
+ways.ranger.desc,"Майстерність особливих стріл, каденції лука, польових пасток, вистежування здобичі й лісового ремесла."
+ways.ranger.rank.1,Розвідник
+ways.ranger.rank.2,Слідопит
+ways.ranger.rank.3,Ловчий
+ways.ranger.rank.4,Вартовий пущі
+ways.ranger.rank.5,Майстер полювання
+ways.ranger.tenet.1,"Спершу прочитай землю, потім оголюй сталь; знай свою здобич."
+ways.ranger.tenet.2,"Тримай сагайдак, сильце й табір готовими для будь-якої провінції."
+ways.ranger.tenet.3,"Допомагай подорожнім, яких спіткала біда на шляхах Тамріелю."
+ways.ranger.boon.r1a.name,Далекий зір
+ways.ranger.boon.r1a.desc,Дальше виявлення на карті світу й твердіший приціл.
+ways.ranger.boon.r1b.name,Тихий крок
+ways.ranger.boon.r1b.desc,Тихіша хода й менша втома в довгих переходах.
+ways.ranger.boon.r2a.name,Ремесло стрільника
+ways.ranger.boon.r2a.desc,Смертоносніша каденція лука й чистіший спуск тятиви.
+ways.ranger.boon.r2b.name,Руки звіролова
+ways.ranger.boon.r2b.desc,Швидше встановлення пасток і міцніші польові сильця.
+ways.ranger.boon.r3a.name,Зосередження мисливця
+ways.ranger.boon.r3a.desc,Підвищена влучність проти позначеної здобичі.
+ways.ranger.boon.r3b.name,Таборовий хист
+ways.ranger.boon.r3b.desc,Краща витривалість до холоду й вологи на ночівлі просто неба.
+ways.ranger.boon.r4a.name,Крок застрільника
+ways.ranger.boon.r4a.desc,Краще ухилення й менша шкода від ковзних ударів.
+ways.ranger.boon.r4b.name,Читець вітрів
+ways.ranger.boon.r4b.desc,Впевнена опора в негоду та захист від засідок.
+ways.ranger.boon.r5a.name,Шукач серця
+ways.ranger.boon.r5a.desc,Вершина майстерності лука й влучності із засідки.
+ways.ranger.boon.r5b.name,Владика стежки
+ways.ranger.boon.r5b.desc,"Незрівнянна витривалість, чуття й влада над дикою стежкою."
+ways.corsair.name,Шлях Корсара
+ways.corsair.short,Корсар
+ways.corsair.desc,"Темп абордажної шаблі й пістоля, морська хода, лоції берегів і сміливі каперські грамоти."
+ways.corsair.rank.1,Матрос
+ways.corsair.rank.2,Флібустьєр
+ways.corsair.rank.3,Капер
+ways.corsair.rank.4,Капітан припливу
+ways.corsair.rank.5,Владика морів
+ways.corsair.tenet.1,Зустрічай шторм і ворожий клинок віч-на-віч; не здавай палуби.
+ways.corsair.tenet.2,Шануй вірну команду й тримай судно готовим до моря.
+ways.corsair.tenet.3,Шукай незвідані води та скарби за межами Затоки.
+ways.artificer.name,Шлях Майстра-Винахідника
+ways.artificer.short,Винахідник
+ways.artificer.desc,"Польові точила, рунічні насічки, двемерські заряди, розбір спорядження й майстерний догляд."
+ways.artificer.rank.1,Умілець
+ways.artificer.rank.2,Механік
+ways.artificer.rank.3,Рунний коваль
+ways.artificer.rank.4,Тональний знавець
+ways.artificer.rank.5,Великий винахідник
+ways.artificer.tenet.1,"Тримай клинок, обладунок і прилад у надійній справності."
+ways.artificer.tenet.2,Віднаходь втрачені механізми двемерів і рідкісні реліквії.
+ways.artificer.tenet.3,Не марнуй брухту — обертай уламки на силу.
+ways.vigilant.name,Шлях Вартового
+ways.vigilant.short,Вартовий
+ways.vigilant.desc,"Срібні олії, світлі обереги, знання нечисті та оборона поселень від даедра й нежиті."
+ways.vigilant.rank.1,Дозорець
+ways.vigilant.rank.2,Ліхтарник
+ways.vigilant.rank.3,Інквізитор
+ways.vigilant.rank.4,Срібний лицар
+ways.vigilant.rank.5,Великий вартовий
+ways.vigilant.tenet.1,Стань між містянами та наступаючими ордами.
+ways.vigilant.tenet.2,"Вистежуй невпокоєну нежить, даедра та хижі жахи."
+ways.vigilant.tenet.3,Даруй полеглим спокій і бережи смертний закон.
+ways.ansei.name,Шлях Ансея
+ways.ansei.short,Ансей
+ways.ansei.desc,"Йокуданська школа Співців Меча: духовний клинок, парирування тихої води й плинна хода пустелі."
+ways.ansei.rank.1,Посвячений Кола
+ways.ansei.rank.2,Учень клинка
+ways.ansei.rank.3,Дуелянт пісків
+ways.ansei.rank.4,Співець сталі
+ways.ansei.rank.5,Ансей першого кола
+ways.ansei.tenet.1,"Зустрічай гідних суперників чесною сталлю, без боягузтва."
+ways.ansei.tenet.2,Щодня гартуй тіло й дух медитацією та стійкою.
+ways.ansei.tenet.3,Неси пам’ять про Йокуду з тихою гідністю крізь усі землі.
+ways.synergy.wyrd_warden.name,Охоронець Вірду
+ways.synergy.wyrd_warden.epithet,Охоронець Вірду
+ways.synergy.wyrd_warden.desc,"Поєднує травництво Друїда й слідопитство: міцніший зв’язок зі звіром, багатший збір і гостріше чуття пущі."
+ways.synergy.corsair_scout.name,Корсар-Слідопит
+ways.synergy.corsair_scout.epithet,Корсар-Слідопит
+ways.synergy.corsair_scout.desc,Сплітає прибережну навігацію та вистежування для стрімких сутичок на суші й біля берега.
+ways.synergy.sapper.name,Сапер
+ways.synergy.sapper.epithet,Польовий сапер
+ways.synergy.sapper.desc,Поєднує точні пастки й особливі стріли з рунною інженерією та витривалістю під вагою.
+ways.synergy.witch_hunter.name,Мисливець на відьом
+ways.synergy.witch_hunter.epithet,Мисливець на відьом
+ways.synergy.witch_hunter.desc,Об’єднує посріблені стріли й погоню за здобиччю з невблаганним знанням темних ворогів.
+ways.synergy.dawn_warden.name,Охоронець Світанку
+ways.synergy.dawn_warden.epithet,Охоронець Світанку
+ways.synergy.dawn_warden.desc,Освячує живі гаї та вкриває смертні поселення сонячною стійкістю.
+ways.synergy.desert_strider.name,Мандрівник Пустелі
+ways.synergy.desert_strider.epithet,Мандрівник Пустелі
+ways.synergy.desert_strider.desc,Поєднує йокуданську ходу з невтомною розвідкою серед дюн і суворих рубежів.
+ways.synergy.dawn_singer.name,Співець Світанку
+ways.synergy.dawn_singer.epithet,Співець Світанку
+ways.synergy.dawn_singer.desc,Зливає мистецтво Співця Меча зі світлою вартою Вартового або зухвалим клинком Корсара.
+ways.synergy.resonance.name,Резонанс Покликань
+ways.synergy.resonance.epithet,"Той, Хто Йде Двома Шляхами"
+ways.synergy.resonance.desc,"Будь-які два активні Шляхи входять у співзвучність, даючи +5% до зростання діянь і подвійний титул."

@@ -222,6 +222,7 @@ import {
 } from '../systems/map/mapWaypoints.js';   // WAYPOINTS: the flags on the sheet, and their key row
 import { openWaypointMenu, closeWaypointMenu } from './waypointMenu.js';   // WAYPOINTS: the right-click menu
 import { wildInk, paintWildZone, paintWildRemains, paintWildKeyChip, paintWildCrows, paintWildFlames, paintWildLocks, paintWildGiants } from './wild/wildMapInk.js';   // WILD1: the open zone's fog, red line and my remains
+import { shouldHideWildGiantOnMap } from '../systems/ways/rangerTracking.js';
 import { WILD_TEXT, wildInside, wildRingAt } from '../systems/wild/wildZone.js';   // WILD1: the zone's words on the map
 import { ZONE_SAFE_TEXT } from '../systems/wild/zoneSafe.js';   // ZONE-SAFE: its settlements' peace, on the zone's key
 import { zoneMapInk, paintWildRings, paintZoneMapStatic, zoneMapView, zoneMapLimits, buildZoneLegend, ZONE_MAP_TEXT } from './wild/wildZoneMap.js';   // WILD2: the rings, and the zone's own map
@@ -1606,7 +1607,17 @@ export class HeldMapWindow {
         });
         // ZONE-GIANTS: the zone's giants where they walk, on both maps - UNDER the waypoints (the owner: "when you mark the
         // map there the mark is behind the symbol"), so a flag set on a giant stands over it
-        { const giants = this.deps.wildGiants?.() ?? []; if (giants.length) paintWildGiants(ctx, env.view, giants, { paperW: env.paperW, paperH: env.paperH, t: this._clock }); }
+        {
+          const rawGiants = this.deps.wildGiants?.() ?? [];
+          const px = this._player;
+          const giants = rawGiants.filter((g) => {
+            const distM = px && Number.isFinite(g?.x) && Number.isFinite(g?.y)
+              ? Math.hypot(g.x - px.x, g.y - px.y) * 819.2
+              : Infinity;
+            return !shouldHideWildGiantOnMap(distM, { spotted: Boolean(g?.spotted) });
+          });
+          if (giants.length) paintWildGiants(ctx, env.view, giants, { paperW: env.paperW, paperH: env.paperH, t: this._clock });
+        }
         this._paintWaypoints(ctx, env);   // WAYPOINTS: the flags over everything the sheet breathes
         // WILD1: my remains in the open zone, where they lie and for how long (net/wild/wildRemains.js, the host's word)
         const remains = this.deps.wildRemains?.() ?? [];

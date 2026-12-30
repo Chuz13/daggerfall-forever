@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Οι καταιγίδες ξεσπούν γρήγορ�
 merchant.wayfaring.rumor4,Το εμπόριο ανθεί ανάμεσα στις μεγάλες πόλεις — καλό ατσάλι και αλχημικά βότανα πιάνουν καλό νόμισμα.
 merchant.wayfaring.noCoin,Ο έμπορος δεν έχει αρκετά νομίσματα για όλα αυτά τα αγαθά.
 frontier.door.barredTag,Αμπαρωμένη
+settings.sec.ways,Δρόμοι του Τάμριελ
+menu.dep.needWays,Απαιτεί «Δρόμοι του Τάμριελ»
+menu.dep.needWayRanger,Απαιτεί «Δρόμος του Ιχνηλάτη»
+menu.dep.needWayDruid,Απαιτεί «Δρόμος του Δρυΐδη»
+features.dffWays.title,Δρόμοι του Τάμριελ
+features.dffWays.note,"Ενεργοποιεί ζωντανά καλέσματα σε όλες τις 71 περιοχές του Τάμριελ: ανακαλύψτε, ορκιστείτε και κατακτήστε Δρόμους με πράξεις και συνέργειες στο Παύση > Ανάπτυξη > Δρόμοι. Ασφαλές να αλλάξει ανά πάσα στιγμή."
+features.dffWaysOathLimit.title,Όριο ενεργών Δρόμων
+features.dffWaysOathLimit.note,"Επιλέξτε πόσοι Δρόμοι μένουν ενεργοί ταυτόχρονα: Χωρίς όριο (όλοι), Διπλός όρκος (2) ή Μονός όρκος (1). Η μείωση θέτει τους επιπλέον σε αδράνεια χωρίς απώλεια προόδου."
+features.dffWaysOathLimit.unbound,Χωρίς όριο
+features.dffWaysOathLimit.dual,Διπλός όρκος (2)
+features.dffWaysOathLimit.single,Μονός όρκος (1)
+features.dffWaysDiscovery.title,Ανακάλυψη Δρόμων
+features.dffWaysDiscovery.note,"Οργανική αποκαλύπτει Δρόμους μέσα από πράξεις, σημάδια του κόσμου και πραγματείες. Ανοιχτή ξεκλειδώνει όλους τους ενεργούς Δρόμους από το επίπεδο 1 στο Παύση > Ανάπτυξη > Δρόμοι."
+features.dffWaysDiscovery.organic,Οργανική
+features.dffWaysDiscovery.open,Ανοιχτή
+features.dffWaysTenets.title,Αρχές & Αρμονία
+features.dffWaysTenets.note,"Παρακολουθεί την αρμονία με τις αρχές κάθε ορκισμένου Δρόμου: Εναρμονισμένος δίνει επιπλέον πράξεις, ενώ Δυσαρμονία εξασθενεί τελετές μέχρι επανόρθωση. Κλειστό απενεργοποιεί την Αρμονία."
+features.dffWaysTenets.gentle,Ήπιο
+features.dffWaysTenets.strict,Αυστηρό
+features.dffWaysOverworldTracking.title,Υπερκόσμος: ίχνη & ομίχλη
+features.dffWaysOverworldTracking.note,"Αντικαθιστά τα μακρινά εικονίδια εχθρών με φρέσκα ίχνη, καπνό φωτιάς και τίμια ορατότητα. Εμβυθιστικό κρύβει και τα ίχνη· Κλασικά εικονίδια επαναφέρει όλα τα εικονίδια."
+features.dffWaysOverworldTracking.tracks,Ίχνη & ομίχλη
+features.dffWaysOverworldTracking.immersive,Εμβυθιστικό
+features.dffWaysOverworldTracking.classic,Κλασικά εικονίδια
+features.dffWays3dTracks.title,3D ίχνη στον κόσμο
+features.dffWays3dTracks.note,"Προβάλλει πατημασιές ζώων, αποτυπώματα μποτών, ίχνη αίματος και σημάδια μονοπατιού στο έδαφος και τα μπουντρούμια. Διακριτικά μειώνει την πυκνότητα· Κλειστό κρύβει τα 3D ίχνη."
+features.dffWays3dTracks.on,Ενεργό
+features.dffWays3dTracks.subtle,Διακριτικά
+features.dffWayRanger.title,Δρόμος του Ιχνηλάτη
+features.dffWayRanger.note,"Ενεργοποιεί το κάλεσμα του Ιχνηλάτη: ειδικά βέλη, Σημάδι Θηράματος, τέχνη υπαίθρου, αποφυγή ενεδρών και δώρα κυνηγού."
+features.dffWayRangerBow.title,Ρυθμός τόξου Ιχνηλάτη
+features.dffWayRangerBow.note,"Προσθέτει χρυσό παράθυρο τεντώματος για τόξα με καλύτερη ακρίβεια, ταχύτερα βέλη και τακτικές βολές. Διακριτικός απαλύνει τα μπόνους· Κλειστό κρατά τον κλασικό ρυθμό."
+features.dffWayRangerBow.full,Πλήρης
+features.dffWayRangerBow.subtle,Διακριτικός
+features.dffWayRangerTraps.title,Παγίδες & βρόχοι Ιχνηλάτη
+features.dffWayRangerTraps.note,"Επιτρέπει την κατασκευή και τοποθέτηση επαναχρησιμοποιήσιμων παγίδων αρκούδας, αγκάθινων τριβόλων, δοχείων πίσσας, δολωμάτων και παγερόσπορων βρόχων."
+features.dffWayDruid.title,Δρόμος του Δρυΐδη
+features.dffWayDruid.note,"Ενεργοποιεί το κάλεσμα του Δρυΐδη: άγριες μορφές σε τρίτο πρόσωπο, βοτανικά καταπλάσματα, συντρόφους ζώα και προστασία αλσών στο Τάμριελ."
+features.dffWayDruidShapeshift.title,Άγριες μορφές Δρυΐδη
+features.dffWayDruidShapeshift.note,"Επιτρέπει μεταμόρφωση σε Δασολύκο, Μεγάλη Αρκούδα, Γιγάντια Νυχτερίδα και Αγκαθωτό Σπρίγκαν σε τρίτο πρόσωπο με πλήρεις κινήσεις πλασμάτων."
+features.dffWayDruidWildbond.title,Ζώα-σύντροφοι Άγριου Δεσμού
+features.dffWayDruidWildbond.note,"Επιτρέπει δέσιμο με πιστά άγρια θηρία που ταξιδεύουν δίπλα σας, φυλούν την κατασκήνωση και μεταφέρουν ελαφριά σακίδια."
+features.dffWayDruidHerbalism.title,Βοτανολογία Δρυΐδη
+features.dffWayDruidHerbalism.note,"Ενεργοποιεί βοτανική όραση, ήπια συγκομιδή και παρασκευή ζωντανών καταπλασμάτων, δολωμάτων, αφεψημάτων εστίας και σπόρων άλσους."
+features.dffWayDruidNatureEvents.title,Γεγονότα άμυνας φύσης
+features.dffWayDruidNatureEvents.note,"Προσθέτει μολυσμένα άλση, καταυλισμούς λαθροκυνηγών, καταραμένα άλφα θηρία και διαμάχες ιερών δασών σε όλες τις 71 περιοχές."
+growth.rail.ways,Δρόμοι
+growth.rail.waysSub,Καλέσματα του Τάμριελ
+ways.ui.title,Δρόμοι του Τάμριελ
+ways.ui.masterOff,Οι Δρόμοι του Τάμριελ είναι απενεργοποιημένοι. Η πρόοδός σας φυλάσσεται ασφαλής μέχρι να τους ενεργοποιήσετε ξανά από Ρυθμίσεις › DFF › Δρόμοι του Τάμριελ.
+ways.ui.oathSummaryUnbound,Ενεργοί όρκοι: {count} (Χωρίς όριο)
+ways.ui.oathSummaryLimited,Ενεργοί όρκοι: {count} / {max}
+ways.ui.noActiveOaths,Δεν έχουν δοθεί όρκοι ακόμα
+ways.ui.activeSynergy,Ενεργή συνέργεια
+ways.ui.synergyNone,Καμία
+ways.ui.synergyNeedTwo,Ορκιστείτε 2 ενεργούς Δρόμους
+ways.ui.sheetEpithet,Επίθετο χαρακτήρα
+ways.ui.epithetNone,Κανένα
+ways.ui.statusActive,Ενεργός · Β-{roman}
+ways.ui.statusDormantLimit,Αδρανής (όριο) · Β-{roman}
+ways.ui.statusDormant,Αδρανής · Β-{roman}
+ways.ui.statusDiscovered,Ανακαλύφθηκε
+ways.ui.statusRumor,Φήμη
+ways.ui.statusDisabled,Απενεργοποιημένος
+ways.ui.comingSoon,Στα επερχόμενα χρονικά
+ways.ui.comingSoonDesc,"Ψίθυροι αυτού του καλέσματος ταξιδεύουν στους δρόμους του Τάμριελ, μα οι τελετές, τα εργαλεία και οι δοκιμασίες του δεν έχουν ξεδιπλωθεί ακόμη."
+ways.ui.btnSwear,Δώσε όρκο
+ways.ui.btnReaffirm,Επαναβεβαίωσε όρκο
+ways.ui.btnMakePrimary,Ορισμός κύριου
+ways.ui.btnRelease,Τελετή απαλλαγής
+ways.ui.oathBlocked,Αυτός ο όρκος δεν μπορεί να δοθεί τώρα.
+ways.ui.releaseAsk,Απαλλαγή από τον όρκο στο {way};
+ways.ui.releaseNote,"Ο βαθμός, οι πράξεις και τα δώρα σας παραμένουν σε ασφαλή αδράνεια για μελλοντική επιστροφή."
+ways.ui.rumorHint,"Ανακαλύψτε αυτό το κάλεσμα με πράξεις στο πεδίο, σημάδια του κόσμου ή πραγματείες στο Τάμριελ."
+ways.ui.disabledHint,Αυτός ο Δρόμος είναι κλειστός στις Ρυθμίσεις › DFF › Δρόμοι του Τάμριελ.
+ways.ui.rankLadder,Βαθμοί I – V
+ways.ui.rankGateInit,Επ. {lv}
+ways.ui.rankGate,{deeds} πράξεις · Επ. {lv} / Δεξ. {sk}
+ways.ui.deedsTitle,Πράξεις & πρόοδος
+ways.ui.maxRankReached,Κυριαρχία βαθμού V ({deeds} πράξεις)
+ways.ui.deedProgress,{deeds} / {next} πράξεις ({pct}%)
+ways.ui.bucketCraft,Τέχνη & εξάσκηση
+ways.ui.dailyCraft,Σήμερα: {day} / {cap}
+ways.ui.bucketField,Πράξεις πεδίου
+ways.ui.bucketFieldNote,Άξιοι εχθροί & πράξεις πεδίου
+ways.ui.bucketMilestone,Ορόσημα κόσμου
+ways.ui.bucketMilestoneNote,"Χωρίς όριο · Άλση, επικηρύξεις, εστίες"
+ways.ui.tenetsTitle,Αρχές & Αρμονία
+ways.ui.harmonyAttuned,Εναρμονισμένος
+ways.ui.harmonyBalanced,Ισορροπημένος
+ways.ui.harmonyDiscordant,Δυσαρμονία
+ways.ui.boonsTitle,Δώρα ανά βαθμό
+ways.rest.reflect,Στοχαστείτε στους Δρόμους σας
+ways.hud.meta,Δρόμος του Τάμριελ
+ways.hud.quarry,Σημαδεμένο θήραμα
+ways.hud.traps,Οπλισμένες παγίδες
+ways.overworld.hintTitle,Ίχνη & ομίχλη
+ways.overworld.hintBody,Οι μακρινές εχθρικές ομάδες δεν αποκαλύπτονται πλέον από μακριά. Ακολουθήστε φρέσκα ίχνη και καπνό φωτιάς στην άγρια φύση ή επαναφέρετε Κλασικά εικονίδια στις Ρυθμίσεις › DFF › Δρόμοι του Τάμριελ.
+ways.overworld.hintDismiss,Κατανοητό
+ways.overworld.trackLabel,Φρέσκα ίχνη
+ways.overworld.dangerTrackLabel,Φρέσκα ίχνη κοντά
+ways.overworld.smokeLabel,Καπνός μακρινής φωτιάς
+ways.log.discovered,Ανακαλύψατε το {way}. Ανοίξτε Παύση › Ανάπτυξη › Δρόμοι για να μελετήσετε τις αρχές του.
+ways.log.sworn,Ορκιστήκατε στον {way}.
+ways.log.released,Τελέσατε την Τελετή απαλλαγής για το {way}. Η πρόοδός σας μένει αδρανής.
+ways.log.rankUp,Οι πράξεις σας ανέβασαν στον βαθμό {rank} στο {way}.
+ways.log.limitDormant,Το όριο όρκων μειώθηκε: το {way} περνά σε αδράνεια με όλη την πρόοδο διατηρημένη.
+ways.log.limitRestored,Το όριο όρκων αυξήθηκε: το {way} αφυπνίστηκε ξανά.
+ways.primer.druid.title,Ψίθυροι του Γουίρντ
+ways.primer.ranger.title,Αλμανάκ του Ιχνηλάτη
+ways.primer.corsair.title,Επιστολές της Παλίρροιας του Ιλιάκ
+ways.primer.artificer.title,Κατάστιχο του Τεχνουργού
+ways.primer.vigilant.title,Χρονικά της Αργυρής Φρουράς
+ways.primer.ansei.title,Αποσπάσματα από το Βιβλίο των Κύκλων
+ways.ui.oathLimitReached,Το όριο ενεργών όρκων έχει συμπληρωθεί. Απαλλαγείτε από έναν ενεργό Δρόμο ή αυξήστε το όριο στις Ρυθμίσεις.
+ways.druid.name,Δρόμος του Δρυΐδη
+ways.druid.short,Δρυΐδης
+ways.druid.desc,"Μεταμόρφωση, άγρια βοτανολογία, συνδεδεμένα θηρία και φροντίδα των ζωντανών αλσών του Τάμριελ."
+ways.druid.rank.1,Βλαστός
+ways.druid.rank.2,Περιπατητής των Αλσών
+ways.druid.rank.3,Φροντιστής του Γουίρντ
+ways.druid.rank.4,Φύλακας του Εγκάρδιου Ξύλου
+ways.druid.rank.5,Αρχιδρυΐδης
+ways.druid.tenet.1,Καθάριζε μολυσμένα άλση και απάντα στο κάλεσμα της φύσης.
+ways.druid.tenet.2,Κυνήγα με σκοπό· ποτέ μη σφάζεις ζώα από άσκοπη σκληρότητα.
+ways.druid.tenet.3,"Περπάτα ανάλαφρα σε βροχή, παγωνιά και ήλιο χωρίς να σπας τον κύκλο."
+ways.druid.boon.r1a.name,Βήμα της αγέλης
+ways.druid.boon.r1a.desc,Μικρότερη κόπωση και γρήγορο βήμα σε άγριο έδαφος.
+ways.druid.boon.r1b.name,Ήπια συγκομιδή
+ways.druid.boon.r1b.desc,Ισχυρότερη βοτανολογία πεδίου και αντοχή στην κακοκαιρία.
+ways.druid.boon.r2a.name,Δέρμα σιδηρόφλοιου
+ways.druid.boon.r2a.desc,Μεγαλύτερη φυσική αντοχή απέναντι σε φυσικά χτυπήματα.
+ways.druid.boon.r2b.name,Φωνή της φωλιάς
+ways.druid.boon.r2b.desc,Βαθύτερος δεσμός με εξημερωμένα θηρία και ηρεμία στην άγρια φύση.
+ways.druid.boon.r3a.name,Σεληνόδοντο
+ways.druid.boon.r3a.desc,Πιο κοφτερά αρπακτικά χτυπήματα κάτω από νυχτερινό ουρανό.
+ways.druid.boon.r3b.name,Χυμός ανανέωσης
+ways.druid.boon.r3b.desc,Πιο ισχυρά θεραπευτικά βότανα και ηπιότερη ανάκτηση αντοχής.
+ways.druid.boon.r4a.name,Φύλακας των αγκαθιών
+ways.druid.boon.r4a.desc,Αυξημένη μαγική αντοχή και φυσική προστασία.
+ways.druid.boon.r4b.name,Όραση νυχτοφτερου
+ways.druid.boon.r4b.desc,Πιο οξείες αισθήσεις στο σκοτάδι και απαλότερες πτώσεις από ύψος.
+ways.druid.boon.r5a.name,Αρχέγονη κορυφή
+ways.druid.boon.r5a.desc,Κορυφαία αγριότητα σε θηριώδη μορφή εντός του θνητού ορίου.
+ways.druid.boon.r5b.name,Πρεσβύτερος του Γουίρντ
+ways.druid.boon.r5b.desc,"Βαθιά αρμονία με τη φύση, αντοχή σε παγετό, ζέστη και δηλητήριο."
+ways.ranger.name,Δρόμος του Ιχνηλάτη
+ways.ranger.short,Ιχνηλάτης
+ways.ranger.desc,"Μαεστρία σε ειδικά βέλη, ρυθμό τόξου, παγίδες πεδίου, ιχνηλασία και τέχνη επιβίωσης."
+ways.ranger.rank.1,Πρόσκοπος
+ways.ranger.rank.2,Ανιχνευτής
+ways.ranger.rank.3,Καταδιώκτης
+ways.ranger.rank.4,Φύλακας της Ερημιάς
+ways.ranger.rank.5,Αρχικυνηγός
+ways.ranger.tenet.1,Διάβασε τη γη πριν τραβήξεις ατσάλι· γνώριζε το θήραμά σου.
+ways.ranger.tenet.2,"Κράτα φαρέτρα, παγίδα και καταυλισμό έτοιμα για κάθε επαρχία."
+ways.ranger.tenet.3,Βοήθα οδοιπόρους που κινδυνεύουν στους δρόμους του Τάμριελ.
+ways.ranger.boon.r1a.name,Μακρινή όραση
+ways.ranger.boon.r1a.desc,Μεγαλύτερη εμβέλεια εντοπισμού στον χάρτη και σταθερότερη στόχευση.
+ways.ranger.boon.r1b.name,Απαλό πέλμα
+ways.ranger.boon.r1b.desc,Πιο αθόρυβα βήματα και λιγότερη κόπωση σε μακριές πορείες.
+ways.ranger.boon.r2a.name,Τέχνη του βελοποιού
+ways.ranger.boon.r2a.desc,Πιο θανατηφόρος ρυθμός τόξου και καθαρότερη βολή.
+ways.ranger.boon.r2b.name,Χέρια παγιδευτή
+ways.ranger.boon.r2b.desc,Ταχύτερη τοποθέτηση παγίδων και ανθεκτικότεροι βρόχοι.
+ways.ranger.boon.r3a.name,Συγκέντρωση κυνηγού
+ways.ranger.boon.r3a.desc,Αυξημένη ακρίβεια ενάντια σε σημαδεμένο θήραμα.
+ways.ranger.boon.r3b.name,Τέχνη καταυλισμού
+ways.ranger.boon.r3b.desc,Μεγαλύτερη αντοχή σε κρύο και υγρασία στην ύπαιθρο.
+ways.ranger.boon.r4a.name,Βήμα ακροβολιστή
+ways.ranger.boon.r4a.desc,Βελτιωμένη αποφυγή και μειωμένη ζημιά από ξώφαλτσα χτυπήματα.
+ways.ranger.boon.r4b.name,Αναγνώστης ανέμων
+ways.ranger.boon.r4b.desc,Σταθερότερο πάτημα σε κακοκαιρία και ενέδρες.
+ways.ranger.boon.r5a.name,Καρδιοθήρας
+ways.ranger.boon.r5a.desc,Κορυφαία μαεστρία τόξου και ακρίβεια από ενέδρα.
+ways.ranger.boon.r5b.name,Άρχοντας του Μονοπατιού
+ways.ranger.boon.r5b.desc,"Ασυναγώνιστη αντοχή, επαγρύπνηση και κυριαρχία στο άγριο μονοπάτι."
+ways.corsair.name,Δρόμος του Κουρσάρου
+ways.corsair.short,Κουρσάρος
+ways.corsair.desc,"Ρυθμός σπάθης και πιστολιού, ναυτικά πόδια, χάρτες ακτών και τολμηρά κουρσάρικα έγγραφα."
+ways.corsair.rank.1,Ναύτης
+ways.corsair.rank.2,Πειρατής
+ways.corsair.rank.3,Κουρσάρος
+ways.corsair.rank.4,Πλοίαρχος της Παλίρροιας
+ways.corsair.rank.5,Άρχοντας των Θαλασσών
+ways.corsair.tenet.1,Αντίκρυσε θύελλα και εχθρική λεπίδα κατά πρόσωπο· μην παραδίδεις το κατάστρωμα.
+ways.corsair.tenet.2,Τίμα το ορκισμένο πλήρωμα και κράτα το πλοίο αξιόπλοο.
+ways.corsair.tenet.3,Αναζήτησε αχαρτογράφητα νερά και θησαυρούς πέρα από τον Κόλπο.
+ways.artificer.name,Δρόμος του Τεχνουργού
+ways.artificer.short,Τεχνουργός
+ways.artificer.desc,"Ακονόπετρες πεδίου, ρουνικές εγκοπές, φορτία Ντουέμερ, ανακύκλωση και αριστοτεχνική συντήρηση."
+ways.artificer.rank.1,Μαστροχαλαστής
+ways.artificer.rank.2,Μηχανουργός
+ways.artificer.rank.3,Ρουνοχαλκιάς
+ways.artificer.rank.4,Τονικός Σοφός
+ways.artificer.rank.5,Μέγας Τεχνουργός
+ways.artificer.tenet.1,"Κράτα λεπίδα, πανοπλία και εργαλείο σε πιστή συντήρηση."
+ways.artificer.tenet.2,Αποκάλυψε χαμένους μηχανισμούς Ντουέμερ και σπάνια κειμήλια.
+ways.artificer.tenet.3,Μη σπαταλάς μέταλλο· μετέτρεψε τα παλιοσίδερα σε δύναμη.
+ways.vigilant.name,Δρόμος του Άγρυπνου
+ways.vigilant.short,Άγρυπνος
+ways.vigilant.desc,"Αργυρά έλαια, φωτεινές προστασίες, γνώση τεράτων και άμυνα οικισμών από Ντέντρα και απέθαντους."
+ways.vigilant.rank.1,Σκοπός
+ways.vigilant.rank.2,Φανοφόρος
+ways.vigilant.rank.3,Ιεροεξεταστής
+ways.vigilant.rank.4,Αργυρός Ιππότης
+ways.vigilant.rank.5,Μέγας Άγρυπνος
+ways.vigilant.tenet.1,Στάσου ανάμεσα στους κατοίκους και τις ορδές εισβολέων.
+ways.vigilant.tenet.2,"Κυνήγα ανήσυχους απέθαντους, Ντέντρα και αρπακτικούς τρόμους."
+ways.vigilant.tenet.3,Χάρισε στους πεσόντες γαλήνια ανάπαυση και υπερασπίσου τον θνητό νόμο.
+ways.ansei.name,Δρόμος του Ανσέι
+ways.ansei.short,Ανσέι
+ways.ansei.desc,"Η γιοκουντανή πειθαρχία των Ξιφοψαλτών: πνευματική λεπίδα, αποκρούσεις ήρεμου νερού και ρευστό βήμα ερήμου."
+ways.ansei.rank.1,Μύστης του Κύκλου
+ways.ansei.rank.2,Μαθητής της Λεπίδας
+ways.ansei.rank.3,Μονομάχος της Ερήμου
+ways.ansei.rank.4,Ψάλτης του Ατσαλιού
+ways.ansei.rank.5,Ανσέι Πρώτου Βαθμού
+ways.ansei.tenet.1,"Αντίκρυσε άξιους αντιπάλους με τίμιο ατσάλι, ποτέ δειλία."
+ways.ansei.tenet.2,Ακόνιζε σώμα και πνεύμα καθημερινά με στοχασμό και στάση.
+ways.ansei.tenet.3,Κράτα τη μνήμη της Γιοκούντα με ήρεμη αξιοπρέπεια σε κάθε γη.
+ways.synergy.wyrd_warden.name,Φύλακας του Γουίρντ
+ways.synergy.wyrd_warden.epithet,Φύλακας του Γουίρντ
+ways.synergy.wyrd_warden.desc,Ενώνει τη βοτανολογία Δρυΐδη και την ιχνηλασία Ιχνηλάτη: βαθύτερος δεσμός με θηρία και πλουσιότερη συγκομιδή.
+ways.synergy.corsair_scout.name,Κουρσάρος-Ανιχνευτής
+ways.synergy.corsair_scout.epithet,Κουρσάρος-Ανιχνευτής
+ways.synergy.corsair_scout.desc,Συνδυάζει παράκτια ναυσιπλοΐα με άγρια ιχνηλασία για ταχύτατες αψιμαχίες σε στεριά και ακτή.
+ways.synergy.sapper.name,Σκαπανέας
+ways.synergy.sapper.epithet,Σκαπανέας Πεδίου
+ways.synergy.sapper.desc,Ταιριάζει ακριβείς παγίδες και ειδικά βέλη με ρουνική μηχανική και αντοχή σε βαρύ φορτίο.
+ways.synergy.witch_hunter.name,Κυνηγός Μαγισσών
+ways.synergy.witch_hunter.epithet,Κυνηγός Μαγισσών
+ways.synergy.witch_hunter.desc,Συνδυάζει ασημένια βέλη και καταδίωξη θηράματος με αμείλικτη γνώση κατά σκοτεινών εχθρών.
+ways.synergy.dawn_warden.name,Φύλακας της Αυγής
+ways.synergy.dawn_warden.epithet,Φύλακας της Αυγής
+ways.synergy.dawn_warden.desc,Εξαγνίζει ζωντανά άλση και προστατεύει θνητούς οικισμούς με ηλιακή αντοχή.
+ways.synergy.desert_strider.name,Περιπατητής της Ερήμου
+ways.synergy.desert_strider.epithet,Περιπατητής της Ερήμου
+ways.synergy.desert_strider.desc,Ενώνει το γιοκουντανό βήμα με ακούραστη ανίχνευση σε αμμόλοφους και άγρια σύνορα.
+ways.synergy.dawn_singer.name,Ψάλτης της Αυγής
+ways.synergy.dawn_singer.epithet,Ψάλτης της Αυγής
+ways.synergy.dawn_singer.desc,Συγχωνεύει την τέχνη του Ξιφοψάλτη με τη φωτεινή σκοπιά του Άγρυπνου ή την τολμηρή λεπίδα του Κουρσάρου.
+ways.synergy.resonance.name,Απήχηση Διπλού Καλέσματος
+ways.synergy.resonance.epithet,Οδοιπόρος Δύο Δρόμων
+ways.synergy.resonance.desc,"Οποιοιδήποτε δύο ενεργοί Δρόμοι εναρμονίζονται, δίνοντας +5% ταχύτερη πρόοδο πράξεων και διπλό επίθετο."

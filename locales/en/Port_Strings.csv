@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Storms roll in fast off the coast. Best find an inn or
 merchant.wayfaring.rumor4,Trade is brisk between the major cities—fine steel and alchemical herbs fetch good coin.
 merchant.wayfaring.noCoin,The merchant does not have enough coin for all those goods.
 frontier.door.barredTag,Barred
+settings.sec.ways,Ways of Tamriel
+menu.dep.needWays,Requires Ways of Tamriel
+menu.dep.needWayRanger,Requires Way of the Ranger
+menu.dep.needWayDruid,Requires Way of the Druid
+features.dffWays.title,Ways of Tamriel
+features.dffWays.note,"Enables living vocations across all 71 regions of Tamriel: discover, swear, and master Ways through deeds, synergies, and field craft in Pause > Growth > Ways. Safe to toggle at any time."
+features.dffWaysOathLimit.title,Active Way Oath Limit
+features.dffWaysOathLimit.note,"Choose how many Ways may stay active at once: Unbound (all sworn Ways), Dual Oath (2), or Single Oath (1). Lowering the limit puts excess Ways into dormant rest without losing progress."
+features.dffWaysOathLimit.unbound,Unbound
+features.dffWaysOathLimit.dual,Dual Oath (2)
+features.dffWaysOathLimit.single,Single Oath (1)
+features.dffWaysDiscovery.title,Way Discovery
+features.dffWaysDiscovery.note,"Organic uncovers Ways through deeds, world signs, and treatise primers. Open unlocks all enabled Ways in Pause > Growth > Ways from level 1."
+features.dffWaysDiscovery.organic,Organic
+features.dffWaysDiscovery.open,Open
+features.dffWaysTenets.title,Way Tenets & Harmony
+features.dffWaysTenets.note,Tracks roleplay resonance with each sworn Way’s tenets: Attuned grants bonus deeds while Discordant dims rites until you make amends. Off disables Harmony shifts.
+features.dffWaysTenets.gentle,Gentle
+features.dffWaysTenets.strict,Strict
+features.dffWaysOverworldTracking.title,Overworld Tracks & Fog
+features.dffWaysOverworldTracking.note,"Replaces omniscient distant hostile icons in Overworld view with tracks, campfire smoke, and honest sightline reveals. Immersive hides overworld tracks too; Classic restores all icons."
+features.dffWaysOverworldTracking.tracks,Tracks & Fog
+features.dffWaysOverworldTracking.immersive,Immersive
+features.dffWaysOverworldTracking.classic,Classic Icons
+features.dffWays3dTracks.title,3D World Tracks
+features.dffWays3dTracks.note,"Projects grounded animal tracks, boot prints, blood trails, and trail blazes onto terrain and dungeon floors. Subtle reduces decal density; Off hides 3D tracks."
+features.dffWays3dTracks.on,On
+features.dffWays3dTracks.subtle,Subtle
+features.dffWayRanger.title,Way of the Ranger
+features.dffWayRanger.note,"Enables the Ranger vocation: specialty arrows, Quarry Lock tracking, wilderness bushcraft, ambush evasion, and hunter boons."
+features.dffWayRangerBow.title,Ranger Bow Cadence
+features.dffWayRangerBow.note,"Adds a golden draw window for bows with tighter accuracy, faster arrows, and tactical shots. Subtle softens the cadence bonuses; Off uses standard bow timing."
+features.dffWayRangerBow.full,Full
+features.dffWayRangerBow.subtle,Subtle
+features.dffWayRangerTraps.title,Ranger Traps & Snares
+features.dffWayRangerTraps.note,"Allows crafting and deploying reusable bear traps, briar caltrops, pitch-fire pots, hunting lures, and frost-spore snares."
+features.dffWayDruid.title,Way of the Druid
+features.dffWayDruid.note,"Enables the Druid vocation: third-person wild shapes, wildcraft poultices, animal companions, and grove stewardship across Tamriel."
+features.dffWayDruidShapeshift.title,Druid Wild Shapes
+features.dffWayDruidShapeshift.note,"Allows shifting into Forest Wolf, Great Bear, Giant Bat, and Briar Spriggan forms in third-person view with full creature animations."
+features.dffWayDruidWildbond.title,Wild-Bond Animal Companions
+features.dffWayDruidWildbond.note,"Allows bonding loyal wild beasts that travel beside you, guard your camp at rest, and carry light saddlebags."
+features.dffWayDruidHerbalism.title,Druid Wildcraft & Herbalism
+features.dffWayDruidHerbalism.note,"Enables botanical sight, gentle harvesting, and field-crafting living poultices, wildheart lures, hearth infusions, and grove seeds."
+features.dffWayDruidNatureEvents.title,Druid Nature Defense Events
+features.dffWayDruidNatureEvents.note,"Adds wilderness groves to cleanse, poacher camps, cursed alpha beasts, and sacred-wood disputes across all 71 regions."
+growth.rail.ways,Ways
+growth.rail.waysSub,Vocations of Tamriel
+ways.ui.title,Ways of Tamriel
+ways.ui.masterOff,Ways of Tamriel is currently switched off. Your sworn progress rests safely dormant until you re-enable it under Settings › DFF › Ways of Tamriel.
+ways.ui.oathSummaryUnbound,Active Oaths: {count} (Unbound)
+ways.ui.oathSummaryLimited,Active Oaths: {count} / {max}
+ways.ui.noActiveOaths,No oaths sworn yet
+ways.ui.activeSynergy,Active Synergy
+ways.ui.synergyNone,None
+ways.ui.synergyNeedTwo,Swear 2 active Ways
+ways.ui.sheetEpithet,Character Epithet
+ways.ui.epithetNone,None
+ways.ui.statusActive,Active · R-{roman}
+ways.ui.statusDormantLimit,Dormant (Limit) · R-{roman}
+ways.ui.statusDormant,Dormant · R-{roman}
+ways.ui.statusDiscovered,Discovered
+ways.ui.statusRumor,Rumor
+ways.ui.statusDisabled,Disabled
+ways.ui.comingSoon,In the chronicles ahead
+ways.ui.comingSoonDesc,"Whispers of this calling travel the roads of Tamriel, though its rites, tools, and trials have not yet unfolded in full."
+ways.ui.btnSwear,Swear Oath
+ways.ui.btnReaffirm,Reaffirm Oath
+ways.ui.btnMakePrimary,Make Primary
+ways.ui.btnRelease,Rite of Release
+ways.ui.oathBlocked,This oath cannot be sworn right now.
+ways.ui.releaseAsk,Release your oath to {way}?
+ways.ui.releaseNote,"Your rank, deeds, and boons stay safely dormant and may be reaffirmed later."
+ways.ui.rumorHint,"Uncover this calling through field deeds, world signs, or treatise primers found across Tamriel."
+ways.ui.disabledHint,This Way is toggled off under Settings › DFF › Ways of Tamriel.
+ways.ui.rankLadder,Ranks I – V
+ways.ui.rankGateInit,Lv.{lv}
+ways.ui.rankGate,{deeds} deeds · Lv.{lv} / Skill {sk}
+ways.ui.deedsTitle,Deeds & Progression
+ways.ui.maxRankReached,Rank V Mastery ({deeds} deeds)
+ways.ui.deedProgress,{deeds} / {next} deeds ({pct}%)
+ways.ui.bucketCraft,Craft & Practice
+ways.ui.dailyCraft,Today: {day} / {cap}
+ways.ui.bucketField,Field Deeds
+ways.ui.bucketFieldNote,Worthwhile foes & field acts
+ways.ui.bucketMilestone,World Milestones
+ways.ui.bucketMilestoneNote,"Uncapped · Groves, bounties, hotspots"
+ways.ui.tenetsTitle,Tenets & Harmony
+ways.ui.harmonyAttuned,Attuned
+ways.ui.harmonyBalanced,Balanced
+ways.ui.harmonyDiscordant,Discordant
+ways.ui.boonsTitle,Boons by Rank
+ways.rest.reflect,Reflect on Your Ways
+ways.hud.meta,Way of Tamriel
+ways.hud.quarry,Quarry Marked
+ways.hud.traps,Armed Traps
+ways.overworld.hintTitle,Tracks & Fog
+ways.overworld.hintBody,"Distant hostile bands no longer reveal themselves from afar. Follow fresh tracks and campfire smoke across the wilds, or switch back to Classic Icons in Settings › DFF › Ways of Tamriel."
+ways.overworld.hintDismiss,Understood
+ways.overworld.trackLabel,Fresh Tracks
+ways.overworld.dangerTrackLabel,Fresh Tracks Nearby
+ways.overworld.smokeLabel,Distant Campfire Smoke
+ways.log.discovered,You have uncovered the {way}. Open Pause › Growth › Ways to study its tenets.
+ways.log.sworn,You have sworn the oath of the {way}.
+ways.log.released,You have observed the Rite of Release for the {way}. Your progress rests dormant.
+ways.log.rankUp,Your deeds have raised you to Rank {rank} in the {way}.
+ways.log.limitDormant,Oath limit lowered: {way} now rests dormant with all progress preserved.
+ways.log.limitRestored,Oath limit raised: {way} has reawakened.
+ways.primer.druid.title,Whispers of the Wyrd
+ways.primer.ranger.title,The Tracker's Almanac
+ways.primer.corsair.title,Letters of the Iliac Tide
+ways.primer.artificer.title,The Artificer's Ledger
+ways.primer.vigilant.title,Chronicles of the Silver Watch
+ways.primer.ansei.title,Excerpts from the Book of Circles
+ways.ui.oathLimitReached,Your active Oath Limit is full. Release an active Way or raise the limit in Settings.
+ways.druid.name,Way of the Druid
+ways.druid.short,Druid
+ways.druid.desc,"Shapeshifting, wildcraft herbalism, bonded beasts, and stewardship of Tamriel's living groves."
+ways.druid.rank.1,Seedling
+ways.druid.rank.2,Grove-Walker
+ways.druid.rank.3,Wyrd-Tender
+ways.druid.rank.4,Heartwood Keeper
+ways.druid.rank.5,Archdruid
+ways.druid.tenet.1,Cleanse blighted groves and answer the cry of the wilds.
+ways.druid.tenet.2,Hunt with purpose; never slaughter beasts in needless cruelty.
+ways.druid.tenet.3,"Walk lightly through rain, frost, and sun without breaking the cycle."
+ways.druid.boon.r1a.name,Pack Stride
+ways.druid.boon.r1a.desc,Greater stamina ease and swift footing across wild ground.
+ways.druid.boon.r1b.name,Gentle Harvest
+ways.druid.boon.r1b.desc,Stronger field herbalism and resistance to foul weather.
+ways.druid.boon.r2a.name,Ironbark Hide
+ways.druid.boon.r2a.desc,Tougher natural resilience against physical blows.
+ways.druid.boon.r2b.name,Voice of the Den
+ways.druid.boon.r2b.desc,Deeper bond with tamed beasts and steadier calm in the wilds.
+ways.druid.boon.r3a.name,Moonlit Fang
+ways.druid.boon.r3a.desc,Sharper predatory strikes under night skies.
+ways.druid.boon.r3b.name,Sap of Renewal
+ways.druid.boon.r3b.desc,Stronger restorative herbs and gentler fatigue recovery.
+ways.druid.boon.r4a.name,Thorn-Warden
+ways.druid.boon.r4a.desc,Heightened magical resilience and natural ward.
+ways.druid.boon.r4b.name,Nightwing Sight
+ways.druid.boon.r4b.desc,Keener senses in darkness and gentler falls from high perches.
+ways.druid.boon.r5a.name,Primal Apex
+ways.druid.boon.r5a.desc,Peak ferocity in wild form within the mortal ceiling.
+ways.druid.boon.r5b.name,Elder of the Wyrd
+ways.druid.boon.r5b.desc,"Broad harmony with nature, resisting frost, heat, and venom."
+ways.ranger.name,Way of the Ranger
+ways.ranger.short,Ranger
+ways.ranger.desc,"Mastery of specialized arrows, bow cadence, field traps, quarry tracking, and wilderness bushcraft."
+ways.ranger.rank.1,Outrider
+ways.ranger.rank.2,Pathfinder
+ways.ranger.rank.3,Stalker
+ways.ranger.rank.4,Warden of the Wilds
+ways.ranger.rank.5,Master Huntsman
+ways.ranger.tenet.1,Read the land before drawing steel; know your quarry.
+ways.ranger.tenet.2,"Keep quiver, snare, and camp ready for any province."
+ways.ranger.tenet.3,Aid wayfarers beset along the roads of Tamriel.
+ways.ranger.boon.r1a.name,Far-Sight
+ways.ranger.boon.r1a.desc,Longer overworld spotting and steadier arrow aim.
+ways.ranger.boon.r1b.name,Soft-Sole
+ways.ranger.boon.r1b.desc,Quieter footsteps and lighter fatigue on long marches.
+ways.ranger.boon.r2a.name,Fletcher's Craft
+ways.ranger.boon.r2a.desc,Deadlier bow cadence and cleaner follow-through.
+ways.ranger.boon.r2b.name,Trapper's Hands
+ways.ranger.boon.r2b.desc,Faster trap preparation and tougher field snares.
+ways.ranger.boon.r3a.name,Hunter's Focus
+ways.ranger.boon.r3a.desc,Heightened precision against marked quarry.
+ways.ranger.boon.r3b.name,Campcraft
+ways.ranger.boon.r3b.desc,Stronger cold and wet endurance while sheltering outdoors.
+ways.ranger.boon.r4a.name,Skirmisher's Step
+ways.ranger.boon.r4a.desc,Improved evasion and reduced glancing blow damage.
+ways.ranger.boon.r4b.name,Wind-Reader
+ways.ranger.boon.r4b.desc,Steadier footing against weather and ambushes.
+ways.ranger.boon.r5a.name,Heartseeker
+ways.ranger.boon.r5a.desc,Peak mastery of the bow and ambush precision.
+ways.ranger.boon.r5b.name,Lord of the Trail
+ways.ranger.boon.r5b.desc,"Unrivaled endurance, awareness, and command of the wild trail."
+ways.corsair.name,Way of the Corsair
+ways.corsair.short,Corsair
+ways.corsair.desc,"Cutlass and pistolet tempo, sea-legs, coastal charts, and bold letters of marque across every coast."
+ways.corsair.rank.1,Deckhand
+ways.corsair.rank.2,Freebooter
+ways.corsair.rank.3,Privateer
+ways.corsair.rank.4,Tide-Captain
+ways.corsair.rank.5,Sea Lord
+ways.corsair.tenet.1,Meet storm and rival blade head-on; never yield the deck.
+ways.corsair.tenet.2,Honor a sworn crew and keep your vessel seaworthy.
+ways.corsair.tenet.3,Seek uncharted waters and treasure beyond the Bay.
+ways.artificer.name,Way of the Artificer
+ways.artificer.short,Artificer
+ways.artificer.desc,"Field whetstones, runic notches, Dwemer charges, gear salvage, and masterwork maintenance."
+ways.artificer.rank.1,Tinker
+ways.artificer.rank.2,Gearwright
+ways.artificer.rank.3,Runesmith
+ways.artificer.rank.4,Tonal Savant
+ways.artificer.rank.5,Grand Artificer
+ways.artificer.tenet.1,"Keep blade, plate, and instrument in faithful repair."
+ways.artificer.tenet.2,Uncover lost Dwemer mechanisms and rare relics.
+ways.artificer.tenet.3,Waste no salvage; turn scrap into strength.
+ways.vigilant.name,Way of the Vigilant
+ways.vigilant.short,Vigilant
+ways.vigilant.desc,"Silvered oils, radiant wards, bane-lore, and defense of mortal settlements against Daedra and undeath."
+ways.vigilant.rank.1,Watchman
+ways.vigilant.rank.2,Lantern-Bearer
+ways.vigilant.rank.3,Inquisitor
+ways.vigilant.rank.4,Silver Knight
+ways.vigilant.rank.5,Grand Vigilant
+ways.vigilant.tenet.1,Stand between the townsfolk and invading hordes.
+ways.vigilant.tenet.2,"Hunt restless undead, Daedra, and predatory horrors."
+ways.vigilant.tenet.3,Grant the fallen peaceful rest and uphold mortal law.
+ways.ansei.name,Way of the Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"The Yokudan Sword-Singer discipline: spirit-blade focus, still-water parries, and flowing desert footwork."
+ways.ansei.rank.1,Initiate of the Circle
+ways.ansei.rank.2,Blade-Student
+ways.ansei.rank.3,Desert Duelist
+ways.ansei.rank.4,Singer of Steel
+ways.ansei.rank.5,First-Rank Ansei
+ways.ansei.tenet.1,"Meet worthy rivals in honest steel, never cowardice."
+ways.ansei.tenet.2,Hone body and spirit daily through meditation and stance.
+ways.ansei.tenet.3,Carry the memory of Yokuda with quiet dignity across all lands.
+ways.synergy.wyrd_warden.name,Wyrd-Warden
+ways.synergy.wyrd_warden.epithet,Wyrd-Warden
+ways.synergy.wyrd_warden.desc,"Unites Druid wildcraft and Ranger trailcraft: deeper beast bond, richer herbal yields, and keen wilderness awareness."
+ways.synergy.corsair_scout.name,Corsair-Scout
+ways.synergy.corsair_scout.epithet,Corsair-Scout
+ways.synergy.corsair_scout.desc,Blends coastal navigation with wilderness tracking for swift skirmishes by land or shore.
+ways.synergy.sapper.name,Sapper
+ways.synergy.sapper.epithet,Field Sapper
+ways.synergy.sapper.desc,Pairs precision traps and specialized arrows with runic engineering and heavy-load endurance.
+ways.synergy.witch_hunter.name,Witch-Hunter
+ways.synergy.witch_hunter.epithet,Witch-Hunter
+ways.synergy.witch_hunter.desc,Combines silvered arrowheads and quarry pursuit with relentless bane-lore against dark foes.
+ways.synergy.dawn_warden.name,Dawn-Warden
+ways.synergy.dawn_warden.epithet,Dawn-Warden
+ways.synergy.dawn_warden.desc,Sanctifies living groves and shields mortal settlements with sunlit resilience.
+ways.synergy.desert_strider.name,Desert Strider
+ways.synergy.desert_strider.epithet,Desert Strider
+ways.synergy.desert_strider.desc,Marries Yokudan footwork with tireless scouting across arid dunes and rugged frontiers.
+ways.synergy.dawn_singer.name,Dawn-Singer
+ways.synergy.dawn_singer.epithet,Dawn-Singer
+ways.synergy.dawn_singer.desc,Fuses the Sword-Singer discipline with either the Vigilant's radiant watch or the Corsair's bold blade.
+ways.synergy.resonance.name,Dual-Calling Resonance
+ways.synergy.resonance.epithet,Walker of Two Paths
+ways.synergy.resonance.desc,"Any two active Ways harmonize, granting +5% faster deed progression and a dual-calling epithet."

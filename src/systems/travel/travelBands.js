@@ -176,6 +176,87 @@ export function wanderAt(band, ms, ok) {
   return { x, z, heading };
 }
 
+/**
+ * Pure, zero-GC breadcrumb history of a wandering band over the last `maxAgeMs` (default 5 min = 300000 ms).
+ * Reuses objects in `outSteps` and writes `{ x, z, heading, age01 }` (`age01`: 0 = oldest, 1 = current head).
+ * @param {any} band
+ * @param {number} ms
+ * @param {(x: number, z: number) => boolean} ok
+ * @param {Array<{ x: number, z: number, heading: number, age01: number }>} [outSteps]
+ * @param {number} [maxAgeMs]
+ * @returns {Array<{ x: number, z: number, heading: number, age01: number }>}
+ */
+export function wanderTrail(band, ms, ok, outSteps = [], maxAgeMs = 300000) {
+  if (!band || !Number.isFinite(ms)) {
+    outSteps.length = 0;
+    return outSteps;
+  }
+  const elapsed = Math.max(0, Math.min(BAND_LIFE_MS, ms - band.bornMs));
+  const span = Math.min(elapsed, Math.max(0, maxAgeMs));
+  const startElapsed = elapsed - span;
+  const samples = span <= 1000 ? 1 : 6;
+  const r = seededRng((band.seed ^ 0x5157) >>> 0);
+  let x = band.born.x,
+    z = band.born.z,
+    heading = r() * Math.PI * 2;
+  const legNative = (dt) => ((BAND_WANDER_MPS * dt) / 1000) * NATIVE_PER_M;
+  const full = legNative(BAND_LEG_MS);
+
+  let walked = 0;
+  let nextSampleIdx = 0;
+  const sampleTime = (idx) => (samples <= 1 ? elapsed : startElapsed + (span * idx) / (samples - 1));
+  let targetT = sampleTime(0);
+
+  const emit = (px, pz, h, idx) => {
+    const slot = outSteps[idx] ?? { x: 0, z: 0, heading: 0, age01: 0 };
+    slot.x = px;
+    slot.z = pz;
+    slot.heading = h;
+    slot.age01 = samples <= 1 ? 1 : idx / (samples - 1);
+    outSteps[idx] = slot;
+  };
+
+  while (nextSampleIdx < samples && targetT <= walked + 1e-6) {
+    emit(x, z, heading, nextSampleIdx);
+    nextSampleIdx++;
+    if (nextSampleIdx < samples) targetT = sampleTime(nextSampleIdx);
+  }
+
+  let rem = elapsed;
+  while (rem > 0 && nextSampleIdx < samples) {
+    const dt = Math.min(rem, BAND_LEG_MS);
+    let go = ok(x + Math.sin(heading) * full, z + Math.cos(heading) * full);
+    if (!go) {
+      heading += Math.PI;
+      go = ok(x + Math.sin(heading) * full, z + Math.cos(heading) * full);
+    }
+    const legStart = walked;
+    const legEnd = walked + dt;
+    const sinH = Math.sin(heading);
+    const cosH = Math.cos(heading);
+
+    while (nextSampleIdx < samples && targetT <= legEnd + 1e-6) {
+      const fdt = Math.max(0, targetT - legStart);
+      const fd = go ? legNative(fdt) : 0;
+      emit(x + sinH * fd, z + cosH * fd, heading, nextSampleIdx);
+      nextSampleIdx++;
+      if (nextSampleIdx < samples) targetT = sampleTime(nextSampleIdx);
+    }
+
+    if (go) {
+      const d = legNative(dt);
+      x += sinH * d;
+      z += cosH * d;
+    }
+    walked = legEnd;
+    rem -= dt;
+    if (dt === BAND_LEG_MS) heading += (r() - 0.5) * Math.PI;
+  }
+
+  outSteps.length = nextSampleIdx;
+  return outSteps;
+}
+
 /** AUDIT OW4 B1: THE BANDS' PIXEL of a MAP pixel - the bands' cells run on native z (a cell's row is z / 32768 / CELL),
  *  the map's y runs the other way (499 - that; mapsFile worldCoordToMapPixel). The host handed the map's y straight in,
  *  and every band stood at the mirror of its latitude across row 249.5 - two hundred kilometres off, nobody ever met one. */

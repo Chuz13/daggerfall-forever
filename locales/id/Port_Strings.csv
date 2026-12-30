@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Badai datang cepat dari pesisir. Sebaiknya cari pengin
 merchant.wayfaring.rumor4,Perdagangan ramai di antara kota-kota besar—baja halus dan herba alkimia laku dengan koin tinggi.
 merchant.wayfaring.noCoin,Pedagang tidak memiliki cukup koin untuk semua barang itu.
 frontier.door.barredTag,Terpalang
+settings.sec.ways,Jalan Tamriel
+menu.dep.needWays,Memerlukan Jalan Tamriel
+menu.dep.needWayRanger,Memerlukan Jalan Penjelajah
+menu.dep.needWayDruid,Memerlukan Jalan Druid
+features.dffWays.title,Jalan Tamriel
+features.dffWays.note,"Mengaktifkan panggilan hidup di semua 71 wilayah Tamriel: temukan, ikrarkan, dan kuasai Jalan melalui amal serta sinergi di Jeda > Pertumbuhan > Jalan. Aman diubah kapan saja."
+features.dffWaysOathLimit.title,Batas Sumpah Jalan Aktif
+features.dffWaysOathLimit.note,"Pilih berapa banyak Jalan aktif bersamaan: Tanpa Batas (semua), Sumpah Ganda (2), atau Sumpah Tunggal (1). Menurunkan batas menidurkan kelebihan tanpa kehilangan kemajuan."
+features.dffWaysOathLimit.unbound,Tanpa Batas
+features.dffWaysOathLimit.dual,Sumpah Ganda (2)
+features.dffWaysOathLimit.single,Sumpah Tunggal (1)
+features.dffWaysDiscovery.title,Penemuan Jalan
+features.dffWaysDiscovery.note,"Organik menyingkap Jalan lewat perbuatan, pertanda dunia, dan risalah. Terbuka membuka semua Jalan aktif sejak level 1 di Jeda > Pertumbuhan > Jalan."
+features.dffWaysDiscovery.organic,Organik
+features.dffWaysDiscovery.open,Terbuka
+features.dffWaysTenets.title,Ajaran & Harmoni
+features.dffWaysTenets.note,"Melacak keselarasan peran dengan ajaran tiap Jalan: Selaras memberi bonus amal, sedangkan Sumbang meredupkan ritus hingga ditebus. Mati menonaktifkan perubahan Harmoni."
+features.dffWaysTenets.gentle,Lembut
+features.dffWaysTenets.strict,Ketat
+features.dffWaysOverworldTracking.title,Dunia Luar: Jejak & Kabut
+features.dffWaysOverworldTracking.note,"Mengganti ikon musuh jauh di peta dunia luar dengan jejak segar, asap perapian, dan garis pandang jujur. Imersif menyembunyikan jejak juga; Ikon Klasik memulihkan semua ikon."
+features.dffWaysOverworldTracking.tracks,Jejak & Kabut
+features.dffWaysOverworldTracking.immersive,Imersif
+features.dffWaysOverworldTracking.classic,Ikon Klasik
+features.dffWays3dTracks.title,Jejak Dunia 3D
+features.dffWays3dTracks.note,"Menampilkan jejak hewan, tapak sepatu bot, jejak darah, dan tanda jalur di tanah serta lantai ruang bawah tanah. Halus mengurangi kepadatan; Mati menyembunyikan jejak 3D."
+features.dffWays3dTracks.on,Aktif
+features.dffWays3dTracks.subtle,Halus
+features.dffWayRanger.title,Jalan Penjelajah
+features.dffWayRanger.note,"Mengaktifkan panggilan Penjelajah: panah khusus, pelacakan Tanda Buruan, keahlian rimba, penghindaran sergapan, dan berkah pemburu."
+features.dffWayRangerBow.title,Irama Busur Penjelajah
+features.dffWayRangerBow.note,"Menambahkan jendela tarikan emas untuk busur dengan akurasi tajam, anak panah lebih cepat, dan tembakan taktis. Halus melunakkan bonus; Mati memakai ritme standar."
+features.dffWayRangerBow.full,Penuh
+features.dffWayRangerBow.subtle,Halus
+features.dffWayRangerTraps.title,Perangkap & Jerat Penjelajah
+features.dffWayRangerTraps.note,"Memungkinkan meracik dan memasang perangkap beruang pakai ulang, ranjau duri, guci api ter, umpan buru, dan jerat embun-spora."
+features.dffWayDruid.title,Jalan Druid
+features.dffWayDruid.note,"Mengaktifkan panggilan Druid: wujud liar sudut pandang orang ketiga, tapal herbal liar, rekan hewan, dan penjagaan hutan di seluruh Tamriel."
+features.dffWayDruidShapeshift.title,Wujud Liar Druid
+features.dffWayDruidShapeshift.note,"Memungkinkan berubah menjadi Serigala Hutan, Beruang Besar, Kelelawar Raksasa, dan Spriggan Duri dalam sudut pandang orang ketiga dengan animasi makhluk penuh."
+features.dffWayDruidWildbond.title,Rekan Hewan Ikatan Liar
+features.dffWayDruidWildbond.note,"Memungkinkan mengikat satwa liar setia yang bepergian di sisimu, menjaga perkemahan saat beristirahat, dan membawa tas pelana ringan."
+features.dffWayDruidHerbalism.title,Herbalisme Liar Druid
+features.dffWayDruidHerbalism.note,"Mengaktifkan penglihatan botani, panen lembut, serta peracikan lapangan tapal hidup, umpan, seduhan perapian, dan benih rimba."
+features.dffWayDruidNatureEvents.title,Peristiwa Bela Alam Druid
+features.dffWayDruidNatureEvents.note,"Menambahkan rimba tercemar untuk disucikan, kamp pemburu liar, alfa terkutuk, dan sengketa hutan suci di semua 71 wilayah."
+growth.rail.ways,Jalan
+growth.rail.waysSub,Panggilan Tamriel
+ways.ui.title,Jalan Tamriel
+ways.ui.masterOff,Jalan Tamriel sedang dimatikan. Kemajuan sumpahmu tersimpan aman hingga kamu mengaktifkannya lagi di Pengaturan › DFF › Jalan Tamriel.
+ways.ui.oathSummaryUnbound,Sumpah Aktif: {count} (Tanpa Batas)
+ways.ui.oathSummaryLimited,Sumpah Aktif: {count} / {max}
+ways.ui.noActiveOaths,Belum ada sumpah diikrarkan
+ways.ui.activeSynergy,Sinergi Aktif
+ways.ui.synergyNone,Tidak ada
+ways.ui.synergyNeedTwo,Ikrarkan 2 Jalan aktif
+ways.ui.sheetEpithet,Gelar Karakter
+ways.ui.epithetNone,Tidak ada
+ways.ui.statusActive,Aktif · P-{roman}
+ways.ui.statusDormantLimit,Tidur (Batas) · P-{roman}
+ways.ui.statusDormant,Tidur · P-{roman}
+ways.ui.statusDiscovered,Ditemukan
+ways.ui.statusRumor,Desas-desus
+ways.ui.statusDisabled,Nonaktif
+ways.ui.comingSoon,Dalam kronik mendatang
+ways.ui.comingSoonDesc,"Bisikan panggilan ini sudah beredar di jalanan Tamriel, namun ritus, perkakas, dan ujiannya belum terungkap seluruhnya."
+ways.ui.btnSwear,Ikrarkan Sumpah
+ways.ui.btnReaffirm,Teguhkan Ulang
+ways.ui.btnMakePrimary,Jadikan Utama
+ways.ui.btnRelease,Ritus Pelepasan
+ways.ui.oathBlocked,Sumpah ini belum dapat diikrarkan sekarang.
+ways.ui.releaseAsk,Lepaskan sumpahmu pada {way}?
+ways.ui.releaseNote,"Peringkat, amal, dan berkahmu tetap tersimpan aman dan dapat diteguhkan kembali nanti."
+ways.ui.rumorHint,"Singkap panggilan ini lewat perbuatan di lapangan, pertanda dunia, atau risalah di seluruh Tamriel."
+ways.ui.disabledHint,Jalan ini dimatikan di Pengaturan › DFF › Jalan Tamriel.
+ways.ui.rankLadder,Peringkat I – V
+ways.ui.rankGateInit,Lv.{lv}
+ways.ui.rankGate,{deeds} amal · Lv.{lv} / Keahlian {sk}
+ways.ui.deedsTitle,Amal & Kemajuan
+ways.ui.maxRankReached,Penguasaan Peringkat V ({deeds} amal)
+ways.ui.deedProgress,{deeds} / {next} amal ({pct}%)
+ways.ui.bucketCraft,Kerajinan & Latihan
+ways.ui.dailyCraft,Hari ini: {day} / {cap}
+ways.ui.bucketField,Amal Lapangan
+ways.ui.bucketFieldNote,Musuh sepadan & tindakan lapangan
+ways.ui.bucketMilestone,Tonggak Dunia
+ways.ui.bucketMilestoneNote,"Tanpa batas · Rimba, buronan, titik panas"
+ways.ui.tenetsTitle,Ajaran & Harmoni
+ways.ui.harmonyAttuned,Selaras
+ways.ui.harmonyBalanced,Seimbang
+ways.ui.harmonyDiscordant,Sumbang
+ways.ui.boonsTitle,Berkah per Peringkat
+ways.rest.reflect,Renungkan Jalanmu
+ways.hud.meta,Jalan Tamriel
+ways.hud.quarry,Buruan Ditandai
+ways.hud.traps,Perangkap Terpasang
+ways.overworld.hintTitle,Jejak & Kabut
+ways.overworld.hintBody,"Gerombolan musuh jauh tidak lagi terlihat dari kejauhan. Ikuti jejak segar dan asap api unggun di alam liar, atau kembali ke Ikon Klasik di Pengaturan › DFF › Jalan Tamriel."
+ways.overworld.hintDismiss,Dimengerti
+ways.overworld.trackLabel,Jejak Segar
+ways.overworld.dangerTrackLabel,Jejak Segar di Dekat Sini
+ways.overworld.smokeLabel,Asap Api Unggun Jauh
+ways.log.discovered,Kamu menemukan {way}. Buka Jeda › Pertumbuhan › Jalan untuk mempelajari ajarannya.
+ways.log.sworn,Kamu telah mengikrarkan sumpah {way}.
+ways.log.released,Kamu menjalankan Ritus Pelepasan untuk {way}. Kemajuanmu beristirahat dengan aman.
+ways.log.rankUp,Amalmu mengangkatmu ke Peringkat {rank} dalam {way}.
+ways.log.limitDormant,Batas sumpah diturunkan: {way} kini tertidur dengan seluruh kemajuan terjaga.
+ways.log.limitRestored,Batas sumpah dinaikkan: {way} kembali bangkit.
+ways.primer.druid.title,Bisikan Wyrd
+ways.primer.ranger.title,Almanak Pelacak
+ways.primer.corsair.title,Surat Pasang Iliac
+ways.primer.artificer.title,Kitab Sang Perajin
+ways.primer.vigilant.title,Kronik Penjaga Perak
+ways.primer.ansei.title,Petikan Kitab Lingkaran
+ways.ui.oathLimitReached,Batas sumpah aktifmu sudah penuh. Lepaskan satu Jalan aktif atau naikkan batasnya di Pengaturan.
+ways.druid.name,Jalan Druid
+ways.druid.short,Druid
+ways.druid.desc,"Perubahan wujud, herbalisme liar, satwa terikat, dan penjagaan rimba hidup di Tamriel."
+ways.druid.rank.1,Tunas
+ways.druid.rank.2,Pejalan Rimba
+ways.druid.rank.3,Perawat Wyrd
+ways.druid.rank.4,Penjaga Kayu Hati
+ways.druid.rank.5,Archdruid
+ways.druid.tenet.1,Sucikan rimba yang tercemar dan jawab seruan alam liar.
+ways.druid.tenet.2,Berburulah dengan tujuan; jangan membantai satwa karena kekejaman sia-sia.
+ways.druid.tenet.3,"Melangkahlah ringan menembus hujan, embun beku, dan terik tanpa merusak siklus."
+ways.druid.boon.r1a.name,Langkah Kawanan
+ways.druid.boon.r1a.desc,Stamina lebih hemat dan langkah tangkas di medan liar.
+ways.druid.boon.r1b.name,Panen Lembut
+ways.druid.boon.r1b.desc,Herbalisme lapangan lebih kuat dan tahan terhadap cuaca buruk.
+ways.druid.boon.r2a.name,Kulit Kayu Besi
+ways.druid.boon.r2a.desc,Ketahanan alami lebih kokoh terhadap pukulan fisik.
+ways.druid.boon.r2b.name,Suara Sarang
+ways.druid.boon.r2b.desc,Ikatan lebih dalam dengan satwa jinak dan ketenangan di alam liar.
+ways.druid.boon.r3a.name,Taring Rembulan
+ways.druid.boon.r3a.desc,Serangan pemangsa lebih tajam di bawah langit malam.
+ways.druid.boon.r3b.name,Getah Pembaruan
+ways.druid.boon.r3b.desc,Herba penyembuh lebih ampuh dan pemulihan lelah lebih lembut.
+ways.druid.boon.r4a.name,Penjaga Duri
+ways.druid.boon.r4a.desc,Ketahanan sihir meningkat dan perlindungan alami.
+ways.druid.boon.r4b.name,Penglihatan Sayap Malam
+ways.druid.boon.r4b.desc,Indra lebih tajam di kegelapan dan pendaratan lebih lembut dari ketinggian.
+ways.druid.boon.r5a.name,Puncak Purba
+ways.druid.boon.r5a.desc,Keganasan puncak dalam wujud liar dalam batas fana.
+ways.druid.boon.r5b.name,Tetua Wyrd
+ways.druid.boon.r5b.desc,"Keselarasan luas dengan alam, tahan terhadap beku, panas, dan bisa."
+ways.ranger.name,Jalan Penjelajah
+ways.ranger.short,Penjelajah
+ways.ranger.desc,"Penguasaan panah khusus, irama busur, perangkap lapangan, pelacakan buruan, dan keahlian rimba."
+ways.ranger.rank.1,Perintis
+ways.ranger.rank.2,Pencari Jejak
+ways.ranger.rank.3,Pengintai
+ways.ranger.rank.4,Penjaga Alam Liar
+ways.ranger.rank.5,Pemburu Utama
+ways.ranger.tenet.1,Baca tanah sebelum menghunus baja; kenali buruanmu.
+ways.ranger.tenet.2,"Siapkan tabung panah, jerat, dan kemah untuk setiap provinsi."
+ways.ranger.tenet.3,Bantu musafir yang terjebak bahaya di jalanan Tamriel.
+ways.ranger.boon.r1a.name,Pandangan Jauh
+ways.ranger.boon.r1a.desc,Jarak pandang peta dunia lebih jauh dan bidikan panah lebih mantap.
+ways.ranger.boon.r1b.name,Telapak Lembut
+ways.ranger.boon.r1b.desc,Langkah lebih senyap dan lelah lebih ringan pada perjalanan jauh.
+ways.ranger.boon.r2a.name,Keahlian Perajin Panah
+ways.ranger.boon.r2a.desc,Irama busur lebih mematikan dan lepasan lebih bersih.
+ways.ranger.boon.r2b.name,Tangan Pemasang Jerat
+ways.ranger.boon.r2b.desc,Persiapan perangkap lebih cepat dan jerat lapangan lebih tangguh.
+ways.ranger.boon.r3a.name,Fokus Pemburu
+ways.ranger.boon.r3a.desc,Akurasi meningkat terhadap buruan yang ditandai.
+ways.ranger.boon.r3b.name,Ilmu Perkemahan
+ways.ranger.boon.r3b.desc,Ketahanan lebih kuat terhadap dingin dan basah saat berkemah di alam.
+ways.ranger.boon.r4a.name,Langkah Penggempur
+ways.ranger.boon.r4a.desc,Elakan lebih baik dan kerusakan berkurang dari serangan menyerempet.
+ways.ranger.boon.r4b.name,Pembaca Angin
+ways.ranger.boon.r4b.desc,Pijakan lebih kokoh menghadapi cuaca buruk dan sergapan.
+ways.ranger.boon.r5a.name,Pencari Jantung
+ways.ranger.boon.r5a.desc,Penguasaan puncak busur dan akurasi tembakan sergapan.
+ways.ranger.boon.r5b.name,Penguasa Jalur
+ways.ranger.boon.r5b.desc,"Ketahanan, kewaspadaan, dan penguasaan jalur liar tanpa tanding."
+ways.corsair.name,Jalan Korsair
+ways.corsair.short,Korsair
+ways.corsair.desc,"Tempo parang dan pistol, keseimbangan pelaut, peta pesisir, dan surat izin pelayaran berani."
+ways.corsair.rank.1,Kelasi
+ways.corsair.rank.2,Perompak Bebas
+ways.corsair.rank.3,Korsair
+ways.corsair.rank.4,Kapten Pasang
+ways.corsair.rank.5,Penguasa Lautan
+ways.corsair.tenet.1,Hadapi badai dan bilah lawan dari depan; jangan pernah serahkan geladak.
+ways.corsair.tenet.2,Hormati awak bersumpahmu dan jaga kapal tetap laik layar.
+ways.corsair.tenet.3,Cari perairan tak terpetakan dan harta di luar Teluk.
+ways.artificer.name,Jalan Perajin
+ways.artificer.short,Perajin
+ways.artificer.desc,"Batu asah lapangan, takik rune, muatan Dwemer, daur ulang perlengkapan, dan perawatan mahir."
+ways.artificer.rank.1,Tukang
+ways.artificer.rank.2,Montir Roda Gigi
+ways.artificer.rank.3,Pandai Rune
+ways.artificer.rank.4,Cendekia Tonal
+ways.artificer.rank.5,Perajin Agung
+ways.artificer.tenet.1,"Jaga bilah, zirah, dan perkakas tetap terawat setia."
+ways.artificer.tenet.2,Temukan mekanisme Dwemer hilang dan relik langka.
+ways.artificer.tenet.3,Jangan sia-siakan besi tua; ubah sisa menjadi kekuatan.
+ways.vigilant.name,Jalan Penjaga
+ways.vigilant.short,Penjaga
+ways.vigilant.desc,"Minyak perak, pelindung bercahaya, pengetahuan monster, dan pembelaan permukiman dari Daedra dan mayat hidup."
+ways.vigilant.rank.1,Peronda
+ways.vigilant.rank.2,Pembawa Lentera
+ways.vigilant.rank.3,Inkuisitor
+ways.vigilant.rank.4,Kesatria Perak
+ways.vigilant.rank.5,Penjaga Agung
+ways.vigilant.tenet.1,Berdirilah antara warga kota dan gerombolan penyerbu.
+ways.vigilant.tenet.2,"Buru mayat hidup gelisah, Daedra, dan teror pemangsa."
+ways.vigilant.tenet.3,Beri ketenangan bagi yang gugur dan tegakkan hukum fana.
+ways.ansei.name,Jalan Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"Disiplin Penyanyi Pedang Yokuda: bilah roh, tangkisan air tenang, dan langkah gurun mengalir."
+ways.ansei.rank.1,Murid Lingkaran
+ways.ansei.rank.2,Pelajar Bilah
+ways.ansei.rank.3,Pendekar Gurun
+ways.ansei.rank.4,Penyanyi Baja
+ways.ansei.rank.5,Ansei Tingkat Pertama
+ways.ansei.tenet.1,"Hadapi rival layak dengan baja jujur, jangan pengecut."
+ways.ansei.tenet.2,Asah raga dan jiwa setiap hari lewat meditasi dan kuda-kuda.
+ways.ansei.tenet.3,Bawa kenangan Yokuda dengan martabat tenang ke segala negeri.
+ways.synergy.wyrd_warden.name,Penjaga Wyrd
+ways.synergy.wyrd_warden.epithet,Penjaga Wyrd
+ways.synergy.wyrd_warden.desc,Menyatukan herbalisme Druid dan jejak Penjelajah: ikatan satwa lebih dalam dan hasil panen lebih kaya.
+ways.synergy.corsair_scout.name,Korsair-Pengintai
+ways.synergy.corsair_scout.epithet,Korsair-Pengintai
+ways.synergy.corsair_scout.desc,Memadukan navigasi pesisir dan pelacakan rimba untuk pertempuran cepat di darat maupun pantai.
+ways.synergy.sapper.name,Zeni
+ways.synergy.sapper.epithet,Zeni Lapangan
+ways.synergy.sapper.desc,Memasangkan perangkap presisi dan panah khusus dengan teknik rune serta ketahanan beban berat.
+ways.synergy.witch_hunter.name,Pemburu Penyihir
+ways.synergy.witch_hunter.epithet,Pemburu Penyihir
+ways.synergy.witch_hunter.desc,Menggabungkan ujung panah perak dan pengejaran buruan dengan pengetahuan tajam melawan musuh gelap.
+ways.synergy.dawn_warden.name,Penjaga Fajar
+ways.synergy.dawn_warden.epithet,Penjaga Fajar
+ways.synergy.dawn_warden.desc,Menyucikan rimba hidup dan melindungi permukiman fana dengan ketangguhan cahaya surya.
+ways.synergy.desert_strider.name,Penjelajah Gurun
+ways.synergy.desert_strider.epithet,Penjelajah Gurun
+ways.synergy.desert_strider.desc,Memadukan langkah Yokuda dengan pengintaian tanpa lelah melintasi bukit pasir dan perbatasan tandus.
+ways.synergy.dawn_singer.name,Penyanyi Fajar
+ways.synergy.dawn_singer.epithet,Penyanyi Fajar
+ways.synergy.dawn_singer.desc,Melebur disiplin Penyanyi Pedang dengan jaga bercahaya Penjaga atau bilah berani Korsair.
+ways.synergy.resonance.name,Resonansi Dua Panggilan
+ways.synergy.resonance.epithet,Pejalan Dua Jalan
+ways.synergy.resonance.desc,"Dua Jalan aktif mana pun berpadu selaras, memberi +5% kemajuan amal lebih cepat dan gelar ganda."

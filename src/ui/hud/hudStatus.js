@@ -711,6 +711,70 @@ export const STATUS_GLYPHS = Object.freeze({
       '................',
     ],
   }),
+  // WAYS OF TAMRIEL: active-only status glyphs (0 idle chips)
+  way_quarry: Object.freeze({
+    pal: { a: '#e2a84b', b: '#fff0b8', c: '#8c5618', d: '#d94545' },
+    rows: [
+      '......kkkk......',
+      '....kkbbbbkk....',
+      '...kbaaaaaabk...',
+      '..kbaakbbkaabk..',
+      '.kbaakddddkaabk.',
+      '.kbakddbbddkabk.',
+      'kbaakdbbbbdkaabk',
+      'kbaakdbbbbdkaabk',
+      '.kbakddbbddkabk.',
+      '.kbaakddddkaabk.',
+      '..kbaakbbkaabk..',
+      '...kbaaaaaabk...',
+      '....kkcccckk....',
+      '......kcck......',
+      '......kkkk......',
+      '................',
+    ],
+  }),
+  way_trap: Object.freeze({
+    pal: { a: '#b8c0cc', b: '#eef2f6', c: '#5c6470', d: '#a66a38' },
+    rows: [
+      '................',
+      '....kk....kk....',
+      '...kbk....kbk...',
+      '..kbak....kabk..',
+      '.kbakk.kk.kkabk.',
+      '.kbk.kbbbbk.kbk.',
+      'kbak.kbaabk.kabk',
+      'kbck.kbaabk.kcbk',
+      'kcck.kcccck.kcck',
+      '.kcckkddddkkcck.',
+      '..kccddddddcck..',
+      '...kkcccccckk...',
+      '.....kkkkkk.....',
+      '................',
+      '................',
+      '................',
+    ],
+  }),
+  way_oath: Object.freeze({
+    pal: { a: '#63c987', b: '#d2ffe0', c: '#2d6e44', g: '#e2c060' },
+    rows: [
+      '.......kk.......',
+      '......kbbk......',
+      '.....kbaabk.....',
+      '....kbaaaabk....',
+      '...kbaagaaabk...',
+      '..kbaagggaaabk..',
+      '..kbaagbgaaabk..',
+      '..kcaaagaaaacK..'.toLowerCase(),
+      '...kcaaaaaack...',
+      '....kcaaaack....',
+      '.....kcaack.....',
+      '......kcck......',
+      '.....kkcckk.....',
+      '.....kggggk.....',
+      '.....kkkkkk.....',
+      '................',
+    ],
+  }),
 });
 
 export const MOD_STATUS_GLYPHS = Object.freeze({
@@ -753,6 +817,70 @@ export const MOD_STATUS_GLYPHS = Object.freeze({
       '...kkcccccckk...',
       '.....kcccck.....',
       '......kkkk......',
+      '................',
+    ],
+  }),
+  // WAYS OF TAMRIEL: active-only status glyphs (0 idle chips)
+  way_quarry: Object.freeze({
+    pal: { a: '#e2a84b', b: '#fff0b8', c: '#8c5618', d: '#d94545' },
+    rows: [
+      '......kkkk......',
+      '....kkbbbbkk....',
+      '...kbaaaaaabk...',
+      '..kbaakbbkaabk..',
+      '.kbaakddddkaabk.',
+      '.kbakddbbddkabk.',
+      'kbaakdbbbbdkaabk',
+      'kbaakdbbbbdkaabk',
+      '.kbakddbbddkabk.',
+      '.kbaakddddkaabk.',
+      '..kbaakbbkaabk..',
+      '...kbaaaaaabk...',
+      '....kkcccckk....',
+      '......kcck......',
+      '......kkkk......',
+      '................',
+    ],
+  }),
+  way_trap: Object.freeze({
+    pal: { a: '#b8c0cc', b: '#eef2f6', c: '#5c6470', d: '#a66a38' },
+    rows: [
+      '................',
+      '....kk....kk....',
+      '...kbk....kbk...',
+      '..kbak....kabk..',
+      '.kbakk.kk.kkabk.',
+      '.kbk.kbbbbk.kbk.',
+      'kbak.kbaabk.kabk',
+      'kbck.kbaabk.kcbk',
+      'kcck.kcccck.kcck',
+      '.kcckkddddkkcck.',
+      '..kccddddddcck..',
+      '...kkcccccckk...',
+      '.....kkkkkk.....',
+      '................',
+      '................',
+      '................',
+    ],
+  }),
+  way_oath: Object.freeze({
+    pal: { a: '#63c987', b: '#d2ffe0', c: '#2d6e44', g: '#e2c060' },
+    rows: [
+      '.......kk.......',
+      '......kbbk......',
+      '.....kbaabk.....',
+      '....kbaaaabk....',
+      '...kbaagaaabk...',
+      '..kbaagggaaabk..',
+      '..kbaagbgaaabk..',
+      '..kcaaagaaaacK..'.toLowerCase(),
+      '...kcaaaaaack...',
+      '....kcaaaack....',
+      '.....kcaack.....',
+      '......kcck......',
+      '.....kkcckk.....',
+      '.....kggggk.....',
+      '.....kkkkkk.....',
       '................',
     ],
   }),
@@ -881,7 +1009,7 @@ export function needGlyph(chip) {
 /**
  * The widget's tiles, in the order the foot row read them: the spells (mine, then others'), the set powers, the
  * poisons and diseases, the needs.
- * @param {{ spells?: any[], powers?: any[], afflictions?: any[], needs?: any[], rested?: { minutes: number }|null, zone?: { name: string, foot?: string|null }|null, rules?: { level: string, name: string, foot?: string|null }|null, mentor?: { name: string, foot?: string|null }|null, blessing?: any, roadIntel?: any, encumbrance?: any, wornGear?: any, modChips?: any[] }} lists - `spells` ui/enhanced/enhancedHud.js
+ * @param {{ spells?: any[], powers?: any[], afflictions?: any[], needs?: any[], rested?: { minutes: number }|null, zone?: { name: string, foot?: string|null }|null, rules?: { level: string, name: string, foot?: string|null }|null, mentor?: { name: string, foot?: string|null }|null, blessing?: any, roadIntel?: any, encumbrance?: any, wornGear?: any, wayChips?: any[], modChips?: any[] }} lists - `spells` ui/enhanced/enhancedHud.js
  *   effectRows, `powers` the host's set chips (systems/sigil/sigilSetPowers.js setHudChips), `afflictions` afflictionRows,
  *   `needs` survivalHudChips, `rested` REST1's night interval (its real minutes left), `zone` WILD1's open zone (its
  *   tile first), `rules` EVENT-RULES' made level (ui/hud/statusTips.js madeRulesTile - first), `mentor` MENTOR2's
@@ -900,6 +1028,7 @@ export function statusTiles({
   roadIntel = null,
   encumbrance = null,
   wornGear = null,
+  wayChips = [],
   modChips = [],
 } = {}) {
   /** @type {StatusTile[]} */
@@ -1034,6 +1163,24 @@ export function statusTiles({
       modMeta: wornGear.meta ?? null,
       modLines: Array.isArray(wornGear.lines) ? wornGear.lines : null,
       modFoot: wornGear.tipFoot ?? null,
+    });
+  }
+  for (const c of wayChips) {
+    if (!c) continue;
+    const glyph = typeof c.glyph === 'string' && resolveGlyph(c.glyph) ? c.glyph : 'way_oath';
+    const rawKey = String(c.key ?? `way:${c.id ?? 'chip'}`);
+    const key = rawKey.startsWith('way:') ? rawKey : `way:${rawKey}`;
+    tile({
+      key,
+      kind: ['buff', 'debuff', 'set', 'warn', 'danger'].includes(c.kind) ? c.kind : 'buff',
+      name: String(c.name ?? ''),
+      glyph,
+      foot: c.foot != null && c.foot !== '' ? String(c.foot) : null,
+      blink: !!c.blink,
+      say: c.say != null ? String(c.say) : null,
+      modMeta: c.meta != null ? String(c.meta) : null,
+      modLines: Array.isArray(c.lines) ? c.lines.map(String) : null,
+      modFoot: c.tipFoot != null ? String(c.tipFoot) : null,
     });
   }
   for (const c of modChips) {

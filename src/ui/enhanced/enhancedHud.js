@@ -134,6 +134,7 @@ import { getModStatusChips, getModStatusChipsVersion } from '../../systems/mods/
 import { esRelicHudChips } from '../../systems/esRelics/esRelics.js';
 import { conjurationHudChips } from '../../systems/skills/builtinConjuration.js';
 import { weaponPoisonHudChips } from '../../systems/alchemy/weaponPoison.js';
+import { activeWayHudChips } from '../../systems/ways/waysCore.js';
 import { mentorHudTile } from '../../systems/mentorText.js';   // MENTOR2: mentoring's tile, read off the entity
 import { madeLevelHere } from '../../systems/madeLevel.js';   // EVENT-RULES: the made level under the player - its rules' tile
 import { regenPausedMs } from '../../systems/courtRules.js';
@@ -1832,6 +1833,10 @@ function drawStatus(vitals, opts, live = null) {
     say: hotspotChip.say,
     glyph: 'blessing',
   }] : [];
+  const wayChips = activeWayHudChips(vitals, Math.floor(ownMinutes()));
+  if (wayChips.length) {
+    all.unshift(...statusTiles({ wayChips }));
+  }
   const modChips = [...hotspotModChip, ...relicChips, ...conjChips, ...poisonChips, ...getModStatusChips()];
   if (modChips.length) {
     all.unshift(...statusTiles({ modChips }));

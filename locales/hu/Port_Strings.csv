@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,A part felől gyorsan betörnek a viharok. Jobb fogad�
 merchant.wayfaring.rumor4,Élénk a kereskedelem a nagyvárosok között — a finom acél és az alkímiai füvek jó pénzt hoznak.
 merchant.wayfaring.noCoin,A kereskedőnek nincs elég érméje ennyi áruhoz.
 frontier.door.barredTag,Elreteszelve
+settings.sec.ways,Tamriel Útjai
+menu.dep.needWays,Szükséges: Tamriel Útjai
+menu.dep.needWayRanger,Szükséges: A Kósza Útja
+menu.dep.needWayDruid,Szükséges: A Druida Útja
+features.dffWays.title,Tamriel Útjai
+features.dffWays.note,"Élő hivatásokat kapcsol be Tamriel mind a 71 régiójában: fedezz fel, esküdj fel és sajátíts el Utakat tettekkel és szinergiákkal a Szünet > Fejlődés > Utak alatt. Bármikor biztonságosan váltható."
+features.dffWaysOathLimit.title,Aktív Utak korlátja
+features.dffWaysOathLimit.note,"Válaszd meg, hány Út lehet egyszerre aktív: Korlátlan (mind), Kettős eskü (2) vagy Egyes eskü (1). Csökkentéskor a felesleg alvó állapotba kerül haladásvesztés nélkül."
+features.dffWaysOathLimit.unbound,Korlátlan
+features.dffWaysOathLimit.dual,Kettős eskü (2)
+features.dffWaysOathLimit.single,Egyes eskü (1)
+features.dffWaysDiscovery.title,Utak felfedezése
+features.dffWaysDiscovery.note,"Organikus: tettekkel, világjelekkel és iratokkal tárja fel az Utakat. Nyitott: 1. szinttől elérhetővé tesz minden bekapcsolt Utat a Szünet > Fejlődés > Utak fülön."
+features.dffWaysDiscovery.organic,Organikus
+features.dffWaysDiscovery.open,Nyitott
+features.dffWaysTenets.title,Tanok és Harmónia
+features.dffWaysTenets.note,"Követi a felesküdött Utak tanaihoz való összhangot: Összhang bónusz tetteket ad, a Disszonancia pedig elhalványítja a rítusokat jóvátételig. Ki kikapcsolja a Harmóniát."
+features.dffWaysTenets.gentle,Enyhe
+features.dffWaysTenets.strict,Szigorú
+features.dffWaysOverworldTracking.title,Világtérkép: nyomok és köd
+features.dffWaysOverworldTracking.note,"A távoli ellenségikonokat friss nyomokra, tábortűzfüstre és valódi látótávra cseréli. Elmélyült a nyomokat is elrejti; Klasszikus ikonok minden jelet visszaállít."
+features.dffWaysOverworldTracking.tracks,Nyomok és köd
+features.dffWaysOverworldTracking.immersive,Elmélyült
+features.dffWaysOverworldTracking.classic,Klasszikus ikonok
+features.dffWays3dTracks.title,3D világnyomok
+features.dffWays3dTracks.note,"Állatnyomokat, csizmanyomokat, vérnyomokat és ösvényjeleket vetít a talajra és a kazamaták padlójára. Finom csökkenti a sűrűséget; Ki elrejti a 3D nyomokat."
+features.dffWays3dTracks.on,Be
+features.dffWays3dTracks.subtle,Finom
+features.dffWayRanger.title,A Kósza Útja
+features.dffWayRanger.note,"Bekapcsolja a Kósza hivatást: különleges nyilak, Préda-jelölés, vadonjárás, lesből támadás elkerülése és vadászáldások."
+features.dffWayRangerBow.title,Kósza íjritmus
+features.dffWayRangerBow.note,"Arany feszítési ablakot ad íjakhoz pontosabb célzással, gyorsabb nyilakkal és taktikai lövésekkel. Finom enyhíti a bónuszokat; Ki a hagyományos időzítést használja."
+features.dffWayRangerBow.full,Teljes
+features.dffWayRangerBow.subtle,Finom
+features.dffWayRangerTraps.title,Kósza csapdák és hurkok
+features.dffWayRangerTraps.note,"Lehetővé teszi újrafelhasználható medvecsapdák, tövissulyom, szuroktűz-edények, vadászcsalik és fagy-spóra hurkok készítését és kihelyezését."
+features.dffWayDruid.title,A Druida Útja
+features.dffWayDruid.note,"Bekapcsolja a Druida hivatást: külső nézetes vad alakok, vadfüves borogatások, állattársak és szent ligetek őrzése Tamriel-szerte."
+features.dffWayDruidShapeshift.title,Druida vad alakok
+features.dffWayDruidShapeshift.note,"Lehetővé teszi az átváltozást Erdei Farkassá, Nagy Medvévé, Óriás Denevérré és Tövis-Sprigganná külső nézetben teljes lényanimációkkal."
+features.dffWayDruidWildbond.title,Vadkötés állattársak
+features.dffWayDruidWildbond.note,"Lehetővé teszi hűséges vadállatok megkötését, amelyek melletted utaznak, őrzik a tábort pihenéskor és könnyű nyeregtáskákat visznek."
+features.dffWayDruidHerbalism.title,Druida vadfüvészet
+features.dffWayDruidHerbalism.note,"Bekapcsolja a növénylátást, a kíméletes gyűjtést és élő borogatások, csalik, tűzhely-főzetek és ligetmagok terepi készítését."
+features.dffWayDruidNatureEvents.title,Természetvédelmi események
+features.dffWayDruidNatureEvents.note,"Megtisztítandó romlott ligeteket, orvvadásztáborokat, elátkozott alfa vadakat és szent erdővitákat ad hozzá mind a 71 régióban."
+growth.rail.ways,Utak
+growth.rail.waysSub,Tamriel hivatásai
+ways.ui.title,Tamriel Útjai
+ways.ui.masterOff,"Tamriel Útjai jelenleg ki van kapcsolva. Haladásod biztonságban pihen, amíg újra be nem kapcsolod a Beállítások › DFF › Tamriel Útjai menüben."
+ways.ui.oathSummaryUnbound,Aktív eskük: {count} (Korlátlan)
+ways.ui.oathSummaryLimited,Aktív eskük: {count} / {max}
+ways.ui.noActiveOaths,Még nincs tett eskü
+ways.ui.activeSynergy,Aktív szinergia
+ways.ui.synergyNone,Nincs
+ways.ui.synergyNeedTwo,Esküdj 2 aktív Útra
+ways.ui.sheetEpithet,Karakter jelzője
+ways.ui.epithetNone,Nincs
+ways.ui.statusActive,Aktív · R-{roman}
+ways.ui.statusDormantLimit,Alvó (korlát) · R-{roman}
+ways.ui.statusDormant,Alvó · R-{roman}
+ways.ui.statusDiscovered,Felfedezve
+ways.ui.statusRumor,Szóbeszéd
+ways.ui.statusDisabled,Kikapcsolva
+ways.ui.comingSoon,Eljövendő krónikákban
+ways.ui.comingSoonDesc,"Suttogások már járják Tamriel útjait erről a hivatásról, de rítusai, eszközei és próbái még nem bontakoztak ki teljesen."
+ways.ui.btnSwear,Eskütétel
+ways.ui.btnReaffirm,Eskü megújítása
+ways.ui.btnMakePrimary,Elsődlegessé tétel
+ways.ui.btnRelease,Feloldás rítusa
+ways.ui.oathBlocked,Ez az eskü most nem tehető le.
+ways.ui.releaseAsk,Feloldod az esküdet a(z) {way} iránt?
+ways.ui.releaseNote,"Rangod, tetteid és áldásaid biztonságban maradnak, később bármikor megújíthatók."
+ways.ui.rumorHint,"Fedd fel ezt a hivatást terepi tettekkel, világjelekkel vagy Tamrielben talált iratokkal."
+ways.ui.disabledHint,Ez az Út ki van kapcsolva a Beállítások › DFF › Tamriel Útjai menüben.
+ways.ui.rankLadder,I – V. rangok
+ways.ui.rankGateInit,{lv}. sz.
+ways.ui.rankGate,{deeds} tett · {lv}. sz. / Képz. {sk}
+ways.ui.deedsTitle,Tettek és haladás
+ways.ui.maxRankReached,V. rang mesterség ({deeds} tett)
+ways.ui.deedProgress,{deeds} / {next} tett ({pct}%)
+ways.ui.bucketCraft,Mesterség és gyakorlat
+ways.ui.dailyCraft,Ma: {day} / {cap}
+ways.ui.bucketField,Terepi tettek
+ways.ui.bucketFieldNote,Méltó ellenfelek és terepi tettek
+ways.ui.bucketMilestone,Világ-mérföldkövek
+ways.ui.bucketMilestoneNote,"Korlátlan · Ligetek, vérdíjak, gócpontok"
+ways.ui.tenetsTitle,Tanok és Harmónia
+ways.ui.harmonyAttuned,Összhang
+ways.ui.harmonyBalanced,Egyensúly
+ways.ui.harmonyDiscordant,Disszonancia
+ways.ui.boonsTitle,Áldások rang szerint
+ways.rest.reflect,Elmélkedés az Utakról
+ways.hud.meta,Tamriel Útja
+ways.hud.quarry,Megjelölt préda
+ways.hud.traps,Élesített csapdák
+ways.overworld.hintTitle,Nyomok és köd
+ways.overworld.hintBody,"A távoli ellenséges bandák többé nem látszanak messziről. Kövess friss nyomokat és tábortűzfüstöt a vadonban, vagy válts vissza Klasszikus ikonokra a Beállítások › DFF › Tamriel Útjai menüben."
+ways.overworld.hintDismiss,Értem
+ways.overworld.trackLabel,Friss nyomok
+ways.overworld.dangerTrackLabel,Friss nyomok a közelben
+ways.overworld.smokeLabel,Távoli tábortűz füstje
+ways.log.discovered,Felfedezted: {way}. Nyisd meg a Szünet › Fejlődés › Utak lapot a tanok megismeréséhez.
+ways.log.sworn,Felesküdtél erre: {way}.
+ways.log.released,Elvégezted a Feloldás rítusát ehhez: {way}. Haladásod alvó állapotban marad.
+ways.log.rankUp,Tetteid a(z) {rank}. rangra emeltek ebben: {way}.
+ways.log.limitDormant,"Eskükorlát csökkentve: {way} alvó állapotba került, minden haladás megmaradt."
+ways.log.limitRestored,Eskükorlát megemelve: {way} újra felébredt.
+ways.primer.druid.title,A Wyrd Suttogásai
+ways.primer.ranger.title,A Nyomkereső Almanachja
+ways.primer.corsair.title,Az Iliac-dagály Levelei
+ways.primer.artificer.title,A Műszerész Könyve
+ways.primer.vigilant.title,Az Ezüst Őrség Krónikái
+ways.primer.ansei.title,Szemelvények a Körök Könyvéből
+ways.ui.oathLimitReached,Elérted az aktív eskük korlátját. Oldj fel egy aktív Utat vagy növeld a korlátot a Beállításokban.
+ways.druid.name,A Druida Útja
+ways.druid.short,Druida
+ways.druid.desc,"Alakváltás, vadfüvészet, megkötött vadállatok és Tamriel élő ligeteinek őrzése."
+ways.druid.rank.1,Csemete
+ways.druid.rank.2,Ligetjáró
+ways.druid.rank.3,Wyrd-Őrző
+ways.druid.rank.4,Szívfa-Vigyázó
+ways.druid.rank.5,Fődruida
+ways.druid.tenet.1,Tisztítsd meg a romlott ligeteket és felelj a vadon szavára.
+ways.druid.tenet.2,Céllal vadássz; soha ne ölj állatot puszta kegyetlenségből.
+ways.druid.tenet.3,"Járj könnyedén esőben, fagyban és napsütésben a körforgást tisztelve."
+ways.druid.boon.r1a.name,Falka lépte
+ways.druid.boon.r1a.desc,Könnyebb állóképesség és fürge futás vad terepen.
+ways.druid.boon.r1b.name,Kíméletes szüret
+ways.druid.boon.r1b.desc,Erősebb terepi füvészet és ellenállás rossz idővel szemben.
+ways.druid.boon.r2a.name,Vaskéreg bőr
+ways.druid.boon.r2a.desc,Szívósabb természetes ellenállás a fizikai csapásokkal szemben.
+ways.druid.boon.r2b.name,Odú hangja
+ways.druid.boon.r2b.desc,Mélyebb kötelék a megszelídített vadakkal és nyugalom a vadonban.
+ways.druid.boon.r3a.name,Holdfény-agyar
+ways.druid.boon.r3a.desc,Élesebb ragadozó csapások az éjszakai égbolt alatt.
+ways.druid.boon.r3b.name,Megújulás nedve
+ways.druid.boon.r3b.desc,Hatékonyabb gyógyfüvek és lágyabb fáradtság-regeneráció.
+ways.druid.boon.r4a.name,Tövis-őrző
+ways.druid.boon.r4a.desc,Megnövelt mágikus ellenállás és természetes védelem.
+ways.druid.boon.r4b.name,Éjszárny látása
+ways.druid.boon.r4b.desc,Élesebb érzékek sötétben és lágyabb érkezés magasból.
+ways.druid.boon.r5a.name,Ősi csúcs
+ways.druid.boon.r5a.desc,Csúcsteljesítményű vadság állatalakban a halandó határon belül.
+ways.druid.boon.r5b.name,A Wyrd Vénje
+ways.druid.boon.r5b.desc,"Teljes összhang a természettel, fagy-, hő- és méregellenállással."
+ways.ranger.name,A Kósza Útja
+ways.ranger.short,Kósza
+ways.ranger.desc,"Különleges nyilak, íjritmus, terepcsapdák, préda-nyomkövetés és vadonjárás mestersége."
+ways.ranger.rank.1,Előörs
+ways.ranger.rank.2,Nyomkereső
+ways.ranger.rank.3,Cserkész
+ways.ranger.rank.4,Vadon Őre
+ways.ranger.rank.5,Mestervadász
+ways.ranger.tenet.1,"Olvasd a földet, mielőtt acélt rántasz; ismerd a prédádat."
+ways.ranger.tenet.2,"Tartsd készen a tegezt, hurkot és tábort minden tartományra."
+ways.ranger.tenet.3,Segítsd a bajba jutott utazókat Tamriel útjain.
+ways.ranger.boon.r1a.name,Messzelátás
+ways.ranger.boon.r1a.desc,Nagyobb észlelési táv a világtérképen és biztosabb íjcélzás.
+ways.ranger.boon.r1b.name,Puha talp
+ways.ranger.boon.r1b.desc,Halkabb léptek és kisebb fáradás hosszú meneteléseken.
+ways.ranger.boon.r2a.name,Nyílkészítő mesterség
+ways.ranger.boon.r2a.desc,Halálosabb íjritmus és tisztább oldás.
+ways.ranger.boon.r2b.name,Csapdász keze
+ways.ranger.boon.r2b.desc,Gyorsabb csapdaállítás és tartósabb terephurkok.
+ways.ranger.boon.r3a.name,Vadász összpontosítása
+ways.ranger.boon.r3a.desc,Megnövelt pontosság a megjelölt préda ellen.
+ways.ranger.boon.r3b.name,Tábori jártasság
+ways.ranger.boon.r3b.desc,Erősebb hideg- és nedvességtűrés szabad ég alatti táborozáskor.
+ways.ranger.boon.r4a.name,Portyázó lépte
+ways.ranger.boon.r4a.desc,Jobb kitérés és kisebb súroló sebzés.
+ways.ranger.boon.r4b.name,Szélolvasó
+ways.ranger.boon.r4b.desc,Biztosabb tartás vihar és lesből támadás ellen.
+ways.ranger.boon.r5a.name,Szívkereső
+ways.ranger.boon.r5a.desc,Az íj csúcsmestersége és halálos lesből lövés.
+ways.ranger.boon.r5b.name,Az Ösvény Ura
+ways.ranger.boon.r5b.desc,"Páratlan kitartás, éberség és uralom a vad ösvényeken."
+ways.corsair.name,A Kalóz Útja
+ways.corsair.short,Kalóz
+ways.corsair.desc,"Szablya- és pisztolyritmus, tengerészláb, partvidéki térképek és merész kalózlevelek."
+ways.corsair.rank.1,Matróz
+ways.corsair.rank.2,Flibusztier
+ways.corsair.rank.3,Korsár
+ways.corsair.rank.4,Árapály-Kapitány
+ways.corsair.rank.5,Tengerek Ura
+ways.corsair.tenet.1,Nézz szembe viharral és ellenséges pengével; sose add fel a fedélzetet.
+ways.corsair.tenet.2,Tiszteld felesküdött legénységed és tartsd tengerállóan a hajód.
+ways.corsair.tenet.3,Keress feltérképezetlen vizeket és kincseket az Öblön túl.
+ways.artificer.name,A Műszerész Útja
+ways.artificer.short,Műszerész
+ways.artificer.desc,"Terepi fenőkövek, rúnakovácsolás, dwemer töltetek, bontás és mesteri karbantartás."
+ways.artificer.rank.1,Bütykölő
+ways.artificer.rank.2,Gépész
+ways.artificer.rank.3,Rúnakovács
+ways.artificer.rank.4,Tonális Tudós
+ways.artificer.rank.5,Főműszerész
+ways.artificer.tenet.1,"Tartsd pengéd, páncélod és eszközeid hű karbantartásban."
+ways.artificer.tenet.2,Tárj fel elveszett dwemer szerkezeteket és ritka ereklyéket.
+ways.artificer.tenet.3,Ne pazarolj hulladékot; formálj roncsból erőt.
+ways.vigilant.name,Az Őrző Útja
+ways.vigilant.short,Őrző
+ways.vigilant.desc,"Ezüstözött olajok, sugárzó pajzsok, rémismeret és települések védelme Daedrák és élőholtak ellen."
+ways.vigilant.rank.1,Őrszem
+ways.vigilant.rank.2,Lámpáshordozó
+ways.vigilant.rank.3,Inkvizítor
+ways.vigilant.rank.4,Ezüst Lovag
+ways.vigilant.rank.5,Főőrző
+ways.vigilant.tenet.1,Állj a városlakók és a támadó hordák közé.
+ways.vigilant.tenet.2,"Vadászd a nyugtalan élőholtakat, Daedrákat és ragadozó rémeket."
+ways.vigilant.tenet.3,Adj békés nyugodalmat az elesetteknek és védd a halandó törvényt.
+ways.ansei.name,Az Ansei Útja
+ways.ansei.short,Ansei
+ways.ansei.desc,"A yokudai Karddalnok fegyelem: szellempengék, csendesvíz-hárítások és gördülékeny sivatagi lábmunka."
+ways.ansei.rank.1,A Kör Beavatottja
+ways.ansei.rank.2,Pengetanítvány
+ways.ansei.rank.3,Sivatagi Párbajozó
+ways.ansei.rank.4,Az Acél Dalnoka
+ways.ansei.rank.5,Első Rangú Ansei
+ways.ansei.tenet.1,"Méltó riválisokkal tiszta acéllal találkozz, soha gyáván."
+ways.ansei.tenet.2,Élesítsd tested és szellemed naponta elmélkedéssel és tartással.
+ways.ansei.tenet.3,Vidd Yokuda emlékét csendes méltósággal minden földre.
+ways.synergy.wyrd_warden.name,Wyrd-Őrző
+ways.synergy.wyrd_warden.epithet,Wyrd-Őrző
+ways.synergy.wyrd_warden.desc,Egyesíti a Druida füvészetét és a Kósza ösvényismeretét: mélyebb vadkötés és gazdagabb gyűjtés.
+ways.synergy.corsair_scout.name,Kalóz-Felderítő
+ways.synergy.corsair_scout.epithet,Kalóz-Felderítő
+ways.synergy.corsair_scout.desc,Ötvözi a parti hajózást a vadonbeli nyomkövetéssel gyors szárazföldi és parti csatákhoz.
+ways.synergy.sapper.name,Utász
+ways.synergy.sapper.epithet,Tereputász
+ways.synergy.sapper.desc,Párosítja a pontos csapdákat és különleges nyilakat a rúnatechnikával és teherbírással.
+ways.synergy.witch_hunter.name,Boszorkányvadász
+ways.synergy.witch_hunter.epithet,Boszorkányvadász
+ways.synergy.witch_hunter.desc,Összekapcsolja az ezüstnyilakat és a prédaüldözést a sötét ellenségek elleni könyörtelen tudással.
+ways.synergy.dawn_warden.name,Hajnal-Őrző
+ways.synergy.dawn_warden.epithet,Hajnal-Őrző
+ways.synergy.dawn_warden.desc,Megszenteli az élő ligeteket és napfényes szilárdsággal védi a halandó településeket.
+ways.synergy.desert_strider.name,Sivatagi Járó
+ways.synergy.desert_strider.epithet,Sivatagi Járó
+ways.synergy.desert_strider.desc,Ötvözi a yokudai lábmunkát a fáradhatatlan felderítéssel dűnéken és zord határvidékeken.
+ways.synergy.dawn_singer.name,Hajnaldalnok
+ways.synergy.dawn_singer.epithet,Hajnaldalnok
+ways.synergy.dawn_singer.desc,Összeolvasztja a Karddalnok fegyelmét az Őrző fénylő őrségével vagy a Kalóz merész pengéjével.
+ways.synergy.resonance.name,Hivatások Összhangja
+ways.synergy.resonance.epithet,Két Út Járója
+ways.synergy.resonance.desc,"Bármely két aktív Út összecseng, +5% gyorsabb tett-haladást és kettős jelzőt adva."

@@ -57,7 +57,7 @@ export function markGroup(kind = '') {
   if (k === 'building') return 'buildings';
   if (k === 'far') return words.includes('dungeon') ? 'dungeons' : 'distant';
   if (k === 'lair') return 'dungeons';
-  if (k === 'band' || k === 'camp' || k === 'raider') return 'enemies';
+  if (k === 'band' || k === 'camp' || k === 'raider' || k === 'track') return 'enemies';
   if (k === 'traveller' || k === 'wayfarer') return 'travellers'; // LW3: the living world's parties beside the players
   if (k === 'gather') return 'gathering'; // GATHER-OW
   return null; // dest, target, party, seasite, bounty - always drawn

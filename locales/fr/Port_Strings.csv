@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Les tempêtes déferlent vite depuis la côte. Mieux v
 merchant.wayfaring.rumor4,Le négoce est vif entre les grandes cités — le bel acier et les herbes d’alchimie se vendent à bon prix.
 merchant.wayfaring.noCoin,Le marchand n’a pas assez de pièces pour toute cette marchandise.
 frontier.door.barredTag,Verrouillée
+settings.sec.ways,Voies de Tamriel
+menu.dep.needWays,Requiert Voies de Tamriel
+menu.dep.needWayRanger,Requiert Voie du Rôdeur
+menu.dep.needWayDruid,Requiert Voie du Druide
+features.dffWays.title,Voies de Tamriel
+features.dffWays.note,"Active des vocations vivantes dans les 71 régions de Tamriel : découvrez, prêtez serment et maîtrisez les Voies par vos hauts faits et synergies dans Pause > Évolution > Voies. Modifiable sans risque à tout moment."
+features.dffWaysOathLimit.title,Limite des Voies actives
+features.dffWaysOathLimit.note,"Choisissez combien de Voies peuvent rester actives à la fois : Illimité (toutes), Double serment (2) ou Serment unique (1). Réduire la limite met l’excédent en veille sans perte."
+features.dffWaysOathLimit.unbound,Illimité
+features.dffWaysOathLimit.dual,Double serment (2)
+features.dffWaysOathLimit.single,Serment unique (1)
+features.dffWaysDiscovery.title,Découverte des Voies
+features.dffWaysDiscovery.note,"Organique révèle les Voies par vos actes, les signes du monde et les traités. Ouverte débloque toutes les Voies actives dès le niveau 1 dans Pause > Évolution > Voies."
+features.dffWaysDiscovery.organic,Organique
+features.dffWaysDiscovery.open,Ouverte
+features.dffWaysTenets.title,Préceptes et Harmonie
+features.dffWaysTenets.note,Suit l’accord avec les préceptes de chaque Voie jurée : En harmonie accorde un bonus de hauts faits tandis que Discordant ternit les rites jusqu’à réparation. Désactivé coupe l’Harmonie.
+features.dffWaysTenets.gentle,Doux
+features.dffWaysTenets.strict,Strict
+features.dffWaysOverworldTracking.title,Carte du monde : pistes et brume
+features.dffWaysOverworldTracking.note,"Remplace les icônes lointaines d’ennemis sur la carte par des pistes fraîches, des fumées de camp et une ligne de vue honnête. Immersif masque aussi les pistes ; Icônes classiques restaure tout."
+features.dffWaysOverworldTracking.tracks,Pistes et brume
+features.dffWaysOverworldTracking.immersive,Immersif
+features.dffWaysOverworldTracking.classic,Icônes classiques
+features.dffWays3dTracks.title,Pistes 3D dans le monde
+features.dffWays3dTracks.note,"Projette traces animales, empreintes de bottes, traînées de sang et entailles sur le sol et les donjons. Discret réduit la densité ; Désactivé masque les pistes 3D."
+features.dffWays3dTracks.on,Activé
+features.dffWays3dTracks.subtle,Discret
+features.dffWayRanger.title,Voie du Rôdeur
+features.dffWayRanger.note,"Active la vocation de Rôdeur : flèches spéciales, Marque de Proie, survie en nature, esquive d’embuscades et bienfaits de chasseur."
+features.dffWayRangerBow.title,Cadence d’arc du Rôdeur
+features.dffWayRangerBow.note,"Ajoute une fenêtre de tension dorée à l’arc offrant précision accrue, flèches plus rapides et tirs tactiques. Discret adoucit les bonus ; Désactivé garde le rythme classique."
+features.dffWayRangerBow.full,Complète
+features.dffWayRangerBow.subtle,Discrète
+features.dffWayRangerTraps.title,Pièges et collets du Rôdeur
+features.dffWayRangerTraps.note,"Permet de fabriquer et poser des pièges à ours réutilisables, chausse-trapes d’épines, pots de poix enflammée, leurres de chasse et collets de givre-spores."
+features.dffWayDruid.title,Voie du Druide
+features.dffWayDruid.note,"Active la vocation de Druide : formes sauvages à la troisième personne, cataplasmes sylvestres, compagnons animaux et garde des bosquets de Tamriel."
+features.dffWayDruidShapeshift.title,Formes sauvages du Druide
+features.dffWayDruidShapeshift.note,"Permet de se métamorphoser en Loup sylvestre, Grand Ours, Chauve-souris géante et Spriggan d’épines à la troisième personne avec toutes les animations de créatures."
+features.dffWayDruidWildbond.title,Compagnons du Lien Sauvage
+features.dffWayDruidWildbond.note,"Permet de lier des bêtes sauvages fidèles qui voyagent à vos côtés, gardent votre camp au repos et portent des sacoches légères."
+features.dffWayDruidHerbalism.title,Herboristerie sauvage du Druide
+features.dffWayDruidHerbalism.note,"Active la vue botanique, la cueillette douce et la préparation de cataplasmes vivants, leurres, infusions du foyer et graines de bosquet."
+features.dffWayDruidNatureEvents.title,Événements de défense naturelle
+features.dffWayDruidNatureEvents.note,"Ajoute bosquets corrompus à purifier, camps de braconniers, alphas maudits et querelles des bois sacrés dans les 71 régions."
+growth.rail.ways,Voies
+growth.rail.waysSub,Vocations de Tamriel
+ways.ui.title,Voies de Tamriel
+ways.ui.masterOff,Voies de Tamriel est actuellement désactivé. Votre progression jurée repose en paix jusqu’à réactivation dans Paramètres › DFF › Voies de Tamriel.
+ways.ui.oathSummaryUnbound,Serments actifs : {count} (Illimité)
+ways.ui.oathSummaryLimited,Serments actifs : {count} / {max}
+ways.ui.noActiveOaths,Aucun serment prêté
+ways.ui.activeSynergy,Synergie active
+ways.ui.synergyNone,Aucune
+ways.ui.synergyNeedTwo,Jurez 2 Voies actives
+ways.ui.sheetEpithet,Épithète du personnage
+ways.ui.epithetNone,Aucune
+ways.ui.statusActive,Active · R-{roman}
+ways.ui.statusDormantLimit,En veille (limite) · R-{roman}
+ways.ui.statusDormant,En veille · R-{roman}
+ways.ui.statusDiscovered,Découverte
+ways.ui.statusRumor,Rumeur
+ways.ui.statusDisabled,Désactivée
+ways.ui.comingSoon,Dans les chroniques à venir
+ways.ui.comingSoonDesc,"Des murmures de cette vocation courent déjà les routes de Tamriel, bien que ses rites, outils et épreuves ne soient pas encore pleinement dévoilés."
+ways.ui.btnSwear,Prêter serment
+ways.ui.btnReaffirm,Réaffirmer le serment
+ways.ui.btnMakePrimary,Définir principale
+ways.ui.btnRelease,Rite de déliement
+ways.ui.oathBlocked,Ce serment ne peut pas être prêté pour le moment.
+ways.ui.releaseAsk,Rompre votre serment envers {way} ?
+ways.ui.releaseNote,"Votre rang, vos hauts faits et vos bienfaits restent préservés en veille pour plus tard."
+ways.ui.rumorHint,"Découvrez cette vocation par des actes sur le terrain, des signes du monde ou des traités trouvés en Tamriel."
+ways.ui.disabledHint,Cette Voie est désactivée dans Paramètres › DFF › Voies de Tamriel.
+ways.ui.rankLadder,Rangs I – V
+ways.ui.rankGateInit,Niv. {lv}
+ways.ui.rankGate,{deeds} actes · Niv. {lv} / Comp. {sk}
+ways.ui.deedsTitle,Actes et progression
+ways.ui.maxRankReached,Maîtrise rang V ({deeds} actes)
+ways.ui.deedProgress,{deeds} / {next} actes ({pct}%)
+ways.ui.bucketCraft,Artisanat et pratique
+ways.ui.dailyCraft,Aujourd’hui : {day} / {cap}
+ways.ui.bucketField,Actes de terrain
+ways.ui.bucketFieldNote,Ennemis dignes et actions de terrain
+ways.ui.bucketMilestone,Jalons du monde
+ways.ui.bucketMilestoneNote,"Sans plafond · Bosquets, primes, foyers"
+ways.ui.tenetsTitle,Préceptes et Harmonie
+ways.ui.harmonyAttuned,En harmonie
+ways.ui.harmonyBalanced,Équilibré
+ways.ui.harmonyDiscordant,Discordant
+ways.ui.boonsTitle,Bienfaits par rang
+ways.rest.reflect,Méditer sur vos Voies
+ways.hud.meta,Voie de Tamriel
+ways.hud.quarry,Proie marquée
+ways.hud.traps,Pièges armés
+ways.overworld.hintTitle,Pistes et brume
+ways.overworld.hintBody,"Les bandes hostiles lointaines ne se révèlent plus de loin. Suivez les pistes fraîches et la fumée des feux en nature, ou reprenez Icônes classiques dans Paramètres › DFF › Voies de Tamriel."
+ways.overworld.hintDismiss,Compris
+ways.overworld.trackLabel,Pistes fraîches
+ways.overworld.dangerTrackLabel,Pistes fraîches proches
+ways.overworld.smokeLabel,Fumée de feu lointain
+ways.log.discovered,Vous avez découvert {way}. Ouvrez Pause › Évolution › Voies pour étudier ses préceptes.
+ways.log.sworn,Vous avez prêté serment à {way}.
+ways.log.released,Vous avez accompli le Rite de déliement pour {way}. Votre progression reste en veille.
+ways.log.rankUp,Vos actes vous ont élevé au rang {rank} dans {way}.
+ways.log.limitDormant,Limite de serments réduite : {way} passe en veille avec toute sa progression conservée.
+ways.log.limitRestored,Limite de serments relevée : {way} s’est réveillée.
+ways.primer.druid.title,Murmures du Wyrd
+ways.primer.ranger.title,Almanach du Pisteur
+ways.primer.corsair.title,Lettres de la Marée d’Iliac
+ways.primer.artificer.title,Grand Livre de l’Artificier
+ways.primer.vigilant.title,Chroniques du Guet d’Argent
+ways.primer.ansei.title,Extraits du Livre des Cercles
+ways.ui.oathLimitReached,Votre limite de serments actifs est atteinte. Déliez une Voie active ou relevez la limite dans les Paramètres.
+ways.druid.name,Voie du Druide
+ways.druid.short,Druide
+ways.druid.desc,"Métamorphose, herboristerie sauvage, bêtes liées et garde des bosquets vivants de Tamriel."
+ways.druid.rank.1,Jeune Pousse
+ways.druid.rank.2,Marcheur des Bosquets
+ways.druid.rank.3,Gardien du Wyrd
+ways.druid.rank.4,Veilleur du Cœur-Bois
+ways.druid.rank.5,Archidruide
+ways.druid.tenet.1,Purifiez les bosquets corrompus et répondez à l’appel des terres sauvages.
+ways.druid.tenet.2,Chassez avec mesure ; ne tuez jamais de bêtes par cruauté gratuite.
+ways.druid.tenet.3,"Marchez d’un pas léger sous la pluie, le gel et le soleil sans briser le cycle."
+ways.druid.boon.r1a.name,Foulée de la meute
+ways.druid.boon.r1a.desc,Endurance ménagée et foulée vive en terrain sauvage.
+ways.druid.boon.r1b.name,Cueillette douce
+ways.druid.boon.r1b.desc,Herboristerie de terrain plus efficace et résistance aux intempéries.
+ways.druid.boon.r2a.name,Peau d’écorce-fer
+ways.druid.boon.r2a.desc,Résistance naturelle accrue face aux coups physiques.
+ways.druid.boon.r2b.name,Voix de la tanière
+ways.druid.boon.r2b.desc,Lien approfondi avec les bêtes apprivoisées et calme en nature.
+ways.druid.boon.r3a.name,Croc lunaire
+ways.druid.boon.r3a.desc,Frappes prédatrices plus incisives sous le ciel nocturne.
+ways.druid.boon.r3b.name,Sève de renouveau
+ways.druid.boon.r3b.desc,Herbes curatives plus puissantes et récupération douce de fatigue.
+ways.druid.boon.r4a.name,Gardien des ronces
+ways.druid.boon.r4a.desc,Résistance magique accrue et protection naturelle.
+ways.druid.boon.r4b.name,Vue d’aile nocturne
+ways.druid.boon.r4b.desc,Sens plus vifs dans l’obscurité et chutes adoucies depuis les hauteurs.
+ways.druid.boon.r5a.name,Sommet primal
+ways.druid.boon.r5a.desc,Férocité maximale sous forme sauvage dans le plafond mortel.
+ways.druid.boon.r5b.name,Ancien du Wyrd
+ways.druid.boon.r5b.desc,"Vaste harmonie avec la nature, résistant au gel, à la chaleur et au venin."
+ways.ranger.name,Voie du Rôdeur
+ways.ranger.short,Rôdeur
+ways.ranger.desc,"Maîtrise des flèches spéciales, cadence d’arc, pièges de terrain, pistage de proie et survie sauvage."
+ways.ranger.rank.1,Éclaireur
+ways.ranger.rank.2,Pisteur
+ways.ranger.rank.3,Traqueur
+ways.ranger.rank.4,Gardien des Terres Sauvages
+ways.ranger.rank.5,Maître Veneur
+ways.ranger.tenet.1,Lisez la terre avant de tirer l’acier ; connaissez votre proie.
+ways.ranger.tenet.2,"Gardez carquois, collet et bivouac prêts pour toute province."
+ways.ranger.tenet.3,Secourez les voyageurs assaillis sur les routes de Tamriel.
+ways.ranger.boon.r1a.name,Vue perçante
+ways.ranger.boon.r1a.desc,Repérage plus lointain sur la carte et visée plus stable à l’arc.
+ways.ranger.boon.r1b.name,Pas feutré
+ways.ranger.boon.r1b.desc,Foulée silencieuse et fatigue réduite sur les longues marches.
+ways.ranger.boon.r2a.name,Art du fléchier
+ways.ranger.boon.r2a.desc,Cadence d’arc plus meurtrière et lâcher plus net.
+ways.ranger.boon.r2b.name,Mains du trappeur
+ways.ranger.boon.r2b.desc,Pose plus rapide des pièges et collets plus robustes.
+ways.ranger.boon.r3a.name,Concentration du chasseur
+ways.ranger.boon.r3a.desc,Précision accrue contre la proie marquée.
+ways.ranger.boon.r3b.name,Art du bivouac
+ways.ranger.boon.r3b.desc,Meilleure résistance au froid et à la pluie lors des haltes en plein air.
+ways.ranger.boon.r4a.name,Pas du tirailleur
+ways.ranger.boon.r4a.desc,Esquive améliorée et dégâts réduits sur les coups rasants.
+ways.ranger.boon.r4b.name,Liseur de vents
+ways.ranger.boon.r4b.desc,Assise plus ferme face aux intempéries et aux embuscades.
+ways.ranger.boon.r5a.name,Cherche-Cœur
+ways.ranger.boon.r5a.desc,Maîtrise suprême de l’arc et précision d’embuscade.
+ways.ranger.boon.r5b.name,Seigneur de la Piste
+ways.ranger.boon.r5b.desc,"Endurance, vigilance et maîtrise inégalées sur la piste sauvage."
+ways.corsair.name,Voie du Corsaire
+ways.corsair.short,Corsaire
+ways.corsair.desc,"Tempo de sabre et pistolet, pied marin, cartes côtières et lettres de marque audacieuses sur chaque rivage."
+ways.corsair.rank.1,Matelot
+ways.corsair.rank.2,Flibustier
+ways.corsair.rank.3,Corsaire
+ways.corsair.rank.4,Capitaine des Marées
+ways.corsair.rank.5,Seigneur des Mers
+ways.corsair.tenet.1,Affrontez tempête et lame rivale de face ; ne cédez jamais le pont.
+ways.corsair.tenet.2,Honorez un équipage fidèle et maintenez votre navire en état de mer.
+ways.corsair.tenet.3,Explorez des eaux inconnues et des trésors au-delà de la Baie.
+ways.artificer.name,Voie de l’Artificier
+ways.artificer.short,Artificier
+ways.artificer.desc,"Pierres à aiguiser de terrain, encoches runiques, charges dwemers, récupération et entretien de maître."
+ways.artificer.rank.1,Bricoleur
+ways.artificer.rank.2,Mécanicien
+ways.artificer.rank.3,Forgerune
+ways.artificer.rank.4,Savant Tonal
+ways.artificer.rank.5,Grand Artificier
+ways.artificer.tenet.1,"Maintenez lame, armure et instrument en parfait état."
+ways.artificer.tenet.2,Découvrez mécanismes dwemers perdus et reliques rares.
+ways.artificer.tenet.3,Ne gaspillez aucun rebut ; transformez la ferraille en force.
+ways.vigilant.name,Voie du Vigilant
+ways.vigilant.short,Vigilant
+ways.vigilant.desc,"Huiles argentées, protections radieuses, savoir anti-monstres et défense des cités contre Daedra et morts-vivants."
+ways.vigilant.rank.1,Guetteur
+ways.vigilant.rank.2,Porte-Lanterne
+ways.vigilant.rank.3,Inquisiteur
+ways.vigilant.rank.4,Chevalier d’Argent
+ways.vigilant.rank.5,Grand Vigilant
+ways.vigilant.tenet.1,Dressez-vous entre les habitants et les hordes envahissantes.
+ways.vigilant.tenet.2,"Traquez morts-vivants agités, Daedra et horreurs prédatrices."
+ways.vigilant.tenet.3,Offrez le repos aux défunts et défendez la loi des mortels.
+ways.ansei.name,Voie de l’Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"Discipline yokudane des Chanteurs d’Épée : lame spirituelle, parades d’eau calme et jeu de jambes du désert."
+ways.ansei.rank.1,Initié du Cercle
+ways.ansei.rank.2,Disciple de la Lame
+ways.ansei.rank.3,Duelliste des Sables
+ways.ansei.rank.4,Chanteur d’Acier
+ways.ansei.rank.5,Ansei de Premier Rang
+ways.ansei.tenet.1,"Affrontez des rivaux dignes à l’acier loyal, jamais par lâcheté."
+ways.ansei.tenet.2,Affûtez corps et esprit chaque jour par méditation et posture.
+ways.ansei.tenet.3,Portez la mémoire de Yokuda avec une dignité calme à travers toutes les terres.
+ways.synergy.wyrd_warden.name,Gardien du Wyrd
+ways.synergy.wyrd_warden.epithet,Gardien du Wyrd
+ways.synergy.wyrd_warden.desc,"Unit l’herboristerie du Druide et la piste du Rôdeur : lien animal plus fort, récoltes plus riches et vigilance accrue."
+ways.synergy.corsair_scout.name,Corsaire-Éclaireur
+ways.synergy.corsair_scout.epithet,Corsaire-Éclaireur
+ways.synergy.corsair_scout.desc,Allie navigation côtière et pistage sauvage pour des escarmouches vives sur terre comme sur rivage.
+ways.synergy.sapper.name,Sapeur
+ways.synergy.sapper.epithet,Sapeur de Terrain
+ways.synergy.sapper.desc,Associe pièges précis et flèches spéciales à l’ingénierie runique et l’endurance sous charge.
+ways.synergy.witch_hunter.name,Chasseur de Sorcières
+ways.synergy.witch_hunter.epithet,Chasseur de Sorcières
+ways.synergy.witch_hunter.desc,Combine pointes argentées et poursuite de proie avec un savoir implacable contre les ennemis sombres.
+ways.synergy.dawn_warden.name,Gardien de l’Aube
+ways.synergy.dawn_warden.epithet,Gardien de l’Aube
+ways.synergy.dawn_warden.desc,Sanctifie les bosquets vivants et protège les cités mortelles d’une résilience solaire.
+ways.synergy.desert_strider.name,Arpenteur du Désert
+ways.synergy.desert_strider.epithet,Arpenteur du Désert
+ways.synergy.desert_strider.desc,Marie le jeu de jambes yokudan à la reconnaissance infatigable sur dunes et frontières rudes.
+ways.synergy.dawn_singer.name,Chanteur de l’Aube
+ways.synergy.dawn_singer.epithet,Chanteur de l’Aube
+ways.synergy.dawn_singer.desc,Fusionne la discipline du Chanteur d’Épée avec le guet radieux du Vigilant ou la lame hardie du Corsaire.
+ways.synergy.resonance.name,Résonance des Vocations
+ways.synergy.resonance.epithet,Marcheur de Deux Voies
+ways.synergy.resonance.desc,"Deux Voies actives quelconques s’harmonisent, offrant +5 % de progression d’actes et une épithète double."

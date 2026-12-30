@@ -18,8 +18,8 @@ import { RestSession, MAX_REST_HOURS, PROMPT_INITIAL, canRest, illegalRestWarnin
 import { normalizeCode } from '../../systems/dialogShortcuts.js';   // AUDIT PARTY-REST: the Rest key, read as restWindow.js reads it
 import { getBinding } from '../../systems/inputActions.js';
 import { bindings } from '../input.js';   // B5: the live InputManager registry, as restWindow.js reads it
-import { localizedText } from '../../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
-import { restClockLine, restVitalsLine } from '../restWindow.js';   // AUDIT LIVED1 O (U3): the classic window's clock line, one home for its words
+import { localizedText, t } from '../../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
+import { restClockLine, restVitalsLine, canReflectOnWaysAtRest, openWaysContemplation } from '../restWindow.js';   // AUDIT LIVED1 O (U3): the classic window's clock line, one home for its words
 import { REST_ACT_TEXT, ambushNight, actAtChannelEnd, channelBroken, channelHealTick, campNightStep } from '../../systems/rest/restAct.js';   // REST1: the act's words   // AUDIT REST-PARTY A2: and the night it runs
 import { setNecroRestManaLock } from '../../systems/worldTick.js';
 
@@ -305,6 +305,9 @@ export function mountEnhancedRest(hostEl, deps, ignoreAllocatedBed = false) {
     btn('Rest Until Healed', () => continueRest('healed', false));
     btn('Short Rest (2h)', () => startFixed('short', 2));
     btn('Loiter', () => { overlay.state = 'hours'; overlay.mode = 'loiter'; overlay._hoursValue = String(loiterLimitHours()); render(); });
+    if (canReflectOnWaysAtRest(deps)) {
+      btn(t('ways.rest.reflect', 'Reflect on Your Ways'), () => { close(); openWaysContemplation(deps); });
+    }
     btn('Cancel', () => close());
     c.append(acts);
     return c;

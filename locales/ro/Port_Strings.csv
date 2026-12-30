@@ -13430,3 +13430,248 @@ merchant.wayfaring.rumor3,Furtunile vin repede dinspre coastă. Cel mai bine gă
 merchant.wayfaring.rumor4,Negoțul e vioi între marile orașe — oțelul bun și ierburile alchimice aduc bani frumoși.
 merchant.wayfaring.noCoin,Negustorul nu are destule monede pentru toate acele mărfuri.
 frontier.door.barredTag,Baricadată
+settings.sec.ways,Căile din Tamriel
+menu.dep.needWays,Necesită Căile din Tamriel
+menu.dep.needWayRanger,Necesită Calea Pădurarului
+menu.dep.needWayDruid,Necesită Calea Druidului
+features.dffWays.title,Căile din Tamriel
+features.dffWays.note,"Activează vocații vii în toate cele 71 de regiuni ale Tamrielului: descoperă, jură și stăpânește Căi prin fapte și sinergii în Pauză > Evoluție > Căi. Sigur de comutat oricând."
+features.dffWaysOathLimit.title,Limită de Căi active
+features.dffWaysOathLimit.note,"Alege câte Căi pot rămâne active simultan: Nelimitat (toate), Jurământ dublu (2) sau Jurământ unic (1). Scăderea limitei pune în repaus Căile excedentare fără pierderea progresului."
+features.dffWaysOathLimit.unbound,Nelimitat
+features.dffWaysOathLimit.dual,Jurământ dublu (2)
+features.dffWaysOathLimit.single,Jurământ unic (1)
+features.dffWaysDiscovery.title,Descoperirea Căilor
+features.dffWaysDiscovery.note,"Organic dezvăluie Căile prin fapte, semne ale lumii și tratate. Deschis deblochează toate Căile activate de la nivelul 1 în Pauză > Evoluție > Căi."
+features.dffWaysDiscovery.organic,Organic
+features.dffWaysDiscovery.open,Deschis
+features.dffWaysTenets.title,Precepte și Armonie
+features.dffWaysTenets.note,"Urmărește rezonanța cu preceptele fiecărei Căi jurate: În armonie oferă fapte bonus, iar Disonant estompează riturile până la îndreptare. Oprit dezactivează Armonia."
+features.dffWaysTenets.gentle,Blând
+features.dffWaysTenets.strict,Strict
+features.dffWaysOverworldTracking.title,Harta lumii: urme și ceață
+features.dffWaysOverworldTracking.note,"Înlocuiește pictogramele îndepărtate ale inamicilor cu urme proaspete, fum de foc și vizibilitate sinceră. Imersiv ascunde și urmele; Pictograme clasice readuce toate marcajele."
+features.dffWaysOverworldTracking.tracks,Urme și ceață
+features.dffWaysOverworldTracking.immersive,Imersiv
+features.dffWaysOverworldTracking.classic,Pictograme clasice
+features.dffWays3dTracks.title,Urme 3D în lume
+features.dffWays3dTracks.note,"Proiectează urme de animale, pași, dâre de sânge și semne de potecă pe teren și podelele temnițelor. Subtil reduce densitatea; Oprit ascunde urmele 3D."
+features.dffWays3dTracks.on,Pornit
+features.dffWays3dTracks.subtle,Subtil
+features.dffWayRanger.title,Calea Pădurarului
+features.dffWayRanger.note,"Activează vocația Pădurarului: săgeți speciale, Semnul Prăzii, meșteșug de sălbăticie, evitarea ambuscadelor și daruri de vânător."
+features.dffWayRangerBow.title,Cadența arcului Pădurarului
+features.dffWayRangerBow.note,"Adaugă o fereastră aurie de întindere cu precizie sporită, săgeți mai rapide și lovituri tactice. Subtil atenuează bonusurile; Oprit folosește ritmul standard."
+features.dffWayRangerBow.full,Completă
+features.dffWayRangerBow.subtle,Subtilă
+features.dffWayRangerTraps.title,Capcane și lațuri de Pădurar
+features.dffWayRangerTraps.note,"Permite făurirea și amplasarea de capcane de urs reutilizabile, colțari de spini, vase cu smoală arzândă, momeli de vânătoare și lațuri de brumă-spori."
+features.dffWayDruid.title,Calea Druidului
+features.dffWayDruid.note,"Activează vocația Druidului: forme sălbatice la persoana a treia, cataplasme silvestre, tovarăși animali și paza crângurilor din Tamriel."
+features.dffWayDruidShapeshift.title,Forme sălbatice ale Druidului
+features.dffWayDruidShapeshift.note,"Permite preschimbarea în Lup de Pădure, Urs Mare, Liliac Uriaș și Spriggan de Mărăcini la persoana a treia cu animații complete."
+features.dffWayDruidWildbond.title,Tovarăși ai Legăturii Sălbatice
+features.dffWayDruidWildbond.note,"Permite legarea de fiare credincioase care călătoresc alături de tine, păzesc tabăra la odihnă și poartă desagi ușori."
+features.dffWayDruidHerbalism.title,Ierborismul silvestru al Druidului
+features.dffWayDruidHerbalism.note,"Activează vederea botanică, culesul blând și prepararea pe teren a cataplasmelor vii, momelilor, infuziilor de vatră și semințelor de crâng."
+features.dffWayDruidNatureEvents.title,Evenimente de apărare a naturii
+features.dffWayDruidNatureEvents.note,"Adaugă crânguri corupte de curățat, tabere de braconieri, fiare alfa blestemate și dispute pentru păduri sacre în toate cele 71 de regiuni."
+growth.rail.ways,Căi
+growth.rail.waysSub,Vocațiile Tamrielului
+ways.ui.title,Căile din Tamriel
+ways.ui.masterOff,Căile din Tamriel sunt dezactivate acum. Progresul tău jurat rămâne păstrat în siguranță până le reactivezi din Setări › DFF › Căile din Tamriel.
+ways.ui.oathSummaryUnbound,Jurăminte active: {count} (Nelimitat)
+ways.ui.oathSummaryLimited,Jurăminte active: {count} / {max}
+ways.ui.noActiveOaths,Niciun jurământ depus încă
+ways.ui.activeSynergy,Sinergie activă
+ways.ui.synergyNone,Niciuna
+ways.ui.synergyNeedTwo,Jură 2 Căi active
+ways.ui.sheetEpithet,Epitetul personajului
+ways.ui.epithetNone,Niciunul
+ways.ui.statusActive,Activă · R-{roman}
+ways.ui.statusDormantLimit,Latentă (limită) · R-{roman}
+ways.ui.statusDormant,Latentă · R-{roman}
+ways.ui.statusDiscovered,Descoperită
+ways.ui.statusRumor,Zvon
+ways.ui.statusDisabled,Dezactivată
+ways.ui.comingSoon,În cronicile viitoare
+ways.ui.comingSoonDesc,"Șoapte despre această vocație străbat deja drumurile Tamrielului, dar riturile, uneltele și încercările ei încă se pregătesc."
+ways.ui.btnSwear,Depune jurământ
+ways.ui.btnReaffirm,Reafirmă jurământul
+ways.ui.btnMakePrimary,Fă principală
+ways.ui.btnRelease,Ritul dezlegării
+ways.ui.oathBlocked,Acest jurământ nu poate fi depus acum.
+ways.ui.releaseAsk,Dezlegi jurământul față de {way}?
+ways.ui.releaseNote,"Rangul, faptele și darurile tale rămân în repaus și pot fi reafirmate mai târziu."
+ways.ui.rumorHint,"Descoperă această vocație prin fapte de teren, semne ale lumii sau tratate găsite în Tamriel."
+ways.ui.disabledHint,Această Cale este oprită din Setări › DFF › Căile din Tamriel.
+ways.ui.rankLadder,Ranguri I – V
+ways.ui.rankGateInit,Niv. {lv}
+ways.ui.rankGate,{deeds} fapte · Niv. {lv} / Abil. {sk}
+ways.ui.deedsTitle,Fapte și progres
+ways.ui.maxRankReached,Măiestrie rang V ({deeds} fapte)
+ways.ui.deedProgress,{deeds} / {next} fapte ({pct}%)
+ways.ui.bucketCraft,Meșteșug și practică
+ways.ui.dailyCraft,Azi: {day} / {cap}
+ways.ui.bucketField,Fapte de teren
+ways.ui.bucketFieldNote,Inamici demni și fapte în sălbăticie
+ways.ui.bucketMilestone,Repere ale lumii
+ways.ui.bucketMilestoneNote,"Nelimitat · Crânguri, recompense, focare"
+ways.ui.tenetsTitle,Precepte și Armonie
+ways.ui.harmonyAttuned,În armonie
+ways.ui.harmonyBalanced,Echilibrată
+ways.ui.harmonyDiscordant,Disonantă
+ways.ui.boonsTitle,Daruri pe rang
+ways.rest.reflect,Cugetă asupra Căilor tale
+ways.hud.meta,Calea din Tamriel
+ways.hud.quarry,Pradă marcată
+ways.hud.traps,Capcane armate
+ways.overworld.hintTitle,Urme și ceață
+ways.overworld.hintBody,Cetele ostile îndepărtate nu se mai arată din depărtare. Urmărește urme proaspete și fum de tabără în sălbăticie sau revino la Pictograme clasice în Setări › DFF › Căile din Tamriel.
+ways.overworld.hintDismiss,Am înțeles
+ways.overworld.trackLabel,Urme proaspete
+ways.overworld.dangerTrackLabel,Urme proaspete aproape
+ways.overworld.smokeLabel,Fum de foc îndepărtat
+ways.log.discovered,Ai descoperit {way}. Deschide Pauză › Evoluție › Căi pentru a-i studia preceptele.
+ways.log.sworn,Ai depus jurământul pentru {way}.
+ways.log.released,Ai împlinit Ritul dezlegării pentru {way}. Progresul tău rămâne latent.
+ways.log.rankUp,Faptele tale te-au înălțat la rangul {rank} în {way}.
+ways.log.limitDormant,Limita jurămintelor a scăzut: {way} intră în repaus cu tot progresul păstrat.
+ways.log.limitRestored,Limita jurămintelor a crescut: {way} s-a trezit din nou.
+ways.primer.druid.title,Șoaptele Wyrdului
+ways.primer.ranger.title,Almanahul Călăuzei
+ways.primer.corsair.title,Scrisori ale Mareei Iliace
+ways.primer.artificer.title,Condica Meșteșugarului
+ways.primer.vigilant.title,Cronicile Străjii de Argint
+ways.primer.ansei.title,Extrase din Cartea Cercurilor
+ways.ui.oathLimitReached,Limita de jurăminte active este plină. Dezleagă o Cale activă sau mărește limita în Setări.
+ways.druid.name,Calea Druidului
+ways.druid.short,Druid
+ways.druid.desc,"Preschimbare, ierborism silvestru, fiare legate și ocrotirea crângurilor vii din Tamriel."
+ways.druid.rank.1,Vlăstar
+ways.druid.rank.2,Drumeț al Crângurilor
+ways.druid.rank.3,Îngrijitor al Wyrdului
+ways.druid.rank.4,Paznic al Miezului
+ways.druid.rank.5,Arhidruid
+ways.druid.tenet.1,Curăță crângurile corupte și răspunde chemării sălbăticiei.
+ways.druid.tenet.2,Vânează cu rost; nu ucide niciodată fiare din cruzime zadarnică.
+ways.druid.tenet.3,"Pășește ușor prin ploaie, ger și soare fără a rupe ciclul."
+ways.druid.boon.r1a.name,Pasul haitei
+ways.druid.boon.r1a.desc,Vigoare mai ușoară și mers iute pe pământ sălbatic.
+ways.druid.boon.r1b.name,Cules blând
+ways.druid.boon.r1b.desc,Ierborism de teren mai puternic și rezistență la vreme rea.
+ways.druid.boon.r2a.name,Piele de scoarță-fier
+ways.druid.boon.r2a.desc,Rezistență naturală sporită la lovituri fizice.
+ways.druid.boon.r2b.name,Glasul vizuinii
+ways.druid.boon.r2b.desc,Legătură mai profundă cu fiarele îmblânzite și liniște în codru.
+ways.druid.boon.r3a.name,Colț de lună
+ways.druid.boon.r3a.desc,Lovituri prădătoare mai ascuțite sub cerul nopții.
+ways.druid.boon.r3b.name,Sevă reînnoitoare
+ways.druid.boon.r3b.desc,Ierburi tămăduitoare mai tari și refacere lină a puterilor.
+ways.druid.boon.r4a.name,Străjerul spinilor
+ways.druid.boon.r4a.desc,Rezistență magică sporită și ocrotire naturală.
+ways.druid.boon.r4b.name,Vedere de aripă-noapte
+ways.druid.boon.r4b.desc,Simțuri mai agere în beznă și căderi mai line de la înălțime.
+ways.druid.boon.r5a.name,Culme primordială
+ways.druid.boon.r5a.desc,Ferocitate maximă în formă sălbatică în limita muritoare.
+ways.druid.boon.r5b.name,Bătrânul Wyrdului
+ways.druid.boon.r5b.desc,"Armonie deplină cu natura, rezistând la ger, arșiță și venin."
+ways.ranger.name,Calea Pădurarului
+ways.ranger.short,Pădurar
+ways.ranger.desc,"Măiestria săgeților speciale, cadenței arcului, capcanelor de teren, urmăririi și sălbăticiei."
+ways.ranger.rank.1,Cercetaș
+ways.ranger.rank.2,Călăuză
+ways.ranger.rank.3,Urmăritor
+ways.ranger.rank.4,Străjer al Sălbăticiei
+ways.ranger.rank.5,Maestru Vânător
+ways.ranger.tenet.1,Citește pământul înainte să scoți oțelul; cunoaște-ți prada.
+ways.ranger.tenet.2,"Ține tolba, lațul și tabăra gata pentru orice provincie."
+ways.ranger.tenet.3,Ajută drumeții încolțiți pe drumurile Tamrielului.
+ways.ranger.boon.r1a.name,Vedere depărtată
+ways.ranger.boon.r1a.desc,Zărire mai largă pe harta lumii și ochire mai sigură.
+ways.ranger.boon.r1b.name,Talpă moale
+ways.ranger.boon.r1b.desc,Pași mai tăcuți și oboseală mai mică în marșuri lungi.
+ways.ranger.boon.r2a.name,Meșteșugul săgetarului
+ways.ranger.boon.r2a.desc,Cadență de arc mai letală și eliberare mai curată.
+ways.ranger.boon.r2b.name,Mâini de vânător
+ways.ranger.boon.r2b.desc,Pregătire mai rapidă a capcanelor și lațuri mai trainice.
+ways.ranger.boon.r3a.name,Concentrarea vânătorului
+ways.ranger.boon.r3a.desc,Precizie sporită împotriva prăzii marcate.
+ways.ranger.boon.r3b.name,Arta taberei
+ways.ranger.boon.r3b.desc,Rezistență mai bună la frig și umezeală în tabere sub cer liber.
+ways.ranger.boon.r4a.name,Pas de hărțuitor
+ways.ranger.boon.r4a.desc,Eschivă mai bună și daune reduse din lovituri piezișe.
+ways.ranger.boon.r4b.name,Cititor de vânturi
+ways.ranger.boon.r4b.desc,Pas mai sigur în fața vremii rele și a ambuscadelor.
+ways.ranger.boon.r5a.name,Căutător de inimi
+ways.ranger.boon.r5a.desc,Măiestrie supremă a arcului și precizie din ambuscadă.
+ways.ranger.boon.r5b.name,Stăpân al Cărării
+ways.ranger.boon.r5b.desc,"Rezistență, vigilență și stăpânire fără seamăn a cărării sălbatice."
+ways.corsair.name,Calea Corsarului
+ways.corsair.short,Corsar
+ways.corsair.desc,"Ritmul sabiei și pistolului, pas marinăresc, hărți de coastă și îndrăznețe scrisori de cursă."
+ways.corsair.rank.1,Marinar
+ways.corsair.rank.2,Flibustier
+ways.corsair.rank.3,Corsar
+ways.corsair.rank.4,Căpitan al Mareei
+ways.corsair.rank.5,Stăpân al Mărilor
+ways.corsair.tenet.1,Înfruntă furtuna și lama rivală pieptiș; nu ceda niciodată puntea.
+ways.corsair.tenet.2,Onorează un echipaj jurat și păstrează corabia pregătită de mare.
+ways.corsair.tenet.3,Caută ape necartografiate și comori dincolo de Golf.
+ways.artificer.name,Calea Meșteșugarului
+ways.artificer.short,Meșteșugar
+ways.artificer.desc,"Cute de câmp, crestături runice, încărcături dwemer, recuperare de piese și întreținere măiastră."
+ways.artificer.rank.1,Cârpaci
+ways.artificer.rank.2,Mecanic
+ways.artificer.rank.3,Fierar Runic
+ways.artificer.rank.4,Învățat Tonal
+ways.artificer.rank.5,Mare Meșteșugar
+ways.artificer.tenet.1,"Păstrează lama, armura și unealta în stare credincioasă."
+ways.artificer.tenet.2,Descoperă mecanisme dwemer pierdute și relicve rare.
+ways.artificer.tenet.3,Nu irosi niciun rest; preschimbă fiarele vechi în putere.
+ways.vigilant.name,Calea Străjerului
+ways.vigilant.short,Străjer
+ways.vigilant.desc,"Uleiuri argintate, scuturi radioase, știință contra monștrilor și apărarea așezărilor de Daedra și strigoi."
+ways.vigilant.rank.1,Paznic
+ways.vigilant.rank.2,Purtător de Felinar
+ways.vigilant.rank.3,Inchizitor
+ways.vigilant.rank.4,Cavaler de Argint
+ways.vigilant.rank.5,Mare Străjer
+ways.vigilant.tenet.1,Stai între orășeni și hoardele năvălitoare.
+ways.vigilant.tenet.2,"Vânează strigoi neliniștiți, Daedra și grozăvii prădătoare."
+ways.vigilant.tenet.3,Oferă celor căzuți odihnă pașnică și apără legea muritorilor.
+ways.ansei.name,Calea Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"Disciplina yokudană a Cântăreților Sabiei: lamă spirituală, parări de apă lină și pas fluid al deșertului."
+ways.ansei.rank.1,Inițiat al Cercului
+ways.ansei.rank.2,Ucenic al Lamei
+ways.ansei.rank.3,Duelist al Deșertului
+ways.ansei.rank.4,Cântăreț al Oțelului
+ways.ansei.rank.5,Ansei de Primul Rang
+ways.ansei.tenet.1,"Înfruntă rivali vrednici cu oțel cinstit, niciodată cu lașitate."
+ways.ansei.tenet.2,Ascute trupul și spiritul zilnic prin meditație și postură.
+ways.ansei.tenet.3,Poartă amintirea Yokudei cu demnitate tăcută prin toate ținuturile.
+ways.synergy.wyrd_warden.name,Străjer al Wyrdului
+ways.synergy.wyrd_warden.epithet,Străjer al Wyrdului
+ways.synergy.wyrd_warden.desc,Unește ierborismul Druidului cu meșteșugul Pădurarului: legătură mai strânsă cu fiarele și cules mai bogat.
+ways.synergy.corsair_scout.name,Corsar-Cercetaș
+ways.synergy.corsair_scout.epithet,Corsar-Cercetaș
+ways.synergy.corsair_scout.desc,Îmbină navigația de coastă cu urmărirea în sălbăticie pentru lupte iuți pe uscat și țărm.
+ways.synergy.sapper.name,Genist
+ways.synergy.sapper.epithet,Genist de Câmp
+ways.synergy.sapper.desc,Asociază capcane precise și săgeți speciale cu inginerie runică și rezistență la povară.
+ways.synergy.witch_hunter.name,Vânător de Vrăjitoare
+ways.synergy.witch_hunter.epithet,Vânător de Vrăjitoare
+ways.synergy.witch_hunter.desc,Combină vârfuri argintate și urmărirea prăzii cu știință neînduplecată împotriva dușmanilor întunecați.
+ways.synergy.dawn_warden.name,Străjer al Zorilor
+ways.synergy.dawn_warden.epithet,Străjer al Zorilor
+ways.synergy.dawn_warden.desc,Sfințește crânguri vii și ocrotește așezările muritoare cu tărie solară.
+ways.synergy.desert_strider.name,Drumeț al Deșertului
+ways.synergy.desert_strider.epithet,Drumeț al Deșertului
+ways.synergy.desert_strider.desc,Îmbină pasul yokudan cu cercetarea neobosită printre dune și hotare aspre.
+ways.synergy.dawn_singer.name,Cântăreț al Zorilor
+ways.synergy.dawn_singer.epithet,Cântăreț al Zorilor
+ways.synergy.dawn_singer.desc,Contopește disciplina Cântărețului Sabiei cu straja radioasă sau lama îndrăzneață a Corsarului.
+ways.synergy.resonance.name,Rezonanța Vocațiilor
+ways.synergy.resonance.epithet,Călător pe Două Căi
+ways.synergy.resonance.desc,"Oricare două Căi active intră în armonie, oferind +5% progres mai rapid al faptelor și un epitet dublu."
