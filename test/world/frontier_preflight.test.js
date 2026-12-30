@@ -11,6 +11,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 
 import {
   FRONTIER_BLACKLIST_BLOCKS,
@@ -54,7 +55,7 @@ import { getPref, setPref } from '../../src/systems/uiPrefs.js';
 import { Arch3dFile } from '../../src/formats/arch3dFile.js';
 import { BlocksFile } from '../../src/formats/blocksFile.js';
 import { TextureFile, texName } from '../../src/formats/textureFile.js';
-import { GLOBAL_SCALE, dfMeshToModel } from '../../src/world/meshReader.js';
+import { DOOR_TYPE, GLOBAL_SCALE, dfMeshToModel } from '../../src/world/meshReader.js';
 import {
   FRONTIER_LAYER1_RANGED_SET,
   FRONTIER_RMB_MAX_LIGHTS,
@@ -76,7 +77,17 @@ import {
   buildUnifiedFrontierInteriorRoster,
   ensureFrontierCenterpiecesRegistered,
 } from '../../src/world/frontier/frontierCenterpiece.js';
-import { auditModelHonest3D } from '../../src/world/frontier/frontierSpawnLayout.js';
+import { auditModelHonest3D, clearFrontierSpawnLayoutCache } from '../../src/world/frontier/frontierSpawnLayout.js';
+import { openWorldDataPack } from '../../src/formats/worldData/worldDataPack.js';
+import {
+  installWorldDataReplacement,
+  latchWorldDataDoor,
+  registerWorldDataPack,
+} from '../../src/formats/worldData/worldDataReplacement.js';
+import { setWorldDataDoor } from '../../src/formats/worldData/worldDataDoor.js';
+import { latchModLoaded } from '../../src/systems/modSettings.js';
+import { installTownStandIns } from '../../src/world/townStandIns.js';
+import { customModelBuilt } from '../../src/world/customModels.js';
 import { validateMiniDungeonBlueprint } from '../../src/world/miniDungeons/miniDungeonBlueprint.js';
 import { extraNodeCompassPoints } from '../../src/ui/nodeMarks.js';
 
@@ -1764,4 +1775,257 @@ test('Frontier Variant A persistence: active-pixel snapshot/restore prevents dou
   const restoreIntIdx = worldSrc.indexOf('modes?.restoreInterior?.(extras.interior');
   assert.ok(restoreIdx > 0 && restoreIntIdx > restoreIdx, 'frontierHost.restoreActive must run BEFORE modes.restoreInterior');
   assert.match(worldSrc, /onFrontierFoeRestored:\s*\(f\)\s*=>\s*frontierHost\?\.adoptRestoredFoe\?\.\(f\)/);
+});
+
+function makeSyntheticBoxMesh(x0, x1, y0, y1, z0, z1, doors = []) {
+  const positions = new Float32Array([
+    x0, y0, z0, x1, y0, z0, x1, y1, z0, x0, y1, z0,
+    x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1,
+  ]);
+  const indices = new Uint32Array([
+    0, 2, 1, 0, 3, 2, // -Z
+    4, 5, 6, 4, 6, 7, // +Z
+    0, 4, 7, 0, 7, 3, // -X
+    1, 2, 6, 1, 6, 5, // +X
+    3, 7, 6, 3, 6, 2, // +Y
+    0, 1, 5, 0, 5, 4, // -Y
+  ]);
+  return { positions, indices, doors };
+}
+
+test('Frontier Pre-Flight: sunken y < 0 chimneys/foundations never lift centerpieces or RMB strongholds', () => {
+  const mainDoor = {
+    type: DOOR_TYPE.BUILDING,
+    vert0: { x: -1, y: 2.3, z: -4 },
+    vert1: { x: 1, y: 0.05, z: -4 },
+    vert2: { x: 1, y: 0.05, z: -4 },
+    normal: { x: 0, y: 0, z: -1 },
+  };
+  const meshes = new Map([
+    [99001, makeSyntheticBoxMesh(-5, 5, 0, 6, -4, 4, [mainDoor])],
+    [45076, makeSyntheticBoxMesh(-0.6, 0.6, 0, 2.85, -0.6, 0.6)],
+  ]);
+  const getCpu = (id) => meshes.get(id) ?? null;
+
+  try {
+    // 1. Centerpiece with sunken chimney at yPos=100 (-2.50m underground)
+    const cpBlock = {
+      name: 'SYNTH_CP.RMB',
+      rmbBlock: {
+        subRecords: [{
+          xPos: 0,
+          zPos: 0,
+          yRotation: 0,
+          exterior: {
+            block3dObjectRecords: [
+              { modelIdNum: 99001, xPos: 0, yPos: 0, zPos: 0, xRotation: 0, yRotation: 0, zRotation: 0 },
+              { modelIdNum: 45076, xPos: 200, yPos: 100, zPos: 0, xRotation: 0, yRotation: 0, zRotation: 0 },
+            ],
+            blockFlatObjectRecords: [],
+          },
+        }],
+        misc3dObjectRecords: [],
+        miscFlatObjectRecords: [],
+      },
+    };
+    const cpData = buildFrontierCenterpieceData(cpBlock, getCpu, 12345, {
+      id: 'SYNTH_CP#0',
+      blockName: 'SYNTH_CP.RMB',
+      subRecordIndex: 0,
+      family: 'DARK',
+      name: 'Synthetic Sanctum',
+      restyleSet: 40,
+      interiorType: 'dark_sanctum',
+    });
+    assert.ok(cpData, 'synthetic centerpiece data should build');
+    const cpMain = cpData.models.find((m) => m.modelIdNum === 99001);
+    const cpChimney = cpData.models.find((m) => m.modelIdNum === 45076);
+    assert.ok(cpMain && cpChimney, 'both main and chimney models should be present');
+    assert.ok(Math.abs(cpMain.matrix[13]) < 1e-4, `main model must stay at y=0, got ${cpMain.matrix[13]}`);
+    assert.ok(cpChimney.matrix[13] <= -2.4, `chimney must stay underground, got ${cpChimney.matrix[13]}`);
+    assert.ok(cpData.primaryDoor, 'primaryDoor must remain detected at ground level');
+    assert.ok(cpData.primaryDoor.aabb.min[1] <= 0.25, `primaryDoor minY must be grounded, got ${cpData.primaryDoor.aabb.min[1]}`);
+
+    // 2. Elevated-only sub-record (yPos=-80 -> +2.0m, no model at y<=0) still drops to y=0
+    const elevBlock = {
+      name: 'SYNTH_ELEV.RMB',
+      rmbBlock: {
+        subRecords: [{
+          xPos: 0,
+          zPos: 0,
+          yRotation: 0,
+          exterior: {
+            block3dObjectRecords: [
+              { modelIdNum: 99001, xPos: 0, yPos: -80, zPos: 0, xRotation: 0, yRotation: 0, zRotation: 0 },
+            ],
+            blockFlatObjectRecords: [],
+          },
+        }],
+        misc3dObjectRecords: [],
+        miscFlatObjectRecords: [],
+      },
+    };
+    const elevData = buildFrontierCenterpieceData(elevBlock, getCpu, 12345, {
+      id: 'SYNTH_ELEV#0',
+      blockName: 'SYNTH_ELEV.RMB',
+      subRecordIndex: 0,
+      family: 'DARK',
+      name: 'Synthetic Elevated',
+      restyleSet: 40,
+      interiorType: 'dark_sanctum',
+    });
+    assert.ok(elevData, 'elevated centerpiece data should build');
+    assert.ok(Math.abs(elevData.models[0].matrix[13]) < 1e-4, `elevated-only model must drop to y=0, got ${elevData.models[0].matrix[13]}`);
+
+    // 3. RMB stronghold with sunken chimney at yPos=100 (-2.50m underground)
+    const groundTiles = Array.from({ length: 16 }, () =>
+      Array.from({ length: 16 }, () => ({ textureRecord: 2, isRotated: false, isFlipped: false })),
+    );
+    const rmbBlock = {
+      name: 'SYNTH_RMB.RMB',
+      rmbBlock: {
+        fldHeader: { groundData: { groundTiles } },
+        subRecords: [{
+          xPos: 0,
+          zPos: 0,
+          yRotation: 0,
+          exterior: {
+            block3dObjectRecords: [
+              { modelIdNum: 99001, xPos: 0, yPos: 0, zPos: 0, xRotation: 0, yRotation: 0, zRotation: 0 },
+              { modelIdNum: 45076, xPos: 200, yPos: 100, zPos: 0, xRotation: 0, yRotation: 0, zRotation: 0 },
+            ],
+            blockFlatObjectRecords: [],
+          },
+        }],
+        misc3dObjectRecords: [],
+        miscFlatObjectRecords: [],
+      },
+    };
+    const rmbData = buildFrontierRmbData(rmbBlock, getCpu, 12345, {
+      id: 'SYNTH_RMB',
+      blockName: 'SYNTH_RMB.RMB',
+      family: 'CAST',
+      name: 'Synthetic Keep',
+      restyleSet: 22,
+      interiorType: 'cast_keep',
+    });
+    assert.ok(rmbData, 'synthetic RMB data should build');
+    const rmbMain = rmbData.models.find((m) => m.modelIdNum === 99001);
+    const rmbChimney = rmbData.models.find((m) => m.modelIdNum === 45076);
+    assert.ok(rmbMain && rmbChimney, 'both RMB main and chimney models should be present');
+    assert.ok(Math.abs(rmbMain.matrix[13]) < 1e-4, `RMB main model must stay at y=0, got ${rmbMain.matrix[13]}`);
+    assert.ok(rmbChimney.matrix[13] <= -2.4, `RMB chimney must stay underground, got ${rmbChimney.matrix[13]}`);
+    assert.ok(rmbData.primaryDoor, 'RMB primaryDoor must remain detected');
+    assert.ok(rmbData.primaryDoor.aabb.min[1] <= 0.25, `RMB primaryDoor minY must be grounded, got ${rmbData.primaryDoor.aabb.min[1]}`);
+  } finally {
+    clearFrontierSpawnLayoutCache();
+  }
+});
+
+test('Frontier Pre-Flight: Beautiful Cities WorldDataPack centerpiece seating and enterable doors (live ARENA2)', async (t) => {
+  const archPath = resolveArch3dPath();
+  const blocksPath = resolveArenaFile('BLOCKS.BSA');
+  const bcPackPath = path.join(process.cwd(), 'vendor', 'beautiful-cities', 'WorldDataPack', 'beautiful-cities.pack.json.gz');
+  if (!archPath || !blocksPath || !fs.existsSync(bcPackPath)) {
+    t.skip('ARENA2 or Beautiful Cities WorldDataPack not present');
+    return;
+  }
+
+  ensureFrontierCenterpiecesRegistered();
+  installTownStandIns();
+
+  const arch = new Arch3dFile();
+  arch.load(new Uint8Array(fs.readFileSync(archPath)));
+  const blocks = new BlocksFile();
+  blocks.load(new Uint8Array(fs.readFileSync(blocksPath)));
+
+  const bcJson = JSON.parse(zlib.gunzipSync(fs.readFileSync(bcPackPath)).toString('utf8'));
+  const bcPack = openWorldDataPack(bcJson, { blocks });
+
+  const prevAssetInj = getPref('feat:asset-injection');
+  const cache = new Map();
+  const getCpu = async (id) => {
+    if (!cache.has(id)) {
+      const custom = await customModelBuilt(id, {});
+      if (custom) {
+        cache.set(id, custom);
+        return custom;
+      }
+      const idx = arch.getRecordIndex(id);
+      const m = idx >= 0 ? arch.getMesh(idx) : null;
+      cache.set(id, m?.subMeshes ? dfMeshToModel(m, () => ({ width: 64, height: 64 })) : null);
+    }
+    return cache.get(id);
+  };
+
+  try {
+    setPref('feat:asset-injection', true);
+    latchModLoaded(bcPack.mod, true);
+    latchWorldDataDoor();
+    installWorldDataReplacement();
+    registerWorldDataPack(bcPack, { priority: 100 });
+    clearFrontierSpawnLayoutCache();
+
+    let checked = 0;
+    for (const d of FRONTIER_STRONGHOLD_DESCRIPTORS) {
+      if (d.backend !== 'centerpiece' || !bcPack.has(`${d.blockName}.json`)) continue;
+      checked++;
+      const dfBlock = blocks.getBlockByName(d.blockName);
+      assert.ok(dfBlock, `${d.id} failed to load block ${d.blockName}`);
+      const sub = dfBlock.rmbBlock?.subRecords?.[d.subRecordIndex];
+      assert.ok(sub, `${d.id} missing subRecord ${d.subRecordIndex}`);
+      for (const o of sub.exterior?.block3dObjectRecords ?? []) {
+        await getCpu(Number(o.modelIdNum));
+      }
+      const data = buildFrontierCenterpieceData(dfBlock, (id) => cache.get(id), 12345, d);
+      assert.ok(data, `${d.id} failed to build centerpiece data`);
+      if (d.id === 'DARKAA00#1') {
+        assert.ok(data.models.length >= 2, `expected Beautiful Cities override to add chimney models on ${d.id}`);
+      }
+
+      let mainSpan = -1;
+      let mainMinY = Infinity;
+      for (const pm of data.models) {
+        const cpu = cache.get(pm.modelIdNum);
+        if (!cpu?.positions) continue;
+        const pos = cpu.positions;
+        const M = pm.matrix;
+        let mnX = Infinity, mxX = -Infinity, mnY = Infinity, mnZ = Infinity, mxZ = -Infinity;
+        for (let i = 0; i < pos.length; i += 3) {
+          const x = pos[i], y = pos[i + 1], z = pos[i + 2];
+          const wx = M[0] * x + M[4] * y + M[8] * z + M[12];
+          const wy = M[1] * x + M[5] * y + M[9] * z + M[13];
+          const wz = M[2] * x + M[6] * y + M[10] * z + M[14];
+          if (wx < mnX) mnX = wx;
+          if (wx > mxX) mxX = wx;
+          if (wy < mnY) mnY = wy;
+          if (wz < mnZ) mnZ = wz;
+          if (wz > mxZ) mxZ = wz;
+        }
+        const span = (mxX - mnX) * (mxZ - mnZ);
+        if (span > mainSpan) {
+          mainSpan = span;
+          mainMinY = mnY;
+        }
+      }
+      assert.ok(
+        mainMinY >= -0.2 && mainMinY <= 0.15,
+        `${d.id} main building minY out of ground range: ${mainMinY.toFixed(3)}m`,
+      );
+      assert.ok(data.primaryDoor, `${d.id} must have an enterable primaryDoor`);
+      assert.ok(
+        data.primaryDoor.aabb.min[1] >= -0.2 && data.primaryDoor.aabb.min[1] <= 0.25,
+        `${d.id} primaryDoor minY out of ground range: ${data.primaryDoor.aabb.min[1].toFixed(3)}m`,
+      );
+      assert.ok(
+        data.layout.groundSpots.length >= 12,
+        `${d.id} should keep >=12 Layer-0 garrison spots, got ${data.layout.groundSpots.length}`,
+      );
+    }
+    assert.equal(checked, 12, `expected 12 Beautiful Cities-overridden centerpieces, checked ${checked}`);
+  } finally {
+    setWorldDataDoor(null);
+    setPref('feat:asset-injection', prevAssetInj);
+    clearFrontierSpawnLayoutCache();
+  }
 });

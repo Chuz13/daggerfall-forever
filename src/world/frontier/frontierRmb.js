@@ -405,7 +405,9 @@ export function buildFrontierRmbData(dfBlock, getCpuMesh, seed, descriptor) {
   }
 
   const centerX = Number.isFinite(minX) ? (minX + maxX) * 0.5 : (descriptor?.centerOffset?.[0] ?? 51.2);
-  const baseY = Number.isFinite(minY) ? minY : (descriptor?.centerOffset?.[1] ?? 0);
+  // Keep y = 0 as RMB ground level so WorldDataReplacement sunken chimneys/foundations (y < 0)
+  // stay underground instead of hoisting the entire stronghold into the air.
+  const baseY = Number.isFinite(minY) ? Math.max(0, minY) : (descriptor?.centerOffset?.[1] ?? 0);
   const centerZ = Number.isFinite(minZ) ? (minZ + maxZ) * 0.5 : (descriptor?.centerOffset?.[2] ?? 51.2);
 
   // Center around (0, 0, 0) with ground base aligned to y = 0

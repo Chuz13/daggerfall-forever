@@ -404,7 +404,10 @@ export function buildFrontierCenterpieceData(dfBlock, getCpuMesh, seed, descript
   if (rawModels.length === 0) return null;
 
   const centerX = (minX + maxX) * 0.5;
-  const baseY = minY;
+  // In Daggerfall .RMB space y = 0 is ground level; WorldDataReplacement mods (e.g. Beautiful Cities)
+  // place lower chimney/foundation segments at y < 0 so they hide below terrain. Never hoist the building
+  // up to lift underground sub-models onto y = 0; only drop models if the entire sub-record sits above y = 0.
+  const baseY = Math.max(0, minY);
   const centerZ = (minZ + maxZ) * 0.5;
 
   for (const pm of rawModels) {
