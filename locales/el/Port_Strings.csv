@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,{count} αντικείμενο(α) από τ�
 housing.offline.chestsRescuedPack,{count} αντικείμενο(α) από τα σεντούκια του σπιτιού σας μεταφέρθηκαν με ασφάλεια στον σάκο σας.
 starfall.offline.pausedWarning,Τα πεσμένα άστρα σιωπούν — η αποστολή της Μόρβεν σταματά όσο η «Πτώση Άστρων (Εκτός σύνδεσης)» είναι ανενεργή.
 combat.stamina.overEncumberedSprint,Υπερβολικά βαρύ φορτίο για τρέξιμο.
+features.miniDungeonsEntrances.title,Ερείπια εισόδων & μίνι-μπουντρούμια
+features.miniDungeonsEntrances.note,"Προσθέτει 12 επαρχιακά πυλώνες, τύμβους, τάφους και θόλους στην ερημιά."
+features.miniDungeonTravelStop.title,Διακοπές ταξιδιού
+features.miniDungeonTravelStop.note,Ελέγχει ποια μίνι-μέρη σταματούν το γρήγορο ταξίδι.
+features.miniDungeonTravelStop.all,Όλα τα μέρη
+features.miniDungeonTravelStop.delves,Μόνο υπόγεια
+features.miniDungeonTravelStop.toast,Μόνο ειδοποίηση
+features.miniDungeonTravelStop.off,Ανενεργό
+miniLoc.ruined_gatehouse.name,Ερειπωμένος πυλώνας
+miniLoc.yokudan_sun_citadel.name,Ηλιοκαμένη ακρόπολη
+miniLoc.imperial_border_bastion.name,Ερείπιο συνοριακού προμαχώνα
+miniLoc.marble_arch_sanctum.name,Ιερό μαρμάρινης αψίδας
+miniLoc.canopy_temple_ruin.name,Κατάφυτα ερείπια ναού
+miniLoc.moorland_mausoleum.name,Μαυσωλείο βάλτου
+miniLoc.nordic_barrow_mouth.name,Είσοδος σκανδιναβικού τύμβου
+miniLoc.frost_crag_undercroft.name,Παγωμένο υπόγειο
+miniLoc.velothi_ancestral_tomb.name,Προγονικός τάφος
+miniLoc.basalt_ash_sanctum.name,Βασαλτικό ιερό τέφρας
+miniLoc.red_mesa_vault.name,Θόλος κόκκινου οροπεδίου
+miniLoc.sunken_mire_crypt.name,Βυθισμένη κρύπτη
+miniDungeons.spotted.gatehouse,Ένας φθαρμένος πυλώνας υψώνεται περίπου {distance} μ προς {direction}.
+miniDungeons.spotted.barrow,Μια σκοτεινή είσοδος τύμβου ανοίγει περίπου {distance} μ προς {direction}.
+miniDungeons.spotted.mausoleum,Σιωπηλοί πέτρινοι θόλοι υψώνονται περίπου {distance} μ προς {direction}.
+miniDungeons.spotted.citadel,Ηλιοκαμένες επάλξεις στεφανώνουν τη ράχη περίπου {distance} μ προς {direction}.
+miniDungeons.spotted.sanctum,Παλαιά λαξευμένη λιθοδομή στέκεται περίπου {distance} μ προς {direction}.
+miniDungeons.spotted.cavern,Μια σκοτεινή κοιλότητα σχίζει την πλαγιά περίπου {distance} μ προς {direction}.
+features.dffWodExpanded.title,Παραμεθόριοι πύργοι & ορόσημα
+features.dffWodExpanded.note,"Προσθέτει ντετερμινιστικούς πύργους, ιερά, μονόλιθους, ερείπια και καταυλισμούς σε όλες τις 71 περιοχές εκτός σύνδεσης. Λειτουργεί και χωρίς το βασικό World of Daggerfall."
+features.dffWodExpanded.off,Ανενεργό
+features.dffWodExpanded.sparse,Αραιά
+features.dffWodExpanded.standard,Κανονικά
+features.dffWodExpanded.dense,Πυκνά
+living.adventurer.intimidated,"Ο {name} σε κοιτάζει επιφυλακτικά, κατεβάζει το όπλο του και κάνει ένα βήμα πίσω."
+living.roadAdv.hireTagDuelRespect,Σεβασμός μονομάχου: έκπτωση 20%!
+living.roadAdv.optionRecruitDuelRespect,Πρόσλαβε για να ταξιδεύει και να πολεμά δίπλα σου ({gold}χ/ημέρα - σεβασμός μονομάχου -20%).
+features.dffRoadsidePosts.title,Παρόδια φυλάκια και σταθμοί
+features.dffRoadsidePosts.note,"Τοποθετεί παρόδιους πύργους επιτήρησης, ξύλινα φυλάκια και σταθμούς ανάπαυσης κατά μήκος των οδών. Οι φρουροί και οι ταξιδιώτες δεν διακόπτουν το ταξίδι, εκτός αν διαπράξετε έγκλημα ή καταζητείστε στην περιοχή."
+features.dffRoadsidePosts.off,Ανενεργό
+features.dffRoadsidePosts.empty,Έρημα ερείπια
+features.dffRoadsidePosts.populated,Κατοικημένα
+frontier.door.barred,Ο βαρύς σύρτης κρατά γερά από μέσα.
+frontier.watch.wanted,Αλτ! Καταζητείσαι σε αυτή την επαρχία!
+frontier.role.watchman,Φρουρός της οδού
+frontier.role.traveler,Ταξιδιώτης του σταθμού
+frontier.role.ranger,Ακριτικός ιχνηλάτης
+frontier.role.pilgrim,Προσκυνητής του ιερού
+frontier.bark.watchman,"Μείνε στον δρόμο, ταξιδιώτη. Ληστές παραμονεύουν στην ερημιά πέρα από τα ορόσημα."
+frontier.bark.ranger,Πάτα ελαφρά έξω από το μονοπάτι. Τα παλιά ερείπια σπάνια κοιμούνται μετά το σούρουπο.
+frontier.bark.pilgrim,Είθε οι Θεότητες να φυλάγουν τα βήματά σου σε αυτούς τους μακρινούς δρόμους.
+frontier.door.cleared,Εκκαθαρισμένο
+frontier.strongbox.empty,Άδειο
+frontier.strongbox.alreadyLooted,Το σιδερένιο κιβώτιο είναι άδειο.
+frontier.traveler.header,=== ΤΑΞΙΔΙΩΤΗΣ ΤΟΥ ΣΤΑΘΜΟΥ ===
+frontier.traveler.greet,"Χαίρε, ταξιδιώτη! Ξαποσταίνεις στη φωτιά πριν την επόμενη λεύγα; Έχω περίσσιες προμήθειες για ανταλλαγή."
+frontier.traveler.rumor1,Παλιά φρούρια και πύργοι μάγων πέρα από τα ορόσημα έχουν προσελκύσει ληστές και χειρότερα. Πρόσεχε τις επάλξεις.
+frontier.traveler.rumor2,Τα καραβάνια κρατούν τους λιθόστρωτους δρόμους αυτές τις μέρες· η βαθιά ερημιά ανήκει σε θηρία και παράνομους.
+frontier.traveler.rumor3,Ψάξε για σιδερόδετα κιβώτια κοντά σε γκρεμισμένους τοίχους — οι πλιατσικολόγοι σπάνια φυλάνε καλά τη λεία τους.
+frontier.traveler.rumor4,Μια ζεστή εστία σε έναν σταθμό αξίζει πολύ περισσότερο από κατασκήνωση στη βροχή όταν σε προλαβαίνει το σούρουπο στον δρόμο.
+merchant.wayfaring.name,Περιπλανώμενος έμπορος
+merchant.wayfaring.header,=== ΠΕΡΙΠΛΑΝΩΜΕΝΟΣ ΕΜΠΟΡΟΣ ===
+merchant.wayfaring.unavailable,Η διεπαφή συναλλαγής του εμπόρου δεν είναι διαθέσιμη.
+merchant.wayfaring.greet1,"Καλή αντάμωση στον δρόμο, ταξιδιώτη! Θέλεις να ρίξεις μια ματιά στην πραμάτεια μου;"
+merchant.wayfaring.greet2,"Εφόδια δρόμου, φίλτρα και εμπορεύματα — όλα σε δίκαιες τιμές."
+merchant.wayfaring.optRumors,3. [Φήμες] Ρώτησε για τους δρόμους και τους κινδύνους
+merchant.wayfaring.optLeave,"4. [Αποχώρηση] Αντίο, καλό ταξίδι"
+merchant.wayfaring.rumor1,Οι ληστές έχουν αποθρασυνθεί τελευταία στους επαρχιακούς δρόμους. Κράτα το σπαθί σου έτοιμο.
+merchant.wayfaring.rumor2,Ακούω πως αρχαία ερείπια στους λόφους κρύβουν ακόμα ανέγγιχτους θησαυρούς για όσους τολμήσουν να ψάξουν.
+merchant.wayfaring.rumor3,Οι καταιγίδες ξεσπούν γρήγορα από την ακτή. Καλύτερα να βρεις ένα πανδοχείο ή σταθμό πριν σκοτεινιάσει.
+merchant.wayfaring.rumor4,Το εμπόριο ανθεί ανάμεσα στις μεγάλες πόλεις — καλό ατσάλι και αλχημικά βότανα πιάνουν καλό νόμισμα.
+merchant.wayfaring.noCoin,Ο έμπορος δεν έχει αρκετά νομίσματα για όλα αυτά τα αγαθά.
+frontier.door.barredTag,Αμπαρωμένη

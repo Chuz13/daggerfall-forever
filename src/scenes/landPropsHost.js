@@ -367,13 +367,15 @@ export function createLandPropsHost({ renderer, breathe = async () => {} }) {
         if (!set || !t) continue;
         sets++;
         const pr = set.props,
-          lift = set.lift ?? null;
+          lift = set.lift ?? null,
+          hidden = set.hidden ?? null;
         for (const run of runsOf(set)) {
           if (!runNear(run, t, ex, ez, reach)) {
             skipped++;
             continue;
           } // a kind's run past its farthest whole, passed over
           for (let i = run.from; i < run.to; i += LAND_PROP_FLOATS) {
+            if (hidden && hidden[i / LAND_PROP_FLOATS]) continue;
             const k = pr[i + 5],
               v = pr[i + 6],
               li = pr[i + 7],

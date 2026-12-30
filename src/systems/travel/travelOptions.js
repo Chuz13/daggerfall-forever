@@ -45,10 +45,15 @@ import { modSetting, colorKeyRgba } from '../modSettings.js';
 import { registerCustomGuild } from '../guild/guildServices.js';   // AUDIT-TO1 F1: GuildManager.RegisterCustomGuild (:331-336)
 import {
   MAX_CIRCUMNAVIGATION_ACCEL, LOC_PAUSE_OFF, LOC_PAUSE_NEAR, LOC_PAUSE_ENTER,
-  MID_LO, P_SIZE, MP_WORLD_UNITS, HALF_MP_WORLD_UNITS,
+  MID_LO, P_SIZE, T_SIZE, MP_WORLD_UNITS, HALF_MP_WORLD_UNITS,
+  DIRECTIONS,
   mapPixelWorldOrigin, normalisedYaw, directionOfYaw, targetPixel, countSetBits,
-  playerOnPathAt, pathsDataPoint, roadsDataPoint, nextPathDirection, closestForwardDirection,
+  playerOnPathAt, playerOnCurvedPath, pathsDataPoint, roadsDataPoint, nextPathDirection,
+  closestForwardDirection, curvedPathForwardDirection, curvedPathInwardStem,
+  oppositeDirection, buildShapedTownRing, playerOnShapedTownRing,
 } from './travelPaths.js';
+import { CURVE_DIM, CURVE_STEPS } from '../../world/road/roadCurves.js';
+import { DIR_DELTA } from '../../world/road/roadNetwork.js';
 import { TravelAutopilot, rectOf, rectMinMax, rectContains, rectCentre, ARRIVAL_BUFFER, LANE_CORNER_TURN } from './travelAutopilot.js';
 import { TOWN_PACE_MAX } from './townWalk.js';   // OW-TOWN-WALK: a town's streets walked at a town's pace
 import { TRAVEL_OPTIONS_TEXT as T, TRAVEL_NAV_TEXT, TRAVEL_FORWARD_TEXT, format, localize } from './travelOptionsText.js';
@@ -58,7 +63,7 @@ import { LOCATION_TYPES, CLIMATES, worldCoordToMapPixel } from '../../formats/ma
 import { inBay } from '../../world/tamriel/tamrielFrame.js';
 import { joinPoint, dryLine as dryLineOf, finalRoadVia } from './travelRoute.js';   // AUDIT OW3 J3: a resume rejoins the road where the start's join did; AUDIT DEEP T2-1's law, one home (OWS2)
 import { seaLegMark, seaLegWindow, seaLegBuiltAt, SEA_LEG_UNBUILT, SEA_LEG_DRY } from './seaMark.js';
-import { legEnd, nearestOnLine, lineUpTo } from './roadLine.js';   // ROAD-FOLLOW: a road past the Bay walked on its curves   // FIELD BUGS 2026-10-21d PASSAGE-IN: a sailed leg aimed where she floats
+import { legEnd, nearestOnLine, lineUpTo, curveThrough, nativeOfTile } from './roadLine.js';   // ROAD-FOLLOW: a road past the Bay walked on its curves   // FIELD BUGS 2026-10-21d PASSAGE-IN: a sailed leg aimed where she floats
 import { flownLeg, AIR_LEG_KIND } from '../dragon/dragonJourney.js';   // DRAGON6: a journey flown on the dragon
 import { setDragonCruise } from '../../player/dragonRide.js';   // DRAGON6: the cruise while it flies
 import { travelRateOf } from '../timeScale.js';   // RATE-LAW: the journey's rate is its ground's
@@ -520,6 +525,11 @@ export function createTravelOptions(deps = {}) {
     locationRect: null,
     locationBorderRect: null,
     locationMultiSlice: false,
+    locationShape: null,
+    locationPaths: null,
+    locationRingPts: null,
+    locationPixel: null,
+    pathFollow: null,
     corners: null,
     // :157-166
     ignoreEncounters: false,
@@ -552,6 +562,8 @@ export function createTravelOptions(deps = {}) {
     // road route walks, the one it is on, and where it ends (a place's
     // summary, or a spot on open ground). Null for every journey of the mod's.
     route: null,
+    // Prior destination saved during a temporary detour (e.g. Mini-Dungeon Option 3) so Held Map Resume survives.
+    savedResume: null,
     // AUDIT OW3 P5 (TV8, systems/party/partyWalk.js): how many times the destination was CLEARED - an arrival (every arrival
     // clears it, :392-398's callers), Exit, the map's Forget it, a load. The port's own count, read by a host that must
     // tell a journey's END from a STOP: a spot's stop nulls its route too (TV2 AUDIT TV A4), so the fields cannot.
@@ -613,13 +625,28 @@ export function createTravelOptions(deps = {}) {
    *  which the host wires to the frame's dt and the motor's step. */
   const setTimeScale = (n) => deps.setTimeScale?.(n);
 
+  /** Restores a destination preserved during a temporary detour (`beginTravelAlongRoute` with `preserveResume`). */
+  function restoreSavedResume() {
+    const saved = st.savedResume;
+    if (!saved) return false;
+    st.savedResume = null;
+    st.route = saved.route;
+    st.destinationName = saved.destinationName;
+    st.destinationSummary = saved.destinationSummary;
+    st.destinationCautious = saved.destinationCautious;
+    st.estimateMinutes = saved.estimateMinutes;
+    return true;
+  }
+
   /** :392-398, ClearTravelDestination. */
   function clearTravelDestination() {
     st.cleared++;   // AUDIT OW3 P5: the journey's end, counted
+    st.savedResume = null;
     st.destinationName = null;
     st.autopilot = null;
     st.route = null;   // TV2
     st.walk = null;
+    st.pathFollow = null;
     st.estimateMinutes = null;   // AUDIT-TO1 L5
     if (ui?.isShowing) ui.closeWindow();
   }
@@ -630,6 +657,7 @@ export function createTravelOptions(deps = {}) {
   function beginTravel(summary, speedCautious = false, estimateMinutes = null) {
     const name = deps.localizedLocationName?.(summary) ?? summary?.name ?? null;
     if (name == null) throw new Error('TravelOptions: destination not found!');   // :472
+    st.savedResume = null;
     st.route = null;   // TV2: a journey of the mod's replaces the view's
     st.destinationName = name;
     ui?.setDestinationName(name);
@@ -681,6 +709,7 @@ export function createTravelOptions(deps = {}) {
    *  whatever the last followed path left behind - and is carried as
    *  written. */
   function beginTravelToCoords(target, speedCautious = false) {
+    st.savedResume = null;
     st.route = null;   // TV2
     const targetName = format(T.MsgTargetCoords, target.x, target.y);
     ui?.setDestinationName(targetName);
@@ -711,8 +740,22 @@ export function createTravelOptions(deps = {}) {
 
   /** The arrival of one of the view's journeys. */
   function arriveRoute(quiet) {
+    const saved = st.savedResume;
+    st.savedResume = null;
     ui?.closeWindow();
-    clearTravelDestination();
+    if (saved) {
+      st.cleared++;
+      st.autopilot = null;
+      st.walk = null;
+      st.pathFollow = null;
+      st.route = saved.route;
+      st.destinationName = saved.destinationName;
+      st.destinationSummary = saved.destinationSummary;
+      st.destinationCautious = saved.destinationCautious;
+      st.estimateMinutes = saved.estimateMinutes;
+    } else {
+      clearTravelDestination();
+    }
     st.arrived++;   // SEA-ROWS
     // AUDIT DEEP X-7: asked AT the arrival - a journey the view began but the player came down from ends in the mod's box
     if (typeof quiet === 'function' ? quiet() : quiet) say(T.MsgArrived);
@@ -938,8 +981,23 @@ export function createTravelOptions(deps = {}) {
    * what the panel says. A place's journey is a NAMED one to the mod - its LocationPause and its resume know it - a
    * spot's is not, as the mod's own coordinate journey is not.
    */
-  function beginTravelAlongRoute(plan, speedCautious = false, { quiet = false } = {}) {
+  function beginTravelAlongRoute(plan, speedCautious = false, { quiet = false, preserveResume = false } = {}) {
     if (!plan || (!plan.summary && !plan.point)) return false;
+    if (preserveResume) {
+      st.savedResume = st.savedResume ?? (
+        (st.destinationName != null && st.destinationSummary) || (st.route && (st.route.summary || st.route.point))
+          ? {
+              route: st.route,
+              destinationName: st.destinationName,
+              destinationSummary: st.destinationSummary,
+              destinationCautious: st.destinationCautious,
+              estimateMinutes: st.estimateMinutes,
+            }
+          : null
+      );
+    } else {
+      st.savedResume = null;
+    }
     const legs = (plan.legs ?? []).map((l) => ({ x: l.x, y: l.y, kind: l.kind ?? 'open', ...(l.at ? { at: { x: l.at.x, z: l.at.z } } : {}), ...(l.ring ? { ring: true } : {}), ...(l.line ? { line: l.line.map((q) => [q[0], q[1]]) } : {}) }));   // ROAD-FOLLOW: the painted road's points   // OW-ROADSIDE: a join's own point; OW-TOWN-RING: a town's ring point
     const name = plan.summary ? (deps.localizedLocationName?.(plan.summary) ?? plan.summary.name ?? plan.name ?? '') : (plan.name ?? '');
     st.route = { legs, i: 0, summary: plan.summary ?? null, point: plan.point ?? null, quiet: typeof quiet === 'function' ? quiet : !!quiet, join: null, street: null, streetFor: null, townAt: null };   // AUDIT OW3 J3: `join` a resume's rejoin; OW-TOWN-WALK: a town's way, the leg it was walked for, the town stood in
@@ -962,8 +1020,8 @@ export function createTravelOptions(deps = {}) {
   }
 
   /** TV2: straight across the open ground to a spot - a route of no legs. */
-  function beginTravelToPoint(point, speedCautious = false, { quiet = false, name = '' } = {}) {
-    return beginTravelAlongRoute({ legs: [], point, name }, speedCautious, { quiet });
+  function beginTravelToPoint(point, speedCautious = false, { quiet = false, name = '', preserveResume = false } = {}) {
+    return beginTravelAlongRoute({ legs: [], point, name }, speedCautious, { quiet, preserveResume });
   }
 
   /** RATE-LAW (2026-10-04, Mac: "Roads now travel at x100 and non roads at x60"): IS THE JOURNEY ON A ROAD? A planned
@@ -1042,6 +1100,7 @@ export function createTravelOptions(deps = {}) {
     const info = deps.locationTileRect?.(mapPixel);
     if (!info) {
       st.locationRect = null; st.locationBorderRect = null; st.locationMultiSlice = false;
+      st.locationShape = null; st.locationPaths = null; st.locationRingPts = null; st.locationPixel = null;
       return false;
     }
     const origin = mapPixelWorldOrigin(mapPixel.x, mapPixel.y);
@@ -1049,13 +1108,184 @@ export function createTravelOptions(deps = {}) {
     st.locationRect = r.locationRect;
     st.locationBorderRect = r.locationBorderRect;
     st.locationMultiSlice = !!info.multiSlice;
+    const sameGrid = st.locationPixel && st.locationPixel.x === mapPixel.x && st.locationPixel.y === mapPixel.y
+      && st.locationShape === (info.shape ?? null) && st.locationPaths === (info.paths ?? null);
+    if (!sameGrid) {
+      st.locationShape = info.shape ?? null;
+      st.locationPaths = info.paths ?? null;
+      st.locationRingPts = null;
+      st.locationPixel = { x: mapPixel.x, y: mapPixel.y };
+    }
     return r.aimForCentre;
+  }
+
+  /** Native-unit edge midpoint/corner for compass bit `bit` on pixel `(px, py)`. */
+  function edgePointNative(px, py, bit) {
+    for (let k = 0; k < 8; k++) {
+      if (DIR_DELTA[k][0] === bit) {
+        return nativeOfTile(px, py, CURVE_DIM / 2 + (CURVE_DIM / 2) * DIR_DELTA[k][1], CURVE_DIM / 2 - (CURVE_DIM / 2) * DIR_DELTA[k][2]);
+      }
+    }
+    return nativeOfTile(px, py, CURVE_DIM / 2, CURVE_DIM / 2);
+  }
+
+  /**
+   * Builds a smooth curve-following polyline & next-leg context for a past-Bay `FollowPaths` leg
+   * leaving `fromPx` through `outBit` into `target`, staying on VOYAGER2 quadratic curves.
+   */
+  function buildPastBayFollowCurve(net, fromPx, outBit, target, aimed, targetRect, tail = null) {
+    if (!fromPx || countSetBits(outBit) !== 1) return null;
+    if (inBay(fromPx.x, fromPx.y) && inBay(target.x, target.y)) return null;
+    const inBit = oppositeDirection(outBit);
+    if (!inBit) return null;
+
+    const me = pos();
+    /** @type {Array<[number, number]>} */
+    const pts = [];
+    if (tail && tail.length >= 2) {
+      for (const q of tail) pts.push([q[0], q[1]]);
+    } else {
+      const curBits = pathsDataPoint(net, fromPx.x, fromPx.y);
+      let bestNative = null;
+      let bestNear = null;
+      if (!inBay(fromPx.x, fromPx.y) && (curBits & outBit) !== 0) {
+        for (const otherBit of DIRECTIONS) {
+          if (otherBit === outBit || (curBits & otherBit) === 0) continue;
+          const tiles = curveThrough(curBits, otherBit, outBit);
+          if (!tiles) continue;
+          const nat = tiles.map(([tx, ty]) => nativeOfTile(fromPx.x, fromPx.y, tx, ty));
+          const near = nearestOnLine(nat, me);
+          if (!bestNear || near.d < bestNear.d) {
+            bestNear = near;
+            bestNative = nat;
+          }
+        }
+      }
+      if (bestNative && bestNear) {
+        pts.push([me.x, me.z]);
+        if (Math.hypot(bestNear.x - me.x, bestNear.z - me.z) > 1) pts.push([bestNear.x, bestNear.z]);
+        for (let s = bestNear.seg + 1; s < bestNative.length; s++) pts.push(bestNative[s]);
+      } else {
+        pts.push([me.x, me.z], edgePointNative(fromPx.x, fromPx.y, outBit));
+      }
+    }
+
+    let nextTargetRect = targetRect;
+    let ahead = null;
+    let nextPathFollow = null;
+    const nextBits = pathsDataPoint(net, target.x, target.y);
+
+    if (aimed) {
+      const c = rectCentre(targetRect);
+      pts.push([c.x, c.z]);
+    } else if (!inBay(target.x, target.y) && countSetBits(nextBits) === 2 && (nextBits & inBit) !== 0) {
+      const nextOutBit = (nextBits & ~inBit) & 0xff;
+      const nextTiles = curveThrough(nextBits, inBit, nextOutBit);
+      if (nextTiles) {
+        const nextNative = nextTiles.map(([tx, ty]) => nativeOfTile(target.x, target.y, tx, ty));
+        const half = CURVE_STEPS / 2;
+        const apex = nextNative[half];
+        for (let s = 1; s <= half; s++) pts.push(nextNative[s]);
+        ahead = nextNative.slice(half + 1);
+        nextTargetRect = spotRect({ x: apex[0], z: apex[1] });
+        nextPathFollow = { px: target.x, py: target.y, inBit, outBit: nextOutBit, tail: nextNative.slice(half) };
+      } else {
+        pts.push(nativeOfTile(target.x, target.y, CURVE_DIM / 2, CURVE_DIM / 2));
+        nextPathFollow = { px: target.x, py: target.y, inBit, outBit: nextOutBit, tail: null };
+      }
+    } else {
+      pts.push(nativeOfTile(target.x, target.y, CURVE_DIM / 2, CURVE_DIM / 2));
+      nextPathFollow = { px: target.x, py: target.y, inBit, outBit: 0, tail: null };
+    }
+
+    const clean = pts.filter((q, idx, arr) => idx === 0 || Math.hypot(q[0] - arr[idx - 1][0], q[1] - arr[idx - 1][1]) > 1);
+    if (clean.length < 2) return null;
+    return { path: clean, ahead, targetRect: nextTargetRect, pathFollow: nextPathFollow };
+  }
+
+  /** Circumnavigates a shaped/circular town's painted `townRoadRing` polyline, stopping at outgoing highways. */
+  function circumnavigateShapedRing(ringHit, initialCrossed = 0) {
+    const ring = st.locationRingPts;
+    if (!ring?.pts?.length || ring.pts.length < 2) {
+      ui?.closeWindow();
+      if (st.autopilot) interruptTravel();
+      return;
+    }
+    st.route = null;
+    st.pathFollow = null;
+    const p = pos(), mp = pixel();
+    if (st.circumnavigatePathsDataPt === 0) st.circumnavigatePathsDataPt = pathsDataPoint(roads(), mp.x, mp.y);
+    if (initialCrossed !== 0) st.lastCrossed = initialCrossed;
+
+    const pts = ring.pts;
+    const n = pts.length;
+    const i0 = ringHit.seg;
+    const i1 = (i0 + 1) % n;
+    const yaw = yawDeg();
+    const angDiff = (a, b) => { let d = Math.abs(a - b); return d > 180 ? 360 - d : d; };
+    const cwYaw = normalisedYaw((Math.atan2(pts[i1][0] - pts[i0][0], pts[i1][1] - pts[i0][1]) * 180) / Math.PI);
+    const ccwYaw = normalisedYaw(cwYaw + 180);
+    const step = angDiff(yaw, cwYaw) <= angDiff(yaw, ccwYaw) ? 1 : -1;
+
+    /** @type {Array<[number, number]>} */
+    const walkPts = [[p.x, p.z]];
+    if (ring.closed) {
+      const span = Math.max(2, Math.ceil(n / 2));
+      let idx = step > 0 ? i1 : i0;
+      for (let k = 0; k < span; k++) {
+        walkPts.push(pts[idx]);
+        idx = (idx + step + n) % n;
+      }
+    } else {
+      let idx = step > 0 ? i1 : i0;
+      while (idx >= 0 && idx < n) {
+        walkPts.push(pts[idx]);
+        idx += step;
+      }
+    }
+    const clean = walkPts.filter((q, idx, arr) => idx === 0 || Math.hypot(q[0] - arr[idx - 1][0], q[1] - arr[idx - 1][1]) > 1);
+    if (clean.length < 2) return;
+    const end = clean[clean.length - 1];
+    const targetRect = spotRect({ x: end[0], z: end[1] });
+
+    ui?.setDestinationName(format(T.MsgCircumnavigate, deps.localizedCurrentLocationName?.() ?? ''));
+    st.destinationCautious = false;
+    st.walk = 'ring';
+    const speed = travelSpeedMultiplier(st.destinationCautious, st.settings);
+    const opts = { path: clean, cornerTurn: LANE_CORNER_TURN, edgeArrival: true };
+    if (st.autopilot == null) st.autopilot = new TravelAutopilot(mp, targetRect, speed, opts);
+    else st.autopilot.initTargetRect(mp, targetRect, speed, opts);
+    st.autopilot.onArrival = () => {
+      if (!ring.closed) {
+        ui?.closeWindow();
+        if (st.autopilot) interruptTravel();
+        return;
+      }
+      const origin = mapPixelWorldOrigin(mp.x, mp.y);
+      const nextHit = playerOnShapedTownRing(ring, pos().x, pos().z, st.locationShape, origin.x, origin.z, 6);
+      if (nextHit) circumnavigateShapedRing(nextHit);
+      else { ui?.closeWindow(); if (st.autopilot) interruptTravel(); }
+    };
+    initTravelUI();
+    if (st.settings.roadsJunctionMap && st.settings.persistentJunctionMap) {
+      drawJunctionMap(mp, directionOfYaw(yawDeg()));
+      st.junctionMapOn = true;
+    }
   }
 
   /** :614-679, FollowPath - the follow key's whole answer. */
   function followPath() {
     const p = pos(), mp = pixel();
-    const inLoc = !!st.locationRect && rectContains(st.locationRect, p.x, p.z);
+    const origin = mapPixelWorldOrigin(mp.x, mp.y);
+    const hasShapedTown = !!(st.locationShape && st.locationPixel && st.locationPixel.x === mp.x && st.locationPixel.y === mp.y);
+    let inLoc;
+    if (hasShapedTown) {
+      const tx = Math.floor((p.x - origin.x) / T_SIZE);
+      const tz = Math.floor((p.z - origin.z) / T_SIZE);
+      inLoc = tx >= 0 && tx < CURVE_DIM && tz >= 0 && tz < CURVE_DIM && st.locationShape[tz * CURVE_DIM + tx] !== 0;
+    } else {
+      inLoc = !!st.locationRect && rectContains(st.locationRect, p.x, p.z);
+    }
     const net = roads();
     const pathsDataPt = pathsDataPoint(net, mp.x, mp.y);
     const onPath = playerOnPathAt(pathsDataPt, p.x, p.z, mp.x, mp.y);
@@ -1069,18 +1299,28 @@ export function createTravelOptions(deps = {}) {
       if ((inLoc && (pathsDataPt & playerDirection) !== 0) || (pathsDataPt & playerDirection & onPath) !== 0) {
         st.road = (roadDataPt & playerDirection) !== 0;
         st.destinationName = null;
-        beginPathTravel(targetPixel(playerDirection, mp.x, mp.y));
+        beginPathTravel(targetPixel(playerDirection, mp.x, mp.y), true, { fromPx: mp, outBit: playerDirection });
         return true;
       }
-      // Past the Bay, VOYAGER2 curved roads can run between 45-degree compass octants: pick nearest forward curve edge.
+      // Past the Bay, VOYAGER2 curved roads can run between 45-degree compass octants: follow the local curve tangent first.
       if (!inBay(mp.x, mp.y)) {
         const avail = inLoc ? pathsDataPt : (pathsDataPt & onPath);
-        const curvedDir = closestForwardDirection(avail, yawDeg(), 67.5);
+        const curvedDir = (!inLoc ? curvedPathForwardDirection(pathsDataPt, p.x - origin.x, p.z - origin.z, yawDeg()) : 0)
+          || closestForwardDirection(avail, yawDeg(), 75);
         if (curvedDir !== 0) {
           st.road = (roadDataPt & curvedDir) !== 0;
           st.destinationName = null;
-          beginPathTravel(targetPixel(curvedDir, mp.x, mp.y));
+          beginPathTravel(targetPixel(curvedDir, mp.x, mp.y), true, { fromPx: mp, outBit: curvedDir });
           return true;
+        }
+        if (!inLoc) {
+          const inwardBit = curvedPathInwardStem(pathsDataPt, p.x - origin.x, p.z - origin.z, yawDeg());
+          if (inwardBit !== 0) {
+            st.road = (roadDataPt & inwardBit) !== 0;
+            st.destinationName = null;
+            beginPathTravel(targetPixel(0, mp.x, mp.y), true);
+            return true;
+          }
         }
       }
       // :646-656 - else try the way the player came: this is what
@@ -1089,7 +1329,50 @@ export function createTravelOptions(deps = {}) {
       if ((inLoc && (pathsDataPt & fromDirection) !== 0) || (pathsDataPt & fromDirection & onPath) !== 0) {
         st.road = (roadDataPt & fromDirection) !== 0;
         st.destinationName = null;
-        beginPathTravel(targetPixel(0, mp.x, mp.y));   // :653 - GetTargetPixel(0) is THIS pixel
+        beginPathTravel(targetPixel(0, mp.x, mp.y), true);   // :653 - GetTargetPixel(0) is THIS pixel
+        return true;
+      }
+    }
+    // Past the Bay, a curved road's shoulder can spill slightly across a pixel border onto an empty neighbour.
+    if (onPath === 0 && !inLoc && !inBay(mp.x, mp.y)) {
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          if (dx === 0 && dy === 0) continue;
+          const nx = mp.x + dx;
+          const ny = mp.y + dy;
+          if (inBay(nx, ny)) continue;
+          const nPaths = pathsDataPoint(net, nx, ny);
+          if (nPaths === 0) continue;
+          const nOrigin = mapPixelWorldOrigin(nx, ny);
+          const lx = p.x - nOrigin.x;
+          const lz = p.z - nOrigin.z;
+          const nOn = playerOnCurvedPath(nPaths, lx, lz);
+          if (nOn === 0) continue;
+          const dir = curvedPathForwardDirection(nPaths, lx, lz, yawDeg())
+            || closestForwardDirection(nPaths & nOn, yawDeg(), 75);
+          if (dir !== 0) {
+            st.road = (roadsDataPoint(net, nx, ny) & dir) !== 0;
+            st.destinationName = null;
+            beginPathTravel(targetPixel(dir, nx, ny), true, { fromPx: { x: nx, y: ny }, outBit: dir });
+            return true;
+          }
+          const inwardBit = curvedPathInwardStem(nPaths, lx, lz, yawDeg());
+          if (inwardBit !== 0) {
+            st.road = (roadsDataPoint(net, nx, ny) & inwardBit) !== 0;
+            st.destinationName = null;
+            beginPathTravel({ x: nx, y: ny }, true);
+            return true;
+          }
+        }
+      }
+    }
+    // Circular / organic `townRoadRing` hugging a shaped single-pixel town (TOWN-SHAPES / TS4)
+    if (!inLoc && !st.locationMultiSlice && hasShapedTown && st.locationPaths) {
+      st.locationRingPts ??= buildShapedTownRing(origin.x, origin.z, st.locationShape, st.locationPaths);
+      const ringHit = playerOnShapedTownRing(st.locationRingPts, p.x, p.z, st.locationShape, origin.x, origin.z);
+      if (ringHit) {
+        st.destinationName = null;
+        circumnavigateShapedRing(ringHit, onPath);
         return true;
       }
     }
@@ -1162,27 +1445,38 @@ export function createTravelOptions(deps = {}) {
   }
 
   /** :681-720, BeginPathTravel - one leg of a followed path. */
-  function beginPathTravel(target, starting = true) {
+  function beginPathTravel(target, starting = true, opts = null) {
     if (!target) return;
     if (starting) st.route = null;   // TV2: the follow key's walk replaces the view's route
     st.lastCrossed = 0;
+    st.pathFollow = null;
     ui?.setDestinationName(st.road ? T.MsgFollowRoad : T.MsgFollowTrack);
     const origin = mapPixelWorldOrigin(target.x, target.y);
     // :700 - a target pixel that holds a location is aimed at its
     // BORDER rect, so the leg ends at the town's edge; otherwise at
     // the 512-unit square in the middle of the pixel.
     const aimed = setLocationRects(target);
-    const targetRect = aimed ? st.locationBorderRect : rectOf(origin.x + MID_LO, origin.z + MID_LO, P_SIZE, P_SIZE);
+    let targetRect = aimed ? st.locationBorderRect : rectOf(origin.x + MID_LO, origin.z + MID_LO, P_SIZE, P_SIZE);
+
+    const net = roads();
+    const curved = opts?.outBit ? buildPastBayFollowCurve(net, opts.fromPx, opts.outBit, target, aimed, targetRect, opts.tail ?? null) : null;
+    let apOpts;
+    if (curved) {
+      targetRect = curved.targetRect;
+      st.pathFollow = curved.pathFollow;
+      apOpts = { path: curved.path, ahead: curved.ahead, cornerTurn: LANE_CORNER_TURN };
+    }
 
     st.destinationCautious = true;   // :702
     st.walk = 'path';   // RATE-LAW: a road or a track, at the road's rate (:705's half limit went with the spinner)
 
     const speed = st.road ? st.settings.recklessTravelMultiplier : st.settings.cautiousTravelMultiplier;
     if (st.autopilot == null) {
-      st.autopilot = new TravelAutopilot(target, targetRect, speed);
+      st.autopilot = new TravelAutopilot(target, targetRect, speed, apOpts);
       st.autopilot.onArrival = selectNextPath;
     } else {
-      st.autopilot.initTargetRect(target, targetRect, speed);
+      st.autopilot.initTargetRect(target, targetRect, speed, apOpts);
+      st.autopilot.onArrival = selectNextPath;
     }
     initTravelUI();
     if (st.settings.roadsJunctionMap && st.settings.persistentJunctionMap) {
@@ -1193,13 +1487,22 @@ export function createTravelOptions(deps = {}) {
 
   /** :722-751, SelectNextPath - what happens when a leg arrives. */
   function selectNextPath() {
+    const prevFollow = st.pathFollow;
+    st.pathFollow = null;
     if (!deps.hasCurrentLocation?.()) {
       const mp = pixel();
       const net = roads();
       const pathsDataPt = pathsDataPoint(net, mp.x, mp.y);
       if (countSetBits(pathsDataPt) === 2) {
         // :727-1050 - exactly two ways out: carry straight on.
-        const dir = nextPathDirection(pathsDataPt, directionOfYaw(yawDeg()), directionOfYaw(yawDeg(true)));
+        let dir = 0;
+        if (!inBay(mp.x, mp.y) && prevFollow && prevFollow.px === mp.x && prevFollow.py === mp.y && prevFollow.inBit) {
+          const out = (pathsDataPt & ~prevFollow.inBit) & 0xff;
+          if (countSetBits(out) === 1) dir = out;
+        }
+        if (dir === 0) {
+          dir = nextPathDirection(pathsDataPt, directionOfYaw(yawDeg()), directionOfYaw(yawDeg(true)));
+        }
         // ROAD-CRASH: the recovery walk's give-up. nextPathDirection
         // hands back the mod's RAW leftover when its nine tries narrow
         // nothing (travelPaths.js; the mod's own ":1036 - should work
@@ -1212,7 +1515,11 @@ export function createTravelOptions(deps = {}) {
         if (countSetBits(dir) === 1) {
           const roadDataPt = roadsDataPoint(net, mp.x, mp.y);
           st.road = (roadDataPt & dir) !== 0;
-          beginPathTravel(targetPixel(dir, mp.x, mp.y), false);
+          beginPathTravel(targetPixel(dir, mp.x, mp.y), false, {
+            fromPx: mp,
+            outBit: dir,
+            tail: prevFollow && prevFollow.px === mp.x && prevFollow.py === mp.y && prevFollow.outBit === dir ? prevFollow.tail : null,
+          });
           return;
         }
       }
@@ -1289,11 +1596,13 @@ export function createTravelOptions(deps = {}) {
   function interruptTravel() {
     setTimeScale(1);
     st.circumnavigatePathsDataPt = 0;
+    st.pathFollow = null;
     st.shutStop = false;   // AUDIT OW-REVISITED L1-5: a stop in the same frame (a foe, the steering) takes the gates' word with it
     // TV2 (AUDIT TV A4): a SPOT's journey is not a named one, so nothing resumes it (the map's prompt asks only for a
     // named destination) - stopped, it is over, and the view's mark and line go with it. A place's route stays for the
     // resume.
     if (st.route && !st.route.summary) st.route = null;
+    restoreSavedResume();
     deps.setMouseLookEnabled?.(true);
     if (st.autopilot) {
       const f = st.autopilot.mouseLookAtDestination();
@@ -1320,14 +1629,14 @@ export function createTravelOptions(deps = {}) {
    *  answer for a journey with no destination, `followPath()`, turned a map's coordinate pick, a click on the ground, a
    *  spawn's walk or a party member's spot walk into "Following a road" (or "no path"), and split a TV8 walk.
    *  AUDIT OW5b E1: whether the roll was won (the journey goes on). */
-  function attemptAvoidEncounter(route = null, silent = false) {
+  function attemptAvoidEncounter(route = null, silent = false, savedResume = null) {
     const e = deps.entity?.() ?? {};
     const chance = avoidEncounterChance(e.luck ?? 50, e.stealth ?? 0, st.settings.maxAvoidChance);
     if ((deps.roll100?.() ?? 100) <= chance) {   // Dice100.SuccessRoll
       st.ignoreEncounters = true;
       st.ignoreEncountersTime = Math.trunc(now()) + IGNORE_ENCOUNTERS_SECONDS;
       st.lastPlayerFacing = 0;   // :1208 - so a persistent map redraws at once
-      if (route) { st.route = route; resumeRoute(); }   // AUDIT OW4 J2: the view's own journey, on from where it stood
+      if (route) { st.route = route; if (savedResume) st.savedResume = savedResume; resumeRoute(); }   // AUDIT OW4 J2: the view's own journey, on from where it stood
       else if (st.destinationName != null) resumeTravel();
       else if (st.walk === 'forward') followForward();
       else followPath();
@@ -1351,8 +1660,9 @@ export function createTravelOptions(deps = {}) {
    *  journey goes on (a won roll). */
   function enemiesStop(silentAvoid = false) {
     const route = st.route;   // AUDIT OW4 J2: held before the panel's Camp - a spot's route dies in interruptTravel
+    const savedResume = st.savedResume;
     ui?.closeWindow();
-    if (st.destinationCautious) return attemptAvoidEncounter(route, silentAvoid);
+    if (st.destinationCautious) return attemptAvoidEncounter(route, silentAvoid, savedResume);
     interruptTravel();
     deps.onEncounterHalt?.();
     messageBox(T.MsgEnemies);
@@ -1461,8 +1771,8 @@ export function createTravelOptions(deps = {}) {
       const p = pos();
       drive = st.autopilot.update({ worldX: p.x, worldZ: p.z, mapPixelX: mp.x, mapPixelY: mp.y });
       // ROAD-SMOOTH: a routed leg's end is no stop - the next leg's drive is this frame's (the host walks no step on an
-      // arrival, so the walk stood a frame at every leg); the mod's own journeys keep theirs
-      for (let k = 0; drive.arrived && st.route && st.autopilot && k < LEG_CHAIN_MAX; k++) drive = st.autopilot.update({ worldX: p.x, worldZ: p.z, mapPixelX: mp.x, mapPixelY: mp.y });
+      // arrival, so the walk stood a frame at every leg); past-Bay curved FollowPaths chains seamlessly through curve apices too
+      for (let k = 0; drive.arrived && (st.route || (st.walk === 'path' && st.autopilot?.path)) && st.autopilot && k < LEG_CHAIN_MAX; k++) drive = st.autopilot.update({ worldX: p.x, worldZ: p.z, mapPixelX: mp.x, mapPixelY: mp.y });
       // :1343-1345 - the autopilot runs even while the game is paused
       // (the travel map is open over it), and nothing else does.
       if (frame.gamePaused) return { drive, handled: true };

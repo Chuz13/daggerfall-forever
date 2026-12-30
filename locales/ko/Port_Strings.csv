@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,집 상자에 있던 아이템 {count}개를 
 housing.offline.chestsRescuedPack,집 상자에 있던 아이템 {count}개를 배낭으로 안전하게 옮겼습니다.
 starfall.offline.pausedWarning,떨어진 별들이 침묵합니다 — 「별떨어짐(오프라인)」이 꺼져 있는 동안 모르웬의 퀘스트가 일시 정지됩니다.
 combat.stamina.overEncumberedSprint,짐이 너무 무거워 달릴 수 없습니다.
+features.miniDungeonsEntrances.title,유적 입구 및 미니 던전
+features.miniDungeonsEntrances.note,"야생에 지역별 관문, 고분, 무덤, 지하실 12곳을 추가합니다."
+features.miniDungeonTravelStop.title,이동 중단
+features.miniDungeonTravelStop.note,고속 이동 중 어느 미니 장소에서 일시 정지할지 결정합니다.
+features.miniDungeonTravelStop.all,모든 장소
+features.miniDungeonTravelStop.delves,지하만
+features.miniDungeonTravelStop.toast,알림만
+features.miniDungeonTravelStop.off,끔
+miniLoc.ruined_gatehouse.name,무너진 관문
+miniLoc.yokudan_sun_citadel.name,햇빛에 바랜 성채
+miniLoc.imperial_border_bastion.name,국경 보루 폐허
+miniLoc.marble_arch_sanctum.name,대리석 아치 성소
+miniLoc.canopy_temple_ruin.name,우거진 신전 폐허
+miniLoc.moorland_mausoleum.name,황무지 영묘
+miniLoc.nordic_barrow_mouth.name,노르드 고분 입구
+miniLoc.frost_crag_undercroft.name,서리 바위 지하실
+miniLoc.velothi_ancestral_tomb.name,선조의 무덤
+miniLoc.basalt_ash_sanctum.name,현무암 재 성소
+miniLoc.red_mesa_vault.name,붉은 고원 금고
+miniLoc.sunken_mire_crypt.name,가라앉은 늪 지하묘지
+miniDungeons.spotted.gatehouse,풍화된 관문이 {direction}쪽 약 {distance}m 앞에 보입니다.
+miniDungeons.spotted.barrow,어두운 고분 입구가 {direction}쪽 약 {distance}m 앞에 열려 있습니다.
+miniDungeons.spotted.mausoleum,고요한 석조 무덤이 {direction}쪽 약 {distance}m 앞에 솟아 있습니다.
+miniDungeons.spotted.citadel,햇빛에 탄 성벽이 {direction}쪽 약 {distance}m 앞 능선을 덮고 있습니다.
+miniDungeons.spotted.sanctum,오래된 조각 석조물이 {direction}쪽 약 {distance}m 앞에 서 있습니다.
+miniDungeons.spotted.cavern,그늘진 틈이 {direction}쪽 약 {distance}m 앞 비탈을 가르고 있습니다.
+features.dffWodExpanded.title,변경 감시탑과 랜드마크
+features.dffWodExpanded.note,"오프라인으로 71개 전 지역에 결정론적 감시탑, 성소, 거석, 폐허, 야영지를 추가합니다. 기본 World of Daggerfall 없이도 단독 작동합니다."
+features.dffWodExpanded.off,끔
+features.dffWodExpanded.sparse,드묾
+features.dffWodExpanded.standard,보통
+features.dffWodExpanded.dense,많음
+living.adventurer.intimidated,{name}이(가) 경계하는 눈빛으로 당신을 보더니 무기를 내리고 한 걸음 물러섭니다.
+living.roadAdv.hireTagDuelRespect,결투가의 존경: 20% 할인!
+living.roadAdv.optionRecruitDuelRespect,함께 여행하고 싸울 동료로 고용 ({gold}G/일 - 결투가의 존경 -20%).
+features.dffRoadsidePosts.title,가도 초소와 역참
+features.dffRoadsidePosts.note,"육로 곳곳에 감시탑, 목조 전초기지, 역참을 배치합니다. 인근에서 범죄를 저지르거나 수배 중이 아니라면 경비병과 여행자가 여정을 방해하지 않습니다."
+features.dffRoadsidePosts.off,끔
+features.dffRoadsidePosts.empty,빈 폐허
+features.dffRoadsidePosts.populated,주둔 중
+frontier.door.barred,육중한 빗장이 안에서 단단히 걸려 있습니다.
+frontier.watch.wanted,멈춰라! 너는 이 지역의 수배자다!
+frontier.role.watchman,가도 파수꾼
+frontier.role.traveler,역참 여행자
+frontier.role.ranger,변경 순찰자
+frontier.role.pilgrim,성소 순례자
+frontier.bark.watchman,"길에서 벗어나지 마시오, 여행자. 이정표 너머 황야에는 산적들이 어슬렁거린다오."
+frontier.bark.ranger,오솔길을 벗어나면 발걸음을 조심하시오. 오래된 폐허는 해 질 녘이면 좀처럼 잠들지 않소.
+frontier.bark.pilgrim,이 먼 길 위에서도 성신들께서 그대의 발걸음을 굽어살피시기를.
+frontier.door.cleared,소탕 완료
+frontier.strongbox.empty,비어 있음
+frontier.strongbox.alreadyLooted,금고 상자가 비어 있다.
+frontier.traveler.header,=== 역참 여행자 ===
+frontier.traveler.greet,"반갑소, 여행자! 다음 구간을 가기 전에 모닥불 옆에서 쉬는 중인가? 거래할 여분의 보급품이 있소."
+frontier.traveler.rumor1,이정표 너머의 낡은 성채와 마법사의 탑에는 산적과 더 흉악한 것들이 꼬였다오. 성벽 위를 경계하시오.
+frontier.traveler.rumor2,요즘 상단은 돌길만 고집한다오. 깊은 황야는 야수와 무법자들의 차지지.
+frontier.traveler.rumor3,무너진 담벼락 근처에서 철제 금고 상자를 찾아보시오. 약탈자들은 장물을 제대로 지키지 않는 법이오.
+frontier.traveler.rumor4,길 위에서 해가 저물 때 빗속에 노숙하는 것보다 역참의 따뜻한 화덕이 훨씬 낫지.
+merchant.wayfaring.name,떠돌이 상인
+merchant.wayfaring.header,=== 떠돌이 상인 ===
+merchant.wayfaring.unavailable,상인 거래 창을 사용할 수 없습니다.
+merchant.wayfaring.greet1,"길 위에서 반가운 만남이군, 여행자! 내 물건 좀 구경해 보겠나?"
+merchant.wayfaring.greet2,"여정 보급품, 물약, 교역품까지 모두 정직한 값에 드리겠소."
+merchant.wayfaring.optRumors,3. [소문] 가도와 위험에 대해 묻는다
+merchant.wayfaring.optLeave,4. [떠나기] 작별 인사를 하고 안전한 여행을 빈다
+merchant.wayfaring.rumor1,요즘 시골 가도에서 산적들이 부쩍 대담해졌소. 검을 언제든 뽑을 수 있게 준비하시오.
+merchant.wayfaring.rumor2,언덕의 고대 폐허에는 용기 있는 자를 기다리는 손대지 않은 보물이 아직 남아 있다더군.
+merchant.wayfaring.rumor3,해안에서 폭풍이 순식간에 몰려온다오. 어두워지기 전에 여관이나 역참을 찾는 게 좋소.
+merchant.wayfaring.rumor4,대도시 사이의 교역이 활발하오. 질 좋은 강철과 연금술 약초는 꽤 좋은 값을 받는다오.
+merchant.wayfaring.noCoin,상인에게 그 물건을 모두 살 만큼의 금화가 부족하다.
+frontier.door.barredTag,빗장 걸림

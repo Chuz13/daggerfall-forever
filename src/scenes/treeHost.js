@@ -89,7 +89,7 @@ export const axeHandFrame = (swing) => (swing > 0 ? { state: 'StrikeDownRight', 
  * WW-C1: `region` - the pixel's, a forest province's richness on confirmed ground (net/nodeLaw.js nodeSlots). AUDIT TESA II
  * J5: `jungle` - a jungle zone's pixel past the Bay (gatherHost.js withJungleWord), the jungle's trees on confirmed ground.
  * @param {{ px: number, py: number, day: number, climate: number, region?: number|null, confirmed?: boolean, jungle?: boolean,
- *   forest?: { trees: Array<{ id: number, group: string, i: number, x: number, y: number, z: number, wood?: number }> }|null,
+ *   forest?: { trees: Array<{ id: number, group: string, i: number, x: number, y: number, z: number, wood?: number }>, suppressedByOwner?: Map<string, Set<string>> }|null,
  *   rocks?: number[][] }} p
  */
 export function standTrees({ px, py, day, climate, region = null, confirmed = false, jungle = false, forest = null, rocks = [] }) {
@@ -99,7 +99,7 @@ export function standTrees({ px, py, day, climate, region = null, confirmed = fa
   const woods = all.filter((f) => (f.wood ?? 0) >= FOREST.woods);   // FOREST1 (F3)
   // NODE-CLEAR (AUDIT 2026-10-01 part four): never a tree inside a rock piece, where no look reaches it - asked once a
   // flat, not once a flat a tree (JUNGLE-WOODS: the jungle's 48 trees a day over its ~5,400 tree flats)
-  const flats = (woods.length ? woods : all).filter((f) => !insideRocks(rocks, f.x, f.z));
+  const flats = (woods.length ? woods : all).filter((f) => !insideRocks(rocks, f.x, f.z) && !isTreeSuppressed(forest, f));
   const claimed = new Set();
   for (const t of trees({ x: px, y: py, day, climate, region, confirmed, jungle })) {   // AUDIT TESA II J5: the jungle's past the Bay, on its confirmed word
     const lx = t.u * TERRAIN_SIZE, lz = t.v * TERRAIN_SIZE;
@@ -148,6 +148,73 @@ export function sinkFelled(forest, sunk, renderer) {
     g.sunkN = n;
     FOREST_STAMP.n++;   // LPT1: a tree felled or stood again - the near 3D trees are gathered anew
   }
+}
+
+/**
+ * Checks whether a forest tree flat is currently suppressed by any non-Logging owner (e.g., an active Mini-Dungeon).
+ * @param {{ suppressedByOwner?: Map<string, Set<string>> }|null|undefined} forest
+ * @param {{ group?: string, i?: number }|null|undefined} flat
+ * @returns {boolean}
+ */
+export function isTreeSuppressed(forest, flat) {
+  const map = forest?.suppressedByOwner;
+  if (!map?.size || !flat?.group || flat.i == null) return false;
+  const key = `${flat.group}#${flat.i}`;
+  for (const set of map.values()) {
+    if (set.has(key)) return true;
+  }
+  return false;
+}
+
+/**
+ * Unions Logging's `loggingSunk` set with every owner set in `suppressedByOwner` and sinks/restores flats in one pass.
+ * @param {{ groups?: Map<string, any>, loggingSunk?: Set<string>, suppressedByOwner?: Map<string, Set<string>> }|null|undefined} forest
+ * @param {{ moveBillboardBatch: (b: any, c: number[][]) => boolean }|null|undefined} renderer
+ */
+export function syncForestSuppression(forest, renderer) {
+  if (!forest?.groups || !renderer) return;
+  const groups = forest.groups;
+  const map = forest.suppressedByOwner;
+  const logging = forest.loggingSunk;
+  if (!map?.size) {
+    sinkFelled({ groups }, logging ?? new Set(), renderer);
+    return;
+  }
+  const union = new Set(logging ?? []);
+  for (const set of map.values()) {
+    for (const key of set) union.add(key);
+  }
+  sinkFelled({ groups }, union, renderer);
+}
+
+/**
+ * Registers or replaces an owner's suppressed forest flat keys (`${group}#${i}`) and re-syncs the forest batches.
+ * @param {{ groups?: Map<string, any>, loggingSunk?: Set<string>, suppressedByOwner?: Map<string, Set<string>> }|null|undefined} forest
+ * @param {string} owner
+ * @param {Set<string>|string[]|null|undefined} keys
+ * @param {{ moveBillboardBatch: (b: any, c: number[][]) => boolean }|null|undefined} renderer
+ */
+export function setForestSuppression(forest, owner, keys, renderer) {
+  if (!forest?.groups || !owner) return;
+  const set = keys instanceof Set ? keys : (keys ? new Set(keys) : null);
+  if (!set || set.size === 0) {
+    if (forest.suppressedByOwner?.delete(owner)) syncForestSuppression(forest, renderer);
+    return;
+  }
+  if (!forest.suppressedByOwner) forest.suppressedByOwner = new Map();
+  forest.suppressedByOwner.set(owner, set);
+  syncForestSuppression(forest, renderer);
+}
+
+/**
+ * Clears an owner's suppressed forest flat keys and restores flats no longer suppressed by Logging or any other owner.
+ * @param {{ groups?: Map<string, any>, loggingSunk?: Set<string>, suppressedByOwner?: Map<string, Set<string>> }|null|undefined} forest
+ * @param {string} owner
+ * @param {{ moveBillboardBatch: (b: any, c: number[][]) => boolean }|null|undefined} renderer
+ */
+export function clearForestSuppression(forest, owner, renderer) {
+  if (!forest?.suppressedByOwner?.delete(owner)) return;
+  syncForestSuppression(forest, renderer);
 }
 
 /** A tree's plan: what E does at it, or what it needs (a rank short: the rank, `needsRank` - VEIN-NEED). CAP-OFF: no day's
@@ -210,7 +277,8 @@ export function treeKind({ book, renderer = null, flatBatchAabb = null, getTextu
       // GATHER-SPEED: or being counted - AUDIT GATHER-FEEL F1: never a tree whose felling chop is still in the air (the
       // gathering host's `landing`): it falls as that chop lands, whatever stands its pixel again meanwhile
       const sunk = new Set(nodes.filter((n) => goneIn(book, n.key, 'logs') && !landing(n.key)).map((n) => `${n.flat.group}#${n.flat.i}`));
-      sinkFelled(f, sunk, renderer);
+      f.loggingSunk = sunk;
+      syncForestSuppression(f, renderer);
     },
     gone: (n) => goneIn(book, n.key, 'logs'),
     goneSound: 'fall',   // GATHER-FEEL: the tree heard coming down, its ground struck as the picture lies flat (FALL_S)

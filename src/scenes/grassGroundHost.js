@@ -11,24 +11,27 @@ import { createGrassPlacer } from '../render/grassPlaceClient.js';
  * The grass's ground for the world: each frame's near ring, the ground law over it and the field's placer.
  * @param {GrassGroundWorld} world
  */
-export function createGrassGroundHost({ built, translationOf, size, winter, sea, tables, snowCover, jungleFloor, clearing, makeWorker, search }) {
+export function createGrassGroundHost({ built, translationOf, size, winter, sea, tables, snowCover, jungleFloor, clearing, extraClearings = null, makeWorker, search }) {
   /** @type {?any[]} */
   let nearMemo = null;
   /** @type {?Array<{ p: any, t: number[], grass?: Set<number> }>} */
   let piecesMemo = null;
   /** @type {?{ x: number, z: number, r: number } | undefined} */
   let clearingMemo;
+  /** @type {?Array<{ x: number, z: number, r: number }> | undefined} */
+  let extraClearingsMemo;
   /** @type {?ReturnType<typeof grassGroundReads>} */
   let readsMemo = null;
   const nearPieces = () => (nearMemo ??= [...built.values()].filter((p) => p._stride === 1 && p.tilemapBytes && (snowCover.on || p.season !== winter)));
   const framePieces = () => (piecesMemo ??= nearPieces().map((p) => ({ p, t: translationOf(p), grass: tables.grassRecords.get(p.groundArchive) })));
   const frameClearing = () => (clearingMemo === undefined ? (clearingMemo = clearing() ?? null) : clearingMemo);
-  const frameReads = () => (readsMemo ??= grassGroundReads({ pieces: framePieces(), size, tables, sea, clearing: frameClearing(), jungleFloor, snowCover }));
+  const frameExtraClearings = () => (extraClearingsMemo === undefined ? (extraClearingsMemo = (extraClearings ? extraClearings() : null) ?? null) : extraClearingsMemo);
+  const frameReads = () => (readsMemo ??= grassGroundReads({ pieces: framePieces(), size, tables, sea, clearing: frameClearing(), extraClearings: frameExtraClearings(), jungleFloor, snowCover }));
   const placer = createGrassPlacer({
     inputOf: (place) => {
       const pieces = framePieces();
       const ref = pieces[0] ?? null;
-      return { place, pieces: cellPieces(pieces, ref, size, place), ref, size, sea, clearing: frameClearing(), tables };
+      return { place, pieces: cellPieces(pieces, ref, size, place), ref, size, sea, clearing: frameClearing(), extraClearings: frameExtraClearings(), tables };
     },
     refuses: grassPageRefusal({ jungleFloor, snowCover }),
     makeWorker,
@@ -40,6 +43,7 @@ export function createGrassGroundHost({ built, translationOf, size, winter, sea,
       nearMemo = null;
       piecesMemo = null;
       clearingMemo = undefined;
+      extraClearingsMemo = undefined;
       readsMemo = null;
     },
     nearPieces,
@@ -59,5 +63,6 @@ export function createGrassGroundHost({ built, translationOf, size, winter, sea,
  * @typedef {{ built: { values: () => Iterable<any> }, translationOf: (p: any) => number[], size: number, winter: any,
  *   sea: number, tables: import('../render/grassGround.js').GrassTables, makeWorker?: () => any, search?: string,
  *   snowCover: { on: boolean, buries: (p: any, lx: number, lz: number, y: number) => boolean },
- *   jungleFloor: ?{ claims: (x: number, z: number) => boolean }, clearing: () => ?{ x: number, z: number, r: number } }} GrassGroundWorld
+ *   jungleFloor: ?{ claims: (x: number, z: number) => boolean }, clearing: () => ?{ x: number, z: number, r: number },
+ *   extraClearings?: ?(() => ?Array<{ x: number, z: number, r: number }>) }} GrassGroundWorld
  */

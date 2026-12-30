@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,{count} oggetto/i dai forzieri di casa sono s
 housing.offline.chestsRescuedPack,{count} oggetto/i dai forzieri di casa sono stati spostati al sicuro nel tuo zaino.
 starfall.offline.pausedWarning,Le stelle cadute tacciono — la missione di Morwen resta in pausa finché «Pioggia di stelle (Offline)» è disattivata.
 combat.stamina.overEncumberedSprint,Troppo carico per correre.
+features.miniDungeonsEntrances.title,Rovine d’ingresso e mini-dungeon
+features.miniDungeonsEntrances.note,"Aggiunge 12 corpi di guardia, tumuli, tombe e cripte regionali alle terre selvagge."
+features.miniDungeonTravelStop.title,Interruzioni di viaggio
+features.miniDungeonTravelStop.note,Controlla quali mini-luoghi mettono in pausa il viaggio accelerato.
+features.miniDungeonTravelStop.all,Tutti i luoghi
+features.miniDungeonTravelStop.delves,Solo ipogei
+features.miniDungeonTravelStop.toast,Solo avviso
+features.miniDungeonTravelStop.off,No
+miniLoc.ruined_gatehouse.name,Corpo di guardia in rovina
+miniLoc.yokudan_sun_citadel.name,Cittadella sbiancata dal sole
+miniLoc.imperial_border_bastion.name,Rovina del bastione di confine
+miniLoc.marble_arch_sanctum.name,Santuario dell’arco di marmo
+miniLoc.canopy_temple_ruin.name,Rovina del tempio invaso
+miniLoc.moorland_mausoleum.name,Mausoleo della brughiera
+miniLoc.nordic_barrow_mouth.name,Bocca del tumulo nordico
+miniLoc.frost_crag_undercroft.name,Sotterraneo della rupe gelida
+miniLoc.velothi_ancestral_tomb.name,Tomba ancestrale
+miniLoc.basalt_ash_sanctum.name,Santuario di cenere basaltica
+miniLoc.red_mesa_vault.name,Cripta della mesa rossa
+miniLoc.sunken_mire_crypt.name,Cripta della palude sommersa
+miniDungeons.spotted.gatehouse,Un corpo di guardia corroso si staglia a circa {distance} m a {direction}.
+miniDungeons.spotted.barrow,Una bocca oscura di tumulo si apre a circa {distance} m a {direction}.
+miniDungeons.spotted.mausoleum,Silenziose volte di pietra si innalzano a circa {distance} m a {direction}.
+miniDungeons.spotted.citadel,Bastioni arsi dal sole coronano la cresta a circa {distance} m a {direction}.
+miniDungeons.spotted.sanctum,Antiche pietre scolpite si ergono a circa {distance} m a {direction}.
+miniDungeons.spotted.cavern,Un anfratto ombroso spacca il pendio a circa {distance} m a {direction}.
+features.dffWodExpanded.title,Torri di guardia e punti di riferimento
+features.dffWodExpanded.note,"Aggiunge torri di guardia, santuari, monoliti, rovine e accampamenti deterministici in tutte le 71 regioni offline. Funziona anche senza World of Daggerfall."
+features.dffWodExpanded.off,No
+features.dffWodExpanded.sparse,Raro
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Fitto
+living.adventurer.intimidated,"{name} ti osserva con cautela, abbassa l'arma e fa un passo indietro."
+living.roadAdv.hireTagDuelRespect,Rispetto del duellante: 20% di sconto!
+living.roadAdv.optionRecruitDuelRespect,Ingaggia per viaggiare e combattere al tuo fianco ({gold}o/giorno - rispetto del duellante -20%).
+features.dffRoadsidePosts.title,Avamposti stradali e stazioni di posta
+features.dffRoadsidePosts.note,"Colloca torri di guardia, avamposti in legno e stazioni di posta lungo le vie di terra. Guardie e viandanti non interrompono il viaggio, a meno che tu non commetta un crimine o sia ricercato nei paraggi."
+features.dffRoadsidePosts.off,No
+features.dffRoadsidePosts.empty,Rovine deserte
+features.dffRoadsidePosts.populated,Popolati
+frontier.door.barred,Il pesante chiavistello resiste saldo dall'interno.
+frontier.watch.wanted,Alt! Sei ricercato in questa provincia!
+frontier.role.watchman,Sentinella di strada
+frontier.role.traveler,Viandante della posta
+frontier.role.ranger,Esploratore di frontiera
+frontier.role.pilgrim,Pellegrino del santuario
+frontier.bark.watchman,"Resta sulla strada, viandante. I briganti si aggirano nelle terre selvagge oltre le pietre miliari."
+frontier.bark.ranger,Procedi con passo lieve fuori dal sentiero. Le antiche rovine dormono di rado dopo il tramonto.
+frontier.bark.pilgrim,Possano i Divini vegliare sui tuoi passi lungo queste strade lontane.
+frontier.door.cleared,Ripulito
+frontier.strongbox.empty,Vuoto
+frontier.strongbox.alreadyLooted,La cassetta ferrata è vuota.
+frontier.traveler.header,=== VIANDANTE DELLA POSTA ===
+frontier.traveler.greet,"Salute, viandante! Riposi vicino al fuoco prima della prossima lega? Ho provviste in eccesso da scambiare."
+frontier.traveler.rumor1,Vecchie rocche e torri di maghi oltre le pietre miliari hanno attirato briganti e ben di peggio. Tieni d’occhio gli spalti.
+frontier.traveler.rumor2,Di questi tempi le carovane non lasciano le vie lastricate; le terre selvagge appartengono a belve e fuorilegge.
+frontier.traveler.rumor3,Cerca cassette rinforzate in ferro presso i muri in rovina: i predoni sorvegliano di rado il loro bottino a dovere.
+frontier.traveler.rumor4,Un focolare caldo a una stazione di posta batte accamparsi sotto la pioggia quando il crepuscolo ti sorprende per via.
+merchant.wayfaring.name,Mercante errante
+merchant.wayfaring.header,=== MERCANTE ERRANTE ===
+merchant.wayfaring.unavailable,L’interfaccia di scambio del mercante non è disponibile.
+merchant.wayfaring.greet1,"Ben incontrato sulla strada, viandante! Vuoi dare un’occhiata alla mia merce?"
+merchant.wayfaring.greet2,"Provviste da viaggio, pozioni e merci di scambio: tutto a prezzi onesti."
+merchant.wayfaring.optRumors,3. [Voci] Chiedi notizie di strade e pericoli
+merchant.wayfaring.optLeave,"4. [Congedati] Addio, buon viaggio"
+merchant.wayfaring.rumor1,I banditi si sono fatti più audaci sulle strade di campagna ultimamente. Tieni la lama pronta.
+merchant.wayfaring.rumor2,Sento dire che antiche rovine sulle colline custodiscano ancora tesori intatti per chi osa cercarli.
+merchant.wayfaring.rumor3,Le tempeste arrivano rapide dalla costa. Meglio trovare una locanda o una posta prima del buio.
+merchant.wayfaring.rumor4,Il commercio ferve tra le grandi città: buon acciaio ed erbe alchemiche fruttano buone monete.
+merchant.wayfaring.noCoin,Il mercante non ha abbastanza monete per tutta questa merce.
+frontier.door.barredTag,Sbarrata

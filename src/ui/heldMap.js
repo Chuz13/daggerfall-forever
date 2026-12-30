@@ -1193,6 +1193,7 @@ export class HeldMapWindow {
   _teardown() {
     if (this._tornDown) return;
     this._tornDown = true;
+    this._clearSpriteRetry();
     this.deps.holder?.release?.();   // MAP3: the arms let the sheet go, whichever lane stood
     // ENH-NOTICE3 / EVERY ALLOCATION HAS AN OWNER: both held panels
     // (the card's refusal, the I/H box's) arm no watchdog, so this is
@@ -4058,7 +4059,8 @@ export class HeldMapWindow {
     const sheet = el('canvas', 'hmsprite');
     stage.append(sheet, ink, hands);
     // the handler BEFORE the source, so a cached picture cannot land first
-    sprite.onload = () => { this._paintSheet(sprite, sheet); this._keyHands(sprite, hands); };
+    sprite.onload = () => { this._clearSpriteRetry(); this._paintSheet(sprite, sheet); this._keyHands(sprite, hands); };
+    sprite.onerror = () => { this._handleSpriteError(sprite, sheet); };
     sprite.src = playerPictureUrl(HELD_MAP_PICTURE) ?? HELD_MAP_URL;   // the player's own painting (the Replacements pane)
 
     const top = el('div', 'hmtop');
@@ -4457,6 +4459,54 @@ export class HeldMapWindow {
    *  brightness would punch holes through them. A failure here leaves
    *  the canvas blank rather than putting a slab over the world, which
    *  is the safer of the two. */
+  _clearSpriteRetry() {
+    if (this._spriteRetryTimer != null) {
+      clearTimeout(this._spriteRetryTimer);
+      this._spriteRetryTimer = null;
+    }
+  }
+
+  _paintFallbackParchment(sheet) {
+    try {
+      const w = SPRITE.w, h = SPRITE.h;
+      const ctx = sheet.getContext?.('2d');
+      if (!ctx) return;
+      sheet.width = w; sheet.height = h;
+      ctx.clearRect(0, 0, w, h);
+      const x = Math.floor(PAPER.x0 * w) - 10;
+      const y = Math.floor(PAPER.y0 * h) - 10;
+      const pw = Math.ceil((PAPER.x1 - PAPER.x0) * w) + 20;
+      const ph = Math.ceil((PAPER.y1 - PAPER.y0) * h) + 20;
+      ctx.fillStyle = '#eedebe';
+      ctx.fillRect(x, y, pw, ph);
+      ctx.strokeStyle = '#9c7e54';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(x + 2, y + 2, pw - 4, ph - 4);
+    } catch {
+      // headless stub canvas
+    }
+  }
+
+  _handleSpriteError(sprite, sheet) {
+    this._paintFallbackParchment(sheet);
+    const curSrc = String(sprite.src ?? '');
+    if (curSrc !== HELD_MAP_URL && !this._spriteFallbackTried) {
+      this._spriteFallbackTried = true;
+      sprite.src = HELD_MAP_URL;
+      return;
+    }
+    if (!this._spriteRetryDone) {
+      this._spriteRetryDone = true;
+      this._clearSpriteRetry();
+      this._spriteRetryTimer = setTimeout(() => {
+        this._spriteRetryTimer = null;
+        if (this._dead || this._tornDown || this.done) return;
+        const sep = HELD_MAP_URL.includes('?') ? '&' : '?';
+        sprite.src = `${HELD_MAP_URL}${sep}retry=1`;
+      }, 350);
+    }
+  }
+
   _paintSheet(sprite, sheet) {
     try {
       const w = sprite.naturalWidth || SPRITE.w, h = sprite.naturalHeight || SPRITE.h;

@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,{count} przedmiot(ów) z domowych skrzyń zos
 housing.offline.chestsRescuedPack,{count} przedmiot(ów) z domowych skrzyń zostało bezpiecznie przeniesionych do twojego plecaka.
 starfall.offline.pausedWarning,"Spadłe gwiazdy milkną — wątek Morwen jest wstrzymany, dopóki „Upadek gwiazd (Offline)” jest wyłączony."
 combat.stamina.overEncumberedSprint,"Zbyt duże obciążenie, by biec."
+features.miniDungeonsEntrances.title,Ruiny wejść i mini-lochy
+features.miniDungeonsEntrances.note,"Dodaje do dziczy 12 regionalnych bram, kurhanów, grobowców i krypt."
+features.miniDungeonTravelStop.title,Przerwy w podróży
+features.miniDungeonTravelStop.note,"Określa, które mini-lokacje zatrzymują przyspieszoną podróż."
+features.miniDungeonTravelStop.all,Wszystkie miejsca
+features.miniDungeonTravelStop.delves,Tylko podziemia
+features.miniDungeonTravelStop.toast,Tylko powiadomienie
+features.miniDungeonTravelStop.off,Wył.
+miniLoc.ruined_gatehouse.name,Zrujnowana brama
+miniLoc.yokudan_sun_citadel.name,Spalona słońcem cytadela
+miniLoc.imperial_border_bastion.name,Ruina bastionu granicznego
+miniLoc.marble_arch_sanctum.name,Sanktuarium marmurowego łuku
+miniLoc.canopy_temple_ruin.name,Zarośnięte ruiny świątyni
+miniLoc.moorland_mausoleum.name,Wrzosowiskowe mauzoleum
+miniLoc.nordic_barrow_mouth.name,Wejście do nordyckiego kurhanu
+miniLoc.frost_crag_undercroft.name,Mroźna podziemna komora
+miniLoc.velothi_ancestral_tomb.name,Grobowiec przodków
+miniLoc.basalt_ash_sanctum.name,Bazaltowe sanktuarium popiołu
+miniLoc.red_mesa_vault.name,Skarbiec czerwonej mesy
+miniLoc.sunken_mire_crypt.name,Zatopiona krypta bagienna
+miniDungeons.spotted.gatehouse,Zniszczona brama wznosi się około {distance} m na {direction}.
+miniDungeons.spotted.barrow,Ciemne wejście do kurhanu otwiera się około {distance} m na {direction}.
+miniDungeons.spotted.mausoleum,Milczące kamienne krypty wznoszą się około {distance} m na {direction}.
+miniDungeons.spotted.citadel,Spalone słońcem mury wieńczą grań około {distance} m na {direction}.
+miniDungeons.spotted.sanctum,Stare rzeźbione kamienie stoją około {distance} m na {direction}.
+miniDungeons.spotted.cavern,Cienista rozpadlina rozcina zbocze około {distance} m na {direction}.
+features.dffWodExpanded.title,Wieże strażnicze i punkty orientacyjne
+features.dffWodExpanded.note,"Dodaje deterministyczne wieże, kapliczki, monolity, ruiny i obozy we wszystkich 71 regionach offline. Działa niezależnie od World of Daggerfall."
+features.dffWodExpanded.off,Wył.
+features.dffWodExpanded.sparse,Rzadko
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Gęsto
+living.adventurer.intimidated,"{name} spogląda na ciebie ostrożnie, opuszcza broń i cofa się o krok."
+living.roadAdv.hireTagDuelRespect,Szacunek pojedynkowicza: 20% taniej!
+living.roadAdv.optionRecruitDuelRespect,Najmij do wspólnej podróży i walki ({gold} szt. zł./dzień - szacunek pojedynkowicza -20%).
+features.dffRoadsidePosts.title,Przydrożne posterunki i stacje
+features.dffRoadsidePosts.note,"Umieszcza wzdłuż szlaków lądowych wieże strażnicze, drewniane posterunki i stacje podróżne. Strażnicy i wędrowcy nie przerywają podróży, chyba że popełnisz przestępstwo lub jesteś poszukiwany w okolicy."
+features.dffRoadsidePosts.off,Wył.
+features.dffRoadsidePosts.empty,Puste ruiny
+features.dffRoadsidePosts.populated,Obsadzone
+frontier.door.barred,Ciężka zasuwa trzyma mocno od wewnątrz.
+frontier.watch.wanted,Stój! Jesteś poszukiwany w tej prowincji!
+frontier.role.watchman,Strażnik przydrożny
+frontier.role.traveler,Podróżnik ze stanicy
+frontier.role.ranger,Zwiadowca pogranicza
+frontier.role.pilgrim,Pielgrzym z kapliczki
+frontier.bark.watchman,"Trzymaj się traktu, podróżniku. Za kamieniami milowymi w dziczy grasują rozbójnicy."
+frontier.bark.ranger,Stąpaj ostrożnie poza szlakiem. Stare ruiny rzadko śpią po zmroku.
+frontier.bark.pilgrim,Niech Bóstwa czuwają nad twymi krokami na tych odległych traktach.
+frontier.door.cleared,Oczyszczono
+frontier.strongbox.empty,Puste
+frontier.strongbox.alreadyLooted,Okuta skrzynka jest pusta.
+frontier.traveler.header,=== PODRÓŻNIK ZE STANICY ===
+frontier.traveler.greet,"Witaj, podróżniku! Odpoczywasz przy ogniu przed kolejną milą? Mam zapasy na wymianę."
+frontier.traveler.rumor1,Stare warownie i wieże magów za kamieniami milowymi ściągnęły rozbójników i gorsze licho. Pilnuj blanków.
+frontier.traveler.rumor2,Karawany trzymają się dziś kamiennych traktów; głęboka dzicz należy do bestii i banitów.
+frontier.traveler.rumor3,Wypatruj okutych żelazem skrzynek przy zwalonych murach — łupieżcy rzadko dobrze pilnują swojego schowka.
+frontier.traveler.rumor4,"Ciepłe palenisko w stanicy bije na głowę nocleg w deszczu, gdy zmierzch zaskoczy cię w drodze."
+merchant.wayfaring.name,Wędrowny kupiec
+merchant.wayfaring.header,=== WĘDROWNY KUPIEC ===
+merchant.wayfaring.unavailable,Okno handlu kupca jest niedostępne.
+merchant.wayfaring.greet1,"Szczęśliwe spotkanie na trakcie, podróżniku! Zechcesz obejrzeć moje towary?"
+merchant.wayfaring.greet2,"Zapasy na drogę, mikstury i towary kupieckie — wszystko po uczciwej cenie."
+merchant.wayfaring.optRumors,3. [Plotki] Wypytaj o drogi i zagrożenia
+merchant.wayfaring.optLeave,"4. [Odejdź] Żegnaj, bezpiecznej podróży"
+merchant.wayfaring.rumor1,Bandyci stali się ostatnio śmielsi na wiejskich drogach. Miej ostrze w pogotowiu.
+merchant.wayfaring.rumor2,"Słyszałem, że pradawne ruiny na wzgórzach wciąż kryją nietknięte skarby dla odważnych poszukiwaczy."
+merchant.wayfaring.rumor3,Sztormy szybko nadciągają znad wybrzeża. Lepiej znaleźć gospodę lub stanicę przed zmrokiem.
+merchant.wayfaring.rumor4,Handel między wielkimi miastami kwitnie — dobra stal i zioła alchemiczne dają niezły zarobek.
+merchant.wayfaring.noCoin,Kupiec nie ma dość monet na wszystkie te towary.
+frontier.door.barredTag,Zaryglowane

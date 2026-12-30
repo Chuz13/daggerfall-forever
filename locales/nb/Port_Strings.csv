@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,{count} gjenstand(er) fra kistene hjemme ble 
 housing.offline.chestsRescuedPack,{count} gjenstand(er) fra kistene hjemme ble trygt flyttet til sekken din.
 starfall.offline.pausedWarning,De falne stjernene tier — Morwens oppdragsrekke settes på pause mens «Stjernefall (Frakoblet)» er av.
 combat.stamina.overEncumberedSprint,For tungt lastet til å løpe.
+features.miniDungeonsEntrances.title,Inngangsruiner og mini-huler
+features.miniDungeonsEntrances.note,"Legger til 12 provinspregede portbygg, gravhauger, graver og hvelv i villmarken."
+features.miniDungeonTravelStop.title,Reiseavbrudd
+features.miniDungeonTravelStop.note,Styrer hvilke mini-steder som pauser rask reise med en forespørsel.
+features.miniDungeonTravelStop.all,Alle steder
+features.miniDungeonTravelStop.delves,Kun undergrunn
+features.miniDungeonTravelStop.toast,Kun varsel
+features.miniDungeonTravelStop.off,Av
+miniLoc.ruined_gatehouse.name,Forfallent portbygg
+miniLoc.yokudan_sun_citadel.name,Solbleket citadell
+miniLoc.imperial_border_bastion.name,Grensebastionruin
+miniLoc.marble_arch_sanctum.name,Marmorbuens helligdom
+miniLoc.canopy_temple_ruin.name,Overgrodd tempelruin
+miniLoc.moorland_mausoleum.name,Mose-mausoleum
+miniLoc.nordic_barrow_mouth.name,Nordisk gravhaugmunning
+miniLoc.frost_crag_undercroft.name,Frostfjell-kjeller
+miniLoc.velothi_ancestral_tomb.name,Forfedregrav
+miniLoc.basalt_ash_sanctum.name,Basalt-askehelligdom
+miniLoc.red_mesa_vault.name,Rød-mesa hvelv
+miniLoc.sunken_mire_crypt.name,Sunken myrkrypt
+miniDungeons.spotted.gatehouse,Et værbitt portbygg reiser seg omtrent {distance} m mot {direction}.
+miniDungeons.spotted.barrow,En mørk gravhaug åpner seg omtrent {distance} m mot {direction}.
+miniDungeons.spotted.mausoleum,Stille steinhvelv reiser seg omtrent {distance} m mot {direction}.
+miniDungeons.spotted.citadel,Solherdede voller kroner ryggen omtrent {distance} m mot {direction}.
+miniDungeons.spotted.sanctum,Gammelt uthugget murverk står omtrent {distance} m mot {direction}.
+miniDungeons.spotted.cavern,En skyggefull kløft deler skråningen omtrent {distance} m mot {direction}.
+features.dffWodExpanded.title,Grensevakttårn og landemerker
+features.dffWodExpanded.note,"Legger til deterministiske vakttårn, helligdommer, monolitter, ruiner og leirer i alle 71 regioner frakoblet. Fungerer også uten World of Daggerfall."
+features.dffWodExpanded.off,Av
+features.dffWodExpanded.sparse,Spredt
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Tett
+living.adventurer.intimidated,"{name} ser varsomt på deg, senker våpenet og tar et skritt tilbake."
+living.roadAdv.hireTagDuelRespect,Duellantens respekt: 20 % rabatt!
+living.roadAdv.optionRecruitDuelRespect,Lei inn til å reise og kjempe ved din side ({gold}g/dag - duellantens respekt -20 %).
+features.dffRoadsidePosts.title,Veiposter og skysstasjoner
+features.dffRoadsidePosts.note,"Plasserer vakttårn, tømmerutposter og skysstasjoner langs landeveiene. Vakter og reisende avbryter ikke reisen med mindre du begår en forbrytelse eller er ettersøkt i nærheten."
+features.dffRoadsidePosts.off,Av
+features.dffRoadsidePosts.empty,Tomme ruiner
+features.dffRoadsidePosts.populated,Befolket
+frontier.door.barred,Den tunge slåen holder stand innenfra.
+frontier.watch.wanted,Holdt! Du er ettersøkt i denne provinsen!
+frontier.role.watchman,Veivokter
+frontier.role.traveler,Reisende ved skysstasjonen
+frontier.role.ranger,Grensespeider
+frontier.role.pilgrim,Helligdomspilegrim
+frontier.bark.watchman,"Hold deg til veien, reisende. Røvere lurer i villmarka bortenfor milesteinene."
+frontier.bark.ranger,Trå varsomt utenfor stien. Gamle ruiner sover sjelden etter skumringen.
+frontier.bark.pilgrim,Måtte Guddommene våke over dine skritt langs disse fjerne veiene.
+frontier.door.cleared,Ryddet
+frontier.strongbox.empty,Tom
+frontier.strongbox.alreadyLooted,Pengekisten er tom.
+frontier.traveler.header,=== REISENDE VED SKYSSTASJONEN ===
+frontier.traveler.greet,"Hil deg, reisende! Hviler du ved bålet før neste mil? Jeg har ekstra forsyninger å handle med."
+frontier.traveler.rumor1,Gamle borger og magikertårn bortenfor milesteinene har trukket til seg røvere og verre. Hold øye med brystvernet.
+frontier.traveler.rumor2,Karavaner holder seg til steinveiene nå om dagen; den dype villmarka tilhører udyr og fredløse.
+frontier.traveler.rumor3,Se etter jernbeslåtte pengekister nær sammenraste murer — plyndrere vokter sjelden gjemmestedet sitt godt.
+frontier.traveler.rumor4,En varm grue på en skysstasjon slår å slå leir i regnet når skumringen tar deg igjen på veien.
+merchant.wayfaring.name,Omreisende kjøpmann
+merchant.wayfaring.header,=== OMREISENDE KJØPMANN ===
+merchant.wayfaring.unavailable,Kjøpmannens handelsvindu er ikke tilgjengelig.
+merchant.wayfaring.greet1,"Vel møtt på veien, reisende! Lyst til å se på varene mine?"
+merchant.wayfaring.greet2,"Reiseforsyninger, eliksirer og handelsvarer — alt til rimelige priser."
+merchant.wayfaring.optRumors,3. [Rykter] Spør om veier og farer
+merchant.wayfaring.optLeave,"4. [Forlat] Farvel, god reise"
+merchant.wayfaring.rumor1,Banditter har blitt dristigere langs bygdeveiene i det siste. Hold klingen klar.
+merchant.wayfaring.rumor2,Jeg hører at eldgamle ruiner i åsene fortsatt rommer urørte skatter for den som tør å lete.
+merchant.wayfaring.rumor3,Stormer ruller raskt inn fra kysten. Best å finne et vertshus eller en skysstasjon før mørket faller på.
+merchant.wayfaring.rumor4,Handelen går livlig mellom de store byene — godt stål og alkymistiske urter gir god mynt.
+merchant.wayfaring.noCoin,Kjøpmannen har ikke nok mynter til alle disse varene.
+frontier.door.barredTag,Stengt med slå

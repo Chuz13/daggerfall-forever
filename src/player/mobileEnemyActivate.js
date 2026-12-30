@@ -124,6 +124,7 @@ export function activateMobileEnemy(
     openFate = null, // REVENANT-FATE: (foe) => the yielded revenant's choice (the host's loot-menu door)
     openLiving = null, // LW14: (foe) => a company's choices (the living world's door), whether one was opened
     openParley = null, // PARLEY: (foe, ctx) => active pacify or pacified parley dialogue
+    onFrontierAssault = null, // Frontier roadside post assault / failed pickpocket crime hook
   } = {},
 ) {
   if (!foe || foe.dead) return false;
@@ -195,7 +196,9 @@ export function activateMobileEnemy(
     if (name)
       hud?.(
         own
-          ? YOU_SEE_PROPER_TEXT.replace('%s', own.replace(/^The /, 'the '))
+          ? (foe._frontierMeta
+            ? youSeeEnemyText(own)
+            : YOU_SEE_PROPER_TEXT.replace('%s', own.replace(/^The /, 'the ')))
           : youSeeEnemyText(getLocalizedEnemyName(mobileType, name)),
       );
     return true;
@@ -234,6 +237,17 @@ export function activateMobileEnemy(
     // turned on him still PlayerAlly. The header once called the revert
     // the damage path's own: that path reaches it only THROUGH this call.
     if (foe.ai) resetAllyTeamOnPlayerAttack(foe.ai, foe.entity, foe.mobileType);
+    if (foe._frontierMeta) {
+      if (foe.entity) {
+        foe.entity.team = 'CityWatch';
+        foe.entity.mobileTeam = 'CityWatch';
+      }
+      if (!foe._frontierCrimeReported) {
+        foe._frontierCrimeReported = true;
+        onFrontierAssault?.(foe, playerFeet ?? null);
+      }
+      foe.allied = false;
+    }
   }
   return true;
 }

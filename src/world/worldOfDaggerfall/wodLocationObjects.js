@@ -45,8 +45,12 @@ export const WOD_BUSH_MODEL = 60610;
  *  which WOD-BUSH stood on their lowest corner: 70 raised more than 100 m, as shards up to 377 m tall. Mining's rock
  *  pieces are these sites' too. */
 export const WOD_ROCK_SITES = Object.freeze(['Rocks', 'Mountains']);
-/** WOD-BUSH, ROCK-SUNK: is this piece the camps' shrub (stood on the drawn ground), never a rock field's boulder? */
-export const isWodShrub = (modelId, siteName) => modelId === WOD_BUSH_MODEL && !WOD_ROCK_SITES.includes(siteName);
+/** WOD-BUSH, ROCK-SUNK: is this piece the camps' shrub (stood on the drawn ground), never a rock field's or cave camp's giant scaled boulder? */
+export const isWodShrub = (modelId, siteName, scale = null) => {
+  if (modelId !== WOD_BUSH_MODEL || WOD_ROCK_SITES.includes(siteName)) return false;
+  if (scale && Math.max(Math.abs(scale.x ?? 1), Math.abs(scale.y ?? 1), Math.abs(scale.z ?? 1)) > 2.2) return false;
+  return true;
+};
 
 /** ROCK-SEAT (2026-10-09, the owner of the "open textures" in the rock fields: dark sheets in the air, the trees seen
  *  through a boulder): a rock field's piece is SET INTO the ground - the mod stands every one tens to hundreds of metres

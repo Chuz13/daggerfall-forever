@@ -407,45 +407,49 @@ export class WodWorld {
   }
 
   placements(picks, averages) {
-    const out = { models: [], flats: [], lights: [], animals: [], spawners: [], stopped: false };
-    picks.forEach((pick, i) => {
-      if (out.stopped) return;
-      for (const { obj, pos } of placeObjects(pick, averages[i], validateValue)) {
-        const c = classifyObject(obj);
-        if (c.kind === 'model') {
-          if (c.modelId == null) {
-            out.stopped = true;
-            return;
-          }
-          out.models.push({
-            modelId: c.modelId,
-            matrix: objectMatrix(pos, obj.rot, obj.scale),
-            normalMatrix: objectNormalMatrix(obj.rot, obj.scale),
-            objectID: obj.objectID,
-            pick: i, // PROF2: the pick it came from
-          });
-          continue;
-        }
-        const flat = { archive: c.archive, record: c.record, base: pos, scale: obj.scale };
-        if (c.visible) out.flats.push(flat);
-        if (c.light) out.lights.push(flat);
-        if (c.animal) out.animals.push(flat);
-        for (const s of c.spawners) {
-          out.spawners.push({
-            ...s,
-            archive: c.archive,
-            record: c.record,
-            base: pos,
-            scaleY: obj.scale.y,
-            treasure: c.treasure,
-            locationID: pick.locationID,
-            objectID: obj.objectID,
-          });
-        }
-      }
-    });
-    return out;
+    return placeWodPicks(picks, averages);
   }
+}
+
+export function placeWodPicks(picks, averages) {
+  const out = { models: [], flats: [], lights: [], animals: [], spawners: [], stopped: false };
+  picks.forEach((pick, i) => {
+    if (out.stopped) return;
+    for (const { obj, pos } of placeObjects(pick, averages[i], validateValue)) {
+      const c = classifyObject(obj);
+      if (c.kind === 'model') {
+        if (c.modelId == null) {
+          out.stopped = true;
+          return;
+        }
+        out.models.push({
+          modelId: c.modelId,
+          matrix: objectMatrix(pos, obj.rot, obj.scale),
+          normalMatrix: objectNormalMatrix(obj.rot, obj.scale),
+          objectID: obj.objectID,
+          pick: i, // PROF2: the pick it came from
+        });
+        continue;
+      }
+      const flat = { archive: c.archive, record: c.record, base: pos, scale: obj.scale };
+      if (c.visible) out.flats.push(flat);
+      if (c.light) out.lights.push(flat);
+      if (c.animal) out.animals.push(flat);
+      for (const s of c.spawners) {
+        out.spawners.push({
+          ...s,
+          archive: c.archive,
+          record: c.record,
+          base: pos,
+          scaleY: obj.scale.y,
+          treasure: c.treasure,
+          locationID: pick.locationID,
+          objectID: obj.objectID,
+        });
+      }
+    }
+  });
+  return out;
 }
 
 /**
@@ -479,4 +483,19 @@ export function openWodWorld({ online = false, sources = browserWodSources, moun
   if (!_world || _world.online !== online || _world.mountains !== !!mountains)
     _world = new WodWorld(sources, { online, mountains }); // WOD-PEAKS: a flip of the Mountains switch is a new list's world
   return _world;
+}
+
+/** Standalone stub when stock WoD is OFF but Expanded Tamriel WoD is ON.
+ *  Loads zero vendor packs and returns no stock picks while keeping pixelBuild /
+ *  wodSpawners / tickWodSpawners / wodLit fully operational. */
+export function openExpandedWodStub() {
+  return {
+    isExpandedStub: true,
+    open: () => Promise.resolve(),
+    noteRegion: () => {},
+    settle: () => Promise.resolve(),
+    picksFor: () => [],
+    mountainPixels: () => null,
+    placements: (picks, averages) => placeWodPicks(picks, averages),
+  };
 }

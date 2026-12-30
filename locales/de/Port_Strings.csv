@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,{count} Gegenstand/Gegenstände aus Euren Hau
 housing.offline.chestsRescuedPack,{count} Gegenstand/Gegenstände aus Euren Haustruhen wurden sicher in Euren Rucksack gebracht.
 starfall.offline.pausedWarning,"Die gefallenen Sterne verstummen — Morwens Questreihe pausiert, solange „Sternenfall (Offline)“ ausgeschaltet ist."
 combat.stamina.overEncumberedSprint,"Zu schwer beladen, um zu sprinten."
+features.miniDungeonsEntrances.title,Eingangsruinen & Mini-Verliese
+features.miniDungeonsEntrances.note,"Fügt der Wildnis 12 provinztypische Torhäuser, Hügelgräber, Grüfte und Gewölbe hinzu."
+features.miniDungeonTravelStop.title,Reiseunterbrechungen
+features.miniDungeonTravelStop.note,"Steuert, welche Mini-Orte beschleunigtes Reisen mit einer Abfrage pausieren."
+features.miniDungeonTravelStop.all,Alle Orte
+features.miniDungeonTravelStop.delves,Nur Gewölbe
+features.miniDungeonTravelStop.toast,Nur Hinweis
+features.miniDungeonTravelStop.off,Aus
+miniLoc.ruined_gatehouse.name,Verfallenes Torhaus
+miniLoc.yokudan_sun_citadel.name,Sonnengebleichte Zitadelle
+miniLoc.imperial_border_bastion.name,Grenzbastionsruine
+miniLoc.marble_arch_sanctum.name,Marmorbogen-Sanktum
+miniLoc.canopy_temple_ruin.name,Überwucherte Tempelruine
+miniLoc.moorland_mausoleum.name,Moor-Mausoleum
+miniLoc.nordic_barrow_mouth.name,Nordischer Grabhügel
+miniLoc.frost_crag_undercroft.name,Frostfels-Unterkeller
+miniLoc.velothi_ancestral_tomb.name,Ahnengruft
+miniLoc.basalt_ash_sanctum.name,Basalt-Aschesanktum
+miniLoc.red_mesa_vault.name,Rotfels-Gewölbe
+miniLoc.sunken_mire_crypt.name,Versunkene Moorgruft
+miniDungeons.spotted.gatehouse,Ein verwittertes Torhaus ragt etwa {distance} m im {direction} empor.
+miniDungeons.spotted.barrow,Ein dunkler Grabhügel öffnet sich etwa {distance} m im {direction}.
+miniDungeons.spotted.mausoleum,Stille Steingewölbe erheben sich etwa {distance} m im {direction}.
+miniDungeons.spotted.citadel,Sonnenverbrannte Wälle krönen den Grat etwa {distance} m im {direction}.
+miniDungeons.spotted.sanctum,Altes behauenes Mauerwerk steht etwa {distance} m im {direction}.
+miniDungeons.spotted.cavern,Eine schattige Senke teilt den Hang etwa {distance} m im {direction}.
+features.dffWodExpanded.title,Grenz-Wachtürme & Landmarken
+features.dffWodExpanded.note,"Fügt deterministische Wachtürme, Schreine, Monolithen, Ruinen und Lager in allen 71 Regionen offline hinzu. Funktioniert auch ohne World of Daggerfall."
+features.dffWodExpanded.off,Aus
+features.dffWodExpanded.sparse,Spärlich
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Dicht
+living.adventurer.intimidated,"{name} mustert Euch misstrauisch, senkt die Waffe und tritt zurück."
+living.roadAdv.hireTagDuelRespect,Respekt des Duellanten: 20 % Rabatt!
+living.roadAdv.optionRecruitDuelRespect,"Anheuern, um an Eurer Seite zu reisen und zu kämpfen ({gold} G./Tag - Respekt des Duellanten -20 %)."
+features.dffRoadsidePosts.title,Straßenposten & Wegstationen
+features.dffRoadsidePosts.note,"Platziert Straßenwachtürme, Holzaußenposten und Wegstationen entlang von Überlandrouten. Wachen und Reisende unterbrechen die Reise nicht, solange du kein Verbrechen begehst oder in der Nähe gesucht wirst."
+features.dffRoadsidePosts.off,Aus
+features.dffRoadsidePosts.empty,Leere Ruinen
+features.dffRoadsidePosts.populated,Bewohnt
+frontier.door.barred,Der schwere Riegel hält von innen fest.
+frontier.watch.wanted,Halt! Du wirst in dieser Provinz gesucht!
+frontier.role.watchman,Straßenwächter
+frontier.role.traveler,Wegstationsreisender
+frontier.role.ranger,Grenzwaldläufer
+frontier.role.pilgrim,Schreinpilger
+frontier.bark.watchman,"Bleibt auf der Straße, Reisender. Jenseits der Meilensteine streifen Räuber durch die Wildnis."
+frontier.bark.ranger,Tretet abseits des Pfades behutsam auf. Alte Ruinen schlafen nach der Dämmerung selten.
+frontier.bark.pilgrim,Mögen die Göttlichen über Eure Schritte auf diesen fernen Straßen wachen.
+frontier.door.cleared,Gesäubert
+frontier.strongbox.empty,Leer
+frontier.strongbox.alreadyLooted,Die Geldkassette ist leer.
+frontier.traveler.header,=== WEGSTATIONSREISENDER ===
+frontier.traveler.greet,"Seid gegrüßt, Reisender! Ruht Ihr Euch vor der nächsten Meile am Feuer aus? Ich habe übrige Vorräte zum Handeln."
+frontier.traveler.rumor1,Alte Festen und Magiertürme jenseits der Meilensteine haben Räuber und Schlimmeres angelockt. Achtet auf die Zinnen.
+frontier.traveler.rumor2,Karawanen halten sich heutzutage an die Steinstraßen; die tiefe Wildnis gehört Bestien und Gesetzlosen.
+frontier.traveler.rumor3,Haltet nahe verfallener Mauern Ausschau nach eisenbeschlagenen Kassetten — Plünderer bewachen ihr Versteck selten gut.
+frontier.traveler.rumor4,"Ein warmes Herdfeuer an einer Wegstation schlägt jedes Lager im Regen, wenn Euch die Dämmerung unterwegs überrascht."
+merchant.wayfaring.name,Fahrender Händler
+merchant.wayfaring.header,=== FAHRENDER HÄNDLER ===
+merchant.wayfaring.unavailable,Das Handelsfenster des Händlers ist nicht verfügbar.
+merchant.wayfaring.greet1,"Wohl begegnet auf der Straße, Reisender! Möchtet Ihr meine Waren ansehen?"
+merchant.wayfaring.greet2,"Reisevorräte, Tränke und Handelsgüter — alles zu fairen Preisen."
+merchant.wayfaring.optRumors,3. [Gerüchte] Nach Straßen und Gefahren fragen
+merchant.wayfaring.optLeave,"4. [Gehen] Lebt wohl, sichere Reise"
+merchant.wayfaring.rumor1,Banditen sind in letzter Zeit auf den Landstraßen dreister geworden. Haltet Eure Klinge locker.
+merchant.wayfaring.rumor2,"Man erzählt, dass uralte Ruinen in den Hügeln noch unberührte Schätze für Mutige bergen."
+merchant.wayfaring.rumor3,Stürme ziehen rasch von der Küste herauf. Sucht am besten vor Einbruch der Dunkelheit ein Gasthaus oder eine Wegstation auf.
+merchant.wayfaring.rumor4,Zwischen den großen Städten blüht der Handel — feiner Stahl und alchemistische Kräuter bringen gute Münze.
+merchant.wayfaring.noCoin,Der Händler hat nicht genug Münzen für all diese Waren.
+frontier.door.barredTag,Verriegelt

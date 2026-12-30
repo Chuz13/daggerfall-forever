@@ -155,6 +155,7 @@ export function createWorldQuickSave(host) {
           groundFrameY: (nx, nz, y) => groundFrameNative(nx, nz, y - state.compensation[1]),
           pixel,
         }) ?? null),
+        frontier: host.frontierHost?.snapshotActive?.() ?? null,
       },
     });
     const into = sink ?? realmSaveSink();   // REALM P1.3: a realm character's save is the service's checkpoint, never a local slot

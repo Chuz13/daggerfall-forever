@@ -65,7 +65,7 @@ const NO_SNOW = Object.freeze({ on: false, buries: () => false });
  * without them and the page refuses what they cover when the cell lands (grassPlaceJob.js keepGrassBlades).
  * @param {GrassFrame} frame
  */
-export function grassGroundReads({ pieces, ref = pieces[0], size, tables, sea, clearing, jungleFloor = null, snowCover = NO_SNOW }) {
+export function grassGroundReads({ pieces, ref = pieces[0], size, tables, sea, clearing, extraClearings = null, jungleFloor = null, snowCover = NO_SNOW }) {
   const { grassRecords, floorRecords = new Map(), groundPuddles, groundMeanColour } = tables;
   const pieceAt = pieceIndex(pieces, size, ref);
   /** The slope's answer, one array for every blade: the placer copies it before it asks again. */
@@ -95,6 +95,12 @@ export function grassGroundReads({ pieces, ref = pieces[0], size, tables, sea, c
     if (p.paths?.[ti]) return null;
     if (p.wodSite && tx >= p.wodSite.xMin && tx < p.wodSite.xMax && tz >= p.wodSite.yMin && tz < p.wodSite.yMax) return null;
     if (clearing && (x - clearing.x) * (x - clearing.x) + (z - clearing.z) * (z - clearing.z) <= clearing.r * clearing.r) return null;
+    if (extraClearings && extraClearings.length) {
+      for (let ci = 0; ci < extraClearings.length; ci++) {
+        const ec = extraClearings[ci];
+        if ((x - ec.x) * (x - ec.x) + (z - ec.z) * (z - ec.z) <= ec.r * ec.r) return null;
+      }
+    }
     // A shore record is mostly grass by texel, so a tile with any water corner is refused, but for a puddle record,
     // which is wet only where its own art is water.
     if (waterCorners(byte, WATER_DRAW_MASK_TABLE)) {
@@ -155,6 +161,7 @@ export function grassPageRefusal({ jungleFloor = null, snowCover = NO_SNOW }) {
  * piece, TERRAIN_SIZE, the tables, the sea plane (no blade at or under it), the clearing, the jungle floor and the snow.
  * @typedef {{ pieces: Array<{ p: any, t: number[], grass?: Set<number> }>, size: number, tables: GrassTables,
  *   ref?: { p: { px: number, py: number }, t: number[] }, sea: number, clearing: ?{ x: number, z: number, r: number },
+ *   extraClearings?: ?Array<{ x: number, z: number, r: number }>,
  *   jungleFloor?: ?{ claims: (x: number, z: number) => boolean },
  *   snowCover?: { on: boolean, buries: (p: any, lx: number, lz: number, y: number) => boolean } }} GrassFrame
  */

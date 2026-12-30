@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,{count} objet(s) de vos coffres de maison ont
 housing.offline.chestsRescuedPack,{count} objet(s) de vos coffres de maison ont été transférés en sécurité dans votre sac.
 starfall.offline.pausedWarning,Les étoiles filantes se taisent — la quête de Morwen est en pause tant que « Chute d’étoile (Hors ligne) » est désactivé.
 combat.stamina.overEncumberedSprint,Trop lourdement chargé pour sprinter.
+features.miniDungeonsEntrances.title,Ruines d’entrée et mini-donjons
+features.miniDungeonsEntrances.note,"Ajoute 12 corps de garde, tumulus, tombeaux et caveaux régionaux dans la nature."
+features.miniDungeonTravelStop.title,Interruptions de voyage
+features.miniDungeonTravelStop.note,Définit quels mini-lieux mettent en pause le voyage accéléré.
+features.miniDungeonTravelStop.all,Tous les lieux
+features.miniDungeonTravelStop.delves,Cavernes seules
+features.miniDungeonTravelStop.toast,Notification seule
+features.miniDungeonTravelStop.off,Désactivé
+miniLoc.ruined_gatehouse.name,Corps de garde en ruine
+miniLoc.yokudan_sun_citadel.name,Citadelle blanchie par le soleil
+miniLoc.imperial_border_bastion.name,Ruine du bastion frontalier
+miniLoc.marble_arch_sanctum.name,Sanctuaire de l’arche de marbre
+miniLoc.canopy_temple_ruin.name,Ruine de temple envahie
+miniLoc.moorland_mausoleum.name,Mausolée des landes
+miniLoc.nordic_barrow_mouth.name,Entrée du tumulus nordique
+miniLoc.frost_crag_undercroft.name,Sous-sol du pic gelé
+miniLoc.velothi_ancestral_tomb.name,Tombeau ancestral
+miniLoc.basalt_ash_sanctum.name,Sanctuaire de cendre basaltique
+miniLoc.red_mesa_vault.name,Caveau de la mesa rouge
+miniLoc.sunken_mire_crypt.name,Crypte du marais englouti
+miniDungeons.spotted.gatehouse,Un corps de garde usé se dresse à environ {distance} m au {direction}.
+miniDungeons.spotted.barrow,L’entrée sombre d’un tumulus s’ouvre à environ {distance} m au {direction}.
+miniDungeons.spotted.mausoleum,Des caveaux de pierre silencieux s’élèvent à environ {distance} m au {direction}.
+miniDungeons.spotted.citadel,Des remparts brûlés par le soleil couronnent la crête à environ {distance} m au {direction}.
+miniDungeons.spotted.sanctum,D’anciennes pierres sculptées se dressent à environ {distance} m au {direction}.
+miniDungeons.spotted.cavern,Un creux ombragé fend le versant à environ {distance} m au {direction}.
+features.dffWodExpanded.title,Tours de guet et repères frontaliers
+features.dffWodExpanded.note,"Ajoute des tours de guet, sanctuaires, monolithes, ruines et camps déterministes dans les 71 régions hors ligne. Fonctionne seul sans World of Daggerfall."
+features.dffWodExpanded.off,Désactivé
+features.dffWodExpanded.sparse,Épars
+features.dffWodExpanded.standard,Standard
+features.dffWodExpanded.dense,Dense
+living.adventurer.intimidated,"{name} vous jauge avec méfiance, abaisse son arme et recule d'un pas."
+living.roadAdv.hireTagDuelRespect,Respect du duelliste : -20 % !
+living.roadAdv.optionRecruitDuelRespect,Engager pour voyager et combattre à vos côtés ({gold} po/jour - respect du duelliste -20 %).
+features.dffRoadsidePosts.title,Postes routiers et relais
+features.dffRoadsidePosts.note,"Place des tours de guet, avant-postes en bois et relais le long des routes terrestres. Les gardes et voyageurs n'interrompent pas le voyage, sauf si vous commettez un crime ou êtes recherché à proximité."
+features.dffRoadsidePosts.off,Désactivé
+features.dffRoadsidePosts.empty,Ruines désertes
+features.dffRoadsidePosts.populated,Peuplés
+frontier.door.barred,Le lourd verrou tient bon de l'intérieur.
+frontier.watch.wanted,Halte ! Vous êtes recherché dans cette province !
+frontier.role.watchman,Veilleur des routes
+frontier.role.traveler,Voyageur du relais
+frontier.role.ranger,Rôdeur des marches
+frontier.role.pilgrim,Pèlerin du sanctuaire
+frontier.bark.watchman,"Restez sur la route, voyageur. Les brigands rôdent dans les terres sauvages au-delà des bornes."
+frontier.bark.ranger,Avancez d’un pas léger hors des sentiers. Les vieilles ruines dorment rarement après le crépuscule.
+frontier.bark.pilgrim,Que les Divins veillent sur vos pas le long de ces routes lointaines.
+frontier.door.cleared,Sécurisé
+frontier.strongbox.empty,Vide
+frontier.strongbox.alreadyLooted,Le coffret ferré est vide.
+frontier.traveler.header,=== VOYAGEUR DU RELAIS ===
+frontier.traveler.greet,"Salut, voyageur ! Un peu de repos près du feu avant la prochaine lieue ? J’ai quelques vivres en trop à troquer."
+frontier.traveler.rumor1,Les vieux donjons et tours de mages au-delà des bornes ont attiré des brigands et pire encore. Surveillez les parapets.
+frontier.traveler.rumor2,Les caravanes s’en tiennent aux routes pavées ces temps-ci ; les étendues profondes appartiennent aux bêtes et aux hors-la-loi.
+frontier.traveler.rumor3,Cherchez des coffrets cerclés de fer près des murs en ruine — les pillards gardent rarement bien leur magot.
+frontier.traveler.rumor4,Un âtre chaud dans un relais vaut bien mieux que de camper sous la pluie lorsque le crépuscule vous surprend sur la route.
+merchant.wayfaring.name,Marchand itinérant
+merchant.wayfaring.header,=== MARCHAND ITINÉRANT ===
+merchant.wayfaring.unavailable,L’interface d’échange du marchand n’est pas disponible.
+merchant.wayfaring.greet1,"Heureuse rencontre sur la route, voyageur ! Souhaitez-vous parcourir mes marchandises ?"
+merchant.wayfaring.greet2,"Provisions de route, potions et denrées marchandes — le tout à prix honnête."
+merchant.wayfaring.optRumors,3. [Rumeurs] S’enquérir des routes et des périls
+merchant.wayfaring.optLeave,"4. [Partir] Adieu, bonne route"
+merchant.wayfaring.rumor1,Les bandits se montrent plus hardis sur les chemins de campagne dernièrement. Gardez votre lame prête.
+merchant.wayfaring.rumor2,On raconte que d’anciennes ruines dans les collines recèlent encore des trésors intacts pour les plus braves.
+merchant.wayfaring.rumor3,Les tempêtes déferlent vite depuis la côte. Mieux vaut trouver une auberge ou un relais avant la nuit.
+merchant.wayfaring.rumor4,Le négoce est vif entre les grandes cités — le bel acier et les herbes d’alchimie se vendent à bon prix.
+merchant.wayfaring.noCoin,Le marchand n’a pas assez de pièces pour toute cette marchandise.
+frontier.door.barredTag,Verrouillée

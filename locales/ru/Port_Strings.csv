@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,Из домашних сундуков в п�
 housing.offline.chestsRescuedPack,Из домашних сундуков в рюкзак безопасно перенесено предметов: {count}.
 starfall.offline.pausedWarning,"Падшие звёзды умолкают — сюжетная линия Морвен приостанавливается, пока «Звездопад (офлайн)» выключен."
 combat.stamina.overEncumberedSprint,Слишком тяжелая ноша для бега.
+features.miniDungeonsEntrances.title,Руины входов и мини-подземелья
+features.miniDungeonsEntrances.note,"Добавляет 12 тематических застав, курганов, гробниц и сводов в диких землях Тамриэля."
+features.miniDungeonTravelStop.title,Остановки в пути
+features.miniDungeonTravelStop.note,"Определяет, какие мини-локации ставят ускоренное путешествие на паузу."
+features.miniDungeonTravelStop.all,Все места
+features.miniDungeonTravelStop.delves,Только подземелья
+features.miniDungeonTravelStop.toast,Только уведомление
+features.miniDungeonTravelStop.off,Выкл.
+miniLoc.ruined_gatehouse.name,Разрушенная застава
+miniLoc.yokudan_sun_citadel.name,Выжженная солнцем цитадель
+miniLoc.imperial_border_bastion.name,Руины пограничного бастиона
+miniLoc.marble_arch_sanctum.name,Святилище мраморной арки
+miniLoc.canopy_temple_ruin.name,Заросшие руины храма
+miniLoc.moorland_mausoleum.name,Болотный мавзолей
+miniLoc.nordic_barrow_mouth.name,Вход в нордский курган
+miniLoc.frost_crag_undercroft.name,Морозный подклет
+miniLoc.velothi_ancestral_tomb.name,Родовая гробница
+miniLoc.basalt_ash_sanctum.name,Базальтовое пепельное святилище
+miniLoc.red_mesa_vault.name,Свод красной месы
+miniLoc.sunken_mire_crypt.name,Затопленный склеп
+miniDungeons.spotted.gatehouse,Обветшалая застава возвышается примерно в {distance} м на {direction}.
+miniDungeons.spotted.barrow,Тёмный вход в курган открывается примерно в {distance} м на {direction}.
+miniDungeons.spotted.mausoleum,Безмолвные каменные своды видны примерно в {distance} м на {direction}.
+miniDungeons.spotted.citadel,Выжженные солнцем стены венчают гребень примерно в {distance} м на {direction}.
+miniDungeons.spotted.sanctum,Древняя резная кладка виднеется примерно в {distance} м на {direction}.
+miniDungeons.spotted.cavern,Тенистая расщелина рассекает склон примерно в {distance} м на {direction}.
+features.dffWodExpanded.title,Ориентиры и башни Тамриэля
+features.dffWodExpanded.note,"Добавляет детерминированные сторожевые башни, святилища, монолиты, руины и лагеря во всех 71 регионах оффлайн. Работает отдельно от базового World of Daggerfall."
+features.dffWodExpanded.off,Выкл.
+features.dffWodExpanded.sparse,Редко
+features.dffWodExpanded.standard,Обычно
+features.dffWodExpanded.dense,Густо
+living.adventurer.intimidated,"{name} настороженно смотрит на вас, опускает оружие и отступает на шаг."
+living.roadAdv.hireTagDuelRespect,Уважение дуэлянта: скидка 20%!
+living.roadAdv.optionRecruitDuelRespect,Нанять в спутники и для боя ({gold} з./день — уважение дуэлянта -20%).
+features.dffRoadsidePosts.title,Придорожные заставы и станции
+features.dffRoadsidePosts.note,"Размещает вдоль сухопутных дорог сторожевые башни, деревянные заставы и путевые станции. Стражники и путники не прерывают путь, если вы не совершили преступление и не находитесь поблизости в розыске."
+features.dffRoadsidePosts.off,Выкл.
+features.dffRoadsidePosts.empty,Пустые руины
+features.dffRoadsidePosts.populated,Заселённые
+frontier.door.barred,Тяжёлый засов крепко держит дверь изнутри.
+frontier.watch.wanted,Стой! Ты в розыске в этой провинции!
+frontier.role.watchman,Дорожный страж
+frontier.role.traveler,Путник со станции
+frontier.role.ranger,Пограничный следопыт
+frontier.role.pilgrim,Паломник у святилища
+frontier.bark.watchman,"Держись дороги, путник. За верстовыми камнями в глуши рыщут разбойники."
+frontier.bark.ranger,Ступай осторожнее вдали от тропы. Старые руины редко спят после заката.
+frontier.bark.pilgrim,Да хранят Боги твои шаги на этих далёких дорогах.
+frontier.door.cleared,Зачищено
+frontier.strongbox.empty,Пусто
+frontier.strongbox.alreadyLooted,Окованный сундучок пуст.
+frontier.traveler.header,=== ПУТНИК СО СТАНЦИИ ===
+frontier.traveler.greet,"Приветствую, путник! Отдыхаешь у огня перед следующей лигой? У меня есть лишние припасы на обмен."
+frontier.traveler.rumor1,Старые крепости и башни магов за верстовыми камнями притягивают разбойников и тварей похуже. Поглядывай на зубцы стен.
+frontier.traveler.rumor2,Караваны нынче держатся каменных трактов; глубокая глушь принадлежит зверям и лихим людям.
+frontier.traveler.rumor3,Присматривайся к окованным железом сундучкам у руин — грабители редко толком охраняют свой тайник.
+frontier.traveler.rumor4,"Тёплый очаг на дорожной станции куда лучше ночлега под дождём, когда сумерки застают в пути."
+merchant.wayfaring.name,Странствующий торговец
+merchant.wayfaring.header,=== СТРАНСТВУЮЩИЙ ТОРГОВЕЦ ===
+merchant.wayfaring.unavailable,Окно торговли недоступно.
+merchant.wayfaring.greet1,"Удачная встреча на дороге, путник! Не желаешь взглянуть на мой товар?"
+merchant.wayfaring.greet2,"Дорожные припасы, зелья и товары — всё по честной цене."
+merchant.wayfaring.optRumors,3. [Слухи] Расспросить о дорогах и опасностях
+merchant.wayfaring.optLeave,"4. [Уйти] Прощай, доброго пути"
+merchant.wayfaring.rumor1,В последнее время разбойники осмелели на просёлочных дорогах. Держи клинок наготове.
+merchant.wayfaring.rumor2,"Слыхал я, древние руины в холмах всё ещё хранят нетронутые клады для тех, у кого хватит смелости искать."
+merchant.wayfaring.rumor3,Бури быстро накатывают с побережья. Лучше найти таверну или дорожную станцию до темноты.
+merchant.wayfaring.rumor4,Торговля между крупными городами кипит — хорошая сталь и алхимические травы в цене.
+merchant.wayfaring.noCoin,У торговца недостаточно монет за все эти товары.
+frontier.door.barredTag,Заперто на засов

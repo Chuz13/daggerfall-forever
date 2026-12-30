@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,{count} item(ns) dos baús da sua casa foram 
 housing.offline.chestsRescuedPack,{count} item(ns) dos baús da sua casa foram movidos com segurança para a mochila.
 starfall.offline.pausedWarning,As estrelas caídas silenciam — a missão de Morwen pausa enquanto “Queda Estelar (Offline)” estiver desligado.
 combat.stamina.overEncumberedSprint,Sobrecarregado demais para correr.
+features.miniDungeonsEntrances.title,Ruínas de entrada e mini-masmorras
+features.miniDungeonsEntrances.note,"Adiciona 12 portões, túmulos, criptas e cofres regionais às terras selvagens."
+features.miniDungeonTravelStop.title,Interrupções de viagem
+features.miniDungeonTravelStop.note,Controla quais mini-locais pausam a viagem acelerada.
+features.miniDungeonTravelStop.all,Todos os locais
+features.miniDungeonTravelStop.delves,Apenas subterrâneos
+features.miniDungeonTravelStop.toast,Apenas aviso
+features.miniDungeonTravelStop.off,Desligado
+miniLoc.ruined_gatehouse.name,Portão em ruínas
+miniLoc.yokudan_sun_citadel.name,Cidadela desbotada pelo sol
+miniLoc.imperial_border_bastion.name,Ruína do bastião de fronteira
+miniLoc.marble_arch_sanctum.name,Santuário do arco de mármore
+miniLoc.canopy_temple_ruin.name,Ruína do templo tomado
+miniLoc.moorland_mausoleum.name,Mausoléu do pântano
+miniLoc.nordic_barrow_mouth.name,Boca do túmulo nórdico
+miniLoc.frost_crag_undercroft.name,Subterrâneo do pico gelado
+miniLoc.velothi_ancestral_tomb.name,Tumba ancestral
+miniLoc.basalt_ash_sanctum.name,Santuário de cinzas basálticas
+miniLoc.red_mesa_vault.name,Câmara da mesa vermelha
+miniLoc.sunken_mire_crypt.name,Cripta do brejo afundado
+miniDungeons.spotted.gatehouse,Um portão desgastado surge a cerca de {distance} m a {direction}.
+miniDungeons.spotted.barrow,Uma escura boca de túmulo se abre a cerca de {distance} m a {direction}.
+miniDungeons.spotted.mausoleum,Silenciosas abóbadas de pedra se erguem a cerca de {distance} m a {direction}.
+miniDungeons.spotted.citadel,Muralhas castigadas pelo sol coroam a crista a cerca de {distance} m a {direction}.
+miniDungeons.spotted.sanctum,Antiga alvenaria esculpida permanece a cerca de {distance} m a {direction}.
+miniDungeons.spotted.cavern,Uma fenda sombria divide a encosta a cerca de {distance} m a {direction}.
+features.dffWodExpanded.title,Torres de vigia e marcos de fronteira
+features.dffWodExpanded.note,"Adiciona torres de vigia, santuários, monólitos, ruínas e acampamentos determinísticos nas 71 regiões offline. Funciona mesmo sem World of Daggerfall."
+features.dffWodExpanded.off,Desligado
+features.dffWodExpanded.sparse,Esparso
+features.dffWodExpanded.standard,Padrão
+features.dffWodExpanded.dense,Denso
+living.adventurer.intimidated,"{name} te encara com cautela, abaixa a arma e dá um passo para trás."
+living.roadAdv.hireTagDuelRespect,Respeito de duelista: 20% de desconto!
+living.roadAdv.optionRecruitDuelRespect,Contratar para viajar e lutar ao seu lado ({gold}o/dia - respeito de duelista -20%).
+features.dffRoadsidePosts.title,Postos de estrada e pousadas
+features.dffRoadsidePosts.note,"Posiciona torres de vigia, postos de madeira e paradas ao longo das rotas terrestres. Guardas e viajantes não interrompem a viagem, salvo se você cometer um crime ou for procurado por perto."
+features.dffRoadsidePosts.off,Desligado
+features.dffRoadsidePosts.empty,Ruínas vazias
+features.dffRoadsidePosts.populated,Povoados
+frontier.door.barred,A pesada tranca resiste firme por dentro.
+frontier.watch.wanted,Alto! Você é procurado nesta província!
+frontier.role.watchman,Vigia de estrada
+frontier.role.traveler,Viajante de posto de parada
+frontier.role.ranger,Patrulheiro da fronteira
+frontier.role.pilgrim,Peregrino do santuário
+frontier.bark.watchman,"Mantenha-se na estrada, viajante. Salteadores rondam os ermos além dos marcos."
+frontier.bark.ranger,Pise com cautela fora da trilha. Ruínas antigas raramente dormem após o anoitecer.
+frontier.bark.pilgrim,Que os Divinos zelem por seus passos ao longo destas estradas distantes.
+frontier.door.cleared,Limpo
+frontier.strongbox.empty,Vazio
+frontier.strongbox.alreadyLooted,O cofre reforçado está vazio.
+frontier.traveler.header,=== VIAJANTE DE POSTO DE PARADA ===
+frontier.traveler.greet,"Salve, viajante! Descansando junto ao fogo antes da próxima légua? Tenho mantimentos de sobra para negociar."
+frontier.traveler.rumor1,Velhas fortalezas e torres de magos além dos marcos atraíram salteadores e coisa pior. Vigie os parapeitos.
+frontier.traveler.rumor2,As caravanas não saem das estradas de pedra ultimamente; os ermos profundos pertencem a feras e fora da lei.
+frontier.traveler.rumor3,Procure cofres ferrados perto de muros arruinados — saqueadores raramente vigiam bem o esconderijo.
+frontier.traveler.rumor4,Uma lareira quente num posto de parada é bem melhor que acampar na chuva quando o crepúsculo pega você na estrada.
+merchant.wayfaring.name,Mercador itinerante
+merchant.wayfaring.header,=== MERCADOR ITINERANTE ===
+merchant.wayfaring.unavailable,A interface de comércio do mercador não está disponível.
+merchant.wayfaring.greet1,"Bom encontro na estrada, viajante! Gostaria de ver minhas mercadorias?"
+merchant.wayfaring.greet2,"Suprimentos de viagem, poções e mercadorias — tudo a preços justos."
+merchant.wayfaring.optRumors,3. [Rumores] Perguntar sobre estradas e perigos
+merchant.wayfaring.optLeave,"4. [Sair] Adeus, boa viagem"
+merchant.wayfaring.rumor1,Os bandidos andam mais ousados pelas estradas rurais ultimamente. Mantenha a lâmina pronta.
+merchant.wayfaring.rumor2,Ouvi dizer que ruínas antigas nas colinas ainda guardam tesouros intactos para quem tiver coragem de procurar.
+merchant.wayfaring.rumor3,Tempestades chegam depressa da costa. Melhor achar uma taverna ou posto de parada antes de escurecer.
+merchant.wayfaring.rumor4,O comércio está agitado entre as grandes cidades — aço fino e ervas alquímicas rendem boas moedas.
+merchant.wayfaring.noCoin,O mercador não tem moedas suficientes para todas essas mercadorias.
+frontier.door.barredTag,Trancada

@@ -3507,3 +3507,38 @@ test('MAP-SCALE (FIELD BUGS 2026-10-09e, "icons and text too small on high resol
     } finally { setPref('mapScale', 'auto'); delete globalThis.innerWidth; delete globalThis.innerHeight; }
   });
 });
+
+test('heldMap sprite.onerror paints procedural parchment fallback, falls back from broken custom src to HELD_MAP_URL, and retries once', async () => {
+  await withDocument(async () => {
+    const win = open(mkWin());
+    const { sprite, sheet } = win._chrome;
+    assert.equal(typeof sprite.onerror, 'function', 'sprite.onerror is wired');
+    const fillCalls = [];
+    sheet.getContext = () => ({
+      clearRect() {},
+      fillRect(...a) { fillCalls.push(a); },
+      strokeRect() {},
+      set fillStyle(v) { this._fill = v; },
+      get fillStyle() { return this._fill; },
+      set strokeStyle(v) { this._stroke = v; },
+      set lineWidth(v) { this._lw = v; },
+    });
+
+    // 1. Custom replacement URL fails -> immediately paints fallback parchment and switches src to HELD_MAP_URL
+    sprite.src = 'blob:broken-custom-held-map';
+    sprite.onerror();
+    assert.equal(fillCalls.length, 1, 'paints procedural parchment fallback immediately');
+    assert.equal(sprite.src, HELD_MAP_URL, 'falls back to default HELD_MAP_URL');
+
+    // 2. HELD_MAP_URL fails transiently -> schedules one cache-busted retry after 350ms
+    sprite.onerror();
+    assert.equal(fillCalls.length, 2, 'keeps procedural parchment painted');
+    await new Promise((r) => setTimeout(r, 420));
+    assert.ok(sprite.src.startsWith(`${HELD_MAP_URL}?retry=1`), `retries default HELD_MAP_URL once (got ${sprite.src})`);
+
+    // 3. Retry failing does not schedule infinite retries
+    sprite.onerror();
+    assert.equal(win._spriteRetryTimer, null, 'no second retry scheduled after retry exhausted');
+    win.dispose();
+  });
+});

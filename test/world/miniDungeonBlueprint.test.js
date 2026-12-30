@@ -80,7 +80,9 @@ test('buildMiniDungeonInteriorRecord builds windowless interiors with Enter mark
 });
 
 test('no built-in blueprint uses banned exterior/interior models (incl. 74083) and validator rejects 74083 outdoors', () => {
-  assert.ok(BANNED_EXTERIOR_MODELS.has(74083));
+  for (const id of [74083, 726, 62317, 62112, 41214, 42514, 41212, 450]) {
+    assert.ok(BANNED_EXTERIOR_MODELS.has(id), `BANNED_EXTERIOR_MODELS missing ${id}`);
+  }
   for (const bp of MINI_DUNGEON_SAMPLE_BLUEPRINTS) {
     assert.ok(
       !BANNED_EXTERIOR_MODELS.has(Number(bp.overworldIcon?.modelId)),

@@ -1734,6 +1734,47 @@ export const FEATURES = Object.freeze([
   // wilderness itself. Read at the world's mount, like the roads it
   // consults: the loader's list is built once per world.
   modFeature('world-of-daggerfall', () => t('features.effect.worldLoads', 'Takes effect when the world next loads.'), 'world'),
+  Object.freeze({
+    id: 'dff-wod-expanded',
+    group: 'world',
+    get title() { return t('features.dffWodExpanded.title', 'Tamriel frontier landmarks & watchtowers'); },
+    get note() { return t('features.dffWodExpanded.note', 'Adds deterministic watchtowers, wayside sanctuaries, monoliths, ruins, and camps across all 71 regions offline. Works standalone even when base World of Daggerfall is off.'); },
+    get effect() { return t('features.effect.worldLoads', 'Takes effect when the world next loads.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'dffWodExpanded',
+      initial: 'standard',
+      classic: 'off',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('off', () => t('features.dffWodExpanded.off', 'Off')),
+        tier('sparse', () => t('features.dffWodExpanded.sparse', 'Sparse')),
+        tier('standard', () => t('features.dffWodExpanded.standard', 'Standard')),
+        tier('dense', () => t('features.dffWodExpanded.dense', 'Dense')),
+      ]),
+    }),
+  }),
+  Object.freeze({
+    id: 'dff-roadside-posts',
+    group: 'world',
+    get title() { return t('features.dffRoadsidePosts.title', 'Roadside posts & waystations'); },
+    get note() { return t('features.dffRoadsidePosts.note', 'Places roadside watchtowers, timber outposts, and waystations along overland routes. Watchmen and travelers do not interrupt travel unless you commit a crime or are wanted nearby.'); },
+    get effect() { return t('features.effect.worldLoads', 'Takes effect when the world next loads.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'dffRoadsidePosts',
+      initial: 'populated',
+      classic: 'off',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('off', () => t('features.dffRoadsidePosts.off', 'Off')),
+        tier('empty', () => t('features.dffRoadsidePosts.empty', 'Empty Ruins')),
+        tier('populated', () => t('features.dffRoadsidePosts.populated', 'Populated')),
+      ]),
+    }),
+  }),
   // WD3 (2026-10-01): BEAUTIFUL VILLAGES and BEAUTIFUL CITIES - `world`, the towns themselves. The world-data
   // loader reads each switch once, when the game loads (scenes/modWorldData.js latches it), so a town never moves
   // under the player; online the room owns both.
@@ -3058,6 +3099,36 @@ export const FEATURES = Object.freeze([
     get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
     kinds: Object.freeze(['enhanced']),
     control: Object.freeze({ store: 'prefs', key: 'miniDungeonsEnabled', initial: true, online: 'player' }),
+  }),
+  Object.freeze({
+    id: 'mini-dungeons-entrances',
+    group: 'world',
+    get title() { return t('features.miniDungeonsEntrances.title', 'Dungeon-entrance ruins & delves'); },
+    get note() { return t('features.miniDungeonsEntrances.note', 'Adds 12 province-themed gatehouses, barrows, tombs, and vault delves to wilderness exploration.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({ store: 'prefs', key: 'miniDungeonsEntrances', initial: true, online: 'player' }),
+  }),
+  Object.freeze({
+    id: 'mini-dungeons-travel-stop',
+    group: 'world',
+    get title() { return t('features.miniDungeonTravelStop.title', 'Travel interrupts'); },
+    get note() { return t('features.miniDungeonTravelStop.note', 'Controls which mini-locations pause accelerated travel with a detour prompt.'); },
+    get effect() { return t('features.effect.atOnce', 'Takes effect at once.'); },
+    kinds: Object.freeze(['enhanced']),
+    control: Object.freeze({
+      store: 'prefs',
+      key: 'miniDungeonTravelStop',
+      initial: 'delves',
+      classic: 'off',
+      online: 'player',
+      tiers: Object.freeze([
+        tier('all', () => t('features.miniDungeonTravelStop.all', 'All sites')),
+        tier('delves', () => t('features.miniDungeonTravelStop.delves', 'Delves only')),
+        tier('toast', () => t('features.miniDungeonTravelStop.toast', 'Toast only')),
+        tier('off', () => t('features.miniDungeonTravelStop.off', 'Off')),
+      ]),
+    }),
   }),
   Object.freeze({
     id: 'mini-dungeons-frequency',

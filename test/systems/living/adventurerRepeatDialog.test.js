@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 
 import {
   applyCompanionEntityStamp,
+  buildAdventurerHireSubmenuSpec,
   buildAdventurerMeetingChoiceSpec,
   buildWanderingAdventurerChoiceSpec,
   buildDungeonAdventurerChoiceSpec,
@@ -12,6 +13,7 @@ import {
 } from '../../../src/systems/living/livingWorldSpawner.js';
 import { beginSparEnd } from '../../../src/systems/living/sparSurrender.js';
 import {
+  calculateAdventurerHireQuote,
   getDungeonActiveAdventurer,
   getAdventurerSimRegistry,
   ROAD_ADVENTURER_SITUATION,
@@ -83,18 +85,21 @@ function makeAdvFoe(adv, role = 'rival_adventurer') {
   };
 }
 
-test('ADVENTURER_MEETING: post-wager repeat hides Wager & Forfeit, keeps Etiquette/Intimidate once, Hire & Decline', () => {
+test('ADVENTURER_MEETING: post-win repeat hides Wager/Forfeit/Etiquette/Intimidate, unlocks Intel, shows -20% respect Hire, and parts peacefully', () => {
   restoreLivingSaveData(null);
   resetLivingConfig();
   const player = makePlayer();
   const adv = { id: 10, name: 'Garrick', className: 'Knight', level: 8, trait: 'DUELIST', currentRegion: 0 };
   const foe = makeAdvFoe(adv, 'rival_adventurer');
+  const said = [];
+  const say = (msg) => said.push(msg);
 
   const spec1 = buildAdventurerMeetingChoiceSpec({
     adv,
     playerEntity: player,
     foeRecord: foe,
     regionIndex: 0,
+    say,
     rng: () => 0.1,
   });
   assert.ok(spec1);
@@ -108,45 +113,160 @@ test('ADVENTURER_MEETING: post-wager repeat hides Wager & Forfeit, keeps Etiquet
   beginSparEnd(foe, { playerWon: true, foes: [foe], playerEntity: player, now: 1000 });
   assert.equal(foe._advDialog.sparOutcome, 'PLAYER_WON');
 
-  // Re-open dialog after wager: Wager, Forfeit, Etiquette & Intimidate are hidden
+  // Re-open dialog after wager win: Wager, Forfeit, Etiquette & Intimidate are hidden
   const spec2 = buildAdventurerMeetingChoiceSpec({
     adv,
     playerEntity: player,
     foeRecord: foe,
     regionIndex: 0,
     state: foe._advDialog,
+    say,
     rng: () => 0.1,
   });
   assert.ok(spec2);
   assert.match(spec2.lines[0], new RegExp(LIVING_WORDS.adventurerReTalkAfterWin().slice(0, 15)));
-  // Remaining: Hire, Part ways peacefully (2 options)
-  assert.equal(spec2.options.length, 2);
-  assert.deepEqual(spec2.options.map((o) => o.code), ['Digit1', 'Digit2']);
-  assert.match(spec2.options[1].label, /Part ways peacefully/i);
+  // Remaining: Intel, Hire (-20% respect), Part ways peacefully (3 options)
+  assert.equal(spec2.options.length, 3);
+  assert.deepEqual(spec2.options.map((o) => o.code), ['Digit1', 'Digit2', 'Digit3']);
+  assert.ok(spec2.options[0].label.includes(LIVING_WORDS.roadAdvOptionIntelRoad()));
+  const qDiscount = calculateAdventurerHireQuote(adv, player, { days: 1, regionIndex: 0, nowMinutes: 0, duelWon: true });
+  assert.equal(qDiscount.isDuelRespect, true);
+  assert.ok(spec2.options[1].label.includes(LIVING_WORDS.roadAdvOptionRecruitDuelRespect(qDiscount.dailyCost)));
+  assert.match(spec2.options[2].label, /Part ways peacefully/i);
+
+  // Clicking Part ways peacefully outputs respectful parting line, NOT reclaimFailed
+  said.length = 0;
+  spec2.options[2].action();
+  assert.equal(said[0], LIVING_WORDS.roadAdvParted());
+  assert.notEqual(said[0], LIVING_WORDS.adventurerReclaimFailed());
+
+  // Use Intel -> hides on next re-talk, leaving Hire + Part ways peacefully (2 options)
+  spec2.options[0].action();
+  assert.equal(foe._advDialog.used.intel, true);
+  const spec3 = buildAdventurerMeetingChoiceSpec({
+    adv,
+    playerEntity: player,
+    foeRecord: foe,
+    regionIndex: 0,
+    state: foe._advDialog,
+    say,
+    rng: () => 0.1,
+  });
+  assert.ok(spec3);
+  assert.equal(spec3.options.length, 2);
+  assert.ok(spec3.options[0].label.includes(LIVING_WORDS.roadAdvOptionRecruitDuelRespect(qDiscount.dailyCost)));
+  assert.match(spec3.options[1].label, /Part ways peacefully/i);
 });
 
-test('ADVENTURER_MEETING: before wager, Etiquette and Intimidate remain available and hide once individually used', () => {
+test('ADVENTURER_MEETING: before wager, Etiquette peace unlocks Intel & friendly spar label, Intimidate uses wary step-back message', () => {
   restoreLivingSaveData(null);
   resetLivingConfig();
   const player = makePlayer();
   const adv = { id: 19, name: 'Torin', className: 'Warrior', level: 8, trait: 'HONORABLE', currentRegion: 0 };
   const foe = makeAdvFoe(adv, 'rival_adventurer');
+  const said = [];
+  const say = (msg) => said.push(msg);
 
-  const spec1 = buildAdventurerMeetingChoiceSpec({ adv, playerEntity: player, foeRecord: foe, regionIndex: 0, rng: () => 0.1 });
+  const spec1 = buildAdventurerMeetingChoiceSpec({ adv, playerEntity: player, foeRecord: foe, regionIndex: 0, say, rng: () => 0.1 });
   assert.ok(spec1);
   assert.equal(spec1.options.length, 6);
 
-  // Use Etiquette (index 1) -> hidden on next talk, Intimidate still shown
+  // Use Etiquette (index 1) -> sets peaceful = true, unlocks Intel, switches duel label to friendly spar
   spec1.options[1].action();
-  const spec2 = buildAdventurerMeetingChoiceSpec({ adv, playerEntity: player, foeRecord: foe, regionIndex: 0, state: foe._advDialog, rng: () => 0.1 });
+  assert.equal(foe._advDialog.peaceful, true);
+  const spec2 = buildAdventurerMeetingChoiceSpec({ adv, playerEntity: player, foeRecord: foe, regionIndex: 0, state: foe._advDialog, say, rng: () => 0.1 });
   assert.ok(spec2);
-  assert.equal(spec2.options.length, 4); // Wager, Intimidate, Hire, Decline (Forfeit hidden once any check used)
+  assert.equal(spec2.options.length, 5); // Friendly Spar, Intimidate, Intel, Hire, Decline
+  assert.ok(spec2.options[0].label.includes(LIVING_WORDS.roadAdvOptionSpar(50)) || spec2.options[0].label.includes('friendly wager match'));
+  assert.ok(spec2.options[2].label.includes(LIVING_WORDS.roadAdvOptionIntelRoad()));
 
-  // Use Intimidate (index 1) -> hidden on next talk
+  // Use Intimidate (index 1) -> outputs intimidated message, NOT duelWon
+  said.length = 0;
   spec2.options[1].action();
-  const spec3 = buildAdventurerMeetingChoiceSpec({ adv, playerEntity: player, foeRecord: foe, regionIndex: 0, state: foe._advDialog, rng: () => 0.1 });
+  assert.equal(said[0], LIVING_WORDS.adventurerIntimidated(adv.name));
+  assert.notEqual(said[0], LIVING_WORDS.adventurerDuelWon());
+
+  const spec3 = buildAdventurerMeetingChoiceSpec({ adv, playerEntity: player, foeRecord: foe, regionIndex: 0, state: foe._advDialog, say, rng: () => 0.1 });
   assert.ok(spec3);
-  assert.equal(spec3.options.length, 3); // Wager, Hire, Decline
+  assert.equal(spec3.options.length, 4); // Friendly Spar, Intel, Hire, Decline
+});
+
+test('Duelist Respect discount (-20%) applies to quote, hire submenu, gold deduction, and all 3 adventurer dialog builders on PLAYER_WON only', () => {
+  restoreLivingSaveData(null);
+  resetLivingConfig();
+  const adv = { id: 188, name: 'Arctus', className: 'Knight', level: 10, trait: 'DUELIST', currentRegion: 0 };
+
+  const player = makePlayer({ goldPieces: 20000 });
+  const qFull = calculateAdventurerHireQuote(adv, player, { days: 1, regionIndex: 0, nowMinutes: 0, duelWon: false });
+  const qWon = calculateAdventurerHireQuote(adv, player, { days: 1, regionIndex: 0, nowMinutes: 0, duelWon: true });
+  assert.equal(qFull.isDuelRespect, false);
+  assert.equal(qWon.isDuelRespect, true);
+  assert.ok(qWon.totalCost < qFull.totalCost, `expected discounted ${qWon.totalCost} < full ${qFull.totalCost}`);
+
+  // Hire submenu displays Duelist's respect tag and deducts exact discounted totalCost
+  const sub = buildAdventurerHireSubmenuSpec({ adv, playerEntity: player, regionIndex: 0, nowMinutes: 0, duelWon: true });
+  assert.ok(sub.lines.includes(LIVING_WORDS.roadAdvHireTagDuelRespect()));
+  const goldBefore = player.goldPieces;
+  sub.options[0].action();
+  assert.equal(goldBefore - player.goldPieces, qWon.totalCost);
+
+  // WANDERING_ADVENTURER: discounted after PLAYER_WON, full price after PLAYER_LOST
+  const pWander = makePlayer({ goldPieces: 20000 });
+  const foeWanderWin = makeAdvFoe({ ...adv, id: 189 }, 'wandering_adventurer');
+  foeWanderWin._advDialog = ensureAdventurerDialogState(foeWanderWin, {
+    kind: 'WANDERING_ADVENTURER',
+    adv: foeWanderWin._advRecord,
+    situation: ROAD_ADVENTURER_SITUATION.TRAVELING_ON_ROAD,
+    used: { wager: true },
+    sparOutcome: 'PLAYER_WON',
+    talkedOnce: true,
+  });
+  const sWanderWin = buildWanderingAdventurerChoiceSpec({
+    adv: foeWanderWin._advRecord,
+    playerEntity: pWander,
+    foeRecord: foeWanderWin,
+    regionIndex: 0,
+    state: foeWanderWin._advDialog,
+  });
+  assert.ok(sWanderWin.options[1].label.includes(LIVING_WORDS.roadAdvOptionRecruitDuelRespect(qWon.dailyCost)));
+
+  const foeWanderLose = makeAdvFoe({ ...adv, id: 190 }, 'wandering_adventurer');
+  foeWanderLose._advDialog = ensureAdventurerDialogState(foeWanderLose, {
+    kind: 'WANDERING_ADVENTURER',
+    adv: foeWanderLose._advRecord,
+    situation: ROAD_ADVENTURER_SITUATION.TRAVELING_ON_ROAD,
+    used: { wager: true },
+    sparOutcome: 'PLAYER_LOST',
+    talkedOnce: true,
+  });
+  const sWanderLose = buildWanderingAdventurerChoiceSpec({
+    adv: foeWanderLose._advRecord,
+    playerEntity: pWander,
+    foeRecord: foeWanderLose,
+    regionIndex: 0,
+    state: foeWanderLose._advDialog,
+  });
+  assert.ok(sWanderLose.options[1].label.includes(LIVING_WORDS.roadAdvOptionRecruit(qFull.dailyCost)));
+
+  // DUNGEON_ADVENTURER: discounted after PLAYER_WON
+  const foeDung = makeAdvFoe({ ...adv, id: 191 }, 'rival_adventurer');
+  foeDung._advDialog = ensureAdventurerDialogState(foeDung, {
+    kind: 'DUNGEON_ADVENTURER',
+    adv: foeDung._advRecord,
+    used: { wager: true },
+    sparOutcome: 'PLAYER_WON',
+    talkedOnce: true,
+  });
+  const sDung = buildDungeonAdventurerChoiceSpec({
+    adv: foeDung._advRecord,
+    locationId: 'dung_188',
+    regionIndex: 0,
+    playerEntity: pWander,
+    foeRecord: foeDung,
+    state: foeDung._advDialog,
+  });
+  assert.equal(sDung.options.length, 2); // Hire (-20%), Part ways peacefully
+  assert.ok(sDung.options[0].label.includes(LIVING_WORDS.roadAdvOptionRecruitDuelRespect(qWon.dailyCost)));
 });
 
 test('ADVENTURER_MEETING: post-loss CUTTHROAT has no remaining actions and returns null', () => {
@@ -440,7 +560,7 @@ test('activateMobileEnemy opens living dialog for peaceful adventurers in talk/g
   assert.equal(opened, 2);
 });
 
-test('all 26 locales have translated non-English strings and preserved {name} placeholders for the 5 new keys', () => {
+test('all 26 locales have translated non-English strings and preserved placeholders for repeat/post-duel keys', () => {
   const catalog = [
     'bg', 'cs', 'da', 'de', 'el', 'en', 'es', 'fi', 'fr', 'hu', 'id', 'it', 'ja',
     'ko', 'nb', 'nl', 'pl', 'pt-BR', 'ro', 'ru', 'sv', 'tr', 'uk', 'vi', 'zh-Hans', 'zh-Hant',
@@ -451,6 +571,9 @@ test('all 26 locales have translated non-English strings and preserved {name} pl
     'living.adventurer.reTalkPeaceful',
     'living.adventurer.settledCold',
     'living.roadAdv.extortedCold',
+    'living.adventurer.intimidated',
+    'living.roadAdv.hireTagDuelRespect',
+    'living.roadAdv.optionRecruitDuelRespect',
   ];
   const rdMap = (loc) => new Map(parseStringTableCsv(readFileSync(new URL(`../../../locales/${loc}/Port_Strings.csv`, import.meta.url), 'utf8')));
   const enMap = rdMap('en');
@@ -463,8 +586,11 @@ test('all 26 locales have translated non-English strings and preserved {name} pl
       if (loc !== 'en') {
         assert.notEqual(val, enMap.get(k), `${loc} ${k} must be translated`);
       }
-      if (k === 'living.adventurer.settledCold' || k === 'living.roadAdv.extortedCold') {
+      if (k === 'living.adventurer.settledCold' || k === 'living.roadAdv.extortedCold' || k === 'living.adventurer.intimidated') {
         assert.match(val, /\{name\}/, `${loc} ${k} must preserve {name}`);
+      }
+      if (k === 'living.roadAdv.optionRecruitDuelRespect') {
+        assert.match(val, /\{gold\}/, `${loc} ${k} must preserve {gold}`);
       }
     }
   }

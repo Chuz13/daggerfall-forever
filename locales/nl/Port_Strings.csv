@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,{count} voorwerp(en) uit je thuiskisten zijn 
 housing.offline.chestsRescuedPack,{count} voorwerp(en) uit je thuiskisten zijn veilig naar je rugzak verplaatst.
 starfall.offline.pausedWarning,De gevallen sterren zwijgen — Morwens verhaallijn pauzeert zolang ‘Sterrenregen (Offline)’ uit staat.
 combat.stamina.overEncumberedSprint,Te zwaar beladen om te sprinten.
+features.miniDungeonsEntrances.title,Ingangsruïnes & mini-kerkers
+features.miniDungeonsEntrances.note,"Voegt 12 streekgebonden poortgebouwen, grafheuvels, tombes en gewelven toe aan de wildernis."
+features.miniDungeonTravelStop.title,Reisonderbrekingen
+features.miniDungeonTravelStop.note,Bepaalt welke mini-locaties versneld reizen pauzeren.
+features.miniDungeonTravelStop.all,Alle plekken
+features.miniDungeonTravelStop.delves,Alleen grotten
+features.miniDungeonTravelStop.toast,Alleen melding
+features.miniDungeonTravelStop.off,Uit
+miniLoc.ruined_gatehouse.name,Vervallen poortgebouw
+miniLoc.yokudan_sun_citadel.name,Zongebleekte citadel
+miniLoc.imperial_border_bastion.name,Grensbastionruïne
+miniLoc.marble_arch_sanctum.name,Marmeren boogheiligdom
+miniLoc.canopy_temple_ruin.name,Overwoekerde tempelruïne
+miniLoc.moorland_mausoleum.name,Heide-mausoleum
+miniLoc.nordic_barrow_mouth.name,Noordse grafheuvelmond
+miniLoc.frost_crag_undercroft.name,Vorstklip-kelder
+miniLoc.velothi_ancestral_tomb.name,Voorouderlijke tombe
+miniLoc.basalt_ash_sanctum.name,Basalt-asheiligdom
+miniLoc.red_mesa_vault.name,Rode-mesa gewelf
+miniLoc.sunken_mire_crypt.name,Verzonken moerascrypte
+miniDungeons.spotted.gatehouse,Een verweerd poortgebouw doemt ongeveer {distance} m ten {direction} op.
+miniDungeons.spotted.barrow,Een donkere grafheuvel opent zich ongeveer {distance} m ten {direction}.
+miniDungeons.spotted.mausoleum,Stille stenen gewelven rijzen ongeveer {distance} m ten {direction} op.
+miniDungeons.spotted.citadel,Door de zon geschroeide wallen kronen de kam ongeveer {distance} m ten {direction}.
+miniDungeons.spotted.sanctum,Oud gehouwen metselwerk staat ongeveer {distance} m ten {direction}.
+miniDungeons.spotted.cavern,Een schaduwrijke holte splijt de helling ongeveer {distance} m ten {direction}.
+features.dffWodExpanded.title,Grenswachttorens & herkenningspunten
+features.dffWodExpanded.note,"Voegt deterministische wachttorens, heiligdommen, monolieten, ruïnes en kampen toe aan alle 71 regio’s offline. Werkt zelfstandig zonder World of Daggerfall."
+features.dffWodExpanded.off,Uit
+features.dffWodExpanded.sparse,Schaars
+features.dffWodExpanded.standard,Standaard
+features.dffWodExpanded.dense,Dicht
+living.adventurer.intimidated,"{name} bekijkt je argwanend, laat het wapen zakken en doet een stap achteruit."
+living.roadAdv.hireTagDuelRespect,Respect van de duellist: 20% korting!
+living.roadAdv.optionRecruitDuelRespect,Huur in om aan je zijde te reizen en te vechten ({gold}g/dag - respect van de duellist -20%).
+features.dffRoadsidePosts.title,Wegposten & pleisterplaatsen
+features.dffRoadsidePosts.note,"Plaatst wachttorens, houten buitenposten en pleisterplaatsen langs landwegen. Wachters en reizigers onderbreken de reis niet, tenzij je een misdaad begaat of in de buurt gezocht wordt."
+features.dffRoadsidePosts.off,Uit
+features.dffRoadsidePosts.empty,Lege ruïnes
+features.dffRoadsidePosts.populated,Bevolkt
+frontier.door.barred,De zware grendel houdt van binnenuit stevig stand.
+frontier.watch.wanted,Halt! Je wordt gezocht in deze provincie!
+frontier.role.watchman,Wegwachter
+frontier.role.traveler,Reiziger bij de pleisterplaats
+frontier.role.ranger,Grenswachter
+frontier.role.pilgrim,Heiligdomspelgrim
+frontier.bark.watchman,"Blijf op de weg, reiziger. Struikrovers zwerven door de wildernis voorbij de mijlpalen."
+frontier.bark.ranger,Treed behoedzaam buiten het pad. Oude ruïnes slapen zelden na zonsondergang.
+frontier.bark.pilgrim,Mogen de Goddelijken waken over uw schreden langs deze verre wegen.
+frontier.door.cleared,Vrijgemaakt
+frontier.strongbox.empty,Leeg
+frontier.strongbox.alreadyLooted,De geldkist is leeg.
+frontier.traveler.header,=== REIZIGER BIJ DE PLEISTERPLAATS ===
+frontier.traveler.greet,"Gegroet, reiziger! Even uitrusten bij het vuur voor de volgende mijl? Ik heb extra voorraden te ruil."
+frontier.traveler.rumor1,Oude burchten en magiërstorens voorbij de mijlpalen hebben rovers en erger aangetrokken. Let op de kantelen.
+frontier.traveler.rumor2,Karavanen blijven tegenwoordig op de stenen wegen; de diepe wildernis behoort toe aan beesten en vogelvrijen.
+frontier.traveler.rumor3,Kijk uit naar met ijzer beslagen geldkisten nabij vervallen muren — plunderaars bewaken hun buit zelden goed.
+frontier.traveler.rumor4,Een warme haard bij een pleisterplaats verslaat kamperen in de regen wanneer de schemering u onderweg overvalt.
+merchant.wayfaring.name,Rondtrekkende koopman
+merchant.wayfaring.header,=== RONDREIZENDE KOOPMAN ===
+merchant.wayfaring.unavailable,Het handelsscherm van de koopman is niet beschikbaar.
+merchant.wayfaring.greet1,"Wel ontmoet op de weg, reiziger! Zin om mijn waren te bekijken?"
+merchant.wayfaring.greet2,"Reisvoorraden, dranken en handelswaar — alles voor een eerlijke prijs."
+merchant.wayfaring.optRumors,3. [Geruchten] Vraag naar wegen en gevaren
+merchant.wayfaring.optLeave,"4. [Vertrek] Vaarwel, goede reis"
+merchant.wayfaring.rumor1,Bandieten zijn de laatste tijd brutaler langs de landwegen. Houd uw kling gereed.
+merchant.wayfaring.rumor2,Ik hoor dat eeuwenoude ruïnes in de heuvels nog ongerepte schatten bergen voor wie durft te zoeken.
+merchant.wayfaring.rumor3,Stormen komen snel opzetten vanaf de kust. Zoek liever voor het donker een herberg of pleisterplaats.
+merchant.wayfaring.rumor4,De handel tussen de grote steden bloeit — goed staal en alchemistische kruiden leveren mooie munt op.
+merchant.wayfaring.noCoin,De koopman heeft niet genoeg munten voor al die goederen.
+frontier.door.barredTag,Gegrendeld

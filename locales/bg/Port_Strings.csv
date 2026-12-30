@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,{count} предмет(а) от домашн�
 housing.offline.chestsRescuedPack,{count} предмет(а) от домашните ви сандъци бяха преместени безопасно в раницата ви.
 starfall.offline.pausedWarning,"Падналите звезди утихват — историята на Морвен е на пауза, докато „Звездопад (Офлайн)“ е изключен."
 combat.stamina.overEncumberedSprint,Твърде тежък товар за бягане.
+features.miniDungeonsEntrances.title,Руини на входове и мини-подземия
+features.miniDungeonsEntrances.note,"Добавя 12 тематични порти, могили, гробници и трезори в пустошта."
+features.miniDungeonTravelStop.title,Спирания по пътя
+features.miniDungeonTravelStop.note,Определя кои мини-места спират ускореното пътуване с подкана.
+features.miniDungeonTravelStop.all,Всички места
+features.miniDungeonTravelStop.delves,Само подземия
+features.miniDungeonTravelStop.toast,Само известие
+features.miniDungeonTravelStop.off,Изкл.
+miniLoc.ruined_gatehouse.name,Разрушена порта
+miniLoc.yokudan_sun_citadel.name,Избеляла от слънцето цитадела
+miniLoc.imperial_border_bastion.name,Руини на граничен бастион
+miniLoc.marble_arch_sanctum.name,Светилище на мраморната арка
+miniLoc.canopy_temple_ruin.name,Обрасли храмови руини
+miniLoc.moorland_mausoleum.name,Мочурищен мавзолей
+miniLoc.nordic_barrow_mouth.name,Вход към нордическа могила
+miniLoc.frost_crag_undercroft.name,Ледено подземие
+miniLoc.velothi_ancestral_tomb.name,Родова гробница
+miniLoc.basalt_ash_sanctum.name,Базалтово пепелно светилище
+miniLoc.red_mesa_vault.name,Трезор на червената меса
+miniLoc.sunken_mire_crypt.name,Потънала крипта
+miniDungeons.spotted.gatehouse,Изветряла порта се издига на около {distance} м на {direction}.
+miniDungeons.spotted.barrow,Тъмен вход на могила се отваря на около {distance} м на {direction}.
+miniDungeons.spotted.mausoleum,Мълчаливи каменни сводове се издигат на около {distance} м на {direction}.
+miniDungeons.spotted.citadel,Оголени от слънцето валове увенчават билото на около {distance} м на {direction}.
+miniDungeons.spotted.sanctum,Старинна дялана зидария стои на около {distance} м на {direction}.
+miniDungeons.spotted.cavern,Сенчеста кухина разцепва склона на около {distance} м на {direction}.
+features.dffWodExpanded.title,Гранични ориентири и наблюдателници
+features.dffWodExpanded.note,"Добавя детерминирани кули, светилища, монолити, руини и лагери във всички 71 региона офлайн. Работи самостоятелно дори без базовия World of Daggerfall."
+features.dffWodExpanded.off,Изкл.
+features.dffWodExpanded.sparse,Рядко
+features.dffWodExpanded.standard,Стандартно
+features.dffWodExpanded.dense,Гъсто
+living.adventurer.intimidated,"{name} те поглежда предпазливо, сваля оръжието си и отстъпва крачка назад."
+living.roadAdv.hireTagDuelRespect,Уважение на дуелиста: 20% отстъпка!
+living.roadAdv.optionRecruitDuelRespect,Наеми да пътува и се бие редом с теб ({gold}з/ден - уважение на дуелиста -20%).
+features.dffRoadsidePosts.title,Крайпътни постове и станции
+features.dffRoadsidePosts.note,"Поставя крайпътни наблюдателници, дървени аванпостове и пътни станции покрай сухопътните пътища. Стражите и пътниците не прекъсват пътуването, освен ако не извършите престъпление или не сте издирвани наблизо."
+features.dffRoadsidePosts.off,Изкл.
+features.dffRoadsidePosts.empty,Пусти руини
+features.dffRoadsidePosts.populated,Населени
+frontier.door.barred,Тежкото резе държи здраво отвътре.
+frontier.watch.wanted,Стой! Издирват те в тази провинция!
+frontier.role.watchman,Пътен страж
+frontier.role.traveler,Пътник в странноприемницата
+frontier.role.ranger,Граничен следотърсач
+frontier.role.pilgrim,Поклонник при светилището
+frontier.bark.watchman,"Дръж се за пътя, пътнико. Разбойници дебнат в пущинака отвъд крайпътните камъни."
+frontier.bark.ranger,Стъпвай предпазливо извън пътеката. Старите руини рядко спят след здрач.
+frontier.bark.pilgrim,Нека Божествата бдят над стъпките ти по тези далечни пътища.
+frontier.door.cleared,Разчистено
+frontier.strongbox.empty,Празно
+frontier.strongbox.alreadyLooted,Желязното сандъче е празно.
+frontier.traveler.header,=== ПЪТНИК В СТРАННОПРИЕМНИЦАТА ===
+frontier.traveler.greet,"Здравей, пътнико! Почиваш край огъня преди следващата левга? Имам излишни припаси за размяна."
+frontier.traveler.rumor1,Старите крепости и кулите на маговете отвъд крайпътните камъни привличат разбойници и по-лошо. Наблюдавай бойниците.
+frontier.traveler.rumor2,Керваните се придържат към каменните пътища напоследък; гъстият пущинак принадлежи на зверове и разбойници.
+frontier.traveler.rumor3,Оглеждай се за обковани с желязо сандъчета край порутени зидове — грабителите рядко пазят добре плячката си.
+frontier.traveler.rumor4,"Топлото огнище в крайпътна станция е далеч по-добро от бивакуване под дъжда, когато здрачът те завари на път."
+merchant.wayfaring.name,Странстващ търговец
+merchant.wayfaring.header,=== СТРАНСТВАЩ ТЪРГОВЕЦ ===
+merchant.wayfaring.unavailable,Търговският прозорец не е наличен.
+merchant.wayfaring.greet1,"Добра среща на пътя, пътнико! Желаеш ли да разгледаш стоката ми?"
+merchant.wayfaring.greet2,"Пътни припаси, отвари и търговски стоки — всичко на честни цени."
+merchant.wayfaring.optRumors,3. [Слухове] Разпитай за пътищата и опасностите
+merchant.wayfaring.optLeave,"4. [Тръгни си] Сбогом, лек път"
+merchant.wayfaring.rumor1,Напоследък бандитите са станали по-дръзки по селските пътища. Дръж острието си подръка.
+merchant.wayfaring.rumor2,"Чувам, че древните руини из хълмовете все още крият непокътнати съкровища за достатъчно смелите да потърсят."
+merchant.wayfaring.rumor3,Бурите нахлуват бързо откъм брега. Най-добре намери хан или крайпътна станция преди мрак.
+merchant.wayfaring.rumor4,Търговията между големите градове кипи — добрата стомана и алхимичните билки носят добра пара.
+merchant.wayfaring.noCoin,Търговецът няма достатъчно монети за всички тези стоки.
+frontier.door.barredTag,Залостено

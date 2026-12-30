@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,Ev sandıklarınızdaki {count} eşya güvenl
 housing.offline.chestsRescuedPack,Ev sandıklarınızdaki {count} eşya güvenle çantanıza taşındı.
 starfall.offline.pausedWarning,Düşen yıldızlar sessizleşiyor — “Yıldız Yağmuru (Çevrimdışı)” kapalıyken Morwen’in görev dizisi duraklatılır.
 combat.stamina.overEncumberedSprint,Koşmak için fazla yüklüsün.
+features.miniDungeonsEntrances.title,Giriş harabeleri ve mini zindanlar
+features.miniDungeonsEntrances.note,"Vahşi doğaya 12 bölgesel kapı evi, höyük, mezar ve mahzen ekler."
+features.miniDungeonTravelStop.title,Yolculuk kesintileri
+features.miniDungeonTravelStop.note,Hızlı yolculuğu hangi mini yerlerin duraklatacağını belirler.
+features.miniDungeonTravelStop.all,Tüm yerler
+features.miniDungeonTravelStop.delves,Yalnız yeraltı
+features.miniDungeonTravelStop.toast,Yalnız bildirim
+features.miniDungeonTravelStop.off,Kapalı
+miniLoc.ruined_gatehouse.name,Harap Kapı Evi
+miniLoc.yokudan_sun_citadel.name,Güneş Yanığı Kale
+miniLoc.imperial_border_bastion.name,Sınır Burcu Harabesi
+miniLoc.marble_arch_sanctum.name,Mermer Kemer Kutsal Alanı
+miniLoc.canopy_temple_ruin.name,Yosunlu Tapınak Harabesi
+miniLoc.moorland_mausoleum.name,Bozkır Türbesi
+miniLoc.nordic_barrow_mouth.name,Nordik Höyük Ağzı
+miniLoc.frost_crag_undercroft.name,Donkayası Mahzeni
+miniLoc.velothi_ancestral_tomb.name,Ata Mezarı
+miniLoc.basalt_ash_sanctum.name,Bazalt Kül Kutsal Alanı
+miniLoc.red_mesa_vault.name,Kızıl Yayla Mahzeni
+miniLoc.sunken_mire_crypt.name,Batık Bataklık Mahzeni
+miniDungeons.spotted.gatehouse,Yıpranmış bir kapı evi {direction} yönünde yaklaşık {distance} m ötede yükseliyor.
+miniDungeons.spotted.barrow,Karanlık bir höyük ağzı {direction} yönünde yaklaşık {distance} m ötede açılıyor.
+miniDungeons.spotted.mausoleum,Sessiz taş kemerler {direction} yönünde yaklaşık {distance} m ötede yükseliyor.
+miniDungeons.spotted.citadel,Güneşten ağarmış surlar {direction} yönünde yaklaşık {distance} m ötedeki sırtı taçlandırıyor.
+miniDungeons.spotted.sanctum,Eski oymalı taş işçiliği {direction} yönünde yaklaşık {distance} m ötede duruyor.
+miniDungeons.spotted.cavern,Gölgeli bir yarık {direction} yönünde yaklaşık {distance} m ötedeki yamacı yarıyor.
+features.dffWodExpanded.title,Sınır gözetleme kuleleri ve simgeler
+features.dffWodExpanded.note,"Çevrimdışı tüm 71 bölgede belirlenimci gözetleme kuleleri, sunaklar, monolitler, harabeler ve kamplar ekler. Temel World of Daggerfall kapalıyken de çalışır."
+features.dffWodExpanded.off,Kapalı
+features.dffWodExpanded.sparse,Seyrek
+features.dffWodExpanded.standard,Standart
+features.dffWodExpanded.dense,Yoğun
+living.adventurer.intimidated,"{name} sana temkinli bir bakış atar, silahını indirip bir adım geri çekilir."
+living.roadAdv.hireTagDuelRespect,Düellocunun saygısı: %20 indirim!
+living.roadAdv.optionRecruitDuelRespect,Yanında yolculuk edip savaşması için kirala ({gold}a/gün - düellocunun saygısı -%20).
+features.dffRoadsidePosts.title,Yol boyu karakollar ve menziller
+features.dffRoadsidePosts.note,"Kara yolları boyunca gözetleme kuleleri, ahşap karakollar ve yol menzilleri yerleştirir. Yakınlarda bir suç işlemediğiniz veya aranmadığınız sürece nöbetçiler ve yolcular yolculuğu bölmez."
+features.dffRoadsidePosts.off,Kapalı
+features.dffRoadsidePosts.empty,Boş harabeler
+features.dffRoadsidePosts.populated,Yerleşimli
+frontier.door.barred,Ağır sürgü içeriden sıkıca tutuyor.
+frontier.watch.wanted,Dur! Bu eyalette aranıyorsun!
+frontier.role.watchman,Yol Gözcüsü
+frontier.role.traveler,Menzil Yolcusu
+frontier.role.ranger,Sınır Korucusu
+frontier.role.pilgrim,Tapınak Hacısı
+frontier.bark.watchman,"Yoldan ayrılma, yolcu. Kilometre taşlarının ötesindeki yaban diyarlarda eşkıyalar kol gezer."
+frontier.bark.ranger,Patikanın dışına çıkarken dikkatli bas. Eski harabeler alacakaranlıktan sonra nadiren uyur.
+frontier.bark.pilgrim,İlahlar bu uzak yollarda adımlarını korusun.
+frontier.door.cleared,Temizlendi
+frontier.strongbox.empty,Boş
+frontier.strongbox.alreadyLooted,Demir sandık boş.
+frontier.traveler.header,=== MENZİL YOLCUSU ===
+frontier.traveler.greet,"Selam olsun, yolcu! Bir sonraki fersahtan önce ateş başında mı dinleniyorsun? Takas edecek fazla erzağım var."
+frontier.traveler.rumor1,Taşların ötesindeki eski kaleler ve büyücü kuleleri eşkıyaları ve daha beterini çekti. Surlara dikkat et.
+frontier.traveler.rumor2,Kervanlar bugünlerde taş yollardan ayrılmıyor; derin yaban canavarlara ve kanun kaçaklarına ait.
+frontier.traveler.rumor3,Yıkık duvarların yakınında demir çemberli sandıklara bak — yağmacılar zulalarını nadiren iyi korur.
+frontier.traveler.rumor4,"Yolda alacakaranlığa yakalandığında menzildeki sıcak bir ocak, yağmur altında kamp kurmaktan iyidir."
+merchant.wayfaring.name,Gezgin Tüccar
+merchant.wayfaring.header,=== GEZGİN TÜCCAR ===
+merchant.wayfaring.unavailable,Tüccar ticaret arayüzü kullanılamıyor.
+merchant.wayfaring.greet1,"Yolda ne güzel bir karşılaşma, yolcu! Mallarıma göz atmak ister misin?"
+merchant.wayfaring.greet2,"Yol erzağı, iksirler ve ticaret malları — hepsi adil fiyata."
+merchant.wayfaring.optRumors,3. [Söylentiler] Yollar ve tehlikeler hakkında bilgi al
+merchant.wayfaring.optLeave,"4. [Ayrıl] Hoşça kal, iyi yolculuklar"
+merchant.wayfaring.rumor1,Haydutlar son zamanlarda kırsal yollarda daha cüretkâr oldu. Kılıcını hazır tut.
+merchant.wayfaring.rumor2,Tepelerdeki kadim harabelerin hâlâ aramaya cesaret edenler için dokunulmamış hazineler sakladığını duydum.
+merchant.wayfaring.rumor3,Kıyıdan fırtınalar hızla kopup geliyor. Karanlık çökmeden bir han ya da menzil bulsan iyi olur.
+merchant.wayfaring.rumor4,Büyük şehirler arasında ticaret canlı — kaliteli çelik ve simya otları iyi akçe ediyor.
+merchant.wayfaring.noCoin,Tüccarın tüm bu mallar için yeterli sikkesi yok.
+frontier.door.barredTag,Sürgülü

@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,自宅の宝箱から {count} 個のアイテ
 housing.offline.chestsRescuedPack,自宅の宝箱から {count} 個のアイテムを荷物袋へ安全に移動しました。
 starfall.offline.pausedWarning,流れ星が静まり返ります — 「星降り（オフライン）」がオフの間、モーウェンのクエストは一時停止します。
 combat.stamina.overEncumberedSprint,荷が重すぎて走れない。
+features.miniDungeonsEntrances.title,遺跡の入口とミニダンジョン
+features.miniDungeonsEntrances.note,荒野に12の地域固有の関所跡・墳丘墓・霊廟・地下室を追加します。
+features.miniDungeonTravelStop.title,移動の中断
+features.miniDungeonTravelStop.note,高速移動をどのミニロケーションで一時停止するかを制御します。
+features.miniDungeonTravelStop.all,すべて
+features.miniDungeonTravelStop.delves,地下のみ
+features.miniDungeonTravelStop.toast,通知のみ
+features.miniDungeonTravelStop.off,オフ
+miniLoc.ruined_gatehouse.name,崩れた関所
+miniLoc.yokudan_sun_citadel.name,陽に焼けた城塞
+miniLoc.imperial_border_bastion.name,国境砦の廃墟
+miniLoc.marble_arch_sanctum.name,大理石のアーチ聖域
+miniLoc.canopy_temple_ruin.name,草木に覆われた神殿跡
+miniLoc.moorland_mausoleum.name,荒野の霊廟
+miniLoc.nordic_barrow_mouth.name,ノルドの墳丘墓入口
+miniLoc.frost_crag_undercroft.name,凍岩の地下室
+miniLoc.velothi_ancestral_tomb.name,祖先の墓
+miniLoc.basalt_ash_sanctum.name,玄武岩の灰の聖域
+miniLoc.red_mesa_vault.name,赤岩台地の宝物庫
+miniLoc.sunken_mire_crypt.name,沈んだ湿地の地下墓所
+miniDungeons.spotted.gatehouse,風化した関所が{direction}約{distance}m先に見えます。
+miniDungeons.spotted.barrow,暗い墳丘墓の入口が{direction}約{distance}m先に開いています。
+miniDungeons.spotted.mausoleum,静寂な石の地下室が{direction}約{distance}m先にそびえています。
+miniDungeons.spotted.citadel,陽に焼けた城壁が{direction}約{distance}m先の尾根に連なっています。
+miniDungeons.spotted.sanctum,古い彫石の遺構が{direction}約{distance}m先に佇んでいます。
+miniDungeons.spotted.cavern,影に覆われた裂け目が{direction}約{distance}m先の斜面を割っています。
+features.dffWodExpanded.title,辺境の見張り塔とランドマーク
+features.dffWodExpanded.note,オフラインで全71地域に決定論的な見張り塔・祠・巨石・遺跡・野営地を追加します。基本の World of Daggerfall がオフでも単独動作します。
+features.dffWodExpanded.off,オフ
+features.dffWodExpanded.sparse,少なめ
+features.dffWodExpanded.standard,標準
+features.dffWodExpanded.dense,多め
+living.adventurer.intimidated,{name}は警戒しながらあなたを見つめ、武器を下ろして一歩下がった。
+living.roadAdv.hireTagDuelRespect,決闘者の敬意：20%割引！
+living.roadAdv.optionRecruitDuelRespect,旅と戦いの仲間として雇う（{gold}G/日・決闘者の敬意 -20%）。
+features.dffRoadsidePosts.title,街道の砦と宿駅
+features.dffRoadsidePosts.note,陸路沿いに見張り塔、木造の前哨基地、宿駅を配置します。近くで犯罪を犯すかお尋ね者でない限り、衛兵や旅人が旅を妨げることはありません。
+features.dffRoadsidePosts.off,オフ
+features.dffRoadsidePosts.empty,無人の廃墟
+features.dffRoadsidePosts.populated,駐留あり
+frontier.door.barred,重い閂が内側から固く掛けられている。
+frontier.watch.wanted,止まれ！お前はこの地方のお尋ね者だ！
+frontier.role.watchman,街道の番人
+frontier.role.traveler,宿駅の旅人
+frontier.role.ranger,辺境のレンジャー
+frontier.role.pilgrim,祠の巡礼者
+frontier.bark.watchman,街道から外れるな、旅人よ。道標の先の荒野には盗賊が潜んでいる。
+frontier.bark.ranger,小道を外れるなら足音に気をつけろ。古い遺跡は夕暮れ後に眠ることは滅多にない。
+frontier.bark.pilgrim,この遠い道のりでも、聖霊たちがあなたの歩みを見守ってくださいますように。
+frontier.door.cleared,制圧済み
+frontier.strongbox.empty,空
+frontier.strongbox.alreadyLooted,鉄張りの金庫は空だ。
+frontier.traveler.header,=== 宿駅の旅人 ===
+frontier.traveler.greet,やあ、旅人！次の里へ向かう前に焚き火で一休みかい？余った物資なら少し分けられるぞ。
+frontier.traveler.rumor1,道標の先の古い砦や魔術師の塔には盗賊やもっと厄介な連中が集まっている。胸壁の上にも気をつけな。
+frontier.traveler.rumor2,近ごろ隊商は石畳の街道から離れない。奥地の荒野は獣と無法者の縄張りさ。
+frontier.traveler.rumor3,崩れた壁の近くで鉄張りの金庫を探してみな。略奪者どもは隠し場所の番が甘いものさ。
+frontier.traveler.rumor4,道中で夕暮れに追いつかれたなら、雨の中で野宿するより宿駅の暖かい炉端が一番だ。
+merchant.wayfaring.name,行商人
+merchant.wayfaring.header,=== 行商人 ===
+merchant.wayfaring.unavailable,商人の取引画面は利用できません。
+merchant.wayfaring.greet1,街道でのよい出会いだな、旅人！品物を見ていかないか？
+merchant.wayfaring.greet2,旅の物資に薬、交易品まで――どれも良心的な値段だよ。
+merchant.wayfaring.optRumors,3. [噂話] 街道や危険について尋ねる
+merchant.wayfaring.optLeave,4. [立ち去る] さらば、よい旅を
+merchant.wayfaring.rumor1,近ごろ田舎の街道で盗賊が大胆になっている。いつでも剣を抜けるようにしておけ。
+merchant.wayfaring.rumor2,丘の古代遺跡には、探す度胸のある者を待つ手つかずの財宝がまだ眠っているそうだ。
+merchant.wayfaring.rumor3,海辺から嵐がすぐ押し寄せてくる。暗くなる前に宿屋か宿駅を見つけたほうがいい。
+merchant.wayfaring.rumor4,大都市同士の交易は盛んだ。上等な鋼と錬金術の薬草はいい値で売れるよ。
+merchant.wayfaring.noCoin,商人はその品すべてを買い取るだけの所持金がない。
+frontier.door.barredTag,かんぬき固定

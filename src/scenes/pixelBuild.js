@@ -14,6 +14,7 @@ import { blockSolids } from '../world/flatFields.js';
 import { BODY } from '../world/windmillMesh.js';
 import { boxNearGate, gateSiteTest, pointNearGate, WOD_FLAT_GATE_CLEAR_M } from '../world/gate/gateClearance.js';
 import { boxNearPath, pointNearPath, UNITS_PER_METRE, WOD_PIECE_ROAD_CLEAR, wodPiecewise, wodSiteClear, wodSiteFootprint } from '../world/road/roadClearance.js';
+import { expandedSiteFootprint } from '../world/worldOfDaggerfall/wodExpandedPrefabs.js';
 import { buildingKeysOfType, castleEntranceOf, siegeFieldOf } from '../systems/siegeField.js';
 import { buildingSummaries } from '../world/buildingSummaries.js';
 import { buildWaterIndices, waterSwitchOn } from '../render/waterSurface.js';
@@ -77,6 +78,15 @@ import { FOREST_STAMP, isTreeRecord, sinkFelled } from './treeHost.js';   // AUD
 import { seatFlora, standsOnGround, warmFlora } from './floraSeat.js';   // FLORA-GROUND, THE RINGS: every plant drawn on the ground its pixel draws
 import { isWardenTown } from '../systems/wagon/wagonWarden.js';
 import { isWodShrub, rockSeatDrop, WOD_ROCK_SITES, wodLightPosition, wodLightProperties } from '../world/worldOfDaggerfall/wodLocationObjects.js';
+import { pickFrontierSite } from '../world/frontier/frontierPicker.js';
+import { buildFrontierRmbData } from '../world/frontier/frontierRmb.js';
+import { buildFrontierCenterpieceData, isCenterpieceSkippedModel } from '../world/frontier/frontierCenterpiece.js';
+import { isBlacklistedFrontierModel } from '../world/frontier/frontierRegistry.js';
+import { layoutRmbBlock } from '../world/rmbLayout.js';
+import { placeWodPicks } from '../world/worldOfDaggerfall/worldOfDaggerfall.js';
+import { regionRiskTierOf } from '../systems/regionRisk.js';
+import { ghostfenceBeside } from '../world/tamriel/ghostfence.js';
+import { redMountainLavaIn } from '../world/tamriel/redMountain.js';
 import { isYardTown } from '../systems/merchantYards.js';
 import { keyResolver, StaticBatchBuilder } from '../render/staticBatch.js';
 import { knownCriminal } from '../systems/standing.js';
@@ -350,6 +360,51 @@ export function createPixelBuild(host) {
         wodPicks = null;
       }
     }
+    let frontierPicks = null;
+    let frontierHeld = null;
+    const activeFrontierMode = typeof host.frontierMode === 'function'
+      ? host.frontierMode()
+      : (host.frontierMode ?? (typeof host.wodExpandedMode === 'function' ? host.wodExpandedMode() : host.wodExpandedMode) ?? 'off');
+    const activeRoadsideMode = typeof host.roadsidePostsMode === 'function'
+      ? host.roadsidePostsMode()
+      : (host.roadsidePostsMode ?? 'populated');
+    if (activeFrontierMode !== 'off' && !wodPicks?.length && !groundLocation) {
+      try {
+        const fPicks = pickFrontierSite({
+          mapPixelX: px,
+          mapPixelY: py,
+          hasLocation: !!groundLocation,
+          worldHeight: host.woods.getHeightMapValue(px, py),
+          regionIndex: maps.getRegionIndexAt(px, py),
+          climateIndex: maps.getClimateIndex(px, py),
+        }, {
+          mode: activeFrontierMode,
+          roadsideMode: activeRoadsideMode,
+          roads: terrainGen.roads(),
+          provinceKey: provinceAt(px, py)?.key ?? null,
+          riskTier: regionRiskTierOf(maps.getRegionIndexAt(px, py)),
+          hasCarvedWater: false,
+          bridges: null,
+          inGhostfence: !onTheBay(px, py) && ghostfenceBeside(px, py),
+          inLava: !onTheBay(px, py) && redMountainLavaIn(px, py),
+          hasStockPick: false,
+          hasLair: false,
+        });
+        if (fPicks.length) {
+          frontierPicks = fPicks;
+          frontierHeld = fPicks.map((p) => {
+            if (p.backend === 'rmb' || p.backend === 'centerpiece') {
+              const hit = boxNearGate(gateClear, px, py, p.rect.x * 6.4, p.rect.y * 6.4, (p.rect.x + p.rect.width) * 6.4, (p.rect.y + p.rect.height) * 6.4);
+              if (hit) gateLedger.refused = true;
+              return hit;
+            }
+            return !gateSite(p.prefabName, p.prefab, p.rect);
+          });
+        }
+      } catch (e) {
+        console.warn(`[frontier] pixel ${key}: ${e?.message ?? e}`);
+      }
+    }
     _pbMark('wodSettle');
     const climate = getWorldClimateSettings(maps.getClimateIndex(px, py));
     const climateBase = climate.climateType;
@@ -362,13 +417,24 @@ export function createPixelBuild(host) {
     // ghost rows keep edge normals central differences either way.
     const stride = strideFor(px, py);
     const arenaRoadsAt = terrainGen.arenaRoadsEpoch;   // TESA4: the Arena roads' layer this job is built with
-    const { yardPaths, yardGround, samples, tilemap, positions, normals, bed: carved, tilemapBytes, avg, nature, withRoads, paths, landProps, wodAverages, graht, beach, roadside, townGround, arenaRoads, bridges, meets } = await terrainGen.generate({
+    const { yardPaths, yardGround, samples, tilemap, positions, normals, bed: carved, tilemapBytes, avg, nature, withRoads, paths, landProps, wodAverages, frontierAverages, frontierRects, graht, beach, roadside, townGround, arenaRoads, bridges, meets } = await terrainGen.generate({
       px, py, stride, tilemap: seedTilemap, locationRect, hasLocation: !!groundLocation, climateType: climateBase,
       flattenAt: dfLocation?.capital?.flattenAt ?? null,   // TESA11: a capital over several pixels flattened to its centre's ground
       bed: waterOn,   // AUDIT WATER-NEXT P1: the bed under the water, carved on the worker with the grid
       // WOD2: the smoothing arms run in the kernel; FOREST1: and whether each pick is a SITE the woods close round (a camp, a
       // fort, a ruin - not a rock field or a mountain, AUDIT FOREST1 F1) and its whole footprint (its objects, F7)
-      wod: wodPicks ? { picks: wodPicks.map((p) => ({ flatten: p.flatten, rect: p.rect, hide: !wodPiecewise(p.prefabName), bounds: forests || jungle ? wodSiteFootprint(p.prefab, p.rect) : null })) } : null,   // AUDIT BANTHA1 LAY-4: the jungle keeps a site's own pieces' ground as the woods do
+      wod: wodPicks ? { picks: wodPicks.map((p) => ({ flatten: p.flatten, expandedFlatten: !!p.expandedFlatten, maxSlopeTan: p.maxSlopeTan || 0, rect: p.rect, hide: !wodPiecewise(p.prefabName), bounds: !wodPiecewise(p.prefabName) ? (p.expanded ? expandedSiteFootprint(p.prefab, p.rect) : wodSiteFootprint(p.prefab, p.rect)) : null })) } : null,   // AUDIT BANTHA1 LAY-4: clear WoD civilization footprints unconditionally (classic scatter, forests, jungle, lands)
+      frontier: frontierPicks ? { picks: frontierPicks.map((p) => ({
+        flatten: p.flatten,
+        expandedFlatten: !!p.expandedFlatten,
+        skirtTiles: p.skirtTiles ?? 3,
+        maxSlopeTan: p.maxSlopeTan || 0,
+        rect: p.rect,
+        hide: (p.backend === 'rmb' || p.backend === 'centerpiece') ? true : !wodPiecewise(p.prefabName),
+        bounds: (p.backend === 'rmb' || p.backend === 'centerpiece')
+          ? { xMin: Math.max(0, p.rect.x - 1), xMax: Math.min(128, p.rect.x + p.rect.width + 1), yMin: Math.max(0, p.rect.y - 1), yMax: Math.min(128, p.rect.y + p.rect.height + 1) }
+          : (!wodPiecewise(p.prefabName) ? expandedSiteFootprint(p.prefab, p.rect) : null),
+      })) } : null,
       // FOREST1: the woods' archive (the climate's summer one, which names its Trees) and whether this pixel's place is one they hide
       forests: forests ? { archive: climate.natureArchive, hidden: FOREST_HIDDEN_LOCATION_TYPES.has(groundLocation?.mapTableData?.locationType) } : null,
       ecotone: natureBorder,   // ECOTONE1: null unless a neighbour's nature differs
@@ -1037,12 +1103,22 @@ export function createPixelBuild(host) {
     // DaggerfallLocation, and a static door is RMBLayout's alone.
     const pixelWodLights = [];
     let wodSite = null;
+    let wodStoodInfo = null;
     let wodSpawners = null;
     const pixelRocks = [];   // PROF2: the Rocks and Mountains layouts' standing pieces, pixel-local boxes - Mining's anchors
     if (wodPicks && wodAverages) {
       // GATE-AGREE: the picks whose objects stand - a pick a clearing withholds levelled the ground above and stands nothing
-      const stood = wodPicks.filter((_, i) => !wodHeld[i]);
-      const place = wod.placements(stood, wodAverages.filter((_, i) => !wodHeld[i]));
+      // Also drop expanded picks rejected by the worker's slope guard (wodAverages[i] === NaN)
+      const stood = [];
+      const stoodAverages = [];
+      for (let i = 0; i < wodPicks.length; i++) {
+        if (wodHeld[i]) continue;
+        if (wodPicks[i]?.expanded && !Number.isFinite(wodAverages[i])) continue;
+        stood.push(wodPicks[i]);
+        stoodAverages.push(wodAverages[i]);
+      }
+      if (stood[0]) wodStoodInfo = { name: stood[0].prefabName, expanded: !!stood[0].expanded, rect: stood[0].rect };
+      const place = wod ? wod.placements(stood, stoodAverages) : placeWodPicks(stood, stoodAverages);
       const rockPick = (i) => WOD_ROCK_SITES.includes(stood[i]?.name);   // PROF2's rock sites; ROCK-SUNK: and the sites whose 60610 is a boulder
       const _roadsNow = terrainGen.roads();   // ROADS-CLEAR: null until the network lands - the roads sweep rebuilds this pixel then
       let _wodOffRoad = 0, _wodOffGate = wodPicks.length - stood.length;
@@ -1053,15 +1129,35 @@ export function createPixelBuild(host) {
         if (!gpu) continue;   // a model ARCH3D does not carry stands empty in DFU (no mesh, no collider)
         const cpu = wodRockUvs(cpuModels.get(m.modelId), m.matrix, m.modelId);   // FB1001-WODROCK (Mac: "Retexture them to be as detailed as possible"): a piece stretched 4x or more draws its planes unfolded at its pebble's own texel density (world/worldOfDaggerfall/wodRockUv.js) - new UVs only, its positions and indices the model's own arrays; a camp or a house is the same object
         const box = transformedAabb(archAabb(m.modelId, cpu.positions), m.matrix);
+        const pickMeta = stood[m.pick];
+        const sx = Math.hypot(m.matrix[0], m.matrix[1], m.matrix[2]);
+        const sy = Math.hypot(m.matrix[4], m.matrix[5], m.matrix[6]);
+        const sz = Math.hypot(m.matrix[8], m.matrix[9], m.matrix[10]);
+        const maxScale = Math.max(sx, sy, sz);
+        const isScaledBoulder = (m.modelId === 60610 || (m.modelId >= 60711 && m.modelId <= 60719)) && maxScale > 2.2;
+        if (pickMeta?.expanded) {
+          await remapSubMeshes(gpu.subMeshes, texRemap, climateArchive, pipeline, climateBase);
+          const isKit = String(pickMeta.prefabName ?? '').startsWith('DFF_WOD_');
+          const mcx = (box[0] + box[3]) * 0.5 / 6.4;
+          const mcz = (box[2] + box[5]) * 0.5 / 6.4;
+          const r = pickMeta.rect;
+          const outsideRect = r && (mcx < r.x || mcx > r.x + r.width || mcz < r.y || mcz > r.y + r.height);
+          if (isKit || (outsideRect && !isScaledBoulder)) {
+            const dy = lowestGroundUnder(samples, box) - box[1];
+            if (Number.isFinite(dy)) { m.matrix[13] += dy; box[1] += dy; box[4] += dy; }
+          }
+        }
         // WOD-BUSH (2026-10-01, Mac: "World of daggerfall bush props float above the ground in bandit camps"): the
         // layouts' shrub stands on the DRAWN ground. The mod stands every object on the site's average plus the
         // author's own height, and the ground is levelled to that average only inside the site's rect - the band past
         // it is eased toward it (flattenForLocation), and the shrubs ring the site in that band, at heights the
         // author read off the ground of the one place they were laid out. They hung over ground falling away (DFU's
         // too). Its mesh's foot goes to the lowest ground under the middle of its footprint, collider and all.
-        if (isWodShrub(m.modelId, stood[m.pick]?.name)) {   // ROCK-SUNK (2026-10-02, the field: "Insane glitched geometry over at Hadus"): the rock fields build their outcrops of the same model - boulders scaled 5.6 to 95, set into the piles on purpose - and standing those on their lowest corner raised shards hundreds of metres into the sky round Hadus; a Rocks or Mountains site keeps the mod's height (world/worldOfDaggerfall/wodLocationObjects.js isWodShrub)
-          const dy = lowestGroundUnder(samples, box) - box[1];
-          m.matrix[13] += dy; box[1] += dy; box[4] += dy;
+        if (!isScaledBoulder) {
+          if (isWodShrub(m.modelId, stood[m.pick]?.name)) {   // ROCK-SUNK (2026-10-02, the field: "Insane glitched geometry over at Hadus"): the rock fields build their outcrops of the same model - boulders scaled 5.6 to 95, set into the piles on purpose - and standing those on their lowest corner raised shards hundreds of metres into the sky round Hadus; a Rocks or Mountains site (and giant cave boulders scaled > 2.2x) keeps the mod's height (world/worldOfDaggerfall/wodLocationObjects.js isWodShrub)
+            const dy = lowestGroundUnder(samples, box) - box[1];
+            m.matrix[13] += dy; box[1] += dy; box[4] += dy;
+          }
         }
         // ROCK-SEAT (world/worldOfDaggerfall/wodLocationObjects.js rockSeatDrop): a rock field's piece hanging over ground that falls away
         // under it is lowered into the ground - its open underside never stands in the air; one in the ground stays put
@@ -1084,7 +1180,19 @@ export function createPixelBuild(host) {
         late.add(key, cpu.positions, cpu.indices, m.matrix, { translation: wodBucket });   // CreateDaggerfallMeshGameObject's MeshCollider - ROCK-CLEAR: through the gate
         await breather.breathe();
       }
+      const expSiteForSnap = stood.find((p) => p?.expanded && p.rect);
+      const snapExpandedBase = (base) => {
+        if (!expSiteForSnap || !base) return;
+        const r = expSiteForSnap.rect;
+        const tx = base[0] / 6.4;
+        const tz = base[2] / 6.4;
+        if (tx < r.x || tx > r.x + r.width || tz < r.y || tz > r.y + r.height) {
+          const gy = surfaceHeightAt(samples, Math.max(0, Math.min(TERRAIN_SIZE, base[0])), Math.max(0, Math.min(TERRAIN_SIZE, base[2])));
+          if (Number.isFinite(gy)) base[1] = gy;
+        }
+      };
       for (const f of place.flats) {
+        snapExpandedBase(f.base);
         if (pointNearPath(_roadsNow, px, py, f.base[0] * UNITS_PER_METRE, f.base[2] * UNITS_PER_METRE, WOD_PIECE_ROAD_CLEAR)) { _wodOffRoad++; continue; }   // ROADS-CLEAR: and a flat on one
         // VERGE1: and under clear roadsides, nor one whose picture reaches the road - its half width (its own scale on
         // DFU's record size) past the pieces' margin, the wild's flats' disc
@@ -1099,12 +1207,17 @@ export function createPixelBuild(host) {
       // lifted and coloured by the mod's own two switches. A Unity Light
       // burns at every hour, so these are not the lanterns' night list.
       for (const f of place.lights) {
-        const pos = wodLightPosition(f.base, f.record, lightSize(f.record), f.scale.y);
+        snapExpandedBase(f.base);
+        const sz = lightSize(f.record);
+        const pos = wodLightPosition(f.base, f.record, sz, f.scale.y);
         const light = wodLightProperties(f.record);
         pixelWodLights.push({
           x: pos[0], y: pos[1], z: pos[2], range: light.range,
           color: [light.color[0] * light.intensity, light.color[1] * light.intensity, light.color[2] * light.intensity],
         });
+        if (isHearthFlat(LIGHTS_ARCHIVE, f.record)) {
+          pixelHearths.push([pos[0], pos[1], pos[2], f.base[1], sz.w * f.scale.x, sz.h * f.scale.y]);
+        }
       }
       // AddAnimalAudioSource: RMBLayout's table (LocationHelper.cs:1481-1515),
       // so the town animals' own list carries them.
@@ -1119,6 +1232,7 @@ export function createPixelBuild(host) {
         wodSpawners = [];
         const oidSeen = new Map();   // AUDIT WOD7: a layout may number two markers alike (WOD_Nature_01's two bears, WOD_Ruins_04's three warriors, all 0)
         for (const s of place.spawners) {
+          snapExpandedBase(s.base);
           const t = await getTexture(s.archive);
           const h = s.record < t.recordCount ? billboardSize(t, s.record).h : 0;
           const centre = [s.base[0], s.base[1] + (h * s.scaleY) / 2, s.base[2]];
@@ -1128,8 +1242,392 @@ export function createPixelBuild(host) {
       }
       if (_wodOffRoad) console.log(`[wod] pixel ${key}: ${_wodOffRoad} piece(s) kept off the road`);   // ROADS-CLEAR
       if (_wodOffGate) console.log(`[wod] pixel ${key}: ${_wodOffGate} piece(s) or site(s) kept off a breach's clearing`);   // GATE-CLEAR; GATE-AGREE: a held site counts
-      const site = [...wodPicks].reverse().find((p) => p.flatten);
-      if (site) wodSite = { xMin: site.rect.x, xMax: site.rect.x + site.rect.width, yMin: site.rect.y, yMax: site.rect.y + site.rect.height };
+      const site = [...stood].reverse().find((p) => p.flatten);
+      if (site) {
+        const fp = site.expanded ? expandedSiteFootprint(site.prefab, site.rect) : wodSiteFootprint(site.prefab, site.rect);
+        wodSite = {
+          xMin: Math.max(0, Math.floor(fp.xMin - 0.5)),
+          xMax: Math.min(128, Math.ceil(fp.xMax + 0.5)),
+          yMin: Math.max(0, Math.floor(fp.yMin - 0.5)),
+          yMax: Math.min(128, Math.ceil(fp.yMax + 0.5)),
+        };
+      }
+    }
+    let frontierSite = null;
+    let frontierStronghold = null;
+    let frontierSpawners = null;
+    let frontierPopulation = null;
+    if (frontierPicks && frontierAverages) {
+      const stood = [];
+      const stoodAverages = [];
+      for (let i = 0; i < frontierPicks.length; i++) {
+        if (frontierHeld[i]) continue;
+        if (!Number.isFinite(frontierAverages[i])) continue;
+        const fp = frontierPicks[i];
+        const r = frontierRects?.[i] ?? fp.rect;
+        const rectMoved = !!r && !!fp.rect && (r.x !== fp.rect.x || r.y !== fp.rect.y || r.width !== fp.rect.width || r.height !== fp.rect.height);
+        if (rectMoved && (fp.backend === 'rmb' || fp.backend === 'centerpiece')) {
+          if (boxNearGate(gateClear, px, py, r.x * 6.4, r.y * 6.4, (r.x + r.width) * 6.4, (r.y + r.height) * 6.4)) {
+            gateLedger.refused = true;
+            continue;
+          }
+        }
+        stood.push(rectMoved ? { ...fp, rect: r } : fp);
+        stoodAverages.push(frontierAverages[i]);
+      }
+      if (stood.length && (stood[0].backend === 'rmb' || stood[0].backend === 'centerpiece')) {
+        const primary = stood[0];
+        const isCenterpiece = primary.backend === 'centerpiece';
+        const dfBlock = blocks?.getBlockByName?.(primary.blockName) ?? null;
+        if (dfBlock) {
+          const preSeen = new Set();
+          if (isCenterpiece) {
+            const subRec = Number.isInteger(primary.subRecordIndex)
+              ? dfBlock.rmbBlock?.subRecords?.[primary.subRecordIndex]
+              : null;
+            for (const obj of subRec?.exterior?.block3dObjectRecords ?? []) {
+              const idNum = Number(obj.modelIdNum);
+              if (!Number.isFinite(idNum) || isCenterpieceSkippedModel(idNum) || preSeen.has(idNum)) continue;
+              preSeen.add(idNum);
+              await getGpuMesh(idNum, () => breather.breathe());
+            }
+          } else {
+            const preLaid = layoutRmbBlock(dfBlock);
+            for (const pm of preLaid.models) {
+              const idNum = Number(pm.modelIdNum);
+              if (!Number.isFinite(idNum) || isBlacklistedFrontierModel(idNum) || preSeen.has(idNum)) continue;
+              preSeen.add(idNum);
+              await getGpuMesh(idNum, () => breather.breathe());
+            }
+          }
+          const rmb = isCenterpiece
+            ? buildFrontierCenterpieceData(dfBlock, (id) => cpuModels.get(id), primary.seed ?? primary.locationID ?? 0, primary)
+            : buildFrontierRmbData(dfBlock, (id) => cpuModels.get(id), primary.seed ?? primary.locationID ?? 0, primary);
+          if (rmb) {
+          const yawRad = Number.isFinite(primary.yawRad) ? primary.yawRad : 0;
+          const originX = (primary.rect.x + primary.rect.width * 0.5) * 6.4;
+          const originZ = (primary.rect.y + primary.rect.height * 0.5) * 6.4;
+          let baseY = stoodAverages[0] * worldHeight;
+          const probeMatrix = trs(originX, baseY, originZ, 0, yawRad * (180 / Math.PI), 0);
+          let wMinX = Infinity, wMaxX = -Infinity, wMinZ = Infinity, wMaxZ = -Infinity;
+          for (const pm of rmb.models) {
+            const cpu = cpuModels.get(pm.modelIdNum);
+            if (!cpu?.positions) continue;
+            const b = transformedAabb(archAabb(pm.modelIdNum, cpu.positions), multiply(probeMatrix, pm.matrix));
+            if (b[0] < wMinX) wMinX = b[0];
+            if (b[3] > wMaxX) wMaxX = b[3];
+            if (b[2] < wMinZ) wMinZ = b[2];
+            if (b[5] > wMaxZ) wMaxZ = b[5];
+          }
+          if (Number.isFinite(wMinX) && Number.isFinite(wMaxX) && Number.isFinite(wMinZ) && Number.isFinite(wMaxZ)) {
+            const minGround = lowestGroundUnder(samples, [
+              Math.max(0, wMinX),
+              baseY,
+              Math.max(0, wMinZ),
+              Math.min(TERRAIN_SIZE, wMaxX),
+              baseY + 1,
+              Math.min(TERRAIN_SIZE, wMaxZ),
+            ]);
+            if (Number.isFinite(minGround) && minGround < baseY) {
+              baseY = Math.max(baseY - 1.5, minGround);
+            }
+          }
+          if (isCenterpiece) {
+            baseY -= 0.10;
+          }
+          const shMatrix = trs(originX, baseY, originZ, 0, yawRad * (180 / Math.PI), 0);
+          const xformPt = (pt) => [
+            shMatrix[0] * pt[0] + shMatrix[4] * pt[1] + shMatrix[8] * pt[2] + shMatrix[12],
+            shMatrix[1] * pt[0] + shMatrix[5] * pt[1] + shMatrix[9] * pt[2] + shMatrix[13],
+            shMatrix[2] * pt[0] + shMatrix[6] * pt[1] + shMatrix[10] * pt[2] + shMatrix[14],
+          ];
+          const xformDir = (d) => [
+            shMatrix[0] * d[0] + shMatrix[4] * d[1] + shMatrix[8] * d[2],
+            shMatrix[1] * d[0] + shMatrix[5] * d[1] + shMatrix[9] * d[2],
+            shMatrix[2] * d[0] + shMatrix[6] * d[1] + shMatrix[10] * d[2],
+          ];
+          const xformBox = (aabb) => {
+            const b = transformedAabb([aabb.min[0], aabb.min[1], aabb.min[2], aabb.max[0], aabb.max[1], aabb.max[2]], shMatrix);
+            return { min: [b[0], b[1], b[2]], max: [b[3], b[4], b[5]] };
+          };
+          const frontierBucket = onFloatingFrame(host.state, ((o) => () => host.state.pixelTranslation(px, py, o))([0, 0, 0]));
+          for (const pm of rmb.models) {
+            const gpu = await getGpuMesh(pm.modelIdNum, () => breather.breathe());
+            const cpu = cpuModels.get(pm.modelIdNum);
+            if (!gpu || !cpu) continue;
+            await remapSubMeshes(gpu.subMeshes, texRemap, climateArchive, pipeline, climateBase);
+            const mat = multiply(shMatrix, pm.matrix);
+            const box = transformedAabb(archAabb(pm.modelIdNum, cpu.positions), mat);
+            if (boxNearGate(gateClear, px, py, box[0], box[2], box[3], box[5])) { gateLedger.refused = true; continue; }
+            gateLedger.reach.push(box[0], box[2], box[3], box[5], 0);
+            unionBox(box);
+            const entry = { gpu, local: mat, _box: box, _order: pm.modelIdNum };
+            models.push(entry);
+            if (cpu.normals && cpu.uvs) { addStatic(cpu, mat, false); entry._batched = true; }
+            late.add(key, cpu.positions, cpu.indices, mat, { translation: frontierBucket });
+            await breather.breathe();
+          }
+          for (const f of rmb.flats) {
+            const fp = xformPt(f.pos);
+            if (pointNearGate(gateClear, px, py, fp[0], fp[2], WOD_FLAT_GATE_CLEAR_M)) { gateLedger.refused = true; continue; }
+            gateLedger.reach.push(fp[0], fp[2], fp[0], fp[2], WOD_FLAT_GATE_CLEAR_M);
+            if (isStandFlat(f.archive, f.record)) pixelStandFlats.push({ archive: f.archive, record: f.record, x: fp[0], y: fp[1], z: fp[2] });
+            else addFlat(f.archive, f.record, fp[0], fp[1], fp[2]);
+            if (isHearthFlat(f.archive, f.record)) {
+              const sz = lightSize(f.record);
+              pixelHearths.push([fp[0], fp[1] + sz.h * 0.5, fp[2], fp[1], sz.w, sz.h]);
+            }
+          }
+          for (const l of rmb.lights) {
+            const lp = xformPt(l.pos);
+            const light = wodLightProperties(l.record);
+            pixelWodLights.push({
+              x: lp[0], y: lp[1], z: lp[2], range: light.range,
+              color: [light.color[0] * light.intensity, light.color[1] * light.intensity, light.color[2] * light.intensity],
+            });
+          }
+          // Render physical exterior strongbox (3D chest 41811, fallback 216:0 flat)
+          const sbPos = xformPt(rmb.strongbox.pos);
+          const sbGroundY = surfaceHeightAt(
+            samples,
+            Math.max(0, Math.min(TERRAIN_SIZE, sbPos[0])),
+            Math.max(0, Math.min(TERRAIN_SIZE, sbPos[2])),
+            1,
+          );
+          if (Number.isFinite(sbGroundY)) sbPos[1] = sbGroundY;
+          const sbYaw = (rmb.strongbox.yaw || 0) + yawRad;
+          const sbGpu = await getGpuMesh(41811, () => breather.breathe());
+          const sbCpu = sbGpu ? cpuModels.get(41811) : null;
+          if (sbGpu && sbCpu) {
+            await remapSubMeshes(sbGpu.subMeshes, texRemap, climateArchive, pipeline, climateBase);
+            const sbMat = trs(sbPos[0], sbPos[1], sbPos[2], 0, sbYaw * (180 / Math.PI), 0);
+            const sbBox = transformedAabb(archAabb(41811, sbCpu.positions), sbMat);
+            const sbLift = sbPos[1] - sbBox[1];
+            if (Number.isFinite(sbLift) && Math.abs(sbLift) > 0.01 && Math.abs(sbLift) < 2.0) {
+              sbMat[13] += sbLift; sbBox[1] += sbLift; sbBox[4] += sbLift;
+            }
+            unionBox(sbBox);
+            const sbEntry = { gpu: sbGpu, local: sbMat, _box: sbBox, _order: 41811 };
+            models.push(sbEntry);
+            if (sbCpu.normals && sbCpu.uvs) { addStatic(sbCpu, sbMat, false); sbEntry._batched = true; }
+            late.add(key, sbCpu.positions, sbCpu.indices, sbMat, { translation: frontierBucket });
+          } else {
+            addFlat(216, 0, sbPos[0], sbPos[1], sbPos[2]);
+          }
+          const xformDoor = (d) => ({
+            pos: xformPt(d.pos),
+            normal: xformDir(d.normal),
+            size: d.size,
+            yaw: (d.yaw || 0) + yawRad,
+            aabb: xformBox(d.aabb),
+          });
+          const structId = primary.prefabName || primary.blockName;
+          const siteKey = `${px},${py}:${structId}`;
+          frontierStronghold = {
+            siteKey,
+            px,
+            py,
+            id: structId,
+            backend: primary.backend,
+            blockName: primary.blockName,
+            ...(Number.isInteger(primary.subRecordIndex) ? { subRecordIndex: primary.subRecordIndex } : {}),
+            family: primary.family ?? rmb.family,
+            name: primary.name ?? rmb.name,
+            restyleSet: primary.restyleSet ?? rmb.restyleSet,
+            interiorType: primary.interiorType ?? rmb.interiorType,
+            rect: primary.rect,
+            baseY,
+            yawRad,
+            seed: primary.seed ?? primary.locationID ?? 0,
+            climateBase,
+            regionIndex: maps.getRegionIndexAt(px, py),
+            center: [originX, baseY, originZ],
+            primaryDoor: rmb.primaryDoor ? xformDoor(rmb.primaryDoor) : null,
+            barredDoors: rmb.barredDoors.map(xformDoor),
+            strongbox: {
+              pos: sbPos,
+              yaw: sbYaw,
+              aabb: { min: [sbPos[0] - 0.7, sbPos[1], sbPos[2] - 0.7], max: [sbPos[0] + 0.7, sbPos[1] + 1.2, sbPos[2] + 0.7] },
+              seed: rmb.strongbox.seed,
+              lockValue: rmb.strongbox.lockValue,
+            },
+            garrison: rmb.garrison.map((g) => {
+              const gp = xformPt([g.x, g.y, g.z]);
+              return {
+                id: g.id,
+                x: gp[0],
+                y: gp[1],
+                z: gp[2],
+                yaw: (g.yaw || 0) + yawRad,
+                layer: g.layer,
+                stage: g.stage,
+                mobileType: g.mobileType,
+                isCommander: !!g.isCommander,
+                role: g.role,
+              };
+            }),
+          };
+          frontierSite = {
+            key: siteKey,
+            id: structId,
+            name: primary.name ?? structId,
+            blockName: primary.blockName,
+            family: primary.family ?? rmb.family,
+            backend: primary.backend,
+            role: primary.role ?? 'wild',
+            tier: 'stronghold',
+            rect: primary.rect,
+            expanded: true,
+          };
+          if (!wodStoodInfo) {
+            wodStoodInfo = {
+              id: structId,
+              name: structId,
+              displayName: primary.name ?? rmb.name,
+              blockName: primary.blockName,
+              family: primary.family ?? rmb.family,
+              tier: 'stronghold',
+              backend: primary.backend,
+              expanded: true,
+              frontier: true,
+              role: primary.role ?? 'wild',
+              rect: primary.rect,
+            };
+          }
+          if (!wodSite) {
+            wodSite = {
+              xMin: Math.max(0, primary.rect.x - 1),
+              xMax: Math.min(128, primary.rect.x + primary.rect.width + 1),
+              yMin: Math.max(0, primary.rect.y - 1),
+              yMax: Math.min(128, primary.rect.y + primary.rect.height + 1),
+            };
+          }
+          }
+        }
+      } else if (stood.length) {
+        const primary = stood[0];
+        frontierSite = {
+          key: `${px},${py}:${primary.prefabName}`,
+          name: primary.prefabName,
+          backend: primary.backend ?? 'prefab',
+          role: primary.role ?? 'wild',
+          tier: primary.tier ?? 'wild',
+          rect: primary.rect,
+          expanded: true,
+        };
+        if (!wodStoodInfo) {
+          wodStoodInfo = {
+            name: primary.prefabName,
+            expanded: true,
+            frontier: true,
+            role: primary.role ?? 'wild',
+            rect: primary.rect,
+          };
+        }
+        const popList = [];
+        for (const sp of stood) {
+          if (Array.isArray(sp.population) && sp.population.length) popList.push(...sp.population);
+        }
+        if (popList.length) frontierPopulation = popList;
+
+        const place = placeWodPicks(stood, stoodAverages);
+        const _roadsNow = terrainGen.roads();
+        const frontierBucket = onFloatingFrame(host.state, ((o) => () => host.state.pixelTranslation(px, py, o))([0, 0, 0]));
+        for (const m of place.models) {
+          const gpu = await getGpuMesh(m.modelId);
+          if (!gpu) continue;
+          const cpu = wodRockUvs(cpuModels.get(m.modelId), m.matrix, m.modelId);
+          const box = transformedAabb(archAabb(m.modelId, cpu.positions), m.matrix);
+          const pickMeta = stood[m.pick];
+          const sx = Math.hypot(m.matrix[0], m.matrix[1], m.matrix[2]);
+          const sy = Math.hypot(m.matrix[4], m.matrix[5], m.matrix[6]);
+          const sz = Math.hypot(m.matrix[8], m.matrix[9], m.matrix[10]);
+          const maxScale = Math.max(sx, sy, sz);
+          const isScaledBoulder = (m.modelId === 60610 || (m.modelId >= 60711 && m.modelId <= 60719)) && maxScale > 2.2;
+          await remapSubMeshes(gpu.subMeshes, texRemap, climateArchive, pipeline, climateBase);
+          const isKit = String(pickMeta?.prefabName ?? '').startsWith('DFF_WOD_');
+          const mcx = (box[0] + box[3]) * 0.5 / 6.4;
+          const mcz = (box[2] + box[5]) * 0.5 / 6.4;
+          const r = pickMeta?.rect;
+          const outsideRect = r && (mcx < r.x || mcx > r.x + r.width || mcz < r.y || mcz > r.y + r.height);
+          if (isKit || (outsideRect && !isScaledBoulder)) {
+            const dy = lowestGroundUnder(samples, box) - box[1];
+            if (Number.isFinite(dy)) { m.matrix[13] += dy; box[1] += dy; box[4] += dy; }
+          }
+          if (!isScaledBoulder && isWodShrub(m.modelId, pickMeta?.name)) {
+            const dy = lowestGroundUnder(samples, box) - box[1];
+            if (Number.isFinite(dy)) { m.matrix[13] += dy; box[1] += dy; box[4] += dy; }
+          }
+          if (boxNearPath(_roadsNow, px, py, box[0] * UNITS_PER_METRE, box[2] * UNITS_PER_METRE, box[3] * UNITS_PER_METRE, box[5] * UNITS_PER_METRE, WOD_PIECE_ROAD_CLEAR)) continue;
+          if (boxNearGate(gateClear, px, py, box[0], box[2], box[3], box[5])) { gateLedger.refused = true; continue; }
+          gateLedger.reach.push(box[0], box[2], box[3], box[5], 0);
+          unionBox(box);
+          const entry = { gpu, local: m.matrix, _box: box, _order: m.modelId };
+          models.push(entry);
+          if (cpu.normals && cpu.uvs) { addStatic(cpu, m.matrix, false, m.normalMatrix); entry._batched = true; }
+          late.add(key, cpu.positions, cpu.indices, m.matrix, { translation: frontierBucket });
+          await breather.breathe();
+        }
+        const snapFrontierBase = (base) => {
+          const r = primary.rect;
+          if (!r || !base) return;
+          const tx = base[0] / 6.4;
+          const tz = base[2] / 6.4;
+          if (tx < r.x || tx > r.x + r.width || tz < r.y || tz > r.y + r.height) {
+            const gy = surfaceHeightAt(samples, Math.max(0, Math.min(TERRAIN_SIZE, base[0])), Math.max(0, Math.min(TERRAIN_SIZE, base[2])));
+            if (Number.isFinite(gy)) base[1] = gy;
+          }
+        };
+        for (const f of place.flats) {
+          snapFrontierBase(f.base);
+          if (pointNearPath(_roadsNow, px, py, f.base[0] * UNITS_PER_METRE, f.base[2] * UNITS_PER_METRE, WOD_PIECE_ROAD_CLEAR)) continue;
+          if (vergeNet && !vergeClear(vergeNet, px, py, f.base[0], f.base[2], WOD_PIECE_ROAD_CLEAR / UNITS_PER_METRE + ((await halfWidthsOf(f.archive))[f.record] ?? 0) * f.scale.x)) continue;
+          if (pointNearGate(gateClear, px, py, f.base[0], f.base[2], WOD_FLAT_GATE_CLEAR_M)) { gateLedger.refused = true; continue; }
+          gateLedger.reach.push(f.base[0], f.base[2], f.base[0], f.base[2], WOD_FLAT_GATE_CLEAR_M);
+          if (f.scale.x === 1 && f.scale.y === 1 && isStandFlat(f.archive, f.record)) pixelStandFlats.push({ archive: f.archive, record: f.record, x: f.base[0], y: f.base[1], z: f.base[2] });
+          else if (f.scale.x === 1 && f.scale.y === 1) addFlat(f.archive, f.record, f.base[0], f.base[1], f.base[2]);
+          else addScaledFlat(f.archive, f.record, f.scale, f.base[0], f.base[1], f.base[2]);
+        }
+        for (const f of place.lights) {
+          snapFrontierBase(f.base);
+          const sz = lightSize(f.record);
+          const pos = wodLightPosition(f.base, f.record, sz, f.scale.y);
+          const light = wodLightProperties(f.record);
+          pixelWodLights.push({
+            x: pos[0], y: pos[1], z: pos[2], range: light.range,
+            color: [light.color[0] * light.intensity, light.color[1] * light.intensity, light.color[2] * light.intensity],
+          });
+          if (isHearthFlat(LIGHTS_ARCHIVE, f.record)) {
+            pixelHearths.push([pos[0], pos[1], pos[2], f.base[1], sz.w * f.scale.x, sz.h * f.scale.y]);
+          }
+        }
+        for (const f of place.animals) {
+          const sound = ANIMAL_SOUND_BY_RECORD[f.record];
+          if (sound != null) pixelAnimals.push({ pos: [f.base[0], f.base[1], f.base[2]], sound });
+        }
+        if (place.spawners.length) {
+          frontierSpawners = [];
+          const oidSeen = new Map();
+          for (const s of place.spawners) {
+            snapFrontierBase(s.base);
+            const t = await getTexture(s.archive);
+            const h = s.record < t.recordCount ? billboardSize(t, s.record).h : 0;
+            const centre = [s.base[0], s.base[1] + (h * s.scaleY) / 2, s.base[2]];
+            const n = oidSeen.get(s.objectID) ?? 0; oidSeen.set(s.objectID, n + 1);
+            frontierSpawners.push({ spawner: new WodSpawner(s), centre, flat: null, restand: false, oid: s.objectID, oidN: n });
+          }
+        }
+        const fSite = [...stood].reverse().find((p) => p.flatten);
+        if (fSite && !wodSite) {
+          const fp = expandedSiteFootprint(fSite.prefab, fSite.rect);
+          wodSite = {
+            xMin: Math.max(0, Math.floor(fp.xMin - 0.5)),
+            xMax: Math.min(128, Math.ceil(fp.xMax + 0.5)),
+            yMin: Math.max(0, Math.floor(fp.yMin - 0.5)),
+            yMax: Math.min(128, Math.ceil(fp.yMax + 0.5)),
+          };
+        }
+      }
     }
     // ROAD-LOOK (world/road/bridgeModels.js): the bridges this pixel owns, the kernel's - a road or a track over a river wider
     // than a ford - merged with its statics and solid in its bucket through the gate, both freed with the pixel
@@ -1195,7 +1693,13 @@ export function createPixelBuild(host) {
     // as every flat above, or not at all (their feet are off the roads by their law: no verge asks them); never in
     // pixelTrees, whatever the jungle's door did (AUDIT JUNGLE-ROADSIDE GAME-2). The door not loaded, each tree stands
     // as the Tree record it carries, at its own ground, as the jungle's trees stand then
-    const pairs = keptPairs(roadside, (x, z) => !pointNearGate(gateClear, px, py, x, z, WOD_FLAT_GATE_CLEAR_M) && !insideRocks(pixelRocks, x, z));
+    const pairs = keptPairs(roadside, (x, z) => {
+      if (wodSite) {
+        const tx = Math.floor(x / 6.4), tz = Math.floor(z / 6.4);
+        if (tx >= wodSite.xMin && tx < wodSite.xMax && tz >= wodSite.yMin && tz < wodSite.yMax) return false;
+      }
+      return !pointNearGate(gateClear, px, py, x, z, WOD_FLAT_GATE_CLEAR_M) && !insideRocks(pixelRocks, x, z);
+    });
     if (!jungleOk) {
       for (const t of pairs.flatMap((p) => p.trees)) {
         const archive = getNatureArchive(JUNGLE_ARCHIVE, pixelSeason);
@@ -1552,7 +2056,7 @@ export function createPixelBuild(host) {
     }) : null;
     if (siegeField) siegeFieldsByTown.set(dfLocation.mapTableData?.mapId, { key: pkey, px, py, field: siegeField });
     const snowSeen = snowRec?.done(models.length > 0 || dfLocation != null) ?? null;
-    const wodKept = adoptWodCarry(pkey, wodSpawners, privateersHold);
+    const wodKept = adoptWodCarry(pkey, wodSpawners, privateersHold, frontierSpawners);
     const wodLife = wodKept.life ?? {};   // L1-3: this terrain's identity - kept across a rebuild or a pool, new on a promote
     if (!wodKept.life) wodForgetPeerSites(pkey);   // AUDIT WOD7: a fresh promote's markers are its own again
     if (key === pkey && isEnhanced() && !midRingDisabled()) stampPixelFade(terrain, px, py, host.state.current, overworldTint(maps.getClimateIndex(px, py), host.woods.getHeightMapValue(px, py)), performance.now());   // MID-RING: the stream's new pixel eases out of the middle ring's tint
@@ -1605,6 +2109,11 @@ export function createPixelBuild(host) {
       locBlocks,   // T3d: the Where-is directory's block scan
       wodLights: pixelWodLights,   // WOD2: the mod's AddLight lights, pixel-local, lit at every hour
       wodSite,     // WOD2: the levelled rect in tile space (grass keeps off it), null on a pixel with no site
+      wodPickInfo: wodStoodInfo,
+      frontierSite,
+      frontierStronghold,
+      frontierSpawners,
+      frontierPopulation,
       rocks: pixelRocks,   // PROF2: its rock fields' standing pieces (pixel-local boxes) - Mining's veins and boulders stand at them
       // VERGE1: the road's question for a gathering node (a herb patch, a vein on the stone, a Motherlode) - its reach,
       // pixel-local - and how many of the wild's flats the verge refused (a probe's count); null without clear roadsides

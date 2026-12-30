@@ -259,3 +259,25 @@ test('COH-W5c: decorStationFee offline is 25%, decorDraftGold forwards opts, sta
   assert.equal(decorDraftGold(before, after, { offline: true }), -Math.round(onlineFee * 0.25));
   assert.equal(stationsOffered(true, { offline: true }).includes('vendor'), false);
 });
+
+test('COH-TF1: wodExpanded.js and miniDungeonLoot.js respect real engine API contracts', () => {
+  const lootSrc = fs.readFileSync('src/systems/miniDungeons/miniDungeonLoot.js', 'utf8');
+  assert.equal(lootSrc.includes('isSpellTome('), true, 'miniDungeonLoot must use canonical isSpellTome()');
+  assert.equal(lootSrc.includes('tomeSpellIndex != null'), false, 'miniDungeonLoot must not read dead tomeSpellIndex');
+  assert.equal(lootSrc.includes('REGIONAL_DEFAULTS'), true, 'alchemical profile draws from regionalNodes.js');
+});
+
+test('COH-TF2: world.js keeps stock tickWodSpawners guard via openExpandedWodStub()', () => {
+  const worldSrc = fs.readFileSync('src/scenes/world.js', 'utf8');
+  assert.equal(worldSrc.includes('openExpandedWodStub('), true, 'standalone expanded WoD uses openExpandedWodStub()');
+  assert.equal(worldSrc.includes('if (!wod || _wodInside) return;'), true, 'stock tickWodSpawners guard intact');
+});
+
+test('COH-TF3: terrainGen.js checks watersIn() as { rivers, lakes } and pixelBuild.js keeps watersIn/bridgesOf in worker', () => {
+  const tgSrc = fs.readFileSync('src/world/terrain/terrainGen.js', 'utf8');
+  const pbSrc = fs.readFileSync('src/scenes/pixelBuild.js', 'utf8');
+  assert.equal(tgSrc.includes('watersIn(px, py, px + 1, py + 1).length'), false);
+  assert.equal(tgSrc.includes('.rivers.length > 0 ||'), true);
+  assert.equal(pbSrc.includes('watersIn('), false);
+  assert.equal(pbSrc.includes('bridgesOf('), false);
+});

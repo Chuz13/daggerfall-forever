@@ -363,7 +363,9 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
   // FIELD BUGS 2026-10-16b INDOOR-WATCH (ENHANCED AI 5's interior half, scenes/interiorNav.js): the room's mesh -
   // `{ chf, world, goal }` - where the host has one (the mode machine's building, makeInteriorFoes); with the Enhanced AI switch
   // on a foe walks the routes (EnhancedEnemyAI), as a dungeon's does. The street's pools hand none: the classic motor.
-  nav = null }) {
+  nav = null,
+  onFrontierAssault = null,
+  onFrontierMurder = null }) {
   const foes = [];        // { mobile, ai, attack, entity, batch, tex, archive, mobileType, dead, _encounter: true }
   const corpseBatches = [];
   // AUDIT 39 / THE FOUR HOSTS RULE: an IN-FLIGHT spawn's feet. spawnFoe
@@ -968,6 +970,17 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     if (_striker) f.ai.makeEnemyHostileToAttacker?.(_striker, playerFeet ?? null);   // wave 36: seeded with where the attack came from
     else f.ai.makeHostileToPlayer?.(undefined, null);   // B5: and no feet of a stranger's seed my foe
     if (!peer) resetAllyTeamOnPlayerAttack(f.ai, f.entity, f.mobileType);
+    if (!peer && f._frontierMeta?.crimeOnAssault) {
+      if (f.entity) {
+        f.entity.team = 'CityWatch';
+        f.entity.mobileTeam = 'CityWatch';
+      }
+      if (!f._frontierCrimeReported) {
+        f._frontierCrimeReported = true;
+        onFrontierAssault?.(f, playerFeet ?? null);
+      }
+      f.allied = false;
+    }
   }
 
   /** QUEST-PARTY (2026-09-26, Mac: "Party shares them"): the host's word on a quest shared with the party -
@@ -1262,6 +1275,10 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         say?.(SOUL_TRAP_TEXT.trapSuccess);
       }
       f.dead = true;
+      if (fromPlayer && !peer && f._frontierMeta?.crimeOnAssault && !f._frontierMurderReported) {
+        f._frontierMurderReported = true;
+        onFrontierMurder?.(f);
+      }
       if (fromPlayer && !peer) reportPlayerKill(f.entity, { kind, fx: killFxOf(f) });   // SET2: MY blow killed it (a set's "each kill"); STOREFRONT: and where it falls, before its flat goes
       renownFoeDied(f);   // RENOWN1: whoever struck last - it pays me if a blow of mine is recent
       f.corpse = true;
@@ -1538,15 +1555,19 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         // Timed parry: 0 damage, foe staggered
       } else if (blk.outcome === 'block') {
         if (appliedDmg > 0) {
-          onPlayerHurt?.(appliedDmg, wpn);
-          flashPlayerDamage(appliedDmg);
-          onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: appliedDmg, maxHealth: playerEntity.maxHealth });
+          const landed = onPlayerHurt?.(appliedDmg, wpn, f);
+          if (landed !== false) {
+            flashPlayerDamage(appliedDmg);
+            onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: appliedDmg, maxHealth: playerEntity.maxHealth });
+          }
         }
       } else {
         if (appliedDmg > 0) {
-          onPlayerHurt?.(appliedDmg, wpn);
-          flashPlayerDamage(appliedDmg);
-          onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: appliedDmg, maxHealth: playerEntity.maxHealth });
+          const landed = onPlayerHurt?.(appliedDmg, wpn, f);
+          if (landed !== false) {
+            flashPlayerDamage(appliedDmg);
+            onPlayerDamagedFrom({ attackerPos: f.ai.feet, playerPos: playerFeet, playerYaw: viewYaw(), damage: appliedDmg, maxHealth: playerEntity.maxHealth });
+          }
         }
         // C2-slice (combat-9): a connected attack that LOST the
         // roll rings the miss sound (ApplyDamageToPlayer's else)
@@ -2977,6 +2998,17 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         ...(f._surrenderedSpar ? { surrenderedSpar: true } : {}),
         ...(f.livingRole ? { livingRole: f.livingRole } : {}),
         ...(f._isSparring && f.entity?.name ? { name: f.entity.name } : {}),
+        ...(f.campId != null ? { campId: f.campId } : {}),
+        ...(f.allied === true ? { allied: true } : {}),
+        ...(f._frontierMeta ? {
+          frontierMeta: { ...f._frontierMeta },
+          frontierWantedAlerted: !!f._frontierWantedAlerted,
+          frontierCrimeReported: !!f._frontierCrimeReported,
+          frontierMurderReported: !!f._frontierMurderReported,
+          name: f.entity?.name ?? null,
+          properName: f.entity?.properName ?? null,
+        } : {}),
+        ...(f._frontierStronghold ? { frontierStronghold: { ...f._frontierStronghold } } : {}),
       });
     });
   }
@@ -2993,7 +3025,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     if (sf.wrath === true) markBossWrath(entity);
     entity.bossWardShown = undefined;
   }
-  function restoreWorld(saved, fromNative, yOffset = 0, { reviveQuestBehaviour = null, restandQuestFoe = null } = {}) {
+  function restoreWorld(saved, fromNative, yOffset = 0, { reviveQuestBehaviour = null, restandQuestFoe = null, onFrontierFoeRestored = null } = {}) {
     const pending = [];
     for (const sf of saved ?? []) {
       if (isRiteSite(sf.site)) continue;   // AUDIT WB12d (C5): a breach's faithful are never a save's - its circle stands its survivors again (scenes/riteHost.js)
@@ -3048,6 +3080,23 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
         if (sf.surrenderedSpar) f._surrenderedSpar = true;
         if (sf.livingRole) f.livingRole = sf.livingRole;
         if (typeof sf.name === 'string' && f.entity) f.entity.name = sf.name;
+        if (sf.campId != null) {
+          f.campId = sf.campId;
+          if (f.entity) f.entity.campId = sf.campId;
+        }
+        if (sf.allied === true) f.allied = true;
+        if (sf.frontierMeta && typeof sf.frontierMeta === 'object') {
+          f._frontierMeta = { ...sf.frontierMeta };
+          f._frontierWantedAlerted = !!sf.frontierWantedAlerted;
+          f._frontierCrimeReported = !!sf.frontierCrimeReported;
+          f._frontierMurderReported = !!sf.frontierMurderReported;
+          if (typeof sf.properName === 'string' && f.entity) f.entity.properName = sf.properName;
+          onFrontierFoeRestored?.(f);
+        }
+        if (sf.frontierStronghold && typeof sf.frontierStronghold === 'object') {
+          f._frontierStronghold = { ...sf.frontierStronghold };
+          onFrontierFoeRestored?.(f);
+        }
         if (sf.isSparring && sf.items && f.entity && f.entity.items.some((it) => it && it.equipSlot != null)) {
           const slots = rebuildEquipState(f.entity);
           const mainHand = slots[EQUIP_SLOTS.RightHand] ?? slots[EQUIP_SLOTS.LeftHand] ?? null;

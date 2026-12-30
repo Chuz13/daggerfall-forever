@@ -5026,6 +5026,20 @@ let _lastInteriorNecroAlertMs = 0;
           climateBase: interiorMiniDungeon.climateBase,
           origin: host.toNative ? host.toNative(buildingOrigin()) : null,
           yaw: interiorMiniDungeon.yaw,
+          ...(interiorMiniDungeon.site?.isFrontier ? {
+            isFrontier: true,
+            siteKey: interiorMiniDungeon.site.siteKey ?? (typeof interiorMiniDungeon.instanceId === 'string' && interiorMiniDungeon.instanceId.startsWith('frontier:') ? interiorMiniDungeon.instanceId.slice('frontier:'.length) : null),
+            seed: interiorMiniDungeon.site.seed ?? 0,
+            family: interiorMiniDungeon.site.family ?? null,
+            name: interiorMiniDungeon.site.displayName ?? interiorMiniDungeon.site.name ?? null,
+            restyleSet: interiorMiniDungeon.site.restyleSet ?? null,
+            interiorType: interiorMiniDungeon.site.interiorType ?? null,
+            lx: interiorMiniDungeon.site.lx ?? null,
+            ly: interiorMiniDungeon.site.ly ?? null,
+            lz: interiorMiniDungeon.site.lz ?? null,
+            exitWorldPos: Array.isArray(interiorMiniDungeon.site.exitWorldPos) ? [...interiorMiniDungeon.site.exitWorldPos] : null,
+            cleared: !!interiorMiniDungeon.site.cleared,
+          } : {}),
         },
       } : {}),
       door: {
@@ -7444,6 +7458,7 @@ let _lastInteriorNecroAlertMs = 0;
     for (const t of host.cultHost?.targets() ?? []) targets.push(t);
     for (const t of host.roadShrinesHost?.targets() ?? []) targets.push(t);
     for (const t of host.miniDungeonsHost?.targets?.() ?? []) targets.push(t);
+    for (const t of host.frontierHost?.targets?.(player?.eye ?? cam?.pos) ?? []) targets.push(t);
     _extList = { entries, npcs, graves, targets };
     _extMark = mark;
     return _extList;
@@ -7742,6 +7757,7 @@ let _lastInteriorNecroAlertMs = 0;
     if (key.startsWith('cultHatch:') || key.startsWith('cultKeeper:')) return host.cultHost?.hoverName(key) ?? null;
     if (key.startsWith('roadShrine:')) return host.roadShrinesHost?.hoverName(key) ?? null;
     if (key.startsWith('md:')) return host.miniDungeonsHost?.hoverName?.(key) ?? null;
+    if (key.startsWith('frontierDoor:') || key.startsWith('frontierBox:')) return host.frontierHost?.hoverName?.(key) ?? null;
     if (key.startsWith('person:')) {                                       // .cs:325-393
       const pn = npcs[Number(key.split(':')[1])];
       if (!pn) return null;
@@ -8029,6 +8045,10 @@ let _lastInteriorNecroAlertMs = 0;
     if (typeof key === 'string' && key.startsWith('md:')) {
       if (_hitDist > _hitReach) { setMidScreenText(tooFarAwayText()); return true; }
       return host.miniDungeonsHost?.activate?.(key, getInteractionMode()) ?? true;
+    }
+    if (typeof key === 'string' && (key.startsWith('frontierDoor:') || key.startsWith('frontierBox:'))) {
+      if (_hitDist > _hitReach) { setMidScreenText(tooFarAwayText()); return true; }
+      return host.frontierHost?.tryActivate?.(key) ?? true;
     }
     if (_hitDist > _hitReach) { setMidScreenText(tooFarAwayText()); return true; }   // AUDIT 65 MC-2: ActivateStaticDoor's OWN first statement (:501-504), before the bash sound and the lock ladder
     return activateStaticDoor(entries[key], entries, false, { verb: plaqueActionFor(key) });   // HOME2: the verb the door's plaque lit, if it listed any
@@ -8933,6 +8953,7 @@ let _lastInteriorNecroAlertMs = 0;
             climateBase: hit.climateBase ?? 300,
             yaw: Number.isFinite(hit.miniDungeonYaw) ? hit.miniDungeonYaw : 0,
             site: hit.miniDungeonSite,
+            blueprint: hit.miniDungeonBlueprint ?? null,
             containerMap: mapMiniDungeonContainers(ctx.containers, hit.miniDungeonContainersMeta, hit.door?.matrix),
             stopFoeWatch: null,
           }
@@ -9023,6 +9044,16 @@ let _lastInteriorNecroAlertMs = 0;
         const spawned = spawnMiniDungeonInteriorFoes(interiorMiniDungeon.site, interiorFoes, ctx, {
           onFoesUpdated: (aliveCount) => {
             if (interiorMiniDungeon?.instanceId !== siteId) return;
+            if (interiorMiniDungeon.site?.isFrontier) {
+              const s = interiorMiniDungeon.site;
+              s.foesAlive = Math.max(0, aliveCount);
+              if (aliveCount <= 0 && !s.cleared) {
+                s.cleared = true;
+                const label = s.displayName || interiorMiniDungeon.blueprint?.name || s.name || typeId;
+                say(t('miniDungeons.cleared', '{name} cleared!', { name: label }));
+              }
+              return;
+            }
             const res = host.miniDungeonsHost?.director?.setFoesAlive?.(siteId, aliveCount);
             if (res?.justCleared) {
               const bp = getMiniLocationBlueprint(typeId);
@@ -9403,6 +9434,7 @@ let _lastInteriorNecroAlertMs = 0;
               const w = interiorInventory({ loot: { items: () => mdCont.items, storage: false } });
               if (w) {
                 interiorOverlay = w;
+                mdCont.opened = true;
                 const res = host.miniDungeonsHost?.director?.markContainerOpened?.(interiorMiniDungeon.instanceId, mdCont.id);
                 if (res?.justCleared) {
                   const bp = getMiniLocationBlueprint(interiorMiniDungeon.typeId);
@@ -9424,6 +9456,7 @@ let _lastInteriorNecroAlertMs = 0;
                   setMidScreenText(DOOR_SPELL_TEXT[r.alert] ?? LOCKPICKING_FAILURE_TEXT);
                   return true;
                 }
+                mdCont.unlocked = true;
                 host.miniDungeonsHost?.director?.markContainerUnlocked?.(interiorMiniDungeon.instanceId, mdCont.id);
                 say(LOCKPICKING_SUCCESS_TEXT);
                 audio?.playOneShot?.(SOUND.ActivateLockUnlock, 1);
@@ -9435,6 +9468,7 @@ let _lastInteriorNecroAlertMs = 0;
                 key: `mdlock:${interiorMiniDungeon.instanceId}:${mdCont.id}`,
                 what: LOCKPICK_HOST_WORDS.container('chest'),
                 onOpen: () => {
+                  mdCont.unlocked = true;
                   host.miniDungeonsHost?.director?.markContainerUnlocked?.(interiorMiniDungeon.instanceId, mdCont.id);
                   say(LOCKPICKING_SUCCESS_TEXT);
                   audio?.playOneShot?.(SOUND.ActivateLockUnlock, 1);
@@ -9558,33 +9592,56 @@ let _lastInteriorNecroAlertMs = 0;
     if (!landing && leavingMiniDungeon?.site) {
       const s = leavingMiniDungeon.site;
       const safeExit = host.miniDungeonsHost?.computeSafeExitLanding?.(s.id, baseCollider());
-      if (safeExit?.pos) {
+      if (safeExit?.pos && safeExit.pos.every(Number.isFinite)) {
         landing = safeExit.pos;
         mdOutYaw = safeExit.yaw;
-      } else {
+      } else if (Number.isFinite(s.px) && Number.isFinite(s.py) && Number.isFinite(s.lx) && Number.isFinite(s.lz)) {
         const outYaw = Number.isFinite(s.yaw) ? s.yaw : 0;
-        const ent = leavingMiniDungeon.bp?.exterior?.entrance;
-        const dist = ent?.modelId === 43600 ? 2.8 : 4.6;
-        const tVec = leavingMdDoor?.pixelTranslation ?? host.miniDungeonsHost?.pixelTranslation?.(s.px, s.py);
-        if (tVec) {
-          const dx = Number(ent?.dx) || 0;
-          const dz = Number(ent?.dz) || 0;
-          const cosY = Math.cos(outYaw);
-          const sinY = Math.sin(outYaw);
-          const wx = tVec[0] + s.lx + dx * cosY + dz * sinY + Math.sin(outYaw) * dist;
-          const wz = tVec[2] + s.lz - dx * sinY + dz * cosY + Math.cos(outYaw) * dist;
+        const tVec = leavingMdDoor?.pixelTranslation ?? host.miniDungeonsHost?.pixelTranslation?.(s.px, s.py) ?? host.frontierHost?.pixelTranslation?.(s.px, s.py);
+        if (tVec && tVec.length >= 3 && Number.isFinite(tVec[0]) && Number.isFinite(tVec[1]) && Number.isFinite(tVec[2])) {
+          let wx;
+          let wz;
+          if (s.isFrontier) {
+            wx = tVec[0] + s.lx;
+            wz = tVec[2] + s.lz;
+          } else {
+            const ent = getMiniLocationBlueprint(leavingMiniDungeon.typeId)?.exterior?.entrance;
+            const dist = ent?.modelId === 43600 ? 2.8 : 4.6;
+            const dx = Number(ent?.dx) || 0;
+            const dz = Number(ent?.dz) || 0;
+            const cosY = Math.cos(outYaw);
+            const sinY = Math.sin(outYaw);
+            wx = tVec[0] + s.lx + dx * cosY + dz * sinY + Math.sin(outYaw) * dist;
+            wz = tVec[2] + s.lz - dx * sinY + dz * cosY + Math.cos(outYaw) * dist;
+          }
           const gy = baseCollider().heightAt(wx, wz);
-          const wy = Number.isFinite(gy) ? gy + 1.0 : tVec[1] + (s.ly || 0) + 1.0;
-          landing = [wx, wy, wz];
-          mdOutYaw = outYaw;
+          const wy = Number.isFinite(gy) ? gy + 1.0 : tVec[1] + (Number.isFinite(s.ly) ? s.ly : 0) + 1.0;
+          if (Number.isFinite(wx) && Number.isFinite(wy) && Number.isFinite(wz)) {
+            landing = [wx, wy, wz];
+            mdOutYaw = outYaw;
+          }
         }
       }
+      if (!landing && Array.isArray(s.exitWorldPos) && s.exitWorldPos.length >= 3 && s.exitWorldPos.every(Number.isFinite)) {
+        const wx = s.exitWorldPos[0];
+        const wz = s.exitWorldPos[2];
+        const gy = baseCollider().heightAt(wx, wz);
+        const wy = Number.isFinite(gy) ? gy + 1.0 : s.exitWorldPos[1] + 0.5;
+        landing = [wx, wy, wz];
+        mdOutYaw = Number.isFinite(s.yaw) ? s.yaw : 0;
+      }
     }
-    if (!landing) {
-      landing = exteriorLanding(
+    if (!landing || !Array.isArray(landing) || landing.length < 3 || !landing.every(Number.isFinite)) {
+      const sib = exteriorLanding(
         [player.pos[0], player.pos[1] + 1.8 * 0.65, player.pos[2]],
         exitReturn.siblings.map((e) => e.door));
-      if (!landing) { console.error('unstuck: no exterior landing (empty sibling doors)'); return false; }
+      if (sib && sib.every(Number.isFinite)) landing = sib;
+      else if (Array.isArray(leavingMiniDungeon?.site?.exitWorldPos) && leavingMiniDungeon.site.exitWorldPos.every(Number.isFinite)) {
+        landing = [...leavingMiniDungeon.site.exitWorldPos];
+      } else {
+        console.error('unstuck: no valid finite exterior landing');
+        return false;
+      }
     }
     // P1: CacheScene (:860) - BEFORE the teardown, while the shelves
     // and the action objects are still alive to be read.
@@ -15000,12 +15057,23 @@ let _lastInteriorNecroAlertMs = 0;
       if (saved?.miniDungeon) {
         if (mode !== 'exterior') return false;
         const md = saved.miniDungeon;
-        const site = host.miniDungeonsHost?.getActiveSite?.(md.instanceId);
-        const bp = site ? getMiniLocationBlueprint(site.typeId) : null;
+        const isFrontier = Boolean(md.isFrontier || (typeof md.instanceId === 'string' && md.instanceId.startsWith('frontier:')));
+        let site = null;
+        let bp = null;
+        if (isFrontier) {
+          const restored = host.frontierHost?.restoreInteriorSite?.(md);
+          site = restored?.site ?? null;
+          bp = restored?.blueprint ?? restored?.bp ?? null;
+        } else {
+          site = host.miniDungeonsHost?.getActiveSite?.(md.instanceId);
+          bp = site ? getMiniLocationBlueprint(site.typeId) : null;
+        }
         if (!site || !bp) return false;
         const hatchWorldPos = Array.isArray(md.origin) && md.origin.length === 3 && host.fromNative
           ? host.fromNative(md.origin)
-          : (host.miniDungeonsHost?.siteCenterWorld?.(site) ?? [0, 0, 0]);
+          : (Array.isArray(site.exitWorldPos) && site.exitWorldPos.length >= 3 && site.exitWorldPos.every(Number.isFinite)
+            ? [...site.exitWorldPos]
+            : (host.miniDungeonsHost?.siteCenterWorld?.(site) ?? [0, 0, 0]));
         const e = createMiniDungeonInteriorEntry(site, bp, {
           hatchWorldPos,
           hatchYaw: Number.isFinite(md.yaw) ? md.yaw : 0,
@@ -15031,6 +15099,16 @@ let _lastInteriorNecroAlertMs = 0;
             interiorMiniDungeon.stopFoeWatch = watchMiniDungeonInteriorFoes(interiorMiniDungeon.site, interiorFoes, {
               onFoesUpdated: (aliveCount) => {
                 if (interiorMiniDungeon?.instanceId !== siteId) return;
+                if (interiorMiniDungeon.site?.isFrontier) {
+                  const s = interiorMiniDungeon.site;
+                  s.foesAlive = Math.max(0, aliveCount);
+                  if (aliveCount <= 0 && !s.cleared) {
+                    s.cleared = true;
+                    const label = s.displayName || interiorMiniDungeon.blueprint?.name || s.name || typeId;
+                    say(t('miniDungeons.cleared', '{name} cleared!', { name: label }));
+                  }
+                  return;
+                }
                 const res = host.miniDungeonsHost?.director?.setFoesAlive?.(siteId, aliveCount);
                 if (res?.justCleared) {
                   const bpCleared = getMiniLocationBlueprint(typeId);
@@ -15131,6 +15209,7 @@ let _lastInteriorNecroAlertMs = 0;
     },
     enterSailingCabin,
     enterCaravanRoom,   // WAGONS1
+    activeMiniDungeonId: () => interiorMiniDungeon?.instanceId ?? null,
     async enterCultSanctuary(site, opts = {}) {
       if (mode === 'dungeon') this.forceExitToExterior({ cacheScene: false });
       else if (mode === 'interior') exitInteriorNow();
@@ -15140,6 +15219,12 @@ let _lastInteriorNecroAlertMs = 0;
     async enterMiniDungeon(site, opts = {}) {
       if (mode === 'dungeon') this.forceExitToExterior({ cacheScene: false });
       else if (mode === 'interior') exitInteriorNow();
+      if (site && Array.isArray(opts.worldPos) && opts.worldPos.length >= 3 && opts.worldPos.every(Number.isFinite)) {
+        site.exitWorldPos = [opts.worldPos[0], opts.worldPos[1], opts.worldPos[2]];
+      }
+      if (site && Number.isFinite(opts.yaw)) {
+        site.yaw = opts.yaw;
+      }
       const bp = opts.bp ?? getMiniLocationBlueprint(site?.typeId);
       const e = createMiniDungeonInteriorEntry(site, bp, {
         hatchWorldPos: opts.worldPos ?? host.miniDungeonsHost?.siteCenterWorld?.(site) ?? [...player.pos],

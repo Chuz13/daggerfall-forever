@@ -13,6 +13,7 @@ import { clearStolen, isStolen } from '../stolenGoods.js';
 import { getActiveCrises, CRISIS_TYPE } from './regionState.js';
 import { mintCondition, setItemFields } from '../item/itemTemplates.js';
 import { createWeapon } from '../../combat/enemyEquipment.js';
+import { t } from '../textManager.js';
 
 // Classic recipe key for Cure Disease
 export const CURE_DISEASE_RECIPE_KEY = 111516185;
@@ -162,7 +163,7 @@ export function executeRoadsideFenceSale(stagedItems, totalGoldPrice, merchantSh
   if (!merchantShelf || merchantShelf.coin < totalGoldPrice) {
     return {
       ok: false,
-      error: 'The merchant does not have enough coin for all those goods.',
+      error: t('merchant.wayfaring.noCoin', 'The merchant does not have enough coin for all those goods.'),
       earnedGold: 0,
     };
   }

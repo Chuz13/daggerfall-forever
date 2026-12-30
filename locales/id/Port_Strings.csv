@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,{count} barang dari peti rumah Anda telah dip
 housing.offline.chestsRescuedPack,{count} barang dari peti rumah Anda telah dipindahkan dengan aman ke tas Anda.
 starfall.offline.pausedWarning,Bintang jatuh terdiam — kisah Morwen dijeda selama Hujan Bintang (Luring) dimatikan.
 combat.stamina.overEncumberedSprint,Terlalu berat untuk berlari kencang.
+features.miniDungeonsEntrances.title,Reruntuhan pintu & gua mini
+features.miniDungeonsEntrances.note,"Menambahkan 12 gerbang, gundukan, makam, dan ruang bawah tanah bertema provinsi ke alam liar."
+features.miniDungeonTravelStop.title,Interupsi perjalanan
+features.miniDungeonTravelStop.note,Mengatur lokasi mini mana yang menjeda perjalanan cepat.
+features.miniDungeonTravelStop.all,Semua lokasi
+features.miniDungeonTravelStop.delves,Hanya gua
+features.miniDungeonTravelStop.toast,Notifikasi saja
+features.miniDungeonTravelStop.off,Mati
+miniLoc.ruined_gatehouse.name,Rumah Gerbang Runtuh
+miniLoc.yokudan_sun_citadel.name,Benteng Terbakar Matahari
+miniLoc.imperial_border_bastion.name,Reruntuhan Bastion Perbatasan
+miniLoc.marble_arch_sanctum.name,Suaka Lengkungan Marmer
+miniLoc.canopy_temple_ruin.name,Reruntuhan Kuil Rimbun
+miniLoc.moorland_mausoleum.name,Mausoleum Rawa
+miniLoc.nordic_barrow_mouth.name,Mulut Gundukan Nordik
+miniLoc.frost_crag_undercroft.name,Ruang Bawah Tebing Es
+miniLoc.velothi_ancestral_tomb.name,Makam Leluhur
+miniLoc.basalt_ash_sanctum.name,Suaka Abu Basal
+miniLoc.red_mesa_vault.name,Ruang Mesa Merah
+miniLoc.sunken_mire_crypt.name,Kripta Rawa Tenggelam
+miniDungeons.spotted.gatehouse,Sebuah rumah gerbang lapuk menjulang sekitar {distance} m ke arah {direction}.
+miniDungeons.spotted.barrow,Mulut gundukan gelap terbuka sekitar {distance} m ke arah {direction}.
+miniDungeons.spotted.mausoleum,Kubah batu sunyi menjulang sekitar {distance} m ke arah {direction}.
+miniDungeons.spotted.citadel,Benteng terbakar matahari memahkotai punggung bukit sekitar {distance} m ke arah {direction}.
+miniDungeons.spotted.sanctum,Batu pahat kuno berdiri sekitar {distance} m ke arah {direction}.
+miniDungeons.spotted.cavern,Celah berbayang membelah lereng sekitar {distance} m ke arah {direction}.
+features.dffWodExpanded.title,Menara jaga & penanda perbatasan
+features.dffWodExpanded.note,"Menambahkan menara jaga, tempat suci, monolit, reruntuhan, dan kemah deterministik di seluruh 71 wilayah secara offline. Bekerja mandiri tanpa World of Daggerfall."
+features.dffWodExpanded.off,Mati
+features.dffWodExpanded.sparse,Jarang
+features.dffWodExpanded.standard,Standar
+features.dffWodExpanded.dense,Padat
+living.adventurer.intimidated,"{name} menatapmu dengan waspada, menurunkan senjatanya, lalu melangkah mundur."
+living.roadAdv.hireTagDuelRespect,Rasa hormat pendekar: diskon 20%!
+living.roadAdv.optionRecruitDuelRespect,Sewa untuk bepergian dan bertarung di sisimu ({gold}g/hari - rasa hormat pendekar -20%).
+features.dffRoadsidePosts.title,Pos tepi jalan & persinggahan
+features.dffRoadsidePosts.note,"Menempatkan menara jaga tepi jalan, pos kayu, dan tempat persinggahan di sepanjang jalur darat. Penjaga dan pelancong tidak mengganggu perjalanan kecuali kamu melakukan kejahatan atau sedang diburu di sekitar sini."
+features.dffRoadsidePosts.off,Mati
+features.dffRoadsidePosts.empty,Reruntuhan kosong
+features.dffRoadsidePosts.populated,Berpenghuni
+frontier.door.barred,Palang berat itu terkunci rapat dari dalam.
+frontier.watch.wanted,Berhenti! Kamu buronan di provinsi ini!
+frontier.role.watchman,Penjaga Tepi Jalan
+frontier.role.traveler,Pengelana Pos Singgah
+frontier.role.ranger,Penjelajah Perbatasan
+frontier.role.pilgrim,Peziarah Kuil
+frontier.bark.watchman,"Tetaplah di jalan raya, pengelana. Kawanan penyamun berkeliaran di belantara di luar tonggak batas."
+frontier.bark.ranger,Melangkahlah hati-hati di luar jalur. Reruntuhan tua jarang tertidur selepas senja.
+frontier.bark.pilgrim,Semoga Para Dewa menjaga langkahmu di sepanjang jalan yang jauh ini.
+frontier.door.cleared,Tuntas
+frontier.strongbox.empty,Kosong
+frontier.strongbox.alreadyLooted,Peti besi itu kosong.
+frontier.traveler.header,=== PENGELANA POS SINGGAH ===
+frontier.traveler.greet,"Salam, pengelana! Beristirahat di dekat api sebelum melanjutkan perjalanan? Aku punya perbekalan berlebih untuk ditukar."
+frontier.traveler.rumor1,Benteng tua dan menara penyihir di luar tonggak batas telah menarik penyamun dan yang lebih buruk. Awasi benteng atasnya.
+frontier.traveler.rumor2,Kafilah tetap bertahan di jalan batu akhir-akhir ini; rimba dalam dikuasai binatang buas dan penjahat.
+frontier.traveler.rumor3,Carilah peti berikat besi di dekat tembok runtuh—para penjarah jarang menjaga simpanannya dengan baik.
+frontier.traveler.rumor4,Perapian hangat di pos singgah jauh lebih baik daripada berkemah di tengah hujan saat senja menyergap di jalan.
+merchant.wayfaring.name,Pedagang Keliling
+merchant.wayfaring.header,=== PEDAGANG KELILING ===
+merchant.wayfaring.unavailable,Antarmuka dagang pedagang tidak tersedia.
+merchant.wayfaring.greet1,"Senang berjumpa di jalan, pengelana! Ingin melihat-lihat daganganku?"
+merchant.wayfaring.greet2,"Perbekalan jalan, ramuan, dan barang dagangan—semua dengan harga pantas."
+merchant.wayfaring.optRumors,3. [Desas-desus] Tanyakan tentang jalan dan bahaya
+merchant.wayfaring.optLeave,"4. [Pergi] Selamat tinggal, semoga selamat di jalan"
+merchant.wayfaring.rumor1,Bandit kian berani di sepanjang jalan pedesaan belakangan ini. Siagakan bilahmu.
+merchant.wayfaring.rumor2,Kudengar reruntuhan kuno di perbukitan masih menyimpan harta tak tersentuh bagi yang cukup berani mencari.
+merchant.wayfaring.rumor3,Badai datang cepat dari pesisir. Sebaiknya cari penginapan atau pos singgah sebelum gelap.
+merchant.wayfaring.rumor4,Perdagangan ramai di antara kota-kota besar—baja halus dan herba alkimia laku dengan koin tinggi.
+merchant.wayfaring.noCoin,Pedagang tidak memiliki cukup koin untuk semua barang itu.
+frontier.door.barredTag,Terpalang

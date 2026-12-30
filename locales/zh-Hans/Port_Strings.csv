@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,家中箱子里的 {count} 件物品已安全
 housing.offline.chestsRescuedPack,家中箱子里的 {count} 件物品已安全移至您的背包。
 starfall.offline.pausedWarning,陨星归于沉寂——当“星落（离线）”关闭时，莫温的任务线将暂停。
 combat.stamina.overEncumberedSprint,负重过高，无法冲刺。
+features.miniDungeonsEntrances.title,入口遗迹与迷你地牢
+features.miniDungeonsEntrances.note,在荒野中加入 12 座具各省风格的门楼、古冢、陵墓与密室。
+features.miniDungeonTravelStop.title,旅行中断
+features.miniDungeonTravelStop.note,控制哪些迷你地点会暂停加速旅行并弹出提示。
+features.miniDungeonTravelStop.all,全部地点
+features.miniDungeonTravelStop.delves,仅地下地牢
+features.miniDungeonTravelStop.toast,仅提示
+features.miniDungeonTravelStop.off,关闭
+miniLoc.ruined_gatehouse.name,破败门楼
+miniLoc.yokudan_sun_citadel.name,烈日堡垒
+miniLoc.imperial_border_bastion.name,边境棱堡废墟
+miniLoc.marble_arch_sanctum.name,大理石拱门圣所
+miniLoc.canopy_temple_ruin.name,藤蔓神殿废墟
+miniLoc.moorland_mausoleum.name,荒原陵墓
+miniLoc.nordic_barrow_mouth.name,诺德古冢入口
+miniLoc.frost_crag_undercroft.name,霜岩地窖
+miniLoc.velothi_ancestral_tomb.name,先祖之墓
+miniLoc.basalt_ash_sanctum.name,玄武岩灰烬圣所
+miniLoc.red_mesa_vault.name,红岩台地密室
+miniLoc.sunken_mire_crypt.name,沉没沼泽地穴
+miniDungeons.spotted.gatehouse,一座风化的门楼矗立在{direction}约 {distance} 米处。
+miniDungeons.spotted.barrow,一座幽暗的古冢入口在{direction}约 {distance} 米处开启。
+miniDungeons.spotted.mausoleum,寂静的石穹顶高耸在{direction}约 {distance} 米处。
+miniDungeons.spotted.citadel,烈日炙烤的城墙盘踞在{direction}约 {distance} 米处的山脊上。
+miniDungeons.spotted.sanctum,古老的雕花石构伫立在{direction}约 {distance} 米处。
+miniDungeons.spotted.cavern,一道幽影裂隙劈开了{direction}约 {distance} 米处的山坡。
+features.dffWodExpanded.title,边境瞭望塔与地标
+features.dffWodExpanded.note,在全部 71 个地区离线添加确定性瞭望塔、圣龛、方尖碑、遗迹与营地。即使关闭基础 World of Daggerfall 也可独立运行。
+features.dffWodExpanded.off,关闭
+features.dffWodExpanded.sparse,稀疏
+features.dffWodExpanded.standard,标准
+features.dffWodExpanded.dense,密集
+living.adventurer.intimidated,{name}警惕地看着你，放下武器，向后退了一步。
+living.roadAdv.hireTagDuelRespect,决斗者的敬意：八折优惠！
+living.roadAdv.optionRecruitDuelRespect,雇佣其与你同行作战（{gold}金币/天 - 决斗者的敬意 -20%）。
+features.dffRoadsidePosts.title,路边哨所与驿站
+features.dffRoadsidePosts.note,沿陆路路线放置路边瞭望塔、木质哨所与驿站。除非你在附近犯罪或正遭通缉，否则守卫与旅人不会打断行程。
+features.dffRoadsidePosts.off,关闭
+features.dffRoadsidePosts.empty,空荡废墟
+features.dffRoadsidePosts.populated,有人驻守
+frontier.door.barred,沉重的门闩从里面牢牢顶住了门。
+frontier.watch.wanted,站住！你在此省正遭通缉！
+frontier.role.watchman,官道守望者
+frontier.role.traveler,驿站旅人
+frontier.role.ranger,边疆游侠
+frontier.role.pilgrim,圣祠朝圣者
+frontier.bark.watchman,沿着大路走，旅人。界碑之外的荒野里常有匪徒出没。
+frontier.bark.ranger,偏离小径时脚步放轻些。古老遗迹在暮色之后极少沉睡。
+frontier.bark.pilgrim,愿圣灵在这些遥远的道路上庇佑你的每一步。
+frontier.door.cleared,已肃清
+frontier.strongbox.empty,空的
+frontier.strongbox.alreadyLooted,这个铁匣是空的。
+frontier.traveler.header,=== 驿站旅人 ===
+frontier.traveler.greet,你好，旅人！赶下一程前在火堆旁歇歇脚？我还有些多余的补给可以交易。
+frontier.traveler.rumor1,界碑外的旧堡垒和法师塔招来了匪徒和更可怕的东西。留心城垛上方。
+frontier.traveler.rumor2,如今商队都紧贴石铺大道行走；荒野深处是野兽与亡命徒的地盘。
+frontier.traveler.rumor3,留意残墙附近的包铁箱匣——劫掠者很少会把藏匿点看守严实。
+frontier.traveler.rumor4,在路上撞见暮色降临时，驿站里温暖的炉火胜过在雨中扎营。
+merchant.wayfaring.name,行脚商人
+merchant.wayfaring.header,=== 行脚商人 ===
+merchant.wayfaring.unavailable,商人交易界面当前不可用。
+merchant.wayfaring.greet1,大路上幸会，旅人！要不要看看我的货物？
+merchant.wayfaring.greet2,行旅补给、药剂和商货——全都童叟无欺。
+merchant.wayfaring.optRumors,3. [传闻] 打听道路与险情
+merchant.wayfaring.optLeave,4. [离开] 告辞，一路平安
+merchant.wayfaring.rumor1,近来乡间大路上的强盗越发猖狂了。随时准备好拔剑。
+merchant.wayfaring.rumor2,听说丘陵间的古老遗迹里仍藏着无人触碰的宝藏，只等胆大之人去寻。
+merchant.wayfaring.rumor3,风暴从海岸席卷而来很快。天黑前最好找家旅店或驿站落脚。
+merchant.wayfaring.rumor4,各大城市间商贸兴旺——上好精钢和炼金草药都能卖出好价钱。
+merchant.wayfaring.noCoin,商人手上的金币不足以买下这些货物。
+frontier.door.barredTag,已闩锁

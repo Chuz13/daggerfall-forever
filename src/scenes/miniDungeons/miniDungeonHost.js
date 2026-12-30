@@ -3,6 +3,7 @@
 
 import { t } from '../../systems/textManager.js';
 import { hudText } from '../../systems/notify.js';
+import { timeScale } from '../../systems/timeScale.js';
 import { sceneCompassWord } from '../../systems/compassWords.js';
 import { adoptLight } from '../../render/lightId.js';
 import { onFloatingFrame } from '../../player/collider.js';
@@ -12,6 +13,8 @@ import { trs, multiply } from '../../world/mat4.js';
 import { checkCampFootprintSlope, snapPropToGround } from '../../systems/living/campInjector.js';
 import { getMiniLocationBlueprint } from '../../systems/miniDungeons/miniDungeonCatalog.js';
 import { createMiniDungeonDirector } from '../../systems/miniDungeons/miniDungeonDirector.js';
+import { getPref } from '../../systems/uiPrefs.js';
+import { hotspotAtPixel } from '../../systems/riskHotspots.js';
 import {
   dungeonModelSet,
   grownModelMatrix,
@@ -21,15 +24,22 @@ import {
   startDungeonLoads,
 } from '../../systems/travel/travelDungeonModels.js';
 import { transformedAabb } from '../../render/frustum.js';
+import { setForestSuppression, clearForestSuppression } from '../treeHost.js';
+import { isHearthFlat } from '../../systems/survival/hearth.js';
+import { DECOR_SKIP } from '../decor/decorRoom.js';
+import { LAND_PROP_FLOATS, LAND_KIND_LAW } from '../../world/lands/landProps.js';
+import { LAND_KINDS } from '../../world/lands/landPropMesh.js';
+import { GRAHT_TREE_FLOATS } from '../../world/jungle/grahtOaks.js';
+import { fireClearing } from '../ghostfenceBuild.js';
 
 const DEG2RAD = Math.PI / 180;
 const PIXEL_SIDE = 819.2;
 const SPOT_BAND = [0.22, 0.78];
 const SPOT_TRIES = 16;
 const SPOTTED_HUD_M = 200;
-const DISCOVER_M = 50;
+const DISCOVER_M = 90;
 const FOE_SPAWN_M = 80;
-const COMPASS_REACH_M = 260;
+const COMPASS_REACH_M = 200;
 export const MINI_DUNGEON_TRAVEL_INTERRUPT_M = 250;
 const OVERWORLD_ICON_M = 15;
 const BUCKET_PREFIX = 'minidungeon:';
@@ -345,6 +355,151 @@ function localizedBpName(bp) {
   return bp.nameKey ? t(bp.nameKey, bp.name || bp.id) : (bp.name || bp.id);
 }
 
+const SPOTTED_PROSE_FALLBACK = Object.freeze({
+  gatehouse: 'A weathered gatehouse looms about {distance} m to the {direction}.',
+  barrow: 'A dark barrow mouth opens about {distance} m to the {direction}.',
+  mausoleum: 'Silent stone vaults rise about {distance} m to the {direction}.',
+  citadel: 'Sun-scoured ramparts crest the ridge about {distance} m to the {direction}.',
+  sanctum: 'Old carved stonework stands about {distance} m to the {direction}.',
+  cavern: 'A shadowed hollow splits the slope about {distance} m to the {direction}.',
+});
+
+function localizedSpottedLine(bp, dist10, dir) {
+  const cat = bp?.category;
+  if (cat && SPOTTED_PROSE_FALLBACK[cat]) {
+    return t(`miniDungeons.spotted.${cat}`, SPOTTED_PROSE_FALLBACK[cat], {
+      distance: String(dist10),
+      direction: dir,
+    });
+  }
+  return t('miniDungeons.spotted', 'You see something interesting about {distance} m to the {direction}.', {
+    distance: String(dist10),
+    direction: dir,
+  });
+}
+
+function computeStandClearing(bp, site, stand) {
+  const isNatural = bp?.natural === true;
+  const boxes = [];
+  const discs = [];
+  let minX = Infinity, minZ = Infinity, maxX = -Infinity, maxZ = -Infinity;
+  const growRect = (x0, z0, x1, z1) => {
+    if (!Number.isFinite(x0) || !Number.isFinite(z0) || !Number.isFinite(x1) || !Number.isFinite(z1)) return;
+    if (x0 < minX) minX = x0;
+    if (z0 < minZ) minZ = z0;
+    if (x1 > maxX) maxX = x1;
+    if (z1 > maxZ) maxZ = z1;
+  };
+  const addBox = (x0, z0, x1, z1, pad) => {
+    const bx0 = x0 - pad, bz0 = z0 - pad, bx1 = x1 + pad, bz1 = z1 + pad;
+    boxes.push([bx0, bz0, bx1, bz1]);
+    growRect(bx0, bz0, bx1, bz1);
+  };
+  const addDisc = (lx, lz, r) => {
+    if (!Number.isFinite(lx) || !Number.isFinite(lz) || !(r > 0)) return;
+    discs.push({ lx, lz, r });
+    growRect(lx - r, lz - r, lx + r, lz + r);
+  };
+
+  const modelPad = isNatural ? 1.0 : 1.5;
+  for (const m of stand.meshes ?? []) {
+    const lb = m?.localBox;
+    if (!lb?.min || !lb?.max) continue;
+    addBox(lb.min[0], lb.min[2], lb.max[0], lb.max[2], modelPad);
+  }
+  const firePad = isNatural ? 1.8 : 2.0;
+  for (const fl of stand.flatSpecs ?? []) {
+    if (fl.arch === 210) addDisc(fl.lx, fl.lz, firePad);
+  }
+  for (const tgt of stand.targetSpecs ?? []) {
+    if (tgt.kind === 'container' && tgt.localBox) {
+      const cx = (tgt.localBox.min[0] + tgt.localBox.max[0]) * 0.5;
+      const cz = (tgt.localBox.min[2] + tgt.localBox.max[2]) * 0.5;
+      addDisc(cx, cz, isNatural ? 1.8 : 2.5);
+    }
+  }
+  const siteYaw = Number.isFinite(site?.yaw) ? site.yaw : 0;
+  const outYaw = siteYaw + (Number(bp?.exterior?.entrance?.yawDeg) || 0) * DEG2RAD;
+  const cosY = Math.cos(outYaw);
+  const sinY = Math.sin(outYaw);
+  const siteCos = Math.cos(siteYaw);
+  const siteSin = Math.sin(siteYaw);
+  if (stand.entranceLocalPos) {
+    const ex = stand.entranceLocalPos[0];
+    const ez = stand.entranceLocalPos[2];
+    addDisc(ex + sinY * 2.5, ez + cosY * 2.5, isNatural ? 2.5 : 3.0);
+  }
+  if (!isNatural && Number.isFinite(site?.lx) && Number.isFinite(site?.lz)) {
+    for (const sp of bp?.encounters?.spawnPoints ?? []) {
+      const sx = site.lx + (Number(sp.dx) || 0) * siteCos + (Number(sp.dz) || 0) * siteSin;
+      const sz = site.lz - (Number(sp.dx) || 0) * siteSin + (Number(sp.dz) || 0) * siteCos;
+      addDisc(sx, sz, 1.2);
+    }
+  }
+
+  if (!Number.isFinite(minX)) return null;
+
+  // Compact grass clearing discs: tight per-structure/cluster discs (up to 8 on large sites), never blanket shaved lawns
+  const spanX = maxX - minX;
+  const spanZ = maxZ - minZ;
+  const grassDiscs = [];
+  const pushGrassDisc = (lx, lz, r, maxCount) => {
+    if (grassDiscs.length >= maxCount || !Number.isFinite(lx) || !Number.isFinite(lz) || !(r > 0)) return;
+    for (let i = 0; i < grassDiscs.length; i++) {
+      const g = grassDiscs[i];
+      if (Math.hypot(lx - g.lx, lz - g.lz) + r <= g.r + 0.5) return;
+    }
+    grassDiscs.push({ lx, lz, r });
+  };
+  if (isNatural) {
+    for (let i = 0; i < discs.length && grassDiscs.length < 4; i++) {
+      pushGrassDisc(discs[i].lx, discs[i].lz, Math.min(6.0, discs[i].r + 0.5), 4);
+    }
+  } else if (Math.max(spanX, spanZ) <= 14) {
+    const cx = (minX + maxX) * 0.5;
+    const cz = (minZ + maxZ) * 0.5;
+    const r = Math.min(9.0, Math.max(4.5, Math.hypot(spanX, spanZ) * 0.45));
+    pushGrassDisc(cx, cz, r, 4);
+    for (const b of boxes) {
+      const bx = (b[0] + b[2]) * 0.5;
+      const bz = (b[1] + b[3]) * 0.5;
+      const br = Math.min(8.5, Math.max(2.5, Math.hypot(b[2] - b[0], b[3] - b[1]) * 0.5));
+      pushGrassDisc(bx, bz, br, 4);
+    }
+  } else {
+    const boxDiscs = boxes
+      .map((b) => ({
+        lx: (b[0] + b[2]) * 0.5,
+        lz: (b[1] + b[3]) * 0.5,
+        r: Math.min(9.5, Math.max(2.5, Math.hypot(b[2] - b[0], b[3] - b[1]) * 0.5)),
+      }))
+      .sort((a, b) => b.r - a.r);
+    for (const bd of boxDiscs) pushGrassDisc(bd.lx, bd.lz, bd.r, 8);
+    if (stand.entranceLocalPos) {
+      pushGrassDisc(stand.entranceLocalPos[0] + sinY * 2.5, stand.entranceLocalPos[2] + cosY * 2.5, 3.5, 8);
+    }
+    for (const d of discs) {
+      pushGrassDisc(d.lx, d.lz, Math.min(5.5, d.r + 0.8), 8);
+    }
+  }
+
+  return { boxes, discs, grassDiscs, aabb: { x0: minX, z0: minZ, x1: maxX, z1: maxZ } };
+}
+
+function pointInClearing(clearing, x, z) {
+  if (!clearing) return false;
+  for (let i = 0; i < clearing.boxes.length; i++) {
+    const b = clearing.boxes[i];
+    if (x >= b[0] && x <= b[2] && z >= b[1] && z <= b[3]) return true;
+  }
+  for (let i = 0; i < clearing.discs.length; i++) {
+    const d = clearing.discs[i];
+    const dx = x - d.lx, dz = z - d.lz;
+    if (dx * dx + dz * dz <= d.r * d.r) return true;
+  }
+  return false;
+}
+
 /**
  * Creates the streaming exterior Mini-Dungeons host.
  * @param {Record<string, any>} deps
@@ -356,10 +511,94 @@ export function createMiniDungeonsHost(deps) {
   /** @type {Map<string, any>} siteId -> overworld enlarged icon entry */
   const owModels = new Map();
   const _owAt = [0, 0, 0];
+  const _hearthTScratch = [0, 0, 0];
+  const _grassTScratch = [0, 0, 0];
+  const _grassClearingsPool = [];
+  const _grassClearingsOut = [];
+  const _batchesOut = [];
+  const _lightPool = [];
+  const _lightsOut = [];
+  const _targetPool = [];
+  const _targetsOut = [];
   let gen = 0;
+
+  function clearStandVegetation(stand, pixel, tVec) {
+    if (!stand?.clearing || !pixel) return;
+    stand.pixelRef = pixel;
+    const owner = `md:${stand.siteId}`;
+    const forest = pixel.forest ?? null;
+    stand.suppressedForest = forest;
+    if (forest?.groups) {
+      const keys = new Set();
+      for (const [gk, g] of forest.groups) {
+        const centers = g?.centers;
+        if (!centers?.length) continue;
+        for (let i = 0; i < centers.length; i++) {
+          const c = centers[i];
+          if (c && pointInClearing(stand.clearing, c[0], c[2])) keys.add(`${gk}#${i}`);
+        }
+      }
+      if (keys.size > 0) {
+        setForestSuppression(forest, owner, keys, deps.renderer);
+      }
+    }
+    const lp = pixel.landProps ?? null;
+    stand.landPropsRef = lp;
+    stand.hiddenLandProps = null;
+    if (lp?.props?.length) {
+      const pr = lp.props;
+      const indices = [];
+      for (let i = 0; i < pr.length; i += LAND_PROP_FLOATS) {
+        const kindLaw = /** @type {Record<string, { body?: boolean }>} */ (LAND_KIND_LAW)[LAND_KINDS[pr[i + 5]]];
+        if (kindLaw?.body) continue;
+        if (pointInClearing(stand.clearing, pr[i], pr[i + 2])) {
+          const idx = i / LAND_PROP_FLOATS;
+          indices.push(idx);
+        }
+      }
+      if (indices.length > 0) {
+        if (!lp.hidden) lp.hidden = new Uint8Array(Math.ceil(pr.length / LAND_PROP_FLOATS));
+        for (const idx of indices) lp.hidden[idx] = 1;
+        stand.hiddenLandProps = { set: lp, indices };
+      }
+    }
+    if (tVec && stand.clearing.aabb) {
+      const a = stand.clearing.aabb;
+      deps.invalidateGrass?.(tVec[0] + a.x0, tVec[2] + a.z0, tVec[0] + a.x1, tVec[2] + a.z1);
+    }
+  }
+
+  function restoreStandVegetation(stand) {
+    if (!stand) return;
+    stand.pixelRef = null;
+    stand.landPropsRef = null;
+    if (stand.suppressedForest) {
+      try {
+        clearForestSuppression(stand.suppressedForest, `md:${stand.siteId}`, deps.renderer);
+      } catch {
+        // Forest already torn down
+      }
+      stand.suppressedForest = null;
+    }
+    if (stand.hiddenLandProps) {
+      const { set, indices } = stand.hiddenLandProps;
+      if (set?.hidden) {
+        for (const idx of indices) set.hidden[idx] = 0;
+      }
+      stand.hiddenLandProps = null;
+    }
+    if (stand.clearing?.aabb && (stand.builtOrigin || deps.pixelTranslation)) {
+      const a = stand.clearing.aabb;
+      const t = deps.pixelTranslation?.(stand.px, stand.py) ?? stand.builtOrigin;
+      if (t) deps.invalidateGrass?.(t[0] + a.x0, t[2] + a.z0, t[0] + a.x1, t[2] + a.z1);
+    }
+  }
 
   function takeDownStand(stand) {
     if (!stand) return;
+    stand.ready = false;
+    stands.delete(stand.siteId);
+    restoreStandVegetation(stand);
     const site = director.getSite(stand.siteId);
     if (site && stand.foes.length > 0) {
       site._liveExteriorFoes = stand.foes.filter(isFoeAlive);
@@ -440,6 +679,11 @@ export function createMiniDungeonsHost(deps) {
     const radius = Number(bp.placement?.radius) || 10;
     const maxSlope = Number(bp.placement?.maxSlope) || 1.6;
     const heightAt = (wx, wz) => col.heightAt(wx, wz);
+    const pixel = deps.pixelBuilt?.(site.px, site.py) ?? null;
+    const fire = fireClearing(site.px, site.py);
+    const wodSite = pixel?.wodSite ?? null;
+    const lpProps = pixel?.landProps?.props ?? null;
+    const grahtTrees = pixel?.grahtOaks?.trees ?? null;
 
     let bestSpot = null;
     let bestYaw = site.yaw;
@@ -447,6 +691,34 @@ export function createMiniDungeonsHost(deps) {
 
     for (let k = 0; k < SPOT_TRIES; k++) {
       const [candX, candZ] = pickCandidateSpot(site.seed, k);
+      if (fire && fire(candX, candZ, radius + 3)) continue;
+      if (wodSite) {
+        const tx0 = Math.floor((candX - radius) / 6.4), tx1 = Math.floor((candX + radius) / 6.4);
+        const tz0 = Math.floor((candZ - radius) / 6.4), tz1 = Math.floor((candZ + radius) / 6.4);
+        if (tx1 >= wodSite.xMin && tx0 < wodSite.xMax && tz1 >= wodSite.yMin && tz0 < wodSite.yMax) continue;
+      }
+      if (lpProps?.length) {
+        let hitBody = false;
+        const bodyPad = radius + 4;
+        const bodyPadSq = bodyPad * bodyPad;
+        for (let i = 0; i < lpProps.length; i += LAND_PROP_FLOATS) {
+          const kindLaw = /** @type {Record<string, { body?: boolean }>} */ (LAND_KIND_LAW)[LAND_KINDS[lpProps[i + 5]]];
+          if (!kindLaw?.body) continue;
+          const dx = lpProps[i] - candX, dz = lpProps[i + 2] - candZ;
+          if (dx * dx + dz * dz < bodyPadSq) { hitBody = true; break; }
+        }
+        if (hitBody) continue;
+      }
+      if (grahtTrees?.length) {
+        let hitGraht = false;
+        const grahtPad = radius + 6;
+        const grahtPadSq = grahtPad * grahtPad;
+        for (let i = 0; i < grahtTrees.length; i += GRAHT_TREE_FLOATS) {
+          const dx = grahtTrees[i] - candX, dz = grahtTrees[i + 2] - candZ;
+          if (dx * dx + dz * dz < grahtPadSq) { hitGraht = true; break; }
+        }
+        if (hitGraht) continue;
+      }
       const wx = tVec[0] + candX;
       const wz = tVec[2] + candZ;
       if (typeof deps.spotOk === 'function' && !deps.spotOk(wx, wz, radius + 3)) continue;
@@ -486,9 +758,9 @@ export function createMiniDungeonsHost(deps) {
       const pPos = deps.playerPos?.() ?? [tVec[0] + 409.6, tVec[1], tVec[2] + 409.6];
       const baseX = pPos[0] - tVec[0];
       const baseZ = pPos[2] - tVec[2];
+      const angles = [0, Math.PI * 0.25, Math.PI * 0.5, Math.PI * 0.75, Math.PI, -Math.PI * 0.75, -Math.PI * 0.5, -Math.PI * 0.25];
       if (typeof deps.spotOk === 'function') {
-        const dists = [12, 24];
-        const angles = [0, Math.PI * 0.25, Math.PI * 0.5, Math.PI * 0.75, Math.PI, -Math.PI * 0.75, -Math.PI * 0.5, -Math.PI * 0.25];
+        const dists = [14, 24, 40, 64, 96];
         outer: for (const d of dists) {
           for (const ang of angles) {
             const candX = Math.max(32, Math.min(PIXEL_SIDE - 32, baseX + Math.sin(ang) * d));
@@ -502,11 +774,31 @@ export function createMiniDungeonsHost(deps) {
             break outer;
           }
         }
+        // Forced console spawn on a blocked/town pixel: place on the nearest finite non-water ground near the player.
+        if (!bestSpot) {
+          const seaRaw = Number(deps.seaY?.());
+          const forceDists = [18, 28];
+          let bestDelta = Infinity;
+          for (const d of forceDists) {
+            for (const ang of angles) {
+              const candX = Math.max(32, Math.min(PIXEL_SIDE - 32, baseX + Math.sin(ang) * d));
+              const candZ = Math.max(32, Math.min(PIXEL_SIDE - 32, baseZ + Math.cos(ang) * d));
+              const gy = heightAt(tVec[0] + candX, tVec[2] + candZ);
+              if (!Number.isFinite(gy)) continue;
+              if (Number.isFinite(seaRaw) && gy < seaRaw + 0.5) continue;
+              const delta = Math.abs(gy - pPos[1]);
+              if (delta < bestDelta) {
+                bestDelta = delta;
+                bestSpot = [candX, gy - tVec[1], candZ];
+              }
+            }
+          }
+        }
       } else {
         const candX = Math.max(32, Math.min(PIXEL_SIDE - 32, baseX + 12));
         const candZ = Math.max(32, Math.min(PIXEL_SIDE - 32, baseZ + 12));
         const gy = heightAt(tVec[0] + candX, tVec[2] + candZ);
-        bestSpot = [candX, (Number.isFinite(gy) ? gy : tVec[1]) - tVec[1], candZ];
+        if (Number.isFinite(gy)) bestSpot = [candX, gy - tVec[1], candZ];
       }
     }
 
@@ -534,7 +826,7 @@ export function createMiniDungeonsHost(deps) {
     if (!bp || !pixel || !col?.heightAt) return;
 
     if (!chooseSiteSpot(site)) {
-      director.active.delete(site.id);
+      director.removeSite(site.id);
       return;
     }
 
@@ -554,11 +846,17 @@ export function createMiniDungeonsHost(deps) {
       batches: [],
       flatSpecs: [],
       lightSpecs: [],
+      hearthSpecs: [],
       targetSpecs: [],
       foes: [],
       foesPending: 0,
       foesSpawned: false,
       entranceLocalPos: null,
+      clearing: null,
+      pixelRef: null,
+      suppressedForest: null,
+      landPropsRef: null,
+      hiddenLandProps: null,
     };
     stands.set(site.id, stand);
 
@@ -706,12 +1004,12 @@ export function createMiniDungeonsHost(deps) {
       const ly = wy - curT[1];
       const localMat = trs(lx, ly, lz, 0, yawRad * (180 / Math.PI), 0);
 
-      stand.meshes.push({ gpu, local: localMat, matrix: new Float32Array(16) });
+      const localBox = worldAabb(cpu.positions, localMat);
+      stand.meshes.push({ gpu, local: localMat, localBox, worldBox: new Float32Array(6), matrix: new Float32Array(16) });
       if (cpu.positions && cpu.indices) {
         col.addMesh?.(bucket, cpu.positions, cpu.indices, localMat, colTr);
       }
 
-      const localBox = worldAabb(cpu.positions, localMat);
       const fpHx = (localBox.max[0] - localBox.min[0]) * 0.5;
       const fpHz = (localBox.max[2] - localBox.min[2]) * 0.5;
       footprints.push({
@@ -773,6 +1071,11 @@ export function createMiniDungeonsHost(deps) {
       const wy = (Number.isFinite(clear.wy) ? clear.wy : (curT[1] + site.ly)) + (Number(fl.dy) || 0);
       const ly = wy - curT[1];
       stand.flatSpecs.push({ arch, rec, sz, lx, ly, lz });
+      if (isHearthFlat(arch, rec) && Number.isFinite(lx) && Number.isFinite(ly) && Number.isFinite(lz)) {
+        const hw = Number(sz?.w) || 1;
+        const hh = Number(sz?.h) || 1;
+        stand.hearthSpecs.push({ lx, ly: ly + hh * 0.5, lz, footY: ly, w: hw, h: hh });
+      }
       if (fl.light && Number.isFinite(lx) && Number.isFinite(ly) && Number.isFinite(lz)) {
         const range = Number(fl.light.range) || 12;
         const color = Array.isArray(fl.light.color) ? fl.light.color : [1.0, 0.72, 0.38];
@@ -813,16 +1116,20 @@ export function createMiniDungeonsHost(deps) {
     }
 
     site._propFootprints = footprints;
-    rebuildStandBatches(stand, deps.pixelTranslation(site.px, site.py));
+    stand.clearing = computeStandClearing(bp, site, stand);
+    const readyT = deps.pixelTranslation(site.px, site.py);
+    rebuildStandBatches(stand, readyT);
     if (baseLocal[15] !== 1) return;
     stand.ready = true;
+    clearStandVegetation(stand, pixel, readyT);
 
     const pPos = deps.playerPos?.();
     if (pPos) {
       const curT = deps.pixelTranslation(site.px, site.py);
       const cx = curT[0] + site.lx;
       const cz = curT[2] + site.lz;
-      if (Math.hypot(pPos[0] - cx, pPos[2] - cz) < 14) {
+      const rescueR = Math.max(14, (Number(bp.placement?.radius) || 10) + 4);
+      if (Math.hypot(pPos[0] - cx, pPos[2] - cz) < rescueR) {
         const stuck = (typeof col?.insideSolid === 'function' && col.insideSolid([pPos[0], pPos[1] + 0.9, pPos[2]])) ||
           (typeof col?.sphereOverlaps === 'function' &&
             (col.sphereOverlaps([pPos[0], pPos[1] + 0.65, pPos[2]], 0.45) ||
@@ -929,7 +1236,7 @@ export function createMiniDungeonsHost(deps) {
 
     // 1. Consider built wilderness and ocean pixels
     for (const p of built.values()) {
-      if (!p || p.homeTown || p.hasLocation) continue;
+      if (!p || p.homeTown || p.hasLocation || p.wodSite) continue;
       if (typeof deps.hasLocationAtPixel === 'function' && deps.hasLocationAtPixel(p.px, p.py)) continue;
       const cached = _pixelCheckCache.get(p);
       if (
@@ -943,6 +1250,11 @@ export function createMiniDungeonsHost(deps) {
       }
       const isOcean = Boolean(deps.isOceanPixel?.(p.px, p.py));
       const climateBase = deps.climateBaseAtPixel?.(p.px, p.py) ?? 300;
+      const provinceKey = deps.provinceKeyAtPixel?.(p.px, p.py) ?? null;
+      const regionIndex = deps.regionIndexAtPixel?.(p.px, p.py) ?? null;
+      const inRiskHotspot = !isOcean && Number.isInteger(regionIndex)
+        ? Boolean(hotspotAtPixel(p.px, p.py, regionIndex, deps.hotspotCtx?.()))
+        : false;
       const site = director.considerPixel({
         px: p.px,
         py: p.py,
@@ -952,6 +1264,9 @@ export function createMiniDungeonsHost(deps) {
         nowMinutes: nowMin,
         playerLevel,
         playerGender,
+        provinceKey,
+        regionIndex,
+        inRiskHotspot,
       });
       if (!site) {
         const until = director.cooldowns.get(`${p.px},${p.py}`);
@@ -980,6 +1295,14 @@ export function createMiniDungeonsHost(deps) {
       if (!stand?.ready || !pPos) continue;
       const curT = deps.pixelTranslation(stand.px, stand.py);
       if (
+        stand.clearing &&
+        (stand.pixelRef !== pixel ||
+          stand.suppressedForest !== (pixel.forest ?? null) ||
+          stand.landPropsRef !== (pixel.landProps ?? null))
+      ) {
+        clearStandVegetation(stand, pixel, curT);
+      }
+      if (
         Math.abs(curT[0] - stand.builtOrigin[0]) > 0.01 ||
         Math.abs(curT[1] - stand.builtOrigin[1]) > 0.01 ||
         Math.abs(curT[2] - stand.builtOrigin[2]) > 0.01
@@ -996,10 +1319,7 @@ export function createMiniDungeonsHost(deps) {
       if (dist <= SPOTTED_HUD_M && director.markSpottedHud(site.id)) {
         const dist10 = Math.max(10, Math.round(dist / 10) * 10);
         const dir = localizedCompassDirection(dx, dz);
-        hudText(t('miniDungeons.spotted', 'You see something interesting about {distance} m to the {direction}.', {
-          distance: String(dist10),
-          direction: dir,
-        }));
+        hudText(localizedSpottedLine(bp, dist10, dir), 5 * Math.max(1, timeScale()));
       }
       if (dist <= DISCOVER_M) {
         director.markDiscovered(site.id);
@@ -1026,7 +1346,7 @@ export function createMiniDungeonsHost(deps) {
     }
   }
 
-  function draw(renderer) {
+  function draw(renderer, cull = null) {
     if (!renderer?.drawMesh) return;
     for (const st of stands.values()) {
       if (!st.ready) continue;
@@ -1040,6 +1360,16 @@ export function createMiniDungeonsHost(deps) {
       const tVec = deps.pixelTranslation(st.px, st.py);
       _drawTrans[12] = tVec[0]; _drawTrans[13] = tVec[1]; _drawTrans[14] = tVec[2];
       for (const m of st.meshes) {
+        if (cull && m.localBox && m.worldBox) {
+          const wb = m.worldBox;
+          wb[0] = m.localBox.min[0] + tVec[0];
+          wb[1] = m.localBox.min[1] + tVec[1];
+          wb[2] = m.localBox.min[2] + tVec[2];
+          wb[3] = m.localBox.max[0] + tVec[0];
+          wb[4] = m.localBox.max[1] + tVec[1];
+          wb[5] = m.localBox.max[2] + tVec[2];
+          if (cull(wb) === DECOR_SKIP) continue;
+        }
         multiply(_drawTrans, m.local, m.matrix);
         renderer.drawMesh(m.gpu, m.matrix, st.texRemap);
       }
@@ -1047,16 +1377,17 @@ export function createMiniDungeonsHost(deps) {
   }
 
   function billboardBatches() {
-    const out = [];
+    let n = 0;
     for (const st of stands.values()) {
       if (!st.ready) continue;
-      for (const b of st.batches) out.push(b);
+      for (const b of st.batches) _batchesOut[n++] = b;
     }
-    return out;
+    _batchesOut.length = n;
+    return _batchesOut;
   }
 
   function lights() {
-    const out = [];
+    let n = 0;
     for (const st of stands.values()) {
       if (!st.ready) continue;
       const tVec = deps.pixelTranslation(st.px, st.py);
@@ -1065,29 +1396,73 @@ export function createMiniDungeonsHost(deps) {
         const y = tVec[1] + l.ly;
         const z = tVec[2] + l.lz;
         if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) continue;
-        out.push(adoptLight({ x, y, z, range: l.range, color: l.color }, l));
+        const obj = _lightPool[n] ?? (_lightPool[n] = { x: 0, y: 0, z: 0, range: 12, color: null });
+        obj.x = x; obj.y = y; obj.z = z;
+        obj.range = l.range; obj.color = l.color;
+        _lightsOut[n++] = adoptLight(obj, l);
       }
     }
-    return out;
+    _lightsOut.length = n;
+    return _lightsOut;
   }
 
   function targets() {
-    const out = [];
+    let n = 0;
     for (const st of stands.values()) {
       if (!st.ready) continue;
       const tVec = deps.pixelTranslation(st.px, st.py);
       for (const tgt of st.targetSpecs) {
         const b = tgt.localBox;
-        out.push({
-          ...tgt,
-          aabb: {
-            min: [b.min[0] + tVec[0], b.min[1] + tVec[1], b.min[2] + tVec[2]],
-            max: [b.max[0] + tVec[0], b.max[1] + tVec[1], b.max[2] + tVec[2]],
-          },
-        });
+        let obj = _targetPool[n];
+        if (!obj) {
+          obj = { key: '', distance: 0, reach: 0, kind: '', siteId: '', containerId: undefined, aabb: { min: [0, 0, 0], max: [0, 0, 0] } };
+          _targetPool[n] = obj;
+        }
+        obj.key = tgt.key;
+        obj.distance = tgt.distance;
+        obj.reach = tgt.reach;
+        obj.kind = tgt.kind;
+        obj.siteId = tgt.siteId;
+        obj.containerId = tgt.containerId;
+        obj.aabb.min[0] = b.min[0] + tVec[0];
+        obj.aabb.min[1] = b.min[1] + tVec[1];
+        obj.aabb.min[2] = b.min[2] + tVec[2];
+        obj.aabb.max[0] = b.max[0] + tVec[0];
+        obj.aabb.max[1] = b.max[1] + tVec[1];
+        obj.aabb.max[2] = b.max[2] + tVec[2];
+        _targetsOut[n++] = obj;
       }
     }
-    return out;
+    _targetsOut.length = n;
+    return _targetsOut;
+  }
+
+  function forEachHearth(cb) {
+    if (typeof cb !== 'function') return;
+    for (const st of stands.values()) {
+      if (!st.ready || !st.hearthSpecs?.length) continue;
+      const tVec = deps.pixelTranslation(st.px, st.py, _hearthTScratch);
+      for (const h of st.hearthSpecs) {
+        cb(tVec[0] + h.lx, tVec[1] + h.ly, tVec[2] + h.lz, tVec[1] + h.footY, h.w, h.h);
+      }
+    }
+  }
+
+  function grassClearings() {
+    let n = 0;
+    for (const st of stands.values()) {
+      if (!st.ready || !st.clearing?.grassDiscs?.length) continue;
+      const tVec = deps.pixelTranslation(st.px, st.py, _grassTScratch);
+      for (const d of st.clearing.grassDiscs) {
+        const obj = _grassClearingsPool[n] ?? (_grassClearingsPool[n] = { x: 0, z: 0, r: 0 });
+        obj.x = tVec[0] + d.lx;
+        obj.z = tVec[2] + d.lz;
+        obj.r = d.r;
+        _grassClearingsOut[n++] = obj;
+      }
+    }
+    _grassClearingsOut.length = n;
+    return n > 0 ? _grassClearingsOut : null;
   }
 
   function hoverName(key) {
@@ -1175,6 +1550,7 @@ export function createMiniDungeonsHost(deps) {
     if (!feet) return [];
     const out = [];
     for (const site of director.active.values()) {
+      if (!site.spottedHud && !site.discovered) continue;
       const [cx, , cz] = siteCenterWorld(site);
       const d = Math.hypot(cx - feet[0], cz - feet[2]);
       if (d > COMPASS_REACH_M) continue;
@@ -1277,6 +1653,10 @@ export function createMiniDungeonsHost(deps) {
     const old = director.getSiteByPixel(pxInfo.x, pxInfo.y);
     if (old && stands.has(old.id)) takeDownStand(stands.get(old.id));
     const climateBase = deps.climateBaseAtPixel?.(pxInfo.x, pxInfo.y) ?? 300;
+    const regionIndex = deps.regionIndexAtPixel?.(pxInfo.x, pxInfo.y) ?? null;
+    const inRiskHotspot = Number.isInteger(regionIndex)
+      ? Boolean(hotspotAtPixel(pxInfo.x, pxInfo.y, regionIndex, deps.hotspotCtx?.()))
+      : false;
     const nowMin = Math.floor(deps.worldMinutes?.() ?? 0);
     const site = director.forceSpawn({
       px: pxInfo.x,
@@ -1286,11 +1666,17 @@ export function createMiniDungeonsHost(deps) {
       nowMinutes: nowMin,
       playerLevel: deps.playerLevel?.() ?? 1,
       playerGender: deps.playerGender?.() ?? 'male',
+      regionIndex,
+      inRiskHotspot,
       forcedHostile,
       forcedGroupId,
     });
     if (site) {
-      chooseSiteSpot(site, { fallbackNearPlayer: true });
+      const placed = chooseSiteSpot(site, { fallbackNearPlayer: true });
+      if (!placed) {
+        director.removeSite(site.id);
+        return null;
+      }
       frame();
     }
     return site;
@@ -1299,12 +1685,14 @@ export function createMiniDungeonsHost(deps) {
   function teleportToActive(typeId = null) {
     let target = null;
     if (typeId) {
+      const cur = deps.currentPixel?.() ?? null;
+      let latest = null;
       for (const s of director.active.values()) {
-        if (s.typeId === typeId) {
-          target = s;
-          break;
-        }
+        if (s.typeId !== typeId) continue;
+        if (cur && s.px === cur.x && s.py === cur.y) target = s;
+        latest = s;
       }
+      if (!target) target = latest;
       if (!target) target = forceSpawnHere(typeId, null);
     } else {
       const pPos = deps.playerPos?.() ?? [0, 0, 0];
@@ -1348,8 +1736,9 @@ export function createMiniDungeonsHost(deps) {
         deps.placeFeet?.([clear.wx, wy + 0.25, clear.wz], Math.atan2(cx - clear.wx, cz - clear.wz));
       }
     } else {
-      const rawX = cx + Math.sin(target.yaw) * 7.0;
-      const rawZ = cz + Math.cos(target.yaw) * 7.0;
+      const dist = bp?.entranceSite ? 14.5 : 7.0;
+      const rawX = cx + Math.sin(target.yaw) * dist;
+      const rawZ = cz + Math.cos(target.yaw) * dist;
       const clear = findClearSpotXZ(col, rawX, rawZ, (gx, gz) => col?.heightAt?.(gx, gz) ?? cy, { radius: 0.55 });
       const wy = Number.isFinite(clear.wy) ? clear.wy : cy;
       deps.placeFeet?.([clear.wx, wy + 0.25, clear.wz], Math.atan2(cx - clear.wx, cz - clear.wz));
@@ -1360,6 +1749,8 @@ export function createMiniDungeonsHost(deps) {
 
   function nearbyTravelInterrupt(pPos, radiusM = MINI_DUNGEON_TRAVEL_INTERRUPT_M, ignoredIds = null) {
     if (!pPos) return null;
+    const stopMode = getPref('miniDungeonTravelStop') ?? 'delves';
+    if (stopMode === 'off') return null;
     let best = null;
     let bestDist = Infinity;
     for (const site of director.active.values()) {
@@ -1376,22 +1767,50 @@ export function createMiniDungeonsHost(deps) {
     }
     if (!best) return null;
     const { site, cx, cy, cz, dx, dz, dist } = best;
-    let ax;
-    let az;
-    if (dist > 12) {
+    const bp = getMiniLocationBlueprint(site.typeId);
+    const shouldPrompt = stopMode === 'all' || (stopMode === 'delves' && bp?.kind === 'underground');
+    const promptMode = shouldPrompt ? 'prompt' : 'toast';
+    const dist10 = Math.max(10, Math.round(dist / 10) * 10);
+    const direction = localizedCompassDirection(dx, dz);
+    const stand = stands.get(site.id);
+    const col = deps.collider?.();
+    let standoff = Math.max(12, (Number(bp?.placement?.radius) || 10) + 4);
+    if (stand?.clearing?.aabb) {
+      const a = stand.clearing.aabb;
+      const tVec = deps.pixelTranslation(site.px, site.py);
+      const halfSpan = Math.max(
+        Math.abs(tVec[0] + a.x0 - cx),
+        Math.abs(tVec[0] + a.x1 - cx),
+        Math.abs(tVec[2] + a.z0 - cz),
+        Math.abs(tVec[2] + a.z1 - cz),
+      );
+      if (Number.isFinite(halfSpan)) standoff = Math.max(standoff, halfSpan + 3.5);
+    }
+    let rawAx;
+    let rawAz;
+    if (dist > standoff + 2) {
       const ux = -dx / dist;
       const uz = -dz / dist;
-      ax = cx + ux * 10;
-      az = cz + uz * 10;
+      rawAx = cx + ux * standoff;
+      rawAz = cz + uz * standoff;
     } else {
-      ax = cx + Math.sin(site.yaw) * 10;
-      az = cz + Math.cos(site.yaw) * 10;
+      rawAx = cx + Math.sin(site.yaw) * standoff;
+      rawAz = cz + Math.cos(site.yaw) * standoff;
     }
-    const gy = deps.collider?.()?.heightAt?.(ax, az);
-    const ay = Number.isFinite(gy) ? gy : cy;
+    const groundYAt = (gx, gz) => {
+      const h = col?.heightAt?.(gx, gz);
+      return Number.isFinite(h) ? h : cy;
+    };
+    const clear = findClearSpotXZ(col, rawAx, rawAz, groundYAt, { radius: 0.75 });
+    const ax = clear.wx;
+    const az = clear.wz;
+    const ay = Number.isFinite(clear.wy) ? clear.wy : cy;
     return {
       siteId: site.id,
       typeId: site.typeId,
+      kind: bp?.kind ?? 'overworld',
+      promptMode,
+      spottedText: localizedSpottedLine(bp, dist10, direction),
       px: site.px,
       py: site.py,
       x: cx,
@@ -1399,9 +1818,9 @@ export function createMiniDungeonsHost(deps) {
       z: cz,
       approachPos: [ax, ay, az],
       dist,
-      dist10: Math.max(10, Math.round(dist / 10) * 10),
+      dist10,
       dirWord: sceneCompassWord(dx, dz),
-      direction: localizedCompassDirection(dx, dz),
+      direction,
     };
   }
 
@@ -1476,6 +1895,8 @@ export function createMiniDungeonsHost(deps) {
     billboardBatches,
     lights,
     targets,
+    forEachHearth,
+    grassClearings,
     hoverName,
     activate,
     compassMarks,
@@ -1487,6 +1908,7 @@ export function createMiniDungeonsHost(deps) {
     teleportToActive,
     computeSafeExitLanding,
     siteCenterWorld,
+    pixelTranslation: (px, py, out) => deps.pixelTranslation(px, py, out),
     getActiveSite: (id) => director.getSite(id),
     snapshot: () => director.snapshotActive(),
     restore: (list) => {

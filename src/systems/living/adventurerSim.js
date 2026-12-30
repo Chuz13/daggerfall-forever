@@ -1392,6 +1392,7 @@ export function getRoadAdventurerAmbientShare(tier = Number(LivingTamrielConfig.
 }
 
 export const ADVENTURER_HIRE_GOLD_PER_LEVEL_PER_DAY = 200;
+export const DUEL_RESPECT_HIRE_DISCOUNT = 0.20;
 export const COMPANION_CONTRACT_OPTIONS_DAYS = Object.freeze([1, 3, 7]);
 export const MAX_COMPANION_CONTRACT_DAYS = 14;
 export const ADVENTURER_TRAIT_HAGGLE_QUALITY = Object.freeze({
@@ -1415,15 +1416,15 @@ export function getAdventurerHaggleQuality(trait) {
 
 /**
  * Calculates adventurer companion hiring cost (200g/level/day base)
- * with wartime demand, Merchants Festival discount, haggling, RCF and taint.
+ * with wartime demand, Merchants Festival discount, duel respect discount, haggling, RCF and taint.
  * @param {any} adv
  * @param {any} [playerEntity=null]
- * @param {{ days?: number, regionIndex?: number, nowMinutes?: number }} [opts]
+ * @param {{ days?: number, regionIndex?: number, nowMinutes?: number, duelWon?: boolean }} [opts]
  */
 export function calculateAdventurerHireQuote(
   adv,
   playerEntity = null,
-  { days = 1, regionIndex = 0, nowMinutes = 0 } = {},
+  { days = 1, regionIndex = 0, nowMinutes = 0, duelWon = false } = {},
 ) {
   const advLevel = Math.max(1, Math.trunc(Number(adv?.level ?? 1)));
   const safeDays = Math.max(1, Math.min(MAX_COMPANION_CONTRACT_DAYS, Math.trunc(Number(days) || 1)));
@@ -1440,6 +1441,11 @@ export function calculateAdventurerHireQuote(
   const isMerchantsFestival = holidayId === HOLIDAYS.Merchants_Festival;
   if (isMerchantsFestival) {
     preHaggle = Math.max(1, Math.trunc(preHaggle / 2));
+  }
+
+  const isDuelRespect = Boolean(duelWon);
+  if (isDuelRespect) {
+    preHaggle = Math.max(1, Math.round(preHaggle * (1 - DUEL_RESPECT_HIRE_DISCOUNT)));
   }
 
   const rawMerc = readPlayerSkill(playerEntity, SKILLS.Mercantile, 0);
@@ -1482,6 +1488,7 @@ export function calculateAdventurerHireQuote(
     warFactor,
     isWartime,
     isMerchantsFestival,
+    isDuelRespect,
     mercantile,
     personality,
     effectivePersonality,
@@ -1604,6 +1611,7 @@ export function resolveWanderingAdventurerInteraction({
   regionIndex = 0,
   nowMinutes = 0,
   days = 1,
+  duelWon = false,
   resolveRegionDungeon = null,
   discoverDungeon = null,
   rng = Math.random,
@@ -1945,7 +1953,7 @@ export function resolveWanderingAdventurerInteraction({
   }
 
   if (action === 'RECRUIT_ALLY') {
-    const quote = calculateAdventurerHireQuote(adv, playerEntity, { days, regionIndex, nowMinutes });
+    const quote = calculateAdventurerHireQuote(adv, playerEntity, { days, regionIndex, nowMinutes, duelWon });
     const existing = getActiveAdventurerCompanion(nowMinutes);
     const sameCompanion = Boolean(existing && adv?.id != null && String(existing.id) === String(adv.id));
     if (sameCompanion) {

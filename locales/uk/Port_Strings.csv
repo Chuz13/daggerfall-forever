@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,Із домашніх скринь у віз 
 housing.offline.chestsRescuedPack,Із домашніх скринь у наплічник безпечно перенесено предметів: {count}.
 starfall.offline.pausedWarning,"Падучі зорі замовкають — сюжетна лінія Морвен призупиняється, доки «Зорепад (офлайн)» вимкнено."
 combat.stamina.overEncumberedSprint,Надто важка ноша для бігу.
+features.miniDungeonsEntrances.title,Руїни входів та міні-підземелля
+features.miniDungeonsEntrances.note,"Додає 12 тематичних застав, курганів, гробниць і склепінь у диких землях Тамріеля."
+features.miniDungeonTravelStop.title,Зупинки в дорозі
+features.miniDungeonTravelStop.note,"Визначає, які міні-локації призупиняють прискорену подорож."
+features.miniDungeonTravelStop.all,Усі місця
+features.miniDungeonTravelStop.delves,Лише підземелля
+features.miniDungeonTravelStop.toast,Лише сповіщення
+features.miniDungeonTravelStop.off,Вимк.
+miniLoc.ruined_gatehouse.name,Зруйнована застава
+miniLoc.yokudan_sun_citadel.name,Випалена сонцем цитадель
+miniLoc.imperial_border_bastion.name,Руїни прикордонного бастіону
+miniLoc.marble_arch_sanctum.name,Святилище мармурової арки
+miniLoc.canopy_temple_ruin.name,Зарослі руїни храму
+miniLoc.moorland_mausoleum.name,Болотяний мавзолей
+miniLoc.nordic_barrow_mouth.name,Вхід до нордського кургану
+miniLoc.frost_crag_undercroft.name,Морозне підземелля
+miniLoc.velothi_ancestral_tomb.name,Родова гробниця
+miniLoc.basalt_ash_sanctum.name,Базальтове попільне святилище
+miniLoc.red_mesa_vault.name,Склепіння червоної меси
+miniLoc.sunken_mire_crypt.name,Затоплений склеп
+miniDungeons.spotted.gatehouse,Потерта часом застава височіє приблизно за {distance} м на {direction}.
+miniDungeons.spotted.barrow,Темний вхід у курган відкривається приблизно за {distance} м на {direction}.
+miniDungeons.spotted.mausoleum,Безмовні кам’яні склепіння здіймаються приблизно за {distance} м на {direction}.
+miniDungeons.spotted.citadel,Випалені сонцем мури вінчають гребінь приблизно за {distance} м на {direction}.
+miniDungeons.spotted.sanctum,Давня різьблена кладка видніється приблизно за {distance} м на {direction}.
+miniDungeons.spotted.cavern,Тіниста ущелина розтинає схил приблизно за {distance} м на {direction}.
+features.dffWodExpanded.title,Орієнтири та вежі Тамріелю
+features.dffWodExpanded.note,"Додає детерміновані сторожові вежі, святилища, моноліти, руїни й табори в усіх 71 регіонах офлайн. Працює незалежно від базового World of Daggerfall."
+features.dffWodExpanded.off,Вимк.
+features.dffWodExpanded.sparse,Рідко
+features.dffWodExpanded.standard,Звичайно
+features.dffWodExpanded.dense,Густо
+living.adventurer.intimidated,"{name} насторожено дивиться на вас, опускає зброю й відступає на крок."
+living.roadAdv.hireTagDuelRespect,Повага дуелянта: знижка 20%!
+living.roadAdv.optionRecruitDuelRespect,Найняти для мандрів і бою поруч із вами ({gold} з./день — повага дуелянта -20%).
+features.dffRoadsidePosts.title,Придорожні застави та станції
+features.dffRoadsidePosts.note,"Розміщує вздовж сухопутних шляхів сторожові вежі, дерев'яні застави та шляхові станції. Вартові й подорожні не переривають подорож, якщо ви не скоїли злочин і не перебуваєте в розшуку поблизу."
+features.dffRoadsidePosts.off,Вимк.
+features.dffRoadsidePosts.empty,Порожні руїни
+features.dffRoadsidePosts.populated,Заселені
+frontier.door.barred,Важкий засув міцно тримає зсередини.
+frontier.watch.wanted,Стій! Тебе розшукують у цій провінції!
+frontier.role.watchman,Дорожній вартовий
+frontier.role.traveler,Мандрівник зі станції
+frontier.role.ranger,Слідопит пограниччя
+frontier.role.pilgrim,Прочанин біля святилища
+frontier.bark.watchman,"Тримайся дороги, мандрівнику. За верстовими каменями в дикій глушині нишпорять розбійники."
+frontier.bark.ranger,Ступай обережно поза стежкою. Давні руїни рідко сплять після сутінків.
+frontier.bark.pilgrim,Нехай Божества бережуть твої кроки на цих далеких шляхах.
+frontier.door.cleared,Зачищено
+frontier.strongbox.empty,Порожньо
+frontier.strongbox.alreadyLooted,Окована скринька порожня.
+frontier.traveler.header,=== МАНДРІВНИК ЗІ СТАНЦІЇ ===
+frontier.traveler.greet,"Вітаю, мандрівнику! Відпочиваєш біля вогню перед наступною лігою? Маю зайві припаси на обмін."
+frontier.traveler.rumor1,Старі фортеці й вежі магів за верстовими каменями привабили розбійників і ще гіршу погань. Пильнуй зубці мурів.
+frontier.traveler.rumor2,Каравани нині тримаються кам’яних трактів; глибока дичина належить звірам і лиходіям.
+frontier.traveler.rumor3,Шукай оковані залізом скриньки біля поруйнованих мурів — грабіжники рідко добре стережуть свою схованку.
+frontier.traveler.rumor4,"Тепле вогнище на дорожній станції краще за ночівлю під дощем, коли сутінки застають тебе в дорозі."
+merchant.wayfaring.name,Мандрівний купець
+merchant.wayfaring.header,=== МАНДРІВНИЙ КУПЕЦЬ ===
+merchant.wayfaring.unavailable,Інтерфейс торгівлі купця недоступний.
+merchant.wayfaring.greet1,"Добра зустріч на дорозі, мандрівнику! Не бажаєш оглянути мій крам?"
+merchant.wayfaring.greet2,"Дорожні припаси, зілля й торговий крам — усе за справедливою ціною."
+merchant.wayfaring.optRumors,3. [Чутки] Розпитати про дороги й небезпеки
+merchant.wayfaring.optLeave,"4. [Піти] Прощавай, щасливої дороги"
+merchant.wayfaring.rumor1,Бандити останнім часом знахабніли на сільських шляхах. Тримай клинок напоготові.
+merchant.wayfaring.rumor2,"Чув я, що давні руїни в пагорбах досі бережуть недоторкані скарби для досить сміливих шукачів."
+merchant.wayfaring.rumor3,Бурі швидко налітають із узбережжя. Краще знайти заїзд або дорожню станцію до темряви.
+merchant.wayfaring.rumor4,Торгівля між великими містами жвава — добра сталь і алхімічні трави дають добру монету.
+merchant.wayfaring.noCoin,У купця бракує монет на весь цей крам.
+frontier.door.barredTag,Засув замкнено

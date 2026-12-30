@@ -200,7 +200,7 @@ export function mwBestiaryMiniDungeonExtras(groupId, climateName, playerLevel = 
   const desert = climateName === 'Desert';
   const lvl = Math.max(1, Number(playerLevel) || 1);
 
-  if (id.includes('orc') || id.includes('goblin') || id.includes('bandit') || id.includes('raider')) {
+  if (id.includes('orc') || id.includes('goblin') || id.includes('bandit') || id.includes('raider') || id.includes('deserter')) {
     return [
       mdEntry(M.WildDurzog, 4, 1.5),
       mdEntry(M.WarDurzog, 9, 1.1),
@@ -208,7 +208,7 @@ export function mwBestiaryMiniDungeonExtras(groupId, climateName, playerLevel = 
       mdEntry(M.GoblinWarchief, 12, 1.2, { isLeader: true }),
     ];
   }
-  if (id.includes('undead') || id.includes('crypt') || id.includes('chapel') || id.includes('horror')) {
+  if (id.includes('undead') || id.includes('crypt') || id.includes('chapel') || id.includes('horror') || id.includes('draugr') || id.includes('ancestral') || id.includes('dunmer')) {
     return [
       mdEntry(M.Bonewolf, 5, 1.6),
       mdEntry(M.DwarvenSpectre, 7, 1.3),
@@ -226,6 +226,13 @@ export function mwBestiaryMiniDungeonExtras(groupId, climateName, playerLevel = 
       mdEntry(M.GoldenSaint, 16, 1.0, { isLeader: true }),
       mdEntry(M.AscendedSleeper, 16, 0.9, { isLeader: true }),
       mdEntry(M.HircineGuile, 19, 0.7, { isLeader: true }),
+    ];
+  }
+  if (id.includes('dwemer') || id.includes('construct')) {
+    return [
+      mdEntry(M.CenturionSpider, 3, 1.5),
+      mdEntry(M.DwarvenSpectre, 7, 1.4),
+      mdEntry(M.Imperfect, 18, 0.7, { isLeader: true }),
     ];
   }
   if (id.includes('beast') || id.includes('vermin') || id.includes('spirit')) {

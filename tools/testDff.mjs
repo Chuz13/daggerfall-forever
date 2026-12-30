@@ -11,6 +11,9 @@ const DFF_TESTS = [
   'test/systems/cohesion/coh_w3.test.js',
   'test/systems/cohesion/coh_w4.test.js',
   'test/systems/cohesion/coh_w5.test.js',
+  'test/systems/miniDungeons_clearing.test.js',
+  'test/systems/miniDungeons_entrances.test.js',
+  'test/world/worldOfDaggerfall/wod_expanded.test.js',
   // Balance Blocks 1-7
   'test/systems/living/balanceBlock1LivingNemesis.test.js',
   'test/systems/balanceBlock2Lethality.test.js',

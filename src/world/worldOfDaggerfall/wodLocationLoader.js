@@ -413,13 +413,105 @@ export const SEA_RAMP = 2;
  * @param {number} initialAverage
  * @returns {{averages:number[], locationRect:?{xMin:number,xMax:number,yMin:number,yMax:number}}}
  */
-export function applyPicks(samples, picks, initialAverage = 0) {
+/**
+ * Road-safe flattening exclusively for expanded WoD / Frontier sites:
+ * - Mean height inside `rect`.
+ * - Finite `skirtTiles`-tile (default 3 = 19.2 m) smoothstep skirt (`d > skirtTiles => untouched`).
+ * - Road-sample mask: any sample adjacent to a painted road/track tile (`paths[ti] !== 0`) gets `t = 0`.
+ * - Preserves `SEA_SAMPLE` guard so sea height never rises.
+ * @param {Float32Array} samples
+ * @param {{x:number,y:number,width:number,height:number}} rect
+ * @param {Uint8Array|null} [paths]
+ * @param {number} [hDim]
+ * @param {number} [skirtTiles]
+ * @returns {number}
+ */
+export function flattenExpandedSite(samples, rect, paths = null, hDim = HEIGHTMAP_DIMENSION, skirtTiles = 3) {
+  const skirt = Number.isFinite(skirtTiles) && skirtTiles > 0 ? Math.floor(skirtTiles) : 3;
+  let count = 0;
+  let tmp = 0;
+  const x0 = Math.max(1, rect.x);
+  const x1 = Math.min(127, rect.x + rect.width);
+  const y0 = Math.max(1, rect.y);
+  const y1 = Math.min(127, rect.y + rect.height);
+  for (let x = x0; x <= x1; x++) {
+    for (let y = y0; y <= y1; y++) {
+      tmp = f32(tmp + samples[x * hDim + y]);
+      count++;
+    }
+  }
+  const avg = count > 0 ? f32(tmp / count) : 0;
+  const tileDim = hDim - 1;
+  const isRoadSample = (sx, sy) => {
+    if (!paths) return false;
+    for (let dx = -1; dx <= 0; dx++) {
+      for (let dz = -1; dz <= 0; dz++) {
+        const tx = sx + dx;
+        const tz = sy + dz;
+        if (tx >= 0 && tx < tileDim && tz >= 0 && tz < tileDim && paths[tz * tileDim + tx] !== 0) return true;
+      }
+    }
+    return false;
+  };
+  const loX = Math.max(1, x0 - skirt);
+  const hiX = Math.min(127, x1 + skirt);
+  const loY = Math.max(1, y0 - skirt);
+  const hiY = Math.min(127, y1 + skirt);
+  for (let x = loX; x <= hiX; x++) {
+    for (let y = loY; y <= hiY; y++) {
+      const d = distanceFromRect(rect, x, y);
+      if (d > skirt) continue;
+      if (isRoadSample(x, y)) continue;
+      const i = x * hDim + y;
+      const a = samples[i];
+      if (a <= SEA_SAMPLE && avg > a && d > SEA_RAMP) continue;
+      let t = 1;
+      if (d > 0) {
+        const u = 1 - d / skirt;
+        t = u * u * (3 - 2 * u);
+      }
+      samples[i] = f32(a + f32(f32(avg - a) * f32(t)));
+    }
+  }
+  return avg;
+}
+
+export function rectMaxTan(samples, rect, hDim = HEIGHTMAP_DIMENSION) {
+  const x0 = Math.max(1, rect.x);
+  const x1 = Math.min(127, rect.x + rect.width);
+  const y0 = Math.max(1, rect.y);
+  const y1 = Math.min(127, rect.y + rect.height);
+  let maxTan = 0;
+  for (let x = x0; x <= x1; x++) {
+    for (let y = y0; y <= y1; y++) {
+      const i = x * hDim + y;
+      const dhx = Math.abs(samples[Math.min(127, x + 1) * hDim + y] - samples[Math.max(1, x - 1) * hDim + y]) * 0.5;
+      const dhy = Math.abs(samples[x * hDim + Math.min(127, y + 1)] - samples[x * hDim + Math.max(1, y - 1)]) * 0.5;
+      const tan = (Math.hypot(dhx, dhy) * WOD_TERRAIN_HEIGHT_MAX) / WOD_TERRAIN_SIZE_MULTI;
+      if (tan > maxTan) maxTan = tan;
+      if (!Number.isFinite(samples[i])) return Infinity;
+    }
+  }
+  return maxTan;
+}
+
+export function applyPicks(samples, picks, initialAverage = 0, paths = null) {
   const averages = [];
   let average = initialAverage;
   let locationRect = null;
   for (const p of picks) {
+    if (p.expandedFlatten && p.blocked) {
+      averages.push(NaN);
+      continue;
+    }
+    if (p.expandedFlatten && p.maxSlopeTan > 0 && rectMaxTan(samples, p.rect) > p.maxSlopeTan) {
+      averages.push(NaN);
+      continue;
+    }
     if (p.flatten) {
-      average = flattenForLocation(samples, p.rect);
+      average = p.expandedFlatten
+        ? flattenExpandedSite(samples, p.rect, paths, HEIGHTMAP_DIMENSION, p.skirtTiles ?? 3)
+        : flattenForLocation(samples, p.rect);
       locationRect = {
         xMin: p.rect.x,
         xMax: p.rect.x + p.rect.width,

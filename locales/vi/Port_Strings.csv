@@ -13359,3 +13359,74 @@ housing.offline.chestsRescuedWagon,{count} vật phẩm từ rương trong nhà 
 housing.offline.chestsRescuedPack,{count} vật phẩm từ rương trong nhà đã được chuyển an toàn vào ba lô của bạn.
 starfall.offline.pausedWarning,Những ngôi sao rơi dần im lặng — chuỗi nhiệm vụ của Morwen tạm dừng khi «Sao Rơi (Ngoại tuyến)» đang tắt.
 combat.stamina.overEncumberedSprint,Mang quá nặng để chạy nước rút.
+features.miniDungeonsEntrances.title,Di tích lối vào và hầm ngục nhỏ
+features.miniDungeonsEntrances.note,"Thêm 12 cổng thành, gò mộ, lăng mộ và hầm chứa theo vùng vào nơi hoang dã."
+features.miniDungeonTravelStop.title,Tạm dừng hành trình
+features.miniDungeonTravelStop.note,Chọn loại địa điểm nhỏ sẽ tạm dừng di chuyển nhanh.
+features.miniDungeonTravelStop.all,Mọi nơi
+features.miniDungeonTravelStop.delves,Chỉ hầm ngục
+features.miniDungeonTravelStop.toast,Chỉ thông báo
+features.miniDungeonTravelStop.off,Tắt
+miniLoc.ruined_gatehouse.name,Cổng Thành Đổ Nát
+miniLoc.yokudan_sun_citadel.name,Thành Trì Cháy Nắng
+miniLoc.imperial_border_bastion.name,Phế Tích Pháo Đài Biên Giới
+miniLoc.marble_arch_sanctum.name,Thánh Điện Vòm Cẩm Thạch
+miniLoc.canopy_temple_ruin.name,Đền Thờ Rêu Phong
+miniLoc.moorland_mausoleum.name,Lăng Mộ Đồng Hoang
+miniLoc.nordic_barrow_mouth.name,Cửa Gò Mộ Phương Bắc
+miniLoc.frost_crag_undercroft.name,Hầm Đá Băng Giá
+miniLoc.velothi_ancestral_tomb.name,Mộ Tổ Tiên
+miniLoc.basalt_ash_sanctum.name,Thánh Điện Tro Bazan
+miniLoc.red_mesa_vault.name,Hầm Cao Nguyên Đỏ
+miniLoc.sunken_mire_crypt.name,Mộ Đầm Lầy Chìm
+miniDungeons.spotted.gatehouse,Một cổng thành cũ kỹ hiện ra cách khoảng {distance} m về hướng {direction}.
+miniDungeons.spotted.barrow,Cửa gò mộ tối tăm mở ra cách khoảng {distance} m về hướng {direction}.
+miniDungeons.spotted.mausoleum,Những vòm đá lặng lẽ vươn lên cách khoảng {distance} m về hướng {direction}.
+miniDungeons.spotted.citadel,Bức tường cháy nắng phủ trên sống núi cách khoảng {distance} m về hướng {direction}.
+miniDungeons.spotted.sanctum,Công trình đá chạm cổ kính đứng cách khoảng {distance} m về hướng {direction}.
+miniDungeons.spotted.cavern,Một khe tối xẻ sườn dốc cách khoảng {distance} m về hướng {direction}.
+features.dffWodExpanded.title,Tháp canh và mốc biên giới
+features.dffWodExpanded.note,"Thêm tháp canh, miếu thờ, cự thạch, di tích và trại lính xác định trên toàn bộ 71 vùng ngoại tuyến. Hoạt động độc lập ngay cả khi tắt World of Daggerfall."
+features.dffWodExpanded.off,Tắt
+features.dffWodExpanded.sparse,Thưa
+features.dffWodExpanded.standard,Chuẩn
+features.dffWodExpanded.dense,Dày
+living.adventurer.intimidated,"{name} dè chừng nhìn bạn, hạ vũ khí xuống và lùi lại một bước."
+living.roadAdv.hireTagDuelRespect,Sự tôn trọng của đấu sĩ: giảm 20%!
+living.roadAdv.optionRecruitDuelRespect,Thuê đồng hành và chiến đấu cùng bạn ({gold}v/ngày - sự tôn trọng của đấu sĩ -20%).
+features.dffRoadsidePosts.title,Trạm gác và trạm dừng ven đường
+features.dffRoadsidePosts.note,"Đặt tháp canh ven đường, tiền đồn gỗ và trạm dừng dọc theo các tuyến đường bộ. Lính canh và lữ khách không làm gián đoạn chuyến đi trừ khi bạn phạm tội hoặc đang bị truy nã gần đó."
+features.dffRoadsidePosts.off,Tắt
+features.dffRoadsidePosts.empty,Phế tích hoang
+features.dffRoadsidePosts.populated,Có người ở
+frontier.door.barred,Then cài nặng nề giữ chặt từ bên trong.
+frontier.watch.wanted,Đứng lại! Ngươi đang bị truy nã ở tỉnh này!
+frontier.role.watchman,Lính gác ven đường
+frontier.role.traveler,Lữ khách trạm dừng
+frontier.role.ranger,Kiểm lâm biên ải
+frontier.role.pilgrim,Người hành hương đền thờ
+frontier.bark.watchman,"Hãy đi đúng trên đường cái, lữ khách. Bọn cướp rình rập nơi hoang dã ngoài các cột mốc."
+frontier.bark.ranger,Bước khẽ thôi khi rời lối mòn. Những phế tích cổ hiếm khi ngủ yên sau hoàng hôn.
+frontier.bark.pilgrim,Nguyện Chư Thần dõi theo bước chân ngươi trên những nẻo đường xa xôi này.
+frontier.door.cleared,Đã dọn sạch
+frontier.strongbox.empty,Trống rỗng
+frontier.strongbox.alreadyLooted,Chiếc tráp sắt đã trống rỗng.
+frontier.traveler.header,=== LỮ KHÁCH TRẠM DỪNG ===
+frontier.traveler.greet,Chào lữ khách! Nghỉ bên bếp lửa trước chặng tiếp theo à? Ta có ít nhu yếu phẩm dư để trao đổi.
+frontier.traveler.rumor1,Các pháo đài cũ và tháp pháp sư ngoài cột mốc đã kéo theo lũ cướp cùng những thứ tệ hơn. Hãy coi chừng trên tường thành.
+frontier.traveler.rumor2,Đoàn thương buôn dạo này chỉ bám theo đường lát đá; vùng hoang vu sâu thẳm thuộc về thú dữ và kẻ ngoài vòng pháp luật.
+frontier.traveler.rumor3,Hãy tìm những chiếc tráp bọc sắt gần tường đổ — lũ cướp bóc hiếm khi canh giữ kỹ kho cất giấu của chúng.
+frontier.traveler.rumor4,Một bếp lửa ấm ở trạm dừng hơn hẳn việc dựng trại dưới mưa khi hoàng hôn ập xuống giữa đường.
+merchant.wayfaring.name,Thương nhân du hành
+merchant.wayfaring.header,=== THƯƠNG NHÂN DU HÀNH ===
+merchant.wayfaring.unavailable,Giao diện giao dịch của thương nhân không khả dụng.
+merchant.wayfaring.greet1,"Hữu duyên gặp gỡ trên đường, lữ khách! Muốn xem qua hàng hóa của ta không?"
+merchant.wayfaring.greet2,"Đồ đi đường, dược phẩm và hàng buôn — tất cả đều đúng giá."
+merchant.wayfaring.optRumors,3. [Tin đồn] Hỏi thăm về đường sá và hiểm nguy
+merchant.wayfaring.optLeave,"4. [Rời đi] Tạm biệt, thượng lộ bình an"
+merchant.wayfaring.rumor1,Gần đây bọn cướp ngày càng táo tợn dọc các con đường quê. Hãy giữ lưỡi kiếm sẵn sàng.
+merchant.wayfaring.rumor2,Ta nghe nói phế tích cổ trên đồi vẫn còn kho báu nguyên vẹn cho những ai đủ gan dạ tìm kiếm.
+merchant.wayfaring.rumor3,Bão kéo đến rất nhanh từ bờ biển. Tốt nhất nên tìm quán trọ hoặc trạm dừng trước khi trời tối.
+merchant.wayfaring.rumor4,Buôn bán giữa các thành phố lớn đang nhộn nhịp — thép tốt và thảo dược giả kim rất được giá.
+merchant.wayfaring.noCoin,Thương nhân không có đủ tiền xu cho toàn bộ số hàng đó.
+frontier.door.barredTag,Đã cài then
