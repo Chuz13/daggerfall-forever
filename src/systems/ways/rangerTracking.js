@@ -686,11 +686,13 @@ export function detectColdDraftSecrets(ctx = {}) {
 
 /** Hotbar innate ability tag for Ranger's dungeon `Blaze Trail` (0 new keybinds). */
 export const WAY_RANGER_BLAZE_TAG = 'way_ranger_blaze';
+export const WAY_RANGER_BLAZE_INDEX = -770;
 export const BLAZE_TRAIL_MAX_PER_DUNGEON = RANGER_TRACK_W2_CONST.BLAZE_TRAIL_MAX;
 
 /** Creates the canonical zero-cost Hotbar innate ability record for `Blaze Trail`. */
 export function createBlazeTrailAbility() {
   return {
+    index: WAY_RANGER_BLAZE_INDEX,
     name: t('ways.ranger.blaze.name', 'Blaze Trail'),
     tag: WAY_RANGER_BLAZE_TAG,
     custom: true,
@@ -698,19 +700,26 @@ export function createBlazeTrailAbility() {
     noSpellPointCost: true,
     rangeType: 0,
     element: 0,
-    iconIndex: 31,
+    icon: 36,
+    iconIndex: 36,
     effects: [],
   };
 }
 
-/** Ensures `playerEntity.spells` holds `Blaze Trail` when Way of the Ranger is active. */
+/** Ensures `playerEntity.spells` holds `Blaze Trail` when Way of the Ranger is active (upgrading legacy saves). */
 export function ensureRangerInnateAbilities(entity) {
   if (!entity) return false;
   if (!waysMasterOn() || !isWayActive('ranger')) {
     return stripRangerInnateAbilities(entity);
   }
   if (!Array.isArray(entity.spells)) entity.spells = [];
-  if (entity.spells.some((s) => s?.tag === WAY_RANGER_BLAZE_TAG)) return true;
+  const existing = entity.spells.find((s) => s?.tag === WAY_RANGER_BLAZE_TAG);
+  if (existing) {
+    if (!Number.isFinite(existing.index)) existing.index = WAY_RANGER_BLAZE_INDEX;
+    if (!Number.isInteger(existing.icon)) existing.icon = 36;
+    if (!Number.isInteger(existing.iconIndex)) existing.iconIndex = 36;
+    return true;
+  }
   entity.spells.push(createBlazeTrailAbility());
   return true;
 }

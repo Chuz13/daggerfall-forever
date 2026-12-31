@@ -13955,3 +13955,11 @@ ways.druid.howto.3,"Збирай трави та готуй ліки в поль
 ways.ranger.howto.1,"Обирай спецстріли через Інвентар → Використати, хотбар, клавішу CycleArrow (Налаштування › Керування) або клік по лічильнику стріл; крафт — у Флетчингу."
 ways.ranger.howto.2,"Став пастки з інвентаря або хотбара; натисни E на спрацьованому капкані, щоб забрати його, або вистріли в горщик/сильце для підриву."
 ways.ranger.howto.3,"Натисни E або Info на 3D-слідах, щоб позначити здобич; Позначка шляху та Свист звіра знаходяться у книзі заклинань (винеси на хотбар)."
+ways.ui.quickActionsTitle,Швидкі дії
+ways.ui.hotbarSlotted,{ability}: додано у слот {slot} панелі.
+ways.ui.actRevertForm,Повернути подобу
+ways.ui.actCycleArrow,Стріла: {name}
+ways.ui.actLockQuarry,Позначити здобич
+ways.ui.actBlazeTrail,Позначка шляху
+ways.ui.actWhistle,Свист звіра
+ways.ui.actWorldOnly,Доступно у живій грі.

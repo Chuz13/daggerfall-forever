@@ -61,7 +61,16 @@ import {
   offsetAetherFlares,
   clearAetherFlares,
   ensureWaysItemArchiveTextures,
+  arrowDisplayName,
+  getSelectedArrowTemplate,
 } from '../../systems/ways/rangerArrows.js';
+import {
+  hotbarEntryForSpell,
+  hotbarEntryAt,
+  setHotbarSlotAt,
+  hotbarSlotLocationOf,
+  HOTBAR_SIZE,
+} from '../../systems/quickslots.js';
 import { resetBowCadence } from '../../systems/ways/rangerBow.js';
 import {
   RANGER_TRAP_TEMPLATES,
@@ -82,6 +91,7 @@ import {
   WAY_WILDBOND_WHISTLE_TAG,
   ensureWildBondInnateAbilities,
   triggerBeastWhistle,
+  getWildBondBeasts,
 } from '../../systems/ways/wildBond.js';
 import {
   DRUID_WILDCRAFT_TEMPLATES,
@@ -352,11 +362,54 @@ export function createWaysHost(deps = {}) {
     }
   });
 
-  function ensureAllInnateAbilities(ent) {
+  const _autoSlottedTags = new Set();
+  let _bootSynced = false;
+
+  /** Option 1: places newly unlocked Way innate spells onto the first free Hotbar slot (never overwrites occupied slots). */
+  function autoSlotWaySpells(ent, { announce = true } = {}) {
+    if (!ent || !Array.isArray(ent.spells) || !waysMasterOn()) return 0;
+    let slotted = 0;
+    for (const sp of ent.spells) {
+      const tag = typeof sp?.tag === 'string' ? sp.tag : '';
+      if (!tag.startsWith('way_') || !Number.isFinite(sp?.index)) continue;
+      if (_autoSlottedTags.has(tag)) continue;
+      try {
+        if (hotbarSlotLocationOf(sp, { spell: true, maxBars: 2 })) {
+          _autoSlottedTags.add(tag);
+          continue;
+        }
+        const entry = hotbarEntryForSpell(sp);
+        if (!entry) continue;
+        let placed = false;
+        for (let page = 0; page < 2 && !placed; page++) {
+          for (let i = 0; i < HOTBAR_SIZE; i++) {
+            if (hotbarEntryAt(page, i)) continue;
+            if (setHotbarSlotAt(page, i, entry)) {
+              _autoSlottedTags.add(tag);
+              slotted++;
+              placed = true;
+              if (announce) {
+                const slotLabel = page === 0 ? (i === 9 ? '0' : String(i + 1)) : (i === 9 ? 'S0' : `S${i + 1}`);
+                deps.say?.(t('ways.ui.hotbarSlotted', '{ability} placed on Hotbar slot {slot}.', { ability: sp.name, slot: slotLabel }), 4);
+              }
+              break;
+            }
+          }
+        }
+      } catch {
+        /* ignore hotbar errors in headless/frozen states */
+      }
+    }
+    if (slotted > 0) deps.surfacePlayer?.();
+    return slotted;
+  }
+
+  function ensureAllInnateAbilities(ent, opts = {}) {
     if (!ent) return;
     ensureRangerInnateAbilities(ent);
     ensureDruidInnateAbilities(ent);
     ensureWildBondInnateAbilities(ent);
+    autoSlotWaySpells(ent, { announce: opts.announce !== false });
   }
 
   // Hook Chronicle/HUD log sink and entity mod refresh sink lazily
@@ -598,6 +651,35 @@ export function createWaysHost(deps = {}) {
     craftWildcraft,
     countBotanicalFamily: (fam) =>
       countBotanicalFamily(deps.playerEntity?.() ?? null, fam, { profBook: deps.profBook?.() ?? null }),
+    activeForm: () => activeDruidFormId(deps.playerEntity?.() ?? null),
+    shiftForm: (formId) => {
+      const r = druidHost.shiftForm(formId);
+      deps.surfacePlayer?.();
+      return r;
+    },
+    revertForm: () => {
+      const r = druidHost.revertForm();
+      deps.surfacePlayer?.();
+      return r;
+    },
+    triggerFormAbility: () => druidHost.triggerFormAbility({}),
+    communeWithLand: () => druidHost.communeWithLand({ inCombat: Boolean(deps.inCombat?.()) }),
+    weatherHarmony: () => druidHost.weatherHarmony(),
+    triggerBeastWhistle: () => {
+      const ent = deps.playerEntity?.();
+      const r = triggerBeastWhistle(ent, {
+        nowMin: Number(deps.nowMinutes?.()) || 0,
+        onRecallBodies: () => wildBondHost.recallToPlayer(),
+        say: deps.say,
+      });
+      deps.surfacePlayer?.();
+      return r;
+    },
+    selectedArrowLabel: () => arrowDisplayName(getSelectedArrowTemplate()),
+    cycleArrow: () => cycleArrow(1),
+    blazeTrail: () => trackingHost.blazeTrail({}),
+    lockQuarry: () => trackingHost.examineOrLock({ allowDirectSight: true }),
+    wildBondCount: () => getWildBondBeasts().length,
   });
 
   /** Tries reclaiming an owned trap under crosshair, or 1-tap examining/locking a track/quarry. */
@@ -629,6 +711,10 @@ export function createWaysHost(deps = {}) {
     const pPos = deps.playerPos?.() ?? null;
     const ent = deps.playerEntity?.() ?? null;
 
+    if (!_bootSynced && ent) {
+      _bootSynced = true;
+      ensureAllInnateAbilities(ent, { announce: false });
+    }
     trackingHost.tick(dt, frameCtx);
 
     if (deps.mode?.() !== 'dungeon') {
@@ -816,6 +902,10 @@ export function createWaysHost(deps = {}) {
     _bandById.clear();
     _dynamicLights.clear();
     _cachedTrailMsBucket = -1;
+    if (opts?.scope === 'restore' || opts?.scope === 'all') {
+      _autoSlottedTags.clear();
+      _bootSynced = false;
+    }
     trackingHost.onSceneReset();
     trapHost.clear();
     clearAetherFlares();

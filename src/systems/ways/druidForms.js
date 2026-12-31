@@ -1020,8 +1020,19 @@ export function druidSeasonalAttunement(nowMinutes = 0, weatherKind = null) {
 
 // ── Hotbar Innate Abilities (0 New Keybinds) & Active-Only HUD Chips ─────────
 
-function makeDruidInnate(tag, nameKey, nameFallback, iconIndex) {
+export const DRUID_INNATE_INDICES = Object.freeze({
+  wolf: -760,
+  bear: -761,
+  bat: -762,
+  spriggan: -763,
+  ability: -764,
+  commune: -765,
+  weather: -766,
+});
+
+function makeDruidInnate(tag, index, nameKey, nameFallback, iconIndex) {
   return {
+    index,
     name: t(nameKey, nameFallback),
     tag,
     custom: true,
@@ -1029,12 +1040,13 @@ function makeDruidInnate(tag, nameKey, nameFallback, iconIndex) {
     noSpellPointCost: true,
     rangeType: 0,
     element: 0,
+    icon: iconIndex,
     iconIndex,
     effects: [],
   };
 }
 
-/** Ensures `entity.spells` holds unlocked Druid Wild Form & ritual innate powers. */
+/** Ensures `entity.spells` holds unlocked Druid Wild Form & ritual innate powers (upgrading legacy saves with index/icon). */
 export function ensureDruidInnateAbilities(entity) {
   if (!entity) return false;
   if (!waysMasterOn() || !isWayActive('druid')) {
@@ -1049,21 +1061,27 @@ export function ensureDruidInnateAbilities(entity) {
     for (const fId of DRUID_FORM_IDS) {
       const def = DRUID_FORMS[fId];
       if (rank >= def.minRank) {
-        desired.push(makeDruidInnate(DRUID_INNATE_TAGS[fId], def.nameKey, def.nameFallback, 32));
+        desired.push(makeDruidInnate(DRUID_INNATE_TAGS[fId], DRUID_INNATE_INDICES[fId], def.nameKey, def.nameFallback, 32));
       }
     }
-    desired.push(makeDruidInnate(DRUID_INNATE_TAGS.ability, 'ways.druid.ability.howl.name', 'Pack Howl', 33));
+    desired.push(makeDruidInnate(DRUID_INNATE_TAGS.ability, DRUID_INNATE_INDICES.ability, 'ways.druid.ability.howl.name', 'Pack Howl', 33));
   }
-  desired.push(makeDruidInnate(DRUID_INNATE_TAGS.commune, 'ways.druid.commune.name', 'Commune with the Land', 34));
+  desired.push(makeDruidInnate(DRUID_INNATE_TAGS.commune, DRUID_INNATE_INDICES.commune, 'ways.druid.commune.name', 'Commune with the Land', 34));
   if (rank >= 3) {
-    desired.push(makeDruidInnate(DRUID_INNATE_TAGS.weather, 'ways.druid.weather.name', 'Weather Harmony', 35));
+    desired.push(makeDruidInnate(DRUID_INNATE_TAGS.weather, DRUID_INNATE_INDICES.weather, 'ways.druid.weather.name', 'Weather Harmony', 35));
   }
 
   const wantedTags = new Set(desired.map((s) => s.tag));
   const allDruidTags = new Set(Object.values(DRUID_INNATE_TAGS));
   entity.spells = entity.spells.filter((s) => !allDruidTags.has(s?.tag) || wantedTags.has(s?.tag));
   for (const sp of desired) {
-    if (!entity.spells.some((s) => s?.tag === sp.tag)) {
+    const existing = entity.spells.find((s) => s?.tag === sp.tag);
+    if (existing) {
+      if (!Number.isFinite(existing.index)) existing.index = sp.index;
+      if (!Number.isInteger(existing.icon)) existing.icon = sp.icon;
+      if (!Number.isInteger(existing.iconIndex)) existing.iconIndex = sp.iconIndex;
+      existing.name = sp.name;
+    } else {
       entity.spells.push(sp);
     }
   }

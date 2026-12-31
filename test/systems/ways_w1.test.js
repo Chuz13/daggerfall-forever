@@ -82,6 +82,7 @@ import {
   setSelectedEpithet,
   decorateGreetingWithEpithet,
   hasWayBoon,
+  getWaysUiActions,
   activeWayHudChips,
 } from '../../src/systems/ways/waysCore.js';
 import { waysEntityFold, waysBlowMod, waysDamageMod, computeRawWaysBlowPct } from '../../src/systems/ways/waysFolds.js';
@@ -814,4 +815,53 @@ test('WAYS Audit: all 20 boons wired, 4-bullet tenets, Variant C wind/arcs & Dan
 
   const enhSrc = fs.readFileSync(new URL('../../src/ui/enhanced/enhancedHud.js', import.meta.url), 'utf8');
   assert.ok(enhSrc.includes("t('hotspots.hud.dangerZone', 'Danger zone')"), 'hotspot chip uses Danger zone meta');
+});
+
+test('WAYS Options 1+2: innate spells have numeric index/icon, auto-slot free Hotbar slots, and Quick Actions wired', async () => {
+  const { hotbarEntryForSpell, setHotbarSlotAt, hotbarEntryAt, clearHotbar } = await import('../../src/systems/quickslots.js');
+  const { DRUID_INNATE_INDICES, ensureDruidInnateAbilities } = await import('../../src/systems/ways/druidForms.js');
+  const { WAY_RANGER_BLAZE_INDEX, WAY_RANGER_BLAZE_TAG, ensureRangerInnateAbilities } = await import('../../src/systems/ways/rangerTracking.js');
+  const { WAY_WILDBOND_WHISTLE_INDEX, WAY_WILDBOND_WHISTLE_TAG, ensureWildBondInnateAbilities } = await import('../../src/systems/ways/wildBond.js');
+
+  const me = makePlayer({ level: 30, spells: [] });
+  discoverWay('druid', { silent: true });
+  discoverWay('ranger', { silent: true });
+  swearWay('druid', { entity: me });
+  swearWay('ranger', { entity: me });
+  setWayRankDirect('druid', 4, { entity: me });
+
+  // Seed legacy spells lacking index/icon and verify in-place upgrade
+  me.spells.push({ name: 'Old Blaze', tag: WAY_RANGER_BLAZE_TAG, custom: true, effects: [] });
+  me.spells.push({ name: 'Old Whistle', tag: WAY_WILDBOND_WHISTLE_TAG, custom: true, effects: [] });
+  ensureRangerInnateAbilities(me);
+  ensureWildBondInnateAbilities(me);
+  ensureDruidInnateAbilities(me);
+
+  const blaze = me.spells.find((s) => s.tag === WAY_RANGER_BLAZE_TAG);
+  const whistle = me.spells.find((s) => s.tag === WAY_WILDBOND_WHISTLE_TAG);
+  assert.equal(blaze.index, WAY_RANGER_BLAZE_INDEX);
+  assert.equal(whistle.index, WAY_WILDBOND_WHISTLE_INDEX);
+  assert.ok(hotbarEntryForSpell(blaze), 'Blaze Trail is Hotbar-slottable');
+  assert.ok(hotbarEntryForSpell(whistle), 'Beast Whistle is Hotbar-slottable');
+  for (const idx of Object.values(DRUID_INNATE_INDICES)) {
+    const sp = me.spells.find((s) => s.index === idx);
+    assert.ok(sp && Number.isInteger(sp.icon) && hotbarEntryForSpell(sp), `Druid spell ${idx} is Hotbar-slottable`);
+  }
+
+  // Occupy slot 0 on bar 0 so auto-slot MUST preserve it and place Way spells starting at slot 1
+  clearHotbar();
+  const sentinel = { type: 'spell', index: 42, name: 'Player Fireball', icon: 1 };
+  assert.equal(setHotbarSlotAt(0, 0, sentinel), true);
+
+  const host = createWaysHost({ playerEntity: () => me, surfacePlayer: () => {} });
+  host.tick(0.016, { paused: false });
+  assert.deepEqual(hotbarEntryAt(0, 0)?.index, 42, 'auto-slot must NEVER overwrite occupied player slot');
+  assert.ok(hotbarEntryAt(0, 1)?.index < 0, 'Way innate spell auto-slotted onto first free slot');
+
+  const uiActs = getWaysUiActions();
+  for (const fn of ['shiftForm', 'revertForm', 'cycleArrow', 'blazeTrail', 'lockQuarry', 'triggerBeastWhistle']) {
+    assert.equal(typeof uiActs?.[fn], 'function', `getWaysUiActions.${fn} must be registered`);
+  }
+  host.dispose();
+  clearHotbar();
 });

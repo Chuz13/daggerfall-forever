@@ -632,8 +632,11 @@ export function awardWildBeastXp(id, xpGain, playerEntity) {
 
 // ── Hotbar-Assignable Innate Power: Beast Whistle (0 new keybinds!) ──────────
 
+export const WAY_WILDBOND_WHISTLE_INDEX = -775;
+
 export function createBeastWhistleAbility() {
   return {
+    index: WAY_WILDBOND_WHISTLE_INDEX,
     name: t('ways.wildbond.whistle.name', 'Beast Whistle'),
     tag: WAY_WILDBOND_WHISTLE_TAG,
     custom: true,
@@ -641,6 +644,7 @@ export function createBeastWhistleAbility() {
     noSpellPointCost: true,
     rangeType: 0,
     element: 0,
+    icon: 25,
     iconIndex: 25,
     effects: [],
   };
@@ -652,7 +656,13 @@ export function ensureWildBondInnateAbilities(entity) {
     return stripWildBondInnateAbilities(entity);
   }
   if (!Array.isArray(entity.spells)) entity.spells = [];
-  if (entity.spells.some((s) => s?.tag === WAY_WILDBOND_WHISTLE_TAG)) return true;
+  const existing = entity.spells.find((s) => s?.tag === WAY_WILDBOND_WHISTLE_TAG);
+  if (existing) {
+    if (!Number.isFinite(existing.index)) existing.index = WAY_WILDBOND_WHISTLE_INDEX;
+    if (!Number.isInteger(existing.icon)) existing.icon = 25;
+    if (!Number.isInteger(existing.iconIndex)) existing.iconIndex = 25;
+    return true;
+  }
   entity.spells.push(createBeastWhistleAbility());
   return true;
 }

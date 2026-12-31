@@ -13955,3 +13955,11 @@ ways.druid.howto.3,"Собирай травы и готовь снадобья �
 ways.ranger.howto.1,"Выбирай спецстрелы через Инвентарь → Использовать, хотбар, клавишу CycleArrow (Настройки › Управление) или клик по счётчику стрел; крафт — в Флетчинге."
 ways.ranger.howto.2,"Ставь ловушки из инвентаря или хотбара; нажми E на сработавшем капкане, чтобы забрать его, или выстрели в горшок/силок для подрыва."
 ways.ranger.howto.3,"Нажми E или Info на 3D-следах, чтобы отметить добычу; Зарубка и Свист зверя находятся в книге заклинаний (вынеси на хотбар)."
+ways.ui.quickActionsTitle,Быстрые действия
+ways.ui.hotbarSlotted,{ability}: добавлено в слот {slot} панели.
+ways.ui.actRevertForm,Вернуть облик
+ways.ui.actCycleArrow,Стрела: {name}
+ways.ui.actLockQuarry,Отметить добычу
+ways.ui.actBlazeTrail,Зарубка на пути
+ways.ui.actWhistle,Свист зверя
+ways.ui.actWorldOnly,Доступно в живой игре.

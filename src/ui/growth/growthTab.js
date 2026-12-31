@@ -470,6 +470,66 @@ function waysPage(detail, ctx) {
     if (acts.children.length) panel.append(acts);
   }
 
+  // Option 2: Direct Quick Actions bar inside Growth -> Ways (no console needed!)
+  if (status === 'active' && (def.id === 'druid' || def.id === 'ranger')) {
+    const uiActs = getWaysUiActions();
+    const curRankQ = entry?.rank ?? 0;
+    panel.append(el('div', 'way-section-head', t('ways.ui.quickActionsTitle', 'Quick Actions')));
+    const qRow = el('div', 'way-actions');
+    const addAct = (label, handler, { primary = false } = {}) => {
+      const btn = el('button', `act way-btn${primary ? ' primary' : ''}`, label);
+      btn.type = 'button';
+      btn.disabled = !uiActs;
+      btn.onclick = () => {
+        const res = handler?.();
+        wayNotice = res?.message || (res?.ok === false ? (res?.reason ?? null) : null);
+        ctx.render();
+      };
+      qRow.append(btn);
+    };
+    if (def.id === 'druid') {
+      const activeF = uiActs?.activeForm?.() ?? null;
+      const forms = [
+        ['wolf', 1, t('ways.druid.form.wolf.name', 'Forest Wolf')],
+        ['bear', 2, t('ways.druid.form.bear.name', 'Great Bear')],
+        ['bat', 3, t('ways.druid.form.bat.name', 'Giant Bat')],
+        ['spriggan', 4, t('ways.druid.form.spriggan.name', 'Thorn Spriggan')],
+      ];
+      for (const [fId, minR, fLabel] of forms) {
+        if (curRankQ >= Number(minR)) {
+          addAct(String(fLabel), () => uiActs?.shiftForm?.(String(fId)), { primary: activeF === fId });
+        }
+      }
+      if (activeF) {
+        addAct(t('ways.ui.actRevertForm', 'Revert Form'), () => uiActs?.revertForm?.());
+        addAct(
+          activeF === 'bat'
+            ? t('ways.druid.ability.sonar.name', 'Aerial Sonar')
+            : activeF === 'bear'
+              ? t('ways.druid.ability.roar.name', 'Bear Roar')
+              : t('ways.druid.ability.howl.name', 'Pack Howl'),
+          () => uiActs?.triggerFormAbility?.(),
+        );
+      }
+      addAct(t('ways.druid.commune.name', 'Commune with the Land'), () => uiActs?.communeWithLand?.());
+      if (curRankQ >= 3) {
+        addAct(t('ways.druid.weather.name', 'Weather Harmony'), () => uiActs?.weatherHarmony?.());
+      }
+    } else if (def.id === 'ranger') {
+      const arrowName = uiActs?.selectedArrowLabel?.() || 'Arrow';
+      addAct(t('ways.ui.actCycleArrow', 'Arrow: {name}', { name: arrowName }), () => uiActs?.cycleArrow?.());
+      addAct(t('ways.ui.actLockQuarry', 'Lock Quarry'), () => uiActs?.lockQuarry?.());
+      addAct(t('ways.ui.actBlazeTrail', 'Blaze Trail'), () => uiActs?.blazeTrail?.());
+    }
+    if ((uiActs?.wildBondCount?.() ?? 0) > 0) {
+      addAct(t('ways.ui.actWhistle', 'Beast Whistle'), () => uiActs?.triggerBeastWhistle?.());
+    }
+    panel.append(qRow);
+    if (!uiActs) {
+      panel.append(el('p', 'way-muted', t('ways.ui.actWorldOnly', 'Available in live play.')));
+    }
+  }
+
   // Rank I-V Ladder (adaptive to effective level cap: 45/100/1000 vs classic 30/95/900)
   panel.append(el('div', 'way-section-head', t('ways.ui.rankLadder', 'Ranks I – V')));
   const ladder = el('div', 'way-rank-ladder');

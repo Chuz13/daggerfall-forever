@@ -13955,3 +13955,11 @@ ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satch
 ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
 ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
 ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.ui.quickActionsTitle,快捷操作
+ways.ui.hotbarSlotted,{ability} 已放入快捷欄 {slot}。
+ways.ui.actRevertForm,恢復形態
+ways.ui.actCycleArrow,箭矢：{name}
+ways.ui.actLockQuarry,鎖定獵物
+ways.ui.actBlazeTrail,標記路徑
+ways.ui.actWhistle,喚獸哨
+ways.ui.actWorldOnly,僅在實機遊玩中可用。
