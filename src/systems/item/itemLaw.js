@@ -168,8 +168,17 @@ const WAYS_RANGER_LAW_ROWS = Object.freeze([
   Object.freeze({ index: 788, name: "Hunter's Lure", baseWeight: 0.4, hitPoints: 100, basePrice: 20, rarity: 2, stackable: true }),
   Object.freeze({ index: 789, name: 'Frost-Venom Snare', baseWeight: 0.8, hitPoints: 100, basePrice: 48, rarity: 4, stackable: true }),
 ]);
+const WAYS_PRIMER_IDS = Object.freeze([860, 861, 862, 863, 864, 865]);
+const WAYS_PRIMER_LAW_ROWS = Object.freeze([
+  Object.freeze({ index: 860, name: 'Way Primer: Druid', baseWeight: 0.25, hitPoints: 100, basePrice: 35, rarity: 2, stackable: false }),
+  Object.freeze({ index: 861, name: 'Way Primer: Ranger', baseWeight: 0.25, hitPoints: 100, basePrice: 35, rarity: 2, stackable: false }),
+  Object.freeze({ index: 862, name: 'Way Primer: Corsair', baseWeight: 0.25, hitPoints: 100, basePrice: 35, rarity: 2, stackable: false }),
+  Object.freeze({ index: 863, name: 'Way Primer: Artificer', baseWeight: 0.25, hitPoints: 100, basePrice: 35, rarity: 2, stackable: false }),
+  Object.freeze({ index: 864, name: 'Way Primer: Vigilant', baseWeight: 0.25, hitPoints: 100, basePrice: 35, rarity: 2, stackable: false }),
+  Object.freeze({ index: 865, name: 'Way Primer: Ansei', baseWeight: 0.25, hitPoints: 100, basePrice: 35, rarity: 2, stackable: false }),
+]);
 /** The templates whose homes cannot load headless, by index - their rows, as the homes register them. */
-const LAW_ONLY = new Map(/** @type {any[]} */ ([...RRI_TEMPLATES, ...FORAGING_TEMPLATES, ...REST_ITEM_ROWS, ...DEEP_WATERS_FISH_TEMPLATES, WEIR_KEY_LAW_ROW, SOUL_CAKE_LAW_ROW, HEARTH_OFFERING_LAW_ROW, STARGLASS_LAW_ROW, LOCKPICK_LAW_ROW, NECRO_GRIMOIRE_LAW_ROW, MORTAR_PESTLE_LAW_ROW, SPELL_TOME_LAW_ROW, ...APPARATUS_LAW_ROWS, ...ES_RELIC_LAW_ROWS, ...WAYS_RANGER_LAW_ROWS, ...WAYS_DRUID_WILDCRAFT_LAW_ROWS]).map((t) => [t.index, t]));
+const LAW_ONLY = new Map(/** @type {any[]} */ ([...RRI_TEMPLATES, ...FORAGING_TEMPLATES, ...REST_ITEM_ROWS, ...DEEP_WATERS_FISH_TEMPLATES, WEIR_KEY_LAW_ROW, SOUL_CAKE_LAW_ROW, HEARTH_OFFERING_LAW_ROW, STARGLASS_LAW_ROW, LOCKPICK_LAW_ROW, NECRO_GRIMOIRE_LAW_ROW, MORTAR_PESTLE_LAW_ROW, SPELL_TOME_LAW_ROW, ...APPARATUS_LAW_ROWS, ...ES_RELIC_LAW_ROWS, ...WAYS_RANGER_LAW_ROWS, ...WAYS_DRUID_WILDCRAFT_LAW_ROWS, ...WAYS_PRIMER_LAW_ROWS]).map((t) => [t.index, t]));
 /** A template the port knows: the live registry's row, or a law-only row. */
 export const lawTemplate = (/** @type {unknown} */ i) => (Number.isInteger(i) ? templateByIndex(i) ?? LAW_ONLY.get(/** @type {number} */ (i)) ?? null : null);
 
@@ -190,7 +199,7 @@ export const CUSTOM_TEMPLATE_GROUPS = Object.freeze({
   Gems: Object.freeze([570, 571, ...GEM_GRADE_TEMPLATES]),   // GEM2: the graded gems (systems/gems.js)
   Jewellery: Object.freeze([]),
   Furniture: Object.freeze([696, 697, 698, 699]),
-  MiscItems: Object.freeze([585, 586, 587, ...APPARATUS_TEMPLATE_IDS, ...ES_RELIC_TEMPLATE_IDS, ...WAYS_RANGER_TRAP_IDS, ...WAYS_DRUID_WILDCRAFT_IDS]),   // Grimoire of the Worm (585), Mortar and Pestle (586), Spell Tome (587), Alchemy Apparatus (740..758), ES Relics (590..597), Ways W2 Traps (785..789), Ways W3 Wildcraft (760..764)
+  MiscItems: Object.freeze([585, 586, 587, ...APPARATUS_TEMPLATE_IDS, ...ES_RELIC_TEMPLATE_IDS, ...WAYS_RANGER_TRAP_IDS, ...WAYS_DRUID_WILDCRAFT_IDS, ...WAYS_PRIMER_IDS]),   // Grimoire of the Worm (585), Mortar and Pestle (586), Spell Tome (587), Alchemy Apparatus (740..758), ES Relics (590..597), Ways W2 Traps (785..789), Ways W3 Wildcraft (760..764)
   Transportation: Object.freeze([DRAGON_MOUNT_TEMPLATE]),   // DRAGON5: the tamed dragon (systems/dragon/dragonMount.js)
 });
 const CUSTOM_GROUP_OF = new Map(Object.entries(CUSTOM_TEMPLATE_GROUPS).flatMap(([g, list]) => list.map((i) => /** @type {[number, string]} */ ([i, g]))));

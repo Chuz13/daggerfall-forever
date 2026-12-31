@@ -13996,3 +13996,15 @@ ways.track.campWho,Kemah: {name}
 ways.track.campWhoSize,Kemah: {name} ({count})
 ways.track.whisperWho,Jejak segar {name} tampak di tanah depan.
 ways.track.whisperWhoSize,Jejak segar {name} ({count}) mengarah ke depan.
+ways.wildcraft.forageOutdoorsOnly,Kamu harus berada di tanah kering luar ruangan untuk meramu.
+ways.druid.ability.spriggan.name,Indra Alam
+ways.spell.innateDesc,Kemampuan bawaan Jalan Tamriel (0 mana). Seret ke bilah pintas atau gunakan langsung.
+ways.spell.cannotDelete,Kemampuan bawaan Jalan tidak dapat dihapus.
+ways.trap.craftJaw,Jebakan (20e)
+ways.trap.craftCaltrops,Caltrop (20e)
+ways.trap.craftLure,Umpan (20e)
+ways.trap.craftFirepot,Pot Api (35e)
+ways.trap.craftSnare,Jerat Beku (35e)
+ways.trap.crafted,Membuat {count}× {name} ({cost}e bahan).
+ways.trap.needGold,Butuh {cost} emas untuk bahan jebakan.
+ways.trap.needRank,Butuh Jalan Pengembara tingkat {r}+.

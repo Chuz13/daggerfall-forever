@@ -13996,3 +13996,15 @@ ways.track.campWho,Tábor: {name}
 ways.track.campWhoSize,Tábor: {name} ({count})
 ways.track.whisperWho,Před tebou jsou čerstvé stopy: {name}.
 ways.track.whisperWhoSize,Vpřed vedou čerstvé stopy: {name} ({count}).
+ways.wildcraft.forageOutdoorsOnly,Byliny lze sbírat pouze na suché zemi pod širým nebem.
+ways.druid.ability.spriggan.name,Smysl přírody
+ways.spell.innateDesc,Vrozená schopnost Cest Tamrielu (0 many). Přetáhni na lištu nebo sešli přímo.
+ways.spell.cannotDelete,Vrozené schopnosti Cest nelze smazat.
+ways.trap.craftJaw,Železná past (20 zl.)
+ways.trap.craftCaltrops,Ježci (20 zl.)
+ways.trap.craftLure,Návnada (20 zl.)
+ways.trap.craftFirepot,Ohnivý hrnec (35 zl.)
+ways.trap.craftSnare,Mrazivá léčka (35 zl.)
+ways.trap.crafted,Vyrobeno {count}× {name} ({cost} zl. díly).
+ways.trap.needGold,Potřebuješ {cost} zl. na díly pasti.
+ways.trap.needRank,Vyžaduje Cestu Hraničáře hodnosti {r}+.

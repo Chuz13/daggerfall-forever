@@ -36,6 +36,7 @@ import { addItem, ARROW_TEMPLATE } from '../systems/inventory.js';
 import { noteShotRecoverable, shotTallyOpen } from '../systems/shotTally.js';   // ARENA-ARROWS: a recoverable shaft is no shot the healers pay; STUCK-ARROWS: nor one stuck on the sand
 import { RANDOM_TREASURE_ARCHIVE, RANDOM_TREASURE_ICONS } from '../systems/loot/loot.js';   // STUCK-ARROWS: the stuck shaft's container picture (seedPile's icon)
 import { bowShotAim } from '../ui/bowBloomRing.js';   // BOW-BLOOM
+import { startBowPaceMark } from '../ui/bowPaceMark.js';
 import { bowShotStamp, bowFastDamage, whileShaftLands } from './bowBloom.js';   // BOW-FAST, BOW-KINDS
 import { orbArchiveFor, ORB_RECORD, noteOrbColour, ORB_SCALE } from '../characters/thunderlockIds.js';   // FIELD-GUN14: what this weapon's shot LOOKS like - the leaf, so no cycle   // FIELD-GUN17: ...and what colour it is, sampled the one moment the texture is in hand   // FIELD-GUN18: ...and how big it is drawn
 import { playerWeaponHitEntity } from '../systems/worldTick.js';   // DISC10-D H1: OnWeaponHitEntity's one dispatcher (worldTick never reaches this module - no cycle)
@@ -392,6 +393,7 @@ export class ArrowFlight {
     // WORLD point (the third-person Morrowind body's barrel, behind the camera).
     if (meta.fromPlayer && !orb && !meta.technique) {
       const sweetZeroSpread = meta.cadence?.spreadMult === 0;
+      if (sweetZeroSpread) startBowPaceMark();
       dir = sweetZeroSpread ? [...dir] : bowShotAim(dir, meta.weapon);
       const speedBoost = Number.isFinite(meta.cadence?.speedMult) && meta.cadence.speedMult > 0 ? meta.cadence.speedMult : 1;
       meta = {

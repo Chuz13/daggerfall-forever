@@ -13996,3 +13996,15 @@ ways.track.campWho,Tabără: {name}
 ways.track.campWhoSize,Tabără: {name} ({count})
 ways.track.whisperWho,Urme proaspete de {name} se văd în față.
 ways.track.whisperWhoSize,Urme proaspete de {name} ({count}) duc mai departe.
+ways.wildcraft.forageOutdoorsOnly,Trebuie să fii pe pământ uscat în aer liber pentru a culege.
+ways.druid.ability.spriggan.name,Simțul naturii
+ways.spell.innateDesc,Abilitate înnăscută a Căilor din Tamriel (0 mana). Trage pe bară sau folosește.
+ways.spell.cannotDelete,Abilitățile înnăscute de Cale nu pot fi șterse.
+ways.trap.craftJaw,Capcană (20a)
+ways.trap.craftCaltrops,Ghimpi (20a)
+ways.trap.craftLure,Momeală (20a)
+ways.trap.craftFirepot,Vas cu foc (35a)
+ways.trap.craftSnare,Laț ger (35a)
+ways.trap.crafted,Făurit: {count}× {name} ({cost}a piese).
+ways.trap.needGold,Ai nevoie de {cost} aur pentru piese.
+ways.trap.needRank,Necesită Calea Vânătorului rang {r}+.

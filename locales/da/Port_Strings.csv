@@ -13996,3 +13996,15 @@ ways.track.campWho,Lejr: {name}
 ways.track.campWhoSize,Lejr: {name} ({count})
 ways.track.whisperWho,Friske spor efter {name} ses forude.
 ways.track.whisperWhoSize,Friske spor efter {name} ({count}) fører fremad.
+ways.wildcraft.forageOutdoorsOnly,Du skal stå på tør vildmark udendørs for at sanke.
+ways.druid.ability.spriggan.name,Natursans
+ways.spell.innateDesc,Medfødt evne fra Tamriels Veje (0 mana). Træk til linjen eller brug direkte.
+ways.spell.cannotDelete,Medfødte Vej-evner kan ikke slettes.
+ways.trap.craftJaw,Jernfælde (20g)
+ways.trap.craftCaltrops,Fodangler (20g)
+ways.trap.craftLure,Lokkemad (20g)
+ways.trap.craftFirepot,Ildpotte (35g)
+ways.trap.craftSnare,Frostsnare (35g)
+ways.trap.crafted,Fremstillede {count}× {name} ({cost}g dele).
+ways.trap.needGold,Kræver {cost} guld til fældedele.
+ways.trap.needRank,Kræver Rangerens Vej rang {r}+.

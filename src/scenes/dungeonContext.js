@@ -8372,7 +8372,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
             ...(speedBoost !== 1 ? { speedScale: (baseExtra.speedScale ?? 1) * speedBoost } : {}),
             arrowTemplate: shot.arrowTemplate,
             cadence,
-            crouching: Boolean(player?.crouching ?? playerEntity?.isCrouching),
+            crouching: Boolean(playerCrouching ?? playerEntity?.isCrouching),
           };
           const shotDir = orbArchiveFor(playerWeapon.weapon) || cadence?.spreadMult === 0 ? lookDir : bowShotAim(lookDir, playerWeapon.weapon);
           fireArrow(eye, shotDir, playerWeapon.weapon, true, null, null, weaponRig.thunderlockMuzzle(fieldOfView()), extraShot); weaponRig.noteShot?.(playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // ROAD-H H1c: fireArrow applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own

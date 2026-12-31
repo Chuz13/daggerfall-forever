@@ -687,6 +687,7 @@ registerWaysCleanupHandler('rangerTracking:quarry', (scope) => {
   }
   if (scope === 'all' || scope === 'restore') {
     _trailIntelDays.clear();
+    _wayRumorDays.clear();
   }
 });
 

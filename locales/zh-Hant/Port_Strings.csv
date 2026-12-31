@@ -13996,3 +13996,15 @@ ways.track.campWho,營地：{name}
 ways.track.campWhoSize,營地：{name}（{count}）
 ways.track.whisperWho,前方地面留有{name}的新鮮蹤跡。
 ways.track.whisperWhoSize,前方延伸著{name}（{count}）的新鮮蹤跡。
+ways.wildcraft.forageOutdoorsOnly,必須在戶外乾燥地面上才能採集。
+ways.druid.ability.spriggan.name,自然感知
+ways.spell.innateDesc,泰姆瑞爾道途固有能力（0法力）。拖到快捷欄或直接施放。
+ways.spell.cannotDelete,固有道途能力無法刪除。
+ways.trap.craftJaw,鐵獸夾 (20金)
+ways.trap.craftCaltrops,鐵蒺藜 (20金)
+ways.trap.craftLure,誘餌 (20金)
+ways.trap.craftFirepot,火油罐 (35金)
+ways.trap.craftSnare,寒毒套索 (35金)
+ways.trap.crafted,已製作 {count}× {name}（零件{cost}金）。
+ways.trap.needGold,需要{cost}金幣購買陷阱零件。
+ways.trap.needRank,需要遊俠之道{r}階以上。

@@ -257,6 +257,7 @@ export const spellEffects = (spell) => (spell?.effects ?? []).filter(isRealEffec
 export function spellRowText(spell, cost) { return `${cost} - ${shownSpellName(spell)}`; }
 export function spellPointCost(spell, castCost) {
   if (spell?.tag === LYCANTHROPY_SPELL_TAG) return 0;
+  if (typeof spell?.tag === 'string' && spell.tag.startsWith('way_')) return 0;
   return rawSpellPointCost(spell, castCost);
 }
 /** The same CalculateTotalEffectCosts value WITHOUT the display
@@ -652,6 +653,7 @@ export class SpellbookWindow {
     const spell = this.selected;
     if (spell?.tag === VAMPIRE_SPELL_TAG) { this.top = 'note'; this._noteRows = [cannotDeleteVampText()]; return; }
     if (spell?.tag === LYCANTHROPY_SPELL_TAG) { this.top = 'note'; this._noteRows = [cannotDeleteWereText()]; return; }
+    if (typeof spell?.tag === 'string' && spell.tag.startsWith('way_')) { this.top = 'note'; this._noteRows = [localizedText('ways.spell.cannotDelete', 'Innate Way abilities cannot be deleted.')]; return; }
     this.deleteSpellIndex = this.selectedIndex;
     this.top = 'delete';
   }

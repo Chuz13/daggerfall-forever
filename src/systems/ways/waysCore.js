@@ -504,6 +504,7 @@ let _refreshSink = null;
  *   triggerBeastWhistle?: () => any,
  *   selectedArrowLabel?: () => string,
  *   cycleArrow?: () => any,
+ *   craftTrap?: (templateIndex: number) => any,
  *   blazeTrail?: () => any,
  *   lockQuarry?: () => any,
  *   wildBondCount?: () => number,

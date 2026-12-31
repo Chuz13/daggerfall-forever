@@ -13996,3 +13996,15 @@ ways.track.campWho,Lager: {name}
 ways.track.campWhoSize,Lager: {name} ({count})
 ways.track.whisperWho,Frische Spuren von {name} zeichnen sich vorn ab.
 ways.track.whisperWhoSize,Frische Spuren von {name} ({count}) führen weiter.
+ways.wildcraft.forageOutdoorsOnly,Sammeln ist nur draußen auf trockenem Boden möglich.
+ways.druid.ability.spriggan.name,Natursinn
+ways.spell.innateDesc,Angeborene Fähigkeit der Wege Tamriels (0 Mana). Auf Schnellleiste ziehen oder direkt wirken.
+ways.spell.cannotDelete,Angeborene Weg-Fähigkeiten können nicht gelöscht werden.
+ways.trap.craftJaw,Eisenfalle (20g)
+ways.trap.craftCaltrops,Krähenfüße (20g)
+ways.trap.craftLure,Köder (20g)
+ways.trap.craftFirepot,Feuertopf (35g)
+ways.trap.craftSnare,Frostschlinge (35g)
+ways.trap.crafted,{count}× {name} gefertigt ({cost}g Teile).
+ways.trap.needGold,{cost} Gold für Fallenteile benötigt.
+ways.trap.needRank,Benötigt Weg des Waldläufers Rang {r}+.

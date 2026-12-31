@@ -1146,6 +1146,7 @@ const lookOf = (m) => {
   if (k === 'building') return k;
   if (k === 'quest') return k;   // OW-QUEST: a quest's place
   if (k === 'track') return k;   // WAYS-W1: Overworld Tracks & Fog spoor & campfire smoke
+  if (k === 'way_druid' || k === 'way_prey') return 'bounty';   // WAYS: distinct site/quarry icon
   return k === 'place' || k === 'far' || k === 'dest' || k === 'target' || k === 'party' || k === 'lair' || k === 'band' || k === 'raider' || k === 'camp' ? k : 'traveller';
 };
 /** OW-THEME (2026-09-28, Mac: "The overworld ui needs to follow enhanced ui theme"): the plates' stone - the Enhanced
@@ -1723,7 +1724,9 @@ function drawMarks(marks, vw, vh, dpr, feet = null, windCtx = null) {
         // Leading spoor chevron (screen-space trail heading when available) + optional <340m danger-tip pulse
         const ang = (m.trackGroup && trackScreenHeading.has(m.trackGroup))
           ? trackScreenHeading.get(m.trackGroup)
-          : (Number.isFinite(m.heading) ? m.heading : 0);
+          : (Number.isFinite(m.headingScreenAng)
+            ? m.headingScreenAng + Math.PI / 2
+            : (Number.isFinite(m.heading) ? m.heading : 0));
         g.save();
         g.globalAlpha = baseAlpha;
         if (isDanger) {

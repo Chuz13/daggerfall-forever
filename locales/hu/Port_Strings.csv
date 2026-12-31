@@ -13996,3 +13996,15 @@ ways.track.campWho,Tábor: {name}
 ways.track.campWhoSize,Tábor: {name} ({count})
 ways.track.whisperWho,Friss nyomok előtted: {name}.
 ways.track.whisperWhoSize,Friss nyomok vezetnek tovább: {name} ({count}).
+ways.wildcraft.forageOutdoorsOnly,"Gyűjtögetni csak száraz, szabadtéri talajon lehet."
+ways.druid.ability.spriggan.name,Természetérzék
+ways.spell.innateDesc,Tamriel Útjainak veleszületett képessége (0 mana). Húzd a sávra vagy használd közvetlenül.
+ways.spell.cannotDelete,A veleszületett Út-képességek nem törölhetők.
+ways.trap.craftJaw,Vascsapda (20a)
+ways.trap.craftCaltrops,Tövisek (20a)
+ways.trap.craftLure,Csali (20a)
+ways.trap.craftFirepot,Tűzedény (35a)
+ways.trap.craftSnare,Fagyhurok (35a)
+ways.trap.crafted,Elkészítve: {count}× {name} ({cost}a alkatrész).
+ways.trap.needGold,{cost} arany kell az alkatrészekhez.
+ways.trap.needRank,A Vadász Útja {r}+ rang szükséges.

@@ -13996,3 +13996,15 @@ ways.track.campWho,Καταυλισμός: {name}
 ways.track.campWhoSize,Καταυλισμός: {name} ({count})
 ways.track.whisperWho,Φρέσκα ίχνη από {name} φαίνονται μπροστά.
 ways.track.whisperWhoSize,Φρέσκα ίχνη από {name} ({count}) οδηγούν μπροστά.
+ways.wildcraft.forageOutdoorsOnly,Πρέπει να βρίσκεστε σε στεγνό έδαφος σε εξωτερικό χώρο.
+ways.druid.ability.spriggan.name,Αίσθηση Φύσης
+ways.spell.innateDesc,Έμφυτη ικανότητα των Δρόμων του Τάμριελ (0 μάνα). Σύρετε στη γραμμή ή χρησιμοποιήστε.
+ways.spell.cannotDelete,Οι έμφυτες ικανότητες Δρόμου δεν διαγράφονται.
+ways.trap.craftJaw,Παγίδα (20 χ.)
+ways.trap.craftCaltrops,Αιχμές (20 χ.)
+ways.trap.craftLure,Δόλωμα (20 χ.)
+ways.trap.craftFirepot,Δοχείο φωτιάς (35 χ.)
+ways.trap.craftSnare,Παγίδα πάγου (35 χ.)
+ways.trap.crafted,Κατασκευάστηκαν {count}× {name} ({cost} χ. μέρη).
+ways.trap.needGold,Χρειάζονται {cost} χρυσός για μέρη παγίδας.
+ways.trap.needRank,Απαιτεί Δρόμο Κυνηγού βαθμού {r}+.

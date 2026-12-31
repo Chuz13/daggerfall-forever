@@ -13996,3 +13996,15 @@ ways.track.campWho,Acampamento: {name}
 ways.track.campWhoSize,Acampamento: {name} ({count})
 ways.track.whisperWho,Rastros frescos de {name} marcam o chão à frente.
 ways.track.whisperWhoSize,Rastros frescos de {name} ({count}) seguem adiante.
+ways.wildcraft.forageOutdoorsOnly,Você precisa estar em solo seco ao ar livre para colher.
+ways.druid.ability.spriggan.name,Sentido natural
+ways.spell.innateDesc,Habilidade inata dos Caminhos de Tamriel (0 mana). Arraste para a barra ou use.
+ways.spell.cannotDelete,Habilidades inatas de Caminho não podem ser apagadas.
+ways.trap.craftJaw,Armadilha (20o)
+ways.trap.craftCaltrops,Estrepes (20o)
+ways.trap.craftLure,Isca (20o)
+ways.trap.craftFirepot,Pote ígneo (35o)
+ways.trap.craftSnare,Laço gélido (35o)
+ways.trap.crafted,Criado: {count}× {name} ({cost}o peças).
+ways.trap.needGold,Precisa de {cost} de ouro para peças.
+ways.trap.needRank,Requer Caminho do Patrulheiro nível {r}+.

@@ -13996,3 +13996,15 @@ ways.track.campWho,Kamp: {name}
 ways.track.campWhoSize,Kamp: {name} ({count})
 ways.track.whisperWho,İleride taze {name} izleri görülüyor.
 ways.track.whisperWhoSize,İleriye doğru taze {name} ({count}) izleri uzanıyor.
+ways.wildcraft.forageOutdoorsOnly,Ot toplamak için dışarıda kuru toprakta olmalısınız.
+ways.druid.ability.spriggan.name,Doğa Sezgisi
+ways.spell.innateDesc,Tamriel Yolları doğuştan yeteneği (0 mana). Çubuğa sürükleyin veya doğrudan kullanın.
+ways.spell.cannotDelete,Doğuştan Yol yetenekleri silinemez.
+ways.trap.craftJaw,Kapan (20a)
+ways.trap.craftCaltrops,Dikenler (20a)
+ways.trap.craftLure,Yem (20a)
+ways.trap.craftFirepot,Ateş Çömleği (35a)
+ways.trap.craftSnare,Don Kapanı (35a)
+ways.trap.crafted,{count}× {name} üretildi ({cost}a parça).
+ways.trap.needGold,Tuzak parçaları için {cost} altın gerekli.
+ways.trap.needRank,Korucu Yolu seviye {r}+ gerekli.

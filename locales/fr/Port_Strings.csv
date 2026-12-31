@@ -13996,3 +13996,15 @@ ways.track.campWho,Camp : {name}
 ways.track.campWhoSize,Camp : {name} ({count})
 ways.track.whisperWho,Des traces fraîches de {name} marquent le sol devant.
 ways.track.whisperWhoSize,Des traces fraîches de {name} ({count}) mènent plus loin.
+ways.wildcraft.forageOutdoorsOnly,Vous devez être en plein air sur sol sec pour cueillir.
+ways.druid.ability.spriggan.name,Sens de la nature
+ways.spell.innateDesc,Pouvoir inné des Voies de Tamriel (0 mana). Glissez-le sur la barre ou lancez-le.
+ways.spell.cannotDelete,Les pouvoirs innés de Voie ne peuvent être supprimés.
+ways.trap.craftJaw,Piège (20 or)
+ways.trap.craftCaltrops,Chausse-trappes (20 or)
+ways.trap.craftLure,Appât (20 or)
+ways.trap.craftFirepot,Pot de feu (35 or)
+ways.trap.craftSnare,Collet givré (35 or)
+ways.trap.crafted,Fabriqué : {count}× {name} ({cost} or de pièces).
+ways.trap.needGold,Il faut {cost} or pour les pièces.
+ways.trap.needRank,Requiert la Voie du Rôdeur rang {r}+.

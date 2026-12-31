@@ -13996,3 +13996,15 @@ ways.track.campWho,Obóz: {name}
 ways.track.campWhoSize,Obóz: {name} ({count})
 ways.track.whisperWho,Świeże tropy {name} znaczą ziemię przed tobą.
 ways.track.whisperWhoSize,Świeże tropy {name} ({count}) prowadzą dalej.
+ways.wildcraft.forageOutdoorsOnly,Zbierać zioła można tylko na suchym terenie na zewnątrz.
+ways.druid.ability.spriggan.name,Zmysł natury
+ways.spell.innateDesc,Wrodzona zdolność Dróg Tamriel (0 many). Przeciągnij na pasek lub użyj bezpośrednio.
+ways.spell.cannotDelete,Wrodzonych zdolności Drogi nie można usunąć.
+ways.trap.craftJaw,Sidła (20 zł)
+ways.trap.craftCaltrops,Kolce (20 zł)
+ways.trap.craftLure,Przynęta (20 zł)
+ways.trap.craftFirepot,Garnek ognia (35 zł)
+ways.trap.craftSnare,Sidła mrozu (35 zł)
+ways.trap.crafted,Wytworzono {count}× {name} ({cost} zł części).
+ways.trap.needGold,Potrzeba {cost} złota na części.
+ways.trap.needRank,Wymaga Drogi Łowcy rangi {r}+.

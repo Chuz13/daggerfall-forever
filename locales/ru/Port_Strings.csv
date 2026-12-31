@@ -13996,3 +13996,15 @@ ways.track.campWho,Лагерь: {name}
 ways.track.campWhoSize,Лагерь: {name} ({count})
 ways.track.whisperWho,Впереди свежие следы: {name}.
 ways.track.whisperWhoSize,Впереди свежие следы: {name} ({count}).
+ways.wildcraft.forageOutdoorsOnly,Собирать травы можно только на сухой земле под открытым небом.
+ways.druid.ability.spriggan.name,Чутьё природы
+ways.spell.innateDesc,Врождённая способность Путей Тамриэля (0 маны). Перетащите на панель или применяйте напрямую.
+ways.spell.cannotDelete,Врождённые способности Путей нельзя удалить.
+ways.trap.craftJaw,Капкан (20 зол.)
+ways.trap.craftCaltrops,Шипы (20 зол.)
+ways.trap.craftLure,Приманка (20 зол.)
+ways.trap.craftFirepot,Огненный горшок (35 зол.)
+ways.trap.craftSnare,Ледяная петля (35 зол.)
+ways.trap.crafted,Изготовлено: {count}× {name} ({cost} зол. за детали).
+ways.trap.needGold,Нужно {cost} зол. на детали ловушки.
+ways.trap.needRank,Требуется Путь Рейнджера ранга {r}+.

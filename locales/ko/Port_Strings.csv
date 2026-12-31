@@ -13996,3 +13996,15 @@ ways.track.campWho,야영지: {name}
 ways.track.campWhoSize,야영지: {name} ({count})
 ways.track.whisperWho,전방에 {name}의 신선한 흔적이 있습니다.
 ways.track.whisperWhoSize,전방으로 {name} ({count})의 신선한 흔적이 이어집니다.
+ways.wildcraft.forageOutdoorsOnly,채집하려면 야외의 마른 땅에 있어야 합니다.
+ways.druid.ability.spriggan.name,자연 감각
+ways.spell.innateDesc,탐리엘의 길 고유 능력 (마나 0). 단축바에 올려두거나 바로 시전하세요.
+ways.spell.cannotDelete,고유 길 능력은 삭제할 수 없습니다.
+ways.trap.craftJaw,쇠덫 (20g)
+ways.trap.craftCaltrops,마름쇠 (20g)
+ways.trap.craftLure,미끼 (20g)
+ways.trap.craftFirepot,불단지 (35g)
+ways.trap.craftSnare,냉기 올가미 (35g)
+ways.trap.crafted,{name} {count}개 제작 (부품 {cost}g).
+ways.trap.needGold,덫 부품에 {cost} 골드가 필요합니다.
+ways.trap.needRank,레인저의 길 {r}등급 이상이 필요합니다.

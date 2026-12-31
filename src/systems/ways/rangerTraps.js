@@ -30,9 +30,10 @@ import {
 } from '../../combat/combatStamina.js';
 import { isTacticalConsuming } from '../../combat/tacticalConsume.js';
 import { isTacticalCasting } from '../../combat/tacticalCast.js';
+import { addItem } from '../inventory.js';
 import { t } from '../textManager.js';
 import { waysMasterOn, wayFeatureOn, getWayEntry, registerWaysCleanupHandler } from './waysStore.js';
-import { isWayActive, wayRank } from './waysCore.js';
+import { isWayActive, wayRank, recordWayDeed } from './waysCore.js';
 import { ensureWaysItemArchiveTextures, registerWaysArchiveEntries } from './rangerArrows.js';
 import { wildcraftYieldMult, consumeWildheartLureForTrap } from './druidWildcraft.js';
 
@@ -423,7 +424,7 @@ export function beginTrapArming(item, entity, ctx = {}) {
     staminaRaw = Math.max(1, Math.round(def.staminaFp * mult * FATIGUE_MULTIPLIER));
   }
 
-  const speedMult = hasSnareWrightBoon() ? 0.80 : 1.0;
+  const speedMult = hasSnareWrightBoon() ? 0.75 : 1.0;
   const baseDur = def.instantToss ? def.armOocS : (ctx.inCombat ? def.armCombatS : def.armOocS);
   const durationS = Math.max(0.15, baseDur * speedMult);
 
@@ -446,6 +447,49 @@ export function beginTrapArming(item, entity, ctx = {}) {
   };
 
   return { ok: true, instant: def.instantToss, durationS };
+}
+
+/**
+ * Crafts a batch of Ranger field traps in the field for gold parts (wrapped in Math.max(0, ...)).
+ * Reuses `trapCraftBatchCount()` and grants `+4` Ranger craft deeds.
+ * @param {number} templateIndex
+ * @param {any} entity
+ */
+export function craftRangerTrap(templateIndex, entity) {
+  if (!rangerTrapsEnabled() || !isWayActive('ranger')) {
+    return { ok: false, reason: 'disabled', message: t('ways.trap.disabled', 'Ranger Traps are currently disabled.') };
+  }
+  const def = RANGER_TRAP_DEFS[templateIndex];
+  if (!def) {
+    return { ok: false, reason: 'bad_template', message: t('ways.trap.blocked', 'Cannot craft this trap.') };
+  }
+  const rank = wayRank('ranger');
+  const reqRank = templateIndex === RANGER_TRAP_TEMPLATES.pitchFirepot || templateIndex === RANGER_TRAP_TEMPLATES.frostVenomSnare ? 2 : 1;
+  if (rank < reqRank) {
+    return { ok: false, reason: 'rank_too_low', message: t('ways.trap.needRank', 'Requires Way of the Ranger Rank {r}+.', { r: reqRank }) };
+  }
+  const cost = reqRank >= 2 ? 35 : 20;
+  if (entity) {
+    const curGold = Math.max(0, Number(entity.goldPieces) || 0);
+    if (curGold < cost) {
+      return { ok: false, reason: 'no_gold', message: t('ways.trap.needGold', 'Need {cost} gold for trap parts.', { cost }) };
+    }
+    entity.goldPieces = Math.max(0, curGold - cost);
+  }
+  const batch = Math.max(1, trapCraftBatchCount(templateIndex, entity));
+  const item = createRangerTrap(templateIndex, batch);
+  if (item && entity) {
+    entity.items ??= [];
+    addItem(entity.items, item);
+  }
+  recordWayDeed('ranger', { bucket: 'craft', amount: 4, entity });
+  return {
+    ok: true,
+    count: batch,
+    cost,
+    item,
+    message: t('ways.trap.crafted', 'Crafted {count}× {name} ({cost}g parts).', { count: batch, name: def.name, cost }),
+  };
 }
 
 /**

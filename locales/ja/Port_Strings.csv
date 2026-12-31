@@ -13996,3 +13996,15 @@ ways.track.campWho,野営：{name}
 ways.track.campWhoSize,野営：{name}（{count}）
 ways.track.whisperWho,前方に{name}の新しい足跡がある。
 ways.track.whisperWhoSize,前方に{name}（{count}）の新しい足跡が続いている。
+ways.wildcraft.forageOutdoorsOnly,採集するには屋外の乾いた地面にいる必要があります。
+ways.druid.ability.spriggan.name,自然感知
+ways.spell.innateDesc,タムリエルの道の固有能力（消費MP 0）。ホットバーに配置するか直接発動。
+ways.spell.cannotDelete,固有の道能力は削除できません。
+ways.trap.craftJaw,トラバサミ (20g)
+ways.trap.craftCaltrops,撒菱 (20g)
+ways.trap.craftLure,誘い餌 (20g)
+ways.trap.craftFirepot,火炎壺 (35g)
+ways.trap.craftSnare,氷毒罠 (35g)
+ways.trap.crafted,{name}を{count}個作製（部品{cost}g）。
+ways.trap.needGold,罠の部品に{cost}ゴールド必要です。
+ways.trap.needRank,レンジャーの道ランク{r}+が必要です。

@@ -13996,3 +13996,15 @@ ways.track.campWho,Läger: {name}
 ways.track.campWhoSize,Läger: {name} ({count})
 ways.track.whisperWho,Färska spår av {name} syns framför.
 ways.track.whisperWhoSize,Färska spår av {name} ({count}) leder vidare.
+ways.wildcraft.forageOutdoorsOnly,Du måste stå på torr vildmark utomhus för att plocka.
+ways.druid.ability.spriggan.name,Natursinne
+ways.spell.innateDesc,Medfödd förmåga från Tamriels Vägar (0 mana). Dra till fältet eller kasta direkt.
+ways.spell.cannotDelete,Medfödda Väg-förmågor kan inte tas bort.
+ways.trap.craftJaw,Järnfälla (20g)
+ways.trap.craftCaltrops,Fotanglar (20g)
+ways.trap.craftLure,Lockbete (20g)
+ways.trap.craftFirepot,Eldkruka (35g)
+ways.trap.craftSnare,Frostsnara (35g)
+ways.trap.crafted,Tillverkade {count}× {name} ({cost}g delar).
+ways.trap.needGold,Behöver {cost} guld för fälldelar.
+ways.trap.needRank,Kräver Jägarens Väg rang {r}+.

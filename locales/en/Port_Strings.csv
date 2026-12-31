@@ -13996,3 +13996,15 @@ ways.track.campWho,Camp: {name}
 ways.track.campWhoSize,Camp: {name} ({count})
 ways.track.whisperWho,Fresh tracks of {name} mark the ground ahead.
 ways.track.whisperWhoSize,Fresh tracks of {name} ({count}) lead onward.
+ways.wildcraft.forageOutdoorsOnly,You must be on dry wild ground outdoors to forage.
+ways.druid.ability.spriggan.name,Nature Sense
+ways.spell.innateDesc,Innate Way of Tamriel ability (0 spell points). Drag onto the Hotbar or cast directly.
+ways.spell.cannotDelete,Innate Way abilities cannot be deleted.
+ways.trap.craftJaw,Craft Jaw Trap (20g)
+ways.trap.craftCaltrops,Craft Caltrops (20g)
+ways.trap.craftLure,Craft Lure (20g)
+ways.trap.craftFirepot,Craft Firepot (35g)
+ways.trap.craftSnare,Craft Snare (35g)
+ways.trap.crafted,Crafted {count}× {name} ({cost}g parts).
+ways.trap.needGold,Need {cost} gold for trap parts.
+ways.trap.needRank,Requires Way of the Ranger Rank {r}+.

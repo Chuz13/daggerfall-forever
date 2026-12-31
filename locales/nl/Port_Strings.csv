@@ -13996,3 +13996,15 @@ ways.track.campWho,Kamp: {name}
 ways.track.campWhoSize,Kamp: {name} ({count})
 ways.track.whisperWho,Verse sporen van {name} tekenen zich vooruit af.
 ways.track.whisperWhoSize,Verse sporen van {name} ({count}) leiden verder.
+ways.wildcraft.forageOutdoorsOnly,Je moet buiten op droge grond staan om te verzamelen.
+ways.druid.ability.spriggan.name,Natuurgevoel
+ways.spell.innateDesc,Aangeboren gave van Wegen van Tamriel (0 mana). Sleep naar balk of gebruik direct.
+ways.spell.cannotDelete,Aangeboren Weg-gaven kunnen niet worden verwijderd.
+ways.trap.craftJaw,IJzeren val (20g)
+ways.trap.craftCaltrops,Kraaienpoten (20g)
+ways.trap.craftLure,Lokaas (20g)
+ways.trap.craftFirepot,Vuurpot (35g)
+ways.trap.craftSnare,Vorststrik (35g)
+ways.trap.crafted,{count}× {name} gemaakt ({cost}g onderdelen).
+ways.trap.needGold,{cost} goud nodig voor onderdelen.
+ways.trap.needRank,Vereist Weg van de Jager rang {r}+.

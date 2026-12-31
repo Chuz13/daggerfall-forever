@@ -32,6 +32,7 @@ import {
   handleWaysOffCleanup,
   initWaysStore,
   addWaysChangeListener,
+  registerWaysCleanupHandler,
 } from '../../systems/ways/waysStore.js';
 import {
   setWaysLogSink,
@@ -80,6 +81,7 @@ import {
   stepTrapArming,
   cancelTrapArming,
   isTrapArming,
+  craftRangerTrap,
 } from '../../systems/ways/rangerTraps.js';
 import {
   DRUID_INNATE_TAGS,
@@ -559,6 +561,15 @@ export function createWaysHost(deps = {}) {
     const ent = deps.playerEntity?.();
     if (ent) ensureAllInnateAbilities(ent);
   });
+  registerWaysCleanupHandler('waysHost:transient', (scope) => {
+    if (scope === 'restore' || scope === 'all') {
+      _autoSlottedTags.clear();
+      _bootSynced = false;
+      _elusiveFoe = null;
+      _elusiveSpawnedId = null;
+      _elusiveSpawning = false;
+    }
+  });
 
   // Register active-only Quarry HUD chip (returns [] when no quarry is active -> 0 idle chips)
   registerWayHudChipProvider('ways:quarry', (_entity, _nowMin) => {
@@ -715,6 +726,12 @@ export function createWaysHost(deps = {}) {
     const pp = deps.playerPixel?.();
     const px = pp?.px ?? 0;
     const py = pp?.py ?? 0;
+    const m = deps.mode?.() ?? 'exterior';
+    if (m === 'interior' || m === 'dungeon' || deps.onWater?.() || deps.isOceanAt?.(px, py)) {
+      const msg = t('ways.wildcraft.forageOutdoorsOnly', 'You must be on dry wild ground outdoors to forage.');
+      deps.say?.(msg, 3);
+      return { ok: false, reason: 'indoors_or_water', message: msg };
+    }
     const day = Math.floor((Number(deps.nowMinutes?.()) || 0) / 1440);
     const climate = Number.isFinite(ctx.climate)
       ? ctx.climate
@@ -822,6 +839,12 @@ export function createWaysHost(deps = {}) {
     },
     selectedArrowLabel: () => arrowDisplayName(getSelectedArrowTemplate()),
     cycleArrow: () => cycleArrow(1),
+    craftTrap: (tpl) => {
+      const res = craftRangerTrap(tpl, deps.playerEntity?.() ?? null);
+      if (res?.message) deps.say?.(res.message, 4);
+      deps.surfacePlayer?.();
+      return res;
+    },
     blazeTrail: () => trackingHost.blazeTrail({}),
     lockQuarry: () => trackingHost.examineOrLock({ allowDirectSight: true }),
     wildBondCount: () => getWildBondBeasts().length,
@@ -1000,11 +1023,13 @@ export function createWaysHost(deps = {}) {
       },
       alertedCamps: deps.alertedCampKeys?.() ?? null,
     });
-    // Append nearby Druid Nature Defense disturbance marks (<= 3 px) when active
+    // Append nearby Druid Nature Defense disturbance marks (<= 3 px) & active Elusive Prey (<= 12 px)
     const pp = deps.playerPixel?.();
     if (pp && Number.isFinite(pp.px) && Number.isFinite(pp.py) && typeof deps.pixelTranslation === 'function') {
       const nMarks = druidNatureHost.overworldMarks(pp.px, pp.py);
-      if (nMarks.length > 0) {
+      const ep = getActiveElusivePrey();
+      const showPrey = Boolean(ep && Math.hypot(ep.px - pp.px, ep.py - pp.py) <= 12);
+      if (nMarks.length > 0 || showPrey) {
         const out = Array.isArray(filtered) ? [...filtered] : [];
         for (const nm of nMarks) {
           const origin = deps.pixelTranslation(nm.px, nm.py);
@@ -1013,7 +1038,21 @@ export function createWaysHost(deps = {}) {
               key: nm.key,
               kind: 'way_druid',
               label: nm.label,
-              at: [origin[0], (origin[1] || 0) + 4, origin[2]],
+              at: [origin[0] + 409.6, (origin[1] || 0) + 4, origin[2] + 409.6],
+            });
+          }
+        }
+        if (showPrey && ep) {
+          const livePos = getActiveElusivePreyPos();
+          const origin = livePos ?? deps.pixelTranslation(ep.px, ep.py);
+          if (origin && Number.isFinite(origin[0]) && Number.isFinite(origin[2])) {
+            out.push({
+              key: `way_prey:${ep.id}`,
+              kind: 'way_prey',
+              label: ep.name,
+              at: livePos
+                ? [livePos[0], (livePos[1] || 0) + 4, livePos[2]]
+                : [origin[0] + 409.6, (origin[1] || 0) + 4, origin[2] + 409.6],
             });
           }
         }
@@ -1116,6 +1155,7 @@ export function createWaysHost(deps = {}) {
   function dispose() {
     onSceneReset();
     _unsubStore();
+    registerWaysCleanupHandler('waysHost:transient', null);
     registerEnemyDeathHandler('ways:deeds', null);
     registerEnemyDeathHandler('ways:elusivePrey', null);
     registerBeastPeaceCheck(null);

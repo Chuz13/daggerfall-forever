@@ -13996,3 +13996,15 @@ ways.track.campWho,Trại: {name}
 ways.track.campWhoSize,Trại: {name} ({count})
 ways.track.whisperWho,Dấu vết mới của {name} in trên mặt đất phía trước.
 ways.track.whisperWhoSize,Dấu vết mới của {name} ({count}) dẫn về phía trước.
+ways.wildcraft.forageOutdoorsOnly,Ngươi phải đứng trên đất khô ngoài trời để hái thuốc.
+ways.druid.ability.spriggan.name,Cảm Nhận Tự Nhiên
+ways.spell.innateDesc,Kỹ năng bẩm sinh của Đạo Tamriel (0 mana). Kéo vào thanh phím tắt hoặc dùng ngay.
+ways.spell.cannotDelete,Không thể xóa kỹ năng Đạo bẩm sinh.
+ways.trap.craftJaw,Bẫy Sắt (20v)
+ways.trap.craftCaltrops,Chông (20v)
+ways.trap.craftLure,Mồi (20v)
+ways.trap.craftFirepot,Hũ Lửa (35v)
+ways.trap.craftSnare,Bẫy Băng (35v)
+ways.trap.crafted,Đã chế {count}× {name} ({cost}v linh kiện).
+ways.trap.needGold,Cần {cost} vàng cho linh kiện bẫy.
+ways.trap.needRank,Cần Đạo Thợ Săn hạng {r}+.

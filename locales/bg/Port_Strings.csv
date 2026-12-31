@@ -13996,3 +13996,15 @@ ways.track.campWho,Лагер: {name}
 ways.track.campWhoSize,Лагер: {name} ({count})
 ways.track.whisperWho,Напред има пресни следи от {name}.
 ways.track.whisperWhoSize,Напред водят пресни следи от {name} ({count}).
+ways.wildcraft.forageOutdoorsOnly,"Трябва да сте на суха земя навън, за да събирате билки."
+ways.druid.ability.spriggan.name,Усет за природата
+ways.spell.innateDesc,Вродена способност на Пътищата на Тамриел (0 мана). Плъзнете на лентата или използвайте.
+ways.spell.cannotDelete,Вродените способности на Пътищата не могат да бъдат изтрити.
+ways.trap.craftJaw,Капан (20 зл.)
+ways.trap.craftCaltrops,Шипове (20 зл.)
+ways.trap.craftLure,Примамка (20 зл.)
+ways.trap.craftFirepot,Огнен съд (35 зл.)
+ways.trap.craftSnare,Ледена примка (35 зл.)
+ways.trap.crafted,Изработени {count}× {name} ({cost} зл. части).
+ways.trap.needGold,Нужни са {cost} зл. за части.
+ways.trap.needRank,Изисква Път на Рейнджъра ранг {r}+.

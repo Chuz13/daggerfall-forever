@@ -13934,7 +13934,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     hitEffects: () => (_mode() === 'interior' ? (modes?.liveHitEffects?.() ?? hitEffects) : hitEffects),
     impactFx: () => magic?.impactFx?.() ?? null,
     isShotMode: () => Boolean(shotMode),
-    inTown: () => Boolean(_inAnyLocationRect(player.feetAt())),
+    inTown: () => _mode() === 'exterior' && Boolean(_inAnyLocationRect(player.feetAt())),
     witnesses: () => cityGuards?.guards ?? [],
     dealDamage: (f, d) => {
       if (!f || f.dead || !(d > 0)) return;
@@ -30139,7 +30139,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       },
     } : null;
     return showNoticeWindow({
-      town: { name: town.name, mapId: town.mapId }, rumour: rumour ?? [], bountyLine: !!town.bountyLine,
+      town: { name: town.name, mapId: town.mapId, region }, rumour: rumour ?? [], bountyLine: !!town.bountyLine,
       offline: isOffChap,
       hotspotWarning: () => buildHotspotNoticeCard(town, region),
       waysCards: () => { const c = waysHost?.buildElusivePreyCard?.(town, region); return c ? [c] : []; },

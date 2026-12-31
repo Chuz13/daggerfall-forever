@@ -13996,3 +13996,15 @@ ways.track.campWho,Leir: {name}
 ways.track.campWhoSize,Leir: {name} ({count})
 ways.track.whisperWho,Ferske spor etter {name} vises foran.
 ways.track.whisperWhoSize,Ferske spor etter {name} ({count}) fører videre.
+ways.wildcraft.forageOutdoorsOnly,Du må stå på tørr utmark utendørs for å sanke.
+ways.druid.ability.spriggan.name,Natursans
+ways.spell.innateDesc,Medfødt evne fra Tamriels Veier (0 mana). Dra til hurtigfelt eller bruk direkte.
+ways.spell.cannotDelete,Medfødte Vei-evner kan ikke slettes.
+ways.trap.craftJaw,Jernfelle (20g)
+ways.trap.craftCaltrops,Fotangler (20g)
+ways.trap.craftLure,Lokkemat (20g)
+ways.trap.craftFirepot,Ildkrukke (35g)
+ways.trap.craftSnare,Frostsnare (35g)
+ways.trap.crafted,Laget {count}× {name} ({cost}g deler).
+ways.trap.needGold,Trenger {cost} gull til felledeler.
+ways.trap.needRank,Krever Jegerens Vei rang {r}+.

@@ -13996,3 +13996,15 @@ ways.track.campWho,Табір: {name}
 ways.track.campWhoSize,Табір: {name} ({count})
 ways.track.whisperWho,Попереду свіжі сліди: {name}.
 ways.track.whisperWhoSize,Попереду свіжі сліди: {name} ({count}).
+ways.wildcraft.forageOutdoorsOnly,Збирати трави можна лише на сухій землі просто неба.
+ways.druid.ability.spriggan.name,Чуття природи
+ways.spell.innateDesc,Вроджена здатність Шляхів Тамріеля (0 мани). Перетягніть на панель або застосовуйте напряму.
+ways.spell.cannotDelete,Вроджені здатності Шляхів не можна видалити.
+ways.trap.craftJaw,Капкан (20 зол.)
+ways.trap.craftCaltrops,Колючки (20 зол.)
+ways.trap.craftLure,Приманка (20 зол.)
+ways.trap.craftFirepot,Вогняний горщик (35 зол.)
+ways.trap.craftSnare,Крижана петля (35 зол.)
+ways.trap.crafted,Виготовлено: {count}× {name} ({cost} зол. за деталі).
+ways.trap.needGold,Потрібно {cost} зол. на деталі пастки.
+ways.trap.needRank,Потрібен Шлях Рейнджера рангу {r}+.

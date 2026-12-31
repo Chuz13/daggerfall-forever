@@ -224,6 +224,7 @@ import { openWaypointMenu, closeWaypointMenu } from './waypointMenu.js';   // WA
 import { wildInk, paintWildZone, paintWildRemains, paintWildKeyChip, paintWildCrows, paintWildFlames, paintWildLocks, paintWildGiants } from './wild/wildMapInk.js';   // WILD1: the open zone's fog, red line and my remains
 import { shouldHideWildGiantOnMap } from '../systems/ways/rangerTracking.js';
 import { activeSacredGroveWaystone } from '../systems/ways/druidWildcraft.js';
+import { getActiveElusivePrey } from '../systems/ways/elusivePrey.js';
 import { worldMinutes } from '../systems/worldTick.js';
 import { WILD_TEXT, wildInside, wildRingAt } from '../systems/wild/wildZone.js';   // WILD1: the zone's words on the map
 import { ZONE_SAFE_TEXT } from '../systems/wild/zoneSafe.js';   // ZONE-SAFE: its settlements' peace, on the zone's key
@@ -1648,6 +1649,36 @@ export class HeldMapWindow {
               ctx.strokeText(gLabel, gx, gy + 9);
               ctx.fillStyle = '#1f6f42';
               ctx.fillText(gLabel, gx, gy + 9);
+              ctx.restore();
+            }
+          }
+        }
+        // WAYS: Active Elusive Prey amber hunter diamond on Held Map
+        {
+          const ep = getActiveElusivePrey();
+          if (ep && Number.isFinite(ep.px) && Number.isFinite(ep.py)) {
+            const [ex, ey] = toPaper(env.view, ep.px, ep.py);
+            if (ex >= -24 && ey >= -24 && ex <= env.paperW + 24 && ey <= env.paperH + 24) {
+              ctx.save();
+              ctx.fillStyle = '#e8a238';
+              ctx.strokeStyle = 'rgba(40, 22, 6, 0.92)';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(ex, ey - 7);
+              ctx.lineTo(ex + 6, ey);
+              ctx.lineTo(ex, ey + 7);
+              ctx.lineTo(ex - 6, ey);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+              ctx.font = "600 11px 'Cormorant', Georgia, serif";
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'top';
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = 'rgba(244,234,210,0.88)';
+              ctx.strokeText(ep.name, ex, ey + 9);
+              ctx.fillStyle = '#7a4508';
+              ctx.fillText(ep.name, ex, ey + 9);
               ctx.restore();
             }
           }

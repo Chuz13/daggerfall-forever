@@ -143,9 +143,10 @@ export function mintWayPrimer(wayId) {
   const p = WAY_PRIMER_BY_WAY[wayId];
   if (!p) return null;
   const title = wayPrimerTitle(p);
+  const uid = (Math.floor(Date.now()) >>> 0).toString(16).padStart(8, '0') + (_primerUidSeq++ >>> 0).toString(16).padStart(8, '0');
   return mintCondition(
     setItemFields({
-      uid: `way-primer-${p.templateIndex}-${Date.now()}-${_primerUidSeq++}`,
+      uid,
       group: 'MiscItems',
       templateIndex: p.templateIndex,
       shortName: title,

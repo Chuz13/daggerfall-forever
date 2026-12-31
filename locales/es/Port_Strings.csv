@@ -13996,3 +13996,15 @@ ways.track.campWho,Campamento: {name}
 ways.track.campWhoSize,Campamento: {name} ({count})
 ways.track.whisperWho,Huellas frescas de {name} marcan el suelo delante.
 ways.track.whisperWhoSize,Huellas frescas de {name} ({count}) siguen adelante.
+ways.wildcraft.forageOutdoorsOnly,Debes estar en tierra seca al aire libre para recolectar.
+ways.druid.ability.spriggan.name,Sentido natural
+ways.spell.innateDesc,Habilidad innata de Sendas de Tamriel (0 maná). Arrástrala a la barra o úsala.
+ways.spell.cannotDelete,Las habilidades innatas de Senda no se pueden borrar.
+ways.trap.craftJaw,Trampa (20 oro)
+ways.trap.craftCaltrops,Abrojos (20 oro)
+ways.trap.craftLure,Cebo (20 oro)
+ways.trap.craftFirepot,Vasija ígnea (35 oro)
+ways.trap.craftSnare,Lazo gélido (35 oro)
+ways.trap.crafted,Creado: {count}× {name} ({cost} oro en piezas).
+ways.trap.needGold,Necesitas {cost} de oro para piezas.
+ways.trap.needRank,Requiere Senda del Guardabosques rango {r}+.

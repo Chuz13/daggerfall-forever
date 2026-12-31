@@ -13996,3 +13996,15 @@ ways.track.campWho,Leiri: {name}
 ways.track.campWhoSize,Leiri: {name} ({count})
 ways.track.whisperWho,Edessä on tuoreita jälkiä: {name}.
 ways.track.whisperWhoSize,Eteenpäin johtaa tuoreita jälkiä: {name} ({count}).
+ways.wildcraft.forageOutdoorsOnly,Kerääminen vaatii kuivan ulkomaaston.
+ways.druid.ability.spriggan.name,Luontoaisti
+ways.spell.innateDesc,Tamrielin polkujen synnynnäinen kyky (0 mana). Vedä pikapalkkiin tai käytä suoraan.
+ways.spell.cannotDelete,Synnynnäisiä polkukykyjä ei voi poistaa.
+ways.trap.craftJaw,Rautarauta (20k)
+ways.trap.craftCaltrops,Piikit (20k)
+ways.trap.craftLure,Syötti (20k)
+ways.trap.craftFirepot,Pikipata (35k)
+ways.trap.craftSnare,Jääansa (35k)
+ways.trap.crafted,Valmistettiin {count}× {name} ({cost}k osat).
+ways.trap.needGold,Tarvitaan {cost} kultaa osiin.
+ways.trap.needRank,Vaatii Samoilijan polun arvon {r}+.

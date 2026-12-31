@@ -490,10 +490,10 @@ function waysPage(detail, ctx) {
     if (def.id === 'druid') {
       const activeF = uiActs?.activeForm?.() ?? null;
       const forms = [
-        ['wolf', 1, t('ways.druid.form.wolf.name', 'Forest Wolf')],
-        ['bear', 2, t('ways.druid.form.bear.name', 'Great Bear')],
-        ['bat', 3, t('ways.druid.form.bat.name', 'Giant Bat')],
-        ['spriggan', 4, t('ways.druid.form.spriggan.name', 'Thorn Spriggan')],
+        ['wolf', 1, t('ways.druid.form.wolf', 'Forest Wolf')],
+        ['bear', 2, t('ways.druid.form.bear', 'Great Bear')],
+        ['bat', 3, t('ways.druid.form.bat', 'Giant Bat')],
+        ['spriggan', 4, t('ways.druid.form.spriggan', 'Thorn Spriggan')],
       ];
       for (const [fId, minR, fLabel] of forms) {
         if (curRankQ >= Number(minR)) {
@@ -507,7 +507,9 @@ function waysPage(detail, ctx) {
             ? t('ways.druid.ability.sonar.name', 'Aerial Sonar')
             : activeF === 'bear'
               ? t('ways.druid.ability.roar.name', 'Bear Roar')
-              : t('ways.druid.ability.howl.name', 'Pack Howl'),
+              : activeF === 'spriggan'
+                ? t('ways.druid.ability.spriggan.name', 'Nature Sense')
+                : t('ways.druid.ability.howl.name', 'Pack Howl'),
           () => uiActs?.triggerFormAbility?.(),
         );
       }
@@ -520,6 +522,15 @@ function waysPage(detail, ctx) {
       addAct(t('ways.ui.actCycleArrow', 'Arrow: {name}', { name: arrowName }), () => uiActs?.cycleArrow?.());
       addAct(t('ways.ui.actLockQuarry', 'Lock Quarry'), () => uiActs?.lockQuarry?.());
       addAct(t('ways.ui.actBlazeTrail', 'Blaze Trail'), () => uiActs?.blazeTrail?.());
+      if (uiActs?.craftTrap) {
+        addAct(t('ways.trap.craftJaw', 'Craft Jaw Trap (20g)'), () => uiActs.craftTrap(785));
+        addAct(t('ways.trap.craftCaltrops', 'Craft Caltrops (20g)'), () => uiActs.craftTrap(786));
+        addAct(t('ways.trap.craftLure', 'Craft Lure (20g)'), () => uiActs.craftTrap(788));
+        if (curRankQ >= 2) {
+          addAct(t('ways.trap.craftFirepot', 'Craft Firepot (35g)'), () => uiActs.craftTrap(787));
+          addAct(t('ways.trap.craftSnare', 'Craft Snare (35g)'), () => uiActs.craftTrap(789));
+        }
+      }
     }
     if ((uiActs?.wildBondCount?.() ?? 0) > 0) {
       addAct(t('ways.ui.actWhistle', 'Beast Whistle'), () => uiActs?.triggerBeastWhistle?.());
@@ -558,9 +569,9 @@ function waysPage(detail, ctx) {
   if (def.id === 'druid' || def.id === 'ranger') {
     const unlockFallbacks = def.id === 'druid'
       ? [
-          'Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure.',
-          'Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep.',
-          'Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin.',
+          'Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice, Wildheart Lure & Hearthbloom Steep.',
+          'Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Wyrd Pitch Resin.',
+          'Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony.',
           'Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast.',
           'Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).',
         ]

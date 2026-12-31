@@ -13996,3 +13996,15 @@ ways.track.campWho,Campo: {name}
 ways.track.campWhoSize,Campo: {name} ({count})
 ways.track.whisperWho,Tracce fresche di {name} segnano il terreno davanti.
 ways.track.whisperWhoSize,Tracce fresche di {name} ({count}) proseguono avanti.
+ways.wildcraft.forageOutdoorsOnly,Devi trovarti su terreno asciutto all’aperto per raccogliere.
+ways.druid.ability.spriggan.name,Senso della natura
+ways.spell.innateDesc,Abilità innata delle Vie di Tamriel (0 mana). Trascina sulla barra o lancia direttamente.
+ways.spell.cannotDelete,Le abilità innate di Via non possono essere eliminate.
+ways.trap.craftJaw,Tagliola (20 oro)
+ways.trap.craftCaltrops,Triboli (20 oro)
+ways.trap.craftLure,Esca (20 oro)
+ways.trap.craftFirepot,Vaso di fuoco (35 oro)
+ways.trap.craftSnare,Laccio gelido (35 oro)
+ways.trap.crafted,Creato: {count}× {name} ({cost} oro parti).
+ways.trap.needGold,Servono {cost} oro per i pezzi.
+ways.trap.needRank,Richiede Via del Guardiano rango {r}+.

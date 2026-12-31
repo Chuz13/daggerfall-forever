@@ -862,3 +862,95 @@ test('WAYS-CLARITY-1: dynamic track identification scales by Wil/Int, Ranger ran
   assert.match(wLow, /pawprints/i, 'low-stat Rank 0 falls back to base archetype whisper');
   hostLow.dispose();
 });
+
+// ── 15. Audit Live-Path Regression Guards (P0 + P1 + P2) ─────────────────────
+
+test('WAYS-AUDIT-LIVE-1: sensesContext passthrough, groupCamps type, async Elusive Prey, Vampire/Lich cap, itemLaw primers, spellPointCost, green_thumb & trap craft', async () => {
+  const { sensesContext } = await import('../../src/scenes/shared.js');
+  const { groupCamps } = await import('../../src/world/campShared.js');
+  const { createWaysHost } = await import('../../src/scenes/ways/waysHost.js');
+  const { shiftWayHarmony, getWaysUiActions, setActiveSynergy } = await import('../../src/systems/ways/waysCore.js');
+  const { itemFindings } = await import('../../src/systems/item/itemLaw.js');
+  const { mintWayPrimer } = await import('../../src/systems/ways/wayPrimers.js');
+  const { spellPointCost } = await import('../../src/ui/spellbookWindow.js');
+  const { gentleHarvestBonus } = await import('../../src/systems/ways/druidWildcraft.js');
+  const { craftRangerTrap } = await import('../../src/systems/ways/rangerTraps.js');
+  const { getWayEntry } = await import('../../src/systems/ways/waysStore.js');
+
+  const ent = makePlayer(12);
+  ent.goldPieces = 200;
+
+  // 1. P0 #3: sensesContext preserves windV, playerTorchLit, ambient, inDungeon
+  const sc = sensesContext(ent, 1440, { windV: [0, 0.05], playerTorchLit: true, ambient: 0.2, inDungeon: true });
+  assert.deepEqual(sc.windV, [0, 0.05]);
+  assert.equal(sc.playerTorchLit, true);
+  assert.equal(sc.ambient, 0.2);
+  assert.equal(sc.inDungeon, true);
+
+  // 2. P1 #18: groupCamps preserves mobileType (`type`)
+  const camps = groupCamps([{ camp: 'me:1', kind: 'pack', type: MOBILE_TYPES.GrizzlyBear, feet: [0, 0, 0] }], () => 'Grizzly Bear');
+  assert.equal(camps[0].type, MOBILE_TYPES.GrizzlyBear);
+
+  // 3. P0 #1 + P0 #2: waysHost async spawnFoe Elusive Prey spawns ONCE & Beast Whistle UI action doesn't crash
+  discoverWay('ranger', { silent: true });
+  discoverWay('druid', { silent: true });
+  swearWay('ranger', { entity: ent });
+  swearWay('druid', { entity: ent });
+  setWayRankDirect('ranger', 2, { entity: ent });
+  setWayRankDirect('druid', 2, { entity: ent });
+  setActiveSynergy('wyrd_warden', { entity: ent });
+
+  let spawns = 0;
+  let lastSpawned = null;
+  let curPx = 210;
+  let curPy = 180;
+  const host = createWaysHost({
+    mode: () => 'exterior',
+    playerEntity: () => ent,
+    playerPixel: () => ({ px: curPx, py: curPy, region: 17 }),
+    playerPos: () => [0, 0, 0],
+    playerYaw: () => 0,
+    spawnFoe: async (mob, pos) => {
+      spawns++;
+      lastSpawned = { mob, pos, ai: { feet: [...pos] }, entity: { name: 'Bear', health: 100, maxHealth: 100 } };
+      return lastSpawned;
+    },
+  });
+  const hunt = host.acceptElusivePreyHere();
+  assert.ok(hunt);
+  curPx = hunt.px;
+  curPy = hunt.py;
+  host.tick(0.05, { paused: false, nowMs: 2000 });
+  await Promise.resolve();
+  await Promise.resolve();
+  host.tick(0.05, { paused: false, nowMs: 5000 });
+  assert.equal(spawns, 1, 'async spawnFoe must NOT spam duplicate Elusive Prey');
+  assert.equal(lastSpawned.entity._elusivePreyId, hunt.id);
+  assert.equal(lastSpawned.entity.name, hunt.name);
+  assert.ok(lastSpawned.entity.maxHealth > 100, 'HP mult applied after Promise resolves');
+  assert.doesNotThrow(() => getWaysUiActions()?.triggerBeastWhistle?.());
+  host.dispose();
+
+  // 4. P1 #15: real Vampire/Lich racialOverride caps Druid Harmony <= 0
+  ent.racialOverride = { kind: 'racialOverride', racial: 'vampirism' };
+  shiftWayHarmony('druid', 50, { entity: ent });
+  assert.ok(getWayEntry('druid').harmony <= 0, 'real Vampire racialOverride caps Druid Harmony <= 0');
+  ent.racialOverride = null;
+
+  // 5. P1 itemLaw clean on Way Primers (#860..#865)
+  const primer = mintWayPrimer('druid');
+  assert.deepEqual(itemFindings(primer), []);
+
+  // 6. P2 Spellbook 0 SP on way_* spells
+  assert.equal(spellPointCost({ tag: 'way_druid_form_wolf', cost: 5 }, () => 5), 0);
+
+  // 7. P1 #19: green_thumb R-I + wyrd_warden bonus in gentleHarvestBonus
+  const gh = gentleHarvestBonus(ent, 118);
+  assert.equal(gh.active, true);
+  assert.equal(gh.bonusCount, 2, 'gentleHarvest (+1) + wyrd_warden (+1)');
+
+  // 8. P2 #2: craftRangerTrap works cleanly
+  const crafted = craftRangerTrap(785, ent);
+  assert.equal(crafted.ok, true);
+  assert.equal(ent.goldPieces, 180);
+});

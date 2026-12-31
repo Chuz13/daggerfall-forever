@@ -162,7 +162,10 @@ export function bookModel(spells, castCost) {
       // The classic's own two refusals (:CANNOT_DELETE_VAMP / _WERE):
       // a special spell is not the player's to throw away.
       undeletable: sp?.tag === VAMPIRE_SPELL_TAG ? cannotDeleteVampText()
-        : sp?.tag === LYCANTHROPY_SPELL_TAG ? cannotDeleteWereText() : null,
+        : sp?.tag === LYCANTHROPY_SPELL_TAG ? cannotDeleteWereText()
+          : (typeof sp?.tag === 'string' && sp.tag.startsWith('way_'))
+            ? t('ways.spell.cannotDelete', 'Innate Way abilities cannot be deleted.')
+            : null,
       effects: spellEffects(sp).map(effectWords).filter(Boolean),
       frame: spellFrame(sp),
       spell: sp,
@@ -288,7 +291,10 @@ function paintDetailColumn(detail, sel, magicka, allCount) {
   }
   detail.append(pxDivider('Effects'));
   if (!sel.effects.length) {
-    detail.append(el('p', 'px-note', 'No effects.'));
+    const isWayInnate = typeof sel.spell?.tag === 'string' && sel.spell.tag.startsWith('way_');
+    detail.append(el('p', 'px-note', isWayInnate
+      ? t('ways.spell.innateDesc', 'Innate Way of Tamriel ability (0 spell points). Drag onto the Hotbar or cast directly.')
+      : 'No effects.'));
   } else {
     const list = el('div', 'sb-effects');
     for (const e of sel.effects) {
